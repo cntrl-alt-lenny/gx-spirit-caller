@@ -1,5 +1,5 @@
 /* Return -1 on overflow. An exactly full list has no terminator. */
-extern int Card_GetPack(int id);
+extern unsigned int Card_GetPack(int id);
 
 int Pack_ListCards(int pack, int *out, int capacity) {
     int card = 4006;

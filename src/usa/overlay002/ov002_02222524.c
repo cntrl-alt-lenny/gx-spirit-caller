@@ -10,7 +10,8 @@
 
 extern void Ov002_QueueSwapDecksAndGraves(void);
 
-int Ov002_ResolveExchangeOfTheSpirit(void *x) {
+struct Ov002Effect;
+int Ov002_ResolveExchangeOfTheSpirit(struct Ov002Effect *x) {
     Ov002_QueueSwapDecksAndGraves();
     return 0;
 }

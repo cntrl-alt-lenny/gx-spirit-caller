@@ -1,25 +1,21 @@
-/* CPSi_TcpShutdownRaw: run OS_YieldThread, then dispatch on self->field_8: 3 or
- * 4 re-arms via tck_send_finack (setting field_8=7); any other non-zero
- * value runs tck_send_ack; zero does nothing further. */
+/* Sends FIN and ACK in CPS_STATE_SYN_RECEIVED and CPS_STATE_ESTABLISHED, nothing in
+ * CPS_STATE_CLOSED, and only an ACK in any other state. */
 #include <nitro/os_sync.h>
 
-typedef struct {
-    unsigned char _pad_00[0x8];
-    unsigned char field_8;
-} Self_02070c84_t;
+#include "../game/cps.h"
 
-extern void tck_send_finack(Self_02070c84_t *connection, int code);
-extern void tck_send_ack(Self_02070c84_t *connection, int code);
+extern void tck_send_finack(struct CpsSocket *connection, int unused);
+extern void tck_send_ack(struct CpsSocket *connection, int unused);
 
-void CPSi_TcpShutdownRaw(Self_02070c84_t *self) {
-    unsigned char v;
+void CPSi_TcpShutdownRaw(CpsSocket *socket) {
+    u8 state;
 
     OS_YieldThread();
-    v = self->field_8;
-    if (v == 3 || v == 4) {
-        tck_send_finack(self, 0x19);
-        self->field_8 = 7;
-    } else if (v != 0) {
-        tck_send_ack(self, 0x1a);
+    state = socket->state;
+    if (state == CPS_STATE_SYN_RECEIVED || state == CPS_STATE_ESTABLISHED) {
+        tck_send_finack(socket, 0x19);
+        socket->state = CPS_STATE_FIN_WAIT_1;
+    } else if (state != CPS_STATE_CLOSED) {
+        tck_send_ack(socket, 0x1a);
     }
 }

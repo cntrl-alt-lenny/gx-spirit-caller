@@ -9,10 +9,10 @@ int Ov002_FitsSlotDestroyOpposingCardTarget(Ov002Effect *effect, int player, int
     if (player == effect->player) {
         return 0;
     }
-    if (func_ov002_021c1e10(effect, player, targetSlot) == 0) {
+    if (Ov002_CanTargetSlot(effect, player, targetSlot) == 0) {
         return 0;
     }
-    if (func_ov002_021c1d64(effect, player, targetSlot) != 0) {
+    if (Ov002_IsSlotUnaffectedByEffect(effect, player, targetSlot) != 0) {
         return 0;
     }
     return (func_ov002_021c1fa4(effect, player, targetSlot, 1) != 0) ? 1 : 0;

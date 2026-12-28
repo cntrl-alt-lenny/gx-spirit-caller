@@ -1,6 +1,9 @@
-extern void func_02094688(int a, int b, int c);
+#include "game/file_system.h"
 
-int FSi_ReadMemoryCore(int a0, int a1, int a2, int a3) {
-    func_02094688(a2, a1, a3);
-    return 0;
+extern void func_02094688(const void *src, void *dst, unsigned int size); /* copies bytes */
+
+/* Reads a table that was loaded to memory: `offset` is its address. */
+int FSi_ReadMemoryCore(FSArchive *archive, void *dst, unsigned int offset, int size) {
+    func_02094688((const void *)offset, dst, size);
+    return FS_RESULT_OK;
 }

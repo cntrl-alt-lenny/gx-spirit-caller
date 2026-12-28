@@ -1,31 +1,26 @@
-extern char data_020ffaac[];
-extern char data_020ffaa0[];
-extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
-extern int DArray_FindIndex(int *p, void *a1, int (*a2)(void *, void *), int a3, int a5);
-extern void DArray_AppendItem(void *self, void *val);
-extern void func_02053d88(void *self, void *arg1, int idx);
+#include "../game/buddy_service.h"
 
-typedef struct {
-    void **items;                     /* +0x0 */
-    void *ctx;                        /* +0x4 */
-    char pad8[4];                     /* +0x8 */
-    int (*cb)(void *param1, void *ctx); /* +0xc */
-    int (*a2)(void *, void *);                           /* +0x10 */
-} Self02054568;
+extern char gGsHashTableAssertText[];
+extern char gGsHashFileName[];
 
-void GsHash_SetItem(Self02054568 *self, void *param1) {
-    int slot;
-    int result;
+/* Adds a copy of the item, or replaces the one with the same key. */
+void GsHash_SetItem(HashTable *table, void *item) {
+    int bucket;
+    int index;
 
-    if (self == 0) Assert_Fail(data_020ffaac, data_020ffaa0, 0, 0x71);
-    if (self == 0) return;
+    if (table == 0) {
+        Assert_Fail(gGsHashTableAssertText, gGsHashFileName, 0, 0x71);
+    }
+    if (table == 0) {
+        return;
+    }
 
-    slot = self->cb(param1, self->ctx);
+    bucket = table->hash(item, table->bucketCount);
 
-    result = DArray_FindIndex((int *)self->items[slot], param1, self->a2, 0, 0);
-    if (result == -1) {
-        DArray_AppendItem(self->items[slot], param1);
+    index = DArray_FindIndex(table->buckets[bucket], item, table->compare, 0, 0);
+    if (index == -1) {
+        DArray_AppendItem(table->buckets[bucket], item);
     } else {
-        func_02053d88(self->items[slot], param1, result);
+        DArray_ReplaceItem(table->buckets[bucket], item, index);
     }
 }

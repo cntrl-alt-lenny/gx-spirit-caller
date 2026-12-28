@@ -21,7 +21,7 @@
 enum { PLAYER_SELF, PLAYER_OPPONENT, PLAYERS };
 
 /* A loaded set of sprites. */
-typedef struct {
+typedef struct SpriteSheet {
     int paletteSlot;
     int pictureOffset;
     AnimationBank *animationBank;
@@ -397,12 +397,12 @@ extern int Wh_GetState(void);                 /* the state of the wireless part,
 extern void Wh_SetGameInfo(const void *info, int open);
 
 /* The six give back the banks of video memory that GX_SetBankForBG and the others took. */
-extern int func_0208ced4(void);
-extern int func_0208cee8(void);
-extern int func_0208cefc(void);
-extern int func_0208cf20(void);
-extern int func_0208cf44(void);
-extern int func_0208cf58(void);
+extern int Vram_ResetTexturePaletteBanks(void);
+extern int Vram_ResetTextureBanks(void);
+extern int Vram_ResetObjExtPaletteBanks(void);
+extern int Vram_ResetBgExtPaletteBanks(void);
+extern int Vram_ResetObjBanks(void);
+extern int Vram_ResetBgBanks(void);
 
 /* Either kind of connection. */
 extern void Link_SetKind(int kind);            /* LINK_KIND_... */
@@ -415,10 +415,10 @@ extern int Link_Send(int channel, void *data, int size);  /* sends */
 extern int Link_Receive(int channel, void *out);            /* receives */
 
 /* What the duel has to know about both players: the first index is the player's place there. */
-extern s8 data_02104c78[PLAYERS];               /* the language of the next */
-extern char data_02104c7a[PLAYERS][26];       /* names */
-extern char data_02104c94[26];                  /* data_02104c7a[1] */
-extern int data_02104cec[PLAYERS];              /* 0 here, 2 on the other console */
+extern s8 gSharedState_NameLanguages[PLAYERS];               /* the language of the next */
+extern char gSharedState_PlayerNames[PLAYERS][26];       /* names */
+extern char gSharedState_Player1Name[26];                  /* gSharedState_PlayerNames[1] */
+extern int gDuelPlayerControls[PLAYERS];              /* 0 here, 2 on the other console */
 typedef struct {
     u32 count;
     u32 extraCount;
@@ -428,16 +428,16 @@ typedef struct {
     u16 sideCards[1];
     char unkCC[0x3c];
 } Deck;                                         /* 0x108 bytes */
-extern Deck data_02104cf8[PLAYERS];
+extern Deck gDuelDecks[PLAYERS];
 extern void Duel_SetDeck(int player, const void *source);   /* a deck for the duel */
 extern void Duel_GetDeck(int player, void *destination);
 extern int Recipe_Load(int group, int index, char *recipe);   /* a recipe for a packet */
 
 /* Parts of the saved game that the code reaches by their own addresses. The one without
  * a size gives the order of loads that the original has. */
-extern char data_02105989[];                    /* gSave.name */
+extern char gSave_Name[];                    /* gSave.name */
 extern u8 data_02105a4c[];                      /* .deckNameLanguage and the deck behind it */
-extern char data_02105a4d[];                    /* .deckName */
+extern char gSave_DeckName[];                    /* .deckName */
 extern Deck data_02105a68;                      /* the deck */
 extern struct {
     char pad00[0x52];
@@ -445,8 +445,8 @@ extern struct {
     u32 experience;
     u16 wifiLevel;
 } data_0210594c[];
-typedef struct WifiUserRecord WifiUserRecord;
-extern WifiUserRecord data_02105b70;               /* for the Wi-Fi library */
+typedef struct DwcUserData WifiUserRecord;
+extern WifiUserRecord gSave_DwcUserData;               /* for the Wi-Fi library */
 /* Where scenes leave results for others, at the end of gSharedState. */
 extern struct { char pad00[0x60]; u16 newCard; } data_02104dac;
 extern struct { char pad00[0x68]; u16 wifiExperience, experience, points; } data_02104eac;
@@ -455,7 +455,7 @@ extern int Save_Write(void);                 /* saves the game */
 extern int Save_HasError(void);                 /* not 0: that did not work */
 extern int Save_ReadFriends(Friend *friends);      /* loads the friends */
 extern int Save_WriteFriends(Friend *friends);      /* saves them */
-extern int func_02007218(void);                 /* the next number for Friend.lastMet */
+extern int Save_NextLastMetNumber(void);                 /* the next number for Friend.lastMet */
 extern void DWC_CreateExchangeToken(WifiUserRecord *userData, FriendKey *key);
 extern int DWC_IsEqualFriendData(const void *left, const void *right);
 
@@ -466,7 +466,7 @@ extern int Card_GetOwnedCount(int id);             /* how many the player has */
 #define MAX_COPIES 3
 extern void Card_Give(int id, int count); /* gives it to the player */
 extern void Card_Take(int id, int count); /* takes it away */
-extern void func_0202bc24(int card, int enabled);
+extern void Card_SetOldGameTradeMark(int card, int enabled);
 extern void *Card_LoadSmallPicture(int id);           /* loads its small picture; 0: the colours */
 extern int Card_GetPasswordPrice(int card);             /* its price */
 #define OLD_GAME_PRICE(card) (Card_GetPasswordPrice(card) * 7 / 10)
@@ -474,8 +474,8 @@ extern int Card_GetPasswordPrice(int card);             /* its price */
 /* The page with the text of a card, on two layers. */
 extern int *CardText_GetState(void);                /* is it shown? then the card */
 extern void CardText_Init(int background, int foreground);  /* sets it up */
-extern int func_0202c9a0(void);                 /* there is a card */
-extern int func_0202c9b0(void);                 /* is it shown? */
+extern int CardText_IsEnabled(void);                 /* there is a card */
+extern int CardText_IsVisible(void);                 /* is it shown? */
 extern void CardText_SetVisible(int active);           /* shows or hides it */
 extern void CardText_SetCard(int id);            /* the text of this card */
 extern int CardText_HasMore(void);                 /* is there more text? */
@@ -526,7 +526,7 @@ extern int Ov004_CloseUpperScreen(void);
 /* The two panels on the upper screen, with name, level and picture. */
 extern void Ov004_OpenPanel(int player);
 extern void Ov004_ClosePanel(int player);
-extern void func_ov004_021ce1ec(void);          /* draws them */
+extern void Ov004_DrawPlayerPanels(void);          /* draws them */
 extern void Ov004_LoadPanelText(int index, char *text);
 extern void Ov004_DrawPanelText(int x, int y, int index);
 

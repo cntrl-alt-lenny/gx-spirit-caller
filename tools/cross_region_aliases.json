@@ -1,7 +1,7 @@
 [
   {
     "module": "main",
-    "name": "data_02102c64",
+    "name": "gRandom",
     "addr": "0x02102c64",
     "eur_kind": "bss",
     "usa_kind": "bss",
@@ -33,7 +33,7 @@
   },
   {
     "module": "main",
-    "name": "data_0219b2d4",
+    "name": "gWifiSession",
     "addr": "0x0219b2d4",
     "eur_kind": "bss",
     "usa_kind": "bss",
@@ -41,7 +41,7 @@
   },
   {
     "module": "main",
-    "name": "data_0219b2fc",
+    "name": "gSoundWaveArcEntries",
     "addr": "0x0219b2fc",
     "eur_kind": "bss",
     "usa_kind": "bss",
@@ -49,7 +49,7 @@
   },
   {
     "module": "main",
-    "name": "data_0219c408",
+    "name": "gSoundEntries_Last",
     "addr": "0x0219c408",
     "eur_kind": "bss",
     "usa_kind": "bss",
@@ -65,7 +65,7 @@
   },
   {
     "module": "main",
-    "name": "data_0219d9a8",
+    "name": "gSoundStreamChannelsUsed",
     "addr": "0x0219d9a8",
     "eur_kind": "bss",
     "usa_kind": "bss",
@@ -81,7 +81,7 @@
   },
   {
     "module": "main",
-    "name": "data_0219d9f4",
+    "name": "gDwcNetCheck_AcceptsFailures",
     "addr": "0x0219d9f4",
     "eur_kind": "bss",
     "usa_kind": "bss",
@@ -89,7 +89,7 @@
   },
   {
     "module": "main",
-    "name": "data_0219e3f4",
+    "name": "gGsAvailabilityHostOverride",
     "addr": "0x0219e3f4",
     "eur_kind": "bss",
     "usa_kind": "bss",
@@ -97,7 +97,7 @@
   },
   {
     "module": "main",
-    "name": "data_0219e434",
+    "name": "gGsGameName",
     "addr": "0x0219e434",
     "eur_kind": "bss",
     "usa_kind": "bss",
@@ -113,7 +113,7 @@
   },
   {
     "module": "main",
-    "name": "data_0219ef10",
+    "name": "gCPS_StopMaintenance",
     "addr": "0x0219ef10",
     "eur_kind": "bss",
     "usa_kind": "bss",
@@ -121,7 +121,7 @@
   },
   {
     "module": "main",
-    "name": "data_021a1938",
+    "name": "gG3dGlobal_LightVectors",
     "addr": "0x021a1938",
     "eur_kind": "bss",
     "usa_kind": "bss",
@@ -129,7 +129,7 @@
   },
   {
     "module": "main",
-    "name": "data_021a6300",
+    "name": "gGxDisplayMode",
     "addr": "0x021a6300",
     "eur_kind": "bss",
     "usa_kind": "bss",
@@ -137,7 +137,7 @@
   },
   {
     "module": "main",
-    "name": "data_021a63c0",
+    "name": "gOsLastThreadId",
     "addr": "0x021a63c0",
     "eur_kind": "bss",
     "usa_kind": "bss",
@@ -145,7 +145,7 @@
   },
   {
     "module": "main",
-    "name": "data_021a6630",
+    "name": "gOsiExceptionUserHandler",
     "addr": "0x021a6630",
     "eur_kind": "bss",
     "usa_kind": "bss",
@@ -153,7 +153,7 @@
   },
   {
     "module": "main",
-    "name": "data_021a66c0",
+    "name": "gOSi_IsTickInitialised",
     "addr": "0x021a66c0",
     "eur_kind": "bss",
     "usa_kind": "bss",
@@ -161,7 +161,7 @@
   },
   {
     "module": "main",
-    "name": "data_021a832c",
+    "name": "gFsArm7OverlayTable",
     "addr": "0x021a832c",
     "eur_kind": "bss",
     "usa_kind": "bss",
@@ -169,7 +169,7 @@
   },
   {
     "module": "main",
-    "name": "data_021a83e0",
+    "name": "gPmWakeCallbackList",
     "addr": "0x021a83e0",
     "eur_kind": "bss",
     "usa_kind": "bss",
@@ -177,7 +177,7 @@
   },
   {
     "module": "main",
-    "name": "data_021a9880",
+    "name": "gMbGameInfoBeacon",
     "addr": "0x021a9880",
     "eur_kind": "bss",
     "usa_kind": "bss",
@@ -201,7 +201,7 @@
   },
   {
     "module": "ov002",
-    "name": "data_ov002_022cd310",
+    "name": "gOv002_Summon_List",
     "addr": "0x022cd310",
     "eur_kind": "bss",
     "usa_kind": "bss",
@@ -209,7 +209,7 @@
   },
   {
     "module": "ov002",
-    "name": "data_ov002_022cd444",
+    "name": "gOv002_BattleSides_Type",
     "addr": "0x022cd444",
     "eur_kind": "bss",
     "usa_kind": "bss",
@@ -217,7 +217,7 @@
   },
   {
     "module": "ov002",
-    "name": "data_ov002_022cf18c",
+    "name": "gOv002_Duel_FailedDraw",
     "addr": "0x022cf18c",
     "eur_kind": "bss",
     "usa_kind": "bss",
@@ -233,7 +233,7 @@
   },
   {
     "module": "ov002",
-    "name": "data_ov002_022cf1a2",
+    "name": "gOv002_Duel_BattlePosition",
     "addr": "0x022cf1a2",
     "eur_kind": "bss",
     "usa_kind": "bss",
@@ -241,7 +241,7 @@
   },
   {
     "module": "ov002",
-    "name": "data_ov002_022cf1ac",
+    "name": "gOv002_Duel_SlotFlags",
     "addr": "0x022cf1ac",
     "eur_kind": "bss",
     "usa_kind": "bss",
@@ -249,7 +249,7 @@
   },
   {
     "module": "ov002",
-    "name": "data_ov002_022d0f2c",
+    "name": "gOv002_DuelScene",
     "addr": "0x022d0f2c",
     "eur_kind": "bss",
     "usa_kind": "bss",
@@ -273,7 +273,7 @@
   },
   {
     "module": "ov002",
-    "name": "data_ov002_022d1a9c",
+    "name": "gOv002_ActionMenu",
     "addr": "0x022d1a9c",
     "eur_kind": "bss",
     "usa_kind": "bss",
@@ -345,7 +345,7 @@
   },
   {
     "module": "ov006",
-    "name": "data_ov006_0224f2e8",
+    "name": "gOv006_LimitListScene",
     "addr": "0x0224f2e8",
     "eur_kind": "bss",
     "usa_kind": "bss",
@@ -361,7 +361,7 @@
   },
   {
     "module": "ov006",
-    "name": "data_ov006_0225df3c",
+    "name": "gOv006_Popup",
     "addr": "0x0225df3c",
     "eur_kind": "bss",
     "usa_kind": "bss",
@@ -409,7 +409,7 @@
   },
   {
     "module": "ov008",
-    "name": "data_ov008_021b2680",
+    "name": "gOv008_PathPack",
     "addr": "0x021b2680",
     "eur_kind": "data",
     "usa_kind": "bss",
@@ -473,7 +473,7 @@
   },
   {
     "module": "ov011",
-    "name": "data_ov011_021d3f20",
+    "name": "gOv011_PathKitaArukiAtari",
     "addr": "0x021d3f20",
     "eur_kind": "data",
     "usa_kind": "bss",
@@ -481,7 +481,7 @@
   },
   {
     "module": "ov011",
-    "name": "data_ov011_021d3fcc",
+    "name": "gOv011_PathFaceIcon",
     "addr": "0x021d3fcc",
     "eur_kind": "data",
     "usa_kind": "bss",
@@ -489,7 +489,7 @@
   },
   {
     "module": "ov011",
-    "name": "data_ov011_021d4000",
+    "name": "gOv011_MapScene",
     "addr": "0x021d4000",
     "eur_kind": "bss",
     "usa_kind": "bss",
@@ -641,7 +641,7 @@
   },
   {
     "module": "ov022",
-    "name": "data_ov022_021aba18",
+    "name": "gOv022_GameOverCellPath",
     "addr": "0x021aba18",
     "eur_kind": "data",
     "usa_kind": "bss",

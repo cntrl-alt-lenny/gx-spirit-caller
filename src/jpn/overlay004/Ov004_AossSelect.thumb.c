@@ -1,7 +1,7 @@
 #pragma thumb on
 #include "ov004_aoss.h"
 
-extern int SOC_Poll(AossPoll *fds, int count, u64 timeout);
+extern int SOC_Poll(AossPoll *fds, unsigned int count, long long timeout);
 
 /* select, for one readable socket: polls it for the time given in seconds and
  * microseconds. */

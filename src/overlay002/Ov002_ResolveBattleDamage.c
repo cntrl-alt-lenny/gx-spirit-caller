@@ -3,14 +3,14 @@
 
 extern Ov002BattleDamage gOv002_BattleDamage[];
 extern int Ov002_GetSlotEffectValue(int player, int slot, int effectId);
-extern int func_ov002_021badb0(Ov002BattleCard *card);
+extern int Ov002_IsBattleCardEffectEnabled(Ov002BattleCard *card);
 extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
 extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
 extern int Ov002_QueueDestroyCardInBattleBuffer(DestructionRequest *card, int idx);
 extern int Ov002_QueueLoseLifePointsByEffect(int side, int amount, int check, int card);
 extern void Ov002_ApplyBattleDamage(Ov002BattleDamage *damage);
-extern void func_ov002_021e2b3c(void);
-extern void func_ov002_021e2c5c(void);
+extern void Ov002_BeginEventGroup(void);
+extern void Ov002_EndEventGroup(void);
 extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
 extern void Ov002_RecordEvent(int event, u32 details);
 
@@ -27,7 +27,7 @@ int Ov002_ResolveBattleDamage(int player) {
         if (BATTLE.shortRoute == 0) {
             DamageEvent event;
 
-            func_ov002_021e2b3c();
+            Ov002_BeginEventGroup();
             for (i = 0; i < 2; i++) {
                 u32 amount = BATTLE.damage[i].amount;
 
@@ -43,7 +43,7 @@ int Ov002_ResolveBattleDamage(int player) {
                     Ov002_RecordEvent(EVENT_BEFORE_DAMAGE, event.packed);
                 }
             }
-            func_ov002_021e2c5c();
+            Ov002_EndEventGroup();
         }
         DUEL.battleStepState++;
         return 0;
@@ -53,10 +53,10 @@ int Ov002_ResolveBattleDamage(int player) {
         return 0;
 
     case 2:
-        func_ov002_021e2b3c();
+        Ov002_BeginEventGroup();
         switch (attacker->id) {
         case SATELLITE_CANNON:
-            if (func_ov002_021badb0(attacker)) {
+            if (Ov002_IsBattleCardEffectEnabled(attacker)) {
                 Ov002_QueueRemoveSlotEffect(player, BATTLE.slot, SATELLITE_CANNON, 1);
             }
             break;
@@ -99,7 +99,7 @@ int Ov002_ResolveBattleDamage(int player) {
                 Ov002_QueueLoseLifePointsByEffect(1 - effectPlayer, amount, 1, 0x1589);
             }
         }
-        if (BATTLE.direct == 0 && func_ov002_021badb0(target)) {
+        if (BATTLE.direct == 0 && Ov002_IsBattleCardEffectEnabled(target)) {
             switch (target->id) {
             case BERSERK_GORILLA:
                 if (target->mode != 0) {
@@ -128,7 +128,7 @@ int Ov002_ResolveBattleDamage(int player) {
                 break;
             }
         }
-        func_ov002_021e2c5c();
+        Ov002_EndEventGroup();
         DUEL.battleStepState++;
         return 0;
     }

@@ -1,7 +1,7 @@
 #include "game/ov002_effect_steps.h"
 
-extern int Ov002_CountFreeMonsterZones(int);
-extern int Ov002_CanSpecialSummon(int);
+extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_CanSpecialSummon(int a);
 extern void Ov002_RequestGraveCardChoice(int player, int effectId, int filter);
 extern int Ov002_FindInGrave(int player, int copy);
 

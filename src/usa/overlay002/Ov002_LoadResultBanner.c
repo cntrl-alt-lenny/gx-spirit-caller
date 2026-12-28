@@ -5,10 +5,11 @@
 
 typedef struct { char pad[0xb88]; int mode; } GameState;
 extern GameState gSharedState;
-extern s8 data_ov002_022cca44[], data_ov002_022cca48[], data_ov002_022cca50[],
-        data_ov002_022cca70[], data_ov002_022cca78[];
+extern s8 gOv002_ResultBannerSuffix1[], gOv002_ResultBannerSuffix2[], gOv002_PuzzleResultPathFormat[],
+        gOv002_ResultDrawSuffix[], gOv002_MatchResultPathFormat[];
 extern void *File_Load(const char *path, int alignment, int group);
-extern void *GraphicsFile_GetSpriteTiles(void *file);
+struct GraphicsFile;
+extern void *GraphicsFile_GetSpriteTiles(struct GraphicsFile *file);
 extern void Task_Invoke(void *block);
 
 void Ov002_LoadResultBanner(Ov002StatusPanel *self, int result, int unused2) {
@@ -22,27 +23,27 @@ void Ov002_LoadResultBanner(Ov002StatusPanel *self, int result, int unused2) {
     if (gSharedState.mode == 3) {
         switch (result) {
         case 1:
-            suffix = data_ov002_022cca44;
+            suffix = gOv002_ResultBannerSuffix1;
             break;
         case 2:
         case 3:
-            suffix = data_ov002_022cca48;
+            suffix = gOv002_ResultBannerSuffix2;
             break;
         }
-        OS_SPrintf(name, data_ov002_022cca50, suffix);
+        OS_SPrintf(name, gOv002_PuzzleResultPathFormat, suffix);
     } else {
         switch (result) {
         case 1:
-            suffix = data_ov002_022cca44;
+            suffix = gOv002_ResultBannerSuffix1;
             break;
         case 2:
-            suffix = data_ov002_022cca48;
+            suffix = gOv002_ResultBannerSuffix2;
             break;
         case 3:
-            suffix = data_ov002_022cca70;
+            suffix = gOv002_ResultDrawSuffix;
             break;
         }
-        OS_SPrintf(name, data_ov002_022cca78, suffix);
+        OS_SPrintf(name, gOv002_MatchResultPathFormat, suffix);
     }
     task = File_Load((char *)name, 4, 0);
     src = GraphicsFile_GetSpriteTiles(task);

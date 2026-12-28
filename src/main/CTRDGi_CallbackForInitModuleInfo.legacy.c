@@ -1,11 +1,11 @@
-extern void func_02093bfc(void);
-extern unsigned short data_021a9938;
+extern void OS_HaltForever(void);
+extern unsigned short gCtrdgInitState;
 
 void CTRDGi_CallbackForInitModuleInfo(int unused, int x) {
     int masked = x & 0x3f;
     if (masked == 1) {
-        data_021a9938 = 1;
+        gCtrdgInitState = 1;
         return;
     }
-    func_02093bfc();
+    OS_HaltForever();
 }

@@ -8,6 +8,9 @@ enum {
     TEXT_TO_CARD = TEXT_MENU_FIRST + 6,         /* "To %s": the first card of a section */
     TEXT_RELATED_CARDS, TEXT_MARK_ON, TEXT_MARK_OFF
 };
+/* TEXT_MARK_OFF or TEXT_MARK_ON; the first text has to be added at the end to match. */
+#define MARK_TEXT(mark) \
+    (((mark) ? TEXT_MARK_OFF - TEXT_MENU_FIRST : TEXT_MARK_ON - TEXT_MENU_FIRST) + TEXT_MENU_FIRST)
 
 /* The frame of the text is made of nine tiles. The last column and the last row cover a part of
  * those before them when the size is not a number of whole tiles. */
@@ -73,10 +76,10 @@ int Ov006_DrawPopupHelp(Popup *popup) {
                 if (index == menu->columns * menu->rows) {
                     number = TEXT_RELATED_CARDS;
                 } else {
-                    number = (popup->mark ? 9 : 8) + TEXT_MENU_FIRST;
+                    number = MARK_TEXT(popup->mark);
                 }
             } else {
-                number = (popup->mark ? 9 : 8) + TEXT_MENU_FIRST;
+                number = MARK_TEXT(popup->mark);
             }
         } else {
             number = menu->texts[index];

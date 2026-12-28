@@ -1,12 +1,12 @@
-extern unsigned short data_020c3188[];
-extern int data_021a6344;
-extern int data_021a6340;
-extern int func_0208ced4(void);
+extern unsigned short gGxTexPlttStartAddrs[];
+extern int gGxTexPlttLoadBank;
+extern int gGxTexPlttLoadAddress;
+extern int Vram_ResetTexturePaletteBanks(void);
 
 void GX_BeginLoadTexPltt(void) {
-    int result = func_0208ced4();
+    int result = Vram_ResetTexturePaletteBanks();
     int idx = result >> 4;
 
-    data_021a6344 = result;
-    data_021a6340 = data_020c3188[idx] << 12;
+    gGxTexPlttLoadBank = result;
+    gGxTexPlttLoadAddress = gGxTexPlttStartAddrs[idx] << 12;
 }

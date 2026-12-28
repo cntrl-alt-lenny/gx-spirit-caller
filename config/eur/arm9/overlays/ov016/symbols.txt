@@ -70,7 +70,7 @@ Ov016_FreeFriendInfo kind:function(arm,size=0x84) addr:0x021b7fbc
 Ov016_AddFriendSprites kind:function(arm,size=0x2a4) addr:0x021b8040
 Ov016_UpdateFriendInfo kind:function(arm,size=0xbc) addr:0x021b82e4
 Ov016_DrawFriendInfo kind:function(arm,size=0x3d4) addr:0x021b83a0
-func_ov016_021b8774 kind:function(arm,size=0x1d8) addr:0x021b8774
+Ov016_LoadFriendPictures kind:function(arm,size=0x1d8) addr:0x021b8774
 Ov016_LoadFace kind:function(arm,size=0xe4) addr:0x021b894c
 Ov016_LoadHair kind:function(arm,size=0xe0) addr:0x021b8a30
 Ov016_LoadClothes kind:function(arm,size=0xe4) addr:0x021b8b10
@@ -136,7 +136,7 @@ gOv016_CountFormat kind:data(any) addr:0x021b939c
 gOv016_PathRosterSitaBg kind:data(any) addr:0x021b93a4
 gOv016_PathTomodatiBarBg kind:data(any) addr:0x021b93c8
 gOv016_PathTomodatiBar kind:data(any) addr:0x021b93ec
-data_ov016_021b940c kind:data(any) addr:0x021b940c
+gOv016_FriendSpriteFiles kind:data(any) addr:0x021b940c
 gOv016_PathNameBar kind:data(any) addr:0x021b941c
 gOv016_PathLevelBar kind:data(any) addr:0x021b9438
 gOv016_NumberFormat kind:data(any) addr:0x021b9454

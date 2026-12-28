@@ -1,16 +1,16 @@
 #include "game/ov002_effect_steps.h"
 
-extern int Ov002_ReturnSlotToHand(int, int, int);
-extern int Ov002_ResolveDestroyFittingSlots(void *effect, int);
-extern int Ov002_ResolveLifePointChanges(void *effect, int);
-extern int Ov002_ResolveDrawCards(void *effect, int);
-extern int func_ov002_0221a798(void *, int);
-extern int func_ov002_0221b6d4(void *effect);
-extern int Ov002_ResolveChangeFittingTargetPosition(void *effect);
-extern int Ov002_ResolveSetTargetFaceDownDefence(void *effect, int);
-extern int func_ov002_0222623c(void *effect);
+extern int Ov002_ReturnSlotToHand(Ov002Effect *effect, int player, int slot);
+extern int Ov002_ResolveDestroyFittingSlots(Ov002Effect *effect, Ov002Effect *unusedPrevious);
+extern int Ov002_ResolveLifePointChanges(Ov002Effect *effect, Ov002Effect *unusedPrevious);
+extern int Ov002_ResolveDrawCards(Ov002Effect *effect, Ov002Effect *unusedPrevious);
+extern int func_ov002_0221a798(Ov002Effect *, Ov002Effect *previous);
+extern int func_ov002_0221b6d4(Ov002Effect *effect);
+extern int Ov002_ResolveChangeFittingTargetPosition(Ov002Effect *effect);
+extern int Ov002_ResolveSetTargetFaceDownDefence(Ov002Effect *effect, Ov002Effect *unusedPrevious);
+extern int Ov002_ResolveApplyEffectToOpponent(Ov002Effect *effect);
 
-int Ov002_ResolveSpiritReturnOrEffect(Ov002Effect *effect, int previous) {
+int Ov002_ResolveSpiritReturnOrEffect(Ov002Effect *effect, Ov002Effect *previous) {
     if (effect->category == 1 && effect->event == 5) {
         int side = effect->player;
         int slot = effect->slot;
@@ -18,7 +18,7 @@ int Ov002_ResolveSpiritReturnOrEffect(Ov002Effect *effect, int previous) {
         if (effect->copy != COPY(card->card)) {
             return 0;
         }
-        Ov002_ReturnSlotToHand((int)effect, side, slot);
+        Ov002_ReturnSlotToHand(effect, side, slot);
         return 0;
     }
     switch (effect->id) {
@@ -33,7 +33,7 @@ int Ov002_ResolveSpiritReturnOrEffect(Ov002Effect *effect, int previous) {
     case 0x1503:
         return Ov002_ResolveChangeFittingTargetPosition(effect);
     case 0x1504:
-        return func_ov002_0222623c(effect);
+        return Ov002_ResolveApplyEffectToOpponent(effect);
     case 0x1506:
         return Ov002_ResolveLifePointChanges(effect, previous);
     case 0x1526:

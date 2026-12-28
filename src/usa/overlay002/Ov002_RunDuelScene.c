@@ -5,16 +5,16 @@ typedef struct {
     int stepFrame;
 } StepState;
 
-extern StepState data_ov002_022d0e4c;
-extern StepFn data_ov002_022cb904[];
+extern StepState gOv002_DuelScene;
+extern StepFn gOv002_DuelSceneSteps[];
 
 int Ov002_RunDuelScene(void) {
-    StepFn step = data_ov002_022cb904[data_ov002_022d0e4c.index];
+    StepFn step = gOv002_DuelSceneSteps[gOv002_DuelScene.index];
 
     if (step != 0) {
         if (step() != 0) {
-            data_ov002_022d0e4c.index++;
-            data_ov002_022d0e4c.stepFrame = 0;
+            gOv002_DuelScene.index++;
+            gOv002_DuelScene.stepFrame = 0;
         }
         return 0;
     }

@@ -4,17 +4,17 @@ typedef struct list_node_3 {
     struct list_node_3 *next;
 } list_node_3_t;
 
-extern list_node_3_t *data_021a6674;  /* head */
-extern list_node_3_t *data_021a6678;  /* tail */
+extern list_node_3_t *gSndPendingCommandHead;  /* head */
+extern list_node_3_t *gSndCommandListTail;  /* tail */
 
 void SND_PushCommand(list_node_3_t *command) {
     int saved = OS_DisableIrq();
-    if (data_021a6678 == 0) {
-        data_021a6678 = command;
-        data_021a6674 = command;
+    if (gSndCommandListTail == 0) {
+        gSndCommandListTail = command;
+        gSndPendingCommandHead = command;
     } else {
-        data_021a6678->next = command;
-        data_021a6678 = command;
+        gSndCommandListTail->next = command;
+        gSndCommandListTail = command;
     }
     command->next = 0;
     OS_RestoreIrq(saved);

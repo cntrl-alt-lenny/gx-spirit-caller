@@ -79,17 +79,17 @@ typedef struct {
     } u;
 } Globals;
 
-extern Globals data_0218cae8;
+extern Globals gTextureVram;
 extern Queue data_0218fbe8;
 extern Node_0200fb18 *TextureVram_FindReusableTexture(Query_0200fb18 *query);
 extern Node_0200fd1c *TextureVram_FindReusablePalette(Query_0200fd1c *query);
 extern int TextureVram_AcquireBlock(void *arg, Node *node, int kind, int locked, int skip);
 extern u32 TextureVram_FindTextureSpace(Query *q);
 extern u32 TextureVram_FindPaletteSpace(Query_0200fd1c *q);
-extern void func_02010e98(void);
+extern void TextureVram_FatalErrorStub(void);
 
 int TextureVram_ProcessUpload(void) {
-    Globals *g = &data_0218cae8;
+    Globals *g = &gTextureVram;
     Entry *e;
 
     if (data_0218fbe8.count == 0) {
@@ -127,7 +127,7 @@ int TextureVram_ProcessUpload(void) {
                             addr = TextureVram_FindTextureSpace((Query *)item);
                         }
                         if (addr == 0x80000) {
-                            func_02010e98();
+                            TextureVram_FatalErrorStub();
                             for (;;) {
                             }
                         }
@@ -179,7 +179,7 @@ int TextureVram_ProcessUpload(void) {
                             addr = TextureVram_FindPaletteSpace(item);
                         }
                         if (addr == 0x80000) {
-                            func_02010e98();
+                            TextureVram_FatalErrorStub();
                             for (;;) {
                             }
                         }

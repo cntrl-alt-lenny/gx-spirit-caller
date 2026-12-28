@@ -1,6 +1,6 @@
 #include "game/ov002_command.h"
 
-extern void func_ov002_021c31d4(int player);
+extern void Ov002_SwapDeckAndGrave(int player);
 extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
 
 void Ov002_CommandSwapDecksAndGraves(void) {
@@ -8,8 +8,8 @@ void Ov002_CommandSwapDecksAndGraves(void) {
 
     switch (COMMAND_QUEUE.step) {
     case 0:
-        func_ov002_021c31d4(0);
-        func_ov002_021c31d4(1);
+        Ov002_SwapDeckAndGrave(0);
+        Ov002_SwapDeckAndGrave(1);
         COMMAND_QUEUE.step++;
         break;
     case 1:

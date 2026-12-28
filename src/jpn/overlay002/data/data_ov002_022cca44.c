@@ -6,4 +6,4 @@
  * automatically; no `__attribute__((section))` needed.
  */
 
-int data_ov002_022cca44 = 0x6e6977;
+int gOv002_ResultBannerSuffix1 = 0x6e6977;

@@ -1,6 +1,6 @@
 #include "game/ov002_effect_steps.h"
 
-extern int Ov002_StartOptionalActivation(Ov002Effect *effect, void *previous);
+extern int Ov002_StartOptionalActivation(Ov002Effect *effect, Ov002Effect *previous);
 
 int Ov002_StartOptionalExtraAttack(Ov002Effect *effect, Ov002Effect *previous) {
     int result = Ov002_StartOptionalActivation(effect, previous);

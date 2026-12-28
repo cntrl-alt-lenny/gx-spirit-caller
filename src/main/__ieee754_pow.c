@@ -13,7 +13,7 @@
 typedef unsigned int u32;
 #define HI(x) (((int *)&(x))[1])
 #define LO(x) (((u32 *)&(x))[0])
-extern double func_020b005c(double value);
+extern double Runtime_AbsoluteDouble(double value);
 extern double _dadd(double, double);
 extern double _dsub(double, double);
 extern double _dmul(double, double);
@@ -22,11 +22,11 @@ extern double _dsqrt(double);
 extern double scalbn(double, int);
 extern double _dflt(int x);
 extern double _f2d(float);
-extern double data_020c3b8c[2]; /* dp_h */
-extern double data_020c3b9c[2]; /* bp */
-extern double data_020c3bac[2]; /* dp_l */
-extern float data_02102838;
-extern int data_021aa460;
+extern double gPowLog2High[2]; /* dp_h */
+extern double gPowBreakpoints[2]; /* bp */
+extern double gPowLog2BaseLow[2]; /* dp_l */
+extern float gFloatNanBits;
+extern int gErrno;
 #define A(a,b) _dadd((a),(b))
 #define S(a,b) _dsub((a),(b))
 #define M(a,b) _dmul((a),(b))
@@ -63,7 +63,7 @@ double __ieee754_pow(double x, double y) {
   if(hy==0x40000000) return M(x,x);
   if(hy==0x3fe00000) { if(hx>=0) return _dsqrt(x); }
  }
- ax=func_020b005c(x);
+ ax=Runtime_AbsoluteDouble(x);
  if(lx==0) {
   if(ix==0x7ff00000 || ix==0 || ix==0x3ff00000) {
    z=ax;
@@ -75,7 +75,7 @@ double __ieee754_pow(double x, double y) {
    return z;
   }
  }
- if((((hx>>31)+1)|yisint)==0) { data_021aa460=33; return _f2d(data_02102838); }
+ if((((hx>>31)+1)|yisint)==0) { gErrno=33; return _f2d(gFloatNanBits); }
 
  if(iy>0x41e00000) {
   if(iy>0x43f00000) {
@@ -101,11 +101,11 @@ double __ieee754_pow(double x, double y) {
   else if(j<0xbb67a) k=1;
   else { k=0; n+=1; ix-=0x00100000; }
   HI(ax)=ix;
-  u=S(ax,data_020c3b9c[k]);
-  v=D(1.0,A(ax,data_020c3b9c[k]));
+  u=S(ax,gPowBreakpoints[k]);
+  v=D(1.0,A(ax,gPowBreakpoints[k]));
   ss=M(u,v); s_h=ss; LO(s_h)=0;
   t_h=0.0; HI(t_h)=((ix>>1)|0x20000000)+0x00080000+(k<<18);
-  t_l=S(ax,S(t_h,data_020c3b9c[k]));
+  t_l=S(ax,S(t_h,gPowBreakpoints[k]));
   s_l=M(v,S(S(u,M(s_h,t_h)),M(s_h,t_l)));
   s2=M(ss,ss);
   r=M(M(s2,s2),A(0.599999999999994648725,M(s2,A(0.428571428578550183776,M(s2,A(0.333333329818377434552,M(s2,A(0.272728123808534,M(s2,A(0.23066074577556175,M(0.20697501780033842,s2)))))))))));
@@ -118,10 +118,10 @@ double __ieee754_pow(double x, double y) {
   p_h=A(u,v); LO(p_h)=0;
   p_l=S(v,S(p_h,u));
   z_h=M(0.961796700954437255859,p_h);
-  z_l=A(data_020c3bac[k],A(M(-7.02846165095275826516e-9,p_h),M(0.96179669392597558481,p_l)));
+  z_l=A(gPowLog2BaseLow[k],A(M(-7.02846165095275826516e-9,p_h),M(0.96179669392597558481,p_l)));
   t=_dflt(n);
-  t1=A(t,A(A(z_h,z_l),data_020c3b8c[k])); LO(t1)=0;
-  t2=S(z_l,S(S(S(t1,t),data_020c3b8c[k]),z_h));
+  t1=A(t,A(A(z_h,z_l),gPowLog2High[k])); LO(t1)=0;
+  t2=S(z_l,S(S(S(t1,t),gPowLog2High[k]),z_h));
  }
 
  s=1.0;

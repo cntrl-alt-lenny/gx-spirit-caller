@@ -1,20 +1,17 @@
 /* FS_GetOverlayFileID: the archive and number of an overlay's file. */
-typedef struct {
-    void *archive;
-    unsigned int file;
-} FileId;
+#include <nitro/fs.h>
 
 typedef struct {
     char pad0[0x18];
     unsigned int file;
 } OverlayInfo;
 
-extern char data_021a8334[];    /* the archive of the game card */
+extern struct FSArchive gFsRomArchive; /* the archive of the game card */
 
-FileId FS_GetOverlayFileID(const OverlayInfo *info) {
-    FileId id;
+FsFileId FS_GetOverlayFileID(const OverlayInfo *info) {
+    FsFileId id;
 
-    id.archive = data_021a8334;
-    id.file = info->file;
+    id.archive = &gFsRomArchive;
+    id.fileId = info->file;
     return id;
 }

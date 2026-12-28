@@ -1,13 +1,14 @@
 #include "game/ov002_effect_steps.h"
 
-extern int Ov002_CountFreeMonsterZones(int);
-extern int Ov002_CanSpecialSummon(int);
-extern int Ov002_FindCard(int copy);
-extern int func_ov002_021c3608(int, int, int);
+extern int Ov002_CountFreeMonsterZones(int player);
+extern int Ov002_CanSpecialSummon(int player);
+extern u32 Ov002_FindCard(u32 copy);
+extern int Ov002_CanSpecialSummonFromRemoved(int player, int cardPlayer, int index);
 extern void func_ov002_0227adb8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 
+/* Special Summons the target if it is among the removed cards and may be summoned from there. */
 int Ov002_ResolveSummonRemovedTarget(Ov002Effect *effect) {
-    u32 result;
+    u32 location;
     int high;
     u16 index;
     int player;
@@ -20,13 +21,13 @@ int Ov002_ResolveSummonRemovedTarget(Ov002Effect *effect) {
         return 0;
     }
     if (effect->unk7 == 1) {
-        result = Ov002_FindCard(Ov002_GetTargetCopy(effect, 0));
-        player = (u8)result;
-        high = (u16)(result >> 16);
+        location = Ov002_FindCard(Ov002_GetTargetCopy(effect, 0));
+        player = (u8)location;
+        high = (u16)(location >> 16);
         index = high;
-        area = (u8)((u16)result >> 8);
+        area = (u8)((u16)location >> 8);
         if (area == REMOVED) {
-            if (func_ov002_021c3608(effect->player, player, index) != 0) {
+            if (Ov002_CanSpecialSummonFromRemoved(effect->player, player, index) != 0) {
                 func_ov002_0227adb8(effect->player, &DUEL.players[player & 1].removed[(u16)high], 1,
                         0);
             }

@@ -1,9 +1,11 @@
-extern char data_ov002_022ce288[];
-extern int Ov002_CanActivateWithDistinctChainIds(int a, int b);
-extern int Ov002_CanActivateSpecialSummonFromList(int effect, int b);
+#include "game/ov002_effect.h"
 
-int Ov002_CanActivateMiraculousRebirth(int a, int b) {
-    if (*(int *)(data_ov002_022ce288 + 0x484) + 1 < 4) return 0;
+extern char gOv002_Chain[];
+extern int Ov002_CanActivateWithDistinctChainIds(Ov002Effect *effect, Ov002Effect *previous);
+extern int Ov002_CanActivateSpecialSummonFromList(Ov002Effect *effect, Ov002Effect *unusedContext);
+
+int Ov002_CanActivateMiraculousRebirth(Ov002Effect *a, Ov002Effect *b) {
+    if (*(int *)(gOv002_Chain + 0x484) + 1 < 4) return 0;
     if (Ov002_CanActivateWithDistinctChainIds(a, b) == 0) return 0;
     return Ov002_CanActivateSpecialSummonFromList(a, b);
 }

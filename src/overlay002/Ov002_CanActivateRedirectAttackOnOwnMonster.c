@@ -1,8 +1,9 @@
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_battle.h"
 
+/* An opposing attack on a monster of the player's own, unless the previous link has the
+ * same card ID, whichever copy it is. */
 int Ov002_CanActivateRedirectAttackOnOwnMonster(Ov002Effect *effect, Ov002Effect *previous) {
-    Ov002CardWord *slot;
     int defendingPlayer;
     int defendingSlot;
 
@@ -10,29 +11,25 @@ int Ov002_CanActivateRedirectAttackOnOwnMonster(Ov002Effect *effect, Ov002Effect
         return 0;
     }
     if (effect->event != EVENT_ATTACK) {
-        goto fail;
+        goto no;
     }
     {
         int attackingPlayer = BATTLE.player;
         defendingPlayer = BATTLE.other;
         defendingSlot = BATTLE.otherSlot;
         if (attackingPlayer != (1 - effect->player)) {
-            goto fail;
+            goto no;
         }
         if (defendingPlayer != effect->player) {
-            goto fail;
+            goto no;
         }
     }
     if (defendingSlot > LAST_MONSTER_SLOT) {
-        goto fail;
+        goto no;
     }
-    slot = (Ov002CardWord *)(((char *)&DUEL) + (defendingPlayer & 1) * (int)sizeof(Ov002Player) +
-            defendingSlot *
-            (int)sizeof(Ov002Slot) + 0x30);
-
-    if (slot->id != 0) {
+    if (SLOT(defendingPlayer, defendingSlot).card.id != 0) {
         return 1;
     }
-fail:
+no:
     return 0;
 }

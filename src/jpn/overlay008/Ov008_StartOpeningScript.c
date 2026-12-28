@@ -6,8 +6,8 @@ void Ov008_StartOpeningScript(void) {
     const char *path;
     int i;
 
-    gOv008_Info.opening = Script_Open(data_020f86f8);
-    Script_Start((Script *)data_020f86f8);
+    gOv008_Info.opening = Script_Open(gPackOpeningScript);
+    Script_Start((Script *)gPackOpeningScript);
     ScriptObject_SetValue(Script_FindObject(gOv008_Info.opening, OBJECT_3D, 0), VALUE_PICTURE, 1);
     path = gOv008_PathNoCard;
     for (i = 0; i < CARDS_IN_PACK + 1; i++) {

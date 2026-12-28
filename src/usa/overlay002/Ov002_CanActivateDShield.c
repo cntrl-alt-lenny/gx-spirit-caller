@@ -1,37 +1,35 @@
-/* For the Destiny Hero slot, the first halfword tested must be zero and the next nonzero. */
-typedef struct {
-    unsigned short f0;
-    unsigned short b0 : 1;
-    unsigned short    : 5;
-    unsigned short kind : 6;
-} SelfCc98;
+#include "../game/ov002_effect_steps.h"
+#include "../game/ov002_battle.h"
 
-extern char gOv002_Battle[];
-extern unsigned short data_ov002_022cf0c2[];
-extern unsigned short data_ov002_022cf0c4[];
-extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Card_IsDestinyHero(int id);
+extern char gOv002_Duel_BattlePosition[];
 
-int Ov002_CanActivateDShield(SelfCc98 *self) {
-    int f4, f20, rowOff;
+/* An attack on the player's own face-up Destiny Hero in Attack Position. */
+int Ov002_CanActivateDShield(Ov002Effect *effect) {
+    int player, slot, row;
 
-    if (self->kind != 0x12)
-        goto ret0;
+    if (effect->event != EVENT_ATTACK) {
+        goto no;
+    }
 
-    f4 = *(int *)(gOv002_Battle + 4);
-    f20 = *(int *)(gOv002_Battle + 0x20);
-    if (f4 != self->b0 || *(int *)(gOv002_Battle + 8) != 0)
-        goto ret0;
+    player = BATTLE.other;
+    slot = BATTLE.otherSlot;
+    if (player != effect->player || BATTLE.direct != 0) {
+        goto no;
+    }
 
-    if (Card_IsDestinyHero(Ov002_GetSlotCardId(f4, f20)) == 0)
-        goto ret0;
+    if (Card_IsDestinyHero(Ov002_GetSlotCardId(player, slot)) == 0) {
+        goto no;
+    }
 
-    rowOff = (f4 & 1) * 0x868;
-    if (*(unsigned short *)((char *)data_ov002_022cf0c2 + rowOff + f20 * 20) != 0)
-        goto ret0;
-    if (*(unsigned short *)((char *)data_ov002_022cf0c4 + rowOff + f20 * 20) != 0)
+    row = PLAYER_OFFSET(player);
+    if (*(u16 *)(gOv002_Duel_BattlePosition + row + SLOT_OFFSET(slot)) != 0) {
+        goto no;
+    }
+    if (ACTIVE(row, slot) != 0) {
         return 1;
+    }
 
-ret0:
+no:
     return 0;
 }

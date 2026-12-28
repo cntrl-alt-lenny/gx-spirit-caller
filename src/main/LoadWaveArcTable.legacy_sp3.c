@@ -2,51 +2,54 @@
 #include <nitro/os_cache.h>
 #include <nnsys/snd_arc.h>
 #include <nnsys/snd_arc_info.h>
+#include "game/library_objects.h"
 
-typedef unsigned int u32;
-extern int NNS_SndArcReadFile(u32 idx, void *dst, u32 n, int off);
-extern void *NNS_SndHeapAlloc(void *self, int size, int param3, int param4, int param5);
-extern void WaveArcTableDisposeCallback(int a, int unused, int b, int c);
-extern void func_02094688(const void *src, void *dst, u32 n);
-extern unsigned char data_021a5804[];
+extern int NNS_SndArcReadFile(unsigned int file, void *dst, unsigned int size, int offset);
+extern void *NNS_SndHeapAlloc(SndHeap *heap, int size, SndHeapDisposeCallback dispose, int arg1,
+    int arg2);
+extern void WaveArcTableDisposeCallback(void *memory, int size, int arc, int file);
+extern void func_02094688(const void *src, void *dst, unsigned int size); /* copies bytes */
+extern unsigned char gSndArcWaveArcHeader[SND_WAVE_ARC_HEADER_SIZE]; /* for reading a header */
 
-void *LoadWaveArcTable(u32 idx, void *pool, int flag) {
-    char *result;
-    u32 size;
-    u32 bytes;
-    void *ctx;
+/* Loads only the header and tables of a wave archive, for loading its waves one by one. The
+ * offsets of the file move to a second table and the addresses are cleared. */
+void *LoadWaveArcTable(unsigned int file, SndHeap *heap, int setAddress) {
+    SndWaveArc *waveArc;
+    unsigned int size;
+    unsigned int tableSize;
+    void *arc;
     int readSize;
 
-    result = (char *)NNS_SndArcGetFileAddress(idx);
-    if (result == 0) {
-        if (NNS_SndArcReadFile(idx, data_021a5804, 0x3c, 0) != 0x3c) {
+    waveArc = (SndWaveArc *)NNS_SndArcGetFileAddress(file);
+    if (waveArc == 0) {
+        if (NNS_SndArcReadFile(file, gSndArcWaveArcHeader, SND_WAVE_ARC_HEADER_SIZE, 0)
+            != SND_WAVE_ARC_HEADER_SIZE) {
             return 0;
         }
-        bytes = *(u32 *)(data_021a5804 + 0x38) * 4;
-        size = bytes * 2 + 0x3c;
-        if (pool == 0) {
+        tableSize = ((SndWaveArc *)gSndArcWaveArcHeader)->waveCount * 4;
+        size = tableSize * 2 + SND_WAVE_ARC_HEADER_SIZE;
+        if (heap == 0) {
             return 0;
         }
-        if (flag == 0) {
-            ctx = 0;
+        if (setAddress == 0) {
+            arc = 0;
         } else {
-            ctx = NNS_SndArcGetCurrent();
+            arc = NNS_SndArcGetCurrent();
         }
-        result = NNS_SndHeapAlloc(pool, size + 0x20, (int)WaveArcTableDisposeCallback, (int)ctx,
-            idx);
-        if (result == 0) {
+        waveArc = NNS_SndHeapAlloc(heap, size + 0x20, WaveArcTableDisposeCallback, (int)arc, file);
+        if (waveArc == 0) {
             return 0;
         }
-        readSize = NNS_SndArcReadFile(idx, result, bytes + 0x3c, 0);
-        if (readSize != bytes + 0x3c) {
+        readSize = NNS_SndArcReadFile(file, waveArc, tableSize + SND_WAVE_ARC_HEADER_SIZE, 0);
+        if (readSize != tableSize + SND_WAVE_ARC_HEADER_SIZE) {
             return 0;
         }
-        func_02094688(result + 0x3c, result + 0x3c + *(u32 *)(result + 0x38) * 4, bytes);
-        MI_CpuFill8(result + 0x3c, 0, bytes);
-        DC_StoreRange(result, size);
-        if (flag != 0) {
-            NNS_SndArcSetFileAddress(idx, (int)result);
+        func_02094688(waveArc->waveOffset, &waveArc->waveOffset[waveArc->waveCount], tableSize);
+        MI_CpuFill8(waveArc->waveOffset, 0, tableSize);
+        DC_StoreRange(waveArc, size);
+        if (setAddress != 0) {
+            NNS_SndArcSetFileAddress(file, (int)waveArc);
         }
     }
-    return result;
+    return waveArc;
 }

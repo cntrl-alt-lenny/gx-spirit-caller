@@ -1,19 +1,15 @@
 #include "game/ov002_effect_steps.h"
 
-int Ov002_FitsSlotOpposingCardTarget(Ov002Effect *effect, int player, int targetSlot) {
-    Ov002CardWord *slot = (Ov002CardWord *)(((char *)&DUEL) + (player & 1) *
-            (int)sizeof(Ov002Player) +
-            targetSlot * (int)sizeof(Ov002Slot) + 0x30);
-    int id = slot->id;
-
-    if (id == 0) {
+/* Any opposing card on the field that can be targeted and is not immune to the effect. */
+int Ov002_FitsSlotOpposingCardTarget(Ov002Effect *effect, int player, int slot) {
+    if (SLOT(player, slot).card.id == 0) {
         return 0;
     }
     if (player == effect->player) {
         return 0;
     }
-    if (func_ov002_021c1ef0(effect, player, targetSlot) == 0) {
+    if (Ov002_CanTargetSlot(effect, player, slot) == 0) {
         return 0;
     }
-    return func_ov002_021c1e44(effect, player, targetSlot) == 0;
+    return Ov002_IsSlotUnaffectedByEffect(effect, player, slot) == 0;
 }

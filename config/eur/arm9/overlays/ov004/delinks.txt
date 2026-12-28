@@ -175,7 +175,7 @@ src/overlay004/Ov004_ClosePanel.c:
     complete
     .text start:0x021ce1bc end:0x021ce1ec
 
-src/overlay004/func_ov004_021ce1ec.c:
+src/overlay004/Ov004_DrawPlayerPanels.c:
     complete
     .text start:0x021ce1ec end:0x021ce364
 
@@ -980,11 +980,11 @@ src/overlay004/Ov004_StartAossSockets.thumb.c:
     complete
     .text start:0x021dbecc end:0x021dbf30
 
-src/overlay004/func_ov004_021dbf30.thumb.c:
+src/overlay004/Ov004_AossSocketFree.thumb.c:
     complete
     .text start:0x021dbf30 end:0x021dbf48
 
-src/overlay004/func_ov004_021dbf48.thumb.c:
+src/overlay004/Ov004_AllocAossSocketMemory.thumb.c:
     complete
     .text start:0x021dbf48 end:0x021dbf6c
 src/overlay004/Ov004_SwapAossHalves.thumb.c:
@@ -5353,7 +5353,7 @@ src/overlay004/sinit_ov004_02209a5c.c:
     complete
     .init start:0x02209a5c end:0x02209a88
 
-src/overlay004/data/data_ov004_02209ac0.c:
+src/overlay004/data/gOv004_WirelessSceneSteps.c:
     complete
     .data start:0x02209ac0 end:0x02209ad4
 
@@ -5491,7 +5491,7 @@ src/overlay004/data/gOv004_AossStep.c:
     complete
     .data start:0x0220a29c end:0x0220a2a0
 
-src/overlay004/data/data_ov004_0220a2a0.c:
+src/overlay004/data/gOv004_AossSocketConfig.c:
     complete
     .data start:0x0220a2a0 end:0x0220a2f8
 

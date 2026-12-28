@@ -18,7 +18,8 @@ int Ov004_JoinWarpWcm(ClientNetwork *desc, void *wepKey, u32 mode) {
         return 1;
     }
     if (gOv004_WarpDriverState == 3) {
-        if (WCM_ConnectAsync(gOv004_WarpJoinDesc, gOv004_WarpJoinKey, gOv004_WarpJoinMode) == 3) {
+        if (WCM_ConnectAsync((struct WcmBssDesc *)gOv004_WarpJoinDesc, gOv004_WarpJoinKey,
+                             gOv004_WarpJoinMode) == 3) {
             gOv004_WarpDriverState = 8;
             OS_RestoreIrq(irq);
             return 1;

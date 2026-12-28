@@ -1,11 +1,10 @@
+#include "game/base_ten.h"
+
 typedef unsigned short u16;
 typedef unsigned char u8;
-typedef struct {
-    u8 align, sign, precision_set, alternate, length;
-    u16 conversion;
-    int width, precision;
-} Format; /* `%` and `/` below share one call to _u32_div_f, which returns both results. */
-u16 *long2str__wide(unsigned int value, u16 *end, Format fmt) {
+
+/* `%` and `/` below share one call to _u32_div_f, which returns both results. */
+u16 *long2str__wide(unsigned int value, u16 *end, WidePrintfFormat fmt) {
     unsigned int base;
     u16 *p;
     int count;
@@ -71,7 +70,7 @@ u16 *long2str__wide(unsigned int value, u16 *end, Format fmt) {
         *--p = '0';
         count++;
     }
-    if (fmt.align == 2) {
+    if (fmt.justify == 2) {
         precision = width;
         if (negative || sign) {
             precision--;

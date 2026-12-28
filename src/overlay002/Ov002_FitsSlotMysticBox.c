@@ -1,18 +1,19 @@
 #include "game/ov002_duel.h"
+#include "game/ov002_effect.h"
 #include "ov002_core.h"
 
-extern int Ov002_CanChangeControl(int self, int idx, int id);
+extern int Ov002_CanChangeControl(int player, int slot, int cardId);
 
-int Ov002_FitsSlotMysticBox(struct Ov002Self *self, int player, int idx) {
+int Ov002_FitsSlotMysticBox(Ov002Effect *effect, int player, int idx) {
     Ov002Slot *row;
     if (idx >= 5) return 0;
-    row = &data_ov002_022cf16c.players[player & 1].slots[idx];
+    row = &gOv002_Duel.players[player & 1].slots[idx];
     if (row->card.id == 0) return 0;
-    if (func_ov002_021c1ef0(self, player, idx) == 0) return 0;
-    if (player == self->b0) {
-        if (Ov002_CanChangeControl(player, idx, self->f0) == 0) return 0;
+    if (Ov002_CanTargetSlot(effect, player, idx) == 0) return 0;
+    if (player == effect->player) {
+        if (Ov002_CanChangeControl(player, idx, effect->id) == 0) return 0;
     } else {
-        if (func_ov002_021c2084(self, player, idx, 1) == 0) return 0;
+        if (func_ov002_021c2084(effect, player, idx, 1) == 0) return 0;
     }
     return 1;
 }

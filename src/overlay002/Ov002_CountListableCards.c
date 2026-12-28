@@ -10,7 +10,7 @@ int Ov002_CountListableCards(int player, int card, int filter) {
     handler = Ov002_FindCardListHandlerIndex((u16)card);
     before = CARD_LIST.count;
     if (handler >= 0) {
-        data_ov002_022cad34[handler].function(player, card, filter);
+        gOv002_CardListHandlers[handler].function(player, card, filter);
     }
     after = CARD_LIST.count;
     CARD_LIST.count = before;

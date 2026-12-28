@@ -1,64 +1,51 @@
 #include <nitro/wcm.h>
+#include "game/library_objects.h"
+#include "../game/wireless_library.h"
 
-typedef struct {
-    char pad_00[0x2];
-    unsigned short state;
-} Obj_0207a1dc_t;
+extern WcmWork *gWcmWork;
+extern void WcmWmcbDisconnect(WmEvent *event);
+/* `line` grows with the place of the call: a line number of the original file (guess). */
+extern void WcmNotify(int result, int bssDesc, int detail, int line);
 
-extern void *gWcmWork;
-extern void WcmWmcbDisconnect(void *self);
-extern void WcmNotify(int a, void *b, int c, int d);
-extern int WM_Disconnect(void *callback, int index);
-
-void WcmWmcbEndDCF(Obj_0207a1dc_t *a) {
-    switch (a->state) {
-    case 0: {
-        int result;
-
-        if (*(int *) ((char *) gWcmWork + 0x2000 + 0x260) == 0xc) {
-            WcmSetPhase(0xa);
+/* The callback of WM_EndDCF: the data transfer has ended, so WM_Disconnect comes next. Some
+ * failures, and the error phase, lead to a reset instead. */
+void WcmWmcbEndDCF(WmEvent *event) {
+    switch (event->head.error) {
+    case WM_ERRCODE_SUCCESS:
+        if (gWcmWork->phase == WCM_PHASE_ERROR) {
+            WcmSetPhase(WCM_PHASE_DISCONNECTING);
             WcmWmReset();
             return;
         }
 
-        result = WM_Disconnect((void *) WcmWmcbDisconnect, 0);
-
-        if (result == 2) {
+        switch (WM_Disconnect(WcmWmcbDisconnect, 0)) {
+        case WM_ERRCODE_OPERATING:
+            return;
+        case WM_ERRCODE_FIFO_ERROR:
+            WcmSetPhase(WCM_PHASE_ERROR);
+            WcmNotify(WCM_RESULT_FAILED, (int)gWcmWork->bssDesc, 0, 2228);
+            return;
+        case WM_ERRCODE_ILLEGAL_STATE:
+            WcmSetPhase(WCM_PHASE_DISCONNECTING);
+            WcmWmReset();
+            return;
+        default:
+            WcmSetPhase(WCM_PHASE_FATAL);
+            WcmNotify(WCM_RESULT_FATAL, (int)gWcmWork->bssDesc, 0, 2240);
             return;
         }
-        if (result == 3) {
-            goto case0_mode_a;
-        }
-        if (result != 8) {
-            goto case0_other;
-        }
 
-        WcmSetPhase(0xc);
-        WcmNotify(1, (char *) gWcmWork + 0x2140, 0, 0x8b4);
-        return;
-
-    case0_mode_a:
-        WcmSetPhase(0xa);
-        WcmWmReset();
-        return;
-
-    case0_other:
-        WcmSetPhase(0xb);
-        WcmNotify(7, (char *) gWcmWork + 0x2140, 0, 0x8c0);
-        return;
-    }
-
-    case 1:
-    case 3:
-        WcmSetPhase(0xa);
+    case WM_ERRCODE_FAILED:
+    case WM_ERRCODE_ILLEGAL_STATE:
+        WcmSetPhase(WCM_PHASE_DISCONNECTING);
         WcmWmReset();
         return;
 
     default:
-    case 2:
-    case 4:
-        WcmSetPhase(0xb);
-        WcmNotify(7, (char *) gWcmWork + 0x2140, 0, 0x8d3);
+    case WM_ERRCODE_OPERATING:
+    case WM_ERRCODE_WM_DISABLE:
+        WcmSetPhase(WCM_PHASE_FATAL);
+        WcmNotify(WCM_RESULT_FATAL, (int)gWcmWork->bssDesc, 0, 2259);
         return;
     }
 }

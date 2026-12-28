@@ -4,7 +4,7 @@
 #include "ov002_view.h"
 
 /* Action menu with the three cached sprite keys and their ages exposed. */
-typedef struct {
+typedef struct Ov002ButtonPanel {
     u16 active;
     Ov002Selection selection;
     int keys[ACTION_BUTTONS];
@@ -16,7 +16,7 @@ typedef struct {
 
 enum { PHASE_BAR_NONE = 7 };
 
-typedef struct {
+typedef struct Ov002PhaseBar {
     int player, phase, touched, unkC, scale;
 } Ov002PhaseBar;
 

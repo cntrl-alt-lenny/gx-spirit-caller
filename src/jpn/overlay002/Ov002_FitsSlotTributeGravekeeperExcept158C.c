@@ -1,20 +1,15 @@
 /* Ov002_FitsSlotTributeGravekeeperExcept158C (ov002): guard chain via Ov002_GetSlotCardId's "kind"
- * result (passed straight through to Card_IsGravekeeper, still in r0), the owner bit (bit0 of
- * *(obj+2)), Ov002_CanTribute, then a final data_ov002_022cf0c4 table check.
+ * result (passed straight through to Card_IsGravekeeper, still in r0), the effect's player bit,
+ * Ov002_CanTribute, then a final gOv002_Duel_SlotActive table check.
  */
+#include "../game/ov002_effect.h"
 
-typedef unsigned char  u8;
-typedef unsigned short u16;
-typedef unsigned int   u32;
-
-struct Obj2 { char _pad0[2]; unsigned short owner : 1; unsigned short _rest : 15; };
-
-extern u8  data_ov002_022cf0c4[];
+extern u8  gOv002_Duel_SlotActive[];
 extern int Card_IsGravekeeper(int id);
 extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_CanTribute(int self, int player, int slot);
+extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
 
-int Ov002_FitsSlotTributeGravekeeperExcept158C(void *obj, int side, int state)
+int Ov002_FitsSlotTributeGravekeeperExcept158C(Ov002Effect *effect, int side, int state)
 {
     int kind;
     int owner;
@@ -30,16 +25,16 @@ int Ov002_FitsSlotTributeGravekeeperExcept158C(void *obj, int side, int state)
         return 0;
     }
 
-    owner = ((struct Obj2 *)obj)->owner;
+    owner = effect->player;
     if (Ov002_CanTribute(owner, side, state) == 0) {
         goto ret0;
     }
 
-    owner = ((struct Obj2 *)obj)->owner;
+    owner = effect->player;
     if (owner == side) {
         goto ret1;
     }
-    if (*(u16 *)(data_ov002_022cf0c4 + (side & 1) * 0x868 + state * 0x14) == 0) {
+    if (*(u16 *)(gOv002_Duel_SlotActive + (side & 1) * 0x868 + state * 0x14) == 0) {
         goto ret0;
     }
 

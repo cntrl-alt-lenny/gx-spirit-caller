@@ -12,8 +12,8 @@ struct F0221a214_Self {
     struct F0221a214_F2 f2;
 };
 
-extern void Ov002_QueueSetHandOpen(unsigned int player, unsigned int open);
-extern void Ov002_QueueWait(unsigned int threshold);
+extern void Ov002_QueueSetHandOpen(int player, int open);
+extern void Ov002_QueueWait(int threshold);
 
 int Ov002_ResolveTheEyeOfTruth(struct F0221a214_Self *self) {
     Ov002_QueueSetHandOpen(1 - self->f2.bit0, 1);

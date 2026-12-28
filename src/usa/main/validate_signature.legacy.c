@@ -1,72 +1,62 @@
+/* Checks a certificate's signature with the issuer's RSA public key: decrypted, it must be 0, 1,
+ * bytes of 0xff, 0, then the tag of a DER sequence, and its last bytes must be our digest. The
+ * sequence itself is not read. Returns 0 or CPS_CERT_BAD_SIGNATURE. */
 #include <runtime/string.h>
 
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef struct {
-    u8 pad[0x468];
-    u8 bytes[0x14];
-    int len;
-    u8 pad2[0x124];
-    u8 *p;
-    int n;
-} Ctx;
+#include "../game/cps.h"
 
-typedef struct {
-    int unused;
-    int n;
-    u8 *p;
-    int n2;
-    u8 *p2;
-} Input;
+#define DER_SEQUENCE 0x30
 
-extern void *(*gCpsAlloc)(int);
-extern void (*gCpsFree)(void *);
-extern void CPSi_big_from_char(u16 *out, u8 *in, int length, int capacity);
-extern void CPSi_big_power(u16 *out, u16 *base, u16 *exp, int, u16 *mod);
-extern void CPSi_char_from_big(u8 *dst, u16 *src, int, int capacity);
+extern void CPSi_big_from_char(unsigned short *out, unsigned char *in, int length, int capacity);
+extern void CPSi_big_power(unsigned short *out, unsigned short *base, unsigned short *exp, int n,
+    unsigned short *mod);
+extern void CPSi_char_from_big(unsigned char *dst, unsigned short *src, int n, int capacity);
 extern int enter_computebound(void);
 extern void exit_computebound(int id);
 
-int validate_signature(Ctx *ctx, Input *in) {
-    int i, id, count, byte;
-    u16 *b, *c, *buf;
-    u8 *a;
+int validate_signature(CpsSsl *ssl, CpsSslPublicKey *key) {
+    int i, priority, digits, first;
+    u16 *exponent, *modulus, *result;
+    u8 *block;
 
-    if (!ctx->p || !ctx->n || !in->p2 || !in->n2 || !in->p || !in->n) {
-        return 2;
+    if (!ssl->signature || !ssl->signatureLength || !key->exponent || !key->exponentLength ||
+        !key->modulus || !key->modulusLength) {
+        return CPS_CERT_BAD_SIGNATURE;
     }
-    count = (in->n << 1) / 2;
-    buf = gCpsAlloc(count * 8);
-    if (!buf) {
-        return 2;
+    /* Four long numbers of `digits` 16-bit digits. */
+    digits = (key->modulusLength << 1) / 2;
+    result = gCpsAlloc(digits * 8);
+    if (!result) {
+        return CPS_CERT_BAD_SIGNATURE;
     }
-    a = (u8 *)(buf + count);
-    b = (u16 *)a + count;
-    c = b + count;
-    CPSi_big_from_char((u16 *)a, ctx->p, ctx->n, count);
-    CPSi_big_from_char(b, in->p2, in->n2, count);
-    CPSi_big_from_char(c, in->p, in->n, count);
-    id = enter_computebound();
-    CPSi_big_power(buf, (u16 *)a, b, count, c);
-    exit_computebound(id);
-    CPSi_char_from_big(a, buf, in->n, count);
-    byte = ((u8 *)buf)[count * 2];
-    count = 0;
-    if (byte != 0 || (a)[1] != 1) {
-        count = 2;
+    block = (u8 *)(result + digits);
+    exponent = (u16 *)block + digits;
+    modulus = exponent + digits;
+    CPSi_big_from_char((u16 *)block, ssl->signature, ssl->signatureLength, digits);
+    CPSi_big_from_char(exponent, key->exponent, key->exponentLength, digits);
+    CPSi_big_from_char(modulus, key->modulus, key->modulusLength, digits);
+    priority = enter_computebound();
+    CPSi_big_power(result, (u16 *)block, exponent, digits, modulus);
+    exit_computebound(priority);
+    CPSi_char_from_big(block, result, key->modulusLength, digits);
+    first = block[0];
+    digits = 0; /* from here on the value to return */
+    if (first != 0 || block[1] != 1) {
+        digits = CPS_CERT_BAD_SIGNATURE;
     } else {
         i = 2;
-        while (i < in->n) {
-            if ((a)[i] != 0xff) {
+        while (i < key->modulusLength) {
+            if (block[i] != 0xff) {
                 break;
             }
             i++;
         }
-        if (i + 1 >= in->n || (a)[i] != 0 || (a)[i + 1] != 0x30 || memcmp(ctx->bytes, a + in->n -
-            ctx->len, ctx->len)) {
-            count = 2;
+        if (i + 1 >= key->modulusLength || block[i] != 0 || block[i + 1] != DER_SEQUENCE ||
+            memcmp(ssl->digest, block + key->modulusLength - ssl->digestLength,
+                   ssl->digestLength)) {
+            digits = CPS_CERT_BAD_SIGNATURE;
         }
     }
-    gCpsFree(buf);
-    return count;
+    gCpsFree(result);
+    return digits;
 }

@@ -1,37 +1,27 @@
+/* Builds the reset for a segment on a cleared scratch socket. The socket stays in
+ * CPS_STATE_CLOSED, for which send_tcp sends nothing. */
 #include <nitro/mi.h>
 
-typedef struct {
-    char pad_00[0x1c];
-    int field_1c;
-} func_02072398_t;
+#include "game/cps.h"
 
-extern void tcp_send_handshake(func_02072398_t *connection, int flags, int a2);
-extern unsigned char data_0219f054[];
+extern CpsSocket gCpsResetSocket;
 
-static inline unsigned short Swap16(int value) {
-    return (value >> 8) | (value << 8);
-}
+void tcp_send_rst(CpsIpHeader *header, CpsTcpHeader *packet, u32 dataLength, int unused) {
+    CpsSocket *socket = &gCpsResetSocket;
 
-static inline unsigned int Read32(unsigned short *p) {
-    return (Swap16(p[0]) << 16) | Swap16(p[1]);
-}
-
-void tcp_send_rst(unsigned short *header, unsigned short *packet, unsigned int base, int arg) {
-    unsigned char *p = data_0219f054;
-
-    MI_CpuFill8(p, 0, 0x64);
-    *(unsigned short *)(p + 0xa) = Swap16(packet[1]);
-    *(unsigned short *)(p + 0x18) = Swap16(packet[0]);
-    *(unsigned int *)(p + 0x1c) = Read32(header + 6);
-    if (((unsigned char *)packet)[0xd] & 0x10) {
-        *(unsigned int *)(p + 0x28) = Read32(packet + 4);
-        tcp_send_handshake((func_02072398_t *)p, 4, arg);
+    MI_CpuFill8(socket, 0, sizeof(CpsSocket));
+    socket->localPort = Net_Swap16(packet->destinationPort);
+    socket->remotePort = Net_Swap16(packet->sourcePort);
+    socket->remoteAddress = Net_Read32(header->source);
+    if (packet->flags & TCP_ACK) {
+        socket->sendSequence = Net_Read32(packet->ack);
+        tcp_send_handshake(socket, TCP_RST, unused);
         return;
     }
-    *(unsigned int *)(p + 0x28) = 0;
-    *(unsigned int *)(p + 0x24) = base + Read32(packet + 2);
-    if (((unsigned char *)packet)[0xd] & 3) {
-        *(unsigned int *)(p + 0x24) += 1;
+    socket->sendSequence = 0;
+    socket->receiveSequence = dataLength + Net_Read32(packet->sequence);
+    if (packet->flags & (TCP_FIN | TCP_SYN)) {
+        socket->receiveSequence += 1;
     }
-    tcp_send_handshake((func_02072398_t *)p, 0x14, arg);
+    tcp_send_handshake(socket, TCP_RST | TCP_ACK, unused);
 }

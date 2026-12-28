@@ -1,30 +1,21 @@
-typedef struct {
-    unsigned int pad2 : 13;
-    unsigned int lo : 1;
-    unsigned int pad1 : 8;
-    unsigned int hi : 8;
-    unsigned int pad0 : 2;
-} Entry;
+#include "game/ov002_field.h"
 
-extern char data_ov002_022cf16c[];
-extern char data_ov002_022cf180[];
+/* The position of a copy in the player's grave, or -1. */
+int Ov002_FindInGrave(int player, int copy) {
+    int side = player & 1;
+    u32 graveIndex;
+    Ov002CardWord *card;
 
-int Ov002_FindInGrave(int player, int copy)
-{
-    unsigned int i;
-    int base = (player & 1) * 0x868;
-    unsigned int cnt = *(unsigned int *)(data_ov002_022cf180 + base);
-    i = 0;
-    if (i < cnt) {
-        char *b = data_ov002_022cf16c + base;
-        Entry *p = (Entry *)(b + 0x418);
+    graveIndex = 0;
+    if (graveIndex < DUEL.players[side].graveCount) {
+        card = DUEL.players[side].grave;
         do {
-            if (copy == p->hi * 2 + p->lo) {
-                return i;
+            if (copy == COPY_AT(card)) {
+                return graveIndex;
             }
-            i++;
-            p++;
-        } while (i < *(unsigned int *)(b + 0x14));
+            graveIndex++;
+            card++;
+        } while (graveIndex < DUEL.players[side].graveCount);
     }
     return -1;
 }

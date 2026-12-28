@@ -1,8 +1,8 @@
 #include "../game/ov002_ai.h"
 
 extern int Ov002_CanStillEnterBattlePhase(int player);
-extern int Ov002_CountMonsters(int notB0);
-extern int Ov002_AiCountPriorityMonsterTargets(void *effect, int player, int);
+extern int Ov002_CountMonsters(int player);
+extern int Ov002_AiCountPriorityMonsterTargets(Ov002Effect *effect, int player, int unused2);
 
 int Ov002_AiUsesCyberStein(Ov002Effect *effect) {
     if (Ov002_CanStillEnterBattlePhase(effect->player) == 0) {

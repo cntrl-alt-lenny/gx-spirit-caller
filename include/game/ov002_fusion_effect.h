@@ -1,6 +1,7 @@
 #ifndef GAME_OV002_FUSION_EFFECT_H_
 #define GAME_OV002_FUSION_EFFECT_H_
 
+#include "ov002_effect.h"
 #include "ov002_effect_choices.h"
 
 /* Selection counts ambiguous matches and tracks outstanding material codes.
@@ -22,16 +23,8 @@ typedef struct {
 } Ov002FusionState;
 
 /* Directly addressing this view keeps the original material loop. */
-extern Ov002FusionState data_ov002_022ce288;
-#define FUSION data_ov002_022ce288
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 : 13;
-    u16 swapPlayer : 1;
-    u16 : 1;
-} FusionSource;
+extern Ov002FusionState gOv002_Chain;
+#define FUSION gOv002_Chain
 
 int Ov002_GetFusionMaterialCount(int fusionId); /* number of materials */
 void Ov002_LoadFusionRequirements(void);

@@ -2,39 +2,53 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-extern u16 data_021a62fc;
-extern void OSi_UnlockVram(u16 mask, u16 owner);
+/* The control registers of the VRAM banks. 0x04000247 is not one of them. */
+#define REG_VRAMCNT_A (*(u8 *)0x04000240)
+#define REG_VRAMCNT_B (*(u8 *)0x04000241)
+#define REG_VRAMCNT_C (*(u8 *)0x04000242)
+#define REG_VRAMCNT_D (*(u8 *)0x04000243)
+#define REG_VRAMCNT_E (*(u8 *)0x04000244)
+#define REG_VRAMCNT_F (*(u8 *)0x04000245)
+#define REG_VRAMCNT_G (*(u8 *)0x04000246)
+#define REG_VRAMCNT_H (*(u8 *)0x04000248)
+#define REG_VRAMCNT_I (*(u8 *)0x04000249)
 
-u32 disableBankForX_(u16 *p) {
-    u32 v = *p;
-    *p = 0;
-    if (v & 0x1) {
-        *(u8 *)0x04000240 = 0;
+extern u16 gGxVramLockId;
+extern void OSi_UnlockVram(unsigned int mask, unsigned int owner);
+
+/* Turns off the banks of one use (`held`, bit 0 for bank A up to bit 8 for bank I), unlocks them
+ * and returns which they were. */
+u32 disableBankForX_(u16 *held) {
+    u32 banks = *held;
+
+    *held = 0;
+    if (banks & 0x1) {
+        REG_VRAMCNT_A = 0;
     }
-    if (v & 0x2) {
-        *(u8 *)0x04000241 = 0;
+    if (banks & 0x2) {
+        REG_VRAMCNT_B = 0;
     }
-    if (v & 0x4) {
-        *(u8 *)0x04000242 = 0;
+    if (banks & 0x4) {
+        REG_VRAMCNT_C = 0;
     }
-    if (v & 0x8) {
-        *(u8 *)0x04000243 = 0;
+    if (banks & 0x8) {
+        REG_VRAMCNT_D = 0;
     }
-    if (v & 0x10) {
-        *(u8 *)0x04000244 = 0;
+    if (banks & 0x10) {
+        REG_VRAMCNT_E = 0;
     }
-    if (v & 0x20) {
-        *(u8 *)0x04000245 = 0;
+    if (banks & 0x20) {
+        REG_VRAMCNT_F = 0;
     }
-    if (v & 0x40) {
-        *(u8 *)0x04000246 = 0;
+    if (banks & 0x40) {
+        REG_VRAMCNT_G = 0;
     }
-    if (v & 0x80) {
-        *(u8 *)0x04000248 = 0;
+    if (banks & 0x80) {
+        REG_VRAMCNT_H = 0;
     }
-    if (v & 0x100) {
-        *(u8 *)0x04000249 = 0;
+    if (banks & 0x100) {
+        REG_VRAMCNT_I = 0;
     }
-    OSi_UnlockVram(v, data_021a62fc);
-    return v;
+    OSi_UnlockVram((u16)banks, gGxVramLockId);
+    return banks;
 }

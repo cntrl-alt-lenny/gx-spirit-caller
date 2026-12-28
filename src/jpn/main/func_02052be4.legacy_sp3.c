@@ -1,32 +1,23 @@
-/* func_02052be4: 3-way dispatcher on DWCi_Acc_GetFlag_DataType(arg1) (fresh call
- * each time, never cached). DWCi_Acc_GetFriendKey returns a 64-bit value
- * (occupies r0:r1), so func_02053414's 2nd arg (a local buffer
- * address) naturally lands in r2, not r1 -- no extra register move
- * needed, matching the target's instruction sequence exactly.
- */
-
 #include <nitro/dwc_friend.h>
+#include "../game/dwc_session.h"
 
-typedef struct {
-    char _pad[0x24];
-    int f24;
-} Arg0Struct02052c58;
+extern void Dwc_FormatFriendKey(unsigned long long key, void *text);
+extern void DWCi_Acc_LoginIdToUserName(void *loginId, unsigned int gameCode, char *userName);
 
-extern void func_02053414(long long key, void *text);
-extern void DWCi_Acc_LoginIdToUserName(void *login, int b, void *out);
+/* Turns a record into text, each kind its own way, in a buffer nobody reads; a profile ID is only
+ * asked whether it is a buddy, and the answer is dropped. */
+void func_02052be4(DwcUserData *userData, DwcRecord *record) {
+    char text[0x24];
 
-void func_02052be4(Arg0Struct02052c58 *arg0, void *arg1) {
-    char local[0x24];
-
-    if (DWCi_Acc_GetFlag_DataType(arg1) == 3) {
-        DWC_IsBuddyFriendData(arg1);
+    if (DWCi_Acc_GetFlag_DataType(record) == DWC_RECORD_PROFILE_ID) {
+        DWC_IsBuddyFriendData(record);
         return;
     }
-    if (DWCi_Acc_GetFlag_DataType(arg1) == 2) {
-        func_02053414(DWCi_Acc_GetFriendKey(arg1), local);
+    if (DWCi_Acc_GetFlag_DataType(record) == DWC_RECORD_FRIEND_KEY) {
+        Dwc_FormatFriendKey(DWCi_Acc_GetFriendKey(record), text);
         return;
     }
-    if (DWCi_Acc_GetFlag_DataType(arg1) == 1) {
-        DWCi_Acc_LoginIdToUserName(arg1, arg0->f24, local + 0xd);
+    if (DWCi_Acc_GetFlag_DataType(record) == DWC_RECORD_LOGIN_ID) {
+        DWCi_Acc_LoginIdToUserName(record, userData->gameCode, text + 0xd);
     }
 }

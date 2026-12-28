@@ -23,8 +23,8 @@ typedef struct {
     u32 rest : 18;
 } E;
 
-extern int Ov002_FindCard(int copy);
-extern E *Ov002_GetCardWord(int player, int area, int index);
+extern unsigned int Ov002_FindCard(unsigned int copy);
+extern void *Ov002_GetCardWord(int player, int area, int index);
 extern int Card_IsMonster(int id);
 
 int Ov002_CanActivateMichizure(S *p) {

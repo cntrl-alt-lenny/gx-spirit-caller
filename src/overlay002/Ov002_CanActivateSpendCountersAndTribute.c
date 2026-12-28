@@ -1,11 +1,11 @@
 #include "game/ov002_effect_steps.h"
 
-extern int Ov002_CanSpecialSummon(int);
-extern int func_ov002_021b9e00(int, int);
+extern int Ov002_CanSpecialSummon(int a);
+extern int func_ov002_021b9e00(int arg0, int arg1);
 extern int Ov002_GetSpellCounterCost(Ov002Effect *);
-extern int Ov002_CanTribute(int self, int player, int slot);
-extern int Ov002_CountFreeMonsterZonesFor(Ov002Effect *, int);
-extern int Ov002_IsZoneUsable(int side, int slot);
+extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
+extern int Ov002_CountFreeMonsterZonesFor(const void *unusedEffect, int player);
+extern int Ov002_IsZoneUsable(int player, int slot);
 
 int Ov002_CanActivateSpendCountersAndTribute(Ov002Effect *effect) {
     int actingPlayer = effect->player ^ effect->swapPlayer;

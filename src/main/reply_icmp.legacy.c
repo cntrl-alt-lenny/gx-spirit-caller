@@ -1,43 +1,21 @@
-extern int get_targetip(unsigned int address);
-extern int inq_arpcache(int address);
-extern void send_arprequest(int ip);
-extern int calc_checksum(void *data, int size);
-extern void send_ip(void *header, int length, int data, int size, unsigned int address,
-        int protocol);
+/* Turns an echo request into its reply and sends it back. When the MAC address is unknown it only
+ * asks for it, and no reply goes out. */
+#include "game/cps.h"
 
-void reply_icmp(void *self, void *out, int length) {
-    unsigned short hc = *(unsigned short *)((char *)self + 0xc);
-    unsigned short he = *(unsigned short *)((char *)self + 0xe);
-    unsigned short sc = (hc >> 8) | (hc << 8);
-    unsigned short se = (he >> 8) | (he << 8);
-    unsigned int combined = ((unsigned int)sc << 16) | se;
-    int result;
+void reply_icmp(CpsIpHeader *header, CpsIcmpHeader *packet, int length) {
+    int target;
 
-    result = get_targetip(combined);
-    if (result == 0) {
+    target = get_targetip(Net_Read32(header->source));
+    if (target == 0) {
         return;
     }
-    if (inq_arpcache(result) == 0) {
-        send_arprequest(result);
+    if (inq_arpcache(target) == 0) {
+        send_arprequest(target);
         return;
     }
-    {
-        int v3;
-        unsigned short hc2, he2, sc2, se2;
-        unsigned int combined2;
+    packet->type = ICMP_ECHO_REPLY;
+    packet->checksum = 0;
+    packet->checksum = Net_Swap16(calc_checksum((u8 *)packet, length));
 
-        *(char *)out = 0;
-        *(short *)((char *)out + 2) = 0;
-        v3 = calc_checksum(out, length);
-        v3 = (v3 >> 8) | (v3 << 8);
-        *(short *)((char *)out + 2) = (short)v3;
-
-        hc2 = *(unsigned short *)((char *)self + 0xc);
-        he2 = *(unsigned short *)((char *)self + 0xe);
-        sc2 = (hc2 >> 8) | (hc2 << 8);
-        se2 = (he2 >> 8) | (he2 << 8);
-        combined2 = ((unsigned int)sc2 << 16) | se2;
-        send_ip(out, length, 0, 0, combined2, 1);
-        return;
-    }
+    send_ip(packet, length, NULL, 0, Net_Read32(header->source), IP_PROTOCOL_ICMP);
 }

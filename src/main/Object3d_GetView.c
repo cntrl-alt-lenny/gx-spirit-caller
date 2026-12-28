@@ -1,9 +1,9 @@
 /* The draw loop selects one of two cameras. */
-extern char data_0218fd10[];
+#include "game/object3d.h"
 
-void *Object3d_GetView(int index) {
-    if (index < 0 || index >= 2) {
+Object3dView *Object3d_GetView(int index) {
+    if (index < 0 || index >= VIEW_COUNT) {
         return 0;
     }
-    return data_0218fd10 + index * 0xb8;
+    return &gObject3dViews[index];
 }

@@ -1,27 +1,30 @@
 #include <nitro/os_sync.h>
+#include <nitro/os_thread.h>
 
-extern void *data_021a63c8;
-extern void OSi_UnlockAllMutex(void *self);
+extern OSThread **gOsCurrentThreadPtr;
+extern void OSi_UnlockAllMutex(OSThread *thread);
 extern void *OSi_RemoveSpecifiedLinkFromQueue(void *list, void *target);
-extern void OSi_RemoveThreadFromList(void *node);
+extern void OSi_RemoveThreadFromList(OSThread *thread);
 extern void OS_RescheduleThread(void);
-extern void func_02093bfc(void);
+extern void OS_HaltForever(void);
 
+/* Ends the thread that runs and asks for a switch to another; if none happens, it halts. Does not
+ * return. */
 void OSi_ExitThread_Destroy(void) {
-    void *p0 = data_021a63c8;
-    void *r4 = *(void **)p0;
+    OSThread **current = gOsCurrentThreadPtr;
+    OSThread *thread = *current;
+    OSThreadQueue *queue;
+
     OS_DisableScheduler();
-    OSi_UnlockAllMutex(r4);
-    {
-        void *field78 = *(void **)((char *)r4 + 0x78);
-        if (field78 != 0) {
-            OSi_RemoveSpecifiedLinkFromQueue(field78, r4);
-        }
+    OSi_UnlockAllMutex(thread);
+    queue = thread->queue;
+    if (queue != NULL) {
+        OSi_RemoveSpecifiedLinkFromQueue(queue, thread);
     }
-    OSi_RemoveThreadFromList(r4);
-    *(int *)((char *)r4 + 0x64) = 2;
-    OS_WakeupThread((char *)r4 + 0x9c);
+    OSi_RemoveThreadFromList(thread);
+    thread->state = OS_THREAD_ENDED;
+    OS_WakeupThread(&thread->joiners);
     OS_EnableScheduler();
     OS_RescheduleThread();
-    func_02093bfc();
+    OS_HaltForever();
 }

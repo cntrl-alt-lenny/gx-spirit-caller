@@ -1,39 +1,35 @@
-#include "ov002_core.h"
+#include "game/ov002_effect_steps.h"
+#include "game/ov002_battle.h"
 
-typedef struct {
-    char pad[4];
-    unsigned short f4;
-} SelfLocal_0221d864;
+extern int Ov002_TryChangePosition(Ov002Effect *effect, int player, int slot, int toggleFace,
+        int limit);
+extern char gOv002_Duel_BattlePosition[];
 
-extern int Ov002_IsTargetStillThere(void *self, int idx, int out);
-extern int Ov002_TryChangePosition(struct Ov002Self *self, int player, int idx, int arg3, int arg4);
-extern unsigned char data_ov002_022cf1a2[];
+/* Turns a face-down card in defence position face up in attack position. */
+int Ov002_ResolveShadowOfEyes(Ov002Effect *effect) {
+    int target;
+    int player, slot;
+    int row;
 
-int Ov002_ResolveShadowOfEyes(void *self) {
-    unsigned int f4 = ((SelfLocal_0221d864 *)self)->f4;
-    int raw;
-    int player, idx;
-    int rowOff;
-
-    if ((int)((f4 << 29) >> 31)) {
+    if (effect->effectNegated) {
         return 0;
     }
 
-    if (Ov002_IsTargetStillThere(self, 0, 0) != 0) {
-        raw = Ov002_GetTargetSlot(self, 0);
-        player = raw & 0xff;
-        idx = ((unsigned short)raw >> 8) & 0xff;
+    if (Ov002_IsTargetStillThere(effect, 0, 0) != 0) {
+        target = Ov002_GetTargetSlot(effect, 0);
+        player = target & 0xff;
+        slot = ((u16)target >> 8) & 0xff;
 
-        rowOff = (player & 1) * 0x868;
+        row = PLAYER_OFFSET(player);
 
-        if (*(unsigned short *)(data_ov002_022cf1a2 + rowOff + idx * 0x14) == 0) {
+        if (*(u16 *)(gOv002_Duel_BattlePosition + row + SLOT_OFFSET(slot)) == 0) {
             return 0;
         }
-        if (*(unsigned short *)((unsigned char *)data_ov002_022cf1a4 + rowOff + idx * 0x14) != 0) {
+        if (ACTIVE(row, slot) != 0) {
             return 0;
         }
 
-        Ov002_TryChangePosition((struct Ov002Self *)self, player, idx, 1, 2);
+        Ov002_TryChangePosition(effect, player, slot, 1, 2);
     }
     return 0;
 }

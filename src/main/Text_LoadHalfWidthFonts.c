@@ -4,8 +4,8 @@
 #include <nitro/mi.h>
 #include <nitro/os_format.h>
 
-extern char data_020c3e24[];
-extern char data_020c3e34[];
+extern char gTextHalfWidthFontPathFormat[];
+extern char gMonoFontLc08Path[];
 
 /* The 8-pixel sheet is copied into a separate allocation in the same group. */
 void Text_LoadHalfWidthFonts(int mask) {
@@ -18,15 +18,15 @@ void Text_LoadHalfWidthFonts(int mask) {
     for (font = 0; font < FONT_MONO_FIRST; font++) {
         if ((mask >> font) & 1) {
             FS_InitFile(file);
-            OS_SPrintf(path, data_020c3e24, data_020b46e0[font][0]);
-            data_02102d04[font][0] = File_Load(path, 4, FONT_GROUP);
+            OS_SPrintf(path, gTextHalfWidthFontPathFormat, gFontFileNames[font][0]);
+            gTextFontSheets[font][0] = File_Load(path, 4, FONT_GROUP);
         }
     }
     if (gTextSettings.fonts[FONT_MONO_FIRST][1] != 0) {
         return;
     }
     gTextSettings.fonts[FONT_MONO_FIRST][1] = Task_PostLocked(0x1000, 4, FONT_GROUP);
-    sheet = File_Load(data_020c3e34, 4, FONT_GROUP);
+    sheet = File_Load(gMonoFontLc08Path, 4, FONT_GROUP);
     MIi_CpuCopyFast(sheet, gTextSettings.fonts[FONT_MONO_FIRST][1], 0x1000);
     Task_InvokeLocked(sheet);
 }

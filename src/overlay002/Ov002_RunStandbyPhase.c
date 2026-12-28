@@ -4,7 +4,7 @@
 
 #define TURN_SIDE (*(Ov002Player *)((char *)&DUEL + (player & 1) * (int)sizeof(Ov002Player)))
 
-extern char data_ov002_022cf288[], data_ov002_022cf282[];
+extern char gOv002_Duel_PlayerFlags[], gOv002_Duel_PlayerEffectHead[];
 extern int (*data_ov002_022c84c4[])(int);
 extern int (*data_ov002_022c84d4[])(int);
 extern char *Card_GetName(int id);
@@ -16,36 +16,37 @@ extern int Ov002_CountEffectiveLinksFromPlayer(int player, int slot, int sourceI
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov002_SlotHasCurrentTurnEffect(int player, int slot, int effectId);
 extern int Ov002_GetSlotEffectValue(int player, int slot, int effectId);
+/* int, unlike the definition's u32: this file only matches with it. */
 extern int Ov002_FindCard(int copy);
-extern int Ov002_GetSlotCounterBelowLimit(int player, int idx);
-extern int Ov002_CanIncreaseSlotCounter(int, int);
+extern int Ov002_GetSlotCounterBelowLimit(int player, int slot);
+extern int Ov002_CanIncreaseSlotCounter(int arg0, int arg1);
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_CountActiveCards(int id);
 extern int Ov002_CountTributableMonstersExcept(int self, int excludeKey);
-extern int Ov002_CountSpellCountersOf(int);
-extern void Ov002_QueueCommand(u16 command, u16, u16, u16);
-extern void func_ov002_021d9144(int, int, int);
-extern void func_ov002_021d91e0(int, int, int);
-extern int Ov002_DestroySlotByCardId(int, int, int, int);
-extern void func_ov002_021deb28(int, int);
+extern int Ov002_CountSpellCountersOf(int player);
+extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
+extern void Ov002_QueueIncrementOrResetSlotCounter(int player, int slot, int increment);
+extern void func_ov002_021d91e0(int a, int b, int c);
+extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
+extern void Ov002_TributeOwnSlot(int a, int b);
 extern void Ov002_QueueCardActivation(int player, int area, int copy);
 extern void Ov002_QueueShowCardEffect(int player, int cardId);
 extern void Ov002_QueueLoseLifePointsAsCost(int player, int amount);
 extern int Ov002_QueueLoseLifePointsByEffect(int side, int amount, int check, int card);
 extern void Ov002_QueueHandShuffle(int player);
-extern void func_ov002_021e2b3c(void);
-extern void func_ov002_021e2c5c(void);
+extern void Ov002_BeginEventGroup(void);
+extern void Ov002_EndEventGroup(void);
 extern void Ov002_RecordEvent(int event, u32 details);
 extern void Ov002_UpdateCastleOfDarkIllusions(int player, int slot, int skip);
 extern void Ov002_UpdatePumpking(int standbyPlayer, int skip);
 extern void Ov002_UpdateViserDes(int player, int slot, int skip);
-extern void func_ov002_022592ec(int filter);
+extern void func_ov002_022592ec(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
 extern int Ov002_GetStandbyLifePointCost(int cardId);
 extern int Ov002_FilterStandbyTribute(int player, int area, int index);
 extern int Ov002_FilterStandbySpellCounter(int player, int area, int index);
 extern int Ov002_AiCompareBoards(int player);
-extern void Ov002_FormatText(char *destination, const char *format, const char *replacement);
+extern void Ov002_FormatText(char *destination, int format, const char *replacement);
 extern void Ov002_FormatDialogNumber(char *destination, const char *format, int value);
 
 int Ov002_RunStandbyPhase(void) {
@@ -53,7 +54,7 @@ int Ov002_RunStandbyPhase(void) {
     int slot;
     int player = TURN.turnPlayer;
     unsigned skip = 1;
-    int skipTurn = (*(u32 *)(data_ov002_022cf288 + PLAYER_OFFSET(player)) >> 24) & 1;
+    int skipTurn = (*(u32 *)(gOv002_Duel_PlayerFlags + PLAYER_OFFSET(player)) >> 24) & 1;
     u32 handler;
     char costPrompt[0x100], costText[0x100], tributePrompt[0x100], counterPrompt[0x100];
 
@@ -281,7 +282,7 @@ int Ov002_RunStandbyPhase(void) {
                 }
             }
         } else {
-            Ov002_FormatText(costText, (const char *)0xe8, Card_GetName(id));
+            Ov002_FormatText(costText, 0xe8, Card_GetName(id));
             Ov002_FormatDialogNumber(costPrompt, costText, Ov002_GetStandbyLifePointCost(id));
             Ov002_AskYesNo((int)costPrompt);
         }
@@ -304,7 +305,7 @@ int Ov002_RunStandbyPhase(void) {
             TURN.stepState++;
             return 0;
         }
-        Ov002_FormatText(tributePrompt, (const char *)0xe9,
+        Ov002_FormatText(tributePrompt, 0xe9,
                 Card_GetName(Ov002_GetSlotCardId(player, TURN.scanIndex)));
         Ov002_AskYesNo((int)tributePrompt);
         TURN.stepState++;
@@ -312,7 +313,7 @@ int Ov002_RunStandbyPhase(void) {
     case 121:
         if (TURN.dialogResult) {
             TURN.stepState++;
-            func_ov002_022592ec((int)Ov002_FilterStandbyTribute);
+            func_ov002_022592ec(Ov002_FilterStandbyTribute);
             return 0;
         }
         Ov002_DestroySlotByCardId(player, TURN.scanIndex, 0, 0);
@@ -321,7 +322,7 @@ int Ov002_RunStandbyPhase(void) {
         return 0;
     case 122:
         if (Ov002_IsTargetPicked()) {
-            func_ov002_021deb28(TURN.selectedPlayer, TURN.selectedArea + TURN.selectedIndex);
+            Ov002_TributeOwnSlot(TURN.selectedPlayer, TURN.selectedArea + TURN.selectedIndex);
             TURN.scanIndex++;
             TURN.stepState = 101;
             return 0;
@@ -335,7 +336,7 @@ int Ov002_RunStandbyPhase(void) {
             TURN.stepState++;
             return 0;
         }
-        Ov002_FormatText(counterPrompt, (const char *)0xdb,
+        Ov002_FormatText(counterPrompt, 0xdb,
                 Card_GetName(Ov002_GetSlotCardId(side, TURN.scanIndex)));
         Ov002_AskYesNo((int)counterPrompt);
         TURN.stepState++;
@@ -344,7 +345,7 @@ int Ov002_RunStandbyPhase(void) {
     case 131:
         if (TURN.dialogResult) {
             TURN.stepState++;
-            func_ov002_022592ec((int)Ov002_FilterStandbySpellCounter);
+            func_ov002_022592ec(Ov002_FilterStandbySpellCounter);
             return 0;
         }
         Ov002_DestroySlotByCardId(player ^ TURN.phaseSubstep, TURN.scanIndex, 0, 0);
@@ -386,10 +387,10 @@ int Ov002_RunStandbyPhase(void) {
                     case GERM_INFECTION:
                     case STIM_PACK:
                     case SHATTERED_AXE:
-                        func_ov002_021d9144(player, slot, 1);
+                        Ov002_QueueIncrementOrResetSlotCounter(player, slot, 1);
                         break;
                     case DIFFERENT_DIMENSION_CAPSULE:
-                        func_ov002_021d9144(player, slot, 1);
+                        Ov002_QueueIncrementOrResetSlotCounter(player, slot, 1);
                         if (!skip && !((SLOT(player, slot).flags >> 6) & 1) &&
                                 Ov002_GetSlotCounterBelowLimit(player, slot) + 1 == 2) {
                             int storedCopy = Ov002_GetSlotEffectValue(
@@ -405,32 +406,32 @@ int Ov002_RunStandbyPhase(void) {
                         }
                         break;
                     case DARK_SNAKE_SYNDROME:
-                        func_ov002_021d9144(player, slot, 1);
+                        Ov002_QueueIncrementOrResetSlotCounter(player, slot, 1);
                         if (!skip && !((SLOT(player, slot).flags >> 6) & 1)) {
                             int damage = Ov002_GetSlotCounterBelowLimit(player, slot);
                             Ov002_QueueCardActivation(player, slot, COPY(SLOT(player, slot).card));
-                            func_ov002_021e2b3c();
+                            Ov002_BeginEventGroup();
                             damage = 200 << damage;
                             Ov002_QueueLoseLifePointsByEffect(
                                     player, damage, 0, DARK_SNAKE_SYNDROME);
                             Ov002_QueueLoseLifePointsByEffect(
                                     1 - player, damage, 1, DARK_SNAKE_SYNDROME);
-                            func_ov002_021e2c5c();
+                            Ov002_EndEventGroup();
                         }
                         break;
                     case WAVE_MOTION_CANNON:
-                        func_ov002_021d9144(player, slot, 1);
+                        Ov002_QueueIncrementOrResetSlotCounter(player, slot, 1);
                         break;
                     case DUST_BARRIER:
                     case SWORDS_OF_CONCEALING_LIGHT:
-                        func_ov002_021d9144(player, slot, 1);
+                        Ov002_QueueIncrementOrResetSlotCounter(player, slot, 1);
                         if (!skip && Ov002_GetSlotCounterBelowLimit(player, slot) + 1 == 2) {
                             Ov002_QueueCardActivation(player, slot, COPY(SLOT(player, slot).card));
                             Ov002_DestroySlotByCardId(player, slot, 0, 0);
                         }
                         break;
                     case SEISMIC_SHOCKWAVE:
-                        func_ov002_021d9144(player, slot, 1);
+                        Ov002_QueueIncrementOrResetSlotCounter(player, slot, 1);
                         if (!skip && Ov002_GetSlotCounterBelowLimit(player, slot) + 1 == 3) {
                             Ov002_QueueCardActivation(player, slot, COPY(SLOT(player, slot).card));
                             Ov002_DestroySlotByCardId(player, slot, 0, SLOT(player, slot).card.id);
@@ -438,17 +439,17 @@ int Ov002_RunStandbyPhase(void) {
                         break;
                     case FUTURE_FUSION:
                         if (skip) {
-                            func_ov002_021d9144(player, slot, 1);
+                            Ov002_QueueIncrementOrResetSlotCounter(player, slot, 1);
                         }
                         break;
                     }
                 }
             }
             if (Ov002_SlotHasEffect(player, PLAYER_EFFECTS, LIGHTFORCE_SWORD)) {
-                int next = *(u16 *)(data_ov002_022cf282 + PLAYER_OFFSET(player));
+                int next = *(u16 *)(gOv002_Duel_PlayerEffectHead + PLAYER_OFFSET(player));
                 if (next) {
                     do {
-                        Ov002Node *node = data_ov002_022d0650 + next;
+                        Ov002Node *node = gOv002_Duel_EffectNodes + next;
                         next = node->next;
                         if (node->kind == 1 && node->effectId == LIGHTFORCE_SWORD) {
                             int turns = 4 - node->unk2High;
@@ -473,10 +474,10 @@ int Ov002_RunStandbyPhase(void) {
                 }
             }
             if (Ov002_SlotHasEffect(player, PLAYER_EFFECTS, SEALED_GOLD_COFFER)) {
-                int next = *(u16 *)(data_ov002_022cf282 + PLAYER_OFFSET(player));
+                int next = *(u16 *)(gOv002_Duel_PlayerEffectHead + PLAYER_OFFSET(player));
                 if (next) {
                     do {
-                        Ov002Node *node = data_ov002_022d0650 + next;
+                        Ov002Node *node = gOv002_Duel_EffectNodes + next;
                         next = node->next;
                         if (node->kind == 1 && node->effectId == SEALED_GOLD_COFFER) {
                             int turns = 2 - node->unk2High;

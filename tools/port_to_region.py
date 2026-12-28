@@ -1328,13 +1328,15 @@ def compute_target_sections(
     target_funcs: list,
     target_data: dict[int, str],
     resolutions: list[Resolution],
+    eur_data: dict[int, str] | None = None,
 ) -> list[tuple[str, int, int]]:
     """Map every section range of an EUR unit to the target region.
 
     A `.text` range is mapped through each function it holds, which must be
     adjacent and in the same order in the target. Any other range is mapped
-    through the symbol at its start and keeps its size, because the C that
-    defines the object is the same. Raises SectionRangeError rather than
+    through the symbol at its start (a reference by address, else its real
+    name in `eur_data`) and keeps its size, because the C that defines the
+    object is the same. Raises SectionRangeError rather than
     leaving a range out.
     """
     resolved = {
@@ -1372,6 +1374,8 @@ def compute_target_sections(
         target_start = data_by_name.get(r.target_name) if r else None
         if target_start is None and r and r.new_symbols_txt_line:
             target_start = int(r.new_symbols_txt_line.rsplit("addr:", 1)[1], 16)
+        if r is None and eur_data:
+            target_start = data_by_name.get(eur_data.get(start))
         if target_start is None:
             raise SectionRangeError(
                 f"{where}: the symbol at its start has no target address")
@@ -1949,6 +1953,7 @@ def main() -> int:
                     eur_sections, main_func_ref.module, eur_funcs,
                     target.get(main_func_ref.module, []),
                     target_data.get(main_func_ref.module, {}), resolutions,
+                    load_region_data_symbols("eur").get(main_func_ref.module),
                 )
             except SectionRangeError as exc:
                 reason = (f"{args.source.name} holds {n_funcs} function(s) in "

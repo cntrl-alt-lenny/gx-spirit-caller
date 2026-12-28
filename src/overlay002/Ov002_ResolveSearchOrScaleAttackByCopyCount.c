@@ -1,81 +1,89 @@
-#include "game/ov002_choice_ids.h"
-#include "game/ov002_duel.h"
+#include "game/ov002_effect_steps.h"
 
-struct Ov002Self { u16 id; u16 player:1; u16 idx:5; u16 pad:6; u16 mode:2; u16 rest:2; u16 pad4:6; u16 value:9; u16 top:1; };
-struct Node;
-extern struct { char pad[0x5a8]; int state; } data_ov002_022ce288;
-
-extern void Ov002_ShowPrompt(int player,int text);
-extern void Ov002_OpenCardList(int player,int mode,int card,int filter);
-extern int *Ov002_GetChosenListCard(void);
-extern int Ov002_GetChosenListArea(void);
-extern int Ov002_CountCopyEffects(int copy,int effectId);
-extern int Ov002_FindInDeckById(int player,int arg1);
-extern int Ov002_CountMonsters(int arg0);
-extern int Ov002_GetSlotAttack(int a,int b);
-extern int func_ov002_021d5a08(struct Ov002Self *arg0,int arg1,int arg2,u16 arg3,u16 arg4,u16 arg5);
-extern void Ov002_QueueAddSlotEffectForCopy(int copy,int effect,int kind,unsigned short value);
-extern int func_ov002_021d7d0c(struct Ov002Self *self,int player,int *card);
-extern int Ov002_AddDeckCardToHand(int a, void *b);
-extern int Ov002_ReturnSlotToDeck(int a,int b,int c);
+extern int Ov002_CountCopyEffects(int copy, int effectId);
+extern int Ov002_FindInDeckById(int player, int id);
+extern int Ov002_CountMonsters(int player);
+extern int Ov002_GetSlotAttack(int player, int slot);
+extern int Ov002_TryAddSlotEffect(Ov002Effect *self, int player, int slot, u16 keyOrSource,
+        u16 kind, u16 value);
+extern void Ov002_QueueAddSlotEffectForCopy(int copy, int effect, int kind, u16 value);
+extern int Ov002_ReturnGraveCardToHandOrExtra(Ov002Effect *effect, u32 player, Ov002CardWord *card);
+extern int Ov002_AddDeckCardToHand(int player, void *card);
+extern int Ov002_ReturnSlotToDeck(Ov002Effect *effect, int player, int slot);
 extern void Ov002_QueueDeckShuffle(int player);
-extern int Ov002_IsTargetStillThere(struct Node *self,int idx,int *out);
-extern int Ov002_CountListableCards(int player,int card,int filter);
-extern int Ov002_EffectStillFitsSlot(int effect,int player,int slot);
-extern void func_ov002_0226b054(int player);
-int Ov002_ResolveSearchOrScaleAttackByCopyCount(struct Ov002Self *self) {
- int n, packed, player, idx, total;
- if (self->mode == 2) {
-  switch(data_ov002_022ce288.state) {
-  case 0x80:
-   n=Ov002_FindInDeckById(self->player,self->id);
-   if(n>=0) {
-    if(Ov002_AddDeckCardToHand(self->player,&data_ov002_022cf16c.players[self->player&1].deck[n])) return 0x64;
-   }
-   Ov002_ShowPrompt(self->player,MSG_NOTHING_TO_ADD);
-   return 0x6f;
-  case 0x6f:
-   func_ov002_0226b054(1-self->player);
-   return 0x64;
-  case 0x64:
-   Ov002_QueueDeckShuffle(self->player);
-   return 0;
-  }
- } else if(Ov002_CountCopyEffects(self->value,self->id)<3) {
-  switch(data_ov002_022ce288.state) {
-  case 0x80:
-   if(Ov002_CountListableCards(self->player,self->id,0)==0) return 0;
-   Ov002_ShowPrompt(self->player,MSG_LIST_TARGET);
-   return 0x7f;
-  case 0x7f:
-   Ov002_OpenCardList(self->player,LIST_CHOOSE_ONE,self->id,0);
-   return 0x7e;
-  case 0x7e:
-   if(Ov002_GetChosenListArea()==0xe) func_ov002_021d7d0c(self,self->player,Ov002_GetChosenListCard());
-   else Ov002_AddDeckCardToHand(self->player,Ov002_GetChosenListCard());
-   return 0x7d;
-  case 0x7d:
-   {
-    int v=self->value;
-    int i=self->idx;
-    int p=self->player;
-    Ov002CardWord *row = &data_ov002_022cf16c.players[p&1].slots[i].card;
-    if(v!=row->index*2+row->player) return 0;
-    Ov002_ReturnSlotToDeck((int)self,p,i);
-    Ov002_QueueDeckShuffle(self->value&1);
-    Ov002_QueueAddSlotEffectForCopy(self->value,self->id,5,0);
+extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
+extern void Ov002_RequestShowOtherDeck(int player);
+
+/* Off the field it adds the card of this id from the deck to the hand. On the field it adds a
+ * listed card, returns itself to the deck and counts that on its copy. Once three returns are
+ * counted it instead keeps attack times opposing monsters, in tens, on the target. */
+int Ov002_ResolveSearchOrScaleAttackByCopyCount(Ov002Effect *effect) {
+    int deckIndex, target, player, slot, total;
+
+    if (effect->category == OFF_FIELD_TRIGGER) {
+        switch (EFFECTS.resolveResult) {
+        case RESOLVE_BEGIN:
+            deckIndex = Ov002_FindInDeckById(effect->player, effect->id);
+            if (deckIndex >= 0) {
+                if (Ov002_AddDeckCardToHand(effect->player,
+                        &DUEL.players[effect->player & 1].deck[deckIndex])) {
+                    return 0x64;
+                }
+            }
+            Ov002_ShowPrompt(effect->player, MSG_NOTHING_TO_ADD);
+            return 0x6f;
+        case 0x6f:
+            Ov002_RequestShowOtherDeck(1 - effect->player);
+            return 0x64;
+        case 0x64:
+            Ov002_QueueDeckShuffle(effect->player);
+            return 0;
+        }
+    } else if (Ov002_CountCopyEffects(effect->copy, effect->id) < 3) {
+        switch (EFFECTS.resolveResult) {
+        case RESOLVE_BEGIN:
+            if (Ov002_CountListableCards(effect->player, effect->id, 0) == 0) {
+                return 0;
+            }
+            Ov002_ShowPrompt(effect->player, MSG_LIST_TARGET);
+            return 0x7f;
+        case 0x7f:
+            Ov002_OpenCardList(effect->player, LIST_CHOOSE_ONE, effect->id, 0);
+            return 0x7e;
+        case 0x7e:
+            if (Ov002_GetChosenListArea() == GRAVE) {
+                Ov002_ReturnGraveCardToHandOrExtra(effect, effect->player,
+                        Ov002_GetChosenListCard());
+            } else {
+                Ov002_AddDeckCardToHand(effect->player, Ov002_GetChosenListCard());
+            }
+            return 0x7d;
+        case 0x7d: {
+            int copy = effect->copy;
+            int ownSlot = effect->slot;
+            int controller = effect->player;
+            Ov002CardWord *own = &SLOT(controller, ownSlot).card;
+
+            if (copy != COPY_AT(own)) {
+                return 0;
+            }
+            Ov002_ReturnSlotToDeck(effect, controller, ownSlot);
+            Ov002_QueueDeckShuffle(effect->copy & 1);
+            Ov002_QueueAddSlotEffectForCopy(effect->copy, effect->id, 5, 0);
+            return 0;
+        }
+        }
+    } else if (Ov002_IsTargetStillThere(effect, 0, &target)) {
+        player = (u8)target;
+        slot = (u8)((u16)target >> 8);
+        if (Ov002_EffectStillFitsSlot(effect, player, slot)) {
+            total = Ov002_GetSlotAttack(player, slot);
+            total = total * Ov002_CountMonsters(1 - effect->player) / 10;
+            if (total > 65535) {
+                total = 65535;
+            }
+            Ov002_TryAddSlotEffect(effect, player, slot, effect->id, 2, (u16)total);
+        }
+    }
     return 0;
-   }
-  }
- } else if(Ov002_IsTargetStillThere((struct Node *)self,0,&packed)) {
-  player=(u8)packed;
-  idx=(u8)((u16)packed>>8);
-  if(Ov002_EffectStillFitsSlot((int)self,player,idx)) {
-   total=Ov002_GetSlotAttack(player,idx);
-   total=total*Ov002_CountMonsters(1-self->player)/10;
-   if(total>0xffff) total=0xffff;
-   func_ov002_021d5a08(self,player,idx,self->id,2,(u16)total);
-  }
- }
- return 0;
 }

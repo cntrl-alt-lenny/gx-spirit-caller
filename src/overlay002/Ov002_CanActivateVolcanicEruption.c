@@ -1,21 +1,15 @@
-/* Ov002_CanActivateVolcanicEruption -- two global guards then guarded call */
+#include "game/ov002_chain.h"
+#include "game/ov002_extra_cards.h"
 
-typedef struct Entity {
-    unsigned short field0;
-    unsigned short a : 1;
-    unsigned short b : 5;
-    unsigned short c : 6;
-    unsigned short   : 4;
-} Entity;
+extern int Ov002_CountFaceUpSlotMatches(int player, int cardId);
 
-extern int data_ov002_022d016c[];
-extern int Ov002_CountFaceUpSlotMatches(int self, int x);
-
-int Ov002_CanActivateVolcanicEruption(Entity *p)
-{
-    if (data_ov002_022d016c[0xcec / 4] != (int)p->a)
+/* Needs the player's own End Phase and a face-up Jurassic World on their side. */
+int Ov002_CanActivateVolcanicEruption(Ov002Effect *effect) {
+    if (DUEL.turnPlayer != effect->player) {
         return 0;
-    if (data_ov002_022d016c[0xcf8 / 4] != 5)
+    }
+    if (DUEL.phase != END_PHASE) {
         return 0;
-    return Ov002_CountFaceUpSlotMatches(p->a, 0x1aa7) > 0 ? 1 : 0;
+    }
+    return Ov002_CountFaceUpSlotMatches(effect->player, JURASSIC_WORLD) > 0 ? 1 : 0;
 }

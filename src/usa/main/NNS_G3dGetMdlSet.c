@@ -1,10 +1,9 @@
-typedef struct {
-    char           _pad[0xc];
-    unsigned short h_c;
-} state_chain_t;
+#include "game/library_objects.h"
 
-void *NNS_G3dGetMdlSet(state_chain_t *p) {
-    unsigned short off = p->h_c;
-    int delta = *(int *)((char *)p + off);
-    return (char *)p + delta;
+/* The model block: the first block, whose offset follows the header. */
+void *NNS_G3dGetMdlSet(G3dResFile *file) {
+    unsigned short headerSize = file->headerSize;
+    int blockOffset = *(int *)((char *)file + headerSize);
+
+    return (char *)file + blockOffset;
 }

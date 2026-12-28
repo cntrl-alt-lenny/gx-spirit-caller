@@ -16,7 +16,7 @@ struct Card {
     unsigned int f23 : 1;
 };
 
-extern int Card_GetType(int id);
+extern unsigned int Card_GetType(int id);
 extern int Ov002_IsZoneEmptyAndUsable(int a, int b);
 
 int Ov002_CanActivateSeismicShockwave(struct Card *c)
@@ -25,7 +25,7 @@ int Ov002_CanActivateSeismicShockwave(struct Card *c)
     int n;
     if (c->kind == 0x16 || c->kind == 0x1b) {
         if (c->f9 == c->side && !c->f23 && c->f15 && c->nib == 0xe) {
-            if (Card_GetType(data_ov002_022cf08c.records[c->idx].id) == 9) {
+            if (Card_GetType(gOv002_Duel.records[c->idx].id) == 9) {
                 n = 0;
                 for (i = 5; i < 10; i++) {
                     if (Ov002_IsZoneEmptyAndUsable(1 - c->side, i) != 0)

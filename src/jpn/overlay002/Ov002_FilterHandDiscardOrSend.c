@@ -5,7 +5,7 @@
 extern unsigned int Card_GetType(int id);
 extern int Card_IsMonster(int id);
 extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
-extern int Ov002_GoesToGrave(int);
+extern int Ov002_GoesToGrave(int arg0);
 
 /* The Parasite Paracide marker is checked against the copy in hand. */
 int Ov002_FilterHandDiscardOrSend(int player, int area, int index) {

@@ -1,18 +1,11 @@
-#include "game/ov002_areas.h"
+#include "game/ov002_effect_steps.h"
 
-typedef struct {
-    unsigned short w0;
-    unsigned short bit0 : 1;
-    unsigned short pad1 : 15;
-    char pad2[16];
-    int field14;
-} S021faa6c;
+extern int Ov002_GetSlotEffectValue(int player, int slot, int effectId);
+extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
 
-extern int Ov002_GetSlotEffectValue(int player, int slot, unsigned short effectId);
-extern void Ov002_QueueRemoveSlotEffect(int player, int slot, unsigned short effect, int all);
-
-int Ov002_StartConsumePlayerEffectValue(S021faa6c *p) {
-    p->field14 = Ov002_GetSlotEffectValue(p->bit0, PLAYER_EFFECTS, p->w0);
-    Ov002_QueueRemoveSlotEffect(p->bit0, PLAYER_EFFECTS, p->w0, 0);
+/* Take over the value of the player effect with this card's ID and remove that effect. */
+int Ov002_StartConsumePlayerEffectValue(Ov002Effect *effect) {
+    effect->value = Ov002_GetSlotEffectValue(effect->player, PLAYER_EFFECTS, effect->id);
+    Ov002_QueueRemoveSlotEffect(effect->player, PLAYER_EFFECTS, effect->id, 0);
     return 1;
 }

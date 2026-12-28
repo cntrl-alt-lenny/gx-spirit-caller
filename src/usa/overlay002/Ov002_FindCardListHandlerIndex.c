@@ -6,13 +6,13 @@ int Ov002_FindCardListHandlerIndex(unsigned int key) {
 
     while (lo < hi) {
         int mid = (lo + hi) / 2;
-        if (data_ov002_022cac34[mid].card < key) {
+        if (gOv002_CardListHandlers[mid].card < key) {
             lo = mid + 1;
         } else {
             hi = mid;
         }
     }
-    if (key != data_ov002_022cac34[lo].card) {
+    if (key != gOv002_CardListHandlers[lo].card) {
         return -1;
     }
     return lo;

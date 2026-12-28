@@ -1,6 +1,6 @@
 #include "../game/ov002_effect_steps.h"
 
-int Ov002_CanActivateWithListableCard(Ov002Effect *effect, int unusedContext) {
+int Ov002_CanActivateWithListableCard(Ov002Effect *effect, Ov002Effect *unusedContext) {
     int player = effect->player ^ effect->swapPlayer;
     int filter = Ov002_GetCardListArgument(effect);
 

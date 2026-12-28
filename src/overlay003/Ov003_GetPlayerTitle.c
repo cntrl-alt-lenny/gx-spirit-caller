@@ -2,12 +2,12 @@
 
 #define TEXT_TITLES 0x76c           /* + 1 to 44 */
 
-/* 0 for a duelist, who has none. This looks at data_02104c68[side], not at the entry of
+/* 0 for a duelist, who has none. This looks at gSharedState_DuelistIds[side], not at the entry of
  * SIDE_INDEX(side) as the other functions do. */
 char *Ov003_GetPlayerTitle(Janken *janken, int side) {
     int looks;
 
-    if (data_02104c68[side] != 0) {
+    if (gSharedState_DuelistIds[side] != 0) {
         return 0;
     }
     Text_SetLanguage(gSave.language);

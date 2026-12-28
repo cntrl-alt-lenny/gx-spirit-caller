@@ -21,7 +21,7 @@ struct Body {
     unsigned char current;
 };
 extern void NNSi_G2dUnpackNFT(struct File *f);
-extern void func_02093b08(void);
+extern void OS_HaltForever(void);
 
 static inline int signature(struct File *f) {
     if (f != 0 && f->tag == 0x4e465452) {
@@ -57,7 +57,7 @@ int NNSi_G2dGetUnpackedFont(struct File *f, struct Body **out) {
     } else if (valid(f, 1)) {
         old = 1;
     } else {
-        func_02093b08();
+        OS_HaltForever();
     }
     NNSi_G2dUnpackNFT(f);
     block = NNS_G2dFindBinaryBlock((Cont0207e7d8 *)f, 0x46494e46);

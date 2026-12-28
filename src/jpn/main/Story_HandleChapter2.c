@@ -1,12 +1,9 @@
-/* Chapter 2. */
-#include "../game/system_work.h"
-
-extern int *MapPlace_GetBits(void);
-extern unsigned int StoryEvent_GetTrigger(StoryRequest *event);
+/* Chapter 2. Its second part closes the place of the first ship. */
+#include "../game/system_calls.h"
 
 void Story_HandleChapter2(StoryRequest *event) {
     SavedSystem *system = SAVED_SYSTEM();
-    int *p;
+    u32 *openPlaces;
 
     if (system->unk8d8 == 0) {
         return;
@@ -16,40 +13,40 @@ void Story_HandleChapter2(StoryRequest *event) {
     case 0:
         break;
     case 1:
-        event->chapterScript = 0x00020100;
+        event->chapterScript = CHAPTER_SCRIPT(2, 1, 0);
         break;
     case 2:
-        event->chapterScript = 0x00020200;
-        p = MapPlace_GetBits();
-        *p &= ~0x2000;
+        event->chapterScript = CHAPTER_SCRIPT(2, 2, 0);
+        openPlaces = MapPlace_GetBits();
+        *openPlaces &= ~PLACE_BIT_FIRST_SHIP;
         break;
     case 3:
-        event->chapterScript = 0x00020300;
+        event->chapterScript = CHAPTER_SCRIPT(2, 3, 0);
         break;
     case 4:
-        event->chapterScript = 0x00020400;
+        event->chapterScript = CHAPTER_SCRIPT(2, 4, 0);
         break;
     case 5:
-        if (StoryEvent_GetTrigger(event) == 4) {
-            event->chapterScript = 0x00020500;
+        if (StoryEvent_GetTrigger(event) == STORY_TRIGGER_ROOM) {
+            event->chapterScript = CHAPTER_SCRIPT(2, 5, 0);
         }
         break;
     case 6:
-        if (StoryEvent_GetTrigger(event) == 5) {
-            event->chapterScript = 0x00020600;
+        if (StoryEvent_GetTrigger(event) == STORY_TRIGGER_MAP) {
+            event->chapterScript = CHAPTER_SCRIPT(2, 6, 0);
         }
         break;
     case 7:
-        event->chapterScript = 0x00020700;
+        event->chapterScript = CHAPTER_SCRIPT(2, 7, 0);
         break;
     case 8:
-        event->chapterScript = 0x00020800;
+        event->chapterScript = CHAPTER_SCRIPT(2, 8, 0);
         break;
     case 9:
-        event->chapterScript = 0x00020900;
+        event->chapterScript = CHAPTER_SCRIPT(2, 9, 0);
         break;
     case 10:
-        event->chapterScript = 0x00020a00;
+        event->chapterScript = CHAPTER_SCRIPT(2, 10, 0);
         break;
     default:
         break;

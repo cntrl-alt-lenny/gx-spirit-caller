@@ -1,10 +1,11 @@
 #include "game/ov002_dialog_text.h"
 
+/* text is the address of a text or the number of a message. */
 void Ov002_StripDialogColourCodes(char *destination, int text) {
-    char *source;
+    const char *source;
     destination[0] = 0;
-    if (text & DIALOG_ADDRESS_MASK) {
-        source = (char *)text;
+    if ((unsigned int)text & DIALOG_ADDRESS_MASK) {
+        source = (const char *)text;
     } else {
         source = DialogText_Get(text);
     }

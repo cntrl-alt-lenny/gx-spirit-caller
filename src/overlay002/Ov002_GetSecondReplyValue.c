@@ -5,8 +5,8 @@ extern struct {
     char pad0[0xa0];
     u16 values[8];
     u16 reply[8];
-} data_ov002_022d0e6c;
-#define REQUEST data_ov002_022d0e6c
+} gOv002_DuelRequestAndReply;
+#define REQUEST gOv002_DuelRequestAndReply
 
 u16 Ov002_GetSecondReplyValue(void) {
     return REQUEST.reply[1];

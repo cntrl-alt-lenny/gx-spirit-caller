@@ -20,17 +20,17 @@ s32 Ov002_CanActivateMausoleumOfTheEmperor(struct Hdr *arg)
     s32 limit;
     u32 *p;
 
-    if ((data_ov002_022cf08c.players[side].slots[PLAYER_EFFECTS].flags >> 17) & 1) {
+    if ((gOv002_Duel.players[side].slots[PLAYER_EFFECTS].flags >> 17) & 1) {
         return 0;
     }
     i = 1;
     limit = 1000;
     for (; i <= 3; i++) {
-        if (data_ov002_022cf08c.players[side].lifePoints <= limit) {
+        if (gOv002_Duel.players[side].lifePoints <= limit) {
             break;
         }
-        for (j = 0; j < data_ov002_022cf08c.players[side].handCount; j++) {
-            if (Ov002_GetNormalSummonOrSetMaskByMode(player, data_ov002_022cf08c.players[side].hand[j].index * 2 + data_ov002_022cf08c.players[side].hand[j].player, 1, i)) {
+        for (j = 0; j < gOv002_Duel.players[side].handCount; j++) {
+            if (Ov002_GetNormalSummonOrSetMaskByMode(player, gOv002_Duel.players[side].hand[j].index * 2 + gOv002_Duel.players[side].hand[j].player, 1, i)) {
                 return 1;
             }
         }

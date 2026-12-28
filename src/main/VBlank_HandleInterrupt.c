@@ -1,21 +1,24 @@
 #include <nitro/os_sync.h>
 #include "game/main_loop.h"
 
-extern u8 data_027e0000[];
+extern u8 data_027e0000[];              /* the start of the fast data memory (DTCM) */
 
-/* Record the interrupt, run the callbacks and wake the main thread. */
+#define IRQ_CHECK_FLAGS (*(unsigned int *)((unsigned int)data_027e0000 + 0x3ff8))
+#define IRQ_VBLANK 1
+
+/* Records the interrupt, runs the callbacks and wakes the main thread. */
 void VBlank_HandleInterrupt(void) {
-    data_02103da4->shared.interruptFlags |= 1;
-    data_02103da4->shared.vblanks++;
-    *(unsigned int *)((unsigned int)data_027e0000 + 0x3ff8) |= 1;
-    if (data_02103da4->shared.soundCallback != 0) {
-        data_02103da4->shared.soundCallback();
+    gMainThread->shared.interruptFlags |= IRQ_VBLANK;
+    gMainThread->shared.vblanks++;
+    IRQ_CHECK_FLAGS |= IRQ_VBLANK;
+    if (gMainThread->shared.soundCallback != 0) {
+        gMainThread->shared.soundCallback();
     }
-    if (data_02103da4->shared.wirelessCallback != 0) {
-        data_02103da4->shared.wirelessCallback();
+    if (gMainThread->shared.wirelessCallback != 0) {
+        gMainThread->shared.wirelessCallback();
     }
-    if (data_02103da4->shared.vblank != 0) {
-        data_02103da4->shared.vblank();
+    if (gMainThread->shared.vblank != 0) {
+        gMainThread->shared.vblank();
     }
-    OS_WakeupThreadDirect(data_02103da4->thread);
+    OS_WakeupThreadDirect(gMainThread->thread);
 }

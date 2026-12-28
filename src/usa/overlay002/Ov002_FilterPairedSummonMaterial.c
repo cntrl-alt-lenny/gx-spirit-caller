@@ -3,10 +3,10 @@
 
 extern unsigned int Card_GetAttribute(int id);
 extern int Ov002_GetSlotCardId(int player, int slot);
-extern int func_ov002_021c22cc(int player, int index);
-extern int Ov002_CountFreeMonsterZones(int);
-extern int Ov002_IsZoneUsable(int side, int slot);
-extern int Ov002_SlotHasAttribute(int, int, int bit);
+extern int Ov002_CanSlotGoToGrave(int player, int index);
+extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_IsZoneUsable(int player, int slot);
+extern int Ov002_SlotHasAttribute(int a, int b, int bit);
 
 int Ov002_FilterPairedSummonMaterial(int player, int area, int offset) {
     int id;
@@ -23,7 +23,7 @@ int Ov002_FilterPairedSummonMaterial(int player, int area, int offset) {
     if (id == 0) {
         return 0;
     }
-    if (func_ov002_021c22cc(player, slot) == 0) {
+    if (Ov002_CanSlotGoToGrave(player, slot) == 0) {
         return 0;
     }
     if (SUMMON.count == 0) {

@@ -1,4 +1,5 @@
-/* Card 0x135e counts only for the turn player. */
+/* Ov002_ShouldOpenHand: sequential guard chain over Ov002_CountActiveCardsOf /
+ * Ov002_CountActiveCards, gated by the opponent index and D016C's rand_state. */
 #include "ov002_core.h"
 
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);

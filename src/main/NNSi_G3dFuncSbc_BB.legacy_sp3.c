@@ -1,6 +1,7 @@
 #include <nitro/g3.h>
 #include <nitro/mi.h>
 #include <nnsys/g3d_ge.h>
+#include "game/library_objects.h"
 
 typedef unsigned char u8;
 typedef unsigned int u32;
@@ -13,30 +14,21 @@ struct M44 {
 };
 struct Mtx43;
 struct Mtx44;
-struct Context {
-    u8 *pc;
-    int pad4;
-    u32 flags;
-    u8 padc[0x1c];
-    void (*callback)(struct Context *);
-    u8 pad2c[0x67];
-    u8 stage;
-};
 extern state_021a18b8_t gG3dGlobal;
-extern int data_021a1904;
-extern int data_02102280[3], data_0210228c[3];
-extern int data_02102250[], data_02102254[], data_0210225c[];
-extern state_021a18b8_t *func_020820b8(void);
-extern state_021a18b8_t *func_020820f8(void);
+extern int gNNS_G3dGlb_CameraMtx;
+extern int gG3dBillboardPosition[3], gG3dBillboardScale[3];
+extern int gG3dBillboardCommands[], gG3dBillboardCommands_PopAndMode[], gG3dBillboardRotation[];
+extern state_021a18b8_t *G3d_GetInverseModelViewMatrix(void);
+extern state_021a18b8_t *G3d_GetModelViewMatrix(void);
 extern int *NNS_G3dGlbGetInvV(void);
 extern void MTX_Copy43To44_(struct Mtx43 *src, struct Mtx44 *dst);
 extern void MTX_Concat44(struct M44 *left, struct M44 *right, struct M44 *out);
 extern int VEC_Mag(int *v);
 
-void NNSi_G3dFuncSbc_BB(struct Context *ctx, int mode) {
+void NNSi_G3dFuncSbc_BB(G3dRenderState *ctx, int mode) {
     int n = 2;
-    int *pos = data_02102280;
-    int *scale = data_0210228c;
+    int *pos = gG3dBillboardPosition;
+    int *scale = gG3dBillboardScale;
     int stage, handled;
     int arg0, arg1;
     struct M44 matrix, temp0, temp1;
@@ -62,11 +54,11 @@ void NNSi_G3dFuncSbc_BB(struct Context *ctx, int mode) {
             NNS_G3dGeBufferOP_N(0x14, &arg0, 1);
         }
     }
-    stage = ctx->callback ? ctx->stage : 0;
+    stage = ctx->callback[G3D_SBC_BB] ? ctx->callbackTiming[G3D_SBC_BB] : 0;
     if (stage == 1) {
         ctx->flags &= ~0x40;
-        ctx->callback(ctx);
-        stage = ctx->callback ? ctx->stage : 0;
+        ctx->callback[G3D_SBC_BB](ctx);
+        stage = ctx->callback[G3D_SBC_BB] ? ctx->callbackTiming[G3D_SBC_BB] : 0;
         handled = ctx->flags & 0x40;
     } else {
         handled = 0;
@@ -79,10 +71,10 @@ void NNSi_G3dFuncSbc_BB(struct Context *ctx, int mode) {
         while (G3X_GetClipMtx(matrix.m) != 0) {
         }
         if (gG3dGlobal.f_fc & 1) {
-            MTX_Copy43To44_((struct Mtx43 *)func_020820f8(), (struct Mtx44 *)& temp0);
+            MTX_Copy43To44_((struct Mtx43 *)G3d_GetModelViewMatrix(), (struct Mtx44 *)& temp0);
             MTX_Concat44(&matrix, &temp0, &matrix);
         } else if (gG3dGlobal.f_fc & 2) {
-            MTX_Copy43To44_((struct Mtx43 *)& data_021a1904, (struct Mtx44 *)& temp1);
+            MTX_Copy43To44_((struct Mtx43 *)& gNNS_G3dGlb_CameraMtx, (struct Mtx44 *)& temp1);
             MTX_Concat44(&matrix, &temp1, &matrix);
         }
         pos[0] = matrix.m[12];
@@ -93,23 +85,23 @@ void NNSi_G3dFuncSbc_BB(struct Context *ctx, int mode) {
         scale[2] = VEC_Mag(&matrix.m[8]);
         if (gG3dGlobal.f_fc & 1) {
             *(volatile u32 *)0x04000400 = 0x171012;
-            MIi_CpuSend32(data_02102254, (void *)0x04000400, 8);
-            MIi_CpuSend32(func_020820b8(), (void *)0x04000400, 0x30);
+            MIi_CpuSend32(gG3dBillboardCommands_PopAndMode, (void *)0x04000400, 8);
+            MIi_CpuSend32(G3d_GetInverseModelViewMatrix(), (void *)0x04000400, 0x30);
             *(volatile u32 *)0x04000400 = 0x1b19;
-            MIi_CpuSend32(data_0210225c, (void *)0x04000400, 0x3c);
+            MIi_CpuSend32(gG3dBillboardRotation, (void *)0x04000400, 0x3c);
         } else if (gG3dGlobal.f_fc & 2) {
             *(volatile u32 *)0x04000400 = 0x171012;
-            MIi_CpuSend32(data_02102254, (void *)0x04000400, 8);
+            MIi_CpuSend32(gG3dBillboardCommands_PopAndMode, (void *)0x04000400, 8);
             MIi_CpuSend32(NNS_G3dGlbGetInvV(), (void *)0x04000400, 0x30);
             *(volatile u32 *)0x04000400 = 0x1b19;
-            MIi_CpuSend32(data_0210225c, (void *)0x04000400, 0x3c);
+            MIi_CpuSend32(gG3dBillboardRotation, (void *)0x04000400, 0x3c);
         } else {
-            MIi_CpuSend32(data_02102250, (void *)0x04000400, 0x48);
+            MIi_CpuSend32(gG3dBillboardCommands, (void *)0x04000400, 0x48);
         }
     }
     if (stage == 3) {
         ctx->flags &= ~0x40;
-        ctx->callback(ctx);
+        ctx->callback[G3D_SBC_BB](ctx);
         handled = ctx->flags & 0x40;
     } else {
         handled = 0;

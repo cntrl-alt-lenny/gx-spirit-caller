@@ -1,38 +1,25 @@
-#include "../game/ov002_duel.h"
+#include "../game/ov002_effect_steps.h"
 
-struct S7f08 {
-    unsigned short f0;
-    unsigned short side : 1;
-    unsigned short idx : 5;
-    unsigned short type : 6;
-    unsigned short rest : 4;
-};
+extern int Ov002_RemoveSlotsFromPlay(Ov002Effect *effect, int mask, int flags);
+extern void func_ov002_021d7b98(int self, int arg1);
 
-struct G288 {
-    char pad[0x5b4];
-    int state;
-};
-
-extern struct G288 data_ov002_022ce1a8;
-
-extern int Ov002_RemoveSlotsFromPlay(struct S7f08 *self, unsigned int mask, int c);
-extern void func_ov002_021d7b98(int self, int b);
-
-int Ov002_StartCardOfSanctity(struct S7f08 *self) {
-    if (self->type == 0x23) return 1;
-    switch (data_ov002_022ce1a8.state) {
+int Ov002_StartCardOfSanctity(Ov002Effect *effect) {
+    if (effect->event == EVENT_USE_SPELL_TRAP_TABLE) {
+        return 1;
+    }
+    switch (EFFECTS.startState) {
     case 0: {
-        int sh = self->side << 4;
-        Ov002_RemoveSlotsFromPlay(self, ~(1 << (sh + self->idx)) & (0xffff << sh), 0);
-        data_ov002_022ce1a8.state++;
+        int shift = effect->player << 4;
+        Ov002_RemoveSlotsFromPlay(effect, ~(1 << (shift + effect->slot)) & (0xffff << shift), 0);
+        EFFECTS.startState++;
         return 0;
     }
     case 1:
-        if (data_ov002_022cf08c.players[self->side & 1].handCount != 0) {
-            func_ov002_021d7b98(self->side, 0);
+        if (DUEL.players[effect->player & 1].handCount != 0) {
+            func_ov002_021d7b98(effect->player, 0);
             return 0;
         }
-        data_ov002_022ce1a8.state++;
+        EFFECTS.startState++;
         return 0;
     }
     return 1;

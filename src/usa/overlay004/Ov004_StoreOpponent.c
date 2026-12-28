@@ -7,7 +7,7 @@ int Ov004_StoreOpponent(Friend *opponent) {
     ConnectScene *scene = &gOv004_Scene;
     Friend *friend = gOv004_Scene.friends;
     int oldest;
-    u32 firstMet;
+    u32 oldestMet;
 
     for (i = 0; i < MAX_FRIENDS; i++, friend++) {
         if (DWC_IsEqualFriendData(opponent, friend)) {
@@ -31,13 +31,13 @@ int Ov004_StoreOpponent(Friend *opponent) {
         return i;
     }
     oldest = -1;
-    firstMet = 0xffffffff;
+    oldestMet = 0xffffffff;
     for (i = 0; i < MAX_FRIENDS; i++) {
         u32 lastMet = scene->friends[i].lastMet;
 
-        if (lastMet < firstMet) {
+        if (lastMet < oldestMet) {
             oldest = i;
-            firstMet = lastMet;
+            oldestMet = lastMet;
         }
     }
     opponent->isUsed = 1;

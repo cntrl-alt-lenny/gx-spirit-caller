@@ -1,6 +1,6 @@
 #include "ov004_wifi.h"
 
-extern void func_0209372c(void);    /* waits for the vertical blank */
+extern void Os_WaitForVBlank(void);    /* waits for the vertical blank */
 
 /* The program, from beginning to end. Returns -1 if the options are wrong. */
 int Ov004_RunSettingsProgram(int heap, int language, int options) {
@@ -22,7 +22,7 @@ int Ov004_RunSettingsProgram(int heap, int language, int options) {
         Ov004_RunTasks(list);
         Ov004_UpdateScreenPower();
         Ov004_UpdatePowerLed();
-        func_0209372c();
+        Os_WaitForVBlank();
     } while (!gOv004_ProgramEnded);
     Ov004_FreeSystem();
     return 0;

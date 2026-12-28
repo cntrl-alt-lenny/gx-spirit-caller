@@ -15,32 +15,33 @@ struct G288 {
     int state;
 };
 
-extern struct G288 data_ov002_022ce288;
-extern int data_ov002_022cd744[];
+extern struct G288 gOv002_Chain;
+extern int gOv002_PlayerTypes[];
 
-extern int Ov002_CanActivateWithListableCard(void *effect, int);
+struct Ov002Effect;
+extern int Ov002_CanActivateWithListableCard(void *effect, void *previous);
 extern int Ov002_AskYesNo(int text);
-extern int Ov002_ChooseListTarget(struct S022438e0 *effect, int b);
+extern int Ov002_ChooseListTarget(struct S022438e0 *effect, struct Ov002Effect *b);
 
-int Ov002_ChooseOptionalListTarget(struct S022438e0 *self, int b) {
+int Ov002_ChooseOptionalListTarget(struct S022438e0 *self, struct Ov002Effect *b) {
     if (Ov002_CanActivateWithListableCard(self, b) == 0) {
         return 1;
     }
     if (self->wc == 0) {
-        switch (data_ov002_022ce288.state) {
+        switch (gOv002_Chain.state) {
         case 0:
-            if (data_ov002_022cd744[self->w2.b0] == 1) {
-                data_ov002_022cf16c.dialogResult = 1;
+            if (gOv002_PlayerTypes[self->w2.b0] == 1) {
+                gOv002_Duel.dialogResult = 1;
             } else {
                 Ov002_AskYesNo(0x2f);
             }
-            data_ov002_022ce288.state++;
+            gOv002_Chain.state++;
             return 0;
         case 1:
-            if (data_ov002_022cf16c.dialogResult == 0) {
+            if (gOv002_Duel.dialogResult == 0) {
                 return 1;
             }
-            data_ov002_022ce288.state = 0;
+            gOv002_Chain.state = 0;
             self->wc = 1;
             return 0;
         }

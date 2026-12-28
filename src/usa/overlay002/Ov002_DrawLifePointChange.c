@@ -2,11 +2,11 @@
 #include <nitro/g2.h>
 #include <nnsys/g2d.h>
 
-extern int data_ov002_022cd65c[];
-extern unsigned char data_ov002_022d0e9c[];
+extern int gOv002_DuelInfo[];
+extern unsigned char gOv002_DuelSpriteOamManager[];
 extern short gSinCosTable[];
-extern int func_020a9828(void);
-extern void func_0208b008(int matrix, int a, int b);
+extern int rand(void);
+extern void MTX_SetScale22_(int *matrix, int a, int b);
 
 void Ov002_DrawLifePointChange(Ov002StatusPanel *self, int side) {
     int digits[7];
@@ -17,7 +17,7 @@ void Ov002_DrawLifePointChange(Ov002StatusPanel *self, int side) {
     if (self->changeTimer == 0 || self->changeMode == LIFE_SET_TOTAL || self->change[side] == 0) {
         return;
     }
-    x = side == (data_ov002_022cd65c[1] ^ 1) ? 0xc0 : 0x40;
+    x = side == (gOv002_DuelInfo[1] ^ 1) ? 0xc0 : 0x40;
     y = self->changeMode == LIFE_BATTLE ? 0x50 : 0x30;
     scale = 0;
     wave = 0;
@@ -32,7 +32,7 @@ void Ov002_DrawLifePointChange(Ov002StatusPanel *self, int side) {
             break;
         case 2:
         case 4:
-            x += func_020a9828() % 3 - 1;
+            x += rand() % 3 - 1;
             offset = 0;
             wave = 1;
             break;
@@ -83,10 +83,10 @@ void Ov002_DrawLifePointChange(Ov002StatusPanel *self, int side) {
                 continue;
             }
             s = 0x1000 - (t * 0x1000 / 128);
-            func_0208b008((int)matrix, s, s);
+            MTX_SetScale22_(matrix, s, s);
             sprite.attr = (sprite.attr & 0xfe00ff00) | ((y - 16) & 255) | (((x - 8) & 0x1ff) << 16);
             sprite.attr = (sprite.attr & 0xc1fffcff) | 0x300 |
-                    (NNS_G2dEntryOamManagerAffine(data_ov002_022d0e9c, matrix) << 25);
+                    (NNS_G2dEntryOamManagerAffine(gOv002_DuelSpriteOamManager, matrix) << 25);
         } else if (wave) {
             if (t > 64) {
                 continue;
@@ -96,6 +96,6 @@ void Ov002_DrawLifePointChange(Ov002StatusPanel *self, int side) {
         } else {
             sprite.attr = (sprite.attr & 0xfe00ff00) | (y & 255) | ((x & 0x1ff) << 16);
         }
-        NNS_G2dEntryOamManagerOam(data_ov002_022d0e9c, &sprite, 1);
+        NNS_G2dEntryOamManagerOam(gOv002_DuelSpriteOamManager, &sprite, 1);
     }
 }

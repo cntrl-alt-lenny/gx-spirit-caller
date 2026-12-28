@@ -30,7 +30,7 @@ int Ov002_OfferSingleTributeSummon(void) {
         } else {
             TURN.dialogResult = 0;
         }
-        data_ov002_022cd318.phase++;
+        gOv002_Summon_Phase.phase++;
         return 0;
     case 1:
         if (TURN.dialogResult) {

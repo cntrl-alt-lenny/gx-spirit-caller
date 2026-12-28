@@ -7,7 +7,7 @@
  * The upper screen (PackInfo) shows the chosen pack with its name, its text and how many of its
  * cards the player has, or the text of a card, or the script of a pack that opens.
  *
- * The files are in /Getpack and /Pack; the table of scenes in main (data_020c4124) calls the scene
+ * The files are in /Getpack and /Pack; the table of scenes in main (gSceneTable) calls the scene
  * "buy packs". */
 #ifndef GAME_OV008_CORE_H_
 #define GAME_OV008_CORE_H_
@@ -157,7 +157,7 @@ extern OpeningPage gOv008_OpeningPage;
 #define OPENING_FRAMES_RARE 0x19f
 
 /* The upper screen. */
-typedef struct {
+typedef struct PackInfo {
     Script *background;
     Script *picture;                /* of the pack or the card */
     Script *opening;                /* a pack that opens */
@@ -185,10 +185,10 @@ extern PackInfo *gOv008_InfoPointer;    /* always &gOv008_Info; most of the code
 #define TEXT_PERCENT_COLLECTED 0x1c8        /* "%d%% collected" */
 
 /* The scripts of the upper screen, in main. */
-extern u32 data_020f8400[];         /* a card */
-extern u32 data_020f84f0[];         /* the background */
-extern u32 data_020f8620[];         /* a pack */
-extern u32 data_020f86f8[];         /* a pack that opens and its cards */
+extern u32 gCardInfoPictureScript[];         /* a card */
+extern u32 gShopInfoBackgroundScript[];         /* the background */
+extern u32 gShopPackPictureScript[];         /* a pack */
+extern u32 gPackOpeningScript[];         /* a pack that opens and its cards */
 /* The first value that all scripts share. */
 #define SHARED_FLAGS 0
 enum { SHARED_FLAG_END = 1, SHARED_FLAG_OPENING = 2 };
@@ -399,10 +399,10 @@ extern char gOv008_PathObjNumUe[], gOv008_PathObjStockCursor[], gOv008_PathObjSp
 extern char gOv008_PathObjScardCursor[], gOv008_PathObjNumDp[], gOv008_PathTanka[];
 extern char gOv008_PathObjAnime[], gOv008_PathPageLr[], gOv008_PathNoCard[];
 /* With a number, and once more for the Japanese version of the game. */
-extern char data_ov008_021b2560[], gOv008_PathPackJapanese[];               /* a pack */
+extern char gOv008_PathPack[], gOv008_PathPackJapanese[];               /* a pack */
 extern char gOv008_PathSmallPack[], gOv008_PathSmallPackJapanese[];
 extern char gOv008_PathPackTexture[], gOv008_PathPackTextureJapanese[];
-extern char gOv008_PathCardTexture[], data_ov008_021b263c[];                /* a card, twice */
+extern char gOv008_PathCardTexture[], gOv008_CardPicturePathFormat[];                /* a card, twice */
 extern char gOv008_CompleteSign[], gOv008_CompleteSignJapanese[];       /* "!" and a star */
 
 /* Main: the saved packs and the cards. PACK is a Pack.id. */
@@ -423,9 +423,9 @@ extern char *PackText_GetName(int index);           /* the name */
 extern char *PackText_GetText(int index);           /* the text */
 extern int Pack_ListCards(int pack, int *out, int capacity);    /* its cards, with a 0 at the end */
 extern u32 Card_GetRarity(int id);             /* its kind: 4, 3, 2 and 1 are special */
-extern int Card_WasObtained(int id);             /* the player has it */
+extern int Card_WasObtained(int id);             /* not 0: the player has obtained it */
 extern void Card_Give(int id, int count); /* both give it to the player */
-extern void func_0202bb98(int card, int enabled);
+extern void Card_SetPackMark(int card, int enabled);
 extern void *Card_LoadSmallPicture(int id);           /* loads its small picture; 0: the colours */
 
 /* SHOP_FLAG_: the stock went down already at that time of the day. */

@@ -17,9 +17,10 @@ struct FuncOv002021f51b8Self {
     } f2;
 };
 
-extern int Ov002_StartOptionalLifePointCost(struct FuncOv002021f51b8Self *effect, int previous);
+struct Ov002Effect;
+extern int Ov002_StartOptionalLifePointCost(struct FuncOv002021f51b8Self *effect, struct Ov002Effect *previous);
 
-int Ov002_StartOptionalPaymentExceptStandby(struct FuncOv002021f51b8Self *self, int arg) {
+int Ov002_StartOptionalPaymentExceptStandby(struct FuncOv002021f51b8Self *self, struct Ov002Effect *arg) {
     if (self->f2.tag6 == 2) return 1;
     return Ov002_StartOptionalLifePointCost(self, arg);
 }

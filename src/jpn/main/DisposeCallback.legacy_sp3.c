@@ -1,25 +1,22 @@
-/* DisposeCallback: no-op if param1==0. Otherwise, under an IRQ-disabled
- * critical section, run NNS_SndArcSetCurrent(param1), and if param0 matches
- * NNS_SndArcGetFileAddress(param2) also fire NNS_SndArcSetFileAddress(param2, 0); finally
- * re-run NNS_SndArcSetCurrent() on the first call's own result before
- * restoring interrupts. */
 #include <nitro/os_irq.h>
 #include <nnsys/snd_arc.h>
 
-extern int NNS_SndArcSetCurrent(int new_val);
+extern int NNS_SndArcSetCurrent(int new_val); /* returns the one before */
 
-void DisposeCallback(int param0, int param1, int param2) {
-    int r;
-    int irq_state;
+/* For a block of a sound heap that is given up: the sound archive forgets the address of the file
+ * if it still is this block. */
+void DisposeCallback(int memory, int arc, int file) {
+    int previous;
+    int irq;
 
-    if (param1 == 0) {
+    if (arc == 0) {
         return;
     }
-    irq_state = OS_DisableIrq();
-    r = NNS_SndArcSetCurrent(param1);
-    if (param0 == NNS_SndArcGetFileAddress(param2)) {
-        NNS_SndArcSetFileAddress(param2, 0);
+    irq = OS_DisableIrq();
+    previous = NNS_SndArcSetCurrent(arc);
+    if (memory == NNS_SndArcGetFileAddress(file)) {
+        NNS_SndArcSetFileAddress(file, 0);
     }
-    NNS_SndArcSetCurrent(r);
-    OS_RestoreIrq(irq_state);
+    NNS_SndArcSetCurrent(previous);
+    OS_RestoreIrq(irq);
 }

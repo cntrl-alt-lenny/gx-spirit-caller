@@ -1,43 +1,41 @@
-#include "../game/match_record.h"
+#include "../game/dwc_match.h"
 
-extern int DwcFriends_FindFriendIndex(int key);
-extern int DwcMatch_CheckBrowserResult(int code);
-extern void func_0204c0ac(void);
-extern int func_0204cf08(int, int, int);
-extern int func_0204f034(int);
-extern void func_0204f34c(int mode);
-typedef void (*Callback)(int, int, int, int, int, int);
-typedef struct {
-    char pad0[0x15];
-    unsigned char mode;
-    char pad1[0x1ee];
-    int key;
-    char pad2[0x254];
-    Callback callback;
-    int arg;
-} Context;
-void func_0204bed0(int action) {
-    int empty;
-    Context *saved;
-    int index;
+extern int DwcFriends_FindFriendIndex(int profileId);
+extern int DwcMatch_CheckBrowserResult(int result);
+
+/* `action` 0: finishes a cancellation. Else resets the match with it as the mode; then a host or
+ * a joining player reports the match as cancelled, and with 1 the other types search again. */
+void DwcMatch_CancelOrRestartMatch(int action) {
+    int isSelf;
+    DwcMatchWork *work;
+    int friendIndex;
+
     if (action == 0) {
-        func_0204c0ac();
+        DwcMatch_FinishCancellation();
         return;
     }
-    func_0204f34c(action);
-    if (DwcMatch_GetWork()->mode == 2 || DwcMatch_GetWork()->mode == 3) {
-        empty = DwcMatch_GetWork()->unk204 == 0;
-        saved = (Context *)DwcMatch_GetWork();
-        index = DwcFriends_FindFriendIndex(DwcMatch_GetWork()->unk204);
-        saved->callback(0, 1, empty, 0, index, ((Context *)DwcMatch_GetWork())->arg);
+    DwcMatch_ResetMatch(action);
+    if (DWC_MATCH->matchType == DWC_MATCH_HOST || DWC_MATCH->matchType == DWC_MATCH_JOIN) {
+        isSelf = DWC_MATCH->subjectProfileId == 0;
+        work = DWC_MATCH;
+        friendIndex = DwcFriends_FindFriendIndex(DWC_MATCH->subjectProfileId);
+        work->matchedCallback(0, 1, isSelf, 0, friendIndex, DWC_MATCH->matchedArg);
         return;
     }
-    if (DwcMatch_GetWork()->mode == 0) {
-        if (action != 1) return;
-        if (DwcMatch_CheckBrowserResult(func_0204f034(0)) != 0) return;
+    if (DWC_MATCH->matchType == DWC_MATCH_ANYBODY) {
+        if (action != 1) {
+            return;
+        }
+        if (DwcMatch_CheckBrowserResult(DwcMatch_QueryServers(0)) != 0) {
+            return;
+        }
     } else {
-        if (DwcMatch_GetWork()->mode != 1) return;
-        if (action != 1) return;
-        func_0204cf08(0, 0, 0);
+        if (DWC_MATCH->matchType != DWC_MATCH_FRIENDS) {
+            return;
+        }
+        if (action != 1) {
+            return;
+        }
+        DwcMatch_RequestNextFriendMatch(0, 0, 0);
     }
 }

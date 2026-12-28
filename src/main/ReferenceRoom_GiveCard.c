@@ -1,61 +1,34 @@
-/* The six reward flags select a card. Keep the order of the branches for the match. */
-extern void *SysWork_GetStoryEvent(void);
+#include "game/system_calls.h"
+
+extern StoryRequest *SysWork_GetStoryEvent(void);
 extern void Card_GiveWithData(int card, int count);
 
-int ReferenceRoom_GiveCard(int flag) {
-    int card;
-    void *ctx;
+/* The reward for a completed part of the tutorial or difficulty of the puzzles. scriptBit is one
+ * REFERENCE_..._DONE bit, not the number of a script. */
+int ReferenceRoom_GiveCard(int scriptBit) {
+    int card = 0;
 
-    card = 0;
-    if (flag > 0x20000) {
-        goto gt_20000;
-    }
-    if (flag >= 0x20000) {
-        goto eq_20000;
-    }
-    if (flag > 0x8000) {
-        goto gt_8000;
-    }
-    if (flag == 0x8000) {
+    switch (scriptBit) {
+    case REFERENCE_TUTORIAL_DONE:
         card = 0x161d;
-    }
-    goto tail;
-
-gt_8000:
-    if (flag == 0x10000) {
+        break;
+    case REFERENCE_TUTORIAL_DONE << 1:
         card = 0x154c;
-    }
-    goto tail;
-
-gt_20000:
-    if (flag > 0x80000) {
-        goto gt_80000;
-    }
-    if (flag >= 0x80000) {
-        goto eq_80000;
-    }
-    if (flag == 0x40000) {
+        break;
+    case REFERENCE_TUTORIAL_DONE << 2:
+        card = 0x132f;
+        break;
+    case REFERENCE_PUZZLE_DONE:
         card = 0x119b;
-    }
-    goto tail;
-
-gt_80000:
-    if (flag == 0x100000) {
+        break;
+    case REFERENCE_PUZZLE_DONE << 1:
+        card = 0x1798;
+        break;
+    case REFERENCE_PUZZLE_DONE << 2:
         card = 0x18f6;
+        break;
     }
-    goto tail;
-
-eq_20000:
-    card = 0x132f;
-    goto tail;
-
-eq_80000:
-    card = 0x1798;
-tail:
-
-    ctx = SysWork_GetStoryEvent();
-    *(unsigned int *)((char *)ctx + 0x18) =
-        (*(unsigned int *)((char *)ctx + 0x18) & 0xffff0000) | (card & 0xffff);
+    SysWork_GetStoryEvent()->card = card;
     Card_GiveWithData(card, 1);
     return card;
 }

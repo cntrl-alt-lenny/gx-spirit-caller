@@ -1,13 +1,10 @@
-/* Chapter 33. */
-#include "../game/system_work.h"
+/* Chapter 33. Three duels at the Spirit Gates. A win only counts if the opponent has special summoned
+ * Uria, Hamon or Raviel in it; if not, the duel comes again. */
+#include "../game/system_calls.h"
 
-extern void *func_0201725c(void);
-extern void SysWork_ClearMusic(void);
-extern unsigned int SysWork_GetDuelResult(void);
-extern void SysWork_SetPlace(unsigned int place);
-extern int SysWork_GetPlace(void);
-extern void MapPlace_Close(int place);
-extern void SysWork_MarkStoryDay(void);
+/* Not 0 when that happened: the flag at 0xbb8 of the state that all scenes share. Duel_RunScene
+ * clears it, Ov002_StartScreenCommand sets it. */
+extern int Duel_GetOpponentSummonFlagForThreeCards(void);
 
 void Story_HandleChapter33(StoryRequest *event) {
     SavedSystem *system = SAVED_SYSTEM();
@@ -17,51 +14,52 @@ void Story_HandleChapter33(StoryRequest *event) {
     }
     switch (system->part) {
     case 1:
-        if (SysWork_GetPlace() != 0x70) {
+        if (SysWork_GetPlace() != PLACE_ON_MAP(MAP_SPIRIT_GATES)) {
             return;
         }
-        event->chapterScript = 0x00210100;
+        event->chapterScript = CHAPTER_SCRIPT(33, 1, 0);
         if (system->keepStoryDay == 0) {
             SysWork_SetPlace(0);
         }
         SysWork_ClearMusic();
         return;
     case 2:
-        switch (system->unk924) {
+        switch (system->partStep) {
         case 1:
-            system->unk924 = 4;
+            system->partStep = 4;
+            /* fallthrough */
         case 4:
-            if (SysWork_GetPlace() != 0x70) {
+            if (SysWork_GetPlace() != PLACE_ON_MAP(MAP_SPIRIT_GATES)) {
                 return;
             }
-            event->chapterScript = 0x00210200;
-            *(int *)((char *)system + 0x8e0) = (*(int *)((char *)system + 0x8e0) & ~1) | 1;
+            event->chapterScript = CHAPTER_SCRIPT(33, 2, 0);
+            system->storyChosen = 1;
             return;
         case 3:
             if (system->storyChosen != 0) {
                 return;
             }
-            if (SysWork_GetDuelResult() == 0) {
-                if (func_0201725c() != 0) {
-                    event->chapterScript = 0x00210201;
+            if (SysWork_GetDuelResult() == RESULT_WON) {
+                if (Duel_GetOpponentSummonFlagForThreeCards() != 0) {
+                    event->chapterScript = CHAPTER_SCRIPT(33, 2, 1);
                     return;
                 }
-                event->chapterScript = 0x00210204;
+                event->chapterScript = CHAPTER_SCRIPT(33, 2, 4);
                 if (system->keepStoryDay != 0) {
                     return;
                 }
                 system->part = 2;
-                system->unk924 = 6;
+                system->partStep = 6;
                 return;
             } else {
-                event->chapterScript = 0x00210202;
+                event->chapterScript = CHAPTER_SCRIPT(33, 2, 2);
                 return;
             }
         case 5:
-            event->chapterScript = 0x00210205;
+            event->chapterScript = CHAPTER_SCRIPT(33, 2, 5);
             return;
         case 2:
-            event->chapterScript = 0x00210203;
+            event->chapterScript = CHAPTER_SCRIPT(33, 2, 3);
             if (system->keepStoryDay != 0) {
                 return;
             }
@@ -70,41 +68,42 @@ void Story_HandleChapter33(StoryRequest *event) {
         }
         break;
     case 3:
-        switch (system->unk924) {
+        switch (system->partStep) {
         case 1:
-            system->unk924 = 4;
+            system->partStep = 4;
+            /* fallthrough */
         case 4:
-            if (SysWork_GetPlace() != 0x70) {
+            if (SysWork_GetPlace() != PLACE_ON_MAP(MAP_SPIRIT_GATES)) {
                 return;
             }
-            event->chapterScript = 0x00210300;
-            *(int *)((char *)system + 0x8e0) = (*(int *)((char *)system + 0x8e0) & ~1) | 1;
+            event->chapterScript = CHAPTER_SCRIPT(33, 3, 0);
+            system->storyChosen = 1;
             return;
         case 3:
             if (system->storyChosen != 0) {
                 return;
             }
-            if (SysWork_GetDuelResult() == 0) {
-                if (func_0201725c() != 0) {
-                    event->chapterScript = 0x00210301;
+            if (SysWork_GetDuelResult() == RESULT_WON) {
+                if (Duel_GetOpponentSummonFlagForThreeCards() != 0) {
+                    event->chapterScript = CHAPTER_SCRIPT(33, 3, 1);
                     return;
                 }
-                event->chapterScript = 0x00210304;
+                event->chapterScript = CHAPTER_SCRIPT(33, 3, 4);
                 if (system->keepStoryDay != 0) {
                     return;
                 }
                 system->part = 3;
-                system->unk924 = 6;
+                system->partStep = 6;
                 return;
             } else {
-                event->chapterScript = 0x00210302;
+                event->chapterScript = CHAPTER_SCRIPT(33, 3, 2);
                 return;
             }
         case 5:
-            event->chapterScript = 0x00210205;
+            event->chapterScript = CHAPTER_SCRIPT(33, 2, 5);
             return;
         case 2:
-            event->chapterScript = 0x00210303;
+            event->chapterScript = CHAPTER_SCRIPT(33, 3, 3);
             if (system->keepStoryDay != 0) {
                 return;
             }
@@ -113,44 +112,45 @@ void Story_HandleChapter33(StoryRequest *event) {
         }
         break;
     case 4:
-        switch (system->unk924) {
+        switch (system->partStep) {
         case 1:
-            system->unk924 = 4;
+            system->partStep = 4;
+            /* fallthrough */
         case 4:
-            if (SysWork_GetPlace() != 0x70) {
+            if (SysWork_GetPlace() != PLACE_ON_MAP(MAP_SPIRIT_GATES)) {
                 return;
             }
-            event->chapterScript = 0x00210400;
-            *(int *)((char *)system + 0x8e0) = (*(int *)((char *)system + 0x8e0) & ~1) | 1;
+            event->chapterScript = CHAPTER_SCRIPT(33, 4, 0);
+            system->storyChosen = 1;
             return;
         case 3:
             if (system->storyChosen != 0) {
                 return;
             }
-            if (SysWork_GetDuelResult() == 0) {
-                if (func_0201725c() != 0) {
-                    event->chapterScript = 0x00210401;
+            if (SysWork_GetDuelResult() == RESULT_WON) {
+                if (Duel_GetOpponentSummonFlagForThreeCards() != 0) {
+                    event->chapterScript = CHAPTER_SCRIPT(33, 4, 1);
                     return;
                 }
-                event->chapterScript = 0x00210404;
+                event->chapterScript = CHAPTER_SCRIPT(33, 4, 4);
                 if (system->keepStoryDay != 0) {
                     return;
                 }
                 system->part = 4;
-                system->unk924 = 6;
+                system->partStep = 6;
                 return;
             } else {
-                event->chapterScript = 0x00210402;
+                event->chapterScript = CHAPTER_SCRIPT(33, 4, 2);
                 return;
             }
         case 5:
-            event->chapterScript = 0x00210205;
+            event->chapterScript = CHAPTER_SCRIPT(33, 2, 5);
             return;
         case 2:
-            event->chapterScript = 0x00210403;
+            event->chapterScript = CHAPTER_SCRIPT(33, 4, 3);
             SysWork_MarkStoryDay();
-            *(int *)((char *)system + 0x900) &= ~0x1000000;
-            MapPlace_Close(0xb);
+            system->staysUp = 0;
+            MapPlace_Close(MAP_SPIRIT_GATES);
             return;
         }
         break;

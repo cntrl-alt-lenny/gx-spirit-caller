@@ -2,6 +2,6 @@
 #include "../game/ov000_story.h"
 
 int Ov000_IsBackgroundChanging(void) {
-    Background *background = &data_ov000_021c74b4;
+    Background *background = &gOv000_Story_Background;
     return gOv000_Story.background.change != CHANGE_NONE || background->wipeTime != 0;
 }

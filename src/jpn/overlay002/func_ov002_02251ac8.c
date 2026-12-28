@@ -2,7 +2,7 @@
 
 extern int Card_IsMonster(int id);
 extern unsigned int Card_GetType(int id);
-extern int Ov002_GoesToGrave(int);
+extern int Ov002_GoesToGrave(int arg0);
 
 void func_ov002_02251ac8(int player, int unusedEffectId, int filter) {
     int offset = (player & 1) * (int)sizeof(Ov002Player);

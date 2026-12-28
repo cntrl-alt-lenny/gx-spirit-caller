@@ -1,6 +1,6 @@
 #include <nitro/wcm.h>
 
-extern void WcmNotify(int a, int b, int c, int d);
+extern void WcmNotify(int result, int bssDesc, int detail, int line);
 
 void WcmWmcbEndScan(void *self) {
     switch (*(unsigned short *)((char *)self + 0x2)) {

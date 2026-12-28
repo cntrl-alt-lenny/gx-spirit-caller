@@ -7,9 +7,9 @@ void Ov004_HandleError(WifiTask *task) {
 
     flag = TakeIsNew(task);
     if (flag) {
-        type = func_020334fc(func_02032638());
-        code = func_020334f4(func_02032638());
-        task->errorText = func_020340c4(type, code);
+        type = Wifi_GetErrorType(Wifi_GetSession());
+        code = Wifi_GetErrorCode(Wifi_GetSession());
+        task->errorText = Wifi_FindErrorText(type, code);
         if (scene->isLeaving != 0) {
             Ov004_CloseDialog(&gOv004_Dialog);
             scene->isLeaving = 0;
@@ -21,8 +21,8 @@ void Ov004_HandleError(WifiTask *task) {
     if (flag) {
         return;
     }
-    if (func_02034110(task->errorText) != 0) {
-        Wifi_LogOut(func_02032638());
+    if (Wifi_ShouldLogOutForError(task->errorText) != 0) {
+        Wifi_LogOut(Wifi_GetSession());
         SetState(task, WIFI_LEAVE);
     } else {
         if (scene->screen == SCREEN_LIST) {
@@ -31,7 +31,7 @@ void Ov004_HandleError(WifiTask *task) {
         gSharedState.opponentFriend = -1;
         Ov004_ClosePanel(PLAYER_SELF);
         Ov004_ClosePanel(PLAYER_OPPONENT);
-        switch (func_020334fc(func_02032638())) {
+        switch (Wifi_GetErrorType(Wifi_GetSession())) {
         case 0:
             SetState(task, WIFI_SEARCH_MENU);
             break;
@@ -54,5 +54,5 @@ void Ov004_HandleError(WifiTask *task) {
             break;
         }
     }
-    func_02033504(func_02032638());
+    Wifi_CleanUpAndClearError(Wifi_GetSession());
 }

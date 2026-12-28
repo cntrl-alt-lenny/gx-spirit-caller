@@ -4,18 +4,18 @@ struct Buf {
     int count;
     int data[1];
 };
-extern struct Buf *data_021a4740;
-extern int data_021a4744;
+extern struct Buf *gG3dGeBuffer;
+extern int gNNS_G3dGeIsSendingDL;
 extern void NNS_G3dGeWaitSendDL(void);
 
 void NNS_G3dGeFlushBuffer(void) {
     struct Buf *b;
     int n;
 
-    if (data_021a4744 != 0) {
+    if (gNNS_G3dGeIsSendingDL != 0) {
         NNS_G3dGeWaitSendDL();
     }
-    b = data_021a4740;
+    b = gG3dGeBuffer;
     if (b == 0) {
         return;
     }
@@ -24,5 +24,5 @@ void NNS_G3dGeFlushBuffer(void) {
         return;
     }
     MIi_CpuSend32(b->data, (void *)0x04000400, n * 4);
-    data_021a4740->count = 0;
+    gG3dGeBuffer->count = 0;
 }

@@ -1,7 +1,9 @@
 #include <nitro/os_time.h>
 
+struct GpConnection;
+
 typedef struct {
-    void **object;
+    struct GpConnection **object;
     unsigned int state;
     char pad[0x28];
     int active;
@@ -11,8 +13,8 @@ extern State *gDwcLogin;
 extern int Dwc_HasError(void);
 extern void DwcLogin_PollAuthentication(void);
 extern void DwcLogin_FailLogin(int, int);
-extern int func_02055f78(void **a0);
-extern unsigned long long _ll_udiv(unsigned long long, unsigned int, int);
+extern int Gp_UpdateConnection(struct GpConnection **connection);
+extern unsigned long long _ll_udiv(unsigned long long a, unsigned long long b);
 
 void DwcLogin_UpdateLogin(void) {
     unsigned long long diff;
@@ -26,10 +28,10 @@ void DwcLogin_UpdateLogin(void) {
     case 3:
     case 4:
         if (gDwcLogin->object != 0 && *gDwcLogin->object != 0)
-            func_02055f78(gDwcLogin->object);
+            Gp_UpdateConnection(gDwcLogin->object);
         if (gDwcLogin->active != 0) {
             diff = (OS_GetTick() - gDwcLogin->tick) << 6;
-            if (_ll_udiv(diff, 0x82ea, 0) > 0xea60) {
+            if (_ll_udiv(diff, 0x82ea) > 0xea60) {
                 DwcLogin_FailLogin(6, -0xee8e);
                 gDwcLogin->active = 0;
             }

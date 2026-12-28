@@ -13,24 +13,24 @@ typedef struct {
     unsigned short f36;
 } State;
 
-extern unsigned short data_021a82b0;
-extern State data_021a82b4;
-extern void PXI_SetFifoRecvCallback(int slot, void *value);
+extern unsigned short gTpInitialized;
+extern State gTpWork;
+extern void PXI_SetFifoRecvCallback(int slot, void (*value)(int, unsigned int, int));
 extern void TPi_TpCallback(int unused, unsigned int value, int error);
 
 void TP_Init(void) {
-    if (data_021a82b0 != 0) {
+    if (gTpInitialized != 0) {
         return;
     }
-    data_021a82b0 = 1;
+    gTpInitialized = 1;
     PXI_Init();
-    data_021a82b4.f32 = 0;
-    data_021a82b4.f36 = 0;
-    data_021a82b4.fc = 0;
-    data_021a82b4.f0 = 0;
-    data_021a82b4.f10 = 0;
-    data_021a82b4.f30 = 0;
-    data_021a82b4.f34 = 0;
+    gTpWork.f32 = 0;
+    gTpWork.f36 = 0;
+    gTpWork.fc = 0;
+    gTpWork.f0 = 0;
+    gTpWork.f10 = 0;
+    gTpWork.f30 = 0;
+    gTpWork.f34 = 0;
     while (PXI_IsCallbackReady(6, 1) == 0) {
     }
     PXI_SetFifoRecvCallback(6, TPi_TpCallback);

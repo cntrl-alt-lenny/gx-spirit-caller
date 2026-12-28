@@ -1,14 +1,14 @@
 #include "game/card_data.h"
 
-extern u8 data_02105bc0[];          /* gSave.cardCounts */
+extern u8 gSave_OwnedCardCounts[];          /* gSave.cardCounts */
 
 void Card_SetOwnedCount(int id, int count) {
     int index = Card_GetIndex(id);
 
     if (index % 2 == 0) {
-        data_02105bc0[index / 2] &= 0xf0;
-        data_02105bc0[index / 2] |= count;
+        gSave_OwnedCardCounts[index / 2] &= 0xf0;
+        gSave_OwnedCardCounts[index / 2] |= count;
     } else {
-        data_02105bc0[index / 2] = (data_02105bc0[index / 2] & 0xf) | (count << 4);
+        gSave_OwnedCardCounts[index / 2] = (gSave_OwnedCardCounts[index / 2] & 0xf) | (count << 4);
     }
 }

@@ -1,15 +1,15 @@
 #include "game/card_text.h"
 #include <nitro/os_format.h>
 
-extern short data_020be9e8[];
-extern char data_020c6d28[];
+extern short gCardGenrePictureNumbers[];
+extern char gEffectPicturePathFormat[];
 
 void CardText_LoadEffectPicture(int slot, int genre) {
     char path[32];
     BackgroundLoad load;
-    short picture = data_020be9e8[genre];
+    short picture = gCardGenrePictureNumbers[genre];
 
-    OS_SPrintf(path, data_020c6d28, picture);
+    OS_SPrintf(path, gEffectPicturePathFormat, picture);
     GraphicsLoad_Init(&load);
     load.file = File_Load(path, 4, 0);
     load.layer = gCardText.foreground;

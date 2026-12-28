@@ -8,14 +8,14 @@ typedef struct {
 } Entry;
 
 static inline const Entry *hashTable(void) {
-    extern Entry data_02102b64[];
+    extern Entry gFsOverlayDigestBoundary[];
 
-    return data_02102b64;
+    return gFsOverlayDigestBoundary;
 }
 
 extern u32 FSi_GetOverlayBinarySize(u8 *overlay);
 extern int FSi_CompareDigest(unsigned int expected, int data, int size);
-extern void func_02093b08(void);
+extern void OS_HaltForever(void);
 extern void MIi_UncompressBackward(void *p);
 
 typedef void (*Init)(void);
@@ -40,8 +40,8 @@ void FS_StartOverlay(Overlay *p) {
         int ok = 0;
 
         if (p->flags & 2) {
-            extern Entry data_02102b64[];
-            int span = (int)data_02102b64 - (int)hashTable();
+            extern Entry gFsOverlayDigestBoundary[];
+            int span = (int)gFsOverlayDigestBoundary - (int)hashTable();
 
             if (p->id < span / (int)sizeof(Entry)) {
                 ok = FSi_CompareDigest((u32)hashTable()[p->id].digest, (int)p->start, size);
@@ -49,7 +49,7 @@ void FS_StartOverlay(Overlay *p) {
         }
         if (!ok) {
             MI_CpuFill8(p->start, 0, size);
-            func_02093b08();
+            OS_HaltForever();
             return;
         }
     }

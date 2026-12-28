@@ -1,0 +1,1 @@
+char gDwcConnectionSlots[128];

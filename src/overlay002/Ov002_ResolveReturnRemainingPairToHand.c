@@ -1,52 +1,29 @@
-/* Ov002_ResolveReturnRemainingPairToHand: bail if a0's bit2 (offset+4) is set, or if
- * a0->count (byte at offset+7) != 2. Otherwise build a bitmask over
- * i=0..count-1: for each i, split Ov002_GetTargetSlot(a0,i)'s result
- * into low/high bytes (low from the raw value, high from the
- * u16-truncated value >>8); if Ov002_IsTargetStillThere(a0,i,0) is nonzero,
- * set bit (high + low*16) of the mask. Finally call
- * Ov002_ReturnSlotsToHand(a0, mask).
- */
-typedef unsigned char u8;
-typedef unsigned short u16;
+#include "game/ov002_effect_steps.h"
 
-struct SA0 {
-    char _pad0[4];
-    u16 _pad4_2 : 2;
-    u16 bit2 : 1;
-    u16 _pad4_rest : 13;
-    u16 _pad6_lo : 8;
-    u16 count : 8;
-};
+extern int Ov002_ReturnSlotsToHand(Ov002Effect *effect, int mask);
 
-struct node;
-extern unsigned short Ov002_GetTargetSlot(struct node *node, int idx);
-extern int Ov002_IsTargetStillThere(void *self, int idx, int out);
-extern int Ov002_ReturnSlotsToHand(void *self, int mask);
-
-int Ov002_ResolveReturnRemainingPairToHand(struct SA0 *a0) {
+/* Only runs when unk7 is 2, the number of targets to test. */
+int Ov002_ResolveReturnRemainingPairToHand(Ov002Effect *effect) {
     int mask;
     int i;
 
-    if (a0->bit2) {
+    if (effect->effectNegated) {
         return 0;
     }
-    if (a0->count != 2) {
-        goto return_zero;
+    if (effect->unk7 != 2) {
+        goto done;
     }
-
     mask = 0;
-    for (i = 0; i < a0->count; i++) {
-        int nodeResult = Ov002_GetTargetSlot((struct node *)a0, i);
-        int lowByte = nodeResult & 0xff;
-        int highByte = ((u16)nodeResult >> 8) & 0xff;
+    for (i = 0; i < effect->unk7; i++) {
+        int target = Ov002_GetTargetSlot(effect, i);
+        int player = target & 0xff;
+        int slot = ((u16)target >> 8) & 0xff;
 
-        if (Ov002_IsTargetStillThere(a0, i, 0) != 0) {
-            mask |= 1 << (highByte + (lowByte << 4));
+        if (Ov002_IsTargetStillThere(effect, i, 0) != 0) {
+            mask |= 1 << (slot + (player << 4));
         }
     }
-
-    Ov002_ReturnSlotsToHand(a0, mask);
-
-return_zero:
+    Ov002_ReturnSlotsToHand(effect, mask);
+done:
     return 0;
 }

@@ -1,11 +1,12 @@
 #include "game/ov002_battle.h"
+#include "game/ov002_core.h"
 #include "game/card_ids.h"
 
 enum { CARD_ID, TYPE, ATTRIBUTE, LEVEL = 4, ATTACK, DEFENCE };
 
 extern unsigned int Card_GetLevel(int id);
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern void Ov002_ComputeCardStats(int player, int slot, int *ctx);
+extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *ctx);
 
 /* For a hidden card without flag 8, use its level and fixed estimates. */
 void Ov002_AiEstimateCardStats(int player, int slot, int *stats) {
@@ -14,7 +15,7 @@ void Ov002_AiEstimateCardStats(int player, int slot, int *stats) {
         id = SLOT(player, slot).card.id;
         if ((SLOT(player, slot).flags >> 8) & 1) {
             SLOT(player, slot).faceUp = 1;
-            Ov002_ComputeCardStats(player, slot, stats);
+            Ov002_ComputeCardStats(player, slot, (Ov002CardStats *)stats);
             SLOT(player, slot).faceUp = 0;
             return;
         }
@@ -41,6 +42,6 @@ void Ov002_AiEstimateCardStats(int player, int slot, int *stats) {
         stats[TYPE] = 0;
         stats[CARD_ID] = 0;
     } else {
-        Ov002_ComputeCardStats(player, slot, stats);
+        Ov002_ComputeCardStats(player, slot, (Ov002CardStats *)stats);
     }
 }

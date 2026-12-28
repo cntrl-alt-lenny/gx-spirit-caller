@@ -1,16 +1,9 @@
-typedef struct {
-    int field0;
-    char pad1[0xc - 4];
-    unsigned short field0xc;
-    unsigned short field0xe;
-    char pad2[0x12 - 0xe - 2];
-    unsigned short field12;
-} T_0207f914;
+#include "game/library_objects.h"
 
-void NNSi_G2dSrtcSetTrans(T_0207f914 *state, unsigned short x, unsigned short y) {
-    if (state->field0 == 1) {
-        state->field12 |= 8;
-        state->field0xc = x;
-        state->field0xe = y;
+void NNSi_G2dSrtcSetTrans(G2dSrtControl *srt, short x, short y) {
+    if (srt->type == G2D_SRT_ENABLED) {
+        srt->flags |= G2D_SRT_TRANS;
+        srt->x = x;
+        srt->y = y;
     }
 }

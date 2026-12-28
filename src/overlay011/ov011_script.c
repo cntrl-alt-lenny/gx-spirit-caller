@@ -3,17 +3,17 @@
 #include "game/ov011_core.h"
 
 void Ov011_StartScript(void) {
-    data_ov011_021d4000.work.scriptStep = SCRIPT_STEP_START;
+    gOv011_MapScene.work.scriptStep = SCRIPT_STEP_START;
 }
 
 int Ov011_IsScriptOver(void) {
-    return data_ov011_021d4000.work.scriptStep == SCRIPT_STEP_NONE;
+    return gOv011_MapScene.work.scriptStep == SCRIPT_STEP_NONE;
 }
 
-/* Who the next duel is against, and where. */
-void Ov011_SetDuel(int opponent, int rule, int field) {
+/* Who the next duel is against, its kind, and where. */
+void Ov011_SetDuel(int opponent, int kind, int field) {
     SCRIPT_WORK()->duelist = opponent;
-    SCRIPT_WORK()->duelKind = rule;
+    SCRIPT_WORK()->duelKind = kind;
     SCRIPT_WORK()->duelPlace = field;
 }
 
@@ -25,7 +25,7 @@ int Ov011_RunStoryScript(void) {
     Story_PrepareScript();
     Ov000_StartScript(SCRIPT_WORK()->script);
     time = SysWork_GetTime();
-    return Ov011_GetSpotField(data_ov011_021d4000.work.area, data_ov011_021d4000.work.spot, time);
+    return Ov011_GetSpotField(gOv011_MapScene.work.area, gOv011_MapScene.work.spot, time);
 }
 
 /* The Duel Academy and the Red Dorm have scenes of their own. */
@@ -47,10 +47,10 @@ void Ov011_MeetPerson(void) {
     MapWork *map = &gOv011_Map;
     int place, duelist, number;
 
-    StoryEvent_SetTrigger(6);
+    StoryEvent_SetTrigger(STORY_TRIGGER_MEETING);
     Ov011_UpdateAmbience(VIEW_ISLAND);
-    data_ov011_021d4000.work.enterPlace = 0;
-    if (Ov011_GetSlotKind(data_ov011_021d4000.work.targetSlot) == SLOT_PLACE) {
+    gOv011_MapScene.work.enterPlace = 0;
+    if (Ov011_GetSlotKind(gOv011_MapScene.work.targetSlot) == SLOT_PLACE) {
         place = Ov011_GetSlotPlace(map->targetSlot);
         number = place + PLACE_NUMBER;
         duelist = Ov011_GetDuelistInPlace(place);
@@ -63,7 +63,7 @@ void Ov011_MeetPerson(void) {
             Ov011_RunStoryScript();
         } else {
             SysWork_SetDuelist(0);
-            StoryEvent_SetTrigger(5);
+            StoryEvent_SetTrigger(STORY_TRIGGER_MAP);
             if (Story_GetEventState() || StoryEvent_HasPendingEvent()) {
                 Ov011_RunStoryScript();
             } else if (Ov011_IsPlaceWithScene(map->targetSlot)) {
@@ -85,7 +85,7 @@ void Ov011_MeetPerson(void) {
             if (Duelist_GetState(duelist)->met == 0) {
                 if (map->spot == 0) {
                     u32 colour = Ov011_GetHitMapColour(map->playerX >> 12, map->playerY >> 12);
-                    u32 *bits = (u32 *)((char *)map + 0x268);
+                    u32 *bits = (u32 *)&map->view + 1;      /* the word that has map->spot */
 
                     /* map->spot = colour, but written out to match. */
                     *bits = ((colour << 28) >> 15) | (*bits & ~0x1e000);
@@ -93,10 +93,10 @@ void Ov011_MeetPerson(void) {
                 SysWork_SetDuelist(duelist);
                 Ov011_SetDuelistMet(duelist, 1);
             } else {
-                StoryEvent_SetTrigger(5);
+                StoryEvent_SetTrigger(STORY_TRIGGER_MAP);
             }
         } else {
-            StoryEvent_SetTrigger(5);
+            StoryEvent_SetTrigger(STORY_TRIGGER_MAP);
         }
         number = Ov011_RunStoryScript();
     }
@@ -112,7 +112,7 @@ void Ov011_MeetPerson(void) {
 static inline int isWindowWanted(void) {
     MapWork *map = &gOv011_Map;
 
-    if (data_ov011_021d4000.work.script.chapterScript) {
+    if (gOv011_MapScene.work.script.chapterScript) {
         return 0;
     }
     if (SYSTEM_WORK()->hideWindow) {
@@ -134,7 +134,7 @@ static inline int isWindowWanted(void) {
 void Ov011_UpdateScript(void) {
     MapWork *map = &gOv011_Map;
 
-    switch (data_ov011_021d4000.work.scriptStep) {
+    switch (gOv011_MapScene.work.scriptStep) {
     case SCRIPT_STEP_NONE:
         break;
     case SCRIPT_STEP_START:
@@ -192,7 +192,7 @@ void Ov011_UpdateScript(void) {
         if (SysWork_GetNextScene() == 0) {
             u32 second, first;
 
-            StoryEvent_SetTrigger(5);
+            StoryEvent_SetTrigger(STORY_TRIGGER_MAP);
             second = StoryEvent_HasPendingEvent();
             first = Story_GetEventState();
             map->storyFollows = first | second;

@@ -17,22 +17,22 @@ int Ov002_RunSummonResponses(void) {
         if (EFFECTS.resolving != 0) {
             return Ov002_ResolveChain();
         }
-        data_ov002_022cd318.responseStep++;
+        gOv002_Summon_Phase.responseStep++;
     case 2:
         if (EFFECTS.building == 0 && EFFECTS.pendingCount != 0) {
             Ov002_StartSummonResponseChain();
         }
-        data_ov002_022cd318.responseStep++;
+        gOv002_Summon_Phase.responseStep++;
     case 3:
         if (EFFECTS.building != 0) {
             return Ov002_BuildChain();
         }
-        data_ov002_022cd318.responseStep++;
+        gOv002_Summon_Phase.responseStep++;
     case 4:
         if (EFFECTS.resolving != 0) {
             return Ov002_ResolveChain();
         }
-        data_ov002_022cd318.responseStep++;
+        gOv002_Summon_Phase.responseStep++;
     }
     return 0;
 }

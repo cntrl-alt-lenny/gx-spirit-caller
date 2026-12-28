@@ -1,6 +1,6 @@
 /* data_020b46a0 -- 12-entry u16 lookup table (24 bytes), evidenced
  * prefix split from the original 64-byte opaque tail carved out of
- * data_020b4680 (cm-data-020b4680-carve).
+ * gTextNibblePixels (cm-data-020b4680-carve).
  *
  * Sole consumer func_0200a250.s (USA/JPN ports; EUR's homolog reads a
  * different, address-shifted table due to localization-driven data

@@ -7,7 +7,7 @@ typedef struct {
 } Sha1Ctx;
 
 extern void func_02094688(const void *src, void *dst, unsigned int size);
-extern void (*data_021025a8)(Sha1Ctx *, const unsigned char *, unsigned int);
+extern void (*gDgtHash2BlockFunc)(Sha1Ctx *, const unsigned char *, unsigned int);
 
 void DGT_Hash2SetSource(Sha1Ctx *ctx, const unsigned char *data, unsigned int len) {
     unsigned int lo;
@@ -29,7 +29,7 @@ void DGT_Hash2SetSource(Sha1Ctx *ctx, const unsigned char *data, unsigned int le
             func_02094688(data, buf + ctx->used, blocks);
             len -= blocks;
             data += blocks;
-            data_021025a8(ctx, buf, 64);
+            gDgtHash2BlockFunc(ctx, buf, 64);
             ctx->used = 0;
         } else {
             func_02094688(data, buf + ctx->used, len);
@@ -41,13 +41,13 @@ void DGT_Hash2SetSource(Sha1Ctx *ctx, const unsigned char *data, unsigned int le
         blocks = len & ~63;
         len -= blocks;
         if (((unsigned int)data & 3) == 0) {
-            data_021025a8(ctx, data, blocks);
+            gDgtHash2BlockFunc(ctx, data, blocks);
             data += blocks;
         } else {
             do {
                 func_02094688(data, buf, 64);
                 data += 64;
-                data_021025a8(ctx, buf, 64);
+                gDgtHash2BlockFunc(ctx, buf, 64);
                 blocks -= 64;
             } while (blocks > 0);
         }

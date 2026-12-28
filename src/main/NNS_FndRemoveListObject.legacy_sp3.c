@@ -1,27 +1,23 @@
-typedef struct {
-    void *head, *tail;
-    unsigned short count, offset;
-} List;
+#include <nnsys/fnd.h>
 
-typedef struct {
-    void *prev, *next;
-} Link;
+#include "game/library_objects.h"
 
-void NNS_FndRemoveListObject(List *list, void *node) {
-    unsigned int offset = list->offset;
-    Link *link = (Link *)((char *)node + offset);
+void NNS_FndRemoveListObject(void *list, void *object) {
+    FndList *objects = (FndList *)list;
+    unsigned int offset = objects->linkOffset;
+    FndLink *link = (FndLink *)((char *)object + offset);
 
     if (!link->prev) {
-        list->head = link->next;
+        objects->head = link->next;
     } else {
-        ((Link *)((char *)link->prev + offset))->next = link->next;
+        ((FndLink *)((char *)link->prev + offset))->next = link->next;
     }
     if (!link->next) {
-        list->tail = link->prev;
+        objects->tail = link->prev;
     } else {
-        ((Link *)((char *)link->next + list->offset))->prev = link->prev;
+        FND_LINK(objects, link->next)->prev = link->prev;
     }
     link->prev = 0;
     link->next = 0;
-    list->count--;
+    objects->count--;
 }

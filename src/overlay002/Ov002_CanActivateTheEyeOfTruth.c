@@ -16,8 +16,8 @@ struct F022022f0_Self {
     struct F022022f0_F2 f2;
 };
 
-extern int func_ov002_021c39ec(unsigned int player);
+extern int Ov002_FindSpellInHand(int player);
 
 int Ov002_CanActivateTheEyeOfTruth(struct F022022f0_Self *self) {
-    return func_ov002_021c39ec(1 - self->f2.bit0) >= 0;
+    return Ov002_FindSpellInHand(1 - self->f2.bit0) >= 0;
 }

@@ -13,7 +13,7 @@ typedef struct {
     unsigned short f2268;
     unsigned char pad226a[0x1a];
     int f2284;
-    int f2288;
+    void *f2288;                /* WcmScanParam.scanBuffer */
     unsigned short f228c;
     unsigned short f228e;
     unsigned short f2290;
@@ -25,17 +25,17 @@ typedef struct {
 
 extern GxState *gWcmWork;
 extern unsigned char data_020bee6c[];
-extern unsigned char data_020bee7c[];
-extern unsigned char data_020bee84[];
+extern unsigned char gWcmAnyBssid[];
+extern unsigned char gWcmAnyNetworkName[];
 extern unsigned int WCM_UpdateOption(unsigned int flags);
 extern unsigned short WcmGetNextScanChannel(int x);
 extern void func_02094688(void *src, void *dst, int n);
 
-void WcmEditScanExParam(char *a, unsigned char *b, unsigned int c) {
+void WcmEditScanExParam(char *bssid, unsigned char *ssid, unsigned int option) {
     unsigned short v;
 
-    WCM_UpdateOption(c);
-    gWcmWork->f2288 = (int)((char *)gWcmWork + 0x1500);
+    WCM_UpdateOption(option);
+    gWcmWork->f2288 = (char *)gWcmWork + 0x1500;
     gWcmWork->f228c = 0x400;
     gWcmWork->f228e = (1 << WcmGetNextScanChannel(0)) >> 1;
     v = gWcmWork->f2268;
@@ -44,23 +44,23 @@ void WcmEditScanExParam(char *a, unsigned char *b, unsigned int c) {
     }
     gWcmWork->f2290 = v;
     gWcmWork->f2298 = (gWcmWork->f2264 & 0x300000) != 0x300000;
-    if (a == 0) {
-        func_02094688(data_020bee7c, gWcmWork->mac, 6);
+    if (bssid == 0) {
+        func_02094688(gWcmAnyBssid, gWcmWork->mac, 6);
     } else {
-        func_02094688(a, gWcmWork->mac, 6);
+        func_02094688(bssid, gWcmWork->mac, 6);
     }
-    if (b == 0 || b == data_020bee84) {
-        func_02094688(data_020bee84, gWcmWork->name, 0x20);
+    if (ssid == 0 || ssid == gWcmAnyNetworkName) {
+        func_02094688(gWcmAnyNetworkName, gWcmWork->name, 0x20);
         gWcmWork->f229a = 0;
     } else {
         int i;
 
-        func_02094688(b, gWcmWork->name, 0x20);
+        func_02094688(ssid, gWcmWork->name, 0x20);
         for (i = 0; i < 0x20; i++) {
-            if (*b == 0) {
+            if (*ssid == 0) {
                 break;
             }
-            b++;
+            ssid++;
         }
         gWcmWork->f229a = i;
     }

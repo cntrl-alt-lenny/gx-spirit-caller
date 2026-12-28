@@ -18,7 +18,7 @@ int Ov006_UpdateModel(ModelView *view) {
         ScriptObject_SetValue(object, VALUE_Y, view->isSecondView ? monster->secondY : monster->y);
         ScriptObject_SetValue(object, VALUE_Z, view->isSecondView ? monster->secondZ : monster->z);
         id = monster->id;
-        flags = 0x41;
+        flags = 0x40 | OBJECT_SHOWN;
         if (id != view->shownModel) {
             flags |= 0x200;
         }

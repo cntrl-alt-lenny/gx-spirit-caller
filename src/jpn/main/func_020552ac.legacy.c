@@ -1,4 +1,4 @@
-/* Does nothing: called by func_020538f8 and 4 other functions. The name is the address, so each
+/* Does nothing: called by Gs_StartAvailabilityCheck and 4 other functions. Each
  * region has its own file. */
-void func_020552ac(void) {
+void Gs_DoNothing(void) {
 }

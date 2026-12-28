@@ -1,25 +1,15 @@
-/* CPSi_SslConsume: consume n bytes of the connection's window, or when n
- * reaches the end, fire the pending callback and clear it. */
-typedef struct {
-    unsigned char _pad_00[0x824];
-    void *cb_arg;
-    unsigned int end;
-    unsigned int pos;
-} Ctx;
-typedef struct {
-    unsigned char _pad_00[0xc];
-    Ctx *ctx;
-} Conn;
-extern void (*gCpsFree)(void *arg);
+/* CPSi_SslConsume: consume n bytes of the record that is being read, or when n
+ * reaches the end, free the record. */
+#include "game/cps.h"
 
-void CPSi_SslConsume(unsigned int n, Conn *c) {
-    Ctx *x = c->ctx;
-    if (n >= x->end - x->pos) {
-        if (x->cb_arg != 0) {
-            gCpsFree(x->cb_arg);
+void CPSi_SslConsume(unsigned int n, CpsSocket *socket) {
+    CpsSsl *ssl = socket->ssl;
+    if (n >= ssl->recordLength - ssl->recordPosition) {
+        if (ssl->record != 0) {
+            gCpsFree(ssl->record);
         }
-        x->cb_arg = 0;
+        ssl->record = 0;
     } else {
-        x->pos = x->pos + n;
+        ssl->recordPosition = ssl->recordPosition + n;
     }
 }

@@ -1,20 +1,23 @@
 #include "../game/ov002_turn.h"
 #include "../game/ov002_battle.h"
+#include "game/ov002_choice_ids.h"
 
 extern int Ov002_FilterHandDiscardOrSend(int player, int area, int index);
-extern int func_ov002_021ae690(int text);
-extern void Ov002_DiscardHandCard(int, int, int);
-extern void Ov002_DiscardHandCardForHandLimit(int, int);
-extern void func_ov002_021d792c(int, int);
+extern int Ov002_ShowHandCardPrompt(int text);
+extern void Ov002_DiscardHandCard(int player, int handIndex, int opposing);
+extern void Ov002_DiscardHandCardForHandLimit(int arg0, int arg1);
+extern void Ov002_DiscardHandCardAsCost(int arg0, int arg1);
 extern void Ov002_SendHandCardToGrave(int player, void *card, int flags);
-extern void func_ov002_021d7b50(int, int);
-extern void func_ov002_021e2a4c(void);
-extern void func_ov002_021e2b6c(void);
+extern void Ov002_SendHandCardAsCost(int arg0, int arg1);
+extern void Ov002_BeginEventGroup(void);
+extern void Ov002_EndEventGroup(void);
 extern void Ov002_StartKind9CardSelection(int filter);
 extern int Ov002_IsTargetPicked(void);
 extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int, int, int));
 extern int Ov002_StartScreenCommand(int command, int args, int, int);
 
+/* The player picks `count` hand cards one at a time, to discard or send. replyValues[1] counts the
+ * ones still to go. Returns 1 when done, or when no card in the hand fits. */
 int Ov002_RunHandDiscardOrSendRequest(int side, int count, int flags) {
     int asCost;
     u32 i;
@@ -40,26 +43,26 @@ int Ov002_RunHandDiscardOrSendRequest(int side, int count, int flags) {
         if (!hasChoice) {
             return 1;
         }
-        func_ov002_021e2a4c();
+        Ov002_BeginEventGroup();
         DUEL.replyValues[1] = count;
         DUEL.requestState++;
     case 1:
         if (PLAYER_TYPE[side] == 0) {
             if (send) {
-                func_ov002_021ae690(0x3d);
+                Ov002_ShowHandCardPrompt(0x3d);
             } else if (spellsOnly) {
-                func_ov002_021ae690(0x14);
+                Ov002_ShowHandCardPrompt(0x14);
             } else if (monstersOnly) {
-                func_ov002_021ae690(0x29);
+                Ov002_ShowHandCardPrompt(MSG_DISCARD_MONSTER);
             } else {
-                func_ov002_021ae690(0xeb);
+                Ov002_ShowHandCardPrompt(0xeb);
             }
         }
         DUEL.requestState++;
         return 0;
     case 2:
         if (!DUEL.replyValues[1] || !hasChoice) {
-            func_ov002_021e2b6c();
+            Ov002_EndEventGroup();
             return 1;
         }
         if (PLAYER_TYPE[side] == COMPUTER_PLAYER) {
@@ -86,7 +89,7 @@ int Ov002_RunHandDiscardOrSendRequest(int side, int count, int flags) {
         if (send) {
             int selected = DUEL.replyValues[2];
             if (asCost) {
-                func_ov002_021d7b50(side, selected);
+                Ov002_SendHandCardAsCost(side, selected);
             } else {
                 Ov002_SendHandCardToGrave(side, &DUEL.players[side & 1].hand[selected],
                         opposingEffect != 0);
@@ -96,7 +99,7 @@ int Ov002_RunHandDiscardOrSendRequest(int side, int count, int flags) {
             if (handLimit) {
                 Ov002_DiscardHandCardForHandLimit(side, selected);
             } else if (asCost) {
-                func_ov002_021d792c(side, selected);
+                Ov002_DiscardHandCardAsCost(side, selected);
             } else {
                 Ov002_DiscardHandCard(side, selected, opposingEffect);
             }

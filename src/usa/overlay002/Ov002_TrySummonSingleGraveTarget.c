@@ -1,57 +1,44 @@
-#include "ov002_core.h"
+#include "../game/ov002_chain.h"
 
-struct Self0220e650 {
-    unsigned short f0;
-    unsigned short b0 : 1;
-    unsigned short mid : 13;
-    unsigned short b14 : 1;
-    unsigned short b15 : 1;
-    unsigned short _pad4;
-    unsigned short f6_lo : 8;
-    unsigned short f6_hi : 8;
-};
+extern int Ov002_CountFreeMonsterZones(int player);
+extern int Ov002_CanSpecialSummonExceptSource(int player, int sourceId);
+extern int Ov002_GetTargetCopy(Ov002Effect *effect, int index);
+extern u32 Ov002_FindCard(u32 copy);
+extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
+extern void func_ov002_0227acc8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 
-extern int Ov002_CountFreeMonsterZones(int arg0);
-extern int Ov002_CanSpecialSummonExceptSource(int arg0, int arg1);
-extern int Ov002_GetTargetCopy(void *effect, int index);
-extern int Ov002_FindCard(unsigned int copy);
-extern int func_ov002_021c3304(int player, int gravePlayer, int graveIndex);
-extern void func_ov002_0227acc8(int player, void *card, int faceUp, int sourceAndFlags);
+/* Summons the target if there is exactly one and it is still in a graveyard. Returns 1 then. */
+int Ov002_TrySummonSingleGraveTarget(Ov002Effect *effect) {
+    int player = effect->player ^ effect->swapPlayer;
 
-int Ov002_TrySummonSingleGraveTarget(struct Self0220e650 *self) {
-    int xorFlag = self->b0 ^ self->b14;
-
-    if (Ov002_CountFreeMonsterZones(xorFlag) == 0) {
+    if (Ov002_CountFreeMonsterZones(player) == 0) {
         return 0;
     }
-    if (Ov002_CanSpecialSummonExceptSource(self->b0, self->f0) == 0) {
+    if (Ov002_CanSpecialSummonExceptSource(effect->player, effect->id) == 0) {
         return 0;
     }
-    if (self->f6_hi != 1) {
+    if (effect->unk7 != 1) {
         goto fail;
     }
     {
-        int callResult;
-        unsigned int byte1;
-        unsigned int byte0;
-        unsigned int high16;
+        int location;
+        u32 area;
+        u32 gravePlayer;
+        u32 graveIndex;
 
-        callResult = Ov002_FindCard(Ov002_GetTargetCopy(self, 0));
-        byte1 = ((unsigned short)callResult >> 8) & 0xff;
-        byte0 = callResult & 0xff;
-        high16 = (unsigned short)((unsigned int)callResult >> 16);
+        location = Ov002_FindCard(Ov002_GetTargetCopy(effect, 0));
+        area = ((u16)location >> 8) & 0xff;
+        gravePlayer = location & 0xff;
+        graveIndex = (u16)((u32)location >> 16);
 
-        if (byte1 != 0xe) {
+        if (area != GRAVE) {
             goto fail;
         }
-        if (func_ov002_021c3304(xorFlag, byte0, high16) == 0) {
+        if (Ov002_CanSpecialSummonFromGrave(player, gravePlayer, graveIndex) == 0) {
             goto fail;
         }
-        {
-            char *rowBase = data_ov002_022cf08c + (byte0 & 1) * 0x868;
-            int *arr = (int *)(rowBase + 0x418);
-            func_ov002_0227acc8(xorFlag, &arr[high16], 1, (int)self->f0 << 16);
-        }
+        func_ov002_0227acc8(player, &DUEL.players[gravePlayer & 1].grave[graveIndex], 1,
+                (int)effect->id << 16);
     }
     return 1;
 

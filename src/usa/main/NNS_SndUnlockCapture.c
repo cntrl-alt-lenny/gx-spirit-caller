@@ -1,5 +1,5 @@
-extern unsigned int data_021a4770;
+extern unsigned int gSndLockedCaptureMask;
 
 void NNS_SndUnlockCapture(unsigned int mask) {
-    data_021a4770 &= ~mask;
+    gSndLockedCaptureMask &= ~mask;
 }

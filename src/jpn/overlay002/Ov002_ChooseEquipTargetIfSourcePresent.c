@@ -17,14 +17,15 @@ struct Slot440 {
     unsigned int hi : 8;
 };
 
-extern int Ov002_ChooseEquipTarget(struct Self440 *effect, int previous);
+struct Ov002Effect;
+extern int Ov002_ChooseEquipTarget(struct Self440 *effect, struct Ov002Effect *previous);
 
-int Ov002_ChooseEquipTargetIfSourcePresent(struct Self440 *self, int a) {
+int Ov002_ChooseEquipTargetIfSourcePresent(struct Self440 *self, struct Ov002Effect *a) {
     struct Slot440 *s;
 
     if (self->kind == 2)
         return 1;
-    s = (struct Slot440 *)((char *)data_ov002_022cf08c + (self->b0 & 1) * 0x868 + 0x30 + self->slot * 20);
+    s = (struct Slot440 *)((char *)gOv002_Duel + (self->b0 & 1) * 0x868 + 0x30 + self->slot * 20);
     if (self->want != s->hi * 2 + s->lo)
         return 1;
     return Ov002_ChooseEquipTarget(self, a);

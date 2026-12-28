@@ -3,8 +3,8 @@
 
 extern int Ov002_CountFieldCardsIncludingBattle(int player);
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int func_ov002_02280ce4(Ov002Effect *effect, int player, int exclude, int allowFallback);
-extern int Ov002_GetSlotAttack(int, int);
+extern int Ov002_AiPickEquipTarget(Ov002Effect *effect, int player, int exclude, int allowFallback);
+extern int Ov002_GetSlotAttack(int a, int b);
 
 int Ov002_AiUsesBlastWithChain(Ov002Effect *effect) {
     int slot;
@@ -15,7 +15,7 @@ int Ov002_AiUsesBlastWithChain(Ov002Effect *effect) {
     if (Ov002_CountActiveCardsOf(effect->player, GEARFRIED_THE_IRON_KNIGHT, -1)) {
         return 1;
     }
-    slot = func_ov002_02280ce4(effect, effect->player, -1, 0);
+    slot = Ov002_AiPickEquipTarget(effect, effect->player, -1, 0);
     if (slot >= 0) {
         if (Ov002_GetSlotAttack(effect->player, slot) >= 1800) {
             return 1;

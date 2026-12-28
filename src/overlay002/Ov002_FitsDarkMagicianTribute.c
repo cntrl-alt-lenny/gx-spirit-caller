@@ -1,44 +1,38 @@
-extern char data_ov002_022cf1a4[];
+#include "game/ov002_chain.h"
+#include "game/ov002_effect_cards.h"
 
+extern char gOv002_Duel_SlotActive[];
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Card_HasSameName(int first, int second);
-extern int Ov002_CanTribute(int self, int player, int slot);
+extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
 extern int Ov002_CountFreeMonsterZones(int arg0);
-extern int Ov002_IsZoneUsable(int side, int slot);
+extern int Ov002_IsZoneUsable(int player, int slot);
 
-struct Obj0bf0 {
-    char _pad0[2];
-    unsigned short b0 : 1;
-};
-
-/* Ov002_FitsDarkMagicianTribute: guard chain gated by obj->b0 (bit0 of the halfword
- * at +0x2) matching arg1 (the "player" argument), with one extra table
- * check that only runs when arg1 differs from obj->b0.
- */
-int Ov002_FitsDarkMagicianTribute(void *r0arg, int arg1, int arg2) {
-    struct Obj0bf0 *obj = r0arg;
-
-    if (obj->b0 != arg1) {
+/* An own monster named Dark Magician that can be tributed and leaves a monster zone to use.
+ * The first test makes the branches for an opposing slot unreachable. */
+int Ov002_FitsDarkMagicianTribute(Ov002Effect *effect, int player, int slot) {
+    if (effect->player != player) {
         return 0;
     }
-    if (Card_HasSameName(Ov002_GetSlotCardId(arg1, arg2), 0xfc9) == 0) {
+    if (Card_HasSameName(Ov002_GetSlotCardId(player, slot), DARK_MAGICIAN) == 0) {
         return 0;
     }
-    if (Ov002_CanTribute(obj->b0, arg1, arg2) == 0) {
+    if (Ov002_CanTribute(effect->player, player, slot) == 0) {
         return 0;
     }
 
-    if (arg1 != obj->b0) {
-        if (*(unsigned short *)(data_ov002_022cf1a4 + (arg1 & 1) * 0x868 + arg2 * 20) == 0) {
+    if (player != effect->player) {
+        if (*(u16 *)(gOv002_Duel_SlotActive + (player & 1) * (int)sizeof(Ov002Player) +
+                slot * (int)sizeof(Ov002Slot)) == 0) {
             return 0;
         }
     }
 
-    if (Ov002_CountFreeMonsterZones(obj->b0) == 0) {
-        if (obj->b0 != arg1) {
+    if (Ov002_CountFreeMonsterZones(effect->player) == 0) {
+        if (effect->player != player) {
             return 0;
         }
-        if (Ov002_IsZoneUsable(arg1, arg2) == 0) {
+        if (Ov002_IsZoneUsable(player, slot) == 0) {
             return 0;
         }
     }

@@ -1,6 +1,6 @@
-/* SOC_ReceiveBuffer: StyleA -> 6-arg helper(a0,a1,a2,0,0,a3). */
-extern int SOCLi_ReadFrom(void *socket, int buffer, int size, unsigned short *port,
-        unsigned int *addr, int flags);
-int SOC_ReceiveBuffer(void *a0, int a1, int a2, int a3) {
-    return SOCLi_ReadFrom(a0, a1, a2, 0, 0, a3);
+#include <game/sockets.h>
+
+/* SOCLi_ReadFrom without asking who has sent the data. */
+int SOC_ReceiveBuffer(Socket *socket, int buffer, int size, int flags) {
+    return SOCLi_ReadFrom(socket, buffer, size, 0, 0, flags);
 }

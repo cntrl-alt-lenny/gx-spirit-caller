@@ -2,16 +2,16 @@
 
 struct Point { int x, y; };
 struct Flags { unsigned int pad; unsigned int low:3; unsigned int offset:2; unsigned int rest:27; };
-extern int data_ov002_022cd73c[];
-extern int data_ov002_022ca398[];
-extern int data_ov002_022ca390[];
+extern int gOv002_DuelInfo[];
+extern int gOv002_HandScrolledBaseX[];
+extern int gOv002_HandCardY[];
 extern struct Flags gSave;
 
 void Ov002_GetHandCardPosition(struct Point *out, Ov002HandView *hand, int index) {
     struct Point p;
     int spacing, count, localPlayer, player, opponent;
 
-    localPlayer = data_ov002_022cd73c[1];
+    localPlayer = gOv002_DuelInfo[1];
     player = hand->player;
     opponent = localPlayer ^ 1;
     spacing = (1 - 2 * (player == opponent)) * 22;
@@ -28,7 +28,7 @@ void Ov002_GetHandCardPosition(struct Point *out, Ov002HandView *hand, int index
         if (offset < -1) {
             offset = -1;
         }
-        base = data_ov002_022ca398[player == opponent];
+        base = gOv002_HandScrolledBaseX[player == opponent];
         if (offset >= HAND_WINDOW) {
             offset = HAND_WINDOW;
         }
@@ -39,7 +39,7 @@ void Ov002_GetHandCardPosition(struct Point *out, Ov002HandView *hand, int index
         lift = -lift;
     }
     lift = (8 - lift) * 3;
-    p.y = data_ov002_022ca390[player == opponent] + (player == opponent ? -lift : lift);
+    p.y = gOv002_HandCardY[player == opponent] + (player == opponent ? -lift : lift);
     flags = gSave.offset;
     if (flags & 1) {
         p.x -= 24;

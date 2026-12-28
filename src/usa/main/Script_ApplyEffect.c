@@ -19,7 +19,7 @@ typedef struct {
 } Obj;
 
 extern int Script_UpdateWindowPlanes(Obj *o);
-extern void func_0208e29c(u16 *ptr, int a, int b, int c, int d, int brightness);
+extern void Blend_SetWeightsAndBrightness(u16 *ptr, int a, int b, int c, int d, int brightness);
 
 int Script_ApplyEffect(Obj *o) {
     if (o->enabled) {
@@ -74,7 +74,7 @@ int Script_ApplyEffect(Obj *o) {
                         G2x_SetBlendAlpha_((int *)0x04000050, a, b, c, d);
                         break;
                     case 1:
-                        func_0208e29c((u16 *)0x04000050, a, b, c, d, brightness);
+                        Blend_SetWeightsAndBrightness((u16 *)0x04000050, a, b, c, d, brightness);
                         break;
                     }
                     break;
@@ -84,7 +84,7 @@ int Script_ApplyEffect(Obj *o) {
                         G2x_SetBlendAlpha_((int *)0x04001050, a, b, c, d);
                         break;
                     case 1:
-                        func_0208e29c((u16 *)0x04001050, a, b, c, d, brightness);
+                        Blend_SetWeightsAndBrightness((u16 *)0x04001050, a, b, c, d, brightness);
                         break;
                     }
                     break;

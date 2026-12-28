@@ -1,6 +1,6 @@
 #include "../game/ov002_effect_steps.h"
 
-extern char data_ov002_022cf0a0[];
+extern char gOv002_Duel_GraveCount[];
 
 int Ov002_CanActivateWithRequiredGraveCount(Ov002Effect *effect) {
     int threshold = 1;
@@ -15,7 +15,7 @@ int Ov002_CanActivateWithRequiredGraveCount(Ov002Effect *effect) {
 is_f0:
     threshold = 0xf;
 merge: {
-    unsigned value = *(unsigned *)(data_ov002_022cf0a0 + (effect->player & 1) *
+    unsigned value = *(unsigned *)(gOv002_Duel_GraveCount + (effect->player & 1) *
             (int)sizeof(Ov002Player));
     return value >= (unsigned)threshold;
 }

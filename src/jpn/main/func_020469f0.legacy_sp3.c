@@ -1,14 +1,18 @@
-extern unsigned char *gDwcControl;
-extern int func_0204f87c(int *a0);
-extern int func_0204f924(int *a0);
+/* Dwc_GetPlayerList: give the numbers of the players in the match, and return how many they are. In
+ * a match of type HOST or JOIN only the players that belong to it already count. */
+#include "../game/dwc_session.h"
 
-int func_020469f0(int *out) {
-    if (gDwcControl == 0) return 0;
-    *out = (int)(gDwcControl + 0x61c);
-    if (*(volatile unsigned char *)(gDwcControl + 0x369) == 2 ||
-        *(volatile unsigned char *)(gDwcControl + 0x369) == 3) {
-        return func_0204f87c(out);
+extern int DwcMatch_GetAidList(unsigned char **playerIds);
+extern int DwcMatch_GetPlayerList(int *playerIds);
+
+int Dwc_GetPlayerList(unsigned char **playerIds) {
+    if (gDwcControl == 0) {
+        return 0;
+    }
+    *playerIds = gDwcControl->match.playerIds;
+    if (gDwcControl->match.type == DWC_MATCH_HOST || gDwcControl->match.type == DWC_MATCH_JOIN) {
+        return DwcMatch_GetAidList(playerIds);
     } else {
-        return func_0204f924(out);
+        return DwcMatch_GetPlayerList((int *)playerIds);
     }
 }

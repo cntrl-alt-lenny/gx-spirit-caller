@@ -1,28 +1,28 @@
-#include "ov002_core.h"
+#include "game/ov002_battle.h"
+#include "game/ov002_chain.h"
 
-typedef unsigned short u16;
+enum { TYPE_FIEND = 3 };
 
 extern int Ov002_GetSlotType(int player, int slot);
 
-int Ov002_CanActivateBarkOfDarkRuler(struct Ov002Self *self) {
-    u16 s2 = *(u16 *)((char *)self + 2);
-    unsigned int field6 = ((unsigned int)(s2 << 20)) >> 26;
-    if (field6 != 0x14)
-        goto ret0;
-
-    if (*(int *)(gOv002_Battle + 8) != 0)
+/* Before damage calculation, when a Fiend of this player battles a monster. */
+int Ov002_CanActivateBarkOfDarkRuler(Ov002Effect *effect) {
+    if (effect->event != EVENT_BEFORE_CALCULATION) {
+        goto no;
+    }
+    if (BATTLE.direct != 0) {
         return 0;
-
-    if (*(int *)(gOv002_Battle + 0) == self->b0) {
-        if (Ov002_GetSlotType(*(int *)(gOv002_Battle + 0), *(int *)(gOv002_Battle + 0x1c)) == 3)
-            return 1;
     }
-
-    if (*(int *)(gOv002_Battle + 4) == self->b0) {
-        if (Ov002_GetSlotType(*(int *)(gOv002_Battle + 4), *(int *)(gOv002_Battle + 0x20)) == 3)
+    if (BATTLE.player == effect->player) {
+        if (Ov002_GetSlotType(BATTLE.player, BATTLE.slot) == TYPE_FIEND) {
             return 1;
+        }
     }
-
-ret0:
+    if (BATTLE.other == effect->player) {
+        if (Ov002_GetSlotType(BATTLE.other, BATTLE.otherSlot) == TYPE_FIEND) {
+            return 1;
+        }
+    }
+no:
     return 0;
 }

@@ -1,60 +1,37 @@
-typedef unsigned short u16;
+#include "game/ov002_effect_steps.h"
+#include "game/ov002_turn.h"
+#include "game/ov002_effects.h"
 
-struct D016c {
-    char _pad[0xcf8];
-    int f_cf8;
-};
-
-struct SelfF2 {
-    u16 player : 1;
-    u16 _pad : 5;
-    u16 field6 : 6;
-};
-
-struct Slot {
-    unsigned int id : 13;
-};
-
-extern struct D016c data_ov002_022d016c;
-extern char data_ov002_022cf16c[];
-extern int Ov002_GetSlotType(int player, int slot);
-
-int Ov002_CanActivateMagiciansUnite(void *self_raw) {
-    struct SelfF2 *self2;
+/* In Main Phase 1, needs two face-up attack position monsters of type 18 (one is enough for the
+ * Spell/Trap table event). */
+int Ov002_CanActivateMagiciansUnite(Ov002Effect *effect) {
     int i;
     int count = 0;
-    int row_offset;
+    int offset;
 
-    if (data_ov002_022d016c.f_cf8 != 2) {
+    if (TURN.phase != MAIN_PHASE_1) {
         return 0;
     }
 
-    self2 = (struct SelfF2 *)((char *)self_raw + 2);
+    for (i = 0, offset = 0; i <= LAST_MONSTER_SLOT; i++, offset += sizeof(Ov002Slot)) {
+        int player = effect->player;
+        char *row = (char *)&DUEL + PLAYER_OFFSET(player) + offset;
 
-    for (i = 0, row_offset = 0; i <= 4; i++, row_offset += 0x14) {
-        int player = self2->player;
-        char *row = data_ov002_022cf16c + (player & 1) * 0x868 + row_offset;
-        struct Slot *slot = (struct Slot *)(row + 0x30);
-        u16 field38;
-        u16 field36;
-
-        if (slot->id == 0) {
+        if (CURSOR_SLOT(row).card.id == 0) {
             continue;
         }
-        field38 = *(u16 *)(row + 0x38);
-        if (field38 == 0) {
+        if (CURSOR_SLOT(row).faceUp == 0) {
             continue;
         }
-        field36 = *(u16 *)(row + 0x36);
-        if (field36 != 0) {
+        if (CURSOR_SLOT(row).battlePosition != 0) {
             continue;
         }
-        if (Ov002_GetSlotType(player, i) == 0x12) {
+        if (Ov002_GetSlotType(player, i) == 18) {
             count++;
         }
     }
 
-    if (self2->field6 == 0x23) {
+    if (effect->event == EVENT_USE_SPELL_TRAP_TABLE) {
         return (count > 0) ? 1 : 0;
     }
     return (count >= 2) ? 1 : 0;

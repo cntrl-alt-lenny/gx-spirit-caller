@@ -13,7 +13,8 @@ struct Ov002SelfKind {
     int f_14;
 };
 
-int Ov002_CanActivateKuriboh(struct Ov002SelfKind *self, int arg1) {
+struct Ov002Effect;
+int Ov002_CanActivateKuriboh(struct Ov002SelfKind *self, struct Ov002Effect *arg1) {
     int b0;
     if (arg1 != 0) {
         return 0;

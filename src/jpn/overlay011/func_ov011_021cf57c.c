@@ -1,7 +1,7 @@
 typedef unsigned int u32;
 struct View { char pad[0x220]; int f220; char pad224[0x8c]; unsigned low:21; unsigned state:8; unsigned hi:3; };
 struct Config { char pad[0x1e4]; int f1e4; int f1e8; u32 f1ec; char pad1f0[0x70]; u32 f260; int f264; u32 f268; u32 f26c; u32 f270; unsigned low:21; unsigned state:8; unsigned hi:3; unsigned mode:4; unsigned flag:1; unsigned rest:27; };
-extern struct View data_ov011_021d3f20;
+extern struct View gOv011_MapScene;
 extern struct Config gOv011_Map;
 extern char *GetSystemWork(void);
 extern int SysWork_GetNextScene(void);
@@ -35,7 +35,7 @@ extern void Ov000_PauseScript(int);
 extern int Ov000_IsScriptDone(void);
 void Ov011_UpdateScript(void) {
  struct Config *p = &gOv011_Map;
- switch (data_ov011_021d3f20.state) {
+ switch (gOv011_MapScene.state) {
  case 0: break;
  case 1:
   if (Ov000_GetWindowStyle() && Ov000_IsWindowOpen()) Ov011_HideWindow();
@@ -57,7 +57,7 @@ void Ov011_UpdateScript(void) {
    {
     struct Config *q = &gOv011_Map;
     int ok;
-    if (data_ov011_021d3f20.f220) ok=0;
+    if (gOv011_MapScene.f220) ok=0;
     else if ((*(u32 *)(GetSystemWork()+0x8e8)<<11)>>31) ok=0;
     else if ((*(u32 *)(GetSystemWork()+0x8e8)<<12)>>31) ok=1;
     else if ((*(u32 *)((char *)q+0x274)<<23)>>31) ok=0;

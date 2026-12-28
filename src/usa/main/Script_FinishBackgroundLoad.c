@@ -1,5 +1,8 @@
-/* Script_FinishBackgroundLoad: clear bit 4 in `p->f_de` (u16). */
-void Script_FinishBackgroundLoad(void *p) {
-    unsigned short *flags = (unsigned short *)((char *)p + 0xde);
-    *flags &= ~0x10;
+#include "../game/script_objects.h"
+
+/* Called by the load queue when the load of a background is done: tiles, palette or both. */
+void Script_FinishBackgroundLoad(void *arg) {
+    ScriptBackground *background = arg;
+
+    background->loading = 0;
 }

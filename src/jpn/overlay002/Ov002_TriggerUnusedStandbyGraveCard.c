@@ -1,7 +1,7 @@
 #include "../game/ov002_turn.h"
 
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_TryTriggerEffect(unsigned int trigger, unsigned int copy, int value);
+extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
 
 int Ov002_TriggerUnusedStandbyGraveCard(u32 player, int cardId) {
     u32 index;

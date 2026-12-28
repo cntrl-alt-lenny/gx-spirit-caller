@@ -10,5 +10,5 @@ int Ov002_FitsSlotTargetOpposingSetCard(Ov002Effect *effect, int player, int slo
     if (SLOT(player, slot).faceUp != 0) {
         return 0;
     }
-    return func_ov002_021c1e10(effect, player, slot) != 0;
+    return Ov002_CanTargetSlot(effect, player, slot) != 0;
 }

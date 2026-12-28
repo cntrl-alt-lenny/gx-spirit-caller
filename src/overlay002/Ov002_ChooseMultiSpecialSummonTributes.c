@@ -5,11 +5,11 @@
 enum { SCREEN_PICK_TRIBUTE = 0x28, SCREEN_CANCEL_TRIBUTES = 0x29 };
 
 extern void Ov002_ShowPrompt(int player, int text);
-extern void func_ov002_022592ec(int filter);
+extern void func_ov002_022592ec(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
 extern int Ov002_FilterSpecialSummonTribute(int player, int area, int index);
 extern int Ov002_FilterTributeForCard6757(int player, int area, int index);
-extern void Ov002_AiPickTarget(int player, int policy, int (*filter)());
+extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int, int, int));
 
 extern int Ov002_GetSpecialSummonTributeCount(int cardId);
 
@@ -36,7 +36,7 @@ int Ov002_ChooseMultiSpecialSummonTributes(void) {
         if (PLAYER_TYPE[SUMMON.player] == COMPUTER_PLAYER) {
             Ov002_AiPickTarget(SUMMON.player, cardId, filter);
         } else {
-            func_ov002_022592ec((int)filter);
+            func_ov002_022592ec(filter);
         }
         SUMMON.phase++;
         return 0;

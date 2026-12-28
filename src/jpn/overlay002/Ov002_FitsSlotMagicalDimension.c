@@ -1,26 +1,23 @@
-typedef struct {
-    char pad0[2];
-    unsigned short bit0 : 1;
-    unsigned short pad1 : 15;
-} S021ef92c;
+#include "../game/ov002_effect_steps.h"
 
-extern int Ov002_CanTribute(int self, int player, int slot);
-extern int func_ov002_021c1d64(S021ef92c *, int, int);
-extern int Ov002_CountFreeMonsterZones(int);
-extern int Ov002_IsZoneUsable(int side, int slot);
+extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
+extern int Ov002_CountFreeMonsterZones(int player);
+extern int Ov002_IsZoneUsable(int player, int slot);
 
-int Ov002_FitsSlotMagicalDimension(S021ef92c *p, int arg1, int arg2) {
-    if (Ov002_CanTribute(p->bit0, arg1, arg2) == 0) {
+/* A monster that the effect's player can Tribute. With no free zone left, the Tribute must also
+ * make room on that player's own side. */
+int Ov002_FitsSlotMagicalDimension(Ov002Effect *effect, int player, int slot) {
+    if (Ov002_CanTribute(effect->player, player, slot) == 0) {
         return 0;
     }
-    if (func_ov002_021c1d64(p, arg1, arg2) != 0) {
+    if (Ov002_IsSlotUnaffectedByEffect(effect, player, slot) != 0) {
         return 0;
     }
-    if (Ov002_CountFreeMonsterZones(p->bit0) == 0) {
-        if (p->bit0 != arg1) {
+    if (Ov002_CountFreeMonsterZones(effect->player) == 0) {
+        if (effect->player != player) {
             return 0;
         }
-        if (Ov002_IsZoneUsable(arg1, arg2) == 0) {
+        if (Ov002_IsZoneUsable(player, slot) == 0) {
             return 0;
         }
     }

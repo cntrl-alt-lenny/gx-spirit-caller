@@ -27,7 +27,8 @@ extern int Story_GetChapter(void);
 extern int SysWork_CheckSecondShip(void);
 extern int Store_GetCollectedPacks(void);
 extern int Store_GetPresentCount(void);
-extern char *SysWork_GetStoryEvent(void);
+struct StoryRequest;
+extern struct StoryRequest *SysWork_GetStoryEvent(void);
 extern int Duelist_PickCard(int duelist);
 extern void Card_GiveWithData(int card, int count);
 

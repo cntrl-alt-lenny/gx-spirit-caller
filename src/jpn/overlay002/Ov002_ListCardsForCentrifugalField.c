@@ -4,7 +4,7 @@
 extern int Ov002_GetFusionMaterialCount(int fusionId);
 extern int Ov002_GetFusionMaterialRequirement(int key, int idx);
 extern int Card_HasSameName(int first, int second);
-extern int func_ov002_021c3304(int player, int gravePlayer, int graveIndex);
+extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
 extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 void Ov002_ListCardsForCentrifugalField(int player, int unused, int key) {
     int i;
@@ -16,13 +16,13 @@ void Ov002_ListCardsForCentrifugalField(int player, int unused, int key) {
     count = Ov002_GetFusionMaterialCount(key);
     side = player & 1;
     i = 0;
-    if (data_ov002_022cf08c.players[side].graveCount > i) {
-    row = data_ov002_022cf08c.players[side].grave;
+    if (gOv002_Duel.players[side].graveCount > i) {
+    row = gOv002_Duel.players[side].grave;
     do {
         id = row->id;
         for (j = 0; j < count; j++) {
             if (Card_HasSameName(Ov002_GetFusionMaterialRequirement(key, j), id) != 0) {
-                if (func_ov002_021c3304(player, player, i) != 0) {
+                if (Ov002_CanSpecialSummonFromGrave(player, player, i) != 0) {
                     Ov002_AddToCardList(player, GRAVE, i);
                     break;
                 }
@@ -30,6 +30,6 @@ void Ov002_ListCardsForCentrifugalField(int player, int unused, int key) {
         }
         i++;
         row++;
-    } while (i < data_ov002_022cf08c.players[side].graveCount);
+    } while (i < gOv002_Duel.players[side].graveCount);
 }
 }

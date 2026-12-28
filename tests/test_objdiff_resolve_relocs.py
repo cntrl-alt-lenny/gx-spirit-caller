@@ -48,6 +48,7 @@ from objdiff_resolve_relocs import (  # noqa: E402
     _fnv1a_24,
     _is_resolved,
     process_objdiff_json,
+    read_symbol_addresses,
     resolve_elf_relocs,
     resolve_symbol_address,
     section_base_for,
@@ -907,8 +908,9 @@ class TestRealWorldFixture(unittest.TestCase):
         delinked = root / "build/eur/delinks/src/main/OSi_PostIrqEvent.legacy.o"
         if not built.is_file() or not delinked.is_file():
             self.skipTest("build artifacts not present — run `ninja` first")
-        built_out = resolve_elf_relocs(built.read_bytes())
-        delinked_out = resolve_elf_relocs(delinked.read_bytes())
+        addresses = read_symbol_addresses(root / "config" / "eur")
+        built_out = resolve_elf_relocs(built.read_bytes(), addresses=addresses)
+        delinked_out = resolve_elf_relocs(delinked.read_bytes(), addresses=addresses)
         bt = _extract_text(built_out)
         dt = _extract_text(delinked_out)
         self.assertEqual(
@@ -918,6 +920,20 @@ class TestRealWorldFixture(unittest.TestCase):
                 "Check section_base_for or resolve_symbol_address."
             ),
         )
+
+
+class TestSymbolAddresses(unittest.TestCase):
+    def test_names_get_the_address_of_symbols_txt(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            for overlay, line in (("a", "gTable kind:bss addr:0x021a6354\ngTwice kind:bss addr:0x02200000\n"),
+                                  ("b", "gTwice kind:bss addr:0x02200004\n")):
+                (Path(tmp) / overlay).mkdir()
+                (Path(tmp) / overlay / "symbols.txt").write_text(line, encoding="utf-8")
+            addresses = read_symbol_addresses(Path(tmp))
+        self.assertEqual(addresses, {"gTable": 0x021A6354})
+        self.assertEqual(resolve_symbol_address("gTable", 0, 0, {}, addresses), 0x021A6354)
+        self.assertNotEqual(resolve_symbol_address("gOther", 0, 0, {}, addresses), 0x021A6354)
+        self.assertEqual(resolve_symbol_address("gTable", 0, 0, {}), resolve_symbol_address("gTable", 0, 0, {}, {}))
 
 
 if __name__ == "__main__":

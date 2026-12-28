@@ -3,7 +3,7 @@
 
 #include "ov002_core.h"
 
-typedef struct {
+typedef struct Ov002CardInfo {
     int name;                   /* low half is the ID, high half selects the colour */
     int attributeIcon, typeOrSpellTrapIcon, unkC;
     int nameTiles, scrollTicks, firstTile, availableTiles;

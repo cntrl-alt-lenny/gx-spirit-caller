@@ -4,11 +4,13 @@
 
 extern int Ov002_IsPromptBusy(void);
 /* Opens prompt mode 11 once the result command has finished. */
-extern int func_ov002_021ae754(void);
+extern int Ov002_ShowResultPrompt(void);
 extern void Ov002_SendShortLinkMessage(int message, int first, int second, int third);
 extern void Ov002_QueueCommand(
-        unsigned short command, unsigned short a1, unsigned short a2, unsigned short a3);
+        unsigned short command, unsigned short a, unsigned short b, unsigned short c);
 
+/* One step of the end of the duel: special win screens and the result, then the result prompt. In
+ * a linked duel on a remote player's turn it only waits for the result. Returns 1 when done. */
 int Ov002_RunDuelResultStep(void) {
     int player = DUEL_INFO.localPlayer;
 
@@ -57,7 +59,7 @@ int Ov002_RunDuelResultStep(void) {
             if (DUEL.linked != 0) {
                 Ov002_SendShortLinkMessage(LINK_RESULT, (unsigned short)DUEL.winner, 0, 0);
             }
-            func_ov002_021ae754();
+            Ov002_ShowResultPrompt();
             DUEL.stepState++;
         }
         break;

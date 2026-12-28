@@ -1,7 +1,7 @@
-/* TP_GetLatestIndexInAuto: read u16 at data_021a82b4+0xc. */
+/* TP_GetLatestIndexInAuto: read u16 at gTpWork+0xc. */
 
-extern char data_021a82b4[];
+extern char gTpWork[];
 
 unsigned int TP_GetLatestIndexInAuto(void) {
-    return *(unsigned short *)(data_021a82b4 + 0xc);
+    return *(unsigned short *)(gTpWork + 0xc);
 }

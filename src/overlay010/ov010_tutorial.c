@@ -93,9 +93,9 @@ typedef struct {
 #define INDEX_ROW 16
 enum { KIND_NAME, KIND_TEXT };
 
-typedef struct {
+typedef struct FsFile {
     int unk00[18];
-} File;                             /* as <nitro/fs.h> wants it */
+} File;                             /* an open file of game/file_system.h */
 
 /* Texts of the game that are headings. */
 #define FIRST_HEADING 0x28a
@@ -107,7 +107,7 @@ typedef struct {
 #define MAX_MOSAIC 15
 
 extern int gGxDmaChannel;           /* the DMA channel for video memory; -1: copy without DMA */
-extern char *data_020c3f54;         /* "/DataRoom/tutotree.bin" */
+extern char *gTutorialTreePath;         /* "/DataRoom/tutotree.bin" */
 
 extern char *STD_SearchString(char *text, char *pattern);
 extern int File_Read(File *file, void *dst, int length);     /* reads from a file */
@@ -117,8 +117,8 @@ extern void Tutorial_ListShown(u32 *shown, u32 *read);
  * with 256 colours. */
 extern void Text_Measure(TextState *text, char *string, int x, int y, int size);
 extern void Text_Draw8bpp(TextState *text, char *string, char *tiles, int x, int y, int size);
-extern void func_0208f368(void);    /* before and after GXS_LoadBGExtPltt */
-extern void func_0208f2a8(void);
+extern void Vram_BeginSubBgPaletteLoad(void);    /* before and after GXS_LoadBGExtPltt */
+extern void Vram_EndSubBgPaletteLoad(void);
 
 static const TileArea titleArea = { 0, 1, 28, 2 };
 static const BarCells barCells = { {
@@ -372,7 +372,8 @@ void Ov010_OnTutorialTouched(int id, ScrollBarArea *row) {
     PLAY_SOUND(SOUND_CURSOR);
 }
 
-int Ov010_OnTutorialScrolled(void) {
+struct SoundEntry;
+struct SoundEntry *Ov010_OnTutorialScrolled(void) {
     return PLAY_SOUND(SOUND_CURSOR);
 }
 
@@ -782,18 +783,18 @@ int Ov010_InitTutorial(void) {
     colours = textColours;
     oldChannel = gGxDmaChannel;
     gGxDmaChannel = -1;
-    func_0208f368();
+    Vram_BeginSubBgPaletteLoad();
     for (i = 0; i < 8; i++) {
         Palette_MakeGradient(palette, colours.pairs[i * 2], colours.pairs[i * 2 + 1]);
         DC_FlushRange(palette, PALETTE_SIZE);
         GXS_LoadBGExtPltt(palette, 0x100 + i * PALETTE_SIZE, PALETTE_SIZE);
     }
-    func_0208f2a8();
+    Vram_EndSubBgPaletteLoad();
     gGxDmaChannel = oldChannel;
     SpriteList_Create(ENGINE_SUB);
     REG_DB_DISPCNT = (REG_DB_DISPCNT & ~SPRITE_MAPPING_MASK) | SPRITE_MAPPING_1D_128K;
     NNS_G2dInitOamManagerModule();
-    func_0207f138(&tutorial->sprites, 0, 128, 1);
+    G2d_ReserveSpriteSlots(&tutorial->sprites, 0, 128, 1);
     REG_DB_BG0CNT &= ~BGCNT_MOSAIC;
     REG_DB_MOSAIC_BG = 0;
     REG_DB_MOSAIC_OBJ = 0;
@@ -807,7 +808,7 @@ int Ov010_InitTutorial(void) {
     tutorial->tree = &gOv005_Tree;
     area = listArea;
     Ov005_ClearTree(tutorial->tree);
-    Ov005_LoadTree(tutorial->tree, data_020c3f54);
+    Ov005_LoadTree(tutorial->tree, gTutorialTreePath);
     Tutorial_ListShown(shown, read);
     Copy32(shown, save->tutorialShown, sizeof(shown));
     Copy32(read, save->tutorialRead, sizeof(read));

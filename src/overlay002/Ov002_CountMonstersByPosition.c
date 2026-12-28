@@ -3,7 +3,7 @@
 int Ov002_CountMonstersByPosition(u32 side, u32 id) {
     int count = 0;
     int i;
-    Ov002Player *s = data_ov002_022cf16c.players;
+    Ov002Player *s = gOv002_Duel.players;
     s += side & 1;
     for (i = 0; i < 5; i++) {
         if (s->slots[i].card.id != 0) {

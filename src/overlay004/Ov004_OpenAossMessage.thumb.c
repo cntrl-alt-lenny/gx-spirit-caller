@@ -8,8 +8,9 @@ int Ov004_OpenAossMessage(AossMessage *message) {
     int result, size;
     void *plain;
 
-    Ov004_AossMemcpy(&id, &message->id, 8);
-    if (Ov004_ScrambleAossId(&id, 8, gOv004_AossMaker, Ov004_AossStrlen(gOv004_AossMaker)) == -1) {
+    Ov004_AossMemcpy(&id, &message->id, sizeof(id));
+    if (Ov004_ScrambleAossId(&id, sizeof(id), gOv004_AossMaker,
+                             Ov004_AossStrlen(gOv004_AossMaker)) == -1) {
         Ov004_SetAossError(2);
         return -100;
     }
@@ -18,7 +19,7 @@ int Ov004_OpenAossMessage(AossMessage *message) {
         return result;
     }
     if (Ov004_AossNtohs(message->command) == 0x1000) {
-        Ov004_AossMemcpy(&gOv004_AossPeerId, &id, 8);
+        Ov004_AossMemcpy(&gOv004_AossPeerId, &id, sizeof(id));
     }
     if ((Ov004_AossNtohs(message->flags) & 15) == 0) {
         return 0;
@@ -30,7 +31,7 @@ int Ov004_OpenAossMessage(AossMessage *message) {
         return 100;
     }
     if (Ov004_DecryptAossData((u8 *)&cipher[2], plain, size, message->checksum, (u8 *)&cipher[1],
-                              &gOv004_AossPeerId, 8) < 0) {
+                              &gOv004_AossPeerId, sizeof(gOv004_AossPeerId)) < 0) {
         Ov004_AossFree(plain);
         if (Ov004_GetAossError() == 2) {
             return 100;

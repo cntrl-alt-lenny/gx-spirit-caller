@@ -1,17 +1,11 @@
-typedef struct {
-    char pad0[2];
-    unsigned short bit0 : 1;
-    unsigned short field1_5 : 5;
-    unsigned short pad6 : 10;
-    char pad2[4];
-    unsigned short field8;
-} S021fbbc4;
+#include "game/ov002_chain.h"
 
-extern void func_ov002_021deb28(int, int);
-extern unsigned short func_ov002_021b9e48(int player, int slot);
+extern void Ov002_TributeOwnSlot(int player, int slot);
+extern int func_ov002_021b9e48(int player, int slot);
 
-int Ov002_StartMiracleJurassicEgg(S021fbbc4 *p) {
-    func_ov002_021deb28(p->bit0, p->field1_5);
-    p->field8 = func_ov002_021b9e48(p->bit0, p->field1_5);
+/* Tributes the card itself and keeps its number of counters in targets[0]. */
+int Ov002_StartMiracleJurassicEgg(Ov002Effect *effect) {
+    Ov002_TributeOwnSlot(effect->player, effect->slot);
+    effect->targets[0] = func_ov002_021b9e48(effect->player, effect->slot);
     return 1;
 }

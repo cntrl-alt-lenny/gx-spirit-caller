@@ -8,10 +8,10 @@ struct FuncOv00202205cfcSelf {
     } f2;
 };
 
-extern int Ov002_CanActivateWithHandAndSummonPermission(struct FuncOv00202205cfcSelf *effect,
-        int arg);
+struct Ov002Effect;
+extern int Ov002_CanActivateWithHandAndSummonPermission(struct FuncOv00202205cfcSelf *effect, struct Ov002Effect *arg);
 
-int Ov002_CanActivateDamageOrHandSummon(struct FuncOv00202205cfcSelf *self, int arg) {
+int Ov002_CanActivateDamageOrHandSummon(struct FuncOv00202205cfcSelf *self, struct Ov002Effect *arg) {
     if (self->f2.tag6 == 0xf) return 1;
     return Ov002_CanActivateWithHandAndSummonPermission(self, arg);
 }

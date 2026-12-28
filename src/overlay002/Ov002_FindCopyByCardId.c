@@ -6,7 +6,7 @@ typedef struct {
     u16 pad;
 } Ent;
 
-extern Ent data_ov002_022d0250[];
+extern Ent gOv002_DuelCardRecords[];
 
 int Ov002_FindCopyByCardId(int a, u32 b)
 {
@@ -18,7 +18,7 @@ int Ov002_FindCopyByCardId(int a, u32 b)
     for (i = 0; i < 2; i++) {
         base = a ^ i;
         for (j = 0, idx = base; j < 0x80; j++) {
-            if ((u32)(data_ov002_022d0250[idx].v << 19) >> 19 == b) {
+            if ((u32)(gOv002_DuelCardRecords[idx].v << 19) >> 19 == b) {
                 return base + j * 2;
             }
             idx += 2;

@@ -1,16 +1,17 @@
 #include "../game/ov002_command.h"
 #include "game/card_ids.h"
 
-extern int data_ov002_022cf088;
+extern Ov002CardWord gOv002_MovingCard;
 
-extern int data_ov002_022cd65c[];
+extern int gOv002_DuelInfo[];
 extern void Ov002_AddToDuelRecord(int id, int amount);
 extern void Ov002_AppendSlotEffect(int player, int slot, int kindAndParameter, int pair, int value);
 extern int Ov002_CountSlotEffects(int player, int slot, int effectId);
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern void Ov002_CopyCardWord(int *dst, const int *src);
-extern void Ov002_InitMonsterSlot(int player, int slot, int *card, int value, int active);
-extern int Ov002_FindInHand(u32 a, u32 b);
+extern void Ov002_CopyCardWord(Ov002CardWord *dst, const Ov002CardWord *src);
+extern void Ov002_InitMonsterSlot(int player, int slot, const Ov002CardWord *card, int value,
+        int active);
+extern int Ov002_FindInHand(u32 player, u32 copy);
 extern void Ov002_RemoveCardAt(int player, int kind, int extra);
 extern void Ov002_WriteSlotFlag(int player, int slot, int bit, int enabled);
 extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
@@ -42,7 +43,7 @@ void Ov002_CommandPlaceMonsterFromHand(void) {
         if (Ov002_IsScreenCommandBusy(0x44)) {
             return;
         }
-        Ov002_CopyCardWord(&data_ov002_022cf088, (int *)&DUEL.players[player & 1].hand[handIndex]);
+        Ov002_CopyCardWord(&gOv002_MovingCard, &DUEL.players[player & 1].hand[handIndex]);
         from.player = (u16)player;
         from.area = HAND;
         from.index = (u16)handIndex;
@@ -54,7 +55,7 @@ void Ov002_CommandPlaceMonsterFromHand(void) {
         to.battlePosition = (u16)battlePosition;
         to.faceUp = (u16)faceUp;
         Ov002_RemoveCardAt(from.player, from.area, from.index);
-        Ov002_InitMonsterSlot(player, slot, &data_ov002_022cf088, battlePosition, faceUp);
+        Ov002_InitMonsterSlot(player, slot, &gOv002_MovingCard, battlePosition, faceUp);
         if (faceUp) {
             Ov002_WriteSlotFlag(player, slot, 2, 1);
         }
@@ -74,7 +75,7 @@ void Ov002_CommandPlaceMonsterFromHand(void) {
             SLOT(DUEL.turnPlayer, PLAYER_EFFECTS).flags |= 0x100000;
         }
         if (!faceUp) {
-            if (player == data_ov002_022cd65c[1]) {
+            if (player == gOv002_DuelInfo[1]) {
                 Ov002_AddToDuelRecord(0x15, 1);
                 Ov002_AddToDuelRecord(0x1c, 1);
             }

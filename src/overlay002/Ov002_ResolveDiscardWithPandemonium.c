@@ -1,13 +1,21 @@
-#include "ov002_core.h"
-extern char data_ov002_022cf26c[];
+#include "game/ov002_effect_steps.h"
+
+extern char gOv002_Duel_FieldZoneFaceUp[]; /* faceUp of the first player's field zone */
 extern void Ov002_RequestRandomDiscard(int player, int opposingEffect, int count);
 
-int Ov002_ResolveDiscardWithPandemonium(struct Ov002Self *self) {
-    int b0 = self->b0;
-    int off = (b0 & 1) * 0x868;
-    unsigned short v = *(unsigned short *)(data_ov002_022cf26c + off);
-    if (v == 0) return 0;
-    if (((struct Ov002Slot *)(data_ov002_022cf16c + off + 0xf8))->id != 0x169f) return 0;
-    Ov002_RequestRandomDiscard(1 - b0, 1, 3);
+/* If this card's player has a face-up Pandemonium, the other player discards three cards at
+ * random. */
+int Ov002_ResolveDiscardWithPandemonium(Ov002Effect *effect) {
+    int player = effect->player;
+    int offset = (player & 1) * (int)sizeof(Ov002Player);
+    u16 faceUp = *(u16 *)(gOv002_Duel_FieldZoneFaceUp + offset);
+
+    if (faceUp == 0) {
+        return 0;
+    }
+    if (((Ov002Player *)((char *)&DUEL + offset))->slots[FIELD_SLOT].card.id != PANDEMONIUM) {
+        return 0;
+    }
+    Ov002_RequestRandomDiscard(1 - player, 1, 3);
     return 0;
 }

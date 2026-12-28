@@ -8,7 +8,7 @@ int Ov003_ChooseHand(Janken *janken) {
     int i;
 
     /* Without a player the hand only depends on which console this is. */
-    if (data_02104cec[gSharedState.player] == CONTROL_COMPUTER) {
+    if (gDuelPlayerControls[gSharedState.player] == CONTROL_COMPUTER) {
         data->playerHand = !Link_IsHost();
         janken->hand = data->playerHand;
         return 1;

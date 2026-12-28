@@ -1,24 +1,24 @@
-extern void *data_0219d9b8;
-extern void *data_0219d9bc;
+extern void *gDwcApSearch;
+extern void *gDwcAp_WorkBlock2;
 extern void *data_0219d9c0;
-extern void *data_0219d9c4;
-extern void *data_0219d9c8;
+extern void *gDwcApCallbacks;
+extern void *gDwcApContext;
 
 void *DwcAp_GetWorkBlock(int sel) {
     if (sel & 0x1) {
-        return data_0219d9c8;
+        return gDwcApContext;
     }
     if (sel & 0x2) {
-        return data_0219d9bc;
+        return gDwcAp_WorkBlock2;
     }
     if (sel & 0x4) {
         return data_0219d9c0;
     }
     if (sel & 0x8) {
-        return data_0219d9c4;
+        return gDwcApCallbacks;
     }
     if (sel & 0x10) {
-        return data_0219d9b8;
+        return gDwcApSearch;
     }
     return 0;
 }

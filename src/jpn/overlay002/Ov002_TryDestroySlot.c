@@ -1,15 +1,13 @@
-#include "ov002_core.h"
+#include "../game/ov002_effect_steps.h"
 
-extern int Ov002_DestroySlots(void *self, int mask);
+extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
 
-int Ov002_TryDestroySlot(struct Ov002Self *self, int player, int idx)
-{
+int Ov002_TryDestroySlot(Ov002Effect *effect, int player, int slot) {
     int mask;
 
-    if (func_ov002_021c1fa4(self, player, idx, 1) == 0)
-        goto ret0;
-    mask = 1 << (idx + player * 16);
-    return (Ov002_DestroySlots(self, mask) & mask) != 0;
-ret0:
+    if (func_ov002_021c1fa4(effect, player, slot, 1) != 0) {
+        mask = 1 << (slot + player * 16);
+        return (Ov002_DestroySlots(effect, mask) & mask) != 0;
+    }
     return 0;
 }

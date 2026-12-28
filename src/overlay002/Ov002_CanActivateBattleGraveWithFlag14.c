@@ -1,7 +1,7 @@
 #include "game/ov002_effect_steps.h"
 
 extern int Card_IsMonster(int id);
-extern char data_ov002_022d0250[];
+extern char gOv002_DuelCardRecords[];
 
 int Ov002_CanActivateBattleGraveWithFlag14(Ov002Effect *effect) {
     int eventValue;
@@ -16,7 +16,7 @@ int Ov002_CanActivateBattleGraveWithFlag14(Ov002Effect *effect) {
             return 0;
         }
         recordOffset = (unsigned)(eventValue << 23) >> 21;
-        e = (Ov002CardRecord *)(data_ov002_022d0250 + recordOffset);
+        e = (Ov002CardRecord *)(gOv002_DuelCardRecords + recordOffset);
         return Card_IsMonster((int)e->id) != 0 ? 1 : 0;
     }
     return 0;

@@ -2,9 +2,9 @@
 #include "game/ov002_ai_cards.h"
 #include <runtime/stdio.h>
 #include "../game/ov002_battle.h"
+#include "game/ov002_core.h"
+#include "../game/script_player.h"
 
-typedef struct { int key, val, pad; } Ent;
-typedef struct { char pad[0x14]; int n; Ent ents[1]; } Obj;
 typedef struct {
     short id;
     short frame, palette;
@@ -16,26 +16,21 @@ typedef struct {
 /* Interior labels for mode, attack, defence and destruction in each battle record. */
 typedef struct { int value; char pad4[52]; } SideField;
 
-extern struct { int mode, player; } data_ov002_022cd65c;
-extern SideField data_ov002_022cd348[], data_ov002_022cd35c[], data_ov002_022cd360[],
-        data_ov002_022cd36c[];
-extern char data_ov002_022d1330[], data_ov002_022ccee4[];
-extern unsigned int data_020cd380[], data_020ccf60[];
+extern struct { int mode, player; } gOv002_DuelInfo;
+extern SideField gOv002_BattleSides_Defending[], gOv002_BattleStats_Attack[], gOv002_BattleStats_Defense[],
+        gOv002_BattleDestroyed[];
+extern char gOv002_BoardView[], gOv002_CardPictureNameFormat[];
+extern unsigned int gBattleCutInScript[], gBattleSupportsScript[];
 
-extern void *Script_Open(unsigned int *script);
-extern int Script_Start(int *script);
-extern int Script_Close(void *slot);
-extern void *Script_FindObject(Obj *script, int type, int index);
-extern void ScriptObject_SetValue(void *object, int index, int value);
-extern int Script_SetSharedValue(unsigned int index, unsigned int value);
-extern int Sound_PlayEffect(int sound, int slot, int value, int flags);
+struct SoundEntry;
+extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern void *Ov002_FetchBoardCardEntry(char *board, int player, int area, int index);
-extern CardView *Ov002_GetCardViewInfo(Ov002Animation *self, int id, int allowFallback, int player,
+extern CardView *Ov002_GetCardViewInfo(void *unused, int id, int allowFallback, int player,
         int slot);
 extern int Ov002_IsBattleSoundTick(Ov002Animation *effects, int side, int frame);
 extern void Ov002_StartLifePointChange(Ov002DuelStatus *self, signed long side, int delta,
         int mode);
-extern void Ov002_ComputeCardStats(int player, int slot, void *ctx);
+extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *ctx);
 extern int func_ov002_021c7e68(void *ctx, int side, int slot, int other, int index);
 
 /* Both damage amounts arrive in one word, with player zero in the low half.
@@ -59,9 +54,9 @@ int Ov002_UpdateBattleDamageEffect(Ov002Animation *self) {
         int j;
         attacker = BATTLE.player;
         defender = BATTLE.other;
-        mine = data_ov002_022cd65c.player;
+        mine = gOv002_DuelInfo.player;
         theirs = 1 - mine;
-        board = data_ov002_022d1330;
+        board = gOv002_BoardView;
         if (self->timer < 12) {
             break;
         }
@@ -84,7 +79,7 @@ int Ov002_UpdateBattleDamageEffect(Ov002Animation *self) {
         self->strength[1] = 0;
         self->sound[0] = 97;
         self->sound[1] = 97;
-        power = data_ov002_022cd35c[attacker].value;
+        power = gOv002_BattleStats_Attack[attacker].value;
         int i = 0;
         if (power >= 2500) {
             i = 2;
@@ -92,7 +87,7 @@ int Ov002_UpdateBattleDamageEffect(Ov002Animation *self) {
             i = 1;
         }
         self->strength[attacker] = i;
-        attack = data_ov002_022ccd34;
+        attack = gOv002_AttackAnimations;
         for (j = 0; j < BATTLE_SOUND_ROWS; j++, attack++) {
             if (attack->kind == view->kind) {
                 self->effect[attacker] = attack->effectId;
@@ -100,8 +95,8 @@ int Ov002_UpdateBattleDamageEffect(Ov002Animation *self) {
                 break;
             }
         }
-        self->cutIn = Script_Open(data_020cd380);
-        Script_Start((int *)self->cutIn);
+        self->cutIn = Script_Open(gBattleCutInScript);
+        Script_Start(self->cutIn);
         int flags = 0;
         if (BATTLE.direct) {
             secondId = 0;
@@ -117,10 +112,10 @@ int Ov002_UpdateBattleDamageEffect(Ov002Animation *self) {
             card = Ov002_FetchBoardCardEntry(board, player, slot, 0);
             secondId = card->active ? card->cardId : KURIBOH;
             view = Ov002_GetCardViewInfo(self, secondId, 1, player, slot);
-            i = data_ov002_022cd35c[1 - attacker].value;
+            i = gOv002_BattleStats_Attack[1 - attacker].value;
             if (attacker == self->selected.player) {
-                if (data_ov002_022cd348[1 - attacker].value) {
-                    i = data_ov002_022cd360[1 - attacker].value;
+                if (gOv002_BattleSides_Defending[1 - attacker].value) {
+                    i = gOv002_BattleStats_Defense[1 - attacker].value;
                 }
             }
             if (i >= 2500) {
@@ -131,7 +126,7 @@ int Ov002_UpdateBattleDamageEffect(Ov002Animation *self) {
                 i = 0;
             }
             self->strength[1 - attacker] = i;
-            Ov002AttackAnimation *reply = data_ov002_022ccd34;
+            Ov002AttackAnimation *reply = gOv002_AttackAnimations;
             for (j = 0; j < BATTLE_SOUND_ROWS; reply++, j++) {
                 if (reply->kind == view->kind) {
                     self->effect[1 - attacker] = reply->effectId;
@@ -162,7 +157,7 @@ int Ov002_UpdateBattleDamageEffect(Ov002Animation *self) {
                     z += mask & 16 ? view->rotZ : view->z;
                 }
                 z -= 23;
-                x += self->selected.player == data_ov002_022cd65c.player ? 30 : -30;
+                x += self->selected.player == gOv002_DuelInfo.player ? 30 : -30;
             } else {
                 int mask = 0;
                 if (BATTLE.sides[i].mode) {
@@ -204,23 +199,23 @@ int Ov002_UpdateBattleDamageEffect(Ov002Animation *self) {
                     flags |= 16;
                 }
             }
-            if (!data_ov002_022cd36c[attacker].value && damage[attacker] > 0) {
+            if (!gOv002_BattleDestroyed[attacker].value && damage[attacker] > 0) {
                 flags |= 32;
             }
-            if (!data_ov002_022cd36c[1 - attacker].value && damage[1 - attacker] > 0) {
+            if (!gOv002_BattleDestroyed[1 - attacker].value && damage[1 - attacker] > 0) {
                 flags |= 64;
             }
         }
         Script_SetSharedValue(18, flags);
-        Script_SetSharedValue(19, self->selected.player != data_ov002_022cd65c.player ? 1 : 0);
+        Script_SetSharedValue(19, self->selected.player != gOv002_DuelInfo.player ? 1 : 0);
         for (i = 0; i < 2; i++) {
             int shown;
-            if (self->selected.player == data_ov002_022cd65c.player) {
+            if (self->selected.player == gOv002_DuelInfo.player) {
                 shown = i == 0 ? firstId : secondId;
             } else {
                 shown = i == 0 ? secondId : firstId;
             }
-            sprintf(self->battle[i].path, data_ov002_022ccee4, shown);
+            sprintf(self->battle[i].path, gOv002_CardPictureNameFormat, shown);
         }
         self->battleActive = 1;
         self->waiting = 0;
@@ -234,7 +229,7 @@ int Ov002_UpdateBattleDamageEffect(Ov002Animation *self) {
         if (self->timer < 15) {
             break;
         }
-        data_ov002_022d1a18.visible = 0;
+        gOv002_DuelStatus.visible = 0;
         self->step = 2;
         self->timer = 0;
         break;
@@ -259,13 +254,13 @@ int Ov002_UpdateBattleDamageEffect(Ov002Animation *self) {
         if (self->timer < 33) {
             break;
         }
-        data_ov002_022d1a18.unk60 = 1;
+        gOv002_DuelStatus.unk60 = 1;
         attacker = BATTLE.player;
         defender = BATTLE.other;
         attackerSlot = BATTLE.slot;
         defenderSlot = BATTLE.otherSlot;
-        self->supports = Script_Open(data_020ccf60);
-        Script_Start((int *)self->supports);
+        self->supports = Script_Open(gBattleSupportsScript);
+        Script_Start(self->supports);
         n = 0;
         for (i = FIRST_BACK_ROW; i <= FIELD_SLOT - 1; i++) {
             types[n] = i;
@@ -295,7 +290,7 @@ int Ov002_UpdateBattleDamageEffect(Ov002Animation *self) {
                 slot = defenderSlot;
             }
             count = 0;
-            Ov002_ComputeCardStats(player, slot, stats);
+            Ov002_ComputeCardStats(player, slot, (Ov002CardStats *)stats);
             entry = list;
             for (owner = 0, base = 0; owner < 2; base += 15, owner++) {
                 for (j = 0; j < n; j++) {
@@ -304,7 +299,7 @@ int Ov002_UpdateBattleDamageEffect(Ov002Animation *self) {
                         break;
                     }
                     zone = types[j];
-                    card = Ov002_FetchBoardCardEntry(data_ov002_022d1330, owner, zone, 0);
+                    card = Ov002_FetchBoardCardEntry(gOv002_BoardView, owner, zone, 0);
                     if (!card->active) {
                         continue;
                     }
@@ -341,7 +336,7 @@ int Ov002_UpdateBattleDamageEffect(Ov002Animation *self) {
                     int x = self->position.x;
                     y = self->position.y;
                     z = self->position.z;
-                    if (attacker == data_ov002_022cd65c.player) {
+                    if (attacker == gOv002_DuelInfo.player) {
                         x += side == 0 ? -54 : 54;
                     } else {
                         x += side == 0 ? 54 : -54;
@@ -374,7 +369,7 @@ int Ov002_UpdateBattleDamageEffect(Ov002Animation *self) {
         int done;
         int damage[2];
         attacker = BATTLE.player;
-        me = data_ov002_022cd65c.player;
+        me = gOv002_DuelInfo.player;
         defender = 1 - attacker;
         damage[0] = (u16)self->packed;
         damage[1] = (u16)(self->packed >> 16);
@@ -390,12 +385,12 @@ int Ov002_UpdateBattleDamageEffect(Ov002Animation *self) {
             point->z = self->position.z - 26;
         }
         if (self->timer == 12) {
-            Ov002_StartSpriteEffect(data_ov002_022d281c, self->effect[attacker],
+            Ov002_StartSpriteEffect(gOv002_SpriteEffects, self->effect[attacker],
                     (u16)((u8)self->strength[attacker] | ((u8)(sign[1] + 1) << 8)), &position[1],
                     0);
         }
         if (self->timer == 27 && self->returnHit) {
-            Ov002_StartSpriteEffect(data_ov002_022d281c, self->effect[defender],
+            Ov002_StartSpriteEffect(gOv002_SpriteEffects, self->effect[defender],
                     (u16)((u8)self->strength[defender] | ((u8)(sign[0] + 1) << 8)), &position[0],
                     0);
         }
@@ -409,13 +404,13 @@ int Ov002_UpdateBattleDamageEffect(Ov002Animation *self) {
         }
         if (self->timer == 15 && !self->hit[defender]) {
             Ov002EffectPoint *at = &position[1];
-            Ov002_StartSpriteEffect(data_ov002_022d281c, 19, BATTLE.direct ? 1 : 0, at, 0);
+            Ov002_StartSpriteEffect(gOv002_SpriteEffects, 19, BATTLE.direct ? 1 : 0, at, 0);
         }
         if (self->timer == 27) {
-            Ov002_StartLifePointChange(&data_ov002_022d1a18, defender, -damage[defender], 4);
+            Ov002_StartLifePointChange(&gOv002_DuelStatus, defender, -damage[defender], 4);
         }
         if (self->timer == 42) {
-            Ov002_StartLifePointChange(&data_ov002_022d1a18, attacker, -damage[attacker], 4);
+            Ov002_StartLifePointChange(&gOv002_DuelStatus, attacker, -damage[attacker], 4);
         }
         if (BATTLE.direct) {
             done = self->timer >= 84;
@@ -423,7 +418,7 @@ int Ov002_UpdateBattleDamageEffect(Ov002Animation *self) {
             done = self->timer >= 114;
         }
         if (done) {
-            data_ov002_022d1a18.unk60 = 0;
+            gOv002_DuelStatus.unk60 = 0;
             Script_Close(self->supports);
             self->supports = 0;
             self->step = 4;
@@ -435,7 +430,7 @@ int Ov002_UpdateBattleDamageEffect(Ov002Animation *self) {
         if (self->timer < 21) {
             break;
         }
-        data_ov002_022d1a18.visible = 1;
+        gOv002_DuelStatus.visible = 1;
         self->step = 5;
         self->timer = 0;
         break;

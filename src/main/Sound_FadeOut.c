@@ -1,69 +1,63 @@
-/* The group identifiers select several entries. Other identifiers fade one sound. */
-typedef struct {
-    char pad34[0x34];
-    unsigned int value;
-    char pad6a[0x32];
-    signed char active;
-    char tail[0xd];
-} Entry;
+#include "game/sound_state.h"
 
-extern unsigned char gSoundEntries[];
-extern unsigned char gSound[];
-extern void func_02036298(int x, int arg);
-extern void func_02036584(void *p, int arg);
-extern int func_020364c4(unsigned int id, void (*cb)(void *, int), int arg);
+/* Stops an entry, and its link if frames >= 0. */
+extern void Sound_StopAndRestore(struct SoundEntry *entry, int frames);
+extern void Sound_FadeOutEntryCallback(void *entry, int frames);
+/* Calls `callback` on every playing entry whose own or requested index is that of `id`; `id` can
+ * also be the address of an entry with that index. */
+extern int Sound_VisitEntriesById(unsigned int id, void (*callback)(void *, int), int frames);
 
+/* Fades out every playing copy of a sound, or each playing sound of a group (SOUND_ALL_...).
+ * "Unkept" effects are those without SOUND_DEF_KEPT. */
 int Sound_FadeOut(unsigned int id, int frames) {
     int duration = frames;
-    unsigned char *base;
-    Entry *entry;
+    SoundEntry *entry;
     int i;
     unsigned int mask;
-    unsigned int flag;
-    int type;
+    unsigned int skipKept;
+    int wanted;                 /* the effect and mark bits wanted, or -1 for any */
     unsigned int bits;
-    unsigned int value;
+    unsigned int entryId;
 
-    if (id < 0x8f00000 || id > 0x8f0000f) {
-        return func_020364c4(id, func_02036584, duration);
+    if (id < SOUND_ALL_MUSIC || id > SOUND_ALL_MUSIC + 0xf) {
+        return Sound_VisitEntriesById(id, Sound_FadeOutEntryCallback, duration);
     }
     mask = 0;
-    flag = 0;
+    skipKept = 0;
     switch (id) {
-    case 0x8f00000:
-        type = 0;
+    case SOUND_ALL_MUSIC:
+        wanted = 0;
         break;
-    case 0x8f00001:
-        type = 0x1000000;
+    case SOUND_ALL_UNMARKED_EFFECTS:
+        wanted = SOUND_ID_EFFECT;
         break;
-    case 0x8f00005:
-        flag = 1;
-    case 0x8f00003:
-        mask = 0x1000000;
-    case 0x8f00002:
-        type = 0x3000000;
+    case SOUND_ALL_UNKEPT_EFFECTS:
+        skipKept = 1;
+    case SOUND_ALL_EFFECTS:
+        mask = SOUND_ID_EFFECT;
+    case SOUND_ALL_MARKED_EFFECTS:
+        wanted = SOUND_ID_EFFECT | SOUND_ID_MARKED;
         break;
-    case 0x8f00004:
-        type = -1;
+    case SOUND_ALL:
+        wanted = -1;
         break;
     default:
         return 0;
     }
-    entry = (Entry *)gSoundEntries;
-    base = gSound;
-    for (i = 0; i < 0x1c; i++, entry++) {
-        if (entry->active < 0) {
+    entry = gSoundEntries;
+    for (i = 0; i < SOUND_ENTRIES; i++, entry++) {
+        if (entry->number < 0) {
             continue;
         }
-        value = entry->value;
-        bits = value & 0x3000000;
-        if (type >= 0 && bits != type && !(bits & mask)) {
+        entryId = entry->id;
+        bits = entryId & (SOUND_ID_EFFECT | SOUND_ID_MARKED);
+        if (wanted >= 0 && bits != wanted && !(bits & mask)) {
             continue;
         }
-        if (flag && ((*(unsigned char **)(base + 0x34))[(unsigned short)value * 12 + 7] & 0x10)) {
+        if (skipKept && (gSound.defs[(unsigned short)entryId].flags & SOUND_DEF_KEPT)) {
             continue;
         }
-        func_02036298((int)entry, duration);
+        Sound_StopAndRestore(entry, duration);
     }
     return 1;
 }

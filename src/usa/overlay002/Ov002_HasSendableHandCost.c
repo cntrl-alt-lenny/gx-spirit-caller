@@ -7,10 +7,10 @@ extern int Ov002_GoesToGrave(int arg0);
 extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
 int Ov002_HasSendableHandCost(int player, int remaining, int excluded, int check, int kind) {
     u32 i = 0;
-    if (i < data_ov002_022cf08c.players[player & 1].handCount) {
+    if (i < gOv002_Duel.players[player & 1].handCount) {
     int id;
     Ov002CardWord *entry;
-    Ov002Player *state = &data_ov002_022cf08c.players[player & 1];
+    Ov002Player *state = &gOv002_Duel.players[player & 1];
     entry = state->hand;
     do {
         id = entry->id;

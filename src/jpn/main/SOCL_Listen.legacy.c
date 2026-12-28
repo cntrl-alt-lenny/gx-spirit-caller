@@ -1,35 +1,21 @@
-extern int SOCL_SocketIsInvalid(int a0);
+#include <game/sockets.h>
 
-int SOCL_Listen(char *socket) {
+/* Only checks that SOCL_Accept can use the socket; nothing listens yet. */
+int SOCL_Listen(Socket *socket) {
     if (SOCL_SocketIsInvalid((int)socket) != 0) {
-        return -0x1c;
+        return SOCL_ERROR_INVALID;
     }
-
-    int flag = 0;
-    if (socket != 0) {
-        flag = (*(short *)(socket + 0x70) & 0x1) != 0;
+    if (!Socket_IsOpen(socket)) {
+        return SOCL_ERROR_NOT_OPEN;
     }
-    if (!flag) {
-        return -0x27;
+    if (socket->flags & SOCKET_FLAG_BOUND) {
+        return SOCL_ERROR_INVALID;
     }
-
-    if (*(short *)(socket + 0x70) & 0x2) {
-        return -0x1c;
+    if (!Socket_IsStream(socket)) {
+        return SOCL_ERROR_INVALID;
     }
-
-    signed char b = *(signed char *)(socket + 0x73);
-    int flag2 = 1;
-    if (b != 0) {
-        if (b != 4) {
-            flag2 = 0;
-        }
-    }
-    if (!flag2) {
-        return -0x1c;
-    }
-
-    if (*(signed char *)(socket + 0x72) == 1) {
+    if (socket->blocking == 1) {
         return 0;
     }
-    return -0x6;
+    return SOCL_ERROR_WOULD_BLOCK;
 }

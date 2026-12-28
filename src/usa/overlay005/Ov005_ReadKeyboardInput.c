@@ -212,7 +212,7 @@ int Ov005_ReadKeyboardInput(Keyboard *keyboard) {
                     }
                 }
             }
-            if (Ov005_IsReleaseInRect(keyboard, data_ov005_021b1976)
+            if (Ov005_IsReleaseInRect(keyboard, gOv005_KeyboardCommandButtons)
                 && (int)keyboard->kind < KEYBOARD_FIRST_NAME) {     /* (int) to match */
                 PLAY_SOUND(SOUND_RETURN);
                 return 1;

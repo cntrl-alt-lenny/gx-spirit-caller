@@ -1,9 +1,10 @@
 #include "ov002_core.h"
 
-extern int Ov002_IsNormalMonsterInSlot(int player, int idx);
+extern int Ov002_IsNormalMonsterInSlot(int player, int slot);
 extern int Ov002_GetSlotLevel(int player, int slot);
 
-int Ov002_FitsSlotTheLawOfTheNormal(int unused0, int player, int idx) {
+struct Ov002Effect;
+int Ov002_FitsSlotTheLawOfTheNormal(struct Ov002Effect *unusedEffect, int player, int idx) {
     struct Ov002Slot *slot;
     int row;
 
@@ -12,11 +13,11 @@ int Ov002_FitsSlotTheLawOfTheNormal(int unused0, int player, int idx) {
     }
 
     row = (player & 1) * 0x868;
-    slot = (struct Ov002Slot *)(data_ov002_022cf08c + row + 0x30 + idx * 20);
+    slot = (struct Ov002Slot *)(gOv002_Duel + row + 0x30 + idx * 20);
     if (slot->id == 0) {
         return 0;
     }
-    if (*(u16 *)(data_ov002_022cf0c4 + row + idx * 20) == 0) {
+    if (*(u16 *)(gOv002_Duel_SlotActive + row + idx * 20) == 0) {
         return 0;
     }
     if (Ov002_IsNormalMonsterInSlot(player, idx) == 0) {

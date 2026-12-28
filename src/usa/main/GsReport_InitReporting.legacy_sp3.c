@@ -1,62 +1,73 @@
 #include <runtime/stdio.h>
 #include <runtime/string.h>
 
-typedef struct Obj { int id; char first[64]; char second[64]; char bytes[4]; int f88,f8c,f90,f94,f98,f9c,fa0,fa4,fa8,fac,fb0,fb4,fb8,fbc,fc0,fc4,fc8,fcc,fd0,fd4; int slots[10]; int f100,f104; short f108,pad; int f10c; } Obj;
-extern char data_02101504[];
-extern char data_021016f0[];
-extern int data_0219ea8c;
-extern signed char data_0219eaa4[];
-extern void *GsMem_Alloc(int size);
-extern int Gs_GetMilliseconds(void);
-extern void func_020a985c(unsigned int seed);
-extern int func_020a9828(void);
-extern void func_02067194(void);
-extern int func_020670e0(int arg0, int b, void *cptr, int *d);
+#include "../game/datagrams.h"
 
-int GsReport_InitReporting(Obj *arg, int b, int c, char *d, char *e, int f, int g, int h, int i, int j, int k, int l, int m, int n) {
-    char buf[64];
-    int idx;
-    int flag;
+extern char gGsReportStaticObject[];
+extern char gGsReportMasterHostFormat[];
+extern int gGsReportLocalIpCount;
+extern signed char gGsReportHostName[];
+extern void Runtime_SetRandomSeed(unsigned int seed);
+extern int rand(void);
+extern void GsReport_CollectLocalAddresses(void);
+
+/* Sets up the report in a new block stored in `out`, or in the static one when `out` is null.
+ * Returns 0, or 3 when a public report's server cannot be resolved. */
+int GsReport_InitReporting(GsReport **out, int socket, int port, const char *gameName,
+                           const char *secretKey, int isPublic, int usesNat,
+                           GsReportServerValueCallback writeServerValue,
+                           GsReportIndexedValueCallback writePlayerValue,
+                           GsReportIndexedValueCallback writeTeamValue,
+                           GsReportKeysCallback listKeys, GsReportCountCallback getCount,
+                           GsReportErrorCallback failed, void *user) {
+    char hostName[64];
+    int i;
+    int hasFixedHost; /* gGsReportHostName holds a host to use instead of the game's own */
     int result;
-    Obj *self = arg;
-    if (self == 0) self = (Obj *)data_02101504;
-    else {
-        *(Obj **)self = GsMem_Alloc(0x110);
-        self = *(Obj **)self;
+    GsReport *report = (GsReport *)out;
+
+    if (report == 0) {
+        report = (GsReport *)gGsReportStaticObject;
+    } else {
+        *(GsReport **)report = GsMem_Alloc(sizeof(GsReport));
+        report = *(GsReport **)report;
     }
-    func_020a985c(Gs_GetMilliseconds());
-    strcpy(self->first, d);
-    strcpy(self->second, e);
-    self->fc0 = c;
-    self->fac = 0;
-    self->fb0 = 0;
-    self->id = b;
-    self->fb8 = 1;
-    self->f10c = n;
-    self->f88 = h;
-    self->f8c = i;
-    self->f90 = j;
-    self->f94 = k;
-    self->f98 = l;
-    self->f9c = m;
-    self->fa0 = 0;
-    self->fa4 = 0;
-    self->fd4 = 0;
-    self->fbc = f;
-    self->fc4 = 0;
-    self->fc8 = g;
-    self->f104 = 0;
-    self->f108 = 0;
-    self->fa8 = 0;
-    self->fb4 = 0;
-    for (idx = 0; idx < 4; idx++) self->bytes[idx] = func_020a9828() % 255;
-    for (idx = 0; idx < 10; idx++) self->slots[idx] = -1;
-    self->f100 = 0;
-    if (data_0219ea8c == 0) func_02067194();
-    if (f != 0) {
-        flag = data_0219eaa4[0];
-        if (flag == 0) sprintf(buf, data_021016f0, d);
-        result = func_020670e0((int)(flag ? (char *)data_0219eaa4 : buf), 0x6cfc, &self->fcc, 0);
-    } else result = 1;
+    Runtime_SetRandomSeed(Gs_GetMilliseconds());
+    strcpy(report->gameName, gameName);
+    strcpy(report->secretKey, secretKey);
+    report->port = port;
+    report->lastReportTime = 0;
+    report->lastSendTime = 0;
+    report->socket = socket;
+    report->retryCount = 1;
+    report->user = user;
+    report->writeServerValue = writeServerValue;
+    report->writePlayerValue = writePlayerValue;
+    report->writeTeamValue = writeTeamValue;
+    report->listKeys = listKeys;
+    report->getCount = getCount;
+    report->failed = failed;
+    report->natRequested = 0;
+    report->received = 0;
+    report->unkd4 = 0;
+    report->isPublic = isPublic;
+    report->ownsSocket = 0;
+    report->usesNat = usesNat;
+    report->publicAddress = 0;
+    report->publicPort = 0;
+    report->addressFound = 0;
+    report->isChangePending = 0;
+    for (i = 0; i < 4; i++) report->id[i] = rand() % 255;
+    for (i = 0; i < 10; i++) report->recentIds[i] = -1;
+    report->recentIndex = 0;
+    if (gGsReportLocalIpCount == 0) GsReport_CollectLocalAddresses();
+    if (isPublic != 0) {
+        hasFixedHost = gGsReportHostName[0];
+        if (hasFixedHost == 0) sprintf(hostName, gGsReportMasterHostFormat, gameName);
+        result = GsReport_ResolveSockAddr(hasFixedHost ? (char *)gGsReportHostName : hostName, 0x6cfc,
+                                          &report->server, 0);
+    } else {
+        result = 1;
+    }
     return result ? 0 : 3;
 }

@@ -2,20 +2,23 @@
 
 /* CardStore.kindCounts and .sections for one list, seen from the store plus list * size:
  * only so the offset goes into each access, as in the original. */
+#define OFFSET(member) ((u32)((CardStore *)0)->member)
 typedef struct {
-    char pad0000[0x817e];
+    char pad0000[OFFSET(kindCounts)];
     u16 counts[KINDS];
 } KindCounts;
 
 typedef struct {
-    char pad0000[0xc676];
+    char pad0000[OFFSET(sections)];
     short sections[MAX_SECTIONS];
-    char padc6de[4 * sizeof(short[MAX_SECTIONS])];
+    char padc6de[(LISTS - 1) * sizeof(short[MAX_SECTIONS])];
     short copySections[MAX_SECTIONS];
 } SectionStarts;
 /* &starts->sections[section] and &starts->copySections[section], added up in the other order. */
-#define SECTION_START(starts, section) ((short *)((char *)(starts) + (section) * 2 + 0xc676))
-#define COPY_SECTION_START(starts, section) ((short *)((char *)(starts) + (section) * 2 + 0xc87e))
+#define SECTION_START(starts, section) \
+    ((short *)((char *)(starts) + (section) * 2 + OFFSET(sections)))
+#define COPY_SECTION_START(starts, section) \
+    ((short *)((char *)(starts) + (section) * 2 + OFFSET(copySections)))
 
 /* Finds the first card of each section, writes the entries for the single copies and counts the
  * kinds of cards, all for a list that is already sorted. */

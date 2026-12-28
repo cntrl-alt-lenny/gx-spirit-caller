@@ -1,19 +1,31 @@
 #pragma thumb on
 #include "ov004_aoss.h"
 
+/* AossValueBlock.type */
+#define BLOCK_ERROR 7
+
 /* Handles the answer to the second request: the networks. */
 int Ov004_HandleAossAnswer2(int state, AossPacket *packet, int *failures, AossId *ids) {
     AossMessage *message;
     AossValueBlock *block;
     int type;
 
-    if (state != 1) { (*failures)++; return state; }
+    if (state != 1) {
+        (*failures)++;
+        return state;
+    }
     message = (AossMessage *)packet->data;
     block = (AossValueBlock *)&packet->data[sizeof(AossMessage)];
-    if (Ov004_CheckAossAnswerId(&ids[1], &message->id) < 0) { (*failures)++; return state; }
-    if (Ov004_AossNtohs(block->length) == 0) { (*failures)++; return state; }
+    if (Ov004_CheckAossAnswerId(&ids[1], &message->id) < 0) {
+        (*failures)++;
+        return state;
+    }
+    if (Ov004_AossNtohs(block->length) == 0) {
+        (*failures)++;
+        return state;
+    }
     type = block->type;
-    if (type == 7) {
+    if (type == BLOCK_ERROR) {
         if (Ov004_AossNtohl(block->value) == -2) {
             Ov004_SetAossError(20);
         } else if (Ov004_AossNtohl(block->value) == -3) {

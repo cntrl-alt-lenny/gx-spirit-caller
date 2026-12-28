@@ -12,15 +12,15 @@ typedef struct {
     state_inner_t *p;
 } state_t;
 
-extern state_t *data_021a8d2c;
+extern state_t *gWmSystemWork;
 
 int WMi_GetMPReadyAIDs(void) {
     state_inner_t *p;
     unsigned short value;
     int saved;
     saved = OS_DisableIrq();
-    if (data_021a8d2c) {
-        p = data_021a8d2c->p;
+    if (gWmSystemWork) {
+        p = gWmSystemWork->p;
         DC_InvalidateRange(&p->h_86, 2);
         value = p->h_86;
     } else {

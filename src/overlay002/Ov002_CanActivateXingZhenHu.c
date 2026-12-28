@@ -7,12 +7,14 @@ struct Ov002Field4 {
     u16 : 1;
 };
 
-extern int Ov002_EffectFitsSlot(void *effect, int player, int slot);
+struct Ov002Effect;
+extern int Ov002_EffectFitsSlot(struct Ov002Effect *effect, int player, int slot);
 
-int Ov002_CanActivateXingZhenHu(void *self) {
+struct Ov002Effect;
+int Ov002_CanActivateXingZhenHu(struct Ov002Effect *self) {
     int counter = 0;
     for (int player = 0; player < 2; player++) {
-        Ov002Slot *slot = data_ov002_022cf16c.players[player & 1].slots;
+        Ov002Slot *slot = gOv002_Duel.players[player & 1].slots;
         for (int idx = 0; idx <= 10; idx++) {
             if (Ov002_EffectFitsSlot(self, player, idx) != 0) {
                 int computed = slot[idx].card.player + (slot[idx].card.index << 1);

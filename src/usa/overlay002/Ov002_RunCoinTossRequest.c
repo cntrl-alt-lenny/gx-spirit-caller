@@ -10,9 +10,9 @@ extern void Ov002_UpdateDuelRecordMax(int id, int value);
 extern void Ov002_AddToDuelRecord(int id, int amount);
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern void Ov002_QueueCommand(u16 command, u16, u16, u16);
+extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void Ov002_QueueShowActiveCardEffects(int player, int cardId);
-extern void Ov002_AddPlayerEffect(int player, int, int, int);
+extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
 
 /* The first reply packs one bit per toss. The second counts predictions that matched. */
 int Ov002_RunCoinTossRequest(void) {

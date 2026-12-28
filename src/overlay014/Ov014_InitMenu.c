@@ -19,7 +19,7 @@ int Ov014_InitMenu(CharaMakeMenu *menu) {
         menu->toKeyboard = 1;
         Ov005_SetKeyboardText(menu->name, KEYBOARD_FIRST_NAME);
     } else {
-        func_ov014_021b2fb8(menu);
+        Ov014_InitLowerScreen(menu);
     }
     return 1;
 }

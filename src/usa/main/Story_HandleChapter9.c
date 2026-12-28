@@ -1,14 +1,10 @@
-/* Chapter 9. */
-#include "../game/system_work.h"
+/* Chapter 9. A menu in its script can skip the duel and move on to chapter 10. */
+#include "../game/system_calls.h"
 
-extern int SysWork_GetDay(void);
-extern int SysWork_GetDuelResult(void);
-extern int SysWork_GetPlace(void);
-extern int Ov000_GetMenuChoice(void);
+extern u32 Ov000_GetMenuChoice(void);
 
 void Story_HandleChapter9(StoryRequest *event) {
     SavedSystem *system = SAVED_SYSTEM();
-    int x;
 
     if (system->unk8d8 == 0) {
         return;
@@ -17,42 +13,41 @@ void Story_HandleChapter9(StoryRequest *event) {
         return;
     }
 
-    switch (system->unk924) {
+    switch (system->partStep) {
     case 0:
         break;
     case 1:
-        system->unk924 = 4;
+        system->partStep = 4;
+        /* fallthrough */
     case 4:
-        if ((unsigned int)SysWork_GetDay() < (unsigned int)(system->storyDay + 1)) {
+        if (SysWork_GetDay() < system->storyDay + 1) {
             return;
         }
-        if (SysWork_GetPlace() != 0x6c) {
+        if (SysWork_GetPlace() != PLACE_ON_MAP(MAP_YELLOW_DORM)) {
             return;
         }
-        event->chapterScript = 0x00090100;
-        x = *(int *)((char *)system + 0x8e0);
-        x = (x & ~1) | 1;
-        *(int *)((char *)system + 0x8e0) = x;
+        event->chapterScript = CHAPTER_SCRIPT(9, 1, 0);
+        system->storyChosen = 1;
         break;
     case 3:
         if (Ov000_GetMenuChoice() == 2) {
-            system->chapter = 0xa;
+            system->chapter = 10;
             system->part = 1;
-            system->unk924 = 1;
-            *(int *)((char *)system + 0x8e0) |= 4;
+            system->partStep = 1;
+            system->dispatchAgain = 1;
             break;
         }
         if (system->storyChosen != 0) {
             return;
         }
-        if (SysWork_GetDuelResult() == 0) {
-            event->chapterScript = 0x00090101;
+        if (SysWork_GetDuelResult() == RESULT_WON) {
+            event->chapterScript = CHAPTER_SCRIPT(9, 1, 1);
         } else {
-            event->chapterScript = 0x00090102;
+            event->chapterScript = CHAPTER_SCRIPT(9, 1, 2);
         }
         break;
     case 2:
-        event->chapterScript = 0x00090103;
+        event->chapterScript = CHAPTER_SCRIPT(9, 1, 3);
         break;
     default:
         break;

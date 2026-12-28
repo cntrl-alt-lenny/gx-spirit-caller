@@ -1,7 +1,7 @@
 #include "../game/ov002_ai.h"
 
-extern int func_ov002_021be2a4(int player, int slot, int one);
-extern int Ov002_PassesAttackRestrictions(int player, int slot, int mode);
+extern int Ov002_CanAttack(int player, int slot, int mode);
+extern int Ov002_PassesAttackRestrictions(int player, int slot, int declaring);
 extern void Ov002_AiGetMonsterStats(int player, int slot, int *stats);
 
 int Ov002_AiGetHighestEligibleAttack(int player, int skipSlot, int mode) {
@@ -21,7 +21,7 @@ int Ov002_AiGetHighestEligibleAttack(int player, int skipSlot, int mode) {
             continue;
         }
         if (mode != 0) {
-            eligible = func_ov002_021be2a4(player, slot, 1);
+            eligible = Ov002_CanAttack(player, slot, 1);
         } else {
             eligible = Ov002_PassesAttackRestrictions(player, slot, 1);
         }

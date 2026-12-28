@@ -91,7 +91,7 @@ int Ov004_ScanForAoss(AossScanList **out) {
             desc++;
         }
 stop:
-        func_020933bc(&alarm);
+        Os_CancelAlarm(&alarm);
         while (OS_ReceiveMessage(&gOv004_AossMessageQueue, &message, 0) == 1) {}
     }
     gOv004_AossFreeFunc(buffer);

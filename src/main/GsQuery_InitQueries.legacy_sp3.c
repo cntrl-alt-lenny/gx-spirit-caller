@@ -1,22 +1,21 @@
-typedef struct {
-    int f_0;
-    int f_4;
-    int f_8;
-} state_3vc_t;
-extern void GsQuery_InitQueue(state_3vc_t *p);
-extern void func_02055320();
-extern int Gs_OpenSocket(int unused0, int unused1, int unused2);
-extern int data_0219e3f0;
-void GsQuery_InitQueries(char *o, int a, int b, int force, int c, int d) {
-    if (force == 0 && data_0219e3f0 != 1) return;
-    func_02055320();
-    *(int *)(o + 0) = b;
-    *(int *)(o + 4) = a;
-    *(int *)(o + 0x40) = 0;
-    *(int *)(o + 0x44) = c;
-    *(int *)(o + 0x48) = d;
-    *(int *)(o + 0x28) = 0;
-    *(int *)(o + 0x20) = Gs_OpenSocket(2, 2, 0);
-    GsQuery_InitQueue((state_3vc_t *)(o + 0x14));
-    GsQuery_InitQueue((state_3vc_t *)(o + 8));
+#include "game/server_browser.h"
+
+extern void Gs_DoNothing();
+
+/* Does nothing when the online services are not available, unless told to ignore that. */
+void GsQuery_InitQueries(GsQueryEngine *engine, int maxQueries, int protocol,
+                         int ignoreAvailability, GsQueryCallback callback, void *arg) {
+    if (ignoreAvailability == 0 && gGsServiceStatus != 1) {
+        return;
+    }
+    Gs_DoNothing();
+    engine->protocol = protocol;
+    engine->maxQueries = maxQueries;
+    engine->numRequestedKeys = 0;
+    engine->callback = callback;
+    engine->arg = arg;
+    engine->publicAddress = 0;
+    engine->socket = Gs_OpenSocket(2, 2, 0);
+    GsQuery_InitQueue(&engine->pending);
+    GsQuery_InitQueue(&engine->active);
 }

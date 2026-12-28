@@ -1,6 +1,6 @@
 #include "game/ov002_effect_steps.h"
 
-extern int Card_IsToken(u32 id);
+extern int Card_IsToken(int id);
 
 int Ov002_FitsSlotTurnMonsterFaceDown(Ov002Effect *effect, unsigned player, int slot) {
     Ov002Slot *w = &SLOT(player, slot);
@@ -18,8 +18,8 @@ int Ov002_FitsSlotTurnMonsterFaceDown(Ov002Effect *effect, unsigned player, int 
     if (Card_IsToken(n) != 0) {
         return 0;
     }
-    if (func_ov002_021c1ef0(effect, player, slot) == 0) {
+    if (Ov002_CanTargetSlot(effect, player, slot) == 0) {
         return 0;
     }
-    return func_ov002_021c1e44(effect, player, slot) == 0;
+    return Ov002_IsSlotUnaffectedByEffect(effect, player, slot) == 0;
 }

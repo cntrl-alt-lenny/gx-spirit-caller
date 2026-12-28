@@ -1,29 +1,35 @@
-#include "game/ov002_duel.h"
+#include "game/ov002_chain.h"
+#include "game/ov002_effect_choices.h"
 
-struct SA0 {
-    u16 val0;
-    u16 bit0 : 1;
-    u16 field1_5 : 5;
-};
-
-extern int func_ov002_021c23ac(int player, int index);
-extern int Ov002_IsZoneUsable(int side, int slot);
-extern int Ov002_CountFreeMonsterZonesFor(int unused_a, int b);
+extern int Ov002_CanSlotGoToGrave(int player, int index); /* may the card go to the grave? */
+extern int Ov002_IsZoneUsable(int player, int slot);
+extern int Ov002_CountFreeMonsterZonesFor(const void *unusedEffect, int player);
 extern int Ov002_CanSpecialSummon(int a);
-extern int Ov002_CountListableCards(int player, int card, int filter);
-int Ov002_CanActivateRedEyesBChick(struct SA0 *a0) {
+
+/* The source can be sent to the grave, a zone is open then, and some card in the hand can be
+ * listed for the effect. */
+int Ov002_CanActivateRedEyesBChick(Ov002Effect *effect) {
     unsigned int i;
-    if (func_ov002_021c23ac(a0->bit0, a0->field1_5) == 0) return 0;
-    if (Ov002_CountFreeMonsterZonesFor((int)a0, a0->bit0) == 0) {
-        if (Ov002_IsZoneUsable(a0->bit0, a0->field1_5) == 0) return 0;
+
+    if (Ov002_CanSlotGoToGrave(effect->player, effect->slot) == 0) {
+        return 0;
     }
-    if (Ov002_CanSpecialSummon(a0->bit0) == 0) return 0;
+    if (Ov002_CountFreeMonsterZonesFor(effect, effect->player) == 0) {
+        if (Ov002_IsZoneUsable(effect->player, effect->slot) == 0) {
+            return 0;
+        }
+    }
+    if (Ov002_CanSpecialSummon(effect->player) == 0) {
+        return 0;
+    }
     i = 0;
-    if (i < data_ov002_022cf16c.players[a0->bit0 & 1].handCount) {
+    if (i < DUEL.players[effect->player & 1].handCount) {
         do {
-            if (Ov002_CountListableCards(a0->bit0, a0->val0, i) != 0) return 1;
+            if (Ov002_CountListableCards(effect->player, effect->id, i) != 0) {
+                return 1;
+            }
             i++;
-        } while (i < data_ov002_022cf16c.players[a0->bit0 & 1].handCount);
+        } while (i < DUEL.players[effect->player & 1].handCount);
     }
     return 0;
 }

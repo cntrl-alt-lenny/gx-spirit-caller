@@ -21,4 +21,29 @@ extern void SysWork_OpenPlace(int place);
 extern u32 SysWork_IsGameCleared(void);
 extern void Story_AddChapters(int count);
 
+/* What the handlers of the story chapters use besides. */
+extern int SysWork_GetPartOfDay(void);
+extern int SysWork_IsMondayToThursday(void);
+extern void SysWork_MarkStoryDay(void);             /* storyDay = today, unless only looked ahead */
+extern u32 SysWork_GetDuelResult(void);
+extern int SysWork_GetPlace(void);
+extern void SysWork_SetPlace(u32 place);
+extern int SysWork_GetDuelist(void);
+extern void SysWork_SetDuelist(int duelist);
+extern void SysWork_SetMusic(u32 music);            /* the music of the map */
+extern void SysWork_ClearMusic(void);
+extern void SysWork_AddMapMark(int place);
+extern void SysWork_RemoveMapMark(int place);
+extern void SysWork_SetBackgroundVariant(unsigned int value);
+extern void SysWork_SetSecondShipEnabled(unsigned int value);
+extern int SysWork_CheckFirstShip(void);
+extern void Academy_ClosePlace(int place);          /* SysWork_OpenPlace opens one */
+extern void MapPlace_Open(int place);
+extern void MapPlace_Close(int place);
+extern u32 *MapPlace_GetBits(void);
+extern int Duelist_GetRecord(int duelist, int result);
+extern u32 StoryEvent_GetTrigger(StoryRequest *event);
+extern void Mail_SendSpecial(int index);
+extern u32 Save_GetSchoolLevel(void);
+
 #endif /* GAME_SYSTEM_CALLS_H_ */

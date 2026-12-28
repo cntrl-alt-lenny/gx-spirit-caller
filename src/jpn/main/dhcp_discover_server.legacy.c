@@ -1,8 +1,8 @@
 #include <nitro/cps_soc.h>
 
-extern void func_02070e90(int a, int b, int c);
+extern void Cps_SetSocketEndpoints(int a, int b, int c);
 extern int dhcp_send_discover(void);
-extern int dhcp_analyze_response(int id, int timeout);
+extern int dhcp_analyze_response(unsigned int transactionId, int attempt);
 
 int dhcp_discover_server(void) {
     int r5;
@@ -10,7 +10,7 @@ int dhcp_discover_server(void) {
 
     CPS_SocUse();
     CPS_SocDatagramMode();
-    func_02070e90(0x44, 0x43, -1);
+    Cps_SetSocketEndpoints(0x44, 0x43, -1);
     i = 0;
     do {
         r5 = dhcp_analyze_response(dhcp_send_discover(), i);

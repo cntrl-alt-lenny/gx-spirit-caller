@@ -1,10 +1,15 @@
 #include "../game/ov002_ai.h"
+#include "../game/ov002_field.h"
 
 extern int Card_GetAttack(int id);
 extern int Card_GetDefence(int id);
-extern char data_ov002_022cf098[];
+extern char gOv002_HandCounts[];
 
-/* The unsigned hand index keeps the compiler from moving the best score to another register. */
+/* Among the hand cards that filter accepts, return the hand index with the best stat, or -1.
+ * A positive order prefers the higher value, a negative one the lower. With both orders set, a card's
+ * higher stat counts and both should have the same sign: with opposite signs any different value
+ * replaces the best.
+ * The filter's unsigned index keeps the best score in its register. */
 int Ov002_AiPickHandCardByStats(int player, int (*filter)(int, int, unsigned int),
         int attackOrder, int defenceOrder) {
     unsigned int offset = (player & 1) * (int)sizeof(Ov002Player);
@@ -16,9 +21,9 @@ int Ov002_AiPickHandCardByStats(int player, int (*filter)(int, int, unsigned int
     char *base;
 
     index = 0;
-    if (index < *(unsigned int *)(data_ov002_022cf098 + offset)) {
+    if (index < *(unsigned int *)(gOv002_HandCounts + offset)) {
         base = (char *)&DUEL + offset;
-        entry = (Ov002CardWord *)(base + 0x120);
+        entry = ((Ov002Player *)base)->hand;
         do {
             if (filter(player, HAND, index)) {
                 id = entry->id;
@@ -71,7 +76,7 @@ int Ov002_AiPickHandCardByStats(int player, int (*filter)(int, int, unsigned int
             }
             entry++;
             index++;
-        } while (index < *(unsigned int *)(base + 0xc));
+        } while (index < ((Ov002Player *)base)->handCount);
     }
     return bestIndex;
 }

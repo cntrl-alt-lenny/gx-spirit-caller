@@ -1,4 +1,4 @@
-/* Gs_CloseSocket: twin of func_02054cf8 with SOC_CloseSocket as
+/* Gs_CloseSocket: twin of Gs_SendBuffer with SOC_CloseSocket as
  * source. sp3.
  */
 

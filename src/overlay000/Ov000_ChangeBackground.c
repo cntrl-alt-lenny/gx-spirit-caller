@@ -2,7 +2,7 @@
 #include "game/ov000_story.h"
 
 void Ov000_ChangeBackground(int variant, int picture, int partOfDay) {
-    Background *background = &data_ov000_021c7594;
+    Background *background = &gOv000_Story_Background;
 
     if (picture == gOv000_Story.background.nextPicture && variant == background->nextVariant
         && background->nextPartOfDay == partOfDay) {

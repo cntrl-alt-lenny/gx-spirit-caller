@@ -4,12 +4,12 @@
 enum { METAMORPHOSIS = 0x15a3 };
 
 extern void Ov002_ShowPrompt(int player, int text);
-extern int Ov002_FindInHandById(int player, int);
+extern int Ov002_FindInHandById(int player, int cardId);
 extern void Ov002_SendHandCardToGrave(int player, void *card, int flags);
-extern int Ov002_SendSlotToGraveByCardId(int, int slot, int, unsigned short);
-extern void func_ov002_021e2b3c(void);
-extern void func_ov002_021e2c5c(void);
-extern void func_ov002_022592ec(int filter);
+extern int Ov002_SendSlotToGraveByCardId(int p, int slot, int q, unsigned short v);
+extern void Ov002_BeginEventGroup(void);
+extern void Ov002_EndEventGroup(void);
+extern void func_ov002_022592ec(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
 extern int Ov002_FilterRequiredSummonMonster(int player, int area, int index);
 extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int, int, int));
@@ -21,9 +21,9 @@ int Ov002_PayElementalHeroNeoBubblemanCost(void) {
             Ov002_AiPickTarget(SUMMON.player, SUMMON.card, Ov002_FilterRequiredSummonMonster);
         } else {
             Ov002_ShowPrompt(SUMMON.player, MSG_SEND_TO_GRAVE);
-            func_ov002_022592ec((int)Ov002_FilterRequiredSummonMonster);
+            func_ov002_022592ec(Ov002_FilterRequiredSummonMonster);
         }
-        data_ov002_022cd318.phase++;
+        gOv002_Summon_Phase.phase++;
         return 0;
     case 1: {
         int offset, area, player, handIndex;
@@ -34,12 +34,12 @@ int Ov002_PayElementalHeroNeoBubblemanCost(void) {
         area = TURN.selectedArea;
         offset = TURN.selectedIndex;
         handIndex = Ov002_FindInHandById(SUMMON.player, METAMORPHOSIS);
-        func_ov002_021e2b3c();
+        Ov002_BeginEventGroup();
         Ov002_SendSlotToGraveByCardId(player, area + offset, 0, 0);
         Ov002_SendHandCardToGrave(
                 SUMMON.player, &DUEL.players[SUMMON.player & 1].hand[handIndex], 0);
-        func_ov002_021e2c5c();
-        data_ov002_022cd318.phase++;
+        Ov002_EndEventGroup();
+        gOv002_Summon_Phase.phase++;
         return 0;
     }
     case 2:

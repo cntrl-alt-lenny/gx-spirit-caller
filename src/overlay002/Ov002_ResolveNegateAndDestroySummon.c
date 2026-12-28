@@ -1,20 +1,18 @@
 #include "game/ov002_effect_steps.h"
-#include "game/ov002_ai_event.h"
+#include "game/ov002_summon.h"
 
-extern void func_ov002_021d8904(int player, int area, int copy);
-extern int func_ov002_021de598(void *, int bit9, int);
+/* Switches a slot's effects off if the slot still holds this copy. */
+extern void Ov002_DisableSlotCopyAndShowNegation(int player, int area, int copy);
+/* Requests the destruction of the card in a slot, whichever copy it is. */
+extern int Ov002_DestroyNegatedSlot(Ov002Effect *effect, int player, int slot);
 
+/* The effect answers a summon, so its value holds the summon event. */
 int Ov002_ResolveNegateAndDestroySummon(Ov002Effect *effect) {
-    Ov002AiEventDetail *details = (Ov002AiEventDetail *)&effect->value;
-    char *base = ((char *)&DUEL) + (details->player & 1) * 0x868;
-    int idx = details->slot;
-    int id = ((Ov002CardWord *)(base + idx * (int)sizeof(Ov002Slot) + 0x30))->id;
+    Ov002SummonEvent *summon = (Ov002SummonEvent *)&effect->value;
 
-    if (id == 0) {
-        goto done;
+    if (SLOT(summon->player, summon->slot).card.id != 0) {
+        Ov002_DisableSlotCopyAndShowNegation(summon->player, summon->slot, summon->copy);
+        Ov002_DestroyNegatedSlot(effect, summon->player, summon->slot);
     }
-    func_ov002_021d8904(details->player, details->slot, details->copy);
-    func_ov002_021de598(effect, details->player, details->slot);
-done:
     return 0;
 }

@@ -1,44 +1,24 @@
-#include "game/ov002_areas.h"
-#include "ov002_core.h"
+#include "../game/ov002_effect_steps.h"
 
 extern int Card_IsMonster(int id);
-extern int Card_GetLevel(int id);
-extern int func_ov002_021ca360(int player, int id);
+extern u32 Card_GetLevel(int id);
+extern int Ov002_CanSpecialSummonCard(int player, int cardId);
 extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
 
-struct Ov002Slot260 {
-    unsigned id : 13;
-    unsigned flag : 1;
-    unsigned _pad0 : 8;
-    unsigned val : 8;
-    unsigned _pad1 : 2;
-};
+/* Monsters up to level 3 in the deck that can be Special Summoned. A copy that Parasite Paracide has
+ * marked for this player is left out. */
+void Ov002_ListCardsForSerpentinePrincess(int player, int unusedCard, int unusedFilter) {
+    u32 i;
 
-void Ov002_ListCardsForSerpentinePrincess(int player, int unused1, int unused2) {
-    int b0;
-    unsigned int idx;
-    unsigned int cnt;
-    b0 = player & 1;
-    idx = 0;
-    cnt = *(unsigned int *)((char *)data_ov002_022cf09c + b0 * 0x868);
-    if (cnt > idx) {
-        int id;
-        struct Ov002Slot260 *row = (struct Ov002Slot260 *)((char *)data_ov002_022cf08c + b0 * 0x868 + 0x260);
-        char *base = (char *)data_ov002_022cf08c + b0 * 0x868;
-        do {
-            id = row->id;
-            if (Card_IsMonster(id) != 0) {
-                if (Card_GetLevel(id) <= 3) {
-                    if (func_ov002_021ca360(player, id) != 0) {
-                        if (Ov002_SlotHasEffectValue(player, PLAYER_EFFECTS, 0x12a1, row->val * 2 +
-                                row->flag) == 0) {
-                            Ov002_AddToCardList(player, DECK, idx);
-                        }
-                    }
-                }
-            }
-            idx++;
-            row++;
-        } while (idx < *(unsigned int *)(base + 0x10));
+    for (i = 0; i < DUEL.players[player & 1].deckCount; i++) {
+        Ov002CardWord *card = &DUEL.players[player & 1].deck[i];
+        int id = card->id;
+
+        if (Card_IsMonster(id) != 0 && (int)Card_GetLevel(id) <= 3 &&
+                Ov002_CanSpecialSummonCard(player, id) != 0 &&
+                Ov002_SlotHasEffectValue(player, PLAYER_EFFECTS, PARASITE_PARACIDE,
+                        COPY_AT(card)) == 0) {
+            Ov002_AddToCardList(player, DECK, i);
+        }
     }
 }

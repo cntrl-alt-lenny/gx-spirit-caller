@@ -11,7 +11,8 @@ typedef struct {
 } Hdr;
 
 extern int TP_CalcCalibrateParam(unsigned short *out, unsigned short a, unsigned short b,
-    unsigned char sx1, int sy1, int e, int f, int sx2, int sy2);
+        unsigned short sx1, unsigned short sy1, unsigned short e, unsigned short f,
+        unsigned short sx2, unsigned short sy2);
 
 int TP_GetUserInfo(unsigned short *out) {
     Hdr *hdr = (Hdr *)0x027ffc80;

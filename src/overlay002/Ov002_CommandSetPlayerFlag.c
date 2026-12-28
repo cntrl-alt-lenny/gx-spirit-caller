@@ -1,6 +1,6 @@
 #include "game/ov002_command.h"
 
-extern char data_ov002_022cf288[];
+extern char gOv002_Duel_PlayerFlags[];
 
 extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
 
@@ -10,10 +10,10 @@ void Ov002_CommandSetPlayerFlag(void) {
     u16 bit = COMMAND.a;
 
     if (enabled != 0) {
-        int *flags = (int *)(data_ov002_022cf288 + (player & 1) * (int)sizeof(Ov002Player));
+        int *flags = (int *)(gOv002_Duel_PlayerFlags + (player & 1) * (int)sizeof(Ov002Player));
         *flags = *flags | (1 << bit);
     } else {
-        int *flags = (int *)(data_ov002_022cf288 + (player & 1) * (int)sizeof(Ov002Player));
+        int *flags = (int *)(gOv002_Duel_PlayerFlags + (player & 1) * (int)sizeof(Ov002Player));
         *flags = *flags & ~(1 << bit);
     }
     Ov002_StartScreenCommand(0x24, 0, 0, 0);

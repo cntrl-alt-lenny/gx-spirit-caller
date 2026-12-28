@@ -6,7 +6,7 @@ typedef struct {
     unsigned char buf[64];
 } Ctx;
 
-extern unsigned char data_021023e4[];
+extern unsigned char gDgtHash1PaddingByte[];
 extern void DGT_Hash1SetSource(Ctx *ctx, const unsigned char *data, unsigned int len);
 extern void ProcessBlock(Ctx *ctx);
 extern void func_02094688(const void *src, void *dst, unsigned int size);
@@ -15,7 +15,7 @@ void DGT_Hash1GetDigest_R(unsigned char *out, Ctx *ctx) {
     unsigned long long bits = ctx->count << 3;
     unsigned int off;
     unsigned int space;
-    DGT_Hash1SetSource(ctx, data_021023e4, 1);
+    DGT_Hash1SetSource(ctx, gDgtHash1PaddingByte, 1);
     off = (unsigned int)(ctx->count & 0x3f);
     space = 0x40 - off;
     if (space < 8) {

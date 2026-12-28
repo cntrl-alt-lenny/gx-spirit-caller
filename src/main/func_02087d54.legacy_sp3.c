@@ -1,8 +1,10 @@
-/* func_02087d54: sub-shape 4 sibling — same recipe, different helper. */
-extern void func_02095108(unsigned char tracks, int, int value);
+extern void func_02095108(int playerNumber, int trackMask, int value);
 
-void func_02087d54(unsigned char **pp, int arg1, int arg2) {
-    unsigned char *p = *pp;
-    if (p == 0) return;
-    func_02095108(p[60], arg1, arg2);
+/* Gives `value` to func_02095108 for the tracks in `trackMask` of the player behind `handle`, if
+ * it has one. */
+void func_02087d54(unsigned char **handle, unsigned int trackMask, int value) {
+    unsigned char *player = *handle;
+
+    if (player == 0) return;
+    func_02095108(player[0x3c], trackMask, value); /* 0x3c: the player's number */
 }

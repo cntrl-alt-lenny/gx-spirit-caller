@@ -8,10 +8,10 @@ extern void *File_Load(void *path, int alignment, int group);
 extern int GraphicsLoad_Init(Obj *load);
 extern int GraphicsLoad_Run(Desc *load);
 extern void Task_Invoke(void *block);
-extern char data_ov002_022cc418[], data_ov002_022cc434[], data_ov002_022cc44c[],
-        data_ov002_022cc464[], data_ov002_022cc47c[];
+extern char data_ov002_022cc418[], gOv002_CardInfoNumberFont0Path[], data_ov002_022cc44c[],
+        gOv002_NumFont2Path[], data_ov002_022cc47c[];
 
-void Ov002_InitCardInfoGraphics(int unused0) {
+void Ov002_InitCardInfoGraphics(void *unused0) {
     Desc first, second, third, fourth, fifth;
 
     void *task;
@@ -30,7 +30,7 @@ void Ov002_InitCardInfoGraphics(int unused0) {
     first.size = 0;
     GraphicsLoad_Run(&first);
     Task_Invoke(task);
-    task = File_Load(data_ov002_022cc434, 4, 0);
+    task = File_Load(gOv002_CardInfoNumberFont0Path, 4, 0);
     GraphicsLoad_Init((Obj *)&second);
     second.flags = (second.flags & ~15) | 5;
     second.task = task;
@@ -52,7 +52,7 @@ void Ov002_InitCardInfoGraphics(int unused0) {
     third.size = 0x400;
     GraphicsLoad_Run(&third);
     Task_Invoke(task);
-    task = File_Load(data_ov002_022cc464, 4, 0);
+    task = File_Load(gOv002_NumFont2Path, 4, 0);
     GraphicsLoad_Init((Obj *)&fourth);
     fourth.flags = (fourth.flags & ~15) | 5;
     fourth.src = -1;

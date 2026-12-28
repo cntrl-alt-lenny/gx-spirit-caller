@@ -2,7 +2,7 @@
 
 extern int Ov002_CanStillEnterBattlePhase(int player);
 extern int Ov002_AiCompareBoards(int player);
-extern int Ov002_CountMonsters(int);
+extern int Ov002_CountMonsters(int player);
 
 int Ov002_AiUsesDiffusionWaveMotion(Ov002Effect *effect) {
     if (Ov002_CanStillEnterBattlePhase(effect->player) == 0) {

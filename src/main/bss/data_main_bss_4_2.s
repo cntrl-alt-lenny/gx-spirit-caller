@@ -7,27 +7,27 @@
 
         .bss
 
-        .global data_0219c4e8
-data_0219c4e8:
+        .global gSoundLoadRequests
+gSoundLoadRequests:
         .space 0xb24
-        .global data_0219d00c
-data_0219d00c:
+        .global gSoundLoadRequests_Last
+gSoundLoadRequests_Last:
         .space 0x5c
         .global data_0219d068
 data_0219d068:
         .space 0x4
-        .global data_0219d06c
-data_0219d06c:
+        .global gSoundStreamStack
+gSoundStreamStack:
         .space 0x4
-        .global data_0219d070
-data_0219d070:
+        .global gSoundStreamPendingRequests
+gSoundStreamPendingRequests:
         .space 0xc
-        .global data_0219d07c
-data_0219d07c:
+        .global gSoundFreeStreamRequests
+gSoundFreeStreamRequests:
         .space 0xc
-        .global data_0219d088
-data_0219d088:
+        .global gSoundStreamThread
+gSoundStreamThread:
         .space 0xc0
-        .global data_0219d148
-data_0219d148:
+        .global gSoundStreamNodes
+gSoundStreamNodes:
         .space 0x240

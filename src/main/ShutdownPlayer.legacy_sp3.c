@@ -1,29 +1,31 @@
 #include <nnsys/fnd.h>
+#include "game/library_objects.h"
 
-extern char data_021a4868[];
-extern char data_021a485c[];
+extern FndList gSndSeqPlayerPriorityList; /* the players in use, lowest priority first */
+extern FndList gSndFreeSeqPlayers; /* the free players */
 
-void ShutdownPlayer(char *player) {
-    void *f0 = *(void **)player;
+/* Detaches a sequence player from its handle, group and heap and puts it back on the free list. */
+void ShutdownPlayer(SndSeqPlayer *player) {
+    SndHandle *handle = player->handle;
 
-    if (f0 != 0) {
-        *(int *)f0 = 0;
-        *(void **)player = 0;
+    if (handle != 0) {
+        handle->player = 0;
+        player->handle = 0;
     }
 
-    void *f4 = *(void **)(player + 0x4);
-    NNS_FndRemoveListObject(f4, player);
-    *(void **)(player + 0x4) = 0;
+    SndPlayerGroup *group = player->group;
+    NNS_FndRemoveListObject(group, player);
+    player->group = 0;
 
-    void *f8 = *(void **)(player + 0x8);
-    if (f8 != 0) {
-        NNS_FndAppendListObject((char *)f4 + 0xc, f8);
-        f8 = *(void **)(player + 0x8);
-        *(int *)((char *)f8 + 0xc) = 0;
-        *(void **)(player + 0x8) = 0;
+    SndPlayerHeap *heap = player->heap;
+    if (heap != 0) {
+        NNS_FndAppendListObject(&group->heapList, heap);
+        heap = player->heap;
+        heap->player = 0;
+        player->heap = 0;
     }
 
-    NNS_FndRemoveListObject(data_021a4868, player);
-    NNS_FndAppendListObject(data_021a485c, player);
-    *(unsigned char *)(player + 0x2c) = 0;
+    NNS_FndRemoveListObject(&gSndSeqPlayerPriorityList, player);
+    NNS_FndAppendListObject(&gSndFreeSeqPlayers, player);
+    player->status = SND_SEQPLAYER_STOPPED;
 }

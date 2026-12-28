@@ -42,8 +42,8 @@ typedef struct Allocator {
     Packet *(*alloc)(unsigned int);
 } Allocator;
 
-extern Allocator *data_0219ecd8;
-extern unsigned int data_0219ed40[2];
+extern Allocator *gSoclConfig;
+extern unsigned int gSoclUdpDropCounts[2];
 extern void func_02094688(const void *src, void *dst, unsigned int size);
 
 int SOCLi_UdpRecvCallback(void *src, unsigned int size, Arg *arg) {
@@ -52,7 +52,7 @@ int SOCLi_UdpRecvCallback(void *src, unsigned int size, Arg *arg) {
     int irq = OS_DisableIrq();
 
     if (state->limit >= state->used + size) {
-        packet = data_0219ecd8->alloc(size + 0xc);
+        packet = gSoclConfig->alloc(size + 0xc);
         if (packet != 0) {
             state->used += size;
             packet->next = 0;
@@ -68,10 +68,10 @@ int SOCLi_UdpRecvCallback(void *src, unsigned int size, Arg *arg) {
                 state->head = packet;
             }
         } else {
-            data_0219ed40[0]++;
+            gSoclUdpDropCounts[0]++;
         }
     } else {
-        data_0219ed40[1]++;
+        gSoclUdpDropCounts[1]++;
     }
     if (arg->active == 0) {
         arg->active = arg->port;

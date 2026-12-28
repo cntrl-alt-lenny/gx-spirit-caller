@@ -11,7 +11,7 @@ void Ov008_ShowPackInfo(int shown) {
     gOv008_InfoPointer->shown = shown;
     if (gOv008_InfoPointer->shown != 0) {
         if (gOv008_InfoPointer->picture == 0) {
-            gOv008_InfoPointer->picture = Script_Open(data_020f8700);
+            gOv008_InfoPointer->picture = Script_Open(gShopPackPictureScript);
             Script_Start(gOv008_InfoPointer->picture);
             Ov008_SetInfoPack(gOv008_InfoPointer->pack, 1);
         }

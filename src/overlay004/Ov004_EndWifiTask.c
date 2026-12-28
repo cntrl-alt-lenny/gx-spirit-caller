@@ -1,10 +1,11 @@
 #include "ov004_wifi_task.h"
 
-void Ov004_EndWifiTask(void) {
-    if (func_0203268c() != 0) {
-        func_0203301c(func_0203268c(), 0);
-        func_02032fc8(func_0203268c(), 0);
-        func_02032fe4(func_0203268c(), 0);
+/* The task's check. Returns no value; the result counts only with flag 0x8000. */
+int Ov004_EndWifiTask(void *node) {
+    if (Wifi_GetSession() != 0) {
+        Wifi_SetLoginCallback(Wifi_GetSession(), 0);
+        func_02032fc8(Wifi_GetSession(), 0);
+        Wifi_SetRatingCallback(Wifi_GetSession(), 0);
     }
     Ov004_SetWifiTask(0);
 }

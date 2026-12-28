@@ -13,14 +13,14 @@ int Save_EraseFriends(void) {
         if (lock != -3) {
             u32 status;
 
-            func_0209bfe4((u16)lock);
+            Cartridge_LockBackup((u16)lock);
             if ((gSaveState.error |= !CARDi_RequestStreamCommand(0,
                 (int)(char *)&status, 4, 0, 0, 0, 6, 1, 0)) == 0) {
                 status = 0;
                 gSaveState.error |= !CARDi_RequestStreamCommand((int)&status,
                     FRIEND_ADDRESS, 4, 0, 0, 0, 7, 10, 2);
             }
-            func_0209bfd4(lock & 0xffff);
+            Cartridge_UnlockBackup(lock & 0xffff);
             OS_ReleaseLockID((u32)lock << 16 >> 16);
         }
     }

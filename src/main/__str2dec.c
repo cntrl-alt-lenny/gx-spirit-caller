@@ -1,57 +1,52 @@
-/* Store up to 32 digits as values, starting with the most significant. */
-typedef unsigned char u8;
-typedef short s16;
-struct BaseTen {
-    u8 negative; /* +0x0 */
-    u8 unk01;
-    s16 power10; /* +0x2 */
-    u8 used; /* +0x4 */
-    u8 digitBytes[1]; /* +0x5 */
-};
-extern void __dorounddecup(struct BaseTen *p, int len);
+/* A number from the digit characters of `text`, at most 32; `power10` is the power of ten of the
+ * first. Further characters are meant to round it, but the first of them is compared with the
+ * number 5, not the character, so any digit there rounds up. */
+#include "game/base_ten.h"
 
-void __str2dec(struct BaseTen *p, const char *s, int exp) {
+extern void __dorounddecup(BaseTen *number, int count);
+
+void __str2dec(BaseTen *out, const char *text, int power10) {
     int i = 0;
 
-    p->power10 = (s16)exp;
-    p->negative = 0;
-    while (i < 0x20 && *s != 0) {
-        char c = *s++;
+    out->power10 = (short)power10;
+    out->negative = 0;
+    while (i < BASE_TEN_DIGITS && *text != 0) {
+        char c = *text++;
 
-        p->digitBytes[i] = (u8)(c - 0x30);
+        out->digitBytes[i] = (unsigned char)(c - '0');
         i++;
     }
-    p->used = (u8)i;
-    if (*s == 0) {
+    out->used = (unsigned char)i;
+    if (*text == 0) {
         return;
     }
-    if (*s < 5) {
+    if (*text < 5) {
         return;
     }
-    if (*s <= 5) {
-        char c2 = s[1];
+    if (*text <= 5) {
+        char next = text[1];
 
-        s++;
-        if (c2 == 0) {
-            goto chk;
+        text++;
+        if (next == 0) {
+            goto tie;
         }
         for (;;) {
-            if (c2 != 0x30) {
-                goto round;
+            if (next != '0') {
+                goto roundUp;
             }
-            c2 = *++s;
-            if (c2 == 0) {
-                goto chk;
+            next = *++text;
+            if (next == 0) {
+                goto tie;
             }
         }
-        chk: {
-            u8 last = p->digitBytes[i - 1];
+    tie: {
+        unsigned char last = out->digitBytes[i - 1];
 
-            if ((last & 1) == 0) {
-                return;
-            }
+        if ((last & 1) == 0) {
+            return;
         }
     }
-round:
-    __dorounddecup(p, p->used);
+    }
+roundUp:
+    __dorounddecup(out, out->used);
 }

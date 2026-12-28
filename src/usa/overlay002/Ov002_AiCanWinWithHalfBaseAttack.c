@@ -1,12 +1,12 @@
 #include "../game/ov002_ai.h"
 
-extern int Ov002_GetFittingSlotsInCurrentMode(int effect);
+extern int Ov002_GetFittingSlotsInCurrentMode(Ov002Effect *effect);
 extern int Ov002_AiPickSlotByScore(int player, unsigned int mask, int (*scoreSlot)(int, int));
-extern int Ov002_GetSlotBaseAttack(int, int);
+extern int Ov002_GetSlotBaseAttack(int a, int b);
 extern int Ov002_AiScoreByBaseAttack(int player, int slotIndex);
 
 int Ov002_AiCanWinWithHalfBaseAttack(Ov002Effect *effect) {
-    int mask = Ov002_GetFittingSlotsInCurrentMode((int)effect);
+    int mask = Ov002_GetFittingSlotsInCurrentMode(effect);
     int index = Ov002_AiPickSlotByScore(effect->player, mask, Ov002_AiScoreByBaseAttack);
 
     if (index >= 0) {

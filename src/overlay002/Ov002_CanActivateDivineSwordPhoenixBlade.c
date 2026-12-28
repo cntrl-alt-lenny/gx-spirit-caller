@@ -1,30 +1,25 @@
-#include "game/ov002_duel.h"
+#include "game/ov002_effect_steps.h"
 
-typedef struct {
-    unsigned short f0;
-    unsigned short b0   : 1;
-    unsigned short _pad : 15;
-} S0220b634;
-
-extern int Ov002_FindLastInGraveById(int player, int arg1);
+extern int Ov002_FindLastInGraveById(int player, int cardId);
 extern int Ov002_CanRemoveFromGrave(int arg0, int arg1);
-extern int Ov002_CountListableCards(int player, unsigned short card, int filter);
 
-int Ov002_CanActivateDivineSwordPhoenixBlade(S0220b634 *self, int arg1) {
-    if (arg1 != 0) {
+/* In the player's own Main Phase, not as a reply: a card with this name is in the player's Grave,
+ * cards may be removed from there, and two or more can be listed for it. */
+int Ov002_CanActivateDivineSwordPhoenixBlade(Ov002Effect *effect, Ov002Effect *previous) {
+    if (previous != 0) {
         return 0;
     }
-    if (data_ov002_022cf16c.turnPlayer != self->b0) {
+    if (DUEL.turnPlayer != effect->player) {
         return 0;
     }
-    if (data_ov002_022cf16c.phase != 2 && data_ov002_022cf16c.phase != 4) {
+    if (DUEL.phase != MAIN_PHASE_1 && DUEL.phase != MAIN_PHASE_2) {
         return 0;
     }
-    if (Ov002_FindLastInGraveById(self->b0, self->f0) < 0) {
+    if (Ov002_FindLastInGraveById(effect->player, effect->id) < 0) {
         return 0;
     }
-    if (Ov002_CanRemoveFromGrave(self->b0, self->b0) == 0) {
+    if (Ov002_CanRemoveFromGrave(effect->player, effect->player) == 0) {
         return 0;
     }
-    return Ov002_CountListableCards(self->b0, self->f0, 0) >= 2;
+    return Ov002_CountListableCards(effect->player, effect->id, 0) >= 2;
 }

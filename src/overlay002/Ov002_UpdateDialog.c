@@ -1,6 +1,6 @@
 #include "game/ov002_dialog.h"
 
-extern struct { char pad[0xd0]; int state, busy; } data_ov002_022d0f2c;
+extern struct { char pad[0xd0]; int state, busy; } gOv002_DuelScene;
 extern struct { char pad[0xd44]; int dialogResult; } data_ov002_022d016c;
 extern void Task_InvokeLocked(void *block);
 extern unsigned int Touch_IsReleased(void);
@@ -15,7 +15,7 @@ extern void Ov002_UpdateDialogButton(Ov002DialogButton *button);
 extern void Ov002_RequestDialogClose(Ov002Dialog *dialog);
 extern void Ov002_OpenDialog(Ov002Dialog *self, int mode, u32 text, u32 bits);
 extern void Ov002_DrawDialogChoice(Ov002Dialog *dialog, int index);
-extern int func_ov002_022a16fc(Ov002Dialog *dialog);
+extern int Ov002_DoesDialogCaptureInput(Ov002Dialog *dialog);
 extern int func_ov002_022a1784(Ov002Dialog *dialog);
 extern int Ov002_IsDialogBlocking(Ov002Dialog *dialog);
 extern void Ov002_HandleDialogTouch(Ov002Dialog *dialog);
@@ -42,7 +42,7 @@ static inline int waiting(Ov002DialogButton *button) {
 #define REG_DB_WINOUT (*(volatile u16 *)0x0400104a)
 
 static inline int busy(void) {
-    return data_ov002_022d0f2c.busy > 0;
+    return gOv002_DuelScene.busy > 0;
 }
 
 void Ov002_UpdateDialog(Ov002Dialog *dialog) {
@@ -62,7 +62,7 @@ void Ov002_UpdateDialog(Ov002Dialog *dialog) {
             u32 display = (REG_DB_DISPCNT & 0xe000) >> 13;
             REG_DB_DISPCNT = (REG_DB_DISPCNT & ~0xe000) | ((display & ~2) << 13);
         }
-        data_ov002_022d0f2c.state = 0;
+        gOv002_DuelScene.state = 0;
         dialog->active = 0;
         if (dialog->cardIds) {
             Task_InvokeLocked(dialog->cardIds);
@@ -101,11 +101,11 @@ void Ov002_UpdateDialog(Ov002Dialog *dialog) {
             dialog->fade += dialog->fade < 16;
         }
         if (Ov002_IsDialogBlocking(dialog)) {
-            data_ov002_022d0f2c.state = 2;
+            gOv002_DuelScene.state = 2;
         }
     } else {
         dialog->fade -= dialog->fade > 4;
-        data_ov002_022d0f2c.state = 0;
+        gOv002_DuelScene.state = 0;
     }
     switch (dialog->mode) {
     case PROMPT_HAND:
@@ -121,10 +121,10 @@ void Ov002_UpdateDialog(Ov002Dialog *dialog) {
     }
     switch (busy()) {
     case 0: {
-        if (func_ov002_022a16fc(dialog) && (Touch_IsHeld() || Touch_IsReleased())) {
-            data_ov002_022d0f2c.state = 2;
+        if (Ov002_DoesDialogCaptureInput(dialog) && (Touch_IsHeld() || Touch_IsReleased())) {
+            gOv002_DuelScene.state = 2;
             Ov002_HandleDialogTouch(dialog);
-        } else if (data_ov002_022d0f2c.state == 2) {
+        } else if (gOv002_DuelScene.state == 2) {
             Ov002_HandleDialogKeys(dialog);
         }
     }

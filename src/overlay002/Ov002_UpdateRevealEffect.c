@@ -2,11 +2,12 @@
 #include "game/ov002_animation.h"
 #include <runtime/stdio.h>
 
-extern char data_ov002_022d1410[];
-extern char data_ov002_022ccfd8[];
-extern char data_ov002_022ccfec[];
+extern char gOv002_BoardView[];
+extern char gOv002_CardPictureNameFormat[];
+extern char gOv002_SharedCardEffectPath[];
 extern void *Ov002_FetchBoardCardEntry(char *board, int player, int area, int index);
-extern int Sound_PlayEffect(int sound, int slot, int value, int flags);
+struct SoundEntry;
+extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 
 static inline int contains(int i, Ov002SpriteEffect *p) {
     for (; i < SPRITE_EFFECT_SLOTS; i++, p++) {
@@ -21,9 +22,9 @@ int Ov002_UpdateRevealEffect(Ov002Animation *self) {
     switch (self->step) {
     case 0: {
         Ov002BoardLocation selection = self->selected;
-        Ov002BoardCard *entry = Ov002_FetchBoardCardEntry(data_ov002_022d1410, selection.player,
+        Ov002BoardCard *entry = Ov002_FetchBoardCardEntry(gOv002_BoardView, selection.player,
                 selection.area, selection.index);
-        Ov002_StartSpriteEffect(data_ov002_022d28fc, 0x4b, 0, &self->position, 0);
+        Ov002_StartSpriteEffect(gOv002_SpriteEffects, 0x4b, 0, &self->position, 0);
         {
             char *dest = self->effects[3].path;
             int shownId;
@@ -32,17 +33,17 @@ int Ov002_UpdateRevealEffect(Ov002Animation *self) {
             } else {
                 shownId = KURIBOH;
             }
-            sprintf(dest, data_ov002_022ccfd8, shownId);
+            sprintf(dest, gOv002_CardPictureNameFormat, shownId);
         }
-        sprintf(self->effects[4].path, data_ov002_022ccfec);
-        data_ov002_022d1af8.visible = 0;
+        sprintf(self->effects[4].path, gOv002_SharedCardEffectPath);
+        gOv002_DuelStatus.visible = 0;
         self->revealed = 0;
         self->step = 1;
         self->timer = 0;
         break;
     }
     case 1: {
-        Ov002SpriteEffect *p = data_ov002_022d28fc;
+        Ov002SpriteEffect *p = gOv002_SpriteEffects;
         if (self->timer == 33) {
             Sound_PlayEffect(0x33, -1, 0, 1);
         }
@@ -57,7 +58,7 @@ int Ov002_UpdateRevealEffect(Ov002Animation *self) {
         break;
     }
     case 2:
-        data_ov002_022d1af8.visible = 1;
+        gOv002_DuelStatus.visible = 1;
         self->revealed = 0;
         self->recovery = EFFECT_RECOVERY_TICKS;
         self->mode = DUEL_EFFECT_NONE;

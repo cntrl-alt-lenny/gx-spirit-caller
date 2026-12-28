@@ -1,59 +1,39 @@
-typedef struct {
-    char _pad0[0x508];
-    /* +0x508 */ int field508;
-    /* +0x50c */ unsigned char field50c;
-    char _pad50d[0x524 - 0x50d];
-    /* +0x524 */ unsigned short x24;
-    /* +0x526 */ unsigned short x26;
-    /* +0x528 */ unsigned short x28;
-    char _pad52a[0x52c - 0x52a];
-    /* +0x52c */ unsigned short x2c;
-} Base_t;
+/* MBi_SendMP: sends a packet, as parent or as child. 0 if it was accepted, 1 if packets cannot be
+ * sent now, else the error of the wireless library. */
+#include "game/download_play.h"
 
-extern Base_t *data_021a98f8;
-
-extern int func_020a37e0(int a, void *b, unsigned int c, int unused, unsigned short e);
-extern void func_020a41f8(unsigned short *e);
-
-int MBi_SendMP(void *arg0, int arg1, int arg2) {
-    Base_t *base = data_021a98f8;
-    unsigned short v1 = (unsigned short)arg1;
-    unsigned short v2 = (unsigned short)arg2;
+int MBi_SendMP(void *data, int size, int aids) {
+    MbLink *link = gMbCommWork;
+    unsigned short dataSize = (unsigned short)size;
+    unsigned short receivers = (unsigned short)aids;
     int result;
 
-    if (base->x28 == 0 || base->x26 == 1) {
+    if (link->packetsStarted == 0 || link->isEnding == 1) {
         return 1;
     }
-    if (base->x24 == 1) {
-        goto case1;
-    }
-    if (base->x24 != 2) {
-        goto default_case;
-    }
-    goto case2;
+    switch (link->role) {
+    case MB_ROLE_PARENT: {
+        unsigned short unused = (link->unk52c == 0) ? 1000 : 0;
 
-case1: {
-        unsigned short arg3 = (base->x2c == 0) ? 0x3e8 : 0;
-        result = func_020a37e0(base->field508, arg0, v1, arg3, v2);
-        if (result == 2) {
-            data_021a98f8->field50c = 1;
+        result = Mb_SendPortData(link->wirelessCallback, data, dataSize, unused, receivers);
+        if (result == WM_ERRCODE_OPERATING) {
+            gMbCommWork->isSending = 1;
         }
-        if (result == 2) {
-            result = 0;
+        if (result == WM_ERRCODE_OPERATING) {
+            result = WM_ERRCODE_SUCCESS;
         }
         return result;
     }
-
-case2:
-    result = func_020a37e0((int)func_020a41f8, arg0, v1, 0, v2);
-    if (result == 2) {
-        data_021a98f8->field50c = 1;
+    case MB_ROLE_CHILD:
+        result = Mb_SendPortData(Mb_HandleChildWirelessEvent, data, dataSize, 0, receivers);
+        if (result == WM_ERRCODE_OPERATING) {
+            gMbCommWork->isSending = 1;
+        }
+        if (result == WM_ERRCODE_OPERATING) {
+            result = WM_ERRCODE_SUCCESS;
+        }
+        return result;
+    default:
+        return 1;
     }
-    if (result == 2) {
-        result = 0;
-    }
-    return result;
-
-default_case:
-    return 1;
 }

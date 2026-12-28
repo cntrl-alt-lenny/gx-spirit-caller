@@ -52,7 +52,7 @@ int Ov004_JoinAossNetwork(AossJoin *join, AossScanList *out) {
                 break;
             case 5:
                 if (!connected) {
-                    func_020933bc(&alarm);
+                    Os_CancelAlarm(&alarm);
                     if (Ov004_CopyAossScan(&gOv004_AossFoundNetwork, 1) != 1) {
                         running = 0;
                         break;
@@ -96,7 +96,7 @@ int Ov004_JoinAossNetwork(AossJoin *join, AossScanList *out) {
                 break;
             }
         } while (running);
-        func_020933bc(&alarm);
+        Os_CancelAlarm(&alarm);
         while (OS_ReceiveMessage(&gOv004_AossMessageQueue, &message, 0) == 1) {}
     }
     Ov004_FillAossJoinedList(out, &gOv004_AossFoundNetwork, result == 0 ? 1 : 0);

@@ -13,8 +13,7 @@ struct F022344a0_Self {
     struct F022344a0_F2 f2;
 };
 
-extern void Ov002_RequestDiscard(unsigned int player, unsigned int count, unsigned int monstersOnly,
-        unsigned int opposingEffect);
+extern void Ov002_RequestDiscard(int player, int count, int monstersOnly, int opposingEffect);
 
 int Ov002_ResolveDiscardOneOwnCard(struct F022344a0_Self *self) {
     Ov002_RequestDiscard(self->f2.bit0, 1, 0, 0);

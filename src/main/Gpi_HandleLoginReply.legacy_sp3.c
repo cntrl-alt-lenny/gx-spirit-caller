@@ -1,131 +1,181 @@
 #include <runtime/stdio.h>
 #include <runtime/string.h>
 #include <runtime/string_compare.h>
+#include "game/buddy_service.h"
+#include "game/types.h"
 
-typedef struct { int a,b; } Pair;
-typedef struct Owner Owner;
-typedef struct Src Src;
-typedef struct Item Item;
-typedef struct T_0205d688 T_0205d688;
-extern void *GsMem_Alloc(int size);
-extern void func_02054868(int a0,int a1,int a2);
-extern int Gpi_QueueCallback(Owner **pp,Pair key,int a3,Src *src,int a5);
-extern void Gpi_QueueError(void *context,int,int kind);
-extern int func_020590f0(char **owner,char *other);
-extern int func_0205938c(char **pp,char *);
-extern void func_0205bd58(Owner **pp,Item *item);
-extern void func_0205d688(T_0205d688 **p,int a1);
-extern void *func_0205d6f8(char **pp,int key);
-extern void Gpi_SetErrorString(void *context, char *message);
-extern void Gpi_SetError(int *context,int error,int message);
-extern int Gpi_CopyCommandValue(char *line,char *key,char *out,int size);
-extern int func_020603cc(char **ctx,char *line,int check);
-extern void Gpi_CopyString(char *dst,char *src,int capacity);
-extern int func_020aaddc(const char *s);
-extern char data_021003c0[],data_021003c8[],data_021003d0[],data_021003d8[];
-extern char data_02100408[],data_02100414[],data_0210041c[],data_02100428[];
-extern char data_02100458[],data_02100464[],data_0210046c[],data_02100478[];
-extern char data_02100488[],data_02100490[],data_02100498[],data_021004a8[];
-extern char data_021004dc[],data_021004e4[],data_02100504[];
-#define I(p,o) (*(int *)((p)+(o)))
-#define ERROR(code,msg) { Gpi_SetError((int *)ctx,code,(int)msg); Gpi_QueueError(ctx,3,1); return 3; }
-int Gpi_HandleLoginReply(char **ctx,char *entry,char *line) {
-    char *st=*ctx;
-    char *obj;
-    int result;
-    struct { Pair key;
-    unsigned char digest[0x21];
-    char name[0x15];
-    char buf[0x200];
-    char fallback[0x50]; } work;
-    char *text;
-    if(func_020603cc(ctx,line,0)) {
-        if(I(st,0x418)==0x106 && I(st,0x1a0)!=0) {
-            func_0205d688((T_0205d688 **)ctx,I(st,0x1a0));
-            I(st,0x19c)=0;
-            I(st,0x1a0)=0;
-        } else if(I(st,0x418)==0x201) {
-            if(Gpi_CopyCommandValue(line,data_021003c0,work.buf,0x200))
-                I(st,0x1a0)=atol(work.buf);
-        }
-        if(strstr((unsigned char *)line,(unsigned char *)data_021003c8)) {
-            Gpi_SetError((int *)ctx,I(st,0x418),(int)st);
-            Gpi_QueueError(ctx,4,1); return 4;
-        }
-        Gpi_SetError((int *)ctx,I(st,0x418),(int)st);
-        Gpi_QueueError(ctx,4,0); return 4;
-    }
-    obj=*(char **)(entry+4);
-    switch(I(entry,0x14)) {
-    case 1:
-        if(strncmp((unsigned char *)line,(unsigned char *)data_021003d0,5)) ERROR(1,data_021003d8)
-        if(!Gpi_CopyCommandValue(line,data_02100408,obj,0x80)) ERROR(1,data_021003d8)
-        if(I(obj,0x304)) {
-            result=func_020590f0(ctx,obj);
-            if(result) return result;
-            I(entry,0x14)=3;
-        } else {
-            result=func_0205938c(ctx,obj);
-            if(result) return result;
-            I(entry,0x14)=2;
-        }
-        break;
-    case 3:
-        if(strncmp((unsigned char *)line,(unsigned char *)data_02100414,5)) ERROR(1,data_021003d8)
-        if(!Gpi_CopyCommandValue(line,data_0210041c,work.buf,0x200)) ERROR(1,data_02100428)
-        I(st,0x19c)=atol(work.buf);
-        if(!Gpi_CopyCommandValue(line,data_02100458,work.buf,0x200)) ERROR(1,data_02100428)
-        I(st,0x1a0)=atol(work.buf);
-        result=func_0205938c(ctx,obj);
-        if(result) return result;
-        I(entry,0x14)=2;
-        break;
-    case 2:
-        if(strncmp((unsigned char *)line,(unsigned char *)data_02100464,5)) ERROR(1,data_021003d8)
-        if(!Gpi_CopyCommandValue(line,data_0210046c,work.buf,0x200)) ERROR(1,data_02100428)
-        I(st,0x198)=atol(work.buf);
-        if(!Gpi_CopyCommandValue(line,data_0210041c,work.buf,0x200)) ERROR(1,data_02100428)
-        I(st,0x19c)=atol(work.buf);
-        if(!Gpi_CopyCommandValue(line,data_02100458,work.buf,0x200)) ERROR(1,data_02100428)
-        I(st,0x1a0)=atol(work.buf);
-        if(!Gpi_CopyCommandValue(line,data_02100478,work.name,0x15)) work.name[0]=0;
-        if(!Gpi_CopyCommandValue(line,data_02100488,st+0x474,0x19)) st[0x474]=0;
-        if(obj[0xc2]) text=obj+0xc2;
-        else if(st[0x12f]) text=st+0x12f;
-        else {
-            sprintf(work.fallback,data_02100490,st+0x110,st+0x144);
-            text=work.fallback;
-        }
-        sprintf(work.buf,data_02100498,obj+0xa1,data_021004a8,text,obj,obj+0x80,obj+0xa1);
-        result=func_020aaddc(work.buf);
-        func_02054868((int)work.buf,result,(int)work.digest);
-        if(!Gpi_CopyCommandValue(line,data_021004dc,work.buf,0x200)) ERROR(1,data_02100428)
-        if(memcmp(work.digest,(unsigned char *)work.buf,0x20)) ERROR(0x108,data_021004e4)
-        if(I(st,0x100)) {
-            int *p=func_0205d6f8(ctx,I(st,0x1a0));
-            p[0]=I(st,0x1a0);
-            p[1]=I(st,0x19c);
-        }
-        I(st,0x1d8)=3;
-        work.key=*(Pair *)(entry+0xc);
-        if(work.key.a) {
-            obj=(char *)GsMem_Alloc(0x20);
-            if(!obj) {
-                Gpi_SetErrorString(ctx,data_02100504);
-                return 1;
-            }
-            memset(obj,0,0x20);
-            I(obj,4)=I(st,0x1a0);
-            I(obj,0)=0;
-            Gpi_CopyString(obj+8,work.name,0x15);
-            result=Gpi_QueueCallback((Owner **)ctx,work.key,(int)obj,(Src *)entry,0);
-            if(result) return result;
-        }
-        func_0205bd58((Owner **)ctx,(Item *)entry);
-        break;
-    }
-    return 0;
+extern char gGpiErrorProfileIdKey[];    /* \pid\ */
+extern char gGpiFatalKey[];    /* \fatal\ */
+extern char gGpiLoginChallengeHeader[];    /* \lc\1 */
+extern char gGpiLoginUnexpectedDataError[];
+extern char gGpiChallengeKey[];    /* \challenge\ */
+extern char data_02100414[];    /* \nur\ */
+extern char gGpiUserIdKey[];    /* \userid\ */
+extern char gGpiLoginUnexpectedDataText[];
+extern char gGpiLoginProfileIdKey[];    /* \profileid\ */
+extern char gGpiLoginReplyTag[];    /* \lc\2 */
+extern char gGpiLoginSessionKeyKey[];    /* \sesskey\ */
+extern char data_02100478[];    /* \uniquenick\ */
+extern char gGpiLoginLtKey[];    /* \lt\ */
+extern char gGpiLoginUserFormat[];    /* %s@%s */
+extern char data_02100498[];    /* %s%s%s%s%s%s */
+extern char gGpiLoginProofSpaces[];    /* 48 spaces */
+extern char gGpiProofKey[];    /* \proof\ */
+extern char gGpiServerNotAuthenticError[];
+extern char gGpOutOfMemoryMessage[];
+
+#define RETURN_ERROR(code, message) { \
+    Gpi_SetError(connection, code, message); \
+    Gpi_QueueError(connection, GP_CONNECTION_FAILED, GP_FATAL); \
+    return GP_CONNECTION_FAILED; \
 }
+#define STARTS_WITH(text, start) (strncmp((u8 *)(text), (u8 *)(start), 5) == 0)
 
+/* The steps of a login: the challenge of the server, the answer to \newuser\ if that was sent, and
+ * the answer to \login\. The last has a \proof\, checked against a digest made from
+ * login->passwordDigest. */
+int Gpi_HandleLoginReply(GpConnection **connection, GpOperation *operation, char *line) {
+    GpConnection *c = *connection;
+    GpLogin *login;
+    int result;
+    /* One struct, for the order on the stack. */
+    struct {
+        GpCallback callback;
+        char digest[GP_DIGEST_SIZE];
+        char uniqueNick[GP_UNIQUE_NICK_SIZE];
+        char value[0x200];
+        char nickAndEmail[0x50];
+    } work;
+    char *user;
 
+    if (Gpi_HandleServerError(connection, line, 0)) {
+        if (c->errorCode == 0x106 && c->profileId != 0) {
+            Gpi_RemoveProfileById(connection, c->profileId);
+            c->userId = 0;
+            c->profileId = 0;
+        } else if (c->errorCode == 0x201) {
+            if (Gpi_CopyCommandValue(line, gGpiErrorProfileIdKey, work.value, sizeof(work.value))) {
+                c->profileId = atol(work.value);
+            }
+        }
+        if (strstr((u8 *)line, (u8 *)gGpiFatalKey)) {
+            Gpi_SetError(connection, c->errorCode, c->errorMessage);
+            Gpi_QueueError(connection, GP_SERVER_ERROR, GP_FATAL);
+            return GP_SERVER_ERROR;
+        }
+        Gpi_SetError(connection, c->errorCode, c->errorMessage);
+        Gpi_QueueError(connection, GP_SERVER_ERROR, GP_NON_FATAL);
+        return GP_SERVER_ERROR;
+    }
+    login = operation->data;
+    switch (operation->state) {
+    case LOGIN_WAIT_CHALLENGE:
+        if (!STARTS_WITH(line, gGpiLoginChallengeHeader)) {
+            RETURN_ERROR(GP_ERROR_UNEXPECTED_DATA, gGpiLoginUnexpectedDataError)
+        }
+        if (!Gpi_CopyCommandValue(line, gGpiChallengeKey, login->serverChallenge,
+                                  sizeof(login->serverChallenge))) {
+            RETURN_ERROR(GP_ERROR_UNEXPECTED_DATA, gGpiLoginUnexpectedDataError)
+        }
+        if (login->createUser) {
+            result = Gpi_AppendNewUserRequest(connection, login);
+            if (result) {
+                return result;
+            }
+            operation->state = LOGIN_WAIT_NEW_USER;
+        } else {
+            result = Gpi_AppendLoginRequest(connection, login);
+            if (result) {
+                return result;
+            }
+            operation->state = LOGIN_WAIT_LOGIN;
+        }
+        break;
+    case LOGIN_WAIT_NEW_USER:
+        if (!STARTS_WITH(line, data_02100414)) {
+            RETURN_ERROR(GP_ERROR_UNEXPECTED_DATA, gGpiLoginUnexpectedDataError)
+        }
+        if (!Gpi_CopyCommandValue(line, gGpiUserIdKey, work.value, sizeof(work.value))) {
+            RETURN_ERROR(GP_ERROR_UNEXPECTED_DATA, gGpiLoginUnexpectedDataText)
+        }
+        c->userId = atol(work.value);
+        if (!Gpi_CopyCommandValue(line, gGpiLoginProfileIdKey, work.value, sizeof(work.value))) {
+            RETURN_ERROR(GP_ERROR_UNEXPECTED_DATA, gGpiLoginUnexpectedDataText)
+        }
+        c->profileId = atol(work.value);
+        result = Gpi_AppendLoginRequest(connection, login);
+        if (result) {
+            return result;
+        }
+        operation->state = LOGIN_WAIT_LOGIN;
+        break;
+    case LOGIN_WAIT_LOGIN:
+        if (!STARTS_WITH(line, gGpiLoginReplyTag)) {
+            RETURN_ERROR(GP_ERROR_UNEXPECTED_DATA, gGpiLoginUnexpectedDataError)
+        }
+        if (!Gpi_CopyCommandValue(line, gGpiLoginSessionKeyKey, work.value, sizeof(work.value))) {
+            RETURN_ERROR(GP_ERROR_UNEXPECTED_DATA, gGpiLoginUnexpectedDataText)
+        }
+        c->sessionKey = atol(work.value);
+        if (!Gpi_CopyCommandValue(line, gGpiUserIdKey, work.value, sizeof(work.value))) {
+            RETURN_ERROR(GP_ERROR_UNEXPECTED_DATA, gGpiLoginUnexpectedDataText)
+        }
+        c->userId = atol(work.value);
+        if (!Gpi_CopyCommandValue(line, gGpiLoginProfileIdKey, work.value, sizeof(work.value))) {
+            RETURN_ERROR(GP_ERROR_UNEXPECTED_DATA, gGpiLoginUnexpectedDataText)
+        }
+        c->profileId = atol(work.value);
+        if (!Gpi_CopyCommandValue(line, data_02100478, work.uniqueNick, sizeof(work.uniqueNick))) {
+            work.uniqueNick[0] = 0;
+        }
+        if (!Gpi_CopyCommandValue(line, gGpiLoginLtKey, c->loginLt, sizeof(c->loginLt))) {
+            c->loginLt[0] = 0;
+        }
+        if (login->authToken[0]) {
+            user = login->authToken;
+        } else if (c->uniqueNick[0]) {
+            user = c->uniqueNick;
+        } else {
+            sprintf(work.nickAndEmail, gGpiLoginUserFormat, c->nick, c->email);
+            user = work.nickAndEmail;
+        }
+        /* As the \response\ of the request, with the two challenges changed over. */
+        sprintf(work.value, data_02100498, login->passwordDigest, gGpiLoginProofSpaces, user,
+                login->serverChallenge, login->clientChallenge, login->passwordDigest);
+        result = func_020aaddc(work.value);
+        Gs_FormatDigestHex(work.value, result, work.digest);
+        if (!Gpi_CopyCommandValue(line, gGpiProofKey, work.value, sizeof(work.value))) {
+            RETURN_ERROR(GP_ERROR_UNEXPECTED_DATA, gGpiLoginUnexpectedDataText)
+        }
+        if (memcmp(work.digest, work.value, GP_DIGEST_SIZE - 1)) {
+            RETURN_ERROR(GP_ERROR_SERVER_NOT_AUTHENTIC, gGpiServerNotAuthenticError)
+        }
+        if (c->keepProfiles) {
+            GpProfile *profile = Gpi_GetOrCreateProfile(connection, c->profileId);
 
+            profile->profileId = c->profileId;
+            profile->userId = c->userId;
+        }
+        c->connectState = GPI_CONNECTED;
+        work.callback = operation->callback;
+        if (work.callback.function) {
+            GpLoginReply *reply = (GpLoginReply *)GsMem_Alloc(sizeof(GpLoginReply));
+
+            if (!reply) {
+                Gpi_SetErrorString(connection, gGpOutOfMemoryMessage);
+                return GP_OUT_OF_MEMORY;
+            }
+            memset(reply, 0, sizeof(GpLoginReply));
+            reply->profileId = c->profileId;
+            reply->result = GP_NO_ERROR;
+            Gpi_CopyString(reply->uniqueNick, work.uniqueNick, GP_UNIQUE_NICK_SIZE);
+            result = Gpi_QueueCallback(connection, work.callback, reply, operation, CALLBACK_PLAIN);
+            if (result) {
+                return result;
+            }
+        }
+        Gpi_RemoveOperation(connection, operation);
+        break;
+    }
+    return GP_NO_ERROR;
+}

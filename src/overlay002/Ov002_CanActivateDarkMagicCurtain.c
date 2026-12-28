@@ -1,31 +1,19 @@
-/* Require a free zone for the summon and a non-zero count for this player. Tag 0x23 skips the final
- * flag check. */
+#include "game/ov002_effect_steps.h"
 
-struct Func0220052cF2 {
-    unsigned short bit0 : 1;
-    unsigned short pad1 : 5;
-    unsigned short field6 : 6;
-    unsigned short rest : 4;
-};
+extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
 
-struct Func0220052cSelf {
-    unsigned short pad0;
-    struct Func0220052cF2 f2;
-};
-
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(struct Func0220052cSelf *effect, int);
-extern char data_ov002_022cf17c[];
-extern char data_ov002_022cf288[];
-
-int Ov002_CanActivateDarkMagicCurtain(struct Func0220052cSelf *self, int arg1) {
-    int off;
-    if (Ov002_CanActivateSpecialSummonWithFreeZone(self, arg1) == 0)
+/* Needs a card in the deck and room for the summon. Unless the event is 35, bit 16 of the player's
+ * flags must also be clear. */
+int Ov002_CanActivateDarkMagicCurtain(Ov002Effect *effect, Ov002Effect *context) {
+    if (Ov002_CanActivateSpecialSummonWithFreeZone(effect, context) == 0) {
         return 0;
-    off = (self->f2.bit0 & 1) * 0x868;
-    if (*(int *)(data_ov002_022cf17c + off) == 0)
+    }
+    if (DUEL.players[effect->player & 1].deckCount == 0) {
         return 0;
-    if (self->f2.field6 != 0x23
-        && ((*(unsigned int *)(data_ov002_022cf288 + off) >> 16) & 1))
+    }
+    if (effect->event != EVENT_USE_SPELL_TRAP_TABLE &&
+            ((SLOT(effect->player, PLAYER_EFFECTS).flags >> 16) & 1)) {
         return 0;
+    }
     return 1;
 }

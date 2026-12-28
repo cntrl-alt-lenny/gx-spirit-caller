@@ -1,28 +1,34 @@
+#include <nitro/os_thread.h>
 #include <nitro/wcm.h>
+#include "game/library_objects.h"
 
-extern int WcmCpsifTryLockMutexInIRQ(void *a0);
-extern int WM_SetDCFData(void *callback, void *a1, void *data, int size);
-extern void WcmCpsifUnlockMutexInIRQ(void *mutex);
-extern void WcmCpsifKACallback(void);
-extern char data_021a07bc[];
+extern int WcmCpsifTryLockMutexInIRQ(void *mutex);
+typedef union WmEvent WmEvent;
+typedef void (*WmCallback)(WmEvent *event);
+extern int WM_SetDCFData(WmCallback callback, const void *mac, void *data, unsigned int size);
+extern void WcmCpsifUnlockMutexInIRQ(OSMutex *mutex);
+extern void WcmCpsifKACallback(union WmEvent *event);
+extern char gWcmCpsifMutex[]; /* the send mutex, WcmCpsifWork.mutex */
 
+/* Sends an empty frame to the access point, to keep the connection. Skipped while another thread
+ * sends. */
 void WCMi_CpsifSendNullPacket(void) {
-    char *p = WCMi_GetSystemWork();
+    WcmWork *work = WCMi_GetSystemWork();
 
-    if (p == 0) {
+    if (work == 0) {
         return;
     }
-    if (*(int *)(p + 0x2260) != 9) {
+    if (work->phase != WCM_PHASE_CONNECTED) {
         return;
     }
-    if (*(unsigned char *)(p + 0x226b) == 1) {
+    if (work->resetting == 1) {
         return;
     }
-    if (WcmCpsifTryLockMutexInIRQ(data_021a07bc) == 0) {
+    if (WcmCpsifTryLockMutexInIRQ(gWcmCpsifMutex) == 0) {
         return;
     }
-    if (WM_SetDCFData((void *)WcmCpsifKACallback, p + 0x2144, p + 0xf00, 0) == 2) {
+    if (WM_SetDCFData(WcmCpsifKACallback, work->bssDesc + 4, work->sendBuffer, 0) == 2) {
         return;
     }
-    WcmCpsifUnlockMutexInIRQ(data_021a07bc);
+    WcmCpsifUnlockMutexInIRQ((OSMutex *)gWcmCpsifMutex);
 }

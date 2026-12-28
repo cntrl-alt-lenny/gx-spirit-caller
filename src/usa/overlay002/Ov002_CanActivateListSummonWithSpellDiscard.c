@@ -1,28 +1,17 @@
-typedef struct {
-    unsigned short bit0 : 1;
-    unsigned short unused : 15;
-} halfword2_t;
+#include "../game/ov002_effect_steps.h"
 
-typedef struct {
-    unsigned short unused1 : 6;
-    unsigned short field9 : 9;
-    unsigned short unused2 : 1;
-} halfword4_t;
+extern int Ov002_HasDiscardCostCards(int player, int count, int excludedCopy, int monstersOnly,
+        int spellsOnly);
+extern int Ov002_CanActivateOncePerTurn(Ov002Effect *effect, Ov002Effect *unusedContext);
+extern int Ov002_CanActivateSpecialSummonFromList(Ov002Effect *effect, Ov002Effect *unusedContext);
 
-extern int Ov002_HasDiscardCostCards(int bit0, int one1, int field, int zero, int one2);
-extern int Ov002_CanActivateOncePerTurn(void *effect, int b);
-extern int Ov002_CanActivateSpecialSummonFromList(void *effect, int b);
-
-int Ov002_CanActivateListSummonWithSpellDiscard(void *a, int b) {
-    halfword2_t *h2 = (halfword2_t *)((char *)a + 2);
-    halfword4_t *h4 = (halfword4_t *)((char *)a + 4);
-    int bit0 = h2->bit0;
-    int field = h4->field9;
-    if (Ov002_HasDiscardCostCards(bit0, 1, field, 0, 1) == 0) {
+/* Needs a Spell to discard, no earlier use this turn and a card to summon. */
+int Ov002_CanActivateListSummonWithSpellDiscard(Ov002Effect *effect, Ov002Effect *context) {
+    if (Ov002_HasDiscardCostCards(effect->player, 1, effect->copy, 0, 1) == 0) {
         return 0;
     }
-    if (Ov002_CanActivateOncePerTurn(a, b) == 0) {
+    if (Ov002_CanActivateOncePerTurn(effect, context) == 0) {
         return 0;
     }
-    return Ov002_CanActivateSpecialSummonFromList(a, b);
+    return Ov002_CanActivateSpecialSummonFromList(effect, context);
 }

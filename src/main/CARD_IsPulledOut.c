@@ -1,5 +1,5 @@
-extern int data_021a8d20;
+extern int gCartridgePulledOut;
 
 int CARD_IsPulledOut(void) {
-    return data_021a8d20;
+    return gCartridgePulledOut;
 }

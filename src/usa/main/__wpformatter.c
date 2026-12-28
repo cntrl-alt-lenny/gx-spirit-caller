@@ -1,13 +1,10 @@
+#include "game/base_ten.h"
+
 typedef unsigned short u16;
 typedef unsigned char u8;
-typedef struct {
-    u8 align, sign, precision_set, alternate, length;
-    u16 conversion;
-    int width, precision;
-} Format;
 
-extern u16 data_02102a20[];
-extern const u16 *parse_format__wide(const u16 *, int **args, Format *out);
+extern u16 gWideEmptyString[];
+extern const u16 *parse_format__wide(const u16 *, int **args, WidePrintfFormat *out);
 extern u16 *wcschr(u16 *str, u16 needle);
 extern int wcslen(const u16 *);
 extern int func_020aace8(const char *);
@@ -15,11 +12,11 @@ extern void *memchr(u8 *data, int value, int size);
 extern u16 *FindU16InArray(u16 *arr, u16 val, int count);
 extern unsigned int mbstowcs(u16 *dst, const char *src, unsigned int size);
 extern int mbtowc(u16 *dst, const char *src, unsigned int length);
-extern u16 *long2str__wide(long value, u16 *end, Format fmt);
-extern u16 *longlong2str__wide(unsigned long long value, u16 *end, Format format);
-extern u16 *float2str__wide(double value, u16 *end, Format fmt);
-extern u16 *double2hex__wide(double value, u16 *end, Format fmt);
-extern u16 data_02102a24[];
+extern u16 *long2str__wide(unsigned int value, u16 *end, WidePrintfFormat fmt);
+extern u16 *longlong2str__wide(unsigned long long value, u16 *end, WidePrintfFormat format);
+extern u16 *float2str__wide(double value, u16 *end, WidePrintfFormat format);
+extern u16 *double2hex__wide(double value, u16 *end, WidePrintfFormat format);
+extern u16 gWideFormatNullString[];
 
 int __wpformatter(int (*write)(void *, const u16 *, unsigned int), void *ctx, const u16 *fmt,
     int *args) {
@@ -27,7 +24,7 @@ int __wpformatter(int (*write)(void *, const u16 *, unsigned int), void *ctx, co
     int len;
     u16 *text;
     u16 buf[512];
-    Format f;
+    WidePrintfFormat f;
     u16 pad = ' ';
     u16 space;
     char ch;
@@ -180,14 +177,14 @@ int __wpformatter(int (*write)(void *, const u16 *, unsigned int), void *ctx, co
                 args++;
                 text = (u16 *)args[-1];
                 if (!text) {
-                    text = data_02102a20;
+                    text = gWideEmptyString;
                 }
                 if (f.alternate) {
                     len = *text++ & 0xff;
-                    if (f.precision_set && len > f.precision) {
+                    if (f.hasPrecision && len > f.precision) {
                         len = f.precision;
                     }
-                } else if (f.precision_set) {
+                } else if (f.hasPrecision) {
                     u16 *end;
 
                     len = f.precision;
@@ -204,16 +201,16 @@ int __wpformatter(int (*write)(void *, const u16 *, unsigned int), void *ctx, co
                 args++;
                 bytes = (char *)args[-1];
                 if (!bytes) {
-                    bytes = (char *)(data_02102a24);
+                    bytes = (char *)(gWideFormatNullString);
                 }
                 if (f.alternate) {
                     /* Original library bug, kept: this reads the length from
                      * `text`, but only `bytes` was set for this argument. */
                     count = *text & 0xff;
-                    if (f.precision_set && count > f.precision) {
+                    if (f.hasPrecision && count > f.precision) {
                         count = f.precision;
                     }
-                } else if (f.precision_set) {
+                } else if (f.hasPrecision) {
                     char *end;
 
                     count = f.precision;
@@ -286,8 +283,8 @@ int __wpformatter(int (*write)(void *, const u16 *, unsigned int), void *ctx, co
         }
         int n = len;
 
-        if (f.align) {
-            int padding = f.align == 2 ? '0' : ' ';
+        if (f.justify) {
+            int padding = f.justify == 2 ? '0' : ' ';
 
             pad = padding;
             if ((*text == '+' || *text == '-' || *text == ' ') && padding == '0') {
@@ -307,7 +304,7 @@ int __wpformatter(int (*write)(void *, const u16 *, unsigned int), void *ctx, co
         if (len && !write(ctx, text, len)) {
             return -1;
         }
-        if (!f.align) {
+        if (!f.justify) {
             while (n < f.width) {
                 space = ' ';
                 if (!write(ctx, &space, 1)) {

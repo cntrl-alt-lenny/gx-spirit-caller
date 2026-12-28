@@ -4,7 +4,7 @@ extern int gSharedState[];
 extern int data_ov002_022d016c[];
 extern unsigned int gSave[];
 extern unsigned short data_0210594c[];
-extern int data_ov002_022d0f2c[];
+extern int gOv002_DuelScene[];
 extern unsigned int Duel_GetBaseResultAmount(int i);
 extern int Link_GetKind(void);
 extern int Ov002_IsNewDuelBonus(int bonus);
@@ -37,7 +37,7 @@ int Ov002_GetResultAmount(Ov002Rewards *p, int kind) {
         if (gSharedState[0x2eb] >= 0 && Link_GetKind() != 0) {
             return 0;
         }
-        if (data_ov002_022d0f2c[0x33] == 0) {
+        if (gOv002_DuelScene[0x33] == 0) {
             return 0;
         }
         if (data_ov002_022d016c[0x340] == 1 && data_ov002_022d016c[0x341] != 3) {

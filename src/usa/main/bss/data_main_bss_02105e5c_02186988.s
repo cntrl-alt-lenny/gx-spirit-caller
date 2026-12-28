@@ -11,11 +11,11 @@ gObject3dState:
         .global data_02186a0e
 data_02186a0e:
         .space 0x2
-        .global data_02186a10
-data_02186a10:
+        .global gObject3dState_TextureSkipMask
+gObject3dState_TextureSkipMask:
         .space 0x8
-        .global data_02186a18
-data_02186a18:
+        .global gModelPaletteSkipMask
+gModelPaletteSkipMask:
         .space 0x4
         .global data_02186a1c
 data_02186a1c:

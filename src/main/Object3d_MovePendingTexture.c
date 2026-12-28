@@ -26,7 +26,9 @@ typedef struct {
     int f18;
 } Query_0200fc78;
 
-extern Node_0200fa90 *TextureVram_InsertByAddress(Node_0200fa90 *node, Node_0200fa90 *at);
+struct VramBlock;                   /* Node_0200fa90 in game/object3d.h */
+extern struct VramBlock *TextureVram_InsertByAddress(struct VramBlock *block,
+                                                     struct VramBlock *after);
 extern int List_Unlink(list_node_t *node);
 extern Node_0200fc78 *TextureVram_FindTextureByAddress(Query_0200fc78 *query);
 
@@ -112,7 +114,7 @@ int Object3d_MovePendingTexture(void) {
                 }
             }
             List_Unlink((list_node_t *)node);
-            TextureVram_InsertByAddress(node, tail);
+            TextureVram_InsertByAddress((struct VramBlock *)node, (struct VramBlock *)tail);
             object->status.value &= ~0x4000000;
             return 1;
         }

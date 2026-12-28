@@ -1,74 +1,116 @@
 #include <nitro/mi.h>
 #include <runtime/string_compare.h>
+#include "../game/dwc_http.h"
 
-extern char data_020fe710[], data_020fe718[], data_020fe71c[], data_020fe728[], data_020fe72c[], data_020fe730[], data_020fe734[], data_020fe738[];
-typedef struct { char *first; char *second; } Entry;
-typedef struct { Entry *entries; int capacity; int count; } Table;
-extern int DwcHttp_AddResponseField(char *self, Table *table, const char *first, const char *second);
-extern int func_020aace8(const char *s);
-#define FIND(s,n) ((char *)strstr((unsigned char *)(s), (const unsigned char *)(n)))
-int DwcHttp_ParseResponse(char *self, int flag) {
-    Table table;
-    int c;
-    char *sep;
-    char *start, *end, *p, *q, *a, *b, *text, *header;
-    int saved0, d;
-    table.entries = (Entry *)(self + 0x1a34);
-    table.capacity = 0x20;
-    table.count = 0;
-    MI_CpuFill8(table.entries, 0, 0x100);
-    text = *(char **)(self + 0x1a04);
-    start = FIND(text, data_020fe710);
-    if (start == 0) return 0;
-    end = start + 4 + func_020aace8(start + 4);
-    q = FIND(text, data_020fe718);
-    if (q == 0) return 0;
-    header = q + 1;
-    saved0 = header[3];
-    header[3] = 0;
-    if (DwcHttp_AddResponseField(self, &table, data_020fe71c, header) != 1) {
-        header[3] = saved0;
+extern char gHttpHeaderEnd[]; /* "\r\n\r\n" */
+extern char gHttpStatusSeparator[]; /* " " */
+extern char gDwcHttpResultKey[]; /* "httpresult" */
+extern char gHttpStatusOkText[]; /* "200" */
+extern char gHttpLineEnd[]; /* "\r\n" */
+extern char gHttpHeaderSeparator[]; /* ": " */
+extern char gHttpKeyValueSeparator[]; /* "=" */
+extern char gHttpFormFieldSeparator[]; /* "&" */
+extern int func_020aace8(const char *s); /* the length of a text */
+
+/* strstr for plain text. */
+#define FIND(s, n) ((char *)strstr((u8 *)(s), (const u8 *)(n)))
+
+/* Fills http->entry from the reply: the status as "httpresult" and, unless statusOnly is 1 or the
+ * status is not 200, the header lines and each "label=value" of the body. Only header lines written
+ * "label: value" are read reliably. Returns 0 on failure. It puts the reply's text back as it
+ * was. */
+int DwcHttp_ParseResponse(DwcHttp *http, int statusOnly) {
+    DwcHttpResult result;
+    int savedSeparator;
+    char *separator;
+    char *headerEnd, *bodyEnd, *cursor, *value, *colon, *valueEnd, *text, *status;
+    int savedStatus, savedValueEnd;
+
+    result.entry = http->entry;
+    result.capacity = DWC_HTTP_FIELD_COUNT;
+    result.count = 0;
+    MI_CpuFill8(result.entry, 0, sizeof(http->entry));
+    text = http->reply.buffer;
+    headerEnd = FIND(text, gHttpHeaderEnd);
+    if (headerEnd == 0) {
         return 0;
     }
-    header[3] = saved0;
-    if (flag == 1 || strncmp((unsigned char *)header, (unsigned char *)data_020fe728, 3) != 0) return 1;
-    p = FIND(header + 4, data_020fe72c);
-    if (p == 0) return 0;
-    p += 2;
-    while (p[0] != 13 && p[1] != 10) {
-        a = FIND(p, data_020fe730);
-        if (a == 0) break;
-        c = *a;
-        q = a + 2;
-        *a = 0;
-        b = FIND(q, data_020fe72c);
-        if (b == 0) { *a = c; break; }
-        d = *b;
-        *b = 0;
-        if (DwcHttp_AddResponseField(self, &table, p, q) != 1) {
-            *a = c; *b = d; return 0;
-        }
-        p = q + func_020aace8(q) + 2;
-        *a = c; *b = d;
+    bodyEnd = headerEnd + 4 + func_020aace8(headerEnd + 4);
+    /* value is the first space here, not a field's value; the status is the three digits after
+     * it. */
+    value = FIND(text, gHttpStatusSeparator);
+    if (value == 0) {
+        return 0;
     }
-    p = start + 4;
-    while (p < end) {
-        sep = FIND(p, data_020fe734);
-        if (sep == 0) break;
-        c = *sep;
-        q = sep + 1;
-        *sep = 0;
-        b = FIND(q, data_020fe738);
-        if (b == 0) b = FIND(q, data_020fe72c);
-        if (b != 0) { d = *b; *b = 0; }
-        if (DwcHttp_AddResponseField(self, &table, p, q) != 1) {
-            *sep = c;
-            if (b != 0) *b = d;
+    status = value + 1;
+    savedStatus = status[3];
+    status[3] = 0;
+    if (DwcHttp_AddResponseField(http, &result, gDwcHttpResultKey, status) != 1) {
+        status[3] = savedStatus;
+        return 0;
+    }
+    status[3] = savedStatus;
+    if (statusOnly == 1 || strncmp((u8 *)status, (u8 *)gHttpStatusOkText, 3) != 0) {
+        return 1;
+    }
+    cursor = FIND(status + 4, gHttpLineEnd);
+    if (cursor == 0) {
+        return 0;
+    }
+    cursor += 2;
+    while (cursor[0] != '\r' && cursor[1] != '\n') {
+        colon = FIND(cursor, gHttpHeaderSeparator);
+        if (colon == 0) {
+            break;
+        }
+        savedSeparator = *colon;
+        value = colon + 2;
+        *colon = 0;
+        valueEnd = FIND(value, gHttpLineEnd);
+        if (valueEnd == 0) {
+            *colon = savedSeparator;
+            break;
+        }
+        savedValueEnd = *valueEnd;
+        *valueEnd = 0;
+        if (DwcHttp_AddResponseField(http, &result, cursor, value) != 1) {
+            *colon = savedSeparator;
+            *valueEnd = savedValueEnd;
             return 0;
         }
-        p = q + func_020aace8(q) + 1;
-        *sep = c;
-        if (b != 0) *b = d;
+        cursor = value + func_020aace8(value) + 2;
+        *colon = savedSeparator;
+        *valueEnd = savedValueEnd;
+    }
+    cursor = headerEnd + 4;
+    while (cursor < bodyEnd) {
+        separator = FIND(cursor, gHttpKeyValueSeparator);
+        if (separator == 0) {
+            break;
+        }
+        savedSeparator = *separator;
+        value = separator + 1;
+        *separator = 0;
+        valueEnd = FIND(value, gHttpFormFieldSeparator);
+        if (valueEnd == 0) {
+            valueEnd = FIND(value, gHttpLineEnd);
+        }
+        if (valueEnd != 0) {
+            savedValueEnd = *valueEnd;
+            *valueEnd = 0;
+        }
+        if (DwcHttp_AddResponseField(http, &result, cursor, value) != 1) {
+            *separator = savedSeparator;
+            if (valueEnd != 0) {
+                *valueEnd = savedValueEnd;
+            }
+            return 0;
+        }
+        cursor = value + func_020aace8(value) + 1;
+        *separator = savedSeparator;
+        if (valueEnd != 0) {
+            *valueEnd = savedValueEnd;
+        }
     }
     return 1;
 }

@@ -9,15 +9,15 @@
 
         .bss
 
-        .global data_0219ed40
-data_0219ed40:
+        .global gSoclUdpDropCounts
+gSoclUdpDropCounts:
         .space 0x8
-        .global data_0219ed48
-data_0219ed48:
+        .global gSoclSocketList
+gSoclSocketList:
         .space 0x4
-        .global data_0219ed4c
-data_0219ed4c:
+        .global gSoclTrashSockets
+gSoclTrashSockets:
         .space 0x4
-        .global data_0219ed50
-data_0219ed50:
+        .global gSocHostAddress
+gSocHostAddress:
         .space 0x4

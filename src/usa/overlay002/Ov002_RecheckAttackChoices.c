@@ -2,11 +2,12 @@
 #include "game/card_ids.h"
 #include <runtime/string.h>
 
-extern int func_ov002_021be2a4(int player, int slot, int mode);
-extern int func_ov002_021be1f8(int player, int slot, int mode);
-extern int func_ov002_021c023c(int player, int slot);
-extern int func_ov002_021c026c(int player, int slot, int mode);
-extern int Ov002_CanAttackMonster(int player, int slot, int other, int target, int mode);
+extern int Ov002_CanAttack(int player, int slot, int mode);
+extern int Ov002_HasAttackOption(int player, int slot, int mode);
+extern int Ov002_CanAttackDirectlyWithoutBlockers(int player, int slot);
+extern int Ov002_GetDirectAttackEffectMode(int player, int slot, int includeOwn);
+extern int Ov002_CanAttackMonster(int player, int slot, int targetPlayer, int targetSlot,
+        int checkRestrictions);
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern void Ov002_QueueCommand(u16 command, u16 first, u16 second, u16 third);
 extern int Ov002_StartScreenCommand(int command, int args, int second, int third);
@@ -26,15 +27,15 @@ int Ov002_RecheckAttackChoices(void) {
         DUEL.battleStep = CHOOSE_ATTACKER;
         return 1;
     }
-    if (func_ov002_021be2a4(BATTLE.player, BATTLE.slot, 0) == 0) {
+    if (Ov002_CanAttack(BATTLE.player, BATTLE.slot, 0) == 0) {
         replay = 1;
     }
     if (memcmp(&gOv002_AttackSnapshot, &current, sizeof(current)) != 0) {
         replay = 1;
     }
     if (BATTLE.direct != 0) {
-        if (func_ov002_021c023c(BATTLE.player, BATTLE.slot) == 0) {
-            if (func_ov002_021c026c(BATTLE.player, BATTLE.slot, 1) == 0) {
+        if (Ov002_CanAttackDirectlyWithoutBlockers(BATTLE.player, BATTLE.slot) == 0) {
+            if (Ov002_GetDirectAttackEffectMode(BATTLE.player, BATTLE.slot, 1) == 0) {
                 replay = 1;
             }
         }
@@ -48,7 +49,7 @@ int Ov002_RecheckAttackChoices(void) {
         replay = 1;
     }
     if (replay != 0) {
-        if (func_ov002_021be1f8(BATTLE.player, BATTLE.slot, 0) == 0) {
+        if (Ov002_HasAttackOption(BATTLE.player, BATTLE.slot, 0) == 0) {
             Ov002_QueueCommand((u16)((BATTLE.player ? DUEL_CMD_PLAYER_BIT : 0) |
                     DUEL_CMD_SET_ATTACK_USED),
                                 (u16)BATTLE.slot, 1, 0);

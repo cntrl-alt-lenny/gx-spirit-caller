@@ -2,8 +2,8 @@
 
 extern unsigned int Card_GetAttribute(int id);
 extern int Card_IsMonster(int id);
-extern int Ov002_CardHasAttribute(int, int);
-extern int Ov002_GoesToGrave(int);
+extern int Ov002_CardHasAttribute(int a, int b);
+extern int Ov002_GoesToGrave(int arg0);
 
 void Ov002_ListCardsForSameAttributeHandCost(int player, int effectId, int filter) {
     int id = DUEL.players[player & 1].hand[filter].id;

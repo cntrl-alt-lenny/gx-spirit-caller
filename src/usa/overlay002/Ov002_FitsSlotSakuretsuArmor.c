@@ -1,22 +1,25 @@
-#include "../game/ov002_duel.h"
+#include "../game/ov002_effect_steps.h"
+#include "../game/ov002_battle.h"
 
-typedef struct { unsigned short id; unsigned short side:1; unsigned short rest:15; } Card;
-typedef struct {
-    unsigned short f0;
-    unsigned short flag0:1;
-    unsigned short field:5;
-    unsigned short :10;
-} Card021c1e44;
-
-extern char gOv002_Battle[];
-extern int func_ov002_021c1e10(Card *card, int side, int slot);
-extern int func_ov002_021c1d64(Card021c1e44 *a0, int a1, int a2);
-int Ov002_FitsSlotSakuretsuArmor(Card *card, int side, int slot) {
-    if (side == card->side) return 0;
-    if (slot >= 5) return 0;
-    if (data_ov002_022cf08c.players[side & 1].slots[slot].card.id == 0) return 0;
-    if (data_ov002_022cf08c.players[side & 1].slots[slot].active == 0) return 0;
-    if (*(int *)gOv002_Battle != side || *(int *)(gOv002_Battle + 0x1c) != slot) return 0;
-    if (func_ov002_021c1e10(card, side, slot) == 0) return 0;
-    return func_ov002_021c1d64((Card021c1e44 *)card, side, slot) == 0;
+/* The other player's attacking monster, if the effect can target and affect it. */
+int Ov002_FitsSlotSakuretsuArmor(Ov002Effect *effect, int player, int slot) {
+    if (player == effect->player) {
+        return 0;
+    }
+    if (slot >= MONSTER_SLOTS) {
+        return 0;
+    }
+    if (SLOT(player, slot).card.id == 0) {
+        return 0;
+    }
+    if (SLOT(player, slot).faceUp == 0) {
+        return 0;
+    }
+    if (BATTLE.player != player || BATTLE.slot != slot) {
+        return 0;
+    }
+    if (Ov002_CanTargetSlot(effect, player, slot) == 0) {
+        return 0;
+    }
+    return Ov002_IsSlotUnaffectedByEffect(effect, player, slot) == 0;
 }

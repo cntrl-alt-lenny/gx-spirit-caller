@@ -31,14 +31,14 @@ typedef struct {
     void *arg;
 } Entry;
 
-extern int gOwnIpAddress, data_0219eed8, data_0219eee8, data_0219eeec, data_0219eef8;
+extern int gOwnIpAddress, data_0219eed8, gSubnetMask, gDhcpServerAddress, gGatewayIpAddress;
 extern struct {
     int a, b;
-} data_0219ef34;
+} gDnsServers;
 
-extern char data_0219ef90[];
+extern char gArpCache[];
 extern List gOsThreadInfo;
-extern Entry data_0219f538[8];
+extern Entry gIpFragments[8];
 extern void (*gCpsFree)(void *);
 extern void CPSi_SslCleanup(void);
 
@@ -50,15 +50,15 @@ void reset_network_vars(int arg) {
 
     data_0219eed8 = arg;
     gOwnIpAddress = 0;
-    data_0219eee8 = 0;
-    data_0219eef8 = 0;
-    data_0219ef34.a = 0;
-    data_0219ef34.b = 0;
-    data_0219eeec = 0;
+    gSubnetMask = 0;
+    gGatewayIpAddress = 0;
+    gDnsServers.a = 0;
+    gDnsServers.b = 0;
+    gDhcpServerAddress = 0;
     if (!was_active) {
         return;
     }
-    MI_CpuFill8(data_0219ef90, 0, 0x60);
+    MI_CpuFill8(gArpCache, 0, 0x60);
     for (node = gOsThreadInfo.head; node; node = node->next) {
         Conn *conn = node->conn;
 
@@ -72,7 +72,7 @@ void reset_network_vars(int arg) {
             }
         }
     }
-    for (entry = data_0219f538, i = 0; i < 8; i++, entry++) {
+    for (entry = gIpFragments, i = 0; i < 8; i++, entry++) {
         if (entry->active) {
             gCpsFree(entry->arg);
             entry->active = 0;

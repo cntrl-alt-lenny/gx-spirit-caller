@@ -26,19 +26,19 @@ typedef struct {
     int f38, a, pad40, b;
 } DuelPanel;
 
-extern DuelPanel data_ov002_022d1a9c;
+extern DuelPanel gOv002_ActionMenu;
 extern struct {
     char pad[0xd00];
     int winner, duelKind;
     char padd08[0x3c];
     int result;
 } data_ov002_022d016c;
-extern struct { char pad[0xd0]; int state, busy, padd8, delay; } data_ov002_022d0f2c;
-extern Card data_ov002_022d0250[];
-extern int data_ov002_022d0e64;
-extern char data_ov002_022cbc20[];
-extern struct { int mode, player; } data_ov002_022cd73c;
-extern int data_ov002_022cd744[];
+extern struct { char pad[0xd0]; int state, busy, padd8, delay; } gOv002_DuelScene;
+extern Card gOv002_DuelCardRecords[];
+extern int gOv002_Duel_Phase;
+extern char gOv002_HandPromptPicturePath[];
+extern struct { int mode, player; } gOv002_DuelInfo;
+extern int gOv002_PlayerTypes[];
 extern struct { char pad[0xe64]; u32 bit0:1, flag:1, rest:30; } gSharedState;
 extern struct { char pad[0x68]; u16 a, b, c; } data_02104eac;
 extern struct { char pad[0xa54]; int a, pad2, b, c; } gSave;
@@ -54,7 +54,7 @@ extern void Ov002_InitDialogButton(Ov002DialogButton *button, int x, int y, int 
         int tiles, int value);
 extern void Ov002_DrawDialogFrame(Ov002Dialog *dialog, int rows);
 extern void Ov002_DrawPhaseChoices(Ov002Dialog *self);
-extern void Ov002_DrawTypeChoices(Ov002Dialog *self);
+extern void Ov002_DrawTypeChoices(Ov002Dialog *dialog);
 extern void Ov002_DrawAttributeChoices(Ov002Dialog *self);
 extern void Ov002_DrawDieFaceChoices(Ov002Dialog *self);
 extern int Ov002_MeasureLongestReply(Ov002Dialog *self);
@@ -84,7 +84,7 @@ void Ov002_OpenDialog(Ov002Dialog *self, int mode, u32 text, u32 bits) {
     LoadRequest request;
 
     if (mode == PROMPT_REPLY) {
-        int side = (data_ov002_022d1a9c.f38 == 2) - (data_ov002_022d1a9c.f38 == 3);
+        int side = (gOv002_ActionMenu.f38 == 2) - (gOv002_ActionMenu.f38 == 3);
         if ((side < 0 && bits < 3) || (side <= 0 && bits < 2)) {
             data_ov002_022d016c.result = 0;
             return;
@@ -110,11 +110,11 @@ void Ov002_OpenDialog(Ov002Dialog *self, int mode, u32 text, u32 bits) {
     self->bar.shown = 0;
     self->bar.top = 0;
     {
-        int busy = data_ov002_022d0f2c.busy;
+        int busy = gOv002_DuelScene.busy;
         if (busy < DIALOG_INPUT_DELAY) {
             busy = DIALOG_INPUT_DELAY;
         }
-        data_ov002_022d0f2c.busy = busy;
+        gOv002_DuelScene.busy = busy;
     }
     GXS_SetGraphicsMode(0);
     REG_SUB_BG2OFS = 0;
@@ -166,7 +166,7 @@ void Ov002_OpenDialog(Ov002Dialog *self, int mode, u32 text, u32 bits) {
         Ov002_InitDialogButton(&self->buttons[1], 18, self->row, 6, 0xac40, 1);
         self->options = 2;
         self->selection = 0;
-        self->choice = data_ov002_022d0250[(u16)self->bits].id;
+        self->choice = gOv002_DuelCardRecords[(u16)self->bits].id;
         break;
     case PROMPT_PHASE:
         Ov002_DrawDialogFrame(self, self->row + 5);
@@ -175,7 +175,7 @@ void Ov002_OpenDialog(Ov002Dialog *self, int mode, u32 text, u32 bits) {
             if ((self->bits >> i) & 1) {
                 Ov002_InitDialogButton(&self->buttons[self->options], x, self->row,
                         DIALOG_PHASE_BUTTON, 0, i);
-                if (i == data_ov002_022d0e64) {
+                if (i == gOv002_Duel_Phase) {
                     self->selection = self->cancel = self->options;
                 }
                 self->options++;
@@ -184,7 +184,7 @@ void Ov002_OpenDialog(Ov002Dialog *self, int mode, u32 text, u32 bits) {
         break;
     case PROMPT_HAND:
         GraphicsLoad_Init(&request);
-        request.task = File_Load(data_ov002_022cbc20, 4, 0);
+        request.task = File_Load(gOv002_HandPromptPicturePath, 4, 0);
         request.src = -1;
         request.dst = 0xa040;
         request.kind = 7;
@@ -267,7 +267,7 @@ void Ov002_OpenDialog(Ov002Dialog *self, int mode, u32 text, u32 bits) {
             self->active = 0;
             return;
         }
-        if (data_ov002_022cd744[data_ov002_022cd73c.player] == 1 && !gSharedState.flag) {
+        if (gOv002_PlayerTypes[gOv002_DuelInfo.player] == 1 && !gSharedState.flag) {
             self->active = 0;
             return;
         }
@@ -294,12 +294,12 @@ void Ov002_OpenDialog(Ov002Dialog *self, int mode, u32 text, u32 bits) {
             data_02104eac.b = 0;
             data_02104eac.c = 0;
         }
-        data_ov002_022d0f2c.delay = 1800;
+        gOv002_DuelScene.delay = 1800;
         break;
     }
     if (!Ov002_IsDialogBlocking(self)) {
         return;
     }
-    Ov002_SetActionMenuActive(&data_ov002_022d1a9c, 1);
-    data_ov002_022d0f2c.state = 2;
+    Ov002_SetActionMenuActive(&gOv002_ActionMenu, 1);
+    gOv002_DuelScene.state = 2;
 }

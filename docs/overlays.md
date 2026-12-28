@@ -9,7 +9,7 @@ Addresses are EUR. **Certain** = the game's own scene name, or its code, agrees 
 
 Main holds a table of 44 scenes at `0x020c4204`, listed at the end: {function, slot, second slot, Japanese name}. USA and JPN have the same table at `0x020c4124`, so the overlay numbers mean the same there.
 
-- **Mode number.** The scene runner `func_02001540` keeps the current mode in `data_021040ac` + 0xb64. Code usually requests a scene by writing the odd number before it; `func_02000f84` adds 1 and looks up the scene for that number in `data_020c3bc0`.
+- **Mode number.** The scene runner `func_02001540` keeps the current mode in `data_021040ac` + 0xb64. Code usually requests a scene by writing the odd number before it; `func_02000f84` adds 1 and looks up the scene for that number in `gSceneModeTargets`.
 - **Slots are not overlay numbers.** The list at `0x020c3e84` turns them round: slot 0 is overlay 1 and slot 1 is overlay 0. All others are equal. So "Map" {11, 1} loads overlays 11 and 0.
 - **Loading.** `func_020071a4` requests one or two overlays; `func_02006a38` unloads the old ones and loads the new ones.
 

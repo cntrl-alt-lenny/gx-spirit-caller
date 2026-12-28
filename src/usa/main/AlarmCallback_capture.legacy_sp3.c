@@ -22,10 +22,10 @@ struct Context {
     void (*callback)(char *, char *, int, int, int);
     int extra;
 };
-extern int data_021a5124;
-extern int data_021a5128;
-extern char data_021a512c[];
-extern Entry data_021a51c0[];
+extern int gSndCaptureThreadCreated;
+extern int gSndCaptureMessageIndex;
+extern char gSndCaptureMessageQueue[];
+extern Entry gSndCaptureMessages[];
 
 void AlarmCallback_capture(void *arg) {
     Context *p = arg;
@@ -36,17 +36,17 @@ void AlarmCallback_capture(void *arg) {
 
     first = p->first + offset;
     second = p->second + offset;
-    if (data_021a5124) {
-        Entry *entry = &data_021a51c0[data_021a5128];
+    if (gSndCaptureThreadCreated) {
+        Entry *entry = &gSndCaptureMessages[gSndCaptureMessageIndex];
 
         entry->owner = p;
         entry->size = size;
         entry->offset = offset;
         entry->first = first;
         entry->second = second;
-        OS_SendMessage(data_021a512c, entry, 0);
-        if (++data_021a5128 >= 8) {
-            data_021a5128 = 0;
+        OS_SendMessage(gSndCaptureMessageQueue, entry, 0);
+        if (++gSndCaptureMessageIndex >= 8) {
+            gSndCaptureMessageIndex = 0;
         }
     } else {
         DC_InvalidateRange(first, size);

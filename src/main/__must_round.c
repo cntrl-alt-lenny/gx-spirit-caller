@@ -1,25 +1,23 @@
-typedef struct {
-    unsigned char negative, unk01;
-    short power10;
-    unsigned char used, digitBytes[32];
-} BaseTen;
+/* Which way to round when only the first `count` digits are kept: 1 up, -1 down. An exact half
+ * goes to the even digit. */
+#include "game/base_ten.h"
 
-int __must_round(BaseTen *p, int n) {
-    unsigned char value = p->digitBytes[n];
-    unsigned char *cur = &p->digitBytes[n];
-    unsigned char *end;
+int __must_round(const BaseTen *number, int count) {
+    unsigned char dropped = number->digitBytes[count];
+    const unsigned char *digit = &number->digitBytes[count];
+    const unsigned char *end;
 
-    if (value > 5) {
+    if (dropped > 5) {
         return 1;
     }
-    if (value < 5) {
+    if (dropped < 5) {
         return -1;
     }
-    end = p->digitBytes + p->used;
-    for (++cur; cur < end; ++cur) {
-        if (*cur != 0) {
+    end = number->digitBytes + number->used;
+    for (++digit; digit < end; ++digit) {
+        if (*digit != 0) {
             return 1;
         }
     }
-    return (p->digitBytes[n - 1] & 1) ? 1 : -1;
+    return (number->digitBytes[count - 1] & 1) ? 1 : -1;
 }

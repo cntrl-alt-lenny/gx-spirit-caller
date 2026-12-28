@@ -16,7 +16,7 @@ int Ov004_ShowEsrbNotice(WifiTask *task) {
     if (flag) {
         return flag;
     }
-    if (func_0203320c(func_0203268c()) == 1) {
+    if (Wifi_CheckOrResetUserProfile(Wifi_GetSession()) == 1) {
         SetState(task, WIFI_CHECK_CONSOLE);
         return 0;
     } else {

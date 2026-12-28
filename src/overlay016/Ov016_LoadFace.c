@@ -14,7 +14,7 @@ void Ov016_LoadFace(FriendInfo *info, SpriteFiles *paths) {
         info->parts[PART_FACE].files[1] = 0;
         info->parts[PART_FACE].files[0] = 0;
     }
-    func_0201e7e0();
+    Sprite_DoNothing();
     SpriteSet_Load(&info->parts[PART_FACE].animationBank, &info->parts[PART_FACE].cellBank,
         info->parts[PART_FACE].sprites, FACE_PICTURE_OFFSET, PART_FACE * EXTENDED_PALETTE_SIZE,
         ENGINE_MAIN, paths, 1, -1, info->parts[PART_FACE].files);

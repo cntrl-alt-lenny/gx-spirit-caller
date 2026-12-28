@@ -1,41 +1,39 @@
+/* MB_DisconnectChild: asks the library to disconnect a child and forgets what is known about it,
+ * also when that request fails. */
+#include "game/download_play.h"
 #include <nitro/mi.h>
 
-extern char *gMbWork;
-extern int WM_Disconnect(void (*callback)(void *), unsigned int index);
-extern void func_020a4b6c(void *ev);
-extern void func_020a5d08(int a0);
+void MB_DisconnectChild(unsigned int child) {
+    int index;
+    int game;
+    int slot;
+    unsigned int bit;
 
-void MB_DisconnectChild(unsigned int id) {
-    int idx;
-    int group;
-    int offset;
-    unsigned int mask;
-
-    WM_Disconnect(func_020a4b6c, id);
-    if (id == 0) {
+    WM_Disconnect(Mb_HandleParentWirelessEvent, child);
+    if (child == 0) {
         return;
     }
-    if (id >= 16) {
+    if (child >= 16) {
         return;
     }
-    idx = id - 1;
-    *(unsigned short *)(gMbWork + idx * 2 + 0x148a) = 0;
-    MI_CpuFill8((int *)(gMbWork + 0x14a8) + idx, 0, 4);
-    MI_CpuFill8(gMbWork + 0x1340 + idx * 22, 0, 22);
-    func_020a5d08(id);
-    *(unsigned short *)(gMbWork + idx * 2 + 0x1754) = 0;
-    group = *(signed char *)(gMbWork + idx + 0x1526);
-    if (group != -1) {
-        offset = (unsigned char)group * 0x5d4;
-        *(unsigned short *)(gMbWork + offset + 0x1d4e) &= ~(1 << id);
-        *(unsigned short *)(gMbWork + offset + 0x1d50) |= 1 << id;
-        *(signed char *)(gMbWork + (id - 1) + 0x1526) = -1;
-        *(unsigned short *)(gMbWork + offset + 0x1d4c) &= ~(1 << id);
+    index = child - 1;
+    gMbWork->unk148a[index] = 0;
+    MI_CpuFill8(&gMbWork->gameIds[index], 0, sizeof(gMbWork->gameIds[0]));
+    MI_CpuFill8(&gMbWork->children[index], 0, sizeof(MbPlayer));
+    Mb_ClearChildPieces(child);
+    gMbWork->childRequests[index] = MB_REQUEST_NONE;
+    game = gMbWork->childGames[index];
+    if (game != MB_NO_GAME) {
+        slot = (unsigned char)game;
+        MB_GAME(slot).joinedAids &= ~(1 << child);
+        MB_GAME(slot).changedAids |= 1 << child;
+        gMbWork->childGames[child - 1] = MB_NO_GAME;
+        MB_GAME(slot).downloadingAids &= ~(1 << child);
     }
-    mask = 1 << id;
-    if (*(unsigned short *)(gMbWork + 0x1536) & mask) {
-        *(unsigned char *)(gMbWork + 0x1535) -= 1;
-        *(unsigned short *)(gMbWork + 0x1536) &= ~mask;
+    bit = 1 << child;
+    if (gMbWork->acceptedAids & bit) {
+        gMbWork->acceptedCount -= 1;
+        gMbWork->acceptedAids &= ~bit;
     }
-    *(int *)(gMbWork + idx * 4 + 0x14e8) = 0;
+    gMbWork->childStates[index] = MB_CHILD_NONE;
 }

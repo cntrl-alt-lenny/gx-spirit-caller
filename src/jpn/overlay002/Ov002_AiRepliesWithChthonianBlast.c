@@ -1,7 +1,7 @@
 #include "../game/ov002_ai.h"
 
 extern int Ov002_FindExtremeMonsterStat(Ov002Effect *, unsigned short *out);
-extern int func_ov002_021c1d64(Ov002Effect *, int lo, int hi);
+extern int Ov002_IsSlotUnaffectedByEffect(Ov002Effect *, int lo, int hi);
 
 int Ov002_AiRepliesWithChthonianBlast(Ov002Effect *effect) {
     unsigned short target;
@@ -10,7 +10,7 @@ int Ov002_AiRepliesWithChthonianBlast(Ov002Effect *effect) {
     int halfValue;
 
     value = Ov002_FindExtremeMonsterStat(effect, &target);
-    if (func_ov002_021c1d64(effect, target & 0xff, (target >> 8) & 0xff) != 0) {
+    if (Ov002_IsSlotUnaffectedByEffect(effect, target & 0xff, (target >> 8) & 0xff) != 0) {
         return 0;
     }
     player = effect->player;

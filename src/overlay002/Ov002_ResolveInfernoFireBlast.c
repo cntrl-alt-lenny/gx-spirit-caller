@@ -1,27 +1,23 @@
-#include "ov002_core.h"
+#include "game/ov002_effect_steps.h"
 
-extern void Ov002_AddPlayerEffect(int player, unsigned short f0, int kind, int fld);
-extern int Ov002_GetTargetCopy(void *effect, int index);
+extern void Ov002_AddPlayerEffect(int player, int effectId, int kind, int value);
 extern int Card_GetAttack(int id);
-extern int Ov002_DealEffectDamage(void *card, int side, int amount);
-extern char data_ov002_022d0250[];
+extern int Ov002_DealEffectDamage(Ov002Effect *card, int side, int amount);
+extern Ov002CardRecord gOv002_DuelCardRecords[]; /* DUEL.records */
 
-struct F6Bits6 { u16 pad:6; u16 field6:6; u16 rest:4; };
-struct F4Bit2_2 { u16 pad:2; u16 bit2:1; u16 rest:13; };
-struct SmallSlot2 { u16 id:13; u16 rest:3; };
-
-int Ov002_ResolveInfernoFireBlast(struct Ov002Self *self) {
-    struct F6Bits6 *f2bits = (struct F6Bits6 *)((char *)self + 2);
-    struct F4Bit2_2 *f4bits = (struct F4Bit2_2 *)((char *)self + 4);
-    if (f2bits->field6 != 0x23) {
-        Ov002_AddPlayerEffect(self->b0, self->f0, 1, 0);
+/* Unless negated, requests damage to the opponent equal to the printed ATK of the targeted copy. */
+int Ov002_ResolveInfernoFireBlast(Ov002Effect *effect) {
+    if (effect->event != EVENT_USE_SPELL_TRAP_TABLE) {
+        Ov002_AddPlayerEffect(effect->player, effect->id, 1, 0);
     }
-    if (f4bits->bit2 != 0) return 0;
+    if (effect->effectNegated != 0) {
+        return 0;
+    }
     {
-        int idxResult = Ov002_GetTargetCopy(self, 0);
-        struct SmallSlot2 *slot = (struct SmallSlot2 *)((char *)data_ov002_022d0250 + idxResult * 4);
-        int r = Card_GetAttack(slot->id);
-        Ov002_DealEffectDamage(self, 1 - self->b0, r);
+        int copy = Ov002_GetTargetCopy(effect, 0);
+        int attack = Card_GetAttack(gOv002_DuelCardRecords[copy].id);
+
+        Ov002_DealEffectDamage(effect, 1 - effect->player, attack);
     }
     return 0;
 }

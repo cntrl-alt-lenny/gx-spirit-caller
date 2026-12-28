@@ -1,6 +1,6 @@
 #include "game/ov002_command.h"
 
-extern int data_ov002_022be10c[];
+extern int gOv002_DestinyBoardCardIds[];
 extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
 extern int Ov002_IsScreenCommandBusy(int screen);
 
@@ -11,7 +11,7 @@ void Ov002_CommandShowDestinyBoardWin(void) {
         Ov002Player *bank = &DUEL.players[winner & 1];
         int i;
         for (i = 0; i < 5; i++) {
-            int id = data_ov002_022be10c[i];
+            int id = gOv002_DestinyBoardCardIds[i];
             int j;
             Ov002Slot *entry = &bank->slots[5];
             for (j = 5; j < 10; j++, entry++) {

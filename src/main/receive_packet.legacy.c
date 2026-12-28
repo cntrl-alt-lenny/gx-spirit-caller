@@ -1,11 +1,11 @@
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 
-extern volatile unsigned int data_0219eef4;
-extern volatile unsigned int data_0219eefc;
-extern void *volatile data_0219ef20;
-extern unsigned char *data_0219ef24;
-extern volatile unsigned int data_0219ef28;
+extern volatile unsigned int gCpsReceiveWriteOffset;
+extern volatile unsigned int gCpsReceiveReadOffset;
+extern void *volatile gCpsReceiveWaitThread;
+extern unsigned char *gCPS_ReceiveBuffer;
+extern volatile unsigned int gCpsReceiveBufferSize;
 
 typedef struct {
     char pad[0xa4];
@@ -23,22 +23,22 @@ void *receive_packet(int *out) {
     int state = OS_DisableIrq();
     unsigned short size;
     unsigned char *buffer;
-    while (data_0219eefc == data_0219eef4) {
-        data_0219ef20 = gOsThreadInfo.ptr_4;
+    while (gCpsReceiveReadOffset == gCpsReceiveWriteOffset) {
+        gCpsReceiveWaitThread = gOsThreadInfo.ptr_4;
         OS_SleepThread(0);
-        data_0219ef20 = 0;
+        gCpsReceiveWaitThread = 0;
     }
     OS_RestoreIrq(state);
-    buffer = data_0219ef24;
+    buffer = gCPS_ReceiveBuffer;
     do {
-        if (data_0219ef28 - data_0219eefc < 2) {
-            data_0219eefc = 0;
+        if (gCpsReceiveBufferSize - gCpsReceiveReadOffset < 2) {
+            gCpsReceiveReadOffset = 0;
         }
-        size = *(unsigned short *)(buffer + data_0219eefc);
+        size = *(unsigned short *)(buffer + gCpsReceiveReadOffset);
         if (size == 0) {
-            data_0219eefc = 0;
+            gCpsReceiveReadOffset = 0;
         }
     } while (size == 0);
     *out = size - 2;
-    return data_0219ef24 + data_0219eefc + 2;
+    return gCPS_ReceiveBuffer + gCpsReceiveReadOffset + 2;
 }

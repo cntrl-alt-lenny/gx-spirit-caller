@@ -6,13 +6,14 @@ typedef struct {
     unsigned char cur;
 } BitReader;
 
-typedef struct {
+/* One glyph into one tile, at (x, y) from its corner. */
+typedef struct GlyphTile {
     u8 *dst;
     u8 *src;
     int x, y, w, h;
     int stride, bits, bpp;
     u32 base;
-} Args;
+} GlyphTile;
 
 extern int NNSi_G2dBitReaderRead(BitReader *s, int n);
 
@@ -23,7 +24,7 @@ static inline void BitReader_Init(BitReader *r, u8 *src) {
 }
 
 /* Draw one 8x8 tile's worth of a packed glyph into a 4bpp or 8bpp tile. */
-void LetterChar(Args *a) {
+void LetterChar(GlyphTile *a) {
     int x = a->x;
     int y = a->y;
     u32 left, right;

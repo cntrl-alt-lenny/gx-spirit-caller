@@ -1,11 +1,10 @@
-typedef long long s64;
-struct M43 {
-    int m[12];
-};
+#include "game/object3d.h"
 
-void MTX_Concat43(struct M43 *left, struct M43 *right, struct M43 *out) {
-    struct M43 tmp;
-    struct M43 *dst = out;
+typedef long long s64;
+
+void MTX_Concat43(Matrix43 *left, Matrix43 *right, Matrix43 *out) {
+    Matrix43 tmp;
+    Matrix43 *dst = out;
     int x, y, z;
     int bx, by, bz;
 

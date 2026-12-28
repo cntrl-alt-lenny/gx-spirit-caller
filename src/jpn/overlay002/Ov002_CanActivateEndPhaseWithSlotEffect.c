@@ -8,9 +8,10 @@ struct FuncOv0020220cdb0Self {
     } f2;
 };
 
-extern int Ov002_CanActivateWithSourceSlotEffect(struct FuncOv0020220cdb0Self *effect, int arg);
+struct Ov002Effect;
+extern int Ov002_CanActivateWithSourceSlotEffect(struct FuncOv0020220cdb0Self *effect, struct Ov002Effect *arg);
 
-int Ov002_CanActivateEndPhaseWithSlotEffect(struct FuncOv0020220cdb0Self *self, int arg) {
+int Ov002_CanActivateEndPhaseWithSlotEffect(struct FuncOv0020220cdb0Self *self, struct Ov002Effect *arg) {
     if (self->f2.tag6 != 5) return 1;
     return Ov002_CanActivateWithSourceSlotEffect(self, arg);
 }

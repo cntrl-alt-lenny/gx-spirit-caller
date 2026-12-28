@@ -13,8 +13,8 @@ int Ov004_ReadConsolesPacket(void) {
         gSharedState.opponentLevel = scene->opponent.level;
         gSharedState.nameLanguages[1] = scene->opponent.nameLanguage;
         gSharedState.opponentLooks = scene->opponent.looks;
-        strcpy(data_02104c94, scene->opponent.name);
-        scene->opponent.lastMet = func_02007218();
+        strcpy(gSharedState_Player1Name, scene->opponent.name);
+        scene->opponent.lastMet = Save_NextLastMetNumber();
         gOv004_Scene.isOpponentKnown = 1;
         break;
     case PACKET_ACCEPT:
@@ -26,8 +26,8 @@ int Ov004_ReadConsolesPacket(void) {
             gSharedState.opponentLevel = scene->opponent.level;
             gSharedState.nameLanguages[0] = scene->opponent.nameLanguage;
             gSharedState.opponentLooks = scene->opponent.looks;
-            strcpy(data_02104c7a[0], scene->opponent.name);
-            scene->opponent.lastMet = func_02007218();
+            strcpy(gSharedState_PlayerNames[0], scene->opponent.name);
+            scene->opponent.lastMet = Save_NextLastMetNumber();
             scene->friendsChanged = 1;
             gOv004_Scene.answer = ANSWER_YES;
         }

@@ -36,23 +36,15 @@
  * See `Ov002_CanActivateNeedleCeiling.c` for the recipe rationale.
  */
 
-struct Func02200650F2 {
-    unsigned short bit0 : 1;
-    unsigned short rest : 15;
-};
+#include "game/ov002_effect.h"
 
-struct Func02200650Self {
-    unsigned short pad0;
-    struct Func02200650F2 f2;
-};
+extern int Ov002_CountFittingSlotsOf(Ov002Effect *effect, int player);
 
-extern int Ov002_CountFittingSlotsOf(struct Func02200650Self *effect, unsigned int player);
-
-int Ov002_CanActivateTwoProngedAttack(struct Func02200650Self *self) {
-    int n = Ov002_CountFittingSlotsOf(self, self->f2.bit0);
+int Ov002_CanActivateTwoProngedAttack(Ov002Effect *self) {
+    int n = Ov002_CountFittingSlotsOf(self, self->player);
     if (n < 2) return 0;
     {
-        int m = Ov002_CountFittingSlotsOf(self, 1 - self->f2.bit0);
+        int m = Ov002_CountFittingSlotsOf(self, 1 - self->player);
         return m < 1 ? 0 : 2;
     }
 }

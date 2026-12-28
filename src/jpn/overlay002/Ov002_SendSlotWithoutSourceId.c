@@ -1,15 +1,15 @@
-#include "game/ov002_areas.h"
+#include "../game/ov002_chain.h"
 
-/* Ov002_SendSlotWithoutSourceId: test bit (arg2 + arg1*16) of arg0's type-14 mask while its
- * +0 word is temporarily zeroed (restored after). */
-#include "ov002_core.h"
-extern int Ov002_MoveSlotsByEffect(int a, int mask, int kind, int flags);
-int Ov002_SendSlotWithoutSourceId(void *arg0, int arg1, int arg2) {
-    int mask = 1 << (arg2 + arg1 * 16);
-    u16 saved = *(u16 *)arg0;
+extern u32 Ov002_MoveSlotsByEffect(Ov002Effect *arg, u32 mask, int kind, int flags);
+
+/* Like Ov002_SendSlotToGrave, but the effect's card id (a halfword) reads 0 during the call. */
+int Ov002_SendSlotWithoutSourceId(Ov002Effect *effect, int player, int slot) {
+    u32 mask = 1 << (slot + player * 16);
+    u16 saved = effect->id;
     int r;
-    *(u16 *)arg0 = 0;
-    r = (Ov002_MoveSlotsByEffect((int)arg0, mask, GRAVE, 0) & mask) != 0;
-    *(u16 *)arg0 = saved;
+
+    effect->id = 0;
+    r = (Ov002_MoveSlotsByEffect(effect, mask, GRAVE, 0) & mask) != 0;
+    effect->id = saved;
     return r;
 }

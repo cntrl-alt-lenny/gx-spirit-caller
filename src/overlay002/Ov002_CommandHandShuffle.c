@@ -1,8 +1,8 @@
 #include "game/ov002_command.h"
 
-extern char data_ov002_022cf288[];
+extern char gOv002_Duel_PlayerFlags[];
 
-extern int func_ov002_021c3d84(int player);
+extern int Ov002_ShuffleClosedHand(int player);
 extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
 extern int Ov002_IsScreenCommandBusy(int screen);
 
@@ -16,10 +16,10 @@ void Ov002_CommandHandShuffle(void) {
             return;
         }
         DUEL.randomSeed = seed;
-        if (func_ov002_021c3d84(player) != 0) {
+        if (Ov002_ShuffleClosedHand(player) != 0) {
             Ov002_StartScreenCommand(0x10, player, 0, 0);
         }
-        *(u32 *)(data_ov002_022cf288 + (player & 1) * (int)sizeof(Ov002Player)) &= ~4;
+        *(u32 *)(gOv002_Duel_PlayerFlags + (player & 1) * (int)sizeof(Ov002Player)) &= ~4;
         COMMAND_QUEUE.step++;
         break;
     case 1:

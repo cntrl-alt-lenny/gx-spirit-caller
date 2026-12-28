@@ -9,4 +9,4 @@ typedef struct {
                           * consumer anywhere touches this range. */
 } Data021aa0d0;  /* sizeof == 0x60 */
 
-Data021aa0d0 data_021a9ff0;
+Data021aa0d0 gRuntimeStdoutMutex;

@@ -1,17 +1,15 @@
-#include "game/ov002_areas.h"
+#include "game/ov002_battle.h"
 
-/* Ov002_GetBattlePositionAt: area dispatcher. area in [11,15] -> 0. Otherwise if
- * (area+index) <= 10, read a u16 from the per-player cf1a2 table at
- * (area+index)*0x14. Else pick between cd4b8/cd4cc based on whether
- * (player, area) match the cd3f4 globals, and read u16 field +6. */
-extern int gOv002_Battle[];
-extern unsigned short gOv002_SavedBattleSlots[];
-extern unsigned short gOv002_SavedTargetSlot[];
-extern unsigned short data_ov002_022cf1a2[];
+/* gOv002_Battle.savedSlots[0] and [1]. */
+extern Ov002Slot gOv002_SavedBattleSlots[];
+extern Ov002Slot gOv002_SavedTargetSlot[];
 
+/* The battle position of the card at a place: 0 off the field. For a field place (area + index)
+ * past the Field Spell it is that of one of the two saved battle slots. */
 int Ov002_GetBattlePositionAt(int player, int area, int index) {
-    int sum;
-    unsigned short *p;
+    int slot;
+    Ov002Slot *saved;
+
     switch (area) {
     case HAND:
     case EXTRA_DECK:
@@ -20,13 +18,14 @@ int Ov002_GetBattlePositionAt(int player, int area, int index) {
     case REMOVED:
         return 0;
     }
-    sum = area + index;
-    if (sum > FIELD_SLOT) {
-        if (player == gOv002_Battle[0] && area == gOv002_Battle[7])
-            p = gOv002_SavedBattleSlots;
-        else
-            p = gOv002_SavedTargetSlot;
-        return *(unsigned short *)((char *)p + 6);
+    slot = area + index;
+    if (slot > FIELD_SLOT) {
+        if (player == BATTLE.player && area == BATTLE.slot) {
+            saved = gOv002_SavedBattleSlots;
+        } else {
+            saved = gOv002_SavedTargetSlot;
+        }
+        return saved->battlePosition;
     }
-    return *(unsigned short *)((char *)data_ov002_022cf1a2 + (player & 1) * 0x868 + sum * 0x14);
+    return SLOT(player, slot).battlePosition;
 }

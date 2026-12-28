@@ -1,22 +1,11 @@
-extern char *GetSystemWork(void);
+#include "../game/system_calls.h"
 
-int SysWork_IsSecondShipDue(int arg) {
-    char *state;
-    unsigned int bit11;
-    unsigned int byte2;
+/* The second ship comes on weekday 6, with the same points as the first one. */
+int SysWork_IsSecondShipDue(int weekday) {
+    SavedSystem *system = SAVED_SYSTEM();
 
-    state = GetSystemWork();
-    bit11 = ((unsigned int)(*(int *)(state + 0x8f8)) << 20) >> 31;
-    if (!bit11) {
-        goto zero;
-    }
-    byte2 = ((unsigned int)(*(int *)(state + 0x8e4)) << 8) >> 24;
-    if (byte2 < 0xf) {
-        goto zero;
-    }
-    if (arg == 6) {
+    if (system->secondShipEnabled && system->shipPoints >= SHIP_POINTS_DUE && weekday == 6) {
         return 1;
     }
-zero:
     return 0;
 }

@@ -13,18 +13,19 @@ typedef struct { char pad[8]; Node *head; } List;
 typedef struct { int active; char pad4[6]; u16 time; } Cache;
 typedef struct { char pad[4]; u16 active; char pad6[0x26]; int time; int pad30; void *arg; } Entry;
 typedef struct { char pad[0x3c]; int a; void *b; int pad44; int c; void *d; char pad50[0x14]; } State;
-extern int data_0219ef10, data_0219eed8, data_0219eedc;
-extern u32 data_0219eef8;
-extern State data_0219eff0;
-extern char data_0219f3b8[], data_0219f238[];
-extern Cache data_0219ef90[8];
+extern int gCPS_StopMaintenance, data_0219eed8, gCpsStartMode;
+extern u32 gGatewayIpAddress;
+extern State gCpsMaintenanceSocket;
+extern char gCpsMaintenanceReceiveBuffer[], gCpsMaintenanceSendBuffer[];
+extern Cache gArpCache[8];
 extern List gOsThreadInfo;
-extern Entry data_0219f538[8];
-extern int (*data_0219ef14)(void);
-extern void (*data_0219ef08)(void);
+extern Entry gIpFragments[8];
+extern int (*gCpsLinkIsOnFunc)(void);
+extern void (*gCpsScavengerCallback)(void);
 extern void (*gCpsFree)(void *);
-extern void CPS_SocRegister(int v);
-extern void OS_Sleep(int delay);
+struct CpsSocket;
+extern void CPS_SocRegister(struct CpsSocket *socket);
+extern void OS_Sleep(unsigned int delay);
 extern void set_fixed_ip(void);
 extern int dhcp_discover_server(void);
 extern int dhcp_request_server(unsigned int *out, int mode);
@@ -40,13 +41,13 @@ void CPS_RunNetworkMaintenance(void) {
     Cache *cache;
     Node *node;
     Entry *entry;
-    data_0219ef10 = 0;
-    MI_CpuFill8(&data_0219eff0, 0, 0x64);
-    data_0219eff0.a = 0x180;
-    data_0219eff0.b = data_0219f3b8;
-    data_0219eff0.c = 0x180;
-    data_0219eff0.d = data_0219f238;
-    CPS_SocRegister((int)&data_0219eff0);
+    gCPS_StopMaintenance = 0;
+    MI_CpuFill8(&gCpsMaintenanceSocket, 0, 0x64);
+    gCpsMaintenanceSocket.a = 0x180;
+    gCpsMaintenanceSocket.b = gCpsMaintenanceReceiveBuffer;
+    gCpsMaintenanceSocket.c = 0x180;
+    gCpsMaintenanceSocket.d = gCpsMaintenanceSendBuffer;
+    CPS_SocRegister((struct CpsSocket *)&gCpsMaintenanceSocket);
     arp = 1;
     first = 1;
     countdown = 1;
@@ -54,11 +55,11 @@ void CPS_RunNetworkMaintenance(void) {
     state = 0;
     for (;;) {
         OS_Sleep(1000);
-        if (data_0219ef10) break;
+        if (gCPS_StopMaintenance) break;
         now = OS_GetTick() >> 16;
-        if (data_0219ef14()) {
+        if (gCpsLinkIsOnFunc()) {
             if (--countdown == 0) {
-                if (data_0219eedc & 1) {
+                if (gCpsStartMode & 1) {
                     if (state == 0) {
                         set_fixed_ip();
                         state = 1;
@@ -99,14 +100,14 @@ void CPS_RunNetworkMaintenance(void) {
             countdown = 1;
             arp = 1;
         }
-        for (i = 0, cache = data_0219ef90; i < 8; cache++, i++) {
+        for (i = 0, cache = gArpCache; i < 8; cache++, i++) {
             if (cache->active) {
                 if ((short)(now - cache->time) > 957) cache->active = 0;
             }
         }
-        if (data_0219eef8) {
+        if (gGatewayIpAddress) {
             if (--arp == 0) {
-                send_arprequest(data_0219eef8);
+                send_arprequest(gGatewayIpAddress);
                 arp = 105;
             }
         }
@@ -129,16 +130,16 @@ void CPS_RunNetworkMaintenance(void) {
                 }
             }
         }
-        for (i = 0, entry = data_0219f538; i < 8; entry++, i++) {
+        for (i = 0, entry = gIpFragments; i < 8; entry++, i++) {
             if (entry->active && (int)(now - entry->time) > 239) {
                 gCpsFree(entry->arg);
                 entry->active = 0;
             }
         }
         CPSi_SslPeriodical(now);
-        if (data_0219ef08) data_0219ef08();
+        if (gCpsScavengerCallback) gCpsScavengerCallback();
     }
-    if (!(data_0219eedc & 1) && state != 3) dhcp_release_server();
+    if (!(gCpsStartMode & 1) && state != 3) dhcp_release_server();
     CPS_SocUnRegister();
 }
 

@@ -7,7 +7,7 @@
  * menus, the scripts and the fades.
  *
  * Here the main engine has the lower screen. The files are in /MyRoom; the table of scenes in main
- * (data_020c4204) calls the scene "ROOM". The code can also show a map (VIEW_MAP, files in /map),
+ * (gSceneTable) calls the scene "ROOM". The code can also show a map (VIEW_MAP, files in /map),
  * but nothing sets that view. */
 #ifndef GAME_OV012_CORE_H_
 #define GAME_OV012_CORE_H_
@@ -112,7 +112,7 @@ typedef struct {
     void *hitMap;                   /* the file */
     void *highlight;                /* 0x184: a picture for the next vertical blank */
     char pad188[8];
-    char unk190[0xc8];              /* for func_ov000_021aaec4 */
+    char unk190[0xc8];              /* for Ov000_ResetOwnerAndFreePath */
     Camera camera;                  /* 0x258 */
     Camera camera2;                 /* 0x3a0 */
     CurvePath *cameraPath;         /* 0x4e8 */
@@ -237,6 +237,6 @@ extern u8 *GraphicsFile_GetBackgroundTiles(void *file);           /* the tiles o
 /* Random numbers */
 extern struct {
     unsigned long long state, multiplier, increment;
-} data_02102c64;
+} gRandom;
 
 #endif /* GAME_OV012_CORE_H_ */

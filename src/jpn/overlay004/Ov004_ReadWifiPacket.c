@@ -36,8 +36,8 @@ int Ov004_ReadWifiPacket(void) {
         Ov004_TakeOpponentData(1, (char *)&packet);
         gOv004_Scene.isOpponentKnown = 1;
         if (scene->screen != SCREEN_LIST) {
-            Ov004_OpenPanel(0);
-            Ov004_OpenPanel(1);
+            Ov004_OpenPanel(PLAYER_SELF);
+            Ov004_OpenPanel(PLAYER_OPPONENT);
         }
         PLAY_SOUND(SOUND_CONNECTED);
         Ov004_SendPlayerDataWifi(PACKET_ACCEPT);
@@ -50,8 +50,8 @@ int Ov004_ReadWifiPacket(void) {
         Ov004_TakeOpponentData(0, (char *)&packet);
         gOv004_Scene.isOpponentKnown = 1;
         if (scene->screen != SCREEN_LIST) {
-            Ov004_OpenPanel(0);
-            Ov004_OpenPanel(1);
+            Ov004_OpenPanel(PLAYER_SELF);
+            Ov004_OpenPanel(PLAYER_OPPONENT);
         }
         PLAY_SOUND(SOUND_CONNECTED);
         Ov004_SendDeck(PACKET_DECK);
@@ -74,6 +74,7 @@ int Ov004_ReadWifiPacket(void) {
         gSharedState.random = *(u16 *)packet.data;
         packet.command = PACKET_RANDOM_ANSWER;
         Link_Send(CHANNEL_MENU, &packet, 2);
+        /* fall through: from here both consoles go on the same way */
     case PACKET_RANDOM_ANSWER:
         if (scene->screen == SCREEN_MENU || Ov004_IsMatchRunning()) {
             scene->answer = ANSWER_YES;

@@ -1,20 +1,26 @@
+#include <nitro/fs_inner.h>
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
+#include "game/file_system.h"
 
-void FSi_ReleaseCommand(void *self, int param2) {
-    int irqState = OS_DisableIrq();
-    void *f0 = *(void **)((char *)self + 0x0);
-    void *f4 = *(void **)((char *)self + 0x4);
-    if (f0 != 0) {
-        *(void **)((char *)f0 + 0x4) = f4;
+/* Takes a file out of its archive's queue, stores the result and wakes who waits for it. */
+void FSi_ReleaseCommand(void *file, int result) {
+    int irq = OS_DisableIrq();
+    FsFile *self = file;
+    FsFile *prev = self->prev;
+    FsFile *next = self->next;
+
+    if (prev != 0) {
+        prev->next = next;
     }
-    if (f4 != 0) {
-        *(void **)((char *)f4 + 0x0) = f0;
+    if (next != 0) {
+        next->prev = prev;
     }
-    *(void **)((char *)self + 0x0) = 0;
-    *(void **)((char *)self + 0x4) = *(void **)((char *)self + 0x0);
-    *(int *)((char *)self + 0xc) &= ~0x4f;
-    *(int *)((char *)self + 0x14) = param2;
-    OS_WakeupThread((char *)self + 0x18);
-    OS_RestoreIrq(irqState);
+    self->prev = 0;
+    self->next = self->prev;
+    self->flags &=
+        ~(FS_FILE_BUSY | FS_FILE_CANCEL | FS_FILE_SYNC | FS_FILE_RUNNING | FS_FILE_TURN);
+    self->result = result;
+    OS_WakeupThread(&self->queue);
+    OS_RestoreIrq(irq);
 }

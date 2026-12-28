@@ -114,12 +114,12 @@ void Ov004_OpenUpperScreen(void) {
     char *text;
     char *tiles;
 
-    func_0208cf58();
-    func_0208cf44();
-    func_0208cf20();
-    func_0208cefc();
-    func_0208cee8();
-    func_0208ced4();
+    Vram_ResetBgBanks();
+    Vram_ResetObjBanks();
+    Vram_ResetBgExtPaletteBanks();
+    Vram_ResetObjExtPaletteBanks();
+    Vram_ResetTextureBanks();
+    Vram_ResetTexturePaletteBanks();
     GX_SetBankForBG(VRAM_B);
     GX_SetBankForOBJ(VRAM_A);
     GX_SetBankForBGExtPltt(VRAM_G);
@@ -259,7 +259,7 @@ int func_ov004_021cab44(void) {
     Screen_Reset();
     GX_SetBankForLCDC(VRAM_ALL_BANKS);
     MIi_CpuClearFast(0, ALL_VRAM, ALL_VRAM_SIZE);
-    func_0208cc90();
+    GX_DisableBankForLCDC();
     MIi_CpuClearFast(OAM_HIDDEN, MAIN_OAM, OAM_SIZE);
     MIi_CpuClearFast(OAM_HIDDEN, SUB_OAM, OAM_SIZE);
     MIi_CpuClearFast(0, BG_PALETTE(0), PALETTES_SIZE);
@@ -291,11 +291,11 @@ int func_ov004_021cab44(void) {
     GX_DispOn();
     REG_DB_DISPCNT |= DISPLAY_ON;
     Ov004_DoNothing();
-    func_0201e7e0();
+    Sprite_DoNothing();
     SpriteList_Create(ENGINE_MAIN);
     SpriteList_Create(ENGINE_SUB);
     Save_ReadFriends(gOv004_Scene.friends);
-    func_0208e2f4(&REG_DB_BLDCNT, PLANE_BG2 | PLANE_BG3 | PLANE_OBJ, -16);
+    G2x_SetPlaneBrightness(&REG_DB_BLDCNT, PLANE_BG2 | PLANE_BG3 | PLANE_OBJ, -16);
     GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, 0);
     switch (Wireless_GetActivity()) {
     case LINK_DUEL:
@@ -329,7 +329,7 @@ int func_ov004_021cab44(void) {
 }
 
 /* The second step: which screen comes first, after a duel or a visit to the trunk. */
-int func_ov004_021caedc(void) {
+int Ov004_ChooseFirstScreen(void) {
     ConnectScene *scene = &gOv004_Scene;
 
     if (Wireless_IsConnected() != 0) {
@@ -347,7 +347,7 @@ int func_ov004_021caedc(void) {
                 u32 count;
                 int player;
                 u32 i;
-                Deck *deck = data_02104cf8;
+                Deck *deck = gDuelDecks;
 
                 for (player = 0; player < PLAYERS; player++) {
                     count = deck->count;
@@ -487,8 +487,8 @@ int func_ov004_021cb290(void) {
     u32 i;
     Deck *deck;
 
-    func_0208e2f4(&REG_BLDCNT, WINDOW_0_MASK, -16);
-    func_0208e2f4(&REG_DB_BLDCNT, WINDOW_0_MASK, -16);
+    G2x_SetPlaneBrightness(&REG_BLDCNT, WINDOW_0_MASK, -16);
+    G2x_SetPlaneBrightness(&REG_DB_BLDCNT, WINDOW_0_MASK, -16);
     GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, 0);
     GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, 0);
     Ov004_FreeSprites(&gOv004_Scene.sprites);
@@ -537,7 +537,7 @@ int func_ov004_021cb290(void) {
         }
         return 0;
     case SCREEN_TRUNK:
-        deck = data_02104cf8;
+        deck = gDuelDecks;
         for (player = 0; player < PLAYERS; player++) {
             deck->count = scene->cardCount[player];
             for (i = 0; i < deck->count; i++) {

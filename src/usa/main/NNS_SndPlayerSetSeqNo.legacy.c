@@ -1,11 +1,11 @@
-struct W {
-    void *inner;
-};
+#include "game/library_objects.h"
 
-void NNS_SndPlayerSetSeqNo(struct W *w, unsigned short v) {
-    void *p = w->inner;
-    if (p) {
-        *(unsigned short *)((char *)p + 0x34) = 1;
-        *(unsigned short *)((char *)w->inner + 0x38) = v;
+/* Notes on the player that it plays sequence seqNo. */
+void NNS_SndPlayerSetSeqNo(SndHandle *handle, int seqNo) {
+    SndSeqPlayer *player = handle->player;
+
+    if (player) {
+        player->seqType = 1;
+        handle->player->seqNo = seqNo;
     }
 }

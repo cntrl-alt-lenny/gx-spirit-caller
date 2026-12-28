@@ -1,7 +1,7 @@
 #include "../game/ov002_ai.h"
 
-extern int Ov002_EffectFitsSlot(void *effect, int player, int slot);
-extern int Card_GetLevel(unsigned int id);
+extern int Ov002_EffectFitsSlot(Ov002Effect *effect, int player, int slot);
+extern unsigned int Card_GetLevel(int id);
 
 int Ov002_AiUsesSpiritualEarthArtKurogane(Ov002Effect *effect) {
     int i;
@@ -12,7 +12,7 @@ int Ov002_AiUsesSpiritualEarthArtKurogane(Ov002Effect *effect) {
             unsigned int side = (effect->player) & 1;
             unsigned int flags = DUEL.players[side].slots[i].flags;
             if (((flags >> 22) & 1) + ((flags >> 23) & 1)) {
-                if (Card_GetLevel(DUEL.players[side].slots[i].card.id) <= 4) {
+                if ((int)Card_GetLevel(DUEL.players[side].slots[i].card.id) <= 4) {
                     return 1;
                 }
             }

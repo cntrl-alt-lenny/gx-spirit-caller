@@ -1,11 +1,11 @@
 #include "game/graphics_file.h"
 
-extern int data_02191e30[2];
+extern int gLayerSpriteMappings[2];
 
 int Layer_GetSpriteMapping(int layer) {
     switch (layer) {
-    case LAYER_OBJ: return data_02191e30[0];
-    case LAYER_DB_OBJ: return data_02191e30[1];
+    case LAYER_OBJ: return gLayerSpriteMappings[0];
+    case LAYER_DB_OBJ: return gLayerSpriteMappings[1];
     }
     return 0;
 }

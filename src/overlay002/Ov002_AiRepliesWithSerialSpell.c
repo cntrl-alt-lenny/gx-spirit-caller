@@ -1,7 +1,7 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
 
-extern u8 data_ov002_022cf178[];
+extern u8 gOv002_HandCounts[];
 
 int Ov002_AiRepliesWithSerialSpell(Ov002Effect *effect, Ov002Effect *previous) {
     u32 opponent;
@@ -14,7 +14,7 @@ int Ov002_AiRepliesWithSerialSpell(Ov002Effect *effect, Ov002Effect *previous) {
         return 1;
     case DELINQUENT_DUO:
         opponent = (1 - effect->player) & 1;
-        return *(u32 *)(data_ov002_022cf178 + opponent * (int)sizeof(Ov002Player)) >= 4;
+        return *(u32 *)(gOv002_HandCounts + opponent * (int)sizeof(Ov002Player)) >= 4;
     default:
         return 0;
     }

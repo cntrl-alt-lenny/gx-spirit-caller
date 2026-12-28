@@ -2,7 +2,7 @@
 #include "../game/ov002_view.h"
 
 struct Point { int x, y; };
-extern int data_ov002_022cd65c[];
+extern int gOv002_DuelInfo[];
 extern void Ov002_GetHandCardPosition(struct Point *out, Ov002HandView *hand, int index);
 
 int Ov002_GetHandIndexAtX(Ov002HandView *hand, int x) {
@@ -12,7 +12,7 @@ int Ov002_GetHandIndexAtX(Ov002HandView *hand, int x) {
 
     Ov002_GetHandCardPosition(&p, hand, first);
     firstPosition = p;
-    if (hand->player == (data_ov002_022cd65c[1] ^ 1)) {
+    if (hand->player == (gOv002_DuelInfo[1] ^ 1)) {
         offset = -(x - (firstPosition.x + 11));
         index = offset / 22;
     } else {

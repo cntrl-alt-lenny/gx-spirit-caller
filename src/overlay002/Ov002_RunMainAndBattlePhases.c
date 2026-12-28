@@ -2,7 +2,7 @@
 #include "game/card_ids.h"
 
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern void Ov002_QueueCommand(u16 command, u16, u16, u16);
+extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern int Ov002_AiRunMainAndBattleStep(void);
 extern void Ov002_StartLocalSelection(int kind);
 extern int Ov002_CanStillEnterBattlePhase(int player);
@@ -11,7 +11,7 @@ extern int Ov002_AskForPhase(int phases);
 extern void Ov002_ShowPrompt(int player, int text);
 extern int Ov002_IsBattlePhaseSkipped(int player);
 extern void Ov002_RecordEvent(int event, u32 details);
-extern int Ov002_RunBattleStep(int);
+extern int Ov002_RunBattleStep(int a);
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
 

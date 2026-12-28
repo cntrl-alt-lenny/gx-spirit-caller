@@ -2,7 +2,7 @@
 
 extern int Ov002_AiCompareBoards(int player);
 extern int Ov002_FindExtremeMonsterStat(Ov002Effect *, unsigned short *out);
-extern int func_ov002_021c1d64(Ov002Effect *, int, int);
+extern int Ov002_IsSlotUnaffectedByEffect(Ov002Effect *, int, int);
 
 int Ov002_AiShouldRemoveSelectedMonster(Ov002Effect *effect) {
     unsigned short local;
@@ -19,5 +19,5 @@ int Ov002_AiShouldRemoveSelectedMonster(Ov002Effect *effect) {
         return 0;
     }
     hi = (local >> 8) & 0xff;
-    return func_ov002_021c1d64(effect, lo, hi) == 0;
+    return Ov002_IsSlotUnaffectedByEffect(effect, lo, hi) == 0;
 }

@@ -1,10 +1,12 @@
-#include "game/ov002_areas.h"
-#include "ov002_core.h"
-void Ov002_ListCardsForAncientTelescope(int player, int unused1, int unused2) {
+#include "game/ov002_effect_steps.h"
+
+/* Up to five cards from the top of the other player's Deck. */
+void Ov002_ListCardsForAncientTelescope(int player, int unusedEffectId, int unusedFilter) {
     int i = 0;
-    int p = 1 - player;
-    char *base = (char *)data_ov002_022cf16c + (p & 1) * 0x868;
-    for (; (unsigned int)i < *(unsigned int *)(base + 0x10) && i < 5; i++) {
-        Ov002_AddToCardList(p, DECK, i);
+    int opponent = 1 - player;
+    Ov002Player *row = &DUEL.players[opponent & 1];
+
+    for (; (u32)i < row->deckCount && i < 5; i++) {
+        Ov002_AddToCardList(opponent, DECK, i);
     }
 }

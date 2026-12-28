@@ -1,25 +1,25 @@
-#include "game/ov002_duel.h"
+#include "game/ov002_effect_steps.h"
+#include "game/ov002_effects.h"
 
-struct Self { u16 id; u16 side:1, slot:5, rest:10; u16 pad:6, value:9, tail:1; };
-struct Node;
-struct node;
+extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
 
-extern int Ov002_IsTargetStillThere(struct Node *self, int idx, int *out);
-extern u16 Ov002_GetTargetSlot(struct node *arg0, int arg1);
-extern int Ov002_EffectStillFitsSlot(int effect, int player, int slot);
-extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
-        unsigned short value);
-int Ov002_ResolveMaskOfDispel(struct Self *self) {
-    unsigned int slot, side;
-    slot = self->slot;
-    side = self->side;
-    if (self->value != data_ov002_022cf16c.players[side & 1].slots[slot].card.index * 2 + data_ov002_022cf16c.players[side & 1].slots[slot].card.player) return 0;
-    if (Ov002_IsTargetStillThere((struct Node *)self, 0, 0) != 0) {
-        unsigned int packed = Ov002_GetTargetSlot((struct node *)self, 0);
-        int lo = packed & 0xff;
-        int hi = ((u16)packed >> 8) & 0xff;
-        if (Ov002_EffectStillFitsSlot((int)self, lo, hi) != 0) {
-            Ov002_QueueAddSlotEffect(lo, hi, (u16)((u8)self->side | ((u8)self->slot << 8)), 6, 0);
+/* Links the target to this card, if this card is still in its slot. */
+int Ov002_ResolveMaskOfDispel(Ov002Effect *effect) {
+    u32 slot, player;
+
+    slot = effect->slot;
+    player = effect->player;
+    if (effect->copy != COPY(DUEL.players[player & 1].slots[slot].card)) {
+        return 0;
+    }
+    if (Ov002_IsTargetStillThere(effect, 0, 0) != 0) {
+        u32 target = Ov002_GetTargetSlot(effect, 0);
+        int targetPlayer = target & 0xff;
+        int targetSlot = ((u16)target >> 8) & 0xff;
+
+        if (Ov002_EffectStillFitsSlot(effect, targetPlayer, targetSlot) != 0) {
+            Ov002_QueueAddSlotEffect(targetPlayer, targetSlot,
+                    (u16)((u8)effect->player | ((u8)effect->slot << 8)), FIRST_LINK_KIND, 0);
             return 0;
         }
     }

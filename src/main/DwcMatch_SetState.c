@@ -1,10 +1,9 @@
-typedef struct {
-    char _pad[0x1a0];
-    int field_1a0;
-} ov000_obj_144_t;
+/* DwcMatch_SetState: set the state of the match part (all values: DWC_STATE_ in
+ * game/dwc_match.h). */
+#include "game/dwc_session.h"
 
-extern ov000_obj_144_t *data_0219dc88;
+extern DwcMatchWork *gDwcMatchWork;
 
 void DwcMatch_SetState(int state) {
-    data_0219dc88->field_1a0 = state;
+    gDwcMatchWork->state = state;
 }

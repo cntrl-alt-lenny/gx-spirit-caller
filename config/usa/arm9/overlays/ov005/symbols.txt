@@ -156,7 +156,7 @@ data_ov005_021b1917 kind:data(any) addr:0x021b1917 ambiguous
 gOv005_PathBottanNcgr kind:data(any) addr:0x021b191c
 gOv005_PathBottanNclr kind:data(any) addr:0x021b1930
 gOv005_KeyboardButtons kind:data(any) addr:0x021b1944
-data_ov005_021b1976 kind:data(any) addr:0x021b1976
+gOv005_KeyboardCommandButtons kind:data(any) addr:0x021b1976
 gOv005_KanjiPageEdge kind:data(any) addr:0x021b19a8
 gOv005_KanjiPageBack kind:data(any) addr:0x021b19b2
 gOv005_KanaOfKeys kind:data(any) addr:0x021b19bc

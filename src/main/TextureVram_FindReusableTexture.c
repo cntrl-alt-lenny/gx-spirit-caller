@@ -23,10 +23,10 @@ typedef struct {
     unsigned int count;
 } Table_0200fb18;
 
-extern Table_0200fb18 data_0218cbc8;
+extern Table_0200fb18 gTextureVram;
 
 Node_0200fb18 *TextureVram_FindReusableTexture(Query_0200fb18 *query) {
-    Table_0200fb18 *table = &data_0218cbc8;
+    Table_0200fb18 *table = &gTextureVram;
     Node_0200fb18 *node;
     unsigned int i;
 

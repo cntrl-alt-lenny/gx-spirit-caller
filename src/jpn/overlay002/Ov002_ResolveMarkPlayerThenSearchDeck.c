@@ -1,9 +1,9 @@
 #include "../game/ov002_effect_steps.h"
 
-extern void Ov002_AddPlayerEffect(int player, int, int, int);
-extern int Ov002_ResolveAddDeckChoiceToHand(Ov002Effect *effect, int);
+extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
+extern int Ov002_ResolveAddDeckChoiceToHand(Ov002Effect *effect, Ov002Effect *unusedPrevious);
 
-int Ov002_ResolveMarkPlayerThenSearchDeck(Ov002Effect *effect, int previous) {
+int Ov002_ResolveMarkPlayerThenSearchDeck(Ov002Effect *effect, Ov002Effect *previous) {
     int side = effect->player;
     int idx = effect->slot;
     int key = effect->copy;

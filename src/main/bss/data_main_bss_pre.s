@@ -3,12 +3,12 @@
 
         .bss
 
-        .global data_02102c60
-data_02102c60:
+        .global gSceneCallback
+gSceneCallback:
         .space 0x4
 
-        .global data_02102c64
-data_02102c64:
+        .global gRandom
+gRandom:
         .space 0x18
 
         .global gTextSettings
@@ -19,26 +19,26 @@ gTextSettings:
 gTextState:
         .space 0x34
 
-        .global data_02102cc4
-data_02102cc4:
+        .global gTextCachedGlyphCodes
+gTextCachedGlyphCodes:
         .space 0x40
 
-        .global data_02102d04
-data_02102d04:
+        .global gTextFontSheets
+gTextFontSheets:
         .space 0x4
 
-        .global data_02102d08
-data_02102d08:
+        .global gTextFullWidthFontSheets
+gTextFullWidthFontSheets:
         .space 0x24
 
-        .global data_02102d2c
-data_02102d2c:
+        .global gTextGlyphSheets8
+gTextGlyphSheets8:
         .space 0x8
 
-        .global data_02102d34
-data_02102d34:
+        .global gTextOwnGlyphs10
+gTextOwnGlyphs10:
         .space 0x8
 
-        .global data_02102d3c
-data_02102d3c:
+        .global gOwnGlyphSheets12
+gOwnGlyphSheets12:
         .space 0x8

@@ -1,6 +1,6 @@
 #include "../game/ov002_effect_steps.h"
 
-int func_ov002_0221ff48(Ov002Effect *effect, int unusedPrevious) {
+int Ov002_ResolveApplySelfSlotEffect(Ov002Effect *effect, Ov002Effect *unusedPrevious) {
     u16 side = effect->player;
     u16 idx = effect->slot;
     u16 copy = effect->copy;

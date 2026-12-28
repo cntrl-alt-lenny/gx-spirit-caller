@@ -6,10 +6,10 @@ enum { EFFECT_COUNT = 5 };
 extern struct {
     u32 id;
     int askPlayer;
-} data_ov002_022c8368[EFFECT_COUNT];
+} gOv002_EndPhasePlayerEffects[EFFECT_COUNT];
 
 extern int Ov002_CheckPackedEffectActivation(u32 packed, u16 value, int extra);
-extern int Ov002_FindCopyByCardId(int, u32);
+extern int Ov002_FindCopyByCardId(int a, u32 b);
 extern int Ov002_AskYesNoAboutCard(int question, int copy);
 extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
 extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
@@ -25,9 +25,9 @@ int Ov002_EndPhaseCheckPlayerEffects(u32 turnPlayer) {
             packed = ((turnPlayer << 31) & 0x80000000) |
                      ((EVENT_END_PHASE << 25) | 0x400000 | (NO_EFFECT_SLOT << 16));
             do {
-                id = data_ov002_022c8368[i].id;
+                id = gOv002_EndPhasePlayerEffects[i].id;
                 if (Ov002_CheckPackedEffectActivation(packed | (u16)id, 0, 0)) {
-                    if (PLAYER_TYPE[turnPlayer] == 0 && data_ov002_022c8368[i].askPlayer != 0) {
+                    if (PLAYER_TYPE[turnPlayer] == 0 && gOv002_EndPhasePlayerEffects[i].askPlayer != 0) {
                         Ov002_AskYesNoAboutCard(250, Ov002_FindCopyByCardId(turnPlayer, id));
                     } else {
                         DUEL.dialogResult = 1;
@@ -45,11 +45,11 @@ int Ov002_EndPhaseCheckPlayerEffects(u32 turnPlayer) {
             Ov002_TryTriggerEffect(
                     ((turnPlayer << 31) & 0x80000000) |
                             ((EVENT_END_PHASE << 25) | 0x400000 | (NO_EFFECT_SLOT << 16)) |
-                            (u16)data_ov002_022c8368[index].id,
+                            (u16)gOv002_EndPhasePlayerEffects[index].id,
                     0, 0);
         } else {
             Ov002_QueueRemoveSlotEffect(
-                    turnPlayer, PLAYER_EFFECTS, data_ov002_022c8368[index].id, 0);
+                    turnPlayer, PLAYER_EFFECTS, gOv002_EndPhasePlayerEffects[index].id, 0);
             DUEL.scanIndex++;
         }
         DUEL.scanIndex -= EFFECT_COUNT;

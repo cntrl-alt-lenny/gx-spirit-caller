@@ -17,7 +17,7 @@ int Ov002_CanActivateEffect(void *effect, void *context) {
     if (record->canActivate != 0) {
         int decision;
         EFFECTS.effect = effect;
-        decision = record->canActivate(effect, (int)context);
+        decision = record->canActivate(effect, context);
         EFFECTS.effect = saved;
         if (decision == 0) {
             return 0;

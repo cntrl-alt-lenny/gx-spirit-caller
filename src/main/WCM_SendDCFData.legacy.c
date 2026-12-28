@@ -11,12 +11,13 @@ typedef struct {
     int f24;
 } State;
 
-extern State data_021a0890;
-extern char data_021a0894[], data_021a089c[];
+extern State gWcmCpsifWork;
+extern char gWCM_SendDcfThreadQueue[], gWcmCpsifMutex[];
 extern void WcmCpsifWmCallback(evt_c9f0_t *e);
 extern void func_02094688(const void *src, void *dst, unsigned int size);
-extern int WM_SetDCFData(void (*callback)(evt_c9f0_t *), const void *address, void *data,
-    unsigned int size);
+typedef union WmEvent WmEvent; /* evt_c9f0_t is the start of one */
+typedef void (*WmCallback)(WmEvent *event);
+extern int WM_SetDCFData(WmCallback callback, const void *mac, void *data, unsigned int size);
 
 int WCM_SendDCFData(const void *address, const void *src, int size) {
     int irq;
@@ -27,20 +28,21 @@ int WCM_SendDCFData(const void *address, const void *src, int size) {
         OS_RestoreIrq(irq);
         return -1;
     }
-    OS_LockMutex(data_021a089c);
+    OS_LockMutex(gWcmCpsifMutex);
     b = WCMi_GetSystemWork();
     if (b == 0) {
-        OS_UnlockMutex(data_021a089c);
+        OS_UnlockMutex(gWcmCpsifMutex);
         OS_RestoreIrq(irq);
         return -1;
     }
     if (*(int *)(b + 0x2260) != 9 || b[0x226b] == 1) {
-        OS_UnlockMutex(data_021a089c);
+        OS_UnlockMutex(gWcmCpsifMutex);
         OS_RestoreIrq(irq);
         return -4;
     }
     func_02094688(src, b + 0xf00, size);
-    switch (WM_SetDCFData(WcmCpsifWmCallback, address, b + 0xf00, (unsigned short)size)) {
+    switch (WM_SetDCFData((WmCallback)WcmCpsifWmCallback, address, b + 0xf00,
+        (unsigned short)size)) {
     case 0:
     case 1:
     case 3:
@@ -50,23 +52,23 @@ int WCM_SendDCFData(const void *address, const void *src, int size) {
     case 7:
     case 8:
     default:
-        OS_UnlockMutex(data_021a089c);
+        OS_UnlockMutex(gWcmCpsifMutex);
         OS_RestoreIrq(irq);
         return -5;
     case 2:
         break;
     }
-    OS_SleepThread(data_021a0894);
-    switch (data_021a0890.f24) {
+    OS_SleepThread(gWCM_SendDcfThreadQueue);
+    switch (gWcmCpsifWork.f24) {
     case 0:
         break;
     case 1:
     default:
-        OS_UnlockMutex(data_021a089c);
+        OS_UnlockMutex(gWcmCpsifMutex);
         OS_RestoreIrq(irq);
         return -5;
     }
-    OS_UnlockMutex(data_021a089c);
+    OS_UnlockMutex(gWcmCpsifMutex);
     OS_RestoreIrq(irq);
     return size;
 }

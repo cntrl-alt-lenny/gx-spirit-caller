@@ -1,20 +1,25 @@
 #include <nnsys/fnd.h>
+#include "game/library_objects.h"
 
-extern void *NNS_FndAllocFromFrmHeapEx(void *heap, int requested, int align);
+extern void *NNS_FndAllocFromFrmHeapEx(void *heap, int size, int alignment);
 extern void *NNS_FndGetPrevListObject(void *list, void *object);
 
-void *NNS_SndHeapAlloc(void *self, int size, int param3, int param4, int param5) {
-    int alignedSize = ((size + 0x1f) & ~0x1f) + 0x20;
-    void *block = NNS_FndAllocFromFrmHeapEx(*(void **)self, alignedSize, 0x20);
-    void *ret;
+/* Takes 32-byte aligned memory from a sound heap. dispose, unless NULL, is called when it is
+ * freed. */
+void *NNS_SndHeapAlloc(SndHeap *heap, int size, SndHeapDisposeCallback dispose, int arg1,
+    int arg2) {
+    int blockSize = ((size + 0x1f) & ~0x1f) + sizeof(SndHeapBlock);
+    SndHeapBlock *block = NNS_FndAllocFromFrmHeapEx(heap->frameHeap, blockSize, 0x20);
+    void *section;
+
     if (block == 0) {
         return 0;
     }
-    ret = NNS_FndGetPrevListObject((char *)self + 4, 0);
-    *(int *)((char *)block + 8) = size;
-    *(int *)((char *)block + 0xc) = param3;
-    *(int *)((char *)block + 0x10) = param4;
-    *(int *)((char *)block + 0x14) = param5;
-    NNS_FndAppendListObject(ret, block);
-    return (char *)block + 0x20;
+    section = NNS_FndGetPrevListObject(&heap->sectionList, 0);
+    block->size = size;
+    block->dispose = dispose;
+    block->arg1 = arg1;
+    block->arg2 = arg2;
+    NNS_FndAppendListObject(section, block);
+    return block + 1;
 }

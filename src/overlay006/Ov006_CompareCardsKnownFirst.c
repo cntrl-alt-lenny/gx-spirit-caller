@@ -1,7 +1,7 @@
 #include "game/ov006_core.h"
 
-/* The same, but a card that the player has not seen gives nothing away: it goes behind the others
- * of its frame. */
+/* The same, but a card that the player has not obtained gives nothing away: it goes behind the
+ * others of its frame. */
 int Ov006_CompareCardsKnownFirst(const void *a, const void *b) {
     int seenA;
     int seenB;

@@ -17,9 +17,9 @@ extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
 extern void Ov002_ActivateSelectedFieldCard(int previous);
 extern void Ov002_ActivateSelectedHandMonster(int previous);
 extern void Ov002_StartSelectedFlipSummon(void);
-extern void Ov002_PlaceSelectedSpellOrTrap(int activate, int reply, int previous);
+extern void Ov002_PlaceSelectedSpellOrTrap(int activate, int reply, void *previous);
 extern void Ov002_ChangeSelectedBattlePosition(int action);
-extern void Ov002_ChooseAreaAction(int, int player, int area);
+extern void Ov002_ChooseAreaAction(int unused, int player, int area);
 extern void Ov002_ConfirmSurrender(void);
 extern int Ov002_StartSelectedSummon(int normalOrSet, int special, int options);
 

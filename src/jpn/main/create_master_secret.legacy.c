@@ -1,16 +1,18 @@
-extern void create_ms_sub(void *output, void *src, void *context);
-extern void func_02094688(void *dst, void *src, int n);
+/* Replaces the premaster secret by the master secret: three MD5 results, each with its own label. */
+#include "../game/cps.h"
 
-extern char data_02101e48[];
-extern char data_02101e4c[];
-extern char data_02101e50[];
+extern void create_ms_sub(void *output, char *label, char *ssl);
 
-void create_master_secret(void *ctx) {
-    char buf[0x30];
+extern char gSslMasterSecretLabelA[];
+extern char gSslMasterSecretLabel2[];
+extern char gSslMasterSecretLabelCcc[];
 
-    create_ms_sub(buf + 0x0, data_02101e48, ctx);
-    create_ms_sub(buf + 0x10, data_02101e4c, ctx);
-    create_ms_sub(buf + 0x20, data_02101e50, ctx);
+void create_master_secret(CpsSsl *ssl) {
+    char buf[CPS_SSL_SECRET_SIZE];
 
-    func_02094688(buf, ctx, 0x30);
+    create_ms_sub(buf + 0 * CPS_MD5_SIZE, gSslMasterSecretLabelA, (char *)ssl);
+    create_ms_sub(buf + 1 * CPS_MD5_SIZE, gSslMasterSecretLabel2, (char *)ssl);
+    create_ms_sub(buf + 2 * CPS_MD5_SIZE, gSslMasterSecretLabelCcc, (char *)ssl);
+
+    func_02094688(buf, ssl->masterSecret, CPS_SSL_SECRET_SIZE);
 }

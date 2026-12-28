@@ -1,29 +1,32 @@
 #include <nitro/os_irq.h>
+#include <nitro/os_thread.h>
 
-extern void OSi_EnqueueTail(void *queue, void *item);
-extern void OS_SleepThread(void *x);
-extern char gOsThreadInfo[];
+extern void OSi_EnqueueTail(OSThread *thread, OSMutex *mutex);
+extern void OS_SleepThread(void *queue);
+extern OSThreadInfo gOsThreadInfo;
 
-void OS_LockMutex(char *mutex) {
-    int state;
-    void *owner;
+/* Waits until the mutex is free. The thread that holds it may lock it again: count says how
+ * often. */
+void OS_LockMutex(OSMutex *mutex) {
+    int irq;
+    OSThread *thread;
 
-    state = OS_DisableIrq();
-    owner = *(void **)(gOsThreadInfo + 4);
+    irq = OS_DisableIrq();
+    thread = gOsThreadInfo.current;
     for (;;) {
-        if (*(void **)(mutex + 8) == 0) {
-            *(void **)(mutex + 8) = owner;
-            *(int *)(mutex + 0xc) = *(int *)(mutex + 0xc) + 1;
-            OSi_EnqueueTail(owner, mutex);
+        if (mutex->thread == NULL) {
+            mutex->thread = thread;
+            mutex->count++;
+            OSi_EnqueueTail(thread, mutex);
             break;
         }
-        if (*(void **)(mutex + 8) == owner) {
-            *(int *)(mutex + 0xc) = *(int *)(mutex + 0xc) + 1;
+        if (mutex->thread == thread) {
+            mutex->count++;
             break;
         }
-        *(void **)((char *)owner + 0x84) = mutex;
-        OS_SleepThread(mutex);
-        *(void **)((char *)owner + 0x84) = 0;
+        thread->wantedMutex = mutex;
+        OS_SleepThread(&mutex->waiting);
+        thread->wantedMutex = NULL;
     }
-    OS_RestoreIrq(state);
+    OS_RestoreIrq(irq);
 }

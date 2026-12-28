@@ -1,6 +1,6 @@
 #include "game/ov002_ai.h"
 
-extern int Ov002_CountMonstersWithFilters(unsigned int side, unsigned int, unsigned int);
+extern int Ov002_CountMonstersWithFilters(int side, int x, int y);
 extern int Ov002_AiHasCardInHandOrField(int player, int cardId);
 
 int Ov002_AiUsesBatteryCharger(Ov002Effect *effect) {

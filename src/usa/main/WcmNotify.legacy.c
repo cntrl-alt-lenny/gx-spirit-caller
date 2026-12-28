@@ -6,11 +6,12 @@ typedef struct {
 } GxState;
 
 extern GxState *gWcmWork;
-extern void WcmNotifyEx(int status, int a, int b, int c, int d);
+/* Defined with unsigned short id and result; int here, or the call would narrow them. */
+extern void WcmNotifyEx(int id, int result, int bssDesc, int detail, int line);
 
-void WcmNotify(int a, int b, int c, int d) {
+void WcmNotify(int result, int bssDesc, int detail, int line) {
     short status = gWcmWork->f2280;
 
     gWcmWork->f2280 = 0;
-    WcmNotifyEx(status, a, b, c, d);
+    WcmNotifyEx(status, result, bssDesc, detail, line);
 }

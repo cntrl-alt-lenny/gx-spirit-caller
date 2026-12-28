@@ -19,7 +19,7 @@ int Save_WriteRecipe(int slot, NamedDeck *recipe) {
         lock = OS_GetLockID();
         if (lock != -3) {
             address = RECIPE_ADDRESS(slot);
-            func_0209bfe4((u16)lock);
+            Cartridge_LockBackup((u16)lock);
             if (recipe != 0 && recipe->name[0] != 0) {
                 header[0] = RECIPE_MAGIC;
                 header[1] = Save_GetChecksum(recipe, sizeof(NamedDeck));
@@ -36,7 +36,7 @@ int Save_WriteRecipe(int slot, NamedDeck *recipe) {
                 zero = 0;
                 gSaveState.error |= !writeSaveData(address, &zero, 4);
             }
-            func_0209bfd4(lock & 0xffff);
+            Cartridge_UnlockBackup(lock & 0xffff);
             OS_ReleaseLockID((u32)lock << 16 >> 16);
         }
     }

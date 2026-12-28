@@ -10,6 +10,6 @@
 
         .bss
 
-        .global data_021a66d0
-data_021a66d0:
+        .global gOsAlarmAvailable
+gOsAlarmAvailable:
         .space 0x4

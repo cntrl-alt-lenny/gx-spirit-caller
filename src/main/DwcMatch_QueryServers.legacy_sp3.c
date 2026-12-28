@@ -1,92 +1,85 @@
-/* DwcMatch_QueryServers: ask the server list for hosts: the keys wanted, a filter for the current kind of
- * match, and the request itself.
- *
- * type, players and pid are volatile. For type there is evidence elsewhere: it is the byte at 0x369
- * in func_02045d0c and func_02046094, and the original loads it twice in a row at eight places in
- * six functions. For players and pid it is an open guess that rests only on the order of the loads
- * for func_0204f040: without volatile on either one, two or three words differ. */
-typedef struct Match {
-    char pad0[0x15];
-    volatile unsigned char type;
-    volatile unsigned char players;
-    char pad17[0xcd];
-    char *query;
-    char pade8[0xb8];
-    int state;
-    char pad1a4[0x5c];
-    volatile int pid;
-    int target;
-    int reserved;
-} Match;
-struct Key { unsigned char id; char pad1[11]; };
+#include <nitro/os_format.h>
 
-extern Match *DwcMatch_GetWork(void);
-extern int func_0204f040(char *buf, int pid, int players, int type);
-extern void func_02068cd8(char *p);
-extern int func_02068df0(char *self, int async, int value, unsigned char *items, int count,
-                         const char *text, int arg);
-extern int OS_SNPrintf(signed char *buffer, int bufsz, const signed char *format, ...);
-extern char data_020ff980[];
-extern char data_020ffa44[];
-extern char data_020ffa50[];
-extern int data_0219dc90;
-extern struct Key data_0219dcb4[];
+#include "game/dwc_match.h"
 
-int DwcMatch_QueryServers(int arg) {
-    char buf[0x100];
-    unsigned char list[0xa1];
-    int n;
+extern int DwcMatch_FormatSearchFilter(char *buffer, int profileId, int players, int type);
+extern void GsBrowser_ClearServers(struct GsBrowser *browser);
+extern int GsBrowser_RequestServerListWithFlag80(struct GsBrowser *browser, int async,
+                                                 int disconnectOnComplete, unsigned char *keys,
+                                                 int numKeys, const char *filter, int maxServers);
+extern char gDwcMatchPidKey[]; /* "dwc_pid" */
+extern char gDwcMatchFilterFormat[]; /* "%s and (%s)" */
+extern char gDwcMatchPidFilterFormat[]; /* "%s = %u" */
+extern DwcMatchKey gDwcMatchKeys[];
+
+/* The standard keys asked for. */
+enum { KEY_NUM_PLAYERS = 8, KEY_MAX_PLAYERS = 10 };
+#define FIXED_KEY_COUNT 7
+
+/* Asks the server list for hosts: the keys wanted, a filter for the state of the matching, and the
+ * request itself. A search looks for strangers, or for the host to move to; the other states look
+ * for `profileId`. Returns 0, or the error of the request. */
+int DwcMatch_QueryServers(int profileId) {
+    char filter[0x100];
+    unsigned char keys[FIXED_KEY_COUNT + DWC_KEY_COUNT];
+    int keyCount;
     int i;
-    int tmp;
-    int r;
-    struct Key *src;
+    char *extraFilter;
+    int result;
+    DwcMatchKey *key;
     unsigned char *out;
 
-    list[0] = 8;
-    list[1] = 10;
-    list[2] = 0x32;
-    list[3] = 0x33;
-    list[4] = 0x34;
-    list[5] = 0x35;
-    list[6] = 0x36;
-    n = 7;
-    if (DwcMatch_GetWork()->type == 0 || DwcMatch_GetWork()->type == 1) {
-        out = list + 7;
-        src = data_0219dcb4;
-        for (i = 0; i < 0x9a; i++) {
-            if (src->id != 0) {
-                *out++ = src->id;
-                n++;
+    keys[0] = KEY_NUM_PLAYERS;
+    keys[1] = KEY_MAX_PLAYERS;
+    keys[2] = DWC_KEY_PID;
+    keys[3] = DWC_KEY_MTYPE;
+    keys[4] = DWC_KEY_MRESV;
+    keys[5] = DWC_KEY_MVER;
+    keys[6] = DWC_KEY_EVAL;
+    keyCount = FIXED_KEY_COUNT;
+    if (DWC_MATCH->matchType == DWC_MATCH_ANYBODY || DWC_MATCH->matchType == DWC_MATCH_FRIENDS) {
+        out = keys + FIXED_KEY_COUNT;
+        key = gDwcMatchKeys;
+        for (i = 0; i < DWC_KEY_COUNT; i++) {
+            if (key->id != 0) {
+                *out++ = key->id;
+                keyCount++;
             }
-            src++;
+            key++;
         }
     }
-    switch (DwcMatch_GetWork()->state) {
-    case 3:
-        if (DwcMatch_GetWork()->reserved == 0) {
-            func_0204f040(buf, DwcMatch_GetWork()->pid, DwcMatch_GetWork()->players,
-                          DwcMatch_GetWork()->type);
-            tmp = data_0219dc90;
-            if (tmp != 0) {
-                OS_SNPrintf((signed char *)buf, 0x100, (const signed char *)data_020ffa44, buf,
-                            tmp);
+    switch (DWC_MATCH->state) {
+    case DWC_STATE_SEARCH:
+        if (DWC_MATCH->moveProfileId == 0) {
+            /* volatile: the original loads each value right after its call of DwcMatch_GetWork. */
+            DwcMatch_FormatSearchFilter(filter, *(volatile int *)&DWC_MATCH->ownProfileId,
+                                        *(volatile unsigned char *)&DWC_MATCH->maxMembers,
+                                        *(volatile unsigned char *)&DWC_MATCH->matchType);
+            extraFilter = gDwcMatchExtraFilter;
+            if (extraFilter != 0) {
+                OS_SNPrintf(filter, sizeof(filter), gDwcMatchFilterFormat, filter, extraFilter);
             }
             break;
         }
-        arg = DwcMatch_GetWork()->reserved;
-    case 2:
-    case 4:
-    case 5:
-        OS_SNPrintf((signed char *)buf, 0x100, (const signed char *)data_020ffa50, data_020ff980,
-                    arg);
-        DwcMatch_GetWork()->target = arg;
+        profileId = DWC_MATCH->moveProfileId;
+        /* fall through */
+    case DWC_STATE_WAIT_LISTED:
+    case DWC_STATE_RESERVE:
+    case DWC_STATE_QUERY_PEER:
+        OS_SNPrintf(filter, sizeof(filter), gDwcMatchPidFilterFormat, gDwcMatchPidKey, profileId);
+        DWC_MATCH->requestProfileId = profileId;
         break;
     }
-    func_02068cd8(DwcMatch_GetWork()->query);
+    GsBrowser_ClearServers(DWC_MATCH->browser);
     for (i = 0; i < 5; i++) {
-        r = func_02068df0(DwcMatch_GetWork()->query, 1, 0, list, n, buf, 6);
-        if (r == 0) return r;
-        if (r != 2) return r;
+        result = GsBrowser_RequestServerListWithFlag80(DWC_MATCH->browser, 1, 0, keys, keyCount,
+                                                       filter, 6);
+        if (result == 0) {
+            return result;
+        }
+        if (result != 2) {      /* 2: the host name is not found; tries again */
+            return result;
+        }
     }
-    return r;
+    return result;
 }

@@ -3,9 +3,9 @@
 extern int  Layer_GetTiles(int a);
 extern int  MIi_CpuClearFast(int a, void *b, int c);
 extern char gOv000_Story[];
-extern char data_ov000_021c74e4[];
+extern char gOv000_Story_Window[];
 int Ov000_ClearText(void) {
-    char *m = data_ov000_021c74e4;
+    char *m = gOv000_Story_Window;
     int base = *(int *)(gOv000_Story + 668) ? *(int *)(m + 612) : 1184;
     return MIi_CpuClearFast(0, (char *)base + Layer_GetTiles(8), 5376);
 }

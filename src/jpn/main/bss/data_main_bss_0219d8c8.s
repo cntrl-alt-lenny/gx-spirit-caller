@@ -2,83 +2,83 @@
 
         .bss
 
-        .global data_0219d8c8
-data_0219d8c8:
+        .global gSoundStreamChannelsUsed
+gSoundStreamChannelsUsed:
         .space 0x10
-        .global data_0219d8d8
-data_0219d8d8:
+        .global gDwcApSearch
+gDwcApSearch:
         .space 0x4
-        .global data_0219d8dc
-data_0219d8dc:
+        .global gDwcAp_WorkBlock2
+gDwcAp_WorkBlock2:
         .space 0x4
         .global data_0219d8e0
 data_0219d8e0:
         .space 0x4
-        .global data_0219d8e4
-data_0219d8e4:
+        .global gDwcApCallbacks
+gDwcApCallbacks:
         .space 0x4
-        .global data_0219d8e8
-data_0219d8e8:
+        .global gDwcApContext
+gDwcApContext:
         .space 0x4
-        .global data_0219d8ec
-data_0219d8ec:
+        .global gDwcAuthSendIsWfc
+gDwcAuthSendIsWfc:
         .space 0x4
-        .global data_0219d8f0
-data_0219d8f0:
+        .global gDwcAuthResult
+gDwcAuthResult:
         .space 0x4
-        .global data_0219d8f4
-data_0219d8f4:
+        .global gDwcAuthWork
+gDwcAuthWork:
         .space 0x4
-        .global data_0219d8f8
-data_0219d8f8:
+        .global gDwcAuthWifiInfo
+gDwcAuthWifiInfo:
         .space 0x14
-        .global data_0219d90c
-data_0219d90c:
+        .global gDwcHttpUsesOtherServer
+gDwcHttpUsesOtherServer:
         .space 0x4
-        .global data_0219d910
-data_0219d910:
+        .global gDwcNetCheckWork
+gDwcNetCheckWork:
         .space 0x4
-        .global data_0219d914
-data_0219d914:
+        .global gDwcNetCheck_AcceptsFailures
+gDwcNetCheck_AcceptsFailures:
         .space 0x4
-        .global data_0219d918
-data_0219d918:
+        .global gDwcNetCheck_IsRedirected
+gDwcNetCheck_IsRedirected:
         .space 0x4
-        .global data_0219d91c
-data_0219d91c:
+        .global gDwcNetCheckHttp
+gDwcNetCheckHttp:
         .space 0x4
-        .global data_0219d920
-data_0219d920:
+        .global gDwcNetCheckHttpParam
+gDwcNetCheckHttpParam:
         .space 0x1c
-        .global data_0219d93c
-data_0219d93c:
+        .global gDwcNetCheckAuthConfig
+gDwcNetCheckAuthConfig:
         .space 0x48
-        .global data_0219d984
-data_0219d984:
+        .global gDwcAuthHasServerTimeOffset
+gDwcAuthHasServerTimeOffset:
         .space 0x4
-        .global data_0219d988
-data_0219d988:
+        .global gDwcAuthServerTimeOffset
+gDwcAuthServerTimeOffset:
         .space 0x8
-        .global data_0219d990
-data_0219d990:
+        .global gDwcBackupFifoResult
+gDwcBackupFifoResult:
         .space 0x4
-        .global data_0219d994
-data_0219d994:
+        .global gDwcBackupNvramDone
+gDwcBackupNvramDone:
         .space 0x4
-        .global data_0219d998
-data_0219d998:
+        .global gDwcBackupWifiAddress
+gDwcBackupWifiAddress:
         .space 0x4
-        .global data_0219d99c
-data_0219d99c:
+        .global gDwcBackupWifiInfo
+gDwcBackupWifiInfo:
         .space 0x5
-        .global data_0219d9a1
-data_0219d9a1:
+        .global gDwcBackupWifiInfo_PackedTempUserId
+gDwcBackupWifiInfo_PackedTempUserId:
         .space 0x1
         .global data_0219d9a2
 data_0219d9a2:
         .space 0x4
-        .global data_0219d9a6
-data_0219d9a6:
+        .global gDwcBackupWifiInfo_PackedPassword
+gDwcBackupWifiInfo_PackedPassword:
         .space 0x2
         .global data_0219d9a8
 data_0219d9a8:
@@ -86,27 +86,27 @@ data_0219d9a8:
         .global data_0219d9c0
 data_0219d9c0:
         .space 0x20
-        .global data_0219d9e0
-data_0219d9e0:
+        .global gDwcErrorKind
+gDwcErrorKind:
         .space 0x4
-        .global data_0219d9e4
-data_0219d9e4:
+        .global gDwcErrorCode
+gDwcErrorCode:
         .space 0x4
-        .global data_0219d9e8
-data_0219d9e8:
+        .global gDwcFreeFunc
+gDwcFreeFunc:
         .space 0x4
-        .global data_0219d9ec
-data_0219d9ec:
+        .global gDwcAllocFunc
+gDwcAllocFunc:
         .space 0x4
-        .global data_0219d9f0
-data_0219d9f0:
+        .global gDwcLink
+gDwcLink:
         .space 0x4
-        .global data_0219d9f4
-data_0219d9f4:
+        .global gDwcRandomState
+gDwcRandomState:
         .space 0x18
         .global gDwcControl
 gDwcControl:
         .space 0x4
-        .global data_0219da10
-data_0219da10:
+        .global gDwcLastSocketError
+gDwcLastSocketError:
         .space 0x4

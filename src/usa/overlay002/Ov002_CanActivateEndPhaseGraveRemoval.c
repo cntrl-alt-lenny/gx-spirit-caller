@@ -4,7 +4,7 @@
  * or both gates pass, 0 if either gate fails. */
 #include "ov002_core.h"
 extern int Ov002_CanRemoveFromGrave(int a, int b);
-extern char data_ov002_022cf0a0[];
+extern char gOv002_Duel_GraveCount[];
 
 struct Ov002SelfBitKind {
     unsigned short f_0;
@@ -19,7 +19,7 @@ int Ov002_CanActivateEndPhaseGraveRemoval(struct Ov002SelfBitKind *self) {
         if (Ov002_CanRemoveFromGrave(self->b0, self->b0) == 0) {
             return 0;
         }
-        if (*(int *)(data_ov002_022cf0a0 + (self->b0 & 1) * 0x868) == 0) {
+        if (*(int *)(gOv002_Duel_GraveCount + (self->b0 & 1) * 0x868) == 0) {
             return 0;
         }
     }

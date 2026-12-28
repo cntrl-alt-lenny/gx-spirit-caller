@@ -10,7 +10,7 @@
  *   - return count;
  */
 
-extern int Ov002_IsZoneFreeIncludingBattle(int side, int idx);
+extern int Ov002_IsZoneFreeIncludingBattle(int player, int slot);
 extern int Ov002_CountActiveCards(int id);
 extern int Ov002_CountFieldCardsIncludingBattle(int player);
 

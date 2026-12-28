@@ -15,20 +15,20 @@ struct Obj {
 };
 
 extern unsigned int Ov002_Random(unsigned int upperBound);
-extern void func_ov002_021d8904(int player, int area, int copy);
-extern void func_ov002_021e16a4(int player, int id, int all, int flag);
+extern void Ov002_DisableSlotCopyAndShowNegation(int player, int area, int copy);
+extern void Ov002_SendDeckCardsToGraveOrRemoveById(int player, int id, int all, int flag);
 int Ov002_ResolveFusionGuard(struct Obj *self, struct Obj *other) {
     int n;
     Ov002CardWord *w;
-    if (data_ov002_022cf16c.players[self->player & 1].extraCount == 0) return 0;
+    if (gOv002_Duel.players[self->player & 1].extraCount == 0) return 0;
     other->bit1 = 1;
     other->bit2 = other->bit1;
     other->bit3 = other->bit2;
-    w = &data_ov002_022cf16c.players[other->player & 1].slots[other->index].card;
+    w = &gOv002_Duel.players[other->player & 1].slots[other->index].card;
     if (w->player + (w->index << 1) == other->value)
-        func_ov002_021d8904(other->player, other->index, other->value);
-    n = Ov002_Random(data_ov002_022cf16c.players[self->player & 1].extraCount);
-    w = &data_ov002_022cf16c.players[self->player & 1].extra[n];
-    func_ov002_021e16a4(self->player, w->id, 0, 0);
+        Ov002_DisableSlotCopyAndShowNegation(other->player, other->index, other->value);
+    n = Ov002_Random(gOv002_Duel.players[self->player & 1].extraCount);
+    w = &gOv002_Duel.players[self->player & 1].extra[n];
+    Ov002_SendDeckCardsToGraveOrRemoveById(self->player, w->id, 0, 0);
     return 0;
 }

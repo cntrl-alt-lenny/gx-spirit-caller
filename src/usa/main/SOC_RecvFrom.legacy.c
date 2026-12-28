@@ -4,7 +4,8 @@ typedef struct Address {
     unsigned short port;
     unsigned int addr;
 } Address; /* A socket number is the address of its object. */
-extern int SOCLi_ReadFrom(void *socket, int buffer, int size, unsigned short *port,
+struct Socket;
+extern int SOCLi_ReadFrom(struct Socket *socket, int buffer, int size, unsigned short *port,
         unsigned int *addr,
     int flags);
 
@@ -14,7 +15,7 @@ int SOC_RecvFrom(int sock, void *buf, int size, int flags, void *from) {
     int ret;
     Address *dst;
 
-    ret = SOCLi_ReadFrom((void *)sock, (int)buf, size, &port, &addr, flags);
+    ret = SOCLi_ReadFrom((struct Socket *)sock,(int)buf, size, &port, &addr, flags);
     if (ret < 0) {
         return ret;
     }

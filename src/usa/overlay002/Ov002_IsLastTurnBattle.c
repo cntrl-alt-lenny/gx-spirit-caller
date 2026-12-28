@@ -4,5 +4,5 @@
 
 /* Last Turn runs the ordinary battle table only in this state. */
 int Ov002_IsLastTurnBattle(void) {
-    return data_ov002_022cf08c.lastTurnState == LAST_TURN_BATTLE;
+    return gOv002_Duel.lastTurnState == LAST_TURN_BATTLE;
 }

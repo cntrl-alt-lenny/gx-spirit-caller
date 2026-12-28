@@ -4,7 +4,7 @@
 #include "../game/ov000_story.h"
 
 void Ov000_InitWindow(void) {
-    Fill32(0, &data_ov000_021c74e4, sizeof(StoryWindow));
+    Fill32(0, &gOv000_Story_Window, sizeof(StoryWindow));
     gOv000_Story.window.loadMenu = Ov000_LoadMenuGraphics;
     gOv000_Story.window.load = Ov000_LoadWindowGraphics;
 }

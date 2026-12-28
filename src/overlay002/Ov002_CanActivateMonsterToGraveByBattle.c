@@ -3,7 +3,7 @@
 
 extern int Card_IsMonster(int id);
 
-int Ov002_CanActivateMonsterToGraveByBattle(Ov002Effect *effect, int unusedContext) {
+int Ov002_CanActivateMonsterToGraveByBattle(Ov002Effect *effect, Ov002Effect *unusedContext) {
     DestructionEvent *details = (DestructionEvent *)&effect->value;
 
     if (effect->event == EVENT_DESTROYED) {

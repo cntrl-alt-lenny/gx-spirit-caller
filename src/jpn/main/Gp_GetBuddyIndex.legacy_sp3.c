@@ -1,23 +1,21 @@
-extern int func_0205d648(void *pp, int val, void *out);
+#include "../game/buddy_service.h"
 
-int Gp_GetBuddyIndex(void **a0, int a1, int *out) {
-    void *local[2];
+/* Writes the index for Gp_GetBuddyStatus, or -1 if the profile is not a buddy. An idle connection
+ * gets 0. */
+int Gp_GetBuddyIndex(GpConnection **connection, int profileId, int *index) {
+    GpProfile *profile;
 
-    if (a0 == 0 || *a0 == 0) {
-        return 2;
+    if (connection == 0 || *connection == 0) {
+        return GP_INVALID_CALL;
     }
-    if (*(int *)((char *)*a0 + 0x108) != 0) {
-        *out = 0;
-        return 0;
+    if ((*connection)->isIdle != 0) {
+        *index = 0;
+        return GP_NO_ERROR;
     }
-    if (func_0205d648(a0, a1, local) != 0) {
-        int *p = (int *)local[0];
-        if (p[2] != 0) {
-            *out = *(int *)p[2];
-            goto ret0;
-        }
+    if (Gpi_FindProfile(connection, profileId, &profile) != 0 && profile->buddy != 0) {
+        *index = profile->buddy->index;
+    } else {
+        *index = -1;
     }
-    *out = -1;
-ret0:
-    return 0;
+    return GP_NO_ERROR;
 }

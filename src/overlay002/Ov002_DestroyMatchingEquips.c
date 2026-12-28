@@ -1,7 +1,7 @@
 #include "game/ov002_battle.h"
 
-extern int Ov002_IsCardActiveAt(int player, int slot, int id);
-extern int Ov002_DestroySlotByCardId(int, int, int, int);
+extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
+extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
 
 /* A zero destroyNext spares the first matching active equip. */
 void Ov002_DestroyMatchingEquips(unsigned player, int slot, int cardId, int destroyNext) {

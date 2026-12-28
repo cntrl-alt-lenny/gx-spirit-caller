@@ -1,9 +1,9 @@
 #include "game/ov002_turn.h"
 #include "game/ov002_battle.h"
 
-extern int Ov002_IsUnaffectedByTrap(u32, u32, u32);
+extern int Ov002_IsUnaffectedByTrap(int a, int b, int c);
 
-int Ov002_FilterBubbleCrashCard(u32 player, int area, int index) {
+int Ov002_FilterBubbleCrashCard(int player,int area, int index) {
     u16 excluded;
     if (player != DUEL.requestPlayer) {
         goto fail;

@@ -18,11 +18,11 @@ struct F0222f648_Self {
     struct F0222f648_F2 f2;
 };
 
-extern int Ov002_ResolveLifePointChanges(struct F0222f648_Self *effect, int);
-extern void Ov002_QueueRemoveSlotEffect(unsigned int player, unsigned int slot,
-        unsigned short effect, unsigned int all);
+struct Ov002Effect;
+extern int Ov002_ResolveLifePointChanges(struct F0222f648_Self *effect, struct Ov002Effect *previous);
+extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
 
-int Ov002_ResolveGreed(struct F0222f648_Self *self, int arg1) {
+int Ov002_ResolveGreed(struct F0222f648_Self *self, struct Ov002Effect *arg1) {
     Ov002_ResolveLifePointChanges(self, arg1);
     Ov002_QueueRemoveSlotEffect(self->f2.bit0, self->f2.fld5, self->f0, 1);
     return 0;

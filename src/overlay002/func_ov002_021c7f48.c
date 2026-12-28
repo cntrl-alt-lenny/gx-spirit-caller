@@ -3,13 +3,14 @@
 
 extern unsigned int Card_GetIcon(int id);
 extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_IsCardActiveAt(int player, int slot, int id);
+extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
 extern u32 Ov002_GetFieldSpellStatChanges(Ov002CardStats *card, int side, int index, int other, int slot);
-extern u32 Ov002_GetStatChangesFromSlots0To9(Ov002CardStats *ctx, int player, int slot, int other, int target);
+extern u32 Ov002_GetStatChangesFromSlots0To9(Ov002CardStats *stats, int sourcePlayer,
+        int sourceSlot, int player, int slot);
 int func_ov002_021c7f48(Ov002CardStats *ctx, int side, int slot, int other, int index) {
-    int n = data_ov002_022cf16c.players[side & 1].slots[slot].chain;
+    int n = gOv002_Duel.players[side & 1].slots[slot].chain;
     while (n) {
-        Ov002Node *p = &data_ov002_022cf16c.nodes[n];
+        Ov002Node *p = &gOv002_Duel.nodes[n];
         int b;
         int pair = (p->pair & 0xffff);
         int a = (u8)pair;
@@ -26,15 +27,15 @@ int func_ov002_021c7f48(Ov002CardStats *ctx, int side, int slot, int other, int 
                 case 0xff9: return 5;
                 case 0x1a7c: if(p->unk2) return 5; break;
                 }
-                if (Card_GetIcon(data_ov002_022cf16c.players[a & 1].slots[b].card.id) == 4) return 2;
+                if (Card_GetIcon(gOv002_Duel.players[a & 1].slots[b].card.id) == 4) return 2;
                 else return 6;
             }
             break;
         }
     }
-    if (slot < 5 && data_ov002_022cf16c.players[side & 1].slots[slot].active) {
-        u32 f = data_ov002_022cf16c.players[other & 1].slots[index].flags;
-        u32 h = data_ov002_022cf16c.players[other & 1].slots[index].active;
+    if (slot < 5 && gOv002_Duel.players[side & 1].slots[slot].active) {
+        u32 f = gOv002_Duel.players[other & 1].slots[index].flags;
+        u32 h = gOv002_Duel.players[other & 1].slots[index].active;
         if ((h & ~((f >> 6)&1)) & ~(((f >> 1) | (f >> 2)) & 1)) {
             if (index == 10) {
                 if (Ov002_GetFieldSpellStatChanges(ctx,other,index,side,slot)) return 3;

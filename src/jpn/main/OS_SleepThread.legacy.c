@@ -8,12 +8,12 @@ typedef struct {
     void *owner_78;
 } item_t;
 
-extern void **data_021a62e8;
+extern void **gOsCurrentThreadPtr;
 extern void OSi_InsertLinkToQueue(void *queue, void *item);
 
 void OS_SleepThread(void *q) {
     int saved = OS_DisableIrq();
-    item_t *item = (item_t *)*data_021a62e8;
+    item_t *item = (item_t *)*gOsCurrentThreadPtr;
     if (q != 0) {
         item->owner_78 = q;
         OSi_InsertLinkToQueue(q, item);

@@ -10,9 +10,11 @@
  * return 0;` produced `movge; movlt` (reversed) and broke the byte match.
  */
 
+#include "../game/ov002_effect.h"
+
 extern int Ov002_CountFittingSlots(void *effect);
 
-int Ov002_CanActivateRiryoku(void *arg0, int unused1) {
+int Ov002_CanActivateRiryoku(Ov002Effect *arg0, Ov002Effect *unused1) {
     int x = Ov002_CountFittingSlots(arg0);
     if (x < 2) return 0;
     return 2;

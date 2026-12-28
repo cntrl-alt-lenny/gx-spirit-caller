@@ -8,10 +8,13 @@
  *   pop
  */
 
-extern int Ov002_CanActivateOncePerTurn(void *effect, int arg);
-extern int Ov002_CanActivateWithListableOtherHandCard(void *effect, int arg);
+#include "../game/ov002_effect.h"
 
-int Ov002_CanActivateAbyssSoldier(void *self, int arg) {
+extern int Ov002_CanActivateOncePerTurn(Ov002Effect *effect, Ov002Effect *unusedContext);
+extern int Ov002_CanActivateWithListableOtherHandCard(Ov002Effect *effect,
+        Ov002Effect *unusedContext);
+
+int Ov002_CanActivateAbyssSoldier(Ov002Effect *self, Ov002Effect *arg) {
     int n = Ov002_CanActivateOncePerTurn(self, arg);
     if (n == 0) return 0;
     return Ov002_CanActivateWithListableOtherHandCard(self, arg);

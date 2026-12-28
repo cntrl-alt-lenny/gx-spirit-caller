@@ -144,7 +144,7 @@ src/usa/overlay004/Ov004_ClosePanel.c:
     complete
     .text start:0x021ce0dc end:0x021ce10c
 
-src/usa/overlay004/func_ov004_021ce10c.c:
+src/usa/overlay004/Ov004_DrawPlayerPanels.c:
     complete
     .text start:0x021ce10c end:0x021ce284
 src/usa/overlay004/Ov004_StoreOpponent.c:
@@ -736,7 +736,7 @@ src/usa/overlay004/Ov004_StartAossSockets.thumb.c:
     complete
     .text start:0x021dbcb8 end:0x021dbd1c
 
-src/usa/overlay004/func_ov004_021dbd34.thumb.c:
+src/usa/overlay004/Ov004_AllocAossSocketMemory.thumb.c:
     complete
     .text start:0x021dbd34 end:0x021dbd58
 
@@ -5125,7 +5125,7 @@ src/usa/overlay004/Ov004_AossMemcmp.thumb.c:
     complete
     .text start:0x021dbc64 end:0x021dbc8a
 
-src/usa/overlay004/func_ov004_021dbd1c.thumb.c:
+src/usa/overlay004/Ov004_AossSocketFree.thumb.c:
     complete
     .text start:0x021dbd1c end:0x021dbd34
 

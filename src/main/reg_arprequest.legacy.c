@@ -1,43 +1,36 @@
+/* Puts a MAC address into the ARP cache. An entry for the address is refreshed; a new one is made
+ * only when `create` is set, in a free slot or else over the oldest. */
 #include <nitro/os_time.h>
 
-typedef struct {
-    unsigned int ip;
-    unsigned char address[6];
-    unsigned short tick;
-} Entry;
+#include "game/cps.h"
 
-extern unsigned int gOwnIpAddress;
-extern Entry data_0219ef90[8];
-extern unsigned char data_0219ef9a[];
+extern u8 gArpCache_Tick[]; /* gArpCache[0].tick */
 extern int ip_islocal(unsigned int ip);
-extern int is_multicast(unsigned int address);
-extern void func_02094688(void *src, void *dst, int n);
 
-void reg_arprequest(void *address, unsigned int ip, int create) {
-    unsigned short tick;
+void reg_arprequest(u8 *mac, u32 address, int create) {
+    u16 tick;
     unsigned int i;
     unsigned int chosen;
-    unsigned short oldest;
+    u16 oldest;
     int age;
-    unsigned int offset;
 
-    if (ip == 0x7f000001) {
+    if (address == CPS_LOOPBACK_ADDRESS) {
         return;
     }
-    if (ip == gOwnIpAddress) {
+    if (address == gOwnIpAddress) {
         return;
     }
-    if (ip_islocal(ip) == 0) {
+    if (ip_islocal(address) == 0) {
         return;
     }
-    if (is_multicast(ip) != 0) {
+    if (is_multicast(address) != 0) {
         return;
     }
-    tick = (unsigned short)(OS_GetTick() >> 16);
-    for (i = 0; i < 8; i++) {
-        if (data_0219ef90[i].ip == ip) {
-            *(unsigned short *)(data_0219ef9a + i * 12) = tick;
-            func_02094688(address, data_0219ef90[i].address, 6);
+    tick = (u16)(OS_GetTick() >> 16);
+    for (i = 0; i < CPS_ARP_ENTRY_COUNT; i++) {
+        if (gArpCache[i].address == address) {
+            *(u16 *)(gArpCache_Tick + i * sizeof(CpsArpEntry)) = tick;
+            func_02094688(mac, gArpCache[i].mac, CPS_MAC_SIZE);
             return;
         }
     }
@@ -46,19 +39,18 @@ void reg_arprequest(void *address, unsigned int ip, int create) {
     }
     oldest = 0;
     chosen = 0;
-    for (i = 0; i < 8; i++) {
-        if (data_0219ef90[i].ip == 0) {
+    for (i = 0; i < CPS_ARP_ENTRY_COUNT; i++) {
+        if (gArpCache[i].address == 0) {
             chosen = i;
             break;
         }
-        age = tick - data_0219ef90[i].tick;
-        if ((short)age > oldest) {
+        age = tick - gArpCache[i].tick;
+        if ((s16)age > oldest) {
             chosen = i;
             oldest = age;
         }
     }
-    offset = chosen * 12;
-    *(unsigned int *)((unsigned char *)data_0219ef90 + offset) = ip;
-    func_02094688(address, (unsigned char *)data_0219ef90 + offset + 4, 6);
-    *(unsigned short *)(data_0219ef9a + offset) = tick;
+    gArpCache[chosen].address = address;
+    func_02094688(mac, gArpCache[chosen].mac, CPS_MAC_SIZE);
+    *(u16 *)(gArpCache_Tick + chosen * sizeof(CpsArpEntry)) = tick;
 }

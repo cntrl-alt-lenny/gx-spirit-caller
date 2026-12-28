@@ -1,40 +1,39 @@
-/* Ov002_AddToHand: per-player id lookup. arg1's low-16-bit word packs a
- * 13-bit id (bits0-12) and a flag at bit13. id==0 -> return 0. Else query
- * Card_IsToken(id); a nonzero result returns directly. Else re-read id and
- * query Card_GetFrame(id); if that's 3, forward (bit13, arg1) to
- * Ov002_AddToExtraDeck (void, no explicit return value on this path).
- * Otherwise copy arg1's raw record word into the row's event-count-indexed
- * slot via Ov002_CopyCardWord, bump the per-player event counter, and
- * return it. */
-#include "ov002_core.h"
+#include "../game/ov002_battle.h"
 
-struct Rec3754 { unsigned int id : 13; unsigned int flag13 : 1; };
+#define FRAME_FUSION 3
 
+extern char gOv002_HandCounts[];      /* handCount of the first player */
 extern int Card_IsToken(int id);
 extern int Card_GetFrame(int id);
-extern void Ov002_AddToExtraDeck(int arg0, int arg1);
+extern void Ov002_AddToExtraDeck(int player, const Ov002CardWord *card);
+extern void Ov002_CopyCardWord(Ov002CardWord *dst, const Ov002CardWord *src);
 
-int Ov002_AddToHand(int arg0, struct Rec3754 *arg1) {
-    int off = (arg0 & 1) * 0x868;
-    char *row = data_ov002_022cf08c + off;
-    int *cntp = (int *)(data_ov002_022cf098 + off);
-    int *dst = (int *)(row + 0x120) + *cntp;
-    unsigned int id = arg1->id;
+/* Adds a card to the end of the hand and returns the new count. An empty word gives 0, a token the
+ * result of its test, and neither is added. A Fusion Monster goes to the Extra Deck of the player in
+ * its word, with no result. */
+int Ov002_AddToHand(int player, const Ov002CardWord *card) {
+    /* One offset for both addresses keeps the original order of the loads. */
+    int offset = PLAYER_OFFSET(player);
+    Ov002Player *owner = (Ov002Player *)((char *)&DUEL + offset);
+    u32 *handCount = (u32 *)(gOv002_HandCounts + offset);
+    Ov002CardWord *end = owner->hand + *handCount;
+    u32 id = card->id;
 
-    if (id == 0)
+    if (id == 0) {
         return id;
-
-    {
-        int r = Card_IsToken(id);
-        if (r != 0)
-            return r;
     }
+    {
+        int isToken = Card_IsToken(id);
 
-    if (Card_GetFrame(arg1->id) == 3) {
-        Ov002_AddToExtraDeck(arg1->flag13, (int)arg1);
+        if (isToken != 0) {
+            return isToken;
+        }
+    }
+    if (Card_GetFrame(card->id) == FRAME_FUSION) {
+        Ov002_AddToExtraDeck(card->player, card);
     } else {
-        Ov002_CopyCardWord(dst, (const int *)arg1);
-        *cntp = *cntp + 1;
-        return *cntp;
+        Ov002_CopyCardWord(end, card);
+        *handCount = *handCount + 1;
+        return *handCount;
     }
 }

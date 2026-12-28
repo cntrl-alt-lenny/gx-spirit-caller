@@ -1,19 +1,19 @@
 #include <nitro/os_irq.h>
 
-extern unsigned int data_021a6750;
+extern unsigned int gSndFinishedCommandTag;
 
 int SND_IsFinishedCommandTag(unsigned int arg) {
     int saved = OS_DisableIrq();
     unsigned int v;
 
-    if (arg > data_021a6750) {
-        if ((arg - data_021a6750) < 0x80000000u) {
+    if (arg > gSndFinishedCommandTag) {
+        if ((arg - gSndFinishedCommandTag) < 0x80000000u) {
             v = 0;
         } else {
             v = 1;
         }
     } else {
-        if ((data_021a6750 - arg) < 0x80000000u) {
+        if ((gSndFinishedCommandTag - arg) < 0x80000000u) {
             v = 1;
         } else {
             v = 0;

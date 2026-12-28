@@ -24,9 +24,10 @@ struct FuncOv002021f9954Self {
     } f2;
 };
 
-extern int Ov002_StartOptionalLevelUp(struct FuncOv002021f9954Self *effect, int arg);
+struct Ov002Effect;
+extern int Ov002_StartOptionalLevelUp(struct FuncOv002021f9954Self *effect, struct Ov002Effect *arg);
 
-int Ov002_StartSilentMagicianLV4(struct FuncOv002021f9954Self *self, int arg) {
+int Ov002_StartSilentMagicianLV4(struct FuncOv002021f9954Self *self, struct Ov002Effect *arg) {
     if (self->f2.tag6 != 2) return 1;
     return Ov002_StartOptionalLevelUp(self, arg);
 }

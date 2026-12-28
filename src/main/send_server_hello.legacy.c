@@ -1,84 +1,66 @@
-typedef unsigned int u32;
-typedef struct {
-    unsigned char pad[8];
-    unsigned char state;
-    unsigned char pad9[0x1f];
-    u32 sent;
-    unsigned short pending;
-    unsigned short pad2e;
-    u32 position;
-    u32 field34;
-} Conn;
+/* Sends ServerHello and, for a new session, Certificate (if we have one) and ServerHelloDone, all
+ * in one record. Returns ssl->resumed; 1 also without memory. */
+#include "game/cps.h"
 
-typedef struct {
-    int size;
-    unsigned char *data;
-} Extra;
-
-extern void *(*gCpsAlloc)(int);
-extern int (*gCpsFree)(void *);
-extern unsigned int data_021a0704;
+extern u32 gCpsSslSessionIdCounter; /* counts the session IDs we have made */
 extern int date2sec(void);
-extern void set_random(unsigned char *dst, int len);
-extern void func_02094688(void *src, void *dst, int n);
-extern void update_digest(char *context, const void *data, int size);
-extern int CPSi_TcpWrite2Raw(int first, u32 firstSize, int second, int secondSize,
-        Conn *connection);
+extern void set_random(u8 *dst, int len);
 
-int send_server_hello(Conn *arg) {
-    unsigned char *ctx = *(unsigned char **)((char *)arg + 12);
-    unsigned char *buf;
-    unsigned char *p;
+int send_server_hello(CpsSocket *socket) {
+    CpsSsl *ssl = socket->ssl;
+    u8 *buf;
+    u8 *p;
     int len;
-    Extra *extra = *(Extra **)(ctx + 0x820);
-    int size = extra ? extra->size : 0;
+    CpsSslCertificate *certificate = ssl->serverCertificate;
+    int size = certificate ? certificate->length : 0;
     unsigned int time = date2sec();
 
-    ctx[0x54] = time >> 24;
-    ctx[0x55] = time >> 16;
-    ctx[0x56] = time >> 8;
-    ctx[0x57] = time;
-    set_random(ctx + 0x58, 0x1c);
+    ssl->serverRandom[0] = time >> 24;
+    ssl->serverRandom[1] = time >> 16;
+    ssl->serverRandom[2] = time >> 8;
+    ssl->serverRandom[3] = time;
+    set_random(ssl->serverRandom + 4, CPS_SSL_RANDOM_SIZE - 4);
     buf = gCpsAlloc(size + 0x9d);
     if (!buf) {
-        ctx[0x455] = 9;
+        ssl->state = CPS_SSL_FAILED;
         return 1;
     }
-    p = buf + 5;
-    *p++ = 2;
+    p = buf + SSL_RECORD_HEADER_SIZE;
+    *p++ = SSL_SERVER_HELLO;
     *p++ = 0;
     *p++ = 0;
-    *p++ = 0x46;
-    *p++ = 3;
+    *p++ = 0x46; /* length */
+    *p++ = 3;    /* version 3.0 */
     *p++ = 0;
-    func_02094688(ctx + 0x54, p, 0x20);
-    p += 0x20;
-    *p++ = 0x20;
-    if (ctx[0x30]) {
-        func_02094688(ctx + 0x74, p, 0x20);
-        ctx[0x31] = 1;
-        p += 0x20;
+    func_02094688(ssl->serverRandom, p, CPS_SSL_RANDOM_SIZE);
+    p += CPS_SSL_RANDOM_SIZE;
+    *p++ = CPS_SSL_SESSION_ID_SIZE;
+    if (ssl->hasSessionId) {
+        func_02094688(ssl->at74.sessionId, p, CPS_SSL_SESSION_ID_SIZE);
+        ssl->resumed = 1;
+        p += CPS_SSL_SESSION_ID_SIZE;
     } else {
+        /* a new ID: 28 random bytes and the counter */
         set_random(p, 0x1c);
-        unsigned int counter = data_021a0704;
+        unsigned int counter = gCpsSslSessionIdCounter;
 
         p += 0x1c;
         *p++ = counter >> 24;
         *p++ = counter >> 16;
         *p++ = counter >> 8;
         *p++ = counter;
-        func_02094688(p - 0x20, ctx + 0x74, 0x20);
-        data_021a0704++;
-        ctx[0x31] = 0;
+        func_02094688(p - CPS_SSL_SESSION_ID_SIZE, ssl->at74.sessionId, CPS_SSL_SESSION_ID_SIZE);
+        gCpsSslSessionIdCounter++;
+        ssl->resumed = 0;
     }
-    *p++ = *(unsigned short *)(ctx + 0x32) >> 8;
-    *p++ = *(unsigned short *)(ctx + 0x32);
-    *p++ = 0;
-    if (!ctx[0x31]) {
+    *p++ = ssl->cipherSuite >> 8;
+    *p++ = ssl->cipherSuite;
+    *p++ = 0; /* no compression */
+    if (!ssl->resumed) {
         if (size) {
             int n;
 
-            *p++ = 11;
+            *p++ = SSL_CERTIFICATE;
             n = size + 6;
             *p++ = n >> 16;
             *p++ = n >> 8;
@@ -90,22 +72,22 @@ int send_server_hello(Conn *arg) {
             *p++ = size >> 16;
             *p++ = size >> 8;
             *p++ = size;
-            func_02094688(extra->data, p, size);
+            func_02094688(certificate->data, p, size);
             p += size;
         }
-        *p++ = 14;
+        *p++ = SSL_SERVER_HELLO_DONE;
         *p++ = 0;
         *p++ = 0;
         *p++ = 0;
     }
-    len = p - buf - 5;
-    buf[0] = 0x16;
+    len = p - buf - SSL_RECORD_HEADER_SIZE;
+    buf[0] = SSL_HANDSHAKE;
     buf[1] = 3;
     buf[2] = 0;
     buf[3] = len >> 8;
     buf[4] = len;
-    update_digest((char *)ctx, buf + 5, len);
-    CPSi_TcpWrite2Raw((int)buf, len + 5, 0, 0, arg);
+    update_digest((char *)ssl, buf + SSL_RECORD_HEADER_SIZE, len);
+    CPSi_TcpWrite2Raw(buf, len + SSL_RECORD_HEADER_SIZE, NULL, 0, socket);
     gCpsFree(buf);
-    return ctx[0x31];
+    return ssl->resumed;
 }

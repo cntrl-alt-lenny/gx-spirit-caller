@@ -14,7 +14,7 @@ extern int GraphicsLoad_Run(Obj *o);
 extern void *File_Load(char *name,int heap,int flags);
 extern char *GameText_Get(int id);
 extern int OS_SPrintf(char *buffer, const char *format, ...);
-extern void func_0209372c(void);
+extern void Os_WaitForVBlank(void);
 extern void Task_Invoke(void *p);
 extern char gOv017_List[];
 extern char gOv017_PathHuku[],gOv017_PathDisck[],gOv017_PathSeirei[],gOv017_PathSyougo[],gOv017_PathListBar[];
@@ -137,7 +137,7 @@ int Ov017_OpenList(Menu *p,int mode) {
     case 3:obj.resource=File_Load(gOv017_PathSyougo,4,0);break;
     }
     obj.priority=7;obj.a=0;obj.c=32;obj.size=0x600;obj.flag=1;obj.bank=2;obj.tile=0x200;obj.b=0;obj.d=16;obj.enabled=1;obj.y=1;
-    func_0209372c();
+    Os_WaitForVBlank();
     GraphicsLoad_Run(&obj);
     Task_Invoke(obj.resource);
     GraphicsLoad_Init((InitObj *)&obj);

@@ -10,7 +10,7 @@ struct F0220d398_Self {
     struct F0220d398_F2 f2;
 };
 
-extern int Ov002_GetEquippedSlot(unsigned int player, unsigned int slot);
+extern int Ov002_GetEquippedSlot(int player, int slot);
 
 int Ov002_CanActivateWhileUnequipped(struct F0220d398_Self *self) {
     return Ov002_GetEquippedSlot(self->f2.bit0, self->f2.fld5) == 0xffff;

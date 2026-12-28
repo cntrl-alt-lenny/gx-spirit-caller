@@ -2,13 +2,18 @@
 #include "../game/ov002_turn.h"
 
 extern unsigned int Ov002_Random(unsigned int upperBound);
-extern int func_ov002_021be2a4(int, int, int);
-extern void Ov002_AiGetMonsterStats(int player, int slot, int stats);
-extern int func_ov002_02281494(int id, int excludeConditional);
+extern int Ov002_CanAttack(int player, int slot, int mode);
+extern void Ov002_AiGetMonsterStats(int player, int slot, int *stats);
+extern int Ov002_AiIsPriorityCard(int id, int excludeConditional);
 extern int Ov002_AiPickMaskedMonsterByStats(int player, unsigned int mask, int attackOrder,
         int defenceOrder);
-extern int Ov002_AiPickBackRowTarget(int player, unsigned int mask);
+extern int Ov002_AiPickBackRowTarget(int player, u32 mask);
 
+#define SLOT_BIT(player, slot) (1u << ((slot) + ((player) << 4)))
+
+/* Picks one of the player's slots in the mask. In order: a card with flag 8 that has priority; in
+ * their own Battle Phase the attacker picked by stats, if its ATK is at least the other player's Life
+ * Points; a monster by its stats; the back row. Cards with priority are compared in random order. */
 int func_ov002_0228ccb0(int player, unsigned int mask, int excludeConditional) {
     int candidates[FIELD_SLOT + 1];
     int stats[AI_STAT_WORDS];
@@ -19,7 +24,7 @@ int func_ov002_0228ccb0(int player, unsigned int mask, int excludeConditional) {
 
     i = 0;
     for (; i <= FIELD_SLOT; i++) {
-        if (mask & (1u << (i + (player << 4)))) {
+        if (mask & SLOT_BIT(player, i)) {
             candidates[count] = i;
             count++;
         }
@@ -32,9 +37,10 @@ int func_ov002_0228ccb0(int player, unsigned int mask, int excludeConditional) {
     }
     for (i = 0; i < count; i++) {
         slot = candidates[i];
+        /* The slot starts 0x30 bytes after this address, so 0x40 is its flags word. */
         entry = (char *)&DUEL + (player & 1) * sizeof(Ov002Player) + slot * sizeof(Ov002Slot);
-        if ((*(unsigned int *)(entry + 0x40) >> 8) & 1) {
-            if (func_ov002_02281494(((Ov002Slot *)(entry + 0x30))->card.id, excludeConditional)) {
+        if ((*(u32 *)(entry + 0x40) >> 8) & 1) {
+            if (Ov002_AiIsPriorityCard(((Ov002Slot *)(entry + 0x30))->card.id, excludeConditional)) {
                 return slot;
             }
         }
@@ -42,15 +48,15 @@ int func_ov002_0228ccb0(int player, unsigned int mask, int excludeConditional) {
     if (TURN.phase == BATTLE_PHASE && TURN.turnPlayer == player) {
         attackers = 0;
         for (i = 0; i <= FIELD_SLOT; i++) {
-            if (mask & (1u << (i + (player << 4)))) {
-                if (func_ov002_021be2a4(player, i, 1)) {
-                    attackers |= 1u << (i + (player << 4));
+            if (mask & SLOT_BIT(player, i)) {
+                if (Ov002_CanAttack(player, i, 1)) {
+                    attackers |= SLOT_BIT(player, i);
                 }
             }
         }
         slot = Ov002_AiPickMaskedMonsterByStats(player, attackers, 1, 0);
         if (slot >= 0) {
-            Ov002_AiGetMonsterStats(player, slot, (int)stats);
+            Ov002_AiGetMonsterStats(player, slot, stats);
             if (stats[AI_STAT_ATTACK] >= DUEL.players[(1 - player) & 1].lifePoints) {
                 return slot;
             }

@@ -6,14 +6,14 @@
 struct Event { u32 copy:9; u32 player:1; u32 flag:1; u32 side:1; u32 type:4; u32 rest:16; };
 
 extern unsigned int Card_GetType(int id);
-extern int Ov002_IsCardActiveAt(int player,int slot,int id);
+extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
 extern int Ov002_GetRemoveInsteadMask();
 extern int Ov002_GoesToGrave(int a);
 extern void Ov002_QueueCommand(u16 command,u16 b,u16 c,u16 d);
 extern void Ov002_QueueCardActivation(int player,int area,int copy);
 extern void Ov002_AddPlayerEffect(int player,int a,int b,int c);
-extern void func_ov002_021e2b3c(void);
-extern void func_ov002_021e2c5c(void);
+extern void Ov002_BeginEventGroup(void);
+extern void Ov002_EndEventGroup(void);
 extern void Ov002_QueueSetSlotFlag(int player,int slot,int bit,int enabled);
 extern int Ov002_TryTriggerEffect(int trigger,int copy,int value);
 extern void Ov002_RecordEvent(int event,u32 details);
@@ -23,13 +23,13 @@ void Ov002_QueueSendDeckTop(int player,int count,int arg2,int flags) {
     int j;
     Ov002CardWord *p;
     struct Event event;
-    if ((u32)count >= data_ov002_022cf16c.players[player & 1].deckCount) count = data_ov002_022cf16c.players[player & 1].deckCount;
+    if ((u32)count >= gOv002_Duel.players[player & 1].deckCount) count = gOv002_Duel.players[player & 1].deckCount;
     Ov002_QueueCommand((u16)((player ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_SEND_DECK_TOP),
             (u16)count,(u16)(flags | Ov002_GetRemoveInsteadMask()),(u16)arg2);
-    func_ov002_021e2b3c();
+    Ov002_BeginEventGroup();
     i=0;
     if (count > 0) {
-      p=data_ov002_022cf16c.players[player & 1].deck;
+      p=gOv002_Duel.players[player & 1].deck;
       do {
         int id = p->id;
         int type = flags ? 15 : 14;
@@ -66,5 +66,5 @@ void Ov002_QueueSendDeckTop(int player,int count,int arg2,int flags) {
       i++; p++;
       } while (i<count);
     }
-    func_ov002_021e2c5c();
+    Ov002_EndEventGroup();
 }

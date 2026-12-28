@@ -1,4 +1,4 @@
-#include "game/ov002_list_view.h"
+#include "../game/ov002_list_view.h"
 
 extern void Touch_GetPoint(int *out_a, int *out_b);
 extern void Touch_GetStartPoint(int *out_a, int *out_b);

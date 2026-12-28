@@ -1,13 +1,5 @@
 /* Chapter 40. */
-#include "game/system_work.h"
-
-extern int SysWork_IsWeekday(void);
-extern int SysWork_GetTimeSlot(void);
-extern void SysWork_OpenPlace(int place);
-extern int SysWork_GetPlace(void);
-extern void Academy_ClosePlace(int place);
-extern void SysWork_MarkStoryDay(void);
-extern unsigned int StoryEvent_GetTrigger(StoryRequest *event);
+#include "game/system_calls.h"
 
 void Story_HandleChapter40(StoryRequest *event) {
     SavedSystem *system = SAVED_SYSTEM();
@@ -23,21 +15,21 @@ void Story_HandleChapter40(StoryRequest *event) {
         if (SysWork_GetTimeSlot() != 5) {
             return;
         }
-        event->chapterScript = 0x00280100;
-        SysWork_OpenPlace(0x7b);
-        *(u32 *)((char *)system + 0x900) |= 0x1000000;
+        event->chapterScript = CHAPTER_SCRIPT(40, 1, 0);
+        SysWork_OpenPlace(ACADEMY_OFFICIAL_FIELD);
+        system->staysUp = 1;
         break;
     case 2:
-        if (StoryEvent_GetTrigger(event) != 3) {
+        if (StoryEvent_GetTrigger(event) != STORY_TRIGGER_ACADEMY) {
             return;
         }
-        if (SysWork_GetPlace() != 0x7b) {
+        if (SysWork_GetPlace() != ACADEMY_OFFICIAL_FIELD) {
             return;
         }
-        event->chapterScript = 0x00280200;
-        Academy_ClosePlace(0x7b);
+        event->chapterScript = CHAPTER_SCRIPT(40, 2, 0);
+        Academy_ClosePlace(ACADEMY_OFFICIAL_FIELD);
         SysWork_MarkStoryDay();
-        *(u32 *)((char *)system + 0x900) &= ~0x1000000;
+        system->staysUp = 0;
         break;
     }
 }

@@ -9,7 +9,7 @@
  *     ldmia sp!, {r3, pc}
  */
 
-extern int Ov002_FindFaceUpSpellOrTrap(int a, int b);
+extern int Ov002_FindFaceUpSpellOrTrap(int player, int cardId);
 
 int Ov002_HasFaceUpToonWorld(int arg) {
     return Ov002_FindFaceUpSpellOrTrap(arg, 0x12be) >= 0;

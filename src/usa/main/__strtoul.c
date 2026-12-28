@@ -1,23 +1,23 @@
 extern unsigned int _u32_div_f(unsigned int, unsigned int);
-extern unsigned short data_020c3660[];
-extern unsigned char data_020c35e0[];
+extern unsigned short gCharClasses[];
+extern unsigned char gUpperCaseTable[];
 
 typedef int (*GetcFn)(void *, int, int);
 
 static inline int IsSpace(int c) {
-    return (c < 0 || c >= 128) ? 0 : (data_020c3660[c] & 0x100);
+    return (c < 0 || c >= 128) ? 0 : (gCharClasses[c] & 0x100);
 }
 
 static inline int IsDigit(int c) {
-    return (c < 0 || c >= 128) ? 0 : (data_020c3660[c] & 0x8);
+    return (c < 0 || c >= 128) ? 0 : (gCharClasses[c] & 0x8);
 }
 
 static inline int IsAlpha(int c) {
-    return (c < 0 || c >= 128) ? 0 : (data_020c3660[c] & 0x1);
+    return (c < 0 || c >= 128) ? 0 : (gCharClasses[c] & 0x1);
 }
 
 static inline int ToUpper(int c) {
-    return (c < 0 || c >= 128) ? c : data_020c35e0[c];
+    return (c < 0 || c >= 128) ? c : gUpperCaseTable[c];
 }
 
 unsigned int __strtoul(int base, int limit, GetcFn fn, void *src, int *consumed, int *negative,

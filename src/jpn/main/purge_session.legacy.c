@@ -9,7 +9,7 @@ typedef struct {
     char pad5b;
 } Entry02077d08;
 
-extern Entry02077d08 data_021a063c[4];
+extern Entry02077d08 gSslSessionCache[4];
 
 void purge_session(void *packet) {
     int i;
@@ -17,7 +17,7 @@ void purge_session(void *packet) {
     Entry02077d08 *entry;
 
     state = OS_DisableIrq();
-    entry = data_021a063c;
+    entry = gSslSessionCache;
     for (i = 0; i < 4; i++, entry++) {
         if (entry->f5a && memcmp((unsigned char *)entry, (unsigned char *)packet + 0x74, 32) == 0) {
             entry->f5a = 0;

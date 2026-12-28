@@ -1,6 +1,8 @@
-/* Ov002_CanActivateDDTrapHole: 1 iff the slot kind (bits 6..11 of +2) is 8 or 9. */
-#include "ov002_core.h"
-int Ov002_CanActivateDDTrapHole(void *arg0) {
-    int k = (unsigned)(*(u16 *)((char *)arg0 + 2) << 20) >> 26;
-    return (u16)(k + 65528) <= 1;
+#include "../game/ov002_effect_steps.h"
+#include "../game/ov002_summon.h"
+
+/* A reply to a Special Summon or to a monster being Set. */
+int Ov002_CanActivateDDTrapHole(Ov002Effect *effect, Ov002Effect *unusedPrevious) {
+    /* EVENT_SPECIAL_SUMMON or EVENT_SET_MONSTER */
+    return (u16)(effect->event + (u16)-EVENT_SPECIAL_SUMMON) <= 1;
 }

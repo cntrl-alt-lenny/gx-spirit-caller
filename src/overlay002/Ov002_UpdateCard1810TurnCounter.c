@@ -1,9 +1,9 @@
 #include "game/ov002_turn.h"
 #include "game/ov002_effects.h"
 
-extern char data_ov002_022cf1a8[];
+extern char gOv002_Duel_SlotCounter[];
 extern int Ov002_GetSlotCardId(int player, int slot);
-extern void func_ov002_021d9144(int, int, int);
+extern void Ov002_QueueIncrementOrResetSlotCounter(int player, int slot, int increment);
 extern void Ov002_QueueSetSlotCounter(int player, int slot, int value);
 
 int Ov002_UpdateCard1810TurnCounter(void) {
@@ -25,8 +25,8 @@ int Ov002_UpdateCard1810TurnCounter(void) {
                     (int)TURN.turnCount + 1 !=
                             (unsigned short)(CURSOR_SLOT(cursor).counter >> 16)) {
                 count = (unsigned short)*(
-                        unsigned int *)(data_ov002_022cf1a8 + rowOffset + slot * sizeof(Ov002Slot));
-                func_ov002_021d9144(player, slot, 1);
+                        unsigned int *)(gOv002_Duel_SlotCounter + rowOffset + slot * sizeof(Ov002Slot));
+                Ov002_QueueIncrementOrResetSlotCounter(player, slot, 1);
                 Ov002_QueueSetSlotCounter(player, slot,
                         (unsigned short)(count + 1) |
                                 ((unsigned short)((int)TURN.turnCount + 1) << 16));

@@ -1,7 +1,7 @@
 #include "../game/ov002_effects.h"
 
-extern int Ov002_GetSpellImmunityMask(int self, int idx);
-extern int Ov002_GetTrapImmunityMask(int self, int idx);
+extern int Ov002_GetSpellImmunityMask(int player, int slot);
+extern int Ov002_GetTrapImmunityMask(int player, int slot);
 
 int Ov002_CountEffectiveSlotLinksById(int player, int slot, int sourceId) {
     int spellMask = Ov002_GetSpellImmunityMask(player, slot);

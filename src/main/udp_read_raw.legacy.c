@@ -1,18 +1,22 @@
+/* Waits for a datagram, or on a ping socket for an echo reply. Stores in *length how much of it is
+ * in the receive buffer, and returns that buffer. */
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 
-int udp_read_raw(int *out, void *connection) {
-    int value;
-    int state;
+#include "game/cps.h"
 
-    state = OS_DisableIrq();
-    value = *(int *)((char *)connection + 0x44);
-    while (value == 0) {
-        *(int *)((char *)connection + 4) = 3;
-        OS_SleepThread(0);
-        value = *(int *)((char *)connection + 0x44);
+u8 *udp_read_raw(int *length, CpsSocket *socket) {
+    int waiting;
+    int irq;
+
+    irq = OS_DisableIrq();
+    waiting = socket->receiveLength;
+    while (waiting == 0) {
+        socket->wait = CPS_WAIT_DATAGRAM;
+        OS_SleepThread(NULL);
+        waiting = socket->receiveLength;
     }
-    OS_RestoreIrq(state);
-    *out = value;
-    return *(int *)((char *)connection + 0x40);
+    OS_RestoreIrq(irq);
+    *length = waiting;
+    return socket->receiveBuffer;
 }

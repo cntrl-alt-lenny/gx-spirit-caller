@@ -1,6 +1,6 @@
 typedef unsigned int u32;
-extern const u32 data_021024a8[];
-extern const u32 data_021023e8[];
+extern const u32 gMd5SineTable[];
+extern const u32 gMd5WordIndexTable[];
 #define ROT(x,n) (((x) << (n)) | ((x) >> (32-(n))))
 #define F(x,y,z) (((x)&(y)) | (~(x)&(z)))
 #define G(x,y,z) (((x)&(z)) | ((y)&~(z)))
@@ -30,7 +30,7 @@ void ProcessBlock(Ctx *ctx) {
     b = ctx->state[1];
     c = ctx->state[2];
     d = ctx->state[3];
-    k = data_021024a8;
+    k = gMd5SineTable;
     p = x;
     for (i = 0; i < 4; i++) {
         STEP(F, a, b, c, d, *p++, *k++, 7);
@@ -38,7 +38,7 @@ void ProcessBlock(Ctx *ctx) {
         STEP(F, c, d, a, b, *p++, *k++, 17);
         STEP(F, b, c, d, a, *p++, *k++, 22);
     }
-    idx = data_021023e8;
+    idx = gMd5WordIndexTable;
     for (i = 0; i < 4; i++) {
         STEP(G, a, b, c, d, x[*idx++], *k++, 5);
         STEP(G, d, a, b, c, x[*idx++], *k++, 9);

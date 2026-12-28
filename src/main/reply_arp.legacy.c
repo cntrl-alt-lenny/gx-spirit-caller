@@ -1,31 +1,18 @@
-/* reply_arp: stamp a size field, relocate a 10-byte chunk, splice
- * in a 6-byte constant, byte-swap gOwnIpAddress's high/low 16-bit
- * halves into two header fields (network byte order), then two more
- * const-splices and a final call -- all addressed relative to `a`,
- * including NEGATIVE offsets (a-8, a-0xe), so `a` sits mid-buffer.
- */
+/* Turns a received ARP request into the reply, rebuilds the Ethernet addresses before it and
+ * sends the frame. */
+#include "game/cps.h"
 
-extern void func_02094688(const void *src, void *dst, int n);
-extern void send_packet(void *packet, int size, int extra, int extraSize);
-extern int gOwnIpAddress;
-extern char data_0219ef2c[];
+void reply_arp(CpsArpPacket *packet) {
+    packet->operation = Net_Swap16(ARP_REPLY);
+    /* the sender's MAC and IP address become the target's */
+    func_02094688(packet->senderMac, packet->targetMac, CPS_MAC_SIZE + 4);
+    func_02094688(gOwnMacAddress, packet->senderMac, CPS_MAC_SIZE);
 
-void reply_arp(char *a) {
-    unsigned short hi, lo;
+    packet->senderIp[0] = Net_Swap16((u16)(gOwnIpAddress >> 16));
+    packet->senderIp[1] = Net_Swap16((u16)gOwnIpAddress);
 
-    *(unsigned short *)(a + 0x6) = 0x200;
-    func_02094688(a + 0x8, a + 0x12, 10);
-    func_02094688(data_0219ef2c, a + 0x8, 6);
-
-    hi = (unsigned short)((unsigned int)gOwnIpAddress >> 16);
-    hi = (hi >> 8) | (hi << 8);
-    *(unsigned short *)(a + 0xe) = hi;
-
-    lo = (unsigned short)gOwnIpAddress;
-    lo = (lo >> 8) | (lo << 8);
-    *(unsigned short *)(a + 0x10) = lo;
-
-    func_02094688(a + 0x12, a - 0xe, 6);
-    func_02094688(data_0219ef2c, a - 0x8, 6);
-    send_packet(a - 0xe, 0x2a, 0, 0);
+    func_02094688(packet->targetMac, ((CpsEtherHeader *)packet - 1)->destination, CPS_MAC_SIZE);
+    func_02094688(gOwnMacAddress, ((CpsEtherHeader *)packet - 1)->source, CPS_MAC_SIZE);
+    send_packet((CpsEtherHeader *)packet - 1,
+        sizeof(CpsEtherHeader) + sizeof(CpsArpPacket), NULL, 0);
 }

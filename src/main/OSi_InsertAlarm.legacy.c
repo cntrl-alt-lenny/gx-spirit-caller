@@ -11,7 +11,7 @@ struct Alarm {
     u64 period;
     u64 start;
 };
-extern Alarm *data_021a66d4[2];
+extern Alarm *gOSi_AlarmQueue[2];
 extern u64 _ll_udiv(u64, u64);
 extern void OSi_SetTimer(Alarm *alarm);
 
@@ -29,7 +29,7 @@ void OSi_InsertAlarm(Alarm *alarm, u64 time) {
         }
     }
     alarm->time = time;
-    for (p = data_021a66d4[0]; p; p = p->next) {
+    for (p = gOSi_AlarmQueue[0]; p; p = p->next) {
         if ((s64)(time - p->time) < 0) {
             alarm->prev = p->prev;
             p->prev = alarm;
@@ -38,20 +38,20 @@ void OSi_InsertAlarm(Alarm *alarm, u64 time) {
                 alarm->prev->next = alarm;
                 return;
             }
-            data_021a66d4[0] = alarm;
+            gOSi_AlarmQueue[0] = alarm;
             OSi_SetTimer(alarm);
             return;
         }
     }
     alarm->next = 0;
-    p = data_021a66d4[1];
-    data_021a66d4[1] = alarm;
+    p = gOSi_AlarmQueue[1];
+    gOSi_AlarmQueue[1] = alarm;
     alarm->prev = p;
     if (p) {
         p->next = alarm;
         return;
     }
-    data_021a66d4[1] = alarm;
-    data_021a66d4[0] = alarm;
+    gOSi_AlarmQueue[1] = alarm;
+    gOSi_AlarmQueue[0] = alarm;
     OSi_SetTimer(alarm);
 }

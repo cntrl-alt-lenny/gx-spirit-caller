@@ -1,29 +1,19 @@
-#include "game/ov002_areas.h"
-#include "../game/ov002_duel.h"
+#include "../game/ov002_effect_steps.h"
 
-extern unsigned int Card_GetType(int id);
-extern unsigned int Card_GetLevel(int id);
-extern int func_ov002_021ca360(int arg0, int arg1);
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
+extern u32 Card_GetType(int id);
+extern u32 Card_GetLevel(int id);
+extern int Ov002_CanSpecialSummonCard(int player, int cardId);
 
-void Ov002_ListCardsForBabycerasaurus(int player, int unused1, int unused2) {
-    int side = player & 1;
-    unsigned int idx = 0;
-    unsigned int count = data_ov002_022cf08c.players[side].deckCount;
-    if (count > idx) {
-        Ov002CardWord *row = data_ov002_022cf08c.players[side].deck;
-        Ov002Player *base = &data_ov002_022cf08c.players[side];
-        do {
-            int id = row->id;
-            if (Card_GetType(id) == 9) {
-                if ((int)Card_GetLevel(id) <= 4) {
-                    if (func_ov002_021ca360(player, id) != 0) {
-                        Ov002_AddToCardList(player, DECK, idx);
-                    }
-                }
-            }
-            idx++;
-            row++;
-        } while (idx < base->deckCount);
+/* Monsters of type 9 up to level 4 in the deck that can be Special Summoned. */
+void Ov002_ListCardsForBabycerasaurus(int player, int unusedCard, int unusedFilter) {
+    u32 i;
+
+    for (i = 0; i < DUEL.players[player & 1].deckCount; i++) {
+        int id = DUEL.players[player & 1].deck[i].id;
+
+        if (Card_GetType(id) == 9 && (int)Card_GetLevel(id) <= 4 &&
+                Ov002_CanSpecialSummonCard(player, id) != 0) {
+            Ov002_AddToCardList(player, DECK, i);
+        }
     }
 }

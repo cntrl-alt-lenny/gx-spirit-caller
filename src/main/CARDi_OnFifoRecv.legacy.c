@@ -1,26 +1,17 @@
+/* CARDi_OnFifoRecv: the other processor has finished a request; wakes the thread that waits. */
+#include "game/card_service.h"
 #include <nitro/os_sync.h>
 
-typedef struct {
-    char _pad[0x64];
-    unsigned int flag;
-} ctx_020919d8_t;
+#define CARD_FIFO_TAG 11
 
-typedef struct {
-    char pad_0[0x104];
-    ctx_020919d8_t *field_104;
-    char pad_108[0xc];
-    unsigned int field_114;
-} Data_021a84c0_t;
-
-extern Data_021a84c0_t gCartridgeState;
-
-void CARDi_OnFifoRecv(int a, int b, int c) {
-    if (a != 11) {
+void CARDi_OnFifoRecv(int tag, int data, int flag) {
+    if (tag != CARD_FIFO_TAG) {
         return;
     }
-    if (c == 0) {
+    if (flag == 0) {
         return;
     }
-    *(unsigned int *)((char *)&gCartridgeState + 0x114) &= ~0x20;
-    OS_WakeupThreadDirect(gCartridgeState.field_104);
+    /* the casts are needed: without them the code differs */
+    ((CardService *)(char *)&gCartridgeState)->flags &= ~CARD_FLAG_REQUEST_SENT;
+    OS_WakeupThreadDirect(gCartridgeState.requestThread);
 }

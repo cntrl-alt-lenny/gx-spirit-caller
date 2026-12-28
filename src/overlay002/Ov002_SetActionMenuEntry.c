@@ -1,14 +1,11 @@
 #include "game/ov002_view.h"
 
+/* A negative action leaves the button as it is. */
 void Ov002_SetActionMenuEntry(Ov002ActionMenu *menu, int button, int action) {
-    int *slot;
-
     if (action < 0) {
         return;
     }
-    /* Form the indexed address first to retain the original load offset. */
-    slot = (int *)((char *)((int *)menu + button) + 0x1c);
-    if (action != *slot) {
-        *slot = action;
+    if (action != menu->actions[button]) {
+        menu->actions[button] = action;
     }
 }

@@ -1,7 +1,9 @@
 #include "game/ov010_core.h"
 
-extern char *GraphicsFile_FindBlock(void *file, u32 tag);         /* finds a block of a file */
-extern u16 *GraphicsFile_GetPalette(void *file);                  /* the colours of its block 'PALT' */
+struct GraphicsFile;
+extern char *GraphicsFile_FindBlock(struct GraphicsFile *file, u32 tag);         /* finds a block of a file */
+struct GraphicsFile;
+extern u16 *GraphicsFile_GetPalette(struct GraphicsFile *file);                  /* the colours of its block 'PALT' */
 
 #define BLOCKS 32                   /* 128 pixels, across and down */
 #define OPAQUE 0x8000

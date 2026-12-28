@@ -1,6 +1,6 @@
 #include "game/ov002_ai.h"
 
-extern int Ov002_AiCanTributeSlot(int player, int owner, int slot, int forSummon);
+extern int Ov002_AiCanTributeSlot(int player, int slotPlayer, int slot, int forSummon);
 
 unsigned int Ov002_AiGetTributeMask(int player, int forSummon) {
     unsigned int mask = 0;

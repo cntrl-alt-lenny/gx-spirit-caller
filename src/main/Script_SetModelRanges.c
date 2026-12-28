@@ -3,14 +3,14 @@ typedef struct Pair78 {
     s16 a, b;
 } Pair78;
 
-extern Pair78 data_0219a914[]; /* [3] */
+extern Pair78 gScriptModelRanges[]; /* [3] */
 extern s16 gObject3dState;
 extern s16 data_02186aee;
 
 int Script_SetModelRanges(int *arg) {
     int i;
     int sum = 0;
-    Pair78 *entry = data_0219a914;
+    Pair78 *entry = gScriptModelRanges;
 
     for (i = 0; i < 3; i++) {
         s16 t;

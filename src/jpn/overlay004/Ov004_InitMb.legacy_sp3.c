@@ -1,28 +1,34 @@
 #include "ov004_wifi.h"
 
-extern void OS_GetOwnerInfo(u8 *out);
-extern void func_020a1d48(void *callback);
-extern int func_020a3d40(int arg0, int arg1);
-extern int func_020a3e54(void *work, PlayerLabel *input, u32 arg2, u32 arg3, u32 arg4);
+/* As in game/download_play.h, which does not fit with ov004_wifi.h. */
+typedef void (*MbChildEventCallback)(int child, int state, void *data);
 
-void Ov004_InitMb(u32 arg0, u32 arg1) {
-    PlayerLabel info;
+extern void OS_GetOwnerInfo(struct OwnerInfo *out);
+extern void Mb_SetChildEventCallback(MbChildEventCallback callback);
+extern int Mb_SetTransferSizes(int parentPacketSize, int maxChildren);
+extern int Mb_InitWork(void *memory, PlayerLabel *owner, u32 gameGroup, u32 groupId, u32 dma);
+
+/* Prepares the host that sends the program, under this console owner's name. Ov004_StartMb starts
+ * it later. */
+void Ov004_InitMb(u32 gameGroup, u32 groupId) {
+    PlayerLabel label;
     ConsoleOwner owner;
 
-    OS_GetOwnerInfo((u8 *)&owner);
-    info.colour = owner.colour;
-    info.nameChars = owner.nameChars;
-    func_02094688(owner.displayName, info.displayName, owner.nameChars << 1);
-    info.consoleNumber = 0;
+    OS_GetOwnerInfo(&owner);
+    label.colour = owner.colour;
+    label.nameChars = owner.nameChars;
+    func_02094688(owner.displayName, label.displayName, owner.nameChars << 1);
+    label.consoleNumber = 0;
     {
         DownloadProgress status = {0};
         gOv004_MbWork->status = status;
     }
     gOv004_MbWork->hostMemory = gOv004_MbWork->hostStorage;
-    if (func_020a3e54(gOv004_MbWork->hostMemory, &info, arg0, arg1, 2)) {
-        func_02093b08();
+    if (Mb_InitWork(gOv004_MbWork->hostMemory, &label, gameGroup, groupId, 2)) {
+        OS_HaltForever();
     }
-    func_020a3d40(0x100, 1);
-    func_020a1d48(Ov004_HandleMbChildEvent);
+    Mb_SetTransferSizes(0x100, 1);
+    /* the handler takes the child as u16 */
+    Mb_SetChildEventCallback((MbChildEventCallback)Ov004_HandleMbChildEvent);
     Ov004_SetMbState(1);
 }

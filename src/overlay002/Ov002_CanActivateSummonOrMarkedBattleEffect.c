@@ -1,32 +1,29 @@
-struct Self0220c5fc {
-    unsigned short f_0;
-    unsigned short b0 : 1;
-    unsigned short row : 5;
-    unsigned short type : 6;
-    unsigned short _pad : 4;
-};
+#include "game/ov002_effect_steps.h"
+#include "game/ov002_battle.h"
 
-extern char data_ov002_022cf1a8[];
-extern int Ov002_CanActivateExtraAttack(struct Self0220c5fc *effect, int context);
-extern int Ov002_CanActivateMonsterToGraveByBattle(struct Self0220c5fc *effect, int arg1);
+extern char gOv002_Duel_SlotCounter[];
+extern int Ov002_CanActivateExtraAttack(Ov002Effect *effect, Ov002Effect *context);
+extern int Ov002_CanActivateMonsterToGraveByBattle(Ov002Effect *effect, Ov002Effect *unusedContext);
 
-int Ov002_CanActivateSummonOrMarkedBattleEffect(struct Self0220c5fc *self, int arg1) {
-    switch (self->type) {
+/* Event 6 is always allowed. The damage and destruction events each need their own bit in the
+ * source slot's counter. */
+int Ov002_CanActivateSummonOrMarkedBattleEffect(Ov002Effect *effect, Ov002Effect *context) {
+    switch (effect->event) {
     case 6:
         return 1;
-    case 15: {
-        int b0 = self->b0;
-        int row = self->row;
-        if (*(int *)(data_ov002_022cf1a8 + (b0 & 1) * 0x868 + row * 20) & 2) {
-            return Ov002_CanActivateExtraAttack(self, arg1);
+    case EVENT_DAMAGE: {
+        int player = effect->player;
+        int slot = effect->slot;
+        if (*(int *)(gOv002_Duel_SlotCounter + PLAYER_OFFSET(player) + SLOT_OFFSET(slot)) & 2) {
+            return Ov002_CanActivateExtraAttack(effect, context);
         }
         break;
     }
-    case 22: {
-        int b0 = self->b0;
-        int row = self->row;
-        if (*(int *)(data_ov002_022cf1a8 + (b0 & 1) * 0x868 + row * 20) & 4) {
-            return Ov002_CanActivateMonsterToGraveByBattle(self, arg1);
+    case EVENT_DESTROYED: {
+        int player = effect->player;
+        int slot = effect->slot;
+        if (*(int *)(gOv002_Duel_SlotCounter + PLAYER_OFFSET(player) + SLOT_OFFSET(slot)) & 4) {
+            return Ov002_CanActivateMonsterToGraveByBattle(effect, context);
         }
         break;
     }

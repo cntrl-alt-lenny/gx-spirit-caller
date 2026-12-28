@@ -1,15 +1,12 @@
-typedef struct {
-    unsigned char pad, sign, precision, alternate, length, conversion;
-    int width, digits;
-} Format;
+#include "game/base_ten.h"
 
-char *long2str(unsigned int value, char *end, Format format) {
+char *long2str(unsigned int value, char *end, PrintfFormat format) {
     unsigned int base;
     char *p = end;
     int count;
     int negative = 0;
     int digit;
-    int precision = format.digits;
+    int precision = format.precision;
 
     count = 0;
     *--p = 0;
@@ -60,7 +57,7 @@ char *long2str(unsigned int value, char *end, Format format) {
         *--p = '0';
         ++count;
     }
-    if (format.pad == 2) {
+    if (format.justify == 2) {
         precision = format.width;
         if (negative || format.sign) {
             --precision;

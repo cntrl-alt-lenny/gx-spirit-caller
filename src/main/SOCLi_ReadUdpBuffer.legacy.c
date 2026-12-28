@@ -40,7 +40,8 @@ typedef struct {
     void (*free)(void *);
 } Allocator;
 
-extern Allocator *data_0219ecd8;
+extern Allocator *gSoclConfig;
+/* The definition takes the socket as an int; with a cast to int here the bytes differ. */
 extern int SOCL_SocketIsInvalid(Socket *socket);
 extern void func_02094688(const void *src, void *dst, u32 size);
 
@@ -89,7 +90,7 @@ int SOCLi_ReadUdpBuffer(Socket *socket, void *dst, int size, u16 *tag, u32 *valu
             if (packet->next == 0) {
                 state->tail = 0;
             }
-            data_0219ecd8->free(packet);
+            gSoclConfig->free(packet);
             state->used -= result;
         }
     }

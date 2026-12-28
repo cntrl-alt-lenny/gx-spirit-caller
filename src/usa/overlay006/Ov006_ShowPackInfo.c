@@ -1,6 +1,6 @@
 #include "../game/ov006_core.h"
 
-extern const u32 data_020fd960[];               /* the script */
+extern const u32 gPackInfoScript[];               /* the script */
 
 int Ov006_ShowPackInfo(PackInfo *info, int show) {
     info->isShown = show;
@@ -12,7 +12,7 @@ int Ov006_ShowPackInfo(PackInfo *info, int show) {
         Ov006_ShowPackInfoText(info, 1);
         Ov006_LoadNextPageSign(info);
         if (info->script == 0) {
-            info->script = Script_Open(data_020fd960);
+            info->script = Script_Open(gPackInfoScript);
             Script_Start(info->script);
             Ov006_SetInfoPack(info, info->pack, 1);
         }

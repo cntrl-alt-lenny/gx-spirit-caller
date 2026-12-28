@@ -1,27 +1,26 @@
 #include "../game/ov002_duel.h"
+#include "../game/ov002_effect.h"
 
-struct node { char pad[8]; u16 arr8[5]; u16 f18; };
-struct Node;
 struct State { char pad[0x5a8]; int mode; };
-extern struct State data_ov002_022ce1a8;
+extern struct State gOv002_Chain;
 
-extern u16 Ov002_GetTargetSlot(struct node *, int);
-extern int Ov002_IsTargetStillThere(struct Node *self, int idx, int *out);
+extern u16 Ov002_GetTargetSlot(Ov002Effect *effect, int index);
+extern int Ov002_IsTargetStillThere(Ov002Effect *self, int idx, int *out);
 extern void Ov002_QueueFlipCardDisplay(int player, int slot, int faceUp);
 extern void Ov002_QueueSendCardId(int player, int cardId);
 extern void Ov002_QueueWait(int threshold);
 extern int Card_IsEffectMonster(int id);
-extern int Ov002_TryDestroyFirstTarget(void *self);
-int Ov002_ResolveRevealAndTestEffectMonster(struct node *self) {
+extern int Ov002_TryDestroyFirstTarget(Ov002Effect *effect);
+int Ov002_ResolveRevealAndTestEffectMonster(Ov002Effect *self) {
  int pair = Ov002_GetTargetSlot(self, 0);
  int player = (u8)pair;
  int slot = (u8)((u16)pair >> 8);
- int id = data_ov002_022cf08c.players[player & 1].slots[slot].card.id;
- switch (data_ov002_022ce1a8.mode) {
+ int id = gOv002_Duel.players[player & 1].slots[slot].card.id;
+ switch (gOv002_Chain.mode) {
  case 0x80:
-  if (Ov002_IsTargetStillThere((struct Node *)self, 0, 0) != 0 &&
-      data_ov002_022cf08c.players[player & 1].slots[slot].active == 0 &&
-      data_ov002_022cf08c.players[player & 1].slots[slot].value != 0) {
+  if (Ov002_IsTargetStillThere(self, 0, 0) != 0 &&
+      gOv002_Duel.players[player & 1].slots[slot].active == 0 &&
+      gOv002_Duel.players[player & 1].slots[slot].value != 0) {
    Ov002_QueueFlipCardDisplay(player, slot, 1);
    return 0x7f;
   }

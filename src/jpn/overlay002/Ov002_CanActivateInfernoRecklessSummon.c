@@ -23,24 +23,25 @@ typedef struct {
     u32 active:1;
     u32 pad4:16;
 } Self;
-extern char data_ov002_022ce1a8[];
+extern char gOv002_Chain[];
 
-extern int Ov002_CountMonstersWithFilters(int side, int, int);
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(S021ff3bc *effect, int unused1);
+extern int Ov002_CountMonstersWithFilters(int side, int x, int y);
+struct Ov002Effect;
+extern int Ov002_CanActivateSpecialSummonWithFreeZone(struct Ov002Effect *effect, struct Ov002Effect *unusedContext);
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Card_IsToken(int id);
 extern int Ov002_GetSlotAttack(int a, int b);
 extern int Ov002_GetCardListArgument(Self *self);
 extern int Ov002_CountListableCards(int player, int card, int filter);
-int Ov002_CanActivateInfernoRecklessSummon(Self *self, int arg) {
+int Ov002_CanActivateInfernoRecklessSummon(Self *self, struct Ov002Effect *arg) {
     unsigned int i, count;
     int n;
     char *p;
     int side, slot, card;
     if (Ov002_CountMonstersWithFilters(1-self->player,1,0)==0) return 0;
-    if (Ov002_CanActivateSpecialSummonWithFreeZone((S021ff3bc *)self,arg)==0) return 0;
-    n=*(int *)(data_ov002_022ce1a8+0x5d4);
-    p=data_ov002_022ce1a8;
+    if (Ov002_CanActivateSpecialSummonWithFreeZone((struct Ov002Effect *)self,arg)==0) return 0;
+    n=*(int *)(gOv002_Chain+0x5d4);
+    p=gOv002_Chain;
     count=0;
     for(i=0;i<n;i++,p++) {
         if ((unsigned char)p[0x5dc]==8) count++;
@@ -52,12 +53,12 @@ int Ov002_CanActivateInfernoRecklessSummon(Self *self, int arg) {
         card=Ov002_GetSlotCardId(side,slot);
         if(side!=self->player) return 0;
         if(!self->active) return 0;
-        if(data_ov002_022cf08c.players[side&1].slots[slot].active==0) return 0;
-        if(self->value != data_ov002_022cf08c.players[side&1].slots[slot].card.index*2 + data_ov002_022cf08c.players[side&1].slots[slot].card.player) return 0;
+        if(gOv002_Duel.players[side&1].slots[slot].active==0) return 0;
+        if(self->value != gOv002_Duel.players[side&1].slots[slot].card.index*2 + gOv002_Duel.players[side&1].slots[slot].card.player) return 0;
         if(Card_IsToken(card)!=0) return 0;
         if(Ov002_GetSlotAttack(side,slot)>0x5dc) return 0;
         self->card=card;
-        if(data_ov002_022cf08c.players[self->player&1].deckCount==0) {
+        if(gOv002_Duel.players[self->player&1].deckCount==0) {
             int v=Ov002_GetCardListArgument(self);
             if(Ov002_CountListableCards(self->player,self->id,v)==0) return 0;
         }

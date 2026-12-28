@@ -6,7 +6,7 @@ enum { SCREEN_PICK_TRIBUTE = 0x28 };
 
 extern int Ov002_ChooseSummonTributes(void);
 extern void Ov002_ShowPrompt(int player, int text);
-extern void func_ov002_022592ec(int filter);
+extern void func_ov002_022592ec(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
 extern int Ov002_FilterSpecialSummonTribute(int player, int area, int index);
 extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int, int, int));
@@ -21,9 +21,9 @@ int Ov002_ChooseSpecialSummonTribute(void) {
             Ov002_AiPickTarget(SUMMON.player, SUMMON.card, Ov002_FilterSpecialSummonTribute);
         } else {
             Ov002_ShowPrompt(SUMMON.player, MSG_CHOOSE_TRIBUTE);
-            func_ov002_022592ec((int)Ov002_FilterSpecialSummonTribute);
+            func_ov002_022592ec(Ov002_FilterSpecialSummonTribute);
         }
-        data_ov002_022cd318.phase++;
+        gOv002_Summon_Phase.phase++;
         return 0;
     case 1: {
         int player;

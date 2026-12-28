@@ -1,20 +1,20 @@
 #include "../game/ov002_chain.h"
 #include "../game/ov002_turn.h"
 
-extern char data_ov002_022cabbc[];
+extern char gOv002_DialogLineBreak[];
 extern char *Card_GetName(int id);
 extern int Card_IsMonster(int id);
-extern int func_ov002_021ae3c0(int text, int replyMode);
+extern int Ov002_AskForReply(int text, int replyMode);
 extern void Ov002_SendShortLinkMessage(int message, int first, int second, int third);
 extern int Ov002_HasEventReply(int player, int applyFilter);
 extern int Ov002_HasChainReply(Ov002Effect *link, int player, int applyFilter);
 extern void Ov002_FormatEventReplyPrompt(unsigned short *prompt);
 extern void Ov002_StartLocalSelection(int kind);
-extern int Ov002_AiChooseEventReply(int player, void *previous);
+extern int Ov002_AiChooseEventReply(int player, Ov002Effect *previous);
 extern int Ov002_AiChooseChainReply(int player, Ov002Effect *link);
 extern void Ov002_CopyDialogText(void *destination, unsigned int text);
 extern void Ov002_AppendDialogText(void *destination, unsigned int text);
-extern void Ov002_FormatText(char *destination, const char *format, const char *replacement);
+extern void Ov002_FormatText(char *destination, int format, const char *replacement);
 
 int Ov002_AnswerLinkReplyRequest(void) {
     char prompt[0x100];
@@ -51,22 +51,22 @@ int Ov002_AnswerLinkReplyRequest(void) {
         if (EFFECTS.replyingToChain != 0) {
             if (Ov002_HasChainReply(card, player, 0) == 0) {
                 Ov002_CopyDialogText(prompt, 0xcd);
-                Ov002_AppendDialogText(prompt, (unsigned int)data_ov002_022cabbc);
+                Ov002_AppendDialogText(prompt, (unsigned int)gOv002_DialogLineBreak);
                 Ov002_AppendDialogText(prompt, 0xce);
                 promptMode = 0;
             } else {
                 if (Card_IsMonster(card->id) != 0) {
-                    Ov002_FormatText(prompt, (const char *)7, Card_GetName(card->id));
+                    Ov002_FormatText(prompt, 7, Card_GetName(card->id));
                     promptMode = Ov002_HasChainReply(card, player, 1) + 1;
                 } else {
-                    Ov002_FormatText(prompt, (const char *)8, Card_GetName(card->id));
+                    Ov002_FormatText(prompt, 8, Card_GetName(card->id));
                     promptMode = Ov002_HasChainReply(card, player, 1) + 1;
                 }
             }
         } else {
             if (Ov002_HasEventReply(player, 0) == 0) {
                 Ov002_CopyDialogText(prompt, 0xcc);
-                Ov002_AppendDialogText(prompt, (unsigned int)data_ov002_022cabbc);
+                Ov002_AppendDialogText(prompt, (unsigned int)gOv002_DialogLineBreak);
                 Ov002_AppendDialogText(prompt, 0xce);
                 promptMode = 0;
             } else {
@@ -77,7 +77,7 @@ int Ov002_AnswerLinkReplyRequest(void) {
         if (EFFECTS.linkReplyState == 5) {
             promptMode = 3;
         }
-        func_ov002_021ae3c0((int)prompt, promptMode);
+        Ov002_AskForReply((int)prompt, promptMode);
         EFFECTS.linkReplyState = 2;
         return 0;
     case 2:

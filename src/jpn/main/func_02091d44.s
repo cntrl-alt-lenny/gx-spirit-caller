@@ -3,13 +3,13 @@
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .extern data_021a62e8
-        .extern data_021a62ec
+        .extern gOsCurrentThreadPtr
+        .extern gOsThreadAvailable
         .extern gOsThreadInfo
-        .extern data_021a62f4
-        .extern data_021a6300
-        .extern data_021a63c0
-        .extern data_021a6548
+        .extern gOsThreadInfo_CurrentThread
+        .extern gOsIdleThread
+        .extern gOsMainThread
+        .extern gOsArenaInitialized
         .extern data_027e0000
         .extern OSi_IdleThreadProc
         .extern OS_SetSwitchThreadCallback
@@ -89,18 +89,18 @@ OS_InitThread:
     add sp, sp, #0x8
     ldmia sp!, {r4, r5, r6, lr}
     bx lr
-_LIT0: .word data_021a62ec
+_LIT0: .word gOsThreadAvailable
 _LIT1: .word 0x00000000
-_LIT2: .word data_021a63c0
+_LIT2: .word gOsMainThread
 _LIT3: .word gOsThreadInfo
 _LIT4: .word 0x027e0620
 _LIT5: .word data_027e0000
 _LIT6: .word 0x00000400
-_LIT7: .word data_021a62f4
-_LIT8: .word data_021a62e8
+_LIT7: .word gOsThreadInfo_CurrentThread
+_LIT8: .word gOsCurrentThreadPtr
 _LIT9: .word 0xfddb597d
 _LIT10: .word 0x7bf9dd5b
 _LIT11: .word 0x027fffa0
-_LIT12: .word data_021a6300
+_LIT12: .word gOsIdleThread
 _LIT13: .word OSi_IdleThreadProc
-_LIT14: .word data_021a6548
+_LIT14: .word gOsArenaInitialized

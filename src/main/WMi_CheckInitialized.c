@@ -1,7 +1,7 @@
-extern unsigned short data_021a8d28;
+extern unsigned short gWmInitialized;
 
 int WMi_CheckInitialized(void) {
-    if (data_021a8d28 != 0) {
+    if (gWmInitialized != 0) {
         return 0;
     }
     return 3;

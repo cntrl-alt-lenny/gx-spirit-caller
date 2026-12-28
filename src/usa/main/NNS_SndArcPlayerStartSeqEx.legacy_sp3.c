@@ -1,30 +1,26 @@
 #include <nnsys/snd_arc_info.h>
 
-typedef unsigned char u8;
-typedef unsigned short u16;
-struct R {
-    char pad0[4];
-    u16 f4;
-    char pad6[2];
-    u8 f8;
-    u8 f9;
-};
-extern int StartSeq(void *o, int idx, int a2, int id, struct R * r, int a5);
+#include "game/library_objects.h"
 
-int NNS_SndArcPlayerStartSeqEx(void *handle, int slot, int a2, int a3, int a4) {
-    struct R *r = NNS_SndArcGetSeqInfo(a4);
+extern int StartSeq(SndHandle *handle, int playerGroup, int bankNo, int priority, SndSeqInfo *info,
+    int seqNo);
 
-    if (r == 0) {
+/* Plays a sequence; a negative player group, bank or priority takes the sequence's own. */
+int NNS_SndArcPlayerStartSeqEx(SndHandle *handle, int playerGroup, int bankNo, int priority,
+    int seqNo) {
+    SndSeqInfo *info = NNS_SndArcGetSeqInfo(seqNo);
+
+    if (info == 0) {
         return 0;
     }
-    if (a3 < 0) {
-        a3 = r->f8;
+    if (priority < 0) {
+        priority = info->playerPriority;
     }
-    if (a2 < 0) {
-        a2 = r->f4;
+    if (bankNo < 0) {
+        bankNo = info->bankNo;
     }
-    if (slot < 0) {
-        slot = r->f9;
+    if (playerGroup < 0) {
+        playerGroup = info->playerNo;
     }
-    return StartSeq(handle, slot, a2, a3, r, a4);
+    return StartSeq(handle, playerGroup, bankNo, priority, info, seqNo);
 }

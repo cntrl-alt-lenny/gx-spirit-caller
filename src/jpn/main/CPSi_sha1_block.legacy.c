@@ -1,6 +1,6 @@
 typedef unsigned int u32;
 extern void ssl_sha1_long_from_char(unsigned int *out, unsigned char *in, unsigned int length);
-extern unsigned int func_02078ca0(unsigned int index, unsigned int *state);
+extern unsigned int Cps_ExpandSha1Word(unsigned int index, unsigned int *state);
 #define R(x,n) (((x) << (n)) | ((x) >> (32-(n))))
 #define F(b,c,d) ((d) ^ ((b) & ((c) ^ (d))))
 #define P(b,c,d) ((d) ^ ((b) ^ (c)))
@@ -29,36 +29,36 @@ void CPSi_sha1_block(u32 *state, unsigned char *block) {
         j += 5;
     }
     STEP(a, b, c, d, e, w[15], F, 0x5a827999);
-    STEP(e, a, b, c, d, func_02078ca0(0, w), F, 0x5a827999);
-    STEP(d, e, a, b, c, func_02078ca0(1, w), F, 0x5a827999);
-    STEP(c, d, e, a, b, func_02078ca0(2, w), F, 0x5a827999);
-    STEP(b, c, d, e, a, func_02078ca0(3, w), F, 0x5a827999);
+    STEP(e, a, b, c, d, Cps_ExpandSha1Word(0, w), F, 0x5a827999);
+    STEP(d, e, a, b, c, Cps_ExpandSha1Word(1, w), F, 0x5a827999);
+    STEP(c, d, e, a, b, Cps_ExpandSha1Word(2, w), F, 0x5a827999);
+    STEP(b, c, d, e, a, Cps_ExpandSha1Word(3, w), F, 0x5a827999);
     j = 4;
     for (i2 = 0; i2 < 4; i2++) {
-        STEP(a, b, c, d, e, func_02078ca0(j, w), P, 0x6ed9eba1);
-        STEP(e, a, b, c, d, func_02078ca0(j + 1, w), P, 0x6ed9eba1);
+        STEP(a, b, c, d, e, Cps_ExpandSha1Word(j, w), P, 0x6ed9eba1);
+        STEP(e, a, b, c, d, Cps_ExpandSha1Word(j + 1, w), P, 0x6ed9eba1);
         j = (j + 2) & 15;
-        STEP(d, e, a, b, c, func_02078ca0(j, w), P, 0x6ed9eba1);
-        STEP(c, d, e, a, b, func_02078ca0(j + 1, w), P, 0x6ed9eba1);
-        STEP(b, c, d, e, a, func_02078ca0(j + 2, w), P, 0x6ed9eba1);
+        STEP(d, e, a, b, c, Cps_ExpandSha1Word(j, w), P, 0x6ed9eba1);
+        STEP(c, d, e, a, b, Cps_ExpandSha1Word(j + 1, w), P, 0x6ed9eba1);
+        STEP(b, c, d, e, a, Cps_ExpandSha1Word(j + 2, w), P, 0x6ed9eba1);
         j += 3;
     }
     for (i3 = 0; i3 < 4; i3++) {
-        STEP(a, b, c, d, e, func_02078ca0(j, w), M, 0x8f1bbcdc);
-        STEP(e, a, b, c, d, func_02078ca0(j + 1, w), M, 0x8f1bbcdc);
-        STEP(d, e, a, b, c, func_02078ca0(j + 2, w), M, 0x8f1bbcdc);
+        STEP(a, b, c, d, e, Cps_ExpandSha1Word(j, w), M, 0x8f1bbcdc);
+        STEP(e, a, b, c, d, Cps_ExpandSha1Word(j + 1, w), M, 0x8f1bbcdc);
+        STEP(d, e, a, b, c, Cps_ExpandSha1Word(j + 2, w), M, 0x8f1bbcdc);
         j = (j + 3) & 15;
-        STEP(c, d, e, a, b, func_02078ca0(j, w), M, 0x8f1bbcdc);
-        STEP(b, c, d, e, a, func_02078ca0(j + 1, w), M, 0x8f1bbcdc);
+        STEP(c, d, e, a, b, Cps_ExpandSha1Word(j, w), M, 0x8f1bbcdc);
+        STEP(b, c, d, e, a, Cps_ExpandSha1Word(j + 1, w), M, 0x8f1bbcdc);
         j += 2;
     }
     for (i4 = 0; i4 < 4; i4++) {
-        STEP(a, b, c, d, e, func_02078ca0(j, w), P, 0xca62c1d6);
-        STEP(e, a, b, c, d, func_02078ca0(j + 1, w), P, 0xca62c1d6);
-        STEP(d, e, a, b, c, func_02078ca0(j + 2, w), P, 0xca62c1d6);
-        STEP(c, d, e, a, b, func_02078ca0(j + 3, w), P, 0xca62c1d6);
+        STEP(a, b, c, d, e, Cps_ExpandSha1Word(j, w), P, 0xca62c1d6);
+        STEP(e, a, b, c, d, Cps_ExpandSha1Word(j + 1, w), P, 0xca62c1d6);
+        STEP(d, e, a, b, c, Cps_ExpandSha1Word(j + 2, w), P, 0xca62c1d6);
+        STEP(c, d, e, a, b, Cps_ExpandSha1Word(j + 3, w), P, 0xca62c1d6);
         j = (j + 4) & 15;
-        STEP(b, c, d, e, a, func_02078ca0(j, w), P, 0xca62c1d6);
+        STEP(b, c, d, e, a, Cps_ExpandSha1Word(j, w), P, 0xca62c1d6);
         j++;
     }
     state[0] += a;

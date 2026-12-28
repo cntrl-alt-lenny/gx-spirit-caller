@@ -1,28 +1,26 @@
-#include "game/ov002_areas.h"
-#include "ov002_core.h"
-extern int data_ov002_022cf0a0[];
+#include "../game/ov002_chain.h"
+
+extern int gOv002_Duel_GraveCount[];
 extern unsigned int Card_GetType(int id);
+extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 
-struct Ov002Ent {
-    unsigned int id : 13;
-    unsigned int rest : 19;
-};
+/* Lists the Spell Cards in the opponent's grave. */
+void Ov002_ListCardsForWhiteHornsD(int player, int unusedEffectId, int unusedFilter) {
+    u32 i = 0;
+    Ov002CardWord *card;
+    Ov002Player *record;
+    int opponent = 1 - player;
+    int offset = (opponent & 1) * (int)sizeof(Ov002Player);
 
-void Ov002_ListCardsForWhiteHornsD(int player, int unused1, int unused2) {
-    unsigned int i = 0;
-    struct Ov002Ent *e;
-    char *base;
-    int p = 1 - player;
-    int off = (p & 1) * 0x868;
-    if (*(unsigned int *)((char *)data_ov002_022cf0a0 + off) > i) {
-        base = (char *)data_ov002_022cf08c + off;
-        e = (struct Ov002Ent *)(base + 0x418);
+    if (*(u32 *)((char *)gOv002_Duel_GraveCount + offset) > i) {
+        record = (Ov002Player *)((char *)&DUEL + offset);
+        card = record->grave;
         do {
-            if (Card_GetType(e->id) == 0x16) {
-                Ov002_AddToCardList(p, GRAVE, i);
+            if (Card_GetType(card->id) == CARD_TYPE_SPELL) {
+                Ov002_AddToCardList(opponent, GRAVE, i);
             }
             i++;
-            e++;
-        } while (i < *(unsigned int *)(base + 0x14));
+            card++;
+        } while (i < record->graveCount);
     }
 }

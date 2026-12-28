@@ -1,5 +1,6 @@
 #include "../game/ov000_story.h"
 
+/* h is in degrees, s and v go from 0 to 1, all with 12 fraction bits. */
 void Ov000_HsvToRgb(int *r, int *g, int *b, int h, int s, int v) {
     int part, low, falling, rising;
 
@@ -19,9 +20,9 @@ void Ov000_HsvToRgb(int *r, int *g, int *b, int h, int s, int v) {
     if (h < 0) {
         h += FX(360);
     }
-    h /= 60;
-    part = h & 0xfff;               /* of a sixth of the circle */
-    low = (int)((((s64)v * (FX(1) - s) + 0x800) >> 12) << 8);
+    h /= 60;                        /* in sixths of the circle */
+    part = h & 0xfff;               /* how far into the sixth */
+    low = FX_MUL(v, FX(1) - s) << 8;
 
     falling = FX_MUL(v, FX(1) - FX_MUL(s, part));
     falling <<= 8;

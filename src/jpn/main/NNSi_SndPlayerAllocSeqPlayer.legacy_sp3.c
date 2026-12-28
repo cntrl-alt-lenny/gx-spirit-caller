@@ -12,15 +12,16 @@ typedef struct {
     void *head;              /* offset 0x0 */
 } List_t;
 
-extern Entry_t data_021a4bd4[];
+extern Entry_t gNNSi_SndPlayers[];
 
 extern void NNS_SndHandleReleaseSeq(List_t *pp);
-extern void ForceStopSeq(void *result);
-extern void *AllocSeqPlayer(int lvl);
+struct SndSeqPlayer;
+extern void ForceStopSeq(struct SndSeqPlayer *player);
+extern struct SndSeqPlayer *AllocSeqPlayer(int lvl);
 extern void InsertPlayerList(Entry_t *e, void *node);
 
 void *NNSi_SndPlayerAllocSeqPlayer(List_t *a, int idx, int id) {
-    Entry_t *e = &data_021a4bd4[idx];
+    Entry_t *e = &gNNSi_SndPlayers[idx];
     void *node;
 
     if (a->head != 0) {

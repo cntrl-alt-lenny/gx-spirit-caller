@@ -12,8 +12,8 @@ typedef struct {
     int (*next)(void *st);
     unsigned short flag;
 } Ctx;
-extern int NNS_G2dFontFindGlyphIndex(Ctx *c, int key);
-extern signed char *NNS_G2dFontGetCharWidthsFromIndex(Ctx *c, int key);
+extern unsigned short NNS_G2dFontFindGlyphIndex(Ctx *c, unsigned int key);
+extern signed char *NNS_G2dFontGetCharWidthsFromIndex(Ctx *c, unsigned int key);
 
 int NNSi_G2dFontGetStringWidth(Ctx *c, int spacing, const char *str, const char **end) {
     int width;

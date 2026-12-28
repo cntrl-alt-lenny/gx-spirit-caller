@@ -1,4 +1,5 @@
-extern void FreeHead(void *p);
+struct FndHeapHead;
+extern void FreeHead(struct FndHeapHead *heap);
 extern void FreeTail(void *list);
 
 void NNS_FndFreeToFrmHeap(void *p, int flags) {

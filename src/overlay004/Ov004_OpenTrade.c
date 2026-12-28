@@ -17,6 +17,8 @@ static inline void LoadCards(ConnectScene *scene) {
     }
 }
 
+/* Loads the trade. With a console with the old game, only the upper screen, the sprites of the
+ * lower one and the cards. */
 void Ov004_OpenTrade(void) {
     BackgroundLoad upper, lower, background;
     u16 textPalette[16];
@@ -119,8 +121,8 @@ void Ov004_OpenTrade(void) {
     MIi_CpuClearFast(0, G2S_GetBG1ScrPtr(), MAP_SIZE);
     Text_InitArea(&gTextState, 18, 3);
     MIi_CpuClearFast(0, (char *)Vram_GetBankBaseE() + 1 * TILE_SIZE, 18 * 3 * TILE_SIZE);
-    Text_SetLanguage(data_02104c78[Wireless_IsParent()]);
-    text = data_02104c7a[Wireless_IsParent()];
+    Text_SetLanguage(gSharedState_NameLanguages[Wireless_IsParent()]);
+    text = gSharedState_PlayerNames[Wireless_IsParent()];
     tiles = Vram_GetBankBaseE();
     Text_DrawWithOutline(&gTextState, text, tiles + 1 * TILE_SIZE,
                   (128 - Text_GetWidth(text, 12)) / 2 + 1, 1, 12);
@@ -128,7 +130,7 @@ void Ov004_OpenTrade(void) {
     Text_InitArea(&gTextState, 18, 3);
     MIi_CpuClearFast(0, (char *)Vram_GetBankBaseE() + 55 * TILE_SIZE, 18 * 3 * TILE_SIZE);
     Text_SetLanguage(gSave.nameLanguage);
-    text = (char *)(int)data_02105989;
+    text = (char *)(int)gSave_Name;     /* without the casts the code differs */
     tiles = Vram_GetBankBaseE();
     Text_DrawWithOutline(&gTextState, text, tiles + 55 * TILE_SIZE,
                   (128 - Text_GetWidth(text, 12)) / 2 + 3, 5, 12);

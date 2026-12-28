@@ -1,4 +1,4 @@
-#include "game/ov002_list_view.h"
+#include "../game/ov002_list_view.h"
 
 void Ov002_SetSliderPosition(Ov002Slider *slider, int offset) {
     int span;

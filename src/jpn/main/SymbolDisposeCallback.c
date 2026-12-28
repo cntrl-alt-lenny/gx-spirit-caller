@@ -1,5 +1,6 @@
-/* SymbolDisposeCallback: clear int at offset 0x88 of 3rd arg. */
+#include "game/library_objects.h"
 
-void SymbolDisposeCallback(int unused_a, int unused_b, void *p) {
-    *(int *)((char *)p + 0x88) = 0;
+/* The sound heap calls it when the memory with an archive's symbol block goes. */
+void SymbolDisposeCallback(void *memory, int size, int arc, int unused) {
+    ((SndArc *)arc)->symbols = 0;
 }

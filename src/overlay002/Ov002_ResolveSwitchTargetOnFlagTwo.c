@@ -1,10 +1,17 @@
-/* Ov002_ResolveSwitchTargetOnFlagTwo: only when d016c+208 has bit0 clear and bit1 set, run
- * Ov002_ResolveSwitchTargetByPosition (arg1 passed through); else 0. */
-#include "ov002_core.h"
-extern int Ov002_ResolveSwitchTargetByPosition(void *self, int b);
-int Ov002_ResolveSwitchTargetOnFlagTwo(void *arg0, int arg1) {
-    unsigned v = *(int *)(data_ov002_022d016c + 208);
-    if (v & 1) return 0;
-    if (!((v >> 1) & 1)) return 0;
-    return Ov002_ResolveSwitchTargetByPosition(arg0, arg1);
+#include "game/ov002_chain.h"
+#include "game/ov002_turn.h"
+
+extern int Ov002_ResolveSwitchTargetByPosition(Ov002Effect *effect, Ov002Effect *unusedPrevious);
+
+/* Only while bit 1 of the duel flags is set and bit 0 (a battle is worked out) is clear. */
+int Ov002_ResolveSwitchTargetOnFlagTwo(Ov002Effect *effect, Ov002Effect *previous) {
+    u32 flags = TURN.flags;
+
+    if (flags & 1) {
+        return 0;
+    }
+    if (!((flags >> 1) & 1)) {
+        return 0;
+    }
+    return Ov002_ResolveSwitchTargetByPosition(effect, previous);
 }

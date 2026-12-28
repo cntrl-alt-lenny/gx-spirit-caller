@@ -33,7 +33,7 @@ struct Func02204f28Self {
     struct Func02204f28F2 f2;
 };
 
-extern int Ov002_CountMonsters(int bit);
+extern int Ov002_CountMonsters(int player);
 
 int Ov002_CanActivateNeedleCeiling(struct Func02204f28Self *self) {
     int a = Ov002_CountMonsters(1 - self->f2.bit0);

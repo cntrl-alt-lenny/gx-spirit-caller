@@ -1,100 +1,88 @@
 #include <nitro/os_irq.h>
 #include <nitro/wcm.h>
 #include <nitro/wm_state.h>
+#include "game/library_objects.h"
+#include "game/wireless_library.h"
 
-typedef unsigned int u32;
-typedef struct {
-    char pad0[0x2260];
-    int state;
-    char pad1[8];
-    u32 mode;
-    char pad2[0x10];
-    unsigned short status;
-} State;
+extern WcmWork *gWcmWork;
 
-typedef struct {
-    char pad[2];
-    unsigned short field_2, field_4, field_6;
-} func_0207ae74_t;
-
-extern State *gWcmWork;
-
-extern void WcmConfigure(u32 *p, int arg);
-extern int WM_Init(int work, int a1);
-extern int WM_SetIndCallback(void *callback);
+extern void WcmConfigure(const WcmConfig *config, void (*notify)(void *event));
 extern int WM_Enable(int callback);
-extern void WcmWmcbIndication(func_0207ae74_t *self);
-extern void WcmWmcbCommon(void *self);
+extern void WcmWmcbIndication(WmEvent *event);
+extern void WcmWmcbCommon(WmEvent *event);
 
-int WCM_StartupAsync(u32 *p, int callback) {
-    int mask = OS_DisableIrq();
-    State *s = gWcmWork;
-    if (s == 0) {
-        OS_RestoreIrq(mask);
-        return 1;
+/* Starts the wireless library for the manager; WcmWmcbCommon does the steps after the first.
+ * `notify` gets every notice, `config` may be NULL. Returns a WCM_RESULT_. */
+int WCM_StartupAsync(const WcmConfig *config, void (*notify)(void *event)) {
+    int irq = OS_DisableIrq();
+    WcmWork *work = gWcmWork;
+
+    if (work == 0) {
+        OS_RestoreIrq(irq);
+        return WCM_RESULT_FAILED;
     }
-    switch (s->state) {
-    case 1:
-        WcmConfigure(p, callback);
+    switch (work->phase) {
+    case WCM_PHASE_INITIALIZED:
+        WcmConfigure(config, notify);
         break;
-    case 2:
-        OS_RestoreIrq(mask);
-        return 2;
-    case 3:
-        OS_RestoreIrq(mask);
-        return 0;
+    case WCM_PHASE_STARTING:
+        OS_RestoreIrq(irq);
+        return WCM_RESULT_IN_PROGRESS;
+    case WCM_PHASE_IDLE:
+        OS_RestoreIrq(irq);
+        return WCM_RESULT_OK;
     default:
-        OS_RestoreIrq(mask);
-        return 1;
+        OS_RestoreIrq(irq);
+        return WCM_RESULT_FAILED;
     }
-    switch (WM_Init((int)gWcmWork, (unsigned short)gWcmWork->mode)) {
-    case 3:
-        WcmSetPhase(11);
-        OS_RestoreIrq(mask);
-        return 7;
-    case 4:
-        OS_RestoreIrq(mask);
-        return 5;
-    case 1:
-    case 2:
-    case 5:
-    case 6:
+    switch (WM_Init((int)gWcmWork, (unsigned short)gWcmWork->dmaNo)) {
+    case WM_ERRCODE_ILLEGAL_STATE:
+        WcmSetPhase(WCM_PHASE_FATAL);
+        OS_RestoreIrq(irq);
+        return WCM_RESULT_FATAL;
+    case WM_ERRCODE_WM_DISABLE:
+        OS_RestoreIrq(irq);
+        return WCM_RESULT_NO_WIRELESS;
+    case WM_ERRCODE_FAILED:
+    case WM_ERRCODE_OPERATING:
+    case WM_ERRCODE_NO_DATASET:
+    case WM_ERRCODE_INVALID_PARAM:
     default:
-        WcmSetPhase(11);
-        OS_RestoreIrq(mask);
-        return 7;
-    case 0:
+        WcmSetPhase(WCM_PHASE_FATAL);
+        OS_RestoreIrq(irq);
+        return WCM_RESULT_FATAL;
+    case WM_ERRCODE_SUCCESS:
         break;
     }
     if (WM_GetAllowedChannel() == 0) {
-        if (WM_Finish() != 0) {
-            WcmSetPhase(11);
-            OS_RestoreIrq(mask);
-            return 7;
+        if (WM_Finish() != WM_ERRCODE_SUCCESS) {
+            WcmSetPhase(WCM_PHASE_FATAL);
+            OS_RestoreIrq(irq);
+            return WCM_RESULT_FATAL;
         }
-        OS_RestoreIrq(mask);
-        return 5;
+        OS_RestoreIrq(irq);
+        return WCM_RESULT_NO_WIRELESS;
     }
-    if (WM_SetIndCallback((void *)WcmWmcbIndication) != 0) {
-        WcmSetPhase(11);
-        OS_RestoreIrq(mask);
-        return 7;
+    if (WM_SetIndCallback((void *)WcmWmcbIndication) != WM_ERRCODE_SUCCESS) {
+        WcmSetPhase(WCM_PHASE_FATAL);
+        OS_RestoreIrq(irq);
+        return WCM_RESULT_FATAL;
     }
     switch (WM_Enable((int)WcmWmcbCommon)) {
-    case 2:
-        WcmSetPhase(2);
-        gWcmWork->status = 1;
+    case WM_ERRCODE_OPERATING:
+        WcmSetPhase(WCM_PHASE_STARTING);
+        gWcmWork->notifyId = WCM_NOTICE_STARTUP;
         break;
-    case 8:
-        WcmSetPhase(12);
-        OS_RestoreIrq(mask);
-        return 1;
-    case 3:
+    case WM_ERRCODE_FIFO_ERROR:
+        WcmSetPhase(WCM_PHASE_ERROR);
+        OS_RestoreIrq(irq);
+        return WCM_RESULT_FAILED;
+    case WM_ERRCODE_ILLEGAL_STATE:
     default:
-        WcmSetPhase(11);
-        OS_RestoreIrq(mask);
-        return 7;
+        WcmSetPhase(WCM_PHASE_FATAL);
+        OS_RestoreIrq(irq);
+        return WCM_RESULT_FATAL;
     }
-    OS_RestoreIrq(mask);
-    return 3;
+    OS_RestoreIrq(irq);
+    return WCM_RESULT_STARTED;
 }

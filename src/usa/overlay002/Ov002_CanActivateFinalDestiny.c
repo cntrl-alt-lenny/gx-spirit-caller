@@ -20,7 +20,8 @@ struct S02201810 {
     u16 f4b15 : 1;
 };
 
-extern int Ov002_HasDiscardCostCards(int bit0, int k, int bits, int d, int e);
+extern int Ov002_HasDiscardCostCards(int player, int count, int excludedCopy, int monstersOnly,
+        int spellsOnly);
 
 int Ov002_CanActivateFinalDestiny(struct S02201810 *self) {
     return Ov002_HasDiscardCostCards(self->bit0, 5, self->b6_14, 0, 0) != 0;

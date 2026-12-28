@@ -15,8 +15,8 @@ int Ov002_FitsSlotSmashingGround(struct Obj *obj, int side, int index)
 {
     if (index >= 5) return 0;
     if (side == obj->owner) return 0;
-    if (data_ov002_022cf16c.players[side & 1].slots[index].card.id == 0) return 0;
-    if (data_ov002_022cf16c.players[side & 1].slots[index].active == 0) return 0;
+    if (gOv002_Duel.players[side & 1].slots[index].card.id == 0) return 0;
+    if (gOv002_Duel.players[side & 1].slots[index].active == 0) return 0;
     if (obj->flag != 0) {
         return obj->id == Ov002_GetSlotDefense(side, index);
     }

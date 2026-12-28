@@ -6,7 +6,7 @@
  * manga and its magazine on the lower one. The others show "Licensed by Nintendo" and the logo of
  * Konami, both on the upper screen only.
  *
- * The files are in /logo. The table of scenes in main (data_020c4204) calls it "logo", in
+ * The files are in /logo. The table of scenes in main (gSceneTable) calls it "logo", in
  * Japanese. It runs on top of overlay 0, which has the functions for the brightness. */
 #include "game/ov000_core.h"
 
@@ -72,7 +72,7 @@ int Ov001_InitLogos(void) {
     Screen_Reset();
     GX_SetBankForLCDC(VRAM_ALL_BANKS);
     MIi_CpuClearFast(0, ALL_VRAM, ALL_VRAM_SIZE);
-    func_0208cc90();
+    GX_DisableBankForLCDC();
     MIi_CpuClearFast(OAM_HIDDEN, MAIN_OAM, OAM_SIZE);
     MIi_CpuClearFast(OAM_HIDDEN, SUB_OAM, OAM_SIZE);
     MIi_CpuClearFast(0, BG_PALETTE(0), PALETTES_SIZE);

@@ -1,5 +1,6 @@
-/* InfoDisposeCallback: clear int at offset 0x8c of 3rd arg. */
+#include "game/library_objects.h"
 
-void InfoDisposeCallback(int unused_a, int unused_b, void *p) {
-    *(int *)((char *)p + 0x8c) = 0;
+/* The sound heap calls it when the memory with an archive's info block goes. */
+void InfoDisposeCallback(void *memory, int size, int arc, int unused) {
+    ((SndArc *)arc)->info = 0;
 }

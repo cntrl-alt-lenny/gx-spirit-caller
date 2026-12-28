@@ -1,31 +1,12 @@
-/* Gpi_AppendProfileUpdateField: family 14b92c28 sibling of 0205add8 — same shape,
- * offset 0x440.
- *
- *     push  {r4, r5, r6, lr}
- *     mov   r6, r0
- *     ldr   r4, [r6, #0x0]
- *     mov   r5, r2
- *     mov   r2, r1
- *     add   r1, r4, #0x440
- *     bl    Gpi_AppendString
- *     cmp   r0, #0x0
- *     popne {r4, r5, r6, pc}
- *     mov   r0, r6
- *     mov   r2, r5
- *     add   r1, r4, #0x440
- *     bl    Gpi_AppendString
- *     cmp   r0, #0x0
- *     moveq r0, #0x0
- *     pop   {r4, r5, r6, pc}
- */
+#include "../game/buddy_service.h"
 
-extern int Gpi_AppendString(void *context, void *buffer, char *text);
+/* Adds a key and its value to the fields that are sent with \updatepro\. */
+int Gpi_AppendProfileUpdateField(GpConnection **connection, char *key, char *value) {
+    GpConnection *c = *connection;
+    int result = Gpi_AppendString(connection, &c->profileUpdates, key);
 
-int Gpi_AppendProfileUpdateField(void *a, char *b, char *c) {
-    char *base = *(char **)a;
-    int r = Gpi_AppendString(a, base + 0x440, b);
-    if (r != 0) return r;
-    r = Gpi_AppendString(a, base + 0x440, c);
-    if (r != 0) return r;
-    return 0;
+    if (result != 0) return result;
+    result = Gpi_AppendString(connection, &c->profileUpdates, value);
+    if (result != 0) return result;
+    return GP_NO_ERROR;
 }

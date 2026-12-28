@@ -1,5 +1,6 @@
-/* func_0203c694: return p->byte_c1 != 0 (boolean). */
+#include "../game/sound.h"
 
-int func_0203c694(void *p) {
-    return *(unsigned char *)((char *)p + 0xc1) != 0;
+/* Whether the player is ready: Sound_UpdatePlayback waits for this before it starts a stream. */
+int func_0203c694(SoundStreamPlayer *player) {
+    return player->isReady != 0;
 }

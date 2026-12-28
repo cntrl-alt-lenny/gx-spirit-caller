@@ -7,7 +7,7 @@ extern void Ov002_AiGetHighestAttackAndDefense(int player, int *attack, int *def
 extern int Card_GetAttack(int id);
 extern int Card_GetFrame(int id);
 extern int Card_GetFlipKind(int id);
-extern int func_ov002_0227d18c(int id);
+extern int Ov002_AiIsGraveBenefitCard(int id);
 
 int Ov002_AiUsesMonsterReborn(Ov002Effect *effect) {
     Ov002CardWord *chosen;
@@ -22,7 +22,7 @@ int Ov002_AiUsesMonsterReborn(Ov002Effect *effect) {
                 defence) ||
                 Card_GetFrame(id) != 0 && Card_GetFlipKind(id) == 0) {
             if (chosen->player != effect->player) {
-                if (func_ov002_0227d18c(id) != 0) {
+                if (Ov002_AiIsGraveBenefitCard(id) != 0) {
                     return 0;
                 }
             }

@@ -1,3 +1,3 @@
-/* Does nothing: func_0208aec8 takes its address. */
-void func_0208ae30(void) {
+/* Does nothing: Snd_SelectCaptureEffect takes its address. */
+void func_0208ae30(short *left, short *right, unsigned int size, void *state) {
 }

@@ -32,7 +32,7 @@ extern void Ov003_LoadFigure(char *,int);
 extern int gTextPalette[];
 extern state_t gTextState;
 extern char gSharedState[];
-extern int data_02104b88[];
+extern int gSharedState_DuelistIds[];
 extern struct { int w0; unsigned chan:3; } gSave;
 typedef struct { char *v[6]; } Labels;
 extern Labels data_ov003_021cefa0;
@@ -90,7 +90,7 @@ int Ov003_LoadGraphics(Layout *base) {
         GraphicsLoad_Run(&obj);
         obj.high=1; obj.z=7; obj.y=8;
         GraphicsLoad_Run(&obj);
-        if(data_02104b88[side]==0) {
+        if(gSharedState_DuelistIds[side]==0) {
             obj.high=1; obj.z=7; obj.y=13;
             GraphicsLoad_Run(&obj);
         } else {
@@ -116,7 +116,7 @@ int Ov003_LoadGraphics(Layout *base) {
             Text_DrawWithOutline(&gTextState,text,G2_GetBG1CharPtr()+0x1c00,color,3,10);
             Ov003_WriteMap((int)base,map,0xe0,6,2,1);
         }
-        if(data_02104b88[side]==0) {
+        if(gSharedState_DuelistIds[side]==0) {
             short *map=(short *)((char *)G2_GetBG1ScrPtr()+0x35e); char *text;
             Text_InitArea(&gTextState,6,2);
             text=GameText_Get(0x6ce);
@@ -164,7 +164,7 @@ int Ov003_LoadGraphics(Layout *base) {
             Text_DrawWithOutline(&gTextState,text,G2_GetBG1CharPtr()+0x2640,x+6,1,12);
             Ov003_WriteMap((int)base,map,0x132,20,2,0);
         }
-        if(data_02104b88[side]==0) {
+        if(gSharedState_DuelistIds[side]==0) {
             int x=0; char *text = Ov003_GetPlayerTitle((int)base,1); short *map=(short *)((char *)G2_GetBG1ScrPtr()+0x3da); int width;
             Text_InitArea(&gTextState,20,2);
             width=Text_GetWidth((const char *)text,12);
@@ -213,7 +213,7 @@ int Ov003_LoadGraphics(Layout *base) {
         GraphicsLoad_Run(&obj);
         obj.high=1; obj.z=7; obj.y=8;
         GraphicsLoad_Run(&obj);
-        if(data_02104b88[side]==0) {
+        if(gSharedState_DuelistIds[side]==0) {
             obj.high=1; obj.z=7; obj.y=13;
             GraphicsLoad_Run(&obj);
         } else {
@@ -239,7 +239,7 @@ int Ov003_LoadGraphics(Layout *base) {
             Text_DrawWithOutline(&gTextState,text,Vram_GetBankBaseE()+0x1c00,color,3,10);
             Ov003_WriteMap((int)base,map,0xe0,6,2,1);
         }
-        if(data_02104b88[side]==0) {
+        if(gSharedState_DuelistIds[side]==0) {
             short *map=(short *)((char *)G2S_GetBG1ScrPtr()+0x35e); char *text;
             Text_InitArea(&gTextState,6,2);
             text=GameText_Get(0x6ce);
@@ -286,7 +286,7 @@ int Ov003_LoadGraphics(Layout *base) {
             Text_DrawWithOutline(&gTextState,text,Vram_GetBankBaseE()+0x2640,x+6,1,12);
             Ov003_WriteMap((int)base,map,0x132,20,2,0);
         }
-        if(data_02104b88[side]==0) {
+        if(gSharedState_DuelistIds[side]==0) {
             int x=0; char *text = Ov003_GetPlayerTitle((int)base,0); short *map=(short *)((char *)G2S_GetBG1ScrPtr()+0x3da); int width;
             Text_InitArea(&gTextState,20,2);
             width=Text_GetWidth((const char *)text,12);
@@ -295,7 +295,7 @@ int Ov003_LoadGraphics(Layout *base) {
             Ov003_WriteMap((int)base,map,0x15a,20,2,0);
         } else {
             int rank; char *text; short *map; int width;
-            rank=Duelist_GetStars(data_02104b88[side]);
+            rank=Duelist_GetStars(gSharedState_DuelistIds[side]);
             if(rank>5) rank=5;
             Text_SetLanguage(0);
             text=labels.v[rank];

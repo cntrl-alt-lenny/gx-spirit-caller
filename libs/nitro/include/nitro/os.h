@@ -8,7 +8,7 @@
 #include <nitro/types.h>
 
 /* A count of ticks, 64 bits. Evidence: the timer interrupt OSi_CountUpTick adds 1 to both words of
- * data_021a66c8 with carry, OS_InitTick clears both, and OS_GetTick joins its low 48 bits with
+ * gOsTickOverflows with carry, OS_InitTick clears both, and OS_GetTick joins its low 48 bits with
  * the 16-bit hardware timer 0 below them. */
 typedef u64 OSTick;
 

@@ -2,7 +2,7 @@
 #include <nitro/gx_load.h>
 #include <nitro/mi.h>
 
-extern char data_020c6ca8[], data_020c6cc0[], data_020c6cdc[];
+extern char gCardTextPageIconsPath[], gCardTextWifiIconsPath[], gCardTextWirelessIconsPath[];
 extern void Layer_SetScroll(u32 layer, u32 x, u32 y);
 
 void CardText_SetVisible(int active) {
@@ -41,7 +41,7 @@ void CardText_SetVisible(int active) {
     }
     {
         BackgroundLoad load;
-        void *file = File_Load(data_020c6ca8, 4, 0);
+        void *file = File_Load(gCardTextPageIconsPath, 4, 0);
 
         GraphicsLoad_Init(&load);
         load.file = file;
@@ -54,7 +54,7 @@ void CardText_SetVisible(int active) {
     }
     if (Link_GetKind()) {
         BackgroundLoad load;
-        void *file = File_Load(Link_GetKind() == 2 ? data_020c6cc0 : data_020c6cdc, 4, 0);
+        void *file = File_Load(Link_GetKind() == 2 ? gCardTextWifiIconsPath : gCardTextWirelessIconsPath, 4, 0);
 
         GraphicsLoad_Init(&load);
         load.file = file;

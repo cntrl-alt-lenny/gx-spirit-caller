@@ -70,7 +70,7 @@ int Ov002_CanActivateOnNamedMonsterSentToGrave(Self02206da0 *self)
     }
 
     {
-        Ov002CardRecord *node = &data_ov002_022cf08c.records[self->f14.slot_id];
+        Ov002CardRecord *node = &gOv002_Duel.records[self->f14.slot_id];
         return Card_HasSameName(node->id, 0x1691);
     }
 

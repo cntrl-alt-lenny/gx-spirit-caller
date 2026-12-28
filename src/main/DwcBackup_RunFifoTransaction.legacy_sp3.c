@@ -6,9 +6,9 @@ typedef unsigned int u32;
 typedef unsigned long long u64;
 extern u64 _ll_udiv(u64, u64);
 extern void WaitByLoop(int count);
-extern unsigned short data_0219da70;
-extern int data_0219da74;
-extern unsigned char data_0219daa0[];
+extern unsigned short gDwcBackupFifoResult;
+extern int gDwcBackupNvramDone;
+extern unsigned char gDwcBackupStatusBuffer[];
 extern void Text_BlitShadowMask(unsigned int src, int x, int y, int size, int tilesPerRow,
         void *dst, int rowBytes);
 static inline int send1(u32 a, u32 b, u32 c) {
@@ -29,49 +29,52 @@ static inline int send2(u32 a, u32 b, u32 c) {
     return 1;
 }
 static inline int send3(u32 a, u32 b, u32 c) {
-    if (PXI_SendWordByFifo(4, (u32)Text_BlitShadowMask | ((u32)data_0219daa0 >> 24), 0) < 0) return 0;
-    if (PXI_SendWordByFifo(4, (((u32)data_0219daa0 >> 8) & 0xffff) | 0x10000, 0) < 0) return 0;
-    if (PXI_SendWordByFifo(4, (((u32)data_0219daa0 << 8) & 0xff00) | 0x01020000, 0) < 0) return 0;
+    if (PXI_SendWordByFifo(4, (u32)Text_BlitShadowMask | ((u32)gDwcBackupStatusBuffer >> 24), 0) < 0) return 0;
+    if (PXI_SendWordByFifo(4, (((u32)gDwcBackupStatusBuffer >> 8) & 0xffff) | 0x10000, 0) < 0) return 0;
+    if (PXI_SendWordByFifo(4, (((u32)gDwcBackupStatusBuffer << 8) & 0xff00) | 0x01020000, 0) < 0) return 0;
     return 1;
 }
-int DwcBackup_RunFifoTransaction(u32 state, u32 a, u32 b, u32 c) {
+/* Runs a transaction with the other CPU about the backup memory, from `state` on: 1 reads, 2
+ * starts a write, 7 is sent after writing. Returns 1 on success. State 1 sends only the low 16 bits
+ * of `size`. */
+int DwcBackup_RunFifoTransaction(u32 state, u32 address, u32 size, u32 buffer) {
     int sent = 0;
     u64 start;
     for (;;) {
         if (!sent) {
-            data_0219da74 = 0;
+            gDwcBackupNvramDone = 0;
             switch (state) {
             case 1:
-                sent = send1(a, b, c);
+                sent = send1(address, size, buffer);
                 break;
             case 2: sent = PXI_SendWordByFifo(4, 0x03002000, 0) >= 0; break;
             case 3:
-                sent = send2(a, b, c);
+                sent = send2(address, size, buffer);
                 start = OS_GetTick();
                 break;
             case 4:
             case 5:
-                sent = send3(a, b, c);
+                sent = send3(address, size, buffer);
                 break;
             case 6: sent = PXI_SendWordByFifo(4, 0x03002d00, 0) >= 0; break;
             case 7: sent = PXI_SendWordByFifo(4, 0x03002100, 0) >= 0; break;
             }
-        } else if (data_0219da74 == 1) {
+        } else if (gDwcBackupNvramDone == 1) {
             sent = 0;
-            if (data_0219da70 == 0) {
+            if (gDwcBackupFifoResult == 0) {
             switch (state) {
             case 1: return 1;
             case 2: state = 4; break;
             case 3: state = 5; break;
             case 4:
             case 5:
-                DC_InvalidateRange(data_0219daa0, 1);
+                DC_InvalidateRange(gDwcBackupStatusBuffer, 1);
                 if (state == 4) {
-                    if (data_0219daa0[0] & 2) state = 3;
+                    if (gDwcBackupStatusBuffer[0] & 2) state = 3;
                     else return 0;
                 } else {
-                    if (!(data_0219daa0[0] & 1)) return 1;
-                    if ((data_0219daa0[0] & 0x20) || _ll_udiv((OS_GetTick() - start) << 6, 0x82ea) > 4000) state = 6;
+                    if (!(gDwcBackupStatusBuffer[0] & 1)) return 1;
+                    if ((gDwcBackupStatusBuffer[0] & 0x20) || _ll_udiv((OS_GetTick() - start) << 6, 0x82ea) > 4000) state = 6;
                     else WaitByLoop(0x4000);
                 }
                 break;

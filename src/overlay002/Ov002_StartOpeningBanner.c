@@ -6,49 +6,54 @@
 
 typedef unsigned int u32;
 typedef unsigned short u16;
+/* BackgroundLoad of game/scene2d.h with plain words for the bitfields, which the bytes need. */
 typedef struct {
-    void *task;
-    int unk4, unk8, offset;
-    short paletteOffset, unk12;
-    u16 flags;
+    void *file;
+    char *spriteData;
+    int map, tileOffset;
+    short paletteOffset;
+    u16 spriteCount;
+    u16 flags;                      /* bits 0 to 3 layer, bit 4 extended palette */
     u16 unk16;
-    u32 bankFlags;
-    u32 a : 8, b : 8;
+    u32 placement;                  /* bits 14 to 16: extended palette slot */
+    u32 width : 8, height : 8;
     char pad[8];
-} Obj;
+} Request;
 extern int Duel_IsShadowDuel(void);
 extern void *File_Load(void *path, int alignment, int group);
-extern int GraphicsLoad_Init(Obj *load);
-extern int GraphicsLoad_Run(Obj *load);
+extern int GraphicsLoad_Init(Request *load);
+extern int GraphicsLoad_Run(Request *load);
 extern void Task_Invoke(void *block);
-extern int func_0208cf58(void);
-extern int func_0208cf44(void);
-extern void func_0208e2f4(u16 *, int, int);
+extern int Vram_ResetBgBanks(void);
+extern int Vram_ResetObjBanks(void);
+extern void G2x_SetPlaneBrightness(u16 *, int, int);
 extern int Ov002_StartDuelEffect(void *effects, int mode, int);
-extern char data_ov002_022cbed8[], data_ov002_022cbef8[];
-extern char data_ov002_022cbf18[], data_ov002_022cbf34[];
-extern char data_ov002_022d1b7c[];
+extern char gOv002_ShadowOpeningBg2Path[], gOv002_ShadowDuelOpeningBg3Path[];
+extern char gOv002_DuelStartBannerPath1[], gOv002_OpeningBg3Path[];
+extern char gOv002_DuelEffects[];
 
+/* Sets up both screens with the two backgrounds of the duel's opening, then starts the start
+ * effect. A shadow duel has its own pictures. */
 void Ov002_StartOpeningBanner(void) {
-    Obj mainLoad, subLoad;
+    Request mainLoad, subLoad;
 
     void *firstFile, *secondFile;
-    u32 flags, bank;
+    u32 flags, placement;
     if (Duel_IsShadowDuel()) {
-        firstFile = File_Load(data_ov002_022cbed8, 4, 0);
-        secondFile = File_Load(data_ov002_022cbef8, 4, 0);
+        firstFile = File_Load(gOv002_ShadowOpeningBg2Path, 4, 0);
+        secondFile = File_Load(gOv002_ShadowDuelOpeningBg3Path, 4, 0);
     } else {
-        firstFile = File_Load(data_ov002_022cbf18, 4, 0);
-        secondFile = File_Load(data_ov002_022cbf34, 4, 0);
+        firstFile = File_Load(gOv002_DuelStartBannerPath1, 4, 0);
+        secondFile = File_Load(gOv002_OpeningBg3Path, 4, 0);
     }
-    func_0208e2f4((volatile u16 *)0x04000050, 0x33, -16);
-    func_0208e2f4((volatile u16 *)0x04001050, 0x33, -16);
+    G2x_SetPlaneBrightness((volatile u16 *)0x04000050, 0x33, -16);
+    G2x_SetPlaneBrightness((volatile u16 *)0x04001050, 0x33, -16);
     {
         u32 bits = (*(volatile u32 *)0x04000000 & 0x1f00) >> 8;
         *(volatile u32 *)0x04000000 = (*(volatile u32 *)0x04000000 & ~0x1f00) | ((bits | 1) << 8);
     }
-    func_0208cf58();
-    func_0208cf44();
+    Vram_ResetBgBanks();
+    Vram_ResetObjBanks();
     GX_SetBankForBG(0x60);
     GX_SetGraphicsMode(1, 5, 1);
     *(volatile u16 *)0x0400000c &= ~3;
@@ -60,17 +65,17 @@ void Ov002_StartOpeningBanner(void) {
     GraphicsLoad_Init(&mainLoad);
     flags = mainLoad.flags;
     flags = (flags & ~0xf) | 2;
-    mainLoad.task = firstFile;
-    mainLoad.unk8 = 0;
+    mainLoad.file = firstFile;
+    mainLoad.map = 0;
     mainLoad.flags = flags;
-    mainLoad.offset = 0;
+    mainLoad.tileOffset = 0;
     mainLoad.paletteOffset = 0;
     GraphicsLoad_Run(&mainLoad);
     GraphicsLoad_Init(&mainLoad);
-    mainLoad.task = secondFile;
+    mainLoad.file = secondFile;
     mainLoad.flags = (mainLoad.flags & ~0xf) | 3;
-    mainLoad.unk8 = 0;
-    mainLoad.offset = 0;
+    mainLoad.map = 0;
+    mainLoad.tileOffset = 0;
     mainLoad.paletteOffset = -1;
     GraphicsLoad_Run(&mainLoad);
     GXS_SetGraphicsMode(5);
@@ -82,26 +87,26 @@ void Ov002_StartOpeningBanner(void) {
     MIi_CpuClearFast(0, G2S_GetBG3ScrPtr(), 0x800);
     GraphicsLoad_Init(&subLoad);
     flags = subLoad.flags;
-    subLoad.unk8 = 0;
-    subLoad.offset = 0;
+    subLoad.map = 0;
+    subLoad.tileOffset = 0;
     subLoad.flags = (flags & ~0xf) | 7;
     flags = subLoad.flags;
-    bank = subLoad.bankFlags;
+    placement = subLoad.placement;
     subLoad.paletteOffset = 0x200;
     subLoad.flags = flags | 0x10;
-    subLoad.bankFlags = (bank & ~0x1c000) | 0x1c000;
-    subLoad.task = firstFile;
+    subLoad.placement = (placement & ~0x1c000) | 0x1c000;
+    subLoad.file = firstFile;
     GraphicsLoad_Run(&subLoad);
     GraphicsLoad_Init(&subLoad);
     subLoad.flags = (subLoad.flags & ~0xf) | 8;
-    subLoad.task = secondFile;
-    subLoad.unk8 = 0;
-    subLoad.offset = 0;
+    subLoad.file = secondFile;
+    subLoad.map = 0;
+    subLoad.tileOffset = 0;
     subLoad.flags |= 0x10;
-    subLoad.bankFlags = (subLoad.bankFlags & ~0x1c000) | 0x1c000;
+    subLoad.placement = (subLoad.placement & ~0x1c000) | 0x1c000;
     subLoad.paletteOffset = 0x200;
     GraphicsLoad_Run(&subLoad);
     Task_Invoke(firstFile);
     Task_Invoke(secondFile);
-    Ov002_StartDuelEffect(data_ov002_022d1b7c, DUEL_EFFECT_START_DELAY, 0);
+    Ov002_StartDuelEffect(gOv002_DuelEffects, DUEL_EFFECT_START_DELAY, 0);
 }

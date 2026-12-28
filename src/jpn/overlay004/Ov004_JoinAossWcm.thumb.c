@@ -18,7 +18,8 @@ int Ov004_JoinAossWcm(ClientNetwork *desc, void *wepKey, u32 mode) {
         return 1;
     }
     if (gOv004_AossDriverState == 3) {
-        if (WCM_ConnectAsync(gOv004_AossJoinDesc, gOv004_AossJoinKey, gOv004_AossJoinMode) == 3) {
+        if (WCM_ConnectAsync((struct WcmBssDesc *)gOv004_AossJoinDesc, gOv004_AossJoinKey,
+                             gOv004_AossJoinMode) == 3) {
             gOv004_AossDriverState = 8;
             OS_RestoreIrq(irq);
             return 1;

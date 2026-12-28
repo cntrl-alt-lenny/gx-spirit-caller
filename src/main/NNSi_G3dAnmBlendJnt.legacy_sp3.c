@@ -1,94 +1,98 @@
 #include <nitro/mi.h>
 #include <nitro/vec.h>
 
+#include "game/library_objects.h"
+
 typedef long long s64;
-typedef struct Blend Blend;
-typedef struct Result {
-    int flags;
-    int a[3], b[3], c[3];
-    int x[3], y[3], z[3];
-    int pos[3];
-} Result;
-struct Blend {
-    int unk0, weight, unk8;
-    void (*callback)(Result *, Blend *, int);
-    Blend *next;
-    unsigned char pad[6];
-    unsigned short entries[1];
+
+/* An animation bound to a model; several chained ones are blended by their weights. */
+struct G3dAnmObj {
+    int unk00;
+    int weight; /* 0x04: 0x1000 is one */
+    int unk08;
+    void (*func)(G3dJointResult *joint, G3dAnmObj *anmObj, int dataIndex); /* 0x0c */
+    G3dAnmObj *next;                                                       /* 0x10 */
+    unsigned char unk14[6];
+    /* 0x1a, per joint: bits 0-7 the index in the animation data; bit 8 set and bit 9 clear if it
+     * has one */
+    unsigned short map[1];
 };
+
 extern void blendScaleVec_(int *a, int *b, int s, int flag);
-extern int func_0208bfa8(int numerator, int denominator);
+extern int Fx_Divide(int numerator, int denominator);
 extern void VEC_CrossProduct(int *left, int *right, int *out);
 
-int NNSi_G3dAnmBlendJnt(Result *out, Blend *node, int index) {
-    Result temp;
-    Blend *p, *last;
+/* Gets the transform of a joint from a chain of animations; 0 if none of them moves it. */
+int NNSi_G3dAnmBlendJnt(G3dJointResult *joint, G3dAnmObj *anmObj, int jointNo) {
+    G3dJointResult temp;
+    G3dAnmObj *other, *last;
     int total, count, scale;
     unsigned short entry;
 
-    if (node->next == 0) {
-        entry = node->entries[index];
+    if (anmObj->next == 0) {
+        entry = anmObj->map[jointNo];
         if ((entry & 0x300) != 0x100) {
             return 0;
         }
-        node->callback(out, node, entry & 0xff);
+        anmObj->func(joint, anmObj, entry & 0xff);
         return 1;
     }
     total = 0;
     count = 0;
-    p = node;
+    other = anmObj;
     do {
-        if ((p->entries[index] & 0x300) == 0x100) {
-            total += p->weight;
-            last = p;
+        if ((other->map[jointNo] & 0x300) == 0x100) {
+            total += other->weight;
+            last = other;
             count++;
         }
-        p = p->next;
-    } while (p != 0);
+        other = other->next;
+    } while (other != 0);
     if (total == 0) {
         return 0;
     }
     if (count == 1) {
-        last->callback(out, last, last->entries[index] & 0xff);
+        last->func(joint, last, last->map[jointNo] & 0xff);
         return 1;
     }
-    MIi_CpuClearFast(0, out, 0x58);
-    out->flags = -1;
+    MIi_CpuClearFast(0, joint, sizeof(G3dJointResult));
+    joint->flags = -1;
     do {
-        entry = node->entries[index];
-        if ((entry & 0x300) == 0x100 && node->weight > 0) {
-            node->callback(&temp, node, entry & 0xff);
+        entry = anmObj->map[jointNo];
+        if ((entry & 0x300) == 0x100 && anmObj->weight > 0) {
+            anmObj->func(&temp, anmObj, entry & 0xff);
             if (total == 0x1000) {
-                scale = node->weight;
+                scale = anmObj->weight;
             } else {
-                scale = func_0208bfa8(node->weight, total);
+                scale = Fx_Divide(anmObj->weight, total);
             }
-            blendScaleVec_(out->a, temp.a, scale, temp.flags & 1);
-            blendScaleVec_(out->b, temp.b, scale, temp.flags & 8);
-            blendScaleVec_(out->c, temp.c, scale, temp.flags & 0x10);
-            if (!(temp.flags & 4)) {
-                out->pos[0] += (int)(((s64)scale * temp.pos[0]) >> 12);
-                out->pos[1] += (int)(((s64)scale * temp.pos[1]) >> 12);
-                out->pos[2] += (int)(((s64)scale * temp.pos[2]) >> 12);
+            blendScaleVec_(joint->scale, temp.scale, scale, temp.flags & G3D_JOINT_SCALE_ONE);
+            blendScaleVec_(joint->unk10, temp.unk10, scale, temp.flags & G3D_JOINT_UNK10_ONE);
+            blendScaleVec_(joint->unk1c, temp.unk1c, scale, temp.flags & G3D_JOINT_UNK1C_ONE);
+            if (!(temp.flags & G3D_JOINT_TRANS_ZERO)) {
+                joint->translation[0] += (int)(((s64)scale * temp.translation[0]) >> 12);
+                joint->translation[1] += (int)(((s64)scale * temp.translation[1]) >> 12);
+                joint->translation[2] += (int)(((s64)scale * temp.translation[2]) >> 12);
             }
-            if (!(temp.flags & 2)) {
-                out->x[0] += (scale * temp.x[0]) >> 12;
-                out->x[1] += (scale * temp.x[1]) >> 12;
-                out->x[2] += (scale * temp.x[2]) >> 12;
-                out->y[0] += (scale * temp.y[0]) >> 12;
-                out->y[1] += (scale * temp.y[1]) >> 12;
-                out->y[2] += (scale * temp.y[2]) >> 12;
+            /* only two axes are added up; the third follows from them below */
+            if (!(temp.flags & G3D_JOINT_ROT_ZERO)) {
+                joint->rotation[0] += (scale * temp.rotation[0]) >> 12;
+                joint->rotation[1] += (scale * temp.rotation[1]) >> 12;
+                joint->rotation[2] += (scale * temp.rotation[2]) >> 12;
+                joint->rotation[3] += (scale * temp.rotation[3]) >> 12;
+                joint->rotation[4] += (scale * temp.rotation[4]) >> 12;
+                joint->rotation[5] += (scale * temp.rotation[5]) >> 12;
             } else {
-                out->x[0] += scale;
-                out->y[1] += scale;
+                joint->rotation[0] += scale;
+                joint->rotation[4] += scale;
             }
-            out->flags &= temp.flags;
+            joint->flags &= temp.flags;
         }
-        node = node->next;
-    } while (node != 0);
-    VEC_CrossProduct(out->x, out->y, out->z);
-    VEC_Normalize(out->x, out->x);
-    VEC_Normalize(out->z, out->z);
-    VEC_CrossProduct(out->z, out->x, out->y);
+        anmObj = anmObj->next;
+    } while (anmObj != 0);
+    VEC_CrossProduct(&joint->rotation[0], &joint->rotation[3], &joint->rotation[6]);
+    VEC_Normalize(&joint->rotation[0], &joint->rotation[0]);
+    VEC_Normalize(&joint->rotation[6], &joint->rotation[6]);
+    VEC_CrossProduct(&joint->rotation[6], &joint->rotation[0], &joint->rotation[3]);
     return 1;
 }

@@ -1,72 +1,57 @@
 #include "game/ov002_dialog.h"
+#include "game/scene2d.h"
 
 #include <nitro/mi.h>
 #include <nitro/g2.h>
 
-typedef unsigned short u16;
-typedef struct {
-    void *task;
-    int f4;
-    int *f8;
-    int fc;
-    short f10;
-    u16 g12;
-    u16 f14;
-    u16 g16;
-    unsigned f18;
-    unsigned int a:8, b:8;
-    char pad[8];
-} LoadRequest;
-extern char data_ov002_022cbc38[];
-extern char data_ov002_022cbc54[];
-extern char data_ov002_022cbc70[];
-extern char data_ov002_022cbc88[];
-extern void *File_Load(void *path, int alignment, int group);
-extern int GraphicsLoad_Init(LoadRequest *load);
-extern int GraphicsLoad_Run(LoadRequest *load);
-extern void Task_Invoke(void *block);
+extern char gOv002_RemainingLevelFramePath[];
+extern char gOv002_ResultDialogBasePath[];
+extern char gOv002_NegativeModeDialogFramePath[];
+extern char gOv002_DialogFramePath[];
 
+/* Load the frame picture for the dialog's mode. The frames that are built from rows get the given
+ * height: one top row, rows - 2 middle rows and one bottom row. */
 void Ov002_DrawDialogFrame(Ov002Dialog *dialog, int rows) {
-    LoadRequest request;
+    BackgroundLoad load;
     int direct = 0;
-    int blocks;
+    int paletteSlot;
     int tileOffset = 0xdc40;
-    char *name;
+    char *path;
 
-    GraphicsLoad_Init(&request);
+    GraphicsLoad_Init(&load);
     switch (dialog->mode) {
     case PROMPT_REMAINING_LEVEL:
-        blocks = 2;
+        paletteSlot = 2;
         dialog->height = 2;
-        name = data_ov002_022cbc38;
+        path = gOv002_RemainingLevelFramePath;
         break;
     case PROMPT_RESULT:
         dialog->height = 0x16;
-        name = data_ov002_022cbc54;
-        blocks = 7;
+        path = gOv002_ResultDialogBasePath;
+        paletteSlot = 7;
         direct = 1;
         break;
     default:
         if (dialog->mode < 0) {
             dialog->height = 0x15;
-            name = data_ov002_022cbc70;
-            blocks = 6;
+            path = gOv002_NegativeModeDialogFramePath;
+            paletteSlot = 6;
             tileOffset = 0x1040;
             direct = 1;
         } else {
-            name = data_ov002_022cbc88;
-            blocks = 3;
+            path = gOv002_DialogFramePath;
+            paletteSlot = 3;
         }
     }
-    request.task = File_Load(name, 4, 0);
-    request.f14 = (request.f14 & ~0xf) | 8;
-    request.f8 = direct ? 0 : dialog->frameRows[0];
-    request.fc = tileOffset;
-    request.f18 = (request.f18 & ~0x1c000) | 0x1c000;
-    request.f10 = blocks << 9;
-    request.f14 |= 0x10;
-    GraphicsLoad_Run(&request);
-    Task_Invoke(request.task);
+    load.file = File_Load(path, 4, 0);
+    load.layer = LAYER_DB_BG3;
+    load.map = direct ? 0 : (int)dialog->frameRows[0];
+    load.tileOffset = tileOffset;
+    load.extendedSlot = 7;
+    load.paletteOffset = paletteSlot << 9;
+    load.useExtendedPalette = 1;
+    GraphicsLoad_Run(&load);
+    Task_Invoke(load.file);
     if (direct) {
         return;
     }

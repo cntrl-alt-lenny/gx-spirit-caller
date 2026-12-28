@@ -1,15 +1,17 @@
 #include "../game/ov002_effect_steps.h"
 
 extern int Card_HasSameName(int first, int second);
-extern int Ov002_CountInHand(int, int);
-extern void Ov002_DiscardHandCard(int, int, int);
+extern int Ov002_CountInHand(int player, int cardId);
+extern void Ov002_DiscardHandCard(int player, int handIndex, int opposing);
 extern void Ov002_QueueSetHandOpen(int player, int open);
-extern void func_ov002_021e2a4c(void);
-extern void func_ov002_021e2b6c(void);
-extern int Ov002_RunCanActivateTest(void *effect, int context);
+extern void Ov002_BeginEventGroup(void);
+extern void Ov002_EndEventGroup(void);
+extern int Ov002_RunCanActivateTest(Ov002Effect *effect, Ov002Effect *context);
 extern void Ov002_RequestRandomDiscard(int player, int opposingEffect, int count);
 
-int Ov002_ResolveDiscardDeclaredNameOrRandom(Ov002Effect *effect, int previous) {
+/* The other player's hand is opened, and its cards with the name in targets[0] are discarded. If
+ * there are none, Mind Crush makes the effect's own player discard at random. */
+int Ov002_ResolveDiscardDeclaredNameOrRandom(Ov002Effect *effect, Ov002Effect *previous) {
     u32 i;
     int id = effect->targets[0];
 
@@ -25,7 +27,7 @@ int Ov002_ResolveDiscardDeclaredNameOrRandom(Ov002Effect *effect, int previous) 
         Ov002_ShowPrompt(effect->player, MSG_VIEW_HAND);
         return 0x7f;
     case 0x7f:
-        func_ov002_021e2a4c();
+        Ov002_BeginEventGroup();
         i = 0;
         if (i < DUEL.players[(1 - effect->player) & 1].handCount) {
             do {
@@ -35,7 +37,7 @@ int Ov002_ResolveDiscardDeclaredNameOrRandom(Ov002Effect *effect, int previous) 
                 i++;
             } while (i < DUEL.players[(1 - effect->player) & 1].handCount);
         }
-        func_ov002_021e2b6c();
+        Ov002_EndEventGroup();
         return 0x64;
     case 0x78:
         Ov002_ShowPrompt(effect->player, MSG_NO_HAND_TARGET);

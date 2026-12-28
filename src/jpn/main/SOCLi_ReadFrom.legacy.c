@@ -1,71 +1,51 @@
+#include <game/sockets.h>
 #include <nitro/os_sync.h>
 
-typedef struct Obj {
-    char pad[8];
-    int f8;
-    int fc;
-} Obj;
+#define PROC_MODE_IRQ 0x12 /* the CPU runs an interrupt handler, which cannot wait */
 
-extern int SOCL_SocketIsInvalid(int param0);
 extern int OS_GetProcMode(void);
-extern int SOCLi_ReadAndConsumeBuffer(void *self, int u1, int u2, unsigned short *port,
-    unsigned int *addr, int a6, int flags);
 
-static inline int is_valid(void *self) {
-    int valid = 0;
-
-    if (self) {
-        valid = ((*(short *)((char *)self + 0x70) & 1) != 0);
-    }
-    return valid;
-}
-
-int SOCLi_ReadFrom(void *socket, int buffer, int size, unsigned short *port, unsigned int *addr,
-    int flags) {
-    char *p;
-    int mode;
-    int ret;
-    int valid;
-    int special;
+/* Reads data. Returns the bytes copied, for a datagram its full size even when that is more than
+ * `size`, or an error below 0. remotePort and remoteAddress can be NULL. They get the sender; a
+ * stream sets them only when both are given, SOCKET_STREAM_DIRECT never. */
+int SOCLi_ReadFrom(Socket *socket, int buffer, int size, u16 *remotePort,
+                   unsigned int *remoteAddress, int flags) {
+    RecvPipe *recvPipe;
+    int wait;
+    int result;
 
     if (SOCL_SocketIsInvalid((int)socket)) {
-        return -28;
+        return SOCL_ERROR_INVALID;
     }
-    if ((flags & 4) || *(signed char *)((char *)socket + 0x72) == 0) {
-        if (*(signed char *)((char *)socket + 0x73) == 4) {
-            return -28;
+    if ((flags & SOCL_DONT_WAIT) || socket->blocking == 0) {
+        if (socket->type == SOCKET_STREAM_DIRECT) {
+            return SOCL_ERROR_INVALID;
         }
-        mode = 0;
+        wait = 0;
     } else {
-        if (OS_GetProcMode() == 18) {
-            return -28;
+        if (OS_GetProcMode() == PROC_MODE_IRQ) {
+            return SOCL_ERROR_INVALID;
         }
-        mode = 1;
+        wait = 1;
     }
-    valid = is_valid(socket);
-    if (valid == 0) {
-        return -39;
+    if (!Socket_IsOpen(socket)) {
+        return SOCL_ERROR_NOT_OPEN;
     }
-    special = 1;
-    if (*(signed char *)((char *)socket + 0x73) != 0 && *(signed char *)((char *)socket +
-        0x73) != 4) {
-        special = 0;
-    }
-    if (special) {
-        if (!(*(volatile short *)((char *)socket + 0x70) & 4) ||
-            (*(volatile short *)((char *)socket + 0x70) & 8)) {
-            return -56;
+    if (Socket_IsStream(socket)) {
+        if (!(socket->flags & SOCKET_FLAG_CONNECTED) || (socket->flags & SOCKET_FLAG_SHUT_DOWN)) {
+            return SOCL_ERROR_NOT_CONNECTED;
         }
     }
-    p = *(char **)((char *)socket + 0x64);
-    if (!(mode & 1)) {
-        if (!OS_TryLockMutex((Obj *)(p + 0xe0))) {
-            return -6;
+    recvPipe = socket->recvPipe;
+    if (!(wait & 1)) {
+        if (!OS_TryLockMutex(&recvPipe->pipe.mutex)) {
+            return SOCL_ERROR_WOULD_BLOCK;
         }
     } else {
-        OS_LockMutex(p + 0xe0);
+        OS_LockMutex(&recvPipe->pipe.mutex);
     }
-    ret = SOCLi_ReadAndConsumeBuffer(socket, buffer, size, port, addr, mode, flags);
-    OS_UnlockMutex(p + 0xe0);
-    return ret;
+    result = SOCLi_ReadAndConsumeBuffer(socket, buffer, size, remotePort, remoteAddress, wait,
+                                        flags);
+    OS_UnlockMutex(&recvPipe->pipe.mutex);
+    return result;
 }

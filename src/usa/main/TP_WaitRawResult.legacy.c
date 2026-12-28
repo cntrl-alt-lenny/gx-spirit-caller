@@ -10,14 +10,14 @@ struct S0209a1b8 {
     unsigned char pad0c[0x34 - 0xc];
     unsigned short f34;
 };
-extern struct S0209a1b8 data_021a82b4;
+extern struct S0209a1b8 gTpWork;
 
 int TP_WaitRawResult(Pair *out) {
     TP_WaitBusy(1);
-    if (data_021a82b4.f34 & 1) {
+    if (gTpWork.f34 & 1) {
         return 1;
     }
-    out[0] = data_021a82b4.a;
-    out[1] = data_021a82b4.b;
+    out[0] = gTpWork.a;
+    out[1] = gTpWork.b;
     return 0;
 }

@@ -24,7 +24,7 @@ void Ov017_SendPlayerPalettes(void) {
             GX_BeginLoadOBJExtPltt();
             GX_LoadOBJExtPltt(gOv017_PlayerPalettes[i] + NCLR_COLOURS, palette << 9,
                 EXTENDED_PALETTE_SIZE);
-            func_0208f38c();
+            Vram_EndSpritePaletteLoad();
             Task_InvokeLocked(gOv017_PlayerPalettes[i]);
             gOv017_PlayerPalettes[i] = 0;
         }

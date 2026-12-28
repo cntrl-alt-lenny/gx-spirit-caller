@@ -1,17 +1,16 @@
 #include "ov004_wifi_task.h"
 
-#define FRIEND_AT(i) ((ConnectScene *)((Friend *)scene + (i)))->friends[0]
-
 /* The library may find that two records are the same person: the results are added, and the record
  * of the later meeting stays. Then the opponent's record is renewed, if there is one. */
 void Ov004_MergeFriends(Friend *opponent) {
-    u8 *sameAs = func_02034344();       /* for each record: the other one + 1, or 0 */
+    u8 *sameAs = Wifi_GetDuplicateFriendMap();       /* for each record: the other one + 1, or 0 */
     int i;
     int slot = 0;
     ConnectScene *at;
     ConnectScene *scene = &gOv004_Scene;
     Friend *friend = scene->friends;
 
+    /* "at" and "other" are the scene moved on by whole records: their friends[0] is one record. */
     at = scene;
     for (i = 0; i < MAX_FRIENDS; at = (ConnectScene *)((Friend *)at + 1), friend++, i++) {
         if (sameAs && sameAs[i]) {
@@ -35,8 +34,8 @@ void Ov004_MergeFriends(Friend *opponent) {
                 other->friends[0].draws += at->friends[0].draws;
             }
             scene->friendsChanged = 1;
-        } else if (func_0203268c()) {
-            func_02032f38(func_0203268c(), slot, &friend->key);
+        } else if (Wifi_GetSession()) {
+            Wifi_GetFriendKey(Wifi_GetSession(), slot, &friend->key);
             slot++;
         }
     }
@@ -48,7 +47,7 @@ void Ov004_MergeFriends(Friend *opponent) {
             MI_CpuFill8(&scene->friends[slot], 0, sizeof(Friend));
         }
     }
-    func_02034360();
+    Wifi_ClearDuplicateFriendMap();
     if (opponent == 0) {
         return;
     }

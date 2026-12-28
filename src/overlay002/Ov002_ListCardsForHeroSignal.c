@@ -1,55 +1,33 @@
 #include "game/ov002_areas.h"
+#include "game/ov002_chain.h"
 
-extern char data_ov002_022cf16c[];
-extern char data_ov002_022cf178[];
-extern char data_ov002_022cf17c[];
 extern int Card_IsElementalHero(int id);
 extern unsigned int Card_GetLevel(int id);
-extern int func_ov002_021c38c4(int side, int copy);
-extern int func_ov002_021ca440(int arg0, int arg1);
+extern int Ov002_GetHandCardLevel(int side, int copy); /* level of a copy, with the effects on it */
+extern int Ov002_CanSpecialSummonCard(int player, int cardId); /* whether the player may summon the card */
 extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
-struct Entry {
-    unsigned int id:13;
-    unsigned int flag:1;
-    unsigned int unused:8;
-    unsigned int category:8;
-    unsigned int rest:2;
-};
+
+/* Elemental HEROes of level 4 or less that may be summoned, from the hand and then the deck. */
 void Ov002_ListCardsForHeroSignal(int player, int unused1, int unused2) {
-    int offset = (player & 1) * 0x868;
-    unsigned int i = 0;
-    if (*(unsigned int *)(data_ov002_022cf178 + offset) > i) {
-        int id;
-        struct Entry *row;
-        char *base = data_ov002_022cf16c + offset;
-        row = (struct Entry *)(base + 0x120);
-        do {
-            id = row->id;
-            if (Card_IsElementalHero(id) != 0 &&
-                func_ov002_021c38c4(player, row->category * 2 + row->flag) <= 4 &&
-                func_ov002_021ca440(player, id) != 0) {
-                Ov002_AddToCardList(player, HAND, i);
-            }
-            i++;
-            row++;
-        } while (i < *(unsigned int *)(base + 0xc));
+    unsigned int i;
+
+    for (i = 0; i < DUEL.players[player & 1].handCount; i++) {
+        int id = DUEL.players[player & 1].hand[i].id;
+
+        if (Card_IsElementalHero(id) != 0 &&
+                Ov002_GetHandCardLevel(player, DUEL.players[player & 1].hand[i].index * 2 +
+                        DUEL.players[player & 1].hand[i].player) <= 4 &&
+                Ov002_CanSpecialSummonCard(player, id) != 0) {
+            Ov002_AddToCardList(player, HAND, i);
+        }
     }
-    i = 0;
-    if (*(unsigned int *)(data_ov002_022cf17c + offset) > i) {
-        struct Entry *row;
-        char *base = data_ov002_022cf16c + offset;
-        int id;
-        row = (struct Entry *)(base + 0x260);
-        do {
-            id = row->id;
-            if (Card_IsElementalHero(id) != 0 &&
+    for (i = 0; i < DUEL.players[player & 1].deckCount; i++) {
+        int id = DUEL.players[player & 1].deck[i].id;
+
+        if (Card_IsElementalHero(id) != 0 &&
                 (int)Card_GetLevel(id) <= 4 &&
-                func_ov002_021ca440(player, id) != 0) {
-                Ov002_AddToCardList(player, DECK, i);
-            }
-            i++;
-            row++;
-        } while (i < *(unsigned int *)(base + 0x10));
+                Ov002_CanSpecialSummonCard(player, id) != 0) {
+            Ov002_AddToCardList(player, DECK, i);
+        }
     }
 }
-

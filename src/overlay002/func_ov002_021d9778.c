@@ -11,8 +11,8 @@ int func_ov002_021d9778(Link *p, Context *ctx)
         u32 row = (unsigned char)(p->value >> 8);
         u32 flags = *(u32 *)ctx;
         if (player != ctx->player) {
-            if (data_ov002_022cf16c.players[player & 1].slots[row].card.id == 0x18d1) {
-                Ov002_TryTriggerEffect(((u32)player << 31 & 0x80000000) | 0x2c4e18d1, (u16)(data_ov002_022cf16c.players[player & 1].slots[row].card.index * 2 + data_ov002_022cf16c.players[player & 1].slots[row].card.player), flags);
+            if (gOv002_Duel.players[player & 1].slots[row].card.id == 0x18d1) {
+                Ov002_TryTriggerEffect(((u32)player << 31 & 0x80000000) | 0x2c4e18d1, (u16)(gOv002_Duel.players[player & 1].slots[row].card.index * 2 + gOv002_Duel.players[player & 1].slots[row].card.player), flags);
             }
         }
     }

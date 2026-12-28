@@ -1,38 +1,40 @@
-struct Ov002Self { unsigned short f0; unsigned short b0:1; unsigned short rest:15; };
-struct State { char pad[0x5a8]; int state; };
-extern struct State data_ov002_022ce288;
-extern char data_ov002_022cf16c[];
-extern int Ov002_EffectStillFitsSlot(int effect, int player, int slot);
-extern int Ov002_TryChangePosition(struct Ov002Self *self, int player, int idx, int arg3, int arg4);
-extern void Ov002_FlipCardByEffect(struct Ov002Self *self, int arg1, int arg2, int arg3);
-extern void func_ov002_021e2b3c(void);
-extern void func_ov002_021e2c5c(void);
-int Ov002_ResolveDesertSunlight(struct Ov002Self *self) {
+#include "game/ov002_effects.h"
+#include "game/ov002_effect_steps.h"
+
+extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
+extern int Ov002_TryChangePosition(Ov002Effect *effect,int player, int idx, int arg3, int arg4);
+extern void Ov002_FlipCardByEffect(const Ov002Effect *effect, int player, int slot, int checkFlip);
+extern void Ov002_BeginEventGroup(void);
+extern void Ov002_EndEventGroup(void);
+
+/* Turns the player's monsters to face-up Defence Position. */
+int Ov002_ResolveDesertSunlight(Ov002Effect *effect) {
     int i;
-    switch (data_ov002_022ce288.state) {
+
+    switch (EFFECTS.resolveResult) {
     case 0x80:
-        func_ov002_021e2b3c();
+        Ov002_BeginEventGroup();
         return 0x7f;
     case 0x7f:
-        for (i = 0; i <= 4; i++) {
-            if (Ov002_EffectStillFitsSlot((int)self, self->b0, i)) {
-                char *p = data_ov002_022cf16c + (self->b0 & 1) * 0x868 + i * 0x14;
-                if (*(unsigned short *)(p + 0x38) == 0) {
-                    if (*(unsigned short *)(p + 0x36) == 0)
-                        Ov002_TryChangePosition(self, self->b0, i, 1, 1);
-                    else
-                        Ov002_FlipCardByEffect(self, self->b0, i, 1);
-                } else if (*(unsigned short *)(p + 0x36) == 0) {
-                    Ov002_TryChangePosition(self, self->b0, i, 0, 1);
+        for (i = 0; i <= LAST_MONSTER_SLOT; i++) {
+            if (Ov002_EffectStillFitsSlot(effect, effect->player, i)) {
+                char *cursor = ROW_BYTES(effect->player) + SLOT_OFFSET(i);
+                if (CURSOR_SLOT(cursor).active == 0) {
+                    if (CURSOR_SLOT(cursor).battlePosition == 0) {
+                        Ov002_TryChangePosition(effect, effect->player, i, 1, 1);
+                    } else {
+                        Ov002_FlipCardByEffect(effect, effect->player, i, 1);
+                    }
+                } else if (CURSOR_SLOT(cursor).battlePosition == 0) {
+                    Ov002_TryChangePosition(effect, effect->player, i, 0, 1);
                 }
             }
         }
         return 0x7e;
     case 0x7e:
-        func_ov002_021e2c5c();
+        Ov002_EndEventGroup();
         return 0;
     default:
         return 0;
     }
 }
-

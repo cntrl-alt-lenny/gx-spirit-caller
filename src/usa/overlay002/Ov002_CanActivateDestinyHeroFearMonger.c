@@ -1,19 +1,12 @@
-struct F0220d02c_F2 { unsigned short bit0 : 1; unsigned short rest : 15; };
-struct F0220d02c_F4 {
-    unsigned short pad6   : 6;
-    unsigned short field9 : 9;
-    unsigned short top    : 1;
-};
-struct F0220d02c_Self {
-    unsigned short f0;
-    struct F0220d02c_F2 f2;
-    struct F0220d02c_F4 f4;
-};
+#include "../game/ov002_chain.h"
 
-extern int Ov002_FindInGrave(unsigned int player, unsigned int copy);
-extern int Ov002_CanActivateSpecialSummonFromList(struct F0220d02c_Self *effect, int arg1);
+extern int Ov002_FindInGrave(int player, int copy);
+extern int Ov002_CanActivateSpecialSummonFromList(Ov002Effect *effect, Ov002Effect *unusedContext);
 
-int Ov002_CanActivateDestinyHeroFearMonger(struct F0220d02c_Self *self, int arg1) {
-    if (Ov002_FindInGrave(self->f2.bit0, self->f4.field9) < 0) return 0;
-    return Ov002_CanActivateSpecialSummonFromList(self, arg1);
+/* This copy must be in the grave, and its list must hold a monster to summon. */
+int Ov002_CanActivateDestinyHeroFearMonger(Ov002Effect *effect, Ov002Effect *unusedContext) {
+    if (Ov002_FindInGrave(effect->player, effect->copy) < 0) {
+        return 0;
+    }
+    return Ov002_CanActivateSpecialSummonFromList(effect, unusedContext);
 }

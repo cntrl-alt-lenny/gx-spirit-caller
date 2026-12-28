@@ -1,9 +1,11 @@
 #include "game/ov002_animation.h"
 
-extern int Script_IsOpen(void *script);
+struct Script;
+extern int Script_IsOpen(struct Script *script);
 extern int Script_SetSharedValue(unsigned int index, unsigned int value);
 extern int Script_GetSharedValue(int index);
-extern int Sound_PlayEffect(int sound, int slot, int value, int flags);
+struct SoundEntry;
+extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 
 int Ov002_UpdateBattleDestructionEffect(Ov002Animation *self) {
     switch (self->step) {

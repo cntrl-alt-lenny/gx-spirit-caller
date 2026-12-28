@@ -10,7 +10,7 @@ void Ov000_FindPathPoint(Vec3 *point, const CurvePath *path, int time) {
         start += path->points[i].duration;
         i++;
     }
-    time = func_0208bfa8(pathTime - start, path->points[i].duration);
+    time = Fx_Divide(pathTime - start, path->points[i].duration);
     startTangent.x = FX_MUL(path->points[i].tangent.x, path->points[i].duration);
     startTangent.y = FX_MUL(path->points[i].tangent.y, path->points[i].duration);
     startTangent.z = FX_MUL(path->points[i].tangent.z, path->points[i].duration);

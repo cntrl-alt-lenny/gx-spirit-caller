@@ -1,134 +1,94 @@
+#include "../game/object3d.h"
 #include <nitro/g3.h>
 
-typedef struct {
-    int m[12];
-} Mtx;
-struct s_020115a8 {
-    int a, z0, z1, z2, b, z3, z4, z5, c, z6, z7, z8;
-};
+/* The matrix of this node. With an index in place of the byte offset the code does not match. */
+#define OWN(matrices) ((Matrix43 *)((char *)(matrices) + matrixOffset))
 
-typedef struct {
-    int m00, m01, m02, m03, m10, m11, m12, m13, m20, m21, m22, m23;
-} mtx33_t;
-
-typedef struct {
-    char pad[0x41];
-    signed char parent, child;
-    char pad43[5];
-    int sx, sy, sz;
-    unsigned short rx, ry, rz;
-    short pad5a;
-    int tx, ty, tz;
-} Node;
-
-typedef struct {
-    char pad[8];
-    Node *nodes;
-    int *indices;
-    Mtx *matrices;
-    char pad14[12];
-    int count;
-    char pad24[12];
-    int shift;
-} Obj;
-
-extern Mtx data_021882e8[], data_02186ae8[], data_0218b2e8[], data_02189ae8[];
-extern Mtx data_02186a50;
-extern void Object3d_CopyMatrix(Mtx *src, Mtx *dst);
-extern void Object3d_MultiplyMatrices(Mtx *, Mtx *, Mtx *dst);
-extern void Object3d_ShiftMatrixBasis(int *p, int shift);
-extern void Object3d_MakeScaleMatrix(struct s_020115a8 * p, int v1, int v2, int v3);
-extern void Object3d_MakeTranslationMatrix(mtx33_t *m, int tx, int ty, int tz);
-extern void Object3d_MakeRotationX(int *m, int angle);
-extern void Object3d_MakeRotationY(int *m, int angle);
-extern void Object3d_MakeRotationZ(int *m, int angle);
-
-void Object3d_TransformNodes(Obj *obj, int idx, Mtx *a, Mtx *b) {
-    char *baseB;
-    Mtx *baseA;
-    Node *n;
+/* Works out the matrices of a node, its children and its siblings, and stores them where the display
+ * lists look for them: on the matrix stack, or in Model.matrices. The direction matrix turns with
+ * the node but does not move or scale. */
+void Object3d_TransformNodes(Object3d *object, int nodeIndex, Matrix43 *position,
+    Matrix43 *direction) {
+    char *directions;               /* Matrix43 too, but only this type matches */
+    Matrix43 *positions;
+    ModelNode *node;
     int matrixOffset, i;
-    Mtx *baseD;
+    Matrix43 *siblingDirections;
 
-    if (!obj) {
+    if (!object) {
         return;
     }
-    i = idx * 0x68;
-    n = (Node *)((char *)obj->nodes + i);
-    if (!n) {
+    /* &nodes[nodeIndex], by way of i: the plain form does not match, here and below. */
+    i = nodeIndex * sizeof(ModelNode);
+    node = (ModelNode *)((char *)object->model.nodes + i);
+    if (!node) {
         return;
     }
-    matrixOffset = idx * 0x30;
-    baseA = data_021882e8;
-    baseB = (char *)data_02186ae8;
-    Object3d_CopyMatrix(a, (Mtx *)((char *)baseA + matrixOffset));
-    Object3d_CopyMatrix(b, (Mtx *)(baseB + matrixOffset));
-    Object3d_CopyMatrix(a, (Mtx *)((char *)data_0218b2e8 + matrixOffset));
-    baseD = data_02189ae8;
-    Object3d_CopyMatrix(b, (Mtx *)((char *)baseD + matrixOffset));
-    if (n->tx || n->ty || n->tz) {
-        Object3d_MakeTranslationMatrix((mtx33_t *)& data_02186a50, n->tx, n->ty, n->tz);
-        Object3d_MultiplyMatrices((Mtx *)((char *)baseA + matrixOffset), &data_02186a50, (Mtx *)((char *)baseA +
-            matrixOffset));
+    matrixOffset = nodeIndex * sizeof(Matrix43);
+    positions = gObject3dNodeMatrices;
+    directions = (char *)gObject3dNodeVectorMatrices;
+    Object3d_CopyMatrix(position, OWN(positions));
+    Object3d_CopyMatrix(direction, OWN(directions));
+    Object3d_CopyMatrix(position, OWN(gObject3dSavedPositionMatrices));
+    siblingDirections = gObject3d_IncomingNodeMatrices;
+    Object3d_CopyMatrix(direction, OWN(siblingDirections));
+    if (node->x || node->y || node->z) {
+        Object3d_MakeTranslationMatrix(&gObject3dScratchMatrix, node->x, node->y, node->z);
+        Object3d_MultiplyMatrices(OWN(positions), &gObject3dScratchMatrix, OWN(positions));
     }
-    if (n->rz) {
-        Object3d_MakeRotationZ(data_02186a50.m, n->rz);
-        Object3d_MultiplyMatrices((Mtx *)((char *)baseA + matrixOffset), &data_02186a50, (Mtx *)((char *)baseA +
-            matrixOffset));
-        Object3d_MultiplyMatrices((Mtx *)(baseB + matrixOffset), &data_02186a50, (Mtx *)(baseB + matrixOffset));
+    if (node->rotationZ) {
+        Object3d_MakeRotationZ(gObject3dScratchMatrix.m, node->rotationZ);
+        Object3d_MultiplyMatrices(OWN(positions), &gObject3dScratchMatrix, OWN(positions));
+        Object3d_MultiplyMatrices(OWN(directions), &gObject3dScratchMatrix, OWN(directions));
     }
-    if (n->ry) {
-        Object3d_MakeRotationY(data_02186a50.m, n->ry);
-        Object3d_MultiplyMatrices((Mtx *)((char *)baseA + matrixOffset), &data_02186a50, (Mtx *)((char *)baseA +
-            matrixOffset));
-        Object3d_MultiplyMatrices((Mtx *)(baseB + matrixOffset), &data_02186a50, (Mtx *)(baseB + matrixOffset));
+    if (node->rotationY) {
+        Object3d_MakeRotationY(gObject3dScratchMatrix.m, node->rotationY);
+        Object3d_MultiplyMatrices(OWN(positions), &gObject3dScratchMatrix, OWN(positions));
+        Object3d_MultiplyMatrices(OWN(directions), &gObject3dScratchMatrix, OWN(directions));
     }
-    if (n->rx) {
-        Object3d_MakeRotationX(data_02186a50.m, n->rx);
-        Object3d_MultiplyMatrices((Mtx *)((char *)baseA + matrixOffset), &data_02186a50, (Mtx *)((char *)baseA +
-            matrixOffset));
-        Object3d_MultiplyMatrices((Mtx *)(baseB + matrixOffset), &data_02186a50, (Mtx *)(baseB + matrixOffset));
+    if (node->rotationX) {
+        Object3d_MakeRotationX(gObject3dScratchMatrix.m, node->rotationX);
+        Object3d_MultiplyMatrices(OWN(positions), &gObject3dScratchMatrix, OWN(positions));
+        Object3d_MultiplyMatrices(OWN(directions), &gObject3dScratchMatrix, OWN(directions));
     }
-    if (n->sx != 0x1000 || n->sy != 0x1000 || n->sz != 0x1000) {
-        Object3d_MakeScaleMatrix((struct s_020115a8 *)& data_02186a50, n->sx, n->sy, n->sz);
-        Object3d_MultiplyMatrices((Mtx *)((char *)baseA + matrixOffset), &data_02186a50, (Mtx *)((char *)baseA +
-            matrixOffset));
+    if (node->scaleX != SCALE_ONE || node->scaleY != SCALE_ONE || node->scaleZ != SCALE_ONE) {
+        Object3d_MakeScaleMatrix(&gObject3dScratchMatrix, node->scaleX, node->scaleY, node->scaleZ);
+        Object3d_MultiplyMatrices(OWN(positions), &gObject3dScratchMatrix, OWN(positions));
     }
-    i = idx * 0x68;
-    n = (Node *)((char *)obj->nodes + i);
-    if (!n) {
+    i = nodeIndex * sizeof(ModelNode);
+    node = (ModelNode *)((char *)object->model.nodes + i);
+    if (!node) {
         return;
     }
-    if (n->parent != -1) {
-        Object3d_TransformNodes(obj, n->parent, (Mtx *)((char *)baseA + matrixOffset), (Mtx *)(baseB +
-            matrixOffset));
+    if (node->child != NO_NODE) {
+        Object3d_TransformNodes(object, node->child, OWN(positions), OWN(directions));
     }
-    if (!obj->matrices) {
-        for (i = 0; i < obj->count; i++) {
-            if (idx == obj->indices[i]) {
-                *(volatile int *)0x04000440 = 2;
-                G3_LoadMtx43((Mtx *)(baseB + matrixOffset));
-                *(volatile int *)0x0400044c = i;
-                *(volatile int *)0x04000440 = 1;
-                Object3d_ShiftMatrixBasis(((Mtx *)((char *)baseA + matrixOffset))->m, obj->shift);
-                G3_LoadMtx43((Mtx *)((char *)baseA + matrixOffset));
-                *(volatile int *)0x0400044c = i;
+    if (!object->model.matrices) {
+        for (i = 0; i < object->model.matrixCount; i++) {
+            if (nodeIndex == object->model.matrixNodes[i]) {
+                REG_MTX_MODE = MTX_MODE_POSITION_VECTOR;
+                G3_LoadMtx43(OWN(directions));
+                REG_MTX_STORE = i;
+                REG_MTX_MODE = MTX_MODE_POSITION;
+                Object3d_ShiftMatrixBasis(OWN(positions)->m, object->model.scaleShift);
+                G3_LoadMtx43(OWN(positions));
+                REG_MTX_STORE = i;
                 break;
             }
         }
     } else {
-        for (i = 0; i < obj->count; i++) {
-            if (idx == obj->indices[i]) {
-                Object3d_ShiftMatrixBasis(((Mtx *)((char *)baseA + matrixOffset))->m, obj->shift);
+        for (i = 0; i < object->model.matrixCount; i++) {
+            if (nodeIndex == object->model.matrixNodes[i]) {
+                Object3d_ShiftMatrixBasis(OWN(positions)->m, object->model.scaleShift);
                 i *= 2;
-                Object3d_CopyMatrix((Mtx *)((char *)baseA + matrixOffset), &obj->matrices[i]);
-                Object3d_CopyMatrix((Mtx *)(baseB + matrixOffset), &obj->matrices[i + 1]);
+                Object3d_CopyMatrix(OWN(positions), &object->model.matrices[i]);
+                Object3d_CopyMatrix(OWN(directions), &object->model.matrices[i + 1]);
                 break;
             }
         }
     }
-    if (n->child != -1) {
-        Object3d_TransformNodes(obj, n->child, (Mtx *)((char *)data_0218b2e8 + matrixOffset),
-            (Mtx *)((char *)baseD + matrixOffset));
+    if (node->sibling != NO_NODE) {
+        Object3d_TransformNodes(object, node->sibling, OWN(gObject3dSavedPositionMatrices),
+            OWN(siblingDirections));
     }
 }

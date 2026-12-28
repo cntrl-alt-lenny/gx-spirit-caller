@@ -1,85 +1,149 @@
 #include <nitro/mi.h>
+#include "../game/sound.h"
+#include "game/library_objects.h"
 
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef struct { char pad[0x18]; u8 type, f19, channels, f1b; u16 rate, f1e; int f20, f24, f28, f2c, f30; int f34; int f38, f3c; } Info;
-typedef struct { int id; u8 value; } Entry;
-typedef struct { int value; u16 a,b; int pad; } Point;
- typedef struct { int value; u8 pad[3]; u8 flag; } Trail;
-typedef struct { char pad[0x68]; unsigned int f68; int f6c,f70; Info *info; u8 *buffer; void *data; int f80,f84; int f88,f8c; u16 f90,f92; int f94,f98; u16 f9c,f9e; int fa0,fa4; u16 fa8,faa,fac,fae,fb0,fb2,fb4,fb6,fb8,fba; u8 fbc,fbd,fbe,fbf,fc0,fc1,fc2; } Obj;
-typedef struct { char _0[4]; char f4[0xaa]; u8 slots[2]; char _b0[8]; u16 count; } obj_0203bad0_t;
-typedef struct { char _pad0[0xae]; u8 f_ae,f_af; } state_0203baa0_t;
-typedef struct { char pad[0x48]; int count; u8 bytes[1]; } T_0208822c;
-struct Obj { char pad0[8]; char sub8[0xc]; char sub14[0x10]; int f24; char pad28[0x18]; int f40,f44; };
-typedef struct { char pad[0xba]; short count; } CallbackObj;
-typedef struct { CallbackObj *owner; } OwnerArg;
-extern int Mod(int,int);
-extern void *Sound_FindArchiveBlock(int a0);
-extern void *NNS_SndArcGetStrmInfo(int idx);
-extern unsigned int NNS_SndArcGetFileOffset(unsigned int idx);
-extern int func_0203ba80(obj_0203bad0_t *o);
-extern void func_0203ba50(state_0203baa0_t *p);
-struct S88350;
-extern int NNS_SndStrmSetup(struct S88350 *p, int mode, int buf, int total, int a4, int a5, int a6, int a7);
-extern void func_0203b9d4(int active,int unused,int *pos,int value,int arg4,OwnerArg ownerArg);
-extern void NNS_SndStrmSetChannelPan(T_0208822c *stream,int channel,int pan);
-extern int NNS_SndStrmStart(struct Obj *o);
-extern void func_0203c5d0(char *p, int volume, int frames);
-int Sound_StartStream(Obj *o) {
- Entry *e;
- int result=0;
- void *raw;
- u8 *p;
- unsigned int time;
- int i,j; Point *q; int base;
- Info *info; int mode; int n,step;
- e=NNS_SndArcGetStrmInfo(o->fac);
- if(e != 0) {
-  raw=Sound_FindArchiveBlock(e->id);
-  if(raw != 0) {
-   o->info=(Info *)((char *)raw+0x20);
-   time=(o->info->rate*o->f68)/1000;
-   p=o->buffer;
-   base=time-Mod(time,0x3f8);
-   for(i=0;i<2;i++,p+=0x20) {
+/* A cursor as the set-up loop sees it: its head and the two channels, 12 bytes apart. */
+typedef struct {
+    int pos;
+    unsigned short count, block;
+    int unk8;
+} CursorPart;
 
-    ((Point *)p)->value=base; ((Point *)p)->a=0; j=0; q=(Point *)p; ((Point *)p)->b=0;
-    for(;j<2;j++) { q[1].value=base; q[1].a=0; q[1].b=0xffff; q++; }
-   }
-   ((Point *)o->buffer)->a=3;
-   o->f88=o->f8c=0x7f00;
-   o->f92=0; o->f94=0; o->f98=0x7f00;
-   o->f9e=0; o->fa0=o->fa4=0x4000; o->faa=0;
-   for(i=0;i<16;i++) { ((Trail *)(o->buffer+0x40))[i].value=0; ((Trail *)(o->buffer+0x40))[i].flag=0xff; }
-   o->fc0=0; o->fb4=0;
-   o->f68=NNS_SndArcGetFileOffset(e->id);
-   o->fbd=e->value;
-   o->fb8=o->info->channels;
-   o->fba=0; o->fbf=o->fc2=0; o->fbe=2; o->fb6=0x100;
-   switch(o->info->type) {
-    case 0: o->fb6=0x200; mode=0; o->fbe=1; o->fb2=0x200; o->f6c=o->info->f38; o->f70=o->info->f24; break;
-    case 1: o->fb2=0x100; mode=1; o->f6c=o->info->f38; o->f70=o->info->f24; break;
-    case 2: mode=1; o->fbf=1; o->fb2=o->info->f34; o->f6c=o->info->f30; info=o->info; n=info->f2c; step=info->f34*(n-1); o->f70=step+info->f3c; break;
-    case 16: mode=1; o->fb2=o->info->f34; o->f6c=o->info->f30; info=o->info; n=info->f2c; step=info->f34*(n-1); o->f70=step+info->f3c; break;
-    default: goto done;
-   }
-   if(func_0203ba80((obj_0203bad0_t *)o)) {
-    MIi_CpuClearFast(0,o->data,o->fb8<<11);
-    result=NNS_SndStrmSetup((struct S88350 *)((char *)o+4),mode,(int)o->data,o->fb8<<11,o->info->f1e,4,(int)func_0203b9d4,(int)o);
-    if(result == 0) func_0203ba50((state_0203baa0_t *)o);
-    else {
-     NNS_SndStrmSetChannelPan((T_0208822c *)((char *)o+4),0,0x40);
-     if(o->info->channels==2) {
-      NNS_SndStrmSetChannelPan((T_0208822c *)((char *)o+4),0,0);
-      NNS_SndStrmSetChannelPan((T_0208822c *)((char *)o+4),1,0x7f);
-     }
-     o->fb0 &= ~0x2000;
-     NNS_SndStrmStart((struct Obj *)((char *)o+4));
-     func_0203c5d0((char *)o,0x7f,0);
+/* The 16 entries that follow the two cursors. */
+typedef struct {
+    int value;
+    unsigned char unk4[3];
+    unsigned char flag;
+} CursorEntry;
+
+extern int Mod(int, int);
+extern void *NNS_SndArcGetStrmInfo(int strm);
+extern unsigned int NNS_SndArcGetFileOffset(unsigned int file);
+extern int Sound_AllocStreamChannels(SoundStreamPlayer *player);
+extern void Sound_ReleaseStreamChannels(SoundStreamPlayer *player);
+extern int NNS_SndStrmSetup(SndStrm *strm,int format, int buffer, int size, int timer,
+                            int interval, SndStrmCallback callback, void *arg);
+/* The stream's callback. */
+extern void Sound_QueueStreamRefill(int status, int channelCount, void **buffers,
+                                    unsigned int length, int format, void *arg);
+extern void NNS_SndStrmSetChannelPan(SndStrm *strm, int channel, int pan);
+extern int NNS_SndStrmStart(SndStrm *strm);
+extern void Sound_SetStreamVolume(SoundStreamPlayer *player, int volume, unsigned short frames);
+
+/* Starts a prepared player, from player->pos milliseconds on. Needs the block of the stream's
+ * header; returns 0 without it or when the stream cannot be set up. */
+int Sound_StartStream(SoundStreamPlayer *player) {
+    SoundStrmInfo *info;
+    int result = 0;
+    SoundArcBlock *block;
+    unsigned char *p;
+    unsigned int sample;
+    int i, j;
+    CursorPart *part;
+    int start;
+    SoundStreamHeader *header;
+    int format;
+    int count, samples;
+
+    info = NNS_SndArcGetStrmInfo(player->strmNo);
+    if (info != 0) {
+        block = Sound_FindArchiveBlock(info->fileId);
+        if (block != 0) {
+            player->header = (SoundStreamHeader *)SOUND_BLOCK_DATA(block);
+            sample = (player->header->sampleRate * player->pos) / 1000;
+            p = (unsigned char *)player->cursors;
+            start = sample - Mod(sample, 0x3f8);
+            for (i = 0; i < 2; i++, p += sizeof(SoundStreamCursor)) {
+                ((CursorPart *)p)->pos = start;
+                ((CursorPart *)p)->count = 0;
+                j = 0;
+                part = (CursorPart *)p;
+                ((CursorPart *)p)->block = 0;
+                for (; j < 2; j++) {
+                    part[1].pos = start;
+                    part[1].count = 0;
+                    part[1].block = 0xffff;
+                    part++;
+                }
+            }
+            player->cursors->blockCount = 3;
+            player->fade.current = player->fade.target = 127 << 8;
+            player->fade.frames = 0;
+            player->volume.current = 0;
+            player->volume.target = 127 << 8;
+            player->volume.frames = 0;
+            player->pan.current = player->pan.target = 64 << 8;
+            player->pan.frames = 0;
+            for (i = 0; i < 16; i++) {
+                ((CursorEntry *)((unsigned char *)player->cursors + 0x40))[i].value = 0;
+                ((CursorEntry *)((unsigned char *)player->cursors + 0x40))[i].flag = 0xff;
+            }
+            player->endCountdown = 0;
+            player->unkb4 = 0;
+            player->pos = NNS_SndArcGetFileOffset(info->fileId);
+            player->unkbd = info->unk4;
+            player->channelCount = player->header->channelCount;
+            player->queuedCount = 0;
+            player->unkbf = player->unkc2 = 0;
+            player->sampleBytes = 2;
+            player->blockStep = 0x100;
+            switch (player->header->waveType) {
+            case 0:
+                player->blockStep = 0x200;
+                format = 0;
+                player->sampleBytes = 1;
+                player->blockSamples = 0x200;
+                player->channelOffset = player->header->lastBlockBytes;
+                player->end = player->header->sampleCount;
+                break;
+            case 1:
+                player->blockSamples = 0x100;
+                format = 1;
+                player->channelOffset = player->header->lastBlockBytes;
+                player->end = player->header->sampleCount;
+                break;
+            case 2:
+                format = 1;
+                player->unkbf = 1;
+                player->blockSamples = player->header->blockSamples;
+                player->channelOffset = player->header->blockBytes;
+                header = player->header;
+                count = header->blockCount;
+                samples = header->blockSamples * (count - 1);
+                player->end = samples + header->lastBlockSamples;
+                break;
+            case 16:
+                format = 1;
+                player->blockSamples = player->header->blockSamples;
+                player->channelOffset = player->header->blockBytes;
+                header = player->header;
+                count = header->blockCount;
+                samples = header->blockSamples * (count - 1);
+                player->end = samples + header->lastBlockSamples;
+                break;
+            default:
+                goto done;
+            }
+            if (Sound_AllocStreamChannels(player)) {
+                MIi_CpuClearFast(0, player->waveBuffer, player->channelCount << 11);
+                result = NNS_SndStrmSetup((SndStrm *)player->strm, format, (int)player->waveBuffer,
+                                          player->channelCount << 11, player->header->timer, 4,
+                                          Sound_QueueStreamRefill, player);
+                if (result == 0) {
+                    Sound_ReleaseStreamChannels(player);
+                } else {
+                    NNS_SndStrmSetChannelPan((SndStrm *)player->strm, 0, 64);
+                    if (player->header->channelCount == 2) {
+                        NNS_SndStrmSetChannelPan((SndStrm *)player->strm, 0, 0);
+                        NNS_SndStrmSetChannelPan((SndStrm *)player->strm, 1, 127);
+                    }
+                    player->flags &= ~SOUND_STREAM_NOT_STARTED;
+                    NNS_SndStrmStart((SndStrm *)player->strm);
+                    Sound_SetStreamVolume(player, 127, 0);
+                }
+            }
+        }
     }
-   }
-  }
- }
 done:
- return result;
+    return result;
 }

@@ -1,164 +1,166 @@
 #include <runtime/stdio.h>
 
-extern int func_0205add8(void *a, char *b, char *c);
-extern int Gpi_AppendProfileUpdateField(void *a, char *b, char *c);
+struct GpConnection;
+extern int Gpi_AppendUserUpdateField(struct GpConnection **connection, char *key, char *value);
+extern int Gpi_AppendProfileUpdateField(struct GpConnection **connection, char *key, char *value);
 extern void Gpi_SetErrorString(void *context, char *message);
-extern char data_021006e4[];
-extern char data_021006e8[];
-extern char data_02100764[];
-extern char data_02100798[];
-extern char data_0210079c[];
-extern char data_021007a0[];
-extern char data_021007a4[];
-extern char data_021007ac[];
-extern char data_021007f4[];
-extern char data_021007fc[];
-extern char data_02100804[];
-extern char data_0210080c[];
-extern char data_02100814[];
-extern char data_0210081c[];
-extern char data_02100824[];
-extern char data_0210082c[];
-extern char data_02100840[];
-extern char data_02100850[];
-extern char data_02100860[];
-extern char data_0210086c[];
-extern char data_02100878[];
-extern char data_02100888[];
-extern char data_02100898[];
-extern char data_021008a8[];
-extern char data_021008bc[];
-int Gpi_SetProfileNumericField(int *self, int key, int value) {
+extern char gGpiProfileNumberFormat[];
+extern char gGpiInvalidInfoError[];
+extern char gGpiZipCodeKey[];
+extern char gGpi_SexMaleValue[];
+extern char gGpiSexFemale[];
+extern char gGpiSexUnknownValue[];
+extern char gGpi_SexKey[];
+extern char gGpIcqUinKey[];
+extern char gGpiPicKey[];
+extern char gGpiOccKey[];
+extern char gGpiIndKey[];
+extern char gGpiIncKey[];
+extern char gGpiMarKey[];
+extern char gGpiChcKey[];
+extern char gGpiI1Key[];
+extern char gGpiInvalidZipCodeError[];
+extern char gGpiInvalidSexError[];
+extern char gGpiCpuBrandIdKey[];
+extern char gGpiCpuSpeedKey[];
+extern char gGpiMemoryKey[];
+extern char gGpiVideoCard1RamKey[];
+extern char gGpiVideoCard2RamKey[];
+extern char gGpiConnectionIdKey[];
+extern char gGpiConnectionSpeedKey[];
+extern char gGpiHasNetworkKey[];
+int Gpi_SetProfileNumericField(struct GpConnection **self, int key, int value) {
     char buf[16];
     int result;
     switch (key) {
     case 0x708:
         if (value < 0) {
-            Gpi_SetErrorString(self, data_0210082c);
+            Gpi_SetErrorString(self, gGpiInvalidZipCodeError);
             return 2;
         }
-        sprintf(buf, data_021006e4, value);
-        result = Gpi_AppendProfileUpdateField(self, data_02100764, buf);
+        sprintf(buf, gGpiProfileNumberFormat, value);
+        result = Gpi_AppendProfileUpdateField(self, gGpiZipCodeKey, buf);
         if (result) return result;
         break;
     case 0x70b:
         switch (value) {
         case 0x500:
-            result = Gpi_AppendProfileUpdateField(self, data_021007a4, data_02100798);
+            result = Gpi_AppendProfileUpdateField(self, gGpi_SexKey, gGpi_SexMaleValue);
             if (result) return result;
             break;
         case 0x501:
-            result = Gpi_AppendProfileUpdateField(self, data_021007a4, data_0210079c);
+            result = Gpi_AppendProfileUpdateField(self, gGpi_SexKey, gGpiSexFemale);
             if (result) return result;
             break;
         case 0x502:
-            result = Gpi_AppendProfileUpdateField(self, data_021007a4, data_021007a0);
+            result = Gpi_AppendProfileUpdateField(self, gGpi_SexKey, gGpiSexUnknownValue);
             if (result) return result;
             break;
         default:
-            Gpi_SetErrorString(self, data_02100840);
+            Gpi_SetErrorString(self, gGpiInvalidSexError);
             return 2;
         }
         break;
     case 0x706:
-        sprintf(buf, data_021006e4, value);
-        result = Gpi_AppendProfileUpdateField(self, data_021007ac, buf);
+        sprintf(buf, gGpiProfileNumberFormat, value);
+        result = Gpi_AppendProfileUpdateField(self, gGpIcqUinKey, buf);
         if (result) return result;
         break;
 
     case 0x70c:
-        sprintf(buf, data_021006e4, value);
-        result = func_0205add8(self, data_02100850, buf);
+        sprintf(buf, gGpiProfileNumberFormat, value);
+        result = Gpi_AppendUserUpdateField(self, gGpiCpuBrandIdKey, buf);
         if (result) return result;
         break;
 
     case 0x70d:
-        sprintf(buf, data_021006e4, value);
-        result = func_0205add8(self, data_02100860, buf);
+        sprintf(buf, gGpiProfileNumberFormat, value);
+        result = Gpi_AppendUserUpdateField(self, gGpiCpuSpeedKey, buf);
         if (result) return result;
         break;
 
     case 0x70e:
-        sprintf(buf, data_021006e4, value / 16);
-        result = func_0205add8(self, data_0210086c, buf);
+        sprintf(buf, gGpiProfileNumberFormat, value / 16);
+        result = Gpi_AppendUserUpdateField(self, gGpiMemoryKey, buf);
         if (result) return result;
         break;
 
     case 0x710:
-        sprintf(buf, data_021006e4, value / 4);
-        result = func_0205add8(self, data_02100878, buf);
+        sprintf(buf, gGpiProfileNumberFormat, value / 4);
+        result = Gpi_AppendUserUpdateField(self, gGpiVideoCard1RamKey, buf);
         if (result) return result;
         break;
 
     case 0x712:
-        sprintf(buf, data_021006e4, value / 4);
-        result = func_0205add8(self, data_02100888, buf);
+        sprintf(buf, gGpiProfileNumberFormat, value / 4);
+        result = Gpi_AppendUserUpdateField(self, gGpiVideoCard2RamKey, buf);
         if (result) return result;
         break;
 
     case 0x713:
-        sprintf(buf, data_021006e4, value);
-        result = func_0205add8(self, data_02100898, buf);
+        sprintf(buf, gGpiProfileNumberFormat, value);
+        result = Gpi_AppendUserUpdateField(self, gGpiConnectionIdKey, buf);
         if (result) return result;
         break;
 
     case 0x714:
-        sprintf(buf, data_021006e4, value);
-        result = func_0205add8(self, data_021008a8, buf);
+        sprintf(buf, gGpiProfileNumberFormat, value);
+        result = Gpi_AppendUserUpdateField(self, gGpiConnectionSpeedKey, buf);
         if (result) return result;
         break;
 
     case 0x715:
         if (value != 0) value = 1;
-        sprintf(buf, data_021006e4, value);
-        result = func_0205add8(self, data_021008bc, buf);
+        sprintf(buf, gGpiProfileNumberFormat, value);
+        result = Gpi_AppendUserUpdateField(self, gGpiHasNetworkKey, buf);
         if (result) return result;
         break;
 
     case 0x718:
-        sprintf(buf, data_021006e4, value);
-        result = Gpi_AppendProfileUpdateField(self, data_021007f4, buf);
+        sprintf(buf, gGpiProfileNumberFormat, value);
+        result = Gpi_AppendProfileUpdateField(self, gGpiPicKey, buf);
         if (result) return result;
         break;
 
     case 0x719:
-        sprintf(buf, data_021006e4, value);
-        result = Gpi_AppendProfileUpdateField(self, data_021007fc, buf);
+        sprintf(buf, gGpiProfileNumberFormat, value);
+        result = Gpi_AppendProfileUpdateField(self, gGpiOccKey, buf);
         if (result) return result;
         break;
 
     case 0x71a:
-        sprintf(buf, data_021006e4, value);
-        result = Gpi_AppendProfileUpdateField(self, data_02100804, buf);
+        sprintf(buf, gGpiProfileNumberFormat, value);
+        result = Gpi_AppendProfileUpdateField(self, gGpiIndKey, buf);
         if (result) return result;
         break;
 
     case 0x71b:
-        sprintf(buf, data_021006e4, value);
-        result = Gpi_AppendProfileUpdateField(self, data_0210080c, buf);
+        sprintf(buf, gGpiProfileNumberFormat, value);
+        result = Gpi_AppendProfileUpdateField(self, gGpiIncKey, buf);
         if (result) return result;
         break;
 
     case 0x71c:
-        sprintf(buf, data_021006e4, value);
-        result = Gpi_AppendProfileUpdateField(self, data_02100814, buf);
+        sprintf(buf, gGpiProfileNumberFormat, value);
+        result = Gpi_AppendProfileUpdateField(self, gGpiMarKey, buf);
         if (result) return result;
         break;
 
     case 0x71d:
-        sprintf(buf, data_021006e4, value);
-        result = Gpi_AppendProfileUpdateField(self, data_0210081c, buf);
+        sprintf(buf, gGpiProfileNumberFormat, value);
+        result = Gpi_AppendProfileUpdateField(self, gGpiChcKey, buf);
         if (result) return result;
         break;
 
     case 0x71e:
-        sprintf(buf, data_021006e4, value);
-        result = Gpi_AppendProfileUpdateField(self, data_02100824, buf);
+        sprintf(buf, gGpiProfileNumberFormat, value);
+        result = Gpi_AppendProfileUpdateField(self, gGpiI1Key, buf);
         if (result) return result;
         break;
     default:
-        Gpi_SetErrorString(self, data_021006e8);
+        Gpi_SetErrorString(self, gGpiInvalidInfoError);
         return 2;
     }
     return 0;
 }
+

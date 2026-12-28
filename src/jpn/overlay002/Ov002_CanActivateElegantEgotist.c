@@ -1,25 +1,22 @@
-typedef unsigned short u16;
+#include "../game/ov002_effect_steps.h"
 
-extern int Ov002_CountFaceUpCards(int a);
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(void *effect, int arg1);
-extern int Ov002_CountListableCards(int player, u16 card, int filter);
-extern int data_ov002_022cf09c[];
+extern int Ov002_CountFaceUpCards(int cardId);
+extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
+extern int Ov002_CountListableCards(int player, int card, int filter);
 
-int Ov002_CanActivateElegantEgotist(void *self, int arg1) {
-    u16 field2 = *(u16 *)((char *)self + 2);
-    int sub = (unsigned)(field2 << 20) >> 26;
-    if (sub != 0x23) {
-        if (Ov002_CountFaceUpCards(0xfe4) == 0) {
+/* Needs a face-up Harpie Lady (not checked for event 35), a free zone, and either a Deck or a
+ * listable card. */
+int Ov002_CanActivateElegantEgotist(Ov002Effect *effect, Ov002Effect *context) {
+    if (effect->event != EVENT_USE_SPELL_TRAP_TABLE) {
+        if (Ov002_CountFaceUpCards(HARPIE_LADY) == 0) {
             return 0;
         }
     }
-    if (Ov002_CanActivateSpecialSummonWithFreeZone(self, arg1) == 0) {
+    if (Ov002_CanActivateSpecialSummonWithFreeZone(effect, context) == 0) {
         return 0;
     }
-    u16 field2b = *(u16 *)((char *)self + 2);
-    int bit0 = (unsigned)(field2b << 31) >> 31;
-    if (*(int *)((char *)data_ov002_022cf09c + (bit0 & 1) * 0x868) == 0) {
-        if (Ov002_CountListableCards(bit0, *(u16 *)self, 0) == 0) {
+    if (DUEL.players[effect->player & 1].deckCount == 0) {
+        if (Ov002_CountListableCards(effect->player, effect->id, 0) == 0) {
             return 0;
         }
     }

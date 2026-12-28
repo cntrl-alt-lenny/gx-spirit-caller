@@ -1,31 +1,34 @@
 #include "game/ov002_command_ids.h"
-
 #include "game/ov002_duel.h"
+#include "game/ov002_field.h"
 
 extern int Ov002_CountSlotEffects(int player, int slot, int effectId);
-extern void Ov002_QueueCommand(u16 command, u16 a1, u16 a2, u16 a3);
-extern int Ov002_DestroySlotByCardId(int arg0, int arg1, int arg2, int arg3);
-void Ov002_QueueChangeCountersByEffect(int a, int b, int c, int d)
+extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
+extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
+
+/* Queues a change of the slot's counters of one effect. When that leaves no 0x1a90 counter, each
+ * active 0x1a9c joined to the slot by a kind 7 link is destroyed. */
+void Ov002_QueueChangeCountersByEffect(int player, int slot, int amount, int effectId)
 {
-    int v = Ov002_CountSlotEffects(a,b,d);
-    u16 n;
-    Ov002_QueueCommand((a != 0 ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_CHANGE_COUNTERS, b, (short)c,
-            d);
-    if (d != 0x1a90) return;
-    if (v + c > 0) return;
-    n = data_ov002_022cf16c.players[a & 1].slots[b].chain;
-    while (n != 0) {
-        Ov002Node *p = &data_ov002_022cf16c.nodes[n];
-        int kind = p->kind;
-        n = p->next;
+    int count = Ov002_CountSlotEffects(player, slot, effectId);
+    u16 next;
+    Ov002_QueueCommand((player != 0 ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_CHANGE_COUNTERS, slot,
+            (short)amount, effectId);
+    if (effectId != 0x1a90) return;
+    if (count + amount > 0) return;
+    next = DUEL.players[player & 1].slots[slot].chain;
+    while (next != 0) {
+        Ov002Node *node = &DUEL.nodes[next];
+        int kind = node->kind;
+        next = node->next;
         if (kind == 7) {
-            int player = (unsigned char)p->pair;
-            int row = (unsigned char)(p->pair >> 8);
-            if (data_ov002_022cf16c.players[player & 1].slots[row].card.id == 0x1a9c) {
-                u32 f = data_ov002_022cf16c.players[player & 1].slots[row].flags;
-                u16 h = data_ov002_022cf16c.players[player & 1].slots[row].active;
-                if (h & ~((f >> 6) & 1) & ~(((f >> 1) | (f >> 2)) & 1)) {
-                    Ov002_DestroySlotByCardId(player,row,0,0);
+            int sourcePlayer = (unsigned char)node->source;
+            int sourceSlot = (unsigned char)(node->source >> 8);
+            if (DUEL.players[sourcePlayer & 1].slots[sourceSlot].card.id == 0x1a9c) {
+                u32 flags = DUEL.players[sourcePlayer & 1].slots[sourceSlot].flags;
+                u16 face = DUEL.players[sourcePlayer & 1].slots[sourceSlot].active;
+                if (EFFECT_ACTIVE(face, flags)) {
+                    Ov002_DestroySlotByCardId(sourcePlayer, sourceSlot, 0, 0);
                 }
             }
         }

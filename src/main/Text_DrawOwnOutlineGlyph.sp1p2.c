@@ -3,10 +3,10 @@
 typedef struct { u32 rows[8]; } Tile;
 
 /* Glyph sheets per size: [0] half width, [1] full width. */
-extern u32 data_02102d2c[];      /*  8 pixels */
-extern u32 data_02102d34[];      /* 10 pixels */
-extern u32 data_02102d3c[];      /* 12 pixels */
-extern u32 data_02102d44[];      /* 16 pixels */
+extern u32 gTextGlyphSheets8[];      /*  8 pixels */
+extern u32 gTextOwnGlyphs10[];      /* 10 pixels */
+extern u32 gOwnGlyphSheets12[];      /* 12 pixels */
+extern u32 gOwnGlyphSheets16[];      /* 16 pixels */
 typedef void (*BlitGlyph)(u32 src, int x, int y, int count, int stride, Tile *dst, int step);
 extern void Text_BlitOwnOutline(u32 src, int x, int y, int size, int tilesPerRow, Tile *dst,
         int rowBytes);
@@ -45,22 +45,22 @@ static inline void drawGlyph(TextState *text, int code, Tile *dst, int x, int y,
     switch (size) {
     case 8:
         glyphBytes = 8;
-        src = data_02102d2c[1 - half];
+        src = gTextGlyphSheets8[1 - half];
         rowBytes = 1;
         break;
     case 10:
         glyphBytes = 20 >> half;
-        src = data_02102d34[1 - half];
+        src = gTextOwnGlyphs10[1 - half];
         rowBytes = 2 >> half;
         break;
     case 12:
         glyphBytes = 24 >> half;
-        src = data_02102d3c[1 - half];
+        src = gOwnGlyphSheets12[1 - half];
         rowBytes = 2 >> half;
         break;
     case 16:
         glyphBytes = 32 >> half;
-        src = data_02102d44[1 - half];
+        src = gOwnGlyphSheets16[1 - half];
         rowBytes = 2 >> half;
         break;
     default:

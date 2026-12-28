@@ -7,11 +7,11 @@ void Ov002_ListCardsForNightAssailant(int side, int unused, int excluded)
     unsigned int i = 0;
     Ov002CardWord *p;
     int k;
-    if (!(i < data_ov002_022cf08c.players[side & 1].graveCount)) {
+    if (!(i < gOv002_Duel.players[side & 1].graveCount)) {
         return;
     }
     k = 14;
-    p = data_ov002_022cf08c.players[side & 1].grave;
+    p = gOv002_Duel.players[side & 1].grave;
     do {
         if (Card_GetFlipKind(p->id) == 1) {
             if (excluded != p->index * 2 + p->player) {
@@ -20,5 +20,5 @@ void Ov002_ListCardsForNightAssailant(int side, int unused, int excluded)
         }
         i++;
         p++;
-    } while (i < data_ov002_022cf08c.players[side & 1].graveCount);
+    } while (i < gOv002_Duel.players[side & 1].graveCount);
 }

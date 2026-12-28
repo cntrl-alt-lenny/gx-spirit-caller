@@ -3,8 +3,8 @@
 
 #include <nitro/os_format.h>
 
-extern char *data_020be688[];
-extern char data_020c6a3c[], data_020c6a50[];
+extern char *gLanguageSuffixes[];
+extern char gPackIndexPathFormat[], gPackNamesPathFormat[];
 
 void PackText_LoadNames(int language) {
     char paths[0x40];
@@ -13,11 +13,11 @@ void PackText_LoadNames(int language) {
     if (language < 0) {
         return;
     }
-    char *suffix = data_020be688[language];
-    OS_SPrintf(paths + 0x20, data_020c6a3c, suffix);
+    char *suffix = gLanguageSuffixes[language];
+    OS_SPrintf(paths + 0x20, gPackIndexPathFormat, suffix);
     void *offsets = File_Load(paths + 0x20, 4, 0);
     gCardData.packs->offsets = offsets;
-    OS_SPrintf(paths, data_020c6a50, suffix);
+    OS_SPrintf(paths, gPackNamesPathFormat, suffix);
     void *names = File_Load(paths, 4, 0);
     gCardData.packs->names = names;
 }

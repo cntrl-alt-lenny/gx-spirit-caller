@@ -9,6 +9,6 @@ void Ov004_SayNameRefused(WifiTask *task) {
         return;
     }
     gOv004_Scene.needsNewName = 1;
-    Wifi_LogOut(func_0203268c());
+    Wifi_LogOut(Wifi_GetSession());
     SetState(task, WIFI_DISCONNECT);
 }

@@ -7,20 +7,13 @@
  *   mov r0, #0; pop
  */
 
-struct F0221eea0_F2 {
-    unsigned short bit0 : 1;
-    unsigned short rest : 15;
-};
-struct F0221eea0_Self {
-    unsigned short pad0;
-    struct F0221eea0_F2 f2;
-};
+#include "../game/ov002_effect.h"
 
-extern int Ov002_TryDestroyFirstTarget(struct F0221eea0_Self *self);
-extern void Ov002_QueueSetPlayerFlag(unsigned int player, unsigned int bit, unsigned int enabled);
+extern int Ov002_TryDestroyFirstTarget(Ov002Effect *effect);
+extern void Ov002_QueueSetPlayerFlag(int player, int bit, int enabled);
 
-int Ov002_ResolveOfferingsToTheDoomed(struct F0221eea0_Self *self) {
-    Ov002_TryDestroyFirstTarget(self);
-    Ov002_QueueSetPlayerFlag(self->f2.bit0, 0, 1);
+int Ov002_ResolveOfferingsToTheDoomed(Ov002Effect *effect) {
+    Ov002_TryDestroyFirstTarget(effect);
+    Ov002_QueueSetPlayerFlag(effect->player, 0, 1);
     return 0;
 }

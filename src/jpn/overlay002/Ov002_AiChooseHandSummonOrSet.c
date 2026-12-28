@@ -27,7 +27,7 @@ void Ov002_AiChooseHandSummonOrSet(int player) {
             case GILFORD_THE_LIGHTNING:
             case DARK_DREADROUTE:
                 summonMask = Ov002_GetNormalSummonOrSetMaskByMode(player, COPY(DUEL.players[player &
-                        1].hand[i]), 1, data_ov002_022cd220.option);
+                        1].hand[i]), 1, gOv002_Selection.option);
                 if (summonMask) {
                     setMonster = Ov002_AiChooseHandMonsterPosition(player, id, 0, 0);
                     if (setMonster) {
@@ -53,7 +53,7 @@ void Ov002_AiChooseHandSummonOrSet(int player) {
         do {
             if (Card_GetFlipKind(DUEL.players[player & 1].hand[i].id)) {
                 summonMask = Ov002_GetNormalSummonOrSetMaskByMode(player, COPY(DUEL.players[player &
-                        1].hand[i]), 1, data_ov002_022cd220.option);
+                        1].hand[i]), 1, gOv002_Selection.option);
                 if (summonMask & SET_MONSTER_MASK) {
                     Ov002_RecordSelectedAction(player, HAND, i, 6);
                     return;
@@ -75,7 +75,7 @@ void Ov002_AiChooseHandSummonOrSet(int player) {
                 cardId = entry->id;
                 if ((int)Card_GetLevel(cardId) >= 5) {
                     mask = Ov002_GetNormalSummonOrSetMaskByMode(player, COPY_AT(entry), 1,
-                            data_ov002_022cd220.option);
+                            gOv002_Selection.option);
                     if (mask) {
                         setMonster = Ov002_AiChooseHandMonsterPosition(player, cardId, 0, 0);
                         if (setMonster) {
@@ -110,7 +110,7 @@ void Ov002_AiChooseHandSummonOrSet(int player) {
                 cardId = entry->id;
                 if (Card_IsMonster(cardId)) {
                     mask = Ov002_GetNormalSummonOrSetMaskByMode(player, COPY_AT(entry), 1,
-                            data_ov002_022cd220.option);
+                            gOv002_Selection.option);
                     if (mask) {
                         setMonster = Ov002_AiChooseHandMonsterPosition(player, cardId, 0, 0);
                         if (setMonster) {

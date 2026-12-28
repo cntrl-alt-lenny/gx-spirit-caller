@@ -3,12 +3,12 @@
 extern unsigned int Card_GetType(int id);
 extern int Card_IsMonster(int id);
 extern int Card_GetFlipKind(int id);
-extern int Ov002_RemoveSlotFromPlay(int, int, int, int);
-extern void Ov002_QueueRemoveFromPlayByDeckId(int, int, int, int);
+extern int Ov002_RemoveSlotFromPlay(Ov002Effect *effect, int player, int slot, int flags);
+extern void Ov002_QueueRemoveFromPlayByDeckId(int player, int cardId, int all, int opposing);
 extern void Ov002_QueueDeckShuffle(int player);
 extern void Ov002_QueueWait(int threshold);
-extern int Ov002_EffectStillFitsSlot(int effect, int player, int slot);
-extern void func_ov002_0226b054(int player);
+extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
+extern void Ov002_RequestShowOtherDeck(int player);
 
 int Ov002_ResolveRemoveTargetAndDeckCopies(Ov002Effect *effect) {
     int packed;
@@ -24,7 +24,7 @@ int Ov002_ResolveRemoveTargetAndDeckCopies(Ov002Effect *effect) {
         }
         side = (u8)packed;
         slot = (u8)((u16)packed >> 8);
-        if (Ov002_EffectStillFitsSlot((int)effect, side, slot) == 0) {
+        if (Ov002_EffectStillFitsSlot(effect, side, slot) == 0) {
             return 0;
         }
         if (func_ov002_021c2084(effect, side, slot, 1) == 0) {
@@ -32,7 +32,7 @@ int Ov002_ResolveRemoveTargetAndDeckCopies(Ov002Effect *effect) {
         }
         effect->targets[1] = Ov002_GetSlotCardId(side, slot);
         id = effect->targets[1];
-        if (Ov002_RemoveSlotFromPlay((int)effect, side, slot, 2) == 0) {
+        if (Ov002_RemoveSlotFromPlay(effect, side, slot, 2) == 0) {
             return 0;
         }
         Ov002_QueueWait(30);
@@ -58,10 +58,10 @@ int Ov002_ResolveRemoveTargetAndDeckCopies(Ov002Effect *effect) {
         Ov002_QueueRemoveFromPlayByDeckId(1 - effect->player, effect->targets[1], 1, 1);
         return 0x7d;
     case 0x7d:
-        func_ov002_0226b054(effect->player);
+        Ov002_RequestShowOtherDeck(effect->player);
         return 0x7c;
     case 0x7c:
-        func_ov002_0226b054(1 - effect->player);
+        Ov002_RequestShowOtherDeck(1 - effect->player);
         return 0x7b;
     case 0x7b:
         Ov002_QueueDeckShuffle(effect->player);

@@ -1,18 +1,21 @@
 #include <nnsys/snd.h>
+#include "game/library_objects.h"
 
-extern void func_0208a7c8(void *self);
+extern void Snd_StopStreamPlayer(SndArcStrmPlayer *player);
 
-void StopStrm(void *self, int param2) {
-    int flag = ((int)(*(unsigned int *)((char *)self + 0x110) << 30)) >> 31;
-    if (flag == 0) {
-        func_0208a7c8(self);
+/* Stops a stream: at once when it does not play or frames is 0, else after a fade out. */
+void StopStrm(SndArcStrmPlayer *player, int frames) {
+    int playing = player->flags.playing;
+
+    if (playing == 0) {
+        Snd_StopStreamPlayer(player);
         return;
     }
-    if (param2 == 0) {
-        func_0208a7c8(self);
+    if (frames == 0) {
+        Snd_StopStreamPlayer(player);
         return;
     }
-    NNSi_SndFaderSet((char *)self + 0xe8, 0, param2);
-    *(int *)((char *)self + 0x110) |= 0x8;
-    *(int *)((char *)self + 0x150) = 0;
+    NNSi_SndFaderSet(&player->fader, 0, frames);
+    player->flags.fadingOut = 1;
+    player->unk150 = 0;
 }

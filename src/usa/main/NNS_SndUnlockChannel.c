@@ -1,4 +1,4 @@
-extern int data_021a4778;
+extern int gSndLockedChannels;
 extern void SND_UnlockChannel(int channels, int z);
 
 void NNS_SndUnlockChannel(int n) {
@@ -6,5 +6,5 @@ void NNS_SndUnlockChannel(int n) {
         return;
     }
     SND_UnlockChannel(n, 0);
-    data_021a4778 &= ~n;
+    gSndLockedChannels &= ~n;
 }

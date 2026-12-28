@@ -15,7 +15,8 @@ typedef struct {
 } Obj;
 
 extern void CellAnimation_SetFrame(void *sprite, int frame);
-extern void CellAnimation_SetActive(void *sprite, int active);
+struct CellAnimation;
+extern void CellAnimation_SetActive(struct CellAnimation *sprite, int active);
 
 int Script_SetCellPlayback(Obj *object, int a, int b, int index, int c) {
     unsigned int frame = c;

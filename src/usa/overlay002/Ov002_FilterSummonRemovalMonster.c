@@ -4,7 +4,7 @@
 extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetAttribute(int id);
 extern int Ov002_GetSlotType(int player, int slot);
-extern int Ov002_SlotHasAttribute(int, int, int bit);
+extern int Ov002_SlotHasAttribute(int a, int b, int bit);
 
 int Ov002_FilterSummonRemovalMonster(int player, int area, int index) {
     u32 card;

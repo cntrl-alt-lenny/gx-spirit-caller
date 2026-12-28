@@ -10,7 +10,7 @@ typedef struct {
     void *f14;
 } Hdr;
 
-extern void func_0207f794(int *base, int idx, int value);
+extern void G2d_SetImageAddress(int *base, int idx, int value);
 
 void NNS_G2dLoadImage1DMapping(Hdr *h, int offset, int mode, int *out) {
     unsigned int flags = h->f8;
@@ -97,5 +97,5 @@ void NNS_G2dLoadImage1DMapping(Hdr *h, int offset, int mode, int *out) {
     out[6] = 0;
     out[7] = 1;
     out[8] = h->f8;
-    func_0207f794(out, mode, offset);
+    G2d_SetImageAddress(out, mode, offset);
 }

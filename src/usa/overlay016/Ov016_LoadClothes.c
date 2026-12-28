@@ -14,7 +14,7 @@ void Ov016_LoadClothes(FriendInfo *info, SpriteFiles *paths) {
         info->parts[PART_CLOTHES].files[1] = 0;
         info->parts[PART_CLOTHES].files[0] = 0;
     }
-    func_0201e78c();
+    Sprite_DoNothing();
     SpriteSet_Load(&info->parts[PART_CLOTHES].animationBank, &info->parts[PART_CLOTHES].cellBank,
         info->parts[PART_CLOTHES].sprites, CLOTHES_PICTURE_OFFSET,
         PART_CLOTHES * EXTENDED_PALETTE_SIZE, ENGINE_MAIN, paths, 1, -1,

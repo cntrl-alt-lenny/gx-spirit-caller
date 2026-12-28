@@ -1,7 +1,7 @@
-extern int data_021a5124;
-extern int data_021a516c;
+extern int gSndCaptureThreadCreated;
+extern int gNNSi_SndCaptureState;
 
 void NNSi_SndCaptureInit(void) {
-    data_021a5124 = 0;
-    data_021a516c = 0;
+    gSndCaptureThreadCreated = 0;
+    gNNSi_SndCaptureState = 0;
 }

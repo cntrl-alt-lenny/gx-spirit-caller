@@ -6,15 +6,15 @@
 extern void Ov002_ConstructSpriteEffectsStub(void *obj);
 extern void Ov002_DestroySpriteEffectsStub(void *obj);
 
-extern char data_ov002_022d2810[];
-extern char data_ov002_022d281c[];
+extern char gOv002_SpriteEffects_DtorLink[];
+extern char gOv002_SpriteEffects[];
 
 #pragma define_section INIT ".init" abs32 RX
 #pragma section INIT begin
 
 void __sinit_ov002_022ca724(void) {
-    Ov002_ConstructSpriteEffectsStub(data_ov002_022d281c);
-    __register_global_object(data_ov002_022d281c, Ov002_DestroySpriteEffectsStub, data_ov002_022d2810);
+    Ov002_ConstructSpriteEffectsStub(gOv002_SpriteEffects);
+    __register_global_object(gOv002_SpriteEffects, Ov002_DestroySpriteEffectsStub, gOv002_SpriteEffects_DtorLink);
 }
 
 #pragma section INIT end

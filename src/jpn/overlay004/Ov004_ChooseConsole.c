@@ -1,6 +1,8 @@
 #include "../game/ov004_core.h"
 
+/* The row of an old game, as ListRow.oldGame has it: through the union the code comes out shorter. */
 typedef struct { u32 kind; s8 language; s8 pad; char name[26]; } OldRow;
+
 /* Asks the console of this row for a connection, or takes the card that it gives away. */
 void Ov004_ChooseConsole(int index) {
     ListRow row;
@@ -23,15 +25,15 @@ void Ov004_ChooseConsole(int index) {
 
             gSharedState.nameLanguages[0] = oldRow->language;
             gSharedState.nameLanguages[1] = gSave.nameLanguage;
-            strcpy(data_02104b9a[0], (char *)oldRow->name);
-            strcpy(data_02104bb4, data_021058a9);
+            strcpy(gSharedState_PlayerNames[0], (char *)oldRow->name);
+            strcpy(gSharedState_Player1Name, gSave_Name);
             scene->isOldGame = 1;
             Wireless_JoinParent(index);
         } else {
             gSharedState.nameLanguages[0] = row.language;
             gSharedState.nameLanguages[1] = gSave.nameLanguage;
-            strcpy(data_02104b9a[0], (char *)row.name.text);
-            strcpy(data_02104bb4, data_021058a9);
+            strcpy(gSharedState_PlayerNames[0], (char *)row.name.text);
+            strcpy(gSharedState_Player1Name, gSave_Name);
             scene->isOldGame = 0;
             Wireless_JoinParent(index);
         }

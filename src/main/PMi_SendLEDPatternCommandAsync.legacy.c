@@ -1,19 +1,14 @@
+#include "game/power.h"
 #include <nitro/pm.h>
 
-typedef struct {
-    char _pad0[0x4];
-    int field_4;
-    int field_8;
-} data_021a83e4_t;
-
-extern data_021a83e4_t data_021a83e4;
-
-int PMi_SendLEDPatternCommandAsync(int a, int b, int c) {
+/* Sets the pattern (8 bits) that PM_GetLEDPatternAsync asks for. Returns 1 when another request runs, else 0. */
+int PMi_SendLEDPatternCommandAsync(int pattern, PowerCallback callback, int *out) {
     if (PMi_Lock() == 0) {
         return 1;
     }
-    data_021a83e4.field_4 = b;
-    data_021a83e4.field_8 = c;
-    PMi_SendPxiData((a & 0xff) | 0x03006600);
+    gPmiWork.callback = callback;
+    gPmiWork.out = out;
+    PMi_SendPxiData((pattern & 0xff) |
+        (PM_WORD_FIRST | PM_WORD_LAST | PM_COMMAND(PM_SET_LED_PATTERN)));
     return 0;
 }

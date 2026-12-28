@@ -1,12 +1,15 @@
 #include <nitro/types.h>
 #include <nitro/fs_inner.h>
+#include "game/file_system.h"
 
-void FSi_SeekDirDirect(void *context, s32 index) {
-    u8 *p = (u8 *)context;
-    *(s32 *)(p + 0xc) = *(s32 *)(p + 0xc) | 0x4;
-    *(s32 *)(p + 0x30) = *(s32 *)(p + 0x8);
-    *(s32 *)(p + 0x38) = 0;
-    *(u16 *)(p + 0x36) = 0;
-    *(u16 *)(p + 0x34) = (u16)index;
-    FSi_TranslateCommand(context, 2);
+/* Puts a directory reader at the start of the directory with that number. */
+void FSi_SeekDirDirect(void *file, s32 dirId) {
+    FsFile *self = file;
+
+    self->flags |= FS_FILE_SYNC;
+    self->arg.seekDir.archive = self->archive;
+    self->arg.seekDir.position = 0;
+    self->arg.seekDir.fileId = 0;
+    self->arg.seekDir.dirId = (u16)dirId;
+    FSi_TranslateCommand(file, FS_COMMAND_SEEK_DIR);
 }

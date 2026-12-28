@@ -2,7 +2,7 @@
 #include "game/ov002_decision_cards.h"
 
 extern int Ov002_CountListableCards(int player, int card, int filter);
-extern int Ov002_CountFreeMonsterZones(int);
+extern int Ov002_CountFreeMonsterZones(int arg0);
 extern int Ov002_CanStillEnterBattlePhase(int player);
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
 

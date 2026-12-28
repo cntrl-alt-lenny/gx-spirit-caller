@@ -6,10 +6,11 @@ extern struct {
     char pad0[0xa0];
     u16 values[8];
     u16 reply[8];
-} data_ov002_022d0d8c;
-#define REQUEST data_ov002_022d0d8c
+} gOv002_DuelRequestAndReply;
+#define REQUEST gOv002_DuelRequestAndReply
 
-extern int Ov002_CanAttackMonster(int, int, int, int, int mode);
+extern int Ov002_CanAttackMonster(int player, int slot, int targetPlayer, int targetSlot,
+        int checkRestrictions);
 
 int Ov002_FilterPatricianOfDarknessTarget(int player, int area, int index) {
     int slot;

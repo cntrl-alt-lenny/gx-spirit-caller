@@ -5,7 +5,8 @@ typedef struct {
     unsigned short hi4 : 4;
 } T_ov002_0220cf0c;
 
-int Ov002_CanActivateForcedBack(T_ov002_0220cf0c *p, int flag) {
+struct Ov002Effect;
+int Ov002_CanActivateForcedBack(T_ov002_0220cf0c *p, struct Ov002Effect *flag) {
     if (flag != 0) {
         return 0;
     }

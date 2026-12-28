@@ -1,5 +1,6 @@
 #include "../game/scene.h"
 
+/* Sets the function the main loop runs each frame and clears the step counters. */
 void Scene_SetFunction(SceneStep scene) {
     gSharedState.scene = scene;
     gSharedState.step = 0;

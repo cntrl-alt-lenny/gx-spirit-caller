@@ -5,7 +5,7 @@ enum { SELECT_MAIN = 2, SELECT_ATTACKER };
 extern int Ov002_GetActiveSelectionKind(void);
 extern int Ov002_CanStillEnterBattlePhase(int player);
 extern int Ov002_CanFinishAttacking(int player);
-extern int func_ov002_02266138(int player);
+extern int Ov002_CanLeaveBattleForEndPhase(int player);
 
 int Ov002_GetPhaseChoiceMask(void) {
     int phases = 0;
@@ -23,7 +23,7 @@ int Ov002_GetPhaseChoiceMask(void) {
     case SELECT_ATTACKER:
         if (Ov002_CanFinishAttacking(DUEL_INFO.localPlayer) != 0) {
             phases |= 1 << MAIN_PHASE_2;
-            if (func_ov002_02266138(DUEL_INFO.localPlayer) != 0) {
+            if (Ov002_CanLeaveBattleForEndPhase(DUEL_INFO.localPlayer) != 0) {
                 phases |= 1 << END_PHASE;
             }
         }

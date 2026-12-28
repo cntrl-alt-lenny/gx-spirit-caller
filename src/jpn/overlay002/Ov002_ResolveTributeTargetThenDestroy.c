@@ -1,14 +1,14 @@
 #include "../game/ov002_effect_steps.h"
 
-extern int Ov002_FitsSlotDestroyOpposingMonsters(Ov002Effect *effect, int player, int targetSlot);
-extern int Ov002_FitsSlotDestroyOpposingSpellTrapTarget(void *effect, int player, int slot);
-extern int Ov002_EffectStillFitsSlot(int effect, int player, int slot);
-extern int Ov002_TributeSlot(int, int, int);
-extern int Ov002_CountSlotsWhere(void *effect, int (*test)());
-extern void func_ov002_021e2a4c(void);
-extern void func_ov002_021e2b6c(void);
+extern int Ov002_FitsSlotDestroyOpposingMonsters(Ov002Effect *effect, int player, int slot);
+extern int Ov002_FitsSlotDestroyOpposingSpellTrapTarget(Ov002Effect *effect, int player, int slot);
+extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
+extern int Ov002_TributeSlot(Ov002Effect *effect, int player, int slot);
+extern int Ov002_CountSlotsWhere(void *effect, Ov002SlotTest test);
+extern void Ov002_BeginEventGroup(void);
+extern void Ov002_EndEventGroup(void);
 extern int Ov002_IsTargetPicked(void);
-extern int Ov002_DestroySlot(int, int, int);
+extern int Ov002_DestroySlot(Ov002Effect *effect, int player, int slot);
 
 int Ov002_ResolveTributeTargetThenDestroy(Ov002Effect *effect) {
     int callback;
@@ -37,20 +37,20 @@ int Ov002_ResolveTributeTargetThenDestroy(Ov002Effect *effect) {
         packed = Ov002_GetTargetSlot(effect, 0);
         low = packed & 0xff;
         high = ((u16)packed >> 8) & 0xff;
-        if (Ov002_EffectStillFitsSlot((int)effect, low, high) == 0) {
+        if (Ov002_EffectStillFitsSlot(effect, low, high) == 0) {
             break;
         }
-        if (Ov002_TributeSlot((int)effect, low, high) == 0) {
+        if (Ov002_TributeSlot(effect, low, high) == 0) {
             break;
         }
-        return Ov002_CountSlotsWhere(effect, callback) ? 0x7f : 0;
+        return Ov002_CountSlotsWhere(effect, (Ov002SlotTest)callback) ? 0x7f : 0;
     }
     case 0x7f: {
-        int r = Ov002_CountSlotsWhere(effect, callback);
+        int r = Ov002_CountSlotsWhere(effect, (Ov002SlotTest)callback);
         if (r == 0) {
             return 0;
         }
-        func_ov002_021e2a4c();
+        Ov002_BeginEventGroup();
         EFFECTS.targetIndex = 0;
         return 0x7e;
     }
@@ -62,7 +62,7 @@ int Ov002_ResolveTributeTargetThenDestroy(Ov002Effect *effect) {
         return 0x7d;
     case 0x7d:
         if (Ov002_IsTargetPicked()) {
-            Ov002_DestroySlot((int)effect, DUEL.selectedPlayer, DUEL.selectedArea +
+            Ov002_DestroySlot(effect, DUEL.selectedPlayer, DUEL.selectedArea +
                     DUEL.selectedIndex);
             if (++EFFECTS.targetIndex < limit) {
                 return 0x7e;
@@ -71,7 +71,7 @@ int Ov002_ResolveTributeTargetThenDestroy(Ov002Effect *effect) {
         }
         return EFFECTS.targetIndex ? 0x7c : 0x7e;
     case 0x7c:
-        func_ov002_021e2b6c();
+        Ov002_EndEventGroup();
         return 0;
     }
     return 0;

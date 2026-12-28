@@ -1,12 +1,12 @@
 #include "game/ov006_core.h"
 
-extern const u32 data_020f8c60[];               /* the script */
+extern const u32 gListPageScript[];               /* the script of the page */
 
 int Ov006_OpenListPage(ListPage *page) {
     int i;
     char *path;
 
-    Script_Start(page->script = Script_Open(data_020f8c60));
+    Script_Start(page->script = Script_Open(gListPageScript));
 
     page->noPath[0] = 0;
     Script_SetPath(0, page->noPath);

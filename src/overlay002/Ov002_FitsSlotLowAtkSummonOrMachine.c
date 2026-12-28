@@ -1,7 +1,7 @@
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_ai_event.h"
 
-extern int Ov002_GetSlotAttack(int, int);
+extern int Ov002_GetSlotAttack(int a, int b);
 
 int Ov002_FitsSlotLowAtkSummonOrMachine(Ov002Effect *effect, int player, int slot) {
     unsigned int i;
@@ -15,7 +15,7 @@ int Ov002_FitsSlotLowAtkSummonOrMachine(Ov002Effect *effect, int player, int slo
     if (SLOT(player, slot).faceUp == 0) {
         return 0;
     }
-    if (func_ov002_021c1ef0(effect, player, slot) == 0) {
+    if (Ov002_CanTargetSlot(effect, player, slot) == 0) {
         return 0;
     }
     switch (effect->id) {
@@ -26,8 +26,8 @@ int Ov002_FitsSlotLowAtkSummonOrMachine(Ov002Effect *effect, int player, int slo
             case 6:
             case 7:
             case 8:
-                if (player == data_ov002_022ce884[i].player &&
-                        slot == data_ov002_022ce884[i].slot) {
+                if (player == gOv002_Chain_EventDetails[i].player &&
+                        slot == gOv002_Chain_EventDetails[i].slot) {
                     return Ov002_GetSlotAttack(player, slot) <= 2000;
                 }
             }

@@ -1,45 +1,39 @@
 #include "runtime/intrinsics.h"
-typedef unsigned int u32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef struct Obj Obj;
-struct Obj {
-    char pad[0x490];
-    void (*cb)(Obj *, u8 *, u32, u16, u32, u8 *, int);
-    int arg;
-};
-extern int GsServerList_CStringSize(signed char *s, int n);
-int GsServerList_ReadNamedEndpoints(Obj *o, u8 *p, int len) {
-    u32 addr;
-    u32 value;
-    u16 port;
-    int flag, count, i, n;
-    u8 *name;
-    if (len < 2) return 4;
-    flag = p[0];
-    count = p[1];
-    p += 2;
+#include "game/server_browser.h"
+
+/* A message with items of a name, an address and port, a value and a text. */
+int GsServerList_ReadNamedEndpoints(GsServerList *list, unsigned char *data, int len) {
+    unsigned int address;
+    unsigned int value;
+    unsigned short port;
+    int hasEndCall, count, i, size;
+    unsigned char *name;
+
+    if (len < 2) return GS_LIST_DATA_ERROR;
+    hasEndCall = data[0];
+    count = data[1];
+    data += 2;
     len -= 2;
     for (i = 0; i < count; i++) {
-        name = p;
-        n = GsServerList_CStringSize((signed char *)p, len);
-        if (n == -1) return 4;
-        p += n;
-        len -= n;
-        if (len < 11) return 4;
-        __memcpy(&addr, p, 4);
-        __memcpy(&port, p + 4, 2);
-        __memcpy(&value, p + 6, 4);
-        value = ((value >> 24) & 0xff) | ((value >> 8) & 0xff00) | ((value << 8) & 0xff0000) | ((value << 24) & 0xff000000);
-        p += 10;
+        name = data;
+        size = GsServerList_CStringSize((signed char *)data, len);
+        if (size == -1) return GS_LIST_DATA_ERROR;
+        data += size;
+        len -= size;
+        if (len < 11) return GS_LIST_DATA_ERROR;
+        __memcpy(&address, data, 4);
+        __memcpy(&port, data + 4, 2);
+        __memcpy(&value, data + 6, 4);
+        value = ((value >> 24) & 0xff) | ((value >> 8) & 0xff00) | ((value << 8) & 0xff0000) |
+                ((value << 24) & 0xff000000);
+        data += 10;
         len -= 10;
-        n = GsServerList_CStringSize((signed char *)p, len);
-        if (n == -1) return 4;
-        o->cb(o, name, addr, port, value, p, o->arg);
-        p += n;
-        len -= n;
+        size = GsServerList_CStringSize((signed char *)data, len);
+        if (size == -1) return GS_LIST_DATA_ERROR;
+        list->message6Callback(list, name, address, port, value, data, list->arg);
+        data += size;
+        len -= size;
     }
-    if (flag) o->cb(o, 0, 0, 0, 0, 0, o->arg);
-    return 0;
+    if (hasEndCall) list->message6Callback(list, 0, 0, 0, 0, 0, list->arg);
+    return GS_LIST_OK;
 }
-

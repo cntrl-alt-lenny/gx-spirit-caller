@@ -1,4 +1,4 @@
-extern int data_021064a8[];
+extern int gSave_DuelBonusSeenBits[];
 
 int Ov002_IsNewDuelBonus(int bonus) {
     if (bonus <= 7) {
@@ -7,5 +7,5 @@ int Ov002_IsNewDuelBonus(int bonus) {
     if (bonus >= 0x70) {
         return 0;
     }
-    return !(((unsigned)data_021064a8[bonus / 32] >> (bonus % 32)) & 1);
+    return !(((unsigned)gSave_DuelBonusSeenBits[bonus / 32] >> (bonus % 32)) & 1);
 }

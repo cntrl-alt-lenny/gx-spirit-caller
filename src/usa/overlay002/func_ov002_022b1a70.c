@@ -39,7 +39,7 @@ extern int gSharedState[];
 extern unsigned short data_0210586c[];
 extern Text gTextState;
 extern const char data_ov002_022cc7ec[];
-extern const Digit data_ov002_022ca418;
+extern const Digit gOv002_ResultZeroDigits;
 
 extern void Text_InitArea(Text *text, int columns, int rows);
 extern void Text_SetLanguage(int mode);
@@ -119,7 +119,7 @@ int Ov002_DrawResultRow(State *p, int index, int kind)
             Text_SetLanguage(0);
             x = 194;
             do {
-                digit = data_ov002_022ca418;
+                digit = gOv002_ResultZeroDigits;
                 digit.bytes[1] += value % 10;
                 Text_DrawWithOutline(&gTextState, digit.bytes, dst, x, 2, 12);
                 value /= 10;

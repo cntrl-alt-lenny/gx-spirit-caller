@@ -1,277 +1,170 @@
 #include <nitro/mi.h>
 #include <runtime/stdio.h>
 
-typedef struct {
-    int w[26];
-} Saved;
+#include "game/script_objects.h"
 
-typedef struct {
-    int x, y, z;
-} Vec;
+/* Shared value of the scripts: 1 when the archive could not be opened or did not fit. */
+enum { SHARED_MODEL_NOT_LOADED = 28 };
 
-typedef struct {
-    const char *file;
-    char *model, *a, *b, *c, *d, *e;
-    Vec pos;
-    int extra;
-} Input;
-
-typedef struct {
-    short id;
-    unsigned char pad;
-    unsigned char on : 1, rest : 7;
-    int w[3];
-} Slot;
-
-typedef struct {
-    Saved saved;
-    Input input;
-    char pad94[12];
-    int a0;
-    char *a4;
-    short a8;
-    unsigned char loaded : 1, unused : 7;
-    unsigned char flags;
-    Vec pos, rot, scale;
-    int alpha, d4, d8;
-    char paddc[36];
-    Slot slots[6];
-    short h160, h162;
-    int w164;
-    short h168;
-    unsigned short b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, mid : 6, top : 4;
-} Obj;
-
-typedef struct {
-    unsigned int magic;
-    unsigned short ver, n;
-    unsigned int size;
-    unsigned short offset, count;
-} Header;
-
-typedef struct {
-    unsigned int magic;
-    int size;
-} Block;
-
-typedef struct {
-    char pad[0x5c];
-    Header *file;
-    Block *fat;
-    char *image;
-} Archive;
-
-typedef struct {
-    int key, val, pad;
-} Ent;
-
-typedef struct {
-    char pad[0x14];
-    int n;
-    Ent ents[1];
-} Lookup;
-
-typedef struct {
-    void *f00, *f04, *f08, *f0c, *f10, *f14, *f18, *f1c;
-    int f20, f24, f28, f2c, f30;
-} Result;
-
-typedef struct {
-    char pad[0x20];
-    int f20, f24, f28, f2c, f30, f34, f38, f3c, f40, f44, f48, f4c, f50, f54, f58, f5c;
-} Source;
-
-typedef struct {
-    char pad[0x18];
-    int count, offset;
-} Header2;
-
-typedef struct {
-    int value;
-    unsigned short a, b;
-    void *items;
-} Entry2;
-
-typedef struct {
-    int count;
-    Entry2 **entries;
-} Result2;
-
-typedef struct {
-    int count;
-    void *entries;
-} List;
-
-typedef struct {
-    char pad[0x18];
-    int f18, p1, f20, p2, f28, p3, f30, f34, f38;
-} Src13;
-
-typedef struct {
-    int f0;
-    char *f4, *f8, *fc;
-    int f10;
-    char *f14;
-} Dst13;
-
-typedef struct Obj_0200f044 Obj_0200f044;
-typedef struct Obj13 Obj13;
-typedef struct Obj2ac Obj2ac;
 extern void Task_InvokeLocked(void *block);
 extern void *Object3d_LoadFile(const char *path);
 extern int Object3d_CheckFileFits(const char *path);
-extern Result *Object3d_CreateModel(Source *file);
-extern Dst13 *Object3d_CreateNodeAnimation(Src13 *file);
-extern Result2 *Object3d_CreateMatrixTracks(Header2 *src);
-extern List *Object3d_CreateColourTracks(Header2 *base);
-extern List *Object3d_CreateTextureTracks(Header2 *base);
-extern List *Object3d_CreateVisibilityTracks(Header2 *base);
-extern void *Object3d_AllocColourStates(int count), *Object3d_AllocMatrixStates(int count),
-        *Object3d_AllocTextureStates(int count), *Object3d_AllocVisibilityStates(int count);
-extern void *Object3d_Create(void *model), *Object3d_CreateWithAnimation(void *, void *src,
-        int flag), *Object3d_CreateChild(void *model,
-    void *parent);
-extern void *Object3d_CreateAnimatedChild(void *model, void *parent, void *, int mode);
-extern int Object3d_SetNodeAnimationMode(Obj_0200f044 *object, int mode, unsigned int val,
-        int flag);
-extern int Object3d_SetMatrixAnimationMode(Obj13 *, unsigned int mode, unsigned int val, int flag);
-extern int Object3d_SetColourAnimationMode(Obj2ac *, unsigned int mode, int val, int flag);
+struct NodeAnimationFile;
+struct MatrixTrackFile;
+extern Model *Object3d_CreateModel(void *file);
+extern NodeAnimation *Object3d_CreateNodeAnimation(struct NodeAnimationFile *file);
+extern MatrixTracks *Object3d_CreateMatrixTracks(struct MatrixTrackFile *file);
+extern ColourTracks *Object3d_CreateColourTracks(void *file);
+extern TextureTracks *Object3d_CreateTextureTracks(void *file);
+extern VisibilityTracks *Object3d_CreateVisibilityTracks(void *file);
+extern void *Object3d_AllocColourStates(int count);
+extern void *Object3d_AllocMatrixStates(int count);
+extern void *Object3d_AllocTextureStates(int count);
+extern void *Object3d_AllocVisibilityStates(int count);
+extern Object3d *Object3d_Create(Model *model);
+extern Object3d *Object3d_CreateWithAnimation(Model *model, TextureTracks *animation, int mode);
+extern Object3d *Object3d_CreateAnimatedChild(Model *model, Object3d *parent,
+    TextureTracks *animation, int mode);
+extern int Object3d_SetNodeAnimationMode(Object3d *object, int mode, u32 value, int flag);
+extern int Object3d_SetMatrixAnimationMode(Object3d *object, u32 mode, u32 value, int flag);
+extern int Object3d_SetColourAnimationMode(Object3d *object, u32 mode, int value, int flag);
+extern int Object3d_SetTextureFrameMode(Object3d *object, u32 mode, int value, int flag);
+extern int Object3d_SetVisibilityFrameMode(Object3d *object, u32 mode, int value, int flag);
+extern int Archive_GetFileAddress(int path);
+extern int Archive_Unmount(void *archive);
+extern int Archive_MountImage(MountedArchive *archive, const char *name, struct NarcHeader *file);
+extern char gScriptModelArchiveName[];            /* "ARC" */
+extern char gModelPathFormat[];            /* "ARC:/%s" */
+extern u32 gObject3dState_TextureSkipMask;               /* textures to skip in the next model */
+extern u32 gModelPaletteSkipMask;               /* palettes to skip in the next model */
 
-typedef struct Obj4b4 Obj4b4;
-typedef struct Obj684 Obj684;
-extern int Object3d_SetTextureFrameMode(Obj4b4 *, unsigned int mode, int val, int flag);
-extern int Object3d_SetVisibilityFrameMode(Obj684 *, unsigned int mode, int val, int flag);
-extern char *Script_GetCurrent(void);
-extern void *Script_FindObject(Lookup *script, int type, int index);
-extern int Script_SetSharedValue(unsigned int index, unsigned int value);
-extern void *Script_GetModelObject(void *);
-extern int func_0207dca8(int), func_0207dcf8(void *self), func_0207dd20(Archive *self,
-        const char *name,
-    Header *file);
-extern char data_020c68ec[], data_020c68f0[];
-extern int data_02186af0, data_02186af8;
-
-int Script_LoadModel(Obj *o, Input *in, int id, int parent) {
-    Saved saved;
-    Archive archive;
+/* Loads the model from its archive. source and parent are models of the current script, or -1:
+ * one whose files to use, and one to hang the 3D object from. */
+int Script_LoadModel(ScriptModel *model, const ScriptModelData *data, int source, int parent) {
+    ScriptObjectState saved;
+    MountedArchive archive;
     char path[32];
-    int old1, old2, i;
-    Result *model;
-    List *anim;
+    u32 textureSkipMask, paletteSkipMask;
+    int i;
+    Model *resource;
+    TextureTracks *textureTracks;
 
-    saved = o->saved;
-    old1 = *(int *)((char *)o + 0x154);
-    old2 = *(int *)((char *)o + 0x158);
-    Fill32(0, o, 0x16c);
-    o->saved = saved;
-    *(int *)((char *)o + 0x154) = old1;
-    *(int *)((char *)o + 0x158) = old2;
-    o->input = *in;
-    o->pos = in->pos;
-    o->rot.x = 0;
-    o->rot.y = 0;
-    o->rot.z = 0;
-    o->scale.x = 0x1000;
-    o->scale.y = 0x1000;
-    o->scale.z = 0x1000;
-    o->alpha = 0x1f0;
-    o->d4 = 0;
-    o->d8 = 0;
-    o->h162 = 0;
-    o->b2 = 0;
-    o->b1 = 1;
-    o->b0 = 1;
-    o->b5 = 1;
-    o->top = 15;
-    for (i = 0; i < 6; i++) {
-        o->slots[i].id = -1;
-        o->slots[i].on = 0;
+    saved = model->state;
+    textureSkipMask = model->textureSkipMask;
+    paletteSkipMask = model->paletteSkipMask;
+    Fill32(0, model, sizeof(ScriptModel));
+    model->state = saved;
+    model->textureSkipMask = textureSkipMask;
+    model->paletteSkipMask = paletteSkipMask;
+    model->data = *data;
+    model->pos = data->pos;
+    model->rot.x = 0;
+    model->rot.y = 0;
+    model->rot.z = 0;
+    model->scale.x = 0x1000;
+    model->scale.y = 0x1000;
+    model->scale.z = 0x1000;
+    model->alpha.x = 31 << 4;
+    model->alpha.y = 0;
+    model->alpha.z = 0;
+    model->idMode = MODEL_ID_ZERO;
+    model->isMesh = 0;
+    model->visible = 1;
+    model->active = 1;
+    model->unkFlag5 = 1;
+    model->lightMask = 15;
+    for (i = 0; i < SCRIPT_MODEL_MOTIONS; i++) {
+        model->motions[i].slot = -1;
+        model->motions[i].active = 0;
     }
-    if (id >= 0) {
-        *(Header **)((char *)o + 0x94) =
-            *(Header **)((char *)Script_FindObject((Lookup *)Script_GetCurrent(), 3, id) + 0x94);
-        o->a8 = id;
-        o->loaded = 1;
-    } else if (Object3d_CheckFileFits(in->file)) {
-        *(Header **)((char *)o + 0x94) = Object3d_LoadFile(in->file);
-        o->loaded = 0;
-        Script_SetSharedValue(28, 0);
+    if (source >= 0) {
+        model->resources.file = ((ScriptModel *)Script_FindObject(Script_GetCurrent(), OBJECT_3D,
+            source))->resources.file;
+        model->resources.source = source;
+        model->resources.borrowed = 1;
+    } else if (Object3d_CheckFileFits(data->archive)) {
+        model->resources.file = Object3d_LoadFile(data->archive);
+        model->resources.borrowed = 0;
+        Script_SetSharedValue(SHARED_MODEL_NOT_LOADED, 0);
     } else {
-        o->b0 = 0;
-        Script_SetSharedValue(28, 1);
+        model->active = 0;
+        Script_SetSharedValue(SHARED_MODEL_NOT_LOADED, 1);
         return 0;
     }
-    if (func_0207dd20(&archive, data_020c68ec, *(Header **)((char *)o + 0x94)) == 0) {
+    if (Archive_MountImage(&archive, gScriptModelArchiveName, model->resources.file) == 0) {
         return 0;
     }
-    data_02186af0 = *(int *)((char *)o + 0x154);
-    data_02186af8 = *(int *)((char *)o + 0x158);
-    {
-        sprintf(path, data_020c68f0, in->model);
-        o->a0 = func_0207dca8((unsigned long)path);
-        model = Object3d_CreateModel((Source *)o->a0);
-    }
-    if (in->d) {
-        sprintf(path, data_020c68f0, in->d);
-        anim = Object3d_CreateTextureTracks((Header2 *)func_0207dca8((int)path));
-        o->flags |= 8;
+    gObject3dState_TextureSkipMask = model->textureSkipMask;
+    gModelPaletteSkipMask = model->paletteSkipMask;
+    sprintf(path, gModelPathFormat, data->model);
+    /* A cast unlike the later ones: otherwise the address of path is kept in a register. */
+    model->resources.modelFile = (void *)Archive_GetFileAddress((unsigned long)path);
+    resource = Object3d_CreateModel(model->resources.modelFile);
+    if (data->textureAnimation) {
+        sprintf(path, gModelPathFormat, data->textureAnimation);
+        textureTracks = Object3d_CreateTextureTracks((void *)Archive_GetFileAddress((int)path));
+        model->resources.animations |= ANIMATE_TEXTURES;
         if (parent >= 0) {
-            o->a4 = Object3d_CreateAnimatedChild(model,
-                Script_GetModelObject(Script_FindObject((Lookup *)Script_GetCurrent(), 3, parent)),
-                anim, 1);
+            model->resources.object = Object3d_CreateAnimatedChild(resource,
+                Script_GetModelObject(Script_FindObject(Script_GetCurrent(), OBJECT_3D, parent)),
+                textureTracks, 1);
         } else {
-            o->a4 = Object3d_CreateWithAnimation(model, anim, 1);
+            model->resources.object = Object3d_CreateWithAnimation(resource, textureTracks, 1);
         }
-        *(void **)(o->a4 + 0xa0) = Object3d_AllocTextureStates(anim->count);
-        Object3d_SetTextureFrameMode((Obj4b4 *)o->a4, 0, 0, 1);
-        Object3d_SetTextureFrameMode((Obj4b4 *)o->a4, 1, 0, 1);
+        model->resources.object->textureStates =
+            Object3d_AllocTextureStates(textureTracks->count);
+        Object3d_SetTextureFrameMode(model->resources.object, 0, 0, 1);
+        Object3d_SetTextureFrameMode(model->resources.object, 1, 0, 1);
     } else if (parent >= 0) {
-        o->a4 = Object3d_CreateChild(model,
-            Script_GetModelObject(Script_FindObject((Lookup *)Script_GetCurrent(), 3, parent)));
+        model->resources.object = Object3d_CreateChild(resource,
+            Script_GetModelObject(Script_FindObject(Script_GetCurrent(), OBJECT_3D, parent)));
     } else {
-        o->a4 = Object3d_Create(model);
+        model->resources.object = Object3d_Create(resource);
     }
-    Task_InvokeLocked(model);
-    if (in->a) {
-        sprintf(path, data_020c68f0, in->a);
-        *(Dst13 **)(o->a4 + 0x80) = Object3d_CreateNodeAnimation((Src13 *)func_0207dca8((int)path));
-        o->flags |= 1;
-        Object3d_SetNodeAnimationMode((Obj_0200f044 *)o->a4, 0, 0, 1);
-        Object3d_SetNodeAnimationMode((Obj_0200f044 *)o->a4, 1, 0, 1);
+    Task_InvokeLocked(resource);
+    if (data->nodeAnimation) {
+        sprintf(path, gModelPathFormat, data->nodeAnimation);
+        model->resources.object->nodeAnimation =
+            Object3d_CreateNodeAnimation(
+                (struct NodeAnimationFile *)Archive_GetFileAddress((int)path));
+        model->resources.animations |= ANIMATE_NODES;
+        Object3d_SetNodeAnimationMode(model->resources.object, 0, 0, 1);
+        Object3d_SetNodeAnimationMode(model->resources.object, 1, 0, 1);
     }
-    if (in->b) {
-        List *p;
+    if (data->colourAnimation) {
+        ColourTracks *tracks;
 
-        sprintf(path, data_020c68f0, in->b);
-        p = Object3d_CreateColourTracks((Header2 *)func_0207dca8((int)path));
-        *(List **)(o->a4 + 0x90) = p;
-        *(void **)(o->a4 + 0x94) = Object3d_AllocColourStates(p->count);
-        o->flags |= 2;
-        Object3d_SetColourAnimationMode((Obj2ac *)o->a4, 0, 0, 1);
-        Object3d_SetColourAnimationMode((Obj2ac *)o->a4, 1, 0, 1);
+        sprintf(path, gModelPathFormat, data->colourAnimation);
+        tracks = Object3d_CreateColourTracks((void *)Archive_GetFileAddress((int)path));
+        model->resources.object->colourTracks = tracks;
+        model->resources.object->colourStates = Object3d_AllocColourStates(tracks->count);
+        model->resources.animations |= ANIMATE_COLOURS;
+        Object3d_SetColourAnimationMode(model->resources.object, 0, 0, 1);
+        Object3d_SetColourAnimationMode(model->resources.object, 1, 0, 1);
     }
-    if (in->c) {
-        Result2 *p;
+    if (data->matrixAnimation) {
+        MatrixTracks *tracks;
 
-        sprintf(path, data_020c68f0, in->c);
-        p = Object3d_CreateMatrixTracks((Header2 *)func_0207dca8((int)path));
-        *(Result2 **)(o->a4 + 0x88) = p;
-        *(void **)(o->a4 + 0x8c) = Object3d_AllocMatrixStates(p->count);
-        o->flags |= 4;
-        Object3d_SetMatrixAnimationMode((Obj13 *)o->a4, 0, 0, 1);
-        Object3d_SetMatrixAnimationMode((Obj13 *)o->a4, 1, 0, 1);
+        sprintf(path, gModelPathFormat, data->matrixAnimation);
+        tracks = Object3d_CreateMatrixTracks(
+            (struct MatrixTrackFile *)Archive_GetFileAddress((int)path));
+        model->resources.object->matrixTracks = tracks;
+        model->resources.object->matrixStates = Object3d_AllocMatrixStates(tracks->count);
+        model->resources.animations |= ANIMATE_MATRICES;
+        Object3d_SetMatrixAnimationMode(model->resources.object, 0, 0, 1);
+        Object3d_SetMatrixAnimationMode(model->resources.object, 1, 0, 1);
     }
-    if (in->e) {
-        List *p;
+    if (data->visibilityAnimation) {
+        VisibilityTracks *tracks;
 
-        sprintf(path, data_020c68f0, in->e);
-        p = Object3d_CreateVisibilityTracks((Header2 *)func_0207dca8((int)path));
-        *(List **)(o->a4 + 0xa4) = p;
-        *(void **)(o->a4 + 0xa8) = Object3d_AllocVisibilityStates(p->count);
-        o->flags |= 16;
-        Object3d_SetVisibilityFrameMode((Obj684 *)o->a4, 0, 0, 1);
-        Object3d_SetVisibilityFrameMode((Obj684 *)o->a4, 1, 0, 1);
+        sprintf(path, gModelPathFormat, data->visibilityAnimation);
+        tracks = Object3d_CreateVisibilityTracks((void *)Archive_GetFileAddress((int)path));
+        model->resources.object->visibilityTracks = tracks;
+        model->resources.object->visibilityStates = Object3d_AllocVisibilityStates(tracks->count);
+        model->resources.animations |= ANIMATE_VISIBILITY;
+        Object3d_SetVisibilityFrameMode(model->resources.object, 0, 0, 1);
+        Object3d_SetVisibilityFrameMode(model->resources.object, 1, 0, 1);
     }
-    func_0207dcf8(&archive);
+    Archive_Unmount(&archive);
     return 1;
 }

@@ -8,9 +8,10 @@ struct FuncOv00202242e0cSelf {
     } f2;
 };
 
-extern int Ov002_ChooseMonsterType(struct FuncOv00202242e0cSelf *effect, int arg);
+struct Ov002Effect;
+extern int Ov002_ChooseMonsterType(struct FuncOv00202242e0cSelf *effect, struct Ov002Effect *arg);
 
-int Ov002_ChooseMonsterTypeExceptEvent13(struct FuncOv00202242e0cSelf *self, int arg) {
+int Ov002_ChooseMonsterTypeExceptEvent13(struct FuncOv00202242e0cSelf *self, struct Ov002Effect *arg) {
     if (self->f2.tag6 == 0xd) return 1;
     return Ov002_ChooseMonsterType(self, arg);
 }

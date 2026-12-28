@@ -1,10 +1,10 @@
 #include "../game/ov002_command.h"
 #include "game/card_ids.h"
 
-extern int data_ov002_022cd65c[];
+extern int gOv002_DuelInfo[];
 extern int Card_IsToken(int id);
 extern void Ov002_AddToDuelRecord(int id, int amount);
-extern void func_ov002_021b0b54(int id);
+extern void Ov002_RecordSummonByRemoval(int id);
 extern void Ov002_WriteSlotFlag(int player, int slot, int bit, int enabled);
 extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
 
@@ -31,14 +31,14 @@ void Ov002_CommandUpdateSummonFlags(void) {
     }
     if (summonFlags & 1) {
         card->marked = 1;
-        if (side == data_ov002_022cd65c[1]) {
+        if (side == gOv002_DuelInfo[1]) {
             DUEL.records[card->index * 2 + card->player].known = 1;
-            func_ov002_021b0b54(card->id);
+            Ov002_RecordSummonByRemoval(card->id);
         }
     }
     if (summonFlags & 4) {
         SLOT(player, slot).flags |= 0x40010;
-        if (side == data_ov002_022cd65c[1]) {
+        if (side == gOv002_DuelInfo[1]) {
             Ov002_AddToDuelRecord(0x19, 1);
             if (SLOT(player, slot).faceUp == 0) {
                 Ov002_AddToDuelRecord(0x1c, 1);
@@ -49,17 +49,17 @@ void Ov002_CommandUpdateSummonFlags(void) {
         }
     } else {
         if (summonFlags & 1) {
-            if (side == data_ov002_022cd65c[1]) {
+            if (side == gOv002_DuelInfo[1]) {
                 Ov002_AddToDuelRecord(0x16, 1);
             }
             SLOT(player, slot).flags |= 0x20000;
         } else {
-            if (side == data_ov002_022cd65c[1]) {
+            if (side == gOv002_DuelInfo[1]) {
                 Ov002_AddToDuelRecord(0x15, 1);
             }
             SLOT(player, slot).flags |= 0x10000;
         }
-        if (side == data_ov002_022cd65c[1] && count) {
+        if (side == gOv002_DuelInfo[1] && count) {
             Ov002_AddToDuelRecord(0x18, 1);
         }
     }

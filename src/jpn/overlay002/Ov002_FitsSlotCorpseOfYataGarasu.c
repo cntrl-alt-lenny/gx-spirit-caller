@@ -1,18 +1,23 @@
-#include "ov002_core.h"
+#include "../game/ov002_effect_steps.h"
 
 extern int Card_IsSpirit(int id);
 
-int Ov002_FitsSlotCorpseOfYataGarasu(struct Ov002Self *self, int player, int idx) {
-    if (player == self->b0)
+/* A face-up Spirit monster of the opponent. */
+int Ov002_FitsSlotCorpseOfYataGarasu(Ov002Effect *effect, int player, int slot) {
+    int id;
+
+    if (player == effect->player) {
         return 0;
-    if (idx > 4)
+    }
+    if (slot > LAST_MONSTER_SLOT) {
         return 0;
-    int off = (player & 1) * 0x868;
-    struct Ov002Slot *slot = (struct Ov002Slot *)((char *)data_ov002_022cf08c + off + 0x30 + idx * 0x14);
-    int id = slot->id;
-    if (id == 0)
+    }
+    id = SLOT(player, slot).card.id;
+    if (id == 0) {
         return 0;
-    if (*(unsigned short *)((char *)data_ov002_022cf0c4 + off + idx * 0x14) == 0)
+    }
+    if (SLOT(player, slot).faceUp == 0) {
         return 0;
+    }
     return Card_IsSpirit(id) != 0;
 }

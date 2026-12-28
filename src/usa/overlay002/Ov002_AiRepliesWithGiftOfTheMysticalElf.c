@@ -1,6 +1,6 @@
 #include "../game/ov002_ai.h"
 
-extern int Ov002_CountMonsters(int);
+extern int Ov002_CountMonsters(int player);
 extern int Ov002_AiRateLifeGain(int player);
 
 int Ov002_AiRepliesWithGiftOfTheMysticalElf(Ov002Effect *effect) {

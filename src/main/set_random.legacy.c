@@ -9,10 +9,10 @@ typedef struct {
 
 extern void CPS_SslAddRandomSeed(void *data, int size);
 extern void CPSi_sha1_result_prng(void *ctx, void *out);
-extern unsigned char data_021a0700[];
-extern unsigned long long data_0219ef3c[];
-extern unsigned char data_021a0708[];
-extern unsigned char data_021a071b[];
+extern unsigned char gCpsSslRandomSeeded[];
+extern unsigned long long gCpsRandom[];
+extern unsigned char gCpsSslRandomSeed[];
+extern unsigned char gCpsSslRandomSeed_LastByte[];
 
 void set_random(unsigned char *dst, int len) {
     unsigned char ctx[96];
@@ -24,19 +24,19 @@ void set_random(unsigned char *dst, int len) {
     unsigned char *q;
     unsigned char *p;
 
-    if (data_021a0700[0] == 0) {
-        data_0219ef3c[0] = data_0219ef3c[1] * data_0219ef3c[0] + data_0219ef3c[2];
-        value = data_0219ef3c[0] >> 32;
+    if (gCpsSslRandomSeeded[0] == 0) {
+        gCpsRandom[0] = gCpsRandom[1] * gCpsRandom[0] + gCpsRandom[2];
+        value = gCpsRandom[0] >> 32;
         CPS_SslAddRandomSeed(&value, 4);
     }
     for (i = 0, pos = 20; i < len;) {
         if (pos == 20) {
             CPSi_sha1_init((unsigned int *)ctx);
             irq = OS_DisableIrq();
-            CPSi_sha1_calc((Ctx *)ctx, data_021a0708, 20);
+            CPSi_sha1_calc((Ctx *)ctx, gCpsSslRandomSeed, 20);
             CPSi_sha1_result_prng(ctx, bytes);
             carry = 1;
-            p = data_021a071b;
+            p = gCpsSslRandomSeed_LastByte;
             j = 19;
             q = bytes + 19;
             for (; j >= 0; j--) {

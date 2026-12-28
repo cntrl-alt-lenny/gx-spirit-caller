@@ -1,33 +1,44 @@
-#include "../game/ov002_duel.h"
+#include "../game/ov002_effect_steps.h"
 
-typedef struct {
- u16 f0;
- u16 flag0:1; u16 field:5; u16 rest2:10;
- u16 unused4:6; u16 value:9; u16 rest4:1;
- u16 pad6[3]; u16 mode;
-} Card021c1e44;
-typedef Card021c1e44 Card;
+extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
 
-extern int func_ov002_021c1d64(Card021c1e44 *a0, int a1, int a2);
-extern int func_ov002_021c1fa4(Card *card, int side, int slot, int check);
-extern int Ov002_IsCardActiveAt(int player, int slot, int id);
-int Ov002_FitsSlotOwnOtherOrEnemyDestruction(Card *self, int player, int idx) {
- if (self->mode != 0) {
-  if (data_ov002_022cf08c.players[player & 1].slots[idx].card.id == 0) return 0;
-  if (player == self->flag0) return 0;
-  if (func_ov002_021c1d64(self, player, idx) != 0) return 0;
-  if (func_ov002_021c1fa4(self, player, idx, 1) == 0) return 0;
-  if (idx <= 4) {
-   if (Ov002_IsCardActiveAt(player, idx, 0x1434) != 0) return 0;
-  }
- } else {
-  if (self->flag0 != player) return 0;
-  if (data_ov002_022cf08c.players[player & 1].slots[idx].card.id == 0) return 0;
-  if (data_ov002_022cf08c.players[player & 1].slots[idx].card.index * 2 +
-      data_ov002_022cf08c.players[player & 1].slots[idx].card.player == self->value) return 0;
-  if (idx <= 4) {
-   if (Ov002_IsCardActiveAt(player, idx, 0x1434) != 0) return 0;
-  }
- }
- return 1;
+/* With targets[2] clear: the player's own cards except the source. Once it is set (see
+ * Ov002_ResolveDestroyAgainByGraveIncrease): opposing cards that can be destroyed. An active card
+ * 0x1434 in a monster slot never fits. */
+int Ov002_FitsSlotOwnOtherOrEnemyDestruction(Ov002Effect *effect, int player, int slot) {
+    if (effect->targets[2] != 0) {
+        if (DUEL.players[player & 1].slots[slot].card.id == 0) {
+            return 0;
+        }
+        if (player == effect->player) {
+            return 0;
+        }
+        if (Ov002_IsSlotUnaffectedByEffect(effect, player, slot) != 0) {
+            return 0;
+        }
+        if (func_ov002_021c1fa4(effect, player, slot, 1) == 0) {
+            return 0;
+        }
+        if (slot <= LAST_MONSTER_SLOT) {
+            if (Ov002_IsCardActiveAt(player, slot, 0x1434) != 0) {
+                return 0;
+            }
+        }
+    } else {
+        if (effect->player != player) {
+            return 0;
+        }
+        if (DUEL.players[player & 1].slots[slot].card.id == 0) {
+            return 0;
+        }
+        if (COPY(DUEL.players[player & 1].slots[slot].card) == effect->copy) {
+            return 0;
+        }
+        if (slot <= LAST_MONSTER_SLOT) {
+            if (Ov002_IsCardActiveAt(player, slot, 0x1434) != 0) {
+                return 0;
+            }
+        }
+    }
+    return 1;
 }

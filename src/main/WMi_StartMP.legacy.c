@@ -1,79 +1,76 @@
-/* Check the current state before building the request. */
+/* WMi_StartMP: checks the state and the buffers, then sends the command. */
+#include "game/wireless_library.h"
 #include <nitro/mi.h>
 #include <nitro/os_cache.h>
 #include <nitro/wm.h>
 
-extern int WM_GetMPReceiveBufferSize(void);
-extern int WM_GetMPSendBufferSize(void);
-extern void WMi_SetCallbackTable(int index, void *callback);
-extern int WMi_SendCommandDirect(void *command, int size);
+typedef struct {
+    unsigned short command;
+    unsigned short pad02;
+    void *receiveBuffer;        /* 0x04 */
+    int receiveSize;            /* 0x08: of half the buffer */
+    void *sendBuffer;           /* 0x0c */
+    int sendSize;               /* 0x10 */
+    WmMpOptions options;        /* 0x14 */
+} StartMpCommand;               /* 0x30 bytes */
 
-int WMi_StartMP(void *param0, void *param1, int param2, int param3,
-                   unsigned short param4, void *param5) {
-    char *r5;
-    int rc;
+int WMi_StartMP(WmCallback callback, void *receiveBuffer, int receiveSize, void *sendBuffer,
+    unsigned short sendSize, const WmMpOptions *options) {
+    WmStatus *status;
+    int result;
 
-    r5 = *(char **)((char *)WMi_GetSystemWork() + 4);
+    status = ((WmWork *)WMi_GetSystemWork())->status;
 
-    rc = WMi_CheckStateEx(2, 7, 8);
-    if (rc != 0) {
-        return rc;
+    result = WMi_CheckStateEx(2, WM_STATE_PARENT, WM_STATE_CHILD);
+    if (result != 0) {
+        return result;
     }
 
-    DC_InvalidateRange(r5 + 0x188, 2);
-    DC_InvalidateRange(r5 + 0xc6, 2);
-
-    if (*(unsigned short *)(r5 + 0x188) != 0) {
-        if (*(unsigned short *)(r5 + 0xc6) != 1) {
-            return 3;
+    DC_InvalidateRange(&status->isChild, sizeof(status->isChild));
+    DC_InvalidateRange(&status->unk0c6, sizeof(status->unk0c6));
+    if (status->isChild != 0) {
+        if (status->unk0c6 != 1) {
+            return WM_ERRCODE_ILLEGAL_STATE;
         }
     }
 
-    DC_InvalidateRange(r5 + 0xc, 4);
-    if (*(int *)(r5 + 0xc) == 1) {
-        return 3;
+    DC_InvalidateRange(&status->mpStarted, sizeof(status->mpStarted));
+    if (status->mpStarted == 1) {
+        return WM_ERRCODE_ILLEGAL_STATE;
     }
 
-    if ((param2 & 0x3f) != 0) {
-        return 6;
+    if ((receiveSize & 0x3f) != 0) {
+        return WM_ERRCODE_INVALID_PARAM;
     }
-    if ((param4 & 0x1f) != 0) {
-        return 6;
+    if ((sendSize & 0x1f) != 0) {
+        return WM_ERRCODE_INVALID_PARAM;
     }
 
-    DC_InvalidateRange(r5 + 0x9c, 2);
-    if (*(unsigned short *)(r5 + 0x9c) == 0) {
-        if (param2 < WM_GetMPReceiveBufferSize()) {
-            return 6;
+    DC_InvalidateRange(&status->unk09c, sizeof(status->unk09c));
+    if (status->unk09c == 0) {
+        if (receiveSize < WM_GetMPReceiveBufferSize()) {
+            return WM_ERRCODE_INVALID_PARAM;
         }
-        if (param4 < WM_GetMPSendBufferSize()) {
-            return 6;
+        if (sendSize < WM_GetMPSendBufferSize()) {
+            return WM_ERRCODE_INVALID_PARAM;
         }
     }
 
-    WMi_SetCallbackTable(0xe, param0);
+    WMi_SetCallbackTable(WM_COMMAND_START_MP, (int)callback);
 
     {
-        struct {
-            unsigned short f0;
-            unsigned short pad;
-            void *f4;
-            int f8;
-            int fc;
-            int f10;
-            char f14[0x1c];
-        } buf;
+        StartMpCommand command;
 
-        Fill32(0, &buf, 0x30);
-        buf.f0 = 0xe;
-        buf.f4 = param1;
-        buf.f8 = (unsigned int)param2 >> 1;
-        buf.fc = param3;
-        buf.f10 = param4;
-        Copy32(param5, buf.f14, 0x1c);
+        Fill32(0, &command, sizeof(command));
+        command.command = WM_COMMAND_START_MP;
+        command.receiveBuffer = receiveBuffer;
+        command.receiveSize = (unsigned int)receiveSize >> 1;
+        command.sendBuffer = sendBuffer;
+        command.sendSize = sendSize;
+        Copy32(options, &command.options, sizeof(command.options));
 
-        rc = WMi_SendCommandDirect(&buf, 0x30);
+        result = WMi_SendCommandDirect(&command, sizeof(command));
     }
 
-    return (rc == 0) ? 2 : rc;
+    return (result == 0) ? WM_ERRCODE_OPERATING : result;
 }

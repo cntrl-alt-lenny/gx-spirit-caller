@@ -1,9 +1,14 @@
-typedef unsigned short u16;
-struct S { u16 f0; u16 bit0:1; u16 rest:15; };
-extern char data_ov002_022cf09c[];
-extern int Ov002_CanActivateOncePerTurn(struct S *effect, int);
-int Ov002_CanActivateCardShuffle(struct S *self, int arg1) {
-    if (Ov002_CanActivateOncePerTurn(self, arg1) == 0) return 0;
-    if (*(unsigned int *)(data_ov002_022cf09c + (self->bit0 & 1) * 0x868) != 0) return 1;
-    return *(unsigned int *)(data_ov002_022cf09c + ((1 - self->bit0) & 1) * 0x868) != 0;
+#include "../game/ov002_effect_steps.h"
+
+extern int Ov002_CanActivateOncePerTurn(Ov002Effect *effect, Ov002Effect *unusedContext);
+
+/* Once per turn, when either player has a card in the deck. */
+int Ov002_CanActivateCardShuffle(Ov002Effect *effect, Ov002Effect *previous) {
+    if (Ov002_CanActivateOncePerTurn(effect, previous) == 0) {
+        return 0;
+    }
+    if (DUEL.players[effect->player & 1].deckCount != 0) {
+        return 1;
+    }
+    return DUEL.players[(1 - effect->player) & 1].deckCount != 0;
 }

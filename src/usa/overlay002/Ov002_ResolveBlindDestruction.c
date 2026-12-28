@@ -1,34 +1,18 @@
-#include "../game/ov002_duel.h"
-
-typedef struct {
-    u16 pad0;
-    u16 a : 1;
-    u16 b : 5;
-    u16 rest : 10;
-    u16 pad4;
-    u16 pad6;
-    u16 f8;
-} Obj;
-
-typedef struct {
-    char pad[0x5a8];
-    int state;
-} GlobA;
-
-extern GlobA data_ov002_022ce1a8;
+#include "../game/ov002_chain.h"
 
 extern void Ov002_RequestDieRoll(int player, int slot);
-extern int Ov002_GetFittingSlots(Obj *effect);
-extern int Ov002_DestroySlots(Obj *self, int v);
+extern int Ov002_GetFittingSlots(void *effect);
+extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
 
-int Ov002_ResolveBlindDestruction(Obj *self) {
-    switch (data_ov002_022ce1a8.state) {
+/* targets[0] holds the die roll. */
+int Ov002_ResolveBlindDestruction(Ov002Effect *effect) {
+    switch (EFFECTS.resolveResult) {
     case 0x80:
-        Ov002_RequestDieRoll(self->a, self->b);
+        Ov002_RequestDieRoll(effect->player, effect->slot);
         return 0x7f;
     case 0x7f:
-        self->f8 = data_ov002_022cf08c.replyValues[0];
-        Ov002_DestroySlots(self, Ov002_GetFittingSlots(self));
+        effect->targets[0] = DUEL.replyValues[0];
+        Ov002_DestroySlots(effect, Ov002_GetFittingSlots(effect));
         return 0;
     default:
         return 0;

@@ -14,8 +14,8 @@ s32 func_ov002_021c2568(void)
             case 0x1a92:
             case 0x1a94:
             case 0x1a96: {
-                u32 f = data_ov002_022cf16c.players[i & 1].slots[j].flags;
-                u32 h = data_ov002_022cf16c.players[i & 1].slots[j].active;
+                u32 f = gOv002_Duel.players[i & 1].slots[j].flags;
+                u32 h = gOv002_Duel.players[i & 1].slots[j].active;
                 if ((h & ~((f >> 6) & 1)) & ~(((f >> 1) | (f >> 2)) & 1)) {
                     count++;
                 }

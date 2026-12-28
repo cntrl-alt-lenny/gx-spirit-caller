@@ -1,16 +1,15 @@
-#include "ov002_core.h"
+#include "game/ov002_field.h"
+
 extern int Card_HasSameName(int first, int second);
 
-int Ov002_FindInHandById(int player, int arg1) {
-    int off = (player & 1) * 0x868;
-    unsigned int count = *(unsigned int *)(data_ov002_022cf178 + off);
-    unsigned int i;
-    for (i = 0; i < count; i++) {
-        struct Ov002Slot *arr = (struct Ov002Slot *)(data_ov002_022cf16c + off + 0x120);
-        char *row = data_ov002_022cf16c + off;
-        if (Card_HasSameName(arr[i].id, arg1) != 0)
+/* The index of the first card in the hand with the name of this card, or -1. */
+int Ov002_FindInHandById(int player, int cardId) {
+    u32 i;
+
+    for (i = 0; i < DUEL.players[player & 1].handCount; i++) {
+        if (Card_HasSameName(DUEL.players[player & 1].hand[i].id, cardId) != 0) {
             return i;
-        count = *(unsigned int *)(row + 0xc);
+        }
     }
     return -1;
 }

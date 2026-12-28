@@ -1,24 +1,17 @@
 #include <nitro/fs_inner.h>
+#include "game/file_system.h"
 
-typedef struct {
-    char _pad_0[0x8];
-    int field_8;
-    char _pad_c[0x4];
-    int field_10;
-    int field_14;
-} Self_t;
+/* Runs a command in the caller's thread, then lets the archive's next one start. Returns 1 on
+ * success. */
+int FSi_ExecuteSyncCommand(FsFile *file) {
+    int result;
+    FsFile *next;
 
-extern void *FSi_NextCommand(int self);
-extern void FSi_ExecuteAsyncCommand(void *self);
-
-int FSi_ExecuteSyncCommand(Self_t *self) {
-    int r;
-    void *next;
-    r = FSi_TranslateCommand(self, self->field_10);
-    FSi_ReleaseCommand(self, r);
-    next = FSi_NextCommand(self->field_8);
+    result = FSi_TranslateCommand(file, file->command);
+    FSi_ReleaseCommand(file, result);
+    next = FSi_NextCommand(file->archive);
     if (next != 0) {
         FSi_ExecuteAsyncCommand(next);
     }
-    return self->field_14 == 0;
+    return file->result == FS_RESULT_OK;
 }

@@ -1,15 +1,11 @@
 /* GsBrowser_RemoveServer: take a server out of the browser's list, if it is in it. */
-typedef struct {
-    char pad0[0x4c];
-    char list[4];           /* the first bytes; its size is not known */
-} Browser;
+#include "game/server_browser.h"
 
-extern int func_0206b778(void *list, void *key);
-extern void func_0206b670(void *list, int index);
+extern int GsServerList_FindServerIndex(GsServerList *list, GsServer *server);
 
-void GsBrowser_RemoveServer(Browser *browser, void *server) {
-    int index = func_0206b778(browser->list, server);
+void GsBrowser_RemoveServer(GsBrowser *browser, GsServer *server) {
+    int index = GsServerList_FindServerIndex(&browser->list, server);
 
     if (index == -1) return;
-    func_0206b670(browser->list, index);
+    GsServerList_RemoveServerAt(&browser->list, index);
 }

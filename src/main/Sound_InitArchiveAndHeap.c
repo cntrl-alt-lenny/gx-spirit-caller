@@ -1,149 +1,152 @@
 #include <nitro/fs.h>
 #include <runtime/string.h>
+#include "game/sound_state.h"
+#include "game/library_objects.h"
 
 typedef unsigned int u32;
-typedef unsigned short u16;
-typedef struct { int a, b; } Pair;
-typedef struct { int field_0,field_4,field_8,field_c,field_10; char pad14[4]; int field_18,field_1c; char tail[0x28]; } Obj_t;
-typedef struct {
-    u16 f0, f2, f4, f6, f8, fa, fc; short fe, f10; u16 f12, f14, f16;
-    char *f18, *f1c; int f20, f24; u32 f28; int f2c; void *f30; char *f34; void *f38; char *f3c;
-    u32 f40, f44; int f48; char *f4c; void *f50; int f54; char *f58;
-} State;
-typedef struct { u32 magic, size; u16 a, b; u32 off, len; } Header;
-typedef struct { char stack1[0x600]; char stack2[0x600]; Header header; } Work;
-typedef struct {
-    char pad0[0x30]; int state;
-    char io[0x48]; Pair pair;
-    int field84, field88, field8c;
-} Manager;
-extern Manager data_0219b400;
-extern State gSound;
-extern int data_020fe480[];
-extern char data_020beb8c[], data_020bebbc[], data_020bebec[], data_020fe488[], data_020fe49c[], data_020fe4b0[];
-extern char *data_0219d06c;
-extern void func_02034c34(void);
-extern int *func_02037968(int a, int b, int c);
-extern void func_02038594(int flag);
-extern int func_020397e0(void *arg, int mode);
-extern void func_0203abe0(int priority);
-extern int func_0207d37c(char *self, int newval);
-extern void *NNS_FndCreateExpHeapEx(void *address, unsigned int len, int arg);
-extern int func_0207da48(char *self);
+
+/* The start of the caller's memory holds the stacks of the two threads, then the header. */
+#define STACK_SIZE 0x600
+#define HEADER_OFFSET (2 * STACK_SIZE)
+#define CAPTURE_SIZE 0x3000
+#define HEADER_MAGIC 0x130
+
+extern SndArc gSoundArchive;
+/* The paths of sound_data.sdat, ds_data_vow.sdat and ds_data_hed.sdat in the given directory. */
+extern char gSoundArchivePath[], gSoundArchivePathBuffer[], gSoundHeaderPath[];
+extern char gSoundVowFileName[], gSoundArchiveHeaderSuffix[], gSoundDataFileName[];      /* the three file names */
+extern char *gSoundStreamStack;                 /* the stack of the stream thread */
+extern void Sound_ResetState(void);
+extern int *Sound_StartLoaderThread(int stack, int stackSize, int priority);
+extern void Sound_SetThreadWakeup(int flag);
+/* sets up loading: the block list, the read slots and the requests */
+extern int func_020397e0(const char *path, const char *vowPath);
+extern void Sound_InitStreaming(int priority);
+extern int Heap_SetBestFit(char *self, int newval);
+extern void *NNS_FndCreateExpHeapEx(void *address, unsigned int len, unsigned short flags);
+extern int Heap_TrimUnusedTail(FndHeapHead *heap);
 extern void NNS_SndSetMonoFlag(int n);
 extern void NNS_SndInit(void);
-extern void func_02088dd8(int prio);
-extern void NNS_SndArcInit(Manager *self, const char *name, int a, int b);
+extern void Snd_StartCaptureThread(int prio);
+extern void NNS_SndArcInit(SndArc *arc, const char *path, SndHeap *heap, int loadSymbols);
 extern void *NNS_SndHeapCreate(char *ptr, int size);
-extern void func_0208c840(void);
-extern int func_02097e18(void *self, int a1);
-extern int FS_OpenFileFast(Obj_t *self, Pair p);
-extern int FS_ConvertPathToFileID(Pair *out, const char *name);
-extern void *func_02098468(void);
-extern int func_020aaddc(const char *s);
+extern void func_0208c840(void); /* does nothing */
+extern int Fs_OpenDirectoryByPath(void *file, const char *path);
+struct FsFile;
+extern int FS_OpenFileFast(struct FsFile *file, FsFileId id);
+extern int FS_ConvertPathToFileID(FsFileId *id, const char *path);
+extern void *Fs_GetRomDmaChannel(void);
+extern int func_020aaddc(const char *text); /* the length */
 
-int Sound_InitArchiveAndHeap(char *name, char *base, int size, int priority, int arg) {
-    Obj_t file;
-    Pair pair;
-    u32 reserve;
+/* Sets the sound up in the caller's memory, from the files of the directory `path`; a null path
+ * only clears the flags. A negative size leaves the capture buffer out. Returns 1 on success. */
+int Sound_InitArchiveAndHeap(char *path, char *memory, int size, int priority, int loadPriority) {
+    int file[18]; /* an open file */
+    FsFileId fileId;
+    u32 captureSize;
     char *original;
     u32 start;
     char *end;
     u32 available;
-    u32 count;
+    u32 blockSize;
     void *pool;
-    Header *header;
+    SoundArchiveHeader *header;
     char *stack;
 
-    if (!name) {
-        gSound.f12 = 0;
+    if (!path) {
+        gSound.flags = 0;
         return 1;
     }
-    reserve = 0x3000;
+    captureSize = CAPTURE_SIZE;
     if (size < 0) {
         size = -size;
-        reserve = 0;
+        captureSize = 0;
     }
-    gSound.f44 = size;
-    gSound.fe = -1;
-    gSound.f10 = -1;
-    gSound.f2 = 0;
-    original = base;
-    if (gSound.f12 & 0x8000) return 1;
+    gSound.memorySize = size;
+    gSound.unk0e = -1;
+    gSound.unk10 = -1;
+    gSound.unk02 = 0;
+    original = memory;
+    if (gSound.flags & SOUND_STATE_RUNNING) return 1;
     func_0208c840();
     NNS_SndInit();
     NNS_SndSetMonoFlag(0);
-    gSound.f38 = func_02098468();
-    data_020fe480[1] = priority;
-    strcpy(data_020beb8c, name);
-    strcpy(data_020bebec, name);
-    strcpy(data_020bebbc, name);
-    FS_InitFile(&file);
-    if (!func_02097e18(&file, (int)name)) return 0;
-    if ((u32)func_020aaddc(name) >= 0x20) return 0;
-    strcat(data_020bebbc, data_020fe488);
-    strcat(data_020bebec, data_020fe49c);
-    strcat(data_020beb8c, data_020fe4b0);
-    if (!FS_ConvertPathToFileID(&pair,data_020beb8c)) return 0;
-    gSound.f18 = base;
-    func_02038594(1);
-    func_02037968((int)base, 0x600, arg);
-    start = (u32)base;
-    end = base + 0x600;
+    gSound.romDmaChannel = Fs_GetRomDmaChannel();
+    data_020fe480.priority = priority;
+    strcpy(gSoundArchivePath, path);
+    strcpy(gSoundHeaderPath, path);
+    strcpy(gSoundArchivePathBuffer, path);
+    FS_InitFile(file);
+    if (!Fs_OpenDirectoryByPath(file, path)) return 0;
+    if ((u32)func_020aaddc(path) >= 0x20) return 0;
+    strcat(gSoundArchivePathBuffer, gSoundVowFileName);
+    strcat(gSoundHeaderPath, gSoundArchiveHeaderSuffix);
+    strcat(gSoundArchivePath, gSoundDataFileName);
+    if (!FS_ConvertPathToFileID(&fileId, gSoundArchivePath)) return 0;
+    gSound.loadStack = memory;
+    Sound_SetThreadWakeup(1);
+    Sound_StartLoaderThread((int)memory, STACK_SIZE, loadPriority);
+    start = (u32)memory;
+    end = memory + STACK_SIZE;
     stack = end;
-    end = base + 0xc00;
-    size = gSound.f44 - ((u32)end - (u32)base);
-    data_0219d06c = stack;
-    FS_InitFile(&file);
-    gSound.f1c = base + 0xc00;
-    if (!FS_ConvertPathToFileID(&pair,data_020bebec)) return 0;
-    if (!FS_OpenFileFast(&file, pair)) return 0;
-    if (FS_ReadFile(&file, base + 0xc00, 0x14) != 0x14) return 0;
-    if (*(u32 *)(base + 0xc00) != 0x130) return 0;
-    header = (Header *)(base + 0xc00);
-    count = *(u32 *)(base + 0xc04);
-    gSound.fa = header->a;
-    gSound.f0 = header->b;
-    gSound.f14 = gSound.fa + gSound.f0;
-    gSound.f3c = (char *)header + *(u32 *)(base + 0xc0c);
-    gSound.f34 = gSound.f3c + *(u32 *)(base + 0xc10);
-    if ((u32)size < count) return 0;
-    if (count != FS_ReadFile(&file, header, count)) return 0;
-    FS_CloseFile((int *)&file);
-    base = (char *)(((u32)(base + 0xc00 + count) + 3) & ~3);
-    gSound.f4c = base;
-    available = gSound.f44 - ((u32)base - start);
-    FS_InitFile(&file);
-    if (!FS_ConvertPathToFileID(&pair,data_020bebbc)) {
+    end = memory + HEADER_OFFSET;
+    size = gSound.memorySize - ((u32)end - (u32)memory);
+    gSoundStreamStack = stack;
+    FS_InitFile(file);
+    gSound.header = (SoundArchiveHeader *)(memory + HEADER_OFFSET);
+    if (!FS_ConvertPathToFileID(&fileId, gSoundHeaderPath)) return 0;
+    if (!FS_OpenFileFast((struct FsFile *)file, fileId)) return 0;
+    if (FS_ReadFile(file, memory + HEADER_OFFSET, sizeof(SoundArchiveHeader))
+        != sizeof(SoundArchiveHeader)) return 0;
+    if (((SoundArchiveHeader *)(memory + HEADER_OFFSET))->magic != HEADER_MAGIC) return 0;
+    header = (SoundArchiveHeader *)(memory + HEADER_OFFSET);
+    /* some fields are read through `memory`, not `header`, as the original does */
+    blockSize = ((SoundArchiveHeader *)(memory + HEADER_OFFSET))->size;
+    gSound.musicCount = header->musicCount;
+    gSound.effectCount = header->effectCount;
+    gSound.effectEnd = gSound.musicCount + gSound.effectCount;
+    gSound.table = (char *)header + ((SoundArchiveHeader *)(memory + HEADER_OFFSET))->tableOffset;
+    gSound.defs = (SoundDef *)(gSound.table
+        + ((SoundArchiveHeader *)(memory + HEADER_OFFSET))->tableSize);
+    if ((u32)size < blockSize) return 0;
+    /* the block that follows the head is read over the head */
+    if (blockSize != FS_ReadFile(file, header, blockSize)) return 0;
+    FS_CloseFile(file);
+    memory = (char *)(((u32)(memory + HEADER_OFFSET + blockSize) + 3) & ~3);
+    gSound.vowTable = memory;
+    available = gSound.memorySize - ((u32)memory - start);
+    FS_InitFile(file);
+    if (!FS_ConvertPathToFileID(&fileId, gSoundArchivePathBuffer)) {
         size = 0;
-        gSound.f28 = 0;
-        gSound.f4c = 0;
+        gSound.vowTableSize = 0;
+        gSound.vowTable = 0;
     } else {
-        if (!FS_OpenFileFast(&file, pair)) return 0;
-        if (FS_ReadFile(&file, base, 4) != 4) return 0;
-        size = *(u32 *)gSound.f4c;
-        gSound.f28 = size;
+        if (!FS_OpenFileFast((struct FsFile *)file, fileId)) return 0;
+        if (FS_ReadFile(file, memory, 4) != 4) return 0;
+        size = *(u32 *)gSound.vowTable;
+        gSound.vowTableSize = size;
         if (available < (u32)size) return 0;
-        if (size != FS_ReadFile(&file, gSound.f4c, size)) return 0;
-        FS_CloseFile((int *)&file);
+        if (size != FS_ReadFile(file, gSound.vowTable, size)) return 0;
+        FS_CloseFile(file);
     }
-    end = (char *)(((u32)(base + size) + 0x1f) & ~0x1f);
-    gSound.f58 = 0;
-    if (reserve) gSound.f58 = end;
-    base = end + reserve;
-    pool = NNS_SndHeapCreate(base, gSound.f44 - ((u32)end - start) - reserve);
+    end = (char *)(((u32)(memory + size) + 0x1f) & ~0x1f);
+    gSound.captureBuffer = 0;
+    if (captureSize) gSound.captureBuffer = end;
+    memory = end + captureSize;
+    pool = NNS_SndHeapCreate(memory, gSound.memorySize - ((u32)end - start) - captureSize);
     if (!pool) return 0;
-    if (func_020397e0(data_020beb8c, (int)(u32)data_020bebbc) < 0) return 0;
-    NNS_SndArcInit(&data_0219b400, data_020beb8c, (int)pool, 0);
-    func_0203abe0(priority);
-    end = base + func_0207da48(*(char **)pool);
+    if (func_020397e0(gSoundArchivePath, gSoundArchivePathBuffer) < 0) return 0;
+    NNS_SndArcInit(&gSoundArchive, gSoundArchivePath, pool, 0);
+    Sound_InitStreaming(priority);
+    /* the sound heap keeps what it has used; the rest becomes the other heap */
+    end = memory + Heap_TrimUnusedTail(((SndHeap *)pool)->frameHeap);
     end = (char *)(((u32)end + 0x1f) & ~0x1f);
-    gSound.f40 = gSound.f44 - (end - original);
-    gSound.f50 = NNS_FndCreateExpHeapEx(end, gSound.f40, 0);
-    func_0207d37c(gSound.f50, 1);
-    gSound.f30 = pool;
-    if (gSound.f58) func_02088dd8(priority - 1);
-    func_02034c34();
-    gSound.f12 |= 0xc000;
+    gSound.heapSize = gSound.memorySize - (end - original);
+    gSound.heap = NNS_FndCreateExpHeapEx(end, gSound.heapSize, 0);
+    Heap_SetBestFit(gSound.heap, 1);
+    gSound.soundHeap = pool;
+    if (gSound.captureBuffer) Snd_StartCaptureThread(priority - 1);
+    Sound_ResetState();
+    gSound.flags |= SOUND_STATE_RUNNING | SOUND_STATE_ENABLED;
     return 1;
 }

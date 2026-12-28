@@ -1,7 +1,7 @@
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-extern char data_ov002_022cf0a8[];
+extern char gOv002_Duel_RemovedCounts[];
 extern int Ov002_CountFaceUpCards(int id);
 
 typedef struct {
@@ -14,7 +14,7 @@ typedef struct {
 
 int Ov002_CanActivatePrimalSeed(Card *p)
 {
-    if (*(u32 *)(data_ov002_022cf0a8 + (p->side & 1) * 0x868) < 2) {
+    if (*(u32 *)(gOv002_Duel_RemovedCounts + (p->side & 1) * 0x868) < 2) {
         return 0;
     }
     if (p->kind != 0x23) {

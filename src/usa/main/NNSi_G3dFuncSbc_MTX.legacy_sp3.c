@@ -1,33 +1,23 @@
 #include <nnsys/g3d_ge.h>
+#include "game/library_objects.h"
 
 typedef unsigned char u8;
-typedef unsigned int u32;
 
-struct Obj {
-    u8 *pc;
-    int pad4;
-    u32 flags;
-    char pad[0xc];
-    void (*cb)(struct Obj *);
-    char pad1c[0x73];
-    u8 state;
-};
-
-void NNSi_G3dFuncSbc_MTX(struct Obj *o) {
+void NNSi_G3dFuncSbc_MTX(G3dRenderState *o) {
     if (!(o->flags & 0x200) && (o->flags & 1)) {
         u8 st;
         int busy;
         int v;
-        if (o->cb != 0) {
-            st = o->state;
+        if (o->callback[G3D_SBC_MTX] != 0) {
+            st = o->callbackTiming[G3D_SBC_MTX];
         } else {
             st = 0;
         }
         if (st == 1) {
             o->flags &= ~0x40;
-            o->cb(o);
-            if (o->cb != 0) {
-                st = o->state;
+            o->callback[G3D_SBC_MTX](o);
+            if (o->callback[G3D_SBC_MTX] != 0) {
+                st = o->callbackTiming[G3D_SBC_MTX];
             } else {
                 st = 0;
             }
@@ -43,7 +33,7 @@ void NNSi_G3dFuncSbc_MTX(struct Obj *o) {
         }
         if (st == 3) {
             o->flags &= ~0x40;
-            o->cb(o);
+            o->callback[G3D_SBC_MTX](o);
         }
     }
     o->pc += 2;

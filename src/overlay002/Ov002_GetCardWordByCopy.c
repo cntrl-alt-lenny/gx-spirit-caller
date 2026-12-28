@@ -1,6 +1,6 @@
 typedef unsigned short u16;
 
-extern int Ov002_FindCard(int copy);
+extern unsigned int Ov002_FindCard(unsigned int copy);
 extern void *Ov002_GetCardWord(int player, int area, int index);
 
 void *Ov002_GetCardWordByCopy(int copy) {

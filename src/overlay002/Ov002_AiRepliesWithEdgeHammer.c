@@ -1,8 +1,8 @@
 #include "game/ov002_ai.h"
 
-extern int Ov002_GetFittingSlotsInCurrentMode(int effect);
+extern int Ov002_GetFittingSlotsInCurrentMode(Ov002Effect *effect);
 extern int Ov002_AiPickSlotByScore(int player, unsigned int mask, int (*scoreSlot)(int, int));
-extern int Ov002_GetSlotBaseAttack(int, int);
+extern int Ov002_GetSlotBaseAttack(int a, int b);
 extern int Ov002_AiScoreByBaseAttack(int player, int slotIndex);
 
 int Ov002_AiRepliesWithEdgeHammer(Ov002Effect *effect) {
@@ -10,7 +10,7 @@ int Ov002_AiRepliesWithEdgeHammer(Ov002Effect *effect) {
     int targetSlot;
 
     effect->startOK = 1;
-    mask = Ov002_GetFittingSlotsInCurrentMode((int)effect);
+    mask = Ov002_GetFittingSlotsInCurrentMode(effect);
     targetSlot = Ov002_AiPickSlotByScore(1 - effect->player, mask, Ov002_AiScoreByBaseAttack);
     effect->startOK = 0;
     if (targetSlot >= 0) {

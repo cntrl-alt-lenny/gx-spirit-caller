@@ -1,37 +1,24 @@
-#include "game/ov002_duel.h"
+#include "game/ov002_chain.h"
 
-struct S {
-    u16 f0;
-    u16 bit0 : 1;
-    u16 rest : 15;
-};
-
-struct State {
-    char pad[0x5a8];
-    int state;
-};
-
-extern struct State data_ov002_022ce288;
-
-extern void func_ov002_021e2b3c(void);
+extern void Ov002_BeginEventGroup(void);
 extern int Ov002_GetFittingSlots(void *effect);
-extern int Ov002_DestroySlots(int a, int b);
+extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
 extern void Ov002_SendHandCardToGrave(int player, void *card, int flags);
-extern void func_ov002_021e2c5c(void);
+extern void Ov002_EndEventGroup(void);
 
-int Ov002_ResolveDestroyAndSendHandToGrave(struct S *self) {
-    switch (data_ov002_022ce288.state) {
+int Ov002_ResolveDestroyAndSendHandToGrave(Ov002Effect *effect) {
+    switch (EFFECTS.resolveResult) {
     case 0x80:
-        func_ov002_021e2b3c();
-        Ov002_DestroySlots((int)self, Ov002_GetFittingSlots(self));
+        Ov002_BeginEventGroup();
+        Ov002_DestroySlots(effect, Ov002_GetFittingSlots(effect));
         return 0x7f;
     case 0x7f: {
-        int player = 1 - self->bit0;
-        if (data_ov002_022cf16c.players[player & 1].handCount != 0) {
-            Ov002_SendHandCardToGrave(player, data_ov002_022cf16c.players[player & 1].hand, 0);
+        int player = 1 - effect->player;
+        if (gOv002_Duel.players[player & 1].handCount != 0) {
+            Ov002_SendHandCardToGrave(player, gOv002_Duel.players[player & 1].hand, 0);
             return 0x7f;
         }
-        func_ov002_021e2c5c();
+        Ov002_EndEventGroup();
         return 0;
     }
     }

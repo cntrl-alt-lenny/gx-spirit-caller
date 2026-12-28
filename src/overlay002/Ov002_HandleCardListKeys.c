@@ -1,9 +1,10 @@
 #include "game/ov002_list_view.h"
 
 extern struct { char pad[0x54]; unsigned short pressed, repeat; } gKeys;
-extern char data_ov002_022d1a9c[];
-extern struct { char pad[0xd0]; int state; } data_ov002_022d0f2c;
-extern int Sound_PlayEffect(int sound, int slot, int value, int flags);
+extern char gOv002_ActionMenu[];
+extern struct { char pad[0xd0]; int state; } gOv002_DuelScene;
+struct SoundEntry;
+extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern int Ov002_GetListSelectionLimit(void);
 extern int Ov002_GetCardListCount(void);
 extern void Ov002_PressDialogButton(Ov002DialogButton *button);
@@ -50,8 +51,8 @@ void Ov002_HandleCardListKeys(Ov002Dialog *dialog) {
             }
         }
     } else if (gKeys.pressed & 0x400) {
-        Ov002_ToggleCardText(data_ov002_022d1a9c);
-        data_ov002_022d0f2c.state = 2;
+        Ov002_ToggleCardText(gOv002_ActionMenu);
+        gOv002_DuelScene.state = 2;
     } else if (gKeys.pressed & 4) {
         Ov002_SortCardList(dialog, (dialog->sort + 1) % SORT_COUNT);
         Sound_PlayEffect(0x3a, -1, 0, 1);

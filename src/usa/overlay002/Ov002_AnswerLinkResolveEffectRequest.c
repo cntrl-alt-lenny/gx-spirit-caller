@@ -1,7 +1,7 @@
 #include "../game/ov002_chain.h"
 #include "../game/ov002_turn.h"
 
-extern int Ov002_ResolveEffect(Ov002Effect *effect, int previous);
+extern int Ov002_ResolveEffect(Ov002Effect *effect, Ov002Effect *previous);
 extern void Ov002_SendLinkMessage(int message, int header, void *payload, int bytes);
 
 int Ov002_AnswerLinkResolveEffectRequest(void) {
@@ -9,19 +9,19 @@ int Ov002_AnswerLinkResolveEffectRequest(void) {
     Ov002Effect *current = &LINKS[index];
     Ov002Effect *previous = index > 0 ? current - 1 : 0;
 
-    switch (data_ov002_022cdb88.second.resolve) {
+    switch (gOv002_LinkState.second.resolve) {
     case 0: {
-        unsigned short next = data_ov002_022cdb88.second.resolve + 1;
+        unsigned short next = gOv002_LinkState.second.resolve + 1;
         EFFECTS.resolveResult = 0x80;
         EFFECTS.targetIndex = 0;
         EFFECTS.dieAttempt = 0;
-        data_ov002_022cdb88.second.resolve = next;
+        gOv002_LinkState.second.resolve = next;
     }
     case 1:
         EFFECTS.effect = current;
-        EFFECTS.resolveResult = Ov002_ResolveEffect(current, (int)previous);
+        EFFECTS.resolveResult = Ov002_ResolveEffect(current, previous);
         if (EFFECTS.resolveResult == 0) {
-            data_ov002_022cdb96.resolve++;
+            gOv002_LinkAnswerSteps.resolve++;
         }
         return 0;
     case 2:

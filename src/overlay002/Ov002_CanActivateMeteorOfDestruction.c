@@ -12,6 +12,6 @@ struct S02203738 {
 int Ov002_CanActivateMeteorOfDestruction(struct S02203738 *self) {
     int *row;
     if (self->kind == 0x23) return 1;
-    row = (int *)(data_ov002_022cf16c + ((1 - self->b0) & 1) * 0x868);
+    row = (int *)(gOv002_Duel + ((1 - self->b0) & 1) * 0x868);
     return *row > (0x868 + 0x350);
 }

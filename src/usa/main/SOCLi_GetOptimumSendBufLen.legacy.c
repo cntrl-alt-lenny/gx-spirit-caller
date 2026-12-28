@@ -22,7 +22,7 @@ typedef struct {
 } Settings;
 
 extern GlobalList gOsThreadInfo;
-extern Settings data_0219ec0c;
+extern Settings gSOCLi_CpsSettings;
 int SOCLi_GetOptimumSendBufLen(int size) {
     Limits *limits = gOsThreadInfo.context->limits;
     int saved = OS_DisableIrq();
@@ -34,7 +34,7 @@ int SOCLi_GetOptimumSendBufLen(int size) {
 
         if (a != 0 && limits->limit2c != 0) {
             int b = limits->limit2c;
-            int cap = data_0219ec0c.limit;
+            int cap = gSOCLi_CpsSettings.limit;
 
             if (a > b) {
                 a = b;
@@ -44,10 +44,10 @@ int SOCLi_GetOptimumSendBufLen(int size) {
             }
             quantum = a * 2;
         } else {
-            quantum = data_0219ec0c.limit * 2;
+            quantum = gSOCLi_CpsSettings.limit * 2;
         }
     } else {
-        quantum = data_0219ec0c.limit * 2;
+        quantum = gSOCLi_CpsSettings.limit * 2;
     }
     OS_RestoreIrq(saved);
     if (quantum > 0) {

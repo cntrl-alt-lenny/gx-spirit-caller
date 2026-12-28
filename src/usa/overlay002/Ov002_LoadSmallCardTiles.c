@@ -1,31 +1,26 @@
 #include "../game/ov002_board.h"
+#include "../game/scene2d.h"
 
-extern int Card_LoadSmallPicture(int id);
-extern int GraphicsLoad_Init(void *load);
-extern int GraphicsLoad_Run(void *load);
-extern void Task_Invoke(int block);
+extern void *Card_LoadSmallPicture(int id);
+extern int GraphicsLoad_Init(BackgroundLoad *load);
+extern int GraphicsLoad_Run(BackgroundLoad *load);
+extern void Task_Invoke(void *block);
 
-int Ov002_LoadSmallCardTiles(void *unused, int tileSlot, int cardId) {
-    char request[40];
-    int handle = Card_LoadSmallPicture(cardId);
+/* Loads the small picture of a card (0: the card back) into a tile slot of the sub engine's
+ * sprites. Returns the tile offset. */
+int Ov002_LoadSmallCardTiles(Ov002SmallCardCache *cache, int tileSlot, int cardId) {
+    BackgroundLoad load;
+    void *file = Card_LoadSmallPicture(cardId);
     int tileOffset;
 
-    GraphicsLoad_Init(request);
-    {
-        unsigned short flags = *(unsigned short *)(request + 0x14);
-        tileOffset = (tileSlot << 10) + SMALL_CARD_BACK;
-        flags = (flags & ~0xf) | 9;
-        *(unsigned short *)(request + 0x14) = flags;
-    }
-    *(int *)(request + 0) = handle;
-    {
-        unsigned short flags2 = *(unsigned short *)(request + 0x14);
-        flags2 |= 0x10;
-        *(int *)(request + 0xc) = tileOffset;
-        *(unsigned short *)(request + 0x14) = flags2;
-        *(unsigned short *)(request + 0x10) = (cardId != 0) ? -1 : 0;
-    }
-    GraphicsLoad_Run(request);
-    Task_Invoke(handle);
+    GraphicsLoad_Init(&load);
+    load.layer = LAYER_DB_OBJ;
+    tileOffset = (tileSlot << 10) + SMALL_CARD_BACK;
+    load.file = file;
+    load.tileOffset = tileOffset;
+    load.useExtendedPalette = 1;
+    load.paletteOffset = (cardId != 0) ? -1 : 0;
+    GraphicsLoad_Run(&load);
+    Task_Invoke(file);
     return tileOffset;
 }

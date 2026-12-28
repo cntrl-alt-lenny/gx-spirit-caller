@@ -1,55 +1,32 @@
-typedef struct {
-    int a;
-    int b;
-} Pair;
+#include "../game/buddy_service.h"
 
-typedef struct Node Node;
-struct Node {
-    Pair key;
-    int x8;
-    int xc;
-    int x10;
-    Node *next;
-};
+extern char gGpiCallbackOutOfMemoryText[];
 
-typedef struct {
-    char _pad0[0x438];
-    Node *head;
-    Node *tail;
-} Owner;
+/* Puts an answer at the end of the queue. `operation` may be null. */
+int Gpi_QueueCallback(GpConnection **connection, GpCallback callback, void *reply,
+                      GpOperation *operation, int kind) {
+    GpConnection *c = *connection;
+    GpQueuedCallback *item = GsMem_Alloc(sizeof(GpQueuedCallback));
 
-typedef struct {
-    char _pad0[0x18];
-    int x18;
-} Src;
-
-extern void *GsMem_Alloc(int size);
-extern void Gpi_SetErrorString(void *context, char *message);
-extern char data_021001c4[];
-
-int Gpi_QueueCallback(Owner **pp, Pair key, int a3, Src *src, int a5) {
-    Owner *o = *pp;
-    Node *n = (Node *)GsMem_Alloc(0x18);
-
-    if (n == 0) {
-        Gpi_SetErrorString(pp, data_021001c4);
-        return 1;
+    if (item == 0) {
+        Gpi_SetErrorString(connection, gGpiCallbackOutOfMemoryText);
+        return GP_OUT_OF_MEMORY;
     }
-    n->key = key;
-    n->x8 = a3;
-    if (src != 0) {
-        n->x10 = src->x18;
+    item->callback = callback;
+    item->reply = reply;
+    if (operation != 0) {
+        item->operationId = operation->id;
     } else {
-        n->x10 = 0;
+        item->operationId = 0;
     }
-    n->xc = a5;
-    n->next = 0;
-    if (o->head == 0) {
-        o->head = n;
+    item->kind = kind;
+    item->next = 0;
+    if (c->firstCallback == 0) {
+        c->firstCallback = item;
     }
-    if (o->tail != 0) {
-        o->tail->next = n;
+    if (c->lastCallback != 0) {
+        c->lastCallback->next = item;
     }
-    o->tail = n;
-    return 0;
+    c->lastCallback = item;
+    return GP_NO_ERROR;
 }

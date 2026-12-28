@@ -6,7 +6,7 @@
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x020dc560-0x020dc570.
  * Not const: ground truth section is .data (delinks.txt); matches this wave's
- * canonical non-const char[] convention (data_ov008_021b275c.c).
+ * canonical non-const char[] convention (gOv008_CardPicturePathFormat.c).
  * cm-restock-carve-10: newly visible because analyze_symbols.build_call_graph
  * now attributes a load reloc whose source is inside another DATA symbol (not
  * just a function) -- see edges_load_from_data.

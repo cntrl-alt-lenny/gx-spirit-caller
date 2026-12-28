@@ -1,4 +1,4 @@
-extern void func_02093b08(void);
+extern void OS_HaltForever(void);
 
 void MIi_CheckAnotherAutoDMA(int channel, unsigned int mode) {
     int index;
@@ -27,7 +27,7 @@ void MIi_CheckAnotherAutoDMA(int channel, unsigned int mode) {
         if (current == 0x18000000 || current == 0x20000000 || current == 0x28000000 ||
             current == 0x30000000 || current == 0x38000000 || current == 0x08000000 ||
             current == 0x10000000) {
-            func_02093b08();
+            OS_HaltForever();
         }
     }
 }

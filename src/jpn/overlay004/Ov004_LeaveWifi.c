@@ -5,7 +5,7 @@ void Ov004_LeaveWifi(WifiTask *task) {
 
     flag = TakeIsNew(task);
     if (flag) {
-        func_020346ec();
+        Wifi_RequestLinkTaskStop();
     }
     flag = IsDialogOpen();
     if (flag) {

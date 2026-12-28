@@ -1,14 +1,17 @@
 #include <nitro/os_irq.h>
 #include <nitro/os_time.h>
+#include "game/library_objects.h"
 
 extern void WcmInitOption(void);
 extern void WCMi_InitCpsif(void);
-extern unsigned int func_02093100(void);
+extern unsigned int Os_IsTickInitialised(void);
 extern unsigned int OS_IsAlarmAvailable(void);
 extern void OS_InitAlarm(void);
-extern void OS_CreateAlarm(int *p);
-extern char *gWcmWork;
+extern void OS_CreateAlarm(int *alarm);
+extern WcmWork *gWcmWork;
 
+/* Takes over the work area. 0 on success, 6 for a small buffer, 1 when already initialised or the
+ * buffer is NULL or not 32-byte aligned. */
 int WCM_Init(void *buffer, unsigned int size) {
     int saved = OS_DisableIrq();
 
@@ -24,27 +27,27 @@ int WCM_Init(void *buffer, unsigned int size) {
         OS_RestoreIrq(saved);
         return 1;
     }
-    if (size < 0x2300) {
+    if (size < WCM_WORK_MIN_SIZE) {
         OS_RestoreIrq(saved);
         return 6;
     }
     gWcmWork = buffer;
-    *(int *)(gWcmWork + 0x2260) = 1;
-    *(unsigned short *)(gWcmWork + 0x2280) = 0;
-    *(unsigned short *)(gWcmWork + 0x2268) = 0;
-    *(unsigned char *)(gWcmWork + 0x226a) = 0;
-    *(unsigned char *)(gWcmWork + 0x226b) = 0;
-    *(unsigned short *)(gWcmWork + 0x2282) = 0;
-    *(unsigned short *)(gWcmWork + 0x22f8) = 0;
+    gWcmWork->phase = WCM_PHASE_INITIALIZED;
+    gWcmWork->notifyId = 0;
+    gWcmWork->scanPeriod = 0;
+    gWcmWork->apListLocked = 0;
+    gWcmWork->resetting = 0;
+    gWcmWork->aid = 0;
+    gWcmWork->connectResult = 0;
     WcmInitOption();
     WCMi_InitCpsif();
-    if (func_02093100() == 0) {
+    if (Os_IsTickInitialised() == 0) {
         OS_InitTick();
     }
     if (OS_IsAlarmAvailable() == 0) {
         OS_InitAlarm();
     }
-    OS_CreateAlarm((int *)(gWcmWork + 0x22cc));
+    OS_CreateAlarm((int *)gWcmWork->keepAliveAlarm);
     OS_RestoreIrq(saved);
     return 0;
 }

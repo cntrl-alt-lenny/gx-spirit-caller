@@ -1,6 +1,6 @@
 #include "game/ov006_core.h"
 
-extern const u32 data_020fbd50[];               /* the script of the buttons */
+extern const u32 gOv006_DialogScript[];               /* the script of the buttons */
 
 /* argument is the card or the recipe that the text needs. */
 int Ov006_OpenDialog(Dialog *dialog, int number, int argument) {
@@ -43,7 +43,7 @@ int Ov006_OpenDialog(Dialog *dialog, int number, int argument) {
     Ov006_DrawDialogTexts(dialog);
     Ov006_ShowDialogWindow(dialog, 1);
     Ov006_ShowDialogText(dialog, 1);
-    dialog->script = Script_Open(data_020fbd50);
+    dialog->script = Script_Open(gOv006_DialogScript);
     Script_Start(dialog->script);
     return 1;
 }

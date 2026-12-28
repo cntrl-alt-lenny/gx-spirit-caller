@@ -1,45 +1,45 @@
 #include <nitro/os_cache.h>
 #include <nitro/wcm.h>
+#include "game/library_objects.h"
+#include "../game/wireless_library.h"
 
-typedef struct {
-    unsigned short pad0;
-    unsigned short state;
-    unsigned short kind;
-    unsigned short pad6;
-    char *payload;
-} Event;
-extern void *gWcmWork;
-extern void WcmNotify(int a, int b, int c, int d);
+extern WcmWork *gWcmWork;
+/* `line` grows with the place of the call: a line number of the original file (guess). */
+extern void WcmNotify(int result, int bssDesc, int detail, int line);
 extern void WCMi_CpsifRecvCallback(char *payload);
 extern void WCMi_ShelterRssi(int sample);
 
-void WcmWmcbStartDCF(Event *self) {
-    switch (self->state) {
-    case 0:
-        switch (self->kind) {
-        case 0xe:
-            if (*(int *)((char *)gWcmWork + 0x2260) == 0xc) {
-                WcmSetPhase(8);
+/* The callback of WM_StartDCF: the transfer has begun, which completes the connection, or a frame
+ * has arrived. The high byte at 0x0e of a frame is an encoded signal sample; WCMi_ShelterRssi
+ * decodes it. */
+void WcmWmcbStartDCF(WmEvent *event) {
+    switch (event->packet.error) {
+    case WM_ERRCODE_SUCCESS:
+        switch (event->packet.state) {
+        case WM_STATECODE_DCF_START:
+            if (gWcmWork->phase == WCM_PHASE_ERROR) {
+                WcmSetPhase(WCM_PHASE_CONNECTING);
                 WcmWmReset();
             } else {
-                WcmSetPhase(9);
-                WcmNotify(0, (int)((char *)gWcmWork + 0x2140), 0, 0x872);
+                WcmSetPhase(WCM_PHASE_CONNECTED);
+                WcmNotify(WCM_RESULT_OK, (int)gWcmWork->bssDesc, 0, 2162);
             }
             return;
-        case 0xf:
-            WCMi_ShelterRssi((*(unsigned short *)(self->payload + 0xe) >> 8) & 0xff);
-            DC_InvalidateRange(self->payload, 0x620);
-            WCMi_CpsifRecvCallback(self->payload);
+        case WM_STATECODE_DCF_IND:
+            WCMi_ShelterRssi((*(unsigned short *)((char *)event->packet.received + 0xe) >> 8) &
+                0xff);
+            DC_InvalidateRange(event->packet.received, sizeof(gWcmWork->recvBuffer));
+            WCMi_CpsifRecvCallback(event->packet.received);
             return;
         default:
-            WcmSetPhase(0xb);
-            WcmNotify(7, (int)((char *)gWcmWork + 0x2140), self->kind, 0x881);
+            WcmSetPhase(WCM_PHASE_FATAL);
+            WcmNotify(WCM_RESULT_FATAL, (int)gWcmWork->bssDesc, event->packet.state, 2177);
             return;
         }
-    case 4:
+    case WM_ERRCODE_WM_DISABLE:
     default:
-        WcmSetPhase(0xb);
-        WcmNotify(7, (int)((char *)gWcmWork + 0x2140), 0, 0x88c);
+        WcmSetPhase(WCM_PHASE_FATAL);
+        WcmNotify(WCM_RESULT_FATAL, (int)gWcmWork->bssDesc, 0, 2188);
         return;
     }
 }

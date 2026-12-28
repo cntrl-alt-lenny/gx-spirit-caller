@@ -1,0 +1,14 @@
+#include "../game/dwc_session.h"
+#include "../game/datagrams.h"
+
+extern int Gt2_GetSocketHandle(void *);
+extern int Gs_GetSocketError(int unused0);
+extern int gDwcLastSocketError;
+
+/* A Gt2SocketErrorCallback: the socket for the other consoles has failed. The caller frees it after
+ * this. */
+void Dwc_HandleSocketError(Gt2Socket *socket) {
+    gDwcLastSocketError = Gs_GetSocketError(Gt2_GetSocketHandle(socket));
+    Dwc_SetError(9, 0xfffe8515);
+    gDwcControl->socket = 0;
+}

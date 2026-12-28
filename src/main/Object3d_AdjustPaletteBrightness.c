@@ -1,26 +1,13 @@
+#include "game/object3d.h"
 #include <nitro/mi.h>
 
-typedef unsigned short u16;
-typedef struct {
-    u16 *data;
-    void *size;
-    int field8;
-} Entry;
-
-typedef struct {
-    char pad0[0x1c];
-    Entry *entries;
-    char pad20[0x5c];
-    unsigned int flags;
-    char pad80[0x1f4];
-    u16 *backup;
-    int index;
-    int busy;
-} State; /* Copy32 is an assembly implementation with three argument registers. */
-extern void *Task_PostLocked(int size, int alignment, int group);
-
-int Object3d_AdjustPaletteBrightness(State *s, int index, int amount) {
-    Entry *e;
+/* Makes the colours of a palette brighter (up to 16: white) or darker (down to -16: black); 0 brings
+ * the original ones back. Use it on one palette of an object only: the first call keeps a copy of
+ * that palette and its index, and until Object3d_DiscardPaletteBackup later calls fill palette
+ * `index` from that copy and only the first is uploaded. Objects with a parent use the palettes of
+ * the parent, for them it returns 0. */
+int Object3d_AdjustPaletteBrightness(Object3d *object, int index, int amount) {
+    ModelPalette *palette;
     int magnitude;
     u16 *dest;
     int scale;
@@ -28,48 +15,49 @@ int Object3d_AdjustPaletteBrightness(State *s, int index, int amount) {
     long offset;
     int bias;
     int red, green, blue;
-    int rr, gg, bb;
+    int newRed, newGreen, newBlue;
 
-    if (s->busy != 0) {
+    if (object->parent != 0) {
         return 0;
     }
-    e = &s->entries[index];
-    if (s->backup == 0) {
-        s->backup = (u16 *)Task_PostLocked(e->size, 4, 0);
-        Copy32(e->data, s->backup, (unsigned int)e->size);
-        s->index = index;
+    palette = &object->model.palettes[index];
+    if (object->paletteBackup == 0) {
+        object->paletteBackup = Task_PostLocked(palette->size, 4, 0);
+        Copy32(palette->colours, object->paletteBackup, palette->size);
+        object->adjustedPalette = index;
     }
     if (amount == 0) {
-        Copy32(s->backup, e->data, (unsigned int)e->size);
+        Copy32(object->paletteBackup, palette->colours, palette->size);
     } else {
         magnitude = amount >= 0 ? amount : -amount;
         scale = 16 - magnitude;
         i = 0;
-        if ((unsigned int)e->size / 2 != 0) {
+        if (palette->size / 2 != 0) {
+            /* Byte offsets: with an index for both tables the code does not match. */
             offset = 0;
             bias = magnitude * 31;
             do {
-                u16 color = *(u16 *)((char *)s->backup + offset);
+                u16 colour = *(u16 *)((char *)object->paletteBackup + offset);
 
-                dest = e->data;
-                red = color & 31;
-                green = (color >> 5) & 31;
-                blue = (color >> 10) & 31;
+                dest = palette->colours;
+                red = colour & 31;
+                green = (colour >> 5) & 31;
+                blue = (colour >> 10) & 31;
                 if (amount > 0) {
-                    rr = (red * scale + bias) / 16;
-                    gg = (green * scale + bias) / 16;
-                    bb = (blue * scale + bias) / 16;
+                    newRed = (red * scale + bias) / 16;
+                    newGreen = (green * scale + bias) / 16;
+                    newBlue = (blue * scale + bias) / 16;
                 } else {
-                    rr = (red * scale) / 16;
-                    gg = (green * scale) / 16;
-                    bb = (blue * scale) / 16;
+                    newRed = (red * scale) / 16;
+                    newGreen = (green * scale) / 16;
+                    newBlue = (blue * scale) / 16;
                 }
-                *(u16 *)((char *)dest + offset) = rr | (gg << 5) | (bb << 10);
+                *(u16 *)((char *)dest + offset) = newRed | (newGreen << 5) | (newBlue << 10);
                 i++;
                 offset += 2;
-            } while (i < (unsigned int)e->size / 2);
+            } while (i < palette->size / 2);
         }
     }
-    s->flags |= 0x10000000;
+    object->paletteAdjusted = 1;
     return 1;
 }

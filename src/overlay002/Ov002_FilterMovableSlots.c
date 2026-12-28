@@ -1,6 +1,9 @@
-extern int Ov002_CanMoveSlotByEffect(int a, int player, int slot, int mode, int check);
+#include "game/ov002_chain.h"
 
-unsigned int Ov002_FilterMovableSlots(int a, unsigned int mask, int b, int c)
+extern int Ov002_CanMoveSlotByEffect(Ov002Effect *effect, int player, int slot, int destination,
+        int destroys);
+
+unsigned int Ov002_FilterMovableSlots(Ov002Effect *a, unsigned int mask, int b, int c)
 {
     int i;
     int j;

@@ -11,10 +11,11 @@ typedef struct {
     u16 rest : 2;
 } Card;
 
-extern int Ov002_StartOfferEffectAndApplyCost(Card *effect, int previous);
+struct Ov002Effect;
+extern int Ov002_StartOfferEffectAndApplyCost(Card *effect, struct Ov002Effect *previous);
 extern void func_ov002_021d90f0(int player, int slot, int amount);
 
-int Ov002_StartPitchBlackPowerStone(Card *self, int arg1) {
+int Ov002_StartPitchBlackPowerStone(Card *self, struct Ov002Effect *arg1) {
     if (Ov002_StartOfferEffectAndApplyCost(self, arg1) != 0) {
         if (self->state == 0) func_ov002_021d90f0(self->player, self->slot, 3);
         return 1;

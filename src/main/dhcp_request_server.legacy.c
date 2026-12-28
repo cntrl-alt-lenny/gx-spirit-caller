@@ -1,49 +1,48 @@
-#include <nitro/cps_soc.h>
+#include <game/sockets.h>
 
-extern void func_02070f78(int a0, int a1, int a2);
-extern int dhcp_send_request(int mode);
-extern int dhcp_analyze_response(int id, int timeout);
-extern int data_0219eeec;
-extern unsigned int data_0219ef18;
-extern unsigned int data_0219ef04;
-
-int dhcp_request_server(unsigned int *out, int mode) {
-    int result;
-    int i;
-    unsigned int value;
+/* Asks for an address or for more time with it, up to four times until an answer comes. *delay gets
+ * the seconds until the next request: half the lease time when the server has agreed, otherwise
+ * gDhcpRetryDelay after halving it, or 1 when that is below 60 while renewing or rebinding. Returns 1
+ * when the server has agreed. */
+int dhcp_request_server(unsigned int *delay, int mode) {
+    int response;
+    int attempt;
+    unsigned int remaining;
 
     CPS_SocUse();
     CPS_SocDatagramMode();
-    if (mode == 1) {
-        func_02070f78(0x44, 0x43, data_0219eeec);
+    if (mode == DHCP_REQUEST_RENEW) {
+        Cps_SetSocketEndpoints(DHCP_CLIENT_PORT, DHCP_SERVER_PORT, gDhcpServerAddress);
     } else {
-        func_02070f78(0x44, 0x43, -1);
+        Cps_SetSocketEndpoints(DHCP_CLIENT_PORT, DHCP_SERVER_PORT, -1); /* broadcast */
     }
-    i = 0;
+    attempt = 0;
     do {
-        result = dhcp_analyze_response(dhcp_send_request(mode), i);
-        if (result != 0) {
+        response = dhcp_analyze_response(dhcp_send_request(mode), attempt);
+        if (response != DHCP_RESPONSE_NONE) {
             break;
         }
-        i++;
-    } while (i < 4);
+        attempt++;
+    } while (attempt < 4);
     CPS_SocRelease();
-    if (result == 2) {
-        *out = data_0219ef18 >> 1;
-        data_0219ef04 = (data_0219ef18 * 3) >> 3;
+    if (response == DHCP_RESPONSE_ACK) {
+        *delay = gDhcpLeaseTime >> 1;
+        gDhcpRetryDelay = (gDhcpLeaseTime * 3) >> 3;
         return 1;
     }
-    *out = data_0219ef04 = value = data_0219ef04 >> 1;
+    *delay = gDhcpRetryDelay = remaining = gDhcpRetryDelay >> 1;
+    /* Below 60 CPS_RunNetworkMaintenance goes on: from renewing to rebinding, then to a new
+     * address. */
     switch (mode) {
-    case 1:
-        if (value < 60) {
-            *out = 1;
-            data_0219ef04 = data_0219ef18 >> 3;
+    case DHCP_REQUEST_RENEW:
+        if (remaining < 60) {
+            *delay = 1;
+            gDhcpRetryDelay = gDhcpLeaseTime >> 3;
         }
         break;
-    case 2:
-        if (value < 60) {
-            *out = 1;
+    case DHCP_REQUEST_REBIND:
+        if (remaining < 60) {
+            *delay = 1;
         }
         break;
     }

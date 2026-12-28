@@ -12,13 +12,13 @@ extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
 extern int Ov002_CountActiveCards(int id);
 extern int Ov002_CountFieldCardsIncludingBattle(int player);
-extern int Ov002_CountMonsters(int);
+extern int Ov002_CountMonsters(int player);
 extern int Ov002_CountMonstersByPosition(u32 side, u32 id);
-extern int Ov002_CountInGraveByType(int player, int);
-extern int func_ov002_021be2d8(int, int, int);
-extern int Ov002_CountUnusedInGraveWithoutPlayerEffect(int player, int id);
-extern int Ov002_CountInHand(int, int);
-extern int Ov002_CountInHandAtOrAboveLevel(int, int);
+extern int Ov002_CountInGraveByType(int player, int type);
+extern int Ov002_HasAttackOption(int player, int slot, int mode);
+extern int Ov002_CountUnusedInGraveWithoutPlayerEffect(int player, int cardId);
+extern int Ov002_CountInHand(int player, int cardId);
+extern int Ov002_CountInHandAtOrAboveLevel(int player, int level);
 extern void Ov002_AiEstimateCardStats(int player, int slot, int *stats);
 extern int Ov002_AiIsListCardSelected(int index);
 extern int Ov002_AiFindUnselectedCardById(int cardId);
@@ -28,7 +28,7 @@ extern int Ov002_AiPickElementalHeroPartner(int player);
 extern int Ov002_AiPickRandomListCardExceptId(u32 excludedId);
 extern int Ov002_AiFindUnselectedCardByOwnerAndId(u32 owner, u32 cardId);
 extern int Ov002_AiShouldAvoidListCard(int effectId, int index);
-extern int func_ov002_022815a4(int id, int excludeConditional);
+extern int Ov002_AiIsPriorityCard(int id, int excludeConditional);
 extern int Ov002_AiHasCardInDeckHandGraveOrField(int player, int cardId);
 extern int Ov002_AiHasCardInHandOrField(int player, int cardId);
 /* The callers pass a third argument, which this function does not read. */
@@ -169,7 +169,7 @@ int Ov002_AiPickListIndex(int player, int effectId, int unused) {
     case EXCAVATION_OF_MAGE_STONES: {
         for (k = 0; k < count; k++) {
             if (Ov002_AiIsListCardSelected(k) == 0) {
-                if (func_ov002_022815a4(LIST_CARDS[k].id, 0)) {
+                if (Ov002_AiIsPriorityCard(LIST_CARDS[k].id, 0)) {
                     return k;
                 }
                 statOrId = LIST_CARDS[k].id;
@@ -442,7 +442,7 @@ int Ov002_AiPickListIndex(int player, int effectId, int unused) {
         if (DUEL.turnPlayer != player) {
             found = 0;
             for (k = 0; k < MONSTER_SLOTS; k++) {
-                if (func_ov002_021be2d8(1 - player, k, 1)) {
+                if (Ov002_HasAttackOption(1 - player, k, 1)) {
                     found++;
                 }
             }
@@ -498,7 +498,7 @@ int Ov002_AiPickListIndex(int player, int effectId, int unused) {
             do {
                 if (Ov002_AiIsListCardSelected(k) == 0) {
                     cardId = candidate->id;
-                    if (Card_GetDeckLimit(cardId) >= 3 && func_ov002_022815a4(cardId, 0) == 0) {
+                    if (Card_GetDeckLimit(cardId) >= 3 && Ov002_AiIsPriorityCard(cardId, 0) == 0) {
                         return k;
                     }
                 }

@@ -44,26 +44,27 @@ extern int Ov002_GetEquippedSlot(int player, int slot);
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
 extern int Ov002_SlotHasEffectKind(int player, int slot, int effectId, int kind);
-extern int func_ov002_021b8f20(int player, int slot);
-extern int Ov002_IsNormalMonsterInSlot(int, int);
-extern int Ov002_CountCounters1A90(int, int);
-extern int Ov002_IsCardActiveAt(int player, int slot, int id);
+extern int Ov002_IsEffectMonsterInSlot(int player, int slot);
+extern int Ov002_IsNormalMonsterInSlot(int player, int slot);
+extern int Ov002_CountCounters1A90(int a, int b);
+extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
 extern int Ov002_CountActiveCards(int id);
-extern int Ov002_CountActiveMonstersWithFlag18Of(int player, int want);
-extern int Ov002_CountFaceUpMonstersOfTypeExcept(int, int, int);
+extern int Ov002_CountActiveMonstersWithFlag18Of(int player, int cardId);
+extern int Ov002_CountFaceUpMonstersOfTypeExcept(int player, int type, int exceptSlot);
 extern int Ov002_CountFaceUpMonstersOfAttribute(int player, int attr);
-extern int Ov002_CountMonsters(int);
-extern int Ov002_IsFieldSpell(int);
-extern int Ov002_HasPiercingDamage(int self, int idx);
-extern int Ov002_GetTrapImmunityMask(int self, int idx);
-extern int Ov002_GetSlotBaseAttack(int, int);
-extern unsigned int Ov002_GetSlotAttributeMask(unsigned int, unsigned int);
-extern int Ov002_SlotHasAttribute(int, int, int bit);
-extern void Ov002_QueueAddSlotEffect(int player, int slot, int effect, int kind, u16 value);
-extern void Ov002_QueueChangeCountersByEffect(int, int, int, int);
+extern int Ov002_CountMonsters(int player);
+extern int Ov002_IsFieldSpell(int arg0);
+extern int Ov002_HasPiercingDamage(int player, int slot);
+extern int Ov002_GetTrapImmunityMask(int player, int slot);
+extern int Ov002_GetSlotBaseAttack(int a, int b);
+extern unsigned int Ov002_GetSlotAttributeMask(unsigned int player, unsigned int slot);
+extern int Ov002_SlotHasAttribute(int a, int b, int bit);
+extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
+        u16 value);
+extern void Ov002_QueueChangeCountersByEffect(int player, int slot, int amount, int effectId);
 extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern void Ov002_AddPlayerEffect(void *player, int, int, int);
+extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
 
 /* Compute damage and destruction. Some effects also queue commands when apply is set. */
 void Ov002_ComputeBattleDamage(int apply, int cached) {
@@ -402,7 +403,7 @@ void Ov002_ComputeBattleDamage(int apply, int cached) {
             case 0x1622:
             case 0x164d:
             case 0x1691:
-                defender->unk34 = func_ov002_021b8f20(defendingPlayer, BATTLE.otherSlot);
+                defender->unk34 = Ov002_IsEffectMonsterInSlot(defendingPlayer, BATTLE.otherSlot);
                 break;
             case HARPIE_LADY_2:
                 defender->unk34 = Card_GetFlipKind(defender->id) == 1;
@@ -410,13 +411,13 @@ void Ov002_ComputeBattleDamage(int apply, int cached) {
             case 0x18ac:
             case 0x1adc:
                 defender->unk34 = attackingPlayer != defendingPlayer &&
-                                  func_ov002_021b8f20(defendingPlayer, BATTLE.otherSlot);
+                                  Ov002_IsEffectMonsterInSlot(defendingPlayer, BATTLE.otherSlot);
                 break;
             case 0x1add:
             case 0x1ade:
                 if (Ov002_SlotHasEffect(attackingPlayer, BATTLE.slot, attacker->id)) {
                     defender->unk34 = attackingPlayer != defendingPlayer &&
-                                      func_ov002_021b8f20(defendingPlayer, BATTLE.otherSlot);
+                                      Ov002_IsEffectMonsterInSlot(defendingPlayer, BATTLE.otherSlot);
                 }
                 break;
             case 0x17e4:
@@ -424,7 +425,7 @@ void Ov002_ComputeBattleDamage(int apply, int cached) {
             case 0x1861:
                 if (Ov002_CountFaceUpMonstersOfAttribute(0, 5) ||
                         Ov002_CountFaceUpMonstersOfAttribute(1, 5)) {
-                    defender->unk34 = func_ov002_021b8f20(defendingPlayer, BATTLE.otherSlot);
+                    defender->unk34 = Ov002_IsEffectMonsterInSlot(defendingPlayer, BATTLE.otherSlot);
                 }
                 break;
             case 0x1949:
@@ -585,7 +586,7 @@ void Ov002_ComputeBattleDamage(int apply, int cached) {
                 }
             }
         }
-        if (func_ov002_021b8f20(defendingPlayer, BATTLE.otherSlot)) {
+        if (Ov002_IsEffectMonsterInSlot(defendingPlayer, BATTLE.otherSlot)) {
             if (Ov002_SlotHasEffectValue(attackingPlayer, BATTLE.slot, DIFFUSION_WAVE_MOTION, 1)) {
                 defender->unk34 = 1;
                 if (apply) {
@@ -720,7 +721,7 @@ void Ov002_ComputeBattleDamage(int apply, int cached) {
             case 0x1622:
             case 0x164d:
             case 0x1691:
-                attacker->unk34 = func_ov002_021b8f20(attackingPlayer, BATTLE.slot);
+                attacker->unk34 = Ov002_IsEffectMonsterInSlot(attackingPlayer, BATTLE.slot);
                 break;
             case HARPIE_LADY_2:
                 attacker->unk34 = Card_GetFlipKind(attacker->id) == 1;
@@ -728,13 +729,13 @@ void Ov002_ComputeBattleDamage(int apply, int cached) {
             case 0x18ac:
             case 0x1adc:
                 attacker->unk34 = attackingPlayer != defendingPlayer &&
-                                  func_ov002_021b8f20(attackingPlayer, BATTLE.slot);
+                                  Ov002_IsEffectMonsterInSlot(attackingPlayer, BATTLE.slot);
                 break;
             case 0x1add:
             case 0x1ade:
                 if (Ov002_SlotHasEffect(defendingPlayer, BATTLE.otherSlot, defender->id)) {
                     attacker->unk34 = attackingPlayer != defendingPlayer &&
-                                      func_ov002_021b8f20(attackingPlayer, BATTLE.slot);
+                                      Ov002_IsEffectMonsterInSlot(attackingPlayer, BATTLE.slot);
                 }
                 break;
             case 0x17e4:
@@ -742,7 +743,7 @@ void Ov002_ComputeBattleDamage(int apply, int cached) {
             case 0x1861:
                 if (Ov002_CountFaceUpMonstersOfAttribute(0, 5) ||
                         Ov002_CountFaceUpMonstersOfAttribute(1, 5)) {
-                    attacker->unk34 = func_ov002_021b8f20(attackingPlayer, BATTLE.slot);
+                    attacker->unk34 = Ov002_IsEffectMonsterInSlot(attackingPlayer, BATTLE.slot);
                 }
                 break;
             case 0x1949:
@@ -901,7 +902,7 @@ void Ov002_ComputeBattleDamage(int apply, int cached) {
                 }
             }
         }
-        if (func_ov002_021b8f20(attackingPlayer, BATTLE.slot)) {
+        if (Ov002_IsEffectMonsterInSlot(attackingPlayer, BATTLE.slot)) {
             if (Ov002_CountEffectiveLinksFromPlayer(defendingPlayer, BATTLE.otherSlot,
                         WICKED_BREAKING_FLAMBERGE_BAOU, attackingPlayer ^ 1)) {
                 attacker->unk34 = 1;

@@ -1,7 +1,7 @@
 #include "../game/ov002_command.h"
 
 extern void Ov002_ExpirePhaseLinks(void);
-extern void func_ov002_021b29d4(void);
+extern void Ov002_ClearBattleEffects(void);
 extern int Ov002_StartScreenCommand(int command, int args, int c, int d);
 extern int Ov002_IsScreenCommandBusy(int screen);
 
@@ -11,7 +11,7 @@ void Ov002_EnterPhase(int phase) {
         Ov002_StartScreenCommand(4, player, phase, 0);
         DUEL.phase = phase;
         Ov002_ExpirePhaseLinks();
-        func_ov002_021b29d4();
+        Ov002_ClearBattleEffects();
         COMMAND_QUEUE.step++;
         return;
     }

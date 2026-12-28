@@ -8,7 +8,7 @@ struct Obj {
 };
 struct Node { unsigned int id:13, flag:1, pad:8, sub:8, rest:2; };
 struct State { char pad[0x5a8]; int state; };
-extern struct State data_ov002_022ce288;
+extern struct State gOv002_Chain;
 
 extern void *Ov002_GetCardWord(int player, int area, int index);
 extern void Ov002_QueueRemoveFromPlayByHandCopy(int player, void *card, int flag);
@@ -18,14 +18,14 @@ int Ov002_ResolveLightforceSword(struct Obj *p) {
     struct Node *node;
     unsigned char kind;
     if (p->skip) return 0;
-    switch (data_ov002_022ce288.state) {
+    switch (gOv002_Chain.state) {
     case 0x80:
-        if (data_ov002_022cf16c.players[(1 - p->side) & 1].handCount == 0) return 0;
+        if (gOv002_Duel.players[(1 - p->side) & 1].handCount == 0) return 0;
         Ov002_RequestRandomHandChoice(1 - p->side, 0);
         return 0x7f;
     case 0x7f:
-        node = Ov002_GetCardWord(1 - p->side, HAND, data_ov002_022cf16c.replyValues[0]);
-        kind = (data_ov002_022cf16c.turnPlayer == p->side) + 6;
+        node = Ov002_GetCardWord(1 - p->side, HAND, gOv002_Duel.replyValues[0]);
+        kind = (gOv002_Duel.turnPlayer == p->side) + 6;
         Ov002_AddPlayerEffect((1 - p->side), p->id, (u16)((kind << 4) | 1), (u16)(node->sub * 2 + node->flag));
         Ov002_QueueRemoveFromPlayByHandCopy(1 - p->side, node, 0x81);
         return 0;

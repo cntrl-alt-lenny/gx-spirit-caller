@@ -1,122 +1,83 @@
-/* func_02047510: set up the friends match, like the SDK's DWC_InitFriendsMatch:
- * clears the state, starts the login, friend, match and transport parts and
- * copies the game name and its secret key, 255 characters at most. */
-typedef struct Obj020624cc Obj020624cc;
+/* func_02047510: set up everything the online part needs, in the caller's memory: the session and
+ * its parts for login, friends, match and transfers. The game name and its secret key are copied,
+ * 255 characters at most. */
+#include "../game/dwc_session.h"
+#include "game/friend.h"
 
-typedef struct {
-    char pad0[0x24];
-    int gameCode;
-} UserData;
+enum { DEFAULT_BUFFER_SIZE = 0x2000, TEXT_SIZE = 0x100 };
 
-/* The events of a connection between two consoles. */
-typedef struct {
-    void (*connected)(Obj020624cc *, int);
-    void (*received)(void *);
-    void (*closed)(void *, int);
-    void (*ping)(void *);
-} Callbacks;
+extern char data_0219e448[];        /* the game name */
+extern char data_0219e548[];        /* the secret key */
 
-typedef struct {
-    int unk0;
-    Callbacks callbacks;
-    int sendBufferSize;
-    int receiveBufferSize;
-    void *connection;
-    UserData *user;
-    int state;
-    int oldState;
-    unsigned char selection;
-    unsigned char unk2d;
-    unsigned short name[26];
-    int current;
-    char *gameName;
-    char *secretKey;
-    void (*loginHandler)(int, int, int);
-    int loginArg;
-    void (*unk78Handler)(void *, void *, int);
-    int unk78Arg;
-    void (*handler)(int, int, int);
-    int handlerArg;
-    void (*wideHandler)(int, int, int, int, int, int);
-    int wideArg;
-    int unk90;
-    int unk94;
-    /* The states of the four parts. */
-    char login[0x260];
-    char friends[0x5c];
-    char match[0x47c];
-    char transport[0x614];
-} Context;
-
-extern Context *gDwcControl;
-extern char data_0219e448[];     /* the game name */
-extern char data_0219e548[];     /* the secret key */
-
-extern void func_0204524c(void);
-extern void func_02045c58(void *p);
-extern void func_02045c64(void *p, int a);
-extern void func_02045fe0(void *p);
-extern void func_02046384(int a0, int a1);
-extern void func_02046788(void);
-extern void func_02048208(void *login, int user, int connection, int productId,
-                          int gameCode, int name, int handler, int arg);
-extern void func_020494e0(void *friends, int connection, int name, int friendList,
-                          int friendCount);
-extern void func_02050158(Obj020624cc *obj, int action);
-extern void func_0205172c(void *match, int connection, int socket, int callbacks,
-                          int gameName, int secretKey, int friendList, int friendCount);
-extern void func_02052600(void *a0);
+extern void Dwc_ClearError(void);
+extern void Dwc_HandlePing(struct Gt2Connection *connection, int latency);
+extern void Dwc_HandlePeerDisconnect(struct Gt2Connection *connection, int reason);       /* a connection has closed */
+extern void Dwc_HandleReceived(struct Gt2Connection *connection, void *data, int size, int isReliable);
+extern void Dwc_OnLoginDone(int error, int profileId, int unused);
+extern void Dwc_ClearConnections(void);
+extern void DwcLogin_InitLogin(DwcLoginWork *login, DwcUserData *userData, GpConnection **gp,
+                               int productId, unsigned int gameCode, unsigned short *playerName,
+                               DwcLoginCallback callback, int arg);
+extern void DwcFriends_InitWork(DwcFriendsWork *work, GpConnection **gp, unsigned short *playerName,
+                          DwcRecord *friends, int friendCount);
+extern void DwcMatch_HandleOutgoingConnection(struct Gt2Connection *connection, int result, void *message, int size);
+extern void DwcMatch_InitWork(void *memory, void *gpConnection, void **socket,
+                              void *connectionCallbacks, const char *gameName,
+                              const char *secretKey, const FriendKey *friendList, int friendCount);
+extern void DwcData_InitTransfers(void *transfers);
 extern void func_02094688(const void *src, void *dst, unsigned int n);
 extern int func_020aace8(const char *s);
 
-void func_02047510(Context *ctx, UserData *user, int productId, const char *gameName,
-                   const char *secretKey, int sendBufferSize, int receiveBufferSize,
-                   int friendList, int friendCount) {
-    unsigned int len;
+void func_02047510(DwcSession *session, DwcUserData *userData, int productId,
+                   const char *gameName, const char *secretKey, int sendBufferSize,
+                   int receiveBufferSize, DwcRecord *friends, int friendCount) {
+    unsigned int length;
 
-    gDwcControl = ctx;
-    func_0204524c();
-    gDwcControl->unk0 = 0;
-    gDwcControl->callbacks.connected = func_02050158;
-    gDwcControl->callbacks.received = func_02045fe0;
-    gDwcControl->callbacks.closed = func_02045c64;
-    gDwcControl->callbacks.ping = func_02045c58;
-    gDwcControl->sendBufferSize = sendBufferSize ? sendBufferSize : 0x2000;
-    gDwcControl->receiveBufferSize = receiveBufferSize ? receiveBufferSize : 0x2000;
-    gDwcControl->connection = 0;
-    gDwcControl->user = user;
-    gDwcControl->state = 0;
-    gDwcControl->oldState = 0;
-    gDwcControl->selection = 0;
-    gDwcControl->unk2d = 0;
-    gDwcControl->current = 0;
+    gDwcControl = session;
+    Dwc_ClearError();
+    gDwcControl->socket = 0;
+    gDwcControl->callbacks.connected = DwcMatch_HandleOutgoingConnection;
+    gDwcControl->callbacks.received = Dwc_HandleReceived;
+    gDwcControl->callbacks.closed = Dwc_HandlePeerDisconnect;
+    gDwcControl->callbacks.ping = Dwc_HandlePing;
+    gDwcControl->sendBufferSize = sendBufferSize ? sendBufferSize : DEFAULT_BUFFER_SIZE;
+    gDwcControl->receiveBufferSize = receiveBufferSize ? receiveBufferSize : DEFAULT_BUFFER_SIZE;
+    gDwcControl->gp = 0;
+    gDwcControl->userData = userData;
+    gDwcControl->state = DWC_SESSION_IDLE;
+    gDwcControl->previousState = DWC_SESSION_IDLE;
+    gDwcControl->playerId = 0;
+    gDwcControl->isClosing = 0;
+    gDwcControl->profileId = 0;
     gDwcControl->gameName = data_0219e448;
     gDwcControl->secretKey = data_0219e548;
-    gDwcControl->loginHandler = 0;
+    gDwcControl->loginCallback = 0;
     gDwcControl->loginArg = 0;
-    gDwcControl->unk78Handler = 0;
-    gDwcControl->unk78Arg = 0;
-    gDwcControl->handler = 0;
-    gDwcControl->handlerArg = 0;
-    gDwcControl->wideHandler = 0;
-    gDwcControl->wideArg = 0;
-    gDwcControl->unk90 = 0;
-    gDwcControl->unk94 = 0;
+    gDwcControl->updateCallback = 0;
+    gDwcControl->updateArg = 0;
+    gDwcControl->matchCallback = 0;
+    gDwcControl->matchArg = 0;
+    gDwcControl->friendMatchCallback = 0;
+    gDwcControl->friendMatchArg = 0;
+    gDwcControl->closedCallback = 0;
+    gDwcControl->closedArg = 0;
 
-    func_02046788();
-    func_02048208(gDwcControl->login, (int)user, (int)&gDwcControl->connection, productId,
-                  user->gameCode, (int)gDwcControl->name, (int)func_02046384, 0);
-    func_020494e0(gDwcControl->friends, (int)&gDwcControl->connection,
-                  (int)gDwcControl->name, friendList, friendCount);
-    func_0205172c(gDwcControl->match, (int)&gDwcControl->connection,
-                  (int)gDwcControl, (int)&gDwcControl->callbacks,
-                  (int)data_0219e448, (int)data_0219e548, friendList, friendCount);
-    func_02052600(gDwcControl->transport);
+    Dwc_ClearConnections();
+    DwcLogin_InitLogin(&gDwcControl->login, userData, &gDwcControl->gp, productId,
+                       userData->gameCode, gDwcControl->playerName, Dwc_OnLoginDone, 0);
+    DwcFriends_InitWork(&gDwcControl->friends, &gDwcControl->gp, gDwcControl->playerName, friends,
+                  friendCount);
+    DwcMatch_InitWork(&gDwcControl->match, &gDwcControl->gp, &gDwcControl->socket,
+                      &gDwcControl->callbacks, data_0219e448, data_0219e548,
+                      (const FriendKey *)friends, friendCount);
+    DwcData_InitTransfers(gDwcControl->transfers);
 
-    len = (unsigned int)func_020aace8(gameName) >= 0x100 ? 0xff : func_020aace8(gameName);
-    func_02094688(gameName, data_0219e448, len);
-    data_0219e448[len] = 0;
-    len = (unsigned int)func_020aace8(secretKey) >= 0x100 ? 0xff : func_020aace8(secretKey);
-    func_02094688(secretKey, data_0219e548, len);
-    data_0219e548[len] = 0;
+    length = (unsigned int)func_020aace8(gameName) >= TEXT_SIZE ? TEXT_SIZE - 1
+                                                                : func_020aace8(gameName);
+    func_02094688(gameName, data_0219e448, length);
+    data_0219e448[length] = 0;
+    length = (unsigned int)func_020aace8(secretKey) >= TEXT_SIZE ? TEXT_SIZE - 1
+                                                                 : func_020aace8(secretKey);
+    func_02094688(secretKey, data_0219e548, length);
+    data_0219e548[length] = 0;
 }

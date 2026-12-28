@@ -22,7 +22,7 @@ typedef struct {
 } ClearSave;                        /* 0x18 bytes */
 extern ClearSave gOv006_ClearSave;
 /* gOv006_ClearSave.request; as a Request the code of the original does not come out. */
-extern int data_ov006_0224f278[];
+extern int gOv006_ClearSave_Request[];
 extern SceneStep gOv006_ClearSaveSteps[];
 
 extern int Save_Write(void);                 /* saves the game; returns 1 without an error */
@@ -86,7 +86,7 @@ int Ov006_DrawClearSaveScripts(void) {
 }
 
 int Ov006_OpenClearSaveDialog(void) {
-    Request *request = (Request *)data_ov006_0224f278;
+    Request *request = (Request *)gOv006_ClearSave_Request;
 
     Ov006_InitClearSaveScreens(1);
     Ov006_InitDialog(&gOv006_Dialog);
@@ -106,7 +106,7 @@ int Ov006_CloseClearSaveDialog(void) {
 /* One frame. In the questions the first button, 0, saves; anything else leaves. */
 int Ov006_UpdateClearSaveDialog(void) {
     Dialog *dialog = &gOv006_Dialog;
-    Request *request = (Request *)data_ov006_0224f278;
+    Request *request = (Request *)gOv006_ClearSave_Request;
     int done = 0;
 
     if (request->kind != REQUEST_NONE) {
@@ -160,7 +160,7 @@ int Ov006_RunClearSaveRequest(void) {
     Request *request = &copy;
     int kind;
 
-    Copy32(data_ov006_0224f278, request, sizeof(Request));
+    Copy32(gOv006_ClearSave_Request, request, sizeof(Request));
     kind = *(volatile int *)&request->kind;     /* volatile: read before the request is cleared */
     gOv006_ClearSave.request.kind = REQUEST_NONE;
     gOv006_ClearSave.request.dialog = 0;

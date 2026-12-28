@@ -16,7 +16,7 @@ struct F0220b0f8_Self {
     struct F0220b0f8_F2 f2;
 };
 
-extern int Ov002_CountFreeMonsterZonesFor(struct F0220b0f8_Self *self, unsigned int v);
+extern int Ov002_CountFreeMonsterZonesFor(const void *unusedEffect, int player);
 
 int Ov002_CanActivateShiensSpy(struct F0220b0f8_Self *self) {
     return Ov002_CountFreeMonsterZonesFor(self, 1 - self->f2.bit0) != 0;

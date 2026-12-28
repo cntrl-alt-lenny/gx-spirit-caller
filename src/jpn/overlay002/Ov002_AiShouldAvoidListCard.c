@@ -2,7 +2,7 @@
 #include "game/ov002_ai_cards.h"
 
 extern int Card_IsFusion(int id);
-extern int Ov002_CountFaceUpSlotMatches(int self, int cardId);
+extern int Ov002_CountFaceUpSlotMatches(int player, int cardId);
 
 int Ov002_AiShouldAvoidListCard(int effectId, int index) {
     switch (effectId) {

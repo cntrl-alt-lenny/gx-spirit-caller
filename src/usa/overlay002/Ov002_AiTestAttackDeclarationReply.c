@@ -2,13 +2,11 @@
 #include "../game/ov002_ai.h"
 #include "game/ov002_ai_cards.h"
 
-typedef struct { u16 f0; u16 flag0:1; u16 field:5; u16 :10; } Card021c1e44;
-
 struct Field { u16 value; char pad[18]; };
 struct Rows { struct Field cards[12]; char pad[1912]; };
 struct Count { unsigned value; char pad[2148]; };
-extern struct Count data_ov002_022cf098[], data_ov002_022cf1a8[];
-extern struct Rows data_ov002_022cf0c2[];
+extern struct Count gOv002_HandCounts[], gOv002_Duel_PlayerFlags[];
+extern struct Rows gOv002_Duel_BattlePosition[];
 extern unsigned int Card_GetLevel(int id);
 extern int Card_GetAttack(int id);
 extern int Card_IsFusion(int id);
@@ -19,19 +17,19 @@ extern Ov002CardWord *Ov002_GetChosenListCard(void);
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
 extern int Ov002_CountSlotMatches(int self, int id);
-extern int Ov002_CountMonsters(int arg0);
+extern int Ov002_CountMonsters(int player);
 extern int Ov002_CountFaceUpMonstersWhere(int player, int (*fn)(int));
 extern int Ov002_CountMonstersWithFilters(int side, int x, int y);
 extern int Ov002_CountSpellsAndTraps(int a);
-extern int func_ov002_021c1d64(Card021c1e44 *a0, int a1, int a2);
-extern int Ov002_CountInHandAtOrAboveLevel(int arg0, int arg1);
+extern int Ov002_IsSlotUnaffectedByEffect(Ov002Effect *effect, int player, int slot);
+extern int Ov002_CountInHandAtOrAboveLevel(int player, int level);
 extern int Ov002_GetSlotAttack(int a, int b), Ov002_GetSlotDefense(int a, int b);
 extern int Ov002_GetSlotLevel(int player, int slot);
-extern int Ov002_FindExtremeMonsterStat(unsigned short *p, unsigned short *out);
+extern int Ov002_FindExtremeMonsterStat(Ov002Effect *effect, unsigned short *out);
 /* This dispatcher forwards the integer player to its handler. */
 extern int Ov002_CountListableCards(int player, int card, int filter);
-extern int Ov002_EffectFitsSlot(int effect, int player, int slot);
-extern int Ov002_CountFittingSlotsOf(int effect, int player);
+extern int Ov002_EffectFitsSlot(Ov002Effect *effect, int player, int slot);
+extern int Ov002_CountFittingSlotsOf(Ov002Effect *effect, int player);
 extern int Ov002_AiGetHighestEligibleAttack(int player, int skipSlot, int mode);
 extern int Ov002_AiRateLifeGain(int player);
 extern int Ov002_AiChooseOneListCard(int player, int effectId, int filter);
@@ -39,12 +37,12 @@ extern int Ov002_AiCompareBoards(int player);
 extern int Ov002_AiGetHighestPositionStat(int player);
 extern int Ov002_AiGetBestMonsterStat(int viewer, int player, int skipSlot, int useAttack,
         int useDefence);
-extern int func_ov002_0228c350(int player);
+extern int Ov002_AiAtRiskOfLethalAttack(int player);
 extern int Ov002_AiHasListableCards(Ov002Effect *effect, Ov002Effect *previous);
 #define LIFE(p) DUEL.players[(p) & 1].lifePoints
 #define ID(p, i) SLOT(p, i).card.id
-#define POSITION_AT(p, i) data_ov002_022cf0c2[(p)&1].cards[i].value
-#define FACE_UP_AT(p, i) ((struct Rows *)data_ov002_022cf0c4)[(p) & 1].cards[i].value
+#define POSITION_AT(p, i) gOv002_Duel_BattlePosition[(p)&1].cards[i].value
+#define FACE_UP_AT(p, i) ((struct Rows *)gOv002_Duel_SlotActive)[(p) & 1].cards[i].value
 
 int Ov002_AiTestAttackDeclarationReply(Ov002Effect *effect, Ov002Effect *previous) {
     int side, targetSlot, attack, player, defense, direct, attackerSlot, target;
@@ -64,10 +62,10 @@ int Ov002_AiTestAttackDeclarationReply(Ov002Effect *effect, Ov002Effect *previou
                 targetSlot) : Ov002_GetSlotAttack(target, targetSlot);
         switch (effect->id) {
         case WIDESPREAD_RUIN:
-            if (Ov002_FindExtremeMonsterStat((u16 *)effect, &buf) < 0) {
+            if (Ov002_FindExtremeMonsterStat(effect, &buf) < 0) {
                 return 0;
             }
-            if (func_ov002_021c1d64((Card021c1e44 *)effect, buf & 255, (buf >> 8) & 255) != 0) {
+            if (Ov002_IsSlotUnaffectedByEffect(effect, buf & 255, (buf >> 8) & 255) != 0) {
                 return 0;
             }
             return player == 1 - effect->player;
@@ -173,7 +171,7 @@ int Ov002_AiTestAttackDeclarationReply(Ov002Effect *effect, Ov002Effect *previou
                     Ov002_CountMonstersWithFilters(1 - side, 1, 1);
                     return 1;
                 }
-                if (func_ov002_0228c350(side) != 0) {
+                if (Ov002_AiAtRiskOfLethalAttack(side) != 0) {
                     return 1;
                 }
             }
@@ -369,7 +367,7 @@ int Ov002_AiTestAttackDeclarationReply(Ov002Effect *effect, Ov002Effect *previou
                         return 1;
                     }
                     if (Ov002_CountSlotMatches(side, ULTIMATE_OFFERING) != 0) {
-                        for (i = 0; i < data_ov002_022cf098[effect->player & 1].value; i++) {
+                        for (i = 0; i < gOv002_HandCounts[effect->player & 1].value; i++) {
                             switch (DUEL.players[effect->player & 1].hand[i].id) {
                             case OBELISK_THE_TORMENTOR:
                             case SLIFER_THE_SKY_DRAGON:
@@ -416,7 +414,7 @@ int Ov002_AiTestAttackDeclarationReply(Ov002Effect *effect, Ov002Effect *previou
         }
         case HERO_RING:
             if (!direct && player == 1 - side) {
-                if (Ov002_EffectFitsSlot((int)effect, target, defense) == 0) {
+                if (Ov002_EffectFitsSlot(effect, target, defense) == 0) {
                     return 0;
                 }
                 return attack >= 1900;
@@ -450,7 +448,7 @@ int Ov002_AiTestAttackDeclarationReply(Ov002Effect *effect, Ov002Effect *previou
             break;
         case GRAND_CONVERGENCE:
             if (player == 1 - side) {
-                if ((data_ov002_022cf1a8[(1 - side) & 1].value >> 17 & 1) == 0) {
+                if ((gOv002_Duel_PlayerFlags[(1 - side) & 1].value >> 17 & 1) == 0) {
                     return 0;
                 }
                 if (Ov002_AiCompareBoards(side) < 0) {
@@ -473,7 +471,7 @@ int Ov002_AiTestAttackDeclarationReply(Ov002Effect *effect, Ov002Effect *previou
             }
             return 0;
         case JUSTI_BREAK:
-            return Ov002_CountFittingSlotsOf((int)effect, 1 - effect->player) > 0;
+            return Ov002_CountFittingSlotsOf(effect, 1 - effect->player) > 0;
         case EDGE_HAMMER:
             if (player == 1 - side) {
                 if (Ov002_GetSlotCardId(target, targetSlot) == ELEMENTAL_HERO_BLADEDGE && !direct) {

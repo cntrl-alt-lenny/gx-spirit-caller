@@ -11,8 +11,7 @@ struct F021f650c_Self {
     struct F021f650c_F2 f2;
 };
 
-extern void Ov002_RequestDiscardAsCost(unsigned int player, unsigned int count,
-        unsigned int monstersOnly, unsigned int spellsOnly);
+extern void Ov002_RequestDiscardAsCost(int player, int count, int monstersOnly, int spellsOnly);
 
 int Ov002_StartReturnOfTheDoomed(struct F021f650c_Self *self) {
     if (self->f2.tag6 != 0x23) {

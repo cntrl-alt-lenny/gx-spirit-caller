@@ -102,7 +102,7 @@ src/overlay000/func_ov000_021aaeb8.c:
 
 
 
-src/overlay000/func_ov000_021aaec4.c:
+src/overlay000/Ov000_ResetOwnerAndFreePath.c:
     complete
     .text start:0x021aaec4 end:0x021aaee4
 

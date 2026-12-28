@@ -13,7 +13,10 @@ enum {
     SLOT_SET_THIS_TURN = 0x100000
 };
 
-#define DUEL data_ov002_022cf16c
+/* A bit of slots[PLAYER_EFFECTS].flags: this turn's Normal Summon or Set is used. */
+#define PLAYER_SUMMON_USED_BIT 17
+
+#define DUEL gOv002_Duel
 #define SLOT(p, s) (DUEL.players[(p) & 1].slots[s])
 #define COPY(word) ((word).index * 2 + (word).player)
 #define COPY_AT(entry) COPY(*(entry))

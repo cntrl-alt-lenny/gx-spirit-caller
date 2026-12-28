@@ -1,27 +1,27 @@
-extern unsigned char data_0219f182[];
-extern unsigned int data_0219ee20;
-extern unsigned int data_0219ee0c;
+extern unsigned char gDhcpSendBuffer[];
+extern unsigned int gDhcpRequestedIpAddress;
+extern unsigned int gDhcpServerAddress;
 extern unsigned char *dhcp_setcommon(unsigned char *buf, int type, unsigned int *out);
 extern int pad_mem(int value, unsigned minimum, int dst, unsigned used);
 extern unsigned int CPS_SocWrite(int data, int size);
 
 unsigned int dhcp_send_request(int arg) {
-    unsigned char *buf = data_0219f182;
+    unsigned char *buf = gDhcpSendBuffer;
     unsigned int len;
     unsigned char *p = dhcp_setcommon(buf, 3, &len);
     if (arg == 0) {
         p[0] = 0x32;
         p[1] = 4;
-        p[2] = (unsigned short)(data_0219ee20 >> 16) >> 8;
-        p[3] = data_0219ee20 >> 16;
-        p[4] = (unsigned short)data_0219ee20 >> 8;
-        p[5] = data_0219ee20;
+        p[2] = (unsigned short)(gDhcpRequestedIpAddress >> 16) >> 8;
+        p[3] = gDhcpRequestedIpAddress >> 16;
+        p[4] = (unsigned short)gDhcpRequestedIpAddress >> 8;
+        p[5] = gDhcpRequestedIpAddress;
         p[6] = 0x36;
         p[7] = 4;
-        p[8] = (unsigned short)(data_0219ee0c >> 16) >> 8;
-        p[9] = data_0219ee0c >> 16;
-        p[10] = (unsigned short)data_0219ee0c >> 8;
-        p[11] = data_0219ee0c;
+        p[8] = (unsigned short)(gDhcpServerAddress >> 16) >> 8;
+        p[9] = gDhcpServerAddress >> 16;
+        p[10] = (unsigned short)gDhcpServerAddress >> 8;
+        p[11] = gDhcpServerAddress;
         p += 12;
     }
     *p = 0xff;

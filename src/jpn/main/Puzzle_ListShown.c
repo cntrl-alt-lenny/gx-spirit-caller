@@ -1,37 +1,24 @@
-/* The low half identifies the puzzle. The high half gates it by school level. */
+#include "../game/ov005_core.h"
 #include "../game/save_io.h"
 #include <nitro/mi.h>
 
-typedef struct TreeItem {
-    int unk0;
-    int next;
-    int unk8;
-    int locked;
-    int requirement;
-    int unk14;
-    int unk18;
-} TreeItem;
+/* A part of gSave, which the original addresses by a label of its own. */
+extern struct {
+    char pad00[0x62];
+    u16 level;
+} data_0210585c;
 
-typedef struct ItemTree {
-    int unk0;
-    unsigned int count;
-    int unk8;
-    TreeItem entries[1];
-} ItemTree;
+/* shown[word], as a byte offset: the plain form does not match. */
+#define SHOWN(word) (*(int *)((char *)shown + (word) * 4))
 
-typedef struct State {
-    char pad0[0x62];
-    unsigned short level;
-} State;
-
-extern unsigned int data_02106714[];
-extern State data_0210585c;
-
-void Puzzle_ListShown(int *shown) {
+/* Fills in which duel puzzles are in the list: those of the saved game, and those for which the
+ * player's level is high enough now. TreeItem.group has the number of the puzzle in its lower half
+ * and one less than the level it needs in the upper one; with 0 it needs none. */
+void Puzzle_ListShown(u32 *shown) {
     Save *save = &gSave;
-    ItemTree *tree;
+    TreeFile *tree;
     int i;
-    TreeItem *entry;
+    TreeItem *item;
     int ready;
     int level;
     int id;
@@ -39,22 +26,21 @@ void Puzzle_ListShown(int *shown) {
     int word;
 
     tree = File_Load(SAVE_GLOBALS.puzzle.path, 4, 0);
-    Copy32(data_02106714, shown, sizeof(gSave.puzzlesShown));
-    entry = tree->entries + 1;
-    for (i = 1; i <= tree->count; i++) {
-        id = (unsigned short)entry->requirement;
-        level = (unsigned short)(entry->requirement >> 16);
+    Copy32(gSave.puzzlesShown, shown, sizeof(gSave.puzzlesShown));
+    item = &tree->root + 1;
+    for (i = 1; i <= (u32)tree->count; i++) {
+        id = (u16)item->group;
+        level = (u16)(item->group >> 16);
         ready = 0;
         word = id >> 5;
         bit = 1 << (id & 31);
-        if (entry->locked == 0) {
+        if (item->children == 0) {
             if (save->puzzlesShown[word] & bit) {
-                entry++;
+                item++;
                 continue;
             }
-            /* shown[word] as a byte offset: the indexed form does not match. */
-            if (*(int *)((char *)shown + word * 4) & bit) {
-                entry++;
+            if (SHOWN(word) & bit) {
+                item++;
                 continue;
             }
             switch (level) {
@@ -68,10 +54,10 @@ void Puzzle_ListShown(int *shown) {
                 break;
             }
             if (ready == 1) {
-                *(int *)((char *)shown + word * 4) |= bit;
+                SHOWN(word) |= bit;
             }
         }
-        entry++;
+        item++;
     }
     Task_Invoke(tree);
 }

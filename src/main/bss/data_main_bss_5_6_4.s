@@ -9,54 +9,54 @@
 
         .bss
 
-        .global data_021a674c
-data_021a674c:
+        .global gSndFreeCommands
+gSndFreeCommands:
         .space 0x4
-        .global data_021a6750
-data_021a6750:
+        .global gSndFinishedCommandTag
+gSndFinishedCommandTag:
         .space 0x4
-        .global data_021a6754
-data_021a6754:
+        .global gSndPendingCommandHead
+gSndPendingCommandHead:
         .space 0x4
-        .global data_021a6758
-data_021a6758:
+        .global gSndCommandListTail
+gSndCommandListTail:
         .space 0x4
-        .global data_021a675c
-data_021a675c:
+        .global gSndFreeCommandTail
+gSndFreeCommandTail:
         .space 0x4
-        .global data_021a6760
-data_021a6760:
+        .global gSNDi_ReplyReadIndex
+gSNDi_ReplyReadIndex:
         .space 0x4
-        .global data_021a6764
-data_021a6764:
+        .global gSndSentListWriteIndex
+gSndSentListWriteIndex:
         .space 0x4
-        .global data_021a6768
-data_021a6768:
+        .global gSndWaitingCommandListCount
+gSndWaitingCommandListCount:
         .space 0x4
-        .global data_021a676c
-data_021a676c:
+        .global gSndCurrentCommandTag
+gSndCurrentCommandTag:
         .space 0x4
-        .global data_021a6770
-data_021a6770:
+        .global gSndFlushedCommands
+gSndFlushedCommands:
         .space 0x30
-        .global data_021a67a0
-data_021a67a0:
+        .global gSndSharedWorkBuffer
+gSndSharedWorkBuffer:
         .space 0x280
-        .global data_021a6a20
-data_021a6a20:
+        .global gSndCommandPool
+gSndCommandPool:
         .space 0x1000
         .global data_021a7a20
 data_021a7a20:
         .space 0x7e8
-        .global data_021a8208
-data_021a8208:
+        .global gSndCommandPool_Last
+gSndCommandPool_Last:
         .space 0x18
-        .global data_021a8220
-data_021a8220:
+        .global gSNDi_AlarmHandlers
+gSNDi_AlarmHandlers:
         .space 0x60
-        .global data_021a8280
-data_021a8280:
+        .global gSndSharedWork
+gSndSharedWork:
         .space 0x4
-        .global data_021a8284
-data_021a8284:
+        .global gPxiFifoInitialised
+gPxiFifoInitialised:
         .space 0x4

@@ -1,34 +1,24 @@
-/* ForceStopStrm: if a0's bit1 flag is set, run a small teardown sequence
- * (unmask/mask helper, two address-of calls, clear bit1, then a
- * result/dispatch/consume triple) before unconditionally calling
- * ShutdownStrm(a0). */
-
 #include <nitro/snd.h>
+#include "game/library_objects.h"
 
-extern void SND_StopTimer(int channels, int capture, unsigned int alarms, int zero2);
-extern void func_0209a80c(void *p);
-extern void func_0209a7f4(void *p);
-extern void ShutdownStrm(void *a0);
+extern void SND_StopTimer(int channels, int captures, unsigned int alarms, int flags);
+extern void Pm_RemoveSleepCallback(SndSleepCallback *callback);
+extern void Pm_RemoveWakeCallback(SndSleepCallback *callback);
+extern void ShutdownStrm(SndStrm *strm);
 
-typedef struct {
-    unsigned char _pad_00[0x24];
-    int flags;
-    unsigned char _pad_28[0x18];
-    int field_40;
-    int field_44;
-} Obj_020881b0_t;
+/* Stops the stream if it is started, then takes it off the list of set up streams. */
+void ForceStopStrm(SndStrm *strm) {
+    if ((int)(strm->flags << 30) >> 31) { /* SND_STRM_STARTED */
+        int alarms = 1 << strm->alarmNo;
+        int tag;
 
-void ForceStopStrm(Obj_020881b0_t *stream) {
-    if ((int)(stream->flags << 30) >> 31) {
-        int mask = 1 << stream->field_40;
-        int result;
-        SND_StopTimer(stream->field_44, 0, mask, 0);
-        func_0209a80c((char *)stream + 0x8);
-        func_0209a7f4((char *)stream + 0x14);
-        stream->flags &= ~2;
-        result = SND_GetCurrentCommandTag();
+        SND_StopTimer(strm->channelMask, 0, alarms, 0);
+        Pm_RemoveSleepCallback(&strm->sleep);
+        Pm_RemoveWakeCallback(&strm->wake);
+        strm->flags &= ~SND_STRM_STARTED;
+        tag = SND_GetCurrentCommandTag();
         SND_FlushCommand(1);
-        SND_WaitForCommandProc(result);
+        SND_WaitForCommandProc(tag);
     }
-    ShutdownStrm(stream);
+    ShutdownStrm(strm);
 }

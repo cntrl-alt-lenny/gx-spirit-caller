@@ -1,37 +1,27 @@
-#include "ov002_core.h"
+#include "../game/ov002_effect_steps.h"
 
-struct Self02243508 {
-    u16 f0;
-    u16 b0 : 1;
-    u16 _pad1 : 15;
-    u16 _f4;
-    u16 f6;
-};
+/* The first two targets must be different opposing cards, the third an own card.
+ * Ov002_StoreFieldTargetCopy counts the stored targets in unk7. */
+int Ov002_FitsTwoOpposingThenOwn(Ov002Effect *effect, int player, int slot) {
+    int storedTargets;
 
-extern int Ov002_EffectFitsSlot(void *effect, int player, int slot);
-
-int Ov002_FitsTwoOpposingThenOwn(struct Self02243508 *self, int arg1, int arg2) {
-    int hb;
-
-    if (Ov002_EffectFitsSlot(self, arg1, arg2) == 0) {
+    if (Ov002_EffectFitsSlot(effect, player, slot) == 0) {
         return 0;
     }
-
-    hb = ((unsigned int)self->f6 << 16) >> 24;
-
-    switch (hb) {
+    storedTargets = effect->unk7;
+    switch (storedTargets) {
     case 2:
-        return arg1 == self->b0;
-    case 1:
-        {
-            u16 packed = (u8)arg1 | ((u16)(u8)arg2 << 8);
-            if (Ov002_GetTargetSlot((struct node *)self, 0) == packed) {
-                return 0;
-            }
+        return player == effect->player;
+    case 1: {
+        u16 location = (u8)player | ((u16)(u8)slot << 8);
+
+        if (Ov002_GetTargetSlot(effect, 0) == location) {
+            return 0;
         }
+    }
         /* fallthrough */
     case 0:
-        if (self->b0 != arg1) {
+        if (effect->player != player) {
             return 1;
         }
         break;

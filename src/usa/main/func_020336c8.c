@@ -1,18 +1,17 @@
-typedef struct {
-    char          _pad[0xeac];
-    unsigned int  flags;
-} obj_02033718_t;
+#include "../game/wifi_session.h"
 
-extern void func_02032988(void);
-extern void func_02032a70(void);
-extern int func_02046eb8(int a, int b, void (*f1)(void), obj_02033718_t *o1,
-                         void (*f2)(void), obj_02033718_t *o2);
+extern int Wifi_EvaluateCandidate(int serverIndex, void *arg);
+extern void Wifi_OnSearchDone(int error, int isCancelled, int arg);
+extern int Dwc_SearchForOpponent(int playerCount, const char *filter, DwcMatchCallback callback,
+                                 int arg, DwcEvaluateCallback rateCallback, void *rateArg);
 
-int func_020336c8(obj_02033718_t *o, int a, int b) {
-    o->flags &= ~0x2000;
-    o->flags &= ~0x1000;
-    o->flags &= ~0x4000;
-    o->flags &= ~0x10000;
-    o->flags &= ~0x40000;
-    return func_02046eb8(a, b, func_02032a70, o, func_02032988, o);
+/* Looks for strangers to play with. Returns 0 if that cannot start now. */
+int Wifi_SearchForOpponent(WifiSession *session, int playerCount, const char *filter) {
+    session->flags &= ~SESSION_MATCH_FOUND;
+    session->flags &= ~SESSION_MATCH_ENDED;
+    session->flags &= ~SESSION_SELF_CANCELLED;
+    session->flags &= ~SESSION_LEAVING_MATCH;
+    session->flags &= ~SESSION_CLOSE_MATCH;
+    return Dwc_SearchForOpponent(playerCount, filter, Wifi_OnSearchDone, (int)session,
+                                 Wifi_EvaluateCandidate, session);
 }

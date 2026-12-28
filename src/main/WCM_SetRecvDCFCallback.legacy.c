@@ -5,10 +5,10 @@ typedef struct {
     int  f_28;
 } state_021a0890_t;
 
-extern state_021a0890_t data_021a0890;
+extern state_021a0890_t gWcmCpsifWork;
 
 void WCM_SetRecvDCFCallback(int callback) {
     int saved = OS_DisableIrq();
-    data_021a0890.f_28 = callback;
+    gWcmCpsifWork.f_28 = callback;
     OS_RestoreIrq(saved);
 }

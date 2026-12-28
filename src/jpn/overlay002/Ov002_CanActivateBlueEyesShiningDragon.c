@@ -1,44 +1,33 @@
 #include "ov002_core.h"
-
-struct EcSelf {
-    u16 f0;
-    u16 b0 : 1;
-    u16 p5 : 5;
-};
-
-struct Arg1 {
-    u16 f0;
-    char _pad[4];
-    u16 f6 : 8;
-};
+#include "../game/ov002_effect.h"
 
 extern int IsValue12D3Or147E(int card);
 extern int Card_IsMonster(int id);
 
-int Ov002_CanActivateBlueEyesShiningDragon(struct EcSelf *self, struct Arg1 *arg1) {
+int Ov002_CanActivateBlueEyesShiningDragon(Ov002Effect *self, Ov002Effect *arg1) {
     int i;
     int count;
 
     if (!arg1)
         return 0;
 
-    if (IsValue12D3Or147E(arg1->f0) != 0)
+    if (IsValue12D3Or147E(arg1->id) != 0)
         return 0;
 
-    Card_IsMonster(arg1->f0);
+    Card_IsMonster(arg1->id);
 
     i = 0;
-    count = arg1->f6;
+    count = arg1->targetCount;
     if (count <= 0)
         goto fail;
 
     do {
-        int result = Ov002_GetTargetSlot((struct node *)arg1, i);
-        unsigned short packed = (unsigned short)((self->b0 & 0xff) | ((unsigned char)self->p5 << 8));
+        int result = Ov002_GetTargetSlot(arg1, i);
+        unsigned short packed = (unsigned short)((self->player & 0xff) | ((unsigned char)self->slot << 8));
         if (result == packed)
             return 1;
         i++;
-    } while (i < arg1->f6);
+    } while (i < arg1->targetCount);
 
 fail:
     return 0;

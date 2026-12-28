@@ -1,7 +1,7 @@
 #include "../game/ov002_chain.h"
 #include "../game/ov002_turn.h"
 
-extern int Ov002_RunEffectChoice(void *effect, int previous);
+extern int Ov002_RunEffectChoice(Ov002Effect *effect, Ov002Effect *previous);
 extern void Ov002_SendLinkMessage(int message, int header, void *payload, int bytes);
 
 int Ov002_AnswerLinkChooseTargetsRequest(void) {
@@ -12,21 +12,21 @@ int Ov002_AnswerLinkChooseTargetsRequest(void) {
     if (previous && previous->id == 0) {
         previous = 0;
     }
-    switch (data_ov002_022cdb88.second.choose) {
+    switch (gOv002_LinkState.second.choose) {
     case 0: {
-        unsigned short next = data_ov002_022cdb88.second.choose + 1;
+        unsigned short next = gOv002_LinkState.second.choose + 1;
         EFFECTS.choiceState = 0;
         EFFECTS.handlerState = 0;
-        data_ov002_022cdb88.second.choose = next;
+        gOv002_LinkState.second.choose = next;
     }
     case 1: {
         int result;
         EFFECTS.effect = current;
-        result = Ov002_RunEffectChoice(current, (int)previous);
+        result = Ov002_RunEffectChoice(current, previous);
         if (result != 0) {
             unsigned short done = result > 0 ? 1 : 0;
             current->choiceOK = done;
-            data_ov002_022cdb96.choose++;
+            gOv002_LinkAnswerSteps.choose++;
         }
         return 0;
     }

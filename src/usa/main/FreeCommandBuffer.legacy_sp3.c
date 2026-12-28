@@ -1,11 +1,12 @@
 #include <nitro/os_irq.h>
+#include <nnsys/fnd.h>
 
 typedef int OSIntrMode;
-extern void NNS_FndAppendListObject(void *list, int object);
-extern char data_021a5764[];
+extern char gSndStreamFreeCommandBuffers[];
 
-void FreeCommandBuffer(int buffer) {
+struct StreamCommand;
+void FreeCommandBuffer(struct StreamCommand *buffer) {
     OSIntrMode old = OS_DisableIrq();
-    NNS_FndAppendListObject(data_021a5764, buffer);
+    NNS_FndAppendListObject(gSndStreamFreeCommandBuffers, buffer);
     OS_RestoreIrq(old);
 }

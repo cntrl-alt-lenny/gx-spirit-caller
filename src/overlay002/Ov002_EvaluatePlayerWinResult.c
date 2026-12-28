@@ -5,7 +5,7 @@
 extern int Ov002_HasExodiaInHand(int player);
 extern int Ov002_HasCompleteDestinyBoard(int player);
 extern int Ov002_SlotHasEffectKind(int player, int slot, int effectId, int kind);
-extern int Ov002_CountMonsters(int);
+extern int Ov002_CountMonsters(int player);
 
 int Ov002_EvaluatePlayerWinResult(int player) {
     int other = (1 - player) & 1;

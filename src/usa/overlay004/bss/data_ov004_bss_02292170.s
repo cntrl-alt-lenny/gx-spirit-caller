@@ -212,11 +212,11 @@ gOv004_WarpReceived:
         .global data_ov004_02292710
 data_ov004_02292710:
         .space 0x64
-        .global data_ov004_02292774
-data_ov004_02292774:
+        .global gOv004_WarpReceived_FirstWepKeyBytes
+gOv004_WarpReceived_FirstWepKeyBytes:
         .space 0x98
-        .global data_ov004_0229280c
-data_ov004_0229280c:
+        .global gOv004_WarpReceived_WpaKey
+gOv004_WarpReceived_WpaKey:
         .space 0x58
         .global gOv004_WarpMessage
 gOv004_WarpMessage:

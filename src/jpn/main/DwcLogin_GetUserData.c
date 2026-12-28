@@ -1,5 +1,5 @@
 /* DwcLogin_GetUserData: returns `data->p ? data->p->f_1c : 0`.
- * Same shape as func_02046948 on a different data global, different offset.
+ * Same shape as Dwc_GetSessionState on a different data global, different offset.
  */
 
 typedef struct {

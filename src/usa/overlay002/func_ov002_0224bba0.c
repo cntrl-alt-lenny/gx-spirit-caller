@@ -1,24 +1,23 @@
-#include "game/ov002_areas.h"
-#include "../game/ov002_duel.h"
+#include "../game/ov002_effect_steps.h"
 
-extern int Card_GetType(int id);
-extern int func_ov002_021c3304(int player, int gravePlayer, int graveIndex);
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
+extern unsigned int Card_GetType(int id);
+extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
 
-void func_ov002_0224bba0(int arg0, int arg1, int unused2) {
-    unsigned int i = 0;
-    Ov002CardWord *p;
+/* Lists the revivable cards of card type 13 in the grave, without any copy of the asking card. */
+void Ov002_ListCardsForOtherPlantGraveRevival(int player, int card, int unusedArg) {
+    u32 i = 0;
+    Ov002CardWord *graveCard;
 
-    if (i < data_ov002_022cf08c.players[arg0 & 1].graveCount) {
-        p = data_ov002_022cf08c.players[arg0 & 1].grave;
+    if (i < DUEL.players[player & 1].graveCount) {
+        graveCard = DUEL.players[player & 1].grave;
         do {
-            if (Card_GetType(p->id) == 13 && arg1 != p->id) {
-                if (func_ov002_021c3304(arg0, arg0, i) != 0) {
-                    Ov002_AddToCardList(arg0, GRAVE, i);
+            if (Card_GetType(graveCard->id) == 13 && card != graveCard->id) {
+                if (Ov002_CanSpecialSummonFromGrave(player, player, i) != 0) {
+                    Ov002_AddToCardList(player, GRAVE, i);
                 }
             }
             i++;
-            p++;
-        } while (i < data_ov002_022cf08c.players[arg0 & 1].graveCount);
+            graveCard++;
+        } while (i < DUEL.players[player & 1].graveCount);
     }
 }

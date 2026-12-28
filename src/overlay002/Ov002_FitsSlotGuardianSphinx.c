@@ -1,18 +1,17 @@
-/* Ov002_FitsSlotGuardianSphinx: opponent + idx guards, reject if func_ov002_021c1e44
+/* Ov002_FitsSlotGuardianSphinx: opponent + idx guards, reject if Ov002_IsSlotUnaffectedByEffect
  * holds, else report whether the slot's card.id is set. */
 #include "game/ov002_duel.h"
+#include "game/ov002_effect.h"
 
-struct self_t { char _pad[2]; unsigned short b0 : 1; unsigned short _r : 15; };
-
-extern int func_ov002_021c1e44(struct self_t *self, int player, int idx);
-int Ov002_FitsSlotGuardianSphinx(struct self_t *self, int player, int idx) {
+extern int Ov002_IsSlotUnaffectedByEffect(Ov002Effect *effect, int player, int slot);
+int Ov002_FitsSlotGuardianSphinx(Ov002Effect *effect, int player, int idx) {
     Ov002Slot *sr;
-    if (player == self->b0)
+    if (player == effect->player)
         return 0;
     if (idx >= 5)
         return 0;
-    if (func_ov002_021c1e44(self, player, idx) != 0)
+    if (Ov002_IsSlotUnaffectedByEffect(effect, player, idx) != 0)
         return 0;
-    sr = &data_ov002_022cf16c.players[player & 1].slots[idx];
+    sr = &gOv002_Duel.players[player & 1].slots[idx];
     return sr->card.id != 0;
 }

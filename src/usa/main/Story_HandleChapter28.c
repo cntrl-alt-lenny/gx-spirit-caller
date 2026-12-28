@@ -1,17 +1,5 @@
 /* Chapter 28. */
-#include "../game/system_work.h"
-
-extern int SysWork_GetTimeSlot(void);
-extern int SysWork_IsWeekday(void);
-extern unsigned int SysWork_GetDuelResult(void);
-extern int SysWork_GetPlace(void);
-extern int SysWork_GetDuelist(void);
-extern void SysWork_OpenPlace(int place);
-extern void Academy_ClosePlace(int place);
-extern void SysWork_AddMapMark(int place);
-extern void SysWork_RemoveMapMark(int place);
-extern void SysWork_MarkStoryDay(void);
-extern unsigned int StoryEvent_GetTrigger(StoryRequest *event);
+#include "../game/system_calls.h"
 
 void Story_HandleChapter28(StoryRequest *event) {
     SavedSystem *system = SAVED_SYSTEM();
@@ -27,72 +15,73 @@ void Story_HandleChapter28(StoryRequest *event) {
         if (SysWork_GetTimeSlot() != 5) {
             return;
         }
-        event->chapterScript = 0x001c0100;
-        SysWork_OpenPlace(0x78);
-        *(int *)((char *)system + 0x900) |= 0x1000000;
+        event->chapterScript = CHAPTER_SCRIPT(28, 1, 0);
+        SysWork_OpenPlace(ACADEMY_CHANCELLORS_OFFICE);
+        system->staysUp = 1;
         return;
     case 2:
-        if (StoryEvent_GetTrigger(event) != 3) {
+        if (StoryEvent_GetTrigger(event) != STORY_TRIGGER_ACADEMY) {
             return;
         }
-        if (SysWork_GetPlace() != 0x78) {
+        if (SysWork_GetPlace() != ACADEMY_CHANCELLORS_OFFICE) {
             return;
         }
-        event->chapterScript = 0x001c0200;
-        Academy_ClosePlace(0x78);
+        event->chapterScript = CHAPTER_SCRIPT(28, 2, 0);
+        Academy_ClosePlace(ACADEMY_CHANCELLORS_OFFICE);
         return;
     case 3:
-        if (StoryEvent_GetTrigger(event) == 5) {
-            event->chapterScript = 0x001c0300;
+        if (StoryEvent_GetTrigger(event) == STORY_TRIGGER_MAP) {
+            event->chapterScript = CHAPTER_SCRIPT(28, 3, 0);
         }
         return;
     case 4:
-        event->chapterScript = 0x001c0400;
+        event->chapterScript = CHAPTER_SCRIPT(28, 4, 0);
         return;
     case 5:
-        event->chapterScript = 0x001c0500;
+        event->chapterScript = CHAPTER_SCRIPT(28, 5, 0);
         return;
     case 6:
-        event->chapterScript = 0x001c0600;
-        *(int *)((char *)system + 0x900) &= ~0x1000000;
+        event->chapterScript = CHAPTER_SCRIPT(28, 6, 0);
+        system->staysUp = 0;
         return;
     case 7:
-        if (StoryEvent_GetTrigger(event) != 8) {
+        if (StoryEvent_GetTrigger(event) != STORY_TRIGGER_SLEEP) {
             return;
         }
-        event->chapterScript = 0x001c0700;
+        event->chapterScript = CHAPTER_SCRIPT(28, 7, 0);
         SysWork_AddMapMark(7);
-        *(int *)((char *)system + 0x900) |= 0x1000000;
+        system->staysUp = 1;
         return;
     case 8:
-        switch (system->unk924) {
+        switch (system->partStep) {
         case 1:
-            system->unk924 = 4;
+            system->partStep = 4;
+            /* fallthrough */
         case 4:
-            if (SysWork_GetPlace() != 0x65) {
+            if (SysWork_GetPlace() != MAP_EVENT_PLACE) {
                 return;
             }
             if (SysWork_GetDuelist() != 7) {
                 return;
             }
-            event->chapterScript = 0x001c0800;
-            *(int *)((char *)system + 0x8e0) = (*(int *)((char *)system + 0x8e0) & ~1) | 1;
+            event->chapterScript = CHAPTER_SCRIPT(28, 8, 0);
+            system->storyChosen = 1;
             return;
         case 3:
             if (system->storyChosen != 0) {
                 return;
             }
-            if (SysWork_GetDuelResult() == 0) {
-                event->chapterScript = 0x001c0801;
+            if (SysWork_GetDuelResult() == RESULT_WON) {
+                event->chapterScript = CHAPTER_SCRIPT(28, 8, 1);
                 return;
             } else {
-                event->chapterScript = 0x001c0802;
+                event->chapterScript = CHAPTER_SCRIPT(28, 8, 2);
                 return;
             }
         case 2:
-            event->chapterScript = 0x001c0803;
+            event->chapterScript = CHAPTER_SCRIPT(28, 8, 3);
             SysWork_MarkStoryDay();
-            *(int *)((char *)system + 0x900) &= ~0x1000000;
+            system->staysUp = 0;
             SysWork_RemoveMapMark(7);
             return;
         }

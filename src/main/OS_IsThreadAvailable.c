@@ -1,5 +1,5 @@
-extern int data_021a63cc;
+extern int gOsThreadAvailable;
 
 int OS_IsThreadAvailable(void) {
-    return data_021a63cc;
+    return gOsThreadAvailable;
 }

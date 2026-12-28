@@ -7,7 +7,7 @@ extern u16 WM_GetDispersionBeaconPeriod(void);
 
 int Ov004_OpenWhParent(int mode, u16 groupId, u16 channel) {
     if (gOv004_WhWork->phase != 1) {
-        func_02093b08();
+        OS_HaltForever();
     }
 
     gOv004_WhWork->incomingBytes = 0x180;
@@ -20,7 +20,7 @@ int Ov004_OpenWhParent(int mode, u16 groupId, u16 channel) {
     }
 
     gOv004_WhWork->linkMode = mode;
-    Ov004_SetWhState(3);
+    Ov004_SetWhState(RADIO_WAITING);
     gOv004_WhWork->host.groupNumber = groupId;
     gOv004_WhWork->host.radioChannel = channel;
     gOv004_WhWork->host.announceInterval = WM_GetDispersionBeaconPeriod();
@@ -30,9 +30,9 @@ int Ov004_OpenWhParent(int mode, u16 groupId, u16 channel) {
     gOv004_WhWork->host.unk16 = 0;
     gOv004_WhWork->host.unk12 = 0;
     gOv004_WhWork->host.unk0e = 1;
-    gOv004_WhWork->host.includeKeys = mode == 2 ? 1 : 0;
+    gOv004_WhWork->host.includeKeys = mode == HOST_WITH_KEYS ? 1 : 0;
 
-    if (mode == 0 || mode == 2 || mode == 4) {
+    if (mode == 0 || mode == HOST_WITH_KEYS || mode == HOST_WITH_PACKETS) {
         return Ov004_SetWhParentParam();
     }
     if (gOv004_WhTrace != 0) {

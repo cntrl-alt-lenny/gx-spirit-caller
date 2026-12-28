@@ -11,14 +11,14 @@ struct Obj_0220a184 {
     u16 pad2 : 15;
 };
 
-extern char data_ov002_022cf09c[];
-extern u32 Ov002_CountInGrave(u32 side, u32 id);
+extern char gOv002_Duel_DeckCount[];
+extern int Ov002_CountInGrave(int side, u32 id);
 
 s32 Ov002_CanActivateGoodGoblinHousekeeping(struct Obj_0220a184 *p)
 {
     u32 r;
     s32 t;
     r = Ov002_CountInGrave(p->f0, p->h0);
-    t = *(s32 *)(data_ov002_022cf09c + (p->f0 & 1) * 0x868);
+    t = *(s32 *)(gOv002_Duel_DeckCount + (p->f0 & 1) * 0x868);
     return (u32)t >= r + 1;
 }

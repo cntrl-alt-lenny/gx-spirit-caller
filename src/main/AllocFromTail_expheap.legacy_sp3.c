@@ -17,7 +17,7 @@ typedef struct {
     unsigned short flags;
 } Pool;
 
-extern void *func_0207d78c(Pool *p, Node *n, unsigned int addr, unsigned int size, int flag);
+extern void *Heap_AllocateFromBlock(Pool *p, Node *n, unsigned int addr, unsigned int size, int flag);
 
 void *AllocFromTail_expheap(char *h, unsigned int size, unsigned int align) {
     Pool *p = (Pool *)(h + 0x24);
@@ -51,5 +51,5 @@ void *AllocFromTail_expheap(char *h, unsigned int size, unsigned int align) {
     if (best == 0) {
         return 0;
     }
-    return func_0207d78c(p, best, best_addr, size, 1);
+    return Heap_AllocateFromBlock(p, best, best_addr, size, 1);
 }

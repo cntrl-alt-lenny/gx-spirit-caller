@@ -1,44 +1,38 @@
+#include "game/ov002_field.h"
+#include "game/ov002_effect.h"
+
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Card_IsMonster(int id);
 extern int Card_GetMaxCounters(int card);
-extern int func_ov002_021b9e00(int player, int kind);
+extern int func_ov002_021b9e00(int player, int slot);
 
-extern char data_ov002_022cf1a4[];
-extern char data_ov002_022cf1ac[];
+/* A face-up card with flag bit 6 clear and room for another counter. Monsters must be in a
+ * monster zone and other cards outside one. Flag bits 1 and 2 are not tested. */
+int Ov002_FitsSlotSpellCounterCapacity(Ov002Effect *unusedEffect, int player, int slot) {
+    int id = Ov002_GetSlotCardId(player, slot);
+    int count, max;
 
-int Ov002_FitsSlotSpellCounterCapacity(void *unused0, int player, int kind)
-{
-    int who = Ov002_GetSlotCardId(player, kind);
-    unsigned short v1;
-    unsigned int v2;
-    int a, b;
-
-    if (who == 0) {
+    if (id == 0) {
         return 0;
     }
-
-    v1 = *(unsigned short *)(data_ov002_022cf1a4 + (player & 1) * 0x868 + kind * 20);
-    if (v1 == 0) {
+    if (SLOT(player, slot).faceUp == 0) {
         return 0;
     }
-
-    v2 = *(unsigned int *)(data_ov002_022cf1ac + (player & 1) * 0x868 + kind * 20);
-    if ((v2 >> 6) & 1) {
+    if ((SLOT(player, slot).flags >> 6) & 1) {
         return 0;
     }
-
-    if (Card_IsMonster(who)) {
-        if (kind >= 5) {
+    if (Card_IsMonster(id)) {
+        if (slot >= MONSTER_SLOTS) {
             return 0;
         }
     }
-    if (!Card_IsMonster(who)) {
-        if (kind < 5) {
+    if (!Card_IsMonster(id)) {
+        if (slot < MONSTER_SLOTS) {
             return 0;
         }
     }
 
-    a = func_ov002_021b9e00(player, kind);
-    b = Card_GetMaxCounters(who);
-    return (a < b) ? 1 : 0;
+    count = func_ov002_021b9e00(player, slot);
+    max = Card_GetMaxCounters(id);
+    return (count < max) ? 1 : 0;
 }

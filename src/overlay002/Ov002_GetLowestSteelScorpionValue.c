@@ -1,11 +1,14 @@
-/* Ov002_GetLowestSteelScorpionValue: min-cost query — walk player arg0/arg1's node list via
- * Ov002_FindSlotNodeWhere, clamping a 0x10000 accumulator through the
- * func_ov002_021b9da4 callback, and return the resulting u16. */
-extern int Ov002_FindSlotNodeWhere(int player, int slot, int (*test)(unsigned short *, int *),
-        int *context);
-extern int func_ov002_021b9da4(unsigned short *a, int *b);
-int Ov002_GetLowestSteelScorpionValue(int arg0, int arg1) {
-    int buf = 0x10000;
-    Ov002_FindSlotNodeWhere(arg0, arg1, func_ov002_021b9da4, &buf);
-    return (unsigned short)buf;
+#include "game/ov002_effects.h"
+
+extern Ov002Node *Ov002_FindSlotNodeWhere(
+        int player, int slot, int (*test)(Ov002Node *, void *), void *context);
+extern int Ov002_KeepLowestSteelScorpionValue(Ov002Node *node, void *context);
+
+/* The lowest value among the slot's STEEL_SCORPION nodes, or 0 if there is none: the start value
+ * 0x10000 is cut to its low half. */
+int Ov002_GetLowestSteelScorpionValue(int player, int slot) {
+    int lowest = 0x10000;
+
+    Ov002_FindSlotNodeWhere(player, slot, Ov002_KeepLowestSteelScorpionValue, &lowest);
+    return (u16)lowest;
 }

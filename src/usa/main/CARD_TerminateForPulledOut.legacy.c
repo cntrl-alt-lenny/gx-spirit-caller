@@ -1,13 +1,13 @@
 /* If set, retries PM_ForceToPowerOff() via OS_SpinWait(0xa3a47) while it keeps returning 4; if the
- * final result is 0, skip the "ok" path. When ok, calls func_0209d394(1,1). Always finishes with
- * func_02093b08().
+ * final result is 0, skip the "ok" path. When ok, calls Cartridge_SendPxiWord(1,1). Always finishes
+ * with OS_HaltForever().
  */
 
 #include <nitro/os_time.h>
 
 extern int PM_ForceToPowerOff(void);
-extern void func_0209d394(int a0, int count);
-extern void func_02093b08(void);
+extern void Cartridge_SendPxiWord(int a0, int count);
+extern void OS_HaltForever(void);
 
 void CARD_TerminateForPulledOut(void) {
     int ok = 1;
@@ -26,7 +26,7 @@ void CARD_TerminateForPulledOut(void) {
     }
 
     if (ok) {
-        func_0209d394(1, 1);
+        Cartridge_SendPxiWord(1, 1);
     }
-    func_02093b08();
+    OS_HaltForever();
 }

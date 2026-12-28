@@ -18,11 +18,12 @@ struct F02207204_Self {
     struct F02207204_F2 f2;
 };
 
-extern int Ov002_CanActivateOncePerTurn(struct F02207204_Self *effect, void *);
-extern int Ov002_CanRemoveFromGrave(unsigned int a, unsigned int b);
-extern int Ov002_CanActivateWithListableCard(struct F02207204_Self *effect, void *arg1);
+struct Ov002Effect;
+extern int Ov002_CanActivateOncePerTurn(struct F02207204_Self *effect, struct Ov002Effect *previous);
+extern int Ov002_CanRemoveFromGrave(int a, int b);
+extern int Ov002_CanActivateWithListableCard(struct F02207204_Self *effect, struct Ov002Effect *arg1);
 
-int Ov002_CanActivateRemoveFromGraveOnce(struct F02207204_Self *self, void *arg1) {
+int Ov002_CanActivateRemoveFromGraveOnce(struct F02207204_Self *self, struct Ov002Effect *arg1) {
     if (Ov002_CanActivateOncePerTurn(self, arg1) == 0) return 0;
     if (Ov002_CanRemoveFromGrave(self->f2.bit0, self->f2.bit0) == 0) return 0;
     return Ov002_CanActivateWithListableCard(self, arg1);

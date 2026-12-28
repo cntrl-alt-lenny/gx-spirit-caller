@@ -1,23 +1,21 @@
-typedef struct {
-    char          _pad[0xeb4];
-    unsigned int  flags;
-} obj_02033864_t;
+#include "game/wifi_session.h"
 
-extern int func_02046ae0(void);
-extern int func_02046ba8(void);
+extern int Dwc_GetPlayerCount(void);
+extern int Dwc_EndMatch(void);
 
-int Wifi_EndMatch(obj_02033864_t *o) {
-    int r;
+/* Leaves the match. Returns 0 while an earlier call is still at it, else the library's result. */
+int Wifi_EndMatch(WifiSession *session) {
+    int result;
 
-    if (o->flags & 0x10000) {
+    if (session->flags & SESSION_LEAVING_MATCH) {
         return 0;
     }
-    if (func_02046ae0() > 1) {
-        o->flags |= 0x10000;
+    if (Dwc_GetPlayerCount() > 1) {
+        session->flags |= SESSION_LEAVING_MATCH;
     }
-    r = func_02046ba8();
-    if (r != 0) {
-        o->flags &= ~0x10000;
+    result = Dwc_EndMatch();
+    if (result != 0) {
+        session->flags &= ~SESSION_LEAVING_MATCH;
     }
-    return r;
+    return result;
 }

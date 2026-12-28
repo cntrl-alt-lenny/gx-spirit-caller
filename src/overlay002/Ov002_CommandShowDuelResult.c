@@ -6,7 +6,7 @@ struct Ov002Cd73c {
     char _pad1[0x228 - 8];
     int result;
 };
-extern struct Ov002Cd73c data_ov002_022cd73c;
+extern struct Ov002Cd73c gOv002_DuelInfo;
 
 extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
 extern int Ov002_IsScreenCommandBusy(int screen);
@@ -17,7 +17,7 @@ void Ov002_CommandShowDuelResult(void) {
     int winner = COMMAND.a;
 
     if (COMMAND_QUEUE.step == 0) {
-        int localPlayer = data_ov002_022cd73c.localPlayer;
+        int localPlayer = gOv002_DuelInfo.localPlayer;
         int remotePlayer = localPlayer ^ 1;
         int resultPlayer;
 
@@ -44,7 +44,7 @@ void Ov002_CommandShowDuelResult(void) {
                 resultPlayer = localPlayer & 1;
                 result = DUEL.players[resultPlayer].result;
             }
-            data_ov002_022cd73c.result = result;
+            gOv002_DuelInfo.result = result;
             Ov002_StartScreenCommand(2, winner, result, 0);
         }
 

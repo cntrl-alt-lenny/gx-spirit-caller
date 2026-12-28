@@ -24,13 +24,13 @@ typedef struct {
 } Core;
 
 extern Core gCartridgeState;
-extern char data_021a8b00[];
+extern char gCardRomReader[];
 extern int CARDi_ReadFromCache(char *request);
 extern unsigned int CARDi_ReadRomIDCore(void);
 extern void CARDi_CheckPulledOutCore(unsigned int value);
 
 void CARDi_ReadRomSyncCore(int unused0) {
-    char *request = data_021a8b00;
+    char *request = gCardRomReader;
 
     if (CARDi_ReadFromCache(request)) {
         (*(void (**)(char *)) request)(request);

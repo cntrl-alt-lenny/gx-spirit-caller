@@ -1,6 +1,9 @@
-extern void func_02094688(int a, int b, int c);
+#include "game/file_system.h"
 
-int FSi_ReadMemCallback(int *a0, int a1, int a2, int a3) {
-    func_02094688(a0[10] + a2, a1, a3);
-    return 0;
+extern void func_02094688(const void *src, void *dst, unsigned int size); /* copies bytes */
+
+/* The read function of an archive whose image is in memory. */
+int FSi_ReadMemCallback(FSArchive *archive, void *dst, unsigned int offset, int size) {
+    func_02094688((char *)archive->mapBase + offset, dst, size);
+    return FS_RESULT_OK;
 }

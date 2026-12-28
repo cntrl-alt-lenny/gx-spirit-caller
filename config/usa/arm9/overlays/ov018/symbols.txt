@@ -32,20 +32,20 @@ gOv018_SelectedNewGameWidths kind:data(any) addr:0x021ad218
 gOv018_ContinueWidths kind:data(any) addr:0x021ad224
 gOv018_SelectedContinueWidths kind:data(any) addr:0x021ad230
 gOv018_PathMaruC kind:data(any) addr:0x021ad240
-data_ov018_021ad254 kind:data(any) addr:0x021ad254
+gOv018_PathWhirlNcgrJ kind:data(any) addr:0x021ad254
 gOv018_PathGx1E kind:data(any) addr:0x021ad268
-data_ov018_021ad27c kind:data(any) addr:0x021ad27c
+gOv018_SpriteNcerFilesEntry4 kind:data(any) addr:0x021ad27c
 gOv018_PathGx2J kind:data(any) addr:0x021ad290
 gOv018_PathSc2E kind:data(any) addr:0x021ad2a4
 data_ov018_021ad2b8 kind:data(any) addr:0x021ad2b8
 gOv018_PathSc1E kind:data(any) addr:0x021ad2cc
-data_ov018_021ad2e0 kind:data(any) addr:0x021ad2e0
+gOv018_SpriteFile11 kind:data(any) addr:0x021ad2e0
 gOv018_PathSs2J kind:data(any) addr:0x021ad2f4
 data_ov018_021ad308 kind:data(any) addr:0x021ad308
-data_ov018_021ad31c kind:data(any) addr:0x021ad31c
+gOv018_PathWhirlNcgrUS kind:data(any) addr:0x021ad31c
 gOv018_PathSs1J kind:data(any) addr:0x021ad330
 gOv018_PathUzuENcer kind:data(any) addr:0x021ad344
-data_ov018_021ad358 kind:data(any) addr:0x021ad358
+gOv018_SpriteNcerFilesEntry10 kind:data(any) addr:0x021ad358
 gOv018_PathGx1J kind:data(any) addr:0x021ad36c
 gOv018_PathGx2E kind:data(any) addr:0x021ad380
 gOv018_PathTitleJ kind:data(any) addr:0x021ad394
@@ -70,16 +70,16 @@ gOv018_PathStartObjGNcer kind:data(any) addr:0x021ad578
 data_ov018_021ad580 kind:data(any) addr:0x021ad580 ambiguous
 gOv018_PathStartObjFNcgr kind:data(any) addr:0x021ad594
 gOv018_PathStartObjSNcgr kind:data(any) addr:0x021ad5b0
-data_ov018_021ad5cc kind:data(any) addr:0x021ad5cc
-data_ov018_021ad5e8 kind:data(any) addr:0x021ad5e8
-data_ov018_021ad604 kind:data(any) addr:0x021ad604
+gOv018_PathStartObj01Nclr kind:data(any) addr:0x021ad5cc
+gOv018_SpriteFile7 kind:data(any) addr:0x021ad5e8
+gOv018_PathMenuNcer kind:data(any) addr:0x021ad604
 data_ov018_021ad620 kind:data(any) addr:0x021ad620
 gOv018_TitleSteps kind:data(any) addr:0x021ad63c
 gOv018_BgFiles kind:data(any) addr:0x021ad658
 gOv018_SpriteNcgrFiles kind:data(any) addr:0x021ad6b8
 gOv018_SpriteNclrFiles kind:data(any) addr:0x021ad6bc
 gOv018_SpriteNanrFiles kind:data(any) addr:0x021ad6c0
-data_ov018_021ad6c4 kind:data(any) addr:0x021ad6c4
+gOv018_SpriteNcerFiles kind:data(any) addr:0x021ad6c4
 data_ov018_021ad6f4 kind:data(any) addr:0x021ad6f4 ambiguous
 gOv018_Allocator kind:bss addr:0x021ad780
 gOv018_PaletteProxy kind:bss addr:0x021ad790

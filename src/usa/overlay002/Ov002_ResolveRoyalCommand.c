@@ -18,7 +18,7 @@ struct Arg {
 int Ov002_ResolveRoyalCommand(struct Arg *p, u16 *q)
 {
     int key = p->key;
-    Ov002CardWord *row = &data_ov002_022cf08c.players[p->player & 1].slots[p->kind].card;
+    Ov002CardWord *row = &gOv002_Duel.players[p->player & 1].slots[p->kind].card;
     if (key != row->index * 2 + row->player) {
         return 0;
     }

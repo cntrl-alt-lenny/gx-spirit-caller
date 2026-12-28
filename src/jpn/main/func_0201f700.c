@@ -13,7 +13,7 @@ typedef struct {
 } arg_0201f754_t;
 
 extern container_0201f754_t gWhConnectToFirst;
-extern void *data_020c64b8;
+extern void *gWhEndParentFailedLog;
 extern void Wh_SetError(unsigned int tag);
 extern int  WH_StateInEndParent(void);
 extern void Wh_Reset(void);
@@ -26,7 +26,7 @@ void Wh_OnParentPacketsEnded(arg_0201f754_t *arg) {
     }
     if (WH_StateInEndParent() != 0) return;
     if (gWhConnectToFirst.fn != 0) {
-        gWhConnectToFirst.fn(&data_020c64b8);
+        gWhConnectToFirst.fn(&gWhEndParentFailedLog);
     }
     Wh_Reset();
 }

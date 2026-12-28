@@ -1,24 +1,24 @@
 #include "game/ov002_list_view.h"
+#include "game/scene2d.h"
 
 typedef struct { int x, y; } Pair;
-extern void Touch_GetPoint(int *, int *);
-extern unsigned int Touch_IsPressed(void);
-extern unsigned int Touch_IsReleased(void);
-extern unsigned int Touch_IsHeld(void);
 extern int Touch_IsPressedTwice(void);
-extern int Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern int Ov002_GetListSelectionLimit(void);
 extern int Ov002_GetCardListCount(void);
-extern int Ov002_HitTestDialogButton(Ov002DialogButton *button, int, int);
+extern int Ov002_HitTestDialogButton(Ov002DialogButton *button, int x, int y);
 extern void Ov002_PressDialogButton(Ov002DialogButton *button);
 extern int Ov002_IsDialogChoiceEnabled(Ov002Dialog *dialog, int index);
 extern void Ov002_DrawDialogChoice(Ov002Dialog *dialog, int index);
 extern int Ov002_GetDialogTop(Ov002Dialog *dialog);
-extern Pair Ov002_GetDialogChoicePosition(Ov002Dialog *out, int dialog);
+/* Defined with the result as a first parameter, Pair *out; the original's stack use here needs it
+ * returned instead. */
+extern Pair Ov002_GetDialogChoicePosition(Ov002Dialog *dialog, int index);
 extern void Ov002_DrawListCardDetails(Ov002Dialog *list);
 extern void Ov002_SortCardList(Ov002Dialog *list, int mode);
 extern int Ov002_HandleSliderTouch(Ov002Slider *slider);
 
+/* In order: the slider, the row of sort icons, the cards, the buttons. unk50 counts the frames that
+ * the stylus is held beside the cards, to scroll them; it is negative on the left. */
 void Ov002_HandleCardListTouch(Ov002Dialog *dialog) {
     int x, y;
     int n, i, index;
@@ -33,41 +33,42 @@ void Ov002_HandleCardListTouch(Ov002Dialog *dialog) {
         }
         return;
     }
-    n = Ov002_GetCardListCount() > 6 ? 6 : Ov002_GetCardListCount();
-    if (y >= 24 && y < 40 && x >= 36 && x < 228) {
+    n = Ov002_GetCardListCount() > DIALOG_VISIBLE_CARDS ? DIALOG_VISIBLE_CARDS :
+            Ov002_GetCardListCount();
+    if (y >= 24 && y < 40 && x >= 36 && x < 36 + SORT_COUNT * 24) {
         index = (x - 36) / 24;
         if (Touch_IsPressed()) {
             Ov002_SortCardList(dialog, index);
             dialog->cursor = 0;
-            Sound_PlayEffect(0x3a, -1, 0, 1);
+            PLAY_SOUND(SOUND_DECIDE);
             return;
         }
     }
-    Pair pos = Ov002_GetDialogChoicePosition(dialog, 0);
-    if (y >= pos.y - 16 && y < pos.y + 16) {
-        if (x < pos.x - 16) {
+    Pair first = Ov002_GetDialogChoicePosition(dialog, 0);
+    if (y >= first.y - 16 && y < first.y + 16) {
+        if (x < first.x - 16) {
             if (dialog->scroll > 0) {
-                if (--dialog->unk50 <= - 16) {
+                if (--dialog->unk50 <= -16) {
                     dialog->unk50 = -8;
                     Ov002_DrawDialogChoice(dialog, dialog->scroll - 1);
-                    Sound_PlayEffect(0x38, -1, 0, 3);
+                    Sound_PlayEffect(SOUND_CURSOR, -1, 0, 3);
                     dialog->cursor = 0;
                 }
             }
             return;
         }
         if (x < Ov002_GetDialogChoicePosition(dialog, n - 1).x + 16) {
-            if ((x - (pos.x - 20)) % 32 < 8) {
+            if ((x - (first.x - 20)) % 32 < 8) {
                 dialog->invalid = 1;
             } else {
-                index = dialog->scroll + (x - (pos.x - 16)) / 32;
+                index = dialog->scroll + (x - (first.x - 16)) / 32;
                 if (dialog->index != index) {
                     Ov002_DrawDialogChoice(dialog, index);
-                    Sound_PlayEffect(0x38, -1, 0, 3);
+                    Sound_PlayEffect(SOUND_CURSOR, -1, 0, 3);
                     dialog->cursor = 0;
                 } else if (Touch_IsPressedTwice()) {
                     n = Ov002_GetListSelectionLimit();
-                    if (n > 1 || dialog->mode == -72) {
+                    if (n > 1 || dialog->mode == -0x48) {
                         if (dialog->buttons[1].active) {
                             Ov002_PressDialogButton(&dialog->buttons[1]);
                         } else if (dialog->buttons[2].active) {
@@ -86,7 +87,7 @@ void Ov002_HandleCardListTouch(Ov002Dialog *dialog) {
             if (++dialog->unk50 >= 16) {
                 dialog->unk50 = 8;
                 Ov002_DrawDialogChoice(dialog, dialog->scroll + DIALOG_VISIBLE_CARDS);
-                Sound_PlayEffect(0x38, -1, 0, 3);
+                Sound_PlayEffect(SOUND_CURSOR, -1, 0, 3);
                 dialog->cursor = 0;
             }
         }
@@ -94,7 +95,7 @@ void Ov002_HandleCardListTouch(Ov002Dialog *dialog) {
     }
     dialog->unk50 = 0;
     for (i = 0; i < dialog->options; i++) {
-        if (Ov002_HitTestDialogButton((Ov002DialogButton *)&dialog->buttons[i], x, y)) {
+        if (Ov002_HitTestDialogButton(&dialog->buttons[i], x, y)) {
             dialog->selection = i;
             dialog->cursor = 1;
             if (Ov002_IsDialogChoiceEnabled(dialog, dialog->index)) {

@@ -37,8 +37,8 @@ void Ov000_StepScript(void) {
         case OP_COMMAND:
             if (gOv000_Commands[instruction.b]) {
                 if (gOv000_Commands[instruction.b](
-                        &stack[sp - data_ov000_021b6ac4[instruction.b].argumentCount])) {
-                    sp -= data_ov000_021b6ac4[instruction.b].argumentCount;
+                        &stack[sp - gOv000_CommandNames_ArgumentCount[instruction.b].argumentCount])) {
+                    sp -= gOv000_CommandNames_ArgumentCount[instruction.b].argumentCount;
                 } else {
                     pc--;
                 }

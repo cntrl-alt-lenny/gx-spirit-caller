@@ -1,9 +1,4 @@
-typedef struct {
-    unsigned long long a;
-    unsigned long long b;
-    unsigned short info;
-    char tail[2];
-} Record;
+#include "game/dwc_session.h"
 
 typedef struct {
     unsigned long long a;
@@ -11,14 +6,14 @@ typedef struct {
     int valid;
 } Ids;
 
-extern void DWCi_BM_GetWiFiInfo(Record *rec);
+extern void DWCi_BM_GetWiFiInfo(DwcConsoleId *id);
 
 void DWC_Auth_GetId(Ids *out) {
-    Record rec;
-    DWCi_BM_GetWiFiInfo(&rec);
-    out->a = rec.a;
-    out->b = rec.b;
-    if (rec.a == 0) {
+    DwcConsoleId id;
+    DWCi_BM_GetWiFiInfo(&id);
+    out->a = id.userId;
+    out->b = id.newUserId;
+    if (id.userId == 0) {
         out->valid = 0;
     } else {
         out->valid = 1;

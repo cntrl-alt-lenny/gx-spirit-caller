@@ -1,40 +1,39 @@
-#include "game/ov002_choice_ids.h"
+#include "../game/ov002_effect_steps.h"
 
-struct Self { unsigned short id; unsigned short side:1; };
-extern char data_ov002_022ce1a8[];
-extern void Ov002_ShowPrompt(int player, int text);
-extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
-extern int *Ov002_GetChosenListCard(void);
 extern int Ov002_GetChosenListArea(void);
-extern int func_ov002_021d7c1c(struct Self *self, int player, int *card);
+extern int Ov002_ReturnGraveCardToHandOrExtra(Ov002Effect *effect, u32 player, Ov002CardWord *card);
 extern int Ov002_AddDeckCardToHand(int a, void *b);
 extern void Ov002_QueueDeckShuffle(int player);
-extern int Ov002_ListCards(int player, int card, int filter);
-extern void func_ov002_0226af64(int player);
-int Ov002_ResolveEmblemOfDragonDestroyer(struct Self *self) {
-    switch (*(int *)(data_ov002_022ce1a8 + 0x5a8)) {
-    case 128:
-        if (Ov002_ListCards(self->side, self->id, 0) == 0) {
-            Ov002_ShowPrompt(self->side, MSG_NOTHING_TO_ADD);
-            return 120;
+extern void Ov002_RequestShowOtherDeck(int player);
+
+int Ov002_ResolveEmblemOfDragonDestroyer(Ov002Effect *effect) {
+    switch (EFFECTS.resolveResult) {
+    case RESOLVE_BEGIN:
+        if (Ov002_ListCards(effect->player, effect->id, 0) == 0) {
+            Ov002_ShowPrompt(effect->player, MSG_NOTHING_TO_ADD);
+            return 0x78;
         } else {
-            Ov002_ShowPrompt(self->side, MSG_ADD_MONSTER);
-            return 126;
+            Ov002_ShowPrompt(effect->player, MSG_ADD_MONSTER);
+            return 0x7e;
         }
-    case 126:
-        Ov002_OpenCardList(self->side, LIST_CHOOSE_ONE, self->id, 0);
-        return 125;
-    case 125:
+    case 0x7e:
+        Ov002_OpenCardList(effect->player, LIST_CHOOSE_ONE, effect->id, 0);
+        return 0x7d;
+    case 0x7d:
         switch (Ov002_GetChosenListArea()) {
-        case 13: Ov002_AddDeckCardToHand(self->side, Ov002_GetChosenListCard()); break;
-        case 14: func_ov002_021d7c1c(self, self->side, Ov002_GetChosenListCard()); break;
+        case DECK:
+            Ov002_AddDeckCardToHand(effect->player, Ov002_GetChosenListCard());
+            break;
+        case GRAVE:
+            Ov002_ReturnGraveCardToHandOrExtra(effect, effect->player, Ov002_GetChosenListCard());
+            break;
         }
-        return 100;
-    case 120:
-        func_ov002_0226af64(1 - self->side);
-        return 100;
-    case 100:
-        Ov002_QueueDeckShuffle(self->side);
+        return 0x64;
+    case 0x78:
+        Ov002_RequestShowOtherDeck(1 - effect->player);
+        return 0x64;
+    case 0x64:
+        Ov002_QueueDeckShuffle(effect->player);
         return 0;
     }
     return 0;

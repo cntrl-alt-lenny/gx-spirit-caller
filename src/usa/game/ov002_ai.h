@@ -14,7 +14,6 @@ enum {
 enum { AI_ATTACK_POSITION = 0, AI_DEFENCE_POSITION = 1, AI_UNDECIDED = -1 };
 enum { AI_TARGET_ACTION = 11 };
 
-typedef int (*Ov002AiFilter)(int player, int area, int index);
 typedef int (*Ov002AiScore)(int player, int slot);
 
 typedef struct {

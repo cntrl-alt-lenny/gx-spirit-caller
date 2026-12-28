@@ -1,11 +1,11 @@
 #include "game/ov002_effect_steps.h"
 
-extern int Ov002_CanActivateWithTargetsOnBothSides(void *effect, void *other);
-extern void Ov002_AddTarget(Ov002Effect *effect, int player, int slot);
+extern int Ov002_CanActivateWithTargetsOnBothSides(Ov002Effect *effect,
+        Ov002Effect *unusedContext);
 extern int Ov002_IsTargetPicked(void);
-extern int Ov002_AiPickFittingMonsterExcept(int effect, int player, int attackOrder,
+extern int Ov002_AiPickFittingMonsterExcept(Ov002Effect *effect, int player, int attackOrder,
         int defenceOrder, int skipSlot);
-extern int Ov002_FitsOpponentThenOwnSlot(void *self, int, int);
+extern int Ov002_FitsOpponentThenOwnSlot(Ov002Effect *effect, int player, int slot);
 
 int Ov002_ChooseOneTargetEachSide(Ov002Effect *effect, Ov002Effect *previous) {
     int first, second;
@@ -31,19 +31,19 @@ int Ov002_ChooseOneTargetEachSide(Ov002Effect *effect, Ov002Effect *previous) {
             return 1;
         }
         if (PLAYER_TYPE[effect->player] == COMPUTER_PLAYER) {
-            slot = Ov002_AiPickFittingMonsterExcept((int)effect, 1 - effect->player, 1, 1, -1);
+            slot = Ov002_AiPickFittingMonsterExcept(effect, 1 - effect->player, 1, 1, -1);
             if (slot < 0) {
                 for (slot = 0; slot <= LAST_MONSTER_SLOT; slot++) {
-                    if (Ov002_EffectFitsSlot((int)effect, 1 - effect->player, slot) != 0) {
+                    if (Ov002_EffectFitsSlot(effect, 1 - effect->player, slot) != 0) {
                         break;
                     }
                 }
             }
             Ov002_AddTarget(effect, 1 - effect->player, slot);
-            slot = Ov002_AiPickFittingMonsterExcept((int)effect, effect->player, -1, -1, -1);
+            slot = Ov002_AiPickFittingMonsterExcept(effect, effect->player, -1, -1, -1);
             if (slot < 0) {
                 for (slot = 0; slot <= LAST_MONSTER_SLOT; slot++) {
-                    if (Ov002_EffectFitsSlot((int)effect, effect->player, slot) != 0) {
+                    if (Ov002_EffectFitsSlot(effect, effect->player, slot) != 0) {
                         break;
                     }
                 }

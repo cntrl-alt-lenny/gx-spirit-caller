@@ -1,84 +1,62 @@
-/* Save the removed card's ID to find matching copies in the opponent's graveyard. */
-#include "ov002_core.h"
+#include "../game/ov002_effect_steps.h"
 
-typedef unsigned short u16;
-
-struct S022360ac {
-    u16 f0;
-    u16 b0 : 1;
-    u16 _pad0 : 15;
-    char _pad1[8];
-    u16 fc;
-};
-
-extern int Ov002_FindLastInGraveById(int player, int arg1);
-extern int Ov002_CanRemoveFromGrave(int arg0, int arg1);
+extern int Ov002_FindLastInGraveById(int player, int cardId);
+extern int Ov002_CanRemoveFromGrave(int player, int gravePlayer);
 extern void Ov002_QueueRemoveFromPlayByGraveCopy(int player, void *card, int opposing);
-extern int Ov002_RemoveSlotFromPlay(int a, int b, int c, int d);
-extern void func_ov002_021e2a4c(void);
-extern void func_ov002_021e2b6c(void);
-extern int Ov002_IsTargetStillThere(void *self, int idx, int *out);
-extern int Ov002_EffectStillFitsSlot(int effect, int player, int slot);
+extern int Ov002_RemoveSlotFromPlay(Ov002Effect *effect, int player, int slot, int flags);
+extern void Ov002_BeginEventGroup(void);
+extern void Ov002_EndEventGroup(void);
+extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
 
-int Ov002_ResolveKarmaCut(struct S022360ac *self)
-{
-    int state = CE288->f_5a8;
+/* Removes the target from play, then every card of that name in the other player's graveyard.
+ * targets[2] keeps the id of the removed card for that search. */
+int Ov002_ResolveKarmaCut(Ov002Effect *effect) {
+    int step = EFFECTS.resolveResult;
 
-    switch (state) {
-    case 128: {
-        int val, lo, hi;
+    switch (step) {
+    case RESOLVE_BEGIN: {
+        int target, player, slot;
 
-        if (Ov002_IsTargetStillThere(self, 0, 0) == 0) {
-            goto fail128;
+        if (Ov002_IsTargetStillThere(effect, 0, 0) == 0) {
+            goto done;
         }
-
-        val = Ov002_GetTargetSlot((struct node *)self, 0);
-        lo = val & 0xff;
-        hi = (((u16)val) >> 8) & 0xff;
-
-        if (Ov002_EffectStillFitsSlot((int)self, lo, hi) == 0) {
-            goto fail128;
+        target = Ov002_GetTargetSlot(effect, 0);
+        player = target & 0xff;
+        slot = ((u16)target >> 8) & 0xff;
+        if (Ov002_EffectStillFitsSlot(effect, player, slot) == 0) {
+            goto done;
         }
-        if (Ov002_RemoveSlotFromPlay((int)self, lo, hi, 0) == 0) {
-            goto fail128;
+        if (Ov002_RemoveSlotFromPlay(effect, player, slot, 0) == 0) {
+            goto done;
         }
-
-        {
-            struct Ov002Slot *slot = (struct Ov002Slot *)
-                (data_ov002_022cf08c + (lo & 1) * 0x868 + hi * 20 + 0x30);
-            self->fc = slot->id;
-        }
+        effect->targets[2] = DUEL.players[player & 1].slots[slot].card.id;
         return 0x7f;
-fail128:
+done:
         return 0;
     }
-    case 127: {
-        int bit0 = self->b0;
-        int opp = 1 - bit0;
+    case 0x7f: {
+        int player = effect->player;
+        int other = 1 - player;
 
-        if (Ov002_CanRemoveFromGrave(bit0, opp) == 0) {
+        if (Ov002_CanRemoveFromGrave(player, other) == 0) {
             return 0;
         }
-        func_ov002_021e2a4c();
+        Ov002_BeginEventGroup();
         return 0x7e;
     }
-    case 126: {
-        int opp = 1 - self->b0;
-        int idx = Ov002_FindLastInGraveById(opp, self->fc);
+    case 0x7e: {
+        int index = Ov002_FindLastInGraveById(1 - effect->player, effect->targets[2]);
+        int other;
 
-        if (idx < 0) {
+        if (index < 0) {
             return 0x7d;
         }
-        {
-            int opp2 = 1 - self->b0;
-            struct Ov002Slot *rec = (struct Ov002Slot *)
-                (data_ov002_022cf08c + (opp2 & 1) * 0x868 + 0x418 + idx * 4);
-            Ov002_QueueRemoveFromPlayByGraveCopy(opp2, rec, 1);
-        }
+        other = 1 - effect->player;
+        Ov002_QueueRemoveFromPlayByGraveCopy(other, &DUEL.players[other & 1].grave[index], 1);
         return 0x7e;
     }
-    case 125:
-        func_ov002_021e2b6c();
+    case 0x7d:
+        Ov002_EndEventGroup();
         return 0;
     default:
         return 0;

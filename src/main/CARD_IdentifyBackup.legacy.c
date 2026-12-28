@@ -1,92 +1,56 @@
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
+#include "game/card_service.h"
 
-typedef struct {
-    char pad[0x64];
-    unsigned int flag;
-} ctx_020919d8_t;
-
-typedef struct Container {
-    void *head;
-    void *f04;
-} Container;
-
-typedef struct {
-    int result;
-    int f4;
-    int f8;
-    int fc;
-    void *f10;
-    int f14;
-} Request;
-
-typedef struct {
-    Request *head;
-    char pad4[0x38 - 4];
-    void (*callback)(void *);
-    void *argument;
-    char pad40[0x104 - 0x40];
-    int f104;
-    int f108;
-    Container queue;
-    unsigned int flags;
-    char pad118[8];
-    int f120;
-} Core;
-
-typedef struct {
-    int f0;
-    int f4;
-} Other;
-
-extern Core gCartridgeState;
-extern Other gOsThreadInfo;
-extern void func_02000b60(int unused0);
-extern void func_02093bfc(void);
+extern OSThreadInfo gOsThreadInfo;
+extern void func_02000b60(void *unused); /* empty */
+extern void OS_HaltForever(void);
 extern void CARD_CheckEnabled(void);
-extern void func_0209c364(int command);
-extern int CARDi_Request(Core *p, int command, int count);
+extern void Cartridge_SetBackupParameters(int command);
+extern int CARDi_Request(CardService *p, int command, int count);
 
-int CARD_IdentifyBackup(int a) {
-    Core *p = &gCartridgeState;
+/* Sets the kind of the backup memory and reads one byte of it to see that it answers. Returns 1
+ * when that read succeeds; the result of the identify request is not looked at. */
+int CARD_IdentifyBackup(int type) {
+    CardService *service = &gCartridgeState;
     int irq;
 
     void (*callback)(void *);
     void *argument;
 
-    func_02000b60(0x02000c1c);
-    if (a == 0) {
-        func_02093bfc();
+    func_02000b60((void *)0x02000c1c);
+    if (type == 0) {
+        OS_HaltForever();
     }
     CARD_CheckEnabled();
     irq = OS_DisableIrq();
-    if (p->flags & 4) {
+    if (service->flags & CARD_FLAG_BUSY) {
         do {
-            OS_SleepThread(&p->queue);
-        } while (p->flags & 4);
+            OS_SleepThread(&service->busyQueue);
+        } while (service->flags & CARD_FLAG_BUSY);
     }
-    p->flags |= 4;
-    p->callback = 0;
-    p->argument = 0;
+    service->flags |= CARD_FLAG_BUSY;
+    service->callback = 0;
+    service->callbackArg = 0;
     OS_RestoreIrq(irq);
-    func_0209c364(a);
-    gCartridgeState.f104 = gOsThreadInfo.f4;
-    CARDi_Request(p, 2, 1);
-    p->head->fc = 0;
-    p->head->f10 = &p->f120;
-    p->head->f14 = 1;
-    CARDi_Request(p, 6, 1);
-    callback = p->callback;
-    argument = p->argument;
+    Cartridge_SetBackupParameters(type);
+    gCartridgeState.requestThread = gOsThreadInfo.current;
+    CARDi_Request(service, CARD_REQUEST_IDENTIFY, 1);
+    service->request->source = 0;
+    service->request->dest = (unsigned int)service->buffer;
+    service->request->size = 1;
+    CARDi_Request(service, CARD_REQUEST_READ, 1);
+    callback = service->callback;
+    argument = service->callbackArg;
     irq = OS_DisableIrq();
-    p->flags &= ~0x4c;
-    OS_WakeupThread(&p->queue);
-    if (p->flags & 0x10) {
-        OS_WakeupThreadDirect((ctx_020919d8_t *)((char *)p + 0x44));
+    service->flags &= ~(CARD_FLAG_CANCELLED | CARD_FLAG_TASK_SET | CARD_FLAG_BUSY);
+    OS_WakeupThread(&service->busyQueue);
+    if (service->flags & 0x10) {
+        OS_WakeupThreadDirect(&service->taskThread);
     }
     OS_RestoreIrq(irq);
     if (callback != 0) {
         callback(argument);
     }
-    return p->head->result == 0;
+    return service->request->result == 0;
 }

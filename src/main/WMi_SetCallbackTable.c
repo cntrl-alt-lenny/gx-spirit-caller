@@ -1,6 +1,6 @@
-extern char *data_021a8d2c;
+#include "game/wireless_library.h"
 
+/* `index` is a command: WM_COMMAND_... */
 void WMi_SetCallbackTable(int index, int callback) {
-    int *p = (int *)(data_021a8d2c + index * 4);
-    *(int *)((char *)p + 0x18) = callback;
+    gWmSystemWork->callbacks[index] = (WmCallback)callback;
 }

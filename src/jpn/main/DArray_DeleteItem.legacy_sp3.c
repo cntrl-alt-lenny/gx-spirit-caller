@@ -1,15 +1,13 @@
-extern char data_020ffa24;
-extern char data_020ffa30;
-extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
-extern void func_020542a0(void *self, int idx);
-extern void DArray_RemoveSlot(void *self, int idx);
+#include "../game/buddy_service.h"
 
-struct Self02053e58 { int count; };
+extern char gDArrayFileName[];
+extern char gDArrayIndexAssertText[];
+extern void DArray_RemoveSlot(DArray *array, int index);
 
-void DArray_DeleteItem(struct Self02053e58 *self, int idx) {
-    if (idx < 0 || idx >= self->count)
-        Assert_Fail(&data_020ffa30, &data_020ffa24, 0, 0xca);
+void DArray_DeleteItem(DArray *array, int index) {
+    if (index < 0 || index >= array->count)
+        Assert_Fail(gDArrayIndexAssertText, gDArrayFileName, 0, 0xca);
 
-    func_020542a0(self, idx);
-    DArray_RemoveSlot(self, idx);
+    DArray_DisposeItem(array, index);
+    DArray_RemoveSlot(array, index);
 }

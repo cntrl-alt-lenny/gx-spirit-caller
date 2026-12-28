@@ -14,8 +14,8 @@ extern int Ov002_GetSlotAttack(int a, int b);
 int Ov002_FitsSlotFissure(Obj *p, int a, int b) {
     if (b >= 5) return 0;
     if (a == p->side) return 0;
-    if (data_ov002_022cf16c.players[a & 1].slots[b].card.id == 0) return 0;
-    if (data_ov002_022cf16c.players[a & 1].slots[b].active == 0) return 0;
+    if (gOv002_Duel.players[a & 1].slots[b].card.id == 0) return 0;
+    if (gOv002_Duel.players[a & 1].slots[b].active == 0) return 0;
     if (p->hi6 != 0) {
         return p->w8 == Ov002_GetSlotAttack(a, b);
     }

@@ -1084,7 +1084,7 @@ src/usa/overlay006/gOv006_PackInfo.c:
     complete
     .bss start:0x0225dd94 end:0x0225de0c
 
-src/usa/overlay006/data_ov006_0225de1c.c:
+src/usa/overlay006/gOv006_Popup.c:
     complete
     .bss start:0x0225de1c end:0x0225df3c
 

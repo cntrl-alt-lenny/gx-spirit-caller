@@ -1,17 +1,17 @@
 #include "game/sprite_list.h"
 
-extern void GXS_LoadOAM(void *dst, int off, u32 len);
-extern void GX_LoadOAM(void *dst, int src, u32 size);
+extern void GXS_LoadOAM(const void *src, unsigned int offset, u32 size);
+extern void GX_LoadOAM(const void *src, unsigned int offset, u32 size);
 
 void SpriteList_Init(int engine) {
     SpriteQueue *queue;
 
     switch (engine) {
     case ENGINE_MAIN:
-        queue = data_02103d6c[0];
+        queue = gSpriteQueues[0];
         break;
     case ENGINE_SUB:
-        queue = data_02103d6c[1];
+        queue = gSpriteQueues[1];
         break;
     default:
         queue = 0;

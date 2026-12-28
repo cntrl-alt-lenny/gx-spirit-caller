@@ -8,27 +8,27 @@
 
         .bss
 
-        .global data_0219ef10
-data_0219ef10:
+        .global gCPS_StopMaintenance
+gCPS_StopMaintenance:
         .space 0x4
-        .global data_0219ef14
-data_0219ef14:
+        .global gCpsLinkIsOnFunc
+gCpsLinkIsOnFunc:
         .space 0x4
-        .global data_0219ef18
-data_0219ef18:
+        .global gDhcpLeaseTime
+gDhcpLeaseTime:
         .space 0x4
         .global gOwnIpAddress
 gOwnIpAddress:
         .space 0x4
-        .global data_0219ef20
-data_0219ef20:
+        .global gCpsReceiveWaitThread
+gCpsReceiveWaitThread:
         .space 0x4
-        .global data_0219ef24
-data_0219ef24:
+        .global gCPS_ReceiveBuffer
+gCPS_ReceiveBuffer:
         .space 0x4
-        .global data_0219ef28
-data_0219ef28:
+        .global gCpsReceiveBufferSize
+gCpsReceiveBufferSize:
         .space 0x4
-        .global data_0219ef2c
-data_0219ef2c:
+        .global gOwnMacAddress
+gOwnMacAddress:
         .space 0x8

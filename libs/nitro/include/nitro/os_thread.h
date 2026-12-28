@@ -23,7 +23,7 @@ typedef struct OSMutexQueue {
     OSMutex *tail;
 } OSMutexQueue;
 
-/* 0x18 bytes: data_0219b36c ends where data_0219b384 starts. Evidence: OS_LockMutex locks and
+/* 0x18 bytes: gSoundStreamMutex ends where gSoundLoaderMutex starts. Evidence: OS_LockMutex locks and
  * OS_UnlockMutex unlocks. */
 struct OSMutex {
     OSThreadQueue waiting; /* 0x00 */
@@ -33,9 +33,11 @@ struct OSMutex {
     OSMutex *prev;         /* 0x14 */
 };
 
-/* 0xc0 bytes: data_0219b490 ends where data_0219b550 starts. Evidence: OS_CreateThread fills one. */
+/* 0xc0 bytes: gSoundLoaderThread ends where gSoundTrackFades starts. Evidence: OS_CreateThread fills one. */
 struct OSThread {
-    u8 unk00[0x64];       /* saved registers, set up by OS_InitContext */
+    u32 cpsr;             /* 0x00: from here the saved registers, set up by OS_InitContext */
+    u32 r[15];            /* 0x04: r0 to r14, OS_LoadContext */
+    u8 unk40[0x24];
     u32 state;            /* 0x64: 0 waits, 1 can run, 2 has ended (OS_DestroyThread) */
     OSThread *nextInList; /* 0x68: OS_SelectThread walks it */
     u32 id;               /* 0x6c: counts up, OSi_GetUnusedThreadId */
@@ -50,10 +52,17 @@ struct OSThread {
     u32 *stackTop;        /* 0x94 */
     u32 unk98;
     OSThreadQueue joiners; /* 0x9c: woken by OS_DestroyThread when it ends */
-    u32 unkA4[3];
+    struct CpsSocket *socket; /* 0xa4: see CPS_SocRegister (game/cps.h) */
+    u32 unkA8[2];
     void *sleepAlarm; /* 0xb0: the alarm on the stack of OS_Sleep */
-    u8 unkB4[0xc];
+    void (*destructor)(int value); /* 0xb4: OSi_ExitThread calls it with the exit value */
+    u8 unkB8[8];
 };
+
+/* OSThread.state */
+#define OS_THREAD_WAITING 0
+#define OS_THREAD_READY 1
+#define OS_THREAD_ENDED 2
 
 /* The scheduler's state, gOsThreadInfo. Evidence: OSi_RescheduleThread. */
 typedef struct OSThreadInfo {

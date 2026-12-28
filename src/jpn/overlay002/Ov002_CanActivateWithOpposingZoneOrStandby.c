@@ -18,7 +18,7 @@ struct S021ff954 {
     u16 b12_15 : 4;
 };
 
-extern int Ov002_CountFreeMonsterZonesFor(struct S021ff954 *self, int arg);
+extern int Ov002_CountFreeMonsterZonesFor(const void *unusedEffect, int player);
 
 int Ov002_CanActivateWithOpposingZoneOrStandby(struct S021ff954 *self) {
     if (self->b6_11 == 2) return 1;

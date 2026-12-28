@@ -1,11 +1,11 @@
-; func_020947fc — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; Compression_UnpackLzChunk — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .global func_020947fc
+        .global Compression_UnpackLzChunk
         .arm
-func_020947fc:
+Compression_UnpackLzChunk:
     stmdb sp!, {r4, r5, r6, r7, r8, r9, sl}
     ldr r3, [r0]
     ldr r4, [r0, #0x4]

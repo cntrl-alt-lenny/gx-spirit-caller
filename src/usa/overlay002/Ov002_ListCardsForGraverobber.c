@@ -1,29 +1,26 @@
-#include "game/ov002_areas.h"
+#include "../game/ov002_battle.h"
+#include "../game/ov002_chain.h"
 
-typedef struct {
-    unsigned int id : 13;
-    unsigned int rest : 19;
-} Card;
-extern char data_ov002_022cf08c[];
-extern char data_ov002_022cf0a0[];
+extern char gOv002_Duel_GraveCount[];
 extern unsigned int Card_GetType(int id);
 extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 
-void Ov002_ListCardsForGraverobber(int arg0, int unused1, int unused2) {
+/* Lists the Spells in the opponent's Graveyard. */
+void Ov002_ListCardsForGraverobber(int player, int unusedEffectId, int unusedFilter) {
     unsigned int i;
-    Card *p;
-    char *base;
-    int player = 1 - arg0;
+    Ov002CardWord *card;
+    Ov002Player *row;
+    int opponent = 1 - player;
     i = 0;
-    if (*(unsigned int *)(data_ov002_022cf0a0 + (player & 1) * 0x868) > i) {
-        base = data_ov002_022cf08c + (player & 1) * 0x868;
-        p = (Card *)(base + 0x418);
+    if (*(unsigned int *)(gOv002_Duel_GraveCount + PLAYER_OFFSET(opponent)) > i) {
+        row = (Ov002Player *)((char *)&DUEL + PLAYER_OFFSET(opponent));
+        card = row->grave;
         do {
-            if (Card_GetType(p->id) == 0x16) {
-                Ov002_AddToCardList(player, GRAVE, i);
+            if (Card_GetType(card->id) == CARD_TYPE_SPELL) {
+                Ov002_AddToCardList(opponent, GRAVE, i);
             }
             i++;
-            p++;
-        } while (i < *(unsigned int *)(base + 0x14));
+            card++;
+        } while (i < row->graveCount);
     }
 }

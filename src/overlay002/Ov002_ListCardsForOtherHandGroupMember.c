@@ -1,15 +1,18 @@
-#include "game/ov002_areas.h"
+#include "game/ov002_effect_steps.h"
 
-/* Ov002_ListCardsForOtherHandGroupMember: kind-11 post if func_0202f1d8 of the idx card holds, the
- * card differs from arg1, and func_ov002_021ca440 holds. */
-#include "ov002_core.h"
-extern int func_0202f1d8(int card);
-extern int func_ov002_021ca440(int player, int id);
-void Ov002_ListCardsForOtherHandGroupMember(int player, int arg1, int idx) {
-    int id = ((struct Ov002Slot *)((char *)data_ov002_022cf16c + (player & 1) * 0x868 + idx * 4 + 288))->id;
-    if (func_0202f1d8(id) == 0 || id == arg1)
+extern int Card_IsThreePartMonsterGroup(int card);
+extern int Ov002_CanSpecialSummonCard(int player, int cardId);
+
+/* Tests one hand card: another member of the group than the card that asks, which can be Special
+ * Summoned. */
+void Ov002_ListCardsForOtherHandGroupMember(int player, int effectId, int handIndex) {
+    int id = DUEL.players[player & 1].hand[handIndex].id;
+
+    if (Card_IsThreePartMonsterGroup(id) == 0 || id == effectId) {
         return;
-    if (func_ov002_021ca440(player, id) == 0)
+    }
+    if (Ov002_CanSpecialSummonCard(player, id) == 0) {
         return;
-    Ov002_AddToCardList(player, HAND, idx);
+    }
+    Ov002_AddToCardList(player, HAND, handIndex);
 }

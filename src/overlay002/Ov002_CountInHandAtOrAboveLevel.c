@@ -1,25 +1,15 @@
-#include "ov002_core.h"
+#include "game/ov002_field.h"
 
-struct Rec3c50 { unsigned int id : 13; };
+extern u32 Card_GetLevel(int id);
 
-extern int Card_GetLevel(int id);
+int Ov002_CountInHandAtOrAboveLevel(int player, int level) {
+    u32 i;
+    int count;
 
-int Ov002_CountInHandAtOrAboveLevel(int arg0, int arg1) {
-    int off = (arg0 & 1) * 0x868;
-    unsigned int i;
-    int n;
-
-    n = i = 0;
-    if (i < *(unsigned int *)(data_ov002_022cf178 + off)) {
-        struct Rec3c50 *p;
-        char *row = data_ov002_022cf16c + off;
-        p = (struct Rec3c50 *)(row + 0x120);
-        do {
-            if (Card_GetLevel(p->id) >= arg1)
-                n++;
-            i++;
-            p++;
-        } while (i < *(unsigned int *)(row + 0xc));
+    for (count = i = 0; i < DUEL.players[player & 1].handCount; i++) {
+        if ((int)Card_GetLevel(DUEL.players[player & 1].hand[i].id) >= level) {
+            count++;
+        }
     }
-    return n;
+    return count;
 }

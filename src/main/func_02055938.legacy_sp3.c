@@ -1,57 +1,39 @@
-typedef struct {
-    char _pad0[0x10];
-    void *f_10;
-    int f_14;
-} item_t;
+#include "game/buddy_service.h"
 
-typedef struct {
-    char _pad0[0x100];
-    int f_100;
-    char _pad1[0x108 - 0x104];
-    int f_108;
-    char _pad2[0x1d8 - 0x10c];
-    int f_1d8;
-} obj_t;
+extern char gGpiDisconnectedError[];
 
-extern void GsMem_Free(void *block);
-extern int func_0205d4c0(item_t *self);
-extern int func_0205d674(void *arg0, item_t *item);
-extern int func_0205d6bc(void **pp, int val, int *out);
-extern void Gpi_SetErrorString(void *context, char *message);
+/* Forgets one buddy request of the profile, without an answer to it. */
+int func_02055938(GpConnection **connection, int profileId) {
+    GpConnection *c;
+    GpProfile *profile;
 
-extern char data_020ffc10[];
-
-int func_02055938(void *arg0, int key) {
-    obj_t *obj;
-    item_t *item;
-
-    if (arg0 == 0) {
+    if (connection == 0) {
         goto ret2_early;
     }
-    obj = *(obj_t **)arg0;
-    if (obj != 0) {
+    c = *connection;
+    if (c != 0) {
         goto main_path;
     }
 ret2_early:
-    return 2;
+    return GP_INVALID_CALL;
 main_path:
-    if (obj->f_108 != 0) {
-        return 0;
+    if (c->isIdle != 0) {
+        return GP_NO_ERROR;
     }
-    if (obj->f_1d8 == 4) {
-        Gpi_SetErrorString(arg0, data_020ffc10);
-        return 2;
+    if (c->connectState == GPI_DISCONNECTED) {
+        Gpi_SetErrorString(connection, gGpiDisconnectedError);
+        return GP_INVALID_CALL;
     }
-    if (!func_0205d6bc((void **)arg0, key, (int *)&item)) {
-        return 0;
+    if (!Gpi_FindProfile(connection, profileId, &profile)) {
+        return GP_NO_ERROR;
     }
-    item->f_14 -= 1;
-    if (obj->f_100 == 0 && item->f_14 <= 0) {
-        GsMem_Free(item->f_10);
-        item->f_10 = 0;
-        if (func_0205d4c0(item) != 0) {
-            func_0205d674(arg0, item);
+    profile->requestCount -= 1;
+    if (c->keepProfiles == 0 && profile->requestCount <= 0) {
+        GsMem_Free(profile->authSignature);
+        profile->authSignature = 0;
+        if (Gpi_IsProfileUnused(profile) != 0) {
+            Gpi_RemoveProfile(connection, profile);
         }
     }
-    return 0;
+    return GP_NO_ERROR;
 }

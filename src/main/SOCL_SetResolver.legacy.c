@@ -3,14 +3,14 @@ typedef struct {
     int b;
 } pair_0206e1e8_t;
 
-extern pair_0206e1e8_t data_0219ef34;
+extern pair_0206e1e8_t gDnsServers;
 extern int SOCL_GetHostID(void);
 
 int SOCL_SetResolver(int a, int b) {
     if (SOCL_GetHostID() == 0) {
         return -0x27;
     }
-    data_0219ef34.a = a;
-    data_0219ef34.b = b;
+    gDnsServers.a = a;
+    gDnsServers.b = b;
     return 0;
 }

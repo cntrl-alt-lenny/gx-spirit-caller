@@ -1,6 +1,6 @@
 #include "../game/ov002_command.h"
 
-extern int data_ov002_022cd664[];
+extern int gOv002_PlayerTypes[];
 
 extern void Ov002_RecordSlotAttack(int self, int slot);
 extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
@@ -10,7 +10,7 @@ void Ov002_CommandNegateAttack(void) {
     int player = COMMAND_PLAYER;
     int slot = COMMAND.a;
 
-    if (DUEL.linked == 0 || data_ov002_022cd664[DUEL.turnPlayer] != 2) {
+    if (DUEL.linked == 0 || gOv002_PlayerTypes[DUEL.turnPlayer] != 2) {
         DUEL.battleStep = 0xb;
         DUEL.battleStepState = 0;
     }

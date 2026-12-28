@@ -3,7 +3,7 @@
 extern int Ov002_CountActiveCards(int id);
 extern int Ov002_LacksPlayerEffect1A1B(int bit);
 
-int Ov002_CanActivateTurnMonsterFaceDown(Ov002Effect *effect, int unusedContext) {
+int Ov002_CanActivateTurnMonsterFaceDown(Ov002Effect *effect, Ov002Effect *unusedContext) {
     if (Ov002_CountActiveCards(LIGHT_OF_INTERVENTION) != 0) {
         return 0;
     }

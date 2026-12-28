@@ -1,21 +1,14 @@
-typedef struct {
-    char _0[0x10];
-    int  a;
-    int  b;
-    unsigned short *port;
-    unsigned int *addr;
-} req_0206ceb8_t;
+#include <game/sockets.h>
 
-extern req_0206ceb8_t *SOCLi_CreateCommandPacket(void *callback, char *socket, int wait);
-extern int SOCLi_ReadCallBack(void *a);
-extern int SOCLi_ExecCommandPacketInRecvPipe(int *p, void *packet);
+extern int SOCLi_ReadCallBack(CommandPacket *packet);
 
-int SOCLi_ExecReadCommand(char *socket, int a, int b, unsigned short *port, unsigned int *addr) {
-    req_0206ceb8_t *r = SOCLi_CreateCommandPacket((void *)SOCLi_ReadCallBack, socket, 1);
+int SOCLi_ExecReadCommand(Socket *socket, int buffer, int size, u16 *remotePort,
+                          unsigned int *remoteAddress) {
+    CommandPacket *packet = SOCLi_CreateCommandPacket(SOCLi_ReadCallBack, socket, 1);
 
-    r->a = a;
-    r->b = b;
-    r->port = port;
-    r->addr = addr;
-    return SOCLi_ExecCommandPacketInRecvPipe((int *)socket, r);
+    packet->args.read.buffer = buffer;
+    packet->args.read.size = size;
+    packet->args.read.remotePort = remotePort;
+    packet->args.read.remoteAddress = remoteAddress;
+    return SOCLi_ExecCommandPacketInRecvPipe(socket, packet);
 }

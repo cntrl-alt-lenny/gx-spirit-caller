@@ -1,108 +1,100 @@
-typedef struct {
-    signed char negative;
-    short power10;
-    unsigned char used;
-    unsigned char digitBytes[32];
-} BaseTen;
+/* float2str for the wide printf: writes the number as bytes in a buffer on the stack, then
+ * widens it to end just before `end`. Returns the first character, or 0 when the precision or a
+ * tested length is over PRINTF_CONVERSION_MAX. */
+#include "game/base_ten.h"
 
-typedef struct {
-    unsigned char unk00;
-    short requestedDigits;
-} DigitRequest;
+#define CHAR_CLASS_UPPER 0x200
 
-typedef struct {
-    unsigned char a, sign, b, alternate, c, d;
-    unsigned short conversion;
-    int width, precision;
-} Format;
-
-extern void __num2dec(const DigitRequest *fmt, double value, BaseTen *);
-extern void round_decimal__wide(BaseTen *value, int);
-extern int func_020aaddc(const char *);
-extern int mbstowcs(unsigned short *dst, const char *src, unsigned int size);
+extern void __num2dec(const DigitRequest *request, double value, BaseTen *out);
+extern void round_decimal__wide(BaseTen *value, int n);
+extern int func_020aaddc(const char *s); /* the length of a text */
+extern unsigned int mbstowcs(unsigned short *dst, const char *src, unsigned int size);
 extern unsigned short *wcscpy(unsigned short *dst, const unsigned short *src);
-extern unsigned short data_020c398c[];
-extern unsigned short data_02102ab0[], data_02102abc[], data_02102ac8[], data_02102ad0[];
-extern unsigned short data_02102ad8[], data_02102ae4[], data_02102af0[], data_02102af8[];
+extern const unsigned short gWideCharClasses[];
+extern unsigned short gWideUpperNegativeInfText[], gWideNegativeInfinityLower[], gWideInfString[],
+    gWideInfinityText[];
+extern unsigned short data_02102ad8[], data_02102ae4[]; /* L"-NAN", L"-nan" */
+extern unsigned short gWideNanText[], gWideNanLowerText[];
 
-unsigned short *float2str__wide(double value, unsigned short *end, Format fmt) {
-    DigitRequest form;
-    BaseTen dec;
+unsigned short *float2str__wide(double value, unsigned short *end, WidePrintfFormat format) {
+    DigitRequest request;
+    BaseTen decimal;
     char buffer[512];
     char *p, *q;
     unsigned short *result;
-    int precision = fmt.precision;
-    unsigned short conversion = fmt.conversion;
-    unsigned char alternate = fmt.alternate;
-    unsigned char sign = fmt.sign;
+    int precision = format.precision;
+    unsigned short conversion = format.conversion;
+    unsigned char alternate = format.alternate;
+    unsigned char sign = format.sign;
     int exponent, count, integer, fraction, i, j;
     int expSign;
 
-    if (precision > 509) {
+    if (precision > PRINTF_CONVERSION_MAX) {
         return 0;
     }
-    form.unk00 = 0;
-    form.requestedDigits = 32;
-    __num2dec(&form, value, &dec);
-    p = (char *)dec.digitBytes + dec.used;
-    while (dec.used > 1 && *--p == '0') {
-        --dec.used;
-        ++dec.power10;
+    request.unk00 = 0;
+    request.requestedDigits = BASE_TEN_DIGITS;
+    __num2dec(&request, value, &decimal);
+    p = (char *)decimal.digitBytes + decimal.used;
+    while (decimal.used > 1 && *--p == '0') {
+        --decimal.used;
+        ++decimal.power10;
     }
-    switch ((unsigned char)dec.digitBytes[0]) {
+    switch (decimal.digitBytes[0]) {
     case '0':
-        dec.power10 = 0;
+        decimal.power10 = 0;
         break;
     case 'I':
         if (value < 0.0) {
             result = end - 5;
-            if ((conversion < 128 ? (data_020c398c[conversion] & 0x200) : 0)) {
-                wcscpy(result, data_02102ab0);
+            if ((conversion < 128 ? (gWideCharClasses[conversion] & CHAR_CLASS_UPPER) : 0)) {
+                wcscpy(result, gWideUpperNegativeInfText);
             } else {
-                wcscpy(result, data_02102abc);
+                wcscpy(result, gWideNegativeInfinityLower);
             }
         } else {
             result = end - 4;
-            if ((conversion < 128 ? (data_020c398c[conversion] & 0x200) : 0)) {
-                wcscpy(result, data_02102ac8);
+            if ((conversion < 128 ? (gWideCharClasses[conversion] & CHAR_CLASS_UPPER) : 0)) {
+                wcscpy(result, gWideInfString);
             } else {
-                wcscpy(result, data_02102ad0);
+                wcscpy(result, gWideInfinityText);
             }
         }
         return result;
     case 'N':
-        if (dec.negative) {
+        if (decimal.negative) {
             result = end - 5;
-            if ((conversion < 128 ? (data_020c398c[conversion] & 0x200) : 0)) {
+            if ((conversion < 128 ? (gWideCharClasses[conversion] & CHAR_CLASS_UPPER) : 0)) {
                 wcscpy(result, data_02102ad8);
             } else {
                 wcscpy(result, data_02102ae4);
             }
         } else {
             result = end - 4;
-            if ((conversion < 128 ? (data_020c398c[conversion] & 0x200) : 0)) {
-                wcscpy(result, data_02102af0);
+            if ((conversion < 128 ? (gWideCharClasses[conversion] & CHAR_CLASS_UPPER) : 0)) {
+                wcscpy(result, gWideNanText);
             } else {
-                wcscpy(result, data_02102af8);
+                wcscpy(result, gWideNanLowerText);
             }
         }
         return result;
     }
-    dec.power10 = dec.power10 + (dec.used - 1);
+    /* From the power of the last digit to the power of the first. */
+    decimal.power10 = decimal.power10 + (decimal.used - 1);
     p = buffer + 512;
     --p;
     *p = 0;
     switch (conversion) {
     case 'g':
     case 'G':
-        if (dec.used > precision) {
-            round_decimal__wide(&dec, precision);
+        if (decimal.used > precision) {
+            round_decimal__wide(&decimal, precision);
         }
-        if (dec.power10 < -4 || dec.power10 >= precision) {
+        if (decimal.power10 < -4 || decimal.power10 >= precision) {
             if (alternate) {
                 --precision;
             } else {
-                precision = dec.used - 1;
+                precision = decimal.used - 1;
             }
             if (conversion == 'g') {
                 conversion = 'e';
@@ -111,9 +103,9 @@ unsigned short *float2str__wide(double value, unsigned short *end, Format fmt) {
             }
         } else {
             if (alternate) {
-                precision -= dec.power10 + 1;
+                precision -= decimal.power10 + 1;
             } else {
-                precision = dec.used - (dec.power10 + 1);
+                precision = decimal.used - (decimal.power10 + 1);
                 if (precision < 0) {
                     precision = 0;
                 }
@@ -122,10 +114,10 @@ unsigned short *float2str__wide(double value, unsigned short *end, Format fmt) {
         }
     case 'e':
     case 'E':
-        if (dec.used > precision + 1) {
-            round_decimal__wide(&dec, precision + 1);
+        if (decimal.used > precision + 1) {
+            round_decimal__wide(&decimal, precision + 1);
         }
-        exponent = dec.power10;
+        exponent = decimal.power10;
         expSign = '+';
         count = 0;
         if (exponent < 0) {
@@ -140,17 +132,17 @@ unsigned short *float2str__wide(double value, unsigned short *end, Format fmt) {
         p[-1] = expSign;
         p -= 2;
         *p = conversion;
-        if (buffer - p + precision > 509) {
+        if (buffer - p + precision > PRINTF_CONVERSION_MAX) {
             return 0;
         }
-        if (dec.used < precision + 1) {
-            i = precision + 2 - dec.used;
+        if (decimal.used < precision + 1) {
+            i = precision + 2 - decimal.used;
             while (--i) {
                 *--p = '0';
             }
         }
-        q = (char *)dec.digitBytes + dec.used;
-        i = dec.used - 1;
+        q = (char *)decimal.digitBytes + decimal.used;
+        i = decimal.used - 1;
         while (i != 0) {
             *--p = *--q;
             --i;
@@ -158,27 +150,27 @@ unsigned short *float2str__wide(double value, unsigned short *end, Format fmt) {
         if (precision != 0 || alternate != 0) {
             *--p = '.';
         }
-        *--p = (unsigned char)dec.digitBytes[0];
-        if (dec.negative) {
+        *--p = decimal.digitBytes[0];
+        if (decimal.negative) {
             *--p = '-';
-        } else if (sign == 1) {
+        } else if (sign == PRINTF_SIGN_PLUS) {
             *--p = '+';
-        } else if (sign == 2) {
+        } else if (sign == PRINTF_SIGN_SPACE) {
             *--p = ' ';
         }
         break;
     case 'f':
     case 'F':
     fixed_format:
-        exponent = dec.power10;
-        fraction = dec.used - exponent - 1;
+        exponent = decimal.power10;
+        fraction = decimal.used - exponent - 1;
         if (fraction < 0) {
             fraction = 0;
         }
         if (fraction > precision) {
-            round_decimal__wide(&dec, dec.used - (fraction - precision));
-            exponent = dec.power10;
-            fraction = dec.used - exponent - 1;
+            round_decimal__wide(&decimal, decimal.used - (fraction - precision));
+            exponent = decimal.power10;
+            fraction = decimal.used - exponent - 1;
             if (fraction < 0) {
                 fraction = 0;
             }
@@ -187,15 +179,15 @@ unsigned short *float2str__wide(double value, unsigned short *end, Format fmt) {
         if (integer < 0) {
             integer = 0;
         }
-        if (integer + fraction > 509) {
+        if (integer + fraction > PRINTF_CONVERSION_MAX) {
             return 0;
         }
-        q = (char *)dec.digitBytes + dec.used;
+        q = (char *)decimal.digitBytes + decimal.used;
         count = precision - fraction;
         for (i = 0; i < count; ++i) {
             *--p = '0';
         }
-        for (j = 0; j < fraction && j < dec.used; ++j) {
+        for (j = 0; j < fraction && j < decimal.used; ++j) {
             *--p = *--q;
         }
         for (; j < fraction; ++j) {
@@ -205,7 +197,7 @@ unsigned short *float2str__wide(double value, unsigned short *end, Format fmt) {
             *--p = '.';
         }
         if (integer) {
-            for (i = 0; i < integer - dec.used; ++i) {
+            for (i = 0; i < integer - decimal.used; ++i) {
                 *--p = '0';
             }
             for (; i < integer; ++i) {
@@ -214,11 +206,11 @@ unsigned short *float2str__wide(double value, unsigned short *end, Format fmt) {
         } else {
             *--p = '0';
         }
-        if (dec.negative) {
+        if (decimal.negative) {
             *--p = '-';
-        } else if (sign == 1) {
+        } else if (sign == PRINTF_SIGN_PLUS) {
             *--p = '+';
-        } else if (sign == 2) {
+        } else if (sign == PRINTF_SIGN_SPACE) {
             *--p = ' ';
         }
         break;

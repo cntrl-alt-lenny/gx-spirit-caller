@@ -3,7 +3,7 @@
 #include "../game/ov002_battle.h"
 
 extern int Card_IsMonster(int id);
-extern int func_0203141c(int);
+extern int Card_HasHandActivation(int x);
 
 int Ov002_MatchesEventReplyFilter(int side, int card) {
     u32 i;
@@ -54,7 +54,7 @@ int Ov002_MatchesEventReplyFilter(int side, int card) {
             case CHAIN_DISAPPEARANCE:
                 return 1;
             }
-            if (Card_IsMonster(card) != 0 && func_0203141c(card) == 0) {
+            if (Card_IsMonster(card) != 0 && Card_HasHandActivation(card) == 0) {
                 return 1;
             }
             break;

@@ -6,8 +6,8 @@ extern u64 OS_GetTick(void);
 extern u64 _ll_udiv(u64, u64);
 /* BIOS thunk's C definition omits the r0 delay argument used by callers. */
 extern void WaitByLoop();
-extern unsigned short data_0219d990;
-extern int data_0219d994;
+extern unsigned short gDwcBackupFifoResult;
+extern int gDwcBackupNvramDone;
 extern unsigned char data_0219d9c0[];
 static inline int send1(u32 a, u32 b, u32 c) {
     if (PXI_SendWordByFifo(4, ((a >> 16) & 0xff) | 0x02002300, 0) < 0) return 0;
@@ -37,7 +37,7 @@ int DwcBackup_RunFifoTransaction(u32 state, u32 a, u32 b, u32 c) {
     u64 start;
     for (;;) {
         if (!sent) {
-            data_0219d994 = 0;
+            gDwcBackupNvramDone = 0;
             switch (state) {
             case 1:
                 sent = send1(a, b, c);
@@ -54,9 +54,9 @@ int DwcBackup_RunFifoTransaction(u32 state, u32 a, u32 b, u32 c) {
             case 6: sent = PXI_SendWordByFifo(4, 0x03002d00, 0) >= 0; break;
             case 7: sent = PXI_SendWordByFifo(4, 0x03002100, 0) >= 0; break;
             }
-        } else if (data_0219d994 == 1) {
+        } else if (gDwcBackupNvramDone == 1) {
             sent = 0;
-            if (data_0219d990 == 0) {
+            if (gDwcBackupFifoResult == 0) {
             switch (state) {
             case 1: return 1;
             case 2: state = 4; break;

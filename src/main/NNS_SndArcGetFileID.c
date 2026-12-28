@@ -1,12 +1,8 @@
-extern char *gSndArcCurrent;
+#include "game/library_objects.h"
 
-typedef struct {
-    int a;
-    int b;
-} pair_0208904c_t;
+extern SndArc *gSndArcCurrent;
 
-void NNS_SndArcGetFileID(pair_0208904c_t *out) {
-    /* Copy as a struct so mwcc emits ldr-ldr-str-str (load both
-     * fields before storing) — matches target's order. */
-    *out = *(pair_0208904c_t *)((char *)gSndArcCurrent + 0x7c);
+/* The file ID of the current archive file itself. */
+void NNS_SndArcGetFileID(FsFileId *out) {
+    *out = gSndArcCurrent->fileId;
 }

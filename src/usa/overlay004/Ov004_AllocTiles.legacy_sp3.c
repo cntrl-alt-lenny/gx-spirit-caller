@@ -26,7 +26,7 @@ UiTiles *Ov004_AllocTiles(int display, int size, int fromStart, int *outTile) {
             cur = next;
         }
         if (cur == &gOv004_Tiles[display].last) {
-            func_02093b08();
+            OS_HaltForever();
         }
     } else {
         for (cur = &gOv004_Tiles[display].last; cur != &gOv004_Tiles[display].first;) {
@@ -42,7 +42,7 @@ UiTiles *Ov004_AllocTiles(int display, int size, int fromStart, int *outTile) {
             cur = prev;
         }
         if (cur == &gOv004_Tiles[display].first) {
-            func_02093b08();
+            OS_HaltForever();
         }
     }
     *outTile = tiles->tile;

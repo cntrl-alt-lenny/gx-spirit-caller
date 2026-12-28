@@ -1,8 +1,8 @@
 #include "game/ov002_effect_steps.h"
 
-extern int Ov002_FindInExtraDeckById(int player, int);
-extern int Ov002_CanSpecialSummon(int);
-extern int Ov002_CountFreeMonsterZones(int);
+extern int Ov002_FindInExtraDeckById(int player, int cardId);
+extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_CountFreeMonsterZones(int arg0);
 extern void func_ov002_0227adb8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 
 int Ov002_ResolveSummonStoredFusion(Ov002Effect *effect) {

@@ -1,7 +1,7 @@
 #include "game/ov002_chain.h"
 #include "game/ov002_turn.h"
 
-extern char data_ov002_022cf178[];
+extern char gOv002_HandCounts[];
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_CanActivateSlotAgainstEffect(int player, int side, int zone, Ov002Effect *other);
 extern int Ov002_CanActivateHandAgainstEffect(int player, int index, Ov002Effect *other);
@@ -25,7 +25,7 @@ int Ov002_HasEventReply(int player, int applyFilter) {
         }
     }
     handIndex = 0;
-    if (handIndex < *(unsigned *)(data_ov002_022cf178 + (player & 1) * sizeof(Ov002Player))) {
+    if (handIndex < *(unsigned *)(gOv002_HandCounts + (player & 1) * sizeof(Ov002Player))) {
         row = &DUEL.players[player & 1];
         card = row->hand;
         do {

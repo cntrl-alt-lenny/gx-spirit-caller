@@ -5,18 +5,18 @@
 #include <runtime/string_compare.h>
 
 extern int func_020aace8(const char *s);
-extern char data_020feb48[];
-extern const u8 *data_020feb18[];
-extern int data_021aa380;
-extern long long data_0219d988;
-extern int data_0219d984;
+extern char gDwcAuthSampleHttpDate[];
+extern const u8 *gDwcAuthMonthNames[];
+extern int gErrno;
+extern long long gDwcAuthServerTimeOffset;
+extern int gDwcAuthHasServerTimeOffset;
 int DwcAuth_SetServerTimeOffset(const char *s) {
     int date[4];
     int time[3];
     char buf[36];
     long long now, then;
     int i;
-    if (!(func_020aace8(s) != func_020aace8(data_020feb48))) {
+    if (!(func_020aace8(s) != func_020aace8(gDwcAuthSampleHttpDate))) {
     if (!(s[7] != ' ')) {
     if (!(s[11] != ' ')) {
     if (!(s[16] != ' ')) {
@@ -34,34 +34,34 @@ int DwcAuth_SetServerTimeOffset(const char *s) {
     buf[19] = 0;
     buf[22] = 0;
     buf[25] = 0;
-    data_021aa380 = 0;
+    gErrno = 0;
     date[0] = atol(buf + 12);
-    if (!(data_021aa380 == 34)) {
+    if (!(gErrno == 34)) {
     date[0] -= 2000;
     date[1] = 13;
     for (i = 0; i < 12; i++) {
-        if (strcmp(data_020feb18[i], (const u8 *)(buf + 8)) == 0) {
+        if (strcmp(gDwcAuthMonthNames[i], (const u8 *)(buf + 8)) == 0) {
             date[1] = i + 1;
             break;
         }
     }
     if (!((unsigned int)date[1] > 12)) {
-    data_021aa380 = 0;
+    gErrno = 0;
     date[2] = atol(buf + 5);
-    if (!(data_021aa380 == 34)) {
-    data_021aa380 = 0;
+    if (!(gErrno == 34)) {
+    gErrno = 0;
     time[0] = atol(buf + 17);
-    if (!(data_021aa380 == 34)) {
-    data_021aa380 = 0;
+    if (!(gErrno == 34)) {
+    gErrno = 0;
     time[1] = atol(buf + 20);
-    if (!(data_021aa380 == 34)) {
-    data_021aa380 = 0;
+    if (!(gErrno == 34)) {
+    gErrno = 0;
     time[2] = atol(buf + 23);
-    if (!(data_021aa380 == 34)) {
+    if (!(gErrno == 34)) {
     then = RTC_ConvertDateTimeToSecond(date, time);
     if (!(then == -1)) {
-    data_0219d988 = now - then;
-    data_0219d984 = 1;
+    gDwcAuthServerTimeOffset = now - then;
+    gDwcAuthHasServerTimeOffset = 1;
     return 1;
     }
     }
@@ -82,3 +82,5 @@ int DwcAuth_SetServerTimeOffset(const char *s) {
     }
     return 0;
 }
+
+

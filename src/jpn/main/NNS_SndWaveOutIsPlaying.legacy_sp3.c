@@ -5,7 +5,7 @@ struct Obj {
     int fc;
     int f10;
 };
-extern int SND_IsFinishedCommandTag(int a);
+extern int SND_IsFinishedCommandTag(unsigned int a);
 extern int SND_GetChannelStatus(void);
 
 int NNS_SndWaveOutIsPlaying(struct Obj *o) {

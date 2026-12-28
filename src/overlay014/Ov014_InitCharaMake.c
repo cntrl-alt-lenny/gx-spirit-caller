@@ -12,7 +12,7 @@ int Ov014_InitCharaMake(void) {
     Screen_Reset();
     GX_SetBankForLCDC(VRAM_ALL_BANKS);
     MIi_CpuClearFast(0, ALL_VRAM, ALL_VRAM_SIZE);
-    func_0208cc90();
+    GX_DisableBankForLCDC();
     /* This variable is only there to match. */
     {
         u16 power = REG_POWCNT1;

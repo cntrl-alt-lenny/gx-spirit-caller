@@ -26,7 +26,7 @@ void Ov011_UpdateAmbience(int view) {
     }
     switch (view) {
     case VIEW_AREA: {
-        int picture = data_ov000_021c74b4.nextPicture;
+        int picture = gOv000_Story_Background.nextPicture;
 
         if (SysWork_GetPartOfDay() == DAY
                 && (picture == PICTURE_HARBOUR || picture == PICTURE_LIGHT_HOUSE)) {

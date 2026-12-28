@@ -1,7 +1,7 @@
 extern void WCMi_CpsifSendNullPacket(void);
 extern void WCMi_ResetKeepAliveAlarm(void);
 
-void WcmKeepAliveAlarm(int x) {
+void WcmKeepAliveAlarm(void *unused) {
     WCMi_CpsifSendNullPacket();
     WCMi_ResetKeepAliveAlarm();
 }

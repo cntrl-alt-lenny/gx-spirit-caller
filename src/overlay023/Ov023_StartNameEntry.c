@@ -4,14 +4,14 @@
 
 #define PLAYER_NAME_SIZE 0x14
 
-extern char data_02105989[];                /* the player's name in the saved game */
+extern char gSave_Name[];                /* the player's name in the saved game */
 
 /* First step: loads the texts, forgets the name and gives it to the keyboard. */
 int Ov023_StartNameEntry(void) {
     CardData_SetWork(gOv023_GameText);
     CardData_Load(gSave.language);
     GameText_Load(gSave.language);
-    MI_CpuFill8(data_02105989, 0, PLAYER_NAME_SIZE);
-    Ov005_SetKeyboardText(data_02105989, KEYBOARD_CONFIRMED_NAME);
+    MI_CpuFill8(gSave_Name, 0, PLAYER_NAME_SIZE);
+    Ov005_SetKeyboardText(gSave_Name, KEYBOARD_CONFIRMED_NAME);
     return 1;
 }

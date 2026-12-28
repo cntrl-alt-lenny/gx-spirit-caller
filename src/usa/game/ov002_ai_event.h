@@ -13,7 +13,7 @@ typedef struct {
     u32 : 15;
 } Ov002AiEventDetail;
 
-extern Ov002AiEventDetail data_ov002_022ce7a4[];
+extern Ov002AiEventDetail gOv002_Chain_EventDetails[];
 
 /* Kuriboh and Sebek's Blessing use the low half of the event value. */
 typedef struct {

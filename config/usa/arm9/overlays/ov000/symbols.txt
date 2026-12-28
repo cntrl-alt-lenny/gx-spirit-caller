@@ -15,7 +15,7 @@ Ov000_ClearBlockList kind:function(arm,size=0x1c) addr:0x021aad74
 Ov000_FreeBlockList kind:function(arm,size=0x30) addr:0x021aad90
 func_ov000_021aadc0 kind:function(arm,size=0x18) addr:0x021aadc0
 func_ov000_021aadd8 kind:function(arm,size=0xc) addr:0x021aadd8
-func_ov000_021aade4 kind:function(arm,size=0x20) addr:0x021aade4
+Ov000_ResetOwnerAndFreePath kind:function(arm,size=0x20) addr:0x021aade4
 Ov000_RgbToHsv kind:function(arm,size=0x138) addr:0x021aae04
 Ov000_HsvToRgb kind:function(arm,size=0x194) addr:0x021aaf3c
 Ov000_CountBits kind:function(arm,size=0x6c) addr:0x021ab0d0
@@ -386,7 +386,7 @@ gOv000_SuffixJ kind:data(any) addr:0x021b67ec
 gOv000_BlackBackground kind:data(any) addr:0x021b67f0
 gOv000_Commands kind:data(any) addr:0x021b680c
 gOv000_CommandNames kind:data(any) addr:0x021b68e4
-data_ov000_021b69e4 kind:data(any) addr:0x021b69e4
+gOv000_CommandNames_ArgumentCount kind:data(any) addr:0x021b69e4
 gOv000_PlayerNameTag kind:data(any) addr:0x021b9fbc
 gOv000_OwnCardTag kind:data(any) addr:0x021b9fcc
 gOv000_YourCardTag kind:data(any) addr:0x021b9fd8
@@ -1560,19 +1560,19 @@ gOv000_Camera kind:bss addr:0x021c7300
 gOv000_DefaultCamera kind:bss addr:0x021c7304
 gOv000_BlockList kind:bss addr:0x021c744c
 gOv000_Screens kind:bss addr:0x021c7450
-data_ov000_021c7460 kind:bss addr:0x021c7460
+gOv000_ScreenWindows kind:bss addr:0x021c7460
 gOv000_Fade kind:bss addr:0x021c74a8
 gOv000_Story kind:bss addr:0x021c74ac
-data_ov000_021c74b4 kind:bss addr:0x021c74b4
-data_ov000_021c74e4 kind:bss addr:0x021c74e4
-data_ov000_021c74e8 kind:bss addr:0x021c74e8
-data_ov000_021c74ec kind:bss addr:0x021c74ec ambiguous
-data_ov000_021c7524 kind:bss addr:0x021c7524
-data_ov000_021c752c kind:bss addr:0x021c752c
-data_ov000_021c755c kind:bss addr:0x021c755c
-data_ov000_021c7580 kind:bss addr:0x021c7580
-data_ov000_021c7638 kind:bss addr:0x021c7638
-data_ov000_021c7690 kind:bss addr:0x021c7690
+gOv000_Story_Background kind:bss addr:0x021c74b4
+gOv000_Story_Window kind:bss addr:0x021c74e4
+gOv000_Story_IconCells kind:bss addr:0x021c74e8
+gOv000_Story_Icons kind:bss addr:0x021c74ec ambiguous
+gOv000_Story_Cursors kind:bss addr:0x021c7524
+gOv000_WindowButtons kind:bss addr:0x021c752c
+gOv000_Story_WindowLabel kind:bss addr:0x021c755c
+gOv000_Story_ChoicesCopy kind:bss addr:0x021c7580
+gOv000_BackButtons kind:bss addr:0x021c7638
+gOv000_Story_TextState kind:bss addr:0x021c7690
 gOv000_BackgroundColours kind:bss addr:0x021c7760
 gOv000_ShiftedColours kind:bss addr:0x021c7960
 gOv000_ScriptWork kind:bss addr:0x021c7b60

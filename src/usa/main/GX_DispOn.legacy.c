@@ -1,14 +1,14 @@
 typedef unsigned short u16;
 typedef unsigned int u32;
-extern u16 data_021023b8;
-extern u16 data_021a6220;
+extern u16 gGX_IsDispOn;
+extern u16 gGxDisplayMode;
 #define REG_DISPCNT (*(volatile u32 *)0x04000000)
 
 void GX_DispOn(void) {
-    u16 mode = data_021a6220;
+    u16 mode = gGxDisplayMode;
     u32 m;
 
-    data_021023b8 = 1;
+    gGX_IsDispOn = 1;
     m = mode;
     if (m != 0) {
         u32 cnt = REG_DISPCNT;

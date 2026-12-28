@@ -1,21 +1,17 @@
 #include "../game/ov002_board.h"
+#include "../game/script_player.h"
 
 typedef struct {
     void *resource;
     int count;
 } SpriteEffectDefinition;
 
-extern SpriteEffectDefinition data_ov002_022ccf9c[];
-extern void *Script_Open(void *script);
-extern int Script_Start(void *script);
-extern int Script_SetCloseCallback(void *script, void (*callback)(), void *);
-extern void *Script_FindObject(void *script, int type, int index);
-extern void ScriptObject_SetValue(void *object, int index, int value);
+extern SpriteEffectDefinition gOv002_SpriteEffectDefinitions[];
 extern void Ov002_ClearSpriteEffectSlot(Ov002SpriteEffect *slot);
 
 void *Ov002_StartSpriteEffect(Ov002SpriteEffect *slots, int effectId, unsigned int packed,
         const void *firstPosition, const void *secondPosition) {
-    SpriteEffectDefinition *def = &data_ov002_022ccf9c[effectId];
+    SpriteEffectDefinition *def = &gOv002_SpriteEffectDefinitions[effectId];
     Ov002SpriteEffect *slot;
     int i;
     void *object;

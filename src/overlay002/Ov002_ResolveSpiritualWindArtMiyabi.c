@@ -1,21 +1,20 @@
-typedef unsigned short u16;
-struct Node;
-struct node;
-extern int Ov002_IsTargetStillThere(struct Node *self, int idx, int *out);
-extern u16 Ov002_GetTargetSlot(struct node *arg0, int arg1);
-extern int Ov002_EffectStillFitsSlot(int effect, int player, int slot);
-extern int func_ov002_021dea04(int a, int b, int c);
+#include "game/ov002_effect_steps.h"
 
-int Ov002_ResolveSpiritualWindArtMiyabi(struct Node *self)
-{
-    int v;
-    int lo, hi;
-    if (Ov002_IsTargetStillThere(self, 0, 0)) {
-        v = Ov002_GetTargetSlot((struct node *)self, 0);
-        lo = v & 0xff;
-        hi = ((u16)v >> 8) & 0xff;
-        if (Ov002_EffectStillFitsSlot((int)self, lo, hi)) {
-            func_ov002_021dea04((int)self, lo, hi);
+/* Asks to move a slot's card to the deck, or to the Extra Deck if it is a Fusion. */
+extern int Ov002_ReturnSlotToDeckBottom(Ov002Effect *effect, int player, int slot);
+extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
+
+/* Asks for that move if the target is still there and still fits. */
+int Ov002_ResolveSpiritualWindArtMiyabi(Ov002Effect *effect) {
+    int target;
+    int player, slot;
+
+    if (Ov002_IsTargetStillThere(effect, 0, 0)) {
+        target = Ov002_GetTargetSlot(effect, 0);
+        player = target & 0xff;
+        slot = ((u16)target >> 8) & 0xff;
+        if (Ov002_EffectStillFitsSlot(effect, player, slot)) {
+            Ov002_ReturnSlotToDeckBottom(effect, player, slot);
         }
     }
     return 0;

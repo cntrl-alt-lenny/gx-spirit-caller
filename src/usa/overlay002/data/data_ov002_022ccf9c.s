@@ -24,7 +24,7 @@
         .extern data_020d0cf0
         .extern data_020d0d50
         .extern data_020d0da0
-        .extern data_020d0e10
+        .extern gAttackReflectionScript
         .extern data_020d0e80
         .extern data_020d0ee0
         .extern data_020d1120
@@ -83,8 +83,8 @@
         .extern data_020e0c60
         .extern data_020d67a0
 
-        .global data_ov002_022ccf9c
-data_ov002_022ccf9c:
+        .global gOv002_SpriteEffectDefinitions
+gOv002_SpriteEffectDefinitions:
         .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
         .word data_020ce340
         .byte 0x01, 0x00, 0x00, 0x00
@@ -122,7 +122,7 @@ data_ov002_022ccf9c:
         .byte 0x01, 0x00, 0x00, 0x00
         .word data_020d0da0
         .byte 0x01, 0x00, 0x00, 0x00
-        .word data_020d0e10
+        .word gAttackReflectionScript
         .byte 0x01, 0x00, 0x00, 0x00
         .word data_020d0e80
         .byte 0x01, 0x00, 0x00, 0x00

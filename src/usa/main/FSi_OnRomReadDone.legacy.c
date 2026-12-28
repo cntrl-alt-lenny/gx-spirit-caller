@@ -1,6 +1,8 @@
-extern int CARD_IsPulledOut(void);
-extern void FS_NotifyArchiveAsyncEnd(int self, int);
+#include "../game/file_system.h"
 
-void FSi_OnRomReadDone(int a0) {
-    FS_NotifyArchiveAsyncEnd(a0, CARD_IsPulledOut() ? 5 : 0);
+extern int CARD_IsPulledOut(void);
+
+/* Ends a read of the card's archive; the result is 5 when the card was pulled out. */
+void FSi_OnRomReadDone(void *archive) {
+    FS_NotifyArchiveAsyncEnd(archive, CARD_IsPulledOut() ? 5 : 0);
 }

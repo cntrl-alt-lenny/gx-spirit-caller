@@ -1,22 +1,23 @@
+#include "../game/ov002_field.h"
+
 extern int Ov002_GetSlotCardId(int player, int slot);
-extern char data_ov002_022cf08c[];
 
-int Ov002_CountFaceUpMonstersWhere(int player, int (*fn)(int))
-{
-    int i;
+/* Leaves out monsters whose slot flags 1 or 2 are set. */
+int Ov002_CountFaceUpMonstersWhere(int player, int (*test)(int cardId)) {
+    int slot;
     int count = 0;
-    char *row = data_ov002_022cf08c + (player & 1) * 0x868;
 
-    for (i = 0; i < 5; i++, row += 0x14) {
-        unsigned int flags;
-        if (*(unsigned short *)(row + 0x38) == 0) {
+    for (slot = 0; slot < MONSTER_SLOTS; slot++) {
+        u32 flags;
+
+        if (SLOT(player, slot).faceUp == 0) {
             continue;
         }
-        flags = *(unsigned int *)(row + 0x40);
+        flags = SLOT(player, slot).flags;
         if (((flags >> 1) | (flags >> 2)) & 1) {
             continue;
         }
-        if (fn(Ov002_GetSlotCardId(player, i)) != 0) {
+        if (test(Ov002_GetSlotCardId(player, slot)) != 0) {
             count++;
         }
     }

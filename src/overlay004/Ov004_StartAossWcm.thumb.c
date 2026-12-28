@@ -1,6 +1,8 @@
 #pragma thumb on
 #include "ov004_aoss.h"
 
+#define WCM_WORK_SIZE 0x2300
+
 /* Starts the wireless driver. The memory holds the key, the configuration, the
  * manager's work, the network to join and the receive buffer. */
 int Ov004_StartAossWcm(void (*handler)(int message, int value), void *memory, int size) {
@@ -9,7 +11,7 @@ int Ov004_StartAossWcm(void (*handler)(int message, int value), void *memory, in
     gOv004_AossJoinKey = memory;
     gOv004_AossWcmConfig = (ClientBuffers *)ALIGN_AFTER(memory, 0x50, 4);
     gOv004_AossWcmWork = (u8 *)ALIGN_AFTER(gOv004_AossWcmConfig, sizeof(ClientBuffers), 32);
-    gOv004_AossJoinDesc = (ClientNetwork *)ALIGN_AFTER(gOv004_AossWcmWork, 0x2300, 32);
+    gOv004_AossJoinDesc = (ClientNetwork *)ALIGN_AFTER(gOv004_AossWcmWork, WCM_WORK_SIZE, 32);
     gOv004_AossWcmConfig->storage =
         (void *)ALIGN_AFTER(gOv004_AossJoinDesc, sizeof(ClientNetwork), 32);
     gOv004_AossWcmConfig->capacity = (u32)memory + size - (u32)gOv004_AossWcmConfig->storage;
@@ -17,7 +19,7 @@ int Ov004_StartAossWcm(void (*handler)(int message, int value), void *memory, in
     gOv004_AossWcmConfig->initMode = 3;
     gOv004_AossWcmHandler = handler;
     if (gOv004_AossDriverState == 0) {
-        if (WCM_Init(gOv004_AossWcmWork, 0x2300) != 0) {
+        if (WCM_Init(gOv004_AossWcmWork, WCM_WORK_SIZE) != 0) {
             OS_RestoreIrq(irq);
             return 0;
         }

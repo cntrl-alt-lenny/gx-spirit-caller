@@ -2,7 +2,7 @@
 #include "../game/ov002_chain.h"
 
 extern int Ov002_CountFreeMonsterZonesUncapped(int self);
-extern int Ov002_IsZoneUsable(int side, int slot);
+extern int Ov002_IsZoneUsable(int player, int slot);
 extern int Ov002_FilterUriaLordOfSearingFlamesTrap(int player, int area, int index);
 extern int Ov002_FilterHamonLordOfStrikingThunderSpell(int player, int area, int index);
 extern int Ov002_FilterMaterialForCard6600(int player, int area, int index);

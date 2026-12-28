@@ -41,12 +41,12 @@
         .extern Ov002_ListCardsForDustTornado
         .extern Ov002_ListCardsForSerpentinePrincess
         .extern Ov002_ListCardsForChosenOne
-        .extern func_ov002_02249ddc
+        .extern Ov002_ListCardsForBattleLossesThisTurn
         .extern Ov002_ListCardsForRevivableFusionMaterials
         .extern Ov002_ListCardsForInsectImitation
         .extern Ov002_ListCardsForOpponentGraveByAttribute
         .extern Ov002_ListCardsForEntireDeckAndGrave
-        .extern func_ov002_0224a1a4
+        .extern Ov002_ListCardsForGraveBeastRevival
         .extern Ov002_ListCardsForFlaggedGraveSpells
         .extern Ov002_ListCardsForSameTypeGraveCards
         .extern Ov002_ListCardsForExactIdInHandOrDeck
@@ -79,7 +79,7 @@
         .extern Ov002_ListCardsForBookOfLife
         .extern Ov002_ListCardsForCallOfTheMummy
         .extern Ov002_ListCardsForToonTableOfContents
-        .extern func_ov002_0224bba0
+        .extern Ov002_ListCardsForOtherPlantGraveRevival
         .extern Ov002_ListCardsForHiddenSoldiers
         .extern Ov002_ListCardsForLevelFourHandSummon
         .extern Ov002_ListCardsForSameNameDeckSummon
@@ -90,7 +90,7 @@
         .extern Ov002_ListCardsForDeckExceptMarkedParasite
         .extern Ov002_ListCardsForMetamorphosis
         .extern Ov002_ListCardsForRopeOfSpirit
-        .extern func_ov002_0224c358
+        .extern Ov002_ListCardsForDeckZombiesUpTo1200Def
         .extern Ov002_ListCardsForFrontlineBase
         .extern Ov002_ListCardsForOpponentGraveRevival
         .extern Ov002_ListCardsForTributeDoll
@@ -107,7 +107,7 @@
         .extern Ov002_ListCardsForArsenalRobber
         .extern Ov002_ListCardsForMagicalDimension
         .extern Ov002_ListCardsForDarkScorpionMeanaeTheThorn
-        .extern func_ov002_0224ce2c
+        .extern Ov002_ListCardsForDeckEquipSpells
         .extern Ov002_ListCardsForPandemonium
         .extern Ov002_ListCardsForArchfiendsRoar
         .extern Ov002_ListCardsForRayOfHope
@@ -129,7 +129,7 @@
         .extern Ov002_ListCardsForNinjitsuArtOfTransformation
         .extern Ov002_ListCardsForBeckoningLight
         .extern Ov002_ListCardsForSpiritOfThePharaoh
-        .extern func_ov002_0224de90
+        .extern Ov002_ListCardsForGraveContinuousSpells
         .extern Ov002_ListCardsForNormalRevivalUpToLevelThree
         .extern Ov002_ListCardsForDeckNormalsUpToLevelThree
         .extern Ov002_ListCardsForNightAssailant
@@ -146,9 +146,9 @@
         .extern Ov002_ListCardsForNamedGraveGroupSummon
         .extern Ov002_ListCardsForMonsterReincarnation
         .extern Ov002_ListCardsForLightenTheLoad
-        .extern func_ov002_0224e9cc
+        .extern Ov002_ListCardsForGraveBeasts
         .extern Ov002_ListCardsForSameAttributeTributeFusion
-        .extern func_ov002_0224eca4
+        .extern Ov002_ListCardsForDeckBeastsUpToLevelThree
         .extern Ov002_ListCardsForGraveToDeckTop
         .extern Ov002_ListCardsForCentrifugalField
         .extern Ov002_ListCardsForFulfillmentOfTheContract
@@ -180,7 +180,7 @@
         .extern Ov002_ListCardsForWaterDragon
         .extern func_ov002_02250458
         .extern Ov002_ListCardsForPotOfAvarice
-        .extern func_ov002_02250588
+        .extern Ov002_ListCardsForCard6514
         .extern func_ov002_02250624
         .extern func_ov002_022506d8
         .extern Ov002_ListCardsForRollOut
@@ -222,8 +222,8 @@
         .extern Ov002_ListCardsForElementalHeroAirman
         .extern Ov002_ListCardsForMiracleJurassicEgg
         .extern Ov002_ListCardsForBabycerasaurus
-        .extern func_ov002_0225282c
-        .extern func_ov002_022528b0
+        .extern Ov002_ListCardsForCard6807
+        .extern Ov002_ListCardsForCard6808
         .extern Ov002_ListCardsForFossilExcavation
         .extern Ov002_ListCardsForSurvivalInstinct
         .extern Ov002_ListCardsForSeismicShockwave
@@ -357,7 +357,7 @@ data_ov002_022cac38:
         .byte 0xed, 0x13, 0x00, 0x00
         .word Ov002_ListCardsForChosenOne
         .byte 0xf5, 0x13, 0x00, 0x00
-        .word func_ov002_02249ddc
+        .word Ov002_ListCardsForBattleLossesThisTurn
         .byte 0xfe, 0x13, 0x00, 0x00
         .word Ov002_ListCardsForRevivableFusionMaterials
         .byte 0x0b, 0x14, 0x00, 0x00
@@ -367,15 +367,15 @@ data_ov002_022cac38:
         .byte 0x45, 0x14, 0x00, 0x00
         .word Ov002_ListCardsForEntireDeckAndGrave
         .byte 0x46, 0x14, 0x00, 0x00
-        .word func_ov002_0224a1a4
+        .word Ov002_ListCardsForGraveBeastRevival
         .byte 0x49, 0x14, 0x00, 0x00
-        .word func_ov002_02249ddc
+        .word Ov002_ListCardsForBattleLossesThisTurn
         .byte 0x4c, 0x14, 0x00, 0x00
-        .word func_ov002_02249ddc
+        .word Ov002_ListCardsForBattleLossesThisTurn
         .byte 0x52, 0x14, 0x00, 0x00
         .word Ov002_ListCardsForFlaggedGraveSpells
         .byte 0x57, 0x14, 0x00, 0x00
-        .word func_ov002_02249ddc
+        .word Ov002_ListCardsForBattleLossesThisTurn
         .byte 0x66, 0x14, 0x00, 0x00
         .word Ov002_ListCardsForSameTypeGraveCards
         .byte 0x68, 0x14, 0x00, 0x00
@@ -477,7 +477,7 @@ data_ov002_022cac38:
         .byte 0x6a, 0x15, 0x00, 0x00
         .word Ov002_ListCardsForSameTypeGraveRevival
         .byte 0x6d, 0x15, 0x00, 0x00
-        .word func_ov002_0224bba0
+        .word Ov002_ListCardsForOtherPlantGraveRevival
         .byte 0x72, 0x15, 0x00, 0x00
         .word Ov002_ListCardsForHiddenSoldiers
         .byte 0x79, 0x15, 0x00, 0x00
@@ -505,7 +505,7 @@ data_ov002_022cac38:
         .byte 0xb6, 0x15, 0x00, 0x00
         .word Ov002_ListCardsForDeckSummonByExactId
         .byte 0xb9, 0x15, 0x00, 0x00
-        .word func_ov002_0224c358
+        .word Ov002_ListCardsForDeckZombiesUpTo1200Def
         .byte 0xbc, 0x15, 0x00, 0x00
         .word Ov002_ListCardsForSameAttributeGraveMonsters
         .byte 0xd0, 0x15, 0x00, 0x00
@@ -571,7 +571,7 @@ data_ov002_022cac38:
         .byte 0x86, 0x16, 0x00, 0x00
         .word Ov002_ListCardsForDarkScorpionMeanaeTheThorn
         .byte 0x89, 0x16, 0x00, 0x00
-        .word func_ov002_0224ce2c
+        .word Ov002_ListCardsForDeckEquipSpells
         .byte 0x9f, 0x16, 0x00, 0x00
         .word Ov002_ListCardsForPandemonium
         .byte 0xa4, 0x16, 0x00, 0x00
@@ -655,7 +655,7 @@ data_ov002_022cac38:
         .byte 0x8a, 0x17, 0x00, 0x00
         .word Ov002_ListCardsForGraveTraps
         .byte 0x8c, 0x17, 0x00, 0x00
-        .word func_ov002_0224de90
+        .word Ov002_ListCardsForGraveContinuousSpells
         .byte 0x95, 0x17, 0x00, 0x00
         .word Ov002_ListCardsForNormalRevivalUpToLevelThree
         .byte 0x96, 0x17, 0x00, 0x00
@@ -749,7 +749,7 @@ data_ov002_022cac38:
         .byte 0x5e, 0x18, 0x00, 0x00
         .word Ov002_ListCardsForNamedHandOrDeckSummon
         .byte 0x64, 0x18, 0x00, 0x00
-        .word func_ov002_0224e9cc
+        .word Ov002_ListCardsForGraveBeasts
         .byte 0x67, 0x18, 0x00, 0x00
         .word Ov002_ListCardsForDeckSummonByExactId
         .byte 0x70, 0x18, 0x00, 0x00
@@ -759,7 +759,7 @@ data_ov002_022cac38:
         .byte 0x72, 0x18, 0x00, 0x00
         .word Ov002_ListCardsForSameAttributeTributeFusion
         .byte 0x76, 0x18, 0x00, 0x00
-        .word func_ov002_0224eca4
+        .word Ov002_ListCardsForDeckBeastsUpToLevelThree
         .byte 0x79, 0x18, 0x00, 0x00
         .word Ov002_ListCardsForDragonHandSummon
         .byte 0x7a, 0x18, 0x00, 0x00
@@ -855,7 +855,7 @@ data_ov002_022cac38:
         .byte 0x71, 0x19, 0x00, 0x00
         .word Ov002_ListCardsForRevivableFusionMaterials
         .byte 0x72, 0x19, 0x00, 0x00
-        .word func_ov002_02250588
+        .word Ov002_ListCardsForCard6514
         .byte 0x73, 0x19, 0x00, 0x00
         .word func_ov002_02250624
         .byte 0x74, 0x19, 0x00, 0x00
@@ -977,9 +977,9 @@ data_ov002_022cac38:
         .byte 0x8f, 0x1a, 0x00, 0x00
         .word Ov002_ListCardsForBabycerasaurus
         .byte 0x97, 0x1a, 0x00, 0x00
-        .word func_ov002_0225282c
+        .word Ov002_ListCardsForCard6807
         .byte 0x98, 0x1a, 0x00, 0x00
-        .word func_ov002_022528b0
+        .word Ov002_ListCardsForCard6808
         .byte 0x9b, 0x1a, 0x00, 0x00
         .word Ov002_ListCardsForFossilExcavation
         .byte 0xa1, 0x1a, 0x00, 0x00

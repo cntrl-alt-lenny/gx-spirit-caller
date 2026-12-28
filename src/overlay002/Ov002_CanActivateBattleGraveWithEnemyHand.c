@@ -1,15 +1,20 @@
-#include "game/ov002_areas.h"
-#include "ov002_core.h"
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_CanActivateMonsterToGraveByBattle(void *effect, int arg1);
+#include "game/ov002_effect_steps.h"
+#include "game/ov002_battle.h"
 
-int Ov002_CanActivateBattleGraveWithEnemyHand(struct Ov002Self *self, int arg1) {
-    int b0 = self->b0;
-    int off = ((1 - b0) & 1) * 0x868;
-    int v = *(int *)(data_ov002_022cf178 + off);
-    if (v == 0) return 0;
-    if (Ov002_SlotHasEffect(b0, PLAYER_EFFECTS, 0x1846) == 0) {
-        if (*(int *)(gOv002_Battle + 0x24) == 0) return 0;
+extern int Ov002_CanActivateMonsterToGraveByBattle(Ov002Effect *effect, Ov002Effect *unusedContext);
+
+/* The other player must hold a card. Without the face-down target mark that
+ * Ov002_CommandAttackMonster puts on the player, BATTLE.revealedId must also be set. */
+int Ov002_CanActivateBattleGraveWithEnemyHand(Ov002Effect *effect, Ov002Effect *context) {
+    int player = effect->player;
+
+    if (DUEL.players[(1 - player) & 1].handCount == 0) {
+        return 0;
     }
-    return Ov002_CanActivateMonsterToGraveByBattle(self, arg1);
+    if (Ov002_SlotHasEffect(player, PLAYER_EFFECTS, EFFECT_KEY_FACE_DOWN_TARGET) == 0) {
+        if (BATTLE.revealedId == 0) {
+            return 0;
+        }
+    }
+    return Ov002_CanActivateMonsterToGraveByBattle(effect, context);
 }

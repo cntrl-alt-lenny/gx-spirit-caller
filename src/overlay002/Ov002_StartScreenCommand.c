@@ -2,6 +2,7 @@
 #include "game/ov002_screen.h"
 #include "game/ov002_board.h"
 #include "game/ov002_field.h"
+#include "game/ov002_animation.h"
 #include "game/ov002_extra_cards.h"
 
 enum { TURN_CLOCK_TICKS = 10800, TARGET_TICKS = 32, MAGIC_REFLECTOR_COUNTER = MAGIC_REFLECTOR };
@@ -13,34 +14,36 @@ typedef struct {
     int values[3];
 } ScreenArgs;
 
-extern Ov002PileView data_ov002_022d1690[][4];
+extern Ov002PileView gOv002_PileViews[][4];
 /* A typed array shifts the relocation to the shuffle timer. */
-extern char data_ov002_022d17f0[];
-#define HAND_VIEW(i) ((Ov002HandView *)(data_ov002_022d17f0 + (i) * 0xcc))
-extern Ov002BoardView data_ov002_022d1410;
-extern struct { char pad0[0x20]; int dirty; } data_ov002_022d1a48;
+extern char gOv002_HandViews[];
+#define HAND_VIEW(i) ((Ov002HandView *)(gOv002_HandViews + (i) * 0xcc))
+extern Ov002BoardView gOv002_BoardView;
+extern struct { char pad0[0x20]; int dirty; } gOv002_CardInfo;
 extern struct {
     char pad0[0x90];
-    Ov002BoardLocation preview;
+    Ov002BoardLocation cursor;  /* gOv002_BoardView.cursor */
     char pad92[0x5a];
     u16 id;
 } data_ov002_022d1910;
-extern char gSharedState[], gOv002_Battle[], data_ov002_022ce950[], data_ov002_022d016c[];
-extern char data_ov002_022d11bc[];
-extern char data_ov002_022d1ae4[], data_ov002_022d1b7c[];
-extern struct { int mode, player; } data_ov002_022cd73c;
+extern char gSharedState[], gOv002_Battle[], gOv002_CommandQueue[], data_ov002_022d016c[];
+extern char gOv002_Dialog[];
+extern char gOv002_PhaseBar[];
+extern Ov002Animation gOv002_DuelEffects;
+extern struct { int mode, player; } gOv002_DuelInfo;
 /* Reading the ID as a halfword keeps the original load width. */
 typedef struct { u16 id : 13, rest : 3; u16 other; } DisplayCard;
-extern DisplayCard data_ov002_022d0250[];
+extern DisplayCard gOv002_DuelCardRecords[];
 
-extern void func_0202bb40(int card, int enabled);
+extern void Card_SetDuelUseMark(int card, int enabled);
 extern int Card_IsMonster(int id);
 extern int Card_IsPlacedByEffectOnly(int card);
-extern int Sound_PlayMusic(int music, int flags, int value, int fade);
-extern unsigned int Ov002_FindCard(u16 copy);
-extern int func_ov002_021b9e00(int, int);
+struct SoundEntry;
+extern struct SoundEntry *Sound_PlayMusic(int music, int flags, int value, int fade);
+extern unsigned int Ov002_FindCard(unsigned int copy);
+extern int func_ov002_021b9e00(int arg0, int arg1);
 extern int func_ov002_021b9e48(int player, int slot);
-extern int Ov002_CountMagicReflectorCounters(int, int);
+extern int Ov002_CountMagicReflectorCounters(int a, int b);
 extern int Ov002_GetRawCardIdAt(int player, int area, int index);
 extern int Ov002_ChooseDuelMusic(void);
 /* Activation passes a full word here, though the callee takes a halfword. */
@@ -49,7 +52,8 @@ extern void Ov002_SetCardTextView(int showText);
 extern void Ov002_RecordDuelResult(int result, int reason);
 extern void Ov002_RevealHandView(Ov002HandView *hand, int reveal);
 extern void Ov002_RefreshPileView(Ov002PileView *pile);
-extern void Ov002_OpenDialog(void *self, int mode, int text, int bits);
+struct Ov002Dialog;
+extern void Ov002_OpenDialog(struct Ov002Dialog *self, int mode, u32 text, u32 bits);
 extern void Ov002_StartDuelBannerMode(Ov002Banner *banner, unsigned int mode, int index);
 extern void Ov002_SetBoardCursor(char *board, int player, int area, int index);
 extern Ov002BoardCard *Ov002_FetchBoardCardEntry(char *board, int player, int area, int index);
@@ -70,28 +74,30 @@ extern void Ov002_StartResolvingLinkDisplay(char *self, int linkNumber);
 extern void Ov002_RefreshSelectableCards(char *board, int reset);
 extern void Ov002_StartAttackArrow(Ov002BoardView *board, int target, int targetSlot);
 extern void Ov002_LoadFieldSpellBackground(char *self, int fieldIdOrIndex);
-extern void func_ov002_022aacbc(char *, int);
-extern void Ov002_OpenCardListDialog(void *dialog, int kind);
-extern void Ov002_SetActionMenuActive(void *menu, u16 active);
+extern void Ov002_PhaseDisplayStub(void *unused0, int unused1);
+struct Ov002Dialog;
+extern void Ov002_OpenCardListDialog(struct Ov002Dialog *dialog, int kind);
+extern void Ov002_SetActionMenuActive(Ov002ActionMenu *menu, u16 active);
 extern void Ov002_SetPhaseBar(void *bar, int player, int phase);
-extern void Ov002_SetDuelistExpression(void *self, int side, int expression);
-extern void Ov002_SetStatusPhase(void *status, int player, int phase);
+struct Ov002StatusPanel;
+extern void Ov002_SetDuelistExpression(struct Ov002StatusPanel *self, int side, int expression);
+extern void Ov002_SetStatusPhase(Ov002DuelStatus *status, int player, int phase);
 extern void Ov002_SetDisplayedLifePoints(int *self, int side, int lifePoints);
 extern void Ov002_StartLifePointChange(char *self, int side, int delta, int mode);
-extern int Ov002_StartDuelEffect(char *effects, int mode, int);
-extern int Ov002_SetDuelEffectCard(char *effects, int cardId);
-extern int Ov002_SetDuelEffectLocations(char *message, Ov002BoardLocation first,
-        Ov002BoardLocation second);
+extern int Ov002_StartDuelEffect(char *effects, int mode, int argument);
+extern int Ov002_SetDuelEffectCard(Ov002Animation *effects, int cardId);
+extern int Ov002_SetDuelEffectLocations(Ov002Animation *effects, Ov002BoardLocation from,
+        Ov002BoardLocation to);
 
-#define BOARD data_ov002_022d1410
+#define BOARD gOv002_BoardView
 #define BASE ((char *)&BOARD)
-#define EFFECTS data_ov002_022d1b7c
-#define SCENE data_ov002_022d0f2c
-#define STATUS ((char *)&data_ov002_022d1af8)
+#define EFFECTS (&gOv002_DuelEffects)
+#define SCENE gOv002_DuelScene
+#define STATUS ((char *)&gOv002_DuelStatus)
 #define SELECT(player, area, index) Ov002_SetBoardCursor(BASE, player, area, index)
-#define START_EFFECT(mode, value) Ov002_StartDuelEffect(EFFECTS, mode, value)
+#define START_EFFECT(mode, value) Ov002_StartDuelEffect((char *)EFFECTS, mode, value)
 #define SET_CARD(id) Ov002_SetDuelEffectCard(EFFECTS, id)
-#define BANNER(mode, value) Ov002_StartDuelBannerMode(&data_ov002_022d1400, mode, value)
+#define BANNER(mode, value) Ov002_StartDuelBannerMode(&gOv002_DuelBanner, mode, value)
 #define SET_LOCATION(pos, side, zone, sub) \
     (pos).player = (side);                 \
     (pos).area = (zone);                   \
@@ -112,7 +118,7 @@ int Ov002_StartScreenCommand(int command, ScreenArgs args) {
 
     case SCREEN_MOVE_CARD: {
         unsigned int packed = (unsigned int)args.values[0];
-        int cardId = data_ov002_022d0250[(u16)packed].id;
+        int cardId = gOv002_DuelCardRecords[(u16)packed].id;
         moveFrom = *(Ov002BoardLocation *)&args.values[1];
         moveTo = *(Ov002BoardLocation *)&args.values[2];
         switch ((u16)(packed >> 16)) {
@@ -138,7 +144,7 @@ int Ov002_StartScreenCommand(int command, ScreenArgs args) {
         }
         if (Card_IsPlacedByEffectOnly(cardId) && moveTo.area >= FIRST_BACK_ROW &&
                 moveTo.area <= FIELD_SLOT - 1) {
-            func_0202bb40(cardId, 1);
+            Card_SetDuelUseMark(cardId, 1);
         }
         return 1;
     }
@@ -181,7 +187,7 @@ int Ov002_StartScreenCommand(int command, ScreenArgs args) {
             START_EFFECT(DUEL_EFFECT_REVEAL, 0);
             entry = Ov002_FetchBoardCardEntry(BASE, changed.player, changed.area, 0);
             if (entry && entry->active) {
-                func_0202bb40(entry->cardId, 1);
+                Card_SetDuelUseMark(entry->cardId, 1);
             }
         }
         return 1;
@@ -194,7 +200,7 @@ int Ov002_StartScreenCommand(int command, ScreenArgs args) {
         if (area < EXTRA_DECK) {
             entry = 0;
         } else {
-            entry = &data_ov002_022d1690[player][area - EXTRA_DECK];
+            entry = &gOv002_PileViews[player][area - EXTRA_DECK];
         }
         Ov002_RefreshPileView(entry);
         return 1;
@@ -218,7 +224,7 @@ int Ov002_StartScreenCommand(int command, ScreenArgs args) {
             preview.index = index;
             preview.faceUp = 1;
             preview.battlePosition = 0;
-            data_ov002_022d1910.preview = preview;
+            data_ov002_022d1910.cursor = preview;
             BOARD.previewTicks = TARGET_TICKS;
         }
         {
@@ -232,8 +238,8 @@ int Ov002_StartScreenCommand(int command, ScreenArgs args) {
         int *player = &args.values[0];
         BANNER(BANNER_NEXT_TURN, player[0]);
         Ov002_SetStatusPhase((void *)STATUS, player[0], 7);
-        Ov002_SetPhaseBar(data_ov002_022d1ae4, player[0], 7);
-        func_ov002_022aacbc(BASE, 7);
+        Ov002_SetPhaseBar(gOv002_PhaseBar, player[0], 7);
+        Ov002_PhaseDisplayStub(BASE, 7);
         SELECT(player[0], -1, 0);
         SCENE.clock = TURN_CLOCK_TICKS;
         return 1;
@@ -249,7 +255,7 @@ int Ov002_StartScreenCommand(int command, ScreenArgs args) {
             BOARD.arrowState = ARROW_OFF;
         }
         Ov002_SetStatusPhase((void *)STATUS, *player, *phase);
-        Ov002_SetPhaseBar(data_ov002_022d1ae4, *player, *phase);
+        Ov002_SetPhaseBar(gOv002_PhaseBar, *player, *phase);
         BANNER(BANNER_PHASE, *phase);
         SELECT(*player, -1, 0);
         return 1;
@@ -297,7 +303,7 @@ int Ov002_StartScreenCommand(int command, ScreenArgs args) {
     }
 
     case SCREEN_SELECT_CARDS:
-        Ov002_SetActionMenuActive((void *)&data_ov002_022d1a9c, 1);
+        Ov002_SetActionMenuActive((void *)&gOv002_ActionMenu, 1);
         Ov002_LoadSelectionCursor(BASE);
         Ov002_RefreshSelectableCards(BASE, 1);
         return 1;
@@ -359,13 +365,13 @@ int Ov002_StartScreenCommand(int command, ScreenArgs args) {
 
     case SCREEN_PROMPT: {
         int mode = (int)args.values[0], text = (int)args.values[1], options = (int)args.values[2];
-        Ov002_OpenDialog((void *)data_ov002_022d11bc, mode, text, options);
+        Ov002_OpenDialog((void *)gOv002_Dialog, mode, text, options);
         return 1;
     }
 
     case SCREEN_CARD_LIST: {
         int *values = &args.values[0];
-        Ov002_OpenCardListDialog((void *)data_ov002_022d11bc, values[1]);
+        Ov002_OpenCardListDialog((void *)gOv002_Dialog, values[1]);
         return 1;
     }
 
@@ -426,7 +432,7 @@ int Ov002_StartScreenCommand(int command, ScreenArgs args) {
         int *player = &args.values[0];
         int *open = &args.values[1];
         int reveal;
-        if (player[0] == data_ov002_022cd73c.player || *open) {
+        if (player[0] == gOv002_DuelInfo.player || *open) {
             reveal = 1;
         } else {
             reveal = 0;
@@ -469,12 +475,12 @@ int Ov002_StartScreenCommand(int command, ScreenArgs args) {
 
     case SCREEN_RESULT: {
         int *result = &args.values[0], *reason = &args.values[1];
-        Ov002_SetDuelistExpression((void *)STATUS, data_ov002_022cd73c.player, *result == 1 ? 1 :
+        Ov002_SetDuelistExpression((void *)STATUS, gOv002_DuelInfo.player, *result == 1 ? 1 :
                 2);
-        Ov002_SetDuelistExpression((void *)STATUS, data_ov002_022cd73c.player ^ 1, *result == 2 ?
+        Ov002_SetDuelistExpression((void *)STATUS, gOv002_DuelInfo.player ^ 1, *result == 2 ?
                 1 : 2);
-        data_ov002_022d1af8.unk40 = -1;
-        data_ov002_022d1af8.unk3C = -1;
+        gOv002_DuelStatus.unk40 = -1;
+        gOv002_DuelStatus.unk3C = -1;
         START_EFFECT(DUEL_EFFECT_RESULT, *result);
         Ov002_RecordDuelResult(*result, *reason);
         return 1;
@@ -492,12 +498,12 @@ int Ov002_StartScreenCommand(int command, ScreenArgs args) {
         SET_CARD(cardId);
         if (Card_IsMonster(cardId)) {
             if (((EffectLocation *)&activation)->area < 16) {
-                func_0202bb40(cardId, 1);
+                Card_SetDuelUseMark(cardId, 1);
             }
         } else {
-            func_0202bb40(cardId, 1);
+            Card_SetDuelUseMark(cardId, 1);
         }
-        if (((EffectLocation *)&activation)->player == data_ov002_022cd73c.player &&
+        if (((EffectLocation *)&activation)->player == gOv002_DuelInfo.player &&
                 Ov002_IsCurrentSpiritCard(cardId)) {
             SCENE.unkCC = 1;
         }
@@ -507,7 +513,7 @@ int Ov002_StartScreenCommand(int command, ScreenArgs args) {
     case SCREEN_DESTRUCTION: {
         int *values = &args.values[0];
         int area = (unsigned char)values[1], index = (unsigned char)((u16)values[1] >> 8);
-        int cardId = data_ov002_022d0250[values[2]].id;
+        int cardId = gOv002_DuelCardRecords[values[2]].id;
         SELECT(values[0], area, index);
         int side = values[0];
         int zone = area, offset = index;
@@ -521,7 +527,7 @@ int Ov002_StartScreenCommand(int command, ScreenArgs args) {
 
     case SCREEN_BATTLE_DESTRUCTION: {
         int *values = &args.values[0];
-        int cardId = data_ov002_022d0250[values[2]].id;
+        int cardId = gOv002_DuelCardRecords[values[2]].id;
         SELECT(values[0], values[1], 0);
         START_EFFECT(DUEL_EFFECT_BATTLE_DESTRUCTION, 0);
         SET_CARD(cardId);
@@ -560,7 +566,7 @@ int Ov002_StartScreenCommand(int command, ScreenArgs args) {
     case SCREEN_REMOVAL: {
         int *values = &args.values[0];
         int area = (unsigned char)values[1], index = (unsigned char)((u16)values[1] >> 8);
-        int cardId = data_ov002_022d0250[values[2]].id;
+        int cardId = gOv002_DuelCardRecords[values[2]].id;
         SELECT(values[0], area, index);
         int side = values[0];
         unsigned char zone = area, offset = index;
@@ -573,7 +579,7 @@ int Ov002_StartScreenCommand(int command, ScreenArgs args) {
     }
 
     case SCREEN_INVALIDATE_CARD_INFO:
-        data_ov002_022d1a48.dirty = 1;
+        gOv002_CardInfo.dirty = 1;
         data_ov002_022d1910.id = 0xffff;
         BOARD.unk618 = -1;
         BOARD.attackerMask = -1;
@@ -581,7 +587,7 @@ int Ov002_StartScreenCommand(int command, ScreenArgs args) {
 
     case SCREEN_TURN_COUNTER: {
         int *values = &args.values[0];
-        int cardId = data_ov002_022d0250[values[2]].id;
+        int cardId = gOv002_DuelCardRecords[values[2]].id;
         SELECT((unsigned char)values[0], (unsigned char)((u16)values[0] >> 8), 0);
         START_EFFECT(DUEL_EFFECT_TURN_COUNTER, values[1]);
         SET_CARD(cardId);
@@ -595,7 +601,7 @@ int Ov002_StartScreenCommand(int command, ScreenArgs args) {
         int magnitude = delta >= 0 ? delta : -delta;
         int decrease = delta < 0 ? 1 : 0;
         int count = 0, type = 0;
-        switch (*(u16 *)(data_ov002_022ce950 + 6)) {
+        switch (*(u16 *)(gOv002_CommandQueue + 6)) {
         case 0:
             count = func_ov002_021b9e00(player, slot);
             break;
@@ -623,12 +629,12 @@ int Ov002_StartScreenCommand(int command, ScreenArgs args) {
 
     case SCREEN_SUMMON: {
         int *values = &args.values[0];
-        u16 cardId = data_ov002_022d0250[values[2]].id;
+        u16 cardId = gOv002_DuelCardRecords[values[2]].id;
         SELECT(values[0], values[1], 0);
         BANNER(BANNER_PICTURE, 3);
         START_EFFECT(DUEL_EFFECT_SUMMON, 0);
-        func_0202bb40(cardId, 1);
-        if (values[0] == data_ov002_022cd73c.player && Ov002_IsCurrentSpiritCard(cardId)) {
+        Card_SetDuelUseMark(cardId, 1);
+        if (values[0] == gOv002_DuelInfo.player && Ov002_IsCurrentSpiritCard(cardId)) {
             SCENE.unkCC = 1;
         }
         return 1;
@@ -636,16 +642,16 @@ int Ov002_StartScreenCommand(int command, ScreenArgs args) {
 
     case SCREEN_SPECIAL_SUMMON: {
         summon = *(Ov002BoardLocation *)&args.values[0];
-        u16 cardId = data_ov002_022d0250[args.values[1]].id;
+        u16 cardId = gOv002_DuelCardRecords[args.values[1]].id;
         int player = summon.player;
         SELECT(player, summon.area, 0);
         BANNER(BANNER_PICTURE, 4);
         START_EFFECT(DUEL_EFFECT_SUMMON, summon.faceUp ? 1 : 2);
-        func_0202bb40(cardId, 1);
-        if (player == data_ov002_022cd73c.player && Ov002_IsCurrentSpiritCard(cardId)) {
+        Card_SetDuelUseMark(cardId, 1);
+        if (player == gOv002_DuelInfo.player && Ov002_IsCurrentSpiritCard(cardId)) {
             SCENE.unkCC = 1;
         }
-        if (player == (data_ov002_022cd73c.player ^ 1)) {
+        if (player == (gOv002_DuelInfo.player ^ 1)) {
             if (cardId == URIA_LORD_OF_SEARING_FLAMES ||
                     (unsigned int)cardId == HAMON_LORD_OF_STRIKING_THUNDER ||
                     cardId == RAVIEL_LORD_OF_PHANTASMS) {
@@ -657,7 +663,7 @@ int Ov002_StartScreenCommand(int command, ScreenArgs args) {
 
     case SCREEN_FUSION: {
         int *values = &args.values[0];
-        int cardId = data_ov002_022d0250[values[1]].id;
+        int cardId = gOv002_DuelCardRecords[values[1]].id;
         START_EFFECT(DUEL_EFFECT_FUSION, values[2]);
         SET_CARD(cardId);
         return 1;

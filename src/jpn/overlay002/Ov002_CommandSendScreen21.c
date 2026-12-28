@@ -1,7 +1,7 @@
 #include "../game/ov002_command.h"
 #include "game/card_ids.h"
 
-extern int Ov002_FindCard(int copy);
+extern unsigned int Ov002_FindCard(unsigned int copy);
 extern void *Ov002_GetCardWordByCopy(int copy);
 extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
 extern int Ov002_IsScreenCommandBusy(int screen);

@@ -1,7 +1,7 @@
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 
-extern void func_02000b60(int a);
+extern void func_02000b60(void *unused);
 extern void CARDi_SetTask(void (*task)(void *));
 extern void CARDi_RequestStreamCommandCore(void *core);
 
@@ -37,7 +37,7 @@ int CARDi_RequestStreamCommand(int src, int dst, int length, int callback, int a
     Core *const p = &gCartridgeState;
     int irq;
 
-    func_02000b60(0x02000c1c);
+    func_02000b60((void *)0x02000c1c);
     irq = OS_DisableIrq();
     if (p->flags & 4) {
         do {

@@ -2,11 +2,11 @@
 
 #include "game/ov002_core.h"
 extern int Ov002_CountMonsters(int player);
-extern int Ov002_CountsAsTwoTributes(int self, int id, int player, int slot);
+extern int Ov002_CountsAsTwoTributes(int summoner, int id, int player, int slot);
 extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *ctx);
 extern int Ov002_GetNormalSummonOrSetMask(int player, int copy);
 extern int Ov002_AiGetCardPositionPreference(int player, int id, int faceUp, int specialSummon);
-extern int func_ov002_0227c588(int player, int priority, int id);
+extern int Ov002_AiShouldKeepCard(int player, int priority, int id);
 extern int Ov002_AiPickNextTribute(int player, int cardId, int mode, int chosenCount, u16 *chosen);
 extern int Ov002_AiGetTributeCount(int player, int copy, int checkSet);
 extern void Ov002_AiSaveMonsterRows(void *backup, int player);
@@ -41,7 +41,7 @@ int Ov002_AiPickSummonForBattle(int player, int tributeFilter) {
                 1].hand[handIndex])) & 0x10)) {
             continue;
         }
-        if (func_ov002_0227c588(player, 2, (u16)id) != 0) {
+        if (Ov002_AiShouldKeepCard(player, 2, (u16)id) != 0) {
             continue;
         }
         if (Ov002_AiGetCardPositionPreference(player, id, 0, 0) == 1) {

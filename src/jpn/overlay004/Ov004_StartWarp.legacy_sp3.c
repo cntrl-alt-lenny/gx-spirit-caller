@@ -12,7 +12,7 @@ void Ov004_StartWarp(void) {
     gOv004_WarpStatus = Ov004_AllocCleared(sizeof(WarpStatus), -4);
     if (Ov004_StartWarpClient(WARP_PRIORITY, WARP_NETWORKS, Ov004_SetWarpStatus,
                               Ov004_AllocWarpMemory, Ov004_FreeWarpMemory, WARP_STACK_SIZE) != 1) {
-        func_02093b08();
+        OS_HaltForever();
     }
     OS_Sleep(10);
 }

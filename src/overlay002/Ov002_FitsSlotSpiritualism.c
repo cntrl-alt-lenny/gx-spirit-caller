@@ -1,11 +1,11 @@
 /* Ov002_FitsSlotSpiritualism: slot wrapper — opponent guard; for in-range idx also
- * require Ov002_IsTrapMonster; then card.id guard and func_ov002_021c1ef0. */
+ * require Ov002_IsTrapMonster; then card.id guard and Ov002_CanTargetSlot. */
 #include "game/ov002_duel.h"
 
 struct self_t { char _pad[2]; unsigned short b0 : 1; unsigned short _r : 15; };
 
-extern int Ov002_IsTrapMonster(int player, int idx);
-extern int func_ov002_021c1ef0(struct self_t *card, int side, int slot);
+extern int Ov002_IsTrapMonster(int player, int slot);
+extern int Ov002_CanTargetSlot(struct self_t *card, int side, int slot);
 int Ov002_FitsSlotSpiritualism(struct self_t *self, int player, int idx) {
     Ov002Slot *sr;
     if (player == self->b0)
@@ -14,8 +14,8 @@ int Ov002_FitsSlotSpiritualism(struct self_t *self, int player, int idx) {
         if (Ov002_IsTrapMonster(player, idx) == 0)
             return 0;
     }
-    sr = &data_ov002_022cf16c.players[player & 1].slots[idx];
+    sr = &gOv002_Duel.players[player & 1].slots[idx];
     if (sr->card.id == 0)
         return 0;
-    return func_ov002_021c1ef0(self, player, idx) != 0;
+    return Ov002_CanTargetSlot(self, player, idx) != 0;
 }

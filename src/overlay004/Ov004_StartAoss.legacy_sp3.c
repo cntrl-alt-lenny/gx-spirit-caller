@@ -5,7 +5,7 @@
 extern const u8 gOv004_AossUserName[];
 
 /* Reads this console's MAC address. */
-extern void func_02093a20(u8 *mac);
+extern void OS_GetMacAddress(u8 *dst);
 extern int Ov004_StartAossDriver(void *(*alloc)(u32), void (*release)(void *ptr));
 
 void Ov004_StartAoss(void) {
@@ -24,8 +24,8 @@ void Ov004_StartAoss(void) {
     gOv004_Aoss->retryCount = 1;
     gOv004_Aoss->retryInterval = -1;
     gOv004_Aoss->timeout = -1;
-    func_02093a20(gOv004_Aoss->mac);
+    OS_GetMacAddress(gOv004_Aoss->mac);
     if (Ov004_StartAossDriver(Ov004_AllocAossMemory, Ov004_FreeAossMemory) != 0) {
-        func_02093bfc();
+        OS_HaltForever();
     }
 }

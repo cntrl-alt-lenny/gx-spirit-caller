@@ -15,12 +15,12 @@ typedef struct { unsigned a,b; unsigned char pad8[0x14]; unsigned low8:8; unsign
 extern State gSharedState;
 typedef struct { char pad[0x54]; unsigned short pressed; unsigned short repeat; } Pad;
 extern char gKeys[];
-extern int data_02104b90[];
+extern int gSharedState_DeckIndices[];
 extern struct { int x; unsigned bits:3; unsigned :29; } gSave;
 extern state_t gTextState;
-extern char data_0218fda0[],data_021058a9[];
-extern int data_020c4e08[],data_020c4f08[];
-extern s8 data_020c57e4[],data_020c57d0[],data_020c57ec[],data_020c57fc[],data_020c5810[],data_020c5824[],data_020c5838[],data_020c584c[],data_020c5854[],data_020c5874[],data_020c5864[],data_020c586c[],data_020c5880[],data_020c588c[],data_020c5894[],data_020c589c[],data_020c58b4[],data_020c58ac[],data_020c58b0[],data_020c58cc[],data_020c58e0[];
+extern char gDuelSelectCardDataWork[],gSave_Name[];
+extern int data_020c4e08[],gDuelSelectPlaceNames[];
+extern s8 gDuelSelectYouName[],gDuelSelectPlayerLineFormat[],gDuelSelectYourDeckText[],gDuelSelectLineFormat[],gDuelSelectHumanVsCpuText[],gDuelSelectCpuVsCpuText[],gDuelSelectCpuVsHumanText[],gDuelSelectFirstPlayerFormat[],gDuelSelectJankenOrderText[],gDuelSelectTimeLimitFormat[],gDuelSelectTimeLimitOnText[],gDuelSelectNoText[],gDuelSelectRandomFormat[],gDuelSelectFormatLabel[],gDuelSelectPlaceFormat[],gDuelSelectPuzzleFormat[],gDuelSelectPaletteSwapFormat[],gDuelSelectOnText[],gDuelSelectOffText[],gDuelSelectAgingFormat[],gDuelSelectCursorText[];
 extern void Text_LoadFonts(int mask);
 extern int CardData_SetWork(void *files);
 extern void GameText_Load(int);
@@ -47,13 +47,13 @@ int Duel_RunSelectScene(void) {
  case 0:
  S.c3c=0; S.c48=0; S.c38=(unsigned short)S.f38; S.bc4[0]=0; S.bc4[1]=1; S.bb0=0; S.bb4=-1; S.c40=0; S.flag0=1;
  S.state++; S.row=0; S.drawn=0; S.digit=0;
- Text_LoadFonts(2); CardData_SetWork(data_0218fda0); GameText_Load(0); break;
+ Text_LoadFonts(2); CardData_SetWork(gDuelSelectCardDataWork); GameText_Load(0); break;
  case 1:
  if (!S.drawn || K) {
  S.drawn=1;
  { int u=(K&0x80) && S.row<10; int d=(K&0x40) && S.row>0; int v=S.row-d; S.row=v+u; }
  switch(S.row) {
- case 0: case 1: { int u=(K&0x10)&&data_02104b90[S.row]<Deck_GetCount()-1; int d=(K&0x20)&&data_02104b90[S.row]>0; int v=data_02104b90[S.row]-d; data_02104b90[S.row]=v+u; break; }
+ case 0: case 1: { int u=(K&0x10)&&gSharedState_DeckIndices[S.row]<Deck_GetCount()-1; int d=(K&0x20)&&gSharedState_DeckIndices[S.row]>0; int v=gSharedState_DeckIndices[S.row]-d; gSharedState_DeckIndices[S.row]=v+u; break; }
  case 2: { int u=(K&0x10)&&S.c40<2; int d=(K&0x20)&&S.c40>0; int v=S.c40-d; S.c40=v+u; break; }
  case 3: { int u=(K&0x10)&&S.c48<2; int d=(K&0x20)&&S.c48>0; int v=S.c48-d; S.c48=v+u; break; }
  case 4: { int u=(K&0x10)&&S.bb0<1; int d=(K&0x20)&&S.bb0>0; int v=S.bb0-d; S.bb0=v+u; break; }
@@ -79,40 +79,40 @@ int Duel_RunSelectScene(void) {
  for(j=0;j<2;j++) {
  char *name;
  n=menu->bc4[j];
- if(n==0) { menu->bbc[j]=0; OS_SPrintf(buf,data_020c57d0,j,n,data_020c57e4,data_020c57ec); }
+ if(n==0) { menu->bbc[j]=0; OS_SPrintf(buf,gDuelSelectPlayerLineFormat,j,n,gDuelSelectYouName,gDuelSelectYourDeckText); }
  else if(n<Deck_GetCount()) {
  menu->bbc[j]=Deck_GetDuelist(n);
  Text_SetLanguage(gSave.bits);
- if(menu->bbc[j]==0) name=data_021058a9; else name=GameText_Get(menu->bbc[j]+0x578);
- OS_SPrintf(buf,data_020c57fc,j,n,name,Deck_GetName(n));
+ if(menu->bbc[j]==0) name=gSave_Name; else name=GameText_Get(menu->bbc[j]+0x578);
+ OS_SPrintf(buf,gDuelSelectLineFormat,j,n,name,Deck_GetName(n));
  }
  Text_Draw(&gTextState,buf,G2_GetBG1CharPtr(),16,(line+1)*10,10);
  line++;
  }
  Text_SetLanguage(0);
  switch(S.c40) {
- case 0: OS_SPrintf(buf,data_020c5810); break;
- case 1: OS_SPrintf(buf,data_020c5824); break;
- case 2: OS_SPrintf(buf,data_020c5838); break;
+ case 0: OS_SPrintf(buf,gDuelSelectHumanVsCpuText); break;
+ case 1: OS_SPrintf(buf,gDuelSelectCpuVsCpuText); break;
+ case 2: OS_SPrintf(buf,gDuelSelectCpuVsHumanText); break;
  }
  Text_DrawMixed4bpp(&gTextState,buf,G2_GetBG1CharPtr(),16,(line+1)*10,10);
- if(S.c48<2) OS_SPrintf(buf,data_020c584c,S.c48); else OS_SPrintf(buf,data_020c5854);
+ if(S.c48<2) OS_SPrintf(buf,gDuelSelectFirstPlayerFormat,S.c48); else OS_SPrintf(buf,gDuelSelectJankenOrderText);
  Text_DrawMixed4bpp(&gTextState,buf,G2_GetBG1CharPtr(),16,(line+2)*10,10);
- OS_SPrintf(buf,data_020c5874,S.bb0?data_020c5864:data_020c586c);
+ OS_SPrintf(buf,gDuelSelectTimeLimitFormat,S.bb0?gDuelSelectTimeLimitOnText:gDuelSelectNoText);
  Text_DrawMixed4bpp(&gTextState,buf,G2_GetBG1CharPtr(),16,(line+3)*10,10);
- OS_SPrintf(buf,data_020c5880,S.c38);
+ OS_SPrintf(buf,gDuelSelectRandomFormat,S.c38);
  Text_DrawMixed4bpp(&gTextState,buf,G2_GetBG1CharPtr(),16,(line+4)*10,10);
- OS_SPrintf(buf,data_020c588c,data_020c4e08[S.b88]);
+ OS_SPrintf(buf,gDuelSelectFormatLabel,data_020c4e08[S.b88]);
  Text_DrawMixed4bpp(&gTextState,buf,G2_GetBG1CharPtr(),16,(line+5)*10,10);
- OS_SPrintf(buf,data_020c5894,data_020c4f08[S.b84]);
+ OS_SPrintf(buf,gDuelSelectPlaceFormat,gDuelSelectPlaceNames[S.b84]);
  Text_DrawMixed4bpp(&gTextState,buf,G2_GetBG1CharPtr(),16,(line+6)*10,10);
- OS_SPrintf(buf,data_020c589c,Puzzle_GetFile(S.b8c));
+ OS_SPrintf(buf,gDuelSelectPuzzleFormat,Puzzle_GetFile(S.b8c));
  Text_DrawMixed4bpp(&gTextState,buf,G2_GetBG1CharPtr(),16,(line+7)*10,10);
- OS_SPrintf(buf,data_020c58b4,S.flag0?data_020c58ac:data_020c58b0);
+ OS_SPrintf(buf,gDuelSelectPaletteSwapFormat,S.flag0?gDuelSelectOnText:gDuelSelectOffText);
  Text_DrawMixed4bpp(&gTextState,buf,G2_GetBG1CharPtr(),16,(line+8)*10,10);
- OS_SPrintf(buf,data_020c58cc,S.flag1?data_020c58ac:data_020c58b0);
+ OS_SPrintf(buf,gDuelSelectAgingFormat,S.flag1?gDuelSelectOnText:gDuelSelectOffText);
  Text_DrawMixed4bpp(&gTextState,buf,G2_GetBG1CharPtr(),16,(line+9)*10,10);
- Text_DrawMixed4bpp(&gTextState,data_020c58e0,G2_GetBG1CharPtr(),0,(S.row+1)*10,10);
+ Text_DrawMixed4bpp(&gTextState,gDuelSelectCursorText,G2_GetBG1CharPtr(),0,(S.row+1)*10,10);
  }
  }
  if(PAD.pressed&0xc00) { Duel_SetUpFixedOpponent(0); S.state++; }

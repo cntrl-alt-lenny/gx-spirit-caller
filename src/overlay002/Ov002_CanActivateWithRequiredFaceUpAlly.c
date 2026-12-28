@@ -2,7 +2,9 @@
 
 extern int Ov002_CountFaceUpCardsOf(int player, int id);
 
-int Ov002_CanActivateWithRequiredFaceUpAlly(Ov002Effect *effect, int context) {
+int Ov002_CanActivateWithRequiredFaceUpAlly(Ov002Effect *effect, Ov002Effect *context) {
+    /* The default path keeps the incoming argument until a card ID replaces it. */
+    int requiredId = (int)context;
     unsigned int event = effect->event;
 
     if (event == EVENT_USE_SPELL_TRAP_TABLE) {
@@ -19,7 +21,7 @@ int Ov002_CanActivateWithRequiredFaceUpAlly(Ov002Effect *effect, int context) {
         if (ip != 0x1760) {
             goto L_70;
         }
-        context = 0x1765 - 0x29;
+        requiredId = 0x1765 - 0x29;
         goto L_70;
 L_3c:
         if (ip > BUBBLE_ILLUSION) {
@@ -34,15 +36,15 @@ L_3c:
         if (ip != BUBBLE_ILLUSION) {
             goto L_70;
         }
-        context = BUBBLE_ILLUSION - 0x91;
+        requiredId = BUBBLE_ILLUSION - 0x91;
         goto L_70;
 L_64:
-        context = 0x1765 - 0x29;
+        requiredId = 0x1765 - 0x29;
         goto L_70;
 L_6c:
-        context = BUBBLE_ILLUSION - 0xe3;
+        requiredId = BUBBLE_ILLUSION - 0xe3;
 L_70:
-        if (Ov002_CountFaceUpCardsOf(effect->player, context) == 0) {
+        if (Ov002_CountFaceUpCardsOf(effect->player, requiredId) == 0) {
             return 0;
         }
     }

@@ -1,36 +1,26 @@
 #include <nitro/mi.h>
 
-typedef struct {
-    unsigned long long a;
-    unsigned long long b;
-    unsigned short info;
-    unsigned short counter;
-} Record;
+#include "game/dwc_session.h"
 
-extern int DWCi_AUTH_GetNewWiFiInfo(Record *rec);
-extern void *DWCi_BACKUPlConvWifiInfo(Record *rec);
-extern void func_02094688(const void *src, void *dst, int n);
+extern int DWCi_AUTH_GetNewWiFiInfo(DwcConsoleId *id);
+extern unsigned char *DWCi_BACKUPlConvWifiInfo(DwcConsoleId *id);
 
-typedef struct {
-    unsigned char pad[0xe7];
-    unsigned char flag;
-    unsigned char tail[0x18];
-} Entry;
-
-int init(Entry *base) {
-    Record rec;
+/* Clears the four pages, marks the three connections as empty and stores a new user ID in the
+ * first two. */
+int init(DwcSettingsPage *pages) {
+    DwcConsoleId id;
     void *source;
     int i;
 
-    MIi_CpuClear16(0, base, 0x400);
-    for (i = 0; i < 3; i++) {
-        base[i].flag = 0xff;
+    MIi_CpuClear16(0, pages, DWC_SETTINGS_PAGES * sizeof(DwcSettingsPage));
+    for (i = 0; i < DWC_CONNECTION_PAGES; i++) {
+        pages[i].status = DWC_PAGE_EMPTY;
     }
-    DWCi_AUTH_GetNewWiFiInfo(&rec);
-    source = DWCi_BACKUPlConvWifiInfo(&rec);
+    DWCi_AUTH_GetNewWiFiInfo(&id);
+    source = DWCi_BACKUPlConvWifiInfo(&id);
     for (i = 0; i < 2; i++) {
-        func_02094688(source, (unsigned char *)base + 0xf0, 0xe);
-        base++;
+        func_02094688(source, pages->owner, sizeof(pages->owner));
+        pages++;
     }
     return 0;
 }

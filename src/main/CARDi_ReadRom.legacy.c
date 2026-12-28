@@ -21,13 +21,13 @@ typedef struct {
 } Core;
 
 extern Core gCartridgeState;
-extern int data_021a8ae0;
-extern char data_021a8b00[];
+extern int gCartridgeRomOffset;
+extern char gCardRomReader[];
 extern int gOsThreadInfo[];
 
 void CARDi_ReadRom(unsigned int a, int b, void *c, int d, void (*e)(void *), void *f, int g) {
     Core *const base = &gCartridgeState;
-    void *request = data_021a8b00;
+    void *request = gCardRomReader;
     int saved;
     int flags;
 
@@ -43,7 +43,7 @@ void CARDi_ReadRom(unsigned int a, int b, void *c, int d, void (*e)(void *), voi
     base->f = (int)f;
     OS_RestoreIrq(saved);
     base->a = a;
-    base->b = b + data_021a8ae0;
+    base->b = b + gCartridgeRomOffset;
     base->c = (int)c;
     base->d = d;
     if (a <= 3) {

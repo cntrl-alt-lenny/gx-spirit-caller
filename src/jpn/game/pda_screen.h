@@ -57,7 +57,7 @@ typedef struct {
 } FigureSprites;                    /* 0x5c bytes */
 
 /* Where a button is, and how its sprite is sorted: sprites with a lower order are in front. */
-typedef struct {
+typedef struct Button {
     u16 x, y;
     u8 width, height;
     u16 priority, order;
@@ -78,7 +78,7 @@ enum { DIALOG_COMING, DIALOG_OPEN, DIALOG_GOING };
 #define IS_ON_NO(x, y, buttonY) \
     ((x) >= 160 && (y) >= (buttonY) && (x) < 208 && (y) < (buttonY) + 18)
 enum { CHOICE_YES, CHOICE_NO };
-typedef struct {
+typedef struct Dialog {
     int buttons;
     int state;
     int visible;

@@ -791,7 +791,7 @@ extern DownloadPeer *Ov004_GetMbChildInfo(int index);
 extern int Ov004_GetMbChildState(int idx);
 extern u16 Ov004_GetMbChildBitmap(int index);
 extern void Ov004_SetMbState(u16 value);
-extern void Ov004_HandleMbChildEvent(u16 aid, u32 status, void *arg);
+extern void Ov004_HandleMbChildEvent(u16 aid, int state, void *arg);
 extern void Ov004_CancelMb(void);
 extern void Ov004_BootMbChildren(void);
 extern int Ov004_AreMbChildrenBootable(void);
@@ -801,7 +801,7 @@ extern void Ov004_KickMbChild(u16 id);
 extern void Ov004_AcceptMbChild(u16 id);
 extern int Ov004_RegisterMbGame(const DownloadProgram *in);
 extern void Ov004_StartMb(const DownloadProgram *a, u16 b);
-extern void Ov004_InitMb(u32 arg0, u32 arg1);
+extern void Ov004_InitMb(u32 gameGroup, u32 groupId);
 extern void Ov004_InitMbWork(DownloadHost *work);
 extern int Ov004_EndWh(void);
 extern void Ov004_FinalizeWh(void);
@@ -819,7 +819,7 @@ extern void Ov004_HandleWhIndication(WirelessReply *msg);
 extern int Ov004_InitializeWh(void);
 extern s16 Ov004_PickWhChannel(u16 mask);
 extern u16 Ov004_GetWhQuietChannel(void);
-extern int Ov004_MeasureWhChannel(void (*a0)(ChannelReading *callback), int a1);
+extern int Ov004_MeasureWhChannel(void (*callback)(ChannelReading *reading), int channel);
 extern void Ov004_HandleWhChannelMeasured(ChannelReading *r);
 extern int Ov004_MeasureNextWhChannel(u16 channel);
 extern BOOL Ov004_StartWhChannelSearch(void);
@@ -848,7 +848,7 @@ extern void Ov004_HandleWhWepKeySet(WirelessReply *result);
 extern int Ov004_SetWhWepKey(void);
 extern void Ov004_HandleWhParentParamSet(WirelessReply *args);
 extern int Ov004_SetWhParentParam(void);
-extern void Ov004_InitWhWork(RadioSession *obj);
+extern void Ov004_InitWhWork(RadioSession *session);
 
 /* ---- Moving the settings: the link ---- */
 

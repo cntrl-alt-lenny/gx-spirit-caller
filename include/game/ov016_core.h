@@ -7,7 +7,7 @@
  * erased there. When the player leaves, a changed list is saved.
  *
  * The files are in /FriendMenu ("Tomodati" is friend, "ue" upper, "sita" lower) and /CharaMake;
- * the table of scenes in main (data_020c4204) calls the scene "friend menu". */
+ * the table of scenes in main (gSceneTable) calls the scene "friend menu". */
 #ifndef GAME_OV016_CORE_H_
 #define GAME_OV016_CORE_H_
 
@@ -68,7 +68,7 @@ enum { CHOICE_CODE_INPUT, CHOICE_ROSTER };
 /* Ov016_DoMenuAction; the buttons of the menu have the same order. */
 enum { MENU_BACK, MENU_CODE_INPUT, MENU_ROSTER };
 
-typedef struct {
+typedef struct FriendMenu {
     int state;
     int page;
     int timer;
@@ -100,7 +100,7 @@ enum { MENU_FRAME_PLATE, MENU_FRAME_PLATE_TOUCHED, MENU_FRAME_CURSOR, MENU_FRAME
  * a digit that is missing is 15. */
 enum { INPUT_LOAD, INPUT_RUN, INPUT_DONE };
 #define NO_DIGIT 0xf
-typedef struct {
+typedef struct CodeInput {
     int state;
     u32 ownLow, ownHigh;
     u32 low, high;
@@ -139,7 +139,7 @@ enum { ROSTER_COMING, ROSTER_RUN, ROSTER_GOING };
 enum { ROSTER_BACK, ROSTER_ASK_ERASE, ROSTER_SHOW_FRIEND };
 #define SLIDE_FRAMES 10             /* the texts of the upper screen come and go */
 #define ROWS 6                      /* on the screen */
-typedef struct {
+typedef struct Roster {
     int state;
     int timer;
     int count;
@@ -166,7 +166,7 @@ extern Button gOv016_RosterButtons[3];  /* erase, and the arrows of the scroll b
 
 /* The friend on the upper screen. */
 enum { PART_HAIR, PART_FACE, PART_CLOTHES, PART_DISK, PART_SPIRIT, PARTS };
-typedef struct {
+typedef struct FriendInfo {
     FigureSprites parts[PARTS];
     u8 hair, face, clothes, disk;   /* 0x1cc */
     u16 spirit;
@@ -225,11 +225,11 @@ extern struct {
     int destructor[3];
     char *palettes[PARTS];
 } gOv016_FriendInfoDestructor;
-extern SpriteFiles data_ov016_021b940c;     /* the four path buffers above */
+extern SpriteFiles gOv016_FriendSpriteFiles;     /* the four path buffers above */
 /* The figure of somebody without looks; "misettei" is "not set". */
 extern char gOv016_PathMisetteiNcer[], gOv016_PathMisetteiNanr[], gOv016_PathMisetteiNcgr[],
     gOv016_PathMisetteiNclr[];
-extern void func_ov016_021b8774(FriendInfo *info, Friend *friend);      /* loads all parts */
+extern void Ov016_LoadFriendPictures(FriendInfo *info, Friend *friend);      /* loads all parts */
 extern void Ov016_LoadFace(FriendInfo *info, SpriteFiles *paths);
 extern void Ov016_LoadHair(FriendInfo *info, SpriteFiles *paths);
 extern void Ov016_LoadClothes(FriendInfo *info, SpriteFiles *paths);
@@ -347,7 +347,7 @@ extern int Ov016_AddDialogSprites(Dialog *dialog);
 
 /* The Wi-Fi library. */
 typedef struct DWCUserData DWCUserData;
-extern DWCUserData data_02105b70;           /* the player */
+extern DWCUserData gSave_DwcUserData;           /* the player */
 extern u64 DWC_CreateFriendKey(DWCUserData *self);  /* the player's own code, or 0 */
 extern int DWC_CheckValidConsole(DWCUserData *userData);
 extern int DWC_CheckFriendKey(DWCUserData *userData, u64 key);
@@ -356,7 +356,7 @@ extern u64 DWC_GetFriendKey(const void *friendData);
 
 extern int Save_ReadFriends(Friend *friends);  /* loads the friends */
 extern int Save_WriteFriends(Friend *friends);  /* saves them */
-extern int func_02007218(void);             /* the next number for Friend.id */
+extern int Save_NextLastMetNumber(void);             /* the next number for Friend.lastMet */
 extern void func_02094688(const void *src, void *dst, int size);    /* copies bytes */
 
 #endif /* GAME_OV016_CORE_H_ */

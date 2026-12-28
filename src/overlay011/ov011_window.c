@@ -18,6 +18,6 @@ void Ov011_HideWindow(void) {
 
 /* Tells the window whether it is forbidden, and sets it up again. */
 void Ov011_ResetWindow(void) {
-    data_ov000_021c75c4.startsClosed = SYSTEM_WORK()->noWindow;
+    gOv000_Story_Window.startsClosed = SYSTEM_WORK()->noWindow;
     Ov000_OpenWindow();
 }

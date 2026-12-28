@@ -1,27 +1,20 @@
-#include "game/ov002_duel.h"
+#include "game/ov002_chain.h"
+#include "game/ov002_turn.h"
 
-typedef struct {
-    u16 id;
-    u16 side:1;
-    u16 slot:5;
-    u16 kind:6;
-    u16 rest:4;
-    u16 pad4:6;
-    u16 value:9;
-    u16 rest4:1;
-} Self;
-struct Obj1074c;
+extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
+extern int Ov002_ResolveDrawCards(Ov002Effect *effect, Ov002Effect *unusedPrevious);
 
-extern int Ov002_DestroySlotByCardId(int arg0, int arg1, int arg2, int arg3);
-extern int Ov002_ResolveDrawCards(struct Obj1074c *effect, int unused1);
-int Ov002_ResolveDestroySelfOrDraw(Self *self, int arg) {
-    Ov002Slot *entry;
-    if (self->kind == 5) {
-        entry = data_ov002_022cf16c.players[self->side & 1].slots;
-        if (self->value != entry[self->slot].card.index * 2 + entry[self->slot].card.player)
+/* On the End Phase event the card destroys itself, if it is still in its slot. On any other event
+ * the player draws. */
+int Ov002_ResolveDestroySelfOrDraw(Ov002Effect *effect, Ov002Effect *previous) {
+    if (effect->event == EVENT_END_PHASE) {
+        Ov002Slot *slots = DUEL.players[effect->player & 1].slots;
+
+        if (effect->copy != COPY(slots[effect->slot].card)) {
             return 0;
-        Ov002_DestroySlotByCardId(self->side, self->slot, 0, 0);
+        }
+        Ov002_DestroySlotByCardId(effect->player, effect->slot, 0, 0);
         return 0;
     }
-    return Ov002_ResolveDrawCards((struct Obj1074c *)self, arg);
+    return Ov002_ResolveDrawCards(effect, previous);
 }

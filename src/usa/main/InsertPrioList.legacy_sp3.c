@@ -1,27 +1,24 @@
 #include <nnsys/fnd.h>
+#include "game/library_objects.h"
 
-typedef unsigned char u8;
 struct List {
     int head;
     int tail;
 };
-struct Node {
-    char pad[0x3d];
-    u8 prio;
-};
-extern struct List data_021a4788;
-extern void NNS_FndInsertListObject(struct List *list, struct Node *before, struct Node *object);
+extern struct List gSndSeqPlayerPriorityList;
+extern void NNS_FndInsertListObject(struct List *list, SndSeqPlayer *before,
+    SndSeqPlayer *object);
 
-void InsertPrioList(struct Node *n) {
-    struct Node *p = NNS_FndGetNextListObject(&data_021a4788, 0);
+void InsertPrioList(SndSeqPlayer *player) {
+    SndSeqPlayer *p = NNS_FndGetNextListObject(&gSndSeqPlayerPriorityList, 0);
 
     if (p != 0) {
         do {
-            if (n->prio < p->prio) {
+            if (player->priority < p->priority) {
                 break;
             }
-            p = NNS_FndGetNextListObject(&data_021a4788, p);
+            p = NNS_FndGetNextListObject(&gSndSeqPlayerPriorityList, p);
         } while (p != 0);
     }
-    NNS_FndInsertListObject(&data_021a4788, p, n);
+    NNS_FndInsertListObject(&gSndSeqPlayerPriorityList, p, player);
 }

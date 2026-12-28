@@ -3,6 +3,7 @@
  * first read+decrement+test ahead of the loop (peels the while-test),
  * matching the raw disassembly's pre-loop read/store/cmp block. */
 struct S0222ceac { char pad[0x14]; int f14; };
+struct Ov002Effect;
 extern int Ov002_ResolveNegateAndDestroyAcrossAreas(struct S0222ceac *self, void *other);
 
 int Ov002_ResolveSkullDescoveryKnight(struct S0222ceac *o, char *arg1) {

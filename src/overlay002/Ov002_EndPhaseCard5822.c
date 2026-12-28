@@ -1,7 +1,7 @@
 #include "game/ov002_turn.h"
 #include "game/ov002_battle.h"
 
-extern int func_ov002_021c988c(int player, int area, int index);
+extern int Ov002_IsCardVisible(int player, int area, int index);
 extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
 
 int Ov002_EndPhaseCard5822(int turnPlayer) {
@@ -13,7 +13,7 @@ int Ov002_EndPhaseCard5822(int turnPlayer) {
         for (index = row->removedCount - 1; index >= 0; index--) {
             Ov002CardWord *card = &row->removed[index];
             if (card->id == 0x16be && card->used == 0 && card->fromEarlierTurn == 0 &&
-                    func_ov002_021c988c(side, REMOVED, index)) {
+                    Ov002_IsCardVisible(side, REMOVED, index)) {
                 unsigned packed = ((unsigned)(side << 31) & 0x80000000) |
                                   (0x400000 | (REMOVED << 16)) | (EVENT_END_PHASE << 25) |
                                   (u16)card->id;

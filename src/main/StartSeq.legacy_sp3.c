@@ -1,44 +1,39 @@
-typedef unsigned char u8;
-struct R {
-    char pad0[6];
-    u8 f6;
-    u8 f7;
-};
-struct H {
-    char pad0[0x18];
-    int f18;
-};
-extern void *NNSi_SndPlayerAllocSeqPlayer(void *list, int idx, int id);
-extern void *NNSi_SndPlayerAllocHeap(int idx, void *n);
-extern int NNSi_SndArcLoadBank(void *id, int flags, void *c, int d, int *out);
-extern int NNSi_SndArcLoadSeq(int sequence, int flags, void *c, int d, struct H * *out);
-extern void NNSi_SndPlayerFreeSeqPlayer(void *n);
-extern void NNSi_SndPlayerStartSeq(void *n, void *p, int a, int b);
-extern void NNS_SndPlayerSetInitialVolume(void *pp, int v);
-extern void func_02087e2c(void *pp, int v);
-extern void NNS_SndPlayerSetSeqNo(void *o, int v);
+#include "game/library_objects.h"
 
-int StartSeq(void *o, int idx, void *a2, int id, struct R * r, int a5) {
-    struct H *h;
-    int sp8;
-    void *n = NNSi_SndPlayerAllocSeqPlayer(o, idx, id);
-    void *q;
+extern SndSeqPlayer *NNSi_SndPlayerAllocSeqPlayer(SndHandle *a, int idx, int id);
+extern SndHeap *NNSi_SndPlayerAllocHeap(int idx, SndSeqPlayer *o);
+extern int NNSi_SndArcLoadBank(int id, unsigned int flags, SndHeap *a2, int a3, int *out);
+extern int NNSi_SndArcLoadSeq(int sequence, int flags, SndHeap *a2, int a3, SndSeqFile **out);
+extern void NNSi_SndPlayerFreeSeqPlayer(void *p);
+extern void NNSi_SndPlayerStartSeq(SndSeqPlayer *o, int arg1, int arg2, int arg3);
+extern void NNS_SndPlayerSetInitialVolume(SndHandle *pp, unsigned char b);
+extern void Snd_SetChannelPriority(SndHandle *pp, int arg1);
+extern void NNS_SndPlayerSetSeqNo(SndHandle *handle, int seqNo);
 
-    if (n == 0) {
+/* Plays a sequence; it and its bank are loaded into the player's heap if they are not in memory
+ * yet. Returns 0 when there is no free player or a file cannot be loaded, else 1. */
+int StartSeq(SndHandle *handle, int playerGroup, int bankNo, int priority, SndSeqInfo *info,
+    int seqNo) {
+    SndSeqFile *seqFile;
+    int bank; /* the address of the bank */
+    SndSeqPlayer *player = NNSi_SndPlayerAllocSeqPlayer(handle, playerGroup, priority);
+    SndHeap *heap;
+
+    if (player == 0) {
         return 0;
     }
-    q = NNSi_SndPlayerAllocHeap(idx, n);
-    if (NNSi_SndArcLoadBank(a2, 6, q, 0, &sp8) != 0) {
-        NNSi_SndPlayerFreeSeqPlayer(n);
+    heap = NNSi_SndPlayerAllocHeap(playerGroup, player);
+    if (NNSi_SndArcLoadBank(bankNo, SND_LOAD_BANK | SND_LOAD_WAVES, heap, 0, &bank) != 0) {
+        NNSi_SndPlayerFreeSeqPlayer(player);
         return 0;
     }
-    if (NNSi_SndArcLoadSeq(a5, 1, q, 0, &h) != 0) {
-        NNSi_SndPlayerFreeSeqPlayer(n);
+    if (NNSi_SndArcLoadSeq(seqNo, SND_LOAD_SEQ, heap, 0, &seqFile) != 0) {
+        NNSi_SndPlayerFreeSeqPlayer(player);
         return 0;
     }
-    NNSi_SndPlayerStartSeq(n, (char *)h + h->f18, 0, sp8);
-    NNS_SndPlayerSetInitialVolume(o, r->f6);
-    func_02087e2c(o, r->f7);
-    NNS_SndPlayerSetSeqNo(o, a5);
+    NNSi_SndPlayerStartSeq(player, (int)seqFile + seqFile->dataOffset, 0, bank);
+    NNS_SndPlayerSetInitialVolume(handle, info->volume);
+    Snd_SetChannelPriority(handle, info->channelPriority);
+    NNS_SndPlayerSetSeqNo(handle, seqNo);
     return 1;
 }

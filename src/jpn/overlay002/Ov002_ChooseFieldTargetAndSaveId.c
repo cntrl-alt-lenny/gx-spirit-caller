@@ -1,10 +1,9 @@
 #include "../game/ov002_effect_steps.h"
 
 extern int Ov002_AiChooseEffectTarget(Ov002Effect *effect, Ov002Effect *previous, int policy);
-extern void Ov002_AddTarget(Ov002Effect *effect, int player, int slot);
-extern int Ov002_ChoosePlayerFieldTarget(Ov002Effect *self, int previous);
+extern int Ov002_ChoosePlayerFieldTarget(Ov002Effect *self, Ov002Effect *previous);
 
-int Ov002_ChooseFieldTargetAndSaveId(Ov002Effect *effect, int previous) {
+int Ov002_ChooseFieldTargetAndSaveId(Ov002Effect *effect, Ov002Effect *previous) {
     int side, slot;
     int pair;
 
@@ -22,7 +21,7 @@ int Ov002_ChooseFieldTargetAndSaveId(Ov002Effect *effect, int previous) {
         } else {
             for (side = 0; side < 2; side++) {
                 for (slot = 0; slot <= LAST_MONSTER_SLOT; slot++) {
-                    if (Ov002_EffectFitsSlot((int)effect, side, slot) != 0) {
+                    if (Ov002_EffectFitsSlot(effect, side, slot) != 0) {
                         Ov002_AddTarget(effect, side, slot);
                         EFFECTS.choiceState = 2;
                         return 0;

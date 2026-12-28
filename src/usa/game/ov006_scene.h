@@ -35,7 +35,7 @@ static inline void InitScreens(int use3d) {
     Screen_Reset();
     GX_SetBankForLCDC(VRAM_ALL_BANKS);
     MIi_CpuClearFast(0, ALL_VRAM, ALL_VRAM_SIZE);
-    func_0208cba8();
+    GX_DisableBankForLCDC();
 
     if (use3d) {
         GX_SetBankForBG(VRAM_F | VRAM_G);
@@ -111,7 +111,7 @@ static inline void OpenCards(int mode, int timed) {
     Ov006_InitListPage(&gOv006_ListPage, mode, timed);
     Ov006_InitModelView(&gOv006_ModelView);
     Ov006_InitCardInfo(&gOv006_CardInfo);
-    Ov006_InitPopup(&data_ov006_0225de1c);
+    Ov006_InitPopup(&gOv006_Popup);
     Ov006_InitDialog(&gOv006_Dialog);
     Ov006_InitDrag(&gOv006_Drag);
     Ov006_LoadGlyphs(&gOv006_Glyphs);
@@ -121,7 +121,7 @@ static inline void CloseCards(void) {
     Ov006_FreeGlyphs(&gOv006_Glyphs);
     Ov006_FinishDrag(&gOv006_Drag);
     Ov006_FinishDialog(&gOv006_Dialog);
-    Ov006_FinishPopup(&data_ov006_0225de1c);
+    Ov006_FinishPopup(&gOv006_Popup);
     Ov006_FinishCardInfo(&gOv006_CardInfo);
     Ov006_FinishModelView(&gOv006_ModelView);
     Ov006_FinishListPage(&gOv006_ListPage);

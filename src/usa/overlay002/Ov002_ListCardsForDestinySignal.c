@@ -1,40 +1,38 @@
-#include "game/ov002_areas.h"
-#include "../game/ov002_duel.h"
+#include "../game/ov002_effect_choices.h"
 
-
+enum { MAX_LEVEL = 4 };
 
 extern int Card_IsDestinyHero(int id);
-extern unsigned int Card_GetLevel(int id);
-extern int func_ov002_021c37e4(int side, int copy);
-extern int func_ov002_021ca360(int arg0, int arg1);
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
-void Ov002_ListCardsForDestinySignal(int a, int unused1, int unused2) {
-    u32 player = a & 1;
+extern u32 Card_GetLevel(int id);
+extern int Ov002_GetHandCardLevel(int side, int copy);
+extern int Ov002_CanSpecialSummonCard(int player, int cardId);
+
+/* List the Destiny Heroes up to Level 4 in the hand and deck that can be summoned. */
+void Ov002_ListCardsForDestinySignal(int player, int unusedCard, int unusedFilter) {
+    u32 side = player & 1;
     u32 i = 0;
     int id;
 
-
-    if (i < data_ov002_022cf08c.players[player].handCount) {
-
-
+    if (i < DUEL.players[side].handCount) {
         do {
-            id = data_ov002_022cf08c.players[player].hand[i].id;
-            if (Card_IsDestinyHero(id) != 0 && func_ov002_021c37e4(a, data_ov002_022cf08c.players[player].hand[i].index * 2 + data_ov002_022cf08c.players[player].hand[i].player) <= 4 && func_ov002_021ca360(a, id) != 0)
-                Ov002_AddToCardList(a, HAND, i);
+            id = DUEL.players[side].hand[i].id;
+            if (Card_IsDestinyHero(id) != 0 &&
+                    Ov002_GetHandCardLevel(player, COPY(DUEL.players[side].hand[i])) <= MAX_LEVEL &&
+                    Ov002_CanSpecialSummonCard(player, id) != 0) {
+                Ov002_AddToCardList(player, HAND, i);
+            }
             i++;
-
-        } while (i < data_ov002_022cf08c.players[player].handCount);
+        } while (i < DUEL.players[side].handCount);
     }
     i = 0;
-    if (i < data_ov002_022cf08c.players[player].deckCount) {
-
-
+    if (i < DUEL.players[side].deckCount) {
         do {
-            id = data_ov002_022cf08c.players[player].deck[i].id;
-            if (Card_IsDestinyHero(id) != 0 && (int)Card_GetLevel(id) <= 4 && func_ov002_021ca360(a, id) != 0)
-                Ov002_AddToCardList(a, DECK, i);
+            id = DUEL.players[side].deck[i].id;
+            if (Card_IsDestinyHero(id) != 0 && (int)Card_GetLevel(id) <= MAX_LEVEL &&
+                    Ov002_CanSpecialSummonCard(player, id) != 0) {
+                Ov002_AddToCardList(player, DECK, i);
+            }
             i++;
-
-        } while (i < data_ov002_022cf08c.players[player].deckCount);
+        } while (i < DUEL.players[side].deckCount);
     }
 }

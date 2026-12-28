@@ -1,10 +1,11 @@
 #include "game/ov002_animation.h"
 #include <runtime/stdio.h>
 
-extern char data_ov002_022ccfd8[];
-extern char data_ov002_022ccfec[];
+extern char gOv002_CardPictureNameFormat[];
+extern char gOv002_SharedCardEffectPath[];
 extern int Card_GetFrame(int id);
-extern int Sound_PlayEffect(int sound, int slot, int value, int flags);
+struct SoundEntry;
+extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 
 static inline int map_kind(int value) {
     if (value == 8) {
@@ -37,7 +38,7 @@ int Ov002_UpdateActivationEffect(Ov002Animation *self) {
     switch (self->step) {
     case 0: {
         Ov002BoardLocation selection = self->selected;
-        Ov002SpriteEffect *array = data_ov002_022d28fc;
+        Ov002SpriteEffect *array = gOv002_SpriteEffects;
         int onBoard = selection.area < 16 ? 1 : 0;
         int kind;
         int spriteFlags;
@@ -45,12 +46,12 @@ int Ov002_UpdateActivationEffect(Ov002Animation *self) {
         spriteFlags = selection.area == GRAVE ? 0x100 : 0;
         spriteFlags |= kind;
         Ov002_StartSpriteEffect(array, onBoard ? 0x30 : 0x31, spriteFlags, &self->position, 0);
-        sprintf(self->effects[0].path, data_ov002_022ccfd8, self->cardId);
-        sprintf(self->effects[1].path, data_ov002_022ccfec);
+        sprintf(self->effects[0].path, gOv002_CardPictureNameFormat, self->cardId);
+        sprintf(self->effects[1].path, gOv002_SharedCardEffectPath);
         if (onBoard) {
             Sound_PlayEffect(0x41, -1, 0, 1);
         }
-        data_ov002_022d1af8.visible = 0;
+        gOv002_DuelStatus.visible = 0;
         self->outsideBoard = onBoard ? 0 : 1;
         self->step = 1;
         self->timer = 0;
@@ -58,7 +59,7 @@ int Ov002_UpdateActivationEffect(Ov002Animation *self) {
     }
     case 1: {
         Ov002BoardLocation selection = self->selected;
-        Ov002SpriteEffect *array = data_ov002_022d28fc;
+        Ov002SpriteEffect *array = gOv002_SpriteEffects;
         int onBoard = selection.area < 16 ? 1 : 0;
         if (!onBoard && self->timer == 45) {
             Sound_PlayEffect(0x41, -1, 0, 1);
@@ -71,7 +72,7 @@ int Ov002_UpdateActivationEffect(Ov002Animation *self) {
         break;
     }
     case 2:
-        data_ov002_022d1af8.visible = 1;
+        gOv002_DuelStatus.visible = 1;
         self->outsideBoard = 0;
         self->recovery = EFFECT_RECOVERY_TICKS;
         self->mode = DUEL_EFFECT_NONE;

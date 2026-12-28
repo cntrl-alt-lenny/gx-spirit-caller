@@ -1,54 +1,65 @@
-#include "game/ov002_duel.h"
+#include "game/ov002_effect_steps.h"
 
-struct Node; struct node;
-struct Self { u16 id; u16 side:1; u16 slot:5; u16 rest2:10; u16 a:2; u16 blocked:1; u16 rest4:13; u16 f6; u16 f8; u16 f10; u16 f12; };
-struct State { char pad[0x5a8]; int state; };
-extern struct State data_ov002_022ce288;
+extern int Ov002_IsEquipCardAt(int player, int slot, int id);
+extern int Ov002_GetSlotLinkKind(int player, int slot, int sourcePlayer, int sourceSlot);
+extern int Ov002_CanRetargetEquip(int player, int slot, int targetPlayer, int targetSlot);
+extern void Ov002_ChangeEquipTarget(int equip, int target);
+extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
+extern void Ov002_BeginEventGroup(void);
+extern void Ov002_EndEventGroup(void);
 
-extern int Ov002_IsTargetStillThere(struct Node *self,int idx,int *out);
-extern u16 Ov002_GetTargetSlot(struct node *self,int idx);
-extern int Ov002_IsEquipCardAt(int player,int slot,int id);
-extern int Ov002_GetSlotLinkKind(int player,int slot,int sourcePlayer,int sourceSlot);
-extern int Ov002_CanRetargetEquip(int player,int slot,int targetPlayer,int targetSlot);
-extern void Ov002_ChangeEquipTarget(int arg0,int arg1);
-extern int Ov002_DestroySlots(int a,int b);
-extern void func_ov002_021e2b3c(void);
-extern void func_ov002_021e2c5c(void);
-int Ov002_ResolveCollectedPower(struct Self *self,struct Self *other) {
- int pair,lo,hi,i,side,j;
- if(self->blocked) return 0;
- if(Ov002_IsTargetStillThere((struct Node *)self,0,0)) {
-  pair=Ov002_GetTargetSlot((struct node *)self,0);
-  lo=pair&0xff;
-  hi=((int)(u16)pair>>8)&0xff;
-  switch(data_ov002_022ce288.state) {
-  case 0x80:
-   self->f10=0; self->f12=0;
-   func_ov002_021e2b3c();
-   return 0x7f;
-  case 0x7f:
-   for(i=0;i<2;i++) {
-    side=data_ov002_022cf16c.turnPlayer^i;
-    for(j=5;j<10;j++) {
-     if(data_ov002_022cf16c.players[side&1].slots[j].card.id && Ov002_IsEquipCardAt(side,j,data_ov002_022cf16c.players[side&1].slots[j].card.id) && !Ov002_GetSlotLinkKind(lo,hi,side,j)) {
-      if(Ov002_CanRetargetEquip(side,j,lo,hi)) {
-       unsigned flags=data_ov002_022cf16c.players[side&1].slots[j].flags;
-       if(((flags>>1)|(flags>>2))&1) {
-        if(side==other->side && j==other->slot) other->f8=self->f8;
-       } else {
-        Ov002_ChangeEquipTarget((u16)((u8)side|((u8)j<<8)),pair & 0xffff);
-        return 0x7f;
-       }
-      } else (&self->f10)[side]|=1<<j;
-     }
+/* Moves the equip cards that may go to the target there, one at each call. One with flag bit 1 or 2
+ * set is not moved; if it is the card of the previous link, that link gets this target instead.
+ * Those that may not go there are kept in targets[1] and targets[2], a slot mask for each player,
+ * and their destruction is asked for at the end. */
+int Ov002_ResolveCollectedPower(Ov002Effect *effect, Ov002Effect *previous) {
+    int target, targetPlayer, targetSlot, i, player, slot;
+
+    if (effect->effectNegated) {
+        return 0;
     }
-   }
-   return 0x7e;
-  case 0x7e:
-   Ov002_DestroySlots((int)self,self->f10|(self->f12<<16));
-   func_ov002_021e2c5c();
-   return 0;
-  }
- }
- return 0;
+    if (Ov002_IsTargetStillThere(effect, 0, 0)) {
+        target = Ov002_GetTargetSlot(effect, 0);
+        targetPlayer = target & 0xff;
+        targetSlot = ((int)(u16)target >> 8) & 0xff;
+        switch (EFFECTS.resolveResult) {
+        case RESOLVE_BEGIN:
+            effect->targets[1] = 0;
+            effect->targets[2] = 0;
+            Ov002_BeginEventGroup();
+            return 0x7f;
+        case 0x7f:
+            for (i = 0; i < 2; i++) {
+                player = DUEL.turnPlayer ^ i;
+                for (slot = FIRST_BACK_ROW; slot < FIELD_SLOT; slot++) {
+                    if (DUEL.players[player & 1].slots[slot].card.id &&
+                            Ov002_IsEquipCardAt(player, slot,
+                                    DUEL.players[player & 1].slots[slot].card.id) &&
+                            !Ov002_GetSlotLinkKind(targetPlayer, targetSlot, player, slot)) {
+                        if (Ov002_CanRetargetEquip(player, slot, targetPlayer, targetSlot)) {
+                            u32 flags = DUEL.players[player & 1].slots[slot].flags;
+
+                            if (((flags >> 1) | (flags >> 2)) & 1) {
+                                if (player == previous->player && slot == previous->slot) {
+                                    previous->targets[0] = effect->targets[0];
+                                }
+                            } else {
+                                Ov002_ChangeEquipTarget((u16)((u8)player | ((u8)slot << 8)),
+                                        target & 0xffff);
+                                return 0x7f;
+                            }
+                        } else {
+                            (&effect->targets[1])[player] |= 1 << slot;
+                        }
+                    }
+                }
+            }
+            return 0x7e;
+        case 0x7e:
+            Ov002_DestroySlots(effect, effect->targets[1] | (effect->targets[2] << 16));
+            Ov002_EndEventGroup();
+            return 0;
+        }
+    }
+    return 0;
 }

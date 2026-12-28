@@ -9,28 +9,29 @@ struct Arg {
     u16 pad : 1;
 };
 
-extern void Ov002_AddPlayerEffect(u32 player, u32 b, u16 c, u32 d);
+extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
 
-int func_ov002_0221a798(struct Arg *p, int unused1)
+struct Ov002Effect;
+int func_ov002_0221a798(struct Arg *p, struct Ov002Effect *unused1)
 {
     u32 h = p->id;
     u32 v;    /* not set for any other id */
 
     switch (h) {
     case 0x137e:
-        if (p->side == data_ov002_022cf16c.turnPlayer) {
-            v = (data_ov002_022cf16c.phase >= 1) << 1;
+        if (p->side == gOv002_Duel.turnPlayer) {
+            v = (gOv002_Duel.phase >= 1) << 1;
         } else {
             v = 1;
         }
         break;
     case 0x14fd:
-        v = (p->side == data_ov002_022cf16c.turnPlayer) + 1;
+        v = (p->side == gOv002_Duel.turnPlayer) + 1;
         break;
     }
     {
         unsigned char t = v & 0xf;
-        Ov002_AddPlayerEffect(p->side, h, (t << 4) | 1, p->val);
+        Ov002_AddPlayerEffect(p->side, h, (u16)((t << 4) | 1), p->val);
     }
     return 0;
 }

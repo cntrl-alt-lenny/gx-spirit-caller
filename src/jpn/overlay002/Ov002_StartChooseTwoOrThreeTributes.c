@@ -1,8 +1,8 @@
 #include "../game/ov002_effect_steps.h"
 #include "game/ov002_screen.h"
 
-extern int Ov002_TributeOwnSlots(int, int);
-extern int Ov002_EffectFitsUnmarkedSlot(void *effect, int player, int slot);
+extern int Ov002_TributeOwnSlots(int player, int mask);
+extern int Ov002_EffectFitsUnmarkedSlot(Ov002Effect *effect, int player, int slot);
 extern int Ov002_IsTargetPicked(void);
 extern int Ov002_StartScreenCommand(int command, int args, int, int);
 

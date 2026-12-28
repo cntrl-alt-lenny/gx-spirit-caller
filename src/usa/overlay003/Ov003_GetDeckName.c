@@ -3,6 +3,6 @@
 char *Ov003_GetDeckName(Janken *janken, int side) {
     int index = SIDE_INDEX(side);
 
-    Text_SetLanguage(data_02104bce[index]);
-    return data_02104bd0[index];
+    Text_SetLanguage(gSharedState_DeckLanguages[index]);
+    return gSharedState_DeckNames[index];
 }

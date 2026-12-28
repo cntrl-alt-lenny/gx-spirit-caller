@@ -1,8 +1,8 @@
-/* Ov002_GetOwnHandAction: 2048 iff arg0 matches the active self's flag and arg1 is
- * 11; else 0. */
 #include "ov002_core.h"
-int Ov002_GetOwnHandAction(int arg0, int arg1) {
-    struct Ov002Self *p = *(struct Ov002Self **)(data_ov002_022ce288 + 1164);
-    if (arg0 == p->b0 && arg1 == 11) return 2048;
+
+/* A selection filter: any card in the hand of the current effect's player may be picked. */
+int Ov002_GetOwnHandAction(int player, int area, int unusedIndex) {
+    struct Ov002Self *p = *(struct Ov002Self **)(gOv002_Chain + 1164);
+    if (player == p->b0 && area == 11) return 2048;
     return 0;
 }

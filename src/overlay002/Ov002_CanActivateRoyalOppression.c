@@ -15,12 +15,12 @@ typedef struct {
     u32 extra:18;
 } Entry;
 extern int IsValue12D3Or147E(int card);
-extern int func_ov002_021b87f8(Entry *a);
+extern int Ov002_IsSpecialSummonEffect(Entry *a);
 
 int Ov002_CanActivateRoyalOppression(Entry *a, Entry *b) {
     if (b) {
-        if (!IsValue12D3Or147E(b->id) && func_ov002_021b87f8(b)) {
-            if (data_ov002_022cf16c.players[(a->side ^ a->flip) & 1].lifePoints > 800)
+        if (!IsValue12D3Or147E(b->id) && Ov002_IsSpecialSummonEffect(b)) {
+            if (gOv002_Duel.players[(a->side ^ a->flip) & 1].lifePoints > 800)
                 return 2;
         }
     } else {
@@ -32,8 +32,8 @@ int Ov002_CanActivateRoyalOppression(Entry *a, Entry *b) {
             unsigned int owner = a->owner;
 
             unsigned int slot = a->slot;
-            if (data_ov002_022cf16c.players[owner & 1].slots[slot].card.id) {
-                if (data_ov002_022cf16c.players[(a->side ^ a->flip) & 1].lifePoints > 800)
+            if (gOv002_Duel.players[owner & 1].slots[slot].card.id) {
+                if (gOv002_Duel.players[(a->side ^ a->flip) & 1].lifePoints > 800)
                     return 2;
             }
             return 0;

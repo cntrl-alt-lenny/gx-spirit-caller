@@ -21,7 +21,7 @@ void Ov004_HandleNetworkScan(ScanResults *result) {
         Ov004_ScanNetworks();
         break;
     default:
-        func_02093b08();
+        OS_HaltForever();
         break;
     }
 }

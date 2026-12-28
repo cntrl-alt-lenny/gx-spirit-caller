@@ -13,8 +13,7 @@ struct F021f8290_Self {
     struct F021f8290_F2 f2;
 };
 
-extern void Ov002_AddPlayerEffect(unsigned int player, unsigned short f0, unsigned int k,
-        unsigned int z);
+extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
 
 int Ov002_StartGatherYourMind(struct F021f8290_Self *self) {
     Ov002_AddPlayerEffect(self->f2.bit0, self->f0, 1, 0);

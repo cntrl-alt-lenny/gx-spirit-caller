@@ -1,65 +1,42 @@
+#include "game/wireless_library.h"
+
 #include <nitro/wm.h>
 #include <nitro/wm_state.h>
 
-typedef unsigned short u16;
-typedef struct State {
-    char pad[0x800];
-    u16 values[4];
-    u16 other;
-    u16 index;
-    char pad80c[0x10];
-    u16 status;
-} State;
+extern void WmDataSharingReceiveCallback_Parent(WmEvent *event);
+extern void WmDataSharingReceiveCallback_Child(WmEvent *event);
 
-typedef struct Event {
-    u16 unknown0;
-    u16 type;
-    char pad4[6];
-    u16 slot;
-    char padc[0xe];
-    u16 value;
-    char pad1c[4];
-    State *state;
-} Event;
+/* Tells how the sending of a set went. The event is dropped when the port shares no data any more,
+ * or shares it in another WmDataSharing. */
+void WmDataSharingSetDataCallback(WmEvent *event) {
+    WmWork *work = WMi_GetSystemWork();
+    WmCallback callback = work->portCallbacks[event->sent.port];
+    WmDataSharing *sharing = (WmDataSharing *)work->portArgs[event->sent.port];
+    int aid;
 
-typedef void (*Callback)(Event *);
-typedef struct Context {
-    char pad[0xcc];
-    Callback callbacks[16];
-    State *states[16];
-} Context;
-
-extern void WmDataSharingReceiveCallback_Parent(Event *event);
-extern void WmDataSharingReceiveCallback_Child(Event *event);
-
-void WmDataSharingSetDataCallback(Event *event) {
-    Context *ctx = WMi_GetSystemWork();
-    Callback cb = ctx->callbacks[event->slot];
-    State *state = ctx->states[event->slot];
-    int result;
-
-    if (cb != WmDataSharingReceiveCallback_Parent && cb != WmDataSharingReceiveCallback_Child) {
+    if (callback != WmDataSharingReceiveCallback_Parent &&
+        callback != WmDataSharingReceiveCallback_Child) {
         return;
     }
-    if (state == 0) {
+    if (sharing == 0) {
         return;
     }
-    if (state != event->state) {
+    if (sharing != event->sent.arg) {
         return;
     }
-    result = WM_GetAID();
-    if (event->type == 0) {
-        if (result != 0) {
+    aid = WM_GetAID();
+    if (event->sent.error == WM_ERRCODE_SUCCESS) {
+        if (aid != 0) {
             return;
         }
-        state->values[state->index] = event->value >> 1;
-        state->index = (state->index + 1) & 3;
-    } else if (event->type == 10) {
-        if (result != 0) {
-            state->index = (state->index + 3) & 3;
+        sharing->sequences[sharing->sentIndex] = event->sent.sequence >> 1;
+        sharing->sentIndex = WM_NEXT_SHARED_SET(sharing->sentIndex);
+    } else if (event->sent.error == WM_ERRCODE_SEND_QUEUE_FULL) {
+        if (aid != 0) {
+            sharing->sentIndex = (sharing->sentIndex + 3) & 3; /* back to the set before */
         }
-        state->status = 4;
+        sharing->status = WM_SHARING_SEND_AGAIN;
     } else {
-        state->status = 5;
+        sharing->status = WM_SHARING_FAILED;
     }
 }

@@ -1,5 +1,5 @@
-extern volatile int data_021a4744;
+extern volatile int gNNS_G3dGeIsSendingDL;
 
 void NNS_G3dGeWaitSendDL(void) {
-    while (data_021a4744 != 0) { }
+    while (gNNS_G3dGeIsSendingDL != 0) { }
 }

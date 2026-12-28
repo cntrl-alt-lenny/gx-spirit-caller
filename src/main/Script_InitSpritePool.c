@@ -1,35 +1,25 @@
 /* Keep the pool header initialised here. The code needs two references to its address. */
 #include <nitro/mi.h>
 
-typedef struct {
-    const void *active;
-    char rest[0x198];
-} Entry;
+#include "game/script_objects.h"
 
 typedef struct {
-    Entry *entries;
+    ScriptSprite *entries;
     int count;
 } Pool;
 
 extern void *Task_PostLocked(int size, int alignment, int group);
 extern void Task_InvokeLocked(void *block);
-extern int Script_ReleaseSprite(Entry *o);
 extern int ScriptPlayer_GetOption(int option);
-extern void Layer_SetSpriteMapping(int layer, int mapping);
-extern void func_0201e7e0(void);
-extern void SpriteList_Create(int engines);
-extern void SpriteList_Free(int engine);
-extern void SpriteList_Clear(int engine);
-extern void SpriteList_Send(int engine);
-Pool data_0219a92c = { 0 };
+Pool gScriptSpritePool = { 0 };
 
 int Script_InitSpritePool(int count) {
-    Pool *pool = &data_0219a92c;
+    Pool *pool = &gScriptSpritePool;
 
     Fill32(0, pool, sizeof(Pool));
     pool->count = count;
     if (pool->entries == 0) {
-        int size = pool->count * sizeof(Entry);
+        int size = pool->count * sizeof(ScriptSprite);
 
         pool->entries = Task_PostLocked(size, 4, 0);
         Fill32(0, pool->entries, size);
@@ -43,7 +33,7 @@ int Script_InitSpritePool(int count) {
         *reg1 = (*reg1 & mask) | 0x10 | 0x200000;
         Layer_SetSpriteMapping(4, 2);
         Layer_SetSpriteMapping(9, 2);
-        func_0201e7e0();
+        Sprite_DoNothing();
         SpriteList_Create(1);
         SpriteList_Create(2);
     }
@@ -51,11 +41,11 @@ int Script_InitSpritePool(int count) {
 }
 
 int Script_FreeSpritePool(void) {
-    Pool *pool = &data_0219a92c;
+    Pool *pool = &gScriptSpritePool;
     int i;
 
     for (i = 0; i < pool->count; i++) {
-        if (pool->entries[i].active != 0) {
+        if (pool->entries[i].state.pc != 0) {
             Script_ReleaseSprite(&pool->entries[i]);
         }
     }
@@ -84,13 +74,13 @@ int Script_SendSpriteLists(void) {
     return 1;
 }
 
-Entry *Script_CreateSprite(const void *value) {
-    Pool *pool = &data_0219a92c;
-    Entry *slot;
+ScriptSprite *Script_CreateSprite(const void *value) {
+    Pool *pool = &gScriptSpritePool;
+    ScriptSprite *slot;
     int i;
 
     for (i = 0; i < pool->count; i++) {
-        if (pool->entries[i].active == 0) {
+        if (pool->entries[i].state.pc == 0) {
             break;
         }
     }
@@ -98,7 +88,7 @@ Entry *Script_CreateSprite(const void *value) {
         return 0;
     }
     slot = &pool->entries[i];
-    Fill32(0, slot, sizeof(Entry));
-    slot->active = value;
+    Fill32(0, slot, sizeof(ScriptSprite));
+    slot->state.pc = (u32 *)value;
     return slot;
 }

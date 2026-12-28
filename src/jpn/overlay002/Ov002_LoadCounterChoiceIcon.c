@@ -1,24 +1,30 @@
 #include "game/ov002_card_info.h"
 
-extern void *File_Load(void *path, int alignment, int group);
-extern void *GraphicsFile_GetBackgroundTiles(void *file);
-extern void func_0208f838(void *dst, int a, int b);
-extern void Task_Invoke(void *block);
-extern char data_ov002_022cc3dc[];
-extern char data_ov002_022cc3a4[];
+enum { TYPE_CHOICE = 7, ICON_TILES = 0x2140, ICON_SIZE = 0x100 };
 
+extern void *File_Load(const char *path, int alignment, int group);
+struct GraphicsFile;
+extern void *GraphicsFile_GetBackgroundTiles(struct GraphicsFile *file);
+extern void Vram_LoadSubBg0Tiles(void *src, int offset, unsigned int size);
+extern void Task_Invoke(void *block);
+extern char gOv002_AttributeIconsPath[];
+extern char gOv002_CardTypeIconPath[];
+
+/* Loads the icon for what was declared with a card: an attribute from 1 on, or TYPE_CHOICE plus a
+ * monster type. unkC is the choice whose icon is loaded already. */
 void Ov002_LoadCounterChoiceIcon(Ov002CardInfo *info, int choice) {
-    void *task;
-    void *base;
+    void *file;
+    void *tiles;
     int iconIndex;
 
     if (choice == 0 || info->unkC == choice) {
         return;
     }
     info->unkC = choice;
-    task = File_Load(choice < 7 ? data_ov002_022cc3dc : data_ov002_022cc3a4, 4, 0);
-    iconIndex = (choice < 7) ? (choice - 1) : (choice - 8);
-    base = GraphicsFile_GetBackgroundTiles(task);
-    func_0208f838((char *)base + iconIndex * 256, 0x2140, 0x100);
-    Task_Invoke(task);
+    file = File_Load(choice < TYPE_CHOICE ? gOv002_AttributeIconsPath : gOv002_CardTypeIconPath, 4,
+            0);
+    iconIndex = choice < TYPE_CHOICE ? choice - 1 : choice - (TYPE_CHOICE + 1);
+    tiles = GraphicsFile_GetBackgroundTiles(file);
+    Vram_LoadSubBg0Tiles((char *)tiles + iconIndex * ICON_SIZE, ICON_TILES, ICON_SIZE);
+    Task_Invoke(file);
 }

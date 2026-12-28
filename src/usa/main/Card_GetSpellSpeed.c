@@ -42,3 +42,5 @@ int Card_GetSpellSpeed(int id) {
     }
     return 1;
 }
+
+

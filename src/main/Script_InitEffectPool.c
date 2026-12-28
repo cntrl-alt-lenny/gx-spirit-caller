@@ -15,10 +15,10 @@ extern void *Task_PostLocked(int size, int alignment, int group);
 extern void Task_InvokeLocked(void *block);
 extern int Script_ResetDisplayEffects(void);
 extern int Script_ResetEffect(Entry *o);
-Pool data_0219a934 = { 0 };
+Pool gScriptEffectPool = { 0 };
 
 int Script_InitEffectPool(int count) {
-    Pool *pool = &data_0219a934;
+    Pool *pool = &gScriptEffectPool;
 
     Fill32(0, pool, sizeof(Pool));
     pool->count = count;
@@ -33,7 +33,7 @@ int Script_InitEffectPool(int count) {
 }
 
 int Script_FreeEffectPool(void) {
-    Pool *pool = &data_0219a934;
+    Pool *pool = &gScriptEffectPool;
 
     if (pool->entries != 0) {
         Task_InvokeLocked(pool->entries);
@@ -44,7 +44,7 @@ int Script_FreeEffectPool(void) {
 }
 
 Entry *Script_CreateEffect(const void *value) {
-    Pool *pool = &data_0219a934;
+    Pool *pool = &gScriptEffectPool;
     Entry *slot;
     int i;
 

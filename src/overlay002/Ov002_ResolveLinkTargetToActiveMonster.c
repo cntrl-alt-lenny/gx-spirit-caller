@@ -1,6 +1,6 @@
 #include "game/ov002_effect_steps.h"
 
-extern int Ov002_EffectStillFitsSlot(int effect, int player, int slot);
+extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
 
 int Ov002_ResolveLinkTargetToActiveMonster(Ov002Effect *effect) {
     int out;
@@ -16,7 +16,7 @@ int Ov002_ResolveLinkTargetToActiveMonster(Ov002Effect *effect) {
         int hi = (int)(unsigned short)out >> 8;
         int player = out & 0xff;
         int row = hi & 0xff;
-        if (Ov002_EffectStillFitsSlot((int)effect, player, row)) {
+        if (Ov002_EffectStillFitsSlot(effect, player, row)) {
             Ov002_QueueAddSlotEffect(player, row, (unsigned short)((unsigned char)effect->player |
                     ((unsigned char)effect->slot << 8)), 0x106, 0);
         }

@@ -1,25 +1,30 @@
 #include "game/ov002_command.h"
+#include "game/ov002_prompt.h"
+#include "game/ov002_records.h"
+#include "game/ov002_turn.h"
 #include "game/card_ids.h"
 
 /* Keep the byte address of the first deck card for the original indexed loads. */
 #define DECK_TOP(row) ((Ov002CardWord *)((char *)&DUEL + (row) + 0x260))
 
-extern int data_ov002_022cf17c[];
-extern Ov002CardWord data_ov002_022cf168;
-extern int data_ov002_022cd73c[];
+extern Ov002CardWord gOv002_MovingCard;
+extern u32 gOv002_Duel_DeckCount[];
 extern int Card_IsMonster(int id);
-extern void Ov002_AddToDuelRecord(int id, int amount);
-extern void Ov002_CopyCardWord(int *dst, const int *src);
+extern void Ov002_CopyCardWord(Ov002CardWord *dst, const Ov002CardWord *src);
 extern void Ov002_RemoveCardAt(int player, int kind, int extra);
-extern void Ov002_PlaceCardAt(int player, int kind, int options, Ov002CardWord *card);
+extern void Ov002_PlaceCardAt(int player, int area, int options, Ov002CardWord *card);
 extern void Ov002_AddToActiveCardCounters(int player, int cardId, int amount);
-extern void Ov002_SetActiveCardFlag5(int player, int arg);
+extern void Ov002_SetActiveCardFlag5(int player, int cardId);
 extern void *Ov002_GetCardWord(int player, int area, int index);
-extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
 extern int Ov002_IsScreenCommandBusy(int screen);
 
 enum { REMOVE_ALL = 1, REMOVE_MONSTERS = 2, REMOVE_OWNER_ZERO = 4, REMOVE_OWNER_ONE = 8 };
 
+/* What the local player did to the other player's cards. */
+enum { RECORD_REMOVED = 38, RECORD_REMOVED_MONSTERS = 39, RECORD_SENT_FROM_DECK = 41 };
+
+/* Send cards from the top of the deck to the grave, one at a time. The mask in the command and
+ * the card decide which of them are removed from play instead. */
 void Ov002_CommandSendDeckTop(void) {
     int removalMask;
     u16 opposing;
@@ -33,7 +38,7 @@ void Ov002_CommandSendDeckTop(void) {
     playerOffset = (player & 1) * (int)sizeof(Ov002Player);
     removalMask = COMMAND.b;
     cardId = DECK_TOP(playerOffset)->id;
-    copy = DECK_TOP(playerOffset)->index * 2 + DECK_TOP(playerOffset)->player;
+    copy = COPY_AT(DECK_TOP(playerOffset));
     count = COMMAND.a;
     opposing = COMMAND.c;
     if (removalMask & REMOVE_ALL) {
@@ -64,18 +69,18 @@ void Ov002_CommandSendDeckTop(void) {
         }
         break;
     case 1:
-        if (*(int *)((char *)data_ov002_022cf17c + playerOffset) == 0) {
+        if (*(u32 *)((char *)gOv002_Duel_DeckCount + playerOffset) == 0) {
             COMMAND_QUEUE.active = 0;
             return;
         }
         if (removeFromPlay) {
             card = DECK_TOP((player & 1) * (int)sizeof(Ov002Player));
-            Ov002_StartScreenCommand(0x1f, player, DECK, COPY_AT(card));
+            Ov002_StartScreenCommand(SCREEN_REMOVAL, player, DECK, COPY_AT(card));
         }
         COMMAND_QUEUE.step++;
         break;
     case 2:
-        if (Ov002_IsScreenCommandBusy(0x1f)) {
+        if (Ov002_IsScreenCommandBusy(SCREEN_REMOVAL)) {
             return;
         }
         card = Ov002_GetCardWord(player, DECK, 0);
@@ -92,13 +97,13 @@ void Ov002_CommandSendDeckTop(void) {
             Ov002_AddToActiveCardCounters(0, SOUL_ABSORPTION, 1);
             Ov002_AddToActiveCardCounters(1, SOUL_ABSORPTION, 1);
         }
-        Ov002_CopyCardWord((int *)&data_ov002_022cf168, (int *)card);
-        if (player == (data_ov002_022cd73c[1] ^ 1) && opposing) {
-            Ov002_AddToDuelRecord(0x29, 1);
+        Ov002_CopyCardWord(&gOv002_MovingCard, card);
+        if (player == (DUEL_INFO.localPlayer ^ 1) && opposing) {
+            Ov002_AddToDuelRecord(RECORD_SENT_FROM_DECK, 1);
             if (removeFromPlay) {
-                Ov002_AddToDuelRecord(0x26, 1);
+                Ov002_AddToDuelRecord(RECORD_REMOVED, 1);
                 if (Card_IsMonster(COMMAND_QUEUE.card.id)) {
-                    Ov002_AddToDuelRecord(0x27, 1);
+                    Ov002_AddToDuelRecord(RECORD_REMOVED_MONSTERS, 1);
                 }
             }
         }
@@ -113,8 +118,9 @@ void Ov002_CommandSendDeckTop(void) {
         to.battlePosition = 0;
         to.faceUp = 1;
         Ov002_RemoveCardAt(from.player, from.area, from.index);
-        Ov002_PlaceCardAt(to.player, to.area, removeFromPlay ? 0 : to.index, &data_ov002_022cf168);
-        Ov002_StartScreenCommand(0x18, (u16)COPY(COMMAND_QUEUE.card), *(u16 *)&from, *(u16 *)&to);
+        Ov002_PlaceCardAt(to.player, to.area, removeFromPlay ? 0 : to.index, &gOv002_MovingCard);
+        Ov002_StartScreenCommand(SCREEN_MOVE_CARD, (u16)COPY(COMMAND_QUEUE.card), *(u16 *)&from,
+                *(u16 *)&to);
         COMMAND_QUEUE.step++;
         break;
     case 3:

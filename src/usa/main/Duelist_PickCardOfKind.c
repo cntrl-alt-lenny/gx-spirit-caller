@@ -6,8 +6,8 @@ typedef struct {
     u64 increment;
 } RandomState;
 
-extern RandomState data_02102b84;
-extern const short data_020b5d2c[][3][10];
+extern RandomState gRandom;
+extern const short gDuelistGiftCards[][3][10];
 extern char *GetSystemWork(void);
 extern int Duelist_GetPerson(int duelist);
 
@@ -30,13 +30,13 @@ int Duelist_PickCardOfKind(int duelist, int kind) {
     do {
         switch (kind) {
         case 0:
-            list = data_020b5d2c[Duelist_GetPerson(duelist)][0];
+            list = gDuelistGiftCards[Duelist_GetPerson(duelist)][0];
             break;
         case 1:
-            list = data_020b5d2c[Duelist_GetPerson(duelist)][1];
+            list = gDuelistGiftCards[Duelist_GetPerson(duelist)][1];
             break;
         case 2:
-            list = data_020b5d2c[Duelist_GetPerson(duelist)][2];
+            list = gDuelistGiftCards[Duelist_GetPerson(duelist)][2];
             break;
         }
         while (list[count] != -1) {
@@ -49,5 +49,5 @@ int Duelist_PickCardOfKind(int duelist, int kind) {
     if (count == 1) {
         return list[0];
     }
-    return list[randomIndex(&data_02102b84, count)];
+    return list[randomIndex(&gRandom, count)];
 }

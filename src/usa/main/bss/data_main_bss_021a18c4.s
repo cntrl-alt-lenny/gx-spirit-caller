@@ -2,6 +2,6 @@
 
         .bss
 
-        .global data_021a18c4
-data_021a18c4:
+        .global gG3dGlobal_BaseScale
+gG3dGlobal_BaseScale:
         .space 0x14

@@ -16,10 +16,10 @@ enum {
 extern char *Card_GetName(int id);
 extern void Ov002_ShowPrompt(int player, int text);
 extern void Ov002_QueueShowTargetCopy(int player, int area, int copy);
-extern void func_ov002_02259204(int filter);
+extern void func_ov002_02259204(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
 extern int Ov002_FilterRequestedHandCard(int player, int area, int index);
-extern void Ov002_AiPickTarget(int player, int policy, int filter);
+extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int, int, int));
 extern void Ov002_FormatText(char *destination, int format, const char *replacement);
 
 int Ov002_RunChooseHandCardRequest(int player, int effectId) {
@@ -75,9 +75,9 @@ int Ov002_RunChooseHandCardRequest(int player, int effectId) {
             break;
         }
         if (PLAYER_TYPE[player] == COMPUTER_PLAYER) {
-            Ov002_AiPickTarget(player, effectId, (int)Ov002_FilterRequestedHandCard);
+            Ov002_AiPickTarget(player, effectId, Ov002_FilterRequestedHandCard);
         } else {
-            func_ov002_02259204((int)Ov002_FilterRequestedHandCard);
+            func_ov002_02259204(Ov002_FilterRequestedHandCard);
         }
         DUEL.requestState++;
         return 0;

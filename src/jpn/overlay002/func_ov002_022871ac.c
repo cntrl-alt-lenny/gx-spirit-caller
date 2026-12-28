@@ -1,6 +1,6 @@
 #include "../game/ov002_ai.h"
 
-int func_ov002_022871ac(Ov002Effect *effect) {
+int Ov002_AiHasNewOpposingSetAtEnd(Ov002Effect *effect) {
     if (DUEL.phase == 5) {
         int i;
         for (i = 5; i <= FIELD_SLOT; i++) {

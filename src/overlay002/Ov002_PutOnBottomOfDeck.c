@@ -1,13 +1,16 @@
-/* Ov002_PutOnBottomOfDeck: push onto player (arg0&1)'s 608-list — hand the next
- * free slot (cf16c+608 + count*4) plus arg1 to Ov002_CopyCardWord, then bump
- * the cf17c count (post-call re-read forced by aliasing). */
-extern int data_ov002_022cf17c[];
-extern char data_ov002_022cf16c[];
-extern void Ov002_CopyCardWord(int *dst, int src);
-void Ov002_PutOnBottomOfDeck(int arg0, int arg1) {
-    int idx = (arg0 & 1) * 0x868;
-    int count = *(int *)((char *)data_ov002_022cf17c + idx);
-    Ov002_CopyCardWord((int *)(data_ov002_022cf16c + idx + 608) + count, arg1);
-    *(int *)((char *)data_ov002_022cf17c + idx) =
-        *(int *)((char *)data_ov002_022cf17c + idx) + 1;
+#include "game/ov002_duel.h"
+
+extern char gOv002_Duel_DeckCount[]; /* deckCount of player 0 */
+extern void Ov002_CopyCardWord(Ov002CardWord *dst, const Ov002CardWord *src);
+
+#define DECK_COUNT(offset) (*(u32 *)(gOv002_Duel_DeckCount + (offset)))
+#define DECK_CARDS(offset) (((Ov002Player *)((char *)&gOv002_Duel + (offset)))->deck)
+
+/* The count is read again after the call: that is needed to match. */
+void Ov002_PutOnBottomOfDeck(int player, const Ov002CardWord *card) {
+    int offset = (player & 1) * sizeof(Ov002Player);
+    u32 count = DECK_COUNT(offset);
+
+    Ov002_CopyCardWord(DECK_CARDS(offset) + count, card);
+    DECK_COUNT(offset) = DECK_COUNT(offset) + 1;
 }

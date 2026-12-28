@@ -11,9 +11,9 @@ void OS_SetIrqFunction(unsigned int mask, IrqCallback callback) {
             IrqCallbackInfo *entry = 0;
 
             if (index >= 8 && index <= 11) {
-                entry = &data_021a6354[index - 8];
+                entry = &gOsiDmaTimerCallbacks[index - 8];
             } else if (index >= 3 && index <= 6) {
-                entry = &data_021a6354[index + 1];
+                entry = &gOsiDmaTimerCallbacks[index + 1];
             } else {
                 OSi_IrqCallbackTable[index] = callback;
             }

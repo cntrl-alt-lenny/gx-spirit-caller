@@ -1,43 +1,42 @@
 #include <nitro/os_irq.h>
+#include "game/library_objects.h"
 
-typedef struct {
-    unsigned char pad[0x2260];
-    int state;
-    unsigned char pad2264[0x1c];
-    unsigned short f2280;
-} GxState;
+/* The default channels, with the bit that sets them. */
+#define DEFAULT_CHANNELS (WCM_OPTION_SET_CHANNELS | 1 << 13 | 1 << 7 | 1 << 1)
 
-extern GxState *gWcmWork;
+extern WcmWork *gWcmWork;
 
+/* Adds the bits of `flags` to the option, after clearing each part whose SET bit is among them.
+ * Returns the old option. */
 unsigned int WCM_UpdateOption(unsigned int flags) {
-    int state = OS_DisableIrq();
-    GxState *ctx = gWcmWork;
-    unsigned int mask = 0;
-    unsigned int old = *(unsigned int *)((char *)ctx + 0x2264);
+    int irq = OS_DisableIrq();
+    WcmWork *work = gWcmWork;
+    unsigned int replaced = 0;
+    unsigned int old = work->option;    /* the original reads this before the NULL check */
 
-    if (!ctx) {
-        OS_RestoreIrq(state);
+    if (!work) {
+        OS_RestoreIrq(irq);
         return 0;
     }
-    if (flags & 0x8000) {
-        mask |= 0x3ffe;
-        if (!(flags & 0x3ffe)) {
-            flags |= 0xa082;
+    if (flags & WCM_OPTION_SET_CHANNELS) {
+        replaced |= WCM_OPTION_CHANNELS;
+        if (!(flags & WCM_OPTION_CHANNELS)) {
+            flags |= DEFAULT_CHANNELS;
         }
     }
-    if (flags & 0x20000) {
-        mask |= 0x10000;
+    if (flags & WCM_OPTION_SET_UNK10000) {
+        replaced |= WCM_OPTION_UNK10000;
     }
-    if (flags & 0x80000) {
-        mask |= 0x40000;
+    if (flags & WCM_OPTION_SET_UNK40000) {
+        replaced |= WCM_OPTION_UNK40000;
     }
-    if (flags & 0x200000) {
-        mask |= 0x100000;
+    if (flags & WCM_OPTION_SET_UNK100000) {
+        replaced |= WCM_OPTION_UNK100000;
     }
-    if (flags & 0x800000) {
-        mask |= 0x400000;
+    if (flags & WCM_OPTION_SET_SCAN_ROUNDS) {
+        replaced |= WCM_OPTION_SCAN_ROUNDS;
     }
-    *(unsigned int *)((char *)ctx + 0x2264) = flags | (old & ~mask);
-    OS_RestoreIrq(state);
+    work->option = flags | (old & ~replaced);
+    OS_RestoreIrq(irq);
     return old;
 }

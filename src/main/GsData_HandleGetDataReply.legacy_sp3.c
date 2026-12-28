@@ -3,28 +3,28 @@
 
 extern char *GsData_GetReplyField(char *s, char *name);
 extern int GsData_FindRequest(int a, int b, int c);
-extern void GsData_CompleteRequest(int index, int a, int b, int c, int d);
+extern void GsData_CompleteRequest(int index, int result, int modified, char *data, int size);
 extern char *strstr(char *haystack, char *needle);
-extern char data_021013b4[], data_021013b8[], data_021013bc[];
-extern char data_021013c0[], data_021013c8[], data_021013d0[], data_021013d8[];
+extern char gGsDataPidKey[], gGsDataLidKey[], gGsDataModKey[];
+extern char gGsDataGetPdrKey[], gGsDataLengthKey[], gGsDataReplyDataKey[], gGsData_EmptyString[];
 
 void GsData_HandleGetDataReply(char *s, int unused1) {
     int index, n, d, c, b, a;
     char *p;
-    a = atol(GsData_GetReplyField(s, data_021013c0));
-    b = atol(GsData_GetReplyField(s, data_021013b8));
-    c = atol(GsData_GetReplyField(s, data_021013b4));
-    d = atol(GsData_GetReplyField(s, data_021013bc));
+    a = atol(GsData_GetReplyField(s, gGsDataGetPdrKey));
+    b = atol(GsData_GetReplyField(s, gGsDataLidKey));
+    c = atol(GsData_GetReplyField(s, gGsDataPidKey));
+    d = atol(GsData_GetReplyField(s, gGsDataModKey));
     index = GsData_FindRequest(1, b, c);
     if (index == -1) return;
-    n = atol(GsData_GetReplyField(s, data_021013c8));
-    p = strstr(s, data_021013d0);
+    n = atol(GsData_GetReplyField(s, gGsDataLengthKey));
+    p = strstr(s, gGsDataReplyDataKey);
     if (p == 0) {
-        p = data_021013d8;
+        p = gGsData_EmptyString;
         n = 0;
     } else {
         p += 6;
     }
-    GsData_CompleteRequest(index, a, d, (int)p, n);
+    GsData_CompleteRequest(index, a, d, p, n);
 }
 

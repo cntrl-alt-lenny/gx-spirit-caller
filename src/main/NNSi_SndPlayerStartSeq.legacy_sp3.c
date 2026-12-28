@@ -1,35 +1,21 @@
 #include <nitro/snd.h>
 
-typedef struct {
-    char pad[0x1c];
-    int f1c;
-} Inner;
+#include "game/library_objects.h"
 
-typedef struct {
-    char pad0[4];
-    Inner *p;
-    char pad8[0x24];
-    char f2c;
-    char pad2d[2];
-    char f2f;
-    int f30;
-    char pad34[8];
-    unsigned char f3c;
-} Obj;
-
-extern void SND_PrepareSeq(int player, int, int, int);
+extern void SND_PrepareSeq(int player, int data, int offset, int bank);
 extern void SND_SetTrackAllocatableChannel(int player, int tracks, int channels);
-extern void InitPlayer(Obj *o);
+extern void InitPlayer(SndSeqPlayer *player);
 
-void NNSi_SndPlayerStartSeq(Obj *o, int arg1, int arg2, int arg3) {
-    Inner *p = o->p;
+/* Gets the sequence ready on the player; it is marked playing, its start still to be sent. */
+void NNSi_SndPlayerStartSeq(SndSeqPlayer *player, int data, int offset, int bank) {
+    SndPlayerGroup *group = player->group;
 
-    SND_PrepareSeq(o->f3c, arg1, arg2, arg3);
-    if (p->f1c != 0) {
-        SND_SetTrackAllocatableChannel(o->f3c, 0xffff, p->f1c);
+    SND_PrepareSeq(player->playerNo, data, offset, bank);
+    if (group->channels != 0) {
+        SND_SetTrackAllocatableChannel(player->playerNo, 0xffff, group->channels);
     }
-    InitPlayer(o);
-    o->f30 = SND_GetCurrentCommandTag();
-    o->f2f = 1;
-    o->f2c = 1;
+    InitPlayer(player);
+    player->commandTag = SND_GetCurrentCommandTag();
+    player->startPending = 1;
+    player->status = SND_SEQPLAYER_PLAYING;
 }

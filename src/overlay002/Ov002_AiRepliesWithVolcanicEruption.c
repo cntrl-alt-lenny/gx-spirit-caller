@@ -1,7 +1,7 @@
 #include "game/ov002_ai.h"
 
 extern int Ov002_AiCompareBoards(int player);
-extern int Ov002_AiCountPriorityMonsterTargets(Ov002Effect *effect, int player, int one);
+extern int Ov002_AiCountPriorityMonsterTargets(Ov002Effect *effect, int player, int unused2);
 extern int Ov002_AiCountPrioritySpellsAndTraps(int player);
 
 int Ov002_AiRepliesWithVolcanicEruption(Ov002Effect *effect) {

@@ -1,59 +1,40 @@
 #include <nitro/fs.h>
 #include <nitro/mi.h>
-
-typedef struct {
-    unsigned offset;
-    int length;
-} Table;
-
-typedef struct {
-    char pad[0x1c];
-    unsigned flags;
-    char pad20[12];
-    Table tables[2];
-    unsigned f3c, f40;
-    void *f44, *f48, *f4c;
-    int (*f50)(int, int, int, int);
-} Device;
-
-typedef struct {
-    int field_0, field_4, field_8, field_c, field_10;
-    char _pad_14[4];
-    int field_18, field_1c;
-} Obj_t;
+#include "game/file_system.h"
 
 extern int FS_OpenFileDirect(int *file, int archive, int start, int end, int a4);
-extern int FSi_ReadMemoryCore(int a0, int a1, int a2, int a3);
 
-static inline void readPart(int *buf, Device *o, Table *table, char *dst) {
-    if (FS_OpenFileDirect(buf, (int)o, table->offset, table->offset + table->length, -1)) {
-        if (FS_ReadFile(buf, dst, table->length) < 0) {
-            MI_CpuFill8(dst, 0, table->length);
+/* One of the two tables: `*table` is its place in the image, `*size` its length. */
+static inline void LoadTable(FsFile *file, FSArchive *archive, void **table, u32 *size,
+    char *dst) {
+    if (FS_OpenFileDirect((int *)file, (int)archive, (unsigned int)*table,
+            (unsigned int)*table + *size, -1)) {
+        if (FS_ReadFile(file, dst, *size) < 0) {
+            MI_CpuFill8(dst, 0, *size);
         }
-        FS_CloseFile(buf);
+        FS_CloseFile(file);
     }
 }
 
-unsigned FS_LoadArchiveTables(Device *o, void *p, unsigned limit) {
-    unsigned required;
-    int size = o->tables[0].length + o->tables[1].length + 0x20;
+/* Loads both tables of an archive to memory, so that later reads of them are copies. Returns the
+ * size of the buffer this needs and does nothing when `limit` is smaller. */
+unsigned int FS_LoadArchiveTables(FSArchive *archive, void *tables, unsigned int limit) {
+    unsigned int required;
+    int size = archive->region1Size + archive->region2Size + 32;
 
-    if ((required = ((unsigned)size + 0x1f) & ~0x1f) <= limit) {
-        union {
-            Obj_t header;
-            int words[18];
-        } file;
-        char *q = (char *)(((unsigned)p + 0x1f) & ~0x1f);
+    if ((required = ((unsigned int)size + 31) & ~31) <= limit) {
+        FsFile file;
+        char *dst = (char *)(((unsigned int)tables + 31) & ~31);
 
-        FS_InitFile(&file.header);
-        readPart(file.words, o, &o->tables[0], q);
-        o->tables[0].offset = (unsigned)q;
-        q += o->tables[0].length;
-        readPart(file.words, o, &o->tables[1], q);
-        o->tables[1].offset = (unsigned)q;
-        o->f44 = p;
-        o->f50 = FSi_ReadMemoryCore;
-        o->flags |= 4;
+        FS_InitFile(&file);
+        LoadTable(&file, archive, &archive->region1Ptr, &archive->region1Size, dst);
+        archive->region1Ptr = dst;
+        dst += archive->region1Size;
+        LoadTable(&file, archive, &archive->region2Ptr, &archive->region2Size, dst);
+        archive->region2Ptr = dst;
+        archive->tableBuffer = tables;
+        archive->callbackC = FSi_ReadMemoryCore;
+        archive->flags |= FS_ARCHIVE_TABLES_IN_MEMORY;
     }
     return required;
 }

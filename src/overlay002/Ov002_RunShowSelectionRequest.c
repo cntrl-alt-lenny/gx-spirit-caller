@@ -10,7 +10,7 @@ enum {
 };
 
 extern char *Card_GetName(int id);
-extern void Ov002_ShowOpponentSelection(int player, const char *selection);
+extern void Ov002_ShowOpponentSelection(int player, int selection);
 extern int Ov002_GetEffectOptionMessage(int id, int index);
 
 int Ov002_RunShowSelectionRequest(int player, int effectId, int selection) {
@@ -28,11 +28,11 @@ int Ov002_RunShowSelectionRequest(int player, int effectId, int selection) {
         case D_D_DESIGNATOR:
         case MIND_CRUSH:
         case FUTURE_FUSION:
-            Ov002_ShowOpponentSelection(player, Card_GetName(selection));
+            Ov002_ShowOpponentSelection(player, (int)Card_GetName(selection));
             break;
         default:
             Ov002_ShowOpponentSelection(
-                    player, (const char *)Ov002_GetEffectOptionMessage(effectId, selection));
+                    player, Ov002_GetEffectOptionMessage(effectId, selection));
             break;
         }
         DUEL.requestState++;

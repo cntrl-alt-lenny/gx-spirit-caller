@@ -4,10 +4,12 @@
  * func_ov002_021d91e0(byte0,byte1,1). Always returns 0. */
 #include "ov002_core.h"
 extern int Ov002_IsTargetStillThere(void *self, int idx, int *out);
-extern int Ov002_EffectStillFitsSlot(void *effect, int player, int slot);
+struct Ov002Effect;
+extern int Ov002_EffectStillFitsSlot(struct Ov002Effect *effect, int player, int slot);
 extern void func_ov002_021d91e0(int a, int b, int c);
 
-int Ov002_ResolveApprenticeMagician(void *self) {
+struct Ov002Effect;
+int Ov002_ResolveApprenticeMagician(struct Ov002Effect *self) {
     int byte0, byte1;
     int v;
     if (Ov002_IsTargetStillThere(self, 0, 0) == 0) {

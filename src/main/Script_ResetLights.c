@@ -15,13 +15,13 @@ typedef struct {
     short v[16];
 } Obj;
 
-extern Big data_020be73c;
-extern Small data_020be724;
+extern Big gDefaultLightDirections;
+extern Small gScriptLightColours;
 extern void VEC_Fx16Normalize(short *a, short *out);
 
 int Script_ResetLights(Obj *o) {
-    Big big = data_020be73c;
-    Small small = data_020be724;
+    Big big = gDefaultLightDirections;
+    Small small = gScriptLightColours;
     int i;
     short *dst;
     short *src;

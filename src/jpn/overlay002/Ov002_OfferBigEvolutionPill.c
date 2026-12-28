@@ -24,7 +24,7 @@ int Ov002_OfferBigEvolutionPill(void) {
             } else {
                 DUEL.dialogResult = 1;
             }
-            data_ov002_022cd238.phase++;
+            gOv002_Summon_Phase.phase++;
             return 0;
         }
         break;

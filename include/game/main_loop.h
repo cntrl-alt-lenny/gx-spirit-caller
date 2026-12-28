@@ -10,7 +10,7 @@ typedef struct {
     char pad04[0x304];
     SharedState shared;
 } MainLoop;
-extern MainLoop data_02103da4[];
+extern MainLoop gMainThread[];
 
 #define REG_SCANLINE (*(volatile u16 *)0x04000006)
 #define RESET_KEYS (KEY_START | KEY_SELECT | KEY_L | KEY_R)

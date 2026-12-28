@@ -1,10 +1,10 @@
 #include "../game/ov002_effect_steps.h"
 
-extern int Ov002_ResolveDrawCards(Ov002Effect *effect, int);
+extern int Ov002_ResolveDrawCards(Ov002Effect *effect, Ov002Effect *unusedPrevious);
 extern void Ov002_RequestChooseHandCard(int player, int effectId);
-extern void Ov002_QueueMoveCopyHandToDeck(int player, int index, unsigned int flag);
+extern void Ov002_QueueMoveCopyHandToDeck(int player, int index, unsigned int onTop);
 
-int Ov002_ResolveDrawThenReturnHandCard(Ov002Effect *effect, int previous) {
+int Ov002_ResolveDrawThenReturnHandCard(Ov002Effect *effect, Ov002Effect *previous) {
     switch (EFFECTS.resolveResult) {
     case RESOLVE_BEGIN:
         EFFECTS.targetIndex = DUEL.players[effect->player & 1].handCount;

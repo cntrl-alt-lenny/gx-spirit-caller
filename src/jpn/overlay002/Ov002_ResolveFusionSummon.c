@@ -2,29 +2,29 @@
 #include "game/ov002_screen.h"
 
 extern int Card_GetAttack(int id);
-extern int func_02031630(int);
-extern u32 Ov002_FindCard(int copy);
-extern int Ov002_FindSlotByCopy(int target);
+extern int Card_AllowsFusionSubstitute(int x);
+extern u32 Ov002_FindCard(u32 copy);
+extern int Ov002_FindSlotByCopy(int copy);
 extern int Ov002_FindInExtraDeck(int side, int id);
-extern int Ov002_FindInHand(u32, u32);
-extern Ov002CardWord *Ov002_GetCardWordByCopy(int copy);
-extern int Ov002_GetSlotBaseAttack(int, int);
+extern int Ov002_FindInHand(u32 player, u32 copy);
+extern void *Ov002_GetCardWordByCopy(int copy);
+extern int Ov002_GetSlotBaseAttack(int a, int b);
 extern void *Ov002_GetCardWord(int player, int area, int index);
 extern int Ov002_GetRawCardIdAt(int player, int area, int index);
-extern int Ov002_GoesToGrave(int);
-extern void Ov002_QueueCommand(u16 command, u16, u16, u16);
-extern void Ov002_QueueRemoveFromPlayByHandCopy(int player, Ov002CardWord *card, int flag);
+extern int Ov002_GoesToGrave(int arg0);
+extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
+extern void Ov002_QueueRemoveFromPlayByHandCopy(int player, Ov002CardWord *card, int flags);
 extern void Ov002_SendHandCardToGrave(int player, void *card, int flags);
 extern void Ov002_QueueRemoveFromPlayByGraveCopyWithFlags(int player, void *card, int flags);
-extern u32 Ov002_MoveSlotsByEffect(FusionSource *, u32 mask, int kind, int flags);
-extern int Ov002_RemoveSlotsFromPlay(int, int, int);
-extern int Ov002_GetOwnFusionMaterialAction(int, int, int);
-extern void *Ov002_FindHandOrFieldFusionMaterial(int);
-extern int Ov002_CanFuseFromHandOrField(int, int);
+extern u32 Ov002_MoveSlotsByEffect(Ov002Effect *arg, u32 mask, int kind, int flags);
+extern int Ov002_RemoveSlotsFromPlay(Ov002Effect *effect, int mask, int flags);
+extern int Ov002_GetOwnFusionMaterialAction(int player, int area, int index);
+extern void *Ov002_FindHandOrFieldFusionMaterial(int a);
+extern int Ov002_CanFuseFromHandOrField(int player, int fusionId);
 /* The test ignores the previous link. Passing it keeps the original call sequence. */
-extern int Ov002_CanActivateFusionFromList(FusionSource *effect, int);
+extern int Ov002_CanActivateFusionFromList(Ov002Effect *effect, Ov002Effect *previous);
 extern void Ov002_PayChainEnergyCost(int player);
-extern void func_ov002_02259204(int filter);
+extern void func_ov002_02259204(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
 extern void func_ov002_0227acc8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 extern int Ov002_StartScreenCommand(int command, int args, int, int);
@@ -46,7 +46,7 @@ static inline u32 locate(int copy) {
 }
 
 /* Record the choices first, then move field materials together and other copies one at a time. */
-int Ov002_ResolveFusionSummon(FusionSource *effect, int previous) {
+int Ov002_ResolveFusionSummon(Ov002Effect *effect, Ov002Effect *previous) {
     char prompt[256];
     int player = effect->player ^ effect->swapPlayer;
     int i, index, flags;
@@ -73,7 +73,7 @@ int Ov002_ResolveFusionSummon(FusionSource *effect, int previous) {
             return 0;
         }
         FUSION.required = Ov002_GetFusionMaterialCount(FUSION.fusionId);
-        FUSION.unk6b0 = func_02031630(FUSION.fusionId) == 0;
+        FUSION.unk6b0 = Card_AllowsFusionSubstitute(FUSION.fusionId) == 0;
         FUSION.index = 0;
         if (PLAYER_TYPE[player] == COMPUTER_PLAYER) {
             return 0x64;
@@ -89,19 +89,19 @@ int Ov002_ResolveFusionSummon(FusionSource *effect, int previous) {
         return 0x7d;
     }
     case 0x7d:
-        func_ov002_02259204((int)Ov002_GetOwnFusionMaterialAction);
+        func_ov002_02259204(Ov002_GetOwnFusionMaterialAction);
         return 0x7c;
     case 0x7c:
         if (Ov002_IsTargetPicked()) {
-            int card;
+            int cardId;
             int copy;
             Ov002CardWord *cardWord;
             u32 n;
-            if (DUEL.selectedArea <= 4) {
-                card = Ov002_GetSlotCardId(DUEL.selectedPlayer, DUEL.selectedArea +
+            if (DUEL.selectedArea <= LAST_MONSTER_SLOT) {
+                cardId = Ov002_GetSlotCardId(DUEL.selectedPlayer, DUEL.selectedArea +
                         DUEL.selectedIndex);
             } else {
-                card = Ov002_GetRawCardIdAt(DUEL.selectedPlayer, DUEL.selectedArea,
+                cardId = Ov002_GetRawCardIdAt(DUEL.selectedPlayer, DUEL.selectedArea,
                         DUEL.selectedIndex);
             }
             cardWord = Ov002_GetCardWord(DUEL.selectedPlayer, DUEL.selectedArea,
@@ -109,13 +109,13 @@ int Ov002_ResolveFusionSummon(FusionSource *effect, int previous) {
             copy = ((Ov002CardWord *)Ov002_GetCardWord(DUEL.selectedPlayer, DUEL.selectedArea,
                     DUEL.selectedIndex))->index * 2 + cardWord->player;
             if (Ov002_FindInHand(player, copy) >= 0) {
-                Ov002_MatchFusionMaterialCard(card, 1);
+                Ov002_MatchFusionMaterialCard(cardId, 1);
             } else {
                 Ov002_MatchFusionMaterialSlot(player, DUEL.selectedArea + DUEL.selectedIndex, 1);
             }
             FUSION.copies[(FUSION.start + FUSION.index) & 127] = copy;
             n = FUSION.index;
-            LIST_CARDS[n] = *Ov002_GetCardWordByCopy(copy);
+            LIST_CARDS[n] = *(Ov002CardWord *)Ov002_GetCardWordByCopy(copy);
             Ov002_StartScreenCommand(SCREEN_MARK_MATERIAL, DUEL.selectedPlayer, DUEL.selectedArea,
                     pack(n, copy));
             FUSION.index++;
@@ -149,8 +149,8 @@ int Ov002_ResolveFusionSummon(FusionSource *effect, int previous) {
                         FUSION.copies[(FUSION.start + i) & 127]);
             }
             FUSION.totalAttack = 0;
-            for (i = 0; i < 5; i++) {
-                FUSION.materialBySlot[i] = 0xffff;
+            for (i = 0; i < MONSTER_SLOTS; i++) {
+                FUSION.materialBySlot[i] = 0xffff;      /* no material here */
             }
             for (i = 0; i < (int)FUSION.required; i++) {
                 int location = Ov002_FindSlotByCopy(FUSION.copies[(FUSION.start + i) & 127]);
@@ -168,7 +168,7 @@ int Ov002_ResolveFusionSummon(FusionSource *effect, int previous) {
             case MIRACLE_FUSION:
             case DRAGONS_MIRROR:
             case OVERLOAD_FUSION:
-                Ov002_RemoveSlotsFromPlay((int)effect, mask, 0x20);
+                Ov002_RemoveSlotsFromPlay(effect, mask, 0x20);
                 break;
             default:
                 Ov002_MoveSlotsByEffect(effect, mask, GRAVE, 0x20);

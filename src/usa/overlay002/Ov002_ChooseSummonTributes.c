@@ -7,11 +7,11 @@ enum { ASK_TWO = 20, CHOOSE_TWO, RECORD_TWO, DOUBLE_FOR_TWO };
 enum { ASK_THREE = 30, CHOOSE_THREE, RECORD_THREE, DOUBLE_FOR_THREE };
 
 extern int Ov002_AskYesNo(int text);
-extern int Ov002_CountsAsTwoTributes(int self, int id, int player, int slot);
-extern int func_ov002_021c37e4(int side, int copy);
-extern void func_ov002_02259204(int filter);
+extern int Ov002_CountsAsTwoTributes(int summoner, int id, int player, int slot);
+extern int Ov002_GetHandCardLevel(int side, int copy);
+extern void func_ov002_02259204(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
-extern int Ov002_FilterSummonTribute(int player, int area, int offset);
+extern int Ov002_FilterSummonTribute(int player, int area, int index);
 extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int, int, int));
 
 extern void Ov002_FormatDialogNumber(char *destination, const char *format, int value);
@@ -20,7 +20,7 @@ extern void Ov002_FormatDialogNumber(char *destination, const char *format, int 
 int Ov002_ChooseSummonTributes(void) {
     switch (SUMMON.phase) {
     case 0:
-        switch (func_ov002_021c37e4(SUMMON.player, SUMMON.copy)) {
+        switch (Ov002_GetHandCardLevel(SUMMON.player, SUMMON.copy)) {
         case 0:
         case 1:
         case 2:
@@ -62,7 +62,7 @@ int Ov002_ChooseSummonTributes(void) {
         if (PLAYER_TYPE[SUMMON.player] == COMPUTER_PLAYER) {
             Ov002_AiPickTarget(SUMMON.player, 1, Ov002_FilterSummonTribute);
         } else {
-            func_ov002_02259204((int)Ov002_FilterSummonTribute);
+            func_ov002_02259204(Ov002_FilterSummonTribute);
         }
         SUMMON.phase++;
         return 0;
@@ -120,7 +120,7 @@ int Ov002_ChooseSummonTributes(void) {
         if (PLAYER_TYPE[SUMMON.player] == COMPUTER_PLAYER) {
             Ov002_AiPickTarget(SUMMON.player, 1, Ov002_FilterSummonTribute);
         } else {
-            func_ov002_02259204((int)Ov002_FilterSummonTribute);
+            func_ov002_02259204(Ov002_FilterSummonTribute);
         }
         SUMMON.phase++;
         return 0;
@@ -175,7 +175,7 @@ int Ov002_ChooseSummonTributes(void) {
         if (PLAYER_TYPE[SUMMON.player] == COMPUTER_PLAYER) {
             Ov002_AiPickTarget(SUMMON.player, 1, Ov002_FilterSummonTribute);
         } else {
-            func_ov002_02259204((int)Ov002_FilterSummonTribute);
+            func_ov002_02259204(Ov002_FilterSummonTribute);
         }
         SUMMON.phase++;
         return 0;

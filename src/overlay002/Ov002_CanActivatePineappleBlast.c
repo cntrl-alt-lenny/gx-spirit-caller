@@ -1,31 +1,21 @@
-/* Ov002_CanActivatePineappleBlast: compare Ov002_CountMonsters(!b0) to Ov002_CountMonsters(b0);
- * if not strictly greater, false. Else require kind==6 and that bit9 of
- * self+0x14 matches b0. self->f2 is re-read after each call (not cached)
- * since the intervening calls could touch it. */
-struct S02206168 {
-    unsigned short b0 : 1;
-    unsigned short _pad1 : 5;
-    unsigned short kind : 6;
-};
-
-struct F14Bit {
-    unsigned int _pad : 9;
-    unsigned int bit9 : 1;
-};
+#include "game/ov002_effect_steps.h"
+#include "game/ov002_summon.h"
 
 extern int Ov002_CountMonsters(int player);
 
-int Ov002_CanActivatePineappleBlast(void *self) {
-    struct S02206168 *s = (struct S02206168 *)((char *)self + 2);
-    int call1 = Ov002_CountMonsters(1 - s->b0);
-    int call2 = Ov002_CountMonsters(s->b0);
+/* The other player must have more monsters, and the event must be a Normal Summon by this effect's
+ * player. */
+int Ov002_CanActivatePineappleBlast(Ov002Effect *effect) {
+    int opposingCount = Ov002_CountMonsters(1 - effect->player);
+    int ownCount = Ov002_CountMonsters(effect->player);
 
-    if (call1 <= call2)
+    if (opposingCount <= ownCount) {
         return 0;
+    }
+    if (effect->event == EVENT_NORMAL_SUMMON) {
+        Ov002SummonEvent *summon = (Ov002SummonEvent *)&effect->value;
 
-    if (s->kind == 6) {
-        struct F14Bit *f14 = (struct F14Bit *)((char *)self + 0x14);
-        return f14->bit9 == s->b0;
+        return summon->player == effect->player;
     }
     return 0;
 }

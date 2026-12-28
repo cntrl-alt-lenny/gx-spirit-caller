@@ -7,7 +7,7 @@ void Ov004_AcceptRequest(void) {
     Ov004_SendPlayerData(PACKET_ACCEPT);
     row.kind = ROW_BUSY;
     row.language = gSharedState.nameLanguages[0];
-    strcpy((char *)row.name.text, data_02104c7a[0]);
+    strcpy((char *)row.name.text, gSharedState_PlayerNames[0]);
     Wh_SetGameInfo(&row, 0);
     gOv004_Scene.nextScreen = SCREEN_MENU;
     ++gOv004_Scene.step;

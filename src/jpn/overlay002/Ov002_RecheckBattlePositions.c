@@ -4,23 +4,23 @@
 struct Maxima {
     int serial[5][2];
 };
-extern struct Maxima data_ov002_022be074;
-extern const int data_ov002_022be060[5];
+extern struct Maxima gOv002_NoPositionRuleSerials;
+extern const int gOv002_PositionRuleCardIds[5];
 
 extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_IsUnaffectedBySpell(int, int, int);
-extern int Ov002_IsUnaffectedByTrap(int, int, int);
+extern int Ov002_IsUnaffectedBySpell(int a, int b, int c);
+extern int Ov002_IsUnaffectedByTrap(int a, int b, int c);
 extern int Ov002_GetSlotLevel(int player, int slot);
 extern int Ov002_GetSlotType(int player, int slot);
 extern int Ov002_QueueChangePosition(int player, int idx, int toggleFace, int limit, int self,
         int other);
 extern void Ov002_QueueShowActiveCardEffects(int player, int cardId);
-extern void func_ov002_021e2ae4(void);
-extern void func_ov002_021e2b6c(void);
+extern void Ov002_BeginEventGroupKeepingEvents(void);
+extern void Ov002_EndEventGroup(void);
 
 /* Resolve conflicting position rules by the latest placement serial on either side. */
 int Ov002_RecheckBattlePositions(void) {
-    struct Maxima latest = data_ov002_022be074;
+    struct Maxima latest = gOv002_NoPositionRuleSerials;
     int positionEffect[2][MONSTER_SLOTS];
     int changed = 0;
     int activeCount = 0;
@@ -50,7 +50,7 @@ int Ov002_RecheckBattlePositions(void) {
             int enabled = faceUp & ~disabled;
             if (enabled & ~pending) {
                 for (rule = 0; rule < 4; rule++) {
-                    if (data_ov002_022be060[rule] == Ov002_GetSlotCardId(player, slot)) {
+                    if (gOv002_PositionRuleCardIds[rule] == Ov002_GetSlotCardId(player, slot)) {
                         activeCount++;
                         latest.serial[rule][player] =
                                 latest.serial[rule][player] > SLOT(player, slot).serial
@@ -71,7 +71,7 @@ int Ov002_RecheckBattlePositions(void) {
                 positionEffect[player][slot] = 0;
                 latestSerial = -1;
                 for (rule = 0; rule < 5; rule++) {
-                    id = data_ov002_022be060[rule];
+                    id = gOv002_PositionRuleCardIds[rule];
                     for (side = 0; side < 2; side++) {
                         serial = latest.serial[rule][side];
                         if (serial > latestSerial) {
@@ -119,9 +119,9 @@ int Ov002_RecheckBattlePositions(void) {
                 player = DUEL.turnPlayer ^ side;
                 for (slot = 0; slot <= LAST_MONSTER_SLOT; slot++) {
                     if (SLOT(player, slot).card.id != 0 && SLOT(player, slot).faceUp != 0 &&
-                            data_ov002_022be060[rule] == positionEffect[player][slot]) {
+                            gOv002_PositionRuleCardIds[rule] == positionEffect[player][slot]) {
                         applies = 0;
-                        switch (data_ov002_022be060[rule]) {
+                        switch (gOv002_PositionRuleCardIds[rule]) {
                         case DRAGON_CAPTURE_JAR:
                         case LEVEL_LIMIT_AREA_B:
                             applies = SLOT(player, slot).battlePosition == 0;
@@ -134,12 +134,12 @@ int Ov002_RecheckBattlePositions(void) {
                         }
                         if (applies) {
                             if (changes++ == 0) {
-                                Ov002_QueueShowActiveCardEffects(-1, data_ov002_022be060[rule]);
+                                Ov002_QueueShowActiveCardEffects(-1, gOv002_PositionRuleCardIds[rule]);
                             }
-                            func_ov002_021e2ae4();
-                            Ov002_QueueChangePosition(player, slot, 0, 0, data_ov002_022be060[rule],
+                            Ov002_BeginEventGroupKeepingEvents();
+                            Ov002_QueueChangePosition(player, slot, 0, 0, gOv002_PositionRuleCardIds[rule],
                                     latest.serial[rule][1 - player] >= 0);
-                            func_ov002_021e2b6c();
+                            Ov002_EndEventGroup();
                             changed = 1;
                         }
                     }

@@ -1,5 +1,5 @@
 #include <nitro/snd.h>
 
-void SNDi_SetTrackParam(int tracks, int b, int param, int value, int flag) {
-    PushCommand_impl(7, tracks | (flag << 24), b, param, value);
+void SNDi_SetTrackParam(int playerNumber, int trackMask, int param, int value, int flag) {
+    PushCommand_impl(7, playerNumber | (flag << 24), trackMask, param, value);
 }

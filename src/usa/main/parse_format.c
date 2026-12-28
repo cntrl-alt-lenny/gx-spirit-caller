@@ -1,23 +1,20 @@
-typedef struct {
-    unsigned char pad, sign, precision, alternate, length, conversion;
-    int width, digits;
-} Format;
+#include "game/base_ten.h"
 
-extern unsigned short data_020c3660[];
+extern unsigned short gCharClasses[];
 
-signed char *parse_format(signed char *format, int **args, Format *out) {
-    Format f;
+signed char *parse_format(signed char *format, int **args, PrintfFormat *out) {
+    PrintfFormat f;
     int c;
     signed char *fmt;
     int flag;
 
-    f.pad = 1;
+    f.justify = 1;
     f.sign = 0;
-    f.precision = 0;
+    f.hasPrecision = 0;
     f.alternate = 0;
     f.length = 0;
     f.width = 0;
-    f.digits = 0;
+    f.precision = 0;
     c = *(fmt = format + 1);
     if (c == '%') {
         f.conversion = c;
@@ -28,7 +25,7 @@ signed char *parse_format(signed char *format, int **args, Format *out) {
         flag = 1;
         switch (c) {
         case '-':
-            f.pad = 0;
+            f.justify = 0;
             break;
         case '+':
             f.sign = 1;
@@ -42,8 +39,8 @@ signed char *parse_format(signed char *format, int **args, Format *out) {
             f.alternate = 1;
             break;
         case '0':
-            if (f.pad != 0) {
-                f.pad = 2;
+            if (f.justify != 0) {
+                f.justify = 2;
             }
             break;
         default:
@@ -58,12 +55,12 @@ signed char *parse_format(signed char *format, int **args, Format *out) {
     if (c == '*') {
         f.width = *((*args += 1) - 1);
         if (f.width < 0) {
-            f.pad = 0;
+            f.justify = 0;
             f.width = -f.width;
         }
         c = *++fmt;
     } else {
-        while (c < 0 || c >= 128 ? 0 : data_020c3660[c] & 8) {
+        while (c < 0 || c >= 128 ? 0 : gCharClasses[c] & 8) {
             f.width = f.width * 10 + (c - '0');
             c = *++fmt;
         }
@@ -75,16 +72,16 @@ signed char *parse_format(signed char *format, int **args, Format *out) {
     }
     if (c == '.') {
         c = *++fmt;
-        f.precision = 1;
+        f.hasPrecision = 1;
         if (c == '*') {
-            f.digits = *((*args += 1) - 1);
+            f.precision = *((*args += 1) - 1);
             c = *++fmt;
-            if (f.digits < 0) {
-                f.precision = 0;
+            if (f.precision < 0) {
+                f.hasPrecision = 0;
             }
         } else {
-            while (c < 0 || c >= 128 ? 0 : data_020c3660[c] & 8) {
-                f.digits = f.digits * 10 + (c - '0');
+            while (c < 0 || c >= 128 ? 0 : gCharClasses[c] & 8) {
+                f.precision = f.precision * 10 + (c - '0');
                 c = *++fmt;
             }
         }
@@ -134,24 +131,24 @@ signed char *parse_format(signed char *format, int **args, Format *out) {
     case 'X':
         if (f.length == 9) {
             f.conversion = 255;
-        } else if (!f.precision) {
-            f.digits = 1;
-        } else if (f.pad == 2) {
-            f.pad = 1;
+        } else if (!f.hasPrecision) {
+            f.precision = 1;
+        } else if (f.justify == 2) {
+            f.justify = 1;
         }
         break;
     case 'f':
     case 'F':
         if (f.length == 2 || f.length == 6 || f.length == 7 || f.length == 8 || f.length == 4) {
             f.conversion = 255;
-        } else if (!f.precision) {
-            f.digits = 6;
+        } else if (!f.hasPrecision) {
+            f.precision = 6;
         }
         break;
     case 'a':
     case 'A':
-        if (!f.precision) {
-            f.digits = 13;
+        if (!f.hasPrecision) {
+            f.precision = 13;
         }
         if (f.length == 2 || f.length == 6 || f.length == 7 || f.length == 8 || f.length == 4 ||
             f.length == 1) {
@@ -160,28 +157,28 @@ signed char *parse_format(signed char *format, int **args, Format *out) {
         break;
     case 'g':
     case 'G':
-        if (f.digits == 0) {
-            f.digits = 1;
+        if (f.precision == 0) {
+            f.precision = 1;
         }
     case 'e':
     case 'E':
         if (f.length == 2 || f.length == 6 || f.length == 7 || f.length == 8 || f.length == 4 ||
             f.length == 1) {
             f.conversion = 255;
-        } else if (!f.precision) {
-            f.digits = 6;
+        } else if (!f.hasPrecision) {
+            f.precision = 6;
         }
         break;
     case 'p':
         f.conversion = 'x';
         f.alternate = 1;
         f.length = 3;
-        f.digits = 8;
+        f.precision = 8;
         break;
     case 'c':
         if (f.length == 3) {
             f.length = 5;
-        } else if (f.precision || f.length != 0) {
+        } else if (f.hasPrecision || f.length != 0) {
             f.conversion = 255;
         }
         break;

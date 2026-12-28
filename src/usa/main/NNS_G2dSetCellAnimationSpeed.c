@@ -1,3 +1,5 @@
-void NNS_G2dSetCellAnimationSpeed(void *p, int value) {
-    *(int *)((char *)p + 0x10) = value;
+#include "../game/scene2d.h"
+
+void NNS_G2dSetCellAnimationSpeed(void *animation, int speed) {
+    ((AnimationControl *)animation)->speed = speed;
 }

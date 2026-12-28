@@ -1,20 +1,8 @@
 /* Chapter 20. */
-#include "../game/system_work.h"
-
-extern int SysWork_GetPartOfDay(void);
-extern unsigned short SysWork_GetDay(void);
-extern unsigned int SysWork_GetDuelResult(void);
-extern void SysWork_SetPlace(unsigned int place);
-extern int SysWork_GetPlace(void);
-extern int SysWork_GetDuelist(void);
-extern void SysWork_AddMapMark(int place);
-extern void SysWork_RemoveMapMark(int place);
-extern void SysWork_MarkStoryDay(void);
-extern unsigned int StoryEvent_GetTrigger(StoryRequest *event);
+#include "../game/system_calls.h"
 
 void Story_HandleChapter20(StoryRequest *event) {
     SavedSystem *system = SAVED_SYSTEM();
-    int x;
 
     if (system->unk8d8 == 0) {
         return;
@@ -22,62 +10,57 @@ void Story_HandleChapter20(StoryRequest *event) {
     if (system->part != 1) {
         return;
     }
-    switch (system->unk924) {
+    switch (system->partStep) {
     case 0:
         break;
     case 1:
-        system->unk924 = 5;
+        system->partStep = 5;
+        /* fallthrough */
     case 5:
-        if (StoryEvent_GetTrigger(event) != 4) {
+        if (StoryEvent_GetTrigger(event) != STORY_TRIGGER_ROOM) {
             return;
         }
-        if (SysWork_GetPartOfDay() != 2) {
+        if (SysWork_GetPartOfDay() != PART_OF_DAY_NIGHT) {
             return;
         }
-        if ((unsigned int)SysWork_GetDay() < (unsigned int)(system->storyDay + 2)) {
+        if (SysWork_GetDay() < system->storyDay + 2) {
             return;
         }
-        event->chapterScript = 0x00140100;
+        event->chapterScript = CHAPTER_SCRIPT(20, 1, 0);
         SysWork_AddMapMark(5);
-        x = *(int *)((char *)system + 0x900);
-        x |= 0x1000000;
-        *(int *)((char *)system + 0x900) = x;
+        system->staysUp = 1;
         break;
     case 4:
-        if (SysWork_GetPlace() != 0x65) {
+        if (SysWork_GetPlace() != MAP_EVENT_PLACE) {
             return;
         }
         if (SysWork_GetDuelist() != 5) {
             return;
         }
-        event->chapterScript = 0x00140101;
-        x = *(int *)((char *)system + 0x8e0);
-        x = (x & ~1) | 1;
-        *(int *)((char *)system + 0x8e0) = x;
+        event->chapterScript = CHAPTER_SCRIPT(20, 1, 1);
+        system->storyChosen = 1;
         break;
     case 3:
         if (system->storyChosen != 0) {
             return;
         }
-        if (SysWork_GetDuelResult() == 0) {
-            event->chapterScript = 0x00140104;
+        if (SysWork_GetDuelResult() == RESULT_WON) {
+            event->chapterScript = CHAPTER_SCRIPT(20, 1, 4);
             if (system->keepStoryDay == 0) {
-                system->unk924 = system->unk924 - 1;
+                --system->partStep;
             }
             SysWork_MarkStoryDay();
             SysWork_RemoveMapMark(5);
-            x = *(int *)((char *)system + 0x900);
-            x &= ~0x1000000;
-            *(int *)((char *)system + 0x900) = x;
+            system->staysUp = 0;
         } else {
-            event->chapterScript = 0x00140102;
+            event->chapterScript = CHAPTER_SCRIPT(20, 1, 2);
         }
         break;
     case 2:
-        event->chapterScript = 0x00140103;
+        event->chapterScript = CHAPTER_SCRIPT(20, 1, 3);
         if (system->keepStoryDay == 0) {
             system->part = 1;
-            system->unk924 = 5;
+            system->partStep = 5;
         }
         if (system->keepStoryDay != 0) {
             return;

@@ -1,3 +1,6 @@
-unsigned short OS_ReadOwnerOfLockWord(void *p) {
-    return *(unsigned short *)((char *)p + 0x4);
+#include <nitro/os_lock.h>
+
+/* The number of the lock's holder, 0 when it is free. */
+unsigned short OS_ReadOwnerOfLockWord(OSLockWord *lock) {
+    return lock->owner;
 }

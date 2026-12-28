@@ -16,8 +16,8 @@ gOv000_BlockList:
         .global gOv000_Screens
 gOv000_Screens:
         .space 0x10
-        .global data_ov000_021c7460
-data_ov000_021c7460:
+        .global gOv000_ScreenWindows
+gOv000_ScreenWindows:
         .space 0x48
         .global gOv000_Fade
 gOv000_Fade:
@@ -25,35 +25,35 @@ gOv000_Fade:
         .global gOv000_Story
 gOv000_Story:
         .space 0x8
-        .global data_ov000_021c74b4
-data_ov000_021c74b4:
+        .global gOv000_Story_Background
+gOv000_Story_Background:
         .space 0x30
-        .global data_ov000_021c74e4
-data_ov000_021c74e4:
+        .global gOv000_Story_Window
+gOv000_Story_Window:
         .space 0x4
-        .global data_ov000_021c74e8
-data_ov000_021c74e8:
+        .global gOv000_Story_IconCells
+gOv000_Story_IconCells:
         .space 0x4
-        .global data_ov000_021c74ec
-data_ov000_021c74ec:
+        .global gOv000_Story_Icons
+gOv000_Story_Icons:
         .space 0x38
-        .global data_ov000_021c7524
-data_ov000_021c7524:
+        .global gOv000_Story_Cursors
+gOv000_Story_Cursors:
         .space 0x8
-        .global data_ov000_021c752c
-data_ov000_021c752c:
+        .global gOv000_WindowButtons
+gOv000_WindowButtons:
         .space 0x30
-        .global data_ov000_021c755c
-data_ov000_021c755c:
+        .global gOv000_Story_WindowLabel
+gOv000_Story_WindowLabel:
         .space 0x24
-        .global data_ov000_021c7580
-data_ov000_021c7580:
+        .global gOv000_Story_ChoicesCopy
+gOv000_Story_ChoicesCopy:
         .space 0xb8
-        .global data_ov000_021c7638
-data_ov000_021c7638:
+        .global gOv000_BackButtons
+gOv000_BackButtons:
         .space 0x58
-        .global data_ov000_021c7690
-data_ov000_021c7690:
+        .global gOv000_Story_TextState
+gOv000_Story_TextState:
         .space 0xd0
         .global gOv000_BackgroundColours
 gOv000_BackgroundColours:

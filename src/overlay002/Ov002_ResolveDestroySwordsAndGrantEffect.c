@@ -1,39 +1,36 @@
-typedef unsigned short u16;
-typedef struct { u16 id; u16 side : 1; } Obj;
-typedef struct { unsigned int id : 13; char pad[16]; } Card;
-extern char data_ov002_022cf16c[];
-extern char data_ov002_022d016c[];
-extern int Ov002_DestroySlots(int a, int b);
-extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
-int Ov002_ResolveDestroySwordsAndGrantEffect(Obj *self) {
-    unsigned int side = 1 - self->side;
-    unsigned int mask = 0;
+#include "game/ov002_chain.h"
+#include "game/ov002_effects.h"
+
+extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
+extern void Ov002_AddPlayerEffect(int player, int effectId, int kind, int value);
+
+/* Destroys the other player's face-up Swords of Revealing Light. If any went, the player gets a
+ * countdown effect: 0 in its own turn, 1 in the other turn, 2 in its own Main Phase 2. */
+int Ov002_ResolveDestroySwordsAndGrantEffect(Ov002Effect *effect) {
+    u32 side = 1 - effect->player;
+    u32 mask = 0;
     int i;
-    char *base = data_ov002_022cf16c + (side & 1) * 0x868;
-    Card *cards = (Card *)(base + 0x94);
-    char *p = base + 0x64;
-    for (i = 5; i < 10; i++, cards++, p += 20) {
-        unsigned int id = cards->id;
-        if (*(u16 *)(p + 0x38) != 0 && id == 0x1102)
+    char *row = ROW_BYTES(side);
+    Ov002Slot *slot = &((Ov002Player *)row)->slots[FIRST_BACK_ROW];
+    char *cursor = row + SLOT_OFFSET(FIRST_BACK_ROW);
+
+    for (i = FIRST_BACK_ROW; i < FIELD_SLOT; i++, slot++, cursor += sizeof(Ov002Slot)) {
+        u32 id = slot->card.id;
+        if (CURSOR_SLOT(cursor).faceUp != 0 && id == SWORDS_OF_REVEALING_LIGHT) {
             mask |= 1 << (i + (side << 4));
+        }
     }
-    if (Ov002_DestroySlots((int)self, mask)) {
-        int who = self->side;
-        unsigned int mode = *(int *)(data_ov002_022d016c + 0xcec) != who;
-        if (*(int *)(data_ov002_022d016c + 0xcec) == who && *(int *)(data_ov002_022d016c + 0xcf8) == 4)
-            mode = 2;
-        { unsigned char nibble = mode & 15; unsigned int flags = (nibble << 4) | 1;
-        Ov002_AddPlayerEffect(who, self->id, (u16)flags, 0); }
+    if (Ov002_DestroySlots(effect, mask)) {
+        int player = effect->player;
+        u32 countdown = DUEL.turnPlayer != player;
+        if (DUEL.turnPlayer == player && DUEL.phase == MAIN_PHASE_2) {
+            countdown = 2;
+        }
+        {
+            u8 parameter = countdown & 15;
+            u32 kind = (parameter << 4) | 1;
+            Ov002_AddPlayerEffect(player, effect->id, (u16)kind, 0);
+        }
     }
     return 0;
 }
-
-
-
-
-
-
-
-
-
-

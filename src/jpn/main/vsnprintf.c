@@ -4,8 +4,8 @@ typedef struct {
     int cursor;
 } Buffer;
 
-extern int __StringWrite(Buffer *p, const void *src, int size);
-extern int __pformatter(int (*write)(Buffer *, const void *, int), Buffer *context, const char *fmt,
+extern int __StringWrite(void *context, const char *src, int size);
+extern int __pformatter(int (*write)(void *, const char *, int), void *context, char *fmt,
     char *ap);
 
 int vsnprintf(unsigned char *dst, unsigned int limit, const char *fmt, char *ap) {
@@ -15,7 +15,7 @@ int vsnprintf(unsigned char *dst, unsigned int limit, const char *fmt, char *ap)
     buffer.data = dst;
     buffer.limit = limit;
     buffer.cursor = 0;
-    result = __pformatter(__StringWrite, &buffer, fmt, ap);
+    result = __pformatter(__StringWrite, &buffer, (char *)fmt, ap);
     if (dst == 0) {
         return result;
     }

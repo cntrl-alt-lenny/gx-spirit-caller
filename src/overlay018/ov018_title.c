@@ -109,7 +109,7 @@ extern void Touch_GetStartPoint(int *x, int *y);      /* where the touch began *
 extern int Save_Exists(void);                 /* is there a saved game? */
 extern int Save_DeleteAll(void);                 /* starts a new one and forgets the old */
 extern int Save_Read(void);                 /* loads it */
-extern int func_020379f8(int id);               /* a setting of the sound; not known */
+extern int Sound_SetCaptureEffect(int effect);               /* a setting of the sound; not known */
 extern int Sound_GetCurrentMusic(void);                 /* the music that is playing, or -1 */
 
 static inline int getLanguage(void) {
@@ -234,7 +234,7 @@ void Ov018_LoadSpriteBanks(int set, void **animationFile, void **cellFile,
     int language = Ov018_GetSpriteLanguage(set);
 
     *animationFile = SpriteFile_LoadAnimations(animationBank, gOv018_SpriteNanrFiles[language][set][0]);
-    *cellFile = SpriteFile_LoadCells(cellBank, data_ov018_021ad7a4[language][set][0]);
+    *cellFile = SpriteFile_LoadCells(cellBank, gOv018_SpriteNcerFiles[language][set][0]);
 }
 
 void Ov018_FreeSpriteBanks(void **animationFile, void **cellFile) {
@@ -512,11 +512,11 @@ int Ov018_InitTitle(void) {
     display[0] &= ~PLANES_MASK;
     display[0x400] &= ~PLANES_MASK;             /* of the sub engine */
     Fill32(0, title, sizeof(Title));
-    NNS_FndInitAllocatorForExpHeap(&gOv018_Allocator, data_02104f1c.heap, 4);
+    NNS_FndInitAllocatorForExpHeap(&gOv018_Allocator, gMemoryState.heap, 4);
     Screen_Reset();
     GX_SetBankForLCDC(VRAM_ALL_BANKS);
     MIi_CpuClearFast(0, ALL_VRAM, ALL_VRAM_SIZE);
-    func_0208cc90();
+    GX_DisableBankForLCDC();
     NNS_G2dInitAnimCtrl(&gOv018_Title.unusedControl);
     CardData_SetWork(gOv018_Title.gameText);
     gOv018_Title.gameText[0] = getLanguage();
@@ -552,7 +552,7 @@ int Ov018_InitTitle(void) {
     SpriteList_Create(2);
     REG_DB_DISPCNT = (REG_DB_DISPCNT & ~SPRITE_MAPPING_MASK) | SPRITE_MAPPING_1D_128K;
     NNS_G2dInitOamManagerModule();
-    func_0207f138(&gOv018_Title.screens[1].manager, 0, 128, 1);
+    G2d_ReserveSpriteSlots(&gOv018_Title.screens[1].manager, 0, 128, 1);
 
     if (Save_Exists() == 0) {
         title->onlyNewGame = 1;
@@ -594,7 +594,7 @@ int Ov018_FadeInTitle(void) {
 
     if (gOv018_Title.phaseTimer == gOv018_Title.phaseLength) {
         if (Sound_GetCurrentMusic() == -1) {
-            func_020379f8(0);
+            Sound_SetCaptureEffect(0);
             Sound_PlayMusic(MUSIC_OPENING, 1, 0, -1);
         }
         ((DisplayControl *)0x04000000)->planes = PLANE_BG3;
@@ -735,12 +735,12 @@ int Ov018_RunTitle(void) {
         }
         title->phaseTimer -= ONE_FRAME;
         n = REMAINING(16);
-        func_0208e2f4(&REG_BLDCNT, PLANE_BG0, n);
-        func_0208e2f4(&REG_DB_BLDCNT, PLANE_BG0 | PLANE_OBJ, n);
+        G2x_SetPlaneBrightness(&REG_BLDCNT, PLANE_BG0, n);
+        G2x_SetPlaneBrightness(&REG_DB_BLDCNT, PLANE_BG0 | PLANE_OBJ, n);
         counts[1] += Ov018_AddWhirlSprites(&title->screens[1].manager, &sprites[1], 0);
         if (title->phaseTimer <= 0) {
-            func_0208e2f4(&REG_BLDCNT, PLANE_BG0, 0);
-            func_0208e2f4(&REG_DB_BLDCNT, PLANE_BG0 | PLANE_OBJ, 0);
+            G2x_SetPlaneBrightness(&REG_BLDCNT, PLANE_BG0, 0);
+            G2x_SetPlaneBrightness(&REG_DB_BLDCNT, PLANE_BG0 | PLANE_OBJ, 0);
             title->phaseDone = 1;
         }
         break;
@@ -831,7 +831,7 @@ int Ov018_RunTitle(void) {
         break;
 
     case PHASE_TITLE_FLASH:
-        func_0208e2f4(&REG_BLDCNT, PLANE_BG0 | PLANE_BG1, REMAINING(16));
+        G2x_SetPlaneBrightness(&REG_BLDCNT, PLANE_BG0 | PLANE_BG1, REMAINING(16));
         if (title->phaseTimer == title->phaseLength) {
             Sound_PlayEffect(SOUND_TITLE3, -1, 0, 1);
             Ov018_LoadBackground(BG_TITLE, LAYER_BG0, 0, 0);
@@ -840,16 +840,16 @@ int Ov018_RunTitle(void) {
         }
         title->phaseTimer -= ONE_FRAME;
         if (title->phaseTimer <= 0) {
-            func_0208e2f4(&REG_BLDCNT, PLANE_BG0, 0);
-            func_0208e2f4(&REG_DB_BLDCNT, PLANE_BG0 | PLANE_OBJ, 0);
+            G2x_SetPlaneBrightness(&REG_BLDCNT, PLANE_BG0, 0);
+            G2x_SetPlaneBrightness(&REG_DB_BLDCNT, PLANE_BG0 | PLANE_OBJ, 0);
             title->phaseDone = 1;
         }
         break;
 
     case PHASE_SKIP:
         n = REMAINING(16);
-        func_0208e2f4(&REG_BLDCNT, PLANE_BG0 | PLANE_BG1 | PLANE_BG3, n);
-        func_0208e2f4(&REG_DB_BLDCNT, PLANE_BG0 | PLANE_BG1 | PLANE_BG3 | PLANE_OBJ, n);
+        G2x_SetPlaneBrightness(&REG_BLDCNT, PLANE_BG0 | PLANE_BG1 | PLANE_BG3, n);
+        G2x_SetPlaneBrightness(&REG_DB_BLDCNT, PLANE_BG0 | PLANE_BG1 | PLANE_BG3 | PLANE_OBJ, n);
         if (title->phaseTimer == title->phaseLength) {
             Ov018_LoadBackground16(BG_COPYRIGHT, LAYER_DB_BG1, 0);
             Ov018_LoadBackground(BG_TITLE, LAYER_BG0, 0, 0);
@@ -878,8 +878,8 @@ int Ov018_RunTitle(void) {
         counts[1] += Ov018_AddNewGameSprites(&title->screens[1].manager, &sprites[1]);
         counts[1] += Ov018_AddContinueSprites(&title->screens[1].manager, &sprites[1]);
         if (title->phaseTimer <= 0) {
-            func_0208e2f4(&REG_BLDCNT, PLANE_BG0 | PLANE_BG3, 0);
-            func_0208e2f4(&REG_DB_BLDCNT, PLANE_BG0 | PLANE_BG1 | PLANE_OBJ, 0);
+            G2x_SetPlaneBrightness(&REG_BLDCNT, PLANE_BG0 | PLANE_BG3, 0);
+            G2x_SetPlaneBrightness(&REG_DB_BLDCNT, PLANE_BG0 | PLANE_BG1 | PLANE_OBJ, 0);
             title->phaseDone = 1;
         }
         break;
@@ -888,8 +888,8 @@ int Ov018_RunTitle(void) {
         title->phaseTimer -= ONE_FRAME;
         SET_PLANES(REG_DISPCNT, PLANE_BG0 | PLANE_BG3);
         if (title->phaseTimer <= 0) {
-            func_0208e2f4(&REG_BLDCNT, 0, 0);
-            func_0208e2f4(&REG_DB_BLDCNT, 0, 0);
+            G2x_SetPlaneBrightness(&REG_BLDCNT, 0, 0);
+            G2x_SetPlaneBrightness(&REG_DB_BLDCNT, 0, 0);
             showPlanes(&REG_DB_DISPCNT, PLANE_BG1 | PLANE_OBJ);
             title->phaseTimer = 0;
             title->phaseLength = 0;
@@ -926,8 +926,8 @@ int Ov018_RunTitle(void) {
             n = (title->phaseTimer << 3) / (title->phaseLength >> 1) - 8;
             SET_PLANES(REG_DISPCNT, PLANE_BG3);
             SET_PLANES(REG_DB_DISPCNT, PLANE_BG3);
-            func_0208e2f4(&REG_BLDCNT, PLANE_BG3, n);
-            func_0208e2f4(&REG_DB_BLDCNT, PLANE_BG3, n);
+            G2x_SetPlaneBrightness(&REG_BLDCNT, PLANE_BG3, n);
+            G2x_SetPlaneBrightness(&REG_DB_BLDCNT, PLANE_BG3, n);
         }
         if (title->phaseTimer <= 0) {
             /* The text, on BG0 of the upper screen: 30 by 24 tiles, from tile 1. The heading is
@@ -981,8 +981,8 @@ int Ov018_RunTitle(void) {
         n = -(title->phaseTimer << 3) / title->phaseLength;
         SET_PLANES(REG_DISPCNT, PLANE_BG3);
         SET_PLANES(REG_DB_DISPCNT, PLANE_BG3);
-        func_0208e2f4(&REG_BLDCNT, PLANE_BG3, n);
-        func_0208e2f4(&REG_DB_BLDCNT, PLANE_BG3, n);
+        G2x_SetPlaneBrightness(&REG_BLDCNT, PLANE_BG3, n);
+        G2x_SetPlaneBrightness(&REG_DB_BLDCNT, PLANE_BG3, n);
         if (title->phaseTimer <= 0) {
             REG_BG0CNT = (REG_BG0CNT & BGCNT_KEEP) | (BG_256_COLOURS | BG_MAP(28));
             Ov018_LoadBackground(BG_TITLE, LAYER_BG0, 0, 0);
@@ -1193,7 +1193,7 @@ int Ov018_RunTitle(void) {
             title->choice = CHOICE_CONTINUE;
             startTimer(FRAMES(30));
             if (Sound_GetCurrentMusic() == -1) {
-                func_020379f8(0);
+                Sound_SetCaptureEffect(0);
                 Sound_PlayMusic(MUSIC_OPENING, 1, 0, -1);
             }
             title->phase = PHASE_SHOW_MENU;
@@ -1256,6 +1256,6 @@ int Ov018_FinishTitle(void) {
         Save_Read();
     }
     VBlank_ClearCallback();
-    func_020379f8(1);
+    Sound_SetCaptureEffect(1);
     return 1;
 }

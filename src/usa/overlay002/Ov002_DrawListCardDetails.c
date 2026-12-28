@@ -1,4 +1,4 @@
-#include "game/ov002_list_view.h"
+#include "../game/ov002_list_view.h"
 
 #include <nitro/mi.h>
 

@@ -1,30 +1,26 @@
-/* WCM_GetApEssid: with interrupts off, when state is 9 and f26b clear, return
- * the pointer at block + 0x214c and store halfword 0x2100 + 0x4a in *out. */
 #include <nitro/os_irq.h>
 #include <nitro/wcm.h>
+#include "game/library_objects.h"
 
-typedef struct {
-    unsigned char _pad_00[0x2100 + 0x4a];
-    unsigned short h214a;
-} Dummy;
-
-void *WCM_GetApEssid(unsigned short *out) {
-    unsigned char *b;
-    void *r = 0;
-    unsigned short v = 0;
+/* The name of the network we are connected to, with its length in *length (which may be NULL).
+ * NULL and length 0 without a connection, or while the library is being reset. */
+unsigned char *WCM_GetApEssid(unsigned short *length) {
+    WcmWork *work;
+    unsigned char *ssid = 0;
+    unsigned short ssidLength = 0;
     int irq;
 
-    b = WCMi_GetSystemWork();
+    work = WCMi_GetSystemWork();
     irq = OS_DisableIrq();
-    if (b != 0 && *(int *)(b + 0x2260) == 9) {
-        if (b[0x2000 + 0x26b] == 0) {
-            r = b + 0x214c;
-            v = *(unsigned short *)(b + 0x2100 + 0x4a);
+    if (work != 0 && work->phase == WCM_PHASE_CONNECTED) {
+        if (work->resetting == 0) {
+            ssid = work->bss.ssid;
+            ssidLength = work->bss.ssidLength;
         }
     }
     OS_RestoreIrq(irq);
-    if (out != 0) {
-        *out = v;
+    if (length != 0) {
+        *length = ssidLength;
     }
-    return r;
+    return ssid;
 }

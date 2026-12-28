@@ -1,10 +1,11 @@
 #include "game/ov002_card_info.h"
 
-extern int File_Load(void *path, int alignment, int group);
-extern void *GraphicsFile_GetBackgroundTiles(void *file);
-extern void func_0208f920(void *a, int b, unsigned int c);
+extern void *File_Load(void *path, int alignment, int group);
+struct GraphicsFile;
+extern void *GraphicsFile_GetBackgroundTiles(struct GraphicsFile *file);
+extern void Vram_LoadSubBg0Tiles(void *a, int b, unsigned int c);
 extern void Task_Invoke(void *block);
-extern char data_ov002_022cc498[];
+extern char gOv002_CardTypeIconPath[];
 
 void Ov002_LoadCardTypeIcon(Ov002CardInfo *info, int kind) {
     void *task;
@@ -13,8 +14,8 @@ void Ov002_LoadCardTypeIcon(Ov002CardInfo *info, int kind) {
         return;
     }
     info->typeOrSpellTrapIcon = kind;
-    task = (void *)File_Load(data_ov002_022cc498, 4, 0);
+    task = (void *)File_Load(gOv002_CardTypeIconPath, 4, 0);
     tiles = GraphicsFile_GetBackgroundTiles(task);
-    func_0208f920((char *)tiles + (kind - 1) * 0x100, 0x1f40, 0x100);
+    Vram_LoadSubBg0Tiles((char *)tiles + (kind - 1) * 0x100, 0x1f40, 0x100);
     Task_Invoke(task);
 }

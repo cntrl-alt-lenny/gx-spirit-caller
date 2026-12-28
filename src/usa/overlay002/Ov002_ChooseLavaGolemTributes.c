@@ -4,7 +4,7 @@
 enum { SCREEN_PICK_TRIBUTE = 0x28, SCREEN_CANCEL_TRIBUTES = 0x29 };
 
 extern int Ov002_AskYesNo(int text);
-extern void func_ov002_02259204(int filter);
+extern void func_ov002_02259204(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
 extern int Ov002_FilterLavaGolemTribute(int player, int area, int index);
 extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int, int, int));
@@ -35,7 +35,7 @@ int Ov002_ChooseLavaGolemTributes(void) {
         if (PLAYER_TYPE[SUMMON.player] == COMPUTER_PLAYER) {
             Ov002_AiPickTarget(SUMMON.player, SUMMON.card, Ov002_FilterLavaGolemTribute);
         } else {
-            func_ov002_02259204((int)Ov002_FilterLavaGolemTribute);
+            func_ov002_02259204(Ov002_FilterLavaGolemTribute);
         }
         SUMMON.phase++;
         return 0;

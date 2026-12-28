@@ -4,6 +4,9 @@
 /* Rounds an address up to a multiple of 32; the sum is a 64-bit one. */
 #define ALIGN32(p) ((u32)(((u64)(u32)(p) + 31) & ~31))
 
+/* What Ov004_StartWarpWcm gets: a fixed part, and more for each network. */
+#define WCM_MEMORY_SIZE(count) ((count) * 0xd0 + 0x2490)
+
 /* Starts the driver, with room for `count` networks. Returns 1, or the error below
  * 0. */
 int Ov004_StartWarpDriver(int count) {
@@ -13,15 +16,16 @@ int Ov004_StartWarpDriver(int count) {
 
     gOv004_WarpScanLimit = count;
     Ov004_ClearWarpMessages();
-    gOv004_WarpDriverMemory =
-        gOv004_WarpMallocFunc(count * 0xd0 + 0x24d0 + count * sizeof(ClientNetwork));
+    /* 2 * 32: room to round both parts up */
+    gOv004_WarpDriverMemory = gOv004_WarpMallocFunc(
+        WCM_MEMORY_SIZE(count) + 2 * 32 + count * sizeof(ClientNetwork));
     if (gOv004_WarpDriverMemory == 0) {
         return -1;
     }
     gOv004_WarpDriverPart = (u8 *)ALIGN32(gOv004_WarpDriverMemory);
-    gOv004_WarpScans = (ClientNetwork *)ALIGN32(gOv004_WarpDriverPart + (count * 0xd0 + 0x2490));
+    gOv004_WarpScans = (ClientNetwork *)ALIGN32(gOv004_WarpDriverPart + WCM_MEMORY_SIZE(count));
     if (Ov004_StartWarpWcm(Ov004_PostWarpMessage, gOv004_WarpDriverPart,
-                           count * 0xd0 + 0x2490) == 0) {
+                           WCM_MEMORY_SIZE(count)) == 0) {
         return -2;
     }
     do {

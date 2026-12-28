@@ -1,33 +1,33 @@
 #include <nitro/gx.h>
+#include "../game/vram_banks.h"
 
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-extern u16 gVramBankState[];
+#define REG_DISPCNT (*(volatile u32 *)0x04000000)
+#define DISPCNT_BG_EXT_PLTT 0x40000000
 
 void GX_SetBankForBGExtPltt(int banks) {
-    u16 t = gVramBankState[7];
-    u16 c = gVramBankState[0];
-    gVramBankState[0] = ~banks & (c | t);
-    gVramBankState[7] = banks;
+    u16 previous = gVramBankState[VRAM_USE_BG_EXT_PLTT];
+    u16 lcdc = gVramBankState[VRAM_USE_LCDC];
+
+    gVramBankState[VRAM_USE_LCDC] = ~banks & (lcdc | previous);
+    gVramBankState[VRAM_USE_BG_EXT_PLTT] = banks;
     switch (banks) {
     case 0:
-        *(u32 *)0x04000000 &= ~0x40000000;
+        REG_DISPCNT &= ~DISPCNT_BG_EXT_PLTT;
         break;
-    case 0x10:
-        *(u32 *)0x04000000 |= 0x40000000;
-        *(u8 *)0x04000244 = 0x84;
+    case VRAM_BANK_E:
+        REG_DISPCNT |= DISPCNT_BG_EXT_PLTT;
+        REG_VRAMCNT_E = 0x84;
         break;
-    case 0x40:
-        *(u32 *)0x04000000 |= 0x40000000;
-        *(u8 *)0x04000246 = 0x8c;
+    case VRAM_BANK_G:
+        REG_DISPCNT |= DISPCNT_BG_EXT_PLTT;
+        REG_VRAMCNT_G = 0x8c;
         break;
-    case 0x60:
-        *(u8 *)0x04000246 = 0x8c;
-    case 0x20:
-        *(u8 *)0x04000245 = 0x84;
-        *(u32 *)0x04000000 |= 0x40000000;
+    case VRAM_BANK_F | VRAM_BANK_G:
+        REG_VRAMCNT_G = 0x8c;
+    case VRAM_BANK_F:
+        REG_VRAMCNT_F = 0x84;
+        REG_DISPCNT |= DISPCNT_BG_EXT_PLTT;
         break;
     }
-    GX_VRAMCNT_SetLCDC_(gVramBankState[0]);
+    GX_VRAMCNT_SetLCDC_(gVramBankState[VRAM_USE_LCDC]);
 }

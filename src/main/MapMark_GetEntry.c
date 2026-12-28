@@ -1,7 +1,7 @@
 extern char *GetSystemWork(void);
-extern char data_020b5a8c[];
+extern char gMapMarkEntries[];
 
 char *MapMark_GetEntry(int idx) {
     (void)GetSystemWork();
-    return data_020b5a8c + (idx - 1) * 6;
+    return gMapMarkEntries + (idx - 1) * 6;
 }

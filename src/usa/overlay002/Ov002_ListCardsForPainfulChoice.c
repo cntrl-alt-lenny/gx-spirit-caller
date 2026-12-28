@@ -1,47 +1,47 @@
-#include "game/ov002_areas.h"
+#include "../game/ov002_effect_steps.h"
 
-typedef struct {
-    unsigned int id : 13;
-    unsigned int flag : 1;
-    unsigned int pad : 8;
-    unsigned int kind : 8;
-    unsigned int top : 2;
-} Card;
-typedef struct { char pad[0x1da2]; unsigned short ids[5]; } Global;
-extern Global data_ov002_022cf08c;
-typedef struct { unsigned int count; char pad[0x864]; } CountRow;
-extern CountRow data_ov002_022cf09c[];
 extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
-void Ov002_ListCardsForPainfulChoice(int player, int unused, int mode) {
-    if (mode != 0) {
+
+#define CHOSEN_CARDS 5
+
+/* With filter 0, lists the player's Deck except copies marked as planted Parasite Paracide. Otherwise
+ * player is the one who answers, and is shown the five cards named in requestValues[1..5], found by
+ * card ID in the other player's Deck. */
+void Ov002_ListCardsForPainfulChoice(int player, int unusedEffectId, int filter) {
+    if (filter != 0) {
         int i;
         int other = 1 - player;
-        char *base = (char *)&data_ov002_022cf08c + (other & 1) * 0x868;
-        for (i = 0; i < 5; i++) {
-            unsigned int j;
-            for (j = 0; j < *(unsigned int *)(base + 0x10); j++) {
-                if (data_ov002_022cf08c.ids[i] == ((Card *)(base + 0x260))[j].id) break;
+        Ov002Player *owner = &DUEL.players[other & 1];
+
+        for (i = 0; i < CHOSEN_CARDS; i++) {
+            u32 j;
+
+            for (j = 0; j < owner->deckCount; j++) {
+                if (DUEL.requestValues[1 + i] == owner->deck[j].id) {
+                    break;
+                }
             }
             Ov002_AddToCardList(other, DECK, j);
         }
         return;
     }
     {
-        Card *p;
-        char *base;
-        unsigned int i = 0;
-        if (data_ov002_022cf09c[player & 1].count > i) {
-            base = (char *)&data_ov002_022cf08c + 0x868 * (player & 1);
-            p = (Card *)(base + 0x260);
+        Ov002CardWord *card;
+        Ov002Player *owner;
+        u32 i = 0;
+
+        if (DUEL.players[player & 1].deckCount > i) {
+            /* The offset is spelled out to keep the original's registers. */
+            owner = (Ov002Player *)((char *)&DUEL + (int)sizeof(Ov002Player) * (player & 1));
+            card = owner->deck;
             do {
-                if (Ov002_SlotHasEffectValue(player, PLAYER_EFFECTS, 0x12a1, p->kind * 2 +
-                        p->flag) == 0) {
+                if (Ov002_SlotHasEffectValue(player, PLAYER_EFFECTS, PARASITE_PARACIDE,
+                            COPY_AT(card)) == 0) {
                     Ov002_AddToCardList(player, DECK, i);
                 }
                 i++;
-                p++;
-            } while (i < *(unsigned int *)(base + 0x10));
+                card++;
+            } while (i < owner->deckCount);
         }
     }
 }

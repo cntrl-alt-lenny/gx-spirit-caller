@@ -1,14 +1,12 @@
-/* Object3d_CreateChild: allocate+zero+copy a record, then for each of two
- * pending-task slots (@0x18,@0x1c) invoke and clear it, stash a2 @0x27c,
- * and finalize via Object3d_Activate. Returns the edb8 result. */
+/* Object3d_CreateChild: as Object3d_Create, but the textures and palettes of the
+ * model are freed: the child borrows those of its parent. */
+#include "game/object3d.h"
 #include <nitro/mi.h>
 
 extern void Task_InvokeLocked(void *block);
-extern void *Object3d_FindFree(void);
-extern void *Object3d_Activate(void *p);
 
-void *Object3d_CreateChild(void *model, void *parent) {
-    void **object = Object3d_FindFree();
+Object3d *Object3d_CreateChild(Model *model, Object3d *parent) {
+    Object3d *object = Object3d_FindFree();
 
     if (object == 0) {
         return 0;
@@ -16,16 +14,16 @@ void *Object3d_CreateChild(void *model, void *parent) {
     if (model == 0) {
         return 0;
     }
-    Fill32(0, object, 0x284);
-    Copy32(model, object, 0x34);
-    if (object[0x18 / 4] != 0) {
-        Task_InvokeLocked(object[0x18 / 4]);
-        object[0x18 / 4] = 0;
+    Fill32(0, object, sizeof(Object3d));
+    Copy32(model, object, sizeof(Model));
+    if (object->model.textures != 0) {
+        Task_InvokeLocked(object->model.textures);
+        object->model.textures = 0;
     }
-    if (object[0x1c / 4] != 0) {
-        Task_InvokeLocked(object[0x1c / 4]);
-        object[0x1c / 4] = 0;
+    if (object->model.palettes != 0) {
+        Task_InvokeLocked(object->model.palettes);
+        object->model.palettes = 0;
     }
-    object[0x27c / 4] = parent;
+    object->parent = parent;
     return Object3d_Activate(object);
 }

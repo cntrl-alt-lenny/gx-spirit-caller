@@ -20,39 +20,39 @@ typedef struct {
     volatile unsigned int w3;
 } TransformRegisters;
 
-extern DuelTransforms data_ov002_022d0f2c;
+extern DuelTransforms gOv002_DuelScene;
 
 void Ov002_ApplyDuelTransformsOnVBlank(void) {
-    if (data_ov002_022d0f2c.mainBg2.w0 != 0) {
+    if (gOv002_DuelScene.mainBg2.w0 != 0) {
         TransformRegisters *mmio = (TransformRegisters *)0x04000020;
-        mmio->w0 = data_ov002_022d0f2c.mainBg2.w0;
-        mmio->w1 = data_ov002_022d0f2c.mainBg2.w1;
-        mmio->w2 = data_ov002_022d0f2c.mainBg2.w2;
-        mmio->w3 = data_ov002_022d0f2c.mainBg2.w3;
-        data_ov002_022d0f2c.mainBg2.w0 = 0;
+        mmio->w0 = gOv002_DuelScene.mainBg2.w0;
+        mmio->w1 = gOv002_DuelScene.mainBg2.w1;
+        mmio->w2 = gOv002_DuelScene.mainBg2.w2;
+        mmio->w3 = gOv002_DuelScene.mainBg2.w3;
+        gOv002_DuelScene.mainBg2.w0 = 0;
     }
-    if (data_ov002_022d0f2c.mainBg3.w0 != 0) {
+    if (gOv002_DuelScene.mainBg3.w0 != 0) {
         TransformRegisters *mmio = (TransformRegisters *)0x04000030;
-        mmio->w0 = data_ov002_022d0f2c.mainBg3.w0;
-        mmio->w1 = data_ov002_022d0f2c.mainBg3.w1;
-        mmio->w2 = data_ov002_022d0f2c.mainBg3.w2;
-        mmio->w3 = data_ov002_022d0f2c.mainBg3.w3;
-        data_ov002_022d0f2c.mainBg3.w0 = 0;
+        mmio->w0 = gOv002_DuelScene.mainBg3.w0;
+        mmio->w1 = gOv002_DuelScene.mainBg3.w1;
+        mmio->w2 = gOv002_DuelScene.mainBg3.w2;
+        mmio->w3 = gOv002_DuelScene.mainBg3.w3;
+        gOv002_DuelScene.mainBg3.w0 = 0;
     }
-    if (data_ov002_022d0f2c.subBg2.w0 != 0) {
+    if (gOv002_DuelScene.subBg2.w0 != 0) {
         TransformRegisters *mmio = (TransformRegisters *)0x04001020;
-        mmio->w0 = data_ov002_022d0f2c.subBg2.w0;
-        mmio->w1 = data_ov002_022d0f2c.subBg2.w1;
-        mmio->w2 = data_ov002_022d0f2c.subBg2.w2;
-        mmio->w3 = data_ov002_022d0f2c.subBg2.w3;
-        data_ov002_022d0f2c.subBg2.w0 = 0;
+        mmio->w0 = gOv002_DuelScene.subBg2.w0;
+        mmio->w1 = gOv002_DuelScene.subBg2.w1;
+        mmio->w2 = gOv002_DuelScene.subBg2.w2;
+        mmio->w3 = gOv002_DuelScene.subBg2.w3;
+        gOv002_DuelScene.subBg2.w0 = 0;
     }
-    if (data_ov002_022d0f2c.subBg3.w0 != 0) {
+    if (gOv002_DuelScene.subBg3.w0 != 0) {
         TransformRegisters *mmio = (TransformRegisters *)0x04001030;
-        mmio->w0 = data_ov002_022d0f2c.subBg3.w0;
-        mmio->w1 = data_ov002_022d0f2c.subBg3.w1;
-        mmio->w2 = data_ov002_022d0f2c.subBg3.w2;
-        mmio->w3 = data_ov002_022d0f2c.subBg3.w3;
-        data_ov002_022d0f2c.subBg3.w0 = 0;
+        mmio->w0 = gOv002_DuelScene.subBg3.w0;
+        mmio->w1 = gOv002_DuelScene.subBg3.w1;
+        mmio->w2 = gOv002_DuelScene.subBg3.w2;
+        mmio->w3 = gOv002_DuelScene.subBg3.w3;
+        gOv002_DuelScene.subBg3.w0 = 0;
     }
 }

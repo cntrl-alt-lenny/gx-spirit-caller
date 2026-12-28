@@ -1,8 +1,8 @@
 #include "game/ov002_effect_steps.h"
 
-extern int Ov002_ResolveLifePointChanges(void *effect, int);
+extern int Ov002_ResolveLifePointChanges(Ov002Effect *effect, Ov002Effect *unusedPrevious);
 
-int Ov002_ResolveChangeLifePointsIfActive(Ov002Effect *effect, int previous) {
+int Ov002_ResolveChangeLifePointsIfActive(Ov002Effect *effect, Ov002Effect *previous) {
     Ov002Slot *row = &SLOT(effect->player, effect->slot);
 
     if (effect->copy != COPY(row->card)) {

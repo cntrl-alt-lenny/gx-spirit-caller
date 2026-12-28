@@ -1,72 +1,43 @@
+#include "game/buddy_service.h"
+
+/* The answer for GP_CALLBACK_ERROR. */
 typedef struct {
-    int a;
-    int b;
-} Pair;
+    int result;
+    int errorCode;
+    char *errorMessage;
+    int fatal;
+} ErrorReply;
 
-typedef struct Node Node;
-struct Node {
-    Pair key;
-    int x8;
-    int xc;
-    int x10;
-    Node *next;
-};
+extern char gGpiConnectionAssertText[], gGpiCallbackFileName[], gGpiAssertResultNotNoError[], gGpiFatalValueAssertText[];
 
-typedef struct {
-    char pad0[0x1a4];
-    Pair key;
-    char pad1[0x26c];
-    int x418;
-    int x41c;
-    char pad2[0x18];
-    Node *head;
-    Node *tail;
-} Owner;
+/* Queues the call that tells the game of an error, if it has given a function for that. */
+void Gpi_QueueError(GpConnection **connection, int result, int fatal) {
+    GpConnection *c = *connection;
+    GpCallback callback;
+    ErrorReply *reply;
 
-typedef struct {
-    char pad[0x18];
-    int x18;
-} Src;
-
-typedef struct {
-    int arg;
-    int x4;
-    Owner *owner;
-    int kind;
-} Data;
-
-extern void *GsMem_Alloc(int size);
-extern int Gpi_QueueCallback(Owner **pp, Pair key, int a3, Src *src, int a5);
-extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
-extern char data_021002b4[], data_02100280[], data_021002c8[], data_021002e0[];
-
-void Gpi_QueueError(Owner **context, int arg, int kind) {
-    Owner *o = *context;
-    Pair key;
-    Data *data;
-
-    if (o == 0) {
-        Assert_Fail(data_021002b4, data_02100280, 0, 0x23);
+    if (c == 0) {
+        Assert_Fail(gGpiConnectionAssertText, gGpiCallbackFileName, 0, 0x23);
     }
-    if (arg == 0) {
-        Assert_Fail(data_021002c8, data_02100280, 0, 0x24);
+    if (result == GP_NO_ERROR) {
+        Assert_Fail(gGpiAssertResultNotNoError, gGpiCallbackFileName, 0, 0x24);
     }
-    if (kind != 1 && kind != 0) {
-        Assert_Fail(data_021002e0, data_02100280, 0, 0x25);
+    if (fatal != GP_FATAL && fatal != GP_NON_FATAL) {
+        Assert_Fail(gGpiFatalValueAssertText, gGpiCallbackFileName, 0, 0x25);
     }
-    if (kind == 1) {
-        o->x41c = 1;
+    if (fatal == GP_FATAL) {
+        c->hadFatalError = 1;
     }
-    key = o->key;
-    if (key.a == 0) {
+    callback = c->callbacks[GP_CALLBACK_ERROR];
+    if (callback.function == 0) {
         return;
     }
-    data = (Data *)GsMem_Alloc(0x10);
-    if (data != 0) {
-        data->arg = arg;
-        data->kind = kind;
-        data->x4 = o->x418;
-        data->owner = o;
+    reply = GsMem_Alloc(sizeof(ErrorReply));
+    if (reply != 0) {
+        reply->result = result;
+        reply->fatal = fatal;
+        reply->errorCode = c->errorCode;
+        reply->errorMessage = c->errorMessage;
     }
-    Gpi_QueueCallback(context, key, (int)data, 0, 1);
+    Gpi_QueueCallback(connection, callback, reply, 0, CALLBACK_ERROR);
 }

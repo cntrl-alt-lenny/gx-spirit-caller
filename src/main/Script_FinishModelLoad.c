@@ -1,8 +1,8 @@
-typedef struct {
-    char           _pad[0x16a];
-    unsigned short h_16a;
-} state_h16a_t;
+#include "game/script_objects.h"
 
-void Script_FinishModelLoad(state_h16a_t *p) {
-    p->h_16a &= ~0x400u;
+/* Called by the load queue when the load of a mesh is done: texture, palette or both. */
+void Script_FinishModelLoad(void *arg) {
+    ScriptModel *model = arg;
+
+    model->loading = 0;
 }

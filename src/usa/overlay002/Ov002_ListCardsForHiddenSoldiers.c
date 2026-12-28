@@ -1,18 +1,23 @@
-#include "game/ov002_areas.h"
-#include "../game/ov002_duel.h"
+#include "../game/ov002_battle.h"
 
-extern int Ov002_CardHasAttribute(int a, int b);
-extern int func_ov002_021c37e4(int side, int copy);
-extern int func_ov002_021ca360(int arg0, int arg1);
+extern int Ov002_CardHasAttribute(int id, int attribute);
+extern int Ov002_GetHandCardLevel(int side, int copy);
+extern int Ov002_CanSpecialSummonCard(int player, int cardId);
 extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 
-void Ov002_ListCardsForHiddenSoldiers(int player, int unused, int idx) {
-    int id = data_ov002_022cf08c.players[player & 1].hand[idx].id;
-    if (Ov002_CardHasAttribute(id, 2) == 0)
+/* Lists the hand card at `handIndex` if it is a DARK monster of Level 4 or less that may
+ * be Special Summoned. */
+void Ov002_ListCardsForHiddenSoldiers(int player, int unusedCard, int handIndex) {
+    int id = DUEL.players[player & 1].hand[handIndex].id;
+
+    if (Ov002_CardHasAttribute(id, ATTR_DARK) == 0) {
         return;
-    if (func_ov002_021c37e4(player, data_ov002_022cf08c.players[player & 1].hand[idx].index * 2 + data_ov002_022cf08c.players[player & 1].hand[idx].player) > 4)
+    }
+    if (Ov002_GetHandCardLevel(player, COPY(DUEL.players[player & 1].hand[handIndex])) > 4) {
         return;
-    if (func_ov002_021ca360(player, id) == 0)
+    }
+    if (Ov002_CanSpecialSummonCard(player, id) == 0) {
         return;
-    Ov002_AddToCardList(player, HAND, idx);
+    }
+    Ov002_AddToCardList(player, HAND, handIndex);
 }

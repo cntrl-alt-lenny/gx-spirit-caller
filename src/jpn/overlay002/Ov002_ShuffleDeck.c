@@ -1,18 +1,23 @@
-extern int data_ov002_022cf09c[];
-extern char data_ov002_022cf08c[];
-extern unsigned int Ov002_Random(unsigned int upperBound);
-extern void Ov002_SwapCardWords(int *a, int *b);
+#include "../game/ov002_field.h"
 
-void Ov002_ShuffleDeck(int side) {
-    int *arr;
-    int idx = (side & 1) * 0x868;
-    int count = *(int *)((char *)data_ov002_022cf09c + idx);
-    int i = count - 1;
-    if (i < 0) return;
-    arr = (int *)(data_ov002_022cf08c + idx + 0x260);
+typedef struct {
+    int value;
+} Word;
+
+extern unsigned int Ov002_Random(unsigned int upperBound);
+extern void Ov002_SwapCardWords(Word *a, Word *b);
+
+void Ov002_ShuffleDeck(int player) {
+    Word *deck;
+    int i = (int)DUEL.players[player & 1].deckCount - 1;
+
+    if (i < 0) {
+        return;
+    }
+    deck = (Word *)DUEL.players[player & 1].deck;
     do {
-        int j = Ov002_Random(i + 1);
-        Ov002_SwapCardWords(&arr[i], &arr[j]);
+        int other = Ov002_Random(i + 1);
+        Ov002_SwapCardWords(&deck[i], &deck[other]);
         i--;
     } while (i >= 0);
 }

@@ -4,8 +4,8 @@ s32 Ov002_FindInDeck(s32 side, s32 copy)
 {
     u32 i = 0;
 
-    if (i < data_ov002_022cf08c.players[side & 1].deckCount) {
-        Ov002Player *s = &data_ov002_022cf08c.players[side & 1];
+    if (i < gOv002_Duel.players[side & 1].deckCount) {
+        Ov002Player *s = &gOv002_Duel.players[side & 1];
         Ov002CardWord *p = s->deck;
         do {
             u32 v = *(u32 *)p;

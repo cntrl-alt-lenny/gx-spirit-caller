@@ -1,18 +1,27 @@
 #include "game/ov002_animation.h"
 
-extern int Sound_PlayEffect(int sound, int slot, int value, int flags);
+enum { COIN_SPRITE = 8 };
 
-static inline int high(unsigned int packed) {
+struct SoundEntry;
+extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
+
+static inline int highHalf(unsigned int packed) {
     return (unsigned short)(packed >> 16);
-    } static inline int contains(Ov002SpriteEffect *p, int i) { for (; i < SPRITE_EFFECT_SLOTS; i++,
-            p++) { if (p->script && p->effectId == 8)return 1;
-    } return 0;
 }
 
+/* Whether a coin sprite is still playing from the given entry on. */
+static inline int coinPlaying(Ov002SpriteEffect *effect, int i) {
+    for (; i < SPRITE_EFFECT_SLOTS; i++, effect++) {
+        if (effect->script && effect->effectId == COIN_SPRITE) return 1;
+    }
+    return 0;
+}
+
+/* packed holds the number of coins, then the called side and the results, one bit a coin. */
 int Ov002_UpdateCoinTossEffect(Ov002Animation *self) {
     switch (self->step) {
     case 0:
-        data_ov002_022d1af8.visible = 0;
+        gOv002_DuelStatus.visible = 0;
         self->unkC48 = 0;
         self->step = 1;
         self->timer = 0;
@@ -25,10 +34,10 @@ int Ov002_UpdateCoinTossEffect(Ov002Animation *self) {
         }
         packed = self->packed;
         tossCount = (unsigned short)packed;
-        calledSide = (unsigned char)(unsigned short)high(packed);
-        results = (unsigned char)((unsigned short)high(packed) >> 8);
-        Ov002_StartSpriteEffect(data_ov002_022d28fc, 8, (unsigned char)tossCount | ((calledSide &
-                15) << 8) | ((results & 15) << 12), 0, 0);
+        calledSide = (unsigned char)(unsigned short)highHalf(packed);
+        results = (unsigned char)((unsigned short)highHalf(packed) >> 8);
+        Ov002_StartSpriteEffect(gOv002_SpriteEffects, COIN_SPRITE,
+                (unsigned char)tossCount | ((calledSide & 15) << 8) | ((results & 15) << 12), 0, 0);
         self->step = 2;
         self->timer = 0;
         break;
@@ -36,9 +45,9 @@ int Ov002_UpdateCoinTossEffect(Ov002Animation *self) {
     case 2: {
         unsigned int packed = self->packed;
         int tossCount = (unsigned short)packed;
-        int calledSide = (unsigned char)(unsigned short)high(packed);
-        int results = (unsigned char)((unsigned short)high(packed) >> 8);
-        Ov002SpriteEffect *p = data_ov002_022d28fc;
+        int calledSide = (unsigned char)(unsigned short)highHalf(packed);
+        int results = (unsigned char)((unsigned short)highHalf(packed) >> 8);
+        Ov002SpriteEffect *effects = gOv002_SpriteEffects;
         int frame = self->timer;
         if (frame == 45 || frame == 99) {
             Sound_PlayEffect(0x37, -1, 0, 1);
@@ -62,7 +71,7 @@ int Ov002_UpdateCoinTossEffect(Ov002Animation *self) {
                 Sound_PlayEffect(0x4a, -1, 0, 1);
             }
         }
-        if (contains(p, 0)) {
+        if (coinPlaying(effects, 0)) {
             break;
         }
         self->step = 3;
@@ -77,7 +86,7 @@ int Ov002_UpdateCoinTossEffect(Ov002Animation *self) {
         self->timer = 0;
         break;
     case 4:
-        data_ov002_022d1af8.visible = 1;
+        gOv002_DuelStatus.visible = 1;
         self->unkC48 = 1;
         self->recovery = EFFECT_RECOVERY_TICKS;
         self->mode = DUEL_EFFECT_NONE;

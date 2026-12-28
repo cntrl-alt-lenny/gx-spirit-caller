@@ -9,6 +9,6 @@ void Ov002_ListCardsForChosenOne(int arg0, int unused1, int unused2)
     int p = 1 - arg0;
 
     for (i = 0; i < 3; i++) {
-        Ov002_AddToCardList(p, HAND, data_ov002_022cf08c.requestValues[i + 1]);
+        Ov002_AddToCardList(p, HAND, gOv002_Duel.requestValues[i + 1]);
     }
 }

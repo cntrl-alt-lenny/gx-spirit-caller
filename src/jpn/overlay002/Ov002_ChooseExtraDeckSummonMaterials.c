@@ -1,49 +1,51 @@
 #include "game/ov002_choice_ids.h"
 #include "../game/ov002_summon.h"
 
-/* The chain workspace holds the outstanding IDs and a ring of selected copies. */
+/* gOv002_Chain while materials are chosen: the chosen copies go into the ring of extra targets. */
 typedef struct {
     char pad0[0x494];
-    int start;
-    u16 copies[128];
+    int nextExtraTarget;            /* 0x494: place in the ring of the first copy chosen */
+    u16 extraTargets[128];          /* 0x498 */
     char pad598[0x10c];
-    int required;
+    int required;                   /* 0x6a4 */
     int unk6a8;
-    u32 chosen;
+    u32 chosen;                     /* 0x6ac */
     int unk6b0;
-    int ids[3];
+    int ids[3];                     /* 0x6b4: materials still missing, 0 once chosen */
 } MaterialSelection;
-extern MaterialSelection data_ov002_022ce1a8;
-#define MATERIALS data_ov002_022ce1a8
-extern u16 data_ov002_022ce640[];
+extern MaterialSelection gOv002_Chain;
+#define MATERIALS gOv002_Chain
+extern u16 gOv002_ExtraTargets[];
 typedef struct {
     u32 phase : 8, shuffleMask : 8, : 16;
 } MaterialStep;
-#define MATERIAL_STEP (*(MaterialStep *)&data_ov002_022cd238)
+#define MATERIAL_STEP (*(MaterialStep *)&gOv002_Summon_Phase)
 enum {
     X_HEAD_CANNON = 0x1580,
     Y_DRAGON_HEAD = 0x15b0,
     ELEMENTAL_HERO_NEOS = 0x19fd,
     NEO_SPACIAN_AQUA_DOLPHIN = 0x1a70
 };
+enum { PHASE_PREPARE = 0, PHASE_ASK, PHASE_PICK, PHASE_REMOVE };
 
-extern int func_0202ecb0(int card);
+extern int Card_IsInNeosGroup(int card);
 extern void Ov002_ShowPrompt(int player, int text);
-extern int Ov002_FindCard(int copy);
+extern unsigned int Ov002_FindCard(unsigned int copy);
 extern int Ov002_GetSlotCardId(int player, int slot);
-extern int func_ov002_021de4e4(int, int, int);
-extern int func_ov002_021de958(int, int slot, int, u16 val);
+extern int Ov002_RemoveOwnSlotFromPlay(int a, int b, int c);
+extern int Ov002_ReturnSlotToDeckByCardId(int p, int slot, int q, u16 val);
 extern void Ov002_QueueDeckShuffle(int player);
-extern void func_ov002_02259204(int filter);
+extern void func_ov002_02259204(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
 extern int Ov002_FilterExtraDeckSummonMaterial(int player, int area, int index);
-extern void Ov002_AiPickTarget(int player, int policy, int filter);
+extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int, int, int));
 
-/* Clear each chosen ID, then process one stored copy per call in reverse order. */
+/* Lets the summoning player pick the listed materials, then takes one card off the field per call, in
+ * reverse order. Returns 1 when done. */
 int Ov002_ChooseExtraDeckSummonMaterials(void) {
-    int i, j, copyOrLocation, player, slot, card, location;
+    int i, j, copyOrLocation, player, slot, cardId, location;
     switch (SUMMON.phase) {
-    case 0:
+    case PHASE_PREPARE:
         SUMMON.part1 = 0;
         MATERIALS.required = 2;
         switch (SUMMON.card) {
@@ -99,74 +101,76 @@ int Ov002_ChooseExtraDeckSummonMaterials(void) {
             break;
         }
         MATERIALS.chosen = 0;
-        if (func_0202ecb0(SUMMON.card)) {
+        if (Card_IsInNeosGroup(SUMMON.card)) {
             Ov002_ShowPrompt(SUMMON.player, MSG_MONSTER_TO_DECK);
         } else {
             Ov002_ShowPrompt(SUMMON.player, 0x46);
         }
-        data_ov002_022cd238.phase++;
+        gOv002_Summon_Phase.phase++;
         return 0;
-    case 1:
+    case PHASE_ASK:
         if (PLAYER_TYPE[SUMMON.player] == COMPUTER_PLAYER) {
             Ov002_AiPickTarget(
-                    SUMMON.player, SUMMON.card, (int)Ov002_FilterExtraDeckSummonMaterial);
+                    SUMMON.player, SUMMON.card, Ov002_FilterExtraDeckSummonMaterial);
         } else {
-            func_ov002_02259204((int)Ov002_FilterExtraDeckSummonMaterial);
+            func_ov002_02259204(Ov002_FilterExtraDeckSummonMaterial);
         }
-        data_ov002_022cd238.phase++;
+        gOv002_Summon_Phase.phase++;
         return 0;
-    case 2:
+    case PHASE_PICK:
         if (Ov002_IsTargetPicked()) {
             player = DUEL.selectedPlayer;
             slot = DUEL.selectedArea + DUEL.selectedIndex;
-            card = Ov002_GetSlotCardId(player, slot);
+            cardId = Ov002_GetSlotCardId(player, slot);
             copyOrLocation = COPY(SLOT(player, slot).card);
             for (i = 0; i < MATERIALS.required; i++) {
-                if (card == MATERIALS.ids[i]) {
+                if (cardId == MATERIALS.ids[i]) {
                     MATERIALS.ids[i] = 0;
                 }
             }
-            /* Reload the count after clearing the matched ID. */
-            data_ov002_022ce640[(MATERIALS.start + *(volatile u32 *)&MATERIALS.chosen) & 0x7f] =
+            /* volatile: the count is loaded again after the loop, as in the original */
+            gOv002_ExtraTargets[(MATERIALS.nextExtraTarget + *(volatile u32 *)&MATERIALS.chosen) & 0x7f] =
                     copyOrLocation;
             MATERIALS.chosen++;
             if (MATERIALS.chosen < MATERIALS.required) {
-                data_ov002_022cd238.phase--;
+                gOv002_Summon_Phase.phase--;
             } else {
-                data_ov002_022cd238.phase++;
+                gOv002_Summon_Phase.phase++;
             }
             return 0;
         }
-        SUMMON.phase = 0;
+        SUMMON.phase = PHASE_PREPARE;
         return 0;
-    case 3:
+    case PHASE_REMOVE:
         if (MATERIALS.chosen == MATERIALS.required) {
+            /* sort the copies by area, on the first call only */
             for (i = 0; i < MATERIALS.required - 1; i++) {
-                location = Ov002_FindCard(MATERIALS.copies[(MATERIALS.start + i) & 0x7f]);
+                location = Ov002_FindCard(MATERIALS.extraTargets[(MATERIALS.nextExtraTarget + i) & 0x7f]);
                 for (j = 1; j < MATERIALS.required; j++) {
-                    copyOrLocation = Ov002_FindCard(MATERIALS.copies[(MATERIALS.start + j) & 0x7f]);
+                    copyOrLocation =
+                            Ov002_FindCard(MATERIALS.extraTargets[(MATERIALS.nextExtraTarget + j) & 0x7f]);
                     if ((u32)((u16)location >> 8 & 0xff) > (u32)((u16)copyOrLocation >> 8 & 0xff)) {
                         u16 swapCopy;
                         location = copyOrLocation;
-                        swapCopy = MATERIALS.copies[(MATERIALS.start + i) & 0x7f];
-                        MATERIALS.copies[(MATERIALS.start + i) & 0x7f] =
-                                MATERIALS.copies[(MATERIALS.start + j) & 0x7f];
-                        MATERIALS.copies[(MATERIALS.start + j) & 0x7f] = swapCopy;
+                        swapCopy = MATERIALS.extraTargets[(MATERIALS.nextExtraTarget + i) & 0x7f];
+                        MATERIALS.extraTargets[(MATERIALS.nextExtraTarget + i) & 0x7f] =
+                                MATERIALS.extraTargets[(MATERIALS.nextExtraTarget + j) & 0x7f];
+                        MATERIALS.extraTargets[(MATERIALS.nextExtraTarget + j) & 0x7f] = swapCopy;
                     }
                 }
             }
         }
         MATERIALS.chosen--;
-        copyOrLocation =
-                Ov002_FindCard(data_ov002_022ce640[(MATERIALS.start + MATERIALS.chosen) & 0x7f]);
+        copyOrLocation = Ov002_FindCard(
+                gOv002_ExtraTargets[(MATERIALS.nextExtraTarget + MATERIALS.chosen) & 0x7f]);
         slot = ((u16)copyOrLocation >> 8 & 0xff) + (u16)((u32)copyOrLocation >> 16);
         if (slot <= FIELD_SLOT) {
-            if (func_0202ecb0(SUMMON.card)) {
+            if (Card_IsInNeosGroup(SUMMON.card)) {
                 player = SUMMON.player;
                 MATERIAL_STEP.shuffleMask |= 1 << SLOT(player, slot).card.player;
-                func_ov002_021de958(player, slot, 0, 0);
+                Ov002_ReturnSlotToDeckByCardId(player, slot, 0, 0);
             } else {
-                func_ov002_021de4e4(SUMMON.player, slot, 0);
+                Ov002_RemoveOwnSlotFromPlay(SUMMON.player, slot, 0);
             }
         }
         if (MATERIALS.chosen == 0) {
@@ -176,7 +180,7 @@ int Ov002_ChooseExtraDeckSummonMaterials(void) {
                     Ov002_QueueDeckShuffle(player);
                 }
             }
-            data_ov002_022cd238.phase++;
+            gOv002_Summon_Phase.phase++;
         }
         return 0;
     }

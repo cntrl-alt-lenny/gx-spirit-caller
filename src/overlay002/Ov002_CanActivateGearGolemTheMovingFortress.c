@@ -9,10 +9,11 @@
  * gotcha 7: 2-arg pass-through forces pool addr to r2.
  */
 #include "game/ov002_duel.h"
+#include "game/ov002_effect.h"
 
-extern int Ov002_CanActivateOncePerTurn(void *effect, int arg);
+extern int Ov002_CanActivateOncePerTurn(Ov002Effect *effect, Ov002Effect *unusedContext);
 
-int Ov002_CanActivateGearGolemTheMovingFortress(void *self, int arg) {
-    if (data_ov002_022cf16c.phase != 2) return 0;
+int Ov002_CanActivateGearGolemTheMovingFortress(Ov002Effect *self, Ov002Effect *arg) {
+    if (gOv002_Duel.phase != 2) return 0;
     return Ov002_CanActivateOncePerTurn(self, arg);
 }

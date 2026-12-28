@@ -1,14 +1,14 @@
 #include "game/ov002_ai.h"
 
-extern const Ov002AiRule data_ov002_022c8ff0[];
-extern const Ov002AiRule data_ov002_022c9010[];
+extern const Ov002AiRule gOv002_AiBattleCards[];
+extern const Ov002AiRule gOv002_AiNoAttackCardRules[];
 extern int Ov002_AiTryActivateCard(int player, const Ov002AiRule *rule);
 
 int Ov002_AiTryBattleCards(int player, int willAttack) {
     unsigned int i;
     const Ov002AiRule *rule;
 
-    for (i = 0, rule = data_ov002_022c8ff0; i < 4; i++, rule++) {
+    for (i = 0, rule = gOv002_AiBattleCards; i < 4; i++, rule++) {
         if (Ov002_AiTryActivateCard(player, rule)) {
             return 1;
         }
@@ -19,7 +19,7 @@ int Ov002_AiTryBattleCards(int player, int willAttack) {
     {
         const Ov002AiRule *secondRule;
         unsigned int j;
-        for (j = 0, secondRule = data_ov002_022c9010; j < 5; j++, secondRule++) {
+        for (j = 0, secondRule = gOv002_AiNoAttackCardRules; j < 5; j++, secondRule++) {
             if (Ov002_AiTryActivateCard(player, secondRule)) {
                 return 1;
             }

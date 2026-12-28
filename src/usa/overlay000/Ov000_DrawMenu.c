@@ -5,6 +5,9 @@
 
 #include "../game/ov000_story.h"
 
+/* Each line of the menu has 32 x 2 tiles of its own: the heading first, then the choices. */
+#define LINE_BYTES (32 * 2 * TILE_SIZE)
+
 void Ov000_DrawMenu(char *heading, char *choices) {
     char buffer[64];
     char *line;
@@ -18,14 +21,16 @@ void Ov000_DrawMenu(char *heading, char *choices) {
     int tile;
 
     layout = &gOv000_MenuLayouts[gOv000_Story.window.size];
-    window = &data_ov000_021c74e4;
+    window = &gOv000_Story_Window;
+    /* Where the letters start, in bytes: 8 tiles after menuTiles, or after one tile if it is 0. */
     if (gOv000_Story.window.menuTiles) {
-        tiles = window->menuTiles + 0x100;
+        tiles = window->menuTiles + 8 * TILE_SIZE;
     } else {
-        tiles = 0x20;
+        tiles = TILE_SIZE;
     }
-    MIi_CpuClearFast(0, Layer_GetMap(LAYER_BG2), 0x800);
-    MIi_CpuClearFast(0, (void *)(tiles + (int)Layer_GetTiles(LAYER_BG2)), 0x2800);
+    MIi_CpuClearFast(0, Layer_GetMap(LAYER_BG2), MAP_SIZE);
+    MIi_CpuClearFast(0, (void *)(tiles + (int)Layer_GetTiles(LAYER_BG2)),
+                     (1 + MENU_LINES) * LINE_BYTES);
 
     if (heading != 0) {
         memory = (int)Layer_GetTiles(LAYER_BG2);
@@ -37,7 +42,7 @@ void Ov000_DrawMenu(char *heading, char *choices) {
         Text_WriteMap(&window->headingState, Layer_GetMap(LAYER_BG2), tiles >> 5, 13);
     }
     if (choices != 0) {
-        next = tiles + 32 * 2 * TILE_SIZE;
+        next = tiles + LINE_BYTES;
         address = next + (int)Layer_GetTiles(LAYER_BG2);
         STD_CopyString(window->choicesCopy, choices);
         i = 0;
@@ -57,7 +62,7 @@ void Ov000_DrawMenu(char *heading, char *choices) {
                     + ((layout->choices[i].x + 7) >> 3);
                 Text_WriteMap(&window->choiceState, map, tile, 13);
                 i++;
-                address += 32 * 2 * TILE_SIZE;
+                address += LINE_BYTES;
                 tile += 32 * 2;
             } while (i < window->size + 2);
         }

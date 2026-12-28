@@ -1,7 +1,7 @@
 #include "game/ov006_core.h"
 
-extern void func_0208f368(void);                /* begins to load extended palettes */
-extern void func_0208f2a8(void);                /* ends it */
+extern void Vram_BeginSubBgPaletteLoad(void);                /* begins to load extended palettes */
+extern void Vram_EndSubBgPaletteLoad(void);                /* ends it */
 
 #define TILE_SIZE_256 (2 * TILE_SIZE)           /* with 256 colours */
 enum { CARD_WIDTH = 24, CARD_HEIGHT = 32, FILE_SIZE = 32, FILE_LEFT = 2 };
@@ -19,9 +19,9 @@ int Ov006_DrawDraggedCard(Drag *drag) {
     file = Card_LoadSmallPicture(0);
     colours = GraphicsFile_GetPalette(file);
     DC_FlushRange(colours, EXTENDED_PALETTE_SIZE);
-    func_0208f368();
+    Vram_BeginSubBgPaletteLoad();
     GXS_LoadBGExtPltt(colours, 0x4400, EXTENDED_PALETTE_SIZE);      /* slot 2, palette 2 */
-    func_0208f2a8();
+    Vram_EndSubBgPaletteLoad();
     Task_InvokeLocked(file);
     file = Card_LoadSmallPicture(drag->card);
     picture = (int)GraphicsFile_GetSpriteTiles(file);

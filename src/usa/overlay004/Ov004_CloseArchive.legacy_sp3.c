@@ -3,9 +3,12 @@
 
 extern const char gOv004_RomRoot[];
 
-extern int FS_UnloadArchiveTables(Archive *self);
-extern int FS_UnloadArchive(Archive *dev);
-extern void FS_ReleaseArchiveName(Archive *archive);
+struct FSArchive;
+extern void *FS_UnloadArchiveTables(struct FSArchive *self);
+struct FSArchive;
+extern int FS_UnloadArchive(struct FSArchive *archive);
+struct FSArchive;
+extern void FS_ReleaseArchiveName(struct FSArchive *archive);
 extern int FS_ChangeDir(const char *name);
 
 /* Unloads the program's archive and goes back to the root of the card. */

@@ -5,16 +5,13 @@
 
 #include <nitro/os_irq.h>
 
-typedef struct {
-    int f_0;
-    unsigned short f_4;
-} handle_t;
+#include <nitro/os_lock.h>
 
 extern int OS_DisableInterrupts_IrqAndFiq(void);
 extern void OS_RestoreInterrupts_IrqAndFiq(int state);
 
-int OSi_DoUnlockByWord(int lockId, handle_t *lock, void (*callback)(void), int a3) {
-    if (lockId != lock->f_4) {
+int OSi_DoUnlockByWord(int lockId, OSLockWord *lock, void (*callback)(void), int a3) {
+    if (lockId != lock->owner) {
         return -2;
     }
     int saved;
@@ -24,11 +21,11 @@ int OSi_DoUnlockByWord(int lockId, handle_t *lock, void (*callback)(void), int a
     } else {
         saved = OS_DisableIrq();
     }
-    lock->f_4 = 0;
+    lock->owner = 0;
     if (callback != 0) {
         callback();
     }
-    lock->f_0 = 0;
+    lock->word = 0;
     if (a3 != 0) {
         OS_RestoreInterrupts_IrqAndFiq(saved);
     } else {

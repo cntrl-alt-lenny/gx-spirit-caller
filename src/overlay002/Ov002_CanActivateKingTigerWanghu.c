@@ -13,9 +13,9 @@ extern int Ov002_GetSlotAttack(int a, int b);
 int Ov002_CanActivateKingTigerWanghu(struct Self *self) {
     int player = self->player;
     int slot = self->slot;
-    if (data_ov002_022cf16c.players[player & 1].slots[slot].card.id == 0)
+    if (gOv002_Duel.players[player & 1].slots[slot].card.id == 0)
         return 0;
-    if (data_ov002_022cf16c.players[player & 1].slots[slot].active == 0)
+    if (gOv002_Duel.players[player & 1].slots[slot].active == 0)
         return 0;
     return Ov002_GetSlotAttack(player, slot) <= 0x578;
 }

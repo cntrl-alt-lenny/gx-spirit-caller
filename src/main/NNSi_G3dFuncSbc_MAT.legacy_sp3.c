@@ -1,31 +1,24 @@
+#include "game/library_objects.h"
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-typedef struct Obj {
-    u8 *pc;
-    int pad4;
-    u32 flags;
-    char padc[0xa1];
-    u8 id;
-    char padae[0x2a];
-    u8 *data;
-} Obj;
 
-extern void (*data_021021f0[])(Obj *, int, u8 *, int);
+extern void (*gG3dMaterialFuncs[])(G3dRenderState *, int, u8 *, int);
 
-void NNSi_G3dFuncSbc_MAT(Obj *o, int arg) {
+void NNSi_G3dFuncSbc_MAT(G3dRenderState *o, int arg) {
     u32 flags = o->flags;
     if (!(flags & 0x200)) {
         int id = o->pc[1];
-        if ((flags & 1) || !(flags & 8) || id != o->id) {
-            u8 *data = o->data;
+        if ((flags & 1) || !(flags & 8) || id != o->material) {
+            u8 *data = o->materials;
             u8 *base = data + 4;
             u32 off = *(u16 *)(data + 0xa);
             u8 *entry = base + off;
             u32 stride = *(u16 *)entry;
             u32 target = *(u32 *)(entry + stride * id + 4);
             u8 *p = data + target;
-            data_021021f0[*(u16 *)p](o, arg, p, id);
+            gG3dMaterialFuncs[*(u16 *)p](o, arg, p, id);
         }
     }
     o->pc += 2;

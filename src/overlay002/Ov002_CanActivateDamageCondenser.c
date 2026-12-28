@@ -15,18 +15,19 @@ struct Self0220c320 {
     unsigned int rest14 : 10;
 };
 
-extern int Ov002_CanActivateWithDiscardCost(struct Self0220c320 *effect, int arg1);
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(struct Self0220c320 *effect, int arg1);
+extern int Ov002_CanActivateWithDiscardCost(struct Self0220c320 *effect, struct Ov002Effect *arg1);
+struct Ov002Effect;
+extern int Ov002_CanActivateSpecialSummonWithFreeZone(struct Ov002Effect *effect, struct Ov002Effect *unusedContext);
 
-int Ov002_CanActivateDamageCondenser(struct Self0220c320 *self, int arg1) {
+int Ov002_CanActivateDamageCondenser(struct Self0220c320 *self, void *arg1) {
     if (self->type6 == 0xf) {
         if (self->side14 != self->b0)
             return 0;
-        if (Ov002_CanActivateSpecialSummonWithFreeZone(self, arg1) == 0)
+        if (Ov002_CanActivateSpecialSummonWithFreeZone((struct Ov002Effect *)self, arg1) == 0)
             return 0;
         if (Ov002_CanActivateWithDiscardCost(self, arg1) == 0)
             return 0;
-        return data_ov002_022cf16c.players[self->b0 & 1].deckCount != 0;
+        return gOv002_Duel.players[self->b0 & 1].deckCount != 0;
     }
     return 0;
 }

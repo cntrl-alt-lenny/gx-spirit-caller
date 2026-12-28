@@ -1,4 +1,5 @@
 extern struct { char _pad[0xd0]; unsigned int f_d0; } data_ov002_022d008c;
+struct Ov002Effect;
 extern int Ov002_ResolveRedirectEffectTarget(void *effect, void *previous);
 extern int Ov002_ResolveRedirectAttackToStoredTarget(void *effect, void *b);
 
@@ -11,7 +12,7 @@ struct S {
     unsigned short f_a;
 };
 
-int Ov002_ResolveShift(struct S *a, void *b) {
+int Ov002_ResolveShift(struct S *a, struct Ov002Effect *b) {
     unsigned int v;
     if (a->f_4_2) {
         return 0;

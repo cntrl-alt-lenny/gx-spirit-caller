@@ -10,7 +10,7 @@ int Ov002_GoesToGrave(int arg0) {
         return 0;
     }
     if (flags & 2) {
-        Ov002CardRecord *p = &data_ov002_022cf16c.records[arg0];
+        Ov002CardRecord *p = &gOv002_Duel.records[arg0];
         int id = p->id;
         if (Card_IsMonster(id) != 0) {
             return 0;

@@ -1,5 +1,5 @@
-#include "game/ov002_effect_steps.h"
+#include "game/ov002_field.h"
 
 int Ov002_CanActivateWithBothDecksNonempty(void) {
-    return *(int *)(((char *)&DUEL) + 16) != 0 && *(int *)(((char *)&DUEL) + 2168) != 0;
+    return DUEL.players[0].deckCount != 0 && DUEL.players[1].deckCount != 0;
 }

@@ -1,7 +1,10 @@
-/* Ov002_CanActivateTaunt: 0 unless the active player is arg0's opponent; then 1 iff
- * the phase (d008c+3320) is 2. */
-#include "ov002_core.h"
-int Ov002_CanActivateTaunt(struct Ov002Self *arg0) {
-    if (*(int *)(data_ov002_022d008c + 3308) != 1 - arg0->b0) return 0;
-    return *(int *)(data_ov002_022d008c + 3320) == 2;
+#include "../game/ov002_chain.h"
+#include "../game/ov002_turn.h"
+
+/* In the first Main Phase of the other player's turn. */
+int Ov002_CanActivateTaunt(Ov002Effect *effect) {
+    if (TURN.turnPlayer != 1 - effect->player) {
+        return 0;
+    }
+    return TURN.phase == MAIN_PHASE_1;
 }

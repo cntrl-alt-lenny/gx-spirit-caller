@@ -143,7 +143,7 @@ typedef struct {
     u32 unk15 : 1;
     u32 unk16 : 1;
     u32 unk17 : 1;
-    u32 otherPlayer : 1;
+    u32 sourcePlayer : 1;           /* whose card or effect did it; can be the controller too */
     u32 destination : 4;
     u32 pad23 : 9;
 } DestructionEvent;
@@ -153,17 +153,17 @@ extern Ov002Battle gOv002_Battle;
 /* These interior labels keep the original indexed loads and address literals. */
 extern Ov002BattleCard gOv002_BattleSides[];
 extern AttackSnapshot gOv002_AttackSnapshot;
-extern char data_ov002_022cf0c4[]; /* First slot's active halfword. */
-extern char data_ov002_022cf0c6[]; /* Chain head. */
-extern char data_ov002_022cf0cc[]; /* Flags. */
+extern char gOv002_Duel_SlotActive[]; /* First slot's active halfword. */
+extern char gOv002_SlotEffectChains[]; /* Chain head. */
+extern char gOv002_Duel_SlotFlags[]; /* Flags. */
 
 #define PLAYER_OFFSET(p) (((p) & 1) * (int)sizeof(Ov002Player))
 #define SLOT_OFFSET(s) ((s) * (int)sizeof(Ov002Slot))
-#define ACTIVE(row, slot) (*(u16 *)(data_ov002_022cf0c4 + (row) + SLOT_OFFSET(slot)))
-#define CHAIN(row, slot) (*(u16 *)(data_ov002_022cf0c6 + (row) + SLOT_OFFSET(slot)))
-#define FLAGS(row, slot) (*(u32 *)(data_ov002_022cf0cc + (row) + SLOT_OFFSET(slot)))
+#define ACTIVE(row, slot) (*(u16 *)(gOv002_Duel_SlotActive + (row) + SLOT_OFFSET(slot)))
+#define CHAIN(row, slot) (*(u16 *)(gOv002_SlotEffectChains + (row) + SLOT_OFFSET(slot)))
+#define FLAGS(row, slot) (*(u32 *)(gOv002_Duel_SlotFlags + (row) + SLOT_OFFSET(slot)))
 
-extern int data_ov002_022cd664[];
+extern int gOv002_PlayerTypes[];
 
 void Ov002_SaveAttackChoices(AttackSnapshot *snapshot);
 

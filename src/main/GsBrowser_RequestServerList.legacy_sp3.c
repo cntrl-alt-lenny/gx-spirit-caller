@@ -1,42 +1,48 @@
 #include <runtime/stdio.h>
 
-typedef struct {
-    char pad0[0x2c];
-    unsigned char arr[0x14];
-    int count;
-} T_02067b8c;
-extern void func_02067b8c(T_02067b8c *p, unsigned char value);
-extern void func_02055324(unsigned int p);
-extern int func_02068d0c(char *p);
-extern int GsServerList_SendListRequest(void *p, const char *s, const char *t, int flags,
-        int extra);
-extern int func_020aaddc(const char *s);
-extern const char *data_02101928[];
-extern const char data_02101d80[];
+#include "game/server_browser.h"
 
-int GsBrowser_RequestServerList(char *self, int async, int value, unsigned char *items, int count, const char *text, int flags, int arg) {
-    char buffer[0x100] = {0};
-    int used = 0;
+#define KEY_LIST_SIZE 0x100
+
+extern char gGsBrowserKeyFormat[];    /* "\%s" */
+
+/* Asks the list server for the servers. `keys` are numbers of key names. Unless `async`, returns
+ * only when the list is in and no query is left active, or after an error. */
+int GsBrowser_RequestServerList(GsBrowser *browser, int async, int disconnectOnComplete,
+                                unsigned char *keys, int numKeys, const char *filter,
+                                int options, int maxServers) {
+    char keyList[KEY_LIST_SIZE] = {0};
+    int length = 0;
     int i = 0;
     int result;
-    *(int *)(self + 0x620) = value;
-    *(int *)(self + 0x40) = 0;
-    for (; i < count; i++) {
-        const char *s = data_02101928[items[i]];
-        if (used + func_020aaddc(s) + 1 >= 0x100) break;
-        used += sprintf(buffer + used, data_02101d80, s);
-        func_02067b8c((T_02067b8c *)self, items[i]);
+
+    browser->disconnectOnComplete = disconnectOnComplete;
+    browser->engine.numRequestedKeys = 0;
+    for (; i < numKeys; i++) {
+        const char *name = gGsKeyNames[keys[i]];
+
+        if (length + func_020aaddc(name) + 1 >= KEY_LIST_SIZE) {
+            break;
+        }
+        length += sprintf(keyList + length, gGsBrowserKeyFormat, name);
+        GsQuery_AddRequestedKey(&browser->engine, keys[i]);
     }
-    result = GsServerList_SendListRequest(self + 0x4c, buffer, text, flags, arg);
-    if (result != 0) return result;
-    if (async != 0) return result;
+    result = GsServerList_SendListRequest(&browser->list, keyList, (char *)filter, options,
+                                          maxServers);
+    if (result != 0) {
+        return result;
+    }
+    if (async != 0) {
+        return result;
+    }
     {
         int status = result;
-        while (*(int *)(self + 0x4c) == 3 || (*(int *)(self + 0x10) > 0 && status == 0)) {
-            func_02055324(10);
-            status = func_02068d0c(self);
+
+        while (browser->list.state == GS_LIST_RECEIVING
+               || (browser->engine.active.count > 0 && status == 0)) {
+            Gs_Sleep(10);
+            status = GsBrowser_UpdateBrowser(browser);
         }
         return status;
     }
 }
-

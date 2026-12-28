@@ -1,37 +1,39 @@
-#include "game/ov002_areas.h"
+#include "../game/ov002_effect_steps.h"
 
-typedef unsigned int u32;
-typedef int s32;
-struct Input { unsigned short card; unsigned short player:1; unsigned short rest:15; };
-extern struct { char pad[0x5a8]; int state; } data_ov002_022ce1a8;
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov002_GetSlotEffectValue(int player, int slot, int effectId);
-extern s32 Ov002_FindInHand(u32 a, u32 b);
-extern void Ov002_QueueUpdateEffectNodeToClear(int arg0, int arg1, int unused2, int unused3);
-extern void Ov002_DiscardHandCard(int arg0, int arg1, int arg2);
+extern int Ov002_FindInHand(u32 player, u32 copy);
+extern void Ov002_QueueUpdateEffectNodeToClear(int player, int slot, int effectId, int value);
+extern void Ov002_DiscardHandCard(int player, int handIndex, int opposing);
 extern int Ov002_QueueDrawCards(int player, int count, int reason);
-extern void func_ov002_021e2a4c(void);
-extern void func_ov002_021e2b6c(void);
-int Ov002_ResolveHirosShadowScout(struct Input *p) {
-    int card, idx, result;
-    switch (data_ov002_022ce1a8.state) {
-    case 0x80:
-        Ov002_QueueDrawCards(1-p->player, 3, p->card);
+extern void Ov002_BeginEventGroup(void);
+extern void Ov002_EndEventGroup(void);
+
+/* The other player draws three cards. Effects under this card's id on that player then hold the
+ * copies to discard: one is discarded, and its effect cleared, at each call. */
+int Ov002_ResolveHirosShadowScout(Ov002Effect *effect) {
+    int copy, handIndex, marked;
+
+    switch (EFFECTS.resolveResult) {
+    case RESOLVE_BEGIN:
+        Ov002_QueueDrawCards(1 - effect->player, 3, effect->id);
         return 0x7f;
     case 0x7f:
-        result = Ov002_SlotHasEffect(1-p->player, PLAYER_EFFECTS, p->card);
-        if (!result) return 0;
-        func_ov002_021e2a4c();
+        marked = Ov002_SlotHasEffect(1 - effect->player, PLAYER_EFFECTS, effect->id);
+        if (!marked) {
+            return 0;
+        }
+        Ov002_BeginEventGroup();
         return 0x7e;
     case 0x7e:
-        card = Ov002_GetSlotEffectValue(1-p->player, PLAYER_EFFECTS, p->card);
-        idx = Ov002_FindInHand(1-p->player, card);
-        if (card > 0 && idx >= 0) {
-            Ov002_DiscardHandCard((1-p->player), idx, 1);
-            Ov002_QueueUpdateEffectNodeToClear(1-p->player, PLAYER_EFFECTS, p->card, card);
+        copy = Ov002_GetSlotEffectValue(1 - effect->player, PLAYER_EFFECTS, effect->id);
+        handIndex = Ov002_FindInHand(1 - effect->player, copy);
+        if (copy > 0 && handIndex >= 0) {
+            Ov002_DiscardHandCard(1 - effect->player, handIndex, 1);
+            Ov002_QueueUpdateEffectNodeToClear(1 - effect->player, PLAYER_EFFECTS, effect->id,
+                    copy);
             return 0x7e;
         }
-        func_ov002_021e2b6c();
+        Ov002_EndEventGroup();
         return 0;
     }
     return 0;

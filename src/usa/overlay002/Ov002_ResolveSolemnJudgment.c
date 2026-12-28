@@ -1,36 +1,24 @@
-#include "ov002_core.h"
+#include "../game/ov002_chain.h"
 
-struct Self02216e9cArg {
-    char _pad[2];
-    u16 b0 : 1;
-    u16 idx5 : 5;
-    u16 _rest2 : 10;
-    u16 _fbit0 : 1;
-    u16 bit1 : 1;
-    u16 bit2 : 1;
-    u16 bit3 : 1;
-    u16 _pad45 : 2;
-    u16 val9 : 9;
-    u16 _pad15 : 1;
-};
+extern void Ov002_DisableSlotCopyAndShowNegation(int player, int area, int copy);
+extern int Ov002_DestroyNegatedSlot(Ov002Effect *effect, int player, int slot);
+extern int Ov002_ResolveNegateAndDestroySummon(Ov002Effect *effect);
 
-extern void func_ov002_021d8814(int player, int area, int copy);
-extern int func_ov002_021de4a8(int arg0, int arg1, int arg2);
-
-int Ov002_ResolveSolemnJudgment(int arg0, struct Self02216e9cArg *self) {
-    if (self == 0) {
+/* Stops the previous link of the chain or, without one, a summon. */
+int Ov002_ResolveSolemnJudgment(Ov002Effect *effect, Ov002Effect *previous) {
+    if (previous == 0) {
         goto null_case;
     }
-    func_ov002_021d8814(self->b0, self->idx5, self->val9);
+    Ov002_DisableSlotCopyAndShowNegation(previous->player, previous->slot, previous->copy);
 
-    self->bit1 = 1;
-    self->bit2 = self->bit1;
-    self->bit3 = self->bit2;
+    previous->activationNegated = 1;
+    previous->effectNegated = previous->activationNegated;
+    previous->sendToGrave = previous->effectNegated;
 
-    func_ov002_021de4a8(arg0, self->b0, self->idx5);
+    Ov002_DestroyNegatedSlot(effect, previous->player, previous->slot);
     goto ret0;
 null_case:
-    return Ov002_ResolveNegateAndDestroySummon((void *)arg0);
+    return Ov002_ResolveNegateAndDestroySummon(effect);
 ret0:
     return 0;
 }

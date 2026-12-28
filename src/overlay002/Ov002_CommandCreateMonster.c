@@ -1,7 +1,7 @@
 #include "game/ov002_command.h"
 #include "game/card_ids.h"
 
-extern int Ov002_TakeNextCardIndex(int bit0);
+extern int Ov002_TakeNextCardIndex(int player);
 extern void Ov002_InitMonsterSlot(
         int player, int slot, const Ov002CardWord *card, int value, int active);
 extern int Ov002_StartScreenCommand(int command, int args, int b, int c);

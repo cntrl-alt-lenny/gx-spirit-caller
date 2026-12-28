@@ -4,23 +4,23 @@ struct State { char pad[0xd40]; u32 counter; };
 extern struct State data_ov002_022d016c;
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern void Ov002_QueueSetSlotFlag(int player,int slot,int bit,int enabled);
-extern int Ov002_DestroySlotByCardId(int a,int b,int c,int d);
+extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
 extern void Ov002_QueueRemoveSlotEffect(int player,int slot,int effect,int all);
-extern void Ov002_QueueUpdateEffectNodeToClear(int a,int b,int c,int d);
+extern void Ov002_QueueUpdateEffectNodeToClear(int player, int slot, int effectId, int value);
 extern void Ov002_QueueSetSlotCounter(int player,int slot,int value);
 extern void Ov002_RemoveLinksToSlot(int lo,int hi);
 extern void Ov002_DestroyLinkedSlotsByKind(int player,int b,int c);
 extern void Ov002_RefreshProhibitionExceptions(int player,int slot);
 extern int Card_GetMaxCounters(int card);
-extern int func_020312a0(int x);
+extern int Card_HasUncappedCounters(int x);
 extern void func_ov002_021d91e0(int a,int b,int c);
 extern void func_ov002_021d93e0(int a,int b,int c);
 void Ov002_SetSlotEffectsDisabled(int a,int b,int c) {
     int id;
-    if (c == ((data_ov002_022cf16c.players[a & 1].slots[b].flags >> 6) & 1)) return;
+    if (c == ((gOv002_Duel.players[a & 1].slots[b].flags >> 6) & 1)) return;
     id = Ov002_GetSlotCardId(a,b);
     Ov002_QueueSetSlotFlag(a,b,6,c);
-    if (data_ov002_022cf16c.players[a & 1].slots[b].active == 0) return;
+    if (gOv002_Duel.players[a & 1].slots[b].active == 0) return;
     if (b <= 4) {
         if (c != 0) {
             switch (id) {
@@ -66,10 +66,10 @@ void Ov002_SetSlotEffectsDisabled(int a,int b,int c) {
     }
     if (c != 0) {
         if (Card_GetMaxCounters(id) != 0) {
-            int v = data_ov002_022cf16c.players[a & 1].slots[b].counter;
+            int v = gOv002_Duel.players[a & 1].slots[b].counter;
             if (v != 0) func_ov002_021d91e0(a,b,-v);
-        } else if (func_020312a0(id) != 0) {
-            int v = data_ov002_022cf16c.players[a & 1].slots[b].counter;
+        } else if (Card_HasUncappedCounters(id) != 0) {
+            int v = gOv002_Duel.players[a & 1].slots[b].counter;
             if (v != 0) func_ov002_021d93e0(a,b,-v);
         }
     }

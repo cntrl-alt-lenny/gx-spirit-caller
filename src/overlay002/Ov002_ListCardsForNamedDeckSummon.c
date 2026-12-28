@@ -1,7 +1,7 @@
 #include "game/ov002_effect_steps.h"
 
 extern int Card_HasSameName(int first, int second);
-extern int func_ov002_021ca3f0(int, int);
+extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
 
 void Ov002_ListCardsForNamedDeckSummon(int player, int effectId, int unusedFilter) {
     unsigned i;
@@ -23,7 +23,7 @@ void Ov002_ListCardsForNamedDeckSummon(int player, int effectId, int unusedFilte
     p = DUEL.players[player & 1].deck;
     do {
         int id = p->id;
-        if (Card_HasSameName(id, target) != 0 && func_ov002_021ca3f0(player, id) != 0) {
+        if (Card_HasSameName(id, target) != 0 && Ov002_IsSummonTypeAndAttributeAllowed(player, id) != 0) {
             Ov002_AddToCardList(player, DECK, i);
         }
         i++;

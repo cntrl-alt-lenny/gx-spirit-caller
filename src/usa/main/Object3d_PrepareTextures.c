@@ -29,12 +29,14 @@ typedef struct {
     int mask2;
 } Arg;
 
+struct Object3d;
 extern Node_0200fb18 *TextureVram_FindReusableTexture(Query_0200fb18 *query);
 extern Node_0200fd1c *TextureVram_FindReusablePalette(Query_0200fd1c *query);
 extern int TextureVram_AcquireBlock(void *item, void *node, int kind, int locked, int skip);
 extern int TextureVram_QueueUpload(void *item, Arg *arg, int kind, int flag);
 
-int Object3d_PrepareTextures(Arg *arg) {
+int Object3d_PrepareTextures(struct Object3d *object) {
+    Arg *arg = (Arg *)object; /* the members this file reads */
     int i;
     Item *item;
 

@@ -6,10 +6,12 @@
  *   pop
  */
 
-extern int func_ov002_021f5fac(void *effect);
-extern int Ov002_StartPayLifePoints(void *effect, void *arg1);
+#include "../game/ov002_effect.h"
 
-int Ov002_StartDarkMagicCurtain(void *self, void *arg1) {
-    func_ov002_021f5fac(self);
-    return Ov002_StartPayLifePoints(self, arg1);
+extern int func_ov002_021f5fac(Ov002Effect *effect);
+extern int Ov002_StartPayLifePoints(Ov002Effect *effect, Ov002Effect *unusedPrevious);
+
+int Ov002_StartDarkMagicCurtain(Ov002Effect *effect, Ov002Effect *previous) {
+    func_ov002_021f5fac(effect);
+    return Ov002_StartPayLifePoints(effect, previous);
 }

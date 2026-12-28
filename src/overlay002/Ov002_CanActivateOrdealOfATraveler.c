@@ -10,9 +10,10 @@ struct F02204ef0_Self {
 };
 
 extern int Ov002_CountHandExceptSource(struct F02204ef0_Self *self, int bit);
-extern int Ov002_CanActivateOnOpposingAttack(struct F02204ef0_Self *effect, void *arg1);
+struct Ov002Effect;
+extern int Ov002_CanActivateOnOpposingAttack(struct F02204ef0_Self *effect, struct Ov002Effect *arg1);
 
-int Ov002_CanActivateOrdealOfATraveler(struct F02204ef0_Self *self, void *arg1) {
+int Ov002_CanActivateOrdealOfATraveler(struct F02204ef0_Self *self, struct Ov002Effect *arg1) {
     if (Ov002_CountHandExceptSource(self, self->f2.bit0) == 0) return 0;
     return Ov002_CanActivateOnOpposingAttack(self, arg1);
 }

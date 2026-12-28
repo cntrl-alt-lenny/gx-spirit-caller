@@ -5,9 +5,9 @@ typedef struct {
     volatile unsigned short running;
 } State;
 
-extern State data_021a8394;
+extern State gTpWork;
 
 void TP_WaitBusy(int mask) {
-    while (data_021a8394.running & mask) {
+    while (gTpWork.running & mask) {
     }
 }

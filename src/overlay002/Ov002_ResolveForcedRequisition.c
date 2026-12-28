@@ -1,32 +1,26 @@
-#include "game/ov002_duel.h"
-
-struct Input {
-    unsigned short value;
-    unsigned short side : 1;
-    unsigned short field : 5;
-    unsigned short rest : 10;
-};
-extern unsigned char data_ov002_022ce288[];
+#include "game/ov002_effect_steps.h"
 
 extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
 extern void Ov002_RequestDiscard(int player, int count, int monstersOnly, int opposingEffect);
-int Ov002_ResolveForcedRequisition(struct Input *p) {
-    switch (*(int *)(data_ov002_022ce288 + 0x5a8)) {
-    case 0x80:
-        Ov002_QueueSetSlotFlag(p->side, p->field, 5, 0);
+
+/* Ov002_TriggerForcedRequisition sets flag 5 and clears the counter at the first trigger, then adds
+ * one for each further trigger. The other player discards counter + 1 cards, or the whole hand. */
+int Ov002_ResolveForcedRequisition(Ov002Effect *effect) {
+    switch (EFFECTS.resolveResult) {
+    case RESOLVE_BEGIN:
+        Ov002_QueueSetSlotFlag(effect->player, effect->slot, 5, 0);
         return 0x7f;
     case 0x7f: {
-        unsigned int limit;
-        unsigned int value;
-        int other;
-        other = 1 - p->side;
+        u32 handCount;
+        u32 discards;
+        int other = 1 - effect->player;
 
-        limit = data_ov002_022cf16c.players[other & 1].handCount;
-        value = data_ov002_022cf16c.players[p->side & 1].slots[p->field].counter + 1;
-
-        Ov002_RequestDiscard(other, value < limit ? value : limit, 0, 1);
+        handCount = DUEL.players[other & 1].handCount;
+        discards = SLOT(effect->player, effect->slot).counter + 1;
+        Ov002_RequestDiscard(other, discards < handCount ? discards : handCount, 0, 1);
         return 0;
     }
-    default: return 0;
+    default:
+        return 0;
     }
 }

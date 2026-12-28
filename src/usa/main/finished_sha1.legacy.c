@@ -1,27 +1,31 @@
+/* The SHA-1 half of a Finished message. The label names its sender: us when `fromPeer` is 0, the
+ * peer when it is 1. Uses up the handshake digest. */
 #include <nitro/cps_hash.h>
 #include <nitro/mi.h>
 
-extern char data_02101e38[];
-extern char data_02101e40[];
+#include "../game/cps.h"
 
-void finished_sha1(void *self, void *output, int a2) {
-    char local[0x28];
-    unsigned char b = *(unsigned char *)((char *)self + 0x454);
-    char *p = (char *)self + 0x2ec;
+extern char gSslServerFinishedLabel[]; /* "SRVR" */
+extern char gSslClientSenderTag[]; /* "CLNT" */
 
-    if ((b ^ a2) != 0) {
-        CPSi_sha1_calc(p, data_02101e38, 4);
+void finished_sha1(CpsSsl *ssl, u8 *digest, int fromPeer) {
+    u8 pad[0x28];
+    u8 isServer = ssl->isServer;
+    CpsSha1 *sha1 = &ssl->handshakeSha1;
+
+    if ((isServer ^ fromPeer) != 0) {
+        CPSi_sha1_calc(sha1, gSslServerFinishedLabel, 4);
     } else {
-        CPSi_sha1_calc(p, data_02101e40, 4);
+        CPSi_sha1_calc(sha1, gSslClientSenderTag, 4);
     }
-    CPSi_sha1_calc(p, self, 0x30);
-    MI_CpuFill8(local, 0x36, 0x28);
-    CPSi_sha1_calc(p, local, 0x28);
-    CPSi_sha1_result(p, output);
-    CPSi_sha1_init(p);
-    CPSi_sha1_calc(p, self, 0x30);
-    MI_CpuFill8(local, 0x5c, 0x28);
-    CPSi_sha1_calc(p, local, 0x28);
-    CPSi_sha1_calc(p, output, 0x14);
-    CPSi_sha1_result(p, output);
+    CPSi_sha1_calc(sha1, ssl->masterSecret, CPS_SSL_SECRET_SIZE);
+    MI_CpuFill8(pad, 0x36, 0x28);
+    CPSi_sha1_calc(sha1, pad, 0x28);
+    CPSi_sha1_result(sha1, digest);
+    CPSi_sha1_init(sha1);
+    CPSi_sha1_calc(sha1, ssl->masterSecret, CPS_SSL_SECRET_SIZE);
+    MI_CpuFill8(pad, 0x5c, 0x28);
+    CPSi_sha1_calc(sha1, pad, 0x28);
+    CPSi_sha1_calc(sha1, digest, CPS_SHA1_SIZE);
+    CPSi_sha1_result(sha1, digest);
 }

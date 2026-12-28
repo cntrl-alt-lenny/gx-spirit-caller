@@ -1,42 +1,42 @@
 #include <runtime/string.h>
 
-extern int data_02101354;
+extern int gGsDataSocket;
 extern int data_0219e51c;
-extern signed char *data_0219e514;
-extern int data_0219e524;
-extern int data_0219e510;
+extern signed char *gGsDataReceiveBuffer;
+extern int gGsDataReceiveCapacity;
+extern int gGsDataReceivedLength;
 extern void *GsMem_ResizeBlock(void *p, int size);
-extern int func_02054d4c(int, signed char *, int, int);
-extern int func_02060728(char *cur, int remaining);
-extern int func_02060c90(int);
-extern void func_02060f50(void);
+extern int Gs_ReceiveBuffer(int socket, void *buffer, int size, int flags);
+extern int GsData_ProcessReplies(char *cur, int remaining);
+extern int GsData_IsSocketReadable(int);
+extern void GsData_CloseConnection(void);
 
 int GsData_ReceiveReplies(void) {
     int n;
     int used;
-    if (data_02101354 == -1) return 0;
+    if (gGsDataSocket == -1) return 0;
     if (data_0219e51c != 5) return 0;
-    while (func_02060c90(data_02101354)) {
-        if (data_0219e524 - data_0219e510 < 128) {
-            if (data_0219e524 < 256) data_0219e524 = 256;
-            else data_0219e524 *= 2;
-            data_0219e514 = GsMem_ResizeBlock(data_0219e514, data_0219e524 + 1);
-            if (data_0219e514 == 0) return 0;
+    while (GsData_IsSocketReadable(gGsDataSocket)) {
+        if (gGsDataReceiveCapacity - gGsDataReceivedLength < 128) {
+            if (gGsDataReceiveCapacity < 256) gGsDataReceiveCapacity = 256;
+            else gGsDataReceiveCapacity *= 2;
+            gGsDataReceiveBuffer = GsMem_ResizeBlock(gGsDataReceiveBuffer, gGsDataReceiveCapacity + 1);
+            if (gGsDataReceiveBuffer == 0) return 0;
         }
-        n = data_0219e510;
-        n = func_02054d4c(data_02101354, data_0219e514 + n, data_0219e524 - n, 0);
+        n = gGsDataReceivedLength;
+        n = Gs_ReceiveBuffer(gGsDataSocket, gGsDataReceiveBuffer + n, gGsDataReceiveCapacity - n, 0);
         if (n <= 0) {
-            func_02060f50();
+            GsData_CloseConnection();
             return 0;
         }
-        data_0219e510 += n;
-        data_0219e514[data_0219e510] = 0;
-        used = func_02060728((char *)data_0219e514, data_0219e510);
-        if (used == data_0219e510) data_0219e510 = 0;
+        gGsDataReceivedLength += n;
+        gGsDataReceiveBuffer[gGsDataReceivedLength] = 0;
+        used = GsData_ProcessReplies((char *)gGsDataReceiveBuffer, gGsDataReceivedLength);
+        if (used == gGsDataReceivedLength) gGsDataReceivedLength = 0;
         else {
-            memmove(data_0219e514, data_0219e514 + used, data_0219e510 - used);
-            data_0219e510 -= used;
+            memmove(gGsDataReceiveBuffer, gGsDataReceiveBuffer + used, gGsDataReceivedLength - used);
+            gGsDataReceivedLength -= used;
         }
     }
-    return data_02101354 != -1;
+    return gGsDataSocket != -1;
 }

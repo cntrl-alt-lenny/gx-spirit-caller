@@ -1,24 +1,47 @@
 #include "../game/ov002_command.h"
 #include "../game/ov002_battle.h"
+#include "../game/ov002_prompt.h"
+#include "../game/ov002_records.h"
+#include "../game/ov002_turn.h"
 #include "game/card_ids.h"
 
-extern struct {
-    int unk0, player;
-} data_ov002_022cd65c;
+enum { LIFE_EFFECT_DAMAGE = 0, LIFE_BATTLE_DAMAGE = 1, LIFE_COST = 2 };
+
+/* This number is not handled by Ov002_StartScreenCommand. */
+enum { UNUSED_SCREEN = 73 };
+
+/* Records of the local player. Damage is the full amount dealt to the other player, even above the life
+ * points left. */
+enum {
+    RECORD_MAX_EFFECT_DAMAGE = 1,
+    RECORD_EFFECT_DAMAGE = 2,
+    RECORD_MAX_BATTLE_DAMAGE = 3,
+    RECORD_BATTLE_DAMAGE = 4,
+    RECORD_MAX_BATTLE_DAMAGE_OTHER_TURN = 5,
+    RECORD_BATTLE_DAMAGE_OTHER_TURN = 6,
+    RECORD_DIRECT_DAMAGE = 7,
+    RECORD_LETHAL_DAMAGE = 8,
+    RECORD_MAX_TURN_DAMAGE = 9,
+    RECORD_TURN_DAMAGE = 10,
+    RECORD_TOON_DIRECT_DAMAGE = 11,
+    RECORD_LIFE_GAINED = 18,
+    RECORD_MAX_LIFE = 19,
+    RECORD_MAX_LIFE_BEHIND = 20,
+    RECORD_LOST_LIFE = 54,
+    RECORD_LAST_LOSS_EXACT = 55
+};
+
 extern int Card_IsToon(int id);
-extern int Ov002_GetDuelRecord(int id);
-extern void Ov002_SetDuelRecord(int id, int value);
-extern void Ov002_UpdateDuelRecordMax(int id, int value);
-extern void Ov002_AddToDuelRecord(int id, int amount);
 extern void Ov002_AppendSlotEffect(int player, int slot, int kindAndParameter, int pair, int value);
-extern int Ov002_StartScreenCommand(int command, int args, int, int);
 extern int Ov002_IsScreenCommandBusy(int screen);
 
-/* Check for lethal damage when the display starts. Change life points after it finishes. */
+/* Check for lethal damage first. The displayed number changes from step 3, the life points themselves
+ * after that has finished. */
 void Ov002_ChangeLifePoints(int gain) {
-    int side;
+    int player;
     int kind, sourceCard, delta;
-    side = COMMAND_PLAYER;
+
+    player = COMMAND_PLAYER;
     if (gain) {
         delta = COMMAND.a;
     } else {
@@ -27,10 +50,11 @@ void Ov002_ChangeLifePoints(int gain) {
     kind = COMMAND.b;
     sourceCard = COMMAND.c;
     switch (COMMAND_QUEUE.step) {
-    case 0: {
-
-        Ov002_StartScreenCommand(14, side, delta, (u16)(((unsigned char)kind << 8) | 1));
-        if (DUEL.players[side & 1].lifePoints > 0 && DUEL.players[side & 1].lifePoints <= -delta) {
+    case 0:
+        Ov002_StartScreenCommand(SCREEN_CHANGE_LIFE, player, delta,
+                (u16)(((unsigned char)kind << 8) | 1));
+        if (DUEL.players[player & 1].lifePoints > 0 &&
+                DUEL.players[player & 1].lifePoints <= -delta) {
             DUEL.lethalCard = sourceCard;
             switch (sourceCard) {
             case VICTORY_DRAGON:
@@ -41,66 +65,68 @@ void Ov002_ChangeLifePoints(int gain) {
             case 0x1b2e:
             case 0x1b2f:
                 if (BATTLE.direct) {
-                    DUEL.players[(1 - side) & 1].matchWinCard = sourceCard;
+                    DUEL.players[(1 - player) & 1].matchWinCard = sourceCard;
                 }
                 break;
             }
         }
-        if (side == (data_ov002_022cd65c.player ^ 1) && delta < 0) {
-            if (kind == 1) {
+        if (player == (DUEL_INFO.localPlayer ^ 1) && delta < 0) {
+            if (kind == LIFE_BATTLE_DAMAGE) {
                 int amount = -delta;
-                Ov002_UpdateDuelRecordMax(3, amount);
-                Ov002_AddToDuelRecord(4, amount);
-                Ov002_AddToDuelRecord(10, amount);
-                Ov002_UpdateDuelRecordMax(9, Ov002_GetDuelRecord(10));
+                Ov002_UpdateDuelRecordMax(RECORD_MAX_BATTLE_DAMAGE, amount);
+                Ov002_AddToDuelRecord(RECORD_BATTLE_DAMAGE, amount);
+                Ov002_AddToDuelRecord(RECORD_TURN_DAMAGE, amount);
+                Ov002_UpdateDuelRecordMax(RECORD_MAX_TURN_DAMAGE,
+                        Ov002_GetDuelRecord(RECORD_TURN_DAMAGE));
                 if (BATTLE.direct) {
-                    Ov002_AddToDuelRecord(7, amount);
+                    Ov002_AddToDuelRecord(RECORD_DIRECT_DAMAGE, amount);
                     if (Card_IsToon(sourceCard)) {
-                        Ov002_AddToDuelRecord(11, amount);
+                        Ov002_AddToDuelRecord(RECORD_TOON_DIRECT_DAMAGE, amount);
                     }
                 }
-                if (DUEL.turnPlayer == (data_ov002_022cd65c.player ^ 1)) {
-                    Ov002_UpdateDuelRecordMax(5, amount);
-                    Ov002_AddToDuelRecord(6, amount);
+                if (DUEL.turnPlayer == (DUEL_INFO.localPlayer ^ 1)) {
+                    Ov002_UpdateDuelRecordMax(RECORD_MAX_BATTLE_DAMAGE_OTHER_TURN, amount);
+                    Ov002_AddToDuelRecord(RECORD_BATTLE_DAMAGE_OTHER_TURN, amount);
                 }
-                if (DUEL.players[side & 1].lifePoints > 0 &&
-                        DUEL.players[side & 1].lifePoints <= amount &&
-                        side == (data_ov002_022cd65c.player ^ 1)) {
-                    Ov002_SetDuelRecord(8, amount);
+                if (DUEL.players[player & 1].lifePoints > 0 &&
+                        DUEL.players[player & 1].lifePoints <= amount &&
+                        player == (DUEL_INFO.localPlayer ^ 1)) {
+                    Ov002_SetDuelRecord(RECORD_LETHAL_DAMAGE, amount);
                 }
-            } else if (kind == 0) {
+            } else if (kind == LIFE_EFFECT_DAMAGE) {
                 int amount = -delta;
-                Ov002_UpdateDuelRecordMax(1, amount);
-                Ov002_AddToDuelRecord(2, amount);
-                Ov002_AddToDuelRecord(10, amount);
-                Ov002_UpdateDuelRecordMax(9, Ov002_GetDuelRecord(10));
-                if (DUEL.players[side & 1].lifePoints > 0 &&
-                        DUEL.players[side & 1].lifePoints <= amount &&
-                        side == (data_ov002_022cd65c.player ^ 1)) {
-                    Ov002_SetDuelRecord(8, amount);
+                Ov002_UpdateDuelRecordMax(RECORD_MAX_EFFECT_DAMAGE, amount);
+                Ov002_AddToDuelRecord(RECORD_EFFECT_DAMAGE, amount);
+                Ov002_AddToDuelRecord(RECORD_TURN_DAMAGE, amount);
+                Ov002_UpdateDuelRecordMax(RECORD_MAX_TURN_DAMAGE,
+                        Ov002_GetDuelRecord(RECORD_TURN_DAMAGE));
+                if (DUEL.players[player & 1].lifePoints > 0 &&
+                        DUEL.players[player & 1].lifePoints <= amount &&
+                        player == (DUEL_INFO.localPlayer ^ 1)) {
+                    Ov002_SetDuelRecord(RECORD_LETHAL_DAMAGE, amount);
                 }
             }
-            Ov002_SetDuelRecord(55, -delta == DUEL.players[side & 1].lifePoints);
+            Ov002_SetDuelRecord(RECORD_LAST_LOSS_EXACT,
+                    -delta == DUEL.players[player & 1].lifePoints);
         }
-        if (side == data_ov002_022cd65c.player && delta < 0) {
-            Ov002_SetDuelRecord(54, 1);
+        if (player == DUEL_INFO.localPlayer && delta < 0) {
+            Ov002_SetDuelRecord(RECORD_LOST_LIFE, 1);
         }
-        if (side == data_ov002_022cd65c.player && delta > 0) {
-            Ov002_AddToDuelRecord(18, delta);
+        if (player == DUEL_INFO.localPlayer && delta > 0) {
+            Ov002_AddToDuelRecord(RECORD_LIFE_GAINED, delta);
         }
         COMMAND_QUEUE.step++;
         break;
-    }
     case 1:
-        if (Ov002_IsScreenCommandBusy(14)) {
+        if (Ov002_IsScreenCommandBusy(SCREEN_CHANGE_LIFE)) {
             return;
         }
-        Ov002_StartScreenCommand(73, side, delta, kind);
+        Ov002_StartScreenCommand(UNUSED_SCREEN, player, delta, kind);
         COMMAND_QUEUE.step++;
         COMMAND_QUEUE.delay = 0;
         break;
     case 2:
-        if (Ov002_IsScreenCommandBusy(73)) {
+        if (Ov002_IsScreenCommandBusy(UNUSED_SCREEN)) {
             return;
         }
         if (++COMMAND_QUEUE.delay > 10) {
@@ -108,30 +134,36 @@ void Ov002_ChangeLifePoints(int gain) {
         }
         break;
     case 3:
-        Ov002_StartScreenCommand(14, side, delta, (u16)((unsigned char)kind << 8));
+        /* Without the low bit the displayed number starts to change. */
+        Ov002_StartScreenCommand(SCREEN_CHANGE_LIFE, player, delta,
+                (u16)((unsigned char)kind << 8));
         COMMAND_QUEUE.step++;
         break;
     case 4:
-        if (Ov002_IsScreenCommandBusy(14)) {
+        if (Ov002_IsScreenCommandBusy(SCREEN_CHANGE_LIFE)) {
             return;
         }
         if (delta < 0) {
-            int life = DUEL.players[side & 1].lifePoints;
+            int life = DUEL.players[player & 1].lifePoints;
             life += delta;
             if (life < 0) {
                 life = 0;
             }
-            DUEL.players[side & 1].lifePoints = life;
-        } else if (DUEL.players[side & 1].lifePoints != 0) {
-            DUEL.players[side & 1].lifePoints += delta;
+            DUEL.players[player & 1].lifePoints = life;
+        } else if (DUEL.players[player & 1].lifePoints != 0) {
+            DUEL.players[player & 1].lifePoints += delta;
         }
-        if (kind == 2 && side == DUEL.turnPlayer) {
-            Ov002_AppendSlotEffect(side, PLAYER_EFFECTS, 33, LIFE_ABSORBING_MACHINE, -delta);
+        if (kind == LIFE_COST && player == DUEL.turnPlayer) {
+            /* Kind 1 with a countdown of 2. */
+            Ov002_AppendSlotEffect(player, PLAYER_EFFECTS, (2 << 4) | 1, LIFE_ABSORBING_MACHINE,
+                    -delta);
         }
-        Ov002_UpdateDuelRecordMax(19, DUEL.players[data_ov002_022cd65c.player & 1].lifePoints);
-        Ov002_UpdateDuelRecordMax(20, DUEL.players[(data_ov002_022cd65c.player ^ 1) & 1].lifePoints -
-                                        DUEL.players[data_ov002_022cd65c.player & 1].lifePoints);
-        Ov002_StartScreenCommand(8, 0, 0, 0);
+        Ov002_UpdateDuelRecordMax(RECORD_MAX_LIFE,
+                DUEL.players[DUEL_INFO.localPlayer & 1].lifePoints);
+        Ov002_UpdateDuelRecordMax(RECORD_MAX_LIFE_BEHIND,
+                DUEL.players[(DUEL_INFO.localPlayer ^ 1) & 1].lifePoints -
+                        DUEL.players[DUEL_INFO.localPlayer & 1].lifePoints);
+        Ov002_StartScreenCommand(SCREEN_MUSIC, 0, 0, 0);
         COMMAND_QUEUE.active = 0;
         break;
     }

@@ -1,33 +1,24 @@
-/* Ov002_CanActivateReversalQuiz: gate on cf09c[player]!=0, then unless self's
- * +2 "kind" field (bits6-11) == 0x23, run a guard chain through
- * Ov002_CountHandExceptSource / Ov002_CountFieldCardsIncludingBattle / Ov002_GoesToGraveByOwnerAndKind. */
-#include "ov002_core.h"
+#include "../game/ov002_effect_steps.h"
 
-typedef struct {
-    char _pad0[2];
-    u16 player : 1;
-    u16 _pad1 : 5;
-    u16 kind : 6;
-    u16 _pad2 : 4;
-} SelfBits;
-
-extern int Ov002_CountHandExceptSource(struct Ov002Self *self, int player);
+extern char gOv002_Duel_DeckCount[];
+extern int Ov002_CountHandExceptSource(Ov002Effect *effect, int player);
 extern int Ov002_CountFieldCardsIncludingBattle(int player);
-extern int Ov002_GoesToGraveByOwnerAndKind(int bit0, int k);
+extern int Ov002_GoesToGraveByOwnerAndKind(int player, int kind);
 
-int Ov002_CanActivateReversalQuiz(struct Ov002Self *self) {
-    SelfBits *b = (SelfBits *)self;
-    int idx = b->player & 1;
-    if (*(int *)((char *)data_ov002_022cf09c + idx * 0x868) == 0)
+/* Needs a card in the Deck. Except for the Spell/Trap table event, a player with another card in hand
+ * or any card on the field must also pass one general test for monsters going to the Graveyard. */
+int Ov002_CanActivateReversalQuiz(Ov002Effect *effect) {
+    int player = effect->player & 1;
+    if (*(u32 *)(gOv002_Duel_DeckCount + player * (int)sizeof(Ov002Player)) == 0)
         return 0;
-    if (b->kind == 0x23)
-        goto ret1;
-    if (Ov002_CountHandExceptSource(self, b->player) == 0) {
-        if (Ov002_CountFieldCardsIncludingBattle(b->player) == 0)
-            goto ret1;
+    if (effect->event == EVENT_USE_SPELL_TRAP_TABLE)
+        goto allowed;
+    if (Ov002_CountHandExceptSource(effect, effect->player) == 0) {
+        if (Ov002_CountFieldCardsIncludingBattle(effect->player) == 0)
+            goto allowed;
     }
-    if (Ov002_GoesToGraveByOwnerAndKind(b->player, 1) == 0)
+    if (Ov002_GoesToGraveByOwnerAndKind(effect->player, 1) == 0)
         return 0;
-ret1:
+allowed:
     return 1;
 }

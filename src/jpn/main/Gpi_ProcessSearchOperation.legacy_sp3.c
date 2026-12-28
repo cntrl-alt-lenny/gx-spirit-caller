@@ -1,608 +1,707 @@
 #include <runtime/stdio.h>
 #include <runtime/string.h>
 #include <runtime/string_compare.h>
+#include "../game/buddy_service.h"
+#include "game/types.h"
 
-typedef unsigned char u8;
-typedef struct { void (*fn)(void *, void *, int); int user; } Pair;
-typedef struct { signed char *data; int unk4; int size; int used; } SendBuffer;
-typedef struct { char *data; int size; int used; } Buffer;
+/* The answers for the callback. SEARCH_PROFILES has GpProfileSearchReply. */
 typedef struct {
-    char p0[0x198]; int f198; int f19c; int f1a0;
-    char p1a4[0x274]; int f418; char p41c[0x50]; int f46c; int f470;
-} Owner;
+    int result;
+    char email[GP_EMAIL_SIZE];
+    int isValid;
+} EmailValidReply;
+
 typedef struct {
-    int kind; int socket; Buffer response; int unk14; SendBuffer send;
-    char a28[0x1f]; char a47[0x15]; char a5c[0x33]; char a8f[0x1f]; char aae[0x1f]; char acd[0x1f]; char aec[0x44];
-    int f130; int f134; int f138; int f13c; int done;
-} Detail;
-typedef struct Src { int kind; Detail *detail; int wait; Pair callback; int state; int f18; } Src;
-typedef struct { int id; char a[0x1f]; char b[0x15]; char c[0x1f]; char d[0x1f]; char e[0x33]; } Entry;
-typedef struct { int zero; int count; int status; Entry *entries; } Result;
-typedef struct { int zero; char name[0x34]; int flag; } Flag;
-typedef struct { int zero; char name[0x34]; int count; char **names; char **values; } List;
-typedef struct { int id; char name[0x20]; int value; char text[0x100]; } Record;
-typedef struct { int zero; int value; int count; Record *records; } Records;
-typedef struct { int a; int b; } Numbers;
-typedef struct { int zero; int count; Entry *entries; } Entries;
-typedef struct { int zero; int count; char **names; } Names;
+    int result;
+    char email[GP_EMAIL_SIZE];
+    int count;
+    char **nicks;
+    char **uniqueNicks;
+} NicksReply;
 
-extern void GsMem_Free(void *block);
-extern void *GsMem_ResizeBlock(void *p, int size);
-extern void *GsMem_Alloc(int size);
-extern void func_020552b0(unsigned int p);
-extern int func_0205790c(void *ctx, int sock, SendBuffer *buf, int *out, int compact, char *name);
-extern int func_02057a8c(int *ctx, int sock, Buffer *buf, int *out, int *done, char *name);
-extern int Gpi_AppendInt(void *context, void *dst, int unused2);
-extern int Gpi_AppendString(void *context, void *buffer, char *text);
-extern int Gpi_QueueCallback(Owner **pp, Pair key, int a3, Src *src, int a5);
-extern void Gpi_QueueError(Owner **context, int arg, int kind);
-extern int func_0205f7d0(void *pp, char *a, char *b, char *c, char *d, char *e, int f, int g, int h, int i, int j);
-extern void Gpi_SetErrorString(void *context, char *message);
-extern void Gpi_SetError(int *context, int error, int message);
-extern int func_0205ff8c(int *ctx, char *text, int *offset, char *key, char *value);
-extern int func_0206015c(int *ctx, int arg, int *status);
-extern int Gpi_CopyCommandValue(char *line, char *key, char *out, int size);
-extern int func_02060358(char **ctx, char *line, int check);
-extern void Gpi_CopyString(char *dst, char *src, int capacity);
-extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
+typedef struct {
+    int profileId;
+    char nick[GP_NICK_SIZE];
+    int statusCode;
+    char status[GP_STATUS_SIZE];
+} ProductPlayer;            /* 0x128 bytes */
 
-extern char data_02100d40[], data_02100d70[], data_02100d7c[], data_02100d80[];
-extern char data_02100dac[], data_02100db8[], data_02100dc4[], data_02100dd0[];
-extern char data_02100de0[], data_02100de8[], data_02100df8[], data_02100e00[];
-extern char data_02100e0c[], data_02100e18[], data_02100e24[], data_02100e2c[];
-extern char data_02100e34[], data_02100e3c[], data_02100e44[], data_02100e50[];
-extern char data_02100e5c[], data_02100e64[], data_02100e70[], data_02100e7c[];
-extern char data_02100e84[], data_02100e90[], data_02100ea0[], data_02100eb0[];
-extern char data_02100eb4[], data_02100ec0[], data_02100ec8[], data_02100ef4[];
-extern char data_02100efc[], data_02100f04[], data_02100f08[], data_02100f10[];
-extern char data_02100f1c[], data_02100f28[], data_02100f34[], data_02100f3c[];
-extern char data_02100f64[], data_02100f68[], data_02100f6c[], data_02100f74[];
-extern char data_02100f7c[], data_02100f80[], data_02100f88[], data_02100f94[];
-extern char data_02100f98[], data_02100fa0[], data_02100fa4[], data_02100fac[];
-extern char data_02100fb4[], data_02100fb8[], data_02100fc0[], data_02100fc8[];
-extern char data_02100fcc[], data_02100fd4[], data_0219e354[];
+typedef struct {
+    int result;
+    int productId;
+    int count;
+    ProductPlayer *players;
+} ProductPlayersReply;
 
-int Gpi_ProcessSearchOperation(Owner **ctx, Src *req) {
-    int searchDone;
-    Owner *owner = *ctx;
-    Detail *d = req->detail;
-    Records *records;
-    Entries *entriesResult;
-    int entriesDone;
-    int recordsDone;
-    int inner;
-    Entry *entry;
+typedef struct {
+    int result;             /* the error number of the server, or 0 */
+    int profileId;
+} UserReply;
+
+typedef struct {
+    int result;
+    int count;
+    GpProfileMatch *profiles;
+} OthersReply;
+
+typedef struct {
+    int result;
+    int numSuggestedNicks;
+    char **suggestedNicks;
+} UniqueNicksReply;
+
+extern char gGpiOutOfMemoryText[], gGpiSearchFileName[], gGpiSearchConnectionName[], gGpiSearchConnectError[];
+extern char gGpiSearchReadErrorMessage[], gGpiSearchReadError[];
+extern char gGsGameName[];    /* the name of the game for the service */
+/* Keys that are sent */
+extern char gGpiSearchCommandKey[];    /* \search\ */
+extern char gGpiSessKeyKey[];    /* \sesskey\ */
+extern char gGpiSearchProfileIdKey[];    /* \profileid\ */
+extern char gGpiSearchNamespaceIdKey[];    /* \namespaceid\ */
+extern char gGpiSearchNickKey[];    /* \nick\ */
+extern char data_02100de8[];    /* \uniquenick\ */
+extern char gGpiSearchEmailKey[];    /* \email\ */
+extern char gGpiSearchFirstNameKey[];    /* \firstname\ */
+extern char data_02100e0c[];    /* \lastname\ */
+extern char gGpiSearchIcqUinKey[];    /* \icquin\ */
+extern char gGpiSearchSkipKey[];    /* \skip\ */
+extern char gGpiSearchValidRequest[];    /* \valid\ */
+extern char gGpiNicksCommand[];    /* \nicks\ */
+extern char gGpiSearchPassKey[];    /* \pass\ */
+extern char gGpiPlayerMatchCommand[];    /* \pmatch\ */
+extern char data_02100e50[];    /* \productid\ */
+extern char gGpiSearchCheckRequest[];    /* \check\ */
+extern char gGpiSearchNewUserKey[];    /* \newuser\ */
+extern char data_02100e70[];    /* \productID\ */
+extern char gGpiSearchCdKeyKey[];    /* \cdkey\ */
+extern char gGpiOthersCommand[];    /* \others\ */
+extern char gGpiUniqueSearchRequest[];    /* \uniquesearch\ */
+extern char gGpiPreferredNickKey[];    /* \preferrednick\ */
+extern char gGpiSearchZeroText[];    /* 0 */
+extern char gGpiSearchGameNameKey[];    /* \gamename\ */
+extern char gGpiSearchFinalTag[];    /* \final\ */
+/* Keys that are received */
+extern char gGpiSearchResultsDoneKey[];    /* bsrdone */
+extern char gGpiSearchReplyMoreKey[];    /* more */
+extern char gGpiSearchResultKey[];    /* bsr */
+extern char gGpiSearchNickReplyKey[];    /* nick */
+extern char data_02100f10[];    /* uniquenick */
+extern char gGpiFirstNameField[];    /* firstname */
+extern char data_02100f28[];    /* lastname */
+extern char gGpiSearchEmailField[];    /* email */
+extern char gGpiEmailValidReplyKey[];    /* vr */
+extern char gGpiSearchNrKey[];    /* nr */
+extern char gGpiNicksDoneKey[];    /* ndone */
+extern char gGpiPlayerSearchDoneKey[];    /* psrdone */
+extern char gGpiSearchPlayerKey[];    /* psr */
+extern char gGpiSearchReplyStatusKey[];    /* status */
+extern char gGpiSearchStatusCodeKey[];    /* statuscode */
+extern char gGpiSearchCurReplyKey[];    /* cur */
+extern char gGpiSearchPidKey[];    /* \pid\ */
+extern char data_02100fa0[];    /* nur */
+extern char gGpiOthersReplyKey[];    /* others */
+extern char gGpiSearchOthersDoneKey[];    /* odone */
+extern char gGpiSearchOtherKey[];    /* o */
+extern char gGpiSearchReplyFirstNameKey[];    /* first */
+extern char gGpiLastNameField[];    /* last */
+extern char gGpiSuggestedNicksReplyKey[];    /* us */
+extern char gGpiSearchSuggestionsDoneKey[];    /* usdone */
+extern char gGpiNickCountAssertText[];
+
+#define SEND_TEXT(text) Gpi_AppendString(connection, &search->outputBuffer, text)
+#define SEND_NUMBER(number) Gpi_AppendInt(connection, &search->outputBuffer, number)
+#define IS_TEXT(text, other) (strcmp((u8 *)(text), (u8 *)(other)) == 0)
+#define READ_FIELD() { \
+    result = Gpi_ReadNextField(connection, search->inputBuffer.buffer, &offset, key, value); \
+    if (result != 0) { \
+        return result; \
+    } \
+}
+#define QUEUE_REPLY(callback, reply, kind) { \
+    result = Gpi_QueueCallback(connection, callback, reply, operation, kind); \
+    if (result != 0) { \
+        return result; \
+    } \
+}
+#define RETURN_OUT_OF_MEMORY { \
+    Gpi_SetErrorString(connection, gGpiOutOfMemoryText); \
+    return GP_OUT_OF_MEMORY; \
+}
+#define RETURN_UNEXPECTED_DATA { \
+    Gpi_SetError(connection, GP_ERROR_UNEXPECTED_DATA, gGpiSearchReadError); \
+    Gpi_QueueError(connection, GP_CONNECTION_FAILED, GP_FATAL); \
+    return GP_CONNECTION_FAILED; \
+}
+
+/* One step of a request to the search server, or all of them if the caller waits: when connected,
+ * send it; when the whole answer is here, read it. SEARCH_PROFILES calls the game's function at
+ * once, which may stop the search; the other searches queue their answer. */
+int Gpi_ProcessSearchOperation(GpConnection **connection, GpOperation *operation) {
+    int isSearchDone;
+    GpConnection *c = *connection;
+    GpSearch *search = operation->data;
+    ProductPlayersReply *playersReply;
+    OthersReply *othersReply;
+    int isOthersDone;
+    int isPlayersDone;
+    int isMatchDone;
+    GpProfileMatch *match;
     int again;
-    int r, status, pos;
-    Pair cb;
-    int received, sent;
-    Pair cb8;
-    Pair cb7;
-    Pair cb6;
-    Pair cb5;
-    Pair cb4;
-    Pair cb3;
-    Pair cb2;
+    int result, state, offset;
+    GpCallback onProfiles;
+    int bytesRead, isClosed;
+    GpCallback onUniqueNicks;
+    GpCallback onOthers;
+    GpCallback onNewUser;
+    GpCallback onCheckUser;
+    GpCallback onPlayers;
+    GpCallback onNicks;
+    GpCallback onEmailValid;
     char key[0x200], value[0x200];
 
-    if (req->wait) again = 1;
-    else again = 0;
+    if (operation->wait) {
+        again = 1;
+    } else {
+        again = 0;
+    }
 
     do {
-        r = func_0205790c(ctx, d->socket, &d->send, &sent, 1, data_02100d7c);
-        if (r != 0) return r;
-        if (req->state == 1) {
-            r = func_0206015c((int *)ctx, d->socket, &status);
-            if (r != 0) return r;
-            if (status == 4) {
-                Gpi_SetError((int *)ctx, 0xd01, (int)data_02100d80);
-                Gpi_QueueError(ctx, 4, 0);
-                return 4;
+        result = Gpi_FlushOutputBuffer(connection, search->socket, &search->outputBuffer, &isClosed,
+                                       1, gGpiSearchConnectionName);
+        if (result != 0) {
+            return result;
+        }
+        if (operation->state == SEARCH_CONNECTING) {
+            result = Gpi_PollConnection(connection, search->socket, &state);
+            if (result != 0) {
+                return result;
             }
-            if (status == 3) {
-                if (d->kind == 1) {
-                    Gpi_AppendString(ctx, &d->send, data_02100dac);
-                    Gpi_AppendString(ctx, &d->send, data_02100db8);
-                    Gpi_AppendInt(ctx, &d->send, owner->f198);
-                    Gpi_AppendString(ctx, &d->send, data_02100dc4);
-                    Gpi_AppendInt(ctx, &d->send, owner->f1a0);
-                    Gpi_AppendString(ctx, &d->send, data_02100dd0);
-                    Gpi_AppendInt(ctx, &d->send, owner->f470);
-                    if (d->a28[0] != 0) {
-                        Gpi_AppendString(ctx, &d->send, data_02100de0);
-                        Gpi_AppendString(ctx, &d->send, d->a28);
-                    }
-                    if (d->a47[0] != 0) {
-                        Gpi_AppendString(ctx, &d->send, data_02100de8);
-                        Gpi_AppendString(ctx, &d->send, d->a47);
-                    }
-                    if (d->a5c[0] != 0) {
-                        Gpi_AppendString(ctx, &d->send, data_02100df8);
-                        Gpi_AppendString(ctx, &d->send, d->a5c);
-                    }
-                    if (d->a8f[0] != 0) {
-                        Gpi_AppendString(ctx, &d->send, data_02100e00);
-                        Gpi_AppendString(ctx, &d->send, d->a8f);
-                    }
-                    if (d->aae[0] != 0) {
-                        Gpi_AppendString(ctx, &d->send, data_02100e0c);
-                        Gpi_AppendString(ctx, &d->send, d->aae);
-                    }
-                    if (d->f130 != 0) {
-                        Gpi_AppendString(ctx, &d->send, data_02100e18);
-                        Gpi_AppendInt(ctx, &d->send, d->f130);
-                    }
-                    if (d->f134 > 0) {
-                        Gpi_AppendString(ctx, &d->send, data_02100e24);
-                        Gpi_AppendInt(ctx, &d->send, d->f134);
-                    }
-                } else if (d->kind == 2) {
-                    Gpi_AppendString(ctx, &d->send, data_02100e2c);
-                    Gpi_AppendString(ctx, &d->send, data_02100df8);
-                    Gpi_AppendString(ctx, &d->send, d->a5c);
-                } else if (d->kind == 3) {
-                    Gpi_AppendString(ctx, &d->send, data_02100e34);
-                    Gpi_AppendString(ctx, &d->send, data_02100df8);
-                    Gpi_AppendString(ctx, &d->send, d->a5c);
-                    Gpi_AppendString(ctx, &d->send, data_02100e3c);
-                    Gpi_AppendString(ctx, &d->send, d->acd);
-                    Gpi_AppendString(ctx, &d->send, data_02100dd0);
-                    Gpi_AppendInt(ctx, &d->send, owner->f470);
-                } else if (d->kind == 4) {
-                    Gpi_AppendString(ctx, &d->send, data_02100e44);
-                    Gpi_AppendString(ctx, &d->send, data_02100db8);
-                    Gpi_AppendInt(ctx, &d->send, owner->f198);
-                    Gpi_AppendString(ctx, &d->send, data_02100dc4);
-                    Gpi_AppendInt(ctx, &d->send, owner->f1a0);
-                    Gpi_AppendString(ctx, &d->send, data_02100e50);
-                    Gpi_AppendInt(ctx, &d->send, d->f138);
-                } else if (d->kind == 5) {
-                    Gpi_AppendString(ctx, &d->send, data_02100e5c);
-                    Gpi_AppendString(ctx, &d->send, data_02100de0);
-                    Gpi_AppendString(ctx, &d->send, d->a28);
-                    Gpi_AppendString(ctx, &d->send, data_02100df8);
-                    Gpi_AppendString(ctx, &d->send, d->a5c);
-                    Gpi_AppendString(ctx, &d->send, data_02100e3c);
-                    Gpi_AppendString(ctx, &d->send, d->acd);
-                } else if (d->kind == 6) {
-                    Gpi_AppendString(ctx, &d->send, data_02100e64);
-                    Gpi_AppendString(ctx, &d->send, data_02100de0);
-                    Gpi_AppendString(ctx, &d->send, d->a28);
-                    Gpi_AppendString(ctx, &d->send, data_02100df8);
-                    Gpi_AppendString(ctx, &d->send, d->a5c);
-                    Gpi_AppendString(ctx, &d->send, data_02100e3c);
-                    Gpi_AppendString(ctx, &d->send, d->acd);
-                    Gpi_AppendString(ctx, &d->send, data_02100e70);
-                    Gpi_AppendInt(ctx, &d->send, owner->f46c);
-                    Gpi_AppendString(ctx, &d->send, data_02100dd0);
-                    Gpi_AppendInt(ctx, &d->send, owner->f470);
-                    Gpi_AppendString(ctx, &d->send, data_02100de8);
-                    Gpi_AppendString(ctx, &d->send, d->a47);
-                    if (d->aec[0] != 0) {
-                        Gpi_AppendString(ctx, &d->send, data_02100e7c);
-                        Gpi_AppendString(ctx, &d->send, d->aec);
-                    }
-                } else if (d->kind == 7) {
-                    Gpi_AppendString(ctx, &d->send, data_02100e84);
-                    Gpi_AppendString(ctx, &d->send, data_02100db8);
-                    Gpi_AppendInt(ctx, &d->send, owner->f198);
-                    Gpi_AppendString(ctx, &d->send, data_02100dc4);
-                    Gpi_AppendInt(ctx, &d->send, owner->f1a0);
-                    Gpi_AppendString(ctx, &d->send, data_02100dd0);
-                    Gpi_AppendInt(ctx, &d->send, owner->f470);
-                } else if (d->kind == 8) {
-                    Gpi_AppendString(ctx, &d->send, data_02100e90);
-                    Gpi_AppendString(ctx, &d->send, data_02100ea0);
-                    Gpi_AppendString(ctx, &d->send, d->a47);
-                    Gpi_AppendString(ctx, &d->send, data_02100dd0);
-                    Gpi_AppendInt(ctx, &d->send, owner->f470);
-                } else Assert_Fail(data_02100eb0, data_02100d70, 0, 0x275);
-                Gpi_AppendString(ctx, &d->send, data_02100eb4);
-                Gpi_AppendString(ctx, &d->send, data_0219e354);
-                Gpi_AppendString(ctx, &d->send, data_02100ec0);
-                req->state = 4;
+            if (state == GPI_DISCONNECTED) {
+                Gpi_SetError(connection, GP_ERROR_SEARCH_CONNECTION, gGpiSearchConnectError);
+                Gpi_QueueError(connection, GP_SERVER_ERROR, GP_NON_FATAL);
+                return GP_SERVER_ERROR;
             }
-        } else if (req->state == 4) {
-            r = func_02057a8c((int *)ctx, d->socket, &d->response, &received, &sent, data_02100d7c);
-            if (r != 0) {
-                if (r != 3) return r;
-                Gpi_SetError((int *)ctx, 0xd01, (int)data_02100ec8);
-                Gpi_QueueError(ctx, 3, 0);
-                return 3;
-            }
-            if (strstr((u8 *)d->response.data, (u8 *)data_02100ec0) != 0) {
-                pos = 0;
-                req->state = 5;
-                if (func_02060358((char **)ctx, d->response.data, 1) != 0) {
-                    d->done = 1;
-                    return 4;
+            if (state == GPI_CONNECTED) {
+                if (search->type == SEARCH_PROFILES) {
+                    SEND_TEXT(gGpiSearchCommandKey);
+                    SEND_TEXT(gGpiSessKeyKey);
+                    SEND_NUMBER(c->sessionKey);
+                    SEND_TEXT(gGpiSearchProfileIdKey);
+                    SEND_NUMBER(c->profileId);
+                    SEND_TEXT(gGpiSearchNamespaceIdKey);
+                    SEND_NUMBER(c->namespaceId);
+                    if (search->nick[0] != 0) {
+                        SEND_TEXT(gGpiSearchNickKey);
+                        SEND_TEXT(search->nick);
+                    }
+                    if (search->uniqueNick[0] != 0) {
+                        SEND_TEXT(data_02100de8);
+                        SEND_TEXT(search->uniqueNick);
+                    }
+                    if (search->email[0] != 0) {
+                        SEND_TEXT(gGpiSearchEmailKey);
+                        SEND_TEXT(search->email);
+                    }
+                    if (search->firstName[0] != 0) {
+                        SEND_TEXT(gGpiSearchFirstNameKey);
+                        SEND_TEXT(search->firstName);
+                    }
+                    if (search->lastName[0] != 0) {
+                        SEND_TEXT(data_02100e0c);
+                        SEND_TEXT(search->lastName);
+                    }
+                    if (search->icquin != 0) {
+                        SEND_TEXT(gGpiSearchIcqUinKey);
+                        SEND_NUMBER(search->icquin);
+                    }
+                    if (search->skip > 0) {
+                        SEND_TEXT(gGpiSearchSkipKey);
+                        SEND_NUMBER(search->skip);
+                    }
+                } else if (search->type == SEARCH_EMAIL_VALID) {
+                    SEND_TEXT(gGpiSearchValidRequest);
+                    SEND_TEXT(gGpiSearchEmailKey);
+                    SEND_TEXT(search->email);
+                } else if (search->type == SEARCH_NICKS) {
+                    SEND_TEXT(gGpiNicksCommand);
+                    SEND_TEXT(gGpiSearchEmailKey);
+                    SEND_TEXT(search->email);
+                    SEND_TEXT(gGpiSearchPassKey);
+                    SEND_TEXT(search->password);
+                    SEND_TEXT(gGpiSearchNamespaceIdKey);
+                    SEND_NUMBER(c->namespaceId);
+                } else if (search->type == SEARCH_PRODUCT_PLAYERS) {
+                    SEND_TEXT(gGpiPlayerMatchCommand);
+                    SEND_TEXT(gGpiSessKeyKey);
+                    SEND_NUMBER(c->sessionKey);
+                    SEND_TEXT(gGpiSearchProfileIdKey);
+                    SEND_NUMBER(c->profileId);
+                    SEND_TEXT(data_02100e50);
+                    SEND_NUMBER(search->productId);
+                } else if (search->type == SEARCH_CHECK_USER) {
+                    SEND_TEXT(gGpiSearchCheckRequest);
+                    SEND_TEXT(gGpiSearchNickKey);
+                    SEND_TEXT(search->nick);
+                    SEND_TEXT(gGpiSearchEmailKey);
+                    SEND_TEXT(search->email);
+                    SEND_TEXT(gGpiSearchPassKey);
+                    SEND_TEXT(search->password);
+                } else if (search->type == SEARCH_NEW_USER) {
+                    SEND_TEXT(gGpiSearchNewUserKey);
+                    SEND_TEXT(gGpiSearchNickKey);
+                    SEND_TEXT(search->nick);
+                    SEND_TEXT(gGpiSearchEmailKey);
+                    SEND_TEXT(search->email);
+                    SEND_TEXT(gGpiSearchPassKey);
+                    SEND_TEXT(search->password);
+                    SEND_TEXT(data_02100e70);
+                    SEND_NUMBER(c->productId);
+                    SEND_TEXT(gGpiSearchNamespaceIdKey);
+                    SEND_NUMBER(c->namespaceId);
+                    SEND_TEXT(data_02100de8);
+                    SEND_TEXT(search->uniqueNick);
+                    if (search->cdKey[0] != 0) {
+                        SEND_TEXT(gGpiSearchCdKeyKey);
+                        SEND_TEXT(search->cdKey);
+                    }
+                } else if (search->type == SEARCH_OTHERS) {
+                    SEND_TEXT(gGpiOthersCommand);
+                    SEND_TEXT(gGpiSessKeyKey);
+                    SEND_NUMBER(c->sessionKey);
+                    SEND_TEXT(gGpiSearchProfileIdKey);
+                    SEND_NUMBER(c->profileId);
+                    SEND_TEXT(gGpiSearchNamespaceIdKey);
+                    SEND_NUMBER(c->namespaceId);
+                } else if (search->type == SEARCH_UNIQUE_NICKS) {
+                    SEND_TEXT(gGpiUniqueSearchRequest);
+                    SEND_TEXT(gGpiPreferredNickKey);
+                    SEND_TEXT(search->uniqueNick);
+                    SEND_TEXT(gGpiSearchNamespaceIdKey);
+                    SEND_NUMBER(c->namespaceId);
+                } else {
+                    Assert_Fail(gGpiSearchZeroText, gGpiSearchFileName, 0, 0x275);
                 }
-                if (d->kind == 1) {
-                    searchDone = 0;
-                    Result result;
-                    int oldstatus;
-                    result.zero = 0;
-                    result.count = 0;
-                    result.status = 0x601;
-                    result.entries = 0;
+                SEND_TEXT(gGpiSearchGameNameKey);
+                SEND_TEXT(gGsGameName);
+                SEND_TEXT(gGpiSearchFinalTag);
+                operation->state = SEARCH_WAIT_ANSWER;
+            }
+        } else if (operation->state == SEARCH_WAIT_ANSWER) {
+            result = Gpi_FillInputBuffer(connection, search->socket, &search->inputBuffer,
+                                         &bytesRead, &isClosed, gGpiSearchConnectionName);
+            if (result != 0) {
+                if (result != GP_CONNECTION_FAILED) {
+                    return result;
+                }
+                Gpi_SetError(connection, GP_ERROR_SEARCH_CONNECTION, gGpiSearchReadErrorMessage);
+                Gpi_QueueError(connection, GP_CONNECTION_FAILED, GP_NON_FATAL);
+                return GP_CONNECTION_FAILED;
+            }
+            if (strstr((u8 *)search->inputBuffer.buffer, (u8 *)gGpiSearchFinalTag) != 0) {
+                offset = 0;
+                operation->state = SEARCH_DONE;
+                if (Gpi_HandleServerError(connection, search->inputBuffer.buffer, 1) != 0) {
+                    search->remove = 1;
+                    return GP_SERVER_ERROR;
+                }
+                if (search->type == SEARCH_PROFILES) {
+                    isSearchDone = 0;
+                    GpProfileSearchReply reply;
+                    int more;
+
+                    reply.result = GP_NO_ERROR;
+                    reply.count = 0;
+                    reply.more = GP_SEARCH_COMPLETE;
+                    reply.matches = 0;
                     do {
-                        r = func_0205ff8c((int *)ctx, d->response.data, &pos, key, value);
-                        if (r != 0) return r;
-                        if (strcmp((u8 *)key, (u8 *)data_02100ef4) == 0) {
-                            r = func_0205ff8c((int *)ctx, d->response.data, &pos, key, value);
-                            if (r != 0) return r;
-                            if (strcmp((u8 *)key, (u8 *)data_02100efc) == 0) {
-                                if (strcmp((u8 *)value, (u8 *)data_02100eb0) != 0) result.status = 0x600;
+                        READ_FIELD()
+                        if (IS_TEXT(key, gGpiSearchResultsDoneKey)) {
+                            READ_FIELD()
+                            if (IS_TEXT(key, gGpiSearchReplyMoreKey)) {
+                                if (!IS_TEXT(value, gGpiSearchZeroText)) {
+                                    reply.more = GP_SEARCH_MORE;
+                                }
                             }
-                            searchDone = 1;
-                        } else if (strcmp((u8 *)key, (u8 *)data_02100f04) == 0) {
-                            result.count++;
-                            result.entries = (Entry *)GsMem_ResizeBlock(result.entries, result.count * 0xac);
-                            if (result.entries == 0) {
-                                Gpi_SetErrorString(ctx, data_02100d40);
-                                return 1;
+                            isSearchDone = 1;
+                        } else if (IS_TEXT(key, gGpiSearchResultKey)) {
+                            reply.count++;
+                            reply.matches = (GpProfileMatch *)GsMem_ResizeBlock(
+                                reply.matches, reply.count * sizeof(GpProfileMatch));
+                            if (reply.matches == 0) {
+                                RETURN_OUT_OF_MEMORY
                             }
-                            entry = &result.entries[result.count - 1];
-                            memset(entry, 0, 0xac);
-                            entry->id = atol(value);
-                            {
-                                inner = 0;
-                                do {
-                                    int previous = pos;
-                                    r = func_0205ff8c((int *)ctx, d->response.data, &pos, key, value);
-                                    if (r != 0) return r;
-                                    if (strcmp((u8 *)key, (u8 *)data_02100f08) == 0) Gpi_CopyString(entry->a, value, 0x1f);
-                                    else if (strcmp((u8 *)key, (u8 *)data_02100f10) == 0) Gpi_CopyString(entry->b, value, 0x15);
-                                    else if (strcmp((u8 *)key, (u8 *)data_02100f1c) == 0) Gpi_CopyString(entry->c, value, 0x1f);
-                                    else if (strcmp((u8 *)key, (u8 *)data_02100f28) == 0) Gpi_CopyString(entry->d, value, 0x1f);
-                                    else if (strcmp((u8 *)key, (u8 *)data_02100f34) == 0) Gpi_CopyString(entry->e, value, 0x33);
-                                    else if (strcmp((u8 *)key, (u8 *)data_02100f04) == 0 || strcmp((u8 *)key, (u8 *)data_02100ef4) == 0) {
-                                        inner = 1;
-                                        pos = previous;
-                                    }
-                                } while (inner == 0);
-                            }
+                            match = &reply.matches[reply.count - 1];
+                            memset(match, 0, sizeof(GpProfileMatch));
+                            match->profileId = atol(value);
+                            isMatchDone = 0;
+                            do {
+                                int previous = offset;
+
+                                READ_FIELD()
+                                if (IS_TEXT(key, gGpiSearchNickReplyKey)) {
+                                    Gpi_CopyString(match->nick, value, GP_NICK_SIZE);
+                                } else if (IS_TEXT(key, data_02100f10)) {
+                                    Gpi_CopyString(match->uniqueNick, value, GP_UNIQUE_NICK_SIZE);
+                                } else if (IS_TEXT(key, gGpiFirstNameField)) {
+                                    Gpi_CopyString(match->firstName, value, GP_FIRST_NAME_SIZE);
+                                } else if (IS_TEXT(key, data_02100f28)) {
+                                    Gpi_CopyString(match->lastName, value, GP_LAST_NAME_SIZE);
+                                } else if (IS_TEXT(key, gGpiSearchEmailField)) {
+                                    Gpi_CopyString(match->email, value, GP_EMAIL_SIZE);
+                                } else if (IS_TEXT(key, gGpiSearchResultKey) ||
+                                           IS_TEXT(key, gGpiSearchResultsDoneKey)) {
+                                    /* The next match or the end: read it again outside. */
+                                    isMatchDone = 1;
+                                    offset = previous;
+                                }
+                            } while (isMatchDone == 0);
                         } else {
-                            Gpi_SetError((int *)ctx, 1, (int)data_02100f3c);
-                            Gpi_QueueError(ctx, 3, 1);
-                            return 3;
+                            RETURN_UNEXPECTED_DATA
                         }
-                    } while (searchDone == 0);
-                    oldstatus = result.status;
-                    cb = req->callback;
-                    if (cb.fn != 0) cb.fn(ctx, &result, cb.user);
-                    if (oldstatus == 0x600 && result.status == 0x600) {
-                        r = func_0205f7d0(ctx, d->a28, d->a47, d->a5c, d->a8f, d->aae, d->f130, result.count + d->f134, req->wait, (int)req->callback.fn, req->callback.user);
-                        if (r != 0) return r;
+                    } while (isSearchDone == 0);
+                    more = reply.more;
+                    onProfiles = operation->callback;
+                    if (onProfiles.function != 0) {
+                        onProfiles.function(connection, &reply, onProfiles.user);
                     }
-                    GsMem_Free(result.entries);
-                    result.entries = 0;
-                } else if (d->kind == 2) {
-                    cb2 = req->callback;
-                    if (cb2.fn != 0) {
-                        r = func_0205ff8c((int *)ctx, d->response.data, &pos, key, value);
-                        if (r != 0) return r;
-                        if (strcmp((u8 *)key, (u8 *)data_02100f64) != 0) {
-                            Gpi_SetError((int *)ctx, 1, (int)data_02100f3c);
-                            Gpi_QueueError(ctx, 3, 1);
-                            return 3;
+                    /* Ask for the rest, unless the game has changed `more`. */
+                    if (more == GP_SEARCH_MORE && reply.more == GP_SEARCH_MORE) {
+                        result = Gpi_StartProfileSearch(
+                            connection, search->nick, search->uniqueNick, search->email,
+                            search->firstName, search->lastName, search->icquin,
+                            reply.count + search->skip, operation->wait,
+                            operation->callback.function, operation->callback.user);
+                        if (result != 0) {
+                            return result;
                         }
-                        Flag *p = (Flag *)GsMem_Alloc(0x3c);
-                        if (p == 0) {
-                            Gpi_SetErrorString(ctx, data_02100d40);
-                            return 1;
-                        }
-                        p->zero = 0;
-                        Gpi_CopyString(p->name, d->a5c, 0x33);
-                        if (value[0] == '0') p->flag = 0;
-                        else p->flag = 1;
-                        r = Gpi_QueueCallback(ctx, cb2, (int)p, req, 0);
-                        if (r != 0) return r;
                     }
-                } else if (d->kind == 3) {
-                    cb3 = req->callback;
-                    if (cb3.fn != 0) {
-                        List *p = (List *)GsMem_Alloc(0x44);
-                        int done;
-                        if (p == 0) {
-                            Gpi_SetErrorString(ctx, data_02100d40);
-                            return 1;
+                    GsMem_Free(reply.matches);
+                    reply.matches = 0;
+                } else if (search->type == SEARCH_EMAIL_VALID) {
+                    onEmailValid = operation->callback;
+                    if (onEmailValid.function != 0) {
+                        READ_FIELD()
+                        if (!IS_TEXT(key, gGpiEmailValidReplyKey)) {
+                            RETURN_UNEXPECTED_DATA
                         }
-                        p->zero = 0;
-                        strcpy(p->name, d->a5c);
-                        p->count = 0;
-                        p->names = 0;
-                        p->values = 0;
-                        r = func_0205ff8c((int *)ctx, d->response.data, &pos, key, value);
-                        if (r != 0) return r;
-                        if (strcmp((u8 *)key, (u8 *)data_02100f68) != 0) {
-                            Gpi_SetError((int *)ctx, 1, (int)data_02100f3c);
-                            Gpi_QueueError(ctx, 3, 1);
-                            return 3;
+                        EmailValidReply *reply =
+                            (EmailValidReply *)GsMem_Alloc(sizeof(EmailValidReply));
+                        if (reply == 0) {
+                            RETURN_OUT_OF_MEMORY
                         }
-                        done = 0;
+                        reply->result = GP_NO_ERROR;
+                        Gpi_CopyString(reply->email, search->email, GP_EMAIL_SIZE);
+                        if (value[0] == '0') {
+                            reply->isValid = 0;
+                        } else {
+                            reply->isValid = 1;
+                        }
+                        QUEUE_REPLY(onEmailValid, reply, CALLBACK_PLAIN)
+                    }
+                } else if (search->type == SEARCH_NICKS) {
+                    onNicks = operation->callback;
+                    if (onNicks.function != 0) {
+                        NicksReply *reply = (NicksReply *)GsMem_Alloc(sizeof(NicksReply));
+                        int isDone;
+
+                        if (reply == 0) {
+                            RETURN_OUT_OF_MEMORY
+                        }
+                        reply->result = GP_NO_ERROR;
+                        strcpy(reply->email, search->email);
+                        reply->count = 0;
+                        reply->nicks = 0;
+                        reply->uniqueNicks = 0;
+                        READ_FIELD()
+                        if (!IS_TEXT(key, gGpiSearchNrKey)) {
+                            RETURN_UNEXPECTED_DATA
+                        }
+                        isDone = 0;
                         do {
-                            r = func_0205ff8c((int *)ctx, d->response.data, &pos, key, value);
-                            if (r != 0) return r;
-                            if (strcmp((u8 *)key, (u8 *)data_02100f08) == 0) {
-                                char **names = (char **)GsMem_ResizeBlock(p->names, (p->count + 1) * 4);
-                                char *name;
-                                if (names == 0) {
-                                    Gpi_SetErrorString(ctx, data_02100d40);
-                                    return 1;
+                            READ_FIELD()
+                            if (IS_TEXT(key, gGpiSearchNickReplyKey)) {
+                                char **nicks = (char **)GsMem_ResizeBlock(
+                                    reply->nicks, (reply->count + 1) * sizeof(char *));
+                                char *nick;
+
+                                if (nicks == 0) {
+                                    RETURN_OUT_OF_MEMORY
                                 }
-                                p->names = names;
-                                name = (char *)GsMem_Alloc(0x1f);
-                                if (name == 0) {
-                                    Gpi_SetErrorString(ctx, data_02100d40);
-                                    return 1;
+                                reply->nicks = nicks;
+                                nick = (char *)GsMem_Alloc(GP_NICK_SIZE);
+                                if (nick == 0) {
+                                    RETURN_OUT_OF_MEMORY
                                 }
-                                p->names[p->count] = name;
-                                Gpi_CopyString(p->names[p->count], value, 0x1f);
-                                p->count++;
-                            } else if (strcmp((u8 *)key, (u8 *)data_02100f10) == 0) {
-                                if (p->count > 0) {
-                                    char **values = (char **)GsMem_ResizeBlock(p->values, p->count * 4);
-                                    char *v;
-                                    if (values == 0) {
-                                        Gpi_SetErrorString(ctx, data_02100d40);
-                                        return 1;
+                                reply->nicks[reply->count] = nick;
+                                Gpi_CopyString(reply->nicks[reply->count], value, GP_NICK_SIZE);
+                                reply->count++;
+                            } else if (IS_TEXT(key, data_02100f10)) {
+                                /* Belongs to the nick before it. */
+                                if (reply->count > 0) {
+                                    char **uniqueNicks = (char **)GsMem_ResizeBlock(
+                                        reply->uniqueNicks, reply->count * sizeof(char *));
+                                    char *uniqueNick;
+
+                                    if (uniqueNicks == 0) {
+                                        RETURN_OUT_OF_MEMORY
                                     }
-                                    p->values = values;
-                                    v = (char *)GsMem_Alloc(0x15);
-                                    if (v == 0) {
-                                        Gpi_SetErrorString(ctx, data_02100d40);
-                                        return 1;
+                                    reply->uniqueNicks = uniqueNicks;
+                                    uniqueNick = (char *)GsMem_Alloc(GP_UNIQUE_NICK_SIZE);
+                                    if (uniqueNick == 0) {
+                                        RETURN_OUT_OF_MEMORY
                                     }
-                                    p->values[p->count - 1] = v;
-                                    Gpi_CopyString(p->values[p->count - 1], value, 0x15);
+                                    reply->uniqueNicks[reply->count - 1] = uniqueNick;
+                                    Gpi_CopyString(reply->uniqueNicks[reply->count - 1], value,
+                                                   GP_UNIQUE_NICK_SIZE);
                                 }
-                            } else if (strcmp((u8 *)key, (u8 *)data_02100f6c) == 0) done = 1;
-                            else {
-                                Gpi_SetError((int *)ctx, 1, (int)data_02100f3c);
-                                Gpi_QueueError(ctx, 3, 1);
-                                return 3;
-                            }
-                        } while (done == 0);
-                        r = Gpi_QueueCallback(ctx, cb3, (int)p, req, 3);
-                        if (r != 0) return r;
-                    }
-                } else if (d->kind == 4) {
-                    cb4 = req->callback;
-                    if (cb4.fn != 0) {
-                        records = (Records *)GsMem_Alloc(0x10);
-                        if (records == 0) {
-                            Gpi_SetErrorString(ctx, data_02100d40);
-                            return 1;
-                        }
-                        recordsDone = 0;
-                        records->value = d->f138;
-                        records->zero = 0;
-                        records->count = 0;
-                        records->records = 0;
-                        do {
-                            r = func_0205ff8c((int *)ctx, d->response.data, &pos, key, value);
-                            if (r != 0) return r;
-                            if (strcmp((u8 *)key, (u8 *)data_02100f74) == 0) recordsDone = 1;
-                            else if (strcmp((u8 *)key, (u8 *)data_02100f7c) == 0) {
-                                Record *entry;
-                                int inner;
-                                records->count++;
-                                records->records = (Record *)GsMem_ResizeBlock(records->records, records->count * 0x128);
-                                if (records->records == 0) {
-                                    Gpi_SetErrorString(ctx, data_02100d40);
-                                    return 1;
-                                }
-                                entry = &records->records[records->count - 1];
-                                memset(entry, 0, 0x128);
-                                entry->value = 1;
-                                entry->id = atol(value);
-                                inner = 0;
-                                do {
-                                    int previous = pos;
-                                    r = func_0205ff8c((int *)ctx, d->response.data, &pos, key, value);
-                                    if (r != 0) return r;
-                                    if (strcmp((u8 *)key, (u8 *)data_02100f80) == 0) Gpi_CopyString(entry->text, value, 0x100);
-                                    else if (strcmp((u8 *)key, (u8 *)data_02100f08) == 0) Gpi_CopyString(entry->name, value, 0x1f);
-                                    if (strcmp((u8 *)key, (u8 *)data_02100f88) == 0) entry->value = atol(value);
-                                    else if (strcmp((u8 *)key, (u8 *)data_02100f7c) == 0 || strcmp((u8 *)key, (u8 *)data_02100f74) == 0) {
-                                        pos = previous;
-                                        inner = 1;
-                                    }
-                                } while (inner == 0);
+                            } else if (IS_TEXT(key, gGpiNicksDoneKey)) {
+                                isDone = 1;
                             } else {
-                                Gpi_SetError((int *)ctx, 1, (int)data_02100f3c);
-                                Gpi_QueueError(ctx, 3, 1);
-                                return 3;
+                                RETURN_UNEXPECTED_DATA
                             }
-                        } while (recordsDone == 0);
-                        r = Gpi_QueueCallback(ctx, cb4, (int)records, req, 4);
-                        if (r != 0) return r;
+                        } while (isDone == 0);
+                        QUEUE_REPLY(onNicks, reply, CALLBACK_NICKS)
                     }
-                } else if (d->kind == 5) {
-                    cb5 = req->callback;
-                    if (cb5.fn != 0) {
-                        r = func_0205ff8c((int *)ctx, d->response.data, &pos, key, value);
-                        if (r != 0) return r;
-                        if (strcmp((u8 *)key, (u8 *)data_02100f94) != 0) {
-                            Gpi_SetError((int *)ctx, 1, (int)data_02100f3c);
-                            Gpi_QueueError(ctx, 3, 1);
-                            return 3;
+                } else if (search->type == SEARCH_PRODUCT_PLAYERS) {
+                    onPlayers = operation->callback;
+                    if (onPlayers.function != 0) {
+                        playersReply =
+                            (ProductPlayersReply *)GsMem_Alloc(sizeof(ProductPlayersReply));
+                        if (playersReply == 0) {
+                            RETURN_OUT_OF_MEMORY
                         }
-                        int a = atol(value);
-                        int b;
-                        Numbers *p;
-                        if (a != 0) {
-                            owner->f418 = a;
-                            b = 0;
-                        } else {
-                            if (Gpi_CopyCommandValue(d->response.data, data_02100f98, value, 0x200) == 0) {
-                                Gpi_SetError((int *)ctx, 1, (int)data_02100f3c);
-                                Gpi_QueueError(ctx, 3, 1);
-                                return 3;
-                            }
-                            b = atol(value);
-                        }
-                        p = (Numbers *)GsMem_Alloc(8);
-                        if (p == 0) {
-                            Gpi_SetErrorString(ctx, data_02100d40);
-                            return 1;
-                        }
-                        p->a = a;
-                        p->b = b;
-                        r = Gpi_QueueCallback(ctx, cb5, (int)p, req, 0);
-                        if (r != 0) return r;
-                    }
-                } else if (d->kind == 6) {
-                    cb6 = req->callback;
-                    if (cb6.fn != 0) {
-                        r = func_0205ff8c((int *)ctx, d->response.data, &pos, key, value);
-                        if (r != 0) return r;
-                        if (strcmp((u8 *)key, (u8 *)data_02100fa0) != 0) {
-                            Gpi_SetError((int *)ctx, 1, (int)data_02100f3c);
-                            Gpi_QueueError(ctx, 3, 1);
-                            return 3;
-                        }
-                        int a = atol(value);
-                        int b;
-                        Numbers *p;
-                        if (a != 0) owner->f418 = a;
-                        if (Gpi_CopyCommandValue(d->response.data, data_02100f98, value, 0x200) == 0) {
-                            if (a == 0) {
-                                Gpi_SetError((int *)ctx, 1, (int)data_02100f3c);
-                                Gpi_QueueError(ctx, 3, 1);
-                                return 3;
-                            }
-                            b = 0;
-                        } else b = atol(value);
-                        p = (Numbers *)GsMem_Alloc(8);
-                        if (p == 0) {
-                            Gpi_SetErrorString(ctx, data_02100d40);
-                            return 1;
-                        }
-                        p->a = a;
-                        p->b = b;
-                        r = Gpi_QueueCallback(ctx, cb6, (int)p, req, 0);
-                        if (r != 0) return r;
-                    }
-                } else if (d->kind == 7) {
-                    cb7 = req->callback;
-                    if (cb7.fn != 0) {
-                        entriesResult = (Entries *)GsMem_Alloc(0xc);
-                        if (entriesResult == 0) {
-                            Gpi_SetErrorString(ctx, data_02100d40);
-                            return 1;
-                        }
-                        entriesResult->zero = 0;
-                        entriesResult->count = 0;
-                        entriesResult->entries = 0;
-                        r = func_0205ff8c((int *)ctx, d->response.data, &pos, key, value);
-                        if (r != 0) return r;
-                        if (strcmp((u8 *)key, (u8 *)data_02100fa4) != 0) {
-                            Gpi_SetError((int *)ctx, 1, (int)data_02100f3c);
-                            Gpi_QueueError(ctx, 3, 1);
-                            return 3;
-                        }
-                        entriesDone = 0;
+                        isPlayersDone = 0;
+                        playersReply->productId = search->productId;
+                        playersReply->result = GP_NO_ERROR;
+                        playersReply->count = 0;
+                        playersReply->players = 0;
                         do {
-                            r = func_0205ff8c((int *)ctx, d->response.data, &pos, key, value);
-                            if (r != 0) return r;
-                            if (strcmp((u8 *)key, (u8 *)data_02100fac) == 0) entriesDone = 1;
-                            else if (strcmp((u8 *)key, (u8 *)data_02100fb4) == 0) {
-                                Entry *entry;
-                                Entry *entries = (Entry *)GsMem_ResizeBlock(entriesResult->entries, (entriesResult->count + 1) * 0xac);
-                                if (entries == 0) {
-                                    Gpi_SetErrorString(ctx, data_02100d40);
-                                    return 1;
+                            READ_FIELD()
+                            if (IS_TEXT(key, gGpiPlayerSearchDoneKey)) {
+                                isPlayersDone = 1;
+                            } else if (IS_TEXT(key, gGpiSearchPlayerKey)) {
+                                ProductPlayer *player;
+                                int isPlayerDone;
+
+                                playersReply->count++;
+                                playersReply->players = (ProductPlayer *)GsMem_ResizeBlock(
+                                    playersReply->players,
+                                    playersReply->count * sizeof(ProductPlayer));
+                                if (playersReply->players == 0) {
+                                    RETURN_OUT_OF_MEMORY
                                 }
-                                entriesResult->entries = entries;
-                                entry = &entriesResult->entries[entriesResult->count];
-                                memset(entry, 0, 0xac);
-                                entriesResult->count++;
-                                entry->id = atol(value);
+                                player = &playersReply->players[playersReply->count - 1];
+                                memset(player, 0, sizeof(ProductPlayer));
+                                player->statusCode = 1;
+                                player->profileId = atol(value);
+                                isPlayerDone = 0;
+                                do {
+                                    int previous = offset;
+
+                                    READ_FIELD()
+                                    if (IS_TEXT(key, gGpiSearchReplyStatusKey)) {
+                                        Gpi_CopyString(player->status, value, GP_STATUS_SIZE);
+                                    } else if (IS_TEXT(key, gGpiSearchNickReplyKey)) {
+                                        Gpi_CopyString(player->nick, value, GP_NICK_SIZE);
+                                    }
+                                    if (IS_TEXT(key, gGpiSearchStatusCodeKey)) {
+                                        player->statusCode = atol(value);
+                                    } else if (IS_TEXT(key, gGpiSearchPlayerKey) ||
+                                               IS_TEXT(key, gGpiPlayerSearchDoneKey)) {
+                                        offset = previous;
+                                        isPlayerDone = 1;
+                                    }
+                                } while (isPlayerDone == 0);
+                            } else {
+                                RETURN_UNEXPECTED_DATA
+                            }
+                        } while (isPlayersDone == 0);
+                        QUEUE_REPLY(onPlayers, playersReply, CALLBACK_PRODUCT_PLAYERS)
+                    }
+                } else if (search->type == SEARCH_CHECK_USER) {
+                    onCheckUser = operation->callback;
+                    if (onCheckUser.function != 0) {
+                        READ_FIELD()
+                        if (!IS_TEXT(key, gGpiSearchCurReplyKey)) {
+                            RETURN_UNEXPECTED_DATA
+                        }
+                        int error = atol(value);
+                        int profileId;
+                        UserReply *reply;
+
+                        if (error != 0) {
+                            c->errorCode = error;
+                            profileId = 0;
+                        } else {
+                            if (Gpi_CopyCommandValue(search->inputBuffer.buffer, gGpiSearchPidKey,
+                                                     value, sizeof(value)) == 0) {
+                                RETURN_UNEXPECTED_DATA
+                            }
+                            profileId = atol(value);
+                        }
+                        reply = (UserReply *)GsMem_Alloc(sizeof(UserReply));
+                        if (reply == 0) {
+                            RETURN_OUT_OF_MEMORY
+                        }
+                        reply->result = error;
+                        reply->profileId = profileId;
+                        QUEUE_REPLY(onCheckUser, reply, CALLBACK_PLAIN)
+                    }
+                } else if (search->type == SEARCH_NEW_USER) {
+                    onNewUser = operation->callback;
+                    if (onNewUser.function != 0) {
+                        READ_FIELD()
+                        if (!IS_TEXT(key, data_02100fa0)) {
+                            RETURN_UNEXPECTED_DATA
+                        }
+                        int error = atol(value);
+                        int profileId;
+                        UserReply *reply;
+
+                        if (error != 0) {
+                            c->errorCode = error;
+                        }
+                        if (Gpi_CopyCommandValue(search->inputBuffer.buffer, gGpiSearchPidKey, value,
+                                                 sizeof(value)) == 0) {
+                            if (error == 0) {
+                                RETURN_UNEXPECTED_DATA
+                            }
+                            profileId = 0;
+                        } else {
+                            profileId = atol(value);
+                        }
+                        reply = (UserReply *)GsMem_Alloc(sizeof(UserReply));
+                        if (reply == 0) {
+                            RETURN_OUT_OF_MEMORY
+                        }
+                        reply->result = error;
+                        reply->profileId = profileId;
+                        QUEUE_REPLY(onNewUser, reply, CALLBACK_PLAIN)
+                    }
+                } else if (search->type == SEARCH_OTHERS) {
+                    onOthers = operation->callback;
+                    if (onOthers.function != 0) {
+                        othersReply = (OthersReply *)GsMem_Alloc(sizeof(OthersReply));
+                        if (othersReply == 0) {
+                            RETURN_OUT_OF_MEMORY
+                        }
+                        othersReply->result = GP_NO_ERROR;
+                        othersReply->count = 0;
+                        othersReply->profiles = 0;
+                        READ_FIELD()
+                        if (!IS_TEXT(key, gGpiOthersReplyKey)) {
+                            RETURN_UNEXPECTED_DATA
+                        }
+                        isOthersDone = 0;
+                        do {
+                            READ_FIELD()
+                            if (IS_TEXT(key, gGpiSearchOthersDoneKey)) {
+                                isOthersDone = 1;
+                            } else if (IS_TEXT(key, gGpiSearchOtherKey)) {
+                                GpProfileMatch *other;
+                                GpProfileMatch *profiles = (GpProfileMatch *)GsMem_ResizeBlock(
+                                    othersReply->profiles,
+                                    (othersReply->count + 1) * sizeof(GpProfileMatch));
+
+                                if (profiles == 0) {
+                                    RETURN_OUT_OF_MEMORY
+                                }
+                                othersReply->profiles = profiles;
+                                other = &othersReply->profiles[othersReply->count];
+                                memset(other, 0, sizeof(GpProfileMatch));
+                                othersReply->count++;
+                                other->profileId = atol(value);
                                 {
-                                    int inner = 0;
+                                    int isOtherDone = 0;
+
                                     do {
-                                        int previous = pos;
-                                        r = func_0205ff8c((int *)ctx, d->response.data, &pos, key, value);
-                                        if (r != 0) return r;
-                                        if (strcmp((u8 *)key, (u8 *)data_02100f08) == 0) Gpi_CopyString(entry->a, value, 0x1f);
-                                        else if (strcmp((u8 *)key, (u8 *)data_02100f10) == 0) Gpi_CopyString(entry->b, value, 0x15);
-                                        else if (strcmp((u8 *)key, (u8 *)data_02100fb8) == 0) Gpi_CopyString(entry->c, value, 0x1f);
-                                        else if (strcmp((u8 *)key, (u8 *)data_02100fc0) == 0) Gpi_CopyString(entry->d, value, 0x1f);
-                                        else if (strcmp((u8 *)key, (u8 *)data_02100f34) == 0) Gpi_CopyString(entry->e, value, 0x33);
-                                        else if (strcmp((u8 *)key, (u8 *)data_02100fb4) == 0 || strcmp((u8 *)key, (u8 *)data_02100fac) == 0) {
-                                            inner = 1;
-                                            pos = previous;
+                                        int previous = offset;
+
+                                        READ_FIELD()
+                                        if (IS_TEXT(key, gGpiSearchNickReplyKey)) {
+                                            Gpi_CopyString(other->nick, value, GP_NICK_SIZE);
+                                        } else if (IS_TEXT(key, data_02100f10)) {
+                                            Gpi_CopyString(other->uniqueNick, value,
+                                                           GP_UNIQUE_NICK_SIZE);
+                                        } else if (IS_TEXT(key, gGpiSearchReplyFirstNameKey)) {
+                                            Gpi_CopyString(other->firstName, value,
+                                                           GP_FIRST_NAME_SIZE);
+                                        } else if (IS_TEXT(key, gGpiLastNameField)) {
+                                            Gpi_CopyString(other->lastName, value,
+                                                           GP_LAST_NAME_SIZE);
+                                        } else if (IS_TEXT(key, gGpiSearchEmailField)) {
+                                            Gpi_CopyString(other->email, value, GP_EMAIL_SIZE);
+                                        } else if (IS_TEXT(key, gGpiSearchOtherKey) ||
+                                                   IS_TEXT(key, gGpiSearchOthersDoneKey)) {
+                                            isOtherDone = 1;
+                                            offset = previous;
                                         }
-                                    } while (inner == 0);
+                                    } while (isOtherDone == 0);
                                 }
                             } else {
-                                Gpi_SetError((int *)ctx, 1, (int)data_02100f3c);
-                                Gpi_QueueError(ctx, 3, 1);
-                                return 3;
+                                RETURN_UNEXPECTED_DATA
                             }
-                        } while (entriesDone == 0);
-                        r = Gpi_QueueCallback(ctx, cb7, (int)entriesResult, req, 8);
-                        if (r != 0) return r;
+                        } while (isOthersDone == 0);
+                        QUEUE_REPLY(onOthers, othersReply, CALLBACK_OTHERS)
                     }
-                } else if (d->kind == 8) {
-                    cb8 = req->callback;
-                    if (cb8.fn != 0) {
+                } else if (search->type == SEARCH_UNIQUE_NICKS) {
+                    onUniqueNicks = operation->callback;
+                    if (onUniqueNicks.function != 0) {
                         int count = 0;
-                        Names *p = (Names *)GsMem_Alloc(0xc);
-                        int done;
-                        if (p == 0) {
-                            Gpi_SetErrorString(ctx, data_02100d40);
-                            return 1;
+                        UniqueNicksReply *reply =
+                            (UniqueNicksReply *)GsMem_Alloc(sizeof(UniqueNicksReply));
+                        int isDone;
+
+                        if (reply == 0) {
+                            RETURN_OUT_OF_MEMORY
                         }
-                        p->zero = 0;
-                        p->count = 0;
-                        p->names = 0;
-                        r = func_0205ff8c((int *)ctx, d->response.data, &pos, key, value);
-                        if (r != 0) return r;
-                        if (strcmp((u8 *)key, (u8 *)data_02100fc8) != 0) {
-                            Gpi_SetError((int *)ctx, 1, (int)data_02100f3c);
-                            Gpi_QueueError(ctx, 3, 1);
-                            return 3;
+                        reply->result = GP_NO_ERROR;
+                        reply->numSuggestedNicks = 0;
+                        reply->suggestedNicks = 0;
+                        READ_FIELD()
+                        if (!IS_TEXT(key, gGpiSuggestedNicksReplyKey)) {
+                            RETURN_UNEXPECTED_DATA
                         }
-                        p->count = atol(value);
-                        p->names = (char **)GsMem_Alloc(p->count * 4);
-                        if (p->names == 0) {
-                            Gpi_SetErrorString(ctx, data_02100d40);
-                            return 1;
+                        reply->numSuggestedNicks = atol(value);
+                        reply->suggestedNicks =
+                            (char **)GsMem_Alloc(reply->numSuggestedNicks * sizeof(char *));
+                        if (reply->suggestedNicks == 0) {
+                            RETURN_OUT_OF_MEMORY
                         }
-                        done = 0;
+                        isDone = 0;
                         do {
-                            r = func_0205ff8c((int *)ctx, d->response.data, &pos, key, value);
-                            if (r != 0) return r;
-                            if (strcmp((u8 *)key, (u8 *)data_02100f08) == 0) {
-                                p->names[count] = (char *)GsMem_Alloc(0x15);
-                                if (p->names[count] == 0) {
-                                    Gpi_SetErrorString(ctx, data_02100d40);
-                                    return 1;
+                            READ_FIELD()
+                            if (IS_TEXT(key, gGpiSearchNickReplyKey)) {
+                                reply->suggestedNicks[count] =
+                                    (char *)GsMem_Alloc(GP_UNIQUE_NICK_SIZE);
+                                if (reply->suggestedNicks[count] == 0) {
+                                    RETURN_OUT_OF_MEMORY
                                 }
-                                Gpi_CopyString(p->names[count], value, 0x15);
+                                Gpi_CopyString(reply->suggestedNicks[count], value,
+                                               GP_UNIQUE_NICK_SIZE);
                                 count++;
-                            } else if (strcmp((u8 *)key, (u8 *)data_02100fcc) == 0) {
-                                if (count != p->count) Assert_Fail(data_02100fd4, data_02100d70, 0, 0x515);
-                                p->count = count;
-                                done = 1;
+                            } else if (IS_TEXT(key, gGpiSearchSuggestionsDoneKey)) {
+                                if (count != reply->numSuggestedNicks) {
+                                    Assert_Fail(gGpiNickCountAssertText, gGpiSearchFileName, 0, 0x515);
+                                }
+                                reply->numSuggestedNicks = count;
+                                isDone = 1;
                             } else {
-                                Gpi_SetError((int *)ctx, 1, (int)data_02100f3c);
-                                Gpi_QueueError(ctx, 3, 1);
-                                return 3;
+                                RETURN_UNEXPECTED_DATA
                             }
-                        } while (done == 0);
-                        r = Gpi_QueueCallback(ctx, cb8, (int)p, req, 9);
-                        if (r != 0) return r;
+                        } while (isDone == 0);
+                        QUEUE_REPLY(onUniqueNicks, reply, CALLBACK_UNIQUE_NICKS)
                     }
-                } else Assert_Fail(data_02100eb0, data_02100d70, 0, 0x52a);
-                d->done = 1;
+                } else {
+                    Assert_Fail(gGpiSearchZeroText, gGpiSearchFileName, 0, 0x52a);
+                }
+                search->remove = 1;
                 again = 0;
             }
         }
-        if (again != 0) func_020552b0(10);
+        if (again != 0) {
+            Gs_Sleep(10);
+        }
     } while (again != 0);
-    return 0;
+    return GP_NO_ERROR;
 }

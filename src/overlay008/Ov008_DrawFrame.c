@@ -31,7 +31,7 @@ void Ov008_DrawFrame(void) {
             } else {
                 NNS_G2dResetAnimCtrlState(cart);
                 NNS_G2dSetAnimCtrlCurrentFrame(cart, 0);
-                func_0207fd08(cart, 0);
+                G2d_ApplyCellFrame(cart, 0);
                 cart->control.active = 1;
                 gOv008_Shop.cartTimer = 0;
             }

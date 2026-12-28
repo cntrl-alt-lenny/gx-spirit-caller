@@ -1,27 +1,29 @@
 #include "game/ov002_effect_steps.h"
 
 extern int Ov002_FindInGrave(int player, int copy);
-extern int Ov002_CountFreeMonsterZones(int);
-extern int func_ov002_021c33e4(int player, int gravePlayer, int graveIndex);
-extern void func_ov002_021e2b3c(void);
-extern void func_ov002_021e2c5c(void);
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(void *effect, int);
+extern int Ov002_CountFreeMonsterZones(int player);
+extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
+extern void Ov002_BeginEventGroup(void);
+extern void Ov002_EndEventGroup(void);
+extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
 extern void func_ov002_0227adb8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 
-int Ov002_ResolveReviveEligibleGroupMembers(Ov002Effect *effect, int previous) {
+/* Summons the targets from the graveyard, one at each call, while there are free zones. For
+ * WATER_DRAGON there must be room for all that can be summoned. */
+int Ov002_ResolveReviveEligibleGroupMembers(Ov002Effect *effect, Ov002Effect *context) {
     int i, count, graveIndex;
 
     switch (EFFECTS.resolveResult) {
     case RESOLVE_BEGIN:
-        if (Ov002_CanActivateSpecialSummonWithFreeZone(effect, previous) == 0) {
+        if (Ov002_CanActivateSpecialSummonWithFreeZone(effect, context) == 0) {
             return 0;
         }
         if (effect->id == WATER_DRAGON) {
             count = 0;
             for (i = 0; i < effect->unk7; i++) {
                 graveIndex = Ov002_FindInGrave(effect->player, Ov002_GetTargetCopy(effect, i));
-                if (graveIndex >= 0 && func_ov002_021c33e4(effect->player, effect->player,
-                        graveIndex) != 0) {
+                if (graveIndex >= 0 && Ov002_CanSpecialSummonFromGrave(effect->player,
+                        effect->player, graveIndex) != 0) {
                     count++;
                 }
             }
@@ -29,16 +31,16 @@ int Ov002_ResolveReviveEligibleGroupMembers(Ov002Effect *effect, int previous) {
                 return 0;
             }
         }
-        func_ov002_021e2b3c();
+        Ov002_BeginEventGroup();
         EFFECTS.targetIndex = 0;
         return 0x7f;
     case 0x7f:
         if (EFFECTS.targetIndex < effect->unk7 &&
                 Ov002_CountFreeMonsterZones(effect->player) != 0) {
-            graveIndex = Ov002_FindInGrave(effect->player, Ov002_GetTargetCopy(effect,
-                    EFFECTS.targetIndex));
-            if (graveIndex >= 0 && func_ov002_021c33e4(effect->player, effect->player,
-                        graveIndex) != 0) {
+            graveIndex = Ov002_FindInGrave(effect->player,
+                    Ov002_GetTargetCopy(effect, EFFECTS.targetIndex));
+            if (graveIndex >= 0 && Ov002_CanSpecialSummonFromGrave(effect->player, effect->player,
+                    graveIndex) != 0) {
                 func_ov002_0227adb8(effect->player,
                         &DUEL.players[effect->player & 1].grave[graveIndex], 1, effect->id << 16);
             }
@@ -47,7 +49,7 @@ int Ov002_ResolveReviveEligibleGroupMembers(Ov002Effect *effect, int previous) {
         }
         return 0x7e;
     case 0x7e:
-        func_ov002_021e2c5c();
+        Ov002_EndEventGroup();
         return 0;
     default:
         return 0;

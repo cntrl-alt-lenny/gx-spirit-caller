@@ -1,10 +1,12 @@
-/* GsQuery_AppendServer: append n to the tail-list in o — link old tail (o->f4) to n,
- * seed head (o->f0) if empty, bump count (o->f8). */
-void GsQuery_AppendServer(int *o, int *n){
-    int *t = (int *)o[1];
-    if (t) t[8] = (int)n;
-    o[1] = (int)n;
-    n[8] = 0;
-    if (o[0] == 0) o[0] = (int)n;
-    o[2]++;
+#include "game/server_browser.h"
+
+/* Puts the server last in the queue. */
+void GsQuery_AppendServer(GsServerQueue *queue, GsServer *server) {
+    GsServer *last = queue->tail;
+
+    if (last) last->next = server;
+    queue->tail = server;
+    server->next = 0;
+    if (queue->head == 0) queue->head = server;
+    queue->count++;
 }

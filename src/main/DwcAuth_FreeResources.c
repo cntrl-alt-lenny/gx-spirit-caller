@@ -1,18 +1,17 @@
-extern void *data_0219d9d4;
-extern char data_020fe66c[];
-extern void DwcHttp_CleanupRequest(int self);
+#include "game/dwc_http.h"
 
-typedef void (*Callback)(void *, void *, int);
+extern char gDwcAuthFreeWorkTag[]; /* "FREE DWCauth" */
 
 void DwcAuth_FreeResources(void) {
-    if (data_0219d9d4 == 0) {
+    if (gDwcAuthWork == 0) {
         return;
     }
-    char *base = (char *)data_0219d9d4 + 0x1000;
-    Callback cb = *(Callback *)(base + 0x210);
-    if (*(int *)(base + 0x314) != 0) {
-        DwcHttp_CleanupRequest(*(int *)(base + 0x314));
+
+    DwcHttpFreeFunc freeFunc = gDwcAuthWork->config.free;
+
+    if (gDwcAuthWork->http != 0) {
+        DwcHttp_CleanupRequest(gDwcAuthWork->http);
     }
-    cb(data_020fe66c, data_0219d9d4, 0);
-    data_0219d9d4 = 0;
+    freeFunc(gDwcAuthFreeWorkTag, gDwcAuthWork, 0);
+    gDwcAuthWork = 0;
 }

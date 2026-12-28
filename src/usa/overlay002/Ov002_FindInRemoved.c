@@ -1,30 +1,13 @@
-typedef unsigned int u32;
-typedef signed int s32;
+#include "../game/ov002_field.h"
 
-extern char data_ov002_022cf08c[];
-extern char data_ov002_022cf0a8[];
-
-s32 Ov002_FindInRemoved(u32 a, u32 b)
-{
+/* Index of a copy among the player's removed cards, or -1. */
+s32 Ov002_FindInRemoved(u32 player, u32 copy) {
     u32 i;
-    u32 off = (a & 1) * 0x868;
-    char *base;
-    u32 *p;
 
-    i = 0;
-    if (i < *(u32 *)(data_ov002_022cf0a8 + off)) {
-        base = data_ov002_022cf08c + off;
-        p = (u32 *)(base + 0x5d0);
-        do {
-            u32 w = *p;
-            u32 hi = (w << 2) >> 24;
-            u32 lo = (w << 18) >> 31;
-            if (b == hi * 2 + lo) {
-                return i;
-            }
-            i++;
-            p++;
-        } while (i < *(u32 *)(base + 0x1c));
+    for (i = 0; i < DUEL.players[player & 1].removedCount; i++) {
+        if (copy == COPY(DUEL.players[player & 1].removed[i])) {
+            return i;
+        }
     }
     return -1;
 }

@@ -3,17 +3,17 @@
 #include "game/ov002_duel.h"
 
 extern int Ov002_GetSlotCardId(int player, int slot);
-extern int func_020312a0(int);
+extern int Card_HasUncappedCounters(int x);
 extern void Ov002_QueueCommand(u16 command, u16 b, u16 c, u16 d);
 
 void func_ov002_021d93e0(int a, int b, int c)
 {
     int v;
 
-    if (func_020312a0(Ov002_GetSlotCardId(a, b)) == 0) {
+    if (Card_HasUncappedCounters(Ov002_GetSlotCardId(a, b)) == 0) {
         return;
     }
-    v = data_ov002_022cf16c.players[a & 1].slots[b].counter;
+    v = gOv002_Duel.players[a & 1].slots[b].counter;
     if (c > 0) {
         Ov002_QueueCommand((a != 0 ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_CHANGE_COUNTERS, b,
                 (short)c, 1);

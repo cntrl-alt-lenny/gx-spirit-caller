@@ -1,15 +1,18 @@
-/* Ov002_FitsSlotAcidTrapHole: 0x868 accessor wrapper — proceed only if the cf1a4
- * sub-row field is clear and the adjacent cf1a2 field is set, then forward to
- * func_ov002_021c1ef0. */
-extern unsigned short data_ov002_022cf1a4[];
-extern unsigned short data_ov002_022cf1a2[];
-extern int func_ov002_021c1ef0(void *card, int side, int slot);
-int Ov002_FitsSlotAcidTrapHole(void *self, int player, int idx) {
-    if (idx >= 5)
+#include "game/ov002_battle.h"
+#include "game/ov002_effect_steps.h"
+
+extern char gOv002_Duel_BattlePosition[]; /* First slot's battle position. */
+
+/* A face-down monster in Defense Position that the effect can target. */
+int Ov002_FitsSlotAcidTrapHole(Ov002Effect *effect, int player, int slot) {
+    if (slot >= MONSTER_SLOTS) {
         return 0;
-    if (*(unsigned short *)((char *)data_ov002_022cf1a4 + (player & 1) * 0x868 + idx * 20) != 0)
+    }
+    if (ACTIVE(PLAYER_OFFSET(player), slot) != 0) {
         return 0;
-    if (*(unsigned short *)((char *)data_ov002_022cf1a2 + (player & 1) * 0x868 + idx * 20) == 0)
+    }
+    if (*(u16 *)(gOv002_Duel_BattlePosition + PLAYER_OFFSET(player) + SLOT_OFFSET(slot)) == 0) {
         return 0;
-    return func_ov002_021c1ef0(self, player, idx) != 0;
+    }
+    return Ov002_CanTargetSlot(effect, player, slot) != 0;
 }

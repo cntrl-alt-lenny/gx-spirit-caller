@@ -6,7 +6,7 @@ void Ov004_SaveWarpSettings(void) {
     WarpSettings settings;
 
     if (Ov004_GetWarpSettings(&settings) != 1) {
-        func_02093b08();
+        OS_HaltForever();
     }
     Ov004_SaveWarpProfile(&settings);
 }

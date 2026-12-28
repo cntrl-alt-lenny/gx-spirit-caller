@@ -2,14 +2,17 @@
 #include <nitro/g3.h>
 #include <nitro/gx.h>
 
-extern char data_020ce2a0[];
+extern char gCardTextViewScript[];
 
-extern int func_0208ce70(void);
-extern void *Script_Open(void *script);
-extern int Script_Start(int *script);
+extern int Vram_ResetBgBanks(void);
+struct Script;
+extern struct Script *Script_Open(void *script);
+struct Script;
+extern int Script_Start(struct Script *script);
 extern int Script_GetSharedValue(int index);
 extern int Script_SetSharedValue(unsigned int index, unsigned int value);
-extern int Script_Close(void *slot);
+struct Script;
+extern int Script_Close(struct Script *slot);
 extern void CardText_SetVisible(int active);
 
 #define REG_3D_CONTROL (*(volatile unsigned short *)0x04000060)
@@ -18,7 +21,7 @@ extern void CardText_SetVisible(int active);
 
 void Ov002_SetCardTextVisible(Ov002CardText *view, int visible) {
     if (visible != 0) {
-        func_0208ce70();
+        Vram_ResetBgBanks();
         GX_SetBankForBG(0x60);
         GX_SetGraphicsMode(1, 0, 1);
         G3X_InitMtxStack();
@@ -39,7 +42,7 @@ void Ov002_SetCardTextVisible(Ov002CardText *view, int visible) {
             (REG_BG3CNT & 0x43) | 0xf00;
 
         if (view->script == 0) {
-            view->script = Script_Open(data_020ce2a0);
+            view->script = Script_Open(gCardTextViewScript);
         }
 
         Script_Start(view->script);

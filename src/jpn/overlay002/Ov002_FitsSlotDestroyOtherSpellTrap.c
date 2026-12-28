@@ -1,6 +1,6 @@
 #include "../game/ov002_effect_steps.h"
 
-extern int Ov002_IsTrapMonster(int, int);
+extern int Ov002_IsTrapMonster(int player, int slot);
 
 int Ov002_FitsSlotDestroyOtherSpellTrap(Ov002Effect *effect, int player, int slot) {
     if (slot < MONSTER_SLOTS) {
@@ -14,7 +14,7 @@ int Ov002_FitsSlotDestroyOtherSpellTrap(Ov002Effect *effect, int player, int slo
     if (COPY(SLOT(player, slot).card) == effect->copy) {
         return 0;
     }
-    if (func_ov002_021c1e10(effect, player, slot) == 0) {
+    if (Ov002_CanTargetSlot(effect, player, slot) == 0) {
         return 0;
     }
     return func_ov002_021c1fa4(effect, player, slot, 1) != 0;

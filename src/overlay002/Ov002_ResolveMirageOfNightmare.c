@@ -13,9 +13,9 @@ extern int Ov002_DrawCards(int player, int count);
 extern void Ov002_RequestRandomDiscard(int player, int opposingEffect, int count);
 int Ov002_ResolveMirageOfNightmare(struct Self *self) {
     if (self->f4.disabled) return 0;
-    if (self->f4.value != (data_ov002_022cf16c.players[self->f2.player & 1].slots[self->f2.index].card.index * 2 + data_ov002_022cf16c.players[self->f2.player & 1].slots[self->f2.index].card.player)) return 0;
-    if (data_ov002_022cf16c.turnPlayer != self->f2.player) {
-        int n = 4 - data_ov002_022cf16c.players[self->f2.player & 1].handCount;
+    if (self->f4.value != (gOv002_Duel.players[self->f2.player & 1].slots[self->f2.index].card.index * 2 + gOv002_Duel.players[self->f2.player & 1].slots[self->f2.index].card.player)) return 0;
+    if (gOv002_Duel.turnPlayer != self->f2.player) {
+        int n = 4 - gOv002_Duel.players[self->f2.player & 1].handCount;
         if (n != 0 && Ov002_DrawCards(self->f2.player, n) != 0)
             Ov002_QueueAddSlotEffect(self->f2.player, self->f2.index, self->id, 0x11, (u16)n);
     } else {

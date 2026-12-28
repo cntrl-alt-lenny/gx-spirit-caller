@@ -10,13 +10,13 @@ struct Card {
 };
 extern int Ov002_GetEquippedSlot(int player, int slot);
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_CanTribute(int self, int player, int slot);
+extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
 extern int Ov002_CountFreeMonsterZonesUncapped(int self);
-extern int Ov002_IsZoneUsable(int side, int slot);
+extern int Ov002_IsZoneUsable(int player, int slot);
 extern int Ov002_CanSpecialSummon(int a);
 extern int Ov002_GetCardListArgument(struct Card *self);
 extern int Ov002_CountListableCards(int player, int card, int filter);
-extern char data_ov002_022cf17c[];
+extern char gOv002_Duel_DeckCount[];
 int Ov002_CanActivateTributeEquippedForSummon(struct Card *self) {
  int slot;
  int side = self->player ^ self->other;
@@ -31,7 +31,7 @@ int Ov002_CanActivateTributeEquippedForSummon(struct Card *self) {
   if (slot != side || !Ov002_IsZoneUsable(slot, row)) return 0;
  }
  if (!Ov002_CanSpecialSummon(side)) return 0;
- if (*(int *)(data_ov002_022cf17c + (self->player & 1) * 0x868) == 0) {
+ if (*(int *)(gOv002_Duel_DeckCount + (self->player & 1) * 0x868) == 0) {
   int value = Ov002_GetCardListArgument(self);
   if (!Ov002_CountListableCards(self->player, self->id, value)) return 0;
  }

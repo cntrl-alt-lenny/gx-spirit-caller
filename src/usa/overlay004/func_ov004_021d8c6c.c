@@ -3,7 +3,8 @@ extern char gOv004_Scene[];
 extern void Touch_GetPoint(int *, int *);
 extern unsigned int Touch_IsReleased(void);
 extern void *Touch_IsHeldRaw(void);
-extern int Sound_PlayEffect(int, int, int, int);
+struct SoundEntry;
+extern struct SoundEntry *Sound_PlayEffect(int, int, int, int);
 
 typedef struct { int state, hover, choice, height, y, timer, mode; } Dialog;
 int Ov004_UpdateDialog(Dialog *p) {

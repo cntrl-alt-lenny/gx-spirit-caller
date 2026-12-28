@@ -4,12 +4,13 @@
 typedef unsigned int u32;
 typedef unsigned short u16;
 struct Mtx22 { int _[4]; };
-extern void func_0208b008(int matrix, int, int);
-extern void func_0208e2f4(u16 *, int, int);
+extern void MTX_SetScale22_(int *matrix, int a, int b);
+extern void G2x_SetPlaneBrightness(u16 *, int, int);
+extern void G2x_SetPlaneBrightness(u16 *, int, int);
 extern void G2x_SetBGyAffine_(u32, const struct Mtx22 *, int, int, int, int);
-extern void func_ov002_022aab80(void *unused0, int unused1);
+extern void Ov002_PhaseDisplayStub(void *unused0, int unused1);
 extern char data_ov002_022d0f04[];
-extern char data_ov002_022d1330[];
+extern char gOv002_BoardView[];
 extern struct { int f0; u32 :3; u32 mode:2; u32 :27; } gSave;
 
 void Ov002_UpdatePhaseBanner(Ov002Banner *banner) {
@@ -26,12 +27,12 @@ void Ov002_UpdatePhaseBanner(Ov002Banner *banner) {
         left = 16 -++ banner->step;
         scale = 0x1000 - (left << 10) / 8;
         G2x_SetBlendAlpha_((int *)0x04001050, 8, 63, banner->step, left);
-        func_0208b008((int)&m, scale, scale);
+        MTX_SetScale22_((int *)&m, scale, scale);
         G2x_SetBGyAffine_((u32)data_ov002_022d0f04, &m, 128, 16, -x, -y);
         banner->timer = 0;
     } else if (banner->step == 16) {
         if (banner->timer == 0) {
-            func_0208b008((int)&m, 0x1000, 0x1000);
+            MTX_SetScale22_((int *)&m, 0x1000, 0x1000);
             G2x_SetBGyAffine_((u32)data_ov002_022d0f04, &m, 128, 16, -x, -y);
             *(volatile u16 *)0x0400100e &= ~3;
         }
@@ -42,7 +43,7 @@ void Ov002_UpdatePhaseBanner(Ov002Banner *banner) {
         } else {
             banner->step += banner->timer >= 32;
             if (banner->timer <= 16) {
-                func_0208e2f4((volatile u16 *)0x04001050, 8, 16 - banner->timer);
+                G2x_SetPlaneBrightness((volatile u16 *)0x04001050, 8, 16 - banner->timer);
             }
         }
     } else if (banner->step < 24) {
@@ -53,7 +54,7 @@ void Ov002_UpdatePhaseBanner(Ov002Banner *banner) {
         u32 bits = (*(volatile u32 *)0x04001000 & 0x1f00) >> 8;
         *(volatile u32 *)0x04001000 = (*(volatile u32 *)0x04001000 & ~0x1f00) | ((bits & ~8) << 8);
         *(volatile u16 *)0x04001050 = 0;
-        func_ov002_022aab80(data_ov002_022d1330, banner->index);
+        Ov002_PhaseDisplayStub(gOv002_BoardView, banner->index);
         banner->mode = BANNER_NONE;
     }
 }

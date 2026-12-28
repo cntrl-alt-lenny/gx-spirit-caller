@@ -3,12 +3,12 @@
 struct slot {
     unsigned int id : 13;
 };
-extern char data_ov002_022cf16c[];
+extern char gOv002_Duel[];
 extern void Ov002_QueueCommand(unsigned short command, unsigned short b,
                                unsigned short c, unsigned short d);
 
 void Ov002_QueueFlipCardDisplay(int player, int slot, int faceUp) {
-    char *base = data_ov002_022cf16c + (player & 1) * 0x868;
+    char *base = gOv002_Duel + (player & 1) * 0x868;
     if (((struct slot *)(base + slot * 20 + 48))->id == 0) {
         return;
     }

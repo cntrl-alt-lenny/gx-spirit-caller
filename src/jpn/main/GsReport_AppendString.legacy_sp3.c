@@ -1,22 +1,17 @@
 #include <runtime/string.h>
+#include "../game/datagrams.h"
 
-typedef struct {
-    char data[0x800];
-    int  len;
-} sbuf_02067294_t;
+/* Appends a text with its final zero, cut to the room that is left. */
+void GsReport_AppendString(GsReportBuffer *buffer, char *text) {
+    int size = func_020aace8(text) + 1;
 
-extern int func_020aace8(const char *s);
-
-void GsReport_AppendString(sbuf_02067294_t *b, char *s) {
-    int n = func_020aace8(s) + 1;
-
-    if (n > 0x800 - b->len) {
-        n = 0x800 - b->len;
+    if (size > REPORT_BUFFER_SIZE - buffer->len) {
+        size = REPORT_BUFFER_SIZE - buffer->len;
     }
-    if (n == 0) {
+    if (size == 0) {
         return;
     }
-    memcpy(b->data + b->len, (signed char *)s, n);
-    b->len += n;
-    b->data[b->len - 1] = 0;
+    memcpy(buffer->data + buffer->len, (signed char *)text, size);
+    buffer->len += size;
+    buffer->data[buffer->len - 1] = 0;
 }

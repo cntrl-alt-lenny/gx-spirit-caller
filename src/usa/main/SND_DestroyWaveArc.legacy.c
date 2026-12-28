@@ -4,8 +4,8 @@
  */
 #include <nitro/os_cache.h>
 
-extern void func_020951f0(void);
-extern void func_020951dc(void);
+extern void Snd_LockMutex(void);
+extern void Snd_UnlockMutex(void);
 
 typedef struct func_02096060_Node {
     int f_0;
@@ -20,7 +20,7 @@ typedef struct {
 void SND_DestroyWaveArc(func_02096060_Obj *obj) {
     func_02096060_Node *node;
 
-    func_020951f0();
+    Snd_LockMutex();
     node = obj->head;
 
     if (node != 0) {
@@ -33,5 +33,5 @@ void SND_DestroyWaveArc(func_02096060_Obj *obj) {
         } while (node != 0);
     }
 
-    func_020951dc();
+    Snd_UnlockMutex();
 }

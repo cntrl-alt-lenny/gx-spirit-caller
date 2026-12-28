@@ -172,7 +172,7 @@ int Ov006_UpdateListIcons(ListPage *page, int icons, int copies) {
             if (page->request.kind == LIST_REQUEST_SORT) {
                 value = page->request.a;
             }
-            picture = Ov006_GetIconOfValue(&data_ov006_0225df3c, ICONS_SORT, value);
+            picture = Ov006_GetIconOfValue(&gOv006_Popup, ICONS_SORT, value);
             break;
         case BUTTON_FILTER_FRAME:
             value = Ov006_GetFilter(store, page->list, FILTER_FRAME);
@@ -188,7 +188,7 @@ int Ov006_UpdateListIcons(ListPage *page, int icons, int copies) {
                     value = page->request.b;
                 }
             }
-            picture = Ov006_GetIconOfValue(&data_ov006_0225df3c, ICONS_FRAME, value);
+            picture = Ov006_GetIconOfValue(&gOv006_Popup, ICONS_FRAME, value);
             break;
         case BUTTON_FILTER_LEVEL:
             value = Ov006_GetFilter(store, page->list, FILTER_LEVEL);
@@ -204,7 +204,7 @@ int Ov006_UpdateListIcons(ListPage *page, int icons, int copies) {
                     value = page->request.b;
                 }
             }
-            picture = Ov006_GetIconOfValue(&data_ov006_0225df3c, ICONS_LEVEL, value);
+            picture = Ov006_GetIconOfValue(&gOv006_Popup, ICONS_LEVEL, value);
             break;
         case BUTTON_FILTER_ATTRIBUTE:
             value = Ov006_GetFilter(store, page->list, FILTER_ATTRIBUTE);
@@ -220,7 +220,7 @@ int Ov006_UpdateListIcons(ListPage *page, int icons, int copies) {
                     value = page->request.b;
                 }
             }
-            picture = Ov006_GetIconOfValue(&data_ov006_0225df3c, ICONS_ATTRIBUTE, value);
+            picture = Ov006_GetIconOfValue(&gOv006_Popup, ICONS_ATTRIBUTE, value);
             break;
         case BUTTON_FILTER_TYPE:
             value = Ov006_GetFilter(store, page->list, FILTER_TYPE);
@@ -236,7 +236,7 @@ int Ov006_UpdateListIcons(ListPage *page, int icons, int copies) {
                     value = page->request.b;
                 }
             }
-            picture = Ov006_GetIconOfValue(&data_ov006_0225df3c, ICONS_TYPE, value);
+            picture = Ov006_GetIconOfValue(&gOv006_Popup, ICONS_TYPE, value);
             break;
         case BUTTON_FILTER_ICON:
             value = Ov006_GetFilter(store, page->list, FILTER_ICON);
@@ -252,7 +252,7 @@ int Ov006_UpdateListIcons(ListPage *page, int icons, int copies) {
                     value = page->request.b;
                 }
             }
-            picture = Ov006_GetIconOfValue(&data_ov006_0225df3c, ICONS_ICON, value);
+            picture = Ov006_GetIconOfValue(&gOv006_Popup, ICONS_ICON, value);
             break;
         case BUTTON_FILTER_GENRE:
             value = Ov006_GetFilter(store, page->list, FILTER_GENRE);
@@ -268,7 +268,7 @@ int Ov006_UpdateListIcons(ListPage *page, int icons, int copies) {
                     value = page->request.b;
                 }
             }
-            picture = Ov006_GetIconOfValue(&data_ov006_0225df3c, ICONS_GENRE, value);
+            picture = Ov006_GetIconOfValue(&gOv006_Popup, ICONS_GENRE, value);
             break;
         case BUTTON_FILTER_MARK:
             value = Ov006_GetFilter(store, page->list, FILTER_MARK);
@@ -284,7 +284,7 @@ int Ov006_UpdateListIcons(ListPage *page, int icons, int copies) {
                     value = page->request.b;
                 }
             }
-            picture = Ov006_GetIconOfValue(&data_ov006_0225df3c, ICONS_MARK, value);
+            picture = Ov006_GetIconOfValue(&gOv006_Popup, ICONS_MARK, value);
             break;
         }
         if (page->list == LIST_RELATED) {

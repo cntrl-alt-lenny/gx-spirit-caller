@@ -5,13 +5,13 @@
 
 typedef struct { unsigned int attr; unsigned short tile, pad; } Sprite;
 extern short gSinCosTable[];
-extern int data_ov002_022d100c[];
-extern char data_ov002_022d0f98[];
-extern Ov002SmallCardCache data_ov002_022d1014;
-extern void MTX_Rot22_(int *matrix, int, int);
+extern int gOv002_CardRotationAffines[];
+extern char gOv002_BoardOamManager[];
+extern Ov002SmallCardCache gOv002_SmallCardCache;
+extern void MTX_Rot22_(int *matrix, int a, int b);
 extern void MTX_ScaleApply22(int *in, int *out, int m01, int m23);
 extern int Ov002_AcquireSmallCardTiles(Ov002SmallCardCache *cache, int cardId);
-extern int Ov002_GetCardAnimationDelay(void *card);
+extern int Ov002_GetCardAnimationDelay(Ov002BoardCard *card);
 
 static inline void set_sprite(Sprite *sprite, int x, int y, unsigned flags, int affine, int tile,
         int priority) {
@@ -51,12 +51,12 @@ void Ov002_DrawBoardCard(Ov002BoardCard *card) {
         case 8:
             flags |= 0x100;
             x--;
-            affine = data_ov002_022d100c[0];
+            affine = gOv002_CardRotationAffines[0];
             break;
         case 24:
             flags |= 0x100;
             y--;
-            affine = data_ov002_022d100c[1];
+            affine = gOv002_CardRotationAffines[1];
             break;
         }
     } else {
@@ -69,9 +69,9 @@ void Ov002_DrawBoardCard(Ov002BoardCard *card) {
         }
         MTX_ScaleApply22(matrix, scaled, 0x1000000 / c, 0x1000);
         flags |= 0x100;
-        affine = NNS_G2dEntryOamManagerAffine(data_ov002_022d0f98, scaled);
+        affine = NNS_G2dEntryOamManagerAffine(gOv002_BoardOamManager, scaled);
     }
-    tile = Ov002_AcquireSmallCardTiles(&data_ov002_022d1014, (card->flip + 4) % 16 < 8 ? 0 :
+    tile = Ov002_AcquireSmallCardTiles(&gOv002_SmallCardCache, (card->flip + 4) % 16 < 8 ? 0 :
             card->cardId);
     priority = 2 - (Ov002_GetCardAnimationDelay(card) > 0);
     set_sprite(&sprite, x, y, flags, affine, tile, priority);
@@ -84,5 +84,5 @@ void Ov002_DrawBoardCard(Ov002BoardCard *card) {
         sprite.tile &= ~0xf000;
         G2x_SetBlendAlpha_((int *)0x04001050, 0, 0x3f, a, 16 - a);
     }
-    NNS_G2dEntryOamManagerOam(data_ov002_022d0f98, &sprite, 1);
+    NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &sprite, 1);
 }

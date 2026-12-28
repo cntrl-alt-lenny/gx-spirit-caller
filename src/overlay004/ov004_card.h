@@ -27,16 +27,17 @@ extern struct {
     char pad00[0xfc];
     u32 flags;                              /* what has been sent to the engine */
 } gG3dGlobal;
-extern int data_021a18c0[];                 /* the projection */
-extern Mtx33 data_021a1974;                 /* the rotation of the model */
+extern int gG3dGlobal_ProjectionMatrix[];                 /* the projection */
+extern Mtx33 gG3dGlobal_ModelRotation;                 /* the rotation of the model */
 #define GLB_PROJECTION_FLAGS 0x50
 #define GLB_BASE_FLAGS 0xa4
-extern void func_020822a0(const Vec3 *src);    /* they set the place and the size */
-extern void func_020822c8(const Vec3 *src);
-extern void SetPackedField9C(int lights, int mode, int cull, int polygonId, int alpha, int misc);
-extern void func_0208539c(CardModel *model, int cull);       /* for all its materials */
-extern void func_020853dc(CardModel *model, int lights);
-extern void func_0208e890(void);                    /* resets the geometry engine */
+extern void G3d_SetBaseScale(const Vec3 *src);    /* they set the place and the size */
+extern void G3d_SetBasePosition(const Vec3 *src);
+extern void SetPackedField9C(int lights, int polygonMode, int cull, int polygonId, int alpha,
+        int miscFlags);
+extern void G3d_SetAllCullModes(CardModel *model, int cull);       /* for all its materials */
+extern void G3d_SetAllLightMasks(CardModel *model, int lights);
+extern void G3d_ResetDrawingState(void);                    /* resets the geometry engine */
 extern void G3i_OrthoW_(int top, int bottom, int nearz, int farz, int left, int right, int scale,
     int load, int *out);
 extern void MTX_Identity33_(Mtx33 *matrix);
@@ -66,7 +67,7 @@ extern int LoadQueue_AddOrReplace(PictureRequest *entry);
 extern int Script_InitSingleSharedSlot(void);             /* starts that */
 extern void Script_ClearSharedObjects(void);            /* ends it */
 extern int Script_CountFrame(void);             /* once a frame */
-extern int func_02021c28(void);             /* does nothing */
+extern int Script_ReturnOneStub(void);             /* does nothing */
 #define SOUND_GOT_IT 0x5f
 #define CARD_TEXTURE 0x10000
 #define CARD_PALETTE 0x1000
@@ -80,10 +81,10 @@ static inline void DrawCardFrame(const Vec3 *position, const Vec3 *scale) {
     cardPosition = *position;
     cardScale = *scale;
     MTX_Identity33_(&rotation);
-    MI_Copy36B(&rotation, &data_021a1974);
+    MI_Copy36B(&rotation, &gG3dGlobal_ModelRotation);
     gG3dGlobal.flags &= ~GLB_BASE_FLAGS;
-    func_020822a0(&cardPosition);
-    func_020822c8(&cardScale);
+    G3d_SetBaseScale(&cardPosition);
+    G3d_SetBasePosition(&cardScale);
     NNS_G3dGlbFlushP();
     NNS_G3dDraw((CardDrawState *)gOv004_Scene.cardObject);
 }

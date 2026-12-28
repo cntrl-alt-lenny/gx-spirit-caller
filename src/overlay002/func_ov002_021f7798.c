@@ -6,9 +6,10 @@ typedef struct {
     unsigned short hi : 2;
 } Rec;
 
-extern int Ov002_StartOptionalActivation(void *effect, int previous);
+struct Ov002Effect;
+extern int Ov002_StartOptionalActivation(void *effect, void *previous);
 
-int func_ov002_021f7798(Rec *self, int arg) {
+int func_ov002_021f7798(Rec *self, struct Ov002Effect *arg) {
     if (self->mode == 1 && self->kind == 5) {
         return 1;
     }

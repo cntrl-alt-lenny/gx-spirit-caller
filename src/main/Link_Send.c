@@ -1,11 +1,16 @@
+struct LinkSendList;                /* game/wifi_session.h */
+
 extern int Link_ReadKind(void);
 extern int Wireless_Send(int channel, void *data, int size);
-extern void *func_02031eac(void);
-extern void *func_02032028(void *a, int b);
+extern struct LinkSendList *SendQueue_GetCurrent(void);
+extern void *SendQueue_AllocCleared(struct LinkSendList *list, int size);
 extern void func_02094688(const void *src, void *dst, unsigned int size);
 extern int Dwc_GetLocalPlayerId(void);
-extern void func_02034884(void);
-extern int func_020320f8(void *a, unsigned short b, int c, int d, int e, void *f, void (*g)(void));
+extern void Link_DoNothingAfterSend(int result, int id, unsigned short channel,
+                                    unsigned short sender);
+extern int Link_QueueSend(struct LinkSendList *list, unsigned short channel, int sender, int flags,
+                          int size, void *data,
+                          void (*done)(int, int, unsigned short, unsigned short));
 
 int Link_Send(int channel, void *data, int size) {
     int mode = Link_ReadKind();
@@ -14,16 +19,16 @@ int Link_Send(int channel, void *data, int size) {
     case 1:
         return Wireless_Send(channel, data, size);
     case 2: {
-        void *work = func_02031eac();
-        void *buffer = func_02032028(work, size);
-        void *c;
+        struct LinkSendList *work = SendQueue_GetCurrent();
+        void *buffer = SendQueue_AllocCleared(work, size);
+        struct LinkSendList *c;
         int d, result;
 
         func_02094688(data, buffer, size);
 
-        c = func_02031eac();
+        c = SendQueue_GetCurrent();
         d = Dwc_GetLocalPlayerId();
-        result = func_020320f8(c, channel, d, 0, size, buffer, func_02034884);
+        result = Link_QueueSend(c, channel, d, 0, size, buffer, Link_DoNothingAfterSend);
         return result != -1;
     }
     }

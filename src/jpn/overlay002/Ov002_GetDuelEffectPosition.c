@@ -1,44 +1,53 @@
-#include "../game/ov002_board.h"
-#include "../game/ov002_field.h"
+#include "../game/ov002_animation.h"
+#include "../game/ov002_turn.h"
 #include <nitro/mi.h>
 
-typedef struct { int x, y, z; } Vec;
-extern struct { char pad[0xc2]; short x, y, z; } data_ov002_022ccae8;
-extern short data_ov002_022ccb68[][3], data_ov002_022ccb6a[][3], data_ov002_022ccb6c[][3];
-extern char data_ov002_022d1710[];
-extern char data_ov002_022d1830[];
-extern Ov002BoardEntries data_ov002_022d1330;
-extern int data_ov002_022cd65c[];
+enum { AREAS = 16, FULL_PILE = 40, FULL_PILE_HEIGHT = 20 };
+
+/* Positions of the areas for the local player: x, y and z of each. */
+extern short gOv002_DuelEffectAreaPositions[][3], gOv002_EffectAreaPosition_Y[][3], gOv002_EffectAreaPositions_Z[][3];
+/* The position of HAND in that table, by another label. */
+extern struct { char pad[0xc2]; short x, y, z; } gOv002_AttackSoundTicksAtStart;
+extern Ov002BoardView gOv002_BoardView;
+/* A label 0x500 bytes into gOv002_BoardView; the original reads the board's cursor through it. */
+extern struct { char pad0[0x90]; Ov002Selection cursor; } data_ov002_022d1830;
+extern Ov002HandView gOv002_HandViews[];
+
 /* Keep the base before the area check to preserve the original load order. */
-static inline Ov002PileView *getPile(Ov002BoardEntries *board, int player, int area) {
+static inline Ov002PileView *GetPile(Ov002BoardEntries *board, int player, int area) {
     char *base = (char *)board;
 
     if (area >= EXTRA_DECK) {
-        base = base + 0x280 + player * 0xb0 + (area - EXTRA_DECK) * 0x2c;
+        base = (char *)&((Ov002BoardEntries *)base)->piles[player][area - EXTRA_DECK];
     } else {
         base = 0;
     }
     return (Ov002PileView *)base;
 }
 
-int Ov002_GetDuelEffectPosition(char *effects,int player,int area,int index,void *out) {
-    Vec position;
-    Ov002BoardLocation cursor;
+/* Where an effect plays for a card. In a hand the positions beside the cursor's card move
+ * apart while that card's entry in visible is set. On a pile the position rises with the number of
+ * cards. The other player's side is mirrored. */
+int Ov002_GetDuelEffectPosition(Ov002Animation *effects, int player, int area, int index,
+        Ov002EffectPoint *out) {
+    Ov002EffectPoint position;
+    Ov002Selection cursor;
 
-    if (area < 0 || area >= 16) {
-        position.x = data_ov002_022ccae8.x;
-        position.y = data_ov002_022ccae8.y;
-        position.z = data_ov002_022ccae8.z;
+    if (area < 0 || area >= AREAS) {
+        position.x = gOv002_AttackSoundTicksAtStart.x;
+        position.y = gOv002_AttackSoundTicksAtStart.y;
+        position.z = gOv002_AttackSoundTicksAtStart.z;
         Copy32(&position, out, sizeof(position));
         return 1;
     }
-    position.x = data_ov002_022ccb68[area][0];
-    position.y = data_ov002_022ccb6a[area][0];
-    position.z = data_ov002_022ccb6c[area][0];
+    position.x = gOv002_DuelEffectAreaPositions[area][0];
+    position.y = gOv002_EffectAreaPosition_Y[area][0];
+    position.z = gOv002_EffectAreaPositions_Z[area][0];
     if (area == HAND) {
-        Ov002HandView *hand = (Ov002HandView *)(data_ov002_022d1710 + player * 0xcc);
+        Ov002HandView *hand = &gOv002_HandViews[player];
         int count = hand->count;
-        *(unsigned short *)&cursor = *(unsigned short *)(data_ov002_022d1830 + 0x90);
+
+        cursor.raw = data_ov002_022d1830.cursor.raw;
         if (count >= HAND_WINDOW) {
             count = HAND_WINDOW;
         }
@@ -46,27 +55,28 @@ int Ov002_GetDuelEffectPosition(char *effects,int player,int area,int index,void
         if (count > 0) {
             position.x += (2 * index - (count - 1)) * 30;
         }
-        if (cursor.area == HAND && cursor.player == player) {
-            cursor.index -= hand->first;
-            if (*(int *)(effects + 0xd00 + (cursor.index % 3) * 4) != 0) {
-                if (index < cursor.index) {
+        if (cursor.location.area == HAND && cursor.location.player == player) {
+            cursor.location.index -= hand->first;
+            if (effects->visible[cursor.location.index % 3] != 0) {
+                if (index < cursor.location.index) {
                     position.x -= 8;
-                } else if (index > cursor.index) {
+                } else if (index > cursor.location.index) {
                     position.x += 8;
                 }
             }
         }
-    } else if ((unsigned)(area - EXTRA_DECK) <= 3) {
+    } else if ((unsigned)(area - EXTRA_DECK) <= REMOVED - EXTRA_DECK) {
         Ov002PileView *pile;
-        int pileCount;
-        pile = getPile(&data_ov002_022d1330, player, area);
-        pileCount = pile->count;
-        if (pileCount > 40) {
-            pileCount = 40;
+        int count;
+
+        pile = GetPile(&gOv002_BoardView.entries, player, area);
+        count = pile->count;
+        if (count > FULL_PILE) {
+            count = FULL_PILE;
         }
-        position.y += pileCount * 20 / 40;
+        position.y += count * FULL_PILE_HEIGHT / FULL_PILE;
     }
-    if (player == (data_ov002_022cd65c[1] ^ 1)) {
+    if (player == (DUEL_INFO.localPlayer ^ 1)) {
         position.x = -position.x;
         position.z = -position.z;
     }

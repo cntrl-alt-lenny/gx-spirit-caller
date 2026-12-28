@@ -1,48 +1,43 @@
 #include <runtime/stdio.h>
+#include "game/datagrams.h"
 
-typedef struct { char data[0x800]; int len; } sbuf_02067294_t;
-typedef struct {
-    char pad[0x88];
-    void (*mode0)(int, sbuf_02067294_t *, void *);
-    void (*mode1)(int, int, sbuf_02067294_t *, void *);
-    void (*mode2)(int, int, sbuf_02067294_t *, void *);
-    void (*list)(int, unsigned char *, void *);
-    int (*count)(int, void *);
-    char pad2[0x70];
-    void *ctx;
-} Obj;
-extern void GsReport_AppendString(sbuf_02067294_t *b, char *s);
-extern char *data_02101928[];
-extern char data_02101764[], data_0210176c[], data_02101770[];
-void GsReport_AppendTextFields(Obj *o, sbuf_02067294_t *b, int mode) {
+extern char *gGsKeyNames[];
+extern char gGsReportUnknownName[], gGsReportEmptyValue[], gGsReportIndexedKeyFormat[];
+
+/* Appends every key of one kind and its value as key\value\. */
+void GsReport_AppendTextFields(GsReport *report, GsReportBuffer *buffer, int kind) {
     int count, i, j, old;
     char text[0x80];
-    struct { unsigned char list[0x100]; int n; } items;
+    GsReportKeyList list;
     char *name;
-    items.n = 0;
-    if ((unsigned)(mode - 1) > 1) count = 1;
-    else count = o->count(mode, o->ctx);
-    o->list(mode, items.list, o->ctx);
-    for (i = 0; i < items.n; i++) {
-        name = data_02101928[items.list[i]];
-        if (!name) name = data_02101764;
-        if (mode == 0) {
-            GsReport_AppendString(b, name);
-            b->data[b->len - 1] = 0x5c;
-            old = b->len;
-            o->mode0(items.list[i], b, o->ctx);
-            if (old == b->len) GsReport_AppendString(b, data_0210176c);
-            b->data[b->len - 1] = 0x5c;
+
+    list.count = 0;
+    if ((unsigned)(kind - 1) > 1) count = 1;
+    else count = report->getCount(kind, report->user);
+    report->listKeys(kind, &list, report->user);
+    for (i = 0; i < list.count; i++) {
+        name = gGsKeyNames[list.keys[i]];
+        if (!name) name = gGsReportUnknownName;
+        if (kind == REPORT_SERVER_KEYS) {
+            GsReport_AppendString(buffer, name);
+            buffer->data[buffer->len - 1] = '\\';
+            old = buffer->len;
+            report->writeServerValue(list.keys[i], buffer, report->user);
+            if (old == buffer->len) GsReport_AppendString(buffer, gGsReportEmptyValue);
+            buffer->data[buffer->len - 1] = '\\';
         } else {
             for (j = 0; j < count; j++) {
-                sprintf(text, data_02101770, name, j);
-                GsReport_AppendString(b, text);
-                b->data[b->len - 1] = 0x5c;
-                old = b->len;
-                if (mode == 1) o->mode1(items.list[i], j, b, o->ctx);
-                else if (mode == 2) o->mode2(items.list[i], j, b, o->ctx);
-                if (old == b->len) GsReport_AppendString(b, data_0210176c);
-                b->data[b->len - 1] = 0x5c;
+                sprintf(text, gGsReportIndexedKeyFormat, name, j);
+                GsReport_AppendString(buffer, text);
+                buffer->data[buffer->len - 1] = '\\';
+                old = buffer->len;
+                if (kind == REPORT_PLAYER_KEYS) {
+                    report->writePlayerValue(list.keys[i], j, buffer, report->user);
+                } else if (kind == REPORT_TEAM_KEYS) {
+                    report->writeTeamValue(list.keys[i], j, buffer, report->user);
+                }
+                if (old == buffer->len) GsReport_AppendString(buffer, gGsReportEmptyValue);
+                buffer->data[buffer->len - 1] = '\\';
             }
         }
     }

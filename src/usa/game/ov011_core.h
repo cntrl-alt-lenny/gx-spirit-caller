@@ -10,7 +10,7 @@
  * on. Then the map goes on, or the next scene starts. The scene runs on top of overlay 0, which
  * has the window, the menus, the scripts and the fades.
  *
- * The files are in /map. The table of scenes in main (data_020c4124) has it twice: as "map" (in
+ * The files are in /map. The table of scenes in main (gSceneTable) has it twice: as "map" (in
  * Japanese) and as "script", which opens the map only for a script. */
 #ifndef GAME_OV011_CORE_H_
 #define GAME_OV011_CORE_H_
@@ -21,8 +21,8 @@
 
 /* Texts of the game. */
 enum {
-    TEXT_SPOT_NAMES = 0x4af,
-    TEXT_PLACE_NAMES,
+    TEXT_SPOT_NAMES = 0x4af,        
+    TEXT_PLACE_NAMES,               
     TEXT_SELECT_AREA,
     TEXT_CURRENT_LOCATION,          /* not used here */
     TEXT_TOUCH_AN_AREA,             /* "Touch the area you want to move to." */
@@ -184,7 +184,7 @@ typedef struct {
 typedef struct {
     u32 colour : 4, : 28;
 } GridTile;
-typedef struct {
+typedef struct WalkGrid {
     GridTile *tiles;
     int count, capacity;
     u32 blocked : 16;               /* a bit for each colour */
@@ -342,7 +342,7 @@ typedef struct {
     int gameText[15];               /* the loaded texts of the game */
     MapWork work;                   /* 0x3c */
 } MapScene;
-extern MapScene data_ov011_021d3f20;
+extern MapScene gOv011_MapScene;
 extern MapWork gOv011_Map;
 extern Allocator gOv011_Allocator;
 extern AnimationBank *gOv011_WeekdayAnimations, *gOv011_PersonAnimations;
@@ -481,7 +481,7 @@ typedef struct {
 extern WalkMapPaths gOv011_WalkMapPaths;
 #define ISLAND_BACKGROUND_PATH gOv011_AreaPaths[10]     /* gOv011_BackgroundPaths[0] */
 #define ISLAND_HIT_MAP_PATH gOv011_AreaPaths[16]        /* gOv011_HitMapPaths[0] */
-extern char data_ov011_021d3eec[];          /* "FaceIcon/Face%03d.LZ5bg", by duelist */
+extern char gOv011_PathFaceIcon[];          /* "FaceIcon/Face%03d.LZ5bg", by duelist */
 
 /* The steps of the scene, in order. */
 extern int Ov011_InitMap(void);
@@ -508,7 +508,7 @@ extern void Ov011_FreeHitMap(void);
 extern int Ov011_GetHitMapColour(int x, int y);
 extern int Ov011_GetTouchedSpot(void);
 extern void Ov011_HideHighlight(void);
-extern void Ov011_ZoomIntoArea(int value);
+extern void Ov011_ZoomIntoArea(int viewTimer);
 extern void Ov011_StartHighlight(void);
 extern void Ov011_EndHighlight(void);
 extern u32 Ov011_GetHighlightPhase(void);
@@ -642,7 +642,7 @@ extern u32 Ov011_IsPersonFound(int slot);
 extern void Ov011_SortPeople(void);
 extern void Ov011_LoadPersonIcon(MapPerson *person, int onlyPalette);
 extern void Ov011_DrawPeople(void);
-extern void func_ov011_021d11f8(MapPerson *person);         /* empty */
+extern void Ov011_DoNothing(MapPerson *person);         /* empty */
 extern void func_ov011_021d17ec(void);                      /* empty */
 
 /* The walk to a goal */
@@ -717,7 +717,7 @@ extern void SysWork_SetDuelist(int duelist);         /* the one whom the player 
 #define NUMBER_EVENT 0x65           /* for SysWork_SetPlace */
 extern int Touch_IsDoubleTapped(void);                 /* touched twice */
 extern int Sound_GetStatus(int id);            /* it plays */
-extern int Sound_SetPitch(int id, int target, int frames, int relative);
+extern int Sound_SetPitch(int id, int target, unsigned short frames, int relative);
 extern u8 *GraphicsFile_GetBackgroundTiles(void *file);           /* the tiles of a background file */
 extern void *GraphicsFile_GetMap(void *file);         /* its map */
 extern int GraphicsFile_GetMapEntrySize(void *file);           /* the size of an entry of the map */
@@ -728,12 +728,12 @@ extern void *SpriteList_SetAffine(int engine, int index, int scaleX, int scaleY,
         int *matrix);
 
 /* <nitro/fx.h> has its own integer types and cannot be included here. */
-extern int FX_Atan2Idx(int y, int x);           /* an angle; 0x10000 is a full turn */
+extern unsigned short FX_Atan2Idx(int y, int x);        /* an angle; 0x10000 is a full turn */
 
 /* Random numbers */
 extern struct {
     unsigned long long state, multiplier, increment;
-} data_02102b84;
+} gRandom;
 
 /* The length of a line, from its two sides. */
 static inline int Ov011_GetLength(int dx, int dy) {

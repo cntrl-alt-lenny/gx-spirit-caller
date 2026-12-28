@@ -1,6 +1,6 @@
 #include "game/ov002_effects.h"
 
-extern s32 Ov002_SlotHasAttribute(s32, s32, s32 bit);
+extern s32 Ov002_SlotHasAttribute(s32 a, s32 b, s32 bit);
 
 s32 Ov002_HasFaceUpNonLightMonster(s32 player) {
     s32 slot;

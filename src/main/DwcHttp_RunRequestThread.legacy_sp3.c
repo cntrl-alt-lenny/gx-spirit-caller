@@ -1,111 +1,146 @@
-#include <nitro/os_thread.h>
 #include <nitro/cps_soc.h>
 #include <nitro/mi.h>
 #include <nitro/os_sync.h>
 #include <nitro/os_time.h>
+#include "game/dwc_http.h"
 
-extern char data_020fe78c[];
+#define DWC_HTTP_DEFAULT_TIMEOUT 60000
+#define DWC_HTTP_ROOT_CA_COUNT 11
+
+struct CpsSslPublicKey; /* game/cps.h */
+extern struct CpsSslPublicKey *gDwcHttpRootCertificates[]; /* the root certificates of https */
 extern int gOwnIpAddress;
-extern unsigned int func_02041520(unsigned int errors);
-extern int func_02041ca8(void *self);
-extern int func_02041da8(void *);
-extern void func_02041dbc(char *self);
-extern int func_02041e18(char *self);
-extern void func_0207034c(void);
+extern unsigned int DwcHttp_ClearErrorBit15(unsigned int errors, void *context, int certIndex);
+extern int DwcHttp_ParseHeaderLengths(DwcHttp *http);
+extern void Cps_FlushSocketWrite(void);
 extern int CPS_SocGetLength(void);
-extern unsigned int CPS_SocWrite(int data,int size);
-extern int CPS_SocRead(int *out);
+extern unsigned int CPS_SocWrite(int data, int size);
+extern unsigned char *CPS_SocRead(int *length);
 extern void CPS_TcpClose(void);
 extern void CPS_TcpShutdown(void);
 extern int CPS_TcpConnect(void);
-extern void func_02070f78(int,int,int);
+extern void Cps_SetSocketEndpoints(int localPort, int port, int address);
 extern void CPS_SetSsl(int enabled);
-extern void CPS_SetRootCa(int certificates,int count);
-extern void func_02094688(const void *,void *,int);
-extern int func_020aaddc(const char *);
-extern unsigned long long _ll_udiv(unsigned long long,unsigned long long);
-typedef struct { char *data; char *cur; char *end; int size; } Buffer;
-void DwcHttp_RunRequestThread(char *self) {
-    int timeout = *(int *)(self + 0x101c);
-    char *settings;
-    char *conn;
-    Buffer *buf;
+extern void CPS_SetRootCa(struct CpsSslPublicKey **rootCas, int count);
+extern void func_02094688(const void *src, void *dst, int size); /* copies bytes */
+extern int func_020aaddc(const char *s);                         /* the length of a text */
+extern unsigned long long _ll_udiv(unsigned long long a, unsigned long long b);
+
+/* The request thread: connects, sends http->request and collects the reply in http->reply until
+ * the body is as long as the header said, the connection ends or the buffer is full (the rest is
+ * dropped). Leaves the outcome in http->result. */
+void DwcHttp_RunRequestThread(DwcHttp *http) {
+    int timeout = http->params.timeout;
+    DwcHttpSocket *socket;
+    DwcHttpSsl *ssl;
+    DwcHttpBuffer *buf;
     int address;
     const char *request;
     int count;
     unsigned long long start;
     int n;
-    char *src;
+    unsigned char *src;
     int parsed;
-    settings = self + 0x1134;
-    conn = self + 0x1198;
-    buf = (Buffer *)(self + 0x1a04);
+
+    socket = &http->socket;
+    ssl = &http->ssl;
+    buf = &http->reply;
     parsed = 0;
-    if (timeout <= 0) timeout = 60000;
-    func_02041dbc(self);
-    address = func_02041da8(self);
-    if (address == 0) { *(int *)(self + 0x1020) = 2; return; }
+    if (timeout <= 0) {
+        timeout = DWC_HTTP_DEFAULT_TIMEOUT;
+    }
+    DwcHttp_RegisterSocket(http);
+    address = DwcHttp_ResolveHost(http);
+    if (address == 0) {
+        http->result = DWC_HTTP_ERROR_RESOLVE;
+        return;
+    }
     CPS_SocUse();
-    if (*(int *)(self + 0x112c) == 1) {
-        MI_CpuFill8(conn,0,0x830);
-        *(unsigned int (**)(unsigned int errors))(conn + 0x810) = func_02041520;
-        *(int *)(conn + 0x800) = *(int *)(self + 0x1124);
-        *(char **)(settings + 0xc) = conn;
-        CPS_SetRootCa((int)data_020fe78c,11);
+    if (http->secure == 1) {
+        MI_CpuFill8(ssl, 0, sizeof(*ssl));
+        ssl->filterErrors = DwcHttp_ClearErrorBit15;
+        ssl->serverName = http->host;
+        socket->ssl = ssl;
+        CPS_SetRootCa(gDwcHttpRootCertificates, DWC_HTTP_ROOT_CA_COUNT);
         CPS_SetSsl(1);
     }
-    func_02070f78(0,*(unsigned short *)(self + 0x1130),address);
+    Cps_SetSocketEndpoints(0, http->port, address);
     if (CPS_TcpConnect() != 0) {
-        *(int *)(self + 0x1020) = 3;
-        CPS_SocRelease(); CPS_SocUnRegister(); return;
+        http->result = DWC_HTTP_ERROR_CONNECT;
+        CPS_SocRelease();
+        CPS_SocUnRegister();
+        return;
     }
-    request = *(char **)(self + 0x19f4);
-    count = (int)CPS_SocWrite((int)request,func_020aaddc(request));
-    if (count <= 0) { *(int *)(self + 0x1020) = 5; }
-    else {
-        func_0207034c();
-        if (func_02041e18(self) == 0) { *(int *)(self + 0x1020) = 7; }
-        else {
-            buf->cur = buf->data;
-            buf->end = buf->data + buf->size;
+    request = http->request.buffer;
+    count = (int)CPS_SocWrite((int)request, func_020aaddc(request));
+    if (count <= 0) {
+        http->result = DWC_HTTP_ERROR_SEND;
+    } else {
+        Cps_FlushSocketWrite();
+        if (DwcHttp_SleepUnlessCancelled(http) == 0) {
+            http->result = DWC_HTTP_STOPPED;
+        } else {
+            buf->cur = buf->buffer;
+            buf->end = buf->buffer + buf->size;
             start = OS_GetTick();
             for (;;) {
-                if (gOwnIpAddress == 0) { *(int *)(self + 0x1020) = 5; goto cleanup; }
+                if (gOwnIpAddress == 0) {
+                    http->result = DWC_HTTP_ERROR_SEND;
+                    goto cleanup;
+                }
                 count = CPS_SocGetLength();
                 if (count < 0) {
                     break;
                 }
                 if (count > 0) {
                     start = OS_GetTick();
-                    src = (char *)CPS_SocRead(&count);
+                    src = CPS_SocRead(&count);
                     if (src == 0) {
                         break;
                     }
+                    /* One byte stays free for the terminator. */
                     n = count < buf->end - 1 - buf->cur ? count : buf->end - 1 - buf->cur;
-                    func_02094688(src,buf->cur,n);
+                    func_02094688(src, buf->cur, n);
                     buf->cur += n;
                     *buf->cur = 0;
                     if (parsed == 1) {
-                        OS_LockMutex(self + 0x1a14);
-                        *(int *)(self + 0x1a30) += n;
-                        OS_UnlockMutex((OSMutex *)(self + 0x1a14));
-                    } else parsed = func_02041ca8(self);
+                        OS_LockMutex(&http->lengthMutex);
+                        http->bodyLength += n;
+                        OS_UnlockMutex(&http->lengthMutex);
+                    } else {
+                        parsed = DwcHttp_ParseHeaderLengths(http);
+                    }
                     if ((unsigned int)count > (unsigned int)n) {
                         CPS_SocConsume(count);
                         break;
                     }
                     CPS_SocConsume(n);
                 }
-                if (*(int *)(self + 0x1a2c) >= 0 && *(int *)(self + 0x1a30) >= *(int *)(self + 0x1a2c)) {
+                if (http->contentLength >= 0 && http->bodyLength >= http->contentLength) {
                     break;
                 }
-                if (_ll_udiv((OS_GetTick() - start) << 6,33514) > (unsigned long long)(long long)timeout) { *(int *)(self + 0x1020) = 6; goto cleanup; }
-                if (func_02041e18(self) == 0) { *(int *)(self + 0x1020) = 7; goto cleanup; }
+                /* Milliseconds since the last data: 64 clocks a tick, 33514 clocks a ms. */
+                if (_ll_udiv((OS_GetTick() - start) << 6, 33514) >
+                    (unsigned long long)(long long)timeout) {
+                    http->result = DWC_HTTP_ERROR_TIMEOUT;
+                    goto cleanup;
+                }
+                if (DwcHttp_SleepUnlessCancelled(http) == 0) {
+                    http->result = DWC_HTTP_STOPPED;
+                    goto cleanup;
+                }
             }
-            CPS_TcpShutdown(); CPS_TcpClose(); CPS_SocRelease(); CPS_SocUnRegister();
-            *(int *)(self + 0x1020) = 8; return;
+            CPS_TcpShutdown();
+            CPS_TcpClose();
+            CPS_SocRelease();
+            CPS_SocUnRegister();
+            http->result = DWC_HTTP_DONE;
+            return;
         }
     }
 cleanup:
-    CPS_TcpShutdown(); CPS_TcpClose(); CPS_SocRelease(); CPS_SocUnRegister();
+    CPS_TcpShutdown();
+    CPS_TcpClose();
+    CPS_SocRelease();
+    CPS_SocUnRegister();
 }

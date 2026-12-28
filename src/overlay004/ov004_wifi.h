@@ -155,8 +155,9 @@ typedef struct {
 /* Copies a file that was read to the screen's memory. */
 typedef void (*UiLoadFunc)(const void *src, unsigned int offset, unsigned int size);
 
-/* The program's own archive of files, read from the card. */
-typedef struct {
+/* The program's own archive of files, read from the card: room for the FSArchive of
+ * <nitro/fs_archive.h>, which cannot be included beside this u32. */
+typedef struct FSArchive {
     u8 unk_00[0x5c];
 } Archive;
 
@@ -451,8 +452,8 @@ typedef struct {
     u16 crcTable[0x100];
 } WirelessSettings;
 
-/* What the console's settings say about its owner. */
-typedef struct {
+/* What the console's settings say about its owner: OwnerInfo of OS_GetOwnerInfo. */
+typedef struct OwnerInfo {
     u8 unk00;
     u8 colour;
     u8 unk02[2];
@@ -672,7 +673,7 @@ extern int FX_ModS32(int numer, int denom);
 extern int FX_DivS32(int numer, int denom);
 extern void OS_Sleep(u32 delay);
 /* Stops the program. */
-extern void func_02093bfc(void);
+extern void OS_HaltForever(void);
 /* Copies by byte; the other fills and copies are in <nitro/mi.h>. */
 extern void func_02094688(const void *src, void *dst, u32 size);
 /* Formats text in 16-bit characters. */
@@ -693,17 +694,24 @@ extern int WM_EndParent(void (*callback)(WirelessReply *callback));
 extern int WM_StartParent(void (*callback)(HostNotice *notice));
 extern int WM_SetParentParameter(void (*callback)(WirelessReply *callback), HostSettings *param);
 extern int WM_End(void (*callback)(WirelessReply *callback));
-extern int WM_Reset(void (*callback)(WirelessReply *callback));
-extern int WM_Initialize(void *buffer, void (*callback)(WirelessReply *callback), int dma);
-extern int WM_EndMP(void (*callback)(WirelessReply *callback));
-extern int WM_StartMP(void (*callback)(ExchangeNotice *notice), void *recvBuffer, int recvSize,
+/* Their definitions take game/wireless_library.h's WmEvent; this overlay reads the same answers
+ * through its own structs, hence the casts at the calls. */
+union WmEvent;
+typedef void (*WmCallback)(union WmEvent *event);
+/* ScanRequest has this layout up to unk34; its seven halfwords from 0x36 on are not part of it. */
+struct WcmScanParam;
+extern int WM_Reset(WmCallback callback);
+extern int WM_StartScanEx(WmCallback callback, struct WcmScanParam *param);
+extern int WM_Initialize(void *buffer, WmCallback callback, int dma);
+extern int WM_EndMP(WmCallback callback);
+extern int WM_StartMP(WmCallback callback, void *recvBuffer, int recvSize,
                       void *sendBuffer, u16 sendSize, u16 frequency);
 extern int WM_EndKeySharing(void *keySharing);
 extern int WM_StartKeySharing(void *sharing, int port);
-extern int WM_MeasureChannel(void (*callback)(ChannelReading *callback), int edThreshold,
-                             int carrierSense, int channel, u16 time);
-extern int WM_SetWEPKey(void (*callback)(WirelessReply *callback), int mode, void *key);
-extern void func_020a39ec(void);
+extern int WM_MeasureChannel(WmCallback callback, int edThreshold, int carrierSense, int channel,
+                             u16 time);
+extern int WM_SetWEPKey(WmCallback callback, int mode, void *key);
+extern void Mb_EndParent(void);
 
 /* ---- Overlay 004 ---- */
 

@@ -6,4 +6,4 @@
  * automatically; no `__attribute__((section))` needed.
  */
 
-int data_ov002_022ca7a0 = 0x6425;
+int gOv002_PuzzleNumberFormat = 0x6425;

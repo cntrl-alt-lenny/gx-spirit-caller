@@ -1,7 +1,7 @@
 #include "../game/system_work.h"
 
 extern int SysWork_GetDuelistThunk(void *p);
-extern int StoryEvent_GetTrigger(StoryRequest *event);
+extern u32 StoryEvent_GetTrigger(StoryRequest *event);
 extern void Story_DispatchChapter(StoryRequest *event);
 extern int StoryEvent_CheckDuelist(StoryRequest *event);
 extern int StoryEvent_CheckGoHome(StoryRequest *event);

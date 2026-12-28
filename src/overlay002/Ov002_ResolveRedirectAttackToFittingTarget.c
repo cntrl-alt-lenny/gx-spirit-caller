@@ -1,8 +1,8 @@
 #include "game/ov002_effect_steps.h"
 
-extern int Ov002_EffectStillFitsSlot(int effect, int player, int slot);
+extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
 extern void Ov002_RequestDamageStep(unsigned int markAttackUsed);
-extern void Ov002_QueueCommand(u16 command, u16, u16, u16);
+extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern int gOv002_Battle[];
 
 int Ov002_ResolveRedirectAttackToFittingTarget(Ov002Effect *effect) {
@@ -22,7 +22,7 @@ int Ov002_ResolveRedirectAttackToFittingTarget(Ov002Effect *effect) {
             packed = Ov002_GetTargetSlot(effect, 0);
             lo = packed & 0xff;
             hi = ((u16)packed >> 8) & 0xff;
-            if (Ov002_EffectStillFitsSlot((int)effect, lo, hi)) {
+            if (Ov002_EffectStillFitsSlot(effect, lo, hi)) {
                 player = gOv002_Battle[0];
                 slot = gOv002_Battle[7];
                 if (SLOT(player, slot).card.id) {

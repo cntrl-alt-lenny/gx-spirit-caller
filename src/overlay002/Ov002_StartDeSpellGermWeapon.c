@@ -1,68 +1,71 @@
-#include "game/ov002_duel.h"
-
-typedef struct {
- unsigned short id;
- unsigned short side:1;
- unsigned short rest:15;
- unsigned int pad;
- unsigned short masks[2];
- unsigned short count;
-} Self;
-typedef struct { char pad[0x5b4]; int state; } State;
-extern State data_ov002_022ce288;
+#include "game/ov002_chain.h"
+#include "game/ov002_screen.h"
 
 extern int Ov002_CountFittingSlots(void *effect);
 extern void Ov002_ShowPrompt(int player, int text);
 extern void Ov002_StartSlotSelection(int player, int selectionCard, int filter);
 extern int Ov002_IsTargetPicked(void);
-extern int Ov002_EffectFitsUnmarkedSlot(void *effect, int player, int slot);
+extern int Ov002_EffectFitsUnmarkedSlot(Ov002Effect *effect, int player, int slot);
 extern int Ov002_StartScreenCommand(int command, int args, int c, int d);
-extern int Ov002_TributeOwnSlots(int arg0, int arg1);
-int Ov002_StartDeSpellGermWeapon(Self *self) {
- int side;
- int row;
- int count;
- unsigned int limit;
- Ov002Slot *entry;
- count = Ov002_CountFittingSlots(self);
- limit = data_ov002_022cf16c.players[(1-self->side)&1].deckCount;
- if ((unsigned int)count >= limit) count = limit;
- switch (data_ov002_022ce288.state) {
- case 0:
-  self->masks[1]=0;
-  self->masks[0]=0;
-  self->count=0;
-  if (count == 0) return 0;
-  Ov002_ShowPrompt(self->side,0x74);
-  data_ov002_022ce288.state++;
-  return 0;
- case 1:
-  Ov002_StartSlotSelection(self->side,self->id,(int)Ov002_EffectFitsUnmarkedSlot);
-  data_ov002_022ce288.state++;
-  return 0;
- case 2:
-  if (Ov002_IsTargetPicked()) {
-   side=data_ov002_022cf16c.selectedPlayer;
-   row=data_ov002_022cf16c.selectedArea;
-   row+=data_ov002_022cf16c.selectedIndex;
-   entry=data_ov002_022cf16c.players[side&1].slots;
-   Ov002_StartScreenCommand(0x28,side,row,entry[row].card.index*2+entry[row].card.player);
-   self->masks[side]|=1<<row;
-   self->count++;
-   if (self->count >= count) data_ov002_022ce288.state++;
-   else data_ov002_022ce288.state--;
-   return 0;
-  }
-  if (self->count == 0) {
-   Ov002_StartScreenCommand(0x29,0,0,0);
-   data_ov002_022ce288.state=0;
-   return 0;
-  }
-  data_ov002_022ce288.state++;
-  return 0;
- case 3:
-  Ov002_TributeOwnSlots(self->side,self->masks[0]|(self->masks[1]<<16));
-  return 1;
- }
- return 0;
+extern int Ov002_TributeOwnSlots(int player, int mask);
+
+/* The player picks monsters to Tribute, at most as many as the opponent has deck cards.
+ * Ov002_CanTribute can also allow monsters of the opponent. targets[0] and targets[1] are
+ * the slot masks, targets[2] the number picked. */
+int Ov002_StartDeSpellGermWeapon(Ov002Effect *effect) {
+    int side;
+    int slot;
+    int count;
+    u32 deckCount;
+    Ov002Slot *slots;
+
+    count = Ov002_CountFittingSlots(effect);
+    deckCount = DUEL.players[(1 - effect->player) & 1].deckCount;
+    if ((u32)count >= deckCount) {
+        count = deckCount;
+    }
+    switch (EFFECTS.startState) {
+    case 0:
+        effect->targets[1] = 0;
+        effect->targets[0] = 0;
+        effect->targets[2] = 0;
+        if (count == 0) {
+            return 0;
+        }
+        Ov002_ShowPrompt(effect->player, 0x74);
+        EFFECTS.startState++;
+        return 0;
+    case 1:
+        Ov002_StartSlotSelection(effect->player, effect->id, (int)Ov002_EffectFitsUnmarkedSlot);
+        EFFECTS.startState++;
+        return 0;
+    case 2:
+        if (Ov002_IsTargetPicked()) {
+            side = DUEL.selectedPlayer;
+            slot = DUEL.selectedArea;
+            slot += DUEL.selectedIndex;
+            slots = DUEL.players[side & 1].slots;
+            Ov002_StartScreenCommand(SCREEN_MARK_TRIBUTE, side, slot,
+                    slots[slot].card.index * 2 + slots[slot].card.player);
+            effect->targets[side] |= 1 << slot;
+            effect->targets[2]++;
+            if (effect->targets[2] >= count) {
+                EFFECTS.startState++;
+            } else {
+                EFFECTS.startState--;
+            }
+            return 0;
+        }
+        if (effect->targets[2] == 0) {
+            Ov002_StartScreenCommand(SCREEN_CLEAR_TRIBUTES, 0, 0, 0);
+            EFFECTS.startState = 0;
+            return 0;
+        }
+        EFFECTS.startState++;
+        return 0;
+    case 3:
+        Ov002_TributeOwnSlots(effect->player, effect->targets[0] | (effect->targets[1] << 16));
+        return 1;
+    }
+    return 0;
 }

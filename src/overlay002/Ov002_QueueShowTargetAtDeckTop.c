@@ -6,7 +6,7 @@
 
 void Ov002_QueueShowTargetAtDeckTop(int player) {
     int flag = player ? DUEL_CMD_PLAYER_BIT : 0;
-    Ov002Player *row = &data_ov002_022cf16c.players[player & 1];
+    Ov002Player *row = &gOv002_Duel.players[player & 1];
     Ov002_QueueCommand((u16)(flag | DUEL_CMD_SHOW_TARGET), DECK,
             (u16)(row->deck[0].index * 2 + row->deck[0].player), 0);
 }

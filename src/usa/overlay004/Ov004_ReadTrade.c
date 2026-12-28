@@ -34,13 +34,14 @@ void Ov004_ReadTrade(void) {
                     if (cardsX % CARD_STEP < CARD_WIDTH_PIXELS) {
                         column = cardsX / CARD_STEP;
                         if (Touch_IsPressed() != 0 && i != PLAYER_SELF) {
-                            if (scene->cursorRow == (i == PLAYER_SELF ? 1 : 0) &&
+                            if (scene->cursorRow ==
+                                    (i == PLAYER_SELF ? TRADE_ROW_OWN : TRADE_ROW_THEIRS) &&
                                 scene->cursorColumn == column && column < scene->cardCount[i]) {
                                 scene->unk3c88 = 1;
                                 Ov004_ChooseTradeCard();
                             }
                         }
-                        scene->cursorRow = i == PLAYER_SELF ? 1 : 0;
+                        scene->cursorRow = i == PLAYER_SELF ? TRADE_ROW_OWN : TRADE_ROW_THEIRS;
                         scene->cursorColumn = column;
                     } else {
                         scene->isCursorHidden = 1;
@@ -108,8 +109,8 @@ void Ov004_ReadTrade(void) {
                 }
             }
         }
-        if ((oldRow > 0) != (scene->cursorRow > 0)) {
-            Ov004_ShowTradeText(TRADE_HELP_TEXT(scene->cursorRow != 0));
+        if ((oldRow > TRADE_ROW_THEIRS) != (scene->cursorRow > TRADE_ROW_THEIRS)) {
+            Ov004_ShowTradeText(TRADE_HELP_TEXT(scene->cursorRow != TRADE_ROW_THEIRS));
         }
         Ov004_DarkenTradeRow(1);
     } else if (scene->hasAgreed[PLAYER_SELF] == 0) {
@@ -118,7 +119,7 @@ void Ov004_ReadTrade(void) {
             for (i = 0; i < PLAYERS; i++) {
                 top = ROW_TOP(i);
                 if (agreeY >= top && agreeY < top + 26 && agreeX >= 118 && agreeX < 138) {
-                    scene->cursorRow = i == PLAYER_SELF ? 1 : 0;
+                    scene->cursorRow = i == PLAYER_SELF ? TRADE_ROW_OWN : TRADE_ROW_THEIRS;
                 }
             }
             if (agreeY >= 137 && agreeY < 158) {

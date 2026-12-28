@@ -1,18 +1,18 @@
-typedef struct {
-    char          _pad[0xeac];
-    unsigned int  flags;
-} obj_020337b8_t;
+#include "../game/wifi_session.h"
 
-extern void func_02032adc(void);
-extern void func_02032ba8(void);
-extern int func_02046c1c(int a, void (*f1)(void), obj_020337b8_t *o1, void (*f2)(void),
-                         obj_020337b8_t *o2);
+extern void Wifi_HandleMatchResult(int error, int isCancelled, int isSelf, int isHost,
+                                   int friendIndex, int arg);
+extern void func_02032ba8(int friendIndex, void *arg);          /* a new player has come */
+extern int Dwc_JoinFriend(int friendIndex, DwcFriendMatchCallback callback, int arg,
+                          DwcNewPeerCallback newPlayerCallback, void *newPlayerArg);
 
-int func_02033768(obj_020337b8_t *o, int a) {
-    o->flags &= ~0x2000;
-    o->flags &= ~0x1000;
-    o->flags &= ~0x4000;
-    o->flags &= ~0x10000;
-    o->flags &= ~0x40000;
-    return func_02046c1c(a, func_02032adc, o, func_02032ba8, o);
+/* Joins the match a friend hosts. Returns 0 if that cannot start now. */
+int Wifi_JoinFriend(WifiSession *session, int friendIndex) {
+    session->flags &= ~SESSION_MATCH_FOUND;
+    session->flags &= ~SESSION_MATCH_ENDED;
+    session->flags &= ~SESSION_SELF_CANCELLED;
+    session->flags &= ~SESSION_LEAVING_MATCH;
+    session->flags &= ~SESSION_CLOSE_MATCH;
+    return Dwc_JoinFriend(friendIndex, Wifi_HandleMatchResult, (int)session, func_02032ba8,
+                          session);
 }

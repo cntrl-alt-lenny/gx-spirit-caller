@@ -1,16 +1,10 @@
-/* func_02087c94: stmfd-only prologue + ptr-null-check + helper(byte).
- *
- *     stmfd sp!, {lr}; sub sp, sp, #4
- *     ldr r0, [r0]; cmp r0, #0
- *     addeq sp, sp, #4; ldmfdeq sp!, {pc}
- *     ldrb r0, [r0, #0x3c]
- *     bl func_0209503c(p[60])
- *     add sp, sp, #4; ldmfd sp!, {pc}
- */
-extern void func_0209503c(unsigned char tracks, int, int value);
+extern void func_0209503c(int playerNumber, int trackMask, int value);
 
-void func_02087c94(unsigned char **pp, int arg1, int arg2) {
-    unsigned char *p = *pp;
-    if (p == 0) return;
-    func_0209503c(p[60], arg1, arg2);
+/* Gives `value` to func_0209503c for the tracks in `trackMask` of the player behind `handle`, if
+ * it has one. */
+void func_02087c94(unsigned char **handle, unsigned int trackMask, int value) {
+    unsigned char *player = *handle;
+
+    if (player == 0) return;
+    func_0209503c(player[0x3c], trackMask, value); /* 0x3c: the player's number */
 }

@@ -178,7 +178,7 @@ int Ov009_RunKeypad(Keypad *keypad) {
         }
         if (gOv009_Display.timer > 0x180 && isDialogGone != 0) {
             if (keypad->price > 0) {
-                func_ov009_021ab6d4(&gOv009_Display, 1);
+                Ov009_SetDisplayCardShown(&gOv009_Display, 1);
                 Ov009_SetDisplayCard(&gOv009_Display, keypad->card, 1);
                 Ov009_OpenDialog(&gOv009_Dialog, DIALOG_PRICE);
                 Sound_PlayEffect(SOUND_CARD_GET, -1, 0, 1);
@@ -203,7 +203,7 @@ int Ov009_RunKeypad(Keypad *keypad) {
         if (Ov009_CloseDialog(&gOv009_Dialog) != 0) {
             gOv009_Display.timer = 0;
             gOv009_Display.state = DISPLAY_IDLE;
-            func_ov009_021ab6d4(&gOv009_Display, 0);
+            Ov009_SetDisplayCardShown(&gOv009_Display, 0);
             if (gOv009_Dialog.answer != 0) {
                 keypad->position = DIGITS - 1;
             }

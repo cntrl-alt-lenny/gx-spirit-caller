@@ -2,8 +2,8 @@
 #include "../game/ov002_chain.h"
 
 extern unsigned int Card_GetType(int id);
-extern int Ov002_IsUnaffectedByTrap(int, int, int);
-extern int Ov002_IsUnaffectedBySpell(int, int, int);
+extern int Ov002_IsUnaffectedByTrap(int a, int b, int c);
+extern int Ov002_IsUnaffectedBySpell(int a, int b, int c);
 extern int Ov002_CountEnabledLinksFromPlayer(int player, int slot, int sourceId, int sourcePlayer);
 
 int Ov002_CountEffectiveLinksFromPlayer(int player, int slot, int sourceId, int sourcePlayer) {

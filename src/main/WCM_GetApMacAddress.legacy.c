@@ -1,20 +1,21 @@
-/* WCM_GetApMacAddress: with interrupts off, when state is 9 and f26b clear, return
- * the pointer at block + 0x2144; else NULL. */
 #include <nitro/os_irq.h>
 #include <nitro/wcm.h>
+#include "game/library_objects.h"
 
-void *WCM_GetApMacAddress(void) {
-    unsigned char *b;
-    void *r = 0;
+/* The MAC address of the access point we are connected to. NULL without a connection, or while the
+ * library is being reset. */
+unsigned char *WCM_GetApMacAddress(void) {
+    WcmWork *work;
+    unsigned char *mac = 0;
     int irq;
 
-    b = WCMi_GetSystemWork();
+    work = WCMi_GetSystemWork();
     irq = OS_DisableIrq();
-    if (b != 0 && *(int *)(b + 0x2260) == 9) {
-        if (b[0x2000 + 0x26b] == 0) {
-            r = b + 0x2144;
+    if (work != 0 && work->phase == WCM_PHASE_CONNECTED) {
+        if (work->resetting == 0) {
+            mac = work->bss.bssid;
         }
     }
     OS_RestoreIrq(irq);
-    return r;
+    return mac;
 }

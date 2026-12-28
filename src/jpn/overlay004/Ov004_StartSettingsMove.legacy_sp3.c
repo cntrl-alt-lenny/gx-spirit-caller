@@ -16,7 +16,7 @@ void Ov004_StartSettingsMove(void (*callback)(int event)) {
         Ov004_InitMove((ShareWork *)gOv004_SettingsMove->link, &params);
     }
     if (!Ov004_StartMove()) {
-        func_02093b08();
+        OS_HaltForever();
     }
     gOv004_SettingsMove->task = Ov004_AddTask(UI_TASKS_FRAME, Ov004_UpdateSettingsMove, 0,
                                               UI_TASK_PRIORITY);

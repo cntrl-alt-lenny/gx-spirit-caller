@@ -1,19 +1,16 @@
-typedef struct {
-    unsigned char pad[0x63c];
-    unsigned int flags;
-} Ctx_020469d0;
+#include "../game/dwc_session.h"
 
-extern Ctx_020469d0 *gDwcControl;
-extern int func_020466ac(int);
+extern int Dwc_HasPlayerConnection(int playerId);
 
-int func_02046964(int a0) {
-    Ctx_020469d0 *ctx = gDwcControl;
+/* Is that player in the match, with a connection to this console? */
+int Dwc_IsPlayerConnected(int playerId) {
+    DwcSession *session = gDwcControl;
 
-    if (ctx == 0) {
+    if (session == 0) {
         return 0;
     }
-    if ((ctx->flags & (1 << a0)) == 0) {
+    if ((session->match.playerMask & (1 << playerId)) == 0) {
         return 0;
     }
-    return func_020466ac(a0);
+    return Dwc_HasPlayerConnection(playerId);
 }

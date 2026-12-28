@@ -1,8 +1,8 @@
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_ai_event.h"
 
-extern int Ov002_GetSlotAttack(int, int);
-extern int Ov002_GetSlotDefense(int, int);
+extern int Ov002_GetSlotAttack(int a, int b);
+extern int Ov002_GetSlotDefense(int a, int b);
 
 int Ov002_FitsSlotSummonTrapStatThreshold(Ov002Effect *effect, int player, int slot) {
     Ov002AiEventDetail *details = (Ov002AiEventDetail *)&effect->value;
@@ -16,10 +16,10 @@ int Ov002_FitsSlotSummonTrapStatThreshold(Ov002Effect *effect, int player, int s
     if (SLOT(player, slot).faceUp == 0) {
         return 0;
     }
-    if (func_ov002_021c1ef0(effect, player, slot) == 0) {
+    if (Ov002_CanTargetSlot(effect, player, slot) == 0) {
         return 0;
     }
-    if (func_ov002_021c1e44(effect, player, slot) != 0) {
+    if (Ov002_IsSlotUnaffectedByEffect(effect, player, slot) != 0) {
         return 0;
     }
     if ((unsigned short)(effect->event + 0xfffa) <= 1) {

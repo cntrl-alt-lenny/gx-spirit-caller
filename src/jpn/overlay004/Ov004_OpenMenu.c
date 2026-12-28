@@ -23,7 +23,7 @@ void Ov004_OpenMenu(void) {
         friend = Ov004_StoreOpponent(&scene->opponent);
         gSharedState.opponentFriend = friend;
         if (friend >= 0) {
-            func_0208e2f4(&REG_DB_BLDCNT, PLANE_BG2 | PLANE_BG3 | PLANE_OBJ, -16);
+            G2x_SetPlaneBrightness(&REG_DB_BLDCNT, PLANE_BG2 | PLANE_BG3 | PLANE_OBJ, -16);
             GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, 0);
             Ov004_LoadDialog(&gOv004_Dialog);
             Ov004_OpenDialog(&gOv004_Dialog, GameText_Get(TEXT_SAVING), DIALOG_AT_ONCE);
@@ -111,7 +111,7 @@ void Ov004_OpenMenu(void) {
         PlayerTitle_Unlock(TITLE_OLD_GAME);
         gSave.clothesAndDisks |= OLD_GAME_CLOTHES;
         gSave.clothesAndDisks |= OLD_GAME_DISK;
-        func_0208e2f4(&REG_DB_BLDCNT, PLANE_BG2 | PLANE_BG3 | PLANE_OBJ, -16);
+        G2x_SetPlaneBrightness(&REG_DB_BLDCNT, PLANE_BG2 | PLANE_BG3 | PLANE_OBJ, -16);
         GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, 0);
         Ov004_OpenDialog(&gOv004_Dialog, GameText_Get(TEXT_SAVING), DIALOG_AT_ONCE);
         Save_Write();

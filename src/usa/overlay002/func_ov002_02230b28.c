@@ -1,21 +1,27 @@
-#include "../game/ov002_duel.h"
+#include "../game/ov002_battle.h"
+#include "../game/ov002_chain.h"
 
-struct Ov002Self { u16 f0; u16 b0:1; u16 pad:15; u16 low:6; u16 key:9; u16 high:1; };
-extern int gOv002_Battle[];
-extern int gOv002_BattleSides[];
-extern int data_ov002_022cd344[];
-extern int data_ov002_022cd34c[];
+extern int gOv002_BattleSides_Slot[];      /* gOv002_BattleSides[0].slot */
+extern int gOv002_BattleSides_CardCopy[];
 
-extern int Ov002_TryChangePosition(struct Ov002Self *self, int player, int idx, int arg3, int arg4);
-int func_ov002_02230b28(struct Ov002Self *self) {
+extern int Ov002_TryChangePosition(Ov002Effect *effect, int player, int idx, int arg3, int arg4);
+
+/* Turns the monster that this card battled to Defence Position. */
+int Ov002_ResolveTurnBattlePartnerToDefence(Ov002Effect *effect) {
     int which;
-    if (gOv002_Battle[14] == self->key) which = 1; else which = 0;
-    int player = *(int *)((char *)gOv002_BattleSides + which * 0x38);
-    int idx = *(int *)((char *)data_ov002_022cd344 + which * 0x38);
-    Ov002CardWord *f = &data_ov002_022cf08c.players[player & 1].slots[idx].card;
-    if (*(int *)((char *)data_ov002_022cd34c + which * 0x38) == f->index * 2 + f->player) {
-        if (data_ov002_022cf08c.players[player & 1].slots[idx].value == 0)
-            Ov002_TryChangePosition(self, player, idx, 0, 1);
+    if (BATTLE.sides[0].packed == effect->copy) {
+        which = 1;
+    } else {
+        which = 0;
+    }
+    int player = *(int *)((char *)gOv002_BattleSides + which * sizeof(Ov002BattleCard));
+    int slot = *(int *)((char *)gOv002_BattleSides_Slot + which * sizeof(Ov002BattleCard));
+    Ov002CardWord *card = &DUEL.players[player & 1].slots[slot].card;
+    if (*(int *)((char *)gOv002_BattleSides_CardCopy + which * sizeof(Ov002BattleCard)) ==
+            card->index * 2 + card->player) {
+        if (DUEL.players[player & 1].slots[slot].value == 0) {
+            Ov002_TryChangePosition(effect, player, slot, 0, 1);
+        }
     }
     return 0;
 }

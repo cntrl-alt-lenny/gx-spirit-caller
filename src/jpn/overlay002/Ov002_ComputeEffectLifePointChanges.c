@@ -10,7 +10,7 @@ struct Self {
         struct { unsigned index:9, flag9:1, pad10:8, flag18:1, rest:13; } bits;
     } extra;
 };
-extern char gOv002_Battle[], data_ov002_022ce1a8[];
+extern char gOv002_Battle[], gOv002_Chain[];
 
 extern unsigned int Card_GetLevel(int id);
 extern int Card_GetAttack(int id), Card_GetDefence(int id), Card_IsMonster(int id),
@@ -241,11 +241,11 @@ void Ov002_ComputeEffectLifePointChanges(struct Self *self, int *out) {
         out[side] = Ov002_CountMonsters(side) * -500;
         break;
     case 0x1307:
-        out[target] = data_ov002_022cf08c.players[target & 1].handCount * -200;
+        out[target] = gOv002_Duel.players[target & 1].handCount * -200;
         break;
     case 0x161d:
         side = 1 - side;
-        out[side] = data_ov002_022cf08c.players[side & 1].handCount * -400;
+        out[side] = gOv002_Duel.players[side & 1].handCount * -400;
         break;
     case 0x1421:
         if (self->a8) out[1 - side] = -500;
@@ -258,7 +258,7 @@ void Ov002_ComputeEffectLifePointChanges(struct Self *self, int *out) {
         break;
     case 0x15f4:
         side = 1 - side;
-        out[side] = (data_ov002_022cf08c.players[side & 1].handCount + Ov002_CountFieldCardsIncludingBattle(side)) * -200;
+        out[side] = (gOv002_Duel.players[side & 1].handCount + Ov002_CountFieldCardsIncludingBattle(side)) * -200;
         break;
     case 0x129a:
         out[1 - side] = -Ov002_GetSlotAttack(*(int *)gOv002_Battle, *(int *)(gOv002_Battle+0x1c));
@@ -276,31 +276,31 @@ void Ov002_ComputeEffectLifePointChanges(struct Self *self, int *out) {
     case 0x193b:
     case 0x1943:
     case 0x19d3:
-        out[1 - side] = -Card_GetAttack(data_ov002_022cf08c.records[self->extra.bits.index].id);
+        out[1 - side] = -Card_GetAttack(gOv002_Duel.records[self->extra.bits.index].id);
         break;
     case 0x170b:
     case 0x1987:
     case 0x19e0:
-        out[side] = Card_GetAttack(data_ov002_022cf08c.records[self->extra.bits.index].id);
+        out[side] = Card_GetAttack(gOv002_Duel.records[self->extra.bits.index].id);
         break;
     case 0x1a23:
-        out[side] = Card_GetDefence(data_ov002_022cf08c.records[self->extra.bits.index].id);
+        out[side] = Card_GetDefence(gOv002_Duel.records[self->extra.bits.index].id);
         break;
     case 0x17c7:
-        out[1 - side] = -Card_GetAttack(data_ov002_022cf08c.records[self->extra.bits.index].id)/2;
+        out[1 - side] = -Card_GetAttack(gOv002_Duel.records[self->extra.bits.index].id)/2;
         break;
     case 0x17c8:
-        out[1 - side] = -Card_GetDefence(data_ov002_022cf08c.records[self->extra.bits.index].id)/2;
+        out[1 - side] = -Card_GetDefence(gOv002_Duel.records[self->extra.bits.index].id)/2;
         break;
     case 0x18d0:
-        out[1 - side] = -Card_GetDefence(data_ov002_022cf08c.records[self->extra.bits.index].id);
+        out[1 - side] = -Card_GetDefence(gOv002_Duel.records[self->extra.bits.index].id);
         break;
     case 0x174a:
     case 0x174b:
-        out[1 - side] = Card_GetLevel(data_ov002_022cf08c.records[self->extra.bits.index].id) * -500;
+        out[1 - side] = Card_GetLevel(gOv002_Duel.records[self->extra.bits.index].id) * -500;
         break;
     case 0x1792:
-        out[side] = Card_GetLevel(data_ov002_022cf08c.records[self->extra.bits.index].id) * 300;
+        out[side] = Card_GetLevel(gOv002_Duel.records[self->extra.bits.index].id) * 300;
         break;
     case 0x16c5:
         out[1 - side] = -1500;
@@ -318,10 +318,10 @@ void Ov002_ComputeEffectLifePointChanges(struct Self *self, int *out) {
         out[1 - side] = -2000;
         break;
     case 0x1804:
-        out[target] = data_ov002_022cf08c.players[target & 1].graveCount * -100;
+        out[target] = gOv002_Duel.players[target & 1].graveCount * -100;
         break;
     case 0x188b:
-        out[target] = data_ov002_022cf08c.players[target & 1].removedCount * -300;
+        out[target] = gOv002_Duel.players[target & 1].removedCount * -300;
         break;
     case 0x1761:
         out[1 - side] = -500;
@@ -332,7 +332,7 @@ void Ov002_ComputeEffectLifePointChanges(struct Self *self, int *out) {
         break;
     case 0x173f:
         t = 1 - side;
-        v = data_ov002_022cf08c.players[side & 1].lifePoints-data_ov002_022cf08c.players[t & 1].lifePoints;
+        v = gOv002_Duel.players[side & 1].lifePoints-gOv002_Duel.players[t & 1].lifePoints;
         out[t] = -(v < 0 ? 0 : v);
         break;
     case 0x1767:
@@ -374,7 +374,7 @@ void Ov002_ComputeEffectLifePointChanges(struct Self *self, int *out) {
         break;
     case 0x19cf:
         side = 1 - side;
-        out[side] = data_ov002_022cf08c.players[side & 1].extraCount * -100;
+        out[side] = gOv002_Duel.players[side & 1].extraCount * -100;
         break;
     case 0x1a40:
         out[0] = Ov002_CountSpellsAndTraps(0) * 500-1000;
@@ -383,7 +383,7 @@ void Ov002_ComputeEffectLifePointChanges(struct Self *self, int *out) {
         out[1] = out[1] > 0 ? 0 : out[1];
         break;
     case 0x1a71:
-        out[side] = data_ov002_022cf08c.players[(1 - side) & 1].handCount * 500;
+        out[side] = gOv002_Duel.players[(1 - side) & 1].handCount * 500;
         break;
     case 0x1aad:
         if (self->phase == 2) out[1 - side] = -1000;
@@ -391,7 +391,7 @@ void Ov002_ComputeEffectLifePointChanges(struct Self *self, int *out) {
         else out[1 - side] = -300;
         break;
     case 0x1af8:
-        out[1 - side] = (*(int *)(data_ov002_022ce1a8+0x484)+1) * -400;
+        out[1 - side] = (*(int *)(gOv002_Chain+0x484)+1) * -400;
         break;
     case 0x1b18:
         out[1] = 800;

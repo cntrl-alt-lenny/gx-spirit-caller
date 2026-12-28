@@ -1,16 +1,12 @@
-/* func_0204fc9c: C-42 — helper(self)+byte-check+helper(self).
- *
- *   push {r4, lr}; mov r4, r0
- *   bl DwcMatch_GetWork; ldrb r0, [r0, #424]
- *   cmp r0, #2; popeq                   ; if byte == 2 return 2 (r0 already 2)
- *   mov r0, r4; bl func_0204cc20; pop
- */
+#include "game/dwc_match.h"
 
-extern unsigned char *DwcMatch_GetWork(void);
-extern int func_0204cc20(void *self);
+/* Gives up on a peer (DwcMatch_RecoverPeerFailure), unless the connections are being dropped
+ * anyway: then returns 2, the closeState. */
+int func_0204fc9c(int profileId) {
+    int closeState = DWC_MATCH->closeState;
 
-int func_0204fc9c(void *self) {
-    int t = DwcMatch_GetWork()[424];
-    if (t == 2) return t;
-    return func_0204cc20(self);
+    if (closeState == 2) {
+        return closeState;
+    }
+    return DwcMatch_RecoverPeerFailure(profileId);
 }

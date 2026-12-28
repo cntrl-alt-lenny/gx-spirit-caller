@@ -1,29 +1,18 @@
 #include <nnsys/g2d_load.h>
 
-typedef struct {
-    char pad[0xc];
-    unsigned short off, count;
-} Cont0207e7d8;
+#include "game/library_objects.h"
 
-typedef struct {
-    unsigned short count, flags;
-    int entries;
-    int unk8;
-    int names;
-    int unk10;
-    int extra;
-} Bank;
+extern void NNS_G2dUnpackNCE(G2dCellBank *cellBank);
 
-extern void NNS_G2dUnpackNCE(Bank *bank);
-
-int NNS_G2dGetUnpackedCellBank(Cont0207e7d8 *container, void **out) {
-    char *block = NNS_G2dFindBinaryBlock(container, 0x4345424b);
+/* Unpacks the cell bank of a loaded file and gives it out; 0 if the file has none. */
+int NNS_G2dGetUnpackedCellBank(void *file, void **cellBank) {
+    char *block = NNS_G2dFindBinaryBlock(file, 0x4345424b); /* 'CEBK' */
 
     if (!block) {
-        *out = 0;
+        *cellBank = 0;
         return 0;
     }
-    NNS_G2dUnpackNCE((Bank *)(block + 8));
-    *out = block + 8;
+    NNS_G2dUnpackNCE((G2dCellBank *)(block + 8));
+    *cellBank = block + 8;
     return 1;
 }

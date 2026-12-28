@@ -1,7 +1,7 @@
-extern unsigned int data_02105ad0[][2];       /* gSave.recipes */
-extern void func_02008bf4(void);
+extern unsigned int gSave_Recipes[][2];       /* gSave.recipes */
+extern void Recipe_DoNothing(void);
 
 int Recipe_IsAvailable(int group, int index) {
-    func_02008bf4();
-    return (data_02105ad0[group][index / 32] >> (index % 32)) & 1;
+    Recipe_DoNothing();
+    return (gSave_Recipes[group][index / 32] >> (index % 32)) & 1;
 }

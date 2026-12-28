@@ -15,11 +15,11 @@ typedef struct {
     int mode;
 } Mode;
 
-extern Flags data_ov002_022cd888;
-extern Ov002Command data_ov002_022ce878[];
-extern Mode data_ov002_022cd65c;
+extern Flags gOv002_LinkBuffer;
+extern Ov002Command gOv002_CommandQueue_Entries[];
+extern Mode gOv002_DuelInfo;
 extern int Ov002_IsScreenCommandBusy(int screen);
-extern void Ov002_CopyDuelBytes(int destination, int source, int size);
+extern void Ov002_CopyDuelBytes(void *destination, const void *source, int size);
 extern int Ov002_RunReceivedCommand(void);
 extern void Ov002_DispatchCommand(void);
 extern void Ov002_SendLinkMessage(int message, int header, void *payload, int bytes);
@@ -31,47 +31,46 @@ int Ov002_RunCommandQueue(void) {
     if (Ov002_IsScreenCommandBusy(0)) {
         return 1;
     }
-    if (data_ov002_022cf08c.linked && data_ov002_022cd888.flags.received) {
+    if (gOv002_Duel.linked && gOv002_LinkBuffer.flags.received) {
         return Ov002_RunReceivedCommand();
     }
-    switch (data_ov002_022cf08c.commandState) {
+    switch (gOv002_Duel.commandState) {
     case 0:
         if (COMMAND_QUEUE.count == 0) {
             return 0;
         }
-        Ov002_CopyDuelBytes(
-                (int)&COMMAND_QUEUE.current, (int)data_ov002_022ce878, sizeof(Ov002Command));
+        Ov002_CopyDuelBytes(&COMMAND_QUEUE.current, gOv002_CommandQueue_Entries, sizeof(Ov002Command));
         COMMAND_QUEUE.count--;
         for (i = 0; i < COMMAND_QUEUE.count; i++) {
-            Ov002_CopyDuelBytes((int)&data_ov002_022ce878[i], (int)&data_ov002_022ce878[i + 1],
+            Ov002_CopyDuelBytes(&gOv002_CommandQueue_Entries[i], &gOv002_CommandQueue_Entries[i + 1],
                     sizeof(Ov002Command));
         }
-        data_ov002_022cd888.flags.ready = 1;
+        gOv002_LinkBuffer.flags.ready = 1;
         COMMAND_QUEUE.active = 1;
-        if (data_ov002_022cf08c.linked) {
+        if (gOv002_Duel.linked) {
             Ov002_SendLinkMessage(7, -1, &COMMAND_QUEUE.current, sizeof(Ov002Command));
-            data_ov002_022cd888.flags.ready = 0;
+            gOv002_LinkBuffer.flags.ready = 0;
         }
         COMMAND_QUEUE.step = 0;
         COMMAND_QUEUE.scratch = 0;
-        data_ov002_022cf08c.commandState++;
+        gOv002_Duel.commandState++;
     /* fall through */
     case 1:
         Ov002_DispatchCommand();
         if (COMMAND_QUEUE.active) {
             return 1;
         }
-        data_ov002_022cf08c.commandState++;
+        gOv002_Duel.commandState++;
     /* fall through */
     case 2:
-        if (!data_ov002_022cd888.flags.ready) {
+        if (!gOv002_LinkBuffer.flags.ready) {
             return 1;
         }
-        data_ov002_022cf08c.commandState = 0;
+        gOv002_Duel.commandState = 0;
         if (COMMAND_QUEUE.count) {
             return 1;
         }
-        if (data_ov002_022cd65c.mode == 3 && COMMAND_QUEUE.active == 0) {
+        if (gOv002_DuelInfo.mode == 3 && COMMAND_QUEUE.active == 0) {
             Ov002_QueueStoredCommands(0);
             return 1;
         }

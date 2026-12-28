@@ -4,7 +4,7 @@
 #include "game/ov000_story.h"
 
 int Ov000_OpenWindow(void) {
-    StoryWindow *window = &data_ov000_021c75c4;
+    StoryWindow *window = &gOv000_Story_Window;
 
     if (!gOv000_Story.window.loaded) {
         window->load();

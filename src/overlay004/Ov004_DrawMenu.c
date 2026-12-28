@@ -59,8 +59,9 @@ void Ov004_DrawMenu(void) {
         int x;
 
         scene->canReceiveRecipe = Ov004_IsRecipeOffered();
+        /* The text's 20 x 12 tiles start at tile 241; only the last three rows are cleared. */
         Text_InitArea(&gTextState, 20, 12);
-        tiles = (char *)G2S_GetBG2CharPtr() + 0xe20;
+        tiles = (char *)G2S_GetBG2CharPtr() + 113 * TILE_SIZE;
         MIi_CpuClearFast(0, tiles + 0x1000 + RECIPE_TILES, 60 * TILE_SIZE);
         text = GameText_Get(scene->canReceiveRecipe + TEXT_RECIPE);
         x = (160 - Text_GetWidth(text, 12)) / 2;

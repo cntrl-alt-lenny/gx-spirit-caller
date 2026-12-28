@@ -2,7 +2,7 @@
 
 /* One cursor for the buttons and one for the cards. Bit 0x20 of the flags makes a cursor active. */
 int Ov006_UpdateListCursors(ListPage *page) {
-    Popup *popup = &data_ov006_0225df3c;
+    Popup *popup = &gOv006_Popup;
     Dialog *dialog = &gOv006_Dialog;
     void *cursor;
     int flags;

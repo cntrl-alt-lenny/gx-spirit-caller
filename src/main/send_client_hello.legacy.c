@@ -1,80 +1,64 @@
-typedef unsigned int u32;
-typedef struct {
-    unsigned char pad[8];
-    unsigned char state;
-    unsigned char pad9[0x1f];
-    u32 sent;
-    unsigned short pending;
-    unsigned short pad2e;
-    u32 position;
-    u32 field34;
-} Conn;
+/* Sends ClientHello, offering the cached session of this server when there is one. Without
+ * memory the state becomes CPS_SSL_FAILED. */
+#include "game/cps.h"
 
-extern void *(*gCpsAlloc)(int);
-extern int (*gCpsFree)(void *);
-/* The original reads each table entry again after writing its high byte. */
-extern volatile unsigned short data_02101ec4[];
 extern int date2sec(void);
-extern void set_random(unsigned char *dst, int len);
-extern void func_02094688(void *src, void *dst, int n);
-extern void find_session_from_IP(void *param0, int param1, int param2);
-extern int CPSi_TcpWrite2Raw(int first, u32 firstSize, int second, int secondSize,
-        Conn *connection);
-extern void update_digest(char *context, const void *data, int size);
+extern void set_random(u8 *dst, int len);
+extern void find_session_from_IP(CpsSsl *ssl, u32 address, int port);
 
-int send_client_hello(Conn *arg) {
-    unsigned char *ctx = *(unsigned char **)((char *)arg + 0xc);
-    unsigned char *buf = gCpsAlloc(0x98);
-    unsigned char *p;
+void send_client_hello(CpsSocket *socket) {
+    CpsSsl *ssl = socket->ssl;
+    u8 *buf = gCpsAlloc(0x98);
+    u8 *p;
     unsigned int time;
     unsigned int i;
     int len;
     int n;
 
-    if (buf == 0) {
-        ctx[0x455] = 9;
-        return 9;
+    if (buf == NULL) {
+        ssl->state = CPS_SSL_FAILED;
+        return;
     }
-    p = buf + 9;
-    p[0] = 3;
+    p = buf + SSL_RECORD_HEADER_SIZE + SSL_HANDSHAKE_HEADER_SIZE;
+    p[0] = 3; /* version 3.0 */
     p[1] = 0;
     time = date2sec();
-    ctx[0x34] = time >> 24;
-    ctx[0x35] = time >> 16;
-    ctx[0x36] = time >> 8;
-    ctx[0x37] = time;
-    set_random(ctx + 0x38, 0x1c);
-    func_02094688(ctx + 0x34, p + 2, 0x20);
-    find_session_from_IP(ctx, *(int *)((char *)arg + 0x1c), *(unsigned short *)((char *)arg +
-        0x18));
-    if (ctx[0x30] == 0) {
+    ssl->clientRandom[0] = time >> 24;
+    ssl->clientRandom[1] = time >> 16;
+    ssl->clientRandom[2] = time >> 8;
+    ssl->clientRandom[3] = time;
+    set_random(ssl->clientRandom + 4, CPS_SSL_RANDOM_SIZE - 4);
+    func_02094688(ssl->clientRandom, p + 2, CPS_SSL_RANDOM_SIZE);
+    find_session_from_IP(ssl, socket->remoteAddress, socket->remotePort);
+    /* p + 0x22 is the length byte of the session ID, which follows it */
+    if (ssl->hasSessionId == 0) {
         p[0x22] = 0;
         p += 0x23;
     } else {
-        p[0x22] = 0x20;
-        func_02094688(ctx + 0x74, p + 0x23, 0x20);
-        p += 0x43;
+        p[0x22] = CPS_SSL_SESSION_ID_SIZE;
+        func_02094688(ssl->at74.sessionId, p + 0x23, CPS_SSL_SESSION_ID_SIZE);
+        p += 0x23 + CPS_SSL_SESSION_ID_SIZE;
     }
     *p++ = 0;
-    *p++ = 4;
+    *p++ = 4; /* bytes of cipher suites */
     for (i = 0; i < 2; i++) {
-        *p++ = data_02101ec4[i] >> 8;
-        *p++ = data_02101ec4[i];
+        *p++ = gSslCipherSuites[i] >> 8;
+        *p++ = gSslCipherSuites[i];
     }
-    *p++ = 1;
+    *p++ = 1; /* one compression method: none */
     *p++ = 0;
-    len = p - buf - 5;
-    n = len - 4;
-    buf[0] = 0x16;
+    len = p - buf - SSL_RECORD_HEADER_SIZE;
+    n = len - SSL_HANDSHAKE_HEADER_SIZE;
+    buf[0] = SSL_HANDSHAKE;
     buf[1] = 3;
     buf[2] = 0;
     buf[3] = len >> 8;
     buf[4] = len;
-    buf[5] = 1;
+    buf[5] = SSL_CLIENT_HELLO;
     buf[6] = n >> 16;
     buf[7] = n >> 8;
     buf[8] = n;
-    CPSi_TcpWrite2Raw((int)buf, len + 5, 0, 0, arg);
-    update_digest((char *)ctx, buf + 5, len);
-    return gCpsFree(buf);
+    CPSi_TcpWrite2Raw(buf, len + SSL_RECORD_HEADER_SIZE, NULL, 0, socket);
+    update_digest((char *)ssl, buf + SSL_RECORD_HEADER_SIZE, len);
+    gCpsFree(buf);
 }

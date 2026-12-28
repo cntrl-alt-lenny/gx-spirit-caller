@@ -1,11 +1,15 @@
-extern char *gSndArcCurrent;
+#include <nnsys/snd_arc.h>
 
-unsigned int NNS_SndArcGetFileAddress(unsigned int idx) {
-    char *base = gSndArcCurrent;
-    char *arr = *(char **)(base + 0x84);
+#include "game/library_objects.h"
 
-    if (idx >= *(unsigned int *)(arr + 0x8)) {
+extern SndArc *gSndArcCurrent;
+
+/* Where a file of the current archive is in memory; 0 if it is not there. */
+unsigned int NNS_SndArcGetFileAddress(unsigned int file) {
+    SndArcFat *fat = (SndArcFat *)gSndArcCurrent->fat;
+
+    if (file >= fat->count) {
         return 0;
     }
-    return *(unsigned int *)(arr + idx * 0x10 + 0x14);
+    return fat->files[file].address;
 }

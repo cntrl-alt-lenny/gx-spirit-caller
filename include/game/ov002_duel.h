@@ -1,4 +1,4 @@
-/* game/ov002_duel.h: the state of the running duel, data_ov002_022cf16c.
+/* game/ov002_duel.h: the state of the running duel, gOv002_Duel.
  *
  * It is one object: Ov002_ResetDuelState clears all 0x1dc0 bytes of it with one call. Each player's part
  * is 0x868 bytes.
@@ -10,9 +10,10 @@
 #define GAME_OV002_DUEL_H_
 
 #include "types.h"
+#include "ov002_ai_filter.h"
 
 /* A card and the copy of it that is in play: `index * 2 + player` numbers the copy. */
-typedef struct {
+typedef struct Ov002CardWord {
     u32 id : 13;
     u32 player : 1;
     u32 marked : 1;
@@ -69,7 +70,7 @@ typedef struct {
 
 /* A slot or a card copy owns a list of lasting effects. Index zero ends the list.
  * Kinds below 6 use an effect key. Links use the source player and slot instead. */
-typedef struct {
+typedef struct Ov002Node {
     union {
         u16 pair;
         u16 effectId;
@@ -162,9 +163,9 @@ typedef struct {
 #ifdef OV002_CORE_H
 /* ov002_core.h came first and has declared the object as char[]. Better the other way round: through this
  * cast the compiler works out some addresses in another way, so the bytes can differ. */
-#define data_ov002_022cf16c (*(Ov002Duel *)&data_ov002_022cf16c)
+#define gOv002_Duel (*(Ov002Duel *)&gOv002_Duel)
 #else
-extern Ov002Duel data_ov002_022cf16c;
+extern Ov002Duel gOv002_Duel;
 #endif
 
 #endif /* GAME_OV002_DUEL_H_ */

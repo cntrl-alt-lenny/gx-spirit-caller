@@ -1,26 +1,17 @@
+#include "game/wireless_library.h"
 #include <nitro/wm.h>
 
-typedef struct {
-    int field_0;
-    int field_4;
-    char pad_8[0x10 - 8];
-    int field_10;
-} Obj_0209f1b0_t;
-
-extern void WMi_SetCallbackTable(int index, int callback);
-extern int WMi_SendCommand(int command, int count, int a2, int a3, int a4);
-
 int WM_Enable(int callback) {
-    Obj_0209f1b0_t *obj;
-    int result = WMi_CheckStateEx(1, 0);
+    WmWork *work;
+    int result = WMi_CheckStateEx(1, WM_STATE_INITIALIZED);
 
     if (result != 0) {
         return result;
     }
 
-    WMi_SetCallbackTable(3, callback);
-    obj = WMi_GetSystemWork();
-    result = WMi_SendCommand(3, 3, obj->field_0, obj->field_4, obj->field_10);
+    WMi_SetCallbackTable(WM_COMMAND_ENABLE, callback);
+    work = WMi_GetSystemWork();
+    result = WMi_SendCommand(WM_COMMAND_ENABLE, 3, work->unk000, work->status, work->eventBuffer);
 
-    return (result == 0) ? 2 : result;
+    return (result == 0) ? WM_ERRCODE_OPERATING : result;
 }

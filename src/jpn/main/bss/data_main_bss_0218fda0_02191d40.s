@@ -2,10 +2,10 @@
 
         .bss
 
-        .global data_02191d40
-data_02191d40:
+        .global gWirelessSendPacket
+gWirelessSendPacket:
         .space 0x10
-        .global data_02191d50
-data_02191d50:
+        .global gLayerSpriteMappings
+gLayerSpriteMappings:
         .space 0x8
 

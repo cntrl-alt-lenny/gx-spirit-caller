@@ -1,41 +1,35 @@
-/* WcmWmcbDisconnect: 5-way jump-table dispatch on self->kind (offset 2).
- * C-44 lever: case bodies must be written in .s body-ADDRESS order,
- * not case-value order -- case 0's body sits first, then the shared
- * case1/case3 body, then the shared case2/case4/default body.
- */
-
 #include <nitro/wcm.h>
+#include "game/library_objects.h"
+#include "game/wireless_library.h"
 
-struct S0207a458 {
-    unsigned char pad_00[0x2];
-    unsigned short kind; /* 0x2 */
-};
+/* `line` grows with the place of the call: a line number of the original file (guess). */
+extern void WcmNotify(int result, int bssDesc, int detail, int line);
+extern WcmWork *gWcmWork;
 
-extern void WcmNotify(int a, void *b, int c, int d);
-extern void *gWcmWork;
-
-void WcmWmcbDisconnect(struct S0207a458 *self) {
-    switch (self->kind) {
-    case 0:
-        if (*(int *)((char *)gWcmWork + 0x2260) == 0xc) {
-            WcmSetPhase(0xa);
+/* The callback of WM_Disconnect. A reset ends the connection instead after FAILED or ILLEGAL_STATE,
+ * and also after success in the error phase; other errors are fatal. */
+void WcmWmcbDisconnect(WmEvent *event) {
+    switch (event->head.error) {
+    case WM_ERRCODE_SUCCESS:
+        if (gWcmWork->phase == WCM_PHASE_ERROR) {
+            WcmSetPhase(WCM_PHASE_DISCONNECTING);
             WcmWmReset();
         } else {
-            *(short *)((char *)gWcmWork + 0x2282) = 0;
-            WcmSetPhase(3);
-            WcmNotify(0, (char *)gWcmWork + 0x2140, 0, 0x83d);
+            gWcmWork->aid = 0;
+            WcmSetPhase(WCM_PHASE_IDLE);
+            WcmNotify(WCM_RESULT_OK, (int)gWcmWork->bssDesc, 0, 2109);
         }
         break;
-    case 1:
-    case 3:
-        WcmSetPhase(0xa);
+    case WM_ERRCODE_FAILED:
+    case WM_ERRCODE_ILLEGAL_STATE:
+        WcmSetPhase(WCM_PHASE_DISCONNECTING);
         WcmWmReset();
         break;
-    case 2:
-    case 4:
+    case WM_ERRCODE_OPERATING:
+    case WM_ERRCODE_WM_DISABLE:
     default:
-        WcmSetPhase(0xb);
-        WcmNotify(7, (char *)gWcmWork + 0x2140, 0, 0x84f);
+        WcmSetPhase(WCM_PHASE_FATAL);
+        WcmNotify(WCM_RESULT_FATAL, (int)gWcmWork->bssDesc, 0, 2127);
         break;
     }
 }

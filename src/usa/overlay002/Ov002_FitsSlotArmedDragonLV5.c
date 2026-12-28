@@ -1,9 +1,10 @@
-/* Ov002_FitsSlotArmedDragonLV5: require func_ov002_021c1e10, then delegate to
+/* Ov002_FitsSlotArmedDragonLV5: require Ov002_CanTargetSlot, then delegate to
  * Ov002_FitsSlotDestroyOpposingUpToAttack (all three args forwarded). */
-extern int func_ov002_021c1e10(void *card, int side, int slot);
-extern int Ov002_FitsSlotDestroyOpposingUpToAttack(void *self, int player, int idx);
-int Ov002_FitsSlotArmedDragonLV5(void *self, int player, int idx) {
-    if (func_ov002_021c1e10(self, player, idx) == 0)
+#include "../game/ov002_effect_steps.h"
+
+extern int Ov002_FitsSlotDestroyOpposingUpToAttack(Ov002Effect *effect, int player, int idx);
+int Ov002_FitsSlotArmedDragonLV5(Ov002Effect *effect, int player, int idx) {
+    if (Ov002_CanTargetSlot(effect, player, idx) == 0)
         return 0;
-    return Ov002_FitsSlotDestroyOpposingUpToAttack(self, player, idx);
+    return Ov002_FitsSlotDestroyOpposingUpToAttack(effect, player, idx);
 }

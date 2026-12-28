@@ -15,8 +15,8 @@ void Ov017_LoadDisk(ClosetPlayer *player, SpriteFiles *paths) {
         player->parts[PART_DISK].files[1] = 0;
         player->parts[PART_DISK].files[0] = 0;
     }
-    func_0201e7e0();
-    func_02093820();
+    Sprite_DoNothing();
+    Os_WaitForVBlank();
     SpriteSet_Load(&player->parts[PART_DISK].animationBank, &player->parts[PART_DISK].cellBank,
         player->parts[PART_DISK].sprites, DISK_PICTURE_OFFSET,
         PART_DISK * EXTENDED_PALETTE_SIZE, ENGINE_MAIN, paths, 1, -1,

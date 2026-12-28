@@ -9,7 +9,7 @@ typedef struct {
 
 int Ov002_FitsSlotOtherMonster(Self *self, int player, int idx) {
     if (idx > 4) return 0;
-    if (data_ov002_022cf16c.players[player & 1].slots[idx].card.id == 0)
+    if (gOv002_Duel.players[player & 1].slots[idx].card.id == 0)
         return 0;
-    return self->key != data_ov002_022cf16c.players[player & 1].slots[idx].card.player + (data_ov002_022cf16c.players[player & 1].slots[idx].card.index << 1);
+    return self->key != gOv002_Duel.players[player & 1].slots[idx].card.player + (gOv002_Duel.players[player & 1].slots[idx].card.index << 1);
 }

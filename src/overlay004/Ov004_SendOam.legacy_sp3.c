@@ -1,7 +1,7 @@
 #include "ov004_wifi.h"
 
-extern void GX_LoadOAM(void *dst, int src, u32 size);
-extern void GXS_LoadOAM(void *dst, int off, u32 len);
+extern void GX_LoadOAM(const void *src, unsigned int offset, u32 size);
+extern void GXS_LoadOAM(const void *src, unsigned int offset, u32 size);
 
 /* Task: sends the sprites of both displays to the screen. */
 void Ov004_SendOam(UiTask *task, void *arg) {

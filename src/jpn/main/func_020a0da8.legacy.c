@@ -16,14 +16,14 @@ typedef struct {
     P5_t *field_14;
 } A0_t;
 
-extern void func_02093b08(void);
+extern void OS_HaltForever(void);
 extern void FS_InitFile(void *obj);
 extern int FS_FindArchive(void *a, int b);
 extern int FS_OpenFileDirect(void *self, int a1, int a2, int a3, int a4);
 extern int FS_ReadFile(void *file, void *dst, int length);
 extern int FS_CloseFile(void *self);
 
-void func_020a0da8(A0_t *a0) {
+int Mb_ReadGameBlock(A0_t *a0) {
     P4_t *request = a0->field_10;
     P5_t *p5 = a0->field_14;
     char local[0x48];
@@ -39,8 +39,10 @@ void func_020a0da8(A0_t *a0) {
         }
         FS_CloseFile(local);
     }
-    if (request->field_c == 2) {
-        return;
+    int state = request->field_c;
+
+    if (state == 2) {
+        return state;
     }
-    func_02093b08();
+    OS_HaltForever();
 }

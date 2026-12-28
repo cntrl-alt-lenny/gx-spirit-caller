@@ -8,11 +8,11 @@
  * Dorm. */
 int Ov011_GetPlayerPicture(int *area, int *spot) {
     MapWork *map = &gOv011_Map;
-    int colour = Ov011_GetHitMapColour(data_ov011_021d4000.work.playerX >> 12,
-        data_ov011_021d4000.work.playerY >> 12) & 0xf;
+    int colour = Ov011_GetHitMapColour(gOv011_MapScene.work.playerX >> 12,
+        gOv011_MapScene.work.playerY >> 12) & 0xf;
 
-    *area = data_ov011_021d4000.work.area;
-    if (data_ov011_021d4000.work.touchedPlace != 0) {
+    *area = gOv011_MapScene.work.area;
+    if (gOv011_MapScene.work.touchedPlace != 0) {
         *spot = map->touchedPlace;
         return gOv011_PlacePicturesFrom1[map->area][map->touchedPlace & 0xf];
     }

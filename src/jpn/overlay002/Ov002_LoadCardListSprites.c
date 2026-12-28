@@ -1,5 +1,5 @@
 typedef struct {
-    void *task;
+    void *file;
     int unk4;
     int unk8;
     int tileOffset;
@@ -11,24 +11,25 @@ typedef struct {
     unsigned int b : 8;
     char tail[8];
 } SpriteLoad;
-typedef struct { int resource; int tileOffset; } Entry;
-extern Entry data_ov002_022cc564[];
+typedef struct { const char *path; int tileOffset; } SpriteFile;
+extern SpriteFile gOv002_CardListSpriteFiles[];
 extern int GraphicsLoad_Init(SpriteLoad *load);
-extern void *File_Load(int path, int alignment, int group);
+extern void *File_Load(const char *path, int alignment, int group);
 extern int GraphicsLoad_Run(SpriteLoad *load);
 extern void Task_Invoke(void *block);
 
+/* Loads the card list's 14 sprite files at their tile offsets, without palettes. */
 void Ov002_LoadCardListSprites(void *menu) {
     SpriteLoad load;
     unsigned int i;
 
     for (i = 0; i < 14; i++) {
         GraphicsLoad_Init(&load);
-        load.task = File_Load(data_ov002_022cc564[i].resource, 4, 0);
+        load.file = File_Load(gOv002_CardListSpriteFiles[i].path, 4, 0);
         load.flags = (load.flags & ~0xf) | 9;
-        load.tileOffset = data_ov002_022cc564[i].tileOffset;
+        load.tileOffset = gOv002_CardListSpriteFiles[i].tileOffset;
         load.paletteOffset = -1;
         GraphicsLoad_Run(&load);
-        Task_Invoke(load.task);
+        Task_Invoke(load.file);
     }
 }

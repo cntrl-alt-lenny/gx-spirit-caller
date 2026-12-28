@@ -8,24 +8,24 @@
 
         .bss
 
-        .global data_021aa130
-data_021aa130:
+        .global gRuntimeSignalMutex
+gRuntimeSignalMutex:
         .space 0x30
-        .global data_021aa160
-data_021aa160:
+        .global gStderrBuffer
+gStderrBuffer:
         .space 0x100
-        .global data_021aa260
-data_021aa260:
+        .global gStdoutBuffer
+gStdoutBuffer:
         .space 0x100
-        .global data_021aa360
-data_021aa360:
+        .global gStdinBuffer
+gStdinBuffer:
         .space 0x100
-        .global data_021aa460
-data_021aa460:
+        .global gErrno
+gErrno:
         .space 0x4
-        .global data_021aa464
-data_021aa464:
+        .global gSignalHandlers
+gSignalHandlers:
         .space 0x1c
-        .global data_021aa480
-data_021aa480:
+        .global gGlobalDestructorChain
+gGlobalDestructorChain:
         .space 0x20

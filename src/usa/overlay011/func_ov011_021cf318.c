@@ -34,15 +34,15 @@ typedef struct {
 } State;
 extern State gOv011_Map;
 typedef struct { unsigned int pad[0x294/4]; unsigned int unused294:10; unsigned int id:8; unsigned int rest294:14; unsigned int pad298[6]; unsigned int flags; } Base;
-extern Base data_ov011_021d3f20;
+extern Base gOv011_MapScene;
 typedef struct {unsigned int pad[2]; unsigned int unused:8; unsigned int flag:1; unsigned int rest:23;} Actor;
 void Ov011_MeetPerson(void) {
  State *s = &gOv011_Map;
  int a,b,c;
  StoryEvent_SetTrigger(6);
  Ov011_UpdateAmbience(0);
- data_ov011_021d3f20.flags &= ~0x100;
- if(Ov011_GetSlotKind(data_ov011_021d3f20.id)==1) {
+ gOv011_MapScene.flags &= ~0x100;
+ if(Ov011_GetSlotKind(gOv011_MapScene.id)==1) {
   a=Ov011_GetSlotPlace(s->id);
   c=a+0x65;
   b=Ov011_GetDuelistInPlace(a);

@@ -17,9 +17,10 @@ struct F02201564_Self {
     unsigned int f14_hi : 18;
 };
 
-extern int Ov002_CountTributableMonstersExcept(unsigned int self, int excludeKey);
+extern int Ov002_CountTributableMonstersExcept(int self, int excludeKey);
 
-int Ov002_CanActivateHornOfHeaven(struct F02201564_Self *self, int arg) {
+struct Ov002Effect;
+int Ov002_CanActivateHornOfHeaven(struct F02201564_Self *self, struct Ov002Effect *arg) {
     Ov002Slot *p;
     if (arg != 0) {
         return 0;
@@ -28,7 +29,7 @@ int Ov002_CanActivateHornOfHeaven(struct F02201564_Self *self, int arg) {
     case 0x1f:
     case 0x20:
     case 0x21:
-        p = &data_ov002_022cf16c.players[self->a & 1].slots[self->b];
+        p = &gOv002_Duel.players[self->a & 1].slots[self->b];
         if (p->card.id == 0) {
             return 0;
         }

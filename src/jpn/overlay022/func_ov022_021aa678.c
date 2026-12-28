@@ -6,7 +6,7 @@ typedef struct { char gap[0x10b8]; int sizes[13]; int positions[13]; } OverlayDa
 typedef struct { int f0; unsigned selection:3; unsigned rest:29; } Settings;
 extern OverlayData gOv022_GameOver;
 extern char gSave[]; /* shared system work area; starts with Settings */
-extern int data_02104e3c[];
+extern int gMemoryState[];
 extern Object gOv022_Allocator;
 extern S0207e8b8 gOv022_UnusedControl;
 extern int gOv022_ImageProxy[], gOv022_PaletteProxy[];
@@ -21,7 +21,7 @@ extern void NNS_FndInitAllocatorForExpHeap(Object *, int, int);
 extern void Screen_Reset(void);
 extern void GX_SetBankForLCDC(int);
 extern void MIi_CpuClearFast(int, void *, u32);
-extern int func_0208cba8(void);
+extern int GX_DisableBankForLCDC(void);
 extern void NNS_G2dInitAnimCtrl(S0207e8b8 *);
 extern void Text_LoadHalfWidthFonts(int);
 extern void NNS_G2dInitImageProxy(int *);
@@ -32,7 +32,7 @@ extern void GX_SetBankForBGExtPltt(int);
 extern void GX_SetGraphicsMode(u32,u32,u32);
 extern void SpriteList_Create(int);
 extern void NNS_G2dInitOamManagerModule(void);
-extern int func_0207f050(void *,u16,u16,int);
+extern int G2d_ReserveSpriteSlots(void *,u16,u16,int);
 extern void GX_SetBankForSubBG(int);
 extern void GX_SetBankForSubBGExtPltt(int);
 extern void VBlank_SetCallback(void (*callback)(void));
@@ -73,11 +73,11 @@ int Ov022_InitGameOver(void) {
     SetMainPlanes(0);
     SetSubPlanes(0);
     Fill32(0, data, 0x1154);
-    NNS_FndInitAllocatorForExpHeap(&gOv022_Allocator, data_02104e3c[7], 4);
+    NNS_FndInitAllocatorForExpHeap(&gOv022_Allocator, gMemoryState[7], 4);
     Screen_Reset();
     GX_SetBankForLCDC(0x1ff);
     MIi_CpuClearFast(0,(void *)0x06800000,0xa4000);
-    func_0208cba8();
+    GX_DisableBankForLCDC();
     NNS_G2dInitAnimCtrl(&gOv022_UnusedControl);
     Text_LoadHalfWidthFonts(12);
     NNS_G2dInitImageProxy(gOv022_ImageProxy);
@@ -95,7 +95,7 @@ int Ov022_InitGameOver(void) {
     SetMainObjMode(0x200010);
     SpriteList_Create(1);
     NNS_G2dInitOamManagerModule();
-    func_0207f050(gOv022_UpperSprites,0,0x80,0);
+    G2d_ReserveSpriteSlots(gOv022_UpperSprites,0,0x80,0);
     MIi_CpuClearFast(0x200,(void *)0x07000400,0x400);
     MIi_CpuClearFast(0,(void *)0x05000400,0x400);
     GX_SetBankForSubBG(4);
@@ -105,7 +105,7 @@ int Ov022_InitGameOver(void) {
     SpriteList_Create(2);
     SetSubObjMode(0x200010);
     NNS_G2dInitOamManagerModule();
-    func_0207f050(gOv022_LowerSprites,0,0x80,1);
+    G2d_ReserveSpriteSlots(gOv022_LowerSprites,0,0x80,1);
     VBlank_SetCallback(Ov022_VBlank);
     step = 0x28000 / gOv022_MessageLengths[((Settings *)gSave)->selection].count;
     for (i = 0; i < 13; i++) {

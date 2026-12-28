@@ -1,7 +1,7 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
 
-extern int Ov002_CountSlotMatches(int self, int);
+extern int Ov002_CountSlotMatches(int self, int arg2);
 extern int Ov002_AiCompareBoards(int player);
 
 int Ov002_AiNeedsAttackProtection(Ov002Effect *effect) {

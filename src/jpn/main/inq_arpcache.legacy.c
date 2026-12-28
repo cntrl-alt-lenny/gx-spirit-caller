@@ -1,42 +1,37 @@
-/* Check the eight cache entries while interrupts are masked. */
+/* The MAC address for an IP address: our own, the broadcast one, or from the cache (NULL when it
+ * is not there). Finding an entry counts as a use of it. */
 #include <nitro/os_irq.h>
 #include <nitro/os_time.h>
 
-typedef struct {
-    int f0;
-    char _pad4[8];
-} Entry0219ef90;
+#include "../game/cps.h"
 
 extern int is_broadcast(int address);
-extern int is_multicast(unsigned int address);
-extern int gOwnIpAddress;
-extern char data_0219ee4c;
-extern char data_02101dc4;
-extern Entry0219ef90 data_0219eeb0[8];
-extern char data_0219eeba[];
+extern u8 gCpsBroadcastMacAddress[];
+extern u8 gArpCache_Tick[]; /* &gArpCache[0].tick */
 
 void *inq_arpcache(int address) {
     unsigned int i;
     void *result;
-    int saved;
+    int previousMask;
 
-    saved = OS_DisableIrq();
+    previousMask = OS_DisableIrq();
     result = 0;
-    if (address == 0x7f000001 || address == gOwnIpAddress) {
-        result = &data_0219ee4c;
+    if (address == CPS_LOOPBACK_ADDRESS || address == gOwnIpAddress) {
+        result = gOwnMacAddress;
     } else if (is_broadcast(address) != 0 || is_multicast(address) != 0) {
-        result = &data_02101dc4;
+        result = gCpsBroadcastMacAddress;
     } else {
-        for (i = 0; i < 8; i++) {
-            if (data_0219eeb0[i].f0 == address) {
-                long long t = OS_GetTick();
+        for (i = 0; i < CPS_ARP_ENTRY_COUNT; i++) {
+            if (gArpCache[i].address == address) {
+                long long now = OS_GetTick();
 
-                *(unsigned short *)(data_0219eeba + i * 0xc) = (unsigned short)(t >> 16);
-                result = (char *)&data_0219eeb0[i] + 4;
+                /* gArpCache[i].tick through its own symbol, 0xc an entry, as in the original. */
+                *(unsigned short *)(gArpCache_Tick + i * 0xc) = (unsigned short)(now >> 16);
+                result = gArpCache[i].mac;
                 break;
             }
         }
     }
-    OS_RestoreIrq(saved);
+    OS_RestoreIrq(previousMask);
     return result;
 }

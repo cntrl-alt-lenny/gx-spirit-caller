@@ -8,7 +8,7 @@ extern void Ov002_QueueCommand(
         unsigned short command, unsigned short b, unsigned short c, unsigned short d);
 
 void Ov002_QueueSetPlayerFlag(int player, int bit, int enabled) {
-    if (enabled != ((data_ov002_022cf08c.players[player & 1].slots[PLAYER_EFFECTS].flags >> bit) &
+    if (enabled != ((gOv002_Duel.players[player & 1].slots[PLAYER_EFFECTS].flags >> bit) &
             1)) {
         Ov002_SetPlayerFlag(player, bit, enabled);
         Ov002_QueueCommand((unsigned short)((player != 0 ? DUEL_CMD_PLAYER_BIT : 0) |

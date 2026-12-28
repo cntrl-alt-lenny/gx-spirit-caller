@@ -1,40 +1,43 @@
 #include <nitro/mi.h>
+#include "../game/sound.h"
 
-typedef unsigned int u32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef struct { u32 words[8]; } Block;
-typedef struct { u8 pad[0x78]; Block *blocks; u8 pad7c[8]; int *buffer; u8 pad88[0x28]; u16 flags; u8 padb2[6]; u16 channels; u8 padba[5]; u8 active; } Obj;
-extern void func_0203aef4(void *p);
-void func_0203b664(Obj *self, Block *source) {
-    u32 i;
-    char *a;
-    char *b;
-    u32 offset;
-    Block *dest;
-    if (!(self->flags & 0x10)) return;
-    dest = self->blocks;
-    if (source != dest + 1) return;
-    if (self->active) {
+/* If a copy is pending and source is the second cursor, makes it the first one. With unkbf set,
+ * each channel whose block number changed first gets its second 0x200 bytes of extraBuffer moved
+ * to the front. */
+void func_0203b664(SoundStreamPlayer *player, SoundStreamCursor *source) {
+    unsigned int i;
+    char *from;
+    char *to;
+    unsigned int offset;
+    SoundStreamCursor *dest;
+
+    if (!(player->flags & SOUND_STREAM_COPY_PENDING)) {
+        return;
+    }
+    dest = player->cursors;
+    if (source != dest + 1) {
+        return;
+    }
+    if (player->unkbf) {
         i = 0;
-        a = (char *)source;
-        b = (char *)dest;
+        from = (char *)source;
+        to = (char *)dest;
         offset = 0;
         do {
-            if (*(u16 *)(b + 0x12) != *(u16 *)(a + 0x12)) {
-                int *p = (int *)((char *)self->buffer + offset);
+            /* block0 of channel 0, then of the next one 12 bytes on */
+            if (((SoundStreamCursor *)to)->block0 != ((SoundStreamCursor *)from)->block0) {
+                int *p = (int *)((char *)player->extraBuffer + offset);
                 MIi_CpuCopyFast(p + 0x80, p, 0x200);
             }
             i++;
-            a += 12;
-            b += 12;
+            from += 12;
+            to += 12;
             offset += 0x400;
-        } while (i < self->channels);
+        } while (i < player->channelCount);
     }
     *dest = *source;
-    func_0203aef4(dest);
-    ((u8 *)dest)[0x17] = 0xff;
-    ((u8 *)dest)[0xb] = 0xff;
-    self->flags &= ~0x10;
+    Sound_ResetStreamBlockFill(dest);
+    dest->unk17 = 0xff;
+    dest->unk0b = 0xff;
+    player->flags &= ~SOUND_STREAM_COPY_PENDING;
 }
-

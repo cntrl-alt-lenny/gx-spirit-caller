@@ -138,7 +138,7 @@ void Ov004_DrawTrade(void) {
         Ov004_DrawSprite(&scene->sprites, ENGINE_SUB, 132, 137, 3,
                          (scene->isReturnPressed == 1) + 10);
     }
-    if (func_0202c95c() != 0) {
+    if (CardText_IsVisible() != 0) {
         width = FX(1);
         if (scene->step == STEP_TRADE_AGREE) {
             int frames = scene->hasAgreed[PLAYER_OPPONENT];
@@ -188,5 +188,5 @@ void Ov004_DrawTrade(void) {
             ((u16 *)G2_GetBG3ScrPtr() + row * MAP_COLUMNS + column)[WAVES_RIGHT] = entry;
         }
     }
-    func_02021bd4();
+    Script_ReturnOneStub();
 }

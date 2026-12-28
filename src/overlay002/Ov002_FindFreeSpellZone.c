@@ -1,7 +1,7 @@
 extern int Ov002_CountActiveCards(int id);
 extern int Ov002_CountFieldCardsIncludingBattle(int player);
 extern int Ov002_IsZoneEmptyAndUsable(int self, int val);
-extern int data_ov002_022bdfd8[];
+extern int gOv002_SpellZoneSearchOrder[];
 
 int Ov002_FindFreeSpellZone(int self) {
     int v;
@@ -12,7 +12,7 @@ int Ov002_FindFreeSpellZone(int self) {
             return -1;
         }
     }
-    table = data_ov002_022bdfd8;
+    table = gOv002_SpellZoneSearchOrder;
     for (i = 0; i < 5; i++) {
         v = table[i];
         if (Ov002_IsZoneEmptyAndUsable(self, v + 5) != 0) {

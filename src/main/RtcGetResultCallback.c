@@ -1,12 +1,12 @@
-/* RtcGetResultCallback: write u32 at data_021a8438+0x20.
- *
- * 3-insn 0x10 sibling of the `Sleep_IsDisabled` cluster, but a
- * different SHAPE than the load+offset template — see PR #247 for
- * the cluster shape-discrimination intel.
- */
+typedef struct {
+    unsigned char unk00[0x20];
+    int result; /* 0x20: what RTC_GetDate and RTC_GetTime return */
+} RtcWork;
 
-extern char data_021a8438[];
+extern RtcWork gRtcState;
 
-void RtcGetResultCallback(void *p) {
-    *(void **)(data_021a8438 + 0x20) = p;
+/* RtcCommonCallback calls it with the result of a request to the clock (0 is success) and the
+ * request's argument. */
+void RtcGetResultCallback(int result, int unused) {
+    gRtcState.result = result;
 }

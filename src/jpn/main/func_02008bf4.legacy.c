@@ -1,4 +1,4 @@
-/* Does nothing: called by Recipe_SetAvailable and 4 other functions. The name is the address, so each
+/* Does nothing: called by Recipe_SetAvailable and 4 other functions. Each
  * region has its own file. */
-void func_02008bf4(void) {
+void Recipe_DoNothing(void) {
 }

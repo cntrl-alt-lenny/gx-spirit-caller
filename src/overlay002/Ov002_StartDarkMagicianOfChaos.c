@@ -1,9 +1,11 @@
 /* Return -1 if Ov002_CanActivateWithListableCard fails. */
-extern int Ov002_CanActivateWithListableCard(void *effect, int arg1);
-extern int Ov002_StartOptionalActivation(void *effect, int previous);
+#include "game/ov002_effect.h"
 
-int Ov002_StartDarkMagicianOfChaos(void *arg0, int arg1) {
-    if (Ov002_CanActivateWithListableCard(arg0, arg1) == 0)
+extern int Ov002_CanActivateWithListableCard(Ov002Effect *effect, Ov002Effect *unusedContext);
+extern int Ov002_StartOptionalActivation(Ov002Effect *effect, Ov002Effect *previous);
+
+int Ov002_StartDarkMagicianOfChaos(Ov002Effect *effect, Ov002Effect *previous) {
+    if (Ov002_CanActivateWithListableCard(effect, previous) == 0)
         return -1;
-    return Ov002_StartOptionalActivation(arg0, arg1);
+    return Ov002_StartOptionalActivation(effect, previous);
 }

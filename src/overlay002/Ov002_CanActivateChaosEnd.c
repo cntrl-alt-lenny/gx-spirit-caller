@@ -13,5 +13,5 @@ int Ov002_CanActivateChaosEnd(Obj *obj)
     if (obj->kind == 0x23) {
         return 1;
     }
-    return data_ov002_022cf16c.players[obj->side & 1].removedCount >= 7;
+    return gOv002_Duel.players[obj->side & 1].removedCount >= 7;
 }

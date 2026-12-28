@@ -34,9 +34,9 @@ extern void OS_CreateAlarm(ClientTimer *alarm);
 extern void OS_SetAlarm(ClientTimer *alarm, u64 delay, void (*handler)(void *),
                         void *arg);
 /* Cancels a pending alarm. */
-extern void func_020933bc(ClientTimer *alarm);
+extern void Os_CancelAlarm(ClientTimer *alarm);
 /* Reads the console address. */
-extern void func_02093a20(u8 *mac);
+extern void OS_GetMacAddress(u8 *dst);
 
 /* The memory. */
 /* Copies n bytes. */
@@ -71,15 +71,18 @@ typedef struct {
 } ClientBuffers;
 
 /* Default address and name when the caller supplies no filter. */
-extern const u8 data_020bed88[6];
-extern const u8 data_020bed90[0x20];
+extern const u8 gWcmAnyBssid[6];
+extern const u8 gWcmAnyNetworkName[0x20];
 extern int WCM_Init(void *buffer, int size);
 extern int WCM_Finish(void);
 extern int WCM_StartupAsync(ClientBuffers *config,
                             void (*callback)(s16 *answer));
 extern int WCM_CleanupAsync(void);
 extern int WCM_SearchAsync(const u8 *bssid, const u8 *name, u32 options);
-extern int WCM_ConnectAsync(ClientNetwork *record, void *options, u32 flags);
+/* A ClientNetwork, and the key as WCM_ConnectAsync.legacy.c has it. */
+struct WcmBssDesc;
+struct WepOptions;
+extern int WCM_ConnectAsync(struct WcmBssDesc *bssDesc, struct WepOptions *wep, u32 flags);
 extern int WCM_DisconnectAsync(void);
 extern int WCM_LockApList(int new_val);
 extern int WCM_CountApList(void);

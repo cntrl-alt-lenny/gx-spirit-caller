@@ -8,15 +8,15 @@
 
         .bss
 
-        .global data_021a8d20
-data_021a8d20:
+        .global gCartridgePulledOut
+gCartridgePulledOut:
         .space 0x4
-        .global data_021a8d24
-data_021a8d24:
+        .global gCardPulledOutCallback
+gCardPulledOutCallback:
         .space 0x4
-        .global data_021a8d28
-data_021a8d28:
+        .global gWmInitialized
+gWmInitialized:
         .space 0x4
-        .global data_021a8d2c
-data_021a8d2c:
+        .global gWmSystemWork
+gWmSystemWork:
         .space 0x4

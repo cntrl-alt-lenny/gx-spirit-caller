@@ -1,22 +1,29 @@
 #include <nitro/dwc_friend.h>
 
-struct S307c {
-    long long lo8;
-    char pad[0x10];
-};
-extern void DWC_Auth_GetId(void *out);
+#include "../game/dwc_match.h"
 
-int DWC_CheckValidConsole(char *r4) {
-    struct S307c st;
-    long long v;
+/* What DWC_Auth_GetId fills in about this console. */
+typedef struct {
+    unsigned long long userId;
+    unsigned long long unk8;
+    int isValid;
+    int unk14;
+} ConsoleId;
 
-    if (DWCi_Acc_GetFlag_DataType(r4 + 0x10) == 0) {
+extern void DWC_Auth_GetId(ConsoleId *id);
+
+/* 0 if the saved account was made on another console. */
+int DWC_CheckValidConsole(DwcUserData *userData) {
+    ConsoleId id;
+    unsigned long long userId;
+
+    if (DWCi_Acc_GetFlag_DataType(&userData->loginId) == 0) {
         return 1;
     }
-    DWC_Auth_GetId(&st);
-    if (*(int *)((char *)&st + 0x10) == 0) {
+    DWC_Auth_GetId(&id);
+    if (id.isValid == 0) {
         return 0;
     }
-    v = DWCi_Acc_GetUserId(r4 + 0x10);
-    return st.lo8 == v;
+    userId = DWCi_Acc_GetUserId(&userData->loginId);
+    return id.userId == userId;
 }

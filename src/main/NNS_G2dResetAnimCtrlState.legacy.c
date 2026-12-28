@@ -1,29 +1,18 @@
-/* NNS_G2dResetAnimCtrlState: position the cursor at the first or last 8-byte record of
- * the segment (by direction), clear fc and continue with NNS_G2dTickAnimCtrl. */
-typedef struct {
-    unsigned short first;
-    unsigned short last;
-    int _pad_04;
-    int _pad_08;
-    int *recs;
-} Seg;
-typedef struct {
-    int *cur;
-    int dir;
-    int _pad_08;
-    int fc;
-    int len;
-    int _pad_14;
-    Seg *seg;
-} Obj;
-extern int NNS_G2dTickAnimCtrl(Obj *o, int step);
+/* NNS_G2dResetAnimCtrlState: puts the cursor at the sequence's last frame or its loop start
+ * (by speed and direction), clears the time and continues with NNS_G2dTickAnimCtrl. */
+#include "game/scene2d.h"
+#include "game/library_objects.h"
 
-int NNS_G2dResetAnimCtrlState(Obj *o) {
-    if ((o->len > 0) ^ o->dir) {
-        o->cur = (int *)((char *)o->seg->recs + (o->seg->last << 3));
+#define SEQUENCE(control) ((G2dAnimSequence *)(control)->sequence)
+
+extern int NNS_G2dTickAnimCtrl(AnimationControl *control, int step);
+
+int NNS_G2dResetAnimCtrlState(AnimationControl *control) {
+    if ((control->speed > 0) ^ control->backwards) {
+        control->frame = SEQUENCE(control)->frames + SEQUENCE(control)->loopStartFrame;
     } else {
-        o->cur = (int *)((char *)o->seg->recs + (o->seg->first << 3) - 8);
+        control->frame = SEQUENCE(control)->frames + SEQUENCE(control)->frameCount - 1;
     }
-    o->fc = 0;
-    return NNS_G2dTickAnimCtrl(o, 0);
+    control->time = 0;
+    return NNS_G2dTickAnimCtrl(control, 0);
 }

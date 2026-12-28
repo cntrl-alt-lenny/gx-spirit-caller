@@ -1,45 +1,52 @@
-#include "game/ov002_duel.h"
+#include "game/ov002_battle.h"
+#include "game/ov002_effect_steps.h"
 
-struct Ov002Self;
+#define MSG_CALL_COIN 0x38
+
 extern int Ov002_AskForCoinChoice(int text);
 extern unsigned int Ov002_Random(unsigned int upperBound);
-extern int func_ov002_021d5a08(struct Ov002Self *, int, int, u16, u16, u16);
+extern int Ov002_TryAddSlotEffect(Ov002Effect *self, int player, int slot, u16 keyOrSource,
+        u16 kind, u16 value);
 extern void Ov002_RequestCoinToss(int player, int slot, int count, int prediction);
 
-extern char data_ov002_022ce288[];
-extern int gOv002_Battle[];
-extern int data_ov002_022cd744[];
+/* On an attack by the other player, a correct coin call links this card to the attacker. */
+int Ov002_ResolveFairyBox(Ov002Effect *effect) {
+    u32 slot, player;
 
-struct Input {
-    u16 a;
-    u16 player:1, slot:5, kind:6, rest:4;
-    u16 b:2, blocked:1, c:3, id:9, d:1;
-    char pad[14];
-    int value;
-};
-int Ov002_ResolveFairyBox(struct Input *self) {
-    unsigned int slot, player;
-    if (self->blocked) return 0;
-    slot = self->slot;
-    player = self->player;
-    if (self->id != (data_ov002_022cf16c.players[player & 1].slots[slot].card.index * 2 + data_ov002_022cf16c.players[player & 1].slots[slot].card.player)) return 0;
-    switch (*(int *)(data_ov002_022ce288 + 0x5a8)) {
-    case 0x80:
-        if (self->kind != 0x12) return 0;
-        if (self->value == 0) return 0;
-        if (gOv002_Battle[0] == player) return 0;
-        if (data_ov002_022cd744[player] == 1) {
-            data_ov002_022cf16c.dialogResult = Ov002_Random(2);
+    if (effect->effectNegated) {
+        return 0;
+    }
+    slot = effect->slot;
+    player = effect->player;
+    if (effect->copy != (DUEL.players[player & 1].slots[slot].card.index * 2 +
+                                DUEL.players[player & 1].slots[slot].card.player)) {
+        return 0;
+    }
+    switch (EFFECTS.resolveResult) {
+    case RESOLVE_BEGIN:
+        if (effect->event != EVENT_ATTACK) {
+            return 0;
+        }
+        if (effect->value == 0) {
+            return 0;
+        }
+        if (BATTLE.player == player) {
+            return 0;
+        }
+        if (gOv002_PlayerTypes[player] == COMPUTER) {
+            DUEL.dialogResult = Ov002_Random(2);
         } else {
-            Ov002_AskForCoinChoice(0x38);
+            Ov002_AskForCoinChoice(MSG_CALL_COIN);
         }
         return 0x7f;
     case 0x7f:
-        Ov002_RequestCoinToss(player, slot, 1, data_ov002_022cf16c.dialogResult);
+        Ov002_RequestCoinToss(player, slot, 1, DUEL.dialogResult);
         return 0x7e;
     case 0x7e:
-        if (data_ov002_022cf16c.replyValues[1]) {
-            func_ov002_021d5a08((struct Ov002Self *)self, gOv002_Battle[0], gOv002_Battle[7], (u16)((u8)player | ((u8)slot << 8)), 7, 0);
+        /* replyValues[1] counts the correct calls. */
+        if (DUEL.replyValues[1]) {
+            Ov002_TryAddSlotEffect(effect, BATTLE.player, BATTLE.slot,
+                    (u16)((u8)player | ((u8)slot << 8)), 7, 0);
         }
         return 0xa;
     default:

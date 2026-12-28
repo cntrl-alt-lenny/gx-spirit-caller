@@ -1,12 +1,13 @@
-#include "game/ov002_duel.h"
+#include "game/ov002_chain.h"
 
-int Ov002_CanActivateSelfDestructButton(void *p)
-{
-    u16 v = *(u16 *)((char *)p + 2);
-    unsigned int bit = (unsigned)(v << 31) >> 31;
-    int i = bit & 1;
-    int j = (1 - bit) & 1;
-    if (data_ov002_022cf16c.players[i].lifePoints + 0x1b58 <= data_ov002_022cf16c.players[j].lifePoints)
+/* The player must be at least 7000 life points behind. */
+int Ov002_CanActivateSelfDestructButton(Ov002Effect *effect) {
+    u32 player = effect->player;
+    int own = player & 1;
+    int other = (1 - player) & 1;
+
+    if (DUEL.players[own].lifePoints + 7000 <= DUEL.players[other].lifePoints) {
         return 1;
+    }
     return 0;
 }

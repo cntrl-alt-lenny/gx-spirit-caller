@@ -5,7 +5,7 @@
  *     bx  ip
  */
 
-extern int Ov002_ComputeSlotLevel(int self, int idx, int mode);
+extern int Ov002_ComputeSlotLevel(int player, int slot, int baseOnly);
 
 int Ov002_GetSlotLevel(int player, int slot) {
     return Ov002_ComputeSlotLevel(player, slot, 0);

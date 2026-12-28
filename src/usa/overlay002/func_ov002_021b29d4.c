@@ -1,7 +1,7 @@
 #include "../game/ov002_effects.h"
 #include "game/card_ids.h"
 
-void func_ov002_021b29d4(void) {
+void Ov002_ClearBattleEffects(void) {
     int player, slot;
 
     for (player = 0; player < 2; player++) {

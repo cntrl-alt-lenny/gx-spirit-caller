@@ -1,33 +1,34 @@
-#include "game/ov002_duel.h"
+#include "game/ov002_effect_steps.h"
 
-struct Obj { u16 id; u16 side:1; u16 index:5; u16 rest:10; u16 pad[4]; u16 result; };
-struct State { char pad[0x5b4]; int step; };
-extern struct State data_ov002_022ce288;
-
-extern int data_ov002_022cd744[];
-extern int func_ov002_021b9e00(int arg0, int arg1);
-extern int Ov002_CountFittingSlots(void *effect);
+extern int func_ov002_021b9e00(int player, int slot);   /* the counters on that card */
 extern void Ov002_AskForNumber(int text, int secondText, int minimum, int maximum);
-extern void func_ov002_021d91e0(int a, int b, int c);
-int Ov002_StartChooseSpellCounterAmount(struct Obj *self) {
-    int i;
-    int count;
-    switch (data_ov002_022ce288.step) {
+extern void func_ov002_021d91e0(int player, int slot, int change);  /* adds or removes counters */
+
+/* Asks how many counters to pay, from the lowest number for which a slot fits. The computer pays
+ * all of them. The amount stays in targets[2] for the slot test. */
+int Ov002_StartChooseSpellCounterAmount(Ov002Effect *effect) {
+    int amount;
+    int available;
+
+    switch (EFFECTS.startState) {
     case 0:
-        count = func_ov002_021b9e00(self->side, self->index);
-        for (i = 1; i < count; i++) {
-            self->result = i;
-            if (Ov002_CountFittingSlots(self) != 0) break;
+        available = func_ov002_021b9e00(effect->player, effect->slot);
+        for (amount = 1; amount < available; amount++) {
+            effect->targets[2] = amount;
+            if (Ov002_CountFittingSlots(effect) != 0) {
+                break;
+            }
         }
-        if (data_ov002_022cd744[self->side] == 1)
-            data_ov002_022cf16c.dialogResult = count;
-        else
-            Ov002_AskForNumber(0x13d, 0x13e, i, count);
-        data_ov002_022ce288.step++;
+        if (PLAYER_TYPE[effect->player] == COMPUTER_PLAYER) {
+            DUEL.dialogResult = available;
+        } else {
+            Ov002_AskForNumber(0x13d, 0x13e, amount, available);
+        }
+        EFFECTS.startState++;
         return 0;
     case 1:
-        self->result = data_ov002_022cf16c.dialogResult;
-        func_ov002_021d91e0(self->side, self->index, -data_ov002_022cf16c.dialogResult);
+        effect->targets[2] = DUEL.dialogResult;
+        func_ov002_021d91e0(effect->player, effect->slot, -DUEL.dialogResult);
         return 1;
     default:
         return 1;

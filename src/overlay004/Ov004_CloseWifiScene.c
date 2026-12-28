@@ -3,7 +3,8 @@
 
 #define DUEL_DEPOSIT 100
 
-extern const char gOv004_OpponentName[4];       /* a sign of the font; strangers have no name */
+/* A wide question mark (Shift-JIS): a stranger's deck is called this. */
+extern const char gOv004_OpponentName[4];
 extern int Ov006_RunWifiDeckEditScene(void);           /* deck construction */
 extern int Ov023_RunNameEntryScene(void);
 
@@ -18,12 +19,12 @@ int Ov004_CloseWifiScene(void) {
 
     GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, 0);
     GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, 0);
-    func_0208e2f4(&REG_BLDCNT, 0x3f, -16);
-    func_0208e2f4(&REG_DB_BLDCNT, 0x3f, -16);
+    G2x_SetPlaneBrightness(&REG_BLDCNT, 0x3f, -16);
+    G2x_SetPlaneBrightness(&REG_DB_BLDCNT, 0x3f, -16);
     if (gOv004_Scene.friendsChanged ||
         (scene->nextScreen == SCREEN_DUEL && scene->lastScreen == SCREEN_MENU)) {
         SetPlanes(&REG_DB_DISPCNT, PLANE_BG2 | PLANE_OBJ, 0);
-        func_0208e2f4(&REG_DB_BLDCNT, PLANE_BG2 | PLANE_BG3 | PLANE_OBJ, -16);
+        G2x_SetPlaneBrightness(&REG_DB_BLDCNT, PLANE_BG2 | PLANE_BG3 | PLANE_OBJ, -16);
         Ov004_OpenDialog(&gOv004_Dialog, GameText_Get(TEXT_SAVING), DIALOG_AT_ONCE);
         if (scene->nextScreen == SCREEN_DUEL && scene->lastScreen == SCREEN_MENU) {
             gSharedState.wifiExperience = Deposit(gSave.wifiExperience);
@@ -40,7 +41,7 @@ int Ov004_CloseWifiScene(void) {
             scene->friendsChanged = 0;
         }
         Ov004_CloseDialog(&gOv004_Dialog);
-        func_0208e2f4(&REG_DB_BLDCNT, 0x3f, -16);
+        G2x_SetPlaneBrightness(&REG_DB_BLDCNT, 0x3f, -16);
     }
     VBlank_SetCallback(0);
     Ov004_HideDialog(&gOv004_Dialog);

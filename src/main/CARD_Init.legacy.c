@@ -1,25 +1,21 @@
-extern char gCartridgeState[];
-extern int data_021a8ae0;
-extern int data_021a8b00;
-extern void CARDi_InitCommon(void);
-extern int CARDi_GetRomAccessor(void);
-extern void CARD_InitPulledOutCallback(void);
+#include "game/card_service.h"
+
+extern int gCartridgeRomOffset;       /* added to every ROM address in CARDi_ReadRom */
+extern void *gCardRomReader;     /* the function that reads the ROM */
 
 void CARD_Init(void) {
-    char *base = gCartridgeState;
+    CardService *service = &gCartridgeState;
 
-    if (*(int *)(base + 0x114) != 0) {
+    if (service->flags != 0) {
         return;
     }
-    *(int *)(base + 0x114) = 1;
-    *(int *)(base + 0x24) = 0;
-    *(int *)(base + 0x20) = *(int *)(base + 0x24);
-    *(int *)(base + 0x1c) = *(int *)(base + 0x20);
-    *(int *)(base + 0x28) = -1;
-    *(int *)(base + 0x38) = 0;
-    *(int *)(base + 0x3c) = 0;
-    data_021a8ae0 = 0;
+    service->flags = CARD_FLAG_INITIALIZED;
+    service->source = service->dest = service->remaining = 0;
+    service->dma = -1;
+    service->callback = 0;
+    service->callbackArg = 0;
+    gCartridgeRomOffset = 0;
     CARDi_InitCommon();
-    data_021a8b00 = CARDi_GetRomAccessor();
+    gCardRomReader = CARDi_GetRomAccessor();
     CARD_InitPulledOutCallback();
 }

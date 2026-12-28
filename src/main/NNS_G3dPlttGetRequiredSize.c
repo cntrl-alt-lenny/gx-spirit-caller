@@ -1,10 +1,7 @@
-/* NNS_G3dPlttGetRequiredSize: return (u16 p->f30) << 3. Leaf. */
+/* NNS_G3dPlttGetRequiredSize: the size of the palettes in bytes. Leaf. */
 
-typedef struct {
-    unsigned char  _pad00[0x30];
-    unsigned short f30;  /* 0x30 */
-} T;
+#include "game/library_objects.h"
 
-int NNS_G3dPlttGetRequiredSize(T *p) {
-    return p->f30 << 3;
+int NNS_G3dPlttGetRequiredSize(G3dTex *tex) {
+    return tex->plttSize << 3;
 }

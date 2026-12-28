@@ -105,7 +105,7 @@ extern void Ov002_CommandShowPrompt(void);
 extern void Ov002_CommandSendScreen3E(void);
 
 void Ov002_DispatchCommand(void) {
-    data_ov002_022cf08c.recheckField = 1;
+    gOv002_Duel.recheckField = 1;
     switch (COMMAND.p & DUEL_CMD_NUMBER_MASK) {
     case DUEL_CMD_START_DUEL:
         Ov002_CommandStartDuel();

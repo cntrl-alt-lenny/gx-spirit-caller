@@ -1,7 +1,7 @@
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_ai_event.h"
 
-extern int Ov002_GetSlotAttack(int, int);
+extern int Ov002_GetSlotAttack(int a, int b);
 extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
 
 int Ov002_FitsSlotOpposingSummonEvent(Ov002Effect *effect, int player, int slot) {
@@ -13,7 +13,7 @@ int Ov002_FitsSlotOpposingSummonEvent(Ov002Effect *effect, int player, int slot)
     if (SLOT(player, slot).faceUp == 0) {
         return 0;
     }
-    if (func_ov002_021c1d64(effect, player, slot) != 0) {
+    if (Ov002_IsSlotUnaffectedByEffect(effect, player, slot) != 0) {
         return 0;
     }
     if (effect->id == BOTTOMLESS_TRAP_HOLE) {
@@ -29,7 +29,7 @@ int Ov002_FitsSlotOpposingSummonEvent(Ov002Effect *effect, int player, int slot)
             case 6:
             case 7:
             case 8:
-                Ov002AiEventDetail *item = &data_ov002_022ce7a4[i];
+                Ov002AiEventDetail *item = &gOv002_Chain_EventDetails[i];
                 if (player == item->player && slot == item->slot) {
                     return effect->player != (item->bit16 ^ item->player);
                 }

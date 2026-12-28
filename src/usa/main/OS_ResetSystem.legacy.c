@@ -2,14 +2,14 @@
 #include <nitro/os_irq.h>
 #include <nitro/os_lock.h>
 
-extern void func_02093b08(void);
+extern void OS_HaltForever(void);
 extern void CARD_LockRom(unsigned short lockId);
 extern void OSi_SendToPxi(int a0);
 extern void OSi_DoResetSystem(void);
 
 void OS_ResetSystem(unsigned int arg) {
     if (*(volatile unsigned short *)0x027ffc40 == 2) {
-        func_02093b08();
+        OS_HaltForever();
     }
     CARD_LockRom((unsigned short)OS_GetLockID());
     MI_StopDma(0);

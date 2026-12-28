@@ -1,18 +1,18 @@
-struct Ov002Card { unsigned short id; unsigned short player : 1; unsigned short kind : 5; unsigned short : 10; };
+#include "../game/ov002_chain.h"
 
-extern char data_ov002_022cf1a8[];
-extern int Ov002_CountFreeMonsterZones(int a);
-extern int Ov002_FindFreeSpellZone(int self);
+extern int Ov002_CountFreeMonsterZones(int player);
+extern int Ov002_FindFreeSpellZone(int player);
 
-int Ov002_CanActivateCocoonOfEvolution(struct Ov002Card *arg0) {
-    if ((*(unsigned int *)(data_ov002_022cf1a8 + (arg0->player & 1) * 0x868) >> 17) & 1) {
+/* Needs an unused Normal Summon and a free monster zone; from the hand, a spell zone too. */
+int Ov002_CanActivateCocoonOfEvolution(Ov002Effect *effect) {
+    if ((SLOT(effect->player, PLAYER_EFFECTS).flags >> PLAYER_SUMMON_USED_BIT) & 1) {
         return 0;
     }
-    if (Ov002_CountFreeMonsterZones(arg0->player) == 0) {
+    if (Ov002_CountFreeMonsterZones(effect->player) == 0) {
         return 0;
     }
-    if (arg0->kind > 10) {
-        if (Ov002_FindFreeSpellZone(arg0->player) < 0) {
+    if (effect->slot > FIELD_SLOT) {
+        if (Ov002_FindFreeSpellZone(effect->player) < 0) {
             return 0;
         }
     }

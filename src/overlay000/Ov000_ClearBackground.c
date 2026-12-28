@@ -3,5 +3,5 @@
 #include "game/ov000_story.h"
 
 void Ov000_ClearBackground(void) {
-    Fill32(0, &data_ov000_021c7594, sizeof(Background));
+    Fill32(0, &gOv000_Story_Background, sizeof(Background));
 }

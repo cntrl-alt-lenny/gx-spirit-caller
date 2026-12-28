@@ -14,13 +14,13 @@ int Ov002_ResolveCastleOfDarkIllusions(struct Self *self) {
     int side, slot;
     Ov002CardWord *p;
     if (self->blocked) return 0;
-    p = &data_ov002_022cf08c.players[self->side & 1].slots[self->slot].card;
+    p = &gOv002_Duel.players[self->side & 1].slots[self->slot].card;
     if (self->value != p->index * 2 + p->player) return 0;
-    if (data_ov002_022cf08c.players[self->side & 1].slots[self->slot].active == 0) return 0;
+    if (gOv002_Duel.players[self->side & 1].slots[self->slot].active == 0) return 0;
     Ov002_QueueSetSlotFlag(self->side, self->slot, 5, 1);
     for (side = 0; side < 2; side++) {
         for (slot = 0; slot < 5; slot++) {
-            if (data_ov002_022cf08c.players[side & 1].slots[slot].card.id && data_ov002_022cf08c.players[side & 1].slots[slot].active != 0 &&
+            if (gOv002_Duel.players[side & 1].slots[slot].card.id && gOv002_Duel.players[side & 1].slots[slot].active != 0 &&
                 Ov002_GetSlotType(side, slot) == 2) {
                 unsigned char a = self->side;
                 unsigned char b = self->slot;

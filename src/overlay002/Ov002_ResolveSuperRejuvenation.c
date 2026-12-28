@@ -1,21 +1,18 @@
-struct ce288 {
-    char pad[0x5a8];
-    int f5a8;
-    int f5ac;
-};
-extern struct ce288 data_ov002_022ce288;
+#include "game/ov002_chain.h"
+
 extern int Ov002_DrawCards(int player, int count);
 
-int Ov002_ResolveSuperRejuvenation(int *p) {
-    switch (data_ov002_022ce288.f5a8) {
+/* Draws one card per call, effect->value cards in all. EFFECTS.targetIndex counts those left. */
+int Ov002_ResolveSuperRejuvenation(Ov002Effect *effect) {
+    switch (EFFECTS.resolveResult) {
     case 0x80:
-        data_ov002_022ce288.f5ac = p[5];
+        EFFECTS.targetIndex = effect->value;
     case 0x7f:
-        if (data_ov002_022ce288.f5ac == 0) {
+        if (EFFECTS.targetIndex == 0) {
             return 0;
         }
-        Ov002_DrawCards((unsigned)(*(unsigned short *)((char *)p + 2) << 31) >> 31, 1);
-        data_ov002_022ce288.f5ac -= 1;
+        Ov002_DrawCards(effect->player, 1);
+        EFFECTS.targetIndex -= 1;
         return 0x7f;
     default:
         return 0;

@@ -1,7 +1,7 @@
 #include "game/ov002_ai.h"
 
-extern int Ov002_CountsAsTwoTributes(int self, int id, int player, int slot);
-extern int func_ov002_021c9e14(int);
+extern int Ov002_CountsAsTwoTributes(int summoner, int id, int player, int slot);
+extern int Ov002_IsNormalSummonAllowed(int player);
 extern int Ov002_StartSelectedSummon(int normalOrSet, int special, int options);
 extern void Ov002_StartFlipSummon(int player, int slot);
 extern int Ov002_AiPickNextTribute(int player, int cardId, int mode, int chosenCount,
@@ -16,7 +16,7 @@ int Ov002_AiStartSummonOrFlipTribute(int player, int handIndex, int setMonster) 
     id = DUEL.players[player & 1].hand[handIndex].id;
     tributeCount = Ov002_AiGetTributeCount(player, COPY(DUEL.players[player & 1].hand[handIndex]),
             setMonster);
-    if (func_ov002_021c9e14(player) == 0) {
+    if (Ov002_IsNormalSummonAllowed(player) == 0) {
         setMonster = 1;
     }
     i = 0;

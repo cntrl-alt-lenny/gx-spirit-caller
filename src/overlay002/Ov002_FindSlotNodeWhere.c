@@ -1,7 +1,7 @@
 #include "game/ov002_effects.h"
 
 Ov002Node *Ov002_FindSlotNodeWhere(
-        u32 player, u32 slot, int (*test)(Ov002Node *, u32), u32 context) {
+        int player, int slot, int (*test)(Ov002Node *, void *), void *context) {
     u16 index = SLOT(player, slot).chain;
     Ov002Node *node;
 

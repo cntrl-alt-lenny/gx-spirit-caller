@@ -1,21 +1,21 @@
-#include "ov002_core.h"
+#include "game/ov002_field.h"
 
 extern int Card_HasSameName(int first, int second);
-extern int data_ov002_022cf184[];
 
-int Ov002_FindInExtraDeckById(int player, int arg1) {
+/* The index of the first Extra Deck card with the name of cardId, or -1. */
+int Ov002_FindInExtraDeckById(int player, int cardId) {
     player &= 1;
-    unsigned int count = *(unsigned int *)((char *)data_ov002_022cf184 + player * 0x868);
+    unsigned int count = DUEL.players[player].extraCount;
     unsigned int i = 0;
     if (i < count) {
-        struct Ov002Slot *arr = (struct Ov002Slot *)((char *)data_ov002_022cf16c + player * 0x868 + 0x3a0);
+        Ov002CardWord *cards = DUEL.players[player].extra;
         do {
-            int id = arr[i].id;
-            if (Card_HasSameName(id, arg1) != 0) {
+            int id = cards[i].id;
+            if (Card_HasSameName(id, cardId) != 0) {
                 return i;
             }
             i++;
-        } while (i < *(unsigned int *)(data_ov002_022cf16c + player * 0x868 + 0x18));
+        } while (i < DUEL.players[player].extraCount);
     }
     return -1;
 }

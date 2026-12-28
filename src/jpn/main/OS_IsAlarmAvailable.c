@@ -1,7 +1,7 @@
-/* OS_IsAlarmAvailable: read u16 at data_021a65f0+0x0. */
+/* OS_IsAlarmAvailable: read u16 at gOsAlarmAvailable+0x0. */
 
-extern char data_021a65f0[];
+extern char gOsAlarmAvailable[];
 
 unsigned int OS_IsAlarmAvailable(void) {
-    return *(unsigned short *)data_021a65f0;
+    return *(unsigned short *)gOsAlarmAvailable;
 }

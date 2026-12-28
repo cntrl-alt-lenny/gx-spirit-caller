@@ -1,5 +1,5 @@
 extern int Card_GetFrame(int id);
-extern int func_020300bc(int a);
+extern int Card_GetSpecialSummonOnlyKind(int a);
 
 int Card_IsSpecialSummonOnly(int card) {
     switch (Card_GetFrame(card)) {
@@ -9,5 +9,5 @@ int Card_IsSpecialSummonOnly(int card) {
     case 3:
         return 1;
     }
-    return func_020300bc(card) > 0;
+    return Card_GetSpecialSummonOnlyKind(card) > 0;
 }

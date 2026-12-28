@@ -25,7 +25,7 @@ struct F0220b0d4_Self {
     struct F0220b0d4_F2 f2;
 };
 
-extern int Ov002_CountHandExceptSource(struct F0220b0d4_Self *self, unsigned int bit0);
+extern int Ov002_CountHandExceptSource(struct F0220b0d4_Self *self, int bit0);
 
 int Ov002_CanActivatePotOfGenerosity(struct F0220b0d4_Self *self) {
     return Ov002_CountHandExceptSource(self, self->f2.bit0) >= 2;

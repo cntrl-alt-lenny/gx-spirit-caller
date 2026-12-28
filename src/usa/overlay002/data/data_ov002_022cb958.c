@@ -6,4 +6,4 @@
  * automatically; no `__attribute__((section))` needed.
  */
 
-int data_ov002_022cb958 = 0x6b6f5f;
+int gOv002_DialogButtonNameOk = 0x6b6f5f;

@@ -1,15 +1,12 @@
-/* func_02032c14: stack-arg dispatcher via r2 — `(arg2)->fn_ef4()` if non-null.
- * Sibling of func_02032bfc with the ctx pointer in r2.
- */
+#include "game/wifi_session.h"
 
-typedef void (*fn4_self_t)(int a, int b, void *self, int d);
+/* Given to the friend library with func_02032a18: hands its first two values on to the game's
+ * callback at 0xef4, if one is set.
+ * It is kept as DwcFriendsWork.unk54. */
+void func_02032c14(int a, int b, void *session, int unused) {
+    void (*callback)(int, int) = ((WifiSession *)session)->unkEf4;
 
-typedef struct {
-    char        _pad[0xef4];
-    fn4_self_t  fn_ef4;
-} ctx_ef4_t;
-
-void func_02032c14(int a, int b, ctx_ef4_t *ctx, int d) {
-    fn4_self_t f = ctx->fn_ef4;
-    if (f != 0) f(a, b, (void *)f, d);
+    if (callback != 0) {
+        callback(a, b);
+    }
 }

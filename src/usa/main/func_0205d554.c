@@ -1,43 +1,24 @@
-typedef struct {
-    void *f0;
-    char _pad_8[0x8 - 0x4];
-    void *f8;
-} Target0205d614;
+#include "../game/buddy_service.h"
 
 typedef struct {
-    char _pad_c[0xc];
-    Target0205d614 *fc;
-} Arg1_0205d614;
+    char *nick;
+    char *email;
+    GpProfile **out;
+    int isFound;
+} NickSearch;
 
-typedef struct {
-    void *f0;
-    void *f4;
-    void **f8;
-    int fc;
-} Arg2_0205d614;
+extern int Gpi_MatchProfileByNickEmail(GpConnection **connection, GpProfile *profile, void *arg);
 
-typedef struct {
-    char **lists;
-    int count;
-} Set;
+/* Writes the stored profile with this nick and e-mail address to `out`, or null. */
+int func_0205d554(GpConnection **connection, char *nick, char *email, GpProfile **out) {
+    NickSearch search;
 
-typedef struct {
-    char _pad0[0x428];
-    Set *set;
-} Owner;
-
-extern int func_0205d4ec(Owner **pp, void (*fn)(int a, int b, int c), int arg);
-extern int func_0205d5a0(void *unused, Arg1_0205d614 *arg1, Arg2_0205d614 *arg2);
-
-int func_0205d554(Owner **pp, void *key, void *val, void **out) {
-    Arg2_0205d614 ctx;
-
-    ctx.f0 = key;
-    ctx.f4 = val;
-    ctx.fc = 0;
-    ctx.f8 = out;
-    func_0205d4ec(pp, (void (*)(int, int, int))func_0205d5a0, (int)&ctx);
-    if (ctx.fc == 0) {
+    search.nick = nick;
+    search.email = email;
+    search.isFound = 0;
+    search.out = out;
+    Gpi_VisitProfiles(connection, Gpi_MatchProfileByNickEmail, &search);
+    if (search.isFound == 0) {
         *out = 0;
     }
     return 0;

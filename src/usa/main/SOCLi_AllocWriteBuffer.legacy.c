@@ -1,35 +1,36 @@
+#include <game/sockets.h>
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 
-extern int SOCLi_GetWriteBufferFreeSize(void *socket);
-
-int SOCLi_AllocWriteBuffer(void *socket, int requested, int maximum, int *offset, int flags) {
-    int limit = maximum;
-    char *base;
+/* Finds room in the ring: *offset is where it starts. Returns up to `requested` bytes, or 0 when
+ * there are fewer than `minimum` (or `requested`, if smaller); bit 0 of wait waits for them. */
+int SOCLi_AllocWriteBuffer(Socket *socket, int requested, int minimum, int *offset, int wait) {
+    int needed = minimum;
+    SendPipe *sendPipe;
     int result;
     int irq;
-    int keepGoing;
+    int keepWaiting;
 
-    base = *(char **)((char *)socket + 0x68);
-    if (limit > requested) {
-        limit = requested;
+    sendPipe = socket->sendPipe;
+    if (needed > requested) {
+        needed = requested;
     }
     irq = OS_DisableIrq();
-    keepGoing = flags & 1;
+    keepWaiting = wait & 1;
     for (;;) {
         result = SOCLi_GetWriteBufferFreeSize(socket);
-        if (result >= limit) {
-            *offset = *(unsigned short *)(base + 0x100);
+        if (result >= needed) {
+            *offset = sendPipe->writeOffset;
             if (result >= requested) {
                 result = requested;
             }
             break;
         }
-        if (!keepGoing) {
+        if (!keepWaiting) {
             result = 0;
             break;
         }
-        OS_SleepThread(base + 0x104);
+        OS_SleepThread(&sendPipe->writers);
     }
     OS_RestoreIrq(irq);
     return result;

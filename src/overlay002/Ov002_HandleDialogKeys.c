@@ -9,9 +9,10 @@ typedef struct {
 } Flags;
 extern Input gKeys;
 extern Flags gSharedState;
-extern char data_ov002_022d1a9c[];
-extern struct { char pad[0xd0]; int state; } data_ov002_022d0f2c;
-extern int Sound_PlayEffect(int sound, int slot, int value, int flags);
+extern char gOv002_ActionMenu[];
+extern struct { char pad[0xd0]; int state; } gOv002_DuelScene;
+struct SoundEntry;
+extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern int Ov002_GetCardListCount(void);
 extern void Ov002_PressDialogButton(Ov002DialogButton *button);
 extern int Ov002_IsDialogChoiceEnabled(Ov002Dialog *dialog, int index);
@@ -54,8 +55,8 @@ void Ov002_HandleDialogKeys(Ov002Dialog *dialog) {
         return;
     }
     if (gKeys.pressed & 0x400) {
-        Ov002_ToggleCardText(data_ov002_022d1a9c);
-        data_ov002_022d0f2c.state = 2;
+        Ov002_ToggleCardText(gOv002_ActionMenu);
+        gOv002_DuelScene.state = 2;
         return;
     }
     if (gKeys.repeat & 0x20) {

@@ -1,26 +1,18 @@
 #include <nitro/wcm.h>
+#include "game/library_objects.h"
 
-typedef struct Node {
-    int unused;
-    unsigned int id;
-    struct Node *prev, *next;
-} Node;
+/* Puts an entry at the end of the access point list, first taking it out if it is in there. Only a
+ * new entry gets a number and is counted. */
+void WcmAppendApList(WcmApEntry *entry) {
+    WcmWork *work = WCMi_GetSystemWork();
+    WcmApList *list = work->apList;
+    WcmApEntry *found;
 
-typedef struct {
-    unsigned int count;
-    Node *head, *tail;
-} List;
-
-void WcmAppendApList(Node *item) {
-    char *ctx = WCMi_GetSystemWork();
-    List *list = *(List **)(ctx + 0x2270);
-    Node *found;
-
-    if (!item || !list || *(unsigned int *)(ctx + 0x2274) <= 12) {
+    if (!entry || !list || work->apListSize <= sizeof(WcmApList)) {
         return;
     }
     for (found = list->head; found; found = found->next) {
-        if (found == item) {
+        if (found == entry) {
             if (found->prev) {
                 found->prev->next = found->next;
             } else {
@@ -34,16 +26,16 @@ void WcmAppendApList(Node *item) {
             break;
         }
     }
-    item->next = 0;
-    item->prev = list->tail;
-    list->tail = item;
-    if (item->prev) {
-        item->prev->next = item;
+    entry->next = 0;
+    entry->prev = list->tail;
+    list->tail = entry;
+    if (entry->prev) {
+        entry->prev->next = entry;
     } else {
-        list->head = item;
+        list->head = entry;
     }
     if (!found) {
-        item->id = list->count;
+        entry->index = list->count;
         list->count++;
     }
 }

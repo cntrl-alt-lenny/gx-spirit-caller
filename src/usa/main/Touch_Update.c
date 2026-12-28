@@ -1,18 +1,14 @@
 #include "../game/touch.h"
-
-typedef struct {
-    short x, y;
-    u16 touch, status;
-} Sample;
+#include "game/touch_panel.h"
 
 extern void TP_RequestSamplingAsync(void);
-extern int TP_WaitRawResult(Sample *out);
-extern void TP_GetCalibratedPoint(Sample *dst, const Sample *src);
+extern int TP_WaitRawResult(TouchSample *out);
+extern void TP_GetCalibratedPoint(TouchSample *result, const TouchSample *raw);
 
 void Touch_Update(void) {
-    Sample raw;
-    Sample sample;
-    TouchState *state = &data_02103c94;
+    TouchSample raw;
+    TouchSample sample;
+    TouchState *state = &gTouchState;
 
     do {
         TP_RequestSamplingAsync();
@@ -23,7 +19,7 @@ void Touch_Update(void) {
     state->history <<= 1;
     state->rawHeld = sample.touch;
     if (sample.touch != 0) {
-        switch (sample.status) {
+        switch (sample.validity) {
         case 0:
             if (state->previousX - (u16)sample.x > 2 ||
                 state->previousX - (u16)sample.x < -2 ||

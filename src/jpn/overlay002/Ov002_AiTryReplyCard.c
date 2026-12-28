@@ -1,79 +1,89 @@
 #include "../game/ov002_ai.h"
 #include "game/ov002_ai_cards.h"
 
+enum { ICON_CONTINUOUS = 4 };
+
 extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetIcon(int id);
-extern int func_02031538(int x);
+extern int Card_IsUsableByEitherPlayer(int id);
 extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_CountInHand(int arg0, int arg1);
-extern int Ov002_FindInHandById(int player, int arg1);
-extern int Ov002_CanUseFaceUpEffect(Ov002Effect *self, Ov002Effect *other);
+extern int Ov002_CountInHand(int player, int cardId);
+extern int Ov002_FindInHandById(int player, int cardId);
+extern int Ov002_CanUseFaceUpEffect(Ov002Effect *effect, Ov002Effect *previous);
 extern int Ov002_CanPlayHandOrSetCard(Ov002Effect *self, Ov002Effect *other);
 extern void Ov002_RecordSelectedAction(int player, int area, int index, int action);
 extern int Ov002_AiShouldUseHandCard(int player);
 extern int func_ov002_02296f40(Ov002Effect *effect);
 
-int Ov002_AiTryReplyCard(int side, Ov002AiRule *rule, Ov002Effect *previous) {
+/* Look for the card of one rule on the field, then in the hand, and select it as the reply to the
+ * previous effect. With Uria in hand the computer turns up its set Continuous Traps without asking
+ * the rule. */
+int Ov002_AiTryReplyCard(int side, const Ov002AiRule *rule, Ov002Effect *previous) {
     int id = rule->cardId;
-    int i, j, player, index;
+    int i, slot, player, index;
 
     if (Card_GetType(id) == CARD_TYPE_TRAP) {
-        Ov002LinkLocation *flag;
-        char *p = (char *)&EFFECTS;
+        Ov002LinkLocation *location;
+        /* cursor moves one effect at a time, so links[0] seen from it is links[i]. Indexing with i
+         * changes the registers. */
+        char *cursor = (char *)&EFFECTS;
         int count = EFFECTS.count;
+
+        /* A trap that this side already has in the chain is not used again. */
         i = 0;
         if (count > 0) {
-            flag = (Ov002LinkLocation *)data_ov002_022ce4aa;
+            location = gOv002_Chain_LinkLocations;
             do {
-                if (side == flag->player && id == *(u16 *)(p + 0x300)) {
+                if (side == location->player && id == ((Ov002Chain *)cursor)->links[0].id) {
                     return 0;
                 }
                 i++;
-                flag++;
-                p += sizeof(Ov002Effect);
+                location++;
+                cursor += sizeof(Ov002Effect);
             } while (i < count);
         }
-        if (Card_GetIcon(id) == 4 && Ov002_CountInHand(side, URIA_LORD_OF_SEARING_FLAMES)) {
-            int k = FIRST_BACK_ROW;
-            for (; k < FIELD_SLOT; k++) {
-                if (id == Ov002_GetSlotCardId(side, k) && DUEL.players[side &
-                        1].slots[k].faceUp == 0) {
+        if (Card_GetIcon(id) == ICON_CONTINUOUS &&
+                Ov002_CountInHand(side, URIA_LORD_OF_SEARING_FLAMES)) {
+            for (slot = FIRST_BACK_ROW; slot < FIELD_SLOT; slot++) {
+                if (id == Ov002_GetSlotCardId(side, slot) && SLOT(side, slot).faceUp == 0) {
                     Ov002Effect card = { 0 };
+
                     card.id = (u16)id;
                     card.player = (u16)side;
-                    card.slot = (u16)k;
-                    card.copy = (u16)COPY(SLOT(side, k).card);
+                    card.slot = (u16)slot;
+                    card.copy = (u16)COPY(SLOT(side, slot).card);
                     card.swapPlayer = 0;
                     if (Ov002_CanPlayHandOrSetCard(&card, previous)) {
                         DUEL.selectionPlayer = side;
-                        Ov002_RecordSelectedAction(side, k, 0, ACTION_ACTIVATE);
+                        Ov002_RecordSelectedAction(side, slot, 0, ACTION_ACTIVATE);
                         return 1;
                     }
                 }
             }
         }
     }
-    for (j = 0; j < 2; j++) {
-        player = side ^ j;
-        for (i = 0; i <= FIELD_SLOT; i++) {
-            if (id == Ov002_GetSlotCardId(player, i)) {
-                if (player == side || (func_02031538(id) && DUEL.players[player &
-                        1].slots[i].faceUp)) {
+    for (i = 0; i < 2; i++) {
+        player = side ^ i;
+        for (slot = 0; slot <= FIELD_SLOT; slot++) {
+            if (id == Ov002_GetSlotCardId(player, slot)) {
+                if (player == side ||
+                        (Card_IsUsableByEitherPlayer(id) && SLOT(player, slot).faceUp)) {
                     Ov002Effect card = { 0 };
                     int valid;
+
                     card.id = (u16)id;
                     card.player = (u16)player;
-                    card.slot = (u16)i;
-                    card.copy = (u16)COPY(SLOT(player, i).card);
+                    card.slot = (u16)slot;
+                    card.copy = (u16)COPY(SLOT(player, slot).card);
                     card.swapPlayer = player != side;
-                    if (DUEL.players[player & 1].slots[i].faceUp) {
+                    if (SLOT(player, slot).faceUp) {
                         valid = Ov002_CanUseFaceUpEffect(&card, previous);
                     } else {
                         valid = Ov002_CanPlayHandOrSetCard(&card, previous);
                     }
                     if (valid && !func_ov002_02296f40(&card) && rule->test(&card, previous)) {
                         DUEL.selectionPlayer = side;
-                        Ov002_RecordSelectedAction(player, i, 0, ACTION_ACTIVATE);
+                        Ov002_RecordSelectedAction(player, slot, 0, ACTION_ACTIVATE);
                         return 1;
                     }
                 }
@@ -82,14 +92,15 @@ int Ov002_AiTryReplyCard(int side, Ov002AiRule *rule, Ov002Effect *previous) {
     }
     index = Ov002_FindInHandById(side, rule->cardId);
     if (index >= 0 && Ov002_AiShouldUseHandCard(side)) {
-        Ov002CardWord *row = &DUEL.players[side & 1].hand[index];
+        Ov002CardWord *handCard = &DUEL.players[side & 1].hand[index];
         Ov002Effect card = { 0 };
+
         card.id = id;
         card.player = (u16)side;
         card.slot = HAND;
-        card.copy = (u16)(row->player + (row->index << 1));
-        if (Ov002_CanPlayHandOrSetCard(&card, previous) && !func_ov002_02296f40(&card) && rule->test(&card,
-                previous)) {
+        card.copy = (u16)(handCard->player + (handCard->index << 1));
+        if (Ov002_CanPlayHandOrSetCard(&card, previous) && !func_ov002_02296f40(&card) &&
+                rule->test(&card, previous)) {
             DUEL.selectionPlayer = side;
             Ov002_RecordSelectedAction(side, HAND, index, ACTION_ACTIVATE);
             return 1;

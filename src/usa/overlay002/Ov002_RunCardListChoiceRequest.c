@@ -16,7 +16,7 @@ extern void Ov002_ShowPrompt(int player, int text);
 extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
 extern Ov002CardWord *Ov002_GetChosenListCard(void);
 extern Ov002CardWord *Ov002_GetListCardByOrder(int order);
-extern int Ov002_CountFreeMonsterZones(int);
+extern int Ov002_CountFreeMonsterZones(int arg0);
 extern int Ov002_CountListableCards(int player, int card, int filter);
 
 /* Multiple picks return a count and up to seven copy keys. A single pick returns ID and copy. */

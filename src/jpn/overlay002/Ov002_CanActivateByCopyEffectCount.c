@@ -1,8 +1,10 @@
-/* Ov002_CanActivateByCopyEffectCount: classify arg0 via Ov002_CountCopyEffects (9-bit kind of +4,
- * the u16 at +0, the u16 at +4) — 2 when the result is <3, else 1. */
-#include "ov002_core.h"
+#include "../game/ov002_effect_steps.h"
+
 extern int Ov002_CountCopyEffects(int copy, int effectId);
-int Ov002_CanActivateByCopyEffectCount(void *arg0) {
-    int r = Ov002_CountCopyEffects((unsigned)(*(u16 *)((char *)arg0 + 4) << 17) >> 23, *(u16 *)arg0);
-    return r < 3 ? 2 : 1;
+
+/* 2 while this copy of the card holds fewer than three effects under its own id, else 1. */
+int Ov002_CanActivateByCopyEffectCount(Ov002Effect *effect, Ov002Effect *unusedPrevious) {
+    int count = Ov002_CountCopyEffects(effect->copy, effect->id);
+
+    return count < 3 ? 2 : 1;
 }

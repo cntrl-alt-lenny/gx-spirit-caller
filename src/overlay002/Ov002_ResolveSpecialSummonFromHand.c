@@ -4,18 +4,18 @@ extern char *Card_GetTypeName(int type);
 extern char *Card_GetAttributeName(int attribute);
 extern unsigned int Card_GetAttribute(int id);
 extern int Ov002_AskYesNo(int text);
-extern int Ov002_FindFreeMonsterZone(int);
-extern void func_ov002_021e2b3c(void);
-extern void func_ov002_021e2c5c(void);
-extern int Ov002_CanActivateSummonFromHandList(Ov002Effect *effect, int context);
-extern int Ov002_GetOwnListableHandAction(int, int, int);
-extern void func_ov002_022592ec(int filter);
+extern int Ov002_FindFreeMonsterZone(int arg0);
+extern void Ov002_BeginEventGroup(void);
+extern void Ov002_EndEventGroup(void);
+extern int Ov002_CanActivateSummonFromHandList(Ov002Effect *effect, Ov002Effect *context);
+extern int Ov002_GetOwnListableHandAction(int a, int b, int c);
+extern void func_ov002_022592ec(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
 extern void func_ov002_0227adb8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int, int, int));
-extern void Ov002_FormatText(char *destination, const char *format, const char *replacement);
+extern void Ov002_FormatText(char *destination, int format, const char *replacement);
 
-int Ov002_ResolveSpecialSummonFromHand(Ov002Effect *effect, int previous) {
+int Ov002_ResolveSpecialSummonFromHand(Ov002Effect *effect, Ov002Effect *previous) {
     int player = effect->player ^ effect->swapPlayer;
     int limit = 1;
     char prompt[0x100];
@@ -36,7 +36,7 @@ int Ov002_ResolveSpecialSummonFromHand(Ov002Effect *effect, int previous) {
         if (!result) {
             return 0;
         }
-        func_ov002_021e2b3c();
+        Ov002_BeginEventGroup();
         return 127;
     }
     case 127:
@@ -88,11 +88,10 @@ int Ov002_ResolveSpecialSummonFromHand(Ov002Effect *effect, int previous) {
             }
             if (type || attribute) {
                 if (type) {
-                    Ov002_FormatText(prompt, (const char *)MSG_CHOOSE_TYPED_SUMMON,
-                            Card_GetTypeName(type));
+                    Ov002_FormatText(prompt, MSG_CHOOSE_TYPED_SUMMON, Card_GetTypeName(type));
                 }
                 if (attribute) {
-                    Ov002_FormatText(prompt, (const char *)MSG_CHOOSE_TYPED_SUMMON,
+                    Ov002_FormatText(prompt, MSG_CHOOSE_TYPED_SUMMON,
                             Card_GetAttributeName(attribute));
                 }
                 Ov002_ShowPrompt(effect->player, (int)prompt);
@@ -111,7 +110,7 @@ int Ov002_ResolveSpecialSummonFromHand(Ov002Effect *effect, int previous) {
         if (PLAYER_TYPE[player] == COMPUTER_PLAYER) {
             Ov002_AiPickTarget(player, effect->id, Ov002_GetOwnListableHandAction);
         } else {
-            func_ov002_022592ec((int)Ov002_GetOwnListableHandAction);
+            func_ov002_022592ec(Ov002_GetOwnListableHandAction);
         }
         return 125;
     case 125:
@@ -133,7 +132,7 @@ int Ov002_ResolveSpecialSummonFromHand(Ov002Effect *effect, int previous) {
         }
         return 127;
     case 100:
-        func_ov002_021e2c5c();
+        Ov002_EndEventGroup();
         return 0;
     }
     return 0;

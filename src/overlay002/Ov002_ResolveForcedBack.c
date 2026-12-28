@@ -1,8 +1,9 @@
-#include "game/ov002_areas.h"
+#include "game/ov002_chain.h"
 
-extern void func_ov002_021d8904(int player, int area, int copy);
-extern int Ov002_MoveSlotsByEffect(void *self, unsigned int mask, int kind, int flags);
+extern void Ov002_DisableSlotCopyAndShowNegation(int player, int area, int copy);
+extern u32 Ov002_MoveSlotsByEffect(Ov002Effect *arg, u32 mask, int kind, int flags);
 
+/* This event packs the summoned card into Ov002Effect.value. */
 struct Self0 {
     char _pad[0x14];
     unsigned int f14lo9 : 9;
@@ -12,10 +13,10 @@ struct Self0 {
 };
 
 int Ov002_ResolveForcedBack(struct Self0 *self) {
-    func_ov002_021d8904(self->bit9, self->f14mid4, self->f14lo9);
+    Ov002_DisableSlotCopyAndShowNegation(self->bit9, self->f14mid4, self->f14lo9);
     {
-        unsigned int mask = 1u << (self->bit9 * 16 + self->f14mid4);
-        Ov002_MoveSlotsByEffect(self, mask, HAND, 8);
+        u32 mask = 1u << (self->bit9 * 16 + self->f14mid4);
+        Ov002_MoveSlotsByEffect((Ov002Effect *)self, mask, HAND, 8);
     }
     return 0;
 }

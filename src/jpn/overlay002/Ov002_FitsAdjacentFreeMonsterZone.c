@@ -2,7 +2,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef int s32;
 
-extern s32 Ov002_IsZoneFreeIncludingBattle(s32 side, s32 idx);
+extern s32 Ov002_IsZoneFreeIncludingBattle(s32 player, s32 slot);
 
 typedef struct {
     u16 pad0;

@@ -1,29 +1,22 @@
-struct Self {
-    unsigned short id;
-    unsigned short player:1;
-    unsigned short rest:15;
-};
-struct State {
-    char pad[0x5a8];
-    int step;
-};
-extern struct State data_ov002_022ce1a8;
-extern int Ov002_CanSpecialSummon(int a);
-extern int Ov002_SendSlotsToGrave(int a, int b);
-extern int Ov002_GetFittingSlotsInCurrentMode(int effect);
-extern int Ov002_ResolveSummonNamedListChoice(struct Self *effect, int previous);
+#include "../game/ov002_chain.h"
 
-int Ov002_ResolveContact(struct Self *self, int unused) {
+extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_SendSlotsToGrave(Ov002Effect *effect, int mask);
+extern int Ov002_GetFittingSlotsInCurrentMode(Ov002Effect *effect);
+extern int Ov002_ResolveSummonNamedListChoice(Ov002Effect *effect, Ov002Effect *previous);
+
+int Ov002_ResolveContact(Ov002Effect *effect, Ov002Effect *previous) {
     int result;
-    if (data_ov002_022ce1a8.step == 0x80) {
-        if (Ov002_CanSpecialSummon(self->player) == 0)
+
+    if (EFFECTS.resolveResult == 0x80) {
+        if (Ov002_CanSpecialSummon(effect->player) == 0)
             return 0;
-        if (Ov002_SendSlotsToGrave((int)self, Ov002_GetFittingSlotsInCurrentMode((int)self)) != 0)
+        if (Ov002_SendSlotsToGrave(effect, Ov002_GetFittingSlotsInCurrentMode(effect)) != 0)
             return 0x7f;
         return 0;
     }
-    data_ov002_022ce1a8.step++;
-    result = Ov002_ResolveSummonNamedListChoice(self, unused);
+    EFFECTS.resolveResult++;
+    result = Ov002_ResolveSummonNamedListChoice(effect, previous);
     if (result != 0)
         return result - 1;
     return 0;

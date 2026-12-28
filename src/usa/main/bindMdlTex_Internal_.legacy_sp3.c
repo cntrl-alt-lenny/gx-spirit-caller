@@ -1,32 +1,37 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-extern int func_0208bec0(int numerator, int denominator);
+#include "game/library_objects.h"
 
-void bindMdlTex_Internal_(char *hdr, char *blk, char *ctx, u32 *found) {
-    char *idxs = hdr + *(u16 *)blk;
-    u32 bits;
-    u32 i;
+extern int Fx_Divide(int numerator, int denominator);
 
-    if ((found[0] & 0x1c000000) != 0x14000000) {
-        bits = *(u32 *)(ctx + 8) & 0xffff;
+#define TEXPARAM_FORMAT_MASK 0x1c000000
+#define TEXPARAM_FORMAT_4X4 0x14000000
+
+/* Writes one texture's parameters into every material that names it. */
+void bindMdlTex_Internal_(G3dMaterialSet *materials, G3dBindList *list, G3dTex *tex,
+    G3dTexDictData *data) {
+    unsigned char *numbers = (unsigned char *)materials + list->listOffset;
+    unsigned int address;
+    unsigned int i;
+
+    if ((data->texImageParam & TEXPARAM_FORMAT_MASK) != TEXPARAM_FORMAT_4X4) {
+        address = tex->texKey & 0xffff;
     } else {
-        bits = *(u32 *)(ctx + 0x18) & 0xffff;
+        address = tex->tex4x4Key & 0xffff;
     }
-    for (i = 0; i < *(u8 *)(blk + 2); i++) {
-        u16 off = *(u16 *)(hdr + 0xa);
-        char *tbl = hdr + 4 + off;
-        char *entry = tbl + *(u16 *)tbl * (u8)idxs[i];
-        u32 a, b;
-        char *obj = hdr + *(u32 *)(entry + 4);
+    for (i = 0; i < list->count; i++) {
+        unsigned short offset = materials->materials.entriesOffset;
+        G3dDictEntries *entries = (G3dDictEntries *)((char *)&materials->materials + offset);
+        char *entry = (char *)entries + entries->entrySize * numbers[i];
+        unsigned int width, height;
+        G3dMaterial *material =
+            (G3dMaterial *)((char *)materials + *(unsigned int *)(entry + 4));
 
-        *(u32 *)(obj + 0x14) |= found[0] + bits;
-        a = found[1] & 0x7ff;
-        b = (found[1] >> 11) & 0x7ff;
-        *(int *)(obj + 0x24) = a == *(u16 *)(obj + 0x20) ? 0x1000 : func_0208bec0(a << 12,
-            *(u16 *)(obj + 0x20) << 12);
-        *(int *)(obj + 0x28) = b == *(u16 *)(obj + 0x22) ? 0x1000 : func_0208bec0(b << 12,
-            *(u16 *)(obj + 0x22) << 12);
+        material->texImageParam |= data->texImageParam + address;
+        width = data->size & 0x7ff;
+        height = (data->size >> 11) & 0x7ff;
+        material->magW = width == material->width ? 0x1000 : Fx_Divide(width << 12,
+            material->width << 12);
+        material->magH = height == material->height ? 0x1000 : Fx_Divide(height << 12,
+            material->height << 12);
     }
-    *(u8 *)(blk + 3) |= 1;
+    list->flags |= 1;
 }

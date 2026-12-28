@@ -9,186 +9,186 @@
 
         .bss
 
-        .global data_0219dc74
-data_0219dc74:
+        .global gDwcLoginCallbackArg
+gDwcLoginCallbackArg:
         .space 0x4
         .global gDwcLogin
 gDwcLogin:
         .space 0x4
-        .global data_0219dc7c
-data_0219dc7c:
+        .global gDwcLoginAuthCallback
+gDwcLoginAuthCallback:
         .space 0x4
         .global gDwcFriends
 gDwcFriends:
         .space 0x4
-        .global data_0219dc84
-data_0219dc84:
+        .global gDwcMatchTimer
+gDwcMatchTimer:
         .space 0x4
-        .global data_0219dc88
-data_0219dc88:
+        .global gDwcMatchWork
+gDwcMatchWork:
         .space 0x4
-        .global data_0219dc8c
-data_0219dc8c:
+        .global gDwcMatchOnce
+gDwcMatchOnce:
         .space 0x4
-        .global data_0219dc90
-data_0219dc90:
+        .global gDwcMatchExtraFilter
+gDwcMatchExtraFilter:
         .space 0x4
-        .global data_0219dc94
-data_0219dc94:
+        .global gDwcMatchAidList
+gDwcMatchAidList:
         .space 0x20
-        .global data_0219dcb4
-data_0219dcb4:
+        .global gDwcMatchKeys
+gDwcMatchKeys:
         .space 0x1
-        .global data_0219dcb5
-data_0219dcb5:
+        .global gDwcMatchKeys_IsText
+gDwcMatchKeys_IsText:
         .space 0x1
         .global data_0219dcb6
 data_0219dcb6:
         .space 0x2
-        .global data_0219dcb8
-data_0219dcb8:
+        .global gDwcMatchKeys_Name
+gDwcMatchKeys_Name:
         .space 0x4
-        .global data_0219dcbc
-data_0219dcbc:
+        .global gDwcMatchKeys_Value
+gDwcMatchKeys_Value:
         .space 0x730
-        .global data_0219e3ec
-data_0219e3ec:
+        .global gDwcDataWork
+gDwcDataWork:
         .space 0x4
-        .global data_0219e3f0
-data_0219e3f0:
+        .global gGsServiceStatus
+gGsServiceStatus:
         .space 0x4
-        .global data_0219e3f4
-data_0219e3f4:
+        .global gGsAvailabilityHostOverride
+gGsAvailabilityHostOverride:
         .space 0x40
-        .global data_0219e434
-data_0219e434:
+        .global gGsGameName
+gGsGameName:
         .space 0x40
-        .global data_0219e474
-data_0219e474:
+        .global gGsAvailabilityCheck
+gGsAvailabilityCheck:
         .space 0x4
-        .global data_0219e478
-data_0219e478:
+        .global gGsAvailabilityServerAddress
+gGsAvailabilityServerAddress:
         .space 0x4
-        .global data_0219e47c
-data_0219e47c:
+        .global gGsAvailabilityAddress_Ip
+gGsAvailabilityAddress_Ip:
         .space 0x4
-        .global data_0219e480
-data_0219e480:
+        .global gGsAvailability_QueryPacket
+gGsAvailability_QueryPacket:
         .space 0x5
-        .global data_0219e485
-data_0219e485:
+        .global gGsAvailabilityQuery_GameName
+gGsAvailabilityQuery_GameName:
         .space 0x47
-        .global data_0219e4cc
-data_0219e4cc:
+        .global gGsLocalHostAliases
+gGsLocalHostAliases:
         .space 0x4
-        .global data_0219e4d0
-data_0219e4d0:
+        .global gGsLastSocketError
+gGsLastSocketError:
         .space 0x4
-        .global data_0219e4d4
-data_0219e4d4:
+        .global gGsLocalHost
+gGsLocalHost:
         .space 0x10
-        .global data_0219e4e4
-data_0219e4e4:
+        .global gGsLocalHostAddress
+gGsLocalHostAddress:
         .space 0x14
-        .global data_0219e4f8
-data_0219e4f8:
+        .global gGsLocalHostAddressList
+gGsLocalHostAddressList:
         .space 0x18
-        .global data_0219e510
-data_0219e510:
+        .global gGsDataReceivedLength
+gGsDataReceivedLength:
         .space 0x4
-        .global data_0219e514
-data_0219e514:
+        .global gGsDataReceiveBuffer
+gGsDataReceiveBuffer:
         .space 0x4
-        .global data_0219e518
-data_0219e518:
+        .global gGsDataRequests
+gGsDataRequests:
         .space 0x4
         .global data_0219e51c
 data_0219e51c:
         .space 0x4
-        .global data_0219e520
-data_0219e520:
+        .global gGsDataReplyBufferIndex
+gGsDataReplyBufferIndex:
         .space 0x4
-        .global data_0219e524
-data_0219e524:
+        .global gGsDataReceiveCapacity
+gGsDataReceiveCapacity:
         .space 0x4
-        .global data_0219e528
-data_0219e528:
+        .global gDwcGameName
+gDwcGameName:
         .space 0x100
-        .global data_0219e628
-data_0219e628:
+        .global gDwcSecretKey
+gDwcSecretKey:
         .space 0x100
-        .global data_0219e728
-data_0219e728:
+        .global gGsDataReplyFieldBuffers
+gGsDataReplyFieldBuffers:
         .space 0x200
-        .global data_0219e928
-data_0219e928:
+        .global gGt2EndpointBufferIndex
+gGt2EndpointBufferIndex:
         .space 0x4
-        .global data_0219e92c
-data_0219e92c:
+        .global gGt2EndpointTextBuffers
+gGt2EndpointTextBuffers:
         .space 0x2c
-        .global data_0219e958
-data_0219e958:
+        .global gGsNatSecondServerHostName
+gGsNatSecondServerHostName:
         .space 0x4
-        .global data_0219e95c
-data_0219e95c:
+        .global gGsNatFirstServerHostOverride
+gGsNatFirstServerHostOverride:
         .space 0x4
-        .global data_0219e960
-data_0219e960:
+        .global gGsNatServer2Address
+gGsNatServer2Address:
         .space 0x4
-        .global data_0219e964
-data_0219e964:
+        .global gGsNatServer1Address
+gGsNatServer1Address:
         .space 0x4
-        .global data_0219e968
-data_0219e968:
+        .global gGsNatNegotiations
+gGsNatNegotiations:
         .space 0x4
-        .global data_0219e96c
-data_0219e96c:
+        .global gGsNatReceiveBuffer
+gGsNatReceiveBuffer:
         .space 0x200
-        .global data_0219eb6c
-data_0219eb6c:
+        .global gGsReportLocalIpCount
+gGsReportLocalIpCount:
         .space 0x4
-        .global data_0219eb70
-data_0219eb70:
+        .global gGsReport_Ipv4Addresses
+gGsReport_Ipv4Addresses:
         .space 0x14
-        .global data_0219eb84
-data_0219eb84:
+        .global gGsReportHostName
+gGsReportHostName:
         .space 0x40
-        .global data_0219ebc4
-data_0219ebc4:
+        .global gGsReportReceiveBuffer
+gGsReportReceiveBuffer:
         .space 0x100
-        .global data_0219ecc4
-data_0219ecc4:
+        .global gGsServerTokenPosition
+gGsServerTokenPosition:
         .space 0x4
-        .global data_0219ecc8
-data_0219ecc8:
+        .global gGsServer_StringTable
+gGsServer_StringTable:
         .space 0x4
-        .global data_0219eccc
-data_0219eccc:
+        .global gGsNoServer
+gGsNoServer:
         .space 0x4
-        .global data_0219ecd0
-data_0219ecd0:
+        .global gGsListServerHostOverride
+gGsListServerHostOverride:
         .space 0x4
-        .global data_0219ecd4
-data_0219ecd4:
+        .global gGsServerListBeingSorted
+gGsServerListBeingSorted:
         .space 0x4
-        .global data_0219ecd8
-data_0219ecd8:
+        .global gSoclConfig
+gSoclConfig:
         .space 0x4
         .global data_0219ecdc
 data_0219ecdc:
         .space 0x4
-        .global data_0219ece0
-data_0219ece0:
+        .global gSoclSavedIpAddress
+gSoclSavedIpAddress:
         .space 0x4
-        .global data_0219ece4
-data_0219ece4:
+        .global gSOCLi_DhcpState
+gSOCLi_DhcpState:
         .space 0x4
-        .global data_0219ece8
-data_0219ece8:
+        .global gSoclStartupSocket
+gSoclStartupSocket:
         .space 0x4
-        .global data_0219ecec
-data_0219ecec:
+        .global gSOCLi_CpsSettings
+gSOCLi_CpsSettings:
         .space 0x30
-        .global data_0219ed1c
-data_0219ed1c:
+        .global gSoclCommandPacketBuffer
+gSoclCommandPacketBuffer:
         .space 0x4

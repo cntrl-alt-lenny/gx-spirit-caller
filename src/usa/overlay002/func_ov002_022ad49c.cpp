@@ -48,12 +48,12 @@ extern "C" int Ov002_GetDisplayedListSelectionOrder(Menu *menu, int i);
 extern "C" void Ov002_LoadCardListSprites(Menu *menu);
 
 extern "C" int gSharedState[]; /* [14] counts frames */
-extern "C" u8 data_ov002_022d0eb8[];
-extern "C" CardTiles data_ov002_022d0f34;
+extern "C" u8 gOv002_BoardOamManager[];
+extern "C" CardTiles gOv002_SmallCardCache;
 
-/* Up to the next symbol, data_ov002_022d1320. Nothing in the original clears the menu in one go,
+/* Up to the next symbol, gOv002_DuelBanner. Nothing in the original clears the menu in one go,
  * so that its last word (slider.unk48) belongs to it is an assumption. */
-Menu data_ov002_022d10dc;
+Menu gOv002_Dialog;
 
 static inline void setPosition(Sprite *s, int x, int y) {
     s->attr = (s->attr & 0xfe00ff00) | (y & 255) | ((u32)(x & 511) << 16);
@@ -64,7 +64,7 @@ static inline void setSprite(Sprite *s, int x, int y, u32 attr, int palette, int
     s->attr = attr | (y & 255) | ((u32)(x & 511) << 16);
     s->tile = palette | (offset / 128);
 }
-static inline void drawSprite(Sprite *s) { NNS_G2dEntryOamManagerOam(data_ov002_022d0eb8, s, 1); }
+static inline void drawSprite(Sprite *s) { NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, s, 1); }
 
 /* Draw the knob and the two arrows. */
 void Slider::draw() {
@@ -173,7 +173,7 @@ extern "C" void Ov002_DrawCardListStrip(Menu *p) {
             *(u16 *)0x0500077c = c[3] | (c[4] << 5) | (c[5] << 10);
         }
         setPosition(&s, pos.x - 16, y - 16);
-        s.tile = (s.tile & ~0x3ff) | ((u32)Ov002_AcquireSmallCardTiles(&data_ov002_022d0f34, id) >> 7);
+        s.tile = (s.tile & ~0x3ff) | ((u32)Ov002_AcquireSmallCardTiles(&gOv002_SmallCardCache, id) >> 7);
         drawSprite(&s);
         /* the property the list is sorted by */
         {

@@ -1,86 +1,131 @@
-#include "game/ov002_areas.h"
-#include "game/ov002_duel.h"
-
-typedef struct { u16 id; u16 side:1, zone:5, tag:6, mode:2, flip:1, rest:1; char pad[16]; u32 value; } Card;
-typedef struct { int pad; int side; } Context;
-typedef struct { char pad[4]; int side; char pad2[24]; int zone; } Selection;
-typedef struct { char pad[0x5d4]; u32 count; char pad2[4]; unsigned char tags[32]; u32 values[32]; } List;
-extern Context data_ov002_022cd73c;
-extern Selection gOv002_Battle;
-
-extern List data_ov002_022ce288;
+#include "game/ov002_battle.h"
+#include "game/ov002_effect_steps.h"
+#include "game/ov002_turn.h"
 
 extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetIcon(int id);
 extern int Card_IsMonster(int id);
-extern int func_02031470(int x);
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
+extern int Card_HasHandActivation(int id);
 extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
-extern int Ov002_IsCardActiveAt(int player, int slot, int id);
+extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
 extern int Ov002_CountActiveCards(int id);
-extern int Ov002_HasSpellZoneForCard(int player, int arg1);
-extern int Ov002_IsActivationTimingAllowed(Card *self, Card *other);
-extern int Ov002_CheckEffectActivation(Card *self, Card *other);
-int Ov002_CanPlayHandOrSetCard(Card *self, Card *other) {
-    int valid;
-    unsigned int i;
-    unsigned int zone;
-    if (self->id == 0) return 0;
-    if (self->side == data_ov002_022cd73c.side) data_ov002_022cf16c.unk1d80 = 4;
-    self->mode = 0;
-    if (self->flip) return 0;
-    if (self->zone == HAND) {
+extern int Ov002_HasSpellZoneForCard(int player, int cardId);
+extern int Ov002_IsActivationTimingAllowed(Ov002Effect *effect, Ov002Effect *previous);
+extern int Ov002_CheckEffectActivation(Ov002Effect *self, Ov002Effect *other);
+
+/* May this hand card or set back row card be activated now, in reply to other (or 0)? With
+ * recorded events, self takes each event in turn until one allows it. */
+int Ov002_CanPlayHandOrSetCard(Ov002Effect *self, Ov002Effect *other) {
+    int allowed;
+    u32 i;
+    u32 slot;
+
+    if (self->id == 0) {
+        return 0;
+    }
+    if (self->player == DUEL_INFO.localPlayer) {
+        DUEL.unk1d80 = 4;
+    }
+    self->category = 0;
+    if (self->swapPlayer) {
+        return 0;
+    }
+    if (self->slot == HAND) {
         if (Card_IsMonster(self->id)) {
-            if (func_02031470(self->id) == 0) return 0;
-            if (self->id != 0xfee) self->mode = 2;
-        } else if (Card_GetType(self->id) == 22) {
-            if (Ov002_HasSpellZoneForCard(self->side, self->id) == 0) return 0;
-            if (data_ov002_022cf16c.turnPlayer != self->side) return 0;
+            if (Card_HasHandActivation(self->id) == 0) {
+                return 0;
+            }
+            if (self->id != COCOON_OF_EVOLUTION) {
+                self->category = OFF_FIELD_TRIGGER;
+            }
+        } else if (Card_GetType(self->id) == CARD_TYPE_SPELL) {
+            if (Ov002_HasSpellZoneForCard(self->player, self->id) == 0) {
+                return 0;
+            }
+            if (DUEL.turnPlayer != self->player) {
+                return 0;
+            }
             if (Card_GetIcon(self->id) == 0) {
-                if (data_ov002_022cf16c.phase != 2 && data_ov002_022cf16c.phase != 4) return 0;
+                if (DUEL.phase != MAIN_PHASE_1 && DUEL.phase != MAIN_PHASE_2) {
+                    return 0;
+                }
             }
-            if (Ov002_CountActiveCards(0x1390) != 0) return 0;
+            if (Ov002_CountActiveCards(ANTI_SPELL_FRAGRANCE) != 0) {
+                return 0;
+            }
         } else {
-            unsigned int j;
-            valid = 0;
-            if (Ov002_HasSpellZoneForCard(self->side, self->id) == 0) return 0;
-            if (Ov002_SlotHasEffect(self->side, PLAYER_EFFECTS, 0x14a5)) valid = 1;
-            if (Ov002_SlotHasEffect(self->side, PLAYER_EFFECTS, 0x198a)) {
-                if (Ov002_SlotHasEffectValue(self->side, PLAYER_EFFECTS, 0x198a, 1) == 0) valid = 1;
+            /* Other hand cards need a player effect or card that lets them be used. */
+            u32 event;
+
+            allowed = 0;
+            if (Ov002_HasSpellZoneForCard(self->player, self->id) == 0) {
+                return 0;
             }
-            if (gOv002_Battle.side == self->side) {
-                for (j = 0; j < data_ov002_022ce288.count; j++) {
-                    if (data_ov002_022ce288.tags[j] == 18) {
-                        if (Ov002_IsCardActiveAt(gOv002_Battle.side, gOv002_Battle.zone, 0x18f5)) valid = 1;
+            if (Ov002_SlotHasEffect(self->player, PLAYER_EFFECTS, 0x14a5)) {
+                allowed = 1;
+            }
+            if (Ov002_SlotHasEffect(self->player, PLAYER_EFFECTS, BUBBLE_ILLUSION)) {
+                if (Ov002_SlotHasEffectValue(self->player, PLAYER_EFFECTS, BUBBLE_ILLUSION,
+                        1) == 0) {
+                    allowed = 1;
+                }
+            }
+            if (BATTLE.other == self->player) {
+                for (event = 0; event < EFFECTS.eventCount; event++) {
+                    if (EFFECTS.events[event] == EVENT_ATTACK) {
+                        if (Ov002_IsCardActiveAt(BATTLE.other, BATTLE.otherSlot, 0x18f5)) {
+                            allowed = 1;
+                        }
                     }
                 }
             }
-            if (valid == 0) return 0;
+            if (allowed == 0) {
+                return 0;
+            }
         }
     } else {
-        if (Card_IsMonster(self->id)) return 0;
-        zone = self->zone;
-        if (zone < 5) return 0;
-        if (data_ov002_022cf16c.players[self->side & 1].slots[zone].active != 0) return 0;
-        if ((data_ov002_022cf16c.players[self->side & 1].slots[zone].flags >> 20) & 1) {
-            if (Card_GetType(self->id) == 23 && Ov002_CountActiveCardsOf(self->side, 0x146f, -1) == 0) {
-                if (self->side == data_ov002_022cd73c.side) data_ov002_022cf16c.unk1d80 = 1;
+        if (Card_IsMonster(self->id)) {
+            return 0;
+        }
+        slot = self->slot;
+        if (slot < FIRST_BACK_ROW) {
+            return 0;
+        }
+        if (SLOT(self->player, slot).faceUp != 0) {
+            return 0;
+        }
+        /* Set this turn, a card of icon 5 must wait, and so must a Trap unless the player has an
+         * active Cathedral of Nobles. */
+        if ((SLOT(self->player, slot).flags >> 20) & 1) {     /* SLOT_SET_THIS_TURN */
+            if (Card_GetType(self->id) == CARD_TYPE_TRAP &&
+                    Ov002_CountActiveCardsOf(self->player, CATHEDRAL_OF_NOBLES, -1) == 0) {
+                if (self->player == DUEL_INFO.localPlayer) {
+                    DUEL.unk1d80 = 1;
+                }
                 return 0;
             }
             if (Card_GetIcon(self->id) == 5) {
-                if (self->side == data_ov002_022cd73c.side) data_ov002_022cf16c.unk1d80 = 1;
+                if (self->player == DUEL_INFO.localPlayer) {
+                    DUEL.unk1d80 = 1;
+                }
                 return 0;
             }
         }
     }
-    if (data_ov002_022ce288.count == 0) {
-        if (Ov002_IsActivationTimingAllowed(self, other) && Ov002_CheckEffectActivation(self, other)) return 1;
+    if (EFFECTS.eventCount == 0) {
+        if (Ov002_IsActivationTimingAllowed(self, other) &&
+                Ov002_CheckEffectActivation(self, other)) {
+            return 1;
+        }
     } else {
-        for (i = 0; i < data_ov002_022ce288.count; i++) {
-            self->tag = data_ov002_022ce288.tags[i];
-            self->value = data_ov002_022ce288.values[i];
-            if (Ov002_IsActivationTimingAllowed(self, other) && Ov002_CheckEffectActivation(self, other)) return 1;
+        for (i = 0; i < EFFECTS.eventCount; i++) {
+            self->event = EFFECTS.events[i];
+            self->value = EFFECTS.details[i];
+            if (Ov002_IsActivationTimingAllowed(self, other) &&
+                    Ov002_CheckEffectActivation(self, other)) {
+                return 1;
+            }
         }
     }
     return 0;

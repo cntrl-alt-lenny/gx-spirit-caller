@@ -14,13 +14,13 @@ void Ov004_InitInput(void) {
 
     gOv004_Input = Ov004_AllocCleared(sizeof(InputWork), 4);
     if (TP_GetUserInfo(calibration) == 0) {
-        func_02093bfc();
+        OS_HaltForever();
     }
     TP_SetCalibrateParam((short *)calibration);
     TP_RequestAutoSamplingStartAsync(0, SAMPLES_PER_FRAME, gOv004_Input->samples, TOUCH_SAMPLES);
     TP_WaitBusy(STYLUS_START_MASK);
     if (TP_CheckError(STYLUS_START_MASK)) {
-        func_02093bfc();
+        OS_HaltForever();
     }
     Ov004_ReadInput();
 }

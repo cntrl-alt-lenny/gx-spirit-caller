@@ -7,9 +7,9 @@ void Ov004_WaitForSearchMenu(WifiTask *task) {
 
     if (TakeIsNew(task)) {
         text.nameLanguage = gSave.nameLanguage;
-        strcpy(text.name, data_02105989);
+        strcpy(text.name, gSave_Name);
         text.looks = gSave.looks;
-        func_02049684(&text, sizeof(text));
+        DwcFriends_SetEncodedLocation(&text, sizeof(text));
         if (gOv004_Scene.nextScreen == SCREEN_LIST) {
             SetState(task, WIFI_CHOOSE_FRIEND);
             return;
@@ -32,7 +32,7 @@ void Ov004_WaitForSearchMenu(WifiTask *task) {
         SetState(task, WIFI_SEARCH);
     }
     if (scene->chosen == SEARCH_MENU_FRIEND) {
-        if (func_02033654(func_0203268c()) > 0) {
+        if (Wifi_CountFriends(Wifi_GetSession()) > 0) {
             SetState(task, WIFI_CHOOSE_FRIEND);
             Ov004_SetNextScreen(SCREEN_LIST);
         } else {

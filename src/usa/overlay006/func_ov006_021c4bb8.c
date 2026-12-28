@@ -1,7 +1,7 @@
 #include "../game/ov006_core.h"
 
 extern const char gOv006_FormatRecipeSource[];
-extern int Recipe_GetNumberOfPerson(int person);
+extern unsigned int Recipe_GetNumberOfPerson(int person);          
 extern int Duelist_GetPerson(int duelist);          /* one number for all the looks of a duelist */
 #define DUELISTS 96
 
@@ -12,7 +12,7 @@ int Ov006_DrawRecipeSource(RecipePage *page) {
     RecipeKind kind;
     int first;
     int row;
-    int id;
+    int recipeNumber;
     int i;
     int duelist;
     int found;
@@ -34,11 +34,11 @@ int Ov006_DrawRecipeSource(RecipePage *page) {
     }
     recipe = Ov006_GetRecipe(store, kind, first + row);
     found = 0;
-    id = Ov006_GetRecipeNumber(store, kind, first + row);
+    recipeNumber = Ov006_GetRecipeNumber(store, kind, first + row);
     for (i = 0; i < DUELISTS; i++) {
         int number = Recipe_GetNumberOfPerson(Duelist_GetPerson(i)) - 1;
 
-        if (number >= 0 && number == id) {
+        if (number >= 0 && number == recipeNumber) {
             duelist = i;
             found = 1;
             break;

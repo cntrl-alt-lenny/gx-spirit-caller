@@ -1,9 +1,11 @@
-extern int data_021a8240;
-extern void FSi_OnRomReadDone(void *ctx);
+#include "../game/file_system.h"
+
+extern int gFsDefaultDmaNo;
 extern void CARDi_ReadRom(unsigned int dma, int src, void *dst, int size, void (*callback)(void *),
     void *arg, int async);
 
-int FSi_ReadRomCallback(int a0, int a1, int a2, int a3) {
-    CARDi_ReadRom(data_021a8240, a2, (void *)a1, a3, FSi_OnRomReadDone, (void *)a0, 1);
-    return 6;
+/* The read function of the archive of the game card. */
+int FSi_ReadRomCallback(FSArchive *archive, void *dst, unsigned int offset, int size) {
+    CARDi_ReadRom(gFsDefaultDmaNo, offset, dst, size, FSi_OnRomReadDone, archive, 1);
+    return FS_RESULT_ASYNC;
 }

@@ -7,7 +7,7 @@ enum {
     BANNER_LEVEL_UP
 };
 
-typedef struct {
+typedef struct Ov002Banner {
     int mode, index;
     int step;                    /* frame number for picture and level up */
     int timer;

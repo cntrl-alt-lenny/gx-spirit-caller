@@ -3,7 +3,7 @@
 #include "../game/ov002_battle.h"
 
 /* These labels are one element before the arrays. Count is one-based here. */
-extern u8 data_ov002_022ce783[];
+extern u8 gOv002_Chain_EventsOneBased[];
 extern u32 data_ov002_022ce7a0[];
 
 extern void Ov002_SendLinkMessage(int message, int header, void *payload, int bytes);
@@ -28,7 +28,7 @@ void Ov002_RecordEvent(int event, u32 details) {
             count = MAX_EVENTS;
         }
         EFFECTS.eventCount = count;
-        data_ov002_022ce783[count] = event;
+        gOv002_Chain_EventsOneBased[count] = event;
         /* The original reloads count after the event byte store. */
         data_ov002_022ce7a0[*(volatile u32 *)&EFFECTS.eventCount] = details;
     } else {

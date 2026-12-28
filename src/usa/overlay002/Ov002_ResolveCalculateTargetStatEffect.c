@@ -1,24 +1,27 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/ov002_effects.h"
 
-extern char data_ov002_022cf098[];
-extern int Ov002_EffectStillFitsSlot(int effect, int player, int slot);
+extern char gOv002_HandCounts[];
+extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
 extern int Ov002_CountMonstersInGrave(int player);
-extern int Ov002_GetSlotDefense(int, int);
-extern int Ov002_GetSlotAttack(int, int);
-extern int func_ov002_021d5918(Ov002Effect *, int, int, u16, u16, u16);
+extern int Ov002_GetSlotDefense(int player, int slot);
+extern int Ov002_GetSlotAttack(int player, int slot);
+extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource, u16 kind,
+        u16 value);
 extern int Card_IsToken(int id);
 extern int Card_GetAttack(int id);
 extern int Ov002_CountInGrave(int side, unsigned int id);
 
+/* Works out a number for the card and stores it with a lasting effect on the target. */
 int Ov002_ResolveCalculateTargetStatEffect(Ov002Effect *effect) {
-    int side, index, i, off, value;
-    int packed;
+    int player, slot, i, offset, value;
+    int target;
 
     if (Ov002_IsTargetStillThere(effect, 0, 0) != 0) {
-        packed = Ov002_GetTargetSlot(effect, 0);
-        side = (u8)packed;
-        index = (u8)((u16)packed >> 8);
-        if (Ov002_EffectStillFitsSlot((int)effect, side, index) != 0) {
+        target = Ov002_GetTargetSlot(effect, 0);
+        player = (u8)target;
+        slot = (u8)((u16)target >> 8);
+        if (Ov002_EffectStillFitsSlot(effect, player, slot) != 0) {
             value = 0;
             switch (effect->id) {
             case DEAL_OF_PHANTOM:
@@ -31,22 +34,23 @@ int Ov002_ResolveCalculateTargetStatEffect(Ov002Effect *effect) {
                 value = 1 - effect->player;
                 break;
             case WILD_NATURE_S_RELEASE:
-                value = Ov002_GetSlotDefense(side, index);
+                value = Ov002_GetSlotDefense(player, slot);
                 if (value >= 65535) {
                     value = 65535;
                 }
                 break;
             case ENERGY_DRAIN:
-                value = *(int *)(data_ov002_022cf098 + ((1 - effect->player) & 1) * 0x868) * 200;
+                value = *(int *)(gOv002_HandCounts + PLAYER_OFFSET(1 - effect->player)) * 200;
                 break;
             case UNION_ATTACK:
-                for (i = 0, off = 0; i <= 4; i++, off += 20) {
-                    if (i != index) {
-                        char *p = ((char *)&DUEL) + (effect->player & 1) * (int)sizeof(Ov002Player);
-                        if (((Ov002CardWord *)(p + 0x30 + off))->id && *(u16 *)(p + 0x38 + off) &&
-                                !*(u16 *)(p + 0x36 + off)) {
+                for (i = 0, offset = 0; i <= LAST_MONSTER_SLOT; i++, offset += sizeof(Ov002Slot)) {
+                    if (i != slot) {
+                        char *row = ROW_BYTES(effect->player);
+
+                        if (((Ov002CardWord *)(row + 0x30 + offset))->id &&
+                                *(u16 *)(row + 0x38 + offset) && !*(u16 *)(row + 0x36 + offset)) {
                             value += Ov002_GetSlotAttack(effect->player, i);
-                            func_ov002_021d5918(effect, effect->player, i, effect->id, 2, 1);
+                            Ov002_TryAddSlotEffect(effect, effect->player, i, effect->id, 2, 1);
                         }
                     }
                 }
@@ -60,13 +64,13 @@ int Ov002_ResolveCalculateTargetStatEffect(Ov002Effect *effect) {
                 }
                 break;
             case HERO_HEART:
-                value = (Ov002_GetSlotAttack(side, index) + 1) >> 1;
+                value = (Ov002_GetSlotAttack(player, slot) + 1) >> 1;
                 break;
             case 0x19b4:
                 value = Ov002_CountInGrave(effect->player, 0x19a7) * 400;
                 break;
             }
-            func_ov002_021d5918(effect, side, index, effect->id, 2, (u16)value);
+            Ov002_TryAddSlotEffect(effect, player, slot, effect->id, 2, (u16)value);
         }
     }
     return 0;

@@ -1,19 +1,19 @@
 /* set_fixed_ip: poll loop; waits up to 0x17 ticks (48-bit timer >> 16)
- * while the callback at data_0219ee34 stays non-zero. */
+ * while the callback at gCpsLinkIsOnFunc stays non-zero. */
 #include <nitro/os_time.h>
 
-extern int (*data_0219ee04)(void);
-extern int (*data_0219ee34)(void);
+extern int (*gCpsNotify)(void);
+extern int (*gCpsLinkIsOnFunc)(void);
 extern int gOwnIpAddress;
-extern unsigned char data_0219ede4;
-extern void send_arprequest(int ip);
-extern void OS_Sleep(int delay);
+extern unsigned char gCpsIpConflict;
+extern void send_arprequest(unsigned int ip);
+extern void OS_Sleep(unsigned int delay);
 extern void reset_network_vars(int n);
 
 void set_fixed_ip(void) {
     unsigned int t0;
 
-    data_0219ee04();
+    gCpsNotify();
     if (gOwnIpAddress == 0) {
         return;
     }
@@ -21,8 +21,8 @@ void set_fixed_ip(void) {
     OS_Sleep(100);
     send_arprequest(gOwnIpAddress);
     t0 = (unsigned int)(OS_GetTick() >> 16);
-    while (data_0219ee34() != 0 && (int)((unsigned int)(OS_GetTick() >> 16) - t0) < 0x17) {
-        if (data_0219ede4 != 0) {
+    while (gCpsLinkIsOnFunc() != 0 && (int)((unsigned int)(OS_GetTick() >> 16) - t0) < 0x17) {
+        if (gCpsIpConflict != 0) {
             reset_network_vars(4);
             return;
         }

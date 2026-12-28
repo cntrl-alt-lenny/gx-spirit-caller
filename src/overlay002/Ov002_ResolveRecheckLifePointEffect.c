@@ -1,25 +1,16 @@
 #include "game/ov002_effect_steps.h"
-#include "game/ov002_battle.h"
 
-extern int Ov002_ResolveLifePointChanges(void *effect, int param2);
+extern int Ov002_ResolveLifePointChanges(Ov002Effect *effect, Ov002Effect *unusedPrevious);
 
-int Ov002_ResolveRecheckLifePointEffect(Ov002Effect *effect, int previous) {
-    int player = effect->player & 1;
-    int slotIndex = effect->slot;
-    Ov002CardWord *slot = (Ov002CardWord *)(((char *)&DUEL) + player * (int)sizeof(Ov002Player) +
-            0x30 + slotIndex *
-            20);
-    int copy = COPY_AT(slot);
+/* The card must still be face up in its slot and meet its conditions. */
+int Ov002_ResolveRecheckLifePointEffect(Ov002Effect *effect, Ov002Effect *previous) {
+    int slot = effect->slot;
 
-    if (effect->copy != copy) {
+    if (effect->copy != COPY(SLOT(effect->player, slot).card)) {
         return 0;
     }
-    {
-        u16 faceUp = *(u16 *)((char *)data_ov002_022cf1a4 + player * (int)sizeof(Ov002Player) +
-                slotIndex * 20);
-        if (faceUp == 0) {
-            return 0;
-        }
+    if (SLOT(effect->player, slot).faceUp == 0) {
+        return 0;
     }
     if (Ov002_CanActivateEffect(effect, (void *)previous) == 0) {
         return 0;

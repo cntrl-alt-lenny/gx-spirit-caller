@@ -6,13 +6,13 @@
 enum { PAGE_IDLE, PAGE_WAIT, PAGE_PREPARE, PAGE_DRAW };
 enum { CARD_SHOW_ALL, CARD_NAME_ONLY, CARD_HIDE_DESCRIPTION };
 
-typedef struct {
+typedef struct CardTextState {
     int visible, id;
     int nameWidth, availableWidth, scroll;   /* pixels */
     int phase, hasMore;
     int attribute, icon;
     int hasCard, mode, redraw;
-    TextState description;                  /* 0x30, also addressed as data_0219ac98 */
+    TextState description;                  /* 0x30, also addressed as gCardTextTextState */
     int frame;
     int background, foreground;
 } CardTextState;                            /* 0x70 bytes */
@@ -26,6 +26,6 @@ extern int Link_GetKind(void);
 extern void CardText_StartPage(int nextPage);
 extern int Card_IsMonster(int id);
 /* Show or clear the animated page marker. */
-extern void func_0202d184(int enabled);
+extern void CardText_DrawPageIndicator(int enabled);
 
 #endif /* GAME_CARD_TEXT_H_ */

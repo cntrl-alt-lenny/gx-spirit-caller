@@ -71,7 +71,7 @@ factory rounds wait meanwhile. Evaluated at the end on:
 ## Parked, and why
 
 - **Data-carve residue, deferred indefinitely** (none of it moves the headline
-  metric): the 14.8 KB `data_020c9694`, `data_ov002_022ccc2e`, 34 odd-aligned
+  metric): the 14.8 KB `gCardModels`, `data_ov002_022ccc2e`, 34 odd-aligned
   ov004 data symbols, USA and JPN cross-region apply of brief 182 (its +36 B
   cascade exceeds `MAX_SHIFT_BYTES = 4`), cluster C/D cross-region apply at scale,
   brief 190 saturation chains (waiting for a recipe) and brief 188 epilogue

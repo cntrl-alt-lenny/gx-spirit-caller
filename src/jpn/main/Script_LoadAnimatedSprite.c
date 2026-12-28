@@ -1,6 +1,6 @@
 #include <nitro/mi.h>
+#include "../game/script_player.h"
 
-typedef unsigned int u32;
 typedef struct {
     int v[26];
 } Prefix;
@@ -25,16 +25,6 @@ typedef struct {
 typedef struct {
     unsigned short f_0;
 } list_f090;
-
-typedef struct {
-    int key, val, pad;
-} Ent;
-
-typedef struct {
-    char pad0[0x14];
-    int n;
-    Ent ents[1];
-} Table;
 
 typedef struct {
     Prefix prefix;
@@ -66,8 +56,7 @@ extern void SpriteSet_Load(list_f090 * *animations, void **cells, void **sprites
         int paletteOffset, int engine, Req *files, int extendedPalette, int paletteSize,
         Out *loaded);
 extern void CellAnimation_CreateAll(list_f090 *animations, void *cells, void **sprites);
-extern char *Script_GetCurrent(void);
-extern void *Script_FindObject(Table *script, int type, int index);
+extern Script *Script_GetCurrent(void);
 extern int Script_SetAnimationMask(Obj *object, int index, int on);
 
 int Script_LoadAnimatedSprite(Obj *o, Input *in, int idx) {
@@ -111,7 +100,7 @@ int Script_LoadAnimatedSprite(Obj *o, Input *in, int idx) {
         req.fc = in->f4;
     }
     if (idx >= 0) {
-        other = Script_FindObject((Table *)Script_GetCurrent(), 5, idx);
+        other = Script_FindObject(Script_GetCurrent(), 5, idx);
         o->f98 = other->f98;
         o->f9c = other->f9c;
         CellAnimation_CreateAll(o->f98, o->f9c, o->arr);

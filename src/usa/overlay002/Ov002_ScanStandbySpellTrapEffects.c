@@ -1,7 +1,7 @@
 #include "../game/ov002_battle.h"
 #include "../game/ov002_turn.h"
 
-extern int Ov002_IsCardActiveAt(int player, int slot, int id);
+extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
 extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
 
 /* The scan starts at the first back row slot and includes the field slot. */

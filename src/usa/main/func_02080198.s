@@ -1,14 +1,14 @@
-; func_02080198 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; G2d_ArrangeSpriteTiles — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .extern data_020bede8
-        .extern func_02080198
+        .extern gObjMaxSizeShifts
+        .extern G2d_ArrangeSpriteTiles
         .extern OBJSizeToShape
-        .global func_02080198
+        .global G2d_ArrangeSpriteTiles
         .arm
-func_02080198:
+G2d_ArrangeSpriteTiles:
     stmdb sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
     sub sp, sp, #0x3c
     mov r7, r0
@@ -140,7 +140,7 @@ func_02080198:
     add r3, fp, r1, lsl #0x3
     mov r0, r7
     mov r1, r4
-    bl func_02080198
+    bl G2d_ArrangeSpriteTiles
     ldr r1, [sp, #0x24]
     add r7, r7, r0, lsl #0x3
     mul r2, r1, r4
@@ -171,7 +171,7 @@ func_02080198:
     str r1, [sp, #0xc]
     ldr r1, [sp, #0x1c]
     mov r2, r4
-    bl func_02080198
+    bl G2d_ArrangeSpriteTiles
     ldr r2, [sp, #0x24]
     ldr r1, [sp, #0x1c]
     add r7, r7, r0, lsl #0x3
@@ -208,7 +208,7 @@ func_02080198:
     mov r0, r7
     add r3, fp, r3, lsl #0x3
     str r4, [sp, #0xc]
-    bl func_02080198
+    bl G2d_ArrangeSpriteTiles
     ldr r1, [sp, #0x28]
     add r0, r1, r0
     str r0, [sp, #0x28]
@@ -216,7 +216,7 @@ func_02080198:
     ldr r0, [sp, #0x28]
     add sp, sp, #0x3c
     ldmia sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
-_LIT0: .word data_020bede8
+_LIT0: .word gObjMaxSizeShifts
 _LIT1: .word 0x000001ff
 _LIT2: .word 0xfe00ff00
 _LIT3: .word 0x3fff3fff

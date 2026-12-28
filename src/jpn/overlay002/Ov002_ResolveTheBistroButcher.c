@@ -13,7 +13,7 @@ struct F02212b34_Self {
     struct F02212b34_F2 f2;
 };
 
-extern int Ov002_DrawCards(unsigned int player, unsigned int count);
+extern int Ov002_DrawCards(int player, int count);
 
 int Ov002_ResolveTheBistroButcher(struct F02212b34_Self *self) {
     Ov002_DrawCards(1 - self->f2.bit0, 2);

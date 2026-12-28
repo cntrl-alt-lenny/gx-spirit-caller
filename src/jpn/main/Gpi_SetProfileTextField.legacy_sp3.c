@@ -1,204 +1,194 @@
 #include <runtime/stdio.h>
+#include "../game/buddy_service.h"
 
-extern void *__memcpy(void *dst, const void *src, unsigned long n);
-extern char *func_02055224(char *str);
-extern int Gpi_SetProfileNumericField(int *self, int key, int value);
-extern int func_0205add8(void *a, char *b, char *c);
-extern int Gpi_AppendProfileUpdateField(void *a, char *b, char *c);
-extern void Gpi_SetErrorString(void *context, char *message);
-extern void Gpi_CopyString(char *dst, char *src, int capacity);
-extern int func_020aace8(const char *s);
-extern unsigned char data_020c35e0[];
-extern char data_021006e8[];
-extern char data_02100704[];
-extern char data_02100714[];
-extern char data_0210071c[];
-extern char data_0210072c[];
-extern char data_02100734[];
-extern char data_02100740[];
-extern char data_0210074c[];
-extern char data_02100758[];
-extern char data_02100764[];
-extern char data_02100770[];
-extern char data_02100788[];
-extern char data_02100798[];
-extern char data_0210079c[];
-extern char data_021007a0[];
-extern char data_021007a4[];
-extern char data_021007ac[];
-extern char data_021007b8[];
-extern char data_021007cc[];
-extern char data_021007e0[];
-extern char data_021007ec[];
-extern char data_021007f4[];
-extern char data_021007fc[];
-extern char data_02100804[];
-extern char data_0210080c[];
-extern char data_02100814[];
-extern char data_0210081c[];
-extern char data_02100824[];
-int Gpi_SetProfileTextField(int *self, int key, char *value) {
-    int base = *self;
-    char buf[256];
-    int result;
-    if (!value) {
-        Gpi_SetErrorString(self, data_02100704);
-        return 2;
+extern void *__memcpy(void *dst, const void *src, unsigned long size);
+extern const unsigned char gUpperCaseTable[];     /* the capital for each letter */
+extern char gGpiInvalidInfoError[];
+extern char gGpiInvalidValueError[];
+extern char gGpiNickKey[];    /* \nick\ */
+extern char data_0210071c[];    /* \uniquenick\ */
+extern char gGpiEmailKey[];    /* \email\ */
+extern char gGpiPasswordKey[];    /* \password\ */
+extern char gGpFirstNameKey[];    /* \firstname\ */
+extern char gGpiLastNameKey[];    /* \lastname\ */
+extern char gGpiHomepageKey[];    /* \homepage\ */
+extern char gGpiZipCodeKey[];    /* \zipcode\ */
+extern char gGpiInvalidCountryCodeError[];
+extern char gGpiCountryCodeKey[];    /* \countrycode\ */
+extern char gGpi_SexMaleValue[];    /* 0 */
+extern char gGpiSexFemale[];    /* 1 */
+extern char gGpiSexUnknownValue[];    /* 2 */
+extern char gGpi_SexKey[];    /* \sex\ */
+extern char gGpIcqUinKey[];    /* \icquin\ */
+extern char gGpiVideoCard1StringKey[];    /* \videocard1string\ */
+extern char gGpiVideoCard2StringKey[];    /* \videocard2string\ */
+extern char gGpiOsStringKey[];    /* \osstring\ */
+extern char gGpiAimKey[];    /* \aim\ */
+extern char gGpiPicKey[];    /* \pic\ */
+extern char gGpiOccKey[];    /* \occ\ */
+extern char gGpiIndKey[];    /* \ind\ */
+extern char gGpiIncKey[];    /* \inc\ */
+extern char gGpiMarKey[];    /* \mar\ */
+extern char gGpiChcKey[];    /* \chc\ */
+extern char gGpiI1Key[];    /* \i1\ */
+
+#define CHECK(call) { \
+    result = (call); \
+    if (result) { \
+        return result; \
+    } \
+}
+#define REFUSE_EMPTY_VALUE \
+    if (!*value) { \
+        Gpi_SetErrorString(connection, gGpiInvalidValueError); \
+        return GP_INVALID_CALL; \
     }
-    switch (key) {
-    case 0x700:
-        if (!*value) { Gpi_SetErrorString(self, data_02100704); return 2; }
-        Gpi_CopyString(buf, value, 31);
-        Gpi_CopyString((char *)(base + 0x110), buf, 31);
-        result = Gpi_AppendProfileUpdateField(self, data_02100714, buf);
-        if (result) return result;
+
+/* Changes a field of the player's own profile. The change is sent at the next update. */
+int Gpi_SetProfileTextField(GpConnection **connection, int field, char *value) {
+    GpConnection *c = *connection;
+    char text[256];
+    int result;
+
+    if (!value) {
+        Gpi_SetErrorString(connection, gGpiInvalidValueError);
+        return GP_INVALID_CALL;
+    }
+    switch (field) {
+    case GP_FIELD_NICK:
+        REFUSE_EMPTY_VALUE
+        Gpi_CopyString(text, value, GP_NICK_SIZE);
+        Gpi_CopyString(c->nick, text, GP_NICK_SIZE);
+        CHECK(Gpi_AppendProfileUpdateField(connection, gGpiNickKey, text))
         break;
-    case 0x701:
-        if (!*value) { Gpi_SetErrorString(self, data_02100704); return 2; }
-        Gpi_CopyString(buf, value, 21);
-        Gpi_CopyString((char *)(base + 0x12f), buf, 21);
-        result = Gpi_AppendProfileUpdateField(self, data_0210071c, buf);
-        if (result) return result;
+    case GP_FIELD_UNIQUE_NICK:
+        REFUSE_EMPTY_VALUE
+        Gpi_CopyString(text, value, GP_UNIQUE_NICK_SIZE);
+        Gpi_CopyString(c->uniqueNick, text, GP_UNIQUE_NICK_SIZE);
+        CHECK(Gpi_AppendProfileUpdateField(connection, data_0210071c, text))
         break;
-    case 0x702:
-        if (!*value) { Gpi_SetErrorString(self, data_02100704); return 2; }
-        Gpi_CopyString(buf, value, 51);
-        func_02055224(buf);
-        Gpi_CopyString((char *)(base + 0x144), buf, 51);
-        result = func_0205add8(self, data_0210072c, buf);
-        if (result) return result;
+    case GP_FIELD_EMAIL:
+        REFUSE_EMPTY_VALUE
+        Gpi_CopyString(text, value, GP_EMAIL_SIZE);
+        Gs_LowercaseString(text);
+        Gpi_CopyString(c->email, text, GP_EMAIL_SIZE);
+        CHECK(Gpi_AppendUserUpdateField(connection, gGpiEmailKey, text))
         break;
-    case 0x703:
-        if (!*value) { Gpi_SetErrorString(self, data_02100704); return 2; }
-        Gpi_CopyString(buf, value, 31);
-        Gpi_CopyString((char *)(base + 0x177), buf, 31);
-        result = func_0205add8(self, data_02100734, buf);
-        if (result) return result;
+    case GP_FIELD_PASSWORD:
+        REFUSE_EMPTY_VALUE
+        Gpi_CopyString(text, value, GP_PASSWORD_SIZE);
+        Gpi_CopyString(c->password, text, GP_PASSWORD_SIZE);
+        CHECK(Gpi_AppendUserUpdateField(connection, gGpiPasswordKey, text))
         break;
-    case 0x704:
-        Gpi_CopyString(buf, value, 31);
-        result = Gpi_AppendProfileUpdateField(self, data_02100740, buf);
-        if (result) return result;
+    case GP_FIELD_FIRST_NAME:
+        Gpi_CopyString(text, value, GP_FIRST_NAME_SIZE);
+        CHECK(Gpi_AppendProfileUpdateField(connection, gGpFirstNameKey, text))
         break;
-    case 0x705:
-        Gpi_CopyString(buf, value, 31);
-        result = Gpi_AppendProfileUpdateField(self, data_0210074c, buf);
-        if (result) return result;
+    case GP_FIELD_LAST_NAME:
+        Gpi_CopyString(text, value, GP_LAST_NAME_SIZE);
+        CHECK(Gpi_AppendProfileUpdateField(connection, gGpiLastNameKey, text))
         break;
-    case 0x707:
-        Gpi_CopyString(buf, value, 76);
-        result = Gpi_AppendProfileUpdateField(self, data_02100758, buf);
-        if (result) return result;
+    case GP_FIELD_HOMEPAGE:
+        Gpi_CopyString(text, value, GP_HOMEPAGE_SIZE);
+        CHECK(Gpi_AppendProfileUpdateField(connection, gGpiHomepageKey, text))
         break;
-    case 0x708:
-        Gpi_CopyString(buf, value, 11);
-        result = Gpi_AppendProfileUpdateField(self, data_02100764, buf);
-        if (result) return result;
+    case GP_FIELD_ZIP_CODE:
+        Gpi_CopyString(text, value, GP_ZIP_CODE_SIZE);
+        CHECK(Gpi_AppendProfileUpdateField(connection, gGpiZipCodeKey, text))
         break;
-    case 0x709:
-        if (func_020aace8(value) != 2) { Gpi_SetErrorString(self, data_02100770); return 2; }
-        Gpi_CopyString(buf, value, 3);
-        result = Gpi_AppendProfileUpdateField(self, data_02100788, buf);
-        if (result) return result;
-        break;
-    case 0x70b:
-        {
-            int c = *value;
-            c = (c < 0 || c >= 0x80) ? c : data_020c35e0[c];
-            if ((char)c == 'M') { __memcpy(buf, data_02100798, 2); }
-            else if ((char)c == 'F') { __memcpy(buf, data_0210079c, 2); }
-            else { __memcpy(buf, data_021007a0, 2); }
+    case GP_FIELD_COUNTRY_CODE:
+        if (func_020aace8(value) != 2) {
+            Gpi_SetErrorString(connection, gGpiInvalidCountryCodeError);
+            return GP_INVALID_CALL;
         }
-        result = Gpi_AppendProfileUpdateField(self, data_021007a4, buf);
-        if (result) return result;
+        Gpi_CopyString(text, value, GP_COUNTRY_CODE_SIZE);
+        CHECK(Gpi_AppendProfileUpdateField(connection, gGpiCountryCodeKey, text))
         break;
-    case 0x706:
-        Gpi_CopyString(buf, value, 256);
-        result = Gpi_AppendProfileUpdateField(self, data_021007ac, buf);
-        if (result) return result;
+    case GP_FIELD_SEX: {
+        int letter = *value;
+
+        letter = (letter < 0 || letter >= 0x80) ? letter : gUpperCaseTable[letter];
+        if ((char)letter == 'M') {
+            __memcpy(text, gGpi_SexMaleValue, 2);
+        } else if ((char)letter == 'F') {
+            __memcpy(text, gGpiSexFemale, 2);
+        } else {
+            __memcpy(text, gGpiSexUnknownValue, 2);
+        }
+        CHECK(Gpi_AppendProfileUpdateField(connection, gGpi_SexKey, text))
         break;
-    case 0x70d:
-        result = Gpi_SetProfileNumericField(self, 0x70d, atol(value));
-        if (result) return result;
+    }
+    case GP_FIELD_ICQUIN:
+        Gpi_CopyString(text, value, sizeof(text));
+        CHECK(Gpi_AppendProfileUpdateField(connection, gGpIcqUinKey, text))
         break;
-    case 0x70e:
-        result = Gpi_SetProfileNumericField(self, 0x70e, atol(value));
-        if (result) return result;
+    case GP_FIELD_CPU_SPEED:
+        CHECK(Gpi_SetProfileNumericField(connection, GP_FIELD_CPU_SPEED, atol(value)))
         break;
-    case 0x70f:
-        Gpi_CopyString(buf, value, 256);
-        result = Gpi_AppendProfileUpdateField(self, data_021007b8, buf);
-        if (result) return result;
+    case GP_FIELD_MEMORY:
+        CHECK(Gpi_SetProfileNumericField(connection, GP_FIELD_MEMORY, atol(value)))
         break;
-    case 0x710:
-        result = Gpi_SetProfileNumericField(self, 0x710, atol(value));
-        if (result) return result;
+    /* The original puts the texts about the computer into \updatepro\, the numbers into
+     * \updateui\. */
+    case GP_FIELD_VIDEO_CARD_1_STRING:
+        Gpi_CopyString(text, value, sizeof(text));
+        CHECK(Gpi_AppendProfileUpdateField(connection, gGpiVideoCard1StringKey, text))
         break;
-    case 0x711:
-        Gpi_CopyString(buf, value, 256);
-        result = Gpi_AppendProfileUpdateField(self, data_021007cc, buf);
-        if (result) return result;
+    case GP_FIELD_VIDEO_CARD_1_RAM:
+        CHECK(Gpi_SetProfileNumericField(connection, GP_FIELD_VIDEO_CARD_1_RAM, atol(value)))
         break;
-    case 0x712:
-        result = Gpi_SetProfileNumericField(self, 0x712, atol(value));
-        if (result) return result;
+    case GP_FIELD_VIDEO_CARD_2_STRING:
+        Gpi_CopyString(text, value, sizeof(text));
+        CHECK(Gpi_AppendProfileUpdateField(connection, gGpiVideoCard2StringKey, text))
         break;
-    case 0x714:
-        result = Gpi_SetProfileNumericField(self, 0x714, atol(value));
-        if (result) return result;
+    case GP_FIELD_VIDEO_CARD_2_RAM:
+        CHECK(Gpi_SetProfileNumericField(connection, GP_FIELD_VIDEO_CARD_2_RAM, atol(value)))
         break;
-    case 0x715:
-        result = Gpi_SetProfileNumericField(self, 0x715, atol(value));
-        if (result) return result;
+    case GP_FIELD_CONNECTION_SPEED:
+        CHECK(Gpi_SetProfileNumericField(connection, GP_FIELD_CONNECTION_SPEED, atol(value)))
         break;
-    case 0x716:
-        Gpi_CopyString(buf, value, 256);
-        result = Gpi_AppendProfileUpdateField(self, data_021007e0, buf);
-        if (result) return result;
+    case GP_FIELD_HAS_NETWORK:
+        CHECK(Gpi_SetProfileNumericField(connection, GP_FIELD_HAS_NETWORK, atol(value)))
         break;
-    case 0x717:
-        Gpi_CopyString(buf, value, 51);
-        result = Gpi_AppendProfileUpdateField(self, data_021007ec, buf);
-        if (result) return result;
+    case GP_FIELD_OS_STRING:
+        Gpi_CopyString(text, value, sizeof(text));
+        CHECK(Gpi_AppendProfileUpdateField(connection, gGpiOsStringKey, text))
         break;
-    case 0x718:
-        Gpi_CopyString(buf, value, 256);
-        result = Gpi_AppendProfileUpdateField(self, data_021007f4, buf);
-        if (result) return result;
+    case GP_FIELD_AIM:
+        Gpi_CopyString(text, value, GP_AIM_SIZE);
+        CHECK(Gpi_AppendProfileUpdateField(connection, gGpiAimKey, text))
         break;
-    case 0x719:
-        Gpi_CopyString(buf, value, 256);
-        result = Gpi_AppendProfileUpdateField(self, data_021007fc, buf);
-        if (result) return result;
+    case GP_FIELD_PIC:
+        Gpi_CopyString(text, value, sizeof(text));
+        CHECK(Gpi_AppendProfileUpdateField(connection, gGpiPicKey, text))
         break;
-    case 0x71a:
-        Gpi_CopyString(buf, value, 256);
-        result = Gpi_AppendProfileUpdateField(self, data_02100804, buf);
-        if (result) return result;
+    case GP_FIELD_OCC:
+        Gpi_CopyString(text, value, sizeof(text));
+        CHECK(Gpi_AppendProfileUpdateField(connection, gGpiOccKey, text))
         break;
-    case 0x71b:
-        Gpi_CopyString(buf, value, 256);
-        result = Gpi_AppendProfileUpdateField(self, data_0210080c, buf);
-        if (result) return result;
+    case GP_FIELD_IND:
+        Gpi_CopyString(text, value, sizeof(text));
+        CHECK(Gpi_AppendProfileUpdateField(connection, gGpiIndKey, text))
         break;
-    case 0x71c:
-        Gpi_CopyString(buf, value, 256);
-        result = Gpi_AppendProfileUpdateField(self, data_02100814, buf);
-        if (result) return result;
+    case GP_FIELD_INC:
+        Gpi_CopyString(text, value, sizeof(text));
+        CHECK(Gpi_AppendProfileUpdateField(connection, gGpiIncKey, text))
         break;
-    case 0x71d:
-        Gpi_CopyString(buf, value, 256);
-        result = Gpi_AppendProfileUpdateField(self, data_0210081c, buf);
-        if (result) return result;
+    case GP_FIELD_MAR:
+        Gpi_CopyString(text, value, sizeof(text));
+        CHECK(Gpi_AppendProfileUpdateField(connection, gGpiMarKey, text))
         break;
-    case 0x71e:
-        Gpi_CopyString(buf, value, 256);
-        result = Gpi_AppendProfileUpdateField(self, data_02100824, buf);
-        if (result) return result;
+    case GP_FIELD_CHC:
+        Gpi_CopyString(text, value, sizeof(text));
+        CHECK(Gpi_AppendProfileUpdateField(connection, gGpiChcKey, text))
+        break;
+    case GP_FIELD_I1:
+        Gpi_CopyString(text, value, sizeof(text));
+        CHECK(Gpi_AppendProfileUpdateField(connection, gGpiI1Key, text))
         break;
     default:
-        Gpi_SetErrorString(self, data_021006e8);
-        return 2;
+        Gpi_SetErrorString(connection, gGpiInvalidInfoError);
+        return GP_INVALID_CALL;
     }
-    return 0;
+    return GP_NO_ERROR;
 }

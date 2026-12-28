@@ -52,7 +52,7 @@ int Ov009_InitPassword(void) {
     Screen_Reset();
     GX_SetBankForLCDC(VRAM_ALL_BANKS);
     MIi_CpuClearFast(0, (void *)0x06800000, 0xa4000);
-    func_0208cc90();
+    GX_DisableBankForLCDC();
 
     GX_SetBankForBG(VRAM_C);
     GX_SetBankForBGExtPltt(VRAM_G);

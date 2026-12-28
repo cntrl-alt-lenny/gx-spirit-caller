@@ -1,48 +1,45 @@
-extern int is_multicast(int address);
-extern int get_targetip(int address);
-extern int inq_arpcache(int address);
-extern int arprequest(int value);
-extern void func_02094688(void *dst, void *src, int n);
-extern void send_packet(void *packet, void *size, int extra, int extraSize);
+/* Builds the Ethernet header before `packet` and sends `headerSize` bytes there followed by `data`.
+ * Waits for ARP when the MAC address is unknown, and drops the frame when none comes. */
+#include "game/cps.h"
 
-extern char data_0219ef2c[];
+extern void *arprequest(int address); /* asks until answered; NULL when not */
 
-void send_ether(void *a0, void *a1, int a2, int a3, int a4, unsigned short a5) {
-    unsigned char *base = (unsigned char *)a0;
-    unsigned short swapped = (unsigned short)((a5 >> 8) | (a5 << 8));
-    int r;
+void send_ether(u8 *packet, int headerSize, u8 *data, int size, u32 address, u16 type) {
+    u8 *base = packet;
+    u8 *mac;
 
-    *(unsigned short *)(base - 2) = swapped;
+    ((CpsEtherHeader *)base)[-1].type = Net_Swap16(type);
 
-    if (is_multicast(a4) != 0) {
-        goto cc0;
+    if (is_multicast(address) != 0) {
+        goto multicast;
     }
 
     {
-        int eb0 = get_targetip(a4);
-        if (eb0 == 0) {
+        int target = get_targetip(address);
+
+        if (target == 0) {
             return;
         }
-        r = inq_arpcache(eb0);
-        if (r == 0) {
-            r = arprequest(eb0);
+        mac = inq_arpcache(target);
+        if (mac == NULL) {
+            mac = arprequest(target);
         }
-        if (r == 0) {
+        if (mac == NULL) {
             return;
         }
-        func_02094688((void *)r, base - 0xe, 6);
-        goto cf0;
+        func_02094688(mac, ((CpsEtherHeader *)base)[-1].destination, CPS_MAC_SIZE);
+        goto send;
     }
 
-cc0:
-    base[-14] = 1;
-    base[-13] = 0;
-    base[-12] = 0x5e;
-    base[-11] = (unsigned char)(((unsigned int)a4 >> 16) & 0x7f);
-    base[-10] = (unsigned char)((unsigned int)a4 >> 8);
-    base[-9] = (unsigned char)a4;
+multicast:
+    ((CpsEtherHeader *)base)[-1].destination[0] = 1;
+    ((CpsEtherHeader *)base)[-1].destination[1] = 0;
+    ((CpsEtherHeader *)base)[-1].destination[2] = 0x5e;
+    ((CpsEtherHeader *)base)[-1].destination[3] = (address >> 16) & 0x7f;
+    ((CpsEtherHeader *)base)[-1].destination[4] = address >> 8;
+    ((CpsEtherHeader *)base)[-1].destination[5] = address;
 
-cf0:
-    func_02094688(data_0219ef2c, base - 8, 6);
-    send_packet(base - 0xe, (char *)a1 + 0xe, a2, a3);
+send:
+    func_02094688(gOwnMacAddress, ((CpsEtherHeader *)base)[-1].source, CPS_MAC_SIZE);
+    send_packet(base - sizeof(CpsEtherHeader), headerSize + sizeof(CpsEtherHeader), data, size);
 }

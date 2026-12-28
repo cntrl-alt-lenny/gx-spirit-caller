@@ -5,5 +5,5 @@ void Ov004_HandleWhIndication(WirelessReply *msg) {
         return;
     }
     Ov004_SetWhState(9);
-    func_02093b08();
+    OS_HaltForever();
 }

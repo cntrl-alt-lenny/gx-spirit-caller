@@ -10,10 +10,10 @@ IrqCallback OS_GetIrqFunction(unsigned int mask) {
     do {
         if (mask & 1) {
             if (index >= 8 && index <= 11) {
-                return data_021a6354[index - 8].callback;
+                return gOsiDmaTimerCallbacks[index - 8].callback;
             }
             if (index >= 3 && index <= 6) {
-                return data_021a6354[index + 1].callback;
+                return gOsiDmaTimerCallbacks[index + 1].callback;
             }
             return *entry;
         }

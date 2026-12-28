@@ -2,7 +2,8 @@
 #include <nitro/mi.h>
 
 extern short *NNS_G2dGetAnimCtrlCurrentElement(CellAnimation *anim);
-extern void NNSi_G2dSrtcInitControl(int *transform, int type);
+struct G2dSrtControl;
+extern void NNSi_G2dSrtcInitControl(struct G2dSrtControl *control, int type);
 
 static inline int getPaletteOffset(int palette) {
     if (palette >= 0x200) {
@@ -14,7 +15,7 @@ static inline int getPaletteOffset(int palette) {
 Sprite *SpriteList_AddAnimation(int engine, CellAnimation *anim, int *position, u16 affineIndex,
     int doubleSize, void *matrix, int order, int priority, int pictureOffset, int palette,
     int mode, int mosaic) {
-    Sprite *sprites = data_02191d58;
+    Sprite *sprites = gSpriteListOamBuffer;
     int shift;
     int tileOffset;
     SpriteCell *cell;
@@ -38,7 +39,8 @@ Sprite *SpriteList_AddAnimation(int engine, CellAnimation *anim, int *position, 
 
     type = anim->control.sequence->type & 0xff;
     element = NNS_G2dGetAnimCtrlCurrentElement(anim);
-    NNSi_G2dSrtcInitControl(&anim->transform, 1);
+    /* From transform on the cell animation is its SRT control. */
+    NNSi_G2dSrtcInitControl((struct G2dSrtControl *)&anim->transform, 1);
     if (type != 0) {
         if (type == 2) {
             x = element[2];

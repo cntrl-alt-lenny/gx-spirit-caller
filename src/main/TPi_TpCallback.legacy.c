@@ -26,8 +26,8 @@ typedef struct {
     u16 enabled, status, flags, active;
 } State;
 
-extern State data_021a8394;
-extern void func_02093bfc(void);
+extern State gTpWork;
+extern void OS_HaltForever(void);
 
 void TPi_TpCallback(int unused, unsigned int value, int error) {
     u16 command = (u16)value;
@@ -35,9 +35,9 @@ void TPi_TpCallback(int unused, unsigned int value, int error) {
     u16 result;
 
     if (error) {
-        data_021a8394.flags |= 1 << op;
-        if (data_021a8394.callback) {
-            data_021a8394.callback(op, 4, 0);
+        gTpWork.flags |= 1 << op;
+        if (gTpWork.callback) {
+            gTpWork.callback(op, 4, 0);
         }
         return;
     }
@@ -45,19 +45,19 @@ void TPi_TpCallback(int unused, unsigned int value, int error) {
         Raw raw;
         Sample *sample;
 
-        data_021a8394.index++;
-        if (data_021a8394.index >= data_021a8394.length) {
-            data_021a8394.index = 0;
+        gTpWork.index++;
+        if (gTpWork.index >= gTpWork.length) {
+            gTpWork.index = 0;
         }
-        sample = &data_021a8394.samples[data_021a8394.index];
+        sample = &gTpWork.samples[gTpWork.index];
         raw.h[0] = *(u16 *)0x027fffaa;
         raw.h[1] = *(u16 *)0x027fffac;
         sample->x = raw.b.x;
         sample->y = raw.b.y;
         sample->touch = (u8)raw.b.touch;
         sample->valid = (u8)raw.b.valid;
-        if (data_021a8394.callback) {
-            data_021a8394.callback(op, 0, (u8)data_021a8394.index);
+        if (gTpWork.callback) {
+            gTpWork.callback(op, 0, (u8)gTpWork.index);
         }
         return;
     }
@@ -72,23 +72,23 @@ void TPi_TpCallback(int unused, unsigned int value, int error) {
 
                 raw.h[0] = *(u16 *)0x027fffaa;
                 raw.h[1] = *(u16 *)0x027fffac;
-                data_021a8394.status = 0;
-                data_021a8394.sample.x = raw.b.x;
-                data_021a8394.sample.y = raw.b.y;
-                data_021a8394.sample.touch = (u8)raw.b.touch;
-                data_021a8394.sample.valid = (u8)raw.b.valid;
+                gTpWork.status = 0;
+                gTpWork.sample.x = raw.b.x;
+                gTpWork.sample.y = raw.b.y;
+                gTpWork.sample.touch = (u8)raw.b.touch;
+                gTpWork.sample.valid = (u8)raw.b.valid;
                 break;
             }
         case 1:
-            data_021a8394.status = 2;
+            gTpWork.status = 2;
             break;
         case 2:
-            data_021a8394.status = 0;
+            gTpWork.status = 0;
             break;
         }
-        data_021a8394.active &= ~(1 << op);
-        if (data_021a8394.callback) {
-            data_021a8394.callback(op, 0, 0);
+        gTpWork.active &= ~(1 << op);
+        if (gTpWork.callback) {
+            gTpWork.callback(op, 0, 0);
         }
         return;
     case 4:
@@ -103,12 +103,12 @@ void TPi_TpCallback(int unused, unsigned int value, int error) {
             void (*callback)(int, int, int);
             u16 active;
 
-            data_021a8394.flags |= 1 << op;
-            u16 *masks = (u16 *)&data_021a8394;
+            gTpWork.flags |= 1 << op;
+            u16 *masks = (u16 *)&gTpWork;
 
             active = masks[27];
             active &= ~(1 << op);
-            callback = data_021a8394.callback;
+            callback = gTpWork.callback;
             masks[27] = active;
             if (callback) {
                 callback(op, (u8)result, 0);
@@ -116,7 +116,7 @@ void TPi_TpCallback(int unused, unsigned int value, int error) {
         }
         break;
     default:
-        func_02093bfc();
+        OS_HaltForever();
         break;
     }
 }

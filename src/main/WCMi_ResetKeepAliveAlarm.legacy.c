@@ -1,15 +1,20 @@
 #include <nitro/os_irq.h>
+#include "game/alarm.h"
+#include "game/library_objects.h"
 
-extern void *gWcmWork;
-extern void func_020933bc(void *p);
-extern void OS_SetAlarm(void *alarm, unsigned long long delay, void *handler, void *arg);
-extern void WcmKeepAliveAlarm(int x);
+extern WcmWork *gWcmWork;
+extern void Os_CancelAlarm(Alarm *alarm);
+extern void OS_SetAlarm(Alarm *alarm, unsigned long long delay, void (*handler)(void *),
+    void *arg);
+extern void WcmKeepAliveAlarm(void *unused);
 
+/* Starts the wait for the next keep-alive frame again; without a connection it only stops it. */
 void WCMi_ResetKeepAliveAlarm(void) {
-    int saved = OS_DisableIrq();
-    func_020933bc((char *)gWcmWork + 0x22cc);
-    if (*(int *)((char *)gWcmWork + 0x2000 + 0x260) == 9) {
-        OS_SetAlarm((char *)gWcmWork + 0x22cc, 0x022f5341, (void *)WcmKeepAliveAlarm, 0);
+    int irq = OS_DisableIrq();
+
+    Os_CancelAlarm((Alarm *)gWcmWork->keepAliveAlarm);
+    if (gWcmWork->phase == WCM_PHASE_CONNECTED) {
+        OS_SetAlarm((Alarm *)gWcmWork->keepAliveAlarm, WCM_KEEP_ALIVE_TICKS, WcmKeepAliveAlarm, 0);
     }
-    OS_RestoreIrq(saved);
+    OS_RestoreIrq(irq);
 }

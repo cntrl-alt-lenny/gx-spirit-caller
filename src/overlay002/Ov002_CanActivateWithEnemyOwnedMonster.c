@@ -15,12 +15,12 @@ typedef struct {
     unsigned char pad[0x30];
     Entry entries[5];
 } Bank;
-extern unsigned char data_ov002_022cf16c[];
+extern unsigned char gOv002_Duel[];
 int Ov002_CanActivateWithEnemyOwnedMonster(Card *card)
 {
     int side = card->flag;
     int i = 0;
-    Bank *bank = (Bank *)(data_ov002_022cf16c + (side & 1) * 0x868);
+    Bank *bank = (Bank *)(gOv002_Duel + (side & 1) * 0x868);
     Entry *entry = bank->entries;
     for (; i <= 4; entry++, i++) {
         if (entry->id) {

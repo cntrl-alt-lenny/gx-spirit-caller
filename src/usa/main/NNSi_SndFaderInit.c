@@ -1,13 +1,10 @@
-typedef struct {
-    volatile int f0;
-    volatile int f4;
-    volatile int f8;
-    volatile int fc;
-} T_0208b0d0;
+#include "game/library_objects.h"
 
-void NNSi_SndFaderInit(T_0208b0d0 *p) {
-    p->f4 = 0;
-    p->f0 = p->f4;
-    p->fc = 0;
-    p->f8 = p->fc;
+void NNSi_SndFaderInit(SndFader *fader) {
+    volatile SndFader *f = fader;       /* each value is read back after it is written */
+
+    f->target = 0;
+    f->start = f->target;
+    f->frameCount = 0;
+    f->frame = f->frameCount;
 }

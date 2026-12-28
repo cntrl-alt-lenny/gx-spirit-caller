@@ -18,10 +18,10 @@ extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect
 int Ov002_ResolveApplySelfEffectPer300(S *p) {
     int side = p->side;
     int idx = p->idx;
-    Ov002Slot *e = &data_ov002_022cf16c.players[side & 1].slots[idx];
+    Ov002Slot *e = &gOv002_Duel.players[side & 1].slots[idx];
     if (p->val != e->card.index * 2 + e->card.player)
         return 0;
-    if (data_ov002_022cf16c.players[side & 1].slots[idx].active != 0)
+    if (gOv002_Duel.players[side & 1].slots[idx].active != 0)
         Ov002_QueueAddSlotEffect(side, idx, p->f0, 0x12, (u16)(p->f8 * 300));
     return 0;
 }

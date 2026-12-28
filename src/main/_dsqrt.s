@@ -3,7 +3,7 @@
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .extern data_021aa460
+        .extern gErrno
         .global _dsqrt
         .arm
 _dsqrt:
@@ -120,4 +120,4 @@ _dsqrt:
     bx lr
 _LIT0: .word 0x7ff00000
 _LIT1: .word 0x7ff80000
-_LIT2: .word data_021aa460
+_LIT2: .word gErrno

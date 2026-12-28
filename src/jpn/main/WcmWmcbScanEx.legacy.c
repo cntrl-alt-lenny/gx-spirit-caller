@@ -1,99 +1,94 @@
 #include <nitro/os_cache.h>
 #include <nitro/wcm.h>
+#include "game/library_objects.h"
+#include "../game/wireless_library.h"
 
-typedef struct {
-    unsigned short pad0, state, pad4, pad6, kind, mask, padc, count;
-    char *items[16];
-    unsigned short ids[16];
-} ScanCallback;
+#define NO_RESULT 20            /* no WM_ERRCODE_ */
+#define SCAN_ROUNDS (WCM_OPTION_SET_SCAN_ROUNDS | WCM_OPTION_SCAN_ROUNDS)
 
-typedef struct {
-    int f0;
-    unsigned short f4, f6, f8;
-    unsigned char bytes[6];
-    unsigned short mode, len;
-    unsigned char data[32];
-    unsigned short extra;
-} ScanParam;
-
-extern void *gWcmWork;
+extern WcmWork *gWcmWork;
 extern int WcmCountBits(unsigned int x);
-extern int OsCountZeroBits(unsigned int x);
+extern int OsCountZeroBits(unsigned int x);     /* the zeros above the highest set bit */
 extern void WcmWmcbEndScan(void *self);
-extern void WcmNotifyEx(unsigned short a, unsigned short b, int c, int d, int e);
-extern void WcmNotify(int a, int b, int c, int d);
+/* `line` grows with the place of the call: a line number of the original file (guess). */
+extern void WcmNotifyEx(unsigned short id, unsigned short result, int bssDesc, int detail, int line);
+extern void WcmNotify(int result, int bssDesc, int detail, int line);
 extern unsigned short WcmGetNextScanChannel(int x);
-extern void WCMi_EntryApList(char *a, int b);
+extern void WCMi_EntryApList(char *bssDesc, int scanValue);
 extern int WM_EndScan(int callback);
-extern int WM_StartScanEx(void (*callback)(ScanCallback *), ScanParam *msg);
-extern long long _u32_div_f(unsigned int a, unsigned int b);
-#define G(off) (*(int *)((char *)gWcmWork + off))
-#define H(off) (*(unsigned short *)((char *)gWcmWork + off))
+extern long long _u32_div_f(unsigned int a, unsigned int b);    /* the remainder is the high half */
 
-void WcmWmcbScanEx(ScanCallback *self) {
-    int result = 20;
+/* The scan of one channel has ended. While searching it lists and reports what was found and goes
+ * on with the next wanted channel, without end. */
+void WcmWmcbScanEx(WmEvent *event) {
+    WmScanExEvent *scan = &event->scanEx;
+    int result = NO_RESULT;
     int i;
-    unsigned int n;
-    int count;
+    unsigned int scanCount;
+    int channelCount;
 
-    switch (self->state) {
-    case 0:
-        if (G(0x2260) == 5) {
-            WcmSetPhase(6);
-            WcmNotify(0, 0, 0, 0x704);
+    switch (scan->error) {
+    case WM_ERRCODE_SUCCESS:
+        if (gWcmWork->phase == WCM_PHASE_SEARCH_STARTING) {
+            WcmSetPhase(WCM_PHASE_SEARCHING);
+            WcmNotify(WCM_RESULT_OK, 0, 0, 1796);
         }
-        switch (G(0x2260)) {
-        case 6:
-            H(0x2280) = 7;
-            if (self->kind == 5) {
-                DC_InvalidateRange((void *)G(0x2288), H(0x228c));
-                for (i = 0; i < self->count; i++) {
-                    WCMi_EntryApList(self->items[i], self->ids[i]);
-                    WcmNotifyEx(7, 0, (int)self->items[i], (int)self, 0x71a);
+        switch (gWcmWork->phase) {
+        case WCM_PHASE_SEARCHING:
+            gWcmWork->notifyId = WCM_NOTICE_FOUND;
+            if (scan->state == WM_STATECODE_PARENT_FOUND) {
+                DC_InvalidateRange(gWcmWork->scanParam.scanBuffer,
+                    gWcmWork->scanParam.scanBufferSize);
+                for (i = 0; i < scan->count; i++) {
+                    WCMi_EntryApList(scan->bssDescs[i], scan->scanValues[i]);
+                    WcmNotifyEx(WCM_NOTICE_FOUND, WCM_RESULT_OK, (int)scan->bssDescs[i],
+                        (int)scan, 1818);
                 }
             }
-            if ((G(0x2264) & 0xc00000) == 0xc00000 && (count = WcmCountBits(G(0x2264) &
-                0x3ffe)) != 0) {
-                n = G(0x2284);
-                if ((int)(_u32_div_f(n, count) >> 32) == 0) {
-                    WcmNotifyEx(8, 0, n, 0, 0x728);
+            if ((gWcmWork->option & SCAN_ROUNDS) == SCAN_ROUNDS &&
+                (channelCount = WcmCountBits(gWcmWork->option & WCM_OPTION_CHANNELS)) != 0) {
+                scanCount = gWcmWork->scanCount;
+                if ((int)(_u32_div_f(scanCount, channelCount) >> 32) == 0) {
+                    WcmNotifyEx(WCM_NOTICE_SCAN_ROUND, WCM_RESULT_OK, scanCount, 0, 1832);
                 }
             }
-            H(0x228e) = (1 << WcmGetNextScanChannel((unsigned short)(32 -
-                OsCountZeroBits(self->mask)))) >> 1;
-            DC_InvalidateRange((void *)G(0x2288), H(0x228c));
-            G(0x2284)++;
-            result = WM_StartScanEx(WcmWmcbScanEx, (ScanParam *)((char *)gWcmWork + 0x2288));
+            /* 32 less the zeros is the channel just scanned */
+            gWcmWork->scanParam.channelList = (1 << WcmGetNextScanChannel((unsigned short)(32 -
+                OsCountZeroBits(scan->channelList)))) >> 1;
+            DC_InvalidateRange(gWcmWork->scanParam.scanBuffer,
+                gWcmWork->scanParam.scanBufferSize);
+            gWcmWork->scanCount++;
+            result = WM_StartScanEx(WcmWmcbScanEx, &gWcmWork->scanParam);
             break;
-        case 7:
+        case WCM_PHASE_SEARCH_ENDING:
             result = WM_EndScan((int)WcmWmcbEndScan);
             break;
-        case 13:
+        case WCM_PHASE_TERMINATING:
             WcmWmReset();
             return;
         }
         switch (result) {
-        case 2:
+        case WM_ERRCODE_OPERATING:
             return;
-        case 8:
-            WcmSetPhase(12);
-            WcmNotify(1, 0, 0, 0x753);
+        case WM_ERRCODE_FIFO_ERROR:
+            WcmSetPhase(WCM_PHASE_ERROR);
+            WcmNotify(WCM_RESULT_FAILED, 0, 0, 1875);
             return;
-        case 3:
+        case WM_ERRCODE_ILLEGAL_STATE:
         default:
-            WcmSetPhase(11);
-            WcmNotify(7, 0, 0, 0x75c);
+            WcmSetPhase(WCM_PHASE_FATAL);
+            WcmNotify(WCM_RESULT_FATAL, 0, 0, 1884);
             return;
         }
-    case 1:
+    case WM_ERRCODE_FAILED:
         WcmWmReset();
         return;
-    case 2:
-    case 3:
-    case 4:
+    case WM_ERRCODE_OPERATING:
+    case WM_ERRCODE_ILLEGAL_STATE:
+    case WM_ERRCODE_WM_DISABLE:
     default:
-        WcmSetPhase(11);
-        WcmNotify(7, 0, 0, 0x76d);
+        WcmSetPhase(WCM_PHASE_FATAL);
+        WcmNotify(WCM_RESULT_FATAL, 0, 0, 1901);
         return;
     }
 }

@@ -1,10 +1,10 @@
 #include "../game/ov002_effect_steps.h"
 
-extern int Ov002_DestroySlotByCardId(int, int, int, int);
+extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
 extern void Ov002_QueueSetFieldSpell(int cardId);
 
 /* Remove the opposing Field Spell, then link face-up monsters to the new source. */
-int Ov002_ResolveReplaceFieldSpell(Ov002Effect *effect, int unusedPrevious) {
+int Ov002_ResolveReplaceFieldSpell(Ov002Effect *effect, Ov002Effect *unusedPrevious) {
     int side, slot;
     Ov002Player *owner = &DUEL.players[effect->player & 1];
     int other = 1 - effect->player;

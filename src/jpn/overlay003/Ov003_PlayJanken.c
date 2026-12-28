@@ -22,9 +22,9 @@ int Ov003_PlayJanken(Janken *janken) {
         REG_DB_BG2OFS = SCROLL_X((janken->timer - SLIDE_FRAMES) * 16);
         janken->figureX += 16;
         REG_WIN0H = WINDOW_EDGE(janken->timer);
-        REG_WIN0V = 192;
+        REG_WIN0V = WINDOW_LIMITS(0, 192);
         REG_DB_WIN0H = WINDOW_EDGE(janken->timer);
-        REG_DB_WIN0V = 192;
+        REG_DB_WIN0V = WINDOW_LIMITS(0, 192);
         if (janken->timer >= SLIDE_FRAMES) {
             janken->timer = 0;
             janken->step = STEP_START;
@@ -53,12 +53,12 @@ int Ov003_PlayJanken(Janken *janken) {
         GraphicsLoad_Init(&load);
         load.file = File_Load(gOv003_PathKatiBosi, 4, 0);
         load.tileOffset = STAR_TILES;
-        load.paletteOffset = 0x80;
-        if (data_02104b60[gSharedState.player] != 0) {
+        load.paletteOffset = 4 * PALETTE_SIZE;
+        if (gSharedState_DuelWinsInMatch[gSharedState.player] != 0) {
             load.layer = LAYER_DB_BG1;
             GraphicsLoad_Run(&load);
         }
-        if (data_02104b60[1 - gSharedState.player] != 0) {
+        if (gSharedState_DuelWinsInMatch[1 - gSharedState.player] != 0) {
             load.layer = LAYER_BG1;
             GraphicsLoad_Run(&load);
             /* The file is only freed here, not when the opponent has won nothing yet. */
@@ -114,14 +114,14 @@ int Ov003_PlayJanken(Janken *janken) {
                 }
             } else {
                 /* The computer: a second try when the hands are equal, so a draw is rare. */
-                data->opponentHand = func_020a9828() % HANDS;
+                data->opponentHand = rand() % HANDS;
                 if (data->playerHand == data->opponentHand) {
-                    data->opponentHand = func_020a9828() % HANDS;
+                    data->opponentHand = rand() % HANDS;
                 }
             }
             data->result = (data->opponentHand - data->playerHand + 7) % HANDS - 1;
             data->order = data->result < 0;
-            func_0207fc00(janken->coins[SIDE_OPPONENT].coin
+            G2d_RestartCellAnimation(janken->coins[SIDE_OPPONENT].coin
                 .sprites[data->opponentHand + COIN_TURN_TO_HAND]);
         }
         janken->timer += (janken->timer < 256) * 8;
@@ -131,7 +131,7 @@ int Ov003_PlayJanken(Janken *janken) {
             janken->timer = 0;
             /* The next set of coins each time. */
             for (i = 0; i < SIDES; i++, janken = (Janken *)((char *)janken + sizeof(CoinSet))) {
-                func_0207fc00(janken->coins[0].shine.sprites[0]);
+                G2d_RestartCellAnimation(janken->coins[0].shine.sprites[0]);
             }
         }
         break;
@@ -144,7 +144,7 @@ int Ov003_PlayJanken(Janken *janken) {
             switch (data->result) {
             case 0:
                 janken->step = STEP_DRAW;
-                func_0207fc00(janken->coins[SIDE_OPPONENT].coin
+                G2d_RestartCellAnimation(janken->coins[SIDE_OPPONENT].coin
                     .sprites[data->opponentHand + COIN_TURN_BACK]);
                 break;
             case -1:
@@ -162,8 +162,8 @@ int Ov003_PlayJanken(Janken *janken) {
             janken->phase++;
         }
         if (janken->phase >= 3) {
-            func_0207fc00(janken->clock.sprites[CLOCK_DIGITS]);
-            func_0207fc00(janken->clock.sprites[CLOCK_RED_DIGITS]);
+            G2d_RestartCellAnimation(janken->clock.sprites[CLOCK_DIGITS]);
+            G2d_RestartCellAnimation(janken->clock.sprites[CLOCK_RED_DIGITS]);
             janken->step = STEP_CHOOSE_HAND;
             janken->timer = 0;
             janken->phase = 0;
@@ -179,8 +179,8 @@ int Ov003_PlayJanken(Janken *janken) {
     case STEP_ORDER_IN:
         janken->timer += janken->timer < SLIDE_FRAMES;
         if (janken->timer >= SLIDE_FRAMES) {
-            func_0207fc00(janken->clock.sprites[CLOCK_DIGITS]);
-            func_0207fc00(janken->clock.sprites[CLOCK_RED_DIGITS]);
+            G2d_RestartCellAnimation(janken->clock.sprites[CLOCK_DIGITS]);
+            G2d_RestartCellAnimation(janken->clock.sprites[CLOCK_RED_DIGITS]);
             janken->step = STEP_CHOOSE_ORDER;
             janken->timer = 0;
         }

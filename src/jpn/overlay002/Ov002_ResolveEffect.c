@@ -4,7 +4,7 @@
 extern void Ov002_RequestRandomDiscard(int player, int opposingEffect, int count);
 
 /* If the next link is Dark Deal, replace this effect with a random discard unless negated. */
-int Ov002_ResolveEffect(Ov002Effect *effect, int previous) {
+int Ov002_ResolveEffect(Ov002Effect *effect, Ov002Effect *previous) {
     Ov002EffectHandler handler;
     Ov002EffectRecord *record;
 

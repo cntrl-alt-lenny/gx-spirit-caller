@@ -1,17 +1,8 @@
 /* Chapter 39. */
-#include "game/system_work.h"
-
-extern int SysWork_GetPlace(void);
-extern int SysWork_GetDuelist(void);
-extern void SysWork_AddMapMark(int place);
-extern void SysWork_RemoveMapMark(int place);
-extern void SysWork_SetMusic(int music);
-extern void SysWork_ClearMusic(void);
-extern unsigned int StoryEvent_GetTrigger(StoryRequest *event);
+#include "game/system_calls.h"
 
 void Story_HandleChapter39(StoryRequest *event) {
     SavedSystem *system = SAVED_SYSTEM();
-    int x;
 
     if (system->unk8d8 == 0) {
         return;
@@ -19,34 +10,30 @@ void Story_HandleChapter39(StoryRequest *event) {
 
     switch (system->part) {
     case 1:
-        if (SysWork_GetPlace() != 0x66) {
+        if (SysWork_GetPlace() != PLACE_ON_MAP(MAP_DUEL_ACADEMY)) {
             return;
         }
-        event->chapterScript = 0x00270100;
-        x = *(int *)((char *)system + 0x900);
-        x |= 0x1000000;
-        *(int *)((char *)system + 0x900) = x;
+        event->chapterScript = CHAPTER_SCRIPT(39, 1, 0);
+        system->staysUp = 1;
         break;
     case 2:
-        if (StoryEvent_GetTrigger(event) != 4) {
+        if (StoryEvent_GetTrigger(event) != STORY_TRIGGER_ROOM) {
             return;
         }
-        event->chapterScript = 0x00270200;
+        event->chapterScript = CHAPTER_SCRIPT(39, 2, 0);
         SysWork_AddMapMark(2);
-        SysWork_SetMusic(0x13);
+        SysWork_SetMusic(19);
         break;
     case 3:
-        if (SysWork_GetPlace() != 0x65) {
+        if (SysWork_GetPlace() != MAP_EVENT_PLACE) {
             return;
         }
         if (SysWork_GetDuelist() != 2) {
             return;
         }
-        event->chapterScript = 0x00270300;
+        event->chapterScript = CHAPTER_SCRIPT(39, 3, 0);
         SysWork_RemoveMapMark(2);
-        x = *(int *)((char *)system + 0x900);
-        x &= ~0x1000000;
-        *(int *)((char *)system + 0x900) = x;
+        system->staysUp = 0;
         SysWork_ClearMusic();
         break;
     default:

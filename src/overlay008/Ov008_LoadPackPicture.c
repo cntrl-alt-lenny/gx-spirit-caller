@@ -12,7 +12,7 @@ void Ov008_LoadPackPicture(int row, int slot) {
     if (gSharedState.version == 0) {
         OS_SPrintf(path, gOv008_PathPackJapanese, pack);
     } else {
-        OS_SPrintf(path, data_ov008_021b2680, pack);
+        OS_SPrintf(path, gOv008_PathPack, pack);
     }
     GraphicsLoad_Init(&load);
     load.file = File_Load(path, 4, 0);

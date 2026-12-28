@@ -1,6 +1,6 @@
 #include "game/ov002_field.h"
 
-extern unsigned short data_ov002_022cb9a8[];
+extern unsigned short gOv002_AiExchangeCardPriority[];
 
 int Ov002_AiFindExchangeCard(int opponentPlayer) {
     Ov002Player *opponent = &DUEL.players[opponentPlayer & 1];
@@ -10,7 +10,7 @@ int Ov002_AiFindExchangeCard(int opponentPlayer) {
 
     for (; priority < 25; priority++) {
         for (index = 0; index < count; index++) {
-            if (data_ov002_022cb9a8[priority] == opponent->hand[index].id) {
+            if (gOv002_AiExchangeCardPriority[priority] == opponent->hand[index].id) {
                 return index;
             }
         }

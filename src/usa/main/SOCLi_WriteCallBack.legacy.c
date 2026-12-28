@@ -1,69 +1,56 @@
+#include <game/sockets.h>
 #include <nitro/os_sync.h>
 
-typedef struct {
-    char pad[0x10];
-    unsigned char *p1;
-    int n1;
-    unsigned char *p2;
-    int n2;
-} ring_0206d360_t;
-
-typedef struct Container {
-    void *head;
-    void *f04;
-} Container;
-
-extern int SOCLi_MemCpy(unsigned char *dst, int len, ring_0206d360_t *rb);
-extern int SOCLi_GetOptimumSendBufLen(int size);
-extern unsigned int CPS_SocWrite(int data, int size);
-extern void func_02070e90(int a0, int a1, int a2);
-
-int SOCLi_WriteCallBack(ring_0206d360_t *rb) {
-    char *obj = *(char **)((char *)rb + 4);
-    char *base;
-    unsigned char *buffer;
+/* Sends the command's part of the ring, then frees it and wakes the writers that wait for room.
+ * Returns the bytes sent, or SOCL_ERROR_NETWORK. */
+int SOCLi_WriteCallBack(CommandPacket *packet) {
+    Socket *socket = packet->socket;
+    SendPipe *sendPipe;
+    char *buffer;
     int total = 0;
-    int length;
-    int offset;
+    int capacity;
+    int headerSize;
     int count;
     int sent;
-    int special;
+    int stream;
 
-    base = *(char **)(obj + 0x68);
-    special = (*(signed char *)(obj + 0x73) == 0 || *(signed char *)(obj + 0x73) == 4);
-    if (!special || (*(short *)(obj + 0x70) & 4)) {
-        if (*(int *)((char *)rb + 0x28) != 0) {
-            func_02070e90(*(unsigned short *)((char *)rb + 0x24), *(unsigned short *)((char *)rb +
-                0x26), *(int *)((char *)rb + 0x28));
+    sendPipe = socket->sendPipe;
+    stream = (socket->type == SOCKET_STREAM || socket->type == SOCKET_STREAM_DIRECT);
+    if (!stream || (socket->flags & SOCKET_FLAG_CONNECTED)) {
+        if (packet->args.write.remoteAddress != 0) {
+            Cps_SetSocketEndpoints(packet->args.write.localPort, packet->args.write.remotePort,
+                                   packet->args.write.remoteAddress);
         }
-        offset = (*(signed char *)(obj + 0x73) == 0 || *(signed char *)(obj + 0x73) == 4) ? 0x36 :
-            0x2a;
-        buffer = *(unsigned char **)(obj + 0x4c) + offset;
-        if (*(signed char *)(obj + 0x73) == 0 || *(signed char *)(obj + 0x73) == 4) {
-            length = SOCLi_GetOptimumSendBufLen(*(int *)(obj + 0x48) - offset);
+        headerSize = (socket->type == SOCKET_STREAM || socket->type == SOCKET_STREAM_DIRECT)
+                         ? SOCKET_STREAM_HEADER_SIZE
+                         : SOCKET_DATAGRAM_HEADER_SIZE;
+        buffer = socket->cps.sendBuffer.data + headerSize;
+        if (socket->type == SOCKET_STREAM || socket->type == SOCKET_STREAM_DIRECT) {
+            capacity = SOCLi_GetOptimumSendBufLen(socket->cps.sendBuffer.size - headerSize);
         } else {
-            length = *(int *)(obj + 0x48) - offset;
+            capacity = socket->cps.sendBuffer.size - headerSize;
         }
         for (;;) {
-            count = SOCLi_MemCpy(buffer, length, rb);
+            count = SOCLi_MemCpy(buffer, capacity, packet);
             if (count <= 0) {
                 break;
             }
             sent = (int)CPS_SocWrite((int)buffer, count);
             if (sent <= 0) {
-                special = (*(signed char *)(obj + 0x73) == 0 || *(signed char *)(obj + 0x73) == 4);
-                if (special) {
-                    *(short *)(obj + 0x70) &= ~0xe;
+                stream = (socket->type == SOCKET_STREAM || socket->type == SOCKET_STREAM_DIRECT);
+                if (stream) {
+                    socket->flags &=
+                        ~(SOCKET_FLAG_BOUND | SOCKET_FLAG_CONNECTED | SOCKET_FLAG_SHUT_DOWN);
                 }
-                total = -76;
+                total = SOCL_ERROR_NETWORK;
                 break;
             }
             total += sent;
         }
     } else {
-        total = -76;
+        total = SOCL_ERROR_NETWORK;
     }
-    *(unsigned short *)(base + 0x102) = *(unsigned short *)((char *)rb + 0x20);
-    OS_WakeupThread((Container *)(base + 0x104));
+    sendPipe->readOffset = packet->args.write.endOffset;
+    OS_WakeupThread(&sendPipe->writers);
     return total;
 }

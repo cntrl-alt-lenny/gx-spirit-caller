@@ -25,31 +25,32 @@ typedef struct {
     u64 seed, multiplier, increment;
 } Random;
 
-extern Random data_0219ef3c;
+extern Random gCpsRandom;
 extern void *(*gCpsAlloc)(u32);
 extern Callback gCpsFree;
-extern void (*data_0219eee4)(void);
-extern int (*data_0219ef14)(void);
-extern int data_0219eedc, data_0219ef00, data_0219eef0;
-extern unsigned char *data_0219ef24;
+extern void (*gCpsNotify)(void);
+extern int (*gCpsLinkIsOnFunc)(void);
+extern int gCpsStartMode, gDhcpRequestedIpAddress, gCpsPollSleepTime;
+extern unsigned char *gCPS_ReceiveBuffer;
 /* Ring-buffer size, read offset and write offset: shared between threads and
  * declared as in put_in_buffer, which re-reads them. */
-extern volatile unsigned int data_0219ef28, data_0219eefc, data_0219eef4;
-extern unsigned short data_0219eec8, data_0219eed4;
-extern unsigned char data_0219ef2c[], data_0219eec4;
+extern volatile unsigned int gCpsReceiveBufferSize, gCpsReceiveReadOffset, gCpsReceiveWriteOffset;
+extern unsigned short gCpsMss, gCpsLastLocalPort;
+extern unsigned char gOwnMacAddress[], gCpsIpConflict;
 
-typedef struct T T;
-extern T data_0219f178, data_0219f0b8;
-extern int data_021a0700[], data_0219ff00[];
-extern int data_02101ea0;
+typedef struct OSThread OSThread;
+extern OSThread gCpsTcpipThread, gCpsMaintenanceThread;
+extern int gCpsSslRandomSeeded[], gCpsTcpipThreadStack[];
+extern int gCPS_ThreadPriority;
 extern void func_02000b60(void *unused0);
 /* Empty fallback shared by the callback slots, defined without a prototype. */
 extern void empty_func();
 extern int default_link_is_on(void);
-extern void func_02093a20(unsigned char *);
+extern void OS_GetMacAddress(unsigned char *);
 extern void tcpip(void);
 extern void CPS_RunNetworkMaintenance(void);
-extern void OS_CreateThread(T *thread, int entry, int, int *stackTop, int stackSize, int priority);
+extern void OS_CreateThread(OSThread *thread, void (*entry)(), void *arg, void *stackTop,
+        int stackSize, int priority);
 extern void OS_WakeupThreadDirect(ctx_020919d8_t *thread);
 
 static inline void initRandom(Random *r, u64 seed) {
@@ -66,9 +67,9 @@ static inline u32 randomBelow(Random *r, u32 max) {
 void CPS_Startup(Config *p) {
     func_02000b60((void *)0x02000bec);
     if (p->seed) {
-        initRandom(&data_0219ef3c, p->seed);
+        initRandom(&gCpsRandom, p->seed);
     } else {
-        initRandom(&data_0219ef3c, OS_GetTick());
+        initRandom(&gCpsRandom, OS_GetTick());
     }
     if (p->alloc && p->free) {
         gCpsAlloc = p->alloc;
@@ -77,34 +78,34 @@ void CPS_Startup(Config *p) {
         gCpsAlloc = (void *(*)(u32)) empty_func;
         gCpsFree = empty_func;
     }
-    data_0219eedc = p->mode;
+    gCpsStartMode = p->mode;
     if (p->limit) {
-        data_0219eec8 = p->limit;
+        gCpsMss = p->limit;
     } else {
-        data_0219eec8 = 0x5b4;
+        gCpsMss = 0x5b4;
     }
-    data_0219ef00 = p->c;
-    data_0219eef0 = p->d;
+    gDhcpRequestedIpAddress = p->c;
+    gCpsPollSleepTime = p->d;
     if (p->notify) {
-        data_0219eee4 = p->notify;
+        gCpsNotify = p->notify;
     } else {
-        data_0219eee4 = empty_func;
+        gCpsNotify = empty_func;
     }
     if (p->check) {
-        data_0219ef14 = p->check;
+        gCpsLinkIsOnFunc = p->check;
     } else {
-        data_0219ef14 = default_link_is_on;
+        gCpsLinkIsOnFunc = default_link_is_on;
     }
-    data_0219ef24 = p->buffer;
-    data_0219ef28 = p->size;
-    data_0219eefc = 0;
-    data_0219eef4 = 0;
-    data_0219ef3c.seed = data_0219ef3c.multiplier * data_0219ef3c.seed + data_0219ef3c.increment;
-    data_0219eed4 = (u32)(((data_0219ef3c.seed >> 32) * 0xf88) >> 32) + 0x400;
-    func_02093a20(data_0219ef2c);
-    data_0219eec4 = 0;
-    OS_CreateThread(&data_0219f178, (int)tcpip, 0, data_021a0700, 0x800, data_02101ea0);
-    OS_CreateThread(&data_0219f0b8, (int)CPS_RunNetworkMaintenance, 0, data_0219ff00, 0x800, data_02101ea0);
-    OS_WakeupThreadDirect((ctx_020919d8_t *)& data_0219f178);
-    OS_WakeupThreadDirect((ctx_020919d8_t *)& data_0219f0b8);
+    gCPS_ReceiveBuffer = p->buffer;
+    gCpsReceiveBufferSize = p->size;
+    gCpsReceiveReadOffset = 0;
+    gCpsReceiveWriteOffset = 0;
+    gCpsRandom.seed = gCpsRandom.multiplier * gCpsRandom.seed + gCpsRandom.increment;
+    gCpsLastLocalPort = (u32)(((gCpsRandom.seed >> 32) * 0xf88) >> 32) + 0x400;
+    OS_GetMacAddress(gOwnMacAddress);
+    gCpsIpConflict = 0;
+    OS_CreateThread(&gCpsTcpipThread, tcpip, 0, gCpsSslRandomSeeded, 0x800, gCPS_ThreadPriority);
+    OS_CreateThread(&gCpsMaintenanceThread, CPS_RunNetworkMaintenance, 0, gCpsTcpipThreadStack, 0x800, gCPS_ThreadPriority);
+    OS_WakeupThreadDirect((ctx_020919d8_t *)& gCpsTcpipThread);
+    OS_WakeupThreadDirect((ctx_020919d8_t *)& gCpsMaintenanceThread);
 }

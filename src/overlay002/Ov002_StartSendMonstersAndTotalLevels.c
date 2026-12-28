@@ -1,58 +1,52 @@
-#include "game/ov002_choice_ids.h"
-#include "game/ov002_duel.h"
+#include "game/ov002_effect_steps.h"
 
-typedef struct {
-    unsigned short f0;
-    unsigned short bit0:1;
-    unsigned short rest:15;
-    char pad4[4];
-    unsigned short masks[2];
-    unsigned short total;
-} Self;
-typedef struct { char pad[0x5b4]; int state; } State;
-extern State data_ov002_022ce288;
-
-extern void Ov002_ShowPrompt(int player, int text);
 extern int Ov002_GetSlotLevel(int player, int slot);
 extern void Ov002_SendSlotsWithoutSourceId(unsigned short *p, int arg1);
-extern int Ov002_EffectFitsUnmarkedSlot(void *effect, int player, int slot);
-extern int Ov002_CountSlotsWhere(void *effect, int (*test)());
-extern void Ov002_StartSlotSelection(int player, int selectionCard, int filter);
+extern int Ov002_EffectFitsUnmarkedSlot(Ov002Effect *effect, int player, int slot);
+extern int Ov002_CountSlotsWhere(void *effect, Ov002SlotTest test);
 extern int Ov002_IsTargetPicked(void);
-int Ov002_StartSendMonstersAndTotalLevels(Self *p) {
-    int slot, bit;
-    switch(data_ov002_022ce288.state) {
+
+/* The first two targets hold a mask of chosen slots per player, the third the sum of the Levels. */
+int Ov002_StartSendMonstersAndTotalLevels(Ov002Effect *effect) {
+    int player, slot;
+
+    switch (EFFECTS.startState) {
     case 0:
-        p->masks[1] = 0;
-        p->masks[0] = 0;
-        p->total = 0;
-        Ov002_ShowPrompt(p->bit0, MSG_SEND_TO_GRAVE);
-        data_ov002_022ce288.state++;
+        effect->targets[1] = 0;
+        effect->targets[0] = 0;
+        effect->targets[2] = 0;
+        Ov002_ShowPrompt(effect->player, MSG_SEND_TO_GRAVE);
+        EFFECTS.startState++;
+        /* fall through */
     case 1:
-        Ov002_StartSlotSelection(p->bit0, p->f0, (int)Ov002_EffectFitsUnmarkedSlot);
-        data_ov002_022ce288.state++;
+        Ov002_StartSlotSelection(effect->player, effect->id, (int)Ov002_EffectFitsUnmarkedSlot);
+        EFFECTS.startState++;
         return 0;
     case 2:
-        if(Ov002_IsTargetPicked()) {
-            slot = data_ov002_022cf16c.selectedPlayer;
-            bit = data_ov002_022cf16c.selectedArea + data_ov002_022cf16c.selectedIndex;
-            p->total += Ov002_GetSlotLevel(slot, bit);
-            p->masks[slot] |= 1 << bit;
-            if(Ov002_CountSlotsWhere(p, Ov002_EffectFitsUnmarkedSlot) == 0) {
-                data_ov002_022ce288.state++;
+        if (Ov002_IsTargetPicked()) {
+            player = gOv002_Duel.selectedPlayer;
+            slot = gOv002_Duel.selectedArea + gOv002_Duel.selectedIndex;
+            effect->targets[2] += Ov002_GetSlotLevel(player, slot);
+            effect->targets[player] |= 1 << slot;
+            if (Ov002_CountSlotsWhere(effect, Ov002_EffectFitsUnmarkedSlot) == 0) {
+                EFFECTS.startState++;
                 return 0;
             } else {
-                data_ov002_022ce288.state--;
+                EFFECTS.startState--;
                 return 0;
             }
         } else {
-            if(p->total == 0) { data_ov002_022ce288.state = 0; return 0; }
-            data_ov002_022ce288.state++;
+            if (effect->targets[2] == 0) {
+                EFFECTS.startState = 0;
+                return 0;
+            }
+            EFFECTS.startState++;
             return 0;
         }
     case 3:
-        Ov002_SendSlotsWithoutSourceId((unsigned short *)p, p->masks[0] | (p->masks[1] << 16));
-        data_ov002_022ce288.state++;
+        Ov002_SendSlotsWithoutSourceId((unsigned short *)effect,
+                effect->targets[0] | (effect->targets[1] << 16));
+        EFFECTS.startState++;
         return 0;
     }
     return 1;

@@ -1,15 +1,13 @@
-typedef struct {
-    char pad[0x54];
-    int (*proc)(void *archive, int command);
-    unsigned int flags;
-} T_02097238;
+#include "../game/file_system.h"
 
-void FS_SetArchiveProc(T_02097238 *p, int (*proc)(void *archive, int command), unsigned int flags) {
-    if (flags == 0) {
+/* Gives an archive its own function and the commands it gets; with no function or no commands it
+ * has neither. */
+void FS_SetArchiveProc(FSArchive *archive, FsArchiveProc *proc, unsigned int modeBits) {
+    if (modeBits == 0) {
         proc = 0;
     } else if (proc == 0) {
-        flags = 0;
+        modeBits = 0;
     }
-    p->proc = proc;
-    p->flags = flags;
+    archive->procHandler = (void *)proc;
+    archive->modeBits = modeBits;
 }

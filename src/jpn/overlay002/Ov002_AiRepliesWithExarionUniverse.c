@@ -2,7 +2,7 @@
 #include "../game/ov002_battle.h"
 
 extern void Ov002_AiGetMonsterStats(int player, int slot, int *stats);
-extern int Ov002_GetSlotAttack(int, int);
+extern int Ov002_GetSlotAttack(int a, int b);
 
 int Ov002_AiRepliesWithExarionUniverse(void) {
     int stats[AI_STAT_WORDS];

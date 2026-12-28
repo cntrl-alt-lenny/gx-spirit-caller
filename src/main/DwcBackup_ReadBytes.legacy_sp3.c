@@ -1,32 +1,34 @@
-/* DwcBackup_ReadBytes: invalidate the target buffer, run command 1 through the same
- * callback kickoff and poll loop as func_02043b70, then invalidate again. */
 #include <nitro/os_cache.h>
 #include <nitro/pxi.h>
+#include <nitro/swi.h>
 
-typedef unsigned int u32;
-extern void PXI_SetFifoRecvCallback(int slot, void *value);
-/* NOTE: DwcBackup_RunFifoTransaction.legacy_sp3.c currently defines the third parameter as
- * u32. This caller narrows it to 16 bits and only matches with the parameter
- * itself declared unsigned short; an explicit cast swaps r8 and r9. */
-extern int DwcBackup_RunFifoTransaction(u32 state, u32 a, unsigned short b, u32 c);
-extern void WaitByLoop(int count);
-extern unsigned short Callback_NVRAM(int a0, int a1, int a2);
+#define PXI_TAG_NVRAM 4
+#define BACKUP_START_READ 1
 
-int DwcBackup_ReadBytes(u32 a, u32 size, void *address) {
-    DC_InvalidateRange(address, size);
+extern void PXI_SetFifoRecvCallback(int slot, void (*value)(int, unsigned int, int));
+/* size is declared short here, unlike in the definition: the original narrows it before the call.
+ * Nothing is lost that is sent: state 1 sends only the low 16 bits. */
+extern int DwcBackup_RunFifoTransaction(unsigned int state, unsigned int address,
+                                        unsigned short size, unsigned int buffer);
+extern void Callback_NVRAM(int tag, unsigned int data, int error);
 
-    while (PXI_IsCallbackReady(4, 1) == 0) {
+/* Reads size bytes (below 0x10000) of the backup memory at source into dst, retrying until it
+ * works. Returns 1. */
+int DwcBackup_ReadBytes(unsigned int source, unsigned int size, void *dst) {
+    DC_InvalidateRange(dst, size);
+
+    while (PXI_IsCallbackReady(PXI_TAG_NVRAM, 1) == 0) {
     }
 
-    PXI_SetFifoRecvCallback(4, (void *)Callback_NVRAM);
+    PXI_SetFifoRecvCallback(PXI_TAG_NVRAM, Callback_NVRAM);
 
     for (;;) {
-        if (DwcBackup_RunFifoTransaction(1, a, size, (u32)address) == 1) {
+        if (DwcBackup_RunFifoTransaction(BACKUP_START_READ, source, size, (unsigned int)dst) == 1) {
             break;
         }
         WaitByLoop(0x40000);
     }
 
-    DC_InvalidateRange(address, size);
+    DC_InvalidateRange(dst, size);
     return 1;
 }

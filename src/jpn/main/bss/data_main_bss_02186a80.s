@@ -2,29 +2,29 @@
 
         .bss
 
-        .global data_02186a80
-data_02186a80:
+        .global gObject3dSampledTransform
+gObject3dSampledTransform:
         .space 0x68
-        .global data_02186ae8
-data_02186ae8:
+        .global gObject3dNodeVectorMatrices
+gObject3dNodeVectorMatrices:
         .space 0x1800
-        .global data_021882e8
-data_021882e8:
+        .global gObject3dNodeMatrices
+gObject3dNodeMatrices:
         .space 0x1800
-        .global data_02189ae8
-data_02189ae8:
+        .global gObject3d_IncomingNodeMatrices
+gObject3d_IncomingNodeMatrices:
         .space 0x1800
-        .global data_0218b2e8
-data_0218b2e8:
+        .global gObject3dSavedPositionMatrices
+gObject3dSavedPositionMatrices:
         .space 0x1800
-        .global data_0218cae8
-data_0218cae8:
+        .global gTextureVram
+gTextureVram:
         .space 0x1000
         .global data_0218dae8
 data_0218dae8:
         .space 0x940
-        .global data_0218e428
-data_0218e428:
+        .global gTextureVram_Uploads
+gTextureVram_Uploads:
         .space 0x17c0
         .global data_0218fbe8
 data_0218fbe8:

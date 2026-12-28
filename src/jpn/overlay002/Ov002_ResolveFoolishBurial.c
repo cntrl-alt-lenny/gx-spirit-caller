@@ -3,18 +3,19 @@
 struct Card { unsigned short id; unsigned short side : 1; unsigned short rest : 15; };
 struct State { char pad[0x5a8]; int mode; };
 struct Packed { unsigned int low : 13; unsigned int flag : 1; unsigned int middle : 8; unsigned int index : 8; unsigned int high : 2; };
-extern struct State data_ov002_022ce1a8;
+extern struct State gOv002_Chain;
 extern void Ov002_ShowPrompt(int player, int text);
 extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
-extern int *Ov002_GetChosenListCard(void);
+struct Ov002CardWord;
+extern struct Ov002CardWord *Ov002_GetChosenListCard(void);
 extern void Ov002_QueueRemoveFromPlayOrSendToGrave(int player, int copy, int arg2);
 extern void Ov002_QueueDeckShuffle(int player);
-extern void Ov002_RecordEvent(int event, int details);
+extern void Ov002_RecordEvent(int event, unsigned int details);
 extern int Ov002_ListCards(int player, int card, int filter);
-extern void func_ov002_0226af64(int player);
+extern void Ov002_RequestShowOtherDeck(int player);
 int Ov002_ResolveFoolishBurial(struct Card *c) {
     struct Packed *p;
-    switch (data_ov002_022ce1a8.mode) {
+    switch (gOv002_Chain.mode) {
     case 0x80:
         if (Ov002_ListCards(c->side, c->id, 0) == 0) {
             Ov002_ShowPrompt(c->side, MSG_NO_DECK_TARGET);
@@ -28,7 +29,7 @@ int Ov002_ResolveFoolishBurial(struct Card *c) {
         Ov002_QueueRemoveFromPlayOrSendToGrave(c->side, ((struct Packed *)Ov002_GetChosenListCard())->index * 2 + p->flag, 0);
         return 0x7d;
     case 0x7e:
-        func_ov002_0226af64(1 - c->side);
+        Ov002_RequestShowOtherDeck(1 - c->side);
         return 0x7d;
     case 0x7d:
         Ov002_QueueDeckShuffle(c->side);

@@ -1,159 +1,136 @@
 #include <nitro/gx.h>
 #include <nitro/mi.h>
 
-typedef unsigned int u32;
-typedef unsigned short u16;
-typedef struct {
-    int x, y, z;
-} Vec;
+#include "game/script_objects.h"
 
-typedef struct {
-    Vec v;
-    short id;
-    signed char mode;
-    unsigned char active : 1;
-} State;
+extern int GX_DisableBankForLCDC(void);
 
-typedef struct {
-    u32 *pc;
-    int timer;
-    char pad[0x60];
-    Vec a, b, c, d;
-    State sa, sb, sc;
-    short c8, ca;
-    u16 cc;
-    unsigned short b0 : 1;
-    unsigned short b1 : 1;
-} Obj;
-struct F02023f4c {
-    char pad[0xca];
-    signed short fca;
-    unsigned short fcc;
+enum {
+    CAMERA_SET_UP_DISPLAY = 0x20,
+    CAMERA_DEFAULT_VIEW,
+    CAMERA_SET_EYE,
+    CAMERA_MOVE_EYE,
+    CAMERA_SET_TARGET,
+    CAMERA_MOVE_TARGET,
+    CAMERA_SHAKE,
+    CAMERA_SET_PLANES,          /* 1, camera active: turn BG0 on; else turn off all planes but BG0 */
+    CAMERA_SET_PRIORITY,
+    CAMERA_SET_CLEAR_COLOUR
 };
-extern void Screen_Reset(void);
-extern int ScriptObject_RunCommand(char *object);
-extern int ScriptObject_ReadOperand(void *object, int mode, int operand);
-extern int Script_RunMotionCommand(char *script, State *state, Vec *out);
-extern int Script_UpdateMotion(char *base, State *state, Vec *out);
-extern int Script_UpdateCameraPlanes(Obj *object);
-extern int Script_SetCameraLayerPriority(char *object);
-extern int Script_SetClearColour(struct F02023f4c *self);
-extern int func_0208cc90(void);
 
-int Script_UpdateCamera(Obj *o) {
-    u32 *start = o->pc;
+/* The value of an operand, read as the current command says. */
+#define OPERAND(half) \
+    ScriptObject_ReadOperand(&camera->state, OPERAND_MODE(*camera->state.pc), (u16)(half))
+
+int Script_UpdateCamera(ScriptCamera *camera) {
+    u32 *start = camera->state.pc;
     int stop = 0;
-    while (!stop && !ScriptObject_RunCommand((char *)o)) {
-        switch (*o->pc >> 24) {
-        case 0x20:
+
+    while (!stop && !ScriptObject_RunCommand(&camera->state)) {
+        switch (COMMAND(*camera->state.pc)) {
+        case CAMERA_SET_UP_DISPLAY:
             Screen_Reset();
-            GX_SetBankForLCDC(0x1ff);
-            MIi_CpuClearFast(0, 0x6800000, 0xa4000);
-            func_0208cc90();
-            GX_SetBankForBG(0x60);
-            GX_SetBankForTex(3);
-            GX_SetBankForTexPltt(0x10);
-            GX_SetBankForSubBG(4);
-            GX_SetBankForSubOBJ(8);
-            GX_SetBankForSubBGExtPltt(0x80);
-            GX_SetBankForSubOBJExtPltt(0x100);
+            GX_SetBankForLCDC(VRAM_ALL_BANKS);
+            MIi_CpuClearFast(0, ALL_VRAM, ALL_VRAM_SIZE);
+            GX_DisableBankForLCDC();
+            GX_SetBankForBG(VRAM_F | VRAM_G);
+            GX_SetBankForTex(VRAM_A | VRAM_B);
+            GX_SetBankForTexPltt(VRAM_E);
+            GX_SetBankForSubBG(VRAM_C);
+            GX_SetBankForSubOBJ(VRAM_D);
+            GX_SetBankForSubBGExtPltt(VRAM_H);
+            GX_SetBankForSubOBJExtPltt(VRAM_I);
             GX_SetGraphicsMode(1, 0, 1);
             GXS_SetGraphicsMode(0);
-            o->pc++;
+            camera->state.pc++;
             break;
-        case 0x21:
-            o->a.x = 0;
-            o->a.y = 0x1000;
-            o->a.z = 0x1000;
-            o->b.x = 0;
-            o->b.y = 0;
-            o->b.z = 0;
-            o->c.x = 0;
-            o->c.y = 0x1000;
-            o->c.z = 0;
-            o->pc++;
+        case CAMERA_DEFAULT_VIEW:
+            camera->eye.x = 0;
+            camera->eye.y = 0x1000;
+            camera->eye.z = 0x1000;
+            camera->target.x = 0;
+            camera->target.y = 0;
+            camera->target.z = 0;
+            camera->up.x = 0;
+            camera->up.y = 0x1000;
+            camera->up.z = 0;
+            camera->state.pc++;
             break;
-            case 0x22: {
-                Vec *a = &o->a;
+        case CAMERA_SET_EYE: {
+            ScriptVec *eye = &camera->eye;
 
-                a->x = (short)ScriptObject_ReadOperand(o, ((*o->pc >> 16) & 255), (u16)o->pc[1]) <<
-                    4;
-                a->y = (short)ScriptObject_ReadOperand(o, ((*o->pc >> 16) & 255), (u16)(o->pc[1] >>
-                    16)) << 4;
-                a->z = (short)ScriptObject_ReadOperand(o, ((*o->pc >> 16) & 255), (u16)o->pc[2]) <<
-                    4;
-                o->sa.v = *a;
-                o->pc += 3;
-                break;
-            }
-        case 0x23:
-            if (Script_RunMotionCommand((char *)o, &o->sa, &o->a)) {
-                stop = 1;
-            }
+            eye->x = (short)OPERAND(camera->state.pc[1]) << 4;
+            eye->y = (short)OPERAND(camera->state.pc[1] >> 16) << 4;
+            eye->z = (short)OPERAND(camera->state.pc[2]) << 4;
+            camera->eyeMotion.from = *eye;
+            camera->state.pc += 3;
             break;
-            case 0x24: {
-                Vec *b = &o->b;
-
-                b->x = (short)ScriptObject_ReadOperand(o, ((*o->pc >> 16) & 255), (u16)o->pc[1]) <<
-                    4;
-                b->y = (short)ScriptObject_ReadOperand(o, ((*o->pc >> 16) & 255), (u16)(o->pc[1] >>
-                    16)) << 4;
-                b->z = (short)ScriptObject_ReadOperand(o, ((*o->pc >> 16) & 255), (u16)o->pc[2]) <<
-                    4;
-                o->sb.v = *b;
-                o->pc += 3;
-                break;
-            }
-        case 0x25:
-            if (Script_RunMotionCommand((char *)o, &o->sb, &o->b)) {
-                stop = 1;
-            }
-            break;
-        case 0x26:
-            o->sc.mode = 1;
-            if (Script_RunMotionCommand((char *)o, &o->sc, &o->d)) {
-                stop = 1;
-            }
-            break;
-        case 0x27:
-            o->b1 = (u16)ScriptObject_ReadOperand(o, ((*o->pc >> 16) & 255), (u16) * o->pc);
-            Script_UpdateCameraPlanes(o);
-            o->pc++;
-            break;
-        case 0x28:
-            o->c8 = ScriptObject_ReadOperand(o, ((*o->pc >> 16) & 255), (u16) * o->pc);
-            Script_SetCameraLayerPriority((char *)o);
-            o->pc++;
-            break;
-            case 0x29: {
-                int a, b, c, d;
-
-                a = ScriptObject_ReadOperand(o, ((*o->pc >> 16) & 255), (u16)o->pc[1]);
-                b = ScriptObject_ReadOperand(o, ((*o->pc >> 16) & 255), (u16)(o->pc[1] >> 16));
-                c = ScriptObject_ReadOperand(o, ((*o->pc >> 16) & 255), (u16)o->pc[2]);
-                d = ScriptObject_ReadOperand(o, ((*o->pc >> 16) & 255), (u16)(o->pc[2] >> 16));
-                o->ca = a;
-                o->cc = b | (c << 5) | (d << 10);
-                Script_SetClearColour((struct F02023f4c *)o);
-                o->pc += 3;
-                break;
-            }
         }
-        if (o->pc != start) {
-            o->timer = 0;
+        case CAMERA_MOVE_EYE:
+            if (Script_RunMotionCommand(&camera->state, &camera->eyeMotion, &camera->eye)) {
+                stop = 1;
+            }
+            break;
+        case CAMERA_SET_TARGET: {
+            ScriptVec *target = &camera->target;
+
+            target->x = (short)OPERAND(camera->state.pc[1]) << 4;
+            target->y = (short)OPERAND(camera->state.pc[1] >> 16) << 4;
+            target->z = (short)OPERAND(camera->state.pc[2]) << 4;
+            camera->targetMotion.from = *target;
+            camera->state.pc += 3;
+            break;
+        }
+        case CAMERA_MOVE_TARGET:
+            if (Script_RunMotionCommand(&camera->state, &camera->targetMotion, &camera->target)) {
+                stop = 1;
+            }
+            break;
+        case CAMERA_SHAKE:
+            camera->shakeMotion.kind = MOTION_SHAKE;
+            if (Script_RunMotionCommand(&camera->state, &camera->shakeMotion, &camera->shake)) {
+                stop = 1;
+            }
+            break;
+        case CAMERA_SET_PLANES:
+            camera->visible = (u16)OPERAND(*camera->state.pc);
+            Script_UpdateCameraPlanes(camera);
+            camera->state.pc++;
+            break;
+        case CAMERA_SET_PRIORITY:
+            camera->priority = OPERAND(*camera->state.pc);
+            Script_SetCameraLayerPriority(camera);
+            camera->state.pc++;
+            break;
+        case CAMERA_SET_CLEAR_COLOUR: {
+            int alpha, red, green, blue;
+
+            alpha = OPERAND(camera->state.pc[1]);
+            red = OPERAND(camera->state.pc[1] >> 16);
+            green = OPERAND(camera->state.pc[2]);
+            blue = OPERAND(camera->state.pc[2] >> 16);
+            camera->clearAlpha = alpha;
+            camera->clearColour = red | (green << 5) | (blue << 10);
+            Script_SetClearColour(camera);
+            camera->state.pc += 3;
+            break;
+        }
+        }
+        if (camera->state.pc != start) {
+            camera->state.timer = 0;
         }
     }
-    if (o->b0) {
-        if (o->sa.active) {
-            Script_UpdateMotion((char *)o, &o->sa, &o->a);
+    if (camera->active) {
+        if (camera->eyeMotion.active) {
+            Script_UpdateMotion(&camera->state, &camera->eyeMotion, &camera->eye);
         }
-        if (o->sb.active) {
-            Script_UpdateMotion((char *)o, &o->sb, &o->b);
+        if (camera->targetMotion.active) {
+            Script_UpdateMotion(&camera->state, &camera->targetMotion, &camera->target);
         }
-        if (o->sc.active) {
-            Script_UpdateMotion((char *)o, &o->sc, &o->d);
+        if (camera->shakeMotion.active) {
+            Script_UpdateMotion(&camera->state, &camera->shakeMotion, &camera->shake);
         }
     }
-    o->timer++;
+    camera->state.timer++;
     return 1;
 }

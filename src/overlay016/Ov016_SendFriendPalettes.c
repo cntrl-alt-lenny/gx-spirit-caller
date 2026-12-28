@@ -31,7 +31,7 @@ void Ov016_SendFriendPalettes(void) {
             GX_BeginLoadOBJExtPltt();
             GX_LoadOBJExtPltt(gOv016_FriendPalettes[i] + NCLR_COLOURS, palette << 9,
                 EXTENDED_PALETTE_SIZE);
-            func_0208f38c();
+            Vram_EndSpritePaletteLoad();
             Task_InvokeLocked(gOv016_FriendPalettes[i]);
             gOv016_FriendPalettes[i] = 0;
         }

@@ -1,6 +1,6 @@
 #include "../game/ov002_effects.h"
 
-int func_ov002_021b3354(int sourcePlayer, int sourceSlot, int player, int targetSlot) {
+int Ov002_HasDisablingLinkFromSlot(int sourcePlayer, int sourceSlot, int player, int targetSlot) {
     u16 index;
 
     index = SLOT(player, targetSlot).chain;

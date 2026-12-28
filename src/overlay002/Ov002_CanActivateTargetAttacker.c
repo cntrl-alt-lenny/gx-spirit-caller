@@ -16,5 +16,5 @@ int Ov002_CanActivateTargetAttacker(Ov002Effect *effect) {
     if (attacker != (1 - player)) {
         return 0;
     }
-    return func_ov002_021c1ef0(effect, attacker, BATTLE.slot) != 0;
+    return Ov002_CanTargetSlot(effect, attacker, BATTLE.slot) != 0;
 }

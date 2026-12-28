@@ -8,12 +8,13 @@ struct node {
  struct Info info;
 };
 
-int Ov002_CanActivateBlackHornOfHeaven(struct node *self, int arg1) {
+struct Ov002Effect;
+int Ov002_CanActivateBlackHornOfHeaven(struct node *self, struct Ov002Effect *arg1) {
  if (arg1) return 0;
  if (self->category == 0x21) {
   int player = self->info.player;
   if ((player ^ self->info.flip) == self->owner) return 0;
-  return data_ov002_022cf16c.players[player & 1].slots[self->info.slot].card.id != 0;
+  return gOv002_Duel.players[player & 1].slots[self->info.slot].card.id != 0;
  }
  return 0;
 }

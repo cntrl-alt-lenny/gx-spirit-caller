@@ -1,36 +1,30 @@
-/* rcv_finished: double-buffer round-trip copy + validate, twice.
- * Same ctx/callback family as send_change_cipher_spec_and_finished.legacy.c (identical
- * 0x3a4/0x3fc/0x58 and 0x2ec/0x348/0x5c copy shapes).
- */
-
+/* Checks the peer's Finished message: the MD5 digest, then the SHA-1 digest. Returns the new
+ * state. */
 #include <runtime/string.h>
 
-extern void func_02094688(void *dst, void *src, int n);
-extern void finished_md5(void *ctx, void *p, int zero);
-extern void finished_sha1(void *self, void *output, int zero);
+#include "game/cps.h"
 
-int rcv_finished(void *param0, void *param1) {
-    char *ctx = (char *)param0;
-    char local[0x14];
+int rcv_finished(CpsSsl *ssl, u8 *digests) {
+    u8 local[CPS_SHA1_SIZE];
 
-    func_02094688(ctx + 0x3a4, ctx + 0x3fc, 0x58);
-    finished_md5(param0, local, 1);
-    func_02094688(ctx + 0x3fc, ctx + 0x3a4, 0x58);
+    func_02094688(&ssl->handshakeMd5, &ssl->md5, sizeof(CpsMd5));
+    finished_md5((char *)ssl, (char *)local, 1);
+    func_02094688(&ssl->md5, &ssl->handshakeMd5, sizeof(CpsMd5));
 
-    if (memcmp(param1, local, 0x10) != 0) {
-        ctx[0x455] = 9;
-        return 9;
+    if (memcmp(digests, local, CPS_MD5_SIZE) != 0) {
+        ssl->state = CPS_SSL_FAILED;
+        return CPS_SSL_FAILED;
     }
 
-    func_02094688(ctx + 0x2ec, ctx + 0x348, 0x5c);
-    finished_sha1(param0, local, 1);
-    func_02094688(ctx + 0x348, ctx + 0x2ec, 0x5c);
+    func_02094688(&ssl->handshakeSha1, &ssl->sha1, sizeof(CpsSha1));
+    finished_sha1(ssl, local, 1);
+    func_02094688(&ssl->sha1, &ssl->handshakeSha1, sizeof(CpsSha1));
 
-    if (memcmp((char *)param1 + 0x10, local, 0x14) != 0) {
-        ctx[0x455] = 9;
-        return 9;
+    if (memcmp(digests + CPS_MD5_SIZE, local, CPS_SHA1_SIZE) != 0) {
+        ssl->state = CPS_SSL_FAILED;
+        return CPS_SSL_FAILED;
     }
 
-    ctx[0x455] = 6;
-    return 6;
+    ssl->state = CPS_SSL_FINISHED;
+    return CPS_SSL_FINISHED;
 }

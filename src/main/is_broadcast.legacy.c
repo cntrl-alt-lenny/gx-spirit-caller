@@ -1,13 +1,13 @@
 /* is_broadcast(arg): r = 0; if (ip_islocal()) {
- *   inv = ~data_0219eee8; if ((inv & arg) == inv) r = 1; } return r. */
-extern int data_0219eee8;
-extern int ip_islocal(int ip);
+ *   inv = ~gSubnetMask; if ((inv & arg) == inv) r = 1; } return r. */
+extern int gSubnetMask;
+extern int ip_islocal(unsigned int ip);
 
 int is_broadcast(int address) {
     int r = 0;
 
     if (ip_islocal(address) != 0) {
-        int inv = ~data_0219eee8;
+        int inv = ~gSubnetMask;
 
         if ((inv & address) == inv) {
             r = 1;

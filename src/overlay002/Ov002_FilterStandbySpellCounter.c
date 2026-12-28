@@ -1,7 +1,7 @@
 #include "game/ov002_turn.h"
 #include "game/ov002_battle.h"
 
-extern int func_ov002_021b9e00(int, int);
+extern int func_ov002_021b9e00(int arg0, int arg1);
 
 int Ov002_FilterStandbySpellCounter(int player, int area, int index) {
     int slot = area + index;

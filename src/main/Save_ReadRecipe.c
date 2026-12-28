@@ -17,7 +17,7 @@ int Save_ReadRecipe(int slot, NamedDeck *recipe) {
         lock = OS_GetLockID();
         if (lock != -3) {
             address = RECIPE_ADDRESS(slot);
-            func_0209bfe4((u16)lock);
+            Cartridge_LockBackup((u16)lock);
             DC_FlushRange(header, 8);
             DC_FlushRange(recipe, sizeof(NamedDeck));
             gSaveState.error |= !readSaveData(address, header, 8);
@@ -34,7 +34,7 @@ int Save_ReadRecipe(int slot, NamedDeck *recipe) {
                     }
                 }
             }
-            func_0209bfd4(lock & 0xffff);
+            Cartridge_UnlockBackup(lock & 0xffff);
             OS_ReleaseLockID((u32)lock << 16 >> 16);
         }
     }

@@ -1,14 +1,12 @@
 #include "../game/ov002_animation.h"
+#include "../game/script_player.h"
 
-typedef struct { int key; int val; int pad; } Ent;
-typedef struct { char pad0[0x14]; int n; Ent ents[1]; } Obj;
-extern char data_ov002_022d1330[];
+extern char gOv002_BoardView[];
 extern void *Ov002_FetchBoardCardEntry(char *board, int player, int area, int index);
 extern int Ov002_GetDuelEffectPosition(Ov002Animation *effects, int player, int area, int index,
         int *out);
-extern void *Script_FindObject(Obj *script, int type, int index);
-extern void ScriptObject_SetValue(void *object, int index, int value);
-extern int Sound_PlayEffect(int sound, int slot, int value, int flags);
+struct SoundEntry;
+extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 
 static inline int contains(Ov002SpriteEffect *p) {
     int i;
@@ -24,8 +22,8 @@ static inline int contains(Ov002SpriteEffect *p) {
 int Ov002_UpdateSlotLinkEffect(Ov002Animation *self) {
     switch (self->step) {
     case 0: {
-        Ov002SpriteEffect *array = data_ov002_022d281c;
-        char *base = data_ov002_022d1330;
+        Ov002SpriteEffect *array = gOv002_SpriteEffects;
+        char *base = gOv002_BoardView;
         Ov002BoardCard *entry;
         int end[3];
         int start[3];
@@ -61,7 +59,7 @@ int Ov002_UpdateSlotLinkEffect(Ov002Animation *self) {
         break;
     }
     case 1: {
-        Ov002SpriteEffect *array = data_ov002_022d281c;
+        Ov002SpriteEffect *array = gOv002_SpriteEffects;
         if (self->timer == 60) {
             Sound_PlayEffect(0x3c, -1, 0, 1);
         }

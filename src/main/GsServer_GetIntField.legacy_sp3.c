@@ -1,26 +1,25 @@
-#include <nitro/types.h>
+#include <runtime/stdio.h>
 #include <runtime/string_compare.h>
 
-typedef struct {
-    char _pad_18[0x18];
-    void *field_18;
-} Obj02068ab4;
-extern int func_02068578(void *p);
-extern int GsServer_GetStringField(Obj02068ab4 *self, int b, int c);
-extern int atol(int text);
-extern u8 data_02101d60[];
-extern const unsigned short data_020c3754[];
+#include "game/server_browser.h"
 
-int GsServer_GetIntField(Obj02068ab4 *self, const u8 *name, int fallback)
-{
-    int result;
+extern unsigned int gGsServerPingKey[2];              /* "ping" */
+extern const unsigned short gCharClasses[];        /* what each ASCII character is */
+
+/* The value of a key as a number. `fallback` if the server has no such key, or if its value does
+ * not start with a digit. The name "ping" gives the server's ping. */
+int GsServer_GetIntField(GsServer *server, const unsigned char *name, int fallback) {
+    const char *value;
     int c;
-    if (strcmp(name, data_02101d60) == 0) {
-        return func_02068578(self);
+
+    if (strcmp(name, (const unsigned char *)gGsServerPingKey) == 0) {
+        return GsServer_GetPing(server);
     }
-    result = GsServer_GetStringField(self, (int)name, 0);
-    if (result == 0 || (c = *(const u8 *)result, !(c < 0 || c >= 0x80 ? 0 : data_020c3754[c] & 8))) {
+    value = GsServer_GetStringField(server, (const char *)name, 0);
+    if (value == 0
+        || (c = *(const unsigned char *)value,
+            !(c < 0 || c >= 0x80 ? 0 : gCharClasses[c] & 8))) {
         return fallback;
     }
-    return atol(result);
+    return atol(value);
 }

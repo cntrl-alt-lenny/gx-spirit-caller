@@ -1,38 +1,20 @@
-typedef unsigned int u32;
-typedef unsigned short u16;
-typedef signed int s32;
+#include "../game/ov002_field.h"
 
-typedef struct {
-    u32 id : 13;
-    u32 rest : 19;
-} Entry;
+extern int Card_IsMonster(int id);
 
-extern char data_ov002_022cf08c[];
-extern char data_ov002_022cf0a8[];
-extern u32 Card_IsMonster(u32 id);
-
-s32 Ov002_CountRemovedMonstersExceptValue80(u32 a)
-{
+/* Monsters among the player's removed cards whose removedValues low byte is not 0x80. */
+int Ov002_CountRemovedMonstersExceptValue80(int player) {
     u32 i;
-    s32 n;
-    u32 off = (a & 1) * 0x868;
-    Entry *p;
-    char *base;
+    int count = 0;
 
-    n = 0;
-    i = 0;
-    if (i < *(u32 *)(data_ov002_022cf0a8 + off)) {
-        base = data_ov002_022cf08c + off;
-        p = (Entry *)(base + 0x5d0);
-        do {
-            u32 t = ((u16 *)base)[i + 0x3c4] & 0xff;
-            if (t == 0x40 || t != 0x80) {
-                if (Card_IsMonster(p->id) != 0) {
-                    n++;
-                }
+    for (i = 0; i < DUEL.players[player & 1].removedCount; i++) {
+        u32 value = DUEL.players[player & 1].removedValues[i] & 0xff;
+
+        if (value == 0x40 || value != 0x80) {
+            if (Card_IsMonster(DUEL.players[player & 1].removed[i].id) != 0) {
+                count++;
             }
-            p++;
-        } while (++i < *(u32 *)(base + 0x1c));
+        }
     }
-    return n;
+    return count;
 }

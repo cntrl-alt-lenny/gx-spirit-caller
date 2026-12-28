@@ -12,7 +12,7 @@ typedef struct Range {
     unsigned size;
     unsigned extra;
 } Range;
-extern Callback *data_021aa3a0;
+extern Callback *gGlobalDestructorChain;
 
 void FS_EndOverlay(Range *range) {
     for (;;) {
@@ -25,7 +25,7 @@ void FS_EndOverlay(Range *range) {
         tail = 0;
         unsigned irq = OS_DisableIrq();
         Callback *prev;
-        Callback *first = data_021aa3a0;
+        Callback *first = gGlobalDestructorChain;
 
         prev = 0;
         Callback *node = first;
@@ -44,7 +44,7 @@ void FS_EndOverlay(Range *range) {
                     head = node;
                 }
                 if (first == node) {
-                    data_021aa3a0 = next;
+                    gGlobalDestructorChain = next;
                     first = next;
                 }
                 node->next = 0;

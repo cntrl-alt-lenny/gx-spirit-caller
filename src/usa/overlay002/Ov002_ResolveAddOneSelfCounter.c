@@ -1,6 +1,6 @@
 #include "../game/ov002_effect_steps.h"
 
-extern void func_ov002_021d90f0(int, int, int);
+extern void func_ov002_021d90f0(int a, int b, int c);
 
 int Ov002_ResolveAddOneSelfCounter(Ov002Effect *effect) {
     int player = effect->player;

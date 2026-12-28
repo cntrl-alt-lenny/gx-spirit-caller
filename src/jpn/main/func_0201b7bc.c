@@ -1,9 +1,12 @@
-extern char *GetSystemWork(void);
+#include "../game/system_work.h"
 
+/* Called when the map and the room start: forgets the next scene and the place. A script that starts
+ * after it can ask for a scene again. */
 void func_0201b7bc(void) {
-    char *state = GetSystemWork();
-    *(int *)(state + 0x814) = 0;
-    *(int *)(state + 0x8d4) &= ~0xff0000;
-    *(int *)(state + 0x900) &= ~0x180000;
-    *(int *)(state + 0x900) &= ~0x200000;
+    SavedSystem *system = SAVED_SYSTEM();
+
+    system->event.nextScene = 0;
+    system->place = 0;
+    system->unk900_19 = 0;
+    system->unk900_21 = 0;
 }

@@ -1,7 +1,7 @@
 #include <nitro/os_cache.h>
 
-extern void func_020952d0(void);
-extern void func_020952e4(void);
+extern void Snd_UnlockMutex(void);
+extern void Snd_LockMutex(void);
 
 typedef struct Node {
     int f0;
@@ -26,7 +26,7 @@ void SND_DestroyBank(Obj *o) {
     Node *head;
     Node *n;
 
-    func_020952e4();
+    Snd_LockMutex();
     slot = &o->slot[0];
     for (i = 0; i < 4; i++, slot++) {
         head = o->slot[i].head;
@@ -51,5 +51,5 @@ void SND_DestroyBank(Obj *o) {
             }
         }
     }
-    func_020952d0();
+    Snd_UnlockMutex();
 }

@@ -19,8 +19,8 @@ typedef struct {
 extern void GX_BeginLoadBGExtPltt(void);
 extern void GX_LoadBGExtPltt(const void *src, int offset, int size);
 extern void GX_EndLoadBGExtPltt(void);
-extern void func_0208f368(void);
-extern void func_0208f2a8(void);
+extern void Vram_BeginSubBgPaletteLoad(void);
+extern void Vram_EndSubBgPaletteLoad(void);
 
 int Script_UploadBackgroundPalette(Obj *object, void *colours, int offset, int size) {
     int extended;
@@ -52,9 +52,9 @@ int Script_UploadBackgroundPalette(Obj *object, void *colours, int offset, int s
     case 6:
     case 7:
         if (extended) {
-            func_0208f368();
+            Vram_BeginSubBgPaletteLoad();
             GXS_LoadBGExtPltt(colours, offset, size);
-            func_0208f2a8();
+            Vram_EndSubBgPaletteLoad();
         } else {
             GXS_LoadBGPltt(colours, offset, size);
         }

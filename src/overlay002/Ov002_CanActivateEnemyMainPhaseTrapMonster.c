@@ -1,17 +1,16 @@
-/* Ov002_CanActivateEnemyMainPhaseTrapMonster: 2-bit tag at arg0+2 selects between a D016C-state
- * gated forward to Ov002_CanActivateSummonTrapMonster, or a direct Ov002_IsTrapMonster query. */
-#include "ov002_core.h"
-typedef unsigned short u16;
-struct S0220daa0F2 { u16 bit0 : 1; u16 f1_5 : 5; u16 pad6 : 6; u16 tag2 : 2; u16 pad14 : 2; };
-struct S0220daa0 { short pad0; struct S0220daa0F2 f2; };
-extern int Ov002_CanActivateSummonTrapMonster(void *effect, int arg1);
-extern int Ov002_IsTrapMonster(int player, int idx);
+#include "game/ov002_effect_steps.h"
+#include "game/ov002_turn.h"
 
-int Ov002_CanActivateEnemyMainPhaseTrapMonster(struct S0220daa0 *arg0, int arg1) {
-    if (arg0->f2.tag2 == 0) {
-        if (D016C->f_cec != 1 - arg0->f2.bit0) return 0;
-        if (D016C->f_cf8 != 2 && D016C->f_cf8 != 4) return 0;
-        return Ov002_CanActivateSummonTrapMonster(arg0, arg1);
+extern int Ov002_CanActivateSummonTrapMonster(Ov002Effect *effect, Ov002Effect *unusedContext);
+extern int Ov002_IsTrapMonster(int player, int slot);
+
+/* Category 0: only in the opponent's Main Phase, if the trap monster can be summoned. Other
+ * categories: the source slot must hold a trap monster. */
+int Ov002_CanActivateEnemyMainPhaseTrapMonster(Ov002Effect *effect, Ov002Effect *context) {
+    if (effect->category == 0) {
+        if (TURN.turnPlayer != 1 - effect->player) return 0;
+        if (TURN.phase != MAIN_PHASE_1 && TURN.phase != MAIN_PHASE_2) return 0;
+        return Ov002_CanActivateSummonTrapMonster(effect, context);
     }
-    return Ov002_IsTrapMonster(arg0->f2.bit0, arg0->f2.f1_5) != 0;
+    return Ov002_IsTrapMonster(effect->player, effect->slot) != 0;
 }

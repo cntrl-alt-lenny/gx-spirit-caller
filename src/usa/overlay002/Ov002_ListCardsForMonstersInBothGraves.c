@@ -1,54 +1,29 @@
-#include "game/ov002_areas.h"
+#include "../game/ov002_effect_steps.h"
 
-extern char data_ov002_022cf0a0[];
 extern int Card_IsMonster(int id);
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 
-typedef struct {
-    unsigned int id : 13;
-    unsigned int rest : 19;
-} Ent;
+/* The opponent's graveyard comes first. */
+void Ov002_ListCardsForMonstersInBothGraves(int player, int unusedEffectId, int unusedFilter) {
+    u32 i;
+    Ov002CardWord *card;
+    Ov002Player *owner;
+    int opponent = 1 - player;
 
-typedef struct {
-    char pad0[0x14];
-    unsigned int count;
-    char pad1[0x418 - 0x18];
-    Ent ents[1];
-    char pad2[0x868 - 0x41c];
-} Side;
-
-extern Side data_ov002_022cf08c[];
-
-void Ov002_ListCardsForMonstersInBothGraves(int arg0, int unused1, int unused2) {
-    unsigned int i = 0;
-    Ent *p;
-    Side *s;
-    Ent *q;
-    Side *t;
-    unsigned int j;
-    int other = 1 - arg0;
-
-    if (i < *(unsigned int *)(data_ov002_022cf0a0 + 0x868 * (other & 1))) {
-        s = (Side *)((char *)data_ov002_022cf08c + 0x868 * (other & 1));
-        p = s->ents;
+    i = 0;
+    if (i < DUEL.players[opponent & 1].graveCount) {
+        owner = &DUEL.players[opponent & 1];
+        card = owner->grave;
         do {
-            if (Card_IsMonster(p->id) != 0) {
-                Ov002_AddToCardList(other, GRAVE, i);
+            if (Card_IsMonster(card->id) != 0) {
+                Ov002_AddToCardList(opponent, GRAVE, i);
             }
             i++;
-            p++;
-        } while (i < s->count);
+            card++;
+        } while (i < owner->graveCount);
     }
-    j = 0;
-    if (j < *(unsigned int *)(data_ov002_022cf0a0 + (arg0 & 1) * 0x868)) {
-        t = data_ov002_022cf08c + (arg0 & 1);
-        q = t->ents;
-        do {
-            if (Card_IsMonster(q->id) != 0) {
-                Ov002_AddToCardList(arg0, GRAVE, j);
-            }
-            j++;
-            q++;
-        } while (j < t->count);
+    for (i = 0; i < DUEL.players[player & 1].graveCount; i++) {
+        if (Card_IsMonster(DUEL.players[player & 1].grave[i].id) != 0) {
+            Ov002_AddToCardList(player, GRAVE, i);
+        }
     }
 }

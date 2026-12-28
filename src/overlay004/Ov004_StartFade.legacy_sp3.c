@@ -11,9 +11,9 @@ BOOL Ov004_StartFade(int kind, int display, int layers, int frames) {
         return FALSE;
     }
     if (display == UI_TOP) {
-        func_0208e2f4(&REG_DB_BLDCNT, layers, starts.level[kind]);
+        G2x_SetPlaneBrightness(&REG_DB_BLDCNT, layers, starts.level[kind]);
     } else {
-        func_0208e2f4(&REG_BLDCNT, layers, starts.level[kind]);
+        G2x_SetPlaneBrightness(&REG_BLDCNT, layers, starts.level[kind]);
     }
     fade->task = Ov004_AddTask(UI_TASKS_VBLANK, Ov004_UpdateFade, fade, 200);
     fade->frame = 0;

@@ -1,27 +1,19 @@
-typedef struct {
-    char pad0[0x184];
-    short h184;
-    char pad186[2];
-    void *w188;
-    char pad18c[0x19a - 0x18c];
-    unsigned short h19a;
-} Obj;
+#include "game/script_objects.h"
 
-extern int Script_FreeMotionSlot(int index);
 extern void Task_InvokeLocked(void *block);
 
-int Script_UnloadSprite(Obj *object) {
-    unsigned char *fp = (unsigned char *)object + 0x87;
-    unsigned char *fq = fp + 0x100;
-    if (object->h184 >= 0) {
-        Script_FreeMotionSlot(object->h184);
-        object->h184 = -1;
-        *fq &= ~1;
+int Script_UnloadSprite(ScriptSprite *sprite) {
+    u8 *motionFlags = &sprite->motion.flags;    /* taken before the test, as the original does */
+
+    if (sprite->motion.slot >= 0) {
+        Script_FreeMotionSlot(sprite->motion.slot);
+        sprite->motion.slot = -1;
+        *motionFlags &= ~1;                 /* active */
     }
-    if (object->w188 != 0) {
-        Task_InvokeLocked(object->w188);
-        object->w188 = 0;
+    if (sprite->paletteBuffer != 0) {
+        Task_InvokeLocked(sprite->paletteBuffer);
+        sprite->paletteBuffer = 0;
     }
-    object->h19a &= ~1;
+    sprite->active = 0;
     return 1;
 }

@@ -1,9 +1,10 @@
-extern void *Object3d_CreateChild(void *model, void *parent);
-extern void *Object3d_Activate(void *);
+#include "game/object3d.h"
 
-void *Object3d_CreateAnimatedChild(void *model, void *parent, void *arg2, int mode) {
-    void *object = Object3d_CreateChild(model, parent);
-    void *p;
+/* As Object3d_CreateChild, and with mode 1 also with texture tracks. */
+Object3d *Object3d_CreateAnimatedChild(Model *model, Object3d *parent,
+    TextureTracks *textureTracks, int mode) {
+    Object3d *object = Object3d_CreateChild(model, parent);
+    Object3d *active;
 
     if (object == 0) {
         return 0;
@@ -11,10 +12,10 @@ void *Object3d_CreateAnimatedChild(void *model, void *parent, void *arg2, int mo
     if (mode != 1) {
         return object;
     }
-    p = Object3d_Activate(object);
-    if (p != 0 && arg2 != 0) {
-        *(void **)((char *)p + 0x98) = arg2;
-        *(int *)((char *)p + 0x9c) = mode;
+    active = Object3d_Activate(object);
+    if (active != 0 && textureTracks != 0) {
+        active->textureTracks = textureTracks;
+        active->textureTracksOn = mode;
     }
-    return p;
+    return active;
 }

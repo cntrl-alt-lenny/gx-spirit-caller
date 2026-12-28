@@ -1,51 +1,26 @@
-struct Ov002W2 {
-    unsigned short a : 1;
-    unsigned short idx : 5;
-    unsigned short rest : 10;
-};
+#include "game/ov002_chain.h"
 
-struct Ov002W4 {
-    unsigned short b0 : 1;
-    unsigned short b1 : 1;
-    unsigned short b2 : 1;
-    unsigned short b3 : 1;
-    unsigned short mid : 2;
-    unsigned short val : 9;
-    unsigned short top : 1;
-};
-
-struct Ov002Ent {
-    unsigned short w0;
-    struct Ov002W2 w2;
-    struct Ov002W4 w4;
-};
-
-struct Ov002Ce288 {
-    char pad[0x5a8];
-    int mode;
-};
-
-extern struct Ov002Ce288 data_ov002_022ce288;
-extern void func_ov002_021d8904(int player, int area, int copy);
-extern int func_ov002_021de598(int a, int b, int c);
+extern void Ov002_DisableSlotCopyAndShowNegation(int player, int area, int copy);
+extern int Ov002_DestroyNegatedSlot(Ov002Effect *effect, int player, int slot);
 extern int Ov002_DrawCards(int player, int count);
 
-int Ov002_ResolveNegateDestroyAndDraw(struct Ov002Ent *self, struct Ov002Ent *ent) {
-    int mode = data_ov002_022ce288.mode;
-    if (mode != 0x7f) {
-        if (mode == 0x80) {
-            ent->w4.b1 = 1;
-            ent->w4.b2 = ent->w4.b1;
-            ent->w4.b3 = ent->w4.b2;
-            func_ov002_021d8904(ent->w2.a, ent->w2.idx, ent->w4.val);
-            if (ent->w2.idx <= 10) {
-                if (func_ov002_021de598((int)self, ent->w2.a, ent->w2.idx) != 0) {
+int Ov002_ResolveNegateDestroyAndDraw(Ov002Effect *effect, Ov002Effect *previous) {
+    int step = EFFECTS.resolveResult;
+
+    if (step != 0x7f) {
+        if (step == 0x80) {
+            previous->activationNegated = 1;
+            previous->effectNegated = previous->activationNegated;
+            previous->sendToGrave = previous->effectNegated;
+            Ov002_DisableSlotCopyAndShowNegation(previous->player, previous->slot, previous->copy);
+            if (previous->slot <= FIELD_SLOT) {
+                if (Ov002_DestroyNegatedSlot(effect, previous->player, previous->slot) != 0) {
                     return 0x7f;
                 }
             }
         }
     } else {
-        Ov002_DrawCards(self->w2.a, 1);
+        Ov002_DrawCards(effect->player, 1);
     }
     return 0;
 }

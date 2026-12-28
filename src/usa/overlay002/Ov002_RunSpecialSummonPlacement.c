@@ -4,21 +4,21 @@
 
 extern int Card_IsToken(int id);
 extern void Ov002_AskForCardPosition(int text, unsigned int copy, unsigned int faceUp);
-extern int Ov002_FindCard(int copy);
-extern int Ov002_IsSlotFaceUpWithoutFlags1Or2(int player, int idx);
-extern int Ov002_GetSlotAttack(int, int);
-extern int Ov002_GetSlotBaseAttack(int, int);
+extern unsigned int Ov002_FindCard(unsigned int copy);
+extern int Ov002_IsSlotFaceUpWithoutFlags1Or2(int player, int slot);
+extern int Ov002_GetSlotAttack(int a, int b);
+extern int Ov002_GetSlotBaseAttack(int a, int b);
 extern int Ov002_LacksPlayerEffect1A1B(int arg);
-extern void Ov002_QueueCommand(u16 command, u16, u16, u16);
+extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
         unsigned short value);
 extern void Ov002_QueueSetSlotCounter(int player, int slot, int value);
-extern void Ov002_AddPlayerEffect(int player, int, int, int);
+extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
 extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
 extern int Ov002_UpdateDisabledSlotEffects(void);
-extern void Ov002_RequestTyrantDragonTribute(int player, int excludedLocation, int type, int count);
+extern void Ov002_RequestTyrantDragonTribute(int player, u16 excludedLocation, int type, int count);
 extern int Ov002_AiChooseSummonPosition(int player, int cardId, int faceUp, int tributeCount,
-        int tributes, int specialSummon);
+        u16 *tributes, int specialSummon);
 
 static inline u32 PackPlacement(
         u32 player, u32 slot, u32 hasExtra, u32 faceUp, u32 battlePosition) {
@@ -40,7 +40,7 @@ int Ov002_RunSpecialSummonPlacement(void) {
             } else {
                 if (PLAYER_TYPE[summon->player] == COMPUTER_PLAYER) {
                     DUEL.dialogResult = Ov002_AiChooseSummonPosition(summon->player, summon->card,
-                            summon->faceUp, summon->count, (int)summon->list, 1);
+                            summon->faceUp, summon->count, summon->list, 1);
                 } else {
                     if ((summon->copy >> 1) == 0) {
                         summon->copy =
@@ -51,7 +51,7 @@ int Ov002_RunSpecialSummonPlacement(void) {
                 }
             }
         }
-        data_ov002_022cd238.phase++;
+        gOv002_Summon_Phase.phase++;
         return 0;
     case 1:
         if (summon->position == ASK_POSITION) {
@@ -75,7 +75,7 @@ int Ov002_RunSpecialSummonPlacement(void) {
             }
             break;
         }
-        data_ov002_022cd238.phase++;
+        gOv002_Summon_Phase.phase++;
         return 0;
     case 2:
         if (Card_IsToken(summon->card)) {
@@ -129,7 +129,7 @@ int Ov002_RunSpecialSummonPlacement(void) {
                 (u16)((summon->player ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_UPDATE_SUMMON_FLAGS),
                 (u16)summon->slot, SUMMON.flags, summon->count);
     }
-        data_ov002_022cd238.phase++;
+        gOv002_Summon_Phase.phase++;
         return 0;
     case 9:
         if (Ov002_UpdateDisabledSlotEffects()) {
@@ -279,7 +279,7 @@ int Ov002_RunSpecialSummonPlacement(void) {
                 Ov002_TryTriggerEffect(trigger, (u16)event.copy, *(int *)&event);
             }
         }
-        data_ov002_022cd238.phase++;
+        gOv002_Summon_Phase.phase++;
         return 0;
     default:
         return 1;

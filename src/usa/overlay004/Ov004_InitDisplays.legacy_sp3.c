@@ -27,7 +27,7 @@ void Ov004_InitDisplays(void) {
     REG_BG1OFS = 0;
     REG_BG2OFS = 0;
     REG_BG3OFS = 0;
-    func_0208e2f4(&REG_BLDCNT, UI_ALL_PLANES, UI_BRIGHTNESS_MAX);
+    G2x_SetPlaneBrightness(&REG_BLDCNT, UI_ALL_PLANES, UI_BRIGHTNESS_MAX);
 
     GX_SetBankForSubBG(0x80);
     GX_SetBankForSubOBJ(0x100);
@@ -44,7 +44,7 @@ void Ov004_InitDisplays(void) {
     REG_DB_BG1OFS = 0;
     REG_DB_BG2OFS = 0;
     REG_DB_BG3OFS = 0;
-    func_0208e2f4(&REG_DB_BLDCNT, UI_ALL_PLANES, UI_BRIGHTNESS_MAX);
+    G2x_SetPlaneBrightness(&REG_DB_BLDCNT, UI_ALL_PLANES, UI_BRIGHTNESS_MAX);
 
     SET_LAYER(REG_BG0CNT, 12, 0);
     SET_LAYER(REG_BG1CNT, 13, 2);

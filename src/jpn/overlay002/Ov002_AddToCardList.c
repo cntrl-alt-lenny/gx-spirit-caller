@@ -1,11 +1,11 @@
 #include "../game/ov002_field.h"
 
-extern char data_ov002_022cf0bc[];
-extern char data_ov002_022cf1ac[];
-extern char data_ov002_022cf2ec[];
-extern char data_ov002_022cf42c[];
-extern char data_ov002_022cf4a4[];
-extern char data_ov002_022cf65c[];
+extern char gOv002_Duel_Slots[];
+extern char gOv002_Duel_Hand[];
+extern char gOv002_Duel_Deck[];
+extern char gOv002_Duel_ExtraDeck[];
+extern char gOv002_Duel_Grave[];
+extern char gOv002_Duel_RemovedCards[];
 typedef struct {
     u32 bits;
 } ListWord;
@@ -13,12 +13,12 @@ typedef struct {
 extern struct {
     int player, mode, chosen;
     volatile u32 count;
-} data_ov002_022cdb98;
-extern ListWord data_ov002_022cdba8[];
-extern u16 data_ov002_022cdfa8[];
-#define LIST_COUNT data_ov002_022cdb98.count
-#define LIST_AREAS data_ov002_022cdfa8
-#define LIST_CARDS data_ov002_022cdba8
+} gOv002_CardList;
+extern ListWord gOv002_CardListCards[];
+extern u16 gOv002_CardListAreas[];
+#define LIST_COUNT gOv002_CardList.count
+#define LIST_AREAS gOv002_CardListAreas
+#define LIST_CARDS gOv002_CardListCards
 
 void Ov002_AddToCardList(int player, int area, int sourceIndex) {
     ListWord card;
@@ -26,42 +26,42 @@ void Ov002_AddToCardList(int player, int area, int sourceIndex) {
 
     switch (area) {
     case EXTRA_DECK:
-        card = ((ListWord *)(data_ov002_022cf42c +
+        card = ((ListWord *)(gOv002_Duel_ExtraDeck +
                              (player & 1) * (int)sizeof(Ov002Player)))[sourceIndex];
         entry = LIST_COUNT;
         LIST_CARDS[entry] = card;
         LIST_AREAS[LIST_COUNT] = EXTRA_DECK;
         break;
     case DECK:
-        card = ((ListWord *)(data_ov002_022cf2ec +
+        card = ((ListWord *)(gOv002_Duel_Deck +
                              (player & 1) * (int)sizeof(Ov002Player)))[sourceIndex];
         entry = LIST_COUNT;
         LIST_CARDS[entry] = card;
         LIST_AREAS[LIST_COUNT] = DECK;
         break;
     case GRAVE:
-        card = ((ListWord *)(data_ov002_022cf4a4 +
+        card = ((ListWord *)(gOv002_Duel_Grave +
                              (player & 1) * (int)sizeof(Ov002Player)))[sourceIndex];
         entry = LIST_COUNT;
         LIST_CARDS[entry] = card;
         LIST_AREAS[LIST_COUNT] = GRAVE;
         break;
     case REMOVED:
-        card = ((ListWord *)(data_ov002_022cf65c +
+        card = ((ListWord *)(gOv002_Duel_RemovedCards +
                              (player & 1) * (int)sizeof(Ov002Player)))[sourceIndex];
         entry = LIST_COUNT;
         LIST_CARDS[entry] = card;
         LIST_AREAS[LIST_COUNT] = REMOVED;
         break;
     case HAND:
-        card = ((ListWord *)(data_ov002_022cf1ac +
+        card = ((ListWord *)(gOv002_Duel_Hand +
                              (player & 1) * (int)sizeof(Ov002Player)))[sourceIndex];
         entry = LIST_COUNT;
         LIST_CARDS[entry] = card;
         LIST_AREAS[LIST_COUNT] = HAND;
         break;
     default:
-        card = *(ListWord *)(data_ov002_022cf0bc + (player & 1) * (int)sizeof(Ov002Player) +
+        card = *(ListWord *)(gOv002_Duel_Slots + (player & 1) * (int)sizeof(Ov002Player) +
                              area * (int)sizeof(Ov002Slot));
         entry = LIST_COUNT;
         LIST_CARDS[entry] = card;

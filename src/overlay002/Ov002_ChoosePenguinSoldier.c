@@ -1,69 +1,70 @@
-#include "game/ov002_duel.h"
+#include "game/ov002_effect_steps.h"
+#include "game/ov002_turn.h"
 
-struct Self { u16 id; u16 side:1; u16 slot:5; u16 rest:10; u16 pad4:6; u16 field:9; u16 rest4:1; };
-struct State { char pad[0x5b8]; int step; };
-extern struct State data_ov002_022ce288;
-
-extern int data_ov002_022cd744[];
-extern int Ov002_CountFittingSlots(void *effect);
-extern void Ov002_AddTarget(struct Self *effect,int player,int slot);
-extern int Ov002_EffectFitsSlot(int effect,int player,int slot);
-extern int Ov002_AiFindStrongestMonster(int viewer,int player,int exclude,int useAttack,
+extern void Ov002_AddTarget(Ov002Effect *effect, int player, int slot);
+extern int Ov002_AiFindStrongestMonster(int viewer, int player, int exclude, int useAttack,
         int useDefence);
 extern int Ov002_AskYesNo(int text);
-extern void Ov002_StartSlotSelection(int player,int selectionCard,int filter);
 extern int Ov002_IsTargetPicked(void);
-extern int Ov002_FitsUnchosenSlot(void *arg0,int arg1,int arg2);
-int Ov002_ChoosePenguinSoldier(struct Self *self) {
-    switch(data_ov002_022ce288.step) {
+extern int Ov002_FitsUnchosenSlot(Ov002Effect *effect, int player, int slot);
+
+/* Picks up to two monsters. The computer takes its own source card, if still there, and tries
+ * the opponent's monsters that it rates strongest. One that does not fit still uses up a pick. A
+ * player is asked for each pick. */
+int Ov002_ChoosePenguinSoldier(Ov002Effect *effect) {
+    switch (EFFECTS.choiceState) {
     case 0:
-        if(Ov002_CountFittingSlots(self)==0) return 1;
-        if(data_ov002_022cd744[self->side]==1) {
-            int count=0;
-            int previous=-1;
-            if(data_ov002_022cf16c.players[self->side & 1].slots[self->slot].card.index * 2 + data_ov002_022cf16c.players[self->side & 1].slots[self->slot].card.player == self->field) {
-                Ov002_AddTarget(self,self->side,self->slot);
+        if (Ov002_CountFittingSlots(effect) == 0) return 1;
+        if (PLAYER_TYPE[effect->player] == COMPUTER_PLAYER) {
+            int count = 0;
+            int previous = -1;
+            if (COPY(SLOT(effect->player, effect->slot).card) == effect->copy) {
+                Ov002_AddTarget(effect, effect->player, effect->slot);
                 count++;
             }
-            for(;count<2;count++) {
-                previous=Ov002_AiFindStrongestMonster(self->side,1-self->side,previous,1,1);
-                if(previous>-1 && Ov002_EffectFitsSlot((int)self,1-self->side,previous)!=0)
-                    Ov002_AddTarget(self,1-self->side,previous);
+            for (; count < 2; count++) {
+                previous = Ov002_AiFindStrongestMonster(effect->player, 1 - effect->player,
+                        previous, 1, 1);
+                if (previous > -1 &&
+                        Ov002_EffectFitsSlot(effect, 1 - effect->player, previous) != 0)
+                    Ov002_AddTarget(effect, 1 - effect->player, previous);
             }
             return 1;
         }
         Ov002_AskYesNo(0x73);
-        data_ov002_022ce288.step++;
+        EFFECTS.choiceState++;
         return 0;
     case 1:
-        if(data_ov002_022cf16c.dialogResult==0) return 1;
-        Ov002_StartSlotSelection(self->side,self->id,(int)Ov002_FitsUnchosenSlot);
-        data_ov002_022ce288.step++;
+        if (DUEL.dialogResult == 0) return 1;
+        Ov002_StartSlotSelection(effect->player, effect->id, (int)Ov002_FitsUnchosenSlot);
+        EFFECTS.choiceState++;
         return 0;
     case 2:
-        if(Ov002_IsTargetPicked()) {
-            Ov002_AddTarget(self,data_ov002_022cf16c.selectedPlayer,data_ov002_022cf16c.selectedArea+data_ov002_022cf16c.selectedIndex);
-            if(Ov002_CountFittingSlots(self)==1) return 1;
-            data_ov002_022ce288.step++;
+        if (Ov002_IsTargetPicked()) {
+            Ov002_AddTarget(effect, DUEL.selectedPlayer,
+                    DUEL.selectedArea + DUEL.selectedIndex);
+            if (Ov002_CountFittingSlots(effect) == 1) return 1;
+            EFFECTS.choiceState++;
             return 0;
         }
-        data_ov002_022ce288.step-=2;
+        EFFECTS.choiceState -= 2;
         return 0;
     case 3:
         Ov002_AskYesNo(0x75);
-        data_ov002_022ce288.step++;
+        EFFECTS.choiceState++;
         return 0;
     case 4:
-        if(data_ov002_022cf16c.dialogResult==0) return 1;
-        Ov002_StartSlotSelection(self->side,self->id,(int)Ov002_FitsUnchosenSlot);
-        data_ov002_022ce288.step++;
+        if (DUEL.dialogResult == 0) return 1;
+        Ov002_StartSlotSelection(effect->player, effect->id, (int)Ov002_FitsUnchosenSlot);
+        EFFECTS.choiceState++;
         return 0;
     case 5:
-        if(Ov002_IsTargetPicked()) {
-            Ov002_AddTarget(self,data_ov002_022cf16c.selectedPlayer,data_ov002_022cf16c.selectedArea+data_ov002_022cf16c.selectedIndex);
+        if (Ov002_IsTargetPicked()) {
+            Ov002_AddTarget(effect, DUEL.selectedPlayer,
+                    DUEL.selectedArea + DUEL.selectedIndex);
             return 1;
         }
-        data_ov002_022ce288.step-=2;
+        EFFECTS.choiceState -= 2;
         return 0;
     }
     return 0;

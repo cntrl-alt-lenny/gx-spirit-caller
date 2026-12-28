@@ -1,13 +1,13 @@
 #include "../game/ov002_turn.h"
 #include "../game/ov002_battle.h"
 
-extern char data_ov002_022cf098[]; /* First player's hand count. */
+extern char gOv002_HandCounts[]; /* First player's hand count. */
 enum { INFINITE_CARDS = 0x1401, HIEROGLYPH_LITHOGRAPH = 0x159f, ENERVATING_MIST = 0x1800 };
 
 extern int Ov002_CountActiveCards(int id);
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern void Ov002_RequestHandLimitDiscard(int player, int excess);
+extern void Ov002_RequestHandLimitDiscard(int player, u32 excess);
 
 int Ov002_EnforceEndPhaseHandLimit(int turnPlayer) {
     if (Ov002_CountActiveCards(INFINITE_CARDS) != 0) {
@@ -25,7 +25,7 @@ int Ov002_EnforceEndPhaseHandLimit(int turnPlayer) {
         }
 
         int playerOffset = (turnPlayer & 1) * sizeof(Ov002Player);
-        u32 count = *(u32 *)(data_ov002_022cf098 + playerOffset);
+        u32 count = *(u32 *)(gOv002_HandCounts + playerOffset);
         if (count <= (u32)limit) {
             goto done;
         }

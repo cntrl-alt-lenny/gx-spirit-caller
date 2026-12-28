@@ -1,8 +1,9 @@
 #include "game/ov002_animation.h"
 #include <runtime/stdio.h>
 
-extern char data_ov002_022ccfd8[];
-extern int Sound_PlayEffect(int sound, int slot, int value, int flags);
+extern char gOv002_CardPictureNameFormat[];
+struct SoundEntry;
+extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern void *Ov002_GetListCard(int index);
 
 static inline int contains(int i, Ov002SpriteEffect *p) {
@@ -22,7 +23,7 @@ static inline int cardCount(Ov002Animation *self) {
 int Ov002_UpdateFusionEffect(Ov002Animation *self) {
     switch (self->step) {
     case 0:
-        data_ov002_022d1af8.visible = 0;
+        gOv002_DuelStatus.visible = 0;
         self->cycleMaterials = self->argument > 5;
         self->step = 1;
         self->timer = 0;
@@ -38,21 +39,21 @@ int Ov002_UpdateFusionEffect(Ov002Animation *self) {
         } else if (flags > 5) {
             flags = 5;
         }
-        Ov002_StartSpriteEffect(data_ov002_022d28fc, 0x37, flags, 0, 0);
+        Ov002_StartSpriteEffect(gOv002_SpriteEffects, 0x37, flags, 0, 0);
         count = self->argument;
         if (self->cycleMaterials) {
             if (count >= 3) {
                 count = 3;
             }
         }
-        sprintf(self->effects[0].path, data_ov002_022ccfd8, self->cardId);
+        sprintf(self->effects[0].path, gOv002_CardPictureNameFormat, self->cardId);
         i = 0;
         if (i < count) {
             offset = 0;
             do {
                 int id = ((Ov002CardWord *)Ov002_GetListCard(i))->id;
                 sprintf((char *)self->effects + (offset + sizeof(Ov002Picture)),
-                        data_ov002_022ccfd8, id);
+                        gOv002_CardPictureNameFormat, id);
                 i++;
                 offset += sizeof(Ov002Picture);
             } while (i < count);
@@ -63,7 +64,7 @@ int Ov002_UpdateFusionEffect(Ov002Animation *self) {
     }
     case 2: {
         int i;
-        Ov002SpriteEffect *p = data_ov002_022d28fc;
+        Ov002SpriteEffect *p = gOv002_SpriteEffects;
         int count = cardCount(self);
         int delay;
         if (self->cycleMaterials) {
@@ -81,7 +82,7 @@ int Ov002_UpdateFusionEffect(Ov002Animation *self) {
             i = frame / 20;
             if (frame % 20 == 0 && i >= 3 && i < count) {
                 int id = ((Ov002CardWord *)Ov002_GetListCard(i))->id;
-                sprintf(self->effects[i % 3 + 1].path, data_ov002_022ccfd8, id);
+                sprintf(self->effects[i % 3 + 1].path, gOv002_CardPictureNameFormat, id);
             }
         }
         if (contains(0, p)) {
@@ -99,7 +100,7 @@ int Ov002_UpdateFusionEffect(Ov002Animation *self) {
         self->timer = 0;
         break;
     case 4:
-        data_ov002_022d1af8.visible = 1;
+        gOv002_DuelStatus.visible = 1;
         self->recovery = EFFECT_RECOVERY_TICKS;
         self->mode = DUEL_EFFECT_NONE;
         return 0;

@@ -9,7 +9,7 @@ struct Low8 {
     unsigned int b : 8;
 };
 extern char *GetSystemWork(void);
-extern void SysWork_SetVisitEventSeen(int seen);
+extern void SysWork_SetVisitEventSeen(unsigned int seen);
 
 void Area_ClearAllDuelists(void) {
     char *w = GetSystemWork();

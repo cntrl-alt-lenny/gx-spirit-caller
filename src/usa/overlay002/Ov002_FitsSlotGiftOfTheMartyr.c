@@ -1,17 +1,23 @@
-/* Ov002_FitsSlotGiftOfTheMartyr: if self+0xa is set, forward straight through;
- * else guard on Ov002_FitsSlotOwnTokenOrSendableMonster then scan k=0..4 (skipping arg2). */
-extern int Ov002_FitsSlotOwnTokenOrSendableMonster(void *self, int, int);
-extern int Ov002_FitsSlotOwnFaceUpMonsterTarget(void *effect, int player, int slot);
+#include "../game/ov002_chain.h"
 
-int Ov002_FitsSlotGiftOfTheMartyr(void *self, int arg1, int arg2) {
-    int k;
-    if (*(unsigned short *)((char *)self + 0xa) != 0) {
-        return Ov002_FitsSlotOwnFaceUpMonsterTarget(self, arg1, arg2);
+extern int Ov002_FitsSlotOwnTokenOrSendableMonster(Ov002Effect *effect, int player, int slot);
+extern int Ov002_FitsSlotOwnFaceUpMonsterTarget(Ov002Effect *effect, int player, int slot);
+
+/* targets[1] holds the id of the monster sent as the cost. Before it is sent, a monster fits if
+ * another one is left to target; afterwards this tests the target. */
+int Ov002_FitsSlotGiftOfTheMartyr(Ov002Effect *effect, int player, int slot) {
+    int i;
+    if (effect->targets[1] != 0) {
+        return Ov002_FitsSlotOwnFaceUpMonsterTarget(effect, player, slot);
     }
-    if (Ov002_FitsSlotOwnTokenOrSendableMonster(self, arg1, arg2) != 0) {
-        for (k = 0; k <= 4; k++) {
-            if (arg2 == k) continue;
-            if (Ov002_FitsSlotOwnFaceUpMonsterTarget(self, arg1, k) != 0) return 1;
+    if (Ov002_FitsSlotOwnTokenOrSendableMonster(effect, player, slot) != 0) {
+        for (i = 0; i <= LAST_MONSTER_SLOT; i++) {
+            if (slot == i) {
+                continue;
+            }
+            if (Ov002_FitsSlotOwnFaceUpMonsterTarget(effect, player, i) != 0) {
+                return 1;
+            }
         }
     }
     return 0;

@@ -2,21 +2,25 @@
 #include "../game/ov002_chain.h"
 
 enum { COLD_WAVE = 0x1407 };
+enum { ICON_EQUIP = 3, ICON_QUICK_PLAY = 5 };
 
-extern unsigned int Card_GetType(int id);
-extern int Card_GetIcon(int id);
+extern u32 Card_GetType(int id);
+extern unsigned int Card_GetIcon(int id);
 extern int Card_IsMonster(int id);
-extern int func_02031538(int);
+extern int Card_IsUsableByEitherPlayer(int id);
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_IsSlotProhibited(int, int);
-extern int Ov002_CanUseFaceUpEffect(Ov002Effect *self, Ov002Effect *other);
+extern int Ov002_IsSlotProhibited(int player, int slot);
+extern int Ov002_CanUseFaceUpEffect(Ov002Effect *effect, Ov002Effect *previous);
 extern int Ov002_CanUseFaceUpSlotById(int side, int slot, u16 id);
-extern int Ov002_CanPlaySetSlotById(int side, int slot, u16 id);
+extern int Ov002_CanPlaySetSlotById(int side, int slot, int id);
 extern int Ov002_HasPlayerStartedEffect(u16 id);
 
-int Ov002_GetSpellTrapActionMask(u16 card, int player, int slot) {
+/* What the local player can do with a Spell or Trap on the field: activate it or nothing. On the other
+ * player's side only the face-up cards that both players may use count. */
+int Ov002_GetSpellTrapActionMask(u16 cardId, int player, int slot) {
     Ov002Slot *entry = &SLOT(player, slot);
     int actions = 0;
+
     if (Ov002_IsSlotProhibited(player, slot)) {
         if (player == DUEL_INFO.localPlayer) {
             DUEL.unk1d80 = 0x10;
@@ -24,9 +28,9 @@ int Ov002_GetSpellTrapActionMask(u16 card, int player, int slot) {
         return 0;
     }
     if (player == (DUEL_INFO.localPlayer ^ 1)) {
-        if (Card_IsMonster(card) == 0 && entry->faceUp && func_02031538(card)) {
+        if (Card_IsMonster(cardId) == 0 && entry->faceUp && Card_IsUsableByEitherPlayer(cardId)) {
             Ov002Effect effect = {0};
-            effect.id = card;
+            effect.id = cardId;
             effect.player = (u16)player;
             effect.swapPlayer = 1;
             effect.slot = (u16)slot;
@@ -41,12 +45,12 @@ int Ov002_GetSpellTrapActionMask(u16 card, int player, int slot) {
         return actions;
     }
     if (entry->faceUp == 0) {
-        switch (Card_GetType(card)) {
+        switch (Card_GetType(cardId)) {
         case CARD_TYPE_SPELL: {
             int canActivateNow = 0;
             int phase;
             DUEL.unk1d80 = 4;
-            if (Card_GetIcon(card) == 5) {
+            if (Card_GetIcon(cardId) == ICON_QUICK_PLAY) {
                 canActivateNow = 1;
             }
             phase = DUEL.phase;
@@ -55,14 +59,14 @@ int Ov002_GetSpellTrapActionMask(u16 card, int player, int slot) {
                     canActivateNow = 1;
                 }
             }
-            if (phase == STANDBY_PHASE && card == CURSE_OF_FIEND) {
+            if (phase == STANDBY_PHASE && cardId == CURSE_OF_FIEND) {
                 canActivateNow = 1;
             }
             if (canActivateNow) {
-                if (Card_GetIcon(card) == 3) {
+                if (Card_GetIcon(cardId) == ICON_EQUIP) {
                     DUEL.unk1d80 = 10;
                 }
-                if (Ov002_CanPlaySetSlotById(player, slot, card)) {
+                if (Ov002_CanPlaySetSlotById(player, slot, cardId)) {
                     actions |= 1 << ACTION_ACTIVATE;
                 }
             } else if (phase == BATTLE_PHASE) {
@@ -72,20 +76,21 @@ int Ov002_GetSpellTrapActionMask(u16 card, int player, int slot) {
         }
         case CARD_TYPE_TRAP:
             DUEL.unk1d80 = 4;
-            if (Ov002_CanPlaySetSlotById(player, slot, card)) {
+            if (Ov002_CanPlaySetSlotById(player, slot, cardId)) {
                 actions |= 1 << ACTION_ACTIVATE;
             }
             break;
         }
     } else {
-        if (Ov002_HasPlayerStartedEffect(card)) {
+        if (Ov002_HasPlayerStartedEffect(cardId)) {
             DUEL.unk1d80 = 4;
-            if (Ov002_CanUseFaceUpSlotById(player, slot, card)) {
+            if (Ov002_CanUseFaceUpSlotById(player, slot, cardId)) {
                 actions |= 1 << ACTION_ACTIVATE;
             }
         }
     }
-    if (Card_IsMonster(card) == 0) {
+    if (Card_IsMonster(cardId) == 0) {
+        /* The effect is always kept on player 0 and holds for both. */
         if (Ov002_SlotHasEffect(0, PLAYER_EFFECTS, COLD_WAVE)) {
             actions &= ~(1 << ACTION_ACTIVATE);
         }

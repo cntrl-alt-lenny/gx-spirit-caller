@@ -1,16 +1,17 @@
 #include "../game/ov002_effect_steps.h"
 
 extern void Ov002_AddToDuelRecord(int id, int amount);
-extern int Ov002_FindFreeMonsterZone(int);
+extern int Ov002_FindFreeMonsterZone(int arg0);
 extern int Ov002_FindFreeSpellZone(int self);
-extern int Ov002_CanSpecialSummon(int);
-extern void Ov002_QueueLinkSlots(int flag, int, int, int mode);
-extern int Ov002_DestroySlotByCardId(int, int, int, int);
-extern int func_ov002_021dec64(int, int, int, int, int);
-extern void func_ov002_0227ab74(int player, Ov002CardWord *card, int faceUp, int position,
+extern int Ov002_CanSpecialSummon(int a);
+extern void Ov002_QueueLinkSlots(int player, u16 source, u16 target, int kind);
+extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
+extern int func_ov002_021dec64(Ov002Effect *effect, int player, int slot, int otherPlayer,
+        int kind);
+extern void Ov002_StartSpecialSummon(int player, Ov002CardWord *card, int faceUp, int position,
         u32 sourceAndFlags);
 
-int func_ov002_02226178(Ov002Effect *effect, int unusedPrevious) {
+int Ov002_ResolveUnionEquipOrSummon(Ov002Effect *effect, Ov002Effect *unusedPrevious) {
     switch (EFFECTS.resolveResult) {
     case RESOLVE_BEGIN: {
         unsigned kind = effect->slot;
@@ -27,7 +28,7 @@ int func_ov002_02226178(Ov002Effect *effect, int unusedPrevious) {
                 int high = (u8)((u16)pair >> 8);
                 EFFECTS.targetIndex = Ov002_FindFreeSpellZone(effect->player);
                 if (Ov002_MeetsEquipRules(effect, low, high) == 1 && EFFECTS.targetIndex >= 0) {
-                    func_ov002_021dec64((int)effect, effect->player, effect->slot, effect->player,
+                    func_ov002_021dec64(effect, effect->player, effect->slot, effect->player,
                             EFFECTS.targetIndex);
                     Ov002_QueueLinkSlots(effect->player, (u16)((u8)effect->player |
                             ((u8)EFFECTS.targetIndex << 8)), (u16)((u8)low | ((u8)high << 8)), 11);
@@ -38,7 +39,7 @@ int func_ov002_02226178(Ov002Effect *effect, int unusedPrevious) {
             EFFECTS.targetIndex = Ov002_FindFreeMonsterZone(side);
             if (Ov002_CanSpecialSummon(effect->player)) {
                 if (EFFECTS.targetIndex >= 0) {
-                    func_ov002_0227ab74(effect->player, &SLOT(effect->player, effect->slot).card, 1,
+                    Ov002_StartSpecialSummon(effect->player, &SLOT(effect->player, effect->slot).card, 1,
                             0, 0);
                 } else {
                     Ov002_DestroySlotByCardId(effect->player, effect->slot, 0, 0);

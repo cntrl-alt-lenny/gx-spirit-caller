@@ -27,7 +27,7 @@ extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect
 extern int Ov002_TryTriggerEffect(int trigger,int copy,int value);
 extern void Ov002_RecordEvent(int event,u32 details);
 void Ov002_QueueFlipCard(int player,int index,int checkFlip,int card,int extra) {
-    int id = data_ov002_022cf08c.players[player & 1].slots[index].card.id;
+    int id = gOv002_Duel.players[player & 1].slots[index].card.id;
     int noCard = card == 0;
     int wasFaceDown;
     PositionEvent event;
@@ -38,20 +38,20 @@ void Ov002_QueueFlipCard(int player,int index,int checkFlip,int card,int extra) 
         if (Ov002_IsUnaffectedBySpell(player,index,extra)) return;
     }
     if (id == 0) return;
-    wasFaceDown = data_ov002_022cf08c.players[player & 1].slots[index].faceUp == 0;
+    wasFaceDown = gOv002_Duel.players[player & 1].slots[index].faceUp == 0;
     event.b.player = player;
     event.b.index = index;
-    event.b.battlePosition = data_ov002_022cf08c.players[player & 1].slots[index].battlePosition;
+    event.b.battlePosition = gOv002_Duel.players[player & 1].slots[index].battlePosition;
     event.b.wasFaceDown = wasFaceDown;
-    event.b.copy = data_ov002_022cf08c.players[player & 1].slots[index].card.player +
-            (data_ov002_022cf08c.players[player & 1].slots[index].card.index << 1);
+    event.b.copy = gOv002_Duel.players[player & 1].slots[index].card.player +
+            (gOv002_Duel.players[player & 1].slots[index].card.index << 1);
     event.b.extra = extra;
     event.b.zero = 0;
     if (checkFlip) checkFlip = checkFlip <= Card_GetFlipKind(id);
     send = 0;
     if (noCard && index < 5 && wasFaceDown) send = 1;
     Ov002_QueueCommand((u16)((player ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_FLIP_CARD), (u16)index,
-            (u16)(data_ov002_022cf08c.players[player & 1].slots[index].faceUp == 0), (u16)send);
+            (u16)(gOv002_Duel.players[player & 1].slots[index].faceUp == 0), (u16)send);
     if (index >= 5) return;
     if (wasFaceDown) {
         if ((id == 0x1174 || id == 0x133b) && (noCard || checkFlip) &&
@@ -59,10 +59,10 @@ void Ov002_QueueFlipCard(int player,int index,int checkFlip,int card,int extra) 
             Ov002_QueueAddSlotEffect(player,index,0x1174,2,0);
         }
         if (checkFlip) {
-            data_ov002_022cf08c.players[player & 1].slots[index].faceUp = 1;
+            gOv002_Duel.players[player & 1].slots[index].faceUp = 1;
             Ov002_TryTriggerEffect((((((u32)player << 31) & 0x80000000) | 0x8200000) | 0x10000000) |
                     ((index << 16) & 0x1f0000) | (u16)id,(u16)event.b.copy,event.bits);
-            data_ov002_022cf08c.players[player & 1].slots[index].faceUp = 0;
+            gOv002_Duel.players[player & 1].slots[index].faceUp = 0;
         }
         Ov002_RecordEvent(0xc,event.bits);
     } else {

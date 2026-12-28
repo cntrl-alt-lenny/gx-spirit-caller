@@ -1,11 +1,11 @@
 #include "game/ov002_effect_steps.h"
 
-extern void func_ov002_021d7c40(int, int);
-extern void func_ov002_022592ec(int filter);
+extern void Ov002_SendHandCardAsCost(int arg0, int arg1);
+extern void func_ov002_022592ec(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
-extern int Card_GetAttack(u32 id);
-extern int Ov002_FilterHandMonsterByTargetAttack(u32 player, int kind, int idx);
-extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(u32, int, int));
+extern int Card_GetAttack(int id);
+extern int Ov002_FilterHandMonsterByTargetAttack(int player, int kind, int idx);
+extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int, int, int));
 
 int Ov002_StartSendHandMonsterAndStoreAttack(Ov002Effect *effect) {
     switch (EFFECTS.startState) {
@@ -14,7 +14,7 @@ int Ov002_StartSendHandMonsterAndStoreAttack(Ov002Effect *effect) {
         if (PLAYER_TYPE[effect->player] == COMPUTER_PLAYER) {
             Ov002_AiPickTarget(effect->player, 2, Ov002_FilterHandMonsterByTargetAttack);
         } else {
-            func_ov002_022592ec((int)Ov002_FilterHandMonsterByTargetAttack);
+            func_ov002_022592ec(Ov002_FilterHandMonsterByTargetAttack);
         }
         EFFECTS.startState++;
         return 0;
@@ -22,7 +22,7 @@ int Ov002_StartSendHandMonsterAndStoreAttack(Ov002Effect *effect) {
         if (Ov002_IsTargetPicked() != 0) {
             int player = DUEL.selectedPlayer;
             int idx = DUEL.selectedIndex;
-            func_ov002_021d7c40(player, idx);
+            Ov002_SendHandCardAsCost(player, idx);
             effect->targets[2] = Card_GetAttack(DUEL.players[(u32)player & 1].hand[idx].id);
             return 1;
         }

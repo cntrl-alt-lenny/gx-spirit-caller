@@ -7,7 +7,7 @@ struct node {
 };
 
 static inline Ov002Slot *getEntry(int player, int idx) {
- return &data_ov002_022cf16c.players[player & 1].slots[idx];
+ return &gOv002_Duel.players[player & 1].slots[idx];
 }
 int Ov002_FitsSlotOtherCardInColumn(struct node *self, int player, int idx) {
  if (getEntry(player, idx)->card.id == 0) return 0;

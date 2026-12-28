@@ -1,7 +1,5 @@
-/* GsBrowser_GetServerCount: thunk — `func_0206b660(p + 0x4c)`. */
+#include "game/server_browser.h"
 
-extern int func_0206b660(void *p);
-
-int GsBrowser_GetServerCount(void *p) {
-    return func_0206b660((char *)p + 0x4c);
+int GsBrowser_GetServerCount(GsBrowser *browser) {
+    return GsServerList_GetServerCount(&browser->list);
 }

@@ -9,7 +9,7 @@ typedef struct {
     int f18;
     char tail[0xc];
 } Desc;
-extern char data_ov002_022cc2e0[], data_ov002_022cc2f8[];
+extern char gOv002_FusionMaterialMarkPath[], gOv002_TributeMarkPath[];
 extern void *File_Load(void *path, int alignment, int group);
 extern void Task_Invoke(void *block);
 extern int GraphicsLoad_Init(Obj *load);
@@ -25,7 +25,7 @@ void Ov002_MarkTributeOrFusionMaterial(Ov002BoardMarkers *marks, int player, int
     int copy;
     int i;
     if (marks->markCount == 0) {
-        task = File_Load(fusion ? data_ov002_022cc2e0 : data_ov002_022cc2f8, 4, 0);
+        task = File_Load(fusion ? gOv002_FusionMaterialMarkPath : gOv002_TributeMarkPath, 4, 0);
         GraphicsLoad_Init((Obj *)&d);
         d.f14 = (d.f14 & ~0xf) | 9;
         d.task = task;

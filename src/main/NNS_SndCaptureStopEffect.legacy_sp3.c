@@ -4,13 +4,13 @@ struct F02088ea8 {
     void *f0;
     int f4;
 };
-extern struct F02088ea8 data_021a524c;
+extern struct F02088ea8 gNNSi_SndCaptureState;
 
 void NNS_SndCaptureStopEffect(void) {
-    if (data_021a524c.f0 == 0) {
+    if (gNNSi_SndCaptureState.f0 == 0) {
         return;
     }
-    if (data_021a524c.f4 != 1) {
+    if (gNNSi_SndCaptureState.f4 != 1) {
         return;
     }
     NNSi_SndCaptureStop();

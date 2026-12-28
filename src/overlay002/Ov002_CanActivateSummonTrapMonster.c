@@ -1,11 +1,11 @@
 #include "game/ov002_effect_steps.h"
 
-extern int Ov002_FindFreeMonsterZoneUncapped(unsigned int);
-extern int Ov002_CanSpecialSummon(int);
-extern int func_ov002_021ca2c8(unsigned int, int);
-extern int Ov002_IsSummonAttributeValueAllowed(unsigned int, int);
+extern int Ov002_FindFreeMonsterZoneUncapped(int arg0);
+extern int Ov002_CanSpecialSummon(int a);
+extern int func_ov002_021ca2c8(int unused0, int unused1);
+extern int Ov002_IsSummonAttributeValueAllowed(int player, int attribute);
 
-int Ov002_CanActivateSummonTrapMonster(Ov002Effect *effect, int unusedContext) {
+int Ov002_CanActivateSummonTrapMonster(Ov002Effect *effect, Ov002Effect *unusedContext) {
     int type;
     int attribute;
 

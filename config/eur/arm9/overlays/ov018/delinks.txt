@@ -53,6 +53,6 @@ src/overlay018/gOv018_BgFiles.c:
     complete
     .data start:0x021ad738 end:0x021ad798
 
-src/overlay018/data_ov018_021ad7a4.c:
+src/overlay018/gOv018_SpriteNcerFiles.c:
     complete
     .data start:0x021ad7a4 end:0x021ad7d4

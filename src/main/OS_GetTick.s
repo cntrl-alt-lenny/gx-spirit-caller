@@ -5,7 +5,7 @@
         .text
         .extern OS_DisableIrq
         .extern OS_RestoreIrq
-        .extern data_021a66c8
+        .extern gOsTickOverflows
         .global OS_GetTick
         .arm
 OS_GetTick:
@@ -51,6 +51,6 @@ OS_GetTick:
     ldmfd sp!, {lr}
     bx lr
 _LIT0: .word 0x04000100
-_LIT1: .word data_021a66c8
+_LIT1: .word gOsTickOverflows
 _LIT2: .word 0x0000ffff
 _LIT3: .word 0x04000214

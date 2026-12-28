@@ -1,26 +1,17 @@
+#include "game/ov002_battle.h"
 #include "game/card_ids.h"
+#include "game/ov002_effect.h"
 
-/* Ov002_FitsSlotAddClockCounters: leaf guard chain, idx must ==10; cf1a4 u16!=0; bit6 of
- * cf1ac word clear; slot id == CLOCK_TOWER_PRISON. First arg (self) is unused. */
-#include "ov002_core.h"
-
-extern char data_ov002_022cf1ac[];
-
-int Ov002_FitsSlotAddClockCounters(void *self, int player, int idx) {
-    int poff;
-    int ioff;
-    (void)self;
-    if (idx != 10)
+/* A face-up Clock Tower Prison in the Field Spell slot, with slot flag 6 clear. */
+int Ov002_FitsSlotAddClockCounters(Ov002Effect *unusedEffect, int player, int slot) {
+    if (slot != FIELD_SLOT) {
         return 0;
-    poff = (player & 1) * 0x868;
-    ioff = idx * 0x14;
-    if (*(unsigned short *)(data_ov002_022cf1a4 + poff + ioff) == 0)
-        return 0;
-    if ((*(unsigned int *)(data_ov002_022cf1ac + poff + ioff) >> 6) & 1)
-        return 0;
-    {
-        char *p = data_ov002_022cf16c + poff;
-        p += ioff;
-        return ((struct Ov002Slot *)(p + 0x30))->id == CLOCK_TOWER_PRISON;
     }
+    if (SLOT(player, slot).faceUp == 0) {
+        return 0;
+    }
+    if ((SLOT(player, slot).flags >> 6) & 1) {
+        return 0;
+    }
+    return SLOT(player, slot).card.id == CLOCK_TOWER_PRISON;
 }

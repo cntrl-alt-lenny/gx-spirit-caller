@@ -6,7 +6,7 @@ void Ov011_LoadHitMap(void) {
     MapWork *map = &gOv011_Map;
     char *path;
 
-    if (data_ov011_021d4000.work.hitMapFile != 0) {
+    if (gOv011_MapScene.work.hitMapFile != 0) {
         Task_InvokeLocked(map->hitMapFile);
     }
     switch (map->view) {
@@ -24,7 +24,7 @@ void Ov011_LoadHitMap(void) {
 }
 
 void Ov011_FreeHitMap(void) {
-    MapWork *work = &data_ov011_021d4000.work;
+    MapWork *work = &gOv011_MapScene.work;
     MapWork *map = &gOv011_Map;
 
     if (work->hitMapFile == 0) {
@@ -45,7 +45,7 @@ int Ov011_GetHitMapColour(int x, int y) {
     int entry, palette;
     u8 *tile;
 
-    switch (data_ov011_021d4000.work.view) {
+    switch (gOv011_MapScene.work.view) {
     case VIEW_ISLAND:
         entry = *(u16 *)(map->hitMap + map->hitMapEntrySize * ((x >> 3) + (row << 5)));
         palette = entry & 0x3ff;
@@ -66,7 +66,7 @@ int Ov011_GetTouchedSpot(void) {
     int x, y;
 
     Touch_GetPoint(&x, &y);
-    x += data_ov011_021d4000.work.scroll.x >> 12;
-    y += data_ov011_021d4000.work.scroll.y >> 12;
+    x += gOv011_MapScene.work.scroll.x >> 12;
+    y += gOv011_MapScene.work.scroll.y >> 12;
     return Ov011_GetHitMapColour(x, y) & 0xf;
 }

@@ -1,91 +1,59 @@
+/* Gives a UDP datagram to the first socket that waits on its port. `header` is the IP header,
+ * `packet` the UDP header and `size` the length of the two UDP parts. The datagram is dropped
+ * while the socket still holds an earlier one. */
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 
-typedef struct {
-    char pad[0x64];
-    unsigned int flag;
-} ctx_020919d8_t;
+#include "game/cps.h"
 
-typedef struct Connection Connection;
-struct Connection {
-    ctx_020919d8_t *thread;
-    int state;
-    unsigned char type, pad9;
-    unsigned short port;
-    char padc[8];
-    unsigned int address;
-    unsigned short peer_port, pad1a;
-    unsigned int peer_address;
-    char pad20[0x18];
-    int (*callback)(void *, unsigned int, Connection *);
-    unsigned int capacity;
-    void *buffer;
-    unsigned int length;
-};
-
-typedef struct Node Node;
-struct Node {
-    char pad[0x68];
-    Node *next;
-    char pad6c[0x38];
-    Connection *connection;
-};
-extern struct {
-    char pad[8];
-    Node *head;
-} gOsThreadInfo;
+#define IP_BROADCAST_ADDRESS 0xffffffff
 
 extern int check_tcpudpsum(void *packet, unsigned int a1, char *header, unsigned int initial);
 
-extern void func_02094688(const void *src, void *dst, unsigned int size);
+void dispatch_udp(CpsIpHeader *header, CpsUdpHeader *packet, unsigned int size) {
+    CpsSocket *socket;
+    OSThread *thread;
+    int savedIrqMask;
 
-static inline unsigned short Swap16(int v) {
-    return (v >> 8) | (v << 8);
-}
-
-static inline unsigned int Read32(unsigned short *p) {
-    return (Swap16(p[0]) << 16) | Swap16(p[1]);
-}
-
-void dispatch_udp(unsigned short *header, unsigned short *packet, unsigned int size) {
-    Connection *c;
-    Node *node;
-    int saved;
-
-    if (packet[3] != 0) {
-        if (check_tcpudpsum(packet, size, (char *)header, 0x11)) {
+    /* A checksum of 0 means the sender made none. */
+    if (packet->checksum != 0) {
+        if (check_tcpudpsum(packet, size, (char *)header, IP_PROTOCOL_UDP)) {
             return;
         }
     }
-    saved = OS_DisableIrq();
-    for (node = gOsThreadInfo.head; node; node = node->next) {
-        c = node->connection;
-        if (c && c->thread && c->type == 10 && c->port == Swap16(packet[1]) && (!c->peer_port ||
-            c->peer_port == Swap16(packet[0])) && (!c->peer_address ||
-            c->peer_address == 0xffffffff || c->peer_address == Read32(header + 6))) {
-            c->address = Read32(header + 8);
-            if (!c->peer_address) {
-                c->peer_address = Read32(header + 6);
-                c->peer_port = Swap16(packet[0]);
+    savedIrqMask = OS_DisableIrq();
+    for (thread = gOsThreadInfo.list; thread; thread = thread->nextInList) {
+        socket = thread->socket;
+        if (socket && socket->thread && socket->state == CPS_STATE_DATAGRAM &&
+            socket->localPort == Net_Swap16(packet->destinationPort) &&
+            (!socket->remotePort || socket->remotePort == Net_Swap16(packet->sourcePort)) &&
+            (!socket->remoteAddress || socket->remoteAddress == IP_BROADCAST_ADDRESS ||
+             socket->remoteAddress == Net_Read32(header->source))) {
+            socket->localAddress = Net_Read32(header->destination);
+            /* A socket without a peer takes the sender of its first datagram. */
+            if (!socket->remoteAddress) {
+                socket->remoteAddress = Net_Read32(header->source);
+                socket->remotePort = Net_Swap16(packet->sourcePort);
             }
-            if (!c->length) {
-                if (size - 8 > c->capacity) {
-                    c->length = c->capacity;
+            if (!socket->receiveLength) {
+                if (size - sizeof(CpsUdpHeader) > socket->receiveCapacity) {
+                    socket->receiveLength = socket->receiveCapacity;
                 } else {
-                    c->length = size - 8;
+                    socket->receiveLength = size - sizeof(CpsUdpHeader);
                 }
-                func_02094688(packet + 4, c->buffer, c->length);
-                if (c->state == 3) {
-                    c->state = 0;
-                    OS_WakeupThreadDirect(c->thread);
-                } else if (c->callback) {
-                    if (c->callback(c->buffer, c->length, c)) {
-                        c->length = 0;
+                func_02094688(packet + 1, socket->receiveBuffer, socket->receiveLength);
+                if (socket->wait == CPS_WAIT_DATAGRAM) {
+                    socket->wait = CPS_WAIT_NONE;
+                    OS_WakeupThreadDirect(socket->thread);
+                } else if (socket->udpCallback) {
+                    if (socket->udpCallback(socket->receiveBuffer, socket->receiveLength,
+                                            socket)) {
+                        socket->receiveLength = 0;
                     }
                 }
             }
             break;
         }
     }
-    OS_RestoreIrq(saved);
+    OS_RestoreIrq(savedIrqMask);
 }

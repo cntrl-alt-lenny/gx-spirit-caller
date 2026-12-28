@@ -1,117 +1,88 @@
 #include <runtime/stdio.h>
 
-typedef struct Cont0200afc8 Cont0200afc8;
-typedef struct Src13 Src13;
-typedef struct Dst13 Dst13;
-typedef struct Header Header;
-typedef struct Result Result;
-typedef struct Obj_0200f044 Obj_0200f044;
-typedef struct Obj Obj;
-typedef struct LookupObj LookupObj;
-typedef struct {
-    char bytes[0x68];
-} Archive;
-
-typedef struct {
-    char pad[0x80];
-    void *w80;
-    int pad84;
-    Cont0200afc8 *w88;
-} Sub;
-
-typedef struct {
-    void *w0;
-    void *arr[3];
-    Sub *w10;
-    short h14;
-    unsigned char b0 : 1;
-    unsigned char rest : 7;
-    unsigned char flags;
-} P;
-
-typedef struct {
-    char pad[0x94];
-    P p;
-} Main;
-
-typedef struct {
-    const char *resource;
-    int pad;
-    const char *name80;
-    int padc;
-    const char *name88;
-} Info;
+#include "game/script_objects.h"
 
 extern void Task_Invoke(void *block);
 extern void *Object3d_LoadFile(const char *path);
 extern int Object3d_FreeNodeAnimation(void *block);
-extern int Object3d_FreeMatrixTracks(Cont0200afc8 *group);
-extern Dst13 *Object3d_CreateNodeAnimation(Src13 *file);
-extern Result *Object3d_CreateMatrixTracks(Header *src);
-extern int Object3d_SetNodeAnimationMode(Obj_0200f044 *object, int mode, unsigned int val,
-        int flag);
-extern int Object3d_SetMatrixAnimationMode(Obj *o, unsigned int mode, unsigned int val, int flag);
-extern char *Script_GetCurrent(void);
-extern void *Script_FindObject(LookupObj *script, int type, int index);
-extern int func_0207dca8(int arg);
-extern int func_0207dcf8(void *self);
-extern int func_0207dd20(Archive *self, const char *name, Header *file);
-extern const char data_020c68ec[];
-extern const char data_020c68f0[];
+extern int Object3d_FreeMatrixTracks(MatrixTracks *tracks);
+struct NodeAnimationFile;
+struct MatrixTrackFile;
+extern NodeAnimation *Object3d_CreateNodeAnimation(struct NodeAnimationFile *file);
+extern MatrixTracks *Object3d_CreateMatrixTracks(struct MatrixTrackFile *file);
+extern int Object3d_SetNodeAnimationMode(Object3d *object, int mode, u32 value, int flag);
+extern int Object3d_SetMatrixAnimationMode(Object3d *object, u32 mode, u32 value, int flag);
+extern int Archive_GetFileAddress(int path);
+extern int Archive_Unmount(void *archive);
+extern int Archive_MountImage(MountedArchive *archive, const char *name, struct NarcHeader *file);
+extern const char gScriptModelArchiveName[];      /* "ARC" */
+extern const char gModelPathFormat[];      /* "ARC:/%s" */
 
-int Script_LoadModelAnimation(Main *o, int idx, unsigned int flags, Info *info) {
-    P *p = &o->p;
-    Archive archive;
+/* Gives the 3D object the node and matrix animations (flags: ANIMATE_*) of an archive: the one
+ * of data, kept in the given slot, or for a slot of -1 the model's own. A model that uses
+ * another's files takes the one in that model's slot. An archive already in a slot from 0 up is
+ * freed first, also in a model that borrows its files. */
+int Script_LoadModelAnimation(ScriptModel *model, int slot, u32 flags,
+    const ScriptModelData *data) {
+    ScriptModelResources *resources = &model->resources;
+    MountedArchive archive;
     char name[0x20];
-    void *v;
+    void *file;
 
-    idx = (signed char)idx;
-    if (idx >= 0 && p->arr[idx] != 0) {
-        Task_Invoke(p->arr[idx]);
-        p->arr[idx] = 0;
+    slot = (signed char)slot;
+    if (slot >= 0 && resources->animationFiles[slot] != 0) {
+        Task_Invoke(resources->animationFiles[slot]);
+        resources->animationFiles[slot] = 0;
     }
-    if (p->b0) {
-        char *base = Script_FindObject((LookupObj *)Script_GetCurrent(), 3, p->h14);
+    if (resources->borrowed) {
+        ScriptModel *source = Script_FindObject(Script_GetCurrent(), OBJECT_3D, resources->source);
 
-        v = *(void **)(base + idx * 4 + 0x98);
-        p->arr[idx] = v;
-    } else if (idx < 0) {
-        v = p->w0;
+        /* the pointer starts at slot 0, so slot -1 is resources.file */
+        file = (source->resources.slotFiles + 1)[slot];
+        (resources->slotFiles + 1)[slot] = file;
+    } else if (slot < 0) {
+        file = resources->file;
     } else {
-        v = Object3d_LoadFile(info->resource);
-        p->arr[idx] = v;
+        file = Object3d_LoadFile(data->archive);
+        resources->animationFiles[slot] = file;
     }
-    if (func_0207dd20(&archive, data_020c68ec, (Header *)v) == 0) {
+    if (Archive_MountImage(&archive, gScriptModelArchiveName, file) == 0) {
         return 0;
     }
-    if ((flags & 1) && (p->w10->w80 == 0 || !(flags & 0x80))) {
-        if (p->w10->w80 != 0) {
-            Object3d_FreeNodeAnimation(p->w10->w80);
-            p->w10->w80 = 0;
-            p->flags &= ~1;
+    if ((flags & ANIMATE_NODES) &&
+        (resources->object->nodeAnimation == 0 || !(flags & ANIMATE_KEEP))) {
+        if (resources->object->nodeAnimation != 0) {
+            Object3d_FreeNodeAnimation(resources->object->nodeAnimation);
+            resources->object->nodeAnimation = 0;
+            resources->animations &= ~ANIMATE_NODES;
         }
-        if (info->name80 != 0) {
-            sprintf(name, data_020c68f0, info->name80);
-            p->w10->w80 = Object3d_CreateNodeAnimation((Src13 *)func_0207dca8((int)name));
-            p->flags |= 1;
-            Object3d_SetNodeAnimationMode((Obj_0200f044 *)p->w10, 0, 0, 1);
-            Object3d_SetNodeAnimationMode((Obj_0200f044 *)p->w10, 1, 0, 1);
-        }
-    }
-    if ((flags & 4) && (p->w10->w88 == 0 || !(flags & 0x80))) {
-        if (p->w10->w88 != 0) {
-            Object3d_FreeMatrixTracks(p->w10->w88);
-            p->w10->w88 = 0;
-            p->flags &= ~4;
-        }
-        if (info->name88 != 0) {
-            sprintf(name, data_020c68f0, info->name88);
-            p->w10->w88 = (Cont0200afc8 *)Object3d_CreateMatrixTracks((Header *)func_0207dca8((int)name));
-            p->flags |= 4;
-            Object3d_SetMatrixAnimationMode((Obj *)p->w10, 0, 0, 1);
-            Object3d_SetMatrixAnimationMode((Obj *)p->w10, 1, 0, 1);
+        if (data->nodeAnimation != 0) {
+            sprintf(name, gModelPathFormat, data->nodeAnimation);
+            resources->object->nodeAnimation =
+                Object3d_CreateNodeAnimation(
+                    (struct NodeAnimationFile *)Archive_GetFileAddress((int)name));
+            resources->animations |= ANIMATE_NODES;
+            Object3d_SetNodeAnimationMode(resources->object, 0, 0, 1);
+            Object3d_SetNodeAnimationMode(resources->object, 1, 0, 1);
         }
     }
-    func_0207dcf8(&archive);
+    if ((flags & ANIMATE_MATRICES) &&
+        (resources->object->matrixTracks == 0 || !(flags & ANIMATE_KEEP))) {
+        if (resources->object->matrixTracks != 0) {
+            Object3d_FreeMatrixTracks(resources->object->matrixTracks);
+            resources->object->matrixTracks = 0;
+            resources->animations &= ~ANIMATE_MATRICES;
+        }
+        if (data->matrixAnimation != 0) {
+            sprintf(name, gModelPathFormat, data->matrixAnimation);
+            resources->object->matrixTracks =
+                Object3d_CreateMatrixTracks(
+                    (struct MatrixTrackFile *)Archive_GetFileAddress((int)name));
+            resources->animations |= ANIMATE_MATRICES;
+            Object3d_SetMatrixAnimationMode(resources->object, 0, 0, 1);
+            Object3d_SetMatrixAnimationMode(resources->object, 1, 0, 1);
+        }
+    }
+    Archive_Unmount(&archive);
     return 1;
 }

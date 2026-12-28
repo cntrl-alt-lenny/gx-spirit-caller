@@ -7,8 +7,8 @@
 extern int gSaveState[];
 extern u32 data_020c3f48;            /* largest lastMet value */
 extern int CARD_IsEnabled(void);
-extern void func_0209bef0(int lock_id);
-extern void func_0209bee0(int lock_id);
+extern void Cartridge_LockBackup(int lock_id);
+extern void Cartridge_UnlockBackup(int lock_id);
 extern int CARDi_RequestStreamCommand(int src, int dst, int length, int callback, int, int async,
         int type, int retry, int mode);
 extern u32 Save_GetChecksum(void *data, u32 length);
@@ -24,7 +24,7 @@ int Save_ReadFriends(Friend *friends) {
     if (CARD_IsEnabled()) {
         lock = OS_GetLockID();
         if (lock != -3) {
-            func_0209bef0((u16)lock);
+            Cartridge_LockBackup((u16)lock);
             gSaveState[1] |= !CARDi_RequestStreamCommand(0x8000, (int)header, 8, 0, 0, 0, 6, 1, 0);
             if (gSaveState[1] == 0 && header[0] == 0x59474652) {
                 gSaveState[1] |= !CARDi_RequestStreamCommand(0x8008, (int)friends,
@@ -36,7 +36,7 @@ int Save_ReadFriends(Friend *friends) {
             if (!ok) {
                 MI_CpuFill8(friends, 0, sizeof(Friend) * MAX_FRIENDS);
             }
-            func_0209bee0(lock & 0xffff);
+            Cartridge_UnlockBackup(lock & 0xffff);
             OS_ReleaseLockID((u32)lock << 16 >> 16);
         }
     }

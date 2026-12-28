@@ -1,58 +1,45 @@
 #include "game/ov002_dialog.h"
-#include <nitro/mi.h>
-#include <nitro/g2.h>
+#include "game/scene2d.h"
 
-typedef struct { char pad[0x1c]; unsigned int a:8; unsigned int b:8; } Obj;
-typedef struct {
- void *task; int f4; int f8; int fc;
- short f10; unsigned short f12;
- unsigned short f14;
- unsigned short f16;
- unsigned int f18;
- char tail[0xc];
-} Desc;
-extern char data_ov002_022cbd84[];
-extern char data_ov002_022cbda0[];
-extern void *File_Load(void *path, int alignment, int group);
-extern int GraphicsLoad_Init(Obj *load);
-extern int GraphicsLoad_Run(Desc *load);
-extern void Task_Invoke(void *block);
+enum { FRAME_TILES = 0xc440, LINE_BYTES = 32 * 2 };
 
+extern char gOv002_ReplyFramePath[];
+extern char gOv002_ReplyFrameSpritesPath[];
+
+/* Loads the tiles and the rows of the frame, and a second file for the sprites. Then draws the
+ * frame from self->row + 2: a top line, the given number of middle lines and a bottom line. */
 void Ov002_DrawReplyFrame(Ov002Dialog *self, int lines) {
     int i;
-    int base;
-    int screen;
-    int dest;
-    unsigned int load[10];
+    int top;
+    int offset;
+    char *line;
+    BackgroundLoad load;
 
-    GraphicsLoad_Init((Obj *)&load);
-    (*(void **)load) = File_Load(data_ov002_022cbd84, 4, 0);
-    load[2] = (int)self->work;
-    screen = 0xc440;
-    load[3] = screen;
-    (*(unsigned short *)((char *)load + 0x14)) = ((*(unsigned short *)((char *)load + 0x14)) &
-            ~0xf) | 8;
-    load[6] = (load[6] & ~0x1c000) | 0x1c000;
-    (*(short *)((char *)load + 0x10)) = 0x600;
-    (*(unsigned short *)((char *)load + 0x14)) = (*(unsigned short *)((char *)load + 0x14)) | 0x10;
-    GraphicsLoad_Run((Desc *)load);
-    Task_Invoke((*(void **)load));
-    GraphicsLoad_Init((Obj *)&load);
-    (*(void **)load) = File_Load(data_ov002_022cbda0, 4, 0);
-    (*(unsigned short *)((char *)load + 0x14)) = ((*(unsigned short *)((char *)load + 0x14)) &
-            ~0xf) | 9;
-    screen += 0x540;
-    load[3] = screen;
-    (*(short *)((char *)load + 0x10)) = -1;
-    GraphicsLoad_Run((Desc *)load);
-    Task_Invoke((*(void **)load));
-    base = self->row + 2;
-    MIi_CpuCopyFast((int *)(self->frameRows[0]), (int *)((char *)G2S_GetBG3ScrPtr() + (base << 6)),
-            0x40);
+    GraphicsLoad_Init(&load);
+    load.file = File_Load(gOv002_ReplyFramePath, 4, 0);
+    load.map = (int)self->work;
+    offset = FRAME_TILES;
+    load.tileOffset = offset;
+    load.layer = LAYER_DB_BG3;
+    load.extendedSlot = 7;
+    load.paletteOffset = 0x600;
+    load.useExtendedPalette = 1;
+    GraphicsLoad_Run(&load);
+    Task_Invoke(load.file);
+    GraphicsLoad_Init(&load);
+    load.file = File_Load(gOv002_ReplyFrameSpritesPath, 4, 0);
+    load.layer = LAYER_DB_OBJ;
+    offset += 0x540;
+    load.tileOffset = offset;
+    load.paletteOffset = -1;
+    GraphicsLoad_Run(&load);
+    Task_Invoke(load.file);
+    top = self->row + 2;
+    MIi_CpuCopyFast(self->frameRows[0], (char *)G2S_GetBG3ScrPtr() + top * LINE_BYTES, LINE_BYTES);
     for (i = 0; i < lines; i++) {
-        dest = (char *)G2S_GetBG3ScrPtr() + ((base + 1 + i) << 6);
-        MIi_CpuCopyFast(self->frameRows[1], (int *)dest, 0x40);
+        line = (char *)G2S_GetBG3ScrPtr() + (top + 1 + i) * LINE_BYTES;
+        MIi_CpuCopyFast(self->frameRows[1], line, LINE_BYTES);
     }
-    dest = (char *)G2S_GetBG3ScrPtr() + ((base + 1 + i) << 6);
-    MIi_CpuCopyFast(self->frameRows[2], (int *)dest, 0x40);
+    line = (char *)G2S_GetBG3ScrPtr() + (top + 1 + i) * LINE_BYTES;
+    MIi_CpuCopyFast(self->frameRows[2], line, LINE_BYTES);
 }

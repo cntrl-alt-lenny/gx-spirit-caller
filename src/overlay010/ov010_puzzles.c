@@ -92,7 +92,7 @@ typedef struct { u32 ids[DIFFICULTIES]; } TextIds;
 extern struct {
     char *path;                     /* "/DataRoom/puzzletree.bin" */
     u32 saveCount;
-} data_020c3f4c;
+} gPuzzleTreeFile;
 
 /* Finds out which puzzles may be in the list. */
 extern void Puzzle_ListShown(u32 *shown);
@@ -273,7 +273,8 @@ void Ov010_OnPuzzleTouched(int id, ScrollBarArea *row) {
     PLAY_SOUND(SOUND_CURSOR);
 }
 
-int Ov010_OnPuzzleScrolled(void) {
+struct SoundEntry;
+struct SoundEntry *Ov010_OnPuzzleScrolled(void) {
     return PLAY_SOUND(SOUND_CURSOR);
 }
 
@@ -505,7 +506,7 @@ int Ov010_InitPuzzles(void) {
     SpriteList_Create(ENGINE_SUB);
     REG_DB_DISPCNT = (REG_DB_DISPCNT & ~SPRITE_MAPPING_MASK) | SPRITE_MAPPING_1D_128K;
     NNS_G2dInitOamManagerModule();
-    func_0207f138(&gOv010_Puzzles.sprites, 0, 128, 1);
+    G2d_ReserveSpriteSlots(&gOv010_Puzzles.sprites, 0, 128, 1);
     REG_DB_BG0CNT &= ~BGCNT_MOSAIC;
     REG_DB_MOSAIC_BG = 0;
     REG_DB_MOSAIC_OBJ = 0;
@@ -520,7 +521,7 @@ int Ov010_InitPuzzles(void) {
         TextIds ids;
 
         Ov005_ClearTree(&gOv005_Tree);
-        Ov005_LoadTree(gOv010_Puzzles.tree, data_020c3f4c.path);
+        Ov005_LoadTree(gOv010_Puzzles.tree, gPuzzleTreeFile.path);
         Puzzle_ListShown(shown);
         Copy32(shown, gSave.puzzlesShown, sizeof(shown));
         for (i = 1; i <= Ov005_GetTreeItemCount(puzzles->tree); i++) {

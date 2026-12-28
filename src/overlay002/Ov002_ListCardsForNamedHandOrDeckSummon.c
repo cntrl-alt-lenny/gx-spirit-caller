@@ -1,15 +1,14 @@
 #include "game/ov002_effect_steps.h"
 
-extern u32 data_ov002_022cf178[];
-extern u32 data_ov002_022cf17c[];
 extern int Card_HasSameName(int first, int second);
-extern int func_0202f620(int card, int *out);
-extern int func_ov002_021ca3f0(int, int);
+extern int Card_ListNamedSummonTargets(int card, int *out);
+extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
 
+/* Lists the cards in the hand and the deck with a name that the effect may summon. For Level Up!
+ * and 0x19d8 the filter is the card that is replaced. */
 void Ov002_ListCardsForNamedHandOrDeckSummon(int player, int effectId, int filter) {
     int candidates[2] = {0, 0};
     u32 i;
-    u32 rowOffset;
 
     switch (effectId) {
     case TIME_WIZARD:
@@ -71,7 +70,7 @@ void Ov002_ListCardsForNamedHandOrDeckSummon(int player, int effectId, int filte
         candidates[0] = ARMED_DRAGON_LV7;
         break;
     case LEVEL_UP:
-        func_0202f620(filter, candidates);
+        Card_ListNamedSummonTargets(filter, candidates);
         break;
     case SILENT_SWORDSMAN_LV3:
         candidates[0] = SILENT_SWORDSMAN_LV5;
@@ -141,38 +140,20 @@ void Ov002_ListCardsForNamedHandOrDeckSummon(int player, int effectId, int filte
         candidates[0] = 0x1ade;
         break;
     }
-    rowOffset = (player & 1) * (int)sizeof(Ov002Player);
-    i = 0;
-    if (i < *(u32 *)((char *)data_ov002_022cf178 + rowOffset)) {
-        Ov002CardWord *card;
-        Ov002Player *base = (Ov002Player *)((char *)&DUEL + rowOffset);
-        card = base->hand;
-        do {
-            int id = card->id;
-            if ((Card_HasSameName(candidates[0], id) || Card_HasSameName(candidates[1], id)) &&
-                    func_ov002_021ca3f0(player, id)) {
-                Ov002_AddToCardList(player, HAND, i);
-            }
-            i++;
-            card++;
-        } while (i < base->handCount);
+    for (i = 0; i < DUEL.players[player & 1].handCount; i++) {
+        int id = DUEL.players[player & 1].hand[i].id;
+
+        if ((Card_HasSameName(candidates[0], id) || Card_HasSameName(candidates[1], id)) &&
+                Ov002_IsSummonTypeAndAttributeAllowed(player, id)) {
+            Ov002_AddToCardList(player, HAND, i);
+        }
     }
-    {
-        Ov002CardWord *card;
-        Ov002Player *base;
-        u32 i = 0;
-        if (i < *(u32 *)((char *)data_ov002_022cf17c + rowOffset)) {
-            base = (Ov002Player *)((char *)&DUEL + rowOffset);
-            card = base->deck;
-            do {
-                int id = card->id;
-                if ((Card_HasSameName(candidates[0], id) || Card_HasSameName(candidates[1], id)) &&
-                        func_ov002_021ca3f0(player, id)) {
-                    Ov002_AddToCardList(player, DECK, i);
-                }
-                i++;
-                card++;
-            } while (i < base->deckCount);
+    for (i = 0; i < DUEL.players[player & 1].deckCount; i++) {
+        int id = DUEL.players[player & 1].deck[i].id;
+
+        if ((Card_HasSameName(candidates[0], id) || Card_HasSameName(candidates[1], id)) &&
+                Ov002_IsSummonTypeAndAttributeAllowed(player, id)) {
+            Ov002_AddToCardList(player, DECK, i);
         }
     }
 }

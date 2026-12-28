@@ -12,7 +12,7 @@
  *     ldmia sp!, {r4, pc}
  */
 
-extern int Ov002_GetSpellImmunityMask(int self, int idx);
+extern int Ov002_GetSpellImmunityMask(int player, int slot);
 
 int Ov002_IsUnaffectedBySpell(int a, int b, int c) {
     return ((c + 1) & Ov002_GetSpellImmunityMask(a, b)) > 0;

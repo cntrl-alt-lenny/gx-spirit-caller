@@ -1,36 +1,32 @@
-/* Always clears state afterward. */
-typedef struct Obj02033554 {
-    char pad_e78[0xe78];
-    int  f_e78;
-    int  f_e7c;
-    int  f_e80;  /* state, +0xe80 */
-} Obj02033554;
+#include "../game/wifi_session.h"
 
-extern void Wifi_LogOut(void *p);
-extern void func_02033464(void *p);
-extern void func_0204524c(void);
+extern int Wifi_LogOut(WifiSession *session);
+extern void Wifi_CloseConnection(void *session);
+extern void Dwc_ClearError(void);
 
-void func_02033504(Obj02033554 *obj) {
-    switch (obj->f_e80) {
+/* Ends what the last error has made useless (type 3: the login, 6: the connection too), then
+ * forgets the error. All types are listed: the original has a jump table. */
+void Wifi_CleanUpAndClearError(WifiSession *session) {
+    switch (session->errorType) {
     case 0:
     case 1:
     case 2:
         break;
     case 3:
-        Wifi_LogOut(obj);
+        Wifi_LogOut(session);
         break;
     case 4:
     case 5:
         break;
     case 6:
-        Wifi_LogOut(obj);
-        func_02033464(obj);
+        Wifi_LogOut(session);
+        Wifi_CloseConnection(session);
         break;
     case 7:
         break;
     }
-    obj->f_e78 = 0;
-    obj->f_e7c = 0;
-    obj->f_e80 = 0;
-    func_0204524c();
+    session->error = 0;
+    session->errorCode = 0;
+    session->errorType = 0;
+    Dwc_ClearError();
 }

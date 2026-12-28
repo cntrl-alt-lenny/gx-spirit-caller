@@ -66,7 +66,7 @@ src/jpn/overlay000/ov000_021aadd8.c:
     complete
     .text start:0x021aadd8 end:0x021aade4
 
-src/jpn/overlay000/func_ov000_021aade4.c:
+src/jpn/overlay000/Ov000_ResetOwnerAndFreePath.c:
     complete
     .text start:0x021aade4 end:0x021aae04
 

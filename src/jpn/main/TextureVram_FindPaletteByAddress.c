@@ -1,35 +1,18 @@
-typedef struct Node0200fdc0 {
-    struct Node0200fdc0 *next;
-    char pad[0x8];
-    unsigned int fieldc;
-} Node0200fdc0;
+#include "../game/object3d.h"
 
-typedef struct {
-    char pad[0x910];
-    Node0200fdc0 *head;
-} Data0218dbc8;
+/* The block at the address of this palette, or 0. */
+VramBlock *TextureVram_FindPaletteByAddress(ModelPalette *palette) {
+    VramBlock *block = gTextureVram.palettes;
+    u32 address;
 
-typedef struct {
-    char pad[0x8];
-    int field8;
-} Arg0200fdc0;
-
-extern Data0218dbc8 data_0218dae8;
-
-Node0200fdc0 *TextureVram_FindPaletteByAddress(Arg0200fdc0 *entry) {
-    Node0200fdc0 *node = data_0218dae8.head;
-    int key;
-
-    if (node == 0) {
-        goto notfound;
+    if (block != 0) {
+        address = palette->address;
+        do {
+            if (address == block->address) {
+                return block;
+            }
+            block = block->next;
+        } while (block != 0);
     }
-    key = entry->field8;
-    do {
-        if (key == (int)(node->fieldc >> 12)) {
-            return node;
-        }
-        node = node->next;
-    } while (node != 0);
-notfound:
     return 0;
 }

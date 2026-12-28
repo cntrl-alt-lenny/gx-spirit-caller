@@ -5,7 +5,7 @@ void Ov003_AddFigure(Janken *janken, int side) {
     u32 looks;
     int index = SIDE_INDEX(side);
 
-    if (data_02104c68[index] == 0) {
+    if (gSharedState_DuelistIds[index] == 0) {
         if (side != SIDE_PLAYER) {
             looks = gSharedState.opponentLooks;
         } else {
@@ -27,7 +27,7 @@ void Ov003_AddFigure(Janken *janken, int side) {
         Ov003_AddFigurePart(janken, side, 0, 0, 0, 3, 3);
         Ov003_AddFigurePart(janken, side, 0, 1, 0, 2, 3);
         Ov003_AddFigurePart(janken, side, 0, 2, 0, 2, 3);
-        if (Ov003_HasSpirit(janken, data_02104c68[index])) {
+        if (Ov003_HasSpirit(janken, gSharedState_DuelistIds[index])) {
             Ov003_AddFigurePart(janken, side, PART_SPIRIT, 0, 0, 5, 3);
         }
     }

@@ -1,29 +1,26 @@
+/* Connects TCP if needed and runs the client's handshake. Returns 0 on success, 1 on failure. */
 #include <nitro/cps_hash.h>
 
-typedef struct {
-    char pad_00[0x8];
-    unsigned char field_8;
-    char pad_09[3];
-    void *field_c;
-} A0Type_02074c74;
+#include "../game/cps.h"
 
-extern int CPSi_TcpConnectRaw(A0Type_02074c74 *self);
-extern int ssl_connect_try(A0Type_02074c74 *a0);
+extern int ssl_connect_try(CpsSocket *socket);
 
-int CPSi_SslConnect(A0Type_02074c74 *connection) {
-    char *r4 = (char *)connection->field_c;
-    if (connection->field_8 != 4) {
-        if (CPSi_TcpConnectRaw(connection) != 0) {
+int CPSi_SslConnect(CpsSocket *socket) {
+    CpsSsl *ssl = socket->ssl;
+
+    if (socket->state != CPS_STATE_ESTABLISHED) {
+        if (CPSi_TcpConnectRaw(socket) != 0) {
             return 1;
         }
     }
-    *(unsigned char *)(r4 + 0x455) = 0;
-    *(int *)(r4 + 0x1d4) = 0;
+    ssl->state = CPS_SSL_NONE;
+    ssl->readMacSecret = NULL;
     {
-        void *p = r4 + 0x2ec;
-        *(unsigned char *)(r4 + 0x454) = 0;
-        CPSi_sha1_init(p);
+        CpsSha1 *sha1 = &ssl->handshakeSha1;
+
+        ssl->isServer = 0;
+        CPSi_sha1_init(sha1);
     }
-    CPSi_md5_init(r4 + 0x3a4);
-    return ssl_connect_try(connection);
+    CPSi_md5_init(&ssl->handshakeMd5);
+    return ssl_connect_try(socket);
 }

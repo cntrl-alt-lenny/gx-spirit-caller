@@ -1,52 +1,48 @@
-/* client_hello_v2: parse a type-3 variant record: pick the matching entry from
- * the leading list, then copy (zero-padding when short) the trailing name. */
+/* Server: reads a ClientHello in the SSL 2.0 format; it must still offer version 3. Its challenge
+ * becomes the client random, right-aligned and zero-filled when shorter than 32 bytes. */
 #include <nitro/mi.h>
 
-typedef struct {
-    unsigned char _pad_00[0x30];
-    unsigned char f30;
-    unsigned char _pad_31;
-    unsigned short f32;
-    unsigned char _pad_34[0x455 - 0x34];
-    unsigned char f455;
-} Ctx;
-extern int version_ok(int a, int b);
-extern int select_method(void *p, int n, int m);
-extern void func_02094688(void *src, void *dst, int n);
+#include "game/cps.h"
 
-void client_hello_v2(Ctx *c, unsigned char *p) {
-    int len;
-    int hi;
-    int lo;
-    int a;
-    int nlen;
-    unsigned short r;
-    unsigned char *name;
+extern int version_ok(int major, int minor);
+extern u16 select_method(void *list, int count, int stride);
+
+void client_hello_v2(CpsSsl *ssl, u8 *p) {
+    int specsLength;
+    int high;
+    int low;
+    int idLength;
+    int challengeLength;
+    int selected;
+    u16 suite;
+    u8 *challenge;
 
     if (version_ok(p[0], p[1]) == 0) {
         return;
     }
-    hi = p[2];
-    lo = p[3];
-    len = (hi << 8) + lo;
-    r = select_method(p + 8, len / 3, 3);
-    if (r == 0) {
+    high = p[2];
+    low = p[3];
+    specsLength = (high << 8) + low;
+    selected = select_method(p + 8, specsLength / 3, 3);
+    suite = (u16)selected;
+    if (suite == 0) {
         return;
     }
-    c->f32 = r;
-    hi = p[4];
-    lo = p[5];
-    a = (hi << 8) + lo;
-    hi = p[6];
-    lo = p[7];
-    nlen = (hi << 8) + lo;
-    name = p + (len + 8 + a);
-    c->f30 = 0;
-    if (nlen >= 0x20) {
-        func_02094688(name, (char *)c + 0x34, 0x20);
+    ssl->cipherSuite = suite;
+    high = p[4];
+    low = p[5];
+    idLength = (high << 8) + low;
+    high = p[6];
+    low = p[7];
+    challengeLength = (high << 8) + low;
+    challenge = p + (specsLength + 8 + idLength);
+    ssl->hasSessionId = 0;
+    if (challengeLength >= CPS_SSL_RANDOM_SIZE) {
+        func_02094688(challenge, ssl->clientRandom, CPS_SSL_RANDOM_SIZE);
     } else {
-        MI_CpuFill8((char *)c + 0x34, 0, 0x20 - nlen);
-        func_02094688(name, (char *)c + 0x54 - nlen, nlen);
+        MI_CpuFill8(ssl->clientRandom, 0, CPS_SSL_RANDOM_SIZE - challengeLength);
+        func_02094688(challenge, ssl->clientRandom + CPS_SSL_RANDOM_SIZE - challengeLength,
+            challengeLength);
     }
-    c->f455 = 1;
+    ssl->state = CPS_SSL_CLIENT_HELLO;
 }

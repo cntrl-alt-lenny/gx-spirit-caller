@@ -6,20 +6,20 @@ enum { GRADIUS = 0x1414, TOON_DARK_MAGICIAN_GIRL = 0x154a, GRAVITY_AXE_GRARL = 0
 
 extern int Card_IsMonster(int id);
 extern s32 Ov002_FindInDeck(s32 side, s32 copy);
-extern s32 Ov002_FindInHand(u32, u32);
+extern s32 Ov002_FindInHand(u32 player, u32 copy);
 extern int Ov002_CountActiveCards(int id);
 extern int Ov002_CountFaceUpCardsOf(int player, int id);
-extern int Ov002_CountFaceUpCards(int);
-extern int Ov002_CountFaceUpSlotMatches(int self, int);
+extern int Ov002_CountFaceUpCards(int arg0);
+extern int Ov002_CountFaceUpSlotMatches(int player, int cardId);
 extern int Ov002_HasFaceUpToonWorld(int arg);
-extern int Ov002_CountMonsters(int);
-extern int Ov002_CountFreeMonsterZones(int);
+extern int Ov002_CountMonsters(int player);
+extern int Ov002_CountFreeMonsterZones(int arg0);
 extern int Ov002_CountTributableMonstersExcept(int self, int excludeKey);
-extern int Ov002_IsCardProhibited(int, int);
-extern int func_ov002_021c37e4(int side, int copy);
-extern int func_ov002_021c9b08(int, int);
-extern int Ov002_CanSpecialSummon(int);
-extern int func_ov002_021ca310(int, int);
+extern int Ov002_IsCardProhibited(int cardId, int copy);
+extern int Ov002_GetHandCardLevel(int side, int copy);
+extern int Ov002_PassesCardBanAndLifePointChecks(int arg0, int arg1);
+extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
 extern int Ov002_HasMothSummonTribute(int summoner, int cardId);
 extern int Ov002_HasSpecialSummonTribute(int summoner, int cardId);
 extern int Ov002_HasRequiredSpecialSummonTributes(int summoner, int cardId);
@@ -59,7 +59,7 @@ int Ov002_GetSpecialSummonMask(int player, int copy) {
         }
         return 0;
     }
-    if (func_ov002_021ca310(player, card) == 0) {
+    if (Ov002_IsSummonTypeAndAttributeAllowed(player, card) == 0) {
         return actions;
     }
     switch (card) {
@@ -98,7 +98,7 @@ int Ov002_GetSpecialSummonMask(int player, int copy) {
             break;
         }
     default:
-        if (func_ov002_021c9b08(player, card) == 0) {
+        if (Ov002_PassesCardBanAndLifePointChecks(player, card) == 0) {
             if (player == DUEL_INFO.localPlayer) {
                 DUEL.unk1d80 = 0x17;
             }
@@ -294,7 +294,7 @@ int Ov002_GetSpecialSummonMask(int player, int copy) {
         if (Ov002_HasFaceUpToonWorld(player) == 0) {
             return 0;
         }
-        switch (func_ov002_021c37e4(player, copy)) {
+        switch (Ov002_GetHandCardLevel(player, copy)) {
         case 0:
         case 1:
         case 2:

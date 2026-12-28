@@ -2,22 +2,22 @@
 typedef unsigned long long u64;
 typedef int (*CharSource)(void *context, int c, int unread);
 #define U64_MAX 0xffffffffffffffffULL
-extern const unsigned short data_020c3660[]; /* character classes */
-extern const unsigned char data_020c35e0[]; /* upper-case table */
+extern const unsigned short gCharClasses[]; /* character classes */
+extern const unsigned char gUpperCaseTable[]; /* upper-case table */
 static inline int IsSpace(int c) {
-    return (c < 0 || c >= 128) ? 0 : (data_020c3660[c] & 0x100);
+    return (c < 0 || c >= 128) ? 0 : (gCharClasses[c] & 0x100);
 }
 
 static inline int IsDigit(int c) {
-    return (c < 0 || c >= 128) ? 0 : (data_020c3660[c] & 0x8);
+    return (c < 0 || c >= 128) ? 0 : (gCharClasses[c] & 0x8);
 }
 
 static inline int IsAlpha(int c) {
-    return (c < 0 || c >= 128) ? 0 : (data_020c3660[c] & 0x1);
+    return (c < 0 || c >= 128) ? 0 : (gCharClasses[c] & 0x1);
 }
 
 static inline int ToUpper(int c) {
-    return (c < 0 || c >= 128) ? c : data_020c35e0[c];
+    return (c < 0 || c >= 128) ? c : gUpperCaseTable[c];
 }
 
 u64 __strtoull(int base, int limit, CharSource read, void *context, int *consumed, int *negative,

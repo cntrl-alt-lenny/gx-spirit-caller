@@ -22,7 +22,7 @@ void Ov002_ListCardsForRollOut(int player, int unused1, int unused2) {
  m.slot = 11;
  m.mode = 0;
  for (i = 0; i <= 4; i++) {
-  if (data_ov002_022cf08c.players[player & 1].slots[i].card.id && data_ov002_022cf08c.players[player & 1].slots[i].active) {
+  if (gOv002_Duel.players[player & 1].slots[i].card.id && gOv002_Duel.players[player & 1].slots[i].active) {
    any = 1;
    flags[i] = 1;
   } else {
@@ -31,9 +31,9 @@ void Ov002_ListCardsForRollOut(int player, int unused1, int unused2) {
  }
  if (!any) return;
  i = 0;
- if (i < data_ov002_022cf08c.players[player & 1].graveCount) {
+ if (i < gOv002_Duel.players[player & 1].graveCount) {
  do {
-  Ov002CardWord *c = &data_ov002_022cf08c.players[player & 1].grave[i];
+  Ov002CardWord *c = &gOv002_Duel.players[player & 1].grave[i];
   int id = c->id;
   if (Card_IsUnion(id) != 0) {
    m.id = id;
@@ -46,6 +46,6 @@ void Ov002_ListCardsForRollOut(int player, int unused1, int unused2) {
    }
   }
   i++;
- } while (i < data_ov002_022cf08c.players[player & 1].graveCount);
+ } while (i < gOv002_Duel.players[player & 1].graveCount);
  }
 }

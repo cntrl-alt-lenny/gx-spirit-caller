@@ -1,84 +1,83 @@
-#include <nitro/cps_soc.h>
+#include <game/sockets.h>
 #include <nitro/os_time.h>
 
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-extern int CPS_SocGetLength(void);
-extern int CPS_SocRead(int *out);
-extern int maccmp(const unsigned short *left, const unsigned short *right);
-extern void func_0207445c(void);
-extern u32 data_0219eee8, data_0219eeec, data_0219eef8, data_0219ef00, data_0219ef18, gOwnIpAddress;
-extern u32 data_0219ef34[2];
-extern u16 data_0219ef2c[];
-extern int (*data_0219ef14)(void);
-#define BE32(p) (((u32)(u16)(((p)[0] << 8) | (p)[1]) << 16) | (u16)(((p)[2] << 8) | (p)[3]))
+#define READ_BE32(p) \
+    (((unsigned int)(u16)(((p)[0] << 8) | (p)[1]) << 16) | (u16)(((p)[2] << 8) | (p)[3]))
 
-int dhcp_analyze_response(u32 id, int timeout) {
+extern int maccmp(const unsigned short *left, const unsigned short *right); /* 0 when equal */
+
+/* Waits for the answer to a DHCP message, longer with each attempt (from 0), and stores what its
+ * options say. Returns DHCP_RESPONSE_... */
+int dhcp_analyze_response(unsigned int transactionId, int attempt) {
     int len;
     int result;
-    u32 start;
+    unsigned int start;
     int limit;
 
-    limit = (timeout + 1) * 15;
+    limit = (attempt + 1) * 15; /* in units of 65536 ticks */
     start = OS_GetTick() >> 16;
-    result = 0;
-    while (data_0219ef14() != 0 && result == 0 && (int)((u32)(OS_GetTick() >> 16) -
-        start) < limit) {
+    result = DHCP_RESPONSE_NONE;
+    while (gCpsLinkIsOnFunc() != 0 && result == DHCP_RESPONSE_NONE &&
+           (int)((unsigned int)(OS_GetTick() >> 16) - start) < limit) {
         if (CPS_SocGetLength() == 0) {
-            func_0207445c();
+            Cps_YieldOrSleep();
         } else {
-            u8 *p = (u8 *)CPS_SocRead(&len);
+            u8 *p = CPS_SocRead(&len);
 
-            if ((u32)len > 0xf0 && p[0] == 2 && id == ((u32)(u16)((*(u16 *)(p + 4) >> 8) |
-                (*(u16 *)(p + 4) << 8)) << 16 | (u16)((*(u16 *)(p + 6) >> 8) | (*(u16 *)(p + 6) <<
-                8))) && maccmp((u16 *)(p + 0x1c), data_0219ef2c) == 0) {
+            if ((unsigned int)len > 0xf0 && ((DhcpMessage *)p)->op == DHCP_REPLY &&
+                transactionId ==
+                    ((unsigned int)(u16)SWAP16(((DhcpMessage *)p)->transactionId[0]) << 16 |
+                     (u16)SWAP16(((DhcpMessage *)p)->transactionId[1])) &&
+                maccmp((u16 *)((DhcpMessage *)p)->hardwareAddress, (u16 *)gOwnMacAddress) == 0) {
                 u8 *end;
-                u32 value;
+                unsigned int address;
 
-                value = BE32(p + 0x10);
+                address = READ_BE32(((DhcpMessage *)p)->yourAddress);
                 end = p + len;
-                result = 3;
-                if (p[0xec] == 0x63 && p[0xed] == 0x82 && p[0xee] == 0x53) {
-                    u8 *base = p;
+                result = DHCP_RESPONSE_OTHER;
+                if (((DhcpMessage *)p)->cookie[0] == 0x63 &&
+                    ((DhcpMessage *)p)->cookie[1] == 0x82 &&
+                    ((DhcpMessage *)p)->cookie[2] == 0x53) {
+                    DhcpMessage *message = (DhcpMessage *)p;
 
                     p += 0xf0;
-                    if (base[0xef] == 0x63) {
-                        u8 tag;
-                        while (p < end && (tag = *p++) != 0xff) {
-                            if (tag != 0) {
-                                switch (tag) {
-                                case 1:
-                                    data_0219eee8 = BE32(p + 1);
+                    if (message->cookie[3] == 0x63) {
+                        /* An option: its number, the size of its data, the data. 0 is padding. */
+                        u8 option;
+                        while (p < end && (option = *p++) != DHCP_OPTION_END) {
+                            if (option != 0) {
+                                switch (option) {
+                                case DHCP_OPTION_SUBNET_MASK:
+                                    gSubnetMask = READ_BE32(p + 1);
                                     break;
-                                case 3:
-                                    data_0219eef8 = BE32(p + 1);
+                                case DHCP_OPTION_ROUTER:
+                                    gGatewayIpAddress = READ_BE32(p + 1);
                                     break;
-                                case 6:
+                                case DHCP_OPTION_NAME_SERVERS:
                                     if (*p < 8) {
-                                        data_0219ef34[1] = 0;
+                                        gDnsServers[1] = 0;
                                     } else {
-                                        data_0219ef34[1] = BE32(p + 5);
+                                        gDnsServers[1] = READ_BE32(p + 5);
                                     }
-                                    data_0219ef34[0] = BE32(p + 1);
+                                    gDnsServers[0] = READ_BE32(p + 1);
                                     break;
-                                case 0x33:
-                                    data_0219ef18 = BE32(p + 1);
+                                case DHCP_OPTION_LEASE_TIME:
+                                    gDhcpLeaseTime = READ_BE32(p + 1);
                                     break;
-                                case 0x35:
+                                case DHCP_OPTION_MESSAGE_TYPE:
                                     switch (p[1]) {
-                                    case 2:
-                                        result = 1;
-                                        data_0219ef00 = value;
+                                    case DHCP_OFFER:
+                                        result = DHCP_RESPONSE_OFFER;
+                                        gDhcpRequestedIpAddress = address;
                                         break;
-                                    case 5:
-                                        result = 2;
-                                        gOwnIpAddress = value;
+                                    case DHCP_ACK:
+                                        result = DHCP_RESPONSE_ACK;
+                                        gOwnIpAddress = address;
                                         break;
                                     }
                                     break;
-                                case 0x36:
-                                    data_0219eeec = BE32(p + 1);
+                                case DHCP_OPTION_SERVER_ID:
+                                    gDhcpServerAddress = READ_BE32(p + 1);
                                     break;
                                 }
                                 p += *p + 1;

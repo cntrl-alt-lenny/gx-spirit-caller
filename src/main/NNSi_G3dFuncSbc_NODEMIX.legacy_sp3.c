@@ -5,6 +5,7 @@
 #include <nitro/g3.h>
 #include <nitro/mi.h>
 #include <nnsys/g3d_ge.h>
+#include "game/library_objects.h"
 
 typedef unsigned char u8;
 typedef unsigned int u32;
@@ -22,7 +23,7 @@ typedef struct {
     s32 m[3][3];
 } Mtx33;
 /* One cache record is a Mtx44 followed by a Mtx33 (0x64 bytes, 64 records from
- * data_021a2f20 to data_021a4820). data_021a2f60 is the Mtx33 of record 0, so
+ * gG3dNodeMixMtxCache to gG3dGeBuffer). gG3dNodeMixCache_Normal is the Mtx33 of record 0, so
  * indexing it walks the same records from there. */
 typedef struct {
     Mtx44 pos;
@@ -42,18 +43,8 @@ struct Resource {
     char pad[0x10];
     int offset;
 };
-struct Link {
-    int pad;
-    struct Resource *resource;
-};
-struct Context {
-    u8 *pc;
-    struct Link *link;
-    char pad[0xc4];
-    u32 cached[2];
-};
-extern CachedMtx data_021a2f20[];
-extern CachedNrm data_021a2f60[];
+extern CachedMtx gG3dNodeMixMtxCache[];
+extern CachedNrm gG3dNodeMixCache_Normal[];
 extern void G3_MultMtx33(const void *matrix);
 extern void G3_MultMtx43(const void *matrix);
 extern int G3X_GetVectorMtx(int *out);
@@ -82,8 +73,8 @@ static inline void addNormal(Mtx33 *sum, const Mtx33 *src, s64 weight) {
     sum->m[2][2] += (weight * src->m[2][2]) >> 12;
 }
 
-void NNSi_G3dFuncSbc_NODEMIX(struct Context *ctx) {
-    struct Resource *res = ctx->link->resource;
+void NNSi_G3dFuncSbc_NODEMIX(G3dRenderState *ctx) {
+    struct Resource *res = (struct Resource *)ctx->renderObj->model;
     u8 *pc = ctx->pc;
     EnvelopeMtx *envelope = (EnvelopeMtx *)((u8 *)res + res->offset);
     u32 count = pc[2];
@@ -106,11 +97,11 @@ void NNSi_G3dFuncSbc_NODEMIX(struct Context *ctx) {
     REG_MTX_MODE = 2;
     for (i = 0; i < count; i++) {
         u32 id = entry[1];
-        int cached = isBitSet(ctx->cached, id);
+        int cached = isBitSet(ctx->unkcc, id);
 
-        mtx = &data_021a2f20[id].pos;
+        mtx = &gG3dNodeMixMtxCache[id].pos;
         if (!cached) {
-            setBit(ctx->cached, id);
+            setBit(ctx->unkcc, id);
             REG_MTX_RESTORE = entry[0];
             REG_MTX_MODE = 1;
             G3_MultMtx43(&envelope[id].invPos);
@@ -138,7 +129,7 @@ void NNSi_G3dFuncSbc_NODEMIX(struct Context *ctx) {
         sum.pos.m[3][0] += (weight * mtx->m[3][0]) >> 12;
         sum.pos.m[3][1] += (weight * mtx->m[3][1]) >> 12;
         sum.pos.m[3][2] += (weight * mtx->m[3][2]) >> 12;
-        nrm = &data_021a2f60[id].nrm;
+        nrm = &gG3dNodeMixCache_Normal[id].nrm;
         entry += 3;
         if (!cached) {
             while (G3X_GetVectorMtx(&nrm->m[0][0]) != 0) {

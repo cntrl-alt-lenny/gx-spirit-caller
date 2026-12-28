@@ -1,25 +1,28 @@
-#include "ov002_core.h"
+#include "../game/ov002_effect_steps.h"
+#include "../game/ov002_turn.h"
 
-extern int Ov002_EffectStillFitsSlot(int effect, int player, int slot);
-extern int Ov002_TryChangePosition(struct Ov002Self *self, int player, int idx, int arg3, int arg4);
-extern int func_ov002_021d5918(struct Ov002Self *arg0, int arg1,
-                               int arg2, u16 arg3, u16 arg4, u16 arg5);
+extern void Ov002_BeginEventGroup(void);
+extern void Ov002_EndEventGroup(void);
+extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
+extern int Ov002_TryChangePosition(Ov002Effect *effect, int player, int slot, int toggleFace,
+        int limit);
+extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource,
+        u16 kind, u16 value);
 
-int Ov002_ResolveCurseOfAnubis(struct Ov002Self *self) {
-    int tag, j, i;
+/* Both sides, the turn player's first. */
+int Ov002_ResolveCurseOfAnubis(Ov002Effect *effect) {
+    int player, slot, i;
 
-    func_ov002_021e2a4c();
-
+    Ov002_BeginEventGroup();
     for (i = 0; i < 2; i++) {
-        tag = D016C->f_cec ^ i;
-        for (j = 0; j < 5; j++) {
-            if (Ov002_EffectStillFitsSlot((int)self, tag, j) != 0) {
-                Ov002_TryChangePosition(self, tag, j, 0, 0);
-                func_ov002_021d5918(self, tag, j, self->f0, 2, 0);
+        player = TURN.turnPlayer ^ i;
+        for (slot = 0; slot < MONSTER_SLOTS; slot++) {
+            if (Ov002_EffectStillFitsSlot(effect, player, slot) != 0) {
+                Ov002_TryChangePosition(effect, player, slot, 0, 0);
+                Ov002_TryAddSlotEffect(effect, player, slot, effect->id, 2, 0);
             }
         }
     }
-
-    func_ov002_021e2b6c();
+    Ov002_EndEventGroup();
     return 0;
 }

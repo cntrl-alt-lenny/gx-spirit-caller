@@ -1,16 +1,16 @@
 #include <nitro/pxi.h>
 
-extern unsigned short data_021a6610;
-extern void PXI_SetFifoRecvCallback(int slot, int value);
+extern unsigned short gOsiResetInitDone;
+extern void PXI_SetFifoRecvCallback(int slot, void (*value)(int, unsigned int, int));
 extern void OSi_CommonCallback(int, unsigned int);
 
 void OS_InitReset(void) {
-    if (data_021a6610) {
+    if (gOsiResetInitDone) {
         return;
     }
-    data_021a6610 = 1;
+    gOsiResetInitDone = 1;
     PXI_Init();
     while (!PXI_IsCallbackReady(12, 1)) {
     }
-    PXI_SetFifoRecvCallback(12, (int)OSi_CommonCallback);
+    PXI_SetFifoRecvCallback(12, (void (*)(int, unsigned int, int))OSi_CommonCallback);
 }

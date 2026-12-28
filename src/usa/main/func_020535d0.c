@@ -1,7 +1,0 @@
-/* func_020535d0: DWCi_Acc_GetFlag_DataType under another name. */
-
-#include <nitro/dwc_friend.h>
-
-int func_020535d0(const void *friendData) {
-    return DWCi_Acc_GetFlag_DataType(friendData);
-}

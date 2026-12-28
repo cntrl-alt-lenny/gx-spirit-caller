@@ -21,7 +21,7 @@ typedef struct {
     Entry attrs[0x80];
     u16 extra[0x20];
 } Bank; /* 0x540 bytes */
-extern Bank data_021a0814[];
+extern Bank gNNS_G2dOamManagerBuffers[];
 /* How many entries are left between the cursor and the end of the area. */
 static inline u16 capacity(const Area *a) {
     u16 count;
@@ -54,7 +54,7 @@ int NNS_G2dEntryOamManagerOam(State *manager, Entry *entries, int count) {
         u32 base = manager->index;
 
         base *= 0x540;
-        base += (u32)data_021a0814;
+        base += (u32)gNNS_G2dOamManagerBuffers;
         dest = (Entry *)(base + 0x100) + manager->slots.current;
         for (i = 0; i < count; i++) {
             dest[i].x = entries->x;

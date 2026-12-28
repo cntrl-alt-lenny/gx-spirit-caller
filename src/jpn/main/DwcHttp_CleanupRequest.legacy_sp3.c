@@ -1,28 +1,27 @@
 #include <nitro/mi.h>
+#include "../game/dwc_http.h"
 
-typedef void (*fn_02041470_t)(void *a, int v, int z);
-typedef struct {
-    char _pad[0x1014];
-    fn_02041470_t fn;
-} ctx_02041470_t;
-typedef struct { void *label; void *value; } Entry;
-extern void func_02040c70(char *self, Entry *entries, int n);
-extern void DwcHttp_CleanupBuffer(ctx_02041470_t *ctx, int *p);
-extern void *data_020fe898;
-extern void *data_020fe8b0;
-void DwcHttp_CleanupRequest(char *self) {
-    fn_02041470_t fn = *(fn_02041470_t *)(self + 0x1014);
-    if (self == 0) return;
-    func_02040c70(self, (Entry *)(self + 0x1a34), 0x20);
-    DwcHttp_CleanupBuffer((ctx_02041470_t *)self, (int *)(self + 0x1a04));
-    DwcHttp_CleanupBuffer((ctx_02041470_t *)self, (int *)(self + 0x19f4));
-    if (*(int *)(self + 0x19c8) != 0) {
-        fn(&data_020fe898, *(int *)(self + 0x19c8), 0);
-        *(int *)(self + 0x19c8) = 0;
+extern char gDwcHttp_FreeLowRecvBufTag[]; /* "FREE http->lowrecvbuf" */
+extern char gDwcHttpFreeLowSendBufTag[]; /* "FREE http->lowsendbuf" */
+extern void DwcHttp_CleanupBuffer(DwcHttp *http, DwcHttpBuffer *buf);
+
+/* Frees everything the request allocated and clears the block, which stays the caller's. */
+void DwcHttp_CleanupRequest(DwcHttp *http) {
+    DwcHttpFreeFunc freeFunc = http->params.free;
+
+    if (http == 0) {
+        return;
     }
-    if (*(int *)(self + 0x19cc) != 0) {
-        fn(&data_020fe8b0, *(int *)(self + 0x19cc), 0);
-        *(int *)(self + 0x19cc) = 0;
+    DwcHttp_FreeResponseFields(http, http->entry, DWC_HTTP_FIELD_COUNT);
+    DwcHttp_CleanupBuffer(http, &http->reply);
+    DwcHttp_CleanupBuffer(http, &http->request);
+    if (http->lowRecvBuf != 0) {
+        freeFunc(gDwcHttp_FreeLowRecvBufTag, http->lowRecvBuf, 0);
+        http->lowRecvBuf = 0;
     }
-    MI_CpuFill8(self, 0, 0x1c10);
+    if (http->lowSendBuf != 0) {
+        freeFunc(gDwcHttpFreeLowSendBufTag, http->lowSendBuf, 0);
+        http->lowSendBuf = 0;
+    }
+    MI_CpuFill8(http, 0, sizeof(*http));
 }

@@ -1,64 +1,58 @@
-#include "game/ov002_choice_ids.h"
-#include "game/ov002_duel.h"
+#include "game/ov002_effect_steps.h"
 
-struct Arg { unsigned short id; unsigned short side:1; unsigned short pad:13; unsigned short other:1; unsigned short top:1; };
-struct Global { char pad[0x5a8]; int state; };
-struct Record { unsigned int card:13; unsigned int bit:1; unsigned int pad:8; unsigned int value:8; unsigned int top:2; };
-extern struct Global data_ov002_022ce288;
-
-extern int data_ov002_022cd744[];
-extern void Ov002_ShowPrompt(int player, int text);
 extern int Ov002_AskYesNoAboutCard(int question, int copy);
-extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
-extern int *Ov002_GetChosenListCard(void);
-extern int func_ov002_021ca440(int arg0, int arg1);
-extern int Ov002_AddDeckCardToHand(int a, void *b);
+extern int Ov002_CanSpecialSummonCard(int player, int cardId);
+extern int Ov002_AddDeckCardToHand(int player, void *card);
 extern void Ov002_QueueDeckShuffle(int player);
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(struct Arg *effect, int unused1);
-extern int Ov002_GetCardListArgument(struct Arg *self);
-extern int Ov002_ListCards(int player, int card, int filter);
-extern void func_ov002_0226b054(int player);
-extern void func_ov002_0227adb8(int player, void *card, int faceUp, int sourceAndFlags);
-int Ov002_ResolveSummonOrAddDeckChoice(struct Arg *p, int unused) {
-    int side = p->side ^ p->other;
-    struct Record *r;
-    switch (data_ov002_022ce288.state) {
-    case 0x80:
-        if (Ov002_ListCards(side, p->id, Ov002_GetCardListArgument(p)) == 0) {
-            Ov002_ShowPrompt(side, MSG_NOTHING_TO_ADD);
+extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
+extern void Ov002_RequestShowOtherDeck(int player);
+extern void func_ov002_0227adb8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+
+/* The player picks a card of the deck, then may summon it. Else it goes to the hand. The computer
+ * summons only WINGED_KURIBOH. */
+int Ov002_ResolveSummonOrAddDeckChoice(Ov002Effect *effect, Ov002Effect *context) {
+    int player = effect->player ^ effect->swapPlayer;
+    Ov002CardWord *card;
+
+    switch (EFFECTS.resolveResult) {
+    case RESOLVE_BEGIN:
+        if (Ov002_ListCards(player, effect->id, Ov002_GetCardListArgument(effect)) == 0) {
+            Ov002_ShowPrompt(player, MSG_NOTHING_TO_ADD);
             return 0x78;
         } else {
-            Ov002_ShowPrompt(side, MSG_LIST_TARGET);
+            Ov002_ShowPrompt(player, MSG_LIST_TARGET);
             return 0x7e;
         }
     case 0x7e:
-        Ov002_OpenCardList(side, LIST_CHOOSE_ONE, p->id, Ov002_GetCardListArgument(p));
+        Ov002_OpenCardList(player, LIST_CHOOSE_ONE, effect->id, Ov002_GetCardListArgument(effect));
         return 0x7d;
     case 0x7d:
-        if (Ov002_CanActivateSpecialSummonWithFreeZone(p, unused) != 0 && func_ov002_021ca440(side, ((struct Record *)Ov002_GetChosenListCard())->card) != 0) {
-            if (data_ov002_022cd744[side] == 1) {
-                data_ov002_022cf16c.dialogResult = ((struct Record *)Ov002_GetChosenListCard())->card == 0x18aa;
+        if (Ov002_CanActivateSpecialSummonWithFreeZone(effect, context) != 0 &&
+                Ov002_CanSpecialSummonCard(player, Ov002_GetChosenListCard()->id) != 0) {
+            if (PLAYER_TYPE[player] == COMPUTER_PLAYER) {
+                DUEL.dialogResult = Ov002_GetChosenListCard()->id == WINGED_KURIBOH;
             } else {
-                r = (struct Record *)Ov002_GetChosenListCard();
-                Ov002_AskYesNoAboutCard(0x35, ((struct Record *)Ov002_GetChosenListCard())->value * 2 + r->bit);
+                card = Ov002_GetChosenListCard();
+                Ov002_AskYesNoAboutCard(MSG_ASK_SUMMON_NAMED,
+                        Ov002_GetChosenListCard()->index * 2 + card->player);
             }
             return 0x7c;
         } else {
-            data_ov002_022cf16c.dialogResult = 0;
+            DUEL.dialogResult = 0;
             return 0x7c;
         }
     case 0x7c:
-        if (data_ov002_022cf16c.dialogResult != 0) {
-            func_ov002_0227adb8(side, Ov002_GetChosenListCard(), 1, (unsigned int)p->id << 16);
+        if (DUEL.dialogResult != 0) {
+            func_ov002_0227adb8(player, Ov002_GetChosenListCard(), 1, (u32)effect->id << 16);
         } else {
-            Ov002_AddDeckCardToHand(side, Ov002_GetChosenListCard());
+            Ov002_AddDeckCardToHand(player, Ov002_GetChosenListCard());
         }
         return 0x64;
     case 0x78:
-        func_ov002_0226b054(1 - side);
+        Ov002_RequestShowOtherDeck(1 - player);
         return 0x64;
     case 0x64:
-        Ov002_QueueDeckShuffle(side);
+        Ov002_QueueDeckShuffle(player);
         return 0;
     }
     return 0;

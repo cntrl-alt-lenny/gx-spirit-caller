@@ -1,65 +1,69 @@
 #include "game/ov002_effect_steps.h"
 
-extern unsigned int Card_GetAttribute(int id);
-extern int func_02030808(int id);
-extern int func_02030b84(int);
-extern int Ov002_CardHasAttribute(int, int);
-extern int Ov002_CanTribute(int self, int player, int slot);
-extern int func_ov002_021ca3f0(int, int);
-extern int Ov002_SlotMatchesFusionRequirement(int, int, int);
+extern u32 Card_GetAttribute(int id);
+extern int Card_CanSpecialSummonByEffect(int a);
+extern int Card_AllowsFusionSummon(int a0);
+extern int Ov002_CardHasAttribute(int a, int b);
+extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
+extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
+extern int Ov002_SlotMatchesFusionRequirement(int requirement, int player, int slot);
 extern int Ov002_GetFusionMaterialCount(int fusionId);
 extern int Ov002_GetFusionMaterialRequirement(int key, int idx);
 
+/* The Fusion Monsters with the attribute of the effect's card for which the tributes on the field
+ * meet all requirements but at most one. Opposing monsters must be face-up. */
 void Ov002_ListCardsForSameAttributeTributeFusion(int player, int effectId, int unusedFilter) {
-    int slots[10];
-    int req[3];
-    int n = 0;
-    int a, b;
-    int hits;
-    Ov002CardWord *p;
-    Ov002Player *s;
-    unsigned int i;
-    int id, j, k, c;
+    int locations[2 * MONSTER_SLOTS];
+    int requirements[3];
+    int locationCount = 0;
+    int side, slot;
+    int met;
+    Ov002CardWord *card;
+    Ov002Player *row;
+    unsigned int extraIndex;
+    int id, i, k, materialCount;
 
-    for (a = 0; a < 2; a++) {
-        for (b = 0; b <= 4; b++) {
-            if (Ov002_CanTribute(player, a, b) != 0) {
-                if (a == player || SLOT(a, b).faceUp != 0) {
-                    slots[n++] = (unsigned short)((unsigned char)a | ((unsigned char)b << 8));
+    for (side = 0; side < 2; side++) {
+        for (slot = 0; slot <= LAST_MONSTER_SLOT; slot++) {
+            if (Ov002_CanTribute(player, side, slot) != 0) {
+                if (side == player || SLOT(side, slot).faceUp != 0) {
+                    locations[locationCount++] = (u16)((u8)side | ((u8)slot << 8));
                 }
             }
         }
     }
-    i = 0;
-    if (!(i < DUEL.players[player & 1].extraCount)) {
+    extraIndex = 0;
+    if (!(extraIndex < DUEL.players[player & 1].extraCount)) {
         return;
     }
-    s = &DUEL.players[player & 1];
-    p = s->extra;
+    row = &DUEL.players[player & 1];
+    card = row->extra;
     do {
-        id = p->id;
-        if (func_02030808(id) != 0 && func_02030b84(id) != 0 && Ov002_CardHasAttribute(id,
-                Card_GetAttribute(effectId)) != 0 && func_ov002_021ca3f0(player, id) != 0) {
-            c = Ov002_GetFusionMaterialCount(id);
-            hits = 0;
-            for (k = 0; k < c; k++) {
-                req[k] = Ov002_GetFusionMaterialRequirement(id, k);
+        id = card->id;
+        if (Card_CanSpecialSummonByEffect(id) != 0 && Card_AllowsFusionSummon(id) != 0 &&
+                Ov002_CardHasAttribute(id, Card_GetAttribute(effectId)) != 0 &&
+                Ov002_IsSummonTypeAndAttributeAllowed(player, id) != 0) {
+            materialCount = Ov002_GetFusionMaterialCount(id);
+            met = 0;
+            for (k = 0; k < materialCount; k++) {
+                requirements[k] = Ov002_GetFusionMaterialRequirement(id, k);
             }
-            for (j = 0; j < n; j++) {
-                for (k = 0; k < c; k++) {
-                    if (req[k] != 0 && Ov002_SlotMatchesFusionRequirement(req[k], (unsigned char)slots[j],
-                            (unsigned char)((unsigned short)slots[j] >> 8)) != 0) {
-                        req[k] = 0;
-                        hits++;
+            for (i = 0; i < locationCount; i++) {
+                for (k = 0; k < materialCount; k++) {
+                    if (requirements[k] != 0 &&
+                            Ov002_SlotMatchesFusionRequirement(requirements[k], (u8)locations[i],
+                                    (u8)((u16)locations[i] >> 8)) != 0) {
+                        requirements[k] = 0;
+                        met++;
                         break;
                     }
                 }
             }
-            if (hits + 1 >= c) {
-                Ov002_AddToCardList(player, EXTRA_DECK, i);
+            if (met + 1 >= materialCount) {
+                Ov002_AddToCardList(player, EXTRA_DECK, extraIndex);
             }
         }
-        i++;
-        p++;
-    } while (i < s->extraCount);
+        extraIndex++;
+        card++;
+    } while (extraIndex < row->extraCount);
 }

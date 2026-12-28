@@ -9,7 +9,7 @@ void Ov000_ReadMenuInput(void) {
     int count = size + 2;
     int x, y, i;
 
-    window = &data_ov000_021c75c4;
+    window = &gOv000_Story_Window;
     if (Touch_IsReleased() || Touch_IsPressed()) {
         Touch_GetPoint(&x, &y);
         for (i = 0; i < count; i++) {

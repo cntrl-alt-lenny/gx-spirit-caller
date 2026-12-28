@@ -1,20 +1,17 @@
-typedef struct {
-    char **lists;
-    int count;
-} Set;
+#include "game/buddy_service.h"
 
-extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
-extern void func_02053ca8(char *vec, void (*fn)(void *, void *), void *arg);
-extern char data_020ffb7c[];
-extern char data_020ffb80[];
+extern void DArray_VisitItems(DArray *array, void (*fn)(void *, void *), void *arg);
+extern char gGsHashAssertFn[];
+extern char gGsHashFileName[];
 
-void GsHash_VisitItems(Set *s, void (*fn)(void *, void *), void *arg) {
+/* Calls `fn` with every item of the table. */
+void GsHash_VisitItems(HashTable *table, void (*fn)(void *, void *), void *arg) {
     int i;
 
     if (fn == 0) {
-        Assert_Fail(data_020ffb7c, data_020ffb80, 0, 0xb6);
+        Assert_Fail(gGsHashAssertFn, gGsHashFileName, 0, 0xb6);
     }
-    for (i = 0; i < s->count; i++) {
-        func_02053ca8(s->lists[i], fn, arg);
+    for (i = 0; i < table->bucketCount; i++) {
+        DArray_VisitItems(table->buckets[i], fn, arg);
     }
 }

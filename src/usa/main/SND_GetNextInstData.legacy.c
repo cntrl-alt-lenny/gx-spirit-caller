@@ -1,61 +1,47 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef struct {
-    u16 v[5];
-} Item;
+#include "game/library_objects.h"
 
-typedef struct {
-    u16 v[6];
-} Record;
+/* Gives the next entry of a bank's instruments and steps the cursor; 0 at the end. */
+int SND_GetNextInstData(SndBank *bank, SndInstData *inst, SndInstCursor *cursor) {
+    unsigned int value;
 
-typedef struct {
-    u8 type;
-    u8 pad;
-    Item item;
-} Output;
-
-int SND_GetNextInstData(u8 *base, Output *out, u32 *state) {
-    u32 value;
-
-    while (state[0] < *(u32 *)(base + 0x38)) {
-        value = ((u32 *)(base + 0x3c))[state[0]];
-        out->type = value;
-        switch (out->type) {
+    while (cursor->instNo < bank->instCount) {
+        value = bank->instOffset[cursor->instNo];
+        inst->type = value;
+        switch (inst->type) {
         case 1:
         case 2:
         case 3:
         case 4:
         case 5:
-            out->item = *(Item *)(base + (value >> 8));
-            state[0]++;
+            inst->param = *(SndInstParam *)((unsigned char *)bank + (value >> 8));
+            cursor->instNo++;
             return 1;
-            case 16: {
-                u8 *p = base + (value >> 8);
-                while (state[1] < p[1] - p[0] + 1) {
-                    *(Record *)out = ((Record *)(p + 2))[state[1]];
-                    state[1]++;
+            case 16: { /* an entry for each number from range[0] to range[1] */
+                unsigned char *range = (unsigned char *)bank + (value >> 8);
+                while (cursor->subNo < range[1] - range[0] + 1) {
+                    *inst = ((SndInstData *)(range + 2))[cursor->subNo];
+                    cursor->subNo++;
                     return 1;
                 }
                 break;
             }
-            case 17: {
-                u8 *p = base + (value >> 8);
-                while (state[1] < 8) {
-                    if (p[state[1]] == 0) {
+            case 17: { /* up to 8 limits, 0 ending the list, and an entry for each */
+                unsigned char *limits = (unsigned char *)bank + (value >> 8);
+                while (cursor->subNo < 8) {
+                    if (limits[cursor->subNo] == 0) {
                         break;
                     }
                     {
-                        *(Record *)out = ((Record *)(p + 8))[state[1]];
-                        state[1]++;
+                        *inst = ((SndInstData *)(limits + 8))[cursor->subNo];
+                        cursor->subNo++;
                         return 1;
                     }
                 }
                 break;
             }
         }
-        state[0]++;
-        state[1] = 0;
+        cursor->instNo++;
+        cursor->subNo = 0;
     }
     return 0;
 }

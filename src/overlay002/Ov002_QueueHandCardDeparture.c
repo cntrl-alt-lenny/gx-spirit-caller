@@ -14,19 +14,19 @@ typedef struct {
 } Event;
 extern unsigned int Card_GetType(int id);
 extern int Ov002_SlotHasEffectValue(int side,int slot,int effectId,int value);
-extern int Ov002_IsCardActiveAt(int player,int slot,int id);
-extern int Ov002_GoesToGrave(int);
-extern void Ov002_QueueCommand(u16 command,u16,u16,u16);
+extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
+extern int Ov002_GoesToGrave(int arg0);
+extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void Ov002_QueueCardActivation(int player,int area,int copy);
 extern void Ov002_QueueShowCardEffect(int player,int cardId);
 extern int Ov002_QueueLoseLifePointsByEffect(int side,int amount,int check,int card);
-extern void Ov002_AddPlayerEffect(int player,int,int,int);
+extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
 extern void Ov002_QueueSetSlotFlag(int player,int slot,int bit,int enabled);
 extern int Ov002_TryTriggerEffect(int trigger,int copy,int value);
 extern void Ov002_RecordEvent(int event,u32 details);
 extern void Ov002_AddCountersToActiveCardsOf(int player,int cardId,int amount);
 extern void func_ov002_02253af8(int player,int cardId);
-extern void Ov002_TriggerForcedRequisition(int side);
+extern void Ov002_TriggerForcedRequisition(int player);
 void Ov002_QueueHandCardDeparture(int player, Card *card, int flags, int kind, int active, int mode) {
     int opposing = (flags & 1) > 0 ? 1 : 0;
     int event = active != 0 ? 0x1d : 0x1e;

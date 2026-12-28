@@ -4,12 +4,12 @@ struct dtor_node {
     void *obj;
 };
 
-extern struct dtor_node *data_021aa3a0;
+extern struct dtor_node *gGlobalDestructorChain;
 
 void __register_global_object(void *obj, void (*dtor)(void *obj), void *chain_slot) {
     struct dtor_node *node = (struct dtor_node *)chain_slot;
-    node->next = data_021aa3a0;
+    node->next = gGlobalDestructorChain;
     node->dtor = dtor;
     node->obj = obj;
-    data_021aa3a0 = node;
+    gGlobalDestructorChain = node;
 }

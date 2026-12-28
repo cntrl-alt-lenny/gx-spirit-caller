@@ -1,9 +1,8 @@
-#include "game/ov002_areas.h"
+#include "../game/ov002_chain.h"
 
-/* Ov002_RemoveSlotsFromPlay: 4-insn thunk to Ov002_MoveSlotsByEffect. */
+extern u32 Ov002_MoveSlotsByEffect(Ov002Effect *arg, u32 mask, int kind, int flags);
 
-extern int Ov002_MoveSlotsByEffect(int a, int mask, int kind, int flags);
-
-int Ov002_RemoveSlotsFromPlay(int a, int b, int c) {
-    return Ov002_MoveSlotsByEffect(a, b, REMOVED, c);
+/* Requests removal of the masked slots from play. Returns the mask of changed slots. */
+int Ov002_RemoveSlotsFromPlay(Ov002Effect *effect, int mask, int flags) {
+    return Ov002_MoveSlotsByEffect(effect, mask, REMOVED, flags);
 }

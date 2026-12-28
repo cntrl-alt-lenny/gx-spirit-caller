@@ -1,15 +1,14 @@
 #include "game/ov002_duel.h"
+#include "game/ov002_effect.h"
 
-struct Self { unsigned short f0; unsigned short side : 1; };
-
-extern int Ov002_CountFreeMonsterZonesFor(int unused_a, int b);
+extern int Ov002_CountFreeMonsterZonesFor(const void *unusedEffect, int player);
 extern int Ov002_CanSpecialSummon(int a);
 extern int Ov002_LacksPlayerEffect1A1B(int arg);
-int Ov002_CanActivateSetTwoCardsDuringEnemyBattle(struct Self *self, int unused1) {
-    if (data_ov002_022cf16c.turnPlayer == self->side) return 0;
-    if (data_ov002_022cf16c.phase != 3) return 0;
-    if (Ov002_CountFreeMonsterZonesFor((int)self, self->side) < 2) return 0;
-    if (data_ov002_022cf16c.players[self->side & 1].deckCount < 2) return 0;
-    if (Ov002_CanSpecialSummon(self->side) == 0) return 0;
-    return Ov002_LacksPlayerEffect1A1B(self->side) != 0;
+int Ov002_CanActivateSetTwoCardsDuringEnemyBattle(Ov002Effect *self, Ov002Effect *unused1) {
+    if (gOv002_Duel.turnPlayer == self->player) return 0;
+    if (gOv002_Duel.phase != 3) return 0;
+    if (Ov002_CountFreeMonsterZonesFor(self,self->player) < 2) return 0;
+    if (gOv002_Duel.players[self->player & 1].deckCount < 2) return 0;
+    if (Ov002_CanSpecialSummon(self->player) == 0) return 0;
+    return Ov002_LacksPlayerEffect1A1B(self->player) != 0;
 }

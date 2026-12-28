@@ -300,23 +300,23 @@ void Ov011_SetWalkGridColours(int blocked) {
 extern struct {
     int chain[3];
     WalkGrid grid;
-} data_ov011_021d4800;
+} gOv011_WalkGridDestructor;
 
 void Ov011_FreeWalkGrid(void) {
-    GridTile *tiles = data_ov011_021d4800.grid.tiles;
+    GridTile *tiles = gOv011_WalkGridDestructor.grid.tiles;
 
     if (tiles == 0) {
         return;
     }
     Task_InvokeLocked(tiles);
-    data_ov011_021d4800.grid.tiles = 0;
+    gOv011_WalkGridDestructor.grid.tiles = 0;
 }
 
 /* The random number generator of the OS library. max: 0 for all numbers. */
 static inline u32 getRandomNumber(u32 max) {
-    data_02102c64.state = data_02102c64.multiplier * data_02102c64.state + data_02102c64.increment;
-    return max == 0 ? (u32)(data_02102c64.state >> 32)
-        : (u32)(((data_02102c64.state >> 32) * max) >> 32);
+    gRandom.state = gRandom.multiplier * gRandom.state + gRandom.increment;
+    return max == 0 ? (u32)(gRandom.state >> 32)
+        : (u32)(((gRandom.state >> 32) * max) >> 32);
 }
 
 /* A tile that is free, as are the four next to it, and that is not at the edge. */

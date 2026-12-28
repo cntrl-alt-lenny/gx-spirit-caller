@@ -1,19 +1,16 @@
+#include "game/sound_state.h"
+
 extern void Sound_StopEntry(void *p, int frames);
 
-struct S0203624c {
-    char pad00[0x5c];
-    void *f5c;       /* 0x5c */
-    char pad60[0x6a-0x60];
-    signed char f6a; /* 0x6a */
-};
+/* Negative frames: the partner plays on, and the entry stops at once. */
+void Sound_StopLinkedEntries(SoundEntry *entry, int frames) {
+    SoundEntry *link;
 
-void Sound_StopLinkedEntries(struct S0203624c *p, int v) {
-    void *h;
-    if (!p) return;
-    if (p->f6a < 0) return;
-    if (v < 0) { v = 0; p->f5c = (void *)v; }
-    h = p->f5c;
-    if (h != 0)
-        Sound_StopEntry(h, v);
-    Sound_StopEntry(p, v);
+    if (!entry) return;
+    if (entry->number < 0) return;
+    if (frames < 0) { frames = 0; entry->link = (SoundEntry *)frames; }
+    link = entry->link;
+    if (link != 0)
+        Sound_StopEntry(link, frames);
+    Sound_StopEntry(entry, frames);
 }

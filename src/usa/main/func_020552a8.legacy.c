@@ -1,4 +1,4 @@
-/* Does nothing: called by Gt2_FreeSocket and func_020672e0. The name is the address, so each region
+/* Does nothing: called by Gt2_FreeSocket and GsReport_StopReporting. Each region
  * has its own file. */
-void func_020552a8(void) {
+void Gs_ShutdownSocketsStub(void) {
 }

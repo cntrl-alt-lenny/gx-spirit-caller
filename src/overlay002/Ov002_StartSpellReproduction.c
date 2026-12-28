@@ -1,20 +1,16 @@
-typedef struct {
-    char pad0[2];
-    unsigned short bit0 : 1;
-    unsigned short pad1 : 5;
-    unsigned short field6_6 : 6;
-    unsigned short pad12 : 4;
-} S021f754c;
+#include "game/ov002_effect_steps.h"
 
-extern int Ov002_GetHandSendCostCount(S021f754c *);
+extern int Ov002_GetHandSendCostCount(unsigned short *p);
 extern void Ov002_RequestSendHandAsCost(int player, int count, int monstersOnly, int spellsOnly);
 
-int Ov002_StartSpellReproduction(S021f754c *p) {
-    int result;
-    if (p->field6_6 != 0x23) {
-        result = Ov002_GetHandSendCostCount(p);
-        if (result > 0) {
-            Ov002_RequestSendHandAsCost(p->bit0, result, 0, 1);
+/* Has the player send Spell Cards from the hand as the cost, except on event 35. */
+int Ov002_StartSpellReproduction(Ov002Effect *effect) {
+    int count;
+
+    if (effect->event != EVENT_USE_SPELL_TRAP_TABLE) {
+        count = Ov002_GetHandSendCostCount((u16 *)effect);
+        if (count > 0) {
+            Ov002_RequestSendHandAsCost(effect->player, count, 0, 1);
         }
     }
     return 1;

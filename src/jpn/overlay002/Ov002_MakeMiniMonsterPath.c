@@ -8,21 +8,21 @@ typedef struct {
     u8 opposingAttack, ownAttack, opposingDefence, ownDefence;
     u16 flags;
 } MiniMonster;
-extern int Ov002_GetMiniMonsterInfo(int unused, int cardId, int allowFallback, int player,
+extern char *Ov002_GetMiniMonsterInfo(int unused, int cardId, int allowFallback, int player,
         int slot);
-extern int data_ov002_022ccb28[], data_ov002_022ccb34[], data_ov002_022ccb44[];
-extern char data_ov002_022ccf20[];
-extern char data_ov002_022ccf24[];
-extern char data_ov002_022ccf28[];
-extern char data_ov002_022ccf30[];
-extern char data_ov002_022ccf34[];
-extern char data_ov002_022ccf38[];
-extern char data_ov002_022ccf40[];
-extern char data_ov002_022ccf44[];
-extern char data_ov002_022ccf48[];
-extern char data_ov002_022ccf50[];
-extern char data_ov002_022ccf54[];
-extern char data_ov002_022ccf5c[];
+extern int gOv002_MiniMonsterFrameOrder3[], gOv002_MelchidFrameSequence[], gOv002_MiniMonsterDefaultFrames[];
+extern char gOv002_MiniMonsterFixedAttackSuffix[];
+extern char gOv002_MiniMonsterOpposingAttackSuffix[];
+extern char gOv002_MiniMonsterOpposingAttackFormat[];
+extern char gOv002_MiniMonsterFirstFrameSuffix[];
+extern char gOv002_MiniMonsterOwnAttackCycleSuffix[];
+extern char gOv002_MiniMonsterOwnAttackFormat[];
+extern char gOv002_MiniMonsterDefenceSuffix[];
+extern char gOv002_MiniMonsterOpposingDefenceSuffix[];
+extern char gOv002_MiniMonsterOpposingDefenceFormat[];
+extern char gOv002_MiniMonsterOwnDefenceAlt[];
+extern char gOv002_MiniMonsterOwnDefenceFormat[];
+extern char gOv002_MiniMonsterPathFormat[];
 
 int Ov002_MakeMiniMonsterPath(Ov002Animation *effects, int id, int attackPosition, int opposing,
         char *out, int player, int slotOrForced) {
@@ -43,12 +43,12 @@ int Ov002_MakeMiniMonsterPath(Ov002Animation *effects, int id, int attackPositio
             int flags = entry->flags;
             if (flags & 4) {
                 if (effects->tick % 40 == 0) {
-                    sprintf(suffix, data_ov002_022ccf20);
+                    sprintf(suffix, gOv002_MiniMonsterFixedAttackSuffix);
                     result = 256;
                 }
             } else if (flags & 16) {
                 if (effects->tick % 40 == 0) {
-                    sprintf(suffix, data_ov002_022ccf24);
+                    sprintf(suffix, gOv002_MiniMonsterOpposingAttackSuffix);
                     result = effects->tick / 40 % 2 + 256;
                 }
             } else {
@@ -58,29 +58,29 @@ int Ov002_MakeMiniMonsterPath(Ov002Animation *effects, int id, int attackPositio
                     switch (id) {
                     case SATELLITE_CANNON:
                         if (effects->tick % 30 == 0) {
-                            frame = data_ov002_022ccb28[effects->tick / 30 % 3];
+                            frame = gOv002_MiniMonsterFrameOrder3[effects->tick / 30 % 3];
                         }
                         break;
                     case TRIBE_INFECTING_VIRUS:
                         if (effects->tick % 10 == 0) {
-                            frame = data_ov002_022ccb28[effects->tick / 10 % 3];
+                            frame = gOv002_MiniMonsterFrameOrder3[effects->tick / 10 % 3];
                         }
                         break;
                     case KING_OF_THE_SWAMP:
                     case GYROID:
                     case UFOROID:
                         if (effects->tick % 20 == 0) {
-                            frame = data_ov002_022ccb28[effects->tick / 20 % 3];
+                            frame = gOv002_MiniMonsterFrameOrder3[effects->tick / 20 % 3];
                         }
                         break;
                     case MELCHID_THE_FOUR_FACE_BEAST:
                         if (effects->tick % 20 == 0) {
-                            frame = data_ov002_022ccb34[effects->tick / 20 % 4];
+                            frame = gOv002_MelchidFrameSequence[effects->tick / 20 % 4];
                         }
                         break;
                     default:
                         if (effects->tick % 20 == 0) {
-                            frame = data_ov002_022ccb44[effects->tick / 20 % 4];
+                            frame = gOv002_MiniMonsterDefaultFrames[effects->tick / 20 % 4];
                         }
                         break;
                     }
@@ -88,9 +88,9 @@ int Ov002_MakeMiniMonsterPath(Ov002Animation *effects, int id, int attackPositio
                         if (slotOrForced != 0 && (flags & 2)) {
                             frame = 0;
                         }
-                        sprintf(suffix, data_ov002_022ccf28, frame + 1);
+                        sprintf(suffix, gOv002_MiniMonsterOpposingAttackFormat, frame + 1);
                         if (frame == 0 && (entry->flags & 2)) {
-                            strcat(suffix, data_ov002_022ccf30);
+                            strcat(suffix, gOv002_MiniMonsterFirstFrameSuffix);
                         }
                         result = 0;
                     }
@@ -99,9 +99,9 @@ int Ov002_MakeMiniMonsterPath(Ov002Animation *effects, int id, int attackPositio
                     if (slotOrForced != 0 && (flags & 2)) {
                         frame = 0;
                     }
-                    sprintf(suffix, data_ov002_022ccf28, count == 1 ? frame : frame + 1);
+                    sprintf(suffix, gOv002_MiniMonsterOpposingAttackFormat, count == 1 ? frame : frame + 1);
                     if (frame == 0 && (entry->flags & 2)) {
-                        strcat(suffix, data_ov002_022ccf30);
+                        strcat(suffix, gOv002_MiniMonsterFirstFrameSuffix);
                     }
                     result = 0;
                 }
@@ -110,12 +110,12 @@ int Ov002_MakeMiniMonsterPath(Ov002Animation *effects, int id, int attackPositio
             int flags = entry->flags;
             if (flags & 4) {
                 if (effects->tick % 40 == 0) {
-                    sprintf(suffix, data_ov002_022ccf20);
+                    sprintf(suffix, gOv002_MiniMonsterFixedAttackSuffix);
                     result = 257;
                 }
             } else if (flags & 32) {
                 if (effects->tick % 40 == 0) {
-                    sprintf(suffix, data_ov002_022ccf34);
+                    sprintf(suffix, gOv002_MiniMonsterOwnAttackCycleSuffix);
                     result = effects->tick / 40 % 2 + 256;
                 }
             } else {
@@ -125,29 +125,29 @@ int Ov002_MakeMiniMonsterPath(Ov002Animation *effects, int id, int attackPositio
                     switch (id) {
                     case SATELLITE_CANNON:
                         if (effects->tick % 30 == 0) {
-                            frame = data_ov002_022ccb28[effects->tick / 30 % 3];
+                            frame = gOv002_MiniMonsterFrameOrder3[effects->tick / 30 % 3];
                         }
                         break;
                     case TRIBE_INFECTING_VIRUS:
                         if (effects->tick % 10 == 0) {
-                            frame = data_ov002_022ccb28[effects->tick / 10 % 3];
+                            frame = gOv002_MiniMonsterFrameOrder3[effects->tick / 10 % 3];
                         }
                         break;
                     case KING_OF_THE_SWAMP:
                     case GYROID:
                     case UFOROID:
                         if (effects->tick % 20 == 0) {
-                            frame = data_ov002_022ccb28[effects->tick / 20 % 3];
+                            frame = gOv002_MiniMonsterFrameOrder3[effects->tick / 20 % 3];
                         }
                         break;
                     case MELCHID_THE_FOUR_FACE_BEAST:
                         if (effects->tick % 20 == 0) {
-                            frame = data_ov002_022ccb34[effects->tick / 20 % 4];
+                            frame = gOv002_MelchidFrameSequence[effects->tick / 20 % 4];
                         }
                         break;
                     default:
                         if (effects->tick % 20 == 0) {
-                            frame = data_ov002_022ccb44[effects->tick / 20 % 4];
+                            frame = gOv002_MiniMonsterDefaultFrames[effects->tick / 20 % 4];
                         }
                         break;
                     }
@@ -155,9 +155,9 @@ int Ov002_MakeMiniMonsterPath(Ov002Animation *effects, int id, int attackPositio
                         if (slotOrForced != 0 && (flags & 2)) {
                             frame = 0;
                         }
-                        sprintf(suffix, data_ov002_022ccf38, frame + 1);
+                        sprintf(suffix, gOv002_MiniMonsterOwnAttackFormat, frame + 1);
                         if (frame == 0 && (entry->flags & 2)) {
-                            strcat(suffix, data_ov002_022ccf30);
+                            strcat(suffix, gOv002_MiniMonsterFirstFrameSuffix);
                         }
                         result = 0;
                     }
@@ -166,9 +166,9 @@ int Ov002_MakeMiniMonsterPath(Ov002Animation *effects, int id, int attackPositio
                     if (slotOrForced != 0 && (flags & 2)) {
                         frame = 0;
                     }
-                    sprintf(suffix, data_ov002_022ccf38, count == 1 ? frame : frame + 1);
+                    sprintf(suffix, gOv002_MiniMonsterOwnAttackFormat, count == 1 ? frame : frame + 1);
                     if (frame == 0 && (entry->flags & 2)) {
-                        strcat(suffix, data_ov002_022ccf30);
+                        strcat(suffix, gOv002_MiniMonsterFirstFrameSuffix);
                     }
                     result = 0;
                 }
@@ -178,57 +178,57 @@ int Ov002_MakeMiniMonsterPath(Ov002Animation *effects, int id, int attackPositio
         if (opposing != 0) {
             if (entry->flags & 8) {
                 if (effects->tick % 40 == 0) {
-                    sprintf(suffix, data_ov002_022ccf40);
+                    sprintf(suffix, gOv002_MiniMonsterDefenceSuffix);
                     result = 256;
                 }
             } else if (entry->flags & 64) {
                 if (effects->tick % 40 == 0) {
-                    sprintf(suffix, data_ov002_022ccf44);
+                    sprintf(suffix, gOv002_MiniMonsterOpposingDefenceSuffix);
                     result = effects->tick / 40 % 2 + 256;
                 }
             } else {
                 count = entry->opposingDefence;
                 if (count == 3) {
                     if (effects->tick % 20 == 0) {
-                        sprintf(suffix, data_ov002_022ccf48, data_ov002_022ccb44[effects->tick /
+                        sprintf(suffix, gOv002_MiniMonsterOpposingDefenceFormat, gOv002_MiniMonsterDefaultFrames[effects->tick /
                                 20 % 4] + 1);
                         result = 0;
                     }
                 } else if (effects->tick % 40 == 0) {
                     frame = effects->tick / 40 % count;
-                    sprintf(suffix, data_ov002_022ccf48, count == 1 ? frame : frame + 1);
+                    sprintf(suffix, gOv002_MiniMonsterOpposingDefenceFormat, count == 1 ? frame : frame + 1);
                     result = 0;
                 }
             }
         } else {
             if (entry->flags & 8) {
                 if (effects->tick % 40 == 0) {
-                    sprintf(suffix, data_ov002_022ccf40);
+                    sprintf(suffix, gOv002_MiniMonsterDefenceSuffix);
                     result = 257;
                 }
             } else if (entry->flags & 128) {
                 if (effects->tick % 40 == 0) {
-                    sprintf(suffix, data_ov002_022ccf50);
+                    sprintf(suffix, gOv002_MiniMonsterOwnDefenceAlt);
                     result = effects->tick / 40 % 2 + 256;
                 }
             } else {
                 count = entry->ownDefence;
                 if (count == 3) {
                     if (effects->tick % 20 == 0) {
-                        sprintf(suffix, data_ov002_022ccf54, data_ov002_022ccb44[effects->tick /
+                        sprintf(suffix, gOv002_MiniMonsterOwnDefenceFormat, gOv002_MiniMonsterDefaultFrames[effects->tick /
                                 20 % 4] + 1);
                         result = 0;
                     }
                 } else if (effects->tick % 40 == 0) {
                     frame = effects->tick / 40 % count;
-                    sprintf(suffix, data_ov002_022ccf54, count == 1 ? frame : frame + 1);
+                    sprintf(suffix, gOv002_MiniMonsterOwnDefenceFormat, count == 1 ? frame : frame + 1);
                     result = 0;
                 }
             }
         }
     }
     if (result >= 0) {
-        sprintf(out, data_ov002_022ccf5c, entry->id, suffix);
+        sprintf(out, gOv002_MiniMonsterPathFormat, entry->id, suffix);
     }
     return result;
 }
