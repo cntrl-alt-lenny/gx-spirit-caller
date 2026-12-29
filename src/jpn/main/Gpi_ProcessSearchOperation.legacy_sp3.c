@@ -59,20 +59,20 @@ extern char gGpiSessKeyKey[];    /* \sesskey\ */
 extern char gGpiSearchProfileIdKey[];    /* \profileid\ */
 extern char gGpiSearchNamespaceIdKey[];    /* \namespaceid\ */
 extern char gGpiSearchNickKey[];    /* \nick\ */
-extern char data_02100de8[];    /* \uniquenick\ */
+extern char gGpiSearchUniqueNickKey[];    /* \uniquenick\ */
 extern char gGpiSearchEmailKey[];    /* \email\ */
 extern char gGpiSearchFirstNameKey[];    /* \firstname\ */
-extern char data_02100e0c[];    /* \lastname\ */
+extern char gGpiSearchLastNameKey[];    /* \lastname\ */
 extern char gGpiSearchIcqUinKey[];    /* \icquin\ */
 extern char gGpiSearchSkipKey[];    /* \skip\ */
 extern char gGpiSearchValidRequest[];    /* \valid\ */
 extern char gGpiNicksCommand[];    /* \nicks\ */
 extern char gGpiSearchPassKey[];    /* \pass\ */
 extern char gGpiPlayerMatchCommand[];    /* \pmatch\ */
-extern char data_02100e50[];    /* \productid\ */
+extern char gGpiSearchProductPlayersIdKey[];    /* \productid\ */
 extern char gGpiSearchCheckRequest[];    /* \check\ */
 extern char gGpiSearchNewUserKey[];    /* \newuser\ */
-extern char data_02100e70[];    /* \productID\ */
+extern char gGpiSearchNewUserProductIdKey[];    /* \productID\ */
 extern char gGpiSearchCdKeyKey[];    /* \cdkey\ */
 extern char gGpiOthersCommand[];    /* \others\ */
 extern char gGpiUniqueSearchRequest[];    /* \uniquesearch\ */
@@ -85,9 +85,9 @@ extern char gGpiSearchResultsDoneKey[];    /* bsrdone */
 extern char gGpiSearchReplyMoreKey[];    /* more */
 extern char gGpiSearchResultKey[];    /* bsr */
 extern char gGpiSearchNickReplyKey[];    /* nick */
-extern char data_02100f10[];    /* uniquenick */
+extern char gGpiSearchUniqueNickReplyKey[];    /* uniquenick */
 extern char gGpiFirstNameField[];    /* firstname */
-extern char data_02100f28[];    /* lastname */
+extern char gGpiSearchLastNameReplyKey[];    /* lastname */
 extern char gGpiSearchEmailField[];    /* email */
 extern char gGpiEmailValidReplyKey[];    /* vr */
 extern char gGpiSearchNrKey[];    /* nr */
@@ -98,7 +98,7 @@ extern char gGpiSearchReplyStatusKey[];    /* status */
 extern char gGpiSearchStatusCodeKey[];    /* statuscode */
 extern char gGpiSearchCurReplyKey[];    /* cur */
 extern char gGpiSearchPidKey[];    /* \pid\ */
-extern char data_02100fa0[];    /* nur */
+extern char gGpiSearchNewUserReplyKey[];    /* nur */
 extern char gGpiOthersReplyKey[];    /* others */
 extern char gGpiSearchOthersDoneKey[];    /* odone */
 extern char gGpiSearchOtherKey[];    /* o */
@@ -195,7 +195,7 @@ int Gpi_ProcessSearchOperation(GpConnection **connection, GpOperation *operation
                         SEND_TEXT(search->nick);
                     }
                     if (search->uniqueNick[0] != 0) {
-                        SEND_TEXT(data_02100de8);
+                        SEND_TEXT(gGpiSearchUniqueNickKey);
                         SEND_TEXT(search->uniqueNick);
                     }
                     if (search->email[0] != 0) {
@@ -207,7 +207,7 @@ int Gpi_ProcessSearchOperation(GpConnection **connection, GpOperation *operation
                         SEND_TEXT(search->firstName);
                     }
                     if (search->lastName[0] != 0) {
-                        SEND_TEXT(data_02100e0c);
+                        SEND_TEXT(gGpiSearchLastNameKey);
                         SEND_TEXT(search->lastName);
                     }
                     if (search->icquin != 0) {
@@ -236,7 +236,7 @@ int Gpi_ProcessSearchOperation(GpConnection **connection, GpOperation *operation
                     SEND_NUMBER(c->sessionKey);
                     SEND_TEXT(gGpiSearchProfileIdKey);
                     SEND_NUMBER(c->profileId);
-                    SEND_TEXT(data_02100e50);
+                    SEND_TEXT(gGpiSearchProductPlayersIdKey);
                     SEND_NUMBER(search->productId);
                 } else if (search->type == SEARCH_CHECK_USER) {
                     SEND_TEXT(gGpiSearchCheckRequest);
@@ -254,11 +254,11 @@ int Gpi_ProcessSearchOperation(GpConnection **connection, GpOperation *operation
                     SEND_TEXT(search->email);
                     SEND_TEXT(gGpiSearchPassKey);
                     SEND_TEXT(search->password);
-                    SEND_TEXT(data_02100e70);
+                    SEND_TEXT(gGpiSearchNewUserProductIdKey);
                     SEND_NUMBER(c->productId);
                     SEND_TEXT(gGpiSearchNamespaceIdKey);
                     SEND_NUMBER(c->namespaceId);
-                    SEND_TEXT(data_02100de8);
+                    SEND_TEXT(gGpiSearchUniqueNickKey);
                     SEND_TEXT(search->uniqueNick);
                     if (search->cdKey[0] != 0) {
                         SEND_TEXT(gGpiSearchCdKeyKey);
@@ -340,11 +340,11 @@ int Gpi_ProcessSearchOperation(GpConnection **connection, GpOperation *operation
                                 READ_FIELD()
                                 if (IS_TEXT(key, gGpiSearchNickReplyKey)) {
                                     Gpi_CopyString(match->nick, value, GP_NICK_SIZE);
-                                } else if (IS_TEXT(key, data_02100f10)) {
+                                } else if (IS_TEXT(key, gGpiSearchUniqueNickReplyKey)) {
                                     Gpi_CopyString(match->uniqueNick, value, GP_UNIQUE_NICK_SIZE);
                                 } else if (IS_TEXT(key, gGpiFirstNameField)) {
                                     Gpi_CopyString(match->firstName, value, GP_FIRST_NAME_SIZE);
-                                } else if (IS_TEXT(key, data_02100f28)) {
+                                } else if (IS_TEXT(key, gGpiSearchLastNameReplyKey)) {
                                     Gpi_CopyString(match->lastName, value, GP_LAST_NAME_SIZE);
                                 } else if (IS_TEXT(key, gGpiSearchEmailField)) {
                                     Gpi_CopyString(match->email, value, GP_EMAIL_SIZE);
@@ -435,7 +435,7 @@ int Gpi_ProcessSearchOperation(GpConnection **connection, GpOperation *operation
                                 reply->nicks[reply->count] = nick;
                                 Gpi_CopyString(reply->nicks[reply->count], value, GP_NICK_SIZE);
                                 reply->count++;
-                            } else if (IS_TEXT(key, data_02100f10)) {
+                            } else if (IS_TEXT(key, gGpiSearchUniqueNickReplyKey)) {
                                 /* Belongs to the nick before it. */
                                 if (reply->count > 0) {
                                     char **uniqueNicks = (char **)GsMem_ResizeBlock(
@@ -551,7 +551,7 @@ int Gpi_ProcessSearchOperation(GpConnection **connection, GpOperation *operation
                     onNewUser = operation->callback;
                     if (onNewUser.function != 0) {
                         READ_FIELD()
-                        if (!IS_TEXT(key, data_02100fa0)) {
+                        if (!IS_TEXT(key, gGpiSearchNewUserReplyKey)) {
                             RETURN_UNEXPECTED_DATA
                         }
                         int error = atol(value);
@@ -620,7 +620,7 @@ int Gpi_ProcessSearchOperation(GpConnection **connection, GpOperation *operation
                                         READ_FIELD()
                                         if (IS_TEXT(key, gGpiSearchNickReplyKey)) {
                                             Gpi_CopyString(other->nick, value, GP_NICK_SIZE);
-                                        } else if (IS_TEXT(key, data_02100f10)) {
+                                        } else if (IS_TEXT(key, gGpiSearchUniqueNickReplyKey)) {
                                             Gpi_CopyString(other->uniqueNick, value,
                                                            GP_UNIQUE_NICK_SIZE);
                                         } else if (IS_TEXT(key, gGpiSearchReplyFirstNameKey)) {

@@ -25,8 +25,8 @@ typedef struct Unpacker {
     u8 copyStart, hasCopyStart;     /* 0x0d: the first byte of a copy, when it has been read */
 } Unpacker;                         /* 0x10 bytes */
 
-extern void *Task_PostLocked(int size, int alignment, int group);
-extern void Task_InvokeLocked(void *block);
+extern void *Memory_AllocForGroup(int size, int alignment, int group);
+extern void Memory_FreeBlock(void *block);
 extern void Memory_FreeIfGroup(void *block, void *heap, int group);
 extern void Memory_FreeGroups(void);
 

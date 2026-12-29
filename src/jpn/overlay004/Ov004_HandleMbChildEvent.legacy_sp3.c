@@ -69,7 +69,7 @@ void Ov004_HandleMbChildEvent(u16 aid, int state, void *arg) {
         Ov004_AcceptMbChild(aid);
         user = Mb_GetChildUserInfo(aid);
         if (user != 0) {
-            func_02094688(user, &gOv004_MbWork->child[aid - 1].label, sizeof(PlayerLabel));
+            MI_CpuCopyBytes(user, &gOv004_MbWork->child[aid - 1].label, sizeof(PlayerLabel));
         }
         break;
     }

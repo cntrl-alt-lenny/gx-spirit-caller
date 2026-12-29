@@ -16,7 +16,7 @@ void Sound_ReleaseArchiveBlock(SoundArcBlock *block) {
     irq = OS_DisableIrq();
     id = block->id;
     kind = SOUND_ID_KIND(id);
-    NNS_FndRemoveListObject(gSoundArchiveBlocks, block);
+    NNS_FndRemoveListObject(&gSoundArchiveBlocks, block);
     Sound_FreeArchiveBlock(block, 1);
     if (!(kind == 0xc || kind == 0xd || kind == 0x6)) {
         NNS_SndArcSetFileAddress(id, 0);

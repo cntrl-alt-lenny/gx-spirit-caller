@@ -18,6 +18,6 @@ unsigned int gDwcEmptyStatusText[1] = {
     0x00000000,  /* "...." */
 };
 
-unsigned int data_020ff9c8[1] = {
+unsigned int gDwcStatusVersionKey[1] = {
     0x00524556,  /* "VER." */
 };

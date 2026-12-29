@@ -10,6 +10,6 @@ void Ov005_SetTreeListIcons(TreeList *list, int iconsPerRow, void **iconCells, v
     list->iconCells = iconCells;
     list->animationBank = animationBank;
     list->cellBank = cellBank;
-    list->icons = Task_PostLocked(
+    list->icons = Memory_AllocForGroup(
         iconsPerRow * (sizeof(ListIcon) * (list->height * 8 / 16 + 2)), 4, 0);
 }

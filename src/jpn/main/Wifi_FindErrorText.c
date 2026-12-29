@@ -3,8 +3,7 @@
  * return -1.
  */
 
-typedef int (*fn_02034114_t)(int, int);
-extern fn_02034114_t gWifiErrorTextMatchers[];
+#include "../game/wifi_error.h"
 
 int Wifi_FindErrorText(int p, int b) {
     int i;

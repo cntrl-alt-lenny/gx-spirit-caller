@@ -71,7 +71,7 @@ int resolve_common(u8 *name, int type, int id, void *out, unsigned int capacity)
     p[2] = type;
     p[3] = 0;
     p[4] = DNS_CLASS_INTERNET;
-    CPS_SocWrite((int)&query, p + 5 - (u8 *)&query);
+    CPS_SocWrite((u8 *)&query, p + 5 - (u8 *)&query);
     result = 0;
     start = OS_GetTick() >> 16;
     while (gCpsLinkIsOnFunc() != 0 && result == 0 &&
@@ -110,7 +110,7 @@ int resolve_common(u8 *name, int type, int id, void *out, unsigned int capacity)
 
                                 result = (hi << 16) | lo;
                             } else if (size <= capacity) {
-                                func_02094688(q + 10, out, size);
+                                MI_CpuCopyBytes(q + 10, out, size);
                                 result = 1;
                             } else {
                                 result = 2;

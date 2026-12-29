@@ -1,14 +1,10 @@
 #include "game/system_work.h"
 
 extern int Spirit_GetEffect(int id);
-struct Settings {
-    char pad[0x52];
-    unsigned short level;
-};
-extern struct Settings data_0210594c;
+#include "game/save_player.h"
 
 static inline unsigned int getBase(void) {
-    return data_0210594c.level >> 1;
+    return data_0210594c->level >> 1;
 }
 
 unsigned int Area_GetSpecialDuelistChance(void) {

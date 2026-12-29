@@ -13,7 +13,7 @@ int Ov009_LoadKeypadGraphics(Keypad *keypad) {
     load.paletteOffset = 0;
     load.map = 0;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
 
     GraphicsLoad_Init(&load);
     load.file = File_Load(gOv009_PathDialogBase01, 4, 0);
@@ -23,7 +23,7 @@ int Ov009_LoadKeypadGraphics(Keypad *keypad) {
     load.paletteOffset = 8 * PALETTE_SIZE;
     load.map = -1;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
 
     GraphicsLoad_Init(&load);
     load.file = File_Load(gOv009_PathObjNumDp, 4, 0);
@@ -32,7 +32,7 @@ int Ov009_LoadKeypadGraphics(Keypad *keypad) {
     load.tileOffset = 0;
     load.paletteOffset = 0;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
 
     GraphicsLoad_Init(&load);
     load.file = File_Load(gOv009_PathCursorSita, 4, 0);
@@ -41,7 +41,7 @@ int Ov009_LoadKeypadGraphics(Keypad *keypad) {
     load.tileOffset = 0x600;
     load.paletteOffset = PALETTE_SIZE;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
 
     GraphicsLoad_Init(&load);
     load.file = File_Load(gOv009_PathDialogUnite01, 4, 0);
@@ -50,7 +50,7 @@ int Ov009_LoadKeypadGraphics(Keypad *keypad) {
     load.tileOffset = 0x1600;
     load.paletteOffset = 2 * PALETTE_SIZE;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
 
     files = gOv009_KeypadFiles;
     Sprite_DoNothing();

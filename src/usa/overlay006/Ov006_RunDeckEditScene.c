@@ -20,9 +20,9 @@ typedef struct {
     int recipeKind;                 /* RECIPE_... */
     int recipeNumber;
 } DeckEdit;                         /* 0x18 bytes */
-extern DeckEdit gOv006_DeckEdit;
+char gOv006_TypedName[TYPED_NAME_SIZE];
+DeckEdit gOv006_DeckEdit;
 extern SceneStep gOv006_DeckEditSteps[];
-extern char gOv006_TypedName[TYPED_NAME_SIZE];
 
 extern int Ov004_RunWifiScene(void);           /* the scene of the Wi-Fi connection */
 

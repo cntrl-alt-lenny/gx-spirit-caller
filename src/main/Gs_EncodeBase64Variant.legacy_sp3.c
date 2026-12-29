@@ -1,11 +1,8 @@
+#include "game/network_tables.h"
 extern void Gs_SplitBase64Group(char *src, unsigned char *dst, int len);
-extern signed char data_020bece4[];
-extern signed char gGsBase64BracketSymbols[];
-extern signed char gGsBase64UrlSafeSymbols[];
-extern signed char gBase64DefaultSymbols[];
 
 void Gs_EncodeBase64Variant(char *src, signed char *dst, int len, int mode) {
-    signed char *table;
+    const signed char *table;
     signed char *start = dst;
     int remaining = len;
     signed char *end;

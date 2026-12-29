@@ -30,7 +30,7 @@ void Ov002_LoadFieldSpellBackground(struct Ov002BoardView *unusedBoard, int fiel
     load.extendedSlot = 0;
     load.paletteOffset = 7 * EXTENDED_PALETTE_SIZE;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
     layout = -(int)gSave.duelLayout;
     dx = (layout % 2) * 3;
     dy = (layout / 2) * 2;

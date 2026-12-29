@@ -5,9 +5,9 @@
 void Ov000_ReservePathPoints(CurvePath *path, int capacity) {
     path->count = 0;
     if (path->points && capacity > path->capacity) {
-        Task_InvokeLocked(path->points);
+        Memory_FreeBlock(path->points);
     }
-    path->points = Task_PostLocked(capacity * sizeof(PathPoint), 4, 0);
+    path->points = Memory_AllocForGroup(capacity * sizeof(PathPoint), 4, 0);
     path->capacity = capacity;
     path->hasTangents = 0;
 }

@@ -269,22 +269,30 @@ src/overlay019/gOv019_SceneState.c:
     complete
     .bss start:0x021b5e20 end:0x021b5e28
 
-src/overlay019/bss/data_ov019_bss.s:
+src/overlay019/gOv019_GameText.c:
     complete
-    .bss start:0x021b5e28 end:0x021b5e70
+    .bss start:0x021b5e28 end:0x021b5e64
+
+src/overlay019/gOv019_ListDestructor.c:
+    complete
+    .bss start:0x021b5e64 end:0x021b5e70
 
 src/overlay019/gOv019_List.c:
     complete
     .bss start:0x021b5e70 end:0x021b6334
 
-src/overlay019/bss/data_ov019_bss_2.s:
+src/overlay019/gOv019_TextBuffer.c:
     complete
-    .bss start:0x021b6334 end:0x021b6848
+    .bss start:0x021b6334 end:0x021b6834
+
+src/overlay019/gOv019_PortraitPalettes.c:
+    complete
+    .bss start:0x021b6834 end:0x021b6848
 
 src/overlay019/gOv019_Info.c:
     complete
     .bss start:0x021b6848 end:0x021b6914
 
-src/overlay019/bss/data_ov019_bss_2_2.s:
+src/overlay019/gOv019_DialogDestructor.c:
     complete
     .bss start:0x021b6914 end:0x021b6940

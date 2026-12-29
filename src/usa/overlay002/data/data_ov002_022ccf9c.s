@@ -25,7 +25,7 @@
         .extern data_020d0d50
         .extern data_020d0da0
         .extern gAttackReflectionScript
-        .extern data_020d0e80
+        .extern gEffectE0019Script
         .extern data_020d0ee0
         .extern data_020d1120
         .extern data_020d11c0
@@ -35,24 +35,24 @@
         .extern data_020d1f00
         .extern data_020d1f50
         .extern data_020d1fd0
-        .extern data_020d2040
-        .extern data_020d20f0
-        .extern data_020d21a0
-        .extern data_020d2260
-        .extern data_020d2310
-        .extern data_020d23c0
-        .extern data_020d2470
-        .extern data_020d2530
-        .extern data_020d25e0
-        .extern data_020d26a0
-        .extern data_020d27f0
-        .extern data_020d2980
-        .extern data_020d2aa0
-        .extern data_020d2b50
-        .extern data_020d2c00
-        .extern data_020d2cb0
-        .extern data_020d2d60
-        .extern data_020d2e10
+        .extern gEffectE1001Script
+        .extern gEffectE1002Script
+        .extern gEffectE1004Script
+        .extern gEffectE1005Script
+        .extern gEffectE1006Script
+        .extern gEffectE1007Script
+        .extern gEffectE1009Script
+        .extern gEffectE1011Script
+        .extern gEffectE1013Script
+        .extern gEffectE1014Script
+        .extern gEffectE1015Script
+        .extern gEffectE1016Script
+        .extern gEffectE1018Script
+        .extern gEffectE1019Script
+        .extern gEffectE1027Script
+        .extern gEffectE1028Script
+        .extern gEffectE1029Script
+        .extern gEffectE1030Script
         .extern data_020d2ec0
         .extern data_020d2fc0
         .extern data_020d3120
@@ -124,7 +124,7 @@ gOv002_SpriteEffectDefinitions:
         .byte 0x01, 0x00, 0x00, 0x00
         .word gAttackReflectionScript
         .byte 0x01, 0x00, 0x00, 0x00
-        .word data_020d0e80
+        .word gEffectE0019Script
         .byte 0x01, 0x00, 0x00, 0x00
         .word data_020d0ee0
         .byte 0x03, 0x00, 0x00, 0x00
@@ -144,41 +144,41 @@ gOv002_SpriteEffectDefinitions:
         .byte 0x01, 0x00, 0x00, 0x00
         .word data_020d1fd0
         .byte 0x01, 0x00, 0x00, 0x00
-        .word data_020d2040
+        .word gEffectE1001Script
         .byte 0x01, 0x00, 0x00, 0x00
-        .word data_020d20f0
+        .word gEffectE1002Script
         .byte 0x01, 0x00, 0x00, 0x00
-        .word data_020d21a0
+        .word gEffectE1004Script
         .byte 0x01, 0x00, 0x00, 0x00
-        .word data_020d2260
+        .word gEffectE1005Script
         .byte 0x01, 0x00, 0x00, 0x00
-        .word data_020d2310
+        .word gEffectE1006Script
         .byte 0x01, 0x00, 0x00, 0x00
-        .word data_020d23c0
+        .word gEffectE1007Script
         .byte 0x01, 0x00, 0x00, 0x00
-        .word data_020d2470
+        .word gEffectE1009Script
         .byte 0x01, 0x00, 0x00, 0x00
-        .word data_020d2530
+        .word gEffectE1011Script
         .byte 0x01, 0x00, 0x00, 0x00
-        .word data_020d25e0
+        .word gEffectE1013Script
         .byte 0x01, 0x00, 0x00, 0x00
-        .word data_020d26a0
+        .word gEffectE1014Script
         .byte 0x01, 0x00, 0x00, 0x00
-        .word data_020d27f0
+        .word gEffectE1015Script
         .byte 0x01, 0x00, 0x00, 0x00
-        .word data_020d2980
+        .word gEffectE1016Script
         .byte 0x01, 0x00, 0x00, 0x00
-        .word data_020d2aa0
+        .word gEffectE1018Script
         .byte 0x01, 0x00, 0x00, 0x00
-        .word data_020d2b50
+        .word gEffectE1019Script
         .byte 0x01, 0x00, 0x00, 0x00
-        .word data_020d2c00
+        .word gEffectE1027Script
         .byte 0x01, 0x00, 0x00, 0x00
-        .word data_020d2cb0
+        .word gEffectE1028Script
         .byte 0x01, 0x00, 0x00, 0x00
-        .word data_020d2d60
+        .word gEffectE1029Script
         .byte 0x01, 0x00, 0x00, 0x00
-        .word data_020d2e10
+        .word gEffectE1030Script
         .byte 0x01, 0x00, 0x00, 0x00
         .word data_020d2ec0
         .byte 0x01, 0x00, 0x00, 0x00

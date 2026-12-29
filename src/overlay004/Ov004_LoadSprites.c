@@ -1,6 +1,5 @@
 #include "game/ov004_core.h"
 
-extern SpriteFiles gOv004_SpriteFileEndings;    /* "ncer" and so on */
 extern char gOv004_SpritePathFormat[];
 
 /* Loads the four files with this path, one for each ending. */
@@ -14,7 +13,7 @@ void Ov004_LoadSprites(SpriteSheet *sheet, const char *path, int engine, int pic
     int vram;
 
     Ov004_FreeSprites(sheet);
-    *(SpriteFiles *)endings = gOv004_SpriteFileEndings;
+    *(SpriteFiles *)endings = gOv004_SpriteFileEndings.endings;
     buffer = buffers[0];
     for (i = 0; i < 4; i++) {
         OS_SPrintf(buffer, gOv004_SpritePathFormat, path, endings[i]);

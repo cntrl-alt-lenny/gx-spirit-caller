@@ -12,8 +12,8 @@ extern int Card_GetAttack(int id);
 extern int Card_GetDefence(int id);
 extern int Card_GetFrame(int id);
 extern int Card_IsMonster(int id);
-extern void Task_InvokeLocked(void *block);
-extern void *Task_PostLocked(int size, int alignment, int group);
+extern void Memory_FreeBlock(void *block);
+extern void *Memory_AllocForGroup(int size, int alignment, int group);
 extern void Ov002_DrawDialogChoice(struct Ov002Dialog *dialog, int index);
 extern void Ov002_DrawListCardDetails(Ov002Dialog *dialog);
 
@@ -83,12 +83,12 @@ void Ov002_SortCardList(Ov002Dialog *dialog, int mode) {
         }
         break;
     }
-    list->scratch = Task_PostLocked(((list->count / 2 + 1) * 4), 4, 0);
+    list->scratch = Memory_AllocForGroup(((list->count / 2 + 1) * 4), 4, 0);
     Ov002_MergeSortCardList((Ov002ListView *)list, 0, list->count - 1);
     for (i = 0; i < list->count; i++) {
         list->entries[i].word = (unsigned short)list->entries[i].word;
     }
-    Task_InvokeLocked(list->scratch);
+    Memory_FreeBlock(list->scratch);
     switch (-list->mode) {
     case 0x4b:
     case DIALOG_DECLARE_NON_FUSION:

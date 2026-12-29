@@ -216,11 +216,11 @@ int Script_UpdateSprite(ScriptSprite *sprite) {
                 int b = ScriptObject_ReadOperand(&sprite->state, OPERAND_MODE(sprite->state.pc[0]),
                     (u16)(sprite->state.pc[3] >> 16));
                 int c = ScriptObject_ReadOperand(&sprite->state, OPERAND_MODE(sprite->state.pc[0]), (u16)sprite->state.pc[4]);
-                void *p = Task_PostLocked(size, 4, 0);
+                void *p = Memory_AllocForGroup(size, 4, 0);
 
                 MIi_CpuClear16((u16)(a | (b << 5) | (c << 10)), p, size);
                 Script_UploadSpritePalette(sprite, p, y + (int)offset, size);
-                Task_InvokeLocked(p);
+                Memory_FreeBlock(p);
                 sprite->state.pc += 5;
             }
             break;

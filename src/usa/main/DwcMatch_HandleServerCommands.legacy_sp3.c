@@ -25,14 +25,14 @@ void DwcMatch_HandleServerCommands(unsigned char *data, int size, void *user) {
         }
     }
     while (offset + sizeof(head) <= size) {
-        func_02094688(data, &head, sizeof(head));
+        MI_CpuCopyBytes(data, &head, sizeof(head));
         if (strncmp(head.magic, (unsigned char *)gDwcMatchServerCommandMagic, sizeof(head.magic)) != 0) {
             return;
         }
         if (head.version != DWC_MATCH_VERSION) {
             return;
         }
-        func_02094688(data + sizeof(head), values, head.size);
+        MI_CpuCopyBytes(data + sizeof(head), values, head.size);
         if (DwcMatch_HandleMatchCommand(head.command, head.profileId, head.address,
                                         head.port, values, head.size >> 2) == 0) {
             return;

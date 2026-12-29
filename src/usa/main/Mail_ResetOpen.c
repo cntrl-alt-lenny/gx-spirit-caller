@@ -1,6 +1,6 @@
+#include "../game/mail_tables.h"
 #include "../game/scene2d.h"
 
-extern u32 gMailInitialOpenMask[4];           /* initial set of mail IDs */
 
 void Mail_ResetOpen(void) {
     Save *save = &gSave;

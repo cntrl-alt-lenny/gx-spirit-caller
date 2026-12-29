@@ -13,7 +13,7 @@ typedef struct { char pad[8]; Node *head; } List;
 typedef struct { int active; char pad4[6]; u16 time; } Cache;
 typedef struct { char pad[4]; u16 active; char pad6[0x26]; int time; int pad30; void *arg; } Entry;
 typedef struct { char pad[0x3c]; int a; void *b; int pad44; int c; void *d; char pad50[0x14]; } State;
-extern int gCPS_StopMaintenance, data_0219edf8, gCpsStartMode;
+extern int gCPS_StopMaintenance, gCpsNetworkState, gCpsStartMode;
 extern u32 gGatewayIpAddress;
 extern State data_0219ef10;
 extern char data_0219f2d8[], data_0219f158[];
@@ -51,7 +51,7 @@ void CPS_RunNetworkMaintenance(void) {
     arp = 1;
     first = 1;
     countdown = 1;
-    data_0219edf8 = 1;
+    gCpsNetworkState = 1;
     state = 0;
     for (;;) {
         OS_Sleep(1000);
@@ -68,7 +68,7 @@ void CPS_RunNetworkMaintenance(void) {
                     switch (state) {
                     case 0:
                         if (first) {
-                            data_0219edf8 = 2;
+                            gCpsNetworkState = 2;
                             first = 0;
                         }
                         if (!dhcp_discover_server() || !dhcp_request_server(&countdown, 0)) {

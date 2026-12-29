@@ -12,7 +12,7 @@ typedef struct {
     u8 deckNameLanguage;
 } StarterSave;
 extern StarterSave gSave;
-extern DeckCards data_02105988;
+extern DeckCards gSave_DeckCards;
 extern char gDefaultDeckPath[];
 extern char gSave_DeckName[];
 struct CardFiles;
@@ -33,9 +33,9 @@ void Save_SetStarterDeck(void) {
     CardData_SetWork(&gameText);
     CardData_Load(gSave.language);
     GameText_Load(gSave.language);
-    Deck_Load(&data_02105988, gDefaultDeckPath);
+    Deck_Load(&gSave_DeckCards, gDefaultDeckPath);
     strcpy(gSave_DeckName, GameText_Get(0x29));
-    deck = &data_02105988;
+    deck = &gSave_DeckCards;
     gSave.deckNameLanguage = gSave.language;
     for (i = 0; i < deck->count; i++) {
         Card_Give(deck->cards[i], 1);

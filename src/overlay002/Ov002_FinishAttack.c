@@ -27,7 +27,7 @@ extern void Ov002_BeginEventGroup(void);
 extern void Ov002_EndEventGroup(void);
 extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
 extern int Ov002_IsLastTurnBattle(void);
-extern int Ov002_StartScreenCommand(int command, int args, int second, int third);
+#include "game/ov002_screen_command.h"
 
 /* Check surviving copies and their equipment before returning to attacker selection. */
 int Ov002_FinishAttack(int player) {

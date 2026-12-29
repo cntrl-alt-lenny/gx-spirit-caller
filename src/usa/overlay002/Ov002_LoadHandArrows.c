@@ -1,6 +1,6 @@
 #include "../game/scene2d.h"
 
-extern void Task_Invoke(void *block);
+extern void Memory_Free(void *block);
 
 extern char gOv002_HandArrowsPath[];
 
@@ -15,5 +15,5 @@ void Ov002_LoadHandArrows(void) {
     load.useExtendedPalette = 1;
     load.paletteOffset = 0x200;
     GraphicsLoad_Run(&load);
-    Task_Invoke(file);
+    Memory_Free(file);
 }

@@ -4,7 +4,7 @@
 #define SOUND_PASSWORD 0x98             /* SEQARC_GX2_PASSWORD in sound_data.sdat */
 
 extern int Card_FindByPassword(int password);     /* the card in /bin/CARD_Pass.bin, or -1 */
-extern u16 data_0210594c[];                 /* a part of the saved game */
+#include "game/save_player.h"
 
 /* The "OK" key: looks for the card and its price, and starts the check that the player sees.
  * Returns 1 when the credits follow. */
@@ -40,7 +40,7 @@ int Ov009_CheckPassword(Keypad *keypad) {
         if (((gSave.looks & LOOKS_SPIRIT) >> LOOKS_SPIRIT_SHIFT) == 13) {
             int discount = 0;           /* per cent */
 
-            switch (data_0210594c[0x70]) {
+            switch (data_0210594c->spiritStates[12].level) {
             case 0:
                 discount = 4;
                 break;

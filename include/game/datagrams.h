@@ -539,30 +539,16 @@ void GsReport_SetNatCookieCallback(GsReport *report, GsReportNatCallback callbac
 
 #include "game/server_record.h"
 
-typedef struct GsQuery GsQuery;
+#include "server_query.h"
 
 /* The second argument of GsQuery.callback. */
 enum { QUERY_ANSWERED = 0, QUERY_TIMED_OUT = 1, QUERY_ALL_DONE = 2 };
 
-struct GsQuery {
-    int protocol;                       /* 1: binary packets, else texts with \key\value\ */
-    int maxActive;                      /* 0x04 */
-    GsServerQueue active;               /* 0x08: until answered or timed out */
-    GsServerQueue waiting;              /* 0x14 */
-    int socket;                         /* 0x20 */
-    int replySocket;                    /* 0x24 (guess) */
-    int publicAddress;                  /* 0x28: this console's; for servers behind it (guess) */
-    unsigned char keys[20];             /* 0x2c: the keys to ask for */
-    int keyCount;                       /* 0x40 */
-    void (*callback)(GsQuery *query, int event, GsServer *server, void *user);      /* 0x44 */
-    void *user;                         /* 0x48 */
-};                                      /* 0x4c bytes; the browser has its server list after it */
 
-void GsQuery_UpdateQueries(GsQuery *query);
 void GsQuery_CancelServerQuery(GsQuery *query, GsServer *server);
 void GsQuery_ReceiveReplies(GsQuery *query, int fromReplySocket);
 void GsQuery_ExpireQueries(GsQuery *query);
-/* Moves servers from `waiting` to `active`, up to maxActive. */
+/* Moves servers from `pending` to `active`, up to maxQueries. */
 void GsQuery_StartQueuedQueries(GsQuery *query);
 /* Puts a server into `active` and asks it, except when its state has GS_SERVER_UNK20: then nothing
  * is sent. */

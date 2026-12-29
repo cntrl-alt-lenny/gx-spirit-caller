@@ -21,7 +21,7 @@ int Ov002_UpdateFinalCountdownEffect(Ov002Animation *self) {
         break;
     case 1:
         if (self->timer >= 45) {
-            Ov002_StartSpriteEffect(gOv002_SpriteEffects, 0x1a, self->argument, 0, 0);
+            Ov002_StartSpriteEffect(gOv002_SpriteEffects.slots, 0x1a, self->argument, 0, 0);
             self->step = 2;
             self->timer = 0;
         }
@@ -30,7 +30,7 @@ int Ov002_UpdateFinalCountdownEffect(Ov002Animation *self) {
         Ov002SpriteEffect *p;
         int elapsed = self->timer - 30;
         int turnIndex = elapsed / 9;
-        p = gOv002_SpriteEffects;
+        p = gOv002_SpriteEffects.slots;
         if (elapsed % 9 == 0 && turnIndex >= 0 && turnIndex < 20) {
             Sound_PlayEffect(0x5a, -1, 0, 1);
         }

@@ -25,14 +25,14 @@ int Ov002_UpdateDeckShuffleEffect(Ov002Animation *self) {
         if (self->timer < 15) {
             break;
         }
-        Ov002_StartSpriteEffect(gOv002_SpriteEffects, 0x38, self->selected.player, &self->position,
+        Ov002_StartSpriteEffect(gOv002_SpriteEffects.slots, 0x38, self->selected.player, &self->position,
                 0);
         sprintf(self->effects[0].path, gOv002_SharedCardEffectPath);
         self->step = 2;
         self->timer = 0;
         break;
     case 2: {
-        Ov002SpriteEffect *p = gOv002_SpriteEffects;
+        Ov002SpriteEffect *p = gOv002_SpriteEffects.slots;
         int frame = self->timer;
         if (frame == 10 || frame == 25 || frame == 40) {
             Sound_PlayEffect(0x33, -1, 0, 1);

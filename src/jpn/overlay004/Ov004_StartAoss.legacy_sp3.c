@@ -16,7 +16,7 @@ void Ov004_StartAoss(void) {
     MIi_CpuClear16(0, &user, sizeof(user));
     user.kind = 0x50;
     user.nameLength = AOSS_NAME_LENGTH;
-    func_02094688(gOv004_AossUserName, user.name, AOSS_NAME_LENGTH);
+    MI_CpuCopyBytes(gOv004_AossUserName, user.name, AOSS_NAME_LENGTH);
     gOv004_Aoss->security = 3;
     gOv004_Aoss->user = user;
     gOv004_Aoss->scanCount = 1;

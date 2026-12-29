@@ -114,7 +114,7 @@ SYMBOL_RE = re.compile(
 )
 
 # Named EUR functions can appear in matched C as ordinary externs
-# (for example ``extern void Task_Invoke(int);``).  The address-keyed
+# (for example ``extern void Memory_Free(void *);``).  The address-keyed
 # parser above intentionally does not see those names, which used to leave
 # an EUR-only rename untouched in the rewritten target source and defer the
 # failure to the linker.  This parser is restricted to extern prototypes so

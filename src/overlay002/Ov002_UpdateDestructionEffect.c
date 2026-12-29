@@ -18,7 +18,7 @@ static inline int contains(Ov002SpriteEffect *p, int i) {
 int Ov002_UpdateDestructionEffect(Ov002Animation *self) {
     switch (self->step) {
     case 0:
-        Ov002_StartSpriteEffect(gOv002_SpriteEffects, 0x33, 0, &self->position, 0);
+        Ov002_StartSpriteEffect(gOv002_SpriteEffects.slots, 0x33, 0, &self->position, 0);
         sprintf(self->effects[0].path, gOv002_CardPictureNameFormat, self->cardId);
         sprintf(self->effects[1].path, gOv002_SharedCardEffectPath);
         gOv002_DuelStatus.visible = 0;
@@ -26,7 +26,7 @@ int Ov002_UpdateDestructionEffect(Ov002Animation *self) {
         self->timer = 0;
         break;
     case 1: {
-        Ov002SpriteEffect *p = gOv002_SpriteEffects;
+        Ov002SpriteEffect *p = gOv002_SpriteEffects.slots;
         if (self->timer == 15) {
             Sound_PlayEffect(0x34, -1, 0, 1);
         }

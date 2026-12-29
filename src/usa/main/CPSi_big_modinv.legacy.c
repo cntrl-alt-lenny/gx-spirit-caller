@@ -1,6 +1,6 @@
 #include <nitro/cps_big.h>
 
-extern void func_02094688(const void *src, void *dst, unsigned int size);
+extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
 extern void CPSi_big_add(unsigned short *out, unsigned short *left, unsigned short *right,
         int capacity);
 extern int CPSi_big_sign(unsigned short *arr, int idx);
@@ -15,17 +15,17 @@ void CPSi_big_modinv(unsigned short *out, unsigned short *a, unsigned short *b, 
     unsigned short *divisionWork = temp + digits;
     int bytes = digits * sizeof(*work);
 
-    func_02094688(a, work, bytes);
-    func_02094688(b, dividend, bytes);
+    MI_CpuCopyBytes(a, work, bytes);
+    MI_CpuCopyBytes(b, dividend, bytes);
     coefficient[0] = 1;
     while (CPSi_big_sign(work, digits) > 0) {
         CPSi_big_div(quotient, dividend, work, temp, digits, divisionWork);
-        func_02094688(work, dividend, bytes);
-        func_02094688(temp, work, bytes);
+        MI_CpuCopyBytes(work, dividend, bytes);
+        MI_CpuCopyBytes(temp, work, bytes);
         CPSi_big_mult(temp, quotient, coefficient, digits);
         CPSi_big_sub(temp, previous, temp, digits);
-        func_02094688(coefficient, previous, bytes);
-        func_02094688(temp, coefficient, bytes);
+        MI_CpuCopyBytes(coefficient, previous, bytes);
+        MI_CpuCopyBytes(temp, coefficient, bytes);
     }
     CPSi_big_add(previous, previous, b, digits);
     CPSi_big_div(0, previous, b, out, digits, divisionWork);

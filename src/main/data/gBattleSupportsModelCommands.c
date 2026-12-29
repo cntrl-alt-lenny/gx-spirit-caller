@@ -1,10 +1,10 @@
 #include "game/script_assets.h"
 #include "game/script_commands.h"
 
-extern unsigned char data_020cd450[];
+extern unsigned char gBattleSupportsStopCommands[];
 
 u32 gBattleSupportsModelCommands[] = {
-    SC_JUMP_IF(OPERAND_NUMBER, SC_BITS_CLEAR, 32, 1, 0, data_020cd450),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_BITS_CLEAR, 32, 1, 0, gBattleSupportsStopCommands),
     SC_COPY(34, 45),
     SC_CALL(gBattleSupportsModelCommands[7]),
     SC_STOP,
@@ -37,91 +37,91 @@ u32 gBattleSupportsModelCommands[] = {
     SC_JUMP(gBattleSupportsModelCommands[78]),
 
     /* data_020cd220 */
-    SC_SET_MESH_AT(OPERAND_NUMBER, 3, data_020cdd30.entries, 0x34000, 0x0),
+    SC_SET_MESH_AT(OPERAND_NUMBER, 3, gDuelEffectsMeshes.entries, 0x34000, 0x0),
     SC_JUMP(gBattleSupportsModelCommands[210]),
 
     /* data_020cd238 */
-    SC_SET_MESH_AT(OPERAND_NUMBER, 3, data_020cdd30.entries, 0x34100, 0x0),
+    SC_SET_MESH_AT(OPERAND_NUMBER, 3, gDuelEffectsMeshes.entries, 0x34100, 0x0),
     SC_JUMP(gBattleSupportsModelCommands[210]),
 
     /* data_020cd250 */
-    SC_SET_MESH_AT(OPERAND_NUMBER, 3, data_020cdd30.entries, 0x34200, 0x0),
+    SC_SET_MESH_AT(OPERAND_NUMBER, 3, gDuelEffectsMeshes.entries, 0x34200, 0x0),
     SC_JUMP(gBattleSupportsModelCommands[210]),
 
     /* data_020cd268 */
-    SC_SET_MESH_AT(OPERAND_NUMBER, 3, data_020cdd30.entries, 0x34300, 0x0),
+    SC_SET_MESH_AT(OPERAND_NUMBER, 3, gDuelEffectsMeshes.entries, 0x34300, 0x0),
     SC_JUMP(gBattleSupportsModelCommands[210]),
 
     /* data_020cd280 */
-    SC_SET_MESH_AT(OPERAND_NUMBER, 3, data_020cdd30.entries, 0x34400, 0x0),
+    SC_SET_MESH_AT(OPERAND_NUMBER, 3, gDuelEffectsMeshes.entries, 0x34400, 0x0),
     SC_JUMP(gBattleSupportsModelCommands[210]),
 
     /* data_020cd298 */
-    SC_SET_MESH_AT(OPERAND_NUMBER, 3, data_020cdd30.entries, 0x34500, 0x0),
+    SC_SET_MESH_AT(OPERAND_NUMBER, 3, gDuelEffectsMeshes.entries, 0x34500, 0x0),
     SC_JUMP(gBattleSupportsModelCommands[210]),
 
     /* data_020cd2b0 */
-    SC_SET_MESH_AT(OPERAND_NUMBER, 3, data_020cdd30.entries, 0x34600, 0x0),
+    SC_SET_MESH_AT(OPERAND_NUMBER, 3, gDuelEffectsMeshes.entries, 0x34600, 0x0),
     SC_JUMP(gBattleSupportsModelCommands[210]),
 
     /* data_020cd2c8 */
-    SC_SET_MESH_AT(OPERAND_NUMBER, 3, data_020cdd30.entries, 0x34700, 0x0),
+    SC_SET_MESH_AT(OPERAND_NUMBER, 3, gDuelEffectsMeshes.entries, 0x34700, 0x0),
     SC_JUMP(gBattleSupportsModelCommands[210]),
 
     /* data_020cd2e0 */
-    SC_SET_MESH_AT(OPERAND_NUMBER, 3, data_020cdd30.entries, 0x34800, 0x0),
+    SC_SET_MESH_AT(OPERAND_NUMBER, 3, gDuelEffectsMeshes.entries, 0x34800, 0x0),
     SC_JUMP(gBattleSupportsModelCommands[210]),
 
     /* data_020cd2f8 */
-    SC_SET_MESH_AT(OPERAND_NUMBER, 3, data_020cdd30.entries, 0x34900, 0x0),
+    SC_SET_MESH_AT(OPERAND_NUMBER, 3, gDuelEffectsMeshes.entries, 0x34900, 0x0),
     SC_JUMP(gBattleSupportsModelCommands[210]),
 
     /* data_020cd310 */
-    SC_SET_MESH_AT(OPERAND_NUMBER, 3, data_020cdd30.entries, 0x34a00, 0x0),
+    SC_SET_MESH_AT(OPERAND_NUMBER, 3, gDuelEffectsMeshes.entries, 0x34a00, 0x0),
     SC_JUMP(gBattleSupportsModelCommands[210]),
 
     /* data_020cd328 */
-    SC_SET_MESH_AT(OPERAND_NUMBER, 3, data_020cdd30.entries, 0x34f00, 0x0),
+    SC_SET_MESH_AT(OPERAND_NUMBER, 3, gDuelEffectsMeshes.entries, 0x34f00, 0x0),
     SC_JUMP(gBattleSupportsModelCommands[210]),
 
     /* data_020cd340 */
-    SC_SET_MESH_AT(OPERAND_NUMBER, 3, data_020cdd30.entries, 0x35000, 0x0),
+    SC_SET_MESH_AT(OPERAND_NUMBER, 3, gDuelEffectsMeshes.entries, 0x35000, 0x0),
     SC_JUMP(gBattleSupportsModelCommands[210]),
 
     /* data_020cd358 */
-    SC_SET_MESH_AT(OPERAND_NUMBER, 3, data_020cdd30.entries, 0x35100, 0x0),
+    SC_SET_MESH_AT(OPERAND_NUMBER, 3, gDuelEffectsMeshes.entries, 0x35100, 0x0),
     SC_JUMP(gBattleSupportsModelCommands[210]),
 
     /* data_020cd370 */
-    SC_SET_MESH_AT(OPERAND_NUMBER, 3, data_020cdd30.entries, 0x35200, 0x0),
+    SC_SET_MESH_AT(OPERAND_NUMBER, 3, gDuelEffectsMeshes.entries, 0x35200, 0x0),
     SC_JUMP(gBattleSupportsModelCommands[210]),
 
     /* data_020cd388 */
-    SC_SET_MESH_AT(OPERAND_NUMBER, 3, data_020cdd30.entries, 0x35300, 0x0),
+    SC_SET_MESH_AT(OPERAND_NUMBER, 3, gDuelEffectsMeshes.entries, 0x35300, 0x0),
     SC_JUMP(gBattleSupportsModelCommands[210]),
 
     /* data_020cd3a0 */
-    SC_SET_MESH_AT(OPERAND_NUMBER, 3, data_020cdd30.entries, 0x35400, 0x0),
+    SC_SET_MESH_AT(OPERAND_NUMBER, 3, gDuelEffectsMeshes.entries, 0x35400, 0x0),
     SC_JUMP(gBattleSupportsModelCommands[210]),
 
     /* data_020cd3b8 */
-    SC_SET_MESH_AT(OPERAND_NUMBER, 3, data_020cdd30.entries, 0x35500, 0x0),
+    SC_SET_MESH_AT(OPERAND_NUMBER, 3, gDuelEffectsMeshes.entries, 0x35500, 0x0),
     SC_JUMP(gBattleSupportsModelCommands[210]),
 
     /* data_020cd3d0 */
-    SC_SET_MESH_AT(OPERAND_NUMBER, 3, data_020cdd30.entries, 0x35600, 0x0),
+    SC_SET_MESH_AT(OPERAND_NUMBER, 3, gDuelEffectsMeshes.entries, 0x35600, 0x0),
     SC_JUMP(gBattleSupportsModelCommands[210]),
 
     /* data_020cd3e8 */
-    SC_SET_MESH_AT(OPERAND_NUMBER, 3, data_020cdd30.entries, 0x35700, 0x0),
+    SC_SET_MESH_AT(OPERAND_NUMBER, 3, gDuelEffectsMeshes.entries, 0x35700, 0x0),
     SC_JUMP(gBattleSupportsModelCommands[210]),
 
     /* data_020cd400 */
-    SC_SET_MESH_AT(OPERAND_NUMBER, 3, data_020cdd30.entries, 0x35800, 0x0),
+    SC_SET_MESH_AT(OPERAND_NUMBER, 3, gDuelEffectsMeshes.entries, 0x35800, 0x0),
     SC_JUMP(gBattleSupportsModelCommands[210]),
 
     /* data_020cd418 */
-    SC_SET_MESH_AT(OPERAND_NUMBER, 3, data_020cdd30.entries, 0x35900, 0x0),
+    SC_SET_MESH_AT(OPERAND_NUMBER, 3, gDuelEffectsMeshes.entries, 0x35900, 0x0),
     SC_JUMP(gBattleSupportsModelCommands[210]),
 
     /* data_020cd430 */

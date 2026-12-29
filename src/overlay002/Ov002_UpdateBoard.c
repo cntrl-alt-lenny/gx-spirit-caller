@@ -1,3 +1,4 @@
+#include "game/ov002_card_info.h"
 struct Ov002BoardMarkers;
 struct Ov002ButtonPanel;
 #include "game/ov002_view.h"
@@ -5,7 +6,6 @@ struct Ov002ButtonPanel;
 #include "game/ov002_dialog.h"
 
 extern Ov002Dialog gOv002_Dialog;
-extern struct { char pad[0x20]; int dirty; } gOv002_CardInfo;
 extern struct { char pad[0xec]; u16 id; } data_ov002_022d1910;
 extern void Touch_GetPoint(int *, int *);
 extern unsigned int Touch_IsPressed(void), Touch_IsReleased(void), Touch_IsHeld(void);

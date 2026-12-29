@@ -260,6 +260,6 @@ src/overlay011/gOv011_PeopleIconPalettes.c:
     complete
     .bss start:0x021d4674 end:0x021d4800
 
-src/overlay011/bss/data_ov011_bss_2.s:
+src/overlay011/gOv011_WalkGridDestructor.c:
     complete
     .bss start:0x021d4800 end:0x021d4820

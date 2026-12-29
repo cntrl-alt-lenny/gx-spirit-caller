@@ -17,7 +17,7 @@ static inline void loadTiles(GraphicsLoadRequest *load, char *path, int tile) {
     load->paletteOffset = -1;
     load->tileOffset = tile * 64;
     GraphicsLoad_Run(load);
-    Task_Invoke(load->file);
+    Memory_Free(load->file);
 }
 
 /* Draw two rows of ten monster types. A type without its bit uses the pictures of the second file. */

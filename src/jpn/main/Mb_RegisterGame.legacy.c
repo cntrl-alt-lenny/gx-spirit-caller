@@ -4,7 +4,7 @@
 extern unsigned char gMbNextGameInfoId;     /* the next MbGameInfo.id */
 
 /* Keep the program and image pointers for as long as the game is registered. */
-int Mb_RegisterGame(MbProgram *program, MbImage *image) {
+int Mb_RegisterGame(const MbProgram *program, MbImage *image) {
     MbLayout *layout;
     unsigned char index = (unsigned char)MB_NO_GAME;
     int irq;
@@ -36,7 +36,7 @@ int Mb_RegisterGame(MbProgram *program, MbImage *image) {
     gMbWork->games[index].program = program;
     layout = &gMbWork->games[index].layout;
     Mb_BuildGameLayout(layout, image);
-    func_02094688(program->unk1c, layout->unkc4, sizeof(layout->unkc4));
+    MI_CpuCopyBytes(program->unk1c, layout->unkc4, sizeof(layout->unkc4));
     if (!Mb_BuildBlockTable(&gMbWork->games[index].blockTable, layout)) {
         OS_RestoreIrq(irq);
         return 0;

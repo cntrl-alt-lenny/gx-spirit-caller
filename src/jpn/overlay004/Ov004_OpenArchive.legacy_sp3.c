@@ -12,7 +12,8 @@ extern const char gOv004_ArchiveName[];
 extern char gOv004_ArchivePath[];
 extern char gOv004_ArchiveRootFormat[];
 
-extern void FS_SetArchiveProc(struct FSArchive *archive, int (*proc)(void *archive, int command),
+typedef int FsArchiveProc(struct FsFile *file, int command);
+extern void FS_SetArchiveProc(struct FSArchive *archive, FsArchiveProc *proc,
         u32 modeBits);
 extern u32 FS_LoadArchiveTables(struct FSArchive *archive, void *tables, u32 limit);
 extern int FS_LoadArchive(struct FSArchive *archive, unsigned int image, unsigned int fatOffset,

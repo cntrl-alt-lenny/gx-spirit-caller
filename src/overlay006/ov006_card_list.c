@@ -8,12 +8,6 @@ enum {
     STEP_END
 };
 
-/* scene.option: the packs open where the player left them. */
-typedef struct {
-    CardScene scene;
-    int pack;                       /* 0 for all cards */
-} CardList;                         /* 0x14 bytes */
-extern CardList gOv006_CardList;
 extern SceneStep gOv006_CardListSteps[];
 extern struct PackFiles gOv006_CardListPackTexts;
 

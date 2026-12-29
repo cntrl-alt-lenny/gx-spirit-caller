@@ -3,7 +3,7 @@
 #include "../game/dwc_match.h"
 
 extern void Dwc_SetError(int kind, int detail);
-extern void func_02094688(const void *source, void *destination, int size); /* copies bytes */
+extern void MI_CpuCopyBytes(const void *source, void *destination, int size); /* copies bytes */
 
 /* Takes the next piece of a message body; a complete message goes to the game. */
 void DwcData_ProcessReceivedChunk(int playerId, void *data, int size) {
@@ -16,7 +16,7 @@ void DwcData_ProcessReceivedChunk(int playerId, void *data, int size) {
             Dwc_SetError(6, -97620);
             return;
         }
-        func_02094688(data, player->receiveBuffer + player->receivedLength, size);
+        MI_CpuCopyBytes(data, player->receiveBuffer + player->receivedLength, size);
     }
     player->receivedLength += size;
     total = player->messageLength;

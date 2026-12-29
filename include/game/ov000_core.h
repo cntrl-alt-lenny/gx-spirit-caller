@@ -160,7 +160,7 @@ extern char *Ov000_CopyLine(char *text, int line, char *dest);      /* copies on
 extern void Ov000_ShowFinger(u32 shown);        /* an icon that asks to touch something */
 extern void Ov000_SetMenuPlanes(u32 planes);
 extern void Ov000_SetMenuTiles(int tiles);          /* where the letters go */
-extern void func_ov000_021af3d0(u32 value);
+extern void Ov000_SetWindowFlag13(u32 value);
 extern void Ov000_ClearBackground(void);
 
 /* Opens a menu with 2 + size choices, in one text with line breaks. */
@@ -240,7 +240,7 @@ typedef StoryRequest ScriptWork;                       /* 0x20 bytes */
 /* A duel follows: a guess, because the map sets duelist and place with these two. */
 #define SCRIPT_FLAG_100 0x100
 #define SCRIPT_FLAG_200 0x200
-extern ScriptWork *SysWork_GetStoryEvent(void);
+extern StoryRequest *SysWork_GetStoryEvent(void);
 #define SCRIPT_WORK() SysWork_GetStoryEvent()
 #define TRIGGER_ACADEMY 3
 extern u32 StoryEvent_GetTrigger(struct StoryRequest *event);     /* its trigger */

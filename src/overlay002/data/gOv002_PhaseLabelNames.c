@@ -1,33 +1,33 @@
 #include "game/ov002_status.h"
 
 
-extern char data_ov002_022cc8f4[];
-extern char data_ov002_022cc900[];
-extern char data_ov002_022cc904[];
-extern char data_ov002_022cc8fc[];
-extern char data_ov002_022cc8f8[];
-extern char data_ov002_022cc8f0[];
+extern char gOv002_PhaseLabelDp[];
+extern char gOv002_PhaseLabelSp[];
+extern char gOv002_PhaseLabelM1[];
+extern char gOv002_PhaseLabelBp[];
+extern char gOv002_PhaseLabelM2[];
+extern char gOv002_PhaseLabelEp[];
 
 const PhaseNames gOv002_PhaseLabelNames = {{
-    data_ov002_022cc8f4,
-    data_ov002_022cc900,
-    data_ov002_022cc904,
-    data_ov002_022cc8fc,
-    data_ov002_022cc8f8,
-    data_ov002_022cc8f0,
+    gOv002_PhaseLabelDp,
+    gOv002_PhaseLabelSp,
+    gOv002_PhaseLabelM1,
+    gOv002_PhaseLabelBp,
+    gOv002_PhaseLabelM2,
+    gOv002_PhaseLabelEp,
 }};
 
-extern char data_ov002_022cc914[];
-extern char data_ov002_022cc91c[];
-extern char data_ov002_022cc90c[];
-extern char data_ov002_022cc924[];
-extern char data_ov002_022cc908[];
+extern char gOv002_StatusPhaseNameDraw[];
+extern char gOv002_StatusPhaseNameStand[];
+extern char gOv002_StatusPhaseNameMain[];
+extern char gOv002_StatusPhaseNameBattle[];
+extern char gOv002_StatusPhaseNameEnd[];
 
 const PhaseNames gOv002_StatusPhaseNames = {{
-    data_ov002_022cc914,
-    data_ov002_022cc91c,
-    data_ov002_022cc90c,
-    data_ov002_022cc924,
-    data_ov002_022cc90c,
-    data_ov002_022cc908,
+    gOv002_StatusPhaseNameDraw,
+    gOv002_StatusPhaseNameStand,
+    gOv002_StatusPhaseNameMain,
+    gOv002_StatusPhaseNameBattle,
+    gOv002_StatusPhaseNameMain,
+    gOv002_StatusPhaseNameEnd,
 }};

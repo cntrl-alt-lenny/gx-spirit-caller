@@ -98,8 +98,8 @@ gSharedState_DeckLanguages:
         .global gSharedState_DeckNames
 gSharedState_DeckNames:
         .space 0x34
-        .global data_02104c04
-data_02104c04:
+        .global gSharedState_DuelInfo
+gSharedState_DuelInfo:
         .space 0x8
         .global gDuelPlayerControls
 gDuelPlayerControls:

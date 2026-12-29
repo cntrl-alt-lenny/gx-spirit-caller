@@ -1,7 +1,7 @@
 #ifndef GAME_DISPLAY_TABLES_H_
 #define GAME_DISPLAY_TABLES_H_
 
-extern const unsigned short data_020b4748[16];
+extern const unsigned short gStoryMenuWindowPalette[16];
 extern const unsigned short gTextNibblePixels[16];
 extern const unsigned short gTextPalette[16];
 extern const int gObjSizeToShape[4][4];

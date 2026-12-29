@@ -40,8 +40,8 @@ void cache_session(CpsSsl *g, unsigned int key, unsigned int port) {
             }
         }
     }
-    func_02094688((char *)g + 0x74, best, 0x20);
-    func_02094688(g, best->masterSecret, 0x30);
+    MI_CpuCopyBytes((char *)g + 0x74, best, 0x20);
+    MI_CpuCopyBytes(g, best->masterSecret, 0x30);
     best->tick = now;
     best->used = 1;
     best->address = key;

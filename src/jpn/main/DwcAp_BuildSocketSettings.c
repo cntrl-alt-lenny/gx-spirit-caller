@@ -13,7 +13,7 @@ void DwcAp_BuildSocketSettings(DwcApContext *context, DwcApWork *work,
     DwcSettingsPage *page;
     unsigned int kind;
 
-    func_02094688(gDwcApSocketSettingsDefaults, out, sizeof(DwcApSocketSettings));
+    MI_CpuCopyBytes(gDwcApSocketSettingsDefaults, out, sizeof(DwcApSocketSettings));
     out->alloc = context->alloc;
     out->free = context->free;
 

@@ -1,15 +1,17 @@
+#include "../game/ov002_oam.h"
 #include "../game/ov002_field.h"
 #include "../game/ov002_view.h"
 #include "../game/ov002_turn.h"
 #include <nnsys/g2d.h>
 
-typedef struct { int x, y; } Point;
+#include "../game/ov002_duel_tables.h"
+
+typedef Ov002PilePoint Point;
 typedef struct { unsigned int attr; unsigned short tile; unsigned short pad; } Sprite;
 
-extern void Ov002_GetPileBasePosition(Point *out, int player, int area);
+extern void Ov002_GetPileBasePosition(Ov002PilePoint *out, int player, int area);
 extern void Ov002_DrawBoardCard(Ov002BoardCard *card);
 extern int Ov002_GetCardAnimationDelay(Ov002BoardCard *card);
-extern unsigned char gOv002_BoardOamManager[];
 
 /* Draws a pile: its number of cards, its top card, the second while either is delayed, and from
    ten cards on an icon for its height, one step for each ten up to three. */
@@ -32,7 +34,7 @@ void Ov002_DrawPile(Ov002PileView *pile) {
             int tile = (((rest % 10) << 7) + 0x3600) / 128;
             digit.attr = y | ((x & 0x1ff) << 16);
             digit.tile = tile | 0x5400;
-            NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &digit, 1);
+            NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, &digit, 1);
             rest /= 10;
             x -= 4;
         } while (rest != 0);
@@ -57,6 +59,6 @@ void Ov002_DrawPile(Ov002PileView *pile) {
         x = position.x - 16;
         icon.attr = ((x & 0x1ff) << 16) | ((y & 0xff) | 0x80000000);
         icon.tile = ((height << 9) + 0x800) / 128 | 0x2800;
-        NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &icon, 1);
+        NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, &icon, 1);
     }
 }

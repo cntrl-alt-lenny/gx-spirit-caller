@@ -6,7 +6,7 @@
 
 extern void DGT_Hash1SetSource(Md5Context *ctx, const unsigned char *data, unsigned int len);
 extern void ProcessBlock(Md5Context *ctx);
-extern void func_02094688(const void *src, void *dst, unsigned int size);
+extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
 
 void DGT_Hash1GetDigest_R(unsigned char *out, Md5Context *ctx) {
     unsigned long long bits = ctx->count << 3;
@@ -26,6 +26,6 @@ void DGT_Hash1GetDigest_R(unsigned char *out, Md5Context *ctx) {
     }
     *(unsigned long long *)(ctx->buf + 0x38) = bits;
     ProcessBlock(ctx);
-    func_02094688(ctx, out, 0x10);
+    MI_CpuCopyBytes(ctx, out, 0x10);
     MI_CpuFill8(ctx, 0, 0x58);
 }

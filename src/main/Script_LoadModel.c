@@ -8,7 +8,7 @@
 /* Shared value of the scripts: 1 when the archive could not be opened or did not fit. */
 enum { SHARED_MODEL_NOT_LOADED = 28 };
 
-extern void Task_InvokeLocked(void *block);
+extern void Memory_FreeBlock(void *block);
 extern void *Object3d_LoadFile(const char *path);
 extern int Object3d_CheckFileFits(const char *path);
 struct NodeAnimationFile;
@@ -126,7 +126,7 @@ int Script_LoadModel(ScriptModel *model, const ScriptModelData *data, int source
     } else {
         model->resources.object = Object3d_Create(resource);
     }
-    Task_InvokeLocked(resource);
+    Memory_FreeBlock(resource);
     if (data->nodeAnimation) {
         sprintf(path, gModelPathFormat, data->nodeAnimation);
         model->resources.object->nodeAnimation =

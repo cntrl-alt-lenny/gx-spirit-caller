@@ -9,7 +9,7 @@ int Ov004_ReadConsolesPacket(void) {
     }
     switch (packet[0]) {
     case PACKET_PLAYER:
-        func_02094688(packet + 1, &scene->opponent, sizeof(Friend));
+        MI_CpuCopyBytes(packet + 1, &scene->opponent, sizeof(Friend));
         gSharedState.opponentLevel = scene->opponent.level;
         gSharedState.nameLanguages[1] = scene->opponent.nameLanguage;
         gSharedState.opponentLooks = scene->opponent.looks;
@@ -22,7 +22,7 @@ int Ov004_ReadConsolesPacket(void) {
             gOv004_Scene.answer = packet[1];
             gSharedState.opponentLevel = packet[2];
         } else {
-            func_02094688(packet + 1, &scene->opponent, sizeof(Friend));
+            MI_CpuCopyBytes(packet + 1, &scene->opponent, sizeof(Friend));
             gSharedState.opponentLevel = scene->opponent.level;
             gSharedState.nameLanguages[0] = scene->opponent.nameLanguage;
             gSharedState.opponentLooks = scene->opponent.looks;

@@ -10,7 +10,7 @@
 extern char gOv002_Duel_SlotFlags[], gOv002_Duel_BattlePosition[], gOv002_Duel_SlotActive[];
 extern void Ov002_AddToDuelRecord(int id, int amount);
 extern void Ov002_RetargetSlotLinks(int oldSource, u16 newSource);
-extern int Ov002_StartScreenCommand(int command, int value0, int value1, int value2);
+#include "../game/ov002_screen_command.h"
 extern void Ov002_CopyDuelBytes(void *destination, const void *source, int size);
 static inline void CopySlot(const Ov002Slot *source, Ov002Slot *destination) {
     Ov002_CopyDuelBytes(destination, source, sizeof(Ov002Slot));

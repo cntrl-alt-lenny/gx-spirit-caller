@@ -23,7 +23,7 @@ void Ov004_SetWepKey(const void *text) {
         break;
     default:
         gOv004_Settings->current.data.wepFormat = 1;
-        func_02094688(key, gOv004_Settings->current.data.wepKeys, 0x10);
+        MI_CpuCopyBytes(key, gOv004_Settings->current.data.wepKeys, 0x10);
         break;
     }
 

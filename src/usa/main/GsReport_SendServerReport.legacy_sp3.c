@@ -1,14 +1,11 @@
+#include "../game/ipv4.h"
 #include <runtime/stdio.h>
 #include "../game/datagrams.h"
 
-typedef struct { int addr; } InAddr;
-
 extern int gGsReportLocalIpCount;
-extern InAddr gGsReport_Ipv4Addresses[];
 extern char gGsReportLocalIpKeyFormat[], gGsReportLocalPortKey[], gGsReportNatNegKey[];
 extern char gGsReportNatNegOnValue[], gGsReportNatNegOffText[], gGsReportStateChangedKey[];
 extern char gGsReportGameNameKey[], gGsReportPublicIpKey[], gGsReportPublicPortKey[];
-extern char *SOC_InetNtoA(InAddr address);
 
 /* Tells the list server about this console. */
 void GsReport_SendServerReport(GsReport *report, int reason) {

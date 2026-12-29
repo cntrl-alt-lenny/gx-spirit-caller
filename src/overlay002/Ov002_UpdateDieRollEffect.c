@@ -27,12 +27,12 @@ int Ov002_UpdateDieRollEffect(Ov002Animation *self) {
         if (self->timer < 15) {
             break;
         }
-        Ov002_StartSpriteEffect(gOv002_SpriteEffects, DIE_SPRITE_EFFECT, self->argument, 0, 0);
+        Ov002_StartSpriteEffect(gOv002_SpriteEffects.slots, DIE_SPRITE_EFFECT, self->argument, 0, 0);
         self->step = 2;
         self->timer = 0;
         break;
     case 2: {
-        Ov002SpriteEffect *p = gOv002_SpriteEffects;
+        Ov002SpriteEffect *p = gOv002_SpriteEffects.slots;
         int frame = self->timer;
 
         if (frame == 75 || frame == 90) {

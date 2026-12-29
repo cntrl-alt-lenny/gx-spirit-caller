@@ -18,12 +18,12 @@ initialiser**: `Pool data_X = {0};`. Field reads then go through the section
 ```c
 typedef struct { void *task; int count; } Pool;
 Pool data_0219a8e4 = {0};            /* not extern, not a plain `Pool x;` */
-extern void Task_InvokeLocked(void *p);
+extern void Memory_FreeBlock(void *p);
 
 int Script_FreeLightPool(void) {
     Pool *pool = &data_0219a8e4;     /* pool word 2: data_0219a8e4 */
     if (pool->task != 0) {           /* pool word 1: .bss          */
-        Task_InvokeLocked(pool->task);
+        Memory_FreeBlock(pool->task);
         pool->task = 0;
     }
     return 1;

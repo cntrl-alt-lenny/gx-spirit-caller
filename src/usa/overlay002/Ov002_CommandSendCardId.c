@@ -1,6 +1,6 @@
 #include "../game/ov002_command.h"
 
-extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
+#include "../game/ov002_screen_command.h"
 
 void Ov002_CommandSendCardId(void) {
     Ov002_StartScreenCommand(54, COMMAND.a, 0, 0);

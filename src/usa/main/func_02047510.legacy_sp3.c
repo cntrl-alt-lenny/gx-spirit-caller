@@ -25,7 +25,7 @@ extern void DwcMatch_InitWork(void *memory, void *gpConnection, void **socket,
                               void *connectionCallbacks, const char *gameName,
                               const char *secretKey, const DwcRecord *friendList, int friendCount);
 extern void DwcData_InitTransfers(void *transfers);
-extern void func_02094688(const void *src, void *dst, unsigned int n);
+extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int n);
 extern int Runtime_GetStringLength(const char *s);
 
 void func_02047510(DwcSession *session, DwcUserData *userData, int productId,
@@ -74,10 +74,10 @@ void func_02047510(DwcSession *session, DwcUserData *userData, int productId,
 
     length = (unsigned int)Runtime_GetStringLength(gameName) >= TEXT_SIZE ? TEXT_SIZE - 1
                                                                 : Runtime_GetStringLength(gameName);
-    func_02094688(gameName, data_0219e448, length);
+    MI_CpuCopyBytes(gameName, data_0219e448, length);
     data_0219e448[length] = 0;
     length = (unsigned int)Runtime_GetStringLength(secretKey) >= TEXT_SIZE ? TEXT_SIZE - 1
                                                                  : Runtime_GetStringLength(secretKey);
-    func_02094688(secretKey, data_0219e548, length);
+    MI_CpuCopyBytes(secretKey, data_0219e548, length);
     data_0219e548[length] = 0;
 }

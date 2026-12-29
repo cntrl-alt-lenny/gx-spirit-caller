@@ -1,9 +1,8 @@
+#include "../game/network_tables.h"
 typedef unsigned long long u64;
 typedef unsigned char u8;
 
-extern u8 gDwcAuthNibbleSubstitution[];
-extern u8 gDwcAuthWifiByteOrder[];
-extern void func_02094688(const void *src, void *dst, unsigned int size);
+extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
 
 u64 DwcAuth_BuildPackedWifiValue(unsigned int a, unsigned int b, unsigned int c, unsigned int d) {
     union { u64 packed; u8 bytes[8]; } value, copy;
@@ -17,7 +16,7 @@ u64 DwcAuth_BuildPackedWifiValue(unsigned int a, unsigned int b, unsigned int c,
         value.bytes[i] = gDwcAuthNibbleSubstitution[(x >> 4) & 15] << 4 | gDwcAuthNibbleSubstitution[x & 15];
     }
 
-    func_02094688(&value, &copy, 8);
+    MI_CpuCopyBytes(&value, &copy, 8);
     for (i = 0; i < 5; i++) value.bytes[gDwcAuthWifiByteOrder[i]] = copy.bytes[i];
 
     value.bytes[7] = 0;

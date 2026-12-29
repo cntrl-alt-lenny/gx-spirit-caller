@@ -187,13 +187,21 @@ src/overlay014/data/ov014_clothingPaths.c:
 
 src/overlay014/bss/data_ov014_bss.s:
     complete
-    .bss start:0x021b5040 end:0x02235094
+    .bss start:0x021b5040 end:0x021b5088
+
+src/overlay014/gOv014_FontMemory.c:
+    complete
+    .bss start:0x021b5088 end:0x02235088
+
+src/overlay014/gOv014_MenuDestructor.c:
+    complete
+    .bss start:0x02235088 end:0x02235094
 
 src/overlay014/gOv014_Menu.c:
     complete
     .bss start:0x02235094 end:0x022350e0
 
-src/overlay014/bss/data_ov014_bss_2.s:
+src/overlay014/gOv014_PlayerPalettes.c:
     complete
     .bss start:0x022350e0 end:0x022350f4
 
@@ -201,6 +209,6 @@ src/overlay014/gOv014_Player.c:
     complete
     .bss start:0x022350f4 end:0x02235150
 
-src/overlay014/bss/data_ov014_bss_3.s:
+src/overlay014/gOv014_DialogDestructor.c:
     complete
     .bss start:0x02235150 end:0x02235180

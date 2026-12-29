@@ -139,7 +139,7 @@ typedef struct {
 #define SOUND_STATE_ENABLED 0x4000
 #define SOUND_STATE_RUNNING 0x8000
 
-/* data_020fe3a0 */
+/* gSoundCaptureSettings */
 typedef struct {
     short effect;                           /* the capture effect in use, or negative */
     short pad02;
@@ -177,7 +177,7 @@ extern SoundStateHead gSound;
 #else
 extern SoundState gSound;
 #endif
-extern SoundCaptureSettings data_020fe3a0;
+extern SoundCaptureSettings gSoundCaptureSettings;
 extern SoundEntry gSoundEntries[SOUND_ENTRIES];
 extern SoundEntry *gSound_MusicEntries[];        /* the music of each of the SOUND_MUSIC_ENTRIES */
 

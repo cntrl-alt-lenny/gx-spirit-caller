@@ -23,7 +23,7 @@ static inline int contains(Ov002SpriteEffect *p) {
 int Ov002_UpdateSlotLinkEffect(Ov002Animation *self) {
     switch (self->step) {
     case 0: {
-        Ov002SpriteEffect *array = gOv002_SpriteEffects;
+        Ov002SpriteEffect *array = gOv002_SpriteEffects.slots;
         Ov002BoardEntries *base = &gOv002_BoardView.entries;
         Ov002BoardCard *entry;
         Ov002EffectPoint end;
@@ -60,7 +60,7 @@ int Ov002_UpdateSlotLinkEffect(Ov002Animation *self) {
         break;
     }
     case 1: {
-        Ov002SpriteEffect *array = gOv002_SpriteEffects;
+        Ov002SpriteEffect *array = gOv002_SpriteEffects.slots;
         if (self->timer == 60) {
             Sound_PlayEffect(0x3c, -1, 0, 1);
         }

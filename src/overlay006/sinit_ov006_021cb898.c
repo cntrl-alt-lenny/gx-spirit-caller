@@ -1,8 +1,9 @@
+#include "game/destructor.h"
 /* Constructs gOv006_CardStore when the overlay is loaded, and registers its destructor. */
 #include "game/ov006_core.h"
 #include <runtime/sinit.h>
 
-extern int gOv006_CardStoreDestructor[3];
+extern DestructorNode gOv006_CardStoreDestructor;
 
 #pragma define_section INIT ".init" abs32 RX
 #pragma section INIT begin
@@ -10,7 +11,7 @@ extern int gOv006_CardStoreDestructor[3];
 void __sinit_ov006_021cb898(void) {
     Ov006_ConstructCardStore(&gOv006_CardStore);
     __register_global_object(&gOv006_CardStore, (void (*)(void *))Ov006_DestroyCardStore,
-        gOv006_CardStoreDestructor);
+        &gOv006_CardStoreDestructor);
 }
 
 #pragma section INIT end

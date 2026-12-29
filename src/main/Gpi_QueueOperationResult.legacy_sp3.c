@@ -1,8 +1,8 @@
 #include <runtime/string.h>
 #include "game/buddy_service.h"
 
-extern char data_02100ad4[], gGpiOperationFileName[], gGpiOperationOutOfMemoryText[];
-extern char data_02100b18[], data_02100b2c[], data_02100b40[];
+extern char gGpiInvalidOperationTypeAssertText[], gGpiOperationFileName[], gGpiOperationOutOfMemoryText[];
+extern char gGpiOperationConnectionAssertText[], gGpiOperationConnectionValueAssertText[], gGpiOperationAssertText[];
 
 #define ALLOCATE_REPLY(reply, size) { \
     reply = GsMem_Alloc(size); \
@@ -34,13 +34,13 @@ int Gpi_QueueOperationResult(GpConnection **connection, GpOperation *operation) 
     int result;
 
     if (!connection) {
-        Assert_Fail(data_02100b18, gGpiOperationFileName, 0, 0x22);
+        Assert_Fail(gGpiOperationConnectionAssertText, gGpiOperationFileName, 0, 0x22);
     }
     if (!*connection) {
-        Assert_Fail(data_02100b2c, gGpiOperationFileName, 0, 0x23);
+        Assert_Fail(gGpiOperationConnectionValueAssertText, gGpiOperationFileName, 0, 0x23);
     }
     if (!operation) {
-        Assert_Fail(data_02100b40, gGpiOperationFileName, 0, 0x24);
+        Assert_Fail(gGpiOperationAssertText, gGpiOperationFileName, 0, 0x24);
     }
     callback = operation->callback;
     if (callback.function) {
@@ -98,7 +98,7 @@ int Gpi_QueueOperationResult(GpConnection **connection, GpOperation *operation) 
             break;
         }
         default:
-            Assert_Fail(data_02100ad4, gGpiOperationFileName, 0, 0x6b);
+            Assert_Fail(gGpiInvalidOperationTypeAssertText, gGpiOperationFileName, 0, 0x6b);
             break;
         }
     }

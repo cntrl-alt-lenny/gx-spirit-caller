@@ -24,7 +24,7 @@ extern int Object3d_CopyDrawIndices(unsigned char *dst, const unsigned int *src,
 /* Copies the tables of a model file to memory. The display lists, pixels and colours stay in the
  * file. Returns 0 when there is no room; the Model itself is not freed then. */
 Model *Object3d_CreateModel(ModelFile *file) {
-    Model *model = Task_PostLocked(sizeof(Model), 4, 0);
+    Model *model = Memory_AllocForGroup(sizeof(Model), 4, 0);
 
     if (model) {
         Fill32(0, model, sizeof(Model));
@@ -33,31 +33,31 @@ Model *Object3d_CreateModel(ModelFile *file) {
         model->paletteCount = file->paletteCount;
         model->unk2c = file->unk58;
         model->scaleShift = file->scaleShift;
-        model->matrixNodes = Task_PostLocked(file->matrixCount * sizeof(int), 4, 0);
+        model->matrixNodes = Memory_AllocForGroup(file->matrixCount * sizeof(int), 4, 0);
         if (!model->matrixNodes) {
             goto allocation_failed;
         }
         Object3d_CopyNodeIndices(model->matrixNodes, (const char *)file + file->matrixNodeOffset,
             file->matrixCount);
         if (model->matrixCount > MATRIX_STACK_SIZE) {
-            model->matrices = Task_PostLocked(model->matrixCount * (2 * sizeof(Matrix43)), 4, 0);
+            model->matrices = Memory_AllocForGroup(model->matrixCount * (2 * sizeof(Matrix43)), 4, 0);
             if (!model->matrices) {
                 goto allocation_failed;
             }
         }
-        model->materials = Task_PostLocked(file->materialCount * sizeof(ModelMaterial), 4, 0);
+        model->materials = Memory_AllocForGroup(file->materialCount * sizeof(ModelMaterial), 4, 0);
         if (!model->materials) {
             goto allocation_failed;
         }
         Object3d_CopyMaterials(model->materials, (const char *)file + file->materialOffset,
             file->materialCount);
-        model->nodes = Task_PostLocked(file->nodeCount * sizeof(ModelNode), 4, 0);
+        model->nodes = Memory_AllocForGroup(file->nodeCount * sizeof(ModelNode), 4, 0);
         if (!model->nodes) {
             goto allocation_failed;
         }
         Object3d_CopyNodes(model->nodes, (const char *)file + file->nodeOffset, file->nodeCount);
         if (file->textureCount > 0) {
-            model->textures = Task_PostLocked(file->textureCount * sizeof(ModelTexture), 4, 0);
+            model->textures = Memory_AllocForGroup(file->textureCount * sizeof(ModelTexture), 4, 0);
             if (!model->textures) {
                 goto allocation_failed;
             }
@@ -66,7 +66,7 @@ Model *Object3d_CreateModel(ModelFile *file) {
                 file->textureCount);
         }
         if (file->paletteCount > 0) {
-            model->palettes = Task_PostLocked(file->paletteCount * sizeof(ModelPalette), 4, 0);
+            model->palettes = Memory_AllocForGroup(file->paletteCount * sizeof(ModelPalette), 4, 0);
             if (!model->palettes) {
                 goto allocation_failed;
             }
@@ -74,13 +74,13 @@ Model *Object3d_CreateModel(ModelFile *file) {
                 (FilePalette *)((char *)file + file->paletteOffset), (int)file,
                 file->paletteCount);
         }
-        model->displayLists = Task_PostLocked(file->displayListCount * sizeof(DisplayList), 4, 0);
+        model->displayLists = Memory_AllocForGroup(file->displayListCount * sizeof(DisplayList), 4, 0);
         if (!model->displayLists) {
             goto allocation_failed;
         }
         Object3d_CopyDisplayLists(model->displayLists, (const char *)file + file->displayListOffset,
             file, file->displayListCount);
-        model->drawIndices = Task_PostLocked(file->drawIndexCount, 4, 0);
+        model->drawIndices = Memory_AllocForGroup(file->drawIndexCount, 4, 0);
         if (!model->drawIndices) {
             goto allocation_failed;
         }

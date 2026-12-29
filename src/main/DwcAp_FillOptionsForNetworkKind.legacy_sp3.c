@@ -14,7 +14,7 @@ int DwcAp_FillOptionsForNetworkKind(DwcApWork *work, int kind, WepOptions *out) 
         page++;
     case 0:
         out->mode = page->keyMode;
-        func_02094688(page->key, out->key, sizeof(page->key));
+        MI_CpuCopyBytes(page->key, out->key, sizeof(page->key));
         break;
     case 5:
         page++;
@@ -22,7 +22,7 @@ int DwcAp_FillOptionsForNetworkKind(DwcApWork *work, int kind, WepOptions *out) 
         page++;
     case 3:
         out->mode = 1;
-        func_02094688(page->alternateKey, out->key, sizeof(page->alternateKey));
+        MI_CpuCopyBytes(page->alternateKey, out->key, sizeof(page->alternateKey));
         out->key[sizeof(page->alternateKey)] = 0;
         break;
     case DWC_AP_USB:

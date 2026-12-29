@@ -1,13 +1,12 @@
 #include "../game/datagrams.h"
 
-/* server_browser.h declares these flags with a different query type. */
 #define GS_ENTRY_PRIVATE_ADDRESS 0x02
 #define GS_ENTRY_UNK10 0x08
 
 extern int Gs_ReceiveDatagram(int sock, void *buffer, int size, int flags, SocketAddress *from,
                               int *fromLen);
 extern int Gs_IsSocketReadable(int a0);
-extern int func_02067e18(GsQuery *query, GsServer *server, signed char *buffer, int size);
+extern int GsQuery_HandleReplySocketStub(GsQuery *query, GsServer *server, signed char *buffer, int size);
 extern void GsQuery_HandleTextReply(GsQuery *o, GsServer *n, unsigned char *p, int unused3);
 extern void GsQuery_HandleBinaryReply(GsQuery *o, GsServer *rec, signed char *p, int len);
 
@@ -39,7 +38,7 @@ void GsQuery_ReceiveReplies(GsQuery *query, int fromReplySocket) {
                  (server->listFlags & GS_ENTRY_PRIVATE_ADDRESS) &&
                  server->privateAddress == from.address && server->privatePort == from.port)) {
                 if (fromReplySocket) {
-                    if (func_02067e18(query, server, buffer.binary, len)) {
+                    if (GsQuery_HandleReplySocketStub(query, server, buffer.binary, len)) {
                         break;
                     }
                 } else {

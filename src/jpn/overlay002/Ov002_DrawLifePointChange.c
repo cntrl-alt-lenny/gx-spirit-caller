@@ -1,3 +1,4 @@
+#include "../game/ov002_oam.h"
 #include "../game/angle_tables.h"
 
 #include "../game/ov002_status.h"
@@ -5,7 +6,6 @@
 #include <nnsys/g2d.h>
 
 extern int gOv002_DuelInfo[];
-extern unsigned char gOv002_DuelSpriteOamManager[];
 extern int rand(void);
 extern void MTX_SetScale22_(int *matrix, int a, int b);
 
@@ -87,7 +87,7 @@ void Ov002_DrawLifePointChange(Ov002StatusPanel *self, int side) {
             MTX_SetScale22_(matrix, s, s);
             sprite.attr = (sprite.attr & 0xfe00ff00) | ((y - 16) & 255) | (((x - 8) & 0x1ff) << 16);
             sprite.attr = (sprite.attr & 0xc1fffcff) | 0x300 |
-                    (NNS_G2dEntryOamManagerAffine(gOv002_DuelSpriteOamManager, matrix) << 25);
+                    (NNS_G2dEntryOamManagerAffine(&gOv002_DuelSpriteOamManager, matrix) << 25);
         } else if (wave) {
             if (t > 64) {
                 continue;
@@ -97,6 +97,6 @@ void Ov002_DrawLifePointChange(Ov002StatusPanel *self, int side) {
         } else {
             sprite.attr = (sprite.attr & 0xfe00ff00) | (y & 255) | ((x & 0x1ff) << 16);
         }
-        NNS_G2dEntryOamManagerOam(gOv002_DuelSpriteOamManager, &sprite, 1);
+        NNS_G2dEntryOamManagerOam(&gOv002_DuelSpriteOamManager, &sprite, 1);
     }
 }

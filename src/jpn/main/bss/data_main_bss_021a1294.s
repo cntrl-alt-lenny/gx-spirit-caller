@@ -2,6 +2,6 @@
 
         .bss
 
-        .global data_021a1294
-data_021a1294:
+        .global gNNS_G2dOamManagerBuffer2
+gNNS_G2dOamManagerBuffer2:
         .space 0x100

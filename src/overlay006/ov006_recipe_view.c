@@ -12,14 +12,6 @@ enum {
 
 /* RecipeView.use */
 enum { USE_VIEW, USE_SEND, USE_RECEIVED };
-/* scene.option: the recipes start with their list, not with their menu. */
-typedef struct {
-    CardScene scene;
-    int use;                        /* 0x10: USE_... */
-    int recipeKind;                 /* RECIPE_..., or -1 when the link was lost */
-    int recipeNumber;
-} RecipeView;                       /* 0x1c bytes */
-extern RecipeView gOv006_RecipeView;
 extern SceneStep gOv006_RecipeViewSteps[];
 
 /* gOv006_RecipePagePlace.places: the original also has this address by itself. */

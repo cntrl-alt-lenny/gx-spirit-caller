@@ -19,8 +19,13 @@ enum {
     RECORD_OPPOSING_ZONES_UNUSABLE
 };
 
-extern int gOv002_DuelRecordCounters[];
-extern u32 gOv002_DuelRecordBits[];
+/* Reset clears both parts together. The bit operations use the second label directly. */
+typedef struct {
+    int counters[RECORD_COUNTERS];
+    u32 bits;
+} Ov002DuelRecords;
+extern Ov002DuelRecords gOv002_DuelRecordCounters;
+extern u32 gOv002_DuelRecordBits[1];
 int Ov002_GetDuelRecord(int id);
 void Ov002_SetDuelRecord(int id, int value);
 void Ov002_UpdateDuelRecordMax(int id, int value);

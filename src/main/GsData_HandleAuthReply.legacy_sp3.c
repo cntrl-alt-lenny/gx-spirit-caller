@@ -6,7 +6,7 @@ extern int GsData_FindRequest(int a, int b, int c);
 struct DArray;
 extern void *DArray_GetItem(struct DArray *array, int index);
 extern void GsData_CompleteRequest(int index, int result, int modified, char *data, int size);
-extern char data_021013e4[];
+extern char gGsDataPauthrKey[];
 extern char gGsDataLidKey[];
 extern char gGsDataErrorMessageKey[];
 extern struct DArray *gGsDataRequests;
@@ -17,7 +17,7 @@ void GsData_HandleAuthReply(void *arg, int unused1) {
     int index;
     char *text;
     int *entry;
-    value = atol(GsData_GetReplyField(arg, data_021013e4));
+    value = atol(GsData_GetReplyField(arg, gGsDataPauthrKey));
     key = atol(GsData_GetReplyField(arg, gGsDataLidKey));
     text = GsData_GetReplyField(arg, gGsDataErrorMessageKey);
     index = GsData_FindRequest(0, key, 0);

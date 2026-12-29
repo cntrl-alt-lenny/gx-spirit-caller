@@ -39,11 +39,11 @@ void Ov005_InitTreeList(TreeList *list, Tree *tree, const ScrollBarArea *window,
         break;
     }
     list->page = 0;
-    list->rowAreas = Task_PostLocked(ROW_BUFFERS * sizeof(ListRowArea), 4, 0);
+    list->rowAreas = Memory_AllocForGroup(ROW_BUFFERS * sizeof(ListRowArea), 4, 0);
     MI_CpuFill8(list->rowAreas, 0, ROW_BUFFERS * sizeof(ListRowArea));
-    list->rowIds = Task_PostLocked(ROW_BUFFERS * sizeof(int), 4, 0);
+    list->rowIds = Memory_AllocForGroup(ROW_BUFFERS * sizeof(int), 4, 0);
     MI_CpuFill8(list->rowIds, 0, ROW_BUFFERS * sizeof(int));
-    list->rows = Task_PostLocked((Ov005_GetTreeItemCount(list->tree) + 1) * sizeof(ListRow), 4, 0);
+    list->rows = Memory_AllocForGroup((Ov005_GetTreeItemCount(list->tree) + 1) * sizeof(ListRow), 4, 0);
     Ov005_ReadTreeRows(list);
     Text_InitArea(&gTextState, list->width, list->height);
     Text_SetLanguage(gSave.language);

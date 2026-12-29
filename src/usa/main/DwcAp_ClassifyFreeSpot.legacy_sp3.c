@@ -1,3 +1,4 @@
+#include "../game/network_tables.h"
 #include <runtime/string_compare.h>
 
 typedef struct {
@@ -11,7 +12,6 @@ typedef struct {
     unsigned char _hi : 4;
 } game_0203e204_t;
 
-extern unsigned char gDwcApFreeSpotName[];
 extern void *DwcAp_GetWorkBlock(int sel);
 
 int DwcAp_ClassifyFreeSpot(entry_0203e204_t *rec) {

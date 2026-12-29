@@ -7,7 +7,7 @@ void Ov011_LoadHitMap(void) {
     char *path;
 
     if (gOv011_MapScene.work.hitMapFile != 0) {
-        Task_InvokeLocked(map->hitMapFile);
+        Memory_FreeBlock(map->hitMapFile);
     }
     switch (map->view) {
     case VIEW_ISLAND:
@@ -30,7 +30,7 @@ void Ov011_FreeHitMap(void) {
     if (work->hitMapFile == 0) {
         return;
     }
-    Task_InvokeLocked(map->hitMapFile);
+    Memory_FreeBlock(map->hitMapFile);
 }
 
 /* The colour at a point, in pixels: 4 bits and the palette on the island, whose map has 32 columns,

@@ -20,17 +20,17 @@ TextureTracks *Object3d_CreateTextureTracks(TextureTrackFile *base) {
     int i;
     Record *src;
 
-    out = Task_PostLocked(8, 4, 0);
+    out = Memory_AllocForGroup(8, 4, 0);
     if (out) {
         Fill32(0, out, 8);
         count = base->count;
         out->count = count;
-        out->tracks = Task_PostLocked((count * 4), 4, 0);
+        out->tracks = Memory_AllocForGroup((count * 4), 4, 0);
         if (!out->tracks) {
             goto failure;
         }
         for (i = 0; i < count; i++) {
-            out->tracks[i] = Task_PostLocked(0x14, 4, 0);
+            out->tracks[i] = Memory_AllocForGroup(0x14, 4, 0);
             if (!out->tracks[i]) {
                 goto failure;
             }

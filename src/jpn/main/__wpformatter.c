@@ -18,7 +18,7 @@ extern u16 *long2str__wide(unsigned int value, u16 *end, WidePrintfFormat fmt);
 extern u16 *longlong2str__wide(unsigned long long value, u16 *end, WidePrintfFormat format);
 extern u16 *float2str__wide(double value, u16 *end, WidePrintfFormat format);
 extern u16 *double2hex__wide(double value, u16 *end, WidePrintfFormat format);
-extern u16 gWideFormatNullString[];
+extern char gWideFormatNullString[];
 
 int __wpformatter(unsigned short *(*write)(WidePrintBuffer *, const u16 *, unsigned int),
     WidePrintBuffer *ctx, const u16 *fmt, int *args) {
@@ -203,7 +203,7 @@ int __wpformatter(unsigned short *(*write)(WidePrintBuffer *, const u16 *, unsig
                 args++;
                 bytes = (char *)args[-1];
                 if (!bytes) {
-                    bytes = (char *)(gWideFormatNullString);
+                    bytes = gWideFormatNullString;
                 }
                 if (f.alternate) {
                     /* Original library bug, kept: this reads the length from

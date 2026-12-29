@@ -16,10 +16,10 @@ int Ov006_InitStoreForDeckTune(CardStore *store) {
     Fill32(0, &store->deck, sizeof(Deck));
     store->deck.language = gSave.language;
     sprintf(store->deck.name, GameText_Get(TEXT_DECK_NAME));
-    Deck_Load(&store->deck.deckCount, gOv006_PathDeckSS9801);
+    Deck_Load(&store->deck.deck, gOv006_PathDeckSS9801);
     Ov006_AddDeckToTrunk(store);
     Ov006_TakeDeckFromTrunk(store);
-    Deck_Load(&store->deck.deckCount, gOv006_PathDeckSS9802);
+    Deck_Load(&store->deck.deck, gOv006_PathDeckSS9802);
     Ov006_AddDeckToTrunk(store);
 
     for (i = 0; i < LISTS; i++) {

@@ -3,7 +3,7 @@
 extern char gOv002_Duel_PlayerFlags[];
 
 extern int Ov002_ShuffleClosedHand(int player);
-extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
+#include "../game/ov002_screen_command.h"
 extern int Ov002_IsScreenCommandBusy(int screen);
 
 void Ov002_CommandHandShuffle(void) {

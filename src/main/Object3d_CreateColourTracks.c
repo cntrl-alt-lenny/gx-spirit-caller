@@ -29,26 +29,26 @@ ColourTracks *Object3d_CreateColourTracks(ColourTrackFile *file) {
     FileTrack *tracks;
     FileCurve *curves;
 
-    out = Task_PostLocked(sizeof(ColourTracks), 4, 0);
+    out = Memory_AllocForGroup(sizeof(ColourTracks), 4, 0);
     if (out) {
         Fill32(0, out, sizeof(ColourTracks));
         count = file->count;
         out->count = count;
-        out->tracks = Task_PostLocked(count * sizeof(ColourTrack *), 4, 0);
+        out->tracks = Memory_AllocForGroup(count * sizeof(ColourTrack *), 4, 0);
         if (!out->tracks) {
             goto failure;
         }
         for (i = 0; i < count; i++) {
-            out->tracks[i] = Task_PostLocked(sizeof(ColourTrack), 4, 0);
+            out->tracks[i] = Memory_AllocForGroup(sizeof(ColourTrack), 4, 0);
             if (!out->tracks[i]) {
                 goto failure;
             }
-            out->tracks[i]->curves = Task_PostLocked(COLOUR_CURVES * sizeof(ColourCurve *), 4, 0);
+            out->tracks[i]->curves = Memory_AllocForGroup(COLOUR_CURVES * sizeof(ColourCurve *), 4, 0);
             if (!out->tracks[i]->curves) {
                 goto failure;
             }
             for (j = 0; j < COLOUR_CURVES; j++) {
-                out->tracks[i]->curves[j] = Task_PostLocked(sizeof(ColourCurve), 4, 0);
+                out->tracks[i]->curves[j] = Memory_AllocForGroup(sizeof(ColourCurve), 4, 0);
                 if (!out->tracks[i]->curves[j]) {
                     goto failure;
                 }

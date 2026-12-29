@@ -16,8 +16,8 @@ data_02186a68:
         .global gObject3dState
 gObject3dState:
         .space 0x6
-        .global data_02186aee
-data_02186aee:
+        .global gObject3dState_FirstRangeCount
+gObject3dState_FirstRangeCount:
         .space 0x2
         .global gObject3dState_TextureSkipMask
 gObject3dState_TextureSkipMask:

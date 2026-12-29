@@ -26,18 +26,13 @@ typedef struct {
     char pad22;
     unsigned char frame;
 } Detail;
-typedef struct {
-    short id, kind, scale, angle, x, y, z, rx, ry, rz;
-    char pad20[12];
-    int frame;
-} Popup;
+#include "game/ov002_summon_view.h"
 extern Zone gOv002_AreaNeighbours[];
 extern char gOv002_CardPictureNameFormat[], gOv002_SharedCardEffectPath[];
-extern char data_ov002_022cd000[]; /* Format for the numbered picture paths below. */
+extern char gOv002_SmallCardPictureNameFormat[]; /* Format for the numbered picture paths below. */
 extern int gOv002_Duel_DuelKind;
 extern Ov002Dialog gOv002_Dialog;
 extern Ov002BoardView gOv002_BoardView;
-extern Ov002SpriteEffect gOv002_SpriteEffects[];
 extern int Script_GetCameraVectors(ScriptCamera *src, ScriptVec *, ScriptVec *,
         ScriptVec *);
 struct ScriptModel;
@@ -97,7 +92,7 @@ static inline int sameZone(Ov002BoardLocation *a, Ov002BoardLocation *b) {
 }
 
 static inline int effectActive(int id) {
-    Ov002SpriteEffect *effect = gOv002_SpriteEffects;
+    Ov002SpriteEffect *effect = gOv002_SpriteEffects.slots;
     int n;
 
     for (n = 0; n < SPRITE_EFFECT_SLOTS; effect++, n++) {
@@ -116,7 +111,7 @@ static inline int anyEffect(void) {
     int n;
 
     for (n = 0; n < SPRITE_EFFECT_SLOTS; n++) {
-        if (gOv002_SpriteEffects[n].script) {
+        if (gOv002_SpriteEffects.slots[n].script) {
             return 1;
         }
     }
@@ -327,7 +322,7 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
                             continue;
                         }
                         Ov002_GetDuelEffectPosition(self, side, slot, 0, &tmp);
-                        self->tasks[i] = Ov002_StartSpriteEffect(gOv002_SpriteEffects, 50, i,
+                        self->tasks[i] = Ov002_StartSpriteEffect(gOv002_SpriteEffects.slots, 50, i,
                                 &tmp.x, 0);
                         packed.player = (u16)side;
                         packed.area = (u16)slot;
@@ -563,7 +558,7 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
                 item->cardId = j;
                 previousFlags &= ~256;
             } else if (j != item->cardId) {
-                sprintf(item->path, data_ov002_022cd000, j);
+                sprintf(item->path, gOv002_SmallCardPictureNameFormat, j);
                 flags |= 256;
             }
             Ov002_GetDuelEffectPosition(self, owner, HAND, n + start, &tmp);
@@ -672,7 +667,7 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
                     item->cardId = j;
                     previousFlags &= ~256;
                 } else if (j != item->cardId) {
-                    sprintf(item->path, data_ov002_022cd000, j);
+                    sprintf(item->path, gOv002_SmallCardPictureNameFormat, j);
                     flags |= 256;
                 }
                 if (!(item->flags & 512) || (u32)(i - 12) <= 3) {
@@ -1071,7 +1066,7 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
         handle = SUBGET(self, 3, 11);
         flags = 0;
         if (self->showPopup) {
-            Popup *popup = Ov002_GetSummonView((int)self, self->popupId, 0, -1, -1);
+            SummonView *popup = Ov002_GetSummonView((int)self, self->popupId, 0, -1, -1);
             flags |= 1;
             SET(handle, 14, popup->kind);
             SET(handle, 13, popup->frame);

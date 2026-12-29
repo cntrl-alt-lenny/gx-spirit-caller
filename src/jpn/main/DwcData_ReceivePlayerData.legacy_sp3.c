@@ -3,7 +3,7 @@
 #include "../game/dwc_match.h"
 
 extern unsigned char Dwc_GetConnectionPlayerId(void *connection);
-extern void func_02094688(const void *source, void *destination, int size); /* copies bytes */
+extern void MI_CpuCopyBytes(const void *source, void *destination, int size); /* copies bytes */
 
 /* A message sent unreliably: it arrives whole and has no header. */
 void DwcData_ReceivePlayerData(void *connection, void *data, int size) {
@@ -17,7 +17,7 @@ void DwcData_ReceivePlayerData(void *connection, void *data, int size) {
     if (player->receiveBufferSize < size) {
         return;
     }
-    func_02094688(data, player->receiveBuffer, size);
+    MI_CpuCopyBytes(data, player->receiveBuffer, size);
 
     callback = gDwcDataWork->receiveCallback;
     if (callback != 0) {

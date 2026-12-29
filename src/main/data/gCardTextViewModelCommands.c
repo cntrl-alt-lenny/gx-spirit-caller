@@ -2,7 +2,7 @@
 #include "game/script_commands.h"
 
 u32 gCardTextViewModelCommands[] = {
-    SC_LOAD_MODEL(OPERAND_NUMBER, 9, data_020ce1c0.entries),
+    SC_LOAD_MODEL(OPERAND_NUMBER, 9, gDuelFieldAndCardModels.entries),
     SC_UNSCALED(OPERAND_NUMBER, 1),
     SC_FLAG5(OPERAND_NUMBER, 0),
     SC_SCALE(OPERAND_NUMBER, SC_BLOCK, 0, 322, 328, -256),

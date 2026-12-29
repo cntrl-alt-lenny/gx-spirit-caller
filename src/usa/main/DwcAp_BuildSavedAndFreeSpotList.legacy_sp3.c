@@ -10,7 +10,7 @@ unsigned char DwcAp_BuildSavedAndFreeSpotList(DwcApWork *g) {
     it += n;
 
     if (g->unkA == 0 || g->unkA == 6) {
-        func_02094688(gDwcApFreeSpotName, it->ssid, 8);
+        MI_CpuCopyBytes(gDwcApFreeSpotName, it->ssid, 8);
         it->ssidLength = 8;
         it->kind = 8;
         n++;

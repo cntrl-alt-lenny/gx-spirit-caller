@@ -41,7 +41,7 @@ void dispatch_udp(CpsIpHeader *header, CpsUdpHeader *packet, unsigned int size) 
                 } else {
                     socket->receiveLength = size - sizeof(CpsUdpHeader);
                 }
-                func_02094688(packet + 1, socket->receiveBuffer, socket->receiveLength);
+                MI_CpuCopyBytes(packet + 1, socket->receiveBuffer, socket->receiveLength);
                 if (socket->wait == CPS_WAIT_DATAGRAM) {
                     socket->wait = CPS_WAIT_NONE;
                     OS_WakeupThreadDirect(socket->thread);

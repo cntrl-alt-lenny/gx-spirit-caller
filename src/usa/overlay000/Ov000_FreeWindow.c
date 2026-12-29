@@ -6,15 +6,15 @@ void Ov000_FreeWindow(void) {
     StoryWindow *window = &gOv000_Story_Window;
 
     if (frameFile != 0) {
-        Task_InvokeLocked(window->frameFile);
+        Memory_FreeBlock(window->frameFile);
     }
     if (window->barFile != 0) {
-        Task_InvokeLocked(window->barFile);
+        Memory_FreeBlock(window->barFile);
     }
     if (window->heading != 0) {
-        Task_InvokeLocked(window->heading);
+        Memory_FreeBlock(window->heading);
     }
     if (window->choices != 0) {
-        Task_InvokeLocked(window->choices);
+        Memory_FreeBlock(window->choices);
     }
 }

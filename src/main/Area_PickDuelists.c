@@ -1,4 +1,5 @@
 #include "game/system_work.h"
+#include "game/duelist_schedule.h"
 
 typedef unsigned long long u64;
 typedef unsigned int u32;
@@ -13,13 +14,6 @@ typedef struct {
 
 extern Random gRandom;
 
-
-typedef struct {
-    short start, end;
-    unsigned char categories[16];
-} Schedule;
-
-extern const Schedule gDuelistSchedules[][96][2];
 struct SavedSystem;
 extern struct SavedSystem *GetSystemWork(void);
 extern int SysWork_GetTimeSlot(void);

@@ -2,7 +2,7 @@
 
 #include <runtime/string.h>
 
-extern void func_02094688(const void *src, void *dst, unsigned int size);
+extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
 
 int DwcData_GetMessageType(void *message) {
     struct {
@@ -12,7 +12,7 @@ int DwcData_GetMessageType(void *message) {
         int pad08;
     } header;
 
-    func_02094688(message, &header, 8);
+    MI_CpuCopyBytes(message, &header, 8);
     if (memcmp(header.tag, gDwcDataMessageTag, sizeof(header.tag)) == 0) {
         return header.type;
     }

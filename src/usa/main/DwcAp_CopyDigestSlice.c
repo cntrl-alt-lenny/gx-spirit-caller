@@ -1,9 +1,9 @@
-#include "game/digest_state.h"
+#include "../game/digest_state.h"
 
 extern void DGT_Hash1Reset(Md5Context *ctx);
 extern void DGT_Hash1SetSource(Md5Context *ctx, const unsigned char *data, unsigned int len);
 extern void DGT_Hash1GetDigest_R(unsigned char *out, Md5Context *ctx);
-extern void func_02094688(const void *src, void *dst, unsigned int size);   /* copies memory */
+extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);   /* copies memory */
 
 /* Hashes 24 bytes and writes 13 bytes of the digest, from the fourth on, to out. */
 void DwcAp_CopyDigestSlice(const void *data, void *out) {
@@ -13,5 +13,5 @@ void DwcAp_CopyDigestSlice(const void *data, void *out) {
     DGT_Hash1Reset(&context);
     DGT_Hash1SetSource(&context, data, 24);
     DGT_Hash1GetDigest_R(digest, &context);
-    func_02094688(digest + 3, out, 13);
+    MI_CpuCopyBytes(digest + 3, out, 13);
 }

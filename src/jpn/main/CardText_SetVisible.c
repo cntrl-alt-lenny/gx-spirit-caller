@@ -50,7 +50,7 @@ void CardText_SetVisible(int active) {
         load.tileOffset = 0x5200;
         load.paletteOffset = 0x80;
         GraphicsLoad_Run(&load);
-        Task_Invoke(file);
+        Memory_Free(file);
     }
     if (Link_GetKind()) {
         GraphicsLoadRequest load;
@@ -63,7 +63,7 @@ void CardText_SetVisible(int active) {
         load.tileOffset = 0x20;
         load.paletteOffset = 0xa0;
         GraphicsLoad_Run(&load);
-        Task_Invoke(file);
+        Memory_Free(file);
     }
     gCardText.id = -1;
     gCardText.hasCard = gCardText.id > 0;

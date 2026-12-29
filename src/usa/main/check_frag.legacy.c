@@ -48,7 +48,7 @@ u8 *check_frag(u8 *packet, int *complete) {
         empty->end = 0;
         empty->tick = (unsigned int)(OS_GetTick() >> 16);
         empty->payload = empty->buffer + sizeof(CpsEtherHeader) + header;
-        func_02094688(packet, empty->buffer + sizeof(CpsEtherHeader), header);
+        MI_CpuCopyBytes(packet, empty->buffer + sizeof(CpsEtherHeader), header);
     }
     if (entry->count == CPS_FRAGMENT_COUNT || total > CPS_REASSEMBLY_SIZE) {
         entry->count = 0;
@@ -63,7 +63,7 @@ u8 *check_frag(u8 *packet, int *complete) {
     entry->starts[entry->count] = offset;
     entry->ends[entry->count] = last;
     entry->count++;
-    func_02094688(packet + header, entry->payload + offset * 8, size);
+    MI_CpuCopyBytes(packet + header, entry->payload + offset * 8, size);
     end = entry->end;
     if (!end) {
         return NULL;

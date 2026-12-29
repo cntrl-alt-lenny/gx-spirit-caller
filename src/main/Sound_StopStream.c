@@ -38,13 +38,13 @@ void Sound_StopStream(SoundStreamPlayer *player, int fadeFrames) {
     irq = OS_DisableIrq();
     node = 0;
     for (;;) {
-        node = (SoundStreamNode *)NNS_FndGetNextListObject(gSoundStreamPendingRequests, node);
+        node = (SoundStreamNode *)NNS_FndGetNextListObject(&gSoundStreamPendingRequests, node);
         if (!node) {
             break;
         }
         if (node->player == player) {
-            NNS_FndRemoveListObject(gSoundStreamPendingRequests, node);
-            NNS_FndAppendListObject(gSoundFreeStreamRequests, node);
+            NNS_FndRemoveListObject(&gSoundStreamPendingRequests, node);
+            NNS_FndAppendListObject(&gSoundFreeStreamRequests, node);
         }
     }
     OS_RestoreIrq(irq);

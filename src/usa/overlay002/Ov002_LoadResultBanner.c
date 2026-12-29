@@ -9,7 +9,7 @@ extern s8 gOv002_ResultBannerSuffix1[], gOv002_ResultBannerSuffix2[],
 extern void *File_Load(const char *path, int alignment, int group);
 struct GraphicsFile;
 extern char *GraphicsFile_GetSpriteTiles(struct GraphicsFile *file);
-extern void Task_Invoke(void *block);
+extern void Memory_Free(void *block);
 
 void Ov002_LoadResultBanner(Ov002StatusPanel *self, int result, int unused2) {
     s8 name[32];
@@ -52,5 +52,5 @@ void Ov002_LoadResultBanner(Ov002StatusPanel *self, int result, int unused2) {
                     128) + 0x11e0, 128);
         }
     }
-    Task_Invoke(task);
+    Memory_Free(task);
 }

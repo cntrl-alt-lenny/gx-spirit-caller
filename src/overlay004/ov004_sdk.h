@@ -1,6 +1,8 @@
 #ifndef OV004_SDK_H
 #define OV004_SDK_H
 
+#include "game/network_tables.h"
+
 #include "game/socket_address.h"
 #include <nitro/mi.h>
 #include <nitro/os_irq.h>
@@ -40,7 +42,7 @@ extern void OS_GetMacAddress(u8 *dst);
 
 /* The memory. */
 /* Copies n bytes. */
-extern void func_02094688(const void *src, void *dst, u32 n);
+extern void MI_CpuCopyBytes(const void *src, void *dst, u32 n);
 
 /* The first multiple of n after an object of the given size. */
 #define ALIGN_AFTER(p, size, n) (((u32)(p) + ((size) + (n) - 1)) & ~((n) - 1))
@@ -50,9 +52,6 @@ extern void func_02094688(const void *src, void *dst, u32 n);
 
 typedef WcmBssDesc ClientNetwork;
 
-/* Default address and name when the caller supplies no filter. */
-extern const u8 gWcmAnyBssid[6];
-extern const u8 gWcmAnyNetworkName[0x20];
 extern int WCM_Init(void *buffer, unsigned int size);
 extern int WCM_Finish(void);
 extern int WCM_CleanupAsync(void);

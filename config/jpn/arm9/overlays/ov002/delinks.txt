@@ -12196,7 +12196,7 @@ src/jpn/overlay002/data/gOv002_ChainReplyLineBreak.c:
     complete
     .data start:0x022ca8b8 end:0x022ca8bc
 
-src/jpn/overlay002/data/data_ov002_022ca8bc.s:
+src/jpn/overlay002/data/gOv002_FusionRecipes.c:
     complete
     .data start:0x022ca8bc end:0x022cabbc
 
@@ -12225,11 +12225,11 @@ src/jpn/overlay002/data/data_ov002_022cbce8.c:
     complete
     .data start:0x022cbce8 end:0x022cbd1c
 
-src/jpn/overlay002/data/data_ov002_022cc5d4.c:
+src/jpn/overlay002/data/gOv002_ActionButtonNameAct.c:
     complete
     .data start:0x022cc5d4 end:0x022cc6bc
 
-src/jpn/overlay002/data/data_ov002_022cc7fc.c:
+src/jpn/overlay002/data/gOv002_PhaseLabelEp.c:
     complete
     .data start:0x022cc7fc end:0x022cc838
 
@@ -12285,13 +12285,45 @@ src/jpn/overlay002/func_ov002_022ad49c.cpp:
     .data start:0x022cc3f8 end:0x022cc404
     .bss start:0x022d10dc end:0x022d1320
 
+src/jpn/overlay002/gOv002_CardRotationAffines.c:
+    complete
+    .bss start:0x022d0f2c end:0x022d10dc
+
 src/jpn/overlay002/bss/data_ov002_bss.s:
     complete
-    .bss start:0x022cd220 end:0x022d10dc
+    .bss start:0x022cd220 end:0x022d0f2c
+
+src/jpn/overlay002/gOv002_DuelBanner.c:
+    complete
+    .bss start:0x022d1320 end:0x022d1330
+
+src/jpn/overlay002/gOv002_CardInfo.c:
+    complete
+    .bss start:0x022d1968 end:0x022d19bc
+
+src/jpn/overlay002/gOv002_ActionMenu.c:
+    complete
+    .bss start:0x022d19bc end:0x022d1a04
+
+src/jpn/overlay002/gOv002_PhaseBar.c:
+    complete
+    .bss start:0x022d1a04 end:0x022d1a84
+
+src/jpn/overlay002/gOv002_CardTextView.c:
+    complete
+    .bss start:0x022d1a84 end:0x022d1a90
+
+src/jpn/overlay002/gOv002_DuelEffectsDestructor.c:
+    complete
+    .bss start:0x022d1a90 end:0x022d2810
+
+src/jpn/overlay002/gOv002_SpriteEffectsDestructor.c:
+    complete
+    .bss start:0x022d2810 end:0x022d28a0
 
 src/jpn/overlay002/bss/data_ov002_bss_022d1320.s:
     complete
-    .bss start:0x022d1320 end:0x022d28a0
+    .bss start:0x022d1330 end:0x022d1968
 
 src/jpn/overlay002/Ov002_DestroyMatchingEquips.c:
     complete
@@ -12397,11 +12429,11 @@ src/jpn/overlay002/data/gOv002_EndPhaseSteps.c:
     complete
     .rodata start:0x022c830c end:0x022c83b4
 
-src/jpn/overlay002/data/data_ov002_022c83b4.c:
+src/jpn/overlay002/data/gOv002_StandbyPhaseRepeatedSteps.c:
     complete
     .rodata start:0x022c83b4 end:0x022c83c4
 
-src/jpn/overlay002/data/data_ov002_022c83c4.c:
+src/jpn/overlay002/data/gOv002_StandbyPhaseSteps.c:
     complete
     .rodata start:0x022c83c4 end:0x022c84d0
 
@@ -12477,11 +12509,11 @@ src/jpn/overlay002/data/gOv002_ActAndOperatingPaths.c:
     complete
     .rodata start:0x022ca3b8 end:0x022ca3c0
 
-src/jpn/overlay002/data/data_ov002_022ca3c0.c:
+src/jpn/overlay002/data/gOv002_MenuButtonNames.c:
     complete
     .rodata start:0x022ca3c0 end:0x022ca3d4
 
-src/jpn/overlay002/data/data_ov002_022ca3d4.c:
+src/jpn/overlay002/data/gOv002_ActionButtonNames.c:
     complete
     .rodata start:0x022ca3d4 end:0x022ca400
 
@@ -12633,7 +12665,7 @@ src/jpn/overlay002/data/gOv002_TimeBasePathFormat.c:
     complete
     .data start:0x022cc2c8 end:0x022cc324
 
-src/jpn/overlay002/data/data_ov002_022cc324.c:
+src/jpn/overlay002/data/gOv002_TextColourPath.c:
     complete
     .data start:0x022cc324 end:0x022cc340
 
@@ -12700,3 +12732,11 @@ src/jpn/overlay002/data/gOv002_ExodiaCardIds.c:
 src/jpn/overlay002/data/gOv002_MiniMonsterPalettePath.c:
     complete
     .data start:0x022ccf74 end:0x022ccf9c
+
+src/jpn/overlay002/gOv002_Category1EffectRecords.c:
+    complete
+    .rodata start:0x022c07b4 end:0x022c346c
+
+src/jpn/overlay002/gOv002_EndPhasePlayerEffects.c:
+    complete
+    .rodata start:0x022c8258 end:0x022c8280

@@ -130,7 +130,7 @@ extern char gSave_Name[];        /* another one, Save.name */
 extern int gGxDmaChannel;           /* the DMA channel for video memory; -1: copy without DMA */
 extern char gOv015_LanguageMark[];                    /* "#" */
 
-void *Task_PostLocked(int size, int alignment, int group);      /* allocates */
+void *Memory_AllocForGroup(int size, int alignment, int group);      /* allocates */
 char *STD_SearchString(char *text, const char *pattern);
 /* An open file of game/file_system.h, which cannot be included here. */
 #include "game/fs_file.h"
@@ -375,14 +375,14 @@ void Ov015_OpenMail(int id, char **tiles) {
     vram = Vram_GetBankBaseCD();
     subject = Ov015_GetMailRow(id, 0, 0);
     length = Ov015_ReadMessage(mail->message, 0);
-    source = (char *)Task_PostLocked(length, 4, 0);
+    source = (char *)Memory_AllocForGroup(length, 4, 0);
     Fill32(0, source, length);
     Ov015_ReadMessage(mail->message, source);
     CardData_SetWork(&gOv015_MailScreen.screen.gameText);
     gOv015_MailScreen.screen.gameText.language = gSave.language;
     gOv015_MailScreen.screen.picture.width = TEXT_WIDTH;
     size = Ov015_InsertPlayerName(0, source);
-    text = (char *)Task_PostLocked(size + 1, 4, 0);
+    text = (char *)Memory_AllocForGroup(size + 1, 4, 0);
     MI_CpuFill8(text, 0, size + 1);
     Ov015_InsertPlayerName(text, source);
     {
@@ -413,11 +413,11 @@ void Ov015_OpenMail(int id, char **tiles) {
     }
     screen->picture.height = (y + 21) >> 3;
     if (*tiles != 0) {
-        Task_InvokeLocked(*tiles);
+        Memory_FreeBlock(*tiles);
         *tiles = 0;
     }
     used = (screen->picture.width * screen->picture.height) * TILE_SIZE_256;
-    *tiles = (char *)Task_PostLocked(used, 4, 0);
+    *tiles = (char *)Memory_AllocForGroup(used, 4, 0);
     Fill32(0, *tiles, used);
 
     Text_InitArea(&gTextState, screen->picture.width, screen->picture.height);
@@ -442,7 +442,7 @@ void Ov015_OpenMail(int id, char **tiles) {
             used = y + 12;
         }
     }
-    Task_InvokeLocked(text);
+    Memory_FreeBlock(text);
 
     for (i = 0; i < MAP_COLUMNS; i++) {
         screen->picture.rows[i] = -1;
@@ -471,7 +471,7 @@ void Ov015_OpenMail(int id, char **tiles) {
     for (i = 0; i < area.height; i++) {
         screen->picture.rows[i] = i;
     }
-    Task_InvokeLocked(source);
+    Memory_FreeBlock(source);
 }
 
 /* Writes "You have no mail." in the place of the list. */
@@ -499,7 +499,7 @@ void Ov015_CloseMail(char **tiles) {
     MailScreen *screen = &gOv015_MailScreen.screen;
 
     if (*tiles != 0) {
-        Task_InvokeLocked(*tiles);
+        Memory_FreeBlock(*tiles);
         *tiles = 0;
     }
     control.colorMode = COLOR_16;
@@ -1264,16 +1264,16 @@ int Ov015_FinishMail(void) {
     MailScreen *screen = &gOv015_MailScreen.screen;
 
     if (gOv015_MailScreen.screen.file != 0) {
-        Task_InvokeLocked(screen->file);
+        Memory_FreeBlock(screen->file);
         Ov005_FreeTreeList(screen->list);
     }
     Ov005_FreeTree(screen->tree);
     if (screen->index != 0) {
-        Task_Invoke(screen->index);
+        Memory_Free(screen->index);
         screen->index = 0;
     }
     if (screen->subjects != 0) {
-        Task_Invoke(screen->subjects);
+        Memory_Free(screen->subjects);
         screen->subjects = 0;
     }
     return 1;

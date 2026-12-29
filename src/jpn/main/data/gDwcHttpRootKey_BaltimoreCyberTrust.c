@@ -1,9 +1,9 @@
 #include "../../game/cps.h"
 
-extern char data_020fed14[];
-extern int data_020fecfc;
-extern u8 data_020fed4c[256];
+extern char gDwcHttpRootKey_BaltimoreCyberTrustName[];
+extern int gDwcHttpRootKey_BaltimoreCyberTrustExponent;
+extern u8 gDwcHttpRootKey_BaltimoreCyberTrustModulus[256];
 
 CpsSslPublicKey gDwcHttpRootKey_BaltimoreCyberTrust = {
-    data_020fed14, sizeof(data_020fed4c), data_020fed4c, 3, (u8 *)&data_020fecfc,
+    gDwcHttpRootKey_BaltimoreCyberTrustName, sizeof(gDwcHttpRootKey_BaltimoreCyberTrustModulus), gDwcHttpRootKey_BaltimoreCyberTrustModulus, 3, (u8 *)&gDwcHttpRootKey_BaltimoreCyberTrustExponent,
 };

@@ -12,10 +12,10 @@ int Ov006_LoadPopupWindow(Popup *popup) {
     menu = &(gSave.language == LANGUAGE_JAPANESE ? gOv006_PopupsJapanese
         : gOv006_Popups)[popup->menu];
     if (popup->windowMap != 0) {
-        Task_InvokeLocked(popup->windowMap);
+        Memory_FreeBlock(popup->windowMap);
         popup->windowMap = 0;
     }
-    popup->windowMap = Task_PostLocked(WINDOW_MAP_SIZE, 4, 0);
+    popup->windowMap = Memory_AllocForGroup(WINDOW_MAP_SIZE, 4, 0);
     if (menu->isJump == 0) {
         file = File_Load(gOv006_PathPulldown, 4, 0);
     } else {
@@ -29,6 +29,6 @@ int Ov006_LoadPopupWindow(Popup *popup) {
     load.paletteOffset = popup->windowPalette * PALETTE_SIZE;
     GraphicsLoad_Run(&load);
     MIi_CpuCopy16(GraphicsFile_GetMap(file), popup->windowMap, WINDOW_MAP_SIZE);
-    Task_Invoke(file);
+    Memory_Free(file);
     return 1;
 }

@@ -29,7 +29,7 @@ int Sound_LoadStreamHeader(SoundStreamPlayer *player, int soundNo, int flags) {
         block->refs++;
     } else {
         block = Sound_AllocateArchiveBlock(
-            data_0219b330, SOUND_BLOCK_HEADER_SIZE + SOUND_STREAM_HEADER_SIZE, -32);
+            gSoundArchiveHeap, SOUND_BLOCK_HEADER_SIZE + SOUND_STREAM_HEADER_SIZE, -32);
         if (block == 0) {
             return 0;
         }
@@ -49,7 +49,7 @@ int Sound_LoadStreamHeader(SoundStreamPlayer *player, int soundNo, int flags) {
             block->state = SOUND_BLOCK_READY;
             NNS_SndArcSetFileAddress(fileId, SOUND_BLOCK_DATA(block));
         }
-        NNS_FndAppendListObject(gSoundArchiveBlocks, block);
+        NNS_FndAppendListObject(&gSoundArchiveBlocks, block);
     }
     Sound_AddBlockReference(block);
     gSoundLoadState.requestFlags = 0x81;

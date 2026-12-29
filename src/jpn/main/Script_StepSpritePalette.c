@@ -1,7 +1,7 @@
 #include "../game/script_objects.h"
 
-extern void *Task_PostLocked(int size, int alignment, int group);
-extern void Task_InvokeLocked(void *block);
+extern void *Memory_AllocForGroup(int size, int alignment, int group);
+extern void Memory_FreeBlock(void *block);
 extern int Script_UploadSpritePalette(ScriptSprite *sprite, void *buffer, int dest, int size);
 
 int Script_StepSpritePalette(ScriptSprite *sprite) {
@@ -19,7 +19,7 @@ int Script_StepSpritePalette(ScriptSprite *sprite) {
         n = sprite->animated.data.colourMode == 1 ? 0x100 : 0x10;
     }
     size = n * 2;
-    out = Task_PostLocked(size, 4, 0);
+    out = Memory_AllocForGroup(size, 4, 0);
     i = 0;
     half = sprite->fadeDuration / 2;
     phase = sprite->fadeStep;
@@ -58,7 +58,7 @@ int Script_StepSpritePalette(ScriptSprite *sprite) {
         } while (i < n);
     }
     Script_UploadSpritePalette(sprite, out, dest, size);
-    Task_InvokeLocked(out);
+    Memory_FreeBlock(out);
     sprite->fadeStep++;
     if (sprite->fadeStep >= sprite->fadeDuration) {
         sprite->fadeStep = 0;

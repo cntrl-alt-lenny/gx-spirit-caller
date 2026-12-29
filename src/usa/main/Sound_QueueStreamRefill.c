@@ -25,7 +25,7 @@ void Sound_QueueStreamRefill(int status, int channelCount, void **buffers, unsig
             rec->dest[1] = buffers[1];
             rec->size = length;
             owner->queuedCount++;
-            NNS_FndAppendListObject(gSoundStreamPendingRequests, rec);
+            NNS_FndAppendListObject(&gSoundStreamPendingRequests, rec);
         }
         OS_WakeupThreadDirect(&gSoundStreamThread);
     }

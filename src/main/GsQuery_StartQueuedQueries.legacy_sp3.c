@@ -1,10 +1,10 @@
 #include "game/datagrams.h"
 
-/* Asks the servers that wait, as long as fewer than maxActive are being asked. */
+/* Asks the servers that wait, as long as fewer than maxQueries are being asked. */
 void GsQuery_StartQueuedQueries(GsQuery *query) {
-    GsServerQueue *waiting = &query->waiting;
+    GsServerQueue *waiting = &query->pending;
 
-    while (query->active.count < query->maxActive && query->waiting.count > 0) {
+    while (query->active.count < query->maxQueries && query->pending.count > 0) {
         GsServer *server = GsQuery_PopServer(waiting);
 
         GsQuery_QueueAndMaybeSendQuery(query, server);

@@ -27,7 +27,7 @@ void send_ether(u8 *packet, int headerSize, u8 *data, int size, u32 address, u16
         if (mac == NULL) {
             return;
         }
-        func_02094688(mac, ((CpsEtherHeader *)base)[-1].destination, CPS_MAC_SIZE);
+        MI_CpuCopyBytes(mac, ((CpsEtherHeader *)base)[-1].destination, CPS_MAC_SIZE);
         goto send;
     }
 
@@ -40,6 +40,6 @@ multicast:
     ((CpsEtherHeader *)base)[-1].destination[5] = address;
 
 send:
-    func_02094688(gOwnMacAddress, ((CpsEtherHeader *)base)[-1].source, CPS_MAC_SIZE);
+    MI_CpuCopyBytes(gOwnMacAddress, ((CpsEtherHeader *)base)[-1].source, CPS_MAC_SIZE);
     send_packet(base - sizeof(CpsEtherHeader), headerSize + sizeof(CpsEtherHeader), data, size);
 }

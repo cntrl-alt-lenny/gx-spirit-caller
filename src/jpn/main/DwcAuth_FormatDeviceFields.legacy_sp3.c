@@ -25,7 +25,7 @@ extern char gDwcAuthBirthdayFormat[]; /* "%02x%02x" */
 extern char gDwcAuthDeviceTimeFormat[]; /* "%02d" six times: year to second */
 extern char gDwcAuthApInfoFormat[]; /* "%02d:0000000-00" */
 
-extern void func_02094688(const void *src, void *dst, unsigned int size);
+extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
 extern void OS_GetMacAddress(u8 *out);
 extern void OS_GetOwnerInfo(OwnerInfo *out);
 extern void OS_HaltForever(void); /* stops for good */
@@ -59,11 +59,11 @@ int DwcAuth_FormatDeviceFields(DwcAuthDeviceFields *out, DwcWifiInfo *info) {
     if (*ROM_GAME_CODE == 0) {
         OS_HaltForever();
     }
-    func_02094688(ROM_GAME_CODE, out->gamecd, sizeof(out->gamecd) - 1);
+    MI_CpuCopyBytes(ROM_GAME_CODE, out->gamecd, sizeof(out->gamecd) - 1);
     if (*ROM_MAKER_CODE == 0) {
         OS_HaltForever();
     }
-    func_02094688(ROM_MAKER_CODE, out->makercd, sizeof(out->makercd) - 1);
+    MI_CpuCopyBytes(ROM_MAKER_CODE, out->makercd, sizeof(out->makercd) - 1);
     out->unitcd[0] = '0';
     OS_GetMacAddress(mac);
     src = mac;
@@ -78,7 +78,7 @@ int DwcAuth_FormatDeviceFields(DwcAuthDeviceFields *out, DwcWifiInfo *info) {
         owner.language = 1;
     }
     OS_SNPrintf(out->lang, sizeof(out->lang), gDwcAuthLanguageFormat, owner.language);
-    func_02094688(owner.nickname, out->devname, sizeof(owner.nickname));
+    MI_CpuCopyBytes(owner.nickname, out->devname, sizeof(owner.nickname));
     OS_SNPrintf(out->birth, sizeof(out->birth), gDwcAuthBirthdayFormat, owner.birth[0], owner.birth[1]);
     if (RTC_GetDate(date) != 0 || RTC_GetTime(time) != 0) {
         return 0;
@@ -107,7 +107,7 @@ int DwcAuth_FormatDeviceFields(DwcAuthDeviceFields *out, DwcWifiInfo *info) {
     /* If the network's name carries data marked "NDWCSHAP", ten bytes of it replace the
      * "0000000-00" after the kind. */
     DwcAp_CopyShapPayload(essid, out->apinfo + 3);
-    func_02094688(essid, out->ssid, sizeof(out->ssid) - 1);
+    MI_CpuCopyBytes(essid, out->ssid, sizeof(out->ssid) - 1);
     OS_RestoreIrq(irqState);
     return 1;
 }

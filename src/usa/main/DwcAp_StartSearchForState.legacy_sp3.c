@@ -1,10 +1,9 @@
+#include "../game/network_tables.h"
 #include <nitro/os_time.h>
 #include "../game/dwc_session.h"
 
 extern void *DwcAp_GetWorkBlock(int block);
 extern void DwcAp_StartSearch(const void *bssid, const void *ssid, int channel, int options);
-extern char gWcmAnyBssid[];
-extern char gWcmAnyNetworkName[];
 
 /* Starts the search that goes with a state: 3 for any network, 4 for found network number
  * candidate, 5 for the candidate's name. */

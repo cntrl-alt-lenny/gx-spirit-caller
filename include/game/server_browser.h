@@ -13,12 +13,14 @@
 #ifndef GAME_SERVER_BROWSER_H_
 #define GAME_SERVER_BROWSER_H_
 
+#include "game/gs_key_names.h"
+
 #include "game/buddy_service.h" /* DArray, HashTable, GsMem_, Assert_Fail */
 
 #include "game/server_record.h"
 
 typedef struct GsServerList GsServerList;
-typedef struct GsQueryEngine GsQueryEngine;
+#include "server_query.h"
 typedef struct GsBrowser GsBrowser;
 
 /* ---- Values ---- */
@@ -108,7 +110,6 @@ enum {
 /* The `mode` of GsServerList_SortServers: how the values of the key are compared. */
 enum { GS_SORT_INT, GS_SORT_NUMBER, GS_SORT_TEXT, GS_SORT_TEXT_IGNORE_CASE };
 
-#define GS_MAX_REQUESTED_KEYS 20
 #define GS_MAX_POPULAR_VALUES 255
 #define GS_IN_BUFFER_SIZE 0x1000
 
@@ -141,24 +142,8 @@ typedef struct {
 } GsListKey;                            /* 8 bytes */
 
 typedef void (*GsListCallback)(GsServerList *list, int event, GsServer *server, void *arg);
-typedef void (*GsQueryCallback)(GsQueryEngine *engine, int event, GsServer *server, void *arg);
 typedef void (*GsBrowserCallback)(GsBrowser *browser, int event, GsServer *server, void *arg);
 
-struct GsQueryEngine {
-    int protocol;                       /* 1: binary queries (fe fd), else text ones */
-    int maxQueries;                     /* at the same time */
-    GsServerQueue active;               /* 0x08: servers being asked; none is sent to a server
-                                         * with GS_SERVER_UNK20 */
-    GsServerQueue pending;              /* 0x14: queries waiting */
-    int socket;                         /* 0x20: datagrams */
-    int unk24;                          /* the other socket of GsQuery_ReceiveReplies */
-    unsigned int publicAddress;         /* 0x28: ours; a server with the same one that has a
-                                         * private address is asked there */
-    unsigned char requestedKeys[GS_MAX_REQUESTED_KEYS];    /* 0x2c: indexes of gGsKeyNames */
-    int numRequestedKeys;               /* 0x40 */
-    GsQueryCallback callback;           /* 0x44 */
-    void *arg;                          /* 0x48 */
-};                                      /* 0x4c bytes */
 
 /* The state of the cipher of the list's replies. */
 typedef struct {
@@ -218,7 +203,6 @@ struct GsBrowser {
 
 /* ---- Data ---- */
 
-extern const char *gGsKeyNames[];     /* the names of the keys, by number */
 extern char gGsServerListFileName[];            /* "sb_serverlist.c" */
 extern char gGsServerEmptyString[];            /* "" */
 extern int gGsServiceStatus;               /* 1: the online services are available */

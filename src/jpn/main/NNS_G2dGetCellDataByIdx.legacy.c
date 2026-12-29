@@ -1,6 +1,6 @@
 #include "../game/library_objects.h"
 
-void *NNS_G2dGetCellDataByIdx(G2dCellBank *table, unsigned index) {
+void *NNS_G2dGetCellDataByIdx(G2dCellBank *table, unsigned int index) {
     if (index >= table->cellCount) {
         return 0;
     }

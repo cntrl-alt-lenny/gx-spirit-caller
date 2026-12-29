@@ -25,7 +25,7 @@ void Ov002_DrawDieFaceChoices(Ov002Dialog *self) {
     load.paletteOffset = -1;
     load.tileOffset = tile << 6;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
 
     GraphicsLoad_Init(&load);
     load.file = File_Load(gOv002_DiceIconsPath2, 4, 0);
@@ -34,7 +34,7 @@ void Ov002_DrawDieFaceChoices(Ov002Dialog *self) {
     load.paletteOffset = -1;
     load.tileOffset = (tile + FACES * TILES_PER_FACE) << 6;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
 
     map += 7;
     for (i = 0; i < FACES; i++) {

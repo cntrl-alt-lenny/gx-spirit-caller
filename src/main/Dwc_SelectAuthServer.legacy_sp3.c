@@ -5,7 +5,7 @@ extern void DwcAuth_SetServerUrl(void *p);
 void Dwc_SelectAuthServer(int sel) {
     switch (sel) {
     case 0:
-        DwcAuth_SetServerUrl(data_020ff890);
+        DwcAuth_SetServerUrl(gDwcAuthTestServerUrl);
         break;
     case 1:
         DwcAuth_SetServerUrl(gDwcAuthDevServerUrl);

@@ -6,9 +6,9 @@
 #include "../game/download_play.h"
 
 void Mb_AppendGameInfo(MbGameInfo *node) {
-    MbGameInfo *cur = data_021a9770.first;
+    MbGameInfo *cur = gMbGameInfoSendStatus.first;
     if (cur == 0) {
-        data_021a9770.first = node;
+        gMbGameInfoSendStatus.first = node;
     } else {
         MbGameInfo *next = cur->next;
         while (next != 0) {

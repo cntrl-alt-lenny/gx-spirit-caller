@@ -26,5 +26,5 @@ void Ov002_LoadSelectionCursor(struct Ov002BoardView *unused0) {
     load.layer = LAYER_DB_OBJ;
     load.tileOffset = MARKER_PICTURE;
     GraphicsLoad_Run(&load);
-    Task_Invoke(file);
+    Memory_Free(file);
 }

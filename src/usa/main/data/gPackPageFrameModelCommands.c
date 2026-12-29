@@ -3,6 +3,6 @@
 
 u32 gPackPageFrameModelCommands[4] = {
     SC_WAIT_UNTIL(OPERAND_NUMBER, SC_BITS_SET, 0, 0x40),
-    SC_LOAD_MODEL(OPERAND_NUMBER, 3, data_020fa1e0.entries),
+    SC_LOAD_MODEL(OPERAND_NUMBER, 3, gSharedCardModels.entries),
     
 };

@@ -4,7 +4,6 @@
 #include <nitro/os_cache.h>
 
 extern char gCardDescPath[];
-extern char gTextReadBuffer[];
 
 /* An open file of game/file_system.h, which cannot be included here. */
 #include "game/fs_file.h"
@@ -26,5 +25,5 @@ void *Card_ReadText(int card) {
     File_Read(&file, gTextReadBuffer, length);
     FS_CloseFile(&file);
 
-    return gTextReadBuffer;
+    return (char *)gTextReadBuffer;
 }

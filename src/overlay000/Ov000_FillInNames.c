@@ -15,7 +15,7 @@
 
 char *Ov000_FillInNames(char *text) {
     ScriptWork *work = SysWork_GetStoryEvent();
-    char *copy = Task_PostLocked(Ov000_GetTextLength2(text) + 0x80, -4, 0);
+    char *copy = Memory_AllocForGroup(Ov000_GetTextLength2(text) + 0x80, -4, 0);
     char *name;
     int from, to;
 

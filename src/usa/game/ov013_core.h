@@ -259,7 +259,7 @@ extern void Ov000_ShowFinger(u32 shown);
 extern void Ov000_SetMenuPlanes(u32 planes);
 extern void Ov000_SetMenuTiles(int tiles);
 extern int Ov000_IsWindowMoving(void);           /* the window still moves */
-extern void func_ov000_021af2e4(u32 value);
+extern void Ov000_SetWindowFlag13(u32 value);
 extern void Ov000_ShowWindow(void);           /* shows the window */
 extern void Ov000_HideWindow(void);          /* hides it */
 extern void Ov000_ClearBackground(void);

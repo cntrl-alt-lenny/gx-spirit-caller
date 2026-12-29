@@ -41,7 +41,7 @@ void Sound_ReleaseArchiveRef(SoundLoadRequest *request) {
                         block->slot->owner = 0;
                         block->slot = 0;
                     }
-                    NNS_FndRemoveListObject(gSoundArchiveBlocks, block);
+                    NNS_FndRemoveListObject(&gSoundArchiveBlocks, block);
                     Sound_FreeArchiveBlock(block, 1);
                     *wave = 0;
                 }
@@ -55,7 +55,7 @@ void Sound_ReleaseArchiveRef(SoundLoadRequest *request) {
                         block->slot->owner = 0;
                         block->slot = 0;
                     }
-                    NNS_FndRemoveListObject(gSoundArchiveBlocks, block);
+                    NNS_FndRemoveListObject(&gSoundArchiveBlocks, block);
                     Sound_FreeArchiveBlock(block, 1);
                     SND_SetWaveDataAddress(
                         (struct SndWaveArc *)(waveArc + SOUND_BLOCK_HEADER_SIZE), i, 0);
@@ -66,7 +66,7 @@ void Sound_ReleaseArchiveRef(SoundLoadRequest *request) {
         }
         OS_RestoreIrq(irq);
     }
-    NNS_FndRemoveListObject(gSoundArchiveBlocks, request->bankWork);
+    NNS_FndRemoveListObject(&gSoundArchiveBlocks, request->bankWork);
     Sound_FreeArchiveBlock(&request->bankWork->block, 1);
     request->bankWork = 0;
 }

@@ -7,5 +7,5 @@ void Ov013_FreeOptionalWorkBlock(void) {
     if (scene->work.unk208 == 0) {
         return;
     }
-    Task_InvokeLocked(work->unk208);
+    Memory_FreeBlock(work->unk208);
 }

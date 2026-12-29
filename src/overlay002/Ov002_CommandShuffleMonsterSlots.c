@@ -3,7 +3,7 @@
 extern unsigned int Ov002_Random(unsigned int upperBound);
 extern void Ov002_RetargetSlotLinks(int oldSource, u16 newSource);
 extern void Ov002_CopyDuelBytes(void *destination, const void *source, int size);
-extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
+#include "game/ov002_screen_command.h"
 extern int Ov002_IsScreenCommandBusy(int screen);
 static inline u16 pack(int side, int slot) {
     return (unsigned char)side | ((unsigned char)slot << 8);

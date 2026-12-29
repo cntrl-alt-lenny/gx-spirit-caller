@@ -8,7 +8,6 @@
 ; See docs/research/dtcm-section-attribute.md for the recipe.
 
 ; External symbol references (resolved by linker per-region):
-        .extern data_ov004_022901f7
         .extern OS_DefaultIrqHandler
         .extern OSi_IrqHandlerTimer0
         .extern OSi_IrqHandlerTimer1
@@ -21,12 +20,12 @@
 
         .data
 
-        .global data_027e0000
-data_027e0000:
+        .global gDtcmStart
+gDtcmStart:
         .byte 0xff, 0xff, 0xff, 0xff, 0x02, 0x04, 0x06, 0x08, 0xff, 0xff, 0xff, 0xff, 0x02, 0x04, 0x06, 0x08
 
-        .global data_027e0010
-data_027e0010:
+        .global gSoundAdpcmDiffTable
+gSoundAdpcmDiffTable:
         .byte 0x00, 0x00, 0x01, 0x00, 0x01, 0x00, 0x01, 0x00, 0x01, 0x00, 0x01, 0x00, 0x01, 0x00, 0x01, 0x00
         .byte 0x02
 

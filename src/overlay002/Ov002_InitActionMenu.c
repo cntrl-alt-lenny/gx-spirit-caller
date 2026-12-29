@@ -6,9 +6,9 @@
 #include <nitro/mi.h>
 #include <nitro/os_format.h>
 
-extern char gOv002_ActionMenuCursorPath[], data_ov002_022cc794[], gOv002_ActionButtonPathFormat[];
+extern char gOv002_ActionMenuCursorPath[], gOv002_CommandIconSmallPath[], gOv002_ActionButtonPathFormat[];
 extern void *File_Load(const char *path, int alignment, int group);
-extern void Task_Invoke(void *block);
+extern void Memory_Free(void *block);
 
 void Ov002_InitActionMenu(Ov002ButtonPanel *self) {
     int i;
@@ -32,18 +32,18 @@ void Ov002_InitActionMenu(Ov002ButtonPanel *self) {
     a.tileOffset = 0x5880;
     a.paletteOffset = 0x20;
     GraphicsLoad_Run(&a);
-    Task_Invoke(task);
-    task = File_Load(data_ov002_022cc794, 4, 0);
+    Memory_Free(task);
+    task = File_Load(gOv002_CommandIconSmallPath, 4, 0);
     GraphicsLoad_Init(&b);
     b.file = task;
     b.flags = (b.flags & ~0xf) | 9;
     b.tileOffset = 0x3b00;
     b.paletteOffset = 0xc0;
     GraphicsLoad_Run(&b);
-    Task_Invoke(task);
+    Memory_Free(task);
     dest = 0x5f80;
     for (j = 0; j < 5; j++) {
-        OS_SPrintf(name, gOv002_ActionButtonPathFormat, data_ov002_022ca4d0[j]);
+        OS_SPrintf(name, gOv002_ActionButtonPathFormat, gOv002_MenuButtonNames[j]);
         task = File_Load(name, 4, 0);
         GraphicsLoad_Init(&c);
         c.file = task;
@@ -51,7 +51,7 @@ void Ov002_InitActionMenu(Ov002ButtonPanel *self) {
         c.tileOffset = dest;
         c.paletteOffset = -1;
         GraphicsLoad_Run(&c);
-        Task_Invoke(task);
+        Memory_Free(task);
         dest += 0x800;
     }
     MIi_CpuCopyFast(gTextPalette, (int *)0x050006e0, 0x20);
@@ -64,6 +64,6 @@ void Ov002_InitActionMenu(Ov002ButtonPanel *self) {
         d.flags |= 0x10;
         d.paletteOffset = (j + 2) << 9;
         GraphicsLoad_Run(&d);
-        Task_Invoke(task);
+        Memory_Free(task);
     }
 }

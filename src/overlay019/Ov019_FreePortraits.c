@@ -8,7 +8,7 @@ int Ov019_FreePortraits(DuelistInfo *info) {
         info->portrait.files[0] = 0;
     }
     if (gOv019_PortraitPalettes[0] != 0) {
-        Task_InvokeLocked(gOv019_PortraitPalettes[0]);
+        Memory_FreeBlock(gOv019_PortraitPalettes[0]);
     }
     if (info->spirit.files[0] != 0) {
         SpriteSet_Free(info->spirit.animationBank, info->spirit.sprites, info->spirit.files);
@@ -16,7 +16,7 @@ int Ov019_FreePortraits(DuelistInfo *info) {
         info->spirit.files[0] = 0;
     }
     if (gOv019_PortraitPalettes[1] != 0) {
-        Task_InvokeLocked(gOv019_PortraitPalettes[1]);
+        Memory_FreeBlock(gOv019_PortraitPalettes[1]);
     }
     return 1;
 }

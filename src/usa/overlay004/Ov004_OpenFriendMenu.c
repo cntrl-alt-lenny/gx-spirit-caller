@@ -35,7 +35,7 @@ void Ov004_OpenFriendMenu(void) {
     background.useExtendedPalette = 1;
     background.paletteOffset = 0;
     GraphicsLoad_Run(&background);
-    Task_Invoke(file);
+    Memory_Free(file);
     SetPlanes(&REG_DB_DISPCNT, PLANE_BG2 | PLANE_BG3, 1);
     Ov004_LoadSprites(sheet, gOv004_PathCommSita_3, ENGINE_SUB, 0xc00, 1);
     Ov004_LoadDialog(&gOv004_Dialog);

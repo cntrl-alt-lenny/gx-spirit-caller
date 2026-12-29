@@ -1,3 +1,5 @@
+#include "game/ov017_core.h"
+#include "game/destructor.h"
 /* Constructs gOv017_List when the overlay is loaded and registers its destructor.
  * src/overlay005/sinit_ov005_021b16e4.c explains the pattern. */
 
@@ -6,15 +8,14 @@
 extern void Ov017_ConstructList(void *obj);
 extern void Ov017_DestructList(void *obj);
 
-extern char gOv017_ListDestructor[];
-extern char gOv017_List[];
+extern DestructorNode gOv017_ListDestructor;
 
 #pragma define_section INIT ".init" abs32 RX
 #pragma section INIT begin
 
 void __sinit_ov017_021b7f88(void) {
-    Ov017_ConstructList(gOv017_List);
-    __register_global_object(gOv017_List, Ov017_DestructList, gOv017_ListDestructor);
+    Ov017_ConstructList(&gOv017_List);
+    __register_global_object(&gOv017_List, Ov017_DestructList, &gOv017_ListDestructor);
 }
 
 #pragma section INIT end

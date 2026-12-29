@@ -1,9 +1,9 @@
 #include "game/data_strings.h"
 
-typedef struct Buffer { unsigned char bytes[16]; } Buffer;
+#include "game/network_tables.h"
+
 struct DArray;
 extern struct DArray *gGsDataRequests;
-extern Buffer data_020bed5c;
 extern signed char gGsDataClosedMessageXorKey[];
 extern int DArray_GetCount(void *array);
 extern void DArray_FreeArray(struct DArray *array);
@@ -13,13 +13,13 @@ extern void GsData_CompleteRequest(int index, int result, int modified, char *da
 /* Reports every pending request as closed, passing each one a freshly
  * decrypted copy of the message, then frees the request list. */
 void GsData_ClearRequests(void) {
-    Buffer buffer;
-    Buffer initial;
+    ClosedMessage buffer;
+    ClosedMessage initial;
     int i;
     if (gGsDataRequests == 0) return;
     i = DArray_GetCount(gGsDataRequests) - 1;
     if (i >= 0) {
-        initial = data_020bed5c;
+        initial = gGsDataClosedMessageEncoded;
         do {
             buffer = initial;
             gGsDataXorKey = gGsDataClosedMessageXorKey;

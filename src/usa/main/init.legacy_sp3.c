@@ -19,7 +19,7 @@ int init(DwcSettingsPage *pages) {
     DWCi_AUTH_GetNewWiFiInfo(&id);
     source = DWCi_BACKUPlConvWifiInfo(&id);
     for (i = 0; i < 2; i++) {
-        func_02094688(source, pages->owner, sizeof(pages->owner));
+        MI_CpuCopyBytes(source, pages->owner, sizeof(pages->owner));
         pages++;
     }
     return 0;

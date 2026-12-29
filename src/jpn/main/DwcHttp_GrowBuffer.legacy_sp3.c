@@ -2,7 +2,7 @@
 
 extern char gDwcHttpAllocNewBufferTag[];                                     /* "ALLOC newptr" */
 extern char gDwcHttp_FreeBufferTag[];                                     /* "FREE buf->buffer" */
-extern void func_02094688(const void *src, void *dst, int size); /* copies bytes */
+extern void MI_CpuCopyBytes(const void *src, void *dst, int size); /* copies bytes */
 
 /* Moves the buffer into a block that is extra bytes larger. Returns 0 on failure. */
 int DwcHttp_GrowBuffer(DwcHttp *http, DwcHttpBuffer *buf, int extra) {
@@ -17,7 +17,7 @@ int DwcHttp_GrowBuffer(DwcHttp *http, DwcHttpBuffer *buf, int extra) {
     if (block == 0) {
         return 0;
     }
-    func_02094688(buf->buffer, block, buf->size);
+    MI_CpuCopyBytes(buf->buffer, block, buf->size);
     freeFunc(gDwcHttp_FreeBufferTag, buf->buffer, 0);
     if (block == 0) {
         return 0;

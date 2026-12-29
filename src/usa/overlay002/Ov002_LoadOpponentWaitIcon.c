@@ -7,7 +7,7 @@ enum { SUB_SPRITES = 9 };           /* LAYER_DB_OBJ of scene2d.h */
 
 extern char gOv002_OpponentWaitIconPath[];
 extern void *File_Load(const char *path, int alignment, int group);
-extern void Task_Invoke(void *block);
+extern void Memory_Free(void *block);
 
 void Ov002_LoadOpponentWaitIcon(struct Ov002BoardView *unusedBoard) {
     char path[32];
@@ -22,5 +22,5 @@ void Ov002_LoadOpponentWaitIcon(struct Ov002BoardView *unusedBoard) {
     load.tileOffset = 0xc980;
     load.paletteOffset = -1;                /* no palette */
     GraphicsLoad_Run(&load);
-    Task_Invoke(file);
+    Memory_Free(file);
 }

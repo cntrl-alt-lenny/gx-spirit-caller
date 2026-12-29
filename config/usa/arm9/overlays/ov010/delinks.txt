@@ -182,11 +182,11 @@ src/usa/overlay010/gOv010_ScrollBar.c:
     complete
     .bss start:0x021b8b2c end:0x021b8bd0
 
-src/usa/overlay010/bss/data_ov010_bss.s:
+src/usa/overlay010/gOv010_ScrollBarDestructor.c:
     complete
     .bss start:0x021b8b20 end:0x021b8b2c
 
-src/usa/overlay010/bss/data_ov010_bss_021b8bd0.s:
+src/usa/overlay010/gOv010_PaletteProxy.c:
     complete
     .bss start:0x021b8bd0 end:0x021b8c08
 

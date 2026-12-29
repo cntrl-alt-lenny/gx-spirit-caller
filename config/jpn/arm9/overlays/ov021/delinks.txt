@@ -145,21 +145,21 @@ src/jpn/overlay021/gOv021_GameText.c:
     complete
     .bss start:0x021acdac end:0x021acde8
 
-src/jpn/overlay021/data_ov021_021ad6f4.c:
-    complete
-    .bss start:0x021ad6f4 end:0x021ad7fc
-
 src/jpn/overlay021/gOv021_PairGame.c:
     complete
     .bss start:0x0222ce64 end:0x0222d000
 
-src/jpn/overlay021/bss/data_ov021_bss.s:
+src/jpn/overlay021/gOv021_FontBuffer.c:
     complete
-    .bss start:0x021acde8 end:0x021ad6f4
+    .bss start:0x021acde8 end:0x0222cde8
 
-src/jpn/overlay021/bss/data_ov021_bss_021ad7fc.s:
+src/jpn/overlay021/gOv021_StaffRollDestructor.c:
     complete
-    .bss start:0x021ad7fc end:0x0222ce64
+    .bss start:0x0222cde8 end:0x0222ce58
+
+src/jpn/overlay021/gOv021_PairGameDestructor.c:
+    complete
+    .bss start:0x0222ce58 end:0x0222ce64
 
 src/jpn/overlay021/sinit_ov021_021abd50.c:
     complete
@@ -188,3 +188,7 @@ src/jpn/overlay021/gOv021_RollTextsJapanese.c:
 src/jpn/overlay021/data/ov021_formats.c:
     complete
     .data start:0x021acd78 end:0x021acda0
+
+src/jpn/overlay021/gOv021_RollTextsEnglish.c:
+    complete
+    .data start:0x021ac7c0 end:0x021ac900

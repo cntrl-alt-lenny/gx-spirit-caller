@@ -1,3 +1,4 @@
+#include "game/ov002_oam.h"
 #include "game/angle_tables.h"
 
 #include "game/ov002_duel.h"
@@ -11,7 +12,6 @@ typedef unsigned char u8;
 typedef struct { int x,y; } Point;
 typedef struct { u16 side:1, area:5, index:8, pad:2; } Bits;
 typedef struct { u32 attr; u16 tile; u16 pad; } Sprite;
-extern char gOv002_BoardOamManager[];
 extern Ov002CardWord *Ov002_GetListCard(int index);
 extern unsigned int Ov002_FindCard(unsigned int copy);
 extern int Ov002_ScrollHandToCard(Ov002HandView *hand, int index);
@@ -60,14 +60,14 @@ void Ov002_DrawMaterialMarks(Ov002BoardMarkers *self) {
                 16);
         sprite.tile = (sprite.tile & ~0xf000) | 0x1000;
         sprite.attr = (sprite.attr & ~0xc00) | 0x400;
-        n = NNS_G2dEntryOamManagerAffine(gOv002_BoardOamManager, scaled);
+        n = NNS_G2dEntryOamManagerAffine(&gOv002_BoardOamManager, scaled);
         sprite.attr = (sprite.attr & 0xc1fffcff) | 0x300 | (n << 25);
         G2x_SetBlendAlpha_((volatile unsigned short *)0x04001050, 0, 63, scale, 16 - scale);
-        NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &sprite, 1);
+        NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, &sprite, 1);
     }
     angle = (u16)(-self->tick << 8) >> 4;
     MTX_Rot22_(matrix, gSinCosTable[angle * 2], gSinCosTable[angle * 2 + 1]);
-    n = NNS_G2dEntryOamManagerAffine(gOv002_BoardOamManager, matrix);
+    n = NNS_G2dEntryOamManagerAffine(&gOv002_BoardOamManager, matrix);
     sprite.attr = (sprite.attr & 0xc1fffcff) | 0x100 | (n << 25);
     sprite.attr &= ~0xc00;
     sprite.tile = (sprite.tile & ~0xf000) | 0x1000;
@@ -102,6 +102,6 @@ void Ov002_DrawMaterialMarks(Ov002BoardMarkers *self) {
         pos = p;
         sprite.attr = (sprite.attr & 0xfe00ff00) | ((pos.y - 16) & 255) | (((pos.x - 16) & 511) <<
                 16);
-        NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &sprite, 1);
+        NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, &sprite, 1);
     }
 }

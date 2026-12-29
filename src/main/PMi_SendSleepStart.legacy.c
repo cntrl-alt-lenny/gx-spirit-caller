@@ -17,7 +17,7 @@ int PMi_SendSleepStart(int flags, int value) {
     while (gPMi_SleepStartReceived == 0) {
     }
     gPMi_SleepStartReceived = 0;
-    data_021a83d4 = 0;
+    gPMi_Command62Received = 0;
     PMi_SetLCDPower(0, 2, 0, 0); /* off, the power light to state 2, without waiting for it */
 
     PMi_SendPxiData((flags & 0xff) | (PM_WORD_FIRST | PM_COMMAND(PM_SLEEP)));

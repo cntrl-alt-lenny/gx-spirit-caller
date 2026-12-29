@@ -1,4 +1,5 @@
 #include "game/ov002_rewards.h"
+#include "../game/save_player.h"
 #include "../game/scene2d.h"
 #include <nitro/mi.h>
 #include <runtime/stdio.h>
@@ -6,7 +7,6 @@
 
 typedef struct { char bytes[3]; } Digit;    /* one two-byte character */
 
-extern unsigned short data_0210586c[];
 extern const char gOv002_ResultRateFormat[];
 extern const Digit gOv002_ResultZeroDigits;
 
@@ -42,13 +42,13 @@ int Ov002_DrawResultRow(Ov002Rewards *rewards, int row, int line) {
         MIi_CpuClearFast(0, dst, 0x680);
         if (line == RESULT_PLAYER_EXP && SPIRIT == 4) {
             int rate, bonus;
-            rate = data_0210586c[0x4c] * 4 + 102;
+            rate = data_0210586c->spiritStates[3].level * 4 + 102;
             bonus = Duel_GetBaseResultAmount(gSharedState.opponentLevel);
             sprintf(rateText, gOv002_ResultRateFormat, GameText_Get(line + 0x838), bonus, rate);
             Text_DrawWithOutline(&gTextState, rateText, dst, 1, 2, 12);
         } else if (line == RESULT_POINTS && SPIRIT == 1) {
             sprintf(amountText, gOv002_ResultRateFormat, GameText_Get(line + 0x838), rewards->total,
-                    data_0210586c[0x40] * 4 + 102);
+                    data_0210586c->spiritStates[0].level * 4 + 102);
             Text_DrawWithOutline(&gTextState, amountText, dst, 1, 2, 12);
         } else {
             switch (line) {

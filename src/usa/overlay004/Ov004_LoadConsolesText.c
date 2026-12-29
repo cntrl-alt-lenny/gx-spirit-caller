@@ -5,7 +5,7 @@
 /* Draws a text, centred, into the memory of sprites with 32 by 16 pixels. */
 void Ov004_LoadConsolesText(int index, char *text, int width) {
     int size = (width << 4) / 2;
-    int tiles = (int)Task_PostLocked(size, 4, 0);
+    int tiles = (int)Memory_AllocForGroup(size, 4, 0);
     int x;
     int i;
     int *textWidth;
@@ -26,5 +26,5 @@ void Ov004_LoadConsolesText(int index, char *text, int width) {
         GXS_LoadOBJ((void *)(tiles + i * 128 + size / 2),
                     (index * width << 4) / 2 + TEXT_PICTURES + (i * 2 + 1) * 128, 128);
     }
-    Task_InvokeLocked((void *)tiles);
+    Memory_FreeBlock((void *)tiles);
 }

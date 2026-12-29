@@ -13,7 +13,7 @@ int tcp_read_raw_nbytes(void *destination, int size, CpsSocket *socket) {
         if ((unsigned int)length > (unsigned int)size) {
             length = size;
         }
-        func_02094688(data, destination, length);
+        MI_CpuCopyBytes(data, destination, length);
         CPSi_SocConsumeRaw(length, socket);
         size -= length;
         destination = (char *)destination + length;

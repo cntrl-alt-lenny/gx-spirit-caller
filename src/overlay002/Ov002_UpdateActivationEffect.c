@@ -38,7 +38,7 @@ int Ov002_UpdateActivationEffect(Ov002Animation *self) {
     switch (self->step) {
     case 0: {
         Ov002BoardLocation selection = self->selected;
-        Ov002SpriteEffect *array = gOv002_SpriteEffects;
+        Ov002SpriteEffect *array = gOv002_SpriteEffects.slots;
         int onBoard = selection.area < 16 ? 1 : 0;
         int kind;
         int spriteFlags;
@@ -59,7 +59,7 @@ int Ov002_UpdateActivationEffect(Ov002Animation *self) {
     }
     case 1: {
         Ov002BoardLocation selection = self->selected;
-        Ov002SpriteEffect *array = gOv002_SpriteEffects;
+        Ov002SpriteEffect *array = gOv002_SpriteEffects.slots;
         int onBoard = selection.area < 16 ? 1 : 0;
         if (!onBoard && self->timer == 45) {
             Sound_PlayEffect(0x41, -1, 0, 1);

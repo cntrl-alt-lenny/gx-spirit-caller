@@ -199,7 +199,7 @@ extern const ButtonPoint gOv000_BackButtonSizesOnBg0[BACK_BUTTONS];
 extern int Ov000_DrawBackButton(Ov000Button *button);
 
 /* Where a layer (LAYER_...) has its map and its tiles; for a sprite layer, its pictures. */
-extern void *Layer_GetMap(int layer);
+extern u16 *Layer_GetMap(int layer);
 extern void *Layer_GetTiles(int layer);
 
 /* A text on sprites, in one row or more */
@@ -233,18 +233,14 @@ extern void Ov000_UpdateLabel(Label *label);
 #define PORTRAITS 2
 #define EXPRESSIONS 8
 enum { PART_PERSON, PART_EYES, PART_MOUTH, PARTS };         /* three sprites for each */
-typedef struct {
-    int format, extended;
-    u32 size;
-    void *colours;
-} PaletteData;
+#include "sprite_palette.h"
 typedef struct Portrait {
     AnimationBank *animations;
     CellBank *cells;
     CellAnimation *sprites[EXPRESSIONS * PARTS];            /* 0x08 */
     void *loaded[2];                /* 0x68 */
     void *coloursFile;
-    PaletteData *colours;
+    SpritePalette *colours;
     int pictureOffset, paletteOffset;                       /* 0x78 */
     int x, y;                       /* 0x80: from the middle of the screen, 12 fraction bits */
     int startX, startY, deltaX, deltaY;                     /* of a move */
@@ -276,8 +272,8 @@ extern Sprite *SpriteList_AddAnimation(int engine, CellAnimation *anim, int *pos
     int doubleSize, void *matrix, int order, int priority, int pictureOffset, int palette,
     int mode, int mosaic);
 extern int Layer_GetSpriteEngine(int layer);            /* the engine of a sprite layer */
-extern void SpriteFile_SendPalette(PaletteData *palette, int offset, int engine, void *location,
-        int size);
+extern void SpriteFile_SendPalette(SpritePalette *palette, int offset, int engine,
+        SpritePaletteLocation *location, int size);
 /* The formats of the paths; those by language have one more place, for the letter. */
 #define LAST_PERSON 0x5f
 #define PERSON_BY_LANGUAGE 0x37
@@ -745,8 +741,8 @@ extern void Ov000_SetMenuLoader(void (*load)(int size));
 extern int Ov000_IsWindowMoving(void);
 extern void Ov000_CloseMenu(void);
 extern void Ov000_DrawChosenLabel(int choice);
-extern void func_ov000_021ac810(int value);
-extern int func_ov000_021ac834(void);
+extern void Ov000_ClearMenuWaitValue(int value);
+extern int Ov000_ShouldMenuWait(void);
 extern void Ov000_LoadWindowFrame(int first);
 extern int Ov000_LoadWindowGraphics(void);
 extern void Ov000_SetWindowOpen(u32 open);

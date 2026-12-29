@@ -22,7 +22,7 @@ int Object3d_AdjustPaletteBrightness(Object3d *object, int index, int amount) {
     }
     palette = &object->model.palettes[index];
     if (object->paletteBackup == 0) {
-        object->paletteBackup = Task_PostLocked(palette->size, 4, 0);
+        object->paletteBackup = Memory_AllocForGroup(palette->size, 4, 0);
         Copy32(palette->colours, object->paletteBackup, palette->size);
         object->adjustedPalette = index;
     }

@@ -34,11 +34,11 @@ void Mb_HandleChildPacket(WmReceivedEntry *entry, unsigned int child) {
             if (data == 0) {
                 return;
             }
-            func_02094688(data, &request, MB_REQUEST_SIZE);
+            MI_CpuCopyBytes(data, &request, MB_REQUEST_SIZE);
             i = child - 1;
             gMbWork->gameIds[i] = request.gameId;
             gMbWork->unk148a[i] = request.unk1a;
-            func_02094688(&request.player, &gMbWork->children[i], sizeof(MbPlayer));
+            MI_CpuCopyBytes(&request.player, &gMbWork->children[i], sizeof(MbPlayer));
             gMbWork->children[i].number = (unsigned char)child;
             Mb_SetChildState(child, MB_CHILD_ASKING, &request.player);
         }

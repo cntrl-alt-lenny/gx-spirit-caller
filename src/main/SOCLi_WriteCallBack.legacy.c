@@ -35,7 +35,7 @@ int SOCLi_WriteCallBack(CommandPacket *packet) {
             if (count <= 0) {
                 break;
             }
-            sent = (int)CPS_SocWrite((int)buffer, count);
+            sent = (int)CPS_SocWrite((unsigned char *)buffer, count);
             if (sent <= 0) {
                 stream = (socket->type == SOCKET_STREAM || socket->type == SOCKET_STREAM_DIRECT);
                 if (stream) {

@@ -18,7 +18,7 @@ extern void CARD_UnlockRom(u16 lockId);
 extern void CARD_LockRom(u16 lockId);
 
 /* Holds the card's lock while the file system works on the archive. Nothing can be written. */
-int Ov004_HandleArchiveCommand(void *archive, int command) {
+int Ov004_HandleArchiveCommand(struct FsFile *file, int command) {
     switch (command) {
     case ARCHIVE_BEGIN:
         CARD_LockRom(gOv004_Files->lockId);

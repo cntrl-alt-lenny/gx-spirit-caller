@@ -30,7 +30,7 @@ void reg_arprequest(u8 *mac, u32 address, int create) {
     for (i = 0; i < CPS_ARP_ENTRY_COUNT; i++) {
         if (gArpCache[i].address == address) {
             *(u16 *)(gArpCache_Tick + i * sizeof(CpsArpEntry)) = tick;
-            func_02094688(mac, gArpCache[i].mac, CPS_MAC_SIZE);
+            MI_CpuCopyBytes(mac, gArpCache[i].mac, CPS_MAC_SIZE);
             return;
         }
     }
@@ -51,6 +51,6 @@ void reg_arprequest(u8 *mac, u32 address, int create) {
         }
     }
     gArpCache[chosen].address = address;
-    func_02094688(mac, gArpCache[chosen].mac, CPS_MAC_SIZE);
+    MI_CpuCopyBytes(mac, gArpCache[chosen].mac, CPS_MAC_SIZE);
     *(u16 *)(gArpCache_Tick + chosen * sizeof(CpsArpEntry)) = tick;
 }

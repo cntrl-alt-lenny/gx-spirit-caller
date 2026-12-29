@@ -51,7 +51,7 @@ void Ov002_DrawDialogFrame(Ov002Dialog *dialog, int rows) {
     load.paletteOffset = paletteSlot << 9;
     load.useExtendedPalette = 1;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
     if (direct) {
         return;
     }

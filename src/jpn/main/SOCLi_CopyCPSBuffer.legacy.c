@@ -31,7 +31,7 @@ int SOCLi_CopyCPSBuffer(Socket *socket, int buffer, int size, u16 *port,
             if (flag != 0) {
                 r4 = size;
             }
-            func_02094688(data, (void *)buffer, size);
+            MI_CpuCopyBytes(data, (void *)buffer, size);
             if (socket->recvPipe->peek == 0) {
                 socket->recvPipe->consumed += r4;
             }

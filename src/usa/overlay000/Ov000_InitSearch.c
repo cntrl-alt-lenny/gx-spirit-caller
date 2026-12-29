@@ -5,10 +5,10 @@
 
 void Ov000_InitSearch(RouteSearch *search) {
     if (search->open.nodes != 0) {
-        Task_InvokeLocked(search->open.nodes);
+        Memory_FreeBlock(search->open.nodes);
         search->open.nodes = 0;
     }
-    search->open.nodes = Task_PostLocked(64 * sizeof(int), 4, 0);
+    search->open.nodes = Memory_AllocForGroup(64 * sizeof(int), 4, 0);
     search->open.capacity = 64;
     search->open.count = 0;
     if (search->open.nodes != 0) {
@@ -16,10 +16,10 @@ void Ov000_InitSearch(RouteSearch *search) {
         search->open.count = 0;
     }
     if (search->nodes.nodes != 0) {
-        Task_InvokeLocked(search->nodes.nodes);
+        Memory_FreeBlock(search->nodes.nodes);
         search->nodes.nodes = 0;
     }
-    search->nodes.nodes = Task_PostLocked(512 * sizeof(RouteNode), 4, 0);
+    search->nodes.nodes = Memory_AllocForGroup(512 * sizeof(RouteNode), 4, 0);
     search->nodes.capacity = 512;
     search->nodes.count = 0;
     if (search->nodes.nodes != 0) {

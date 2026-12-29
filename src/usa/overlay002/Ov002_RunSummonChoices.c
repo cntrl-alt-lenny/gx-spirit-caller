@@ -13,7 +13,7 @@ extern void Ov002_StartNormalSummonOrSet(int player, int copy, int slot, int tri
         int summonFaceUp);
 extern void Ov002_StartSpecialSummonInSlot(int player, int copy, int slot, int position,
         int tributeCount);
-extern int Ov002_StartScreenCommand(int command, int first, int second, int third);
+#include "../game/ov002_screen_command.h"
 extern int Ov002_ChooseSummonTributes(void);
 extern int Ov002_OfferElementalHeroNecroshade(void);
 extern int Ov002_OfferAncientGearCastle(void);

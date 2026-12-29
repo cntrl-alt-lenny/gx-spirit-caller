@@ -22,7 +22,7 @@ int Ov006_DrawDraggedCard(Drag *drag) {
     Vram_BeginSubBgPaletteLoad();
     GXS_LoadBGExtPltt(colours, 0x4400, EXTENDED_PALETTE_SIZE);      /* slot 2, palette 2 */
     Vram_EndSubBgPaletteLoad();
-    Task_InvokeLocked(file);
+    Memory_FreeBlock(file);
     file = Card_LoadSmallPicture(drag->card);
     picture = (int)GraphicsFile_GetSpriteTiles(file);
     for (y = 0; y < CARD_HEIGHT; y++) {
@@ -39,12 +39,12 @@ int Ov006_DrawDraggedCard(Drag *drag) {
                     int from = picture + (fileX / 8 + fileY / 8 * 4) * TILE_SIZE_256
                         + fileY % 8 * 8;
 
-                    func_02094688((char *)(column + from), (char *)to, 1);
+                    MI_CpuCopyBytes((char *)(column + from), (char *)to, 1);
                 }
             }
         }
     }
-    Task_InvokeLocked(file);
+    Memory_FreeBlock(file);
     {
         int column;
         int row;

@@ -2,11 +2,11 @@
 
 int Ov006_FreeReadings(CardStore *store) {
     if (store->readingIndex != 0) {
-        Task_Invoke(store->readingIndex);
+        Memory_Free(store->readingIndex);
         store->readingIndex = 0;
     }
     if (store->readings != 0) {
-        Task_Invoke(store->readings);
+        Memory_Free(store->readings);
         store->readings = 0;
     }
     return 1;

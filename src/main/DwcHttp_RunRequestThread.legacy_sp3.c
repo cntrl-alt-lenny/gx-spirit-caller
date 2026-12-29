@@ -14,7 +14,7 @@ extern unsigned int DwcHttp_ClearErrorBit15(unsigned int errors, void *context, 
 extern int DwcHttp_ParseHeaderLengths(DwcHttp *http);
 extern void Cps_FlushSocketWrite(void);
 extern int CPS_SocGetLength(void);
-extern unsigned int CPS_SocWrite(int data, int size);
+extern unsigned int CPS_SocWrite(unsigned char *data, int size);
 extern unsigned char *CPS_SocRead(int *length);
 extern void CPS_TcpClose(void);
 extern void CPS_TcpShutdown(void);
@@ -22,7 +22,7 @@ extern int CPS_TcpConnect(void);
 extern void Cps_SetSocketEndpoints(int localPort, int port, int address);
 extern void CPS_SetSsl(int enabled);
 extern void CPS_SetRootCa(struct CpsSslPublicKey **rootCas, int count);
-extern void func_02094688(const void *src, void *dst, int size); /* copies bytes */
+extern void MI_CpuCopyBytes(const void *src, void *dst, int size); /* copies bytes */
 extern int Runtime_GetStringLength(const char *s);                         /* the length of a text */
 extern unsigned long long _ll_udiv(unsigned long long a, unsigned long long b);
 
@@ -72,7 +72,7 @@ void DwcHttp_RunRequestThread(DwcHttp *http) {
         return;
     }
     request = http->request.buffer;
-    count = (int)CPS_SocWrite((int)request, Runtime_GetStringLength(request));
+    count = (int)CPS_SocWrite((unsigned char *)request, Runtime_GetStringLength(request));
     if (count <= 0) {
         http->result = DWC_HTTP_ERROR_SEND;
     } else {
@@ -100,7 +100,7 @@ void DwcHttp_RunRequestThread(DwcHttp *http) {
                     }
                     /* One byte stays free for the terminator. */
                     n = count < buf->end - 1 - buf->cur ? count : buf->end - 1 - buf->cur;
-                    func_02094688(src, buf->cur, n);
+                    MI_CpuCopyBytes(src, buf->cur, n);
                     buf->cur += n;
                     *buf->cur = 0;
                     if (parsed == 1) {

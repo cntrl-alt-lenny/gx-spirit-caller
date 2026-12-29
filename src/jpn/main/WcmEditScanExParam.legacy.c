@@ -1,13 +1,12 @@
+#include "../game/network_tables.h"
 #include <nitro/wm_state.h>
 
 #include "../game/library_objects.h"
 
 extern WcmWork *gWcmWork;
-extern unsigned char gWcmAnyBssid[];
-extern unsigned char gWcmAnyNetworkName[];
 extern unsigned int WCM_UpdateOption(unsigned int flags);
 extern unsigned short WcmGetNextScanChannel(int previous);
-extern void func_02094688(void *src, void *dst, int n);
+extern void MI_CpuCopyBytes(void *src, void *dst, int n);
 
 void WcmEditScanExParam(char *bssid, unsigned char *ssid, unsigned int option) {
     unsigned short period;
@@ -24,17 +23,17 @@ void WcmEditScanExParam(char *bssid, unsigned char *ssid, unsigned int option) {
     gWcmWork->scanParam.maxChannelTime = period;
     gWcmWork->scanParam.scanType = (gWcmWork->option & scanOptions) != scanOptions;
     if (bssid == 0) {
-        func_02094688(gWcmAnyBssid, gWcmWork->scanParam.bssid, 6);
+        MI_CpuCopyBytes(gWcmAnyBssid, gWcmWork->scanParam.bssid, 6);
     } else {
-        func_02094688(bssid, gWcmWork->scanParam.bssid, 6);
+        MI_CpuCopyBytes(bssid, gWcmWork->scanParam.bssid, 6);
     }
     if (ssid == 0 || ssid == gWcmAnyNetworkName) {
-        func_02094688(gWcmAnyNetworkName, gWcmWork->scanParam.ssid, 0x20);
+        MI_CpuCopyBytes(gWcmAnyNetworkName, gWcmWork->scanParam.ssid, 0x20);
         gWcmWork->scanParam.ssidLength = 0;
     } else {
         int i;
 
-        func_02094688(ssid, gWcmWork->scanParam.ssid, 0x20);
+        MI_CpuCopyBytes(ssid, gWcmWork->scanParam.ssid, 0x20);
         for (i = 0; i < 0x20; i++) {
             if (*ssid == 0) {
                 break;

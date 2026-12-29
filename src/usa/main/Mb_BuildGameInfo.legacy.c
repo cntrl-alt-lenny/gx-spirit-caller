@@ -5,7 +5,7 @@
 extern int Mb_CountTextUnits(const unsigned short *text);
 
 /* Fills an MbGameInfo for one game. Without both picture files it is marked as having no picture. */
-void Mb_BuildGameInfo(char *info, MbProgram *program, void *owner) {
+void Mb_BuildGameInfo(char *info, const MbProgram *program, void *owner) {
     MbGameInfo *gameInfo = (MbGameInfo *)info;
     int noPicture, noColours;
 

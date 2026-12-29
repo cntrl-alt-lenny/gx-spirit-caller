@@ -23,6 +23,6 @@ src/overlay023/gOv023_NameEntry.c:
     complete
     .bss start:0x021b23a0 end:0x021b23a8
 
-src/overlay023/bss/data_ov023_bss.s:
+src/overlay023/gOv023_GameText.c:
     complete
     .bss start:0x021b23a8 end:0x021b2400

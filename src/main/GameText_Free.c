@@ -3,11 +3,11 @@
 
 void GameText_Free(void) {
     if (gCardData.cards->gameOffsets != 0) {
-        Task_InvokeLocked(gCardData.cards->gameOffsets);
+        Memory_FreeBlock(gCardData.cards->gameOffsets);
         gCardData.cards->gameOffsets = 0;
     }
     if (gCardData.cards->gameText != 0) {
-        Task_InvokeLocked(gCardData.cards->gameText);
+        Memory_FreeBlock(gCardData.cards->gameText);
         gCardData.cards->gameText = 0;
     }
 }

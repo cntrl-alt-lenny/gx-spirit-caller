@@ -74,10 +74,10 @@ void Dwc_InitSession(DwcSession *session, DwcUserData *userData, int productId,
 
     length = (unsigned int)Runtime_GetStringLength(gameName) >= TEXT_SIZE ? TEXT_SIZE - 1
                                                                 : Runtime_GetStringLength(gameName);
-    func_02094688(gameName, gDwcGameName, length);
+    MI_CpuCopyBytes(gameName, gDwcGameName, length);
     gDwcGameName[length] = 0;
     length = (unsigned int)Runtime_GetStringLength(secretKey) >= TEXT_SIZE ? TEXT_SIZE - 1
                                                                  : Runtime_GetStringLength(secretKey);
-    func_02094688(secretKey, gDwcSecretKey, length);
+    MI_CpuCopyBytes(secretKey, gDwcSecretKey, length);
     gDwcSecretKey[length] = 0;
 }

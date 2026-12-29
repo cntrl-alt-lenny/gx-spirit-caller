@@ -28,7 +28,7 @@ int Ov016_LoadMenuPage(FriendMenu *menu) {
     load.tileOffset = 0x1ec0;
     load.paletteOffset = 3 * PALETTE_SIZE;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
 
     map = G2_GetBG1ScrPtr() + MAP_AT(1, 6);
     tile = HELP_TILE;
@@ -52,7 +52,7 @@ int Ov016_LoadMenuPage(FriendMenu *menu) {
     load.paletteOffset = EXTENDED_PALETTE_SIZE;
     load.extendedSlot = 2;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
     files = gOv016_EnSitaFiles;
     Ov016_LoadSprites(menu, &files);
 

@@ -34,7 +34,7 @@ int Ov002_UpdateExodiaEffect(Ov002Animation *self) {
         if (self->timer >= 45) {
             int i;
             char *path;
-            Ov002_StartSpriteEffect(gOv002_SpriteEffects, 0x15, 0, 0, 0);
+            Ov002_StartSpriteEffect(gOv002_SpriteEffects.slots, 0x15, 0, 0, 0);
             path = (char *)self->effects;
             /* The picture paths of the five pieces of Exodia. */
             for (i = 0; i < 5; i++, path += sizeof(Ov002Picture)) {
@@ -45,7 +45,7 @@ int Ov002_UpdateExodiaEffect(Ov002Animation *self) {
         }
         break;
     case 2: {
-        Ov002SpriteEffect *effects = gOv002_SpriteEffects;
+        Ov002SpriteEffect *effects = gOv002_SpriteEffects.slots;
         if (self->timer == 55 || self->timer == 70 || self->timer == 85 || self->timer == 100 ||
                 self->timer == 115) {
             Sound_PlayEffect(0x52, -1, 0, 1);

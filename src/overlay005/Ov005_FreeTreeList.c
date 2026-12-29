@@ -2,19 +2,19 @@
 
 void Ov005_FreeTreeList(TreeList *list) {
     if (list->rowIds) {
-        Task_InvokeLocked(list->rowIds);
+        Memory_FreeBlock(list->rowIds);
         list->rowIds = 0;
     }
     if (list->rowAreas) {
-        Task_InvokeLocked(list->rowAreas);
+        Memory_FreeBlock(list->rowAreas);
         list->rowAreas = 0;
     }
     if (list->rows) {
-        Task_InvokeLocked(list->rows);
+        Memory_FreeBlock(list->rows);
         list->rows = 0;
     }
     if (list->icons) {
-        Task_InvokeLocked(list->icons);
+        Memory_FreeBlock(list->icons);
         list->icons = 0;
     }
 }

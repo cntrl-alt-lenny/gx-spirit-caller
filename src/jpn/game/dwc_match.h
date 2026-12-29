@@ -184,7 +184,7 @@ typedef struct {
     int state;                  /* 0x198: DWC_STATE_... */
     unsigned char introducedCount; /* 0x19c: peer entries the new peer has answered */
     unsigned char friendCursor; /* 0x19d: in listedFriends */
-    unsigned char unk1a6;       /* only cleared here; changes the friend checks if set */
+    unsigned char unk1a6;       /* 0x19e (the name keeps its EUR place): only cleared here; changes the friend checks if set */
     unsigned char waitCount;    /* 0x19f: times told to wait */
     unsigned char closeState;   /* 0x1a0: not 0 while closing: 1 to move, 2 to drop, 3 after a
                                  * connection closed */
@@ -302,7 +302,7 @@ enum {
 };
 
 /* The transfer to and from one player. */
-typedef struct {
+typedef struct DwcDataPlayer {
     const unsigned char *sendData; /* 0x00 */
     unsigned char *receiveBuffer; /* 0x04 */
     int receiveBufferSize;      /* 0x08 */
@@ -413,7 +413,7 @@ int DwcMatch_CancelPeerRequest(int profileId);       /* send DWC_CMD_RESERVE_CAN
 void DwcMatch_ClearPendingCommand(void);               /* forget the command to send again */
 
 /* Data transfer. */
-void *DwcData_GetPlayerSlot(int playerId); /* a DwcDataPlayer */
+DwcDataPlayer *DwcData_GetPlayerSlot(int playerId);
 unsigned char DwcData_GetReceiveState(int playerId);
 unsigned char DwcData_GetSendState(int playerId);
 int DwcData_GetSendSpace(int playerId);

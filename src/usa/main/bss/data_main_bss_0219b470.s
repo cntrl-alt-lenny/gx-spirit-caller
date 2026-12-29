@@ -1,4 +1,4 @@
-; .bss from 0x0219b470 to 0x0219c3c0: objects that no C file defines yet.
+; .bss from 0x0219b470 to 0x0219c3b4: objects that no C file defines yet.
 
         .bss
 
@@ -22,7 +22,4 @@ gSoundLoadState_IsBusy:
         .space 0x6
         .global gSoundArchiveRomOffset
 gSoundArchiveRomOffset:
-        .space 0xc
-        .global gSoundArchiveBlocks
-gSoundArchiveBlocks:
         .space 0xc

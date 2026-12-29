@@ -4,7 +4,7 @@
  * to free it. */
 TreeFile *Ov005_MakeFlatTree(Tree *tree, int count) {
     int size = (count + 1) * sizeof(TreeItem) + 0xc;       /* tag, count and size */
-    TreeFile *file = Task_PostLocked(size, 4, 0);
+    TreeFile *file = Memory_AllocForGroup(size, 4, 0);
     TreeItem *item;
     int i;
 

@@ -11,12 +11,3 @@ gOv006_PackPagePlace:
         .global gOv006_PackPage
 gOv006_PackPage:
         .space 0x230
-        .global gOv006_CardInfoDestructor
-gOv006_CardInfoDestructor:
-        .space 0xc
-        .global gOv006_CardInfo
-gOv006_CardInfo:
-        .space 0x38
-        .global gOv006_PackInfoDestructor
-gOv006_PackInfoDestructor:
-        .space 0xc

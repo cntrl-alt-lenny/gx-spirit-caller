@@ -266,9 +266,9 @@ src/jpn/overlay005/data/data_ov005_021b16e4.c:
     complete
     .data start:0x021b16e4 end:0x021b16e8
 
-src/jpn/overlay005/data/data_ov005_021b1798.c:
+src/jpn/overlay005/data/ov005_keyKana.c:
     complete
-    .data start:0x021b1798 end:0x021b179c
+    .data start:0x021b16f8 end:0x021b18f4
 
 src/jpn/overlay005/data/gOv005_LetterSpace.c:
     complete
@@ -302,17 +302,25 @@ src/jpn/overlay005/gOv005_KeyboardState.c:
     complete
     .bss start:0x021b1d4c end:0x021b1d60
 
-src/jpn/overlay005/bss/data_ov005_bss.s:
+src/jpn/overlay005/gOv005_ScrollBarDestructor.c:
     complete
     .bss start:0x021b1c40 end:0x021b1c4c
 
-src/jpn/overlay005/bss/data_ov005_bss_021b1ca8.s:
+src/jpn/overlay005/gOv005_TreeDestructor.c:
     complete
-    .bss start:0x021b1ca8 end:0x021b1cdc
+    .bss start:0x021b1ca8 end:0x021b1cd0
 
-src/jpn/overlay005/bss/data_ov005_bss_021b1d60.s:
+src/jpn/overlay005/gOv005_TreeListDestructor.c:
     complete
-    .bss start:0x021b1d60 end:0x021b2180
+    .bss start:0x021b1cd0 end:0x021b1cdc
+
+src/jpn/overlay005/gOv005_KeyboardDestructor.c:
+    complete
+    .bss start:0x021b1d60 end:0x021b2140
+
+src/jpn/overlay005/gOv005_DialogDestructor.c:
+    complete
+    .bss start:0x021b2140 end:0x021b2180
 
 src/jpn/overlay005/sinit_ov005_021b15dc.c:
     complete
@@ -397,3 +405,7 @@ src/jpn/overlay005/data/gOv005_PathEditCursorE.c:
 src/jpn/overlay005/data/gOv005_PathBwTextJ.c:
     complete
     .data start:0x021b1ba0 end:0x021b1c40
+
+src/jpn/overlay005/data/ov005_buttonPaths.c:
+    complete
+    .data start:0x021b18f4 end:0x021b1944

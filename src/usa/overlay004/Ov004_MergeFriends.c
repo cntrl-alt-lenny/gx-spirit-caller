@@ -24,7 +24,7 @@ void Ov004_MergeFriends(Friend *opponent) {
                 at->friends[0].wins += other->friends[0].wins;
                 at->friends[0].losses += other->friends[0].losses;
                 at->friends[0].draws += other->friends[0].draws;
-                func_02094688(friend, kept, sizeof(Friend));
+                MI_CpuCopyBytes(friend, kept, sizeof(Friend));
                 kept->key = key;
                 other->friends[0].isUsed = 1;
             } else {
@@ -42,7 +42,7 @@ void Ov004_MergeFriends(Friend *opponent) {
     for (i = 0; i < MAX_FRIENDS; i++) {
         if (!scene->friends[i].isUsed) {
             for (slot = i; slot < MAX_FRIENDS - 1; slot++) {
-                func_02094688(&scene->friends[slot + 1], &scene->friends[slot], sizeof(Friend));
+                MI_CpuCopyBytes(&scene->friends[slot + 1], &scene->friends[slot], sizeof(Friend));
             }
             MI_CpuFill8(&scene->friends[slot], 0, sizeof(Friend));
         }
@@ -57,7 +57,7 @@ void Ov004_MergeFriends(Friend *opponent) {
             opponent->losses = scene->friends[i].losses;
             opponent->draws = scene->friends[i].draws;
             opponent->unk4c = scene->friends[i].unk4c;
-            func_02094688(opponent, &scene->friends[i], sizeof(Friend));
+            MI_CpuCopyBytes(opponent, &scene->friends[i], sizeof(Friend));
             return;
         }
     }

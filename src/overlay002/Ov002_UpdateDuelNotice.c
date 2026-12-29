@@ -92,7 +92,7 @@ void Ov002_UpdateDuelNotice(Ov002Banner *banner) {
             load.paletteOffset = EXTENDED_PALETTE_SIZE;
             GraphicsLoad_Run(&load);
         }
-        Task_Invoke(load.file);
+        Memory_Free(load.file);
         MTX_SetScale22_((int *)&matrix, 0xc00, 0xc00);
         half = height / 2;
         y = -(96 - half);

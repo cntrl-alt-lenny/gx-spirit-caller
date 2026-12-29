@@ -7,7 +7,7 @@ typedef void (*Fp3b)(int allocationKind, void *p, int size);
 
 extern Fp3a gDwcAllocFunc;
 extern Fp3b gDwcFreeFunc;
-extern void func_02094688(const void *src, void *dst, unsigned int size);
+extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
 
 void *Dwc_ResizeAlignedBlock(int allocationKind, void *p, int oldSize, int newSize, int align) {
     void *r;
@@ -16,7 +16,7 @@ void *Dwc_ResizeAlignedBlock(int allocationKind, void *p, int oldSize, int newSi
         return 0;
     }
     if (p != 0) {
-        func_02094688(p, r, newSize);
+        MI_CpuCopyBytes(p, r, newSize);
         gDwcFreeFunc(allocationKind, p, oldSize);
     }
     return r;

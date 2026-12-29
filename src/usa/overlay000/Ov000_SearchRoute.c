@@ -7,7 +7,7 @@
 
 static inline void FreeNeighbours(RouteNeighbours *neighbours) {
     if (neighbours->neighbours) {
-        Task_InvokeLocked(neighbours->neighbours);
+        Memory_FreeBlock(neighbours->neighbours);
         neighbours->neighbours = 0;
     }
 }

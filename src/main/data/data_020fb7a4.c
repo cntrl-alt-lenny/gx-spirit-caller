@@ -1,3 +1,0 @@
-/* 4-byte scalar in .data. */
-
-int data_020fb7a4 = 0xf5210000;

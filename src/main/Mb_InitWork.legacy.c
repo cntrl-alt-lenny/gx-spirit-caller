@@ -7,7 +7,7 @@ typedef unsigned int u32;
 
 #define NEW_GROUP_ID 0x10000
 
-extern u16 *data_021026fc;      /* a list that ends with 0 */
+extern u16 *gMbInitListCursor;      /* a list that ends with 0 */
 extern int gMbStartParentOption;       /* second argument of WMi_StartParentEx */
 
 /* NEW_GROUP_ID requests a fresh temporary group. Return 2 if already initialised. */
@@ -28,7 +28,7 @@ int Mb_InitWork(void *memory, MbPlayer *owner, u32 gameGroup, u32 groupId, u32 d
     irq = OS_DisableIrq();
     gMbDmaChannel = dma;
     gMbLifeTimeParam1[0] = 0xffff;
-    data_021026ec[0] = 5;
+    gMbLifeTimeParam3[0] = 5;
     gMbLifeTimeParam2[0] = 40;
     gMbWmLifeTimeLastArg[0] = 40;
     gMbStartParentOption = 1;
@@ -43,13 +43,13 @@ int Mb_InitWork(void *memory, MbPlayer *owner, u32 gameGroup, u32 groupId, u32 d
     dest = &link->unk530[4]; /* a longer name is overwritten from here on if the list has numbers */
     i = 0;
     do {
-        if (*data_021026fc == 0) {
+        if (*gMbInitListCursor == 0) {
             break;
         }
-        *dest++ = *data_021026fc++;
+        *dest++ = *gMbInitListCursor++;
         i++;
     } while (i < 16);
-    func_02094688(owner, &work->owner, sizeof(MbPlayer));
+    MI_CpuCopyBytes(owner, &work->owner, sizeof(MbPlayer));
     if (owner->nameLength < 10) {
         work->owner.name[owner->nameLength] = 0;
     }

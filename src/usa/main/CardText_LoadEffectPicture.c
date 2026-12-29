@@ -18,5 +18,5 @@ void CardText_LoadEffectPicture(int slot, int genre) {
     load.tileOffset = ((slot << 2) + 0x10f) << 5;
     load.paletteOffset = (slot + 6) << 5;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
 }

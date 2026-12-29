@@ -1,7 +1,8 @@
+#include "game/destructor.h"
 #include <runtime/sinit.h>
 #include "game/ov009_core.h"
 
-extern char gOv009_DialogDestructor[];      /* the entry in the list of objects to destroy */
+extern DestructorNode gOv009_DialogDestructor;      /* the entry in the list of objects to destroy */
 
 #pragma define_section INIT ".init" abs32 RX
 #pragma section INIT begin
@@ -9,7 +10,7 @@ extern char gOv009_DialogDestructor[];      /* the entry in the list of objects 
 void __sinit_ov009_021ad868(void) {
     Ov009_ConstructDialog(&gOv009_Dialog);
     __register_global_object(&gOv009_Dialog, (void (*)(void *))Ov009_DestroyDialog,
-        gOv009_DialogDestructor);
+        &gOv009_DialogDestructor);
 }
 
 #pragma section INIT end

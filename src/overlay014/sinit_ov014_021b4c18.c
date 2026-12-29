@@ -1,3 +1,5 @@
+#include "game/ov014_core.h"
+#include "game/destructor.h"
 /* Constructs gOv014_Menu before the program starts and registers its destructor.
  * src/overlay005/sinit_ov005_021b16e4.c explains the pattern. */
 
@@ -6,15 +8,14 @@
 extern void Ov014_ConstructMenu(void *obj);
 extern void Ov014_DestructMenu(void *obj);
 
-extern char gOv014_MenuDestructor[];
-extern char gOv014_Menu[];
+extern DestructorNode gOv014_MenuDestructor;
 
 #pragma define_section INIT ".init" abs32 RX
 #pragma section INIT begin
 
 void __sinit_ov014_021b4c18(void) {
-    Ov014_ConstructMenu(gOv014_Menu);
-    __register_global_object(gOv014_Menu, Ov014_DestructMenu, gOv014_MenuDestructor);
+    Ov014_ConstructMenu(&gOv014_Menu);
+    __register_global_object(&gOv014_Menu, Ov014_DestructMenu, &gOv014_MenuDestructor);
 }
 
 #pragma section INIT end

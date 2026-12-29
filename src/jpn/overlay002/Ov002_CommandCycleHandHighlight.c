@@ -2,7 +2,7 @@
 
 extern char gOv002_HandCounts[];
 extern long long _u32_div_f(unsigned int, unsigned int);
-extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
+#include "../game/ov002_screen_command.h"
 
 void Ov002_CommandCycleHandHighlight(void) {
     int side = (COMMAND.p & DUEL_CMD_PLAYER_BIT) ? 1 : 0;

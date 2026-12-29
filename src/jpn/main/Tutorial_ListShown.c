@@ -101,5 +101,5 @@ void Tutorial_ListShown(u32 *shown, u32 *read) {
         }
         item++;
     }
-    Task_Invoke(tree);
+    Memory_Free(tree);
 }

@@ -149,15 +149,23 @@ src/jpn/overlay019/gOv019_Info.c:
     complete
     .bss start:0x021b6748 end:0x021b6814
 
-src/jpn/overlay019/bss/data_ov019_bss.s:
+src/jpn/overlay019/gOv019_GameText.c:
     complete
-    .bss start:0x021b5d28 end:0x021b5d70
+    .bss start:0x021b5d28 end:0x021b5d64
 
-src/jpn/overlay019/bss/data_ov019_bss_021b6234.s:
+src/jpn/overlay019/gOv019_ListDestructor.c:
     complete
-    .bss start:0x021b6234 end:0x021b6748
+    .bss start:0x021b5d64 end:0x021b5d70
 
-src/jpn/overlay019/bss/data_ov019_bss_021b6814.s:
+src/jpn/overlay019/gOv019_TextBuffer.c:
+    complete
+    .bss start:0x021b6234 end:0x021b6734
+
+src/jpn/overlay019/gOv019_PortraitPalettes.c:
+    complete
+    .bss start:0x021b6734 end:0x021b6748
+
+src/jpn/overlay019/gOv019_DialogDestructor.c:
     complete
     .bss start:0x021b6814 end:0x021b6840
 
@@ -216,3 +224,7 @@ src/jpn/overlay019/data/ov019_strengthLabels.c:
 src/jpn/overlay019/data/ov019_portraitPaths.c:
     complete
     .data start:0x021b5bb4 end:0x021b5d20
+
+src/jpn/overlay019/data/gOv019_Strengths.c:
+    complete
+    .rodata start:0x021b593c end:0x021b5954

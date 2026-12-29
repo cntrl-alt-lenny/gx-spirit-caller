@@ -15,7 +15,7 @@ int Ov004_StoreOpponent(Friend *opponent) {
             opponent->losses = scene->friends[i].losses;
             opponent->draws = scene->friends[i].draws;
             opponent->unk4c = scene->friends[i].unk4c;
-            func_02094688(opponent, &scene->friends[i], sizeof(Friend));
+            MI_CpuCopyBytes(opponent, &scene->friends[i], sizeof(Friend));
             return i;
         }
     }
@@ -27,7 +27,7 @@ int Ov004_StoreOpponent(Friend *opponent) {
     }
     if (i < MAX_FRIENDS) {
         opponent->isUsed = 1;
-        func_02094688(opponent, &scene->friends[i], sizeof(Friend));
+        MI_CpuCopyBytes(opponent, &scene->friends[i], sizeof(Friend));
         return i;
     }
     oldest = -1;
@@ -41,6 +41,6 @@ int Ov004_StoreOpponent(Friend *opponent) {
         }
     }
     opponent->isUsed = 1;
-    func_02094688(opponent, &scene->friends[oldest], sizeof(Friend));
+    MI_CpuCopyBytes(opponent, &scene->friends[oldest], sizeof(Friend));
     return oldest;
 }

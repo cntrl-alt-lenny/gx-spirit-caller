@@ -2,10 +2,10 @@
 
 void Ov004_FreeSprites(SpriteSheet *sheet) {
     if (sheet->files[0] != 0) {
-        Task_Invoke(sheet->files[0]);
+        Memory_Free(sheet->files[0]);
     }
     if (sheet->files[1] != 0) {
-        Task_Invoke(sheet->files[1]);
+        Memory_Free(sheet->files[1]);
     }
     sheet->files[0] = 0;
     sheet->files[1] = 0;

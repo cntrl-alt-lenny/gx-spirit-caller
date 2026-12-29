@@ -9,7 +9,7 @@ extern void *NNS_SndHeapAlloc(SndHeap *heap, int size, SndHeapDisposeCallback di
         int disposeArg1,
     int disposeArg2);
 extern void WaveArcTableDisposeCallback(void *memory, int size, int arc, int file);
-extern void func_02094688(const void *src, void *dst, unsigned int size); /* copies bytes */
+extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size); /* copies bytes */
 extern unsigned char gSndArcWaveArcHeader[SND_WAVE_ARC_HEADER_SIZE]; /* for reading a header */
 
 /* Loads only the header and tables of a wave archive, for loading its waves one by one. The
@@ -45,7 +45,7 @@ void *LoadWaveArcTable(unsigned int file, SndHeap *heap, int setAddress) {
         if (readSize != tableSize + SND_WAVE_ARC_HEADER_SIZE) {
             return 0;
         }
-        func_02094688(waveArc->waveOffset, &waveArc->waveOffset[waveArc->waveCount], tableSize);
+        MI_CpuCopyBytes(waveArc->waveOffset, &waveArc->waveOffset[waveArc->waveCount], tableSize);
         MI_CpuFill8(waveArc->waveOffset, 0, tableSize);
         DC_StoreRange(waveArc, size);
         if (setAddress != 0) {

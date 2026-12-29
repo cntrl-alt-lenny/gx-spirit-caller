@@ -3,7 +3,7 @@
 extern char gOv002_DeckPilePath[];
 extern char gOv002_PileDigitsPath[];
 extern void *File_Load(const char *path, int alignment, int group);
-extern void Task_Invoke(void *block);
+extern void Memory_Free(void *block);
 
 /* Loads the sprites of the deck pile and of the digits shown with the piles. */
 void Ov002_LoadPileSprites(void) {
@@ -17,7 +17,7 @@ void Ov002_LoadPileSprites(void) {
     icons.tileOffset = 0x800;
     icons.paletteOffset = 0x40;
     GraphicsLoad_Run(&icons);
-    Task_Invoke(iconFile);
+    Memory_Free(iconFile);
     GraphicsLoadRequest digits;
     void *digitFile = File_Load(gOv002_PileDigitsPath, 4, 0);
     GraphicsLoad_Init(&digits);
@@ -27,5 +27,5 @@ void Ov002_LoadPileSprites(void) {
     digits.flags = (digitFlags & ~0xf) | 9;
     digits.paletteOffset = 0xa0;
     GraphicsLoad_Run(&digits);
-    Task_Invoke(digitFile);
+    Memory_Free(digitFile);
 }

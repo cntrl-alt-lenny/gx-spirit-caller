@@ -8,7 +8,7 @@ typedef struct {
 } G73c;
 
 extern G73c gOv002_DuelInfo;
-extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
+#include "game/ov002_screen_command.h"
 extern int Ov002_IsScreenCommandBusy(int screen);
 extern Ov002CardWord *Ov002_GetListCard(int index);
 extern void Ov002_AppendCopyEffect(int copy, int kindAndParameter, int pair, int value);

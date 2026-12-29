@@ -12,14 +12,14 @@ void Ov004_SaveProfile(void) {
         MI_CpuFill8(page->gateway, 0, 4);
         page->subnetBits = 0;
     } else {
-        func_02094688(edit->data.address, page->address, 4);
-        func_02094688(edit->data.gateway, page->gateway, 4);
+        MI_CpuCopyBytes(edit->data.address, page->address, 4);
+        MI_CpuCopyBytes(edit->data.gateway, page->gateway, 4);
         page->subnetBits = DWCi_BACKUPlConvMaskCidr(edit->subnetMask);
     }
     if (edit->autoDns) {
         MI_CpuFill8(page->dns1, 0, sizeof(page->dns1) + sizeof(page->dns2));
     } else {
-        func_02094688(edit->data.dns1, page->dns1, sizeof(page->dns1) + sizeof(page->dns2));
+        MI_CpuCopyBytes(edit->data.dns1, page->dns1, sizeof(page->dns1) + sizeof(page->dns2));
     }
     Ov004_WriteSettingsPage(edit->slot);
 }

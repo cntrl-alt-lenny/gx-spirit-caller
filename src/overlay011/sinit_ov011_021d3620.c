@@ -1,3 +1,5 @@
+#include "game/ov011_core.h"
+#include "game/destructor.h"
 /* Constructs gOv011_WalkGrid before the program starts (its list has no memory yet) and registers
  * its destructor. src/overlay005/sinit_ov005_021b16e4.c explains the pattern.
  *
@@ -9,8 +11,7 @@
 struct WalkGrid;
 extern struct WalkGrid *Ov011_DestructGrid(struct WalkGrid *grid);
 
-extern char gOv011_WalkGridDestructor[];
-extern char gOv011_WalkGrid[];
+extern DestructorNode gOv011_WalkGridDestructor;
 
 #pragma define_section INIT ".init" abs32 RX
 #pragma section INIT begin

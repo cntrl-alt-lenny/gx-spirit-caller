@@ -1,3 +1,4 @@
+#include "game/ov002_oam.h"
 struct Ov002BoardEntries;
 typedef struct { int x, y; } Point;
 #include "game/ov002_markers.h"
@@ -6,7 +7,6 @@ typedef struct { int x, y; } Point;
 
 extern int Ov002_IsZoneUsable(int player, int slot);
 extern void Ov002_GetBoardPosition(Point *out, struct Ov002BoardEntries *board, int player, int area, int index);
-extern char gOv002_BoardOamManager[];
 
 struct ZoneMarker {
     Point out;
@@ -47,7 +47,7 @@ void Ov002_DrawUnusableZones(Ov002BoardMarkers *self) {
                 marker.outY2 = marker.out.y;
                 marker.packed = (marker.packed & 0xfe00ff00) | ((marker.out.y - 0x10) & 0xff) |
                         (unsigned)((marker.out.x - 0x10) << 23) >> 7;
-                NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &marker.packed, 1);
+                NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, &marker.packed, 1);
             }
         }
     }

@@ -2,25 +2,11 @@
 
 #define SND_SET_SHARED_WORK 0x1d
 
-typedef struct {
-    short slots[16];
-    int count;
-} PlayerEntry;
-
-typedef struct {
-    int finishedTag;
-    int playerStatus;
-    unsigned short channelStatus;
-    short unk0a;
-    char pad[0x14];
-    PlayerEntry players[16];
-    short tail[16];
-} SoundSharedWork;
+#include "../game/sound_shared_work.h"
 
 extern void InitPXI(void);
 extern void SND_PushCommand(SndCommand *command);
 extern int SND_AllocCommand(int a);
-extern void SNDi_InitSharedWork(SoundSharedWork *t);
 extern SndCommand gSndCommandPool[];
 extern SndCommand *gSndFreeCommands;
 extern int gSndFinishedCommandTag, gSndPendingCommandHead, gSndCommandListTail,

@@ -1,3 +1,4 @@
+#include "game/ipv4.h"
 typedef struct {
     char *h_name;
     char **h_aliases;
@@ -8,7 +9,6 @@ typedef struct {
 extern HostEnt *Gs_GetLocalHost(void);
 extern void *__memcpy(void *dst, const void *src, unsigned long n);
 extern int gGsReportLocalIpCount;
-extern unsigned int gGsReport_Ipv4Addresses[5];
 void GsReport_CollectLocalAddresses(void) {
     HostEnt *host = Gs_GetLocalHost();
     if (host == 0) return;

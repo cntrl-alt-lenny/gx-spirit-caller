@@ -1,9 +1,5 @@
-typedef struct {
-    unsigned short entries[12];
-} SpecialMailTable;
+#include "../game/mail_tables.h"
 
-extern SpecialMailTable gSpecialMailIds;
-extern SpecialMailTable gSpecialMailDuelists;
 extern void Mail_Add(int id, int value);
 
 void Mail_SendSpecial(int index) {

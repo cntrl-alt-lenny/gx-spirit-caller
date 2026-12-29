@@ -36,7 +36,7 @@ int Ov002_UpdateCoinTossEffect(Ov002Animation *self) {
         tossCount = (unsigned short)packed;
         calledSide = (unsigned char)(unsigned short)highHalf(packed);
         results = (unsigned char)((unsigned short)highHalf(packed) >> 8);
-        Ov002_StartSpriteEffect(gOv002_SpriteEffects, COIN_SPRITE,
+        Ov002_StartSpriteEffect(gOv002_SpriteEffects.slots, COIN_SPRITE,
                 (unsigned char)tossCount | ((calledSide & 15) << 8) | ((results & 15) << 12), 0, 0);
         self->step = 2;
         self->timer = 0;
@@ -47,7 +47,7 @@ int Ov002_UpdateCoinTossEffect(Ov002Animation *self) {
         int tossCount = (unsigned short)packed;
         int calledSide = (unsigned char)(unsigned short)highHalf(packed);
         int results = (unsigned char)((unsigned short)highHalf(packed) >> 8);
-        Ov002SpriteEffect *effects = gOv002_SpriteEffects;
+        Ov002SpriteEffect *effects = gOv002_SpriteEffects.slots;
         int frame = self->timer;
         if (frame == 45 || frame == 99) {
             Sound_PlayEffect(0x37, -1, 0, 1);

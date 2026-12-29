@@ -3,8 +3,8 @@
 
 #include "../game/script_objects.h"
 
-extern void *Task_PostLocked(int size, int alignment, int group);
-extern void Task_InvokeLocked(void *block);
+extern void *Memory_AllocForGroup(int size, int alignment, int group);
+extern void Memory_FreeBlock(void *block);
 
 ScriptModelPool gScriptModelPool[1] = { { 0 } };
 
@@ -22,7 +22,7 @@ int Script_InitModelPool(int count) {
     if (pool->models == 0) {
         int size = pool->count * sizeof(ScriptModel);
 
-        pool->models = Task_PostLocked(size, 4, 0);
+        pool->models = Memory_AllocForGroup(size, 4, 0);
         Fill32(0, pool->models, size);
     }
     texture->format = 5;
@@ -43,7 +43,7 @@ int Script_FreeModelPool(void) {
         }
     }
     if (pool->models != 0) {
-        Task_InvokeLocked(pool->models);
+        Memory_FreeBlock(pool->models);
         pool->models = 0;
     }
     return 1;

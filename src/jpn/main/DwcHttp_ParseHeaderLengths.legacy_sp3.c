@@ -1,3 +1,4 @@
+#include <runtime/string_compare.h>
 #include "../game/network_text.h"
 
 #include <nitro/os_sync.h>
@@ -5,7 +6,6 @@
 
 extern char gDwcHttpContentLengthHeader[];
 extern int Runtime_GetStringLength(const char *s);
-extern char *strstr(char *haystack, char *needle);
 
 #include "../game/dwc_http.h"
 
@@ -20,19 +20,20 @@ int DwcHttp_ParseHeaderLengths(DwcHttp *self) {
 
     text = self->reply.buffer;
     buf = &self->reply;
-    if (strstr(text, gHttpHeaderEnd) == 0) {
+    if (strstr((unsigned char *)text, (const unsigned char *)gHttpHeaderEnd) == 0) {
         return 0;
     }
-    body = strstr(text, gHttpHeaderEnd) + 4;
+    body = (char *)strstr((unsigned char *)text, (const unsigned char *)gHttpHeaderEnd) + 4;
     OS_LockMutex(&self->lengthMutex);
     self->bodyLength = buf->cur - body;
     OS_UnlockMutex(&self->lengthMutex);
-    p = strstr(buf->buffer, gDwcHttpContentLengthHeader);
+    p = (char *)strstr((unsigned char *)buf->buffer,
+            (const unsigned char *)gDwcHttpContentLengthHeader);
     if (p == 0) {
         return 1;
     }
     value = p + Runtime_GetStringLength(gDwcHttpContentLengthHeader);
-    end = strstr(value, gHttpLineEnd);
+    end = (char *)strstr((unsigned char *)value, (const unsigned char *)gHttpLineEnd);
     saved = *end;
     *end = 0;
     OS_LockMutex(&self->lengthMutex);

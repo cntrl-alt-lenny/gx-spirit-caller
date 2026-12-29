@@ -8,21 +8,6 @@ typedef struct {
     u32 pixelBytes;
 } TextureSize;
 
-/* VramUpload with the upload flags split out. */
-typedef struct {
-    void *item;
-    int kind;
-    Object3d *object;
-    u32 useExistingAddress : 1;
-    u32 offset : 22;
-    u32 unused : 6;
-    u32 clearMove : 1;
-    u32 compressedExtra : 1;
-    u32 acquire : 1;
-    const void *source;
-    u32 size;
-} Upload;
-
 /* The first count check starts inside the upload array. */
 extern struct {
     char pad[0x40];
@@ -38,7 +23,7 @@ extern void TextureVram_FatalErrorStub(void);
 
 int TextureVram_ProcessUpload(void) {
     TextureVram *vram = &gTextureVram;
-    Upload *upload;
+    VramUpload *upload;
 
     if (data_0218fbe8.uploadCount == 0) {
         return 0;
@@ -46,7 +31,7 @@ int TextureVram_ProcessUpload(void) {
     if (vram->nextUpload == vram->firstUpload) {
         return 0;
     }
-    upload = (Upload *)&vram->uploads[vram->firstUpload];
+    upload = &vram->uploads[vram->firstUpload];
     if (upload->object != 0) {
         switch (upload->kind) {
         case VRAM_KIND_TEXTURE: {

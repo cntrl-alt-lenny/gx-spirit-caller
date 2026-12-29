@@ -2,8 +2,8 @@
 #include <nitro/mi.h>
 #include <nitro/os_cache.h>
 
-extern void *Task_PostLocked(int size, int alignment, int group);
-extern void Task_InvokeLocked(void *block);
+extern void *Memory_AllocForGroup(int size, int alignment, int group);
+extern void Memory_FreeBlock(void *block);
 #include "game/scene2d.h"
 
 extern void Text_DrawWithOutline(TextState *text, char *string, char *tiles, int x, int y, int size);
@@ -18,7 +18,7 @@ int Ov002_DrawResultLabelTiles(char *text, unsigned int tileOffset, int size) {
     char *source;
     int bottomBytes;
 
-    buffer = Task_PostLocked(0x400, 4, 0);
+    buffer = Memory_AllocForGroup(0x400, 4, 0);
     Text_InitArea(&gTextState, 16, 2);
     MIi_CpuClearFast(0, buffer, 0x400);
     Text_DrawWithOutline(&gTextState, text, buffer, 1, 2, size);
@@ -34,6 +34,6 @@ int Ov002_DrawResultLabelTiles(char *text, unsigned int tileOffset, int size) {
         destination += 0x100;
         source += 0x80;
     }
-    Task_InvokeLocked(buffer);
+    Memory_FreeBlock(buffer);
     return gTextState.x;
 }

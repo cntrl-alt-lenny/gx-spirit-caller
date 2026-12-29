@@ -1,11 +1,11 @@
 #include "game/datagrams.h"
 
 extern char gGt2CallbackFileName[];
-extern char data_021014f4[];
+extern char gGt2CallbackConnectionAssertText[];
 
 int Gt2_NotifyDisconnect(Gt2Connection *connection, int reason) {
     if (connection == 0) {
-        Assert_Fail(data_021014f4, gGt2CallbackFileName, 0, 0xba);
+        Assert_Fail(gGt2CallbackConnectionAssertText, gGt2CallbackFileName, 0, 0xba);
     }
     if (connection == 0) {
         return 1;

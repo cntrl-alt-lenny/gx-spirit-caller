@@ -20,7 +20,7 @@ typedef struct Flags {
     char flag;
 } Flags;
 
-extern Flags data_021a9b0c;
+extern Flags gCtrdgTaskInfo;
 extern int gCtrdgTaskThread;
 
 void CTRDGi_TaskThread(void *arg) {
@@ -40,7 +40,7 @@ void CTRDGi_TaskThread(void *arg) {
             m.result = m.fn0(&m);
         }
         irq = OS_DisableIrq();
-        data_021a9b0c.flag = 0;
+        gCtrdgTaskInfo.flag = 0;
         if (m.fn1 != 0) {
             m.fn1(&m);
         }

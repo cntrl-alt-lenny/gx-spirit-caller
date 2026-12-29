@@ -6,7 +6,7 @@ extern void Ov002_ShowPrompt(int player, int text);
 extern void Ov002_StartSlotSelection(int player, int selectionCard, int filter);
 extern int Ov002_IsTargetPicked(void);
 extern int Ov002_EffectFitsUnmarkedSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_StartScreenCommand(int command, int args, int c, int d);
+#include "game/ov002_screen_command.h"
 extern int Ov002_TributeOwnSlots(int player, int mask);
 
 /* The player picks monsters to Tribute, at most as many as the opponent has deck cards.

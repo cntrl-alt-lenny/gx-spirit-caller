@@ -1,7 +1,7 @@
 #ifndef GAME_DIGEST_CALLBACKS_H
 #define GAME_DIGEST_CALLBACKS_H
 
-#include "game/digest_state.h"
+#include "digest_state.h"
 
 typedef struct DigestCallbacks {
     int f0;

@@ -1,10 +1,4 @@
-typedef struct {
-    short v[12];
-} Big;
-
-typedef struct {
-    unsigned short v[4];
-} Small;
+#include "../game/script_lights.h"
 
 typedef struct {
     short a, b, c;
@@ -12,13 +6,11 @@ typedef struct {
 
 #include "../game/script_objects.h"
 
-extern Big gDefaultLightDirections;
-extern Small gScriptLightColours;
 extern void VEC_Fx16Normalize(short *a, short *out);
 
 int Script_ResetLights(ScriptLightSet *o) {
-    Big big = gDefaultLightDirections;
-    Small small = gScriptLightColours;
+    LightDirections big = gDefaultLightDirections;
+    LightColours small = gScriptLightColours;
     int i;
     short *dst;
     short *src;

@@ -14,7 +14,7 @@ extern int Ov002_FindInHand(int player, u32 copy);
 extern void Ov002_RemoveCardAt(int player, int kind, int extra);
 extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
 extern void Ov002_WriteSlotFlag(int player, int slot, int bit, int enabled);
-extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
+#include "../game/ov002_screen_command.h"
 extern int Ov002_IsScreenCommandBusy(int screen);
 static inline u16 pair(int lo, int hi) {
     return (unsigned char)lo | ((unsigned char)hi << 8);

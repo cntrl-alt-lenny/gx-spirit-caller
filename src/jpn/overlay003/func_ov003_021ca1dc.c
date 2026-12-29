@@ -160,7 +160,7 @@ extern char gOv003_PathWlIcons[];
         load.y = TITLE_Y; \
         GraphicsLoad_Run(&load); \
     } else { \
-        Task_Invoke(load.file); \
+        Memory_Free(load.file); \
         GraphicsLoad_Init(&load); \
         load.file = File_Load(gOv003_PathTuyosaBar, 4, 0); \
         load.layer = bgLayer; \
@@ -172,7 +172,7 @@ extern char gOv003_PathWlIcons[];
         load.y = TITLE_Y; \
         GraphicsLoad_Run(&load); \
     } \
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
 
 #define LOAD_BACKGROUND(path, bgLayer) \
     GraphicsLoad_Init(&load); \
@@ -181,7 +181,7 @@ extern char gOv003_PathWlIcons[];
     load.tileOffset = 0x180; \
     load.paletteOffset = 0x60; \
     GraphicsLoad_Run(&load); \
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
 
 /* The blinds: the screen is black at first. */
 #define LOAD_BLINDS(bgLayer, screen) \
@@ -192,7 +192,7 @@ extern char gOv003_PathWlIcons[];
     load.paletteOffset = 0x40; \
     load.map = -1; \
     GraphicsLoad_Run(&load); \
-    Task_Invoke(load.file); \
+    Memory_Free(load.file); \
     { \
         u16 *map = (u16 *)(screen); \
         int i; \
@@ -348,7 +348,7 @@ int Ov003_LoadGraphics(Janken *janken) {
     GraphicsLoad_Run(&load);
     load.layer = LAYER_DB_OBJ;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
 
     /* The figures and the texts start off the screen. Window 0 hides the sprites that would come
      * back on the other side. */

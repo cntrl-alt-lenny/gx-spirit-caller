@@ -4,9 +4,9 @@ void SpriteSet_Free(AnimationBank *animations, CellAnimation **sprites, void **l
     int i;
 
     for (i = 0; i < animations->count; i++) {
-        Task_InvokeLocked(sprites[i]);
+        Memory_FreeBlock(sprites[i]);
     }
     for (i = 0; i < 2; i++) {
-        Task_InvokeLocked(loaded[i]);
+        Memory_FreeBlock(loaded[i]);
     }
 }

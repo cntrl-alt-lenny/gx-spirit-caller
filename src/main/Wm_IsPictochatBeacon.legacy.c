@@ -17,7 +17,7 @@ typedef struct {
 
 #include "game/wm_parent_info.h"
 
-extern void func_02094688(const void *src, void *dst, unsigned int size);
+extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
 
 static inline int hasSecondMark(const Header *header) { return header->mark == 0xbd8a; }
 
@@ -30,7 +30,7 @@ int Wm_IsPictochatBeacon(ParentInfo *beacon) {
     if (beacon->gameInfoLength == 0) {
         return 0;
     }
-    func_02094688(beacon->data, &header, sizeof(header));
+    MI_CpuCopyBytes(beacon->data, &header, sizeof(header));
     DC_StoreRange(&header, sizeof(header));
     if (beacon->gameId == 0 && (header.mark == 0x2348 || hasSecondMark(&header)) &&
         header.version == 4) {

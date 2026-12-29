@@ -7,6 +7,6 @@ void MonsterPicture_FreeIndex(void) {
     if (entries == 0) {
         return;
     }
-    Task_InvokeLocked(entries);
+    Memory_FreeBlock(entries);
     gCardData.pictures->entries = 0;
 }

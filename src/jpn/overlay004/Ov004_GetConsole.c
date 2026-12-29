@@ -1,10 +1,10 @@
 #include "../game/ov004_core.h"
 
-#define LETS_OTHERS_IN 1                    /* FoundConsole.flags */
+#define LETS_OTHERS_IN 1                    /* ParentInfo.flags */
 
 /* Fills a row of the list. Returns 0 if there is no such console. */
 int Ov004_GetConsole(int index, ListRow *row) {
-    FoundConsole *console = Wireless_GetParent(index);
+    ParentInfo *console = Wireless_GetParent(index);
 
     if (console != 0) {
         if (row != 0) {

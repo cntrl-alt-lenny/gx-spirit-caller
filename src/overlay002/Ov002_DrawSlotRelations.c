@@ -1,3 +1,4 @@
+#include "game/ov002_oam.h"
 struct Ov002BoardEntries;
 #include "game/ov002_markers.h"
 #include <nnsys/g2d.h>
@@ -7,7 +8,6 @@ typedef unsigned int u32;
 typedef struct { int x, y; } Point;
 typedef struct { u32 attr; u16 tile; u16 pad; Point pos; } Sprite;
 extern struct { char pad[0x38]; u32 flags; } gSharedState;
-extern char gOv002_BoardOamManager[];
 extern void Ov002_BuildSlotRelations(int player, int slot, u16 *out);
 extern void Ov002_GetBoardPosition(Point *out, struct Ov002BoardEntries *board, int player, int area, int index);
 
@@ -43,7 +43,7 @@ void Ov002_DrawSlotRelations(Ov002BoardMarkers *self) {
                 sprite.attr = (((pos.x - 8) & 0x1ff) << 16) | (((pos.y - 8) & 0xff) | 0x40002000);
                 sprite.tile = (tile / 128) | 0x1400;
                 sprite.pos.y = pos.y;
-                NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &sprite, 1);
+                NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, &sprite, 1);
             }
         }
         row += sizeof(self->relations[0]);

@@ -46,7 +46,7 @@ int Ov002_UpdateTurnCounterEffect(Ov002Animation *self) {
         if (id == FINAL_COUNTDOWN) {
             flags |= 0x400;
         }
-        Ov002_StartSpriteEffect(gOv002_SpriteEffects, 14, flags, &self->position, 0);
+        Ov002_StartSpriteEffect(gOv002_SpriteEffects.slots, 14, flags, &self->position, 0);
         sprintf(self->effects[0].path, gOv002_CardPictureNameFormat, self->cardId);
         gOv002_DuelStatus.visible = 0;
         self->outsideBoard = !onBoard;
@@ -55,7 +55,7 @@ int Ov002_UpdateTurnCounterEffect(Ov002Animation *self) {
         break;
     }
     case 1: {
-        Ov002SpriteEffect *p = gOv002_SpriteEffects;
+        Ov002SpriteEffect *p = gOv002_SpriteEffects.slots;
         if (self->cardId == FINAL_COUNTDOWN) {
             if (self->timer == 18) {
                 Sound_PlayEffect(0x5b, -1, 0, 1);

@@ -20,7 +20,7 @@ typedef struct {
 extern int GraphicsLoad_Init(Obj *o);
 extern int GraphicsLoad_Run(Obj *o);
 extern void *File_Load(void *name, int heap, int flags);
-extern void Task_Invoke(void *p);
+extern void Memory_Free(void *p);
 typedef struct { unsigned short id; char pad[0x32]; } Entry;
 extern Entry data_ov008_021b2670[];
 typedef struct { char pad[0x34]; int mode; } State;
@@ -42,6 +42,6 @@ void Ov008_LoadSmallPackPicture(int index, int slot) {
     obj.enabled = 1;
     obj.priority = 7;
     GraphicsLoad_Run(&obj);
-    Task_Invoke(obj.task);
+    Memory_Free(obj.task);
 }
 

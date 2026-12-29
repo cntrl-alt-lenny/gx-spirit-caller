@@ -17,9 +17,9 @@ typedef struct {
 extern IrqCallbackInfo gOsiDmaTimerCallbacks[8];
 
 /* The interrupts that have come, one bit each, for OS_WaitIrq. Near the end of the fast data memory
- * (DTCM), which starts at data_027e0000. */
-extern unsigned char data_027e0000[];
-#define IRQ_CHECK_FLAGS (*(unsigned int *)((unsigned int)data_027e0000 + 0x3ff8))
+ * (DTCM), which starts at gDtcmStart. */
+extern unsigned char gDtcmStart[];
+#define IRQ_CHECK_FLAGS (*(unsigned int *)((unsigned int)gDtcmStart + 0x3ff8))
 
 extern void OSi_EnterTimerCallback(unsigned long timer, IrqCallback callback, void *arg);
 extern void OSi_EnterDmaCallback(int channel, IrqCallback callback, void *arg);

@@ -4,7 +4,7 @@
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .extern data_027e0000
+        .extern gDtcmStart
         .global OS_SetIrqStackChecker
         .arm
 OS_SetIrqStackChecker:
@@ -17,7 +17,7 @@ OS_SetIrqStackChecker:
     add r0, ip, #0x3f80
     str r2, [r0, -r1]
     bx lr
-_LIT0: .word data_027e0000
+_LIT0: .word gDtcmStart
 _LIT1: .word 0xfddb597d
 _LIT2: .word 0x7bf9dd5b
 _LIT3: .word 0x00000400

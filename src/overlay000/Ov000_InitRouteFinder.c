@@ -8,15 +8,15 @@ void Ov000_InitRouteFinder(RouteFinder *finder) {
     int i;
 
     Fill32(0, finder, sizeof(*finder));
-    finder->buckets = Task_PostLocked(ROUTE_BUCKETS * sizeof(RouteBucket), 4, 0);
+    finder->buckets = Memory_AllocForGroup(ROUTE_BUCKETS * sizeof(RouteBucket), 4, 0);
     Fill32(0, finder->buckets, ROUTE_BUCKETS * sizeof(RouteBucket));
     for (i = 0; i < ROUTE_BUCKETS; i++) {
         bucket = &finder->buckets[i];
         if (bucket->nodes) {
-            Task_InvokeLocked(bucket->nodes);
+            Memory_FreeBlock(bucket->nodes);
             bucket->nodes = 0;
         }
-        bucket->nodes = Task_PostLocked(8 * sizeof(u16), 4, 0);
+        bucket->nodes = Memory_AllocForGroup(8 * sizeof(u16), 4, 0);
         bucket->capacity = 8;
         bucket->count = 0;
         if (bucket->nodes) {

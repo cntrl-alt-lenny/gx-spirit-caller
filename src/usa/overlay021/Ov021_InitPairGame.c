@@ -22,7 +22,7 @@ int Ov021_InitPairGame(PairGame *game) {
     game->row = 0;
     game->score = 0;
     game->seed = (u16)gSharedState.frame;
-    game->cardList = Task_PostLocked(CARD_LIST_SIZE * sizeof(int), 4, 0);
+    game->cardList = Memory_AllocForGroup(CARD_LIST_SIZE * sizeof(int), 4, 0);
     limit = gCardTableLength - 1;
     i = 0;
     game->cardListCount = 0;

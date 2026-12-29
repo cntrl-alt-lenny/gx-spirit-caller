@@ -5,7 +5,7 @@ void Ov000_FreePath(CurvePath *path) {
         return;
     }
     if (path->points != 0) {
-        Task_InvokeLocked(path->points);
+        Memory_FreeBlock(path->points);
     }
-    Task_InvokeLocked(path);
+    Memory_FreeBlock(path);
 }

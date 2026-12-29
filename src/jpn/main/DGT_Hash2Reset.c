@@ -1,4 +1,4 @@
-#include "game/digest_state.h"
+#include "../game/digest_state.h"
 
 void DGT_Hash2Reset(Sha1Ctx *ctx) {
     ctx->h[0] = 0x67452301;

@@ -2,7 +2,7 @@ struct Ov002ButtonPanel;
 #include "../game/scene2d.h"
 #include "../game/ov002_markers.h"
 #include "../game/ov002_view.h"
-#include "game/ov002_card_info.h"
+#include "../game/ov002_card_info.h"
 #include "../game/ov002_dialog.h"
 #include "../game/ov002_turn.h"
 

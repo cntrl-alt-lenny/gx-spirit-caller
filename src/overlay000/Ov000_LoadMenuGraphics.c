@@ -28,13 +28,13 @@ void Ov000_LoadMenuGraphics(int size) {
     load.paletteBytes = PALETTE_SIZE;
     load.paletteOffset = 12 * PALETTE_SIZE;
     GraphicsLoad_Run(&load);
-    Task_InvokeLocked(load.file);
+    Memory_FreeBlock(load.file);
 
     gOv000_Story.window.size = size;
     label = &gOv000_Story_WindowLabel;
     Ov000_InitLabel(label, 32, 2, 0x1d400, ENGINE_MAIN, 0, 16, 14, 10, 5);
     Ov000_SetLabelPosition(label, gOv000_LabelPosition);
-    GX_LoadOBJPltt(data_020b4748, 14 * PALETTE_SIZE, PALETTE_SIZE);
+    GX_LoadOBJPltt(gStoryMenuWindowPalette, 14 * PALETTE_SIZE, PALETTE_SIZE);
 
     files = gOv000_ButtonFiles;
     Sprite_DoNothing();

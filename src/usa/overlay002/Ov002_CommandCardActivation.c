@@ -4,7 +4,7 @@ extern unsigned int Ov002_FindCard(unsigned int copy);
 extern void Ov002_MoveGraveCopyToEnd(int player, int copy);
 extern void Ov002_MoveRemovedCopyToEnd(int player, u16 copy);
 extern int Ov002_GetRawCardIdAt(int player, int area, int index);
-extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
+#include "../game/ov002_screen_command.h"
 extern int Ov002_IsScreenCommandBusy(int screen);
 
 void Ov002_CommandCardActivation(void) {

@@ -2,7 +2,7 @@ extern unsigned char gDhcpSendBuffer[];
 extern unsigned int gDhcpRequestedIpAddress;
 extern unsigned char *dhcp_setcommon(unsigned char *buffer, int messageType, unsigned int *transactionId);
 extern int pad_mem(int value, unsigned minimum, int dst, unsigned used);
-extern unsigned int CPS_SocWrite(int data, int size);
+extern unsigned int CPS_SocWrite(unsigned char *data, int size);
 
 int dhcp_send_discover(void) {
     unsigned char *buf = gDhcpSendBuffer;
@@ -19,7 +19,7 @@ int dhcp_send_discover(void) {
         p += 6;
     }
     *p = 0xff;
-    CPS_SocWrite((int)buf,
+    CPS_SocWrite(buf,
                  pad_mem(0, 0x12c, (int)(p + 1), (unsigned)((p + 1) - buf)) - (int)buf);
     return transactionId;
 }

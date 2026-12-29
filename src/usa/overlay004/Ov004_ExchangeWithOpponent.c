@@ -31,7 +31,7 @@ void Ov004_ExchangeWithOpponent(WifiTask *task) {
         gSharedState.firstPlayer = FIRST_PLAYER_WINNER;
         gSharedState_NameLanguages[me] = gSave.nameLanguage;
         strcpy(gSharedState_PlayerNames[me], gSave_Name);
-        Duel_SetDeck(me, data_0210596c);
+        Duel_SetDeck(me, &gSave_NamedDeck);
         if (Dwc_GetLocalPlayerId() != 0) {
             Ov004_SendPlayerDataWifi(PACKET_PLAYER);
         }

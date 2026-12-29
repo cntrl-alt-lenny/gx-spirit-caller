@@ -25,7 +25,7 @@ int Ov002_UpdateRevealEffect(Ov002Animation *self) {
         Ov002BoardLocation selection = self->selected;
         Ov002BoardCard *entry = Ov002_FetchBoardCardEntry(&gOv002_BoardView.entries, selection.player,
                 selection.area, selection.index);
-        Ov002_StartSpriteEffect(gOv002_SpriteEffects, 0x4b, 0, &self->position, 0);
+        Ov002_StartSpriteEffect(gOv002_SpriteEffects.slots, 0x4b, 0, &self->position, 0);
         {
             char *dest = self->effects[3].path;
             int shownId;
@@ -44,7 +44,7 @@ int Ov002_UpdateRevealEffect(Ov002Animation *self) {
         break;
     }
     case 1: {
-        Ov002SpriteEffect *p = gOv002_SpriteEffects;
+        Ov002SpriteEffect *p = gOv002_SpriteEffects.slots;
         if (self->timer == 33) {
             Sound_PlayEffect(0x33, -1, 0, 1);
         }

@@ -43,15 +43,7 @@ enum {
     ROW_FREE,
     ROW_FIRST_CARD = 4000           /* from here on: a card that somebody gives away */
 };
-typedef struct {
-    u32 kind;                       /* ROW_... or the number of a card */
-    union {
-        u32 looks;                  /* LOOKS_... */
-        struct { s8 language; s8 unk1; u8 name[2]; } oldGame;   /* the name goes on in the next */
-    };
-    s8 language;
-    struct { u8 text[0x15]; } name;
-} ListRow;                          /* 0x20 bytes */
+#include "game/wireless_parent.h"
 #define LIST_ROWS 5                 /* kept in memory: the rows on the screen */
 #define MAX_ROWS 32
 #define ROW_HEIGHT 48
@@ -368,12 +360,6 @@ typedef struct {
 enum {
     WIRELESS_OFF, WIRELESS_IDLE, WIRELESS_LOOKING = 3, WIRELESS_WAITING, WIRELESS_JOINED
 };
-typedef struct {
-    char unk00[0x4b];
-    u8 flags;                       /* 1: it lets others in */
-    char unk4c[4];
-    ListRow row;                    /* 0x50: what the console says about itself */
-} FoundConsole;
 extern void Wireless_ClearReceived(void);                /* forgets what has been received */
 extern int Wireless_Receive(int channel, u16 *out);        /* receives; 0: nothing there */
 extern int Wireless_Send(int channel, void *buffer, int size);  /* sends */
@@ -385,7 +371,7 @@ extern int Wireless_GetActivity(void);                 /* LINK_... */
 extern void Wireless_SetActivity(int value);            /* sets it */
 extern int Wireless_HasActivity(void);                 /* is it above 0? */
 extern void Wireless_StartSearch(void);                /* looks for consoles */
-extern FoundConsole *Wireless_GetParent(int index);
+extern ParentInfo *Wireless_GetParent(int index);
 extern int Wireless_CountParents(void);                 /* how many there are */
 extern void Wireless_JoinParent(int index);           /* joins one */
 extern void Wireless_BecomeParent(void);                /* waits for others */
@@ -422,34 +408,20 @@ extern s8 gSharedState_NameLanguages[PLAYERS];               /* the language of 
 extern char gSharedState_PlayerNames[PLAYERS][26];       /* names */
 extern char gSharedState_Player1Name[26];                  /* gSharedState_PlayerNames[1] */
 extern int gDuelPlayerControls[PLAYERS];              /* 0 here, 2 on the other console */
-typedef struct {
-    u32 count;
-    u32 extraCount;
-    u32 sideCount;
-    u16 cards[80];
-    u16 extraCards[15];
-    u16 sideCards[1];
-    char unkCC[0x3c];
-} Deck;                                         /* 0x108 bytes */
-extern Deck gDuelDecks[PLAYERS];
+#include "game/deck_cards.h"
+extern DeckCards gDuelDecks[PLAYERS];
 struct NamedDeck;
 /* The deck in a link packet starts two bytes in, without word alignment. */
 extern void Duel_SetDeck(int player, const void *source);   /* a deck for the duel */
 extern void Duel_GetDeck(int player, void *destination);
-extern int Recipe_Load(int group, int index, char *recipe);   
+extern int Recipe_Load(int group, int index, struct NamedDeck *recipe);
 
 /* Parts of the saved game that the code reaches by their own addresses. The one without
  * a size gives the order of loads that the original has. */
 extern char gSave_Name[];                    /* gSave.name */
-extern u8 data_0210596c[];                      /* .deckNameLanguage and the deck behind it */
 extern char gSave_DeckName[];                    /* .deckName */
-extern Deck data_02105988;                      /* the deck */
-extern struct {
-    char pad00[0x52];
-    u16 level;                                  /* gSave.level */
-    u32 experience;
-    u16 wifiLevel;
-} data_0210586c[];
+extern DeckCards gSave_DeckCards;                      /* the deck */
+#include "save_player.h"
 typedef struct DwcUserData WifiUserRecord;
 #include "../game/saved_user.h"
 /* Where scenes leave results for others, at the end of gSharedState. */
@@ -468,6 +440,7 @@ extern int DWC_IsEqualFriendData(const void *left, const void *right);
 extern char *Card_GetName(int id);           /* its name */
 extern int Card_GetDeckLimit(int id);             /* how many a deck may have */
 /* Both console and friend selection use the full return register. */
+/* A byte result changes the comparison in both choice handlers. */
 extern int Card_GetOwnedCount(int id);             /* how many the player has */
 #define MAX_COPIES 3
 extern void Card_Give(int id, int count); /* gives it to the player */
@@ -540,6 +513,27 @@ extern void Ov004_DrawPanelText(int x, int y, int index);
 
 /* A cursor is four corners: the same sprite with other flips. */
 typedef struct { u32 attr01[4]; } CursorFlips;
+
+typedef struct {
+    SpriteFiles endings;
+    u32 unk10;
+} SpriteEndingTable;
+
+typedef struct {
+    CursorFlips flips;
+    u32 unk10;
+} SearchCursorTable;
+
+typedef struct {
+    CursorFlips flips;
+    u32 unk10, unk14;
+} ConsolesCursorTable;
+
+typedef struct {
+    unsigned long long powers[12];
+    u32 unk60;
+} FriendCodeTable;
+extern const FriendCodeTable gOv004_FriendCodeDigits;
 #define CURSOR_TILE 0x18
 
 /* Pictures of the lists. A row has a sprite with 64 by 64 pixels for the head. */

@@ -16,7 +16,7 @@ typedef struct {
 } MultibyteState;
 
 extern MultibyteFunctions gNoconvMultibyteFuncs;
-extern MultibyteState data_02102958;
+extern MultibyteState gMultibyteState;
 extern int __mbtowc_noconv(unsigned short *out, const char *src, unsigned int length);
 extern int __wctomb_noconv(char *out, int value);
 extern int wctomb(char *out, int value);

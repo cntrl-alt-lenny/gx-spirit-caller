@@ -1,14 +1,14 @@
 #include "game/script_commands.h"
 
-extern ScriptMeshData data_020e5bb0[];
-extern u32 data_020e5ea0[];
+extern ScriptMeshData gDuelEffectSubMeshes[];
+extern u32 gDuelEffectSubMeshUpdateCommands[];
 
 #define DUEL_QUAD(start, n) { \
         SC_SET(32, 0), \
         SC_SET(34, 46 + (n)), \
         SC_WAIT_UNTIL(OPERAND_NUMBER, SC_BITS_SET, 32, 0x1), \
-        SC_SET_MESH_AT(OPERAND_NUMBER, 0, data_020e5bb0, 4096 * (n), 0), \
-        SC_CALL(data_020e5ea0), \
+        SC_SET_MESH_AT(OPERAND_NUMBER, 0, gDuelEffectSubMeshes, 4096 * (n), 0), \
+        SC_CALL(gDuelEffectSubMeshUpdateCommands), \
         SC_JUMP(start), \
 }
 

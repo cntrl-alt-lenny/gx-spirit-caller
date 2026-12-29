@@ -1,46 +1,21 @@
-typedef struct Node_0200fb18 Node_0200fb18;
-struct Node_0200fb18 {
-    Node_0200fb18 *next;
-    Node_0200fb18 *prev;
-    int value;
-    unsigned int used : 1;
-    unsigned int locked : 1;
-    unsigned int skip : 1;
-    unsigned int rest : 29;
-};
+#include "../game/object3d.h"
 
-typedef struct {
-    signed char type;
-    char pad[7];
-    int value;
-} Query_0200fb18;
-
-typedef struct {
-    char pad[0x1900];
-    Node_0200fb18 *buckets[3];
-    Node_0200fb18 *special;
-    Node_0200fb18 *palettes;
-    unsigned int count;
-} Table_0200fb18;
-
-extern Table_0200fb18 gTextureVram;
-
-Node_0200fb18 *TextureVram_FindReusableTexture(Query_0200fb18 *query) {
-    Table_0200fb18 *table = &gTextureVram;
-    Node_0200fb18 *node;
+VramBlock *TextureVram_FindReusableTexture(ModelTexture *query) {
+    TextureVram *table = &gTextureVram;
+    VramBlock *node;
     unsigned int i;
 
     /* Type 5 textures have their own list outside the address ranges. */
-    if (query->type == 5) {
-        for (node = table->special; node != 0; node = node->next) {
-            if (node->skip == 0 && node->value == query->value) {
+    if (query->format == TEXTURE_FORMAT_COMPRESSED) {
+        for (node = table->compressed; node != 0; node = node->next) {
+            if (node->notShared == 0 && node->source == query->pixels) {
                 return node;
             }
         }
     } else {
-        for (i = 0; i < table->count; i++) {
-            for (node = table->buckets[i]; node != 0; node = node->next) {
-                if (node->skip == 0 && node->value == query->value) {
+        for (i = 0; i < table->rangeCount; i++) {
+            for (node = table->textures[i]; node != 0; node = node->next) {
+                if (node->notShared == 0 && node->source == query->pixels) {
                     return node;
                 }
             }

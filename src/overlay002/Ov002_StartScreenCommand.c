@@ -1,3 +1,4 @@
+#include "game/ov002_card_info.h"
 #include "game/ov002_turn.h"
 #include "game/ov002_command.h"
 #include "game/ov002_battle.h"
@@ -27,7 +28,6 @@ extern Ov002PileView gOv002_PileViews[][4];
 extern char gOv002_HandViews[];
 #define HAND_VIEW(i) ((Ov002HandView *)(gOv002_HandViews + (i) * sizeof(Ov002HandView)))
 extern Ov002BoardView gOv002_BoardView;
-extern struct { char pad0[0x20]; int dirty; } gOv002_CardInfo;
 extern struct {
     char pad0[0x90];
     Ov002BoardLocation cursor;  /* gOv002_BoardView.cursor */

@@ -25,7 +25,7 @@ int Ov002_UpdateDestinyBoardEffect(Ov002Animation *self) {
         if (self->timer < 45) {
             break;
         }
-        Ov002SpriteEffect *array = gOv002_SpriteEffects;
+        Ov002SpriteEffect *array = gOv002_SpriteEffects.slots;
         void *obj;
         void *value;
         int id;
@@ -42,7 +42,7 @@ int Ov002_UpdateDestinyBoardEffect(Ov002Animation *self) {
         break;
     }
     case 2: {
-        Ov002SpriteEffect *p = gOv002_SpriteEffects;
+        Ov002SpriteEffect *p = gOv002_SpriteEffects.slots;
         if (self->argument == 5) {
             if (self->timer == 9 || self->timer == 24 || self->timer == 39 || self->timer == 54 ||
                     self->timer == 69) {

@@ -187,7 +187,7 @@ int Ov017_OpenList(ChoiceList *list, int kind) {
     load.y = 1;
     Os_WaitForVBlank();
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
 
     /* A bar for each row. */
     GraphicsLoad_Init(&load);
@@ -210,7 +210,7 @@ int Ov017_OpenList(ChoiceList *list, int kind) {
             GraphicsLoad_Run(&load);
         }
     }
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
     {
         u32 planes = (REG_DB_DISPCNT & PLANES_MASK) >> 8;
 

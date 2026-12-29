@@ -4,16 +4,16 @@
 void Mb_StartGameInfoFragments(void) {
     MbGameInfo *info;
 
-    if (data_021a9770.state != MB_INFO_SELECTED) {
+    if (gMbGameInfoSendStatus.state != MB_INFO_SELECTED) {
         return;
     }
-    info = data_021a9770.current;
+    info = gMbGameInfoSendStatus.current;
     if (info->hasNoPicture == 0) {
-        data_021a9770.fragmentCount = MB_FRAGMENTS_WITH_PICTURE;
-        data_021a9770.cursor = info->colours;
+        gMbGameInfoSendStatus.fragmentCount = MB_FRAGMENTS_WITH_PICTURE;
+        gMbGameInfoSendStatus.cursor = info->colours;
     } else {
-        data_021a9770.fragmentCount = MB_FRAGMENTS_WITHOUT_PICTURE;
-        data_021a9770.cursor = (unsigned char *)&info->owner;
+        gMbGameInfoSendStatus.fragmentCount = MB_FRAGMENTS_WITHOUT_PICTURE;
+        gMbGameInfoSendStatus.cursor = (unsigned char *)&info->owner;
     }
-    data_021a9770.state = MB_INFO_FRAGMENTS;
+    gMbGameInfoSendStatus.state = MB_INFO_FRAGMENTS;
 }

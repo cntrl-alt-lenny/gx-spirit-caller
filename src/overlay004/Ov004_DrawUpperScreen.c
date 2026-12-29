@@ -139,7 +139,7 @@ void Ov004_OpenUpperScreen(void) {
     icons.useExtendedPalette = 1;
     icons.paletteOffset = 0;
     GraphicsLoad_Run(&icons);
-    Task_Invoke(icons.file);
+    Memory_Free(icons.file);
     REG_BG3CNT = (REG_BG3CNT & ~BGCNT_PRIORITY) | 3;
     REG_BG3OFS = 0;
     REG_BG3CNT = (REG_BG3CNT & BGCNT_KEEP) | BG_256_COLOURS | BG_TILES(1) | BG_MAP(6);
@@ -158,7 +158,7 @@ void Ov004_OpenUpperScreen(void) {
         load.useExtendedPalette = 1;
         load.paletteOffset = 0;
         GraphicsLoad_Run(&load);
-        Task_Invoke(load.file);
+        Memory_Free(load.file);
         GraphicsLoad_Init(&load);
         load.file = File_Load(gOv004_PathAnimeWifi2, 4, 0);
         load.layer = LAYER_BG2;
@@ -168,7 +168,7 @@ void Ov004_OpenUpperScreen(void) {
         load.useExtendedPalette = 1;
         load.paletteOffset = 0;
         GraphicsLoad_Run(&load);
-        Task_Invoke(load.file);
+        Memory_Free(load.file);
         GraphicsLoad_Init(&load);
         load.file = File_Load(gOv004_PathAnimeWifi1, 4, 0);
         load.layer = LAYER_BG2;
@@ -178,7 +178,7 @@ void Ov004_OpenUpperScreen(void) {
         load.useExtendedPalette = 1;
         load.paletteOffset = 0x200;
         GraphicsLoad_Run(&load);
-        Task_Invoke(load.file);
+        Memory_Free(load.file);
         GraphicsLoad_Init(&load);
         load.file = File_Load(gOv004_PathAnimeWifi3, 4, 0);
         load.layer = LAYER_BG2;
@@ -188,7 +188,7 @@ void Ov004_OpenUpperScreen(void) {
         load.useExtendedPalette = 1;
         load.paletteOffset = 0x400;
         GraphicsLoad_Run(&load);
-        Task_Invoke(load.file);
+        Memory_Free(load.file);
     } else {
         GraphicsLoad_Init(&load);
         load.file = File_Load(gOv004_PathBgUeMusen, 4, 0);
@@ -199,7 +199,7 @@ void Ov004_OpenUpperScreen(void) {
         load.useExtendedPalette = 1;
         load.paletteOffset = 0;
         GraphicsLoad_Run(&load);
-        Task_Invoke(load.file);
+        Memory_Free(load.file);
         GraphicsLoad_Init(&load);
         load.file = File_Load(gOv004_PathAnimeMusen1, 4, 0);
         load.layer = LAYER_BG2;
@@ -209,7 +209,7 @@ void Ov004_OpenUpperScreen(void) {
         load.useExtendedPalette = 1;
         load.paletteOffset = 0;
         GraphicsLoad_Run(&load);
-        Task_Invoke(load.file);
+        Memory_Free(load.file);
         GraphicsLoad_Init(&load);
         load.file = File_Load(gOv004_PathAnimeMusen2, 4, 0);
         load.layer = LAYER_BG2;
@@ -219,7 +219,7 @@ void Ov004_OpenUpperScreen(void) {
         load.useExtendedPalette = 1;
         load.paletteOffset = 0x200;
         GraphicsLoad_Run(&load);
-        Task_Invoke(load.file);
+        Memory_Free(load.file);
     }
     REG_BG1CNT = (REG_BG1CNT & ~BGCNT_PRIORITY) | 3;
     REG_BG1OFS = 0;
@@ -347,7 +347,7 @@ int Ov004_ChooseFirstScreen(void) {
                 u32 count;
                 int player;
                 u32 i;
-                Deck *deck = gDuelDecks;
+                DeckCards *deck = gDuelDecks;
 
                 for (player = 0; player < PLAYERS; player++) {
                     count = deck->count;
@@ -485,7 +485,7 @@ int Ov004_EndWirelessScene(void) {
     ConnectScene *scene = &gOv004_Scene;
     int player;
     u32 i;
-    Deck *deck;
+    DeckCards *deck;
 
     G2x_SetPlaneBrightness(&REG_BLDCNT, WINDOW_0_MASK, -16);
     G2x_SetPlaneBrightness(&REG_DB_BLDCNT, WINDOW_0_MASK, -16);

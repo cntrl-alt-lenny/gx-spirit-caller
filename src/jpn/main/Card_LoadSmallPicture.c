@@ -29,7 +29,7 @@ void *Card_LoadSmallPicture(int id) {
     size = index > 0 ? SMALL_PICTURE_SIZE : FIRST_PICTURE_SIZE;
     FS_InitFile(&file);
     FS_OpenFile(&file, gCardSmallPicturesPath);
-    picture = Task_PostLocked(size, 4, 0);
+    picture = Memory_AllocForGroup(size, 4, 0);
     FS_SeekFile(&file, offset + base, 0);
     File_Read(&file, picture, size);
     FS_CloseFile(&file);

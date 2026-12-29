@@ -36,7 +36,7 @@ void Ov002_InitDuelBanners(Ov002Banner *banner) {
     first.file = task;
     first.paletteOffset = 0x200;
     GraphicsLoad_Run(&first);
-    Task_Invoke(first.file);
+    Memory_Free(first.file);
     task = File_Load(gOv002_DuelBannerSpritesPath, 4, 0);
     GraphicsLoad_Init(&second);
     /* second.layer = LAYER_DB_OBJ, with the read before the other stores as in the original. */
@@ -49,5 +49,5 @@ void Ov002_InitDuelBanners(Ov002Banner *banner) {
     second.file = task;
     second.paletteOffset = 0xe00;
     GraphicsLoad_Run(&second);
-    Task_Invoke(second.file);
+    Memory_Free(second.file);
 }

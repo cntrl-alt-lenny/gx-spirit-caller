@@ -18,10 +18,10 @@ void Ov000_BuildRoute(RouteSearch *search, RouteNode *last) {
         count++;
     }
     if (search->route != 0) {
-        Task_InvokeLocked(search->route);
+        Memory_FreeBlock(search->route);
         search->route = 0;
     }
-    search->route = Task_PostLocked(count * sizeof(RouteTile), 4, 0);
+    search->route = Memory_AllocForGroup(count * sizeof(RouteTile), 4, 0);
     search->routeCapacity = count;
     search->routeLength = 0;
     if (search->route != 0) {

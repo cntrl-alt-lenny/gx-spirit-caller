@@ -13,8 +13,8 @@ struct Ov002BoardView;
 
 extern char gOv002_FieldBg1PathFormat[], gOv002_FieldLayerBPathFormat[],
         gOv002_TimeBasePathFormat[];
-extern void Task_Invoke(void *block);
-extern void func_02094688(const void *source, void *dest, unsigned int size); /* copies */
+extern void Memory_Free(void *block);
+extern void MI_CpuCopyBytes(const void *source, void *dest, unsigned int size); /* copies */
 extern void Ov002_LoadFieldSpellBackground(struct Ov002BoardView *unusedBoard, int fieldIdOrIndex);
 
 /* Loads the two field layers and the time base sprites of the sub engine. The maps are built in
@@ -48,12 +48,12 @@ void Ov002_LoadDuelField(void *board) {
     bg1.tileOffset = 0x27c0;
     bg1.paletteOffset = 0xa00;
     GraphicsLoad_Run(&bg1);
-    Task_Invoke(bg1.file);
+    Memory_Free(bg1.file);
     if (gSave.duelLayout & 2) {
-        func_02094688(map + 0x40, G2S_GetBG1ScrPtr(), 0x580);
-        func_02094688(mapStart, (char *)G2S_GetBG1ScrPtr() + 0x580, 0x80);
+        MI_CpuCopyBytes(map + 0x40, G2S_GetBG1ScrPtr(), 0x580);
+        MI_CpuCopyBytes(mapStart, (char *)G2S_GetBG1ScrPtr() + 0x580, 0x80);
     } else {
-        func_02094688(mapStart, G2S_GetBG1ScrPtr(), 0x600);
+        MI_CpuCopyBytes(mapStart, G2S_GetBG1ScrPtr(), 0x600);
     }
     REG_DB_BG0OFS = 0;
     REG_DB_BG0CNT = (REG_DB_BG0CNT & ~3) | 3;
@@ -70,15 +70,15 @@ void Ov002_LoadDuelField(void *board) {
     bg0.extendedSlot = 0;
     bg0.paletteOffset = 0xc00;
     GraphicsLoad_Run(&bg0);
-    Task_Invoke(bg0.file);
+    Memory_Free(bg0.file);
     map[0x300] = map[0x301] = map[0x302] = 0;
     layout = gSave.duelLayout;
     if (layout & 2) {
-        func_02094688(map + ((layout % 2) * 3 + 0x40), G2S_GetBG0ScrPtr(), 0x580);
+        MI_CpuCopyBytes(map + ((layout % 2) * 3 + 0x40), G2S_GetBG0ScrPtr(), 0x580);
         layout = gSave.duelLayout;
-        func_02094688(map + (layout % 2) * 3, (char *)G2S_GetBG0ScrPtr() + 0x580, 0x80);
+        MI_CpuCopyBytes(map + (layout % 2) * 3, (char *)G2S_GetBG0ScrPtr() + 0x580, 0x80);
     } else {
-        func_02094688(map + (layout % 2) * 3, G2S_GetBG0ScrPtr(), 0x600);
+        MI_CpuCopyBytes(map + (layout % 2) * 3, G2S_GetBG0ScrPtr(), 0x600);
     }
 
     Ov002_LoadFieldSpellBackground(board, DUEL.fieldSpell);
@@ -92,5 +92,5 @@ void Ov002_LoadDuelField(void *board) {
     sprites.tileOffset = 0x8780;
     sprites.paletteOffset = 0x180;
     GraphicsLoad_Run(&sprites);
-    Task_Invoke(file);
+    Memory_Free(file);
 }

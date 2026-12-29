@@ -38,10 +38,10 @@ void client_hello_v2(CpsSsl *ssl, u8 *p) {
     challenge = p + (specsLength + 8 + idLength);
     ssl->hasSessionId = 0;
     if (challengeLength >= CPS_SSL_RANDOM_SIZE) {
-        func_02094688(challenge, ssl->clientRandom, CPS_SSL_RANDOM_SIZE);
+        MI_CpuCopyBytes(challenge, ssl->clientRandom, CPS_SSL_RANDOM_SIZE);
     } else {
         MI_CpuFill8(ssl->clientRandom, 0, CPS_SSL_RANDOM_SIZE - challengeLength);
-        func_02094688(challenge, ssl->clientRandom + CPS_SSL_RANDOM_SIZE - challengeLength,
+        MI_CpuCopyBytes(challenge, ssl->clientRandom + CPS_SSL_RANDOM_SIZE - challengeLength,
             challengeLength);
     }
     ssl->state = CPS_SSL_CLIENT_HELLO;

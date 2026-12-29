@@ -5,7 +5,7 @@ typedef struct Pair78 {
 
 extern Pair78 gScriptModelRanges[]; /* [3] */
 extern s16 gObject3dState;
-extern s16 data_02186aee;
+extern s16 gObject3dState_FirstRangeCount;
 
 int Script_SetModelRanges(int *arg) {
     int i;
@@ -21,7 +21,7 @@ int Script_SetModelRanges(int *arg) {
         sum += t;
         if (i == 0) {
             gObject3dState = entry->a; /* fresh ldrsh of .a (=0) */
-            data_02186aee = t;
+            gObject3dState_FirstRangeCount = t;
         }
         entry++;
     }

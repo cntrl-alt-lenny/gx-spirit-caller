@@ -154,6 +154,12 @@ typedef struct AossPacket {
 extern void *(*gOv004_AossMallocFunc)(int size);      /* the caller's functions */
 extern void (*gOv004_AossStepFunc)(int step);
 extern void (*gOv004_AossFreeFunc)(void *p);
+typedef struct {
+    u32 value, multiplier, increment;
+} AossGenerator;
+
+extern int gOv004_AossRandomSeeded;
+extern AossGenerator gOv004_AossRandomContext;
 extern int gOv004_AossEncrypted;                     /* the messages are encrypted */
 extern AossScanList *gOv004_AossScans;
 extern AossScanList *gOv004_AossJoined;           /* the network joined */

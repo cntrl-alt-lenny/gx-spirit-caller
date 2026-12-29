@@ -16,16 +16,8 @@ typedef struct {
     } mantissa;
 } BaseTen;
 
-typedef struct {
-    char text[9];
-} String9;
+#include "../game/float_text.h"
 
-typedef struct {
-    char text[5];
-} String5;
-
-extern const String5 gNanString; /* "NAN(" */
-extern const String9 gStrtoldInfinity; /* "INFINITY" */
 extern int gFloatInfinity; /* the bits of +infinity as a float */
 extern double nan(const char *tag);  /* The definition ignores the NaN text. */
 extern double __dec2num(const BaseTen *decimal);

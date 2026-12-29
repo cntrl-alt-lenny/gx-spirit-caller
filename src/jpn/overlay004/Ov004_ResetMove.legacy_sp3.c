@@ -6,7 +6,7 @@ void Ov004_ResetMove(void) {
     Ov004_SetWhGameId(gOv004_MoveWork->game.gameId);
     gOv004_MoveWork->state = 1;
     gOv004_MoveWork->groupId = WM_GetNextTgid();
-    func_02094688(gOv004_MoveWork->packets, gOv004_MoveWork->myInfo, 0x40);
+    MI_CpuCopyBytes(gOv004_MoveWork->packets, gOv004_MoveWork->myInfo, 0x40);
     gOv004_MoveWork->connected = 0;
     gOv004_MoveWork->retries = 0;
     gOv004_MoveWork->groupId++;

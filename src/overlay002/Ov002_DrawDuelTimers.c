@@ -1,3 +1,4 @@
+#include "game/ov002_oam.h"
 #include "game/scene2d.h"
 #include "game/ov002_view.h"
 #include "game/ov002_turn.h"
@@ -16,7 +17,6 @@ typedef struct {
 
 enum { NO_DIGIT = -1, DIGIT_PICTURES = 0x8980, FIRST_DIGIT_PALETTE = 13 };
 
-extern char gOv002_BoardOamManager[];
 extern int Ov002_IsWaitingForPlayer(int player);
 
 /* In a timed duel, shows the time left for the duel and under it gOv002_DuelScene.clock. The first
@@ -73,7 +73,7 @@ void Ov002_DrawDuelTimers(void *unusedBoard) {
                     ((digits[i] * 128 + DIGIT_PICTURES) / 128);
             sprite.attr01 = ((unsigned)((x + ((i >= 2 ? 1 : 0) << 1)) << 23) >> 7) |
                     ((sprite.attr01 & ~ATTR01_POSITION_MASK) | ATTR01_Y(y));
-            NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &sprite, 1);
+            NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, &sprite, 1);
         }
         x += 5;
     }
@@ -107,7 +107,7 @@ void Ov002_DrawDuelTimers(void *unusedBoard) {
                     ((digits[i] * 128 + DIGIT_PICTURES) / 128);
             sprite.attr01 = ((unsigned)((x + ((i >= 2 ? 1 : 0) << 1)) << 23) >> 7) |
                     ((sprite.attr01 & ~ATTR01_POSITION_MASK) | ATTR01_Y(y));
-            NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &sprite, 1);
+            NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, &sprite, 1);
         }
         x += 5;
     }
@@ -117,5 +117,5 @@ void Ov002_DrawDuelTimers(void *unusedBoard) {
             ((unsigned)(left << 23) >> 7);
     sprite.attr01 = ((sprite.attr01 & ~ATTR01_SIZE_MASK) | ATTR01_32X32) & ~ATTR01_MODE_MASK;
     sprite.attr2 = (sprite.attr2 & ~ATTR2_PALETTE_MASK) | ATTR2_PALETTE(12);
-    NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &sprite, 1);
+    NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, &sprite, 1);
 }

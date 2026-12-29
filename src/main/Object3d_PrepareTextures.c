@@ -3,7 +3,7 @@
 extern VramBlock *TextureVram_FindReusableTexture(ModelTexture *query);
 extern VramBlock *TextureVram_FindReusablePalette(ModelPalette *query);
 extern int TextureVram_AcquireBlock(void *item, VramBlock *node, int kind, int locked, int notShared);
-extern int TextureVram_QueueUpload(void *item, Object3d *arg, int kind, int flag);
+extern int TextureVram_QueueUpload(void *item, Object3d *object, int kind, int useExistingAddress);
 
 int Object3d_PrepareTextures(Object3d *object) {
     int i;

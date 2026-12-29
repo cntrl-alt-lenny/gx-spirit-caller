@@ -346,7 +346,7 @@ src/overlay015/data/gOv015_PathMailIndex.c:
     complete
     .data start:0x021b5ce4 end:0x021b5d30
 
-src/overlay015/bss/data_ov015_bss.s:
+src/overlay015/gOv015_ScrollBarDestructor.c:
     complete
     .bss start:0x021b5d40 end:0x021b5d4c
 
@@ -354,6 +354,6 @@ src/overlay015/gOv015_ScrollBar.c:
     complete
     .bss start:0x021b5d4c end:0x021b5df0
 
-src/overlay015/bss/data_ov015_bss_2.s:
+src/overlay015/gOv015_PaletteProxy.c:
     complete
     .bss start:0x021b5df0 end:0x021b5e28

@@ -2,13 +2,11 @@
 
 typedef unsigned short u16;
 typedef unsigned int u32;
-typedef struct {
-    u16 attr0, attr1, attr2, matrixCoefficient;
-} Entry;
+#include "game/sprite_cell.h"
 
 typedef struct {
     u16 spriteOwner[0x80];
-    Entry attrs[0x80];
+    Sprite attrs[0x80];
     u16 affineOwner[0x20];
 } Bank; /* 0x540 bytes */
 extern Bank gNNS_G2dOamManagerBuffers[];
@@ -37,15 +35,15 @@ static inline int has_space(const OamArea *a, u32 needed) {
     return capacity(a) >= needed ? 1u : 0u;
 }
 
-int NNS_G2dEntryOamManagerOam(OamManager *manager, Entry *entries, int count) {
+int NNS_G2dEntryOamManagerOam(OamManager *manager, const Sprite *entries, int count) {
     if (has_space(&manager->sprites, count)) {
         int i;
-        Entry *dest;
+        Sprite *dest;
         u32 base = manager->index;
 
         base *= 0x540;
         base += (u32)gNNS_G2dOamManagerBuffers;
-        dest = (Entry *)(base + 0x100) + manager->sprites.current;
+        dest = (Sprite *)(base + 0x100) + manager->sprites.current;
         for (i = 0; i < count; i++) {
             dest[i].attr0 = entries->attr0;
             dest[i].attr1 = entries->attr1;

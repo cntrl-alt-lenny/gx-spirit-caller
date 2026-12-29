@@ -7,8 +7,8 @@
 
         .bss
 
-        .global data_021a0df4
-data_021a0df4:
+        .global gNNS_G2dOamManagerBuffers_AffineOwners0
+gNNS_G2dOamManagerBuffers_AffineOwners0:
         .space 0x40
         .global gNNS_G2dOamManagerBuffer1
 gNNS_G2dOamManagerBuffer1:

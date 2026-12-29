@@ -11,8 +11,8 @@ int Ov005_CountShownItems(Tree *tree, int levels) {
     if (!tree->changed) {
         return tree->shownCount;
     }
-    cursors = Task_PostLocked(levels * sizeof(ChildCursor), 4, 0);
-    ids = Task_PostLocked(levels * sizeof(int), 4, 0);
+    cursors = Memory_AllocForGroup(levels * sizeof(ChildCursor), 4, 0);
+    ids = Memory_AllocForGroup(levels * sizeof(int), 4, 0);
     ids[0] = Ov005_GetFirstChild(tree, 0, cursors);
     while (ids[level] != 0 || level > 0) {
         if (Ov005_GetItemState(tree, ids[level], ITEM_SHOWN)) {
@@ -39,7 +39,7 @@ int Ov005_CountShownItems(Tree *tree, int levels) {
     }
     tree->shownCount = count;
     tree->changed = 0;
-    Task_InvokeLocked(ids);
-    Task_InvokeLocked(cursors);
+    Memory_FreeBlock(ids);
+    Memory_FreeBlock(cursors);
     return count;
 }

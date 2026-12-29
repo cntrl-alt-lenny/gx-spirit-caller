@@ -2,11 +2,10 @@
  * the network name, and where they are set by hand the address, the gateway and one of the two name
  * servers. Whether the connection works is not tried. */
 #include "../game/dwc_session.h"
+#include "../game/network_tables.h"
 #include <runtime/string.h>
 
 enum { LAST_STATUS = 2, ADDRESS_BITS = 32 };
-
-extern const char gDwcBmZeroAddress[];      /* the address 0.0.0.0 */
 
 extern int DWC_BACKUPlCheckSsid(const unsigned char *ssid);
 extern int DWC_BACKUPlCheckAddress(const unsigned char *address);

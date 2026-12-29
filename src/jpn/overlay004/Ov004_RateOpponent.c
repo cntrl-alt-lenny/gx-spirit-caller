@@ -15,7 +15,7 @@ int Ov004_RateOpponent(int candidate) {
     int score;
 
     Ov004_GetWifiTask();
-    level = DwcMatch_GetServerInt(candidate, gOv004_KeyGameLevel, 1);
+    level = DwcMatch_GetServerInt(candidate, (const unsigned char *)gOv004_KeyGameLevel, 1);
     if (gOv004_Scene.settings[SEARCH_LEVEL] != 0 && level >= ANY_LEVEL) {
         isAnyLevel = 1;
     } else {

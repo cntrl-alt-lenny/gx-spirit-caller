@@ -13,7 +13,7 @@ extern char gGpiProductIdKey[];    /* \productid\ */
 extern char gGpiGameNameKey[];    /* \gamename\ */
 extern char gGsGameName[];    /* the name of the game for the service */
 extern char gGpiNamespaceIdKey[];    /* \namespaceid\ */
-extern char data_02100478[];    /* \uniquenick\ */
+extern char gGpiLoginUniqueNickKey[];    /* \uniquenick\ */
 extern char gGpiCdKeyEncKey[];    /* \cdkeyenc\ */
 extern char gGpiRequestIdOneField[];    /* \id\1 */
 extern char gGpiRequestFinalTag[];    /* \final\ */
@@ -49,7 +49,7 @@ int Gpi_AppendNewUserRequest(GpConnection **connection, GpLogin *login) {
     Gpi_AppendString(connection, &c->outputBuffer, gGsGameName);
     Gpi_AppendString(connection, &c->outputBuffer, gGpiNamespaceIdKey);
     Gpi_AppendInt(connection, &c->outputBuffer, c->namespaceId);
-    Gpi_AppendString(connection, &c->outputBuffer, data_02100478);
+    Gpi_AppendString(connection, &c->outputBuffer, gGpiLoginUniqueNickKey);
     Gpi_AppendString(connection, &c->outputBuffer, c->uniqueNick);
     if (login->cdKey[0] != 0) {
         unsigned int keyLength;

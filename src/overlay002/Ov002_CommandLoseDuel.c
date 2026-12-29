@@ -5,8 +5,7 @@
 /* The result that Ov002_EndDuelWithPlayerLoss sends. */
 enum { RESULT_PLAYER_LOSS = 11 };
 
-/* The definition takes the last three as one structure; with that the calls here do not match. */
-extern int Ov002_StartScreenCommand(int command, int a, int b, int c);
+#include "game/ov002_screen_command.h"
 extern int Ov002_IsScreenCommandBusy(int screen);
 
 /* COMMAND.a is the reason, RESULT_... It is stored as the result of the other player, who wins. */

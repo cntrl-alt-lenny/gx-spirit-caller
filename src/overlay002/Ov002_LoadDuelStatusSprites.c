@@ -10,7 +10,7 @@ typedef struct { const char *name; int offset; } Entry;
 extern Entry gOv002_DuelStatusPictures[];
 extern char gOv002_DuelStatusSpriteSheetPath[];              /* path of a file with 0x100 bytes per picture */
 extern void *File_Load(const char *path, int alignment, int group);
-extern void Task_Invoke(void *block);
+extern void Memory_Free(void *block);
 struct GraphicsFile;
 extern char *GraphicsFile_GetSpriteTiles(struct GraphicsFile *file);
 extern int Link_GetKind(void);
@@ -36,7 +36,7 @@ void Ov002_LoadDuelStatusSprites(Ov002StatusPanel *unused) {
         load.file = file;
         load.paletteOffset = -(i > 0);      /* palette offset, -1 for no palette */
         GraphicsLoad_Run(&load);
-        Task_Invoke(file);
+        Memory_Free(file);
     }
     hasPicture = 1;
     if (gSharedState.duelType != 1 && gSharedState.duelType != 2) {
@@ -50,6 +50,6 @@ void Ov002_LoadDuelStatusSprites(Ov002StatusPanel *unused) {
             picture = gSharedState.gameNumber;
         }
         GX_LoadOBJ((char *)GraphicsFile_GetSpriteTiles(file) + picture * 0x100, 0x3380, 0x100);
-        Task_Invoke(file);
+        Memory_Free(file);
     }
 }

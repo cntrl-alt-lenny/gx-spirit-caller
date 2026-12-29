@@ -7,18 +7,18 @@
 int rcv_finished(CpsSsl *ssl, u8 *digests) {
     u8 local[CPS_SHA1_SIZE];
 
-    func_02094688(&ssl->handshakeMd5, &ssl->md5, sizeof(CpsMd5));
+    MI_CpuCopyBytes(&ssl->handshakeMd5, &ssl->md5, sizeof(CpsMd5));
     finished_md5((char *)ssl, (char *)local, 1);
-    func_02094688(&ssl->md5, &ssl->handshakeMd5, sizeof(CpsMd5));
+    MI_CpuCopyBytes(&ssl->md5, &ssl->handshakeMd5, sizeof(CpsMd5));
 
     if (memcmp(digests, local, CPS_MD5_SIZE) != 0) {
         ssl->state = CPS_SSL_FAILED;
         return CPS_SSL_FAILED;
     }
 
-    func_02094688(&ssl->handshakeSha1, &ssl->sha1, sizeof(CpsSha1));
+    MI_CpuCopyBytes(&ssl->handshakeSha1, &ssl->sha1, sizeof(CpsSha1));
     finished_sha1(ssl, local, 1);
-    func_02094688(&ssl->sha1, &ssl->handshakeSha1, sizeof(CpsSha1));
+    MI_CpuCopyBytes(&ssl->sha1, &ssl->handshakeSha1, sizeof(CpsSha1));
 
     if (memcmp(digests + CPS_MD5_SIZE, local, CPS_SHA1_SIZE) != 0) {
         ssl->state = CPS_SSL_FAILED;

@@ -7,7 +7,7 @@ struct Mtx22 { int _[4]; };
 extern void MTX_SetScale22_(int *matrix, int a, int b);
 extern void G2x_SetBGyAffine_(u32, const struct Mtx22 *, int, int, int, int);
 extern char gOv002_SubBg2Transform[];
-extern char data_ov002_022d0fe4[];
+extern char gOv002_SubBg3Transform[];
 extern struct { int f0; u32 :3; u32 mode:2; u32 :27; } gSave;
 
 void Ov002_UpdateNextTurnBanner(Ov002Banner *banner) {
@@ -58,5 +58,5 @@ void Ov002_UpdateNextTurnBanner(Ov002Banner *banner) {
         banner->mode = BANNER_NONE;
     }
     G2x_SetBGyAffine_((u32)gOv002_SubBg2Transform, &bg2Matrix, 128, 16, -x, -y);
-    G2x_SetBGyAffine_((u32)data_ov002_022d0fe4, &bg3Matrix, 128, 16, -x, -y);
+    G2x_SetBGyAffine_((u32)gOv002_SubBg3Transform, &bg3Matrix, 128, 16, -x, -y);
 }

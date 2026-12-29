@@ -10,7 +10,7 @@
 #include <nitro/pxi.h>
 
 extern unsigned short *WmGetCommandBuffer4Arm7(void);
-extern void func_02094688(const void *src, void *dst, unsigned int size);
+extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
 
 int WMi_SendCommandDirect(const void *command, int size) {
     unsigned short *result = WmGetCommandBuffer4Arm7();
@@ -20,7 +20,7 @@ int WMi_SendCommandDirect(const void *command, int size) {
         return 8;
     }
 
-    func_02094688(command, result, size);
+    MI_CpuCopyBytes(command, result, size);
     DC_StoreRange(result, size);
     r = PXI_SendWordByFifo(0xa, (int)result, 0);
     OS_SendMessage(&gWmCommandBufferQueue, result, 1);

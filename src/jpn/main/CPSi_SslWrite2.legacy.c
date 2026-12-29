@@ -25,10 +25,10 @@ int CPSi_SslWrite2(u8 *a, u32 n, u8 *b, int m, CpsSocket *conn) {
         }
         first = n >= (u32)chunk ? (u32)chunk : n;
         second = chunk - first;
-        func_02094688(a, buf + 5, first);
+        MI_CpuCopyBytes(a, buf + 5, first);
         a += first;
         n -= first;
-        func_02094688(b, buf + 5 + first, second);
+        MI_CpuCopyBytes(b, buf + 5 + first, second);
         b += second;
         buf[0] = 0x17;
         buf[1] = 3;

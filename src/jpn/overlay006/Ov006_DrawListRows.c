@@ -202,7 +202,7 @@ int Ov006_DrawListRows(ListPage *page) {
                 if (Runtime_GetStringLength(name) > maxChars) {
                     int length = maxChars - 2;
 
-                    func_02094688(name, buffer, length);
+                    MI_CpuCopyBytes(name, buffer, length);
                     name = buffer;
                     name[length] = '.';
                     name[length + 1] = '.';
@@ -225,7 +225,7 @@ int Ov006_DrawListRows(ListPage *page) {
                     /* Without the cast to int the loop has other registers. */
                     do {
                         len--;
-                        func_02094688(name, buffer, len);
+                        MI_CpuCopyBytes(name, buffer, len);
                         *--end = 0;
                     } while (Text_GetWidthWithSpaces((char *)(int)buffer, 12, 5) > maxWidth - 12);
                     name = buffer;
@@ -387,7 +387,7 @@ int Ov006_DrawListRows(ListPage *page) {
         name = Card_GetName(card);
         if (gSave.language == LANGUAGE_JAPANESE) {
             if (Runtime_GetStringLength(name) > 32) {
-                func_02094688(name, relatedBuffer, 30);
+                MI_CpuCopyBytes(name, relatedBuffer, 30);
                 relatedBuffer[30] = '.';
                 relatedBuffer[31] = '.';
                 relatedBuffer[32] = 0;
@@ -404,7 +404,7 @@ int Ov006_DrawListRows(ListPage *page) {
                 len = len >= 34 ? 34 : len;
                 do {
                     len--;
-                    func_02094688(name, relatedBuffer, len);
+                    MI_CpuCopyBytes(name, relatedBuffer, len);
                     relatedBuffer[len] = 0;
                 } while (Text_GetWidthWithSpaces(relatedBuffer, 12, 5) > 180);
                 relatedBuffer[len] = '.';

@@ -11,7 +11,7 @@ extern void Ov002_CopyDuelBytes(void *destination, const void *source, int size)
 extern void Ov002_ClearDuelBytes(void *dst, int size);
 extern void Ov002_RetargetSlotLinks(int oldSource, u16 newSource);
 extern void Ov002_ClearMoveEffectsExcept164F(Ov002Slot *slot);
-extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
+#include "game/ov002_screen_command.h"
 
 void Ov002_CommandMoveSlot(void) {
     int src = COMMAND.a;

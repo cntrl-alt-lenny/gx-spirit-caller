@@ -9,7 +9,7 @@ extern char gOv005_TextBack[];
 #define LOAD(path) load.file = File_Load(path, 4, 0)
 #define DO_LOAD() \
     GraphicsLoad_Run(&load); \
-    Task_Invoke(load.file)
+    Memory_Free(load.file)
 
 /* A word on a button, 32 pixels wide, as a sprite. */
 #define DRAW_WORD(word, offset) \

@@ -7,7 +7,7 @@ enum { PHASE_TILE_BYTES = 0x400, PHASE_TILE_OFFSET = 0x2c00 };
 extern void *File_Load(const char *path, int alignment, int group);
 struct GraphicsFile;
 extern char *GraphicsFile_GetSpriteTiles(struct GraphicsFile *file);
-extern void Task_Invoke(void *block);
+extern void Memory_Free(void *block);
 extern char gOv002_PlayerPhaseBarPath[];
 extern char gOv002_OpponentPhaseBarPath[];
 
@@ -31,5 +31,5 @@ void Ov002_SetPhaseBar(Ov002PhaseBar *bar, int player, int phase) {
     char *base = GraphicsFile_GetSpriteTiles(file);
 
     GXS_LoadOBJ(base + phase * PHASE_TILE_BYTES, PHASE_TILE_OFFSET, PHASE_TILE_BYTES);
-    Task_Invoke(file);
+    Memory_Free(file);
 }

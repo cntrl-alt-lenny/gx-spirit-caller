@@ -1,6 +1,6 @@
 #include "../game/ov002_command.h"
 
-extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
+#include "../game/ov002_screen_command.h"
 extern int Ov002_IsScreenCommandBusy(int screen);
 
 /* Screen 0x42 receives the side comparison but has no handler in EUR. */

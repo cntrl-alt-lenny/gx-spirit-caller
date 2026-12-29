@@ -7,9 +7,9 @@ extern char gGpiRequestFinalTag[];    /* \final\ */
 extern char gGpiChallengeKey[];    /* \challenge\ */
 extern char gGpiUserIdKey[];    /* \userid\ */
 extern char gGpiLoginProfileIdKey[];    /* \profileid\ */
-extern char data_02100478[];    /* \uniquenick\ */
+extern char gGpiLoginUniqueNickKey[];    /* \uniquenick\ */
 extern char gGpiLoginUserFormat[];    /* %s@%s */
-extern char data_02100498[];    /* %s%s%s%s%s%s */
+extern char gGpiLoginProofFormat[];    /* %s%s%s%s%s%s */
 extern char gGpiLoginProofSpaces[];    /* 48 spaces */
 extern char gGpiProductIdKey[];    /* \productid\ */
 extern char gGpiGameNameKey[];    /* \gamename\ */
@@ -54,7 +54,7 @@ int Gpi_AppendLoginRequest(GpConnection **connection, GpLogin *login) {
         sprintf(nickAndEmail, gGpiLoginUserFormat, c->nick, c->email);
         text = nickAndEmail;
     }
-    sprintf(buffer, data_02100498, login->passwordDigest, gGpiLoginProofSpaces, text,
+    sprintf(buffer, gGpiLoginProofFormat, login->passwordDigest, gGpiLoginProofSpaces, text,
             login->clientChallenge, login->serverChallenge, login->passwordDigest);
     Gs_FormatDigestHex(buffer, Runtime_GetStringLength(buffer), response);
     if (c->keepProfiles) {
@@ -71,7 +71,7 @@ int Gpi_AppendLoginRequest(GpConnection **connection, GpLogin *login) {
         Gpi_AppendString(connection, &c->outputBuffer, gGpiLoginAuthTokenKey);
         Gpi_AppendString(connection, &c->outputBuffer, login->authToken);
     } else if (c->uniqueNick[0]) {
-        Gpi_AppendString(connection, &c->outputBuffer, data_02100478);
+        Gpi_AppendString(connection, &c->outputBuffer, gGpiLoginUniqueNickKey);
         Gpi_AppendString(connection, &c->outputBuffer, c->uniqueNick);
     } else {
         Gpi_AppendString(connection, &c->outputBuffer, gGpiLoginUserKey);

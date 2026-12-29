@@ -1,3 +1,4 @@
+#include "game/glyph_tiles.h"
 typedef unsigned int u32;
 
 static inline u32 readword(u32 src) {
@@ -19,10 +20,9 @@ static inline u32 mask(u32 x) {
     return (x + 0x77777777) ^ 0x88888888;
 }
 
-typedef struct {
-    u32 rows[8];
-} Tile; /* Extend the glyph mask into neighbouring pixels for the outline. */
-void Text_BlitOutlineMask(u32 src, int x, int y, int size, int tilesPerRow, Tile *dst, int rowBytes) {
+/* Extend the glyph mask into neighbouring pixels for the outline. */
+void Text_BlitOutlineMask(u32 src, int x, int y, int size, int tilesPerRow,
+        GlyphTile4 *dst, int rowBytes) {
     int row;
     int offset = x & 7;
     int shift = offset * 4;

@@ -19,7 +19,7 @@ void CPSi_sha1_calc(CpsSha1 *context, unsigned char *data, unsigned int len) {
     part = 64 - index;
     context->countHigh += len >> 29;
     if (len >= part) {
-        func_02094688(data, context->block + index, part);
+        MI_CpuCopyBytes(data, context->block + index, part);
         index = 0;
         CPSi_sha1_block(context->state, context->block);
         for (i = part; i + 63 < len; i += 64) {
@@ -28,5 +28,5 @@ void CPSi_sha1_calc(CpsSha1 *context, unsigned char *data, unsigned int len) {
     } else {
         i = 0;
     }
-    func_02094688(data + i, context->block + index, len - i);
+    MI_CpuCopyBytes(data + i, context->block + index, len - i);
 }

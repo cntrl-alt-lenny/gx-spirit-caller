@@ -2,7 +2,7 @@
 
 extern void Ov002_SetDuelFlag(int bit, int set);
 extern void Ov002_ReverseDeck(int player);
-extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
+#include "game/ov002_screen_command.h"
 
 void Ov002_CommandReverseDecks(void) {
     unsigned short reversed = COMMAND.a;

@@ -2,7 +2,7 @@
 
 extern void *gFsDigestHmacKeyPointer;
 extern int gFsDigestKeySize;
-extern void func_02094688(void *src, void *dst, int size);
+extern void MI_CpuCopyBytes(void *src, void *dst, int size);
 extern void DGT_Hash2CalcHmac(unsigned char *output, const unsigned char *data, int size,
     const unsigned char *key, int keySize);
 
@@ -17,7 +17,7 @@ int FSi_CompareDigest(const unsigned long *expected, const unsigned char *data, 
     unsigned int address = (unsigned int)expected;
 
     MI_CpuFill8(hash.bytes, 0, 0x14);
-    func_02094688(gFsDigestHmacKeyPointer, ctx, gFsDigestKeySize);
+    MI_CpuCopyBytes(gFsDigestHmacKeyPointer, ctx, gFsDigestKeySize);
     DGT_Hash2CalcHmac(hash.bytes, data, size, ctx, gFsDigestKeySize);
     p = hash.words;
     for (i = 0; i < 0x14; i += 4, p++) {

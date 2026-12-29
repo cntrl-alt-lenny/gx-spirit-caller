@@ -1,4 +1,4 @@
-; .bss from 0x021cf580 to 0x021cf5ec: objects that no C file defines yet.
+; .bss from 0x021cf580 to 0x021cf5e0: objects that no C file defines yet.
 
         .bss
 
@@ -8,6 +8,3 @@ gOv003_SceneState:
         .global gOv003_GameText
 gOv003_GameText:
         .space 0x58
-        .global gOv003_JankenDestructor
-gOv003_JankenDestructor:
-        .space 0xc

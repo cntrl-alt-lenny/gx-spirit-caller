@@ -1,37 +1,30 @@
+#include "../game/destructor.h"
 #include "../game/file_system.h"
 
 #include <nitro/os_irq.h>
 
-typedef struct Callback {
-    struct Callback *next;
-    void (*callback)(unsigned);
-    unsigned argument;
-} Callback;
-
-extern Callback *gGlobalDestructorChain;
-
 void FS_EndOverlay(FsOverlayInfo *range) {
     for (;;) {
-        Callback *head;
-        Callback *tail;
+        DestructorNode *head;
+        DestructorNode *tail;
         unsigned start = (unsigned)range->ramStart;
         unsigned end = start + (range->ramSize + range->bssSize);
 
         head = 0;
         tail = 0;
         unsigned irq = OS_DisableIrq();
-        Callback *prev;
-        Callback *first = gGlobalDestructorChain;
+        DestructorNode *prev;
+        DestructorNode *first = gGlobalDestructorChain;
 
         prev = 0;
-        Callback *node = first;
+        DestructorNode *node = first;
         while (node != 0) {
-            Callback *next;
-            unsigned arg = node->argument;
+            DestructorNode *next;
+            unsigned arg = (unsigned)node->obj;
 
-            void (*cb)(unsigned);
+            void (*cb)(void *);
             next = node->next;
-            cb = node->callback;
+            cb = node->dtor;
             if ((arg == 0 && (unsigned)cb >= start && (unsigned)cb < end) || (arg >= start &&
                 arg < end)) {
                 if (tail != 0) {
@@ -58,11 +51,11 @@ void FS_EndOverlay(FsOverlayInfo *range) {
             return;
         }
         do {
-            void (*cb)(unsigned)= head->callback;
-            Callback *next = head->next;
+            void (*cb)(void *) = head->dtor;
+            DestructorNode *next = head->next;
 
             if (cb != 0) {
-                cb(head->argument);
+                cb(head->obj);
             }
             head = next;
         } while (head != 0);

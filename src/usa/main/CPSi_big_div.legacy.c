@@ -3,7 +3,7 @@
 #include <runtime/string.h>
 
 extern int count_digits(unsigned short *digits, int n);
-extern void func_02094688(void *src, void *dst, int n);
+extern void MI_CpuCopyBytes(void *src, void *dst, int n);
 /* The three leading-limb helpers return both r0 and r1 to this caller. */
 extern unsigned long long get48bits_1(unsigned short *digit);
 /* This call uses both return registers. A 32-bit return clears the high word. */
@@ -33,9 +33,9 @@ void CPSi_big_div(unsigned short *quot, unsigned short *num, unsigned short *den
     if (nlen > 0 && dlen > 0) {
         pos = n - nlen + dlen - 1;
         if (pos >= n) {
-            func_02094688(num, t, n * 2);
+            MI_CpuCopyBytes(num, t, n * 2);
         } else {
-            func_02094688(num, r + pos, nlen * 2);
+            MI_CpuCopyBytes(num, r + pos, nlen * 2);
             if (dlen > 2) {
                 dtop = get48bits_3(den + dlen - 1);
             } else if (dlen > 1) {
@@ -63,9 +63,9 @@ void CPSi_big_div(unsigned short *quot, unsigned short *num, unsigned short *den
         }
     }
     if (quot) {
-        func_02094688(r, quot, n * 2);
+        MI_CpuCopyBytes(r, quot, n * 2);
     }
     if (rem) {
-        func_02094688(t, rem, n * 2);
+        MI_CpuCopyBytes(t, rem, n * 2);
     }
 }

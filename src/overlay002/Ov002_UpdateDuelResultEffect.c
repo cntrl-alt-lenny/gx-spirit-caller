@@ -35,7 +35,7 @@ int Ov002_UpdateDuelResultEffect(Ov002Animation *self) {
         }
         if (self->timer == 40) {
             int result = self->argument;
-            Ov002SpriteEffect *effects = gOv002_SpriteEffects;
+            Ov002SpriteEffect *effects = gOv002_SpriteEffects.slots;
             Ov002_StartSpriteEffect(effects, RESULT_SPRITE,
                     result == WIN_LOCAL ? 0 : result == WIN_OTHER ? 1 : 2, 0, 0);
         }

@@ -571,7 +571,7 @@ extern void Dwc_SetError(int error, int detail);
 extern void Dwc_SetSessionState(int state);
 extern void *Dwc_AllocateMemory(int allocationKind, int size);
 extern void Dwc_FreeMemory(int allocationKind, void *memory, int size);
-extern void func_02094688(const void *src, void *dst, unsigned int size);   /* copies memory */
+extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);   /* copies memory */
 extern int Runtime_GetStringLength(const char *text);                                 /* length of a text */
 
 #endif /* GAME_DWC_SESSION_H_ */

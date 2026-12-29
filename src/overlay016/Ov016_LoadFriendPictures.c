@@ -16,7 +16,7 @@ void Ov016_LoadFriendPictures(FriendInfo *info, Friend *friend) {
 
         for (i = 0; i < PARTS; i++) {
             if (palettes[i] != 0) {
-                Task_InvokeLocked(palettes[i]);
+                Memory_FreeBlock(palettes[i]);
             }
             palettes[i] = 0;
         }

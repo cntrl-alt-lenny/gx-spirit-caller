@@ -16,7 +16,7 @@ extern void Ov002_EndEventGroup(void);
 extern void Ov002_StartKind9CardSelection(int filter);
 extern int Ov002_IsTargetPicked(void);
 extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
-extern int Ov002_StartScreenCommand(int command, int first, int second, int third);
+#include "../game/ov002_screen_command.h"
 
 /* The player picks `count` hand cards one at a time, to discard or send. replyValues[1] counts the
  * ones still to go. Returns 1 when done, or when no card in the hand fits. */

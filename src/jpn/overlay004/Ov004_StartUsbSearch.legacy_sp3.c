@@ -26,9 +26,9 @@ int Ov004_StartUsbSearch(UsbApCallback callback) {
         gOv004_UsbSearch->scan.scanMemory = gOv004_UsbSearch->scanMemory;
         gOv004_UsbSearch->scan.scanPeriod = WM_GetDispersionScanPeriod();
         OS_GetOwnerInfo(&owner);
-        func_02094688(gOv004_UsbConnectorName, gOv004_UsbSearch->scan.name.id, 8);
+        MI_CpuCopyBytes(gOv004_UsbConnectorName, gOv004_UsbSearch->scan.name.id, 8);
         gOv004_UsbSearch->scan.name.searching = 1;
-        func_02094688(owner.displayName, gOv004_UsbSearch->scan.name.displayName,
+        MI_CpuCopyBytes(owner.displayName, gOv004_UsbSearch->scan.name.displayName,
                       owner.nameChars * 2);
 
         if (Ov004_ScanUsbConnectors()) {

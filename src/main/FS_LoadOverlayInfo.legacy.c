@@ -13,7 +13,7 @@ typedef struct {
 extern RomRegion gFsArm9OverlayTable; /* the ARM9's table in memory */
 extern RomRegion gFsArm7OverlayTable; /* the ARM7's */
 extern FSArchive gFsRomArchive; /* the archive of the game card */
-extern void func_02094688(const void *src, void *dst, unsigned int size);
+extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
 extern int FS_OpenFileFast(FsFile *file, FsFileId id);
 extern int FSi_LoadOverlayInfoCore(FsOverlayInfo *out, int mode, unsigned int index, FSArchive *ctx,
     unsigned int base0, unsigned int size0, unsigned int base1, unsigned int size1);
@@ -29,7 +29,7 @@ int FS_LoadOverlayInfo(FsOverlayInfo *info, int processor, unsigned int id) {
         if (position >= table->length) {
             return 0;
         }
-        func_02094688((const void *)(table->offset + position), info, 0x20);
+        MI_CpuCopyBytes((const void *)(table->offset + position), info, 0x20);
         info->processor = processor;
         FS_InitFile(&file);
         if (FS_OpenFileFast(&file, FS_GetOverlayFileID(info)) == 0) {

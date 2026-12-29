@@ -1,6 +1,5 @@
-/* DwcData_GetPlayerSlot: `data->ptr + idx * 0x30` (slot pointer). */
+#include "../game/dwc_match.h"
 
-extern char *gDwcDataWork;
-void *DwcData_GetPlayerSlot(int idx) {
-    return gDwcDataWork + idx * 0x30;
+DwcDataPlayer *DwcData_GetPlayerSlot(int idx) {
+    return &gDwcDataWork->players[idx];
 }

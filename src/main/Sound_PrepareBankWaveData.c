@@ -68,7 +68,7 @@ void *Sound_PrepareBankWaveData(SoundLoadRequest *request, int bankNo, int waveA
     } else {
         size = count * 4 + 0x3c;
         allocSize = size + count * 4 + 4;
-        head = Sound_AllocateArchiveBlock(data_0219b330, allocSize + SOUND_BLOCK_HEADER_SIZE,
+        head = Sound_AllocateArchiveBlock(gSoundArchiveHeap, allocSize + SOUND_BLOCK_HEADER_SIZE,
                                           direction << 5);
         if (!head) {
             return 0;
@@ -90,7 +90,7 @@ void *Sound_PrepareBankWaveData(SoundLoadRequest *request, int bankNo, int waveA
             head->state = SOUND_BLOCK_READY;
             NNS_SndArcSetFileAddress(fileId, SOUND_BLOCK_DATA(head));
         }
-        NNS_FndAppendListObject(gSoundArchiveBlocks, head);
+        NNS_FndAppendListObject(&gSoundArchiveBlocks, head);
     }
     id = gSoundLoadState.soundId | 0x86f0000;
     work = Sound_FindArchiveBlock(id);
@@ -101,13 +101,13 @@ void *Sound_PrepareBankWaveData(SoundLoadRequest *request, int bankNo, int waveA
         needed = size + gSoundBankFreeSizesIn32ByteUnits[bankNo] * 32 + SOUND_BLOCK_HEADER_SIZE;
         work = 0;
         if (flags & SOUND_LOAD_IF_SPACE) {
-            if (Heap_GetLargestAlignedSpace(data_0219b330, 0x20) >= (unsigned int)needed) {
-                work = Sound_AllocateArchiveBlock(data_0219b330, size, direction << 5);
+            if (Heap_GetLargestAlignedSpace(gSoundArchiveHeap, 0x20) >= (unsigned int)needed) {
+                work = Sound_AllocateArchiveBlock(gSoundArchiveHeap, size, direction << 5);
             }
         } else {
-            if ((unsigned int)NNS_FndGetTotalFreeSizeForExpHeap(data_0219b330) >=
+            if ((unsigned int)NNS_FndGetTotalFreeSizeForExpHeap(gSoundArchiveHeap) >=
                 (unsigned int)needed) {
-                work = Sound_AllocateArchiveBlock(data_0219b330, size, direction << 5);
+                work = Sound_AllocateArchiveBlock(gSoundArchiveHeap, size, direction << 5);
             }
         }
         if (!work) {
@@ -134,7 +134,7 @@ void *Sound_PrepareBankWaveData(SoundLoadRequest *request, int bankNo, int waveA
         ((SoundBankWork *)work)->waveArcFileId = fileId;
         ((SoundBankWork *)work)->freeSize = gSoundBankFreeSizesIn32ByteUnits[bankNo] << 5;
         ((SoundBankWork *)work)->unk20 = 0;
-        NNS_FndAppendListObject(gSoundArchiveBlocks, work);
+        NNS_FndAppendListObject(&gSoundArchiveBlocks, work);
         request->steps = 0;
         request->retries = 8;
     }

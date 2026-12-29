@@ -1,3 +1,4 @@
+#include "game/ov002_oam.h"
 #include "game/ov002_dialog.h"
 #include "game/ov002_turn.h"
 #include "game/ov002_view.h"
@@ -8,7 +9,6 @@ extern int Ov002_GetDialogTop(Ov002Dialog *dialog);
 extern void Ov002_GetDialogButtonCentre(Point *out, Ov002DialogButton *button);
 extern void Ov002_GetDialogChoicePosition(Point *out, Ov002Dialog *dialog, int index);
 extern void Ov002_LoadDialogCursor(Ov002Dialog *cursor);
-extern char gOv002_BoardOamManager[];
 
 /* Where Ov002_LoadDialogCursor puts the pictures, in bytes. A sprite counts tiles in steps of 128. */
 enum { CURSOR_TILES = 0xb980, ICON_CURSOR_TILES = 0xc980, CURSOR_FRAME_SIZE = 512 };
@@ -48,7 +48,7 @@ void Ov002_DrawDialogCursor(Ov002Dialog *dialog) {
         int x = TURN.phase * 4 + 4;
 
         setCursorSprite(&parts.sprite, x * 8, y, CURSOR_TILES);
-        NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &parts.sprite, 1);
+        NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, &parts.sprite, 1);
         if (dialog->selection < 0) {
             return;
         }
@@ -78,7 +78,7 @@ void Ov002_DrawDialogCursor(Ov002Dialog *dialog) {
             setCursorSprite(&parts.sprite, x, y,
                     (frameOrWidth + 1) * CURSOR_FRAME_SIZE + CURSOR_TILES);
         }
-        NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &parts.sprite, 1);
+        NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, &parts.sprite, 1);
         return;
     }
     switch (dialog->mode) {
@@ -100,7 +100,7 @@ void Ov002_DrawDialogCursor(Ov002Dialog *dialog) {
 
             setCursorSprite(&parts.sprite, x, y, ICON_CURSOR_TILES);
         }
-        NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &parts.sprite, 1);
+        NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, &parts.sprite, 1);
         if (dialog->total) {
             int i;
 
@@ -122,7 +122,7 @@ void Ov002_DrawDialogCursor(Ov002Dialog *dialog) {
                 parts.sprite.attr01 = (parts.sprite.attr01 & 0xfe00ff00) | ATTR01_Y(y) |
                         ATTR01_X(x);
             }
-            NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &parts.sprite, 1);
+            NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, &parts.sprite, 1);
         }
         break;
     case PROMPT_RESULT:
@@ -153,5 +153,5 @@ void Ov002_DrawDialogCursor(Ov002Dialog *dialog) {
         parts.sprite.attr01 = ATTR01_X(x) | (ATTR01_Y(y) | ATTR01_64X32);
         parts.sprite.attr2 = tile | ATTR2_PALETTE(10);
     }
-    NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &parts.sprite, 1);
+    NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, &parts.sprite, 1);
 }

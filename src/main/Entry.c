@@ -23,12 +23,12 @@
  *         bl init_cp15               ; CP15 / MPU setup
  *         mov r0, #0x13                  ; Mode: SVC
  *         msr cpsr_c, r0
- *         ldr r0, =data_027e0000
+ *         ldr r0, =gDtcmStart
  *         add r0, r0, #0x3fc0
  *         mov sp, r0                     ; SVC stack
  *         mov r0, #0x12                  ; Mode: IRQ
  *         msr cpsr_c, r0
- *         ldr r0, =data_027e0000
+ *         ldr r0, =gDtcmStart
  *         add r0, r0, #0x3fc0
  *         sub r0, r0, #0x40
  *         sub sp, r0, #0x4
@@ -41,7 +41,7 @@
  *         sub sp, r1, #0x4               ; SYS stack
  *
  *         mov r0, #0x0                   ; fill value = 0
- *         ldr r1, =data_027e0000         ; dst = main RAM base
+ *         ldr r1, =gDtcmStart         ; dst = main RAM base
  *         mov r2, #0x4000                ; count = 0x4000 bytes
  *         bl INITi_CpuClear32               ; memset
  *         mov r0, #0x0
@@ -76,13 +76,13 @@
  *         blt .L_020008c4
  *         ldr r1, =0x27fff9c             ; IRQ vector slot
  *         str r0, [r1, #0x0]             ; *vec = 0 (disable)
- *         ldr r1, =data_027e0000
+ *         ldr r1, =gDtcmStart
  *         add r1, r1, #0x3fc0
  *         add r1, r1, #0x3c              ; + 0x3ffc = end of stack area
  *         ldr r0, =OS_IrqHandler         ; IRQ handler in ITCM
  *         str r0, [r1, #0x0]
  *         bl Runtime_EntryStub               ; runtime init hook 1
- *         bl func_02000b64               ; runtime init hook 2 (ctor-list runner)
+ *         bl Runtime_BeforeStaticInitStub               ; runtime init hook 2 (ctor-list runner)
  *         bl __call_static_initializers               ; runtime init hook 3
  *         ldr r1, =main                  ; target = C main
  *         ldr lr, =0xffff0000            ; lr = BIOS error trap address
@@ -110,7 +110,7 @@ extern void do_autoload(void);
 extern void __call_static_initializers(void);
 extern void OS_IrqHandler(void);
 
-extern char data_027e0000[];
+extern char gDtcmStart[];
 extern char BuildInfo[];
 
 asm void Entry(void) {
@@ -124,12 +124,12 @@ wait_sync:
     bl   init_cp15
     mov  r0, #0x13
     msr  cpsr_c, r0
-    ldr  r0, =data_027e0000
+    ldr  r0, =gDtcmStart
     add  r0, r0, #0x3fc0
     mov  sp, r0
     mov  r0, #0x12
     msr  cpsr_c, r0
-    ldr  r0, =data_027e0000
+    ldr  r0, =gDtcmStart
     add  r0, r0, #0x3fc0
     sub  r0, r0, #0x40
     sub  sp, r0, #0x4
@@ -141,7 +141,7 @@ wait_sync:
     msr  cpsr_fsxc, r0
     sub  sp, r1, #0x4
     mov  r0, #0x0
-    ldr  r1, =data_027e0000
+    ldr  r1, =gDtcmStart
     mov  r2, #0x4000
     bl   INITi_CpuClear32
     mov  r0, #0x0
@@ -175,13 +175,13 @@ cache_inv:
     blt  cache_inv
     ldr  r1, =0x27fff9c
     str  r0, [r1, #0x0]
-    ldr  r1, =data_027e0000
+    ldr  r1, =gDtcmStart
     add  r1, r1, #0x3fc0
     add  r1, r1, #0x3c
     ldr  r0, =OS_IrqHandler
     str  r0, [r1, #0x0]
     bl   Runtime_EntryStub
-    bl   func_02000b64
+    bl   Runtime_BeforeStaticInitStub
     bl   __call_static_initializers
     ldr  r1, =main
     ldr  lr, =0xffff0000

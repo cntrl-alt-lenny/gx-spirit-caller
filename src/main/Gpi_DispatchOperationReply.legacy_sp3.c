@@ -1,6 +1,6 @@
 #include "game/buddy_service.h"
 
-extern char gGpiInvalidOperationTypeLog[], data_02100ad4[], gGpiOperationFileName[];
+extern char gGpiInvalidOperationTypeLog[], gGpiInvalidOperationTypeAssertText[], gGpiOperationFileName[];
 
 /* Gives an answer of the server to the function for the type of the operation. */
 int Gpi_DispatchOperationReply(GpConnection **connection, GpOperation *operation, char *line) {
@@ -15,7 +15,7 @@ int Gpi_DispatchOperationReply(GpConnection **connection, GpOperation *operation
     case OPERATION_4: result = Gpi_HandleRnReply(connection, operation, line); break;
     default:
         Gpi_IgnoreDebugMessage((int)connection, gGpiInvalidOperationTypeLog, operation->type);
-        Assert_Fail(data_02100ad4, gGpiOperationFileName, 0, 0x146);
+        Assert_Fail(gGpiInvalidOperationTypeAssertText, gGpiOperationFileName, 0, 0x146);
         break;
     }
     if (result != GP_NO_ERROR) operation->result = result;

@@ -4,7 +4,7 @@
 #include <nitro/os_cache.h>
 
 extern char gCardTexture128Path[];
-extern void *Task_PostLocked(int size, int alignment, int group);
+extern void *Memory_AllocForGroup(int size, int alignment, int group);
 /* An open file of game/file_system.h, which cannot be included here. */
 #include "game/fs_file.h"
 extern int File_Read(FsFile *file, void *dst, int length);
@@ -19,7 +19,7 @@ void *Card_LoadTexture128(int id) {
 
     FS_InitFile(&file);
     FS_OpenFile(&file, gCardTexture128Path);
-    texture = Task_PostLocked(length, 4, 0);
+    texture = Memory_AllocForGroup(length, 4, 0);
     FS_SeekFile(&file, start, 0);
     File_Read(&file, texture, length);
     FS_CloseFile(&file);

@@ -62,7 +62,7 @@ int Ov003_PlayJanken(Janken *janken) {
             load.layer = LAYER_BG1;
             GraphicsLoad_Run(&load);
             /* The file is only freed here, not when the opponent has won nothing yet. */
-            Task_Invoke(load.file);
+            Memory_Free(load.file);
         }
         break;
     case STEP_COINS_IN:

@@ -570,7 +570,7 @@ src/overlay004/Ov004_OnLogin.c:
     complete
     .text start:0x021d3dc8 end:0x021d3ddc
 
-src/overlay004/ov004_021d3ddc.c:
+src/overlay004/Ov004_Return123.c:
     complete
     .text start:0x021d3ddc end:0x021d3de4
 
@@ -5275,7 +5275,7 @@ src/overlay004/Ov004_InitTasks.legacy_sp3.c:
     complete
     .text start:0x02200c90 end:0x02200dbc
 
-src/overlay004/data/gOv004_SpriteFileEndings.s:
+src/overlay004/data/gOv004_SpriteFileEndings.c:
     complete
     .rodata start:0x02200dbc end:0x02200de8
 
@@ -5283,15 +5283,23 @@ src/overlay004/data/gOv004_NewCardScale.c:
     complete
     .rodata start:0x02200de8 end:0x02200df4
 
-src/overlay004/data/gOv004_OldGameCardScale.s:
+src/overlay004/data/gOv004_OldGameCardScale.c:
     complete
     .rodata start:0x02200df4 end:0x02200e00
 
-src/overlay004/data/gOv004_OldGameCardPosition.s:
+src/overlay004/data/gOv004_OldGameCardPosition.c:
     complete
-    .rodata start:0x02200e00 end:0x02200f18
+    .rodata start:0x02200e00 end:0x02200ea4
 
-src/overlay004/data/gOv004_ShiftJisLetters.s:
+src/overlay004/data/gOv004_SearchCursorFlips.c:
+    complete
+    .rodata start:0x02200ea4 end:0x02200eb8
+
+src/overlay004/data/gOv004_FriendsCursorFlips.c:
+    complete
+    .rodata start:0x02200eb8 end:0x02200f18
+
+src/overlay004/data/gOv004_ShiftJisLetters.c:
     complete
     .rodata start:0x02200f18 end:0x02206738
 
@@ -6059,9 +6067,21 @@ src/overlay004/data/gOv004_FontPaths.c:
     complete
     .data start:0x0220b4d8 end:0x0220b500
 
-src/overlay004/bss/data_ov004_bss.s:
+src/overlay004/gOv004_FontMemory.c:
     complete
-    .bss start:0x0221159c end:0x0229164c
+    .bss start:0x0221159c end:0x0229159c
+
+src/overlay004/gOv004_WifiTask.c:
+    complete
+    .bss start:0x0229159c end:0x022915dc
+
+src/overlay004/gOv004_DialogDestructor.c:
+    complete
+    .bss start:0x022915dc end:0x02291604
+
+src/overlay004/gOv004_AossEncrypted.c:
+    complete
+    .bss start:0x02291604 end:0x0229164c
 
 src/overlay004/gOv004_AossCipherKey.c:
     complete
@@ -6071,9 +6091,13 @@ src/overlay004/gOv004_AossTexts.c:
     complete
     .bss start:0x022916b0 end:0x02291930
 
+src/overlay004/gOv004_AossCrcTable.c:
+    complete
+    .bss start:0x02291930 end:0x02291d30
+
 src/overlay004/bss/data_ov004_bss_2.s:
     complete
-    .bss start:0x02291930 end:0x02291d38
+    .bss start:0x02291d30 end:0x02291d38
 
 src/overlay004/gOv004_AossWep64.c:
     complete
@@ -6093,4 +6117,12 @@ src/overlay004/gOv004_AossWpaAes.c:
 
 src/overlay004/bss/data_ov004_bss_3.s:
     complete
-    .bss start:0x022923d0 end:0x02293d00
+    .bss start:0x022923d0 end:0x02292480
+
+src/overlay004/gOv004_AossFoundNetwork.c:
+    complete
+    .bss start:0x02292480 end:0x02292540
+
+src/overlay004/bss/data_ov004_bss_3_client.s:
+    complete
+    .bss start:0x02292540 end:0x02293d00

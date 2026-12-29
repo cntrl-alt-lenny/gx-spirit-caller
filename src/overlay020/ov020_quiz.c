@@ -1,3 +1,4 @@
+#include "game/card_files.h"
 /* The quiz: its screens, the ten rounds and the result.
  *
  * The lower screen shows the answers and is touched; it belongs to the main engine. The upper
@@ -173,20 +174,9 @@ enum {
 enum { SPIRIT_MORE_TIME = 2, SPIRIT_EASIER = 8, SPIRITS = 17 };
 
 /* A sprite as the hardware wants it. */
-typedef struct {
-    u16 attr0, attr1, attr2;
-    u16 affine;
-} Sprite;
+#include "game/sprite_cell.h"
 
-/* Hands out sprite numbers while a frame is being built. */
-typedef struct {
-    int screen;
-    u16 first, last, next;
-    u16 firstAffine, lastAffine, nextAffine;
-    u16 id;
-    int copyWhole;
-    int unk18;
-} SpriteManager;
+#include "game/sprite_manager.h"
 
 typedef struct {
     SpriteManager manager;
@@ -225,11 +215,10 @@ typedef struct {
 } Allocator;
 
 #include "game/fs_file.h"
-typedef FsFile File;
 
 typedef struct {
     int phase;
-    int gameText[15];               /* 0x004: the loaded texts of the game, first their language */
+    CardFiles gameText;               /* 0x004: game texts and language */
     Screen screens[2];              /* 0x040: lower, upper */
     int phaseLength, phaseTimer;    /* 0x878 */
     int timeLimit, timeLeft;        /* 0x880: to answer */
@@ -348,14 +337,14 @@ extern TextState gTextState;
 
 /* Memory and files. In spite of their names the Task_ functions are the allocator: PostLocked
  * allocates, Invoke and InvokeLocked free. */
-extern void *Task_PostLocked(int size, int alignment, int group);
-extern void Task_Invoke(void *block);
-extern void Task_InvokeLocked(void *block);
-extern void *File_Load(void *path, int alignment, int group);   /* loads a file into new memory */
-extern int File_Read(File *file, void *dst, int length);         /* reads */
+extern void *Memory_AllocForGroup(int size, int alignment, int group);
+extern void Memory_Free(void *block);
+extern void Memory_FreeBlock(void *block);
+extern void *File_Load(const char *path, int alignment, int group);
+extern int File_Read(FsFile *file, void *dst, int length);         /* reads */
 
 /* Texts */
-extern int CardData_SetWork(int *files);        /* gives the texts of the game a place to live */
+extern int CardData_SetWork(CardFiles *files);
 extern void CardData_Load(int language);        /* loads them */
 extern char *GameText_Get(int id);             /* a text of the game */
 extern void Text_LoadHalfWidthFonts(int mask);           /* loads fonts, one bit for each */
@@ -366,7 +355,8 @@ extern void Text_SetLanguage(int language);        /* 0 for Japanese letters */
 extern void Text_GetEndPoint(TextState *text, int *x, int *y);         /* where the text ended */
 extern int Text_IsFinished(TextState *text);      /* did all of it fit? */
 extern int Text_GetWidth(const char *string, int size);                   /* the width in pixels */
-extern int Text_Measure(TextState *text, char *string, int x, int y, int size);    /* gives nothing back; `void` here does not match */
+/* Declaring this void changes the loads in Ov020_DrawQuestion. */
+extern int Text_Measure(TextState *text, char *string, int x, int y, int size);
 extern void Text_DrawWithDropShadow(TextState *text, char *string, char *tiles, int x, int y,
         int size);
 extern void Text_DrawWithOutline(TextState *text, char *string, char *tiles, int x, int y,
@@ -385,26 +375,24 @@ extern struct SoundEntry *Sound_PlayMusic(int music, int flags, int value, int f
 extern int Sound_FadeOut(u32 id, int frames);            /* fades a group of sounds out */
 
 /* Backgrounds and sprites */
-extern void *SpriteFile_LoadPicture(void **picture, char *path);       /* loads an ncgr file */
-extern void *SpriteFile_LoadPalette(void **colours, char *path);       /* loads an nclr file */
-extern void *SpriteFile_LoadAnimations(AnimationBank **bank, char *path);   /* loads an nanr file */
-extern void *SpriteFile_LoadCells(CellBank **bank, char *path);        /* loads an ncer file */
+extern void *SpriteFile_LoadPicture(void **picture, char *path);
+extern void *SpriteFile_LoadPalette(void **colours, char *path);
+extern void *SpriteFile_LoadAnimations(AnimationBank **bank, char *path);
+extern void *SpriteFile_LoadCells(CellBank **bank, char *path);
 extern void *NNS_G2dGetAnimSequenceByIdx(AnimationBank *bank, u32 index);
-extern void *NNS_G2dGetCellDataByIdx(CellBank *bank, u32 index);
+extern void *NNS_G2dGetCellDataByIdx(struct G2dCellBank *bank, unsigned int index);
 extern void NNS_G2dInitAnimCtrl(AnimationControl *self);       /* initialises */
 extern void NNS_G2dInitCellAnimation(CellAnimation *animation, const void *sequence,
         CellBank *cellBank);
 extern void NNS_G2dSetCellAnimationSpeed(CellAnimation *animation, int value);
 extern void NNS_G2dTickCellAnimation(CellAnimation *animation, int step);
-extern u32 NNS_G2dMakeCellToOams(Sprite *out, u32 count, const void *cell, void *matrix,
-        int *offset,
-    u16 idx, int dbl);
 extern void NNS_G2dInitOamManagerModule(void);                            /* empties both lists of sprites */
 extern int G2d_ReserveSpriteSlots(SpriteManager *manager, u16 first, u16 count, int screen); /* sets up */
-extern int NNS_G2dGetOamManagerOamCapacity(SpriteManager *manager);           /* how many sprites are free */
-extern int NNS_G2dEntryOamManagerOam(SpriteManager *manager, Sprite *entries, u16 count); /* adds */
-extern void NNS_G2dApplyOamManagerToHW(SpriteManager *manager);          /* sends the last frame */
-extern void NNS_G2dResetOamManagerBuffer(SpriteManager *manager);          /* starts a new frame */
+/* A u16 result removes the narrowing instruction in Ov020_AddCellSprites. */
+extern int NNS_G2dGetOamManagerOamCapacity(OamManager *manager);
+extern int NNS_G2dEntryOamManagerOam(OamManager *manager, const Sprite *entries, int count);
+extern void NNS_G2dApplyOamManagerToHW(OamManager *manager);          /* sends the last frame */
+extern void NNS_G2dResetOamManagerBuffer(OamManager *manager);          /* starts a new frame */
 
 /* Screens and video memory */
 extern void Screen_Reset(void);                /* resets the video memory and the scrolling */
@@ -418,7 +406,7 @@ void Ov020_LoadSpriteGraphics(int set, int vram, int pictureOffset, int coloursO
 
 /* Reads one part of a question. Without dest it only returns the size. */
 int Ov020_ReadQuizText(int question, int part, char *dest) {
-    File file;
+    FsFile file;
     char path[0x40];
     int *row;
     TextPlace *place;
@@ -485,7 +473,8 @@ int Ov020_GetTouchedAnswer(void) {
  * priority or palette when that argument is negative. */
 u32 Ov020_AddCellSprites(SpriteManager *manager, Sprite **out, const void *cell, int *position,
     int priority, int palette) {
-    u32 count = NNS_G2dMakeCellToOams(*out, (u16)NNS_G2dGetOamManagerOamCapacity(manager), cell, 0, position, 0, 0);
+    u32 count = NNS_G2dMakeCellToOams(*out,
+            (u16)NNS_G2dGetOamManagerOamCapacity(&manager->oam), cell, 0, position, 0, 0);
 
     if (count != 0) {
         Sprite *sprite = *out;
@@ -520,7 +509,7 @@ void Ov020_LoadCursorBg(void) {
     load.paletteOffset = CURSOR_PALETTE * 0x20;
     load.flags = load.flags & ~EXTENDED_PALETTE;
     GraphicsLoad_Run(&load);
-    Task_Invoke(file);
+    Memory_Free(file);
     MIi_CpuCopy16(BG_PALETTE(CURSOR_PALETTE), gOv020_Quiz.screen.cursorColours, 0x20);
 }
 
@@ -567,7 +556,7 @@ void Ov020_LoadUpperBg(void) {
     load.file = file;
     load.flags = load.flags | EXTENDED_PALETTE;
     GraphicsLoad_Run(&load);
-    Task_Invoke(file);
+    Memory_Free(file);
 }
 
 /* The picture for three or four answers has two layers: this one is in front of the texts. */
@@ -586,7 +575,7 @@ void Ov020_LoadAnswerBg0(int answers) {
     load.file = file;
     load.flags = load.flags | EXTENDED_PALETTE;
     GraphicsLoad_Run(&load);
-    Task_Invoke(file);
+    Memory_Free(file);
 }
 
 /* And this one is behind everything. */
@@ -607,7 +596,7 @@ void Ov020_LoadAnswerBg3(int answers) {
     load.tileOffset = 0;
     load.paletteOffset = 13 * 0x20;
     GraphicsLoad_Run(&load);
-    Task_Invoke(file);
+    Memory_Free(file);
 }
 
 /* Draws "Question 1" and so on, or "Result" after the last round. */
@@ -675,10 +664,10 @@ void Ov020_DrawQuestion(int question) {
 
     tiles = Vram_GetBankBaseCD();
     size = (Ov020_ReadQuizText(question, PART_QUESTION, 0) + 4) & ~3;
-    Fill32(0, rawText = Task_PostLocked(size, 4, 0), size);
+    Fill32(0, rawText = Memory_AllocForGroup(size, 4, 0), size);
     Ov020_ReadQuizText(question, PART_QUESTION, rawText);
     size = (Ov020_ExpandNameCodes(0, (signed char *)rawText) + 4) & ~3;
-    text = Task_PostLocked(size, 4, 0);
+    text = Memory_AllocForGroup(size, 4, 0);
     Fill32(0, text, size);
     Ov020_ExpandNameCodes(text, (signed char *)rawText);
 
@@ -701,8 +690,8 @@ void Ov020_DrawQuestion(int question) {
     gTextState.unk24_8 = 0;
     gTextState.unk24_12 = 0;
     Text_DrawWithDropShadow(&gTextState, text, tiles + QUESTION_TILE * 0x20, 1, 1, 14);
-    Task_InvokeLocked(text);
-    Task_InvokeLocked(rawText);
+    Memory_FreeBlock(text);
+    Memory_FreeBlock(rawText);
 }
 
 void Ov020_HideQuestion(void) {
@@ -768,11 +757,11 @@ void Ov020_DrawAnswer(int place, int question, int answer) {
     tiles = (char *)G2_GetBG1CharPtr() + 0x20;
     offset = place * ANSWER_SIZE;
     size = (Ov020_ReadQuizText(question, answer + PART_ANSWERS, 0) + 4) & ~3;
-    rawText = Task_PostLocked(size, 4, 0);
+    rawText = Memory_AllocForGroup(size, 4, 0);
     Fill32(0, rawText, size);
     Ov020_ReadQuizText(question, answer + PART_ANSWERS, rawText);
     size = (Ov020_ExpandNameCodes(0, (signed char *)rawText) + 4) & ~3;
-    text = Task_PostLocked(size, 4, 0);
+    text = Memory_AllocForGroup(size, 4, 0);
     Fill32(0, text, size);
     Ov020_ExpandNameCodes(text, (signed char *)rawText);
 
@@ -792,8 +781,8 @@ void Ov020_DrawAnswer(int place, int question, int answer) {
         textSize = 12;
     }
     Text_DrawWithOutline(&gTextState, text, tiles + offset, 1, y, textSize);
-    Task_InvokeLocked(text);
-    Task_InvokeLocked(rawText);
+    Memory_FreeBlock(text);
+    Memory_FreeBlock(rawText);
 }
 
 /* In the next four functions the first argument, the number of answers, is not used. */
@@ -914,10 +903,10 @@ void Ov020_LoadSpriteGraphics(int set, int vram, int pictureOffset, int coloursO
 
     pictureFile = SpriteFile_LoadPicture(&picture, gOv020_SpriteFiles[set].ncgr);
     NNS_G2dLoadImage1DMapping(picture, pictureOffset, vram, gOv020_ImageProxy);
-    Task_Invoke(pictureFile);
+    Memory_Free(pictureFile);
     coloursFile = SpriteFile_LoadPalette(&colours, gOv020_SpriteFiles[set].nclr);
     NNS_G2dLoadPalette(colours, coloursOffset, vram, gOv020_PaletteProxy);
-    Task_Invoke(coloursFile);
+    Memory_Free(coloursFile);
 }
 
 /* Loads the animations and the cells of a sprite set. The files have to stay in memory, and the
@@ -931,11 +920,11 @@ void Ov020_LoadSpriteBanks(int set, void **animationFile, void **cellFile,
 
 void Ov020_FreeSpriteBanks(void **animationFile, void **cellFile) {
     if (*animationFile != 0) {
-        Task_Invoke(*animationFile);
+        Memory_Free(*animationFile);
         *animationFile = 0;
     }
     if (*cellFile != 0) {
-        Task_Invoke(*cellFile);
+        Memory_Free(*cellFile);
         *cellFile = 0;
     }
 }
@@ -1108,9 +1097,9 @@ int Ov020_InitQuiz(void) {
     Palette_MakeGradient(BG_PALETTE(TEXT_PALETTE), 0x7fff, 0x421);
     Palette_MakeGradient(BG_PALETTE(DIMMED_PALETTE), 0x3def, 0x421);
     Palette_MakeGradient(DB_BG_PALETTE(TEXT_PALETTE), 0x7fff, 0x421);
-    CardData_SetWork(gOv020_Quiz.screen.gameText);
-    gOv020_Quiz.screen.gameText[0] = gSave.language;
-    CardData_Load(gOv020_Quiz.screen.gameText[0]);
+    CardData_SetWork(&gOv020_Quiz.screen.gameText);
+    gOv020_Quiz.screen.gameText.language = gSave.language;
+    CardData_Load(gOv020_Quiz.screen.gameText.language);
     SpriteList_Create(1);
     SpriteList_Create(2);
 
@@ -1153,7 +1142,7 @@ int Ov020_InitQuiz(void) {
         /* List the questions never seen, then if needed those never answered right, then if
          * needed the rest. Shuffle each group, take the first ten and shuffle those. */
         int counts[3] = {0, 0, 0};
-        list = Task_PostLocked(QUESTION_NUMBERS * 2, 4, 0);
+        list = Memory_AllocForGroup(QUESTION_NUMBERS * 2, 4, 0);
         cur = list;
         for (i = 1; i < QUESTION_NUMBERS; i++) {
             u32 mask = 1u << (i & 31);
@@ -1235,7 +1224,7 @@ int Ov020_InitQuiz(void) {
             q->answers[k][3] = 4;
         }
     }
-    Task_InvokeLocked(list);
+    Memory_FreeBlock(list);
     return 1;
 }
 
@@ -1295,15 +1284,16 @@ int Ov020_FadeInQuiz(void) {
     int brightness;
 
     for (i = 0; i < 2; screen++, i++) {
-        NNS_G2dApplyOamManagerToHW(&screen->manager);
-        NNS_G2dResetOamManagerBuffer(&screen->manager);
+        NNS_G2dApplyOamManagerToHW(&screen->manager.oam);
+        NNS_G2dResetOamManagerBuffer(&screen->manager.oam);
     }
     out[0] = q->screens[0].sprites;
     out[1] = q->screens[1].sprites;
     counts[0] += Ov020_AddTimeBar(&q->screens[0].manager, out);
     for (i = 0; i < 2; i++) {
         if (counts[i] > 0) {
-            NNS_G2dEntryOamManagerOam(&q->screens[i].manager, q->screens[i].sprites, (u16)counts[i]);
+            NNS_G2dEntryOamManagerOam(&q->screens[i].manager.oam, q->screens[i].sprites,
+                    (u16)counts[i]);
         }
     }
 
@@ -1363,8 +1353,8 @@ int Ov020_RunQuizRounds(void) {
     Screen *screen = gOv020_Quiz.screen.screens;
 
     for (i = 0; i < 2; i++) {
-        NNS_G2dApplyOamManagerToHW(&screen->manager);
-        NNS_G2dResetOamManagerBuffer(&screen->manager);
+        NNS_G2dApplyOamManagerToHW(&screen->manager.oam);
+        NNS_G2dResetOamManagerBuffer(&screen->manager.oam);
         screen++;
     }
 
@@ -1675,7 +1665,8 @@ int Ov020_RunQuizRounds(void) {
     }
     for (i = 0; i < 2; i++) {
         if (counts[i] > 0) {
-            NNS_G2dEntryOamManagerOam(&q->screens[i].manager, q->screens[i].sprites, (u16)counts[i]);
+            NNS_G2dEntryOamManagerOam(&q->screens[i].manager.oam, q->screens[i].sprites,
+                    (u16)counts[i]);
         }
     }
     {
@@ -1792,8 +1783,8 @@ int Ov020_FadeOutQuiz(void) {
     int brightness;
 
     for (i = 0; i < 2; i++) {
-        NNS_G2dApplyOamManagerToHW(&screen->manager);
-        NNS_G2dResetOamManagerBuffer(&screen->manager);
+        NNS_G2dApplyOamManagerToHW(&screen->manager.oam);
+        NNS_G2dResetOamManagerBuffer(&screen->manager.oam);
         screen++;
     }
     out[0] = q->screens[0].sprites;
@@ -1802,7 +1793,8 @@ int Ov020_FadeOutQuiz(void) {
     counts[1] += Ov020_AddResultMarks(ROUNDS - 1, &q->screens[1].manager, &out[1]);
     for (i = 0; i < 2; i++) {
         if (counts[i] > 0) {
-            NNS_G2dEntryOamManagerOam(&q->screens[i].manager, q->screens[i].sprites, (u16)counts[i]);
+            NNS_G2dEntryOamManagerOam(&q->screens[i].manager.oam, q->screens[i].sprites,
+                    (u16)counts[i]);
         }
     }
 
@@ -1855,7 +1847,7 @@ int Ov020_FinishQuiz(void) {
     }
 
     if (q->textIndex != 0) {
-        Task_Invoke(q->textIndex);
+        Memory_Free(q->textIndex);
         q->textIndex = 0;
     }
     return 1;

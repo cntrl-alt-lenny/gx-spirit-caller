@@ -14,5 +14,5 @@ void SpriteList_Free(int engine) {
         queue = 0;
         break;
     }
-    Task_InvokeLocked(queue);
+    Memory_FreeBlock(queue);
 }

@@ -156,7 +156,7 @@ extern void Wifi_UpdateKeepAlive(WifiSession *session);            /* sends it w
 extern void Wifi_SetErrorCallback(WifiSession *session, WifiErrorCallback callback);
 extern void Wifi_SetDisconnectCallback(WifiSession *session, WifiClosedCallback callback);
 extern void Wifi_SetFriendRemovedCallback(WifiSession *session, void (*callback)(int, int));
-extern void func_02032fc8(WifiSession *session, int (*callback)(void));
+extern void Wifi_SetValueCallback(WifiSession *session, int (*callback)(void));
 extern void Wifi_SetRatingCallback(WifiSession *session, int (*callback)(int candidate));
 extern void Wifi_SetFriendStatusCallback(WifiSession *session, WifiFriendStatusCallback callback);
 extern void Wifi_SetLoginCallback(WifiSession *session, WifiLoginCallback callback);
@@ -209,6 +209,7 @@ typedef struct LinkSendList {
     void (*free)(void *block);
 } LinkSendList;                             /* 0x18 bytes */
 
+extern LinkSendList *gCurrentSendQueue;
 extern LinkSendList *SendQueue_GetCurrent(void);
 /* Makes the list the current one; without a list it allocates one. */
 extern void SendQueue_Create(LinkSendList *list, void *(*alloc)(int size, int align),

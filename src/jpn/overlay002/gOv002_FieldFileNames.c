@@ -25,7 +25,7 @@ extern char gOv002_FieldFileName26[];
 extern char gOv002_FieldFileName27[];
 extern char gOv002_FieldFileName_10D[];
 extern char gOv002_FieldFileName32[];
-extern char data_ov002_022cbf98[];
+extern char gOv002_FieldFileName33[];
 extern char gOv002_FieldFileName34[];
 extern char gOv002_FieldFileName35[];
 extern char gOv002_FieldFileName36[];
@@ -34,7 +34,7 @@ extern char gOv002_FieldFileName40[];
 extern char gOv002_FieldFileName41[];
 extern char gOv002_FieldFileName42[];
 extern char gOv002_FieldFileName43[];
-extern char data_ov002_022cbf50[];
+extern char gOv002_FieldFileName44[];
 extern char gOv002_FieldFileName45[];
 extern char gOv002_FieldFileName46[];
 extern char gOv002_FieldFileName47[];
@@ -74,7 +74,7 @@ char *gOv002_FieldFileNames[49] = {
     gOv002_FieldFileName5,
     gOv002_FieldFileName_10D,
     gOv002_FieldFileName32,
-    data_ov002_022cbf98,
+    gOv002_FieldFileName33,
     gOv002_FieldFileName34,
     gOv002_FieldFileName35,
     gOv002_FieldFileName36,
@@ -85,7 +85,7 @@ char *gOv002_FieldFileNames[49] = {
     gOv002_FieldFileName41,
     gOv002_FieldFileName42,
     gOv002_FieldFileName43,
-    data_ov002_022cbf50,
+    gOv002_FieldFileName44,
     gOv002_FieldFileName45,
     gOv002_FieldFileName46,
     gOv002_FieldFileName47,

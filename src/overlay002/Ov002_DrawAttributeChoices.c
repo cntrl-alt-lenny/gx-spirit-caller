@@ -26,7 +26,7 @@ void Ov002_DrawAttributeChoices(Ov002Dialog *self) {
     load.paletteOffset = -1;
     load.tileOffset = tile << 6;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
     GraphicsLoad_Init(&load);
     load.file = File_Load(gOv002_AttributeChoicesPath, 4, 0);
     load.layer = LAYER_DB_BG2;
@@ -34,7 +34,7 @@ void Ov002_DrawAttributeChoices(Ov002Dialog *self) {
     load.paletteOffset = -1;
     load.tileOffset = (tile + DISABLED_TILES) << 6;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
     map += 7;
     for (i = 0; i < ATTRIBUTE_CHOICES; i++) {
         int firstTile = (tile + ((((u16)(~self->bits >> 16) >> (i + 1)) & 1) * DISABLED_TILES))

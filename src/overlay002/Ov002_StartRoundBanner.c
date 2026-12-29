@@ -9,7 +9,7 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 struct Mtx22 { int _[4]; };
 extern void *File_Load(const char *path, int alignment, int group);
-extern void Task_Invoke(void *block);
+extern void Memory_Free(void *block);
 extern void MTX_SetScale22_(int *matrix, int a, int b);
 extern int Vram_ResetObjBanks(void);
 extern int Vram_ResetBgBanks(void);
@@ -69,8 +69,8 @@ void Ov002_StartRoundBanner(Ov002Banner *banner) {
     load.tileOffset = 0;
     load.paletteOffset = -1;
     GraphicsLoad_Run(&load);
-    Task_Invoke(bg2File);
-    Task_Invoke(bg3File);
+    Memory_Free(bg2File);
+    Memory_Free(bg3File);
     *(u16 *)0x05000000 = 0;
     {
         u32 display = *(volatile u32 *)0x04000000 & ~0x1f00;

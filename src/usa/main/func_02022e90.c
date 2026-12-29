@@ -2,7 +2,7 @@
 
 extern char gCardTexture16PathMarker[], gLoadQueueCard128Folder[], gMonsterPictureFolder[], gLoadQueueCardPictureDir[];
 extern void *File_Load(const char *path, int alignment, int group);
-extern void Task_Invoke(void *block);
+extern void Memory_Free(void *block);
 extern int String_Find(const char *text, const char *pattern);
 struct GraphicsFile;                /* game/graphics_file.h */
 extern int Texture_Load(struct GraphicsFile *file, int texture, int palette);
@@ -68,7 +68,7 @@ int LoadQueue_Run(int mode) {
         GraphicsLoad_Run(entry->out);
         break;
     }
-    Task_Invoke(entry->data);
+    Memory_Free(entry->data);
     entry->data = 0;
     if (entry->callback) {
         entry->callback(entry->arg);

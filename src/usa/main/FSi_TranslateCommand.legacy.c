@@ -4,8 +4,8 @@
 
 #include "../game/file_system.h"
 
-/* Despite its name, is_async returns true for synchronous requests that wait on syncQueue. */
-static inline int is_async(FsFile *request) {
+/* Tests the request flag FS_FILE_SYNC. */
+static inline int is_sync(FsFile *request) {
     if (request->flags & FS_FILE_SYNC) {
         return 1;
     } else {
@@ -20,7 +20,7 @@ int FSi_TranslateCommand(void *file, int command) {
     unsigned int bit = 1U << command;
     FSArchive *archive = request->archive;
 
-    if (is_async(request) != 0U) {
+    if (is_sync(request) != 0U) {
         archive->flags |= FS_ARCHIVE_SYNC_WAIT;
     } else {
         archive->flags |= FS_ARCHIVE_ASYNC_WAIT;
@@ -45,7 +45,7 @@ int FSi_TranslateCommand(void *file, int command) {
         result = gFsCommandHandlers[command](request);
     }
     if (result == FS_RESULT_ASYNC) {
-        if (is_async(request) != 0U) {
+        if (is_sync(request) != 0U) {
             int saved = OS_DisableIrq();
             while (archive->flags & FS_ARCHIVE_SYNC_WAIT) {
                 OS_SleepThread(&archive->syncQueue);
@@ -54,7 +54,7 @@ int FSi_TranslateCommand(void *file, int command) {
             OS_RestoreIrq(saved);
         }
     } else {
-        if (is_async(request) != 0U) {
+        if (is_sync(request) != 0U) {
             archive->flags &= ~FS_ARCHIVE_SYNC_WAIT;
             request->result = result;
         } else {

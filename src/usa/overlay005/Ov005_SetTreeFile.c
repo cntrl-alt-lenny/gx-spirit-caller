@@ -7,7 +7,7 @@ void Ov005_SetTreeFile(Tree *tree, TreeFile *file) {
     tree->header = file;
     tree->items = &file->root;
     tree->end = (char *)file + tree->header->size;
-    tree->states = Task_PostLocked((Ov005_GetTreeItemCount(tree) + 1) * 2, 4, 0);
+    tree->states = Memory_AllocForGroup((Ov005_GetTreeItemCount(tree) + 1) * 2, 4, 0);
     states = Ov005_GetTreeItemCount(tree) + 1;
     MIi_CpuClear16(0, tree->states, states * 2);
 }

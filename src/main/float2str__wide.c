@@ -13,7 +13,7 @@ extern unsigned short *wcscpy(unsigned short *dst, const unsigned short *src);
 extern const unsigned short gWideCharClasses[];
 extern unsigned short gWideUpperNegativeInfText[], gWideNegativeInfinityLower[], gWideInfString[],
     gWideInfinityText[];
-extern unsigned short data_02102ad8[], data_02102ae4[]; /* L"-NAN", L"-nan" */
+extern unsigned short gWideNegativeNanUpperText[], gWideNegativeNanLowerText[]; /* L"-NAN", L"-nan" */
 extern unsigned short gWideNanText[], gWideNanLowerText[];
 
 unsigned short *float2str__wide(double value, unsigned short *end, WidePrintfFormat format) {
@@ -65,9 +65,9 @@ unsigned short *float2str__wide(double value, unsigned short *end, WidePrintfFor
         if (decimal.negative) {
             result = end - 5;
             if ((conversion < 128 ? (gWideCharClasses[conversion] & CHAR_CLASS_UPPER) : 0)) {
-                wcscpy(result, data_02102ad8);
+                wcscpy(result, gWideNegativeNanUpperText);
             } else {
-                wcscpy(result, data_02102ae4);
+                wcscpy(result, gWideNegativeNanLowerText);
             }
         } else {
             result = end - 4;

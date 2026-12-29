@@ -42,7 +42,7 @@ int Ov002_UpdateFieldSpellEffect(Ov002Animation *self) {
         if (self->cardId == 0) {
             id = 0;
         } else {
-            Ov002_StartSpriteEffect(gOv002_SpriteEffects, 0x3c, 0, 0, 0);
+            Ov002_StartSpriteEffect(gOv002_SpriteEffects.slots, 0x3c, 0, 0, 0);
             id = self->cardId;
             sprintf(self->effects[3].path, gOv002_CardPictureNameFormat, id);
             sprintf(self->effects[4].path, gOv002_SharedCardEffectPath);

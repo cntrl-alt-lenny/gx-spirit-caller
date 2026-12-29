@@ -9,8 +9,8 @@ void Ov005_ReadTreeRows(TreeList *list) {
     int icon1, icon2;
 
     row = list->rows;
-    cursors = Task_PostLocked(list->levels * sizeof(ChildCursor), 4, 0);
-    ids = Task_PostLocked(list->levels * sizeof(int), 4, 0);
+    cursors = Memory_AllocForGroup(list->levels * sizeof(ChildCursor), 4, 0);
+    ids = Memory_AllocForGroup(list->levels * sizeof(int), 4, 0);
     ids[0] = Ov005_GetFirstChild(list->tree, 0, cursors);
     while (ids[level] != 0 || level > 0) {
         if (Ov005_GetItemState(list->tree, ids[level], ITEM_SHOWN)) {
@@ -48,6 +48,6 @@ void Ov005_ReadTreeRows(TreeList *list) {
     row->level = 0;
     row->text = 0;
     Ov005_ClearTreeListPage(list, list->page);
-    Task_InvokeLocked(ids);
-    Task_InvokeLocked(cursors);
+    Memory_FreeBlock(ids);
+    Memory_FreeBlock(cursors);
 }

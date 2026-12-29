@@ -132,7 +132,7 @@ extern WifiSession *Wifi_GetSession(void);
 extern int Wifi_SetUserRecord(WifiSession *self, const struct DwcUserData *userData);          /* takes it */
 extern int Wifi_GetUserRecord(WifiSession *self, struct DwcUserData *userData);          /* gives it */
 extern int Wifi_SetFriendKey(WifiSession *self, int index, const DwcRecord *key);      /* takes it */
-extern void func_02032fc8(WifiSession *obj, int (*value)(void));
+extern void Wifi_SetValueCallback(WifiSession *obj, int (*value)(void));
 extern void Wifi_SetRatingCallback(WifiSession *obj, int (*value)(int candidate));
 typedef void (*WifiLoginCallback)(int profileId);
 extern void Wifi_SetLoginCallback(WifiSession *session, WifiLoginCallback callback);
@@ -177,7 +177,7 @@ enum { INTERNET_CONNECTED = 4 };
 extern int Dwc_GetLocalPlayerId(void);                 /* this player's number in the match */
 extern int Dwc_GetPlayerCount(void);                 /* how many players there are */
 extern int DwcFriends_SetEncodedLocation(FriendIntroduction *text, int size);   /* tells the friends */
-extern int DwcMatch_GetServerInt(int candidate, const char *key, int fallback);     /* its value */
+extern int DwcMatch_GetServerInt(int candidate, const unsigned char *key, int fallback);
 extern void OS_HaltForever(void);                /* stops the console */
 
 /* Main's own task for the link, Wifi_StartLinkTask starts it. */

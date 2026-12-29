@@ -1,6 +1,6 @@
 extern void *File_Load(const char *path, int alignment, int group);
 extern unsigned short Card_GetIndex(int id);
-extern void Task_InvokeLocked(void *block);
+extern void Memory_FreeBlock(void *block);
 extern char gCardPasswordPricePath[];
 
 int Card_GetPasswordPrice(int card) {
@@ -9,7 +9,7 @@ int Card_GetPasswordPrice(int card) {
     unsigned short price = prices[index];
 
     if (prices != 0) {
-        Task_InvokeLocked(prices);
+        Memory_FreeBlock(prices);
     }
     return price;
 }

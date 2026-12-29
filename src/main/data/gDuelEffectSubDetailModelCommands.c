@@ -1,9 +1,9 @@
 #include "game/script_commands.h"
 
-extern u32 data_020e6164[];
+extern u32 gDuelEffectSubDetailWait[];
 extern u32 data_020e6170[];
-extern u32 data_020e6240[];
-extern ScriptModelData data_020f0de0[];
+extern u32 gDuelEffectSubDetailAnimation[];
+extern ScriptModelData gMonplaneModels[];
 
 u32 gDuelEffectSubDetailModelCommands[103] = {
     SC_SET(32, 0),
@@ -12,7 +12,7 @@ u32 gDuelEffectSubDetailModelCommands[103] = {
     SC_COPY(24, 42),
     SC_CALCULATE(OPERAND_NUMBER, SC_MULTIPLY, 24, 8),
     SC_CALCULATE(OPERAND_NUMBER, SC_DIVIDE, 24, 256),
-    SC_LOAD_MODEL(OPERAND_VALUE, 46, data_020f0de0),
+    SC_LOAD_MODEL(OPERAND_VALUE, 46, gMonplaneModels),
     SC_MOVE_TEXTURE(OPERAND_NUMBER, 0, 0, 0x6000),
     SC_MOVE_PALETTE(OPERAND_NUMBER, 0, 0, 0x8000),
     SC_COPY(21, 46),
@@ -20,7 +20,7 @@ u32 gDuelEffectSubDetailModelCommands[103] = {
     SC_JUMP_IF(OPERAND_NUMBER, SC_BITS_CLEAR, 32, 0x10, 0, gDuelEffectSubDetailModelCommands[33]),
     SC_JUMP_IF(OPERAND_NUMBER, SC_BITS_SET, 45, 0x1, 0, gDuelEffectSubDetailModelCommands[33]),
 
-    SC_CALL(data_020e6240),
+    SC_CALL(gDuelEffectSubDetailAnimation),
     SC_CALCULATE(OPERAND_NUMBER, SC_AND, 32, 0xf7ff),
     SC_CALCULATE(OPERAND_NUMBER, SC_OR, 33, 0x800),
 
@@ -32,7 +32,7 @@ u32 gDuelEffectSubDetailModelCommands[103] = {
     SC_CALL(gDuelEffectSubDetailModelCommands[48]),
     SC_JUMP(gDuelEffectSubDetailModelCommands),
 
-    SC_JUMP_IF(OPERAND_NUMBER, SC_BITS_CLEAR, 32, 0x4000, 0, data_020e6164),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_BITS_CLEAR, 32, 0x4000, 0, gDuelEffectSubDetailWait),
     SC_COPY(48, 36),
     SC_CALCULATE(OPERAND_NUMBER, SC_ADD, 48, -64),
     SC_SET_POSITION(OPERAND_VALUE, 35, 48, 37),

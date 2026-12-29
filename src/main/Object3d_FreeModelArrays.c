@@ -1,35 +1,35 @@
 /* Release the allocated model tables, including those filled before a load failed. */
 #include "game/object3d.h"
 
-extern void Task_InvokeLocked(void *block);
+extern void Memory_FreeBlock(void *block);
 
 int Object3d_FreeModelArrays(Model *model) {
     if (!model) {
         return 0;
     }
     if (model->materials) {
-        Task_InvokeLocked(model->materials);
+        Memory_FreeBlock(model->materials);
     }
     if (model->displayLists) {
-        Task_InvokeLocked(model->displayLists);
+        Memory_FreeBlock(model->displayLists);
     }
     if (model->nodes) {
-        Task_InvokeLocked(model->nodes);
+        Memory_FreeBlock(model->nodes);
     }
     if (model->matrixNodes) {
-        Task_InvokeLocked(model->matrixNodes);
+        Memory_FreeBlock(model->matrixNodes);
     }
     if (model->matrices) {
-        Task_InvokeLocked(model->matrices);
+        Memory_FreeBlock(model->matrices);
     }
     if (model->drawIndices) {
-        Task_InvokeLocked(model->drawIndices);
+        Memory_FreeBlock(model->drawIndices);
     }
     if (model->textures) {
-        Task_InvokeLocked(model->textures);
+        Memory_FreeBlock(model->textures);
     }
     if (model->palettes) {
-        Task_InvokeLocked(model->palettes);
+        Memory_FreeBlock(model->palettes);
     }
     return 1;
 }

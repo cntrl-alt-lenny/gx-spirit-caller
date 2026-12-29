@@ -1,7 +1,7 @@
 #include "game/sound_state.h"
 
-extern void func_02087d7c(SndHandle *handle, unsigned int trackMask, int value);
-extern void func_02087d54(SndHandle *handle, unsigned int trackMask, int value);
+extern void Snd_SetHandleTrackParam26(SndHandle *handle, unsigned int trackMask, int value);
+extern void Snd_SetHandleTrackParam25(SndHandle *handle, unsigned int trackMask, int value);
 
 int Sound_SetTrackParams26And25(int id, int param26, int param25) {
     SoundEntry *entry = Sound_FindEntry(id);
@@ -15,13 +15,13 @@ int Sound_SetTrackParams26And25(int id, int param26, int param25) {
     if (param26 >= 0) {
         entry->trackParam26 = param26;
         if (!(entry->state & (SOUND_WAITING | SOUND_STARTING))) {
-            func_02087d7c(&entry->sequence, 0xffff, param26);
+            Snd_SetHandleTrackParam26(&entry->sequence, 0xffff, param26);
         }
     }
     if (param25 >= 0) {
         entry->trackParam25 = param25;
         if (!(entry->state & (SOUND_WAITING | SOUND_STARTING))) {
-            func_02087d54(&entry->sequence, 0xffff, param25);
+            Snd_SetHandleTrackParam25(&entry->sequence, 0xffff, param25);
         }
     }
     return 1;

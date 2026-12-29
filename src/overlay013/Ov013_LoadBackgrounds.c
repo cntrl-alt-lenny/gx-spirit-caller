@@ -26,11 +26,11 @@ void Ov013_LoadBackgrounds(int unused) {
     setLoad(&load, LAYER_BG1, 0);
     load.file = File_Load(files.paths[0], 4, 0);
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
 
     GraphicsLoad_Init(&load);
     setLoad(&load, LAYER_DB_BG1, 0x2000);
     load.file = File_Load(files.paths[1], 4, 0);
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
 }

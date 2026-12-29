@@ -1,4 +1,4 @@
-; .bss from 0x0219c408 to 0x0219d2a8: objects that no C file defines yet.
+; .bss from 0x0219c408 to 0x0219cf90: objects that no C file defines yet.
 
         .bss
 
@@ -14,15 +14,3 @@ data_0219cf88:
         .global gSoundStreamStack
 gSoundStreamStack:
         .space 0x4
-        .global gSoundStreamPendingRequests
-gSoundStreamPendingRequests:
-        .space 0xc
-        .global gSoundFreeStreamRequests
-gSoundFreeStreamRequests:
-        .space 0xc
-        .global gSoundStreamThread
-gSoundStreamThread:
-        .space 0xc0
-        .global gSoundStreamNodes
-gSoundStreamNodes:
-        .space 0x240

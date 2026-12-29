@@ -13,7 +13,7 @@ void rcv_server_hello(CpsSsl *ssl, u8 *p) {
 
     /* The protocol version is not looked at. */
     p += 2;
-    func_02094688(p, ssl->serverRandom, CPS_SSL_RANDOM_SIZE);
+    MI_CpuCopyBytes(p, ssl->serverRandom, CPS_SSL_RANDOM_SIZE);
     p += CPS_SSL_RANDOM_SIZE;
     offered = ssl->hasSessionId;
     length = *p++;
@@ -27,7 +27,7 @@ void rcv_server_hello(CpsSsl *ssl, u8 *p) {
         if (length == 0) {
             ssl->hasSessionId = 0;
         } else {
-            func_02094688(p, ssl->at74.sessionId, CPS_SSL_SESSION_ID_SIZE);
+            MI_CpuCopyBytes(p, ssl->at74.sessionId, CPS_SSL_SESSION_ID_SIZE);
             ssl->hasSessionId = 1;
         }
         ssl->resumed = 0;

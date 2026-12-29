@@ -12,5 +12,5 @@ void Ov004_SetAossNetworkName(AossJoin *join, ClientNetwork *desc) {
 
     Fill16(&zero, desc->name, sizeof(desc->name));
     desc->nameBytes = join->nameLength;
-    func_02094688(join->name, desc->name, desc->nameBytes);
+    MI_CpuCopyBytes(join->name, desc->name, desc->nameBytes);
 }

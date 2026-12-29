@@ -17,8 +17,8 @@ void Ov000_LoadBackground(int variant, int picture, int partOfDay) {
 
     gOv000_Story.background.frontLoaded = 0;
     if (gOv000_Story.background.backFile) {
-        Task_Invoke(background->backFile);
-        Task_Invoke(background->backColours);
+        Memory_Free(background->backFile);
+        Memory_Free(background->backColours);
         background->backColours = 0;
         background->backFile = 0;
     }
@@ -63,7 +63,7 @@ void Ov000_LoadBackground(int variant, int picture, int partOfDay) {
     Copy32(colours, gOv000_BackgroundColours, EXTENDED_PALETTE_SIZE);
     Copy32(colours, gOv000_ShiftedColours, EXTENDED_PALETTE_SIZE);
     background->flags |= FRONT_LOADED | FRONT_COLOURS_WAITING;
-    Task_InvokeLocked(load.file);
+    Memory_FreeBlock(load.file);
 
     switch (background->effect) {
     case EFFECT_SCROLLING:
@@ -90,7 +90,7 @@ void Ov000_LoadBackground(int variant, int picture, int partOfDay) {
         background->backColoursWaiting = 1;
         REG_DB_BG1CNT = (REG_DB_BG1CNT & ~BGCNT_PRIORITY) | 3;
         colours = FILE_COLOURS(load.file);
-        background->backColours = Task_PostLocked(EXTENDED_PALETTE_SIZE, 4, 0);
+        background->backColours = Memory_AllocForGroup(EXTENDED_PALETTE_SIZE, 4, 0);
         Copy32(colours, background->backColours, EXTENDED_PALETTE_SIZE);
         break;
     case EFFECT_NONE:

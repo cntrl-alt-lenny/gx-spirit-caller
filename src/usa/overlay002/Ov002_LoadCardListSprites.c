@@ -2,7 +2,7 @@
 #include "../game/ov002_card_list_sprite.h"
 
 extern void *File_Load(const char *path, int alignment, int group);
-extern void Task_Invoke(void *block);
+extern void Memory_Free(void *block);
 
 /* Loads the card list's 14 sprite files at their tile offsets, without palettes. */
 void Ov002_LoadCardListSprites(void *menu) {
@@ -16,6 +16,6 @@ void Ov002_LoadCardListSprites(void *menu) {
         load.tileOffset = gOv002_CardListSpriteFiles[i].tileOffset;
         load.paletteOffset = -1;
         GraphicsLoad_Run(&load);
-        Task_Invoke(load.file);
+        Memory_Free(load.file);
     }
 }

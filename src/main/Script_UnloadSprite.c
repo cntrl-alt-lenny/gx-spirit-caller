@@ -1,6 +1,6 @@
 #include "game/script_objects.h"
 
-extern void Task_InvokeLocked(void *block);
+extern void Memory_FreeBlock(void *block);
 
 int Script_UnloadSprite(ScriptSprite *sprite) {
     u8 *motionFlags = &sprite->motion.flags;    /* taken before the test, as the original does */
@@ -11,7 +11,7 @@ int Script_UnloadSprite(ScriptSprite *sprite) {
         *motionFlags &= ~1;                 /* active */
     }
     if (sprite->paletteBuffer != 0) {
-        Task_InvokeLocked(sprite->paletteBuffer);
+        Memory_FreeBlock(sprite->paletteBuffer);
         sprite->paletteBuffer = 0;
     }
     sprite->active = 0;

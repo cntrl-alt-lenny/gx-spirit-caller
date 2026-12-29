@@ -6,7 +6,7 @@
 extern char gGpiServerErrorTag[];        /* "\\error\\" */
 extern char gGpiErrorCodeKey[];        /* "\\err\\" */
 extern char gGpiErrorMessageKey[];        /* "\\errmsg\\" */
-extern char data_02101250[];        /* "\\fatal\\" */
+extern char gGpiServerFatalKey[];        /* "\\fatal\\" */
 
 /* If `line` is an error message of the server: stores its code (if it has one) and its text (empty
  * if it has none), reports it if queueError is set, and returns 1. Returns 0 for any other
@@ -25,7 +25,7 @@ int Gpi_HandleServerError(GpConnection **connection, char *line, int queueError)
             c->errorMessage[0] = 0;
         }
         if (queueError != 0) {
-            isFatal = strstr((unsigned char *)line, (unsigned char *)data_02101250) != 0 ? 1 : 0;
+            isFatal = strstr((unsigned char *)line, (unsigned char *)gGpiServerFatalKey) != 0 ? 1 : 0;
             Gpi_QueueError(connection, GP_SERVER_ERROR, isFatal ? GP_FATAL : GP_NON_FATAL);
         }
         return 1;

@@ -7,7 +7,7 @@ extern void *__memcpy(void *dst, const void *src, unsigned long size);
 extern char gGpiInvalidInfoError[];
 extern char gGpiInvalidValueError[];
 extern char gGpiNickKey[];    /* \nick\ */
-extern char data_021007fc[];    /* \uniquenick\ */
+extern char gGpiProfileUniqueNickKey[];    /* \uniquenick\ */
 extern char gGpiEmailKey[];    /* \email\ */
 extern char gGpiPasswordKey[];    /* \password\ */
 extern char gGpFirstNameKey[];    /* \firstname\ */
@@ -66,7 +66,7 @@ int Gpi_SetProfileTextField(GpConnection **connection, int field, char *value) {
         REFUSE_EMPTY_VALUE
         Gpi_CopyString(text, value, GP_UNIQUE_NICK_SIZE);
         Gpi_CopyString(c->uniqueNick, text, GP_UNIQUE_NICK_SIZE);
-        CHECK(Gpi_AppendProfileUpdateField(connection, data_021007fc, text))
+        CHECK(Gpi_AppendProfileUpdateField(connection, gGpiProfileUniqueNickKey, text))
         break;
     case GP_FIELD_EMAIL:
         REFUSE_EMPTY_VALUE

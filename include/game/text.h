@@ -36,6 +36,6 @@ extern void Text_DrawOwn(TextState *text, char *string, char *tiles, int x, int 
 #define FONT_MONO_FIRST 5
 #define FONT_HEADER_SIZE 0x80
 extern char *gTextFontSheets[FONT_COUNT][2];
-extern char *gFontFileNames[FONT_COUNT][2];
+extern char *const gFontFileNames[FONT_COUNT][2];
 
 #endif /* GAME_TEXT_H_ */

@@ -3,7 +3,7 @@
 
 typedef struct SpritePalette {
     int format, extended;
-    int unk08;
+    unsigned int size;              /* colour data in bytes */
     union {
         unsigned int dataOffset; /* from the start of the palette block */
         void *data;

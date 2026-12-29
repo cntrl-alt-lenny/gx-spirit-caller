@@ -10,7 +10,7 @@ void *SpriteFile_LoadPalette(void **colours, char *path) {
         if (NNS_G2dGetUnpackedPaletteData(file, colours) != 0) {
             return file;
         }
-        Task_InvokeLocked(file);
+        Memory_FreeBlock(file);
     }
     return 0;
 }

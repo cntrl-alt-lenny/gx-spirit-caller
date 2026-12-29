@@ -24,7 +24,7 @@ extern void *Ov002_GetCardWordByCopy(int copy);
 extern unsigned int Ov002_FindCard(unsigned int copy);
 extern int Ov002_FindInGrave(int player, int copy);
 extern void Ov002_MoveGraveCopyToEnd(int player, int copy);
-extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
+#include "game/ov002_screen_command.h"
 extern int Ov002_IsScreenCommandBusy(int screen);
 static inline int pack(u16 hi, u16 lo) {
     return lo | (hi << 16);

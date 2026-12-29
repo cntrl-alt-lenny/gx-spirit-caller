@@ -2,7 +2,7 @@
 
 extern void Ov002_ExpirePhaseLinks(void);
 extern void Ov002_ClearBattleEffects(void);
-extern int Ov002_StartScreenCommand(int command, int args, int c, int d);
+#include "game/ov002_screen_command.h"
 extern int Ov002_IsScreenCommandBusy(int screen);
 
 void Ov002_EnterPhase(int phase) {

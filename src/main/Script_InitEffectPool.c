@@ -8,8 +8,8 @@ typedef struct {
     int count;
 } Pool;
 
-extern void *Task_PostLocked(int size, int alignment, int group);
-extern void Task_InvokeLocked(void *block);
+extern void *Memory_AllocForGroup(int size, int alignment, int group);
+extern void Memory_FreeBlock(void *block);
 extern int Script_ResetDisplayEffects(void);
 extern int Script_ResetEffect(ScriptEffect *o);
 Pool gScriptEffectPool = { 0 };
@@ -22,7 +22,7 @@ int Script_InitEffectPool(int count) {
     if (pool->entries == 0) {
         int size = pool->count * sizeof(ScriptEffect);
 
-        pool->entries = Task_PostLocked(size, 4, 0);
+        pool->entries = Memory_AllocForGroup(size, 4, 0);
         Fill32(0, pool->entries, size);
     }
     Script_ResetDisplayEffects();
@@ -33,7 +33,7 @@ int Script_FreeEffectPool(void) {
     Pool *pool = &gScriptEffectPool;
 
     if (pool->entries != 0) {
-        Task_InvokeLocked(pool->entries);
+        Memory_FreeBlock(pool->entries);
         pool->entries = 0;
     }
     Script_ResetDisplayEffects();

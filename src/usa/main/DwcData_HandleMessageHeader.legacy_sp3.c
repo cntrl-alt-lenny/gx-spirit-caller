@@ -17,7 +17,7 @@ typedef struct {
 extern Rec *gDwcDataWork;
 extern unsigned char DwcData_GetReceiveState(int playerId);
 extern int DwcData_GetMessageType(void *message);
-extern void func_02094688(void *src, void *dst, int n);
+extern void MI_CpuCopyBytes(void *src, void *dst, int n);
 
 void DwcData_HandleMessageHeader(int idx, void *msg, int len) {
     Rec *rec = &gDwcDataWork[idx];
@@ -31,7 +31,7 @@ void DwcData_HandleMessageHeader(int idx, void *msg, int len) {
         if (len != 8) {
             return;
         }
-        func_02094688(msg, buf, 8);
+        MI_CpuCopyBytes(msg, buf, 8);
         rec->x18 = buf[0];
         rec->x10 = 0;
         if (rec->x4 != 0 && rec->x8 >= rec->x18) {

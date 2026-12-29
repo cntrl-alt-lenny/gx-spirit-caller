@@ -25,7 +25,7 @@ void CardText_LoadAttributePicture(int attribute) {
     load.tileOffset = 0x20e0;
     load.paletteOffset = 0x40;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
     return;
 
 clear:

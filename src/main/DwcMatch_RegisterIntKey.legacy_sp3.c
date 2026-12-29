@@ -1,3 +1,4 @@
+#include "game/gs_key_names.h"
 /* The DwcMatchKey array of DWC_KEY_COUNT entries: each member has its own symbol, indexed by the
  * same byte offset. (An array of structs compiles the same but refers to the first symbol only.) */
 #include <runtime/string.h>
@@ -13,7 +14,6 @@ extern unsigned char gDwcMatchKeys_Value[]; /* value */
 extern void Dwc_FreeMemory(int allocationKind, void *memory, int size);
 extern void *Dwc_AllocateMemory(int allocationKind, int size);
 extern int DwcMatch_FindFreeKeyId(void);
-extern void GsReport_RegisterKeyName(int id, int name);
 extern int Runtime_GetStringLength(const char *text); /* strlen */
 
 /* Adds a number of the game's to the server entry under `name`: `id` is the key's earlier id, or
@@ -48,6 +48,6 @@ int DwcMatch_RegisterIntKey(unsigned int id, const char *name, const int *value)
     }
     strcpy(*(char **)(gDwcMatchKeys_Name + off), name);
     *(const int **)(gDwcMatchKeys_Value + off) = value;
-    GsReport_RegisterKeyName(id, *(int *)((int)gDwcMatchKeys_Name + off));
+    GsReport_RegisterKeyName(id, *(char **)((int)gDwcMatchKeys_Name + off));
     return id;
 }

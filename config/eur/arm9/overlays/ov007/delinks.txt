@@ -294,14 +294,18 @@ src/overlay007/data/ov007_attackNames.c:
     complete
     .data start:0x021b3318 end:0x021b3480
 
-src/overlay007/bss/data_ov007_bss.s:
+src/overlay007/gOv007_SceneState.c:
     complete
-    .bss start:0x021b3480 end:0x022334d0
+    .bss start:0x021b3480 end:0x022334c4
+
+src/overlay007/gOv007_MenuDestructor.c:
+    complete
+    .bss start:0x022334c4 end:0x022334d0
 
 src/overlay007/gOv007_Menu.c:
     complete
     .bss start:0x022334d0 end:0x02233520
 
-src/overlay007/bss/data_ov007_bss_2.s:
+src/overlay007/gOv007_ViewDestructor.c:
     complete
     .bss start:0x02233520 end:0x02233580

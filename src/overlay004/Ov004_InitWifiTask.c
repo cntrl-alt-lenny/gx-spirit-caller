@@ -1,6 +1,6 @@
 #include "ov004_wifi_task.h"
 
-extern int func_ov004_021d3ddc(void);
+extern int Ov004_Return123(void);
 extern int gWifiUserInfoStatus;                   /* was the Wi-Fi memory of the console correct? */
 #define USER_INFO_ERASED 3
 
@@ -26,7 +26,7 @@ int Ov004_InitWifiTask(WifiTask *task) {
         gWifiUserInfoStatus = 0;
     }
     Wifi_SetLoginCallback(Wifi_GetSession(), Ov004_OnLogin);
-    func_02032fc8(Wifi_GetSession(), func_ov004_021d3ddc);
+    Wifi_SetValueCallback(Wifi_GetSession(), Ov004_Return123);
     Wifi_SetRatingCallback(Wifi_GetSession(), Ov004_RateOpponent);
     return 0;
 }

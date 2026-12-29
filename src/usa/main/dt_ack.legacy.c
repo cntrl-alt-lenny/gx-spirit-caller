@@ -48,7 +48,7 @@ void dt_ack(CpsIpHeader *header, CpsTcpHeader *packet, unsigned int size) {
         }
         if (size != 0) {
             irq = OS_DisableIrq();
-            func_02094688((u8 *)packet + (packet->dataOffset & 0xf0) / 4,
+            MI_CpuCopyBytes((u8 *)packet + (packet->dataOffset & 0xf0) / 4,
                 socket->receiveBuffer + socket->receiveLength, size);
             socket->receiveLength += size;
             socket->receiveSequence += size;

@@ -11,7 +11,7 @@ void GsQuery_UpdateQueries(GsQuery *query) {
     GsQuery_ReceiveReplies(query, 0);
     GsQuery_ExpireQueries(query);
 
-    if (query->waiting.count > 0) {
+    if (query->pending.count > 0) {
         GsQuery_StartQueuedQueries(query);
     }
 
@@ -19,5 +19,5 @@ void GsQuery_UpdateQueries(GsQuery *query) {
         return;
     }
 
-    query->callback(query, QUERY_ALL_DONE, 0, query->user);
+    query->callback(query, QUERY_ALL_DONE, 0, query->arg);
 }

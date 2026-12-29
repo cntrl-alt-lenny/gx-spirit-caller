@@ -1,4 +1,4 @@
-extern char gPlayerTitleRequiredSpirits[];
+#include "game/spirit_tables.h"
 extern int PlayerTitle_IsUnlocked(int title);
 extern void PlayerTitle_Unlock(int title);
 extern int Duelist_GetRecord(int duelist, int result);
@@ -14,7 +14,7 @@ void PlayerTitle_CheckSpirits(int unused0) {
     {
         unsigned int n = 6;
         unsigned char *dst = duelists;
-        unsigned char *src = (unsigned char *)gPlayerTitleRequiredSpirits;
+        const unsigned char *src = gPlayerTitleRequiredSpirits.ids;
 
         do {
             dst[0] = src[0];

@@ -10,7 +10,7 @@ typedef struct {
     char *amPm, *dateTime, *time, *date, *time24, *weekdays, *months, *unk1C;
 } TimeFormats;
 
-extern CharacterOrder data_0210277c;
-extern TimeFormats data_0210278c;
+extern CharacterOrder gAsciiCharacterOrder;
+extern TimeFormats gTimeFormats;
 
 #endif

@@ -20,7 +20,7 @@ void Ov016_EraseFriend(Roster *roster) {
         if (i == roster->count - 1) {
             MI_CpuFill8(friend, 0, sizeof(Friend));
         } else {
-            func_02094688(friend + 1, friend, sizeof(Friend));
+            MI_CpuCopyBytes(friend + 1, friend, sizeof(Friend));
         }
     }
     if (--roster->count == 0) {

@@ -26,11 +26,11 @@ void Ov000_UpdateMenu(void) {
     case MENU_PHASE_NONE:
         break;
     case MENU_PHASE_STARTS:
-        func_ov000_021ac810(0);
+        Ov000_ClearMenuWaitValue(0);
         window->menuPhase++;
         break;
     case MENU_PHASE_LOADS:
-        if (func_ov000_021ac834() != 0) {
+        if (Ov000_ShouldMenuWait() != 0) {
             return;
         }
         Ov000_ShowPlanes(0, window->menuPlanes);
@@ -42,10 +42,10 @@ void Ov000_UpdateMenu(void) {
         Ov000_DrawMenu(window->heading, window->choices);
         window->labelStale = 1;
         if (window->heading != 0) {
-            Task_InvokeLocked(window->heading);
+            Memory_FreeBlock(window->heading);
         }
         if (window->choices != 0) {
-            Task_InvokeLocked(window->choices);
+            Memory_FreeBlock(window->choices);
         }
         window->choices = 0;
         window->heading = 0;
@@ -91,7 +91,7 @@ void Ov000_UpdateMenu(void) {
         window->menuTime = (u8)time;
         break;
     case MENU_PHASE_CLOSED:
-        if (func_ov000_021ac834() != 0) {
+        if (Ov000_ShouldMenuWait() != 0) {
             return;
         }
         window->menuPhase++;

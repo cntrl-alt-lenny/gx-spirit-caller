@@ -33,7 +33,7 @@ void send_ip_frag(void *header, u32 prefix, void *data, u32 length, u32 address,
         }
     }
     /* 8 is the size of the bytes at gLlcSnapIpHeader that are used */
-    func_02094688(gLlcSnapIpHeader, p - sizeof(CpsIpHeader) - 8, 8);
+    MI_CpuCopyBytes(gLlcSnapIpHeader, p - sizeof(CpsIpHeader) - 8, 8);
     value = OS_DisableIrq();
     put_in_buffer(gOwnMacAddress, gOwnMacAddress, p - sizeof(CpsIpHeader) - 8,
         prefix + (sizeof(CpsIpHeader) + 8), data, length);

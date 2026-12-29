@@ -1,13 +1,10 @@
-typedef struct {
-    char *v[18];
-} Table;
+#include "../game/script_names.h"
 
-extern Table gSpiritDuelistNames;
 extern int Duelist_IsSpirit(int id);
 extern char *GameText_Get(int id);
 
 char *Duelist_GetNameVariant(int duelist, int shortName) {
-    Table names = gSpiritDuelistNames;
+    SpiritNames names = gSpiritDuelistNames;
     int base;
 
     if (Duelist_IsSpirit(duelist) != 0) {

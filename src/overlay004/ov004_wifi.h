@@ -147,8 +147,10 @@ typedef struct {
     u8 penUp : 1;
 } InputWork;
 
+#include "game/sound_archive.h"
+
 typedef struct {
-    u8 heap[0x90];
+    SndArc archive;
     SndHandle handle;
     void *data;
     UiTask *task;
@@ -478,15 +480,7 @@ typedef struct {
 } LinkPacket;
 
 /* The program sent to the other console. */
-typedef struct {
-    const char *filePath;
-    const u16 *title;
-    const u16 *description;
-    const char *pictureFile;
-    const char *colourFile;
-    u32 gameId;
-    u8 consoleLimit;
-} DownloadProgram;
+#include "game/mb_program.h"
 
 /* What the caller hands over: the same, with the number of this console's
  * language in place of the players. */
@@ -548,7 +542,7 @@ typedef struct {
     u8 request;
     u8 unk_aad[3];
     Packet *sendPacket;
-    DownloadProgram game;
+    MbProgram game;
 } ShareWork;
 
 /* Moving the connection settings to another console. */
@@ -636,7 +630,7 @@ extern void OS_Sleep(u32 delay);
 /* Stops the program. */
 extern void OS_HaltForever(void);
 /* Copies by byte; the other fills and copies are in <nitro/mi.h>. */
-extern void func_02094688(const void *src, void *dst, u32 size);
+extern void MI_CpuCopyBytes(const void *src, void *dst, u32 size);
 /* Formats text in 16-bit characters. */
 extern int swprintf(u16 *dst, u32 size, const u16 *format, ...);
 
@@ -650,7 +644,7 @@ extern void GX_LoadBG1Scr(const void *src, unsigned int offset, unsigned int siz
 extern void GXS_LoadBG0Scr(const void *src, unsigned int offset, unsigned int size);
 
 /* Wireless library: everything answers through a callback. */
-extern int WM_Disconnect(void (*callback)(WirelessReply *callback), u32 aid);
+extern int WM_Disconnect(WmCallback callback, u32 aid);
 extern int WM_EndParent(WmCallback callback);
 extern int WM_StartParent(WmCallback callback);
 extern int WM_SetParentParameter(WmCallback callback, struct WmParentParameter *param);

@@ -38,7 +38,7 @@ void try_fill_record(CpsSocket *socket) {
     } else {
         complete = 0;
     }
-    func_02094688(p, ssl->record + ssl->recordPosition, count);
+    MI_CpuCopyBytes(p, ssl->record + ssl->recordPosition, count);
     CPSi_SocConsumeRaw(count, socket);
     if (complete) {
         parse_record_in_buf(ssl, ssl->record);

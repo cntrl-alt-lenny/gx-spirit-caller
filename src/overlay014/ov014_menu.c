@@ -207,7 +207,7 @@ int Ov014_InitLowerScreen(CharaMakeMenu *menu) {
     load.paletteOffset = PALETTE_SIZE;
     load.map = 0;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
 
     {
         u16 *map;
@@ -274,7 +274,7 @@ int Ov014_InitLowerScreen(CharaMakeMenu *menu) {
     load.paletteOffset = 2 * PALETTE_SIZE;
     load.map = -1;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
     GraphicsLoad_Init(&load);
     load.file = File_Load(gOv014_PathDialogUnite, 4, 0);
     load.layer = LAYER_DB_OBJ;
@@ -282,7 +282,7 @@ int Ov014_InitLowerScreen(CharaMakeMenu *menu) {
     load.tileOffset = 0x3000;
     load.paletteOffset = PALETTE_SIZE;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
     MIi_CpuCopyFast(gTextPalette, DB_BG_PALETTE(3), PALETTE_SIZE);
 
     GraphicsLoad_Init(&load);
@@ -292,7 +292,7 @@ int Ov014_InitLowerScreen(CharaMakeMenu *menu) {
     load.useExtendedPalette = 0;
     load.paletteOffset = 0;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
     GraphicsLoad_Init(&load);
     load.file = File_Load(gOv014_PathCursor02, 4, 0);
     load.layer = LAYER_DB_OBJ;
@@ -300,7 +300,7 @@ int Ov014_InitLowerScreen(CharaMakeMenu *menu) {
     load.tileOffset = CURSOR_ARROW_TILE * 128;
     load.paletteOffset = -1;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
     GraphicsLoad_Init(&load);
     load.file = File_Load(gOv014_PathCursor03, 4, 0);
     load.layer = LAYER_DB_OBJ;
@@ -308,7 +308,7 @@ int Ov014_InitLowerScreen(CharaMakeMenu *menu) {
     load.tileOffset = CURSOR_OK_TILE * 128;
     load.paletteOffset = -1;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
 
     {
         SpriteFiles files = {

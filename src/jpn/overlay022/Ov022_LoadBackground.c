@@ -38,5 +38,5 @@ void Ov022_LoadBackground(int file, int layer, int useSlot2, u16 *colours) {
         int size = GraphicsFile_GetPaletteSize(data);
         MIi_CpuCopy16(GraphicsFile_GetPalette(data), colours, size);
     }
-    Task_Invoke(data);
+    Memory_Free(data);
 }

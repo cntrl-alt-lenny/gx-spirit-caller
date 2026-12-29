@@ -62,7 +62,7 @@ void Ov011_PlacePeople(void) {
     DuelistState *record;
     int open, found, index, place;
     const MapArea *places;
-    StoryEvent *event;
+    const MapMark *event;
     int dx, dy;
 
     switch (gOv011_MapScene.work.view) {

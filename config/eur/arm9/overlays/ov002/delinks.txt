@@ -14045,11 +14045,11 @@ src/overlay002/data/gOv002_EndPhaseSteps.c:
     complete
     .rodata start:0x022c841c end:0x022c84c4
 
-src/overlay002/data/data_ov002_022c84c4.c:
+src/overlay002/data/gOv002_StandbyPhaseRepeatedSteps.c:
     complete
     .rodata start:0x022c84c4 end:0x022c84d4
 
-src/overlay002/data/data_ov002_022c84d4.c:
+src/overlay002/data/gOv002_StandbyPhaseSteps.c:
     complete
     .rodata start:0x022c84d4 end:0x022c85e0
 
@@ -14125,11 +14125,11 @@ src/overlay002/data/gOv002_ActAndOperatingPaths.c:
     complete
     .rodata start:0x022ca4c8 end:0x022ca4d0
 
-src/overlay002/data/data_ov002_022ca4d0.c:
+src/overlay002/data/gOv002_MenuButtonNames.c:
     complete
     .rodata start:0x022ca4d0 end:0x022ca4e4
 
-src/overlay002/data/data_ov002_022ca4e4.c:
+src/overlay002/data/gOv002_ActionButtonNames.c:
     complete
     .rodata start:0x022ca4e4 end:0x022ca510
 
@@ -14243,7 +14243,7 @@ src/overlay002/data/gOv002_ChainReplyLineBreak.c:
     complete
     .data start:0x022ca9b8 end:0x022ca9bc
 
-src/overlay002/data/gOv002_FusionRecipes.s:
+src/overlay002/data/gOv002_FusionRecipes.c:
     complete
     .data start:0x022ca9bc end:0x022cacbc
 
@@ -14367,7 +14367,7 @@ src/overlay002/data/gOv002_TimeBasePathFormat.c:
     complete
     .data start:0x022cc3bc end:0x022cc418
 
-src/overlay002/data/data_ov002_022cc418.c:
+src/overlay002/data/gOv002_TextColourPath.c:
     complete
     .data start:0x022cc418 end:0x022cc434
 
@@ -14395,7 +14395,7 @@ src/overlay002/data/gOv002_ResultRateFormat.c:
     complete
     .data start:0x022cc8e0 end:0x022cc8f0
 
-src/overlay002/data/data_ov002_022cc8f0.c:
+src/overlay002/data/gOv002_PhaseLabelEp.c:
     complete
     .data start:0x022cc8f0 end:0x022cc92c
 
@@ -14463,7 +14463,7 @@ src/overlay002/data/gOv002_DuelPlaceEffectSets.s:
     complete
     .data start:0x022ccd24 end:0x022cce28
 
-src/overlay002/data/gOv002_AttackAnimations.s:
+src/overlay002/data/gOv002_AttackAnimations.c:
     complete
     .data start:0x022cce28 end:0x022ccfd8
 
@@ -14491,12 +14491,48 @@ src/overlay002/data/gOv002_MiniMonsterPalettePath.c:
     complete
     .data start:0x022cd068 end:0x022cd090
 
-src/overlay002/data/gOv002_SpriteEffectDefinitions.s:
+src/overlay002/data/gOv002_SpriteEffectDefinitions.c:
     complete
     .data start:0x022cd090 end:0x022cd300
 src/overlay002/bss/data_ov002_bss.s:
     complete
-    .bss start:0x022cd300 end:0x022d11bc
+    .bss start:0x022cd300 end:0x022cd3f4
+
+src/overlay002/bss/data_ov002_bss_battle.s:
+    complete
+    .bss start:0x022cd3f4 end:0x022d100c
+
+src/overlay002/gOv002_CardRotationAffines.c:
+    complete
+    .bss start:0x022d100c end:0x022d11bc
+src/overlay002/gOv002_DuelBanner.c:
+    complete
+    .bss start:0x022d1400 end:0x022d1410
+
 src/overlay002/bss/data_ov002_bss_2.s:
     complete
-    .bss start:0x022d1400 end:0x022d2980
+    .bss start:0x022d1410 end:0x022d1a48
+
+src/overlay002/gOv002_CardInfo.c:
+    complete
+    .bss start:0x022d1a48 end:0x022d1a9c
+
+src/overlay002/gOv002_ActionMenu.c:
+    complete
+    .bss start:0x022d1a9c end:0x022d1ae4
+
+src/overlay002/gOv002_PhaseBar.c:
+    complete
+    .bss start:0x022d1ae4 end:0x022d1b64
+
+src/overlay002/gOv002_CardTextView.c:
+    complete
+    .bss start:0x022d1b64 end:0x022d1b70
+
+src/overlay002/gOv002_DuelEffectsDestructor.c:
+    complete
+    .bss start:0x022d1b70 end:0x022d28f0
+
+src/overlay002/gOv002_SpriteEffectsDestructor.c:
+    complete
+    .bss start:0x022d28f0 end:0x022d2980

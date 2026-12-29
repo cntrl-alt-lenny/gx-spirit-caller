@@ -75,7 +75,7 @@ src/usa/main/func_02000a78.s:
 libs/nitro/func_02000b60.legacy.c:
     complete
     .text start:0x02000b60 end:0x02000b64
-libs/nitro/func_02000b64.legacy.c:
+libs/nitro/Runtime_BeforeStaticInitStub.legacy.c:
     complete
     .text start:0x02000b64 end:0x02000b68
 src/usa/main/main.c:
@@ -347,7 +347,7 @@ src/usa/main/Screen_Reset.c:
 src/usa/main/Array_FindSorted.c:
     complete
     .text start:0x02005994 end:0x02005a44
-src/usa/main/Array_RemoveDuplicates.c:
+src/usa/main/Array_RemoveAdjacentDuplicates.c:
     complete
     .text start:0x02005a44 end:0x02005b1c
 src/usa/main/SpriteList_GetAffine.c:
@@ -434,7 +434,7 @@ src/usa/main/Memory_AllocIrqOff.c:
     complete
     .text start:0x02006318 end:0x0200634c
 
-src/usa/main/Task_InvokeLockedIrq.c:
+src/usa/main/Memory_FreeBlockIrqOff.c:
     complete
     .text start:0x0200634c end:0x02006378
 
@@ -450,11 +450,11 @@ src/usa/main/Main_RunLoop.c:
 src/usa/main/func_020067dc.legacy.c:
     complete
     .text start:0x020067dc end:0x020067e0
-src/usa/main/Task_PostLocked.c:
+src/usa/main/Memory_AllocForGroup.c:
     complete
     .text start:0x020067e0 end:0x02006854
 
-src/usa/main/Task_InvokeLocked.c:
+src/usa/main/Memory_FreeBlock.c:
     complete
     .text start:0x02006854 end:0x02006898
 
@@ -1712,7 +1712,7 @@ src/usa/main/MapMark_GetEntry.c:
 src/usa/main/Duelist_CountDuel.c:
     complete
     .text start:0x0201ac44 end:0x0201ad50
-src/usa/main/func_0201ad50.c:
+src/usa/main/SysWork_ReturnZeroStub.c:
     complete
     .text start:0x0201ad50 end:0x0201ad60
 
@@ -3727,7 +3727,7 @@ src/usa/main/Sound_StartShortRamp.c:
     complete
     .text start:0x020386fc end:0x0203875c
 
-src/usa/main/func_0203875c.c:
+src/usa/main/Sound_ClearListenerFlags.c:
     complete
     .text start:0x0203875c end:0x02038770
 
@@ -5354,11 +5354,11 @@ src/usa/main/DwcData_CanSendMessageType1.c:
 src/usa/main/Dwc_InitLibrary.c:
     complete
     .text start:0x02052b60 end:0x02052bc4
-src/usa/main/func_02052bc4.c:
+src/usa/main/Dwc_InspectLoginIds.c:
     complete
     .text start:0x02052bc4 end:0x02052be4
 
-src/usa/main/func_02052be4.legacy_sp3.c:
+src/usa/main/Dwc_InspectRecord.legacy_sp3.c:
     complete
     .text start:0x02052be4 end:0x02052c68
 src/usa/main/DWC_IsEqualFriendData.legacy_sp3.c:
@@ -6793,7 +6793,7 @@ src/usa/main/GsQuery_ExpireQueries.legacy_sp3.c:
 src/usa/main/GsQuery_ReceiveReplies.legacy_sp3.c:
     complete
     .text start:0x02067c74 end:0x02067e18
-src/usa/main/func_02067e18.c:
+src/usa/main/GsQuery_HandleReplySocketStub.c:
     complete
     .text start:0x02067e18 end:0x02067e20
 src/usa/main/GsQuery_HandleTextReply.legacy_sp3.c:
@@ -9267,11 +9267,11 @@ src/usa/main/Snd_SetTempoRatio.legacy_sp3.c:
     complete
     .text start:0x02087c44 end:0x02087c6c
 
-src/usa/main/func_02087c6c.legacy_sp3.c:
+src/usa/main/Snd_SetHandleTrackParam25.legacy_sp3.c:
     complete
     .text start:0x02087c6c end:0x02087c94
 
-src/usa/main/func_02087c94.legacy_sp3.c:
+src/usa/main/Snd_SetHandleTrackParam26.legacy_sp3.c:
     complete
     .text start:0x02087c94 end:0x02087cbc
 
@@ -10826,7 +10826,7 @@ libs/nitro/MI_Copy64B.legacy.c:
 src/usa/main/func_02094500.s:
     complete
     .text start:0x02094500 end:0x02094594
-src/usa/main/func_02094688.s:
+src/usa/main/MI_CpuCopyBytes.s:
     complete
     .text start:0x02094594 end:0x020946c4
 libs/nitro/MI_SwapWord.legacy.c:
@@ -12674,7 +12674,7 @@ src/usa/main/func_020b22ac.s:
 src/usa/main/func_020b2660.s:
     complete
     .text start:0x020b2660 end:0x020b287c
-src/usa/main/func_020b287c.c:
+src/usa/main/Runtime_ReturnIntMax.c:
     complete
     .text start:0x020b287c end:0x020b2884
 src/usa/main/func_020b2884.s:
@@ -12780,9 +12780,9 @@ src/usa/main/data/data_020b425c.s:
     complete
     .rodata start:0x020b425c end:0x020b458c
 
-src/usa/main/data/data_020b46b8.c:
+src/usa/main/data/gMailInitialOpenMask.c:
     complete
-    .rodata start:0x020b46b8 end:0x020b4766
+    .rodata start:0x020b4678 end:0x020b4814
 
 src/usa/main/gDepthBufferW.c:
     complete
@@ -12844,9 +12844,29 @@ src/usa/main/data/gDefaultOwnerName.c:
     complete
     .data start:0x020c3eb0 end:0x020c3eb4
 
-src/usa/main/data/data_020c4124.s:
+src/usa/main/data/gSceneTable.c:
     complete
-    .data start:0x020c4124 end:0x020c44c4
+    .data start:0x020c4124 end:0x020c43e4
+
+src/usa/main/data/gConfirmHintText.c:
+    complete
+    .data start:0x020c43e4 end:0x020c43f0
+
+src/usa/main/data/gDuelSelectPlaceName_47.c:
+    complete
+    .data start:0x020c43f0 end:0x020c4428
+
+src/usa/main/data/gDuelSelectPlaceName46.c:
+    complete
+    .data start:0x020c4428 end:0x020c4470
+
+src/usa/main/data/gDuelSelectPlaceName_56.c:
+    complete
+    .data start:0x020c4470 end:0x020c44b8
+
+src/usa/main/data/gDuelSelectPlaceName62.c:
+    complete
+    .data start:0x020c44b8 end:0x020c44f8
 
 src/usa/main/data/gDuelSelectOnText.c:
     complete
@@ -12944,7 +12964,7 @@ src/usa/main/data/gCardUnknownTypeName.c:
     complete
     .data start:0x020c6c8c end:0x020c6c90
 
-src/usa/main/data/data_020c76c0.c:
+src/usa/main/data/gStaffRollPairGameExitReturnCommands.c:
     complete
     .data start:0x020c76c0 end:0x020c76c4
 
@@ -12956,7 +12976,7 @@ src/usa/main/data/gMiniMonsterCount.c:
     complete
     .data start:0x020c7a60 end:0x020c7a64
 
-src/usa/main/data/data_020c7a64.s:
+src/usa/main/data/gMiniMonsterInfos.c:
     complete
     .data start:0x020c7a64 end:0x020c8da0
 
@@ -12964,7 +12984,7 @@ src/usa/main/data/gSummonViewCount.c:
     complete
     .data start:0x020c8da0 end:0x020c8da4
 
-src/usa/main/data/data_020c8da4.s:
+src/usa/main/data/gSummonViews.c:
     complete
     .data start:0x020c8da4 end:0x020c95b0
 
@@ -12972,15 +12992,15 @@ src/usa/main/data/gCardModelCount.c:
     complete
     .data start:0x020c95b0 end:0x020c95b4
 
-src/usa/main/data/data_020c95b4.s:
+src/usa/main/data/gCardModels.c:
     complete
     .data start:0x020c95b4 end:0x020ccf60
 
-src/usa/main/data/data_020cd620.c:
+src/usa/main/data/gBattleCutInStopCommands.c:
     complete
     .data start:0x020cd620 end:0x020cd624
 
-src/usa/main/data/data_020cd874.c:
+src/usa/main/data/gBattleCutInModel2StopCommands.c:
     complete
     .data start:0x020cd874 end:0x020cd878
 
@@ -13164,59 +13184,63 @@ src/usa/main/data/data_020e1770.c:
     complete
     .data start:0x020e1770 end:0x020e1774
 
-src/usa/main/data/data_020e1774.c:
+src/usa/main/data/gDuelEffectsMainLightSetCommands.c:
     complete
     .data start:0x020e1774 end:0x020e1778
 
-src/usa/main/data/data_020e1d08.c:
+src/usa/main/data/gDuelEffectsMainModel51_Stop.c:
     complete
     .data start:0x020e1d08 end:0x020e1d0c
 
-src/usa/main/data/data_020e1ea8.c:
+src/usa/main/data/gDuelEffectsMainModel51_Return.c:
     complete
     .data start:0x020e1ea8 end:0x020e1eac
 
-src/usa/main/data/data_020e233c.c:
+src/usa/main/data/gDuelEffectsMainModel53_Stop.c:
     complete
     .data start:0x020e233c end:0x020e2340
 
-src/usa/main/data/data_020e26d8.c:
+src/usa/main/data/gDuelEffectsMainModel53_Return.c:
     complete
     .data start:0x020e26d8 end:0x020e26dc
 
-src/usa/main/data/data_020e2890.c:
+src/usa/main/data/gDuelEffectsMainModel54And55_Stop.c:
     complete
     .data start:0x020e2890 end:0x020e2894
 
-src/usa/main/data/data_020e2a14.c:
+src/usa/main/data/gDuelEffectsMainModel54And55_Return.c:
     complete
     .data start:0x020e2a14 end:0x020e2a18
 
-src/usa/main/data/data_020e2d2c.c:
+src/usa/main/data/gDuelEffectsMainModel56_Stop.c:
     complete
     .data start:0x020e2d2c end:0x020e2d30
 
-src/usa/main/data/data_020e3184.c:
+src/usa/main/data/gDuelEffectsMainModel56_Return.c:
     complete
     .data start:0x020e3184 end:0x020e3188
 
-src/usa/main/data/data_020e4260.c:
+src/usa/main/data/gDuelEffectsMainMeshUpdate_Return.c:
     complete
     .data start:0x020e4260 end:0x020e4264
 
-src/usa/main/data/data_020e4420.c:
+src/usa/main/data/gDuelEffectsMainMeshScale_Return.c:
     complete
     .data start:0x020e4420 end:0x020e4424
 
-src/usa/main/data/data_020e6268.c:
+src/usa/main/data/gDuelEffectSubDetailAnimation_Return.c:
     complete
     .data start:0x020e6268 end:0x020e626c
 
-src/usa/main/data/data_020f8b80.s:
+src/usa/main/data/gListPageScript.c:
     complete
-    .data start:0x020f8b80 end:0x020f8f10
+    .data start:0x020f8b80 end:0x020f8ee8
 
-src/usa/main/data/data_020f8f10.c:
+src/usa/main/data/gListPageBackgroundCommands.c:
+    complete
+    .data start:0x020f8ee8 end:0x020f8f10
+
+src/usa/main/data/gListPageBackgroundReset.c:
     complete
     .data start:0x020f8f10 end:0x020f8f14
 
@@ -13224,15 +13248,15 @@ src/usa/main/data/data_020f8f14.s:
     complete
     .data start:0x020f8f14 end:0x020f8fd0
 
-src/usa/main/data/data_020f9920.c:
+src/usa/main/data/gListPagePictureReturn.c:
     complete
     .data start:0x020f9920 end:0x020f9924
 
-src/usa/main/data/data_020f99d0.c:
+src/usa/main/data/gListPagePicturePaletteReturn.c:
     complete
     .data start:0x020f99d0 end:0x020f99d4
 
-src/usa/main/data/data_020f9b38.c:
+src/usa/main/data/gListPageAnimatedSpriteReset.c:
     complete
     .data start:0x020f9b38 end:0x020f9b3c
 
@@ -13244,7 +13268,7 @@ src/usa/main/data/data_020f9c28.c:
     complete
     .data start:0x020f9c28 end:0x020f9c2c
 
-src/usa/main/data/data_020f9e84.c:
+src/usa/main/data/gListPageSpriteHide.c:
     complete
     .data start:0x020f9e84 end:0x020f9e88
 
@@ -13264,11 +13288,15 @@ src/usa/main/data/data_020fb734.c:
     complete
     .data start:0x020fb734 end:0x020fb738
 
-src/usa/main/data/data_020fb8a0.s:
+src/usa/main/data/gRecipeListScript.c:
     complete
-    .data start:0x020fb8a0 end:0x020fb9f8
+    .data start:0x020fb8a0 end:0x020fb9c0
 
-src/usa/main/data/data_020fb9f8.c:
+src/usa/main/data/gRecipeListBackgroundCommands.c:
+    complete
+    .data start:0x020fb9c0 end:0x020fb9f8
+
+src/usa/main/data/gRecipeListBackgroundReset.c:
     complete
     .data start:0x020fb9f8 end:0x020fb9fc
 
@@ -13276,7 +13304,7 @@ src/usa/main/data/data_020fb9fc.s:
     complete
     .data start:0x020fb9fc end:0x020fbab0
 
-src/usa/main/data/data_020fbaf0.c:
+src/usa/main/data/gRecipeListAnimatedSpriteReset.c:
     complete
     .data start:0x020fbaf0 end:0x020fbaf4
 
@@ -13288,7 +13316,7 @@ src/usa/main/data/data_020fbbec.c:
     complete
     .data start:0x020fbbec end:0x020fbbf0
 
-src/usa/main/data/data_020fbce0.c:
+src/usa/main/data/gOv006_DialogSpriteReset.c:
     complete
     .data start:0x020fbce0 end:0x020fbce4
 
@@ -13296,7 +13324,7 @@ src/usa/main/data/data_020fbd50.c:
     complete
     .data start:0x020fbd50 end:0x020fbd54
 
-src/usa/main/data/data_020fbf08.c:
+src/usa/main/data/gRecipeMenuSpriteReset.c:
     complete
     .data start:0x020fbf08 end:0x020fbf0c
 
@@ -13304,7 +13332,7 @@ src/usa/main/data/data_020fbf8c.c:
     complete
     .data start:0x020fbf8c end:0x020fbf90
 
-src/usa/main/data/data_020fc004.c:
+src/usa/main/data/gRecipeMenuSpritePlaybackReturn.c:
     complete
     .data start:0x020fc004 end:0x020fc008
 
@@ -13324,19 +13352,23 @@ src/usa/main/data/data_020fc580.c:
     complete
     .data start:0x020fc580 end:0x020fc584
 
-src/usa/main/data/data_020fd6fc.c:
+src/usa/main/data/gModelViewModel0Return.c:
     complete
     .data start:0x020fd6fc end:0x020fd700
 
-src/usa/main/data/data_020fd83c.c:
+src/usa/main/data/gModelViewModel0AnimationReturn.c:
     complete
     .data start:0x020fd83c end:0x020fd840
 
-src/usa/main/data/data_020fdca0.s:
+src/usa/main/data/gPackPageListScript.c:
     complete
-    .data start:0x020fdca0 end:0x020fdde8
+    .data start:0x020fdca0 end:0x020fddb8
 
-src/usa/main/data/data_020fdde8.c:
+src/usa/main/data/gPackPageListBase01Commands.c:
+    complete
+    .data start:0x020fddb8 end:0x020fdde8
+
+src/usa/main/data/gPackPageListBackgroundClearValue33.c:
     complete
     .data start:0x020fdde8 end:0x020fddec
 
@@ -13344,7 +13376,7 @@ src/usa/main/data/data_020fddec.s:
     complete
     .data start:0x020fddec end:0x020fde98
 
-src/usa/main/data/data_020fded8.c:
+src/usa/main/data/gPackPageListSpriteClearValue33.c:
     complete
     .data start:0x020fded8 end:0x020fdedc
 
@@ -13356,11 +13388,51 @@ src/usa/main/data/data_020fdfd4.c:
     complete
     .data start:0x020fdfd4 end:0x020fdfd8
 
-src/usa/main/data/data_020fe050.s:
+src/usa/main/data/gPopupScript.c:
     complete
-    .data start:0x020fe050 end:0x020fe258
+    .data start:0x020fe050 end:0x020fe178
 
-src/usa/main/data/data_020fe2a0.c:
+src/usa/main/data/gPopupCursorCommands.c:
+    complete
+    .data start:0x020fe178 end:0x020fe1b4
+
+src/usa/main/data/gPopupSpriteDispatch.c:
+    complete
+    .data start:0x020fe1b4 end:0x020fe1f8
+
+src/usa/main/data/gPopupSelectDialogUnite01Row24.c:
+    complete
+    .data start:0x020fe1f8 end:0x020fe204
+
+src/usa/main/data/gPopupSelectFilterLevelRow16.c:
+    complete
+    .data start:0x020fe204 end:0x020fe210
+
+src/usa/main/data/gPopupSelectJumpLimitRow23.c:
+    complete
+    .data start:0x020fe210 end:0x020fe21c
+
+src/usa/main/data/gPopupSelectFilterAttrRow17.c:
+    complete
+    .data start:0x020fe21c end:0x020fe228
+
+src/usa/main/data/gPopupSelectFilterTypeRow18.c:
+    complete
+    .data start:0x020fe228 end:0x020fe234
+
+src/usa/main/data/gPopupSelectFilterIcon2Row19.c:
+    complete
+    .data start:0x020fe234 end:0x020fe240
+
+src/usa/main/data/gPopupSelectFilterEffectRow20.c:
+    complete
+    .data start:0x020fe240 end:0x020fe24c
+
+src/usa/main/data/gPopupSelectFilterFavorRow21.c:
+    complete
+    .data start:0x020fe24c end:0x020fe258
+
+src/usa/main/data/gPopupSpriteClearValue33.c:
     complete
     .data start:0x020fe2a0 end:0x020fe2a4
 
@@ -13500,59 +13572,63 @@ src/usa/main/data/gDwcBase64VariantDigits.c:
     complete
     .data start:0x020feb68 end:0x020feb6c
 
-src/usa/main/data/data_020febb0.c:
+src/usa/main/data/gDwcHttpRootKey4Exponent.c:
     complete
     .data start:0x020febb0 end:0x020febb4
 
-src/usa/main/data/data_020fecfc.c:
+src/usa/main/data/gDwcHttpRootKey_BaltimoreCyberTrustExponent.c:
     complete
     .data start:0x020fecfc end:0x020fed00
 
-src/usa/main/data/data_020fee4c.c:
+src/usa/main/data/gDwcHttpRootKey5Exponent.c:
     complete
     .data start:0x020fee4c end:0x020fee50
 
-src/usa/main/data/data_020fef34.c:
+src/usa/main/data/gDwcHttpRootKey6Exponent.c:
     complete
     .data start:0x020fef34 end:0x020fef38
 
-src/usa/main/data/data_020feff8.c:
+src/usa/main/data/gDwcHttpRootKey10Exponent.c:
     complete
     .data start:0x020feff8 end:0x020feffc
 
-src/usa/main/data/data_020ff0e0.c:
+src/usa/main/data/gDwcHttpRootKey9Exponent.c:
     complete
     .data start:0x020ff0e0 end:0x020ff0e4
 
-src/usa/main/data/data_020ff200.c:
+src/usa/main/data/gDwcHttpRootKey8Exponent.c:
     complete
     .data start:0x020ff200 end:0x020ff204
 
-src/usa/main/data/data_020ff318.c:
+src/usa/main/data/gDwcHttpRootKey_VeriSignClass3G2Exponent.c:
     complete
     .data start:0x020ff318 end:0x020ff31c
 
-src/usa/main/data/data_020ff444.c:
+src/usa/main/data/gDwcHttpRootKey0Exponent.c:
     complete
     .data start:0x020ff444 end:0x020ff448
 
-src/usa/main/data/data_020ff5f8.c:
+src/usa/main/data/gDwcHttpRootKey2Exponent.c:
     complete
     .data start:0x020ff5f8 end:0x020ff5fc
 
-src/usa/main/data/data_020ff6d4.c:
+src/usa/main/data/gDwcHttpRootKey3Exponent.c:
     complete
     .data start:0x020ff6d4 end:0x020ff6d8
 
 src/usa/main/data/data_020ff828.c:
     complete
-    .data start:0x020ff828 end:0x020ff834
+    .data start:0x020ff828 end:0x020ff82c
+
+src/usa/main/data/gDwcBuddyMessageTag.c:
+    complete
+    .data start:0x020ff82c end:0x020ff834
 
 src/usa/main/data/gDwcMatchMessageTag.c:
     complete
     .data start:0x020ff834 end:0x020ff838
 
-src/usa/main/data/data_020ff838.c:
+src/usa/main/data/gDwcJoinFriendMaxPlayersKey.c:
     complete
     .data start:0x020ff838 end:0x020ff83c
 
@@ -13588,7 +13664,7 @@ src/usa/main/data/gDwcStatusMdfKey.c:
     complete
     .data start:0x020ff8f0 end:0x020ff8f4
 
-src/usa/main/data/data_020ff904.c:
+src/usa/main/data/gDwcMatchMatTag.c:
     complete
     .data start:0x020ff904 end:0x020ff908
 
@@ -13696,7 +13772,7 @@ src/usa/main/data/gGpiSexUnknownValue.c:
     complete
     .data start:0x021007a0 end:0x021007a4
 
-src/usa/main/data/data_021009f4.c:
+src/usa/main/data/gGpiInvalidOperationTypeAssertText.c:
     complete
     .data start:0x021009f4 end:0x021009f8
 
@@ -13748,7 +13824,7 @@ src/usa/main/data/gGpiSearchCurReplyKey.c:
     complete
     .data start:0x02100f94 end:0x02100f98
 
-src/usa/main/data/data_02100fa0.c:
+src/usa/main/data/gGpiSearchNewUserReplyKey.c:
     complete
     .data start:0x02100fa0 end:0x02100fa4
 
@@ -13848,7 +13924,7 @@ src/usa/main/data/gGsServerListZeroAssertText.c:
     complete
     .data start:0x02101cf4 end:0x02101cf8
 
-src/usa/main/data/data_02101d18.s:
+src/usa/main/data/gGsServerEmptyString.c:
     complete
     .data start:0x02101d18 end:0x02101d1c
 
@@ -13892,9 +13968,13 @@ src/usa/main/data/gSslMasterSecretLabelCcc.c:
     complete
     .data start:0x02101e50 end:0x02101e54
 
-src/usa/main/data/data_02101ed4.s:
+src/usa/main/data/gCpsMd5StepConstants.c:
     complete
-    .data start:0x02101ed4 end:0x02102014
+    .data start:0x02101ed4 end:0x02101fd4
+
+src/usa/main/data/gSha1Padding.c:
+    complete
+    .data start:0x02101fd4 end:0x02102014
 
 src/usa/main/data/gNNS_GfdTexVramAllocFunc.c:
     complete
@@ -14000,7 +14080,7 @@ src/usa/main/data/gDgtHash1PaddingByte.c:
     complete
     .data start:0x021023e4 end:0x021023e8
 
-src/usa/main/data/data_021024a8.s:
+src/usa/main/data/gMd5SineTable.c:
     complete
     .data start:0x021024a8 end:0x021025a8
 
@@ -14036,7 +14116,7 @@ src/usa/main/data/gMbRomArchiveName.c:
     complete
     .data start:0x02102608 end:0x0210260c
 
-src/usa/main/data/data_0210260c.c:
+src/usa/main/data/gMbLifeTimeParam3.c:
     complete
     .data start:0x0210260c end:0x02102610
 
@@ -14052,7 +14132,7 @@ src/usa/main/data/gMbLifeTimeParam1.c:
     complete
     .data start:0x02102618 end:0x0210261c
 
-src/usa/main/data/data_0210261c.c:
+src/usa/main/data/gMbInitListCursor.c:
     complete
     .data start:0x0210261c end:0x02102620
 
@@ -14080,7 +14160,7 @@ src/usa/main/data/gFloatNanBits.c:
     complete
     .data start:0x02102758 end:0x0210275c
 
-src/usa/main/data/data_02102764.c:
+src/usa/main/data/gTimeEmptyText.c:
     complete
     .data start:0x02102764 end:0x0210276c
 
@@ -14108,7 +14188,7 @@ src/usa/main/data/gRandSeed.c:
     complete
     .data start:0x021029c0 end:0x021029c4
 
-src/usa/main/data/data_02102a20.s:
+src/usa/main/data/gWideEmptyString.c:
     complete
     .data start:0x02102a20 end:0x02102a28
 
@@ -14116,57 +14196,9 @@ src/usa/main/data/gDec2NumPowersOfTen.c:
     complete
     .data start:0x02102a28 end:0x02102a68
 
-src/usa/main/data/data_02102b08.c:
+src/usa/main/data_02102b08.c:
     complete
-    .data start:0x02102b08 end:0x02102b0c
-
-src/usa/main/data/data_02102b0c.c:
-    complete
-    .data start:0x02102b0c end:0x02102b10
-
-src/usa/main/data/data_02102b10.c:
-    complete
-    .data start:0x02102b10 end:0x02102b14
-
-src/usa/main/data/data_02102b14.c:
-    complete
-    .data start:0x02102b14 end:0x02102b18
-
-src/usa/main/data/data_02102b18.c:
-    complete
-    .data start:0x02102b18 end:0x02102b1c
-
-src/usa/main/data/data_02102b1c.c:
-    complete
-    .data start:0x02102b1c end:0x02102b20
-
-src/usa/main/data/data_02102b20.c:
-    complete
-    .data start:0x02102b20 end:0x02102b24
-
-src/usa/main/data/data_02102b24.c:
-    complete
-    .data start:0x02102b24 end:0x02102b28
-
-src/usa/main/data/data_02102b28.c:
-    complete
-    .data start:0x02102b28 end:0x02102b2c
-
-src/usa/main/data/data_02102b2c.c:
-    complete
-    .data start:0x02102b2c end:0x02102b30
-
-src/usa/main/data/data_02102b30.c:
-    complete
-    .data start:0x02102b30 end:0x02102b34
-
-src/usa/main/data/data_02102b34.c:
-    complete
-    .data start:0x02102b34 end:0x02102b38
-
-src/usa/main/data/data_02102b38.c:
-    complete
-    .data start:0x02102b38 end:0x02102b3c
+    .data start:0x02102b08 end:0x02102b3c
 
 src/usa/main/Wh_GetErrorName.c:
     complete
@@ -14290,7 +14322,7 @@ src/usa/main/data/gWcmCpsifMutex.c:
     complete
     .bss start:0x021a07bc end:0x021a07dc
 
-src/usa/main/data/data_021a0914.c:
+src/usa/main/data/gNNS_G2dOamManagerBuffers_Oam0.c:
     complete
     .bss start:0x021a0914 end:0x021a0d14
 
@@ -14298,15 +14330,15 @@ src/usa/main/data/gNNS_G2dOamManagerBuffers_Oam1.c:
     complete
     .bss start:0x021a0e54 end:0x021a1254
 
-src/usa/main/data/data_021a1254.c:
+src/usa/main/data/gNNS_G2dOamManagerBuffers_AffineOwners1.c:
     complete
     .bss start:0x021a1254 end:0x021a1294
 
-src/usa/main/data/data_021a1394.c:
+src/usa/main/data/gNNS_G2dOamManagerBuffers_Oam2.c:
     complete
     .bss start:0x021a1394 end:0x021a1794
 
-src/usa/main/data/data_021a1794.c:
+src/usa/main/data/gNNS_G2dOamManagerBuffers_AffineOwners2.c:
     complete
     .bss start:0x021a1794 end:0x021a17d4
 
@@ -14404,22 +14436,30 @@ src/usa/main/bss/data_main_bss_02105e5c_02186988.s:
     complete
     .bss start:0x02186988 end:0x02186a20
 
+src/usa/main/gObject3dSampledTransform.c:
+    complete
+    .bss start:0x02186a80 end:0x0218cae8
+
 src/usa/main/bss/data_main_bss_02186a80.s:
     complete
-    .bss start:0x02186a80 end:0x0218fc30
+    .bss start:0x0218cae8 end:0x0218fc30
 
 src/usa/main/Wireless_OnSent.c:
     complete
     .text start:0x0201c948 end:0x0201d428
     .bss start:0x0218fddc end:0x02191d40
 
-src/usa/main/bss/data_main_bss_0218fda0.s:
+src/usa/main/gDuelSelectCardDataWork.c:
     complete
     .bss start:0x0218fda0 end:0x0218fddc
 
-src/usa/main/bss/data_main_bss_0218fda0_02191d40.s:
+src/usa/main/gWirelessSendPacket.c:
     complete
-    .bss start:0x02191d40 end:0x02191d58
+    .bss start:0x02191d40 end:0x02191d50
+
+src/usa/main/gLayerSpriteMappings.c:
+    complete
+    .bss start:0x02191d50 end:0x02191d58
 
 src/usa/main/ScriptPlayer_Update.c:
     complete
@@ -14431,37 +14471,153 @@ src/usa/main/Script_InitShared.c:
     .text start:0x02021ae4 end:0x02021b58
     .bss start:0x02197354 end:0x0219a7fc
 
+src/usa/main/gCardData.c:
+    complete
+    .bss start:0x0219a85c end:0x0219ac68
+
 src/usa/main/bss/data_main_bss_0219a85c.s:
     complete
-    .bss start:0x0219a85c end:0x0219acd8
+    .bss start:0x0219ac68 end:0x0219acd8
+
+src/usa/main/gWirelessLinkWork.c:
+    complete
+    .bss start:0x0219b1cc end:0x0219b1d8
+
+src/usa/main/gWifiSession.c:
+    complete
+    .bss start:0x0219b1f4 end:0x0219b1fc
 
 src/usa/main/bss/data_main_bss_0219b1cc.s:
     complete
-    .bss start:0x0219b1cc end:0x0219b28c
+    .bss start:0x0219b1d8 end:0x0219b1f4
+
+src/usa/main/bss/data_main_bss_0219b1cc_0219b1fc.s:
+    complete
+    .bss start:0x0219b1fc end:0x0219b28c
 
 src/usa/main/bss/data_main_bss_0219b2bc.s:
     complete
     .bss start:0x0219b2bc end:0x0219b3b0
 
+src/usa/main/gSoundArchiveBlocks.c:
+    complete
+    .bss start:0x0219c3b4 end:0x0219c3c0
+
 src/usa/main/bss/data_main_bss_0219b470.s:
     complete
-    .bss start:0x0219b470 end:0x0219c3c0
+    .bss start:0x0219b470 end:0x0219c3b4
+
+src/usa/main/gSoundStreamPendingRequests.c:
+    complete
+    .bss start:0x0219cf90 end:0x0219cf9c
+
+src/usa/main/gSoundFreeStreamRequests.c:
+    complete
+    .bss start:0x0219cf9c end:0x0219cfa8
+
+src/usa/main/gSoundStreamNodes.c:
+    complete
+    .bss start:0x0219d068 end:0x0219d2a8
 
 src/usa/main/bss/data_main_bss_0219c408.s:
     complete
-    .bss start:0x0219c408 end:0x0219d2a8
+    .bss start:0x0219c408 end:0x0219cf90
+
+src/usa/main/bss/data_main_bss_0219c408_0219cfa8.s:
+    complete
+    .bss start:0x0219cfa8 end:0x0219d068
+
+src/usa/main/gDwcAuthSendIsWfc.c:
+    complete
+    .bss start:0x0219d8ec end:0x0219d90c
+
+src/usa/main/gDwcHttpUsesOtherServer.c:
+    complete
+    .bss start:0x0219d90c end:0x0219d910
+
+src/usa/main/gDwcNetCheckWork.c:
+    complete
+    .bss start:0x0219d910 end:0x0219d984
+
+src/usa/main/gDwcAuthHasServerTimeOffset.c:
+    complete
+    .bss start:0x0219d984 end:0x0219d990
+
+src/usa/main/gDwcErrorKind.c:
+    complete
+    .bss start:0x0219d9e0 end:0x0219d9e8
 
 src/usa/main/bss/data_main_bss_0219d8c8.s:
     complete
-    .bss start:0x0219d8c8 end:0x0219da14
+    .bss start:0x0219d8c8 end:0x0219d8ec
+
+src/usa/main/bss/data_main_bss_0219d8c8_0219d990.s:
+    complete
+    .bss start:0x0219d990 end:0x0219d9e0
+
+src/usa/main/bss/data_main_bss_0219d8c8_0219d9e8.s:
+    complete
+    .bss start:0x0219d9e8 end:0x0219da14
+
+src/usa/main/gGsServiceStatus.c:
+    complete
+    .bss start:0x0219e310 end:0x0219e394
+
+src/usa/main/gGsDataReplyBufferIndex.c:
+    complete
+    .bss start:0x0219e440 end:0x0219e448
+
+src/usa/main/gGsDataReplyFieldBuffers.c:
+    complete
+    .bss start:0x0219e648 end:0x0219e848
+
+src/usa/main/gGt2EndpointBufferIndex.c:
+    complete
+    .bss start:0x0219e848 end:0x0219e878
+
+src/usa/main/gGsNatSecondServerHostName.c:
+    complete
+    .bss start:0x0219e878 end:0x0219e888
+
+src/usa/main/gGsNatNegotiations.c:
+    complete
+    .bss start:0x0219e888 end:0x0219ea8c
+
+src/usa/main/gGsReportLocalIpCount.c:
+    complete
+    .bss start:0x0219ea8c end:0x0219eaa4
+
+src/usa/main/gGsReportHostName.c:
+    complete
+    .bss start:0x0219eaa4 end:0x0219ebe4
 
 src/usa/main/bss/data_main_bss_0219db94.s:
     complete
-    .bss start:0x0219db94 end:0x0219ec40
+    .bss start:0x0219db94 end:0x0219e310
+
+src/usa/main/bss/data_main_bss_0219db94_0219e394.s:
+    complete
+    .bss start:0x0219e394 end:0x0219e440
+
+src/usa/main/bss/data_main_bss_0219db94_0219e448.s:
+    complete
+    .bss start:0x0219e448 end:0x0219e648
+
+src/usa/main/bss/data_main_bss_0219db94_0219ebe4.s:
+    complete
+    .bss start:0x0219ebe4 end:0x0219ec40
+
+src/usa/main/gSoclUdpDropCounts.c:
+    complete
+    .bss start:0x0219ec60 end:0x0219ec68
+
+src/usa/main/gSocHostAddress.c:
+    complete
+    .bss start:0x0219ec70 end:0x0219ec74
 
 src/usa/main/bss/data_main_bss_0219ec60.s:
     complete
-    .bss start:0x0219ec60 end:0x0219ec74
+    .bss start:0x0219ec68 end:0x0219ec70
 
 src/usa/main/bss/data_main_bss_0219ec7c.s:
     complete
@@ -14499,9 +14655,13 @@ src/usa/main/bss/data_main_bss_021a18c4.s:
     complete
     .bss start:0x021a18c4 end:0x021a18d8
 
+src/usa/main/data/gG3dGlobal_SrtCameraMtx.c:
+    complete
+    .bss start:0x021a1908 end:0x021a1938
+
 src/usa/main/bss/data_main_bss_021a1908.s:
     complete
-    .bss start:0x021a1908 end:0x021a512c
+    .bss start:0x021a1938 end:0x021a512c
 
 src/usa/main/bss/data_main_bss_021a514c.s:
     complete
@@ -14531,17 +14691,45 @@ src/usa/main/bss/data_main_bss_021a8228.s:
     complete
     .bss start:0x021a8228 end:0x021a8254
 
+src/usa/main/gCardEnabled.c:
+    complete
+    .bss start:0x021a837c end:0x021a8a00
+
 src/usa/main/bss/data_main_bss_021a82b0.s:
     complete
-    .bss start:0x021a82b0 end:0x021a8a20
+    .bss start:0x021a82b0 end:0x021a837c
+
+src/usa/main/bss/data_main_bss_021a82b0_021a8a00.s:
+    complete
+    .bss start:0x021a8a00 end:0x021a8a20
 
 src/usa/main/bss/data_main_bss_021a8c40.s:
     complete
     .bss start:0x021a8c40 end:0x021a8c50
 
+src/usa/main/gWmGameInfoBuffer.c:
+    complete
+    .bss start:0x021a96e0 end:0x021a9760
+
+src/usa/main/gMbRequestedGameMask.c:
+    complete
+    .bss start:0x021a9760 end:0x021a9764
+
+src/usa/main/gMbWirelessBuffer.c:
+    complete
+    .bss start:0x021a9814 end:0x021a9818
+
 src/usa/main/bss/data_main_bss_021a8c70.s:
     complete
-    .bss start:0x021a8c70 end:0x021a9848
+    .bss start:0x021a8c70 end:0x021a96e0
+
+src/usa/main/bss/data_main_bss_021a8c70_021a9764.s:
+    complete
+    .bss start:0x021a9764 end:0x021a9814
+
+src/usa/main/bss/data_main_bss_021a8c70_021a9818.s:
+    complete
+    .bss start:0x021a9818 end:0x021a9848
 
 src/usa/main/bss/data_main_bss_021a9854.s:
     complete
@@ -14616,7 +14804,7 @@ src/usa/main/gTextPalette.c:
     complete
     .rodata start:0x020b4634 end:0x020b4654
 
-src/usa/main/data_020b4654.c:
+src/usa/main/gStoryMenuWindowPalette.c:
     complete
     .rodata start:0x020b4654 end:0x020b4674
 
@@ -14972,7 +15160,7 @@ src/usa/main/data/data_020c3fd8.c:
     complete
     .data start:0x020c3fd8 end:0x020c4008
 
-src/usa/main/data/data_020c4008.c:
+src/usa/main/data/gSceneNameRecipeView.c:
     complete
     .data start:0x020c4008 end:0x020c4018
 
@@ -14980,19 +15168,19 @@ src/usa/main/data/data_020c4018.c:
     complete
     .data start:0x020c4018 end:0x020c4038
 
-src/usa/main/data/data_020c4038.c:
+src/usa/main/data/gSceneNameCloset.c:
     complete
     .data start:0x020c4038 end:0x020c4048
 
-src/usa/main/data/data_020c4048.c:
+src/usa/main/data/gSceneNameCardFlags.c:
     complete
     .data start:0x020c4048 end:0x020c4058
 
-src/usa/main/data/data_020c4058.c:
+src/usa/main/data/gSceneNameTutorial.c:
     complete
     .data start:0x020c4058 end:0x020c4068
 
-src/usa/main/data/data_020c4068.c:
+src/usa/main/data/gSceneNameSaveOnClear.c:
     complete
     .data start:0x020c4068 end:0x020c4078
 
@@ -15000,19 +15188,19 @@ src/usa/main/data/data_020c4078.c:
     complete
     .data start:0x020c4078 end:0x020c4098
 
-src/usa/main/data/data_020c4098.c:
+src/usa/main/data/gSceneNameWireless.c:
     complete
     .data start:0x020c4098 end:0x020c40a8
 
-src/usa/main/data/data_020c40a8.c:
+src/usa/main/data/gSceneNameDeckTune.c:
     complete
     .data start:0x020c40a8 end:0x020c40b8
 
-src/usa/main/data/data_020c40b8.c:
+src/usa/main/data/gSceneNameSoundTest.c:
     complete
     .data start:0x020c40b8 end:0x020c40c8
 
-src/usa/main/data/data_020c40c8.c:
+src/usa/main/data/gSceneNameGetAllCards.c:
     complete
     .data start:0x020c40c8 end:0x020c40d8
 
@@ -15552,7 +15740,7 @@ src/usa/main/data/gDeckPathSS0204.c:
     complete
     .data start:0x020c4df8 end:0x020c4e08
 
-src/usa/main/data_020c4e08.c:
+src/usa/main/gDuelSelectFormatNamesAndDeckPaths.c:
     complete
     .data start:0x020c4e08 end:0x020c4e40
 
@@ -16124,11 +16312,11 @@ src/usa/main/data/data_020c5a8c.c:
     complete
     .data start:0x020c5a8c end:0x020c5ac8
 
-src/usa/main/data/data_020c5ac8.c:
+src/usa/main/data/gSpiritDuelistNameHaneKuribo.c:
     complete
     .data start:0x020c5ac8 end:0x020c5ad8
 
-src/usa/main/data/data_020c5ad8.c:
+src/usa/main/data/gSpiritDuelistNameStarBoy.c:
     complete
     .data start:0x020c5ad8 end:0x020c5ae8
 
@@ -16136,7 +16324,7 @@ src/usa/main/data/data_020c5ae8.c:
     complete
     .data start:0x020c5ae8 end:0x020c5b08
 
-src/usa/main/data/data_020c5b08.c:
+src/usa/main/data/gSpiritDuelistNameSkelAngel.c:
     complete
     .data start:0x020c5b08 end:0x020c5b1c
 
@@ -16144,19 +16332,19 @@ src/usa/main/data/data_020c5b1c.c:
     complete
     .data start:0x020c5b1c end:0x020c5b44
 
-src/usa/main/data/data_020c5b44.c:
+src/usa/main/data/gSpiritDuelistNameBebiKerasaurusu.c:
     complete
     .data start:0x020c5b44 end:0x020c5b58
 
-src/usa/main/data/data_020c5b58.c:
+src/usa/main/data/gSpiritDuelistNameOjamaYellow.c:
     complete
     .data start:0x020c5b58 end:0x020c5b6c
 
-src/usa/main/data/data_020c5b6c.c:
+src/usa/main/data/gSpiritDuelistNameAcrobatMonkey.c:
     complete
     .data start:0x020c5b6c end:0x020c5b84
 
-src/usa/main/data/data_020c5b84.c:
+src/usa/main/data/gSpiritDuelistNameJellyBeansMan.c:
     complete
     .data start:0x020c5b84 end:0x020c5b9c
 
@@ -16904,23 +17092,23 @@ src/usa/main/data/gCardTextTypeLineFormat.c:
     complete
     .data start:0x020c6c90 end:0x020c6ca0
 
-src/usa/main/data/data_020c6ca0.c:
+src/usa/main/data/gStaffRollPairGamePictureVertices.c:
     complete
     .data start:0x020c6ca0 end:0x020c6cb8
 
-src/usa/main/data/data_020c6cb8.c:
+src/usa/main/data/gStaffRollPairGameCursorVertices.c:
     complete
     .data start:0x020c6cb8 end:0x020c6cd0
 
-src/usa/main/data/data_020c6cd0.c:
+src/usa/main/data/gStaffRollPairGameTexCoords.c:
     complete
     .data start:0x020c6cd0 end:0x020c6ce0
 
-src/usa/main/data/data_020c6ce0.c:
+src/usa/main/data/gPath_duel3d_cursor_blue_5tx.c:
     complete
     .data start:0x020c6ce0 end:0x020c6d00
 
-src/usa/main/data/data_020c6d00.c:
+src/usa/main/data/gStaffRollPairGameMeshes.c:
     complete
     .data start:0x020c6d00 end:0x020c6e40
 
@@ -16964,7 +17152,7 @@ src/usa/main/data/gStaffRollPairGamePairMark1Commands.c:
     complete
     .data start:0x020c7488 end:0x020c749c
 
-src/usa/main/data/data_020c749c.c:
+src/usa/main/data/gStaffRollPairGamePairMarkSetupCommands.c:
     complete
     .data start:0x020c749c end:0x020c74b4
 
@@ -16976,27 +17164,27 @@ src/usa/main/data/gStaffRollPairGameSharedTileCommands.c:
     complete
     .data start:0x020c7518 end:0x020c7548
 
-src/usa/main/data/data_020c76c4.c:
+src/usa/main/data/gStaffRollPairGamePositionCommands.c:
     complete
     .data start:0x020c76c4 end:0x020c76d4
 
-src/usa/main/data/data_020c76d4.c:
+src/usa/main/data/gStaffRollPairGameRotationCommands.c:
     complete
     .data start:0x020c76d4 end:0x020c76f0
 
-src/usa/main/data/data_020c76f0.c:
+src/usa/main/data/gStaffRollPairGameReverseRotationCommands.c:
     complete
     .data start:0x020c76f0 end:0x020c7700
 
-src/usa/main/data/data_020c7700.c:
+src/usa/main/data/gStaffRollPairGameAlphaCommands.c:
     complete
     .data start:0x020c7700 end:0x020c7710
 
-src/usa/main/data/data_020c7710.c:
+src/usa/main/data/gStaffRollPairGameTileEntryCommands.c:
     complete
     .data start:0x020c7710 end:0x020c7750
 
-src/usa/main/data/data_020c7750.c:
+src/usa/main/data/gStaffRollPairGameExitCommands.c:
     complete
     .data start:0x020c7750 end:0x020c777c
 
@@ -17044,7 +17232,7 @@ src/usa/main/data/gBattleSupportsScript.c:
     complete
     .data start:0x020ccf60 end:0x020cd008
 
-src/usa/main/data/data_020cd370.c:
+src/usa/main/data/gBattleSupportsStopCommands.c:
     complete
     .data start:0x020cd370 end:0x020cd380
 
@@ -17052,15 +17240,15 @@ src/usa/main/data/gBattleCutInScript.c:
     complete
     .data start:0x020cd380 end:0x020cd3a8
 
-src/usa/main/data/data_020cd570.c:
+src/usa/main/data/gBattleCutInCardSetupCommands.c:
     complete
     .data start:0x020cd570 end:0x020cd620
 
-src/usa/main/data/data_020cd810.c:
+src/usa/main/data/gBattleCutInModel2PaletteBrightnessCommands.c:
     complete
     .data start:0x020cd810 end:0x020cd848
 
-src/usa/main/data/data_020cd848.c:
+src/usa/main/data/gBattleCutInModel2ExitCommands.c:
     complete
     .data start:0x020cd848 end:0x020cd874
 
@@ -17068,67 +17256,67 @@ src/usa/main/data/gBattleCutInModelCommands3.c:
     complete
     .data start:0x020cd878 end:0x020cd8e0
 
-src/usa/main/data/data_020cd8e0.c:
+src/usa/main/data/gDuelEffectsMesh0Vertices.c:
     complete
     .data start:0x020cd8e0 end:0x020cd8f8
 
-src/usa/main/data/data_020cd8f8.c:
+src/usa/main/data/gDuelEffectsMesh1Vertices.c:
     complete
     .data start:0x020cd8f8 end:0x020cd910
 
-src/usa/main/data/data_020cd910.c:
+src/usa/main/data/gDuelEffectsMesh2Vertices.c:
     complete
     .data start:0x020cd910 end:0x020cd928
 
-src/usa/main/data/data_020cd928.c:
+src/usa/main/data/gDuelEffectsMesh3Vertices.c:
     complete
     .data start:0x020cd928 end:0x020cd940
 
-src/usa/main/data/data_020cd940.c:
+src/usa/main/data/gDuelEffectsMesh10Vertices.c:
     complete
     .data start:0x020cd940 end:0x020cda30
 
-src/usa/main/data/data_020cda30.c:
+src/usa/main/data/gDuelEffectsMesh14Vertices.c:
     complete
     .data start:0x020cda30 end:0x020cda78
 
-src/usa/main/data/data_020cda78.c:
+src/usa/main/data/gDuelEffectsMesh15Vertices.c:
     complete
     .data start:0x020cda78 end:0x020cdac0
 
-src/usa/main/data/data_020cdac0.c:
+src/usa/main/data/gDuelEffectsMesh16Vertices.c:
     complete
     .data start:0x020cdac0 end:0x020cdb08
 
-src/usa/main/data/data_020cdb08.c:
+src/usa/main/data/gDuelEffectsMesh4Vertices.c:
     complete
     .data start:0x020cdb08 end:0x020cdb20
 
-src/usa/main/data/data_020cdb20.c:
+src/usa/main/data/gDuelEffectsMesh6Vertices.c:
     complete
     .data start:0x020cdb20 end:0x020cdb38
 
-src/usa/main/data/data_020cdb38.c:
+src/usa/main/data/gDuelEffectsMesh7Vertices.c:
     complete
     .data start:0x020cdb38 end:0x020cdb50
 
-src/usa/main/data/data_020cdb50.c:
+src/usa/main/data/gDuelEffectsMesh0TexCoords.c:
     complete
     .data start:0x020cdb50 end:0x020cdb60
 
-src/usa/main/data/data_020cdb60.c:
+src/usa/main/data/gDuelEffectsMesh1TexCoords.c:
     complete
     .data start:0x020cdb60 end:0x020cdb70
 
-src/usa/main/data/data_020cdb70.c:
+src/usa/main/data/gDuelEffectsMesh2TexCoords.c:
     complete
     .data start:0x020cdb70 end:0x020cdb80
 
-src/usa/main/data/data_020cdb80.c:
+src/usa/main/data/gDuelEffectsMesh3TexCoords.c:
     complete
     .data start:0x020cdb80 end:0x020cdb90
 
-src/usa/main/data/data_020cdb90.c:
+src/usa/main/data/gDuelEffectsMesh8TexCoords.c:
     complete
     .data start:0x020cdb90 end:0x020cdbc0
 
@@ -17144,59 +17332,59 @@ src/usa/main/data/gAttackReflectionModelCommands.c:
     complete
     .data start:0x020d0e20 end:0x020d0e68
 
-src/usa/main/data/data_020d0e68.c:
+src/usa/main/data/gAttackReflectionFinishCommands.c:
     complete
     .data start:0x020d0e68 end:0x020d0e80
 
-src/usa/main/data/data_020d2190.c:
+src/usa/main/data/gEffectE1002Variant2Commands.c:
     complete
     .data start:0x020d2190 end:0x020d21a0
 
-src/usa/main/data/data_020d251c.c:
+src/usa/main/data/gEffectE1009Variant2Commands.c:
     complete
     .data start:0x020d251c end:0x020d2530
 
-src/usa/main/data/data_020d25d0.c:
+src/usa/main/data/gEffectE1011Variant2Commands.c:
     complete
     .data start:0x020d25d0 end:0x020d25e0
 
-src/usa/main/data/data_020d268c.c:
+src/usa/main/data/gEffectE1013Variant2Commands.c:
     complete
     .data start:0x020d268c end:0x020d26a0
 
-src/usa/main/data/data_020d27d8.c:
+src/usa/main/data/gEffectE1014Variant2Commands.c:
     complete
     .data start:0x020d27d8 end:0x020d27f0
 
-src/usa/main/data/data_020d27f0.c:
+src/usa/main/data/gEffectE1015Script.c:
     complete
     .data start:0x020d27f0 end:0x020d2800
 
-src/usa/main/data/data_020d2800.c:
+src/usa/main/data/gEffectE1015TextureMatrix1.c:
     complete
     .data start:0x020d2800 end:0x020d2840
 
-src/usa/main/data/data_020d2840.c:
+src/usa/main/data/gEffectE1015TextureMatrix2.c:
     complete
     .data start:0x020d2840 end:0x020d2880
 
-src/usa/main/data/data_020d2968.c:
+src/usa/main/data/gEffectE1015Variant2Commands.c:
     complete
     .data start:0x020d2968 end:0x020d2980
 
-src/usa/main/data/data_020d2a88.c:
+src/usa/main/data/gEffectE1016Variant2Commands.c:
     complete
     .data start:0x020d2a88 end:0x020d2aa0
 
-src/usa/main/data/data_020d2b40.c:
+src/usa/main/data/gEffectE1018Scale2.c:
     complete
     .data start:0x020d2b40 end:0x020d2b50
 
-src/usa/main/data/data_020d2bf0.c:
+src/usa/main/data/gEffectE1019Scale2.c:
     complete
     .data start:0x020d2bf0 end:0x020d2c00
 
-src/usa/main/data/data_020d2eac.c:
+src/usa/main/data/gEffectE1030Scale2.c:
     complete
     .data start:0x020d2eac end:0x020d2ec0
 
@@ -17696,43 +17884,43 @@ src/usa/main/data/gFile_stg_21b_mdl_bin.c:
     complete
     .data start:0x020dc6e0 end:0x020dc6f0
 
-src/usa/main/data/data_020dcee0.c:
+src/usa/main/data/gEffectModelData.c:
     complete
     .data start:0x020dcee0 end:0x020decc8
 
-src/usa/main/data/data_020decc8.c:
+src/usa/main/data/gFMagicModelData.c:
     complete
     .data start:0x020decc8 end:0x020df1c4
 
-src/usa/main/data/data_020df1c4.c:
+src/usa/main/data/gDuelModelData.c:
     complete
     .data start:0x020df1c4 end:0x020e0588
 
-src/usa/main/data/data_020e5a50.c:
+src/usa/main/data/gDuelEffectSubMeshVertices0.c:
     complete
     .data start:0x020e5a50 end:0x020e5a68
 
-src/usa/main/data/data_020e5a68.c:
+src/usa/main/data/gDuelEffectSubMeshVertices1.c:
     complete
     .data start:0x020e5a68 end:0x020e5a80
 
-src/usa/main/data/data_020e5a80.c:
+src/usa/main/data/gDuelEffectSubMeshVertices3.c:
     complete
     .data start:0x020e5a80 end:0x020e5aa0
 
-src/usa/main/data/data_020e5aa0.c:
+src/usa/main/data/gDuelEffectSubMeshTexCoords0.c:
     complete
     .data start:0x020e5aa0 end:0x020e5ab0
 
-src/usa/main/data/data_020e5ab0.c:
+src/usa/main/data/gDuelEffectSubMeshTexCoords1.c:
     complete
     .data start:0x020e5ab0 end:0x020e5ac0
 
-src/usa/main/data/data_020e5ac0.c:
+src/usa/main/data/gDuelEffectSubMeshTexCoords2.c:
     complete
     .data start:0x020e5ac0 end:0x020e5ad0
 
-src/usa/main/data/data_020e5ad0.c:
+src/usa/main/data/gDuelEffectSubMeshes.c:
     complete
     .data start:0x020e5ad0 end:0x020e5b80
 
@@ -17748,27 +17936,27 @@ src/usa/main/data/gDuelEffectSubModelCommands1.c:
     complete
     .data start:0x020e5c10 end:0x020e5dc0
 
-src/usa/main/data/data_020e6084.c:
+src/usa/main/data/gDuelEffectSubDetailWait.c:
     complete
     .data start:0x020e6084 end:0x020e6090
 
-src/usa/main/data/data_020e613c.c:
+src/usa/main/data/gDuelEffectSubDetailUnload.c:
     complete
     .data start:0x020e613c end:0x020e6150
 
-src/usa/main/data/data_020e6150.c:
+src/usa/main/data/gDuelEffectSubDetailPosition.c:
     complete
     .data start:0x020e6150 end:0x020e6160
 
-src/usa/main/data/data_020e626c.c:
+src/usa/main/data/gDuelEffectSubDetailMoveAndFade.c:
     complete
     .data start:0x020e626c end:0x020e62b0
 
-src/usa/main/data/data_020e63ac.c:
+src/usa/main/data/gDuelEffectSubDetailBrightnessSteps.c:
     complete
     .data start:0x020e63ac end:0x020e63e4
 
-src/usa/main/data/data_020e63e4.c:
+src/usa/main/data/gDuelEffectSubDetailMoveBack.c:
     complete
     .data start:0x020e63e4 end:0x020e6408
 
@@ -17784,11 +17972,11 @@ src/usa/main/data/gFile_m4880_g_anm_mdl_bin.c:
     complete
     .data start:0x020f0a10 end:0x020f0a24
 
-src/usa/main/data/data_020f7688.c:
+src/usa/main/data/gMonplaneGuardModels.c:
     complete
     .data start:0x020f7688 end:0x020f78f0
 
-src/usa/main/data/data_020f78f0.c:
+src/usa/main/data/gMonplaneFloatAnimation.c:
     complete
     .data start:0x020f78f0 end:0x020f7920
 
@@ -17808,31 +17996,31 @@ src/usa/main/data/gMonsterViewModel3Commands.c:
     complete
     .data start:0x020f7c80 end:0x020f7ca0
 
-src/usa/main/data/data_020f7d20.c:
+src/usa/main/data/gPath_effect_detail_base_narc.c:
     complete
     .data start:0x020f7d20 end:0x020f7d3c
 
-src/usa/main/data/data_020f7d3c.c:
+src/usa/main/data/gFile_detail_base_mdl_bin.c:
     complete
     .data start:0x020f7d3c end:0x020f7d50
 
-src/usa/main/data/data_020f7e90.c:
+src/usa/main/data/gPackMeshVertices0.c:
     complete
     .data start:0x020f7e90 end:0x020f7ea8
 
-src/usa/main/data/data_020f7ea8.c:
+src/usa/main/data/gPackMeshVertices1.c:
     complete
     .data start:0x020f7ea8 end:0x020f7ec0
 
-src/usa/main/data/data_020f7ec0.c:
+src/usa/main/data/gPackMeshTexCoords0.c:
     complete
     .data start:0x020f7ec0 end:0x020f7ed0
 
-src/usa/main/data/data_020f8040.c:
+src/usa/main/data/gPath_effect_pack_detail_narc.c:
     complete
     .data start:0x020f8040 end:0x020f805c
 
-src/usa/main/data/data_020f805c.c:
+src/usa/main/data/gFile_pack_detail_mdl_bin.c:
     complete
     .data start:0x020f805c end:0x020f8070
 
@@ -17916,11 +18104,11 @@ src/usa/main/data/gKeypadSceneEffectCommands1.c:
     complete
     .data start:0x020f8b5c end:0x020f8b80
 
-src/usa/main/data/data_020f8fd0.c:
+src/usa/main/data/gListPageBackgroundBase18.c:
     complete
     .data start:0x020f8fd0 end:0x020f8fdc
 
-src/usa/main/data/data_020f8fdc.c:
+src/usa/main/data/gListPageBackgroundBase22.c:
     complete
     .data start:0x020f8fdc end:0x020f8fe8
 
@@ -17928,79 +18116,79 @@ src/usa/main/data/data_020f8fe8.c:
     complete
     .data start:0x020f8fe8 end:0x020f9000
 
-src/usa/main/data/data_020f9000.c:
+src/usa/main/data/gListPageSpriteCommands4.c:
     complete
     .data start:0x020f9000 end:0x020f9050
 
-src/usa/main/data/data_020f9050.c:
+src/usa/main/data/gListPageSpriteCommands0.c:
     complete
     .data start:0x020f9050 end:0x020f909c
 
-src/usa/main/data/data_020f909c.c:
+src/usa/main/data/gListPageSpriteCommands1.c:
     complete
     .data start:0x020f909c end:0x020f90c4
 
-src/usa/main/data/data_020f90c4.c:
+src/usa/main/data/gListPagePictureCommands1.c:
     complete
     .data start:0x020f90c4 end:0x020f9814
 
-src/usa/main/data/data_020f9914.c:
+src/usa/main/data/gListPagePictureWait.c:
     complete
     .data start:0x020f9914 end:0x020f9920
 
-src/usa/main/data/data_020f9924.c:
+src/usa/main/data/gListPagePictureFilePath.c:
     complete
     .data start:0x020f9924 end:0x020f992c
 
-src/usa/main/data/data_020f992c.c:
+src/usa/main/data/gListPagePictureOrder.c:
     complete
     .data start:0x020f992c end:0x020f9938
 
-src/usa/main/data/data_020f9938.c:
+src/usa/main/data/gListPagePicturePosition.c:
     complete
     .data start:0x020f9938 end:0x020f9948
 
-src/usa/main/data/data_020f9948.c:
+src/usa/main/data/gListPagePictureFrame.c:
     complete
     .data start:0x020f9948 end:0x020f9950
 
-src/usa/main/data/data_020f9950.c:
+src/usa/main/data/gListPagePicturePaletteOffset.c:
     complete
     .data start:0x020f9950 end:0x020f996c
 
-src/usa/main/data/data_020f996c.c:
+src/usa/main/data/gListPagePicturePaletteOffset0.c:
     complete
     .data start:0x020f996c end:0x020f997c
 
-src/usa/main/data/data_020f9c74.c:
+src/usa/main/data/gListPageSpriteCommands5.c:
     complete
     .data start:0x020f9c74 end:0x020f9d14
 
-src/usa/main/data/data_020f9d14.c:
+src/usa/main/data/gListPageSpriteAtCommands6.c:
     complete
     .data start:0x020f9d14 end:0x020f9dac
 
-src/usa/main/data/data_020f9dac.c:
+src/usa/main/data/gListPageSpriteAtCommands7.c:
     complete
     .data start:0x020f9dac end:0x020f9e70
 
-src/usa/main/data/data_020f9e70.c:
+src/usa/main/data/gListPageSpriteCommands2.c:
     complete
     .data start:0x020f9e70 end:0x020f9e84
 
-src/usa/main/data/data_020f9fb0.c:
+src/usa/main/data/gPackInfoMeshVertices.c:
     complete
     .data start:0x020f9fb0 end:0x020f9fd0
 
-src/usa/main/data/data_020f9fd0.c:
+src/usa/main/data/gPackInfoMeshTexCoords.c:
     complete
     .data start:0x020f9fd0 end:0x020f9fe0
 
-src/usa/main/data/data_020f9fe0.c:
+src/usa/main/data/gPackInfoMeshTexturePath.c:
     complete
     .data start:0x020f9fe0 end:0x020fa000
 
-src/usa/main/data/data_020fa000.c:
+src/usa/main/data/gPackInfoMesh.c:
     complete
     .data start:0x020fa000 end:0x020fa030
 
@@ -18040,15 +18228,15 @@ src/usa/main/data/gPath_trunk_filter_frame_LZ5bg.c:
     complete
     .data start:0x020fa6a4 end:0x020fa6d8
 
-src/usa/main/data/data_020fa800.c:
+src/usa/main/data/gTrunkBackgrounds.c:
     complete
     .data start:0x020fa800 end:0x020fabc0
 
-src/usa/main/data/data_020fabc0.c:
+src/usa/main/data/gTrunkSprites.c:
     complete
     .data start:0x020fabc0 end:0x020faf60
 
-src/usa/main/data/data_020faf60.c:
+src/usa/main/data/gRecipeListSprites.c:
     complete
     .data start:0x020faf60 end:0x020fafe0
 
@@ -18072,19 +18260,19 @@ src/usa/main/gRecipeFrameScript.c:
     complete
     .data start:0x020fb4e0 end:0x020fb510
 
-src/usa/main/data/data_020fb510.c:
+src/usa/main/data/gRecipeFrameBrightnessScript.c:
     complete
     .data start:0x020fb510 end:0x020fb558
 
-src/usa/main/data/data_020fb558.c:
+src/usa/main/data/gRecipeFrameFadeOut.c:
     complete
     .data start:0x020fb558 end:0x020fb56c
 
-src/usa/main/data/data_020fb56c.c:
+src/usa/main/data/gRecipeFrameBrightnessPulse.c:
     complete
     .data start:0x020fb56c end:0x020fb5bc
 
-src/usa/main/data/data_020fb5bc.c:
+src/usa/main/data/gRecipeFrameBrightnessWait.c:
     complete
     .data start:0x020fb5bc end:0x020fb5f8
 
@@ -18116,7 +18304,7 @@ src/usa/main/data/gOv006_DialogSpriteCommands0.c:
     complete
     .data start:0x020fbc88 end:0x020fbcc0
 
-src/usa/main/data/data_020fbcc0.c:
+src/usa/main/data/gOv006_DialogSpriteVisibilityLoop.c:
     complete
     .data start:0x020fbcc0 end:0x020fbce0
 
@@ -18128,7 +18316,7 @@ src/usa/main/data/gRecipeMenuBackgroundCommands.c:
     complete
     .data start:0x020fbdd8 end:0x020fbdf4
 
-src/usa/main/data/data_020fd37c.c:
+src/usa/main/data/gRecipeListCardsSpriteReturn1.c:
     complete
     .data start:0x020fd37c end:0x020fd390
 
@@ -18160,7 +18348,7 @@ src/usa/main/data/gModelViewEffect3Commands.c:
     complete
     .data start:0x020fd518 end:0x020fd524
 
-src/usa/main/data/data_020fd700.c:
+src/usa/main/data/gModelViewModel0Position.c:
     complete
     .data start:0x020fd700 end:0x020fd734
 
@@ -18168,19 +18356,19 @@ src/usa/main/data/gModelViewModel1Commands.c:
     complete
     .data start:0x020fd840 end:0x020fd87c
 
-src/usa/main/data/data_020fd87c.c:
+src/usa/main/data/gModelViewModel1SelectActivateG.c:
     complete
     .data start:0x020fd87c end:0x020fd888
 
-src/usa/main/data/data_020fd888.c:
+src/usa/main/data/gModelViewModel1SelectActivateF.c:
     complete
     .data start:0x020fd888 end:0x020fd894
 
-src/usa/main/data/data_020fd894.c:
+src/usa/main/data/gModelViewModel1SelectActivateI.c:
     complete
     .data start:0x020fd894 end:0x020fd8a0
 
-src/usa/main/data/data_020fd8a0.c:
+src/usa/main/data/gModelViewModel1SelectActivateS.c:
     complete
     .data start:0x020fd8a0 end:0x020fd8ac
 
@@ -18216,11 +18404,11 @@ src/usa/main/data/gPackPageFrameModelCommands.c:
     complete
     .data start:0x020fdbe0 end:0x020fdbf0
 
-src/usa/main/data/data_020fe258.c:
+src/usa/main/data/gPopupSelectMenuRow22.c:
     complete
     .data start:0x020fe258 end:0x020fe264
 
-src/usa/main/data/data_020fe264.c:
+src/usa/main/data/gPopupSelectDialogUnite01Row25.c:
     complete
     .data start:0x020fe264 end:0x020fe270
 
@@ -18228,7 +18416,7 @@ src/usa/main/data/data_020fe270.c:
     complete
     .data start:0x020fe270 end:0x020fe280
 
-src/usa/main/data/data_020fe280.c:
+src/usa/main/data/gPopupSpriteShowLoop.c:
     complete
     .data start:0x020fe280 end:0x020fe2a0
 
@@ -18240,11 +18428,11 @@ src/usa/main/data/gWifiGameName.c:
     complete
     .data start:0x020fe38c end:0x020fe398
 
-src/usa/main/data/data_020fe398.c:
+src/usa/main/data/gWifiGameSecretKey.c:
     complete
     .data start:0x020fe398 end:0x020fe3a0
 
-src/usa/main/data_020fe3a0.c:
+src/usa/main/gSoundCaptureSettings.c:
     complete
     .data start:0x020fe3a0 end:0x020fe3a8
 
@@ -18264,7 +18452,7 @@ src/usa/main/data/gDwcApUsbNetworkName.c:
     complete
     .data start:0x020fe3e4 end:0x020fe3f0
 
-src/usa/main/data/data_020fe3f0.c:
+src/usa/main/data/gDwcApSocketSettingsDefaultText.c:
     complete
     .data start:0x020fe3f0 end:0x020fe3fc
 
@@ -18296,7 +18484,7 @@ src/usa/main/gDwcAuth_HttpParams.c:
     complete
     .data start:0x020fe47c end:0x020fe498
 
-src/usa/main/data/data_020fe498.c:
+src/usa/main/data/gDwcAuthTestUrl.c:
     complete
     .data start:0x020fe498 end:0x020fe4c0
 
@@ -18692,11 +18880,11 @@ src/usa/main/data/gDwcHttpRootKey4.c:
     complete
     .data start:0x020febb4 end:0x020febc8
 
-src/usa/main/data/data_020febc8.c:
+src/usa/main/data/gDwcHttpRootKey4Name.c:
     complete
     .data start:0x020febc8 end:0x020febfc
 
-src/usa/main/data/data_020febfc.c:
+src/usa/main/data/gDwcHttpRootKey4Modulus.c:
     complete
     .data start:0x020febfc end:0x020fecfc
 
@@ -18704,11 +18892,11 @@ src/usa/main/data/gDwcHttpRootKey_BaltimoreCyberTrust.c:
     complete
     .data start:0x020fed00 end:0x020fed14
 
-src/usa/main/data/data_020fed14.c:
+src/usa/main/data/gDwcHttpRootKey_BaltimoreCyberTrustName.c:
     complete
     .data start:0x020fed14 end:0x020fed4c
 
-src/usa/main/data/data_020fed4c.c:
+src/usa/main/data/gDwcHttpRootKey_BaltimoreCyberTrustModulus.c:
     complete
     .data start:0x020fed4c end:0x020fee4c
 
@@ -18716,11 +18904,11 @@ src/usa/main/data/gDwcHttpRootKey5.c:
     complete
     .data start:0x020fee50 end:0x020fee64
 
-src/usa/main/data/data_020fee64.c:
+src/usa/main/data/gDwcHttpRootKey5Name.c:
     complete
     .data start:0x020fee64 end:0x020feeb4
 
-src/usa/main/data/data_020feeb4.c:
+src/usa/main/data/gDwcHttpRootKey5Modulus.c:
     complete
     .data start:0x020feeb4 end:0x020fef34
 
@@ -18728,11 +18916,11 @@ src/usa/main/data/gDwcHttpRootKey6.c:
     complete
     .data start:0x020fef38 end:0x020fef4c
 
-src/usa/main/data/data_020fef4c.c:
+src/usa/main/data/gDwcHttpRootKey6Name.c:
     complete
     .data start:0x020fef4c end:0x020fef78
 
-src/usa/main/data/data_020fef78.c:
+src/usa/main/data/gDwcHttpRootKey6Modulus.c:
     complete
     .data start:0x020fef78 end:0x020feff8
 
@@ -18740,11 +18928,11 @@ src/usa/main/data/gDwcHttpRootKey10.c:
     complete
     .data start:0x020feffc end:0x020ff010
 
-src/usa/main/data/data_020ff010.c:
+src/usa/main/data/gDwcHttpRootKey10Name.c:
     complete
     .data start:0x020ff010 end:0x020ff060
 
-src/usa/main/data/data_020ff060.c:
+src/usa/main/data/gDwcHttpRootKey10Modulus.c:
     complete
     .data start:0x020ff060 end:0x020ff0e0
 
@@ -18752,7 +18940,7 @@ src/usa/main/data/gDwcHttpRootKey9.c:
     complete
     .data start:0x020ff0e4 end:0x020ff178
 
-src/usa/main/data/data_020ff178.c:
+src/usa/main/data/gDwcHttpRootKey9Name.c:
     complete
     .data start:0x020ff178 end:0x020ff200
 
@@ -18760,11 +18948,11 @@ src/usa/main/data/gDwcHttpRootKey8.c:
     complete
     .data start:0x020ff204 end:0x020ff218
 
-src/usa/main/data/data_020ff218.c:
+src/usa/main/data/gDwcHttpRootKey8Name.c:
     complete
     .data start:0x020ff218 end:0x020ff298
 
-src/usa/main/data/data_020ff298.c:
+src/usa/main/data/gDwcHttpRootKey8Modulus.c:
     complete
     .data start:0x020ff298 end:0x020ff318
 
@@ -18772,7 +18960,7 @@ src/usa/main/data/gDwcHttpRootKey_VeriSignClass3G2.c:
     complete
     .data start:0x020ff31c end:0x020ff3b0
 
-src/usa/main/data/data_020ff3b0.c:
+src/usa/main/data/gDwcHttpRootKey_VeriSignClass3G2Name.c:
     complete
     .data start:0x020ff3b0 end:0x020ff444
 
@@ -18780,11 +18968,11 @@ src/usa/main/data/gDwcHttpRootKey0.c:
     complete
     .data start:0x020ff448 end:0x020ff45c
 
-src/usa/main/data/data_020ff45c.c:
+src/usa/main/data/gDwcHttpRootKey0Name.c:
     complete
     .data start:0x020ff45c end:0x020ff4f8
 
-src/usa/main/data/data_020ff4f8.c:
+src/usa/main/data/gDwcHttpRootKey0Modulus.c:
     complete
     .data start:0x020ff4f8 end:0x020ff5f8
 
@@ -18792,11 +18980,11 @@ src/usa/main/data/gDwcHttpRootKey2.c:
     complete
     .data start:0x020ff5fc end:0x020ff610
 
-src/usa/main/data/data_020ff610.c:
+src/usa/main/data/gDwcHttpRootKey2Name.c:
     complete
     .data start:0x020ff610 end:0x020ff654
 
-src/usa/main/data/data_020ff654.c:
+src/usa/main/data/gDwcHttpRootKey2Modulus.c:
     complete
     .data start:0x020ff654 end:0x020ff6d4
 
@@ -18804,15 +18992,15 @@ src/usa/main/data/gDwcHttpRootKey3.c:
     complete
     .data start:0x020ff6d8 end:0x020ff6ec
 
-src/usa/main/data/data_020ff6ec.c:
+src/usa/main/data/gDwcHttpRootKey3Name.c:
     complete
     .data start:0x020ff6ec end:0x020ff730
 
-src/usa/main/data/data_020ff730.c:
+src/usa/main/data/gDwcHttpRootKey3Modulus.c:
     complete
     .data start:0x020ff730 end:0x020ff7b0
 
-src/usa/main/data/data_020ff7b0.c:
+src/usa/main/data/gDwcAuthTestServerUrl.c:
     complete
     .data start:0x020ff7b0 end:0x020ff7d8
 
@@ -18844,7 +19032,7 @@ src/usa/main/data/gDwcMatchNumPlayersKey.c:
     complete
     .data start:0x020ff8a8 end:0x020ff8b4
 
-src/usa/main/data/data_020ff8b4.c:
+src/usa/main/data/gDwcMatchMaxPlayersKey.c:
     complete
     .data start:0x020ff8b4 end:0x020ff8c0
 
@@ -18856,7 +19044,7 @@ src/usa/main/data/gDwcMatchReservationKey.c:
     complete
     .data start:0x020ff8cc end:0x020ff8d8
 
-src/usa/main/data/data_020ff8d8.c:
+src/usa/main/data/gDwcMatchVersionKey.c:
     complete
     .data start:0x020ff8d8 end:0x020ff8e4
 
@@ -18864,7 +19052,7 @@ src/usa/main/data/gDwcMatchCommandHeaderFormat.c:
     complete
     .data start:0x020ff8f4 end:0x020ff8fc
 
-src/usa/main/data/data_020ff8fc.c:
+src/usa/main/data/gDwcMatchGpcmTag.c:
     complete
     .data start:0x020ff8fc end:0x020ff904
 
@@ -19192,7 +19380,7 @@ src/usa/main/data/gGpiPeerHeaderEndKey.c:
     complete
     .data start:0x020fffc4 end:0x020fffcc
 
-src/usa/main/data/data_020fffd0.c:
+src/usa/main/data/gGpiPeerReadLengthKey.c:
     complete
     .data start:0x020fffd0 end:0x020fffd8
 
@@ -19340,7 +19528,7 @@ src/usa/main/data/gGpiChallengeKey.c:
     complete
     .data start:0x02100328 end:0x02100334
 
-src/usa/main/data/data_02100334.c:
+src/usa/main/data/gGpiLoginNewUserReplyKey.c:
     complete
     .data start:0x02100334 end:0x0210033c
 
@@ -19364,7 +19552,7 @@ src/usa/main/data/gGpiLoginSessionKeyKey.c:
     complete
     .data start:0x0210038c end:0x02100398
 
-src/usa/main/data/data_02100398.c:
+src/usa/main/data/gGpiLoginUniqueNickKey.c:
     complete
     .data start:0x02100398 end:0x021003a8
 
@@ -19376,7 +19564,7 @@ src/usa/main/data/gGpiLoginUserFormat.c:
     complete
     .data start:0x021003b0 end:0x021003b8
 
-src/usa/main/data/data_021003b8.c:
+src/usa/main/data/gGpiLoginProofFormat.c:
     complete
     .data start:0x021003b8 end:0x021003c8
 
@@ -19536,7 +19724,7 @@ src/usa/main/data/gGpiNickKey.c:
     complete
     .data start:0x02100714 end:0x0210071c
 
-src/usa/main/data/data_0210071c.c:
+src/usa/main/data/gGpiProfileUniqueNickKey.c:
     complete
     .data start:0x0210071c end:0x0210072c
 
@@ -19732,7 +19920,7 @@ src/usa/main/data/gGpiOperationFileName.c:
     complete
     .data start:0x021009f8 end:0x02100a08
 
-src/usa/main/data/data_02100a08.c:
+src/usa/main/data/gGpiSearchCountAssertText.c:
     complete
     .data start:0x02100a08 end:0x02100a28
 
@@ -19740,15 +19928,15 @@ src/usa/main/data/gGpiOperationOutOfMemoryText.c:
     complete
     .data start:0x02100a28 end:0x02100a38
 
-src/usa/main/data/data_02100a38.c:
+src/usa/main/data/gGpiOperationConnectionAssertText.c:
     complete
     .data start:0x02100a38 end:0x02100a4c
 
-src/usa/main/data/data_02100a4c.c:
+src/usa/main/data/gGpiOperationConnectionValueAssertText.c:
     complete
     .data start:0x02100a4c end:0x02100a60
 
-src/usa/main/data/data_02100a60.c:
+src/usa/main/data/gGpiOperationAssertText.c:
     complete
     .data start:0x02100a60 end:0x02100a74
 
@@ -19772,7 +19960,7 @@ src/usa/main/data/gGpiPeerMessageAssertText.c:
     complete
     .data start:0x02100ac4 end:0x02100ad4
 
-src/usa/main/data/data_02100ad8.c:
+src/usa/main/data/gGpiPeerWriteLengthKey.c:
     complete
     .data start:0x02100ad8 end:0x02100ae0
 
@@ -19884,7 +20072,7 @@ src/usa/main/data/gGpiOutOfMemoryText.c:
     complete
     .data start:0x02100d40 end:0x02100d50
 
-src/usa/main/data/data_02100d50.c:
+src/usa/main/data/gGpiSearchIndexAssertText.c:
     complete
     .data start:0x02100d50 end:0x02100d70
 
@@ -19916,7 +20104,7 @@ src/usa/main/data/gGpiSearchNickKey.c:
     complete
     .data start:0x02100de0 end:0x02100de8
 
-src/usa/main/data/data_02100de8.c:
+src/usa/main/data/gGpiSearchUniqueNickKey.c:
     complete
     .data start:0x02100de8 end:0x02100df8
 
@@ -19928,7 +20116,7 @@ src/usa/main/data/gGpiSearchFirstNameKey.c:
     complete
     .data start:0x02100e00 end:0x02100e0c
 
-src/usa/main/data/data_02100e0c.c:
+src/usa/main/data/gGpiSearchLastNameKey.c:
     complete
     .data start:0x02100e0c end:0x02100e18
 
@@ -19956,7 +20144,7 @@ src/usa/main/data/gGpiPlayerMatchCommand.c:
     complete
     .data start:0x02100e44 end:0x02100e50
 
-src/usa/main/data/data_02100e50.c:
+src/usa/main/data/gGpiSearchProductPlayersIdKey.c:
     complete
     .data start:0x02100e50 end:0x02100e5c
 
@@ -19968,7 +20156,7 @@ src/usa/main/data/gGpiSearchNewUserKey.c:
     complete
     .data start:0x02100e64 end:0x02100e70
 
-src/usa/main/data/data_02100e70.c:
+src/usa/main/data/gGpiSearchNewUserProductIdKey.c:
     complete
     .data start:0x02100e70 end:0x02100e7c
 
@@ -20012,7 +20200,7 @@ src/usa/main/data/gGpiSearchNickReplyKey.c:
     complete
     .data start:0x02100f08 end:0x02100f10
 
-src/usa/main/data/data_02100f10.c:
+src/usa/main/data/gGpiSearchUniqueNickReplyKey.c:
     complete
     .data start:0x02100f10 end:0x02100f1c
 
@@ -20020,7 +20208,7 @@ src/usa/main/data/gGpiFirstNameField.c:
     complete
     .data start:0x02100f1c end:0x02100f28
 
-src/usa/main/data/data_02100f28.c:
+src/usa/main/data/gGpiSearchLastNameReplyKey.c:
     complete
     .data start:0x02100f28 end:0x02100f34
 
@@ -20176,7 +20364,7 @@ src/usa/main/data/gGpiErrorMessageKey.c:
     complete
     .data start:0x02101244 end:0x02101250
 
-src/usa/main/data/data_02101250.c:
+src/usa/main/data/gGpiServerFatalKey.c:
     complete
     .data start:0x02101250 end:0x02101258
 
@@ -20228,7 +20416,7 @@ src/usa/main/data/gGsDataReplyDataKey.c:
     complete
     .data start:0x021012f0 end:0x021012f8
 
-src/usa/main/data/data_02101304.c:
+src/usa/main/data/gGsDataPauthrKey.c:
     complete
     .data start:0x02101304 end:0x0210130c
 
@@ -20280,7 +20468,7 @@ src/usa/main/data/gGt2CallbackFileName.c:
     complete
     .data start:0x02101404 end:0x02101414
 
-src/usa/main/data/data_02101414.c:
+src/usa/main/data/gGt2CallbackConnectionAssertText.c:
     complete
     .data start:0x02101414 end:0x02101420
 
@@ -20288,7 +20476,7 @@ src/usa/main/data/gGt2SocketConnectionAssertText.c:
     complete
     .data start:0x02101420 end:0x02101438
 
-src/usa/main/data/data_02101438.c:
+src/usa/main/data/gGt2MainConnectionAssertText.c:
     complete
     .data start:0x02101438 end:0x02101444
 
@@ -20584,7 +20772,7 @@ src/usa/main/data/gDoubleInfinity.c:
     complete
     .data start:0x0210275c end:0x02102764
 
-src/usa/main/data/data_0210276c.c:
+src/usa/main/data/gTimeAmPmNames.c:
     complete
     .data start:0x0210276c end:0x02102774
 
@@ -20592,31 +20780,31 @@ src/usa/main/data/gNoconvMultibyteFuncs.c:
     complete
     .data start:0x02102774 end:0x0210277c
 
-src/usa/main/data/data_0210277c.c:
+src/usa/main/data/gAsciiCharacterOrder.c:
     complete
     .data start:0x0210277c end:0x0210286c
 
-src/usa/main/data/data_0210286c.c:
+src/usa/main/data/gTimeDateFormat.c:
     complete
     .data start:0x0210286c end:0x02102878
 
-src/usa/main/data_02102878.c:
+src/usa/main/gMultibyteState.c:
     complete
     .data start:0x02102878 end:0x02102884
 
-src/usa/main/data/data_02102884.c:
+src/usa/main/data/gTime12HourFormat.c:
     complete
     .data start:0x02102884 end:0x02102890
 
-src/usa/main/data/data_02102890.c:
+src/usa/main/data/gTimeDateTimeFormat.c:
     complete
     .data start:0x02102890 end:0x021028a0
 
-src/usa/main/data/data_021028a0.c:
+src/usa/main/data/gTimeWeekdayNames.c:
     complete
     .data start:0x021028a0 end:0x021028f8
 
-src/usa/main/data/data_021028f8.c:
+src/usa/main/data/gTimeMonthNames.c:
     complete
     .data start:0x021028f8 end:0x02102980
 
@@ -20660,11 +20848,11 @@ src/usa/main/data/gWideInfinityText.c:
     complete
     .data start:0x021029f0 end:0x021029f8
 
-src/usa/main/data/data_021029f8.c:
+src/usa/main/data/gWideNegativeNanUpperText.c:
     complete
     .data start:0x021029f8 end:0x02102a04
 
-src/usa/main/data/data_02102a04.c:
+src/usa/main/data/gWideNegativeNanLowerText.c:
     complete
     .data start:0x02102a04 end:0x02102a10
 
@@ -20711,3 +20899,2011 @@ src/usa/main/data/gTwoExpMinus5Digits.c:
 src/usa/main/data/gDec2NumOverflowLimitDigits.c:
     complete
     .data start:0x02102b3c end:0x02102b64
+
+src/usa/main/data/gFontFileNames.c:
+    complete
+    .rodata start:0x020b45ec end:0x020b4634
+
+src/usa/main/gDeckRecords.c:
+    complete
+    .rodata start:0x020b51dc end:0x020b58a8
+
+src/usa/main/data/gStoreClerkNames.c:
+    complete
+    .rodata start:0x020b58ec end:0x020b5998
+
+src/usa/main/data/gReferenceRoomScriptNames.c:
+    complete
+    .rodata start:0x020b59c4 end:0x020b5a8c
+
+src/usa/main/data/gDuelistSchedules.c:
+    complete
+    .rodata start:0x020b6dd0 end:0x020be5d0
+
+src/usa/main/data/gWirelessBroadcastMac.c:
+    complete
+    .rodata start:0x020be628 end:0x020be660
+
+src/usa/main/data/gWifiErrorTextMatchers.c:
+    complete
+    .rodata start:0x020bea64 end:0x020bea98
+
+src/usa/main/data/gDwcApWayportNetworkName.c:
+    complete
+    .rodata start:0x020beb48 end:0x020beb64
+
+src/usa/main/data/gDwcApKeyByteOrder.c:
+    complete
+    .rodata start:0x020bebf0 end:0x020bec10
+
+src/usa/main/data/gDwcApShapByteOrder.c:
+    complete
+    .rodata start:0x020bec10 end:0x020bec28
+
+src/usa/main/data/gDwcBmZeroAddress.c:
+    complete
+    .rodata start:0x020bec28 end:0x020bec5c
+
+src/usa/main/data/gGsBase64BracketSymbols.c:
+    complete
+    .rodata start:0x020bec5c end:0x020bec68
+
+src/usa/main/data/gGsDataClosedMessageEncoded.c:
+    complete
+    .rodata start:0x020bec68 end:0x020bec78
+
+src/usa/main/data/gGsReportNatRequestMagic.c:
+    complete
+    .rodata start:0x020bed78 end:0x020bed88
+
+src/usa/main/data/gWcmAnyBssid.c:
+    complete
+    .rodata start:0x020bed88 end:0x020bedb0
+
+src/usa/main/data/gExpHeapAllocatorFunctions.c:
+    complete
+    .rodata start:0x020bedb0 end:0x020bedb8
+
+src/usa/main/data/gObjShapeHeights.c:
+    complete
+    .rodata start:0x020bedb8 end:0x020bede8
+
+src/usa/main/gObjSizeToShape.c:
+    complete
+    .rodata start:0x020bee08 end:0x020bee48
+
+src/usa/main/gSinCosTable_From192.c:
+    complete
+    .rodata start:0x020bf18c end:0x020bfe8c
+
+src/usa/main/gSinCosTable_Deg270.c:
+    complete
+    .rodata start:0x020c1e8c end:0x020c2e8c
+
+src/usa/main/data/gGxTexPlttStartAddrs.c:
+    complete
+    .rodata start:0x020c3094 end:0x020c30a4
+
+src/usa/main/gGxTextureBankLoadTable.c:
+    complete
+    .rodata start:0x020c30a4 end:0x020c3104
+
+src/usa/main/data/gNanString.c:
+    complete
+    .rodata start:0x020c3788 end:0x020c3898
+
+src/usa/main/data/gPowLog2High.c:
+    complete
+    .rodata start:0x020c3a98 end:0x020c3ac8
+
+src/usa/main/data/gStaffRollPairGameTileCommands.c:
+    complete
+    .data start:0x020c7548 end:0x020c7650
+
+src/usa/main/data/gStaffRollPairGameUpdateLoopCommands.c:
+    complete
+    .data start:0x020c7650 end:0x020c76c0
+
+src/usa/main/data/gStaffRollPairGamePictureFileCommands.c:
+    complete
+    .data start:0x020c77e0 end:0x020c7810
+
+src/usa/main/data/gBattleSupportsModelCommands.c:
+    complete
+    .data start:0x020cd008 end:0x020cd370
+
+src/usa/main/data/gBattleCutInModelCommands0.c:
+    complete
+    .data start:0x020cd3a8 end:0x020cd48c
+
+src/usa/main/data/gBattleCutInModelCommands1.c:
+    complete
+    .data start:0x020cd48c end:0x020cd570
+
+src/usa/main/data/gBattleCutInModelCommands2.c:
+    complete
+    .data start:0x020cd624 end:0x020cd810
+
+src/usa/main/data/gCardTextViewModelCommands.c:
+    complete
+    .data start:0x020ce2b0 end:0x020ce340
+
+src/usa/main/data/gEffectE0019Script.c:
+    complete
+    .data start:0x020d0e80 end:0x020d0ee0
+
+src/usa/main/data/gEffectE1001Script.c:
+    complete
+    .data start:0x020d2040 end:0x020d20f0
+
+src/usa/main/data/gEffectE1002Script.c:
+    complete
+    .data start:0x020d20f0 end:0x020d2190
+
+src/usa/main/data/gEffectE1004Script.c:
+    complete
+    .data start:0x020d21a0 end:0x020d2260
+
+src/usa/main/data/gEffectE1005Script.c:
+    complete
+    .data start:0x020d2260 end:0x020d2310
+
+src/usa/main/data/gEffectE1006Script.c:
+    complete
+    .data start:0x020d2310 end:0x020d23c0
+
+src/usa/main/data/gEffectE1007Script.c:
+    complete
+    .data start:0x020d23c0 end:0x020d2470
+
+src/usa/main/data/gEffectE1009Script.c:
+    complete
+    .data start:0x020d2470 end:0x020d251c
+
+src/usa/main/data/gEffectE1011Script.c:
+    complete
+    .data start:0x020d2530 end:0x020d25d0
+
+src/usa/main/data/gEffectE1013Script.c:
+    complete
+    .data start:0x020d25e0 end:0x020d268c
+
+src/usa/main/data/gEffectE1014Script.c:
+    complete
+    .data start:0x020d26a0 end:0x020d27d8
+
+src/usa/main/data/gEffectE1015ModelCommands0.c:
+    complete
+    .data start:0x020d2880 end:0x020d2968
+
+src/usa/main/data/gEffectE1016Script.c:
+    complete
+    .data start:0x020d2980 end:0x020d2a88
+
+src/usa/main/data/gEffectE1018Script.c:
+    complete
+    .data start:0x020d2aa0 end:0x020d2b40
+
+src/usa/main/data/gEffectE1019Script.c:
+    complete
+    .data start:0x020d2b50 end:0x020d2bf0
+
+src/usa/main/data/gEffectE1027Script.c:
+    complete
+    .data start:0x020d2c00 end:0x020d2cb0
+
+src/usa/main/data/gEffectE1028Script.c:
+    complete
+    .data start:0x020d2cb0 end:0x020d2d60
+
+src/usa/main/data/gEffectE1029Script.c:
+    complete
+    .data start:0x020d2d60 end:0x020d2e10
+
+src/usa/main/data/gEffectE1030Script.c:
+    complete
+    .data start:0x020d2e10 end:0x020d2eac
+
+src/usa/main/data/gDuelEffectsMainScript.c:
+    complete
+    .data start:0x020e0d90 end:0x020e0fb0
+
+src/usa/main/data/gDuelEffectsMainModel51Commands.c:
+    complete
+    .data start:0x020e1c98 end:0x020e1d08
+
+src/usa/main/data/gDuelEffectsMainModel51_Unload.c:
+    complete
+    .data start:0x020e1d0c end:0x020e1d28
+
+src/usa/main/data/gDuelEffectsMainModel51_Select.c:
+    complete
+    .data start:0x020e1d28 end:0x020e1ea8
+
+src/usa/main/data/gDuelEffectsMainModel52Commands.c:
+    complete
+    .data start:0x020e1eac end:0x020e2048
+
+src/usa/main/data/gDuelEffectsMainModel53Commands.c:
+    complete
+    .data start:0x020e2048 end:0x020e2294
+
+src/usa/main/data/gDuelEffectsMainModel53_Row101.c:
+    complete
+    .data start:0x020e2294 end:0x020e22a0
+
+src/usa/main/data/gDuelEffectsMainModel53_Row103.c:
+    complete
+    .data start:0x020e22a0 end:0x020e22bc
+
+src/usa/main/data/gDuelEffectsMainModel53_Row105.c:
+    complete
+    .data start:0x020e22bc end:0x020e22d4
+
+src/usa/main/data/gDuelEffectsMainModel53_Rows18_21_24.c:
+    complete
+    .data start:0x020e22d4 end:0x020e22e4
+
+src/usa/main/data/gDuelEffectsMainModel53_Row98.c:
+    complete
+    .data start:0x020e22e4 end:0x020e2304
+
+src/usa/main/data/gDuelEffectsMainModel53_Rows39And70.c:
+    complete
+    .data start:0x020e2304 end:0x020e2324
+
+src/usa/main/data/gDuelEffectsMainModel53_Wait.c:
+    complete
+    .data start:0x020e2324 end:0x020e233c
+
+src/usa/main/data/gDuelEffectsMainModel53_State2.c:
+    complete
+    .data start:0x020e2340 end:0x020e2350
+
+src/usa/main/data/gDuelEffectsMainModelVisibilityCommands.c:
+    complete
+    .data start:0x020e2350 end:0x020e2384
+
+src/usa/main/data/gDuelEffectsMainModel53_Select.c:
+    complete
+    .data start:0x020e2384 end:0x020e2480
+
+src/usa/main/data/gDuelEffectsMainModel53_SelectNone.c:
+    complete
+    .data start:0x020e2480 end:0x020e248c
+
+src/usa/main/data/gDuelEffectsMainModel53_Select12.c:
+    complete
+    .data start:0x020e248c end:0x020e2498
+
+src/usa/main/data/gDuelEffectsMainModel53_Select14.c:
+    complete
+    .data start:0x020e2498 end:0x020e24a4
+
+src/usa/main/data/gDuelEffectsMainModel53_Select16.c:
+    complete
+    .data start:0x020e24a4 end:0x020e24b0
+
+src/usa/main/data/gDuelEffectsMainModel53_Select18.c:
+    complete
+    .data start:0x020e24b0 end:0x020e24bc
+
+src/usa/main/data/gDuelEffectsMainModel53_Select21.c:
+    complete
+    .data start:0x020e24bc end:0x020e24c8
+
+src/usa/main/data/gDuelEffectsMainModel53_Select24.c:
+    complete
+    .data start:0x020e24c8 end:0x020e24d4
+
+src/usa/main/data/gDuelEffectsMainModel53_Select27.c:
+    complete
+    .data start:0x020e24d4 end:0x020e24e0
+
+src/usa/main/data/gDuelEffectsMainModel53_Select29.c:
+    complete
+    .data start:0x020e24e0 end:0x020e24ec
+
+src/usa/main/data/gDuelEffectsMainModel53_Select31.c:
+    complete
+    .data start:0x020e24ec end:0x020e24f8
+
+src/usa/main/data/gDuelEffectsMainModel53_Select33.c:
+    complete
+    .data start:0x020e24f8 end:0x020e2504
+
+src/usa/main/data/gDuelEffectsMainModel53_Select35.c:
+    complete
+    .data start:0x020e2504 end:0x020e2510
+
+src/usa/main/data/gDuelEffectsMainModel53_Select37.c:
+    complete
+    .data start:0x020e2510 end:0x020e251c
+
+src/usa/main/data/gDuelEffectsMainModel53_Select39.c:
+    complete
+    .data start:0x020e251c end:0x020e2528
+
+src/usa/main/data/gDuelEffectsMainModel53_Select40.c:
+    complete
+    .data start:0x020e2528 end:0x020e2534
+
+src/usa/main/data/gDuelEffectsMainModel53_Select42.c:
+    complete
+    .data start:0x020e2534 end:0x020e2540
+
+src/usa/main/data/gDuelEffectsMainModel53_Select44.c:
+    complete
+    .data start:0x020e2540 end:0x020e254c
+
+src/usa/main/data/gDuelEffectsMainModel53_Select46.c:
+    complete
+    .data start:0x020e254c end:0x020e2558
+
+src/usa/main/data/gDuelEffectsMainModel53_Select48.c:
+    complete
+    .data start:0x020e2558 end:0x020e2564
+
+src/usa/main/data/gDuelEffectsMainModel53_Select50.c:
+    complete
+    .data start:0x020e2564 end:0x020e2570
+
+src/usa/main/data/gDuelEffectsMainModel53_Select52.c:
+    complete
+    .data start:0x020e2570 end:0x020e257c
+
+src/usa/main/data/gDuelEffectsMainModel53_Select54.c:
+    complete
+    .data start:0x020e257c end:0x020e2588
+
+src/usa/main/data/gDuelEffectsMainModel53_Select56.c:
+    complete
+    .data start:0x020e2588 end:0x020e2594
+
+src/usa/main/data/gDuelEffectsMainModel53_Select58.c:
+    complete
+    .data start:0x020e2594 end:0x020e25a0
+
+src/usa/main/data/gDuelEffectsMainModel53_Select60.c:
+    complete
+    .data start:0x020e25a0 end:0x020e25ac
+
+src/usa/main/data/gDuelEffectsMainModel53_Select62.c:
+    complete
+    .data start:0x020e25ac end:0x020e25b8
+
+src/usa/main/data/gDuelEffectsMainModel53_Select64.c:
+    complete
+    .data start:0x020e25b8 end:0x020e25c4
+
+src/usa/main/data/gDuelEffectsMainModel53_Select66.c:
+    complete
+    .data start:0x020e25c4 end:0x020e25d0
+
+src/usa/main/data/gDuelEffectsMainModel53_Select68.c:
+    complete
+    .data start:0x020e25d0 end:0x020e25dc
+
+src/usa/main/data/gDuelEffectsMainModel53_Select70.c:
+    complete
+    .data start:0x020e25dc end:0x020e25e8
+
+src/usa/main/data/gDuelEffectsMainModel53_Select71.c:
+    complete
+    .data start:0x020e25e8 end:0x020e25f4
+
+src/usa/main/data/gDuelEffectsMainModel53_Select74.c:
+    complete
+    .data start:0x020e25f4 end:0x020e2600
+
+src/usa/main/data/gDuelEffectsMainModel53_Select77.c:
+    complete
+    .data start:0x020e2600 end:0x020e260c
+
+src/usa/main/data/gDuelEffectsMainModel53_Select80.c:
+    complete
+    .data start:0x020e260c end:0x020e2618
+
+src/usa/main/data/gDuelEffectsMainModel53_Select82.c:
+    complete
+    .data start:0x020e2618 end:0x020e2624
+
+src/usa/main/data/gDuelEffectsMainModel53_Select84.c:
+    complete
+    .data start:0x020e2624 end:0x020e2630
+
+src/usa/main/data/gDuelEffectsMainModel53_Select86.c:
+    complete
+    .data start:0x020e2630 end:0x020e263c
+
+src/usa/main/data/gDuelEffectsMainModel53_Select88.c:
+    complete
+    .data start:0x020e263c end:0x020e2648
+
+src/usa/main/data/gDuelEffectsMainModel53_Select90.c:
+    complete
+    .data start:0x020e2648 end:0x020e2654
+
+src/usa/main/data/gDuelEffectsMainModel53_Select92.c:
+    complete
+    .data start:0x020e2654 end:0x020e2660
+
+src/usa/main/data/gDuelEffectsMainModel53_Select94.c:
+    complete
+    .data start:0x020e2660 end:0x020e266c
+
+src/usa/main/data/gDuelEffectsMainModel53_Select96.c:
+    complete
+    .data start:0x020e266c end:0x020e2678
+
+src/usa/main/data/gDuelEffectsMainModel53_Select98.c:
+    complete
+    .data start:0x020e2678 end:0x020e2684
+
+src/usa/main/data/gDuelEffectsMainModel53_Select99.c:
+    complete
+    .data start:0x020e2684 end:0x020e2690
+
+src/usa/main/data/gDuelEffectsMainModel53_Select101.c:
+    complete
+    .data start:0x020e2690 end:0x020e269c
+
+src/usa/main/data/gDuelEffectsMainModel53_Select103.c:
+    complete
+    .data start:0x020e269c end:0x020e26a8
+
+src/usa/main/data/gDuelEffectsMainModel53_Select105.c:
+    complete
+    .data start:0x020e26a8 end:0x020e26b4
+
+src/usa/main/data/gDuelEffectsMainModel53_Select106.c:
+    complete
+    .data start:0x020e26b4 end:0x020e26c0
+
+src/usa/main/data/gDuelEffectsMainModel53_Select108.c:
+    complete
+    .data start:0x020e26c0 end:0x020e26cc
+
+src/usa/main/data/gDuelEffectsMainModel53_Select110.c:
+    complete
+    .data start:0x020e26cc end:0x020e26d8
+
+src/usa/main/data/gDuelEffectsMainModel54Commands.c:
+    complete
+    .data start:0x020e26dc end:0x020e2764
+
+src/usa/main/data/gDuelEffectsMainModel55Commands.c:
+    complete
+    .data start:0x020e27bc end:0x020e2820
+
+src/usa/main/data/gDuelEffectsMainModel54_WaitState2.c:
+    complete
+    .data start:0x020e2878 end:0x020e2890
+
+src/usa/main/data/gDuelEffectsMainModel54_State2.c:
+    complete
+    .data start:0x020e2894 end:0x020e28a4
+
+src/usa/main/data/gDuelEffectsMainModel54And55_Select.c:
+    complete
+    .data start:0x020e28a4 end:0x020e29a8
+
+src/usa/main/data/gDuelEffectsMainModel54And55_Select19.c:
+    complete
+    .data start:0x020e29a8 end:0x020e29b4
+
+src/usa/main/data/gDuelEffectsMainModel54And55_Select22.c:
+    complete
+    .data start:0x020e29b4 end:0x020e29c0
+
+src/usa/main/data/gDuelEffectsMainModel54And55_Select25.c:
+    complete
+    .data start:0x020e29c0 end:0x020e29cc
+
+src/usa/main/data/gDuelEffectsMainModel54And55_Select72.c:
+    complete
+    .data start:0x020e29cc end:0x020e29e4
+
+src/usa/main/data/gDuelEffectsMainModel54And55_Select75.c:
+    complete
+    .data start:0x020e29e4 end:0x020e29fc
+
+src/usa/main/data/gDuelEffectsMainModel54And55_Select78.c:
+    complete
+    .data start:0x020e29fc end:0x020e2a14
+
+src/usa/main/data/gDuelEffectsMainModel56Commands.c:
+    complete
+    .data start:0x020e2a18 end:0x020e2d2c
+
+src/usa/main/data/gDuelEffectsMainModel56_SharedRotate7200.c:
+    complete
+    .data start:0x020e2d30 end:0x020e2d80
+
+src/usa/main/data/gDuelEffectsMainModel56_SharedRotate14400.c:
+    complete
+    .data start:0x020e2d80 end:0x020e2dd0
+
+src/usa/main/data/gDuelEffectsMainModel56_Select.c:
+    complete
+    .data start:0x020e2dd0 end:0x020e2ecc
+
+src/usa/main/data/gDuelEffectsMainModel56_SelectNone.c:
+    complete
+    .data start:0x020e2ecc end:0x020e2ed8
+
+src/usa/main/data/gDuelEffectsMainModel56_Select0.c:
+    complete
+    .data start:0x020e2ed8 end:0x020e2ee4
+
+src/usa/main/data/gDuelEffectsMainModel56_Select1.c:
+    complete
+    .data start:0x020e2ee4 end:0x020e2ef0
+
+src/usa/main/data/gDuelEffectsMainModel56_Select2.c:
+    complete
+    .data start:0x020e2ef0 end:0x020e2efc
+
+src/usa/main/data/gDuelEffectsMainModel56_Select3.c:
+    complete
+    .data start:0x020e2efc end:0x020e2f08
+
+src/usa/main/data/gDuelEffectsMainModel56_Select4.c:
+    complete
+    .data start:0x020e2f08 end:0x020e2f14
+
+src/usa/main/data/gDuelEffectsMainModel56_Select5.c:
+    complete
+    .data start:0x020e2f14 end:0x020e2f20
+
+src/usa/main/data/gDuelEffectsMainModel56_Select6.c:
+    complete
+    .data start:0x020e2f20 end:0x020e2f2c
+
+src/usa/main/data/gDuelEffectsMainModel56_Select7.c:
+    complete
+    .data start:0x020e2f2c end:0x020e2f38
+
+src/usa/main/data/gDuelEffectsMainModel56_Select8.c:
+    complete
+    .data start:0x020e2f38 end:0x020e2f44
+
+src/usa/main/data/gDuelEffectsMainModel56_Select9.c:
+    complete
+    .data start:0x020e2f44 end:0x020e2f50
+
+src/usa/main/data/gDuelEffectsMainModel56_Select10.c:
+    complete
+    .data start:0x020e2f50 end:0x020e2f5c
+
+src/usa/main/data/gDuelEffectsMainModel56_Select11.c:
+    complete
+    .data start:0x020e2f5c end:0x020e2f68
+
+src/usa/main/data/gDuelEffectsMainModel56_Select13.c:
+    complete
+    .data start:0x020e2f68 end:0x020e2f74
+
+src/usa/main/data/gDuelEffectsMainModel56_Select15.c:
+    complete
+    .data start:0x020e2f74 end:0x020e2f80
+
+src/usa/main/data/gDuelEffectsMainModel56_Select17.c:
+    complete
+    .data start:0x020e2f80 end:0x020e2f8c
+
+src/usa/main/data/gDuelEffectsMainModel56_Select20.c:
+    complete
+    .data start:0x020e2f8c end:0x020e2f98
+
+src/usa/main/data/gDuelEffectsMainModel56_Select23.c:
+    complete
+    .data start:0x020e2f98 end:0x020e2fa4
+
+src/usa/main/data/gDuelEffectsMainModel56_Select26.c:
+    complete
+    .data start:0x020e2fa4 end:0x020e2fb0
+
+src/usa/main/data/gDuelEffectsMainModel56_Select28.c:
+    complete
+    .data start:0x020e2fb0 end:0x020e2fbc
+
+src/usa/main/data/gDuelEffectsMainModel56_Select30.c:
+    complete
+    .data start:0x020e2fbc end:0x020e2fc8
+
+src/usa/main/data/gDuelEffectsMainModel56_Select32.c:
+    complete
+    .data start:0x020e2fc8 end:0x020e2fd4
+
+src/usa/main/data/gDuelEffectsMainModel56_Select34.c:
+    complete
+    .data start:0x020e2fd4 end:0x020e2fe0
+
+src/usa/main/data/gDuelEffectsMainModel56_Select36.c:
+    complete
+    .data start:0x020e2fe0 end:0x020e2fec
+
+src/usa/main/data/gDuelEffectsMainModel56_Select38.c:
+    complete
+    .data start:0x020e2fec end:0x020e2ff8
+
+src/usa/main/data/gDuelEffectsMainModel56_SetValue14To41.c:
+    complete
+    .data start:0x020e2ff8 end:0x020e3004
+
+src/usa/main/data/gDuelEffectsMainModel56_SetValue14To43.c:
+    complete
+    .data start:0x020e3004 end:0x020e3010
+
+src/usa/main/data/gDuelEffectsMainModel56_SetValue14To45.c:
+    complete
+    .data start:0x020e3010 end:0x020e301c
+
+src/usa/main/data/gDuelEffectsMainModel56_SetValue14To47.c:
+    complete
+    .data start:0x020e301c end:0x020e3028
+
+src/usa/main/data/gDuelEffectsMainModel56_SetValue14To49.c:
+    complete
+    .data start:0x020e3028 end:0x020e3034
+
+src/usa/main/data/gDuelEffectsMainModel56_SetValue14To51.c:
+    complete
+    .data start:0x020e3034 end:0x020e3040
+
+src/usa/main/data/gDuelEffectsMainModel56_SetValue14To53.c:
+    complete
+    .data start:0x020e3040 end:0x020e304c
+
+src/usa/main/data/gDuelEffectsMainModel56_SetValue14To55.c:
+    complete
+    .data start:0x020e304c end:0x020e3058
+
+src/usa/main/data/gDuelEffectsMainModel56_SetValue14To57.c:
+    complete
+    .data start:0x020e3058 end:0x020e3064
+
+src/usa/main/data/gDuelEffectsMainModel56_SetValue14To59.c:
+    complete
+    .data start:0x020e3064 end:0x020e3070
+
+src/usa/main/data/gDuelEffectsMainModel56_SetValue14To61.c:
+    complete
+    .data start:0x020e3070 end:0x020e307c
+
+src/usa/main/data/gDuelEffectsMainModel56_SetValue14To63.c:
+    complete
+    .data start:0x020e307c end:0x020e3088
+
+src/usa/main/data/gDuelEffectsMainModel56_SetValue14To65.c:
+    complete
+    .data start:0x020e3088 end:0x020e3094
+
+src/usa/main/data/gDuelEffectsMainModel56_SetValue14To67.c:
+    complete
+    .data start:0x020e3094 end:0x020e30a0
+
+src/usa/main/data/gDuelEffectsMainModel56_SetValue14To69.c:
+    complete
+    .data start:0x020e30a0 end:0x020e30ac
+
+src/usa/main/data/gDuelEffectsMainModel56_SetValue14To73.c:
+    complete
+    .data start:0x020e30ac end:0x020e30b8
+
+src/usa/main/data/gDuelEffectsMainModel56_SetValue14To76.c:
+    complete
+    .data start:0x020e30b8 end:0x020e30c4
+
+src/usa/main/data/gDuelEffectsMainModel56_SetValue14To79.c:
+    complete
+    .data start:0x020e30c4 end:0x020e30d0
+
+src/usa/main/data/gDuelEffectsMainModel56_SetValue14To81.c:
+    complete
+    .data start:0x020e30d0 end:0x020e30dc
+
+src/usa/main/data/gDuelEffectsMainModel56_SetValue14To83.c:
+    complete
+    .data start:0x020e30dc end:0x020e30e8
+
+src/usa/main/data/gDuelEffectsMainModel56_SetValue14To85.c:
+    complete
+    .data start:0x020e30e8 end:0x020e30f4
+
+src/usa/main/data/gDuelEffectsMainModel56_SetValue14To87.c:
+    complete
+    .data start:0x020e30f4 end:0x020e3100
+
+src/usa/main/data/gDuelEffectsMainModel56_SetValue14To89.c:
+    complete
+    .data start:0x020e3100 end:0x020e310c
+
+src/usa/main/data/gDuelEffectsMainModel56_SetValue14To91.c:
+    complete
+    .data start:0x020e310c end:0x020e3118
+
+src/usa/main/data/gDuelEffectsMainModel56_SetValue14To93.c:
+    complete
+    .data start:0x020e3118 end:0x020e3124
+
+src/usa/main/data/gDuelEffectsMainModel56_SetValue14To95.c:
+    complete
+    .data start:0x020e3124 end:0x020e3130
+
+src/usa/main/data/gDuelEffectsMainModel56_SetValue14To97.c:
+    complete
+    .data start:0x020e3130 end:0x020e313c
+
+src/usa/main/data/gDuelEffectsMainModel56_SetValue14To100.c:
+    complete
+    .data start:0x020e313c end:0x020e3148
+
+src/usa/main/data/gDuelEffectsMainModel56_SetValue14To102.c:
+    complete
+    .data start:0x020e3148 end:0x020e3154
+
+src/usa/main/data/gDuelEffectsMainModel56_SetValue14To104.c:
+    complete
+    .data start:0x020e3154 end:0x020e3160
+
+src/usa/main/data/gDuelEffectsMainModel56_SetValue14To107.c:
+    complete
+    .data start:0x020e3160 end:0x020e316c
+
+src/usa/main/data/gDuelEffectsMainModel56_SetValue14To109.c:
+    complete
+    .data start:0x020e316c end:0x020e3178
+
+src/usa/main/data/gDuelEffectsMainModel56_SetValue14To111.c:
+    complete
+    .data start:0x020e3178 end:0x020e3184
+
+src/usa/main/data/gDuelEffectsMainModel49Commands.c:
+    complete
+    .data start:0x020e3188 end:0x020e31d0
+
+src/usa/main/data/gDuelEffectsMainModel50Commands.c:
+    complete
+    .data start:0x020e31d0 end:0x020e3218
+
+src/usa/main/data/gDuelEffectsMainModel57Commands.c:
+    complete
+    .data start:0x020e3218 end:0x020e326c
+
+src/usa/main/data/gDuelEffectsMainModel58Commands.c:
+    complete
+    .data start:0x020e326c end:0x020e32b8
+
+src/usa/main/data/gDuelEffectsMainModel59Commands.c:
+    complete
+    .data start:0x020e32b8 end:0x020e3304
+
+src/usa/main/data/gDuelEffectsMainModel60Commands.c:
+    complete
+    .data start:0x020e3304 end:0x020e3350
+
+src/usa/main/data/gDuelEffectsMainModel61Commands.c:
+    complete
+    .data start:0x020e3350 end:0x020e339c
+
+src/usa/main/data/gDuelEffectsMainModel62Commands.c:
+    complete
+    .data start:0x020e339c end:0x020e33e8
+
+src/usa/main/data/gDuelEffectsMainModel63Commands.c:
+    complete
+    .data start:0x020e33e8 end:0x020e3434
+
+src/usa/main/data/gDuelEffectsMainModel64Commands.c:
+    complete
+    .data start:0x020e3434 end:0x020e3480
+
+src/usa/main/data/gDuelEffectsMainModel57To60_Scale.c:
+    complete
+    .data start:0x020e3480 end:0x020e356c
+
+src/usa/main/data/gDuelEffectsMainModel57To60_Wait.c:
+    complete
+    .data start:0x020e356c end:0x020e3578
+
+src/usa/main/data/gDuelEffectsMainModel57To60_State2.c:
+    complete
+    .data start:0x020e3578 end:0x020e3584
+
+src/usa/main/data/gDuelEffectsMainModel57To60_State20.c:
+    complete
+    .data start:0x020e3584 end:0x020e3594
+
+src/usa/main/data/gDuelEffectsMainModel61To64_Scale.c:
+    complete
+    .data start:0x020e3594 end:0x020e3680
+
+src/usa/main/data/gDuelEffectsMainModel61To64_Wait.c:
+    complete
+    .data start:0x020e3680 end:0x020e368c
+
+src/usa/main/data/gDuelEffectsMainModel61To64_State2.c:
+    complete
+    .data start:0x020e368c end:0x020e3698
+
+src/usa/main/data/gDuelEffectsMainModel61To64_State20.c:
+    complete
+    .data start:0x020e3698 end:0x020e36a8
+
+src/usa/main/data/gDuelEffectsMainUnloadState2.c:
+    complete
+    .data start:0x020e36a8 end:0x020e36b8
+
+src/usa/main/data/gDuelEffectsMainVisibilityState20.c:
+    complete
+    .data start:0x020e36b8 end:0x020e36e8
+
+src/usa/main/data/gDuelEffectsMainScaleAndShow.c:
+    complete
+    .data start:0x020e36e8 end:0x020e3708
+
+src/usa/main/data/gDuelEffectsMainScaleAndShow_Hide.c:
+    complete
+    .data start:0x020e3708 end:0x020e3718
+
+src/usa/main/data/gDuelEffectsMainModelCommands46.c:
+    complete
+    .data start:0x020e3718 end:0x020e3754
+
+src/usa/main/data/gDuelEffectsMainModelCommands47.c:
+    complete
+    .data start:0x020e3754 end:0x020e3790
+
+src/usa/main/data/gDuelEffectsMainModelCommands48.c:
+    complete
+    .data start:0x020e3790 end:0x020e37cc
+
+src/usa/main/data/gDuelEffectsMainModelCommands0.c:
+    complete
+    .data start:0x020e37cc end:0x020e3800
+
+src/usa/main/data/gDuelEffectsMainModelCommands1.c:
+    complete
+    .data start:0x020e3800 end:0x020e3834
+
+src/usa/main/data/gDuelEffectsMainModelCommands2.c:
+    complete
+    .data start:0x020e3834 end:0x020e3868
+
+src/usa/main/data/gDuelEffectsMainModelCommands3.c:
+    complete
+    .data start:0x020e3868 end:0x020e389c
+
+src/usa/main/data/gDuelEffectsMainModelCommands4.c:
+    complete
+    .data start:0x020e389c end:0x020e38d0
+
+src/usa/main/data/gDuelEffectsMainModelCommands5.c:
+    complete
+    .data start:0x020e38d0 end:0x020e3904
+
+src/usa/main/data/gDuelEffectsMainModelCommands6.c:
+    complete
+    .data start:0x020e3904 end:0x020e3938
+
+src/usa/main/data/gDuelEffectsMainModelCommands7.c:
+    complete
+    .data start:0x020e3938 end:0x020e396c
+
+src/usa/main/data/gDuelEffectsMainModelCommands8.c:
+    complete
+    .data start:0x020e396c end:0x020e39a0
+
+src/usa/main/data/gDuelEffectsMainModelCommands9.c:
+    complete
+    .data start:0x020e39a0 end:0x020e39d4
+
+src/usa/main/data/gDuelEffectsMainModelCommands10.c:
+    complete
+    .data start:0x020e39d4 end:0x020e3a08
+
+src/usa/main/data/gDuelEffectsMainModelCommands11.c:
+    complete
+    .data start:0x020e3a08 end:0x020e3a3c
+
+src/usa/main/data/gDuelEffectsMainModelCommands12.c:
+    complete
+    .data start:0x020e3a3c end:0x020e3a70
+
+src/usa/main/data/gDuelEffectsMainModelCommands13.c:
+    complete
+    .data start:0x020e3a70 end:0x020e3aa4
+
+src/usa/main/data/gDuelEffectsMainModelCommands14.c:
+    complete
+    .data start:0x020e3aa4 end:0x020e3ad8
+
+src/usa/main/data/gDuelEffectsMainModel15Commands.c:
+    complete
+    .data start:0x020e3ad8 end:0x020e3b0c
+
+src/usa/main/data/gDuelEffectsMainModel16Commands.c:
+    complete
+    .data start:0x020e3b0c end:0x020e3b40
+
+src/usa/main/data/gDuelEffectsMainModel17Commands.c:
+    complete
+    .data start:0x020e3b40 end:0x020e3b74
+
+src/usa/main/data/gDuelEffectsMainModel18Commands.c:
+    complete
+    .data start:0x020e3b74 end:0x020e3ba8
+
+src/usa/main/data/gDuelEffectsMainModel19Commands.c:
+    complete
+    .data start:0x020e3ba8 end:0x020e3bdc
+
+src/usa/main/data/gDuelEffectsMainModel20Commands.c:
+    complete
+    .data start:0x020e3bdc end:0x020e3c10
+
+src/usa/main/data/gDuelEffectsMainModel21Commands.c:
+    complete
+    .data start:0x020e3c10 end:0x020e3c44
+
+src/usa/main/data/gDuelEffectsMainModel22Commands.c:
+    complete
+    .data start:0x020e3c44 end:0x020e3c78
+
+src/usa/main/data/gDuelEffectsMainModel23Commands.c:
+    complete
+    .data start:0x020e3c78 end:0x020e3cac
+
+src/usa/main/data/gDuelEffectsMainModel24Commands.c:
+    complete
+    .data start:0x020e3cac end:0x020e3ce0
+
+src/usa/main/data/gDuelEffectsMainModel25Commands.c:
+    complete
+    .data start:0x020e3ce0 end:0x020e3d14
+
+src/usa/main/data/gDuelEffectsMainModel26Commands.c:
+    complete
+    .data start:0x020e3d14 end:0x020e3d48
+
+src/usa/main/data/gDuelEffectsMainModel27Commands.c:
+    complete
+    .data start:0x020e3d48 end:0x020e3d7c
+
+src/usa/main/data/gDuelEffectsMainModel28Commands.c:
+    complete
+    .data start:0x020e3d7c end:0x020e3db0
+
+src/usa/main/data/gDuelEffectsMainModel29Commands.c:
+    complete
+    .data start:0x020e3db0 end:0x020e3de4
+
+src/usa/main/data/gDuelEffectsMainModel30Commands.c:
+    complete
+    .data start:0x020e3de4 end:0x020e3e18
+
+src/usa/main/data/gDuelEffectsMainModel31Commands.c:
+    complete
+    .data start:0x020e3e18 end:0x020e3e4c
+
+src/usa/main/data/gDuelEffectsMainModel32Commands.c:
+    complete
+    .data start:0x020e3e4c end:0x020e3e80
+
+src/usa/main/data/gDuelEffectsMainModel33Commands.c:
+    complete
+    .data start:0x020e3e80 end:0x020e3eb4
+
+src/usa/main/data/gDuelEffectsMainModel34Commands.c:
+    complete
+    .data start:0x020e3eb4 end:0x020e3ee8
+
+src/usa/main/data/gDuelEffectsMainModelCommands35.c:
+    complete
+    .data start:0x020e3ee8 end:0x020e3f1c
+
+src/usa/main/data/gDuelEffectsMainModelCommands36.c:
+    complete
+    .data start:0x020e3f1c end:0x020e3f50
+
+src/usa/main/data/gDuelEffectsMainModelCommands37.c:
+    complete
+    .data start:0x020e3f50 end:0x020e3f84
+
+src/usa/main/data/gDuelEffectsMainModelCommands38.c:
+    complete
+    .data start:0x020e3f84 end:0x020e3fb8
+
+src/usa/main/data/gDuelEffectsMainModelCommands39.c:
+    complete
+    .data start:0x020e3fb8 end:0x020e3fec
+
+src/usa/main/data/gDuelEffectsMainModelCommands40.c:
+    complete
+    .data start:0x020e3fec end:0x020e4020
+
+src/usa/main/data/gDuelEffectsMainModelCommands41.c:
+    complete
+    .data start:0x020e4020 end:0x020e4054
+
+src/usa/main/data/gDuelEffectsMainModelCommands42.c:
+    complete
+    .data start:0x020e4054 end:0x020e4088
+
+src/usa/main/data/gDuelEffectsMainModelCommands43.c:
+    complete
+    .data start:0x020e4088 end:0x020e40bc
+
+src/usa/main/data/gDuelEffectsMainModelCommands44.c:
+    complete
+    .data start:0x020e40bc end:0x020e40f0
+
+src/usa/main/data/gDuelEffectsMainModelCommands45.c:
+    complete
+    .data start:0x020e40f0 end:0x020e4124
+
+src/usa/main/data/gDuelEffectsMainBillboardMeshCommands.c:
+    complete
+    .data start:0x020e4124 end:0x020e4168
+
+src/usa/main/data/gDuelEffectsMainMeshFadeAndOrientCommands.c:
+    complete
+    .data start:0x020e4168 end:0x020e41b4
+
+src/usa/main/data/gDuelEffectsMainMeshDepthAndId.c:
+    complete
+    .data start:0x020e41b4 end:0x020e41c0
+
+src/usa/main/data/gDuelEffectsMainMeshUpdateCommands.c:
+    complete
+    .data start:0x020e41c0 end:0x020e4260
+
+src/usa/main/data/gDuelEffectsMainMeshFilePath.c:
+    complete
+    .data start:0x020e4264 end:0x020e426c
+
+src/usa/main/data/gDuelEffectsMainMeshPosition.c:
+    complete
+    .data start:0x020e426c end:0x020e428c
+
+src/usa/main/data/gDuelEffectsMainMeshRotate.c:
+    complete
+    .data start:0x020e428c end:0x020e42d4
+
+src/usa/main/data/gDuelEffectsMainMeshRotateToZero.c:
+    complete
+    .data start:0x020e42d4 end:0x020e42e4
+
+src/usa/main/data/gDuelEffectsMainMeshSelectVertices.c:
+    complete
+    .data start:0x020e42e4 end:0x020e4380
+
+src/usa/main/data/gDuelEffectsMainMeshVerticesByZ.c:
+    complete
+    .data start:0x020e4380 end:0x020e43a4
+
+src/usa/main/data/gDuelEffectsMainMeshScale.c:
+    complete
+    .data start:0x020e43a4 end:0x020e4420
+
+src/usa/main/data/gDuelEffectsMainMeshFade.c:
+    complete
+    .data start:0x020e4424 end:0x020e4440
+
+src/usa/main/data/gDuelEffectSubDetailModelCommands.c:
+    complete
+    .data start:0x020e5ee8 end:0x020e6084
+
+src/usa/main/data/data_020e6090.c:
+    complete
+    .data start:0x020e6090 end:0x020e613c
+
+src/usa/main/data/gDuelEffectSubDetailAnimation.c:
+    complete
+    .data start:0x020e6160 end:0x020e6268
+
+src/usa/main/data/gDuelEffectSubDetailOffsetMove.c:
+    complete
+    .data start:0x020e62b0 end:0x020e63ac
+
+src/usa/main/data/gDuelEffectSubPopupModelCommands.c:
+    complete
+    .data start:0x020e6408 end:0x020e64d0
+
+src/usa/main/data/gPath_monplane_m4007_anm_narc.c:
+    complete
+    .data start:0x020e64d0 end:0x020e64ec
+
+src/usa/main/data/gPath_monplane_m4008_anm_narc.c:
+    complete
+    .data start:0x020e6528 end:0x020e6544
+
+src/usa/main/data/gPath_monplane_m4012_anm_narc.c:
+    complete
+    .data start:0x020e6634 end:0x020e6650
+
+src/usa/main/data/gPath_monplane_m4017_anm_narc.c:
+    complete
+    .data start:0x020e6740 end:0x020e675c
+
+src/usa/main/data/gPath_monplane_m4021_anm_narc.c:
+    complete
+    .data start:0x020e684c end:0x020e6868
+
+src/usa/main/data/gPath_monplane_m4025_anm_narc.c:
+    complete
+    .data start:0x020e6958 end:0x020e6974
+
+src/usa/main/data/gPath_monplane_m4029_anm_narc.c:
+    complete
+    .data start:0x020e6a64 end:0x020e6a80
+
+src/usa/main/data/gPath_monplane_m4033_anm_narc.c:
+    complete
+    .data start:0x020e6b70 end:0x020e6b8c
+
+src/usa/main/data/gPath_monplane_m4038_anm_narc.c:
+    complete
+    .data start:0x020e6c7c end:0x020e6c98
+
+src/usa/main/data/gPath_monplane_m4042_anm_narc.c:
+    complete
+    .data start:0x020e6d88 end:0x020e6da4
+
+src/usa/main/data/gPath_monplane_m4046_anm_narc.c:
+    complete
+    .data start:0x020e6e94 end:0x020e6eb0
+
+src/usa/main/data/gPath_monplane_m4051_anm_narc.c:
+    complete
+    .data start:0x020e6fa0 end:0x020e6fbc
+
+src/usa/main/data/gPath_monplane_m4055_anm_narc.c:
+    complete
+    .data start:0x020e70ac end:0x020e70c8
+
+src/usa/main/data/gPath_monplane_m4059_anm_narc.c:
+    complete
+    .data start:0x020e71b8 end:0x020e71d4
+
+src/usa/main/data/gPath_monplane_m4063_anm_narc.c:
+    complete
+    .data start:0x020e72c4 end:0x020e72e0
+
+src/usa/main/data/gPath_monplane_m4067_anm_narc.c:
+    complete
+    .data start:0x020e73d0 end:0x020e73ec
+
+src/usa/main/data/gPath_monplane_m4071_anm_narc.c:
+    complete
+    .data start:0x020e74dc end:0x020e74f8
+
+src/usa/main/data/gPath_monplane_m4075_anm_narc.c:
+    complete
+    .data start:0x020e75e8 end:0x020e7604
+
+src/usa/main/data/gPath_monplane_m4079_anm_narc.c:
+    complete
+    .data start:0x020e76f4 end:0x020e7710
+
+src/usa/main/data/gPath_monplane_m4084_anm_narc.c:
+    complete
+    .data start:0x020e7800 end:0x020e781c
+
+src/usa/main/data/gPath_monplane_m4088_anm_narc.c:
+    complete
+    .data start:0x020e790c end:0x020e7928
+
+src/usa/main/data/gPath_monplane_m4089_anm_narc.c:
+    complete
+    .data start:0x020e7964 end:0x020e7980
+
+src/usa/main/data/gPath_monplane_m4094_anm_narc.c:
+    complete
+    .data start:0x020e7a70 end:0x020e7a8c
+
+src/usa/main/data/gPath_monplane_m4098_anm_narc.c:
+    complete
+    .data start:0x020e7b7c end:0x020e7b98
+
+src/usa/main/data/gPath_monplane_m4102_anm_narc.c:
+    complete
+    .data start:0x020e7c88 end:0x020e7ca4
+
+src/usa/main/data/gPath_monplane_m4106_anm_narc.c:
+    complete
+    .data start:0x020e7d94 end:0x020e7db0
+
+src/usa/main/data/gPath_monplane_m4126_anm_narc.c:
+    complete
+    .data start:0x020e7ea0 end:0x020e7ebc
+
+src/usa/main/data/gPath_monplane_m4205_anm_narc.c:
+    complete
+    .data start:0x020e7fac end:0x020e7fc8
+
+src/usa/main/data/gPath_monplane_m4230_anm_narc.c:
+    complete
+    .data start:0x020e80b8 end:0x020e80d4
+
+src/usa/main/data/gPath_monplane_m4264_anm_narc.c:
+    complete
+    .data start:0x020e81c4 end:0x020e81e0
+
+src/usa/main/data/gPath_monplane_m4284_anm_narc.c:
+    complete
+    .data start:0x020e82d0 end:0x020e82ec
+
+src/usa/main/data/gPath_monplane_m4366_anm_narc.c:
+    complete
+    .data start:0x020e83dc end:0x020e83f8
+
+src/usa/main/data/gPath_monplane_m4373_anm_narc.c:
+    complete
+    .data start:0x020e84e8 end:0x020e8504
+
+src/usa/main/data/gPath_monplane_m4377_anm_narc.c:
+    complete
+    .data start:0x020e85f4 end:0x020e8610
+
+src/usa/main/data/gPath_monplane_m4381_anm_narc.c:
+    complete
+    .data start:0x020e8700 end:0x020e871c
+
+src/usa/main/data/gPath_monplane_m4385_anm_narc.c:
+    complete
+    .data start:0x020e880c end:0x020e8828
+
+src/usa/main/data/gPath_monplane_m4390_anm_narc.c:
+    complete
+    .data start:0x020e8970 end:0x020e898c
+
+src/usa/main/data/gPath_monplane_m4396_anm_narc.c:
+    complete
+    .data start:0x020e8a7c end:0x020e8a98
+
+src/usa/main/data/gPath_monplane_m4413_anm_narc.c:
+    complete
+    .data start:0x020e8b88 end:0x020e8ba4
+
+src/usa/main/data/gPath_monplane_m4431_anm_narc.c:
+    complete
+    .data start:0x020e8c94 end:0x020e8cb0
+
+src/usa/main/data/gPath_monplane_m4453_anm_narc.c:
+    complete
+    .data start:0x020e8da0 end:0x020e8dbc
+
+src/usa/main/data/gPath_monplane_m4490_anm_narc.c:
+    complete
+    .data start:0x020e8eac end:0x020e8ec8
+
+src/usa/main/data/gPath_monplane_m4507_anm_narc.c:
+    complete
+    .data start:0x020e8fb8 end:0x020e8fd4
+
+src/usa/main/data/gPath_monplane_m4522_anm_narc.c:
+    complete
+    .data start:0x020e90c4 end:0x020e90e0
+
+src/usa/main/data/gPath_monplane_m4535_anm_narc.c:
+    complete
+    .data start:0x020e91d0 end:0x020e91ec
+
+src/usa/main/data/gPath_monplane_m4557_anm_narc.c:
+    complete
+    .data start:0x020e92dc end:0x020e92f8
+
+src/usa/main/data/gPath_monplane_m4589_anm_narc.c:
+    complete
+    .data start:0x020e93e8 end:0x020e9404
+
+src/usa/main/data/gPath_monplane_m4608_anm_narc.c:
+    complete
+    .data start:0x020e94f4 end:0x020e9510
+
+src/usa/main/data/gPath_monplane_m4634_anm_narc.c:
+    complete
+    .data start:0x020e9600 end:0x020e961c
+
+src/usa/main/data/gPath_monplane_m4711_anm_narc.c:
+    complete
+    .data start:0x020e970c end:0x020e9728
+
+src/usa/main/data/gPath_monplane_m4720_anm_narc.c:
+    complete
+    .data start:0x020e9818 end:0x020e9834
+
+src/usa/main/data/gPath_monplane_m4731_anm_narc.c:
+    complete
+    .data start:0x020e9924 end:0x020e9940
+
+src/usa/main/data/gPath_monplane_m4735_anm_narc.c:
+    complete
+    .data start:0x020e9a30 end:0x020e9a4c
+
+src/usa/main/data/gPath_monplane_m4740_anm_narc.c:
+    complete
+    .data start:0x020e9b3c end:0x020e9b58
+
+src/usa/main/data/gPath_monplane_m4746_anm_narc.c:
+    complete
+    .data start:0x020e9c48 end:0x020e9c64
+
+src/usa/main/data/gPath_monplane_m4749_anm_narc.c:
+    complete
+    .data start:0x020e9d50 end:0x020e9d6c
+
+src/usa/main/data/gPath_monplane_m4753_anm_narc.c:
+    complete
+    .data start:0x020e9e5c end:0x020e9e78
+
+src/usa/main/data/gPath_monplane_m4757_anm_narc.c:
+    complete
+    .data start:0x020e9f68 end:0x020e9f84
+
+src/usa/main/data/gPath_monplane_m4761_anm_narc.c:
+    complete
+    .data start:0x020ea074 end:0x020ea090
+
+src/usa/main/data/gPath_monplane_m4766_anm_narc.c:
+    complete
+    .data start:0x020ea180 end:0x020ea19c
+
+src/usa/main/data/gPath_monplane_m4772_anm_narc.c:
+    complete
+    .data start:0x020ea33c end:0x020ea358
+
+src/usa/main/data/gPath_monplane_m4773_anm_narc.c:
+    complete
+    .data start:0x020ea394 end:0x020ea3b0
+
+src/usa/main/data/gPath_monplane_m4792_anm_narc.c:
+    complete
+    .data start:0x020ea550 end:0x020ea56c
+
+src/usa/main/data/gPath_monplane_m4881_anm_narc.c:
+    complete
+    .data start:0x020ea65c end:0x020ea678
+
+src/usa/main/data/gPath_monplane_m4913_anm_narc.c:
+    complete
+    .data start:0x020ea768 end:0x020ea784
+
+src/usa/main/data/gPath_monplane_m4921_anm_narc.c:
+    complete
+    .data start:0x020ea874 end:0x020ea890
+
+src/usa/main/data/gPath_monplane_m4962_anm_narc.c:
+    complete
+    .data start:0x020eaa30 end:0x020eaa4c
+
+src/usa/main/data/gPath_monplane_m4998_anm_narc.c:
+    complete
+    .data start:0x020eaae4 end:0x020eab00
+
+src/usa/main/data/gPath_monplane_m5015_anm_narc.c:
+    complete
+    .data start:0x020eaca0 end:0x020eacbc
+
+src/usa/main/data/gPath_monplane_m5019_anm_narc.c:
+    complete
+    .data start:0x020eadac end:0x020eadc8
+
+src/usa/main/data/gPath_monplane_m5023_anm_narc.c:
+    complete
+    .data start:0x020eaeb8 end:0x020eaed4
+
+src/usa/main/data/gPath_monplane_m5027_anm_narc.c:
+    complete
+    .data start:0x020eafc4 end:0x020eafe0
+
+src/usa/main/data/gPath_monplane_m5031_anm_narc.c:
+    complete
+    .data start:0x020eb0d0 end:0x020eb0ec
+
+src/usa/main/data/gPath_monplane_m5032_anm_narc.c:
+    complete
+    .data start:0x020eb128 end:0x020eb144
+
+src/usa/main/data/gPath_monplane_m5037_anm_narc.c:
+    complete
+    .data start:0x020eb234 end:0x020eb250
+
+src/usa/main/data/gPath_monplane_m5043_anm_narc.c:
+    complete
+    .data start:0x020eb340 end:0x020eb35c
+
+src/usa/main/data/gPath_monplane_m5060_anm_narc.c:
+    complete
+    .data start:0x020eb44c end:0x020eb468
+
+src/usa/main/data/gPath_monplane_m5067_anm_narc.c:
+    complete
+    .data start:0x020eb5b0 end:0x020eb5cc
+
+src/usa/main/data/gPath_monplane_m5092_anm_narc.c:
+    complete
+    .data start:0x020eb6bc end:0x020eb6d8
+
+src/usa/main/data/gPath_monplane_m5115_anm_narc.c:
+    complete
+    .data start:0x020eb820 end:0x020eb83c
+
+src/usa/main/data/gPath_monplane_m5154_anm_narc.c:
+    complete
+    .data start:0x020eb92c end:0x020eb948
+
+src/usa/main/data/gPath_monplane_m5208_anm_narc.c:
+    complete
+    .data start:0x020ebae8 end:0x020ebb04
+
+src/usa/main/data/gPath_monplane_m5221_anm_narc.c:
+    complete
+    .data start:0x020ebbf4 end:0x020ebc10
+
+src/usa/main/data/gPath_monplane_m5234_anm_narc.c:
+    complete
+    .data start:0x020ebd00 end:0x020ebd1c
+
+src/usa/main/data/gPath_monplane_m5247_anm_narc.c:
+    complete
+    .data start:0x020ebe64 end:0x020ebe80
+
+src/usa/main/data/gPath_monplane_m5284_anm_narc.c:
+    complete
+    .data start:0x020ebf70 end:0x020ebf8c
+
+src/usa/main/data/gPath_monplane_m5334_anm_narc.c:
+    complete
+    .data start:0x020ec130 end:0x020ec14c
+
+src/usa/main/data/gPath_monplane_m5366_anm_narc.c:
+    complete
+    .data start:0x020ec23c end:0x020ec258
+
+src/usa/main/data/gPath_monplane_m5375_anm_narc.c:
+    complete
+    .data start:0x020ec3a0 end:0x020ec3bc
+
+src/usa/main/data/gPath_monplane_m5419_anm_narc.c:
+    complete
+    .data start:0x020ec504 end:0x020ec520
+
+src/usa/main/data/gPath_monplane_m5422_anm_narc.c:
+    complete
+    .data start:0x020ec55c end:0x020ec578
+
+src/usa/main/data/gPath_monplane_m5450_anm_narc.c:
+    complete
+    .data start:0x020ec668 end:0x020ec684
+
+src/usa/main/data/gPath_monplane_m5455_anm_narc.c:
+    complete
+    .data start:0x020ec774 end:0x020ec790
+
+src/usa/main/data/gPath_monplane_m5476_anm_narc.c:
+    complete
+    .data start:0x020ec880 end:0x020ec89c
+
+src/usa/main/data/gPath_monplane_m5489_anm_narc.c:
+    complete
+    .data start:0x020ec98c end:0x020ec9a8
+
+src/usa/main/data/gPath_monplane_m5501_anm_narc.c:
+    complete
+    .data start:0x020eca98 end:0x020ecab4
+
+src/usa/main/data/gPath_monplane_m5512_anm_narc.c:
+    complete
+    .data start:0x020ecb48 end:0x020ecb64
+
+src/usa/main/data/gPath_monplane_m5552_anm_narc.c:
+    complete
+    .data start:0x020ecc54 end:0x020ecc70
+
+src/usa/main/data/gPath_monplane_m5556_anm_narc.c:
+    complete
+    .data start:0x020ecd5c end:0x020ecd78
+
+src/usa/main/data/gPath_monplane_m5625_anm_narc.c:
+    complete
+    .data start:0x020ece68 end:0x020ece84
+
+src/usa/main/data/gPath_monplane_m5644_anm_narc.c:
+    complete
+    .data start:0x020ecf74 end:0x020ecf90
+
+src/usa/main/data/gPath_monplane_m5650_anm_narc.c:
+    complete
+    .data start:0x020ed080 end:0x020ed09c
+
+src/usa/main/data/gPath_monplane_m5660_anm_narc.c:
+    complete
+    .data start:0x020ed18c end:0x020ed1a8
+
+src/usa/main/data/gPath_monplane_m5686_anm_narc.c:
+    complete
+    .data start:0x020ed298 end:0x020ed2b4
+
+src/usa/main/data/gPath_monplane_m5697_anm_narc.c:
+    complete
+    .data start:0x020ed3a4 end:0x020ed3c0
+
+src/usa/main/data/gPath_monplane_m5701_anm_narc.c:
+    complete
+    .data start:0x020ed3fc end:0x020ed418
+
+src/usa/main/data/gPath_monplane_m5718_anm_narc.c:
+    complete
+    .data start:0x020ed508 end:0x020ed524
+
+src/usa/main/data/gPath_monplane_m5765_anm_narc.c:
+    complete
+    .data start:0x020ed614 end:0x020ed630
+
+src/usa/main/data/gPath_monplane_m5811_anm_narc.c:
+    complete
+    .data start:0x020ed720 end:0x020ed73c
+
+src/usa/main/data/gPath_monplane_m5816_anm_narc.c:
+    complete
+    .data start:0x020ed82c end:0x020ed848
+
+src/usa/main/data/gPath_monplane_m5829_anm_narc.c:
+    complete
+    .data start:0x020ed938 end:0x020ed954
+
+src/usa/main/data/gPath_monplane_m5868_anm_narc.c:
+    complete
+    .data start:0x020eda44 end:0x020eda60
+
+src/usa/main/data/gPath_monplane_m5894_anm_narc.c:
+    complete
+    .data start:0x020edb50 end:0x020edb6c
+
+src/usa/main/data/gPath_monplane_m5900_anm_narc.c:
+    complete
+    .data start:0x020edc5c end:0x020edc78
+
+src/usa/main/data/gPath_monplane_m5932_anm_narc.c:
+    complete
+    .data start:0x020edd68 end:0x020edd84
+
+src/usa/main/data/gPath_monplane_m5975_anm_narc.c:
+    complete
+    .data start:0x020ede74 end:0x020ede90
+
+src/usa/main/data/gPath_monplane_m6024_anm_narc.c:
+    complete
+    .data start:0x020edf80 end:0x020edf9c
+
+src/usa/main/data/gPath_monplane_m6044_anm_narc.c:
+    complete
+    .data start:0x020ee08c end:0x020ee0a8
+
+src/usa/main/data/gPath_monplane_m6099_anm_narc.c:
+    complete
+    .data start:0x020ee198 end:0x020ee1b4
+
+src/usa/main/data/gPath_monplane_m6100_anm_narc.c:
+    complete
+    .data start:0x020ee1f0 end:0x020ee20c
+
+src/usa/main/data/gPath_monplane_m6106_anm_narc.c:
+    complete
+    .data start:0x020ee2fc end:0x020ee318
+
+src/usa/main/data/gPath_monplane_m6114_anm_narc.c:
+    complete
+    .data start:0x020ee408 end:0x020ee424
+
+src/usa/main/data/gPath_monplane_m6127_anm_narc.c:
+    complete
+    .data start:0x020ee514 end:0x020ee530
+
+src/usa/main/data/gPath_monplane_m6155_anm_narc.c:
+    complete
+    .data start:0x020ee620 end:0x020ee63c
+
+src/usa/main/data/gPath_monplane_m6166_anm_narc.c:
+    complete
+    .data start:0x020ee72c end:0x020ee748
+
+src/usa/main/data/gPath_monplane_m6181_anm_narc.c:
+    complete
+    .data start:0x020ee838 end:0x020ee854
+
+src/usa/main/data/gPath_monplane_m6188_anm_narc.c:
+    complete
+    .data start:0x020ee944 end:0x020ee960
+
+src/usa/main/data/gPath_monplane_m6205_anm_narc.c:
+    complete
+    .data start:0x020eea50 end:0x020eea6c
+
+src/usa/main/data/gPath_monplane_m6256_anm_narc.c:
+    complete
+    .data start:0x020eebb4 end:0x020eebd0
+
+src/usa/main/data/gPath_monplane_m6293_anm_narc.c:
+    complete
+    .data start:0x020eecc0 end:0x020eecdc
+
+src/usa/main/data/gPath_monplane_m6298_anm_narc.c:
+    complete
+    .data start:0x020eed18 end:0x020eed34
+
+src/usa/main/data/gPath_monplane_m6313_anm_narc.c:
+    complete
+    .data start:0x020eee24 end:0x020eee40
+
+src/usa/main/data/gPath_monplane_m6380_anm_narc.c:
+    complete
+    .data start:0x020ef03c end:0x020ef058
+
+src/usa/main/data/gPath_monplane_m6388_anm_narc.c:
+    complete
+    .data start:0x020ef148 end:0x020ef164
+
+src/usa/main/data/gPath_monplane_m6394_anm_narc.c:
+    complete
+    .data start:0x020ef254 end:0x020ef270
+
+src/usa/main/data/gPath_monplane_m6411_anm_narc.c:
+    complete
+    .data start:0x020ef410 end:0x020ef42c
+
+src/usa/main/data/gPath_monplane_m6425_anm_narc.c:
+    complete
+    .data start:0x020ef51c end:0x020ef538
+
+src/usa/main/data/gPath_monplane_m6472_anm_narc.c:
+    complete
+    .data start:0x020ef628 end:0x020ef644
+
+src/usa/main/data/gPath_monplane_m6480_anm_narc.c:
+    complete
+    .data start:0x020ef734 end:0x020ef750
+
+src/usa/main/data/gPath_monplane_m6486_anm_narc.c:
+    complete
+    .data start:0x020ef840 end:0x020ef85c
+
+src/usa/main/data/gPath_monplane_m6529_anm_narc.c:
+    complete
+    .data start:0x020ef9a4 end:0x020ef9c0
+
+src/usa/main/data/gPath_monplane_m6563_anm_narc.c:
+    complete
+    .data start:0x020efab0 end:0x020efacc
+
+src/usa/main/data/gPath_monplane_m6564_anm_narc.c:
+    complete
+    .data start:0x020efb08 end:0x020efb24
+
+src/usa/main/data/gPath_monplane_m6565_anm_narc.c:
+    complete
+    .data start:0x020efb60 end:0x020efb7c
+
+src/usa/main/data/gPath_monplane_m6566_anm_narc.c:
+    complete
+    .data start:0x020efbb8 end:0x020efbd4
+
+src/usa/main/data/gPath_monplane_m6589_anm_narc.c:
+    complete
+    .data start:0x020efcc4 end:0x020efce0
+
+src/usa/main/data/gPath_monplane_m6613_anm_narc.c:
+    complete
+    .data start:0x020efdd0 end:0x020efdec
+
+src/usa/main/data/gPath_monplane_m6646_anm_narc.c:
+    complete
+    .data start:0x020efedc end:0x020efef8
+
+src/usa/main/data/gPath_monplane_m6654_anm_narc.c:
+    complete
+    .data start:0x020effe8 end:0x020f0004
+
+src/usa/main/data/gPath_monplane_m6664_anm_narc.c:
+    complete
+    .data start:0x020f00f4 end:0x020f0110
+
+src/usa/main/data/gPath_monplane_m6739_anm_narc.c:
+    complete
+    .data start:0x020f0200 end:0x020f021c
+
+src/usa/main/data/gPath_monplane_m6766_anm_narc.c:
+    complete
+    .data start:0x020f030c end:0x020f0328
+
+src/usa/main/data/gPath_monplane_m6784_anm_narc.c:
+    complete
+    .data start:0x020f0418 end:0x020f0434
+
+src/usa/main/data/gPath_monplane_m6830_anm_narc.c:
+    complete
+    .data start:0x020f0524 end:0x020f0540
+
+src/usa/main/data/gPath_monplane_m6841_anm_narc.c:
+    complete
+    .data start:0x020f0630 end:0x020f064c
+
+src/usa/main/data/gPath_monplane_m6883_anm_narc.c:
+    complete
+    .data start:0x020f06e4 end:0x020f0700
+
+src/usa/main/data/gPath_monplane_m6885_anm_narc.c:
+    complete
+    .data start:0x020f0740 end:0x020f075c
+
+src/usa/main/data/gPath_monplane_m6887_anm_narc.c:
+    complete
+    .data start:0x020f079c end:0x020f07b8
+
+src/usa/main/data/gMonplaneModels.c:
+    complete
+    .data start:0x020f0d00 end:0x020f7688
+
+src/usa/main/data/gMonsterViewModel0Commands.c:
+    complete
+    .data start:0x020f7ac8 end:0x020f7b5c
+
+src/usa/main/data/gMonsterViewModel1Commands.c:
+    complete
+    .data start:0x020f7b5c end:0x020f7b8c
+
+src/usa/main/data/gMonsterViewModel2Commands.c:
+    complete
+    .data start:0x020f7b8c end:0x020f7c80
+
+src/usa/main/data/gDetailBaseModels.c:
+    complete
+    .data start:0x020f7d50 end:0x020f7df0
+
+src/usa/main/data/gPackMeshes.c:
+    complete
+    .data start:0x020f7ed0 end:0x020f8040
+
+src/usa/main/data/gPackModels.c:
+    complete
+    .data start:0x020f8070 end:0x020f8400
+
+src/usa/main/data/gCardInfoPictureModel2Commands.c:
+    complete
+    .data start:0x020f84a4 end:0x020f84f0
+
+src/usa/main/data/gShopPackPictureModel2Commands.c:
+    complete
+    .data start:0x020f86c4 end:0x020f86f8
+
+src/usa/main/data/gPackOpeningModelCommands0.c:
+    complete
+    .data start:0x020f8710 end:0x020f88d0
+
+src/usa/main/data/gPackOpeningModelCommands1.c:
+    complete
+    .data start:0x020f88d0 end:0x020f8960
+
+src/usa/main/data/gDisplayCardModelCommands2.c:
+    complete
+    .data start:0x020f8a04 end:0x020f8a50
+
+src/usa/main/data/gListPagePictureInit.c:
+    complete
+    .data start:0x020f9814 end:0x020f9868
+
+src/usa/main/data/data_020f9868.c:
+    complete
+    .data start:0x020f9868 end:0x020f9914
+
+src/usa/main/data/gListPagePicturePaletteTransition.c:
+    complete
+    .data start:0x020f997c end:0x020f99d0
+
+src/usa/main/data/gListPageAnimatedSpriteCommands0.c:
+    complete
+    .data start:0x020f99d4 end:0x020f9a68
+
+src/usa/main/data/gListPageAnimatedSpriteCommands2.c:
+    complete
+    .data start:0x020f9a68 end:0x020f9b38
+
+src/usa/main/data/gTrunkAndListAnimations.c:
+    complete
+    .data start:0x020fb0a0 end:0x020fb4e0
+
+src/usa/main/data/gOv006_CardInfoModelCommands2.c:
+    complete
+    .data start:0x020fb84c end:0x020fb8a0
+
+src/usa/main/data/gRecipeListAnimatedSpriteCommands12.c:
+    complete
+    .data start:0x020fbab0 end:0x020fbaf0
+
+src/usa/main/data/gRecipeMenuSharedSpriteCommands.c:
+    complete
+    .data start:0x020fbdf4 end:0x020fbe5c
+
+src/usa/main/data/gRecipeMenuSprite8Commands.c:
+    complete
+    .data start:0x020fbe5c end:0x020fbe9c
+
+src/usa/main/data/gRecipeMenuSpriteSlideIn.c:
+    complete
+    .data start:0x020fbe9c end:0x020fbf08
+
+src/usa/main/data/gRecipeMenuSpritePlayback.c:
+    complete
+    .data start:0x020fbf90 end:0x020fc004
+
+src/usa/main/data/gRecipeMenuSpriteOrder.c:
+    complete
+    .data start:0x020fc008 end:0x020fc014
+
+src/usa/main/data/gRecipeListCardsSpriteDispatch.c:
+    complete
+    .data start:0x020fc5d4 end:0x020fd37c
+
+src/usa/main/data/gModelViewModel0Commands.c:
+    complete
+    .data start:0x020fd5a0 end:0x020fd6fc
+
+src/usa/main/data/gModelViewModel0AnimationUpdate.c:
+    complete
+    .data start:0x020fd734 end:0x020fd83c
+
+src/usa/main/data/data_020fd8ac.c:
+    complete
+    .data start:0x020fd8ac end:0x020fd960
+
+src/usa/main/data/gPackInfoModel1Commands.c:
+    complete
+    .data start:0x020fd9ec end:0x020fda68
+
+src/usa/main/data/gPackInfoModel2Commands.c:
+    complete
+    .data start:0x020fda68 end:0x020fdab0
+
+src/usa/main/data/gPackPageListCursorCommands.c:
+    complete
+    .data start:0x020fde98 end:0x020fded8
+
+src/usa/main/data/data_02101710.c:
+    complete
+    .data start:0x02101710 end:0x0210171c
+
+src/usa/main/data/data_0210171c.c:
+    complete
+    .data start:0x0210171c end:0x02101724
+
+src/usa/main/data/data_02101724.c:
+    complete
+    .data start:0x02101724 end:0x0210172c
+
+src/usa/main/data/data_0210172c.c:
+    complete
+    .data start:0x0210172c end:0x02101734
+
+src/usa/main/data/data_02101734.c:
+    complete
+    .data start:0x02101734 end:0x0210173c
+
+src/usa/main/data/data_0210173c.c:
+    complete
+    .data start:0x0210173c end:0x02101744
+
+src/usa/main/data/data_02101744.c:
+    complete
+    .data start:0x02101744 end:0x0210174c
+
+src/usa/main/data/data_0210174c.c:
+    complete
+    .data start:0x0210174c end:0x02101754
+
+src/usa/main/data/data_02101754.c:
+    complete
+    .data start:0x02101754 end:0x0210175c
+
+src/usa/main/data/data_0210175c.c:
+    complete
+    .data start:0x0210175c end:0x02101764
+
+src/usa/main/data/data_02101764.c:
+    complete
+    .data start:0x02101764 end:0x0210176c
+
+src/usa/main/data/data_0210176c.c:
+    complete
+    .data start:0x0210176c end:0x02101774
+
+src/usa/main/data/data_02101774.c:
+    complete
+    .data start:0x02101774 end:0x02101780
+
+src/usa/main/data/data_02101780.c:
+    complete
+    .data start:0x02101780 end:0x0210178c
+
+src/usa/main/data/data_0210178c.c:
+    complete
+    .data start:0x0210178c end:0x02101798
+
+src/usa/main/data/data_02101798.c:
+    complete
+    .data start:0x02101798 end:0x021017a4
+
+src/usa/main/data/data_021017a4.c:
+    complete
+    .data start:0x021017a4 end:0x021017b0
+
+src/usa/main/data/data_021017b0.c:
+    complete
+    .data start:0x021017b0 end:0x021017bc
+
+src/usa/main/data/data_021017bc.c:
+    complete
+    .data start:0x021017bc end:0x021017c8
+
+src/usa/main/data/data_021017c8.c:
+    complete
+    .data start:0x021017c8 end:0x021017d4
+
+src/usa/main/data/data_021017d4.c:
+    complete
+    .data start:0x021017d4 end:0x021017e0
+
+src/usa/main/data/data_021017e0.c:
+    complete
+    .data start:0x021017e0 end:0x021017ec
+
+src/usa/main/data/data_021017ec.c:
+    complete
+    .data start:0x021017ec end:0x021017f8
+
+src/usa/main/data/data_021017f8.c:
+    complete
+    .data start:0x021017f8 end:0x02101804
+
+src/usa/main/data/data_02101804.c:
+    complete
+    .data start:0x02101804 end:0x02101810
+
+src/usa/main/data/data_02101810.c:
+    complete
+    .data start:0x02101810 end:0x0210181c
+
+src/usa/main/data/data_0210181c.c:
+    complete
+    .data start:0x0210181c end:0x02101828
+
+src/usa/main/data/data_02101828.c:
+    complete
+    .data start:0x02101828 end:0x02101838
+
+src/usa/main/data/data_02101838.c:
+    complete
+    .data start:0x02101838 end:0x02101848
+
+src/usa/main/gCpsMd5WordOrder.c:
+    complete
+    .data start:0x02101e54 end:0x02101e94
+
+src/usa/main/gG3dBillboardPosition.c:
+    complete
+    .data start:0x021021a0 end:0x021021ac
+
+src/usa/main/gG3dBillboardScale.c:
+    complete
+    .data start:0x021021ac end:0x021021b8
+
+src/usa/main/gG3dBillboardYCommands_Position.c:
+    complete
+    .data start:0x021021e8 end:0x021021f4
+
+src/usa/main/gG3dBbyScale.c:
+    complete
+    .data start:0x021021f4 end:0x02102200

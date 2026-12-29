@@ -1,5 +1,5 @@
 #include "../game/ov002_board.h"
-#include "game/ov002_card_info.h"
+#include "../game/ov002_card_info.h"
 #include "../game/ov002_turn.h"
 #include <nitro/g2.h>
 #include <nitro/mi.h>

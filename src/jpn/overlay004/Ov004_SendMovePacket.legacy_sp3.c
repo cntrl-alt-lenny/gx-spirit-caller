@@ -8,7 +8,7 @@ void Ov004_SendMovePacket(u16 command, u16 block, const void *data) {
     if (gOv004_MoveWork->connected == 1) {
         gOv004_MoveWork->sendPacket->command = command;
         gOv004_MoveWork->sendPacket->block = block;
-        func_02094688(data, gOv004_MoveWork->sendPacket->data, 0x40);
+        MI_CpuCopyBytes(data, gOv004_MoveWork->sendPacket->data, 0x40);
     } else {
         gOv004_MoveWork->retries++;
         gOv004_MoveWork->sendPacket->command = 0xbc;
@@ -38,7 +38,7 @@ void Ov004_SendMovePacket(u16 command, u16 block, const void *data) {
         void *packet = Ov004_GetWhSharedData(i);
 
         if (packet != 0) {
-            func_02094688(packet, &gOv004_MoveWork->received[i], sizeof(Packet));
+            MI_CpuCopyBytes(packet, &gOv004_MoveWork->received[i], sizeof(Packet));
             gOv004_MoveWork->hasReceived[i] = 1;
         } else {
             gOv004_MoveWork->hasReceived[i] = 0;

@@ -13,7 +13,7 @@ int Ov016_FreeFriendInfo(FriendInfo *info) {
             part->files[0] = 0;
         }
         if (gOv016_FriendPalettes[i] != 0) {
-            Task_InvokeLocked(gOv016_FriendPalettes[i]);
+            Memory_FreeBlock(gOv016_FriendPalettes[i]);
         }
     }
     REG_BG2CNT = (REG_BG2CNT & BGCNT_KEEP) | BG_WIDTH_512 | BG_TILES(1) | BG_MAP(3);

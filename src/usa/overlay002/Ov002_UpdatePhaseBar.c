@@ -7,7 +7,7 @@ extern void Touch_GetStartPoint(int *x, int *y);
 extern unsigned int Touch_IsReleased(void);
 extern unsigned int Touch_IsHeld(void);
 extern void *File_Load(const char *path, int alignment, int group);
-extern void Task_Invoke(void *block);
+extern void Memory_Free(void *block);
 struct GraphicsFile;
 extern char *GraphicsFile_GetSpriteTiles(struct GraphicsFile *file);
 extern int Ov002_GetPhaseChoiceMask(void);
@@ -51,7 +51,7 @@ void Ov002_UpdatePhaseBar(Ov002PhaseBar *bar) {
         void *file = File_Load(gOv002_PhaseBarTouchedPath.path, 4, 0);
         char *tiles = GraphicsFile_GetSpriteTiles(file);
         GXS_LoadOBJ(tiles + ((bar->touched - 2) << 10), 0x3000, 0x400);
-        Task_Invoke(file);
+        Memory_Free(file);
     }
     if (Touch_IsReleased() == 0) {
         return;

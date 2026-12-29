@@ -50,11 +50,11 @@ int G2d_ReserveSpriteSlots(SpriteManager *manager, u16 first, u16 count, int scr
         u16 *owners = buffers->spriteOwner;
 
         if (IsRangeFree(owners, first, last)) {
-            manager->id = TakeNextId();
-            manager->first = first;
-            manager->last = last;
-            manager->next = first;
-            ClaimRange(owners, first, last, manager->id);
+            manager->oam.id = TakeNextId();
+            manager->oam.sprites.from = first;
+            manager->oam.sprites.to = last;
+            manager->oam.sprites.current = first;
+            ClaimRange(owners, first, last, manager->oam.id);
         } else {
             return 0;
         }
@@ -66,15 +66,15 @@ int G2d_ReserveSpriteSlots(SpriteManager *manager, u16 first, u16 count, int scr
         u16 *owners = GetAffineOwners(screen);
 
         if (IsRangeFree(owners, firstAffine, lastAffine)) {
-            manager->firstAffine = firstAffine;
-            manager->lastAffine = lastAffine;
-            manager->nextAffine = firstAffine;
-            ClaimRange(owners, firstAffine, lastAffine, manager->id);
+            manager->oam.matrices.from = firstAffine;
+            manager->oam.matrices.to = lastAffine;
+            manager->oam.matrices.current = firstAffine;
+            ClaimRange(owners, firstAffine, lastAffine, manager->oam.id);
         } else {
             return 0;
         }
     }
-    manager->copyWhole = 1;
-    manager->screen = screen;
+    manager->oam.copyWholeRange = 1;
+    manager->oam.index = screen;
     return 1;
 }

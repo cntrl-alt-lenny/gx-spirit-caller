@@ -9,10 +9,10 @@ void Ov000_PushOpenNode(RouteNodes *nodes, RouteOpenList *open, RouteNode *node)
     if (open->count >= open->capacity) {
         int *old = open->nodes;
         int capacity = open->capacity * 2;
-        open->nodes = Task_PostLocked(capacity * sizeof(int), 4, 0);
+        open->nodes = Memory_AllocForGroup(capacity * sizeof(int), 4, 0);
         Fill32(0, open->nodes, capacity * sizeof(int));
         Copy32(old, open->nodes, open->capacity * sizeof(int));
-        Task_InvokeLocked(old);
+        Memory_FreeBlock(old);
         open->capacity = capacity;
     }
     open->nodes[open->count] = index;

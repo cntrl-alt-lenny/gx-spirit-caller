@@ -13,7 +13,8 @@ typedef struct HostEntry {
 extern int Gs_GetSocketError(int socket);
 extern int Gs_ConnectSocket(int sock, SocketAddress *addr, unsigned char len);
 extern int Gs_OpenSocket(int family, int type, int protocol);
-extern int Gs_SetSocketBlocking(void *self, int flag);
+struct Socket;
+extern int Gs_SetSocketBlocking(struct Socket *self, int flag);
 extern HostEntry *SOC_GetHostByName(char *name);
 extern char gGpiOutOfMemoryText[], gGpiSearchFileName[], gGpiSearchSocketCreateError[], gGpiSearchNonBlockingError[], gGpiSearchHostErrorText[], gGpiSearchAddressAssertText[], gGpiSearchSocketConnectError[];
 int Gpi_ConnectSearchServer(GpConnection **connection, GpOperation *operation) {
@@ -34,7 +35,7 @@ int Gpi_ConnectSearchServer(GpConnection **connection, GpOperation *operation) {
         Gpi_QueueError(connection, GP_CONNECTION_FAILED, GP_FATAL);
         return GP_CONNECTION_FAILED;
     }
-    if (Gs_SetSocketBlocking((void *)socket, 0) == 0) {
+    if (Gs_SetSocketBlocking((struct Socket *)socket, 0) == 0) {
         Gpi_SetError(connection, GP_ERROR_SOCKET, gGpiSearchNonBlockingError);
         Gpi_QueueError(connection, GP_CONNECTION_FAILED, GP_FATAL);
         return GP_CONNECTION_FAILED;

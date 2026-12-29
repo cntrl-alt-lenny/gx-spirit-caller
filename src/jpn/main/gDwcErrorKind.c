@@ -1,0 +1,2 @@
+int gDwcErrorCode;
+int gDwcErrorKind;

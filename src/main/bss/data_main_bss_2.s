@@ -55,12 +55,12 @@ data_021059ce:
         .global gSave_SpiritStates_Points
 gSave_SpiritStates_Points:
         .space 0x7c
-        .global data_02105a4c
-data_02105a4c:
+        .global gSave_NamedDeck
+gSave_NamedDeck:
         .space 0x1
         .global gSave_DeckName
 gSave_DeckName:
         .space 0x1b
-        .global data_02105a68
-data_02105a68:
+        .global gSave_DeckCards
+gSave_DeckCards:
         .space 0x108

@@ -28,7 +28,7 @@ void send_client_hello(CpsSocket *socket) {
     ssl->clientRandom[2] = time >> 8;
     ssl->clientRandom[3] = time;
     set_random(ssl->clientRandom + 4, CPS_SSL_RANDOM_SIZE - 4);
-    func_02094688(ssl->clientRandom, p + 2, CPS_SSL_RANDOM_SIZE);
+    MI_CpuCopyBytes(ssl->clientRandom, p + 2, CPS_SSL_RANDOM_SIZE);
     find_session_from_IP(ssl, socket->remoteAddress, socket->remotePort);
     /* p + 0x22 is the length byte of the session ID, which follows it */
     if (ssl->hasSessionId == 0) {
@@ -36,7 +36,7 @@ void send_client_hello(CpsSocket *socket) {
         p += 0x23;
     } else {
         p[0x22] = CPS_SSL_SESSION_ID_SIZE;
-        func_02094688(ssl->at74.sessionId, p + 0x23, CPS_SSL_SESSION_ID_SIZE);
+        MI_CpuCopyBytes(ssl->at74.sessionId, p + 0x23, CPS_SSL_SESSION_ID_SIZE);
         p += 0x23 + CPS_SSL_SESSION_ID_SIZE;
     }
     *p++ = 0;

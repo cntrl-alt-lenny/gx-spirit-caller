@@ -72,7 +72,7 @@ void Ov004_DrawConsole(int index) {
             portrait.useExtendedPalette = 1;
             portrait.paletteOffset = -1;
             GraphicsLoad_Run(&portrait);
-            Task_Invoke(file);
+            Memory_Free(file);
         }
         Text_SetLanguage(gSave.language);
         top = index * ROW_HEIGHT;

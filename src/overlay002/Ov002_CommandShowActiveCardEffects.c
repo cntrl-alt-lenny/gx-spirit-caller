@@ -1,7 +1,7 @@
 #include "game/ov002_command.h"
 
 extern int Card_IsMonster(int id);
-extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
+#include "game/ov002_screen_command.h"
 extern int Ov002_IsScreenCommandBusy(int screen);
 
 void Ov002_CommandShowActiveCardEffects(void) {

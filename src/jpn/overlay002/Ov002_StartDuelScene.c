@@ -1,3 +1,4 @@
+#include "../game/ov002_card_info.h"
 #include "../game/ov002_view.h"
 #include "../game/scene2d.h"
 #include "../game/ov002_animation.h"
@@ -14,7 +15,6 @@ extern Ov002SmallCardCache gOv002_SmallCardCache;
 extern Ov002BoardView gOv002_BoardView;
 extern Ov002PhaseBar gOv002_PhaseBar;
 extern Ov002Dialog gOv002_Dialog;
-extern char gOv002_CardInfo[];
 extern void Ov002_InitCardTextView(Ov002CardText *view);
 extern void Ov002_InitDuelEffects(Ov002Animation *effects);
 extern void Ov002_InitSpriteEffects(Ov002SpriteEffects *effects);
@@ -31,7 +31,7 @@ extern void Ov002_SetCardTextView(int showText);
 extern int Puzzle_GetFile(int puzzle);
 extern int Ov002_InitPuzzleDuel(char *script);
 extern void *File_Load(const char *path, int alignment, int group);
-extern void Task_InvokeLocked(void *block);
+extern void Memory_FreeBlock(void *block);
 extern int Ov002_InitKind1Duel(void);
 extern int Ov002_InitDuel(void);
 extern void Ov002_LoadDuelField(void *board);
@@ -50,7 +50,7 @@ int Ov002_StartDuelScene(void) {
             gOv002_DuelScene.inputDelay;
     Ov002_InitCardTextView(&gOv002_CardTextView);
     Ov002_InitDuelEffects(&gOv002_DuelEffects);
-    Ov002_InitSpriteEffects((Ov002SpriteEffects *)gOv002_SpriteEffects);
+    Ov002_InitSpriteEffects(&gOv002_SpriteEffects);
     Ov002_InitDuelStatus(&gOv002_DuelStatus);
     ((Ov002StatusPanel *)&gOv002_DuelStatus)->portraitIds[0] = gSharedState.duelists[0];
     ((Ov002StatusPanel *)&gOv002_DuelStatus)->portraitIds[1] = gSharedState.duelists[1];
@@ -59,14 +59,14 @@ int Ov002_StartDuelScene(void) {
     Ov002_InitDuelBanners(&gOv002_DuelBanner);
     Ov002_InitBoardView(&gOv002_BoardView.markers);
     Ov002_InitPhaseBar(&gOv002_PhaseBar);
-    Ov002_InitCardInfoGraphics(gOv002_CardInfo);
+    Ov002_InitCardInfoGraphics(&gOv002_CardInfo);
     Ov002_InitActionMenu((Ov002ButtonPanel *)&gOv002_ActionMenu);
     Ov002_InitDialogGraphics(&gOv002_Dialog);
     Ov002_SetCardTextView(0);
     if (gSharedState.duelType == PUZZLE_DUEL) {
         script = File_Load((char *)Puzzle_GetFile(gSharedState.puzzle), 4, 0);
         Ov002_InitPuzzleDuel(script);
-        Task_InvokeLocked(script);
+        Memory_FreeBlock(script);
     } else if (gSharedState.duelType == 2) {
         Ov002_InitKind1Duel();
     } else {

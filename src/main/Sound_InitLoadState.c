@@ -12,7 +12,7 @@ int Sound_InitLoadState(const char *path, const char *vowPath) {
     SoundLoadRequest *request = gSoundLoadRequests;
     int i;
 
-    NNS_FndInitList(gSoundArchiveBlocks, 0);
+    NNS_FndInitList(&gSoundArchiveBlocks, 0);
     gSoundLoadState.idCursor = 0;
     gSoundLoadState.blockCursor = 0;
     gSoundLoadState.requestFlags = 0;

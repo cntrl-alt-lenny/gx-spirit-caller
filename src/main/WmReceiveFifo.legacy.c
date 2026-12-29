@@ -11,7 +11,7 @@ extern WmPortEvent gWmPortEvent;       /* the event for the ports */
 extern unsigned char gWmPortEvent_Mac[];   /* its mac */
 extern unsigned char gWmPortEvent_Ssid[];   /* its ssid */
 extern void OS_HaltForever(void);
-extern void func_02094688(const void *src, void *dst, int size);
+extern void MI_CpuCopyBytes(const void *src, void *dst, int size);
 
 void WmReceiveFifo(int tag, WmEvent *event, int flag) {
     void *mac;
@@ -117,7 +117,7 @@ void WmReceiveFifo(int tag, WmEvent *event, int flag) {
                 gWmPortEvent.connectedAids = work->connectedAids;
                 gWmPortEvent.sequence = WM_NO_SEQUENCE;
                 gWmPortEvent.unk3c = reason;
-                func_02094688(mac, gWmPortEvent_Mac, 6);
+                MI_CpuCopyBytes(mac, gWmPortEvent_Mac, 6);
                 if (ssid) {
                     MIi_CpuCopy16(ssid, gWmPortEvent_Ssid, sizeof(gWmPortEvent.ssid));
                 } else {

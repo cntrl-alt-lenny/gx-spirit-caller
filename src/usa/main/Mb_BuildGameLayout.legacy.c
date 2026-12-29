@@ -19,5 +19,5 @@ void Mb_BuildGameLayout(MbLayout *layout, MbImage *image) {
         segment++;
         kind++;
     }
-    func_02094688(trailer, layout->trailer, sizeof(layout->trailer));
+    MI_CpuCopyBytes(trailer, layout->trailer, sizeof(layout->trailer));
 }

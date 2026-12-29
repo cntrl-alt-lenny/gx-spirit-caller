@@ -13,6 +13,6 @@ int Ov006_LoadDialogWindow(Dialog *dialog) {
     load.tileOffset = dialog->windowTile * TILE_SIZE;
     load.paletteOffset = dialog->windowPalette * PALETTE_SIZE;
     GraphicsLoad_Run(&load);
-    Task_Invoke(file);
+    Memory_Free(file);
     return 1;
 }

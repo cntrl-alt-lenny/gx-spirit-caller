@@ -10,6 +10,15 @@ typedef struct {
 } SceneDispatch;
 extern SceneDispatch gSceneCallback;
 
+/* Scene_RequestByMode requests overlays if needed and returns the callback. */
+typedef struct {
+    SceneStep callback;
+    int overlay, secondOverlay;     /* overlay -1: nothing to load */
+    const char *label;              /* the name of the scene, in Shift_JIS */
+} SceneEntry;
+
+extern SceneEntry gSceneTable[];
+
 typedef struct {
     unsigned long long seed, multiplier, increment;     /* the step wraps at 64 bits */
 } SceneRandom;

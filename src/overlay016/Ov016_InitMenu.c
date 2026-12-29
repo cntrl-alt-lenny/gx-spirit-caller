@@ -19,7 +19,7 @@ int Ov016_InitMenu(FriendMenu *menu) {
     load.paletteOffset = 0;
     load.extendedSlot = 3;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
 
     Palette_MakeGradient(colours, 0, 0x7fff);
     MIi_CpuCopyFast(colours, BG_PALETTE(2), PALETTE_SIZE);
@@ -41,7 +41,7 @@ int Ov016_InitMenu(FriendMenu *menu) {
     load.paletteOffset = 0;
     load.extendedSlot = 3;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
 
     GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, -16);
     GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, -16);

@@ -1,0 +1,24 @@
+#include "../../game/script_assets.h"
+#include "../../game/script_commands.h"
+
+
+u32 gPackInfoModel1Commands[31] = {
+    SC_SKIP_TEXTURE(OPERAND_NUMBER, OPERAND_NUMBER, 0, 1),
+    SC_SKIP_PALETTE(OPERAND_NUMBER, OPERAND_NUMBER, 0, 1),
+    SC_LOAD_MODEL(OPERAND_NUMBER, 2, gSharedCardModels.entries),
+    SC_UNSCALED(OPERAND_NUMBER, 1),
+    SC_SET_POSITION(OPERAND_NUMBER, -2432, 0, -1024),
+    SC_SCALE(OPERAND_NUMBER, SC_BLOCK, 0, 704, 704, 704),
+    SC_DESCRIBE_TEXTURE(OPERAND_NUMBER, 0, gPackInfoMesh.entries),
+    SC_SET_TEXTURE(OPERAND_NUMBER, 0, 0x17000),
+    SC_SET_PALETTE(OPERAND_NUMBER, 0, 0),
+
+    SC_JUMP_IF(OPERAND_NUMBER, SC_BITS_CLEAR, 32, 0x1, 0, gPackInfoModel1Commands[25]),
+    SC_WAIT(OPERAND_NUMBER, 1),
+    SC_JUMP(gPackInfoModel1Commands[19]),
+
+    SC_SHOW_MODEL(OPERAND_NUMBER, 0),
+    SC_WAIT_UNTIL(OPERAND_NUMBER, SC_BITS_SET, 32, 0x1),
+    SC_SHOW_MODEL(OPERAND_NUMBER, 1),
+    SC_JUMP(gPackInfoModel1Commands[19]),
+};

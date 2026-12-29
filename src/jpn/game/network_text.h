@@ -1,9 +1,9 @@
 #ifndef GAME_NETWORK_TEXT_H_
 #define GAME_NETWORK_TEXT_H_
 
-extern char data_020ff7b0[40];
-extern char data_020ff8b4[12];
-extern char data_020ff8d8[12];
+extern char gDwcAuthTestServerUrl[40];
+extern char gDwcMatchMaxPlayersKey[12];
+extern char gDwcMatchVersionKey[12];
 extern char gDwcApUsbNetworkName[12];
 extern char gDwcAuthDevServerUrl[36];
 extern char gDwcDataMessageTag[4];

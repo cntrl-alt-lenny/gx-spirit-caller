@@ -1,3 +1,4 @@
+#include "../game/ov002_oam.h"
 #include "../game/scene2d.h"
 #include "../game/ov002_markers.h"
 
@@ -15,7 +16,6 @@ typedef struct {
     int x, y;
 } Point;
 
-extern char gOv002_BoardOamManager[];
 extern void Ov002_GetBoardPosition(Point *out, Ov002BoardEntries *board, int player, int area, int index);
 
 static inline void getPoint(Point *result, Ov002BoardMarkers *self, int player, int area,
@@ -53,7 +53,7 @@ void Ov002_DrawChainLinks(Ov002BoardMarkers *self) {
         animation.attr01 = placeSprite(start.x - 16, start.y - 16,
                 ATTR01_32X32 | ATTR01_256_COLOURS) | flip;
         animation.attr2 = LINK_ATTR2 | PICTURE(frame * LINK_FRAME_BYTES + LINK_PICTURES);
-        NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &animation, 1);
+        NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, &animation, 1);
     }
     {
         u32 drawnAreas[2] = { 0, 0 };
@@ -73,16 +73,16 @@ void Ov002_DrawChainLinks(Ov002BoardMarkers *self) {
             if (i + 1 >= 10) {
                 sprite.attr01 = placeSprite(position.x - 5, position.y - 8,
                         sprite.attr01 & SHAPE_MASK);
-                NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &sprite, 1);
+                NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, &sprite, 1);
                 sprite.attr01 = placeSprite(position.x - 13, position.y - 8,
                         sprite.attr01 & SHAPE_MASK);
                 sprite.attr2 = (sprite.attr2 & ~TILE_MASK) | PICTURE(DIGIT_BYTES + DIGIT_PICTURES);
             }
-            NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &sprite, 1);
+            NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, &sprite, 1);
             sprite.attr01 = placeSprite(position.x - 16, position.y - 16,
                     ATTR01_32X32 | ATTR01_256_COLOURS);
             sprite.attr2 = LINK_ATTR2 | LINK_BACK;
-            NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &sprite, 1);
+            NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, &sprite, 1);
         }
     }
 }

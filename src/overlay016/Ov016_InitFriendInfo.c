@@ -72,7 +72,7 @@ int Ov016_InitFriendInfo(FriendInfo *info) {
     GraphicsLoad_Run(&load);
     load.y = 13;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
     GraphicsLoad_Init(&load);
     load.file = File_Load(gOv016_PathLevelBar, 4, 0);
     load.x = 17;
@@ -83,7 +83,7 @@ int Ov016_InitFriendInfo(FriendInfo *info) {
     load.paletteOffset = 3 * EXTENDED_PALETTE_SIZE;
     load.y = 18;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
 
     /* "Name", "Deck", "Title". */
     for (k = 0; k < 3; k++) {

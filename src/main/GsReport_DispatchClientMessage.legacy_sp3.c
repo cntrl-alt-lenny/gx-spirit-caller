@@ -1,13 +1,12 @@
 #include "runtime/intrinsics.h"
 #include "game/datagrams.h"
 
-typedef struct { unsigned char b[6]; } Magic;
-extern Magic data_020bee6c;
+#include "game/network_tables.h"
 
 /* A message of another console, via the server: the start of a NAT negotiation (6 fixed bytes, then
  * its cookie) or a message for the game. */
 void GsReport_DispatchClientMessage(GsReport *report, unsigned char *data, int size) {
-    Magic magic = data_020bee6c;
+    NegotiationMagic magic = gGsReportNatRequestMagic;
     int i;
     int match = 1;
     unsigned char *p = magic.b;

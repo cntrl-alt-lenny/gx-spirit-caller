@@ -17,7 +17,7 @@ typedef struct NodeAnimationFile {
 
 /* The movement of a model's nodes; the values stay in the file. */
 NodeAnimation *Object3d_CreateNodeAnimation(NodeAnimationFile *file) {
-    NodeAnimation *animation = Task_PostLocked(sizeof(NodeAnimation), 4, 0);
+    NodeAnimation *animation = Memory_AllocForGroup(sizeof(NodeAnimation), 4, 0);
 
     if (animation) {
         Fill32(0, animation, sizeof(NodeAnimation));

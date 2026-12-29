@@ -12,7 +12,7 @@ void *SpriteFile_LoadAnimations(AnimationBank **bank, char *path) {
         if (G2d_UnpackAnimationBank(file, bank) != 0) {
             return file;
         }
-        Task_InvokeLocked(file);
+        Memory_FreeBlock(file);
     }
     return 0;
 }

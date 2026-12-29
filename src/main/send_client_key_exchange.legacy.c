@@ -38,7 +38,7 @@ void send_client_key_exchange(CpsSocket *socket) {
     block[1] = 2;
     set_random(block + 2, size - (CPS_SSL_SECRET_SIZE + 3));
     block[size - (CPS_SSL_SECRET_SIZE + 1)] = 0;
-    func_02094688(ssl->masterSecret, block + size - CPS_SSL_SECRET_SIZE, CPS_SSL_SECRET_SIZE);
+    MI_CpuCopyBytes(ssl->masterSecret, block + size - CPS_SSL_SECRET_SIZE, CPS_SSL_SECRET_SIZE);
     /* Four long numbers of `digits` 16-bit digits. */
     result = gCpsAlloc(digits * 8);
     if (result == 0) {

@@ -30,8 +30,8 @@ extern void Cartridge_UnlockBackup(int lock_id);
 extern int CARD_IdentifyBackup(int type);
 extern int CARDi_RequestStreamCommand(unsigned int src, unsigned int dst, unsigned int length,
     void (*callback)(void *), void *arg, int async, int type, int retry, int mode);
-extern void *Task_PostLocked(int size, int alignment, int group);
-extern void Task_InvokeLocked(void *block);
+extern void *Memory_AllocForGroup(int size, int alignment, int group);
+extern void Memory_FreeBlock(void *block);
 extern u32 Save_GetChecksum(const void *data, u32 length);
 extern int Save_HasError(void);
 extern void ErrorScreen_HaltOnRead(void);
@@ -76,7 +76,7 @@ int Save_CheckBackup(void) {
                         sError |= !ReadBackup(address, &block, sizeof(block));
                         if (block.magic == BLOCK_MAGIC) {
                             if (sInvalid && block.length <= BLOCK_BYTES) {
-                                data = Task_PostLocked(block.length, 4, 0);
+                                data = Memory_AllocForGroup(block.length, 4, 0);
                                 sError |= !ReadBackup(address + sizeof(block), data, block.length);
                                 if (block.length == BLOCK_BYTES) {
                                     if (block.checksum == Save_GetChecksum(data, block.length)) {
@@ -87,7 +87,7 @@ int Save_CheckBackup(void) {
                                         sInvalid = 0;
                                     }
                                 }
-                                Task_InvokeLocked(data);
+                                Memory_FreeBlock(data);
                             }
                             if (newest <= block.sequence) {
                                 newest = block.sequence;

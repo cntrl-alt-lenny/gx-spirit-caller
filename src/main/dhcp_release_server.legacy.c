@@ -12,6 +12,6 @@ void dhcp_release_server(void) {
     p = dhcp_setcommon((u8 *)buffer, DHCP_RELEASE, 0);
     *p++ = DHCP_OPTION_END;
     p = (u8 *)pad_mem(0, DHCP_MESSAGE_SIZE, (int)p, (int)p - buffer);
-    CPS_SocWrite(buffer, (int)p - buffer);
+    CPS_SocWrite((u8 *)buffer, (int)p - buffer);
     CPS_SocRelease();
 }

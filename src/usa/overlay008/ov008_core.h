@@ -1,4 +1,4 @@
-/* Buying card packs uses GraphicsLoad_Run and Task_Invoke for graphics commands. */
+/* Buying card packs uses GraphicsLoad_Run and Memory_Free for graphics commands. */
 #ifndef OV008_CORE_H
 #define OV008_CORE_H
 
@@ -23,7 +23,7 @@ extern char gOv008_CopiesPage[];
 extern char data_ov008_021b2670[];
 
 /* --- sinks the reachable cohort leans on (extern, already named) -------- */
-/* GraphicsLoad_Run / Task_Invoke — command-record build/commit (cf. ov006).
+/* GraphicsLoad_Run / Memory_Free — command-record build/commit (cf. ov006).
  * Sound_PlayEffect(id,a1,a2,a3) — status/notify (cf. ov000/ov004).
  * SpriteList_Add / MIi_CpuCopy16 / MIi_CpuClearFast — VRAM helpers.
  * _s32_div_f — signed divide (write `/` or `%`). GraphicsLoad_Init — record alloc.

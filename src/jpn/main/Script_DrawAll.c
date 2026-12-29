@@ -1,13 +1,10 @@
 #include "../game/script_objects.h"
 
-typedef struct Camera Camera;
-typedef struct Obj Obj;
-typedef struct Obj02025880 Obj02025880;
 extern void G3d_ResetDrawingState(void);
-extern int Script_ApplyCamera(Camera *camera);
-extern int Script_ApplyLights(Obj *lights);
-extern int Script_DrawModel(Obj02025880 *model);
-extern int Script_DrawBackground(Obj *background);
+extern int Script_ApplyCamera(ScriptCamera *camera);
+extern int Script_ApplyLights(ScriptLightSet *lights);
+extern int Script_DrawModel(ScriptModel *model);
+extern int Script_DrawBackground(ScriptBackground *background);
 struct ScriptEffect;
 extern int Script_ApplyEffect(struct ScriptEffect *o);
 extern int Script_SendSpriteLists(void);

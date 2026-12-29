@@ -27,7 +27,7 @@ int Save_Read(void) {
                     if (header.length > SAVE_BYTES) {
                         valid = 0;
                     } else {
-                        buffer = Task_PostLocked(header.length, 4, 0);
+                        buffer = Memory_AllocForGroup(header.length, 4, 0);
                         SAVE_STATE.error |= readSaveData(address + sizeof(header), buffer,
                             header.length) == 0;
                         if (header.length == SAVE_BYTES) {
@@ -44,7 +44,7 @@ int Save_Read(void) {
                                 valid = 0;
                             }
                         }
-                        Task_InvokeLocked(buffer);
+                        Memory_FreeBlock(buffer);
                     }
                     if (SAVE_STATE.error == 0 && valid) {
                         u32 sequence = header.sequence;

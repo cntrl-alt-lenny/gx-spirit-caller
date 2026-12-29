@@ -143,7 +143,7 @@ extern int Wifi_TrySendReliable(WifiSession *session, unsigned int mask, void *d
 /* Callbacks of the game; each setter turns the interrupts off around the store. */
 extern void Wifi_SetDisconnectCallback(WifiSession *session, WifiClosedCallback callback);
 extern void Wifi_SetFriendRemovedCallback(WifiSession *session, void (*callback)(int, int));
-extern void func_02032f74(WifiSession *session, int (*callback)(void));
+extern void Wifi_SetValueCallback(WifiSession *session, int (*callback)(void));
 extern void Wifi_SetRatingCallback(WifiSession *session, int (*callback)(int candidate));
 extern void Wifi_SetFriendStatusCallback(WifiSession *session, WifiFriendStatusCallback callback);
 extern void Wifi_SetLoginCallback(WifiSession *session, WifiLoginCallback callback);

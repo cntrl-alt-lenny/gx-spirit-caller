@@ -29,11 +29,7 @@ enum {
     WIRELESS_OFF, WIRELESS_IDLE, WIRELESS_LOOKING = 3, WIRELESS_WAITING, WIRELESS_JOINED
 };
 
-typedef struct ParentInfo {
-    int unk0;
-    u8 bssid[12];
-    int unk10[0x2c];
-} ParentInfo;
+#include "game/wireless_parent.h"
 
 typedef struct { u16 data[PACKET_SIZE / 2]; } Packet;
 
@@ -52,14 +48,14 @@ extern int Wh_MeasureChannels(void);
 extern u16 Wh_ChooseChannel(void);
 extern BOOL Wh_Init(void);
 extern BOOL Wh_StartAsParent(int mode, u16 sessionId, u16 channel);
-extern int Wh_StartAsChild(int mode, ParentInfo *parent);
+extern int Wh_StartAsChild(int mode, const ParentInfo *parent);
 extern void Wh_SetReceiver(void (*callback)(u16 aid, void *data, u16 size));
 extern BOOL Wh_SendData(const void *data, int size, void (*done)(BOOL ok));
 extern void Wh_Reset(void);
 extern void WH_Finalize(void);
 extern int Wh_End(void);
 extern void Os_WaitForVBlank(void);
-extern void func_02094688(const void *src, void *dst, u32 size);
+extern void MI_CpuCopyBytes(const void *src, void *dst, u32 size);
 extern u16 WM_GetNextTgid(void);
 extern int WM_GetLinkLevel(void);
 #include "../game/wireless_library.h"
@@ -115,7 +111,7 @@ void Wireless_AddParent(ParentInfo *parent) {
     for (i = 0; i < PARENT_MAX; i++) {
         if (gWirelessParentTimers[i] == 0) {
             if (firstEmpty < 0) firstEmpty = i;
-        } else if (memcmp(gWirelessParents[i].bssid, parent->bssid, sizeof(parent->bssid)) == 0) {
+        } else if (memcmp(gWirelessParents[i].scanKey, parent->scanKey, sizeof(parent->scanKey)) == 0) {
             gWirelessParents[i] = *parent;
             gWirelessParentTimers[i] = PARENT_TIMEOUT;
             return;
@@ -209,13 +205,13 @@ BOOL Wireless_Send(int channel, void *buffer, int size) {
         header = data[0];
         for (i = 2; i + 14 < size; ) {
             packet[0] = 0;
-            func_02094688((char *)data + i, packet + 1, 14);
+            MI_CpuCopyBytes((char *)data + i, packet + 1, 14);
             i += 14;
             if (Wireless_Send(CHANNEL_PART, packet, PACKET_SIZE) == 0) return 0;
         }
         remaining = size - i;
         packet[0] = header;
-        func_02094688((char *)data + i, packet + 1, remaining);
+        MI_CpuCopyBytes((char *)data + i, packet + 1, remaining);
         return Wireless_Send(channel, packet, remaining + 2);
     }
     if (sSendCount >= QUEUE_LENGTH - 1) return 0;
@@ -223,7 +219,7 @@ BOOL Wireless_Send(int channel, void *buffer, int size) {
     irq = DisableIme();
     OS_LockMutex(&gWirelessSendQueueMutex);
     index = (sSendHead + sSendCount) & (QUEUE_LENGTH - 1);
-    func_02094688(data, &gWirelessSendQueue[index], size);
+    MI_CpuCopyBytes(data, &gWirelessSendQueue[index], size);
     gWirelessSendSizes[index] = size;
     sSendCount++;
     OS_UnlockMutex(&gWirelessSendQueueMutex);
@@ -235,7 +231,7 @@ BOOL Wireless_Send(int channel, void *buffer, int size) {
 void Wireless_SendNext(void) {
     if (Wireless_IsConnected() != 0 && sSendCount != 0 && gWirelessSendIdle != 0) {
         gWirelessSendIdle = 0;
-        func_02094688(&gWirelessSendQueue[sSendHead], gWirelessSendPacket, gWirelessSendSizes[sSendHead]);
+        MI_CpuCopyBytes(&gWirelessSendQueue[sSendHead], gWirelessSendPacket, gWirelessSendSizes[sSendHead]);
         Wh_SendData(gWirelessSendPacket, gWirelessSendSizes[sSendHead], Wireless_OnSent);
         OS_LockMutex(&gWirelessSendQueueMutex);
         sSendHead = (sSendHead + 1) & (QUEUE_LENGTH - 1);

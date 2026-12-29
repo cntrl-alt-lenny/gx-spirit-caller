@@ -1,6 +1,6 @@
 #include "game/script_objects.h"
 
-extern void Task_Invoke(void *block);
+extern void Memory_Free(void *block);
 
 /* Queues a load. One already queued for the same place is replaced. */
 int LoadQueue_AddOrReplace(ScriptLoadRequest *request) {
@@ -31,7 +31,7 @@ int LoadQueue_AddOrReplace(ScriptLoadRequest *request) {
             }
             if (found) {
                 if (entry->data) {
-                    Task_Invoke(entry->data);
+                    Memory_Free(entry->data);
                 }
                 *entry = *request;
                 return 1;

@@ -34,7 +34,7 @@ void Ov002_InitDialogGraphics(Ov002Dialog *dialog) {
         background.paletteOffset = (i + 2) * EXTENDED_PALETTE_SIZE;
         background.extendedSlot = 2;
         GraphicsLoad_Run(&background);
-        Task_Invoke(background.file);
+        Memory_Free(background.file);
     }
     file = File_Load(gOv002_DialogSpritesPath, 4, 0);
     GraphicsLoad_Init(&sprites);
@@ -44,7 +44,7 @@ void Ov002_InitDialogGraphics(Ov002Dialog *dialog) {
     sprites.useExtendedPalette = 1;
     sprites.paletteOffset = 5 * EXTENDED_PALETTE_SIZE;
     GraphicsLoad_Run(&sprites);
-    Task_Invoke(file);
+    Memory_Free(file);
     GraphicsLoad_Init(&shared);
     shared.file = File_Load(gOv002_DialogTextColoursPath, 4, 0);
     shared.layer = LAYER_DB_BG2;
@@ -58,6 +58,6 @@ void Ov002_InitDialogGraphics(Ov002Dialog *dialog) {
     shared.extendedSlot = 0;
     shared.paletteOffset = 6 * EXTENDED_PALETTE_SIZE;
     GraphicsLoad_Run(&shared);
-    Task_Invoke(shared.file);
+    Memory_Free(shared.file);
     GXS_LoadBGPltt(gTextPalette, 0, PALETTE_SIZE);
 }

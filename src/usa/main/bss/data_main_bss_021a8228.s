@@ -8,8 +8,8 @@ gFsArchiveList:
         .global gFsCurrentDir
 gFsCurrentDir:
         .space 0xc
-        .global data_021a8318
-data_021a8318:
+        .global gFsInitialised
+gFsInitialised:
         .space 0x4
         .global gRomArchiveLockId
 gRomArchiveLockId:

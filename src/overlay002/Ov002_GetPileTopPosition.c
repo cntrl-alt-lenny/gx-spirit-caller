@@ -3,7 +3,7 @@
 
 typedef struct { int x, y; } Point;
 
-/* Returning the point keeps the original stack layout. */
+/* The definition takes Ov002PilePoint *out first. Returning the point keeps the stack layout. */
 extern Point Ov002_GetPileBasePosition(int player, int area);
 extern int gOv002_DuelInfo[];
 

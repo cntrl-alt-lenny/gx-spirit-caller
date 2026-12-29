@@ -2,7 +2,7 @@
 #include "game/script_commands.h"
 
 u32 gDisplayCardModelCommands2[19] = {
-    SC_SET_MESH(OPERAND_NUMBER, 8, data_020cdd30.entries),
+    SC_SET_MESH(OPERAND_NUMBER, 8, gDuelEffectsMeshes.entries),
     SC_FILE_PATH(OPERAND_VALUE, 34),
     SC_SHOW_MODEL(OPERAND_NUMBER, 0),
 
@@ -12,7 +12,7 @@ u32 gDisplayCardModelCommands2[19] = {
     SC_WAIT(OPERAND_NUMBER, 1),
     SC_JUMP(gDisplayCardModelCommands2[4]),
     SC_STOP,
-    SC_SET_MESH(OPERAND_NUMBER, 9, data_020cdd30.entries),
+    SC_SET_MESH(OPERAND_NUMBER, 9, gDuelEffectsMeshes.entries),
     SC_FILE_PATH(OPERAND_VALUE, 34),
     SC_SHOW_MODEL(OPERAND_NUMBER, 0),
     SC_STOP,

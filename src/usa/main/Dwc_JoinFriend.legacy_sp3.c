@@ -5,7 +5,7 @@
  * at once. */
 #include "../game/dwc_session.h"
 
-extern char data_020ff838[];        /* "SCM": how many players the host wants */
+extern char gDwcJoinFriendMaxPlayersKey[];        /* "SCM": how many players the host wants */
 extern char gDwcOnlineEmptyStatusText[];        /* an empty text */
 
 extern void Dwc_ClearConnections(void);
@@ -48,7 +48,7 @@ int Dwc_JoinFriend(int friendIndex, DwcFriendMatchCallback callback, int arg,
             error = DWC_ERROR_NOT_HOSTING;
         } else {
             number[0] = '0';
-            Dwc_ReadDelimitedValue(data_020ff838, number, status.statusText, '/');
+            Dwc_ReadDelimitedValue(gDwcJoinFriendMaxPlayersKey, number, status.statusText, '/');
             maxPlayers = strtoul(number, 0, 10);
             Dwc_ReadDelimitedValue(gDwcStatusPlayerCountKey, number, status.statusText, '/');
             playerCount = strtoul(number, 0, 10);

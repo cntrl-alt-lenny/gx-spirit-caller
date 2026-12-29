@@ -10,7 +10,7 @@ void Ov004_LoadTradeText(int index, char *text) {
     int i;
     int offset;
 
-    tiles = (int)Task_PostLocked(TRADE_TEXT_SIZE, 4, 0);
+    tiles = (int)Memory_AllocForGroup(TRADE_TEXT_SIZE, 4, 0);
     MIi_CpuClearFast(0, (void *)tiles, TRADE_TEXT_SIZE);
     Text_InitArea(&gTextState, 24, 2);
     x = 96 - Text_GetWidth(text, 12) / 2;
@@ -26,5 +26,5 @@ void Ov004_LoadTradeText(int index, char *text) {
                     index * 3 * 1024 / 2 + TRADE_TEXT_PICTURES + (i * 2 + 1) * 128, 128);
         offset += 256;
     }
-    Task_InvokeLocked((void *)tiles);
+    Memory_FreeBlock((void *)tiles);
 }

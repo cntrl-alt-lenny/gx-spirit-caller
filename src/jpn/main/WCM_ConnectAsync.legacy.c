@@ -8,7 +8,7 @@
 #define RATES_1_AND_2_MBIT 3    /* (guess) bits 0 and 1 of the rates */
 
 extern WcmWork *gWcmWork;
-extern void func_02094688(const void *src, void *dst, unsigned int size);
+extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
 extern unsigned int WCM_UpdateOption(unsigned int flags);
 extern void WcmWmcbCommon(WmEvent *event);
 
@@ -42,13 +42,13 @@ int WCM_ConnectAsync(WcmBssDesc *bssDesc, WepOptions *wep, unsigned int flags) {
             if (gWcmWork->wepMode == 0) {
                 MI_CpuFill8(gWcmWork->wepKey, 0, WEP_KEY_SIZE);
             } else {
-                func_02094688(wep->key, gWcmWork->wepKey, WEP_KEY_SIZE);
+                MI_CpuCopyBytes(wep->key, gWcmWork->wepKey, WEP_KEY_SIZE);
             }
         } else {
             /* wepMode and wepKeyId follow the key */
             MI_CpuFill8(work->wepKey, 0, WEP_KEY_SIZE + 2);
         }
-        func_02094688(bssDesc, gWcmWork->bssDesc, WCM_BSS_DESC_SIZE);
+        MI_CpuCopyBytes(bssDesc, gWcmWork->bssDesc, WCM_BSS_DESC_SIZE);
         gWcmWork->bss.supportedRates = gWcmWork->bss.basicRates | RATES_1_AND_2_MBIT;
         WCM_UpdateOption(flags);
         break;

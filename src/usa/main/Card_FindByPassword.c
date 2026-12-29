@@ -3,7 +3,7 @@
 extern char gCardPasswordPath[];
 extern void *File_Load(const char *path, int alignment, int group);
 extern unsigned int Card_GetId(int index);
-extern void Task_InvokeLocked(void *block);
+extern void Memory_FreeBlock(void *block);
 
 int Card_FindByPassword(int password) {
     int card = -1;
@@ -21,7 +21,7 @@ int Card_FindByPassword(int password) {
         }
     }
     if (passwords != 0) {
-        Task_InvokeLocked(passwords);
+        Memory_FreeBlock(passwords);
     }
     return card;
 }

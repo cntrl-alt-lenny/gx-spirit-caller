@@ -1,3 +1,4 @@
+#include "../game/ov002_oam.h"
 struct Ov002SpriteEffects;
 struct Ov002Animation;
 struct Ov002StatusPanel;
@@ -13,7 +14,6 @@ struct Ov002SmallCardCache;
 
 typedef unsigned int u32;
 typedef unsigned short u16;
-struct OamManager;
 typedef struct { char pad[0x30]; int catchUp; int gap; int count; } FrameTiming;
 extern FrameTiming gSharedState;
 extern Ov002SmallCardCache gOv002_SmallCardCache;
@@ -22,8 +22,6 @@ extern struct Ov002Dialog gOv002_Dialog;
 extern Ov002BoardView gOv002_BoardView;
 extern struct Ov002CardInfo gOv002_CardInfo;
 extern struct Ov002Animation gOv002_DuelEffects;
-extern Ov002SpriteEffects gOv002_SpriteEffects;
-extern struct OamManager gOv002_DuelSpriteOamManager, gOv002_BoardOamManager;
 extern int gDepthBufferW, gManualSort;
 extern void Ov002_UpdateDuelTimers(void);
 extern void Keys_Update(void), Touch_Update(void);

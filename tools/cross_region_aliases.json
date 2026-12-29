@@ -25,14 +25,6 @@
   },
   {
     "module": "main",
-    "name": "gObject3dState",
-    "addr": "0x02186ae8",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "main",
     "name": "gWifiSession",
     "addr": "0x0219b2d4",
     "eur_kind": "bss",
@@ -57,14 +49,6 @@
   },
   {
     "module": "main",
-    "name": "data_0219d068",
-    "addr": "0x0219d068",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "main",
     "name": "gSoundStreamChannelsUsed",
     "addr": "0x0219d9a8",
     "eur_kind": "bss",
@@ -73,7 +57,7 @@
   },
   {
     "module": "main",
-    "name": "data_0219d9c0",
+    "name": "gDwcApSocketSettings",
     "addr": "0x0219d9c0",
     "eur_kind": "bss",
     "usa_kind": "bss",
@@ -105,7 +89,7 @@
   },
   {
     "module": "main",
-    "name": "data_0219ecdc",
+    "name": "gSoclPollSleepTime",
     "addr": "0x0219ecdc",
     "eur_kind": "bss",
     "usa_kind": "bss",
@@ -163,14 +147,6 @@
     "module": "main",
     "name": "gFsArm7OverlayTable",
     "addr": "0x021a832c",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "main",
-    "name": "gPmWakeCallbackList",
-    "addr": "0x021a83e0",
     "eur_kind": "bss",
     "usa_kind": "bss",
     "jpn_kind": "bss"
@@ -248,58 +224,10 @@
     "jpn_kind": "bss"
   },
   {
-    "module": "ov002",
-    "name": "gOv002_DuelScene",
-    "addr": "0x022d0f2c",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov002",
-    "name": "data_ov002_022d0fda",
-    "addr": "0x022d0fda",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov002",
-    "name": "data_ov002_022d197f",
-    "addr": "0x022d197f",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov002",
-    "name": "gOv002_ActionMenu",
-    "addr": "0x022d1a9c",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
     "module": "ov003",
     "name": "gOv003_BustupNcerFormat",
     "addr": "0x021cf588",
     "eur_kind": "data",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov004",
-    "name": "data_ov004_022901f7",
-    "addr": "0x022901f7",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov004",
-    "name": "data_ov004_02291956",
-    "addr": "0x02291956",
-    "eur_kind": "bss",
     "usa_kind": "bss",
     "jpn_kind": "bss"
   },
@@ -336,65 +264,9 @@
     "jpn_kind": "bss"
   },
   {
-    "module": "ov005",
-    "name": "gOv005_PathBwIndxJ",
-    "addr": "0x021b1cb4",
-    "eur_kind": "data",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
     "module": "ov006",
     "name": "gOv006_LimitListScene",
     "addr": "0x0224f2e8",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov006",
-    "name": "gOv006_Popup",
-    "addr": "0x0225df3c",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov007",
-    "name": "data_ov007_021b4002",
-    "addr": "0x021b4002",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov007",
-    "name": "data_ov007_021c1918",
-    "addr": "0x021c1918",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov007",
-    "name": "data_ov007_021d01fd",
-    "addr": "0x021d01fd",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov007",
-    "name": "data_ov007_021d1919",
-    "addr": "0x021d1919",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov007",
-    "name": "data_ov007_0223194e",
-    "addr": "0x0223194e",
     "eur_kind": "bss",
     "usa_kind": "bss",
     "jpn_kind": "bss"
@@ -404,62 +276,6 @@
     "name": "gOv008_PathPack",
     "addr": "0x021b2680",
     "eur_kind": "data",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov009",
-    "name": "data_ov009_021b0fdc",
-    "addr": "0x021b0fdc",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov009",
-    "name": "data_ov009_021b1917",
-    "addr": "0x021b1917",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov009",
-    "name": "data_ov009_021b4002",
-    "addr": "0x021b4002",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov009",
-    "name": "data_ov009_021c1918",
-    "addr": "0x021c1918",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov009",
-    "name": "data_ov009_021d01fd",
-    "addr": "0x021d01fd",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov009",
-    "name": "data_ov009_021d1919",
-    "addr": "0x021d1919",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov009",
-    "name": "data_ov009_0223194e",
-    "addr": "0x0223194e",
-    "eur_kind": "bss",
     "usa_kind": "bss",
     "jpn_kind": "bss"
   },
@@ -496,70 +312,6 @@
     "jpn_kind": "bss"
   },
   {
-    "module": "ov014",
-    "name": "data_ov014_021c1918",
-    "addr": "0x021c1918",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov014",
-    "name": "data_ov014_021d01fd",
-    "addr": "0x021d01fd",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov014",
-    "name": "data_ov014_021d1919",
-    "addr": "0x021d1919",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov014",
-    "name": "data_ov014_0223194e",
-    "addr": "0x0223194e",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov015",
-    "name": "gOv015_PathMailIndex",
-    "addr": "0x021b5ce4",
-    "eur_kind": "data",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov016",
-    "name": "gOv016_Menu",
-    "addr": "0x021bab44",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov017",
-    "name": "gOv017_PathBustupNcer",
-    "addr": "0x021b8470",
-    "eur_kind": "data",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov017",
-    "name": "gOv017_ChoiceName",
-    "addr": "0x021b867c",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
     "module": "ov017",
     "name": "gOv017_NcerPath",
     "addr": "0x021b8794",
@@ -571,62 +323,6 @@
     "module": "ov017",
     "name": "gOv017_Player",
     "addr": "0x021b8894",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov021",
-    "name": "data_ov021_021b0fdc",
-    "addr": "0x021b0fdc",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov021",
-    "name": "data_ov021_021b1917",
-    "addr": "0x021b1917",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov021",
-    "name": "data_ov021_021b4002",
-    "addr": "0x021b4002",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov021",
-    "name": "data_ov021_021c1918",
-    "addr": "0x021c1918",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov021",
-    "name": "data_ov021_021d01fd",
-    "addr": "0x021d01fd",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov021",
-    "name": "data_ov021_021d1919",
-    "addr": "0x021d1919",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov021",
-    "name": "data_ov021_0222194d",
-    "addr": "0x0222194d",
     "eur_kind": "bss",
     "usa_kind": "bss",
     "jpn_kind": "bss"

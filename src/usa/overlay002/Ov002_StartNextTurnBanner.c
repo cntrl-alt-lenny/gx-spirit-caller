@@ -14,7 +14,7 @@ typedef unsigned short u16;
 
 struct Mtx22 { int _[4]; };
 extern void *File_Load(const char *path, int alignment, int group);
-extern void Task_Invoke(void *block);
+extern void Memory_Free(void *block);
 struct SoundEntry;
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern void MTX_SetScale22_(int *matrix, int a, int b);
@@ -22,7 +22,7 @@ extern void G2x_SetBGyAffine_(u32 regAddress, const struct Mtx22 *mtx, int cente
         int scrollX, int scrollY);
 extern char gOv002_TurnBannerPathFormat[];
 extern char gOv002_SubBg2Transform[];
-extern char data_ov002_022d0f04[];      /* the sub engine's BG3 transform */
+extern char gOv002_SubBg3Transform[];      /* the sub engine's BG3 transform */
 extern struct { u32 playTime; u32 language:3; u32 duelLayout:2; u32 :27; } gSave;
 
 /* Sets up the next turn banner on the sub screen: its own picture on BG2 and the other index's on
@@ -50,7 +50,7 @@ void Ov002_StartNextTurnBanner(Ov002Banner *banner) {
     load.extendedSlot = 7;
     load.paletteOffset = 0x200;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
     OS_SPrintf(path, gOv002_TurnBannerPathFormat, 1 - banner->index);
     GraphicsLoad_Init(&load);
     load.file = File_Load(path, 4, 0);
@@ -61,7 +61,7 @@ void Ov002_StartNextTurnBanner(Ov002Banner *banner) {
     load.extendedSlot = 7;
     load.paletteOffset = 0x200;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
     layout = (int)gSave.duelLayout;
     x = layout % 2 ? -12 : 12;
     y = layout / 2 ? 72 : 88;
@@ -69,7 +69,7 @@ void Ov002_StartNextTurnBanner(Ov002Banner *banner) {
     G2x_SetBGyAffine_((u32)gOv002_SubBg2Transform, &m, 128, 16, -x, -y);
     {
         MTX_SetScale22_((int *)&m, 0x2000, 0x2000);
-        G2x_SetBGyAffine_((u32)data_ov002_022d0f04, &m, 128, 16, -x, -y);
+        G2x_SetBGyAffine_((u32)gOv002_SubBg3Transform, &m, 128, 16, -x, -y);
     }
     Sound_PlayEffect(0x89, -1, 0, 1);
 }

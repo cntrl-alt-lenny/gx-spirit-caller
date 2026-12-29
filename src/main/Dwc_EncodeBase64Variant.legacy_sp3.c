@@ -2,7 +2,7 @@
 
 #include <nitro/mi.h>
 
-extern void func_02094688(const void *, void *, unsigned int);
+extern void MI_CpuCopyBytes(const void *, void *, unsigned int);
 int Dwc_EncodeBase64Variant(const void *data, unsigned int len, char *dst, unsigned int capacity) {
     const unsigned char *src = data;
     unsigned int size = (len % 3 ? 4 : 0) + len / 3 * 4;
@@ -21,7 +21,7 @@ int Dwc_EncodeBase64Variant(const void *data, unsigned int len, char *dst, unsig
         count = bits / 6 + (bits % 6 ? 1 : 0);
         if (n >= 3) n = 3;
         MI_CpuFill8(buf, 0, 3);
-        func_02094688(src, buf, n);
+        MI_CpuCopyBytes(src, buf, n);
         out[0] = gDwcBase64VariantDigits[buf[0] >> 2];
         if (count < 2) out[1] = 0x2a;
         else out[1] = gDwcBase64VariantDigits[((buf[0] << 4) & 0x3f) | (buf[1] >> 4)];

@@ -11,7 +11,7 @@ extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
 extern int Ov002_TributeOwnSlots(int player, int mask);
 extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
-extern int Ov002_StartScreenCommand(int command, int first, int second, int third);
+#include "../game/ov002_screen_command.h"
 
 /* The filter reads the excluded location and type directly. A zero count just returns a pick. */
 int Ov002_RunTributeChoiceRequest(int player, int excludedLocation, int count) {

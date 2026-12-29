@@ -6,8 +6,8 @@
 
         .section .data
 
-        .extern data_020f8fd0
-        .extern data_020f8fdc
+        .extern gListPageBackgroundBase18
+        .extern gListPageBackgroundBase22
         .extern data_020f8fe8
 
         .global data_020f8f14
@@ -15,7 +15,7 @@ data_020f8f14:
         .byte 0x20, 0x20, 0x00, 0xfb, 0x00, 0x08, 0x00, 0x00
         .word data_020f8f30
         .byte 0x00, 0x00, 0x00, 0x10
-        .word data_020f8f40
+        .word gListPageSelectBackground
         .byte 0x20, 0x05, 0x00, 0xf7, 0xff, 0xf7, 0x00, 0x00
 
         .global data_020f8f30
@@ -24,42 +24,42 @@ data_020f8f30:
         .word data_020f8f14
         .byte 0x00, 0x00, 0x00, 0x11
 
-        .global data_020f8f40
-data_020f8f40:
+        .global gListPageSelectBackground
+gListPageSelectBackground:
         .byte 0x00, 0x00, 0x00, 0x73, 0x02, 0x01, 0x00, 0xfb
         .byte 0x00, 0x00, 0x00, 0x00
-        .word data_020f8fa0
+        .word gListPageBackgroundBase0
         .byte 0x02, 0x01, 0x00, 0xfb, 0x01, 0x00, 0x00, 0x00
-        .word data_020f8fac
+        .word gListPageBackgroundBase8
         .byte 0x02, 0x01, 0x00, 0xfb, 0x02, 0x00, 0x00, 0x00
-        .word data_020f8fb8
+        .word gListPageBackgroundBase12
         .byte 0x02, 0x01, 0x00, 0xfb, 0x03, 0x00, 0x00, 0x00
-        .word data_020f8fa0
+        .word gListPageBackgroundBase0
         .byte 0x02, 0x01, 0x00, 0xfb, 0x04, 0x00, 0x00, 0x00
-        .word data_020f8fc4
+        .word gListPageBackgroundBase14
         .byte 0x02, 0x01, 0x00, 0xfb, 0x05, 0x00, 0x00, 0x00
-        .word data_020f8fd0
+        .word gListPageBackgroundBase18
         .byte 0x02, 0x01, 0x00, 0xfb, 0x06, 0x00, 0x00, 0x00
-        .word data_020f8fdc
+        .word gListPageBackgroundBase22
         .byte 0x00, 0x00, 0x00, 0xf8
-        .word data_020f8fc4
+        .word gListPageBackgroundBase14
 
-        .global data_020f8fa0
-data_020f8fa0:
+        .global gListPageBackgroundBase0
+gListPageBackgroundBase0:
         .byte 0x00, 0x00, 0x2c, 0xf5, 0x00, 0x00, 0x00, 0xf8
         .word data_020f8fe8
 
-        .global data_020f8fac
-data_020f8fac:
+        .global gListPageBackgroundBase8
+gListPageBackgroundBase8:
         .byte 0x08, 0x00, 0x2c, 0xf5, 0x00, 0x00, 0x00, 0xf8
         .word data_020f8fe8
 
-        .global data_020f8fb8
-data_020f8fb8:
+        .global gListPageBackgroundBase12
+gListPageBackgroundBase12:
         .byte 0x0c, 0x00, 0x2c, 0xf5, 0x00, 0x00, 0x00, 0xf8
         .word data_020f8fe8
 
-        .global data_020f8fc4
-data_020f8fc4:
+        .global gListPageBackgroundBase14
+gListPageBackgroundBase14:
         .byte 0x0e, 0x00, 0x2c, 0xf5, 0x00, 0x00, 0x00, 0xf8
         .word data_020f8fe8

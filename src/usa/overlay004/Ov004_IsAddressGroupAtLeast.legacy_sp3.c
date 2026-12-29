@@ -10,7 +10,7 @@ int Ov004_IsAddressGroupAtLeast(int limit) {
     if (code[0] != 0 && code[0] != ' ') {
         return 1;
     }
-    func_02094688(code, buf, 3);
+    MI_CpuCopyBytes(code, buf, 3);
     buf[3] = 0;
     for (i = 0; i < 3; i++) {
         if (buf[i] != 0) {

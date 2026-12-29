@@ -7,7 +7,6 @@
 
 #include "game/card_data.h"
 
-extern int gTextReadBuffer[];
 extern char gGameTextIndexPath[]; /* "bin/GAME_Indx_#.bin" */
 extern char gGameTextPath[]; /* "bin/GAME_Text_#.bin" */
 /* An open file of game/file_system.h, which cannot be included here. */

@@ -38,6 +38,6 @@ extern PowerWork gPmiWork;
 extern PowerRegisterRead gPMi_RegisterReadRequests[5];
 /* PMi_CommonCallback sets them, PMi_SendSleepStart waits for the first and clears both. */
 extern volatile int gPMi_SleepStartReceived;
-extern volatile int data_021a82f4; /* message 0x62 */
+extern volatile int gPMi_Command62Received; /* message 0x62 */
 
 #endif /* GAME_POWER_H_ */

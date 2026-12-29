@@ -1,15 +1,12 @@
 #include "game/data_strings.h"
 
-typedef struct {
-    unsigned char order[0x18];
-} perm_0203f590_t;
+#include "game/network_tables.h"
 
-extern perm_0203f590_t gDwcApShapByteOrder;
 extern int DwcAp_DecodeBase64(unsigned char *src, unsigned char *dst, unsigned int len,
         unsigned int cap);
 
 void DwcAp_DecodeShapData(void *in, unsigned char *out) {
-    perm_0203f590_t perm = gDwcApShapByteOrder;
+    ShapByteOrder perm = gDwcApShapByteOrder;
     unsigned char from;
     unsigned char cur;
     unsigned char next;

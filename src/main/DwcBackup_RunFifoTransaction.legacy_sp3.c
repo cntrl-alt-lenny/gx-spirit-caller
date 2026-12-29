@@ -1,3 +1,4 @@
+#include "game/glyph_tiles.h"
 #include <nitro/os_cache.h>
 #include <nitro/os_time.h>
 #include <nitro/pxi.h>
@@ -10,7 +11,7 @@ extern unsigned short gDwcBackupFifoResult;
 extern int gDwcBackupNvramDone;
 extern unsigned char gDwcBackupStatusBuffer[];
 extern void Text_BlitShadowMask(unsigned int src, int x, int y, int size, int tilesPerRow,
-        void *dst, int rowBytes);
+        GlyphTile4 *dst, int rowBytes);
 static inline int send1(u32 a, u32 b, u32 c) {
     if (PXI_SendWordByFifo(4, ((a >> 16) & 0xff) | 0x02002300, 0) < 0) return 0;
     if (PXI_SendWordByFifo(4, (a & 0xffff) | 0x10000, 0) < 0) return 0;

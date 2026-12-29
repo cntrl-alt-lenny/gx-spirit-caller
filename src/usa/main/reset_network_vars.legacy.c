@@ -4,7 +4,7 @@
 #include "../game/cps.h"
 #include "../game/dns_servers.h"
 
-extern int data_0219edf8;
+extern int gCpsNetworkState;
 extern u32 gSubnetMask, gDhcpServerAddress, gGatewayIpAddress;
 extern CpsReassembly gIpFragments[CPS_REASSEMBLY_COUNT];
 extern void CPSi_SslCleanup(void);
@@ -15,7 +15,7 @@ void reset_network_vars(int networkState) {
     int i;
     CpsReassembly *entry;
 
-    data_0219edf8 = networkState;
+    gCpsNetworkState = networkState;
     gOwnIpAddress = 0;
     gSubnetMask = 0;
     gGatewayIpAddress = 0;

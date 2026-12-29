@@ -1,7 +1,7 @@
 #include "../game/ov002_command.h"
 #include "game/ov002_screen.h"
 
-extern int Ov002_StartScreenCommand(int command, int value0, int value1, int value2);
+#include "../game/ov002_screen_command.h"
 extern int Ov002_IsScreenCommandBusy(int screen);
 extern void Ov002_ShuffleDeck(int player);
 

@@ -1,3 +1,4 @@
+#include "game/glyph_tiles.h"
 typedef unsigned int u32;
 
 static inline u32 blend(u32 pixels, u32 bg) {
@@ -6,10 +7,6 @@ static inline u32 blend(u32 pixels, u32 bg) {
     mask = ((mask & 0x88888888) >> 3) + 0x77777777;
     return pixels | (bg & (mask ^ 0x88888888));
 }
-
-typedef struct {
-    u32 rows[8];
-} Tile;
 
 static inline u32 readWord(u32 src) {
     u32 shift = ((u32)src & 3) * 8;
@@ -21,7 +18,8 @@ static inline u32 readWord(u32 src) {
 }
 
 /* Merge the glyph into four-bit tiles, preserving the background under transparent pixels. */
-void Text_BlitGlyph4bpp(u32 src, int x, int y, int size, int tilesPerRow, Tile *dst, u32 rowBytes) {
+void Text_BlitGlyph4bpp(u32 src, int x, int y, int size, int tilesPerRow,
+        GlyphTile4 *dst, u32 rowBytes) {
     int row;
     int offset = x & 7;
     int shift = offset * 4;
@@ -30,7 +28,7 @@ void Text_BlitGlyph4bpp(u32 src, int x, int y, int size, int tilesPerRow, Tile *
         for (row = 0; row < size; row++) {
             u32 a = readWord(src);
             u32 b = readWord(src + 4) & (0xffffffffu >> (32 - (size - 8) * 4));
-            Tile *tile = &dst[tilesPerRow * (y >> 3) + (x >> 3)];
+            GlyphTile4 *tile = &dst[tilesPerRow * (y >> 3) + (x >> 3)];
             u32 *p = &tile->rows[y & 7];
             u32 middle;
 
@@ -46,7 +44,7 @@ void Text_BlitGlyph4bpp(u32 src, int x, int y, int size, int tilesPerRow, Tile *
             u32 a = readWord(src);
             u32 b = readWord(src + 4) & (0xffffffffu >> (32 - (size - 8) * 4));
             u32 middle;
-            Tile *tile = &dst[tilesPerRow * (y >> 3) + (x >> 3)];
+            GlyphTile4 *tile = &dst[tilesPerRow * (y >> 3) + (x >> 3)];
             u32 *p = &tile->rows[y & 7];
 
             *p = blend(a << shift, *p);

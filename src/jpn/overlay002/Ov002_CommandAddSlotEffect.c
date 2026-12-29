@@ -2,7 +2,7 @@
 
 extern void Ov002_AppendSlotEffect(int player, int slot, int kindAndParameter, int pair, int value);
 extern void Ov002_AppendCopyEffect(int copy, int kindAndParameter, int pair, int value);
-extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
+#include "../game/ov002_screen_command.h"
 
 void Ov002_CommandAddSlotEffect(void) {
     int player = COMMAND_PLAYER;

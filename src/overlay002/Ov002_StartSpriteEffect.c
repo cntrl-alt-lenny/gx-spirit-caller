@@ -1,12 +1,7 @@
 #include "game/ov002_board.h"
 #include "game/script_player.h"
 
-typedef struct {
-    void *resource;
-    int count;
-} SpriteEffectDefinition;
-
-extern SpriteEffectDefinition gOv002_SpriteEffectDefinitions[];
+#include "game/ov002_sprite_effect.h"
 extern void Ov002_ClearSpriteEffectSlot(Ov002SpriteEffect *slot);
 
 Script *Ov002_StartSpriteEffect(Ov002SpriteEffect *slots, int effectId, unsigned int packed,

@@ -1,3 +1,4 @@
+#include "../game/ov002_oam.h"
 #include "../game/scene2d.h"
 #include "../game/ov002_buttons.h"
 
@@ -22,7 +23,6 @@ enum {
 };
 enum { ICON_WIDTH = 12, BUTTON_WIDTH = 25, SCREEN_WIDTH = 256 };
 
-extern char gOv002_BoardOamManager[];
 extern Ov002BoardView gOv002_BoardView;
 /* A label 0x500 bytes into gOv002_BoardView; the original reads the board's cursor through it. */
 extern struct { char pad0[0x90]; Ov002Selection cursor; } data_ov002_022d1830;
@@ -72,14 +72,14 @@ void Ov002_DrawActionMenu(Ov002ButtonPanel *menu) {
                 SetPosition(&sprite, card.x - menu->count * ICON_WIDTH / 2 + j * ICON_WIDTH,
                         card.y - 26);
                 SetTile(&sprite, ((menu->actions[j] << 7) + ACTION_ICONS) / 128);
-                NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &sprite, 1);
+                NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, &sprite, 1);
             }
         } else {
             int scale, affine, width, y, adjust;
 
             scale = FX(9) / (9 - menu->opening);
             MTX_SetScale22_(matrix, scale, scale);
-            affine = NNS_G2dEntryOamManagerAffine(gOv002_BoardOamManager, matrix);
+            affine = NNS_G2dEntryOamManagerAffine(&gOv002_BoardOamManager, matrix);
             width = FX(BUTTON_WIDTH) / scale;
             adjust = -(33 - width) / 2;
             y = card.y - 14 - width - (32 - width) / 2;
@@ -102,7 +102,7 @@ void Ov002_DrawActionMenu(Ov002ButtonPanel *menu) {
                 SetTile(&sprite, (BUTTON_CURSOR + (frame << 9)) / 128);
                 sprite.attr01 &= ~ATTR01_MODE_MASK;
                 sprite.attr2 = (sprite.attr2 & ~ATTR2_PALETTE_MASK) | ATTR2_PALETTE(1);
-                NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &sprite, 1);
+                NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, &sprite, 1);
                 if (y - 12 >= 0 && menu->changed == 0) {
                     int x = card.x - menu->count * BUTTON_WIDTH / 2 +
                             menu->current * BUTTON_WIDTH + 12;
@@ -120,7 +120,7 @@ void Ov002_DrawActionMenu(Ov002ButtonPanel *menu) {
                     for (i = 0; i < 3; i++) {
                         SetPosition(&sprite, x - menu->labelWidth / 2 + i * 32, y - 12);
                         SetTile(&sprite, (LABEL_PICTURE + (i << 8)) / 128);
-                        NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &sprite, 1);
+                        NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, &sprite, 1);
                     }
                 }
             }
@@ -139,7 +139,7 @@ void Ov002_DrawActionMenu(Ov002ButtonPanel *menu) {
                 SetPosition(&sprite, card.x - width * menu->count / 2 + i * width + adjust, y);
                 SetTile(&sprite, (Ov002_AcquireActionButtonTiles(menu, menu->actions[i]) +
                         (pressedPicture << 10)) / 128);
-                NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &sprite, 1);
+                NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, &sprite, 1);
             }
             sprite.attr01 &= ~ATTR01_CORNER_MASK;
             if (menu->opening) {
@@ -162,12 +162,12 @@ void Ov002_DrawActionMenu(Ov002ButtonPanel *menu) {
             selected = menu->hover == EDGE_CARD_TEXT && menu->pressed != 0;
             selected |= gOv002_DuelScene.cardText;
             SetTile(&sprite, (selected * PRESSED_STEP + EDGE_PICTURES) / 128);
-            NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &sprite, 1);
+            NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, &sprite, 1);
             if (Ov002_CanCancelFieldSelection(0)) {
                 SetPosition(&sprite, edgeX, edgeY - 21);
                 SetTile(&sprite, ((menu->hover == EDGE_CANCEL && menu->pressed != 0) *
                         PRESSED_STEP + (EDGE_PICTURES + EDGE_CANCEL * EDGE_STEP)) / 128);
-                NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &sprite, 1);
+                NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, &sprite, 1);
             }
             if (!CardText_HasMore()) {
                 return;
@@ -175,7 +175,7 @@ void Ov002_DrawActionMenu(Ov002ButtonPanel *menu) {
             SetPosition(&sprite, 231, 16 - ((BOARD_LAYOUT / 2) << 4));
             SetTile(&sprite, ((menu->hover == EDGE_NEXT_PAGE && menu->pressed != 0) *
                     PRESSED_STEP + (EDGE_PICTURES + EDGE_NEXT_PAGE * EDGE_STEP)) / 128);
-            NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &sprite, 1);
+            NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, &sprite, 1);
         }
     } else {
         edgeY = 171 - ((layout / 2) << 4);
@@ -184,10 +184,10 @@ void Ov002_DrawActionMenu(Ov002ButtonPanel *menu) {
         SetPosition(&sprite, edgeX, edgeY);
         SetTile(&sprite, ((menu->hover == EDGE_KEY_A) * PRESSED_STEP +
                 (EDGE_PICTURES + EDGE_KEY_A * EDGE_STEP)) / 128);
-        NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &sprite, 1);
+        NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, &sprite, 1);
         SetPosition(&sprite, edgeX, edgeY - 21);
         SetTile(&sprite, ((menu->hover == EDGE_KEY_B) * PRESSED_STEP +
                 (EDGE_PICTURES + EDGE_KEY_B * EDGE_STEP)) / 128);
-        NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &sprite, 1);
+        NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, &sprite, 1);
     }
 }

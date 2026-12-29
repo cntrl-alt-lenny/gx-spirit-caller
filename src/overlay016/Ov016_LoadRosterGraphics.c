@@ -22,7 +22,7 @@ void Ov016_LoadRosterGraphics(Roster *roster) {
     load.useArea = 1;
     load.y = 1;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
 
     GraphicsLoad_Init(&load);
     load.file = File_Load(gOv016_PathTomodatiBar, 4, 0);
@@ -43,7 +43,7 @@ void Ov016_LoadRosterGraphics(Roster *roster) {
         load.y = y;
         GraphicsLoad_Run(&load);
     }
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
 
     files = gOv016_PdaSpriteFiles;
     Ov016_LoadSprites(&gOv016_Menu, &files);

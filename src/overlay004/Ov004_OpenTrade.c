@@ -53,7 +53,7 @@ void Ov004_OpenTrade(void) {
     upper.useExtendedPalette = 1;
     upper.paletteOffset = 0;
     GraphicsLoad_Run(&upper);
-    Task_Invoke(upper.file);
+    Memory_Free(upper.file);
     MIi_CpuCopyFast(scene->upperMap, G2_GetBG3ScrPtr(), 24 * 64);
     GraphicsLoad_Init(&upper);
     upper.file = File_Load(gOv004_PathAnimeMusen1_2, 4, 0);
@@ -64,7 +64,7 @@ void Ov004_OpenTrade(void) {
     upper.useExtendedPalette = 1;
     upper.paletteOffset = EXTENDED_PALETTE_SIZE;
     GraphicsLoad_Run(&upper);
-    Task_Invoke(upper.file);
+    Memory_Free(upper.file);
     GraphicsLoad_Init(&upper);
     upper.file = File_Load(gOv004_PathAnimeMusen2_2, 4, 0);
     upper.layer = LAYER_BG3;
@@ -74,7 +74,7 @@ void Ov004_OpenTrade(void) {
     upper.useExtendedPalette = 1;
     upper.paletteOffset = 2 * EXTENDED_PALETTE_SIZE;
     GraphicsLoad_Run(&upper);
-    Task_Invoke(upper.file);
+    Memory_Free(upper.file);
     SetPlanes(&REG_DISPCNT, PLANE_BG3, 1);
     if (gOv004_Scene.isOldGame) {
         scene->fade = 0;
@@ -96,7 +96,7 @@ void Ov004_OpenTrade(void) {
     lower.useExtendedPalette = 1;
     lower.paletteOffset = 0;
     GraphicsLoad_Run(&lower);
-    Task_Invoke(lower.file);
+    Memory_Free(lower.file);
     REG_DB_BG3CNT = (REG_DB_BG3CNT & ~BGCNT_PRIORITY) | 3;
     REG_DB_BG3OFS = 0;
     REG_DB_BG3CNT = (REG_DB_BG3CNT & BGCNT_KEEP) | BG_TILES(1) | BG_MAP(6);
@@ -109,7 +109,7 @@ void Ov004_OpenTrade(void) {
     background.map = 0;
     background.paletteOffset = 8 * PALETTE_SIZE;
     GraphicsLoad_Run(&background);
-    Task_Invoke(file);
+    Memory_Free(file);
 
     Palette_MakeGradient(textPalette, 0x7fff, 0x3128);
     MIi_CpuCopyFast(textPalette, DB_BG_PALETTE(0), PALETTE_SIZE);
@@ -148,7 +148,7 @@ void Ov004_OpenTrade(void) {
     cursor.paletteOffset = PALETTE_SIZE;
     GraphicsLoad_Run(&cursor);
     MIi_CpuCopyFast(GraphicsFile_GetPalette(file), scene->cursorPalette, PALETTE_SIZE);
-    Task_Invoke(file);
+    Memory_Free(file);
     Ov004_LoadSprites(&scene->sprites, gOv004_PathTradeObj, ENGINE_SUB, 0xc80, 1);
     Palette_MakeGradient(palette, 0x3040, 0x7fff);
     MIi_CpuCopyFast(palette, DB_OBJ_PALETTE(2), PALETTE_SIZE);

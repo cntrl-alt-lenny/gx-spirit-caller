@@ -16,35 +16,35 @@ void Mb_SendGameInfoUpdate(int gameGroup, unsigned short groupId, unsigned char 
     u32 unsentPlayers;
     int playerBit;
 
-    if (data_021a9850.version != data_021a9850.current->version) {
+    if (gMbGameInfoSendStatus.version != gMbGameInfoSendStatus.current->version) {
         Mb_RestartRosterUpdate();
     }
     gMbGameInfoBeacon.kind = MB_BEACON_ROSTER;
-    gMbGameInfoBeacon.id = data_021a9850.current->id;
-    gMbGameInfoBeacon.version = data_021a9850.version;
-    gMbGameInfoBeacon.gameId = data_021a9850.current->gameId;
-    gMbGameInfoBeacon.gameIndex = data_021a9850.current->gameIndex;
-    gMbGameInfoBeacon.serial = data_021a9850.serial++;
-    gMbGameInfoBeacon.index = data_021a9850.current->playerCount;
-    gMbGameInfoBeacon.body.roster.players = data_021a9850.current->players;
-    gMbGameInfoBeacon.body.roster.changedPlayers = data_021a9850.current->changedPlayers;
+    gMbGameInfoBeacon.id = gMbGameInfoSendStatus.current->id;
+    gMbGameInfoBeacon.version = gMbGameInfoSendStatus.version;
+    gMbGameInfoBeacon.gameId = gMbGameInfoSendStatus.current->gameId;
+    gMbGameInfoBeacon.gameIndex = gMbGameInfoSendStatus.current->gameIndex;
+    gMbGameInfoBeacon.serial = gMbGameInfoSendStatus.serial++;
+    gMbGameInfoBeacon.index = gMbGameInfoSendStatus.current->playerCount;
+    gMbGameInfoBeacon.body.roster.players = gMbGameInfoSendStatus.current->players;
+    gMbGameInfoBeacon.body.roster.changedPlayers = gMbGameInfoSendStatus.current->changedPlayers;
     if (gMbGameInfoCallbackTiming == 0 && gMbGameInfoSendCallback) {
-        gMbGameInfoSendCallback(data_021a9850.current->gameId);
+        gMbGameInfoSendCallback(gMbGameInfoSendStatus.current->gameId);
     }
     for (i = 0; i < (int)sizeof(gMbGameInfoBeacon.body.roster.unk68); i++) {
-        gMbGameInfoBeacon.body.roster.unk68[i] = data_021a9850.current->unk4a8[i];
+        gMbGameInfoBeacon.body.roster.unk68[i] = gMbGameInfoSendStatus.current->unk4a8[i];
     }
     MIi_CpuClear16(0, gMbRosterPlayers, MB_ROSTER_PLAYERS * sizeof(MbPlayer));
     count = 0;
     member = gMbRosterPlayers;
-    unsentPlayers = (u16)(data_021a9850.current->sentPlayers ^ data_021a9850.current->players);
+    unsentPlayers = (u16)(gMbGameInfoSendStatus.current->sentPlayers ^ gMbGameInfoSendStatus.current->players);
     for (i = 0, offset = 0; i < MB_CHILD_COUNT; i++, offset += sizeof(MbPlayer)) {
         playerBit = 2 << i;
         if (unsentPlayers & playerBit) {
-            MIi_CpuCopy16((u8 *)data_021a9850.current->members + offset, member, sizeof(MbPlayer));
+            MIi_CpuCopy16((u8 *)gMbGameInfoSendStatus.current->members + offset, member, sizeof(MbPlayer));
             member++;
             count++;
-            data_021a9850.current->sentPlayers |= playerBit;
+            gMbGameInfoSendStatus.current->sentPlayers |= playerBit;
             if (count == MB_ROSTER_PLAYERS) {
                 break;
             }
@@ -55,11 +55,11 @@ void Mb_SendGameInfoUpdate(int gameGroup, unsigned short groupId, unsigned char 
     }
     gMbGameInfoBeacon.checksum = 0;
     gMbGameInfoBeacon.checksum = Mb_ComputeGameInfoChecksum(gMbBeacon_Checksum, MB_CHECKSUM_SIZE);
-    if (data_021a9850.current->sentPlayers == data_021a9850.current->players) {
-        data_021a9850.state = MB_INFO_IDLE;
+    if (gMbGameInfoSendStatus.current->sentPlayers == gMbGameInfoSendStatus.current->players) {
+        gMbGameInfoSendStatus.state = MB_INFO_IDLE;
     }
     WM_SetGameInfo(0, &gMbGameInfoBeacon, MB_BEACON_SIZE, gameGroup, groupId, flags | 3);
     if (gMbGameInfoCallbackTiming == 1 && gMbGameInfoSendCallback) {
-        gMbGameInfoSendCallback(data_021a9850.current->gameId);
+        gMbGameInfoSendCallback(gMbGameInfoSendStatus.current->gameId);
     }
 }

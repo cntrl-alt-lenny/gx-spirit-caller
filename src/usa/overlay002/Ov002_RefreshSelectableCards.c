@@ -1,7 +1,7 @@
+#include "../game/ov002_view.h"
 struct Ov002BoardView;
 #include "../game/ov002_markers.h"
 
-extern unsigned short gOv002_ActionMenu;
 extern int Ov002_GetActiveSelectionKind(void);
 extern int Ov002_GetFirstSelectionSide(void);
 extern int Ov002_GetSelectionActionMask(int player, int area, u32 index);
@@ -16,7 +16,7 @@ void Ov002_RefreshSelectableCards(Ov002BoardMarkers *board, int reset) {
     int start;
     int selectionKind;
 
-    if (gOv002_ActionMenu == 0) {
+    if (gOv002_ActionMenu.active == 0) {
         return;
     }
     setCursor = reset;
