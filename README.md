@@ -1,77 +1,118 @@
 <p align="center">
-  <img src="assets/github-banner.png" alt="GX Spirit Caller decomp banner" width="100%">
+  <img src="assets/github-banner.png" alt="Yu-Gi-Oh! GX Spirit Caller logo over a duel field and binary code" width="100%">
 </p>
 
 <h1 align="center">GX Spirit Caller Decomp</h1>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/ninja%20sha1-PASS%20%C3%97%203-brightgreen" alt="ninja sha1 passes for EUR/USA/JPN">
-  <img src="https://img.shields.io/badge/modules-27%2F27%20%C3%97%203-brightgreen" alt="27/27 modules across 3 regions">
-  <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License">
+  <strong>A Nintendo DS game, turned back into C code that rebuilds it byte for byte.</strong>
 </p>
 
-A matching decompilation of *Yu-Gi-Oh! GX Spirit Caller* for Nintendo DS.
-We rewrite the game in C so it rebuilds byte for byte. AI tools do most of the work.
-We use [dsd](https://github.com/AetiasHax/ds-decomp) to take the game apart and
-[objdiff](https://github.com/encounter/objdiff) to compare each compiled function
-with the original. A different AI model, or a fresh session, reviews the code and the evidence for names.
-A function can match exactly and still be hard to read.
+<p align="center">
+  <a href="#progress"><img src="https://img.shields.io/badge/ROMs_matched-3_of_3-7a4fd0?style=for-the-badge&labelColor=1f2429" alt="3 of 3 ROMs matched"></a>
+  <a href="#progress"><img src="https://img.shields.io/badge/code_in_C-99%25-c43a8c?style=for-the-badge&labelColor=1f2429" alt="99% of the code is in C"></a>
+  <a href="#progress"><img src="https://img.shields.io/badge/functions_named-99%25-d9a520?style=for-the-badge&labelColor=1f2429" alt="99% of the functions have a name"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-5b6675?style=for-the-badge&labelColor=1f2429" alt="MIT licence"></a>
+</p>
+
+<p align="center">
+  <a href="#progress">Progress</a> ·
+  <a href="#look-inside">Look inside</a> ·
+  <a href="#build-it">Build it</a> ·
+  <a href="#contribute">Contribute</a> ·
+  <a href="docs/overlays.md">Map of the game</a>
+</p>
+
+*Yu-Gi-Oh! GX Spirit Caller* shipped as machine code only. This project rewrites it in readable C,
+one function at a time. A function counts as matched when it compiles to exactly the same bytes as the original.
+AI models do most of the work, and a different model or a fresh session reviews it.
 
 ## Progress
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/cntrl-alt-lenny/gx-spirit-caller/progress-visuals/assets/progress-combined.svg" alt="Decompilation progress by region" width="660">
+  <img src="https://raw.githubusercontent.com/cntrl-alt-lenny/gx-spirit-caller/progress-visuals/assets/progress-combined.svg" alt="Decompilation progress for the European, USA and Japanese versions" width="760">
 </p>
 
-**European version (EUR), 28 Dec 2026**.
-Run `python tools/progress.py --version eur` for code coverage or
-`python tools/progress.py --version eur --functions` for both function counts.
+<div align="center">
 
-| Measure | What it tells us |
-|---|---|
-| **99.18%** Natural-C | Share of code bytes (`.text`) in C/C++ files without assembly. It tells us nothing about names. |
-| **10,947 of 11,019** functions named | Symbols without an address in the name. The count can't verify names. |
-| **10,242** of those | The scan found no address names, `arg0`-style placeholders or assembly in these C/C++ definitions. A rough guide to readability. |
+| | Europe | USA | Japan |
+|---|:---:|:---:|:---:|
+| **ROM rebuilds byte for byte** | ✅ | ✅ | ✅ |
+| **Code in C** | 99.2% | 99.2% | 99.2% |
+| **Functions named** | 99.5% | 99.5% | 99.5% |
+| **Initialised data in C** | 87.8% | 86.8% | 86.8% |
 
-**3 of 3 ROMs** (EUR, USA, JPN) matched with `ninja sha1` in the [28 Dec 2026 build](docs/batches/factory-1228-names-types.md#checked). Matches include assembly. CI refreshes the charts from source and `delinks.txt` without building ROMs.
+</div>
+
+<sub>29 December 2026. The rest is still assembly, which is why the ROMs match in full. The chart above updates itself.
+A match proves the bytes, not the names: those are our best reading of the code.</sub>
+
+<p align="center">
+  <img src="assets/game-map.svg" alt="What the game code is made of: the duel 45%, engine and libraries 29%, Wi-Fi and wireless 10%, decks and cards 6%, menus and the rest 6%, story and island 4%" width="760">
+</p>
 
 <details>
-<summary>Heatmaps by region (one cell per source unit, sized by bytes and coloured by match)</summary>
+<summary><strong>Heatmaps</strong>: every source file as one cell, sized by bytes</summary>
 <br>
-<p align="center"><strong>EUR</strong><br><img src="https://raw.githubusercontent.com/cntrl-alt-lenny/gx-spirit-caller/progress-visuals/assets/progress-heatmap-eur.svg" alt="EUR heatmap" width="100%"></p>
-<p align="center"><strong>USA</strong><br><img src="https://raw.githubusercontent.com/cntrl-alt-lenny/gx-spirit-caller/progress-visuals/assets/progress-heatmap-usa.svg" alt="USA heatmap" width="100%"></p>
-<p align="center"><strong>JPN</strong><br><img src="https://raw.githubusercontent.com/cntrl-alt-lenny/gx-spirit-caller/progress-visuals/assets/progress-heatmap-jpn.svg" alt="JPN heatmap" width="100%"></p>
+<p align="center"><strong>Europe</strong><br><img src="https://raw.githubusercontent.com/cntrl-alt-lenny/gx-spirit-caller/progress-visuals/assets/progress-heatmap-eur.svg" alt="Heatmap of the European version" width="100%"></p>
+<p align="center"><strong>USA</strong><br><img src="https://raw.githubusercontent.com/cntrl-alt-lenny/gx-spirit-caller/progress-visuals/assets/progress-heatmap-usa.svg" alt="Heatmap of the USA version" width="100%"></p>
+<p align="center"><strong>Japan</strong><br><img src="https://raw.githubusercontent.com/cntrl-alt-lenny/gx-spirit-caller/progress-visuals/assets/progress-heatmap-jpn.svg" alt="Heatmap of the Japanese version" width="100%"></p>
 </details>
 
-## Read the code
+## Look inside
 
-- [Count possible attack targets](src/overlay002/Ov002_CountAttackTargets.c)
-- [Split a friend code into three groups](src/overlay004/Ov004_SplitFriendCode.c)
-- [Decide which tutorials show NEW](src/overlay010/ov010_tutorial.c#L383-L415)
-- [Find the quiz answer the player touched](src/overlay020/ov020_quiz.c#L449-L479)
+Can you summon Valkyrion the Magna Warrior? This is one of the checks, as the game stores it:
 
-[Map of the game and its overlays](docs/overlays.md)
-
-## Build
-
-Supply your own clean dump. We distribute no ROMs or tool binaries.
-
-```bash
-python tools/configure.py eur  # eur (AYXP), usa (AYXE) or jpn (AYXJ)
-ninja sha1
+```asm
+ldr   r1, [pc, #68]     @ 0x1288
+mov   r0, r4
+bl    0x021c2f24
+cmp   r0, #0
+moveq r0, #0
+popeq {r3, r4, r5, pc}
 ```
 
-See [setup and tool sources](BUILD.md), [source style](docs/source-style.md)
-and [contributor rules](AGENTS.md).
+And this is [the same check in our C](src/overlay002/Ov002_CanActivateValkyrionTheMagnaWarrior.c):
 
-## Contributing
+```c
+if (Ov002_CountInGraveByExactId(actingPlayer, ALPHA_THE_MAGNET_WARRIOR) == 0) {
+    return 0;
+}
+```
 
-Small pull requests welcome. Start with one match or a name you can explain.
-Read the [matching workflow](BUILD.md#matching-workflow) and [review rules](AGENTS.md).
-Open an issue first for structural changes.
+More to explore:
+
+<div align="center">
+
+| Read this | To find out |
+|---|---|
+| ⚔️ [How a duel runs](docs/duel.md) | How turns, card effects and the computer's choices work |
+| 🗺️ [What each part does](docs/overlays.md) | Where the island, the card shop and everything else live |
+| 🐛 [Bugs in the original](docs/original-bugs.md) | What the code proves about each reported fault |
+| 📝 [The quiz](src/overlay020/ov020_quiz.c) | How a whole screen of the game looks in one file |
+
+</div>
+
+## Build it
+
+You need your own dump of the game: this repository contains no ROMs.
+Put it in `orig/` as [BUILD.md](BUILD.md) explains, then:
+
+```bash
+python tools/configure.py eur   # or usa, jpn
+ninja sha1                      # builds the ROM and compares it with yours
+```
+
+## Contribute
+
+Small pull requests are welcome: one matched function, or one name you can explain.
+Start with the [matching workflow](BUILD.md#matching-workflow), the [source style](docs/source-style.md)
+and the [review rules](AGENTS.md). For anything structural, open an issue first.
 
 ## Credits
 
-- [ds-decomp](https://github.com/AetiasHax/ds-decomp) — the dsd toolchain · [dqix](https://github.com/StanHash/dqix) — repo template · [objdiff](https://github.com/encounter/objdiff) — per-function diffing · [wibo](https://github.com/decompals/wibo) — Linux PE loader
-- Konami made the game; this project is for education and research. Our work is under the [MIT licence](LICENSE).
-- Some files contain text by others under its own terms: see [THIRD-PARTY.md](THIRD-PARTY.md).
+Built with [ds-decomp](https://github.com/AetiasHax/ds-decomp), [objdiff](https://github.com/encounter/objdiff)
+and [wibo](https://github.com/decompals/wibo), from the [dqix](https://github.com/StanHash/dqix) template.
+
+Konami made the game. This is an unofficial fan project for education and research, not affiliated with Konami.
+Our work is under the [MIT licence](LICENSE); some files contain text under [other terms](THIRD-PARTY.md).
