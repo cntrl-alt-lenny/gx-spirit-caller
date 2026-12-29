@@ -1,9 +1,10 @@
+#include "../game/gs_sockets.h"
+#include "../game/socket_service.h"
+#include "../game/thread_ops.h"
+
 struct Socket;
 
 #include "game/socket_address.h"
-
-extern int SOCL_GetStatus(struct Socket *socket);
-extern void OS_Sleep(unsigned int delay);
 
 int SOC_Poll(PollFd *fds, unsigned int n, long long timeout) {
     int finite = timeout != -1;

@@ -1,9 +1,9 @@
 #include "../game/ov002_turn.h"
+#include "../game/ov002_command.h"
+#include "../game/ov002_duel_link.h"
 
 typedef int (*DuelStep)(void);
 extern DuelStep gOv002_DuelSteps[];
-extern int Ov002_ReceiveLinkMessage(void);
-extern int Ov002_RunCommandQueue(void);
 
 /* Drain commands first. Advancing the duel clears stepState but preserves turnStep. */
 int Ov002_RunDuelStep(void) {

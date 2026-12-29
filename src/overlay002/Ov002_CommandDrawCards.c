@@ -1,14 +1,12 @@
 #include "game/ov002_command.h"
 #include "game/ov002_screen.h"
+#include "game/ov002_piles.h"
+#include "game/ov002_queue_moves.h"
+#include "game/ov002_slot_stats.h"
 
 extern Ov002CardWord gOv002_MovingCard;
 
-extern void Ov002_CopyCardWord(Ov002CardWord *dst, const Ov002CardWord *src);
-extern int Ov002_MoveDeckTopToHand(int player);
-extern int Ov002_IsCardVisible(int player, int area, int index);
-extern void Ov002_SetPlayerFlag(int player, int bit, int enabled);
 #include "game/ov002_screen_command.h"
-extern int Ov002_IsScreenCommandBusy(int screen);
 
 /* a is 1 for a draw with a reason, else 0; b counts the cards still to draw. The Deck is checked
  * again after waiting for the screen, before each draw. */

@@ -1,9 +1,9 @@
+#include "game/script_layers.h"
 #include "game/motion_functions.h"
 
 #include "game/script_objects.h"
 
 typedef struct ScriptMotionCommand { u32 a, b, c; } Entry;
-extern u32 Script_GetFrame(void);
 struct ScriptMotionCommand;
 extern struct ScriptMotionCommand **Script_GetMotionData(int index, int *startFrame);
 

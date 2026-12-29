@@ -1,7 +1,6 @@
 #include "game/ov002_chain.h"
 #include "game/ov002_turn.h"
-
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
+#include "game/ov002_slot_effects.h"
 
 /* Put the effect on the player chosen by Ov002_ChooseOpponent. It ends with that player's turn:
  * this turn if it is theirs, else the next one. */

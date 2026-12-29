@@ -1,12 +1,11 @@
+#include "game/buddy_service.h"
+#include "game/string_source.h"
 #include <runtime/stdio.h>
 #include "game/dwc_http.h"
 
 extern int gDwcAuthResult, gErrno;
 extern char gDwcAuthDateHeader[], gDwcAuthHttpResultKey[], gDwcAuthReturnCodeKey[], gDwcAuthTokenKey[];
 extern char gDwcAuthLocatorKey[], gDwcAuthChallengeFieldName[], gDwcAuth_DateTimeKey[], gDwcAuthCookieHeader[];
-extern int DwcAuth_SetServerTimeOffset(const char *s);
-extern int strtol(const char *str, char **endptr, int base);
-extern int Runtime_GetStringLength(const char *s);
 
 /* Takes the login's result out of the reply's fields. Returns 0 when it could read the return code,
  * whatever that says. Else 12, 14 or 18, which DwcAuth_ProcessReply does not tell apart. */

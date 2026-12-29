@@ -1,7 +1,6 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
-extern int Ov002_CountInGrave(int side, u32 id);
+#include "game/ov002_activation_summon.h"
+#include "game/ov002_card_search.h"
 
 /* Needs a free zone for the summon and a T.A.D.P.O.L.E. in the Graveyard. With an empty Deck the
  * card list must also offer something. */

@@ -1,13 +1,11 @@
+#include "../game/sequence_player.h"
+#include "../game/sound_capture.h"
+#include "../game/sound_files.h"
 #include <nnsys/snd.h>
 #include "../game/library_objects.h"
 
 extern SndArcStrmPlayer gSndArcStrmPlayers[];
 extern const short gSndVolumeTenthDb[128]; /* tenths of a decibel for a volume of 0 to 127 */
-extern void Snd_StopStreamPlayer(SndArcStrmPlayer *player);
-extern void NNS_SndStrmSetVolume(SndStrm *strm, int volume);
-extern int NNS_SndStrmStart(SndStrm *strm);
-extern int NNSi_SndFaderIsFinished(SndFader *fader);
-extern void NNSi_SndFaderUpdate(SndFader *fader);
 
 /* Combine the initial level and fade in tenths of a decibel. */
 void NNSi_SndArcStrmMain(void) {

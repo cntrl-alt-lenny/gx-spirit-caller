@@ -1,8 +1,11 @@
+#include "game/sound_load.h"
 #include "game/sound_state.h"
 
-extern SoundLoadRequest *Sound_FindDataSlot(int soundId);       /* the loaded data of an identifier */
-extern SoundLoadRequest *Sound_GetNextLoadedData(SoundLoadRequest *previous);   /* the next one in use */
-extern void Sound_ReleaseBlockReferences(struct SoundLoadRequest *load);             /* drops one reference */
+/*
+ * Sound_FindDataSlot  the loaded data of an identifier
+ * Sound_GetNextLoadedData  the next one in use
+ * Sound_ReleaseBlockReferences  drops one reference
+ */
 
 /* Drops one reference to the loaded data of one sound, or of each if `id` is negative. Kept data is
  * left alone unless `force`. */

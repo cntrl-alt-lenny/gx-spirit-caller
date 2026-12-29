@@ -1,13 +1,14 @@
-/* check_tcpudpsum: verify a checksum over two spans (one-s complement sum of
- * a0[0..a1) and the 8 bytes at a2 + 0xc, plus a1); non-zero when it is not 0xffff. */
-extern unsigned short calc_checksum_do(unsigned char *p, unsigned int n, unsigned int sum);
+#include "../game/network_packets.h"
+#include "../game/cps.h"
 
-int check_tcpudpsum(void *packet, unsigned int a1, unsigned char *header, unsigned int initial) {
+#define CPS_IP_ADDRESSES_OFFSET 0x0c /* CpsIpHeader.source and destination */
+
+int check_tcpudpsum(void *packet, unsigned int size, unsigned char *header, unsigned int protocol) {
     unsigned int sum;
 
-    sum = calc_checksum_do(packet, a1, initial);
-    sum = calc_checksum_do(header + 0xc, 8, sum);
-    sum += a1;
+    sum = calc_checksum_do(packet, size, protocol);
+    sum = calc_checksum_do(header + CPS_IP_ADDRESSES_OFFSET, 8, sum);
+    sum += size;
     if (sum & 0x10000) {
         sum = (sum + 1) & 0xffff;
     }

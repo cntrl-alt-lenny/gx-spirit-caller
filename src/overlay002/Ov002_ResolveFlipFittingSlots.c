@@ -1,8 +1,5 @@
 #include "game/ov002_effect_steps.h"
 
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern void Ov002_FlipCardByEffect(const Ov002Effect *effect, int player, int slot, int checkFlip);
-
 int Ov002_ResolveFlipFittingSlots(Ov002Effect *effect) {
     int i;
     int player;

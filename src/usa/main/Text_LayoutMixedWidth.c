@@ -4,19 +4,22 @@
 #define SJIS_OPEN_PARENTHESIS 0x8169
 #define SJIS_OPEN_CORNER_BRACKET 0x8175
 
-/* Whether a character may not begin a line. */
-extern int Text_IsForbiddenLineStart(const u8 *text);
-
 /* Wrap to the next line, then draw there or stop. A direct break
    compiles to the opposite branch order, so the jump to drawGlyph is needed. */
-#define NEW_LINE() x = ctx->margin; y += lineHeight; if (!ctx->oneLine) { goto drawGlyph; } break
+#define NEW_LINE() \
+    x = ctx->margin; \
+    y += lineHeight; \
+    if (!ctx->oneLine) { \
+        goto drawGlyph; \
+    } \
+    break
 #define SKIP_CHAR(p) do { p += 2; } while (*p == '@')
 
 /* Draws text of one- and two-byte characters, looking some characters ahead before a line
  * ends. '@' and a digit set the colour, '\t' indents the following lines to here, '\r' ends
  * the indent. */
-void Text_LayoutMixedWidth(TextState *ctx, const char *text, char *tiles, int baseX, int y, int size,
-    DrawGlyph draw) {
+void Text_LayoutMixedWidth(TextState *ctx, const char *text, char *tiles, int baseX, int y,
+    int size, DrawGlyph draw) {
     int x;
     int lineHeight;
     int advance, oneGlyph;
@@ -50,7 +53,7 @@ void Text_LayoutMixedWidth(TextState *ctx, const char *text, char *tiles, int ba
             if (!ctx->oneLine) {
                 continue;
             }
-            goto done;
+            goto saveCursor;
         case ' ':
             if (x > ctx->margin) {
                 x += ctx->useSpaceWidth ? ctx->space : (ctx->advance ? ctx->advance : size >> 1);
@@ -58,7 +61,7 @@ void Text_LayoutMixedWidth(TextState *ctx, const char *text, char *tiles, int ba
                     x = ctx->margin;
                     y += lineHeight;
                     if (ctx->oneLine) {
-                        goto done;
+                        goto saveCursor;
                     }
                 }
             }
@@ -158,7 +161,7 @@ drawGlyph:
             break;
         }
     }
-done:
+saveCursor:
     ctx->rest = text;
     ctx->x = baseX + x;
     ctx->y = y;

@@ -2,6 +2,7 @@
  * in gFileReadDmaChannel (nothing else names that variable, so it stays 0): take a card lock, drop the
  * buffer from the data cache, read, and give the lock back.
  * Answers 0 when no lock id is free. */
+#include "game/file_io.h"
 #include <nitro/os_cache.h>
 #include <nitro/os_lock.h>
 

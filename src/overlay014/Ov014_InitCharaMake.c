@@ -54,7 +54,7 @@ int Ov014_InitCharaMake(void) {
     Touch_Init();
     gOv014_Scene.nameFirst = 0;
     if (gOv014_Scene.step == STEP_INIT) {
-        CardData_SetWork(&gOv014_GameText);
+        CardData_SetWork(&gOv014_Scene.gameText);
         CardData_Load(gSave.language);
         GameText_Load(gSave.language);
         gOv014_Scene.nameFirst = 1;

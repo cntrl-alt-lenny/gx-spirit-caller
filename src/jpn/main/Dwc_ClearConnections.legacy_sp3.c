@@ -1,7 +1,4 @@
-/* Dwc_ClearConnections: zero two regions via Fill32 — `gDwcConnectionSlots` (128 bytes) and
- * `gDwcConnectionInfos` (256 bytes). Style A push + Style B pop = sp3 signature.
- */
-
+#include "../game/dwc_connections.h"
 #include <nitro/mi.h>
 
 extern struct Gt2Connection *gDwcConnectionSlots[32];

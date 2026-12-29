@@ -1,3 +1,5 @@
+#include "game/wireless_scan.h"
+
 int WCM_CompareBssID(const unsigned char *a, const unsigned char *b) {
     int i;
 

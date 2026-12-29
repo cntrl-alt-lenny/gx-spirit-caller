@@ -1,7 +1,5 @@
 #include "../game/ov002_list.h"
-
-extern int Ov002_GetListSelectionOrder(int index);
-extern void Ov002_SetListSelectionOrder(int index, int order);
+#include "../game/ov002_list_actions.h"
 
 void Ov002_RemoveListSelection(int removedOrder) {
     int i;

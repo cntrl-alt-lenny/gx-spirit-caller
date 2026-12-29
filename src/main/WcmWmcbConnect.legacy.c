@@ -1,3 +1,5 @@
+#include "game/wireless_scan.h"
+#include "game/wm_operations.h"
 #include <nitro/wcm.h>
 #include "game/library_objects.h"
 #include "game/wireless_library.h"
@@ -5,10 +7,6 @@
 #define MAX_AID 2007            /* the highest number an 802.11 access point gives */
 
 extern WcmWork *gWcmWork;
-extern void WcmWmcbStartDCF(WmEvent *event);
-/* `line` grows with the place of the call: a line number of the original file (guess). */
-extern void WcmNotify(int result, int bssDesc, int detail, int line);
-extern int WM_StartDCF(int callback, void *buffer, unsigned int size);
 
 /* The callback of WM_StartConnectEx, also called when the connection ends. Once connected it starts
  * the data transfer; a refused connection ends in a reset, which reports it. */

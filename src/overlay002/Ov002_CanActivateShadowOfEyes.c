@@ -5,7 +5,7 @@
  * Returns 2 then. */
 int Ov002_CanActivateShadowOfEyes(Ov002Effect *effect) {
     if (effect->event == EVENT_SPECIAL_SUMMON || effect->event == EVENT_SET_MONSTER) {
-        Ov002SummonEvent *summon = (Ov002SummonEvent *)&effect->value;
+        Ov002SummonEvent *summon = &effect->detail.summon;
         int player = summon->player;
         int slot = summon->slot;
 

@@ -1,28 +1,18 @@
 #include "game/ov002_effect_steps.h"
+#include "game/card_text.h"
+#include "game/ov002_display_commands.h"
+#include "game/ov002_events.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_piles.h"
+#include "game/ov002_queue_moves.h"
+#include "game/ov002_summon.h"
+#include "game/ov002_summon_rules.h"
 
 extern unsigned int Card_GetLevel(int id);
-extern int Card_IsMonster(int id);
 extern int Card_IsFusion(int id);
 extern int Card_IsToken(int id);
 extern int Card_IsSpecialSummonOnly(int card);
-extern void Ov002_CopyCardWord(Ov002CardWord *dst, const Ov002CardWord *src);
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_FindFreeMonsterZone(int player);
-extern int Ov002_IsCardVisible(int player, int area, int index);
-extern int Ov002_LacksPlayerEffect1A1B(int player);
-extern int Ov002_CanSpecialSummon(int player);
-extern int Ov002_CanSpecialSummonCard(int player, int cardId);
-extern void Ov002_QueueShowTargetAtDeckTop(int player);
-extern void Ov002_QueueShuffleMonsterSlots(unsigned int player, unsigned int mask);
-extern int Ov002_ReturnSlotsToDeck(Ov002Effect *effect, int mask);
-extern void Ov002_QueueSendCardId(int player, int cardId);
-extern void Ov002_SendDeckTopToGrave(int player, int count, int opposing);
-extern void Ov002_QueueFlipDeckTopDisplay(int player);
-extern void Ov002_QueueDeckShuffle(int player);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern void Ov002_StartSpecialSummon(int player, Ov002CardWord *card, int faceUp, int position,
-        u32 sourceAndFlags);
 
 /* targets[player] counts the monsters still to find, targets[player + 2] marks the zones
  * filled. targetIndex and dieAttempt keep the current player and who may summon. */

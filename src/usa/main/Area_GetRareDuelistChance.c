@@ -1,5 +1,6 @@
+#include "../game/duelist.h"
+#include "../game/spirit_tables.h"
 #include "../game/system_work.h"
-extern int Spirit_GetEffect(int id);
 
 unsigned int Area_GetRareDuelistChance(void) {
     SavedSystem *sw = GetSystemWork();

@@ -1,10 +1,7 @@
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_effects.h"
-
-extern int Ov002_TryChangePosition(Ov002Effect *effect, int player, int slot, int toggleFace,
-        int minFlipKind);
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
-extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
+#include "game/ov002_queue.h"
+#include "game/ov002_summon.h"
 
 /* Tries to change the position of every monster, and sets bit 21 of the flags,
  * SLOT_POSITION_CHANGE_BLOCKED, where it did. Face-down monsters in defence position turn face

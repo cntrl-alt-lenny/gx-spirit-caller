@@ -1,24 +1,13 @@
+#include "game/pxi_callbacks.h"
 #include <nitro/os_sync.h>
 #include <nitro/pxi.h>
 
-typedef struct {
-    int f_0;
-    int f_4;
-    int f_8;
-    int f_c;
-} state_021_4clear_t;
-
-typedef struct {
-    unsigned short ready;
-    unsigned short *out;
-} Result;
+#include <nitro/os_thread.h>
+#include "game/power.h"
 
 extern unsigned short gPmInitialised;
-extern int gPmiWork[4];
-extern Result gPMi_RegisterReadRequests[5];
-extern state_021_4clear_t gPmiMutex;
+extern OSMutex gPmiMutex;
 extern int gPmLcdOffFrame;
-extern void PXI_SetFifoRecvCallback(int slot, void (*value)(int, unsigned int, int));
 extern void PMi_CommonCallback(int unused, unsigned int word, int error);
 
 void PM_Init(void) {
@@ -28,8 +17,8 @@ void PM_Init(void) {
         return;
     }
     gPmInitialised = 1;
-    gPmiWork[0] = 0;
-    gPmiWork[1] = 0;
+    gPmiWork.busy = 0;
+    gPmiWork.callback = 0;
     PXI_Init();
     while (PXI_IsCallbackReady(8, 1) == 0) {
     }

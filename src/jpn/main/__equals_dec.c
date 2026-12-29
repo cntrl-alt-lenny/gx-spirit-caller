@@ -1,5 +1,5 @@
 /* Whether two numbers have the same magnitude; the signs are not compared. */
-#include "game/base_ten.h"
+#include "../game/base_ten.h"
 
 int __equals_dec(const BaseTen *left, const BaseTen *right) {
     int i;

@@ -1,4 +1,5 @@
 #include "../game/ov002_list.h"
+#include "../game/ov002_list_actions.h"
 
 void Ov002_SelectListCardByOrder(int order) {
     u32 i;

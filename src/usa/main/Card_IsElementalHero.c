@@ -1,28 +1,31 @@
+#include "game/ov002_decision_cards.h"
+#include "game/ov002_effect_cards.h"
+#include "../game/card_tests.h"
 #include "game/card_ids.h"
 
 int Card_IsElementalHero(int id) {
     switch (id) {
     case ELEMENTAL_HERO_AVIAN:
-    case 6311:
-    case 6312:
-    case 6313:
+    case ELEMENTAL_HERO_BURSTINATRIX:
+    case ELEMENTAL_HERO_CLAYMAN:
+    case ELEMENTAL_HERO_SPARKMAN:
     case ELEMENTAL_HERO_FLAME_WINGMAN:
-    case 6345:
+    case ELEMENTAL_HERO_THUNDER_GIANT:
     case ELEMENTAL_HERO_BUBBLEMAN:
     case ELEMENTAL_HERO_SHINING_FLARE_WINGMAN:
-    case 6477:
-    case 6478:
-    case 6486:
-    case 6487:
+    case ELEMENTAL_HERO_BLADEDGE:
+    case ELEMENTAL_HERO_WILDHEART:
+    case ELEMENTAL_HERO_RAMPART_BLASTER:
+    case ELEMENTAL_HERO_TEMPEST:
     case ELEMENTAL_HERO_WILDEDGE:
     case ELEMENTAL_HERO_NECROSHADE:
-    case 6529:
+    case ELEMENTAL_HERO_MADBALLMAN:
     case ELEMENTAL_HERO_STEAM_HEALER:
     case ELEMENTAL_HERO_NEO_BUBBLEMAN:
     case ELEMENTAL_HERO_ERIKSHIELER:
     case 6643:
     case 6644:
-    case 6653:
+    case ELEMENTAL_HERO_NEOS:
     case 6655:
     case 6656:
     case 6657:

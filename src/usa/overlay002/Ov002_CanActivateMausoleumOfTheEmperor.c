@@ -1,7 +1,6 @@
 #include "game/ov002_areas.h"
 #include "../game/ov002_duel.h"
-
-extern s32 Ov002_GetNormalSummonOrSetMaskByMode(s32 player, s32 copy, s32 mode, s32 option);
+#include "../game/ov002_summon_rules.h"
 
 struct Hdr {
     u16 pad;

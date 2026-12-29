@@ -1,9 +1,7 @@
 #include <nitro/os_irq.h>
 
-#include <nitro/snd.h>
+#include "../game/sound_commands.h"
 
-extern SndCommand *gSndFreeCommands;  /* head */
-extern SndCommand *gSndFreeCommandTail;  /* tail */
 
 SndCommand *AllocCommand(void) {
     int saved;

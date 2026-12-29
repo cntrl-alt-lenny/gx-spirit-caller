@@ -1,12 +1,11 @@
 #include "../game/ov002_event_detail.h"
 #include "../game/ov002_battle.h"
 #include "../game/ov002_effect_steps.h"
+#include "../game/card_text.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_summon_rules.h"
 
 #define EVENTS_OFFSET 0x5dc             /* of Ov002Chain.events */
-
-extern int Card_IsMonster(int id);
-extern int Ov002_FindInGrave(int player, int copy);
-extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
 
 /* List the revivable monsters that a recorded destruction sent to this player's Graveyard. */
 void Ov002_ListCardsForRopeOfLife(int player, int unusedCard, int unusedArg) {

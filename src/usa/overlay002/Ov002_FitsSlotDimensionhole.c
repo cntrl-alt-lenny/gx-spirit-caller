@@ -4,8 +4,6 @@
 #include "../game/ov002_duel.h"
 #include "../game/ov002_effect.h"
 
-extern int Ov002_CanTargetSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_IsSlotUnaffectedByEffect(Ov002Effect *effect, int player, int slot);
 int Ov002_FitsSlotDimensionhole(Ov002Effect *effect, int player, int idx) {
     Ov002Slot *sr = &gOv002_Duel.players[player & 1].slots[idx];
     int id = sr->card.id;

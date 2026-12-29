@@ -1,13 +1,11 @@
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_turn.h"
-
-extern void Ov002_QueueSetHandOpen(int player, int open);
-extern void Ov002_SendHandCardToGrave(int player, void *card, int flags);
-extern int Ov002_SendSlotToGrave(Ov002Effect *effect, int player, int slot);
-extern int Ov002_GetOpponentHandOrSlotAction(int player, int area, int index);
-extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
-extern int Ov002_IsTargetPicked(void);
-extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_field_selection.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_piles.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_selection.h"
 
 int Ov002_ResolveLightOfJudgment(Ov002Effect *effect) {
     switch (EFFECTS.resolveResult) {

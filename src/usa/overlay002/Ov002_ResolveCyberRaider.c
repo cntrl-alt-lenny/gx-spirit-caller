@@ -1,8 +1,5 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_ResolveDestroyTarget(Ov002Effect *effect, Ov002Effect *arg);
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern void Ov002_ChangeEquipTarget(u16 equip, u16 target);
+#include "../game/ov002_resolve_moves.h"
 
 /* targets[2] is the option chosen: 1 destroys the target, 2 moves it to this card. */
 int Ov002_ResolveCyberRaider(Ov002Effect *effect, Ov002Effect *context) {

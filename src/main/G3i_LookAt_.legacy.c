@@ -1,3 +1,4 @@
+#include "game/display_load.h"
 #include <nitro/vec.h>
 
 extern void VEC_CrossProduct(Vec3 *left, Vec3 *right, Vec3 *out);

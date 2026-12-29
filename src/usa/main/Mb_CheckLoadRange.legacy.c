@@ -1,3 +1,4 @@
+#include "../game/download_images.h"
 #include "../game/system_values.h"
 
 int Mb_CheckLoadRange(int index, unsigned int address, unsigned int size)

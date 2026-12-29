@@ -1,10 +1,8 @@
 #include "../game/ov002_effects.h"
 #include "game/card_ids.h"
-
-extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
-extern void Ov002_QueueSetSlotCounterByAddition(int player, int slot, unsigned int amount);
-extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
-extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
+#include "../game/ov002_events.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_slot_stats.h"
 
 void Ov002_TriggerDarkRoomOfNightmare(int player) {
     int side = 1 - player;

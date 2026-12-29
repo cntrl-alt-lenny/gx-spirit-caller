@@ -4,7 +4,6 @@
 
 extern int MonsterPicture_Find(const char *path);
 extern void *Memory_AllocForGroup(int size, int alignment, int group);
-extern int File_Read(FsFile *file, void *dst, int length);
 
 extern char gMiniMonsterImagePath[];
 

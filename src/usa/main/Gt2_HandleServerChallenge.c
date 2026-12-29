@@ -3,9 +3,8 @@
  * connection is closed. Otherwise answer the other side's challenge, send the game's first message
  * with it, and wait to be accepted.
  */
+#include "../game/peer_socket.h"
 #include "../game/datagrams.h"
-
-extern int Gt2_CheckAuthReply(const unsigned char *a, const unsigned char *b);
 
 int Gt2_HandleServerChallenge(Gt2Connection *connection, void *data, int size) {
     int response[9];                  /* 0x24-byte scratch at sp */

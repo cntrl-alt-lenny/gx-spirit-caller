@@ -33,7 +33,7 @@ void Ov002_RecordSpellTrapActivation(Ov002Effect *link, int index) {
             case RESPOND_NORMAL_SUMMON:
             case RESPOND_FLIP_SUMMON:
             case RESPOND_SPECIAL_SUMMON:
-                opposing = ((Ov002SummonEvent *)&link->value)->player != link->player;
+                opposing = link->detail.summon.player != link->player;
                 break;
             }
         }

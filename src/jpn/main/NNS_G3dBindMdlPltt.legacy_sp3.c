@@ -1,8 +1,5 @@
+#include "../game/model_resources.h"
 #include "../game/library_objects.h"
-
-extern void *NNS_G3dGetResDataByName(const G3dDictionary *dict, const G3dResName *name);
-extern void bindMdlPltt_Internal_(G3dMaterialSet *materials, G3dBindList *list, G3dTex *tex,
-    G3dPlttDictData *data);
 
 /* Gives the materials of a model the addresses of their palettes. Returns 0 when a palette name is
  * not in the texture resource. */

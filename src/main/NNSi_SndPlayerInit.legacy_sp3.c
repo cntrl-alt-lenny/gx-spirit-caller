@@ -1,3 +1,4 @@
+#include "game/sequence_player.h"
 #include <nnsys/fnd.h>
 
 #include "game/library_objects.h"
@@ -6,8 +7,6 @@
 #define GROUP_LINK_OFFSET 0x0c
 #define PRIORITY_LINK_OFFSET 0x14
 
-extern FndList gSndSeqPlayerPriorityList;
-extern FndList gSndFreeSeqPlayers;
 extern SndSeqPlayer gSndSeqPlayers[];
 extern SndPlayerGroup gNNSi_SndPlayers[];
 

@@ -1,6 +1,5 @@
 #include "../game/ov002_chain.h"
-
-extern int Ov002_CountHandExceptSource(Ov002Effect *effect, int player);
+#include "../game/ov002_list_actions.h"
 
 /* The opponent holds six cards or more, the player at most two besides this one, and the player's
  * Deck has enough cards to draw up to five. */

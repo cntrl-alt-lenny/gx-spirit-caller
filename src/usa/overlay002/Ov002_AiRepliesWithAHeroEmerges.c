@@ -1,6 +1,5 @@
 #include "../game/ov002_ai.h"
-
-extern int Ov002_CountMonstersInHand(int idx);
+#include "../game/ov002_card_search.h"
 
 int Ov002_AiRepliesWithAHeroEmerges(Ov002Effect *effect) {
     unsigned int n = Ov002_CountMonstersInHand(effect->player);

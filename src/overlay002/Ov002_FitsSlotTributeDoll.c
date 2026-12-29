@@ -1,4 +1,7 @@
 #include "game/ov002_effect.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_slot_stats.h"
+#include "game/ov002_summon_rules.h"
 
 /* Ov002_FitsSlotTributeDoll: repeated obj+2 bitfield extracts (orig RELOADS ldrh
  * [r6,#2] before each of the 2nd/3rd owner uses; the kind-check and the
@@ -7,15 +10,11 @@
  * `and #1` since the shift is symmetric -- keep it a real bitfield). */
 typedef unsigned short u16;
 
-extern int Ov002_IsZoneUsable(int player, int slot);
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
-
 int Ov002_FitsSlotTributeDoll(Ov002Effect *obj, int side, int state)
 {
     int owner;
 
-    if (obj->event == 0x23)
+    if (obj->event == EVENT_USE_SPELL_TRAP_TABLE)
         return 1;
 
     owner = obj->player;

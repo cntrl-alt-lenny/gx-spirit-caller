@@ -1,9 +1,9 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/card_text.h"
+#include "../game/ov002_summon_rules.h"
 
-extern int Card_IsMonster(int id);
 extern unsigned int Card_GetLevel(int id);
 extern int Card_IsNormalMonster(int id);
-extern int Ov002_CanSpecialSummonCard(int player, int cardId);
 
 /* The hand card at index filter, if it is a Normal Monster of level 5 or more that can be Special
  * Summoned. */

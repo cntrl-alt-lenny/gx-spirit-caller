@@ -1,11 +1,9 @@
+#include "game/dwc_backup.h"
+#include "game/dwc_backup_wifi.h"
 typedef unsigned int u32;
 typedef unsigned long long u64;
 typedef unsigned char u8;
 #include "game/dwc_session.h"
-
-extern u8 gDwcBackupWifiInfo[];
-extern u8 gDwcBackupWifiInfo_PackedTempUserIdBits5To36[];
-extern u8 gDwcBackupWifiInfo_TempUserIdSeed[];
 
 /* Byte 5 joins the two 43-bit IDs. Byte 10 also holds the first two password bits. */
 u8 *DWCi_BACKUPlConvWifiInfo(DwcConsoleId *id) {
@@ -26,6 +24,6 @@ u8 *DWCi_BACKUPlConvWifiInfo(DwcConsoleId *id) {
     MI_CpuCopyBytes(&packedId, gDwcBackupWifiInfo_PackedTempUserIdBits5To36, 4);
     gDwcBackupWifiInfo[10] = ((u32)(packedId.wide >> 32) & 63) | ((id->passwd & 3) << 6);
     gDwcBackupWifiInfo[11] = id->passwd >> 2;
-    MI_CpuCopyBytes(&id->unk12, gDwcBackupWifiInfo_TempUserIdSeed, 2);
+    MI_CpuCopyBytes(&id->userIdSeed, gDwcBackupWifiInfo_TempUserIdSeed, 2);
     return gDwcBackupWifiInfo;
 }

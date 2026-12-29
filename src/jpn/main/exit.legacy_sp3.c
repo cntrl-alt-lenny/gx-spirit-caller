@@ -1,3 +1,5 @@
+#include "../game/runtime_state.h"
+
 typedef void (*fn_020a6b54_t)(void);
 typedef struct {
     int             _f0;
@@ -7,7 +9,6 @@ typedef struct {
 } ctx_020a6b54_t;
 
 extern ctx_020a6b54_t gExitState;
-extern void __destroy_global_chain(void);
 extern void __exit(int p);
 
 void exit(int arg) {

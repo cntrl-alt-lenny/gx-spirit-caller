@@ -1,6 +1,7 @@
-extern int File_ReadRomLocked(int *romBase, int offset, void *buf, int count);
-extern int Sound_WakeAndCheckLoadOrLowBufferThunk(int p);
-extern int Snd_IsCaptureActive(void);
+#include "../game/file_io.h"
+#include "../game/sound_capture.h"
+#include "../game/sound_load.h"
+
 extern void OS_Sleep(unsigned int milliseconds);
 
 #define REG_VCOUNT (*(volatile unsigned short *)0x04000006)

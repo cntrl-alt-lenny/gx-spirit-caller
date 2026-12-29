@@ -1,3 +1,4 @@
+#include "../game/buddy_profiles.h"
 #include <runtime/stdio.h>
 #include <runtime/string.h>
 #include <runtime/string_compare.h>

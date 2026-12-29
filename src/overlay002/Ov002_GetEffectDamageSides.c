@@ -1,16 +1,16 @@
+#include "game/ov002_effect_cards.h"
 #include "game/ov002_decision_cards.h"
 #include "game/ov002_battle.h"
 #include "game/ov002_chain.h"
 #include "game/ov002_turn.h"
+#include "game/ov002_costs.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_slot_effects.h"
 
 /* Bits of the result: who loses Life Points. */
 enum { OWN_SIDE = 1, OTHER_SIDE = 2, BOTH_SIDES = OWN_SIDE | OTHER_SIDE };
 
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
 extern u32 Card_GetType(int id);
-extern int Ov002_GetSlotEffectValue(int player, int slot, int effectId);
-extern u16 Ov002_GetTargetSlot(Ov002Effect *effect, int index);
-extern void Ov002_ComputeEffectLifePointChanges(Ov002Effect *self, int *out);
 
 /* Which sides the effect would damage, as seen from the effect's player. The cards that give Life
  * Points count only where Bad Reaction to Simochi on the other side turns the gain into damage. */
@@ -29,43 +29,43 @@ int Ov002_GetEffectDamageSides(Ov002Effect *effect) {
     case CATAPULT_TURTLE:
     case PRINCESS_OF_TSURUGI:
     case SPARKS:
-    case 0x10fe:
-    case 0x10ff:
-    case 0x1100:
+    case HINOTAMA:
+    case FINAL_FLAME:
+    case OOKAZI:
     case 0x1190:
     case CANNON_SOLDIER:
     case 0x11bc:
     case REFLECT_BOUNDER:
-    case 0x12e9:
-    case 0x1301:
-    case 0x1307:
+    case RAIMEI:
+    case JUST_DESSERTS:
+    case RESTRUCTER_REVOLUTION:
     case GIANT_GERM:
-    case 0x1355:
+    case MINOR_GOBLIN_OFFICIAL:
     case ATTACK_AND_RECEIVE:
-    case 0x135c:
+    case CEASEFIRE:
     case WOODLAND_SPRITE:
     case MAGIC_CYLINDER:
     case 0x1435:
-    case 0x144b:
+    case AMAZON_ARCHER:
     case 0x144e:
     case 0x144f:
-    case 0x1460:
-    case 0x1491:
-    case 0x14aa:
+    case METEOR_OF_DESTRUCTION:
+    case GRAVEROBBER_S_RETRIBUTION:
+    case ENCHANTED_ARROW:
     case BLAST_HELD_BY_A_TRIBUTE:
     case 0x1520:
     case 0x1525:
-    case 0x1565:
+    case TOON_CANNON_SOLDIER:
     case 0x1586:
     case 0x158c:
-    case 0x15f4:
-    case 0x161d:
-    case 0x1627:
-    case 0x1637:
+    case SECRET_BARREL:
+    case DES_KOALA:
+    case MASS_DRIVER:
+    case BOWGANIAN:
     case SHINATO_KING_OF_A_HIGHER_PLANE:
     case INFERNO:
-    case 0x16d7:
-    case 0x16dc:
+    case THUNDER_CRASH:
+    case BLASTING_THE_RUINS:
     case CHAOS_EMPEROR_DRAGON_ENVOY_OF_THE_END:
     case 0x1702:
     case 0x173f:
@@ -80,9 +80,9 @@ int Ov002_GetEffectDamageSides(Ov002Effect *effect) {
     case 0x17c8:
     case 0x17e1:
     case INFERNO_FIRE_BLAST:
-    case 0x1804:
+    case CEMETARY_BOMB:
     case 0x1855:
-    case 0x188b:
+    case D_D_DYNAMITE:
     case 0x18b6:
     case 0x18b7:
     case ELEMENTAL_HERO_FLAME_WINGMAN:
@@ -90,19 +90,19 @@ int Ov002_GetEffectDamageSides(Ov002Effect *effect) {
     case ROCK_BOMBARDMENT:
     case TOKEN_FEASTEVIL:
     case WINGED_KURIBOH_LV10:
-    case 0x191d:
-    case 0x1926:
+    case EBON_MAGICIAN_CURRAN:
+    case FIRE_DARTS:
     case SPIRITUAL_FIRE_ART_KURENAI:
-    case 0x192c:
+    case MAGICAL_EXPLOSION:
     case 0x193b:
     case ELEMENTAL_HERO_SHINING_FLARE_WINGMAN:
     case 0x194a:
-    case 0x198b:
+    case CLAY_CHARGE:
     case HAMON_LORD_OF_STRIKING_THUNDER:
     case 0x19bb:
     case 0x19ce:
     case 0x19cf:
-    case 0x19de:
+    case FULL_SALVO:
     case 0x19f0:
     case MISFORTUNE:
     case GRAND_CONVERGENCE:
@@ -123,16 +123,16 @@ int Ov002_GetEffectDamageSides(Ov002Effect *effect) {
     case NIGHTMARE_WHEEL:
     case COFFIN_SELLER:
     case WAVE_MOTION_CANNON:
-    case 0x16cc:
+    case FUHMA_SHURIKEN:
     case 0x172f:
     case BACKFIRE:
     case POISON_FANGS:
     case 0x18d0:
     case NITRO_UNIT:
-    case 0x19b0:
+    case CYCLONE_BOOMERANG:
     case CYBER_SUMMON_BLASTER:
     case D_CHAIN:
-    case 0x1aba:
+    case ANCIENT_GEAR_TANK:
         if (effect->category != 0) {
             return OTHER_SIDE;
         }
@@ -153,7 +153,7 @@ int Ov002_GetEffectDamageSides(Ov002Effect *effect) {
             return OTHER_SIDE;
         }
         break;
-    case 0x1421:
+    case TYPE_ZERO_MAGIC_CRUSHER:
         if (effect->targets[0] != 0) {
             return OTHER_SIDE;
         }
@@ -188,7 +188,7 @@ int Ov002_GetEffectDamageSides(Ov002Effect *effect) {
             return OWN_SIDE;
         }
         break;
-    case 0x1101:
+    case TREMENDOUS_FIRE:
     case RING_OF_DESTRUCTION:
     case DESTRUCTION_RING:
     case OXYGEDDON:
@@ -214,19 +214,19 @@ int Ov002_GetEffectDamageSides(Ov002Effect *effect) {
             return OTHER_SIDE;
         }
         break;
-    case 0x10f8:
+    case MOOYAN_CURRY:
     case MASK_OF_DISPEL:
     case MASK_OF_THE_ACCURSED:
-    case 0x141f:
-    case 0x15e7:
+    case RAIN_OF_MERCY:
+    case POISON_OF_THE_OLD_MAN:
     case GRANADORA:
     case 0x1666:
     case 0x16fe:
     case 0x174e:
-    case 0x1761:
-    case 0x1802:
+    case GOBLIN_THIEF:
+    case GREED:
     case 0x1869:
-    case 0x18d7:
+    case KOZAKY_S_SELF_DESTRUCT_BUTTON:
     case 0x1914:
     case 0x1aad: {
         int changes[2];
@@ -250,39 +250,39 @@ int Ov002_GetEffectDamageSides(Ov002Effect *effect) {
         return result;
     }
     case MYSTERIOUS_PUPPETEER:
-    case 0x10f9:
-    case 0x10fa:
-    case 0x10fb:
-    case 0x10fc:
+    case RED_MEDICINE:
+    case GOBLIN_S_SECRET_REMEDY:
+    case SOUL_OF_THE_PURE:
+    case DIAN_KETO_THE_CURE_MASTER:
     case SKULL_MARK_LADYBUG:
-    case 0x12e8:
+    case BLUE_MEDICINE:
     case NIMBLE_MOMONGA:
     case NUMINOUS_HEALER:
-    case 0x137a:
+    case GIFT_OF_THE_MYSTICAL_ELF:
     case ENCHANTED_JAVELIN:
     case SEBEK_S_BLESSING:
     case 0x1450:
     case DANCING_FAIRY:
     case 0x1454:
     case 0x1455:
-    case 0x1459:
+    case MARIE_THE_FALLEN_ONE:
     case EMERGENCY_PROVISIONS:
     case ZOLGA:
     case NUTRIENT_Z:
-    case 0x1635:
-    case 0x1665:
+    case THE_SPELL_ABSORBING_LIFE:
+    case TOKEN_THANKSGIVING:
     case ALTAR_FOR_TRIBUTE:
     case 0x170b:
-    case 0x170f:
-    case 0x1757:
-    case 0x175a:
+    case GRYPHONS_FEATHER_DUSTER:
+    case WHITE_MAGICIAN_PIKERU:
+    case MYSTIK_WOK:
     case DRAINING_SHIELD:
     case 0x1792:
     case 0x1793:
     case ELEMENTAL_HERO_STEAM_HEALER:
     case 0x19cd:
     case OPTION_HUNTER:
-    case 0x1a14:
+    case ELEMENTAL_RECHARGE:
     case 0x1a23:
     case 0x1a71:
     case SURVIVAL_INSTINCT:
@@ -298,15 +298,15 @@ int Ov002_GetEffectDamageSides(Ov002Effect *effect) {
             return reversedGains & OWN_SIDE;
         }
         break;
-    case 0x137b:
+    case THE_EYE_OF_TRUTH:
     case SOLEMN_WISHES:
     case SPRING_OF_REBIRTH:
-    case 0x1467:
+    case DARK_MAGICIAN_S_TOME_OF_BLACK_MAGIC:
     case LIFE_ABSORBING_MACHINE:
     case CESTUS_OF_DAGLA:
     case SOUL_ABSORPTION:
     case BLESSINGS_OF_THE_NILE:
-    case 0x17a5:
+    case CARD_7:
         if (effect->category != 0) {
             return reversedGains & OWN_SIDE;
         }
@@ -317,7 +317,7 @@ int Ov002_GetEffectDamageSides(Ov002Effect *effect) {
         }
         break;
     case 0x11c9:
-    case 0x131f:
+    case UPSTART_GOBLIN:
     case SOUL_TAKER:
     case 0x16f5:
         return reversedGains & OTHER_SIDE;

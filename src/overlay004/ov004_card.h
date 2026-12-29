@@ -5,6 +5,9 @@
 #ifndef OV004_CARD_H_
 #define OV004_CARD_H_
 
+#include "game/script_shared.h"
+#include "game/model_lookup.h"
+#include "game/display_load.h"
 #include "game/model_matrices.h"
 
 #include "game/angle_tables.h"
@@ -41,16 +44,13 @@ extern void SetPackedField9C(int lights, int polygonMode, int cull, int polygonI
         int miscFlags);
 extern void G3d_SetAllCullModes(struct G3dModel *model, int cull);       /* for all its materials */
 extern void G3d_SetAllLightMasks(struct G3dModel *model, int lights);
-extern void G3d_ResetDrawingState(void);                    /* resets the geometry engine */
-extern void G3i_OrthoW_(int top, int bottom, int nearz, int farz, int left, int right, int scale,
-    int load, int *out);
+/* G3d_ResetDrawingState  resets the geometry engine */
 extern void MTX_Identity33_(Mtx33 *matrix);
 extern void NNS_G3dDraw(struct G3dRenderObj *object);
 extern void NNS_G3dGlbLightColor(u32 light, u32 colour);
 extern void NNS_G3dGlbLightVector(u32 light, int x, int y, int z);
 extern void NNS_G3dGlbMaterialColorDiffAmb(int diffuse, int ambient, int isVertexColour);
 extern void NNS_G3dGlbMaterialColorSpecEmi(int specular, int emission, int useTable);
-extern void *NNS_G3dGetMdlSet(struct G3dResFile *file);
 extern void NNS_G3dRenderObjInit(struct G3dRenderObj *object, struct G3dModel *model);
 
 /* Sine and cosine for 4096 steps; an angle has 65536. */
@@ -62,9 +62,9 @@ extern void NNS_G3dRenderObjInit(struct G3dRenderObj *object, struct G3dModel *m
 /* Main loads some files between two frames; the picture of the card is one of them. */
 #include "game/script_load_request.h"
 extern int Script_InitSingleSharedSlot(void);             /* starts that */
-extern int Script_ClearSharedObjects(void);            /* ends it */
+/* Script_ClearSharedObjects  ends it */
 extern int Script_CountFrame(void);             /* once a frame */
-extern int Script_ReturnOneStub(void);             /* does nothing */
+/* Script_ReturnOneStub  does nothing */
 #define SOUND_GOT_IT 0x5f
 #define CARD_TEXTURE 0x10000
 #define CARD_PALETTE 0x1000

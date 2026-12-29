@@ -1,9 +1,6 @@
-typedef struct {
-    unsigned char unk00[0x20];
-    int result; /* 0x20: what RTC_GetDate and RTC_GetTime return */
-} RtcWork;
+#include "../game/clock_read.h"
+#include "../game/rtc_state.h"
 
-extern RtcWork gRtcState;
 
 /* RtcCommonCallback calls it with the result of a request to the clock (0 is success) and the
  * request's argument. */

@@ -1,3 +1,4 @@
+#include "game/ov006_scene.h"
 #include "game/ov006_core.h"
 
 /* The recipe page has nothing to construct. */

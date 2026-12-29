@@ -1,5 +1,6 @@
+#include "../game/gs_sockets.h"
+
 extern void *GsMem_ResizeBlock(void *p, int size);
-extern int Gs_GetSocketError(int unused0);
 extern int Gs_ReceiveBuffer(int socket, void *buffer, int size, int flags);
 extern void Gpi_SetErrorString(void *context, char *message);
 extern void Gpi_IgnoreDebugMessage(int a, ...);

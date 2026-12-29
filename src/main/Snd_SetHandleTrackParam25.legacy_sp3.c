@@ -1,6 +1,5 @@
+#include "game/sequence_player.h"
 #include "game/library_objects.h"
-
-extern void Snd_WriteTrackParam25(int playerNumber, int trackMask, int value);
 
 /* Gives `value` to Snd_WriteTrackParam25 for the tracks in `trackMask` of the player behind `handle`, if
  * it has one. */

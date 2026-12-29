@@ -1,3 +1,4 @@
+#include "../game/sound_playback.h"
 #include "../game/sound_ramp.h"
 
 int Sound_StepLinearRamp(SoundRamp *a) {

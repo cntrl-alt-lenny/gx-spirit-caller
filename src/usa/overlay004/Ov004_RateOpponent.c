@@ -25,7 +25,7 @@ int Ov004_RateOpponent(int candidate) {
     if (isAnyLevel) {
         return ANY_LEVEL_SCORE;
     }
-    ownLevel = data_0210586c->wifiLevel;
+    ownLevel = gSave.wifiLevel;
     score = 100 - ABS(level - ownLevel) * 10;
     if (level <= BEGINNER_LEVEL && ownLevel <= BEGINNER_LEVEL) {
         return score;

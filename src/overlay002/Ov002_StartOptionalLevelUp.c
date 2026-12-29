@@ -1,9 +1,8 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_AskYesNoAboutCard(int question, int copy);
-extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern int Ov002_SendSlotWithoutSourceId(Ov002Effect *effect, int player, int slot);
-extern void Ov002_RequestCardPrompt(int player, int effectId);
+#include "game/ov002_leave_field.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_request.h"
+#include "game/ov002_start_effect.h"
 
 int Ov002_StartOptionalLevelUp(Ov002Effect *effect, Ov002Effect *unusedPrevious) {
     switch (EFFECTS.startState) {

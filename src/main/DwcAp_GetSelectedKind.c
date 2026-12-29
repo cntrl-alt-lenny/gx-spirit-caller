@@ -1,11 +1,12 @@
-extern unsigned int DwcAp_GetState(void);
-extern unsigned char *gDwcApContext;
+#include "game/dwc_ap.h"
+#include "game/dwc_ap_scan.h"
+#include "game/dwc_ap_blocks.h"
 
 int DwcAp_GetSelectedKind(void) {
     int result = 0xff;
     unsigned int r = DwcAp_GetState();
     if (r >= 10 && r <= 16) {
-        result = gDwcApContext[0x17];
+        result = gDwcApContext->selectedKind;
     }
     return result;
 }

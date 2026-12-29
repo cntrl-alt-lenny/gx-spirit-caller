@@ -1,6 +1,7 @@
+#include "game/runtime_state.h"
 #include "game/ov018_core.h"
 
-extern int rand(void);     /* the next random number; the result is not used */
+/* rand  the next random number; the result is not used */
 
 /* Runs the current step of the scene and goes on to the next when it is finished. Returns 1 when
  * there is none left. */

@@ -1,16 +1,9 @@
 /* double2hex for the wide printf: the same text in wide characters, written backwards from `end`.
  * Returns the first character, or 0 for a precision over PRINTF_CONVERSION_MAX. */
+#include "game/runtime_math.h"
+#include "game/runtime_string.h"
+#include "game/format_text.h"
 #include "game/base_ten.h"
-
-extern void __num2dec(const DigitRequest *request, double value, BaseTen *out);
-extern double Runtime_AbsoluteDouble(double value);
-extern unsigned short *wcscpy(unsigned short *dst, const unsigned short *src);
-extern unsigned short *long2str__wide(unsigned int value, unsigned short *end,
-                                      WidePrintfFormat fmt);
-extern unsigned short gWideHexFloatZeroText[], gWideUpperNegativeInfText[],
-    gWideNegativeInfinityLower[], gWideInfString[], gWideInfinityText[];
-extern unsigned short gWideNegativeNanUpperText[], gWideNegativeNanLowerText[]; /* L"-NAN", L"-nan" */
-extern unsigned short gWideNanText[], gWideNanLowerText[];
 
 unsigned short *double2hex__wide(double value, unsigned short *end, WidePrintfFormat format) {
     DigitRequest request;

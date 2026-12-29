@@ -1,3 +1,4 @@
+#include "game/sound_playback.h"
 #include "game/sound.h"
 
 /* Sound_SetEntryPause for the entry that Sound_FindEntry finds; when it finds none, for a group of

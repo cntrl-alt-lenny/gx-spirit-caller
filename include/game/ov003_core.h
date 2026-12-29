@@ -10,6 +10,10 @@
 #ifndef GAME_OV003_CORE_H_
 #define GAME_OV003_CORE_H_
 
+#include "game/runtime_state.h"
+#include "game/link_packets.h"
+#include "game/deck.h"
+#include "game/cell_animation.h"
 #include "game/card_files.h"
 #include "scene2d.h"
 #include <nitro/os_time.h>
@@ -57,7 +61,6 @@ typedef struct {
     int opponentDone;
 } JankenData;
 extern JankenData gOv003_SceneState;
-extern CardFiles gOv003_GameText;              /* gOv003_SceneState.gameText, by its own address */
 extern SceneStep gOv003_JankenSteps[];
 
 /* Janken.state and Janken.step. */
@@ -236,23 +239,19 @@ enum { MESSAGE_HAND, MESSAGE_ORDER_CURSOR, MESSAGE_ORDER, MESSAGE_DONE };
 extern int Ov003_ReceiveMessage(void);              /* 0 when the connection is lost */
 extern int Ov003_SendOrder(Janken *janken, int order, int isFinal);
 extern int Link_GetKind(void);                     /* LINK_... */
-extern int Link_GetSignalStrength(void);                     /* the strength of the signal */
-extern int Link_IsConnected(void);                     /* is it still connected? */
+/* Link_GetSignalStrength  the strength of the signal */
+/* Link_IsConnected  is it still connected? */
 extern int Link_IsHost(void);                     /* is this console the first one? */
-extern int Link_Send(int channel, void *data, int size);     /* sends */
-extern int Link_Receive(int channel, void *out);               /* receives */
-
-/* Random numbers: where they start, and the next one. */
-extern void Runtime_SetRandomSeed(u32 seed);
-extern int rand(void);
+/* Link_Send  sends */
+/* Link_Receive  receives */
 
 extern void G2d_RestartCellAnimation(CellAnimation *sprite);   /* starts its animation again */
-extern int CellAnimation_IsPlaying(CellAnimation *sprite);    /* does it still play? */
+/* CellAnimation_IsPlaying  does it still play? */
 extern int Duelist_IsSpirit(int id);              /* is it a spirit? */
 extern int Duelist_GetStars(int duelist);              /* the number of stars, from 1 */
 extern int Deck_LevelToStars(int level);             /* the same for a strength */
 extern int Deck_FindByName(char *name);               /* the number of a deck */
-extern u32 Deck_GetLevel(int index);                 /* its strength */
+/* Deck_GetLevel  its strength */
 
 /* Texts of the game. */
 enum {

@@ -1,7 +1,5 @@
+#include "../game/font_drawing.h"
 #include "ov004_wifi.h"
-
-extern u16 NNS_G2dFontFindGlyphIndex(G2dFont *font, u32 key);
-extern signed char *NNS_G2dFontGetCharWidthsFromIndex(G2dFont *font, u32 key);
 
 static inline const s8 *GetWidths(Font *font, u16 character) {
     u16 index = NNS_G2dFontFindGlyphIndex(font, character);

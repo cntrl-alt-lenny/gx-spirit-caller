@@ -1,6 +1,5 @@
+#include "game/peer_socket.h"
 #include "game/datagrams.h"
-
-extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 
 extern char gGt2CallbackFileName[];
 extern char gGt2CallbackConnectionAssertText[];
@@ -25,15 +24,9 @@ int Gt2_NotifyPingTime(Gt2Connection *self, int roundTripMs) {
     self->useCount -= 1;
     self->socket->useCount -= 1;
 
-    if (self->socket->isFreePending == 0) {
-        goto keepSocket;
+    if (self->socket->isFreePending != 0 && self->socket->useCount == 0) {
+        Gt2_FreeSocket(self->socket);
+        return 0;
     }
-    if (self->socket->useCount != 0) {
-        goto keepSocket;
-    }
-
-    Gt2_FreeSocket(self->socket);
-    return 0;
-keepSocket:
     return 1;
 }

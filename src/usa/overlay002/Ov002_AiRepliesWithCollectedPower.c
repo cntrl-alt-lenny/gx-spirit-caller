@@ -1,7 +1,5 @@
 #include "../game/ov002_ai.h"
-
-extern int Ov002_CountFittingSlotsOf(Ov002Effect *effect, int player);
-extern int Ov002_IsEquipCardAt(int player, int slot, int id);
+#include "../game/ov002_slot_stats.h"
 
 int Ov002_AiRepliesWithCollectedPower(Ov002Effect *effect) {
     int i;

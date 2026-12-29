@@ -1,10 +1,8 @@
+#include "game/wm_operations.h"
 #include "game/wireless_library.h"
 
 #include <nitro/wm.h>
 #include <nitro/wm_state.h>
-
-extern void WmDataSharingReceiveCallback_Parent(WmEvent *event);
-extern void WmDataSharingReceiveCallback_Child(WmEvent *event);
 
 /* Tells how the sending of a set went. The event is dropped when the port shares no data any more,
  * or shares it in another WmDataSharing. */

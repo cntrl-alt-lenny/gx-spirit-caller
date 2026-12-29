@@ -1,6 +1,5 @@
 #include "../game/ov002_field.h"
-
-extern void Ov002_CopyCardWord(Ov002CardWord *dst, const Ov002CardWord *src);
+#include "../game/ov002_piles.h"
 
 /* Takes one card out of the removed cards and closes the gap, also in removedValues.
  * Returns 0 if there is no card at that index. */

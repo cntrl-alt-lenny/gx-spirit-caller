@@ -1,4 +1,5 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/ov002_choose_targets.h"
 
 /* Test an occupied slot other than the first target, ignoring immunity. */
 int Ov002_IsAlternateEffectTarget(Ov002Effect *effect, int player, int slot) {

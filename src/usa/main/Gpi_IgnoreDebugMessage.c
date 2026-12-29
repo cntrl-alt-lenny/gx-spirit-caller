@@ -6,6 +6,8 @@
  *   add   sp, sp, #0x10
  *   bx    lr
  */
+#include "../game/buddy_service.h"
+
 void Gpi_IgnoreDebugMessage(int a, ...) {
     (void)a;
 }

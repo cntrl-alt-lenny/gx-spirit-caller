@@ -300,6 +300,25 @@ class TestDataMap(unittest.TestCase):
         longer = self.data("usa", [1, 0, 7, 4, 5], [0, 16], [(4, 260)])
         self.assertIsNone(mapped(eur, longer).name("state"))
 
+    def test_a_pointer_within_a_run_cannot_take_away_its_own_proof(self):
+        # The first table names the second, which refers back to the first.
+        # Neither can serve as an anchor until the entire run has matched.
+        eur = self.data("eur", [1, 0, 0, 7, 2], [0, 16], [(4, 8), (8, 4)])
+        for value, target, expected in ((7, 8, "data_02100008"), (6, 8, None), (7, 12, None)):
+            other = self.data("usa", [1, 0, 0, value, 2], [0, 16], [(4, target), (8, 4)])
+            self.assertEqual(mapped(eur, other).name("data_02100008"), expected)
+            ordered = set()
+            rs.map_addresses(eur, other, ordered)
+            self.assertEqual(ordered, {("main", BASE + i) for i in (4, 8, 12)} if expected else set())
+
+    def test_only_independent_references_count_as_relocation_proof(self):
+        for anchors, offsets in (([0, 12], {4, 8, 256}), ([0, 4, 12], {8}), ([0, 8, 12], {4, 256})):
+            eur, usa = [self.data(name, [1, 0, 0, 2], anchors, [(4, 256), (8, 8)]) for name in ("eur", "usa")]
+            ordered = set()
+            mapping = rs.map_addresses(eur, usa, ordered)[0]
+            self.assertIn(("main", BASE + 256), mapping)
+            self.assertEqual(ordered, {("main", BASE + i) for i in offsets})
+
     def test_a_disputed_place_cannot_be_restored_by_order(self):
         eur = self.data("eur", [1, 8, 8, 2], [0, 12, 4, 4])
         for last, expected in ((4, "data_02100004"), (8, None)):
@@ -380,6 +399,14 @@ class TestDataMap(unittest.TestCase):
 
 
 class TestNames(unittest.TestCase):
+    def test_the_proven_range_follows_the_same_renames_as_its_labels(self):
+        obj = rs.proven_objects.ProvenObject("main", "old", BASE, BASE + 8, "Clear", {"part": BASE + 4})
+        [updated] = rs.renamed_objects([obj], {"old": "state", "part": "value"})
+        self.assertTrue(updated.accepts("value", 0, "state", 4))
+        self.assertFalse(updated.accepts("value", 0, "state", 5))
+        self.assertFalse(updated.accepts("part", 0, "old", 4))
+        self.assertTrue(obj.accepts("part", 0, "old", 4))
+
     def take(self, eur_name: str, usa_name: str, *extra: tuple[str, int], baseline: str = "", usa_code: bytes = code(1)):
         eur = region("eur", [(eur_name, 0, code(1))])
         usa = region("usa", [("func_02100000", 0, code(0x70)), (usa_name, 0, usa_code)], extra=extra)
@@ -494,13 +521,14 @@ class TestText(unittest.TestCase):
 
 
 def small_elf(text: bytes, name: str, target: str | tuple[str, int] | None, section: str = ".text",
-              second: tuple[str, int] | None = None) -> bytes:
+              second: tuple[str, int] | None = None, private=False) -> bytes:
     """A made-up ARM object with one or two definitions and an optional R_ARM_ABS32 at +4."""
     other, addend = (target or "", 0) if not isinstance(target, tuple) else target
     names = f"\0{name}\0{other}\0".encode()
     function = section == ".text"
     size = second[1] if second else len(text)
-    symbols = bytes(16) + struct.pack("<IIIBBH", 1, 0, size, 0x12 if function else 0x11, 0, 1)
+    info = 0x12 if function else 0x01 if private else 0x11
+    symbols = bytes(16) + struct.pack("<IIIBBH", 1, 0, size, info, 0, 1)
     symbols += struct.pack("<IIIBBH", len(name) + 2, 0, 0, 0x10, 0, 0)
     if second:
         symbols += struct.pack("<IIIBBH", len(names), size, len(text) - size, 0x11, 0, 1)
@@ -576,6 +604,110 @@ class TestProof(unittest.TestCase):
 
 
 class TestPlan(unittest.TestCase):
+    def plan(self, root, eur, usa, compile_unit, objects=(), eur_objects=()):
+        (root / "tools").mkdir(exist_ok=True)
+        for name in ("reference", "fake_match"):
+            (root / f"tools/{name}_baseline.txt").write_text("", encoding="utf-8")
+        with mock.patch.object(rs, "load_region", side_effect=[eur, usa]), \
+                mock.patch.object(rs.proven_objects, "load", side_effect=[objects, eur_objects]), \
+                mock.patch.object(rs, "compile_unit", compile_unit):
+            return rs.make_plan(root, "usa", set(), 1)
+
+    def test_a_private_group_cannot_define_the_path_of_its_first_member(self):
+        unit = "src/main/paths.c"
+        data = b"one\0two\0"
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / unit).parent.mkdir(parents=True)
+
+            def compile_paths(root, shadow, region, path, text):
+                obj = shadow / "paths.o"
+                private = "static" in text
+                obj.write_bytes(small_elf(data, "paths" if private else "first", None, ".data", private=private))
+                return obj
+
+            for decl in ("static char paths[2][4]", "static struct { char a[4], b[4]; } paths", "char first[8]"):
+                value = '{"one", "two"}' if decl.startswith("static") else '"one\\0two"'
+                (root / unit).write_text(f"{decl} = {value};\n", encoding="utf-8")
+                eur, usa = [region(name, [("Read", 0, code(1))], [(BASE, "load", BASE + 8)],
+                                   [("first", BASE + 8)]) for name in ("eur", "usa")]
+                eur.units[unit] = ("main", {".data": (BASE + 8, BASE + 16)})
+                for item in (eur, usa):
+                    item.images["main"] = (BASE, code(1) + data)
+                    item.sections["main"][".data"] = (BASE + 8, BASE + 16)
+                plan = self.plan(root, eur, usa, compile_paths)
+                if decl.startswith("static"):
+                    self.assertEqual(plan["good"], [])
+                    self.assertIn("nobody would define first", plan["ports"][0].problems[0])
+                else:
+                    self.assertEqual(len(plan["good"]), 1)
+
+    def test_plan_needs_both_the_restored_declaration_and_the_renamed_object(self):
+        unit = "src/main/read.c"
+        line = "extern int cards[2];\n"
+        funcs = [("Read", 0, code(1)), ("Clear", 0, code(7))]
+        refs = [(BASE + 4, "load", BASE + 20), (BASE + 12, "load", BASE + 16)]
+        old = [("data_02100010", BASE + 16), ("data_02100014", BASE + 20)]
+        obj = rs.proven_objects.ProvenObject("main", old[0][0], BASE + 16, BASE + 24, "Clear", dict(old[1:]))
+
+        def compile_read(root, shadow, region, path, text):
+            if line not in text:
+                return "cards undeclared"
+            built = shadow / "read.o"
+            built.write_bytes(small_elf(code(1), "Read", ("cards", 4)))
+            return built
+
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            for path, text in ((unit, '#include "game/scene.h"\nint *Read(void) { return cards + 1; }\n'),
+                               ("include/game/scene.h", line),
+                               ("src/usa/game/scene.h", f"/* {rs.OWN_HEADER} */\n")):
+                (root / path).parent.mkdir(parents=True, exist_ok=True)
+                (root / path).write_text(text, encoding="utf-8")
+            for evidence in ([], [obj]):
+                eur = region("eur", funcs, refs, [("cards", BASE + 16), ("second", BASE + 20)],
+                             {unit: ("main", {".text": (BASE, BASE + 8)})})
+                usa = region("usa", funcs, refs, old)
+                plan = self.plan(root, eur, usa, compile_read, evidence)
+                [port] = plan["ports"]
+                self.assertIn(line, port.text)
+                self.assertEqual(bool(plan["good"]), bool(evidence), port.problems)
+
+    def test_plan_translates_only_an_exact_byte_pointer_in_a_header(self):
+        obj = rs.proven_objects.ProvenObject("main", "buffer", BASE + 8, BASE + 16, "Read", {"part": BASE + 12})
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            header = root / "src/main/read.h"
+            header.parent.mkdir(parents=True)
+            for offset in (4, 5):
+                header.write_text(f"extern unsigned char buffer[8];\n#define PART (buffer + {offset})\n",
+                                  encoding="utf-8")
+                eur, usa = [region(name, [("Read", 0, code(1))], [(BASE + 4, "load", BASE + 12)],
+                                   [("buffer", BASE + 8), ("part", BASE + 12)]) for name in ("eur", "usa")]
+                plan = self.plan(root, eur, usa, self.fail, eur_objects=[obj])
+                self.assertEqual("#define PART (&part[0])" in plan["headers"]["src/usa/main/read.h"], offset == 4)
+                self.assertEqual(bool(plan["unknown"]), offset != 4)
+
+    def test_a_known_call_can_use_the_other_proven_callee_of_the_same_function(self):
+        unit = "src/main/caller.c"
+        text = 'void Draw(void) { Print("Print"); Format("ok"); }\n'
+
+        def build(name, target):
+            return region(name, [("Print", 0, code(1)), ("Format", 0, code(7)), ("Draw", 0, code(20))],
+                          [(BASE + 16, "arm_call", target), (BASE + 20, "arm_call", BASE + 8)],
+                          units={unit: ("main", {".text": (BASE + 16, BASE + 24)})})
+
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(rs, "CALLS_ANOTHER", {("Draw", "Print")}):
+            root = Path(d)
+            (root / unit).parent.mkdir(parents=True)
+            (root / unit).write_text(text, encoding="utf-8")
+            eur = build("eur", BASE)
+            for target, change in ((BASE + 8, True), (BASE + 16, False), (BASE, False)):
+                other = build("usa", target)
+                mapping, equal, similar = rs.map_addresses(eur, other)
+                port = rs.plan_unit(root, unit, rs.Names(eur, other, mapping), equal, similar, {}, {}, set())
+                self.assertEqual(port.text, text.replace("Print(", "Format(") if change else text)
+
     def test_a_nested_data_file_reaches_only_its_own_regional_headers(self):
         unit = "src/main/data/messages.c"
         eur = region("eur", [], units={unit: ("main", {".data": (BASE, BASE + 8)})})
@@ -668,6 +800,55 @@ class TestPlan(unittest.TestCase):
 
 
 class TestHeaders(unittest.TestCase):
+    def test_a_byte_pointer_macro_can_use_an_independently_mapped_inner_label(self):
+        eur = region("eur", [], extra=[("buffer", BASE), ("payload", BASE + 4)])
+        usa = region("usa", [], extra=[("data_02100018", BASE + 24)])
+        obj = rs.proven_objects.ProvenObject("main", "buffer", BASE, BASE + 8, "Fill", {"payload": BASE + 4})
+        source = "extern unsigned char buffer[8];\n#define PAYLOAD (buffer + 4)\n"
+        for offset, mapped_inner, ok in ((4, True, True), (5, True, False), (4, False, False)):
+            mapping = {("main", BASE + 4): ("main", BASE + 24)} if mapped_inner else {}
+            names = rs.Names(eur, usa, mapping)
+            text = source.replace("+ 4", f"+ {offset}")
+            result = rs.byte_pointer_macros(text, names, [obj])
+            if ok:
+                translated, unknown = rs.translate(result, names, "main", set(), header=True)
+                self.assertEqual(unknown, [])
+                self.assertIn("extern unsigned char data_02100018[];", translated)
+                self.assertIn("#define PAYLOAD (&data_02100018[0])", translated)
+            else:
+                self.assertEqual(result, text)
+
+    def test_missing_data_from_an_own_header_can_be_declared_locally(self):
+        path = "src/jpn/game/scene.h"
+        old = "/* region_sync: this region's own header */\nextern int kept[];\n"
+        new = "extern int kept[2];\nextern int missing[3];\nextern int unknown;\n"
+        other = region("jpn", [], extra=[("kept", BASE), ("missing", BASE + 8)])
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / path).parent.mkdir(parents=True)
+            (root / path).write_text(old, encoding="utf-8")
+            headers, removed = {path: new}, {}
+            rs.protect_declarations(root, other, headers, {}, removed)
+            self.assertEqual(removed, {path: {"missing": "extern int missing[3];\n"}})
+            self.assertNotIn(path, headers)
+            self.assertEqual((root / path).read_text(encoding="utf-8"), old)
+
+
+    def test_a_suppressed_declaration_goes_only_to_a_consumer_of_that_header(self):
+        path = "src/jpn/game/scene.h"
+        line = "extern int cards[8];\n"
+        headers = {"src/jpn/main/local.h": '#include "../game/scene.h"\n', path: ""}
+        include = '#include "local.h"\n'
+        use = "int n = sizeof(cards);\n"
+        for text, expected in ((include + use, True), (include + "/* cards */\n", False),
+                               (include + "static int cards[8];\n" + use, False),
+                               (include + "int cards[8] = {0};\n" + use, False),
+                               (include + "static struct { int n; } cards;\n" + use, False),
+                               (include + "extern List cards;\n" + use, False), ('#include "other.h"\n' + use, False)):
+            port = rs.Port("src/main/a.c", "main", 4, "src/jpn/main/a.c", text=text)
+            rs.restore_declarations(port, {path: {"cards": line}}, headers.get)
+            self.assertEqual(line in port.text, expected)
+
     def test_an_outer_header_follows_a_regional_include(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
@@ -855,7 +1036,7 @@ class TestKeptDeclarations(unittest.TestCase):
 
     def test_a_file_that_declares_the_name_itself_gets_nothing(self):
         for own in ("extern struct State func_ov008_02100000;\n", "typedef struct { int a; } S; extern S func_ov008_02100000;\n",
-                    "extern int a, func_ov008_02100000[4];\n"):
+                    "static char func_ov008_02100000[4];\n", "extern int a, func_ov008_02100000[4];\n"):
             with self.subTest(own):
                 text = f"#include <nitro/gx.h>\n{own}int f(void) {{ return *(int *)&func_ov008_02100000; }}\n"
                 self.assertEqual(rs.keep_declarations(text, self.OLD, ""), text)
@@ -1063,7 +1244,122 @@ class TestCompiler(unittest.TestCase):
         self.assertEqual(rs.load_region(self.root, "usa").ambiguous, {("main", BASE + 8)})
 
 
+class TestPendingObjects(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.enterContext(mock.patch.object(rs, "ROOT", self.root))
+        self.pending = self.root / "pending.tsv"
+        self.report = self.root / "left.json"
+        self.pending.write_text("main\tcards\t0x02100010\t0x02100018\tRead uses 0x8 bytes\n", encoding="utf-8")
+        config = self.root / "config/usa/arm9"
+        config.mkdir(parents=True)
+        (config / "symbols.txt").write_text(
+            "Read kind:function(arm,size=0x8) addr:0x02100000\n"
+            "Clear kind:function(arm,size=0x8) addr:0x02100008\n"
+            "cards kind:data(any) addr:0x02100010\npart kind:data(any) addr:0x02100014\n", encoding="utf-8")
+        (config / "relocs.txt").write_text(
+            "from:0x02100004 kind:load to:0x02100014 module:main\n"
+            "from:0x0210000c kind:load to:0x02100010 module:main\n", encoding="utf-8")
+        (config / "delinks.txt").write_text(
+            "    .data start:0x02100010 end:0x02100018\n"
+            "src/usa/main/a.c:\n    complete\n    .data start:0x02100010 end:0x02100014\n"
+            "src/usa/main/b.c:\n    complete\n    .data start:0x02100014 end:0x02100018\n", encoding="utf-8")
+        for path in ("tools/reference_baseline.txt", "tools/fake_match_baseline.txt",
+                     "src/main/cards.c", "src/main/read.c", "src/usa/main/a.c", "src/usa/main/b.c"):
+            (self.root / path).parent.mkdir(parents=True, exist_ok=True)
+            (self.root / path).write_text("", encoding="utf-8")
+
+    def sync(self, reject=False, second=None):
+        funcs = [("Read", 0, code(1)), ("Clear", 0, code(7))]
+        refs = [(BASE + 4, "load", BASE + 20), (BASE + 12, "load", BASE + 16)]
+        eur, usa = [region(name, funcs, refs, [("cards", BASE + 16), ("part", BASE + 20)]) for name in ("eur", "usa")]
+        for item in (eur, usa):
+            item.images["main"] = (BASE, code(1) + code(7) + code(3))
+            item.sections["main"][".data"] = (BASE + 16, BASE + 24)
+        eur.units = {"src/main/cards.c": ("main", {".data": (BASE + 16, BASE + 24)}),
+                     "src/main/read.c": ("main", {".text": (BASE, BASE + 8)})}
+        usa.units = {"src/usa/main/a.c": ("main", {".data": (BASE + 16, BASE + 20)}),
+                     "src/usa/main/b.c": ("main", {".data": (BASE + 20, BASE + 24)})}
+
+        def compile_unit(root, shadow, region, path, text):
+            obj = shadow / "unit.o"
+            if path.endswith("/a.c"):
+                if reject:
+                    return "cannot build the replacement"
+                obj.write_bytes(small_elf(code(3), "cards", None, ".data", second=second))
+            else:
+                obj.write_bytes(small_elf(code(1), "Read", ("cards", 4)))
+            return obj
+
+        with mock.patch.object(rs, "load_region", side_effect=[eur, usa]), \
+                mock.patch.object(rs, "compile_unit", compile_unit), contextlib.redirect_stdout(io.StringIO()) as out:
+            status = rs.main(["--version", "usa", "--jobs", "1", "--pending-objects", str(self.pending),
+                              "--report", str(self.report)])
+        return status, out.getvalue()
+
+    def test_the_port_replaces_both_parts_and_its_reader_uses_the_pending_object(self):
+        status, output = self.sync()
+        self.assertEqual(status, 0, output)
+        self.assertEqual(json.loads(self.report.read_text(encoding="utf-8")), [])
+        self.assertFalse((self.root / "config/usa/proven_objects.txt").exists())
+
+    def test_two_definitions_in_one_port_do_not_make_one_object(self):
+        status, output = self.sync(second=("part", 4))
+        self.assertEqual(status, 1, output)
+        self.assertIn("cards needs one EUR port defining the whole object", output)
+        self.assertFalse(self.report.exists())
+
+    def test_if_the_parts_stay_the_strict_check_stops_even_the_report(self):
+        status, output = self.sync(reject=True)
+        self.assertEqual(status, 1)
+        self.assertIn("cards goes past 0x02100014, the end of src/usa/main/a.c", output)
+        self.assertFalse(self.report.exists())
+
+    def test_the_report_cannot_overwrite_the_regions_list(self):
+        self.report = self.root / "config/usa/proven_objects.txt"
+        self.report.write_text("# approved\n", encoding="utf-8")
+        status, output = self.sync()
+        self.assertEqual(status, 1, output)
+        self.assertEqual(self.report.read_text(encoding="utf-8"), "# approved\n")
+
+    def test_a_port_covering_the_object_must_replace_every_old_piece(self):
+        usa = region("usa", [], units={"a.c": ("main", {".data": (BASE, BASE + 4)}),
+                                       "b.c": ("main", {".data": (BASE + 4, BASE + 8)})})
+        obj = rs.proven_objects.ProvenObject("main", "cards", BASE, BASE + 8, "Read uses 0x8 bytes")
+        port = rs.Port("src/main/cards.c", "main", 0, "a.c", {".data": (BASE, BASE + 8)},
+                       defines={"cards"}, replaces=["a.c"], data_objects={"cards": (BASE, BASE + 8)})
+        with self.assertRaisesRegex(rs.proven_objects.ProvenObjectsError, "replacing all its parts"):
+            rs.check_replacements(self.root, usa, [port], [obj])
+
+
 class TestWrite(unittest.TestCase):
+    def test_pending_writes_protect_approved_bases_and_readers_before_changing_files(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "config/usa/proven_objects.txt"
+            path.parent.mkdir(parents=True)
+            line = "main\tcards\t0x02100008\t0x02100010\tRead uses 0x8 bytes\n"
+            path.write_text(line, encoding="utf-8")
+            symbols = path.parent / "arm9/symbols.txt"
+            symbols.parent.mkdir()
+            original = ("Read kind:function(arm,size=0x8) addr:0x02100000\n"
+                        "cards kind:data(any) addr:0x02100008\nend kind:data(any) addr:0x02100010\n")
+            symbols.write_text(original, encoding="utf-8")
+            symbols.with_name("relocs.txt").write_text(
+                "from:0x02100000 kind:load to:0x02100008 module:main\n", encoding="utf-8")
+            plan = {"good": [], "stays": [], "headers": {}, "renames": {},
+                    "planned_delinks": {}, "dropped": []}
+            for old in ("Read", "cards"):
+                plan["renames"] = {old: "NewName"}
+                with self.assertRaisesRegex(rs.proven_objects.ProvenObjectsError, old):
+                    rs.write_plan(Path(d), "usa", set(), plan)
+                self.assertEqual(symbols.read_text(encoding="utf-8"), original)
+            plan["renames"] = {"end": "next"}
+            rs.write_plan(Path(d), "usa", set(), plan)
+            self.assertIn("next kind:data", symbols.read_text(encoding="utf-8"))
+            self.assertEqual(path.read_text(encoding="utf-8"), line)
+
     def test_a_new_name_reaches_every_file_of_the_region_and_no_baseline(self):
         line = "usa\tsrc/usa/main/func_02100008.s\twrong-target\t.text+0x4 original ABS32 data_02200000+0x0\n"
         files = {"config/usa/arm9/symbols.txt": ("func_02100008 kind:function(arm,size=0x8) addr:0x02100008\n",

@@ -2,9 +2,6 @@
 
 #include <nitro/os_lock.h>
 
-extern void Save_FindRecipes(void);
-extern void ErrorScreen_HaltOnRead(void);
-
 /* Try the newest slot first, then older copies. A short block holds compressed data. */
 int Save_Read(void) {
     SaveBlock header;

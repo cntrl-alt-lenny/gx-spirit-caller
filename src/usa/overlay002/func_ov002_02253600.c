@@ -1,23 +1,19 @@
-typedef unsigned short u16;
-typedef void (*Handler)(int player, int arg1, int arg2);
+#include "../game/ov002_list.h"
+#include "../game/ov002_card_tables.h"
+#include "../game/ov002_list_actions.h"
 
-extern int Ov002_FindCardListHandlerIndex(u16 a);
-extern char data_ov002_022cac38[];  /* raw byte table, stride 8, function ptr at offset 0 of each entry */
-extern int gOv002_CardList[];
+/* Run the same list builder, then restore the count. The appended entries remain. */
+int Ov002_CountListableCards(int player, int card, int filter) {
+    int handler;
+    int before;
+    int after;
 
-int Ov002_CountListableCards(int player, int arg1, int arg2)
-{
-    int idx;
-    int old_val;
-    int new_val;
-
-    idx = Ov002_FindCardListHandlerIndex((u16)arg1);
-    old_val = gOv002_CardList[0xc / 4];
-    if (idx >= 0) {
-        Handler fn = *(Handler *)(data_ov002_022cac38 + idx * 8);
-        fn(player, arg1, arg2);
+    handler = Ov002_FindCardListHandlerIndex((u16)card);
+    before = CARD_LIST.count;
+    if (handler >= 0) {
+        gOv002_CardListHandlers[handler].function(player, card, filter);
     }
-    new_val = gOv002_CardList[0xc / 4];
-    gOv002_CardList[0xc / 4] = old_val;
-    return new_val - old_val;
+    after = CARD_LIST.count;
+    CARD_LIST.count = before;
+    return after - before;
 }

@@ -1,10 +1,8 @@
+#include "game/ov002_display_cards.h"
 #include "../game/ov002_turn.h"
-
-enum { TRIBE_INFECTING_VIRUS = 0x161c };
-
-extern int Ov002_AskForMonsterType(int text, int typeMask);
-extern int Ov002_GetSlotType(int player, int slot);
-extern int Ov002_AiChooseMonsterType(int player, int cardId);
+#include "../game/ov002_ai.h"
+#include "../game/ov002_prompt.h"
+#include "../game/ov002_slot_stats.h"
 
 int Ov002_RunMonsterTypeRequest(int player, int effectId) {
     int types;

@@ -1,6 +1,6 @@
+#include "../game/dwc_ap.h"
 #include <runtime/string.h>
 
-extern void DwcAp_DecodeShapData(void *in, unsigned char *out);
 extern char gDwcApShapMarker[];
 
 int DwcAp_HasShapMarker(unsigned char *ssid) {

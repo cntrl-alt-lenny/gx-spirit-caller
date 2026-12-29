@@ -1,4 +1,5 @@
 /* Keep the pool header initialised here. The code needs two references to its address. */
+#include "../game/script_views.h"
 #include <nitro/mi.h>
 
 #include "../game/script_objects.h"
@@ -8,9 +9,6 @@ typedef struct {
     int count;
 } Pool;
 
-extern void *Memory_AllocForGroup(int size, int alignment, int group);
-extern void Memory_FreeBlock(void *block);
-extern int Script_ResetLights(ScriptLightSet *o);
 Pool gScriptLightPool = { 0 };
 
 int Script_InitLightPool(int count) {

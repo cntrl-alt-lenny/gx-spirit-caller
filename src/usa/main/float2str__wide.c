@@ -1,20 +1,16 @@
 /* float2str for the wide printf: writes the number as bytes in a buffer on the stack, then
  * widens it to end just before `end`. Returns the first character, or 0 when the precision or a
  * tested length is over PRINTF_CONVERSION_MAX. */
-#include "game/base_ten.h"
+#include "../game/buddy_service.h"
+#include "../game/runtime_string.h"
+#include "../game/format_text.h"
+#include "../game/base_ten.h"
+
+/* Runtime_GetStringLength  the length of a text */
 
 #define CHAR_CLASS_UPPER 0x200
 
-extern void __num2dec(const DigitRequest *request, double value, BaseTen *out);
-extern void round_decimal__wide(BaseTen *value, int n);
-extern int Runtime_GetStringLength(const char *s); /* the length of a text */
-extern unsigned int mbstowcs(unsigned short *dst, const char *src, unsigned int size);
-extern unsigned short *wcscpy(unsigned short *dst, const unsigned short *src);
 extern const unsigned short gWideCharClasses[];
-extern unsigned short gWideUpperNegativeInfText[], gWideNegativeInfinityLower[], gWideInfString[],
-    gWideInfinityText[];
-extern unsigned short gWideNegativeNanUpperText[], gWideNegativeNanLowerText[]; /* L"-NAN", L"-nan" */
-extern unsigned short gWideNanText[], gWideNanLowerText[];
 
 unsigned short *float2str__wide(double value, unsigned short *end, WidePrintfFormat format) {
     DigitRequest request;
@@ -110,7 +106,7 @@ unsigned short *float2str__wide(double value, unsigned short *end, WidePrintfFor
                     precision = 0;
                 }
             }
-            goto fixed_format;
+            goto fixedPoint;
         }
     case 'e':
     case 'E':
@@ -161,7 +157,7 @@ unsigned short *float2str__wide(double value, unsigned short *end, WidePrintfFor
         break;
     case 'f':
     case 'F':
-    fixed_format:
+    fixedPoint:
         exponent = decimal.power10;
         fraction = decimal.used - exponent - 1;
         if (fraction < 0) {

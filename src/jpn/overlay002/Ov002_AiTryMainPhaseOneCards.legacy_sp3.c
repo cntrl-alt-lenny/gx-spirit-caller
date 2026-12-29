@@ -1,7 +1,6 @@
 #include "../game/ov002_ai.h"
 
 extern const Ov002AiRule gOv002_AiMainPhaseOneCards[];
-extern int Ov002_AiTryActivateCard(int player, const Ov002AiRule *rule);
 
 int Ov002_AiTryMainPhaseOneCards(int player) {
     const Ov002AiRule *rule;

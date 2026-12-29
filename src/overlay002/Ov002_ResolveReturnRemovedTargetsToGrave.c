@@ -1,8 +1,7 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_GoesToGraveByOwnerAndKind(int player, int kind);
-extern u32 Ov002_FindCard(u32 copy);
-extern void Ov002_QueueMoveCopyRemovedToGrave(u32 player, u32 copy);
+#include "game/ov002_card_search.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_queue_moves.h"
 
 /* Takes one target per step and returns it to the Graveyard if it is still among the removed
  * cards. choiceCount counts the targets left. */

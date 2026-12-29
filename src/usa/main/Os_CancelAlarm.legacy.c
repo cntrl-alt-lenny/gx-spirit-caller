@@ -1,8 +1,8 @@
+#include "../game/alarm_ops.h"
 #include <nitro/os_irq.h>
 
 #include "../game/alarm.h"
 
-/* The IRQ primitive returns its previous mask in r0. */
 extern void OSi_SetTimer(Alarm *alarm);
 void Os_CancelAlarm(Alarm *a) {
     int irq = OS_DisableIrq();

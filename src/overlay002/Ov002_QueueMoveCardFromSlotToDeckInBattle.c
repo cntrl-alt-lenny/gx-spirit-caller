@@ -1,11 +1,11 @@
 #include "game/ov002_battle.h"
 #include "game/ov002_command_ids.h"
 #include "game/ov002_effect_steps.h"
+#include "game/ov002_effects.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_queue_moves.h"
 
-extern int Ov002_GetBattleCardIdBeforeAliases(Ov002Slot *p);
 extern int Card_IsToken(int id);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern void Ov002_QueueDependentDepartures(Ov002Slot *self, int player, int slot, int flags);
 
 /* An Ov002MoveLocation packed into one command argument. */
 #define MOVE_LOCATION(player, area, index) \

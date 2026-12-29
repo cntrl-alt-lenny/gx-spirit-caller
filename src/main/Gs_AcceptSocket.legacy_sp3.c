@@ -1,7 +1,8 @@
+#include "game/gs_sockets.h"
+#include "game/socket_service.h"
+
 struct Socket;
 struct SocketAddress;
-extern int SOC_Accept(struct Socket *socket, struct SocketAddress *from);
-extern int Gs_CheckSocketResult(int result, int fallback);
 
 int Gs_AcceptSocket(int a, unsigned char *b, int *c) {
     int r;

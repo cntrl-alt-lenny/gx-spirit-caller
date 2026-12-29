@@ -1,11 +1,8 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_request.h"
 
 #define SHOW_DECK EFFECTS.targetIndex
-
-extern void Ov002_QueueRemoveFromPlayOrSendToGrave(int player, int copy, int opposingEffect);
-extern void Ov002_QueueDeckShuffle(int player);
-extern void Ov002_RequestShowOtherDeck(int player);
-extern void Ov002_RequestCardListChoice(int player, int effectId, int value);
 
 /* A short list requests a reveal. Only show the Deck if cards remain. */
 int Ov002_ResolveDeSpellGermWeapon(Ov002Effect *effect) {

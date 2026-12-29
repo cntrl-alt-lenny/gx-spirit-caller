@@ -19,4 +19,7 @@ typedef struct {
 extern const SpiritTitleIds gPlayerTitleRequiredSpirits;
 extern const IdList gPlayerTitleRequiredPeople;
 
+extern int Spirit_GetEffect(int id);
+extern int Spirit_GetObtainChance(int duelist);
+
 #endif

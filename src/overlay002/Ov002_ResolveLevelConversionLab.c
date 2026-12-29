@@ -1,16 +1,10 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_RunCanActivateTest(Ov002Effect *effect, Ov002Effect *context);
-extern int Ov002_GetOwnListableHandAction(int a, int b, int c);
-extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
-extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
-extern int Ov002_IsTargetPicked(void);
-extern void Ov002_QueueShowHandCard(int player, int copy);
-extern void Ov002_RequestDieRoll(int player, int slot);
-extern void Ov002_SendHandCardToGrave(int a, void *b, int c);
-extern void Ov002_QueueRemoveSlotEffectForCopy(int copy, int effect, int all);
-extern void Ov002_QueueAddSlotEffectForCopy(int copy, int effect, int kindAndParameter,
-        unsigned short value);
+#include "game/ov002_ai_targets.h"
+#include "game/ov002_display_commands.h"
+#include "game/ov002_field_selection.h"
+#include "game/ov002_piles.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_request.h"
 
 /* On one, send the selected card to the Graveyard or remove it instead. Other rolls mark its copy. */
 int Ov002_ResolveLevelConversionLab(Ov002Effect *effect, Ov002Effect *previous) {

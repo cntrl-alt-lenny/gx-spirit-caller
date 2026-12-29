@@ -1,7 +1,6 @@
+#include "../game/cell_animation.h"
 #include "../game/scene2d.h"
 #include "../game/library_objects.h"
-
-extern int NNS_G2dResetAnimCtrlState(AnimationControl *o);
 
 #define SEQUENCE(control) ((G2dAnimSequence *)(control)->sequence)
 #define ANIM_CALLBACK(control) (&(control)->callback)

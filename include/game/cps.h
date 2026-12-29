@@ -12,6 +12,7 @@
 #define GAME_CPS_H_
 
 #include <nitro/os_thread.h>
+#include "game/cps_threads.h"
 #include <nitro/types.h>
 #include "game/socket_callbacks.h"
 
@@ -411,13 +412,13 @@ typedef struct CpsReassembly {
 /* ---- Shared data ---- */
 
 extern OSThreadInfo gOsThreadInfo;
-extern u32 gOwnIpAddress;
+#include "game/cps_addresses.h"
 extern void *(*gCpsAlloc)(u32 size);
 extern u8 gOwnMacAddress[]; /* our MAC address */
 extern CpsSslSession gSslSessionCache[CPS_SSL_SESSION_COUNT];
 extern u16 gSslCipherSuites[2]; /* the suites we offer and accept: SSL_RSA_RC4_128_... */
 
-extern OSThread gCpsTcpipThread;    /* the thread that runs tcpip */
+
 extern CpsArpEntry gArpCache[CPS_ARP_ENTRY_COUNT];
 
 /* ---- Functions that several files use ---- */
@@ -436,6 +437,7 @@ extern void send_ip(void *header, u32 length, void *data, u32 size, u32 address,
 extern void send_packet(void *frame, int size, void *data, int dataSize);
 extern void send_arprequest(u32 address);
 extern void reg_arprequest(u8 *mac, u32 address, int create);
+extern int no_need_inq(int address);
 extern int get_targetip(int address); /* the address to ask ARP for: it or the gateway (guess) */
 extern void *inq_arpcache(int address); /* the MAC address, or NULL */
 extern int is_multicast(unsigned int address);
@@ -476,5 +478,10 @@ extern void finished_md5(char *ssl, char *digest, int fromPeer);
 extern void finished_sha1(CpsSsl *ssl, u8 *digest, int fromPeer);
 extern void send_change_cipher_spec_and_finished(CpsSocket *socket);
 extern int mustget_change_cipher_spec_and_finished(CpsSocket *socket); /* 0: both arrived */
+
+extern int CPS_CalmDown(void);
+extern void CPSi_rc4_crypt(CpsRc4 *ctx, unsigned char *data, int length);
+extern void CPSi_rc4_init(unsigned char *ctx, unsigned char *key, int length);
+extern void CPSi_sha1_result_prng(CpsSha1 *c, void *out);
 
 #endif

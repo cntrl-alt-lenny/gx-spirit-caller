@@ -1,4 +1,8 @@
+#include "game/card_ids.h"
 #include "game/ov002_command_ids.h"
+#include "game/ov002_events.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_queue.h"
 
 #include "game/ov002_duel.h"
 
@@ -18,15 +22,9 @@ typedef union {
 
 extern unsigned int Card_GetType(int id);
 extern int Card_GetFlipKind(int id);
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_IsUnaffectedBySpell(int player, int slot, int opposingEffect);
-extern int Ov002_IsUnaffectedByTrap(int player, int slot, int opposingEffect);
-extern void Ov002_QueueCommand(u16 command,u16 b,u16 c,u16 d);
 extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effectKey,
         int kindAndParameter,
         unsigned short value);
-extern int Ov002_TryTriggerEffect(int trigger,int copy,int value);
-extern void Ov002_RecordEvent(int event,u32 details);
 void Ov002_QueueFlipCard(int player,int index,int checkFlip,int card,int extra) {
     int id = gOv002_Duel.players[player & 1].slots[index].card.id;
     int noCard = card == 0;
@@ -56,7 +54,7 @@ void Ov002_QueueFlipCard(int player,int index,int checkFlip,int card,int extra) 
     if (index >= 5) return;
     if (wasFaceDown) {
         if ((id == 0x1174 || id == 0x133b) && (noCard || checkFlip) &&
-                !Ov002_CountActiveCards(0x148e)) {
+                !Ov002_CountActiveCards(ROYAL_COMMAND)) {
             Ov002_QueueAddSlotEffect(player,index,0x1174,2,0);
         }
         if (checkFlip) {

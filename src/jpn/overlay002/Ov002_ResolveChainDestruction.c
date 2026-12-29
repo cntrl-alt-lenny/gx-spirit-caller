@@ -1,14 +1,11 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/ov002_display_commands.h"
+#include "../game/ov002_piles.h"
+#include "../game/ov002_queue_moves.h"
 
 extern int Card_HasSameName(int first, int second);
 extern int Card_IsFusion(int id);
 extern int Card_IsToken(int id);
-extern void *Ov002_GetCardWord(int player, int area, int index);
-extern void Ov002_DestroyHandCard(int player, int index, const Ov002CardWord *card, int opposing);
-extern void Ov002_DestroyDeckCard(int player, int index, int opposing);
-extern void Ov002_DestroyExtraDeckCard(int player, int index, int opposing);
-extern void Ov002_QueueDeckShuffle(int player);
-extern void Ov002_QueueWait(int threshold);
 
 /* Destroys every card with the name in targets[2] in the hand, Deck and Fusion Deck of the player
  * on whose side the target is. */

@@ -23,52 +23,55 @@ typedef struct MatrixTrackFile {
 /* The movement of the textures of a model, one track for each material. Returns 0 when there is no
  * room; what it has allocated by then is not freed. */
 MatrixTracks *Object3d_CreateMatrixTracks(MatrixTrackFile *file) {
-    MatrixTracks *out = Memory_AllocForGroup(sizeof(MatrixTracks), 4, 0);
+    MatrixTracks *animation = Memory_AllocForGroup(sizeof(MatrixTracks), 4, 0);
     int count;
-    int i, j;
+    int trackIndex, curveIndex;
     FileCurve *curves;
     FileTrack *track;
 
-    if (out) {
-        Fill32(0, out, sizeof(MatrixTracks));
+    if (animation) {
+        Fill32(0, animation, sizeof(MatrixTracks));
         count = file->count;
-        out->count = count;
-        out->tracks = Memory_AllocForGroup(count * sizeof(MatrixTrack *), 4, 0);
-        if (!out->tracks) {
-            goto fail;
+        animation->count = count;
+        animation->tracks = Memory_AllocForGroup(count * sizeof(MatrixTrack *), 4, 0);
+        if (!animation->tracks) {
+            goto allocationFailed;
         }
-        for (i = 0; i < count; i++) {
-            out->tracks[i] = Memory_AllocForGroup(sizeof(MatrixTrack), 4, 0);
-            if (!out->tracks[i]) {
-                goto fail;
+        for (trackIndex = 0; trackIndex < count; trackIndex++) {
+            animation->tracks[trackIndex] = Memory_AllocForGroup(sizeof(MatrixTrack), 4, 0);
+            if (!animation->tracks[trackIndex]) {
+                goto allocationFailed;
             }
-            out->tracks[i]->curves = Memory_AllocForGroup(MATRIX_CURVES * sizeof(MatrixCurve *), 4, 0);
-            if (!out->tracks[i]->curves) {
-                goto fail;
+            animation->tracks[trackIndex]->curves =
+                Memory_AllocForGroup(MATRIX_CURVES * sizeof(MatrixCurve *), 4, 0);
+            if (!animation->tracks[trackIndex]->curves) {
+                goto allocationFailed;
             }
-            for (j = 0; j < MATRIX_CURVES; j++) {
-                out->tracks[i]->curves[j] = Memory_AllocForGroup(sizeof(MatrixCurve), 4, 0);
-                if (!out->tracks[i]->curves[j]) {
-                    goto fail;
+            for (curveIndex = 0; curveIndex < MATRIX_CURVES; curveIndex++) {
+                animation->tracks[trackIndex]->curves[curveIndex] =
+                    Memory_AllocForGroup(sizeof(MatrixCurve), 4, 0);
+                if (!animation->tracks[trackIndex]->curves[curveIndex]) {
+                    goto allocationFailed;
                 }
             }
         }
         track = (FileTrack *)((char *)file + file->trackOffset);
-        for (i = 0; i < count; i++, track++) {
+        for (trackIndex = 0; trackIndex < count; trackIndex++, track++) {
             curves = (FileCurve *)((char *)file + track->curveOffset);
-            out->tracks[i]->active = track->active;
-            out->tracks[i]->unk4 = track->unk4;
-            out->tracks[i]->unk6 = track->unk6;
-            for (j = 0; j < MATRIX_CURVES; j++) {
-                out->tracks[i]->curves[j]->keyCount = curves[j].keyCount;
-                out->tracks[i]->curves[j]->values =
-                    (float *)((char *)file + curves[j].valueOffset);
-                out->tracks[i]->curves[j]->durations =
-                    (u16 *)((char *)file + curves[j].durationOffset);
+            animation->tracks[trackIndex]->active = track->active;
+            animation->tracks[trackIndex]->unk4 = track->unk4;
+            animation->tracks[trackIndex]->unk6 = track->unk6;
+            for (curveIndex = 0; curveIndex < MATRIX_CURVES; curveIndex++) {
+                animation->tracks[trackIndex]->curves[curveIndex]->keyCount =
+                    curves[curveIndex].keyCount;
+                animation->tracks[trackIndex]->curves[curveIndex]->values =
+                    (float *)((char *)file + curves[curveIndex].valueOffset);
+                animation->tracks[trackIndex]->curves[curveIndex]->durations =
+                    (u16 *)((char *)file + curves[curveIndex].durationOffset);
             }
         }
     }
-    return out;
-fail:
+    return animation;
+allocationFailed:
     return 0;
 }

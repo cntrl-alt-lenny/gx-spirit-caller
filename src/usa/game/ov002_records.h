@@ -19,16 +19,17 @@ enum {
     RECORD_OPPOSING_ZONES_UNUSABLE
 };
 
-/* Reset clears both parts together. The bit operations use the second label directly. */
+/* Reset clears the counters and the packed flag word used by the bit operations. */
 typedef struct {
     int counters[RECORD_COUNTERS];
-    u32 bits;
+    u32 bits[1];
 } Ov002DuelRecords;
 extern Ov002DuelRecords gOv002_DuelRecordCounters;
-extern u32 gOv002_DuelRecordBits[1];
 int Ov002_GetDuelRecord(int id);
 void Ov002_SetDuelRecord(int id, int value);
 void Ov002_UpdateDuelRecordMax(int id, int value);
 void Ov002_AddToDuelRecord(int id, int amount);
+
+void Ov002_RecordDuelResult(int result, int reason);
 
 #endif /* GAME_OV002_RECORDS_H_ */

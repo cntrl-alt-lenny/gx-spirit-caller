@@ -1,10 +1,8 @@
+#include "game/card_ids.h"
 #include "../game/ov002_turn.h"
 #include "../game/ov002_card_tables.h"
-
-enum { DESTINY_HERO_DIAMOND_DUDE = 0x1a04 };
-
-extern int Ov002_SlotHasCurrentTurnEffectValue(int player, int slot, int effectId, int value);
-extern int Ov002_TriggerDestinyHeroDiamondDudeEffect(int player, int cardId, int copy);
+#include "../game/ov002_events.h"
+#include "../game/ov002_slot_effects.h"
 
 void Ov002_RunAreaAction(int player, int area, int cardId, int copy) {
     unsigned i;

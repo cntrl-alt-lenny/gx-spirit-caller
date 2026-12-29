@@ -3,20 +3,15 @@
 #include "game/ov002_records.h"
 #include "game/ov002_turn.h"
 #include "game/card_ids.h"
+#include "game/card_text.h"
+#include "game/ov002_counters.h"
+#include "game/ov002_queue_moves.h"
 
 /* Keep the byte address of the first deck card for the original indexed loads. */
-#define DECK_TOP(row) ((Ov002CardWord *)((char *)&DUEL + (row) + 0x260))
+#define DECK_TOP(row) (((Ov002Player *)((char *)&DUEL + (row)))->deck)
 
 extern Ov002CardWord gOv002_MovingCard;
 extern u32 gOv002_Duel_DeckCount[];
-extern int Card_IsMonster(int id);
-extern void Ov002_CopyCardWord(Ov002CardWord *dst, const Ov002CardWord *src);
-extern void Ov002_RemoveCardAt(int player, int kind, int extra);
-extern void Ov002_PlaceCardAt(int player, int area, int value, Ov002CardWord *card);
-extern void Ov002_AddToActiveCardCounters(int player, int cardId, int amount);
-extern void Ov002_SetActiveCardFlag5(int player, int cardId);
-extern void *Ov002_GetCardWord(int player, int area, int index);
-extern int Ov002_IsScreenCommandBusy(int screen);
 
 enum { REMOVE_ALL = 1, REMOVE_MONSTERS = 2, REMOVE_OWNER_ZERO = 4, REMOVE_OWNER_ONE = 8 };
 
@@ -69,6 +64,7 @@ void Ov002_CommandSendDeckTop(void) {
         }
         break;
     case 1:
+        /* Ov002Player.deckCount needs its own base here to preserve the indexed load. */
         if (*(u32 *)((char *)gOv002_Duel_DeckCount + playerOffset) == 0) {
             COMMAND_QUEUE.active = 0;
             return;

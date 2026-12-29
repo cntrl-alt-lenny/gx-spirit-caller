@@ -1,8 +1,7 @@
+#include "game/cell_animation.h"
 #include <nnsys/g2d_load.h>
 
 #include "game/library_objects.h"
-
-extern void NNS_G2dUnpackNCE(G2dCellBank *cellBank);
 
 /* Unpacks the cell bank of a loaded file and gives it out; 0 if the file has none. */
 int NNS_G2dGetUnpackedCellBank(void *file, G2dCellBank **cellBank) {

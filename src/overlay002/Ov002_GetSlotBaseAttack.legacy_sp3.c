@@ -1,6 +1,5 @@
 #include "game/ov002_core.h"
-
-extern void Ov002_ComputeBaseCardStats(int side, int slot, Ov002CardStats *out);
+#include "game/ov002_slot_stats.h"
 
 int Ov002_GetSlotBaseAttack(int player, int slot) {
     Ov002CardStats stats;

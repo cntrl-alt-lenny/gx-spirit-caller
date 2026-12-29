@@ -1,6 +1,5 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_CanActivateOncePerTurn(Ov002Effect *effect, Ov002Effect *unusedContext);
+#include "game/ov002_activation.h"
 
 /* Once per turn, when either player has a card in the deck. */
 int Ov002_CanActivateCardShuffle(Ov002Effect *effect, Ov002Effect *previous) {

@@ -1,3 +1,4 @@
+#include "game/wm_operations.h"
 #include "ov004_wifi.h"
 
 #define PACKET_PORT 13
@@ -8,7 +9,6 @@
 extern char gOv004_WhKeyShareFailedText[];
 
 struct WmDataSharing;
-extern int WM_StartDataSharing(struct WmDataSharing *info, u32 id, u32 mask, int stride, BOOL mode);
 
 /* Once packets can travel, start the exchange selected by the host. */
 void Ov004_HandleWhMpEvent(ExchangeNotice *notice) {

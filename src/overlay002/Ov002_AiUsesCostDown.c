@@ -1,13 +1,11 @@
 #include "game/ov002_ai_filter.h"
 #include "game/ov002_ai.h"
+#include "game/card_text.h"
+#include "game/ov002_ai_targets.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_field_counts.h"
 
-extern int Card_IsMonster(int id);
 extern int Card_IsSpecialSummonOnly(int card);
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_AiAcceptAnyCostDownDiscard(int player, int area, int index);
-extern int Ov002_AiPickDiscard(int player, Ov002AiFilter filter, int flag, int excludeFallback);
-extern int Ov002_GetHandCardLevel(int side, int copy);
-extern int Ov002_AiFindPreferredTribute(int player, int forSummon);
 
 int Ov002_AiUsesCostDown(Ov002Effect *effect) {
     int excluded;

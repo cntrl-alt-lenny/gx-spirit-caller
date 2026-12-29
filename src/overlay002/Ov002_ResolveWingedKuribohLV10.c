@@ -1,11 +1,8 @@
 #include "game/ov002_chain.h"
-
-extern int Ov002_GetSlotBaseAttack(int player, int slot);
-extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
-extern int Ov002_DealEffectDamage(Ov002Effect *effect, int side, int amount);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern int Ov002_GetFittingSlots(void *effect);
+#include "game/ov002_costs.h"
+#include "game/ov002_events.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_slot_stats.h"
 
 int Ov002_ResolveWingedKuribohLV10(Ov002Effect *effect) {
     int i, j;

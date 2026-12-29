@@ -1,3 +1,4 @@
+#include "../game/dwc_search.h"
 #include "../game/network_text.h"
 
 /* DwcMatch_PromoteWeightedServer: choose one of the consoles found and put it first in the list, by giving it the

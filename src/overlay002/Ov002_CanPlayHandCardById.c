@@ -1,8 +1,8 @@
 #include "game/ov002_areas.h"
 #include "game/ov002_duel.h"
 #include "game/ov002_effect.h"
+#include "game/ov002_selection.h"
 
-extern int Ov002_CanPlayHandOrSetCard(Ov002Effect *self, Ov002Effect *other);
 int Ov002_CanPlayHandCardById(int side, int slot, int id) {
     Ov002Effect card = {0};
     Ov002CardWord *flags;

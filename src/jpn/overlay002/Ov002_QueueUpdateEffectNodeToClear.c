@@ -1,8 +1,7 @@
 #include "game/ov002_command_ids.h"
 #include "game/types.h"
-
-extern int Ov002_FindSlotEffectIndexByValue(int side, int slot, int effectId, int value);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
+#include "../game/ov002_queue.h"
+#include "../game/ov002_slot_effects.h"
 
 /* Clears the key and the value of the first matching effect. The node stays in the chain. */
 void Ov002_QueueUpdateEffectNodeToClear(int player, int slot, int effectId, int value) {

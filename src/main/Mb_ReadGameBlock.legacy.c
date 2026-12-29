@@ -7,9 +7,6 @@
 
 typedef struct FSArchive Archive;
 
-extern struct FSArchive *FS_FindArchive(const char *name, int length);
-extern int FS_OpenFileDirect(FsFile *file, FSArchive *archive, int start, int end, int);
-
 int Mb_ReadGameBlock(MbTask *task) {
     MbCacheBlock *block = task->block;
     MbCache *cache = task->cache;

@@ -1,13 +1,9 @@
 #include "game/ov002_turn.h"
 #include "game/ov002_command.h"
 #include "game/ov002_result.h"
-
-extern int Ov002_IsPromptBusy(void);
-/* Opens prompt mode 11 once the result command has finished. */
-extern int Ov002_ShowResultPrompt(void);
-extern void Ov002_SendShortLinkMessage(int message, int first, int second, int third);
-extern void Ov002_QueueCommand(
-        unsigned short command, unsigned short a, unsigned short b, unsigned short c);
+#include "game/ov002_duel_link.h"
+#include "game/ov002_prompt.h"
+#include "game/ov002_queue.h"
 
 /* One step of the end of the duel: special win screens and the result, then the result prompt. In
  * a linked duel on a remote player's turn it only waits for the result. Returns 1 when done. */

@@ -1,4 +1,5 @@
-extern unsigned int gSndAlarmUseMask;
+#include "game/sequence_player.h"
+#include "game/sound_resources.h"
 
 int NNS_SndAllocAlarm(void) {
     int i;

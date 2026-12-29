@@ -1,6 +1,12 @@
 #include "../game/ov002_field.h"
 #include "game/ov002_command_ids.h"
 #include "game/ov002_decision_cards.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_slot_stats.h"
 
 #define EVENT_SENT_FROM_DECK 0x1c
 /* That event in bits 25 to 30, category 2 (off the field) and the grave as the place. */
@@ -18,17 +24,6 @@ typedef struct {
 } SentEvent;
 
 extern unsigned int Card_GetType(int id);
-extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
-extern int Ov002_GetRemoveInsteadMask(void);
-extern int Ov002_GoesToGrave(int copy);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
-extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
-extern void Ov002_RecordEvent(int event, u32 details);
 
 /* Record a departure for each card, including those removed instead of reaching the Graveyard. */
 void Ov002_QueueSendDeckTop(int player, int count, int opposingEffect, int flags) {
@@ -70,7 +65,7 @@ void Ov002_QueueSendDeckTop(int player, int count, int opposingEffect, int flags
                     Ov002_AddPlayerEffect(card->player, (u16)card->id, 1, (u16)(card->player +
                             (card->index << 1)));
                     break;
-                case 0x106d:
+                case PENGUIN_KNIGHT:
                 case DESPAIR_FROM_THE_DARK:
                 case 0x1655:
                     if (!opposingEffect) {

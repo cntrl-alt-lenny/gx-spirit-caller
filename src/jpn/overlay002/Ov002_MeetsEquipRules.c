@@ -1,34 +1,17 @@
+#include "game/ov002_decision_cards.h"
+#include "game/ov002_effect_cards.h"
 #include "../game/ov002_battle.h"
 #include "../game/ov002_chain.h"
-#include "game/ov002_decision_cards.h"
+#include "../game/card_data.h"
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_slot_stats.h"
 
-/* Named as in ov002_effect_cards.h, which clashes with ov002_decision_cards.h. */
-enum {
-    DARK_MAGICIAN = 0xfc9,
-    MAGICAL_LABYRINTH = 0x1232,
-    GRADIUS = 0x1414,
-    WHITE_MAGICIAN_PIKERU = 0x1757,
-    EBON_MAGICIAN_CURRAN = 0x191d,
-    CYCLONE_BOOMERANG = 0x19b0,
-    SYMBOL_OF_HERITAGE = 0x19d7
-};
 enum { FRAME_RITUAL = 2, FRAME_FUSION = 3 };
 
-extern int Card_GetFrame(int id);
 extern int Card_HasSameName(int first, int second);
 extern int Card_IsNinja(int id);
 extern int Card_IsDestinyHero(int id);
 extern int Card_IsAncientGear(int id);
-extern int Ov002_CountSlotLinksById(int player, int slot, int sourceId);
-extern int Ov002_IsNormalMonsterInSlot(int player, int slot);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_SlotMatchesCardId(int player, int slot, int cardId);
-extern int Ov002_CanChangeControl(int player, int slot, int cardId);
-extern int Ov002_GetSlotAttack(int player, int slot);
-extern int Ov002_GetSlotLevel(int player, int slot);
-extern int Ov002_GetSlotTypeExceptSerial(int player, int slot, int exclude);
-extern int Ov002_SlotHasAttribute(int player, int slot, int attribute);
-extern int Ov002_CanAttachUnionToSlot(Ov002Effect *self, int player, int slot);
 
 /* 1: the card may be chosen for the equip card. -1: it may not be chosen, but an equip card that
  * is already on it stays. 0: neither. */
@@ -77,38 +60,38 @@ int Ov002_MeetsEquipRules(Ov002Effect *self, int player, int slot) {
             return -1;
         }
         return Ov002_CountSlotLinksById(player, slot, COCOON_OF_EVOLUTION) != 0 ? -1 : 1;
-    case 0x10e3:
+    case CYBER_SHIELD:
         if (Card_HasSameName(cardId, HARPIE_LADY) != 0 || cardId == HARPIE_LADY_SISTERS) {
             return 1;
         }
         return 0;
     case MAGICAL_LABYRINTH:
-        return cardId == 0x1114;
-    case 0x12d3:
-        return cardId == 0x1296;
-    case 0x1467:
+        return cardId == LABYRINTH_WALL;
+    case AMPLIFIER:
+        return cardId == JINZO;
+    case DARK_MAGICIAN_S_TOME_OF_BLACK_MAGIC:
         switch (cardId) {
         case DARK_MAGICIAN:
         case DARK_MAGICIAN_GIRL:
-        case 0x142d:
+        case DARK_MAGICIAN_142D:
             return 1;
         default:
             return 0;
         }
-    case 0x1496:
+    case CYCLON_LASER:
         return cardId == GRADIUS;
     case HEART_OF_CLEAR_WATER:
         if (self->category == 1) {
             return Ov002_GetSlotAttack(player, slot) < 1300;
         }
         return 1;
-    case 0x159e:
+    case BUSTER_RANCHER:
         return Ov002_GetSlotAttack(player, slot) <= 1000;
-    case 0x16cc:
+    case FUHMA_SHURIKEN:
         return Card_IsNinja(cardId);
-    case 0x1759:
+    case OPTI_CAMOUFLAGE_ARMOR:
         return Ov002_GetSlotLevel(player, slot) == 1;
-    case 0x17a0:
+    case SWORD_OF_THE_SOUL_EATER:
         if (self->player != player) {
             return 0;
         }
@@ -116,12 +99,12 @@ int Ov002_MeetsEquipRules(Ov002Effect *self, int player, int slot) {
             return 0;
         }
         return Ov002_GetSlotLevel(player, slot) <= 3;
-    case 0x17fa:
+    case FUSION_WEAPON:
         if (Ov002_GetSlotLevel(player, slot) > 6) {
             return 0;
         }
         return Card_GetFrame(printedId) == FRAME_FUSION;
-    case 0x17fb:
+    case RITUAL_WEAPON:
         if (Ov002_GetSlotLevel(player, slot) > 6) {
             return 0;
         }
@@ -144,7 +127,7 @@ int Ov002_MeetsEquipRules(Ov002Effect *self, int player, int slot) {
             }
         }
         return 0;
-    case 0x1989:
+    case BUBBLE_BLASTER:
         return Ov002_SlotMatchesCardId(player, slot, ELEMENTAL_HERO_BUBBLEMAN);
     case CYCLONE_BOOMERANG:
         return cardId == ELEMENTAL_HERO_WILDHEART;
@@ -163,7 +146,7 @@ int Ov002_MeetsEquipRules(Ov002Effect *self, int player, int slot) {
         return self->player != player ? -1 : 1;
     case CYCLONE_BLADE:
         return Card_IsDestinyHero(cardId);
-    case 0x1aba:
+    case ANCIENT_GEAR_TANK:
     case ANCIENT_GEAR_FIST:
         return Card_IsAncientGear(cardId);
     case LIGHT_LASER:
@@ -172,11 +155,11 @@ int Ov002_MeetsEquipRules(Ov002Effect *self, int player, int slot) {
         }
         return Ov002_SlotHasAttribute(player, slot, ATTR_LIGHT);
     /* The union monsters. Most may not be chosen for card 0x15d8, but stay on it. */
-    case 0x15b0:
+    case Y_DRAGON_HEAD:
         if (Ov002_CanAttachUnionToSlot(self, player, slot) == 0) {
             return 0;
         }
-        if (cardId != 0x1580) {
+        if (cardId != X_HEAD_CANNON) {
             return -(cardId == 0x15d8);
         }
         return self->player != player ? -1 : 1;
@@ -184,7 +167,7 @@ int Ov002_MeetsEquipRules(Ov002Effect *self, int player, int slot) {
         if (Ov002_CanAttachUnionToSlot(self, player, slot) == 0) {
             return 0;
         }
-        if (cardId != 0x1580 && cardId != 0x15b0) {
+        if (cardId != X_HEAD_CANNON && cardId != Y_DRAGON_HEAD) {
             return -(cardId == 0x15d8);
         }
         return self->player != player ? -1 : 1;
@@ -313,7 +296,7 @@ int Ov002_MeetsEquipRules(Ov002Effect *self, int player, int slot) {
         return type == 15;
     case BOOK_OF_SECRET_ARTS:
         return type == 18;
-    case 0x10e1:
+    case DRAGON_TREASURE:
         return type == 1;
     case FOLLOW_WIND:
         return type == 16;
@@ -325,7 +308,7 @@ int Ov002_MeetsEquipRules(Ov002Effect *self, int player, int slot) {
         return type == 2;
     case BEAST_FANGS:
         return type == 11;
-    case 0x10d5:
+    case DARK_ENERGY:
         return type == 3;
     case GERM_INFECTION:
     case PARALYZING_POTION:

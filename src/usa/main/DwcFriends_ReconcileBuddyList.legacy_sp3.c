@@ -2,22 +2,13 @@
  * mark the saved friends that are in the list, and delete from it who is not saved. Then ask each
  * saved friend who is not in the list to be one; a friend of whom only the login ID is known must
  * be searched for first, and DwcFriends_HandleSearchResults goes on from there. */
+#include "../game/buddy_profiles.h"
+#include "../game/dwc_friends.h"
+#include "../game/dwc_login.h"
 #include "../game/dwc_session.h"
 #include <nitro/dwc_friend.h>
 
-extern void *DwcLogin_GetUserData(void);
-extern void DwcFriends_HandleSearchResults(GpConnection **gp, GpProfileSearchReply *reply,
-                                           void *arg);
-extern int DwcFriends_CheckBuddyResult(int result);
-extern int DwcFriends_RequestBuddy(int profileId);
-extern int DwcFriends_RemoveDuplicate(DwcRecord *friends, int friendIndex, int profileId);
-extern int DwcFriends_GetFriendProfileId(int friendIndex);
-extern void DWC_LoginIdToUserName(DwcUserData *userData, DwcRecord *loginId, char *out);
-extern int DWC_GetGsProfileId(DwcUserData *userData, DwcRecord *friendRecord);
-extern int Gp_DeleteBuddy(GpConnection **gp, int profileId);
-extern int Gp_GetBuddyIndex(GpConnection **gp, int profileId, int *index);
 extern int Gp_GetBuddyStatus(GpConnection **gp, int index, GpBuddyStatus *status);
-extern int Gp_GetBuddyCount(GpConnection **gp, int *buddyCount);
 
 void DwcFriends_ReconcileBuddyList(DwcRecord *friends, int friendCount) {
     int buddyCount;

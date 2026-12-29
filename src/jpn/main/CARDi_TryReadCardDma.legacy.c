@@ -1,15 +1,13 @@
+#include "../game/system_start.h"
 #include "../game/rom_header.h"
 
 #include <nitro/os_irq.h>
 
 extern void DC_WaitWriteBufferEmpty(void);
-extern unsigned int OS_GetDTCMAddress(void);
 extern void IC_InvalidateRange(unsigned int addr, unsigned int len);
 extern void DC_StoreRange(unsigned int addr, unsigned int len);
 extern void DC_InvalidateRange(unsigned int addr, unsigned int len);
 typedef void (*IrqCallback)(int);
-extern void CARDi_SetCardDma(void);
-extern void CARDi_OnReadCard(void);
 extern char File_ReadRomLocked[];
 
 #include "../game/card_service.h"

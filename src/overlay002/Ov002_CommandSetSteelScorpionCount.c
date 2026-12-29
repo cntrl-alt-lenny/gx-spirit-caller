@@ -1,12 +1,10 @@
 #include "game/ov002_command.h"
 #include "game/ov002_screen.h"
 #include "game/card_ids.h"
+#include "game/ov002_effects.h"
+#include "game/ov002_slot_effects.h"
 
-extern int Ov002_GetLowestSteelScorpionValue(int player, int slot);
-extern void Ov002_RemoveEffectsById(int index, int effectId, int removeAll);
-extern void Ov002_AppendSlotEffect(int player, int slot, int kindAndParameter, int pair, int value);
 #include "game/ov002_screen_command.h"
-extern int Ov002_IsScreenCommandBusy(int screen);
 
 /* A is the slot and B the new count; a lower count already on the monster is kept. Battles queue 5
  * (attackers 0x112f, 0x1135) or 3 (attacked Steel Scorpion); the End Phase queues one less. */

@@ -1,6 +1,5 @@
+#include "../game/script_views.h"
 #include "../game/script_objects.h"
-
-extern int Script_FreeCameraMotions(ScriptCamera *);
 
 int Script_ReleaseCamera(ScriptCamera *camera) {
     if (camera->state.pc == 0) {

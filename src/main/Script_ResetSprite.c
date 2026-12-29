@@ -1,6 +1,5 @@
+#include "game/script_layers.h"
 #include "game/script_objects.h"
-
-extern int Script_QueueSpriteLoad(ScriptSprite *sprite);
 
 int Script_ResetSprite(ScriptSprite *sprite, ScriptSpriteData *data) {
     ScriptObjectState save = sprite->state;

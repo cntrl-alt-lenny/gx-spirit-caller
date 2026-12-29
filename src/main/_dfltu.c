@@ -5,11 +5,11 @@ asm double _dfltu(unsigned int x) {
     bxeq lr
     mov r3, #0x400
     add r3, r3, #0x1e
-    bmi norm_done
+    bmi packDouble
     clz ip, r0
     movs r0, r0, lsl ip
     sub r3, r3, ip
-norm_done:
+packDouble:
     mov r1, r0
     mov r0, r1, lsl #0x15
     add r1, r1, r1

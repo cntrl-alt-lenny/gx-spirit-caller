@@ -1,7 +1,7 @@
 #include "game/ov002_effect_steps.h"
+#include "game/ov002_resolve_moves.h"
 
 /* The previous link is passed on, but Ov002_ResolveDrawCards ignores it. */
-extern int Ov002_ResolveDrawCards(Ov002Effect *effect, Ov002Effect *unusedPrevious);
 
 int Ov002_ResolveDrawAfterActivationRecheck(Ov002Effect *effect, Ov002Effect *previous) {
     Ov002CardWord *entry = &DUEL.players[effect->player & 1].slots[effect->slot].card;

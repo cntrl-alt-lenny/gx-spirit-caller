@@ -1,14 +1,12 @@
+#include "game/alarm_ops.h"
+#include "game/system_start.h"
+#include "game/wireless_scan.h"
 #include <nitro/os_irq.h>
 #include <nitro/os_time.h>
 #include "game/library_objects.h"
 
-extern void WcmInitOption(void);
 extern void WCMi_InitCpsif(void);
-extern unsigned int Os_IsTickInitialised(void);
-extern unsigned int OS_IsAlarmAvailable(void);
-extern void OS_InitAlarm(void);
 struct Alarm;
-extern void OS_CreateAlarm(struct Alarm *alarm);
 extern WcmWork *gWcmWork;
 
 /* Takes over the work area. 0 on success, 6 for a small buffer, 1 when already initialised or the

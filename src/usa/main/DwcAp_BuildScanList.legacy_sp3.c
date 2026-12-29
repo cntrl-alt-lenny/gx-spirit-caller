@@ -1,11 +1,7 @@
+#include "../game/dwc_ap.h"
+#include "../game/dwc_ap_scan.h"
 #include <nitro/mi.h>
 #include "../game/dwc_session.h"
-
-extern void *DwcAp_GetWorkBlock(int sel);
-extern unsigned char DwcAp_BuildSavedAndFreeSpotList(DwcApWork *work);
-extern unsigned char DwcAp_UpdateReadyFlagsAndCountUnready(DwcApWork *work);
-extern unsigned char DwcAp_FindFirstUntried(void *a);
-extern int DwcAp_BuildNetworkNameList(DwcApWork *work);
 
 /* Makes the list of networks to try: 0 the saved ones and free spots, 1 starts again on the
  * found ones that have something left to try, 2 network names. Returns candidateCount. */

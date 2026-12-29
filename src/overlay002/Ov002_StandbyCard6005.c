@@ -1,9 +1,9 @@
 #include "game/ov002_turn.h"
 #include "game/ov002_battle.h"
 #include "game/ov002_chain.h"
-
-extern int Ov002_IsCardEffectNegated(Ov002Effect *self);
-extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
+#include "game/ov002_events.h"
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_tables.h"
 
 int Ov002_StandbyCard6005(u32 turnPlayer) {
     u32 index;

@@ -1,25 +1,17 @@
-#include "game/ov002_ai_cards.h"
-#include "../game/ov002_chain.h"
 #include "game/ov002_decision_cards.h"
+#include "game/ov002_effect_cards.h"
+#include "../game/ov002_chain.h"
 #include "../game/ov002_effects.h"
+#include "../game/card_data.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_slot_stats.h"
 
-/* MYSTIC_BOX is in ov002_effect_cards.h, which cannot be included beside ov002_ai_cards.h. */
 enum {
-    MYSTIC_BOX = 0x1430,
-    ROYAL_COMMAND = 0x148e,
-    OWNERS_SEAL = 0x1857,
-    SHIENS_SPY = 0x1925
+    OWNERS_SEAL = 0x1857
 };
 
-extern int Ov002_GetSlotCardId(int player, int slot);
 extern u32 Card_GetType(int id);
-extern u32 Card_GetAttribute(int id);
 extern int Card_GetFlipKind(int id);
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_CountActiveCardsExceptSides(int cardId, int player, int immunity);
-extern int Ov002_GetSpellImmunityMask(int player, int slot);
-extern int Ov002_IsUnaffectedByTrap(int player, int slot, int opposingEffect);
-extern int Ov002_SlotHasAttribute(int player, int slot, int attribute);
 
 /* Who should control the card in a slot: its owner, or the other player with slot flag 0 set,
  * unless an effect on the slot names a player; the last one counts.
@@ -37,8 +29,9 @@ int Ov002_GetSlotController(int player, int slot, int keptOnly) {
     if (Ov002_CountActiveCardsExceptSides(0x1632, player, immunity)) {
         return controller;
     }
-    controller ^= *(u32 *)(gOv002_Duel_SlotFlags + playerOffset + slotOffset) & 1;
-    index = *(u16 *)(gOv002_SlotEffectChains + playerOffset + slotOffset);
+    /* Keep the byte offset for flags and chain to match the indexed load. */
+    controller ^= FLAGS(playerOffset, slot) & 1;
+    index = CHAIN(playerOffset, slot);
     while (index) {
         node = &gOv002_Duel_EffectNodes[index];
         effectId = node->effectId;
@@ -60,8 +53,8 @@ int Ov002_GetSlotController(int player, int slot, int keptOnly) {
             switch (effectId) {
             case 0x11cf:
             case 0x1227:
-            case 0x12c3:
-            case 0x12d1:
+            case BRAIN_CONTROL:
+            case MIND_CONTROL:
             case MAGICAL_ARM_SHIELD:
             case CHANGE_OF_HEART:
             case SNATCH_STEAL:
@@ -95,7 +88,7 @@ int Ov002_GetSlotController(int player, int slot, int keptOnly) {
             case OWNERS_SEAL:
                 controller = baseController;
                 break;
-            case SHIENS_SPY:
+            case SHIEN_S_SPY:
                 controller = 1 - (node->value & 1);
                 break;
             }

@@ -1,14 +1,14 @@
 #include "game/ov002_effects.h"
+#include "game/ov002_display_commands.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_recheck.h"
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_slot_stats.h"
 
-extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
-extern int Ov002_CountEnabledSlotLinksById(int player, int slot, int sourceId);
-extern int Ov002_CountOtherFaceUpMonstersWithSameId(int player, int slot);
 extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effectKey,
         int kindAndParameter,
         unsigned short value);
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern unsigned int Ov002_DestroySlotsByCardId(int a, int b, int c);
-extern void Ov002_QueueShowActiveCardEffects(int player, int cardId);
 
 int Ov002_ApplyDuplicateRule1343(void) {
     int pass, slot;

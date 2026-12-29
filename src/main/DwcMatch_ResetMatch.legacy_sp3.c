@@ -102,7 +102,7 @@ void DwcMatch_ResetMatch(int mode) {
     DWC_MATCH->maxMembers = 0;
     DWC_MATCH->unk18 = 0;
     DWC_MATCH->subjectProfileId = 0;
-    DWC_MATCH->unk1a6 = 0;
+    DWC_MATCH->relaxFriendChecks = 0;
     DWC_MATCH->closeRequested = 0;
     DWC_MATCH->pingRetries = 0;
     {

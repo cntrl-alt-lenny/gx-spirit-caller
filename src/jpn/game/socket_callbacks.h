@@ -7,5 +7,6 @@ extern AllocFn gSocAlloc;
 extern FreeFn gSocFree;
 typedef void (*fn_02074720_t)(void *q);
 extern fn_02074720_t gCpsFree;
+extern void (*gCpsNotify)(void);
 
 #endif

@@ -1,8 +1,6 @@
 #include "../game/ov002_command.h"
+#include "../game/ov002_effects.h"
 
-extern void Ov002_RemoveLinksBySource(int index, u16 source, int removeAll);
-extern void Ov002_RemoveEffectsById(int index, int effectId, int removeAll);
-extern void Ov002_RemoveEffectsByKindAndPair(int index, int pair, int kind, int removeAll);
 #include "../game/ov002_screen_command.h"
 
 void Ov002_CommandRemoveSlotEffect(void) {

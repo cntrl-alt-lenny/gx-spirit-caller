@@ -1,7 +1,6 @@
 #include "../game/ov002_turn.h"
-
-extern int Ov002_AiChooseAttributes(int player, int effectId, int options);
-extern void Ov002_AskForAttribute(int text, u32 low, u32 high);
+#include "../game/ov002_ai.h"
+#include "../game/ov002_prompt.h"
 
 int Ov002_RunAttributeRequest(int player, int effectId, int options) {
     u16 packed = options;

@@ -1,3 +1,4 @@
+#include "game/dwc_friends.h"
 #include "game/dwc_session.h"
 
 void DwcFriends_NotifyFriendChange(int index) {

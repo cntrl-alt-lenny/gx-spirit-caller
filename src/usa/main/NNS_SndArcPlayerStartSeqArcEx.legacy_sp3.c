@@ -1,11 +1,13 @@
+#include "../game/sequence_player.h"
+#include "../game/sound_files.h"
 #include <nnsys/snd_arc.h>
 
-#include "../game/library_objects.h"
+/*
+ * NNS_SndArcGetSeqArcInfo  starts with the file number
+ * NNSi_SndSeqArcGetSeqInfo  a SndSeqArcSeqInfo, or 0
+ */
 
-extern void *NNS_SndArcGetSeqArcInfo(int idx); /* starts with the file number */
-extern void *NNSi_SndSeqArcGetSeqInfo(void *seqArc, int index); /* a SndSeqArcSeqInfo, or 0 */
-extern int StartSeqArc(SndHandle *handle, int playerGroup, int bankNo, int priority,
-    SndSeqArcSeqInfo *info, SndSeqFile *seqArc, int seqArcNo, int index);
+#include "../game/library_objects.h"
 
 /* Like NNS_SndArcPlayerStartSeqArc; a negative player group, bank or priority takes the
  * sequence's own. */

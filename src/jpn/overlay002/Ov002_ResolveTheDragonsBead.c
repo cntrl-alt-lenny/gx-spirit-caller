@@ -1,7 +1,6 @@
 #include "../game/ov002_chain.h"
-
-extern void Ov002_DisableSlotCopyAndShowNegation(int player, int area, int copy);
-extern int Ov002_DestroySlot(Ov002Effect *effect, int player, int slot);
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_resolve.h"
 
 /* Does nothing while targets[2] is 0. */
 int Ov002_ResolveTheDragonsBead(Ov002Effect *effect, Ov002Effect *previous) {

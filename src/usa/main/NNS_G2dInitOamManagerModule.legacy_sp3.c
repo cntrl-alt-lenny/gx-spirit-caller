@@ -1,3 +1,4 @@
+#include <nnsys/g2d.h>
 #include <nitro/mi.h>
 
 extern char gNNS_G2dOamManagerBuffers[];

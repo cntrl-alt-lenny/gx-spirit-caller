@@ -1,9 +1,8 @@
 #include "game/ov002_ai.h"
+#include "game/ov002_prediction.h"
 
-extern int Ov002_AiGetCardPositionPreference(int player, int id, int faceUp, int specialSummon);
 extern int Card_GetAttack(int id);
 extern int Card_GetDefence(int id);
-extern int Ov002_AiWeighBattlePosition(int player, int attack, int defense);
 
 int Ov002_AiChooseHandMonsterPosition(int player, int cardId, int faceUp, int defaultPosition) {
     int position = Ov002_AiGetCardPositionPreference(player, cardId, faceUp, 0);

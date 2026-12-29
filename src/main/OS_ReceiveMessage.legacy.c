@@ -8,10 +8,11 @@
 
 #include <nitro/os_message.h>
 
-extern void OS_SleepThread(void *threadQueue);
-extern void OS_WakeupThread(OSThreadQueue *q);
+#include <nitro/os_sync.h>
 
-int OS_ReceiveMessage(OSMessageQueue *q, void **out, int flags) {
+int OS_ReceiveMessage(void *storage, void *message, int flags) {
+    OSMessageQueue *q = storage;
+    void **out = message;
     int saved = OS_DisableIrq();
 
     if (q->used == 0) {

@@ -1,6 +1,7 @@
-/* Name comparison used by the linked-card table. */
-extern int Card_HasSameName(int first, int second);
+#include "game/ov002_effect_cards.h"
+#include "../game/card_properties.h"
+#include "../game/card_tests.h"
 
 int Card_MatchesDarkMagician(int card) {
-    return Card_HasSameName(0xfc9, card);
+    return Card_HasSameName(DARK_MAGICIAN, card);
 }

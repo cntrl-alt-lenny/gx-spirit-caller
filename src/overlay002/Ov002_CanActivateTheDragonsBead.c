@@ -1,7 +1,7 @@
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_battle.h"
+#include "game/ov002_activation.h"
 
-extern int Ov002_CanActivateWithDiscardCost(Ov002Effect *effect, Ov002Effect *unusedContext);
 extern int IsValue12D3Or147E(int card);
 extern unsigned int Card_GetType(int id);
 

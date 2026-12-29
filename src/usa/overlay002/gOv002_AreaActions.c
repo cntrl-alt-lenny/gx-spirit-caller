@@ -2,12 +2,12 @@
  * Special Summon or an effect. Ov002_ListCardsForAvailableAreaActions offers them,
  * Ov002_RunAreaAction looks one up. */
 #include "../game/ov002_card_tables.h"
+#include "../game/ov002_events.h"
 
 extern CardFunction Ov002_CanActivateAreaEffectById;
 extern CardFunction Ov002_CanActivateGraveEffectById;
 extern CardFunction Ov002_CanSummonFromDeckById;
 extern CardFunction Ov002_CanSummonFromExtraDeckById;
-extern CardFunction Ov002_TriggerAreaEffectById;
 extern CardFunction Ov002_TriggerGraveEffectByCopy;
 extern CardFunction Ov002_StartDeckSummon;
 extern CardFunction Ov002_StartExtraDeckSummon;

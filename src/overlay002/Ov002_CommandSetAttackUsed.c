@@ -1,17 +1,15 @@
 #include "game/ov002_command.h"
 #include "game/card_ids.h"
+#include "game/ov002_attack.h"
+#include "game/ov002_effects.h"
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_slot_stats.h"
 
 struct State {
     u16 flags, slot, active, cleanup;
     char pad[2052];
     int pending;
 };
-
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern void Ov002_RecordSlotAttack(int player, int slot);
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern void Ov002_AppendSlotEffect(int player, int slot, int kindAndParameter, int pair, int value);
-extern void Ov002_ClearBattleEffects(void);
 
 void Ov002_CommandSetAttackUsed(void) {
     int player, slot, used, cleanup, cardId;

@@ -1,11 +1,4 @@
-/* game/ov002_duel.h: the state of the running duel, gOv002_Duel.
- *
- * It is one object: Ov002_ResetDuelState clears all 0x1dc0 bytes of it with one call. Each player's part
- * is 0x868 bytes.
- *
- * Proven: the sizes, and the offset and width of every named member (each is read or written there by
- * matched code). docs/batches/duel-header.md says what the names from 0x10d0 on rest on.
- * "unk" and "pad" members are not understood. */
+/* Ov002_ResetDuelState clears the whole duel state starting at the first player. */
 #ifndef GAME_OV002_DUEL_H_
 #define GAME_OV002_DUEL_H_
 
@@ -13,6 +6,7 @@
 #include "ov002_ai_filter.h"
 
 #include "ov002_card_word.h"
+#include "deck_cards.h"
 
 /* The older field names remain aliases for files that still use them. */
 typedef struct Ov002Slot {
@@ -147,12 +141,31 @@ typedef struct {
     u16 replyValues[8];             /* 0x1db0: the answer; meaning depends on requestKind */
 } Ov002Duel;                        /* 0x1dc0 bytes */
 
-#ifdef OV002_CORE_H
-/* ov002_core.h came first and has declared the object as char[]. Better the other way round: through this
- * cast the compiler works out some addresses in another way, so the bytes can differ. */
-#define gOv002_Duel (*(Ov002Duel *)&gOv002_Duel)
-#else
 extern Ov002Duel gOv002_Duel;
-#endif
+
+void Ov002_ClearDuelBytes(void *dst, int size);
+unsigned int Ov002_CountSetBits(unsigned int bits);
+int Ov002_DecideDuelWinner(void);
+void Ov002_EndDuelWithPlayerLoss(int loser);
+unsigned short Ov002_GetSpiritCardId(int spiritIndex);
+int Ov002_InitDuel(void);
+int Ov002_InitKind1Duel(void);
+void Ov002_InitPlayerDecks(int player, DeckCards *lists);
+int Ov002_InitPuzzleDuel(char *script);
+/* Keep the full card ID here to avoid an extra narrowing step in the screen command. */
+int Ov002_IsCurrentSpiritCard(int cardId);
+void Ov002_LoadPuzzleDuel(char *script, ...);
+void Ov002_MarkDuelTimeUp(void);
+int Ov002_NextDuelRandom15(void);
+int Ov002_ParsePuzzleLine(char *line);
+unsigned int Ov002_Random(unsigned int upperBound);
+int Ov002_ReadPuzzleLine(char *line, int capacity, char **script);
+void Ov002_ResetDuelState(void);
+void Ov002_SetActiveCardFlag5(int player, int cardId);
+void Ov002_SetDuelFlag(int bit, int set);
+void Ov002_SetPlayerFlag(int player, int bit, int enabled);
+int Ov002_SkipInitialDuelStep(void);
+void Ov002_UpdateDuelTimers(void);
+void Ov002_WriteSlotFlag(int player, int slot, int bit, int enabled);
 
 #endif /* GAME_OV002_DUEL_H_ */

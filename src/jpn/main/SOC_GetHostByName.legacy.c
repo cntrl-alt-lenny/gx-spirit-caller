@@ -1,13 +1,12 @@
+#include "../game/runtime_string.h"
+#include "../game/sockets.h"
 #include <nitro/mi.h>
 
 #include "../game/datagrams.h"
 
 extern char gSocHostEntryName[];
-extern HostEntry gSocHostEntry;
 extern unsigned int *gSocHostAddressList[2];
 extern unsigned int gSocHostAddress;
-extern unsigned int SOCL_Resolve(char *name);
-extern int STD_CopyLString(char *dst, const char *src, int size);
 
 HostEntry *SOC_GetHostByName(char *name) {
     unsigned int addr = SOCL_Resolve(name);

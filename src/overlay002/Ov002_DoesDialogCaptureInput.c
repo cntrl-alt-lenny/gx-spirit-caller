@@ -10,8 +10,6 @@ typedef struct {
 } InputState;
 extern StateA gOv002_DuelScene;
 extern InputState gKeys;
-extern int Ov002_IsDialogBlocking(Ov002Dialog *dialog);
-extern int Ov002_HitTestDialog(Ov002Dialog *dialog, int currentPoint);
 extern unsigned int Touch_IsReleased(void);
 extern unsigned int Touch_IsHeld(void);
 

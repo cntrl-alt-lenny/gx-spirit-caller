@@ -1,12 +1,8 @@
+#include "../game/sequence_player.h"
+#include "../game/sound_files.h"
 #include <nitro/fs.h>
 
 #include "../game/library_objects.h"
-
-extern void *NNS_SndHeapAlloc(SndHeap *heap, int size, SndHeapDisposeCallback dispose,
-        int disposeArg1, int disposeArg2);
-extern void SymbolDisposeCallback(void *memory, int size, int arc, int unused);
-extern void FatDisposeCallback(void *memory, int size, int arc, int unused);
-extern void InfoDisposeCallback(void *memory, int size, int arc, int unused);
 
 int NNS_SndArcSetup(SndArc *o, SndHeap *ctx, int flag) {
     int n;

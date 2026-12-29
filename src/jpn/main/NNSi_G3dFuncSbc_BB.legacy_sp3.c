@@ -1,6 +1,6 @@
-#include "../game/geometry_commands.h"
-
-#include "../game/display_tables.h"
+#include "../game/model_commands.h"
+#include "../game/model_matrices.h"
+#include "../game/billboard_commands.h"
 
 #include <nitro/g3.h>
 #include <nitro/mi.h>
@@ -22,8 +22,6 @@ struct M44 {
 struct Mtx43;
 struct Mtx44;
 extern G3dGlobal gG3dGlobal;
-extern int gNNS_G3dGlb_CameraMtx;
-extern int gG3dBillboardPosition[3], gG3dBillboardScale[3];
 extern struct Mtx43 *G3d_GetInverseModelViewMatrix(void);
 extern struct Mtx43 *G3d_GetModelViewMatrix(void);
 struct MtxFx43;
@@ -35,8 +33,8 @@ extern int VEC_Mag(Vec3 *v);
 /* Extract the translation and axis lengths before applying the billboard rotation. */
 void NNSi_G3dFuncSbc_BB(G3dRenderState *ctx, int mode) {
     int commandSize = 2;
-    int *pos = gG3dBillboardPosition;
-    int *scale = gG3dBillboardScale;
+    int *pos = gG3dBillboardCommands.position;
+    int *scale = gG3dBillboardCommands.scale;
     int stage, handled;
     int restoreSlot, storeSlot;
     struct M44 matrix, modelView, camera;
@@ -93,16 +91,16 @@ void NNSi_G3dFuncSbc_BB(G3dRenderState *ctx, int mode) {
         scale[2] = VEC_Mag(&matrix.rows[2].axis);
         if (gG3dGlobal.flags & 1) {
             *(volatile u32 *)GX_FIFO_ADDRESS = 0x171012;
-            MIi_CpuSend32(gG3dBillboardCommands_PopAndMode, (void *)GX_FIFO_ADDRESS, 8);
+            MIi_CpuSend32(gG3dBillboardCommands.popAndMode, (void *)GX_FIFO_ADDRESS, 8);
             MIi_CpuSend32(G3d_GetInverseModelViewMatrix(), (void *)GX_FIFO_ADDRESS, 0x30);
             *(volatile u32 *)GX_FIFO_ADDRESS = 0x1b19;
-            MIi_CpuSend32(gG3dBillboardRotation, (void *)GX_FIFO_ADDRESS, 0x3c);
+            MIi_CpuSend32(gG3dBillboardCommands.rotation, (void *)GX_FIFO_ADDRESS, 0x3c);
         } else if (gG3dGlobal.flags & 2) {
             *(volatile u32 *)GX_FIFO_ADDRESS = 0x171012;
-            MIi_CpuSend32(gG3dBillboardCommands_PopAndMode, (void *)GX_FIFO_ADDRESS, 8);
+            MIi_CpuSend32(gG3dBillboardCommands.popAndMode, (void *)GX_FIFO_ADDRESS, 8);
             MIi_CpuSend32(NNS_G3dGlbGetInvV(), (void *)GX_FIFO_ADDRESS, 0x30);
             *(volatile u32 *)GX_FIFO_ADDRESS = 0x1b19;
-            MIi_CpuSend32(gG3dBillboardRotation, (void *)GX_FIFO_ADDRESS, 0x3c);
+            MIi_CpuSend32(gG3dBillboardCommands.rotation, (void *)GX_FIFO_ADDRESS, 0x3c);
         } else {
             MIi_CpuSend32(&gG3dBillboardCommands, (void *)GX_FIFO_ADDRESS, 0x48);
         }

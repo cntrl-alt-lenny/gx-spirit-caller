@@ -1,7 +1,9 @@
-#include "ov008_core.h"
-extern int Ov008_CountBits(unsigned x);
-int Ov008_GetOrderedCount(int idx) {
-    int a = Ov008_CountBits(*(unsigned *)(data_ov008_021b2680 + idx * 52));
-    int b = Ov008_CountBits(*(unsigned *)(data_ov008_021b2684 + idx * 52));
-    return a + b;
+#include "../game/ov008_core.h"
+
+/* How many copies of a pack the player has ordered. */
+int Ov008_GetOrderedCount(int row) {
+    int low = Ov008_CountBits(gOv008_Shop.packs[row].ordered[0]);
+    int high = Ov008_CountBits(gOv008_Shop.packs[row].ordered[1]);
+
+    return low + high;
 }

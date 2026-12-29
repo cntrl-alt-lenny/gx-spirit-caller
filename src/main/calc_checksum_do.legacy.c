@@ -1,5 +1,7 @@
 /* calc_checksum_do: Internet checksum accumulation over p[0..n) onto sum,
  * folded to 16 bits; odd-aligned buffers are read bytewise. */
+#include "game/cps.h"
+
 unsigned short calc_checksum_do(unsigned char *p, unsigned int n, unsigned int sum) {
     if ((unsigned int)p & 1) {
         while (n > 1) {

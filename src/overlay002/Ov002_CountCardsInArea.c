@@ -1,5 +1,6 @@
 #include "game/ov002_areas.h"
 #include "game/ov002_duel.h"
+#include "game/ov002_card_search.h"
 
 u32 Ov002_CountCardsInArea(u32 side, int kind)
 {

@@ -4,7 +4,8 @@
  * codegen gap, but ships as asm to match exactly.
  */
 
-extern char gRtcState[];
+#include "../game/clock_read.h"
+#include "../game/rtc_state.h"
 
 asm void RtcWaitBusy(void) {
     nofralloc

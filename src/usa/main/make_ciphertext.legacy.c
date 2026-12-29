@@ -6,7 +6,6 @@
 #include "../game/cps.h"
 
 extern void add1_be8(u8 *end);
-extern void CPSi_rc4_crypt(CpsRc4 *ctx, u8 *data, int length);
 
 int make_ciphertext(CpsSsl *ssl, u8 *record) {
     int length;

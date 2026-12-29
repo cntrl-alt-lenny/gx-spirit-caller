@@ -1,18 +1,13 @@
 #include "game/ov002_chain.h"
 #include "game/ov002_choice_ids.h"
-
-extern void Ov002_ShowPrompt(int player, int text);
-extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
-extern Ov002CardWord *Ov002_GetListCardByOrder(int order);
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_CanSpecialSummon(int player);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern void Ov002_QueueDeckShuffle(int player);
-extern int Ov002_ListCards(int player, int card, int filter);
-extern void Ov002_RequestShowOtherDeck(int player);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card,
-        int faceUp, int sourceAndFlags);
+#include "game/ov002_events.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_list_actions.h"
+#include "game/ov002_prompt.h"
+#include "game/ov002_queue_moves.h"
+#include "game/ov002_request.h"
+#include "game/ov002_summon.h"
+#include "game/ov002_summon_rules.h"
 
 int Ov002_ResolveSummonTwoDeckChoices(Ov002Effect *self) {
     switch (EFFECTS.resolveResult) {

@@ -2,11 +2,12 @@
 #include "../game/ov002_battle.h"
 #include "../game/ov002_effects.h"
 #include "game/card_ids.h"
+#include "../game/ov002_end_phase.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_slot_stats.h"
 
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Card_IsSpirit(int id);
-extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
 
 /* Tries the End Phase effect of the first active Spirit monster with flag 16, 17 or 19 set, the
  * turn player's side first, and returns 0 whether or not it triggers. Returns 1 when there is none

@@ -1,9 +1,6 @@
 #include "../game/ov002_ai.h"
-
-extern int Ov002_GetFittingSlotsInCurrentMode(Ov002Effect *effect);
-extern int Ov002_AiPickPreferredTributeFromMask(int player, int forSummon, u32 mask);
-extern int Ov002_GetSlotAttack(int player, int slot);
-extern int Ov002_CountFittingSlotsOf(Ov002Effect *effect, int player);
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_slot_stats.h"
 
 /* Test opposing slots using the preferred tribute's ATK as the limit. */
 int Ov002_AiRepliesWithBurstBreath(Ov002Effect *effect) {

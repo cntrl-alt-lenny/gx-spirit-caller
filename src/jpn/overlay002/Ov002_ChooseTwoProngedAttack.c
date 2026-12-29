@@ -1,10 +1,6 @@
 #include "../game/ov002_effect_steps.h"
-
-extern void Ov002_AddTarget(Ov002Effect *effect, int player, int slot);
-extern int Ov002_FitsTwoOwnThenOpponent(Ov002Effect *effect, int player, int slot);
-extern int Ov002_IsTargetPicked(void);
-extern int Ov002_AiPickFittingMonsterExcept(Ov002Effect *effect, int player, int attackOrder,
-        int defenceOrder, int skipSlot);
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_choose_targets.h"
 
 /* Two monsters of the player, then one of the opponent. */
 int Ov002_ChooseTwoProngedAttack(Ov002Effect *effect) {

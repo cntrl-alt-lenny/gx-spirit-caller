@@ -1,12 +1,2 @@
-/* gUpperNegativeNanText (8 bytes, 4-aligned): string constant.
- * "-NAN" (4 chars + NUL, zero-padded to 8 bytes (automatic from array size
- * > literal length)).
- * Reader(s): double2hex (relocs.txt from:0x020a84b4 kind:load
- * to:0x02102a80); float2str (relocs.txt from:0x020a8d3c kind:load
- * to:0x02102a80).
- * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
- * cross-checked over 0x02102a80-0x02102a88.
- * Not const: ground truth section is .data (delinks.txt); matches this
- * wave's canonical non-const char[] convention (gOv008_CardPicturePathFormat.c).
- */
+/* String used by double2hex and float2str. */
 char gUpperNegativeNanText[8] = "-NAN";

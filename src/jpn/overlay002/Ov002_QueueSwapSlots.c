@@ -1,9 +1,9 @@
 #include "game/ov002_command_ids.h"
 #include "../game/ov002_field.h"
-
-extern void Ov002_UnlinkViserDesOnControlChange(int from, int to);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern void Ov002_TriggerControlChangeEffects(int from, int to);
+#include "../game/ov002_events.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_slot_effects.h"
 
 /* first and second hold a player in the low byte and a slot in the high one. Both need a card. */
 void Ov002_QueueSwapSlots(int player, u16 first, u16 second) {

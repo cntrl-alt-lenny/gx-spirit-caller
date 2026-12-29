@@ -3,6 +3,8 @@
  * dispatch to MI_SendGXCommandAsyncFast or MI_SendGXCommandAsync depending on
  * gNNS_G3dGeSendDLFast, both fed the same (gGxDmaChannel, ptr, count,
  * &simpleUnlock_, &gNNS_G3dGeIsSendingDL) argument set. */
+#include "game/dma.h"
+#include "game/model_resources.h"
 #include <nnsys/g3d_ge.h>
 
 extern int gGxDmaChannel;
@@ -11,9 +13,6 @@ extern int gNNS_G3dGeSendDLFast;
 #include "game/irq_callback.h"
 
 extern void simpleUnlock_(void *arg);
-extern void MI_SendGXCommandAsync(int channel, void *src, int size, IrqCallback callback, void *arg);
-extern void MI_SendGXCommandAsyncFast(int channel, void *source, unsigned int size, IrqCallback callback,
-    void *arg);
 
 void NNS_G3dGeSendDL(unsigned char *ptr, unsigned int count) {
     if (count < 0x100 || gGxDmaChannel == -1) {

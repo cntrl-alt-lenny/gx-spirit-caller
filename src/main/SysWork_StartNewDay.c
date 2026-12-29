@@ -1,19 +1,8 @@
+#include "game/deck.h"
+#include "game/mail_tables.h"
+#include "game/shop_stock.h"
+#include "game/system_calls.h"
 #include "game/scene2d.h"
-
-extern void Pack_UpdateState(int pack);
-extern void PackShop_PlanDelivery(void);
-extern void PackShop_TakeDelivery(void);
-extern void PackShop_SellSome(void);
-extern void Mail_ClearDayMarks(void);
-extern void SysWork_AddDays(u32 days);
-extern int SysWork_GetWeekdayAfter(int days);
-extern int SysWork_GetWeekday(void);
-extern void SysWork_ResetShipPoints(void);
-extern int SysWork_IsFirstShipDue(int weekday);
-extern int SysWork_CheckFirstShip(void);
-extern int SysWork_IsSecondShipDue(int weekday);
-extern int SysWork_CheckSecondShip(void);
-extern u32 *MapPlace_GetBits(void);
 
 #define DUELS_TODAY 0xff0               /* DuelistState.duelsToday in the word at 0x10 */
 #define PACK_AT(base) ((SavedPack *)((base) + (u32)&((Save *)0)->packs))

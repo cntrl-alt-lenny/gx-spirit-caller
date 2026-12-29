@@ -1,32 +1,16 @@
 /* Saving when the game is cleared: a dialog that asks, one while the game is saved, and one that
  * says how it went. */
+#include "game/save_io.h"
+#include "game/ov006_clear_save.h"
 #include "game/ov006_scene.h"
+
+/* Save_Write  saves the game; returns 1 without an error */
 
 enum {
     STEP_INIT, STEP_FINISH, STEP_OPEN_DIALOG, STEP_CLOSE_DIALOG, STEP_DIALOG, STEP_END
 };
 
-/* What the next frame has to do. */
-typedef struct {
-    int kind;                       /* REQUEST_... */
-    int dialog;                     /* DIALOG_... */
-} Request;
-enum { REQUEST_NONE, REQUEST_SAVE, REQUEST_DIALOG };
-
-typedef struct {
-    int step;
-    int unk4;                       /* 0 at the start of each step */
-    int uses3d;                     /* the 3D engine has the upper screen */
-    Request request;                /* 0x0c */
-    int saved;                      /* 0x14: without an error */
-} ClearSave;                        /* 0x18 bytes */
-extern ClearSave gOv006_ClearSave;
-/* gOv006_ClearSave.request; as a Request the code of the original does not come out. */
-extern int gOv006_ClearSave_Request[];
 extern SceneStep gOv006_ClearSaveSteps[];
-
-extern int Save_Write(void);                 /* saves the game; returns 1 without an error */
-extern int Ov006_RunClearSaveRequest(void);
 
 int Ov006_RunClearSaveScene(void) {
     SceneStep step = gOv006_ClearSaveSteps[gOv006_ClearSave.step];
@@ -71,22 +55,22 @@ int Ov006_InitClearSaveScreens(int use3d) {
 }
 
 int Ov006_CloseClearSaveScreens(void) {
-    CloseScreens((CardScene *)&gOv006_ClearSave);
+    CloseScreens(&gOv006_ClearSave.uses3d);
     return 1;
 }
 
 int Ov006_UpdateClearSaveScripts(void) {
-    UpdateScripts((CardScene *)&gOv006_ClearSave);
+    UpdateScripts(&gOv006_ClearSave.uses3d);
     return 1;
 }
 
 int Ov006_DrawClearSaveScripts(void) {
-    DrawScripts((CardScene *)&gOv006_ClearSave);
+    DrawScripts(&gOv006_ClearSave.uses3d);
     return 1;
 }
 
 int Ov006_OpenClearSaveDialog(void) {
-    Request *request = (Request *)gOv006_ClearSave_Request;
+    Request *request = &gOv006_ClearSave.request;
 
     Ov006_InitClearSaveScreens(1);
     Ov006_InitDialog(&gOv006_Dialog);
@@ -106,7 +90,7 @@ int Ov006_CloseClearSaveDialog(void) {
 /* One frame. In the questions the first button, 0, saves; anything else leaves. */
 int Ov006_UpdateClearSaveDialog(void) {
     Dialog *dialog = &gOv006_Dialog;
-    Request *request = (Request *)gOv006_ClearSave_Request;
+    Request *request = &gOv006_ClearSave.request;
     int done = 0;
 
     if (request->kind != REQUEST_NONE) {
@@ -160,7 +144,7 @@ int Ov006_RunClearSaveRequest(void) {
     Request *request = &copy;
     int kind;
 
-    Copy32(gOv006_ClearSave_Request, request, sizeof(Request));
+    Copy32(&gOv006_ClearSave.request, request, sizeof(Request));
     kind = *(volatile int *)&request->kind;     /* volatile: read before the request is cleared */
     gOv006_ClearSave.request.kind = REQUEST_NONE;
     gOv006_ClearSave.request.dialog = 0;

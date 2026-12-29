@@ -1,6 +1,8 @@
 #include <nitro/fs_inner.h>
 #include "../game/file_system.h"
 
+extern FsDirPosition gFsCurrentDir;
+
 typedef struct {
     FsQueueLink link;
     FSArchive *archive;
@@ -10,9 +12,6 @@ typedef struct {
     int isDirectory;
     void *result;
 } PathRequest;
-
-extern FSArchive *FS_FindArchive(const char *name, int length);
-extern FsDirPosition gFsCurrentDir;
 
 static inline int has_flag(FSArchive *archive) {
     return (archive->flags & FS_ARCHIVE_LOADED) ? 1 : 0;

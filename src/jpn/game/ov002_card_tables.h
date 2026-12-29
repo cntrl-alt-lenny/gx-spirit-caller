@@ -46,4 +46,12 @@ typedef struct {
 extern CardListEntry gOv002_CardListHandlers[391];
 int Ov002_FindCardListHandlerIndex(unsigned int key);
 
+typedef struct {
+    unsigned int id;
+    unsigned int askPlayer;
+} Ov002EndPhasePlayerEffect;
+
+extern const Ov002EndPhasePlayerEffect gOv002_EndPhasePlayerEffects[5];
+extern const unsigned short gOv002_SpiritCardIds[16];
+
 #endif /* GAME_OV002_CARD_TABLES_H_ */

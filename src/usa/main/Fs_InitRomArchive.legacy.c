@@ -1,26 +1,14 @@
+#include "../game/card_service.h"
 #include <nitro/os_lock.h>
 #include "../game/file_system.h"
-
-typedef struct {
-    unsigned int offset;
-    unsigned int length;
-} RomRegion;
 
 /* 2 when the program did not start from the game card (guess: from download play). */
 #define BOOT_SOURCE (*(unsigned short *)0x027ffc40)
 #define BOOT_WITHOUT_CARD 2
 
-extern unsigned int gFsDefaultDmaNo;
 extern int gRomArchiveLockId;
-extern RomRegion gFsArm9OverlayTable;
-extern RomRegion gFsArm7OverlayTable;
 extern FSArchive gFsRomArchive;
 extern char gFsRomArchiveName[]; /* "rom" */
-extern void CARD_Init(void);
-extern void FS_InitArchive(FSArchive *archive);
-extern int FS_RegisterArchiveName(FSArchive *archive, const char *name, int length);
-extern int Fs_RejectEmptyArchiveRead(void);
-extern int Fs_RejectRomWrite(void);
 
 /* The two tables, in the copy of the ROM header. */
 static inline const RomRegion *GetRomNameTable(void) {

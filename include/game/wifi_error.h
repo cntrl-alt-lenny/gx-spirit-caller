@@ -15,7 +15,7 @@ extern int Wifi_IsErrorCode20101Or23xxx(int, int);
 extern int Wifi_IsErrorCode51200To51299(int, int);
 extern int Wifi_MatchesErrorText9(int, int);
 extern int Wifi_IsErrorForText10(int, int);
-extern int Wifi_IsError31000To31999(int, int);
+extern int Wifi_IsError31000To31999(int unused, int errorCode);
 extern int Wifi_MatchAnyError(int, int);
 
 #endif

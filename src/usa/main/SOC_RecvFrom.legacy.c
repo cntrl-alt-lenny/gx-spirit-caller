@@ -1,8 +1,6 @@
+#include "../game/sockets.h"
 #include "game/socket_address.h" /* A socket number is the address of its object. */
 struct Socket;
-extern int SOCLi_ReadFrom(struct Socket *socket, int buffer, int size, unsigned short *port,
-        unsigned int *addr,
-    int flags);
 
 /* Read the stacked output pointer only after the socket read succeeds. */
 int SOC_RecvFrom(int sock, void *buf, int size, int flags, SocketAddress *volatile from) {

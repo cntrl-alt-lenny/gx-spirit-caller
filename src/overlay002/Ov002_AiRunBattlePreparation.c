@@ -1,10 +1,6 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_turn.h"
-
-extern int Ov002_AiTrySpecialSummon(int player, int allowTributes);
-extern int Ov002_AiTryEffectsAndFlips(int player);
-extern int Ov002_AiGetPredictedBattleDamage(int player);
-extern int Ov002_AiTryChangePosition(int player, int slot, int ignoreAttackScores);
+#include "game/ov002_prediction.h"
 
 int Ov002_AiRunBattlePreparation(void) {
     int player = TURN.turnPlayer;

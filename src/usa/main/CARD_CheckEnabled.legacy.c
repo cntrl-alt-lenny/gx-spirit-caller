@@ -1,3 +1,5 @@
+#include "../game/card_service.h"
+
 extern int CARD_IsEnabled(void);
 extern void OS_HaltForever(void);
 

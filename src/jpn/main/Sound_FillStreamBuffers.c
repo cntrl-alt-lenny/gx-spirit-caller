@@ -1,3 +1,5 @@
+#include "../game/sound_load.h"
+#include "../game/sound_stream.h"
 #include "../game/sound_mutexes.h"
 
 #include <nitro/os_thread.h>
@@ -5,8 +7,6 @@
 #include <nitro/os_sync.h>
 
 #include "../game/sound.h"
-extern SoundStreamPlayer *Sound_FindUrgentStream(void);
-extern int Sound_IsStreamLoaded(struct SoundStreamPlayer *player);
 
 void Sound_FillStreamBuffers(int arg) {
  SoundStreamPlayer *p;

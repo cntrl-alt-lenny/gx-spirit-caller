@@ -1,8 +1,5 @@
 #include "game/ov002_effect_steps.h"
-
-extern void Ov002_AddTarget(Ov002Effect *effect, int player, int slot);
-extern int Ov002_FitsUnchosenSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_IsTargetPicked(void);
+#include "game/ov002_choose_targets.h"
 
 /* The first monster that fits becomes a target without asking; the player picks the second one. */
 int Ov002_ChooseDDTrapHole(Ov002Effect *effect) {

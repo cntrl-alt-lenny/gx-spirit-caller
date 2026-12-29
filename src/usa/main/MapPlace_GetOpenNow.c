@@ -1,6 +1,5 @@
+#include "../game/system_calls.h"
 #include "../game/system_work.h"
-
-extern int SysWork_GetPartOfDay(void);
 
 int MapPlace_GetOpenNow(void) {
     SavedSystem *system;

@@ -1,18 +1,10 @@
 #include "../game/ov002_duel_tables.h"
 #include "../game/ov002_dialog.h"
+#include "../game/ov002_list_view.h"
+#include "../game/scene2d.h"
 
-extern void Touch_GetPoint(int *out_a, int *out_b);
-extern unsigned int Touch_IsPressed(void);
-extern unsigned int Touch_IsReleased(void);
-extern unsigned int Touch_IsHeld(void);
 struct SoundEntry;
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
-extern int Ov002_HitTestDialogButton(Ov002DialogButton *button, int x, int y);
-extern void Ov002_PressDialogButton(Ov002DialogButton *button);
-extern int Ov002_IsDialogChoiceEnabled(Ov002Dialog *dialog, int index);
-extern void Ov002_DrawDialogChoice(Ov002Dialog *dialog, int index);
 extern int Ov002_GetDialogTop(Ov002Dialog *dialog);
-extern void Ov002_HandleCardListTouch(Ov002Dialog *dialog);
 
 void Ov002_HandleDialogTouch(Ov002Dialog *dialog) {
     int x, y;

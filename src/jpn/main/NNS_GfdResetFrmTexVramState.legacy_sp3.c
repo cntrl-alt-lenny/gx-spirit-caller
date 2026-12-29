@@ -1,3 +1,4 @@
+#include "../game/texture_vram.h"
 #include "../game/texture_region.h"
 
 extern unsigned short gGfdTexVramSlotCount;

@@ -1,6 +1,5 @@
 #include "../game/ov002_chain.h"
-
-extern void Ov002_QueueDeckShuffle(int player);
+#include "../game/ov002_queue_moves.h"
 
 /* targets[2] is the chosen option: 1 shuffles the player's own deck, 2 the opponent's. */
 int Ov002_ResolveCardShuffle(Ov002Effect *effect) {

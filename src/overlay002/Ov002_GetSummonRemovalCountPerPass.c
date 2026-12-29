@@ -1,4 +1,5 @@
 #include "game/ov002_summon.h"
+#include "game/ov002_summon_materials.h"
 
 int Ov002_GetSummonRemovalCountPerPass(int cardId) {
     switch (cardId) {

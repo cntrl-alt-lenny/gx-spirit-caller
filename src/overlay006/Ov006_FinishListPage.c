@@ -2,7 +2,7 @@
 
 /* Saves which lists show pictures. */
 int Ov006_FinishListPage(ListPage *page) {
-    u8 *pictures = gSave_ListPictureBits;
+    u8 *pictures = gSave.listPictureBits;
     u32 bits = 0;
     int i;
     ListView *view = page->views;

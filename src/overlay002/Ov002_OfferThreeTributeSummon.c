@@ -1,11 +1,10 @@
 #include "game/ov002_summon.h"
 #include "game/ov002_chain.h"
-
-extern int Ov002_AskYesNo(int text);
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_CountTributesForSummon(int player, int cardId, int checkNeededCard);
-extern int Ov002_CheckEffectActivation(Ov002Effect *self, Ov002Effect *other);
-extern int Ov002_ChooseSummonTributes(void);
+#include "game/ov002_events.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_prompt.h"
+#include "game/ov002_summon_materials.h"
+#include "game/ov002_summon_rules.h"
 
 int Ov002_OfferThreeTributeSummon(void) {
     switch (SUMMON.phase) {

@@ -1,12 +1,16 @@
+#include "../game/card_data.h"
+#include "../game/card_text.h"
 #include "../game/ov020_core.h"
 #include <nitro/std.h>
 #include <runtime/string_size.h>
 
-#include "../game/scene2d.h"
+/*
+ * Card_GetName  the name of a card
+ * GameText_GetCardType  the name of a monster type, from 1
+ * GameText_GetCardAttribute  the name of an attribute, from 1
+ */
 
-extern char *Card_GetName(int id);           /* the name of a card */
-extern char *GameText_GetCardType(int id);           /* the name of a monster type, from 1 */
-extern char *GameText_GetCardAttribute(int id);      /* the name of an attribute, from 1 */
+#include "../game/scene2d.h"
 
 /* Expand @cNNNN, @aNN and @tNN into card, attribute and monster type names.
  * @a00 and @t00 select the first entries. With no destination, count bytes

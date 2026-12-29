@@ -1,8 +1,7 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
-
-extern int Ov002_CountFaceUpCardsOf(int player, int id);
-extern int Ov002_CountInHand(int player, int cardId);
+#include "game/ov002_card_search.h"
+#include "game/ov002_field_counts.h"
 
 int Ov002_AiUsesCelestialTransformation(Ov002Effect *effect) {
     if (Ov002_CountFaceUpCardsOf(effect->player, AITSU) != 0) {

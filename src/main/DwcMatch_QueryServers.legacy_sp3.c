@@ -1,17 +1,16 @@
+#include "game/dwc_search.h"
 #include "game/network_text.h"
 
 #include <nitro/os_format.h>
 
 #include "game/dwc_match.h"
 
-extern int DwcMatch_FormatSearchFilter(char *buffer, int profileId, int players, int type);
 extern void GsBrowser_ClearServers(struct GsBrowser *browser);
 extern int GsBrowser_RequestServerListWithFlag80(struct GsBrowser *browser, int async,
                                                  int disconnectOnComplete, unsigned char *keys,
                                                  int numKeys, const char *filter, int maxServers);
 extern char gDwcMatchFilterFormat[]; /* "%s and (%s)" */
 extern char gDwcMatchPidFilterFormat[]; /* "%s = %u" */
-extern DwcMatchKey gDwcMatchKeys[];
 
 /* The standard keys asked for. */
 enum { KEY_NUM_PLAYERS = 8, KEY_MAX_PLAYERS = 10 };

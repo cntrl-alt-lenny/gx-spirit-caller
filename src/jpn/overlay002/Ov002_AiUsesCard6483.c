@@ -1,7 +1,5 @@
 #include "../game/ov002_ai.h"
-
-extern int Ov002_CountMonstersByFaceAndPosition(int player, u16 faceUp, u16 battlePosition);
-extern int Ov002_CountFittingSlotsOf(Ov002Effect *effect, int player);
+#include "../game/ov002_field_counts.h"
 
 int Ov002_AiUsesCard6483(Ov002Effect *effect) {
     if (Ov002_CountMonstersByFaceAndPosition(1 - effect->player, 0, 1) == 0) {

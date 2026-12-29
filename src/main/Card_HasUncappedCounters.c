@@ -1,3 +1,6 @@
+#include "game/card_ids.h"
+#include "game/card_rules.h"
+
 int Card_HasUncappedCounters(int x) {
     switch (x) {
     case 0x16fe:
@@ -5,11 +8,11 @@ int Card_HasUncappedCounters(int x) {
     case 0x18f8:
     case 0x1913:
     case 0x1962:
-    case 0x19b2:
+    case ANCIENT_GEAR_CASTLE:
     case 0x19bf:
-    case 0x1a8d:
+    case MIRACLE_JURASSIC_EGG:
         return 1;
-    case 0x1a0c:
+    case CLOCK_TOWER_PRISON:
         return 1;
     default:
         return 0;

@@ -1,4 +1,5 @@
 #include "../game/ov002_effects.h"
+#include "../game/ov002_slot_effects.h"
 
 extern int Card_IsUnion(int id);
 

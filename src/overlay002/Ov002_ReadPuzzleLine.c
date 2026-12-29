@@ -1,3 +1,5 @@
+#include "game/ov002_duel.h"
+
 /* A full buffer returns zero without advancing the script pointer. */
 int Ov002_ReadPuzzleLine(char *line, int capacity, char **script) {
     char *cursor = *script;

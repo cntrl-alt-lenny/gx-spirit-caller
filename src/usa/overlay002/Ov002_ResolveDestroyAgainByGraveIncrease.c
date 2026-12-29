@@ -1,19 +1,13 @@
 #include "game/ov002_choice_ids.h"
 #include "../game/ov002_chain.h"
+#include "../game/ov002_dialog_text.h"
+#include "../game/ov002_display_commands.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_prompt.h"
+#include "../game/ov002_slot_effects.h"
 
 /* An Ov002Effect: masks and count are its first three targets. */
 
-extern int Ov002_GetFittingSlots(void *effect);
-extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
-extern int Ov002_CountFittingSlots(Ov002Effect *effect);
-extern void Ov002_FormatDialogNumber(char *destination, const char *format, int value);
-extern void Ov002_ShowPrompt(int player, int text);
-extern int Ov002_EffectFitsUnmarkedSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_CountSlotsWhere(Ov002Effect *effect, Ov002SlotTest test);
-extern void Ov002_StartSlotSelection(int player, int selectionCard, int filter);
-extern int Ov002_IsTargetPicked(void);
-extern void Ov002_QueueShowTargetSlot(int player, int area);
 int Ov002_ResolveDestroyAgainByGraveIncrease(Ov002Effect *self) {
  char buf[256];
  switch (EFFECTS.resolveResult) {

@@ -1,15 +1,9 @@
 #include "game/ov002_effect_steps.h"
-
-extern int gOv002_PlayerTypes[];
-extern int Ov002_FitsSlotDestroyOtherFaceUpSpellTrap(Ov002Effect *effect, int player, int slot);
-extern int Ov002_CountSlotsWhere(Ov002Effect *effect, Ov002SlotTest test);
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect,
-        Ov002Effect *unusedContext);
-extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
-extern int Ov002_GetEffectOptionMessage(int id, int index);
-extern int Ov002_AskFromFourOptions(int text, int first, int second, int third, int fourth,
-        u32 flags);
-extern void Ov002_RequestShowSelection(int player, int effectId, int selection);
+#include "game/ov002_activation_summon.h"
+#include "game/ov002_dialog_text.h"
+#include "game/ov002_request.h"
+#include "game/ov002_summon_rules.h"
+#include "game/ov002_target_slot.h"
 
 int Ov002_StartMarkSelfDestroyOrSummon(Ov002Effect *self, Ov002Effect *previous) {
     int flags;

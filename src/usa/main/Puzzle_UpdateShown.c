@@ -1,8 +1,6 @@
 #include <nitro/mi.h>
 #include "../game/save_io.h"
 
-extern void Puzzle_ListShown(u32 *shown);
-
 int Puzzle_UpdateShown(void) {
     Save *save = &gSave;
     u32 shown[2];

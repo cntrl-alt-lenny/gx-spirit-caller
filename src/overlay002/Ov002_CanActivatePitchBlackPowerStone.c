@@ -1,6 +1,5 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_CanActivateOncePerTurn(Ov002Effect *effect, Ov002Effect *unusedContext);
+#include "game/ov002_activation.h"
 
 /* 2: a counter can be moved now. 3: only the card itself can be played. Ov002_CanActivateEffect
  * accepts both without looking for a target. */

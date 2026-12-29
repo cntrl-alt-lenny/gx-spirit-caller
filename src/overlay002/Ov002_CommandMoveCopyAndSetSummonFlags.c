@@ -1,23 +1,17 @@
+#include "game/ov002_duel_info.h"
 #include "game/ov002_command.h"
 #include "game/card_ids.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_effects.h"
+#include "game/ov002_queue_moves.h"
+#include "game/ov002_records.h"
+#include "game/ov002_screen.h"
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_slot_stats.h"
 
 extern Ov002CardWord gOv002_MovingCard;
-extern int gOv002_DuelInfo[];
 
-extern int Ov002_IsScreenCommandBusy(int screen);
-extern u32 Ov002_FindCard(u32 copy);
-extern void *Ov002_GetCardWord(int player, int area, int index);
-extern void Ov002_CopyCardWord(Ov002CardWord *dst, const Ov002CardWord *src);
-extern void Ov002_AddToDuelRecord(int id, int amount);
-extern int Ov002_GetBattlePositionAt(int player, int area, int index);
-extern int Ov002_IsCardVisible(int player, int area, int index);
-extern void Ov002_RemoveCardAt(int player, int kind, int extra);
-extern void Ov002_PlaceCardAt(int player, int area, int value, Ov002CardWord *card);
-extern void Ov002_WriteSlotFlag(int player, int slot, int bit, int enabled);
 #include "game/ov002_screen_command.h"
-extern void Ov002_AppendSlotEffect(int player, int slot, int kindAndParameter, int pair, int value);
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_CountSlotEffects(int player, int slot, int effectId);
 
 /* Move the copy into play. The last argument can supply a link or a counter. */
 void Ov002_CommandMoveCopyAndSetSummonFlags(void) {
@@ -52,7 +46,7 @@ void Ov002_CommandMoveCopyAndSetSummonFlags(void) {
         *word &= ~0x100000;
         *word &= ~0x200000;
         Ov002_CopyCardWord(&gOv002_MovingCard, (Ov002CardWord *)word);
-        if (player == gOv002_DuelInfo[1] && (unsigned char)sourceArea == GRAVE) {
+        if (player == gOv002_DuelInfo.localPlayer && (unsigned char)sourceArea == GRAVE) {
             Ov002_AddToDuelRecord(0x1b, 1);
         }
         src.player = (unsigned char)location;
@@ -90,7 +84,7 @@ void Ov002_CommandMoveCopyAndSetSummonFlags(void) {
             case 0x172f:
             case STRONGHOLD_THE_MOVING_FORTRESS:
             case 0x1aca:
-                Ov002_AppendSlotEffect(player, slot, 5, EMBODIMENT_OF_APOPHIS, linkOrCounter);
+                Ov002_AppendSlotEffect(player, slot, 5, EFFECT_KEY_TRAP_MONSTER_RESERVATION, linkOrCounter);
                 SLOT(player, slot).flags |= 0x400;
                 break;
             case 0x18b4:

@@ -3,7 +3,6 @@
 #include "../game/ov002_duel.h"
 
 extern unsigned int Card_GetType(int id);
-extern int Ov002_CanTargetSlot(Ov002Effect *effect, int player, int slot);
 
 int Ov002_FitsSlotEnchantedArrow(Ov002Effect *a, u32 side, u32 slot) {
     Ov002Player *base = &gOv002_Duel.players[side & 1];

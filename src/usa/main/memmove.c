@@ -1,18 +1,14 @@
 signed char *memmove(signed char *dst, signed char *src, int n) {
     signed char *d;
-    if (src < dst) {
-        goto backward;
-    }
-    d = dst;
-    if (n == 0) {
-        return dst;
-    }
-    do {
-        *d++ = *src++;
-    } while (--n != 0);
-    return dst;
-backward:
-    {
+    if (src >= dst) {
+        d = dst;
+        if (n == 0) {
+            return dst;
+        }
+        do {
+            *d++ = *src++;
+        } while (--n != 0);
+    } else {
         signed char *s = src + n;
         d = dst + n;
         if (n == 0) {

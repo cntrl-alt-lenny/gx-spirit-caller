@@ -1,18 +1,9 @@
 #include "game/ov002_choice_ids.h"
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_turn.h"
-
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
-extern int Ov002_GetOwnListableHandAction(int player, int area, int index);
-extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
-extern int Ov002_IsTargetPicked(void);
-extern void Ov002_AskForCardPosition(int text, u32 copy, u32 faceUp);
-extern int Ov002_FindFreeMonsterZone(int player);
-extern void *Ov002_GetCardWordByCopy(int copy);
-extern void Ov002_StartSpecialSummon(int player, Ov002CardWord *card, int faceUp, int position,
-        u32 sourceAndFlags);
-extern int Ov002_GetSlotAttack(int player, int slot);
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_field_selection.h"
+#include "../game/ov002_summon.h"
 
 /* Special Summons a monster from the hand and adds its ATK to the target. targets[2] keeps the
  * copy of that monster, targets[3] its zone. */

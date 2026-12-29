@@ -5,8 +5,6 @@
 
 extern void func_02000b60(void *unused); /* empty */
 extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size); /* copies bytes */
-extern int CARD_GetBackupSectorSize(void);
-extern int CARDi_Request(CardService *p, int command, int count);
 
 /* Carries out the backup operation that CARDi_RequestStreamCommand set up, in pieces no larger
  * than the buffer, or than a sector for request 11. Then calls the callback. */

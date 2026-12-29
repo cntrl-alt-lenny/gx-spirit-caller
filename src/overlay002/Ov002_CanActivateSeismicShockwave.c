@@ -1,9 +1,9 @@
 #include "game/ov002_battle.h"
+#include "game/ov002_slot_stats.h"
 
 enum { TYPE_DINOSAUR = 9 };
 
 extern u32 Card_GetType(int id);
-extern int Ov002_IsZoneEmptyAndUsable(int player, int slot);
 
 int Ov002_CanActivateSeismicShockwave(Ov002Effect *effect) {
     SlotDepartureEvent *details = &effect->departure;

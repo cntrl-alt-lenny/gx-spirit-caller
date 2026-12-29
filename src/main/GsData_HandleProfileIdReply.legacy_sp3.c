@@ -1,3 +1,4 @@
+#include "game/gs_data.h"
 #include <runtime/stdio.h>
 
 #include "game/datagrams.h"

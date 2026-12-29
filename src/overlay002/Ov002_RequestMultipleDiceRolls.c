@@ -1,6 +1,5 @@
 #include "game/types.h"
-
-extern void Ov002_StartPlayerRequest(int player, int kind, u16 first, u16 second);
+#include "game/ov002_request.h"
 
 /* The request stores the number of rolls after the first. */
 void Ov002_RequestMultipleDiceRolls(int player, int slot, int count) {

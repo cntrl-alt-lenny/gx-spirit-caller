@@ -1,20 +1,14 @@
 #include "game/ov002_chain.h"
 #include "game/ov002_turn.h"
+#include "game/card_data.h"
+#include "game/card_text.h"
+#include "game/ov002_ai_event.h"
+#include "game/ov002_dialog_text.h"
+#include "game/ov002_duel_link.h"
+#include "game/ov002_field_selection.h"
+#include "game/ov002_prompt.h"
 
 extern char gOv002_DialogLineBreak[];
-extern char *Card_GetName(int id);
-extern int Card_IsMonster(int id);
-extern int Ov002_AskForReply(int text, int replyMode);
-extern void Ov002_SendShortLinkMessage(int message, int first, int second, int third);
-extern int Ov002_HasEventReply(int player, int applyFilter);
-extern int Ov002_HasChainReply(Ov002Effect *link, int player, int applyFilter);
-extern void Ov002_FormatEventReplyPrompt(char *prompt);
-extern void Ov002_StartLocalSelection(int kind);
-extern int Ov002_AiChooseEventReply(int player, Ov002Effect *previous);
-extern int Ov002_AiChooseChainReply(int player, Ov002Effect *link);
-extern void Ov002_CopyDialogText(char *destination, unsigned int text);
-extern void Ov002_AppendDialogText(char *destination, unsigned int text);
-extern void Ov002_FormatText(char *destination, int format, const char *replacement);
 
 int Ov002_AnswerLinkReplyRequest(void) {
     char prompt[0x100];

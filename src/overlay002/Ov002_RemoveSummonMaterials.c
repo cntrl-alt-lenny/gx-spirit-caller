@@ -2,6 +2,18 @@
 #include "game/ov002_battle.h"
 #include "game/ov002_summon.h"
 #include "game/ov002_list.h"
+#include "game/card_data.h"
+#include "game/card_text.h"
+#include "game/ov002_ai_targets.h"
+#include "game/ov002_dialog_text.h"
+#include "game/ov002_events.h"
+#include "game/ov002_field_selection.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_list_actions.h"
+#include "game/ov002_prompt.h"
+#include "game/ov002_queue_moves.h"
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_summon_materials.h"
 
 /* The second phase byte counts remaining field picks or the current list order. */
 typedef struct {
@@ -9,25 +21,7 @@ typedef struct {
 } RemovalStep;
 #define REMOVAL (*(RemovalStep *)&gOv002_Summon_Phase)
 
-extern char *Card_GetTypeName(int type);
-extern char *Card_GetAttributeName(int attribute);
 extern unsigned int Card_GetType(int id);
-extern unsigned int Card_GetAttribute(int id);
-extern void Ov002_ShowPrompt(int player, int text);
-extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
-extern Ov002CardWord *Ov002_GetListCardByOrder(int order);
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern void Ov002_QueueRemoveFromPlayByGraveCopy(int player, void *card, int opposing);
-extern int Ov002_RemoveOwnSlotFromPlay(int a, int b, int c);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern void Ov002_StartKind9CardSelection(int filter);
-extern int Ov002_IsTargetPicked(void);
-extern int Ov002_GetSummonRemovalCountPerPass(int cardId);
-extern int Ov002_FilterSummonRemovalMonster(int player, int area, int index);
-extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
-extern void Ov002_FormatText(char *destination, int format, const char *replacement);
-extern void Ov002_FormatDialogNumber(char *destination, const char *format, int value);
 
 /* part2 selects the pass for monsters that need one material of each attribute. */
 int Ov002_RemoveSummonMaterials(void) {

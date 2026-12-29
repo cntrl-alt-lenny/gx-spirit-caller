@@ -93,7 +93,7 @@ src/usa/overlay014/gOv014_MenuDestructor.c:
     complete
     .bss start:0x02234f88 end:0x02234f94
 
-src/usa/overlay014/bss/data_ov014_bss.s:
+src/usa/overlay014/gOv014_Scene.c:
     complete
     .bss start:0x021b4f40 end:0x021b4f88
 

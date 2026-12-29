@@ -1,6 +1,6 @@
 #include "game/script_commands.h"
 
-extern unsigned char gDuelEffectsMainLightSet_State19[];
+#include "game/script_fragments.h"
 extern u32 gDuelEffectsMainLightSet_State23[];
 extern u32 gDuelEffectsMainLightSet_State24[];
 extern u32 gDuelEffectsMainLightSet_State27[];

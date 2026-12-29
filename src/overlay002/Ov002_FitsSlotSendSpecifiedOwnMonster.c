@@ -1,8 +1,8 @@
 #include "game/ov002_effect_steps.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_target_monster.h"
 
 extern int Card_IsInSet1A90(int card);
-extern int Ov002_SlotMatchesCardId(int player, int slot, int cardId);
-extern int Ov002_CanSlotGoToGrave(int player, int index);
 
 /* The player's own monster that this card asks for. 0x18a3 asks for three, one after another: choiceCount
  * counts them. */

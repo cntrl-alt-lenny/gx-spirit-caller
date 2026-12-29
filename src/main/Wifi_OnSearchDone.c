@@ -1,6 +1,5 @@
+#include "game/wifi_link.h"
 #include "game/wifi_session.h"
-
-extern void Wifi_SetUpReceiveBuffers(WifiSession *session);
 
 /* The library's callback for the end of a search for strangers (DwcMatchCallback); `arg` is the
  * session. */

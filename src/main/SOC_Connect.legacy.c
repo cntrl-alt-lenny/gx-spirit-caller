@@ -1,7 +1,8 @@
+#include "game/gs_sockets.h"
+#include "game/socket_service.h"
 #include "game/sockets.h"
 
 struct Socket;
-extern int SOCL_Connect(struct Socket *socket, unsigned short port, unsigned int address);
 
 int SOC_Connect(int s, SocketAddress *sa) {
     unsigned int a = sa->address;

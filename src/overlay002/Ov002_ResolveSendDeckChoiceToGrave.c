@@ -1,9 +1,7 @@
 #include "game/ov002_effect_steps.h"
-
-extern void Ov002_QueueRemoveFromPlayOrSendToGrave(int player, int copy, int opposingEffect);
-extern void Ov002_RequestShowOtherDeck(int player);
-extern void Ov002_RequestCardListChoice(int player, int effectId, int value);
-extern void Ov002_QueueDeckShuffle(int player);
+#include "game/ov002_queue_moves.h"
+#include "game/ov002_request.h"
+#include "game/ov002_resolve_moves.h"
 
 /* The other player picks a card of their Deck to send to the Graveyard; it is removed from play
  * if it cannot go there. With no pick (a zero reply) the Deck is shown instead. */

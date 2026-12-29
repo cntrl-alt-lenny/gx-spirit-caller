@@ -6,7 +6,7 @@
 #include "ov002_field.h"
 #include "game/ov002_command_ids.h"
 #include "game/card_ids.h"
-#include "ov002_effect.h"
+#include "ov002_chain_state.h"
 
 /* Shared markers can use another card's ID, even if that card is absent. */
 enum {
@@ -18,62 +18,9 @@ enum {
 enum { CARD_TYPE_SPELL = 0x16, CARD_TYPE_TRAP = 0x17 };
 enum { NO_EFFECT_SLOT = 16 };
 
-enum { MAX_PENDING_EFFECTS = 32, MAX_CHAIN_LINKS = 16, MAX_EVENTS = 32 };
 enum { QUEUE_PENDING = 0, APPEND_REPLY = 1 };
 enum { SELECT_EVENT_REPLY = 4, SELECT_CHAIN_REPLY = 5, ACTION_ACTIVATE = 3 };
 
-typedef struct {
-    Ov002Effect pending[MAX_PENDING_EFFECTS];
-    Ov002Effect links[MAX_CHAIN_LINKS]; /* 0x300: separately addressed at 022ce4a8 */
-    int count;                      /* 0x480: links remaining */
-    int current;
-    union {
-        int scan;                   /* 0x488: next link to show while building */
-        int chainLength;            /* saved before resolution consumes the links */
-    };
-    Ov002Effect *effect;
-    u32 pendingCount;
-    union {
-        char pad494[4];
-        int nextExtraTarget;        /* 0x494: next place to write in extraTargets */
-    };
-    u16 extraTargets[128];          /* 0x498 */
-    int building;                   /* 0x598 */
-    int buildState;
-    int resolving;
-    int resolveState;
-    int resolveResult;              /* 0x5a8: zero when finished */
-    int targetIndex;
-    int dieAttempt;
-    int startState;
-    int choiceState;
-    int handlerState;
-    int recheckingSlot;             /* 0x5c0 */
-    union {
-        char pad5c4[8];
-        struct { int ignoreSpellTrapImmunity, blockSpecialSummon; };
-    };
-    int eventDepth;                 /* 0x5cc: nested groups collect events together */
-    int eventGroup;
-    u32 eventCount;
-    int suppressEvents;
-    u8 events[MAX_EVENTS];          /* 0x5dc */
-    u32 details[MAX_EVENTS];        /* 0x5fc */
-    int chainReplyState;            /* 0x67c */
-    int eventReplyState;
-    int replyPlayer;
-    int awaitingReply;
-    int hasReply;
-    int unk690;
-    int linkReplyState;
-    int replyingToChain;
-    char pad69c[8];
-    int summonValue6a4;
-    int summonValue6a8;
-    char pad6ac[0x1c];
-} Ov002Chain;                       /* 0x6c8 bytes, cleared by Ov002_ResetDuelState */
-
-extern Ov002Chain gOv002_Chain;
 extern Ov002Effect gOv002_ChainLinks[];
 #define EFFECTS gOv002_Chain
 #define LINKS gOv002_ChainLinks
@@ -100,5 +47,39 @@ typedef struct {
 } Ov002EffectRecord;
 
 Ov002EffectRecord *Ov002_FindEffectRecord(Ov002Effect *effect);
+
+void Ov002_AppendChainReply(u32 trigger, int copy, void *previous);
+int Ov002_BuildChain(void);
+int Ov002_CanReplyToChainLink(Ov002Effect *link);
+int Ov002_CanResolveLink(Ov002Effect *card);
+int Ov002_CountPlayerSlotsWhere(void *effect, int player, Ov002SlotTest test);
+int Ov002_CountSlotsWhere(Ov002Effect *effect, Ov002SlotTest test);
+int Ov002_CountSlotsWhereExcept(void *effect, Ov002SlotTest test, int exceptLocation);
+int Ov002_GetChainReplyActionMask(Ov002Effect *previousLink, int player, int area, u32 index);
+u32 Ov002_GetSlotMaskWhere(void *effect, Ov002SlotTest test);
+int Ov002_HasChainReply(Ov002Effect *link, int player, int applyFilter);
+int Ov002_HasChooseEffectHandler(Ov002Effect *effect);
+int Ov002_HasEventReply(int player, int applyFilter);
+int Ov002_HasPendingEffectForCopy(int copy);
+int Ov002_HasResolveEffectHandler(Ov002Effect *effect);
+int Ov002_HasStartEffectHandler(Ov002Effect *effect);
+int Ov002_IsActivationTimingAllowed(Ov002Effect *effect, Ov002Effect *previous);
+int Ov002_IsChainReplyException(u16 *linkId, int replyId);
+u32 Ov002_IsEffectCopyQueued(u32 player, u32 slot, u32 copy);
+int Ov002_IsSummonResponseCard(int a);
+void Ov002_RecordSpellTrapActivation(Ov002Effect *link, int index);
+int Ov002_ResolveChain(void);
+int Ov002_ResolveEffect(Ov002Effect *effect, Ov002Effect *previous);
+int Ov002_RunCanActivateTest(Ov002Effect *effect, Ov002Effect *context);
+int Ov002_RunChainReply(Ov002Effect *link, int side);
+int Ov002_RunChainsAndEvents(void);
+int Ov002_RunEffectChoice(Ov002Effect *effect, Ov002Effect *previous);
+int Ov002_RunEventReplies(void);
+int Ov002_ShouldHighlightChainCard(Ov002Effect *effect);
+int Ov002_ShouldSendToGraveAfterChain(Ov002Effect *link);
+int Ov002_ShouldShowChainActivation(Ov002Effect *link);
+void Ov002_StartKind10SlotSelection(int player, int selectionCard, Ov002SlotTest filter);
+int Ov002_StartPendingChain(void);
+int Ov002_StartSummonResponseChain(void);
 
 #endif /* GAME_OV002_CHAIN_H_ */

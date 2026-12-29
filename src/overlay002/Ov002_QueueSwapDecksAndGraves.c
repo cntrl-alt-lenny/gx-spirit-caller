@@ -1,13 +1,12 @@
 #include "game/ov002_areas.h"
 #include "game/ov002_command_ids.h"
 #include "game/card_ids.h"
+#include "game/card_data.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_queue_moves.h"
+#include "game/ov002_slot_effects.h"
 
 #include "game/ov002_duel.h"
-
-extern int Card_GetFrame(int id);
-extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern void Ov002_QueueDeckShuffle(int player);
 
 /* Swaps both players' decks and graves. First the Fusion monsters (frame 3) of each grave go to
  * the Fusion Deck, and marked Parasite Paracides leave each deck for the other player's. */

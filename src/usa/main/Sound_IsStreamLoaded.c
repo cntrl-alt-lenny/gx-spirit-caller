@@ -1,6 +1,6 @@
+#include "../game/sound_files.h"
+#include "../game/sound_stream.h"
 #include "../game/sound.h"
-
-extern void *NNS_SndArcGetStrmInfo(int idx);
 
 /* Has the block of the stream's header been read? */
 int Sound_IsStreamLoaded(SoundStreamPlayer *player) {

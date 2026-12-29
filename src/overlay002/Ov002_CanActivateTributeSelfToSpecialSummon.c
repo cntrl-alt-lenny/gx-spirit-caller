@@ -1,9 +1,7 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_CanSpecialSummon(int player);
-extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
-extern int Ov002_CountFreeMonsterZonesFor(const void *unusedEffect, int player);
-extern int Ov002_IsZoneUsable(int player, int slot);
+#include "game/ov002_activation_summon.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_summon_rules.h"
 
 /* With an empty deck there must be a listable card elsewhere. A Blue-Eyes attack this turn rules
  * the effect out. The zone that the tribute leaves free counts on the acting player's own side. */

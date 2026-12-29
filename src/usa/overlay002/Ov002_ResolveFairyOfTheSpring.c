@@ -1,8 +1,6 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_FindInGrave(int player, int copy);
-extern int Ov002_ReturnGraveCardToHandOrExtra(Ov002Effect *effect, u32 player, Ov002CardWord *card);
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_piles.h"
 
 int Ov002_ResolveFairyOfTheSpring(Ov002Effect *effect) {
     switch (EFFECTS.resolveResult) {

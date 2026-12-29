@@ -1,8 +1,6 @@
 #include "game/background_load.h"
 #include "game/ov002_card_list_sprite.h"
-
-extern void *File_Load(const char *path, int alignment, int group);
-extern void Memory_Free(void *block);
+#include "game/scene2d.h"
 
 /* Loads the card list's 14 sprite files at their tile offsets, without palettes. */
 void Ov002_LoadCardListSprites(void *menu) {

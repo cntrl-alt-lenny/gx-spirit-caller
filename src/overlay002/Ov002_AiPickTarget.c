@@ -1,34 +1,16 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_ai_cards.h"
+#include "game/ov002_ai_targets.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_field_selection.h"
+#include "game/ov002_prediction.h"
 
 extern char gOv002_HandCounts[];
 
-extern int Ov002_AiGetTargetMask(Ov002AiFilter filter);
-extern void Ov002_RecordSelectedAction(int player, int area, int index, int action);
-extern void Ov002_ClearSelectionAction(void);
-extern int Ov002_AiShouldKeepCard(int player, int priority, int id);
 extern int Card_GetDeckLimit(int id);
-extern int Ov002_AiIsPriorityCard(int id, int excludeConditional);
 /* The unsigned division helper returns the remainder in the high word. */
 extern unsigned long long _u32_div_f(u32, u32);
-extern u32 Ov002_Random(u32 upperBound);
-extern int Ov002_AiPickSlotByScore(int player, unsigned int mask, Ov002AiScore scoreSlot);
-extern int Ov002_AiPickHandCardByScore(int player, Ov002AiFilter filter, Ov002AiScore score);
-extern int Ov002_AiPickHandCardByStats(int player, Ov002AiFilter filter, int attackOrder, int defenceOrder);
-extern int Ov002_AiPickRandomSlot(int player, u32 mask);
-extern int Ov002_AiPickPriorityOrStrongSlot(int player, u32 mask, int excludeConditional);
-extern int Ov002_AiPickWeakNonPrioritySlot(int player, u32 mask);
-extern int Ov002_AiPickExpendableSlot(int player, u32 mask, int limitTo1400);
-extern int Ov002_AiPickDiscard(int player, Ov002AiFilter filter, int flag, int excludeFallback);
-extern int Ov002_AiScoreCreatureSwapTarget(int player, int slotIndex);
-extern int Ov002_AiScorePatricianTarget(int player, int slotIndex);
-extern int Ov002_AiScoreLowAttackSlot(int player, int slotIndex);
-extern int Ov002_AiCountInfernoRecklessSummonChoices(int player, int slotIndex);
-extern int Ov002_AiScoreByHandLevel(int player, int handIndex);
-extern int Ov002_AiScoreOpposingHandCard(int player, int handIndex);
-extern int Ov002_CountFaceUpCardsOf(int player, int id);
-extern int Ov002_CountInHand(int player, int cardId);
-extern int Ov002_FindInHandById(int player, int cardId);
 
 /* The caller passes either a selection kind or a card ID. */
 
@@ -170,6 +152,7 @@ void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter) {
         Ov002Player *state;
         u32 offset = (player & 1) * sizeof(Ov002Player);
         u32 i = 0;
+        /* Keep the byte offset for handCount to match the indexed load. */
         if (i < *(u32 *)(gOv002_HandCounts + offset)) {
             state = &DUEL.players[player & 1];
             card = state->hand;

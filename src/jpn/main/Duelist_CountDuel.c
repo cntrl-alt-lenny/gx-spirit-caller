@@ -1,3 +1,4 @@
+#include "../game/duelist.h"
 #include "../game/system_calls.h"
 
 /* Counts a duel for the duelist's day, and the duels since the last spirit. Duel_RunScene calls it

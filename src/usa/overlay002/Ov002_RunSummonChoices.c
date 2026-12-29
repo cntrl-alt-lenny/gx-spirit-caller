@@ -1,46 +1,17 @@
 #include "../game/ov002_battle.h"
-#include "game/ov002_screen.h"
+#include "../game/ov002_screen.h"
 #include "../game/ov002_summon.h"
+#include "../game/ov002_costs.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_slot_stats.h"
+#include "../game/ov002_summon_materials.h"
+#include "../game/ov002_summon_rules.h"
 
 extern u16 gOv002_Summon_List[];
 extern unsigned int Card_GetType(int id);
 extern int Card_IsElementalHero(int id);
 extern int Card_IsAncientGear(int id);
-extern int Ov002_IsZoneUsable(int player, int slot);
-extern int Ov002_FindFreeMonsterZone(int player);
-extern void Ov002_QueueEffectWithoutValue(int trigger, int copy);
-extern void Ov002_StartNormalSummonOrSet(int player, int copy, int slot, int tributeCount,
-        int summonFaceUp);
-extern void Ov002_StartSpecialSummonInSlot(int player, int copy, int slot, int position,
-        int tributeCount);
 #include "../game/ov002_screen_command.h"
-extern int Ov002_ChooseSummonTributes(void);
-extern int Ov002_OfferElementalHeroNecroshade(void);
-extern int Ov002_OfferAncientGearCastle(void);
-extern int Ov002_OfferBigEvolutionPill(void);
-extern int Ov002_ChoosePetitMothTribute(void);
-extern int Ov002_ChooseSpecialSummonTribute(void);
-extern int Ov002_ChooseMultiSpecialSummonTributes(void);
-extern int Ov002_PayElementalHeroNeoBubblemanCost(void);
-extern int Ov002_PayVampireGenesisCost(void);
-extern int Ov002_ChooseGateGuardianTributes(void);
-extern int Ov002_ChooseThreeSummonTributes(void);
-extern int Ov002_TributeForValkyrionTheMagnaWarrior(void);
-extern int Ov002_ChooseTributesForCard5097(void);
-extern int Ov002_SkipTributesForSpecialSummon(void);
-extern int Ov002_PrepareSummonCard6570(void);
-extern int Ov002_PaySpecialSummonLifePointCost(void);
-extern int Ov002_PayTheTrickyCost(void);
-extern int Ov002_PaySummonCostCard6476(void);
-extern int Ov002_RemoveSummonMaterials(void);
-extern int Ov002_OfferSummonWithoutTributes(void);
-extern int Ov002_OfferSingleTributeSummon(void);
-extern int Ov002_ChooseLavaGolemTributes(void);
-extern int Ov002_ChooseLowLevelOpposingTribute(void);
-extern int Ov002_ChooseExtraDeckSummonMaterials(void);
-extern int Ov002_OfferThreeTributeSummon(void);
-extern int Ov002_SendPairedSummonMaterials(void);
-extern int Ov002_SendSpellTrapSummonMaterials(void);
 
 int Ov002_RunSummonChoices(void) {
     int result;

@@ -1,8 +1,8 @@
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_battle.h"
-
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern void Ov002_RequestDamageStep(unsigned int markAttackUsed);
+#include "../game/ov002_queue.h"
+#include "../game/ov002_request.h"
+#include "../game/ov002_resolve.h"
 
 int Ov002_ResolveRedirectAttackToStoredTarget(Ov002Effect *effect, Ov002Effect *unusedPrevious) {
     switch (EFFECTS.resolveResult) {

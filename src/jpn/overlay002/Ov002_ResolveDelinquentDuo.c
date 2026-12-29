@@ -1,9 +1,6 @@
 #include "../game/ov002_effect_steps.h"
-
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern void Ov002_RequestRandomDiscard(int player, int opposingEffect, int count);
-extern void Ov002_RequestDiscard(int player, int count, int monstersOnly, int opposingEffect);
+#include "../game/ov002_events.h"
+#include "../game/ov002_request.h"
 
 /* The chosen player discards one card at random, then one of their own choice. */
 int Ov002_ResolveDelinquentDuo(Ov002Effect *effect) {

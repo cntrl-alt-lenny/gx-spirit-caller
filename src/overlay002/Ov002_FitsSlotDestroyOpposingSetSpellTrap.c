@@ -1,6 +1,5 @@
 #include "game/ov002_effect_rows.h"
-
-extern int Ov002_IsTrapMonster(int player, int slot);
+#include "game/ov002_slot_stats.h"
 
 int Ov002_FitsSlotDestroyOpposingSetSpellTrap(Ov002Effect *effect, int player, int targetSlot) {
     int playerOffset = (player & 1) * PLAYER_BYTES;
@@ -18,6 +17,7 @@ int Ov002_FitsSlotDestroyOpposingSetSpellTrap(Ov002Effect *effect, int player, i
             return 0;
         }
     }
+    /* Keep the byte offset for faceUp to match the indexed load. */
     if (*(unsigned short *)(gOv002_Duel_SlotActive + playerOffset + slotOffset) != 0) {
         return 0;
     }

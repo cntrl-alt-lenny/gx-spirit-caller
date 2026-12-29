@@ -1,6 +1,5 @@
+#include "game/ov004_wifi_scene.h"
 #include "ov004_wifi.h"
-
-extern int Ov004_StopWarpClient(void);
 
 void Ov004_EndWarp(void) {
     if (Ov004_StopWarpClient() != 1) {

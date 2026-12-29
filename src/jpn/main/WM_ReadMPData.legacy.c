@@ -1,5 +1,6 @@
 /* WM_ReadMPData: the WmReceivedEntry of one child in this exchange, or 0. The entry's length can
  * still say that there is nothing to read. */
+#include "../game/wm_operations.h"
 #include "../game/wireless_library.h"
 #include <nitro/os_cache.h>
 #include <nitro/wm.h>

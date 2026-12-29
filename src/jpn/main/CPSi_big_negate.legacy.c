@@ -1,7 +1,7 @@
 /* CPSi_big_negate: complement n halfwords in place, then add one (carry 1)
  * over the same n halfwords with CPSi_big_add_small (two's complement negate). */
-extern void CPSi_big_add_small(unsigned short *out, unsigned short *in, unsigned int carry,
-    int count);
+
+#include "../game/cps_numbers.h"
 
 void CPSi_big_negate(unsigned short *p, int n) {
     int i;

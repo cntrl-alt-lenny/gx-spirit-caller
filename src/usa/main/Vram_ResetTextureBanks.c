@@ -1,6 +1,7 @@
 /* Vram_ResetTextureBanks: thunk — `resetBankForX_(gVramBankState_Texture)`. */
 
-extern unsigned short resetBankForX_(unsigned short *p);
+#include "../game/vram_reset.h"
+
 extern unsigned short gVramBankState_Texture[];
 
 int Vram_ResetTextureBanks(void) {

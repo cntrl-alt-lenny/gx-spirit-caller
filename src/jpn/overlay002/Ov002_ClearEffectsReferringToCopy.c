@@ -1,5 +1,6 @@
 #include "../game/ov002_effects.h"
 #include "game/card_ids.h"
+#include "../game/ov002_slot_effects.h"
 
 void Ov002_ClearEffectsReferringToCopy(Ov002CardWord *card) {
     int copy = COPY_AT(card);

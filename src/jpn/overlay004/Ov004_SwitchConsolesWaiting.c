@@ -12,7 +12,7 @@ void Ov004_SwitchConsolesWaiting(void) {
         row.kind = ROW_FREE;
         gSharedState.nameLanguages[0] = gSave.nameLanguage;
         row.language = gSharedState.nameLanguages[0];
-        strcpy(gSharedState_PlayerNames[0], gSave_Name);
+        strcpy(gSharedState_PlayerNames[0], gSave.name);
         strcpy((char *)row.name.text, gSharedState_PlayerNames[0]);
         row.looks = gSave.looks;
         Wh_SetGameInfo(&row, 1);

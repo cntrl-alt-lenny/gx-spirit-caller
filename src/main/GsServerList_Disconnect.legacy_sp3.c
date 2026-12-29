@@ -1,7 +1,5 @@
 #include "game/server_browser.h"
 
-extern int Gs_CloseSocket(int socket);
-
 void GsServerList_Disconnect(GsServerList *list) {
     if (list->inBuffer != 0) GsMem_Free(list->inBuffer);
     list->inBuffer = 0;

@@ -15,7 +15,6 @@ static inline const Entry *hashTable(void) {
 }
 
 extern u32 FSi_GetOverlayBinarySize(u8 *overlay);
-extern int FSi_CompareDigest(const unsigned long *expected, const unsigned char *data, int size);
 extern void OS_HaltForever(void);
 extern void MIi_UncompressBackward(void *p);
 

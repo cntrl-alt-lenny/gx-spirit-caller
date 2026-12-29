@@ -1,12 +1,12 @@
 #include "game/ov002_areas.h"
 #include "game/ov002_command_ids.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_queue_moves.h"
 
 typedef unsigned short u16;
 typedef unsigned int   u32;
 
 struct Ov002Key { u32 id : 13; u32 player : 1; u32 : 8; u32 index : 8; u32 : 2; };
-
-extern void Ov002_QueueCommand(u16 command, u16 p1, u16 p2, u16 p3);
 
 void Ov002_QueueRemoveFromPlayByGraveCopy(int player, void *card, int opposing) {
     struct Ov002Key *rec = (struct Ov002Key *)card;

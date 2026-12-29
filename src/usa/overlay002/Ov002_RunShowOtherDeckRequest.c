@@ -1,7 +1,6 @@
 #include "../game/ov002_turn.h"
-
-extern void Ov002_ShowPrompt(int player, int text);
-extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
+#include "../game/ov002_list_actions.h"
+#include "../game/ov002_prompt.h"
 
 int Ov002_RunShowOtherDeckRequest(int player) {
     int opponent;

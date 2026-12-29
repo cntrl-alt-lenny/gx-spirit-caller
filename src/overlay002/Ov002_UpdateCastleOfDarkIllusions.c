@@ -1,14 +1,14 @@
 #include "game/ov002_effects.h"
+#include "game/ov002_counters.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_recheck.h"
+#include "game/ov002_slot_stats.h"
 
 enum { TYPE_ZOMBIE = 2 };
 
-extern int Ov002_GetSlotCounterBelowLimit(int player, int slot);
-extern int Ov002_GetSlotType(int player, int slot);
 extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effectKey,
         int kindAndParameter,
         unsigned short value);
-extern void Ov002_QueueIncrementOrResetSlotCounter(int player, int slot, int increment);
-extern void Ov002_QueueCardActivation(int player, int area, int copy);
 
 /* In the Standby Phase, up to four times: counts the turn, then links the castle once more to every
  * face-up Zombie (flag bits 1 and 2 clear) that already has a link to it. Without flag 5 the castle
@@ -20,6 +20,7 @@ void Ov002_UpdateCastleOfDarkIllusions(int player, int slot, int skip) {
     char *cursor;
     int slotOffset = SLOT_OFFSET(slot);
     int rowOffset = PLAYER_OFFSET(player);
+    /* The two slot flags tests share a base computed before the slot offset. */
     u32 rowFlags = (u32)gOv002_Duel_SlotFlags + rowOffset;
 
     if (((*(u32 *)(rowFlags + slotOffset) >> 5) & 1) == 0) {

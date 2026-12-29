@@ -1,7 +1,6 @@
 #include "../game/ov002_field.h"
-
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_CanIncreaseSlotCounter(int player, int slot);
+#include "../game/ov002_counters.h"
+#include "../game/ov002_slot_stats.h"
 
 /* Counts the player's active copies of a Spell or Trap that can still take a counter. */
 int Ov002_CountSpellTrapsBelowCounterLimit(int player, int cardId) {

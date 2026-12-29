@@ -3,8 +3,6 @@
 
 extern char gOv002_SmallCardPictureNameFormat[];
 extern char gOv002_CardMoveSecondPicturePath[];
-extern int Ov002_GetDuelEffectPosition(Ov002Animation *effects, int player, int area, int index,
-        Ov002EffectPoint *out);
 
 int Ov002_UpdateCardMoveEffect(Ov002Animation *self) {
     switch (self->step) {

@@ -1,15 +1,10 @@
+#include "../game/card_properties.h"
+#include "../game/wifi_link.h"
 #include "../game/card_text.h"
 #include <runtime/stdio.h>
 
 extern TextState gCardTextTextState;
 extern char gCardUnknownTypeName[], gCardTextTypeLineFormat[];
-extern void *Card_ReadText(int card);
-extern char *DialogText_Get(int index);
-extern char *Card_GetTypeName(int type);
-extern char *Card_GetKindName(int kind);
-extern u32 Card_GetType(int id);
-extern u32 Card_GetKind(int id);
-extern int Link_GetSignalStrength(void);
 
 /* The background holds the scrolling name and the link indicator. The foreground
  * adds the card details, with one more line of description drawn each frame. */

@@ -1,10 +1,7 @@
+#include "../game/puzzle_path.h"
 #include "../game/system_calls.h"
 
 extern int ReferenceRoom_IsOpen(void);
-extern int Tutorial_UpdateShown(void);
-extern int Puzzle_UpdateShown(void);
-extern int Tutorial_TakeCompleted(int part);
-extern int Puzzle_TakeCompleted(int difficulty);
 
 /* The scripts to run, as REFERENCE_ bits. Mode 0 is the arrival: are there new items? Mode 1 is
  * when the player leaves: which completed sets have not been reported yet? */

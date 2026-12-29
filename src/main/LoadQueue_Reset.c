@@ -1,6 +1,5 @@
+#include "game/script_layers.h"
 #include "game/script_state.h"
-
-extern void Memory_Free(void *block);
 
 /* The original advances the end of the ring, so it only frees data at the front. */
 int LoadQueue_Reset(void) {

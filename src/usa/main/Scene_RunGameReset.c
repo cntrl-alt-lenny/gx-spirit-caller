@@ -1,4 +1,4 @@
-extern void Scene_Reset(void);
+#include "../game/scene.h"
 
 int Scene_RunGameReset(void) {
     Scene_Reset();

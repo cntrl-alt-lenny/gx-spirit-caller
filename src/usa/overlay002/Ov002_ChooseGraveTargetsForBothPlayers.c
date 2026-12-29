@@ -1,9 +1,9 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_CanSpecialSummon(int player);
-extern void Ov002_RequestGraveCardChoice(int player, int effectId, int filter);
-extern int Ov002_FindInGrave(int player, int copy);
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_choose_targets.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_request.h"
+#include "../game/ov002_summon_rules.h"
 
 int Ov002_ChooseGraveTargetsForBothPlayers(Ov002Effect *effect) {
     int player = DUEL.turnPlayer ^ EFFECTS.handlerState;

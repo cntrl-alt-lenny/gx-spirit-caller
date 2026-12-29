@@ -1,6 +1,6 @@
 #include "game/ov002_ai.h"
-
-extern int Ov002_GetHandCardLevel(int side, int copy);
+#include "game/ov002_ai_targets.h"
+#include "game/ov002_card_search.h"
 
 int Ov002_AiScoreByHandLevel(int player, int handIndex) {
     Ov002CardWord *card = &DUEL.players[player & 1].hand[handIndex];

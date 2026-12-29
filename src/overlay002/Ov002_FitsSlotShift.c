@@ -1,8 +1,6 @@
 #include "game/ov002_battle.h"
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_CanAttackMonster(int player, int slot, int targetPlayer, int targetSlot,
-        int checkRestrictions);
+#include "game/ov002_attack.h"
 
 /* Another monster of the player that the attacker could attack in place of the present target. */
 int Ov002_FitsSlotShift(Ov002Effect *effect, int player, int slot) {

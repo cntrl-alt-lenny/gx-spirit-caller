@@ -1,3 +1,4 @@
+#include "game/dwc_connections.h"
 #include "game/dwc_session.h"
 
 int Dwc_IsLinkLost(void) {

@@ -1,6 +1,8 @@
 #include "../game/ov002_list_view.h"
 #include "../game/ov002_list.h"
 #include "../game/ov002_view.h"
+#include "../game/ov002_dialog_text.h"
+#include "../game/ov002_list_actions.h"
 
 #include <runtime/stdio.h>
 
@@ -14,18 +16,7 @@ enum {
     TEXT_ADJUSTED = 0x251, TEXT_ANY_NUMBER = 0x252
 };
 
-extern char *DialogText_Get(int index);
-extern int Ov002_GetListSelectionLimit(void);
-extern int Ov002_GetCardListCount(void);
-extern void Ov002_InitDialogButton(Ov002DialogButton *button, int x, int y, int label,
-        int tiles, int value);
-/* text is a text number or the address of a text. */
-extern void Ov002_OpenDialog(Ov002Dialog *self, int mode, u32 text, u32 bits);
-extern void Ov002_BuildCardListIndices(Ov002Dialog *dialog);
-extern void Ov002_DrawDialogFrame(Ov002Dialog *dialog, int rows);
-extern void Ov002_SortCardList(Ov002Dialog *dialog, int mode);
 extern int Ov002_GetDialogTop(Ov002Dialog *dialog);
-extern void Ov002_ToggleCardText(Ov002ActionMenu *menu);
 
 /* Opens the dialog for the current card list. Its buttons are one to close a view, one to confirm a
  * single card, or three for several cards. More cards than fit get a slider. */
@@ -85,8 +76,8 @@ void Ov002_OpenCardListDialog(Ov002Dialog *dialog, int kind) {
         {
             int y = Ov002_GetDialogTop(dialog);
 
-            dialog->sliderX = 32;
-            dialog->sliderY = y + 105;
+            dialog->slider.x = 32;
+            dialog->slider.y = y + 105;
         }
         /* Width, border, size of the thumb and length of the track, as in Ov002Slider. */
         dialog->list.slider.width = 22;

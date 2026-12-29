@@ -1,8 +1,8 @@
 #include "../game/ov002_duel.h"
+#include "../game/ov002_slot_stats.h"
+#include "../game/ov002_summon_rules.h"
 
 extern int Card_IsToken(int id);
-extern int Ov002_IsNormalMonsterInSlot(int player, int slot);
-extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
 
 struct Self {
     unsigned short f0;

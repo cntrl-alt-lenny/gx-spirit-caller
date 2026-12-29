@@ -1,11 +1,9 @@
+#include "game/gs_sockets.h"
 #include "game/datagrams.h"
 
 extern int gGsServiceStatus;
-extern int Gs_ParseAvailabilityReply(signed char *reply, int len, unsigned char *sender, int *out);
-extern void Gs_SendAvailabilityQuery(void);
 extern int Gs_ReceiveDatagram(int sock, void *buffer, int size, int flags, SocketAddress *from,
                               int *fromLen);
-extern int Gs_CloseSocket(int socket);
 extern int Gs_IsSocketReadable(int a0);
 
 int Gs_PollAvailability(void) {

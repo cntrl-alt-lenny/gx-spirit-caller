@@ -1,8 +1,6 @@
 #include "game/ov002_duel.h"
-
-extern int Ov002_IsHandOpen(int a0);
-extern unsigned int Ov002_Random(unsigned int upperBound);
-extern void Ov002_CopyCardWord(Ov002CardWord *dst, const Ov002CardWord *src);
+#include "game/ov002_card_search.h"
+#include "game/ov002_piles.h"
 
 int Ov002_ShuffleClosedHand(int player)
 {

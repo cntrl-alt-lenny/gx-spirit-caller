@@ -1,7 +1,5 @@
 #include "game/ov002_effect.h"
 
-extern int Ov002_CanEffectDestroySlot(Ov002Effect *card, int side, int slot, int check);
-
 int Ov002_CanOpposingCardDestroySlot(int player, int slot, int cardId, int sourceSlot, int check)
 {
     Ov002Effect effect = {0};

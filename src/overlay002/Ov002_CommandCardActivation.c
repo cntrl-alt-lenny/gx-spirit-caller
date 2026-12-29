@@ -1,11 +1,10 @@
 #include "game/ov002_command.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_piles.h"
+#include "game/ov002_screen.h"
+#include "game/ov002_slot_stats.h"
 
-extern unsigned int Ov002_FindCard(unsigned int copy);
-extern void Ov002_MoveGraveCopyToEnd(int player, int copy);
-extern void Ov002_MoveRemovedCopyToEnd(int player, u16 copy);
-extern int Ov002_GetRawCardIdAt(int player, int area, int index);
 #include "game/ov002_screen_command.h"
-extern int Ov002_IsScreenCommandBusy(int screen);
 
 void Ov002_CommandCardActivation(void) {
     int player = COMMAND_PLAYER;

@@ -1,17 +1,11 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
-extern int Ov002_FindFreeSpellZone(int player);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern void Ov002_QueueMoveCopyToSlot(int sourcePlayer, int area, int copy, int targetPlayer,
-        int slot, int faceUp, int battlePosition);
-extern void Ov002_QueueSetSlotCounter(int player, int slot, int value);
-extern void Ov002_QueueShowCardEffect(int player, int cardId);
-extern int Ov002_DealEffectDamage(Ov002Effect *effect, int player, int amount);
-extern int Ov002_PlaceDeckCardById(int player, int cardId, int slot);
-extern void Ov002_QueueSetHandOpen(int player, int open);
-extern void Ov002_QueueDeckShuffle(int player);
-extern void Ov002_RequestShowOtherDeck(int player);
+#include "game/ov002_costs.h"
+#include "game/ov002_display_commands.h"
+#include "game/ov002_piles.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_queue_moves.h"
+#include "game/ov002_request.h"
+#include "game/ov002_resolve.h"
 
 /* Places the next Spirit Message from the hand or the deck. The slot's counter says how many are
  * out. If neither has it, the player shows the hand and the deck. */

@@ -1,8 +1,6 @@
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_effects.h"
-
-extern int Ov002_GetEquippedSlot(int player, int slot);
-extern int Ov002_CanRetargetEquip(int player, int slot, int targetPlayer, int targetSlot);
+#include "game/ov002_choose_targets.h"
 
 /* The first target is an equip card. Fits a monster it could move to, other than the one it is on
  * now; nothing fits if it is on none. */

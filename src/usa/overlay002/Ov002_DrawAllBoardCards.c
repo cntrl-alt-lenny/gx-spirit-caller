@@ -5,10 +5,6 @@ typedef struct { u8 pad[0x38]; u32 flags; } FlagData;
 
 extern FlagData gSharedState;
 
-extern void Ov002_DrawHand(Ov002HandView *hand);
-extern void Ov002_DrawPile(Ov002PileView *pile);
-extern void Ov002_DrawBoardCard(Ov002BoardCard *card);
-
 /* Draws the hands, the piles (local player's first) and the cards on the field. */
 void Ov002_DrawAllBoardCards(Ov002BoardEntries *entries) {
     int i, j;

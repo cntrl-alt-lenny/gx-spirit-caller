@@ -1,9 +1,10 @@
+#include "../game/card_properties.h"
+#include "../game/graphics_file.h"
+#include "../game/script_layers.h"
 #include "../game/script_objects.h"
 
 struct GraphicsFile;
-extern u16 *GraphicsFile_GetPalette(struct GraphicsFile *file);
 extern int String_Find(const char *text, const char *pattern);
-extern void *Card_LoadSmallPicture(int id);
 extern char gScriptCardPictureDir[];
 
 typedef struct {

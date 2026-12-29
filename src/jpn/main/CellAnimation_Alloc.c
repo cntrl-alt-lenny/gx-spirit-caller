@@ -1,3 +1,4 @@
+#include "../game/cell_animation.h"
 #include "../game/sprite_list.h"
 
 CellAnimation *CellAnimation_Alloc(int count) {

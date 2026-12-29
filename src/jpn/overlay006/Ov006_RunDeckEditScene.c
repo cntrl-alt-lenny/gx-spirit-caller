@@ -1,5 +1,8 @@
 /* Deck building. */
+#include "../game/scene.h"
 #include "../game/ov006_scene.h"
+
+/* Ov004_RunWifiScene  the scene of the Wi-Fi connection */
 
 /* Names are up to this long on the keyboard, with the 0 at the end. */
 #define TYPED_NAME_SIZE 28
@@ -23,8 +26,6 @@ typedef struct {
 char gOv006_TypedName[TYPED_NAME_SIZE];
 DeckEdit gOv006_DeckEdit;
 extern SceneStep gOv006_DeckEditSteps[];
-
-extern int Ov004_RunWifiScene(void);           /* the scene of the Wi-Fi connection */
 
 /* From the main menu: returns 1 at the end. */
 int Ov006_RunDeckEditScene(void) {
@@ -87,17 +88,17 @@ int Ov006_InitDeckEditScreens(int use3d) {
 }
 
 int Ov006_CloseDeckEditScreens(void) {
-    CloseScreens(&gOv006_DeckEdit.scene);
+    CloseScreens(&gOv006_DeckEdit.scene.uses3d);
     return 1;
 }
 
 int Ov006_UpdateDeckEditScripts(void) {
-    UpdateScripts(&gOv006_DeckEdit.scene);
+    UpdateScripts(&gOv006_DeckEdit.scene.uses3d);
     return 1;
 }
 
 int Ov006_DrawDeckEditScripts(void) {
-    DrawScripts(&gOv006_DeckEdit.scene);
+    DrawScripts(&gOv006_DeckEdit.scene.uses3d);
     return 1;
 }
 

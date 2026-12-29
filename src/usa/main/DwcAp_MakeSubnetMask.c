@@ -1,6 +1,8 @@
 /* DwcAp_MakeSubnetMask — build mask (~0u << (32-n)) by a shift loop, then byteswap it.
  * Class D: loop-built shift + 4-byte reverse (and/orr assembly).
  * Leaf, no struct. arg r0 = n (1..32). */
+#include "../game/dwc_ap.h"
+
 unsigned DwcAp_MakeSubnetMask(int n) {
     int k = 0x20 - n;
     unsigned mask = ~0u;

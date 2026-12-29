@@ -1,7 +1,6 @@
 #include "game/ov002_ai.h"
-
-extern int Ov002_AiIsOpponentsEndPhase(Ov002Effect *effect);
-extern int Ov002_CountRemovedMonstersExceptValue80(int player);
+#include "game/ov002_ai_event.h"
+#include "game/ov002_card_search.h"
 
 int Ov002_AiRepliesWithGraverobbersRetribution(Ov002Effect *effect) {
     if (Ov002_AiIsOpponentsEndPhase(effect) == 0) {

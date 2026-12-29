@@ -1,9 +1,6 @@
 #include "game/ov002_duel.h"
 #include "game/ov002_effect.h"
-
-extern int Ov002_CanChangeControl(int player, int slot, int cardId);
-extern int Ov002_IsSlotUnaffectedByEffect(Ov002Effect *effect, int player, int slot);
-extern int Ov002_GetSlotLevel(int player, int slot);
+#include "game/ov002_slot_stats.h"
 
 int Ov002_FitsSlotTakeOpposingLevelThreeOrLess(Ov002Effect *effect, int player, int idx) {
     Ov002CardWord *slot;

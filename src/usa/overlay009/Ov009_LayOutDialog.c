@@ -1,12 +1,14 @@
+#include "../game/card_data.h"
 #include "../game/ov009_core.h"
 
-extern int Card_GetName(int card);                 /* its name */
+/* Card_GetName  its name */
 
 /* The text has tiles 0x168 and up in palette 7, the border tiles 0x15e to 0x166 in palette 8. */
 #define DIALOG_COLUMNS 28
+#define DIALOG_ROWS 8
 #define TEXT_WIDTH (DIALOG_COLUMNS * 8)
 #define TEXT_TILE 0x168
-#define TEXT_TILES(tiles) ((tiles) + TEXT_TILE * 0x20)
+#define TEXT_TILES(tiles) ((tiles) + TEXT_TILE * TILE_SIZE)
 enum {
     TILE_TOP_LEFT = 0x15e, TILE_TOP, TILE_TOP_RIGHT,
     TILE_LEFT, TILE_MIDDLE, TILE_RIGHT,
@@ -15,10 +17,8 @@ enum {
 
 /* Writes the text and the words of the buttons, and puts the border around them. */
 int Ov009_LayOutDialog(Dialog *dialog, int type, int text) {
-    struct {
-        char chars[256];
-    } string;
-    int tiles;
+    char string[256];
+    char *tiles;
     int rows, tile, planes;
     u16 *map;
 
@@ -33,16 +33,16 @@ int Ov009_LayOutDialog(Dialog *dialog, int type, int text) {
         dialog->type = DIALOG_OK;
         switch (dialog->text) {
         case TEXT_TOO_EXPENSIVE:
-            OS_SPrintf(string.chars, GameText_Get(dialog->text + TEXT_PASSWORDS),
+            OS_SPrintf(string, GameText_Get(dialog->text + TEXT_PASSWORDS),
                 gOv009_Keypad.price);
             break;
         case TEXT_NOT_AVAILABLE:
-            OS_SPrintf(string.chars, GameText_Get(dialog->text + TEXT_PASSWORDS));
+            OS_SPrintf(string, GameText_Get(dialog->text + TEXT_PASSWORDS));
             break;
         case TEXT_ACQUIRED: {
             const char *format = GameText_Get(dialog->text + TEXT_PASSWORDS);
 
-            OS_SPrintf(string.chars, format,
+            OS_SPrintf(string, format,
                 Card_GetName(Ov009_GetDisplayCard(&gOv009_Display)));
             break;
         }
@@ -50,19 +50,19 @@ int Ov009_LayOutDialog(Dialog *dialog, int type, int text) {
         break;
     case DIALOG_YES_NO:
         dialog->type = DIALOG_YES_NO;
-        OS_SPrintf(string.chars, GameText_Get(dialog->text + TEXT_PASSWORDS),
+        OS_SPrintf(string, GameText_Get(dialog->text + TEXT_PASSWORDS),
             gOv009_Keypad.price);
         break;
     case DIALOG_NO_BUTTON:
         dialog->type = DIALOG_NO_BUTTON;
-        OS_SPrintf(string.chars, GameText_Get(dialog->text + TEXT_PASSWORDS));
+        OS_SPrintf(string, GameText_Get(dialog->text + TEXT_PASSWORDS));
         break;
     }
 
-    tiles = (int)Vram_GetBankBaseCD();
-    MIi_CpuClearFast(0, (void *)TEXT_TILES(tiles), 0x1c00);
-    Text_InitArea(&gTextState, DIALOG_COLUMNS, 8);
-    Text_DrawWithOutline(&gTextState, string.chars, TEXT_TILES(tiles), 2, 2, 12);
+    tiles = Vram_GetBankBaseCD();
+    MIi_CpuClearFast(0, TEXT_TILES(tiles), DIALOG_COLUMNS * DIALOG_ROWS * TILE_SIZE);
+    Text_InitArea(&gTextState, DIALOG_COLUMNS, DIALOG_ROWS);
+    Text_DrawWithOutline(&gTextState, string, TEXT_TILES(tiles), 2, 2, 12);
     dialog->height = gTextState.y + 12;
     switch (dialog->type) {
     case DIALOG_OK: {
@@ -70,10 +70,10 @@ int Ov009_LayOutDialog(Dialog *dialog, int type, int text) {
 
         dialog->height += 8;
         dialog->buttonY = dialog->height;
-        OS_SPrintf(string.chars, GameText_Get(TEXT_OK));
+        OS_SPrintf(string, GameText_Get(TEXT_OK));
         width = Text_GetWidth(GameText_Get(TEXT_OK), 12);
         width = (TEXT_WIDTH - width) / 2;
-        Text_DrawWithOutline(&gTextState, string.chars, TEXT_TILES(tiles), width + 2, dialog->height,
+        Text_DrawWithOutline(&gTextState, string, TEXT_TILES(tiles), width + 2, dialog->height,
             12);
         dialog->height += 12;
         break;
@@ -83,14 +83,14 @@ int Ov009_LayOutDialog(Dialog *dialog, int type, int text) {
 
         dialog->height += 8;
         dialog->buttonY = dialog->height;
-        OS_SPrintf(string.chars, GameText_Get(TEXT_YES));
+        OS_SPrintf(string, GameText_Get(TEXT_YES));
         width = Text_GetWidth(GameText_Get(TEXT_YES), 12);
         width = (TEXT_WIDTH / 2 - width) / 2;
-        Text_DrawWithOutline(&gTextState, string.chars, TEXT_TILES(tiles), width, dialog->height, 12);
-        OS_SPrintf(string.chars, GameText_Get(TEXT_NO));
+        Text_DrawWithOutline(&gTextState, string, TEXT_TILES(tiles), width, dialog->height, 12);
+        OS_SPrintf(string, GameText_Get(TEXT_NO));
         width = Text_GetWidth(GameText_Get(TEXT_NO), 12);
         width = (TEXT_WIDTH / 2 - width) / 2;
-        Text_DrawWithOutline(&gTextState, string.chars, TEXT_TILES(tiles), width + TEXT_WIDTH / 2,
+        Text_DrawWithOutline(&gTextState, string, TEXT_TILES(tiles), width + TEXT_WIDTH / 2,
             dialog->height, 12);
         dialog->height += 12;
         break;
@@ -100,7 +100,7 @@ int Ov009_LayOutDialog(Dialog *dialog, int type, int text) {
     {
         int nextTile, y, x;
 
-        map = (u16 *)((char *)G2S_GetBG0ScrPtr() + 0x44);
+        map = G2S_GetBG0ScrPtr() + MAP_AT(2, 1);
         nextTile = TEXT_TILE;
         rows = dialog->height / 8;
         if (dialog->height % 8) {
@@ -108,15 +108,15 @@ int Ov009_LayOutDialog(Dialog *dialog, int type, int text) {
         }
         for (y = 0; y < rows; y++) {
             for (x = 0; x < DIALOG_COLUMNS; x++) {
-                map[x] = nextTile | 0x7000;
+                map[x] = nextTile | MAP_PALETTE(7);
                 nextTile = (u16)(nextTile + 1);
             }
-            map += 32;
+            map += MAP_COLUMNS;
         }
     }
     {
         int y, x;
-        u16 *border = (u16 *)((char *)G2S_GetBG1ScrPtr() + 2);
+        u16 *border = G2S_GetBG1ScrPtr() + MAP_AT(1, 0);
 
         for (y = 0; y < rows + 2; y++) {
             for (x = 0; x < DIALOG_COLUMNS + 2; x++) {
@@ -148,9 +148,9 @@ int Ov009_LayOutDialog(Dialog *dialog, int type, int text) {
                         tile = TILE_BOTTOM;
                     }
                 }
-                border[x] = tile | 0x8000;
+                border[x] = tile | MAP_PALETTE(8);
             }
-            border += 32;
+            border += MAP_COLUMNS;
         }
     }
 

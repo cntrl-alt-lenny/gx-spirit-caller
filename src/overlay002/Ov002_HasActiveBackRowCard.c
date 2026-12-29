@@ -1,6 +1,6 @@
 #include "game/ov002_effects.h"
-
-extern int Ov002_GetSlotCardId(int player, int slot);
+#include "game/ov002_field_counts.h"
+#include "game/ov002_slot_stats.h"
 
 int Ov002_HasActiveBackRowCard(int player, int cardId) {
     int slot;

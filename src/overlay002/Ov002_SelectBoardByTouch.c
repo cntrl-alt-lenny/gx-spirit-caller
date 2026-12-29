@@ -10,10 +10,6 @@ enum {
     SLOTS_WIDTH = MONSTER_SLOTS * SLOT_WIDTH, REMOVED_RIGHT = 187
 };
 
-extern int Ov002_HitTestHand(Ov002HandView *hand, int x, int y);
-extern int Ov002_ScrollHandToCard(Ov002HandView *hand, int index);
-extern void Ov002_RefreshSelectableCards(Ov002BoardMarkers *board, int reset);
-
 /* Moves the cursor to the touched card or zone. Returns 0 when the point is beside all of them. */
 int Ov002_SelectBoardByTouch(Ov002BoardMarkers *self, int x, int y) {
     int i, handIndex;

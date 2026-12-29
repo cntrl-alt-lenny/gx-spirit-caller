@@ -1,7 +1,6 @@
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_turn.h"
-
-extern int Ov002_CanActivateSummonTrapMonster(Ov002Effect *effect, Ov002Effect *previous);
+#include "../game/ov002_activation_summon.h"
 
 /* Only in a main phase, of either player. */
 int Ov002_CanActivateEmbodimentOfApophis(Ov002Effect *effect, Ov002Effect *previous) {

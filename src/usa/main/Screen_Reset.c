@@ -1,19 +1,9 @@
+#include "../game/vram_reset.h"
 #include "../game/scene2d.h"
 
 #include <nitro/gx.h>
 
 /* Reset the video memory banks before resetting the display modes. */
-extern int Vram_ResetBgBanks(void);
-extern int Vram_ResetSubBgBanks(void);
-extern int Vram_ResetObjBanks(void);
-extern int Vram_ResetSubObjBanks(void);
-extern int Vram_ResetBgExtPaletteBanks(void);
-extern int Vram_ResetObjExtPaletteBanks(void);
-extern int GX_ResetBankForSubBGExtPltt(void);
-extern int GX_ResetBankForSubOBJExtPltt(void);
-extern int Vram_ResetTextureBanks(void);
-extern int Vram_ResetTexturePaletteBanks(void);
-extern int Vram_ResetClearImageBanks(void);
 
 void Screen_Reset(void) {
     Vram_ResetBgBanks();

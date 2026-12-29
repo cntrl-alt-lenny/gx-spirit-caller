@@ -4,7 +4,7 @@ extern u32 gDuelEffectsMainMeshDepthAndId[];
 extern u32 gDuelEffectsMainMeshPosition[];
 extern u32 gDuelEffectsMainMeshRotate[];
 extern u32 gDuelEffectsMainMeshVerticesByZ[];
-extern unsigned char gDuelEffectsMainMeshFade[];
+#include "game/script_fragments.h"
 
 u32 gDuelEffectsMainMeshFadeAndOrientCommands[] = {
     SC_SET(33, 0),

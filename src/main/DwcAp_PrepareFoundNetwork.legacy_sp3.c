@@ -1,9 +1,8 @@
+#include "game/dwc_ap_scan.h"
 #include <nitro/mi.h>
 
 #include "game/dwc_session.h"
 
-extern int DwcAp_FillOptionsForNetworkKind(DwcApWork *work, int kind, WepOptions *out);
-extern unsigned char DwcAp_NextMatchingNetworkKind(DwcApWork *work);
 static inline int flag(DwcApFound *network) {
     int bit = (network->flags >> 4) & 1;
     return bit;
@@ -15,7 +14,7 @@ int DwcAp_PrepareFoundNetwork(DwcApWork *work) {
     work->networkKind = DwcAp_NextMatchingNetworkKind(work);
     MI_CpuFill8(&work->wep, 0, sizeof(work->wep));
     if (DwcAp_FillOptionsForNetworkKind(work, work->networkKind, &work->wep)) {
-        work->unkd0b = 1;
+        work->useConnectOption40000 = 1;
         if (flag(network) == 0) {
             work->foundState[work->joinIndex].result = 3;
             return 9;
@@ -25,14 +24,14 @@ int DwcAp_PrepareFoundNetwork(DwcApWork *work) {
             return 9;
         }
     } else {
-        work->unkd0b = 0;
+        work->useConnectOption40000 = 0;
         if (flag(network) == 1) {
             work->foundState[work->joinIndex].result = 3;
             return 9;
         }
     }
-    work->unkd14[1] = 0;
-    work->unkd14[0] = 0;
+    work->attemptIndex = 0;
+    work->connectFailure = 0;
     return 8;
 }
 

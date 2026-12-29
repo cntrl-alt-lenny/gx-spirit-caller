@@ -1,10 +1,8 @@
 /* DwcFriends_RemoveDuplicate: if a record before friendIndex has this profile ID, the player is saved twice:
  * remove one of the two records, best the one that is not accepted yet. Return 1 if so. */
+#include "../game/dwc_friends.h"
 #include "../game/dwc_session.h"
 #include <nitro/dwc_friend.h>
-
-extern int DwcFriends_GetFriendProfileId(int friendIndex);
-extern void DwcFriends_DeleteEntry(DwcRecord *friends, int removedIndex, int sameAsIndex);
 
 int DwcFriends_RemoveDuplicate(DwcRecord *friends, int friendIndex, int profileId) {
     int i;

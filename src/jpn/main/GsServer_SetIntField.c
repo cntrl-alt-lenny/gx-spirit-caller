@@ -4,9 +4,9 @@ extern char gGsServerIntFormat[]; /* "%d" */
 struct GsServer;
 extern void GsServer_SetStringField(struct GsServer *server, char *name, char *value);
 
-void GsServer_SetIntField(void *p0, void *p1, int value) {
-    char rec[20];
+void GsServer_SetIntField(void *server, void *name, int value) {
+    char text[20];
 
-    sprintf(rec, gGsServerIntFormat, value);
-    GsServer_SetStringField(p0, p1, rec);
+    sprintf(text, gGsServerIntFormat, value);
+    GsServer_SetStringField(server, name, text);
 }

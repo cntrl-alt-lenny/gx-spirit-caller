@@ -1,5 +1,4 @@
-extern unsigned int Ov002_AiGetTributeMask(int player, int forSummon);
-extern int Ov002_AiPickPreferredTributeFromMask(int player, int forSummon, unsigned int mask);
+#include "../game/ov002_ai_targets.h"
 
 int Ov002_AiFindPreferredTribute(int player, int forSummon) {
     unsigned int mask = Ov002_AiGetTributeMask(player, forSummon);

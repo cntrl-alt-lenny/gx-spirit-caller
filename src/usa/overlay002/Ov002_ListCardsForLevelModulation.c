@@ -1,9 +1,8 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/card_text.h"
+#include "../game/ov002_summon_rules.h"
 
-extern int Card_IsMonster(int id);
 extern int Card_IsLvMonster(int id);
-extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
-extern int Ov002_PassesRevivalMarkCheck(Ov002CardWord *card);
 
 /* The "LV" monsters in the player's grave that can be Special Summoned. */
 void Ov002_ListCardsForLevelModulation(int player, int unusedCard, int unusedFilter) {

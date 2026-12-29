@@ -62,4 +62,19 @@ typedef struct WidePrintfFormat {
 /* The conversions test the precision, and some lengths, against this. A result can be longer. */
 #define PRINTF_CONVERSION_MAX 509
 
+extern void __dorounddecup(BaseTen *number, int count);
+extern int __equals_dec(const BaseTen *left, const BaseTen *right);
+extern int __less_dec(const BaseTen *left, const BaseTen *right);
+extern void __minus_dec(BaseTen *difference, const BaseTen *larger, const BaseTen *smaller);
+extern void __num2dec(const DigitRequest *request, double value, BaseTen *out);
+extern void __num2dec_internal(BaseTen *out, double value);
+extern void __rounddec(BaseTen *number, int count);
+extern void __str2dec(BaseTen *out, const char *text, int power10);
+extern void __timesdec(BaseTen *product, const BaseTen *left, const BaseTen *right);
+extern void __two_exp(BaseTen *out, int exponent);
+extern void __ull2dec(BaseTen *out, unsigned long long value);
+extern int count_digits(unsigned short *digits, int n);
+extern void round_decimal(BaseTen *d, int n);
+extern void round_decimal__wide(BaseTen *value, int n);
+
 #endif

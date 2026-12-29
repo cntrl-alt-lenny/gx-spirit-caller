@@ -1,9 +1,9 @@
 #include "game/ov002_areas.h"
 #include "../game/ov002_duel.h"
+#include "../game/ov002_list_actions.h"
+#include "../game/ov002_summon_rules.h"
 
 extern int Card_IsInSet1837_1913_1962_19BF(int card);
-extern int Ov002_CanSpecialSummonCard(int player, int cardId);
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 
 void Ov002_ListCardsForCard6514(int player, int unused1, int unused2)
 {

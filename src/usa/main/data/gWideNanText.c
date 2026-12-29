@@ -1,3 +1,3 @@
-unsigned short gWideNanText[4] = {
-    0x004e, 0x0041, 0x004e, 0x0000,
-};
+#include "../../game/format_text.h"
+
+unsigned short gWideNanText[4] = L"NAN";

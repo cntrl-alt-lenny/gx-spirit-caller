@@ -1,6 +1,5 @@
 #include "ov004_wifi.h"
 
-extern u16 gOv004_AccessPointScroll;
 extern u8 gOv004_AccessPointCursor;
 
 void Ov004_OpenAccessPoints(void) {

@@ -1,17 +1,23 @@
 #include "runtime/intrinsics.h"
-typedef struct { char pad[0x4a8]; unsigned short kind; } Context;
-void GsServerList_ReadAddress(Context *ctx, unsigned char *s, int n, void *value, unsigned short *kind) {
+#include "game/server_browser.h"
+
+void GsServerList_ReadAddress(GsServerList *list, unsigned char *data, int len, void *address,
+        unsigned short *port) {
     unsigned char flags;
-    if (n < 5) return;
-    flags = *s;
-    s++;
-    __memcpy(value, s, 4);
-    s += 4;
-    n -= 5;
-    if (flags & 0x10) {
-        if (n < 2) return;
-        __memcpy(kind, s, 2);
+
+    if (len < 5) {
+        return;
+    }
+    flags = *data++;
+    __memcpy(address, data, 4);
+    data += 4;
+    len -= 5;
+    if (flags & GS_ENTRY_PORT) {
+        if (len < 2) {
+            return;
+        }
+        __memcpy(port, data, 2);
     } else {
-        *kind = ctx->kind;
+        *port = list->defaultPort;
     }
 }

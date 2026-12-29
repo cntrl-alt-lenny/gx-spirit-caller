@@ -1,4 +1,5 @@
 #include "game/ov002_turn.h"
+#include "game/ov002_request.h"
 
 void Ov002_ActivatePlayerRequest(void) {
     DUEL.requestActive = 1;

@@ -1,17 +1,12 @@
 #include <nitro/mi.h>
 
-extern void *Memory_AllocForGroup(int size, int alignment, int group);
+#include "game/object3d.h"
 
-typedef struct {
-    char  _pad[0x280];
-    int  *values;
-} Object3d;
-
-int Object3d_SetTextureMatrixOverride(Object3d *object, int index, int value) {
-    if (object->values == 0) {
-        object->values = (int *)Memory_AllocForGroup(0x80, 4, 0);
-        Fill32(0, object->values, 0x80);
+int Object3d_SetTextureMatrixOverride(Object3d *object, int index, Matrix44 *matrix) {
+    if (object->textureMatrices == 0) {
+        object->textureMatrices = Memory_AllocForGroup(0x80, 4, 0);
+        Fill32(0, object->textureMatrices, 0x80);
     }
-    object->values[index] = value;
+    object->textureMatrices[index] = matrix;
     return 1;
 }

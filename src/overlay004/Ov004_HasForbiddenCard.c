@@ -2,7 +2,7 @@
 
 /* Is there a card in the deck of which a deck may have none? */
 int Ov004_HasForbiddenCard(void) {
-    DeckCards *deck = &gSave_DeckCards;
+    DeckCards *deck = &gSave.namedDeck.deck;
     u32 i;
 
     for (i = 0; i < deck->count; i++) {

@@ -1,6 +1,6 @@
 #include "../game/ov002_field.h"
-
-extern int Ov002_SlotMatchesCardId(int a, int b, int c);
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_slot_stats.h"
 
 int Ov002_CountFaceUpSlotMatches(int player, int cardId) {
     int slot;

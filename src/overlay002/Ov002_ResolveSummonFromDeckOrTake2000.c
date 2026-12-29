@@ -1,7 +1,6 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_ResolveSummonFilteredDeckChoice(Ov002Effect *effect, Ov002Effect *unusedPrevious);
-extern int Ov002_DealEffectDamage(Ov002Effect *effect, int side, int amount);
+#include "game/ov002_costs.h"
+#include "game/ov002_resolve_summon.h"
 
 /* targets[3] is set at step 0x7e, where the chosen card is summoned. If that step never came, the
  * player takes 2000 damage at the end. */

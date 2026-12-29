@@ -3,20 +3,15 @@
 #include "game/ov002_prompt.h"
 #include "game/ov002_turn.h"
 #include "game/card_ids.h"
+#include "game/card_text.h"
+#include "game/ov002_battle.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_counters.h"
+#include "game/ov002_piles.h"
+#include "game/ov002_queue_moves.h"
+#include "game/ov002_slot_stats.h"
 
 extern Ov002CardWord gOv002_MovingCard;
-extern int Card_IsMonster(int id);
-extern void Ov002_CopyCardWord(Ov002CardWord *dst, const Ov002CardWord *src);
-extern u32 Ov002_FindCard(u32 copy);
-extern int Ov002_FindInGrave(int player, int copy);
-extern void Ov002_RemoveCardAt(int player, int kind, int extra);
-extern void Ov002_PlaceCardAt(int player, int area, int value, Ov002CardWord *card);
-extern void Ov002_AddToActiveCardCounters(int player, int cardId, int amount);
-extern void Ov002_MoveGraveCopyToEnd(int player, int copy);
-extern void *Ov002_GetCardWord(int player, int area, int index);
-extern int Ov002_GetBattlePositionAt(int player, int area, int index);
-extern int Ov002_IsCardVisible(int player, int area, int index);
-extern int Ov002_IsScreenCommandBusy(int screen);
 
 /* COMMAND.a holds the area, and for one on the field above it the index; with 0xff there
  * Ov002_GetCardWord gives the card saved for the battle.
@@ -72,10 +67,10 @@ void Ov002_CommandRemoveFromPlay(void) {
         card->destroyed = 0;
         card->battleDestructionMark = 0;
         card->fromEarlierTurn = 0;
-        if ((u32)material <= card->unk15) {
-            material = card->unk15;
+        if ((u32)material <= card->moveMarks) {
+            material = card->moveMarks;
         }
-        card->unk15 = material;
+        card->moveMarks = material;
         card->used = 0;
         Ov002_AddToActiveCardCounters(0, SOUL_ABSORPTION, 1);
         Ov002_AddToActiveCardCounters(1, SOUL_ABSORPTION, 1);

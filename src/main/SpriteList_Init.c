@@ -1,7 +1,5 @@
+#include "game/display_load.h"
 #include "game/sprite_list.h"
-
-extern void GXS_LoadOAM(const void *src, unsigned int offset, u32 size);
-extern void GX_LoadOAM(const void *src, unsigned int offset, u32 size);
 
 void SpriteList_Init(int engine) {
     SpriteQueue *queue;

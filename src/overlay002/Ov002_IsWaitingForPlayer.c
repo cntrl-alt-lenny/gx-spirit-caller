@@ -1,9 +1,8 @@
 #include "game/ov002_command.h"
 #include "game/ov002_screen.h"
 #include "game/ov002_turn.h"
-
-extern int Ov002_IsScreenCommandBusy(int screen);
-extern int Ov002_IsAdjustedLinkBalancePositive(void);
+#include "game/ov002_duel_link.h"
+#include "game/ov002_request.h"
 
 /* Whether the duel appears to wait on this player; 0 while a command is queued or running. The
  * computer, the local player and the other console are each tested differently. */

@@ -1,11 +1,6 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int gOv002_PlayerTypes[];
-extern void Ov002_SendSlotsWithoutSourceId(Ov002Effect *effect, int mask);
-extern int Ov002_EffectFitsUnmarkedSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_CountSlotsWhere(Ov002Effect *effect, Ov002SlotTest test);
-extern int Ov002_IsTargetPicked(void);
-extern void Ov002_RecordSelectedAction(int player, int area, int index, int action);
+#include "../game/ov002_field_selection.h"
+#include "../game/ov002_leave_field.h"
 
 /* The first two targets hold a mask of chosen slots per player, the third counts them. At the end
  * the first target takes the count. */

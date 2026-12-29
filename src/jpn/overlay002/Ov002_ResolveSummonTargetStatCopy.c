@@ -1,23 +1,16 @@
 #include "../game/ov002_chain.h"
-#include "game/ov002_core.h"
+#include "../game/ov002_core.h"
+#include "../game/card_data.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_slot_stats.h"
+#include "../game/ov002_summon.h"
+#include "../game/ov002_summon_rules.h"
 
 extern unsigned int Card_GetType(int id);
-extern unsigned int Card_GetAttribute(int id);
 extern unsigned int Card_GetLevel(int id);
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_FindFreeMonsterZone(int player);
-extern int Ov002_IsSlotUnaffectedByEffect(Ov002Effect *effect, int player, int slot);
-extern int Ov002_CanSpecialSummon(int player);
-extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats);
 extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effectKey,
         int kindAndParameter,
         unsigned short value);
-extern u16 Ov002_GetTargetSlot(Ov002Effect *effect, int index);
-extern int Ov002_IsTargetStillThere(Ov002Effect *effect, int index, int *location);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card,
-        int faceUp, int sourceAndFlags);
 
 int Ov002_ResolveSummonTargetStatCopy(Ov002Effect *self) {
     int pair, side, slot;

@@ -1,6 +1,7 @@
 /* Poll for each requested matrix. Copy the position result from 4x4 to 4x3
  * and read the vector matrix directly. Either output may be null. */
 
+#include "game/model_resources.h"
 #include <nitro/g3.h>
 #include <nnsys/g3d_ge.h>
 

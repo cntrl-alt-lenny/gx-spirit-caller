@@ -1,6 +1,7 @@
 /* Vram_DisableTexturePaletteBanks: thunk — `disableBankForX_(gVramBankState_TexturePltt)`. */
 
-extern unsigned int disableBankForX_(unsigned short *p);
+#include "game/vram_banks.h"
+
 extern unsigned short gVramBankState_TexturePltt[];
 
 int Vram_DisableTexturePaletteBanks(void) {

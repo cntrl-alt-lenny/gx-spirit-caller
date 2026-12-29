@@ -1,10 +1,8 @@
+#include "game/sequence_player.h"
+#include "game/sound_capture.h"
+#include "game/sound_commands.h"
 #include <nnsys/snd.h>
 #include "game/library_objects.h"
-
-extern SndCapture gNNSi_SndCaptureState;
-extern void NNSi_SndFaderUpdate(SndFader *fader);
-extern int NNSi_SndFaderIsFinished(SndFader *fader);
-extern void SND_SetChannelVolume(int channels, int volume, int shift);
 
 /* Once a frame, for reverb: moves the volume and stops the capture when the fade out ends. */
 void NNSi_SndCaptureMain(void) {

@@ -1,9 +1,5 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_GetSlotBaseAttack(int player, int slot);
-extern int Ov002_DealEffectDamage(Ov002Effect *effect, int side, int amount);
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
+#include "game/ov002_costs.h"
 
 /* Deals half of the target's base ATK to the opponent, if it is still there and fits. The player is
  * marked either way, except on EVENT_USE_SPELL_TRAP_TABLE. */

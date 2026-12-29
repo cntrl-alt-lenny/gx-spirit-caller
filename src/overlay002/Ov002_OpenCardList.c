@@ -1,14 +1,8 @@
 #include "game/ov002_list.h"
 #include "game/ov002_prompt.h"
-
-extern int Ov002_GetListSelectionLimit(void);
-extern int Ov002_ListCards(int player, int card, int filter);
-extern int Ov002_AiChooseOneListCard(int player, int effectId, int filter);
-extern int Ov002_AiChooseListCards(int player, int effectId, int filter, int limit);
-extern int Ov002_AiChooseListCardsWithAdjustedLimit(int player, int effectId, int filter,
-        int requested);
-extern int Ov002_AiChooseDeclaredCardId(int player, int id);
-extern void Ov002_ClearDuelBytes(void *dst, int size);
+#include "game/ov002_ai.h"
+#include "game/ov002_ai_targets.h"
+#include "game/ov002_list_actions.h"
 
 void Ov002_OpenCardList(int player, int mode, int card, int filter) {
     CARD_LIST.player = player;

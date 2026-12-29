@@ -1,4 +1,5 @@
 /* The first word of each copied pair is relative to the start of the file. */
+#include "game/object_model.h"
 #include "game/object3d.h"
 #include <nitro/mi.h>
 

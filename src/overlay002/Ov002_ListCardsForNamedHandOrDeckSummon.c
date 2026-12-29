@@ -1,8 +1,8 @@
 #include "game/ov002_effect_steps.h"
+#include "game/ov002_summon_rules.h"
 
 extern int Card_HasSameName(int first, int second);
 extern int Card_ListNamedSummonTargets(int card, int *out);
-extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
 
 /* Lists the cards in the hand and the deck with a name that the effect may summon. For Level Up!
  * and 0x19d8 the filter is the card that is replaced. */

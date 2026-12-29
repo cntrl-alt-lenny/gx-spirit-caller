@@ -1,5 +1,7 @@
 /* Visit every pack to clear all the new marks. */
-extern int Pack_TakeNewMark(int pack);
+
+#include "game/deck.h"
+#include "game/shop_stock.h"
 
 int Store_TakeNewPackMarks(void) {
     int i;

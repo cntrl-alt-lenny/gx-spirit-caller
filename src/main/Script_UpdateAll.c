@@ -1,22 +1,16 @@
+#include "game/script_layers.h"
+#include "game/script_views.h"
 #include "game/script_state.h"
 
-extern int ScriptPlayer_PauseUpdates(Script *slot);     /* pause */
-extern int ScriptObject_RunCommand(ScriptObjectState *object);
-extern int ScriptObject_Compare(ScriptObjectState *object, u32 flags, int index, int right);
+/* ScriptPlayer_PauseUpdates  pause */
 
 /* Per-frame updates for object types 1 to 6. */
 struct ScriptCamera;
-extern int Script_UpdateCamera(struct ScriptCamera *camera);
 struct ScriptLightSet;
-extern int Script_UpdateLights(struct ScriptLightSet *object);
 struct ScriptModel;
-extern int Script_UpdateModel(struct ScriptModel *model);
 struct ScriptBackground;
-extern int Script_UpdateBackground(struct ScriptBackground *background);
 struct ScriptSprite;
-extern int Script_UpdateSprite(struct ScriptSprite *sprite);
 struct ScriptEffect;
-extern int Script_UpdateEffect(struct ScriptEffect *effect);
 
 int Script_UpdateAll(ScriptPlayer *player) {
     ScriptObjectState *object;

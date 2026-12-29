@@ -1,22 +1,12 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_effect_steps.h"
-
-extern void Ov002_ShowPrompt(int player, int text);
-extern int Ov002_AskYesNo(int text);
-extern int Ov002_CanSpecialSummon(int player);
-extern int Ov002_CountSlotsWhere(Ov002Effect *effect, Ov002SlotTest test);
-extern int Ov002_DestroySlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_TributeSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_FitsSlotDestroyAllMonsters(Ov002Effect *effect, int player, int slot);
-extern int Ov002_FitsSlotMagicalDimension(Ov002Effect *effect, int player, int slot);
-extern int Ov002_GetOwnListableHandAction(int player, int area, int index);
-extern int Ov002_ListCards(int player, int card, int filter);
-extern int Ov002_CountFittingSlots(Ov002Effect *effect);
-extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
-extern void Ov002_StartKind10SlotSelection(int player, int selectionCard, Ov002SlotTest filter);
-extern int Ov002_IsTargetPicked(void);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
-extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
+#include "game/ov002_ai_targets.h"
+#include "game/ov002_field_selection.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_summon.h"
+#include "game/ov002_summon_rules.h"
+#include "game/ov002_target_monster.h"
+#include "game/ov002_target_slot.h"
 
 /* Tributes a monster, summons a listed monster from the hand, then may destroy a monster. A step
  * that finds nothing picked goes back to the selection. targetIndex is the place in the hand. */

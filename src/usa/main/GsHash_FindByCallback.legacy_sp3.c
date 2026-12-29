@@ -1,6 +1,6 @@
+#include "../game/buddy_profiles.h"
 #include "../game/buddy_service.h"
 
-extern void *DArray_FindByCallback(DArray *array, int (*fn)(void *, void *), void *arg);
 extern char gGsHashAssertFn[];
 extern char gGsHashFileName[];
 

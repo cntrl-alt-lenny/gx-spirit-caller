@@ -5,7 +5,8 @@
  *     mov r0, #1; bl DwcData_BeginReliableSend(1, a, b, c)
  *     pop
  */
-extern int DwcData_BeginReliableSend(int kind, int id, void *data, int size);
+
+#include "game/dwc_data.h"
 
 int DwcData_SendReliable(int a, void *b, int c) {
     return DwcData_BeginReliableSend(1, a, b, c);

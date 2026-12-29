@@ -2,6 +2,13 @@
 #include "game/ov002_turn.h"
 #include "game/ov002_command.h"
 #include "game/ov002_battle.h"
+#include "game/ov002_buttons.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_counters.h"
+#include "game/ov002_list_view.h"
+#include "game/ov002_records.h"
+#include "game/ov002_slot_stats.h"
+
 struct Ov002PhaseBar;
 struct Ov002BoardView;
 struct Ov002BoardMarkers;
@@ -34,10 +41,9 @@ extern struct {
     char pad92[0x5a];
     u16 id;
 } data_ov002_022d1910;
-extern char gSharedState[];
+#include "game/scene2d.h"
 extern char gOv002_Dialog[];
 extern struct Ov002PhaseBar gOv002_PhaseBar;
-extern Ov002Animation gOv002_DuelEffects;
 /* Reading the ID as a halfword keeps the original load width. */
 typedef struct { u16 id : 13, rest : 3; u16 other; } DisplayCard;
 extern DisplayCard gOv002_DuelCardRecords[];
@@ -47,59 +53,10 @@ extern int Card_IsMonster(int id);
 extern int Card_IsPlacedByEffectOnly(int card);
 struct SoundEntry;
 extern struct SoundEntry *Sound_PlayMusic(int music, int flags, int value, int fade);
-extern u32 Ov002_FindCard(u32 copy);
-extern int Ov002_GetSlotSpellCounterCount(int player, int slot);
-extern int Ov002_GetUncappedSlotCounterCount(int player, int slot);
-extern int Ov002_CountMagicReflectorCounters(int a, int b);
-extern int Ov002_GetRawCardIdAt(int player, int area, int index);
-extern int Ov002_ChooseDuelMusic(void);
-/* Narrowing the ID here adds an instruction to the screen command. */
-extern int Ov002_IsCurrentSpiritCard(int cardId);
-extern void Ov002_SetCardTextView(int showText);
-extern void Ov002_RecordDuelResult(int result, int reason);
-extern void Ov002_RevealHandView(Ov002HandView *hand, int reveal);
-extern void Ov002_RefreshPileView(Ov002PileView *pile);
 struct Ov002Dialog;
-extern void Ov002_OpenDialog(struct Ov002Dialog *self, int mode, u32 text, u32 bits);
-extern void Ov002_StartDuelBannerMode(Ov002Banner *banner, unsigned int mode, int index);
-extern void Ov002_SetBoardCursor(struct Ov002BoardMarkers *board, int player, int area, int index);
-extern Ov002BoardCard *Ov002_FetchBoardCardEntry(Ov002BoardEntries *board, int player,
-        int area, int index);
-extern void Ov002_AddBoardCard(Ov002BoardMarkers *board, int cardId, Ov002BoardLocation *src);
-extern void Ov002_ChangeBoardCardPosition(void *board, Ov002BoardLocation *location);
-extern void Ov002_MoveBoardCard(Ov002BoardMarkers *board, int cardId, Ov002BoardLocation *src,
-        Ov002BoardLocation *dst);
-extern void Ov002_MoveBoardCardImmediately(Ov002BoardMarkers *board, int cardId,
-        Ov002BoardLocation *src, Ov002BoardLocation *dst);
-extern void Ov002_SwapBoardCards(Ov002BoardEntries *board,
-        Ov002BoardLocation *src, Ov002BoardLocation *dst);
-extern void Ov002_ShowBoardCardBriefly(Ov002BoardMarkers *board, int player, int area, int index);
-extern void Ov002_MarkTributeOrFusionMaterial(Ov002BoardMarkers *marks, int player, int area,
-        int index, int fusion);
-extern void Ov002_ConsumeMaterialMark(Ov002BoardMarkers *marks, int player, int area,
-        int index, int fusion);
-extern void Ov002_LoadSelectionCursor(struct Ov002BoardView *unused0);
-extern void Ov002_AddChainLinkDisplay(Ov002BoardMarkers *self, int player,
-        int area, int linkNumber);
-extern void Ov002_StartResolvingLinkDisplay(Ov002BoardMarkers *self, int linkNumber);
-extern void Ov002_RefreshSelectableCards(Ov002BoardMarkers *board, int reset);
-extern void Ov002_StartAttackArrow(Ov002BoardView *board, int target, int targetSlot);
-extern void Ov002_LoadFieldSpellBackground(struct Ov002BoardView *unusedBoard, int fieldIdOrIndex);
 extern void Ov002_PhaseDisplayStub(void *unused0, int unused1);
 struct Ov002Dialog;
-extern void Ov002_OpenCardListDialog(struct Ov002Dialog *dialog, int kind);
-extern void Ov002_SetActionMenuActive(Ov002ActionMenu *menu, u16 active);
-extern void Ov002_SetPhaseBar(struct Ov002PhaseBar *bar, int player, int phase);
 struct Ov002StatusPanel;
-extern void Ov002_SetDuelistExpression(struct Ov002StatusPanel *self, int side, int expression);
-extern void Ov002_SetStatusPhase(Ov002DuelStatus *status, int player, int phase);
-extern void Ov002_SetDisplayedLifePoints(struct Ov002StatusPanel *self, int side, int lifePoints);
-extern void Ov002_StartLifePointChange(struct Ov002StatusPanel *self, signed long side,
-        int delta, int mode);
-extern int Ov002_StartDuelEffect(struct Ov002Animation *effects, int mode, int argument);
-extern int Ov002_SetDuelEffectCard(struct Ov002Animation *effects, int cardId);
-extern int Ov002_SetDuelEffectLocations(struct Ov002Animation *effects, Ov002BoardLocation from,
-        Ov002BoardLocation to);
 
 #define BOARD gOv002_BoardView
 #define BASE ((char *)&BOARD)
@@ -668,7 +625,7 @@ int Ov002_StartScreenCommand(int command, ScreenArgs args) {
             if (cardId == URIA_LORD_OF_SEARING_FLAMES ||
                     (unsigned int)cardId == HAMON_LORD_OF_STRIKING_THUNDER ||
                     cardId == RAVIEL_LORD_OF_PHANTASMS) {
-                *(int *)(gSharedState + 0xbb8) = 1;
+                gSharedState.opponentSummonedUriaHamonOrRaviel = 1;
             }
         }
         return 1;
@@ -741,8 +698,8 @@ int Ov002_StartScreenCommand(int command, ScreenArgs args) {
         int mode = -1;
         switch (notice) {
         case 0:
-            if (*(int *)(gSharedState + 0xbb4) > 0) {
-                *(int *)(gSharedState + 0xbb4) = 0;
+            if (gSharedState.timeLimit > 0) {
+                gSharedState.timeLimit = 0;
                 mode = BANNER_TIME_0;
             }
             break;

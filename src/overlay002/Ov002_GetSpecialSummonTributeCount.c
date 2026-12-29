@@ -1,4 +1,5 @@
 #include "game/ov002_summon.h"
+#include "game/ov002_summon_rules.h"
 
 int Ov002_GetSpecialSummonTributeCount(int cardId) {
     switch (cardId) {

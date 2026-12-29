@@ -4,7 +4,7 @@ extern u32 gListPagePictureWait[];
 extern int gListPagePictureReturn;
 extern u32 gListPagePictureFilePath[];
 extern u32 gListPagePictureOrder[];
-extern unsigned char gListPagePicturePosition[];
+#include "../../game/script_fragments.h"
 extern u32 gListPagePictureFrame[];
 extern u32 gListPagePicturePaletteOffset[];
 extern u32 gListPagePicturePaletteTransition[];

@@ -1,17 +1,16 @@
 #include "../game/ov002_fusion_effect.h"
+#include "../game/ov002_dialog_text.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_resolve_summon.h"
 
 extern int Card_AllowsFusionSubstitute(int x);
-extern void Ov002_SelectListCardByOrder(int order);
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_ResolveFusionSummon(Ov002Effect *effect, Ov002Effect *previous);
-extern void Ov002_FormatDialogNumber(char *destination, const char *format, int value);
 
 /* Choose materials from the list and hand off to the common Fusion resolver at step 0x64. */
 int Ov002_ResolveFusionFromList(Ov002Effect *effect, Ov002Effect *previous) {
     char prompt[256];
     u32 player = effect->player ^ effect->swapPlayer;
 
-    switch (FUSION.step) {
+    switch (FUSION.resolveResult) {
     case RESOLVE_BEGIN:
         if (Ov002_CanActivateEffect(effect, previous) == 0) {
             return 0;

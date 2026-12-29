@@ -1,3 +1,4 @@
+#include "game/socket_service.h"
 #include <game/sockets.h>
 
 /* Marks the socket as shut down: a stream can neither read nor write from here on, even when the

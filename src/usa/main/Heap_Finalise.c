@@ -1,6 +1,6 @@
 /* Heap_Finalise: minimal pass-through thunk to NNSi_FndFinalizeHeap. */
 
-extern void NNSi_FndFinalizeHeap(void *heap);
+#include "../game/heap_ops.h"
 
 void Heap_Finalise(void *p) {
     NNSi_FndFinalizeHeap(p);

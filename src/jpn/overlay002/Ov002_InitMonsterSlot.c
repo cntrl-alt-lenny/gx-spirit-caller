@@ -1,9 +1,7 @@
 /* Ov002_InitMonsterSlot: put a card into an empty slot. */
 #include "../game/ov002_duel.h"
+#include "../game/ov002_slot_stats.h"
 
-extern void Ov002_ClearDuelBytes(void *dst, int size);
-extern void Ov002_CopyCardWord(Ov002CardWord *dst, const Ov002CardWord *src);
-extern void Ov002_WriteSlotFlag(int player, int slot, int kind, int value);
 void Ov002_InitMonsterSlot(int player, int slot, const Ov002CardWord *card, int value, int active)
 {
     Ov002Slot *entry = &gOv002_Duel.players[player & 1].slots[slot];

@@ -1,9 +1,8 @@
 #include "game/ov002_chain.h"
+#include "game/ov002_costs.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_piles.h"
 
-extern int Ov002_CanSlotGoToGrave(int player, int index);
-extern void Ov002_SendHandCardToGrave(int player, void *card, int flags);
-extern int Ov002_SendSlotsToGrave(Ov002Effect *effect, int mask);
-extern int Ov002_DealEffectDamage(Ov002Effect *effect, int side, int amount);
 int Ov002_ResolveChaosEmperorDragonEnvoyOfTheEnd(Ov002Effect *self) {
  int player, i;
  switch (EFFECTS.resolveResult) {

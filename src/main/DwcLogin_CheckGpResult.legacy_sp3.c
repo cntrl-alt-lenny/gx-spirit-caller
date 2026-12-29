@@ -1,4 +1,4 @@
-extern void DwcLogin_FailLogin(int a, int b);
+#include "game/dwc_login.h"
 
 int DwcLogin_CheckGpResult(int param) {
     int r0val;

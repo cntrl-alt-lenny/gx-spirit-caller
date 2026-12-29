@@ -1,7 +1,6 @@
 #pragma thumb on
+#include "game/gs_sockets.h"
 #include "ov004_aoss.h"
-
-extern int SOC_OpenSocket(int family, int sel, int protocol);
 
 /* socket. */
 int Ov004_AossOpenSocket(int family, int type, int protocol) {

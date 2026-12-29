@@ -1,3 +1,3 @@
-unsigned short gWideNegativeNanLowerText[6] = {
-    0x002d, 0x006e, 0x0061, 0x006e, 0x0000, 0x0000,
-};
+#include "../../game/format_text.h"
+
+unsigned short gWideNegativeNanLowerText[6] = L"-nan";

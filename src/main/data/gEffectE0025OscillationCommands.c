@@ -1,6 +1,6 @@
 #include "game/script_commands.h"
 
-extern unsigned char gEffectE0025OscillationDecayCommands[];
+#include "game/script_fragments.h"
 
 u32 gEffectE0025OscillationCommands[] = {
     SC_COPY(50, 35),

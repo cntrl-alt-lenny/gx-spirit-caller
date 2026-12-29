@@ -1,41 +1,9 @@
 #include "game/ov002_tables.h"
-/* Cast entries read the player as unsigned or ignore three trailing parameters. */
-extern int Ov002_EndPhaseGreed(int, int, int, int);
-extern int Ov002_EndPhasePowerBond(int);
-extern int Ov002_EndPhaseCard6417(int, int, int, int);
-extern int Ov002_EndPhaseGodCards(int);
-extern int Ov002_EndPhaseSpiritMonsters(int);
-extern int Ov002_TriggerEndPhaseNeosFusionsWithOne(int, int, int, int);
-extern int Ov002_EndPhaseCard6076(int, int, int, int);
-extern int Ov002_EndPhaseCard6687(int, int, int, int);
-extern int Ov002_EndPhaseCard6688(int, int, int, int);
-extern int Ov002_EndPhaseCard6689(int, int, int, int);
-extern int Ov002_EndPhaseTheWickedWormBeast(int);
-extern int Ov002_EndPhaseMagicalScientist(int, int, int, int);
-extern int Ov002_EndPhaseCard6197(int, int, int, int);
-extern int Ov002_EndPhaseLimiterRemoval(int, int, int, int);
-extern int Ov002_EndPhaseSummonerOfIllusions(int);
-extern int Ov002_EndPhaseArchfiendsRoar(int, int, int, int);
-extern int Ov002_EndPhaseCard6262(int, int, int, int);
-extern int Ov002_EndPhaseCelestialTransformation(int, int, int, int);
-extern int Ov002_EndPhaseRitualForegone(int, int, int, int);
-extern int Ov002_EndPhaseInstantFusion(int, int, int, int);
-extern int Ov002_EndPhaseOverDestiny(int, int, int, int);
-extern int Ov002_EndPhaseCard5640(unsigned int);
-extern int Ov002_EndPhaseReturnFromTheDifferentDimension(unsigned int);
-extern int Ov002_EndPhaseGraverobber(int);
-extern int Ov002_EndPhaseSuperRejuvenation(int);
-extern int Ov002_EndPhaseTwinHeadedBehemoth(int);
-extern int Ov002_EndPhaseDarkNecrofear(int, int, int, int);
-extern int Ov002_EndInterdimensionalMatterTransporter(int);
-extern int Ov002_EndPhaseStrikeNinja(int);
-extern int Ov002_EndPhaseCard5822(int);
-extern int Ov002_EndPhaseCard6332(int);
-extern int Ov002_EndPhaseManticoreOfDarkness(int, int, int, int);
-extern int Ov002_EndPhaseCard6815(int, int, int, int);
-extern int Ov002_EnforceEndPhaseHandLimit(int);
-extern int Ov002_EndPhaseLastTurn(int);
+#include "game/ov002_end_phase.h"
+#include "game/ov002_events.h"
+#include "game/ov002_turn.h"
 
+/* Cast entries read the player as unsigned or ignore three trailing parameters. */
 
 const Ov002PlayerStep gOv002_EndPhaseRepeatedHandlers[] = {
     (Ov002PlayerStep)Ov002_EndPhaseGreed,

@@ -1,5 +1,6 @@
 /* Free an allocated block and report whether there was one. */
-extern void Memory_FreeBlock(void *block);
+
+#include "../game/object_animation.h"
 
 int Object3d_FreeTextureStates(void *block) {
     if (block == 0) {

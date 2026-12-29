@@ -1,7 +1,7 @@
 #include <nitro/os_irq.h>
 #include <nitro/pxi.h>
 
-#include "game/touch_panel.h"
+#include "../game/touch_panel.h"
 
 #define TOUCH_TAG 6
 

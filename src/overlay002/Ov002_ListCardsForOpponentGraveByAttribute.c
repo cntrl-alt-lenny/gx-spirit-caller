@@ -1,8 +1,8 @@
 #include "game/ov002_effect_steps.h"
+#include "game/card_text.h"
+#include "game/ov002_summon_rules.h"
 
-extern int Card_IsMonster(int id);
 extern int Card_IsSpecialSummonOnly(int card);
-extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
 
 /* Lists the monsters in the other player's Graveyard that the player may summon by type and attribute.
  * A Special-Summon-only monster needs its mark. */

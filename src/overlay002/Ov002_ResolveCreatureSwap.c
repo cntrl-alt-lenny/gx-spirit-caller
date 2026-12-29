@@ -1,10 +1,7 @@
 #include "game/ov002_effect_steps.h"
-
-extern void Ov002_RequestChooseEffectTarget(int player, int effectId, int value);
-extern int Ov002_CanChangeControl(int player, int slot, int cardId);
-extern void Ov002_QueueSwapSlots(int player, u16 first, u16 second);
-extern int Ov002_IsSlotUnaffectedByEffect(Ov002Effect *effect, int player, int slot);
-extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
+#include "game/ov002_queue.h"
+#include "game/ov002_queue_moves.h"
+#include "game/ov002_request.h"
 
 /* targetIndex keeps the slot that the player of the card gives, dieAttempt the one that the other
  * player gives. */

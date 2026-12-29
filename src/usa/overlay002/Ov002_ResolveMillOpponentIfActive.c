@@ -1,7 +1,7 @@
 #include "../game/ov002_effect.h"
 #include "../game/ov002_duel.h"
+#include "../game/ov002_resolve_moves.h"
 
-extern int Ov002_ResolveMillOpponentDeck(Ov002Effect *effect, Ov002Effect *unusedPrevious);
 int Ov002_ResolveMillOpponentIfActive(Ov002Effect *self, Ov002Effect *unused) {
     int player=self->player;
     int slot=self->slot;

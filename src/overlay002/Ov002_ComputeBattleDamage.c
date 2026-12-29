@@ -1,71 +1,26 @@
+#include "game/ov002_decision_cards.h"
+#include "game/ov002_effect_cards.h"
 #include "game/ov002_battle.h"
-#include "game/card_ids.h"
+#include "game/ov002_attack.h"
+#include "game/ov002_counters.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_records.h"
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_slot_stats.h"
 
 enum {
-    STONE_STATUE_OF_THE_AZTECS = 0x1292,
-    TORNADO_WALL = 0x13f7,
-    FAIRY_METEOR_CRUSH = 0x1408,
-    OBNOXIOUS_CELTIC_GUARD = 0x147c,
-    CYCLON_LASER = 0x1496,
-    HEART_OF_CLEAR_WATER = 0x150a,
     KISHIDO_SPIRIT = 0x15ec,
-    BIG_BANG_SHOT = 0x1625,
-    WICKED_BREAKING_FLAMBERGE_BAOU = 0x165f,
-    ROD_OF_THE_MIND_S_EYE = 0x1663,
-    DARK_SCORPION_COMBINATION = 0x16a3,
-    THE_SANCTUARY_IN_THE_SKY = 0x175e,
-    SPIRIT_BARRIER = 0x17fe,
-    NINJITSU_ART_OF_DECOY = 0x17ff,
-    HALLOWED_LIFE_BARRIER = 0x1805,
-    HARPIE_LADY_2 = 0x182b,
-    UNION_ATTACK = 0x1890,
-    WINGED_KURIBOH = 0x18aa,
-    GYROID = 0x18f1,
-    OXYGEDDON = 0x1950,
-    CYBER_BLADER = 0x1955,
-    ELEMENTAL_HERO_TEMPEST = 0x1957,
-    BUBBLE_BLASTER = 0x1989,
-    MISTOBODY = 0x1992,
-    CANYON = 0x19f2
+    ROD_OF_THE_MIND_S_EYE = 0x1663
 };
 
 extern int Card_IsUnion(int id);
 extern int Card_IsGravekeeper(int id);
 extern int Card_IsDestinyHero(int id);
 extern int Card_GetFlipKind(int id);
-extern void Ov002_RecordBattleDamage(Ov002BattleCard *source, Ov002BattleCard *recipient,
-        int amount);
-extern void Ov002_UpdateDuelRecordMax(int id, int value);
-extern int Ov002_CountEnabledSlotLinksById(int player, int slot, int sourceId);
-extern int Ov002_CountEffectiveSlotLinksById(int player, int slot, int sourceId);
-extern int Ov002_CountEffectiveLinksFromPlayer(int player, int slot, int sourceId,
-        int sourcePlayer);
-extern int Ov002_GetEquippedSlot(int player, int slot);
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
-extern int Ov002_SlotHasEffectKind(int player, int slot, int effectId, int kind);
-extern int Ov002_IsEffectMonsterInSlot(int player, int slot);
-extern int Ov002_IsNormalMonsterInSlot(int player, int slot);
-extern int Ov002_CountCounters1A90(int player, int slot);
-extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_CountActiveMonstersWithFlag18Of(int player, int cardId);
-extern int Ov002_CountFaceUpMonstersOfTypeExcept(int player, int type, int exceptSlot);
-extern int Ov002_CountFaceUpMonstersOfAttribute(int player, int attr);
-extern int Ov002_CountMonsters(int player);
-extern int Ov002_IsFieldSpell(int cardId);
-extern int Ov002_HasPiercingDamage(int player, int slot);
-extern int Ov002_GetTrapImmunityMask(int player, int slot);
-extern int Ov002_GetSlotBaseAttack(int player, int slot);
-extern unsigned int Ov002_GetSlotAttributeMask(int player, int slot);
-extern int Ov002_SlotHasAttribute(int player, int slot, int bit);
 extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effectKey,
         int kindAndParameter,
         u16 value);
-extern void Ov002_QueueChangeCountersByEffect(int player, int slot, int amount, int effectId);
-extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 
 /* Compute damage and destruction. Some effects also queue commands when apply is set. */
 void Ov002_ComputeBattleDamage(int apply, int cached) {
@@ -82,8 +37,8 @@ void Ov002_ComputeBattleDamage(int apply, int cached) {
     doubled = 0;
     for (i = 0; i < 2; i++) {
         BATTLE.sides[i].destroy = 0;
-        BATTLE.sides[i].unk30 = 0;
-        BATTLE.sides[i].unk34 = 0;
+        BATTLE.sides[i].destroyByEffect = 0;
+        BATTLE.sides[i].effectSuppression = 0;
         BATTLE.damage[i].amount = 0;
     }
     if (BATTLE.direct) {
@@ -321,7 +276,7 @@ void Ov002_ComputeBattleDamage(int apply, int cached) {
                 break;
             case 0x1570:
                 if (Ov002_CountMonsters(attacker->player) == 1) {
-                    defender->unk34 = Card_GetFlipKind(defender->id) == 1;
+                    defender->effectSuppression = Card_GetFlipKind(defender->id) == 1;
                 }
                 break;
             case 0x157e:
@@ -397,27 +352,28 @@ void Ov002_ComputeBattleDamage(int apply, int cached) {
                 break;
             case 0x14bc:
                 if (Ov002_CountFaceUpMonstersOfTypeExcept(attackingPlayer, 3, BATTLE.slot)) {
-                    defender->unk34 = Card_GetFlipKind(defender->id) == 1;
+                    defender->effectSuppression = Card_GetFlipKind(defender->id) == 1;
                 }
                 break;
             case 0x14b6:
             case 0x1622:
             case 0x164d:
             case 0x1691:
-                defender->unk34 = Ov002_IsEffectMonsterInSlot(defendingPlayer, BATTLE.otherSlot);
+                defender->effectSuppression =
+                        Ov002_IsEffectMonsterInSlot(defendingPlayer, BATTLE.otherSlot);
                 break;
             case HARPIE_LADY_2:
-                defender->unk34 = Card_GetFlipKind(defender->id) == 1;
+                defender->effectSuppression = Card_GetFlipKind(defender->id) == 1;
                 break;
             case 0x18ac:
             case 0x1adc:
-                defender->unk34 = attackingPlayer != defendingPlayer &&
+                defender->effectSuppression = attackingPlayer != defendingPlayer &&
                                   Ov002_IsEffectMonsterInSlot(defendingPlayer, BATTLE.otherSlot);
                 break;
             case 0x1add:
             case 0x1ade:
                 if (Ov002_SlotHasEffect(attackingPlayer, BATTLE.slot, attacker->id)) {
-                    defender->unk34 = attackingPlayer != defendingPlayer &&
+                    defender->effectSuppression = attackingPlayer != defendingPlayer &&
                                       Ov002_IsEffectMonsterInSlot(defendingPlayer, BATTLE.otherSlot);
                 }
                 break;
@@ -426,7 +382,8 @@ void Ov002_ComputeBattleDamage(int apply, int cached) {
             case 0x1861:
                 if (Ov002_CountFaceUpMonstersOfAttribute(0, 5) ||
                         Ov002_CountFaceUpMonstersOfAttribute(1, 5)) {
-                    defender->unk34 = Ov002_IsEffectMonsterInSlot(defendingPlayer, BATTLE.otherSlot);
+                    defender->effectSuppression =
+                            Ov002_IsEffectMonsterInSlot(defendingPlayer, BATTLE.otherSlot);
                 }
                 break;
             case 0x1949:
@@ -447,7 +404,7 @@ void Ov002_ComputeBattleDamage(int apply, int cached) {
                 break;
             }
             if (cached) {
-                defender->unk30 = 1;
+                defender->destroyByEffect = 1;
             }
             if (apply) {
                 Ov002_QueueAddSlotEffect(
@@ -459,7 +416,7 @@ void Ov002_ComputeBattleDamage(int apply, int cached) {
                 break;
             }
             if (cached) {
-                defender->unk30 = 1;
+                defender->destroyByEffect = 1;
             }
             if (apply) {
                 Ov002_QueueAddSlotEffect(
@@ -474,7 +431,7 @@ void Ov002_ComputeBattleDamage(int apply, int cached) {
             }
         case 0x1703:
             if (cached) {
-                defender->unk30 = 1;
+                defender->destroyByEffect = 1;
             }
             if (apply) {
                 Ov002_QueueAddSlotEffect(
@@ -589,7 +546,7 @@ void Ov002_ComputeBattleDamage(int apply, int cached) {
         }
         if (Ov002_IsEffectMonsterInSlot(defendingPlayer, BATTLE.otherSlot)) {
             if (Ov002_SlotHasEffectValue(attackingPlayer, BATTLE.slot, DIFFUSION_WAVE_MOTION, 1)) {
-                defender->unk34 = 1;
+                defender->effectSuppression = 1;
                 if (apply) {
                     Ov002_AddPlayerEffect(
                             attackingPlayer, DIFFUSION_WAVE_MOTION, 4, (u16)defender->packed);
@@ -597,10 +554,10 @@ void Ov002_ComputeBattleDamage(int apply, int cached) {
             }
             if (Ov002_CountEffectiveLinksFromPlayer(attackingPlayer, BATTLE.slot,
                         WICKED_BREAKING_FLAMBERGE_BAOU, defendingPlayer ^ 1)) {
-                defender->unk34 = 1;
+                defender->effectSuppression = 1;
             }
             if (attacker->type == 3 && Ov002_CountActiveCardsOf(attackingPlayer, 0x14b5, -1)) {
-                defender->unk34 =
+                defender->effectSuppression =
                         1 + (Ov002_CountActiveCardsOf(attackingPlayer, 0x14b5, BATTLE.slot) > 0);
             }
         }
@@ -637,7 +594,7 @@ void Ov002_ComputeBattleDamage(int apply, int cached) {
                 break;
             case 0x1570:
                 if (Ov002_CountMonsters(defender->player) == 1) {
-                    attacker->unk34 = Card_GetFlipKind(attacker->id) == 1;
+                    attacker->effectSuppression = Card_GetFlipKind(attacker->id) == 1;
                 }
                 break;
             case 0x157e:
@@ -722,20 +679,21 @@ void Ov002_ComputeBattleDamage(int apply, int cached) {
             case 0x1622:
             case 0x164d:
             case 0x1691:
-                attacker->unk34 = Ov002_IsEffectMonsterInSlot(attackingPlayer, BATTLE.slot);
+                attacker->effectSuppression =
+                        Ov002_IsEffectMonsterInSlot(attackingPlayer, BATTLE.slot);
                 break;
             case HARPIE_LADY_2:
-                attacker->unk34 = Card_GetFlipKind(attacker->id) == 1;
+                attacker->effectSuppression = Card_GetFlipKind(attacker->id) == 1;
                 break;
             case 0x18ac:
             case 0x1adc:
-                attacker->unk34 = attackingPlayer != defendingPlayer &&
+                attacker->effectSuppression = attackingPlayer != defendingPlayer &&
                                   Ov002_IsEffectMonsterInSlot(attackingPlayer, BATTLE.slot);
                 break;
             case 0x1add:
             case 0x1ade:
                 if (Ov002_SlotHasEffect(defendingPlayer, BATTLE.otherSlot, defender->id)) {
-                    attacker->unk34 = attackingPlayer != defendingPlayer &&
+                    attacker->effectSuppression = attackingPlayer != defendingPlayer &&
                                       Ov002_IsEffectMonsterInSlot(attackingPlayer, BATTLE.slot);
                 }
                 break;
@@ -744,7 +702,8 @@ void Ov002_ComputeBattleDamage(int apply, int cached) {
             case 0x1861:
                 if (Ov002_CountFaceUpMonstersOfAttribute(0, 5) ||
                         Ov002_CountFaceUpMonstersOfAttribute(1, 5)) {
-                    attacker->unk34 = Ov002_IsEffectMonsterInSlot(attackingPlayer, BATTLE.slot);
+                    attacker->effectSuppression =
+                            Ov002_IsEffectMonsterInSlot(attackingPlayer, BATTLE.slot);
                 }
                 break;
             case 0x1949:
@@ -765,7 +724,7 @@ void Ov002_ComputeBattleDamage(int apply, int cached) {
                 break;
             }
             if (cached) {
-                attacker->unk30 = 1;
+                attacker->destroyByEffect = 1;
             }
             if (apply) {
                 Ov002_QueueAddSlotEffect(attackingPlayer, BATTLE.slot, (u16)defender->id, 4, 0);
@@ -776,7 +735,7 @@ void Ov002_ComputeBattleDamage(int apply, int cached) {
                 break;
             }
             if (cached) {
-                attacker->unk30 = 1;
+                attacker->destroyByEffect = 1;
             }
             if (apply) {
                 Ov002_QueueAddSlotEffect(attackingPlayer, BATTLE.slot, (u16)defender->id, 4, 0);
@@ -790,7 +749,7 @@ void Ov002_ComputeBattleDamage(int apply, int cached) {
             }
         case 0x1703:
             if (cached) {
-                attacker->unk30 = 1;
+                attacker->destroyByEffect = 1;
             }
             if (apply) {
                 Ov002_QueueAddSlotEffect(attackingPlayer, BATTLE.slot, (u16)defender->id, 4, 0);
@@ -906,10 +865,10 @@ void Ov002_ComputeBattleDamage(int apply, int cached) {
         if (Ov002_IsEffectMonsterInSlot(attackingPlayer, BATTLE.slot)) {
             if (Ov002_CountEffectiveLinksFromPlayer(defendingPlayer, BATTLE.otherSlot,
                         WICKED_BREAKING_FLAMBERGE_BAOU, attackingPlayer ^ 1)) {
-                attacker->unk34 = 1;
+                attacker->effectSuppression = 1;
             }
             if (defender->type == 3 && Ov002_CountActiveCardsOf(defendingPlayer, 0x14b5, -1)) {
-                attacker->unk34 = 1 + (Ov002_CountActiveCardsOf(
+                attacker->effectSuppression = 1 + (Ov002_CountActiveCardsOf(
                                                defendingPlayer, 0x14b5, BATTLE.otherSlot) > 0);
             }
         }
@@ -963,17 +922,17 @@ void Ov002_ComputeBattleDamage(int apply, int cached) {
         Ov002_UpdateDuelRecordMax(17, 1);
     }
     if (!attacker->destroy) {
-        attacker->unk34 = 0;
+        attacker->effectSuppression = 0;
     }
     if (!defender->destroy) {
-        defender->unk34 = 0;
+        defender->effectSuppression = 0;
     }
     if (attacker->destroy && defender->destroy) {
-        if (attacker->unk34 < 2) {
-            attacker->unk34 = 0;
+        if (attacker->effectSuppression < 2) {
+            attacker->effectSuppression = 0;
         }
-        if (defender->unk34 < 2) {
-            defender->unk34 = 0;
+        if (defender->effectSuppression < 2) {
+            defender->effectSuppression = 0;
         }
     }
     BATTLE.damage[0].amount =

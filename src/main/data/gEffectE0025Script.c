@@ -1,7 +1,7 @@
 #include "game/sprite_scripts.h"
 #include "game/script_commands.h"
 
-extern unsigned char gEffectE0025BaseTransformCommands[];
+#include "game/script_fragments.h"
 extern int gEffectE0025BaseStopCommands;
 extern u32 gEffectE0025ModelCommands5[];
 extern u32 gEffectE0025ModelCommands6[];

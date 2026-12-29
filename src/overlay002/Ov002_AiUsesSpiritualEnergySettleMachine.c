@@ -1,7 +1,7 @@
 #include "game/ov002_ai.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_list_actions.h"
 
-extern int Ov002_CountFaceUpMonstersWhere(int player, int (*fn)(int));
-extern int Ov002_CountHandExceptSource(Ov002Effect *p, int bit);
 extern int Card_IsSpirit(int id);
 
 int Ov002_AiUsesSpiritualEnergySettleMachine(Ov002Effect *effect) {

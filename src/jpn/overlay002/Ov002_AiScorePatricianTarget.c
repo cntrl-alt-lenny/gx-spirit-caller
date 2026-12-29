@@ -1,9 +1,9 @@
 #include "../game/ov002_ai.h"
 #include "../game/ov002_battle.h"
 #include "game/ov002_decision_cards.h"
-
-extern int Ov002_GetSlotAttack(int player, int slot);
-extern void Ov002_AiGetMonsterStats(int player, int slot, int *stats);
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_prediction.h"
+#include "../game/ov002_slot_stats.h"
 
 extern char gOv002_Duel_BattlePosition[];
 
@@ -17,6 +17,7 @@ int Ov002_AiScorePatricianTarget(int player, int slotIndex) {
     Ov002_AiGetMonsterStats(player, slotIndex, stats);
     slotOffset = SLOT_OFFSET(slotIndex);
     playerOffset = PLAYER_OFFSET(player);
+    /* Keep battlePosition and the card on separate bases for the indexed loads. */
     if (*(u16 *)(slotOffset + ((int)gOv002_Duel_BattlePosition + playerOffset)) != 0) {
         int row = (int)&DUEL + playerOffset;
         Ov002Slot *slot = (Ov002Slot *)(row + slotOffset + 0x30);

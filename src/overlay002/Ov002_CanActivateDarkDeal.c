@@ -3,7 +3,6 @@
 
 extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetIcon(int id);
-extern int Ov002_CountHandExceptSource(Ov002Effect *effect, int player);
 
 int Ov002_CanActivateDarkDeal(Ov002Effect *self, Ov002Effect *other) {
     if (other == 0) {

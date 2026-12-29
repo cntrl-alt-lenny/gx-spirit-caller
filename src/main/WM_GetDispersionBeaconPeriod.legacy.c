@@ -1,3 +1,5 @@
+#include "game/wm_operations.h"
+
 extern void OS_GetMacAddress(unsigned char *out);
 
 unsigned short WM_GetDispersionBeaconPeriod(void) {

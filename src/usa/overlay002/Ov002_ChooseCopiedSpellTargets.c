@@ -1,12 +1,12 @@
 /* Ov002_ChooseCopiedSpellTargets: sub-shape 3 sibling. */
+#include "game/card_ids.h"
 #include "../game/ov002_effect.h"
-
-extern int Ov002_RunEffectChoice(Ov002Effect *effect, Ov002Effect *previous);
+#include "../game/ov002_chain.h"
 
 int Ov002_ChooseCopiedSpellTargets(Ov002Effect *dst, Ov002Effect *src) {
     int r;
     dst->id = src->id;
     r = Ov002_RunEffectChoice(dst, src);
-    dst->id = 0x183e;
+    dst->id = SERIAL_SPELL;
     return r;
 }

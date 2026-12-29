@@ -1,7 +1,6 @@
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_battle.h"
-
-extern int Ov002_DestroySlot(Ov002Effect *effect, int player, int slot);
+#include "../game/ov002_leave_field.h"
 
 int Ov002_ResolveDestroyDefenderWithFlagOverride(Ov002Effect *effect) {
     if (BATTLE.shortRoute != 0) {

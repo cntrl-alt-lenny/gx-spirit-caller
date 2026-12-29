@@ -1,6 +1,5 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_ResolveReviveForBothPlayers(Ov002Effect *effect, Ov002Effect *unusedPrevious);
+#include "../game/ov002_resolve_summon.h"
 
 /* Only the off-field trigger of the card does anything. */
 int Ov002_ResolveReviveBothOnKindTwo(Ov002Effect *effect, Ov002Effect *previous) {

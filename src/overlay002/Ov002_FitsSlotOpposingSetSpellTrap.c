@@ -1,6 +1,5 @@
 #include "game/ov002_chain.h"
-
-extern int Ov002_IsTrapMonster(int player, int slot);
+#include "game/ov002_slot_stats.h"
 
 /* An opposing face-down card outside the monster zones, or a face-down Trap Monster in one. */
 int Ov002_FitsSlotOpposingSetSpellTrap(Ov002Effect *effect, int player, int slot) {

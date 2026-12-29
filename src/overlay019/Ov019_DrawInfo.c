@@ -31,8 +31,8 @@ void Ov019_DrawInfo(DuelistInfo *info) {
     MIi_CpuClearFast(0, G2_GetBG1CharPtr() + INFO_DECK_TILE * TILE_SIZE,
         INFO_COLUMNS * 2 * TILE_SIZE);
     duelist = Duelist_GetPerson(duelist);
-    chapter = gSave.chapter;
-    deck = Deck_ChooseForPerson(duelist, Story_GetPhase(chapter) - 1, chapter, gSave.part, 1);
+    chapter = gSave.system.chapter;
+    deck = Deck_ChooseForPerson(duelist, Story_GetPhase(chapter) - 1, chapter, gSave.system.part, 1);
     if (deck == 0) {
         text = GameText_Get(0);
     } else {

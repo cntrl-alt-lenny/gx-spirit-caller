@@ -1,8 +1,8 @@
 #include "game/ov002_chain.h"
+#include "game/ov002_activation.h"
+#include "game/ov002_selection.h"
+#include "game/ov002_slot_stats.h"
 
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_CanUseFaceUpEffect(Ov002Effect *effect, Ov002Effect *previous);
-extern int Ov002_CanPlayHandOrSetCard(Ov002Effect *self, Ov002Effect *other);
 int Ov002_CanActivateSlotAgainstEffect(int player, int side, int zone, Ov002Effect *other) {
     Ov002Effect card;
     int *z = (int *)&card;

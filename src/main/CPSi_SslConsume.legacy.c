@@ -1,5 +1,6 @@
 /* CPSi_SslConsume: consume n bytes of the record that is being read, or when n
  * reaches the end, free the record. */
+#include "game/secure_session.h"
 #include "game/cps.h"
 
 void CPSi_SslConsume(unsigned int n, CpsSocket *socket) {

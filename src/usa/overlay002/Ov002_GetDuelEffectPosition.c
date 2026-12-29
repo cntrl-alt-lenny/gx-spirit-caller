@@ -1,11 +1,10 @@
+#include "../game/ov002_effect_areas.h"
 #include "../game/ov002_animation.h"
 #include "../game/ov002_turn.h"
 #include <nitro/mi.h>
 
-enum { AREAS = 16, FULL_PILE = 40, FULL_PILE_HEIGHT = 20 };
+enum { FULL_PILE = 40, FULL_PILE_HEIGHT = 20 };
 
-/* Positions of the areas for the local player: x, y and z of each. */
-extern short gOv002_DuelEffectAreaPositions[][3], gOv002_EffectAreaPosition_Y[][3], gOv002_EffectAreaPositions_Z[][3];
 extern Ov002BoardView gOv002_BoardView;
 /* A label 0x500 bytes into gOv002_BoardView; the original reads the board's cursor through it. */
 extern struct { char pad0[0x90]; Ov002Selection cursor; } data_ov002_022d1830;
@@ -31,7 +30,7 @@ int Ov002_GetDuelEffectPosition(Ov002Animation *effects, int player, int area, i
     Ov002EffectPoint position;
     Ov002Selection cursor;
 
-    if (area < 0 || area >= AREAS) {
+    if (area < 0 || area >= OV002_EFFECT_AREA_COUNT) {
         /* The original uses the tick label as a base. The area table starts 0x80
          * bytes later and HAND is row 11, another 0x42 bytes into that table. */
         typedef struct { char pad[0x80 + HAND * 6]; short x, y, z; } HandPositionView;
@@ -42,9 +41,9 @@ int Ov002_GetDuelEffectPosition(Ov002Animation *effects, int player, int area, i
         Copy32(&position, out, sizeof(position));
         return 1;
     }
-    position.x = gOv002_DuelEffectAreaPositions[area][0];
-    position.y = gOv002_EffectAreaPosition_Y[area][0];
-    position.z = gOv002_EffectAreaPositions_Z[area][0];
+    position.x = gOv002_DuelEffectAreaPositions[area].x;
+    position.y = gOv002_DuelEffectAreaPositions[area].y;
+    position.z = gOv002_DuelEffectAreaPositions[area].z;
     if (area == HAND) {
         Ov002HandView *hand = &gOv002_HandViews[player];
         int count = hand->count;

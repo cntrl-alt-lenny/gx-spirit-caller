@@ -10,4 +10,7 @@ typedef struct {
 } WcmCpsifWorkEnd;
 extern WcmCpsifWorkEnd gWcmCpsifMutex;
 
+extern int WcmCpsifTryLockMutexInIRQ(OSMutex *o);
+extern void WcmCpsifUnlockMutexInIRQ(OSMutex *mutex);
+
 #endif

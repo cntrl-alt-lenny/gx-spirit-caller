@@ -1,3 +1,4 @@
+#include "game/scene2d.h"
 #include "game/card_data.h"
 #include "game/memory.h"
 

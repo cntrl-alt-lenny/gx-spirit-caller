@@ -1,6 +1,7 @@
 /* NNSi_G2dFontGetTextHeight: height of a string: count lines (the iterator callback
  * returns each character; 10 starts a new line) and return
  * lines * (spacing + line height) - spacing. */
+#include "../game/font_drawing.h"
 #include "game/text_canvas.h"
 
 typedef struct {

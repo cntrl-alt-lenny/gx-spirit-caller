@@ -1,6 +1,6 @@
 #include "game/ov002_effect.h"
+#include "game/ov002_events.h"
 
-extern int Ov002_CheckEffectActivation(Ov002Effect *effect, Ov002Effect *other);
 int Ov002_CheckPackedEffectActivation(u32 packed, u16 copy, int value)
 {
     Ov002Effect effect = {0};

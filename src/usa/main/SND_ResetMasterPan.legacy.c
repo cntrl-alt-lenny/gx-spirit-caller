@@ -1,3 +1,4 @@
+#include "../game/sound_commands.h"
 #include <nitro/snd.h>
 
 void SND_ResetMasterPan(void) {

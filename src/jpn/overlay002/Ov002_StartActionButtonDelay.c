@@ -1,7 +1,5 @@
 #include "../game/ov002_buttons.h"
 
-extern void Ov002_SetCardTextView(int showText);
-
 void Ov002_StartActionButtonDelay(Ov002ActionMenu *obj, int button) {
     int delay;
 

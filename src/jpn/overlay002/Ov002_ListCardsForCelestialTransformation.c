@@ -1,8 +1,8 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/card_text.h"
+#include "../game/ov002_summon_rules.h"
 
-extern int Card_IsMonster(int id);
 extern u32 Card_GetType(int id);
-extern int Ov002_CanSpecialSummonCard(int player, int cardId);
 
 /* The filter is a place in the hand: list that card if it is a monster of type 17 that can be Special
  * Summoned. */

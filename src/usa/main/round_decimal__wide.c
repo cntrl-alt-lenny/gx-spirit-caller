@@ -1,5 +1,5 @@
 /* round_decimal for float2str__wide. */
-#include "game/base_ten.h"
+#include "../game/base_ten.h"
 
 void round_decimal__wide(BaseTen *value, int n) {
     signed char *base, *p, *end;
@@ -7,7 +7,7 @@ void round_decimal__wide(BaseTen *value, int n) {
     int carry;
 
     if (n < 0) {
-    reset_to_zero:
+    resetToZero:
         value->power10 = 0;
         value->used = 1;
         value->digitBytes[0] = '0';
@@ -50,7 +50,7 @@ void round_decimal__wide(BaseTen *value, int n) {
     }
     /* Both zero-result paths share the reset and return. */
     if (n == 0) {
-        goto reset_to_zero;
+        goto resetToZero;
     }
     value->used = n;
 }

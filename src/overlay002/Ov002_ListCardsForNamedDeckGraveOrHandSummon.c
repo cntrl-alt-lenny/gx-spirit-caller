@@ -1,12 +1,8 @@
 #include "game/ov002_effect_steps.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_summon_rules.h"
 
-extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
 extern int Card_HasSameName(int first, int second);
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern char gOv002_HandCounts[];
-extern char gOv002_Duel_DeckCount[];
-extern char gOv002_Duel_GraveCount[];
 
 /* Lists the copies of the monster that the effect's card summons: Deck, then Graveyard (unless
  * Necrovalley stops it) and hand. */
@@ -42,7 +38,7 @@ void Ov002_ListCardsForNamedDeckGraveOrHandSummon(int player, int effectId, int 
     }
     offset = (player & 1) * (int)sizeof(Ov002Player);
     i = 0;
-    if (i < *(u32 *)(gOv002_Duel_DeckCount + offset)) {
+    if (i < gOv002_Duel.players[player & 1].deckCount) {
         row = (Ov002Player *)((char *)&DUEL + offset);
         card = row->deck;
         do {
@@ -57,7 +53,7 @@ void Ov002_ListCardsForNamedDeckGraveOrHandSummon(int player, int effectId, int 
         Ov002CardWord *graveCard;
         Ov002Player *graveRow;
         i = 0;
-        if (i < *(u32 *)(gOv002_Duel_GraveCount + offset)) {
+        if (i < gOv002_Duel.players[player & 1].graveCount) {
             graveRow = (Ov002Player *)((char *)&DUEL + offset);
             graveCard = graveRow->grave;
             do {
@@ -73,7 +69,7 @@ void Ov002_ListCardsForNamedDeckGraveOrHandSummon(int player, int effectId, int 
         Ov002CardWord *handCard;
         Ov002Player *handRow;
         i = 0;
-        if (i < *(u32 *)(gOv002_HandCounts + offset)) {
+        if (i < gOv002_Duel.players[player & 1].handCount) {
             handRow = (Ov002Player *)((char *)&DUEL + offset);
             handCard = handRow->hand;
             do {

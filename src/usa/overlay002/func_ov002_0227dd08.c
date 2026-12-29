@@ -12,7 +12,7 @@ extern int Ov002_CountMonstersInHand(int idx);
 extern int Ov002_CountInHandAtOrAboveLevel(int arg0,int arg1);
 extern int Ov002_GetSlotAttack(int a,int b);
 extern int Ov002_IsCardEffectNegated(struct Self *self);
-extern int Ov002_GetCardListArgument(struct Self *self);
+extern int Ov002_GetCardListArgument(Ov002Effect *self);
 /* This caller passes an integer side as the first argument. */
 extern int Ov002_CountListableCards(int side,int arg1,int arg2);
 extern int Ov002_GetFittingSlotsInCurrentMode(Ov002Effect *effect);
@@ -62,9 +62,9 @@ int Ov002_AiAnswerEffectPrompt(Ov002Effect *effect) {
     case 0x1593: return ((struct Slot *)(gOv002_Duel+(self->side&1)*0x868+0xf8))->id==0;
     case 0x1333: case 0x1335: case 0x133c: case 0x133e: case 0x133f: case 0x1342: case 0x18f4: case 0x1939:
         if (Ov002_AiCountEnabledMonstersByTest(1-side,Ov002_AiIsMultipleAttackMonster)) return 0;
-        return Ov002_CountListableCards(side,self->id,Ov002_GetCardListArgument(self))>0;
+        return Ov002_CountListableCards(side,self->id,Ov002_GetCardListArgument(effect))>0;
     case 0x1293: case 0x136a: case 0x139d: case 0x152f: case 0x15b6: case 0x1612: case 0x17c5: case 0x17e5: case 0x17e6: case 0x1807: case 0x180b: case 0x180c: case 0x183d: case 0x1867: case 0x1919: case 0x194f: case 0x19c5: case 0x1a1a:
-        return Ov002_CountListableCards(side,self->id,Ov002_GetCardListArgument(self))>0;
+        return Ov002_CountListableCards(side,self->id,Ov002_GetCardListArgument(effect))>0;
     case 0x16cb: case 0x17e3: case 0x1826: case 0x1861: case 0x19d3: case 0x19d4: {
 
         count=0;
@@ -94,7 +94,7 @@ int Ov002_AiAnswerEffectPrompt(Ov002Effect *effect) {
         return 0;
     }
     case 0x14c4: case 0x1a97:
-        if (Ov002_CountListableCards(side,self->id,Ov002_GetCardListArgument(self))) return Ov002_CountMonstersInHand(side)<2;
+        if (Ov002_CountListableCards(side,self->id,Ov002_GetCardListArgument(effect))) return Ov002_CountMonstersInHand(side)<2;
         return 0;
     case 0x1984:
         if (*(u32 *)(gOv002_Duel_DeckCount+(side&1)*0x868)==1) return 1;

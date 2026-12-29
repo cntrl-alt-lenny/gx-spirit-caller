@@ -1,3 +1,5 @@
+#include "game/model_commands.h"
+
 void blendScaleVec_(int *a, int *b, int s, int flag) {
     if (flag != 0) {
         a[0] += s;

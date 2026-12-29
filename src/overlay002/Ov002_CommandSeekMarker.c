@@ -1,9 +1,7 @@
 #include "game/ov002_command.h"
 
 extern void Ov002_SeekMarkerStub(void);
-extern int Ov002_IsAtEndOfStoredCommandsStub(void);
 extern void Ov002_AdvanceStoredCommandStub(void);
-extern Ov002Command *Ov002_GetStoredCommandStub(void);
 
 /* The first test always succeeds in EUR, skipping the marker search. */
 void Ov002_CommandSeekMarker(void) {

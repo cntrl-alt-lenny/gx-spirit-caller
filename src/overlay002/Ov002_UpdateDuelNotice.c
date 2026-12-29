@@ -12,7 +12,6 @@ extern void MTX_SetScale22_(int *matrix, int a, int b);
 /* long, as s32 is in <nitro/types.h>: int gives other registers here. */
 extern void G2x_SetBGyAffine_(unsigned long regAddress, const struct Mtx22 *mtx, long centerX,
         long centerY, long x, long y);
-extern void Ov002_SetDuelStatusVisible(Ov002DuelStatus *status, int visible);
 extern char gOv002_SurrenderNoticePath[];
 extern char gOv002_TimeNotice0Path[];
 extern char gOv002_ExtraNoticePath[];

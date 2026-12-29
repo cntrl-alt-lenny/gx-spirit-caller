@@ -1,8 +1,7 @@
 #include "game/ov002_effect.h"
-
-extern int Ov002_DealEffectDamage(Ov002Effect *effect, int side, int amount);
-extern void Ov002_QueueGainLifePoints(int side, int amount);
-extern int Ov002_ResolveReplaceFieldSpell(Ov002Effect *effect, Ov002Effect *unusedPrevious);
+#include "game/ov002_costs.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_resolve.h"
 
 /* Activation tries to replace the field and heals both players. A trigger deals damage. */
 int Ov002_ResolveFieldSpellAndLifeChanges(Ov002Effect *effect, Ov002Effect *previous) {

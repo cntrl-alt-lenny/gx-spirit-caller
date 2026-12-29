@@ -1,5 +1,5 @@
-extern int Ov002_GetSlotType(int player, int slot);
-extern int Ov002_SlotMatchesCardId(int a, int b, int c);
+#include "../game/ov002_fusion_rules.h"
+#include "../game/ov002_slot_stats.h"
 
 #define LAST_TYPE_REQUIREMENT 20
 

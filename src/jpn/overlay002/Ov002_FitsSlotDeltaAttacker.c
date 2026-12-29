@@ -1,7 +1,5 @@
 #include "../game/ov002_effect_steps.h"
 
-extern int Ov002_IsNormalMonsterInSlot(int player, int slot);
-extern int Ov002_SlotMatchesCardId(int player, int slot, int cardId);
 extern int Card_IsToken(int id);
 
 /* One of the player's face-up Normal Monsters, not a token, if exactly three with its name are

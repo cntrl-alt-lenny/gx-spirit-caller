@@ -1,8 +1,6 @@
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_battle.h"
 
-extern int Ov002_SlotHasEffectKind(int player, int slot, int effectId, int kind);
-
 int Ov002_CanActivateZeroAttackerOnce(Ov002Effect *effect) {
     if (effect->event != 0xd) {
         return 0;

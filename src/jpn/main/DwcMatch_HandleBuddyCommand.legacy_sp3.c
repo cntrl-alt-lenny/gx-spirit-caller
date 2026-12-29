@@ -1,10 +1,8 @@
-extern int DwcMatch_CopySlashField(char *out, char *path, int count);
-extern unsigned int strtoul(const char *str, char **endptr, int base);
-extern int DwcMatch_HandleMatchCommand(int command, int profileId, int address, int port,
-                                       int *data, int count);
-
 /* A match command sent as a buddy message: the command's byte, then its values as numbers with '/'
  * between them. */
+#include "../game/dwc_peers.h"
+#include "../game/string_source.h"
+
 void DwcMatch_HandleBuddyCommand(int unused, int profileId, char *command) {
     char text[16];
     int values[128];

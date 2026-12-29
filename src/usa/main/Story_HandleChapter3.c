@@ -1,4 +1,5 @@
 /* Chapter 3. */
+#include "../game/story_chapters.h"
 #include "../game/system_calls.h"
 
 void Story_HandleChapter3(StoryRequest *event) {

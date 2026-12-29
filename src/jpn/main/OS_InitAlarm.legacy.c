@@ -1,8 +1,9 @@
+#include "../game/alarm_ops.h"
+#include "../game/system_start.h"
 #include <nitro/os_irq.h>
 
 extern unsigned short gOsAlarmAvailable;
 #include "../game/alarm.h"
-extern void Os_ReserveTimer(int bit);
 
 void OS_InitAlarm(void) {
     unsigned short *p = &gOsAlarmAvailable;

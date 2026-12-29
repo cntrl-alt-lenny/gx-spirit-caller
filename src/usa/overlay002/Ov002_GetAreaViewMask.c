@@ -1,9 +1,9 @@
 #include "../game/ov002_turn.h"
 #include "../game/ov002_chain.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_slot_stats.h"
 
 enum { LIST_MASK = 2 };
-
-extern u32 Ov002_CountCardsInArea(unsigned int side, int kind);
 
 int Ov002_GetAreaViewMask(int player, int area) {
     if (Ov002_CountCardsInArea(player, area) != 0) {

@@ -5,9 +5,6 @@
 
 #include <runtime/sinit.h>
 
-extern void Ov019_ConstructDialog(void *obj);
-extern void Ov019_DestructDialog(void *obj);
-
 extern DestructorNode gOv019_DialogDestructor;
 
 #pragma define_section INIT ".init" abs32 RX

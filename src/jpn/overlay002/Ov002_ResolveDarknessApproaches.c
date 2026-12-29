@@ -1,27 +1,27 @@
-#include "ov002_core.h"
+#include "game/card_ids.h"
 #include "../game/ov002_effect.h"
-extern int Ov002_IsTargetStillThere(Ov002Effect *effect, int index, int *location);
-extern int Ov002_CountActiveCards(int id);
-extern void Ov002_FlipCardByEffect(const Ov002Effect *effect, int player, int slot, int checkFlip);
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_battle.h"
 
 int Ov002_ResolveDarknessApproaches(Ov002Effect *self) {
-    int local;
-    unsigned char byte0;
-    int player, idx;
-    char *row;
+    int location;
+    unsigned char targetPlayer;
+    int slot;
 
-    if (self->effectNegated != 0) return 0;
-    if (Ov002_CountActiveCards(0x135d) != 0) return 0;
-    if (Ov002_IsTargetStillThere(self, 0, &local) == 0) {
-        goto done;
+    if (self->effectNegated != 0) {
+        return 0;
     }
-    byte0 = (unsigned char)local;
-    player = byte0 & 1;
-    idx = ((unsigned short)local >> 8) & 0xff;
-    row = gOv002_Duel_SlotActive + player * 0x868;
-    if (*(unsigned short *)(row + idx * 0x14) != 0) {
-        Ov002_FlipCardByEffect(self, byte0, idx, 0);
+    if (Ov002_CountActiveCards(LIGHT_OF_INTERVENTION) != 0) {
+        return 0;
     }
-done:
+    if (Ov002_IsTargetStillThere(self, 0, &location) == 0) {
+        goto finishResolution;
+    }
+    targetPlayer = (unsigned char)location;
+    slot = ((unsigned short)location >> 8) & 0xff;
+    if (ACTIVE(PLAYER_OFFSET(targetPlayer), slot) != 0) {
+        Ov002_FlipCardByEffect(self, targetPlayer, slot, 0);
+    }
+finishResolution:
     return 0;
 }

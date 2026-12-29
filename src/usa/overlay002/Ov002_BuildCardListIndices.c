@@ -1,17 +1,14 @@
 #include "../game/card_tables.h"
+#include "../game/card_data.h"
+#include "../game/card_text.h"
+#include "../game/ov002_list_actions.h"
 
 #include "../game/ov002_dialog.h"
 #include "../game/ov002_list.h"
 
-extern void Memory_FreeBlock(void *block);
-extern void *Memory_AllocForGroup(int size, int alignment, int group);
-extern unsigned int Card_GetId(int index);
-extern int Card_WasObtained(int id);
 extern int Card_HasMark1(int card);
-extern int Card_IsMonster(int id);
 extern int Card_IsFusion(int id);
 extern int Card_IsToken(int id);
-extern int Ov002_GetCardListCount(void);
 
 void Ov002_BuildCardListIndices(Ov002Dialog *dialog) {
     int j;

@@ -1,6 +1,6 @@
-extern int Gs_GetSocketOptionStub(int socket, int level, int option, void *value, int *size);
-
 /* The numbers are those of BSD sockets. */
+#include "../game/gs_sockets.h"
+
 #define SOL_SOCKET 0xffff
 #define SO_RCVBUF 0x1002
 

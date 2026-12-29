@@ -1,9 +1,10 @@
 #include "game/ov002_effects.h"
 #include "game/ov002_turn.h"
+#include "game/card_text.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_slot_stats.h"
 
-extern int Card_IsMonster(int id);
 extern u32 Card_GetIcon(int id);
-extern int Ov002_GetSlotCardId(int player, int slot);
 
 /* Count the active copies of a card on both sides, without those that are leaving the field.
  * The card decides which slots are searched: monster slots, back row or field slot. */

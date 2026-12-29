@@ -1,4 +1,5 @@
 #include "game/ov002_effect_steps.h"
+#include "game/ov002_target_monster.h"
 
 int Ov002_FitsSlotRevealOpposingMonster(Ov002Effect *effect, int player, int slot) {
     if (SLOT(player, slot).card.id == 0) {

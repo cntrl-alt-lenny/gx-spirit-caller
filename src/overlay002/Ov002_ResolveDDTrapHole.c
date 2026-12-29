@@ -1,6 +1,5 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_RemoveSlotsFromPlay(Ov002Effect *effect, int mask, int flags);
+#include "game/ov002_leave_field.h"
 
 /* Add only surviving targets that pass the destruction check to the removal mask. */
 int Ov002_ResolveDDTrapHole(Ov002Effect *effect) {

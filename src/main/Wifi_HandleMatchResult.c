@@ -1,6 +1,5 @@
+#include "game/wifi_link.h"
 #include "game/wifi_session.h"
-
-extern void Wifi_SetUpReceiveBuffers(WifiSession *session);
 
 /* The library's callback for hosting or joining (DwcFriendMatchCallback); `arg` is the session. */
 void Wifi_HandleMatchResult(int error, int isCancelled, int isSelf, int isHost, int friendIndex,

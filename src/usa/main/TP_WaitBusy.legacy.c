@@ -1,4 +1,4 @@
-#include "game/touch_panel.h"
+#include "../game/touch_panel.h"
 
 typedef struct {
     TpWork input;

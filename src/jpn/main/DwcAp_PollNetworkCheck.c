@@ -1,8 +1,8 @@
+#include "../game/dwc_ap.h"
+#include "../game/dwc_ap_scan.h"
 #include "../game/dwc_session.h"
 
-extern void *DwcAp_GetWorkBlock(int sel);
 extern int DwcNetCheck_GetStatus(void);
-extern unsigned int DwcAp_NormaliseNetworkKind(unsigned int x);
 extern int DwcNetCheck_GetResultCode(void);
 extern void DwcNetCheck_FreeResources(void);
 

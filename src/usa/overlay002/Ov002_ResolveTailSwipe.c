@@ -1,15 +1,7 @@
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_turn.h"
-
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_GetSlotLevel(int player, int slot);
-extern int Ov002_CountSlotsWhere(Ov002Effect *effect, Ov002SlotTest test);
-extern int Ov002_EffectFitsUnmarkedSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_AskYesNo(int text);
-extern int Ov002_IsTargetPicked(void);
-/* Shows the slot as a target. */
-extern void Ov002_QueueShowTargetSlot(int player, int area);
-extern int Ov002_ReturnSlotsToHand(Ov002Effect *effect, int mask);
+#include "../game/ov002_display_commands.h"
+#include "../game/ov002_leave_field.h"
 
 /* Requests the return to hand of up to two picked opposing monsters. They are face down or below
  * the first target's Level. A Fusion Monster goes to the Fusion Deck instead.

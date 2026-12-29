@@ -1,10 +1,10 @@
 #include "../game/ov002_chain.h"
 #include "../game/ov002_effect_choices.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_summon_rules.h"
 
-extern int Ov002_CanSlotGoToGrave(int player, int index); /* may the card go to the grave? */
-extern int Ov002_IsZoneUsable(int player, int slot);
-extern int Ov002_CountFreeMonsterZonesFor(const void *unusedEffect, int player);
-extern int Ov002_CanSpecialSummon(int player);
+/* Ov002_CanSlotGoToGrave  may the card go to the grave? */
 
 /* The source can be sent to the grave, a zone is open then, and some card in the hand can be
  * listed for the effect. */

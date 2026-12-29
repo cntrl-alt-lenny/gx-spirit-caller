@@ -1,8 +1,6 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_CountFaceUpCards(int cardId);
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
-extern int Ov002_CountListableCards(int player, int card, int filter);
+#include "game/ov002_activation_summon.h"
+#include "game/ov002_field_counts.h"
 
 /* Needs a face-up Harpie Lady (not checked for event 35), a free zone, and either a Deck or a
  * listable card. */

@@ -1,7 +1,5 @@
 #include "game/ov002_effect_steps.h"
 
-extern int Ov002_IsTrapMonster(int player, int slot);
-
 /* Any occupied slot of the opponent; a monster zone only when it holds a Trap Monster. */
 int Ov002_FitsSlotOpposingSpellTrap(Ov002Effect *effect, int player, int slot) {
     Ov002CardWord *card;

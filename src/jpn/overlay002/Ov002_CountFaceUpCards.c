@@ -1,4 +1,4 @@
-extern int Ov002_CountFaceUpCardsOfExcept(int player, int cardId, int exceptSlot);
+#include "../game/ov002_field_counts.h"
 
 int Ov002_CountFaceUpCards(int cardId) {
     return Ov002_CountFaceUpCardsOfExcept(0, cardId, -1) +

@@ -1,7 +1,6 @@
+#include "game/sequence_player.h"
+#include "game/sound_playback.h"
 #include "game/sound_state.h"
-
-extern int Sound_StartLinearRamp(SoundRamp *obj, int target, int frames);
-extern void NNS_SndPlayerSetTrackPitch(SndHandle *handle, unsigned int trackMask, int pitch);
 
 int Sound_SetPitch(int id, int target, unsigned short frames, int relative) {
     SoundEntry *entry = Sound_FindEntry(id);

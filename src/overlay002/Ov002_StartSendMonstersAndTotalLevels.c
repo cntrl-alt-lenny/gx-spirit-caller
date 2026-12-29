@@ -1,10 +1,5 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_GetSlotLevel(int player, int slot);
-extern void Ov002_SendSlotsWithoutSourceId(Ov002Effect *effect, int mask);
-extern int Ov002_EffectFitsUnmarkedSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_CountSlotsWhere(Ov002Effect *effect, Ov002SlotTest test);
-extern int Ov002_IsTargetPicked(void);
+#include "game/ov002_leave_field.h"
 
 /* The first two targets hold a mask of chosen slots per player, the third the sum of the Levels. */
 int Ov002_StartSendMonstersAndTotalLevels(Ov002Effect *effect) {

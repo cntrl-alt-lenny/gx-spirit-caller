@@ -1,11 +1,9 @@
 #include "game/ov002_chain.h"
-
-extern int gOv002_PlayerTypes[];
-
-extern int Ov002_CanActivateWithAnyMonsterInHand(Ov002Effect *effect, Ov002Effect *unusedContext);
-extern int Ov002_AskYesNo(int text);
-extern void Ov002_RequestDiscard(s32 player, s32 count, s32 monstersOnly, s32 opposingEffect);
-extern int Ov002_AiPrefersDiscard(int id, int mode, int includeOptional);
+#include "game/ov002_activation.h"
+#include "game/ov002_ai_targets.h"
+#include "game/ov002_battle.h"
+#include "game/ov002_prompt.h"
+#include "game/ov002_request.h"
 
 int Ov002_ResolveTheCheerfulCoffin(Ov002Effect *self, Ov002Effect *previous) {
     int player = self->player;

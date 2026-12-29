@@ -1,7 +1,6 @@
+#include "game/heap_ops.h"
 #include <nnsys/fnd.h>
 #include "game/library_objects.h"
-
-extern void NNS_FndPrependListObject(FndList *list, void *object);
 
 /* Puts object in front of before; at the end when before is NULL. */
 void NNS_FndInsertListObject(FndList *list, void *before, void *object) {

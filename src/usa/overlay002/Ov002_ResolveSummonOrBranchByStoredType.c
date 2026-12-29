@@ -1,14 +1,15 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/ov002_activation_summon.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_resolve.h"
+#include "../game/ov002_resolve_moves.h"
+#include "../game/ov002_resolve_summon.h"
+#include "../game/ov002_summon.h"
+#include "../game/ov002_summon_rules.h"
+
+/* Ov002_IsSummonTypeAndAttributeAllowed  whether the player may summon the card */
 
 extern unsigned int Card_GetType(int id);
-extern int Ov002_FindInHandById(int player, int cardId);
-extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId); /* whether the player may summon the card */
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
-extern int Ov002_ResolveLifePointChanges(Ov002Effect *effect, Ov002Effect *unusedPrevious);
-extern int Ov002_ResolveDestroyTarget(Ov002Effect *effect, Ov002Effect *unusedPrevious);
-extern int Ov002_ResolveReviveGraveTarget(Ov002Effect *effect, Ov002Effect *unusedPrevious);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 
 /* In category OFF_FIELD_TRIGGER: summons the first card in the hand with the source's name, which
  * need not be the source, and records effect->value for the player. Otherwise effect->value is a

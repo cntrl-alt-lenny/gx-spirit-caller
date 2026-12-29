@@ -1,10 +1,10 @@
+#include "game/network_packets.h"
+#include "game/secure_session.h"
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 
 typedef int OSIntrMode;
 #include "game/cps.h"
-
-extern unsigned int get_seqno(void);
 
 void CPSi_TcpListenRaw(CpsSocket *self) {
     OSIntrMode old;

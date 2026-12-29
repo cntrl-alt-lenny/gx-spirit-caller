@@ -1,6 +1,5 @@
 #include "game/ov002_ai.h"
-
-extern int Ov002_AiCompareBoards(int player);
+#include "game/ov002_prediction.h"
 
 int Ov002_AiUsesTimeWizard(Ov002Effect *effect) {
     return Ov002_AiCompareBoards(effect->player) <= 0;

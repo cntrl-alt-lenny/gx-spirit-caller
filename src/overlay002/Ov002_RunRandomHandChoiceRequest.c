@@ -1,13 +1,9 @@
 #include "game/ov002_turn.h"
 #include "game/ov002_battle.h"
-
-extern unsigned int Ov002_Random(unsigned int upperBound);
-extern void Ov002_QueueCommand(unsigned short command, unsigned short a, unsigned short b,
-        unsigned short c);
-extern void Ov002_QueueRemoveFromPlayByHandCopy(int player, Ov002CardWord *card, int flags);
-extern void Ov002_QueueShowTargetCopy(int player, int area, int copy);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
+#include "game/ov002_display_commands.h"
+#include "game/ov002_events.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_queue_moves.h"
 
 /* Count zero returns an index. Otherwise the first reply holds the last copy removed. */
 int Ov002_RunRandomHandChoiceRequest(int side, int flag, int count) {

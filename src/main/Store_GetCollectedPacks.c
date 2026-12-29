@@ -1,5 +1,7 @@
 /* Return one bit per pack for which the player has at least 80 percent of the cards. */
-extern unsigned char Pack_GetPercent(int pack);
+
+#include "game/deck.h"
+#include "game/shop_stock.h"
 
 int Store_GetCollectedPacks(void) {
     int i;

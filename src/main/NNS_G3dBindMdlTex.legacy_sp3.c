@@ -1,8 +1,5 @@
+#include "game/model_resources.h"
 #include "game/library_objects.h"
-
-extern void *NNS_G3dGetResDataByName(const G3dDictionary *dict, const G3dResName *name);
-extern void bindMdlTex_Internal_(G3dMaterialSet *materials, G3dBindList *list, G3dTex *tex,
-    G3dTexDictData *data);
 
 /* Gives the materials of a model their textures. Returns 0 when a texture name is not in the
  * texture resource. */

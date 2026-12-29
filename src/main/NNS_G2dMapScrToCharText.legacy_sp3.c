@@ -1,39 +1,42 @@
-typedef unsigned short u16;
-extern void NNS_G2dMapScrToChar256x16Pltt(u16 *dst, int w, int h, int stride, unsigned int tile,
-        unsigned int pal);
+#include "game/cell_animation.h"
+#include "game/font_drawing.h"
 
-void NNS_G2dMapScrToCharText(u16 *base, int w, int h, int x0, int y0, int n, int idx, int pal) {
+typedef unsigned short u16;
+
+void NNS_G2dMapScrToCharText(u16 *base, int w, int h, int startX, int startY, int stride,
+    int tile, int palette) {
     int xEnd;
     int yEnd;
     int x;
     int y;
     int row;
     int col;
-    u16 hi;
-    u16 *rp;
+    u16 paletteBits;
+    u16 *rowBase;
 
-    if (n <= 0x20) {
-        NNS_G2dMapScrToChar256x16Pltt(base + (n * y0 + x0), w, h, n, idx, pal);
+    if (stride <= 0x20) {
+        NNS_G2dMapScrToChar256x16Pltt(base + (stride * startY + startX), w, h, stride, tile,
+            palette);
         return;
     }
-    yEnd = y0 + h;
-    xEnd = x0 + w;
-    hi = pal << 12;
-    for (y = y0; y < yEnd; y++) {
+    yEnd = startY + h;
+    xEnd = startX + w;
+    paletteBits = palette << 12;
+    for (y = startY; y < yEnd; y++) {
         if (y < 0x20) {
             row = y;
         } else {
             row = y + 0x20;
         }
-        rp = base + row * 32;
-        for (x = x0; x < xEnd; x++) {
+        rowBase = base + row * 32;
+        for (x = startX; x < xEnd; x++) {
             if (x < 0x20) {
                 col = x;
             } else {
                 col = x + 0x3e0;
             }
-            rp[col] = hi | idx;
-            idx++;
+            rowBase[col] = paletteBits | tile;
+            tile++;
         }
     }
 }

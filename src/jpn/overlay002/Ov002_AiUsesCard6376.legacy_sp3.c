@@ -1,9 +1,6 @@
 #include "../game/ov002_ai.h"
-
-extern int Ov002_CountFittingSlotsOf(Ov002Effect *effect, int player);
-extern int Ov002_CanStillEnterBattlePhase(int player);
-extern int Ov002_PassesAttackRestrictions(int player, int slot, int declaring);
-extern int Ov002_AiCompareBoards(int player);
+#include "../game/ov002_attack.h"
+#include "../game/ov002_prediction.h"
 
 int Ov002_AiUsesCard6376(Ov002Effect *effect) {
     int side = effect->player;

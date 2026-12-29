@@ -1,20 +1,12 @@
+#include "game/ov002_ai_cards.h"
 #include "../game/ov002_turn.h"
 #include "../game/ov002_battle.h"
-
-enum { FENGSHENG_MIRROR = 0x1509, TRAP_DUSTSHOOT = 0x1546, NEO_SPACIAN_AQUA_DOLPHIN = 0x1a70 };
-
-extern void Ov002_ShowPrompt(int player, int text);
-extern unsigned int Ov002_Random(unsigned int upperBound);
-extern void Ov002_QueueCommand(unsigned short command, unsigned short a, unsigned short b,
-        unsigned short c);
-extern void Ov002_QueueShowTargetCopy(int player, int area, int copy);
-extern void Ov002_QueueSetHandOpen(int player, int open);
-extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
-extern int Ov002_IsTargetPicked(void);
-extern int Ov002_FilterOtherHandCard(int player, int area, int unusedIndex);
-extern int Ov002_FilterFengshengMirrorSpirit(int player, int area, int index);
-extern int Ov002_FilterOtherHandMonster(int player, int area, int index);
-extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_display_commands.h"
+#include "../game/ov002_field_selection.h"
+#include "../game/ov002_prompt.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_selection.h"
 
 int Ov002_RunChooseOtherHandCardRequest(int player, int effectId, int reveal) {
     int (*filter)(int, int, int) = Ov002_FilterOtherHandCard;

@@ -1,13 +1,14 @@
+#include "game/dwc_search.h"
 #include "game/datagrams.h"
 
-extern unsigned char gDwcMatchKeys[];
+#include "game/dwc_match_keys.h"
 
 /* A GsReportKeysCallback: lists the keys of the server entry, the fixed ones and those that the
- * game has added to gDwcMatchKeys (154 entries of 12 bytes). Players and teams have none. */
+ * game has added to gDwcMatchKeys. Players and teams have none. */
 void DwcMatch_ListReportKeys(int kind, GsReportKeyList *keys, void *user) {
     switch (kind) {
     case REPORT_SERVER_KEYS: {
-        unsigned char *p;
+        DwcMatchKey *p;
         int i;
 
         GsReport_AppendKeyId(keys, 0x8);
@@ -19,11 +20,11 @@ void DwcMatch_ListReportKeys(int kind, GsReportKeyList *keys, void *user) {
         GsReport_AppendKeyId(keys, 0x36);
 
         p = gDwcMatchKeys;
-        for (i = 0; i < 0x9a; i++) {
-            if (*p != 0) {
-                GsReport_AppendKeyId(keys, *p);
+        for (i = 0; i < DWC_KEY_COUNT; i++) {
+            if (p->id != 0) {
+                GsReport_AppendKeyId(keys, p->id);
             }
-            p += 0xc;
+            p++;
         }
         return;
     }

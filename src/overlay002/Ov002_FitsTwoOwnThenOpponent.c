@@ -1,4 +1,5 @@
 #include "game/ov002_effect_steps.h"
+#include "game/ov002_choose_targets.h"
 
 /* effect->choiceCount counts the choices so far: two different own slots, then an opposing one. */
 int Ov002_FitsTwoOwnThenOpponent(Ov002Effect *effect, int player, int slot) {

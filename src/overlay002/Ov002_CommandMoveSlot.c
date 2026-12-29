@@ -1,16 +1,13 @@
+#include "game/ov002_duel_info.h"
 #include "game/ov002_command.h"
+#include "game/ov002_effects.h"
+#include "game/ov002_queue_moves.h"
+#include "game/ov002_records.h"
+#include "game/ov002_slot_effects.h"
 
 extern Ov002CardWord gOv002_MovingCard;
 
-extern int gOv002_DuelInfo[];
-
-extern void *Ov002_GetCardWord(int player, int area, int index);
-extern void Ov002_CopyCardWord(Ov002CardWord *dst, const Ov002CardWord *src);
-extern void Ov002_AddToDuelRecord(int id, int amount);
 extern void Ov002_CopyDuelBytes(void *destination, const void *source, int size);
-extern void Ov002_ClearDuelBytes(void *dst, int size);
-extern void Ov002_RetargetSlotLinks(int oldSource, u16 newSource);
-extern void Ov002_ClearMoveEffectsExcept164F(Ov002Slot *slot);
 #include "game/ov002_screen_command.h"
 
 void Ov002_CommandMoveSlot(void) {
@@ -32,7 +29,7 @@ void Ov002_CommandMoveSlot(void) {
         return;
     case 1:
         Ov002_CopyCardWord(&gOv002_MovingCard, Ov002_GetCardWord(sourcePlayer, sourceSlot, 0));
-        if (targetPlayer == gOv002_DuelInfo[1] && sourceSlot <= 4 && targetSlot <= 4) {
+        if (targetPlayer == gOv002_DuelInfo.localPlayer && sourceSlot <= 4 && targetSlot <= 4) {
             Ov002_AddToDuelRecord(0x2d, 1);
         }
         from.player = (u16)sourcePlayer;

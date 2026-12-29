@@ -1,4 +1,5 @@
 #include "game/ov002_effect_steps.h"
+#include "game/ov002_resolve.h"
 
 int Ov002_ResolveApplySelfSlotEffect(Ov002Effect *effect, Ov002Effect *unusedPrevious) {
     u16 side = effect->player;

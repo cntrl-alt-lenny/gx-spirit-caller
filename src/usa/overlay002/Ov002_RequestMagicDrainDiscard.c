@@ -1,8 +1,7 @@
 #include "game/types.h"
+#include "../game/ov002_request.h"
 
 enum { MONSTERS_ONLY = 0x1, OPPOSING_EFFECT = 0x2, TRAPS_ONLY = 0x4, SPELLS_ONLY = 0x8 };
-
-extern void Ov002_StartPlayerRequest(int player, int kind, u16 first, u16 second);
 
 void Ov002_RequestMagicDrainDiscard(int player, int count, int category, int opposingEffect) {
     u16 flags = 0;

@@ -1,4 +1,13 @@
+#include "game/runtime_state.h"
+#include "game/sound_state.h"
+#include "game/save.h"
 #include "game/card_files.h"
+
+/*
+ * File_Read  reads
+ * Sound_FadeOut  fades a group of sounds out
+ * rand  rand
+ */
 /* The quiz: its screens, the ten rounds and the result.
  *
  * The lower screen shows the answers and is touched; it belongs to the main engine. The upper
@@ -170,8 +179,8 @@ enum {
     SOUND_QUIZ_NO = 0xbe
 };
 
-/* The spirits that help in a quiz, and the size of the table: entry 0 and spirits 1 to 16. */
-enum { SPIRIT_MORE_TIME = 2, SPIRIT_EASIER = 8, SPIRITS = 17 };
+/* The two spirits that help in a quiz. Spirit numbers start at 1. */
+enum { SPIRIT_MORE_TIME = 2, SPIRIT_EASIER = 8 };
 
 /* A sprite as the hardware wants it. */
 #include "game/sprite_cell.h"
@@ -270,26 +279,7 @@ typedef struct {
     u32 : 8, unk24_8 : 4, unk24_12 : 4, : 1, unk24_17 : 4, : 11;
 } TextState;
 
-typedef struct {
-    u16 level;
-    u16 unk02[3];
-} Spirit;
-
-/* The saved game. */
-typedef struct {
-    int unk00;
-    u32 language : 3, : 29;
-    char pad008[0xa5c];
-    u32 unka64;                     /* bits 20 to 24: the spirit that is with the player */
-    char pada68[0x10];
-    Spirit spirits[SPIRITS];        /* 0xa78 */
-    char padb00[0xfb8];
-    u32 questionsSeen[10];          /* 0x1ab8: one bit for each question */
-    u32 questionsSolved[10];
-    u16 perfectQuizzes;             /* 0x1b08 */
-} Save;
-
-#define ACTIVE_SPIRIT(save) (((save).unka64 & 0x1f00000) >> 20)
+#define ACTIVE_SPIRIT(save) (((save).looks & 0x1f00000) >> 20)
 
 /* Defined here because the compiler reaches the later ones through the first, which it only does
  * for variables of the same file. */
@@ -332,16 +322,11 @@ extern struct {
     int result;                                 /* of the quiz: how many answers were right */
 } gSharedState;
 #include "game/memory.h"
-extern Save gSave;
 extern TextState gTextState;
 
-/* Memory and files. In spite of their names the Task_ functions are the allocator: PostLocked
- * allocates, Invoke and InvokeLocked free. */
-extern void *Memory_AllocForGroup(int size, int alignment, int group);
+/* Memory and files. */
 extern void Memory_Free(void *block);
-extern void Memory_FreeBlock(void *block);
 extern void *File_Load(const char *path, int alignment, int group);
-extern int File_Read(FsFile *file, void *dst, int length);         /* reads */
 
 /* Texts */
 extern int CardData_SetWork(CardFiles *files);
@@ -372,7 +357,6 @@ extern u32 Touch_IsReleased(void);                 /* let go since the last fram
 struct SoundEntry;
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);   /* plays a sound effect */
 extern struct SoundEntry *Sound_PlayMusic(int music, int flags, int value, int fade);   /* starts music */
-extern int Sound_FadeOut(u32 id, int frames);            /* fades a group of sounds out */
 
 /* Backgrounds and sprites */
 extern void *SpriteFile_LoadPicture(void **picture, char *path);
@@ -399,7 +383,6 @@ extern void Screen_Reset(void);                /* resets the video memory and th
 extern void SpriteList_Create(int engines);
 extern int GX_DisableBankForLCDC(void);                 /* and no longer */
 
-extern int rand(void);                 /* rand */
 extern void PlayerTitle_Unlock(int title);
 
 void Ov020_LoadSpriteGraphics(int set, int vram, int pictureOffset, int coloursOffset);
@@ -1113,8 +1096,8 @@ int Ov020_InitQuiz(void) {
     /* With the right spirit some rounds have three answers instead of four. */
     easyRounds = 0;
     if (ACTIVE_SPIRIT(gSave) == SPIRIT_EASIER) {
-        if (gSave.spirits[SPIRIT_EASIER].level != 1) {
-            if (gSave.spirits[SPIRIT_EASIER].level != 2) {
+        if (gSave.spiritStates[SPIRIT_EASIER - 1].level != 1) {
+            if (gSave.spiritStates[SPIRIT_EASIER - 1].level != 2) {
                 easyRounds = 3;
             } else {
                 easyRounds = 10;
@@ -1723,7 +1706,7 @@ int Ov020_RunQuizRounds(void) {
             if (ACTIVE_SPIRIT(gSave) != SPIRIT_MORE_TIME) {
                 extra = 0;
             } else {
-                u16 level = gSave.spirits[SPIRIT_MORE_TIME].level;
+                u16 level = gSave.spiritStates[SPIRIT_MORE_TIME - 1].level;
                 if (level != 1) {
                     extra = level != 2 ? 180 : 720;
                 } else {

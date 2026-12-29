@@ -1,8 +1,6 @@
 #include "game/ov002_ai.h"
-
-extern int Ov002_CanStillEnterBattlePhase(int player);
-extern void Ov002_AiCacheBattleStats(int viewer);
-extern int Ov002_AiSelectAttack(int player, int mode);
+#include "game/ov002_attack.h"
+#include "game/ov002_prediction.h"
 
 int Ov002_AiSimulateBattle(int player) {
     int totalDamage = 0;

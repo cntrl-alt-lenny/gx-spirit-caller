@@ -1,4 +1,5 @@
 #include "game/ov002_field.h"
+#include "game/ov002_field_counts.h"
 
 /* Occupied monster zones of the player. */
 int Ov002_CountMonsters(int player) {

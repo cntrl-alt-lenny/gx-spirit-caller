@@ -1,8 +1,5 @@
+#include "../game/card_service.h"
 #include "../game/file_system.h"
-
-extern int gFsDefaultDmaNo;
-extern void CARDi_ReadRom(unsigned int dma, int src, void *dst, int size, void (*callback)(void *),
-    void *arg, int async);
 
 /* The read function of the archive of the game card. */
 int FSi_ReadRomCallback(FSArchive *archive, void *dst, unsigned int offset, int size) {

@@ -1,24 +1,7 @@
 #include "../game/ov002_effect.h"
-
-/* push  {r3, lr}
- *     ldrh  r1, [r0, #0x4]
- *     lsl   r1, r1, #0x1d
- *     lsrs  r1, r1, #0x1f        ; bit 2 of +4, set flags
- *     movne r0, #0x0
- *     popne {r3, pc}             ; if (bit2) return 0
- *     ldrh  r0, [r0, #0x2]
- *     mov   r1, #0x17
- *     mov   r2, #0x1
- *     lsl   r0, r0, #0x1f
- *     lsr   r0, r0, #0x1f        ; bit0@2
- *     bl    Ov002_QueueSetPlayerFlag
- *     mov   r0, #0x0
- *     pop   {r3, pc}
- */
+#include "../game/ov002_queue.h"
 
 typedef unsigned short u16;
-
-extern void Ov002_QueueSetPlayerFlag(int player, int bit, int enabled);
 
 int Ov002_ResolveWaboku(Ov002Effect *self) {
     if (self->effectNegated) return 0;

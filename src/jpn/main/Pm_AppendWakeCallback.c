@@ -6,9 +6,9 @@
  *     bx ip
  */
 
+#include "../game/power.h"
+
 struct PmCallback;
-extern void PMi_AppendList(struct PmCallback **head,
-        struct PmCallback *new_node);
 extern struct PmCallback *gPmWakeCallbackList;
 
 void Pm_AppendWakeCallback(struct PmCallback *arg) {

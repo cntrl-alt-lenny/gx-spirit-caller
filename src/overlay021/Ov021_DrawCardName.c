@@ -1,6 +1,7 @@
+#include "game/card_data.h"
 #include "game/ov021_core.h"
 
-extern char *Card_GetName(int id);     /* its name; nothing for card 0 */
+/* Card_GetName  its name; nothing for card 0 */
 
 /* The name of the card under the cursor, when it is face up. */
 int Ov021_DrawCardName(PairGame *game) {

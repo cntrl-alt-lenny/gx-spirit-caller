@@ -1,3 +1,6 @@
+#include "../game/sequence_player.h"
+#include "../game/sound_capture.h"
+#include "../game/sound_commands.h"
 #include <nitro/os_cache.h>
 #include <nnsys/snd.h>
 #include "../game/library_objects.h"
@@ -5,22 +8,6 @@
 /* The sound timers count at this rate. */
 #define SND_TIMER_CLOCK 0xffb0ff
 
-extern SndCapture gNNSi_SndCaptureState;
-extern void NNS_SndFreeAlarm(int bit);
-extern int NNS_SndAllocAlarm(void);
-extern void NNS_SndUnlockCapture(unsigned int mask);
-extern int NNS_SndLockCapture(int a0);
-extern int NNS_SndLockChannel(int mask);
-extern void AlarmCallback_capture(void *arg);
-extern void NNSi_SndFaderInit(SndFader *fader);
-extern void SND_SetOutputSelector(int leftSource, int rightSource, int channel1NotMixed,
-    int channel3NotMixed);
-extern void SND_SetupChannelPcm(int channel, int format, int data, int loop, int loopStart,
-    int words, int volume, int volumeShift, int timer, int pan);
-extern void SND_SetupAlarm(int slot, int delay, int interval, void (*a3)(void *), void *a4);
-extern void SND_SetupCapture(int capture, int format, int buffer, int words, int loop, int optionBit28,
-    int optionBit27);
-extern void SND_StartTimer(int channels, int capture, int alarms, int a3);
 extern unsigned int _u32_div_f(unsigned int, unsigned int);
 
 /* Lock both capture units and channels 1 and 3. A callback also needs a block timer. */

@@ -1,7 +1,5 @@
 #include "../game/ov002_effect_choices.h"
-
-extern int Card_IsMonster(int id);
-extern int Ov002_IsCardVisible(int player, int area, int index);
+#include "../game/card_text.h"
 
 /* List the player's removed monsters that are visible. */
 void Ov002_ListCardsForMiracleDig(int player, int unusedCard, int unusedFilter) {

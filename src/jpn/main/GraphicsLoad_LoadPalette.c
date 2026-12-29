@@ -1,14 +1,8 @@
+#include "../game/display_load.h"
+#include "../game/vram_banks.h"
 #include "../game/graphics_file.h"
 
 #include <nitro/os_cache.h>
-
-extern void Vram_EndSubSpritePaletteLoad(void);
-extern void Vram_BeginSubSpritePaletteLoad(void);
-extern void Vram_EndSubBgPaletteLoad(void);
-extern void Vram_BeginSubBgPaletteLoad(void);
-extern void GX_EndLoadBGExtPltt(void);
-extern void GX_LoadBGExtPltt(void *src, int offset, int size);
-extern void GX_BeginLoadBGExtPltt(void);
 
 #define EXTENDED_SLOT_SIZE 0x2000       /* 16 palettes of 256 colours */
 

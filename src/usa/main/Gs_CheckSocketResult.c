@@ -1,3 +1,5 @@
+#include "../game/gs_sockets.h"
+
 extern int gGsLastSocketError;
 
 int Gs_CheckSocketResult(int result, int fallback) {

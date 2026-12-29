@@ -1,3 +1,5 @@
+#include "game/pxi_callbacks.h"
+
 extern volatile unsigned short gDwcBackupFifoResult; /* the last answer's code; 0 is success */
 extern int gDwcBackupNvramDone;            /* 1 once an answer has arrived */
 

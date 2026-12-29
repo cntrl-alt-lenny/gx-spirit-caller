@@ -16,11 +16,6 @@ enum {
 #define CURSOR_LARGE_LEFT 0x101e
 #define CURSOR_LARGE_RIGHT 0x101f
 
-typedef struct {
-    u16 colours[5];
-} CursorColours;
-extern CursorColours gOv009_CursorColours;
-
 static inline void drawCell(Keypad *keypad, int cell, int *place, int list, int priority) {
     SpriteList_AddCell(2, CELL(keypad, cell), place, 0, 0, 0, list, priority, 0x2200, 0,
         0, 0);
@@ -36,7 +31,7 @@ static inline Button *buttonAt(int index, Button *base) {
 int Ov009_DrawKeypad(Keypad *keypad) {
     int place[2];
     Sprite sprite;
-    CursorColours colours = gOv009_CursorColours;
+    Ov009CursorColours colours = gOv009_CursorColours;
     int index, address;
     Button *button;
     u16 *picture;                   /* a Button, but the original reads it as numbers */

@@ -1,6 +1,6 @@
-/* AllocFromTail_frmheap: carve size bytes off the top of the arena (hi moves down,
- * result aligned down to align); clear them first when the arena's flag bit
- * (word at -4) asks for it; 0 when it would cross lo. */
+/* Allocate downwards, clearing the alignment gap too when the clear flag is set. Return null if
+ * the block would cross the head. */
+#include "../game/heap_ops.h"
 #include "../game/library_objects.h"
 #include <nitro/mi.h>
 

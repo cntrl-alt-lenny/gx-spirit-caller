@@ -1,8 +1,6 @@
 #include "../game/ov002_battle.h"
-
-extern u32 Ov002_FindCard(u32 copy);
-extern void *Ov002_GetCardWord(int player, int area, int index);
-extern int Card_IsMonster(int id);
+#include "../game/card_text.h"
+#include "../game/ov002_card_search.h"
 
 int Ov002_CanActivateMichizure(Ov002Effect *effect) {
     if (effect->event == EVENT_DESTROYED || effect->event == EVENT_SLOT_DEPARTURE) {

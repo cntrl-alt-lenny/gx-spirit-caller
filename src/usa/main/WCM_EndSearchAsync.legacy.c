@@ -1,43 +1,36 @@
+#include "../game/wireless_scan.h"
 #include <nitro/os_irq.h>
 #include <nitro/wcm.h>
 
-typedef unsigned char u8;
+#include "../game/library_objects.h"
 
-typedef struct {
-    u8  _pad0[0x2260];
-    int state;              /* +0x2260 */
-    u8  _pad1[0x2280 - 0x2264];
-    unsigned short f2280;   /* +0x2280 */
-} GxState;
-
-extern GxState *gWcmWork;
+extern WcmWork *gWcmWork;
 
 int WCM_EndSearchAsync(void) {
     int mask = OS_DisableIrq();
-    GxState *g = gWcmWork;
+    WcmWork *work = gWcmWork;
 
-    if (g == 0) {
+    if (work == 0) {
         OS_RestoreIrq(mask);
-        return 1;
+        return WCM_RESULT_FAILED;
     }
 
-    switch (g->state) {
-    case 6:
-        WcmSetPhase(7);
-        gWcmWork->f2280 = 4;
-        goto ret3;
-    case 7:
+    switch (work->phase) {
+    case WCM_PHASE_SEARCHING:
+        WcmSetPhase(WCM_PHASE_SEARCH_ENDING);
+        gWcmWork->notifyId = WCM_NOTICE_END_SEARCH;
+        break;
+    case WCM_PHASE_SEARCH_ENDING:
         OS_RestoreIrq(mask);
-        return 2;
-    case 3:
+        return WCM_RESULT_IN_PROGRESS;
+    case WCM_PHASE_IDLE:
         OS_RestoreIrq(mask);
-        return 0;
+        return WCM_RESULT_OK;
     default:
         OS_RestoreIrq(mask);
-        return 1;
+        return WCM_RESULT_FAILED;
     }
 
-ret3:
     OS_RestoreIrq(mask);
-    return 3;
+    return WCM_RESULT_STARTED;
 }

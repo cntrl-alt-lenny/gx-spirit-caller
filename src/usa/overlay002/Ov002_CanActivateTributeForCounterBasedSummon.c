@@ -1,11 +1,10 @@
 #include "../game/ov002_chain.h"
+#include "../game/ov002_counters.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_slot_stats.h"
+#include "../game/ov002_summon_rules.h"
 
-extern int Ov002_GetSlotCounterBelowLimit(int player, int slot);
-extern int Ov002_CanSpecialSummon(int player);
-extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId); /* whether the player may summon the card */
-extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
-extern int Ov002_CountFreeMonsterZonesFor(const void *unusedEffect, int player);
-extern int Ov002_IsZoneUsable(int player, int slot);
+/* Ov002_IsSummonTypeAndAttributeAllowed  whether the player may summon the card */
 
 /* The source can be Tributed, and the zones then open are at least as many as its counters.
  * Ov002_GetSlotCounterBelowLimit gives -1 for a full slot, and that passes the zone test. */

@@ -1,6 +1,9 @@
 #ifndef OV004_WIFI_H
 #define OV004_WIFI_H
 
+#include "game/thread_sleep.h"
+#include "game/runtime_math.h"
+#include "game/display_load.h"
 #include "game/dwc_console_id.h"
 #include "game/sound_handle.h"
 #include <nitro/gx_load.h>
@@ -623,10 +626,8 @@ extern u32 gOv004_OldIrqMask;
 
 /* ---- Main program ---- */
 
-/* Remainder and quotient. */
+/* Remainder. */
 extern int FX_ModS32(int numer, int denom);
-extern int FX_DivS32(int numer, int denom);
-extern void OS_Sleep(u32 delay);
 /* Stops the program. */
 extern void OS_HaltForever(void);
 /* Copies by byte; the other fills and copies are in <nitro/mi.h>. */
@@ -634,14 +635,8 @@ extern void MI_CpuCopyBytes(const void *src, void *dst, u32 size);
 /* Formats text in 16-bit characters. */
 extern int swprintf(u16 *dst, u32 size, const u16 *format, ...);
 
-/* Copies to the screens' memory: palettes, characters, maps, sprites. */
-extern void GX_LoadBG2Char(const void *src, unsigned int offset, unsigned int size);
+/* Copy character data to background 1 of the sub engine. */
 extern void GXS_LoadBG1Char(const void *src, unsigned int offset, unsigned int size);
-extern void GX_LoadBG1Char(const void *src, unsigned int offset, unsigned int size);
-extern void GX_LoadBG2Scr(const void *src, unsigned int offset, unsigned int size);
-extern void GXS_LoadBG1Scr(const void *src, unsigned int offset, unsigned int size);
-extern void GX_LoadBG1Scr(const void *src, unsigned int offset, unsigned int size);
-extern void GXS_LoadBG0Scr(const void *src, unsigned int offset, unsigned int size);
 
 /* Wireless library: everything answers through a callback. */
 extern int WM_Disconnect(WmCallback callback, u32 aid);

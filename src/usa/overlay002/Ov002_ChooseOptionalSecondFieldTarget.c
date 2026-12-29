@@ -1,11 +1,6 @@
 #include "../game/ov002_effect_steps.h"
-
-extern void Ov002_ShowPrompt(int player, int text);
-extern int Ov002_IsTargetPicked(void);
-extern void Ov002_AddTarget(Ov002Effect *effect, int player, int slot);
-extern int Ov002_CountFaceUpMonstersOfType(int player, int attr);
-extern int Ov002_AskYesNo(int text);
-extern int Ov002_FitsUnchosenSlot(Ov002Effect *effect, int player, int slot);
+#include "../game/ov002_choose_targets.h"
+#include "../game/ov002_field_counts.h"
 
 /* Pick one target. A second is offered when another slot fits and the player has a face-up
  * monster of type 15. */

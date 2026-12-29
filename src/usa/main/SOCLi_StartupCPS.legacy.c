@@ -1,27 +1,7 @@
+#include "../game/socket_service.h"
 #include <game/sockets.h>
 #include <nitro/mi.h>
 
-/* What CPS_Startup is given. */
-typedef struct CpsSettings {
-    int mode; /* 1 when the address is set by hand, 0 with DHCP */
-    void *(*alloc)(unsigned int size);
-    void (*free)(void *block);
-    void (*notify)(void); /* 0x0c */
-    int (*linkIsOn)(void);
-    unsigned long long seed; /* 0x14: of the random numbers; 0 takes the tick count */
-    void *receiveBuffer;
-    unsigned int receiveBufferSize; /* 0x20 */
-    unsigned int mss;
-    int requestedIpAddress; /* 0x28: asked of the DHCP server */
-    int pollSleepTime;
-} CpsSettings;
-
-extern CpsSettings gSOCLi_CpsSettings;
-extern int gSoclPollSleepTime, gSoclSavedIpAddress, gSOCLi_DhcpState;
-extern int SOCL_LinkIsOn(void);
-extern void SOCLi_DhcpTimeout(void);
-extern void SOCLi_SetMyIP(void);
-extern void SOCLi_TrashSocket(void);
 extern void CPSi_RecvCallbackFunc(void *source, void *destination, unsigned char *packet,
                                   unsigned int size);
 extern void CPS_SetThreadPriority(unsigned int priority);

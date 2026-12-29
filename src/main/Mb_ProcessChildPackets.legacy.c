@@ -1,6 +1,5 @@
+#include "game/wm_operations.h"
 #include "game/download_play.h"
-
-extern void *WM_ReadMPData(volatile WmReceivedData *received, int aid);
 
 /* Clear the previous requests before collecting the highest requested block for each game. */
 void Mb_ProcessChildPackets(WmReceivedData *received) {

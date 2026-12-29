@@ -1,11 +1,6 @@
 #include "game/ov002_effect_steps.h"
-
-extern void Ov002_FlipCardByEffect(const Ov002Effect *effect, int player, int slot, int checkFlip);
-extern int Ov002_DealEffectDamage(Ov002Effect *effect, int side, int amount);
-extern void Ov002_QueueGainLifePoints(int side, int amount);
-extern int Ov002_IsEffectMonsterInSlot(int player, int slot);
-extern int Ov002_IsFaceUpEffectMonster(Ov002Effect *unusedEffect, int player, int slot);
-extern int Ov002_CountSlotsWhere(Ov002Effect *effect, Ov002SlotTest test);
+#include "game/ov002_costs.h"
+#include "game/ov002_queue.h"
 
 /* Flip all face-down monsters in defence position. The effect monsters among them and those that
  * were already face up set the damage of Ceasefire or the gain of The Spell Absorbing Life. Only

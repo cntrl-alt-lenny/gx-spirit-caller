@@ -1,42 +1,43 @@
+#include "../game/script_layers.h"
 #include "../game/script_objects.h"
 
-int Script_UpdateWindowPlanes(ScriptEffect *p) {
+int Script_UpdateWindowPlanes(ScriptEffect *effect) {
     u32 mask;
 
-    switch (p->window) {
+    switch (effect->window) {
     case 0:
         mask = 1;
-        goto main_update;
+        goto updateMainWindow;
     case 1:
         mask = 2;
-    main_update:
-        if (p->active && p->visible) {
-            u32 layers = (*(volatile u32 *)0x04000000 & 0xe000) >> 13;
+    updateMainWindow:
+        if (effect->active && effect->visible) {
+            u32 layers = (REG_DISPCNT & 0xe000) >> 13;
 
-            *(volatile u32 *)0x04000000 = (*(volatile u32 *)0x04000000 & ~0xe000) | ((mask |
+            REG_DISPCNT = (REG_DISPCNT & ~0xe000) | ((mask |
                 layers) << 13);
         } else {
-            u32 layers = (*(volatile u32 *)0x04000000 & 0xe000) >> 13;
+            u32 layers = (REG_DISPCNT & 0xe000) >> 13;
 
-            *(volatile u32 *)0x04000000 = (*(volatile u32 *)0x04000000 & ~0xe000) | ((~mask &
+            REG_DISPCNT = (REG_DISPCNT & ~0xe000) | ((~mask &
                 layers) << 13);
         }
         break;
     case 2:
         mask = 1;
-        goto sub_update;
+        goto updateSubWindow;
     case 3:
         mask = 2;
-    sub_update:
-        if (p->active && p->visible) {
-            u32 layers = (*(volatile u32 *)0x04001000 & 0xe000) >> 13;
+    updateSubWindow:
+        if (effect->active && effect->visible) {
+            u32 layers = (REG_DB_DISPCNT & 0xe000) >> 13;
 
-            *(volatile u32 *)0x04001000 = (*(volatile u32 *)0x04001000 & ~0xe000) | ((mask |
+            REG_DB_DISPCNT = (REG_DB_DISPCNT & ~0xe000) | ((mask |
                 layers) << 13);
         } else {
-            u32 layers = (*(volatile u32 *)0x04001000 & 0xe000) >> 13;
+            u32 layers = (REG_DB_DISPCNT & 0xe000) >> 13;
 
-            *(volatile u32 *)0x04001000 = (*(volatile u32 *)0x04001000 & ~0xe000) | ((~mask &
+            REG_DB_DISPCNT = (REG_DB_DISPCNT & ~0xe000) | ((~mask &
                 layers) << 13);
         }
         break;

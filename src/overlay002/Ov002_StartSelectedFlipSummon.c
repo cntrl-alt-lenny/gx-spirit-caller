@@ -1,6 +1,5 @@
 #include "game/ov002_turn.h"
-
-extern void Ov002_StartFlipSummon(int player, int slot);
+#include "game/ov002_summon.h"
 
 void Ov002_StartSelectedFlipSummon(void) {
     Ov002_StartFlipSummon(TURN.selectedPlayer, TURN.selectedArea + TURN.selectedIndex);

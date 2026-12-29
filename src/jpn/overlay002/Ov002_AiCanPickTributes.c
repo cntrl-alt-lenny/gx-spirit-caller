@@ -1,7 +1,6 @@
 #include "../game/ov002_ai.h"
+#include "../game/ov002_ai_targets.h"
 
-extern int Ov002_AiGetTributeCount(int player, int copy, int checkSet);
-extern int Ov002_AiPickNextTribute(int player, int cardId, int mode, int chosenCount, u16 *chosen);
 extern Ov002CardRecord gOv002_DuelCardRecords[];
 
 int Ov002_AiCanPickTributes(int player, int copy, int mode) {

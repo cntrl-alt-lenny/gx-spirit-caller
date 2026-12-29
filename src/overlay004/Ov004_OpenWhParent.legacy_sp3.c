@@ -1,9 +1,9 @@
+#include "game/wm_operations.h"
 #include "ov004_wifi.h"
 
 extern char gOv004_WhRecvSizeText[];
 extern char gOv004_WhSendSizeText[];
 extern char gOv004_WhUnknownModeText[];
-extern u16 WM_GetDispersionBeaconPeriod(void);
 
 int Ov004_OpenWhParent(int mode, u16 groupId, u16 channel) {
     if (gOv004_WhWork->phase != 1) {

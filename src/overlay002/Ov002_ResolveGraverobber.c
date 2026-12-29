@@ -1,13 +1,12 @@
 #include "game/ov002_effect.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_queue_moves.h"
+#include "game/ov002_slot_effects.h"
 
 typedef unsigned short u16;
 typedef unsigned int u32;
 
 #include "game/ov002_duel.h"
-extern int Ov002_GetTargetCopy(Ov002Effect *effect, int index);
-extern int Ov002_FindInGrave(int player, int copy);
-extern int Ov002_QueueGraveToOtherHandOrExtra(Ov002Effect *self, u32 player, Ov002CardWord *card);
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 
 int Ov002_ResolveGraverobber(Ov002Effect *effect) {
     int graveIndex;

@@ -1,11 +1,11 @@
 #include "game/ov002_areas.h"
 #include "../game/ov002_duel.h"
+#include "../game/ov002_activation_summon.h"
+#include "../game/ov002_slot_effects.h"
 
 struct Self { unsigned short id; unsigned short b0 : 1; unsigned short rest : 15; };
 
 struct Ov002Effect;
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(struct Ov002Effect *effect, struct Ov002Effect *unusedContext);
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 
 int Ov002_CanActivateLastWill(struct Self *self, struct Ov002Effect *arg) {
     if (arg != 0)

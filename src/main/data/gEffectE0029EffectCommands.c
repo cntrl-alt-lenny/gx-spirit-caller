@@ -1,17 +1,12 @@
-/* gEffectE0029EffectCommands (52 bytes, array shape, zero internal outgoing relocations):
- * opaque byte content -- reader is a DATA pointer table, invisible to the
- * pre-cm-restock-carve-10 function-only reader count. No shape-specific
- * structure imposed; matches this wave's canonical unsigned-char[] recipe for
- * array-shaped candidates with zero embedded pointers (cm-restock-carve-13,
- * following data_020b46b8.c's precedent).
- * No outgoing relocs in this span -- relocs.txt cross-checked over
- * 0x020d1d48-0x020d1d7c.
- * Not const: ground truth section is .data (delinks.txt).
- */
-unsigned char gEffectE0029EffectCommands[52] = {
-    0xe1, 0x00, 0x00, 0xf2, 0x00, 0x00, 0x00, 0xa0, 0x00, 0x00, 0x00, 0x00,
-    0x00, 0x00, 0x00, 0x00, 0x3c, 0x00, 0x00, 0xa0, 0x10, 0x00, 0x00, 0x00,
-    0x00, 0x00, 0x00, 0x00, 0x0f, 0x00, 0x00, 0xf2, 0x1e, 0x00, 0x00, 0xa0,
-    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xff,
-    0x00, 0x00, 0x00, 0xf0,
+#include "game/script_commands.h"
+#include "game/script_fragments.h"
+
+u32 gEffectE0029EffectCommands[13] = {
+    SC_WAIT(OPERAND_NUMBER, 225),
+    SC_FADE_BRIGHTNESS_EFFECT(OPERAND_NUMBER, SC_BLOCK, 0, 0, 0, 0),
+    SC_FADE_BRIGHTNESS_EFFECT(OPERAND_NUMBER, SC_BLOCK, 60, 16, 0, 0),
+    SC_WAIT(OPERAND_NUMBER, 15),
+    SC_FADE_BRIGHTNESS_EFFECT(OPERAND_NUMBER, SC_BLOCK, 30, 0, 0, 0),
+    SC_REQUEST(OPERAND_NUMBER, SC_CLOSE),
+    SC_STOP,
 };

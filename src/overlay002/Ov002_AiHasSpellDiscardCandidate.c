@@ -1,9 +1,6 @@
 #include "game/ov002_ai_filter.h"
 #include "game/ov002_ai.h"
-
-extern int Ov002_AiPickDiscard(int player, Ov002AiFilter filter, int flag, int excludeFallback);
-extern int Ov002_AiShouldKeepCard(int player, int priority, int id);
-extern int Ov002_AiAcceptHandSpell(int player, int area, int index);
+#include "game/ov002_ai_targets.h"
 
 int Ov002_AiHasSpellDiscardCandidate(int player) {
     int index;

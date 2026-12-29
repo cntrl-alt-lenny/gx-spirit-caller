@@ -1,12 +1,9 @@
+#include "../game/dwc_friends.h"
+#include <nitro/dwc_friend.h>
 #include "../game/dwc_session.h"
 
-extern void DwcFriends_DeleteEntry(DwcRecord *friends, int index, int arg);
-extern int DwcFriends_GetFriendProfileId(int index);
-extern void DWC_SetGsProfileId(void *self, int profileId);
-extern void DWCi_SetBuddyFriendData(void *friendData);
 /* The original reads the return from this forwarding thunk. */
-extern int Dwc_GetFriendDataType(void *friendData);
-extern int DWC_IsBuddyFriendData(const void *friendData);
+extern int Dwc_GetFriendDataType(const void *friendData);
 int DwcFriends_FindAndMergeDuplicates(DwcRecord *friends, int friendCount, int profileId) {
     int result = -1;
     int value, i, j;

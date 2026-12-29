@@ -1,16 +1,14 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_prediction.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_slot_stats.h"
+#include "game/ov002_summon.h"
+#include "game/ov002_summon_rules.h"
 
 /* AI_STATE.attackScores, reached through its own label. */
 extern int gOv002_AiState_AttackScores[];
-extern int Ov002_AiChooseSlotPosition(int player, int slot);
-extern int Ov002_CanChangeBattlePosition(int player, int slot);
-extern int Ov002_CanFlipSummon(int player, int slot);
-extern void Ov002_StartFlipSummon(int player, int slot);
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_GetSlotLevel(int player, int slot);
-extern int Ov002_QueueChangePosition(int player, int idx, int toggleFace, int minFlipKind, int sourceId,
-        int other);
 
 /* Flip Summon or change the monster's position. Unless ignoreAttackScores is set, a slot with an
  * attack score wants Attack Position. Returns 1 when something was done. */

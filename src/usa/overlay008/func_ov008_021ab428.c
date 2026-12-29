@@ -1,94 +1,133 @@
-typedef struct {
-    void *task;
-    int pad04;
-    int x, y;
-    short param;
-    short pad12;
-    unsigned short mode:4;
-    unsigned short enabled:1;
-    unsigned short rest:11;
-    unsigned short low16:15;
-    unsigned short flag:1;
-    unsigned int low:14;
-    unsigned int priority:3;
-    unsigned int high:15;
-    unsigned int a:8;
-    unsigned int b:8;
-    unsigned int spare:16;
-    int tail[2];
-} Obj;
-extern int GraphicsLoad_Init(Obj *o);
-extern int GraphicsLoad_Run(Obj *o);
-extern void *File_Load(void *, int, int);
-extern void *Card_LoadSmallPicture(int);
-extern void Memory_Free(void *);
-extern void Ov008_LoadSprites(void);
-extern void Ov008_LoadPackPicture(int, int);
-extern unsigned short data_ov008_021b2b60[];
-extern char gOv008_PathBgUe[], gOv008_PathBgFrameOutExt[], gOv008_PathBgFrameOutAlt[];
-extern char gOv008_PathBgBackground[], gOv008_PathPack01[], gOv008_PathObjStockNumeric[];
-extern char gOv008_PathObjNumUe[], gOv008_PathObjStockCursor[], gOv008_PathObjSpackCursor[];
-extern char gOv008_PathObjScardCursor[], gOv008_PathObjNumDp[], gOv008_PathTanka[];
+#include "../game/ov008_core.h"
+
+/* Loads the backgrounds of the lower screen, the pictures for its sprites and the first packs. */
 void Ov008_LoadGraphics(void) {
-    Obj o;
+    GraphicsLoadRequest load;
     int i;
-    GraphicsLoad_Init(&o);
-    o.task = File_Load(gOv008_PathBgUe,4,0);
-    o.mode=3; o.y=0x800; o.x=0; o.enabled=1; o.priority=3;
-    GraphicsLoad_Run(&o); Memory_Free(o.task);
-    GraphicsLoad_Init(&o);
-    o.task = File_Load(gOv008_PathBgFrameOutExt,4,0);
-    o.mode=6; o.y=0x2f00; o.x=0; o.param=0; o.enabled=0; o.priority=0;
-    GraphicsLoad_Run(&o); Memory_Free(o.task);
-    GraphicsLoad_Init(&o);
-    o.task = File_Load(gOv008_PathBgFrameOutAlt,4,0);
-    o.mode=8; o.y=0x2f00; o.x=0; o.flag=1; o.enabled=0; o.priority=7; o.param=-1;
-    GraphicsLoad_Run(&o); Memory_Free(o.task);
-    GraphicsLoad_Init(&o);
-    o.task = File_Load(gOv008_PathBgBackground,4,0);
-    o.mode=7; o.y=0; o.param=-1; o.enabled=0; o.x=0; o.priority=7;
-    GraphicsLoad_Run(&o); Memory_Free(o.task);
-    GraphicsLoad_Init(&o);
-    o.task = File_Load(gOv008_PathPack01,4,0);
-    o.mode=9; o.flag=1; o.param=0; o.enabled=1;
-    GraphicsLoad_Run(&o); Memory_Free(o.task);
-    GraphicsLoad_Init(&o);
-    o.task = File_Load(gOv008_PathObjStockNumeric,4,0);
-    o.mode=9; o.y=0x12100; o.param=0;
-    GraphicsLoad_Run(&o); Memory_Free(o.task);
-    GraphicsLoad_Init(&o);
-    o.task = File_Load(gOv008_PathObjNumUe,4,0);
-    o.mode=9; o.y=0x13000; o.priority=7;
-    GraphicsLoad_Run(&o); Memory_Free(o.task);
-    GraphicsLoad_Init(&o);
-    o.task = File_Load(gOv008_PathObjStockCursor,4,0);
-    o.mode=9; o.y=0x13500; o.priority=7;
-    GraphicsLoad_Run(&o); Memory_Free(o.task);
-    GraphicsLoad_Init(&o);
-    o.task = File_Load(gOv008_PathObjSpackCursor,4,0);
-    o.mode=9; o.y=0x13f00; o.priority=7;
-    GraphicsLoad_Run(&o); Memory_Free(o.task);
-    GraphicsLoad_Init(&o);
-    o.task = File_Load(gOv008_PathObjScardCursor,4,0);
-    o.mode=9; o.y=0x14200; o.priority=7;
-    GraphicsLoad_Run(&o); Memory_Free(o.task);
-    GraphicsLoad_Init(&o);
-    o.task = File_Load(gOv008_PathObjNumDp,4,0);
-    o.mode=9; o.y=0x14400; o.priority=7;
-    GraphicsLoad_Run(&o); Memory_Free(o.task);
-    GraphicsLoad_Init(&o);
-    o.task = File_Load(gOv008_PathTanka,4,0);
-    o.mode=9; o.flag=1; o.param=0x20;
-    GraphicsLoad_Run(&o); Memory_Free(o.task);
-    GraphicsLoad_Init(&o);
-    o.task = Card_LoadSmallPicture(0);
-    o.mode=9; o.flag=1; o.enabled=1; o.param=0x200;
-    GraphicsLoad_Run(&o); Memory_Free(o.task);
-    for(i=0;i<(data_ov008_021b2b60[45]>6?7:data_ov008_021b2b60[45]);i++)
-        Ov008_LoadPackPicture(i,i);
+
+    GraphicsLoad_Init(&load);
+    load.file = File_Load(gOv008_PathBgUe, 4, 0);
+    load.layer = LAYER_BG3;
+    load.tileOffset = 0x800;
+    load.map = 0;
+    load.useExtendedPalette = 1;
+    load.extendedSlot = 3;
+    GraphicsLoad_Run(&load);
+    Memory_Free(load.file);
+
+    GraphicsLoad_Init(&load);
+    load.file = File_Load(gOv008_PathBgFrameOutExt, 4, 0);
+    load.layer = LAYER_DB_BG1;
+    load.tileOffset = 0x2f00;
+    load.map = 0;
+    load.paletteOffset = 0;
+    load.useExtendedPalette = 0;
+    load.extendedSlot = 0;
+    GraphicsLoad_Run(&load);
+    Memory_Free(load.file);
+
+    /* The same tiles again, for other parts of the picture. */
+    GraphicsLoad_Init(&load);
+    load.file = File_Load(gOv008_PathBgFrameOutAlt, 4, 0);
+    load.layer = LAYER_DB_BG3;
+    load.tileOffset = 0x2f00;
+    load.map = 0;
+    load.keepTiles = 1;
+    load.useExtendedPalette = 0;
+    load.extendedSlot = 7;
+    load.paletteOffset = -1;
+    GraphicsLoad_Run(&load);
+    Memory_Free(load.file);
+
+    GraphicsLoad_Init(&load);
+    load.file = File_Load(gOv008_PathBgBackground, 4, 0);
+    load.layer = LAYER_DB_BG2;
+    load.tileOffset = 0;
+    load.paletteOffset = -1;
+    load.useExtendedPalette = 0;
+    load.map = 0;
+    load.extendedSlot = 7;
+    GraphicsLoad_Run(&load);
+    Memory_Free(load.file);
+
+    /* Only the colours, which all packs share. */
+    GraphicsLoad_Init(&load);
+    load.file = File_Load(gOv008_PathPack01, 4, 0);
+    load.layer = LAYER_DB_OBJ;
+    load.keepTiles = 1;
+    load.paletteOffset = 0;
+    load.useExtendedPalette = 1;
+    GraphicsLoad_Run(&load);
+    Memory_Free(load.file);
+
+    GraphicsLoad_Init(&load);
+    load.file = File_Load(gOv008_PathObjStockNumeric, 4, 0);
+    load.layer = LAYER_DB_OBJ;
+    load.tileOffset = TILES(TILE_STOCK_DIGITS);
+    load.paletteOffset = 0;
+    GraphicsLoad_Run(&load);
+    Memory_Free(load.file);
+
+    GraphicsLoad_Init(&load);
+    load.file = File_Load(gOv008_PathObjNumUe, 4, 0);
+    load.layer = LAYER_DB_OBJ;
+    load.tileOffset = TILES(TILE_COUNT_DIGITS);
+    load.extendedSlot = 7;
+    GraphicsLoad_Run(&load);
+    Memory_Free(load.file);
+
+    GraphicsLoad_Init(&load);
+    load.file = File_Load(gOv008_PathObjStockCursor, 4, 0);
+    load.layer = LAYER_DB_OBJ;
+    load.tileOffset = TILES(TILE_PACK_CURSOR);
+    load.extendedSlot = 7;
+    GraphicsLoad_Run(&load);
+    Memory_Free(load.file);
+
+    GraphicsLoad_Init(&load);
+    load.file = File_Load(gOv008_PathObjSpackCursor, 4, 0);
+    load.layer = LAYER_DB_OBJ;
+    load.tileOffset = TILES(TILE_SMALL_PACK_CURSOR);
+    load.extendedSlot = 7;
+    GraphicsLoad_Run(&load);
+    Memory_Free(load.file);
+
+    GraphicsLoad_Init(&load);
+    load.file = File_Load(gOv008_PathObjScardCursor, 4, 0);
+    load.layer = LAYER_DB_OBJ;
+    load.tileOffset = TILES(TILE_CARD_CURSOR);
+    load.extendedSlot = 7;
+    GraphicsLoad_Run(&load);
+    Memory_Free(load.file);
+
+    GraphicsLoad_Init(&load);
+    load.file = File_Load(gOv008_PathObjNumDp, 4, 0);
+    load.layer = LAYER_DB_OBJ;
+    load.tileOffset = TILES(TILE_POINTS_DIGITS);
+    load.extendedSlot = 7;
+    GraphicsLoad_Run(&load);
+    Memory_Free(load.file);
+
+    /* Colours of sprites: those of the digits and cursors, then those of the small cards. */
+    GraphicsLoad_Init(&load);
+    load.file = File_Load(gOv008_PathTanka, 4, 0);
+    load.layer = LAYER_DB_OBJ;
+    load.keepTiles = 1;
+    load.paletteOffset = PALETTE_SIZE;
+    GraphicsLoad_Run(&load);
+    Memory_Free(load.file);
+
+    GraphicsLoad_Init(&load);
+    load.file = Card_LoadSmallPicture(0);
+    load.layer = LAYER_DB_OBJ;
+    load.keepTiles = 1;
+    load.useExtendedPalette = 1;
+    load.paletteOffset = EXTENDED_PALETTE_SIZE;
+    GraphicsLoad_Run(&load);
+    Memory_Free(load.file);
+
+    for (i = 0; i < (gOv008_Shop.packCount > COLUMNS ? COLUMNS + 1 : gOv008_Shop.packCount); i++) {
+        Ov008_LoadPackPicture(i, i);
+    }
     Ov008_LoadSprites();
 }
-
-
-
-

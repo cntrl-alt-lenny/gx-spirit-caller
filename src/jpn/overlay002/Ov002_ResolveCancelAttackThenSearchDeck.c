@@ -1,10 +1,8 @@
 #include "../game/ov002_battle.h"
 #include "../game/ov002_chain.h"
 #include "../game/ov002_turn.h"
-
-extern int Ov002_IsSlotUnaffectedByEffect(Ov002Effect *effect, int player, int slot);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern int Ov002_ResolveAddDeckChoiceToHand(Ov002Effect *effect, Ov002Effect *unusedPrevious);
+#include "../game/ov002_queue.h"
+#include "../game/ov002_resolve_moves.h"
 
 /* Negates the attack, once, then adds the chosen deck card to the hand. EFFECTS.targetIndex
  * records that the negation was queued. */

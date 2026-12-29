@@ -1,7 +1,6 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Card_IsMonster(int id);
-extern int Card_GetFrame(int id);
+#include "../game/card_data.h"
+#include "../game/card_text.h"
 
 /* Lists the monsters in the Deck with card frame 2. */
 void Ov002_ListCardsForDeckFrameTwoMonsters(int player, int unusedEffectId, int unusedFilter) {

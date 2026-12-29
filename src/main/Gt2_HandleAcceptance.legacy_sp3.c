@@ -3,11 +3,10 @@
 #include "game/datagrams.h"
 
 int Gt2_HandleAcceptance(Gt2Connection *connection) {
-    if (connection->state == GT2_STATE_SENT_RESPONSE) goto accepted;
+    if (connection->state != GT2_STATE_SENT_RESPONSE) {
+        return Gt2_CloseOnProtocolError(connection) != 0;
+    }
 
-    return Gt2_CloseOnProtocolError(connection) != 0;
-
-accepted:
     connection->state = GT2_STATE_CONNECTED;
     return Gt2_NotifyConnectResult(connection, GT2_SUCCESS, 0, 0) != 0;
 }

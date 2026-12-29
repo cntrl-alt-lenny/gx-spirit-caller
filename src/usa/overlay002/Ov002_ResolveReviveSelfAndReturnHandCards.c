@@ -1,17 +1,14 @@
-#include "../game/ov002_effect.h"
+#include "../game/ov002_chain_state.h"
+#include "../game/ov002_activation_summon.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_request.h"
+#include "../game/ov002_resolve_summon.h"
 
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
-extern int Ov002_ResolveReviveSelf(Ov002Effect *effect, Ov002Effect *unusedPrevious);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern void Ov002_RequestChooseHandCard(int player, int effectId);
-extern void Ov002_RequestCardPrompt(int player, int effectId);
-extern void Ov002_QueueMoveCopyHandToDeck(int player, int index, unsigned int onTop);
-extern struct { char pad[0x5a8]; int state; } gOv002_Chain;
 extern struct { unsigned count; char pad[0x864]; } gOv002_HandCounts[];
 extern struct { char pad[0xb0]; unsigned short id; } gOv002_DuelRequestAndReply;
 int Ov002_ResolveReviveSelfAndReturnHandCards(Ov002Effect *self, Ov002Effect *arg) {
-    switch (gOv002_Chain.state) {
+    switch (gOv002_Chain.resolveResult) {
     case 0x80:
         if (Ov002_CanActivateSpecialSummonWithFreeZone(self, arg) == 0) return 0;
         Ov002_ResolveReviveSelf(self, arg);
@@ -27,12 +24,12 @@ int Ov002_ResolveReviveSelfAndReturnHandCards(Ov002Effect *self, Ov002Effect *ar
     case 0x7e:
         if (gOv002_HandCounts[(1 - self->player) & 1].count != 0)
             Ov002_RequestChooseHandCard(1 - self->player, self->id);
-        return gOv002_Chain.state - 1;
+        return gOv002_Chain.resolveResult - 1;
     case 0x7b:
     case 0x7d:
         if (gOv002_HandCounts[(1 - self->player) & 1].count != 0)
             Ov002_QueueMoveCopyHandToDeck(1 - self->player, gOv002_DuelRequestAndReply.id, 0);
-        return gOv002_Chain.state - 1;
+        return gOv002_Chain.resolveResult - 1;
     case 0x7a:
         Ov002_EndEventGroup();
         return 0;

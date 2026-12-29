@@ -4,12 +4,6 @@
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 
-extern void CARD_CheckEnabled(void);
-extern int CARDi_TryReadCardDma(CardRomReader *out);
-extern void CARD_WaitRomAsync(void *);
-extern void CARDi_SetTask(void (*task)(CardService *service));
-extern void CARDi_ReadRomSyncCore(CardService *service);
-
 extern int gCartridgeRomOffset;
 extern OSThread *gOsThreadInfo[];
 

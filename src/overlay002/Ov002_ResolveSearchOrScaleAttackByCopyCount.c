@@ -1,18 +1,13 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_CountCopyEffects(int copy, int effectId);
-extern int Ov002_FindInDeckById(int player, int id);
-extern int Ov002_CountMonsters(int player);
-extern int Ov002_GetSlotAttack(int player, int slot);
-extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource,
-        u16 kindAndParameter, u16 value);
-extern void Ov002_QueueAddSlotEffectForCopy(int copy, int effect, int kindAndParameter, u16 value);
-extern int Ov002_ReturnGraveCardToHandOrExtra(Ov002Effect *effect, u32 player, Ov002CardWord *card);
-extern int Ov002_AddDeckCardToHand(int player, void *card);
-extern int Ov002_ReturnSlotToDeck(Ov002Effect *effect, int player, int slot);
-extern void Ov002_QueueDeckShuffle(int player);
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern void Ov002_RequestShowOtherDeck(int player);
+#include "game/ov002_card_search.h"
+#include "game/ov002_effects.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_piles.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_queue_moves.h"
+#include "game/ov002_request.h"
+#include "game/ov002_resolve_moves.h"
 
 /* Off the field it adds the card of this id from the deck to the hand. On the field it adds a
  * listed card, returns itself to the deck and counts that on its copy. Once three returns are

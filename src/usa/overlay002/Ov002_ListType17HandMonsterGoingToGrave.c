@@ -1,8 +1,8 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/card_text.h"
+#include "../game/ov002_leave_field.h"
 
-extern int Card_IsMonster(int id);
 extern unsigned int Card_GetType(int id);
-extern int Ov002_GoesToGrave(int copy);
 
 void Ov002_ListType17HandMonsterGoingToGrave(int player, int unusedEffectId, int handIndex) {
     int offset = (player & 1) * (int)sizeof(Ov002Player);

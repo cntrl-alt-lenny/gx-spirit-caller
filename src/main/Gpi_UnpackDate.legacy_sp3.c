@@ -1,6 +1,5 @@
+#include "game/buddy_profiles.h"
 #include "game/buddy_service.h"
-
-extern int Gpi_IsValidDate(int day, int month, int year);
 
 extern char gGpiValidDateAssertText[];
 extern char gGpiInfoFileName[];

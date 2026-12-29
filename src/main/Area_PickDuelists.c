@@ -1,3 +1,8 @@
+#include "game/duelist.h"
+#include "game/player_rewards.h"
+#include "game/story_chapters.h"
+#include "game/story_events.h"
+#include "game/system_calls.h"
 #include "game/system_work.h"
 #include "game/duelist_schedule.h"
 
@@ -15,22 +20,6 @@ typedef struct {
 extern Random gRandom;
 
 struct SavedSystem;
-extern struct SavedSystem *GetSystemWork(void);
-extern int SysWork_GetTimeSlot(void);
-extern void Time_ComputeCurrentSlotBit(void);
-extern int Story_GetPhase(int chapter);
-extern int Story_GetChapter(void);
-extern int Story_GetPart(void);
-extern int SysWork_GetWeekday(void);
-extern int Weekday_IsMondayToFriday(int weekday);
-extern int Duelist_IsSpirit(int id);
-extern unsigned int Area_GetSpecialDuelistChance(void);
-extern unsigned int Area_GetRareDuelistChance(void);
-
-extern int Spirit_IsObtained(int duelist);
-extern int SysWork_CheckFirstShip(void);
-extern int SysWork_CheckSecondShip(void);
-extern int Area_GetDuelistCountLimit(int x);
 
 static inline const Schedule *schedule(int chapter, int id, int mode) {
     return &gDuelistSchedules[Story_GetPhase(chapter) - 1][id][!Weekday_IsMondayToFriday(mode)];

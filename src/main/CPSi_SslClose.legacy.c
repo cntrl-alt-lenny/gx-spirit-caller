@@ -1,3 +1,4 @@
+#include "game/secure_session.h"
 #include "game/cps.h"
 
 void CPSi_SslClose(CpsSocket *socket) {

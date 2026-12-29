@@ -1,7 +1,6 @@
 #include "../game/ov002_chain.h"
 #include "../game/ov002_turn.h"
-
-extern int Ov002_ResolveSummonNamedListChoice(Ov002Effect *effect, Ov002Effect *previous);
+#include "../game/ov002_resolve_summon.h"
 
 /* Nothing while a battle is worked out, or when targets[2] is 0: the summon was declined or could
  * not be offered. */

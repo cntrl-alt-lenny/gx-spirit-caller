@@ -1,6 +1,5 @@
 #include "game/ov002_effect_steps.h"
-
-extern void Ov002_RequestCardListChoice(int player, int effectId, int value);
+#include "game/ov002_request.h"
 
 /* In the end phase the opponent picks a card from the list. It is recorded as a target in the
  * grave of the effect's player. Other events need no choice. */

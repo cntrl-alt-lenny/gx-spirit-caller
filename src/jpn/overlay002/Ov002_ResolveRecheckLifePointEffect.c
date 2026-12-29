@@ -1,6 +1,5 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_ResolveLifePointChanges(Ov002Effect *effect, Ov002Effect *unusedPrevious);
+#include "../game/ov002_resolve.h"
 
 /* The card must still be face up in its slot and meet its conditions. */
 int Ov002_ResolveRecheckLifePointEffect(Ov002Effect *effect, Ov002Effect *previous) {

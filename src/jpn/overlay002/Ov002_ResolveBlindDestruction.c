@@ -1,8 +1,6 @@
 #include "../game/ov002_chain.h"
-
-extern void Ov002_RequestDieRoll(int player, int slot);
-extern int Ov002_GetFittingSlots(void *effect);
-extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_request.h"
 
 /* targets[0] holds the die roll. */
 int Ov002_ResolveBlindDestruction(Ov002Effect *effect) {

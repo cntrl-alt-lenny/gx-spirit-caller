@@ -1,12 +1,10 @@
 /* OS_SetIrqFunction: set the callback for every interrupt in `mask`. */
 #include "game/irq_callback.h"
 
-extern IrqCallback OSi_IrqCallbackTable[];
-
 void OS_SetIrqFunction(unsigned int mask, IrqCallback callback) {
     int index;
 
-    for (index = 0; index < 22; index++, mask >>= 1) {
+    for (index = 0; index < IRQ_HANDLER_COUNT; index++, mask >>= 1) {
         if (mask & 1) {
             IrqCallbackInfo *entry = 0;
 

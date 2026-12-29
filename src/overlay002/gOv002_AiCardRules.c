@@ -1,36 +1,23 @@
 /* gOv002_AiCardRules: the computer's tests before it uses a card in its own turn
  * (Ov002_AiTryMonsterReply, Ov002_AiTryEffectsAndFlips). */
 #include "game/ov002_card_tables.h"
+#include "game/ov002_ai_event.h"
+#include "game/ov002_prediction.h"
 
-extern CardFunction Ov002_AiAlwaysAcceptCard;
-extern CardFunction Ov002_AiHasFittingOpposingSlot;
 extern CardFunction Ov002_AiHasFittingOwnSlot;
-extern CardFunction Ov002_AiAcceptsFieldDuplicate;
-extern CardFunction Ov002_AiHasListableCards;
-extern CardFunction Ov002_AiCanPayDiscard;
 extern CardFunction Ov002_AiUsesCard6643;
-extern CardFunction Ov002_AiHasNoFittingOwnSlot;
-extern CardFunction Ov002_AiShouldGainLife;
 extern CardFunction Ov002_AiUsesGravediggerGhoul;
 extern CardFunction Ov002_AiUsesMultiplicationOfAnts;
 extern CardFunction Ov002_AiUsesInsectImitation;
 extern CardFunction Ov002_AiUsesCreatureSwap;
-extern CardFunction Ov002_AiUsesCathedralOfNobles;
 extern CardFunction Ov002_AiUsesMusteringOfTheDarkScorpions;
 extern CardFunction Ov002_AiUsesMonsterGate;
 extern CardFunction Ov002_AiUsesDustBarrier;
-extern CardFunction Ov002_AiCanReplaceDifferentFieldSpell;
-extern CardFunction Ov002_AiHasNoOwnFaceUpFieldSpell;
-extern CardFunction Ov002_AiShouldActivateFieldEffect;
 extern CardFunction Ov002_AiUsesALegendaryOcean;
 extern CardFunction Ov002_AiUsesHarpiesHuntingGround;
 extern CardFunction Ov002_AiUsesTribeInfectingVirus;
-extern CardFunction Ov002_AiHasEquipTargetWith1300Attack;
-extern CardFunction Ov002_AiHasOwnEquipTarget;
-extern CardFunction Ov002_AiAcceptsEquipOnStrongMonster;
 extern CardFunction Ov002_AiCanEquipOrListCards;
 extern CardFunction Ov002_AiUsesChthonianAlliance;
-extern CardFunction Ov002_AiShouldEquipOpposingMonster;
 extern CardFunction Ov002_AiUsesArchfiendsOath;
 extern CardFunction Ov002_AiHasAtMostSixHandCards;
 extern CardFunction Ov002_AiUsesMakiu;
@@ -43,7 +30,6 @@ extern CardFunction Ov002_AiCanWinWithHalfBaseAttack;
 extern CardFunction Ov002_AiUsesCard5178;
 extern CardFunction Ov002_AiUsesCard5189;
 extern CardFunction Ov002_AiUsesCard6262;
-extern CardFunction Ov002_AiLacksMatchingPlayerEffect;
 extern CardFunction Ov002_AiUsesCallOfTheMummy;
 extern CardFunction Ov002_AiUsesToonTableOfContents;
 extern CardFunction Ov002_AiUsesExcavationOfMageStones;
@@ -80,7 +66,6 @@ extern CardFunction Ov002_AiShouldRemoveInsteadOfAttacking;
 extern CardFunction Ov002_AiUsesDiffusionWaveMotion;
 extern CardFunction Ov002_AiUsesCard5787;
 extern CardFunction Ov002_AiUsesDarkScorpionCombination;
-extern CardFunction Ov002_AiIsBehindOrHasPriorityTarget;
 extern CardFunction Ov002_AiUsesArmedDragonLV5;
 extern CardFunction Ov002_AiUsesArmedDragonLV7;
 extern CardFunction Ov002_AiUsesArmedDragonLV10;

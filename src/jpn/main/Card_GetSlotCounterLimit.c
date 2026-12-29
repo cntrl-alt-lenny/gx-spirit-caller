@@ -1,38 +1,41 @@
+#include "game/ov002_ai_cards.h"
+#include "../game/card_rules.h"
+
 int Card_GetSlotCounterLimit(int id) {
     switch (id) {
-    case 0xff9:
-    case 0x1009:
+    case CASTLE_OF_DARK_ILLUSIONS:
+    case PUMPKING_THE_KING_OF_GHOSTS:
     case 0x1810:
         return 0xffff;
-    case 0x1102:
-    case 0x1aa3:
+    case SWORDS_OF_REVEALING_LIGHT:
+    case BIG_EVOLUTION_PILL:
         return 3;
-    case 0x1400:
+    case NIGHTMARE_S_STEELCAGE:
         return 2;
-    case 0x14ac:
-    case 0x1aa9:
+    case VISER_DES:
+    case SEISMIC_SHOCKWAVE:
         return 3;
-    case 0x149d:
-    case 0x159c:
-    case 0x17a1:
-    case 0x187c:
-    case 0x1a7e:
+    case EKIBYO_DRAKMORD:
+    case DIFFERENT_DIMENSION_CAPSULE:
+    case DUST_BARRIER:
+    case SWORDS_OF_CONCEALING_LIGHT:
+    case FUTURE_FUSION:
         return 2;
-    case 0x123b:
-    case 0x12c8:
-    case 0x169c:
-    case 0x188c:
+    case CRUSH_CARD_VIRUS:
+    case LIGHTFORCE_SWORD:
+    case FINAL_COUNTDOWN:
+    case DECK_DEVASTATION_VIRUS:
         return 0;
-    case 0x1811:
+    case SEALED_GOLD_COFFER:
         return 0;
-    case 0xfee:
-    case 0x130d:
-    case 0x131a:
+    case COCOON_OF_EVOLUTION:
+    case GERM_INFECTION:
+    case STIM_PACK:
     case 0x1529:
-    case 0x15a0:
-    case 0x15ee:
-    case 0x180f:
-    case 0x1909:
+    case DARK_SNAKE_SYNDROME:
+    case WAVE_MOTION_CANNON:
+    case SHATTERED_AXE:
+    case SPARK_BLASTER:
         return 0xffff;
     }
     return 0;

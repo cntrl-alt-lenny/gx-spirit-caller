@@ -1,8 +1,6 @@
 #include "../game/ov002_prompt.h"
 #include "../game/ov002_turn.h"
-
-extern void Ov002_StripDialogColourCodes(char *destination, int text);
-extern void Ov002_FormatText(char *destination, int format, const char *replacement);
+#include "../game/ov002_dialog_text.h"
 
 void Ov002_ShowOpponentSelection(int player, int selection) {
     char message[0x100];

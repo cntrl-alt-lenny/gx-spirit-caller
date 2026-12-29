@@ -1,4 +1,5 @@
 #include "game/ov002_ai.h"
+#include "game/ov002_prediction.h"
 
 extern int Card_GetAttack(int id);
 

@@ -1,10 +1,10 @@
+#include "game/ov004_cursor_moves.h"
 #include "ov004_wifi.h"
 #include "ov004_setup_tables.h"
 
 #define MENU_ENTRIES 4
 #define CURSOR_RECT gOv004_SlotMenuCursorRects[Ov004_HasOption(OPTION_JAPANESE)][gOv004_SlotMenuItem]
 
-extern const s8 gOv004_SlotMenuMoves[][4][4];
 extern s8 gOv004_SlotMenuLastItem;
 extern s8 gOv004_SlotMenuItem;
 extern u8 gOv004_SlotMenuChosen;
@@ -130,19 +130,19 @@ void Ov004_ReadSlotMenuInput(void) {
         return;
     }
     if (Ov004_IsKeyRepeated(UI_KEY_UP)) {
-        Ov004_MoveSlotMenuCursor(1);
+        Ov004_MoveSlotMenuCursor(UI_MOVE_UP);
         return;
     }
     if (Ov004_IsKeyRepeated(UI_KEY_DOWN)) {
-        Ov004_MoveSlotMenuCursor(3);
+        Ov004_MoveSlotMenuCursor(UI_MOVE_DOWN);
         return;
     }
     if (Ov004_IsKeyRepeated(UI_KEY_LEFT)) {
-        Ov004_MoveSlotMenuCursor(0);
+        Ov004_MoveSlotMenuCursor(UI_MOVE_LEFT);
         return;
     }
     if (Ov004_IsKeyRepeated(UI_KEY_RIGHT)) {
-        Ov004_MoveSlotMenuCursor(2);
+        Ov004_MoveSlotMenuCursor(UI_MOVE_RIGHT);
     }
 }
 
@@ -230,13 +230,13 @@ void Ov004_MoveSlotMenuCursor(int dir) {
     int cur = gOv004_SlotMenuItem;
     int next = gOv004_SlotMenuMoves[Ov004_HasOption(OPTION_JAPANESE)][cur][dir];
 
-    if (next == -1) {
+    if (next == SLOT_STAY) {
         return;
     }
     if (next == 0) {
         gOv004_SlotMenuLastItem = cur;
     }
-    if (next == -2) {
+    if (next == SLOT_PREVIOUS) {
         gOv004_SlotMenuItem = gOv004_SlotMenuLastItem;
     } else {
         gOv004_SlotMenuItem = next;

@@ -8,7 +8,7 @@ int Ov002_CanActivateOnDefenceExceedingAttack(Ov002Effect *effect) {
 
     if (event == EVENT_CALCULATE_DAMAGE && defendingPlayer == effect->player) {
         if (defender->mode != 0) {
-            u16 *stats = (u16 *)&effect->value;
+            u16 *stats = effect->stats;
             u16 attackerAttack = stats[0];
             u16 defenderStat = stats[1];
 

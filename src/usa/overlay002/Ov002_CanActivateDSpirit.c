@@ -1,8 +1,8 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/ov002_activation_summon.h"
+#include "../game/ov002_field_counts.h"
 
-extern int Ov002_CountFaceUpMonstersWhere(int player, int (*test)(int cardId));
 extern int Card_IsDestinyHero(int id);
-extern int Ov002_CanActivateSummonFromHandList(Ov002Effect *effect, Ov002Effect *context);
 
 int Ov002_CanActivateDSpirit(Ov002Effect *effect, Ov002Effect *previous) {
     if (effect->event != EVENT_USE_SPELL_TRAP_TABLE) {

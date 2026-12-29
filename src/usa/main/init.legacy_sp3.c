@@ -1,9 +1,7 @@
+#include "../game/dwc_backup.h"
 #include <nitro/mi.h>
 
 #include "../game/dwc_session.h"
-
-extern int DWCi_AUTH_GetNewWiFiInfo(DwcConsoleId *id);
-extern unsigned char *DWCi_BACKUPlConvWifiInfo(DwcConsoleId *id);
 
 /* Clears the four pages, marks the three connections as empty and stores a new user ID in the
  * first two. */

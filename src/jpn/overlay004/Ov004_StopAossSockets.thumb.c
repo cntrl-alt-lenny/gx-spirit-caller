@@ -1,7 +1,6 @@
 #pragma thumb on
+#include "../game/gs_sockets.h"
 #include "ov004_aoss.h"
-
-extern int SOC_CleanUpSockets(void);
 
 /* Closes the socket library, then the wireless connection. */
 int Ov004_StopAossSockets(void) {

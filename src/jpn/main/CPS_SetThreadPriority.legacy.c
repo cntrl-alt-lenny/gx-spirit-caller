@@ -1,7 +1,7 @@
+#include "../game/cps_threads.h"
 #include <nitro/os_thread.h>
 
 extern int gCPS_ThreadPriority;
-extern OSThread gCpsTcpipThread, gCpsMaintenanceThread;
 
 void CPS_SetThreadPriority(unsigned int priority) {
     gCPS_ThreadPriority = priority;

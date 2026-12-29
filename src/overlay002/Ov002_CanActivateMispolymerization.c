@@ -9,5 +9,5 @@ int Ov002_CanActivateMispolymerization(Ov002Effect *effect) {
     if (effect->event != EVENT_SPECIAL_SUMMON) {
         return 0;
     }
-    return Card_IsFusion(gOv002_DuelCardRecords[((Ov002SummonEvent *)&effect->value)->copy].id);
+    return Card_IsFusion(gOv002_DuelCardRecords[effect->detail.summon.copy].id);
 }

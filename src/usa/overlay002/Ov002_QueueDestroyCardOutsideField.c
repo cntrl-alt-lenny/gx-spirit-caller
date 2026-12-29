@@ -1,9 +1,15 @@
+#include "game/ov002_decision_cards.h"
+#include "game/ov002_effect_cards.h"
 #include "../game/ov002_battle.h"
 #include "../game/ov002_chain.h"
-#include "game/ov002_decision_cards.h"
-
-/* Named as in ov002_effect_cards.h, which clashes with ov002_decision_cards.h. */
-enum { WINGED_KURIBOH = 0x18aa, BABYCERASAURUS = 0x1a8f };
+#include "../game/card_text.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_slot_stats.h"
 
 enum { EVENT_LEFT_FOR_PILE = 30 };      /* the destination is the graveyard or the removed cards */
 
@@ -24,20 +30,9 @@ typedef union {
 } PileEvent;
 
 extern u32 Card_GetType(int id);
-extern int Card_IsMonster(int id);
 extern int Card_IsFusion(int id);
 extern int Card_IsToken(int id);
 extern int Card_IsArchfiend(int id);
-extern int Ov002_FindInDeckById(int player, int id);
-extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
-extern int Ov002_IsCardProhibited(int cardId, int copy);
-extern int Ov002_GoesToGrave(int copy);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
-extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
-extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
-extern void Ov002_RecordEvent(int event, u32 details);
 
 /* Queues the command, then starts what answers to it: effects of the card itself and of cards on
  * the field. opposing is 1 if the other player causes it. */
@@ -64,7 +59,7 @@ void Ov002_QueueDestroyCardOutsideField(int player, int area, int unused,
     Ov002_QueueCommand((u16)((player ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_DESTROY_CARD), (u16)area,
             (u16)((u8)event.bits.destination | ((u8)(opposing & 15) << 8)), (u16)event.bits.copy);
     switch (id) {
-    case 0x106d:
+    case PENGUIN_KNIGHT:
         if (!skipGrave && opposing && area == DECK) {
             pending = 1;
         }
@@ -100,7 +95,7 @@ void Ov002_QueueDestroyCardOutsideField(int player, int area, int unused,
     case 0x17c5:
     case DANDYLION:
     case BABYCERASAURUS:
-    case 0x1aba:
+    case ANCIENT_GEAR_TANK:
         if (!skipGrave) {
             pending = 1;
         }

@@ -1,20 +1,23 @@
+#include "game/ov002_decision_cards.h"
+#include "game/ov002_effect_cards.h"
 #include "game/card_ids.h"
 #include "../game/ov002_effect.h"
+#include "../game/ov002_costs.h"
 
 /* Bit 0 marks the effect player's hand, bit 1 the other hand. */
 int Ov002_GetDiscardSides(Ov002Effect *effect) {
     switch (effect->id) {
-    case 0x12cc:
-    case 0x12fa:
-    case 0x1769:
-    case 0x1970:
+    case GRACEFUL_CHARITY:
+    case THE_CHEERFUL_COFFIN:
+    case BECKONING_LIGHT:
+    case DARK_WORLD_LIGHTNING:
     case TREASURE_MAP:
         return 1;
-    case 0x1209:
-    case 0x1324:
-    case 0x1325:
-    case 0x1509:
-    case 0x150d:
+    case HIRO_S_SHADOW_SCOUT:
+    case CONFISCATION:
+    case DELINQUENT_DUO:
+    case FENGSHENG_MIRROR:
+    case SMOKE_GRENADE_OF_THE_THIEF:
     case DROP_OFF:
     case HELPOEMER:
     case 0x176c:
@@ -25,13 +28,13 @@ int Ov002_GetDiscardSides(Ov002Effect *effect) {
             return 2;
         }
         break;
-    case 0x11f5:
-    case 0x12d5:
+    case MORPHING_JAR:
+    case CARD_DESTRUCTION:
     case RIGRAS_LEEVER:
-    case 0x14e8:
-    case 0x15a4:
-    case 0x17a8:
-    case 0x1803:
+    case DRAGGED_DOWN_INTO_THE_GRAVE:
+    case ROYAL_TRIBUTE:
+    case THE_LAW_OF_THE_NORMAL:
+    case MIND_CRUSH:
     case 0x1b5a:
         return 3;
     }

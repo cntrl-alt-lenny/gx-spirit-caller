@@ -10,8 +10,6 @@ typedef Ov002PilePoint Point;
 typedef struct { unsigned int attr; unsigned short tile; unsigned short pad; } Sprite;
 
 extern void Ov002_GetPileBasePosition(Ov002PilePoint *out, int player, int area);
-extern void Ov002_DrawBoardCard(Ov002BoardCard *card);
-extern int Ov002_GetCardAnimationDelay(Ov002BoardCard *card);
 
 /* Draws a pile: its number of cards, its top card, the second while either is delayed, and from
    ten cards on an icon for its height, one step for each ten up to three. */

@@ -1,7 +1,5 @@
 #include "../game/ov002_ai.h"
-
-extern int Ov002_CountMonsters(int player);
-extern int Ov002_AiHasListableCards(Ov002Effect *effect, Ov002Effect *previous);
+#include "../game/ov002_field_counts.h"
 
 int Ov002_AiUsesCard5757(Ov002Effect *effect, Ov002Effect *previous) {
     if (Ov002_CountMonsters(1 - effect->player) == 0) {

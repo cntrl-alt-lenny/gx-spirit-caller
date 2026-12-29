@@ -1,13 +1,12 @@
 #include "game/ov002_turn.h"
 #include "game/ov002_battle.h"
+#include "game/ov002_display_commands.h"
+#include "game/ov002_end_phase.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_slot_stats.h"
 
 enum { INFINITE_DISMISSAL = 0x13f8 };
-
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int Ov002_GetSlotLevel(int player, int slot);
-extern void Ov002_QueueShowActiveCardEffects(int player, int cardId);
-extern unsigned int Ov002_DestroySlotsByCardId(int a, int b, int c);
 
 int Ov002_EndPhaseInfiniteDismissal(int turnPlayer) {
     int side, slot, slotMask;

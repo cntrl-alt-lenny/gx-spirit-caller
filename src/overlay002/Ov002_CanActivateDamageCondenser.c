@@ -1,12 +1,10 @@
 #include "game/ov002_battle.h"
-
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect,
-        Ov002Effect *unusedContext);
-extern int Ov002_CanActivateWithDiscardCost(Ov002Effect *effect, Ov002Effect *unusedContext);
+#include "game/ov002_activation.h"
+#include "game/ov002_activation_summon.h"
 
 int Ov002_CanActivateDamageCondenser(Ov002Effect *effect, Ov002Effect *previous) {
     if (effect->event == EVENT_DAMAGE) {
-        if (((DamageEvent *)&effect->value)->bits.target != effect->player) {
+        if (effect->damage.bits.target != effect->player) {
             return 0;
         }
         if (Ov002_CanActivateSpecialSummonWithFreeZone(effect, previous) == 0) {

@@ -1,3 +1,4 @@
+#include "game/socket_service.h"
 #include "game/sockets.h"
 
 CommandPipe *SOCLi_GetCtrlPipe(Socket *socket) {

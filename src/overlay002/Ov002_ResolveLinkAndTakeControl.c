@@ -1,7 +1,5 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern void Ov002_RequestChangeControl(int player, int slot);
+#include "game/ov002_request.h"
 
 int Ov002_ResolveLinkAndTakeControl(Ov002Effect *effect) {
     int owner = effect->player & 1;

@@ -27,9 +27,9 @@ int WMi_StartMP(WmCallback callback, void *receiveBuffer, int receiveSize, void 
     }
 
     DC_InvalidateRange(&status->isChild, sizeof(status->isChild));
-    DC_InvalidateRange(&status->unk0c6, sizeof(status->unk0c6));
+    DC_InvalidateRange(&status->childMpReady, sizeof(status->childMpReady));
     if (status->isChild != 0) {
-        if (status->unk0c6 != 1) {
+        if (status->childMpReady != 1) {
             return WM_ERRCODE_ILLEGAL_STATE;
         }
     }
@@ -46,8 +46,8 @@ int WMi_StartMP(WmCallback callback, void *receiveBuffer, int receiveSize, void 
         return WM_ERRCODE_INVALID_PARAM;
     }
 
-    DC_InvalidateRange(&status->unk09c, sizeof(status->unk09c));
-    if (status->unk09c == 0) {
+    DC_InvalidateRange(&status->skipMpSizeCheck, sizeof(status->skipMpSizeCheck));
+    if (status->skipMpSizeCheck == 0) {
         if (receiveSize < WM_GetMPReceiveBufferSize()) {
             return WM_ERRCODE_INVALID_PARAM;
         }

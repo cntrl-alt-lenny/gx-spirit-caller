@@ -1,10 +1,9 @@
 #include "game/ov002_effect.h"
 #include "game/ov002_areas.h"
-
-extern int Ov002_CanTributeAllOrUseCopyEffect(Ov002Effect *self, Ov002Effect *unusedPrevious);
-extern int Ov002_StartOptionalActivation(Ov002Effect *effect, Ov002Effect *previous);
-extern int Ov002_GetSlotType(int player, int slot);
-extern int Ov002_TributeOwnSlots(int player, int mask);
+#include "game/ov002_leave_field.h"
+#include "game/ov002_slot_stats.h"
+#include "game/ov002_start_effect.h"
+#include "game/ov002_summon_rules.h"
 
 int Ov002_StartOptionalTributeAllOwnMonsters(Ov002Effect *self, Ov002Effect *previous) {
     int result;

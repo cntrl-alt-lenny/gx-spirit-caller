@@ -1,6 +1,5 @@
+#include "game/card_service.h"
 #include "game/rom_header.h"
-
-extern void CARDi_SetRomOp(unsigned int cmd, unsigned int a);
 
 unsigned int CARDi_ReadRomIDCore(void) {
     CARDi_SetRomOp(0xb8000000, 0);

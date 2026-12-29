@@ -1,42 +1,36 @@
 /* Returns the listening socket for a SYN, or NULL. A remote port or address of 0 takes any. */
+#include "game/network_packets.h"
 #include "game/cps.h"
 
 CpsSocket *check_listener(CpsIpHeader *header, CpsTcpHeader *packet) {
     CpsSocket *socket;
     OSThread *thread;
 
-    thread = gOsThreadInfo.list;
-    while (thread != NULL) {
+    for (thread = gOsThreadInfo.list; thread != NULL; thread = thread->nextInList) {
         socket = thread->socket;
         if (socket == NULL) {
-            goto next;
+            continue;
         }
         if (socket->thread == NULL) {
-            goto next;
+            continue;
         }
         if (socket->state != CPS_STATE_LISTEN) {
-            goto next;
+            continue;
         }
 
         if (socket->localPort != Net_Swap16(packet->destinationPort)) {
-            goto next;
+            continue;
         }
 
-        if (socket->remotePort != 0) {
-            if (socket->remotePort != Net_Swap16(packet->sourcePort)) {
-                goto next;
-            }
+        if (socket->remotePort != 0 && socket->remotePort != Net_Swap16(packet->sourcePort)) {
+            continue;
         }
 
-        if (socket->remoteAddress != 0) {
-            if (socket->remoteAddress != Net_Read32(header->source)) {
-                goto next;
-            }
+        if (socket->remoteAddress != 0 && socket->remoteAddress != Net_Read32(header->source)) {
+            continue;
         }
 
         return socket;
-next:
-        thread = thread->nextInList;
     }
 
     return NULL;

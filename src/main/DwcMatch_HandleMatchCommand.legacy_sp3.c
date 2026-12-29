@@ -1,17 +1,14 @@
+#include "game/dwc_friends.h"
+#include "game/dwc_peers.h"
+#include "game/dwc_search.h"
+#include "game/dwc_status.h"
+#include "game/peer_socket.h"
 #include <nitro/os_time.h>
 
 #include "game/dwc_match.h"
 
-extern int Dwc_GetSessionState(void);
 extern int Dwc_ClosePlayerConnection(int playerId);
-extern int DwcFriends_FindFriendIndex(int key);
-extern int DwcMatch_CheckNatResult(int code);
-extern int DwcMatch_CheckBrowserResult(int code);
-extern int Gt2_GetSocketHandle(void *p);
 struct Gt2Socket;
-extern void Gt2_CloseAllConnections(struct Gt2Socket *socket);
-extern void GsNat_CancelNegotiation(int cookie);
-extern void GsReport_ReportStateChange(struct GsReport *report);
 struct GsServer;
 extern struct GsServer *GsBrowser_GetServer(struct GsBrowser *browser, int index);
 
@@ -223,7 +220,7 @@ int DwcMatch_HandleMatchCommand(int command, int profileId, int address, int por
         }
         newProfileId = data[0];
         newPlayerId = data[1] & 0xff;
-        if (DWC_MATCH->matchType == DWC_MATCH_FRIENDS && DWC_MATCH->unk1a6 == 0) {
+        if (DWC_MATCH->matchType == DWC_MATCH_FRIENDS && DWC_MATCH->relaxFriendChecks == 0) {
             values[0] = DwcMatch_HasListedFriend(newProfileId);
             if (DwcMatch_CheckCommandResult(DwcMatch_SendMatchCommand(
                     DWC_CMD_FRIEND_CHECK, profileId, address, port, values, 1))) {
@@ -383,7 +380,7 @@ int DwcMatch_HandleMatchCommand(int command, int profileId, int address, int por
         DwcMatch_Fail(12, 0);
         return 0;
     case DWC_CMD_FRIEND_CHECK:
-        if (DWC_MATCH->matchType != DWC_MATCH_FRIENDS || DWC_MATCH->unk1a6 != 0) {
+        if (DWC_MATCH->matchType != DWC_MATCH_FRIENDS || DWC_MATCH->relaxFriendChecks != 0) {
             break;
         }
         for (i = 1; i <= DWC_MATCH->peerCount; i++) {

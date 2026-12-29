@@ -1,5 +1,7 @@
 /* make_dn: append ", " (when dst is non-empty) and up to n bytes of
  * src to dst, keeping the total length under 0xff, then terminate. */
+#include "game/network_packets.h"
+
 void make_dn(char *dst, char *src, int n) {
     char *start = dst;
 

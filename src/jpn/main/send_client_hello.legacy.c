@@ -1,10 +1,8 @@
 /* Sends ClientHello, offering the cached session of this server when there is one. Without
  * memory the state becomes CPS_SSL_FAILED. */
+#include "../game/clock_read.h"
+#include "../game/network_packets.h"
 #include "../game/cps.h"
-
-extern int date2sec(void);
-extern void set_random(u8 *dst, int len);
-extern void find_session_from_IP(CpsSsl *ssl, u32 address, int port);
 
 void send_client_hello(CpsSocket *socket) {
     CpsSsl *ssl = socket->ssl;

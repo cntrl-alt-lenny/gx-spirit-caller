@@ -1,4 +1,4 @@
-#include "game/base_ten.h"
+#include "../game/base_ten.h"
 
 typedef unsigned long long u64;
 

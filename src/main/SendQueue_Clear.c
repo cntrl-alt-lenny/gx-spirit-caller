@@ -1,6 +1,5 @@
+#include "game/wifi_link.h"
 #include "game/wifi_session.h"
-
-extern void SendQueue_RemoveMessage(LinkSendList *list, LinkMessage *message);
 
 /* Removes all messages, the newest first. */
 void SendQueue_Clear(LinkSendList *list) {

@@ -1,17 +1,11 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/card_data.h"
+#include "../game/ov002_dialog_text.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_start_effect.h"
+#include "../game/ov002_target_monster.h"
 
-extern char *Card_GetName(int id);
 extern int Card_GetAttack(int id);
-extern int Ov002_GetSlotAttack(int player, int slot);
-extern int Ov002_GetSlotBaseAttack(int player, int slot);
-extern int Ov002_GetSlotLevel(int player, int slot);
-extern void Ov002_TributeOwnSlot(int player, int slot);
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
-extern int Ov002_FitsSlotTributeByStats(Ov002Effect *effect, int player, int slot);
-extern int Ov002_StartMarkOncePerTurn(Ov002Effect *effect, Ov002Effect *unusedPrevious);
-extern int Ov002_CountSlotsWhere(Ov002Effect *effect, Ov002SlotTest test);
-extern int Ov002_IsTargetPicked(void);
-extern void Ov002_FormatText(char *destination, int format, const char *replacement);
 
 /* The player picks a monster to tribute as the cost. Some effects save its stats, id or copy in
  * the target words for later steps. */

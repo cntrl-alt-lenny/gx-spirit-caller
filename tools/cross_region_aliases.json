@@ -65,30 +65,6 @@
   },
   {
     "module": "main",
-    "name": "gDwcNetCheck_AcceptsFailures",
-    "addr": "0x0219d9f4",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "main",
-    "name": "gGsAvailabilityHostOverride",
-    "addr": "0x0219e3f4",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "main",
-    "name": "gGsGameName",
-    "addr": "0x0219e434",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "main",
     "name": "gSoclPollSleepTime",
     "addr": "0x0219ecdc",
     "eur_kind": "bss",
@@ -113,46 +89,6 @@
   },
   {
     "module": "main",
-    "name": "gGxDisplayMode",
-    "addr": "0x021a6300",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "main",
-    "name": "gOsLastThreadId",
-    "addr": "0x021a63c0",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "main",
-    "name": "gOsiExceptionUserHandler",
-    "addr": "0x021a6630",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "main",
-    "name": "gOSi_IsTickInitialised",
-    "addr": "0x021a66c0",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "main",
-    "name": "gFsArm7OverlayTable",
-    "addr": "0x021a832c",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "main",
     "name": "gMbGameInfoBeacon",
     "addr": "0x021a9880",
     "eur_kind": "bss",
@@ -171,14 +107,6 @@
     "module": "ov000",
     "name": "gOv000_BlockList",
     "addr": "0x021c752c",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov002",
-    "name": "gOv002_Summon_List",
-    "addr": "0x022cd310",
     "eur_kind": "bss",
     "usa_kind": "bss",
     "jpn_kind": "bss"
@@ -224,58 +152,10 @@
     "jpn_kind": "bss"
   },
   {
-    "module": "ov003",
-    "name": "gOv003_BustupNcerFormat",
-    "addr": "0x021cf588",
-    "eur_kind": "data",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov004",
-    "name": "gOv004_AossFreeFunc",
-    "addr": "0x022923dc",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov004",
-    "name": "gOv004_AossScanBssid",
-    "addr": "0x02292550",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov004",
-    "name": "gOv004_WarpDriverPart",
-    "addr": "0x022925d0",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov004",
-    "name": "gOv004_WarpWcmHandler",
-    "addr": "0x02292610",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
     "module": "ov006",
     "name": "gOv006_LimitListScene",
     "addr": "0x0224f2e8",
     "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov008",
-    "name": "gOv008_PathPack",
-    "addr": "0x021b2680",
-    "eur_kind": "data",
     "usa_kind": "bss",
     "jpn_kind": "bss"
   },

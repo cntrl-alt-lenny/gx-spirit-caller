@@ -1,25 +1,12 @@
+#include "game/ov002_decision_cards.h"
+#include "game/ov002_effect_cards.h"
 #include "game/ov002_effects.h"
 #include "game/ov002_turn.h"
-#include "game/card_ids.h"
-#include "game/ov002_effect_cards.h"
-
-/* ov002_decision_cards.h has these, but it cannot be included with ov002_effect_cards.h. */
-enum { ROYAL_DECREE = 0x1302, SPELL_CANCELLER = 0x15da, SKILL_DRAIN = 0x166c,
-    CYBER_BLADER = 0x1955 };
+#include "game/ov002_field_counts.h"
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_slot_stats.h"
 
 #include "game/ov002_negation.h"
-
-extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_GetLowestActiveSerial(int cardId);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_IsSlotProhibited(int player, int slot);
-extern int Ov002_CountSlotLinksById(int player, int slot, int sourceId);
-extern int Ov002_CountEnabledSlotLinksById(int player, int slot, int sourceId);
-extern int Ov002_CountMonsters(int player);
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int Ov002_CountFaceUpCardsOf(int player, int id);
 
 void Ov002_CollectEffectNegationFlags(struct NegationFlags *state) {
     int player, slot, minimum, offset;
@@ -97,8 +84,8 @@ void Ov002_CollectEffectNegationFlags(struct NegationFlags *state) {
                         !Ov002_CountSlotLinksById(player2, slot, 0x1a6d) &&
                         !Ov002_SlotHasEffect(player2, slot, LEVEL_MODULATION)) {
                     switch (id) {
-                    case 0x1296:
-                        if (Ov002_CountEnabledSlotLinksById(player2, slot, 0x12d3)) {
+                    case JINZO:
+                        if (Ov002_CountEnabledSlotLinksById(player2, slot, AMPLIFIER)) {
                             state->trapsNegated[other] = 1;
                         } else {
                             state->trapsNegated[1] = 1;
@@ -148,8 +135,8 @@ void Ov002_CollectEffectNegationFlags(struct NegationFlags *state) {
                 state->spellsNegated[1] = 1;
                 state->spellsNegated[0] = 1;
             }
-            if (Ov002_CountFaceUpCardsOf(player, 0x1495)) state->equipsNegated = 1;
-            if (Ov002_CountFaceUpCardsOf(player, 0x148e)) state->flipEffectsNegated = 1;
+            if (Ov002_CountFaceUpCardsOf(player, THE_EMPEROR_S_HOLIDAY)) state->equipsNegated = 1;
+            if (Ov002_CountFaceUpCardsOf(player, ROYAL_COMMAND)) state->flipEffectsNegated = 1;
         }
     }
 }

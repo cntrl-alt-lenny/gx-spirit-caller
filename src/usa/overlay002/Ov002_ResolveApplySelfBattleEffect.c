@@ -1,4 +1,5 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/ov002_resolve.h"
 
 int Ov002_ResolveApplySelfBattleEffect(Ov002Effect *effect, Ov002Effect *unusedPrevious) {
     int side = effect->player;

@@ -1,8 +1,6 @@
 #include "../game/ov002_ai.h"
-
-extern int Ov002_CanStillEnterBattlePhase(int player);
-extern int Ov002_GetFittingSlotsInCurrentMode(Ov002Effect *effect);
-extern int Ov002_AiPickExpendableSlot(int player, u32 mask, int limitTo1400);
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_attack.h"
 
 /* Only for a card in Attack Position while a Battle Phase can still come, and when the
  * computer finds a target among the fitting slots. */

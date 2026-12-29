@@ -1,13 +1,11 @@
+#include "game/ov002_effect_cards.h"
+#include "game/ov002_display_cards.h"
 #include "../game/ov002_battle.h"
 #include "../game/ov002_summon.h"
-
-enum { GRAND_TIKI_ELDER = 0x13e5, MELCHID_THE_FOUR_FACE_BEAST = 0x13e7 };
-
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_IsZoneUsable(int player, int slot);
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_CanTributeForSummon(int player, int slotPlayer, int slot);
-extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_slot_stats.h"
+#include "../game/ov002_summon_materials.h"
+#include "../game/ov002_summon_rules.h"
 
 int Ov002_FilterTributeForCard5097(int player, int area, int index) {
     int slot = area + index;

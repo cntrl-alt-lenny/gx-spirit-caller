@@ -1,3 +1,5 @@
+#include "game/dwc_session.h"
+
 int Dwc_DecodeBase64Variant(const char *src, unsigned int len, char *dst, unsigned int size)
 {
     char buf[4];

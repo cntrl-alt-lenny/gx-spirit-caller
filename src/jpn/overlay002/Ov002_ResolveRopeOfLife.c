@@ -1,14 +1,10 @@
 #include "../game/ov002_chain.h"
-
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect,
-        Ov002Effect *unusedContext);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_FindInGrave(int player, int copy);
-extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card,
-        int faceUp, int sourceAndFlags);
+#include "../game/ov002_activation_summon.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_summon.h"
+#include "../game/ov002_summon_rules.h"
 
 int Ov002_ResolveRopeOfLife(Ov002Effect *self, Ov002Effect *previous) {
     int graveIndex;

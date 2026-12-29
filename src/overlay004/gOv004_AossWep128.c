@@ -1,1 +1,3 @@
-char gOv004_AossWep128[304];
+#include "ov004_aoss.h"
+
+AossWepNetwork gOv004_AossWep128;

@@ -1,9 +1,9 @@
 #include "game/ov002_ai.h"
+#include "game/ov002_ai_targets.h"
+#include "game/ov002_list_actions.h"
+#include "game/ov002_prediction.h"
 
-extern int Ov002_AiChooseOneListCard(int player, int effectId, int filter);
-extern Ov002CardWord *Ov002_GetChosenListCard(void);
 extern int Card_GetAttack(int id);
-extern int Ov002_AiSumMonsterAttack(int viewer, int player);
 
 /* With at most 4000 life points left, yes if the listed card and the own monsters together
  * have enough ATK for the opponent's life points. */

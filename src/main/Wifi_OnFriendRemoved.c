@@ -1,6 +1,6 @@
+#include "game/dwc_account.h"
+#include "game/wifi_link.h"
 #include "game/wifi_session.h"
-
-extern void Dwc_InspectRecord(DwcUserData *userData, DwcRecord *record);
 
 /* The library's callback for a removed friend (DwcRemovedCallback); `arg` is the session. Hands the
  * record that stays to Dwc_InspectRecord, then tells the game. */

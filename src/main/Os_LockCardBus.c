@@ -1,7 +1,8 @@
-#define CARD_BUS_LOCK 0x027fffe0 /* an OSLockWord that both processors use */
+#include "game/system_start.h"
 
-extern int Os_LockWord(int a, int b, int c); /* lock number, address of the lock, callback */
-extern void OSi_AllocateCardBus(void);
+/* Os_LockWord  lock number, address of the lock, callback */
+
+#define CARD_BUS_LOCK 0x027fffe0 /* an OSLockWord that both processors use */
 
 /* Waits for the bus of the game card and takes it for this processor. */
 int Os_LockCardBus(int lockId) {

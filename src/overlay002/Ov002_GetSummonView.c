@@ -1,8 +1,7 @@
 #include "game/card_ids.h"
 #include "game/ov002_field.h"
 #include "game/ov002_summon_view.h"
-
-extern int Card_IsMonster(int id);
+#include "game/card_text.h"
 
 /* Returns the view used when the card is summoned. A card that is not a monster, in a slot
    without flag bit 10, gets that of Magical Hats. */

@@ -1,7 +1,7 @@
 /* DwcData_HandleReceived -> src/main/DwcData_HandleReceived.legacy_sp3.c (mwcc 1.2/sp4) */
+#include "../game/dwc_data.h"
+
 extern void *gDwcDataWork;
-extern void DwcData_ReceivePlayerData(void *connection, void *data, int size);
-extern void DwcData_ReceiveReliableData(void *connection, void *data, int size);
 
 void DwcData_HandleReceived(void *connection, void *data, int size, int isReliable) {
     if (gDwcDataWork == 0) return;

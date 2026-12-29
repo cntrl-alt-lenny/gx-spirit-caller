@@ -1,7 +1,5 @@
 #include "game/ov002_board.h"
 
-extern int Ov002_ScrollHandToCard(Ov002HandView *hand, int index);
-
 void Ov002_AddCardToHandView(Ov002HandView *hand, Ov002BoardCard *src) {
     Ov002BoardCard *dst;
     unsigned int *revealed;

@@ -1,17 +1,18 @@
-extern int Card_GetSpecialSummonOnlyKind(int a);
+#include "game/card_ids.h"
+#include "../game/card_rules.h"
 
 int Card_AllowsSpecialSummonResponse(int a) {
     switch (a) {
-    case 0x1299:
-    case 0x1488:
-    case 0x15b1:
-    case 0x15b4:
-    case 0x15f9:
-    case 0x15fa:
+    case THE_FIEND_MEGACYBER:
+    case GILASAURUS:
+    case XY_DRAGON_CANNON:
+    case XYZ_DRAGON_CANNON:
+    case XZ_TANK_CANNON:
+    case YZ_TANK_DRAGON:
     case 0x164c:
-    case 0x1806:
-    case 0x18f6:
-    case 0x18f9:
+    case THE_TRICKY:
+    case CYBER_DRAGON:
+    case ELEMENTAL_HERO_BUBBLEMAN:
     case 0x1953:
     case 0x1954:
     case 0x196b:
@@ -19,10 +20,10 @@ int Card_AllowsSpecialSummonResponse(int a) {
     case 0x196d:
     case 0x196e:
     case 0x19aa:
-    case 0x19f7:
-    case 0x19f8:
+    case HELIOS_DUO_MEGISTUS:
+    case HELIOS_TRIS_MEGISTUS:
     case 0x1a6d:
-    case 0x1a6e:
+    case ELEMENTAL_HERO_AQUA_NEOS:
     case 0x1a6f:
     case 0x1b4c:
     case 0x1b4d:

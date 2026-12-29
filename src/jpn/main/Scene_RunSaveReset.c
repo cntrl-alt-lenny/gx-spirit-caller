@@ -1,7 +1,6 @@
+#include "../game/save_io.h"
+#include "../game/scene.h"
 #include "../game/scene2d.h"
-
-extern int Save_DeleteAll(void);
-extern int Scene_DrawConfirmHint(void);
 
 int Scene_RunSaveReset(void) {
     if (gKeys.pressed & KEY_START) {

@@ -1,6 +1,5 @@
-enum { PIKERU_S_SECOND_SIGHT = 0x18d5 };
-
-extern int Ov002_UpdateEndPhaseTurnCounter(int player, int effectId, int duration);
+#include "game/ov002_effect_cards.h"
+#include "game/ov002_end_phase.h"
 
 int Ov002_EndPhasePikerusSecondSight(int turnPlayer, int unused1, int unused2, int unused3) {
     return Ov002_UpdateEndPhaseTurnCounter(turnPlayer, PIKERU_S_SECOND_SIGHT, 2);

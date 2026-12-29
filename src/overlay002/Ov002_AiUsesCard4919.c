@@ -1,9 +1,6 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_core.h"
-
-extern int Ov002_CanStillEnterBattlePhase(int player);
-extern int Ov002_CanAttack(int player, int slot, int mode);
-extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats);
+#include "game/ov002_attack.h"
 
 /* Use it when this monster can still attack and an opposing monster has 1000 to 1999 in the stat
  * of its battle position. */

@@ -1,7 +1,6 @@
 #include "game/ov002_field.h"
 #include "game/ov002_effect.h"
-
-extern int Ov002_CanActivateSpecialSummonFromList(Ov002Effect *effect, Ov002Effect *unusedContext);
+#include "game/ov002_activation_summon.h"
 
 int Ov002_CanActivateListSummonWithFlag16Clear(Ov002Effect *effect, Ov002Effect *previous) {
     u32 flags = SLOT(effect->player, PLAYER_EFFECTS).flags;

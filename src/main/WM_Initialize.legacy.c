@@ -12,7 +12,7 @@ int WM_Initialize(void *memory, WmCallback callback, int dma) {
 
     WMi_SetCallbackTable(WM_COMMAND_INITIALIZE, (int)callback);
     work = WMi_GetSystemWork();
-    result = WMi_SendCommand(WM_COMMAND_INITIALIZE, 3, work->unk000, work->status,
+    result = WMi_SendCommand(WM_COMMAND_INITIALIZE, 3, work->sharedWork, work->status,
         work->eventBuffer);
 
     return (result == WM_ERRCODE_SUCCESS) ? WM_ERRCODE_OPERATING : result;

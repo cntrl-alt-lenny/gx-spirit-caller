@@ -1,9 +1,8 @@
 #include "game/ov002_chain.h"
-
-extern int Ov002_CanSlotGoToGrave(int player, int index);
-extern int Ov002_CanSpecialSummon(int player);
-extern int Ov002_CountFreeMonsterZonesFor(const void *unusedEffect, int player);
-extern int Ov002_IsZoneUsable(int player, int slot);
+#include "game/ov002_field_counts.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_slot_stats.h"
+#include "game/ov002_summon_rules.h"
 
 /* This card can go to the Grave, that leaves two monster zones for Special Summons and the Deck
  * has two cards or more. */

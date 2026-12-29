@@ -29,6 +29,7 @@ extern u32 gEffectE0029ModelCommands18[];
 extern u32 gEffectE0029ModelCommands19[];
 extern u32 gEffectE0029ModelCommands20[];
 extern u32 gEffectE0029HonooSetupCommands[];
+extern u32 data_020d1f40[11];
 extern u32 gDuelEffectsMainModel53_Row101[];
 extern u32 gDuelEffectsMainModel53_Wait[];
 extern u32 gDuelEffectsMainModel53_Select[];

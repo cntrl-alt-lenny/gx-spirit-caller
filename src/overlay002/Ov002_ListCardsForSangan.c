@@ -1,12 +1,10 @@
 #include "game/ov002_battle.h"
 #include "game/card_ids.h"
+#include "game/card_text.h"
+#include "game/ov002_list_actions.h"
+#include "game/ov002_slot_effects.h"
 
-extern char gOv002_Duel_DeckCount[];
-
-extern int Card_IsMonster(int id);
 extern int Card_GetAttackOrUnknown(int id);
-extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 
 /* Lists the Deck monsters with at most 1500 ATK, leaving out copies recorded under Parasite
  * Paracide. */
@@ -17,7 +15,7 @@ void Ov002_ListCardsForSangan(int player, int unusedEffectId, int unusedFilter) 
     Ov002CardWord *card;
     Ov002Player *row;
 
-    if (i >= *(u32 *)(gOv002_Duel_DeckCount + offset)) {
+    if (i >= gOv002_Duel.players[side & 1].deckCount) {
         return;
     }
     row = (Ov002Player *)((char *)&DUEL + offset);

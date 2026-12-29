@@ -1,8 +1,8 @@
 #include "game/ov002_prediction.h"
 #include "game/ov002_decision_cards.h"
-
-extern int Ov002_GetHandCardLevel(int side, int copy);
-extern int Ov002_GetNormalSummonOrSetMaskByMode(int player, int copy, int mode, int option);
+#include "game/ov002_ai_targets.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_summon_rules.h"
 
 int Ov002_AiGetTributeCount(int player, int copy, int checkSet) {
     int id = DUEL.records[copy].id;

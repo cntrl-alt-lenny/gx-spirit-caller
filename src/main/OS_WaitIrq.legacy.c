@@ -1,3 +1,4 @@
+#include "game/irq_control.h"
 #include "game/irq_callback.h"
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>

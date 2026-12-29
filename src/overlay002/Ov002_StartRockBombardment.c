@@ -1,13 +1,9 @@
 #include "game/ov002_choice_ids.h"
 #include "game/ov002_chain.h"
-
-extern void Ov002_ShowPrompt(int player, int text);
-extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
-extern Ov002CardWord *Ov002_GetChosenListCard(void);
-extern void Ov002_QueueRemoveFromPlayOrSendToGrave(int player, int copy, int opposingEffect);
-extern void Ov002_QueueDeckShuffle(int player);
-extern int Ov002_CountListableCards(int player, int card, int filter);
-extern void Ov002_RequestShowOtherDeck(int player);
+#include "game/ov002_list_actions.h"
+#include "game/ov002_prompt.h"
+#include "game/ov002_queue_moves.h"
+#include "game/ov002_request.h"
 
 int Ov002_StartRockBombardment(Ov002Effect *self) {
     Ov002CardWord *card;

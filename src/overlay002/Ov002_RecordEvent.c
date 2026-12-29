@@ -1,12 +1,12 @@
 #include "game/ov002_chain.h"
 #include "game/ov002_turn.h"
 #include "game/ov002_battle.h"
+#include "game/ov002_duel_link.h"
+#include "game/ov002_events.h"
 
 /* These labels are one element before the arrays. Count is one-based here. */
 extern u8 gOv002_Chain_EventsOneBased[];
 extern u32 gOv002_Chain_EventDetailsOneBased[];
-
-extern void Ov002_SendLinkMessage(int message, int header, void *payload, int bytes);
 
 /* Grouped events append up to 32 entries. Further events overwrite the last one. */
 void Ov002_RecordEvent(int event, u32 details) {

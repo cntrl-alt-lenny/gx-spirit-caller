@@ -1,8 +1,7 @@
 #include "game/ov002_effect.h"
 #include "game/ov002_areas.h"
 #include "game/ov002_duel.h"
-
-extern int Ov002_CanActivateOncePerTurn(Ov002Effect *effect, Ov002Effect *unusedContext);
+#include "game/ov002_activation.h"
 
 int Ov002_CanActivateOnceInAttackWithFlag19Clear(Ov002Effect *a, Ov002Effect *b)
 {

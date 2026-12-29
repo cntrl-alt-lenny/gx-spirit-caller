@@ -2,6 +2,8 @@
  * sys_writec with a different selector + zero arg.
  */
 
+#include "game/standard_file.h"
+
 asm int sys_readc(void) {
     nofralloc
     str     lr, [sp, #-0x4]!

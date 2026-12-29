@@ -1,9 +1,9 @@
+#include "game/runtime_state.h"
+#include "game/server_browser.h"
 #include <runtime/string.h>
 #include "game/buddy_service.h"
 
 extern void Gs_DoNothing(void);
-extern int Gs_GetMilliseconds(void);
-extern void Runtime_SetRandomSeed(unsigned int seed);
 extern char gGpiInitializeDebugText[];
 
 /* Creates the object; Gpi_StartConnection connects it. `out` stays null if this fails. */

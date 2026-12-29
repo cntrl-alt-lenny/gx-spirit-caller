@@ -1,8 +1,6 @@
 #include "game/ov002_chain.h"
-
-extern int Ov002_HasAttachmentFromSlot(int sourcePlayer, int sourceSlot, int player,
-        int targetSlot);
-extern int Ov002_CanSlotGoToGrave(int player, int index);
+#include "game/ov002_leave_field.h"
+#include "game/ov002_slot_effects.h"
 
 /* A back row card that is attached to the monster with this effect and can go to the grave. */
 int Ov002_FitsSlotWoodlandSprite(Ov002Effect *effect, int player, int slot) {

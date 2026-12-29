@@ -1,7 +1,6 @@
 #include "game/ov002_ai.h"
-
-extern int Ov002_CountMonsters(int player);
-extern int Ov002_AiCountPriorityMonsterTargets(Ov002Effect *effect, int player, int unused2);
+#include "game/ov002_ai_targets.h"
+#include "game/ov002_field_counts.h"
 
 /* Meant for a priority target or three opposing monsters in defence position. */
 int Ov002_AiUsesObeliskTheTormentor(Ov002Effect *effect) {

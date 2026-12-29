@@ -1,7 +1,5 @@
 #include "../game/ov008_core.h"
 
-extern Pack data_ov008_021b2670[];         /* gOv008_Shop.packs */
-
 typedef struct {
     u16 colours[4];
 } CursorColours;
@@ -41,7 +39,7 @@ void Ov008_DrawFrame(void) {
         }
     }
     DRAW_CELL(129, 3, CELL_COINS);
-    pack = &data_ov008_021b2670[gOv008_PackList.first + gOv008_PackList.column];
+    pack = &gOv008_Shop.packs[gOv008_PackList.first + gOv008_PackList.column];
     Ov008_DrawPoints(228, 2, gSave.points, 0);
     if (gOv008_Shop.step < STEP_PAY || gOv008_Shop.step >= STEP_LEAVE) {
         Ov008_DrawPoints(82, 6, pack->price, 1);

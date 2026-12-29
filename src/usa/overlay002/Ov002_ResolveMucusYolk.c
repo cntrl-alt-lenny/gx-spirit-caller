@@ -16,6 +16,7 @@ int Ov002_ResolveMucusYolk(Ov002Effect *self) {
     if (self->copy != card->player + (card->index << 1)) {
         return 0;
     }
+    /* Keep the byte offset for faceUp to match the indexed load. */
     if (*(u16 *)(gOv002_Duel_SlotActive + offset + slotOffset) != 0) {
         Ov002_QueueAddSlotEffect(side, self->slot, self->id,
                 (u16)(((unsigned char)((TURN.turnPlayer == side) + 1) << 4) | 2), 0);

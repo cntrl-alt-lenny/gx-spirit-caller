@@ -1,3 +1,4 @@
+#include "../game/wireless_library.h"
 #include <nitro/rtc.h>
 
 extern int gWmTgid;

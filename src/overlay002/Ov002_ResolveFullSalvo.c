@@ -1,10 +1,9 @@
 #include "game/ov002_effect_steps.h"
+#include "game/ov002_costs.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_piles.h"
 
 #define GRAVE_COUNT EFFECTS.targetIndex
-
-extern void Ov002_SendHandCardToGrave(int a, void *b, int c);
-extern int Ov002_GoesToGrave(int copy);
-extern int Ov002_DealEffectDamage(Ov002Effect *effect, int side, int amount);
 
 /* Count only the hand cards that go to the Graveyard. */
 int Ov002_ResolveFullSalvo(Ov002Effect *effect) {

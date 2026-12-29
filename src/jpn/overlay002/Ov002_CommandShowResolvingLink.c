@@ -1,7 +1,8 @@
 #include "../game/ov002_command.h"
+#include "../game/ov002_display_commands.h"
+#include "../game/ov002_screen.h"
 
 #include "../game/ov002_screen_command.h"
-extern int Ov002_IsScreenCommandBusy(int screen);
 
 /* Screen 0x2f takes the link number during chain resolution. */
 void Ov002_CommandShowResolvingLink(void) {

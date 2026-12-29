@@ -1,28 +1,31 @@
-typedef struct {
-    unsigned short pad[2];
-    unsigned short value : 8;
-    unsigned short upper : 8;
-} State;
-extern State gOv008_PackList;
-extern unsigned short data_ov008_021b2b60[];
-struct SoundEntry;
-extern struct SoundEntry *Sound_PlayEffect(int a0, int r1, int r2, int r3);
+#include "../game/ov008_core.h"
+
+/* Puts the cursor on the pack that is touched, or on the last one to the right of all. */
 void Ov008_ChooseTouchedColumn(int x) {
-    int count = data_ov008_021b2b60[45];
-    int step;
+    int columns = gOv008_Shop.packCount;
+    int half;
     int old;
     int i;
-    int pos;
-    if ((unsigned int)count > 6) count = 6;
-    step = 240 / (count * 2);
-    old = gOv008_PackList.upper;
-    pos = step;
-    for (i = 0; i < count; i++) {
-        if (x < pos + 24) break;
-        pos += step * 2;
-    }
-    if (i == count) gOv008_PackList.upper = (unsigned short)(count - 1);
-    else gOv008_PackList.upper = (unsigned short)i;
-    if (old != gOv008_PackList.upper) Sound_PlayEffect(56, -1, 0, 1);
-}
+    int packX;
 
+    if ((u32)columns > COLUMNS) {
+        columns = COLUMNS;
+    }
+    half = 240 / (columns * 2);
+    old = gOv008_PackList.column;
+    packX = half;
+    for (i = 0; i < columns; i++) {
+        if (x < packX + 24) {
+            break;
+        }
+        packX += half * 2;
+    }
+    if (i == columns) {
+        gOv008_PackList.column = columns - 1;
+    } else {
+        gOv008_PackList.column = i;
+    }
+    if (old != gOv008_PackList.column) {
+        PLAY_SOUND(SOUND_CURSOR);
+    }
+}

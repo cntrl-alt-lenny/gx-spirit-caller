@@ -23,7 +23,7 @@ void MI_WaitDma(int channel);
 void MI_DmaCopy16(int channel, const void *src, void *dst, unsigned int size);
 void MI_DmaCopy32(int channel, const void *src, void *dst, unsigned int size);
 void MI_StopDma(int channel);
-void MIi_CpuSend32(const void *src, void *dst, unsigned int size);
+void MIi_CpuSend32(const void *src, void *port, unsigned int size);
 void MI_Copy36B(const void *src, void *dst);
 void MI_UncompressLZ8(const void *src, void *dst);
 

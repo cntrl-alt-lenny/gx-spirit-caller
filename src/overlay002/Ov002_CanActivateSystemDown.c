@@ -1,13 +1,10 @@
-/* Ov002_CanActivateSystemDown: two guarded calls, both taking (1 - self->b0); each
- * false result returns 1 early, otherwise return 2. */
-#include "ov002_core.h"
-extern int Ov002_CanRemoveFromGrave(int player, int gravePlayer);
-extern int Ov002_CountInGraveByType(int player, int type);
+#include "game/ov002_effect.h"
+#include "game/ov002_card_search.h"
 
-int Ov002_CanActivateSystemDown(struct Ov002Self *self) {
-    if (!Ov002_CanRemoveFromGrave(self->b0, 1 - self->b0)) goto ret1;
-    if (!Ov002_CountInGraveByType(1 - self->b0, 7)) goto ret1;
-    return 2;
-ret1:
+int Ov002_CanActivateSystemDown(Ov002Effect *effect) {
+    if (Ov002_CanRemoveFromGrave(effect->player, 1 - effect->player) &&
+            Ov002_CountInGraveByType(1 - effect->player, 7)) {
+        return 2;
+    }
     return 1;
 }

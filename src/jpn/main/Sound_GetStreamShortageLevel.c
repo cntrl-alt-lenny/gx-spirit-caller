@@ -1,11 +1,11 @@
+#include "../game/sound_load.h"
+#include "../game/sound_stream.h"
 #include "../game/sound_mutexes.h"
 
 #include <nitro/os_sync.h>
 #include <nitro/os_thread.h>
 
 #include "../game/sound.h"
-
-extern int Sound_GetStreamReserveLevel(SoundStreamPlayer *p);
 
 int Sound_GetStreamShortageLevel(void) {
     int i;

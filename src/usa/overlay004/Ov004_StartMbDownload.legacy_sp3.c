@@ -1,8 +1,6 @@
+#include "../game/download_play.h"
 #include "ov004_wifi.h"
 #include <nitro/os_irq.h>
-
-extern int Mb_RequestChildAction(u32 child, u32 action);
-extern void MB_DisconnectChild(u32 child);
 
 void Ov004_StartMbDownload(u16 id) {
     int irq;

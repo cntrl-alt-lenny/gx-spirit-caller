@@ -1,3 +1,4 @@
+#include "../game/dwc_search.h"
 #include "../game/dwc_match.h"
 
 /* A GsReportAddressCallback: keeps this console's public address and port. */

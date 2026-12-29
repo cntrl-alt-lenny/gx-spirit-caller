@@ -1,9 +1,8 @@
+#include "../game/format_text.h"
 #include "../game/datagrams.h"
 
 extern char gGsNatHostNameFormat[];        /* "%s.%s" */
 extern char gGsGameName[];        /* the name of the game for the service */
-
-extern int snprintf(unsigned char *dst, unsigned int limit, const char *fmt, ...);
 
 unsigned int GsNat_ResolvePrefixedHost(char *host, char *domain) {
     char text[0x80];

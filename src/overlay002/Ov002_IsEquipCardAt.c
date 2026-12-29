@@ -1,25 +1,28 @@
+#include "game/card_ids.h"
 #include "game/ov002_areas.h"
 #include "game/ov002_duel.h"
+#include "game/card_text.h"
+#include "game/ov002_battle.h"
+#include "game/ov002_slot_stats.h"
 
-extern char gOv002_Duel_SlotFlags[];
 extern unsigned int Card_GetIcon(int id);
-extern int Card_IsMonster(int id);
-int Ov002_IsEquipCardAt(int player, int slot, int id) {
-    if (id == 0) return 0;
+int Ov002_IsEquipCardAt(int player, int slot, int cardId) {
+    if (cardId == 0) return 0;
     if (slot >= 5 && slot < FIELD_SLOT) {
-        if (Card_IsMonster(id)) return 1;
+        if (Card_IsMonster(cardId)) return 1;
     }
-    if (Card_GetIcon(id) == 3) {
+    if (Card_GetIcon(cardId) == 3) {
         if (slot <= 4) return 0;
         if (slot > FIELD_SLOT) return 1;
         return gOv002_Duel.players[player & 1].slots[slot].active != 0;
     }
-    switch (id) {
-    case 0x1231: case 0x1238: case 0x13ea: case 0x1514:
-    case 0x1980: case 0x1a18: case 0x1a69:
+    switch (cardId) {
+    case KUNAI_WITH_CHAIN: case METALMORPH: case 0x13ea: case BLAST_WITH_CHAIN:
+    case HERO_RING: case D_SHIELD: case D_CHAIN:
         if (slot >= 5 && slot < FIELD_SLOT) {
             int pos = slot * 20;
             if (gOv002_Duel.players[player & 1].slots[slot].active) {
+                /* Keep the byte offset for flags to match the indexed load. */
                 u32 flags = *(u32 *)(gOv002_Duel_SlotFlags + (player & 1) * 0x868 + pos);
                 if (!(((flags >> 1) | (flags >> 2)) & 1)) return 1;
             }

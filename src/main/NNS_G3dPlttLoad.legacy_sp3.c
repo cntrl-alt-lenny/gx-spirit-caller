@@ -1,3 +1,4 @@
+#include "game/model_resources.h"
 #include <nitro/gx_load.h>
 
 #include "game/library_objects.h"

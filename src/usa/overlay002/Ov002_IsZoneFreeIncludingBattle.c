@@ -1,6 +1,5 @@
 #include "../game/ov002_battle.h"
-
-extern int Ov002_IsZoneUsable(int player, int slot);
+#include "../game/ov002_slot_stats.h"
 
 /* While a battle is worked out, the zones of the attacker and the target still count as taken: their cards
  * are in the saved slots. */

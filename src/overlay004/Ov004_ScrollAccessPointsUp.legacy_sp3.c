@@ -1,7 +1,5 @@
 #include "ov004_wifi.h"
 
-extern u16 gOv004_AccessPointScroll;
-
 void Ov004_ScrollAccessPointsUp(void) {
     if (gOv004_AccessPointScroll == 0) {
         if (gOv004_AccessPoints->refused != 0) {

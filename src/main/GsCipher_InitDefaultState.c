@@ -4,6 +4,8 @@
  * each iteration, stored at p+i). Store the five fields in asm order;
  * the fill is a count-up index with a count-down value.
  */
+#include "game/gs_encoding.h"
+
 void GsCipher_InitDefaultState(unsigned char *p) {
     int v;
     int i;

@@ -1,13 +1,12 @@
 #include "game/ov002_turn.h"
 #include "game/ov002_battle.h"
 #include "game/ov002_chain.h"
+#include "game/ov002_display_commands.h"
+#include "game/ov002_end_phase.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_slot_effects.h"
 
 extern const u32 gOv002_EndPhaseDestroyCardIds[2];
-
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_GetFittingSlotsInCurrentMode(Ov002Effect *effect);
-extern void Ov002_QueueShowCardEffect(int player, int cardId);
-extern unsigned int Ov002_DestroySlotsByCardId(int a, int b, int c);
 
 int Ov002_EndPhaseDestroyMatchingSlots(int turnPlayer) {
     while (TURN.scanIndex < 2) {

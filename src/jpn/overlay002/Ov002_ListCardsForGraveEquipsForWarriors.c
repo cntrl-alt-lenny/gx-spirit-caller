@@ -1,11 +1,10 @@
 #include "../game/ov002_effect.h"
 #include "game/ov002_areas.h"
 #include "../game/ov002_duel.h"
+#include "../game/ov002_list_actions.h"
+#include "../game/ov002_slot_stats.h"
 
 extern u32 Card_GetIcon(int id);
-extern int Ov002_GetSlotType(int player, int slot);
-extern int Ov002_MeetsEquipRules(Ov002Effect *self, int player, int slot);
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 void Ov002_ListCardsForGraveEquipsForWarriors(int player, int unused1, int unused2) {
  int flags[5];
  Ov002Effect m = {0};

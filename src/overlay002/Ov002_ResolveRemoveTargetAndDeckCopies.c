@@ -1,14 +1,12 @@
 #include "game/ov002_effect_steps.h"
+#include "game/card_text.h"
+#include "game/ov002_display_commands.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_queue_moves.h"
+#include "game/ov002_request.h"
 
 extern unsigned int Card_GetType(int id);
-extern int Card_IsMonster(int id);
 extern int Card_GetFlipKind(int id);
-extern int Ov002_RemoveSlotFromPlay(Ov002Effect *effect, int player, int slot, int flags);
-extern void Ov002_QueueRemoveFromPlayByDeckId(int player, int cardId, int all, int opposing);
-extern void Ov002_QueueDeckShuffle(int player);
-extern void Ov002_QueueWait(int threshold);
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern void Ov002_RequestShowOtherDeck(int player);
 
 int Ov002_ResolveRemoveTargetAndDeckCopies(Ov002Effect *effect) {
     int packed;

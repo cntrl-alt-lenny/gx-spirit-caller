@@ -1,5 +1,6 @@
 #include "game/ov002_turn.h"
 #include "game/ov002_chain.h"
+#include "game/ov002_ai.h"
 
 /* Keep the filter relative to TURN so all selection stores share the same base. */
 typedef struct {
@@ -7,8 +8,6 @@ typedef struct {
     int selectionFilter;
 } SelectionView;
 #define SELECTION (*(SelectionView *)&TURN)
-
-extern void Ov002_AiPickFilteredEffectTarget(int player, int effectId, Ov002SlotTest filter);
 
 void Ov002_StartKind10SlotSelection(int player, int selectionCard, Ov002SlotTest filter) {
     if (PLAYER_TYPE[player] == COMPUTER_PLAYER) {

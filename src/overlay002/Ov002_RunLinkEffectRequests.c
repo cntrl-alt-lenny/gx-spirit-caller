@@ -1,10 +1,6 @@
 #include "game/ov002_chain.h"
 #include "game/ov002_turn.h"
-
-extern int Ov002_AnswerLinkStartEffectRequest(void);
-extern int Ov002_AnswerLinkChooseTargetsRequest(void);
-extern int Ov002_AnswerLinkReplyRequest(void);
-extern int Ov002_AnswerLinkResolveEffectRequest(void);
+#include "game/ov002_duel_link.h"
 
 int Ov002_RunLinkEffectRequests(void) {
     unsigned int flags = LINK_BUFFER.flags;

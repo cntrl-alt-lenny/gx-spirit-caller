@@ -1,6 +1,6 @@
 #include "../game/ov002_list.h"
-
-extern int Ov002_IsCardVisible(int player, int area, int index);
+#include "../game/ov002_list_actions.h"
+#include "../game/ov002_slot_stats.h"
 
 int Ov002_GetVisibleListCardId(int index) {
     int player = LIST_CARDS[index].player;

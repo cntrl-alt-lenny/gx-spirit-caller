@@ -1,64 +1,61 @@
-#include <nitro/gx.h>
+#include "../game/ov008_core.h"
 
-extern void Ov008_FreeInfo(void);
-extern void Ov008_FreeSprites(int *);
-extern void GameText_Free(void), CardData_Free(void), PackText_Free(void);
-extern void PlayerTitle_Unlock(int), PackShop_PlanDelivery(void), PackShop_TakeDelivery(void);
-extern void G2x_SetPlaneBrightness(unsigned short *, int, int);
-extern void Text_FreeFonts(void), Memory_FreeGroups(void);
-extern int data_ov008_021b2c14[];
-extern unsigned char gSave[];
-struct State { char pad[12]; unsigned int mask; char pad2[0x554]; int flag; };
-extern struct State gOv008_Shop;
-struct Row { int a, score, b; unsigned short count; unsigned short c; int d, e; int f18, f1c, f20, f24, f28, f2c, f30; };
-extern struct Row data_ov008_021b2670[];
-struct Counter { char pad[0x50]; unsigned short count; };
-extern struct Counter data_0210666c;
+/* Last step: writes the packs into the saved game and frees everything. Two titles can be won here,
+ * and when the player has bought the last pack, new ones are delivered at once. */
 int Ov008_FinishPackShop(void) {
-    int all = 1;
-    int total;
-    struct Row *row;
+    int soldOut = 1;
+    int complete;
+    Pack *pack;
     int i;
-    unsigned char *dst;
-    unsigned int mask;
-    *(volatile unsigned int *)0x04000000 &= ~0x1f00;
-    *(volatile unsigned int *)0x04001000 &= ~0x1f00;
+
+    REG_DISPCNT &= ~PLANES_MASK;
+    REG_DB_DISPCNT &= ~PLANES_MASK;
     Ov008_FreeInfo();
-    Ov008_FreeSprites(data_ov008_021b2c14);
-    GameText_Free(); CardData_Free(); PackText_Free();
-    total = 0;
-    mask = gOv008_Shop.mask;
-    row = data_ov008_021b2670;
-    dst = gSave;
-    for (i = 0; i < 26; i++, dst += 0x1c) {
-        if (mask & (1 << i)) {
-            dst[0x156d] = row->count;
-            *(int *)(dst + 0x1570) = row->f18;
-            *(int *)(dst + 0x1574) = row->f1c;
-            *(int *)(dst + 0x1578) = row->f20;
-            *(int *)(dst + 0x157c) = row->f24;
-            dst[0x156f] = row->f28;
-            dst[0x1584] = row->score;
-            if (row->count != 0) all = 0;
-            if (row->score >= 100) total++;
-            row++;
+    Ov008_FreeSprites(&gOv008_Shop.spriteSets[SPRITES_BUTTONS]);
+    GameText_Free();
+    CardData_Free();
+    PackText_Free();
+
+    complete = 0;
+    pack = gOv008_Shop.packs;
+    for (i = 0; i < PACKS; i++) {
+        if (gOv008_Shop.packsOnSale & (1 << i)) {
+            gSave.packs[i].stock = pack->stock;
+            gSave.packs[i].rarities[0] = pack->rarities[0];
+            gSave.packs[i].rarities[1] = pack->rarities[1];
+            gSave.packs[i].rarities[2] = pack->rarities[2];
+            gSave.packs[i].rarities[3] = pack->rarities[3];
+            gSave.packs[i].luck = pack->luck;
+            gSave.packs[i].percent = pack->percent;
+            if (pack->stock != 0) {
+                soldOut = 0;
+            }
+            if (pack->percent >= 100) {
+                complete++;
+            }
+            pack++;
         }
     }
-    if (all && gOv008_Shop.flag) {
-        data_0210666c.count++;
-        if (data_0210666c.count >= 10) PlayerTitle_Unlock(0);
-        PackShop_PlanDelivery(); PackShop_TakeDelivery();
+
+    if (soldOut && gOv008_Shop.hadStock) {
+        gSave.timesSoldOut++;
+        if (gSave.timesSoldOut >= 10) {
+            PlayerTitle_Unlock(0);
+        }
+        PackShop_PlanDelivery();
+        PackShop_TakeDelivery();
     }
-    if (total >= 13) PlayerTitle_Unlock(1);
-    G2x_SetPlaneBrightness((unsigned short *)0x04001050, 0, 0);
-    *(volatile unsigned short *)0x0400104a &= ~0x3f00;
-    *(volatile unsigned short *)0x0400104a &= ~0x3f;
-    *(volatile unsigned int *)0x04001000 &= ~0xe000;
-    GXx_SetMasterBrightness_((unsigned short *)0x0400006c, 0);
-    GXx_SetMasterBrightness_((unsigned short *)0x0400106c, 0);
-    Text_FreeFonts(); Memory_FreeGroups();
+    if (complete >= PACKS / 2) {
+        PlayerTitle_Unlock(1);
+    }
+
+    G2x_SetPlaneBrightness(&REG_DB_BLDCNT, 0, 0);
+    REG_DB_WINOUT &= ~WINOUT_OBJ_MASK;
+    REG_DB_WINOUT &= ~WINOUT_OUTSIDE_MASK;
+    REG_DB_DISPCNT &= ~WINDOWS_MASK;
+    GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, 0);
+    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, 0);
+    Text_FreeFonts();
+    Memory_FreeGroups();
     return 1;
 }
-
-
-

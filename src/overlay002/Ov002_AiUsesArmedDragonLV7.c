@@ -1,9 +1,7 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
-
-extern int Ov002_CountInHand(int player, int cardId);
-extern int Ov002_AiCountPriorityMonsterTargets(Ov002Effect *effect, int player, int unused2);
-extern int Ov002_CountFittingSlotsOf(Ov002Effect *effect, int player);
+#include "game/ov002_ai_targets.h"
+#include "game/ov002_card_search.h"
 
 int Ov002_AiUsesArmedDragonLV7(Ov002Effect *effect) {
     if (Ov002_CountInHand(effect->player, ARMED_DRAGON_LV10) != 0) {

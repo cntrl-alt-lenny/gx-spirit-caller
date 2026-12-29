@@ -1,11 +1,8 @@
 #include "../game/ov002_view.h"
+#include "../game/ov002_field_selection.h"
+
 struct Ov002BoardView;
 #include "../game/ov002_markers.h"
-
-extern int Ov002_GetActiveSelectionKind(void);
-extern int Ov002_GetFirstSelectionSide(void);
-extern int Ov002_GetSelectionActionMask(int player, int area, u32 index);
-extern void Ov002_SetBoardCursor(struct Ov002BoardMarkers *board, int player, int area, int index);
 
 void Ov002_RefreshSelectableCards(Ov002BoardMarkers *board, int reset) {
     int setCursor;

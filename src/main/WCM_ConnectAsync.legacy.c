@@ -1,3 +1,4 @@
+#include "game/wireless_scan.h"
 #include <nitro/mi.h>
 #include <nitro/os_irq.h>
 #include <nitro/wcm.h>
@@ -9,8 +10,6 @@
 
 extern WcmWork *gWcmWork;
 extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
-extern unsigned int WCM_UpdateOption(unsigned int flags);
-extern void WcmWmcbCommon(WmEvent *event);
 
 /* Begins to join an access point; WcmWmcbCommon does the steps after the first. Without wep no key
  * is used. Returns a WCM_RESULT_. */

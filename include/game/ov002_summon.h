@@ -24,4 +24,41 @@ extern struct {
     u32 : 16;
 } gOv002_Summon_Phase;
 
+void Ov002_BeginLinkedSummonPlacement(void);
+void Ov002_BeginSummonPlacement(void);
+int Ov002_CanChangeBattlePosition(int player, int slot);
+int Ov002_CanUseAncientGearCastle(int player, int copy);
+int Ov002_CanUseBigEvolutionPill(int player, int copy);
+int Ov002_CanUseElementalHeroNecroshade(int player, int copy);
+int Ov002_OfferAncientGearCastle(void);
+int Ov002_OfferBigEvolutionPill(void);
+int Ov002_OfferElementalHeroNecroshade(void);
+int Ov002_OfferSingleTributeSummon(void);
+int Ov002_OfferSummonWithoutTributes(void);
+int Ov002_OfferThreeTributeSummon(void);
+void Ov002_PlaceSelectedSpellOrTrap(int activate, int reply, void *previous);
+int Ov002_PrepareSummonCard6570(void);
+void Ov002_PrepareSummonChoice(int player, int copy, int choice, int options);
+int Ov002_RunFlipSummon(void);
+int Ov002_RunNormalSummonOrSet(void);
+int Ov002_RunSelectedSpecialSummon(void);
+int Ov002_RunSpecialSummonPlacement(void);
+int Ov002_RunSummon(void);
+int Ov002_RunSummonChoices(void);
+int Ov002_RunSummonResponseEvent(int event);
+int Ov002_RunSummonResponses(void);
+void Ov002_StartFlipSummon(int player, int slot);
+void Ov002_StartNormalSummonOrSet(
+        int player, int copy, int slot, int tributeCount, int summonFaceUp);
+void Ov002_StartSelectedFlipSummon(void);
+int Ov002_StartSelectedSummon(int normalOrSet, int special, int options);
+void Ov002_StartSpecialSummon(
+        int player, Ov002CardWord *card, int faceUp, int position, u32 sourceAndFlags);
+void Ov002_StartSpecialSummonAskPosition(
+        int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+void Ov002_StartSpecialSummonInSlot(int player, int copy, int slot, int position, int tributeCount);
+int Ov002_TryChangePosition(
+        Ov002Effect *effect, int player, int slot, int toggleFace, int minFlipKind);
+int Ov002_TrySummonSingleGraveTarget(Ov002Effect *effect);
+
 #endif /* GAME_OV002_SUMMON_H_ */

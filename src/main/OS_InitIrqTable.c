@@ -1,3 +1,5 @@
+#include "game/irq_control.h"
+
 typedef struct {
     int f_0;
     int f_4;

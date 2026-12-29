@@ -1,3 +1,4 @@
+#include "game/heap_ops.h"
 #include "game/library_objects.h"
 
 /* Writes a block header over the region [region[0], region[1]). */

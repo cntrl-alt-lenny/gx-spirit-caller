@@ -1,29 +1,27 @@
-typedef struct {
-    unsigned int pad[8];
-    unsigned int bits[2];
-    unsigned int tail[3];
-} Entry;
-extern Entry gOv008_Shop[];
-extern unsigned int data_ov008_021b2688[][13];
-extern int Ov008_GetBoughtPack(int thr);
-extern int Ov008_GetBoughtCopy(int thr);
+#include "../game/ov008_core.h"
 
-int Ov008_TakeCopyRarity(int arg) {
-    int row = Ov008_GetBoughtPack(arg);
-    int nth = Ov008_GetBoughtCopy(arg);
+/* The RARITY_ of a bought copy, at least 1. Its two bits are cleared, which also marks the copy as
+ * gone for Ov008_FinishOpeningPage. */
+int Ov008_TakeCopyRarity(int number) {
+    int row = Ov008_GetBoughtPack(number);
+    int wanted = Ov008_GetBoughtCopy(number);
     int i;
     int count = 0;
-    unsigned int result;
-    unsigned int value;
-    for (i = 0; i < 64; i++) {
-        if (gOv008_Shop[row].bits[i / 32] & (1 << (i % 32))) {
-            if (count == nth) break;
+    u32 rarity;
+
+    for (i = 0; i < MAX_COPIES; i++) {
+        if (gOv008_Shop.packs[row].ordered[i / 32] & (1 << (i % 32))) {
+            if (count == wanted) {
+                break;
+            }
             count++;
         }
     }
-    result = data_ov008_021b2688[row][i / 16] >> ((i % 16) * 2);
-    data_ov008_021b2688[row][i / 16] &= ~(3 << ((i % 16) * 2));
-    result &= 3;
-    if (result == 0) result++;
-    return result;
+    rarity = gOv008_Shop.packs[row].rarities[i / 16] >> TWO_BITS(i % 16);
+    gOv008_Shop.packs[row].rarities[i / 16] &= ~(3 << TWO_BITS(i % 16));
+    rarity &= 3;
+    if (rarity == 0) {
+        rarity++;
+    }
+    return rarity;
 }

@@ -1,10 +1,11 @@
+#include "../game/file_io.h"
+#include "../game/sound_stream.h"
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 #include "../game/sound.h"
 
 #define ADPCM_BLOCK_SAMPLES 1016
-
-extern int File_ReadRomLocked(int *pos, int offset, void *buf, int count);
 
 int Sound_ReadStreamAdpcmBlock(SoundStreamPlayer *self, int index) {
     u32 i;

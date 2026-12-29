@@ -1,4 +1,6 @@
-extern void DwcMatch_Fail(int kind, int detail);
+#include "../game/dwc_status.h"
+#include "../game/dwc_search.h"
+#include "../game/dwc_session.h"
 
 int DwcMatch_CheckBrowserResult(int code) {
     int kind;
@@ -8,19 +10,19 @@ int DwcMatch_CheckBrowserResult(int code) {
     }
     switch (code) {
     case 1:
-        kind = 6;
+        kind = DWC_ERROR_NETWORK;
         sub = -50;
         break;
     case 2:
-        kind = 6;
+        kind = DWC_ERROR_NETWORK;
         sub = -30;
         break;
     case 3:
-        kind = 6;
+        kind = DWC_ERROR_NETWORK;
         sub = -20;
         break;
     case 4:
-        kind = 6;
+        kind = DWC_ERROR_NETWORK;
         sub = -40;
         break;
     case 5:

@@ -1,8 +1,6 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_CanActivateSummonTrapMonster(Ov002Effect *effect, Ov002Effect *previous);
-extern void Ov002_StartSpecialSummon(int player, Ov002CardWord *card, int faceUp, int position,
-        u32 sourceAndFlags);
+#include "game/ov002_activation_summon.h"
+#include "game/ov002_summon.h"
 
 int Ov002_ResolvePlaceTrapAsMonster(Ov002Effect *effect, Ov002Effect *previous) {
     int mode = 1;

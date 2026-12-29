@@ -1,5 +1,6 @@
+#include "../game/socket_service.h"
+
 struct Socket;
-extern struct Socket **SOCLi_SocketGetNextPtr(struct Socket **head, struct Socket *socket);
 extern struct Socket *gSoclTrashSockets;
 
 int SOCL_SocketIsInTrash(int socket) {

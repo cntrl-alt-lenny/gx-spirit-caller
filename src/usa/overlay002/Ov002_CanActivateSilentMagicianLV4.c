@@ -1,9 +1,8 @@
 #include "../game/ov002_duel.h"
 #include "../game/ov002_effect.h"
-
-extern int Ov002_GetSlotSpellCounterCount(int player, int slot);
-extern int Ov002_SlotHasCurrentTurnEffect(int player, int slot, int effectId);
-extern int Ov002_CanActivateSendSelfToLevelUp(Ov002Effect *effect, Ov002Effect *unusedContext);
+#include "../game/ov002_activation_summon.h"
+#include "../game/ov002_counters.h"
+#include "../game/ov002_slot_effects.h"
 
 int Ov002_CanActivateSilentMagicianLV4(Ov002Effect *a, Ov002Effect *b) {
     Ov002Slot *e = gOv002_Duel.players[a->player & 1].slots;

@@ -1,7 +1,7 @@
+#include "game/dwc_backup.h"
 #include "ov004_wifi.h"
 
 extern const u8 gOv004_NoAddress[];
-extern void DWCi_BACKUPlConvMaskAddr(int shift, u8 *out);
 
 void Ov004_LoadProfile(int index) {
     WirelessSettings *settings = gOv004_Settings;

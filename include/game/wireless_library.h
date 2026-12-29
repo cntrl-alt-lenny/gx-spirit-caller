@@ -121,15 +121,15 @@ typedef struct {
     unsigned char unk040[0x32];
     unsigned short receivedSize; /* 0x072: how much of a received buffer leaves the cache */
     unsigned char unk074[8];
-    void *unk07c;               /* 0x07c: WM_SetMPDataToPortEx refuses data at this address */
+    void *excludedSendAddress; /* 0x07c */
     unsigned char unk080[6];
     unsigned short mpReadyAids; /* 0x086: WMi_GetMPReadyAIDs */
     unsigned char unk088[0x14];
-    unsigned short unk09c;      /* 0x09c: not 0: WMi_StartMP does not check the buffer sizes */
+    unsigned short skipMpSizeCheck; /* 0x09c */
     unsigned char unk09e[0x1e];
     unsigned short linkLevel;   /* 0x0bc */
     unsigned char unk0be[8];
-    unsigned short unk0c6;      /* 0x0c6: a child must find 1 here to start exchanging packets */
+    unsigned short childMpReady; /* 0x0c6 */
     unsigned char unk0c8[0x30];
     unsigned short maxChildren; /* 0x0f8 (guess): packets the parent makes room for */
     unsigned char unk0fa[0x88];
@@ -143,14 +143,14 @@ typedef struct {
 
 /* gWmSystemWork, at the start of the caller's 0xf00 bytes (WmInitCore). */
 typedef struct {
-    void *unk000;               /* 0x000: 0x300 bytes */
+    void *sharedWork; /* 0x000: 0x300 bytes */
     WmStatus *status;           /* 0x004 */
     unsigned int unk008;
     void *unk00c;               /* 0x00c: 0x100 bytes */
     WmEvent *eventBuffer;       /* 0x010: WM_EVENT_BUFFER_SIZE bytes; an event that lies elsewhere
                                  * is in a command buffer, which is free again after it */
     unsigned short dma;         /* 0x014 */
-    unsigned short unk016;      /* 0x016: 0: every event takes the status out of the cache */
+    unsigned short skipStatusInvalidate; /* 0x016 */
     WmCallback callbacks[WM_COMMAND_COUNT]; /* 0x018: by command */
     WmCallback indicationCallback; /* 0x0c8 */
     WmCallback portCallbacks[WM_PORT_COUNT]; /* 0x0cc */

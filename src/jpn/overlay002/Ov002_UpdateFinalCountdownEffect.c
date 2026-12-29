@@ -1,7 +1,7 @@
 #include "../game/ov002_animation.h"
+#include "../game/scene2d.h"
 
 struct SoundEntry;
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 
 static inline int contains(int i, Ov002SpriteEffect *p) {
     for (; i < SPRITE_EFFECT_SLOTS; i++, p++) {

@@ -1,13 +1,11 @@
+#include "game/sequence_player.h"
+#include "game/sound_files.h"
 #include "ov004_wifi.h"
 
 extern char gOv004_PathSoundDataSdat[];
 
-extern void NNS_SndInit(void);
-extern void NNS_SndArcInitOnMemory(SndArc *archive, char *base);
 struct SndHeap;
 extern int NNS_SndArcPlayerSetup(struct SndHeap *heap);
-/* Clears the sound handle. */
-extern void Snd_ClearHandle(SndHandle *handle);
 
 void Ov004_InitSound(void) {
     u32 size;

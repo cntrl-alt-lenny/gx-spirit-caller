@@ -1,8 +1,8 @@
 #include "../game/ov002_ai.h"
 #include "../game/ov002_field.h"
+#include "../game/ov002_attack.h"
+#include "../game/ov002_field_counts.h"
 
-extern int Ov002_CanStillEnterBattlePhase(int player);
-extern int Ov002_CountFaceUpMonstersWhere(int player, int (*fn)(int));
 extern int Card_IsArchfiend(int id);
 
 /* Use it when the opponent has at most 2000 LP, the Battle Phase can still be entered and the

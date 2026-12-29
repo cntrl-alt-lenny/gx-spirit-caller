@@ -1,21 +1,14 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_turn.h"
 #include "game/ov002_decision_cards.h"
-
-extern unsigned char gOv002_HandCounts[];
+#include "game/card_text.h"
+#include "game/ov002_costs.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_field_selection.h"
+#include "game/ov002_summon_rules.h"
 
 extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetIcon(int id);
-extern int Card_IsMonster(int id);
-extern int Ov002_IsSpellTrapSetBlocked(int cardId);
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_CountSpellsAndTraps(int player);
-extern int Ov002_CountFreeSpellZones(int player);
-extern int Ov002_PassesCardBanAndLifePointChecks(int player, int id);
-extern int Ov002_CanSetSpellOrTrap(int player);
-extern void Ov002_RecordSelectedAction(int player, int area, int index, int action);
-extern int Ov002_AiPassesSetDuplicateCheck(int player, int id);
-extern int Ov002_AiShouldUseHandCard(int player);
 
 /* Picks a Spell or Trap in hand to set and starts the action. With no preferred card, the
  * last card that passed the checks is set if the hand has at least five cards and the player has no
@@ -33,7 +26,7 @@ int Ov002_AiTrySetSpellOrTrap(int player) {
             Ov002_AiShouldUseHandCard(player) != 0) {
         offset = (player & 1) * sizeof(Ov002Player);
         i = 0;
-        if (i < *(unsigned int *)(gOv002_HandCounts + offset)) {
+        if (i < gOv002_Duel.players[player & 1].handCount) {
             row = (Ov002Player *)((char *)&DUEL + offset);
             card = row->hand;
             do {
@@ -81,7 +74,7 @@ int Ov002_AiTrySetSpellOrTrap(int player) {
             } while (i < row->handCount);
         }
         if (selectedIndex < 0 && fallbackIndex >= 0 && Ov002_CountSpellsAndTraps(player) == 0 &&
-                *(unsigned int *)(gOv002_HandCounts + offset) >= 5) {
+                gOv002_Duel.players[player & 1].handCount >= 5) {
             selectedIndex = fallbackIndex;
         }
         if (selectedIndex >= 0) {

@@ -1,7 +1,6 @@
 #include "../game/ov002_battle.h"
 #include "../game/ov002_turn.h"
-
-extern int Ov002_CountMonsters(int player);
+#include "../game/ov002_field_counts.h"
 
 /* While a battle is worked out, the attacker and the target are in the saved slots. */
 int Ov002_CountMonstersIncludingBattle(int player) {

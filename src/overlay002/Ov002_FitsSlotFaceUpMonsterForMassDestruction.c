@@ -1,4 +1,7 @@
 #include "game/ov002_effect_steps.h"
+#include "game/card_data.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_target_monster.h"
 
 enum {
     TYPE_FIEND = 3,
@@ -10,13 +13,7 @@ enum {
     TYPE_SPELLCASTER = 18
 };
 
-extern int Ov002_GetSlotLevel(int player, int slot);
-extern int Ov002_GetSlotAttribute(int player, int slot);
-extern int Ov002_CountOccupiedAttachments(int player, int targetSlot);
-extern int Ov002_GetSlotDefense(int player, int slot);
 extern int Card_IsOjama(int id);
-extern int Ov002_SlotHasAttribute(int player, int slot, int attribute);
-extern unsigned int Card_GetAttribute(int id);
 
 /* A face-up monster that the effect can destroy and that belongs to the kind this card destroys. */
 int Ov002_FitsSlotFaceUpMonsterForMassDestruction(Ov002Effect *effect, int player, int slot) {

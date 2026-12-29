@@ -1,3 +1,4 @@
+#include "game/script_views.h"
 #include "game/script_objects.h"
 
 int Script_IsModelReady(ScriptModel *model) {

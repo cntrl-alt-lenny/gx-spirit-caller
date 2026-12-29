@@ -1,9 +1,8 @@
 #include "game/ov002_effects.h"
 #include "game/ov002_effect_cards.h"
-
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
-extern int Ov002_GetSlotType(int player, int slot);
+#include "game/ov002_field_counts.h"
+#include "game/ov002_slot_stats.h"
+#include "game/ov002_summon_rules.h"
 
 /* Monsters of the given type, on either side, that tributingPlayer may Tribute. Opposing monsters
  * must be face-up; monsters with flag bit 1 or 2 are left out. */

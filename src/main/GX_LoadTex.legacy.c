@@ -1,12 +1,10 @@
+#include "game/texture_load.h"
 #include <nitro/mi.h>
 #include <nitro/mi_dma.h>
 
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-extern u32 gGxLoadTexFirstAddr;
-extern u32 gGxLoadTexSecondAddress;
-extern u32 gGxTexFirstBlockSize;
 extern int gGxDmaChannel;
 
 static inline void copySync(int handle, const void *src, void *dst, u32 size) {

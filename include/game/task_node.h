@@ -1,6 +1,7 @@
 #ifndef GAME_TASK_NODE_H_
 #define GAME_TASK_NODE_H_
 
+#include "game/task_memory.h"
 typedef struct TaskNode TaskNode;
 typedef int (*TaskHandler)(TaskNode *node, int id, int a, int b, int arg);
 typedef struct {
@@ -25,5 +26,10 @@ struct TaskNode {
 unsigned long long Task_ScheduleNode(TaskNode *node, unsigned long long flags,
     void (*on_run)(TaskNode *), int (*check)(TaskNode *));
 void Task_EndNode(TaskNode *node);
+
+extern void Task_InitQueues(void);
+extern void Task_RunQueues(void);
+extern void Task_SetAllocator(void *(*fn)(int arg));
+extern void Task_SetRemovalCallback(void (*fn)(void *node));
 
 #endif

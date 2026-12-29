@@ -1,7 +1,6 @@
 #include "ov004_wifi.h"
 #include <nitro/os_cache.h>
 
-extern const u8 gOv004_UsbConnectorName[];
 
 /* Looks through the access points of one scan for a USB Connector that waits
  * for a console and is not registered yet. */
@@ -21,7 +20,7 @@ void Ov004_FindNewUsbConnector(ScanResults *scan) {
     count = scan->networkCount;
     for (i = 0; i < count; i++) {
         bss = scan->networks[i];
-        if (memcmp(bss->networkName, gOv004_UsbConnectorName, 8) == 0 &&
+        if (memcmp(bss->networkName, gOv004_UsbConnectorName.values, 8) == 0 &&
             (bss->networkName[9] & 1)) {
             for (j = 0; j < USBAP_MAX; j++) {
                 if (memcmp(bss->address, gOv004_UsbSearch->aps[j].mac, USBAP_MAC_LENGTH) == 0) {

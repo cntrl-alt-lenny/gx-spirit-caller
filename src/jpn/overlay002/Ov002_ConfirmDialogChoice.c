@@ -1,10 +1,7 @@
 #include "../game/ov002_dialog.h"
 #include "../game/ov002_list.h"
+#include "../game/ov002_list_actions.h"
 
-extern int Ov002_GetListSelectionLimit(void);
-extern void Ov002_SetChosenListIndex(int index);
-extern void Ov002_SetListSelectionOrder(int index, int order);
-extern void Ov002_RequestDialogClose(Ov002Dialog *dialog);
 extern int Ov002_GetDisplayedListCardId(Ov002Dialog *dialog, int index);
 
 void Ov002_ConfirmDialogChoice(Ov002Dialog *dialog) {

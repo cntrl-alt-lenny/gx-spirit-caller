@@ -1,11 +1,9 @@
+#include "../game/sound_capture.h"
 #include "../game/library_objects.h"
 
-struct StreamChannel {
-    int buffer;
-    int volumeOffset;
-};
+extern SndStreamChannel gNNS_SndStrmChannels[16];
+
 extern void *gSndStrmBufferPointers[];
-extern struct StreamChannel gNNS_SndStrmChannels[];
 extern int _u32_div_f(int a, int b);
 
 void StrmCallback(SndStrm *strm, int status) {

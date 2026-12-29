@@ -1,6 +1,9 @@
 #ifndef OV004_WARP_H
 #define OV004_WARP_H
 
+#include "game/ov004_wifi_scene.h"
+#include "game/gs_sockets.h"
+#include "game/socket_start.h"
 #include <runtime/string.h>
 
 /* NEC's WARPSTAR client (one-button wireless set-up), the second Thumb client of
@@ -105,7 +108,7 @@ typedef struct {
     u16 type;
     u16 length;
     u8 pad4[2];
-    u8 message[1];
+    u8 message[0x800 - 6]; /* Ov004_RunWarpSetup receives up to 0x800 bytes including the header. */
 } WarpPacket;
 
 typedef SocketAddress WarpSockaddr;
@@ -159,7 +162,6 @@ extern WarpReceived gOv004_WarpReceived;            /* what the access point sen
 extern void Ov004_ReportWarpStatus(void);
 extern int Ov004_GetWarpSettings(WarpSettings *out);
 extern int Ov004_GetWarpStatus(WarpStatus *out);
-extern int Ov004_StopWarpClient(void);
 extern int Ov004_StartWarpClient(int priority, int count, void (*report)(WarpStatus *status),
                                  void *(*alloc)(int size), void (*release)(void *p), int stackSize);
 extern int Ov004_FormatWarpMac(char *out, const WarpMac *mac);
@@ -265,18 +267,17 @@ extern int Runtime_GetStringLength(const char *s);                              
 
 /* The sockets. */
 extern unsigned int SOCL_GetHostID(void);                                         /* our address */
-extern void SOC_U32to4U8(u32 address, u8 *dst);                        /* as four bytes */
-extern int SOC_CloseSocket(int socket);                                   /* closes */
+/* SOC_U32to4U8  as four bytes */
+/* SOC_CloseSocket  closes */
 struct SocketAddress;
 extern int SOC_RecvFrom(int sock, void *buf, int size, int flags,
                         struct SocketAddress *from);       /* receives */
 struct SocketAddress;
-extern int SOC_BindSocket(int socket, struct SocketAddress *src);            /* binds */
-extern int SOC_OpenSocket(int family, int sel, int protocol);           /* opens */
+/* SOC_BindSocket  binds */
+/* SOC_OpenSocket  opens */
 struct SocketAddress;
-extern int SOC_SendTo(int sock, const void *buf, int len, int flags, struct SocketAddress *to);
-extern int SOC_CleanUpSockets(void);                                         /* ends */
+/* SOC_CleanUpSockets  ends */
 struct DwcApSocketSettings;
-extern int SOC_Startup(struct DwcApSocketSettings *settings);                     /* starts */
+/* SOC_Startup  starts */
 
 #endif

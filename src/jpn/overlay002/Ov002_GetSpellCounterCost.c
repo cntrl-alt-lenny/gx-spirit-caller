@@ -1,12 +1,13 @@
 #include "../game/ov002_effect.h"
 #include "game/ov002_effect_cards.h"
+#include "../game/ov002_costs.h"
 
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-int Ov002_GetSpellCounterCost(Ov002Effect *p)
+int Ov002_GetSpellCounterCost(Ov002Effect *effect)
 {
-    switch (p->id) {
+    switch (effect->id) {
     case HANNIBAL_NECROMANCER:
     case BREAKER_THE_MAGICAL_WARRIOR:
         return 1;
@@ -19,7 +20,7 @@ int Ov002_GetSpellCounterCost(Ov002Effect *p)
     case ROYAL_MAGICAL_LIBRARY:
     case 0x1695:
         return 3;
-    case 0x162d:
+    case MEGA_TON_MAGICAL_CANNON:
         return 10;
     }
     return 0;

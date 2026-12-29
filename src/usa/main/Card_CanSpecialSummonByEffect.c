@@ -1,49 +1,50 @@
-extern int Card_IsSpirit(int id);
-extern int Card_GetSpecialSummonOnlyKind(int a);
+#include "game/ov002_effect_cards.h"
+#include "../game/card_rules.h"
+#include "../game/card_tests.h"
 
 int Card_CanSpecialSummonByEffect(int a) {
     int result;
     if (Card_IsSpirit(a)) return 0;
     switch (a) {
-    case 0x157d:
+    case MASTER_OF_DRAGON_SOLDIER:
     case 0x157e:
-    case 0x15fc:
-    case 0x16ec:
+    case DARK_PALADIN:
+    case VICTORY_DRAGON:
     case 0x1725:
     case 0x1729:
-    case 0x1771:
+    case SKULL_DESCOVERY_KNIGHT:
     case 0x17bc:
-    case 0x18ab:
+    case ANCIENT_GEAR_GOLEM:
     case 0x18ac:
-    case 0x18c8:
-    case 0x18c9:
+    case ELEMENTAL_HERO_FLAME_WINGMAN:
+    case ELEMENTAL_HERO_THUNDER_GIANT:
     case 0x18e0:
-    case 0x1905:
+    case DARK_DREADROUTE:
     case 0x1938:
     case 0x193b:
-    case 0x1943:
-    case 0x1956:
-    case 0x1957:
-    case 0x1958:
-    case 0x1981:
+    case ELEMENTAL_HERO_SHINING_FLARE_WINGMAN:
+    case ELEMENTAL_HERO_RAMPART_BLASTER:
+    case ELEMENTAL_HERO_TEMPEST:
+    case ELEMENTAL_HERO_WILDEDGE:
+    case ELEMENTAL_HERO_MADBALLMAN:
     case 0x1985:
     case 0x1986:
-    case 0x1987:
+    case ELEMENTAL_HERO_STEAM_HEALER:
     case 0x19a8:
-    case 0x19a9:
+    case CYBER_LASER_DRAGON:
     case 0x19cd:
     case 0x19ce:
-    case 0x19ef:
+    case ELEMENTAL_HERO_ERIKSHIELER:
     case 0x19f3:
     case 0x19f4:
     case 0x19ff:
     case 0x1a00:
     case 0x1a01:
     case 0x1a40:
-    case 0x1a4e:
+    case CHIMERATECH_OVERDRAGON:
     case 0x1a58:
     case 0x1a62:
-    case 0x1ab1:
+    case CYBERDARK_DRAGON:
     case 0x1ae1:
     case 0x1ae8:
     case 0x1b1a:

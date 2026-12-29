@@ -1,11 +1,11 @@
+#include "../game/dwc_ap.h"
+#include "../game/dwc_ap_scan.h"
+#include "../game/gs_sockets.h"
 #include "../game/dwc_session.h"
 
 /* DwcAp_ApplyDnsServers: hand the two DNS servers of the selected connection entry (0xc8 and 0xcc) to
  * SOC_SetResolverAddresses, which sets them. Not if the entry's own IP address, at 0xc0, starts with a byte
  * other than zero, or if the first server is all zero. The entries are 0x100 bytes apart. */
-extern unsigned int DwcAp_NormaliseNetworkKind(unsigned int x);
-extern unsigned int DwcAp_ReadIpv4Address(const unsigned char *p);
-extern int SOC_SetResolverAddresses(unsigned int *pa, unsigned int *pb);
 
 void DwcAp_ApplyDnsServers(DwcApWork *work) {
     DwcSettingsPage *page;

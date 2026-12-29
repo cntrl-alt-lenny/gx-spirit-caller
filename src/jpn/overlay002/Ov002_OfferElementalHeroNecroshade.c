@@ -1,13 +1,11 @@
 #include "../game/ov002_summon.h"
+#include "../game/ov002_prompt.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_summon_materials.h"
+#include "../game/ov002_summon_rules.h"
 
 enum { NORMAL_SUMMON_MASK = 0x10, SET_MONSTER_MASK = 0x40 };
-
-extern int Ov002_GetNormalSummonOrSetMaskByMode(int player, int copy, int mode, int option);
-extern int Ov002_AskYesNoAboutCard(int question, int copy);
-extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
-extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
-extern int Ov002_ChooseSummonTributes(void);
 
 int Ov002_OfferElementalHeroNecroshade(void) {
     int actionMask;

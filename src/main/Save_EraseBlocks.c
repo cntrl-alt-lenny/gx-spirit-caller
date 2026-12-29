@@ -2,8 +2,6 @@
 #include <nitro/os_lock.h>
 
 
-extern void ErrorScreen_HaltOnWrite(void);
-
 int Save_EraseBlocks(void) {
     int lock;
     int header;

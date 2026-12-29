@@ -1,14 +1,9 @@
 #include "game/ov002_turn.h"
 #include "game/ov002_battle.h"
-
-extern unsigned int Ov002_Random(unsigned int upperBound);
-extern void Ov002_QueueCommand(unsigned short command, unsigned short a, unsigned short b,
-        unsigned short c);
-extern void Ov002_DiscardHandCard(int player, int handIndex, int opposing);
-extern void Ov002_SendHandCardToGrave(int player, void *card, int flags);
-extern void Ov002_QueueShowTargetCopy(int player, int area, int copy);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
+#include "game/ov002_display_commands.h"
+#include "game/ov002_events.h"
+#include "game/ov002_piles.h"
+#include "game/ov002_queue.h"
 
 /* Takes up to `count` random cards from the hand, one a call, until the hand is empty. replyValues[1]
  * counts the ones still to go, replyValues[0] keeps the last copy. Returns 1 when done. */

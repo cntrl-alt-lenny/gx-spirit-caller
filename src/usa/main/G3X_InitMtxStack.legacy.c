@@ -1,7 +1,6 @@
-typedef unsigned int u32;
+#include "../game/display_load.h"
 
-extern int G3X_GetMtxStackLevelPJ(int *level);
-extern int G3X_GetMtxStackLevelPV(int *level);
+typedef unsigned int u32;
 
 void G3X_InitMtxStack(void) {
     int a;

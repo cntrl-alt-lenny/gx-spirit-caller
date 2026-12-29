@@ -1,23 +1,23 @@
+#include "../game/save.h"
 #include "../game/ov002_view.h"
-#include "game/ov002_banner.h"
+#include "../game/ov002_banner.h"
 #include <nitro/g2.h>
+#include "../game/scene2d.h"
 
 typedef unsigned int u32;
 typedef unsigned short u16;
 struct Mtx22 { int _[4]; };
 extern void MTX_SetScale22_(int *matrix, int a, int b);
-extern void G2x_SetPlaneBrightness(volatile u16 *, int, int);
 extern void G2x_SetBGyAffine_(u32, const struct Mtx22 *, int, int, int, int);
 extern void Ov002_PhaseDisplayStub(void *unused0, int unused1);
 extern char gOv002_SubBg3Transform[];
 extern Ov002BoardView gOv002_BoardView;
-extern struct { int f0; u32 :3; u32 mode:2; u32 :27; } gSave;
 
 void Ov002_UpdatePhaseBanner(Ov002Banner *banner) {
     struct Mtx22 m;
     int mode, x, y;
 
-    mode = (int)gSave.mode;
+    mode = (int)gSave.duelLayout;
     x = mode % 2 ? -12 : 12;
     y = mode / 2 ? 72 : 88;
     if (banner->step < 16) {

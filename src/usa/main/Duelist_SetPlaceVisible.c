@@ -1,6 +1,7 @@
 /* Record the mail reward for the person shared by this duelist's variants. */
+#include "../game/duelist.h"
+#include "../game/system_calls.h"
 #include "../game/system_work.h"
-extern int Duelist_GetPerson(int duelist);
 
 void Duelist_SetPlaceVisible(int duelist, int value) {
     SavedSystem *system = GetSystemWork();

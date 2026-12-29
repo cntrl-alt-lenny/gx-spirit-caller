@@ -1,15 +1,11 @@
 #include "game/ov002_choice_ids.h"
 #include "game/ov002_chain.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_piles.h"
+#include "game/ov002_prompt.h"
+#include "game/ov002_request.h"
+#include "game/ov002_target_monster.h"
 
-extern void Ov002_ShowPrompt(int player,int text);
-extern int Ov002_DestroySlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_DrawCards(int player, int count);
-extern int Ov002_FitsSlotDestroyOpposingMonsters(Ov002Effect *effect, int player, int slot);
-extern int Ov002_CountSlotsWhere(Ov002Effect *effect, Ov002SlotTest test);
-extern void Ov002_StartSlotSelection(int player,int selectionCard,int filter);
-extern int Ov002_IsTargetPicked(void);
-extern void Ov002_RequestDiscard(int player,int count,int monstersOnly,int opposingEffect);
-extern void Ov002_RequestDieRoll(int player, int slot);
 int Ov002_ResolveDangerousMachineTYPE6(Ov002Effect *self) {
  switch(EFFECTS.resolveResult) {
  case 0x80:

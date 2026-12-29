@@ -1,73 +1,7 @@
 #include "game/ov002_tables.h"
-/* Cast entries read the player as unsigned or ignore three trailing parameters. */
-extern int Ov002_StandbyDimensionhole(int);
-extern int Ov002_StandbyCard6658(int);
-extern int Ov002_StandbyCard4920(int);
-extern int Ov002_StandbyCard5200(int, int, int, int);
-extern int Ov002_StandbyDancingFairy(int, int, int, int);
-extern int Ov002_StandbyCard5204(int, int, int, int);
-extern int Ov002_StandbyMarieTheFallenOne(int);
-extern int Ov002_StandbyLifeAbsorbingMachine(int, int, int, int);
-extern int Ov002_StandbyWhiteMagicianPikeru(int, int, int, int);
-extern int Ov002_StandbyCard6605(int, int, int, int);
-extern int Ov002_StandbyBowganian(int, int, int, int);
-extern int Ov002_StandbyGraverobbersRetribution(int);
-extern int Ov002_StandbyMaskOfDispel(int, int, int, int);
-extern int Ov002_StandbyMaskOfTheAccursed(int, int, int, int);
-extern int Ov002_StandbyNightmareWheel(int, int, int, int);
-extern int Ov002_StandbyOminousFortunetelling(int, int, int, int);
-extern int Ov002_StandbyEbonMagicianCurran(int, int, int, int);
-extern int Ov002_StandbyCard6606(int, int, int, int);
-extern int Ov002_StandbyCard5886(int, int, int, int);
-extern int Ov002_StandbyCard6392(int, int, int, int);
-extern int Ov002_StandbyCard4586(int, int, int, int);
-extern int Ov002_StandbyCard5518(int, int, int, int);
-extern int Ov002_StandbyCard4423(int, int, int, int);
-extern int Ov002_StandbyBlindDestruction(int, int, int, int);
-extern int Ov002_StandbyNeedleWall(int, int, int, int);
-extern int Ov002_StandbyDangerousMachineTYPE6(int, int, int, int);
-extern int Ov002_StandbyMucusYolk(int);
-extern int Ov002_StandbyCard5453(int, int, int, int);
-extern int Ov002_StandbyExodiaNecross(int, int, int, int);
-extern int Ov002_StandbyMirageOfNightmare(int);
-extern int Ov002_StandbyCard5952(int, int, int, int);
-extern int Ov002_StandbyCard5646(int, int, int, int);
-extern int Ov002_TriggerStandbyLevelUpEffects(unsigned int);
-extern int Ov002_StandbyJigenBakudan(int, int, int, int);
-extern int Ov002_StandbyClockTowerPrison(int);
-extern int Ov002_StandbyCard4559(int, int, int, int);
-extern int Ov002_StandbyBurningLand(int);
-extern int Ov002_StandbyLavaGolem(int, int, int, int);
-extern int Ov002_StandbyCard4976(int);
-extern int Ov002_StandbyCard6757(int);
-extern int Ov002_StandbyBlastSphere(int);
-extern int Ov002_StandbyAdhesiveExplosive(int);
-extern int Ov002_StandbyMinorGoblinOfficial(int);
-extern int Ov002_StandbyCard6608(int);
-extern int Ov002_StandbySnatchSteal(int);
-extern int Ov002_StandbyCard6263(int);
-extern int Ov002_StandbyTheEyeOfTruth(int);
-extern int Ov002_StandbyCard6755(int);
-extern int Ov002_StandbyFallingDown(int);
-extern int Ov002_StandbyFutureFusion(int);
-extern int Ov002_StandbyCard5483(int, int, int, int);
-extern int Ov002_StandbyVampireLord(int, int, int, int);
-extern int Ov002_StandbySacredPhoenixOfNephthys(int, int, int, int);
-extern int Ov002_StandbyDestinyHeroCaptainTenacious(int, int, int, int);
-extern int Ov002_StandbyDestinyHeroFearMonger(int, int, int, int);
-extern int Ov002_StandbyCard6754(int, int, int, int);
-extern int Ov002_StandbyCard6110(int, int, int, int);
-extern int Ov002_StandbyRevivalJam(int, int, int, int);
-extern int Ov002_StandbyCard6287TurnPlayer(int, int, int, int);
-extern int Ov002_StandbyCard6287Opponent(int);
-extern int Ov002_StandbyJamBreedingMachine(int, int, int, int);
-extern int Ov002_StandbyWeaponChange(int, int, int, int);
-extern int Ov002_StandbyCard5776(int);
-extern int Ov002_StandbyInspection(int);
-extern int Ov002_StandbyRecycle(int, int, int, int);
-extern int Ov002_StandbyCard5253(int);
-extern int Ov002_StandbySenriEye(int, int, int, int);
+#include "game/ov002_events.h"
 
+/* Cast entries read the player as unsigned or ignore three trailing parameters. */
 
 const Ov002PlayerStep gOv002_StandbyPhaseSteps[] = {
     Ov002_StandbyDimensionhole,

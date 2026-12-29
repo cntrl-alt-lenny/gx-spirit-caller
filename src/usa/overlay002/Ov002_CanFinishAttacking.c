@@ -1,17 +1,10 @@
 #include "../game/ov002_turn.h"
 #include "../game/ov002_effects.h"
 #include "game/card_ids.h"
-
-extern int Ov002_CanStillEnterBattlePhase(int player);
-extern int Ov002_IsBattlePhaseSkipped(int player);
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_GetSlotEffectValue(int player, int slot, int effectId);
-extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_HasAttackOption(int player, int slot, int mode);
-extern int Ov002_CanAttack(int player, int slot, int mode);
-extern int Ov002_CanAttackMonster(int player, int slot, int targetPlayer, int targetSlot,
-        int checkRestrictions);
+#include "../game/ov002_attack.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_slot_stats.h"
 
 /* 0 while a card still forces one of the player's monsters to attack, 1 otherwise. */
 int Ov002_CanFinishAttacking(int player) {

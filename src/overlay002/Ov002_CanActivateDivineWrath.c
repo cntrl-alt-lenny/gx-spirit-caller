@@ -1,9 +1,9 @@
 #include "game/ov002_chain.h"
+#include "game/card_text.h"
+#include "game/ov002_activation.h"
 
 extern int IsValue12D3Or147E(int card);
-extern int Card_IsMonster(int id);
 extern int Card_IsEffectMonster(int id);
-extern int Ov002_CanActivateWithDiscardCost(Ov002Effect *effect, Ov002Effect *unusedContext);
 
 /* Answers an effect from a monster slot, or that of an Effect Monster anywhere but in the Deck, if
  * the discard can be paid. The cards 0x12d3 and 0x147e cannot be answered. */

@@ -1,6 +1,5 @@
+#include "../game/duelist.h"
 #include "../game/system_work.h"
-
-extern DuelistState *Duelist_GetState(int duelist);
 
 int ReferenceRoom_IsOpen(void) {
     DuelistState *duelist;

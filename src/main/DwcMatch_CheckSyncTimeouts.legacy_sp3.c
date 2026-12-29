@@ -1,8 +1,7 @@
+#include "game/dwc_status.h"
 #include <nitro/os_time.h>
 
 #include "game/dwc_match.h"
-
-extern int Dwc_GetSessionState(void);
 
 /* Times out the sync states that finish a match. Returns 0 when the matching has failed. */
 int DwcMatch_CheckSyncTimeouts(void) {

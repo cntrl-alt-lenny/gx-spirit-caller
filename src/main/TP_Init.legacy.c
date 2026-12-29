@@ -1,3 +1,4 @@
+#include "game/pxi_callbacks.h"
 #include <nitro/pxi.h>
 
 #include "game/touch_panel.h"
@@ -21,8 +22,6 @@ typedef struct {
 
 extern unsigned short gTpInitialized;
 extern TouchInput gTpWork;
-extern void PXI_SetFifoRecvCallback(int slot, void (*value)(int, unsigned int, int));
-extern void TPi_TpCallback(int unused, unsigned int value, int error);
 
 /* Wait until the other processor can handle touch requests before installing our callback. */
 void TP_Init(void) {

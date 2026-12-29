@@ -3,7 +3,7 @@
 
 #include "../game/dwc_match.h"
 
-extern int DWCi_Acc_IsAuthentic(void *userData);
+extern int DWCi_Acc_IsAuthentic(const void *userData);
 extern void DWCi_Acc_SetGsProfileId(void *friendData, int profileId);
 
 /* The friend record to hand to others: the temporary login id while there is no account yet, else

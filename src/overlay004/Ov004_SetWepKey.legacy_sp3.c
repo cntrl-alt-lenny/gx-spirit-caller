@@ -1,3 +1,4 @@
+#include "game/ov004_profile.h"
 #include "ov004_wifi.h"
 
 void Ov004_SetWepKey(const void *text) {

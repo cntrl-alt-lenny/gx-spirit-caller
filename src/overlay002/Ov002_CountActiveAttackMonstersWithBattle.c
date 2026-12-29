@@ -1,8 +1,7 @@
 #include "game/ov002_battle.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_slot_stats.h"
 
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_GetBattleCardIdBeforeAliases(Ov002Slot *p);
-extern int Ov002_IsBattleCardEffectEnabled(Ov002BattleCard *card);
 extern Ov002Slot gOv002_SavedBattleSlots[];
 extern Ov002Slot gOv002_SavedTargetSlot;
 

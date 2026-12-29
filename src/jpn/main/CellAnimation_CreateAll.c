@@ -1,7 +1,6 @@
+#include "../game/cell_animation.h"
 #include "../game/sprite_list.h"
 #include <nnsys/g2d.h>
-
-extern CellAnimation *CellAnimation_Alloc(int count);
 
 void CellAnimation_CreateAll(AnimationBank *animations, CellBank *cells, CellAnimation **sprites) {
     int i;

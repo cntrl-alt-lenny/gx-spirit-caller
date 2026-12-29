@@ -1,7 +1,6 @@
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_battle.h"
-
-extern int Ov002_CanActivateMonsterToGraveByBattle(Ov002Effect *effect, Ov002Effect *unusedContext);
+#include "game/ov002_activation.h"
 
 /* The other player must hold a card. Without the face-down target mark that
  * Ov002_CommandAttackMonster puts on the player, BATTLE.revealedId must also be set. */

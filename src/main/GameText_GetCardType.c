@@ -1,5 +1,6 @@
+#include "game/card_text.h"
+
 extern char gEmptyText[];
-extern char *GameText_Get(int id);
 
 char *GameText_GetCardType(int id) {
     if (id == 0) {

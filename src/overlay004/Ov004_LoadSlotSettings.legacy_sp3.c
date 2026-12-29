@@ -1,3 +1,4 @@
+#include "game/display_load.h"
 #include "ov004_wifi.h"
 #include "ov004_setup_tables.h"
 
@@ -10,10 +11,6 @@ extern char gOv004_PathYbObjKbNcl3[];            /* "char/ybObjKb.ncl.l" */
 extern char gOv004_PathJbBgStep2Ncg[];            /* "char/jbBgStep2.ncg.l" */
 extern char gOv004_PathJbBgStep21Ncg[];            /* "char/jbBgStep21.ncg.l" */
 extern char gOv004_PathJb3ListNsc[];            /* "char/jb3List.nsc.l" */
-
-/* Upload to the bottom display: characters of the fourth background, and its
- * screen. */
-extern void GX_LoadBG3Char(const void *src, unsigned int offset, u32 size);
 
 static inline void *LoadFile(const char *path) {
     const char *name = Ov004_GetLanguagePath(path);

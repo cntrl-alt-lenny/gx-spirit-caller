@@ -1,6 +1,5 @@
+#include "game/wm_operations.h"
 #include "game/wm_sharing.h"
-
-extern void *WmGetSharedDataAddress(WmDataSharing *grid, int mask, unsigned char *data, int bits);
 
 void *WM_GetSharedDataAddress(WmDataSharing *g, WmSharedSet *e, int bits) {
     unsigned short mask = e->receivedAids;

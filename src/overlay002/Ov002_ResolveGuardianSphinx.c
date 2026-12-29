@@ -1,6 +1,5 @@
 #include "game/ov002_chain.h"
-
-extern int Ov002_ReturnSlotsToHand(Ov002Effect *effect, int mask);
+#include "game/ov002_leave_field.h"
 
 /* Returns all monsters of the other player to the hand. */
 int Ov002_ResolveGuardianSphinx(Ov002Effect *effect) {

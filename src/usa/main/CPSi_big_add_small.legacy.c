@@ -1,3 +1,5 @@
+#include "../game/cps_numbers.h"
+
 void CPSi_big_add_small(unsigned short *out, unsigned short *in, unsigned int carry, int count) {
     int i = 0;
 

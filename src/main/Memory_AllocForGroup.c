@@ -1,3 +1,4 @@
+#include "game/heap_ops.h"
 #include "game/memory.h"
 
 /* Allocates `size` bytes of the main heap for a group, with interrupts off, and counts the block in
@@ -6,9 +7,6 @@
 #include <nitro/os_irq.h>
 #include <nnsys/fnd_heap.h>
 
-/* Set the group for following allocations. */
-struct FndHeapHead;
-extern u16 Heap_SetAllocationGroup(struct FndHeapHead *heap, u16 group);
 extern void func_020067f8(void);        /* called on allocation failure */
 
 void *Memory_AllocForGroup(int size, int alignment, int group) {

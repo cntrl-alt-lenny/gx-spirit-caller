@@ -1,18 +1,9 @@
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_battle.h"
-
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern void Ov002_QueueSetDuelFlag(int bit, int val);
-extern int Ov002_TryChangePosition(Ov002Effect *effect, int player, int slot, int toggleFace,
-        int minFlipKind);
-extern int Ov002_PassesAttackRestrictions(int player, int slot, int declaring);
-/* Nonzero if the monster may attack directly with the opponent's field as it is. */
-extern int Ov002_CanAttackDirectlyWithoutBlockers(int player, int slot);
-/* Nonzero if an effect lets the monster attack directly. */
-extern int Ov002_GetDirectAttackEffectMode(int player, int slot, int includeOwn);
-extern int Ov002_CanAttackMonster(int player, int slot, int targetPlayer, int targetSlot,
-        int checkRestrictions);
-extern void Ov002_RequestDamageStep(u32 markAttackUsed);
+#include "game/ov002_attack.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_request.h"
+#include "game/ov002_summon.h"
 
 /* Ends the attack of target 0. Then target 1, another monster, attacks in its place if it still
  * can. */

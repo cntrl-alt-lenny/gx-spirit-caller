@@ -1,9 +1,5 @@
+#include "game/gs_encoding.h"
 #include "game/buddy_service.h"
-
-/* A random generator of its own: set the seed, and get a number from `lower` to below `upper`. */
-extern void Gs_SetRandomSeed(int seed);
-extern int Gs_GetRandomInRange(int lower, int upper);
-extern void Gs_EncodeBase64Variant(char *src, signed char *dst, int size, int variant);
 
 extern char gGpiNewUserTag[];    /* \newuser\ */
 extern char gGpiNewUserEmailKey[];    /* \email\ */

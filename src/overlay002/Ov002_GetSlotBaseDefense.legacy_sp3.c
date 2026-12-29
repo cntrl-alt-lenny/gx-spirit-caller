@@ -1,12 +1,8 @@
-/* Ov002_GetSlotBaseDefense: twin of `_021c848c` — same callee, reads
- * baseDefense. sp3.
- */
 #include "game/ov002_core.h"
+#include "game/ov002_slot_stats.h"
 
-extern void Ov002_ComputeBaseCardStats(int side, int slot, Ov002CardStats *out);
-
-int Ov002_GetSlotBaseDefense(int a, int b) {
+int Ov002_GetSlotBaseDefense(int player, int slot) {
     Ov002CardStats stats;
-    Ov002_ComputeBaseCardStats(a, b, &stats);
+    Ov002_ComputeBaseCardStats(player, slot, &stats);
     return stats.baseDefense;
 }

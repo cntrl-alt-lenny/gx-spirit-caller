@@ -1,17 +1,18 @@
 #include "game/ov002_areas.h"
 #include "game/ov002_command_ids.h"
+#include "game/ov002_costs.h"
+#include "game/ov002_events.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_queue_moves.h"
+#include "game/ov002_slot_stats.h"
 
 #include "game/ov002_duel.h"
 
 struct Out { unsigned a:9; unsigned c:1; unsigned d:4; unsigned e:1; unsigned f:1; unsigned g:1; unsigned h:1; unsigned rest:14; };
 
-extern int Ov002_FindFreeSpellZone(int self);
 extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetIcon(int id);
-extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
-extern void Ov002_PayChainEnergyCost(int player);
-extern void Ov002_QueueCommand(u16 command, u16 b, u16 c, u16 d);
-extern void Ov002_RecordEvent(int event, u32 details);
 int Ov002_QueuePlaceSpellOrTrap(int player, int idx, int flag) {
  union { struct Out fields; u32 value; } out;
  Ov002Player *p;

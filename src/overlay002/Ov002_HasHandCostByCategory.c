@@ -1,9 +1,11 @@
+#include "game/card_ids.h"
 #include "game/ov002_areas.h"
 #include "game/ov002_duel.h"
+#include "game/card_text.h"
+#include "game/ov002_costs.h"
+#include "game/ov002_slot_effects.h"
 
 extern unsigned int Card_GetType(int id);
-extern int Card_IsMonster(int id);
-extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
 int Ov002_HasHandCostByCategory(int player, int remaining, int excluded, int kind) {
     u32 i = 0;
     if (i < gOv002_Duel.players[player & 1].handCount) {
@@ -26,7 +28,7 @@ int Ov002_HasHandCostByCategory(int player, int remaining, int excluded, int kin
             if (Card_IsMonster(id) == 0) allowed = 0;
             break;
         }
-        if (Ov002_SlotHasEffectValue(player, PLAYER_EFFECTS, 0x12a1, entry->index * 2 +
+        if (Ov002_SlotHasEffectValue(player, PLAYER_EFFECTS, PARASITE_PARACIDE, entry->index * 2 +
                 entry->player) != 0) allowed = 0;
         if (allowed) remaining--;
         i++;

@@ -1,4 +1,4 @@
-#include "game/ov002_banner.h"
+#include "../game/ov002_banner.h"
 #include "../game/scene2d.h"
 
 extern char gOv002_DuelBannerBgPath[];

@@ -1,6 +1,6 @@
 #include "../../game/script_commands.h"
 
-extern unsigned char gDuelEffectSubDetailUnload[];
+#include "../../game/script_fragments.h"
 
 u32 gDuelEffectSubDetailMoveAndFade[17] = {
     SC_COPY(48, 36),

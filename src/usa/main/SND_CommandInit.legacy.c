@@ -1,22 +1,9 @@
-#include <nitro/snd.h>
+#include "../game/pxi_callbacks.h"
+#include "../game/sound_commands.h"
 
 #define SND_SET_SHARED_WORK 0x1d
 
 #include "../game/sound_shared_work.h"
-
-extern void InitPXI(void);
-extern void SND_PushCommand(SndCommand *command);
-extern int SND_AllocCommand(int a);
-extern SndCommand gSndCommandPool[];
-extern SndCommand *gSndFreeCommands;
-extern int gSndFinishedCommandTag, gSndPendingCommandHead, gSndCommandListTail,
-    gSNDi_ReplyReadIndex, gSndSentListWriteIndex, gSndWaitingCommandListCount,
-    gSndCurrentCommandTag;
-extern void *gSndFreeCommandTail;
-extern unsigned char data_021a7940[];
-extern unsigned char gSndCommandPool_Last[];
-extern SoundSharedWork gSndSharedWorkBuffer;
-extern SoundSharedWork *gSndSharedWork;
 
 void SND_CommandInit(void) {
     int i;
@@ -29,9 +16,8 @@ void SND_CommandInit(void) {
         command->next = &gSndCommandPool[i + 1];
         command++;
     }
-    /* The pool has a separate symbol at byte 0x1000. Link 255 ends the free list. */
-    ((SndCommand *)(data_021a7940 + (255 * sizeof(SndCommand) - 0x1000)))->next = 0;
-    gSndFreeCommandTail = gSndCommandPool_Last;
+    gSndCommandPool[255].next = 0;
+    gSndFreeCommandTail = &gSndCommandPool[255];
     gSndPendingCommandHead = 0;
     gSndCommandListTail = 0;
     gSndWaitingCommandListCount = 0;

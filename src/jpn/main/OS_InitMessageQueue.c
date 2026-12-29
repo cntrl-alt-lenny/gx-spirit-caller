@@ -1,19 +1,16 @@
 /* The volatile access preserves a second read of the queue. */
-struct V92614 {
-    volatile int f0, f4, f8, f12;
-    void *volatile f16;
-    volatile int f20, f24, f28;
-};
+#include <nitro/os_sync.h>
+#include "../game/message_queues.h"
 
 void OS_InitMessageQueue(void *storage, void *messages, int capacity) {
-    struct V92614 *queue = storage;
+    volatile OSMessageQueue *queue = storage;
 
-    queue->f4 = 0;
-    queue->f0 = queue->f4;
-    queue->f12 = 0;
-    queue->f8 = queue->f12;
-    queue->f16 = messages;
-    queue->f20 = capacity;
-    queue->f24 = 0;
-    queue->f28 = 0;
+    queue->sendQueue.tail = 0;
+    queue->sendQueue.head = queue->sendQueue.tail;
+    queue->recvQueue.tail = 0;
+    queue->recvQueue.head = queue->recvQueue.tail;
+    queue->slots = messages;
+    queue->capacity = capacity;
+    queue->first = 0;
+    queue->used = 0;
 }

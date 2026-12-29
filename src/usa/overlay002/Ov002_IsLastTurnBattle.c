@@ -1,4 +1,5 @@
 #include "../game/ov002_duel.h"
+#include "../game/ov002_battle.h"
 
 #define LAST_TURN_BATTLE 6
 

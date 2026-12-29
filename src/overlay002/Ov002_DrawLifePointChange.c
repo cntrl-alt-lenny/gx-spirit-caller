@@ -1,3 +1,4 @@
+#include "game/ov002_duel_info.h"
 #include "game/ov002_oam.h"
 #include "game/angle_tables.h"
 
@@ -5,7 +6,6 @@
 #include <nitro/g2.h>
 #include <nnsys/g2d.h>
 
-extern int gOv002_DuelInfo[];
 extern int rand(void);
 extern void MTX_SetScale22_(int *matrix, int a, int b);
 
@@ -18,7 +18,7 @@ void Ov002_DrawLifePointChange(Ov002StatusPanel *self, int side) {
     if (self->changeTimer == 0 || self->changeMode == LIFE_SET_TOTAL || self->change[side] == 0) {
         return;
     }
-    x = side == (gOv002_DuelInfo[1] ^ 1) ? 0xc0 : 0x40;
+    x = side == (gOv002_DuelInfo.localPlayer ^ 1) ? 0xc0 : 0x40;
     y = self->changeMode == LIFE_BATTLE ? 0x50 : 0x30;
     scale = 0;
     wave = 0;

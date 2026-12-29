@@ -4,14 +4,9 @@
  * 0 (returns 1 with no call) and state 11 (calls DwcAp_RecordError(0) and
  * returns -1). Style B epilogue with a pure-padding sub sp,#4 (no r3
  * spill, no real local) => legacy_sp3 routing. */
+#include "game/dwc_ap.h"
+#include "game/wireless_scan.h"
 #include <nitro/wcm.h>
-
-extern int  WCM_Finish(void);
-extern int WCM_CleanupAsync(void);
-extern int WCM_EndSearchAsync(void);
-extern int WCM_DisconnectAsync(void);
-extern int WCM_TerminateAsync(void);
-extern void DwcAp_RecordError(int a);
 
 int DwcAp_StepWirelessShutdown(void) {
     int v = WCM_GetPhase();

@@ -1,6 +1,5 @@
 #include "../game/ov002_field.h"
-
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
+#include "../game/ov002_list_actions.h"
 
 /* Lists the top five cards of the Deck, or all of a smaller Deck. */
 void Ov002_ListCardsForBigEye(int player, int unusedCard, int unusedFilter) {

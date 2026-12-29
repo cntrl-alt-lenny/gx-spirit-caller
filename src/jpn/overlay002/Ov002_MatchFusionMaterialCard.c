@@ -3,7 +3,6 @@
 enum { TYPE_MACHINE = 7, LAST_MONSTER_TYPE = 0x14 };
 
 extern int gOv002_FusionMaterials[]; /* FUSION.materialCodes */
-extern int Ov002_CardMatchesFusionRequirement(int requirement, int cardId);
 extern int Card_IsFusionSubstitute(int card);
 
 /* With use set, consume a unique match or count an ambiguous one.

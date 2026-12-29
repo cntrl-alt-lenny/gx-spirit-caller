@@ -1,15 +1,7 @@
+#include "game/socket_service.h"
+#include "game/thread_ops.h"
 #include "game/sockets.h"
 
-typedef struct {
-    unsigned char pad00[0x1c];
-    void *receiveBuffer;
-} CpsSettings;
-
-extern unsigned int gSoclSavedIpAddress;
-extern CpsSettings gSOCLi_CpsSettings;
-extern int SOCL_CalmDown(void);
-extern void OS_Sleep(unsigned int delay);
-extern int SOCLi_CleanupCommandPacketQueue(void);
 extern void CPS_Cleanup(void);
 extern void CPS_SetScavengerCallback(void *p);
 

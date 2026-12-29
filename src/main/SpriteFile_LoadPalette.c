@@ -1,7 +1,7 @@
+#include "game/cell_animation.h"
 #include "game/sprite_list.h"
 
 struct G2dBinaryFile;
-extern int NNS_G2dGetUnpackedPaletteData(struct G2dBinaryFile *container, void **out);
 
 void *SpriteFile_LoadPalette(void **colours, char *path) {
     void *file = SpriteFile_Load(path);

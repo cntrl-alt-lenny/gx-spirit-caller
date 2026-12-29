@@ -1,3 +1,4 @@
+#include "game/save.h"
 #include "game/ov002_banner.h"
 #include <nitro/g2.h>
 
@@ -8,14 +9,13 @@ extern void MTX_SetScale22_(int *matrix, int a, int b);
 extern void G2x_SetBGyAffine_(u32, const struct Mtx22 *, int, int, int, int);
 extern char gOv002_SubBg2Transform[];
 extern char gOv002_SubBg3Transform[];
-extern struct { int f0; u32 :3; u32 mode:2; u32 :27; } gSave;
 
 void Ov002_UpdateNextTurnBanner(Ov002Banner *banner) {
     struct Mtx22 bg2Matrix, bg3Matrix;
     int mode, x, y;
     u32 bits;
 
-    mode = (int)gSave.mode;
+    mode = (int)gSave.duelLayout;
     x = mode % 2 ? -12 : 12;
     y = mode / 2 ? 72 : 88;
     ++banner->step;

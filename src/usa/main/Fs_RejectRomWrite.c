@@ -4,4 +4,6 @@
  *     bx  lr
  */
 
+#include "../game/file_system.h"
+
 int Fs_RejectRomWrite(void) { return 1; }

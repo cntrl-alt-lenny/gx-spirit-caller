@@ -1,9 +1,5 @@
 #include "game/ov002_banner.h"
 
-extern void Ov002_UpdatePhaseBanner(Ov002Banner *banner);
-extern void Ov002_UpdateNextTurnBanner(Ov002Banner *banner);
-extern void Ov002_UpdateDuelNotice(Ov002Banner *banner);
-
 void Ov002_UpdateDuelBanner(Ov002Banner *banner) {
     switch (banner->mode) {
     case BANNER_NEXT_TURN:

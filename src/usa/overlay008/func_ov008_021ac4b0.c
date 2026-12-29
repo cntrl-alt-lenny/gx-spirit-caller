@@ -1,9 +1,13 @@
-#include "ov008_core.h"
-extern void Ov008_DrawPackCursor(int, int);
-void Ov008_DrawListCursor(int a0) {
-    unsigned v = *(unsigned short *)(data_ov008_021b2b60 + 90);
-    int r;
-    if (v > 6) v = 6;
-    r = 240 / (int)(v << 1);
-    Ov008_DrawPackCursor(a0 * (r << 1) + r - 10, 34);
+#include "../game/ov008_core.h"
+
+/* The cursor around the pack in a column. Up to six columns share 240 pixels. */
+void Ov008_DrawListCursor(int column) {
+    u32 columns = gOv008_Shop.packCount;
+    int half;
+
+    if (columns > COLUMNS) {
+        columns = COLUMNS;
+    }
+    half = 240 / (int)(columns << 1);
+    Ov008_DrawPackCursor(column * (half << 1) + half - 10, 34);
 }

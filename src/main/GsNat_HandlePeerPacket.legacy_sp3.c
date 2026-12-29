@@ -1,6 +1,5 @@
+#include "game/nat_session.h"
 #include "game/datagrams.h"
-
-extern int Gs_GetMilliseconds(void);
 
 void GsNat_HandlePeerPacket(GsNatNegotiation *negotiation, GsNatPacket *packet,
     SocketAddress *from) {

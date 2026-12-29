@@ -1,16 +1,13 @@
 #include "../game/ov002_ai.h"
 #include "../game/ov002_list.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_fusion_recipe.h"
+#include "../game/ov002_fusion_rules.h"
+#include "../game/ov002_list_actions.h"
+#include "../game/ov002_summon_rules.h"
 
 extern int Card_GetAttack(int id);
 extern int Card_GetDefence(int id);
-extern int Ov002_PassesRevivalMarkCheck(Ov002CardWord *card);
-extern int Ov002_CountMonsters(int player);
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_CanSpecialSummon(int player);
-extern int Ov002_GetFusionMaterialCount(int fusionId);
-extern int Ov002_CheckFusionMaterialArray(int fusionId, int materialCount, Ov002CardWord *cards);
-extern int Ov002_ListCards(int player, int card, int filter);
-extern int Ov002_EffectFitsSlot(Ov002Effect *effect, int player, int slot);
 
 int Ov002_AiUsesDeFusion(Ov002Effect *effect) {
     int i;

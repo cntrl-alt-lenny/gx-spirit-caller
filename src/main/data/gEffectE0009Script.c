@@ -2,7 +2,7 @@
 #include "game/script_assets.h"
 #include "game/script_commands.h"
 
-extern unsigned char gEffectE0009MeshStopCommands[];
+#include "game/script_fragments.h"
 extern ScriptModelData gEffectModelData[];
 
 SpriteScript_020cf690 gEffectE0009Script = {

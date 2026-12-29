@@ -1,47 +1,21 @@
-#include <nitro/os_format.h>
+#include "../game/ov008_core.h"
 
-typedef struct {
-    void *task;
-    int pad04[2];
-    int y;
-    int pad10;
-    unsigned short mode : 4;
-    unsigned short enabled : 1;
-    unsigned short rest : 11;
-    unsigned short pad16;
-    unsigned int low : 14;
-    unsigned int priority : 3;
-    unsigned int high : 15;
-    unsigned int a : 8;
-    unsigned int b : 8;
-    unsigned int spare : 16;
-    int tail[2];
-} Obj;
-extern int GraphicsLoad_Init(Obj *o);
-extern int GraphicsLoad_Run(Obj *o);
-extern void *File_Load(void *name, int heap, int flags);
-extern void Memory_Free(void *p);
-typedef struct { unsigned short id; char pad[0x32]; } Entry;
-extern Entry data_ov008_021b2670[];
-typedef struct { char pad[0x34]; int mode; } State;
-extern State gSharedState;
-extern const signed char gOv008_PathSmallPackJapanese[];
-extern const signed char gOv008_PathSmallPack[];
-void Ov008_LoadSmallPackPicture(int index, int slot) {
-    Obj obj;
-    signed char name[0x20];
-    if (gSharedState.mode == 0) {
-        OS_SPrintf(name, gOv008_PathSmallPackJapanese, data_ov008_021b2670[index].id);
+/* Loads the small picture of a pack to one of the OPENING_SLOTS places. */
+void Ov008_LoadSmallPackPicture(int row, int slot) {
+    GraphicsLoadRequest load;
+    char path[32];
+
+    if (gSharedState.version == 0) {
+        OS_SPrintf(path, gOv008_PathSmallPackJapanese, gOv008_Shop.packs[row].id);
     } else {
-        OS_SPrintf(name, gOv008_PathSmallPack, data_ov008_021b2670[index].id);
+        OS_SPrintf(path, gOv008_PathSmallPack, gOv008_Shop.packs[row].id);
     }
-    GraphicsLoad_Init(&obj);
-    obj.task = File_Load(name, 4, 0);
-    obj.mode = 9;
-    obj.y = ((slot * 12) + 0x2ab) << 7;
-    obj.enabled = 1;
-    obj.priority = 7;
-    GraphicsLoad_Run(&obj);
-    Memory_Free(obj.task);
+    GraphicsLoad_Init(&load);
+    load.file = File_Load(path, 4, 0);
+    load.layer = LAYER_DB_OBJ;
+    load.tileOffset = TILES((slot * 12) + TILE_SMALL_PACKS);
+    load.useExtendedPalette = 1;
+    load.extendedSlot = 7;
+    GraphicsLoad_Run(&load);
+    Memory_Free(load.file);
 }
-

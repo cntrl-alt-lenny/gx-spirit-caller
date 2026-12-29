@@ -1,9 +1,9 @@
 #include "../game/ov002_effects.h"
 #include "game/card_ids.h"
-
-extern s32 Ov002_IsCardActiveAt(s32 player, s32 slot, s32 cardId);
-extern int Ov002_CountFaceUpCardsOf(int player, int id);
-extern int Ov002_DestroySlotByCardId(s32 player, s32 slot, s32 opposing, s32 cardId);
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_recheck.h"
+#include "../game/ov002_slot_stats.h"
 
 s32 Ov002_RecheckMysticalBeastSerket(void) {
     s32 player;

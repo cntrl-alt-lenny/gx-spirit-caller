@@ -1,7 +1,5 @@
 #include "ov004_wifi.h"
 
-extern u16 gOv004_AccessPointScroll;
-
 void Ov004_SlideAccessPointsUp(UiTask *task, void *arg) {
     int rem;
 

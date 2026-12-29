@@ -1,9 +1,7 @@
+#include "../game/sound_commands.h"
 #include <nitro/os_cache.h>
 
 #include "../game/library_objects.h"
-
-extern void Snd_LockMutex(void);
-extern void Snd_UnlockMutex(void);
 
 /* Stores the address of wave number index and writes it back to memory for the other processor. */
 void SND_SetWaveDataAddress(SndWaveArc *waveArc, int index, int address) {

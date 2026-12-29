@@ -1,6 +1,5 @@
+#include "../game/sound_commands.h"
 #include <nitro/snd.h>
-
-extern void SNDi_IncAlarmId(int slot);
 
 void SND_StopTimer(int channels, int capture, unsigned int alarms, int d) {
     int i;

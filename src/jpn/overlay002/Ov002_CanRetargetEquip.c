@@ -1,9 +1,7 @@
 #include "../game/ov002_effects.h"
 #include "../game/ov002_chain.h"
-
-extern int Ov002_GetEquippedSlot(int player, int slot);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_MeetsEquipRules(Ov002Effect *self, int player, int slot);
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_slot_stats.h"
 
 int Ov002_CanRetargetEquip(int player, int slot, int targetPlayer, int targetSlot) {
     int target;

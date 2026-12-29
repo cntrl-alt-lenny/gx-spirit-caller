@@ -1,3 +1,4 @@
+#include "../game/sound_playback.h"
 #include "../game/sound_state.h"
 
 /* Stops the music that plays as the partner of another. */

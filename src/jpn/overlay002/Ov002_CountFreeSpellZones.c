@@ -1,11 +1,9 @@
 #include "../game/ov002_field.h"
 #include "game/ov002_ai_cards.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_slot_stats.h"
 
 #define SPATIAL_COLLAPSE_LIMIT 5    /* cards a player may have on the field under it */
-
-extern int Ov002_IsZoneEmptyAndUsable(int player, int slot);
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_CountFieldCardsIncludingBattle(int player);
 
 /* Free, usable back-row zones, limited by Spatial Collapse when it is active. */
 int Ov002_CountFreeSpellZones(int player) {

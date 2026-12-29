@@ -1,8 +1,8 @@
 #include "../game/ov002_field.h"
 #include "../game/ov002_effect.h"
-
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_SlotHasCurrentTurnEffect(int player, int slot, int effectId);
+#include "../game/ov002_activation_summon.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_slot_effects.h"
 
 int Ov002_CanActivateFutureFusion(Ov002Effect *effect) {
     if (effect->category == 0) {

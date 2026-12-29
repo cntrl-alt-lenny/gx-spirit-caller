@@ -3,7 +3,6 @@
 #include "game/ov002_duel.h"
 #include "game/ov002_effect.h"
 
-extern int Ov002_IsSlotUnaffectedByEffect(Ov002Effect *effect, int player, int slot);
 int Ov002_FitsSlotGuardianSphinx(Ov002Effect *effect, int player, int idx) {
     Ov002Slot *sr;
     if (player == effect->player)

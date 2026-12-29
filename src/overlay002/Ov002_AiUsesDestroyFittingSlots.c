@@ -1,11 +1,9 @@
 #include "game/ov002_ai.h"
+#include "game/ov002_attack.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_prediction.h"
 
 extern int  Card_GetAttack(int id);
-extern int  Ov002_PassesAttackRestrictions(int player, int slot, int declaring);
-extern int  Ov002_CountInHand(int player, int cardId);
-extern int Ov002_CountFittingSlotsOf(Ov002Effect *effect, int player);
-extern int  Ov002_CanStillEnterBattlePhase(int player);
-extern int  Ov002_AiCompareBoards(int player);
 
 int Ov002_AiUsesDestroyFittingSlots(Ov002Effect *effect) {
     int attack;

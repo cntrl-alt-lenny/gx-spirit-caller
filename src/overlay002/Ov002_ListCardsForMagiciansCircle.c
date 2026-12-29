@@ -1,9 +1,9 @@
 #include "game/ov002_effect_steps.h"
+#include "game/card_text.h"
+#include "game/ov002_summon_rules.h"
 
-extern int Card_IsMonster(int id);
 extern int Card_GetAttackOrUnknown(int id);
 extern unsigned int Card_GetType(int id);
-extern int Ov002_CanSpecialSummonCard(int player, int cardId);
 
 /* List the Deck monsters of card type 18 with at most 2000 ATK that can be Special Summoned. */
 void Ov002_ListCardsForMagiciansCircle(int player, int unusedCard, int unusedArg) {

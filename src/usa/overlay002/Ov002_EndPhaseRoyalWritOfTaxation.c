@@ -1,11 +1,10 @@
 #include "../game/ov002_turn.h"
 #include "../game/ov002_battle.h"
 #include "game/card_ids.h"
-
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern void Ov002_QueueShowCardEffect(int player, int cardId);
-extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
-extern int Ov002_QueueLoseLifePointsByEffect(int side, int amount, int check, int card);
+#include "../game/ov002_display_commands.h"
+#include "../game/ov002_end_phase.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_slot_effects.h"
 
 int Ov002_EndPhaseRoyalWritOfTaxation(int turnPlayer) {
     if (Ov002_SlotHasEffect(turnPlayer, PLAYER_EFFECTS, ROYAL_WRIT_OF_TAXATION) == 0) {

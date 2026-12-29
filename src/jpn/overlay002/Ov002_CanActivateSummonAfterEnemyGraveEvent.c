@@ -1,8 +1,6 @@
 #include "../game/ov002_battle.h"
-
-extern int Card_IsMonster(int id);
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect,
-        Ov002Effect *unusedContext);
+#include "../game/card_text.h"
+#include "../game/ov002_activation_summon.h"
 
 int Ov002_CanActivateSummonAfterEnemyGraveEvent(Ov002Effect *effect, Ov002Effect *previous) {
     if (effect->event != EVENT_DESTROYED) {

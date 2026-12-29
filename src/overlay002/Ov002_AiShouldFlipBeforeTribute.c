@@ -1,11 +1,9 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_slot_stats.h"
+#include "game/ov002_summon_rules.h"
 
-extern int Ov002_CanFlipSummon(int a, int b);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_CountSpellsAndTrapsWithFilters(int player, int countFaceUp, int countFaceDown,
-        int includeFieldZone);
-extern int Ov002_CountFittingSlotsOf(Ov002Effect *effect, int player);
 extern int Card_GetFlipKind(int id);
 
 int Ov002_AiShouldFlipBeforeTribute(int player, int slotIndex) {

@@ -11,6 +11,7 @@
 #ifndef GAME_OV016_CORE_H_
 #define GAME_OV016_CORE_H_
 
+#include "../game/friend_key.h"
 #include "../game/destructor.h"
 #include "game/card_files.h"
 #include "game/friend.h"
@@ -349,8 +350,7 @@ extern int Ov016_AddDialogSprites(Dialog *dialog);
 
 /* The Wi-Fi library. */
 typedef struct DwcUserData DwcUserData;
-#include "../game/saved_user.h"
-extern u64 DWC_CreateFriendKey(DwcUserData *self);  /* the player's own code, or 0 */
+/* DWC_CreateFriendKey  the player's own code, or 0 */
 extern int DWC_CheckValidConsole(DwcUserData *userData);
 extern int DWC_CheckFriendKey(DwcUserData *userData, u64 key);
 extern void DWC_CreateFriendKeyToken(DwcRecord *self, u64 key);     /* starts a record */

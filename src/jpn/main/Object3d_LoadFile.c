@@ -1,4 +1,5 @@
-extern void *File_Load(const char *path, int alignment, int group);
+#include "../game/object_model.h"
+#include "../game/scene2d.h"
 
 void *Object3d_LoadFile(const char *path) {
     void *file = File_Load(path, -4, 0);

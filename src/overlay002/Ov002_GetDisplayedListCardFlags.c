@@ -1,7 +1,6 @@
 #include "game/ov002_dialog.h"
 #include "game/ov002_list.h"
-
-extern int Ov002_GetListCardDisplayFlags(int index);
+#include "game/ov002_list_actions.h"
 
 int Ov002_GetDisplayedListCardFlags(Ov002Dialog *dialog, int index) {
     int listKind = -dialog->mode;

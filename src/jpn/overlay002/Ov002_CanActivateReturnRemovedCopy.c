@@ -1,6 +1,5 @@
 #include "../game/ov002_effect_steps.h"
-
-extern u32 Ov002_FindCard(u32 copy);
+#include "../game/ov002_card_search.h"
 
 /* The copy that was removed for a time must still be removed from play. If the card removed itself,
  * that copy must also still have the effect's card id. */

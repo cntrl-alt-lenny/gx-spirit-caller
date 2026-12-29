@@ -1,14 +1,9 @@
 #include "../game/ov002_ai.h"
 #include "../game/ov002_turn.h"
 #include "../game/ov002_effects.h"
-
-extern unsigned int Ov002_Random(unsigned int upperBound);
-extern int Ov002_CanAttack(int player, int slot, int mode);
-extern void Ov002_AiGetMonsterStats(int player, int slot, int *stats);
-extern int Ov002_AiIsPriorityCard(int id, int excludeConditional);
-extern int Ov002_AiPickMaskedMonsterByStats(int player, unsigned int mask, int attackOrder,
-        int defenceOrder);
-extern int Ov002_AiPickBackRowTarget(int player, u32 mask);
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_attack.h"
+#include "../game/ov002_prediction.h"
 
 #define SLOT_BIT(player, slot) (1u << ((slot) + ((player) << 4)))
 

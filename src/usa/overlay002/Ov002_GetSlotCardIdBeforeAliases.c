@@ -1,7 +1,6 @@
 #include "../game/ov002_field.h"
-
-extern int Ov002_GetSlotEffectValue(int player, int slot, int effectId);
-extern int Ov002_IsCardProhibited(int cardId, int copy);
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_slot_stats.h"
 
 /* The id of the card in a slot. A monster 0x1a74 stands for the card that its effect value names,
  * if it has one and that card is not prohibited. */

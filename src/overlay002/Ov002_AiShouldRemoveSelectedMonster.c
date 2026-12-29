@@ -1,8 +1,5 @@
 #include "game/ov002_ai.h"
-
-extern int Ov002_AiCompareBoards(int player);
-extern int Ov002_FindExtremeMonsterStat(Ov002Effect *, unsigned short *out);
-extern int Ov002_IsSlotUnaffectedByEffect(Ov002Effect *, int, int);
+#include "game/ov002_prediction.h"
 
 int Ov002_AiShouldRemoveSelectedMonster(Ov002Effect *effect) {
     unsigned short local;

@@ -1,6 +1,6 @@
 #include "game/script_commands.h"
 
-extern unsigned char gEffectE1125LetterTransform[];
+#include "game/script_fragments.h"
 extern u32 gEffectE1125IndexOffset[];
 extern ScriptModelData gEffectModelData[];
 

@@ -1,6 +1,5 @@
+#include "../game/dwc_account.h"
 #include <nitro/dwc_friend.h>
-
-extern unsigned int DWCi_Acc_GetFlags(const void *record);
 
 int DWC_IsBuddyFriendData(const void *friendData) {
     int result;

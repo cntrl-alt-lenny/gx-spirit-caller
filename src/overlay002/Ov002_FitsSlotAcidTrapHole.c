@@ -11,6 +11,7 @@ int Ov002_FitsSlotAcidTrapHole(Ov002Effect *effect, int player, int slot) {
     if (ACTIVE(PLAYER_OFFSET(player), slot) != 0) {
         return 0;
     }
+    /* Keep the byte offsets for battlePosition to match the indexed loads. */
     if (*(u16 *)(gOv002_Duel_BattlePosition + PLAYER_OFFSET(player) + SLOT_OFFSET(slot)) == 0) {
         return 0;
     }

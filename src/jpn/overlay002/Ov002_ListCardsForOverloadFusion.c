@@ -1,13 +1,14 @@
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_battle.h"
+#include "../game/card_data.h"
+#include "../game/ov002_fusion_rules.h"
+#include "../game/ov002_summon_rules.h"
+
+/* Ov002_IsSummonTypeAndAttributeAllowed  Do its type and attribute allow a Special Summon? */
 
 enum { TYPE_MACHINE = 7 };
 
 extern unsigned int Card_GetType(int id);
-extern unsigned int Card_GetAttribute(int id);
-extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId); /* Do its type and attribute allow a Special Summon? */
-extern int Ov002_CanFuseFromFieldOrGrave(int player, int fusionId);
-extern void Ov002_ListCardsForHeroFusionAndMaterials(int player, int unused, int mode);
 
 /* Without a chosen Fusion Monster (0): the DARK Machine ones that can be made now.
  * With one: its possible materials on the field and in the Graveyard. */

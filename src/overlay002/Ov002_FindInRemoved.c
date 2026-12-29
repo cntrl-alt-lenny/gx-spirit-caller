@@ -1,4 +1,5 @@
 #include "game/ov002_field.h"
+#include "game/ov002_card_search.h"
 
 /* Index of a copy among the player's removed cards, or -1. */
 s32 Ov002_FindInRemoved(u32 player, u32 copy) {

@@ -1,10 +1,9 @@
 #include "game/ov002_effect_steps.h"
+#include "game/ov002_activation.h"
+#include "game/ov002_costs.h"
 
 extern u32 Card_GetType(int id);
 extern u32 Card_GetIcon(int id);
-extern int Ov002_CountHandExceptSource(Ov002Effect *effect, int player);
-extern int Ov002_HasSendableHandCost(int player, int remaining, int excluded, int check, int kind);
-extern int Ov002_CanActivateWithDiscardCost(Ov002Effect *effect, Ov002Effect *unusedContext);
 
 /* Answers a Spell without an icon that the same player used from a field slot (category 0).
  * Every other card in the hand must be able to go to the grave as the cost. */

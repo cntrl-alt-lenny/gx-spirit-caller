@@ -1,13 +1,9 @@
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_turn.h"
+#include "game/ov002_request.h"
+#include "game/ov002_resolve_moves.h"
 
 #define MSG_CALL_COIN 0x38
-
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern unsigned int Ov002_Random(unsigned int upperBound);
-extern int Ov002_AskForCoinChoice(int text);
-extern void Ov002_RequestCoinToss(int player, int slot, int count, int prediction);
-extern int Ov002_ResolveDestroyTarget(Ov002Effect *effect, Ov002Effect *unusedPrevious);
 
 /* A correct coin call destroys the target. */
 int Ov002_ResolveKryuel(Ov002Effect *effect, Ov002Effect *previous) {

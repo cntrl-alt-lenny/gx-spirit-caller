@@ -1,3 +1,4 @@
+#include "../game/dwc_data.h"
 #include <nitro/os_time.h>
 
 #include "../game/dwc_match.h"

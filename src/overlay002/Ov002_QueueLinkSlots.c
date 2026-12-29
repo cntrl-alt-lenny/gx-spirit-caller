@@ -1,19 +1,15 @@
+#include "game/ov002_ai_cards.h"
 #include "game/ov002_command_ids.h"
 #include "game/ov002_duel.h"
 #include "game/ov002_field.h"
+#include "game/ov002_events.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_slot_stats.h"
 
 enum { LINK_KIND_EQUIP = 10, EVENT_LINKED = 0x18 };
 
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern void Ov002_QueueSetSlotCounter(int player, int slot, int value);
-extern void Ov002_QueueIncrementOrResetSlotCounter(int player, int slot, int increment);
-extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
-extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
-extern void Ov002_RecordEvent(int event, u32 details);
-
 /* Queues a link of the given kind from the source slot to the target slot, each player | slot << 8.
- * Records the event, and an active 0x13c3 or 0x186b target reacts. */
+ * Records the event, and an active Gearfried the Iron Knight or 0x186b target reacts. */
 void Ov002_QueueLinkSlots(int player, u16 source, u16 target, int kind) {
     int sourcePlayer = (u8)source;
     int sourceSlot = (u8)(source >> 8);
@@ -37,7 +33,7 @@ void Ov002_QueueLinkSlots(int player, u16 source, u16 target, int kind) {
         int faceAndNotBit6 = face & ~bit6;
         if (faceAndNotBit6 & ~bits1And2) {
             switch (Ov002_GetSlotCardId(targetPlayer, targetSlot)) {
-            case 0x13c3: {
+            case GEARFRIED_THE_IRON_KNIGHT: {
                 Ov002CardWord *card =
                         &DUEL.players[targetPlayer & 1].slots[targetSlot].card;
                 int cardId = Ov002_GetSlotCardId(targetPlayer, targetSlot);

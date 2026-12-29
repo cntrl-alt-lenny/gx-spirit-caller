@@ -1,7 +1,7 @@
+#include "game/sound_playback.h"
 #include "game/sound_state.h"
 
 /* The fade count stays a full word through both calls and the ramp division. */
-extern void Sound_StopEntry(SoundEntry *p, int frames);
 
 /* Negative frames: the partner plays on, and the entry stops at once. */
 void Sound_StopLinkedEntries(SoundEntry *entry, int frames) {

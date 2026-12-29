@@ -1,10 +1,7 @@
 #include "game/ov002_chain.h"
-
-/* Switches a slot's effects off if the slot still holds this copy. */
-extern void Ov002_DisableSlotCopyAndShowNegation(int player, int area, int copy);
-/* Requests the destruction of the card in a slot, whichever copy it is. */
-extern int Ov002_DestroyNegatedSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_ResolveNegateAndDestroySummon(Ov002Effect *effect);
+#include "game/ov002_leave_field.h"
+#include "game/ov002_resolve.h"
+#include "game/ov002_resolve_summon.h"
 
 /* targets[2], set by Ov002_StartOfferEffectAndApplyCost, is 0 if the effect is not to be applied.
  * The effect stops the previous link of the chain or, without one, a summon. */

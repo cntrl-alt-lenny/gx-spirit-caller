@@ -3,12 +3,12 @@
  * tail PMi_WaitBusy(); return out. cb = PMi_DummyCallback. */
 #include <nitro/pm.h>
 
-extern void PMi_DummyCallback(int value, int *ptr);
-extern int PMi_SetLEDAsync(int mode, PowerCallback callback, int *out);
-int Pm_SetLed(int a0) {
+int Pm_SetLed(int mode) {
     int out;
-    int r = PMi_SetLEDAsync(a0, PMi_DummyCallback, &out);
-    if (r != 0) return r;
+    int result = PMi_SetLEDAsync(mode, PMi_DummyCallback, &out);
+    if (result != 0) {
+        return result;
+    }
     PMi_WaitBusy();
     return out;
 }

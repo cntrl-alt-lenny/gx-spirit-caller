@@ -1,8 +1,7 @@
+#include "../game/sound_commands.h"
 #include <nnsys/fnd.h>
 #include "../game/sound.h"
 #include "../game/library_objects.h"
-
-extern int SND_GetWaveDataAddress(SndWaveArc *waveArc, int index);
 
 /* The block of one wave of an archive, with one more reference; a new one is queued, or read at
  * once with SOUND_LOAD_NOW. Returns 0 when it cannot be had. waveArc is as

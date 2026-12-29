@@ -1,14 +1,12 @@
 #include "../game/background_load.h"
 #include "../game/ov002_markers.h"
 #include "../game/ov002_status.h"
+#include "../game/scene2d.h"
 
 enum { SUB_SPRITES = 9 };           /* LAYER_DB_OBJ of scene2d.h */
 
 extern char gOv002_ChainLinkGraphicsPath[];
-extern void *File_Load(const char *path, int alignment, int group);
-extern void Memory_Free(void *block);
 struct SoundEntry;
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 
 /* Takes the last link off the display, with its picture and sound. Any other link is ignored. */
 void Ov002_StartResolvingLinkDisplay(Ov002BoardMarkers *self, int linkNumber) {

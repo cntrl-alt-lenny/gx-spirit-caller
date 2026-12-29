@@ -1,7 +1,6 @@
 #include "game/ov002_chain.h"
-
-extern int Ov002_CanRemoveFromGrave(int player, int gravePlayer);
-extern int Ov002_CanActivateWithListableCard(Ov002Effect *effect, Ov002Effect *unusedContext);
+#include "game/ov002_activation.h"
+#include "game/ov002_card_search.h"
 
 /* Needs 3000 life points or fewer, and a listable card in a graveyard that may lose cards. */
 int Ov002_CanActivateGraveRemovalAtLowLife(Ov002Effect *effect, Ov002Effect *context) {

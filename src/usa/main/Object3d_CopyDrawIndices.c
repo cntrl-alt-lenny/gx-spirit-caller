@@ -1,3 +1,5 @@
+#include "../game/object_model.h"
+
 int Object3d_CopyDrawIndices(unsigned char *dst, const unsigned int *src, unsigned int count) {
     unsigned int i;
 

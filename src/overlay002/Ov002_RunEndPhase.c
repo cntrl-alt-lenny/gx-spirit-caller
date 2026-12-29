@@ -2,29 +2,18 @@
 #include "game/ov002_turn.h"
 #include "game/ov002_effects.h"
 #include "game/ov002_chain.h"
+#include "game/card_data.h"
+#include "game/ov002_counters.h"
+#include "game/ov002_dialog_text.h"
+#include "game/ov002_events.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_prompt.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_request.h"
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_slot_stats.h"
 
-extern int Ov002_CheckLastTurnLoneSide(int player);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern void Ov002_RecordEvent(int event, u32 details);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_CanIncreaseSlotCounter(int player, int slot);
-extern void Ov002_QueueIncrementOrResetSlotCounter(int player, int slot, int increment);
-extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern char *Card_GetName(int id);
-extern void Ov002_FormatText(char *destination, int format, const char *replacement);
-extern int Ov002_AskYesNo(int text);
-extern void Ov002_RequestDiscard(s32 player, s32 count, s32 monstersOnly, s32 opposingEffect);
-extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
-extern int Ov002_GetEquippedSlot(int player, int slot);
-extern int Ov002_CountCounters1A90(int a, int b);
-extern int Ov002_IsUnaffectedByTrap(int player, int slot, int opposingEffect);
-extern void Ov002_QueueChangeCountersByEffect(int player, int slot, int amount, int effectId);
-extern int Ov002_GetSlotCounterBelowLimit(int player, int slot);
 extern int Card_GetSlotCounterLimit(int id);
-extern int Ov002_CanOpposingCardDestroySlot(int player, int slot, int cardId, int sourceSlot,
-        int check);
-extern int Ov002_ReturnSlotToHandByCardId(int p, int slot, int q, u16 val);
-extern int Ov002_GetLowestSteelScorpionValue(int player, int slot);
 
 int Ov002_RunEndPhase(void) {
     int player = DUEL.turnPlayer;

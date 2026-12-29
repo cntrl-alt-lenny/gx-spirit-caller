@@ -1,25 +1,27 @@
+#include "game/heap_ops.h"
 #include <nnsys/fnd.h>
 
 #include "game/library_objects.h"
 
 FndHeapHead *FindContainHeap(FndList *node, void *key) {
-    void *k;
+    void *address;
     FndList *root;
-    FndHeapHead *c;
+    FndHeapHead *heap;
 
-    k = key;
+    address = key;
     root = node;
-    c = NNS_FndGetNextListObject(node, 0);
-    while (c != 0) {
-        if ((unsigned int)c->start <= (unsigned int)k && (unsigned int)k < (unsigned int)c->end) {
-            FndHeapHead *r = FindContainHeap((FndList *)((char *)c + 0xc), k);
+    heap = NNS_FndGetNextListObject(node, 0);
+    while (heap != 0) {
+        if ((unsigned int)heap->start <= (unsigned int)address && (unsigned int)address < (unsigned int)heap->end) {
+            /* The child list lies inside FndHeapHead.unk04 at heap offset 0xc. */
+            FndHeapHead *child = FindContainHeap((FndList *)((char *)heap + 0xc), address);
 
-            if (r == 0) {
-                r = c;
+            if (child == 0) {
+                child = heap;
             }
-            return r;
+            return child;
         }
-        c = NNS_FndGetNextListObject(root, c);
+        heap = NNS_FndGetNextListObject(root, heap);
     }
     return 0;
 }

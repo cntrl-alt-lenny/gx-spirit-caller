@@ -1,7 +1,5 @@
 #include "../game/ov002_chain.h"
 
-extern u32 Ov002_GetSlotMaskWhere(void *effect, Ov002SlotTest test);
-
 int Ov002_GetFittingSlots(void *effect) {
     Ov002EffectRecord *record = Ov002_FindEffectRecord(effect);
     int result;

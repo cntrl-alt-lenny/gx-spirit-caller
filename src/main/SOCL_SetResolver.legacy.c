@@ -1,6 +1,5 @@
+#include "game/socket_service.h"
 #include "game/dns_servers.h"
-
-extern unsigned int SOCL_GetHostID(void);
 
 int SOCL_SetResolver(int a, int b) {
     if (SOCL_GetHostID() == 0) {

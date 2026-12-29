@@ -1,10 +1,8 @@
 #include "game/ov002_ai_cards.h"
 #include "game/ov002_field.h"
-
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_CountMonsters(int player);
-extern int Ov002_HasNoAttacksLeft(int player, int slot);
-extern int Ov002_PassesAttackRestrictions(int player, int slot, int declaring);
+#include "game/ov002_attack.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_slot_stats.h"
 
 /* Whether a face-up monster can attack now. Two monsters can do so in Defense Position, but not
  * while slot flag 6 switches off their effect. The mode only goes on to the restrictions. */

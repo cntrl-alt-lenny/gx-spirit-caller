@@ -1,3 +1,5 @@
+#include "game/dwc_peers.h"
+#include "game/dwc_search.h"
 #include "game/network_text.h"
 
 /* DwcMatch_HandleServerCommands: carry out the commands of other consoles that came through the
@@ -5,10 +7,6 @@
  * the loop, so of several commands in one packet the first would be carried out each time. */
 #include "game/dwc_session.h"
 #include <runtime/string_compare.h>
-
-extern int Dwc_GetSessionState(void);
-extern int DwcMatch_HandleMatchCommand(int command, int profileId, int address, int port,
-                                       int *values, int count);
 
 void DwcMatch_HandleServerCommands(unsigned char *data, int size, void *user) {
     DwcServerCommand head;

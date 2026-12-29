@@ -1,29 +1,11 @@
+#include "../game/duelist.h"
+#include "../game/mail_tables.h"
+#include "../game/player_rewards.h"
+#include "../game/scene.h"
+#include "../game/story_events.h"
+#include "../game/system_calls.h"
 #include "../game/scene2d.h"
 
-/* Set a flag for duelist 4 at place 106 during the first chapters. */
-extern void Story_SetEarlyLighthouseDuelist4Flag(void);
-/* Read the current duelist. This caller omits the unused argument. */
-extern int SysWork_GetDuelistThunk(void);
-extern void SysWork_SetNextScene(int scene);
-extern int Duelist_IsSpirit(int id);
-extern unsigned int SysWork_GetDuelResult(void);
-extern int SysWork_GetPlace(void);
-extern void SysWork_SetDuelist(int duelist);
-extern int Duelist_IsValid(int duelist);
-/* Check whether to switch to scene 7 after winning. */
-extern int Story_IsShadowDuel(void);
-extern int Story_LoadGoHomeScript(void);
-extern int Story_LoadGoToScript(int flags, int secondPart);
-extern void StoryEvent_Prepare(StoryRequest *event);
-/* Prepare the meeting or duel with the current duelist. */
-extern void StoryEvent_HandleMeeting(void);
-extern void Story_StartChapterScript(void);
-extern void StoryEvent_HandleDuelEnd(StoryRequest *event);
-/* The original caller passes a duelist ID although the current C callee ignores it. */
-extern void PlayerTitle_CheckSpirits(int id);
-extern void PlayerTitle_CheckRecipes(void);
-extern void PlayerTitle_CheckDuelists(int id);
-extern void Mail_CheckThirtyDuels(int duelist);
 extern void Ov000_RunScriptFile(char *path);
 extern char gNoPersonScriptPath[];
 

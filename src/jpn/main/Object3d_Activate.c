@@ -1,9 +1,6 @@
+#include "../game/object_model.h"
 #include "../game/object3d.h"
 #include <nitro/mi.h>
-
-extern int Object3d_PrepareTextures(Object3d *object);
-extern void Object3d_DrawNode(Object3d *object, int nodeIndex);
-extern int Object3d_FreeResources(Object3d *object);
 
 Object3d *Object3d_Activate(Object3d *object) {
     int i;

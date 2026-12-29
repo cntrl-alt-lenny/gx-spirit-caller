@@ -1,7 +1,5 @@
 #include "game/ov002_board.h"
 
-extern void Ov002_RefreshHandView(Ov002HandView *hand, int index, int clearRevealed);
-
 void Ov002_RemoveCardFromHandView(Ov002HandView *hand, int index) {
     int i;
 

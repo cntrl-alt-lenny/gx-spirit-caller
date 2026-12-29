@@ -1,6 +1,5 @@
 #include "../game/ov004_core.h"
 
-extern const CursorFlips gOv004_ConsolesCursorFlips;
 
 void Ov004_DrawConsolesCursor(int x, int y, int width, int height) {
     Sprite sprite;
@@ -9,7 +8,7 @@ void Ov004_DrawConsolesCursor(int x, int y, int width, int height) {
 
     sprite.attr01 = ATTR01_16X16;
     sprite.attr2 = ATTR2_PALETTE(1) | ATTR2_PRIORITY(2) | CURSOR_TILE;
-    flips = gOv004_ConsolesCursorFlips;
+    flips = gOv004_ConsolesCursorFlips.flips;
     width -= 10;
     y -= 3;
     height -= 10;

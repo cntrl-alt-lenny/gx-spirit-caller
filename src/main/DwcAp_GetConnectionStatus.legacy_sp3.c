@@ -2,8 +2,7 @@
  * category code via a sequence of unsigned range/equality checks,
  * falling through to DwcAp_GetConnectionError() (tail call) for anything unmatched. */
 
-extern unsigned int DwcAp_GetState(void);
-extern int DwcAp_GetConnectionError(void);
+#include "game/dwc_ap.h"
 
 int DwcAp_GetConnectionStatus(void) {
     unsigned int r = DwcAp_GetState();

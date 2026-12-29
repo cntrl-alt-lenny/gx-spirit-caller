@@ -1,7 +1,6 @@
 /* Advance the day and reset the clock. */
-extern unsigned int SysWork_GetTime(void);
-extern void SysWork_StartNewDay(void);
-extern void SysWork_SetTime(unsigned int time);
+
+#include "../game/system_calls.h"
 
 void SysWork_StartDayAtTimeZero(void) {
     SysWork_GetTime();

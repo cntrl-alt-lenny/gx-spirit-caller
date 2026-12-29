@@ -1,7 +1,7 @@
-extern int gSndArcCurrent;
+#include "game/sound_archive.h"
 
-int NNS_SndArcSetCurrent(int new_val) {
-    int old = gSndArcCurrent;
-    gSndArcCurrent = new_val;
+SndArc *NNS_SndArcSetCurrent(SndArc *archive) {
+    SndArc *old = gSndArcCurrent;
+    gSndArcCurrent = archive;
     return old;
 }

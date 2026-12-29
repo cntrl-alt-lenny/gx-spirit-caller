@@ -1,7 +1,6 @@
+#include "../game/sound_load.h"
+#include "../game/sound_playback.h"
 #include "../game/sound_state.h"
-
-extern void Sound_FadeGlobalVolume(int index, int target, unsigned short frames);
-extern void Sound_ReleaseBlockReferences(struct SoundLoadRequest *load);
 
 /* Drops the entry's reference to its data. The last sound that holds the music down lets it up. */
 void Sound_ReleaseEntryData(SoundEntry *entry) {

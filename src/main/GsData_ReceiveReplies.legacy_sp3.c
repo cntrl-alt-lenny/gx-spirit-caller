@@ -1,3 +1,5 @@
+#include "game/gs_data.h"
+#include "game/server_browser.h"
 #include <runtime/string.h>
 
 extern int gGsDataSocket;
@@ -5,11 +7,6 @@ extern int data_0219e51c;
 extern signed char *gGsDataReceiveBuffer;
 extern int gGsDataReceiveCapacity;
 extern int gGsDataReceivedLength;
-extern void *GsMem_ResizeBlock(void *p, int size);
-extern int Gs_ReceiveBuffer(int socket, void *buffer, int size, int flags);
-extern int GsData_ProcessReplies(char *cur, int remaining);
-extern int GsData_IsSocketReadable(int);
-extern void GsData_CloseConnection(void);
 
 int GsData_ReceiveReplies(void) {
     int n;

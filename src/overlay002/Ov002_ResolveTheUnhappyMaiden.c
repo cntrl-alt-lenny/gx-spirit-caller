@@ -1,5 +1,6 @@
 #include "game/ov002_effect.h"
 #include "game/ov002_command_ids.h"
+#include "game/ov002_resolve.h"
 
 #include "ov002_core.h"
 

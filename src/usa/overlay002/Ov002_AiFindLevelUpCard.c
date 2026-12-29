@@ -1,9 +1,9 @@
 #include "../game/ov002_ai.h"
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_card_search.h"
 
 extern int Card_IsLvMonster(int id);
 extern int Card_ListNamedSummonTargets(int card, int *out);
-extern int Ov002_FindInDeckById(int player, int id);
-extern int Ov002_FindInHandById(int player, int cardId);
 
 int Ov002_AiFindLevelUpCard(int player, int slotIndex) {
     int levels[2];

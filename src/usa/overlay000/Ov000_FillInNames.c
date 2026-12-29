@@ -26,7 +26,7 @@ char *Ov000_FillInNames(char *text) {
         case 'P':
             if (!strncmp((u8 *)&text[from], (u8 *)"PLAYER_NAME()\0\0", PLAYER_NAME_TAG)) {
                 if (gSave.nameLanguage == gSave.language) {
-                    name = gSave_Name;
+                    name = gSave.name;
                 } else {
                     name = GameText_Get(TEXT_PLAYER);
                 }

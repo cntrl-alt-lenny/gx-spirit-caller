@@ -1,16 +1,11 @@
 #include "game/ov002_view.h"
 #include <nitro/g3.h>
 #include <nitro/gx.h>
+#include "game/card_text.h"
 
 #include "game/script_player.h"
 
 extern int Vram_ResetBgBanks(void);
-extern struct Script *Script_Open(const unsigned int *script);
-extern int Script_Start(struct Script *script);
-extern int Script_GetSharedValue(int index);
-extern int Script_SetSharedValue(unsigned int index, unsigned int value);
-extern int Script_Close(struct Script *slot);
-extern void CardText_SetVisible(int active);
 
 #define REG_3D_CONTROL (*(volatile unsigned short *)0x04000060)
 #define REG_BG2CNT (*(volatile unsigned short *)0x0400000c)

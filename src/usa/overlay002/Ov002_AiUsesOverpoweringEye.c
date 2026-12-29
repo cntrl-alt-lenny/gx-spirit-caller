@@ -1,9 +1,7 @@
 #include "../game/ov002_ai.h"
-
-extern int Ov002_CanStillEnterBattlePhase(int player);
-extern int Ov002_CountMonsters(int player);
-extern int Ov002_AiGetBestMonsterStat(int viewer, int player, int skipSlot, int useAttack,
-        int useDefence);
+#include "../game/ov002_attack.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_prediction.h"
 
 int Ov002_AiUsesOverpoweringEye(Ov002Effect *effect) {
     if (Ov002_CanStillEnterBattlePhase(effect->player) == 0) {

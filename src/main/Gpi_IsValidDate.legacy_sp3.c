@@ -1,3 +1,5 @@
+#include "game/buddy_profiles.h"
+
 int Gpi_IsValidDate(int day, int month, int year)
 {
     if (day == 0 && month == 0 && year == 0) return 1;

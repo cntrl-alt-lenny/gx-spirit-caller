@@ -1,6 +1,17 @@
+#include "game/ov002_decision_cards.h"
+#include "game/ov002_effect_cards.h"
 #include "game/ov002_battle.h"
 #include "game/card_ids.h"
 #include "game/ov002_areas.h"
+#include "game/card_text.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_counters.h"
+#include "game/ov002_effects.h"
+#include "game/ov002_events.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_slot_stats.h"
 
 typedef unsigned int u32;
 typedef unsigned short u16;
@@ -13,33 +24,16 @@ struct Status { int monsterType; char pad[sizeof(Ov002BattleCard) - sizeof(int)]
 extern struct Status gOv002_BattleSides_Type[];
 extern struct Row gOv002_Duel_SlotCounter[];
 #include "game/ov002_turn.h"
-extern Ov002Node gOv002_Duel_EffectNodes[];
+
 extern unsigned int Card_GetType(int id), Card_GetIcon(int id);
-extern int Card_IsMonster(int id), Card_IsFusion(int id), Card_IsToken(int id), Card_IsSpirit(int id),
-        Card_IsArchfiend(int id), Card_IsDestinyHero(int id), Card_IsRoid(int id);
-extern int Ov002_GetEquippedSlot(int player, int slot);
-extern u16 Ov002_GetLinkedBattleSlot(int sourcePlayer, int sourceSlot);
-extern int Ov002_CountSlotEffects(int player, int slot, int effectId), Ov002_SlotHasEffect(int player,
-        int slot, int effectId), Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value),
-        Ov002_CopyHasEffect(int copy, int effectId);
-extern Ov002Node *Ov002_FindNodeWhereFromSlot(Ov002Slot *slot,
-        int (*test)(Ov002Node *, void *), void *context);
-extern int Ov002_GetSlotCardId(int player, int slot), Ov002_FindInDeckById(int player, int),
-        Ov002_IsCardActiveAt(int player, int slot, int id), Ov002_CountActiveCardsOf(int player, int id,
-        int except);
-extern int Ov002_IsCardProhibited(int cardId, int copy);
-extern int Ov002_CountFaceUpCardsOf(int player, int id);
-extern int Ov002_GetSlotType(int player, int slot);
+extern int Card_IsFusion(int id);
+extern int Card_IsToken(int id);
+extern int Card_IsSpirit(int id);
+extern int Card_IsArchfiend(int id);
+extern int Card_IsDestinyHero(int id);
+extern int Card_IsRoid(int id);
 extern void Ov002_QueueAddSlotEffect(
         int player, int slot, unsigned short effectKey, int kindAndParameter, unsigned short value);
-extern int Ov002_TryTriggerLinkedNitroUnit(Ov002Node *p, void *context);
-extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern int Ov002_QueueLoseLifePointsByEffect(int side, int amount, int check, int card);
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
-extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
-extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
-extern void Ov002_AddCountersToActiveCards(int cardId, int amount), Ov002_QueueMarkPlayerActiveCardsById(int player,
-        int cardId), Ov002_QueueMarkBothPlayersActiveCardsById(int cardId);
 #define HALF(p, o) (*(u16 *)((p)+(o)))
 #define SLOT_CARD(p, i) (&SLOT(p, i).card)
 #define TOKEN(p) ((u16)((p)->player+(p)->index*2))
@@ -78,23 +72,23 @@ void Ov002_HandleSlotDepartureEffects(SlotDepartureEvent event, Ov002Slot *self,
     }
 
     switch (id) {
-    case 0xfd6:
+    case SANGAN:
     case AXE_OF_DESPAIR:
-    case 0x10dd:
-    case 0x10df:
-    case 0x10e0:
-    case 0x10e7:
-    case 0x11e4:
+    case BLACK_PENDANT:
+    case HORN_OF_LIGHT:
+    case HORN_OF_THE_UNICORN:
+    case MALEVOLENT_NUZZLER:
+    case WITCH_OF_THE_BLACK_FOREST:
     case 0x13e9:
-    case 0x1467:
+    case DARK_MAGICIAN_S_TOME_OF_BLACK_MAGIC:
     case 0x15b9:
-    case 0x16cc:
+    case FUHMA_SHURIKEN:
     case 0x1796:
-    case 0x17a5:
-    case 0x1946:
+    case CARD_7:
+    case OJAMAGIC:
         result = checkEffects && toGrave;
         break;
-    case 0x12a4:
+    case PINCH_HOPPER:
         result = checkEffects && toGrave && owner == side;
         break;
     case 0x1a8e:
@@ -120,53 +114,53 @@ void Ov002_HandleSlotDepartureEffects(SlotDepartureEvent event, Ov002Slot *self,
         }
         break;
     case 0x1185:
-    case 0x12a2:
-    case 0x1309:
-    case 0x13e3:
+    case SKULL_MARK_LADYBUG:
+    case SWORD_OF_DEEP_SEATED:
+    case ARCHFIEND_OF_GILFER:
     case 0x1687:
     case 0x16f5:
     case 0x17c5:
-    case 0x19fe:
+    case DANDYLION:
         result = toGrave;
         break;
-    case 0x1294:
+    case CHIMERA_THE_FLYING_MYTHICAL_BEAST:
         result = countsAsDestroyed;
         break;
-    case 0x165c:
+    case BUTTERFLY_DAGGER_ELMA:
         result = f19 && countsAsDestroyed && toGrave && Ov002_GetEquippedSlot(side,
                 departureSlot) != 0xffff && !(TURN.flags & 1);
         break;
     case 0x14e9:
     case GRANADORA:
-    case 0x1aba:
+    case ANCIENT_GEAR_TANK:
         result = countsAsDestroyed && toGrave;
         break;
-    case 0x1a8f:
+    case BABYCERASAURUS:
         result = countsAsDestroyed && toGrave && !battleLoss;
         break;
-    case 0x1919:
+    case T_A_D_P_O_L_E:
     case 0x194a:
         if (owner != side) {
             break;
         }
-    case 0x130b:
-    case 0x1333:
-    case 0x1335:
-    case 0x1339:
-    case 0x133a:
-    case 0x133c:
-    case 0x133e:
-    case 0x133f:
-    case 0x1342:
-    case 0x139d:
-    case 0x139e:
+    case THE_UNHAPPY_MAIDEN:
+    case GIANT_RAT:
+    case UFO_TURTLE:
+    case GIANT_GERM:
+    case NIMBLE_MOMONGA:
+    case SHINING_ANGEL:
+    case MOTHER_GRIZZLY:
+    case FLYING_KAMAKIRI_1:
+    case MYSTIC_TOMATO:
+    case BIRDFACE:
+    case KRYUEL:
     case REVIVAL_JAM:
     case 0x14ab:
     case 0x14dd:
     case 0x14e7:
-    case 0x14f6:
-    case 0x152f:
-    case 0x156c:
+    case AGIDO:
+    case PYRAMID_TURTLE:
+    case NEWDORIA:
     case 0x156d:
     case 0x1591:
     case 0x1616:
@@ -176,15 +170,15 @@ void Ov002_HandleSlotDepartureEffects(SlotDepartureEvent event, Ov002Slot *self,
     case 0x17c3:
     case 0x17d6:
     case 0x17e5:
-    case 0x17e6:
+    case MASKED_DRAGON:
     case 0x1867:
     case 0x188f:
     case 0x18b7:
-    case 0x18c5:
-    case 0x18f4:
-    case 0x18f7:
+    case KING_OF_THE_SKULL_SERVANTS:
+    case UFOROID:
+    case WROUGHTWEILER:
     case 0x1939:
-    case 0x1950:
+    case OXYGEDDON:
     case 0x196a:
     case 0x19c5:
     case 0x1a94:
@@ -215,8 +209,8 @@ void Ov002_HandleSlotDepartureEffects(SlotDepartureEvent event, Ov002Slot *self,
         break;
     case 0x16f6:
     case 0x1869:
-    case 0x18aa:
-    case 0x1951:
+    case WINGED_KURIBOH:
+    case WATER_DRAGON:
         result = checkEffects && countsAsDestroyed && toGrave;
         break;
     case 0x19d2:
@@ -224,22 +218,22 @@ void Ov002_HandleSlotDepartureEffects(SlotDepartureEvent event, Ov002Slot *self,
                 toGrave;
         break;
     case 0x1435:
-    case 0x1543:
-    case 0x1544:
-    case 0x1a5d:
+    case STATUE_OF_THE_WICKED:
+    case DARK_COFFIN:
+    case WONDER_GARAGE:
         result = !self->faceUp && countsAsDestroyed && toGrave;
         break;
-    case 0x1a7d:
+    case SPELL_CALLING:
         result = !self->faceUp && countsAsDestroyed && toGrave && opposing &&
                 !Card_IsMonster(causeId);
         break;
-    case 0x18d7:
+    case KOZAKY_S_SELF_DESTRUCT_BUTTON:
         if (!self->faceUp && countsAsDestroyed &&
                 !((((struct Row *) gOv002_Duel_SlotFlags)[side & 1].cells[departureSlot].value >> 6) & 1)) {
             result = 3;
         }
         break;
-    case 0x150d:
+    case SMOKE_GRENADE_OF_THE_THIEF:
         if (f19 && countsAsDestroyed && Ov002_GetEquippedSlot(side, departureSlot) != 0xffff &&
                 !((((struct Row *) gOv002_Duel_SlotFlags)[side & 1].cells[departureSlot].value >> 6) & 1)) {
             result = 3;
@@ -260,10 +254,10 @@ void Ov002_HandleSlotDepartureEffects(SlotDepartureEvent event, Ov002Slot *self,
             event = next;
         }
         break;
-    case 0x183d:
+    case MOKEY_MOKEY_KING:
         result = self->faceUp && checkEffects;
         break;
-    case 0x1841:
+    case NECKLACE_OF_COMMAND:
         if (f21 && toGrave && side == owner && side == (u8)Ov002_GetLinkedBattleSlot(side,
                 departureSlot)) {
             result = 1;
@@ -272,7 +266,7 @@ void Ov002_HandleSlotDepartureEffects(SlotDepartureEvent event, Ov002Slot *self,
     case FLINT:
         result = f20 && toGrave;
         break;
-    case 0x19b0:
+    case CYCLONE_BOOMERANG:
         result = f20 && !f21 && f22;
         break;
     case CLOCK_TOWER_PRISON:
@@ -317,14 +311,14 @@ void Ov002_HandleSlotDepartureEffects(SlotDepartureEvent event, Ov002Slot *self,
             }
         }
         break;
-    case 0x13a1:
+    case SERPENTINE_PRINCESS:
         if (self->faceUp && event.destination == DECK) {
             Ov002_TryTriggerEffect(PACK(owner, eventType, DECK, id, 0x400000), (u16)copy,
                     event.raw);
         }
         break;
     }
-    if (Ov002_SlotHasEffect(side, departureSlot, 0x19ae)) {
+    if (Ov002_SlotHasEffect(side, departureSlot, ANCIENT_GEAR_DRILL)) {
         result = 0;
     }
     if (!battleLoss && countsAsDestroyed && toGrave && departureSlot < 5 && Card_IsMonster(id) &&
@@ -341,9 +335,10 @@ void Ov002_HandleSlotDepartureEffects(SlotDepartureEvent event, Ov002Slot *self,
     if (countsAsDestroyed && toGrave && departureSlot < 5 && Card_IsFusion(id)) {
         if (!battleLoss) {
             for (int fieldPlayer = 0; fieldPlayer < 2; fieldPlayer++) {
-                if (Ov002_IsCardActiveAt(fieldPlayer, FIELD_SLOT, 0x187f)) {
+                if (Ov002_IsCardActiveAt(fieldPlayer, FIELD_SLOT, CENTRIFUGAL_FIELD)) {
                     card = SLOT_CARD(fieldPlayer, FIELD_SLOT);
-                    Ov002_TryTriggerEffect(PACK(fieldPlayer, eventType, FIELD_SLOT, 0x187f,
+                    Ov002_TryTriggerEffect(PACK(fieldPlayer, eventType, FIELD_SLOT,
+                            CENTRIFUGAL_FIELD,
                             (((u32)(owner != fieldPlayer) << 24 & 0x1000000))) | 0x200000,
                             TOKEN(card), event.raw);
                 }
@@ -359,7 +354,7 @@ void Ov002_HandleSlotDepartureEffects(SlotDepartureEvent event, Ov002Slot *self,
             }
         }
     }
-    if (battleLoss && toGrave && Ov002_CountActiveCardsOf(1 - side, 0x18d1, -1)) {
+    if (battleLoss && toGrave && Ov002_CountActiveCardsOf(1 - side, NITRO_UNIT, -1)) {
         Ov002_FindNodeWhereFromSlot(self, Ov002_TryTriggerLinkedNitroUnit, &event);
     }
     if (battleLoss && toGrave && Card_IsRoid(id)) {
@@ -378,7 +373,7 @@ void Ov002_HandleSlotDepartureEffects(SlotDepartureEvent event, Ov002Slot *self,
             }
         }
     }
-    if (id == 0x18aa && countsAsDestroyed && Ov002_FindInDeckById(side, 0x1445) >= 0) {
+    if (id == WINGED_KURIBOH && countsAsDestroyed && Ov002_FindInDeckById(side, 0x1445) >= 0) {
         Ov002_TryTriggerEffect(PACK(side, eventType, 16, 0x1445, 0x400000), 0, event.raw);
     }
     if (Card_GetType(id) == 11 && countsAsDestroyed && toGrave) {
@@ -422,7 +417,7 @@ void Ov002_HandleSlotDepartureEffects(SlotDepartureEvent event, Ov002Slot *self,
     }
 
     switch (id) {
-    case 0x14a5:
+    case MAKYURA_THE_DESTRUCTOR:
         if (effectAllowed && toGrave && !self->card.used) {
             Ov002_QueueCardActivation(owner, GRAVE, copy);
             Ov002_AddPlayerEffect(owner, (u16)id, 1, (u16)copy);
@@ -443,7 +438,7 @@ void Ov002_HandleSlotDepartureEffects(SlotDepartureEvent event, Ov002Slot *self,
     case OJAMA_TOKEN_1671:
     case OJAMA_TOKEN_1672:
         if (countsAsDestroyed) {
-            Ov002_QueueLoseLifePointsByEffect(side, 300, 0, 0x166a);
+            Ov002_QueueLoseLifePointsByEffect(side, 300, 0, OJAMA_TRIO);
         }
         break;
     case MANTICORE_OF_DARKNESS:
@@ -517,7 +512,7 @@ void Ov002_HandleSlotDepartureEffects(SlotDepartureEvent event, Ov002Slot *self,
         break;
     }
     if (checkEffects) {
-        if (countsAsDestroyed && monsterType == 17 && Ov002_CountFaceUpCardsOf(side, 0x1782)) {
+        if (countsAsDestroyed && monsterType == 17 && Ov002_CountFaceUpCardsOf(side, MOKEY_MOKEY)) {
             for (j = 5; j <= 10; j++) {
                 if (Ov002_IsCardActiveAt(side, j, MOKEY_MOKEY_SMACKDOWN)) {
                     Ov002_QueueAddSlotEffect(side, j, MOKEY_MOKEY_SMACKDOWN, 2, 0);
@@ -525,7 +520,8 @@ void Ov002_HandleSlotDepartureEffects(SlotDepartureEvent event, Ov002Slot *self,
                     card = (Ov002CardWord *)& gOv002_Duel.players[side & 1];
                     for (i = 0; i <= 4; card = (Ov002CardWord *)((char *)card + sizeof(Ov002Slot)),
                             i++) {
-                        if (Ov002_GetSlotCardId(side, i) == 0x1782 && HALF((char *)card, 0x38) &&
+                        if (Ov002_GetSlotCardId(side, i) == MOKEY_MOKEY &&
+                                HALF((char *)card, 0x38) &&
                                 !(TURN.leavingSlots & (1 << (i + (side << 4))))) {
                             Ov002_QueueAddSlotEffect(side, i, (u16)((u8)side | ((u8)j << 8)), 8, 0);
                         }
@@ -547,9 +543,11 @@ void Ov002_HandleSlotDepartureEffects(SlotDepartureEvent event, Ov002Slot *self,
     }
     if (battleLoss && toGrave && Card_IsDestinyHero(id)) {
         for (int monsterSlot = 0; monsterSlot <= 4; monsterSlot++) {
-            if (monsterSlot != departureSlot && Ov002_IsCardActiveAt(side, monsterSlot, 0x1a03)) {
+            if (monsterSlot != departureSlot &&
+                    Ov002_IsCardActiveAt(side, monsterSlot, DESTINY_HERO_CAPTAIN_TENACIOUS)) {
                 p = owner == TURN.turnPlayer ? 2 : 1;
-                Ov002_QueueAddSlotEffect(side, monsterSlot, 0x1a03, (u16)(((u8)(p & 15) << 4) | 2),
+                Ov002_QueueAddSlotEffect(side, monsterSlot, DESTINY_HERO_CAPTAIN_TENACIOUS,
+                        (u16)(((u8)(p & 15) << 4) | 2),
                         (u16)copy);
             }
         }

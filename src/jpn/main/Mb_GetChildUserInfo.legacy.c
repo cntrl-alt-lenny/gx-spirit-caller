@@ -1,3 +1,4 @@
+#include "../game/download_images.h"
 #include <nitro/os_irq.h>
 
 extern char *gMbWork;

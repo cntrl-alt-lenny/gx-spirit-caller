@@ -1,8 +1,5 @@
 #include "../game/ov002_ai.h"
 
-extern int Ov002_FindExtremeMonsterStat(Ov002Effect *, unsigned short *out);
-extern int Ov002_IsSlotUnaffectedByEffect(Ov002Effect *, int lo, int hi);
-
 int Ov002_AiRepliesWithChthonianBlast(Ov002Effect *effect) {
     unsigned short target;
     int value;

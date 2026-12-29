@@ -54,17 +54,17 @@ int Ov006_InitLimitListScreens(int use3d) {
 }
 
 int Ov006_CloseLimitListScreens(void) {
-    CloseScreens(&gOv006_LimitListScene);
+    CloseScreens(&gOv006_LimitListScene.uses3d);
     return 1;
 }
 
 int Ov006_UpdateLimitListScripts(void) {
-    UpdateScripts(&gOv006_LimitListScene);
+    UpdateScripts(&gOv006_LimitListScene.uses3d);
     return 1;
 }
 
 int Ov006_DrawLimitListScripts(void) {
-    DrawScripts(&gOv006_LimitListScene);
+    DrawScripts(&gOv006_LimitListScene.uses3d);
     return 1;
 }
 

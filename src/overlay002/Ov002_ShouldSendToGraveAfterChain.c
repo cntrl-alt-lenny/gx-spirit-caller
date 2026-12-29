@@ -1,6 +1,6 @@
 #include "game/ov002_chain.h"
+#include "game/card_text.h"
 
-extern int Card_IsMonster(int id);
 extern unsigned int Card_GetIcon(int id);
 
 int Ov002_ShouldSendToGraveAfterChain(Ov002Effect *link) {

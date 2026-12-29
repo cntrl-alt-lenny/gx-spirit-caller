@@ -1,3 +1,5 @@
+#include "game/object_model.h"
+
 int Object3d_GetTextureRepeatMask(int sMode, int tMode) {
     if (sMode) {
         if (tMode) {

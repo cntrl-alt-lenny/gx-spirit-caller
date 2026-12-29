@@ -1,16 +1,13 @@
 struct Ov002StatusPanel;
 #include "../game/ov002_animation.h"
 #include "../game/ov002_turn.h"
-
+#include "../game/scene2d.h"
+#include "../game/sound_state.h"
 
 /* The music and the picture of each result, WIN_LOCAL, WIN_OTHER and WIN_DRAW. */
 enum { MUSIC_WIN = 0x2a, MUSIC_LOSS = 0x2b, MUSIC_DRAW = 0x2c, RESULT_SPRITE = 0x4c };
 
-extern int Ov002_GetFieldSpellSound(int cardId);
-extern int Sound_FadeOut(unsigned int id, int frames);
 struct SoundEntry;
-extern struct SoundEntry *Sound_PlayMusic(int music, int flags, int value, int fade);
-extern void Ov002_StartResultBanner(Ov002StatusPanel *self);
 
 int Ov002_UpdateDuelResultEffect(Ov002Animation *self) {
     switch (self->step) {

@@ -1,15 +1,14 @@
+#include "game/ov002_duel_info.h"
 #include "game/ov002_oam.h"
 #include "game/ov002_status.h"
 #include <nnsys/g2d.h>
-
-extern int gOv002_DuelInfo[];
 
 void Ov002_DrawLifePoints(Ov002StatusPanel *self, int side) {
     int digits[5];
     Ov002StatusSprite digit, icon, bar;
     int y, x, value, i, cursor, n, reverse;
 
-    x = side == (gOv002_DuelInfo[1] ^ 1) ? 0xa8 : 0x33;
+    x = side == (gOv002_DuelInfo.localPlayer ^ 1) ? 0xa8 : 0x33;
     y = (4 - self->slide) * - 3;
     value = self->lifePoints[side];
     if (value >= 99999) {
@@ -30,7 +29,7 @@ void Ov002_DrawLifePoints(Ov002StatusPanel *self, int side) {
         NNS_G2dEntryOamManagerOam(&gOv002_DuelSpriteOamManager, &digit, 1);
     }
     icon.attr = ((x & 0x1ff) << 16) | ((y & 0xff) | 0x40002000);
-    if (side == (gOv002_DuelInfo[1] ^ 1)) {
+    if (side == (gOv002_DuelInfo.localPlayer ^ 1)) {
         reverse = 1;
     } else {
         reverse = 0;
@@ -48,11 +47,11 @@ void Ov002_DrawLifePoints(Ov002StatusPanel *self, int side) {
         n = 8000;
     }
     n = (n + 99) / 100;
-    reverse = side == (gOv002_DuelInfo[1] ^ 1);
+    reverse = side == (gOv002_DuelInfo.localPlayer ^ 1);
     bar.attr = 0x6000;
     bar.tile = (0x2680 + reverse * 0x180) / 32;
     y += reverse * 4;
-    if (side == (gOv002_DuelInfo[1] ^ 1)) {
+    if (side == (gOv002_DuelInfo.localPlayer ^ 1)) {
         cursor += 0x50;
         while (n > 0) {
             cursor -= 16;

@@ -1,8 +1,6 @@
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_turn.h"
-
-/* x not 0: face-up monsters only; y not 0: attack position only */
-extern int Ov002_CountMonstersWithFilters(int side, int x, int y);
+#include "game/ov002_field_counts.h"
 
 /* In Main Phase 1 (any time through the Spell/Trap table), if the other player has a face-up
  * monster. */

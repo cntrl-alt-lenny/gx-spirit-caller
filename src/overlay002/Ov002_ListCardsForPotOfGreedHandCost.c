@@ -1,9 +1,9 @@
 #include "game/card_ids.h"
 #include "game/ov002_field.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_list_actions.h"
 
 extern int Card_HasSameName(int first, int second);
-extern int Ov002_GoesToGrave(int copy);
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 
 /* Lists the hand card if it is a Pot of Greed that would go to the graveyard. */
 void Ov002_ListCardsForPotOfGreedHandCost(int player, int unusedCardId, int index) {

@@ -1,7 +1,6 @@
 #include "game/ov002_effect_steps.h"
-
-extern void Ov002_RequestChooseOtherHandCard(int player, int effectId, int reveal);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
+#include "game/ov002_queue.h"
+#include "game/ov002_request.h"
 
 /* Each player picks a card from the other's hand, and the two cards change hands.
  * targets[0] and targets[1] keep the two copies. */

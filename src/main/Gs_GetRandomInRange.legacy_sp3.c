@@ -1,6 +1,7 @@
 /* Gs_GetRandomInRange: a random number from `lower` up to, but not including,
  * `upper`. */
-extern int Gs_NextRandom(void);
+
+#include "game/gs_encoding.h"
 
 int Gs_GetRandomInRange(int lower, int upper) {
     int range = upper - lower;

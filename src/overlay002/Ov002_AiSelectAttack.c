@@ -1,18 +1,10 @@
 #include "game/ov002_prediction.h"
 #include "game/ov002_decision_cards.h"
+#include "game/ov002_attack.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_slot_stats.h"
 
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_CountMonsters(int player);
-extern int Ov002_CountMonstersByPosition(unsigned int side, unsigned int id);
-extern int Ov002_HasAttackOption(int player, int slot, int mode);
-extern int Ov002_HasPiercingDamage(int player, int slot);
-extern int Ov002_AiIsMultipleAttackMonster(int cardId);
-extern int Ov002_AiIsRiskyBattleTarget(int id);
-extern int Ov002_AiPredictRemovalByEffect(int player, int source, int target);
-extern int Ov002_AiEvaluateAttackTargets(int player, int attacker, int checkCost,
-        Ov002AttackPrediction *out, int mandatory);
 extern void Ov002_CopyDuelBytes(void *destination, const void *source, int size);
 
 /* Chooses the computer's next attack and leaves it in AI_ATTACK; 0 when there is none it wants.

@@ -3,6 +3,12 @@
 #include "../game/ov002_records.h"
 #include "../game/ov002_turn.h"
 #include "game/card_ids.h"
+#include "../game/card_text.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_counters.h"
+#include "../game/ov002_effects.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_slot_stats.h"
 
 /* A bit of slots[PLAYER_EFFECTS].flags: a monster of the player went from the field to the grave.
  * Last Will asks for it. */
@@ -14,19 +20,7 @@ enum { RECORD_TRIBUTES = 30 };
 
 extern Ov002CardWord gOv002_MovingCard;
 extern u32 Card_GetLevel(int id);
-extern int Card_IsMonster(int id);
 extern int Card_IsToken(int id);
-extern void Ov002_AppendSlotEffect(int player, int slot, int kindAndParameter, int pair, int value);
-extern void Ov002_CopyCardWord(Ov002CardWord *dst, const Ov002CardWord *src);
-extern u32 Ov002_FindCard(u32 copy);
-extern void Ov002_RemoveCardAt(int player, int kind, int extra);
-extern void Ov002_PlaceCardAt(int player, int area, int value, Ov002CardWord *card);
-extern void Ov002_AddToActiveCardCounters(int player, int cardId, int amount);
-extern void Ov002_SetActiveCardFlag5(int player, int cardId);
-extern void *Ov002_GetCardWord(int player, int area, int index);
-extern int Ov002_GetBattlePositionAt(int player, int area, int index);
-extern int Ov002_IsCardVisible(int player, int area, int index);
-extern int Ov002_IsScreenCommandBusy(int screen);
 
 /* Show the tribute, tell the cards that count such moves, then move the card to its destination. */
 void Ov002_CommandTributeCard(void) {

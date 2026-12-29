@@ -1,3 +1,4 @@
+#include "../game/format_text.h"
 #include "game/types.h"
 
 typedef short s16;
@@ -162,14 +163,14 @@ int Os_FormatTextToBuffer(char *out, u32 size, const char *format, char *args) {
         switch (*format) {
         case 'd':
         case 'i':
-            goto number;
+            break;
         case 'o':
             base = 8;
             flags |= SPEC_UNSIGNED;
-            goto number;
+            break;
         case 'u':
             flags |= SPEC_UNSIGNED;
-            goto number;
+            break;
         case 'X':
             letterOffset = 'A' - 10;
             goto hexadecimal;
@@ -250,7 +251,6 @@ int Os_FormatTextToBuffer(char *out, u32 size, const char *format, char *args) {
             break;
         }
 
-number:
         prefixCount = 0;
         if (flags & SPEC_LEFT) {
             flags &= ~SPEC_ZERO;

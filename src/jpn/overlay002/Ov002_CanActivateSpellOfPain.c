@@ -1,6 +1,5 @@
 #include "../game/ov002_effect.h"
-
-extern int Ov002_GetEffectDamageSides(Ov002Effect *effect);
+#include "../game/ov002_costs.h"
 
 int Ov002_CanActivateSpellOfPain(Ov002Effect *effect, Ov002Effect *previous) {
     if (previous == 0) {

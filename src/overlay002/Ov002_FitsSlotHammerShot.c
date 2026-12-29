@@ -1,6 +1,5 @@
 #include "game/ov002_chain.h"
-
-extern int Ov002_GetSlotAttack(int player, int slot);
+#include "game/ov002_slot_stats.h"
 
 /* Fits face-up monsters in Attack Position. Once Ov002_ResolveDestroyByExtremeStat has stored the
  * highest ATK in targets[0] and set statStored, only monsters with that ATK fit. */

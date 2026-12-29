@@ -1,10 +1,10 @@
 #include "game/ov002_turn.h"
 #include "game/ov002_battle.h"
+#include "game/ov002_events.h"
+#include "game/ov002_slot_stats.h"
 
-extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Card_IsFusion(int id);
 extern int Card_IsInNeosGroup(int card);
-extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
 
 int Ov002_TriggerEndPhaseNeosFusions(int turnPlayer, int effectValue) {
     unsigned i;

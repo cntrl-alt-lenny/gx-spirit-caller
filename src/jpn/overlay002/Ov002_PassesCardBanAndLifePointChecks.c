@@ -1,8 +1,8 @@
 #include "game/card_ids.h"
 #include "../game/ov002_field.h"
-
-extern int Ov002_IsCardProhibited(int cardId, int copy);
-extern int Ov002_CountActiveCards(int id);
+#include "../game/ov002_costs.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_slot_stats.h"
 
 /* The card is not prohibited, and the player can pay 500 Life Points for each Chain Energy with
  * some left. */

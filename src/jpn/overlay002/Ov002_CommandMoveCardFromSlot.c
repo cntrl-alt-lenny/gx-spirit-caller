@@ -2,23 +2,16 @@
 #include "../game/ov002_prompt.h"
 #include "../game/ov002_turn.h"
 #include "game/card_ids.h"
+#include "../game/card_text.h"
+#include "../game/ov002_counters.h"
+#include "../game/ov002_effects.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_records.h"
+#include "../game/ov002_slot_stats.h"
 
 extern Ov002CardWord gOv002_MovingCard;
 extern unsigned int Card_GetLevel(int id);
-extern int Card_IsMonster(int id);
 extern int Card_IsToken(int id);
-extern void Ov002_AddToDuelRecord(int id, int amount);
-extern void Ov002_AppendSlotEffect(
-        int player, int slot, int kindAndParameter, int pair, int value);
-extern void Ov002_CopyCardWord(Ov002CardWord *dst, const Ov002CardWord *src);
-extern void Ov002_RemoveCardAt(int player, int kind, int extra);
-extern void Ov002_PlaceCardAt(int player, int area, int value, Ov002CardWord *card);
-extern void Ov002_AddToActiveCardCounters(int player, int cardId, int amount);
-extern void Ov002_SetActiveCardFlag5(int player, int cardId);
-extern void *Ov002_GetCardWord(int player, int area, int index);
-extern int Ov002_GetBattlePositionAt(int player, int area, int index);
-extern int Ov002_IsCardVisible(int player, int area, int index);
-extern void Ov002_SetPlayerFlag(int player, int bit, int enabled);
 
 /* Moves the card at the source location to the destination and has the screen show the move; a
  * move to the removed cards is not animated. COMMAND.c holds flags. An index that takes area + index past the Field slot selects a saved
@@ -33,7 +26,7 @@ void Ov002_CommandMoveCardFromSlot(void) {
     int flags;
     Ov002CardWord *card;
     int area;
-    int moveMarks;                  /* command bits 4 and 5 copied to card->unk15 */
+    int moveMarks;                  /* command bits 4 and 5 copied to card->moveMarks */
     Ov002CardLocation from, to;
 
     src = COMMAND.source;
@@ -57,7 +50,7 @@ void Ov002_CommandMoveCardFromSlot(void) {
         card->destroyed = 0;
         card->battleDestructionMark = 0;
         card->fromEarlierTurn = 0;
-        card->unk15 = moveMarks;
+        card->moveMarks = moveMarks;
         if (targetArea == GRAVE && !Card_IsToken(card->id)) {
             if (area < MONSTER_SLOTS && !(flags & 8) && Card_IsMonster(card->id)) {
                 if (player == targetPlayer) {
@@ -81,7 +74,7 @@ void Ov002_CommandMoveCardFromSlot(void) {
         case EXTRA_DECK:
         case DECK:
             card->marked = 0;
-            card->unk15 = 0;
+            card->moveMarks = 0;
             card->used = 0;
             break;
         case REMOVED:

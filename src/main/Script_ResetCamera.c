@@ -1,3 +1,4 @@
+#include "game/script_views.h"
 #include <nitro/mi.h>
 
 #include "game/script_objects.h"

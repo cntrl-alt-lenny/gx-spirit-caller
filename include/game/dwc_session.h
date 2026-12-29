@@ -10,9 +10,13 @@
 #ifndef GAME_DWC_SESSION_H_
 #define GAME_DWC_SESSION_H_
 
+#include "game/socket_start.h"
+#include "game/runtime_length.h"
+#include "game/friend_key.h"
+#include "game/dwc_status.h"
 #include "game/dwc_console_id.h"
 #include "buddy_service.h"
-#include "dwc_record.h"
+#include "saved_user.h"
 #include "wcm_records.h"
 
 struct DwcHttp;
@@ -83,8 +87,8 @@ typedef struct {
     void (*free)(int block, void *p, int size);
     unsigned char dmaNumber;
     unsigned char mode;
-    unsigned char unk0a;
-    unsigned char unk0b;
+    unsigned char networkFilter;
+    unsigned char skipNetworkCheck;
 } DwcLinkSettings;                  /* 0xc bytes */
 
 /* ---- The search for an access point (DwcAp_GetWorkBlock) ---- */
@@ -94,14 +98,14 @@ typedef struct DwcApContext {
     void *(*alloc)(int block, int size);
     void (*free)(int block, void *p, int size);
     unsigned char allocated;        /* 0x08: one bit for each block */
-    unsigned char unk09;            /* what DwcAp_GetState returns */
+    unsigned char currentState;     /* what DwcAp_GetState returns */
     unsigned char state;            /* 0x0a: DwcAp_GetState() when the error came (guess) */
     unsigned char unk0b;
     int error;                      /* 0x0c: from DwcAp_RecordError */
     int checkError;                 /* 0x10: (guess) set after the connection check */
-    unsigned char unk14;
+    unsigned char networkResult;    /* result at the furthest state reached */
     unsigned char networkKind;      /* 0x15 */
-    unsigned char unk16;
+    unsigned char highestState;     /* excludes states 16 and above */
     unsigned char selectedKind;     /* 0x17: from DwcAp_StoreSelectedKind */
 } DwcApContext;                     /* 0x18 bytes */
 
@@ -156,11 +160,11 @@ typedef struct DwcApWork {
     WepOptions wep;                 /* 0xcb8 */
     unsigned char dmaNumber;        /* 0xd0a */
     unsigned char mode : 2;         /* 0xd0b */
-    unsigned char unkd0b : 2;
+    unsigned char useConnectOption40000 : 2;
     unsigned char retries : 4;
-    unsigned char unkA : 4;         /* 0xd0c: DwcLinkSettings.unk0a */
-    unsigned char unkB : 2;         /* DwcLinkSettings.unk0b */
-    unsigned char unkd0c : 2;
+    unsigned char networkFilter : 4;    /* 0xd0c: DwcLinkSettings.networkFilter */
+    unsigned char skipNetworkCheck : 2; /* DwcLinkSettings.skipNetworkCheck */
+    unsigned char hasMoreMatches : 2;
     unsigned char networkKind;      /* 0xd0d: below 6: a saved connection is in use (guess) */
     unsigned char unkd0e;
     unsigned char candidate;        /* 0xd0f: the one being searched for, in candidates or,
@@ -169,7 +173,8 @@ typedef struct DwcApWork {
     signed char channel;            /* 0xd11: of the search, from 0 */
     unsigned char foundCount;       /* 0xd12 */
     unsigned char joinIndex;        /* 0xd13: the found network being connected to (guess) */
-    unsigned char unkd14[2];
+    unsigned char connectFailure;     /* 0xd14: from DwcAp_HandleWcmNotify */
+    unsigned char attemptIndex;       /* Zero-based rank among seen channels, then attempt count. */
     unsigned short channelMask;     /* 0xd16 */
 } DwcApWork;                        /* 0xd18 bytes */
 
@@ -204,18 +209,6 @@ enum {
 
 /* From Dwc_GetFriendDataType. */
 enum { DWC_RECORD_EMPTY, DWC_RECORD_LOGIN_ID, DWC_RECORD_FRIEND_KEY, DWC_RECORD_PROFILE_ID };
-
-/* This player's own record, kept with the saved game. */
-typedef struct DwcUserData {
-    int size;                       /* 0x40 */
-    DwcRecord tempLoginId;          /* 0x04: used until the server has accepted a login ID */
-    DwcRecord loginId;              /* 0x10 */
-    int profileId;                  /* 0x1c */
-    unsigned int flags;             /* 0x20: bit 0: changed, is to be saved */
-    unsigned int gameCode;          /* 0x24: four letters */
-    int unk28[5];
-    int crc;                        /* 0x3c */
-} DwcUserData;                      /* 0x40 bytes */
 
 /* A text made of a user ID (9 characters), the game code (4) and a player ID (7). */
 enum { DWC_USER_NAME_SIZE = 21, DWC_USER_ID_LENGTH = 9 };
@@ -313,6 +306,10 @@ enum {
 
 /* ---- Friends (gDwcFriends) ---- */
 
+struct WifiSession;
+typedef void (*DwcBuddyCallback)(int friendIndex, struct WifiSession *session);
+int DwcFriends_SetCallbackAndContext(DwcBuddyCallback callback, struct WifiSession *session);
+
 typedef void (*DwcUpdateCallback)(int error, int isChanged, int arg);
 typedef void (*DwcStatusCallback)(int friendIndex, int status, char *location, int arg);
 typedef void (*DwcRemovedCallback)(int removedIndex, int sameAsIndex, int arg);
@@ -338,8 +335,8 @@ typedef struct {
     int statusArg;
     DwcRemovedCallback removedCallback; /* 0x3c */
     int removedArg;
-    void (*buddyCallback)(int friendIndex, int arg);    /* 0x44: a friend has accepted too */
-    int buddyArg;
+    DwcBuddyCallback buddyCallback;    /* 0x44: a friend has accepted too */
+    struct WifiSession *buddyArg;
     int unk4c;
     int unk50;
     /* The game sets these to two of its functions; no call of them is known. */
@@ -566,12 +563,42 @@ extern void *DwcMatch_GetWork(void);
 #define DWC_TICKS_TO_MS(ticks) (((ticks) << 6) / 33514)
 
 /* Used all over this part */
-extern int Dwc_HasError(void);
-extern void Dwc_SetError(int error, int detail);
 extern void Dwc_SetSessionState(int state);
-extern void *Dwc_AllocateMemory(int allocationKind, int size);
-extern void Dwc_FreeMemory(int allocationKind, void *memory, int size);
 extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);   /* copies memory */
-extern int Runtime_GetStringLength(const char *text);                                 /* length of a text */
+/* Runtime_GetStringLength  length of a text */
+
+extern int DWC_CheckHasProfile(DwcUserData *self);
+extern int DWC_CheckUserData(DwcUserData *p);
+extern int DWC_GetGsProfileId(DwcUserData *userData, DwcRecord *friendRecord);
+extern void DWC_LoginIdToUserName(DwcUserData *userData, DwcRecord *loginId, char *out);
+extern void DwcFriends_BeginUpdate(char *unused0, char *unused1, DwcUpdateCallback callback,
+    int arg, DwcStatusCallback statusCallback, int statusArg, DwcRemovedCallback removedCallback,
+    int removedArg);
+extern int DwcFriends_GetBuddyStatus(DwcRecord *friendRecord, GpBuddyStatus *status);
+extern int DwcFriends_HandleAuthorisationNotice(GpConnection **gp, GpMessage *message, void *user);
+extern void DwcFriends_InitWork(DwcFriendsWork *work, GpConnection **gp,
+    unsigned short *playerName, DwcRecord *friends, int friendCount);
+extern void DwcLogin_InitLogin(DwcLoginWork *login, DwcUserData *userData, GpConnection **gp,
+    int productId, unsigned int gameCode, unsigned short *playerName, DwcLoginCallback callback,
+    int arg);
+extern void DwcLogin_StartAuthentication(DwcAuthCallback callback, int arg);
+extern int Dwc_CountWideChars(unsigned short *arr);
+extern int Dwc_DecodeBase64Variant(const char *src, unsigned int len, char *dst, unsigned int size);
+extern void Dwc_FormatDelimitedPair(const char *key, const char *value, char *out, int sep);
+extern void Dwc_HandleBuddyMessage(GpConnection **gp, void *reply, void *user);
+extern void Dwc_HandleFriendUpdateDone(int error, int isChanged, int unused);
+extern void Dwc_HandleGpError(GpConnection **gp, void *reply, void *user);
+extern void Dwc_InitSession(DwcSession *session, DwcUserData *userData, int productId,
+    const char *gameName, const char *secretKey, int sendBufferSize, int receiveBufferSize,
+    DwcRecord *friends, int friendCount);
+extern int Dwc_ReadDelimitedValue(char *key, char *out, char *text, int sep);
+extern void Dwc_ShutDownSession(void);
+extern int Dwc_StartFriendUpdate(int unused, DwcUpdateCallback callback, int arg,
+    DwcStatusCallback statusCallback, int statusArg, DwcRemovedCallback removedCallback,
+    int removedArg);
+extern int Dwc_StartLogin(unsigned short *playerName, int unused, DwcLoginCallback callback,
+    int arg);
+extern int Dwc_StepDisconnect(void);
+extern void Dwc_UpdateSession(void);
 
 #endif /* GAME_DWC_SESSION_H_ */

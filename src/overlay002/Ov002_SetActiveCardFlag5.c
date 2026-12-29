@@ -1,7 +1,6 @@
 #include "game/ov002_effects.h"
-
-extern int Card_IsMonster(int id);
-extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
+#include "game/card_text.h"
+#include "game/ov002_slot_stats.h"
 
 /* Sets flag 5 on every active copy of the card that the player has in the row for its kind. */
 void Ov002_SetActiveCardFlag5(int player, int cardId) {

@@ -1,8 +1,18 @@
+#include "../game/alarm_ops.h"
+#include "../game/cartridge_slot.h"
+#include "../game/display_load.h"
+#include "../game/model_resources.h"
+#include "../game/save_io.h"
+#include "../game/sound_playback.h"
+#include "../game/system_start.h"
+#include "../game/wifi_link.h"
 #include <nitro/gx.h>
 #include <nitro/mi.h>
 #include <nitro/os_time.h>
 #include <nitro/rtc.h>
 #include <nitro/pxi.h>
+
+/* Cartridge_GetHeaderCopy  the cartridge header */
 
 #include "../game/main_loop.h"
 
@@ -11,26 +21,11 @@ enum { GAME_JAPANESE, GAME_USA, GAME_EUROPEAN };
 #define HEADER_REGION 0xf               /* offset of that letter in the cartridge header */
 #define POWER_GRAPHICS 0x20e            /* of POWCNT1: both 2D engines and the 3D engine */
 
-extern void OS_Init(void);
-extern void OS_InitAlarm(void);
 extern void func_0208c758(void);
-extern void GX_Init(void);
-extern void VBlank_StartInterrupt(void);
 extern void FS_Init(u32 dmaChannel);
-extern unsigned int OS_GetArenaLo(unsigned int idx);
-extern unsigned int OS_GetArenaHi(unsigned int idx);
-extern void Sound_Start(void);
 extern void Memory_Init(void);
-extern int Wifi_InitSavedSettingsWithCallbacks(void);
-extern void Task_InitQueues(void);
-extern void Task_SetAllocator(void *(*fn)(int arg));
-extern void Task_SetRemovalCallback(void (*fn)(void *node));
 extern void *Memory_AllocIrqOff(int size);
 extern void Memory_FreeBlockIrqOff(void *block);
-extern void *Cartridge_GetHeaderCopy(void);       /* the cartridge header */
-extern void Save_Init(void);
-extern void G3d_InstallCommandBuffer(int *p);
-extern int Save_WasDamaged(void);
 extern int ErrorScreen_ShowDamagedSave(void);
 extern int gGxDmaChannel;
 extern struct {

@@ -1,3 +1,4 @@
+#include "game/dwc_friends.h"
 #include "game/dwc_session.h"
 
 /* Wifi_HandleLoginResult installs both callbacks together. */

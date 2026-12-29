@@ -1,7 +1,5 @@
 #include "game/ov002_ai.h"
-
-extern int Ov002_AiShouldCounterOpposingThreat(Ov002Effect *effect, Ov002Effect *previous);
-extern int Ov002_AiHasNoOwnSummonEvent(Ov002Effect *effect);
+#include "game/ov002_ai_event.h"
 
 int Ov002_AiRepliesWithSolemnJudgment(Ov002Effect *effect, Ov002Effect *previous) {
     int lifePoints = DUEL.players[effect->player & 1].lifePoints;

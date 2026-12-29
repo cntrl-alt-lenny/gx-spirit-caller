@@ -1,14 +1,11 @@
 #include "../game/ov002_buttons.h"
+#include "../game/ov002_field_selection.h"
 
 enum { PICK_TARGET = 11, PICK_DRAW = 12 };  /* PICK_DRAW is read by Ov002_RunDrawPhase */
 enum { SOUND_DECIDE = 0x3a };
 
 /* A label 0x500 bytes into gOv002_BoardView; the original reads the board's cursor through it. */
 extern struct { char pad0[0x90]; Ov002Selection cursor; } data_ov002_022d1830;
-extern int Ov002_IsKind1SelectionActive(unsigned short *active);
-extern void Ov002_RecordSelectedAction(int player, int area, int index, int action);
-extern void Ov002_SetCardTextView(int showText);
-extern void Ov002_SetActionMenuActive(Ov002ActionMenu *menu, unsigned short active);
 struct SoundEntry;
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 

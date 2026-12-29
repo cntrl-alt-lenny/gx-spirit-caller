@@ -5,9 +5,6 @@
 
 #include <runtime/sinit.h>
 
-extern void Ov019_ConstructInfo(void *obj);
-extern void Ov019_DestructInfo(void *obj);
-
 extern DestructorNode gOv019_InfoDestructor;
 
 #pragma define_section INIT ".init" abs32 RX

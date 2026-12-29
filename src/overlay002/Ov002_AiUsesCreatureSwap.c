@@ -1,8 +1,7 @@
 #include "game/ov002_ai.h"
-
-extern int Ov002_AiScoreCreatureSwapTarget(int player, int slotIndex);
-extern int Ov002_CountMonsters(int player);
-extern int Ov002_AiCompareBoards(int player);
+#include "game/ov002_ai_targets.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_prediction.h"
 
 int Ov002_AiUsesCreatureSwap(Ov002Effect *effect) {
     int i;

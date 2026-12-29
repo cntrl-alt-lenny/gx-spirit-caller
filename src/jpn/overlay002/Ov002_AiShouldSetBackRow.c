@@ -1,9 +1,8 @@
 #include "../game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
 #include "../game/ov002_field.h"
-
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int Ov002_CountInHand(int player, int cardId);
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_field_counts.h"
 
 /* Yes with certain cards active or a face-down Morphing Jar. Otherwise checkHand is needed: yes with
  * 7 or more cards or Uria in hand, or with fewer than two back-row cards Set this turn. */

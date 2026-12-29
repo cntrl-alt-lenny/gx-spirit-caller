@@ -28,4 +28,35 @@ typedef struct Ov002BoardMarkers {
     int unusable;
 } Ov002BoardMarkers;
 
+void Ov002_AddBoardCard(Ov002BoardMarkers *board, int cardId, Ov002BoardLocation *src);
+void Ov002_AddChainLinkDisplay(Ov002BoardMarkers *self, int player, int area, int linkNumber);
+int Ov002_CanPickCursorCard(Ov002BoardMarkers *self);
+int Ov002_CanTouchBoard(Ov002BoardMarkers *board);
+void Ov002_ClearSelectableMasks(Ov002BoardMarkers *board);
+void Ov002_ConsumeMaterialMark(
+        Ov002BoardMarkers *marks, int player, int area, int index, int fusion);
+void Ov002_DrawBoardCursor(Ov002BoardMarkers *self);
+void Ov002_DrawBoardTimersAndWaitIcon(Ov002BoardMarkers *board);
+void Ov002_DrawChainLinks(Ov002BoardMarkers *self);
+void Ov002_DrawMaterialMarks(Ov002BoardMarkers *self);
+void Ov002_DrawOpponentWaitIcon(Ov002BoardMarkers *self);
+void Ov002_DrawSlotRelations(Ov002BoardMarkers *self);
+void Ov002_DrawUnusableZones(Ov002BoardMarkers *self);
+int Ov002_GetBackRowSlotAtX(int unused, int player, int x);
+int Ov002_GetBoardCursorAlpha(Ov002BoardMarkers *self);
+void Ov002_HandleBoardKeys(Ov002BoardMarkers *board);
+void Ov002_InitBoardView(Ov002BoardMarkers *board);
+int Ov002_IsCursorOnOpponentCard(Ov002BoardMarkers *self);
+void Ov002_MarkTributeOrFusionMaterial(
+        Ov002BoardMarkers *marks, int player, int area, int index, int fusion);
+void Ov002_MoveBoardCard(
+        Ov002BoardMarkers *board, int cardId, Ov002BoardLocation *src, Ov002BoardLocation *dst);
+void Ov002_MoveBoardCardImmediately(
+        Ov002BoardMarkers *board, int cardId, Ov002BoardLocation *src, Ov002BoardLocation *dst);
+void Ov002_RefreshSelectableCards(Ov002BoardMarkers *board, int reset);
+int Ov002_SelectBoardByTouch(Ov002BoardMarkers *self, int x, int y);
+void Ov002_SetBoardCursor(struct Ov002BoardMarkers *board, int player, int area, int index);
+void Ov002_ShowBoardCardBriefly(Ov002BoardMarkers *board, int player, int area, int index);
+void Ov002_StartResolvingLinkDisplay(Ov002BoardMarkers *self, int linkNumber);
+
 #endif /* GAME_OV002_MARKERS_H_ */

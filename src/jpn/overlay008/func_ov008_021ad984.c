@@ -1,298 +1,410 @@
-/* Ov008_InitCopiesPage..Ov008_UpdateCopiesPage: the card list page.
+/* The copies page: every copy of one pack, to be ordered one by one.
  *
- * One file because the page state is defined here, with an initialiser: mwcc
- * 2.0 then reads its fields through .bss+0 and forms its address through the
- * symbol, which is where the two pool words for one address come from. */
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef struct { char pad[4]; u16 page:8, cursor:8; u16 count:8, selected:8; u16 delta; char pada[2]; u32 bits[2]; int flags; u32 total; } State;
-typedef struct { char pad[4]; u16 f4:8, f5:8; u16 index:8, other:8; } Selection;
-typedef struct { char pad[0x55c]; int cancel, confirm; char pad2[0xd0]; int flags, changed; } Context;
-typedef struct { u16 count; char pad[50]; } Entry;
-typedef struct { int value; char pad[0x30]; } EntryBits;
-typedef struct { char pad[0x58]; u16 repeat; } Input;
-typedef struct { char pad[0xa60]; u32 limit; } Global;
-typedef struct { char pad[0x54]; u16 pressed, repeat; } Keys;
-typedef struct { int f0; int f4; short next; short f0a; } Node;
+ * One file because the state is defined here: the original loads its address twice in a function,
+ * and mwccarm does that only in the file that defines the object. */
+#include "../game/ov008_core.h"
 
-State gOv008_CopiesPage = {0};
-extern Selection gOv008_PackList;
-extern Context gOv008_Shop;
-extern Entry data_ov008_021b267c[];
-extern EntryBits data_ov008_021b2680[], data_ov008_021b2684[];
-extern Input data_ov008_021b2b60;
-extern Global gSave;
-extern Keys gKeys;
+CopiesPage gOv008_CopiesPage = {0};
 
-extern Node *SpriteList_Add(int which, int slot_i);
-extern void Touch_GetPoint(int *, int *);
-extern u32 Touch_IsPressed(void);
-extern u32 Touch_IsReleased(void);
-extern u32 Touch_IsHeld(void);
-struct SoundEntry;
-extern struct SoundEntry *Sound_PlayEffect(int, int, int, int);
-extern void MIi_CpuCopy16(int unused0, int unused1, int unused2);
-extern void MIi_CpuClearFast(int value, void *dest, int size);
-extern int Ov008_IsTouched(int, int, int, int);
-extern void Ov008_AddSprites(int x, int y, int row, int col, int cell, int scale, int priority, int mode);
-extern void Ov008_DrawPackCursor(int, int);
-extern void Ov008_DrawFrame(void);
-extern void Ov008_GetTouchedScroll(int x, int *out, int a2);
-extern void Ov008_DrawScrollBar(int a0, int a1, int a2);
-extern void Ov008_UpdateInfoForPack(void);
-extern void Ov008_UpdateTotalPrice(void);
-extern int Ov008_HasMorePackText(void);
+/* The arithmetic of the original for a step back: 0xffff, not -1. */
+#define PREVIOUS(row) ((u16)((row) + 0xffff))
+#define SCROLL_UP 0xfffc            /* -SCROLL_STEPS */
 
-void Ov008_InitCopiesPage(int keep)
-{
+/* Opens the page for the selected pack; the total price stays. With `reset` everything is
+ * cleared. */
+void Ov008_InitCopiesPage(int reset) {
     u32 total = gOv008_CopiesPage.total;
-    int index;
-    u16 count;
+    int row;
+    u16 stock;
 
-    MIi_CpuClearFast(0, &gOv008_CopiesPage, sizeof(State));
-    if (keep != 0) return;
-    index = gOv008_PackList.index;
-    count = data_ov008_021b267c[index].count;
-    gOv008_CopiesPage.count = count / 5;
-    if (count % 5 != 0) gOv008_CopiesPage.count++;
-    gOv008_CopiesPage.selected = count;
-    gOv008_CopiesPage.bits[0] = data_ov008_021b2680[index].value;
-    gOv008_CopiesPage.bits[1] = data_ov008_021b2684[index].value;
+    MIi_CpuClearFast(0, &gOv008_CopiesPage, sizeof(CopiesPage));
+    if (reset != 0) {
+        return;
+    }
+    row = gOv008_PackList.selected;
+    stock = gOv008_Shop.packs[row].stock;
+    gOv008_CopiesPage.rows = stock / COPIES_IN_ROW;
+    if (stock % COPIES_IN_ROW != 0) {
+        gOv008_CopiesPage.rows++;
+    }
+    gOv008_CopiesPage.selected = stock;
+    gOv008_CopiesPage.marks[0] = gOv008_Shop.packs[row].ordered[0];
+    gOv008_CopiesPage.marks[1] = gOv008_Shop.packs[row].ordered[1];
     gOv008_CopiesPage.total = total;
 }
 
-void Ov008_ScrollCopiesPage(int x) { int v = gOv008_CopiesPage.page; Ov008_GetTouchedScroll(x, &v, gOv008_CopiesPage.count - 2);if (v != gOv008_CopiesPage.page) { if (gOv008_CopiesPage.page < v) gOv008_CopiesPage.delta = 4; else gOv008_CopiesPage.delta = -4;gOv008_CopiesPage.page = v; } }
+/* Moves the page to where the pen is on the scroll bar. */
+void Ov008_ScrollCopiesPage(int y) {
+    int row = gOv008_CopiesPage.firstRow;
 
+    Ov008_GetTouchedScroll(y, &row, gOv008_CopiesPage.rows - COPY_ROWS);
+    if (row != gOv008_CopiesPage.firstRow) {
+        if (gOv008_CopiesPage.firstRow < row) {
+            gOv008_CopiesPage.scroll = SCROLL_STEPS;
+        } else {
+            gOv008_CopiesPage.scroll = -SCROLL_STEPS;
+        }
+        gOv008_CopiesPage.firstRow = row;
+    }
+}
+
+/* What the pen does while it is down: buttons, scroll bar, and the copies, which are ordered or not
+ * by touching them. The strips above and under the copies scroll too. */
 void Ov008_TouchCopiesPage(void) {
-    int x, y, i, rows, spacing, n, old, left, top; unsigned short index;
+    int x, y, i, top, half, count, old, copyX, copyY;
+    u16 copy;
+
     Touch_GetPoint(&x, &y);
-    if (Ov008_IsTouched(2, 0xa4, 0x2c, 0xbe)) {
-        if (Touch_IsPressed()) gOv008_Shop.confirm = 1;
-        gOv008_Shop.flags |= 2;
-    } else gOv008_Shop.confirm = 0;
-    if (Ov008_IsTouched(0xe3, 0xa4, 0xfd, 0xbe)) {
-        if (Touch_IsPressed()) gOv008_Shop.cancel = 1;
-        gOv008_Shop.flags |= 1;
-    } else gOv008_Shop.cancel = 0;
-    if (gOv008_CopiesPage.count > 2) {
-        if (Ov008_IsTouched(0xdc, 0x19, 0xf4, 0x2e)) {
-            gOv008_Shop.flags |= 0x40;
-            gOv008_CopiesPage.flags = gOv008_Shop.flags;
-            if (data_ov008_021b2b60.repeat == 0) {
-                if (gOv008_CopiesPage.page != 0) {
-                    gOv008_CopiesPage.page = (unsigned short)(gOv008_CopiesPage.page + 0xffff);
-                    gOv008_CopiesPage.delta = 0xfffc;
-                    data_ov008_021b2b60.repeat = 8;
-                }
-            } else data_ov008_021b2b60.repeat--;
+    if (Ov008_IsTouched(TOUCH_BUY)) {
+        if (Touch_IsPressed()) {
+            gOv008_Shop.buyTouched = 1;
         }
-        if (Ov008_IsTouched(0xc, 0xc, 0xd4, 0x14)) {
-            if (data_ov008_021b2b60.repeat == 0) {
-                if (gOv008_CopiesPage.page != 0) {
-                    gOv008_CopiesPage.page = (unsigned short)(gOv008_CopiesPage.page + 0xffff);
-                    gOv008_CopiesPage.delta = 0xfffc;
-                    data_ov008_021b2b60.repeat = 8;
-                }
-            } else data_ov008_021b2b60.repeat--;
+        gOv008_Shop.buttonsDown |= BUTTON_BUY;
+    } else {
+        gOv008_Shop.buyTouched = 0;
+    }
+    if (Ov008_IsTouched(TOUCH_BACK)) {
+        if (Touch_IsPressed()) {
+            gOv008_Shop.backTouched = 1;
         }
-        if (Ov008_IsTouched(0xdc, 0x85, 0xf4, 0x9a)) {
-            gOv008_Shop.flags |= 0x80;
-            gOv008_CopiesPage.flags = gOv008_Shop.flags;
-            if (data_ov008_021b2b60.repeat == 0) {
-                if (gOv008_CopiesPage.count - 2 > gOv008_CopiesPage.page) {
-                    gOv008_CopiesPage.page = (unsigned short)(gOv008_CopiesPage.page + 1);
-                    gOv008_CopiesPage.delta = 4;
-                    data_ov008_021b2b60.repeat = 8;
+        gOv008_Shop.buttonsDown |= BUTTON_BACK;
+    } else {
+        gOv008_Shop.backTouched = 0;
+    }
+
+    if (gOv008_CopiesPage.rows > COPY_ROWS) {
+        if (Ov008_IsTouched(TOUCH_UP)) {
+            gOv008_Shop.buttonsDown |= BUTTON_UP;
+            gOv008_CopiesPage.buttonsDown = gOv008_Shop.buttonsDown;
+            if (gOv008_Shop.repeatDelay == 0) {
+                if (gOv008_CopiesPage.firstRow != 0) {
+                    gOv008_CopiesPage.firstRow = PREVIOUS(gOv008_CopiesPage.firstRow);
+                    gOv008_CopiesPage.scroll = SCROLL_UP;
+                    gOv008_Shop.repeatDelay = REPEAT_FRAMES;
                 }
-            } else data_ov008_021b2b60.repeat--;
+            } else {
+                gOv008_Shop.repeatDelay--;
+            }
         }
-        if (Ov008_IsTouched(0xc, 0x9c, 0xd4, 0xa4)) {
-            if (data_ov008_021b2b60.repeat == 0) {
-                if (gOv008_CopiesPage.count - 2 > gOv008_CopiesPage.page) {
-                    gOv008_CopiesPage.page = (unsigned short)(gOv008_CopiesPage.page + 1);
-                    gOv008_CopiesPage.delta = 4;
-                    data_ov008_021b2b60.repeat = 8;
+        if (Ov008_IsTouched(TOUCH_STRIP_ABOVE)) {
+            if (gOv008_Shop.repeatDelay == 0) {
+                if (gOv008_CopiesPage.firstRow != 0) {
+                    gOv008_CopiesPage.firstRow = PREVIOUS(gOv008_CopiesPage.firstRow);
+                    gOv008_CopiesPage.scroll = SCROLL_UP;
+                    gOv008_Shop.repeatDelay = REPEAT_FRAMES;
                 }
-            } else data_ov008_021b2b60.repeat--;
+            } else {
+                gOv008_Shop.repeatDelay--;
+            }
         }
-        if (Ov008_IsTouched(0xdc, 0x2e, 0xf4, 0x85)) {
+        if (Ov008_IsTouched(TOUCH_DOWN)) {
+            gOv008_Shop.buttonsDown |= BUTTON_DOWN;
+            gOv008_CopiesPage.buttonsDown = gOv008_Shop.buttonsDown;
+            if (gOv008_Shop.repeatDelay == 0) {
+                if (gOv008_CopiesPage.rows - COPY_ROWS > gOv008_CopiesPage.firstRow) {
+                    gOv008_CopiesPage.firstRow = gOv008_CopiesPage.firstRow + 1;
+                    gOv008_CopiesPage.scroll = SCROLL_STEPS;
+                    gOv008_Shop.repeatDelay = REPEAT_FRAMES;
+                }
+            } else {
+                gOv008_Shop.repeatDelay--;
+            }
+        }
+        if (Ov008_IsTouched(TOUCH_STRIP_UNDER)) {
+            if (gOv008_Shop.repeatDelay == 0) {
+                if (gOv008_CopiesPage.rows - COPY_ROWS > gOv008_CopiesPage.firstRow) {
+                    gOv008_CopiesPage.firstRow = gOv008_CopiesPage.firstRow + 1;
+                    gOv008_CopiesPage.scroll = SCROLL_STEPS;
+                    gOv008_Shop.repeatDelay = REPEAT_FRAMES;
+                }
+            } else {
+                gOv008_Shop.repeatDelay--;
+            }
+        }
+        if (Ov008_IsTouched(TOUCH_SCROLL_BAR_VERTICAL)) {
             Ov008_ScrollCopiesPage(y);
-            gOv008_Shop.flags |= 0x100;
-            gOv008_CopiesPage.flags = gOv008_Shop.flags;
+            gOv008_Shop.buttonsDown |= BUTTON_SCROLL_BAR;
+            gOv008_CopiesPage.buttonsDown = gOv008_Shop.buttonsDown;
         }
     }
-    n = data_ov008_021b267c[gOv008_PackList.index].count;
-    rows = n > 5 ? 0x16 : 0x38;
-    n -= gOv008_CopiesPage.page * 5;
-    if (n > 10) n = 10;
-    if (data_ov008_021b267c[gOv008_PackList.index].count > 10)
-        spacing = 0xc8 / ((n > 5 ? 5 : n) * 2);
-    else spacing = 0xe8 / ((n > 5 ? 5 : n) * 2);
-    for (i = 0; i < n; i++) {
-        left = spacing * (i % 5 * 2 + 1) - 4; top = rows + i / 5 * 0x46;
-        if (Ov008_IsTouched(left, top, left + 0x20, top + 0x40)) {
+
+    /* The places as in Ov008_DrawCopies, but two rows start one pixel higher here (22, not 23). */
+    count = gOv008_Shop.packs[gOv008_PackList.selected].stock;
+    top = count > COPIES_IN_ROW ? 22 : 56;
+    count -= gOv008_CopiesPage.firstRow * COPIES_IN_ROW;
+    if (count > COPIES_IN_ROW * COPY_ROWS) {
+        count = COPIES_IN_ROW * COPY_ROWS;
+    }
+    if (gOv008_Shop.packs[gOv008_PackList.selected].stock > COPIES_IN_ROW * COPY_ROWS) {
+        half = 200 / ((count > COPIES_IN_ROW ? COPIES_IN_ROW : count) * 2);
+    } else {
+        half = 232 / ((count > COPIES_IN_ROW ? COPIES_IN_ROW : count) * 2);
+    }
+    for (i = 0; i < count; i++) {
+        copyX = half * (i % COPIES_IN_ROW * 2 + 1) - 4;
+        copyY = top + i / COPIES_IN_ROW * 70;
+        if (Ov008_IsTouched(copyX, copyY, copyX + 32, copyY + 64)) {
             old = gOv008_CopiesPage.cursor;
-            gOv008_CopiesPage.cursor = (unsigned short)i;
+            gOv008_CopiesPage.cursor = i;
             if (Touch_IsPressed()) {
-                gOv008_CopiesPage.selected = (unsigned short)(gOv008_CopiesPage.page * 5 + gOv008_CopiesPage.cursor);
-                index = gOv008_CopiesPage.selected;
-                if (gOv008_CopiesPage.bits[index / 32] & (1 << (index % 32))) {
-                    gOv008_CopiesPage.bits[index / 32] &= ~(1 << (index % 32));
+                gOv008_CopiesPage.selected = gOv008_CopiesPage.firstRow * COPIES_IN_ROW
+                    + gOv008_CopiesPage.cursor;
+                copy = gOv008_CopiesPage.selected;
+                if (gOv008_CopiesPage.marks[copy / 32] & (1 << (copy % 32))) {
+                    gOv008_CopiesPage.marks[copy / 32] &= ~(1 << (copy % 32));
                     Ov008_UpdateTotalPrice();
-                    Sound_PlayEffect(0x43, -1, 0, 1);
+                    PLAY_SOUND(SOUND_UNABLE);
                 } else {
-                    gOv008_CopiesPage.bits[index / 32] |= 1 << (index % 32);
+                    gOv008_CopiesPage.marks[copy / 32] |= 1 << (copy % 32);
                     Ov008_UpdateTotalPrice();
-                    if (gOv008_Shop.changed == 0) gOv008_Shop.changed++;
-                    Sound_PlayEffect(0x3a, -1, 0, 1);
+                    if (gOv008_Shop.cartTimer == 0) {
+                        gOv008_Shop.cartTimer++;
+                    }
+                    PLAY_SOUND(SOUND_DECIDE);
                 }
-            } else if (old != gOv008_CopiesPage.cursor) Sound_PlayEffect(0x38, -1, 0, 1);
+            } else if (old != gOv008_CopiesPage.cursor) {
+                PLAY_SOUND(SOUND_CURSOR);
+            }
             break;
         }
     }
-    if (Ov008_IsTouched(0x2e, 0xa4, 0x48, 0xbe)) {
-        gOv008_Shop.flags |= 4;
+
+    if (Ov008_IsTouched(TOUCH_ALL)) {
+        gOv008_Shop.buttonsDown |= BUTTON_ALL;
         if (Touch_IsPressed()) {
-            n = data_ov008_021b267c[gOv008_PackList.index].count;
-            for (i = 0; i < n; i++) gOv008_CopiesPage.bits[i / 32] |= 1 << (i % 32);
+            count = gOv008_Shop.packs[gOv008_PackList.selected].stock;
+            for (i = 0; i < count; i++) {
+                gOv008_CopiesPage.marks[i / 32] |= 1 << (i % 32);
+            }
             Ov008_UpdateTotalPrice();
-            if (gOv008_Shop.changed == 0) gOv008_Shop.changed++;
-            Sound_PlayEffect(0x3a, -1, 0, 1);
+            if (gOv008_Shop.cartTimer == 0) {
+                gOv008_Shop.cartTimer++;
+            }
+            PLAY_SOUND(SOUND_DECIDE);
         }
     }
-    if (Ov008_IsTouched(0x4a, 0xa4, 0x64, 0xbe)) {
-        gOv008_Shop.flags |= 8;
+    if (Ov008_IsTouched(TOUCH_NONE)) {
+        gOv008_Shop.buttonsDown |= BUTTON_NONE;
         if (Touch_IsPressed()) {
-            n = data_ov008_021b267c[gOv008_PackList.index].count;
-            for (i = 0; i < n; i++) gOv008_CopiesPage.bits[i / 32] &= ~(1 << (i % 32));
+            count = gOv008_Shop.packs[gOv008_PackList.selected].stock;
+            for (i = 0; i < count; i++) {
+                gOv008_CopiesPage.marks[i / 32] &= ~(1 << (i % 32));
+            }
             Ov008_UpdateTotalPrice();
-            Sound_PlayEffect(0x43, -1, 0, 1);
+            PLAY_SOUND(SOUND_UNABLE);
         }
     }
-    if (Ov008_HasMorePackText() && Ov008_IsTouched(0xe3, 0, 0x100, 0x14)) gOv008_Shop.flags |= 0x400;
+    if (Ov008_HasMorePackText() && Ov008_IsTouched(TOUCH_NEXT_PAGE)) {
+        gOv008_Shop.buttonsDown |= BUTTON_NEXT_PAGE;
+    }
 }
 
-void Ov008_DrawCopies(int a) {
-    int n = data_ov008_021b267c[gOv008_PackList.index].count;
-    int i, count = n, offset = 0, tile, x, y, index, spacing, ybase, page;
-    page = gOv008_CopiesPage.page;
-    ybase = n > 5 ? 23 : 56;
-    tile = gOv008_PackList.f4 % 8 + gOv008_PackList.f5;
-    struct { unsigned int attr; unsigned short tile; unsigned short pad; } obj;
-    if (a != 0) {
-        if (a > 0) { offset = (4-a)*18; page--; }
-        else offset = a * -18;
-        index = page * 5;
-        count -= index;
-        if (count > 15) count = 15;
-        if (gOv008_CopiesPage.cursor > count - 6) gOv008_CopiesPage.cursor = (unsigned short)(count-6);
+/* Draws the copies, the cursor, and a tick on those that are ordered. While the page scrolls there
+ * is one row more, and no cursor. */
+void Ov008_DrawCopies(int scroll) {
+    int stock = gOv008_Shop.packs[gOv008_PackList.selected].stock;
+    int i, count = stock, offset = 0, slot, x, y, copy, half, top, row;
+    Sprite sprite;
+
+    row = gOv008_CopiesPage.firstRow;
+    top = stock > COPIES_IN_ROW ? 23 : 56;
+    slot = gOv008_PackList.first % LIST_SLOTS + gOv008_PackList.column;
+    if (scroll != 0) {
+        if (scroll > 0) {
+            offset = (SCROLL_STEPS - scroll) * 18;
+            row--;
+        } else {
+            offset = scroll * -18;
+        }
+        copy = row * COPIES_IN_ROW;
+        count -= copy;
+        if (count > COPIES_IN_ROW * (COPY_ROWS + 1)) {
+            count = COPIES_IN_ROW * (COPY_ROWS + 1);
+        }
+        if (gOv008_CopiesPage.cursor > count - (COPIES_IN_ROW + 1)) {
+            gOv008_CopiesPage.cursor = count - (COPIES_IN_ROW + 1);
+        }
     } else {
-        index = page * 5;
-        count -= index;
-        if (count > 10) count = 10;
-        if (gOv008_CopiesPage.cursor > count - 1) gOv008_CopiesPage.cursor = (unsigned short)(count-1);
+        copy = row * COPIES_IN_ROW;
+        count -= copy;
+        if (count > COPIES_IN_ROW * COPY_ROWS) {
+            count = COPIES_IN_ROW * COPY_ROWS;
+        }
+        if (gOv008_CopiesPage.cursor > count - 1) {
+            gOv008_CopiesPage.cursor = count - 1;
+        }
     }
-    if ((unsigned int)n > 10) spacing = 200 / ((count > 5 ? 5 : count)*2);
-    else spacing = 232 / ((count > 5 ? 5 : count)*2);
-    if (tile > 7) tile -= 8;
-    for (i=0; i<count; i++) {
-        obj.tile = (unsigned short)((tile*16 + 659) | 0xc00);
-        x = spacing * ((i%5)*2+1)-4;
-        y = (i/5)*70+ybase;
-        obj.attr = ((y-offset)&255) | 0xc000a000 | ((x & 0x1ff) << 16);
-        MIi_CpuCopy16((int)&obj, (int)SpriteList_Add(2,0), 8);
-        if (i == gOv008_CopiesPage.cursor && a == 0) Ov008_DrawPackCursor(x-2,y-2);
-        if (gOv008_CopiesPage.bits[index/32] & (1 << (index%32))) Ov008_AddSprites(x+4,y+16-offset,0,0,28,2,1024,3);
-        index++;
+
+    if ((u32)stock > COPIES_IN_ROW * COPY_ROWS) {
+        half = 200 / ((count > COPIES_IN_ROW ? COPIES_IN_ROW : count) * 2);
+    } else {
+        half = 232 / ((count > COPIES_IN_ROW ? COPIES_IN_ROW : count) * 2);
+    }
+    if (slot > LIST_SLOTS - 1) {
+        slot -= LIST_SLOTS;
+    }
+    for (i = 0; i < count; i++) {
+        sprite.attr2 = (slot * 16 + TILE_PACKS) | ATTR2_PRIORITY(3);
+        x = half * ((i % COPIES_IN_ROW) * 2 + 1) - 4;
+        y = (i / COPIES_IN_ROW) * 70 + top;
+        sprite.attr01 = ATTR01_Y(y - offset) | (ATTR01_32X64 | ATTR01_256_COLOURS) | ATTR01_X(x);
+        COPY_SPRITE(&sprite);
+        if (i == gOv008_CopiesPage.cursor && scroll == 0) {
+            Ov008_DrawPackCursor(x - 2, y - 2);
+        }
+        if (gOv008_CopiesPage.marks[copy / 32] & (1 << (copy % 32))) {
+            Ov008_AddSprites(x + 4, y + 16 - offset, SPRITES_BUTTONS, ANIMATION_BUTTONS, CELL_TICK,
+                BUTTONS_PICTURE, BUTTONS_COLOURS, 3);
+        }
+        copy++;
     }
 }
 
+/* Draws the page and lets it scroll on. */
 void Ov008_DrawCopiesPage(void) {
-    Ov008_DrawCopies((signed char)gOv008_CopiesPage.delta);
-    if (gOv008_CopiesPage.delta != 0) {
-        gOv008_Shop.flags = gOv008_CopiesPage.flags;
-        if ((signed char)gOv008_CopiesPage.delta > 0)
-            gOv008_CopiesPage.delta--;
-        else if ((signed char)gOv008_CopiesPage.delta < 0)
-            gOv008_CopiesPage.delta++;
+    Ov008_DrawCopies((signed char)gOv008_CopiesPage.scroll);
+    if (gOv008_CopiesPage.scroll != 0) {
+        gOv008_Shop.buttonsDown = gOv008_CopiesPage.buttonsDown;
+        if ((signed char)gOv008_CopiesPage.scroll > 0) {
+            gOv008_CopiesPage.scroll--;
+        } else if ((signed char)gOv008_CopiesPage.scroll < 0) {
+            gOv008_CopiesPage.scroll++;
+        }
     }
-    if (gOv008_CopiesPage.count > 2)
-        Ov008_DrawScrollBar(gOv008_CopiesPage.page, gOv008_CopiesPage.count - 2, 1);
+    if (gOv008_CopiesPage.rows > COPY_ROWS) {
+        Ov008_DrawScrollBar(gOv008_CopiesPage.firstRow, gOv008_CopiesPage.rows - COPY_ROWS, 1);
+    }
     Ov008_DrawFrame();
 }
 
+/* Reads the pen and the keys: A orders a copy or not, L orders all, R none, X buys and B goes back.
+ * Returns COPIES_... */
 int Ov008_UpdateCopiesPage(void) {
-    if (gOv008_CopiesPage.delta == 0) {
+    if (gOv008_CopiesPage.scroll == 0) {
         if (Touch_IsReleased()) {
-            if (gOv008_Shop.cancel) {
-                data_ov008_021b2680[gOv008_PackList.index].value = gOv008_CopiesPage.bits[0];
-                data_ov008_021b2684[gOv008_PackList.index].value = gOv008_CopiesPage.bits[1];
-                Sound_PlayEffect(0x42,-1,0,1); return 4;
-            } else if (gOv008_Shop.confirm) {
-                if (gOv008_CopiesPage.total > gSave.limit) { Sound_PlayEffect(0x43,-1,0,1); return 6; } else if ((int)gOv008_CopiesPage.total > 0 && gOv008_CopiesPage.total <= gSave.limit) {
-                    data_ov008_021b2680[gOv008_PackList.index].value = gOv008_CopiesPage.bits[0];
-                    data_ov008_021b2684[gOv008_PackList.index].value = gOv008_CopiesPage.bits[1];
-                    Sound_PlayEffect(0x3a,-1,0,1); return 5;
+            if (gOv008_Shop.backTouched) {
+                gOv008_Shop.packs[gOv008_PackList.selected].ordered[0] = gOv008_CopiesPage.marks[0];
+                gOv008_Shop.packs[gOv008_PackList.selected].ordered[1] = gOv008_CopiesPage.marks[1];
+                PLAY_SOUND(SOUND_RETURN);
+                return COPIES_BACK;
+            } else if (gOv008_Shop.buyTouched) {
+                if (gOv008_CopiesPage.total > gSave.points) {
+                    PLAY_SOUND(SOUND_UNABLE);
+                    return COPIES_TOO_EXPENSIVE;
+                } else if ((int)gOv008_CopiesPage.total > 0
+                        && gOv008_CopiesPage.total <= gSave.points) {
+                    gOv008_Shop.packs[gOv008_PackList.selected].ordered[0]
+                        = gOv008_CopiesPage.marks[0];
+                    gOv008_Shop.packs[gOv008_PackList.selected].ordered[1]
+                        = gOv008_CopiesPage.marks[1];
+                    PLAY_SOUND(SOUND_DECIDE);
+                    return COPIES_BUY;
                 }
             }
-        } else if (Touch_IsHeld()) { Ov008_TouchCopiesPage(); }
-        else {
-            gOv008_CopiesPage.flags = 0;
+        } else if (Touch_IsHeld()) {
+            Ov008_TouchCopiesPage();
+        } else {
+            gOv008_CopiesPage.buttonsDown = 0;
+            if (gKeys.pressed & KEY_A) {
+                int copy = gOv008_CopiesPage.firstRow * COPIES_IN_ROW + gOv008_CopiesPage.cursor;
 
-            if (gKeys.pressed & 1) {
-                int i = gOv008_CopiesPage.page * 5 + gOv008_CopiesPage.cursor;
-                if (gOv008_CopiesPage.bits[i / 32] & (1u << (i % 32))) {
-                    gOv008_CopiesPage.bits[i / 32] &= ~(1u << (i % 32));
-                    Ov008_UpdateTotalPrice(); Sound_PlayEffect(0x43,-1,0,1);
-                } else {
-                    gOv008_CopiesPage.bits[i / 32] |= 1u << (i % 32);
+                if (gOv008_CopiesPage.marks[copy / 32] & (1 << (copy % 32))) {
+                    gOv008_CopiesPage.marks[copy / 32] &= ~(1 << (copy % 32));
                     Ov008_UpdateTotalPrice();
-                    if (!gOv008_Shop.changed) gOv008_Shop.changed++;
-                    Sound_PlayEffect(0x3a,-1,0,1);
-                }
-            } else if (gKeys.repeat & 0x20) {
-                if (gOv008_CopiesPage.cursor < 5) {
-                    if (gOv008_CopiesPage.cursor == 0) gOv008_CopiesPage.cursor = 4;
-                    else gOv008_CopiesPage.cursor--;
-                    Sound_PlayEffect(0x38,-1,0,1);
+                    PLAY_SOUND(SOUND_UNABLE);
                 } else {
-                    if (gOv008_CopiesPage.cursor == 5) gOv008_CopiesPage.cursor = 9;
-                    else gOv008_CopiesPage.cursor--;
-                    Sound_PlayEffect(0x38,-1,0,1);
+                    gOv008_CopiesPage.marks[copy / 32] |= 1 << (copy % 32);
+                    Ov008_UpdateTotalPrice();
+                    if (!gOv008_Shop.cartTimer) {
+                        gOv008_Shop.cartTimer++;
+                    }
+                    PLAY_SOUND(SOUND_DECIDE);
                 }
-            } else if (gKeys.repeat & 0x10) {
-                if (gOv008_CopiesPage.cursor < 5) { gOv008_CopiesPage.cursor = (gOv008_CopiesPage.cursor + 1) % 5; Sound_PlayEffect(0x38,-1,0,1); }
-                else { gOv008_CopiesPage.cursor = (gOv008_CopiesPage.cursor + 1) % 5 + 5; Sound_PlayEffect(0x38,-1,0,1); }
-            } else if (gKeys.repeat & 0x40) {
-                if (gOv008_CopiesPage.cursor >= 5) { gOv008_CopiesPage.cursor -= 5; Sound_PlayEffect(0x38,-1,0,1); }
-                else if (gOv008_CopiesPage.page) { gOv008_CopiesPage.page--; Sound_PlayEffect(0x38,-1,0,1); gOv008_CopiesPage.delta = 0xfffc; }
-            } else if (gKeys.repeat & 0x80) {
-                if (gOv008_CopiesPage.cursor < 5) { gOv008_CopiesPage.cursor += 5; Sound_PlayEffect(0x38,-1,0,1); }
-                else if (gOv008_CopiesPage.count - 2 > gOv008_CopiesPage.page) { gOv008_CopiesPage.page++; gOv008_CopiesPage.delta = 4; Sound_PlayEffect(0x38,-1,0,1); }
-            } else if (gKeys.pressed & 2) {
-                data_ov008_021b2680[gOv008_PackList.index].value = gOv008_CopiesPage.bits[0];
-                data_ov008_021b2684[gOv008_PackList.index].value = gOv008_CopiesPage.bits[1];
-                Sound_PlayEffect(0x42,-1,0,1); return 4;
-            } else if (gKeys.pressed & 0x200) {
+            } else if (gKeys.repeated & KEY_LEFT) {
+                if (gOv008_CopiesPage.cursor < COPIES_IN_ROW) {
+                    if (gOv008_CopiesPage.cursor == 0) {
+                        gOv008_CopiesPage.cursor = COPIES_IN_ROW - 1;
+                    } else {
+                        gOv008_CopiesPage.cursor--;
+                    }
+                    PLAY_SOUND(SOUND_CURSOR);
+                } else {
+                    if (gOv008_CopiesPage.cursor == COPIES_IN_ROW) {
+                        gOv008_CopiesPage.cursor = COPIES_IN_ROW * COPY_ROWS - 1;
+                    } else {
+                        gOv008_CopiesPage.cursor--;
+                    }
+                    PLAY_SOUND(SOUND_CURSOR);
+                }
+            } else if (gKeys.repeated & KEY_RIGHT) {
+                if (gOv008_CopiesPage.cursor < COPIES_IN_ROW) {
+                    gOv008_CopiesPage.cursor = (gOv008_CopiesPage.cursor + 1) % COPIES_IN_ROW;
+                    PLAY_SOUND(SOUND_CURSOR);
+                } else {
+                    gOv008_CopiesPage.cursor = (gOv008_CopiesPage.cursor + 1) % COPIES_IN_ROW
+                        + COPIES_IN_ROW;
+                    PLAY_SOUND(SOUND_CURSOR);
+                }
+            } else if (gKeys.repeated & KEY_UP) {
+                if (gOv008_CopiesPage.cursor >= COPIES_IN_ROW) {
+                    gOv008_CopiesPage.cursor -= COPIES_IN_ROW;
+                    PLAY_SOUND(SOUND_CURSOR);
+                } else if (gOv008_CopiesPage.firstRow) {
+                    gOv008_CopiesPage.firstRow--;
+                    PLAY_SOUND(SOUND_CURSOR);
+                    gOv008_CopiesPage.scroll = SCROLL_UP;
+                }
+            } else if (gKeys.repeated & KEY_DOWN) {
+                if (gOv008_CopiesPage.cursor < COPIES_IN_ROW) {
+                    gOv008_CopiesPage.cursor += COPIES_IN_ROW;
+                    PLAY_SOUND(SOUND_CURSOR);
+                } else if (gOv008_CopiesPage.rows - COPY_ROWS > gOv008_CopiesPage.firstRow) {
+                    gOv008_CopiesPage.firstRow++;
+                    gOv008_CopiesPage.scroll = SCROLL_STEPS;
+                    PLAY_SOUND(SOUND_CURSOR);
+                }
+            } else if (gKeys.pressed & KEY_B) {
+                gOv008_Shop.packs[gOv008_PackList.selected].ordered[0] = gOv008_CopiesPage.marks[0];
+                gOv008_Shop.packs[gOv008_PackList.selected].ordered[1] = gOv008_CopiesPage.marks[1];
+                PLAY_SOUND(SOUND_RETURN);
+                return COPIES_BACK;
+            } else if (gKeys.pressed & KEY_L) {
                 int i;
-                int n = data_ov008_021b267c[gOv008_PackList.index].count;
-                for (i = 0; i < n; i++) gOv008_CopiesPage.bits[i / 32] |= 1u << (i%32);
+                int stock = gOv008_Shop.packs[gOv008_PackList.selected].stock;
+
+                for (i = 0; i < stock; i++) {
+                    gOv008_CopiesPage.marks[i / 32] |= 1 << (i % 32);
+                }
                 Ov008_UpdateTotalPrice();
-                if (!gOv008_Shop.changed) gOv008_Shop.changed++;
-                Sound_PlayEffect(0x3a,-1,0,1);
-            } else if (gKeys.pressed & 0x100) {
+                if (!gOv008_Shop.cartTimer) {
+                    gOv008_Shop.cartTimer++;
+                }
+                PLAY_SOUND(SOUND_DECIDE);
+            } else if (gKeys.pressed & KEY_R) {
                 int i;
-                int n = data_ov008_021b267c[gOv008_PackList.index].count;
-                for (i = 0; i < n; i++) gOv008_CopiesPage.bits[i / 32] &= ~(1u << (i%32));
-                Ov008_UpdateTotalPrice(); Sound_PlayEffect(0x43,-1,0,1);
-            } else if (gKeys.pressed & 0x400) {
-                if (gOv008_CopiesPage.total > gSave.limit) { Sound_PlayEffect(0x43,-1,0,1); return 6; } else if ((int)gOv008_CopiesPage.total > 0 && gOv008_CopiesPage.total <= gSave.limit) {
-                    data_ov008_021b2680[gOv008_PackList.index].value = gOv008_CopiesPage.bits[0];
-                    data_ov008_021b2684[gOv008_PackList.index].value = gOv008_CopiesPage.bits[1];
-                    Sound_PlayEffect(0x3a,-1,0,1); return 5;
+                int stock = gOv008_Shop.packs[gOv008_PackList.selected].stock;
+
+                for (i = 0; i < stock; i++) {
+                    gOv008_CopiesPage.marks[i / 32] &= ~(1 << (i % 32));
+                }
+                Ov008_UpdateTotalPrice();
+                PLAY_SOUND(SOUND_UNABLE);
+            } else if (gKeys.pressed & KEY_X) {
+                if (gOv008_CopiesPage.total > gSave.points) {
+                    PLAY_SOUND(SOUND_UNABLE);
+                    return COPIES_TOO_EXPENSIVE;
+                } else if ((int)gOv008_CopiesPage.total > 0
+                        && gOv008_CopiesPage.total <= gSave.points) {
+                    gOv008_Shop.packs[gOv008_PackList.selected].ordered[0]
+                        = gOv008_CopiesPage.marks[0];
+                    gOv008_Shop.packs[gOv008_PackList.selected].ordered[1]
+                        = gOv008_CopiesPage.marks[1];
+                    PLAY_SOUND(SOUND_DECIDE);
+                    return COPIES_BUY;
                 }
             }
         }
     }
-    Ov008_UpdateInfoForPack(); return 0;
+    Ov008_UpdateInfoForPack();
+    return COPIES_NOTHING;
 }

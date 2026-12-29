@@ -1,6 +1,2 @@
-/* gGsDataModKey (4 bytes, 4-aligned): string constant. "mod" (3 chars + NUL). Reader(s): No outgoing
- * relocs in this span (plain text, not pointers) -- relocs.txt cross-checked over
- * 0x021012dc-0x021012e0. Not const: ground truth section is .data (delinks.txt); matches this wave's
- * canonical non-const char[] convention (gOv008_CardPicturePathFormat.c).
- */
+/* String used by GsData_HandleGetDataReply and GsData_HandleSetDataReply. */
 char gGsDataModKey[4] = "mod";

@@ -1,23 +1,10 @@
+#include "../game/script_layers.h"
+#include "../game/script_views.h"
 #include "../game/script_objects.h"
 
 #include <nitro/mi.h>
 
 ScriptPlayer gScriptPlayer = {0};
-
-extern int Script_UpdateAll(ScriptPlayer *player);
-extern int Script_DrawAll(ScriptPlayer *player);
-/* Each object type has its own setup, release and close routines. */
-extern int Script_ClearSharedObjects(void);
-extern int Script_InitCameraPool(int count);
-extern int Script_FreeCameraPool(void);
-extern int Script_InitLightPool(int count);
-extern int Script_FreeLightPool(void);
-extern int Script_InitBackgroundPool(int count);
-extern int Script_FreeBackgroundPool(void);
-extern int Script_InitSpritePool(int count);
-extern int Script_FreeSpritePool(void);
-extern int Script_InitEffectPool(int count);
-extern int Script_FreeEffectPool(void);
 
 int ScriptPlayer_Update(void) {
     ScriptPlayer *player = &gScriptPlayer;

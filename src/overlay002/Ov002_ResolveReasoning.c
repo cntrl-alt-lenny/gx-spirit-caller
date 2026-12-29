@@ -1,27 +1,20 @@
 #include "game/ov002_battle.h"
 #include "game/ov002_choice_ids.h"
 #include "game/ov002_effect_steps.h"
+#include "game/card_text.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_dialog_text.h"
+#include "game/ov002_display_commands.h"
+#include "game/ov002_events.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_piles.h"
+#include "game/ov002_queue_moves.h"
+#include "game/ov002_request.h"
+#include "game/ov002_summon.h"
+#include "game/ov002_summon_rules.h"
 
 extern unsigned int Card_GetLevel(int id);
-extern int Card_IsMonster(int id);
 extern int Card_CanBeNormalSummoned(int id);
-extern void Ov002_ShowOpponentSelection(int player, int selection);
-extern int Ov002_CountMonstersInDeck(int player);
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_IsCardVisible(int player, int area, int index);
-extern int Ov002_CanSpecialSummon(int player);
-extern int Ov002_CanSpecialSummonCard(int player, int cardId);
-extern void Ov002_QueueShowTargetAtDeckTop(int player);
-extern void Ov002_QueueSendCardId(int player, int cardId);
-extern void Ov002_SendDeckTopToGrave(int player, int count, int opposing);
-extern void Ov002_QueueFlipDeckTopDisplay(int player);
-extern void Ov002_QueueDeckShuffle(int player);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern void Ov002_RequestShowOtherDeck(int player);
-extern void Ov002_RequestNumber(int player, int effectId, int amount);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
-extern void Ov002_FormatDialogNumber(char *destination, const char *format, int value);
 
 /* The other player declares a level. Cards go from the top of the Deck to the Graveyard until a
  * monster that can be Normal Summoned turns up. It is summoned if its level was not declared and

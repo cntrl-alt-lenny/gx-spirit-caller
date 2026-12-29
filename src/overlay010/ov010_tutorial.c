@@ -1,4 +1,13 @@
+#include "game/puzzle_path.h"
+#include "game/runtime_string.h"
+#include "game/vram_banks.h"
 #include "game/data_strings.h"
+
+/*
+ * File_Read  reads from a file
+ * Vram_BeginSubBgPaletteLoad  call before GXS_LoadBGExtPltt
+ * Vram_EndSubBgPaletteLoad  call afterwards
+ */
 
 /* The tutorial: the list of its texts, the chosen text, and the way between them.
  *
@@ -108,17 +117,6 @@ typedef FsFile File;
 #define MAX_MOSAIC 15
 
 extern int gGxDmaChannel;           /* the DMA channel for video memory; -1: copy without DMA */
-
-extern char *STD_SearchString(char *text, const char *pattern);
-extern int File_Read(struct FsFile *file, void *dst, int length);     /* reads from a file */
-/* Finds out what may be in the list, and what the player has read. */
-extern void Tutorial_ListShown(u32 *shown, u32 *read);
-/* The first only finds out where a text ends, for Text_GetEndPoint; the second draws it into tiles
- * with 256 colours. */
-extern void Text_Measure(TextState *text, char *string, int x, int y, int size);
-extern void Text_Draw8bpp(TextState *text, char *string, char *tiles, int x, int y, int size);
-extern void Vram_BeginSubBgPaletteLoad(void);    /* before and after GXS_LoadBGExtPltt */
-extern void Vram_EndSubBgPaletteLoad(void);
 
 static const TileArea titleArea = { 0, 1, 28, 2 };
 static const BarCells barCells = { {
@@ -1251,9 +1249,9 @@ static inline void markCompleteParts(void) {
                 itemIndex = Ov005_GetNextChild(tutorial->tree, &walks[level]);
                 if (level == 0) {
                     if (complete == 1 && hasBit(save->tutorialRead, part) == 1) {
-                        save->tutorialComplete |= 1 << index;
+                        save->tutorial.complete |= 1 << index;
                     } else {
-                        save->tutorialComplete &= ~(1 << index);
+                        save->tutorial.complete &= ~(1 << index);
                     }
                     part = itemIndex;
                     index++;

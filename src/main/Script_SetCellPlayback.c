@@ -1,3 +1,4 @@
+#include "game/script_layers.h"
 #include "game/script_objects.h"
 
 /* A negative index sets every animation of this sprite. */

@@ -1,24 +1,24 @@
+#include "game/ov002_effect_cards.h"
 #include "game/ov002_field.h"
 #include "game/card_ids.h"
-
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
+#include "game/ov002_slot_stats.h"
+#include "game/ov002_summon_rules.h"
 
 /* Ov002_CanTribute for a summon: some cards can never be used this way, two only in some
  * states. */
 int Ov002_CanTributeForSummon(int player, int slotPlayer, int slot) {
     switch (Ov002_GetSlotCardId(slotPlayer, slot)) {
-    case 0x1422:
-    case 0x14f8:
-    case 0x14f9:
-    case 0x154f:
-    case 0x1550:
-    case 0x1551:
+    case ARMY_ANT_TOKEN:
+    case KURIBOH_TOKEN:
+    case SHEEP_TOKEN:
+    case SHEEP_TOKEN_154F:
+    case SHEEP_TOKEN_1550:
+    case SHEEP_TOKEN_1551:
     case OJAMA_TOKEN_1670:
     case OJAMA_TOKEN_1671:
     case OJAMA_TOKEN_1672:
         return 0;
-    case 0x19ee:
+    case FLUFFY_TOKEN:
         if ((SLOT(slotPlayer, slot).flags >> 18) & 1) {
             return 0;
         }

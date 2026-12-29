@@ -1,19 +1,13 @@
+#include "game/ov002_ai_cards.h"
 #include "../game/ov002_turn.h"
 #include "../game/ov002_battle.h"
 #include "../game/ov002_chain.h"
+#include "../game/card_text.h"
+#include "../game/ov002_list_actions.h"
+#include "../game/ov002_selection.h"
+#include "../game/ov002_slot_effects.h"
 
-enum {
-    DUST_TORNADO = 0x137c,
-    MONSTER_RELIEF = 0x1579,
-    D_D_DESIGNATOR = 0x16d3,
-    GOOD_GOBLIN_HOUSEKEEPING = 0x1888,
-    ELEMENTAL_ABSORBER = 0x1a19
-};
-
-extern int Ov002_CountListableCards(int player, int card, int filter);
-extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
 extern int Card_HasSameName(int first, int second);
-extern int Card_IsMonster(int id);
 
 /* The Parasite Paracide marker is checked against the copy in hand. */
 int Ov002_FilterRequestedHandCard(int player, int area, int index) {

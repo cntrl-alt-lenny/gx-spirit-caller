@@ -1,10 +1,10 @@
 #include "../game/ov002_oam.h"
 #include "../game/ov002_status.h"
 #include <nnsys/g2d.h>
+#include "../game/scene2d.h"
 
 typedef unsigned short u16;
 typedef unsigned int u32;
-extern void G2x_SetPlaneBrightness(volatile u16 *reg, int planes, int brightness);
 
 void Ov002_DrawResultBanner(Ov002StatusPanel *status) {
     Ov002StatusSprite sprite;

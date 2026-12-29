@@ -1,3 +1,4 @@
+#include "game/gs_data.h"
 #include "game/data_strings.h"
 
 /* GsData_ProcessReplies: repeatedly locate a 7-byte-separated chunk via
@@ -7,8 +8,6 @@
  */
 
 extern char *GsData_FindFinalMarker(char *cur, int len);
-extern void GsData_XorWithKey(signed char *buf, int len);
-extern void GsData_DispatchReply(char *self, int offset);
 
 int GsData_ProcessReplies(char *cur, int remaining) {
     int len;

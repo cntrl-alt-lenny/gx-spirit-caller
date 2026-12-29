@@ -2,7 +2,7 @@
 
 extern int gEffectE1102CardReturn;
 extern u32 gEffectE1102CardMove8[];
-extern unsigned char gEffectE1102CardFade[];
+#include "game/script_fragments.h"
 extern ScriptModelData gEffectModelData[];
 
 u32 gEffectE1102CardCommands[] = {

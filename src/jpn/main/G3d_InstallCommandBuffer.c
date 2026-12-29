@@ -1,9 +1,6 @@
-/* G3d_InstallCommandBuffer: claim the gG3dGeBuffer slot if currently null —
- * zero out the arg's first int and then save the arg pointer.
- *
- * If the global slot is null on entry, *arg = 0 then global = arg.
- * If non-null, fall through with no side effect.
- */
+/* Only the first buffer is installed. */
+
+#include "../game/model_resources.h"
 
 extern int *gG3dGeBuffer;
 

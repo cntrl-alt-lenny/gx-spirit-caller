@@ -1,15 +1,10 @@
+#include "../game/sound_commands.h"
+#include "../game/sound_files.h"
 #include <nnsys/snd_arc.h>
 #include <nnsys/snd_arc_info.h>
 
 #include "../game/library_objects.h"
 #include "../game/sound.h"
-
-extern int LoadSingleWaves(SndWaveArc *waveArc, SndBank *bank, int slot, unsigned int file,
-    SndHeap *heap);
-extern void *Snd_GetOrLoadBank(int file, SndHeap *heap, int setAddress);
-extern int NNSi_SndArcLoadWaveArc(int waveArchive, unsigned int flags, SndHeap *heap,
-    int setAddress, void **out);
-extern void SND_AssignWaveArc(SndBank *bank, int slot, SndWaveArc *waveArc);
 
 /* Gets a bank and its wave archives, loading what flags (SND_LOAD_...) allow; *out gets the
  * address of the bank. Returns 0, or 4 or 5 for a missing bank or wave archive entry, 8 or 9 for

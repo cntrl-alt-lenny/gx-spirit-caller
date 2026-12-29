@@ -1,3 +1,4 @@
+#include "../game/runtime_math.h"
 #include "../game/pow_tables.h"
 #include "../game/float_constants.h"
 
@@ -16,14 +17,11 @@
 typedef unsigned int u32;
 #define HI(x) (((int *)&(x))[1])
 #define LO(x) (((u32 *)&(x))[0])
-extern double Runtime_AbsoluteDouble(double value);
 extern double _dadd(double, double);
 extern double _dsub(double, double);
 extern double _dmul(double, double);
 extern double _ddiv(double, double);
 extern double _dsqrt(double);
-extern double scalbn(double, int);
-extern double _dflt(int x);
 extern double _f2d(float);
 extern int gErrno;
 #define A(a,b) _dadd((a),(b))

@@ -1,6 +1,5 @@
+#include "../game/sound_playback.h"
 #include "../game/sound_state.h"
-
-extern void Sound_SetFaderValue(SoundRamp *ramp, int value);
 
 /* Sets an entry up for a sound. Music that was waiting keeps its other state bits and its link. */
 void Sound_InitEntry(SoundEntry *entry, int id, int index) {

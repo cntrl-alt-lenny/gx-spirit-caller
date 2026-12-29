@@ -1,8 +1,5 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_TributeOwnSlots(int player, int mask);
-extern void Ov002_StartKind10SlotSelection(int player, int selectionCard, Ov002SlotTest filter);
-extern int Ov002_IsTargetPicked(void);
+#include "../game/ov002_leave_field.h"
 
 /* The player picks a monster, which is tributed together with this card. */
 int Ov002_StartHandOfNephthys(Ov002Effect *effect) {

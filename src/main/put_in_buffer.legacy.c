@@ -1,3 +1,4 @@
+#include "game/cps_receive.h"
 #include "game/data_strings.h"
 
 #include "game/cps.h"
@@ -9,11 +10,6 @@
 #define RING_DESTINATION 2
 #define RING_SOURCE (RING_DESTINATION + CPS_MAC_SIZE)
 #define RING_TYPE (RING_SOURCE + CPS_MAC_SIZE)
-
-extern u8 *gCPS_ReceiveBuffer;
-extern volatile u32 gCpsReceiveBufferSize;
-extern volatile u32 gCpsReceiveWriteOffset;
-extern volatile u32 gCpsReceiveReadOffset;
 
 /* Stores a frame in the receive ring: its length, the destination and source MAC addresses, then
  * `packet` from its type field on and `data`. Drops it when it is no IP or ARP packet or when the

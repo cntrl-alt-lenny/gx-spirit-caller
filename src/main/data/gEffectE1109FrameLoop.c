@@ -1,6 +1,6 @@
 #include "game/script_commands.h"
 
-extern unsigned char gEffectE1109Unload[];
+#include "game/script_fragments.h"
 extern u32 gEffectE1109MaterialCommands[];
 
 u32 gEffectE1109FrameLoop[] = {

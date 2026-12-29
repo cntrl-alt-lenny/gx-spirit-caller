@@ -1,3 +1,4 @@
+#include "game/sound_commands.h"
 #include <nitro/snd.h>
 
 /* format: 1 for 8-bit samples. The five options are packed into one word of the command. */

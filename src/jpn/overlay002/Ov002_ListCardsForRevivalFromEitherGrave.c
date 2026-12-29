@@ -1,7 +1,6 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Card_IsMonster(int id);
-extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
+#include "../game/card_text.h"
+#include "../game/ov002_summon_rules.h"
 
 void Ov002_ListCardsForRevivalFromEitherGrave(int player, int unusedEffectId, int unusedFilter) {
     int j;

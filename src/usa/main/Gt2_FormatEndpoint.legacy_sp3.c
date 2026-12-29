@@ -1,3 +1,4 @@
+#include "../game/peer_socket.h"
 #include "../game/ipv4.h"
 #include "../game/network_text.h"
 

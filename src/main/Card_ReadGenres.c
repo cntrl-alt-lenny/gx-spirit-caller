@@ -4,7 +4,6 @@
 
 extern char gCardGenrePath[];
 extern unsigned short Card_GetIndex(int id);
-extern int File_Read(FsFile *file, void *dst, int length);
 
 void Card_ReadGenres(int card, int *genres) {
     FsFile file;

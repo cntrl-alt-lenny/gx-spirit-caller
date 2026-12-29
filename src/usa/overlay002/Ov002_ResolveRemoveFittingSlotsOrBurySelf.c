@@ -1,9 +1,6 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_ResolveSendActiveSelfToGrave(Ov002Effect *effect, Ov002Effect *unusedPrevious);
-extern int Ov002_GetFittingSlots(void *effect);
-extern int Ov002_RemoveSlotsFromPlay(Ov002Effect *effect, int mask, int flags);
-extern unsigned int Ov002_CountSetBits(unsigned int bits);
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_resolve_moves.h"
 
 /* targetIndex keeps the number of cards removed. */
 int Ov002_ResolveRemoveFittingSlotsOrBurySelf(Ov002Effect *effect, Ov002Effect *previous) {

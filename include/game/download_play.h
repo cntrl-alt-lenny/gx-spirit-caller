@@ -120,17 +120,20 @@ typedef struct {
 /* What the caller of Mb_RegisterGame describes. */
 #include "mb_program.h"
 
+typedef struct {
+    unsigned int address;
+    unsigned int size;
+} MbRomRange;
+
 /* The start of a DS program. Offsets are public knowledge. */
 typedef struct {
     unsigned char unk00[0x20];
     unsigned int arm9Offset;    /* 0x20: in the file */
     unsigned int arm9Entry;     /* 0x24 */
-    unsigned int arm9Address;   /* 0x28 */
-    unsigned int arm9Size;      /* 0x2c */
+    MbRomRange arm9;            /* 0x28 */
     unsigned int arm7Offset;    /* 0x30 */
     unsigned int arm7Entry;     /* 0x34 */
-    unsigned int arm7Address;   /* 0x38 */
-    unsigned int arm7Size;      /* 0x3c */
+    MbRomRange arm7;            /* 0x38 */
     unsigned char unk40[0x20];
     unsigned int cardControl;   /* 0x60 */
     unsigned char unk64[0x1c];

@@ -1,19 +1,13 @@
+#include "../game/sequence_player.h"
+#include "../game/sound_load.h"
+#include "../game/sound_playback.h"
+#include "../game/sound_stream.h"
 #include "../game/sound.h"
 
 typedef unsigned char u8;
-extern void Sound_SetPauseState(SoundEntry *p, u8 b, u8 c);
-extern void Sound_ResumeWaitingMusic(void);
-extern void Sound_StopFlaggedMusic(int a);
-extern int Sound_UpdateCurrentMusicSlot(void);
 extern int Sound_SetVolume(int id, int volume, unsigned short frames);
-extern int Sound_SetTempo(int id, int v);
-extern int Sound_ReleaseOrReloadWaves(SoundLoadRequest *request, int flags, int release);
 struct SoundStreamPlayer;
-extern int Sound_CreateStream(struct SoundStreamPlayer **owner, int index, int id, int arg);
-extern int Sound_StartStream(SoundStreamPlayer *player);
 extern void Sound_StopEntryStream(struct SoundStreamPlayer **p, int fadeFrames);
-extern int Sound_GetStreamPosition(SoundStreamPlayer *ctx);
-extern void NNS_SndPlayerPause(void *handle, int paused);
 
 /* Steps 1 to 3 fade out and pause. On resume, streams restart and sequences
  * may reload waves and unpause. Some kinds jump straight to step 6.

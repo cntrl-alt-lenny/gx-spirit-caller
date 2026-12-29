@@ -1,12 +1,12 @@
-/* strcmp on unsigned bytes. When both texts are equally far from a word boundary it compares word by
- * word, and byte by byte again from the first word that differs or may hold the NUL. */
+/* Equally aligned strings can be compared a word at a time until a word differs
+ * or may contain a null byte. */
 #include <nitro/types.h>
 
 #define BYTE_HIGH_BITS 0x80808080
 #define MINUS_ONE_PER_BYTE 0xfefefeff 
 
 int strcmp(const u8 *left, const u8 *right) {
-    u32 c, other;
+    u32 c, rightWord;
     int diff;
     u32 offset;
 
@@ -31,36 +31,36 @@ int strcmp(const u8 *left, const u8 *right) {
                 if (!c) {
                     return 0;
                 }
-                -- offset;
+                --offset;
             }
-            ++ left;
+            ++left;
             ++right;
         }
         c = *(const u32 *)left;
-        other = *(const u32 *)right;
+        rightWord = *(const u32 *)right;
         if ((c + MINUS_ONE_PER_BYTE) & ~c & BYTE_HIGH_BITS) {
-            goto byte_compare;
+            goto compareBytes;
         }
-        while (c == other) {
+        while (c == rightWord) {
             left += 4;
             right += 4;
             c = *(const u32 *)left;
-            other = *(const u32 *)right;
+            rightWord = *(const u32 *)right;
             if ((c + MINUS_ONE_PER_BYTE) & BYTE_HIGH_BITS) {
-                goto byte_compare;
+                goto compareBytes;
             }
         }
-        -- left;
+        --left;
         --right;
-        goto byte_advance;
-    byte_compare:
+        goto advanceBytes;
+    compareBytes:
         c = *left;
         diff = c - *right;
         if (diff) {
             return diff;
         }
     }
-byte_advance:
+advanceBytes:
     if (!c) {
         return 0;
     }

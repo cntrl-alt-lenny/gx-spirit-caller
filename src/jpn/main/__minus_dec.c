@@ -1,6 +1,6 @@
 /* difference = larger - smaller, where `larger` must not be the smaller one.
  * Digits of `smaller` beyond the 32nd place only decide the rounding. */
-#include "game/base_ten.h"
+#include "../game/base_ten.h"
 
 void __minus_dec(BaseTen *difference, const BaseTen *larger, const BaseTen *smaller) {
     int count;

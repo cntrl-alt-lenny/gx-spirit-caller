@@ -1,6 +1,11 @@
 #include "../game/ov002_field.h"
 #include "game/ov002_command_ids.h"
 #include "game/ov002_decision_cards.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_slot_stats.h"
 
 /* Ov002_QueueSendDeckTop records it too, also for cards that are removed from play instead. */
 #define EVENT_SENT_FROM_DECK 0x1c
@@ -23,13 +28,6 @@ typedef union {
 
 extern u32 Card_GetType(int id);
 extern int Card_IsFusion(int id);
-extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
-extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
-extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
-extern void Ov002_RecordEvent(int event, u32 details);
 
 /* Fusion Monsters come from the Fusion Deck. The card goes to its owner's grave, where some cards
  * trigger, three of them only when the opponent's effect sent them. */
@@ -60,7 +58,7 @@ void Ov002_QueueMoveCopyDeckToGrave(int player, int copy, int opposingEffect) {
     case MANTICORE_OF_DARKNESS:
         Ov002_AddPlayerEffect(owner, (u16)id, 1, (u16)copy);
         break;
-    case 0x106d:
+    case PENGUIN_KNIGHT:
     case DESPAIR_FROM_THE_DARK:
     case 0x1655:
         if (!opposingEffect) {

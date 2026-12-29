@@ -1,6 +1,7 @@
 #include "../game/ov002_turn.h"
 #include "../game/ov002_battle.h"
 #include "game/card_ids.h"
+#include "../game/ov002_events.h"
 
 int Ov002_GetStandbyLifePointCost(int cardId) {
     switch (cardId) {

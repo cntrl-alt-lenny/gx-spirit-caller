@@ -3,7 +3,8 @@
  * advance past two sub-tokens via GsServerList_CStringSize (negative return = error).
  * VERIFIED byte-exact under sp3, incl. the asymmetric adjust order
  * (n-=d;s+=d then s+=d;n-=d) and the final (*s==0)?1:0. */
-extern int GsServerList_CStringSize(signed char *s, int n);
+
+#include "game/server_browser.h"
 
 int GsServerList_CheckStringPairs(signed char *s, int n) {
     while (n > 0 && *s != 0) {

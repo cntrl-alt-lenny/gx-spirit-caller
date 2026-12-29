@@ -1,7 +1,3 @@
-; _u32_div_f — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
-; the original disassembly emitted verbatim as a byte-exact mwasm TU.
-; For reg-alloc-walled functions with no C match (brief 294 endgame).
-
         .text
         .global _u32_div_f
         .global .L_020b3a84             ; _ull_mod enters here

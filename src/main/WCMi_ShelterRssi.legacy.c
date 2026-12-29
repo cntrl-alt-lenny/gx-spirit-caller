@@ -1,3 +1,5 @@
+#include "game/wireless_scan.h"
+
 extern unsigned char gWcmRssiRingIndex;
 extern unsigned char gWcmRssiHistory[];
 

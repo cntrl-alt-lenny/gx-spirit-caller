@@ -1,8 +1,7 @@
 #include "game/ov002_effect.h"
 #include "game/ov002_ai.h"
-
-extern void Ov002_ComputeEffectLifePointChanges(Ov002Effect *self, int *out);
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
+#include "game/ov002_costs.h"
+#include "game/ov002_field_counts.h"
 
 int Ov002_AiUsesMagicalBlast(Ov002Effect *effect, int unused) {
     int lifeChange[2];

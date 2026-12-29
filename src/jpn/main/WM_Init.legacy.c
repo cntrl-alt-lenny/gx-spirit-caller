@@ -1,15 +1,11 @@
-typedef struct {
-    char pad[0x16];
-    unsigned short h_16;
-} state_021a8d2c_h16_t;
+#include "../game/wireless_library.h"
 
-extern state_021a8d2c_h16_t *gWmSystemWork;
 extern int WmInitCore(unsigned char *memory, unsigned int dma, unsigned int size);
 
-int WM_Init(int work, int a1) {
-    int result = WmInitCore((unsigned char *)work, a1, 0xf00);
+int WM_Init(int work, int dma) {
+    int result = WmInitCore((unsigned char *)work, dma, 0xf00);
     if (result == 0) {
-        gWmSystemWork->h_16 = 0;
+        gWmSystemWork->skipStatusInvalidate = 0;
     }
     return result;
 }

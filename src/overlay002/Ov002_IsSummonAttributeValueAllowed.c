@@ -1,8 +1,8 @@
 #include "game/ov002_decision_cards.h"
-
-extern unsigned int Card_GetAttribute(int id);
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_CountEnabledCardsWithCounter(int player, int cardId, int counter);
+#include "game/card_data.h"
+#include "game/ov002_counters.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_summon_rules.h"
 
 /* An active Barrier Statue on either side allows only its own attribute, and an active card 0x197d of
  * the other side forbids the attribute held in its counter. */

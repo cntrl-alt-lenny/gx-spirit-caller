@@ -2,12 +2,9 @@
 #include "game/ov002_effect_cards.h"
 #include "../game/ov002_field.h"
 #include "../game/ov002_summon.h"
-
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
-extern int Ov002_IsZoneUsable(int player, int slot);
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_slot_stats.h"
+#include "../game/ov002_summon_rules.h"
 
 /* Each part must be a monster the player can Tribute (on the opponent's side only a face-up one),
  * and a Monster Zone must be free or become free. */

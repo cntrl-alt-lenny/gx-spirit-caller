@@ -1,9 +1,7 @@
 #include "game/ov002_summon.h"
-
-extern int Ov002_CountTributableMonstersExcept(int self, int excludeKey);
-extern int Ov002_GetSpecialSummonTributeCount(int cardId);
-extern int Ov002_CountSlotsPassingTest(int (*test)(int, int, int));
-extern int Ov002_FilterTributeForCard6757(int player, int area, int index);
+#include "game/ov002_field_counts.h"
+#include "game/ov002_summon_materials.h"
+#include "game/ov002_summon_rules.h"
 
 int Ov002_HasTributesForCard6757(int player, int cardId) {
     Ov002Selection *choice = &SUMMON;

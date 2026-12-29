@@ -3,22 +3,18 @@
 #include "game/ov002_battle.h"
 #include "game/ov002_chain.h"
 #include "game/ov002_command_ids.h"
+#include "game/ov002_effects.h"
+#include "game/ov002_events.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_queue_moves.h"
 
 /* Flags of Ov002_QueueDependentDepartures. */
 enum { DEPART_BY_OTHER_PLAYER = 1, DEPART_BY_DESTRUCTION = 2, DEPART_TO_GRAVE = 0x1000000 };
 enum { RECORDED_DESTRUCTION = 27 };
 
 extern Ov002Slot gOv002_SavedBattleSlots[];
-extern int Ov002_GetBattleCardIdBeforeAliases(Ov002Slot *slot);
 extern int Card_IsToken(int id);
-extern int Ov002_GoesToGrave(int copy);
-extern int Ov002_IsBattleCardEffectEnabled(Ov002BattleCard *card);
-extern int Ov002_IsSlotUnaffectedByEffect(Ov002Effect *effect, int player, int slot);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern void Ov002_HandleSlotDepartureEffects(SlotDepartureEvent event, Ov002Slot *self, int causeId,
-        unsigned int flags);
-extern void Ov002_RecordEvent(int event, u32 details);
-extern void Ov002_QueueDependentDepartures(Ov002Slot *self, int player, int slot, int flags);
 
 /* Queues the destruction of the attacker (battleSide 0) or the target (1), from the slot saved for the
  * battle. Returns 0 when the card is not there or is not affected. */

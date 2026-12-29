@@ -1,4 +1,5 @@
 #include "../game/ov002_effects.h"
+#include "../game/ov002_slot_effects.h"
 
 void Ov002_RetargetSlotLinks(int oldSource, u16 newSource) {
     int oldPlayer = oldSource & 0xff;

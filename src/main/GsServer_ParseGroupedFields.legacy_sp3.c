@@ -1,12 +1,10 @@
+#include "game/server_browser.h"
 #include "game/network_text.h"
 
 #include "runtime/intrinsics.h"
 #include <runtime/stdio.h>
 
 struct GsServer;
-extern void GsServer_SetStringField(struct GsServer *server, char *name, char *value);
-extern int GsServerList_CStringSize(signed char *s, int n);
-extern int Runtime_GetStringLength(const char *s);
 typedef struct { unsigned char a, b; } BytePair;
 
 void GsServer_ParseGroupedFields(struct GsServer *rec, signed char *p, int n) {

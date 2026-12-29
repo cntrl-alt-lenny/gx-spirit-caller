@@ -1,33 +1,21 @@
 #include "../game/ov002_effect.h"
 #include "../game/ov002_battle.h"
 #include "game/card_ids.h"
+#include "../game/card_text.h"
+#include "../game/ov002_counters.h"
+#include "../game/ov002_display_commands.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_slot_stats.h"
 
 extern Ov002Slot gOv002_SavedBattleSlots, gOv002_SavedTargetSlot;
-extern int Card_IsMonster(int id);
 extern int Card_IsToken(int id);
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_BattleSlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
-extern int Ov002_GetSlotCounterBelowLimit(int player, int slot);
-extern int Ov002_IsBattleCardEffectEnabled(Ov002BattleCard *card);
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_CountFaceUpCardsOf(int player, int id);
-extern int Ov002_IsCardProhibited(int cardId, int copy);
-extern int Ov002_GoesToGrave(int copy);
 extern void Ov002_QueueAddSlotEffect(
         int player, int slot, unsigned short effectKey, int kindAndParameter, unsigned short value);
-extern void Ov002_QueueIncrementOrResetSlotCounter(int player, int slot, int increment);
-extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
-extern void Ov002_SendBattleDestroyedMonster(Ov002Slot *saved, u32 event);
-extern int Ov002_QueueDestroyCardInBattleBuffer(Ov002Effect *effect, int battleSide);
-extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern void Ov002_QueueShowCardEffect(int player, int cardId);
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
-extern void Ov002_QueueDeckShuffle(int player);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
-extern int Ov002_HasFaceUpNonLightMonster(int player);
 
 /* Resolve destroyed monsters from the saved slots. Surviving effects use the live field. */
 int Ov002_ResolveBattleDestruction(int player) {

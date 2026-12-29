@@ -1,9 +1,9 @@
 #include "../game/ov002_effects.h"
 #include "../game/ov002_chain.h"
+#include "../game/card_text.h"
+#include "../game/ov002_slot_stats.h"
 
-extern int Ov002_GetSlotCardId(int player, int slot);
 extern unsigned int Card_GetType(int id);
-extern int Card_IsMonster(int id);
 
 /* Mask bit 0 excludes sources on the same side, bit 1 those on the other side. */
 int Ov002_CountMatchingLinks(

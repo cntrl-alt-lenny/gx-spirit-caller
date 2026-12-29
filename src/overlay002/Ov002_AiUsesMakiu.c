@@ -1,8 +1,7 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
-
-extern int Ov002_CountFaceUpCardsOf(int player, int id);
-extern int Ov002_GetSlotDefense(int player, int slot);
+#include "game/ov002_field_counts.h"
+#include "game/ov002_slot_stats.h"
 
 /* Yes with a face-up Summoned Skull and a face-up opposing monster of at most 2500 DEF. */
 int Ov002_AiUsesMakiu(Ov002Effect *effect) {

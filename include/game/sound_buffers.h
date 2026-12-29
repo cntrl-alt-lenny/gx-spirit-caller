@@ -1,6 +1,7 @@
 #ifndef GAME_SOUND_BUFFERS_H_
 #define GAME_SOUND_BUFFERS_H_
 
+extern char *gSndStreamExtraCommandWork;
 extern const unsigned char gSoundStreamChannelOrder[32];
 /* Paths for sound_data.sdat, ds_data_vow.sdat and ds_data_hed.sdat. */
 extern const char gSoundArchivePath[48];

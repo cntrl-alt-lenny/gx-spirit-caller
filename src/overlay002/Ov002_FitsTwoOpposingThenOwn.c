@@ -1,4 +1,5 @@
 #include "game/ov002_effect_steps.h"
+#include "game/ov002_choose_targets.h"
 
 /* The first two targets must be different opposing cards, the third an own card.
  * Ov002_StoreFieldTargetCopy counts the stored targets in choiceCount. */

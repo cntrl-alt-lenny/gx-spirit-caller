@@ -1,15 +1,9 @@
 #include "game/ov002_oam.h"
 #include "game/ov002_status.h"
 #include <nnsys/g2d.h>
+#include "game/card_text.h"
 
-extern int Link_GetKind(void);
 extern int Link_GetSignalStrength(void);
-extern void Ov002_DrawLifePointChange(Ov002StatusPanel *self, int side);
-extern void Ov002_DrawBattleValues(Ov002StatusPanel *status, int side);
-extern void Ov002_DrawLifePoints(Ov002StatusPanel *self, int side);
-extern void Ov002_DrawResultBanner(Ov002StatusPanel *status);
-extern void Ov002_DrawPortraitsAndTurn(Ov002StatusPanel *status);
-extern void Ov002_DrawPhaseAndMatchStatus(Ov002StatusPanel *status);
 
 void Ov002_DrawDuelStatus(Ov002StatusPanel *self) {
     Ov002StatusSprite sprite;

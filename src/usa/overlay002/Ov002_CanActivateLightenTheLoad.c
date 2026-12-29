@@ -1,10 +1,8 @@
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_battle.h"
 #include "../game/ov002_turn.h"
-
-extern int Ov002_CanActivateOncePerTurn(Ov002Effect *effect, Ov002Effect *unusedContext);
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern char gOv002_HandCounts[]; /* The first player's hand count. */
+#include "../game/ov002_activation.h"
+#include "../game/ov002_field_counts.h"
 
 /* Once per turn, with a listable card in the hand. Protector of the Sanctuary stops it outside
  * the draw phase. */
@@ -19,7 +17,7 @@ int Ov002_CanActivateLightenTheLoad(Ov002Effect *effect, Ov002Effect *context) {
         return 0;
     }
     i = 0;
-    if (i < *(u32 *)(gOv002_HandCounts + PLAYER_OFFSET(effect->player))) {
+    if (i < gOv002_Duel.players[effect->player & 1].handCount) {
         do {
             if (Ov002_CountListableCards(effect->player, effect->id, i) != 0) {
                 return 1;

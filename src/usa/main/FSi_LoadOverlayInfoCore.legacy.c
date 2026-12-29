@@ -1,10 +1,6 @@
 #include <nitro/fs.h>
 #include "../game/file_system.h"
 
-extern int FS_OpenFileDirect(FsFile *file, FSArchive *archive, int start, int end, int a4);
-extern int FS_OpenFileFast(FsFile *file, FsFileId id);
-extern FsFileId FS_GetOverlayFileID(const FsOverlayInfo *info);
-
 /* FS_LoadOverlayInfo for a table that is still on the card. Returns 0 on failure. */
 int FSi_LoadOverlayInfoCore(FsOverlayInfo *info, int processor, unsigned int id,
     FSArchive *archive, unsigned int arm9Offset, unsigned int arm9Size, unsigned int arm7Offset,

@@ -1,3 +1,4 @@
+#include "../game/sound_load.h"
 #include "../game/sound_mutexes.h"
 
 /* One pass of the load thread (Sound_RunLoadThread): finishes the requests whose blocks are
@@ -13,16 +14,13 @@
  * Sound_UnlockForWaitingLoad unlocks the mutex itself before it returns 1, so the two early returns after it
  * do not.
  *
- * finish_request: the original has one copy of this block. */
+ * finishRequest: the original has one copy of this block. */
 #include <nitro/os_thread.h>
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 #include <nnsys/fnd.h>
 #include <nnsys/snd_arc.h>
 #include "../game/sound.h"
-
-extern int Sound_UnlockForWaitingLoad(void);
-extern SoundReadSlot *Sound_FindFreeLoadSlot(SoundArcBlock *block);
 
 #define REG_VCOUNT (*(volatile unsigned short *)0x04000006)
 
@@ -61,7 +59,7 @@ int Sound_ProcessLoadQueue(void) {
                 if (result < 0) {
                     request->state = SOUND_REQUEST_FAILED;
                 } else {
-finish_request:
+finishRequest:
                     request->state = SOUND_REQUEST_READY;
                     active--;
                 }
@@ -72,7 +70,7 @@ finish_request:
                     SoundArcBlock *block;
                     if (id == 0xffff) {
                         if (request->bankWork == 0) {
-                            goto finish_request;
+                            goto finishRequest;
                         }
                         request->state = SOUND_REQUEST_BANK;
                         break;

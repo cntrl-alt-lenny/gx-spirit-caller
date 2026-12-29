@@ -1,14 +1,10 @@
 #include "../game/ov002_summon.h"
 #include "../game/ov002_effect_steps.h"
-
-extern u32 Ov002_FindCard(u32 copy);
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_CanSpecialSummonFromRemoved(int player, int cardPlayer, int index);
-extern int Ov002_CanSpecialSummon(int player);
-extern int Ov002_GoesToGrave(int copy);
-extern void Ov002_QueueMoveCopyRemovedToGrave(u32 player, u32 copy);
-extern void Ov002_StartSpecialSummon(int player, Ov002CardWord *card, int faceUp, int position,
-        u32 sourceAndFlags);
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_summon_rules.h"
 
 int Ov002_ResolveRestoreRemovedCopyOrBury(Ov002Effect *effect) {
     int player = effect->player ^ effect->swapPlayer;

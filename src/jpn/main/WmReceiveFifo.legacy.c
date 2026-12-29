@@ -1,5 +1,6 @@
 /* WmReceiveFifo: an event of the wireless library has arrived. Passes it to the callback of its
  * command, of the indications or of its port, and tells every port when a console comes or goes. */
+#include "../game/wm_operations.h"
 #include "../game/wireless_library.h"
 #include <nitro/mi.h>
 #include <nitro/os_cache.h>
@@ -25,7 +26,7 @@ void WmReceiveFifo(int tag, WmEvent *event, int flag) {
         return;
     }
     DC_InvalidateRange(work->eventBuffer, WM_EVENT_BUFFER_SIZE);
-    if (work->unk016 == 0) {
+    if (work->skipStatusInvalidate == 0) {
         DC_InvalidateRange(work->status, sizeof(WmStatus));
     }
     if (event != work->eventBuffer) {

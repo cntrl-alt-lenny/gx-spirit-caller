@@ -1,7 +1,7 @@
 #include "game/script_assets.h"
 #include "game/script_commands.h"
 
-extern unsigned char gBattleCutInModel2PaletteBrightnessCommands[];
+#include "game/script_fragments.h"
 extern u32 gBattleCutInModel2ExitCommands[];
 extern int gBattleCutInModel2StopCommands;
 extern ScriptModelData gMonplaneModels[];

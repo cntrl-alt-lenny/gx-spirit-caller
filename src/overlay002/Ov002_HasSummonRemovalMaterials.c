@@ -1,15 +1,14 @@
 #include "game/ov002_summon.h"
+#include "game/card_data.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_list_actions.h"
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_slot_stats.h"
+#include "game/ov002_summon_materials.h"
+#include "game/ov002_summon_rules.h"
 
-extern int Ov002_GetSummonRemovalCountPerPass(int cardId);
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_CanSpecialSummon(int player);
-extern int Ov002_GetSlotType(int player, int slot);
-extern int Ov002_CanRemoveFromGrave(int player, int gravePlayer);
-extern int Ov002_CountFreeMonsterZones(int player);
 extern unsigned int Card_GetType(int id);
-extern unsigned int Card_GetAttribute(int id);
-extern int Ov002_SlotHasAttribute(int player, int slot, int bit);
-extern int Ov002_CountListableCards(int player, int card, int filter);
 
 int Ov002_HasSummonRemovalMaterials(int player, int card) {
     int remaining = Ov002_GetSummonRemovalCountPerPass(card);

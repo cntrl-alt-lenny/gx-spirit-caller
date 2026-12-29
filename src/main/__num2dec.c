@@ -2,9 +2,6 @@
  * of the last one. Infinity and NaN stay as __num2dec_internal leaves them. */
 #include "game/base_ten.h"
 
-extern void __num2dec_internal(BaseTen *out, double value);
-extern void __rounddec(BaseTen *number, int count);
-
 void __num2dec(const DigitRequest *request, double value, BaseTen *out) {
     int count = request->requestedDigits;
     int i;

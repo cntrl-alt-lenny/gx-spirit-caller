@@ -1,11 +1,16 @@
+#include "game/display_load.h"
+#include "game/vram_banks.h"
 #include "game/ov022_core.h"
 #include <nitro/gx_load.h>
 
-extern void GX_BeginLoadBGExtPltt(void);        /* opens the extended palettes of the main engine */
-extern void GX_LoadBGExtPltt(void *src, int offset, int size); /* copies to them */
-extern void GX_EndLoadBGExtPltt(void);          /* closes them */
-extern void Vram_BeginSubBgPaletteLoad(void);                /* the same three for the sub engine */
-extern void Vram_EndSubBgPaletteLoad(void);
+/*
+ * GX_BeginLoadBGExtPltt  opens the extended palettes of the main engine
+ * GX_LoadBGExtPltt  copies to them
+ * GX_EndLoadBGExtPltt  closes them
+ * Vram_BeginSubBgPaletteLoad  open the sub engine palettes
+ * GXS_LoadBGExtPltt  copy colours to them
+ * Vram_EndSubBgPaletteLoad  close them
+ */
 
 /* Slots 2 and 3 of the extended palettes: the backgrounds use slot 2. */
 #define SLOT_OFFSET(n) ((n) * 0x2000)

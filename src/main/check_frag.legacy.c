@@ -1,6 +1,7 @@
 /* Collects IP fragments. Returns the packet itself when it is not a fragment, the rebuilt packet
  * when this was the last missing piece, else NULL. For a rebuilt packet *complete is 1 and the
  * caller frees the block, which starts sizeof(CpsEtherHeader) before the packet. */
+#include "game/network_packets.h"
 #include <nitro/os_time.h>
 
 #include "game/cps.h"

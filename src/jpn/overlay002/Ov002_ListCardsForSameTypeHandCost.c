@@ -1,8 +1,8 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/card_text.h"
+#include "../game/ov002_leave_field.h"
 
 extern unsigned int Card_GetType(int id);
-extern int Card_IsMonster(int id);
-extern int Ov002_GoesToGrave(int copy);
 
 void Ov002_ListCardsForSameTypeHandCost(int player, int sourceCardId, int handIndex) {
     int id = gOv002_Duel.players[player & 1].hand[handIndex].id;

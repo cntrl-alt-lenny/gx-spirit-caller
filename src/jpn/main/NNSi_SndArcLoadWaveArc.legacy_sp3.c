@@ -2,6 +2,7 @@
  * Sound_LoadBankWaveArchives.c for the established bitfield type: low24 data +
  * hibyte tag byte, packed into one word). */
 
+#include "../game/sound_files.h"
 #include <nnsys/snd_arc.h>
 #include <nnsys/snd_arc_info.h>
 
@@ -11,9 +12,6 @@ typedef struct {
     unsigned int low24 : 24;
     unsigned int hibyte : 8;
 } Packed0203a5d4;
-
-extern void *LoadWaveArcTable(unsigned int file, SndHeap *heap, int setAddress);
-extern void *Snd_GetOrLoadWaveArchive(int file, SndHeap *heap, int setAddress);
 
 int NNSi_SndArcLoadWaveArc(int waveArchive, unsigned int flags, SndHeap *heap, int setAddress,
     void **out) {

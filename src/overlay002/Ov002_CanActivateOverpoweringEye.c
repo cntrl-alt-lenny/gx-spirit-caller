@@ -1,8 +1,7 @@
 #include "game/ov002_turn.h"
 #include "game/ov002_effect.h"
 #include "game/card_ids.h"
-
-extern int Ov002_CountFaceUpMonstersLinkedToId(int player, int sourceId);
+#include "game/ov002_field_counts.h"
 
 int Ov002_CanActivateOverpoweringEye(Ov002Effect *effect) {
     if (TURN.phase != MAIN_PHASE_1) {

@@ -1,6 +1,5 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_ResolveLifePointChanges(Ov002Effect *effect, Ov002Effect *unusedPrevious);
+#include "game/ov002_resolve.h"
 
 int Ov002_ResolveChangeLifePointsIfActive(Ov002Effect *effect, Ov002Effect *previous) {
     Ov002Slot *row = &SLOT(effect->player, effect->slot);

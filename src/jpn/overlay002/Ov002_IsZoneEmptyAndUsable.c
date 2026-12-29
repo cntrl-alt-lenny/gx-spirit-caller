@@ -1,6 +1,5 @@
 #include "../game/ov002_field.h"
-
-extern int Ov002_IsZoneUsable(int player, int slot);
+#include "../game/ov002_slot_stats.h"
 
 int Ov002_IsZoneEmptyAndUsable(int player, int slot) {
     if (SLOT(player, slot).card.id != 0) {

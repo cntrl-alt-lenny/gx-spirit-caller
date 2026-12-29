@@ -1,3 +1,4 @@
+#include "game/story_events.h"
 #include "game/story_tables.h"
 
 unsigned int Duel_GetBaseResultAmount(int i) {

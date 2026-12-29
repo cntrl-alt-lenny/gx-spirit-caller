@@ -1,9 +1,10 @@
 #include "game/ov002_effects.h"
 #include "game/ov002_turn.h"
+#include "game/card_text.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_slot_stats.h"
 
-extern int Card_IsMonster(int id);
 extern unsigned int Card_GetIcon(int id);
-extern int Ov002_GetSlotCardId(int player, int slot);
 extern char gOv002_Duel_FieldZoneFaceUp[];
 extern char gOv002_Duel_FieldZoneFlags[];     /* flags of the first player's Field Spell Zone */
 
@@ -36,6 +37,7 @@ int Ov002_CountActiveCardsOf(int player, int id, int except) {
     } else {
         if (Ov002_GetSlotCardId(player, FIELD_SLOT) == id) {
             int row = PLAYER_OFFSET(player);
+            /* Keep the byte offset for flags and faceUp to match the indexed load. */
             u32 flags = *(u32 *)(gOv002_Duel_FieldZoneFlags + row);
             if (EFFECT_ACTIVE(*(u16 *)(gOv002_Duel_FieldZoneFaceUp + row), flags) &&
                 !(TURN.leavingSlots & (1 << ((player << 4) + FIELD_SLOT))))

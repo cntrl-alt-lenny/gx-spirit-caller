@@ -1,9 +1,10 @@
+#include "game/gs_sockets.h"
+#include "game/peer_socket.h"
 #include "game/datagrams.h"
 
 extern int Gs_IsSocketReadable(int a0);
 extern int Gs_ReceiveDatagram(int sock, void *buffer, int size, int flags, SocketAddress *from,
                               int *fromLen);
-extern int Gs_GetSocketError(int a);
 
 /* Handles all datagrams that have arrived. */
 int Gt2_ReceiveDatagrams(Gt2Socket *socket) {

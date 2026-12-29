@@ -1,10 +1,5 @@
 #include "game/ov002_areas.h"
-
-extern int Ov002_CanAttack(int player, int slot, int mode);
-extern int Ov002_CanAttackMonster(int player, int slot, int targetPlayer, int targetSlot,
-        int checkRestrictions);
-extern int Ov002_CanAttackDirectlyWithoutBlockers(int player, int slot);
-extern int Ov002_GetDirectAttackEffectMode(int player, int slot, int includeOwn);
+#include "game/ov002_attack.h"
 
 /* Whether the monster can attack and has a target: the other player or a monster. */
 int Ov002_HasAttackOption(int player, int slot, int mode) {

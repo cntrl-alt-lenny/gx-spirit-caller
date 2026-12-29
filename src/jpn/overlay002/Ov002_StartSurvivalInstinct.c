@@ -1,10 +1,7 @@
 #include "game/ov002_choice_ids.h"
 #include "../game/ov002_effect_steps.h"
-
-extern Ov002CardWord *Ov002_GetListCardByOrder(int order);
-extern void Ov002_QueueRemoveFromPlayByGraveCopy(int player, void *card, int opposing);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
+#include "../game/ov002_events.h"
+#include "../game/ov002_queue_moves.h"
 
 /* Cost: choose Grave cards and remove them from play. Their number is kept in targets[0]. */
 int Ov002_StartSurvivalInstinct(Ov002Effect *effect) {

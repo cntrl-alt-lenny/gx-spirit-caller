@@ -2,6 +2,8 @@
 #ifndef GAME_OV005_LOCAL_H_
 #define GAME_OV005_LOCAL_H_
 
+#include "../game/runtime_length.h"
+#include "../game/link_packets.h"
 #include "ov005_core.h"
 #include "scene2d.h"
 
@@ -186,8 +188,8 @@ enum {
     TEXT_KEY_DELETE = 0xfe,
     TEXT_IS_THIS_OK = 0x6a8
 };
-extern int Runtime_GetStringLength(const char *string);       /* length in bytes */
+/* Runtime_GetStringLength  length in bytes */
 extern int Link_GetKind(void);             /* which kind of link: 0 none, 1 wireless, 2 Wi-Fi */
-extern int Link_GetSignalStrength(void);             /* the strength of the signal */
+/* Link_GetSignalStrength  the strength of the signal */
 
 #endif /* GAME_OV005_LOCAL_H_ */

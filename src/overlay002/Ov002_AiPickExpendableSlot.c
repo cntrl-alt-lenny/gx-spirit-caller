@@ -1,18 +1,13 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
+#include "game/card_data.h"
+#include "game/ov002_ai_targets.h"
+#include "game/ov002_prediction.h"
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_slot_stats.h"
 
-extern unsigned int Ov002_Random(unsigned int upperBound);
-extern unsigned int Card_GetAttribute(int id);
 extern unsigned int Card_GetLevel(int id);
 extern int Card_IsSpecialSummonOnly(int card);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_GetSlotController(int player, int slot, int keptOnly);
-extern int Ov002_CountEnabledSlotLinksById(int player, int slot, int sourceId);
-extern void Ov002_AiGetMonsterStats(int player, int slot, int *stats);
-extern int Ov002_AiIsPriorityCard(int id, int excludeConditional);
-extern int Ov002_AiPickMaskedMonsterByStats(int player, unsigned int mask, int attackOrder,
-        int defenceOrder);
-extern int Ov002_AiPickRandomSlot(int player, unsigned int mask);
 
 int Ov002_AiPickExpendableSlot(int player, u32 mask, int limitTo1400) {
     int candidates[FIELD_SLOT + 1];

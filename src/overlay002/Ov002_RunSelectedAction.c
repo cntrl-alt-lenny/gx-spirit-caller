@@ -1,6 +1,5 @@
 #include "game/ov002_turn.h"
-
-extern void Ov002_DispatchSelectedAction(void);
+#include "game/ov002_selection.h"
 
 int Ov002_RunSelectedAction(void) {
     if (DUEL.actionRunning == 0) {

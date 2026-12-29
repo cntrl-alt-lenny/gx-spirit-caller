@@ -1,9 +1,6 @@
 #include "../game/ov002_effect.h"
-
-/* Ov002_ResolveDiscardOrSummonFromHand: tag6 bitfield + if-else 2 helpers (gotcha 7). */
-
-extern int Ov002_ResolveRandomOpponentDiscard(Ov002Effect *effect, Ov002Effect *unusedPrevious);
-extern int Ov002_ResolveSpecialSummonFromHand(Ov002Effect *effect, Ov002Effect *previous);
+#include "../game/ov002_resolve_moves.h"
+#include "../game/ov002_resolve_summon.h"
 
 int Ov002_ResolveDiscardOrSummonFromHand(Ov002Effect *self, Ov002Effect *arg) {
     if (self->event == 0xf) {

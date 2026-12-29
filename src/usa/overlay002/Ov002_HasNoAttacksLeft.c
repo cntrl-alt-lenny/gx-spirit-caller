@@ -1,21 +1,10 @@
-#include "game/ov002_ai_cards.h"
-#include "../game/ov002_battle.h"
+#include "game/ov002_decision_cards.h"
 #include "game/ov002_effect_cards.h"
+#include "../game/ov002_battle.h"
 #include "../game/ov002_effect_steps.h"
-
-/* Its header, ov002_decision_cards.h, cannot be included beside ov002_effect_cards.h. */
-#define TWIN_SWORDS_OF_FLASHING_LIGHT_TRYCE 0x1661
-
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_IsFieldSpell(int cardId);
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_CountMonsters(int player);
-extern int Ov002_SlotHasEffectKind(int player, int slot, int effectId, int kind);
-extern int Ov002_CountEffectiveSlotLinksById(int player, int slot, int sourceId);
-extern int Ov002_CountSlotEffects(int player, int slot, int effectId);
-extern int Ov002_GetSlotEffectValue(int player, int slot, int effectId);
-extern int Ov002_CountOccupiedAttachments(int player, int targetSlot);
-extern int Ov002_CountInGrave(int side, u32 id);
+#include "../game/ov002_attack.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_field_counts.h"
 
 /* Whether the monster in the slot has attacked and may not attack again this turn. */
 int Ov002_HasNoAttacksLeft(int player, int slot) {
@@ -33,7 +22,7 @@ int Ov002_HasNoAttacksLeft(int player, int slot) {
                 }
                 /* fall through */
             case 0x1411:
-            case 0x170a:
+            case MATAZA_THE_ZAPPER:
             case 0x1723:
             case 0x18b9:
             case CYBER_TWIN_DRAGON:

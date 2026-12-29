@@ -1,6 +1,6 @@
 #include "../game/ov002_effects.h"
-
-extern int Ov002_SlotHasAttribute(int player, int slot, int bit);
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_slot_stats.h"
 
 /* Counts the face-up monsters of an attribute, leaving out one slot and those with flag bit 1 or 2
  * set. */

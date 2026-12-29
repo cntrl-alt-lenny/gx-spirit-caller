@@ -1,11 +1,9 @@
 /* Puts a MAC address into the ARP cache. An entry for the address is refreshed; a new one is made
  * only when `create` is set, in a free slot or else over the oldest. */
+#include "../game/network_packets.h"
 #include <nitro/os_time.h>
 
 #include "../game/cps.h"
-
-extern u8 gArpCache_Tick[]; /* gArpCache[0].tick */
-extern int ip_islocal(unsigned int ip);
 
 void reg_arprequest(u8 *mac, u32 address, int create) {
     u16 tick;
@@ -29,7 +27,7 @@ void reg_arprequest(u8 *mac, u32 address, int create) {
     tick = (u16)(OS_GetTick() >> 16);
     for (i = 0; i < CPS_ARP_ENTRY_COUNT; i++) {
         if (gArpCache[i].address == address) {
-            *(u16 *)(gArpCache_Tick + i * sizeof(CpsArpEntry)) = tick;
+            gArpCache[i].tick = tick;
             MI_CpuCopyBytes(mac, gArpCache[i].mac, CPS_MAC_SIZE);
             return;
         }
@@ -52,5 +50,5 @@ void reg_arprequest(u8 *mac, u32 address, int create) {
     }
     gArpCache[chosen].address = address;
     MI_CpuCopyBytes(mac, gArpCache[chosen].mac, CPS_MAC_SIZE);
-    *(u16 *)(gArpCache_Tick + chosen * sizeof(CpsArpEntry)) = tick;
+    gArpCache[chosen].tick = tick;
 }

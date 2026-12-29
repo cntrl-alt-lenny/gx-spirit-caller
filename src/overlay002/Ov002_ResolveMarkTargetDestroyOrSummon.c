@@ -1,25 +1,13 @@
 #include "game/ov002_duel.h"
 #include "game/ov002_choice_ids.h"
 #include "game/ov002_effect_steps.h"
-
-extern int gOv002_PlayerTypes[];
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_CountSlotsWhere(Ov002Effect *effect, Ov002SlotTest test);
-extern int Ov002_CanDestroyOtherFaceUpSpellTrap(Ov002Effect *effect, int player, int slot);
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect,
-        Ov002Effect *unusedContext);
-extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
-extern int Ov002_GetEffectOptionMessage(int id, int index);
-extern int Ov002_AskFromFourOptions(int text, int first, int second, int third, int fourth,
-        u32 flags);
-extern void Ov002_RequestShowSelection(int player, int effectId, int selection);
-extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource,
-        u16 kindAndParameter, u16 value);
-extern int Ov002_IsTargetPicked(void);
-extern int Ov002_DestroySlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_FindFreeMonsterZone(int player);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card,
-        int faceUp, int sourceAndFlags);
+#include "game/ov002_activation_summon.h"
+#include "game/ov002_dialog_text.h"
+#include "game/ov002_effects.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_request.h"
+#include "game/ov002_summon.h"
+#include "game/ov002_summon_rules.h"
 
 /* targets[2] holds the chosen option plus one. */
 int Ov002_ResolveMarkTargetDestroyOrSummon(Ov002Effect *effect, Ov002Effect *context) {

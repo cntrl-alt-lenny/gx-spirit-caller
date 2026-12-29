@@ -1,3 +1,4 @@
+#include "../game/format_text.h"
 #include "../game/character_tables.h"
 
 /* Formats a double as decimal text backwards from the end of a buffer (%e, %f and %g
@@ -5,14 +6,12 @@
  * PRINTF_CONVERSION_MAX. */
 #include <runtime/intrinsics.h>
 
-#include "game/base_ten.h"
+#include "../game/base_ten.h"
 
 #define CHAR_CLASS_UPPER 0x200
 
 extern char gNegativeInfinityUpper[], gMinusInfLowerText[], gUpperNegativeNanText[],
     gMinusNanLowerText[], gInfText[], gInfinityText[], gNanUpperString[], gNanStringLower[];
-extern void round_decimal(BaseTen *d, int n);
-extern void __num2dec(const DigitRequest *request, double value, BaseTen *out);
 
 static inline int isUpper(int c) {
     return c < 0 || c >= 128 ? 0 : gCharClasses[c] & CHAR_CLASS_UPPER;
@@ -21,10 +20,10 @@ static inline int isUpper(int c) {
 char *float2str(double value, char *end, PrintfFormat format) {
     BaseTen decimal;
     DigitRequest request;
-    char *q;
-    char *p;
-    int n, count, sign;
-    int integer, fraction;
+    char *digits;
+    char *cursor;
+    int exponent, remaining, count, exponentSign;
+    int integerDigits, fractionDigits;
 
     if (format.precision > PRINTF_CONVERSION_MAX) {
         return 0;
@@ -32,8 +31,8 @@ char *float2str(double value, char *end, PrintfFormat format) {
     request.unk00 = 0;
     request.requestedDigits = BASE_TEN_DIGITS;
     __num2dec(&request, value, &decimal);
-    q = (char *)decimal.digitBytes + decimal.used;
-    while (decimal.used > 1 && *--q == '0') {
+    digits = (char *)decimal.digitBytes + decimal.used;
+    while (decimal.used > 1 && *--digits == '0') {
         --decimal.used;
         ++decimal.power10;
     }
@@ -43,43 +42,43 @@ char *float2str(double value, char *end, PrintfFormat format) {
         break;
     case 'I':
         if (value < 0) {
-            p = end - 5;
+            cursor = end - 5;
             if (isUpper(format.conversion)) {
-                __memcpy(p, gNegativeInfinityUpper, 5);
+                __memcpy(cursor, gNegativeInfinityUpper, 5);
             } else {
-                __memcpy(p, gMinusInfLowerText, 5);
+                __memcpy(cursor, gMinusInfLowerText, 5);
             }
         } else {
-            p = end - 4;
+            cursor = end - 4;
             if (isUpper(format.conversion)) {
-                __memcpy(p, gInfText, 4);
+                __memcpy(cursor, gInfText, 4);
             } else {
-                __memcpy(p, gInfinityText, 4);
+                __memcpy(cursor, gInfinityText, 4);
             }
         }
-        return p;
+        return cursor;
     case 'N':
         if (decimal.negative) {
-            p = end - 5;
+            cursor = end - 5;
             if (isUpper(format.conversion)) {
-                __memcpy(p, gUpperNegativeNanText, 5);
+                __memcpy(cursor, gUpperNegativeNanText, 5);
             } else {
-                __memcpy(p, gMinusNanLowerText, 5);
+                __memcpy(cursor, gMinusNanLowerText, 5);
             }
         } else {
-            p = end - 4;
+            cursor = end - 4;
             if (isUpper(format.conversion)) {
-                __memcpy(p, gNanUpperString, 4);
+                __memcpy(cursor, gNanUpperString, 4);
             } else {
-                __memcpy(p, gNanStringLower, 4);
+                __memcpy(cursor, gNanStringLower, 4);
             }
         }
-        return p;
+        return cursor;
     }
     /* From the power of the last digit to the power of the first. */
     decimal.power10 += decimal.used - 1;
-    p = end;
-    *--p = 0;
+    cursor = end;
+    *--cursor = 0;
     switch (format.conversion) {
     case 'g':
     case 'G':
@@ -104,97 +103,98 @@ char *float2str(double value, char *end, PrintfFormat format) {
         } else if ((format.precision = decimal.used - (decimal.power10 + 1)) < 0) {
             format.precision = 0;
         }
-        goto fixed_point;
+        goto fixedPoint;
     case 'e':
     case 'E':
     scientific:
         if (decimal.used > format.precision + 1) {
             round_decimal(&decimal, format.precision + 1);
         }
-        n = decimal.power10;
-        sign = '+';
-        if (n < 0) {
-            n = -n;
-            sign = '-';
+        exponent = decimal.power10;
+        exponentSign = '+';
+        if (exponent < 0) {
+            exponent = -exponent;
+            exponentSign = '-';
         }
-        for (count = 0; n || count < 2; ++count) {
-            *--p = n % 10 + '0';
-            n /= 10;
+        for (count = 0; exponent || count < 2; ++count) {
+            *--cursor = exponent % 10 + '0';
+            exponent /= 10;
         }
-        *--p = sign;
-        *--p = format.conversion;
-        if (end - p + format.precision > PRINTF_CONVERSION_MAX) {
+        *--cursor = exponentSign;
+        *--cursor = format.conversion;
+        if (end - cursor + format.precision > PRINTF_CONVERSION_MAX) {
             return 0;
         }
         if (decimal.used < format.precision + 1) {
-            for (n = format.precision + 1 - decimal.used + 1; --n;) {
-                *--p = '0';
+            for (remaining = format.precision + 1 - decimal.used + 1; --remaining;) {
+                *--cursor = '0';
             }
         }
-        for (n = decimal.used, q = (char *)decimal.digitBytes + decimal.used; --n;) {
-            *--p = *--q;
+        for (remaining = decimal.used, digits = (char *)decimal.digitBytes + decimal.used;
+             --remaining;) {
+            *--cursor = *--digits;
         }
         if (format.precision || format.alternate) {
-            *--p = '.';
+            *--cursor = '.';
         }
-        *--p = *decimal.digitBytes;
+        *--cursor = *decimal.digitBytes;
         if (decimal.negative) {
-            *--p = '-';
+            *--cursor = '-';
         } else if (format.sign == PRINTF_SIGN_PLUS) {
-            *--p = '+';
+            *--cursor = '+';
         } else if (format.sign == PRINTF_SIGN_SPACE) {
-            *--p = ' ';
+            *--cursor = ' ';
         }
         break;
     case 'f':
     case 'F':
-    fixed_point:
-        if ((fraction = decimal.used - decimal.power10 - 1) < 0) {
-            fraction = 0;
+    fixedPoint:
+        if ((fractionDigits = decimal.used - decimal.power10 - 1) < 0) {
+            fractionDigits = 0;
         }
-        if (fraction > format.precision) {
-            round_decimal(&decimal, decimal.used - (fraction - format.precision));
-            if ((fraction = decimal.used - decimal.power10 - 1) < 0) {
-                fraction = 0;
+        if (fractionDigits > format.precision) {
+            round_decimal(&decimal, decimal.used - (fractionDigits - format.precision));
+            if ((fractionDigits = decimal.used - decimal.power10 - 1) < 0) {
+                fractionDigits = 0;
             }
         }
-        if ((integer = decimal.power10 + 1) < 0) {
-            integer = 0;
+        if ((integerDigits = decimal.power10 + 1) < 0) {
+            integerDigits = 0;
         }
-        if (integer + fraction > PRINTF_CONVERSION_MAX) {
+        if (integerDigits + fractionDigits > PRINTF_CONVERSION_MAX) {
             return 0;
         }
-        q = (char *)decimal.digitBytes + decimal.used;
-        for (count = 0; count < format.precision - fraction; ++count) {
-            *--p = '0';
+        digits = (char *)decimal.digitBytes + decimal.used;
+        for (count = 0; count < format.precision - fractionDigits; ++count) {
+            *--cursor = '0';
         }
-        for (count = 0; count < fraction && count < decimal.used; ++count) {
-            *--p = *--q;
+        for (count = 0; count < fractionDigits && count < decimal.used; ++count) {
+            *--cursor = *--digits;
         }
-        for (; count < fraction; ++count) {
-            *--p = '0';
+        for (; count < fractionDigits; ++count) {
+            *--cursor = '0';
         }
         if (format.precision || format.alternate) {
-            *--p = '.';
+            *--cursor = '.';
         }
-        if (integer) {
-            for (count = 0; count < integer - decimal.used; ++count) {
-                *--p = '0';
+        if (integerDigits) {
+            for (count = 0; count < integerDigits - decimal.used; ++count) {
+                *--cursor = '0';
             }
-            for (; count < integer; ++count) {
-                *--p = *--q;
+            for (; count < integerDigits; ++count) {
+                *--cursor = *--digits;
             }
         } else {
-            *--p = '0';
+            *--cursor = '0';
         }
         if (decimal.negative) {
-            *--p = '-';
+            *--cursor = '-';
         } else if (format.sign == PRINTF_SIGN_PLUS) {
-            *--p = '+';
+            *--cursor = '+';
         } else if (format.sign == PRINTF_SIGN_SPACE) {
-            *--p = ' ';
+            *--cursor = ' ';
         }
         break;
     }
-    return p;
+    return cursor;
 }

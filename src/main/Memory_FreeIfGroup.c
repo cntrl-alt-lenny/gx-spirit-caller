@@ -1,8 +1,9 @@
+#include "game/heap_ops.h"
 #include "game/memory.h"
 
-#include <nnsys/fnd_heap.h>
+/* Heap_GetBlockGroup  allocation group */
 
-extern unsigned int Heap_GetBlockGroup(unsigned short *p);      /* allocation group */
+#include <nnsys/fnd_heap.h>
 
 void Memory_FreeIfGroup(void *block, void *heap, int group) {
     if (group != Heap_GetBlockGroup(block)) {

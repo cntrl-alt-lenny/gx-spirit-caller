@@ -1,7 +1,16 @@
+#include "game/ov002_decision_cards.h"
+#include "game/ov002_effect_cards.h"
 #include "game/ov002_battle.h"
 #include "game/ov002_turn.h"
 #include "game/ov002_core.h"
-#include "game/card_ids.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_counters.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_records.h"
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_slot_stats.h"
 
 typedef struct {
     int attacker, defender;
@@ -12,41 +21,9 @@ typedef struct {
                          (p) * MONSTER_SLOTS * (int)sizeof(Ov002CardStats) + \
                          (s) * (int)sizeof(Ov002CardStats) + 0x14))
 
-enum {
-    REVERSE_TRAP = 0x1257,
-    HEART_OF_CLEAR_WATER = 0x150a,
-    BUSTER_RANCHER = 0x159e,
-    SKYSCRAPER = 0x18ff,
-    WATER_DRAGON = 0x1951,
-    CYBER_BLADER = 0x1955,
-    ELEMENTAL_HERO_RAMPART_BLASTER = 0x1956,
-    DARK_CITY = 0x1a66
-};
-
 extern int Card_IsElementalHero(int id);
 extern int Card_IsDestinyHero(int id);
 extern int Card_IsInSet1A90(int card);
-extern void Ov002_DestroyMatchingEquips(unsigned player, int slot, int cardId, int destroyNext);
-extern void Ov002_UpdateDuelRecordMax(int id, int value);
-extern int Ov002_CountSlotLinksById(int player, int slot, int sourceId);
-extern int Ov002_CountEnabledSlotLinksById(int player, int slot, int sourceId);
-extern int Ov002_CountEffectiveSlotLinksById(int player, int slot, int sourceId);
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
-extern int Ov002_SumSlotEffectValues(int player, int slot, int effectId);
-extern int Ov002_CountCounters1A90(int player, int slot);
-extern int Ov002_GetSlotCardIdBeforeAliases(int player, int slot);
-extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_CountActiveCardsExceptSides(int cardId, int player, int immunity);
-extern int Ov002_CountMonsters(int player);
-extern int Ov002_GetSpellImmunityMask(int player, int slot);
-extern int Ov002_CountEnabledMonsters1A90(void);
-extern int Ov002_CountInHandByType(int player, int type);
-extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats);
-extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern int Ov002_GetBattleStatModifier(int cardId, int attacking);
 
 /* Read live or cached stats first. Apply the halving effects to each bonus before adding it. */
 void Ov002_ComputeBattleStats(int apply, int cached) {
@@ -89,8 +66,8 @@ void Ov002_ComputeBattleStats(int apply, int cached) {
         out->type = currentStats->kind;
         out->level = currentStats->level;
         out->destroy = 0;
-        out->unk30 = 0;
-        out->unk34 = 0;
+        out->destroyByEffect = 0;
+        out->effectSuppression = 0;
         BATTLE.damage[i].amount = 0;
         currentStats++;
         out++;
@@ -169,7 +146,7 @@ void Ov002_ComputeBattleStats(int apply, int cached) {
             }
         }
     }
-    if (Ov002_SlotHasEffect(attackingPlayer, PLAYER_EFFECTS, BALLISTA_OF_RAMPART_SMASHING)) {
+    if (Ov002_SlotHasEffect(attackingPlayer, PLAYER_EFFECTS, EFFECT_KEY_FACE_DOWN_TARGET)) {
         attackBonus += Ov002_CountEffectiveSlotLinksById(
                                attackingPlayer, BATTLE.slot, BALLISTA_OF_RAMPART_SMASHING) *
                        1500;

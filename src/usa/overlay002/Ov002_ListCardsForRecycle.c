@@ -1,6 +1,5 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Card_IsMonster(int id);
+#include "../game/card_text.h"
 
 /* Every card in the player's graveyard that is not a monster. */
 void Ov002_ListCardsForRecycle(int player, int unusedEffectId, int unusedFilter) {

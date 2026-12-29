@@ -1,14 +1,13 @@
 #include "game/sprite_scripts.h"
 #include "game/script_commands.h"
+#include "game/script_fragments.h"
 
-extern unsigned char gEffectE1109TextureDurationCommands[];
 extern u32 gEffectE1109E02Commands[];
 extern u32 gEffectE1109Mesh8Commands[];
 extern u32 gEffectE1109Mesh9Commands[];
 extern u32 gEffectE1109Mesh11Commands[];
 extern u32 gEffectE1109Mesh12Commands[];
 extern u32 gEffectE1109Mesh13Commands[];
-extern unsigned char gEffectE1109SplitFlags[];
 extern ScriptModelData gEffectModelData[];
 
 SpriteScript_020d39c0 gEffectE1109Script = {

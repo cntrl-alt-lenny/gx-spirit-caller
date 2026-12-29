@@ -5,6 +5,8 @@
 #ifndef GAME_CARTRIDGE_SLOT_H_
 #define GAME_CARTRIDGE_SLOT_H_
 
+#include "game/types.h"
+
 /* Filled by Cartridge_WaitForLock, for CTRDGi_UnlockByProcessor. */
 typedef struct {
     int wasLocked;              /* 0x0: this processor had the slot already */
@@ -58,5 +60,16 @@ int CTRDGi_RestoreAccessCycle(CartridgeAccessCycle *previous);
 int Cartridge_CheckIdentity(void);        /* the slot still shows the codes from start-up */
 void Cartridge_SendFifoWord(int word);
 void WaitByLoop(int count);
+
+extern void CTRDG_Enable(int enabled);
+extern void CTRDG_Init(void);
+extern void CTRDG_TerminateForPulledOut(void);
+extern void CTRDGi_CallbackForSetPhi(void);
+extern void CTRDGi_PulledOutCallback(int unused, int value);
+extern void *Cartridge_GetHeaderCopy(void);
+extern unsigned int Cartridge_GetNonOptionBit(void);
+extern void Cartridge_InitLock(void);
+extern void Cartridge_InitSharedInfo(void);
+extern void OSi_ReadCardRom32(u32 source, void *destination, int size);
 
 #endif /* GAME_CARTRIDGE_SLOT_H_ */

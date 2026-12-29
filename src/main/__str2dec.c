@@ -3,8 +3,6 @@
  * number 5, not the character, so any digit there rounds up. */
 #include "game/base_ten.h"
 
-extern void __dorounddecup(BaseTen *number, int count);
-
 void __str2dec(BaseTen *out, const char *text, int power10) {
     int i = 0;
 
@@ -27,25 +25,19 @@ void __str2dec(BaseTen *out, const char *text, int power10) {
         char next = text[1];
 
         text++;
-        if (next == 0) {
-            goto tie;
-        }
-        for (;;) {
+        while (next != 0) {
             if (next != '0') {
                 goto roundUp;
             }
             next = *++text;
-            if (next == 0) {
-                goto tie;
+        }
+        {
+            unsigned char last = out->digitBytes[i - 1];
+
+            if ((last & 1) == 0) {
+                return;
             }
         }
-    tie: {
-        unsigned char last = out->digitBytes[i - 1];
-
-        if ((last & 1) == 0) {
-            return;
-        }
-    }
     }
 roundUp:
     __dorounddecup(out, out->used);

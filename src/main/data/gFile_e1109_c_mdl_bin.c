@@ -1,14 +1,2 @@
-/* gFile_e1109_c_mdl_bin (16 bytes, 4-aligned): string constant.
- * "e1109_c_mdl.bin" (15 chars + NUL).
- * Reader(s): a DATA pointer table containing 0x020de35c (relocs.txt
- * from:0x020de35c kind:load to:0x020d912c) -- invisible to the
- * pre-cm-restock-carve-10 function-only reader count.
- * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
- * cross-checked over 0x020d912c-0x020d913c.
- * Not const: ground truth section is .data (delinks.txt); matches this wave's
- * canonical non-const char[] convention (gOv008_CardPicturePathFormat.c).
- * cm-restock-carve-10: newly visible because analyze_symbols.build_call_graph
- * now attributes a load reloc whose source is inside another DATA symbol (not
- * just a function) -- see edges_load_from_data.
- */
+/* String used by gEffectModelData. */
 char gFile_e1109_c_mdl_bin[16] = "e1109_c_mdl.bin";

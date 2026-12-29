@@ -1,0 +1,82 @@
+#include "../../game/script_commands.h"
+
+extern int gEffectE1102CardReturn;
+extern u32 gEffectE1102CardMove8[];
+#include "../../game/script_fragments.h"
+extern ScriptModelData gEffectModelData[];
+
+u32 gEffectE1102CardCommands[] = {
+    SC_SKIP_TEXTURE(OPERAND_NUMBER, OPERAND_NUMBER, 0, 1),
+    SC_SKIP_TEXTURE(OPERAND_NUMBER, OPERAND_NUMBER, 1, 1),
+    SC_SKIP_PALETTE(OPERAND_NUMBER, OPERAND_NUMBER, 0, 1),
+    SC_SKIP_PALETTE(OPERAND_NUMBER, OPERAND_NUMBER, 1, 1),
+    SC_LOAD_MODEL(OPERAND_NUMBER, 2, gEffectModelData),
+    SC_CALCULATE(OPERAND_NUMBER, SC_ADD, 36, 36),
+    SC_CALCULATE(OPERAND_NUMBER, SC_ADD, 37, -1),
+    SC_SET_POSITION(OPERAND_VALUE, 35, 36, 37),
+    SC_SCALE(OPERAND_NUMBER, SC_BLOCK, 0, 10, 10, 10),
+    SC_BILLBOARD(OPERAND_NUMBER, 1),
+    SC_HIDE_WHILE_BUSY(OPERAND_NUMBER, 1, 3),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_NE, 45, 0, 0, gEffectE1102CardCommands[36]),
+    SC_SET_TEXTURE(OPERAND_NUMBER, 1, 0x14000),
+    SC_SET_PALETTE(OPERAND_NUMBER, 1, 0xd600),
+    SC_SET_TEXTURE(OPERAND_NUMBER, 0, 0x14000),
+    SC_SET_PALETTE(OPERAND_NUMBER, 0, 0xd600),
+    SC_JUMP(gEffectE1102CardCommands[46]),
+
+    /* data_020d3408 */
+    SC_SET_TEXTURE(OPERAND_NUMBER, 1, 0x13000),
+    SC_SET_PALETTE(OPERAND_NUMBER, 1, 0xc100),
+    SC_SET_TEXTURE(OPERAND_NUMBER, 0, 0x13000),
+    SC_SET_PALETTE(OPERAND_NUMBER, 0, 0xc100),
+    SC_JUMP(gEffectE1102CardCommands[46]),
+
+    /* data_020d3430 */
+    SC_COPY(50, 35),
+    SC_COPY(51, 36),
+    SC_COPY(52, 37),
+    SC_JUMP(gEffectE1102CardCommands[51]),
+
+    /* data_020d3444 */
+    SC_COPY(51, 36),
+    SC_CALCULATE(OPERAND_NUMBER, SC_ADD, 51, 2),
+    SC_MOVE(OPERAND_VALUE, SC_ASYNC, 60, 50, 51, 52),
+    SC_SET(48, 0),
+
+    /* data_020d3460 */
+    SC_CALL(gEffectE1102CardCommands[93]),
+    SC_CALL(gEffectE1102CardMove8),
+    SC_CALL(gEffectE1102CardFade),
+    SC_WAIT(OPERAND_NUMBER, 1),
+    SC_CALCULATE(OPERAND_NUMBER, SC_ADD, 48, 1),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_GT, 48, 60, 0, gEffectE1102CardCommands[72]),
+    SC_JUMP(gEffectE1102CardCommands[58]),
+
+    /* data_020d3498 */
+    SC_COPY(51, 36),
+    SC_CALCULATE(OPERAND_NUMBER, SC_ADD, 51, -2),
+    SC_MOVE(OPERAND_VALUE, SC_ASYNC, 60, 50, 51, 52),
+    SC_SET(48, 0),
+
+    /* data_020d34b4 */
+    SC_CALL(gEffectE1102CardCommands[93]),
+    SC_CALL(gEffectE1102CardMove8),
+    SC_CALL(gEffectE1102CardFade),
+    SC_WAIT(OPERAND_NUMBER, 1),
+    SC_CALCULATE(OPERAND_NUMBER, SC_ADD, 48, 1),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_GT, 48, 60, 0, gEffectE1102CardCommands[51]),
+    SC_JUMP(gEffectE1102CardCommands[79]),
+
+    /* data_020d34ec */
+    SC_JUMP_IF(OPERAND_NUMBER, SC_NE, 45, 0, 0, gEffectE1102CardCommands[102]),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_BITS_CLEAR, 20, 1, 0, gEffectE1102CardReturn),
+    SC_WAIT(OPERAND_NUMBER, 3),
+    SC_UNLOAD_MODEL,
+    SC_STOP,
+
+    /* data_020d3510 */
+    SC_JUMP_IF(OPERAND_NUMBER, SC_BITS_CLEAR, 20, 2, 0, gEffectE1102CardReturn),
+    SC_WAIT(OPERAND_NUMBER, 3),
+    SC_UNLOAD_MODEL,
+    SC_STOP,
+};

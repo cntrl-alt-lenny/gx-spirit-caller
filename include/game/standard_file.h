@@ -55,4 +55,10 @@ extern Data021aa0d0 gRuntimeStdoutMutex;
 
 int Runtime_SetStreamOrientation(StandardFile *standard, int value);
 
+extern int Runtime_FlushAllStreams(void);
+extern int Runtime_FlushStream(StandardFile *p);
+extern int __flush_buffer(StandardFile *stream, unsigned int *out);
+extern void __prep_buffer(volatile StandardFile *p);
+extern int sys_readc(void);
+
 #endif

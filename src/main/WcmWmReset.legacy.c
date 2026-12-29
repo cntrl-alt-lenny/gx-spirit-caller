@@ -1,10 +1,9 @@
+#include "game/wireless_scan.h"
 #include <nitro/wcm.h>
 #include "game/library_objects.h"
 #include "game/wireless_library.h"
 
 extern WcmWork *gWcmWork;
-extern void WcmWcmbReset(WmEvent *event);
-extern void WcmNotify(int result, int bssDesc, int detail, int line);
 
 void WcmWmReset(void) {
     int r = gWcmWork->resetting;

@@ -1,3 +1,4 @@
+#include "../game/buddy_profiles.h"
 #include "../game/buddy_service.h"
 
 /* A GpProfileVisitor. Closes the gap a removed buddy leaves: `arg` is its index, and a buddy with a

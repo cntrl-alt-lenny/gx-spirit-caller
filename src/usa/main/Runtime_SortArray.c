@@ -1,4 +1,6 @@
 /* Runtime_SortArray: the C library's qsort, a heap sort. */
+#include "../game/runtime_state.h"
+
 typedef unsigned int u32;
 
 /* The heap counts its items from 1. */

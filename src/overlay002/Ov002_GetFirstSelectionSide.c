@@ -1,5 +1,6 @@
 #include "game/ov002_turn.h"
 #include "game/card_ids.h"
+#include "game/ov002_field_selection.h"
 
 extern unsigned int Card_GetIcon(int id);
 

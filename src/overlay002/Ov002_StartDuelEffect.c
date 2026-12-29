@@ -8,10 +8,6 @@ extern struct {
     Ov002BoardLocation requested;
 } data_ov002_022d1910;
 
-extern int Ov002_GetDuelEffectPosition(Ov002Animation *effects, int player, int area, int index,
-        Ov002EffectPoint *out);
-
-
 #define RAW(selection) (*(u16 *)&(selection))
 #define SAME_ZONE(a, b) ((a).player == (b).player && (a).area == (b).area)
 

@@ -1,6 +1,5 @@
 #include "../game/ov002_effect_steps.h"
-
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
+#include "../game/ov002_queue.h"
 
 /* Unless the targeted monster is immune, marks its attack as used and ends the Battle
  * Phase. */

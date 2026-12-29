@@ -1,14 +1,10 @@
+#include "game/cps.h"
+#include "game/thread_ops.h"
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 #include <nitro/os_thread.h>
 
-extern OSThreadInfo gOsThreadInfo;
-extern void OS_RescheduleThread(void);
-extern void OSi_ExitThread_Destroy(void);
 extern void OSi_CancelThreadAlarmForSleep(OSThread *thread);
-extern void OSi_RemoveThreadFromList(OSThread *thread);
-extern OSThread *OSi_RemoveSpecifiedLinkFromQueue(OSThreadQueue *list, OSThread *target);
-extern void OSi_UnlockAllMutex(OSThread *thread);
 
 /* Ends a thread from outside: frees its mutexes and wakes the threads that wait for its end. The
  * thread that runs ends itself, and that call does not return. */

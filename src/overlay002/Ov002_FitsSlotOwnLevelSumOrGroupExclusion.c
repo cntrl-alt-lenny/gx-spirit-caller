@@ -1,10 +1,8 @@
+#include "game/ov002_decision_cards.h"
 #include "game/ov002_effect_steps.h"
+#include "game/ov002_summon_materials.h"
+#include "game/ov002_target_slot.h"
 
-/* ov002_decision_cards.h has this, but it cannot be included with ov002_effect_steps.h. */
-enum { THE_PUPPET_MAGIC_OF_DARK_RULER = 0x14c1 };
-
-extern int Ov002_GetSlotLevel(int player, int slot);
-extern int Ov002_CanCompleteLevelSumFromSlots(int a, int b);
 extern int Card_IsDestinyHero(int id);
 
 /* An own, not immune monster. The Puppet Magic of Dark Ruler also needs the other monsters'

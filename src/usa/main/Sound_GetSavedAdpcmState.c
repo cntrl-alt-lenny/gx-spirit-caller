@@ -1,34 +1,19 @@
-typedef struct {
-    int           key;
-    short         value;
-    unsigned char extra;
-    unsigned char sub;
-} slot_0203aeec_t;
-
-typedef struct {
-    char            _pad[0x40];
-    slot_0203aeec_t slots[0x10];
-} sub_0203aeec_t;
-
-typedef struct {
-    char            _pad[0x78];
-    sub_0203aeec_t *f78;
-} obj_0203aeec_t;
+#include "../game/sound.h"
 
 typedef struct {
     short         value;
     unsigned char extra;
     unsigned char sub;
-} out_0203aeec_t;
+} SavedAdpcmState;
 
-int Sound_GetSavedAdpcmState(obj_0203aeec_t *o, out_0203aeec_t *out, int key, int sub) {
+int Sound_GetSavedAdpcmState(SoundStreamPlayer *player, SavedAdpcmState *out, int key, int sub) {
     int i;
-    slot_0203aeec_t *s = o->f78->slots;
+    SoundAdpcmSlot *slot = player->data->slots;
 
-    for (i = 0; i < 0x10; i++, s++) {
-        if (s->key == key && s->sub == sub) {
-            out->value = s->value;
-            out->extra = s->extra;
+    for (i = 0; i < 16; i++, slot++) {
+        if (slot->key == key && slot->sub == sub) {
+            out->value = slot->value;
+            out->extra = slot->extra;
             out->sub = sub;
             return 1;
         }

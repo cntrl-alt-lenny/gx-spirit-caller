@@ -1,4 +1,8 @@
-unsigned short gDuelEffectsMesh4Vertices[12] = {
-    0xfea0, 0x0000, 0xfe00, 0xfea0, 0x0000, 0x0200,
-    0x0160, 0x0000, 0x0200, 0x0160, 0x0000, 0xfe00,
+#include "../../game/script_mesh.h"
+
+ScriptVertex gDuelEffectsMesh4Vertices[4] = {
+    { -352, 0, -512 },
+    { -352, 0, 512 },
+    { 352, 0, 512 },
+    { 352, 0, -512 },
 };

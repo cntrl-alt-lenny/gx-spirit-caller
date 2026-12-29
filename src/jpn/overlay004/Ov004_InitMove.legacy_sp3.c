@@ -1,7 +1,6 @@
+#include "../game/dwc_backup.h"
 #include "ov004_wifi.h"
 #include <nitro/os_time.h>
-
-extern int DWCi_BACKUPlRead(void *settings);
 
 /* The memory given holds the ShareWork and, 0xb00 bytes in, the DownloadHost. */
 void Ov004_InitMove(ShareWork *work, const MoveOptions *params) {

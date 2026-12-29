@@ -1,9 +1,8 @@
+#include "game/wireless_scan.h"
 #include <nitro/wcm.h>
 #include "game/library_objects.h"
 #include "game/wireless_library.h"
 
-/* `line` grows with the place of the call: a line number of the original file (guess). */
-extern void WcmNotify(int result, int bssDesc, int detail, int line);
 extern WcmWork *gWcmWork;
 
 /* The callback of WM_Disconnect. A reset ends the connection instead after FAILED or ILLEGAL_STATE,

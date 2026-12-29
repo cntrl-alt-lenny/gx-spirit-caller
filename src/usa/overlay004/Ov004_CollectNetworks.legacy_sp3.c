@@ -1,10 +1,7 @@
+#include "../game/wireless_scan.h"
 #include "ov004_wifi.h"
 #include <nitro/os_cache.h>
 
-extern u8 gOv004_WpaElementStart[];
-extern const u8 gOv004_NoNetworkMac[];
-
-extern ElementList WM_GetOtherElements(ScannedNetwork *input);
 
 /* Collect the access points one wireless scan reported. Each one that shows a name and is not
  * another console's network is stored in the list of up to 20, over its earlier entry when it was
@@ -30,7 +27,7 @@ void Ov004_CollectNetworks(ScanResults *result) {
         }
         if (slot == 20) {
             for (slot = 0; slot < 20; slot++) {
-                if (memcmp(found[slot].bssid, gOv004_NoNetworkMac, 6) == 0) {
+                if (memcmp(found[slot].bssid, gOv004_NoNetworkMac.values, 6) == 0) {
                     break;
                 }
             }
@@ -59,7 +56,7 @@ void Ov004_CollectNetworks(ScanResults *result) {
                     break;
                 }
                 if (list.entries[j].type == 0xdd && list.entries[j].length >= 4 &&
-                    memcmp(list.entries[j].data, gOv004_WpaElementStart, 4) == 0) {
+                    memcmp(list.entries[j].data, gOv004_WpaElementStart.bytes, 4) == 0) {
                     found[slot].security = 2;
                     break;
                 }

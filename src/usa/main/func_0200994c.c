@@ -1,9 +1,7 @@
+#include "../game/deck.h"
+#include "../game/shop_stock.h"
+#include "../game/system_calls.h"
 #include "../game/ov008_core.h"
-
-extern u16 SysWork_GetDay(void);
-extern unsigned int SysWork_GetTime(void);
-extern u32 PackShop_GetPacksOnSale(void);
-extern void Pack_DrawRarities(int pack);
 
 /* Puts a pack on sale when its time has come, and lets it grow older after that: two weeks after the
  * first day it is only new, after four it is old. The first four packs never get the new mark. */

@@ -1,15 +1,11 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_records.h"
+#include "../game/ov002_resolve_summon.h"
+#include "../game/ov002_summon.h"
+#include "../game/ov002_summon_rules.h"
 
-extern void Ov002_AddToDuelRecord(int id, int amount);
-extern int Ov002_FindFreeMonsterZone(int player);
-extern int Ov002_FindFreeSpellZone(int self);
-extern int Ov002_CanSpecialSummon(int player);
 extern void Ov002_QueueLinkSlots(int player, u16 source, u16 target, int kind);
-extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
-extern int Ov002_MoveSlotByEffect(Ov002Effect *effect, int player, int slot, int otherPlayer,
-        int kind);
-extern void Ov002_StartSpecialSummon(int player, Ov002CardWord *card, int faceUp, int position,
-        u32 sourceAndFlags);
 
 int Ov002_ResolveUnionEquipOrSummon(Ov002Effect *effect, Ov002Effect *unusedPrevious) {
     switch (EFFECTS.resolveResult) {

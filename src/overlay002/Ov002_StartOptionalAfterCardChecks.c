@@ -1,13 +1,10 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_CountFreeSpellZones(int player);
-extern int Ov002_StartOptionalActivation(Ov002Effect *effect, Ov002Effect *previous);
-extern int Ov002_CanActivateWithListableCard(Ov002Effect *effect, Ov002Effect *previous);
-extern int Ov002_CanActivateSummonWithSameIdInHand(Ov002Effect *self, Ov002Effect *arg);
-extern int Ov002_CanReviveWaterDragonMaterials(Ov002Effect *self, Ov002Effect *unused1);
-extern int Ov002_CanSummonSourceFromHand(Ov002Effect *effect, Ov002Effect *context);
-/* This caller forwards its second argument. The callee reads only the first. */
-extern int Ov002_CanTributeAllOrUseCopyEffect(Ov002Effect *self, Ov002Effect *unusedPrevious);
+#include "game/ov002_activation.h"
+#include "game/ov002_activation_summon.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_start_effect.h"
+#include "game/ov002_summon_materials.h"
+#include "game/ov002_summon_rules.h"
 
 int Ov002_StartOptionalAfterCardChecks(Ov002Effect *effect, Ov002Effect *previous) {
     switch (effect->id) {

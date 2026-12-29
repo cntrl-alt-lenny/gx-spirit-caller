@@ -1,5 +1,6 @@
 #include "../game/ov002_effect.h"
 #include "../game/ov002_duel.h"
+#include "../game/ov002_slot_stats.h"
 
 int Ov002_IsOtherCardOutsideOwnFieldZone(Ov002Effect *self, int player, int idx)
 {

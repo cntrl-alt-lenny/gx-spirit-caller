@@ -1,7 +1,6 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_FindInGrave(int player, int copy);
-extern void Ov002_QueueRemoveFromPlayByGraveCopy(int player, void *card, int opposing);
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_queue_moves.h"
 
 int Ov002_StartRemoveSelfFromGrave(Ov002Effect *effect) {
     int idx;

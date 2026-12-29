@@ -1,6 +1,6 @@
 #include "../game/ov002_tables.h"
 #include "../game/scene2d.h"
-#include "game/ov002_banner.h"
+#include "../game/ov002_banner.h"
 #include "../game/ov002_field.h"
 
 struct Mtx22 { s32 m[4]; };                 /* <nitro/fx_mtx.h> has another u32 */

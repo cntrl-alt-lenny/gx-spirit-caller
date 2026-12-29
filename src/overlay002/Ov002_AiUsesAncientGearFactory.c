@@ -1,11 +1,11 @@
+#include "game/ov002_areas.h"
 #include "game/ov002_ai.h"
+#include "game/ov002_summon_rules.h"
 
 extern char gOv002_Duel_PlayerFlags[];
-extern int Ov002_IsNormalSummonAllowed(int player);
 
 int Ov002_AiUsesAncientGearFactory(Ov002Effect *effect) {
-    unsigned int flags = *(unsigned int *)(gOv002_Duel_PlayerFlags + (effect->player & 1) *
-            (int)sizeof(Ov002Player));
+    unsigned int flags = gOv002_Duel.players[effect->player & 1].slots[PLAYER_EFFECTS].flags;
     if ((flags >> 17) & 1) {
         return 0;
     }

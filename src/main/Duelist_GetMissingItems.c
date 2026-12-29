@@ -1,6 +1,5 @@
+#include "game/duelist.h"
 #include "game/system_work.h"
-
-extern DuelistState *Duelist_GetState(int duelist);
 
 unsigned int Duelist_GetMissingItems(int duelist) {
     DuelistState *record;

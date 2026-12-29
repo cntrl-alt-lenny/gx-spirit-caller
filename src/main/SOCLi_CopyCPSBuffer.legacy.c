@@ -1,60 +1,52 @@
+#include "game/socket_service.h"
 #include <nitro/os_irq.h>
 
 #include "game/sockets.h"
 
-extern const char *SOCLi_ReadCPSBuffer(Socket *a, int *out_delta, u16 *out_a, u16 *out_18,
-        int *out_1c);
-
-int SOCLi_CopyCPSBuffer(Socket *socket, int buffer, int size, u16 *port,
-    unsigned int *address) {
-    int local8, localC;
-    u16 local4, local6;
+int SOCLi_CopyCPSBuffer(Socket *socket, int buffer, int size, u16 *remotePort,
+    unsigned int *remoteAddress) {
+    int available, sourceAddress;
+    u16 localPort, sourcePort;
     int saved = OS_DisableIrq();
-    const char *data = SOCLi_ReadCPSBuffer(socket, &local8, &local4, &local6, &localC);
-    int r4;
+    const char *data = SOCLi_ReadCPSBuffer(socket, &available, &localPort, &sourcePort,
+        &sourceAddress);
+    int result;
 
     if (data != 0) {
-        if (local8 == 0) {
-            r4 = ~5;
+        if (available == 0) {
+            result = SOCL_ERROR_WOULD_BLOCK;
         } else {
-            int flag = 1;
-            s8 byte73 = socket->type;
-
-            r4 = local8;
-            if (size > local8) {
-                size = local8;
+            result = available;
+            if (size > available) {
+                size = available;
             }
-            if (byte73 == 0) {
-            } else if (byte73 != 4) {
-                flag = 0;
-            }
-            if (flag != 0) {
-                r4 = size;
+            if (Socket_IsStream(socket)) {
+                result = size;
             }
             MI_CpuCopyBytes(data, (void *)buffer, size);
             if (socket->recvPipe->peek == 0) {
-                socket->recvPipe->consumed += r4;
+                socket->recvPipe->consumed += result;
             }
         }
     } else {
-        if (local8 == 0) {
-            r4 = 0;
+        if (available == 0) {
+            result = 0;
         } else {
-            r4 = ~0x1b;
+            result = SOCL_ERROR_INVALID;
         }
-        socket->flags &= ~6;
+        socket->flags &= ~(SOCKET_FLAG_BOUND | SOCKET_FLAG_CONNECTED);
     }
-    if (r4 >= 0) {
-        if (port != 0) {
-            if (address != 0) {
-                *port = local6;
-                *address = localC;
+    if (result >= 0) {
+        if (remotePort != 0) {
+            if (remoteAddress != 0) {
+                *remotePort = sourcePort;
+                *remoteAddress = sourceAddress;
             }
         }
         if (socket->localPort == 0) {
-            socket->localPort = local4;
+            socket->localPort = localPort;
         }
     }
     OS_RestoreIrq(saved);
-    return r4;
+    return result;
 }

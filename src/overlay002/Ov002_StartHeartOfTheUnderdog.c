@@ -1,17 +1,13 @@
 #include "game/ov002_choice_ids.h"
 #include "game/ov002_chain.h"
 #include "game/ov002_event_detail.h"
-
-extern int gOv002_PlayerTypes[];
-
-extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
-extern int Ov002_CanActivateEffect(Ov002Effect *effect, Ov002Effect *context);
-extern int Card_GetFrame(int id);
-extern int Ov002_FindInHand(int player, u32 copy);
-extern int Ov002_AiAnswerEffectPrompt(Ov002Effect *effect);
-extern int Ov002_AskYesNoAboutCard(int question, int copy);
-extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern void Ov002_QueueShowHandCard(int player, int copy);
+#include "game/card_data.h"
+#include "game/ov002_ai_event.h"
+#include "game/ov002_battle.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_display_commands.h"
+#include "game/ov002_prompt.h"
+#include "game/ov002_queue.h"
 
 int Ov002_StartHeartOfTheUnderdog(Ov002Effect *self, Ov002Effect *previous) {
     u32 i;

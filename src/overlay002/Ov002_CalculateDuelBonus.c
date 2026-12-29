@@ -1,7 +1,6 @@
 #include "game/ov002_duel_tables.h"
 #include "game/ov002_turn.h"
-
-extern int Ov002_GetDuelBonusCount(int bonus);
+#include "game/ov002_rewards.h"
 
 int Ov002_CalculateDuelBonus(int bonus) {
     int count;

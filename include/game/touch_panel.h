@@ -3,6 +3,8 @@
 #ifndef GAME_TOUCH_PANEL_H_
 #define GAME_TOUCH_PANEL_H_
 
+#include "game/touch_calibration.h"
+
 typedef struct TouchSample {
     short x, y;              /* as read, or in pixels once calibrated */
     unsigned short touch;    /* nonzero while the stylus is down */
@@ -26,5 +28,20 @@ typedef struct {
     unsigned short unk32;
     unsigned short errors;      /* 0x34: a bit for each kind of request that failed */
 } TpWork;
+
+extern int TP_CalcCalibrateParam(TouchCalibration *calibration, unsigned short rawX1,
+    unsigned short rawY1, unsigned short screenX1, unsigned short screenY1, unsigned short rawX2,
+    unsigned short rawY2, unsigned short screenX2, unsigned short screenY2);
+extern unsigned int TP_CheckError(unsigned int mask);
+extern void TP_GetCalibratedPoint(TouchSample *result, const TouchSample *raw);
+extern unsigned int TP_GetLatestIndexInAuto(void);
+extern void TP_Init(void);
+extern void TP_RequestAutoSamplingStartAsync(unsigned int line, unsigned int frequency,
+    void *entries, unsigned int count);
+extern void TP_RequestAutoSamplingStopAsync(void);
+extern void TP_RequestSamplingAsync(void);
+extern void TP_WaitBusy(int mask);
+extern int TP_WaitRawResult(TouchSample *out);
+extern void TPi_TpCallback(int unused, unsigned int value, int error);
 
 #endif

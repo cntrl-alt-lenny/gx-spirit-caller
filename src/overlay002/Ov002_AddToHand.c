@@ -1,12 +1,10 @@
 #include "game/ov002_battle.h"
+#include "game/card_data.h"
 
 #define FRAME_FUSION 3
 
 extern char gOv002_HandCounts[];      /* handCount of the first player */
 extern int Card_IsToken(int id);
-extern int Card_GetFrame(int id);
-extern void Ov002_AddToExtraDeck(int player, const Ov002CardWord *card);
-extern void Ov002_CopyCardWord(Ov002CardWord *dst, const Ov002CardWord *src);
 
 /* Adds a card to the end of the hand and returns the new count. An empty word gives 0, a token the
  * result of its test, and neither is added. A Fusion Monster goes to the Extra Deck of the player in

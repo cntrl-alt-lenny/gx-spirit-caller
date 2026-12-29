@@ -1,22 +1,14 @@
+#include "game/dwc_connections.h"
+#include "game/dwc_data.h"
+#include "game/wifi_link.h"
 #include "game/wifi_session.h"
 
-/* A connection was closed. */
-extern void Wifi_OnConnectionClosed(int a, int b, int c, int d, int e, int arg);
-extern void Wifi_HandlePingResult(int latency, int playerId);
-extern void Wifi_ForwardReceivedData(int playerId, void *data, int size); /* data was received */
-extern void Wifi_HandlePlayerTimeout(int playerId);                       /* a player timed out */
-extern void Wifi_OnDataSent(int size, int playerId);             /* data was sent */
-extern int Dwc_SetClosedCallback(DwcClosedCallback callback, int arg);    /* when a connection is closed */
-extern int Dwc_StartLogin(unsigned short *playerName, int unused, DwcLoginCallback callback,
-                          int arg);
-extern void Dwc_InitSession(DwcSession *dwc, DwcUserData *userData, int productId,
-                            const char *gameName, const char *secretKey, int sendBufferSize,
-                            int receiveBufferSize, DwcRecord *friends, int friendCount);
-extern int DwcData_SetPlayerTimeout(int playerId, int timeout);
-extern int DwcData_SetPingCallback(int pingCallback);
-extern int DwcData_SetTimeoutCallback(int callback);
-extern int DwcData_SetReceiveCallback(int callback);
-extern int DwcData_SetSendCallback(int callback);
+/*
+ * Wifi_ForwardReceivedData  data was received
+ * Wifi_HandlePlayerTimeout  a player timed out
+ * Wifi_OnDataSent  data was sent
+ * Dwc_SetClosedCallback  when a connection is closed
+ */
 
 /* Starts the library's session and the login, with the functions that pass its events on. */
 int Wifi_StartLogin(WifiSession *session) {

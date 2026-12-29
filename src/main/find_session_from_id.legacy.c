@@ -1,5 +1,6 @@
 /* Server: looks up the session that the client names and takes its master secret. Sessions with an
  * address and port are those of a client. hasSessionId tells whether it was found. */
+#include "game/network_packets.h"
 #include <nitro/os_irq.h>
 #include <runtime/string.h>
 

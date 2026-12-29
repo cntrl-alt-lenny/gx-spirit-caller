@@ -1,3 +1,4 @@
+#include "game/ov005_widgets.h"
 #include "game/ov005_core.h"
 #include "game/destructor.h"
 /* Constructs gOv005_ScrollBar when the overlay is loaded and registers its destructor.
@@ -7,9 +8,6 @@
  * more about it. The pragmas put the function into the section .init. */
 
 #include <runtime/sinit.h>
-
-extern void Ov005_ConstructScrollBar(void *obj);
-extern void Ov005_DestructScrollBar(void *obj);
 
 extern DestructorNode gOv005_ScrollBarDestructor;
 

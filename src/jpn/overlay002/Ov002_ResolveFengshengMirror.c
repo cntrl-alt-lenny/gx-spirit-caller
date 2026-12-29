@@ -1,9 +1,9 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/ov002_piles.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_request.h"
 
 extern int Card_IsSpirit(int id);
-extern void Ov002_DiscardHandCard(int player, int index, int flag);
-extern void Ov002_QueueSetHandOpen(int player, int open);
-extern void Ov002_RequestChooseOtherHandCard(int player, int effectId, int reveal);
 
 /* Discards a chosen Spirit from the opponent's hand, which is open during the choice. A hand of
  * other cards is only shown. */

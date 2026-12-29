@@ -1,8 +1,5 @@
+#include "../game/sound_stream.h"
 #include "../game/sound.h"
-
-extern int Sound_ReadStreamAdpcmBlock(SoundStreamPlayer *self, int index);
-extern int Sound_DecodeAdpcmSamples(SoundStreamPlayer *self, void **buffers, int index);
-extern int Sound_ReadStreamPcm(SoundStreamPlayer *self, void **buffers, int index);
 
 /* Cursor 0 can defer an unfinished fill. Cursor 1 retries until full or an ADPCM read fails. */
 int Sound_FillStreamBuffer(SoundStreamPlayer *player, void **dest, int index) {

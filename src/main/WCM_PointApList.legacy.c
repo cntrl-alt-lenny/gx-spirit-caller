@@ -1,9 +1,8 @@
+#include "game/wireless_scan.h"
 #include <nitro/os_irq.h>
 #include <nitro/wcm.h>
 
 #include "game/library_objects.h"
-
-extern WcmApEntry *WcmSearchIndexedApList(int key);
 
 WcmBssDesc *WCM_PointApList(unsigned short arg) {
     int saved = OS_DisableIrq();

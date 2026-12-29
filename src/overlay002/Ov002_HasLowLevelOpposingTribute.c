@@ -1,11 +1,11 @@
+#include "game/ov002_effect_cards.h"
+#include "game/ov002_areas.h"
 #include "game/ov002_summon.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_summon_materials.h"
 
 /* Interior label for the flags of the player effect slot. */
 extern char gOv002_Duel_PlayerFlags[];
-enum { MASK_OF_RESTRICT = 0x13f2 };
-
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_FilterLowLevelOpposingTribute(int player, int area, int index);
 
 int Ov002_HasLowLevelOpposingTribute(int player) {
     int slot;
@@ -13,7 +13,7 @@ int Ov002_HasLowLevelOpposingTribute(int player) {
     int offset;
     Ov002Selection *choice;
 
-    if ((*(u32 *)(gOv002_Duel_PlayerFlags + (player & 1) * sizeof(Ov002Player)) >> 17) & 1) {
+    if ((gOv002_Duel.players[player & 1].slots[PLAYER_EFFECTS].flags >> 17) & 1) {
         return 0;
     }
     if (Ov002_CountActiveCards(MASK_OF_RESTRICT) > 0) {

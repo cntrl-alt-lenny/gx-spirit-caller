@@ -2,7 +2,6 @@
 #include "game/ov002_duel.h"
 
 extern int Card_IsToken(int id);
-extern void Ov002_CopyCardWord(Ov002CardWord *dst, const Ov002CardWord *src);
 void Ov002_AddToRemoved(const Ov002CardWord *card, int value)
 {
     int player = card->player;

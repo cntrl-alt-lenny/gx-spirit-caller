@@ -1,6 +1,5 @@
+#include "game/system_calls.h"
 #include "game/scene.h"
-
-extern void SysWork_ClearField0x810(void);
 
 void Scene_LeaveTitle(void) {
     SharedState *shared = &gSharedState;

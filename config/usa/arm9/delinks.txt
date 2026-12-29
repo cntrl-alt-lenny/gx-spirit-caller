@@ -12922,7 +12922,7 @@ src/usa/main/data/gScriptModelArchiveName.c:
 
 src/usa/main/data/gScriptSpriteSizes.c:
     complete
-    .data start:0x020c6818 end:0x020c681c
+    .data start:0x020c6818 end:0x020c6878
 
 src/usa/main/data/gLanguageSuffixGerman.c:
     complete
@@ -13004,47 +13004,47 @@ src/usa/main/data/gBattleCutInModel2StopCommands.c:
     complete
     .data start:0x020cd874 end:0x020cd878
 
-src/usa/main/data/data_020ce7a0.c:
+src/usa/main/data/gEffectE0002AnimationReturnCommands.c:
     complete
     .data start:0x020ce7a0 end:0x020ce7a4
 
-src/usa/main/data/data_020ce9ec.c:
+src/usa/main/data/gEffectE0002UnloadReturnCommands.c:
     complete
     .data start:0x020ce9ec end:0x020ce9f0
 
-src/usa/main/data/data_020cea0c.c:
+src/usa/main/data/gEffectE0002PositionReturnCommands.c:
     complete
     .data start:0x020cea0c end:0x020cea10
 
-src/usa/main/data/data_020cf0f4.c:
+src/usa/main/data/gEffectE0007Model0StopCommands.c:
     complete
     .data start:0x020cf0f4 end:0x020cf0f8
 
-src/usa/main/data/data_020cf194.c:
+src/usa/main/data/gEffectE0007Model1StopCommands.c:
     complete
     .data start:0x020cf194 end:0x020cf198
 
-src/usa/main/data/data_020cf238.c:
+src/usa/main/data/gEffectE0007Model2StopCommands.c:
     complete
     .data start:0x020cf238 end:0x020cf23c
 
-src/usa/main/data/data_020cf398.c:
+src/usa/main/data/gEffectE0007Model4StopCommands.c:
     complete
     .data start:0x020cf398 end:0x020cf39c
 
-src/usa/main/data/data_020cf454.c:
+src/usa/main/data/gEffectE0007Model5StopCommands.c:
     complete
     .data start:0x020cf454 end:0x020cf458
 
-src/usa/main/data/data_020cf4f0.c:
+src/usa/main/data/gEffectE0007Model7StopCommands.c:
     complete
     .data start:0x020cf4f0 end:0x020cf4f4
 
-src/usa/main/data/data_020d0224.c:
+src/usa/main/data/gEffectE0013Model5StopCommands.c:
     complete
     .data start:0x020d0224 end:0x020d0228
 
-src/usa/main/data/data_020d0260.c:
+src/usa/main/data/gEffectE0013Model6StopCommands.c:
     complete
     .data start:0x020d0260 end:0x020d0264
 
@@ -13072,111 +13072,111 @@ src/usa/main/data/data_020d1998.c:
     complete
     .data start:0x020d1998 end:0x020d199c
 
-src/usa/main/data/data_020d3334.c:
+src/usa/main/data/gEffectE1102Return.c:
     complete
     .data start:0x020d3334 end:0x020d3338
 
-src/usa/main/data/data_020d3374.c:
+src/usa/main/data/gEffectE1102SignalStop.c:
     complete
     .data start:0x020d3374 end:0x020d3378
 
-src/usa/main/data/data_020d3528.c:
+src/usa/main/data/gEffectE1102CardReturn.c:
     complete
     .data start:0x020d3528 end:0x020d352c
 
-src/usa/main/data/data_020d3548.c:
+src/usa/main/data/gEffectE1102CardMoveReturn.c:
     complete
     .data start:0x020d3548 end:0x020d354c
 
-src/usa/main/data/data_020d4164.c:
+src/usa/main/data/gEffectE1109E02Stop.c:
     complete
     .data start:0x020d4164 end:0x020d4168
 
-src/usa/main/data/data_020d4240.c:
+src/usa/main/data/gEffectE1109Mesh9Stop.c:
     complete
     .data start:0x020d4240 end:0x020d4244
 
-src/usa/main/data/data_020d4294.c:
+src/usa/main/data/gEffectE1109Mesh11Stop.c:
     complete
     .data start:0x020d4294 end:0x020d4298
 
-src/usa/main/data/data_020d42d4.c:
+src/usa/main/data/gEffectE1109Mesh12Stop.c:
     complete
     .data start:0x020d42d4 end:0x020d42d8
 
-src/usa/main/data/data_020d4314.c:
+src/usa/main/data/gEffectE1109Mesh13Stop.c:
     complete
     .data start:0x020d4314 end:0x020d4318
 
-src/usa/main/data/data_020d45d0.c:
+src/usa/main/data/gEffectE1112ModelBStop.c:
     complete
     .data start:0x020d45d0 end:0x020d45d4
 
-src/usa/main/data/data_020d4a7c.c:
+src/usa/main/data/gEffectE1125BaseUnload.c:
     complete
     .data start:0x020d4a7c end:0x020d4a80
 
-src/usa/main/data/data_020d4a80.c:
+src/usa/main/data/gEffectE1125BaseStop.c:
     complete
     .data start:0x020d4a80 end:0x020d4a84
 
-src/usa/main/data/data_020d4c70.c:
+src/usa/main/data/gEffectE1125HeadUnload.c:
     complete
     .data start:0x020d4c70 end:0x020d4c74
 
-src/usa/main/data/data_020d4c74.c:
+src/usa/main/data/gEffectE1125HeadStop.c:
     complete
     .data start:0x020d4c74 end:0x020d4c78
 
-src/usa/main/data/data_020d4e74.c:
+src/usa/main/data/gEffectE1125LetterUnload.c:
     complete
     .data start:0x020d4e74 end:0x020d4e78
 
-src/usa/main/data/data_020d4e78.c:
+src/usa/main/data/gEffectE1125LetterStop.c:
     complete
     .data start:0x020d4e78 end:0x020d4e7c
 
-src/usa/main/data/data_020d5b88.c:
+src/usa/main/data/gEffectE1138ValueReturn.c:
     complete
     .data start:0x020d5b88 end:0x020d5b8c
 
-src/usa/main/data/data_020d5ea8.c:
+src/usa/main/data/gEffectM4998ModelStop.c:
     complete
     .data start:0x020d5ea8 end:0x020d5eac
 
-src/usa/main/data/data_020d5f00.c:
+src/usa/main/data/gEffectM4998FlaStop.c:
     complete
     .data start:0x020d5f00 end:0x020d5f04
 
-src/usa/main/data/data_020d5fe8.c:
+src/usa/main/data/gEffectM4999ModelStop.c:
     complete
     .data start:0x020d5fe8 end:0x020d5fec
 
-src/usa/main/data/data_020d6040.c:
+src/usa/main/data/gEffectM4999FlaStop.c:
     complete
     .data start:0x020d6040 end:0x020d6044
 
-src/usa/main/data/data_020d6128.c:
+src/usa/main/data/gEffectM5000ModelStop.c:
     complete
     .data start:0x020d6128 end:0x020d612c
 
-src/usa/main/data/data_020d6180.c:
+src/usa/main/data/gEffectM5000FlaStop.c:
     complete
     .data start:0x020d6180 end:0x020d6184
 
-src/usa/main/data/data_020d632c.c:
+src/usa/main/data/gEffectM4999SingleModelStop.c:
     complete
     .data start:0x020d632c end:0x020d6330
 
-src/usa/main/data/data_020d644c.c:
+src/usa/main/data/gEffectM5000SingleModelStop.c:
     complete
     .data start:0x020d644c end:0x020d6450
 
-src/usa/main/data/data_020d656c.c:
+src/usa/main/data/gEffectM4998SingleModelStop.c:
     complete
     .data start:0x020d656c end:0x020d6570
 
-src/usa/main/data/data_020d6778.c:
+src/usa/main/data/gEffectE0001CardStop.c:
     complete
     .data start:0x020d6778 end:0x020d677c
 
@@ -13244,9 +13244,29 @@ src/usa/main/data/gListPageBackgroundReset.c:
     complete
     .data start:0x020f8f10 end:0x020f8f14
 
-src/usa/main/data/data_020f8f14.s:
+src/usa/main/data/gListPageBackgroundLoop.c:
     complete
-    .data start:0x020f8f14 end:0x020f8fd0
+    .data start:0x020f8f14 end:0x020f8f40
+
+src/usa/main/data/gListPageSelectBackground.c:
+    complete
+    .data start:0x020f8f40 end:0x020f8fa0
+
+src/usa/main/data/gListPageBackgroundBase0.c:
+    complete
+    .data start:0x020f8fa0 end:0x020f8fac
+
+src/usa/main/data/gListPageBackgroundBase8.c:
+    complete
+    .data start:0x020f8fac end:0x020f8fb8
+
+src/usa/main/data/gListPageBackgroundBase12.c:
+    complete
+    .data start:0x020f8fb8 end:0x020f8fc4
+
+src/usa/main/data/gListPageBackgroundBase14.c:
+    complete
+    .data start:0x020f8fc4 end:0x020f8fd0
 
 src/usa/main/data/gListPagePictureReturn.c:
     complete
@@ -13260,11 +13280,11 @@ src/usa/main/data/gListPageAnimatedSpriteReset.c:
     complete
     .data start:0x020f9b38 end:0x020f9b3c
 
-src/usa/main/data/data_020f9bb0.c:
+src/usa/main/data/gListPageAnimatedSpriteReturn.c:
     complete
     .data start:0x020f9bb0 end:0x020f9bb4
 
-src/usa/main/data/data_020f9c28.c:
+src/usa/main/data/gListPageAnimatedSpritePlaybackReturn.c:
     complete
     .data start:0x020f9c28 end:0x020f9c2c
 
@@ -13272,19 +13292,19 @@ src/usa/main/data/gListPageSpriteHide.c:
     complete
     .data start:0x020f9e84 end:0x020f9e88
 
-src/usa/main/data/data_020f9ea8.c:
+src/usa/main/data/gListPageSpriteReset.c:
     complete
     .data start:0x020f9ea8 end:0x020f9eac
 
-src/usa/main/data/data_020f9f20.c:
+src/usa/main/data/gListPageSpriteReturn.c:
     complete
     .data start:0x020f9f20 end:0x020f9f24
 
-src/usa/main/data/data_020fb6c4.c:
+src/usa/main/data/gRecipeFrameSpriteReset.c:
     complete
     .data start:0x020fb6c4 end:0x020fb6c8
 
-src/usa/main/data/data_020fb734.c:
+src/usa/main/data/gRecipeFrameSpriteReturn.c:
     complete
     .data start:0x020fb734 end:0x020fb738
 
@@ -13300,19 +13320,23 @@ src/usa/main/data/gRecipeListBackgroundReset.c:
     complete
     .data start:0x020fb9f8 end:0x020fb9fc
 
-src/usa/main/data/data_020fb9fc.s:
+src/usa/main/data/gRecipeListBackgroundLoop.c:
     complete
-    .data start:0x020fb9fc end:0x020fbab0
+    .data start:0x020fb9fc end:0x020fba48
+
+src/usa/main/data/gRecipeListAnimatedSpriteCommands8.c:
+    complete
+    .data start:0x020fba48 end:0x020fbab0
 
 src/usa/main/data/gRecipeListAnimatedSpriteReset.c:
     complete
     .data start:0x020fbaf0 end:0x020fbaf4
 
-src/usa/main/data/data_020fbb74.c:
+src/usa/main/data/gRecipeListAnimatedSpriteReturn.c:
     complete
     .data start:0x020fbb74 end:0x020fbb78
 
-src/usa/main/data/data_020fbbec.c:
+src/usa/main/data/gRecipeListAnimatedSpritePlaybackReturn.c:
     complete
     .data start:0x020fbbec end:0x020fbbf0
 
@@ -13320,7 +13344,7 @@ src/usa/main/data/gOv006_DialogSpriteReset.c:
     complete
     .data start:0x020fbce0 end:0x020fbce4
 
-src/usa/main/data/data_020fbd50.c:
+src/usa/main/data/gOv006_DialogSpriteReturn.c:
     complete
     .data start:0x020fbd50 end:0x020fbd54
 
@@ -13328,7 +13352,7 @@ src/usa/main/data/gRecipeMenuSpriteReset.c:
     complete
     .data start:0x020fbf08 end:0x020fbf0c
 
-src/usa/main/data/data_020fbf8c.c:
+src/usa/main/data/gRecipeMenuSpriteReturn.c:
     complete
     .data start:0x020fbf8c end:0x020fbf90
 
@@ -13336,19 +13360,27 @@ src/usa/main/data/gRecipeMenuSpritePlaybackReturn.c:
     complete
     .data start:0x020fc004 end:0x020fc008
 
-src/usa/main/data/data_020fc080.s:
+src/usa/main/data/gRecipeListCardsScript.c:
     complete
-    .data start:0x020fc080 end:0x020fc500
+    .data start:0x020fc080 end:0x020fc478
 
-src/usa/main/data/data_020fc500.c:
+src/usa/main/data/gRecipeListCardsSpriteCommands0.c:
+    complete
+    .data start:0x020fc478 end:0x020fc4c4
+
+src/usa/main/data/gRecipeListCardsSpriteCommands1.c:
+    complete
+    .data start:0x020fc4c4 end:0x020fc500
+
+src/usa/main/data/gRecipeListCardsSpriteReset.c:
     complete
     .data start:0x020fc500 end:0x020fc504
 
-src/usa/main/data/data_020fc504.s:
+src/usa/main/data/data_020fc504.c:
     complete
-    .data start:0x020fc504 end:0x020fc558
+    .data start:0x020fc504 end:0x020fc574
 
-src/usa/main/data/data_020fc580.c:
+src/usa/main/data/gRecipeListCardsSpriteReturn0.c:
     complete
     .data start:0x020fc580 end:0x020fc584
 
@@ -13372,19 +13404,23 @@ src/usa/main/data/gPackPageListBackgroundClearValue33.c:
     complete
     .data start:0x020fdde8 end:0x020fddec
 
-src/usa/main/data/data_020fddec.s:
+src/usa/main/data/gPackPageListBackgroundLoop.c:
     complete
-    .data start:0x020fddec end:0x020fde98
+    .data start:0x020fddec end:0x020fde30
+
+src/usa/main/data/gPackPageListObjectCommands.c:
+    complete
+    .data start:0x020fde30 end:0x020fde98
 
 src/usa/main/data/gPackPageListSpriteClearValue33.c:
     complete
     .data start:0x020fded8 end:0x020fdedc
 
-src/usa/main/data/data_020fdf5c.c:
+src/usa/main/data/gPackPageListSpriteReturn.c:
     complete
     .data start:0x020fdf5c end:0x020fdf60
 
-src/usa/main/data/data_020fdfd4.c:
+src/usa/main/data/gPackPageListCellPlaybackReturn.c:
     complete
     .data start:0x020fdfd4 end:0x020fdfd8
 
@@ -13436,7 +13472,7 @@ src/usa/main/data/gPopupSpriteClearValue33.c:
     complete
     .data start:0x020fe2a0 end:0x020fe2a4
 
-src/usa/main/data/data_020fe324.c:
+src/usa/main/data/gPopupSpriteReturn.c:
     complete
     .data start:0x020fe324 end:0x020fe328
 
@@ -14042,11 +14078,11 @@ src/usa/main/data/gG3dEnvMapTexImageParam.c:
 
 src/usa/main/data/gG3dBillboardCommands.c:
     complete
-    .data start:0x02102170 end:0x02102174
+    .data start:0x02102170 end:0x021021b8
 
 src/usa/main/data/gG3dBbyGeCommands.c:
     complete
-    .data start:0x021021b8 end:0x021021bc
+    .data start:0x021021b8 end:0x02102200
 
 src/usa/main/data/gGX_IsDispOn.c:
     complete
@@ -14523,7 +14559,7 @@ src/usa/main/bss/data_main_bss_0219c408.s:
     complete
     .bss start:0x0219c408 end:0x0219cf90
 
-src/usa/main/bss/data_main_bss_0219c408_0219cfa8.s:
+src/usa/main/gSoundStreamThread.c:
     complete
     .bss start:0x0219cfa8 end:0x0219d068
 
@@ -14547,17 +14583,61 @@ src/usa/main/gDwcErrorKind.c:
     complete
     .bss start:0x0219d9e0 end:0x0219d9e8
 
-src/usa/main/bss/data_main_bss_0219d8c8.s:
+src/usa/main/gSoundStreamChannelsUsed.c:
     complete
-    .bss start:0x0219d8c8 end:0x0219d8ec
+    .bss start:0x0219d8c8 end:0x0219d8d8
+
+src/usa/main/gDwcApSearch.c:
+    complete
+    .bss start:0x0219d8d8 end:0x0219d8dc
+
+src/usa/main/gDwcAp_WorkBlock2.c:
+    complete
+    .bss start:0x0219d8dc end:0x0219d8e0
+
+src/usa/main/gDwcApSocketSettings.c:
+    complete
+    .bss start:0x0219d8e0 end:0x0219d8e4
+
+src/usa/main/gDwcApCallbacks.c:
+    complete
+    .bss start:0x0219d8e4 end:0x0219d8e8
+
+src/usa/main/gDwcApContext.c:
+    complete
+    .bss start:0x0219d8e8 end:0x0219d8ec
+
+src/usa/main/gDwcBackupNvramDone.c:
+    complete
+    .bss start:0x0219d994 end:0x0219d998
+
+src/usa/main/gDwcBackupWifiAddress.c:
+    complete
+    .bss start:0x0219d998 end:0x0219d99c
 
 src/usa/main/bss/data_main_bss_0219d8c8_0219d990.s:
     complete
-    .bss start:0x0219d990 end:0x0219d9e0
+    .bss start:0x0219d990 end:0x0219d994
+
+src/usa/main/bss/data_main_bss_0219d8c8_0219d990_0219d99c.s:
+    complete
+    .bss start:0x0219d99c end:0x0219d9e0
+
+src/usa/main/gDwcRandomState.c:
+    complete
+    .bss start:0x0219d9f4 end:0x0219da0c
+
+src/usa/main/gDwcLastSocketError.c:
+    complete
+    .bss start:0x0219da10 end:0x0219da14
 
 src/usa/main/bss/data_main_bss_0219d8c8_0219d9e8.s:
     complete
-    .bss start:0x0219d9e8 end:0x0219da14
+    .bss start:0x0219d9e8 end:0x0219d9f4
+
+src/usa/main/bss/data_main_bss_0219d8c8_0219d9e8_0219da0c.s:
+    complete
+    .bss start:0x0219da0c end:0x0219da10
 
 src/usa/main/gGsServiceStatus.c:
     complete
@@ -14595,17 +14675,93 @@ src/usa/main/bss/data_main_bss_0219db94.s:
     complete
     .bss start:0x0219db94 end:0x0219e310
 
+src/usa/main/gGsAvailabilityCheck.c:
+    complete
+    .bss start:0x0219e394 end:0x0219e3ec
+
+src/usa/main/gGsLocalHostAliases.c:
+    complete
+    .bss start:0x0219e3ec end:0x0219e3f0
+
+src/usa/main/gGsLastSocketError.c:
+    complete
+    .bss start:0x0219e3f0 end:0x0219e3f4
+
+src/usa/main/gGsLocalHost.c:
+    complete
+    .bss start:0x0219e3f4 end:0x0219e404
+
+src/usa/main/gGsDataReceivedLength.c:
+    complete
+    .bss start:0x0219e430 end:0x0219e434
+
+src/usa/main/gGsDataReceiveBuffer.c:
+    complete
+    .bss start:0x0219e434 end:0x0219e438
+
+src/usa/main/gGsDataRequests.c:
+    complete
+    .bss start:0x0219e438 end:0x0219e43c
+
 src/usa/main/bss/data_main_bss_0219db94_0219e394.s:
     complete
-    .bss start:0x0219e394 end:0x0219e440
+    .bss start:0x0219e404 end:0x0219e430
+
+src/usa/main/bss/data_main_bss_0219db94_0219e394_0219e43c.s:
+    complete
+    .bss start:0x0219e43c end:0x0219e440
 
 src/usa/main/bss/data_main_bss_0219db94_0219e448.s:
     complete
     .bss start:0x0219e448 end:0x0219e648
 
+src/usa/main/gGsServerTokenPosition.c:
+    complete
+    .bss start:0x0219ebe4 end:0x0219ebe8
+
+src/usa/main/gGsServer_StringTable.c:
+    complete
+    .bss start:0x0219ebe8 end:0x0219ebec
+
+src/usa/main/gGsNoServer.c:
+    complete
+    .bss start:0x0219ebec end:0x0219ebf0
+
+src/usa/main/gGsServerListBeingSorted.c:
+    complete
+    .bss start:0x0219ebf4 end:0x0219ebf8
+
+src/usa/main/gSoclConfig.c:
+    complete
+    .bss start:0x0219ebf8 end:0x0219ebfc
+
+src/usa/main/gSoclPollSleepTime.c:
+    complete
+    .bss start:0x0219ebfc end:0x0219ec00
+
+src/usa/main/gSoclSavedIpAddress.c:
+    complete
+    .bss start:0x0219ec00 end:0x0219ec04
+
+src/usa/main/gSOCLi_DhcpState.c:
+    complete
+    .bss start:0x0219ec04 end:0x0219ec08
+
+src/usa/main/gSoclStartupSocket.c:
+    complete
+    .bss start:0x0219ec08 end:0x0219ec0c
+
+src/usa/main/gSOCLi_CpsSettings.c:
+    complete
+    .bss start:0x0219ec0c end:0x0219ec3c
+
+src/usa/main/gSoclCommandPacketBuffer.c:
+    complete
+    .bss start:0x0219ec3c end:0x0219ec40
+
 src/usa/main/bss/data_main_bss_0219db94_0219ebe4.s:
     complete
-    .bss start:0x0219ebe4 end:0x0219ec40
+    .bss start:0x0219ebf0 end:0x0219ebf4
 
 src/usa/main/gSoclUdpDropCounts.c:
     complete
@@ -14615,29 +14771,185 @@ src/usa/main/gSocHostAddress.c:
     complete
     .bss start:0x0219ec70 end:0x0219ec74
 
-src/usa/main/bss/data_main_bss_0219ec60.s:
+src/usa/main/gSoclSocketList.c:
     complete
-    .bss start:0x0219ec68 end:0x0219ec70
+    .bss start:0x0219ec68 end:0x0219ec6c
+
+src/usa/main/gSoclTrashSockets.c:
+    complete
+    .bss start:0x0219ec6c end:0x0219ec70
+
+src/usa/main/gSocHostAddressList.c:
+    complete
+    .bss start:0x0219ec7c end:0x0219ec84
+
+src/usa/main/gSocHostEntry.c:
+    complete
+    .bss start:0x0219ec84 end:0x0219ec94
+
+src/usa/main/gSocInetNtoaBuffer.c:
+    complete
+    .bss start:0x0219ec94 end:0x0219eca4
+
+src/usa/main/gSocStartupConfig.c:
+    complete
+    .bss start:0x0219eca4 end:0x0219ecdc
+
+src/usa/main/gCpsNetworkState.c:
+    complete
+    .bss start:0x0219edf8 end:0x0219edfc
+
+src/usa/main/gCpsStartMode.c:
+    complete
+    .bss start:0x0219edfc end:0x0219ee00
+
+src/usa/main/gCpsNotify.c:
+    complete
+    .bss start:0x0219ee04 end:0x0219ee08
+
+src/usa/main/gSubnetMask.c:
+    complete
+    .bss start:0x0219ee08 end:0x0219ee0c
+
+src/usa/main/gDhcpServerAddress.c:
+    complete
+    .bss start:0x0219ee0c end:0x0219ee10
+
+src/usa/main/gCpsPollSleepTime.c:
+    complete
+    .bss start:0x0219ee10 end:0x0219ee14
+
+src/usa/main/gCpsReceiveWriteOffset.c:
+    complete
+    .bss start:0x0219ee14 end:0x0219ee18
+
+src/usa/main/gGatewayIpAddress.c:
+    complete
+    .bss start:0x0219ee18 end:0x0219ee1c
+
+src/usa/main/gCpsReceiveReadOffset.c:
+    complete
+    .bss start:0x0219ee1c end:0x0219ee20
+
+src/usa/main/gDhcpRequestedIpAddress.c:
+    complete
+    .bss start:0x0219ee20 end:0x0219ee24
+
+src/usa/main/gDhcpRetryDelay.c:
+    complete
+    .bss start:0x0219ee24 end:0x0219ee28
 
 src/usa/main/bss/data_main_bss_0219ec7c.s:
     complete
-    .bss start:0x0219ec7c end:0x0219ee2c
+    .bss start:0x0219ecdc end:0x0219edf8
+
+src/usa/main/bss/data_main_bss_0219ec7c_0219ee00.s:
+    complete
+    .bss start:0x0219ee00 end:0x0219ee04
+
+src/usa/main/bss/data_main_bss_0219ec7c_0219ee28.s:
+    complete
+    .bss start:0x0219ee28 end:0x0219ee2c
+
+src/usa/main/gCPS_StopMaintenance.c:
+    complete
+    .bss start:0x0219ee30 end:0x0219ee34
+
+src/usa/main/gCpsLinkIsOnFunc.c:
+    complete
+    .bss start:0x0219ee34 end:0x0219ee38
+
+src/usa/main/gDhcpLeaseTime.c:
+    complete
+    .bss start:0x0219ee38 end:0x0219ee3c
+
+src/usa/main/gOwnIpAddress.c:
+    complete
+    .bss start:0x0219ee3c end:0x0219ee40
+
+src/usa/main/gCpsReceiveWaitThread.c:
+    complete
+    .bss start:0x0219ee40 end:0x0219ee44
+
+src/usa/main/gCPS_ReceiveBuffer.c:
+    complete
+    .bss start:0x0219ee44 end:0x0219ee48
+
+src/usa/main/gCpsReceiveBufferSize.c:
+    complete
+    .bss start:0x0219ee48 end:0x0219ee4c
 
 src/usa/main/bss/data_main_bss_0219ee30.s:
     complete
-    .bss start:0x0219ee30 end:0x0219ee54
+    .bss start:0x0219ee4c end:0x0219ee54
+
+src/usa/main/gArpCache.c:
+    complete
+    .bss start:0x0219eeb0 end:0x0219ef10
+
+src/usa/main/gCpsResetSocket.c:
+    complete
+    .bss start:0x0219ef74 end:0x0219efd8
+
+src/usa/main/gCpsMaintenanceThread.c:
+    complete
+    .bss start:0x0219efd8 end:0x0219f098
+
+src/usa/main/gCpsTcpipThread.c:
+    complete
+    .bss start:0x0219f098 end:0x0219f158
+
+src/usa/main/gCpsTcpipThreadStack.c:
+    complete
+    .bss start:0x0219fe20 end:0x021a0620
+
+src/usa/main/gCpsSslSessionIdCounter.c:
+    complete
+    .bss start:0x021a0624 end:0x021a0628
 
 src/usa/main/bss/data_main_bss_0219ee5c.s:
     complete
-    .bss start:0x0219ee5c end:0x021a063c
+    .bss start:0x0219ee5c end:0x0219eeb0
+
+src/usa/main/bss/data_main_bss_0219ee5c_0219ef10.s:
+    complete
+    .bss start:0x0219ef10 end:0x0219ef74
+
+src/usa/main/bss/data_main_bss_0219ee5c_0219f158.s:
+    complete
+    .bss start:0x0219f158 end:0x0219fe20
+
+src/usa/main/bss/data_main_bss_0219ee5c_021a0620.s:
+    complete
+    .bss start:0x021a0620 end:0x021a0624
+
+src/usa/main/bss/data_main_bss_0219ee5c_021a0628.s:
+    complete
+    .bss start:0x021a0628 end:0x021a063c
 
 src/usa/main/bss/data_main_bss_021a07ac.s:
     complete
     .bss start:0x021a07ac end:0x021a07bc
 
+src/usa/main/gWcmRssiHistory.c:
+    complete
+    .bss start:0x021a07e0 end:0x021a07f0
+
+src/usa/main/gRootHeapListInitialised.c:
+    complete
+    .bss start:0x021a07f0 end:0x021a07f4
+
+src/usa/main/gRootHeapList.c:
+    complete
+    .bss start:0x021a07f4 end:0x021a0800
+
 src/usa/main/bss/data_main_bss_021a07dc.s:
     complete
-    .bss start:0x021a07dc end:0x021a0914
+    .bss start:0x021a07dc end:0x021a07e0
+
+src/usa/main/bss/data_main_bss_021a07dc_021a0800.s:
+    complete
+    .bss start:0x021a0800 end:0x021a0914
 
 src/usa/main/bss/data_main_bss_021a0d14.s:
     complete
@@ -14647,9 +14959,13 @@ src/usa/main/bss/data_main_bss_021a1294.s:
     complete
     .bss start:0x021a1294 end:0x021a1394
 
+src/usa/main/gG2dCellTransferStates.c:
+    complete
+    .bss start:0x021a17d4 end:0x021a17d8
+
 src/usa/main/bss/data_main_bss_021a17d4.s:
     complete
-    .bss start:0x021a17d4 end:0x021a1894
+    .bss start:0x021a17d8 end:0x021a1894
 
 src/usa/main/bss/data_main_bss_021a18c4.s:
     complete
@@ -14659,53 +14975,405 @@ src/usa/main/data/gG3dGlobal_SrtCameraMtx.c:
     complete
     .bss start:0x021a1908 end:0x021a1938
 
+src/usa/main/gG3dRenderState.c:
+    complete
+    .bss start:0x021a1a3c end:0x021a1a40
+
+src/usa/main/gG3dMaterialResults.c:
+    complete
+    .bss start:0x021a1a40 end:0x021a2840
+
+src/usa/main/gG3dJointScaleCache.c:
+    complete
+    .bss start:0x021a2840 end:0x021a2e40
+
+src/usa/main/gG3dNodeMixMtxCache.c:
+    complete
+    .bss start:0x021a2e40 end:0x021a4740
+
+src/usa/main/gSndInitialized.c:
+    complete
+    .bss start:0x021a4754 end:0x021a4758
+
+src/usa/main/gSndBeginSleepCallback.c:
+    complete
+    .bss start:0x021a4758 end:0x021a4764
+
+src/usa/main/gSndWakeCallbackInfo.c:
+    complete
+    .bss start:0x021a4764 end:0x021a4770
+
+src/usa/main/gSndLockedCaptureMask.c:
+    complete
+    .bss start:0x021a4770 end:0x021a4774
+
+src/usa/main/gSndAlarmUseMask.c:
+    complete
+    .bss start:0x021a4774 end:0x021a4778
+
+src/usa/main/gSndLockedChannels.c:
+    complete
+    .bss start:0x021a4778 end:0x021a477c
+
+src/usa/main/gSndFreeSeqPlayers.c:
+    complete
+    .bss start:0x021a477c end:0x021a4788
+
+src/usa/main/gSndSeqPlayerPriorityList.c:
+    complete
+    .bss start:0x021a4788 end:0x021a4794
+
+src/usa/main/gSndSeqPlayers.c:
+    complete
+    .bss start:0x021a4794 end:0x021a4bd4
+
+src/usa/main/gNNSi_SndPlayers.c:
+    complete
+    .bss start:0x021a4bd4 end:0x021a5054
+
+src/usa/main/gSndStrmInitialized.c:
+    complete
+    .bss start:0x021a5054 end:0x021a5058
+
+src/usa/main/gSndStrmList.c:
+    complete
+    .bss start:0x021a5058 end:0x021a5064
+
+src/usa/main/gSndStrmBufferPointers.c:
+    complete
+    .bss start:0x021a5064 end:0x021a50a4
+
+src/usa/main/gNNS_SndStrmChannels.c:
+    complete
+    .bss start:0x021a50a4 end:0x021a5124
+
+src/usa/main/gSndCaptureThreadCreated.c:
+    complete
+    .bss start:0x021a5124 end:0x021a5128
+
+src/usa/main/gSndCaptureMessageIndex.c:
+    complete
+    .bss start:0x021a5128 end:0x021a512c
+
 src/usa/main/bss/data_main_bss_021a1908.s:
     complete
-    .bss start:0x021a1938 end:0x021a512c
+    .bss start:0x021a1938 end:0x021a1a3c
 
-src/usa/main/bss/data_main_bss_021a514c.s:
+src/usa/main/bss/data_main_bss_021a1908_021a4740.s:
     complete
-    .bss start:0x021a514c end:0x021a5260
+    .bss start:0x021a4740 end:0x021a4754
+
+src/usa/main/gSndCaptureMessageSlots.c:
+    complete
+    .bss start:0x021a514c end:0x021a516c
+
+src/usa/main/gNNSi_SndCaptureState.c:
+    complete
+    .bss start:0x021a516c end:0x021a51c0
+
+src/usa/main/gSndCaptureMessages.c:
+    complete
+    .bss start:0x021a51c0 end:0x021a5260
+
+src/usa/main/gSndArcCurrent.c:
+    complete
+    .bss start:0x021a5720 end:0x021a5724
+
+src/usa/main/gSndArcWaveArcHeader.c:
+    complete
+    .bss start:0x021a5724 end:0x021a5760
+
+src/usa/main/gSndStreamExtraCommandWork.c:
+    complete
+    .bss start:0x021a5760 end:0x021a5764
 
 src/usa/main/bss/data_main_bss_021a5720.s:
     complete
-    .bss start:0x021a5720 end:0x021a5c38
+    .bss start:0x021a5764 end:0x021a5c38
+
+src/usa/main/gSndStreamCommandList.c:
+    complete
+    .bss start:0x021a5c50 end:0x021a5c5c
+
+src/usa/main/gSndArcStrmPlayers.c:
+    complete
+    .bss start:0x021a5c5c end:0x021a621c
+
+src/usa/main/gGxSubBgExtPlttSavedBank.c:
+    complete
+    .bss start:0x021a6240 end:0x021a6244
+
+src/usa/main/gObjExtPlttAddress.c:
+    complete
+    .bss start:0x021a6244 end:0x021a6248
+
+src/usa/main/gGxObjExtPlttBank.c:
+    complete
+    .bss start:0x021a6248 end:0x021a624c
+
+src/usa/main/gGxBgExtPlttStartOffset.c:
+    complete
+    .bss start:0x021a624c end:0x021a6250
+
+src/usa/main/gGxBgExtPlttLoadAddress.c:
+    complete
+    .bss start:0x021a6250 end:0x021a6254
+
+src/usa/main/gGX_LoadBgExtPlttBank.c:
+    complete
+    .bss start:0x021a6254 end:0x021a6258
+
+src/usa/main/gGxSubObjExtPlttLoadBank.c:
+    complete
+    .bss start:0x021a6258 end:0x021a625c
+
+src/usa/main/gGxLoadTexFirstAddr.c:
+    complete
+    .bss start:0x021a625c end:0x021a6260
+
+src/usa/main/gGxTexPlttLoadAddress.c:
+    complete
+    .bss start:0x021a6260 end:0x021a6264
+
+src/usa/main/gGxTexPlttLoadBank.c:
+    complete
+    .bss start:0x021a6264 end:0x021a6268
+
+src/usa/main/gGxLoadTexBanks.c:
+    complete
+    .bss start:0x021a6268 end:0x021a626c
+
+src/usa/main/gGxLoadTexSecondAddress.c:
+    complete
+    .bss start:0x021a626c end:0x021a6270
+
+src/usa/main/gGxTexFirstBlockSize.c:
+    complete
+    .bss start:0x021a6270 end:0x021a6274
+
+src/usa/main/gOsiDmaTimerCallbacks.c:
+    complete
+    .bss start:0x021a6274 end:0x021a62d4
+
+src/usa/main/gOsLocksInitDone.c:
+    complete
+    .bss start:0x021a62d4 end:0x021a62d8
+
+src/usa/main/gOsSchedulerLockCount.c:
+    complete
+    .bss start:0x021a62dc end:0x021a62e0
+
+src/usa/main/gOsLastThreadId.c:
+    complete
+    .bss start:0x021a62e0 end:0x021a62e4
+
+src/usa/main/gOsThreadAvailable.c:
+    complete
+    .bss start:0x021a62ec end:0x021a62f0
+
+src/usa/main/gOsIdleThread.c:
+    complete
+    .bss start:0x021a6300 end:0x021a63c0
+
+src/usa/main/gOsMainThread.c:
+    complete
+    .bss start:0x021a63c0 end:0x021a6548
+
+src/usa/main/gOsArenaInitialized.c:
+    complete
+    .bss start:0x021a6548 end:0x021a654c
+
+src/usa/main/gOsExtendedArenaEnabled.c:
+    complete
+    .bss start:0x021a654c end:0x021a6550
+
+src/usa/main/gOsTickResetPending.c:
+    complete
+    .bss start:0x021a65e4 end:0x021a65e8
 
 src/usa/main/bss/data_main_bss_021a5c50.s:
     complete
-    .bss start:0x021a5c50 end:0x021a65e8
+    .bss start:0x021a621c end:0x021a6240
+
+src/usa/main/bss/data_main_bss_021a5c50_021a62d8.s:
+    complete
+    .bss start:0x021a62d8 end:0x021a62dc
+
+src/usa/main/bss/data_main_bss_021a5c50_021a62e4.s:
+    complete
+    .bss start:0x021a62e4 end:0x021a62ec
+
+src/usa/main/bss/data_main_bss_021a5c50_021a62f0.s:
+    complete
+    .bss start:0x021a62f0 end:0x021a6300
+
+src/usa/main/bss/data_main_bss_021a5c50_021a6550.s:
+    complete
+    .bss start:0x021a6550 end:0x021a65e4
 
 src/usa/main/bss/data_main_bss_021a65f0.s:
     complete
     .bss start:0x021a65f0 end:0x021a65f4
 
+src/usa/main/gMiGxCommandState.c:
+    complete
+    .bss start:0x021a6630 end:0x021a6650
+
+src/usa/main/gSndInitDone.c:
+    complete
+    .bss start:0x021a6650 end:0x021a6654
+
 src/usa/main/bss/data_main_bss_021a65fc.s:
     complete
-    .bss start:0x021a65fc end:0x021a6654
+    .bss start:0x021a65fc end:0x021a6630
+
+src/usa/main/gSndFreeCommands.c:
+    complete
+    .bss start:0x021a666c end:0x021a6670
+
+src/usa/main/gSndFinishedCommandTag.c:
+    complete
+    .bss start:0x021a6670 end:0x021a6674
+
+src/usa/main/gSndPendingCommandHead.c:
+    complete
+    .bss start:0x021a6674 end:0x021a6678
+
+src/usa/main/gSndCommandListTail.c:
+    complete
+    .bss start:0x021a6678 end:0x021a667c
+
+src/usa/main/gSndFreeCommandTail.c:
+    complete
+    .bss start:0x021a667c end:0x021a6680
+
+src/usa/main/gSNDi_ReplyReadIndex.c:
+    complete
+    .bss start:0x021a6680 end:0x021a6684
+
+src/usa/main/gSndSentListWriteIndex.c:
+    complete
+    .bss start:0x021a6684 end:0x021a6688
+
+src/usa/main/gSndWaitingCommandListCount.c:
+    complete
+    .bss start:0x021a6688 end:0x021a668c
+
+src/usa/main/gSndCurrentCommandTag.c:
+    complete
+    .bss start:0x021a668c end:0x021a6690
+
+src/usa/main/gSndSharedWorkBuffer.c:
+    complete
+    .bss start:0x021a66c0 end:0x021a6940
+
+src/usa/main/gSndCommandPool.c:
+    complete
+    .bss start:0x021a6940 end:0x021a8140
+
+src/usa/main/gSNDi_AlarmHandlers.c:
+    complete
+    .bss start:0x021a8140 end:0x021a81a0
+
+src/usa/main/gSndSharedWork.c:
+    complete
+    .bss start:0x021a81a0 end:0x021a81a4
 
 src/usa/main/bss/data_main_bss_021a666c.s:
     complete
-    .bss start:0x021a666c end:0x021a81a8
+    .bss start:0x021a6690 end:0x021a66c0
 
-src/usa/main/bss/data_main_bss_021a8228.s:
+src/usa/main/bss/data_main_bss_021a666c_021a81a4.s:
     complete
-    .bss start:0x021a8228 end:0x021a8254
+    .bss start:0x021a81a4 end:0x021a81a8
+
+src/usa/main/gFsArchiveList.c:
+    complete
+    .bss start:0x021a8228 end:0x021a822c
+
+src/usa/main/gFsCurrentDir.c:
+    complete
+    .bss start:0x021a822c end:0x021a8238
+
+src/usa/main/gFsInitialised.c:
+    complete
+    .bss start:0x021a8238 end:0x021a823c
+
+src/usa/main/gRomArchiveLockId.c:
+    complete
+    .bss start:0x021a823c end:0x021a8240
+
+src/usa/main/gFsDefaultDmaNo.c:
+    complete
+    .bss start:0x021a8240 end:0x021a8244
+
+src/usa/main/gFsArm9OverlayTable.c:
+    complete
+    .bss start:0x021a8244 end:0x021a824c
+
+src/usa/main/gFsArm7OverlayTable.c:
+    complete
+    .bss start:0x021a824c end:0x021a8254
 
 src/usa/main/gCardEnabled.c:
     complete
     .bss start:0x021a837c end:0x021a8a00
 
+src/usa/main/gPMi_SleepStartReceived.c:
+    complete
+    .bss start:0x021a82f0 end:0x021a82f4
+
+src/usa/main/gPMi_Command62Received.c:
+    complete
+    .bss start:0x021a82f4 end:0x021a82f8
+
+src/usa/main/gPmSleepCallbackList.c:
+    complete
+    .bss start:0x021a82f8 end:0x021a82fc
+
+src/usa/main/gPmLcdOffFrame.c:
+    complete
+    .bss start:0x021a82fc end:0x021a8300
+
+src/usa/main/gPmWakeCallbackList.c:
+    complete
+    .bss start:0x021a8300 end:0x021a8304
+
+src/usa/main/gPmiWork.c:
+    complete
+    .bss start:0x021a8304 end:0x021a8314
+
+src/usa/main/gPmiMutex.c:
+    complete
+    .bss start:0x021a8314 end:0x021a832c
+
+src/usa/main/gPMi_RegisterReadRequests.c:
+    complete
+    .bss start:0x021a832c end:0x021a8354
+
 src/usa/main/bss/data_main_bss_021a82b0.s:
     complete
-    .bss start:0x021a82b0 end:0x021a837c
+    .bss start:0x021a82b0 end:0x021a82f0
+
+src/usa/main/bss/data_main_bss_021a82b0_021a8354.s:
+    complete
+    .bss start:0x021a8354 end:0x021a837c
 
 src/usa/main/bss/data_main_bss_021a82b0_021a8a00.s:
     complete
     .bss start:0x021a8a00 end:0x021a8a20
 
+src/usa/main/gCartridgePulledOut.c:
+    complete
+    .bss start:0x021a8c40 end:0x021a8c44
+
+src/usa/main/gCardPulledOutCallback.c:
+    complete
+    .bss start:0x021a8c44 end:0x021a8c48
+
 src/usa/main/bss/data_main_bss_021a8c40.s:
     complete
-    .bss start:0x021a8c40 end:0x021a8c50
+    .bss start:0x021a8c48 end:0x021a8c50
 
 src/usa/main/gWmGameInfoBuffer.c:
     complete
@@ -14719,9 +15387,17 @@ src/usa/main/gMbWirelessBuffer.c:
     complete
     .bss start:0x021a9814 end:0x021a9818
 
+src/usa/main/gWmCommandBufferMessages.c:
+    complete
+    .bss start:0x021a8c70 end:0x021a8c98
+
+src/usa/main/gWmCommandBuffers.c:
+    complete
+    .bss start:0x021a8ce0 end:0x021a96e0
+
 src/usa/main/bss/data_main_bss_021a8c70.s:
     complete
-    .bss start:0x021a8c70 end:0x021a96e0
+    .bss start:0x021a8c98 end:0x021a8ce0
 
 src/usa/main/bss/data_main_bss_021a8c70_021a9764.s:
     complete
@@ -16807,10 +17483,6 @@ src/usa/main/gTextureSizeTexels.c:
 src/usa/main/data/gModelPathFormat.c:
     complete
     .data start:0x020c6810 end:0x020c6818
-
-src/usa/main/data/gScriptSpriteSizes_Height.c:
-    complete
-    .data start:0x020c681c end:0x020c6878
 
 src/usa/main/data/gScriptCardPictureDir.c:
     complete
@@ -20716,22 +21388,6 @@ src/usa/main/data/gG3dPrjMapTexMtx.c:
     complete
     .data start:0x02102130 end:0x02102170
 
-src/usa/main/gG3dBillboardCommands_PopAndMode.c:
-    complete
-    .data start:0x02102174 end:0x0210217c
-
-src/usa/main/data/gG3dBillboardRotation.c:
-    complete
-    .data start:0x0210217c end:0x021021a0
-
-src/usa/main/gG3dBbyPopAndModeParams.c:
-    complete
-    .data start:0x021021bc end:0x021021c4
-
-src/usa/main/gG3dBillboardYRotation.c:
-    complete
-    .data start:0x021021c4 end:0x021021e8
-
 src/usa/main/gG3dSbcCommandFuncs.c:
     complete
     .data start:0x02102200 end:0x02102280
@@ -22892,18 +23548,1158 @@ src/usa/main/gCpsMd5WordOrder.c:
     complete
     .data start:0x02101e54 end:0x02101e94
 
-src/usa/main/gG3dBillboardPosition.c:
+src/usa/main/data/gCardDeckLimits.c:
     complete
-    .data start:0x021021a0 end:0x021021ac
+    .rodata start:0x020be72c end:0x020be8b8
 
-src/usa/main/gG3dBillboardScale.c:
+src/usa/main/data/gG3dPivotCells.c:
     complete
-    .data start:0x021021ac end:0x021021b8
+    .rodata start:0x020bee68 end:0x020bee8c
 
-src/usa/main/gG3dBillboardYCommands_Position.c:
+src/usa/main/data/gStaffRollPairGamePairMarkLoopCommands.c:
     complete
-    .data start:0x021021e8 end:0x021021f4
+    .data start:0x020c74b4 end:0x020c74ec
 
-src/usa/main/gG3dBbyScale.c:
+src/usa/main/data/gStaffRollEffectDispatchCommands.c:
     complete
-    .data start:0x021021f4 end:0x02102200
+    .data start:0x020c7840 end:0x020c7874
+
+src/usa/main/data/gStaffRollEffectLoopCommands.c:
+    complete
+    .data start:0x020c7874 end:0x020c7880
+
+src/usa/main/data/gStaffRollEndFadeCommands.c:
+    complete
+    .data start:0x020c7880 end:0x020c78d4
+
+src/usa/main/data/gStaffRollFadeInCommands.c:
+    complete
+    .data start:0x020c78d4 end:0x020c78fc
+
+src/usa/main/data/gStaffRollFadeOutCommands.c:
+    complete
+    .data start:0x020c78fc end:0x020c7924
+
+src/usa/main/data/gStaffRollBackgroundDispatchCommands.c:
+    complete
+    .data start:0x020c792c end:0x020c7960
+
+src/usa/main/data/gStaffRollBackgroundLoopCommands.c:
+    complete
+    .data start:0x020c7960 end:0x020c796c
+
+src/usa/main/data/gStaffRollLogoScrollCommands.c:
+    complete
+    .data start:0x020c796c end:0x020c7998
+
+src/usa/main/data/gStaffRollPageLoadCommands.c:
+    complete
+    .data start:0x020c7998 end:0x020c79c4
+
+src/usa/main/data/gStaffRollPageUnloadCommands.c:
+    complete
+    .data start:0x020c79c4 end:0x020c79e0
+
+src/usa/main/data/gEffectE0000Script.c:
+    complete
+    .data start:0x020ce340 end:0x020ce3bc
+
+src/usa/main/data/gEffectE0000FinishCommands.c:
+    complete
+    .data start:0x020ce3bc end:0x020ce3f0
+
+src/usa/main/data/gEffectE0000ModelCommands1.c:
+    complete
+    .data start:0x020ce3f0 end:0x020ce410
+
+src/usa/main/data/gEffectE0001Script.c:
+    complete
+    .data start:0x020ce410 end:0x020ce570
+
+src/usa/main/data/gEffectE0002Script.c:
+    complete
+    .data start:0x020ce570 end:0x020ce7a0
+
+src/usa/main/data/gEffectE0002ModelCommands4.c:
+    complete
+    .data start:0x020ce7a4 end:0x020ce844
+
+src/usa/main/data/gEffectE0002ModelCommands2.c:
+    complete
+    .data start:0x020ce844 end:0x020ce908
+
+src/usa/main/data/gEffectE0002MotionCommands.c:
+    complete
+    .data start:0x020ce908 end:0x020ce9ec
+
+src/usa/main/data/gEffectE0002PositionCommands.c:
+    complete
+    .data start:0x020ce9f0 end:0x020cea0c
+
+src/usa/main/data/gEffectE0002AlphaCommands.c:
+    complete
+    .data start:0x020cea10 end:0x020cea20
+
+src/usa/main/data/gEffectE0002MeshTextureSelectCommands.c:
+    complete
+    .data start:0x020cea20 end:0x020cebe0
+
+src/usa/main/data/gEffectE0002ModelCommands3.c:
+    complete
+    .data start:0x020cebe0 end:0x020cec14
+
+src/usa/main/data/gEffectE0002MeshFinishCommands.c:
+    complete
+    .data start:0x020cec14 end:0x020cec30
+
+src/usa/main/data/gEffectE0003Script.c:
+    complete
+    .data start:0x020cec30 end:0x020cedc0
+
+src/usa/main/data/gEffectE0004Script.c:
+    complete
+    .data start:0x020cedc0 end:0x020cee70
+
+src/usa/main/data/gEffectE0005Script.c:
+    complete
+    .data start:0x020cee70 end:0x020ceefc
+
+src/usa/main/data/gEffectE0005FinishCommands.c:
+    complete
+    .data start:0x020ceefc end:0x020cef30
+
+src/usa/main/data/gEffectE0006Script.c:
+    complete
+    .data start:0x020cef30 end:0x020cf010
+
+src/usa/main/data/gEffectE0007Script.c:
+    complete
+    .data start:0x020cf010 end:0x020cf0f4
+
+src/usa/main/data/gEffectE0007ModelCommands1.c:
+    complete
+    .data start:0x020cf0f8 end:0x020cf194
+
+src/usa/main/data/gEffectE0007ModelCommands2.c:
+    complete
+    .data start:0x020cf198 end:0x020cf238
+
+src/usa/main/data/gEffectE0007ModelCommands3.c:
+    complete
+    .data start:0x020cf23c end:0x020cf2d0
+
+src/usa/main/data/gEffectE0007Model3FinishCommands.c:
+    complete
+    .data start:0x020cf2d0 end:0x020cf2e0
+
+src/usa/main/data/gEffectE0007ModelCommands4.c:
+    complete
+    .data start:0x020cf2e0 end:0x020cf398
+
+src/usa/main/data/gEffectE0007ModelCommands5.c:
+    complete
+    .data start:0x020cf39c end:0x020cf454
+
+src/usa/main/data/gEffectE0007ModelCommands6.c:
+    complete
+    .data start:0x020cf458 end:0x020cf498
+
+src/usa/main/data/gEffectE0007ModelCommands7.c:
+    complete
+    .data start:0x020cf498 end:0x020cf4f0
+
+src/usa/main/data/gEffectE0007ModelCommands8.c:
+    complete
+    .data start:0x020cf4f4 end:0x020cf54c
+
+src/usa/main/data/gEffectE0007Model8StopCommands.c:
+    complete
+    .data start:0x020cf54c end:0x020cf560
+
+src/usa/main/data/gEffectE0008Script.c:
+    complete
+    .data start:0x020cf560 end:0x020cf5b0
+
+src/usa/main/data/gEffectE0009Script.c:
+    complete
+    .data start:0x020cf5b0 end:0x020cf8cc
+
+src/usa/main/data/gEffectE0009MeshStopCommands.c:
+    complete
+    .data start:0x020cf8cc end:0x020cf8e0
+
+src/usa/main/data/gEffectE0010Script.c:
+    complete
+    .data start:0x020cf8e0 end:0x020cf9b0
+
+src/usa/main/data/gEffectE0011Script.c:
+    complete
+    .data start:0x020cf9b0 end:0x020cfa04
+
+src/usa/main/data/gEffectE0011Model0FinishCommands.c:
+    complete
+    .data start:0x020cfa04 end:0x020cfa14
+
+src/usa/main/data/gEffectE0011ModelCommands1.c:
+    complete
+    .data start:0x020cfa14 end:0x020cfab0
+
+src/usa/main/data/gEffectE0012Script.c:
+    complete
+    .data start:0x020cfab0 end:0x020cfaf8
+
+src/usa/main/data/gEffectE0012FinishCommands.c:
+    complete
+    .data start:0x020cfaf8 end:0x020cfb10
+
+src/usa/main/data/gEffectE0013Script.c:
+    complete
+    .data start:0x020cfc30 end:0x020cfce8
+
+src/usa/main/data/gEffectE0013Model0FinishCommands.c:
+    complete
+    .data start:0x020cfce8 end:0x020cfd24
+
+src/usa/main/data/gEffectE0013ModelCommands1.c:
+    complete
+    .data start:0x020cfd24 end:0x020cfdcc
+
+src/usa/main/data/gEffectE0013Model1FinishCommands.c:
+    complete
+    .data start:0x020cfdcc end:0x020cfe08
+
+src/usa/main/data/gEffectE0013ModelCommands2.c:
+    complete
+    .data start:0x020cfe08 end:0x020cfebc
+
+src/usa/main/data/gEffectE0013Model2FinishCommands.c:
+    complete
+    .data start:0x020cfebc end:0x020cfef8
+
+src/usa/main/data/gEffectE0013ModelCommands3.c:
+    complete
+    .data start:0x020cfef8 end:0x020cff84
+
+src/usa/main/data/gEffectE0013Model3FinishCommands.c:
+    complete
+    .data start:0x020cff84 end:0x020cffcc
+
+src/usa/main/data/gEffectE0013ModelCommands4.c:
+    complete
+    .data start:0x020cffcc end:0x020d0064
+
+src/usa/main/data/gEffectE0013Model4FinishCommands.c:
+    complete
+    .data start:0x020d0064 end:0x020d00ac
+
+src/usa/main/data/gEffectE0013ModelCommands5.c:
+    complete
+    .data start:0x020d00ac end:0x020d0224
+
+src/usa/main/data/gEffectE0013ModelCommands6.c:
+    complete
+    .data start:0x020d0228 end:0x020d0260
+
+src/usa/main/data/gEffectE0013ValueSplitCommands.c:
+    complete
+    .data start:0x020d0264 end:0x020d0290
+
+src/usa/main/data/gEffectE0014Script.c:
+    complete
+    .data start:0x020d03a0 end:0x020d0464
+
+src/usa/main/data/gEffectE0014Model0FinishCommands.c:
+    complete
+    .data start:0x020d0464 end:0x020d047c
+
+src/usa/main/data/gEffectE0014ModelCommands1.c:
+    complete
+    .data start:0x020d047c end:0x020d04ec
+
+src/usa/main/data/gEffectE0014Model1RevealCommands.c:
+    complete
+    .data start:0x020d04ec end:0x020d050c
+
+src/usa/main/data/gEffectE0014ModelCommands2.c:
+    complete
+    .data start:0x020d050c end:0x020d05ac
+
+src/usa/main/data/gEffectE0014Model2RevealCommands.c:
+    complete
+    .data start:0x020d05ac end:0x020d05fc
+
+src/usa/main/data/gEffectE0014ModelCommands3.c:
+    complete
+    .data start:0x020d05fc end:0x020d0764
+
+src/usa/main/data/gEffectE0014ModelCommands4.c:
+    complete
+    .data start:0x020d0764 end:0x020d08d0
+
+src/usa/main/data/gEffectE0014ModelCommands5.c:
+    complete
+    .data start:0x020d08d0 end:0x020d0984
+
+src/usa/main/data/gEffectE0014Model5FinishCommands.c:
+    complete
+    .data start:0x020d0984 end:0x020d099c
+
+src/usa/main/data/gEffectE0014ModelCommands6.c:
+    complete
+    .data start:0x020d099c end:0x020d0a54
+
+src/usa/main/data/gEffectE0014Model6FinishCommands.c:
+    complete
+    .data start:0x020d0a54 end:0x020d0a6c
+
+src/usa/main/data/gEffectE0014ModelCommands7.c:
+    complete
+    .data start:0x020d0a6c end:0x020d0b14
+
+src/usa/main/data/gEffectE0014Model7RevealCommands.c:
+    complete
+    .data start:0x020d0b14 end:0x020d0b44
+
+src/usa/main/data/gEffectE0014ModelCommands8.c:
+    complete
+    .data start:0x020d0b44 end:0x020d0bf0
+
+src/usa/main/data/gEffectE0014Model8RevealCommands.c:
+    complete
+    .data start:0x020d0bf0 end:0x020d0c20
+
+src/usa/main/data/gEffectE0014ValueSelectCommands.c:
+    complete
+    .data start:0x020d0c20 end:0x020d0cdc
+
+src/usa/main/data/gEffectE0014ValueReturnCommands.c:
+    complete
+    .data start:0x020d0cdc end:0x020d0cf0
+
+src/usa/main/data/gEffectE0015Script.c:
+    complete
+    .data start:0x020d0cf0 end:0x020d0d38
+
+src/usa/main/data/gEffectE0015FinishCommands.c:
+    complete
+    .data start:0x020d0d38 end:0x020d0d50
+
+src/usa/main/data/gEffectE0016Script.c:
+    complete
+    .data start:0x020d0d50 end:0x020d0da0
+
+src/usa/main/data/gEffectE0017Script.c:
+    complete
+    .data start:0x020d0da0 end:0x020d0e10
+
+src/usa/main/data/gEffectE1100Script.c:
+    complete
+    .data start:0x020d2ec0 end:0x020d2f94
+
+src/usa/main/data/gEffectE1100SplitFlags.c:
+    complete
+    .data start:0x020d2f94 end:0x020d2fc0
+
+src/usa/main/data/gEffectE1101Script.c:
+    complete
+    .data start:0x020d2fc0 end:0x020d3120
+
+src/usa/main/data/gEffectE1102Script.c:
+    complete
+    .data start:0x020d3120 end:0x020d3334
+
+src/usa/main/data/gEffectE1102SignalCommands.c:
+    complete
+    .data start:0x020d3338 end:0x020d3374
+
+src/usa/main/data/gEffectE1102CardCommands.c:
+    complete
+    .data start:0x020d3378 end:0x020d3528
+
+src/usa/main/data/gEffectE1102CardMove8.c:
+    complete
+    .data start:0x020d352c end:0x020d3548
+
+src/usa/main/data/gEffectE1102CardFade.c:
+    complete
+    .data start:0x020d354c end:0x020d355c
+
+src/usa/main/data/gEffectE1102MeshCommands.c:
+    complete
+    .data start:0x020d355c end:0x020d35e0
+
+src/usa/main/data/gEffectE1103Script.c:
+    complete
+    .data start:0x020d35e0 end:0x020d3700
+
+src/usa/main/data/gEffectE1104Script.c:
+    complete
+    .data start:0x020d3700 end:0x020d37c0
+
+src/usa/main/data/gEffectE1105Script.c:
+    complete
+    .data start:0x020d37c0 end:0x020d384c
+
+src/usa/main/data/gEffectE1105PositionCommands.c:
+    complete
+    .data start:0x020d384c end:0x020d3880
+
+src/usa/main/data/gEffectE1108Script.c:
+    complete
+    .data start:0x020d3880 end:0x020d38c8
+
+src/usa/main/data/gEffectE1108Wait50.c:
+    complete
+    .data start:0x020d38c8 end:0x020d38e0
+
+src/usa/main/data/gEffectE1109Script.c:
+    complete
+    .data start:0x020d38e0 end:0x020d3f50
+
+src/usa/main/data/gEffectE1109TextureDurationCommands.c:
+    complete
+    .data start:0x020d3f50 end:0x020d3fa0
+
+src/usa/main/data/gEffectE1109FrameLoop.c:
+    complete
+    .data start:0x020d3fa0 end:0x020d4054
+
+src/usa/main/data/gEffectE1109Unload.c:
+    complete
+    .data start:0x020d4054 end:0x020d4064
+
+src/usa/main/data/gEffectE1109MaterialCommands.c:
+    complete
+    .data start:0x020d4064 end:0x020d40ac
+
+src/usa/main/data/gEffectE1109E02Commands.c:
+    complete
+    .data start:0x020d40ac end:0x020d4164
+
+src/usa/main/data/gEffectE1109Mesh8Commands.c:
+    complete
+    .data start:0x020d4168 end:0x020d419c
+
+src/usa/main/data/gEffectE1109Path58.c:
+    complete
+    .data start:0x020d419c end:0x020d41b0
+
+src/usa/main/data/gEffectE1109Mesh12Then8.c:
+    complete
+    .data start:0x020d41b0 end:0x020d41f0
+
+src/usa/main/data/gEffectE1109Mesh9Commands.c:
+    complete
+    .data start:0x020d41f0 end:0x020d4240
+
+src/usa/main/data/gEffectE1109Mesh11Commands.c:
+    complete
+    .data start:0x020d4244 end:0x020d4294
+
+src/usa/main/data/gEffectE1109Mesh12Commands.c:
+    complete
+    .data start:0x020d4298 end:0x020d42d4
+
+src/usa/main/data/gEffectE1109Mesh13Commands.c:
+    complete
+    .data start:0x020d42d8 end:0x020d4314
+
+src/usa/main/data/gEffectE1109SplitFlags.c:
+    complete
+    .data start:0x020d4318 end:0x020d4340
+
+src/usa/main/data/gEffectE1110Script.c:
+    complete
+    .data start:0x020d4340 end:0x020d4410
+
+src/usa/main/data/gEffectE1111Script.c:
+    complete
+    .data start:0x020d4410 end:0x020d4464
+
+src/usa/main/data/gEffectE1111Wait60.c:
+    complete
+    .data start:0x020d4464 end:0x020d4474
+
+src/usa/main/data/gEffectE1111IconCommands.c:
+    complete
+    .data start:0x020d4474 end:0x020d4510
+
+src/usa/main/data/gEffectE1112Script.c:
+    complete
+    .data start:0x020d4510 end:0x020d4560
+
+src/usa/main/data/gEffectE1112Wait48.c:
+    complete
+    .data start:0x020d4560 end:0x020d4578
+
+src/usa/main/data/gEffectE1112ModelBCommands.c:
+    complete
+    .data start:0x020d4578 end:0x020d45d0
+
+src/usa/main/data/gEffectE1112Model2BCommands.c:
+    complete
+    .data start:0x020d45d4 end:0x020d4620
+
+src/usa/main/data/gEffectE1117Script.c:
+    complete
+    .data start:0x020d4620 end:0x020d4670
+
+src/usa/main/data/gEffectE1124Script.c:
+    complete
+    .data start:0x020d4670 end:0x020d47a0
+
+src/usa/main/data/gEffectE1125Script.c:
+    complete
+    .data start:0x020d47a0 end:0x020d49f0
+
+src/usa/main/data/gEffectE1125BaseTransform.c:
+    complete
+    .data start:0x020d49f0 end:0x020d4a34
+
+src/usa/main/data/gEffectE1125BaseLoop.c:
+    complete
+    .data start:0x020d4a34 end:0x020d4a7c
+
+src/usa/main/data/gEffectE1125Head0Commands.c:
+    complete
+    .data start:0x020d4a84 end:0x020d4aa8
+
+src/usa/main/data/gEffectE1125Head1Commands.c:
+    complete
+    .data start:0x020d4aa8 end:0x020d4acc
+
+src/usa/main/data/gEffectE1125Head2Commands.c:
+    complete
+    .data start:0x020d4acc end:0x020d4af0
+
+src/usa/main/data/gEffectE1125Head3Commands.c:
+    complete
+    .data start:0x020d4af0 end:0x020d4b14
+
+src/usa/main/data/gEffectE1125Head4Commands.c:
+    complete
+    .data start:0x020d4b14 end:0x020d4b38
+
+src/usa/main/data/gEffectE1125HeadCommonCommands.c:
+    complete
+    .data start:0x020d4b38 end:0x020d4bcc
+
+src/usa/main/data/gEffectE1125HeadTransform.c:
+    complete
+    .data start:0x020d4bcc end:0x020d4c0c
+
+src/usa/main/data/gEffectE1125HeadLoop.c:
+    complete
+    .data start:0x020d4c0c end:0x020d4c70
+
+src/usa/main/data/gEffectE1125Letter0Commands.c:
+    complete
+    .data start:0x020d4c78 end:0x020d4c9c
+
+src/usa/main/data/gEffectE1125Letter1Commands.c:
+    complete
+    .data start:0x020d4c9c end:0x020d4cc0
+
+src/usa/main/data/gEffectE1125Letter2Commands.c:
+    complete
+    .data start:0x020d4cc0 end:0x020d4ce4
+
+src/usa/main/data/gEffectE1125Letter3Commands.c:
+    complete
+    .data start:0x020d4ce4 end:0x020d4d08
+
+src/usa/main/data/gEffectE1125Letter4Commands.c:
+    complete
+    .data start:0x020d4d08 end:0x020d4d2c
+
+src/usa/main/data/gEffectE1125LetterCommonCommands.c:
+    complete
+    .data start:0x020d4d2c end:0x020d4dc4
+
+src/usa/main/data/gEffectE1125LetterTransform.c:
+    complete
+    .data start:0x020d4dc4 end:0x020d4e04
+
+src/usa/main/data/gEffectE1125LetterLoop.c:
+    complete
+    .data start:0x020d4e04 end:0x020d4e74
+
+src/usa/main/data/gEffectE1125IndexOffset.c:
+    complete
+    .data start:0x020d4e7c end:0x020d4ee8
+
+src/usa/main/data/gEffectE1125Motion.c:
+    complete
+    .data start:0x020d4ee8 end:0x020d4f70
+
+src/usa/main/data/gEffectE1125MotionDecay.c:
+    complete
+    .data start:0x020d4f70 end:0x020d4f98
+
+src/usa/main/data/gEffectE1125InitialOffset.c:
+    complete
+    .data start:0x020d4f98 end:0x020d5020
+
+src/usa/main/data/gEffectE1125OffsetReturn.c:
+    complete
+    .data start:0x020d5020 end:0x020d5030
+
+src/usa/main/data/gEffectE1130Script.c:
+    complete
+    .data start:0x020d5030 end:0x020d5080
+
+src/usa/main/data/gEffectE1138Script.c:
+    complete
+    .data start:0x020d5190 end:0x020d5244
+
+src/usa/main/data/gEffectE1138FadeOut.c:
+    complete
+    .data start:0x020d5244 end:0x020d5270
+
+src/usa/main/data/gEffectE1138ModelCommands.c:
+    complete
+    .data start:0x020d5270 end:0x020d531c
+
+src/usa/main/data/gEffectE1138KakeCommands.c:
+    complete
+    .data start:0x020d531c end:0x020d5418
+
+src/usa/main/data/gEffectE1138Tens0Commands.c:
+    complete
+    .data start:0x020d5418 end:0x020d55a0
+
+src/usa/main/data/gEffectE1138Units0Commands.c:
+    complete
+    .data start:0x020d55a0 end:0x020d572c
+
+src/usa/main/data/gEffectE1138Tens1Commands.c:
+    complete
+    .data start:0x020d572c end:0x020d57e0
+
+src/usa/main/data/gEffectE1138Tens1Scale.c:
+    complete
+    .data start:0x020d57e0 end:0x020d57f8
+
+src/usa/main/data/gEffectE1138Units1Commands.c:
+    complete
+    .data start:0x020d57f8 end:0x020d58b0
+
+src/usa/main/data/gEffectE1138Units1Scale.c:
+    complete
+    .data start:0x020d58b0 end:0x020d58c8
+
+src/usa/main/data/gEffectE1138Tens2Commands.c:
+    complete
+    .data start:0x020d58c8 end:0x020d5970
+
+src/usa/main/data/gEffectE1138Tens2Scale.c:
+    complete
+    .data start:0x020d5970 end:0x020d59a0
+
+src/usa/main/data/gEffectE1138Units2Commands.c:
+    complete
+    .data start:0x020d59a0 end:0x020d5a4c
+
+src/usa/main/data/gEffectE1138Units2Scale.c:
+    complete
+    .data start:0x020d5a4c end:0x020d5a7c
+
+src/usa/main/data/gEffectE1138ValueCommands.c:
+    complete
+    .data start:0x020d5a7c end:0x020d5b88
+
+src/usa/main/data/gEffectE1138PositionOffset.c:
+    complete
+    .data start:0x020d5b8c end:0x020d5bb0
+
+src/usa/main/data/gEffectM4766Script.c:
+    complete
+    .data start:0x020d5bb0 end:0x020d5c10
+
+src/usa/main/data/gEffectE1117_2Script.c:
+    complete
+    .data start:0x020d5c10 end:0x020d5e20
+
+src/usa/main/data/gEffectM4998Script.c:
+    complete
+    .data start:0x020d5e20 end:0x020d5ea8
+
+src/usa/main/data/gEffectM4998FlaCommands.c:
+    complete
+    .data start:0x020d5eac end:0x020d5f00
+
+src/usa/main/data/gEffectM4998EffectCommands.c:
+    complete
+    .data start:0x020d5f04 end:0x020d5f60
+
+src/usa/main/data/gEffectM4999Script.c:
+    complete
+    .data start:0x020d5f60 end:0x020d5fe8
+
+src/usa/main/data/gEffectM4999FlaCommands.c:
+    complete
+    .data start:0x020d5fec end:0x020d6040
+
+src/usa/main/data/gEffectM4999EffectCommands.c:
+    complete
+    .data start:0x020d6044 end:0x020d60a0
+
+src/usa/main/data/gEffectM5000Script.c:
+    complete
+    .data start:0x020d60a0 end:0x020d6128
+
+src/usa/main/data/gEffectM5000FlaCommands.c:
+    complete
+    .data start:0x020d612c end:0x020d6180
+
+src/usa/main/data/gEffectM5000EffectCommands.c:
+    complete
+    .data start:0x020d6184 end:0x020d61e0
+
+src/usa/main/data/gEffectM5451Script.c:
+    complete
+    .data start:0x020d61e0 end:0x020d6250
+
+src/usa/main/data/gEffectM4999SingleScript.c:
+    complete
+    .data start:0x020d6250 end:0x020d632c
+
+src/usa/main/data/gEffectM4999SingleEffectCommands.c:
+    complete
+    .data start:0x020d6330 end:0x020d6370
+
+src/usa/main/data/gEffectM5000SingleScript.c:
+    complete
+    .data start:0x020d6370 end:0x020d644c
+
+src/usa/main/data/gEffectM5000SingleEffectCommands.c:
+    complete
+    .data start:0x020d6450 end:0x020d6490
+
+src/usa/main/data/gEffectM4998SingleScript.c:
+    complete
+    .data start:0x020d6490 end:0x020d656c
+
+src/usa/main/data/gEffectM4998SingleEffectCommands.c:
+    complete
+    .data start:0x020d6570 end:0x020d65b0
+
+src/usa/main/data/gEffectE0001CardScript.c:
+    complete
+    .data start:0x020d65b0 end:0x020d6778
+
+src/usa/main/data/gEffectE0001CardMesh8Commands.c:
+    complete
+    .data start:0x020d677c end:0x020d67a0
+
+src/usa/main/data/gEffectDuelResultScript.c:
+    complete
+    .data start:0x020d67a0 end:0x020d68e0
+
+src/usa/main/data/gEffectNumberQuadVertices0.c:
+    complete
+    .data start:0x020d68e0 end:0x020d68f8
+
+src/usa/main/data/gEffectNumberQuadVertices1.c:
+    complete
+    .data start:0x020d68f8 end:0x020d6910
+
+src/usa/main/data/gEffectNumberQuadTexCoords.c:
+    complete
+    .data start:0x020d6910 end:0x020d6920
+
+src/usa/main/data/gEffectNumberMeshes.c:
+    complete
+    .data start:0x020d6920 end:0x020d6980
+
+src/usa/main/data/gFile_duel_win_j_mdlanm_bin.c:
+    complete
+    .data start:0x020dc880 end:0x020dc8ac
+
+src/usa/main/data/gPath_effect_duel_lose_j_narc.c:
+    complete
+    .data start:0x020dc8ac end:0x020dc8c8
+
+src/usa/main/data/gFile_duel_lose_j_mdl_bin.c:
+    complete
+    .data start:0x020dc8c8 end:0x020dc8dc
+
+src/usa/main/data/gPath_effect_duel_draw_e_narc.c:
+    complete
+    .data start:0x020dca20 end:0x020dca3c
+
+src/usa/main/data/gFile_duel_draw_e_mdl_bin.c:
+    complete
+    .data start:0x020dca3c end:0x020dca50
+
+src/usa/main/data/gFile_duel_win_g_mdlanm_bin.c:
+    complete
+    .data start:0x020dcaac end:0x020dcad8
+
+src/usa/main/data/gPath_effect_duel_lose_g_narc.c:
+    complete
+    .data start:0x020dcad8 end:0x020dcaf4
+
+src/usa/main/data/gFile_duel_lose_g_mdl_bin.c:
+    complete
+    .data start:0x020dcaf4 end:0x020dcb08
+
+src/usa/main/data/gPath_effect_duel_draw_f_narc.c:
+    complete
+    .data start:0x020dcc4c end:0x020dcc68
+
+src/usa/main/data/gFile_duel_draw_f_mdl_bin.c:
+    complete
+    .data start:0x020dcc68 end:0x020dcc7c
+
+src/usa/main/data/gFile_duel_win_i_mdlanm_bin.c:
+    complete
+    .data start:0x020dccd8 end:0x020dcd04
+
+src/usa/main/data/gPath_effect_duel_lose_i_narc.c:
+    complete
+    .data start:0x020dcd04 end:0x020dcd20
+
+src/usa/main/data/gFile_duel_lose_i_mdl_bin.c:
+    complete
+    .data start:0x020dcd20 end:0x020dcd34
+
+src/usa/main/data/gPath_effect_duel_draw_s_narc.c:
+    complete
+    .data start:0x020dce78 end:0x020dce94
+
+src/usa/main/data/gFile_duel_draw_s_mdl_bin.c:
+    complete
+    .data start:0x020dce94 end:0x020dcea8
+
+src/usa/main/data/gDuelResultModelData.c:
+    complete
+    .data start:0x020e0588 end:0x020e08a0
+
+src/usa/main/data/gEffectMesh3Paths67And68Script.c:
+    complete
+    .data start:0x020e08a0 end:0x020e0c44
+
+src/usa/main/data/gEffectMesh3Paths67And68Rotation.c:
+    complete
+    .data start:0x020e0c44 end:0x020e0c60
+
+src/usa/main/data/gEffectE0001CardMesh12And13Script.c:
+    complete
+    .data start:0x020e0c60 end:0x020e0d90
+
+src/usa/main/data/gDuelEffectsMainModel54_Rotate.c:
+    complete
+    .data start:0x020e2764 end:0x020e2780
+
+src/usa/main/data/gDuelEffectsMainModel54_RotationLoop.c:
+    complete
+    .data start:0x020e2780 end:0x020e27bc
+
+src/usa/main/data/gDuelEffectsMainModel55_Rotate.c:
+    complete
+    .data start:0x020e2820 end:0x020e283c
+
+src/usa/main/data/gDuelEffectsMainModel55_RotationLoop.c:
+    complete
+    .data start:0x020e283c end:0x020e2878
+
+src/usa/main/data/gDuelEffectSubMeshUpdateCommands.c:
+    complete
+    .data start:0x020e5dc0 end:0x020e5ed8
+
+src/usa/main/data/gDuelEffectSubMeshFade.c:
+    complete
+    .data start:0x020e5ed8 end:0x020e5ee8
+
+src/usa/main/data/gMonsterViewCameraLoop.c:
+    complete
+    .data start:0x020f7984 end:0x020f79a4
+
+src/usa/main/data/gMonsterViewCameraClearColour.c:
+    complete
+    .data start:0x020f79a4 end:0x020f79b8
+
+src/usa/main/data/gMonsterViewCameraByMode.c:
+    complete
+    .data start:0x020f79b8 end:0x020f79f8
+
+src/usa/main/data/gMonsterViewCameraMode1.c:
+    complete
+    .data start:0x020f79f8 end:0x020f7a14
+
+src/usa/main/data/gMonsterViewCameraMode2.c:
+    complete
+    .data start:0x020f7a14 end:0x020f7a30
+
+src/usa/main/data/gCard128MeshTexCoordsAndPath.c:
+    complete
+    .data start:0x020f7ca0 end:0x020f7d20
+
+src/usa/main/data/gPath_pc_jp0202b_10_LZ5bg.c:
+    complete
+    .data start:0x020f7df0 end:0x020f7e90
+
+src/usa/main/data/gListPageAnimatedSpriteUpdateLoop.c:
+    complete
+    .data start:0x020f9b3c end:0x020f9bb0
+
+src/usa/main/data/gListPageAnimatedSpritePlayback.c:
+    complete
+    .data start:0x020f9bb4 end:0x020f9c28
+
+src/usa/main/data/gListPageAnimatedSpriteOrder.c:
+    complete
+    .data start:0x020f9c2c end:0x020f9c38
+
+src/usa/main/data/gListPageAnimatedSpritePosition.c:
+    complete
+    .data start:0x020f9c38 end:0x020f9c48
+
+src/usa/main/data/gListPageAnimatedSpritePaletteOffset.c:
+    complete
+    .data start:0x020f9c48 end:0x020f9c64
+
+src/usa/main/data/gListPageAnimatedSpritePaletteOffset0.c:
+    complete
+    .data start:0x020f9c64 end:0x020f9c74
+
+src/usa/main/data/gListPageSpriteVisibilityLoop.c:
+    complete
+    .data start:0x020f9e88 end:0x020f9ea8
+
+src/usa/main/data/gListPageSpriteUpdateLoop.c:
+    complete
+    .data start:0x020f9eac end:0x020f9f20
+
+src/usa/main/data/gListPageSpriteFrame.c:
+    complete
+    .data start:0x020f9f24 end:0x020f9f2c
+
+src/usa/main/data/gListPageSpriteOrder.c:
+    complete
+    .data start:0x020f9f2c end:0x020f9f38
+
+src/usa/main/data/gListPageSpritePosition.c:
+    complete
+    .data start:0x020f9f38 end:0x020f9f48
+
+src/usa/main/data/gListPageSpritePaletteOffset.c:
+    complete
+    .data start:0x020f9f48 end:0x020f9f70
+
+src/usa/main/data/gListPageSpritePaletteOffset0.c:
+    complete
+    .data start:0x020f9f70 end:0x020f9f80
+
+src/usa/main/data/gListPageSpriteAltPaletteOffset.c:
+    complete
+    .data start:0x020f9f80 end:0x020f9f9c
+
+src/usa/main/data/gListPageSpritePaletteOffset1024.c:
+    complete
+    .data start:0x020f9f9c end:0x020f9fb0
+
+src/usa/main/data/gRecipeFrameMainBlendLoop.c:
+    complete
+    .data start:0x020fb610 end:0x020fb640
+
+src/usa/main/data/gRecipeFrameSpriteScript.c:
+    complete
+    .data start:0x020fb678 end:0x020fb6c4
+
+src/usa/main/data/data_020fb6c8.c:
+    complete
+    .data start:0x020fb6c8 end:0x020fb728
+
+src/usa/main/data/gRecipeFrameSpriteWait.c:
+    complete
+    .data start:0x020fb728 end:0x020fb734
+
+src/usa/main/data/gRecipeFrameSpriteFrame.c:
+    complete
+    .data start:0x020fb738 end:0x020fb740
+
+src/usa/main/data/gRecipeFrameSpriteOrder.c:
+    complete
+    .data start:0x020fb740 end:0x020fb74c
+
+src/usa/main/data/gRecipeFrameSpritePosition.c:
+    complete
+    .data start:0x020fb74c end:0x020fb760
+
+src/usa/main/data/data_020fb79c.c:
+    complete
+    .data start:0x020fb79c end:0x020fb7d0
+
+src/usa/main/data/gOv006_CardInfoModel0MaterialWait.c:
+    complete
+    .data start:0x020fb7d0 end:0x020fb7dc
+
+src/usa/main/data/data_020fbaf4.c:
+    complete
+    .data start:0x020fbaf4 end:0x020fbb68
+
+src/usa/main/data/gRecipeListAnimatedSpriteWait.c:
+    complete
+    .data start:0x020fbb68 end:0x020fbb74
+
+src/usa/main/data/gRecipeListAnimatedSpritePlayback.c:
+    complete
+    .data start:0x020fbb78 end:0x020fbbec
+
+src/usa/main/data/gRecipeListAnimatedSpriteOrder.c:
+    complete
+    .data start:0x020fbbf0 end:0x020fbbfc
+
+src/usa/main/data/gRecipeListAnimatedSpritePosition.c:
+    complete
+    .data start:0x020fbbfc end:0x020fbc0c
+
+src/usa/main/data/gRecipeListAnimatedSpritePaletteTransition.c:
+    complete
+    .data start:0x020fbc0c end:0x020fbc60
+
+src/usa/main/data/gRecipeListAnimatedSpritePaletteReturn.c:
+    complete
+    .data start:0x020fbc60 end:0x020fbc70
+
+src/usa/main/data/data_020fbce4.c:
+    complete
+    .data start:0x020fbce4 end:0x020fbd44
+
+src/usa/main/data/gOv006_DialogSpriteWait.c:
+    complete
+    .data start:0x020fbd44 end:0x020fbd50
+
+src/usa/main/data/gOv006_DialogSpriteFrame.c:
+    complete
+    .data start:0x020fbd54 end:0x020fbd5c
+
+src/usa/main/data/gOv006_DialogSpriteOrder.c:
+    complete
+    .data start:0x020fbd5c end:0x020fbd68
+
+src/usa/main/data/gOv006_DialogSpritePosition.c:
+    complete
+    .data start:0x020fbd68 end:0x020fbd80
+
+src/usa/main/data/data_020fbf0c.c:
+    complete
+    .data start:0x020fbf0c end:0x020fbf80
+
+src/usa/main/data/gRecipeMenuSpriteWait.c:
+    complete
+    .data start:0x020fbf80 end:0x020fbf8c
+
+src/usa/main/data/gRecipeMenuSpritePosition.c:
+    complete
+    .data start:0x020fc014 end:0x020fc024
+
+src/usa/main/data/gRecipeMenuSpritePaletteTransition.c:
+    complete
+    .data start:0x020fc024 end:0x020fc080
+
+src/usa/main/data/gRecipeListCardsSpriteWait.c:
+    complete
+    .data start:0x020fc574 end:0x020fc580
+
+src/usa/main/data/gRecipeListCardsSpriteFilePath.c:
+    complete
+    .data start:0x020fc584 end:0x020fc58c
+
+src/usa/main/data/gRecipeListCardsSpriteOrder.c:
+    complete
+    .data start:0x020fc58c end:0x020fc598
+
+src/usa/main/data/gRecipeListCardsSpritePosition.c:
+    complete
+    .data start:0x020fc598 end:0x020fc5a8
+
+src/usa/main/data/gRecipeListCardsSpritePaletteOffset.c:
+    complete
+    .data start:0x020fc5a8 end:0x020fc5c4
+
+src/usa/main/data/gRecipeListCardsSpritePaletteOffset0.c:
+    complete
+    .data start:0x020fc5c4 end:0x020fc5d4
+
+src/usa/main/data/gModelViewEffect2BlendLoop.c:
+    complete
+    .data start:0x020fd4f0 end:0x020fd518
+
+src/usa/main/data/gModelViewEffect3FullWindow.c:
+    complete
+    .data start:0x020fd524 end:0x020fd538
+
+src/usa/main/data/gModelViewEffect3WindowUpdate.c:
+    complete
+    .data start:0x020fd538 end:0x020fd5a0
+
+src/usa/main/data/data_020fd99c.c:
+    complete
+    .data start:0x020fd99c end:0x020fd9e0
+
+src/usa/main/data/gPackInfoDetailBasePRetry.c:
+    complete
+    .data start:0x020fd9e0 end:0x020fd9ec
+
+src/usa/main/data/gPackPageFrameBookReset.c:
+    complete
+    .data start:0x020fdbf0 end:0x020fdc18
+
+src/usa/main/data/gPackPageFrameBookLoop.c:
+    complete
+    .data start:0x020fdc18 end:0x020fdca0
+
+src/usa/main/data/data_020fdedc.c:
+    complete
+    .data start:0x020fdedc end:0x020fdf50
+
+src/usa/main/data/gPackPageListSpriteRetry.c:
+    complete
+    .data start:0x020fdf50 end:0x020fdf5c
+
+src/usa/main/data/gPackPageListCellPlayback.c:
+    complete
+    .data start:0x020fdf60 end:0x020fdfd4
+
+src/usa/main/data/gPackPageListSpriteOrder.c:
+    complete
+    .data start:0x020fdfd8 end:0x020fdfe4
+
+src/usa/main/data/gPackPageListSpritePosition.c:
+    complete
+    .data start:0x020fdfe4 end:0x020fdff4
+
+src/usa/main/data/gPackPageListPaletteUpdate.c:
+    complete
+    .data start:0x020fdff4 end:0x020fe050
+
+src/usa/main/data/data_020fe2a4.c:
+    complete
+    .data start:0x020fe2a4 end:0x020fe318
+
+src/usa/main/data/gPopupSpriteRetry.c:
+    complete
+    .data start:0x020fe318 end:0x020fe324
+
+src/usa/main/data/gPopupSpriteFrame.c:
+    complete
+    .data start:0x020fe328 end:0x020fe330
+
+src/usa/main/data/gPopupSpriteOrder.c:
+    complete
+    .data start:0x020fe330 end:0x020fe33c
+
+src/usa/main/data/gPopupSpritePosition.c:
+    complete
+    .data start:0x020fe33c end:0x020fe34c
+
+src/usa/main/data/gPopupSpriteOffsets.c:
+    complete
+    .data start:0x020fe34c end:0x020fe368
+
+src/usa/main/data/gPopupSpriteResetOffsets.c:
+    complete
+    .data start:0x020fe368 end:0x020fe37c

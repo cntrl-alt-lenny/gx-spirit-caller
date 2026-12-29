@@ -1,7 +1,7 @@
+#include "../game/runtime_math.h"
+
 typedef unsigned short u16;
 typedef long long s64;
-
-extern int FX_GetSqrtResult(void);
 
 int FX_Sqrt(int x) {
     if (x > 0) {

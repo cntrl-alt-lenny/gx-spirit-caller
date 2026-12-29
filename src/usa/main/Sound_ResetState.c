@@ -1,3 +1,5 @@
+#include "../game/sequence_player.h"
+#include "../game/sound_playback.h"
 #include "../game/sound_mutexes.h"
 
 #include <nitro/os_sync.h>
@@ -6,10 +8,6 @@
 #include "../game/sound_state.h"
 
 extern OSMutex gSoundMutex0, gSoundMutex3;
-extern void Sound_SetFaderValue(SoundRamp *ramp, int value);
-extern void Sound_ClearListenerFlags(void);
-extern void Sound_SetRandomSeed(int arg);
-extern void Snd_ClearHandle(SndHandle *p);
 
 void Sound_ResetState(void) {
     int i;

@@ -6115,14 +6115,258 @@ src/overlay004/gOv004_AossWpaAes.c:
     complete
     .bss start:0x02292008 end:0x022923d0
 
+src/overlay004/gOv004_AossMallocFunc.c:
+    complete
+    .bss start:0x022923d0 end:0x022923d4
+
+src/overlay004/gOv004_AossStepFunc.c:
+    complete
+    .bss start:0x022923d4 end:0x022923d8
+
+src/overlay004/gOv004_AossDriverMemory.c:
+    complete
+    .bss start:0x022923d8 end:0x022923dc
+
+src/overlay004/gOv004_AossFreeFunc.c:
+    complete
+    .bss start:0x022923dc end:0x022923e0
+
+src/overlay004/gOv004_AossMessages.c:
+    complete
+    .bss start:0x022923e0 end:0x022923f0
+
+src/overlay004/gOv004_AossMessageQueue.c:
+    complete
+    .bss start:0x022923f0 end:0x02292410
+
 src/overlay004/bss/data_ov004_bss_3.s:
     complete
-    .bss start:0x022923d0 end:0x02292480
+    .bss start:0x02292410 end:0x02292480
 
 src/overlay004/gOv004_AossFoundNetwork.c:
     complete
     .bss start:0x02292480 end:0x02292540
 
+src/overlay004/gOv004_AossWcmWork.c:
+    complete
+    .bss start:0x02292540 end:0x02292544
+
+src/overlay004/gOv004_AossScanMode.c:
+    complete
+    .bss start:0x02292544 end:0x02292548
+
+src/overlay004/gOv004_AossWcmConfig.c:
+    complete
+    .bss start:0x02292548 end:0x0229254c
+
+src/overlay004/gOv004_AossJoinMode.c:
+    complete
+    .bss start:0x0229254c end:0x02292550
+
 src/overlay004/bss/data_ov004_bss_3_client.s:
     complete
-    .bss start:0x02292540 end:0x02293d00
+    .bss start:0x02292550 end:0x02292558
+
+src/overlay004/gOv004_AossDriverState.c:
+    complete
+    .bss start:0x02292558 end:0x0229255c
+
+src/overlay004/gOv004_AossWcmHandler.c:
+    complete
+    .bss start:0x0229255c end:0x02292560
+
+src/overlay004/gOv004_AossJoinDesc.c:
+    complete
+    .bss start:0x02292560 end:0x02292564
+
+src/overlay004/gOv004_AossJoinKey.c:
+    complete
+    .bss start:0x02292564 end:0x02292568
+
+src/overlay004/bss/data_ov004_bss_3_client_gOv004_AossScanBssidBuffer.s:
+    complete
+    .bss start:0x02292568 end:0x02292570
+
+src/overlay004/gOv004_AossScanNameBuffer.c:
+    complete
+    .bss start:0x02292570 end:0x02292590
+
+src/overlay004/bss/data_ov004_bss_3_client_gOv004_AossScanBssidBuffer_gOv004_WarpHasName.s:
+    complete
+    .bss start:0x02292590 end:0x02292594
+
+src/overlay004/gOv004_WarpMallocFunc.c:
+    complete
+    .bss start:0x02292594 end:0x02292598
+
+src/overlay004/gOv004_WarpWcmConfig.c:
+    complete
+    .bss start:0x02292598 end:0x0229259c
+
+src/overlay004/gOv004_WarpFreeFunc.c:
+    complete
+    .bss start:0x0229259c end:0x022925a0
+
+src/overlay004/gOv004_WarpStopping.c:
+    complete
+    .bss start:0x022925a0 end:0x022925a4
+
+src/overlay004/gOv004_WarpSentSize.c:
+    complete
+    .bss start:0x022925a4 end:0x022925a8
+
+src/overlay004/gOv004_WarpNetworkIndex.c:
+    complete
+    .bss start:0x022925a8 end:0x022925ac
+
+src/overlay004/gOv004_WarpExchangeStep.c:
+    complete
+    .bss start:0x022925ac end:0x022925b0
+
+src/overlay004/gOv004_WarpHasJoined.c:
+    complete
+    .bss start:0x022925b0 end:0x022925b4
+
+src/overlay004/gOv004_WarpSocketsRunning.c:
+    complete
+    .bss start:0x022925b4 end:0x022925b8
+
+src/overlay004/gOv004_WarpJoinKey.c:
+    complete
+    .bss start:0x022925b8 end:0x022925bc
+
+src/overlay004/gOv004_WarpDriverState.c:
+    complete
+    .bss start:0x022925bc end:0x022925c0
+
+src/overlay004/gOv004_WarpStack.c:
+    complete
+    .bss start:0x022925c0 end:0x022925c4
+
+src/overlay004/gOv004_WarpMessageSize.c:
+    complete
+    .bss start:0x022925c4 end:0x022925c8
+
+src/overlay004/gOv004_WarpStep.c:
+    complete
+    .bss start:0x022925c8 end:0x022925cc
+
+src/overlay004/gOv004_WarpWcmWork.c:
+    complete
+    .bss start:0x022925cc end:0x022925d0
+
+src/overlay004/gOv004_WarpDriverPart.c:
+    complete
+    .bss start:0x022925d0 end:0x022925d4
+
+src/overlay004/bss/data_ov004_bss_3_client_gOv004_WarpScanBssid.s:
+    complete
+    .bss start:0x022925d4 end:0x022925dc
+
+src/overlay004/gOv004_WarpJoinDesc.c:
+    complete
+    .bss start:0x022925dc end:0x022925e0
+
+src/overlay004/gOv004_WarpWantsMac.c:
+    complete
+    .bss start:0x022925e0 end:0x022925e4
+
+src/overlay004/gOv004_WarpDriverMemory.c:
+    complete
+    .bss start:0x022925e4 end:0x022925e8
+
+src/overlay004/gOv004_WarpJoinMode.c:
+    complete
+    .bss start:0x022925e8 end:0x022925ec
+
+src/overlay004/gOv004_WarpScans.c:
+    complete
+    .bss start:0x022925ec end:0x022925f0
+
+src/overlay004/gOv004_WarpScanMode.c:
+    complete
+    .bss start:0x022925f0 end:0x022925f4
+
+src/overlay004/gOv004_WarpThreadStarted.c:
+    complete
+    .bss start:0x022925f4 end:0x022925f8
+
+src/overlay004/gOv004_WarpMessageIn.c:
+    complete
+    .bss start:0x022925f8 end:0x022925fc
+
+src/overlay004/gOv004_WarpMessageNext.c:
+    complete
+    .bss start:0x022925fc end:0x02292600
+
+src/overlay004/gOv004_WarpScanLimit.c:
+    complete
+    .bss start:0x02292600 end:0x02292604
+
+src/overlay004/gOv004_WarpDriverStarted.c:
+    complete
+    .bss start:0x02292604 end:0x02292608
+
+src/overlay004/gOv004_WarpResult.c:
+    complete
+    .bss start:0x02292608 end:0x0229260c
+
+src/overlay004/gOv004_WarpReportFunc.c:
+    complete
+    .bss start:0x0229260c end:0x02292610
+
+src/overlay004/gOv004_WarpWcmHandler.c:
+    complete
+    .bss start:0x02292610 end:0x02292614
+
+src/overlay004/bss/data_ov004_bss_3_client_gOv004_WarpOwnMac.s:
+    complete
+    .bss start:0x02292614 end:0x0229262c
+
+src/overlay004/gOv004_WarpMessages.c:
+    complete
+    .bss start:0x0229262c end:0x0229263c
+
+src/overlay004/gOv004_WarpFirstKey.c:
+    complete
+    .bss start:0x0229263c end:0x0229264c
+
+src/overlay004/gOv004_WarpSocketMutex.c:
+    complete
+    .bss start:0x0229264c end:0x02292664
+
+src/overlay004/bss/data_ov004_bss_3_client_gOv004_WarpSessionKey.s:
+    complete
+    .bss start:0x02292664 end:0x02292684
+
+src/overlay004/gOv004_WarpScanNameBuffer.c:
+    complete
+    .bss start:0x02292684 end:0x022926a4
+
+src/overlay004/gOv004_WarpPeerName.c:
+    complete
+    .bss start:0x022926a4 end:0x022926c8
+
+src/overlay004/gOv004_WarpThread.c:
+    complete
+    .bss start:0x022926c8 end:0x02292788
+
+src/overlay004/gOv004_WarpSettings.c:
+    complete
+    .bss start:0x02292788 end:0x02292870
+
+src/overlay004/gOv004_WarpReceived.c:
+    complete
+    .bss start:0x02292870 end:0x02292ac4
+
+src/overlay004/bss/data_ov004_bss_3_client_gOv004_WarpMessage.s:
+    complete
+    .bss start:0x02292ac4 end:0x022932c4
+
+src/overlay004/gOv004_WarpPacket.c:
+    complete
+    .bss start:0x022932c4 end:0x02293ac4
+
+src/overlay004/bss/data_ov004_bss_3_client_gOv004_WaitIcon.s:
+    complete
+    .bss start:0x02293ac4 end:0x02293d00

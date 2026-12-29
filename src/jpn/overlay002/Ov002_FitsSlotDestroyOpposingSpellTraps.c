@@ -1,6 +1,5 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_IsTrapMonster(int player, int slot);
+#include "../game/ov002_target_slot.h"
 
 /* An opposing card in a Spell/Trap or field zone, or a Trap Monster, that passes
  * Ov002_CanEffectDestroySlot. */

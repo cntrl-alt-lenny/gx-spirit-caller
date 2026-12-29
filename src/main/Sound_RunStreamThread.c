@@ -1,3 +1,4 @@
+#include "game/sound_load.h"
 #include "game/sound_mutexes.h"
 
 #include <nitro/mi.h>

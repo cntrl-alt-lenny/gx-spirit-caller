@@ -1,8 +1,8 @@
 #include "../game/ov002_turn.h"
 #include "../game/ov002_battle.h"
-
-extern int Ov002_IsCardVisible(int player, int area, int index);
-extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
+#include "../game/ov002_end_phase.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_slot_stats.h"
 
 int Ov002_EndPhaseCard5822(int turnPlayer) {
     int i;

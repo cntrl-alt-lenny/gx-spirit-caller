@@ -1,8 +1,8 @@
+#include "../game/socket_service.h"
+#include "../game/thread_ops.h"
 #include <game/sockets.h>
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
-
-extern void OS_RescheduleThread(void);
 
 /* Waits for the pipe's thread to end, then drops the commands that are left. Who waits for the
  * result of one gets -11. The pipe's memory belongs to the socket. */

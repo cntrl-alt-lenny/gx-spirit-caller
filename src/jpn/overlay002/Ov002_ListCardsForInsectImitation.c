@@ -1,11 +1,12 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/ov002_summon_rules.h"
+
+/* Ov002_CanSpecialSummonCard  Can the player Special Summon this card? */
 
 enum { TYPE_INSECT = 10 };
 
 extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetLevel(int id);
-extern int Ov002_CanSpecialSummonCard(int player, int cardId); /* Can the player Special Summon this card? */
-extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
 
 /* Insects in the Deck one Level above the tribute, except a copy marked by Parasite Paracide. */
 void Ov002_ListCardsForInsectImitation(int player, int unusedEffectId, int tributeLevel) {

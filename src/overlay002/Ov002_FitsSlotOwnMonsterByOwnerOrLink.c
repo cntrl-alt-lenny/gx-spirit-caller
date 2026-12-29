@@ -1,7 +1,7 @@
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_ai_cards.h"
-
-extern int Ov002_GetSlotLinkKind(int player, int slot, int sourcePlayer, int sourceSlot);
+#include "game/ov002_effects.h"
+#include "game/ov002_target_monster.h"
 
 /* An own monster that the card may target. Monster Recovery also needs the player to own it,
  * Elemental Hero Tempest that this card has no link to it yet. */

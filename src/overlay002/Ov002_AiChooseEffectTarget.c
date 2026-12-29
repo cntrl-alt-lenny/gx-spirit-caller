@@ -1,37 +1,14 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_turn.h"
 #include "game/ov002_ai_cards.h"
+#include "game/ov002_ai_targets.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_prediction.h"
 
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_effects.h"
 
 extern int Card_IsSpecialSummonOnly(int card);
-extern int Ov002_FindFaceUpSpellOrTrap(int player, int cardId);
-extern int Ov002_CountOtherFaceUpMonstersWithSameId(int player, int slot);
-extern int Ov002_GetSlotAttack(int player, int slot);
-extern int Ov002_GetSlotDefense(int player, int slot);
-extern int Ov002_GetFittingSlotsInCurrentMode(Ov002Effect *effect);
-extern void Ov002_AiGetMonsterStats(int player, int slot, int *stats);
-extern int Ov002_AiGetBestMonsterStat(int viewer, int player, int skipSlot, int useAttack,
-        int useDefence);
-extern int Ov002_AiPickEquipTarget(Ov002Effect *effect, int player, int exclude, int allowFallback);
-extern int Ov002_AiPickMaskedMonsterByStats(int player, unsigned int mask, int attackOrder,
-        int defenceOrder);
-extern int Ov002_AiPickStrongestByPosition(int player, unsigned int mask, int position);
-extern int Ov002_AiPickFittingMonsterExcept(Ov002Effect *effect, int player, int attackOrder,
-        int defenceOrder, int skipSlot);
-extern int Ov002_AiPickSlotByScore(int player, unsigned int mask, Ov002AiScore scoreSlot);
-extern int Ov002_AiPickPriorityOrStrongSlot(int player, unsigned int mask, int excludeConditional);
-extern int Ov002_AiPickWeakNonPrioritySlot(int player, unsigned int mask);
-extern int Ov002_AiChooseRandomFittingTarget(Ov002Effect *effect, int player);
-extern int Ov002_AiScoreFaceDownFlipMonster(int player, int slotIndex);
-extern int Ov002_AiScoreFaceUpFlipMonster(int player, int slot);
-extern int Ov002_AiScoreByBaseAttack(int player, int slotIndex);
-extern int Ov002_AiScoreSlotWithoutFlag8(int player, int slotIndex);
-extern int Ov002_AiCountMachineDuplicationChoices(int player, int slotIndex);
-extern int Ov002_AiScoreByStandbyCost(int player, int slotIndex);
-extern int Ov002_AiScoreDefenseMinusAttack(int player, int slotIndex);
-extern int Ov002_AiScoreAttackAgainst2000(int player, int slotIndex);
 
 /* Equip effects can pass Legendary Sword as a shared targeting policy. */
 int Ov002_AiChooseEffectTarget(Ov002Effect *effect, Ov002Effect *previous, int policy) {

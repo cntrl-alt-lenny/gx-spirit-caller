@@ -1,18 +1,12 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/card_text.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_resolve_moves.h"
 
-extern int Card_IsMonster(int id);
 extern int Card_IsToken(int id);
-extern u32 Ov002_FindCard(u32 copy);
-extern int Ov002_FindFreeMonsterZone(int player);
-extern int Ov002_GetSlotController(int player, int slot, int keptOnly);
-extern void Ov002_QueueMoveCopyRemovedToGrave(u32 player, u32 copy);
-extern void Ov002_QueueMoveCopyToSlotWithEffects(int sourcePlayer, int area, int copy,
-        int targetPlayer, int slot, int faceUp, int battlePosition);
-extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
-extern int Ov002_RemoveSlotAndKeepEffects(Ov002Effect *effect, int player, int slot, int flags);
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
-extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
 
 /* When played, removes the target and saves its copy, controller and position in a player effect,
  * with a face-up bit that is always 1. Later that comes back in effect->value, and the

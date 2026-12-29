@@ -1,3 +1,4 @@
+#include "game/cell_animation.h"
 #include "game/sprite_palette.h"
 
 void NNS_G2dUnpackNCL(SpritePalette *palette) {

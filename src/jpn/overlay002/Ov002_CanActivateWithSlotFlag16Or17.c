@@ -1,14 +1,13 @@
 #include "../game/ov002_duel.h"
 
-struct Obj { unsigned short u0; unsigned short flag0 : 1, k5 : 5, : 10; };
-int Ov002_CanActivateWithSlotFlag16Or17(struct Obj *card) {
-    int flag0 = card->flag0 & 1;
-    int k5 = card->k5;
-    unsigned v = gOv002_Duel.players[flag0].slots[k5].flags;
-    if ((v >> 16) & 1) goto yes;
-    if (!((v >> 17) & 1)) goto no;
-yes:
-    return 1;
-no:
+#include "../game/ov002_effect.h"
+
+int Ov002_CanActivateWithSlotFlag16Or17(Ov002Effect *effect) {
+    int player = effect->player & 1;
+    int slot = effect->slot;
+    unsigned flags = gOv002_Duel.players[player].slots[slot].flags;
+    if (((flags >> 16) & 1) || ((flags >> 17) & 1)) {
+        return 1;
+    }
     return 0;
 }

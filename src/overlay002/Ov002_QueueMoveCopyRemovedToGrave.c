@@ -1,6 +1,6 @@
 #include "game/ov002_command.h"
-
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
+#include "game/ov002_queue.h"
+#include "game/ov002_queue_moves.h"
 
 /* Both locations are an Ov002MoveLocation: player, area << 1, copy or index << 6. */
 void Ov002_QueueMoveCopyRemovedToGrave(u32 player, u32 copy) {

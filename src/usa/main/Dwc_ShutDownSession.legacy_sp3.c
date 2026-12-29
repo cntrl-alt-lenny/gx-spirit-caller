@@ -1,17 +1,14 @@
+#include "../game/buddy_profiles.h"
+#include "../game/dwc_data.h"
+#include "../game/dwc_friends.h"
+#include "../game/dwc_login.h"
+#include "../game/dwc_peers.h"
+#include "../game/gs_data.h"
+#include "../game/nat_session.h"
+#include "../game/peer_socket.h"
 #include "../game/dwc_session.h"
 #include "../game/datagrams.h"
 
-extern void DwcLogin_ReleaseWork(void);
-extern void DwcFriends_DetachWork(void);
-extern void DwcMatch_ReleaseWork(void);
-extern void DwcData_ClearWorkPointer(void);
-extern int Gp_SetCallback(GpConnection **gp, int event, GpCallbackFunction callback, void *user);
-extern int Gp_UpdateConnection(GpConnection **connection);
-extern void Gp_DestroyConnection(GpConnection **pp);
-extern void GsData_CloseConnection(void);
-extern void Gt2_CloseSocket(Gt2Socket *socket);
-extern void GsNat_FreeNegotiations(void);
-extern void GsReport_StopReporting(GsReport *report);
 extern void GsBrowser_FreeBrowser(struct GsBrowser *browser);
 
 /* Ends everything the session has open, and the session itself. */

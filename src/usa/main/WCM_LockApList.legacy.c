@@ -1,26 +1,23 @@
 #include <nitro/os_irq.h>
 #include <nitro/wcm.h>
 
-typedef struct {
-    char            _pad[0x226a];
-    unsigned char   flag;        /* +0x226a */
-} ctx_0207c7d0_t;
+#include "../game/library_objects.h"
 
-int WCM_LockApList(int new_val) {
+int WCM_LockApList(int locked) {
     int saved = OS_DisableIrq();
-    ctx_0207c7d0_t *q = WCMi_GetSystemWork();
+    WcmWork *work = WCMi_GetSystemWork();
     int prev;
 
-    if (q == 0) {
+    if (work == 0) {
         OS_RestoreIrq(saved);
         return 0;
     }
-    if (new_val != 0) {
-        prev = (q->flag != 0) ? 1 : 0;
-        q->flag = 1;
+    if (locked != 0) {
+        prev = (work->apListLocked != 0) ? 1 : 0;
+        work->apListLocked = 1;
     } else {
-        prev = (q->flag != 0) ? 1 : 0;
-        q->flag = 0;
+        prev = (work->apListLocked != 0) ? 1 : 0;
+        work->apListLocked = 0;
     }
     OS_RestoreIrq(saved);
     return prev;

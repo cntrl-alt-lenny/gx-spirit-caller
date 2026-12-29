@@ -1,8 +1,8 @@
 #include "game/ov002_effect_steps.h"
+#include "game/ov002_summon_rules.h"
 
 extern int Card_CanSpecialSummonByEffect(int id);
 extern int Card_AllowsFusionSummon(int a0);
-extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
 
 void Ov002_ListCardsForDirectFusionSummons(int player, int unusedEffectId, int unusedFilter) {
     u32 side = player & 1;

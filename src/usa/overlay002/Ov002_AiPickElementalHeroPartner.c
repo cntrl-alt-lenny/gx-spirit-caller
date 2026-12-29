@@ -2,12 +2,10 @@
 #include "../game/ov002_list.h"
 #include "game/ov002_hero_index.h"
 #include "game/ov002_decision_cards.h"
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_slot_stats.h"
 
-extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Card_IsFusionSubstitute(int card);
-extern int Ov002_AiGetElementalHeroIndex(int cardId);
-extern int Ov002_AiIsListCardSelected(int index);
-extern int Ov002_AiFindUnselectedCardById(int cardId);
 
 int Ov002_AiPickElementalHeroPartner(int player) {
     int owned[HERO_INDEX_COUNT], available[HERO_INDEX_COUNT];

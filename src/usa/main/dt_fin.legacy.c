@@ -1,4 +1,5 @@
 /* Takes a segment with FIN and without ACK. `size` is the length of the data. */
+#include "../game/network_packets.h"
 #include <nitro/os_sync.h>
 
 #include "../game/cps.h"

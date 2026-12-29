@@ -1,7 +1,5 @@
+#include "../game/peer_socket.h"
 #include "../game/datagrams.h"
-
-extern void Gt2_UpdateSocket(Gt2Socket *socket);
-extern void Gs_Sleep(unsigned int milliseconds);
 
 /* Connects to `endpoint`, "address:port"; addresses from 224.0.0.0 on are refused. With `wait` it
  * returns when the connection is open or has failed; *out is set only if it is open. Without, *out is

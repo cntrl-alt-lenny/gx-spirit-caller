@@ -1,9 +1,9 @@
 #include "game/ov002_effect_choices.h"
+#include "game/ov002_summon_rules.h"
 
 extern u32 Card_GetLevel(int id);
 extern int Card_AllowsFusionSubstitute(int x);
 extern int Card_AllowsFusionSummon(int a0);
-extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
 
 /* List the Fusion Monsters up to Level 5 that can be summoned. Those that allow no substitute
  * for a material are left out. */

@@ -1,13 +1,10 @@
 #include "../game/ov002_effect_steps.h"
-
-extern char gOv002_Duel_DeckCount[];
-extern int Ov002_GetEffectDrawCount(Ov002Effect *self);
-extern int Ov002_CanActivateWithListableOtherHandCard(Ov002Effect *effect, Ov002Effect *unusedContext);
+#include "../game/ov002_activation.h"
+#include "../game/ov002_costs.h"
 
 int Ov002_CanActivateDrawWithHandCost(Ov002Effect *effect, Ov002Effect *context) {
     int p = Ov002_GetEffectDrawCount(effect);
-    unsigned int v = *(unsigned int *)(gOv002_Duel_DeckCount + (effect->player & 1) *
-            (int)sizeof(Ov002Player));
+    unsigned int v = gOv002_Duel.players[effect->player & 1].deckCount;
 
     if (v < (unsigned int)p) {
         return 0;

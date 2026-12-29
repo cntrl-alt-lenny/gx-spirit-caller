@@ -1,3 +1,7 @@
+#include "game/buddy_profiles.h"
+#include "game/dwc_login.h"
+#include "game/string_source.h"
+#include "game/status_text.h"
 #include <nitro/os_time.h>
 
 #include "game/dwc_match.h"
@@ -13,18 +17,13 @@ typedef struct GpBuddyStatus {
 } GpBuddyStatus;
 #define PRESENCE_SEARCHING_FRIENDS 4
 
-extern void *DwcLogin_GetUserData(void);
 struct DwcRecord; /* game/dwc_record.h */
 extern int DWC_GetGsProfileId(DwcUserData *userData, struct DwcRecord *friendRecord);
 extern int Dwc_CheckFriendRecord(const void *friendData);
 struct GpConnection;
-extern int Gp_GetBuddyIndex(struct GpConnection **connection, int profileId, int *index);
 struct GpConnection;
 extern int Gp_GetBuddyStatus(struct GpConnection **connection, int index, GpBuddyStatus *out);
 extern int Dwc_ReadDelimitedValue(char *key, char *value, char *text, int separator);
-extern unsigned int strtoul(const char *text, char **end, int base);
-extern int DwcMatch_RequestMatch(int profileId, int sendLater);
-extern unsigned int gDwcStatusVersionKey[1]; /* one word with the text "VER" */
 extern char gDwcMatchMaxMembersKey[]; /* "FME": must equal maxMembers */
 extern char gDwcStatusMdfKey[]; /* "MDF": only has to be there */
 
@@ -106,7 +105,7 @@ int DwcMatch_RequestNextFriendMatch(int sendLater, int stayOnCurrent, int lastPr
         if (status.status != PRESENCE_SEARCHING_FRIENDS) {
             continue;
         }
-        i = Dwc_ReadDelimitedValue((char *)gDwcStatusVersionKey, version, status.statusText, '/');
+        i = Dwc_ReadDelimitedValue(gDwcStatusVersionKey, version, status.statusText, '/');
         result = Dwc_ReadDelimitedValue(gDwcMatchMaxMembersKey, fme, status.statusText, '/');
         mdfLength = Dwc_ReadDelimitedValue(gDwcStatusMdfKey, mdf, status.statusText, '/');
         if (i <= 0 || result <= 0 || mdfLength <= 0) {

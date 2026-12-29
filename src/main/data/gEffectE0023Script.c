@@ -1,7 +1,7 @@
 #include "game/sprite_scripts.h"
 #include "game/script_commands.h"
 
-extern unsigned char gEffectE0023EffectCommands[];
+#include "game/script_fragments.h"
 extern ScriptModelData gEffectModelData[];
 
 SpriteScript_020d1200 gEffectE0023Script = {

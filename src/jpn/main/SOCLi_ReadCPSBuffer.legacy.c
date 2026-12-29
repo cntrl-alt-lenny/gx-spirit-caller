@@ -1,3 +1,4 @@
+#include "../game/socket_service.h"
 #include <game/sockets.h>
 
 /* Finds the received bytes that have not been read yet and returns their address, also when there

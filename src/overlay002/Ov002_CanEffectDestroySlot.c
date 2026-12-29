@@ -1,16 +1,12 @@
 #include "game/ov002_decision_cards.h"
 #include "game/ov002_chain.h"
 #include "game/ov002_effects.h"
+#include "game/card_text.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_slot_stats.h"
 
-extern int Card_IsMonster(int id);
 extern int Card_IsDestinyHero(int id);
-extern int Ov002_CountEffectiveSlotLinksById(int player, int slot, int sourceId);
-extern int Ov002_GetEquippedSlot(int player, int slot);
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_GetSpellTrapThreatClass(Ov002Effect *effect);
-extern int Ov002_IsTrapMonster(int player, int slot);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_CountActiveMonstersWithFlag18Of(int player, int cardId);
 
 /* For face-up monsters a nonzero check includes Heart of Clear Water. A Trap Monster
  * gets that protection only for threat class zero or a class with bit 1 set. */
@@ -71,7 +67,7 @@ int Ov002_CanEffectDestroySlot(Ov002Effect *card, int side, int slot, int check)
         }
     } else {
         if (slot >= FIRST_BACK_ROW) {
-            if (Ov002_SlotHasEffect(0, PLAYER_EFFECTS, 0x153c) != 0) {
+            if (Ov002_SlotHasEffect(0, PLAYER_EFFECTS, TIMIDITY) != 0) {
                 return 0;
             }
         }

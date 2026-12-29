@@ -1,3 +1,5 @@
+#include "game/duelist.h"
+
 typedef unsigned long long u64;
 typedef struct {
     u64 state;
@@ -6,7 +8,6 @@ typedef struct {
 } RandomState;
 
 extern RandomState gRandom;
-extern int Duelist_PickCardOfKind(int duelist, int kind);
 
 int Duelist_PickCard(int duelist) {
     int roll;

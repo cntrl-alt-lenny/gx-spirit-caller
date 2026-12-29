@@ -1,8 +1,7 @@
+#include "../game/sequence_player.h"
 #include <nnsys/snd.h>
 
 #include "../game/library_objects.h"
-
-extern void NNSi_SndFaderInit(SndFader *fader);
 
 void InitPlayer(SndSeqPlayer *player) {
     player->unk2e = 0;

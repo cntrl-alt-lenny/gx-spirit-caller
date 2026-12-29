@@ -1,7 +1,6 @@
 #include "../game/ov002_ai.h"
-
-extern int Ov002_GetEquippedSlot(int player, int slot);
-extern int Ov002_GetSlotLinkKind(int player, int slot, int sourcePlayer, int sourceSlot);
+#include "../game/ov002_effects.h"
+#include "../game/ov002_slot_effects.h"
 
 int Ov002_AiShouldChangeEquipState(Ov002Effect *effect) {
     int i;

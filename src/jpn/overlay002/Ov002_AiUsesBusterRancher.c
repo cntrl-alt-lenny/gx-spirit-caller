@@ -1,8 +1,5 @@
 #include "../game/ov002_ai.h"
-
-extern int Ov002_AiGetBestMonsterStat(int viewer, int player, int skipSlot, int useAttack,
-        int useDefence);
-extern int Ov002_AiHasOwnEquipTarget(Ov002Effect *effect, Ov002Effect *);
+#include "../game/ov002_prediction.h"
 
 int Ov002_AiUsesBusterRancher(Ov002Effect *effect, Ov002Effect *previous) {
     if (Ov002_AiGetBestMonsterStat(effect->player, 1 - effect->player, -1, 1, 1) < 2500) {

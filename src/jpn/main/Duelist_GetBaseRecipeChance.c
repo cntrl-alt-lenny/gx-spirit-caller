@@ -1,10 +1,11 @@
+#include "../game/duelist.h"
+#include "../game/system_work.h"
+
 struct SavedSystem;
-extern struct SavedSystem *GetSystemWork(void);
-extern char gDuelistParams[];
 
 int Duelist_GetBaseRecipeChance(int duelist) {
-    char *entry;
+    const CharParam *entry;
     (void)GetSystemWork();
-    entry = gDuelistParams + duelist * 7;
-    return (signed char)entry[4];
+    entry = &gDuelistParams[duelist];
+    return entry->recipeChance;
 }

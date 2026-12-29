@@ -1,7 +1,6 @@
 /* CPS_SocGetLength: status of the connection held by gOsThreadInfo. */
+#include "game/secure_session.h"
 #include "game/cps.h"
-
-extern int CPSi_SslGetLength(CpsSocket *connection);
 
 int CPS_SocGetLength(void) {
     CpsSocket *c = gOsThreadInfo.current->socket;

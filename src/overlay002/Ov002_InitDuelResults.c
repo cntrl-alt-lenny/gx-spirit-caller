@@ -1,5 +1,6 @@
 #include "game/scene2d.h"
 #include "game/ov002_rewards.h"
+#include "game/card_text.h"
 
 enum { LINK_WIFI = 2 };
 enum { TEXT_HEADING = 0x835 };
@@ -9,8 +10,6 @@ typedef struct {
     u8 lead, trail, end;
 } Digit;
 
-extern int Link_GetKind(void);
-extern int Ov002_DrawResultLabelTiles(char *text, unsigned int tileOffset, int size);
 extern char gOv002_ResultFontPath[], gOv002_ResultScrollPath[];
 extern Digit gOv002_ResultZeroDigits[];
 

@@ -1,9 +1,9 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_field.h"
+#include "game/ov002_prediction.h"
 
 extern int Card_GetAttack(int id);
 extern int Card_GetDefence(int id);
-extern char gOv002_HandCounts[];
 
 /* Among the hand cards that filter accepts, return the hand index with the best stat, or -1.
  * A positive order prefers the higher value, a negative one the lower. With both orders set, a card's
@@ -21,7 +21,7 @@ int Ov002_AiPickHandCardByStats(int player, Ov002AiFilter filter,
     char *base;
 
     index = 0;
-    if (index < *(unsigned int *)(gOv002_HandCounts + offset)) {
+    if (index < gOv002_Duel.players[player & 1].handCount) {
         base = (char *)&DUEL + offset;
         entry = ((Ov002Player *)base)->hand;
         do {

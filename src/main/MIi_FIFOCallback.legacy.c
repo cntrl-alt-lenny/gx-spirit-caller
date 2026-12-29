@@ -1,17 +1,8 @@
-#include "game/irq_callback.h"
+#include "game/dma.h"
 #include <nitro/os_irq.h>
 
 typedef unsigned int u32;
-typedef struct {
-    int flag;
-    int channel;
-    int source;
-    u32 remaining;
-} State;
-
-extern State gMiGxCommandState;
 extern void MIi_DMACallback(void *unused);
-extern void MIi_DmaSetParams(int ch, int sad, int dad, int ctrl);
 
 void MIi_FIFOCallback(void) {
     int source;

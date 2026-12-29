@@ -1,9 +1,8 @@
 #include "../game/ov002_turn.h"
 #include "../game/ov002_effect.h"
 #include "game/ov002_effect_cards.h"
-
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_CanActivateUnionEquipOrSummon(Ov002Effect *effect, Ov002Effect *context);
+#include "../game/ov002_activation_summon.h"
+#include "../game/ov002_field_counts.h"
 
 int Ov002_CanActivateUnionOrMainPhaseOneOption(Ov002Effect *effect, Ov002Effect *previous) {
     if (effect->slot >= FIRST_BACK_ROW && TURN.phase == MAIN_PHASE_1) {

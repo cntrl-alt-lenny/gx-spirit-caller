@@ -1,5 +1,6 @@
 /* printf to standard output. It means to hold that stream's lock, but as in __exit the 0 of
  * OS_TryLockMutex is taken for success, so it can write while another thread has the mutex. */
+#include "../game/cps.h"
 #include <nitro/os_sync.h>
 #include <nitro/os_thread.h>
 
@@ -12,7 +13,6 @@ extern int __FileWrite(void *stream, const char *text, int size);
 extern int __pformatter(int (*write)(void *, const char *, int), void *context, char *fmt,
                         char *ap);
 extern StandardFile gStdioOutputStreams[]; /* standard output */
-extern OSThreadInfo gOsThreadInfo;
 extern int gRuntimeLockOwners[];        /* per lock, the id of the thread recorded as its owner */
 extern int gCriticalRegionNestCounts[]; /* per lock, how deep that thread's calls are */
 

@@ -1,6 +1,5 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Card_IsMonster(int id);
+#include "../game/card_text.h"
 
 /* The opponent's graveyard comes first. */
 void Ov002_ListCardsForMonstersInBothGraves(int player, int unusedEffectId, int unusedFilter) {

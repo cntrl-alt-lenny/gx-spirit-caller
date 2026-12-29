@@ -6,6 +6,7 @@
 #ifndef GAME_OV000_CORE_H_
 #define GAME_OV000_CORE_H_
 
+#include "../game/text.h"
 #include "ov000_curve.h"
 #include "scene2d.h"
 
@@ -190,32 +191,7 @@ extern const MenuLayout gOv000_MenuLayouts[];
 extern void Ov000_ChangeBackground(int variant, int picture, int partOfDay);    /* fades to it */
 extern void Ov000_SetBackground(int variant, int picture, int partOfDay);   /* at once */
 
-/* The work of the game system; only what these scenes use. */
-typedef struct {
-    char pad000[0x8e0];
-    u32 storyChosen : 1, : 31;      /* what comes next in the story is settled */
-    char pad8e4[4];
-    u32 firstSpirit : 8;            /* 0x8e8: the script command GetFirstSpirit gives it */
-    u32 allIcons : 1;               /* a guess: the map shows the icon of every duelist it can */
-    u32 : 2;
-    u32 mapMusic : 8;               /* not 0: the music of the map */
-    u32 showWindow : 1;             /* the script of the story starts with the window */
-    u32 hideWindow : 1;             /* or without it */
-    u32 : 11;
-    char pad8ec[0xc];
-    u32 : 12;                       /* 0x8f8 */
-    u32 northOpen : 1;              /* the upper part of the area North of the map */
-    u32 : 19;
-    char pad8fc[4];
-    u32 : 9;                        /* 0x900 */
-    u32 keepMusic : 2;
-    u32 noFade : 1;                 /* scenes start and end without a fade */
-    u32 noWindow : 1;               /* the window for texts stays closed: command StopMapWin */
-    u32 : 11;
-    u32 staysUp : 1;                /* a guess: no sleep tonight, because of the story */
-    u32 : 7;
-} SystemWork;
-#define SYSTEM_WORK() ((SystemWork *)GetSystemWork())
+#define SYSTEM_WORK() GetSystemWork()
 
 /* Scripts */
 extern void Ov000_InitScripts(void);            /* starts them */
@@ -249,7 +225,7 @@ extern int SysWork_GetNextScene(void);                 /* not 0: another scene f
 extern void StoryEvent_ClearNextSceneAndPlace(void);
 extern void StoryEvent_SetTrigger(int trigger);
 extern int SysWork_GetPartOfDay(void);                 /* the part of the day: 0 to 2 */
-extern void Text_LoadFonts(int mask);           /* loads fonts, one bit for each */
+/* Text_LoadFonts  loads fonts, one bit for each */
 
 /* The main 3D engine */
 #define REG_DISP3DCNT (*(volatile u16 *)0x04000060)

@@ -1,10 +1,10 @@
+#include "../game/dwc_data.h"
+#include "../game/dwc_status.h"
 #include <nitro/os_time.h>
 
 #include "../game/dwc_match.h"
 
 extern int Dwc_IsPlayerConnected(int playerId);
-extern int Dwc_GetPlayerList(unsigned char **playerIds);
-extern int Dwc_GetLocalPlayerId(void);
 extern unsigned long long _ll_udiv(unsigned long long a, unsigned long long b);
 
 void DwcData_UpdateTransfers(void) {

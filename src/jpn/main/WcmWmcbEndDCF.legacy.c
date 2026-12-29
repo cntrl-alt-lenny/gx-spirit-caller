@@ -1,11 +1,9 @@
+#include "../game/wireless_scan.h"
 #include <nitro/wcm.h>
 #include "../game/library_objects.h"
 #include "../game/wireless_library.h"
 
 extern WcmWork *gWcmWork;
-extern void WcmWmcbDisconnect(WmEvent *event);
-/* `line` grows with the place of the call: a line number of the original file (guess). */
-extern void WcmNotify(int result, int bssDesc, int detail, int line);
 
 /* The callback of WM_EndDCF: the data transfer has ended, so WM_Disconnect comes next. Some
  * failures, and the error phase, lead to a reset instead. */

@@ -1,3 +1,4 @@
+#include "game/sound_stream.h"
 #include <nnsys/fnd.h>
 #include "game/sound.h"
 

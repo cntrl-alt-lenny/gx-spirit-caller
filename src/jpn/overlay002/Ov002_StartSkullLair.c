@@ -1,19 +1,11 @@
 #include "../game/ov002_effect_steps.h"
-
-struct Ov002Self;
-
-extern int Ov002_AskYesNo(int text);
-extern void Ov002_SelectListCardByOrder(int order);
-extern int Ov002_CountMonsters(int player);
-extern int Ov002_CountMonstersInGrave(int player);
-extern int Ov002_GetSlotLevel(int player, int slot);
-extern void Ov002_QueueRemoveFromPlayByGraveCopy(int player, void *card, int opposing);
-extern int Ov002_RemoveSlotFromPlay(Ov002Effect *effect, int player, int slot, int flags);
-extern int Ov002_IsOwnOccupiedMonsterSlot(struct Ov002Self *self, int player, int idx);
-extern int Ov002_CanActivateRemoveMonstersByLevel(Ov002Effect *effect, Ov002Effect *previous);
-extern int Ov002_CountFittingSlotsOf(Ov002Effect *effect, int player);
-extern int Ov002_IsTargetPicked(void);
-extern int Ov002_AiChooseListCards(int player, int effectId, int filter, int limit);
+#include "../game/ov002_activation.h"
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_start_effect.h"
 
 /* targets[0] holds whether to remove monsters, targets[1] how many. */
 int Ov002_StartSkullLair(Ov002Effect *effect, Ov002Effect *previous) {

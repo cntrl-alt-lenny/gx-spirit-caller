@@ -1,3 +1,4 @@
+#include <runtime/runtime.h>
 #include "../game/image_ranges.h"
 
 #include "../game/data_strings.h"
@@ -19,10 +20,7 @@
 
 struct FSArchive;
 
-extern struct FSArchive *FS_FindArchive(const char *name, int length);
-extern int FS_OpenFileDirect(FsFile *file, FSArchive *archive, int start, int end, int);
 extern void Mb_UpdateImageRange(ImageRegion *region, u32 start, u32 end, int clears);
-extern void AutoloadCallback(void);
 
 int Mb_LoadGameImage(MbFile *file, MbImage *image, unsigned int size) {
     MbRomHeader *header = &image->header;
@@ -101,16 +99,16 @@ int Mb_LoadGameImage(MbFile *file, MbImage *image, unsigned int size) {
         } else {
             room = 0;
         }
-        if (room >= header->arm9Size + header->arm7Size) {
+        if (room >= header->arm9.size + header->arm7.size) {
             u32 top = file->open.file.top;
 
             FS_SeekFile(file, starts[1] - top, 0);
-            FS_ReadFile(file, out, header->arm9Size);
-            Mb_AddCacheRange((char *)cache, starts[1], header->arm9Size, out, MB_CACHE_KEPT);
-            out += header->arm9Size;
+            FS_ReadFile(file, out, header->arm9.size);
+            Mb_AddCacheRange((char *)cache, starts[1], header->arm9.size, out, MB_CACHE_KEPT);
+            out += header->arm9.size;
             FS_SeekFile(file, starts[2] - top, 0);
-            FS_ReadFile(file, out, header->arm7Size);
-            Mb_AddCacheRange((char *)cache, starts[2], header->arm7Size, out, MB_CACHE_KEPT);
+            FS_ReadFile(file, out, header->arm7.size);
+            Mb_AddCacheRange((char *)cache, starts[2], header->arm7.size, out, MB_CACHE_KEPT);
             isLoaded = 1;
         } else if (room >= 3 * BLOCK_SIZE) {
             u32 top = file->open.file.top;
@@ -136,7 +134,7 @@ int Mb_LoadGameImage(MbFile *file, MbImage *image, unsigned int size) {
                 const ImageRange *range = gMbRunningImageRange;
 
                 region.start = header->arm9Offset;
-                region.source = (unsigned char *)(header->arm9Address - header->arm9Offset);
+                region.source = (unsigned char *)(header->arm9.address - header->arm9Offset);
                 region.dest = cache->blocks[1].data - header->arm9Offset;
                 region.size = size;
                 Mb_UpdateImageRange(&region, 0x4000, 0x8000, 1);
@@ -146,7 +144,7 @@ int Mb_LoadGameImage(MbFile *file, MbImage *image, unsigned int size) {
                 }
                 {
                     /* the copy's AutoloadCallback does nothing but return */
-                    u32 callbackOffset = (u32)AutoloadCallback - header->arm9Address;
+                    u32 callbackOffset = (u32)AutoloadCallback - header->arm9.address;
                     char *code = (char *)cache->blocks[1].data;
 
                     code += callbackOffset;

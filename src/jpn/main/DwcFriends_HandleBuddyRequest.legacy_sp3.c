@@ -1,11 +1,9 @@
+#include "../game/dwc_friends.h"
 #include "../game/dwc_session.h"
 
 typedef struct BuddyRequest {
     int id; /* +0x0 */
 } BuddyRequest;
-
-extern void DwcFriends_HandleRequesterProfile(GpConnection **gp, GpProfileReply *profile,
-                                              void *arg);
 
 /* A player asks this one to be a friend: asks for the player's profile. */
 void DwcFriends_HandleBuddyRequest(GpConnection **gp, void *reply, void *user) {

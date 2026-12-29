@@ -1,5 +1,6 @@
 #include "../game/ov002_oam.h"
 #include "../game/angle_tables.h"
+#include "../game/ov002_field_selection.h"
 
 struct Ov002BoardView;
 #include "../game/scene2d.h"
@@ -16,11 +17,7 @@ typedef struct { int x, y; } Point;
 /* Places of the marker pictures in sprite memory; a tile number counts steps of 128 bytes. */
 enum { MARKER_PICTURE = 0xb980, MARKER_STEP = 0x200, DECK_ARROW_STEP = 0x400 };
 
-extern int Ov002_IsKind1SelectionActive(unsigned short *active);
 extern void Ov002_GetBoardPosition(Point *out, Ov002BoardEntries *board, int player, int area, int index);
-extern int Ov002_CanTouchBoard(Ov002BoardMarkers *board);
-extern int Ov002_IsCursorOnOpponentCard(Ov002BoardMarkers *self);
-extern int Ov002_GetBoardCursorAlpha(Ov002BoardMarkers *self);
 
 /* While a choice is open, marks what can be picked among the areas below REMOVED and the hand cards
  * in view, or only the local player's deck when it is time to draw. The markers of the touched card

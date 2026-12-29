@@ -1,3 +1,4 @@
+#include "../game/sequence_player.h"
 #include <nnsys/snd_arc_info.h>
 
 typedef unsigned char u8;
@@ -10,10 +11,7 @@ typedef struct SndArcPlayerInfo {
 } SndArcPlayerInfo;
 
 extern SndArcPlayerInfo *NNS_SndArcGetPlayerInfo(int idx);
-extern void NNS_SndPlayerSetPlayableSeqCount(int idx, int v);
-extern void NNS_SndPlayerSetAllocatableChannel(int idx, int arg);
 struct SndHeap;
-extern int NNS_SndPlayerCreateHeap(int groupIndex, struct SndHeap *pool, int size);
 
 /* When a heap is supplied, reserve one block per playable sequence for each group. */
 int NNS_SndArcPlayerSetup(struct SndHeap *heap) {

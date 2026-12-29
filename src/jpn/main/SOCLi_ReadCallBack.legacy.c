@@ -1,7 +1,8 @@
+#include "../game/socket_service.h"
+#include "../game/thread_ops.h"
 #include <game/sockets.h>
 
 extern unsigned char *CPS_SocRead(int *length);
-extern void OS_Sleep(unsigned int delay);
 
 int SOCLi_ReadCallBack(CommandPacket *packet) {
     unsigned int length;

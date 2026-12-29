@@ -1,11 +1,9 @@
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_ai_event.h"
-
-extern int Ov002_RunCanActivateTest(Ov002Effect *effect, Ov002Effect *context);
-extern int Ov002_DestroySlot(Ov002Effect *effect, int player, int slot);
+#include "../game/ov002_leave_field.h"
 
 int Ov002_ResolveDestroyOnActivationRecheck(Ov002Effect *effect, Ov002Effect *previous) {
-    Ov002AiEventDetail *details = (Ov002AiEventDetail *)&effect->value;
+    Ov002AiEventDetail *details = &effect->detail;
     Ov002CardWord *slot = &SLOT(effect->player, effect->slot).card;
 
     if (effect->copy != slot->player + (slot->index << 1)) {

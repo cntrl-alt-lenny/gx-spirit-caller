@@ -10,6 +10,8 @@
  *
  * Changed to match this game's copy of the function; from s_frexp.c of fdlibm.
  */
+#include "game/runtime_math.h"
+
 extern double _dmul(double, double);
 double Runtime_SplitDoubleExponent(double x, int *eptr)
 {

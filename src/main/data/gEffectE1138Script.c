@@ -1,7 +1,7 @@
 #include "game/sprite_scripts.h"
 #include "game/script_commands.h"
 
-extern unsigned char gEffectE1138FadeOut[];
+#include "game/script_fragments.h"
 extern u32 gEffectE1138ModelCommands[];
 extern u32 gEffectE1138KakeCommands[];
 extern u32 gEffectE1138Tens0Commands[];

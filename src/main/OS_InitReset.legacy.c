@@ -1,8 +1,9 @@
+#include "game/irq_control.h"
+#include "game/pxi_callbacks.h"
+#include "game/system_start.h"
 #include <nitro/pxi.h>
 
 extern unsigned short gOsiResetInitDone;
-extern void PXI_SetFifoRecvCallback(int slot, void (*value)(int, unsigned int, int));
-extern void OSi_CommonCallback(int, unsigned int);
 
 void OS_InitReset(void) {
     if (gOsiResetInitDone) {

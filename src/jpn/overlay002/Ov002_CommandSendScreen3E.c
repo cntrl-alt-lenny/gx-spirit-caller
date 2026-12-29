@@ -1,7 +1,8 @@
 #include "../game/ov002_command.h"
+#include "../game/ov002_display_commands.h"
+#include "../game/ov002_screen.h"
 
 #include "../game/ov002_screen_command.h"
-extern int Ov002_IsScreenCommandBusy(int screen);
 
 /* Screen 0x3e is unhandled in EUR. The meaning of its arguments is unknown. */
 void Ov002_CommandSendScreen3E(void) {

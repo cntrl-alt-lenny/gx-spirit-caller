@@ -1,3 +1,4 @@
+#include "game/model_resources.h"
 #include "game/library_objects.h"
 
 /* The model block of a resource file. */
@@ -6,9 +7,6 @@ typedef struct ModelSet {
     unsigned int size;
     G3dDictionary models; /* 0x08: the data of an entry is the offset of a model */
 } ModelSet;
-
-extern int NNS_G3dBindMdlTex(G3dModel *model, G3dTex *tex);
-extern int NNS_G3dBindMdlPltt(G3dModel *model, G3dTex *tex);
 
 /* Binds the textures and palettes of every model; 0 if any name was not found. */
 int NNS_G3dBindMdlSet(ModelSet *modelSet, G3dTex *tex) {

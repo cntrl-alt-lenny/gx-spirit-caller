@@ -1,7 +1,3 @@
-; OS_InitThread — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
-; the original disassembly emitted verbatim as a byte-exact mwasm TU.
-; For reg-alloc-walled functions with no C match (brief 294 endgame).
-
         .text
         .extern gOsCurrentThreadPtr
         .extern gOsThreadAvailable
@@ -103,4 +99,5 @@ _LIT10: .word 0x7bf9dd5b
 _LIT11: .word 0x027fffa0
 _LIT12: .word gOsIdleThread
 _LIT13: .word OSi_IdleThreadProc
+; gOsArenaInitialized is the linker label at gOsIdleStack + 0xc8 bytes.
 _LIT14: .word gOsArenaInitialized

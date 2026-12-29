@@ -2,12 +2,11 @@
  * and deliver its result with interrupts off. A null task ends the thread. The
  * loop never exits at the bottom, so the epilogue after it (0x0206be1c) is
  * unreachable. */
+#include "game/thread_ops.h"
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 
 #include "game/sockets.h"
-
-extern int OS_ReadMessage(OSMessageQueue *queue, void **out, int flagarg);
 
 void SOCLi_CommandPacketHandler(CommandPipe *pipe) {
     CommandPacket *task;

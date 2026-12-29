@@ -1,5 +1,5 @@
 #include "../../game/network_text.h"
 
-/* Reader: Gpi_OpenConnectionSockets (opaque .word literal load) */
+/* Server address used by Gpi_OpenConnectionSockets. */
 
 char gGpiConnectionServerHost[64] = "gpcm.gs.nintendowifi.net";

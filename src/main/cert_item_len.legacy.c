@@ -1,5 +1,7 @@
 /* cert_item_len: read a BER-style length from *pp (short form, or 0x80|n
  * followed by n big-endian bytes); -1 on overflow of 32 bits. */
+#include "game/secure_session.h"
+
 int cert_item_len(unsigned char **pp) {
     unsigned char *p = *pp;
     unsigned int val = *p++;

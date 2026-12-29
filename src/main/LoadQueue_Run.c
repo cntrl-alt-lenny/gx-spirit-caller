@@ -1,14 +1,12 @@
+#include "game/card_properties.h"
+#include "game/graphics_file.h"
+#include "game/script_objects.h"
 #include "game/script_state.h"
 
 extern char gCardTexture16PathMarker[], gLoadQueueCard128Folder[], gMonsterPictureFolder[], gLoadQueueCardPictureDir[];
-extern void *File_Load(const char *path, int alignment, int group);
-extern void Memory_Free(void *block);
 extern int String_Find(const char *text, const char *pattern);
 struct GraphicsFile;                /* game/graphics_file.h */
-extern int Texture_Load(struct GraphicsFile *file, int texture, int palette);
-extern void *Card_LoadSmallPicture(int id);
 extern void *Card_LoadTexture16(int card);
-extern void *Card_LoadTexture128(int id);
 extern void *MonsterPicture_Load(char *path);
 
 /* Mode 1 stops after reading. Mode 2 only processes data already in memory. */

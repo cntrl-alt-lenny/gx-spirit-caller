@@ -1,5 +1,6 @@
 #include "game/ov002_extra_cards.h"
 #include "game/ov002_duel.h"
+#include "game/ov002_slot_stats.h"
 
 /* A Legendary Ocean also counts as Umi. */
 int Ov002_IsFieldSpell(int cardId) {

@@ -1,6 +1,5 @@
+#include "game/wifi_link.h"
 #include "game/wifi_session.h"
-
-extern LinkTask *Wifi_GetLinkTask(void);
 
 /* The task of the link ends itself at its next step. */
 void Wifi_RequestLinkTaskStop(void) {

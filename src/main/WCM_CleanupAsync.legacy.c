@@ -1,10 +1,10 @@
+#include "game/wireless_scan.h"
+#include "game/wm_operations.h"
 #include <nitro/os_irq.h>
 #include <nitro/wcm.h>
 #include "game/library_objects.h"
 #include "game/wireless_library.h"
 
-extern int WM_PowerOff(int callback);
-extern void WcmWmcbCommon(WmEvent *event);
 extern WcmWork *gWcmWork;
 
 /* Undoes WCM_StartupAsync: from the idle phase back to the one after WCM_Init. Returns a
@@ -27,7 +27,7 @@ int WCM_CleanupAsync(void) {
         OS_RestoreIrq(irq);
         return WCM_RESULT_FAILED;
     case WCM_PHASE_IDLE:
-        switch (WM_PowerOff((int)WcmWmcbCommon)) {
+        switch (WM_PowerOff(WcmWmcbCommon)) {
         case WM_ERRCODE_OPERATING:
             WcmSetPhase(WCM_PHASE_CLEANING_UP);
             gWcmWork->notifyId = WCM_NOTICE_CLEANUP;

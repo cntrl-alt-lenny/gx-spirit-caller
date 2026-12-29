@@ -1,5 +1,5 @@
 #include "../game/ov002_tables.h"
-extern int Ov002_IsZoneFreeIncludingBattle(int player, int slot);
+#include "../game/ov002_slot_stats.h"
 
 int Ov002_FindFreeMonsterZoneUncapped(int player) {
     int i;

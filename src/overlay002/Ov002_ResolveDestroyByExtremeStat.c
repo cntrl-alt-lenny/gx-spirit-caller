@@ -1,10 +1,6 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_FindExtremeMonsterStat(Ov002Effect *p, unsigned short *out);
-extern int Ov002_GetFittingSlots(void *effect);
-extern int Ov002_IsTargetPicked(void);
-extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
+#include "game/ov002_leave_field.h"
+#include "game/ov002_resolve_moves.h"
 
 /* Destroys the monster that stands out by the card's stat. On a tie Bottomless Shifting Sand
  * destroys every fitting monster and other cards let the player pick one. */

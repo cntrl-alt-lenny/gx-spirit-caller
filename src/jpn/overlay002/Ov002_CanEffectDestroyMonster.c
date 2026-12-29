@@ -1,7 +1,5 @@
+#include "game/ov002_decision_cards.h"
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_GetSlotAttack(int player, int slot);
-extern int Ov002_CountFittingMonsterSlots(void *effect);
 
 /* Whether the effect can destroy a monster. Some answers depend on the targets, on the field, or
  * on the effect before this one in the array (effect - 1). */
@@ -24,11 +22,11 @@ int Ov002_CanEffectDestroyMonster(Ov002Effect *effect) {
     case HOUSE_OF_ADHESIVE_TAPE:
     case EATGABOON:
     case WIDESPREAD_RUIN:
-    case 0x12b1:
+    case THE_LAST_WARRIOR_FROM_ANOTHER_PLANET:
     case TRAGEDY:
     case FISSURE:
     case TRAP_HOLE:
-    case 0x12e7:
+    case TWO_PRONGED_ATTACK:
     case 0x12f7:
     case TRIBUTE_TO_THE_DOOMED:
     case LAST_DAY_OF_WITCH:
@@ -48,10 +46,10 @@ int Ov002_CanEffectDestroyMonster(Ov002Effect *effect) {
     case 0x1436:
     case 0x143d:
     case 0x1440:
-    case 0x145e:
-    case 0x1461:
+    case OFFERINGS_TO_THE_DOOMED:
+    case LIGHTNING_VORTEX:
     case MAKIU:
-    case 0x147f:
+    case JOWGEN_THE_SPIRITUALIST:
     case 0x14c5:
     case EXILED_FORCE:
     case BURST_BREATH:
@@ -72,17 +70,17 @@ int Ov002_CanEffectDestroyMonster(Ov002Effect *effect) {
     case 0x1695:
     case SAKURETSU_ARMOR:
     case 0x16c0:
-    case 0x16d1:
+    case CHAOS_END:
     case THUNDER_CRASH:
     case SMASHING_GROUND:
     case DESTRUCTION_RING:
     case ZABORG_THE_THUNDER_MONARCH:
     case 0x1758:
     case BURST_STREAM_OF_DESTRUCTION:
-    case 0x1773:
-    case 0x179e:
+    case SHIELD_CRASH:
+    case SPECIAL_HURRICANE:
     case ORDER_TO_CHARGE:
-    case 0x17a8:
+    case THE_LAW_OF_THE_NORMAL:
     case ARMED_DRAGON_LV7:
     case 0x17ea:
     case HAMMER_SHOT:
@@ -101,19 +99,19 @@ int Ov002_CanEffectDestroyMonster(Ov002Effect *effect) {
     case CHTHONIAN_BLAST:
     case DARK_WORLD_LIGHTNING:
     case WEED_OUT:
-    case 0x198b:
+    case CLAY_CHARGE:
     case ARMED_DRAGON_LV10:
     case CYBER_LASER_DRAGON:
-    case 0x19dd:
+    case GENERATION_SHIFT:
     case 0x19f4:
     case DESTINY_HERO_DREADMASTER:
     case 0x1a09:
     case GRAND_CONVERGENCE:
     case ANCIENT_GEAR_EXPLOSIVE:
     case 0x1acc:
-    case 0x1af3:
+    case FLASH_OF_THE_FORBIDDEN_SPELL:
     case JUSTI_BREAK:
-    case 0x1b06:
+    case BLACK_HORN_OF_HEAVEN:
     case EDGE_HAMMER:
     case D_COUNTER:
     case 0x1b3e:
@@ -151,15 +149,15 @@ int Ov002_CanEffectDestroyMonster(Ov002Effect *effect) {
             }
         }
         break;
-    case 0x1321:
+    case FINAL_DESTINY:
     case 0x15ef:
-    case 0x162d:
-    case 0x16cf:
+    case MEGA_TON_MAGICAL_CANNON:
+    case OJAMA_DELTA_HURRICANE:
     case 0x1707:
     case 0x17bc:
     case ELEMENTAL_BURST:
-    case 0x1923:
-    case 0x19d5:
+    case DES_CROAKING:
+    case DEMISE_KING_OF_ARMAGEDDON:
     case VOLCANIC_ERUPTION:
         return Ov002_CountFittingMonsterSlots(effect) > 0;
     case THE_WINGED_DRAGON_OF_RA:
@@ -195,7 +193,7 @@ int Ov002_CanEffectDestroyMonster(Ov002Effect *effect) {
     case 0x1a28:
         return effect->category == 1;
     case 0x158a:
-    case 0x162b:
+    case MY_BODY_AS_A_SHIELD:
     case SKULL_DESCOVERY_KNIGHT:
     case 0x1774:
         return (effect - 1)->slot <= LAST_MONSTER_SLOT;

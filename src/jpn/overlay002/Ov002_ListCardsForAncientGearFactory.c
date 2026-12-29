@@ -1,12 +1,11 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/card_text.h"
+#include "../game/ov002_card_search.h"
 
 #define MAX_LEVEL 12
 
-extern int Card_IsMonster(int id);
 extern int Card_IsAncientGear(int id);
 extern unsigned int Card_GetLevel(int id);
-extern int Ov002_GetHandCardLevel(int side, int copy);
-extern int Ov002_CanMakeCardListLevelSum(int n, int target);
 
 /* Lists the Ancient Gear monsters in the Graveyard whose Level helps to add up exactly to a total.
  * filter holds that total in its high half. If that is 0, its low half is a hand index: the card there

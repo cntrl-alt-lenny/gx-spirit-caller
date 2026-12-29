@@ -1,4 +1,5 @@
 #include "game/ov002_field.h"
+#include "game/ov002_card_search.h"
 
 /* The position of a copy in the player's grave, or -1. */
 int Ov002_FindInGrave(int player, int copy) {

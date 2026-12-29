@@ -1,16 +1,12 @@
 #include "game/ov002_chain.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_piles.h"
+#include "game/ov002_prompt.h"
+#include "game/ov002_slot_effects.h"
 
-extern void Ov002_ShowPrompt(int player, int text);
 extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effectKey,
         int kindAndParameter,
         unsigned short value);
-extern void Ov002_SendHandCardToGrave(int player, void *card, int flags);
-extern int Ov002_SendSlotsToGrave(Ov002Effect *effect, int mask);
-extern void Ov002_AddPlayerEffect(int player,int effectKey,int kindAndParameter,int value);
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_CountFittingSlots(Ov002Effect *effect);
-extern void Ov002_StartSlotSelection(int player,int selectionCard,int filter);
-extern int Ov002_IsTargetPicked(void);
 int Ov002_ResolveLastTurn(Ov002Effect *self) {
     if(self->category==0) {
         switch(EFFECTS.resolveResult) {

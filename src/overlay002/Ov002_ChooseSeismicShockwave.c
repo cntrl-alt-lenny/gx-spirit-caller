@@ -1,9 +1,6 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_FitsUnusedOpponentSpellZone(Ov002Effect *effect, int player, int slot);
-extern void Ov002_StartKind10SlotSelection(int player, int selectionCard, Ov002SlotTest filter);
-extern int Ov002_IsTargetPicked(void);
-extern void Ov002_QueueShowTargetZone(int player, int area);
+#include "game/ov002_choose_targets.h"
+#include "game/ov002_display_commands.h"
 
 /* Choose three different free Spell and Trap zones of the opponent, one after the other. States 0,
  * 2 and 4 start a selection. States 1, 3 and 5 store the picked zone, or go back one state if none

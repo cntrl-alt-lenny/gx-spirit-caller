@@ -1,7 +1,7 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_CanRemoveFromGrave(int player, int gravePlayer);
-extern void Ov002_RequestCardListChoice(int player, int effectId, int value);
+#include "game/ov002_card_search.h"
+#include "game/ov002_choose_targets.h"
+#include "game/ov002_request.h"
 
 /* The player picks a listed card, then the opponent does. Each pick is skipped if cards cannot be
  * removed from that Graveyard or none is listed. targets[2] holds the answer to the offer: with 0

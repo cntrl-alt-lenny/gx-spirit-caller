@@ -1,17 +1,11 @@
 #include "../game/ov002_battle.h"
 #include "game/card_ids.h"
 #include <runtime/string.h>
+#include "../game/ov002_attack.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_slot_effects.h"
 
-extern int Ov002_CanAttack(int player, int slot, int mode);
-extern int Ov002_HasAttackOption(int player, int slot, int mode);
-extern int Ov002_CanAttackDirectlyWithoutBlockers(int player, int slot);
-extern int Ov002_GetDirectAttackEffectMode(int player, int slot, int includeOwn);
-extern int Ov002_CanAttackMonster(int player, int slot, int targetPlayer, int targetSlot,
-        int checkRestrictions);
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern void Ov002_QueueCommand(u16 command, u16 first, u16 second, u16 third);
 #include "../game/ov002_screen_command.h"
-extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
 
 /* Return 1 if the current step must stop. Keep the attacker for a replay only
  * if it is still the same copy and has a legal attack. */

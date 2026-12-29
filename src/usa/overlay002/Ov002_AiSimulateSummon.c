@@ -1,9 +1,6 @@
 #include "../game/ov002_prediction.h"
 #include "game/ov002_decision_cards.h"
-
-extern int Ov002_FindFreeMonsterZone(int player);
-extern int Ov002_GetSlotBaseAttack(int player, int slot);
-extern void Ov002_ClearDuelBytes(void *dst, int size);
+#include "../game/ov002_slot_stats.h"
 
 int Ov002_AiSimulateSummon(int player, int id, u16 position, int tributeCount, u16 *tributes) {
     int i;

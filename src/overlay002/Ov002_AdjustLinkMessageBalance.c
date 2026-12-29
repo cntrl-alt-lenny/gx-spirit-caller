@@ -1,4 +1,5 @@
 #include "game/ov002_turn.h"
+#include "game/ov002_duel_link.h"
 
 void Ov002_AdjustLinkMessageBalance(int message, int sending) {
     switch (message) {

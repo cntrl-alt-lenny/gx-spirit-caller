@@ -1,36 +1,18 @@
 #include "../game/ov002_ai.h"
 #include "../game/ov002_list.h"
 #include "game/ov002_ai_cards.h"
+#include "../game/card_text.h"
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_attack.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_prediction.h"
+#include "../game/ov002_slot_effects.h"
 
 extern unsigned int Card_GetIcon(int id);
 extern int Card_GetAttack(int id);
 extern int Card_GetDefence(int id);
 extern int Card_GetDeckLimit(int id);
-extern int Card_IsMonster(int id);
-extern unsigned int Ov002_Random(unsigned int upperBound);
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_CountFieldCardsIncludingBattle(int player);
-extern int Ov002_CountMonsters(int player);
-extern int Ov002_CountMonstersByPosition(u32 side, u32 id);
-extern int Ov002_CountInGraveByType(int player, int type);
-extern int Ov002_HasAttackOption(int player, int slot, int mode);
-extern int Ov002_CountUnusedInGraveWithoutPlayerEffect(int player, int cardId);
-extern int Ov002_CountInHand(int player, int cardId);
-extern int Ov002_CountInHandAtOrAboveLevel(int player, int level);
-extern void Ov002_AiEstimateCardStats(int player, int slot, int *stats);
-extern int Ov002_AiIsListCardSelected(int index);
-extern int Ov002_AiFindUnselectedCardById(int cardId);
-extern int Ov002_AiFindMissingPriorityOrLimitedCard(int player);
-extern int Ov002_AiFindMissingCardWithLimitBelowTwo(int player);
-extern int Ov002_AiPickElementalHeroPartner(int player);
-extern int Ov002_AiPickRandomListCardExceptId(u32 excludedId);
-extern int Ov002_AiFindUnselectedCardByOwnerAndId(u32 owner, u32 cardId);
-extern int Ov002_AiShouldAvoidListCard(int effectId, int index);
-extern int Ov002_AiIsPriorityCard(int id, int excludeConditional);
-extern int Ov002_AiHasCardInDeckHandGraveOrField(int player, int cardId);
-extern int Ov002_AiHasCardInHandOrField(int player, int cardId);
 /* The callers pass a third argument, which this function does not read. */
 int Ov002_AiPickListIndex(int player, int effectId, int unused) {
     int count = (int)CARD_LIST.count;

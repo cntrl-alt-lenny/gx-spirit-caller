@@ -1,14 +1,11 @@
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_summon.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_queue_moves.h"
+#include "game/ov002_summon_rules.h"
 
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_ReturnSlotToDeck(Ov002Effect *effect, int player, int slot);
-extern void Ov002_QueueDeckShuffle(int player);
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_CanSpecialSummon(int player);
-extern void Ov002_AskForCardPosition(int text, unsigned int copy, unsigned int faceUp);
-extern void Ov002_StartSpecialSummon(int player, Ov002CardWord *card, int faceUp, int position,
-        u32 sourceAndFlags); /* Special Summons the card */
+/* Ov002_StartSpecialSummon  Special Summons the card */
 
 /* Returns the target to its owner's Deck, then Special Summons a listed card on the owner's side.
  * targets[1] keeps the returned card's id and targets[2] its owner. */

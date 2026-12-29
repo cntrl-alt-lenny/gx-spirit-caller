@@ -1,7 +1,6 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_turn.h"
-
-extern int Ov002_AiCompareBoards(int player);
+#include "game/ov002_prediction.h"
 
 int Ov002_AiRepliesWithGrandConvergence(Ov002Effect *effect) {
     if (TURN.turnPlayer != effect->player) {

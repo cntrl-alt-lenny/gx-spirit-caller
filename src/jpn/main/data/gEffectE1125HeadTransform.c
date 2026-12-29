@@ -1,0 +1,12 @@
+#include "../../game/script_commands.h"
+#include "../../game/script_fragments.h"
+
+u32 gEffectE1125HeadTransform[16] = {
+    SC_SET_POSITION(OPERAND_VALUE, 35, 36, 37),
+    SC_ROTATE(OPERAND_VALUE, SC_BLOCK, 0, 38, 39, 40),
+    SC_SCALE(OPERAND_VALUE, SC_BLOCK, 0, 42, 42, 42),
+    SC_CALCULATE(OPERAND_NUMBER, SC_MULTIPLY, 44, -1),
+    SC_CALCULATE(OPERAND_NUMBER, SC_ADD, 44, 300),
+    SC_SET(49, 0),
+    SC_ANIMATION_MODES(OPERAND_NUMBER, 0, 0, 0),
+};

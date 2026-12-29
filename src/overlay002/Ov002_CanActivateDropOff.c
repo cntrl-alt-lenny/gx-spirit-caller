@@ -8,7 +8,7 @@ int Ov002_CanActivateDropOff(Ov002Effect *effect) {
         return 0;
     }
     if (effect->event == EVENT_CARD_DRAWN) {
-        return ((Ov002EventDetail *)&effect->value)->draw.hasReason == 0;
+        return effect->detail.draw.hasReason == 0;
     }
     return 0;
 }

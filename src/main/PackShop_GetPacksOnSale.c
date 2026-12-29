@@ -1,14 +1,7 @@
 /* Each even school level adds a pack. The switch falls through to include earlier levels. */
+#include "game/shop_stock.h"
+#include "game/system_calls.h"
 #include "game/save_io.h"
-
-typedef struct {
-    char pad[0x62];
-    unsigned short level;
-} PlayerLevel;
-
-extern PlayerLevel data_0210593c;
-extern int SysWork_CheckFirstShip(void);
-extern int SysWork_CheckSecondShip(void);
 
 unsigned int PackShop_GetPacksOnSale(void) {
     unsigned int onSale = 0;
@@ -18,7 +11,7 @@ unsigned int PackShop_GetPacksOnSale(void) {
     for (i = 0; i < 4; i++) {
         onSale |= 1 << i;
     }
-    level = data_0210593c.level;
+    level = SAVE_SPLIT_U16(0x9f0, level);
     if (level > 28) {
         level = 28;
     }
@@ -55,31 +48,31 @@ unsigned int PackShop_GetPacksOnSale(void) {
     case 2:
         onSale |= 0x10;
     }
-    if (SAVE_STATE.data.chapter >= 7) {
+    if ((u32)SAVE_STATE.data.system.chapter >= 7) {
         onSale |= 0x80;
     }
-    if (SAVE_STATE.data.chapter >= 24) {
+    if ((u32)SAVE_STATE.data.system.chapter >= 24) {
         onSale |= 0x800;
     }
-    if (SAVE_STATE.data.chapter >= 40) {
+    if ((u32)SAVE_STATE.data.system.chapter >= 40) {
         onSale |= 0x40000;
     }
-    if (SAVE_STATE.data.chapter >= 45) {
+    if ((u32)SAVE_STATE.data.system.chapter >= 45) {
         onSale |= 0x100000;
     }
     if (SysWork_CheckFirstShip()) {
-        if (SAVE_STATE.data.chapter >= 11) {
+        if ((u32)SAVE_STATE.data.system.chapter >= 11) {
             onSale |= 0x20;
         }
-        if (SAVE_STATE.data.chapter >= 18) {
+        if ((u32)SAVE_STATE.data.system.chapter >= 18) {
             onSale |= 0x8000;
         }
     }
     if (SysWork_CheckSecondShip()) {
-        if (SAVE_STATE.data.chapter >= 24) {
+        if ((u32)SAVE_STATE.data.system.chapter >= 24) {
             onSale |= 0x2000;
         }
-        if (SAVE_STATE.data.chapter >= 32) {
+        if ((u32)SAVE_STATE.data.system.chapter >= 32) {
             onSale |= 0x10000;
         }
     }

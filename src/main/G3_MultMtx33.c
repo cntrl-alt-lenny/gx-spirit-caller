@@ -1,4 +1,5 @@
 /* G3_MultMtx33: sends the command 0x1a and a matrix of nine numbers to the 3D engine. */
+#include "game/display_load.h"
 #include <nitro/mi.h>
 
 #define GX_FIFO 0x04000400

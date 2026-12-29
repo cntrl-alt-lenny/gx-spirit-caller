@@ -1,4 +1,5 @@
 /* The do/while form is needed to match. */
+#include "game/thread_ops.h"
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 

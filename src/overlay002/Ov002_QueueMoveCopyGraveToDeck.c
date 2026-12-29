@@ -1,12 +1,13 @@
 #include "game/ov002_areas.h"
 #include "game/ov002_command_ids.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_events.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_queue_moves.h"
 
 #include "game/ov002_duel.h"
 
-extern int Ov002_FindInGrave(int player, int copy);
 extern int Card_IsFusion(int id);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern void Ov002_RecordEvent(int event, u32 details);
 
 /* Moves a card of the grave to the deck, or Fusion Deck. A zero `flag` sets bit 6 of the
  * command's destination. Returns 0 if the card is not in the grave. */

@@ -1,7 +1,5 @@
 #include "game/ov002_board.h"
 
-extern int Ov002_LoadSmallCardTiles(Ov002SmallCardCache *cache, int tileSlot, int cardId);
-
 /* Tile slot zero holds the back. Reuse the oldest picture if the cache is full. */
 int Ov002_AcquireSmallCardTiles(Ov002SmallCardCache *cache, int cardId) {
     int oldest = 0;

@@ -1,8 +1,7 @@
 #include "../game/ov002_turn.h"
 #include "../game/ov002_effects.h"
-
-extern int Ov002_CountActiveMonstersOfIncludingBattle(int player, int id);
-extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_leave_field.h"
 
 int Ov002_DestroyBackRowWithout173C(void) {
     int player, slot, pass;

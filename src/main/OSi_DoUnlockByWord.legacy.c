@@ -1,22 +1,16 @@
-/* OSi_DoUnlockByWord: validate a1->f_4 against a0, then disable-irq (variant
- * selected by a3), clear the handle, fire an optional callback, and
- * restore-irq (matching variant).
- */
-
+#include "game/irq_control.h"
+#include "game/system_start.h"
 #include <nitro/os_irq.h>
 
 #include <nitro/os_lock.h>
 
-extern int OS_DisableInterrupts_IrqAndFiq(void);
-extern void OS_RestoreInterrupts_IrqAndFiq(int state);
-
-int OSi_DoUnlockByWord(int lockId, OSLockWord *lock, void (*callback)(void), int a3) {
+int OSi_DoUnlockByWord(int lockId, OSLockWord *lock, void (*callback)(void), int disableFiq) {
     if (lockId != lock->owner) {
         return -2;
     }
     int saved;
 
-    if (a3 != 0) {
+    if (disableFiq != 0) {
         saved = OS_DisableInterrupts_IrqAndFiq();
     } else {
         saved = OS_DisableIrq();
@@ -26,7 +20,7 @@ int OSi_DoUnlockByWord(int lockId, OSLockWord *lock, void (*callback)(void), int
         callback();
     }
     lock->word = 0;
-    if (a3 != 0) {
+    if (disableFiq != 0) {
         OS_RestoreInterrupts_IrqAndFiq(saved);
     } else {
         OS_RestoreIrq(saved);

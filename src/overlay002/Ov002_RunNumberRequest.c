@@ -1,12 +1,10 @@
+#include "game/ov002_ai_cards.h"
 #include "game/ov002_turn.h"
-#include "game/card_ids.h"
+#include "game/ov002_ai_targets.h"
+#include "game/ov002_prompt.h"
 
 extern int gOv002_AiState;
-enum { REASONING = 0x159a, WALL_OF_REVEALING_LIGHT = 0x1766 };
-
-extern void Ov002_AskForNumber(int text, int secondText, int minimum, int maximum);
-extern unsigned int Ov002_Random(unsigned int upperBound);
-extern int Ov002_AiGetHighestEligibleAttack(int player, int skipSlot, int mode);
+enum { REASONING = 0x159a };
 
 int Ov002_RunNumberRequest(int player, int effectId, int amount) {
     int maximum;

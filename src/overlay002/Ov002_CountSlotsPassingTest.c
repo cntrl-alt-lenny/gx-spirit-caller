@@ -1,4 +1,5 @@
 #include "game/ov002_field.h"
+#include "game/ov002_field_counts.h"
 
 int Ov002_CountSlotsPassingTest(int (*test)(int, int, int)) {
     int count = 0;

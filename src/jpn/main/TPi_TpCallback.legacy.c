@@ -1,8 +1,7 @@
+#include "../game/touch_panel.h"
+
 typedef unsigned short u16;
 typedef unsigned char u8;
-typedef struct {
-    u16 x, y, touch, valid;
-} Sample;
 
 typedef union {
     struct {
@@ -17,13 +16,17 @@ typedef union {
 
 typedef struct {
     void (*callback)(int, int, int);
-    Sample sample;
-    u16 index;
-    u16 mode;
-    Sample *samples;
-    u16 length;
-    char pad[0x1a];
-    u16 enabled, status, errors, pendingRequests;
+    TouchSample sample;
+    unsigned short index;
+    unsigned short frequency;
+    TouchSample *samples;
+    unsigned short count;
+    unsigned short pad16;
+    TpCalibration calibration;
+    unsigned short calibrated;
+    unsigned short status;
+    unsigned short errors;
+    unsigned short pendingRequests;
 } State;
 
 extern State gTpWork;
@@ -43,10 +46,10 @@ void TPi_TpCallback(int unused, unsigned int value, int error) {
     }
     if (op == 16) {
         Raw raw;
-        Sample *sample;
+        TouchSample *sample;
 
         gTpWork.index++;
-        if (gTpWork.index >= gTpWork.length) {
+        if (gTpWork.index >= gTpWork.count) {
             gTpWork.index = 0;
         }
         sample = &gTpWork.samples[gTpWork.index];
@@ -55,7 +58,7 @@ void TPi_TpCallback(int unused, unsigned int value, int error) {
         sample->x = raw.b.x;
         sample->y = raw.b.y;
         sample->touch = (u8)raw.b.touch;
-        sample->valid = (u8)raw.b.valid;
+        sample->validity = (u8)raw.b.valid;
         if (gTpWork.callback) {
             gTpWork.callback(op, 0, (u8)gTpWork.index);
         }
@@ -67,18 +70,18 @@ void TPi_TpCallback(int unused, unsigned int value, int error) {
     switch (command & 0xff) {
     case 0:
         switch (op) {
-            case 0: {
-                Raw raw;
+        case 0: {
+            Raw raw;
 
-                raw.h[0] = *(u16 *)0x027fffaa;
-                raw.h[1] = *(u16 *)0x027fffac;
-                gTpWork.status = 0;
-                gTpWork.sample.x = raw.b.x;
-                gTpWork.sample.y = raw.b.y;
-                gTpWork.sample.touch = (u8)raw.b.touch;
-                gTpWork.sample.valid = (u8)raw.b.valid;
-                break;
-            }
+            raw.h[0] = *(u16 *)0x027fffaa;
+            raw.h[1] = *(u16 *)0x027fffac;
+            gTpWork.status = 0;
+            gTpWork.sample.x = raw.b.x;
+            gTpWork.sample.y = raw.b.y;
+            gTpWork.sample.touch = (u8)raw.b.touch;
+            gTpWork.sample.validity = (u8)raw.b.valid;
+            break;
+        }
         case 1:
             gTpWork.status = 2;
             break;
@@ -93,17 +96,18 @@ void TPi_TpCallback(int unused, unsigned int value, int error) {
         return;
     case 4:
         result = 3;
-        goto report_error;
+        goto reportError;
     case 2:
         result = 1;
-        goto report_error;
+        goto reportError;
     case 3:
         result = 2;
-        report_error: {
+    reportError: {
             void (*callback)(int, int, int);
             u16 pendingRequests;
 
             gTpWork.errors |= 1 << op;
+            /* The cast keeps the original load and store order for gTpWork.pendingRequests. */
             u16 *masks = (u16 *)&gTpWork;
 
             pendingRequests = masks[27];

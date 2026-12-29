@@ -1,16 +1,15 @@
 #include "game/ov002_effect_steps.h"
-
-extern char gOv002_Duel_DeckCount[];
-extern int Ov002_AddDeckCardToHand(int, void *);
-extern void Ov002_RequestShowOtherDeck(int player);
-extern void Ov002_QueueDeckShuffle(int player);
+#include "game/ov002_piles.h"
+#include "game/ov002_queue_moves.h"
+#include "game/ov002_request.h"
+#include "game/ov002_resolve_moves.h"
 
 int Ov002_ResolveAddDeckChoiceToHand(Ov002Effect *effect, Ov002Effect *unusedPrevious) {
     int player = effect->player ^ effect->swapPlayer;
 
     switch (EFFECTS.resolveResult) {
     case RESOLVE_BEGIN:
-        if (*(int *)(gOv002_Duel_DeckCount + (effect->player & 1) * (int)sizeof(Ov002Player)) == 0) {
+        if ((int)gOv002_Duel.players[effect->player & 1].deckCount == 0) {
             return 0;
         }
         if (Ov002_ListCards(player, effect->id, Ov002_GetCardListArgument(effect)) == 0) {

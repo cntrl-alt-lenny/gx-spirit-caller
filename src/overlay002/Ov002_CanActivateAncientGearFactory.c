@@ -1,6 +1,5 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_CanRemoveFromGrave(int player, int gravePlayer);
+#include "game/ov002_card_search.h"
 
 /* The filter given to the list here is a hand index: one of the hand cards must have something to
  * list. */

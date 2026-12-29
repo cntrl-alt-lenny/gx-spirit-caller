@@ -1,7 +1,6 @@
 #include "../game/ov002_effect_steps.h"
-
-extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
-extern void Ov002_RequestDiscard(int player, int count, int monstersOnly, int opposingEffect);
+#include "../game/ov002_queue.h"
+#include "../game/ov002_request.h"
 
 /* Ov002_TriggerForcedRequisition sets flag 5 and clears the counter at the first trigger, then adds
  * one for each further trigger. The other player discards counter + 1 cards, or the whole hand. */

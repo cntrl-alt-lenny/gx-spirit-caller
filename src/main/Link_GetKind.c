@@ -1,4 +1,5 @@
-extern int Link_ReadKind(void);
+#include "game/card_text.h"
+#include "game/wifi_link.h"
 
 int Link_GetKind(void) {
     switch (Link_ReadKind()) {

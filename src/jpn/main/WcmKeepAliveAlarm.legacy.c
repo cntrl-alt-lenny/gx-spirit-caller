@@ -1,5 +1,6 @@
+#include "../game/wireless_scan.h"
+
 extern void WCMi_CpsifSendNullPacket(void);
-extern void WCMi_ResetKeepAliveAlarm(void);
 
 void WcmKeepAliveAlarm(void *unused) {
     WCMi_CpsifSendNullPacket();

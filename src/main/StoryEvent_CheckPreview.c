@@ -1,8 +1,7 @@
 /* Prepare a copy of the current event while keeping the story day. */
+#include "game/story_events.h"
 #include <nitro/mi.h>
 #include "game/system_work.h"
-
-extern void StoryEvent_Prepare(StoryRequest *event);
 
 int StoryEvent_CheckPreview(StoryRequest *event) {
     SavedSystem *system = SAVED_SYSTEM();

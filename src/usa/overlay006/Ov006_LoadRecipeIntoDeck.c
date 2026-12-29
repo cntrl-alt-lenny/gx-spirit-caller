@@ -13,7 +13,7 @@ int Ov006_LoadRecipeIntoDeck(CardStore *store, int kind, int number) {
         Copy32(&store->sampleRecipes[number], &store->deck, sizeof(Deck));
         break;
     case RECIPE_DECK:
-        Copy32(&gSave_NamedDeck, &store->deck, sizeof(Deck));
+        Copy32(&gSave.namedDeck, &store->deck, sizeof(Deck));
         break;
     case RECIPE_DUEL:
         Duel_GetDeck(number, &store->deck);

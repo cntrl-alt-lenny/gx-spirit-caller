@@ -1,7 +1,7 @@
 #include "../game/ov002_summon.h"
-
-extern void Ov002_QueueLoseLifePointsAsCost(int player, int amount);
-extern int Ov002_ChooseSummonTributes(void);
+#include "../game/ov002_costs.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_summon_materials.h"
 
 int Ov002_PaySpecialSummonLifePointCost(void) {
     if (SUMMON.specialSummon) {

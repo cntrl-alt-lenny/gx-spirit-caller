@@ -1,9 +1,9 @@
 /* Server: reads a ClientHello of major version 3, looks up the session it names and picks a
  * cipher suite. */
+#include "../game/network_packets.h"
+#include "../game/secure_session.h"
 #include "../game/cps.h"
 
-extern int version_ok(int major, int minor);
-extern void find_session_from_id(CpsSsl *ssl);
 extern u16 select_method(void *list, int count, int stride);
 
 void client_hello(CpsSsl *ssl, u8 *p) {

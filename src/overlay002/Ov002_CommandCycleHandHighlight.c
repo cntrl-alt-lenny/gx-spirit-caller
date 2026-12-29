@@ -1,6 +1,5 @@
 #include "game/ov002_command.h"
 
-extern char gOv002_HandCounts[];
 extern long long _u32_div_f(unsigned int, unsigned int);
 #include "game/ov002_screen_command.h"
 
@@ -8,7 +7,7 @@ void Ov002_CommandCycleHandHighlight(void) {
     int side = (COMMAND.p & DUEL_CMD_PLAYER_BIT) ? 1 : 0;
 
     unsigned int handCount =
-            *(unsigned int *)(gOv002_HandCounts + (side & 1) * (int)sizeof(Ov002Player));
+            gOv002_Duel.players[side & 1].handCount;
     if (handCount < 2) {
         COMMAND_QUEUE.active = 0;
         return;

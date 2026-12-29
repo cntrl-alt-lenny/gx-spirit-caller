@@ -1,3 +1,4 @@
+#include "../game/cell_animation.h"
 #include "../game/scene2d.h"
 
 void NNS_G2dInitAnimCallBackFunctor(G2dAnimCallback *callback) {

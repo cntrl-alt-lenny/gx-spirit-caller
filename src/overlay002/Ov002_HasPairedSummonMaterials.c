@@ -1,6 +1,5 @@
 #include "game/ov002_summon.h"
-
-extern int Ov002_FilterPairedSummonMaterial(int player, int area, int offset);
+#include "game/ov002_summon_materials.h"
 
 int Ov002_HasPairedSummonMaterials(int player, int cardId) {
     int slot;

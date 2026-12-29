@@ -1,4 +1,4 @@
-#include "game/touch_panel.h"
+#include "../game/touch_panel.h"
 
 extern TpWork gTpWork;
 extern TpCalibration gTpCalibration; /* at 0x18 in gTpWork, under its own address */

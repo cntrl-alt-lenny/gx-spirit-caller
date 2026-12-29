@@ -22,4 +22,9 @@ extern u16 gOv002_CardListAreas[];
 #define LIST_CARDS gOv002_CardListCards
 #define LIST_AREAS gOv002_CardListAreas
 
+int Ov002_CanMakeCardListLevelSum(int n, int target);
+void Ov002_ListCardsForExactIdInHandOrDeck(int player, int unused, int card);
+void Ov002_ListCardsForHeroFusionAndMaterials(int player, int unusedCard, int fusionId);
+void Ov002_ListCardsForNamedHandOrDeckSummon(int player, int effectId, int filter);
+
 #endif /* GAME_OV002_LIST_H_ */

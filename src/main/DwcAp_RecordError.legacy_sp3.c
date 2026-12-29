@@ -1,7 +1,5 @@
+#include "game/dwc_ap.h"
 #include "game/dwc_session.h"
-
-extern void *DwcAp_GetWorkBlock(int sel);
-extern unsigned int DwcAp_GetState(void);
 
 /* Keeps an error number and the state it came in. */
 void DwcAp_RecordError(int error) {

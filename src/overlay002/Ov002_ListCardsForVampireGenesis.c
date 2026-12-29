@@ -1,10 +1,10 @@
 #include "game/ov002_effect_steps.h"
+#include "game/card_text.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_summon_rules.h"
 
-extern int Card_IsMonster(int id);
 extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetLevel(int id);
-extern int Ov002_GoesToGrave(int copy);
-extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
 
 /* First test a discard against lower-level monsters in the Graveyard.
  * After the discard, targets[2] holds the level limit for the revival list. */
@@ -33,6 +33,7 @@ void Ov002_ListCardsForVampireGenesis(int player, int unusedCard, int handIndex)
         }
         int handLevel = Card_GetLevel(id);
         i = 0;
+        /* Keep the graveCount base separate from the graveyard cursor. */
         if (*(unsigned int *)((char *)&DUEL.players[0].graveCount + offset) > i) {
             card = ((Ov002Player *)base)->grave;
             do {

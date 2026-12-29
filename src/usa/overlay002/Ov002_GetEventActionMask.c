@@ -1,10 +1,8 @@
 #include "../game/ov002_turn.h"
 #include "../game/ov002_chain.h"
-
-extern int Ov002_CanActivateSlotAgainstEffect(int player, int side, int zone, Ov002Effect *other);
-extern int Ov002_CanActivateHandAgainstEffect(int player, int index, Ov002Effect *other);
-extern int Ov002_GetAreaViewMask(int player, int area);
-extern int Ov002_GetAreaEffectMask(int player, int area);
+#include "../game/ov002_activation.h"
+#include "../game/ov002_selection.h"
+#include "../game/ov002_slot_stats.h"
 
 /* The actions, one bit each, that the choosing player has for a card while replying to an event. */
 int Ov002_GetEventActionMask(int player, int area, u32 index) {

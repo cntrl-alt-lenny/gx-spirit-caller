@@ -1,7 +1,6 @@
+#include "game/ov002_effect_cards.h"
 #include "../game/ov002_duel.h"
-
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int Ov002_CountFieldCardsIncludingBattle(int player);
+#include "../game/ov002_field_counts.h"
 
 typedef struct {
     unsigned short h0;
@@ -17,7 +16,7 @@ int Ov002_CanActivateElementalHeroBubbleman(Arg *p) {
     unsigned int side = p->side;
     if (gOv002_Duel.players[side & 1].deckCount < 2) return 0;
     if (gOv002_Duel.phase != 0) {
-        if (Ov002_CountActiveCardsOf(1 - side, 0x178b, -1) != 0) return 0;
+        if (Ov002_CountActiveCardsOf(1 - side, PROTECTOR_OF_THE_SANCTUARY, -1) != 0) return 0;
     }
     {
         unsigned int s2 = p->side;

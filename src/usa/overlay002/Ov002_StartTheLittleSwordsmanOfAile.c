@@ -1,7 +1,8 @@
 #include "../game/ov002_effect.h"
+#include "../game/ov002_request.h"
 
+/* Pack the player in the low byte and the slot in the high byte. */
 typedef unsigned short u16;
-extern void Ov002_RequestTributeChoice(int player, unsigned short excludedLocation, int options);
 int Ov002_StartTheLittleSwordsmanOfAile(Ov002Effect *self) {
     unsigned char lo = self->player;
     unsigned char hi = self->slot;

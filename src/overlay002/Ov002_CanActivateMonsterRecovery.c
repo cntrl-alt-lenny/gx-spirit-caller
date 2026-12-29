@@ -1,7 +1,5 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_CountMonsters(int player);
-extern void *Ov002_GetCardWord(int player, int area, int index);
+#include "game/ov002_field_counts.h"
 
 /* The player needs a monster, and every other card in hand must be the player's own. */
 int Ov002_CanActivateMonsterRecovery(Ov002Effect *effect) {

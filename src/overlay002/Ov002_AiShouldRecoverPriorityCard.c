@@ -1,7 +1,5 @@
 #include "game/ov002_ai.h"
-
-extern int Ov002_AiShouldKeepCard(int player, int priority, int id);
-extern int Ov002_AiIsPriorityCard(int id, int excludeConditional);
+#include "game/ov002_ai_targets.h"
 
 int Ov002_AiShouldRecoverPriorityCard(Ov002Effect *effect) {
     int i;

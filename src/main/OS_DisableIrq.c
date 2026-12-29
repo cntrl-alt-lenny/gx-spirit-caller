@@ -1,4 +1,6 @@
 /* Return the previous interrupt mask so the caller can restore it. */
+#include <nitro/os_irq.h>
+
 asm int OS_DisableIrq(void) {
     nofralloc
     mrs     r0, cpsr

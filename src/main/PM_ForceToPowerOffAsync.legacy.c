@@ -5,11 +5,6 @@
 #define LCD_WAIT_CYCLES 0x996a00
 #define UTILITY_POWER_OFF 0xe
 
-extern int PM_GetLCDPower(void);
-extern int PM_GetBackLight(int *p8, int *p4);
-extern int Pm_SetBacklight(int screen, int state);
-extern int PM_SendUtilityCommandAsync(unsigned int code, PowerCallback callback, int *out);
-
 /* Asks for the console to be switched off. If the screens are off, they are switched on first,
  * after a try at turning their lights off. Returns 0 when the request was sent. */
 int PM_ForceToPowerOffAsync(PowerCallback callback, int *out) {

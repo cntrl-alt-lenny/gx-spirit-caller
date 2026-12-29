@@ -1,6 +1,5 @@
 #include "game/ov002_summon.h"
-
-extern int Ov002_CountActiveCards(int id);
+#include "game/ov002_field_counts.h"
 
 void Ov002_PrepareSummonChoice(int player, int copy, int choice, int options) {
     SUMMON.player = player;

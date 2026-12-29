@@ -1,3 +1,5 @@
+#include "../game/sound_playback.h"
+
 typedef struct SoundChannelFade {
     short f0;
     short f2;

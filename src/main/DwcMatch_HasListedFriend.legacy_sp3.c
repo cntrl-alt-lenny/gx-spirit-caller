@@ -1,6 +1,5 @@
+#include "game/dwc_friends.h"
 #include "game/dwc_match.h"
-
-extern int DwcFriends_GetFriendProfileId(int index);
 
 int DwcMatch_HasListedFriend(int profileId) {
     int i;

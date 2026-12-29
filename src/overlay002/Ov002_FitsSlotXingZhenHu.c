@@ -1,7 +1,5 @@
 #include "game/ov002_effect_steps.h"
 
-extern int Ov002_IsTrapMonster(int player, int slot);
-
 /* A face-down Spell or Trap, also a Trap in a monster slot. */
 int Ov002_FitsSlotXingZhenHu(Ov002Effect *effect, int player, int slot) {
     if (slot < MONSTER_SLOTS) {

@@ -1,3 +1,5 @@
+#include "game/gs_encoding.h"
+
 unsigned char GsCipher_DecryptByte(unsigned char *s, unsigned char input) {
     unsigned char old_i;
     unsigned char temp;

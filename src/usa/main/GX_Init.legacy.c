@@ -1,10 +1,10 @@
+#include "../game/display_load.h"
+#include "../game/dma.h"
 #include <nitro/mi.h>
 #include <nitro/os_lock.h>
 
 typedef unsigned short u16;
-extern void GX_InitGXState(void);
 extern void OS_HaltForever(void);
-extern void MI_DmaFill32(unsigned int dmaNo, void *src, unsigned int value, unsigned int size);
 extern u16 gGxVramLockId;
 extern int gGxDmaChannel;
 

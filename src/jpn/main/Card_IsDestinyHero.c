@@ -1,10 +1,11 @@
+#include "../game/card_tests.h"
 #include "game/card_ids.h"
 
 int Card_IsDestinyHero(int id) {
     switch (id) {
     case 6658:
-    case 6659:
-    case 6660:
+    case DESTINY_HERO_CAPTAIN_TENACIOUS:
+    case DESTINY_HERO_DIAMOND_DUDE:
     case DESTINY_HERO_DREADMASTER:
     case 6752:
     case DESTINY_HERO_DASHER:

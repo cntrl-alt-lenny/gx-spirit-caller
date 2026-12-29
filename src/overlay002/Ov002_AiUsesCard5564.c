@@ -1,8 +1,8 @@
 #include "game/ov002_ai.h"
+#include "game/card_text.h"
+#include "game/ov002_card_search.h"
 
-extern int Card_IsMonster(int id);
 extern int Card_IsSpecialSummonOnly(int card);
-extern int Ov002_GetHandCardLevel(int side, int copy);
 
 int Ov002_AiUsesCard5564(Ov002Effect *effect) {
     unsigned i;

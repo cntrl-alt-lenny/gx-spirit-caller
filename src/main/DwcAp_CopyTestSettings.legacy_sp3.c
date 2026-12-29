@@ -1,7 +1,6 @@
+#include "game/dwc_ap.h"
 #include <nitro/mi.h>
 #include "game/dwc_session.h"
-
-extern void *DwcAp_GetWorkBlock(int sel);
 
 /* Copies a settings page, up to DwcSettingsPage.owner, into the search work. */
 void DwcAp_CopyTestSettings(int index, void *page) {

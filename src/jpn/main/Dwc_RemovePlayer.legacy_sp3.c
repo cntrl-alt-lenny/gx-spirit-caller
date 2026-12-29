@@ -1,5 +1,5 @@
-extern int DwcMatch_GetPlayerList(unsigned char **playerIds);
-extern int DwcMatch_RemovePeerAt(int index, int count);
+#include "../game/dwc_connections.h"
+#include "../game/dwc_peers.h"
 
 int Dwc_RemovePlayer(int code) {
     unsigned char *data;

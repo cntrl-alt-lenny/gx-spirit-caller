@@ -1,19 +1,17 @@
+#include "game/base_ten.h"
+#include "game/cps_numbers.h"
 #include <nitro/cps_big.h>
 #include <nitro/mi.h>
 #include <runtime/string.h>
 
-extern int count_digits(unsigned short *digits, int n);
 extern void MI_CpuCopyBytes(void *src, void *dst, int n);
 /* The three leading-limb helpers return both r0 and r1 to this caller. */
 extern unsigned long long get48bits_1(unsigned short *digit);
 /* This call uses both return registers. A 32-bit return clears the high word. */
 extern unsigned long long get48bits_2(volatile unsigned short *p);
-extern unsigned long long get48bits_3(unsigned short *last);
+extern unsigned long long get48bits_3(const unsigned short *last);
 extern unsigned long long get64bits(unsigned short *p);
 extern unsigned long long _ll_udiv(unsigned long long a, unsigned long long b);
-extern void CPSi_big_mult_small(unsigned short *out, unsigned short *in, unsigned int multiplier,
-    int capacity);
-extern int CPSi_big_compare(unsigned short *left, unsigned short *right, int n);
 
 void CPSi_big_div(unsigned short *quot, unsigned short *num, unsigned short *den,
     unsigned short *rem, int n, unsigned short *buf) {

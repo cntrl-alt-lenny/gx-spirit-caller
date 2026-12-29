@@ -1,8 +1,6 @@
 #include <nitro/mi.h>
 #include "game/save_io.h"
 
-extern void Tutorial_ListShown(u32 *shown, u32 *read);
-
 int Tutorial_UpdateShown(void) {
     u32 shown[8];
     u32 read[8];

@@ -1,9 +1,8 @@
 #include "../game/ov002_chain.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_request.h"
 
 extern int IsValue12D3Or147E(int card);
-extern void Ov002_DisableSlotCopyAndShowNegation(int player, int area, int copy);
-extern int Ov002_DestroyNegatedSlot(Ov002Effect *effect, int player, int slot);
-extern void Ov002_RequestVanitysCallNegation(int player, int linkCount);
 
 int Ov002_ResolveVanitysCall(Ov002Effect *effect) {
     int i = EFFECTS.current - 1;

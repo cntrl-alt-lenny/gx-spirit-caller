@@ -2,12 +2,12 @@ struct Ov002BoardView;
 #include "game/background_load.h"
 #include "game/ov002_status.h"
 #include <nitro/os_format.h>
+#include "game/ov002_view.h"
+#include "game/scene2d.h"
 
 enum { SUB_SPRITES = 9 };           /* LAYER_DB_OBJ of scene2d.h */
 
 extern char gOv002_OpponentWaitIconPath[];
-extern void *File_Load(const char *path, int alignment, int group);
-extern void Memory_Free(void *block);
 
 void Ov002_LoadOpponentWaitIcon(struct Ov002BoardView *unusedBoard) {
     char path[32];

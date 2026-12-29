@@ -10,8 +10,8 @@ extern "C" {
 #endif
 
 /* Our definitions compare unsigned bytes, and most callers pass them. */
-int strcmp(const unsigned char *a, const unsigned char *b);
-int strncmp(const unsigned char *a, const unsigned char *b, unsigned int size);
+int strcmp(const unsigned char *left, const unsigned char *right);
+int strncmp(const unsigned char *left, const unsigned char *right, unsigned int count);
 unsigned char *strstr(unsigned char *text, const unsigned char *part);
 
 #ifdef __cplusplus

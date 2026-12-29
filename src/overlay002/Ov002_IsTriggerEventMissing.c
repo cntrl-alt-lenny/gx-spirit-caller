@@ -1,12 +1,11 @@
-#include "game/ov002_effect.h"
+#include "game/ov002_chain_state.h"
+#include "game/ov002_events.h"
 
 typedef unsigned short u16;
 typedef unsigned int u32;
-struct State { char pad[0x5d4]; u32 count; u32 unused; unsigned char kinds[32]; u32 values[32]; };
-extern struct State gOv002_Chain;
 int Ov002_IsTriggerEventMissing(Ov002Effect *self) {
     u32 i;
-    struct State *cursor;
+    Ov002Chain *cursor;
     u32 kind = self->event;
     u32 value;
     u32 count;
@@ -17,18 +16,16 @@ int Ov002_IsTriggerEventMissing(Ov002Effect *self) {
     default: return 0;
     }
     cursor = &gOv002_Chain;
-    count = cursor->count;
-    for(i=0; i<count; i++, cursor=(struct State *)((char *)cursor+1)) {
-        if(kind == cursor->kinds[0]) {
-            switch(cursor->kinds[0]) {
+    count = cursor->eventCount;
+    for(i=0; i<count; i++, cursor=(Ov002Chain *)((char *)cursor+1)) {
+        if(kind == cursor->events[0]) {
+            switch(cursor->events[0]) {
             case 6: case 7: case 8: case 11: case 12: case 22: case 25: case 26: case 27: case 28: case 29: case 30:
-                if(value == (gOv002_Chain.values[i] & 0x1ff)) return 0;
+                if(value == (gOv002_Chain.details[i] & 0x1ff)) return 0;
                 break;
             }
         }
     }
     return 1;
 }
-
-
 

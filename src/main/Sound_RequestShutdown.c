@@ -1,6 +1,6 @@
+#include "game/sound_load.h"
+#include "game/sound_playback.h"
 #include "game/sound_state.h"
-
-extern int Sound_IsOtherEntryActive(SoundEntry *self);
 
 /* Shuts down at once if asked to or if nothing plays, else after a fade. */
 void Sound_RequestShutdown(int a) {

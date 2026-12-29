@@ -1,14 +1,14 @@
-#include <nitro/fs.h>
+#include "../game/sound_load.h"
+#include "../game/fs_file.h"
 #include <nitro/mi.h>
 #include <nnsys/fnd.h>
 #include "../game/sound.h"
 
-extern SoundReadSlot gSoundReadSlots[];
 
 /* Sets up loading: the block list, the read slots and the requests. Without either path it sets
  * direct mode; vowPath is only tested. */
 int Sound_InitLoadState(const char *path, const char *vowPath) {
-    int file[18];
+    FsFile file;
     SoundReadSlot *slot = gSoundReadSlots;
     SoundLoadRequest *request = gSoundLoadRequests;
     int i;
@@ -29,14 +29,14 @@ int Sound_InitLoadState(const char *path, const char *vowPath) {
     } else {
         gSoundLoadState.isDirect = 0;
         if (path != 0) {
-            FS_InitFile(file);
-            FS_OpenFile(file, path);
+            FS_InitFile(&file);
+            FS_OpenFile(&file, path);
             for (i = SOUND_READ_SLOT_COUNT; i > 0; i--, slot++) {
-                slot->romBase = file[9];    /* where the file starts on the card */
+                slot->romBase = file.open.file.top;    /* where the file starts on the card */
                 slot->owner = 0;
             }
-            gSoundLoadState.romBase = file[9];
-            FS_CloseFile(file);
+            gSoundLoadState.romBase = file.open.file.top;
+            FS_CloseFile(&file);
         }
     }
     for (i = 0; i < SOUND_LOAD_REQUEST_COUNT; i++, request++) {

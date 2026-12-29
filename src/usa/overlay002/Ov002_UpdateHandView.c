@@ -1,8 +1,5 @@
 #include "../game/ov002_board.h"
 
-extern void Ov002_UpdateBoardCard(Ov002BoardCard *card);
-extern void Ov002_RefreshHandView(Ov002HandView *hand, int index, int clearRevealed);
-
 void Ov002_UpdateHandView(Ov002HandView *hand) {
     int i;
     Ov002BoardCard *entry;

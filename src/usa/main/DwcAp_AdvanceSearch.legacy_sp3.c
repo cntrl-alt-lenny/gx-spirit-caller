@@ -1,9 +1,6 @@
+#include "../game/dwc_ap_scan.h"
 #include "../game/dwc_session.h"
 
-extern int DwcAp_BuildScanList(int a0);
-extern int DwcAp_PrepareScanListOrRetry(DwcApWork *g);
-extern int DwcAp_StartSearchRound(DwcApWork *work);
-extern void DwcAp_StartSearchForState(int mode);
 int DwcAp_AdvanceSearch(DwcApWork *g, int state) {
     switch (state) {
     case 3:

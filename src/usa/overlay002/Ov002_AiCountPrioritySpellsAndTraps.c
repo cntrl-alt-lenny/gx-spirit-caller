@@ -1,8 +1,7 @@
 #include "../game/ov002_ai.h"
 #include "../game/ov002_effects.h"
-
-extern int Ov002_IsTrapMonster(int player, int slot);
-extern int Ov002_AiIsPriorityCard(int id, int excludeConditional);
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_slot_stats.h"
 
 /* Count the priority cards in the back row and among trap monsters. A face-down card counts
  * only while flag 8 of its slot is set. */

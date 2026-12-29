@@ -1,8 +1,7 @@
+#include "../game/sound_files.h"
 #include <nnsys/fnd.h>
 #include <nnsys/snd_arc.h>
 #include "../game/sound.h"
-
-extern unsigned int NNS_SndArcGetFileSize(unsigned int file);
 
 /* The block of a whole archive file, with one more reference, added to the request at the
  * cursors. A new one is queued, or read at once with SOUND_LOAD_NOW. In direct mode returns the

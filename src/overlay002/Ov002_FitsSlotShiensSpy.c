@@ -1,7 +1,5 @@
 #include "game/ov002_effect_steps.h"
 
-extern int Ov002_CanChangeControl(int player, int slot, int cardId);
-
 /* One of the player's monsters whose control can change. It must be face up when it is chosen,
  * but not when the target is checked again. */
 int Ov002_FitsSlotShiensSpy(Ov002Effect *effect, int player, int slot) {

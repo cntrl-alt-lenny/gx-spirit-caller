@@ -1,6 +1,5 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_CountFaceUpCards(int cardId);
+#include "../game/ov002_field_counts.h"
 
 int Ov002_CanActivatePrimalSeed(Ov002Effect *effect) {
     if (DUEL.players[effect->player & 1].removedCount < 2) {

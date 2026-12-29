@@ -4,8 +4,6 @@
 #include <nitro/fs_inner.h>
 #include "game/file_system.h"
 
-extern int FSi_ExecuteSyncCommand(FsFile *self);
-
 int FSi_SendCommand(FsFile *self, int type) {
     FSArchive *ctx = self->archive;
     int mask = 1 << type;

@@ -1,3 +1,5 @@
+#include "../game/datagrams.h"
+#include <runtime/stdio.h>
 #include "../game/character_tables.h"
 
 #include "../game/network_text.h"
@@ -5,17 +7,7 @@
 #include <runtime/string.h>
 #include <runtime/string_size.h>
 
-typedef struct HostEntry {
-    char *name;
-    char **aliases;
-    unsigned short addrtype;
-    unsigned short length;
-    unsigned int **addr_list;
-} HostEntry;
-extern int Gs_ParseIpv4Address(char *text);
-extern HostEntry *SOC_GetHostByName(char *name);
-extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
-extern int atol(const char *text);
+#include "../game/host_entry.h"
 extern char gGt2UtilityFileName[];
 
 int Gt2_ParseEndpoint(char *name, int *addr_out, unsigned short *port_out) {
@@ -62,7 +54,7 @@ int Gt2_ParseEndpoint(char *name, int *addr_out, unsigned short *port_out) {
             if (addr == -1) {
                 host = SOC_GetHostByName(name);
                 if (!host) return 0;
-                addr = **host->addr_list;
+                addr = **host->addresses;
             }
         }
     }

@@ -1,8 +1,8 @@
-/* GsData_GetReplyField: null-or-default. Calls GsData_FindReplyField(s, name); if it
- * returns null, returns gGsData_EmptyString instead. sp3.
- */
+/* A missing field yields an empty string. */
 
-extern char *GsData_FindReplyField(char *s, char *name);
+#include "../game/datagrams.h"
+#include "../game/gs_data.h"
+
 extern char gGsData_EmptyString[];
 
 char *GsData_GetReplyField(char *s, char *name) {

@@ -1,4 +1,5 @@
 #include "game/ov002_chain.h"
+#include "game/ov002_slot_effects.h"
 
 int Ov002_HasPlayerStartedEffect(u16 id) {
     Ov002Effect effect = {0};

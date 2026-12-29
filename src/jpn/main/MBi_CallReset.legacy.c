@@ -1,15 +1,13 @@
-#include "../game/wireless_library.h"
-
-extern unsigned char *gMbCommWork;
+#include "../game/download_play.h"
 
 extern void Mb_ReportWirelessError(unsigned short, int);
 
 int MBi_CallReset(void) {
-    int r = WM_Reset(*(WmCallback *)(gMbCommWork + 0x508));
+    int result = WM_Reset(gMbCommWork->wirelessCallback);
 
-    Mb_ReportWirelessError(1, r);
-    if (r == WM_ERRCODE_OPERATING) {
-        r = WM_ERRCODE_SUCCESS;
+    Mb_ReportWirelessError(1, result);
+    if (result == WM_ERRCODE_OPERATING) {
+        result = WM_ERRCODE_SUCCESS;
     }
-    return r;
+    return result;
 }

@@ -1,30 +1,17 @@
+#include "game/cps_receive.h"
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 
-extern volatile unsigned int gCpsReceiveWriteOffset;
-extern volatile unsigned int gCpsReceiveReadOffset;
-extern void *volatile gCpsReceiveWaitThread;
-extern unsigned char *gCPS_ReceiveBuffer;
-extern volatile unsigned int gCpsReceiveBufferSize;
+#include <nitro/os_thread.h>
 
-typedef struct {
-    char pad[0xa4];
-    int *f_a4;
-} child_a4_t;
-
-typedef struct {
-    char pad[4];
-    child_a4_t *ptr_4;
-} data_021a63d0_t;
-
-extern data_021a63d0_t gOsThreadInfo;
+extern OSThreadInfo gOsThreadInfo;
 
 void *receive_packet(int *out) {
     int state = OS_DisableIrq();
     unsigned short size;
     unsigned char *buffer;
     while (gCpsReceiveReadOffset == gCpsReceiveWriteOffset) {
-        gCpsReceiveWaitThread = gOsThreadInfo.ptr_4;
+        gCpsReceiveWaitThread = gOsThreadInfo.current;
         OS_SleepThread(0);
         gCpsReceiveWaitThread = 0;
     }

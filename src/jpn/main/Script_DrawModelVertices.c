@@ -1,3 +1,5 @@
+#include "../game/display_load.h"
+#include "../game/script_views.h"
 #include "../game/script_player.h"
 #include "../game/script_objects.h"
 #include "../game/angle_tables.h"
@@ -8,27 +10,16 @@ typedef struct MtxFx33 {
     fx32 m[9];
 } MtxFx33;
 
-typedef struct {
-    unsigned short x, y, z;
-} Vertex;
-
-typedef struct {
-    short u, v;
-} UV;
-
-extern int Script_GetBillboardMatrix(Matrix43 *dst);
 extern void MTX_RotX33_(MtxFx33 *p, int b, int a);
 extern void MTX_RotY33_(MtxFx33 *p, int b, int a);
 extern void MTX_RotZ33_(MtxFx33 *p, int b, int a);
-extern void G3_MultMtx33(const void *matrix);
-extern void G3_MultMtx43(const void *matrix);
 
 int Script_DrawModelVertices(ScriptModel *model) {
     MtxFx33 rot;
     Matrix43 world;
-    const Vertex *v = (const Vertex *)model->mesh.vertices;
+    const ScriptVertex *v = model->mesh.vertices;
 
-    const UV *uv = (const UV *)model->mesh.texCoords;
+    const ScriptUV *uv = model->mesh.texCoords;
     int polygonId = 0;
     DrawState *state = (DrawState *)gScriptModelPool;
     int a, i, j, k, n;
@@ -117,7 +108,9 @@ int Script_DrawModelVertices(ScriptModel *model) {
         for (i = 0; i < model->mesh.count; i++) {
             for (j = 0; j < 3; j++) {
                 int n = j + i * 3;
-                unsigned int x = v[n].x, y = v[n].y, z = v[n].z;
+                unsigned int x = (unsigned short)v[n].x;
+                unsigned int y = (unsigned short)v[n].y;
+                unsigned int z = (unsigned short)v[n].z;
 
                 *(volatile int *)0x0400048c = x | (y << 16);
                 *(volatile int *)0x0400048c = z;
@@ -139,7 +132,9 @@ int Script_DrawModelVertices(ScriptModel *model) {
                             16);
                     }
                     {
-                        unsigned int x = v[n].x, y = v[n].y, z = v[n].z;
+                        unsigned int x = (unsigned short)v[n].x;
+                        unsigned int y = (unsigned short)v[n].y;
+                        unsigned int z = (unsigned short)v[n].z;
 
                         *(volatile int *)0x0400048c = x | (y << 16);
                         *(volatile int *)0x0400048c = z;

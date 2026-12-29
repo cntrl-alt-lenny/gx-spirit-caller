@@ -1,3 +1,4 @@
+#include "game/secure_session.h"
 #include "game/cps.h"
 
 #include <runtime/string_compare.h>

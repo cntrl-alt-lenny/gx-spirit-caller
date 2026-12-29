@@ -1,9 +1,6 @@
 #include "game/ov002_effect.h"
-
-extern int Ov002_CountSpellsAndTraps(int a);
-extern int Ov002_CountFaceUpCardsOf(int player, int id);
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect,
-        Ov002Effect *unusedContext);
+#include "game/ov002_activation_summon.h"
+#include "game/ov002_field_counts.h"
 
 int Ov002_CanActivateTreebornFrog(Ov002Effect *effect, Ov002Effect *previous) {
     if (Ov002_CountSpellsAndTraps(effect->player) != 0) {

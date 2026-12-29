@@ -1,16 +1,18 @@
+#include "game/dwc_connections.h"
+#include "game/irq_control.h"
+#include "game/ov004_wifi_scene.h"
+#include "game/scene.h"
+#include "game/sound_playback.h"
 #include "game/card_files.h"
 #include "game/ov004_core.h"
 
+/*
+ * Interrupts_DisableAll  turns all interrupts off
+ * VBlank_StartInterrupt  enable the vertical blank interrupt
+ */
+
 extern CardFiles gOv004_CardDataWork;
 extern char gOv004_FontMemory[FONT_MEMORY_SIZE];
-/* The two turn main's sound off and on again. */
-extern void Sound_Stop(void);
-extern void Sound_Start(void);
-extern int Interrupts_DisableAll(void);                 /* turns all interrupts off */
-extern void VBlank_StartInterrupt(void);                /* and on, with the game's vertical blank */
-extern void Dwc_CloseConnection(void);
-extern void Dwc_SelectAuthServer(int sel);
-extern int Ov004_RunSettingsProgram(int heap, int language, int options);
 #define PROGRAM_HEAP_SIZE 0x40000
 
 /* The program's own numbers for languages and options (ov004_setup_ui.h). */

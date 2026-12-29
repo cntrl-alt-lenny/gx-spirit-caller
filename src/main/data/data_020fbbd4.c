@@ -4,7 +4,7 @@ extern u32 gRecipeListAnimatedSpriteWait[];
 extern int gRecipeListAnimatedSpriteReturn;
 extern u32 gRecipeListAnimatedSpritePlayback[];
 extern u32 gRecipeListAnimatedSpriteOrder[];
-extern unsigned char gRecipeListAnimatedSpritePosition[];
+#include "game/script_fragments.h"
 extern u32 gRecipeListAnimatedSpritePaletteTransition[];
 
 u32 data_020fbbd4[29] = {

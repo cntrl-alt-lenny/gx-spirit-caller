@@ -6,7 +6,7 @@
 /* Starts the driver in newly allocated memory. Returns 0, or -1 when that fails. */
 int Ov004_StartAossDriver(void *(*alloc)(int size), void (*release)(void *p)) {
     int running = 1;
-    u32 message;
+    void *message;
     int irq;
 
     OS_InitMessageQueue(&gOv004_AossMessageQueue, gOv004_AossMessages, 4);
@@ -27,7 +27,7 @@ int Ov004_StartAossDriver(void *(*alloc)(int size), void (*release)(void *p)) {
     }
     while (running) {
         OS_ReceiveMessage(&gOv004_AossMessageQueue, &message, 1);
-        switch (message) {
+        switch ((u32)message) {
         case 4:
         case 5:
             break;

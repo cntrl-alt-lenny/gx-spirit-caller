@@ -6,7 +6,6 @@
 #include "game/ov002_battle.h"
 
 extern char gOv002_CardList[];
-extern void Ov002_ClearDuelBytes(void *dst, int size);
 
 void Ov002_ResetDuelState(void) {
     Ov002_ClearDuelBytes(&DUEL.players[0], sizeof(DUEL));

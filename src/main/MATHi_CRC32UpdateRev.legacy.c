@@ -1,3 +1,5 @@
+#include "game/digest_tables.h"
+
 void MATHi_CRC32UpdateRev(unsigned int *table, unsigned int *crcPtr, const void *buffer,
     unsigned int len) {
     const unsigned char *data = buffer;

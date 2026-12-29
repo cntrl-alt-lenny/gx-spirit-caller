@@ -1,3 +1,6 @@
+#include "game/file_io.h"
+#include "game/heap_ops.h"
+#include "game/system_start.h"
 #include "game/language_paths.h"
 
 /* Loader of overlays and files. Its state is defined here, because the original loads the address
@@ -21,21 +24,14 @@ typedef FsFile File;
 #define UNPACKED_SIZE(header) ((unsigned)(header) >> 8)
 
 extern char gLzPathMarker[];            /* ".LZ", in the name of a compressed file */
-extern void *NNS_FndCreateExpHeapEx(void *address, unsigned int len, unsigned short flags);
-extern void *OS_AllocFromArenaLo(unsigned int idx, unsigned int size,
-        unsigned int alignment);
-extern unsigned int OS_GetArenaLo(unsigned int idx);
-extern unsigned int OS_GetArenaHi(unsigned int idx);
 extern int FS_TryLoadTable(void *buffer, int size);
 extern int FS_UnloadOverlay(int target, int id);
 extern int FS_SetDefaultDMA(int newval);
-extern int File_Read(struct FsFile *file, void *dst, int length);
 extern int Overlay_LoadAndStart(int id);
 struct FndHeapHead;
 extern unsigned Heap_GetLargestAlignedSpace(struct FndHeapHead *heap, int alignment); /* largest
                                                                                   * free block */
 extern int Compression_UnpackLzChunk(Unpacker *unpacker, void *src, int length);
-extern void Compression_InitLzUnpacker(Unpacker *unpacker, void *dst, int *header);
 extern void DC_StoreAll(void);
 extern void func_020067f8(void);
 int String_GetLength(const char *s);

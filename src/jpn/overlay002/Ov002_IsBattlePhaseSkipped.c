@@ -1,8 +1,7 @@
 #include "../game/ov002_turn.h"
 #include "../game/ov002_chain.h"
-
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_SlotHasCurrentTurnEffect(int player, int slot, int effectId);
+#include "../game/ov002_attack.h"
+#include "../game/ov002_slot_effects.h"
 
 int Ov002_IsBattlePhaseSkipped(int player) {
     if (Ov002_SlotHasEffect(player, PLAYER_EFFECTS, FROZEN_SOUL) != 0) {

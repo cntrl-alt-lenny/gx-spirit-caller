@@ -1,10 +1,8 @@
 #include "game/ov002_turn.h"
 #include "game/ov002_effects.h"
 #include "game/card_ids.h"
-
-extern void Ov002_QueueSetSlotCounter(int player, int slot, int value);
-extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern void Ov002_QueueGainLifePoints(int side, int amount);
+#include "game/ov002_events.h"
+#include "game/ov002_queue.h"
 
 int Ov002_ApplySolemnWishes(void) {
     int changed = 0;

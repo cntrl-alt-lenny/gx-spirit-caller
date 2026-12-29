@@ -1,3 +1,4 @@
+#include "game/gs_sockets.h"
 #include <game/sockets.h>
 
 /* Returns a new stream socket when sel is 1, otherwise a datagram socket. */

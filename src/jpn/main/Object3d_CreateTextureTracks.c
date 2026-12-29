@@ -5,50 +5,53 @@
 typedef struct TextureTrackFile {
     char pad[0x18];
     int count;
-    int offset;
+    int trackOffset;
 } TextureTrackFile;
 
 typedef struct {
-    int kind;
-    unsigned short a, b;
-    int x, y, z, pad;
-} Record;
+    int active;
+    unsigned short keyCount, frameCount;
+    int textureOffset, paletteOffset, frameOffset, unk14;
+} FileTrack;
 
 TextureTracks *Object3d_CreateTextureTracks(TextureTrackFile *base) {
-    TextureTracks *out;
+    TextureTracks *animation;
     int count;
-    int i;
-    Record *src;
+    int trackIndex;
+    FileTrack *src;
 
-    out = Memory_AllocForGroup(8, 4, 0);
-    if (out) {
-        Fill32(0, out, 8);
+    animation = Memory_AllocForGroup(sizeof(*animation), 4, 0);
+    if (animation) {
+        Fill32(0, animation, sizeof(*animation));
         count = base->count;
-        out->count = count;
-        out->tracks = Memory_AllocForGroup((count * 4), 4, 0);
-        if (!out->tracks) {
-            goto failure;
+        animation->count = count;
+        animation->tracks = Memory_AllocForGroup(count * sizeof(*animation->tracks), 4, 0);
+        if (!animation->tracks) {
+            goto allocationFailed;
         }
-        for (i = 0; i < count; i++) {
-            out->tracks[i] = Memory_AllocForGroup(0x14, 4, 0);
-            if (!out->tracks[i]) {
-                goto failure;
+        for (trackIndex = 0; trackIndex < count; trackIndex++) {
+            animation->tracks[trackIndex] = Memory_AllocForGroup(sizeof(TextureTrack), 4, 0);
+            if (!animation->tracks[trackIndex]) {
+                goto allocationFailed;
             }
-            Fill32(0, out->tracks[i], 0x14);
+            Fill32(0, animation->tracks[trackIndex], sizeof(TextureTrack));
         }
-        src = (Record *)((char *)base + base->offset);
-        for (i = 0; i < count; i++, src++) {
-            out->tracks[i]->active = src->kind;
-            if (src->kind) {
-                out->tracks[i]->keyCount = src->a;
-                out->tracks[i]->frameCount = src->b;
-                out->tracks[i]->textures = (void *)(src->x + (unsigned int)base);
-                out->tracks[i]->palettes = (void *)(src->y + (unsigned int)base);
-                out->tracks[i]->frames = (void *)(src->z + (unsigned int)base);
+        src = (FileTrack *)((char *)base + base->trackOffset);
+        for (trackIndex = 0; trackIndex < count; trackIndex++, src++) {
+            animation->tracks[trackIndex]->active = src->active;
+            if (src->active) {
+                animation->tracks[trackIndex]->keyCount = src->keyCount;
+                animation->tracks[trackIndex]->frameCount = src->frameCount;
+                animation->tracks[trackIndex]->textures =
+                        (void *)(src->textureOffset + (unsigned int)base);
+                animation->tracks[trackIndex]->palettes =
+                        (void *)(src->paletteOffset + (unsigned int)base);
+                animation->tracks[trackIndex]->frames =
+                        (void *)(src->frameOffset + (unsigned int)base);
             }
         }
     }
-    return out;
-failure:
+    return animation;
+allocationFailed:
     return 0;
 }

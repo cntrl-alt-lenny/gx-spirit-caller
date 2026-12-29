@@ -1,3 +1,5 @@
+#include "game/network_packets.h"
+#include "game/secure_session.h"
 #include <nitro/mi.h>
 #include <nitro/os_sync.h>
 
@@ -5,9 +7,7 @@
 #include "game/dns_servers.h"
 
 extern int gCpsNetworkState;
-extern u32 gSubnetMask, gDhcpServerAddress, gGatewayIpAddress;
 extern CpsReassembly gIpFragments[CPS_REASSEMBLY_COUNT];
-extern void CPSi_SslCleanup(void);
 
 void reset_network_vars(int networkState) {
     int hadAddress = gOwnIpAddress != 0;

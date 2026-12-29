@@ -1,10 +1,7 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_CountInGraveByType(int player, int type);
-extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource,
-        u16 kindAndParameter,
-        u16 value);
-extern int Ov002_TrySummonSingleGraveTarget(Ov002Effect *effect);
+#include "game/ov002_card_search.h"
+#include "game/ov002_effects.h"
+#include "game/ov002_summon.h"
 
 /* After the summon, each monster of types 11, 13 and 16 in the player's grave adds 200 to a value
  * that the other player's face-up monsters keep. */

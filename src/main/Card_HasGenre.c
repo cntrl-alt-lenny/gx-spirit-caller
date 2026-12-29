@@ -1,3 +1,5 @@
+#include "game/card_properties.h"
+
 extern void Card_ReadGenres(int card, int *genres);
 
 int Card_HasGenre(int card, int genre) {

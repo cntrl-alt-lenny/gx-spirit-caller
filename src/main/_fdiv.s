@@ -1,12 +1,5 @@
-; _fdiv — whole-function-as-data emission (brief 578,
-; tools/emit_data_blob.py).
-;
-; Range: 0x020b2d2c..0x020b30e4 (952 bytes)
-; The ground-truth bytes at this address disassemble as plausible
-; ARM code but do not round-trip byte-identically through the normal
-; disassemble/reassemble .s path (batch_carve verify-fail, brief
-; 572) — emitted as raw .byte data instead of instructions so there
-; is no disassembler/assembler translation step left to mismatch.
+; Keep the original instruction bytes because reassembling the disassembly changes the
+; encoding.
 
         .text
         .global _fdiv

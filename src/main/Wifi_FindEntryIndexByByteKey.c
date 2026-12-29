@@ -6,13 +6,13 @@ int Wifi_FindEntryIndexByByteKey(FriendWatch *watch, int friendIndex) {
     FriendStatus *status = watch->status;
     signed char count = watch->count;
     signed char i = 0;
-    if (count <= 0) goto fail;
-    for (;;) {
-        if (friendIndex == status->friendIndex) return i;
+
+    while (i < count) {
+        if (friendIndex == status->friendIndex) {
+            return i;
+        }
         i++;
         status++;
-        if (!(count > i)) goto fail;
     }
-fail:
     return -1;
 }

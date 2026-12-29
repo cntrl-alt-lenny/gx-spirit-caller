@@ -1,13 +1,11 @@
 /* AllocFromTail_expheap: best-fit search of the free list at h + 0x24 for a block
  * able to hold size bytes ending on an align boundary; first fit when the
  * pool's flag bit 0 is clear, and an exact fit stops the search. */
+#include "../game/heap_ops.h"
 #include "../game/library_objects.h"
 
-extern void *Heap_AllocateFromBlock(FndExpHeapBody *heap, FndMBlock *block, unsigned int address,
-    unsigned int size, unsigned short flag);
-
-void *AllocFromTail_expheap(char *h, unsigned int size, unsigned int align) {
-    FndExpHeapBody *p = (FndExpHeapBody *)(h + 0x24);
+void *AllocFromTail_expheap(FndHeapHead *h, unsigned int size, unsigned int align) {
+    FndExpHeapBody *p = (FndExpHeapBody *)(h + 1);
     int first_fit = (unsigned short)(p->allocMode & 1) == 0;
     FndMBlock *best = 0;
     FndMBlock *n;

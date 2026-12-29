@@ -1,15 +1,10 @@
 #include "../game/ov002_battle.h"
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_CanActivateOnAttackOfFaceUpDefender(Ov002Effect *effect, Ov002Effect *context);
-extern u32 Ov002_Random(u32 upperBound);
-extern int Ov002_AskForCoinChoice(int text);
-extern void Ov002_RequestCoinToss(int player, int slot, int count, int prediction);
-extern int Ov002_TryChangePosition(Ov002Effect *effect, int player, int slot, int toggleFace,
-        int minFlipKind);
-extern int Ov002_GetSlotAttack(int player, int slot);
-extern int Ov002_GetSlotDefense(int player, int slot);
-extern int Ov002_DealEffectDamage(Ov002Effect *effect, int player, int amount);
+#include "../game/ov002_activation.h"
+#include "../game/ov002_costs.h"
+#include "../game/ov002_request.h"
+#include "../game/ov002_resolve.h"
+#include "../game/ov002_summon.h"
 
 /* A right call changes the position of the attacked monster. A wrong one deals the player
  * effect damage: the attacker's ATK less the DEF of the attacked monster, at least 0. */

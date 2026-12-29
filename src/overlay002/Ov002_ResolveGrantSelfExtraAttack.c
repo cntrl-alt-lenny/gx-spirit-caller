@@ -1,4 +1,5 @@
 #include "game/ov002_effect_steps.h"
+#include "game/ov002_resolve.h"
 
 int Ov002_ResolveGrantSelfExtraAttack(Ov002Effect *effect) {
     int player = effect->player;

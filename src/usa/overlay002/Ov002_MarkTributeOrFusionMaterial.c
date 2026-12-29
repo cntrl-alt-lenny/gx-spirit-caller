@@ -1,12 +1,11 @@
 #include "../game/background_load.h"
 #include "../game/ov002_duel.h"
 #include "../game/ov002_markers.h"
+#include "../game/ov002_list_actions.h"
+#include "../game/ov002_slot_stats.h"
+#include "../game/scene2d.h"
 
 extern char gOv002_FusionMaterialMarkPath[], gOv002_TributeMarkPath[];
-extern void *File_Load(const char *path, int alignment, int group);
-extern void Memory_Free(void *block);
-extern Ov002CardWord *Ov002_GetListCard(int index);
-extern int Ov002_GetCardCopyAt(int player, int area, int index);
 
 void Ov002_MarkTributeOrFusionMaterial(Ov002BoardMarkers *marks, int player, int area, int index,
         int fusion) {

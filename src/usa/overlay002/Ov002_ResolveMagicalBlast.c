@@ -1,7 +1,5 @@
 #include "../game/ov002_effect_steps.h"
-
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
-extern int Ov002_ResolveRecoverSelfFromGrave(Ov002Effect *effect, Ov002Effect *unusedPrevious);
+#include "../game/ov002_resolve_moves.h"
 
 /* Check and set the recovery marker only on the first step. */
 int Ov002_ResolveMagicalBlast(Ov002Effect *effect, Ov002Effect *previous) {

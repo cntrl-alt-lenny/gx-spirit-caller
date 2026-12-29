@@ -1,6 +1,2 @@
-/* gDwcAuthApInfoFormat (16 bytes, 4-aligned): OS_SPrintf-style format string. "%02d:0000000-00" (15
- * chars + NUL). Reader(s): No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
- * cross-checked over 0x020fe69c-0x020fe6ac. Not const: ground truth section is .data (delinks.txt);
- * matches this wave's canonical non-const char[] convention (gOv008_CardPicturePathFormat.c).
- */
+/* Format string used by DwcAuth_FormatDeviceFields. */
 char gDwcAuthApInfoFormat[16] = "%02d:0000000-00";

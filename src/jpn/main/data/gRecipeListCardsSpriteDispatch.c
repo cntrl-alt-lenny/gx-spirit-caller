@@ -3,7 +3,7 @@
 #include "../../game/script_commands.h"
 
 extern ScriptSpriteData gRecipeListSprites[];
-extern unsigned char gRecipeListCardsSpriteReturn1[];
+#include "../../game/script_fragments.h"
 
 enum { BRANCH_COUNT = 125 };
 

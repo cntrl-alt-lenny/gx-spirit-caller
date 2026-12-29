@@ -5,6 +5,7 @@
 
 #include "scene2d.h"
 #include "script_state.h"
+#include "game/script_mesh.h"
 #include "object3d.h"
 
 /* ScriptEntry.type; OBJECT_3D and OBJECT_BACKGROUND are in script_player.h. */
@@ -70,8 +71,8 @@ typedef struct ScriptLightSet {
 typedef struct {
     short primitive;                /* MESH_* */
     short count;                    /* of triangles or quads */
-    const u16 *vertices;            /* x, y, z for each corner */
-    const short *texCoords;         /* u, v for each corner */
+    const ScriptVertex *vertices;
+    const ScriptUV *texCoords;
     const char *texture;            /* file name */
     u8 format, sizeS, sizeT, textureFlags;  /* 0x10: as the texture registers take them */
     int textureAddress, paletteAddress;     /* 0x14: in video memory */
@@ -322,6 +323,7 @@ typedef struct ScriptLoadCancel {
 enum { CANCEL_ALL, CANCEL_TEXTURE, CANCEL_PALETTE, CANCEL_CALLBACK };
 
 extern Script *Script_GetCurrent(void);
+/* A null slot selects the current script. */
 extern int Script_ReplaceObjects(Script *script, u32 *commands);
 extern void *Script_GetSharedHandle(int index);
 extern int ScriptObject_RunCommand(ScriptObjectState *object);

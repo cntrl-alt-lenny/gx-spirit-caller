@@ -3,7 +3,6 @@
 
 extern char gDwcHttp_FreeLowRecvBufTag[]; /* "FREE http->lowrecvbuf" */
 extern char gDwcHttpFreeLowSendBufTag[]; /* "FREE http->lowsendbuf" */
-extern void DwcHttp_CleanupBuffer(DwcHttp *http, DwcHttpBuffer *buf);
 
 /* Frees everything the request allocated and clears the block, which stays the caller's. */
 void DwcHttp_CleanupRequest(DwcHttp *http) {

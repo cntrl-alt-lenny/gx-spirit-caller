@@ -1,3 +1,4 @@
+#include "../game/dwc_friends.h"
 #include "../game/dwc_session.h"
 
 int DwcFriends_SetCallbackPair(void (*unk54)(int, int, void *, int),

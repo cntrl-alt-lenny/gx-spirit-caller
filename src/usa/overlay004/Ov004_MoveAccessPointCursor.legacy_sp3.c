@@ -1,7 +1,6 @@
 #include "ov004_wifi.h"
 
 extern u8 gOv004_AccessPointCursor;
-extern u16 gOv004_AccessPointScroll;
 
 void Ov004_MoveAccessPointCursor(int direction) {
     int moved = 1;

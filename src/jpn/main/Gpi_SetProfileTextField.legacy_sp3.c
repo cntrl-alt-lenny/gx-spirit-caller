@@ -1,3 +1,4 @@
+#include "../game/buddy_profiles.h"
 #include "../game/character_tables.h"
 
 #include <runtime/stdio.h>

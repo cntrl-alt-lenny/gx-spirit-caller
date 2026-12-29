@@ -1,17 +1,12 @@
-typedef struct {
-    char                  _pad[0x5c];
-    volatile unsigned int seed_lo;
-    volatile unsigned int seed_hi;
-} rng_02038908_t;
-
-extern rng_02038908_t gSound;
+#include "../game/sound_playback.h"
+#include "../game/sound_state.h"
 
 unsigned int Sound_GetRandomValue(void) {
-    unsigned int t = (gSound.seed_hi << 31) | (gSound.seed_lo >> 1);
+    unsigned int value = (gSound.seedHigh << 31) | (gSound.seedLow >> 1);
 
-    gSound.seed_hi = gSound.seed_hi + (gSound.seed_hi + (gSound.seed_lo & 1));
-    t ^= gSound.seed_lo << 12;
-    t ^= t >> 20;
-    gSound.seed_lo = t;
-    return gSound.seed_lo;
+    gSound.seedHigh = gSound.seedHigh + (gSound.seedHigh + (gSound.seedLow & 1));
+    value ^= gSound.seedLow << 12;
+    value ^= value >> 20;
+    gSound.seedLow = value;
+    return gSound.seedLow;
 }

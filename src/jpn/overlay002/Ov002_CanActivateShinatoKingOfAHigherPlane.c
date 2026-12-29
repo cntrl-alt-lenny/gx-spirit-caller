@@ -1,4 +1,5 @@
 #include "../game/ov002_duel.h"
+#include "../game/card_text.h"
 
 struct S022068c4 {
     u16 f0;
@@ -18,8 +19,6 @@ struct S022068c4 {
     u32 kind : 4;
     u32 rest2 : 9;
 };
-
-extern int Card_IsMonster(int id);
 
 int Ov002_CanActivateShinatoKingOfAHigherPlane(struct S022068c4 *self) {
     if (self->type == 0x16) {

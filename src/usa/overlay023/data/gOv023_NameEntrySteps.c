@@ -1,7 +1,7 @@
+#include "../../game/ov005_core.h"
 #include "../../game/ov023_core.h"
 
 extern int Ov023_StartNameEntry(void);
-extern int Ov005_RunKeyboardScene(void);
 extern int Ov023_FinishNameEntry(void);
 
 NameEntrySteps gOv023_NameEntrySteps = {{

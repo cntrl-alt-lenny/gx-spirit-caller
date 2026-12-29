@@ -1,4 +1,5 @@
 #include "../game/ov002_ai.h"
+#include "../game/ov002_ai_targets.h"
 
 extern int Card_GetFlipKind(int id);
 

@@ -1,6 +1,5 @@
 #include "game/ov002_chain.h"
-
-extern u32 Ov002_MoveSlotsByEffect(Ov002Effect *arg, u32 mask, int kind, int flags);
+#include "game/ov002_leave_field.h"
 
 /* Asks to send the slots in the mask to the grave as the player's Tributes; a card can be removed
  * from play instead. An empty effect of that player stands for the source. */

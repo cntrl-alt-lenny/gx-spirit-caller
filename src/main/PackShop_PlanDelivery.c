@@ -1,7 +1,11 @@
+#include "game/runtime_state.h"
+#include "game/shop_stock.h"
 #include "game/scene2d.h"
 
-extern void Runtime_SetRandomSeed(u32 seed); /* seed the generator with the frame number */
-extern int rand(void); /* next random value, 0 to 32767 */
+/*
+ * Runtime_SetRandomSeed  seed the generator with the frame number
+ * rand  next random value, 0 to 32767
+ */
 
 void PackShop_PlanDelivery(void) {
     int i;

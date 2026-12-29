@@ -1,33 +1,38 @@
+#include "game/dwc_ap.h"
 #include <runtime/string_compare.h>
 
 #include "game/dwc_session.h"
 
-extern int DwcAp_GetUsbOrShapKind(DwcApFound *rec);
-int DwcAp_FindApType(DwcApFound *rec, DwcApWork *g) {
-    int r;
+int DwcAp_FindApType(DwcApFound *rec, DwcApWork *work) {
+    int kind;
     int i;
-    DwcApWork *cursor;
+    unsigned char *cursor;
     unsigned char *name;
     unsigned int len;
     int count;
     unsigned char *key;
     if (rec->ssidLength == 0x20) {
-        r = DwcAp_GetUsbOrShapKind(rec);
-        if (r > 0) return r;
+        kind = DwcAp_GetUsbOrShapKind(rec);
+        if (kind > 0) {
+            return kind;
+        }
     }
-    count = g->foundCount;
+    count = work->foundCount;
     i = 0;
     if (i < count) {
         len = rec->ssidLength;
-        cursor = g;
-        name = g->found[0].ssid;
+        cursor = (unsigned char *)work;
+        name = (unsigned char *)work + (int)&((DwcApWork *)0)->found[0].ssid;
         key = rec->ssid;
         do {
-            if (len == cursor->found[0].ssidLength && strncmp(key, name, len) == 0)
-                return g->foundState[i].kind;
+            DwcApFound *entry = (DwcApFound *)(cursor + (int)&((DwcApWork *)0)->found);
+            if (len == entry->ssidLength && strncmp(key, name, len) == 0) {
+                return work->foundState[i].kind;
+            }
             i++;
-            cursor = (DwcApWork *)((unsigned char *)cursor + 0xc0);
-            name += 0xc0;
+            /* Indexing found[i] merges the separate length and SSID cursors. */
+            cursor += sizeof(DwcApFound);
+            name += sizeof(DwcApFound);
         } while (i < count);
     }
     return -1;

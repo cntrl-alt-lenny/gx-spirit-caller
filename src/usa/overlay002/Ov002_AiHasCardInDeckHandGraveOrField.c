@@ -1,9 +1,7 @@
 #include "../game/ov002_field.h"
-
-extern int Ov002_CountInDeck(int self, int cardId);
-extern int Ov002_CountInHand(int player, int cardId);
-extern int Ov002_CountInGrave(int side, unsigned int id);
-extern int Ov002_CountSlotMatches(int player, int cardId);
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_field_counts.h"
 
 int Ov002_AiHasCardInDeckHandGraveOrField(int player, int cardId) {
     if (Ov002_CountInDeck(player, (unsigned short)cardId)) {

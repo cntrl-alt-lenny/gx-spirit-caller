@@ -1,13 +1,10 @@
 #include "game/ov002_effects.h"
-
-extern int Ov002_GetEquippedSlot(int player, int slot);
-extern int Ov002_CanIncreaseSlotCounter(int player, int slot);
-extern void Ov002_QueueIncrementOrResetSlotCounter(int player, int slot, int increment);
-extern int Ov002_GetSlotCounterBelowLimit(int player, int slot);
-extern void Ov002_QueueRemoveSlotEffectByPair(int player, int slot, int source, int all);
-extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
+#include "game/ov002_counters.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_recheck.h"
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_slot_stats.h"
 
 void Ov002_UpdateViserDes(int player, int slot, int skip) {
     int target = Ov002_GetEquippedSlot(player, slot);

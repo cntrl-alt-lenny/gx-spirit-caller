@@ -1,15 +1,10 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_ai_cards.h"
-
-extern int Ov002_AiGetHighestEligibleAttack(int player, int skipSlot, int mode);
-extern int Ov002_AiGetBestMonsterStat(int viewer, int player, int skipSlot, int useAttack,
-        int useDefence);
-extern int Ov002_CountMonsters(int player);
-extern int Ov002_AiSumMonsterAttack(int viewer, int player);
-extern int Ov002_CanStillEnterBattlePhase(int player);
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int Ov002_CountSetSpellTraps(int player);
-extern int Ov002_CountInHandByType(int player, int type);
+#include "game/ov002_ai_targets.h"
+#include "game/ov002_attack.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_prediction.h"
 
 /* Attack or defence position for a monster with these values, or AI_UNDECIDED. The margin is how
  * far its attack may stay below the opponent's best, which counts as at least 1500. */

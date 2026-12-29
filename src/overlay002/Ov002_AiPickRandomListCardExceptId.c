@@ -1,7 +1,5 @@
 #include "game/ov002_list.h"
-
-extern int Ov002_AiIsListCardSelected(int index);
-extern unsigned int Ov002_Random(unsigned int upperBound);
+#include "game/ov002_ai_targets.h"
 
 int Ov002_AiPickRandomListCardExceptId(u32 excludedId) {
     u32 index;

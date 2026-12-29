@@ -1,9 +1,8 @@
+#include "../game/display_load.h"
 #include <nitro/g3.h>
 
 typedef unsigned short u16;
 typedef unsigned int u32;
-extern void G3X_ClearFifo(void);
-extern void G3X_InitTable(void);
 
 void G3X_Init(void) {
     G3X_ClearFifo();

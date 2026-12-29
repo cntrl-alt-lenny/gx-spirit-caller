@@ -1,32 +1,24 @@
-typedef struct {
-    char           _0[0x10];
-    unsigned char *p1;
-    int            n1;
-    unsigned char *p2;
-    int            n2;
-} ring_0206d360_t;
+#include "../game/sockets.h"
 
-extern void MI_CpuCopyBytes(const void *src, void *dst, int n);
+int SOCLi_MemCpy(char *dst, int size, CommandPacket *packet) {
+    int firstSize = packet->args.write.firstSize;
+    int secondSize = packet->args.write.secondSize;
 
-int SOCLi_MemCpy(unsigned char *dst, int len, ring_0206d360_t *rb) {
-    int n1 = rb->n1;
-    int n2 = rb->n2;
-
-    if (n1 > len) {
-        n1 = len;
-        n2 = 0;
-    } else if (n2 > len - n1) {
-        n2 = len - n1;
+    if (firstSize > size) {
+        firstSize = size;
+        secondSize = 0;
+    } else if (secondSize > size - firstSize) {
+        secondSize = size - firstSize;
     }
-    if (n1 > 0) {
-        MI_CpuCopyBytes(rb->p1, dst, n1);
-        rb->p1 += n1;
-        rb->n1 -= n1;
+    if (firstSize > 0) {
+        MI_CpuCopyBytes(packet->args.write.first, dst, firstSize);
+        packet->args.write.first += firstSize;
+        packet->args.write.firstSize -= firstSize;
     }
-    if (n2 > 0) {
-        MI_CpuCopyBytes(rb->p2, dst + n1, n2);
-        rb->p2 += n2;
-        rb->n2 -= n2;
+    if (secondSize > 0) {
+        MI_CpuCopyBytes(packet->args.write.second, dst + firstSize, secondSize);
+        packet->args.write.second += secondSize;
+        packet->args.write.secondSize -= secondSize;
     }
-    return n1 + n2;
+    return firstSize + secondSize;
 }

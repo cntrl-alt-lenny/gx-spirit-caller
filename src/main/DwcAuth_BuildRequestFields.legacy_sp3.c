@@ -1,7 +1,7 @@
+#include "game/buddy_service.h"
+#include "game/runtime_string.h"
 #include "game/dwc_http.h"
 
-extern int Runtime_GetStringLength(const char *s);
-extern int wcslen(const unsigned short *s);
 extern int gDwcNetCheck_IsRedirected;
 extern int gDwcAuthSendIsWfc;
 extern char gDwcAuthAcctCreateAction[], gDwcAuthActionKey[], gDwcAuthLoginAction[], gDwcAuthGsbrcdKey[];

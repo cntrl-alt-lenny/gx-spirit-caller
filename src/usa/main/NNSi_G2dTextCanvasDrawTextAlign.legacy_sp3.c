@@ -1,9 +1,5 @@
+#include "../game/font_drawing.h"
 #include "../game/library_objects.h"
-
-extern int NNSi_G2dFontGetStringWidth(G2dFont *font, int hSpace, const char *str,
-    const char **end);
-extern void NNSi_G2dTextCanvasDrawString(G2dTextCanvas *canvas, int x, int y, int colour,
-    const char *text, const char **end);
 
 /* Draws text line by line. flags set each line to the right or centre of [left, left + width],
  * else it starts at left. A line wider than width is not cut. */

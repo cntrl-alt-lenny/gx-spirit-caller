@@ -1,3 +1,5 @@
+#include "../game/display_load.h"
+
 extern void GXi_NopClearFifo128_(void *reg);
 
 void G3X_ClearFifo(void) {

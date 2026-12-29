@@ -1,3 +1,4 @@
+#include "game/runtime_string.h"
 #include <runtime/string_size.h>
 
 int STD_CopyLString(char *dst, const char *src, int size) {

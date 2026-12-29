@@ -1,19 +1,13 @@
 #include "../game/scene2d.h"
 
-extern struct {
-    char pad00[0xb4];
-    u16 mailCount;
-} data_0210685c;
-extern SavedMail gSave_Mail[];      /* gSave.mail */
-
 /* Index zero is the most recent message. */
 SavedMail *Mail_Get(int index) {
     Save *save = &gSave;
-    SavedMail *mail = gSave_Mail;
+    SavedMail *mail = gSave.mail;
     int slot;
     SavedMail *message;
 
-    if (data_0210685c.mailCount == 0) {
+    if (SAVE_SPLIT_U16(0x19f0, mailCount) == 0) {
         return 0;
     }
     if (index >= save->mailCount) {

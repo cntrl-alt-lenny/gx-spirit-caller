@@ -1,8 +1,8 @@
+#include "game/dwc_backup.h"
 #include "ov004_wifi.h"
 
 extern char gOv004_PathYbObjMainNcl4[];
 extern u8 gOv004_SlotSettingsOrigin;
-extern int DWCi_BACKUPlConvMaskCidr(u8 *p);
 
 void Ov004_LeaveSlotSettings(void) {
     int i;

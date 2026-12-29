@@ -1,10 +1,10 @@
 #include "game/card_ids.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_summon_rules.h"
 
 extern int Card_CanSpecialSummonByEffect(int a);
 extern int Card_IsSpecialSummonOnly(int card);
-extern int Ov002_CountFaceUpCardsOf(int player, int id);
 extern int Card_GetCardNeededForSummon(int x);
-extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
 
 /* Whether an effect may Special Summon this card for the player. Amazoness Tiger and 0x158b may be
  * face up only once. The cards 0x164a to 0x164f each need another card face up. */

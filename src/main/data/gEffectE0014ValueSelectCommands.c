@@ -1,6 +1,6 @@
 #include "game/script_commands.h"
 
-extern unsigned char gEffectE0014ValueReturnCommands[];
+#include "game/script_fragments.h"
 
 u32 gEffectE0014ValueSelectCommands[] = {
     SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 48, 0, 0, gEffectE0014ValueSelectCommands[9]),

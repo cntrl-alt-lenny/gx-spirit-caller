@@ -2,7 +2,6 @@
 #include "../game/script_player.h"
 
 #include "../game/ov002_sprite_effect.h"
-extern void Ov002_ClearSpriteEffectSlot(Ov002SpriteEffect *slot);
 
 Script *Ov002_StartSpriteEffect(Ov002SpriteEffect *slots, int effectId, unsigned int packed,
         const void *firstPosition, const void *secondPosition) {

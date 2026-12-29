@@ -1,8 +1,6 @@
+#include "game/dwc_ap.h"
+#include "game/dwc_ap_scan.h"
 #include "game/dwc_session.h"
-
-extern unsigned int DwcAp_NormaliseNetworkKind(unsigned int x);
-extern unsigned int DwcAp_ReadIpv4Address(const unsigned char *p);
-extern unsigned DwcAp_MakeSubnetMask(int n);
 
 
 /* Fills the socket settings: the template, the caller's memory functions and, for a saved

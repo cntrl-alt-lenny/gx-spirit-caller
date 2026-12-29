@@ -1,6 +1,6 @@
 #include "../game/destructor.h"
 struct Ov002Animation;
-/* __sinit_ov002_022ca6f8: sibling of src/jpn/overlay005/sinit_ov005_021b15dc.c.
+/* __sinit_ov002_022ca6f8: sibling of src/overlay005/sinit_ov005_021b15dc.c.
  * See that file's header for the full template explanation. */
 
 #include <runtime/sinit.h>

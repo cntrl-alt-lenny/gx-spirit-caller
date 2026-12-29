@@ -1,10 +1,9 @@
+#include "game/peer_socket.h"
 #include <runtime/string.h>
 
 #include "game/datagrams.h"
 
 extern int gGt2MessageMagic;
-extern int Gt2_HandleControlMessage(Gt2Connection *connection, int type, unsigned char *packet,
-                                    int size);
 
 /* Handles one datagram that has arrived. One from an address without a connection is first offered
  * to the game (unknownPeer); if that does not take it, only a challenge opens a connection, and only

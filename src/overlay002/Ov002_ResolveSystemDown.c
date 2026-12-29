@@ -1,15 +1,13 @@
 #include "game/ov002_effect_steps.h"
+#include "game/card_text.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_events.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_queue_moves.h"
 
 enum { TYPE_MACHINE = 7 };
 
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern int Ov002_GetFittingSlots(void *effect);
-extern int Ov002_RemoveSlotsFromPlay(Ov002Effect *effect, int mask, int flags);
-extern int Ov002_CanRemoveFromGrave(int player, int gravePlayer);
-extern int Card_IsMonster(int id);
 extern unsigned int Card_GetType(int id);
-extern void Ov002_QueueRemoveFromPlayByGraveCopy(int player, void *card, int opposing);
 
 /* Removes the fitting cards on the field from play, then the Machines in the other player's grave,
  * one per step. */

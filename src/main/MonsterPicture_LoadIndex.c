@@ -1,3 +1,4 @@
+#include "game/card_properties.h"
 #include "game/card_data.h"
 #include "game/scene2d.h"
 

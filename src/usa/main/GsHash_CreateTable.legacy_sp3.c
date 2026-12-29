@@ -1,6 +1,3 @@
-extern void *GsMem_Alloc(int size);
-extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
-extern void *DArray_CreateArray(int elemSize, int count, void (*extra)(void *));
 extern char gGsHashFileName[], gGsHashTableAssertText[], gGsHashFnAssertText[], gGsHashCompFnAssertText[], gGsHashElemSizeAssertText[], gGsHashBucketCountAssertText[], gGsHashBucketsAssertText[];
 #include "../game/buddy_service.h"
 

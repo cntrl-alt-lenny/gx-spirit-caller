@@ -1,4 +1,7 @@
+#include "game/ov002_chain_state.h"
 #include "game/ov002_duel.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_request.h"
 
 struct Self {
     u16 id;
@@ -7,19 +10,13 @@ struct Self {
     u16 type : 6;
     u16 rest : 4;
 };
-struct State { char pad[0x5b4]; int step; };
-extern struct State gOv002_Chain;
-
-extern void Ov002_RequestNumber(int player, int effectId, int amount);
-extern void Ov002_QueueLoseLifePointsAsCost(int player, int amount);
-extern void Ov002_QueueSetSlotCounter(int player, int slot, int value);
 
 int Ov002_StartWallOfRevealingLight(struct Self *self) {
     int amount;
-    switch (gOv002_Chain.step) {
+    switch (gOv002_Chain.startState) {
     case 0:
         Ov002_RequestNumber(self->side, self->id, 0);
-        gOv002_Chain.step++;
+        gOv002_Chain.startState++;
         return 0;
     case 1:
         amount = gOv002_Duel.replyValues[0] * 1000;

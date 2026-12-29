@@ -1,7 +1,7 @@
 #include "game/script_commands.h"
 
 extern u32 gDuelEffectsMainModelVisibilityCommands[];
-extern unsigned char gDuelEffectsMainModel55_Rotate[];
+#include "game/script_fragments.h"
 
 u32 gDuelEffectsMainModel55_RotationLoop[] = {
     SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 2, 2, 0, gDuelEffectsMainModel55_RotationLoop[11]),

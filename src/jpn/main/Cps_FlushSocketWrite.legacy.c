@@ -1,8 +1,7 @@
 /* Sends what the running thread's socket still has pending. Afterwards nothing is pending, even if
  * not all of it was sent. */
+#include "../game/network_packets.h"
 #include "../game/cps.h"
-
-extern int CPSi_SocWrite2(u8 *first, int firstSize, u8 *second, int secondSize);
 
 void Cps_FlushSocketWrite(void) {
     CpsSocket *socket = gOsThreadInfo.current->socket;

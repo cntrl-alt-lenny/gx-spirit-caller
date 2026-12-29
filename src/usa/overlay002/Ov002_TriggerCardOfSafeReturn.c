@@ -1,6 +1,8 @@
 #include "../game/ov002_turn.h"
 #include "../game/ov002_effects.h"
 #include "game/card_ids.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_queue.h"
 
 union Param {
     u32 value;
@@ -10,8 +12,6 @@ union Param {
         u32 rest : 22;
     } b;
 };
-extern void Ov002_QueueSetSlotCounter(int player, int slot, int value);
-extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
 
 int Ov002_TriggerCardOfSafeReturn(void) {
     int changed = 0;

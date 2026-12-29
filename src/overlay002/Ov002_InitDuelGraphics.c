@@ -1,38 +1,28 @@
+#include "game/save.h"
 #include "game/ov002_oam.h"
 #include <nitro/gx.h>
 #include <nitro/mi.h>
 #include <nnsys/g2d.h>
+#include "game/ov002_screen.h"
+#include "game/scene2d.h"
+#include "game/script_player.h"
 
 typedef unsigned int u32;
 typedef unsigned short u16;
-extern void G2x_SetPlaneBrightness(volatile u16 *, int, int);
-extern void Screen_Reset(void);
-extern int GX_DisableBankForLCDC(void);
-extern void Layer_SetSpriteMapping(int layer, int mapping);
 extern int NNS_G2dGetNewOamManagerInstance(OamManager *manager, u16 first, u16 count,
         u16 firstMatrix,
         u16 matrixCount,
         int engine);
-extern void Text_LoadHalfWidthFonts(int mask);
-extern void Text_SetLanguage(int language);
 struct CardFiles;
-extern int CardData_SetWork(struct CardFiles *files);
-extern void CardData_Load(int language);
 struct MonsterPictures;
 extern void MonsterPicture_SetWork(struct MonsterPictures *files);
 extern void MonsterPicture_LoadIndex(void);
-extern int ScriptPlayer_Init(void);
-extern int ScriptPlayer_SetOption(int option, int value);
-extern int ScriptPlayer_SetObjectLimit(int type, int count);
 extern void Object3d_Init(int count);
 extern int TextureVram_Init(u16 textureBanks, u16 paletteBanks, u32 compressedEnd,
         u32 compressedStart, u32 paletteStart);
-extern void VBlank_SetCallback(void (*callback)(void));
 extern void Card_ClearNewMarks(void);
-extern void Ov002_ApplyDuelTransformsOnVBlank(void);
 extern struct CardFiles gOv002_CardDataWork;
 extern struct MonsterPictures gOv002_MonsterPictureWork;
-extern struct { u32 unused; u32 language : 3; } gSave;
 
 int Ov002_InitDuelGraphics(void) {
     *(volatile u16 *)0x04000304 |= 0x8000;

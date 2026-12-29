@@ -1,7 +1,7 @@
 #include "game/ov002_effect_choices.h"
 #include "game/ov002_field.h"
+#include "game/card_text.h"
 
-extern int Card_IsMonster(int id);
 extern int Card_IsAncientGear(int id);
 
 /* Lists the Ancient Gear monsters in the player's Graveyard. */

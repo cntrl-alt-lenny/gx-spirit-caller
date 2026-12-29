@@ -1,12 +1,10 @@
 /* Checks the signature of the certificate just read against the root CA named as its issuer.
  * Returns 0 when all is well, else a reason (CPS_CERT_..., or 2 from validate_signature), with
  * CPS_CERT_BAD_DATE added or alone when the date is not valid. */
+#include "game/secure_session.h"
 #include <nitro/cps_hash.h>
 
 #include "game/cps.h"
-
-extern CpsSslPublicKey *get_rootCA(CpsSsl *ssl, const char *name);
-extern int validate_signature(CpsSsl *ssl, CpsSslPublicKey *key);
 
 u32 auth_cert(CpsSsl *ssl) {
     u32 flags;

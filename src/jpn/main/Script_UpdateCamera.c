@@ -3,8 +3,6 @@
 
 #include "../game/script_objects.h"
 
-extern int GX_DisableBankForLCDC(void);
-
 enum {
     CAMERA_SET_UP_DISPLAY = 0x20,
     CAMERA_DEFAULT_VIEW,

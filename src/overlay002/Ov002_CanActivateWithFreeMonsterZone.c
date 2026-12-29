@@ -1,6 +1,5 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_CountFreeMonsterZonesFor(const void *unusedEffect, int player);
+#include "game/ov002_field_counts.h"
 
 int Ov002_CanActivateWithFreeMonsterZone(Ov002Effect *effect) {
     return Ov002_CountFreeMonsterZonesFor(effect, effect->player) != 0;

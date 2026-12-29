@@ -1,15 +1,14 @@
 /* DWC_BM_CheckApRecord: 1 if a page of the Wi-Fi settings is empty or its saved values pass simple checks:
  * the network name, and where they are set by hand the address, the gateway and one of the two name
  * servers. Whether the connection works is not tried. */
+#include "../game/dwc_backup.h"
 #include "../game/dwc_session.h"
 #include "../game/network_tables.h"
 #include <runtime/string.h>
 
 enum { LAST_STATUS = 2, ADDRESS_BITS = 32 };
 
-extern int DWC_BACKUPlCheckSsid(const unsigned char *ssid);
 extern int DWC_BACKUPlCheckAddress(const unsigned char *address);
-extern void DWCi_BACKUPlConvMaskAddr(int bits, unsigned char *mask);
 extern int DWC_BACKUPlCheckIp(const void *address, const void *mask);
 
 int DWC_BM_CheckApRecord(DwcSettingsPage *page) {

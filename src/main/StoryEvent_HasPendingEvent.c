@@ -1,6 +1,7 @@
+#include "game/story_events.h"
 #include "game/system_work.h"
 
-extern int StoryEvent_CheckPreview(StoryRequest *event); /* test chapter scripts and other events */
+/* StoryEvent_CheckPreview  test chapter scripts and other events */
 
 int StoryEvent_HasPendingEvent(void) {
     StoryRequest event;

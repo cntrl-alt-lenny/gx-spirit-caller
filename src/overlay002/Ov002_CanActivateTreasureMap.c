@@ -1,6 +1,5 @@
 #include "game/ov002_chain.h"
-
-extern int Ov002_MatchesTreasureMapResponse(Ov002Effect *previous, int copy);
+#include "game/ov002_events.h"
 
 /* The slot of the effect has a serial other than 0, and Treasure Map can respond to the effect
  * before it. */

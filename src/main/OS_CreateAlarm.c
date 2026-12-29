@@ -1,3 +1,4 @@
+#include "game/alarm_ops.h"
 #include "game/alarm.h"
 
 /* OS_CreateAlarm: clear two fields at offsets 0 and 8. */

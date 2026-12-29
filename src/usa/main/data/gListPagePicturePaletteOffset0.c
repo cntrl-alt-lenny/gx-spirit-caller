@@ -1,4 +1,7 @@
-unsigned char gListPagePicturePaletteOffset0[16] = {
-    0x00, 0x00, 0x00, 0x85, 0x00, 0x00, 0x00, 0x80, 0x00, 0x00, 0x00, 0x00,
-    0x00, 0x00, 0x00, 0x11,
+#include "../../game/script_commands.h"
+#include "../../game/script_fragments.h"
+
+u32 gListPagePicturePaletteOffset0[4] = {
+    SC_SPRITE_OFFSETS(SCRIPT_KEEP, 0x0),
+    SC_RETURN,
 };

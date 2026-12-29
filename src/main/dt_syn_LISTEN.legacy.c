@@ -1,4 +1,5 @@
 /* Takes a SYN for a socket: stores the peer and answers with SYN and ACK. */
+#include "game/network_packets.h"
 #include <nitro/os_time.h>
 
 #include "game/cps.h"

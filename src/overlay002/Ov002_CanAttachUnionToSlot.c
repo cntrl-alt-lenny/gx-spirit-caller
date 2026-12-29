@@ -1,6 +1,5 @@
 #include "game/ov002_effect.h"
-
-extern unsigned short Ov002_FindAttachedUnion(int player, int slot, int requireActive);
+#include "game/ov002_slot_effects.h"
 
 int Ov002_CanAttachUnionToSlot(Ov002Effect *self, int a, int b) {
     int r = Ov002_FindAttachedUnion(a, b, 0);

@@ -1,16 +1,13 @@
 #include <nitro/os_irq.h>
 
-typedef struct {
-    char _pad[0xc];
-    int  f_c;
-} state_021a63d0_t;
+#include <nitro/os_thread.h>
 
-extern state_021a63d0_t gOsThreadInfo;
+extern OSThreadInfo gOsThreadInfo;
 
-int OS_SetSwitchThreadCallback(int arg) {
+int OS_SetSwitchThreadCallback(int callback) {
     int saved = OS_DisableIrq();
-    int old = gOsThreadInfo.f_c;
-    gOsThreadInfo.f_c = arg;
+    int previous = (int)gOsThreadInfo.onSwitch;
+    gOsThreadInfo.onSwitch = (void (*)(OSThread *, OSThread *))callback;
     OS_RestoreIrq(saved);
-    return old;
+    return previous;
 }

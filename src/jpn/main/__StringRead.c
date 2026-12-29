@@ -1,5 +1,5 @@
 /* The character reader over a string, for __strtoul, __strtold and __sformatter. */
-#include "game/string_source.h"
+#include "../game/string_source.h"
 
 int __StringRead(void *context, int ch, int action) {
     StringSource *source = (StringSource *)context;

@@ -1,5 +1,6 @@
 /* Turns a received ARP request into the reply, rebuilds the Ethernet addresses before it and
  * sends the frame. */
+#include "../game/network_packets.h"
 #include "../game/cps.h"
 
 void reply_arp(CpsArpPacket *packet) {

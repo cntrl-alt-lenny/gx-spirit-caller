@@ -1,7 +1,6 @@
+#include "game/network_packets.h"
+#include "game/secure_session.h"
 #include "game/cps.h"
-
-extern void CPSi_SslListen(CpsSocket *conn);
-extern void CPSi_TcpListenRaw(CpsSocket *self);
 
 void CPS_TcpListen(void) {
     CpsSocket *obj = gOsThreadInfo.current->socket;

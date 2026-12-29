@@ -1,7 +1,7 @@
 #include "game/ov002_chain.h"
+#include "game/ov002_leave_field.h"
 
 extern int Card_IsFusion(int id);
-extern u32 Ov002_MoveSlotsByEffect(Ov002Effect *arg, u32 mask, int kind, int flags);
 
 /* Requests a move of a slot's card to the Deck, or the Extra Deck for a Fusion Monster, with the
  * destruction checks of flag 2. Returns 1 if any slot changed. */

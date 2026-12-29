@@ -1,9 +1,7 @@
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_battle.h"
-
-extern int Ov002_FitsSlotTakeControlTarget(Ov002Effect *effect, int player, int slot);
-extern unsigned int Card_GetAttribute(int id);
-extern int Ov002_SlotHasAttribute(int player, int slot, int bit);
+#include "game/card_data.h"
+#include "game/ov002_target_slot.h"
 
 /* A face-up control target that has the attribute of the effect's card. */
 int Ov002_FitsSlotTakeControlByAttribute(Ov002Effect *effect, int player, int slot) {

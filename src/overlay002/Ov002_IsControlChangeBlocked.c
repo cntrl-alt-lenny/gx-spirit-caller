@@ -1,10 +1,10 @@
 #include "game/ov002_battle.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_slot_stats.h"
 
 enum { ATTR_WATER = 3 };
 
-extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Card_CannotChangeControl(int id);
-extern int Ov002_CountFaceUpMonstersOfAttribute(int player, int attr);
 
 /* An active card that can never change control, or one of three that cannot while a face-up WATER monster is
  * on either side. */

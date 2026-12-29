@@ -1,14 +1,9 @@
+#include "game/card_ids.h"
 #include "../game/ov002_effect_steps.h"
-
-enum { MULTIPLY_TOKEN = 0x14f8 };
-
-extern int Ov002_CanSpecialSummon(int player);
-extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
-extern int Ov002_CountFreeMonsterZones(int player);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern void Ov002_StartSpecialSummon(int player, Ov002CardWord *card, int faceUp, int position,
-        u32 sourceAndFlags);
+#include "../game/ov002_events.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_summon.h"
+#include "../game/ov002_summon_rules.h"
 
 /* Fills the free monster zones with tokens, one at each call. */
 int Ov002_ResolveMultiply(Ov002Effect *effect) {
@@ -18,7 +13,7 @@ int Ov002_ResolveMultiply(Ov002Effect *effect) {
     if (Ov002_CanSpecialSummon(effect->player) == 0) {
         return 0;
     }
-    if (Ov002_IsSummonTypeAndAttributeAllowed(effect->player, MULTIPLY_TOKEN) == 0) {
+    if (Ov002_IsSummonTypeAndAttributeAllowed(effect->player, KURIBOH_TOKEN) == 0) {
         return 0;
     }
     switch (EFFECTS.resolveResult) {
@@ -30,7 +25,7 @@ int Ov002_ResolveMultiply(Ov002Effect *effect) {
             return 0x7e;
         }
         Ov002CardWord token = {0};
-        token.id = MULTIPLY_TOKEN;
+        token.id = KURIBOH_TOKEN;
         token.player = effect->player;
         Ov002_StartSpecialSummon(effect->player, &token, 1, 1, 1);
         return 0x7f;

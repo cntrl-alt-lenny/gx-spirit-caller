@@ -1,4 +1,4 @@
-extern void Runtime_FillBytes(unsigned char *dst, int value, unsigned int size);
+#include "../game/runtime_string.h"
 
 void *memset(void *dst, int value, int size) {
     Runtime_FillBytes(dst, value, size);

@@ -1,9 +1,7 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_ReturnSlotToDeck(Ov002Effect *effect, int player, int slot);
-extern void Ov002_QueueMoveCopyHandToDeck(int player, int index, unsigned int onTop);
-extern void Ov002_QueueDeckShuffle(int player);
-extern int Ov002_DrawCards(int player, int count);
+#include "game/ov002_leave_field.h"
+#include "game/ov002_piles.h"
+#include "game/ov002_queue_moves.h"
 
 /* Two chain fields that other effects use for other things keep these between the steps. */
 #define DRAW_COUNT EFFECTS.targetIndex

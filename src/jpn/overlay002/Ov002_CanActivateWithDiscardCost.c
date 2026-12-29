@@ -1,8 +1,6 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_GetDiscardCostCount(Ov002Effect *p);
-extern int Ov002_HasDiscardCostCards(int player, int count, int excludedCopy, int monstersOnly,
-        int spellsOnly);
+#include "../game/ov002_activation.h"
+#include "../game/ov002_costs.h"
 
 /* The same event skips payment in Ov002_StartDiscardCost. */
 int Ov002_CanActivateWithDiscardCost(Ov002Effect *effect, Ov002Effect *unusedContext) {

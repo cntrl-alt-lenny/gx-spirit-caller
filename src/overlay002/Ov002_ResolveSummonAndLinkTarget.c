@@ -1,19 +1,13 @@
 #include "game/ov002_summon.h"
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_selection.h"
+#include "game/ov002_activation_summon.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_events.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_summon_rules.h"
 
 extern u32 Card_GetIcon(int id);
-extern u32 Ov002_FindCard(u32 copy);
-extern void *Ov002_GetCardWordByCopy(int copy);
-extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
-extern int Ov002_CanSpecialSummonFromRemoved(int player, int cardPlayer, int index);
-extern void Ov002_QueueEquipLink(int player, int packedSource, int packedTarget);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect,
-        Ov002Effect *unusedContext);
-extern void Ov002_StartSpecialSummon(int player, Ov002CardWord *card, int faceUp, int position,
-        u32 sourceAndFlags);
 
 /* Summons the target from the graveyard, for MIRACULOUS_DESCENT from the removed cards, then ties
  * it to this card with a link. */

@@ -1,5 +1,6 @@
 /* Takes a segment with ACK and without SYN or RST: moves the connection's state on and buffers
  * the data. `size` is the length of the data. */
+#include "game/network_packets.h"
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 

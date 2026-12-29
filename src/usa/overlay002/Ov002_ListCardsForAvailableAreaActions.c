@@ -1,14 +1,10 @@
+#include "game/card_ids.h"
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_card_tables.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_events.h"
 
-enum { DESTINY_HERO_DIAMOND_DUDE = 0x1a04 };
-
-extern int Ov002_FindInGrave(int player, int copy);
-extern void *Ov002_GetCardWord(int player, int area, int index);
-extern int Ov002_GetRawCardIdAt(int player, int area, int index);
-extern u32 Ov002_CountCardsInArea(u32 side, int kind);
 extern int Ov002_CheckPackedEffectActivation(u32 packed, u16 copy, int value);
-extern int Ov002_TriggerAreaEffectById(int player, unsigned int cardId);
 
 /* Lists the cards of `area` that can act now. While an event above the phase events is
  * pending, only cards 0x1aac and 0x1b2c of the table are offered. */

@@ -1,6 +1,5 @@
 #include "../game/ov002_turn.h"
-
-extern int Ov002_EvaluatePlayerWinResult(int player);
+#include "../game/ov002_rewards.h"
 
 int Ov002_DecideDuelWinner(void) {
     int localResult, otherResult;

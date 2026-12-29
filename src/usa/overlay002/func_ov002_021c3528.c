@@ -1,12 +1,10 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_summon_rules.h"
 
 extern int Card_CanSpecialSummonByEffect(int id);
 extern int Card_IsSpecialSummonOnly(int card);
 extern int Card_IsToon(int id);
-extern int Ov002_HasFaceUpToonWorld(int player);
-extern int Ov002_CountFaceUpCardsOf(int player, int id);
-extern int Ov002_CanSpecialSummonCard(int player, int cardId);
-extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
 
 /* Whether the player can Special Summon a removed card of either side. A monster that only comes
  * by Special Summon must be marked, and some of these have a condition of their own. */

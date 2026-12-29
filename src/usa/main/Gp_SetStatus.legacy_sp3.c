@@ -1,3 +1,4 @@
+#include "../game/buddy_profiles.h"
 #include <nitro/types.h>
 #include <runtime/string_compare.h>
 #include "../game/buddy_service.h"

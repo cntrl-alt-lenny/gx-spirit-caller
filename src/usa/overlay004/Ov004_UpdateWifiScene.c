@@ -1,3 +1,4 @@
+#include "../game/ov004_wifi_scene.h"
 #include "ov004_wifi_task.h"
 
 int Ov004_UpdateWifiScene(void) {

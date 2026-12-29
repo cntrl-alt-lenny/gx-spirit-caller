@@ -1,10 +1,11 @@
 #include "game/ov002_areas.h"
 #include "../game/ov002_chain.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_display_commands.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_queue_moves.h"
 
-extern int Ov002_GetGravePositionByWord(int player, Ov002CardWord *card);
 extern int Card_IsFusion(int id);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern void Ov002_QueueShowHandCard(int player, int copy);
 
 /* Moves a card of this player's grave to the other player's hand, or Fusion Deck for a Fusion
  * monster. Returns 0 if the card is not in the grave. */

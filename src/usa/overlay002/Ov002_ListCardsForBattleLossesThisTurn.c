@@ -1,6 +1,5 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Card_IsMonster(int id);
+#include "../game/card_text.h"
 
 /* Lists the monsters in the Graveyard that were destroyed by battle this turn. */
 void Ov002_ListCardsForBattleLossesThisTurn(int player, int unusedEffectId, int unusedFilter) {

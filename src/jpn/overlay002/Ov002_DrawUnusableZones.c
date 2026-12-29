@@ -1,11 +1,12 @@
 #include "../game/ov002_oam.h"
+#include "../game/ov002_slot_stats.h"
+
 struct Ov002BoardEntries;
 typedef struct { int x, y; } Point;
 #include "../game/ov002_markers.h"
 
 #include <nnsys/g2d.h>
 
-extern int Ov002_IsZoneUsable(int player, int slot);
 extern void Ov002_GetBoardPosition(Point *out, struct Ov002BoardEntries *board, int player, int area, int index);
 
 struct ZoneMarker {

@@ -1,18 +1,15 @@
-/* Ov002_ResolveSwordsOfConcealingLight: nested loop (i in 0..1, j in 0..10), gating
- * Ov002_TrySetFaceDownDefence(self, D016C->f_cec^i, j) on Ov002_EffectStillFitsSlot.
- * Ov002_BeginEventGroup/021e2b6c bracket the whole scan. */
+#include "../game/ov002_turn_view.h"
 #include "ov002_core.h"
 
-extern void Ov002_TrySetFaceDownDefence(struct Ov002Effect *effect, int player, int slot);
-extern int Ov002_EffectStillFitsSlot(struct Ov002Effect *effect, int player, int slot);
-
+/* Scan both fields in one event group, starting with the turn player.
+ * Ov002_EndEventGroup closes the group after both scans. */
 int Ov002_ResolveSwordsOfConcealingLight(struct Ov002Effect *self) {
     int i;
 
     Ov002_BeginEventGroup();
 
     for (i = 0; i < 2; i++) {
-        int xorval = D016C->f_cec ^ i;
+        int xorval = data_ov002_022d008c.turnPlayer ^ i;
         int j;
         for (j = 0; j <= 10; j++) {
             if (Ov002_EffectStillFitsSlot(self, xorval, j) != 0) {

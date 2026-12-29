@@ -1,7 +1,6 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_QueueChangePosition(int player, int idx, int toggleFace, int minFlipKind,
-        int sourceId, int other);
+#include "game/ov002_queue.h"
+#include "game/ov002_summon.h"
 
 int Ov002_TryChangePosition(Ov002Effect *effect, int player, int slot, int toggleFace,
         int minFlipKind) {

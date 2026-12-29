@@ -1,8 +1,7 @@
+#include "game/dwc_session.h"
 #include <runtime/string.h>
 #include <runtime/string_compare.h>
 #include <runtime/string_size.h>
-
-extern int Runtime_GetStringLength(const char *s);
 
 /* Find the named key and copy its value to out. Return the value length or -1 on failure. */
 int Dwc_ReadDelimitedValue(char *key, char *out, char *text, int sep) {

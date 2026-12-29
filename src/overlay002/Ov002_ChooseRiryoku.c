@@ -1,11 +1,8 @@
 #include "game/ov002_effect_steps.h"
+#include "game/ov002_ai_targets.h"
+#include "game/ov002_choose_targets.h"
 
 enum { MSG_FIRST_MONSTER = 0x92, MSG_SECOND_MONSTER = 0x93 };
-
-extern int Ov002_AiChooseEffectTarget(Ov002Effect *effect, Ov002Effect *previous, int policy);
-extern int Ov002_FitsUnchosenSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_IsTargetPicked(void);
-extern void Ov002_AddTarget(Ov002Effect *effect, int player, int slot);
 
 /* Choose two different monsters. The computer picks its first one directly and then goes on with
  * the second question. */

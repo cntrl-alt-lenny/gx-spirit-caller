@@ -1,3 +1,4 @@
+#include "game/script_views.h"
 #include "game/script_state.h"
 
 /* A single successful test is enough when several bits are set. */

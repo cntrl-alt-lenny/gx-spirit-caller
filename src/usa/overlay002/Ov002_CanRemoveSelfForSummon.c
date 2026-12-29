@@ -1,8 +1,6 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_CanRemoveFromGrave(int player, int gravePlayer);
-extern int Ov002_FindInGrave(int player, int copy);
-extern int Ov002_CanSpecialSummon(int player);
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_summon_rules.h"
 
 /* An empty Deck requires a separate list check. */
 int Ov002_CanRemoveSelfForSummon(Ov002Effect *effect) {

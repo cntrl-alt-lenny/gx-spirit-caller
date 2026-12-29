@@ -1,9 +1,6 @@
 #include "game/ov002_command_ids.h"
-
-extern int Ov002_ShouldOpenHand(int player);
-extern int Ov002_IsHandOpen(int player);
-extern void Ov002_QueueCommand(unsigned short command, unsigned short packed,
-                               unsigned short z0, unsigned short z1);
+#include "game/ov002_card_search.h"
+#include "game/ov002_queue.h"
 
 void Ov002_QueueSetHandOpen(int player, int open) {
     int desired;

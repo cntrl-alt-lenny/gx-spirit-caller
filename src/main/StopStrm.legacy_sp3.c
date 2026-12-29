@@ -1,7 +1,6 @@
+#include "game/sound_capture.h"
 #include <nnsys/snd.h>
 #include "game/library_objects.h"
-
-extern void Snd_StopStreamPlayer(SndArcStrmPlayer *player);
 
 /* Stops a stream: at once when it does not play or frames is 0, else after a fade out. */
 void StopStrm(SndArcStrmPlayer *player, int frames) {

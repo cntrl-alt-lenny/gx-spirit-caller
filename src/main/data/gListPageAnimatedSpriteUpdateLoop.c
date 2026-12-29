@@ -3,7 +3,7 @@
 extern int gListPageAnimatedSpriteReturn;
 extern u32 gListPageAnimatedSpritePlayback[];
 extern u32 gListPageAnimatedSpriteOrder[];
-extern unsigned char gListPageAnimatedSpritePosition[];
+#include "game/script_fragments.h"
 extern u32 gListPageAnimatedSpritePaletteOffset[];
 
 u32 gListPageAnimatedSpriteUpdateLoop[29] = {

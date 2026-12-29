@@ -1,9 +1,6 @@
+#include "game/duelist.h"
+#include "game/spirit_tables.h"
 #include "game/system_calls.h"
-
-extern int Duelist_ListClosetItems(int duelist, u8 *items);
-extern u32 Duelist_GetMissingItems(int duelist);
-extern int Spirit_GetEffect(int id);
-extern int Duelist_GetDuelCount(int duelist);
 
 /* Disks are items from 16 on, but no duelist gives number 16: the player starts with it. */
 #define FIRST_REWARD_DISK 17

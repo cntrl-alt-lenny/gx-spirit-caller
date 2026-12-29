@@ -12,7 +12,7 @@ int Ov002_CheckFusionMaterialArray(int fusionId, int materialCount, Ov002CardWor
     }
     FUSION.fusionId = fusionId;
     FUSION.required = materialCount;
-    FUSION.unk6b0 = Card_AllowsFusionSubstitute(fusionId) == 0;
+    FUSION.blockSubstitutes = Card_AllowsFusionSubstitute(fusionId) == 0;
     FUSION.ambiguousMatches = 0;
     Ov002_LoadFusionRequirements();
     for (i = 0; i < (int)FUSION.required; i++) {

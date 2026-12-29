@@ -126,15 +126,15 @@ int Ov017_InitPlayer(ClosetPlayer *player) {
 
     margin = 0;
     line = G2_GetBG1ScrPtr() + MAP_AT(13, 10);
-    Text_SetLanguage(gSave.deckNameLanguage);
+    Text_SetLanguage(gSave.namedDeck.language);
     Text_InitArea(&gTextState, DECK_COLUMNS, 2);
-    k = 144 - Text_GetWidth(gSave.deckName, 12);
+    k = 144 - Text_GetWidth(gSave.namedDeck.name, 12);
     if (k >= 20) {
         margin += 20;
     } else {
         margin += k;
     }
-    Text_DrawWithOutline(&gTextState, gSave.deckName,
+    Text_DrawWithOutline(&gTextState, gSave.namedDeck.name,
         G2_GetBG1CharPtr() + DECK_TILE * TILE_SIZE, margin + 6, 1, 12);
     tile = DECK_TILE;
     for (i = 0; i < 2; i++) {

@@ -13,6 +13,10 @@
 #ifndef GAME_OV013_CORE_H_
 #define GAME_OV013_CORE_H_
 
+#include "game/system_calls.h"
+#include "game/shop_stock.h"
+#include "game/text.h"
+#include "game/duelist.h"
 #include "game/card_files.h"
 #include "scene2d.h"
 #include <nitro/g3.h>
@@ -166,25 +170,15 @@ extern int Ov013_GetPlacePicture(int place);
 extern void Ov013_GoToPlace(int place, int atOnce);
 extern int Ov013_StartPlaceScript(void);
 
-/* The work of the game system; only what this scene uses. */
-typedef struct {
-    char pad000[0x900];
-    u32 places : 8;                 /* 0x900: a bit for each PLACE_ that is open */
-    u32 : 1;
-    u32 keepMusic : 2;
-    u32 noFade : 1;                 /* scenes start and end without a fade */
-    u32 : 20;
-    u32 preLists;                   /* 0x904: a bit for each time SCRIPT_PRE_LIST has to run */
-} SystemWork;
-#define SYSTEM_WORK() ((SystemWork *)GetSystemWork())
+#define SYSTEM_WORK() GetSystemWork()
 
 /* What a script talks about, at 0x810 of the same work. */
 #include "game/system_work.h"
 extern StoryRequest *SysWork_GetStoryEvent(void);
 #define SCRIPT_WORK() SysWork_GetStoryEvent()
 
-extern u32 Academy_GetOpenPlaces(void);                 /* SystemWork.places */
-extern int Store_GetClerk(void);                 /* CLERK_... in the store now */
+extern u32 Academy_GetOpenPlaces(void);                 /* SavedSystem.places */
+/* Store_GetClerk  CLERK_... in the store now */
 extern int ReferenceRoom_IsOpen(void);                 /* not 0: the reference room is open */
 /* The scripts that have to run in the store and in the reference room: 0 when the player comes, 1
  * after the menu of the place. */
@@ -208,13 +202,12 @@ extern int StoryEvent_HasPendingEvent(void);                 /* the same; the di
 struct StoryRequest;
 extern struct StoryRequest *Story_PrepareScript(void);               /* prepares its script */
 extern int SysWork_GetNextScene(void);                 /* not 0: another scene follows, like a duel */
-extern void Duelist_SetPosition(int duelist, int x, int y);   /* 0 is the player: the place on the map */
-extern void SysWork_SetArea(int area);
+/* Duelist_SetPosition  0 is the player: the place on the map */
 extern void SysWork_SetPlace(u32 place);           /* where the player is now */
 #define ACADEMY_FIRST_PLACE 0x75
 extern void StoryEvent_SetTrigger(int trigger);
 extern int SysWork_GetPartOfDay(void);                 /* the part of the day: 0 to 2 */
-extern void Text_LoadFonts(int mask);           /* loads fonts, one bit for each */
+/* Text_LoadFonts  loads fonts, one bit for each */
 extern char *STD_ConcatenateString(char *dst, const char *src); /* adds to a string */
 
 /* The main 3D engine: it is set up, but nothing uses it here. */

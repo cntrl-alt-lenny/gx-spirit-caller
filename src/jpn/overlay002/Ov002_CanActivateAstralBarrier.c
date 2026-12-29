@@ -1,7 +1,7 @@
 #include "../game/ov002_battle.h"
 #include "game/card_ids.h"
-
-extern int Ov002_CountFaceUpMonstersLinkedToId(int player, int sourceId);
+#include "../game/ov002_activation.h"
+#include "../game/ov002_field_counts.h"
 
 int Ov002_CanActivateAstralBarrier(Ov002Effect *effect, Ov002Effect *previous) {
     if (previous != 0) {

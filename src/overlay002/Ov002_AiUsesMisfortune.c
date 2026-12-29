@@ -1,9 +1,6 @@
 #include "game/ov002_ai.h"
-
-extern int Ov002_GetFittingSlotsInCurrentMode(Ov002Effect *effect);
-extern int Ov002_AiPickSlotByScore(int player, unsigned int mask, Ov002AiScore scoreSlot);
-extern int Ov002_GetSlotBaseAttack(int player, int slot);
-extern int Ov002_AiScoreByBaseAttack(int player, int slotIndex);
+#include "game/ov002_prediction.h"
+#include "game/ov002_slot_stats.h"
 
 int Ov002_AiUsesMisfortune(Ov002Effect *effect) {
     int mask = Ov002_GetFittingSlotsInCurrentMode(effect);

@@ -1,8 +1,7 @@
 #include "../game/ov002_effect.h"
 #include "../game/ov002_duel.h"
-
-extern char gOv002_Duel_SlotActive[];
-extern int Ov002_GetSlotCardId(int player, int slot);
+#include "../game/ov002_battle.h"
+#include "../game/ov002_slot_stats.h"
 
 int Ov002_FitsSlotCard7(Ov002Effect *effect, int player, int slot) {
     int row = (player & 1) * (int)sizeof(Ov002Player);

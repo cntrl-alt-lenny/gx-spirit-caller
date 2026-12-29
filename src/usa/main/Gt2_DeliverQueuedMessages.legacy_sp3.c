@@ -5,7 +5,7 @@ int Gt2_DeliverQueuedMessages(Gt2Connection *connection) {
     int i;
     Gt2EarlyMessage *message;
 
-restart:
+restartAfterRemoval:
     for (i = DArray_GetCount(connection->earlyMessages) - 1; i >= 0; i--) {
         message = DArray_GetItem(connection->earlyMessages, i);
         if (message->sequence == connection->receiveSequence) {
@@ -16,7 +16,7 @@ restart:
                 return 0;
             }
             Gt2_RemoveQueuedMessage(connection, message, i);
-            goto restart;
+            goto restartAfterRemoval;
         }
     }
     return 1;

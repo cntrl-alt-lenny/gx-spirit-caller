@@ -1,22 +1,9 @@
 #include "game/ov002_prediction.h"
-
-extern int Card_IsMonster(int id);
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_CountsAsTwoTributes(int summoner, int id, int player, int slot);
-extern int Ov002_GetHandCardLevel(int side, int copy);
-extern int Ov002_GetNormalSummonOrSetMask(int player, int copy);
-extern int Ov002_AiWeighBattlePosition(int player, int attack, int defense);
-extern int Ov002_AiGetCardPositionPreference(int player, int id, int faceUp, int specialSummon);
-extern int Ov002_AiShouldKeepCard(int player, int priority, int id);
-extern int Ov002_AiFindPreferredTribute(int player, int forSummon);
-extern int Ov002_AiPickNextTribute(int player, int cardId, int mode, int chosenCount, u16 *chosen);
-extern int Ov002_AiGetTributeCount(int player, int copy, int checkSet);
-extern void Ov002_AiGetHighestAttackAndDefense(int player, int *attack, int *defence,
-        int faceUpOnly);
-extern void Ov002_AiPredictSummonedStats(int player, int id, int tributeCount, u16 *tributes,
-        int *stats);
-extern int Ov002_AiPrefersMonsterForSummonOrSet(int player, int card);
-extern int Ov002_AiAtRiskOfLethalAttack(int player);
+#include "game/card_text.h"
+#include "game/ov002_ai_targets.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_summon_rules.h"
 
 int Ov002_AiPickMonsterToSummonOrSet(int player, int *setMonster) {
     int stats[AI_STAT_WORDS];

@@ -1,9 +1,8 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/card_text.h"
+#include "../game/ov002_summon_rules.h"
 
-extern int Card_IsMonster(int id);
 extern u32 Card_GetLevel(int id);
-extern int Ov002_CanSpecialSummonCard(int player, int cardId);
-extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
 
 /* Monsters up to level 3 in the deck that can be Special Summoned. A copy that Parasite Paracide has
  * marked for this player is left out. */

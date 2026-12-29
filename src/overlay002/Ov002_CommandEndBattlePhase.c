@@ -1,10 +1,7 @@
 #include "game/ov002_command.h"
 #include "game/card_ids.h"
+#include "game/ov002_effects.h"
 
-extern int gOv002_PlayerTypes[];
-
-extern void Ov002_RemoveEffectsById(int index, int effectId, int removeAll);
-extern void Ov002_ClearBattleEffects(void);
 #include "game/ov002_screen_command.h"
 
 /* Only the console running this turn advances the battle step. */

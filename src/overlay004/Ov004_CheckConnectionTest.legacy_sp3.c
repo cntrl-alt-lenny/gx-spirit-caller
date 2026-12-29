@@ -1,9 +1,7 @@
+#include "game/dwc_ap.h"
 #include "ov004_wifi.h"
 
 extern u8 gOv004_TestSucceeded;
-
-extern int DwcAp_GetConnectionStatus(void);
-extern int DwcAp_StepConnection(void);
 
 void Ov004_CheckConnectionTest(UiTask *task, void *arg) {
     int result = DwcAp_StepConnection();

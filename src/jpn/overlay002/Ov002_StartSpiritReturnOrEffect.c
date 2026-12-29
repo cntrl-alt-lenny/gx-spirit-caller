@@ -1,6 +1,5 @@
 #include "../game/ov002_effect.h"
-
-extern int Ov002_StartOptionalActivation(Ov002Effect *effect, Ov002Effect *previous);
+#include "../game/ov002_start_effect.h"
 
 int Ov002_StartSpiritReturnOrEffect(Ov002Effect *self, Ov002Effect *arg) {
     if (self->category == 1 && self->event == 5) {

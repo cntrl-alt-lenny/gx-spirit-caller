@@ -1,20 +1,14 @@
+#include "game/card_ids.h"
 #include "game/ov002_turn.h"
 #include "game/ov002_battle.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_request.h"
+#include "game/ov002_slot_effects.h"
 
-extern char gOv002_HandCounts[]; /* First player's hand count. */
-enum { INFINITE_CARDS = 0x1401, HIEROGLYPH_LITHOGRAPH = 0x159f, ENERVATING_MIST = 0x1800 };
-
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern void Ov002_RequestHandLimitDiscard(int player, u32 excess);
+enum { INFINITE_CARDS = 0x1401, ENERVATING_MIST = 0x1800 };
 
 int Ov002_EnforceEndPhaseHandLimit(int turnPlayer) {
-    if (Ov002_CountActiveCards(INFINITE_CARDS) != 0) {
-        goto done;
-    }
-
-    {
+    if (Ov002_CountActiveCards(INFINITE_CARDS) == 0) {
         int limit = 6;
         if (Ov002_SlotHasEffect(turnPlayer, PLAYER_EFFECTS, HIEROGLYPH_LITHOGRAPH) != 0) {
             limit = 7;
@@ -24,15 +18,11 @@ int Ov002_EnforceEndPhaseHandLimit(int turnPlayer) {
             limit = 5;
         }
 
-        int playerOffset = (turnPlayer & 1) * sizeof(Ov002Player);
-        u32 count = *(u32 *)(gOv002_HandCounts + playerOffset);
-        if (count <= (u32)limit) {
-            goto done;
+        u32 count = gOv002_Duel.players[turnPlayer & 1].handCount;
+        if (count > (u32)limit) {
+            Ov002_RequestHandLimitDiscard(turnPlayer, count - limit);
+            return 0;
         }
-
-        Ov002_RequestHandLimitDiscard(turnPlayer, count - limit);
-        return 0;
     }
-done:
     return 1;
 }

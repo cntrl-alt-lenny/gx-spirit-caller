@@ -1,3 +1,5 @@
+#include "game/ov002_fusion_rules.h"
+
 extern unsigned int Card_GetType(int id);
 extern int Card_HasSameName(int first, int second);
 

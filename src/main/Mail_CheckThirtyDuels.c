@@ -1,7 +1,7 @@
+#include "game/mail_tables.h"
+#include "game/system_calls.h"
+
 struct SavedSystem;
-extern struct SavedSystem *GetSystemWork(void);
-extern int Duelist_GetRecord(int duelist, int result);
-extern void Mail_SendAfterThirtyDuels(int duelist);
 
 void Mail_CheckThirtyDuels(int duelist) {
     int result2, result0, result1;

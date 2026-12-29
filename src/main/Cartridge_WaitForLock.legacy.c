@@ -1,12 +1,11 @@
 /* Cartridge_WaitForLock: takes the slot, and returns with interrupts off. */
+#include "game/system_start.h"
 #include "game/cartridge_slot.h"
 #include <nitro/os_irq.h>
 
 #define SLOT_LOCK_WORD ((struct OSLockWord *)0x027fffe8)
 
 struct OSLockWord;
-extern unsigned short OS_ReadOwnerOfLockWord(struct OSLockWord *lock);
-extern int OS_TryLockCartridge(int lockId);
 
 void Cartridge_WaitForLock(int lockId, CartridgeLock *lock) {
     for (;;) {

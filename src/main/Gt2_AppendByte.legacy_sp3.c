@@ -1,7 +1,5 @@
-/* Gt2_AppendByte: bounds-checked 1-byte append to a growable buffer.
- * Asserts if count has already reached capacity. */
+#include "game/buddy_service.h"
 
-extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 extern char gGt2BufferLengthAssertText[];
 extern char gGt2BufferFileName[];
 

@@ -1,3 +1,5 @@
+#include "game/runtime_math.h"
+
 int __fpclassifyd(double value) {
     switch (((unsigned int *)&value)[1] & 0x7ff00000) {
     case 0x7ff00000:

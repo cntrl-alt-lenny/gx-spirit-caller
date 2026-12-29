@@ -1,6 +1,6 @@
+#include "game/dwc_search.h"
+#include "game/dwc_status.h"
 #include "game/dwc_match.h"
-
-extern int Dwc_HasError(void);
 
 /* Starts to report this console to the server list. Returns 1 if that worked, else 0. */
 int DwcMatch_StartReporting(void) {

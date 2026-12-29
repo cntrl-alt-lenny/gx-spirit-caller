@@ -1,11 +1,8 @@
 #include "../game/ov002_summon.h"
-
-extern int Ov002_FindFreeMonsterZoneUncapped(int player);
-extern int Ov002_CountActiveCards(int id);
-extern u32 Ov002_FindCard(u32 copy);
-extern int Ov002_FindInHand(int player, u32 copy);
-extern void Ov002_PayChainEnergyCost(int player);
-extern void Ov002_BeginSummonPlacement(void);
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_costs.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_slot_stats.h"
 
 void Ov002_StartSpecialSummon(
         int player, Ov002CardWord *card, int faceUp, int position, u32 sourceAndFlags) {

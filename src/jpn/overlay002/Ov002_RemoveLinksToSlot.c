@@ -1,6 +1,7 @@
-/* Pass the packed slot to Ov002_QueueRemoveSlotEffectByPair for both players and all 11 slots. */
+#include "../game/ov002_effects.h"
+#include "../game/ov002_queue.h"
 
-extern void Ov002_QueueRemoveSlotEffectByPair(int player, int slot, int source, int all);
+/* Pass the packed slot to Ov002_QueueRemoveSlotEffectByPair for both players and all 11 slots. */
 
 void Ov002_RemoveLinksToSlot(int lo, int hi)
 {

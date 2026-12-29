@@ -1,8 +1,8 @@
 #include "game/ov002_battle.h"
 #include "game/card_ids.h"
-
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern void Ov002_AppendSlotEffect(int player, int slot, int kindAndParameter, int pair, int value);
+#include "game/ov002_attack.h"
+#include "game/ov002_effects.h"
+#include "game/ov002_slot_stats.h"
 
 void Ov002_RecordSlotAttack(int player, int slot) {
     u32 *flags = &FLAGS(PLAYER_OFFSET(player), slot);

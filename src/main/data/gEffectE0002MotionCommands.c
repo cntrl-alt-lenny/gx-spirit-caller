@@ -2,7 +2,7 @@
 
 extern int gEffectE0002UnloadReturnCommands;
 extern u32 gEffectE0002PositionCommands[];
-extern unsigned char gEffectE0002AlphaCommands[];
+#include "game/script_fragments.h"
 
 u32 gEffectE0002MotionCommands[] = {
     SC_COPY(51, 36),

@@ -1,9 +1,9 @@
+#include "game/secure_session.h"
+#include "game/thread_ops.h"
 #include <nitro/os_sync.h>
 #include "game/dwc_http.h"
 
 extern void OS_GetLowEntropyData(unsigned int *out);
-extern void CPS_SslAddRandomSeed(void *data, int size);
-extern void OS_Sleep(unsigned int delay);
 
 /* A step's pause in the request thread: feeds the SSL random seed of an https request, returns 0
  * when the thread has been asked to stop, else sleeps 10 ms and returns 1. */

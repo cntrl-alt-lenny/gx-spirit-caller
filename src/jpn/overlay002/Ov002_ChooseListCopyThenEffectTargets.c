@@ -1,7 +1,5 @@
 #include "../game/ov002_effect_steps.h"
 
-extern int Ov002_RunEffectChoice(Ov002Effect *effect, Ov002Effect *previous);
-
 /* For card 0x1935: chooses a listed card and stores it as a target, then runs the Choose handler of
  * the first target's card, with the effect taking that card's id for the call. */
 int Ov002_ChooseListCopyThenEffectTargets(Ov002Effect *effect, Ov002Effect *previous) {

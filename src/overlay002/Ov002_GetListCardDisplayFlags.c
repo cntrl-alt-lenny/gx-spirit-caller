@@ -1,5 +1,8 @@
 #include "game/ov002_list.h"
 #include "game/ov002_effect_steps.h"
+#include "game/card_text.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_summon_rules.h"
 
 enum {
     LIST_FROM_FIELD = 1,
@@ -14,13 +17,6 @@ enum {
     LIST_TARGETED = 0x1000,
     LIST_OTHER_PLAYER = 0x8000
 };
-
-extern int Card_IsMonster(int id);
-extern u32 Ov002_FindCard(u32 copy);
-extern int Ov002_FindInGrave(int player, int copy);
-extern s32 Ov002_FindInRemoved(u32 player, u32 copy);
-extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
-extern int Ov002_CanSpecialSummonFromRemoved(int player, int cardPlayer, int index);
 
 /* Where a card of the open list is, and the marks it gets. A hidden list shows only the area and
  * the owner. */
@@ -71,7 +67,7 @@ int Ov002_GetListCardDisplayFlags(int index) {
                 flags |= LIST_CANNOT_SUMMON;
             }
         }
-        switch (cards[index].unk15) {
+        switch (cards[index].moveMarks) {
         case 1:
             flags |= 0x200;
             break;

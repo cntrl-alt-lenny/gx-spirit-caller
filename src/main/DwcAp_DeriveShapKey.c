@@ -1,5 +1,4 @@
-extern void DwcAp_DecodeShapData(void *in, unsigned char *out);
-extern void DwcAp_CopyDigestSlice(const void *data, void *out);
+#include "game/dwc_ap.h"
 
 void DwcAp_DeriveShapKey(void *ssid, void *key) {
     unsigned char decoded[24];

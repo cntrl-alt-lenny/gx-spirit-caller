@@ -1,12 +1,8 @@
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_prompt.h"
 #include "game/ov002_screen.h"
-
-extern int Ov002_AskYesNo(int text);
-extern int Ov002_TributeOwnSlots(int player, int mask);
-extern int Ov002_EffectFitsUnmarkedSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_StartMarkOncePerTurn(Ov002Effect *effect, Ov002Effect *unusedPrevious);
-extern int Ov002_IsTargetPicked(void);
+#include "game/ov002_leave_field.h"
+#include "game/ov002_start_effect.h"
 
 /* Chooses one or two tributes, asking before the second. targets[0] and targets[1] are the slot
  * masks of the two players, targets[2] counts the tributes. */

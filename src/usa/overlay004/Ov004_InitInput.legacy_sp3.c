@@ -1,12 +1,10 @@
+#include "../game/touch_panel.h"
 #include "ov004_wifi.h"
 
 #define STYLUS_START_MASK 2
 #define SAMPLES_PER_FRAME 4
 
 #include "../game/touch_calibration.h"
-extern void TP_RequestAutoSamplingStartAsync(u32 line, u32 frequency, void *entries, u32 count);
-extern void TP_WaitBusy(int mask);
-extern u32 TP_CheckError(u32 mask);
 
 void Ov004_InitInput(void) {
     TouchCalibration calibration;

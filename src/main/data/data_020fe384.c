@@ -4,7 +4,7 @@ extern u32 gPopupSpriteRetry[];
 extern int gPopupSpriteReturn;
 extern u32 gPopupSpriteFrame[];
 extern u32 gPopupSpriteOrder[];
-extern unsigned char gPopupSpritePosition[];
+#include "game/script_fragments.h"
 extern u32 gPopupSpriteOffsets[];
 
 u32 data_020fe384[29] = {

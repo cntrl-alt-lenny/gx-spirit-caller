@@ -1,4 +1,5 @@
 #include "game/ov002_field.h"
+#include "game/ov002_card_search.h"
 
 /* Count the cards in the player's grave whose ID passes the test. */
 int Ov002_CountInGraveWhere(int player, int (*test)(int id)) {

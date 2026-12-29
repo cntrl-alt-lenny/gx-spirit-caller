@@ -1,5 +1,6 @@
 #include "../../game/system_values.h"
 
+/* Task_InitQueues copies one mask to each queue in order. */
 unsigned char gTaskQueueMasks[12] = {
     0x00, 0x00, 0x01, 0x01, 0x07, 0x07, 0x07, 0x01, 0x07, 0x07, 0x01, 0x00,
 };

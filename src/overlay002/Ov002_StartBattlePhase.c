@@ -1,15 +1,14 @@
 #include "game/ov002_battle.h"
 #include "game/card_ids.h"
+#include "game/ov002_attack.h"
+#include "game/ov002_events.h"
+#include "game/ov002_prompt.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_slot_effects.h"
+
+/* Ov002_IsBattlePhaseSkipped  Whether the Battle Phase is skipped. */
 
 #define MSG_SKIP_BATTLE 0x136
-
-extern int Ov002_IsBattlePhaseSkipped(int player); /* Whether the Battle Phase is skipped. */
-extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
-extern void Ov002_ShowPrompt(int player, int text);
-extern void Ov002_QueueCommand(u16 command, u16 first, u16 second, u16 third);
-extern int Ov002_GetCurrentTurnEffectValue(int player, int slot, int effectId);
-extern void Ov002_QueueUpdateEffectNodeToClear(int player, int slot, int effectId, int value);
-extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
 
 /* Start the phase, then consume one pending 0x1a7a effect per call. */
 int Ov002_StartBattlePhase(int player) {

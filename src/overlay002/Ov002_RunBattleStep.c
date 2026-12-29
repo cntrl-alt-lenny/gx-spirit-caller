@@ -1,5 +1,6 @@
 #include "game/ov002_tables.h"
 #include "game/ov002_duel.h"
+#include "game/ov002_battle.h"
 
 int Ov002_RunBattleStep(int player)
 {

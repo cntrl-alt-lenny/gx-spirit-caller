@@ -1,7 +1,7 @@
 #include "game/ov002_ai.h"
-
-extern int Ov002_AiPickEquipTarget(Ov002Effect *effect, int player, int exclude, int allowFallback);
-extern int Ov002_GetSlotAttack(int player, int slot);
+#include "game/ov002_ai_targets.h"
+#include "game/ov002_prediction.h"
+#include "game/ov002_slot_stats.h"
 
 int Ov002_AiHasEquipTargetWith1300Attack(Ov002Effect *effect, Ov002Effect *unusedPrevious) {
     int slot = Ov002_AiPickEquipTarget(effect, effect->player, -1, 0);

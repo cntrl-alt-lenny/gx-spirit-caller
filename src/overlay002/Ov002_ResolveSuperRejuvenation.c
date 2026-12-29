@@ -1,6 +1,5 @@
 #include "game/ov002_chain.h"
-
-extern int Ov002_DrawCards(int player, int count);
+#include "game/ov002_piles.h"
 
 /* Draws one card per call, effect->value cards in all. EFFECTS.targetIndex counts those left. */
 int Ov002_ResolveSuperRejuvenation(Ov002Effect *effect) {

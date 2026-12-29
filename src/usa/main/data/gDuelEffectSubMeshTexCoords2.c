@@ -1,4 +1,8 @@
-unsigned char gDuelEffectSubMeshTexCoords2[16] = {
-    0x00, 0x08, 0x00, 0x00, 0x00, 0x08, 0x00, 0x10, 0x00, 0x10, 0x00, 0x10,
-    0x00, 0x10, 0x00, 0x00,
+#include "../../game/script_mesh.h"
+
+ScriptUV gDuelEffectSubMeshTexCoords2[4] = {
+    { 2048, 0 },
+    { 2048, 4096 },
+    { 4096, 4096 },
+    { 4096, 0 },
 };

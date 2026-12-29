@@ -1,12 +1,7 @@
 /* Takes one received IPv4 packet; it follows its Ethernet header. A packet whose source is its
  * destination is passed on without the checks. Without an address of our own only UDP is read. */
+#include "game/network_packets.h"
 #include "game/cps.h"
-
-extern int ip_isme(int address);
-extern u8 *check_frag(u8 *packet, int *complete);
-extern void dispatch_udp(CpsIpHeader *header, CpsUdpHeader *packet, unsigned int size);
-extern void dispatch_icmp(CpsIpHeader *header, u8 *packet, int size);
-extern void dispatch_tcp(CpsIpHeader *header, CpsTcpHeader *packet, int size);
 
 void dispatch_ip(u8 *packet, u32 length) {
     int reassembled;

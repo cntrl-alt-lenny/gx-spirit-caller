@@ -1,9 +1,8 @@
 #include "game/ov002_effects.h"
-
-extern int Card_IsMonster(int id);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
-extern void Ov002_QueueSetSlotCounter(int player, int slot, int value);
+#include "game/card_text.h"
+#include "game/ov002_events.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_slot_stats.h"
 
 int Ov002_TriggerEffectFromCounter(int cardId) {
     int side, slot, pass, firstSlot, lastSlot;

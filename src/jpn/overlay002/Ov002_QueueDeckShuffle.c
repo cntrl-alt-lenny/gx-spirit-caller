@@ -1,9 +1,8 @@
 #include "game/ov002_command_ids.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_queue_moves.h"
 
 #include "../game/ov002_duel.h"
-
-extern void Ov002_QueueCommand(unsigned short command, unsigned short b,
-                               unsigned short c, unsigned short d);
 
 void Ov002_QueueDeckShuffle(int player) {
     unsigned int seed = gOv002_Duel.randomSeed;

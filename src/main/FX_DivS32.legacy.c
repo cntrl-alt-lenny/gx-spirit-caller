@@ -1,3 +1,4 @@
+#include "game/runtime_math.h"
 #include <nitro/types.h>
 
 int FX_DivS32(int numer, int denom) {

@@ -1,7 +1,8 @@
 /* Gt2_AppendBigEndian16: bounds-checked 2-byte big-endian append to a growable
  * buffer. Asserts if writing 2 more bytes would exceed capacity. */
 
-extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
+#include "../game/buddy_service.h"
+
 extern char gGt2BufferShortSpaceAssertText[];
 extern char gGt2BufferFileName[];
 

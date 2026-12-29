@@ -1,7 +1,5 @@
 #include "game/ov002_summon.h"
 
-extern void Ov002_BeginSummonPlacement(void);
-
 void Ov002_StartFlipSummon(int player, int slot) {
     Ov002Slot *monster;
 

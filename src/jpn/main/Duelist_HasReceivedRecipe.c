@@ -1,3 +1,4 @@
+#include "../game/duelist.h"
 #include "../game/system_calls.h"
 
 /* Bit one in the saved duelist record gates the reward roll in StoryEvent_CheckDuelist. */

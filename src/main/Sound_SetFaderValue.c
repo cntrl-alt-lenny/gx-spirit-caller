@@ -1,3 +1,4 @@
+#include "game/sound_playback.h"
 #include "game/sound.h"
 
 /* Puts the ramp at a value, with no move left. */

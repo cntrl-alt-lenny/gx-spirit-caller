@@ -1,6 +1,6 @@
 #include "../game/ov002_field.h"
-
-extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_slot_effects.h"
 
 /* Graveyard copies of the card that are not marked used and have no player effect keyed to
  * them. */

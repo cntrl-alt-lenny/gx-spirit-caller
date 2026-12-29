@@ -1,7 +1,6 @@
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_battle.h"
-
-extern int Ov002_ReturnSlotToHand(Ov002Effect *effect, int player, int slot);
+#include "game/ov002_leave_field.h"
 
 int Ov002_ResolveReturnAttackerToHand(Ov002Effect *effect) {
     Ov002BattleCard *entry = &gOv002_BattleSides[DUEL.turnPlayer];

@@ -1,0 +1,1 @@
+int gGX_LoadBgExtPlttBank;

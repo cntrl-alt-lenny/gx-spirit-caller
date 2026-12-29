@@ -1,9 +1,5 @@
 #include "game/ov002_ai.h"
-
-extern int Ov002_CountMonsters(int player);
-extern int Ov002_CountSpellsAndTrapsWithFilters(int player, int countFaceUp, int countFaceDown,
-        int includeFieldZone);
-extern int Ov002_AiAcceptsFieldDuplicate(Ov002Effect *effect, Ov002Effect *previous);
+#include "game/ov002_field_counts.h"
 
 int Ov002_AiUsesCathedralOfNobles(Ov002Effect *effect, Ov002Effect *previous) {
     if (effect->category != 0) {

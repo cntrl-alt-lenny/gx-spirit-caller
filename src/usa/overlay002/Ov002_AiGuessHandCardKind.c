@@ -1,9 +1,8 @@
 #include "../game/ov002_ai.h"
+#include "../game/card_text.h"
+#include "../game/ov002_card_search.h"
 
 extern unsigned int Card_GetType(int id);
-extern int Card_IsMonster(int id);
-extern unsigned int Ov002_Random(unsigned int upperBound);
-extern int Ov002_ShouldOpenHand(int player);
 
 /* For a hidden hand, only the first half (rounded up) contributes real card types. */
 int Ov002_AiGuessHandCardKind(int player, int handIndex) {

@@ -1,4 +1,5 @@
 #include "game/angle_tables.h"
+#include "game/scene2d.h"
 
 #include "game/ov002_banner.h"
 #include <nitro/g2.h>
@@ -8,13 +9,10 @@ typedef unsigned short u16;
 struct Mtx22 { int _[4]; };
 
 struct SoundEntry;
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern void MTX_SetScale22_(int *matrix, int a, int b);
 extern void MTX_Rot22_(int *matrix, int a, int b);
 extern void MTX_ScaleApply22(int *in, int *out, int m01, int m23);
-extern void G2x_SetPlaneBrightness(volatile u16 *, int, int);
 extern void G2x_SetBGyAffine_(u32, const struct Mtx22 *, int, int, int, int);
-extern void Ov002_StartDuelBannerMode(Ov002Banner *banner, unsigned int mode, int index);
 extern char gOv002_MainBg2Transform[];
 extern char gOv002_MainBg3Transform[];
 

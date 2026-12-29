@@ -1,11 +1,10 @@
 #include "../game/ov002_effect.h"
+#include "../game/ov002_slot_stats.h"
 
 /* Ov002_FitsSlotSpiritualism: slot wrapper — opponent guard; for in-range idx also
  * require Ov002_IsTrapMonster; then card.id guard and Ov002_CanTargetSlot. */
 #include "../game/ov002_duel.h"
 
-extern int Ov002_IsTrapMonster(int player, int slot);
-extern int Ov002_CanTargetSlot(Ov002Effect *effect, int player, int slot);
 int Ov002_FitsSlotSpiritualism(Ov002Effect *self, int player, int idx) {
     Ov002Slot *sr;
     if (player == self->player)

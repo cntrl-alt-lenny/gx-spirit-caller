@@ -1,12 +1,8 @@
 #include "../game/ov002_ai.h"
 
-extern char gOv002_HandCounts[];
-extern int Ov002_AiAcceptsFieldDuplicate(Ov002Effect *effect, Ov002Effect *previous);
-
 int Ov002_AiUsesInfiniteCards(Ov002Effect *effect, Ov002Effect *previous) {
     if (Ov002_AiAcceptsFieldDuplicate(effect, previous) != 0) {
-        if (*(unsigned int *)(gOv002_HandCounts + (effect->player & 1) *
-                (int)sizeof(Ov002Player)) > 5) {
+        if (gOv002_Duel.players[effect->player & 1].handCount > 5) {
             return 1;
         }
     }

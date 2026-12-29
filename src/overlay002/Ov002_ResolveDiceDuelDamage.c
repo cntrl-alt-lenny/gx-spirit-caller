@@ -1,9 +1,8 @@
 #include "game/ov002_effect_steps.h"
+#include "game/ov002_costs.h"
+#include "game/ov002_request.h"
 
 #define ROLL_COUNT EFFECTS.targetIndex
-
-extern void Ov002_RequestDieRoll(int player, int slot);
-extern int Ov002_DealEffectDamage(Ov002Effect *effect, int side, int amount);
 
 /* Repeat ties. Rolls 1 to 5 deal 500 times the winning roll. A winning six deals 6000. */
 int Ov002_ResolveDiceDuelDamage(Ov002Effect *effect) {

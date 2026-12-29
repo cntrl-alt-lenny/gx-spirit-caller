@@ -1,17 +1,4 @@
-/* GsQuery_InitQueue: clear 3 fields with a volatile-forced reload between
- * stores. Sibling of OS_InitMutex.
- *
- *     mov r2, #0x0
- *     str r2, [r0, #0x4]
- *     ldr r1, [r0, #0x4]      ; volatile reload
- *     str r1, [r0, #0x0]
- *     str r2, [r0, #0x8]
- *     bx  lr
- *
- * The reload `ldr r1, [r0, #0x4]` after the immediately-prior store
- * is forced by reading a `volatile`-typed field — preserves the
- * load that mwcc would otherwise CSE-elide.
- */
+/* The volatile access forces a reload of the cleared tail when setting the head. */
 
 #include "../game/server_browser.h"
 

@@ -1,6 +1,6 @@
-/* Mb_CountTextUnits: halfword strlen. Shared epilogue (single `mov r0, r2;
- * bx lr` at tail; `beq` skips the loop to land there).
- */
+/* Count 16-bit units up to the first zero. */
+
+#include "../game/download_images.h"
 
 int Mb_CountTextUnits(const unsigned short *s) {
     unsigned short c = *s++;

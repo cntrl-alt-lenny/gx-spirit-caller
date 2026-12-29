@@ -1,5 +1,5 @@
-extern int DwcAp_TrySocketShutdown(void);
-extern int DwcAp_StepWirelessShutdown(void);
+#include "game/dwc_ap.h"
+
 extern void DwcNetCheck_StopWorker(void);
 extern void DwcNetCheck_FreeResources(void);
 

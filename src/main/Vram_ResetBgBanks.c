@@ -1,6 +1,7 @@
 /* Vram_ResetBgBanks: thunk — `resetBankForX_(gVramBankState_Bg)`. */
 
-extern unsigned short resetBankForX_(unsigned short *p);
+#include "game/vram_reset.h"
+
 extern unsigned short gVramBankState_Bg[];
 
 int Vram_ResetBgBanks(void) {

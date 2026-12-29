@@ -1,3 +1,5 @@
+#include <nitro/wm_state.h>
+
 extern void OS_GetMacAddress(unsigned char *out);
 
 unsigned short WM_GetDispersionScanPeriod(void) {

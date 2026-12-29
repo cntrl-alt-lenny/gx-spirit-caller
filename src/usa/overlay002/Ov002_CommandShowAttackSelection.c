@@ -1,4 +1,5 @@
 #include "../game/ov002_command.h"
+#include "../game/ov002_display_commands.h"
 
 #include "../game/ov002_screen_command.h"
 

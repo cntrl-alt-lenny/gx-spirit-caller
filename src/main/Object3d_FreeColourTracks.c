@@ -1,7 +1,7 @@
+#include "game/object_animation.h"
 #include "game/object3d.h"
 
 /* Free the cells of each entry before releasing the list and its owner. */
-extern void Memory_FreeBlock(void *block);
 
 int Object3d_FreeColourTracks(ColourTracks *group) {
     int i;

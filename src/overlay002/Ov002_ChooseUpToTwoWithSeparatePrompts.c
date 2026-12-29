@@ -1,26 +1,13 @@
 #include "game/ov002_effect_steps.h"
-
-/* The event value of a card that left a hand, see Ov002_QueueHandCardDeparture. */
-typedef struct {
-    u32 copy : 9;
-    u32 handPlayer : 1;
-    u32 : 1;
-    u32 sourcePlayer : 1;           /* whose effect moved the card */
-    u32 : 20;
-} HandDeparture;
-
-extern int Ov002_AskYesNo(int text);
-extern int Ov002_FitsUnchosenSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_IsTargetPicked(void);
+#include "game/ov002_choose_targets.h"
 
 /* Offers up to two targets, each with its own question, if an opposing effect took the card
  * from this player's hand. The computer always accepts. Without that, nothing is chosen. */
 int Ov002_ChooseUpToTwoWithSeparatePrompts(Ov002Effect *effect) {
-    HandDeparture *departure = (HandDeparture *)&effect->value;
-
     switch (EFFECTS.choiceState) {
     case 0:
-        if (effect->player != departure->sourcePlayer && effect->player == departure->handPlayer &&
+        if (effect->player != effect->handDeparture.sourcePlayer &&
+                effect->player == effect->handDeparture.handPlayer &&
                 Ov002_CountFittingSlots(effect)) {
             if (PLAYER_TYPE[effect->player] == COMPUTER_PLAYER) {
                 DUEL.dialogResult = 1;

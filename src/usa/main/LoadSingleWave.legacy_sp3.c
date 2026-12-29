@@ -1,14 +1,8 @@
+#include "../game/sequence_player.h"
+#include "../game/sound_commands.h"
+#include "../game/sound_files.h"
 #include <nitro/os_cache.h>
 #include "../game/library_objects.h"
-
-extern int SND_GetWaveDataAddress(SndWaveArc *waveArc, int index);
-extern int SND_GetWaveDataCount(SndWaveArc *waveArc);
-extern void *NNS_SndHeapAlloc(SndHeap *heap, int size, SndHeapDisposeCallback dispose,
-        int disposeArg1,
-    int disposeArg2);
-extern void SingleWaveDisposeCallback(void *memory, int size, int waveArc, int index);
-extern int NNS_SndArcReadFile(unsigned int file, void *dst, unsigned int size, int offset);
-extern void SND_SetWaveDataAddress(SndWaveArc *waveArc, int index, int address);
 
 /* Loads one wave of a wave archive. 1 when it is in memory. With a NULL heap a missing wave is not
  * loaded and 0 is returned. */

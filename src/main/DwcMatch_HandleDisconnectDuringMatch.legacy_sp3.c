@@ -1,11 +1,10 @@
+#include "game/datagrams.h"
+#include "game/dwc_status.h"
 #include <nitro/os_time.h>
 
 #include "game/dwc_match.h"
 
-extern int Dwc_GetSessionState(void);
 struct Gt2Socket;
-extern void Gt2_CloseAllConnections(struct Gt2Socket *socket);
-extern void GsNat_CancelNegotiation(int cookie);
 
 /* A connection closed while matching. Returns 0 outside of matching, else 1. A host does nothing
  * here. The others fail on `error`; without one, and unless this console is cancelling or closing

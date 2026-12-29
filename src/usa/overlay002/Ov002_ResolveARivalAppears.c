@@ -1,23 +1,17 @@
+#include "../game/ov002_chain_state.h"
 #include "game/ov002_choice_ids.h"
 #include "../game/ov002_duel.h"
-#include "../game/ov002_effect.h"
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_battle.h"
+#include "../game/ov002_field_selection.h"
+#include "../game/ov002_list_actions.h"
+#include "../game/ov002_prompt.h"
+#include "../game/ov002_slot_stats.h"
+#include "../game/ov002_summon.h"
 
-extern struct { char pad[0x5a8]; int mode; } gOv002_Chain;
-extern int gOv002_PlayerTypes[];
-
-extern int Ov002_IsTargetStillThere(Ov002Effect *effect, int index, int *location);
-extern u16 Ov002_GetTargetSlot(Ov002Effect *, int);
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_GetSlotLevel(int player, int slot);
-extern int Ov002_GetOwnListableHandAction(int a, int b, int c);
-extern void Ov002_ShowPrompt(int player, int text);
-extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
-extern int Ov002_IsTargetPicked(void);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
-extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
 int Ov002_ResolveARivalAppears(Ov002Effect *self) {
  int v, lo, hi;
- switch (gOv002_Chain.mode) {
+ switch (gOv002_Chain.resolveResult) {
  case 0x80:
   if (Ov002_IsTargetStillThere(self,0,0)) {
    v=Ov002_GetTargetSlot(self,0);

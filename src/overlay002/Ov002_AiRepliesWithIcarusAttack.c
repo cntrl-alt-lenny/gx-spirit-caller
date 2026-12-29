@@ -1,8 +1,6 @@
 #include "game/ov002_ai.h"
-
-extern int Ov002_AiCompareBoards(int player);
-extern int Ov002_FitsSlotDestroyOpposingCardTarget(Ov002Effect *effect, int player, int targetSlot);
-extern int Ov002_CountSlotsWhere(Ov002Effect *effect, Ov002SlotTest test);
+#include "game/ov002_prediction.h"
+#include "game/ov002_target_slot.h"
 
 int Ov002_AiRepliesWithIcarusAttack(Ov002Effect *effect) {
     if (Ov002_AiCompareBoards(effect->player) < 0) {

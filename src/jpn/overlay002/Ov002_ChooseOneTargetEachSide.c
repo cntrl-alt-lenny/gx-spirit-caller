@@ -1,11 +1,7 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_CanActivateWithTargetsOnBothSides(Ov002Effect *effect,
-        Ov002Effect *unusedContext);
-extern int Ov002_IsTargetPicked(void);
-extern int Ov002_AiPickFittingMonsterExcept(Ov002Effect *effect, int player, int attackOrder,
-        int defenceOrder, int skipSlot);
-extern int Ov002_FitsOpponentThenOwnSlot(Ov002Effect *effect, int player, int slot);
+#include "../game/ov002_activation.h"
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_choose_targets.h"
 
 int Ov002_ChooseOneTargetEachSide(Ov002Effect *effect, Ov002Effect *previous) {
     int first, second;

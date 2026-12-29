@@ -1,9 +1,8 @@
 #include "game/ov002_ai.h"
+#include "game/card_text.h"
+#include "game/ov002_card_search.h"
 
 extern unsigned int Card_GetType(int id);
-extern int Card_IsMonster(int id);
-extern int Ov002_CountMonstersInDeck(int player);
-extern int Ov002_CountInDeckByType(unsigned int player, unsigned int type);
 
 int Ov002_AiChooseDeckCardKind(unsigned int player) {
     unsigned int i;

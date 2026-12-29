@@ -1,12 +1,9 @@
 #include "../game/ov002_battle.h"
 #include "../game/ov002_effect_steps.h"
-
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern void Ov002_QueueMoveCopyHandToDeck(int player, int index, unsigned int onTop);
-extern int Ov002_ReturnSlotsToDeck(Ov002Effect *effect, int mask);
-extern int Ov002_QueueMoveCardFromSlotToDeckInBattle(Ov002Effect *effect, int combatant);
-extern int Ov002_DrawCards(int player, int count);
-extern void Ov002_QueueDeckShuffle(int player);
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_piles.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_queue_moves.h"
 
 /* The field, the graves and both hands go back to the decks. Then each player draws five cards. */
 int Ov002_ResolveFiberJar(Ov002Effect *effect) {

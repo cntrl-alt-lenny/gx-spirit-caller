@@ -5,15 +5,14 @@
  * orrs r0,r1,r0 -> first operand g->h0 picks dest (operand order).
  */
 
+#include "game/sound_load.h"
+
 typedef struct {
     unsigned short h0;   /* +0x00 */
     unsigned short h2;   /* +0x02 */
 } Flags;
 
 extern Flags gSoundLoadState;
-extern int  Sound_ProcessLoadQueue(void);
-extern int  Sound_GetStreamShortageLevel(void);
-extern void Sound_FillStreamBuffers(int r);
 
 int Sound_ProcessLoadWork(void) {
     int r = 0;

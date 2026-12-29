@@ -1,8 +1,7 @@
+#include "../game/heap_ops.h"
 #include "../game/library_objects.h"
 
 /* A negative alignment requests a block from the end of the heap. */
-extern void *AllocFromHead_frmheap(FndFrmHeapBody *heap, unsigned int size, unsigned int align);
-extern void *AllocFromTail_frmheap(FndFrmHeapBody *a, unsigned int size, unsigned int align);
 
 void *NNS_FndAllocFromFrmHeapEx(char *heap, int requested, int align) {
     int size = requested;

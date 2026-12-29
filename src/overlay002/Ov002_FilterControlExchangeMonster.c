@@ -1,10 +1,8 @@
+#include "game/ov002_ai_cards.h"
 #include "game/ov002_turn.h"
 #include "game/ov002_battle.h"
-
-enum { CREATURE_SWAP = 0x142a };
-
-extern int Ov002_CanChangeControl(int self, int idx, int id);
-extern int Ov002_IsUnaffectedBySpell(int player, int slot, int opposingEffect);
+#include "game/ov002_selection.h"
+#include "game/ov002_slot_stats.h"
 
 int Ov002_FilterControlExchangeMonster(int player,int area, int index) {
     int slot = area + index;

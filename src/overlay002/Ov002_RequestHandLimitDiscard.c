@@ -1,8 +1,7 @@
 #include "game/types.h"
+#include "game/ov002_request.h"
 
 enum { HAND_LIMIT = 0x80 };
-
-extern void Ov002_StartPlayerRequest(int player, int kind, u16 first, u16 second);
 
 void Ov002_RequestHandLimitDiscard(int player, u32 excess) {
     if (excess == 0) {

@@ -3,6 +3,10 @@
 
 #include "../game/script_objects.h"
 
+extern ScriptBackgroundData gStaffRollBackgrounds[];
+extern const char *gEffectE0013NumberGlyphPaths[];
+extern const char *gEffectE0014NumberGlyphPaths[];
+extern const char *gEffectE1138DigitTexturePaths[];
 extern ScriptModelData gDuelEffectSubPopupModels[];
 
 /* Readers index the descriptors. The unexplained bytes extend to the next label. */
@@ -34,6 +38,7 @@ struct EffectMeshes {
     ScriptMeshData entries[2];
     u32 unexplained[2];
 };
+extern struct EffectMeshes gEffectNumberMeshes;
 
 struct FloatAnimation {
     ScriptModelData model;

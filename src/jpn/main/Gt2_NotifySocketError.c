@@ -2,7 +2,6 @@
 
 extern char gGt2SocketAssertText[];
 extern char gGt2CallbackFileName[];
-extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 
 int Gt2_NotifySocketError(Gt2Socket *self) {
     if (self == 0) {

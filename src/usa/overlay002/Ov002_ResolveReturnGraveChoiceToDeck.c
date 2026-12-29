@@ -1,7 +1,7 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_FindInGrave(int player, int copy);
-extern int Ov002_QueueMoveCopyGraveToDeck(int player, int copy, int flag);
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_resolve_moves.h"
 
 int Ov002_ResolveReturnGraveChoiceToDeck(Ov002Effect *effect) {
     int copy;

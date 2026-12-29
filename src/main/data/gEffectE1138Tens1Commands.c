@@ -1,7 +1,7 @@
 #include "game/script_assets.h"
 #include "game/script_commands.h"
 
-extern unsigned char gEffectE1138Tens1Scale[];
+#include "game/script_fragments.h"
 extern u32 gEffectE1138ValueCommands[];
 
 u32 gEffectE1138Tens1Commands[] = {

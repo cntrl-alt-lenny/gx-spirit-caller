@@ -1,51 +1,54 @@
+#include "game/ov002_decision_cards.h"
+#include "game/ov002_effect_cards.h"
 #include "../game/ov002_effect.h"
+#include "../game/ov002_costs.h"
 
 typedef unsigned short u16;
 
-int Ov002_GetDiscardCostCount(Ov002Effect *p)
+int Ov002_GetDiscardCostCount(Ov002Effect *effect)
 {
-    switch (p->id) {
-    case 0x12f8:
-    case 0x12fe:
-    case 0x13f5:
-    case 0x1461:
-    case 0x1470:
+    switch (effect->id) {
+    case TRIBUTE_TO_THE_DOOMED:
+    case MAGIC_JAMMER:
+    case RETURN_OF_THE_DOOMED:
+    case LIGHTNING_VORTEX:
+    case JUDGMENT_OF_ANUBIS:
     case 0x14dc:
-    case 0x14de:
-    case 0x15a6:
-    case 0x15a8:
-    case 0x15ad:
-    case 0x15b1:
-    case 0x15b4:
-    case 0x15c7:
-    case 0x15e9:
-    case 0x15f9:
-    case 0x15fa:
-    case 0x15fc:
-    case 0x161c:
-    case 0x179e:
-    case 0x1805:
-    case 0x1844:
-    case 0x1845:
-    case 0x1848:
-    case 0x1849:
-    case 0x1851:
-    case 0x187a:
-    case 0x1887:
-    case 0x188e:
-    case 0x18c9:
+    case THE_DRAGONS_BEAD:
+    case CURSE_OF_AGING:
+    case RAIGEKI_BREAK:
+    case NON_AGGRESSION_AREA:
+    case XY_DRAGON_CANNON:
+    case XYZ_DRAGON_CANNON:
+    case COST_DOWN:
+    case DARK_CORE:
+    case XZ_TANK_CANNON:
+    case YZ_TANK_DRAGON:
+    case DARK_PALADIN:
+    case TRIBE_INFECTING_VIRUS:
+    case SPECIAL_HURRICANE:
+    case HALLOWED_LIFE_BARRIER:
+    case BACK_TO_SQUARE_ONE:
+    case MONSTER_REINCARNATION:
+    case MALICE_DISPERSION:
+    case DIVINE_WRATH:
+    case SPELL_PURIFICATION:
+    case A_FEATHER_OF_THE_PHOENIX:
+    case PHOENIX_WING_WIND_BLAST:
+    case FORCED_CEASEFIRE:
+    case ELEMENTAL_HERO_THUNDER_GIANT:
     case 0x190e:
-    case 0x192d:
+    case RISING_ENERGY:
     case 0x1953:
-    case 0x19ae:
-    case 0x19b6:
-    case 0x19db:
+    case ANCIENT_GEAR_DRILL:
+    case DAMAGE_CONDENSER:
+    case KARMA_CUT:
     case 0x19f3:
     case 0x1a09:
-    case 0x1a42:
-    case 0x1a6e:
-    case 0x1a70:
-    case 0x1a9b:
+    case HYSTERIC_PARTY:
+    case ELEMENTAL_HERO_AQUA_NEOS:
+    case NEO_SPACIAN_AQUA_DOLPHIN:
+    case FOSSIL_EXCAVATION:
     case 0x1adf:
     case 0x1b41:
     case 0x1b42:
@@ -53,33 +56,33 @@ int Ov002_GetDiscardCostCount(Ov002Effect *p)
     case 0x1b44:
         return 1;
     case 0x1446:
-    case 0x14a7:
-    case 0x183e:
+    case ROPE_OF_LIFE:
+    case SERIAL_SPELL:
         return 1;
-    case 0x1326:
-    case 0x1638:
-    case 0x16a6:
+    case DARKNESS_APPROACHES:
+    case EXCAVATION_OF_MAGE_STONES:
+    case SPELL_VANISHING:
         return 2;
-    case 0x1321:
+    case FINAL_DESTINY:
         return 5;
-    case 0xfe0:
-    case 0x114f:
-    case 0x1421:
-    case 0x147f:
+    case KURIBOH:
+    case THUNDER_DRAGON:
+    case TYPE_ZERO_MAGIC_CRUSHER:
+    case JOWGEN_THE_SPIRITUALIST:
     case 0x14d7:
     case 0x1594:
     case 0x15fd:
-    case 0x16b2:
-    case 0x16dd:
-    case 0x1727:
+    case CHIRON_THE_MAGE:
+    case CURSED_SEAL_OF_THE_FORBIDDEN_SPELL:
+    case ABYSS_SOLDIER:
     case 0x1754:
     case 0x1758:
-    case 0x1764:
-    case 0x1769:
-    case 0x179c:
-    case 0x1895:
+    case LIGHT_OF_JUDGMENT:
+    case BECKONING_LIGHT:
+    case KING_OF_THE_SWAMP:
+    case VAMPIRE_GENESIS:
     case 0x18c6:
-    case 0x18cb:
+    case DOUBLE_ATTACK:
     case 0x1900:
     case 0x191e:
     case 0x1936:

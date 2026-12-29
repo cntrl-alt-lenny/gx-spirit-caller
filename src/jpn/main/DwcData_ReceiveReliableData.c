@@ -1,9 +1,6 @@
+#include "../game/dwc_data.h"
+#include "../game/dwc_status.h"
 #include "../game/dwc_match.h"
-
-extern unsigned char Dwc_GetConnectionPlayerId(void *connection);
-extern int DwcData_GetMessageType(void *message);
-extern void DwcData_HandleMessageHeader(int playerId, void *data, int size);
-extern void Dwc_SetError(int kind, int detail);
 
 /* A reliably sent piece arrived: a header or a part of a body, by the player's receive state. */
 void DwcData_ReceiveReliableData(void *connection, void *data, int size) {

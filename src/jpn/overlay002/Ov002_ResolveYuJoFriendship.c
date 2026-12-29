@@ -1,12 +1,8 @@
 #include "../game/ov002_effect_steps.h"
-
-extern void Ov002_RequestCardPrompt(int player, int effectId);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern int Ov002_FindInHandById(int player, int cardId);
-extern int Ov002_FindCopyByCardId(int player, u32 cardId);
-extern int Ov002_AskYesNoAboutCard(int question, int copy);
-extern void Ov002_QueueShowHandCard(int player, int copy);
-extern void Ov002_QueueSetLifePoints(int player, int lifePoints);
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_display_commands.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_request.h"
 
 /* Asks the other player to shake hands. If they agree, or if the player shows UNITY from the hand,
  * both get half of all life points, rounded up. */

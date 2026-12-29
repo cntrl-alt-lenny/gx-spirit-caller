@@ -1,6 +1,6 @@
-extern int Ov002_CountFreeMonsterZonesFor(const void *unusedEffect, int player);
-extern int Ov002_CanSpecialSummon(int player);
-extern int Ov002_CountListableCards(int player, int card, int filter);
+#include "game/ov002_field_counts.h"
+#include "game/ov002_list_actions.h"
+#include "game/ov002_summon_rules.h"
 
 struct Ov002Effect;
 int Ov002_CanActivateDimensionFusion(struct Ov002Effect *a) {

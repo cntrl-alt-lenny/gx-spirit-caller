@@ -1,13 +1,10 @@
 #include "game/ov002_command.h"
 #include "game/ov002_prompt.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_display_commands.h"
+#include "game/ov002_piles.h"
 
-extern u32 Ov002_FindCard(u32 copy);
-extern int Ov002_FindInGrave(int player, int copy);
-extern int Ov002_FindInRemoved(u32 player, u32 copy);
-extern void Ov002_MoveGraveCopyToEnd(int player, int copy);
-extern void Ov002_MoveRemovedCopyToEnd(int player, u16 copy);
 #include "game/ov002_screen_command.h"
-extern int Ov002_IsScreenCommandBusy(int screen);
 
 /* Move the cursor to a card. A card in the grave or the removed pile is first moved to the end of it. */
 void Ov002_CommandHighlightCard(void) {

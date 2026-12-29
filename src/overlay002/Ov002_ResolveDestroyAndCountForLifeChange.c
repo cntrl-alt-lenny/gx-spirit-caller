@@ -1,10 +1,8 @@
 #include "game/ov002_effect_steps.h"
-
-extern unsigned int Ov002_CountSetBits(unsigned int bits);
-extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
-extern int Ov002_DealEffectDamage(Ov002Effect *card, int side, int amount);
-extern void Ov002_QueueGainLifePoints(int side, int amount);
-extern int Ov002_GetFittingSlots(void *effect);
+#include "game/ov002_costs.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_resolve_moves.h"
 
 int Ov002_ResolveDestroyAndCountForLifeChange(Ov002Effect *effect) {
     int mask;

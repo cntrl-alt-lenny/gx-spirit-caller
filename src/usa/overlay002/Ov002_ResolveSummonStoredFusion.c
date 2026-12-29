@@ -1,10 +1,8 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_FindInExtraDeckById(int player, int cardId);
-extern int Ov002_CanSpecialSummon(int player);
-extern int Ov002_CountFreeMonsterZones(int player);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp,
-        int sourceAndFlags);
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_summon.h"
+#include "../game/ov002_summon_rules.h"
 
 int Ov002_ResolveSummonStoredFusion(Ov002Effect *effect) {
     int extraIndex;

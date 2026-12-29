@@ -1,0 +1,1 @@
+void *gSndCaptureMessageSlots[8];

@@ -1,5 +1,6 @@
+#include "game/file_system.h"
+
 struct FSArchive;
-extern unsigned int FS_LoadArchiveTables(struct FSArchive *archive, void *tables, unsigned int limit);
 extern struct FSArchive gFsRomArchive;
 
 int FS_TryLoadTable(void *buffer, int size) {

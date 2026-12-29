@@ -1,3 +1,4 @@
+#include "../game/wifi_link.h"
 #include "../game/wifi_session.h"
 
 /* The online library's release function: gives a block back through the session. */

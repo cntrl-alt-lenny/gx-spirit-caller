@@ -1,6 +1,5 @@
 #include "../game/ov002_turn.h"
-
-extern int Ov002_GetSlotCardId(int player, int slot);
+#include "../game/ov002_slot_stats.h"
 
 /* Is this card in the slot, with its effect working, and not being taken off the field? */
 int Ov002_IsCardActiveAt(int player, int slot, int cardId) {

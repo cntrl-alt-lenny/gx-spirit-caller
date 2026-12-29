@@ -1,8 +1,7 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
-extern int Ov002_DrawCards(int player, int count);
-extern void Ov002_RequestDiscard(int player, int count, int monstersOnly, int opposingEffect);
+#include "game/ov002_piles.h"
+#include "game/ov002_request.h"
+#include "game/ov002_resolve_moves.h"
 
 int Ov002_ResolveDrawThenDiscard(Ov002Effect *effect) {
     int side;

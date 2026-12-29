@@ -1,6 +1,5 @@
-extern void *gDwcApSearch;
-extern void *gDwcApCallbacks;
-extern void DwcAp_FreeWorkBlock(int block, void *p, int size);
+#include "../game/dwc_ap.h"
+#include "../game/dwc_ap_blocks.h"
 
 void DwcAp_ReleaseSetupBlocks(void) {
     DwcAp_FreeWorkBlock(8, gDwcApCallbacks, 0xc);

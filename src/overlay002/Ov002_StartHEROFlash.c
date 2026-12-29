@@ -1,33 +1,25 @@
+#include "game/ov002_duel.h"
+#include "game/ov002_effect.h"
 #include "ov002_core.h"
-
-struct FbSelf {
-    u16 f0;
-    u16 b0   : 1;
-    u16 _pad : 5;
-    u16 kind : 6;
-};
+#include "game/ov002_card_search.h"
 
 extern const int gOv002_HEROFlashGraveCardIds[];
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern int Ov002_FindLastInGraveById(int player, int code);
-extern void Ov002_QueueRemoveFromPlayByGraveCopy(int player, void *card, int opposing);
 
-int Ov002_StartHEROFlash(struct FbSelf *self) {
+int Ov002_StartHEROFlash(Ov002Effect *self) {
     unsigned int i;
 
-    if (self->kind == 0x23)
+    if (self->event == EVENT_USE_SPELL_TRAP_TABLE)
         return 1;
 
     Ov002_BeginEventGroup();
 
     for (i = 0; i < 4; i++) {
-        int idx = Ov002_FindLastInGraveById(self->b0, gOv002_HEROFlashGraveCardIds[i]);
+        int idx = Ov002_FindLastInGraveById(self->player, gOv002_HEROFlashGraveCardIds[i]);
         if (idx < 0)
             continue;
         {
-            char *ptr = gOv002_Duel + (self->b0 & 1) * 0x868 + 0x18 + 0x400 + idx * 4;
-            Ov002_QueueRemoveFromPlayByGraveCopy(self->b0, ptr, 0);
+            char *ptr = (char *)&gOv002_Duel.players[self->player & 1].grave[idx];
+            Ov002_QueueRemoveFromPlayByGraveCopy(self->player, ptr, 0);
         }
     }
 

@@ -1,3 +1,4 @@
+#include "../game/duelist.h"
 #include "../game/system_calls.h"
 
 u32 Duelist_GetArea(int duelist) {

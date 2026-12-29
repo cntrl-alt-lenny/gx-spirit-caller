@@ -1,13 +1,11 @@
 /* Client: makes the premaster secret, sends it encrypted with the server's RSA public key and adds
  * the message to the handshake digests. */
+#include "../game/cps_numbers.h"
+#include "../game/network_packets.h"
 #include "../game/cps.h"
 
-extern void set_random(unsigned char *dst, int len);
-extern void CPSi_big_from_char(unsigned short *out, unsigned char *in, int length, int capacity);
 extern int enter_computebound(void);
 extern void exit_computebound(int id);
-extern void CPSi_big_power(unsigned short *out, unsigned short *base, unsigned short *exp, int n,
-    unsigned short *mod);
 
 void send_client_key_exchange(CpsSocket *socket) {
     CpsSsl *ssl = socket->ssl;

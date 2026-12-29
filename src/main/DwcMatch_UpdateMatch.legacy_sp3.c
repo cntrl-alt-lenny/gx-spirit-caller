@@ -1,15 +1,13 @@
+#include "game/dwc_peers.h"
+#include "game/dwc_search.h"
+#include "game/dwc_status.h"
+#include "game/nat_session.h"
+#include "game/peer_socket.h"
 #include <nitro/os_time.h>
 
 #include "game/dwc_match.h"
 
-extern int Dwc_HasError(void);
-extern int Dwc_GetSessionState(void);
-extern void GsReport_UpdateReporting(struct GsReport *report);
-extern void Gt2_UpdateSocket(struct Gt2Socket *socket);
-extern int DwcMatch_CheckBrowserResult(int result);
 extern int GsBrowser_UpdateBrowser(struct GsBrowser *browser);
-extern void DwcMatch_UpdateReporting(struct GsReport *report);
-extern void GsNat_UpdateNegotiations(void);
 
 /* Runs the matching: the time-outs of the current state, then the network objects. With
  * `runMatchLogic` 0 only the server entry and the socket are kept alive. */

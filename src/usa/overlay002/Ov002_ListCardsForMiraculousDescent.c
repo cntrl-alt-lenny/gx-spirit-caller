@@ -1,10 +1,9 @@
 #include "game/ov002_areas.h"
 #include "../game/ov002_duel.h"
 #include "ov002_core.h"
-extern int Card_IsMonster(int id);
+#include "../game/card_text.h"
+
 extern unsigned int Card_GetType(int id);
-extern int Ov002_CanSpecialSummonFromRemoved(int player, int cardPlayer, int index);
-extern int Ov002_IsCardVisible(int player, int area, int index);
 
 void Ov002_ListCardsForMiraculousDescent(int player, int unused1, int unused2) {
     unsigned i;

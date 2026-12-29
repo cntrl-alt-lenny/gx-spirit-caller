@@ -1,8 +1,8 @@
+#include "game/font_drawing.h"
+
 typedef unsigned char u8;
 typedef unsigned int u32;
 #include "game/tile_surface.h"
-
-extern void LetterChar(struct GlyphTile *a);
 
 void DrawGlyphLine(TileSurface *img, G2dFont *font, int x, int y, int n, Glyph *src) {
     GlyphTile a;

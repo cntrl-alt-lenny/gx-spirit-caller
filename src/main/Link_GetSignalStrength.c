@@ -1,8 +1,8 @@
 /* Link_GetSignalStrength — mode dispatch to two calls */
 
-extern int Link_ReadKind(void);
-extern int WM_GetLinkLevel(void);
-extern int Dwc_GetLinkLevel(void);
+#include "game/dwc_connections.h"
+#include "game/wifi_link.h"
+#include "game/wm_operations.h"
 
 int Link_GetSignalStrength(void) {
     switch (Link_ReadKind()) {

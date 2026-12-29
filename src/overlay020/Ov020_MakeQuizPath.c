@@ -1,3 +1,4 @@
+#include "game/runtime_string.h"
 #include "game/ov020_core.h"
 #include <nitro/std.h>
 
@@ -5,8 +6,6 @@
 
 extern char gOv020_LanguageMark[];        /* "#" */
 extern const char gOv020_LanguageLetters[];     /* "JEGFIS" */
-
-extern char *STD_SearchString(char *text, const char *pattern);
 
 /* Replace the # in the file name with the current language letter. */
 void Ov020_MakeQuizPath(char *path, int file) {

@@ -4,6 +4,8 @@
 #include "../game/ov002_records.h"
 #include "../game/ov002_turn.h"
 #include "game/card_ids.h"
+#include "../game/ov002_costs.h"
+#include "../game/ov002_effects.h"
 
 enum { LIFE_EFFECT_DAMAGE = 0, LIFE_BATTLE_DAMAGE = 1, LIFE_COST = 2 };
 
@@ -32,8 +34,6 @@ enum {
 };
 
 extern int Card_IsToon(int id);
-extern void Ov002_AppendSlotEffect(int player, int slot, int kindAndParameter, int pair, int value);
-extern int Ov002_IsScreenCommandBusy(int screen);
 
 /* Check for lethal damage first. The displayed number changes from step 3, the life points themselves
  * after that has finished. */

@@ -1,3 +1,4 @@
+#include "game/runtime_state.h"
 #include "game/script_state.h"
 
 int Rand_Next(void) {

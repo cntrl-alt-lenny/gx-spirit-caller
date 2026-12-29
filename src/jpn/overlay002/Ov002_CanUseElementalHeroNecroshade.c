@@ -1,8 +1,6 @@
 #include "../game/ov002_summon.h"
-
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_GetHandCardLevel(int side, int copy);
-extern int Ov002_CountUnusedInGraveWithoutPlayerEffect(int player, int cardId);
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_field_counts.h"
 
 int Ov002_CanUseElementalHeroNecroshade(int player, int copy) {
     if (Ov002_CountFreeMonsterZones(player) != 0 && Ov002_GetHandCardLevel(player, copy) >= 5 &&

@@ -1,6 +1,4 @@
-extern int Ov002_SkipInitialDuelStep(void);
-extern int Ov002_RunDuelPlayStep(void);
-extern int Ov002_RunDuelResultStep(void);
+#include "../../game/ov002_turn.h"
 
 int (*gOv002_DuelSteps[])(void) = {
     Ov002_SkipInitialDuelStep,

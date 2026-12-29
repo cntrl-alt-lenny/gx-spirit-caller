@@ -1,8 +1,8 @@
+#include "../game/dwc_peers.h"
+#include "../game/dwc_status.h"
 #include <nitro/os_time.h>
 
 #include "../game/dwc_match.h"
-
-extern void *Dwc_AllocateMemory(int allocationKind, int size);
 
 typedef struct {
     unsigned char isEnabled;

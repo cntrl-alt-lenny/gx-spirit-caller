@@ -1,8 +1,5 @@
 #include "game/ov002_field.h"
-
-extern void Ov002_ClearDuelBytes(void *dst, int size);
-extern void Ov002_CopyCardWord(Ov002CardWord *dst, const Ov002CardWord *src);
-extern void Ov002_WriteSlotFlag(int player, int slot, int flag, int value);
+#include "game/ov002_slot_stats.h"
 
 /* Puts a card into an empty Spell or Trap slot. Slot flags: 0, the controller is not the owner;
  * 20, SLOT_SET_THIS_TURN; 8, the card has been face up. */

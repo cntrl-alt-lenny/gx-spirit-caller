@@ -1,5 +1,6 @@
 #include "../../game/data_strings.h"
 
+/* The LLC/SNAP header ends with the IPv4 type 0x0800. The remaining bytes are padding. */
 unsigned char gLlcSnapIpHeader[12] = {
     0xaa, 0xaa, 0x03, 0x00, 0x00, 0x00, 0x08, 0x00,
     0x00, 0x00, 0x00, 0x00,

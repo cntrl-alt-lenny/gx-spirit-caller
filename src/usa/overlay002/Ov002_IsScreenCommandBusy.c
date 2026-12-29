@@ -2,14 +2,10 @@
 #include "../game/ov002_view.h"
 #include "../game/ov002_dialog.h"
 
-extern int Ov002_IsDialogBlocking(Ov002Dialog *dialog);
-extern int Ov002_IsDuelBannerActive(Ov002Banner *banner);
-extern int Ov002_IsBoardBusy(Ov002BoardView *board);
-extern int Ov002_AreBoardCardsMoving(Ov002BoardEntries *board);
-extern int Ov002_IsDuelStatusBusy(Ov002DuelStatus *status);
+extern Ov002Animation gOv002_DuelEffects;
+
 extern Ov002BoardView gOv002_BoardView;
 extern Ov002Dialog gOv002_Dialog;
-extern Ov002Animation gOv002_DuelEffects;
 
 /* Whether the part of the screen that the command uses is still busy. A number without a case here
  * asks about the board, also if no command has that number. */

@@ -1,17 +1,8 @@
 #include "game/ov002_areas.h"
 #include "game/ov002_duel.h"
-
-extern void Ov002_ClearEffectsReferringToCopy(Ov002CardWord *card);
-extern void Ov002_ClearCopyKindThreeEffects(int copy);
-extern void Ov002_InitMonsterSlot(int player, int slot, const Ov002CardWord *card, int value,
-        int active);
-extern void Ov002_InitSpellOrTrapSlot(int player, int slot, const Ov002CardWord *card, int faceUp);
-extern void Ov002_PutOnTopOfDeck(int player, const Ov002CardWord *card);
-extern void Ov002_PutOnBottomOfDeck(int player, const Ov002CardWord *card);
-extern void Ov002_AddToExtraDeck(int player, const Ov002CardWord *card);
-extern void Ov002_AddToGrave(const Ov002CardWord *card);
-extern void Ov002_AddToRemoved(const Ov002CardWord *card, int value);
-extern int Ov002_AddToHand(int player, const Ov002CardWord *card);
+#include "game/ov002_effects.h"
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_slot_stats.h"
 
 /* For slots, value packs face-up state below battle position. For the Deck,
  * a non-zero value selects the bottom. Removed cards keep the value. */

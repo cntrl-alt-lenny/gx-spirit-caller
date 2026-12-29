@@ -1,17 +1,11 @@
 #include "../game/ov002_prediction.h"
 #include "game/ov002_decision_cards.h"
+#include "../game/ov002_attack.h"
+#include "../game/ov002_field_counts.h"
 
 /* Below every real amount, so the first candidate wins the comparison. */
 #define NO_DAMAGE_YET (-0x10000)
 
-extern int Ov002_CanAttackDirectlyWithoutBlockers(int player, int slot);
-extern int Ov002_GetDirectAttackEffectMode(int player, int slot, int includeOwn);
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int Ov002_CanAttackMonster(int player, int slot, int targetPlayer, int targetSlot,
-        int checkRestrictions);
-extern int Ov002_AiShouldAttemptAttack(int player, int attacker, int target, int checkCost);
-extern void Ov002_AiPredictAttack(int player, int source, int target, int mandatory,
-        Ov002AttackPrediction *out);
 extern void Ov002_CopyDuelBytes(void *destination, const void *source, int size);
 
 /* Whether this monster should attack, with the prediction in out. If it can attack directly, only that

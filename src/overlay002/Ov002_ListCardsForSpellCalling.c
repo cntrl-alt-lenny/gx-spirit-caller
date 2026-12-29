@@ -1,9 +1,7 @@
 #include "game/ov002_effect_steps.h"
 
-extern int Ov002_FindFreeSpellZone(int player);
 extern u32 Card_GetType(int id);
 extern u32 Card_GetIcon(int id);
-extern int Ov002_IsSpellTrapSetBlocked(int cardId);
 
 /* Lists the Spells with icon 5 in the Deck that may be set, if a back-row zone is free. */
 void Ov002_ListCardsForSpellCalling(int player, int unusedEffectId, int unusedFilter) {

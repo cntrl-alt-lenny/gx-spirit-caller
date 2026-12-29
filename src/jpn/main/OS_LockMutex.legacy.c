@@ -1,9 +1,9 @@
+#include "../game/cps.h"
 #include <nitro/os_irq.h>
 #include <nitro/os_thread.h>
 
 extern void OSi_EnqueueTail(OSThread *thread, OSMutex *mutex);
 extern void OS_SleepThread(void *queue);
-extern OSThreadInfo gOsThreadInfo;
 
 /* Waits until the mutex is free. The thread that holds it may lock it again: count says how
  * often. */

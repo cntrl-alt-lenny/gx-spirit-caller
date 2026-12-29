@@ -76,7 +76,7 @@ int Ov006_UpdateRecipeList(RecipePage *page) {
                     newRows = 1;
                 }
                 if (scrollBar->action) {
-                    goto update;
+                    goto updateRecipeDisplay;
                 }
             }
             Ov006_FindTouchedInRecipeList(page, x, y, &touched);
@@ -111,7 +111,7 @@ int Ov006_UpdateRecipeList(RecipePage *page) {
                                 page->request.kind = RECIPE_REQUEST_DIALOG;
                                 page->request.a = DIALOG_LEAVE_UNSAVED;
                                 page->request.b = 0;
-                                goto update;
+                                goto updateRecipeDisplay;
                             }
                             PLAY_SOUND(SOUND_RETURN);
                             Ov006_RestoreDeck(store);
@@ -182,7 +182,7 @@ int Ov006_UpdateRecipeList(RecipePage *page) {
                 page->request.kind = RECIPE_REQUEST_DIALOG;
                 page->request.a = DIALOG_LEAVE_UNSAVED;
                 page->request.b = 0;
-                goto update;
+                goto updateRecipeDisplay;
             }
             PLAY_SOUND(SOUND_RETURN);
             Ov006_RestoreDeck(store);
@@ -298,7 +298,7 @@ int Ov006_UpdateRecipeList(RecipePage *page) {
             }
         }
     }
-update:
+updateRecipeDisplay:
     {
         ListPlace *place = &page->places[page->kind];
 

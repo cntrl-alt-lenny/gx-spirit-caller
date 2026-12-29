@@ -1,11 +1,8 @@
 #include "game/ov002_effect_steps.h"
-
-extern char gOv002_Duel_DeckCount[];
-extern int Ov002_CanActivateOncePerTurn(Ov002Effect *effect, Ov002Effect *unusedContext);
+#include "game/ov002_activation.h"
 
 int Ov002_CanActivateOnceWithDeck(Ov002Effect *effect, Ov002Effect *context) {
-    unsigned int v = *(unsigned int *)(gOv002_Duel_DeckCount + (effect->player & 1) *
-            (int)sizeof(Ov002Player));
+    unsigned int v = gOv002_Duel.players[effect->player & 1].deckCount;
 
     if (v == 0) {
         return 0;

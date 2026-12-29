@@ -1,7 +1,6 @@
+#include "game/sound_capture.h"
+#include "game/sound_commands.h"
 #include <nitro/snd.h>
-
-extern void NNSi_SndCaptureBeginSleep(void);
-extern void SND_StopTimer(int channels, int capture, unsigned int alarms, int d);
 
 void BeginSleep_nns_snd_main(void *arg) {
     int saved;

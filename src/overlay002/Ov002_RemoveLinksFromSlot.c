@@ -1,4 +1,5 @@
 #include "game/ov002_effects.h"
+#include "game/ov002_slot_effects.h"
 
 void Ov002_RemoveLinksFromSlot(int sourcePlayer, int sourceSlot) {
     int player, slot;

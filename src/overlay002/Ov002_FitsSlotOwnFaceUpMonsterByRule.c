@@ -1,8 +1,7 @@
 #include "game/ov002_effect_steps.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_target_monster.h"
 
-extern int Ov002_CanSlotGoToGrave(int player, int index);
-extern int Ov002_SlotHasAttribute(int player, int slot, int bit);
-extern int Ov002_SlotMatchesCardId(int player, int slot, int cardId);
 extern unsigned int Card_GetType(int id);
 extern int Card_IsRoid(int id);
 extern int Card_IsChrysalis(int card);

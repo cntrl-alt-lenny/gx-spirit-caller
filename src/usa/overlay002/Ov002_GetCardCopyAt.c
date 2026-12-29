@@ -1,4 +1,5 @@
 #include "../game/ov002_battle.h"
+#include "../game/ov002_slot_stats.h"
 
 /* gOv002_Battle.savedSlots[0] and [1]. */
 extern Ov002Slot gOv002_SavedBattleSlots[];

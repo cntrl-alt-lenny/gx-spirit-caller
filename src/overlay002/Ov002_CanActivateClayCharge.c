@@ -1,8 +1,7 @@
 #include "game/ov002_battle.h"
 #include "game/ov002_chain.h"
 #include "game/ov002_decision_cards.h"
-
-extern int Ov002_SlotMatchesCardId(int player, int slot, int cardId);
+#include "game/ov002_slot_stats.h"
 
 /* An attack must target the player's own Elemental Hero Clayman. */
 int Ov002_CanActivateClayCharge(Ov002Effect *effect) {

@@ -1,15 +1,11 @@
+#include "game/ov002_decision_cards.h"
 #include "../game/ov002_effect_steps.h"
-#include "game/ov002_ai_cards.h"
 #include "../game/ov002_battle.h"
 #include "../game/ov002_turn.h"
-
-/* Named in ov002_decision_cards.h, which cannot be included beside ov002_effect_cards.h. */
-#define SPELL_ECONOMICS 0x17a3
-#define SKILL_DRAIN 0x166c
+#include "../game/ov002_costs.h"
+#include "../game/ov002_field_counts.h"
 
 extern u32 Card_GetType(int id);
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int Ov002_CountCopyEffects(int copy, int effectId);
 
 /* Life Points the acting side pays to use the effect; for Wall of Revealing Light, the least that
  * can be paid. For some cards this depends on the effect's category or event. */
@@ -38,15 +34,15 @@ int Ov002_GetLifePointCost(Ov002Effect *effect) {
     case WEED_OUT:
     case GOBLIN_OUT_OF_THE_FRYING_PAN:
     case MALFUNCTION:
-    case 0x1af6:
+    case COUNTER_CLEANER:
     case 0x1b57:
         cost = 500;
         break;
-    case 0x1295:
-    case 0x12c3:
+    case GEAR_GOLEM_THE_MOVING_FORTRESS:
+    case BRAIN_CONTROL:
     case PREMATURE_BURIAL:
-    case 0x1684:
-    case 0x17a7:
+    case SASUKE_SAMURAI_2:
+    case ENCHANTING_FITTING_ROOM:
     case FULFILLMENT_OF_THE_CONTRACT:
     case RE_FUSION:
         cost = 800;
@@ -56,21 +52,21 @@ int Ov002_GetLifePointCost(Ov002Effect *effect) {
     case SEVEN_TOOLS_OF_THE_BANDIT:
     case CONFISCATION:
     case DELINQUENT_DUO:
-    case 0x1393:
+    case SEAL_OF_THE_ANCIENTS:
     case 0x14b6:
     case 0x14c7:
     case EXCHANGE_OF_THE_SPIRIT:
-    case 0x159f:
+    case HIEROGLYPH_LITHOGRAPH:
     case ROPE_OF_SPIRIT:
     case DIFFUSION_WAVE_MOTION:
     case MAGICAL_SCIENTIST:
     case SKILL_DRAIN:
     case CHAOS_EMPEROR_DRAGON_ENVOY_OF_THE_END:
     case WALL_OF_REVEALING_LIGHT:
-    case 0x17f4:
+    case ABYSSAL_DESIGNATOR:
     case FOREST_GUARD_GREEN_BABOON:
-    case 0x1922:
-    case 0x1932:
+    case SYSTEM_DOWN:
+    case TRIAGE:
     case 0x1935:
     case DARK_DEAL:
     case RITUAL_FOREGONE:
@@ -79,25 +75,25 @@ int Ov002_GetLifePointCost(Ov002Effect *effect) {
         break;
     case 0x14ab:
     case AUTONOMOUS_ACTION_UNIT:
-    case 0x162b:
+    case MY_BODY_AS_A_SHIELD:
         cost = 1500;
         break;
     case INJECTION_FAIRY_LILY:
     case 0x156a:
     case FINAL_COUNTDOWN:
     case DIMENSION_FUSION:
-    case 0x19d5:
+    case DEMISE_KING_OF_ARMAGEDDON:
         cost = 2000;
         break;
     case CYBER_STEIN:
         cost = 5000;
         break;
     case DARK_MAGIC_CURTAIN:
-    case 0x12fd:
+    case SOLEMN_JUDGMENT:
     case JUDGMENT_OF_PHARAOH:
     case 0x17bc:
     case RETURN_FROM_THE_DIFFERENT_DIMENSION:
-    case 0x1b05:
+    case VANITY_S_CALL:
         cost = DUEL.players[side & 1].lifePoints >> 1;
         break;
     case 0x11cf:
@@ -106,14 +102,14 @@ int Ov002_GetLifePointCost(Ov002Effect *effect) {
         }
         break;
     case 0x143e:
-    case 0x1628:
+    case SENRI_EYE:
         if (effect->category != 0) {
             cost = 100;
         }
         break;
     case CARD_SHUFFLE:
     case RECYCLE:
-    case 0x18d2:
+    case SHIFTING_SHADOWS:
         if (effect->category != 0) {
             cost = 300;
         }
@@ -121,7 +117,7 @@ int Ov002_GetLifePointCost(Ov002Effect *effect) {
     case HORN_OF_LIGHT:
     case MALEVOLENT_NUZZLER:
     case ULTIMATE_OFFERING:
-    case 0x1367:
+    case INSPECTION:
     case SOUL_DEMOLITION:
     case ARCHFIENDS_OATH:
         if (effect->category != 0) {

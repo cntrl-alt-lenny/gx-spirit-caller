@@ -7,7 +7,13 @@
  *
  * The three variables belong to this file: the functions reach the later two by their distance from
  * the first, which mwccarm only does for variables that the file defines. */
+#include "game/scene.h"
 #include "game/ov010_core.h"
+
+/*
+ * Scene_ReturnToPrevious  goes back to the scene before; 0: there is none
+ * Scene_SetFunction  the scene to run from now on
+ */
 
 #define MAPPING_1D 0x10                     /* of DISPCNT, for sprites with tiles */
 #define BITMAP_MAPPING_MASK 0x400060        /* 0: bitmap sprites lie in a picture 128 wide */
@@ -17,9 +23,6 @@
 Allocator gOv010_Allocator = {0};
 AnimationControl gOv010_AnimationControl = {0};         /* set up, but not used */
 Scene gOv010_Scene = {0};
-
-extern int Scene_ReturnToPrevious(void);             /* goes back to the scene before; 0: there is none */
-extern void Scene_SetFunction(SceneStep scene); /* the scene to run from now on */
 
 int Ov010_StartScene(int mode) {
     u32 value;

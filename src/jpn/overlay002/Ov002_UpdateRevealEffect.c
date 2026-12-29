@@ -2,13 +2,12 @@ struct Ov002BoardEntries;
 #include "game/ov002_ai_cards.h"
 #include "../game/ov002_animation.h"
 #include <runtime/stdio.h>
+#include "../game/scene2d.h"
 
 extern Ov002BoardView gOv002_BoardView;
 extern char gOv002_CardPictureNameFormat[];
 extern char gOv002_SharedCardEffectPath[];
-extern Ov002BoardCard *Ov002_FetchBoardCardEntry(struct Ov002BoardEntries *board, int player, int area, int index);
 struct SoundEntry;
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 
 static inline int contains(int i, Ov002SpriteEffect *p) {
     for (; i < SPRITE_EFFECT_SLOTS; i++, p++) {

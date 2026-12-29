@@ -1,6 +1,5 @@
 #include "game/ov002_ai.h"
 
-extern int Ov002_EffectFitsSlot(Ov002Effect *effect, int player, int slot);
 extern unsigned int Card_GetLevel(int id);
 
 int Ov002_AiUsesSpiritualEarthArtKurogane(Ov002Effect *effect) {

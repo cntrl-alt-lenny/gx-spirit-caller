@@ -1,11 +1,9 @@
+#include "game/thread_ops.h"
 #include <nitro/types.h>
 #include <nitro/os_sync.h>
 #include <nitro/os_time.h>
 #include "game/dwc_http.h"
 
-extern void DwcAuth_SetStatus(int status);
-extern int DwcAuth_ProcessReply(void);
-extern void OS_Sleep(unsigned int delay);
 extern unsigned long long _ll_udiv(unsigned long long a, unsigned long long b);
 
 /* The login's thread: waits for each request and either ends with a status or, 5 seconds later,

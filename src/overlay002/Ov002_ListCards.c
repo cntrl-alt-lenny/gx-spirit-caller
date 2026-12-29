@@ -1,5 +1,6 @@
 #include "game/ov002_list.h"
 #include "game/ov002_card_tables.h"
+#include "game/ov002_list_actions.h"
 
 int Ov002_ListCards(int player, int card, int filter) {
     int handler = Ov002_FindCardListHandlerIndex((u16)card);

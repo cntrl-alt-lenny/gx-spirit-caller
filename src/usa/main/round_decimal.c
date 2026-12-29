@@ -1,6 +1,6 @@
 /* Rounds a number of digit characters to its first `n` digits and drops the zeros at the end; an
  * exact half goes to the even digit. */
-#include "game/base_ten.h"
+#include "../game/base_ten.h"
 
 void round_decimal(BaseTen *d, int n) {
     signed char *p;
@@ -9,7 +9,7 @@ void round_decimal(BaseTen *d, int n) {
     int carry;
 
     if (n < 0) {
-    zero:
+    resetToZero:
         d->power10 = 0;
         d->used = 1;
         d->digitBytes[0] = '0';
@@ -52,7 +52,7 @@ void round_decimal(BaseTen *d, int n) {
         d->used = 1;
         d->digitBytes[0] = '1';
     } else if (n == 0) {
-        goto zero;
+        goto resetToZero;
     } else {
         d->used = n;
     }

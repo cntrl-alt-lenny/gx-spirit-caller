@@ -1,3 +1,4 @@
+#include "../game/server_list.h"
 #include "../game/server_browser.h"
 
 #include <runtime/stdio.h>
@@ -6,13 +7,7 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct HostEntry {
-    char *name;
-    char **aliases;
-    unsigned short addrtype;
-    unsigned short length;
-    unsigned int **addr_list;
-} HostEntry;
+#include "../game/host_entry.h"
 
 struct BytePair {
     u8 bytes[2];
@@ -21,10 +16,7 @@ struct BytePair {
 extern const char *gGsListServerHostOverride;
 extern char gGsServerListHostFormat[];
 
-extern int GsServerList_HashName(const signed char *s, unsigned int divisor);
 extern int Gs_ParseIpv4Address(char *text);
-extern HostEntry *SOC_GetHostByName(char *name);
-extern int Gs_CloseSocket(int socket);
 
 int GsServerList_ConnectToListServer(GsServerList *list) {
     GsSockAddr address;
@@ -49,7 +41,7 @@ int GsServerList_ConnectToListServer(GsServerList *list) {
             return GS_LIST_LOOKUP_ERROR;
         }
         dst = (struct BytePair *)&address.address;
-        src = (const struct BytePair *)*host->addr_list;
+        src = (const struct BytePair *)*host->addresses;
         dst[0] = src[0];
         dst[1] = src[1];
     }

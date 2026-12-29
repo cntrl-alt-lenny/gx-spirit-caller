@@ -1,8 +1,9 @@
+#include "../game/sequence_player.h"
+#include "../game/sound_capture.h"
 #include <nnsys/fnd.h>
 #include "../game/library_objects.h"
 
 extern FndList gSndStrmList;
-extern void NNS_SndFreeAlarm(int bit);
 
 /* Undoes NNS_SndStrmSetup for a stream that does not play. */
 void ShutdownStrm(SndStrm *strm) {

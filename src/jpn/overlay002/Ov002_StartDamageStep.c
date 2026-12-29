@@ -1,32 +1,18 @@
 #include "../game/ov002_battle.h"
 #include "game/card_ids.h"
+#include "../game/ov002_display_commands.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_slot_stats.h"
 
 /* Direct array indexing changes the loads when the target is revealed. */
 #define INDEXED_SLOT(p, s) \
     (*(Ov002Slot *)((char *)&DUEL + PLAYER_OFFSET(p) + 0x30 + SLOT_OFFSET(s)))
 #define SLOT_COPY(p, s) COPY(INDEXED_SLOT(p, s).card)
 
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_IsSlotFaceUpWithoutFlags1Or2(int player, int slot);
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_SlotHasEffectKind(int player, int slot, int effectId, int kind);
-extern int Ov002_GetSlotEffectValue(int player, int slot, int effectId);
-extern void Ov002_QueueCommand(u16 command, u16 first, u16 second, u16 third);
 extern void Ov002_QueueAddSlotEffect(int player, int slot, u16 effectKey, int kindAndParameter,
         u16 value);
-extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
-extern void Ov002_QueueFlipCard(int player, int index, int checkFlip, int card, int extra);
-extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern void Ov002_QueueShowCardEffect(int player, int cardId);
-extern void Ov002_QueueSendCardId(int player, int cardId);
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
-extern void Ov002_QueueSetDuelFlag(int bit, int val);
-extern void Ov002_QueueSetPlayerFlag(int player, int bit, int enabled);
-extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
-extern void Ov002_RecordEvent(int event, u32 details);
-extern int Ov002_HaveBattleParticipantsChanged(void);
-extern int Ov002_GetBattleStatModifier(int cardId, int attacking);
-extern void Ov002_RefreshBattleStats(int apply);
 
 /* Enter the damage step. Check for effects before and after revealing the target. */
 int Ov002_StartDamageStep(int player) {
@@ -153,6 +139,7 @@ int Ov002_StartDamageStep(int player) {
         {
             int offset = PLAYER_OFFSET(player);
             int index = SLOT_OFFSET(BATTLE.slot);
+            /* Keep the byte offset for flags and faceUp to match the indexed load. */
             u32 flags = *(u32 *)(gOv002_Duel_SlotFlags + offset + index);
             u32 faceUp = *(u16 *)(gOv002_Duel_SlotActive + offset + index);
 

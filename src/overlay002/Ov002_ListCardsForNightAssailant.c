@@ -1,7 +1,7 @@
 #include "game/ov002_duel.h"
+#include "game/ov002_list_actions.h"
 
 extern int Card_GetFlipKind(int id);
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 void Ov002_ListCardsForNightAssailant(int side, int unused, int excluded)
 {
     unsigned int i = 0;

@@ -1,11 +1,13 @@
+#include "game/gs_encoding.h"
+
 extern int gGsRandomSeed;
 
-void Gs_SetRandomSeed(int a0) {
-    int r1;
-    if (a0 != 0) {
-        r1 = a0 & ~0x80000000;
+void Gs_SetRandomSeed(int seed) {
+    int maskedSeed;
+    if (seed != 0) {
+        maskedSeed = seed & ~0x80000000;
     } else {
-        r1 = 1;
+        maskedSeed = 1;
     }
-    gGsRandomSeed = r1;
+    gGsRandomSeed = maskedSeed;
 }

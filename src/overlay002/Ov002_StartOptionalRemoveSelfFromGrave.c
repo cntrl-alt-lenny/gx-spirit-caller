@@ -1,11 +1,10 @@
 #include "game/ov002_effect.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_queue_moves.h"
+#include "game/ov002_start_effect.h"
+#include "game/ov002_summon_rules.h"
 
 #include "game/ov002_duel.h"
-
-extern int Ov002_CanRemoveSelfForSummon(Ov002Effect *effect);
-extern int Ov002_StartOptionalActivation(Ov002Effect *effect, Ov002Effect *previous);
-extern int Ov002_FindInGrave(int player, int copy);
-extern void Ov002_QueueRemoveFromPlayByGraveCopy(int player, void *card, int opposing);
 
 int Ov002_StartOptionalRemoveSelfFromGrave(Ov002Effect *self, Ov002Effect *previous) {
     int result;

@@ -1,7 +1,2 @@
-/* gGpiSocketAddressError (48 bytes, 4-aligned): string constant. "There was an error getting a
- * socket's addres." (45 chars + NUL, zero-padded to 48 bytes (automatic from array size > literal
- * length)). Reader(s): No outgoing relocs in this span (plain text, not pointers) -- relocs.txt cross-
- * checked over 0x021005b4-0x021005e4. Not const: ground truth section is .data (delinks.txt); matches
- * this wave's canonical non-const char[] convention (gOv008_CardPicturePathFormat.c).
- */
+/* Error message used by Gpi_OpenConnectionSockets. */
 char gGpiSocketAddressError[48] = "There was an error getting a socket's addres.";

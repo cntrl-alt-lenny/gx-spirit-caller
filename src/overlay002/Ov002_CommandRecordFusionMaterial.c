@@ -1,4 +1,7 @@
 #include "game/ov002_command.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_piles.h"
+#include "game/ov002_screen.h"
 
 typedef union {
     unsigned int raw;
@@ -19,13 +22,7 @@ extern struct {
     unsigned short rest : 3;
     u16 other;
 } gOv002_DuelCardRecords[];
-extern char gOv002_Duel_GraveCount[];
-extern void *Ov002_GetCardWordByCopy(int copy);
-extern unsigned int Ov002_FindCard(unsigned int copy);
-extern int Ov002_FindInGrave(int player, int copy);
-extern void Ov002_MoveGraveCopyToEnd(int player, int copy);
 #include "game/ov002_screen_command.h"
-extern int Ov002_IsScreenCommandBusy(int screen);
 static inline int pack(u16 hi, u16 lo) {
     return lo | (hi << 16);
 }
@@ -62,7 +59,7 @@ void Ov002_CommandRecordFusionMaterial(void) {
         }
         COMMAND_QUEUE.step++;
         if (area == GRAVE) {
-            if (*(int *)(gOv002_Duel_GraveCount + (player & 1) * (int)sizeof(Ov002Player)) - 1 !=
+            if ((int)gOv002_Duel.players[player & 1].graveCount - 1 !=
                     Ov002_FindInGrave(player, copy)) {
                 Ov002_MoveGraveCopyToEnd(player, (u16)copy);
                 Ov002_StartScreenCommand(0x16, player, area, copy);

@@ -1,10 +1,10 @@
+#include "../game/wireless_scan.h"
+#include "../game/wm_operations.h"
 #include <nitro/os_irq.h>
 #include <nitro/wcm.h>
 #include "../game/library_objects.h"
 #include "../game/wireless_library.h"
 
-extern int WM_EndDCF(int callback);
-extern void WcmWmcbEndDCF(WmEvent *event);
 extern WcmWork *gWcmWork;
 
 int WCM_DisconnectAsync(void) {
@@ -32,7 +32,7 @@ int WCM_DisconnectAsync(void) {
         WcmSetPhase(WCM_PHASE_DISCONNECTING);
         gWcmWork->notifyId = WCM_NOTICE_DISCONNECT;
     } else {
-        switch (WM_EndDCF((int)WcmWmcbEndDCF)) {
+        switch (WM_EndDCF(WcmWmcbEndDCF)) {
         case WM_ERRCODE_OPERATING:
             WcmSetPhase(WCM_PHASE_DISCONNECTING);
             gWcmWork->notifyId = WCM_NOTICE_DISCONNECT;

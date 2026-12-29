@@ -1,8 +1,5 @@
+#include "game/peer_socket.h"
 #include "game/datagrams.h"
-
-extern int Gt2_CheckAuthReply(const unsigned char *a, const unsigned char *b);
-extern int Gt2_NotifyConnectionAttempt(Gt2Socket *socket, Gt2Connection *connection, int address,
-                                       int port, int latency, void *message, int size);
 
 /* GT2_MESSAGE_RESPONSE: if the response is right, the game is asked whether it accepts the
  * connection; without a function for that the connection is closed. */

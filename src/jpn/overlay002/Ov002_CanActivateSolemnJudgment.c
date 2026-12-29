@@ -1,4 +1,5 @@
 #include "../game/ov002_duel.h"
+#include "../game/card_text.h"
 
 struct F2498_H {
     u16 b0 : 1;
@@ -22,7 +23,6 @@ struct F2498_Self {
     struct F2498_W w;
 };
 
-extern int Card_IsMonster(int id);
 extern int IsValue12D3Or147E(int card);
 
 int Ov002_CanActivateSolemnJudgment(struct F2498_Self *self, struct F2498_Self *p) {

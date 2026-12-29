@@ -1,4 +1,5 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/ov002_target_monster.h"
 
 /* A targetable face-up Attack Position monster of the other player. */
 int Ov002_FitsSlotTargetOpposingAttackMonster(Ov002Effect *effect, int player, int slot) {

@@ -1,15 +1,12 @@
+#include "game/ov002_areas.h"
 #include "game/ov002_tables.h"
 #include "game/ov002_summon.h"
 #include "game/ov002_effect_steps.h"
+#include "game/ov002_events.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_summon_rules.h"
 
 extern char gOv002_Duel_PlayerFlags[];
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_CanSpecialSummonExceptSource(int player, int sourceId);
-extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern void Ov002_StartSpecialSummon(int player, Ov002CardWord *card, int faceUp, int position,
-        u32 sourceAndFlags);
 
 int Ov002_ResolveSummonSheepOrLambTokens(Ov002Effect *effect) {
     int count = 0;
@@ -36,8 +33,7 @@ int Ov002_ResolveSummonSheepOrLambTokens(Ov002Effect *effect) {
             return 0;
         }
         if (effect->event != EVENT_USE_SPELL_TRAP_TABLE) {
-            if ((*(u32 *)(gOv002_Duel_PlayerFlags + (effect->player &
-                    1) * (int)sizeof(Ov002Player)) >>
+            if ((gOv002_Duel.players[effect->player & 1].slots[PLAYER_EFFECTS].flags >>
                     16) & 1) {
                 return 0;
             }

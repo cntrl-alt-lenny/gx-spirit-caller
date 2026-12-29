@@ -1,8 +1,8 @@
+#include "../game/dwc_status.h"
 #include <nitro/os_time.h>
 
 #include "../game/dwc_match.h"
 
-extern void Dwc_SetError(int kind, int detail);
 extern void MI_CpuCopyBytes(const void *source, void *destination, int size); /* copies bytes */
 
 /* Takes the next piece of a message body; a complete message goes to the game. */

@@ -1,18 +1,6 @@
 #include "../game/ov004_core.h"
 #include "../game/destructor.h"
-/* __sinit_ov004_022097fc: CodeWarrior per-TU static-initializer stub.
- *
- *     stmdb sp!, {r3, lr}
- *     ldr   r0, =gOv004_Dialog       ; ctor argument (the object)
- *     bl    Ov004_ConstructDialog             ; ctor(&obj)
- *     ldr   r0, =gOv004_Dialog
- *     ldr   r1, =Ov004_DestroyDialog        ; dtor to register
- *     ldr   r2, =gOv004_DialogDestructor        ; atexit-chain slot
- *     bl    __register_global_object       ; CW runtime's dtor-chain registrar
- *     ldmia sp!, {r3, pc}
- *
- * Same 0x2c-byte CodeWarrior shape as ov005's `__sinit_*` set.
- */
+/* Construct the dialog and register its destructor. */
 
 #include <runtime/sinit.h>
 

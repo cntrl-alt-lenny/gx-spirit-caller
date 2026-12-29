@@ -1,7 +1,6 @@
 #include "../game/ov002_battle.h"
 #include "../game/ov002_chain.h"
-
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
+#include "../game/ov002_selection.h"
 
 /* Selection filter: any opposing hand card, or an opposing field card the current effect fits. */
 int Ov002_GetOpponentHandOrSlotAction(int player, int area, int index) {

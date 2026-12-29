@@ -1,22 +1,12 @@
+#include "game/clock_read.h"
+#include "game/pxi_callbacks.h"
 #include <nitro/pxi.h>
 
 #define RTC_TAG 5
 
-typedef struct {
-    int busy;
-    void (*callback)(int result, int arg);
-    void *out;
-    void *out2;
-    int arg;
-    unsigned int command;
-    int pending;
-    void (*alarm)(void);
-} RtcState;
+#include "game/rtc_state.h"
 
 extern unsigned short gRtcInitDone;
-extern RtcState gRtcState;
-extern void PXI_SetFifoRecvCallback(int slot, void (*value)(int, unsigned int, int));
-extern void RtcCommonCallback(int unused, unsigned int message, int error);
 
 void RTC_Init(void) {
     if (gRtcInitDone != 0) {

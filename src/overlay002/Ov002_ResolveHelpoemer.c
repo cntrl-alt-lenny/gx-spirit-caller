@@ -1,7 +1,6 @@
 #include "game/ov002_chain.h"
-
-extern int Ov002_FindInGrave(int player, int copy);
-extern int Ov002_ResolveRandomOpponentDiscard(Ov002Effect *effect, Ov002Effect *unusedPrevious);
+#include "game/ov002_card_search.h"
+#include "game/ov002_resolve_moves.h"
 
 /* Discards only while this card is still in the grave. */
 int Ov002_ResolveHelpoemer(Ov002Effect *effect, Ov002Effect *previous) {

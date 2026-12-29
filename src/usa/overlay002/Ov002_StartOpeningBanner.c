@@ -1,20 +1,18 @@
 struct Ov002Animation;
 #include "../game/background_load.h"
-#include "game/ov002_banner.h"
-#include "game/ov002_screen.h"
+#include "../game/ov002_banner.h"
+#include "../game/ov002_screen.h"
 #include <nitro/g2.h>
 #include <nitro/gx.h>
 #include <nitro/mi.h>
+#include "../game/ov002_animation.h"
+#include "../game/scene2d.h"
 
 typedef unsigned int u32;
 typedef unsigned short u16;
 extern int Duel_IsShadowDuel(void);
-extern void *File_Load(const char *path, int alignment, int group);
-extern void Memory_Free(void *block);
 extern int Vram_ResetBgBanks(void);
 extern int Vram_ResetObjBanks(void);
-extern void G2x_SetPlaneBrightness(volatile u16 *, int, int);
-extern int Ov002_StartDuelEffect(struct Ov002Animation *effects, int mode, int argument);
 extern char gOv002_ShadowOpeningBg2Path[], gOv002_ShadowDuelOpeningBg3Path[];
 extern char gOv002_DuelStartBannerPath1[], gOv002_OpeningBg3Path[];
 extern struct Ov002Animation gOv002_DuelEffects;

@@ -1,20 +1,20 @@
+#include "game/ov004_cursor_moves.h"
 #include "ov004_wifi.h"
-
 
 /* Button input for the on-screen number pad. The D-pad moves the cursor, A presses the key under it
  * (keys that are switched off only make the error sound) and B deletes the last character. */
 void Ov004_ReadNumberPadButtons(void) {
     if (Ov004_IsKeyRepeated(UI_KEY_LEFT)) {
-        Ov004_MoveNumberPadCursor(0);
+        Ov004_MoveNumberPadCursor(UI_MOVE_LEFT);
     }
     if (Ov004_IsKeyRepeated(UI_KEY_UP)) {
-        Ov004_MoveNumberPadCursor(1);
+        Ov004_MoveNumberPadCursor(UI_MOVE_UP);
     }
     if (Ov004_IsKeyRepeated(UI_KEY_RIGHT)) {
-        Ov004_MoveNumberPadCursor(2);
+        Ov004_MoveNumberPadCursor(UI_MOVE_RIGHT);
     }
     if (Ov004_IsKeyRepeated(UI_KEY_DOWN)) {
-        Ov004_MoveNumberPadCursor(3);
+        Ov004_MoveNumberPadCursor(UI_MOVE_DOWN);
     }
 
     if (Ov004_IsKeyPressed(UI_KEY_A)) {

@@ -1,11 +1,10 @@
+#include "../game/wireless_scan.h"
 #include "../game/network_tables.h"
 #include <nitro/wm_state.h>
 
 #include "../game/library_objects.h"
 
 extern WcmWork *gWcmWork;
-extern unsigned int WCM_UpdateOption(unsigned int flags);
-extern unsigned short WcmGetNextScanChannel(int previous);
 extern void MI_CpuCopyBytes(void *src, void *dst, int n);
 
 void WcmEditScanExParam(char *bssid, unsigned char *ssid, unsigned int option) {

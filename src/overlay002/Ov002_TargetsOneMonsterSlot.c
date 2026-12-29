@@ -1,4 +1,5 @@
 #include "game/ov002_effect_steps.h"
+#include "game/ov002_choose_targets.h"
 
 int Ov002_TargetsOneMonsterSlot(Ov002Effect *effect) {
     u16 target;

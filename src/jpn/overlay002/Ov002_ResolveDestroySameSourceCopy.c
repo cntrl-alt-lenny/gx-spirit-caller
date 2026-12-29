@@ -1,6 +1,5 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
+#include "../game/ov002_leave_field.h"
 
 /* Destroys the source slot if it still holds the source copy. */
 int Ov002_ResolveDestroySameSourceCopy(Ov002Effect *effect) {

@@ -1,9 +1,8 @@
 #include "game/ov002_battle.h"
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
-extern int Card_IsMonster(int id);
-extern int Ov002_CanSpecialSummonCard(int player, int cardId);
+#include "game/card_text.h"
+#include "game/ov002_activation_summon.h"
+#include "game/ov002_summon_rules.h"
 
 /* Against an opponent's attack: needs a hand monster that can be Special Summoned. */
 int Ov002_CanActivateAHeroEmerges(Ov002Effect *effect, Ov002Effect *context) {

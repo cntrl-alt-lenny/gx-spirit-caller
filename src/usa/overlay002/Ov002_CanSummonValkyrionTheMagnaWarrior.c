@@ -1,13 +1,10 @@
 #include "../game/ov002_duel_tables.h"
 #include "../game/ov002_summon.h"
 #include "game/ov002_effect_cards.h"
-
-extern int Ov002_CountInHand(int player, int cardId);
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
-extern int Ov002_IsZoneUsable(int player, int slot);
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_slot_stats.h"
+#include "../game/ov002_summon_rules.h"
 
 /* Each of the three cards must be in the hand or able to be Tributed, on either side (face up on the
  * other one). Only a zone that opens on the player's own side adds room. */

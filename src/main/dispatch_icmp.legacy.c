@@ -1,10 +1,7 @@
 /* Takes an ICMP packet whose checksum and addresses are right: a reply to our ping, or a request
  * that we answer. */
+#include "game/network_packets.h"
 #include "game/cps.h"
-
-extern int valid_IP(int source, int destination);
-extern void process_icmp_reply(CpsIpHeader *header, CpsIcmpHeader *packet, unsigned int size);
-extern void reply_icmp(CpsIpHeader *header, CpsIcmpHeader *packet, int length);
 
 void dispatch_icmp(CpsIpHeader *header, u8 *packet, int size) {
     if (calc_checksum(packet, size) != 0xffff) {

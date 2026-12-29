@@ -1,7 +1,6 @@
 #include "game/ov002_chain.h"
-
-extern void Ov002_TributeOwnSlot(int player, int slot);
-extern int Ov002_GetUncappedSlotCounterCount(int player, int slot);
+#include "game/ov002_counters.h"
+#include "game/ov002_leave_field.h"
 
 /* Tributes the card itself and keeps its number of counters in targets[0]. */
 int Ov002_StartMiracleJurassicEgg(Ov002Effect *effect) {

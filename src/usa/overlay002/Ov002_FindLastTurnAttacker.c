@@ -1,8 +1,7 @@
 #include "../game/ov002_turn.h"
 #include "../game/ov002_battle.h"
 #include "game/card_ids.h"
-
-extern int Ov002_GetSlotEffectValue(int player, int slot, int effectId);
+#include "../game/ov002_slot_effects.h"
 
 int Ov002_FindLastTurnAttacker(int player) {
     int slot;

@@ -1,16 +1,14 @@
 #include "../game/ov002_battle.h"
 #include "../game/ov002_chain.h"
 #include "../game/ov002_event_detail.h"
+#include "../game/card_text.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_slot_stats.h"
+#include "../game/ov002_summon_rules.h"
 
-extern int Ov002_CanSpecialSummon(int player);
-extern u32 Ov002_FindCard(u32 copy);
-extern int Ov002_FindFreeMonsterZone(int player);
-extern void *Ov002_GetCardWord(int player, int area, int index);
-extern int Card_IsMonster(int id);
-extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
 extern int Card_IsToon(int id);
 extern int Card_IsSpecialSummonOnly(int card);
-extern int Ov002_HasFaceUpToonWorld(int arg);
 
 /* Require exactly one battle destruction sent to the Graveyard in this group. Recheck the copy. */
 int Ov002_CanActivateTimeMachine(Ov002Effect *effect) {

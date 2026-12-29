@@ -1,8 +1,8 @@
 #include "game/ov002_effect_steps.h"
+#include "game/card_text.h"
+#include "game/ov002_summon_rules.h"
 
-extern int Card_IsMonster(int id);
 extern unsigned int Card_GetType(int id);
-extern int Ov002_CanSpecialSummonCard(int player, int cardId);
 
 void Ov002_ListCardsForDinosaurHandSummon(int player, int unusedEffectId, int filter) {
     int id = ((Ov002CardWord *)(((char *)&DUEL) + (player & 1) * (int)sizeof(Ov002Player) + filter *

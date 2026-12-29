@@ -1,8 +1,6 @@
+#include "../game/heap_ops.h"
+#include "../game/sequence_player.h"
 #include "../game/library_objects.h"
-
-extern void *NNS_FndCreateFrmHeapEx(void *memory, unsigned int len, unsigned short arg);
-extern int InitHeap(SndHeap *pool, void *heap);
-extern void NNS_FndDestroyFrmHeap(void *p);
 
 /* Reserve the aligned header first. The remaining space holds the frame heap. */
 void *NNS_SndHeapCreate(char *ptr, int size) {

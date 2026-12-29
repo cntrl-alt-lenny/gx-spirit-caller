@@ -1,13 +1,9 @@
 #include "../game/ov002_chain.h"
-#include "game/ov002_screen.h"
+#include "../game/ov002_screen.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_prompt.h"
 
-extern int Ov002_CountFittingSlots(Ov002Effect *effect);
-extern void Ov002_ShowPrompt(int player, int text);
-extern void Ov002_StartSlotSelection(int player, int selectionCard, int filter);
-extern int Ov002_IsTargetPicked(void);
-extern int Ov002_EffectFitsUnmarkedSlot(Ov002Effect *effect, int player, int slot);
 #include "../game/ov002_screen_command.h"
-extern int Ov002_TributeOwnSlots(int player, int mask);
 
 /* The player picks monsters to Tribute, at most as many as the opponent has deck cards.
  * Ov002_CanTribute can also allow monsters of the opponent. targets[0] and targets[1] are

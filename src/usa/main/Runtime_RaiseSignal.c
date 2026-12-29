@@ -1,3 +1,4 @@
+#include "../game/runtime_state.h"
 #include <nitro/os_sync.h>
 
 typedef struct Obj { char pad[8]; int f8; int fc; } Obj;
@@ -10,7 +11,6 @@ extern ThreadState gOsThreadInfo;
 extern State gRuntimeLockOwners;
 extern State gCriticalRegionNestCounts;
 extern Callback gSignalHandlers[];
-extern void exit(int arg);
 int Runtime_RaiseSignal(int n) {
     Callback callback;
     if (n < 1 || n > 7) return -1;

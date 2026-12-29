@@ -1,42 +1,15 @@
+#include "game/ov002_decision_cards.h"
+#include "game/ov002_effect_cards.h"
 #include "../game/ov002_turn.h"
-#include "game/card_ids.h"
+#include "../game/card_text.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_costs.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_slot_stats.h"
+#include "../game/ov002_summon_materials.h"
+#include "../game/ov002_summon_rules.h"
 
 enum { SPECIAL_SUMMON_MASK = 4 };
-enum { GRADIUS = 0x1414, TOON_DARK_MAGICIAN_GIRL = 0x154a, GRAVITY_AXE_GRARL = 0x165e };
-
-extern int Card_IsMonster(int id);
-extern s32 Ov002_FindInDeck(s32 side, s32 copy);
-extern s32 Ov002_FindInHand(int player, u32 copy);
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_CountFaceUpCardsOf(int player, int id);
-extern int Ov002_CountFaceUpCards(int cardId);
-extern int Ov002_CountFaceUpSlotMatches(int player, int cardId);
-extern int Ov002_HasFaceUpToonWorld(int arg);
-extern int Ov002_CountMonsters(int player);
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_CountTributableMonstersExcept(int self, int excludeKey);
-extern int Ov002_IsCardProhibited(int cardId, int copy);
-extern int Ov002_GetHandCardLevel(int side, int copy);
-extern int Ov002_PassesCardBanAndLifePointChecks(int player, int cardId);
-extern int Ov002_CanSpecialSummon(int player);
-extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
-extern int Ov002_HasMothSummonTribute(int summoner, int cardId);
-extern int Ov002_HasSpecialSummonTribute(int summoner, int cardId);
-extern int Ov002_HasRequiredSpecialSummonTributes(int summoner, int cardId);
-extern int Ov002_HasTributesForCard6757(int player, int cardId);
-extern int Ov002_HasSpellTrapSummonMaterials(int player, int id);
-extern int Ov002_HasRequiredSummonMonster(int player, int cardId);
-extern int Ov002_CanSummonElementalHeroNeoBubbleman(int player, int cardId);
-extern int Ov002_CanSummonGateGuardian(int player);
-extern int Ov002_CanSummonValkyrionTheMagnaWarrior(int player);
-extern int Ov002_HasTributesForCard5097(int player);
-extern int Ov002_HasPairedSummonMaterials(int player, int cardId);
-extern int Ov002_CanSummonLavaGolem(int player);
-extern int Ov002_HasLowLevelOpposingTribute(int player);
-extern int Ov002_HasExtraDeckSummonMaterials(int player, int cardId);
-extern int Ov002_HasSummonRemovalMaterials(int player, int card);
-extern int Ov002_HasLightAndDarkSummonMaterials(int player, int card);
-extern int Ov002_HasFreeOrTributableMonsterZone(int player, int useGeneralTributeCheck);
 
 int Ov002_GetSpecialSummonMask(int player, int copy) {
     int card = DUEL.records[copy].id;

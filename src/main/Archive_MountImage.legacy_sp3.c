@@ -1,4 +1,7 @@
+#include "game/buddy_service.h"
 #include "game/file_system.h"
+
+/* Runtime_GetStringLength  the length */
 
 /* The blocks of an archive file (NARC): names, file table and file data. */
 #define NARC_NAMES_BLOCK 0x464e5442 /* 'FNTB' */
@@ -11,10 +14,6 @@ typedef struct NarcBlock {
 } Block;
 
 extern int IsValidArchiveBinary(NarcHeader *header);
-extern void FS_InitArchive(FSArchive *archive);
-extern int Runtime_GetStringLength(const char *text); /* the length */
-extern int FS_RegisterArchiveName(FSArchive *archive, const char *name, int length);
-extern void FS_ReleaseArchiveName(FSArchive *archive);
 
 /* Mounts an archive file that is in memory under `name`. Returns 0 on failure. */
 int Archive_MountImage(MountedArchive *self, const char *name, NarcHeader *file) {

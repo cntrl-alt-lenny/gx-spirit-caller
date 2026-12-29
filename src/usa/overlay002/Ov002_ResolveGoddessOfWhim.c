@@ -1,8 +1,5 @@
 #include "../game/ov002_effect_steps.h"
-
-extern unsigned int Ov002_Random(unsigned int upperBound);
-extern int Ov002_AskForCoinChoice(int text);
-extern void Ov002_RequestCoinToss(int player, int slot, int count, int prediction);
+#include "../game/ov002_request.h"
 
 /* The player calls a coin toss. The second reply value of the toss is kept on this card. */
 int Ov002_ResolveGoddessOfWhim(Ov002Effect *effect) {

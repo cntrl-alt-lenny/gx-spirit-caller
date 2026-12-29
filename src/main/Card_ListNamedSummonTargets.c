@@ -1,3 +1,6 @@
+#include "game/ov002_effect_cards.h"
+#include "game/card_rules.h"
+
 int Card_ListNamedSummonTargets(int card, int *out) {
     int tmp[2];
 
@@ -8,14 +11,14 @@ int Card_ListNamedSummonTargets(int card, int *out) {
     case 0x17d1:
         out[0] = 0x1822;
         return 1;
-    case 0x17d2:
-        out[0] = 0x17d3;
+    case HORUS_THE_BLACK_FLAME_DRAGON_LV4:
+        out[0] = HORUS_THE_BLACK_FLAME_DRAGON_LV6;
         return 1;
-    case 0x17d3:
-        out[0] = 0x17d4;
+    case HORUS_THE_BLACK_FLAME_DRAGON_LV6:
+        out[0] = HORUS_THE_BLACK_FLAME_DRAGON_LV8;
         return 1;
-    case 0x17d4:
-        out[0] = 0x17d3;
+    case HORUS_THE_BLACK_FLAME_DRAGON_LV8:
+        out[0] = HORUS_THE_BLACK_FLAME_DRAGON_LV6;
         return 1;
     case 0x17d5:
         out[0] = 0x17d6;
@@ -23,41 +26,41 @@ int Card_ListNamedSummonTargets(int card, int *out) {
     case 0x17d6:
         out[0] = 0x17d5;
         return 1;
-    case 0x17d7:
-        out[0] = 0x17d8;
+    case MYSTIC_SWORDSMAN_LV2:
+        out[0] = MYSTIC_SWORDSMAN_LV4;
         return 1;
-    case 0x17d8:
-        out[0] = 0x1823;
+    case MYSTIC_SWORDSMAN_LV4:
+        out[0] = MYSTIC_SWORDSMAN_LV6;
         return 1;
-    case 0x17d9:
-        out[0] = 0x17da;
+    case ARMED_DRAGON_LV3:
+        out[0] = ARMED_DRAGON_LV5;
         return 1;
-    case 0x17da:
-        out[0] = 0x17db;
+    case ARMED_DRAGON_LV5:
+        out[0] = ARMED_DRAGON_LV7;
         return 1;
-    case 0x17db:
-        out[0] = 0x17da;
+    case ARMED_DRAGON_LV7:
+        out[0] = ARMED_DRAGON_LV5;
         return 1;
-    case 0x1812:
-        out[0] = 0x1814;
+    case SILENT_SWORDSMAN_LV3:
+        out[0] = SILENT_SWORDSMAN_LV5;
         return 1;
-    case 0x1814:
-        out[0] = 0x1816;
+    case SILENT_SWORDSMAN_LV5:
+        out[0] = SILENT_SWORDSMAN_LV7;
         return 1;
-    case 0x1816:
-        out[0] = 0x1814;
+    case SILENT_SWORDSMAN_LV7:
+        out[0] = SILENT_SWORDSMAN_LV5;
         return 1;
-    case 0x1817:
-        out[0] = 0x181a;
+    case SILENT_MAGICIAN_LV4:
+        out[0] = SILENT_MAGICIAN_LV8;
         return 1;
-    case 0x181a:
-        out[0] = 0x1817;
+    case SILENT_MAGICIAN_LV8:
+        out[0] = SILENT_MAGICIAN_LV4;
         return 1;
     case 0x1822:
         out[0] = 0x17d1;
         out[1] = 0x185e;
         return 2;
-    case 0x1823:
+    case MYSTIC_SWORDSMAN_LV6:
         break;
     case 0x185e:
         out[0] = 0x1822;
@@ -66,13 +69,13 @@ int Card_ListNamedSummonTargets(int card, int *out) {
     case 0x18af:
         out[0] = 0x185e;
         return 1;
-    case 0x1906:
+    case WINGED_KURIBOH_LV10:
         break;
-    case 0x198c:
-        out[0] = 0x17db;
+    case ARMED_DRAGON_LV10:
+        out[0] = ARMED_DRAGON_LV7;
         return 1;
-    case 0x1a6c:
-        out[0] = 0x1a70;
+    case CHRYSALIS_DOLPHIN:
+        out[0] = NEO_SPACIAN_AQUA_DOLPHIN;
         return 1;
     case 0x1ad6:
         out[0] = 0x1ad7;

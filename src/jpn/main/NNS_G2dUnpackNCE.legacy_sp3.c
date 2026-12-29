@@ -1,4 +1,5 @@
 /* Turn the offsets in the loaded cell bank into pointers. */
+#include "../game/cell_animation.h"
 #include <nnsys/g2d.h>
 #include "../game/library_objects.h"
 
@@ -7,7 +8,6 @@ typedef struct {
     int f4;
 } Item;
 
-extern int GetPtrOamArrayHead_(G2dCellBank *manager);
 extern void UnPackExtendedData_(void *p);
 
 void NNS_G2dUnpackNCE(G2dCellBank *h) {

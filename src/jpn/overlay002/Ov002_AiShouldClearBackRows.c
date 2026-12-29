@@ -1,13 +1,9 @@
 #include "../game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
-
-extern int Ov002_CountSpellsAndTraps(int player);
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int Ov002_AiCountPrioritySpellsAndTraps(int player);
-extern int Ov002_CanStillEnterBattlePhase(int player);
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_AiGetHighestEligibleAttack(int player, int skipSlot, int mode);
-extern int Ov002_AiCompareBoards(int player);
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_attack.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_prediction.h"
 
 /* For Heavy Storm and A Wingbeat of Giant Dragon: clear when the opponent has more priority cards,
  * or has at least two cards and more than the player. Failing that, an active Gravity Bind or Level

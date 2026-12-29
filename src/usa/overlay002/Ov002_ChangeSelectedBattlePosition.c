@@ -1,7 +1,6 @@
 #include "../game/ov002_turn.h"
-
-extern int Ov002_QueueChangePosition(int player, int idx, int toggleFace, int minFlipKind, int sourceId,
-        int other);
+#include "../game/ov002_queue.h"
+#include "../game/ov002_selection.h"
 
 void Ov002_ChangeSelectedBattlePosition(int action) {
     if (action != 8 && action != 9) {

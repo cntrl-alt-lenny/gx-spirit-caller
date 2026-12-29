@@ -1,9 +1,5 @@
+#include "game/font_drawing.h"
 #include "game/text_canvas.h"
-
-extern void NNSi_G2dFontGetTextRect(G2dTextSize *out, G2dFont *a, int b, int spacing, const char *str);
-extern void NNSi_G2dTextCanvasDrawTextAlign(G2dTextCanvas *canvas, int left, int a2, int width,
-        int colour,
-    int flags, const char *text);
 
 void NNSi_G2dTextCanvasDrawText(G2dTextCanvas *canvas, int x, int y, int colour, int flags,
     const void *text) {

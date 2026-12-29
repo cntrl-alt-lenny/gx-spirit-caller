@@ -1,8 +1,8 @@
-extern int Dwc_GetLocalPlayerId(void);
-extern int DwcData_SendReliable(int a, void *b, int c);
-
 /* Sends the data to the other players of the mask. Returns the mask without those it could not be
  * sent to; a bit of this player stays set. */
+#include "../game/dwc_data.h"
+#include "../game/dwc_status.h"
+
 unsigned int DwcData_ProcessRemotePlayerMask(unsigned int mask, void *data, int size) {
     unsigned char i;
     unsigned int bit;

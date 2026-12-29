@@ -1,14 +1,10 @@
 #include "../game/ov002_effects.h"
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_ResolveApplySelfSlotEffect(Ov002Effect *effect, Ov002Effect *unusedPrevious);
-extern int Ov002_TryDestroyFirstTarget(Ov002Effect *effect);
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_FindFreeMonsterZone(int player);
-extern int Ov002_CanSpecialSummon(int player);
-extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp,
-        int sourceAndFlags);
+#include "../game/ov002_choose_targets.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_resolve.h"
+#include "../game/ov002_summon.h"
+#include "../game/ov002_summon_rules.h"
 
 /* targets[2] is the step: 1 marks this card, 2 destroys the target, 3 Special Summons card
  * 0x19ed and links it to this card. EFFECTS.targetIndex keeps the new card's zone. */

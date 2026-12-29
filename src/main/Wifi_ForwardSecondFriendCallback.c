@@ -1,3 +1,4 @@
+#include "game/wifi_link.h"
 #include "game/wifi_session.h"
 
 /* The library gets this as DwcFriendsWork.unk58, with the session as the last argument. */

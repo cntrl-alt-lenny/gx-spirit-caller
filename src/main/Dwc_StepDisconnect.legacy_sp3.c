@@ -1,8 +1,7 @@
 /* Dwc_StepDisconnect: go on with closing the connection to the internet. Return 1 when it is closed
  * or was never there. In DWC_LINK_BROKEN nothing is tried and the result is always 0. */
+#include "game/dwc_ap.h"
 #include "game/dwc_session.h"
-
-extern int DwcAp_StepShutdown(void);
 
 int Dwc_StepDisconnect(void) {
     DwcLink *link = gDwcLink;

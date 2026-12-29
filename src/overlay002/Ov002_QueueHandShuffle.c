@@ -1,5 +1,6 @@
 #include "game/ov002_turn.h"
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
+#include "game/ov002_queue.h"
+#include "game/ov002_queue_moves.h"
 
 void Ov002_QueueHandShuffle(int player) {
     unsigned int seed = TURN.randomSeed;

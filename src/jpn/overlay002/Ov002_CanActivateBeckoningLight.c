@@ -1,7 +1,6 @@
 #include "../game/ov002_effect.h"
-
-extern int Ov002_CountHandExceptSource(Ov002Effect *effect, int player);
-extern int Ov002_CountInGraveByAttribute(int player, int attribute);
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_list_actions.h"
 
 int Ov002_CanActivateBeckoningLight(Ov002Effect *self) {
     int result1 = Ov002_CountHandExceptSource(self, self->player);

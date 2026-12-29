@@ -5,6 +5,8 @@
  * target disassembly.
  */
 
+#include "game/runtime_math.h"
+
 asm float _fflt(int x) {
     nofralloc
     ands r2, r0, #0x80000000

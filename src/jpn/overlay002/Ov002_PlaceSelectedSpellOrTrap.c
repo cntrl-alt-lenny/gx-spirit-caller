@@ -1,11 +1,11 @@
 #include "../game/ov002_turn.h"
 #include "../game/ov002_chain.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_summon.h"
 
-extern int Ov002_QueuePlaceSpellOrTrap(int player, int idx, int flag);
-extern void Ov002_AppendChainReply(u32 trigger, int copy, void *previous);
-extern void Ov002_QueueEffectForEvent(u32 trigger, int copy);
 extern unsigned int Card_GetType(int id);
-extern void Ov002_QueueSetPlayerFlag(int player, int bit, int enabled);
 
 void Ov002_PlaceSelectedSpellOrTrap(int activate, int reply, void *previous) {
     if (DUEL.actionState == 0) {

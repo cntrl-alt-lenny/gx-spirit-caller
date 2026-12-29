@@ -1,6 +1,6 @@
 #include "game/script_commands.h"
 
-extern unsigned char gEffectE0025EntryReturnCommands[];
+#include "game/script_fragments.h"
 
 u32 gEffectE0025EntryOffsetCommands[] = {
     SC_COPY(38, 50),

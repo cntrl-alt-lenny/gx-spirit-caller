@@ -1,3 +1,4 @@
+#include "game/sound_load.h"
 #include "game/fs_file.h"
 #include <nitro/mi.h>
 #include <nnsys/fnd.h>

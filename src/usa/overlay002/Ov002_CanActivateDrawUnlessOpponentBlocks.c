@@ -1,6 +1,6 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
+#include "../game/ov002_activation.h"
+#include "../game/ov002_field_counts.h"
 
 /* The acting side needs a card in its Deck. Outside the Draw Phase, an active Protector of the
  * Sanctuary of the opponent of effect->player forbids the draw, also when swapPlayer is set. */

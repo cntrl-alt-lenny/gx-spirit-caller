@@ -1,7 +1,7 @@
+#include "game/ov002_decision_cards.h"
+#include "../game/card_properties.h"
+#include "../game/scene.h"
 #include "../game/system_calls.h"
-
-extern StoryRequest *SysWork_GetStoryEvent(void);
-extern void Card_GiveWithData(int card, int count);
 
 /* The reward for a completed part of the tutorial or difficulty of the puzzles. scriptBit is one
  * REFERENCE_..._DONE bit, not the number of a script. */
@@ -10,22 +10,22 @@ int ReferenceRoom_GiveCard(int scriptBit) {
 
     switch (scriptBit) {
     case REFERENCE_TUTORIAL_DONE:
-        card = 0x161d;
+        card = DES_KOALA;
         break;
     case REFERENCE_TUTORIAL_DONE << 1:
-        card = 0x154c;
+        card = EXARION_UNIVERSE;
         break;
     case REFERENCE_TUTORIAL_DONE << 2:
-        card = 0x132f;
+        card = PAINFUL_CHOICE;
         break;
     case REFERENCE_PUZZLE_DONE:
-        card = 0x119b;
+        card = MAN_EATER_BUG;
         break;
     case REFERENCE_PUZZLE_DONE << 1:
-        card = 0x1798;
+        card = DOUBLE_COSTON;
         break;
     case REFERENCE_PUZZLE_DONE << 2:
-        card = 0x18f6;
+        card = CYBER_DRAGON;
         break;
     }
     SysWork_GetStoryEvent()->card = card;

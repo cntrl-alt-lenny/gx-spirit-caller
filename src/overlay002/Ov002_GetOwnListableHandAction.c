@@ -1,19 +1,13 @@
+#include "game/card_ids.h"
+#include "game/ov002_chain_state.h"
 #include "ov002_core.h"
-
-struct Obj {
-    u16 f0;
-    u16 a : 1;
-    u16 b : 13;
-    u16 c : 1;
-    u16 d : 1;
-};
 
 int Ov002_GetOwnListableHandAction(int a, int b, int c)
 {
-    struct Obj *p = *(struct Obj **)(gOv002_Chain + 0x48c);
-    if (a == (p->a ^ p->c) && b == 11) {
-        int v = p->f0;
-        if (v == 0x183e) {
+    Ov002Effect *p = gOv002_Chain.effect;
+    if (a == (p->player ^ p->swapPlayer) && b == 11) {
+        int v = p->id;
+        if (v == SERIAL_SPELL) {
             v = ((u16 *)p)[-12];
         }
         if (Ov002_CountListableCards(a, v, c) != 0) {

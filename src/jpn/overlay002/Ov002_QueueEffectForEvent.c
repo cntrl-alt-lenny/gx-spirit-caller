@@ -1,8 +1,6 @@
 struct Ov002Effect;
 #include "../game/ov002_chain.h"
-
-extern int Ov002_CanActivateEffect(struct Ov002Effect *effect, struct Ov002Effect *context);
-extern void Ov002_QueuePackedEffect(int queue, u32 trigger, int copy, u32 value);
+#include "../game/ov002_events.h"
 
 /* Use the first event that passes the activation test, or fall back to event zero. */
 void Ov002_QueueEffectForEvent(u32 trigger, int copy) {

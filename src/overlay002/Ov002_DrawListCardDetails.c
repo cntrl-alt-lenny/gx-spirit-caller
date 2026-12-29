@@ -1,5 +1,8 @@
 struct Ov002Dialog;
 #include "game/ov002_list_view.h"
+#include "game/card_data.h"
+#include "game/card_text.h"
+#include "game/ov002_list_actions.h"
 
 #include <nitro/mi.h>
 
@@ -8,20 +11,11 @@ typedef unsigned char u8;
 typedef struct { u8 pixels[64]; } Tile;
 
 typedef struct TextState TextState;
-extern TextState gTextState;
 
-extern void Text_InitArea(TextState *text, int width, int height);
-extern int Text_IsFinished(TextState *text);
-extern void Text_Draw8bppWithPalette(TextState *text, const char *string, char *tiles, int x, int y,
-        int size);
-extern char *Card_GetName(int id);
 extern unsigned int Card_GetLevel(int id);
 extern int Card_GetAttack(int id);
 extern int Card_GetDefence(int id);
-extern int Card_IsMonster(int id);
-extern int Ov002_GetCardListCount(void);
 extern int Ov002_GetDisplayedListCardId(struct Ov002Dialog *dialog, int index);
-extern void Ov002_CopyListGlyphTiles(u8 *dst, int x, int width, u8 *src);
 
 static inline Tile *charBlock(int block) {
     return (Tile *)0x6600000 + block * 256;

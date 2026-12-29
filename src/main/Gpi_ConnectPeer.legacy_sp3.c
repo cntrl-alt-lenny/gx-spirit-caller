@@ -1,13 +1,13 @@
+#include "game/gs_platform.h"
+#include "game/buddy_profiles.h"
+#include "game/gs_sockets.h"
 #include "game/buddy_service.h"
 
 #include "game/socket_address.h"
 
-extern int Gs_OpenSocket(int family, int type, int protocol);
 struct Socket;
 extern int Gs_SetSocketBlocking(struct Socket *self, int flag);
-extern void Gpi_EnlargeSocketBuffers(int fd);
 extern int Gs_ConnectSocket(int sock, SocketAddress *addr, unsigned char len);
-extern int Gs_GetSocketError(int fd);
 
 extern char gGpiPeerConnectError[];
 extern char gGpiCreateSocketErrorText[];

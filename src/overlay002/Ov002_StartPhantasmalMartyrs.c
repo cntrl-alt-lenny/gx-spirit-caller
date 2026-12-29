@@ -1,46 +1,26 @@
-struct F021fae7c_F2 {
-    unsigned short bit0   : 1;
-    unsigned short multi5 : 5;
-    unsigned short kind   : 6;
-    unsigned short rest   : 4;
-};
-struct F021fae7c_Self {
-    unsigned short f0;
-    struct F021fae7c_F2 f2;
-};
-struct F021fae7c_State {
-    char pad[0x5b4];
-    int step;
-};
+#include "game/ov002_chain_state.h"
+#include "game/ov002_duel.h"
+#include "game/ov002_events.h"
+#include "game/ov002_piles.h"
 
-extern struct F021fae7c_State gOv002_Chain;
-extern char gOv002_Duel[];
-extern char gOv002_HandCounts[];
-
-extern void Ov002_SendHandCardToGrave(int player, void *card, int flags);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-
-int Ov002_StartPhantasmalMartyrs(struct F021fae7c_Self *self) {
+int Ov002_StartPhantasmalMartyrs(Ov002Effect *self) {
     unsigned int idx;
-    unsigned int off;
-    if (self->f2.kind == 0x23) {
+    if (self->event == EVENT_USE_SPELL_TRAP_TABLE) {
         return 1;
     }
-    switch (gOv002_Chain.step) {
+    switch (gOv002_Chain.startState) {
     case 0:
         Ov002_BeginEventGroup();
-        gOv002_Chain.step++;
+        gOv002_Chain.startState++;
         return 0;
     case 1:
-        idx = self->f2.bit0;
-        off = (idx & 1) * 0x868;
-        if (*(int *)(gOv002_HandCounts + off) != 0) {
-            Ov002_SendHandCardToGrave(idx, gOv002_Duel + off + 0x120, 0);
+        idx = self->player;
+        if ((int)gOv002_Duel.players[idx & 1].handCount != 0) {
+            Ov002_SendHandCardToGrave(idx, gOv002_Duel.players[idx & 1].hand, 0);
             return 0;
         }
         Ov002_EndEventGroup();
-        gOv002_Chain.step++;
+        gOv002_Chain.startState++;
         return 0;
     }
     return 1;

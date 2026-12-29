@@ -1,11 +1,7 @@
 #include "game/ov002_effect_steps.h"
-
-extern char *Card_GetName(int id);
-extern int Ov002_FitsAlternateMonsterTarget(Ov002Effect *effect, int, int);
-extern int Ov002_FitsSameSideAlternateMonster(Ov002Effect *effect, int, int);
-extern int Ov002_FitsAlternateSpellOrTrap(Ov002Effect *effect, int player, int slot);
-extern int Ov002_IsTargetPicked(void);
-extern void Ov002_FormatText(char *destination, int format, const char *replacement);
+#include "game/card_data.h"
+#include "game/ov002_choose_targets.h"
+#include "game/ov002_dialog_text.h"
 
 int Ov002_ChooseReplacementEffectTarget(Ov002Effect *effect, Ov002Effect *previous) {
     int callback;

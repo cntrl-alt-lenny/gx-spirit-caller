@@ -21,4 +21,7 @@ typedef struct {
     void *info;
 } SndArc; /* 0x90 bytes */
 
+extern SndArc *gSndArcCurrent;
+SndArc *NNS_SndArcSetCurrent(SndArc *archive);
+
 #endif

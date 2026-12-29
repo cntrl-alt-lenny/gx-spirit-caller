@@ -74,4 +74,47 @@ typedef struct Ov002SmallCardCache {
     int ages[SMALL_CARD_SLOTS];
 } Ov002SmallCardCache;
 
+void Ov002_AddCardToHandView(Ov002HandView *hand, Ov002BoardCard *src);
+void Ov002_AddCardToPileView(Ov002PileView *pile, Ov002BoardCard *src, int onTop);
+void Ov002_AgeSmallCardPictures(Ov002SmallCardCache *cache);
+int Ov002_AreBoardCardsMoving(Ov002BoardEntries *board);
+void Ov002_ChangeBoardCardPosition(void *board, Ov002BoardLocation *location);
+void Ov002_ClearSpriteEffectSlot(Ov002SpriteEffect *slot);
+void Ov002_DrawAllBoardCards(Ov002BoardEntries *entries);
+void Ov002_DrawBoardCard(Ov002BoardCard *card);
+void Ov002_DrawHand(Ov002HandView *hand);
+void Ov002_DrawPile(Ov002PileView *pile);
+Ov002BoardCard *Ov002_FetchBoardCardEntry(
+        Ov002BoardEntries *board, int player, int area, int index);
+void Ov002_FinishCardMove(Ov002BoardCard *card);
+int Ov002_GetCardAnimationDelay(Ov002BoardCard *card);
+int Ov002_GetHandIndexAtX(Ov002HandView *hand, int x);
+int Ov002_HitTestHand(Ov002HandView *hand, int x, int y);
+void Ov002_InitBoardCard(Ov002BoardCard *card, int cardId, Ov002BoardLocation *location);
+void Ov002_InitHandView(Ov002HandView *hand, int player);
+void Ov002_InitPileView(Ov002PileView *pile, int player, int area);
+void Ov002_InitSpriteEffects(Ov002SpriteEffects *effects);
+int Ov002_IsHandAnimating(Ov002HandView *hand);
+int Ov002_IsHandIndexInView(Ov002HandView *hand, int index);
+int Ov002_IsPileAnimating(Ov002PileView *pile);
+void Ov002_LoadHandArrows(void);
+void Ov002_LoadPileSprites(void);
+int Ov002_LoadSmallCardBack(
+        Ov002SmallCardCache *cache, const void *unused1, int unused2, int unused3);
+int Ov002_LoadSmallCardTiles(Ov002SmallCardCache *cache, int tileSlot, int cardId);
+void Ov002_PrepareCardRotations(void);
+void Ov002_RefreshHandView(Ov002HandView *hand, int index, int clearRevealed);
+void Ov002_RefreshPileView(Ov002PileView *pile);
+void Ov002_RemoveCardFromHandView(Ov002HandView *hand, int index);
+void Ov002_RemoveCardFromPileView(Ov002PileView *pile);
+void Ov002_RevealHandView(Ov002HandView *hand, int reveal);
+int Ov002_ScrollHandToCard(Ov002HandView *hand, int index);
+Ov002BoardCard *Ov002_ScrollToHandCardEntry(Ov002HandView *hand, int index);
+void Ov002_SwapBoardCards(
+        Ov002BoardEntries *board, Ov002BoardLocation *src, Ov002BoardLocation *dst);
+void Ov002_UpdateBoardCard(Ov002BoardCard *card);
+void Ov002_UpdateHandView(Ov002HandView *hand);
+void Ov002_UpdatePileView(Ov002PileView *pile);
+void Ov002_UpdateSpriteEffects(Ov002SpriteEffect *slot);
+
 #endif /* GAME_OV002_BOARD_H_ */

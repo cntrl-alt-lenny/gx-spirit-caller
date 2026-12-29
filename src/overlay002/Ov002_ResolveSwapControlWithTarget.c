@@ -1,8 +1,6 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_CanChangeControl(int player, int slot, int cardId);
-extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
-extern void Ov002_QueueSwapSlots(int player, u16 first, u16 second);
+#include "game/ov002_queue.h"
+#include "game/ov002_queue_moves.h"
 
 /* This card and the target change sides. Each gets an effect of kind 5 with its new player. */
 int Ov002_ResolveSwapControlWithTarget(Ov002Effect *effect) {

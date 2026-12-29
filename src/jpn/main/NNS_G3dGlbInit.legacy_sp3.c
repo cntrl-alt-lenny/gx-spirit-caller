@@ -6,7 +6,6 @@ struct Mtx44;
 extern void MTX_Identity33_(struct Mtx33 *mtx);
 extern void MTX_Identity43_(struct Mtx43 *mtx);
 extern void MTX_Identity44_(struct Mtx44 *dst);
-extern struct Mtx43 gNNS_G3dGlb_CameraMtx;
 extern struct Mtx44 gG3dGlobal_ProjectionMatrix;
 extern unsigned int gG3dGlobal[];
 
@@ -18,7 +17,7 @@ void NNS_G3dGlbInit(void) {
     gG3dGlobal[0x90/4] = 0x60293130;
     gG3dGlobal[0xa4/4] = 0x33333333;
     gG3dGlobal[0xb8/4] = 0x002a1b19;
-    MTX_Identity43_(&gNNS_G3dGlb_CameraMtx);
+    MTX_Identity43_((struct Mtx43 *)&gNNS_G3dGlb_CameraMtx);
     MTX_Identity44_(&gG3dGlobal_ProjectionMatrix);
     gG3dGlobal[0x80/4] = 0x2d8b62d8;
     gG3dGlobal[0x84/4] = 0x40000200;

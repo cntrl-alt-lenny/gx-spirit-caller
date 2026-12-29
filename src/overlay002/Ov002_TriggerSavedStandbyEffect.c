@@ -1,8 +1,7 @@
 #include "game/ov002_turn.h"
-
-extern int Ov002_GetCurrentTurnEffectValue(int player, int slot, int effectId);
-extern void Ov002_QueueUpdateEffectNodeToClear(int player, int slot, int effectId, int value);
-extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
+#include "game/ov002_events.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_slot_effects.h"
 
 int Ov002_TriggerSavedStandbyEffect(int player, int area, int effectId) {
     int savedValue = Ov002_GetCurrentTurnEffectValue(player, PLAYER_EFFECTS, effectId);

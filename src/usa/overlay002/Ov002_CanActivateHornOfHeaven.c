@@ -1,6 +1,5 @@
 #include "../game/ov002_summon.h"
-
-extern int Ov002_CountTributableMonstersExcept(int self, int excludeKey);
+#include "../game/ov002_field_counts.h"
 
 int Ov002_CanActivateHornOfHeaven(Ov002Effect *effect, Ov002Effect *previous) {
     Ov002Slot *summoned;

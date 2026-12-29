@@ -1,14 +1,11 @@
 #include "game/ov002_effect_steps.h"
+#include "game/card_data.h"
+#include "game/ov002_fusion_recipe.h"
+#include "game/ov002_fusion_rules.h"
+#include "game/ov002_summon_rules.h"
 
-extern u32 Card_GetAttribute(int id);
 extern int Card_CanSpecialSummonByEffect(int a);
 extern int Card_AllowsFusionSummon(int a0);
-extern int Ov002_CardHasAttribute(int a, int b);
-extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
-extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
-extern int Ov002_SlotMatchesFusionRequirement(int requirement, int player, int slot);
-extern int Ov002_GetFusionMaterialCount(int fusionId);
-extern int Ov002_GetFusionMaterialRequirement(int key, int idx);
 
 /* The Fusion Monsters with the attribute of the effect's card for which the tributes on the field
  * meet all requirements but at most one. Opposing monsters must be face-up. */

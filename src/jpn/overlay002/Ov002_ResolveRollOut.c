@@ -1,31 +1,20 @@
+#include "../game/ov002_chain_state.h"
+#include "../game/ov002_duel_info.h"
 #include "game/ov002_areas.h"
 #include "../game/ov002_duel.h"
-#include "../game/ov002_effect.h"
+#include "../game/card_data.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_dialog_text.h"
+#include "../game/ov002_prompt.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_records.h"
+#include "../game/ov002_slot_stats.h"
 
-struct State { char pad[0x5a8]; int state; };
-struct Owner { int pad, player; };
-extern struct State gOv002_Chain;
-
-extern struct Owner gOv002_DuelInfo;
-
-extern int Ov002_GetTargetCopy(Ov002Effect *effect, int index);
-extern int Ov002_FindFreeSpellZone(int self);
-extern int Ov002_FindInGrave(int player, int copy);
-extern int Ov002_CountFittingSlots(Ov002Effect *effect);
-extern char *Card_GetName(int id);
-extern void Ov002_FormatText(char *destination, int format, const char *replacement);
-extern void Ov002_ShowPrompt(int player, int text);
-extern void Ov002_StartSlotSelection(int player, int selectionCard, int filter);
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_IsTargetPicked(void);
-extern void Ov002_QueueMoveCopyToSlot(int sourcePlayer, int area, int copy, int targetPlayer,
-        int slot, int faceUp, int battlePosition);
 extern void Ov002_QueueLinkSlots(int player, u16 source, u16 target, int kind);
-extern void Ov002_AddToDuelRecord(int id, int amount);
 int Ov002_ResolveRollOut(Ov002Effect *self) {
     char buf[0x100];
     int copy = Ov002_GetTargetCopy(self, 0);
-    switch (gOv002_Chain.state) {
+    switch (gOv002_Chain.resolveResult) {
     case 0x80:
         if (Ov002_FindFreeSpellZone(self->player) < 0) return 0;
         if (Ov002_FindInGrave(self->player, copy) < 0) return 0;
@@ -44,7 +33,7 @@ int Ov002_ResolveRollOut(Ov002Effect *self) {
             int slot = Ov002_FindFreeSpellZone(self->player);
             Ov002_QueueMoveCopyToSlot(self->player, GRAVE, copy, self->player, slot, 1, 0);
             Ov002_QueueLinkSlots(self->player, (u16)((u8)self->player | ((u8)slot << 8)), (u16)((u8)a | ((u8)sum << 8)), 0xb);
-            if (self->player == gOv002_DuelInfo.player) Ov002_AddToDuelRecord(0x30, 1);
+            if (self->player == gOv002_DuelInfo.localPlayer) Ov002_AddToDuelRecord(0x30, 1);
             return 0;
         }
         return 0x7f;

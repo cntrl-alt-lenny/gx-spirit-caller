@@ -1,8 +1,6 @@
 #include "../game/ov002_effect_steps.h"
-
-extern void Ov002_RequestRandomHandChoice(int player, int removeCount);
-extern void Ov002_QueueShowHandCard(int player, int copy);
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
+#include "../game/ov002_display_commands.h"
+#include "../game/ov002_request.h"
 
 /* Shows a random card of the other player's hand and records its id in a player effect. */
 int Ov002_ResolveRoyalWritOfTaxation(Ov002Effect *effect) {

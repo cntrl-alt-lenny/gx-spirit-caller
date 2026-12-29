@@ -1,6 +1,6 @@
 #include "../game/ov002_dialog.h"
+#include "../game/scene2d.h"
 
-extern void Touch_GetPoint(int *out_a, int *out_b);
 extern void Touch_GetStartPoint(int *out_a, int *out_b);
 extern int Ov002_GetDialogTop(Ov002Dialog *dialog);
 

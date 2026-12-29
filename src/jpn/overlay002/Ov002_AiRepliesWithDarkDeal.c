@@ -1,6 +1,5 @@
 #include "../game/ov002_ai.h"
-
-extern int Ov002_AiPrefersDiscard(int id, int mode, int includeOptional);
+#include "../game/ov002_ai_targets.h"
 
 int Ov002_AiRepliesWithDarkDeal(Ov002Effect *effect) {
     u32 i = 0;

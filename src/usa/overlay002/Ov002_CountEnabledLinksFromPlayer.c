@@ -1,6 +1,6 @@
 #include "../game/ov002_effects.h"
-
-extern int Ov002_GetSlotCardId(int player, int slot);
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_slot_stats.h"
 
 int Ov002_CountEnabledLinksFromPlayer(int player, int slot, int sourceId, int sourcePlayer) {
     u16 index = SLOT(player, slot).chain;

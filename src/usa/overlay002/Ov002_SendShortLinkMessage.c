@@ -1,6 +1,5 @@
 #include "../game/ov002_turn.h"
-
-extern void Ov002_SendLinkMessage(int message, int header, void *payload, int bytes);
+#include "../game/ov002_duel_link.h"
 
 void Ov002_SendShortLinkMessage(int message, int first, int second, int third) {
     unsigned short packet[4];

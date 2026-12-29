@@ -1,9 +1,8 @@
 #include "game/ov002_battle.h"
 #include "game/ov002_chain.h"
+#include "game/ov002_slot_stats.h"
 
 enum { TYPE_FIEND = 3 };
-
-extern int Ov002_GetSlotType(int player, int slot);
 
 /* Before damage calculation, when a Fiend of this player battles a monster. */
 int Ov002_CanActivateBarkOfDarkRuler(Ov002Effect *effect) {

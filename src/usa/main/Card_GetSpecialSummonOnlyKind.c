@@ -1,74 +1,78 @@
+#include "game/ov002_decision_cards.h"
+#include "game/ov002_effect_cards.h"
+#include "../game/card_rules.h"
+
 int Card_GetSpecialSummonOnlyKind(int a) {
     switch (a) {
-    case 0xfde:
-    case 0xfdf:
-    case 0xfe9:
-    case 0x111c:
-    case 0x112e:
-    case 0x127d:
-    case 0x127e:
-    case 0x127f:
-    case 0x128c:
-    case 0x12a5:
-    case 0x138a:
+    case LARVAE_MOTH:
+    case GREAT_MOTH:
+    case PERFECTLY_ULTIMATE_GREAT_MOTH:
+    case GATE_GUARDIAN:
+    case METALZOA:
+    case MANGA_RYU_RAN:
+    case TOON_MERMAID:
+    case TOON_SUMMONED_SKULL:
+    case RED_EYES_BLACK_METAL_DRAGON:
+    case BLUE_EYES_TOON_DRAGON:
+    case VALKYRION_THE_MAGNA_WARRIOR:
     case 0x13e9:
-    case 0x1466:
-    case 0x146e:
+    case DARK_NECROFEAR:
+    case DARK_SAGE:
     case 0x1483:
     case 0x1484:
     case 0x1485:
     case 0x1486:
     case 0x1487:
-    case 0x14fc:
+    case GRADIUS_OPTION:
     case 0x1534:
-    case 0x154a:
-    case 0x1578:
-    case 0x16c5:
+    case TOON_DARK_MAGICIAN_GIRL:
+    case LAVA_GOLEM:
+    case INFERNO:
     case 0x16c6:
-    case 0x16c7:
+    case GIGANTES:
     case 0x16c8:
-    case 0x16c9:
-    case 0x16cb:
-    case 0x16e4:
+    case CHAOS_SORCERER:
+    case BLACK_LUSTER_SOLDIER_ENVOY_OF_THE_BEGINNING:
+    case CHAOS_EMPEROR_DRAGON_ENVOY_OF_THE_END:
         return 1;
     case 0x1758:
     case 0x176c:
-    case 0x17c2:
+    case BLUE_EYES_SHINING_DRAGON:
     case 0x17c6:
-    case 0x1894:
-    case 0x1895:
+    case RED_EYES_DARKNESS_DRAGON:
+    case VAMPIRE_GENESIS:
     case 0x18b4:
     case 0x18b9:
     case 0x18e8:
     case 0x1982:
-    case 0x198c:
-    case 0x19a3:
-    case 0x19a4:
-    case 0x19a5:
-    case 0x19a6:
+    case ARMED_DRAGON_LV10:
+    case URIA_LORD_OF_SEARING_FLAMES:
+    case HAMON_LORD_OF_STRIKING_THUNDER:
+    case RAVIEL_LORD_OF_PHANTASMS:
+    case ELEMENTAL_HERO_NEO_BUBBLEMAN:
     case 0x19c8:
     case 0x19ca:
     case 0x19f0:
     case 0x1a65:
         return 2;
-    case 0xfe5:
-    case 0x1117:
+    case HARPIE_LADY_SISTERS:
+    case WALL_SHADOW:
         return 3;
     case 0x1643:
     case 0x1644:
-    case 0x1645:
+    case EXODIA_NECROSS:
     case 0x167c:
-    case 0x1788:
-    case 0x17d4:
-    case 0x17db:
-    case 0x1816:
-    case 0x181a:
+    case SPIRIT_OF_THE_PHARAOH:
+    case HORUS_THE_BLACK_FLAME_DRAGON_LV8:
+    case ARMED_DRAGON_LV7:
+    case SILENT_SWORDSMAN_LV7:
+    case SILENT_MAGICIAN_LV8:
     case 0x186b:
     case 0x18a4:
-    case 0x1906:
-    case 0x1951:
+    case WINGED_KURIBOH_LV10:
+    case WATER_DRAGON:
     case 0x19a8:
-    case 0x19a9:
+    case CYBER_LASER_DRAGON:
     case 0x19cd:
     case 0x19ce:
         return 4;

@@ -1,9 +1,8 @@
+#include "game/dwc_ap_scan.h"
 #include <nitro/os_time.h>
 #include "game/dwc_session.h"
 
 extern unsigned long long _ll_udiv(unsigned long long, unsigned long long);
-extern int DwcAp_AdvanceSearch(DwcApWork *work, int state);
-extern void DwcAp_StartSearch(const void *bssid, const void *ssid, int channel, int options);
 
 /* State 4: searches again for one found network after the other. Goes on to the next when this one
  * is done or 150 ms have passed. Returns the next state. */

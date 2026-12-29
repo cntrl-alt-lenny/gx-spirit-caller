@@ -1,6 +1,5 @@
+#include "game/script_views.h"
 #include "game/script_objects.h"
-
-extern int Script_FreeEffectMotions(ScriptEffect *);
 
 int Script_ReleaseEffect(ScriptEffect *effect) {
     if (effect->state.pc == 0) {

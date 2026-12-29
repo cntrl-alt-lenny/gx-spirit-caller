@@ -1,4 +1,5 @@
-extern unsigned int gSave_DuelBonusSeenBits[];
+#include "game/save.h"
+#include "game/ov002_rewards.h"
 
 void Ov002_MarkDuelBonusSeen(int bonus) {
     unsigned int *seen;
@@ -7,7 +8,7 @@ void Ov002_MarkDuelBonusSeen(int bonus) {
     if (bonus <= 7) {
         return;
     }
-    seen = gSave_DuelBonusSeenBits;
+    seen = gSave.duelBonusSeenBits;
     word = bonus / 0x20;
     seen[word] = seen[word] | (1u << (bonus % 0x20));
 }

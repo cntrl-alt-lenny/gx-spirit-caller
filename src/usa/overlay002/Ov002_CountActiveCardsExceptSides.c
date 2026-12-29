@@ -1,5 +1,4 @@
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int Ov002_CountActiveCards(int id);
+#include "../game/ov002_field_counts.h"
 
 /* Count the active copies of a card. Bit 0 of immunity leaves out player's own copies, bit 1 the
  * opponent's. */

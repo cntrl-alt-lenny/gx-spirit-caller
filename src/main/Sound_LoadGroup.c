@@ -1,6 +1,6 @@
+#include "game/sound_files.h"
+#include "game/sound_load.h"
 #include "game/sound.h"
-
-extern void *NNS_SndArcGetGroupInfo(int idx);
 
 /* Loads the items of an archive group into a request; wave archive items are passed over.
  * Returns 0 on failure. */

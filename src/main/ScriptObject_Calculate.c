@@ -1,8 +1,8 @@
+#include "game/runtime_state.h"
+#include "game/script_views.h"
 #include "game/angle_tables.h"
 
 #include "game/script_state.h"
-
-extern int Rand_Next(void);
 
 int ScriptObject_Calculate(ScriptObjectState *object, int operation, int index, int right) {
     int value = right;

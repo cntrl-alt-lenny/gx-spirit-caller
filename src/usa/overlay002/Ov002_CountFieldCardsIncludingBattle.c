@@ -1,4 +1,5 @@
 #include "../game/ov002_battle.h"
+#include "../game/ov002_field_counts.h"
 
 /* Cards in the player's monster, back-row and Field Spell zones. While a battle is worked out,
  * the battle's saved monster of that player counts too. */

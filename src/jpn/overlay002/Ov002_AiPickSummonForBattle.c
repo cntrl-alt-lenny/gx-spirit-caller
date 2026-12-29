@@ -1,21 +1,10 @@
 #include "../game/ov002_ai_state.h"
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_prediction.h"
+#include "../game/ov002_summon_rules.h"
 
-#include "game/ov002_core.h"
-extern int Ov002_CountMonsters(int player);
-extern int Ov002_CountsAsTwoTributes(int summoner, int id, int player, int slot);
-extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats);
-extern int Ov002_GetNormalSummonOrSetMask(int player, int copy);
-extern int Ov002_AiGetCardPositionPreference(int player, int id, int faceUp, int specialSummon);
-extern int Ov002_AiShouldKeepCard(int player, int priority, int id);
-extern int Ov002_AiPickNextTribute(int player, int cardId, int mode, int chosenCount, u16 *chosen);
-extern int Ov002_AiGetTributeCount(int player, int copy, int checkSet);
-extern void Ov002_AiSaveMonsterRows(void *backup, int player);
-extern void Ov002_AiRestoreMonsterRows(void *backup, int player);
-extern void Ov002_AiSimulateAttackPositions(int player);
-extern int Ov002_AiSimulateSummon(int player, int id, u16 position, int tributeCount,
-        u16 *tributes);
-extern int Ov002_AiSimulateBattle(int player);
-extern int Ov002_AiGetPredictedBattleDamage(int player);
+#include "../game/ov002_core.h"
 
 /* Filter 1 requires tributes, 0 excludes them, and -1 tries either. */
 int Ov002_AiPickSummonForBattle(int player, int tributeFilter) {

@@ -1,6 +1,6 @@
 #include "../game/display_tables.h"
 
-/* gTextNibblePixels — 16-entry nibble-spread lookup table (32 bytes). */
+/* Spread the four bits into separate nibbles, with the low bit in the highest nibble. */
 
 const unsigned short gTextNibblePixels[16] = {
     0x0000, 0x1000, 0x0100, 0x1100, 0x0010, 0x1010, 0x0110, 0x1110,

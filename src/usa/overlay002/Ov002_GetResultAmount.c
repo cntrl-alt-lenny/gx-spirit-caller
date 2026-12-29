@@ -1,14 +1,11 @@
-#include "game/ov002_rewards.h"
+#include "../game/ov002_turn_view.h"
+#include "../game/save.h"
+#include "../game/ov002_rewards.h"
 
 extern int gSharedState[];
-extern int data_ov002_022d008c[];
-extern unsigned int gSave[];
-#include "../game/save_player.h"
 extern int gOv002_DuelScene[];
 extern unsigned int Duel_GetBaseResultAmount(int i);
 extern int Link_GetKind(void);
-extern int Ov002_IsNewDuelBonus(int bonus);
-extern int Ov002_CalculateDuelBonus(int bonus);
 
 int Ov002_GetResultAmount(Ov002Rewards *p, int kind) {
     int value;
@@ -20,16 +17,16 @@ int Ov002_GetResultAmount(Ov002Rewards *p, int kind) {
         if (gSharedState[0x2eb] >= 0 && Link_GetKind() != 0) {
             return 0;
         }
-        if (data_ov002_022d008c[0x340] == 1 && data_ov002_022d008c[0x341] != 3) {
+        if (data_ov002_022d008c.winner == 1 && data_ov002_022d008c.duelKind != 3) {
             value = Duel_GetBaseResultAmount(gSharedState[0x2e9]);
-            if (((gSave[0x299] & 0x1f00000) >> 20) == 4) {
-                return value * (data_0210586c->spiritStates[3].level * 4 + 102) / 100;
+            if (((gSave.looks & 0x1f00000) >> 20) == 4) {
+                return value * (gSave.spiritStates[3].level * 4 + 102) / 100;
             }
             return value;
         }
         return 0;
     case 11:
-        if (data_ov002_022d008c[0x340] == 1 && data_ov002_022d008c[0x341] != 3) {
+        if (data_ov002_022d008c.winner == 1 && data_ov002_022d008c.duelKind != 3) {
             return Duel_GetBaseResultAmount(gSharedState[0x2e9]);
         }
         return 0;
@@ -40,7 +37,7 @@ int Ov002_GetResultAmount(Ov002Rewards *p, int kind) {
         if (gOv002_DuelScene[0x33] == 0) {
             return 0;
         }
-        if (data_ov002_022d008c[0x340] == 1 && data_ov002_022d008c[0x341] != 3) {
+        if (data_ov002_022d008c.winner == 1 && data_ov002_022d008c.duelKind != 3) {
             value = Duel_GetBaseResultAmount(gSharedState[0x2e9]);
             return value / 10;
         }
@@ -48,12 +45,12 @@ int Ov002_GetResultAmount(Ov002Rewards *p, int kind) {
     case 3:
         return 0;
     case 4:
-        if (data_ov002_022d008c[0x341] != 3) {
+        if (data_ov002_022d008c.duelKind != 3) {
             return 0;
         }
         return gSharedState[0x2e9] * 150;
     case 6:
-        if (data_ov002_022d008c[0x340] != 3) {
+        if (data_ov002_022d008c.winner != 3) {
             return 0;
         }
         value = Duel_GetBaseResultAmount(gSharedState[0x2e9]);
@@ -64,9 +61,9 @@ int Ov002_GetResultAmount(Ov002Rewards *p, int kind) {
         total = 0;
         for (j = 0; j < p->levelsGained; j++) {
             if (Link_GetKind() == 2 && gSharedState[0x2eb] < 0) {
-                value = data_0210586c->wifiLevel;
+                value = gSave.wifiLevel;
             } else {
-                value = data_0210586c->level;
+                value = gSave.level;
             }
             total += value - j;
         }
@@ -81,10 +78,10 @@ int Ov002_GetResultAmount(Ov002Rewards *p, int kind) {
         }
         return sum * 50;
     case RESULT_POINTS:
-        if (((gSave[0x299] & 0x1f00000) >> 20) != 1) {
+        if (((gSave.looks & 0x1f00000) >> 20) != 1) {
             return p->total;
         }
-        return p->total * (data_0210586c->spiritStates[0].level * 4 + 102) / 100;
+        return p->total * (gSave.spiritStates[0].level * 4 + 102) / 100;
     default:
         return Ov002_CalculateDuelBonus(kind - 4);
     }

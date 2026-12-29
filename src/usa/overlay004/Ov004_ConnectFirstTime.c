@@ -12,9 +12,9 @@ void Ov004_ConnectFirstTime(WifiTask *task) {
         Ov004_OpenDialog(&gOv004_Dialog, Ov004_GetWifiText(0, WIFI_TEXT_CONNECTING),
                          DIALOG_NO_BUTTON);
         if (gSave.nameLanguage == LANGUAGE_JAPANESE) {
-            Ov004_ShiftJisToUnicode(gSave_Name, name);
+            Ov004_ShiftJisToUnicode(gSave.name, name);
         } else {
-            Ov004_Cp1252ToUnicode(gSave_Name, name);
+            Ov004_Cp1252ToUnicode(gSave.name, name);
         }
         Wifi_SetPlayerName(Wifi_GetSession(), name);
         if (Wifi_StartConnection(Wifi_GetSession(), 1) < 0) {

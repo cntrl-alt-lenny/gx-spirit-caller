@@ -1,0 +1,1 @@
+struct CellTransferState *gG2dCellTransferStates;

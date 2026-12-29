@@ -1,8 +1,7 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_GetSlotSpellCounterCount(int player, int slot);
-extern void Ov002_QueueChangeCappedCounters(int player, int slot, int change);
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
+#include "../game/ov002_counters.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_resolve.h"
 
 /* Move one counter from this card to the target. targets[2] is the answer that
  * Ov002_StartOfferEffectAndApplyCost stored: 0 if the effect is not used now. */

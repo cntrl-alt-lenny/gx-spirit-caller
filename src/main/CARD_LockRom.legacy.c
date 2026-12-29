@@ -1,5 +1,5 @@
-extern void CARDi_LockResource(int lockId, int resource);
-extern int Os_LockCardBus(int lockId);
+#include "game/card_service.h"
+#include "game/system_start.h"
 
 void CARD_LockRom(unsigned short lockId) {
     CARDi_LockResource(lockId, 1);

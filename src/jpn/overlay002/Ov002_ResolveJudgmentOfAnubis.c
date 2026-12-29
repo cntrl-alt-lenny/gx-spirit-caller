@@ -1,17 +1,12 @@
 #include "../game/ov002_chain.h"
-
-extern int gOv002_PlayerTypes[];
-extern int Ov002_ResolveNegateAndDestroyEffect(Ov002Effect *effect, Ov002Effect *previous);
-extern int Ov002_CountSlotsWhere(Ov002Effect *effect, Ov002SlotTest test);
-extern int Ov002_FitsSlotOpposingFaceUpGroupEffect(Ov002Effect *effect, int player, int slot);
-extern int Ov002_AskYesNo(int text);
-extern void Ov002_StartKind10SlotSelection(int player, int selectionCard, Ov002SlotTest filter);
-extern int Ov002_IsTargetPicked(void);
-extern void Ov002_BeginEventGroup(void);
-extern int Ov002_DestroySlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_GetSlotAttack(int player, int slot);
-extern int Ov002_DealEffectDamage(Ov002Effect *effect, int side, int amount);
-extern void Ov002_EndEventGroup(void);
+#include "../game/ov002_battle.h"
+#include "../game/ov002_costs.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_prompt.h"
+#include "../game/ov002_resolve_moves.h"
+#include "../game/ov002_slot_stats.h"
+#include "../game/ov002_target_slot.h"
 
 int Ov002_ResolveJudgmentOfAnubis(Ov002Effect *effect, Ov002Effect *previous, int unused, int d) {
     int index, area, player;

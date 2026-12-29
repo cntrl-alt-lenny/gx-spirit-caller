@@ -4,20 +4,10 @@
 #include <nitro/fs.h>
 #include "../game/file_system.h"
 
-typedef struct {
-    unsigned int offset, length;
-} RomRegion;
-
 #define CARD_OVERLAYS_ARM9 ((const RomRegion *)0x027ffe50)     /* in the copy of the ROM header */
 #define CARD_OVERLAYS_ARM7 ((const RomRegion *)0x027ffe58)
-extern RomRegion gFsArm9OverlayTable; /* the ARM9's table in memory */
-extern RomRegion gFsArm7OverlayTable; /* the ARM7's */
 extern FSArchive gFsRomArchive; /* the archive of the game card */
 extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
-extern int FS_OpenFileFast(FsFile *file, FsFileId id);
-extern int FSi_LoadOverlayInfoCore(FsOverlayInfo *out, int mode, unsigned int index, FSArchive *ctx,
-    unsigned int base0, unsigned int size0, unsigned int base1, unsigned int size1);
-extern FsFileId FS_GetOverlayFileID(const FsOverlayInfo *info);
 
 int FS_LoadOverlayInfo(FsOverlayInfo *info, int processor, unsigned int id) {
     RomRegion *table = processor == 0 ? &gFsArm9OverlayTable : &gFsArm7OverlayTable;

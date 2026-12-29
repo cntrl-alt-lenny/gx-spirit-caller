@@ -1,8 +1,8 @@
 #include "../game/ov002_ai.h"
+#include "../game/ov002_prediction.h"
 
 extern const Ov002AiRule gOv002_AiBattleCards[];
 extern const Ov002AiRule gOv002_AiNoAttackCardRules[];
-extern int Ov002_AiTryActivateCard(int player, const Ov002AiRule *rule);
 
 int Ov002_AiTryBattleCards(int player, int willAttack) {
     unsigned int i;

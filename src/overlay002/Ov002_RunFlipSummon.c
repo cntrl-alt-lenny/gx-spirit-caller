@@ -1,5 +1,12 @@
 #include "game/ov002_summon.h"
 #include "game/ov002_battle.h"
+#include "game/ov002_display_commands.h"
+#include "game/ov002_effects.h"
+#include "game/ov002_events.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_slot_stats.h"
 
 /* The flip triggers read the location through a separate view of the first word. */
 typedef struct {
@@ -15,21 +22,7 @@ typedef union {
 extern char gOv002_Duel_BattlePosition[];
 #define FLIP_TRIGGER(p, s, id) CARD_TRIGGER(TRIGGER_BITS(EVENT_FLIP_SUMMON), p, s, id)
 extern int Card_GetFlipKind(int id);
-extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
-extern int Ov002_IsSlotFaceUpWithoutFlags1Or2(int player, int slot);
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_GetSlotLevel(int player, int slot);
-extern int Ov002_SlotHasAttribute(int a, int b, int bit);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
-extern void Ov002_QueueShowActiveCardEffects(int player, int cardId);
-extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
-extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
-extern int Ov002_CheckPackedEffectActivation(u32 packed, u16 value, int extra);
-extern int Ov002_UpdateDisabledSlotEffects(void);
-extern void Ov002_TriggerMysteriousPuppeteer(int summonPlayer, int summonSlot);
-extern int Ov002_RunSummonResponseEvent(int event);
+extern int Ov002_CheckPackedEffectActivation(u32 packed, u16 copy, int value);
 
 int Ov002_RunFlipSummon(void) {
     Ov002Selection *summon = &SUMMON;
@@ -41,8 +34,7 @@ int Ov002_RunFlipSummon(void) {
     case 0:
         Ov002_QueueCommand((summon->player ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_SEND_SUMMON_NOTICE,
                 summon->card, 0, 4);
-        if (*(u16 *)(gOv002_Duel_BattlePosition + PLAYER_OFFSET(summon->player) +
-                     SLOT_OFFSET(summon->slot))) {
+        if (gOv002_Duel.players[summon->player & 1].slots[summon->slot].battlePosition) {
             Ov002_QueueCommand(
                     (summon->player ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_CHANGE_POSITION,
                     (u16)summon->slot, 1, 1);

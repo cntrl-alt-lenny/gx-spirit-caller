@@ -1,24 +1,20 @@
 #include <nitro/os_irq.h>
 #include <nitro/wcm.h>
 
-typedef struct {
-    char            _pad[0x2270];
-    int            *p;           /* +0x2270 */
-    unsigned int    count;       /* +0x2274 */
-} ctx_0207c86c_t;
+#include "../game/library_objects.h"
 
 int WCM_CountApList(void) {
     int saved = OS_DisableIrq();
-    ctx_0207c86c_t *q = WCMi_GetSystemWork();
+    WcmWork *work = WCMi_GetSystemWork();
     int result = 0;
-    if (q == 0) {
+    if (work == 0) {
         OS_RestoreIrq(saved);
         return result;
     }
     {
-        int *p = q->p;
-        if (p != 0 && q->count > 0xc) {
-            result = *p;
+        WcmApList *list = work->apList;
+        if (list != 0 && work->apListSize > sizeof(WcmApList)) {
+            result = list->count;
         }
     }
     OS_RestoreIrq(saved);

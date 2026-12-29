@@ -1,9 +1,8 @@
+#include "game/runtime_state.h"
+#include "game/server_browser.h"
+
 extern char gGt2BufferAssertText[];
 extern char gGt2AuthFileName[];
-extern int Gs_GetMilliseconds(void);
-extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
-extern int rand(void);
-extern void Runtime_SetRandomSeed(unsigned int seed);
 
 unsigned char *Gt2_MakeChallenge(unsigned char *s) {
     int i;

@@ -1,7 +1,7 @@
 #include "../game/ov002_effect_steps.h"
-
-extern void Ov002_TributeOwnSlot(int bit0, int fld5);
-extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_start_effect.h"
 
 int Ov002_StartTributeSelfOrClearEffect(Ov002Effect *effect) {
     if (effect->category != OFF_FIELD_TRIGGER) {

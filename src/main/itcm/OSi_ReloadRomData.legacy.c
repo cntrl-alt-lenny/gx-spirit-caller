@@ -1,5 +1,7 @@
 /* Load the program again from the card before a restart: its header (when it does not start at
  * the front of the card), then the ARM9 and ARM7 programs the header describes. */
+#include "game/cartridge_slot.h"
+#include "game/system_start.h"
 #include <nitro/os_cache.h>
 #include <nitro/os_irq.h>
 
@@ -8,7 +10,6 @@ typedef unsigned int u32;
 extern void DC_StoreAll(void);
 extern void DC_InvalidateAll(void);
 extern void IC_InvalidateAll(void);
-extern void OSi_ReadCardRom32(u32 src, void *dest, int size);
 
 void OSi_ReloadRomData(void) {
     u32 base = *(u32 *)0x027ffc2c;

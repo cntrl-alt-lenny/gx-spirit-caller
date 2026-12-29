@@ -1,12 +1,6 @@
 #include "../game/ov002_field.h"
 #include "../game/ov002_view.h"
 
-extern Ov002BoardCard *Ov002_FetchBoardCardEntry(Ov002BoardEntries *board, int player, int area,
-        int index);
-extern void Ov002_MoveBoardCard(Ov002BoardMarkers *board, int cardId, Ov002BoardLocation *src,
-        Ov002BoardLocation *dst);
-extern void Ov002_FinishCardMove(Ov002BoardCard *card);
-
 void Ov002_MoveBoardCardImmediately(Ov002BoardMarkers *board, int cardId, Ov002BoardLocation *src,
         Ov002BoardLocation *dst) {
     Ov002BoardCard *card = Ov002_FetchBoardCardEntry(&board->entries, src->player, src->area, src->index);

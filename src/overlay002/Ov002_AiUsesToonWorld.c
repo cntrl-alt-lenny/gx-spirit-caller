@@ -1,6 +1,5 @@
 #include "game/ov002_ai.h"
 
-extern int Ov002_AiAcceptsFieldDuplicate(Ov002Effect *effect, Ov002Effect *previous);
 extern int Card_IsToon(int id);
 
 int Ov002_AiUsesToonWorld(Ov002Effect *effect, Ov002Effect *previous) {

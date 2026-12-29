@@ -1,19 +1,16 @@
-/* gEffectE1109TextureDurationCommands (80 bytes, array shape, zero internal outgoing relocations):
- * opaque byte content -- reader is a DATA pointer table, invisible to the
- * pre-cm-restock-carve-10 function-only reader count. No shape-specific
- * structure imposed; matches this wave's canonical unsigned-char[] recipe for
- * array-shaped candidates with zero embedded pointers (cm-restock-carve-13,
- * following data_020b46b8.c's precedent).
- * No outgoing relocs in this span -- relocs.txt cross-checked over
- * 0x020d4030-0x020d4080.
- * Not const: ground truth section is .data (delinks.txt).
- */
-unsigned char gEffectE1109TextureDurationCommands[80] = {
-    0x00, 0x00, 0x00, 0x63, 0x00, 0x70, 0x01, 0x00, 0x00, 0x00, 0x00, 0x64,
-    0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x63, 0x00, 0x60, 0x01, 0x00,
-    0x01, 0x00, 0x00, 0x64, 0x00, 0x15, 0x00, 0x00, 0x02, 0x00, 0x00, 0x63,
-    0x00, 0x50, 0x01, 0x00, 0x02, 0x00, 0x00, 0x64, 0x00, 0xeb, 0x00, 0x00,
-    0x2d, 0x00, 0x2c, 0xf6, 0x2c, 0x02, 0x00, 0xf7, 0x14, 0x00, 0x00, 0x00,
-    0x2c, 0x00, 0x00, 0xf7, 0x28, 0x00, 0x00, 0x00, 0x00, 0x00, 0x31, 0xf5,
-    0x00, 0x00, 0x00, 0x5f, 0x00, 0x00, 0x00, 0x00,
+#include "game/script_commands.h"
+#include "game/script_fragments.h"
+
+u32 gEffectE1109TextureDurationCommands[20] = {
+    SC_SET_TEXTURE(OPERAND_NUMBER, 0, 0x17000),
+    SC_SET_PALETTE(OPERAND_NUMBER, 0, 0x0),
+    SC_SET_TEXTURE(OPERAND_NUMBER, 1, 0x16000),
+    SC_SET_PALETTE(OPERAND_NUMBER, 1, 0x1500),
+    SC_SET_TEXTURE(OPERAND_NUMBER, 2, 0x15000),
+    SC_SET_PALETTE(OPERAND_NUMBER, 2, 0xeb00),
+    SC_COPY(44, 45),
+    SC_CALCULATE(OPERAND_NUMBER, SC_MULTIPLY, 44, 20),
+    SC_CALCULATE(OPERAND_NUMBER, SC_ADD, 44, 40),
+    SC_SET(49, 0),
+    SC_ANIMATION_MODES(OPERAND_NUMBER, 0, 0, 0),
 };

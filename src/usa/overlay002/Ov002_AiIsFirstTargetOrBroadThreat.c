@@ -1,7 +1,5 @@
 #include "../game/ov002_ai.h"
-
-extern u16 Ov002_GetTargetSlot(Ov002Effect *, int);
-extern int Ov002_GetSpellTrapThreatClass(Ov002Effect *effect);
+#include "../game/ov002_ai_event.h"
 
 int Ov002_AiIsFirstTargetOrBroadThreat(Ov002Effect *effect, Ov002Effect *previous) {
     int target;

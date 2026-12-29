@@ -1,3 +1,4 @@
+#include "../game/sound_load.h"
 #include "../game/sound_mutexes.h"
 
 /* Sound_ReleaseBlockReferences - identical wrapper to Sound_FreeBlockLocked around Sound_ReleaseArchiveBlocks */

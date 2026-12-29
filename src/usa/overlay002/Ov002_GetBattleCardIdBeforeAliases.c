@@ -1,7 +1,6 @@
 #include "../game/ov002_duel.h"
-
-extern int Ov002_GetEffectValueFromSlot(Ov002Slot *slot, int effectId);
-extern int Ov002_IsCardProhibited(int cardId, int copy);
+#include "../game/ov002_effects.h"
+#include "../game/ov002_slot_stats.h"
 
 int Ov002_GetBattleCardIdBeforeAliases(Ov002Slot *p) {
     int v = p->card.id;

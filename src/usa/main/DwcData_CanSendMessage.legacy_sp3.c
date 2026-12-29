@@ -1,27 +1,17 @@
-extern int Dwc_HasError(void);
-extern int Dwc_IsPlayerConnected(int a0);
-extern int Dwc_HasPlayerConnection(int key);
-extern unsigned char DwcData_GetSendState(int playerId);
-extern int DwcData_GetSendSpace(int playerId);
-extern int DwcData_GetRequiredSendSpace(int kind);
+#include "../game/dwc_data.h"
+#include "../game/dwc_status.h"
+#include "../game/dwc_match.h"
 
-int DwcData_CanSendMessage(int a0, int a1) {
-    if (Dwc_HasError() != 0) {
-        goto fail;
-    }
-    if (a1 == 1 && Dwc_IsPlayerConnected(a0) == 0) {
-        goto fail;
-    }
-    if (Dwc_HasPlayerConnection(a0) != 0) {
-        goto success;
-    }
+extern int Dwc_IsPlayerConnected(int playerId);
+extern int Dwc_HasPlayerConnection(int playerId);
 
-fail:
-    return 0;
-
-success:
-    if (DwcData_GetSendState(a0) == 1) {
+int DwcData_CanSendMessage(int playerId, int type) {
+    if (Dwc_HasError() || (type == DWC_MESSAGE_GAME && !Dwc_IsPlayerConnected(playerId)) ||
+        !Dwc_HasPlayerConnection(playerId)) {
         return 0;
     }
-    return DwcData_GetSendSpace(a0) >= DwcData_GetRequiredSendSpace(a1);
+    if (DwcData_GetSendState(playerId) == 1) {
+        return 0;
+    }
+    return DwcData_GetSendSpace(playerId) >= DwcData_GetRequiredSendSpace(type);
 }

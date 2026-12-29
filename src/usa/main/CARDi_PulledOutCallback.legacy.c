@@ -1,7 +1,8 @@
+#include "../game/card_service.h"
+
 extern int gCartridgePulledOut;
 extern int (*gCardPulledOutCallback)(void);
 extern void OS_HaltForever(void);
-extern void CARD_TerminateForPulledOut(void);
 
 #define PULLED_OUT_MESSAGE 0x11
 

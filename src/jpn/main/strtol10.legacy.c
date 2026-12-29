@@ -1,3 +1,5 @@
+#include "../game/string_source.h"
+
 int strtol10(char *str, char **out) {
     int value;
     unsigned char digit;

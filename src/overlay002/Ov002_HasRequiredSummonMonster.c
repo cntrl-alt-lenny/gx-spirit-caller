@@ -1,6 +1,5 @@
 #include "game/ov002_summon.h"
-
-extern int Ov002_FilterRequiredSummonMonster(int player, int area, int index);
+#include "game/ov002_summon_materials.h"
 
 int Ov002_HasRequiredSummonMonster(int player, int cardId) {
     int side, slot;

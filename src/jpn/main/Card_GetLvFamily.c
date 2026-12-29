@@ -1,3 +1,5 @@
+#include "game/ov002_effect_cards.h"
+#include "../game/card_rules.h"
 #include "game/card_ids.h"
 
 int Card_GetLvFamily(int id) {
@@ -18,19 +20,19 @@ int Card_GetLvFamily(int id) {
     case MYSTIC_SWORDSMAN_LV4:
     case MYSTIC_SWORDSMAN_LV6:
         return 4;
-    case 6105:
+    case ARMED_DRAGON_LV3:
     case ARMED_DRAGON_LV5:
-    case 6107:
+    case ARMED_DRAGON_LV7:
     case ARMED_DRAGON_LV10:
         return 5;
     case SILENT_SWORDSMAN_LV3:
     case SILENT_SWORDSMAN_LV5:
-    case 6166:
+    case SILENT_SWORDSMAN_LV7:
         return 6;
     case SILENT_MAGICIAN_LV4:
-    case 6170:
+    case SILENT_MAGICIAN_LV8:
         return 7;
-    case 6406:
+    case WINGED_KURIBOH_LV10:
         return 8;
     case 6870:
     case 6871:

@@ -1,5 +1,7 @@
 /* The exchange of cards between the deck and the side deck, between two duels of a match. It comes
  * from Duel_RunScene, which runs the match, and goes back there. */
+#include "../game/scene.h"
+#include "../game/story_events.h"
 #include "../game/ov006_scene.h"
 
 enum {
@@ -9,7 +11,6 @@ enum {
 /* option: the new deck counts. It does not when the time is up or the link is lost. */
 extern CardScene gOv006_SideExchange;
 extern SceneStep gOv006_SideExchangeSteps[];
-extern int Duel_RunScene(void);
 
 int Ov006_RunSideExchangeScene(void) {
     SceneStep step = gOv006_SideExchangeSteps[gOv006_SideExchange.step];
@@ -62,17 +63,17 @@ int Ov006_InitSideExchangeScreens(int use3d) {
 }
 
 int Ov006_CloseSideExchangeScreens(void) {
-    CloseScreens(&gOv006_SideExchange);
+    CloseScreens(&gOv006_SideExchange.uses3d);
     return 1;
 }
 
 int Ov006_UpdateSideExchangeScripts(void) {
-    UpdateScripts(&gOv006_SideExchange);
+    UpdateScripts(&gOv006_SideExchange.uses3d);
     return 1;
 }
 
 int Ov006_DrawSideExchangeScripts(void) {
-    DrawScripts(&gOv006_SideExchange);
+    DrawScripts(&gOv006_SideExchange.uses3d);
     return 1;
 }
 

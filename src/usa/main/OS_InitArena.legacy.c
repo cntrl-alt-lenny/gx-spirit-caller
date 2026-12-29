@@ -1,9 +1,8 @@
+#include "../game/system_start.h"
+
 extern int gOsArenaInitialized;
 
 extern unsigned int Os_GetInitialArenaHigh(unsigned int idx);
-extern void OS_SetArenaHi(unsigned int idx, unsigned int v);
-extern void *Os_GetInitialArenaLow(unsigned int area);
-extern void OS_SetArenaLo(unsigned int idx, unsigned int v);
 
 void OS_InitArena(void) {
     unsigned int t;

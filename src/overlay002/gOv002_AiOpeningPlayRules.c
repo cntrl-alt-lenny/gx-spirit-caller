@@ -1,12 +1,9 @@
 /* gOv002_AiOpeningPlayRules: the computer's tests before it uses a card in its own turn
  * (Ov002_AiRunOpeningPlays). */
 #include "game/ov002_card_tables.h"
+#include "game/ov002_ai_event.h"
+#include "game/ov002_prediction.h"
 
-extern CardFunction Ov002_AiAlwaysAcceptCard;
-extern CardFunction Ov002_AiHasFittingOpposingSlot;
-extern CardFunction Ov002_AiAcceptsFieldDuplicate;
-extern CardFunction Ov002_AiHasListableCards;
-extern CardFunction Ov002_AiShouldGainLife;
 extern CardFunction Ov002_AiShouldUseBurnCard;
 extern CardFunction Ov002_AiUsesColdWave;
 extern CardFunction Ov002_AiUsesTremendousFire;
@@ -17,9 +14,6 @@ extern CardFunction Ov002_AiShouldClearBackRows;
 extern CardFunction Ov002_AiUsesSoulRelease;
 extern CardFunction Ov002_AiUsesWindstormOfEtaqua;
 extern CardFunction Ov002_AiUsesToonWorld;
-extern CardFunction Ov002_AiUsesCathedralOfNobles;
-extern CardFunction Ov002_AiShouldActivateFieldEffect;
-extern CardFunction Ov002_AiShouldClearBothMonsterRows;
 extern CardFunction Ov002_AiUsesCostDown;
 extern CardFunction Ov002_AiUsesLevelConversionLab;
 extern CardFunction Ov002_AiUsesMetalmorph;

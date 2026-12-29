@@ -1,10 +1,8 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/ov002_choose_targets.h"
+#include "../game/ov002_display_commands.h"
 
 #define STORED_TARGETS 5
-
-extern void Ov002_StoreFieldTargetCopy(Ov002Effect *effect, unsigned int side, unsigned int slot);
-extern void Ov002_QueueShowTarget(int player, int area, int copy, int index);
-extern int Ov002_GetSlotCardId(int player, int slot);
 
 /* Record the card in a slot as the effect's next target and show it. At the sixth target,
  * targetBase notes where the rest start in EFFECTS.extraTargets. */

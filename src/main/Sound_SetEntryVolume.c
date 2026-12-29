@@ -1,12 +1,13 @@
+#include "game/sequence_player.h"
+#include "game/sound_capture.h"
+#include "game/sound_playback.h"
 #include "game/sound_state.h"
 
-extern int Sound_ComputeEntryVolume(SoundEntry *entry);        /* the volume to give the player */
-extern int Sound_StartLinearRamp(SoundRamp *ramp, int target, int frames);
-extern void NNS_SndWaveOutSetVolume(WaveChannel *handle, int volume);
+/* Sound_ComputeEntryVolume  the volume to give the player */
+
 struct SoundStreamPlayer;
 extern void Sound_SetStreamVolume(struct SoundStreamPlayer *player, int volume,
         unsigned short frames);
-extern void NNS_SndPlayerMoveVolume(SndHandle *handle, int volume, int frames);
 
 /* Stores the volume and applies it over `frames`. Waves ramp it themselves; other sounds that are
  * still waiting or starting only store it. */

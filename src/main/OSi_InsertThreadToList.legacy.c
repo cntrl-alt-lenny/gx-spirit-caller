@@ -1,6 +1,6 @@
+#include "game/cps.h"
+#include "game/thread_ops.h"
 #include <nitro/os_thread.h>
-
-extern OSThreadInfo gOsThreadInfo;
 
 /* Puts a thread into the list of all threads, before those whose priority number is not lower.
  * cur has to be declared before prev and head to match. */

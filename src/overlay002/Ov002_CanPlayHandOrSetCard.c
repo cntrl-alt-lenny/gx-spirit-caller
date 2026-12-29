@@ -1,19 +1,14 @@
+#include "game/ov002_decision_cards.h"
 #include "game/ov002_battle.h"
 #include "game/ov002_effect_steps.h"
-
-enum { MAKYURA_THE_DESTRUCTOR = 0x14a5 };
+#include "game/card_text.h"
+#include "game/ov002_events.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_selection.h"
 
 extern u32 Card_GetType(int id);
 extern u32 Card_GetIcon(int id);
-extern int Card_IsMonster(int id);
 extern int Card_HasHandActivation(int cardId);
-extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
-extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_HasSpellZoneForCard(int player, int cardId);
-extern int Ov002_IsActivationTimingAllowed(Ov002Effect *effect, Ov002Effect *previous);
-extern int Ov002_CheckEffectActivation(Ov002Effect *effect, Ov002Effect *other);
 
 /* Try each recorded event until one allows activation. With no events, use the current values. */
 int Ov002_CanPlayHandOrSetCard(Ov002Effect *self, Ov002Effect *other) {

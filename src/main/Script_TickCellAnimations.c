@@ -1,9 +1,8 @@
+#include "game/cell_animation.h"
+#include "game/script_layers.h"
 #include "game/script_objects.h"
 
 #include <nnsys/g2d.h>
-
-extern int CellAnimation_IsPlaying(CellAnimation *sprite);
-extern u16 CellAnimation_GetFrameCount(CellAnimation *sprite);
 
 int Script_TickCellAnimations(ScriptSprite *sprite) {
     CellAnimation *cell;

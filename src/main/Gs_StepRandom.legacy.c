@@ -5,6 +5,8 @@
  *   x += ph >> 15;                    reduce.
  */
 
+#include "game/gs_encoding.h"
+
 unsigned int Gs_StepRandom(unsigned int seed) {
     unsigned int lo = seed & 0xffff;
     unsigned int hi = seed >> 16;

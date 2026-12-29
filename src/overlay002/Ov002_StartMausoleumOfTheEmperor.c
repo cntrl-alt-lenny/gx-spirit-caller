@@ -1,9 +1,8 @@
 #include "game/ov002_chain.h"
-
-extern int gOv002_PlayerTypes[];
-extern int Ov002_AskForNumberWithStep(int text, int secondText, int minimum, int maximum, int step);
-extern void Ov002_QueueLoseLifePointsAsCost(int player, int amount);
-extern int Ov002_GetNormalSummonOrSetMaskByMode(int player, int copy, int mode, int option);
+#include "game/ov002_battle.h"
+#include "game/ov002_prompt.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_summon_rules.h"
 
 int Ov002_StartMausoleumOfTheEmperor(Ov002Effect *effect) {
     int side = effect->player ^ effect->swapPlayer;

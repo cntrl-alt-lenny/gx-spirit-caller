@@ -1,13 +1,11 @@
 #include "game/ov002_chain.h"
+#include "game/card_text.h"
+#include "game/ov002_activation_summon.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_slot_stats.h"
+#include "game/ov002_summon.h"
+#include "game/ov002_summon_rules.h"
 
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect,
-        Ov002Effect *unusedContext);
-extern u32 Ov002_FindCard(u32 copy);
-extern int Card_IsMonster(int id);
-extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
-extern int Ov002_FindFreeMonsterZone(int player);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp,
-        int sourceAndFlags);
 extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effectKey,
         int kindAndParameter,
         unsigned short value);

@@ -1,4 +1,8 @@
-unsigned char gStaffRollPairGameTexCoords[16] = {
-    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x10, 0x00, 0x10, 0x00, 0x10,
-    0x00, 0x10, 0x00, 0x00,
+#include "../../game/script_mesh.h"
+
+ScriptUV gStaffRollPairGameTexCoords[4] = {
+    { 0, 0 },
+    { 0, 4096 },
+    { 4096, 4096 },
+    { 4096, 0 },
 };

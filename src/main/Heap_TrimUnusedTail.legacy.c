@@ -1,3 +1,4 @@
+#include "game/heap_ops.h"
 #include "game/library_objects.h"
 
 /* Shrinks a frame heap to what is taken from its start, and returns its new size in bytes. Returns

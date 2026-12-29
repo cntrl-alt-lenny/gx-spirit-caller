@@ -12,6 +12,10 @@
 #ifndef GAME_OV019_CORE_H_
 #define GAME_OV019_CORE_H_
 
+#include "game/system_calls.h"
+#include "game/story_events.h"
+#include "game/duelist.h"
+#include "game/deck.h"
 #include "game/card_files.h"
 #include "pda_screen.h"
 
@@ -200,19 +204,25 @@ extern int Ov019_AddDialogSprites(Dialog *dialog);
 
 extern int Duelist_GetRecord(int duelist, int result);
 extern int Duelist_GetPerson(int duelist);      /* the same number for all numbers of one person */
-extern int Duelist_IsPlaceVisible(int duelist);      /* ListEntry.showPlace */
+/* Duelist_IsPlaceVisible  ListEntry.showPlace */
 extern int Duelist_GetMapPlace(int duelist);      /* ListEntry.place */
-extern int Story_GetPhase(int chapter);      /* one of eight parts, from 1 */
-/* the deck */
+/* Story_GetPhase  one of eight parts, from 1 */
 extern int Deck_ChooseForPerson(int person, int phase, int chapter, int part, int firstOnly);
 extern char *Deck_GetName(int index);       /* its name */
-extern u32 Deck_GetLevel(int index);         /* its level */
+/* Deck_GetLevel  its level */
 extern int Deck_LevelToStars(int level);        /* the number of stars */
 
-extern u32 SysWork_GetTime(void);             /* the time of the day */
+/* SysWork_GetTime  the time of the day */
 #define DAY_OVER 0xff
 
 /* What it stands for is not known; with it the player can still go out when the day is over. */
 #define SYSTEM_FLAG_24() (GetSystemWork()->staysUp)
+
+extern void Ov019_ConstructDialog(void *obj);
+extern void Ov019_ConstructInfo(void *obj);
+extern void Ov019_ConstructList(void *obj);
+extern void Ov019_DestructDialog(void *unused);
+extern void Ov019_DestructInfo(void *unused);
+extern void Ov019_DestructList(void *unused);
 
 #endif /* GAME_OV019_CORE_H_ */

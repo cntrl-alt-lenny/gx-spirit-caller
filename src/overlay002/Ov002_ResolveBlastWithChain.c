@@ -1,7 +1,5 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern void Ov002_QueueEquipLink(int player, int packedSource, int packedTarget);
+#include "game/ov002_queue.h"
 
 /* Equips the target with this card. If it cannot, the card goes to the grave; nothing happens if
  * its slot no longer holds this copy. */

@@ -1,9 +1,8 @@
 #include "../game/ov002_ai.h"
+#include "../game/card_text.h"
+#include "../game/ov002_slot_stats.h"
 
-extern u16 Ov002_GetTargetSlot(Ov002Effect *, int);
-extern int Card_IsMonster(int id);
 extern int Card_IsToken(int id);
-extern int Ov002_GetSlotController(int player, int slot, int keptOnly);
 
 int Ov002_AiHasOwnControlledMonsterTarget(Ov002Effect *effect, Ov002Effect *previous) {
     int i;

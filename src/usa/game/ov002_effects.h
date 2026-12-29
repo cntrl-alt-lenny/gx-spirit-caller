@@ -34,4 +34,31 @@ int Ov002_CountMatchingLinks(int player, int index, int sourceId, int requireEna
         int spellMask, int trapMask);
 int Ov002_GetSlotLinkKind(int player, int slot, int sourcePlayer, int sourceSlot);
 
+void Ov002_AppendCopyEffect(int copy, int kindAndParameter, int pair, int value);
+void Ov002_AppendSlotEffect(int player, int slot, int kindAndParameter, int pair, int value);
+void Ov002_ClearCopyKindThreeEffects(int copy);
+void Ov002_ClearFaceDownEffects(int player, int slot);
+void Ov002_ClearMoveEffectsExcept164F(Ov002Slot *slot);
+int Ov002_ClearSlotEffectChain(Ov002Slot *slot);
+Ov002Node *Ov002_FindNodeWhereFromSlot(
+        Ov002Slot *slot, int (*test)(Ov002Node *, void *), void *context);
+Ov002Node *Ov002_FindSlotNodeWhere(
+        int player, int slot, int (*test)(Ov002Node *, void *), void *context);
+int Ov002_GetEffectValueFromSlot(Ov002Slot *slot, int effectId);
+void Ov002_HandleSlotDepartureEffects(
+        SlotDepartureEvent event, Ov002Slot *self, int causeId, u32 flags);
+int Ov002_IsReaperTargetingNode(Ov002Node *node, void *unusedContext);
+int Ov002_KeepLowestSteelScorpionValue(Ov002Node *node, void *context);
+void Ov002_QueueDependentDepartures(Ov002Slot *self, int player, int slot, int flags);
+int Ov002_QueueHalfLifeGainFrom14C0Node(Ov002Node *node, void *context);
+void Ov002_RemoveEffectsByKindAndPair(int index, int pair, int kind, int removeAll);
+void Ov002_RemoveLinksToSlot(int lo, int hi);
+/* Queue the effect unless the slot is unaffected. */
+int Ov002_TryAddSlotEffect(
+        Ov002Effect *effect, int player, int slot, u16 keyOrSource, u16 kindAndParameter,
+        u16 value);
+int Ov002_TryTriggerLinkedNitroUnit(Ov002Node *p, void *context);
+int Ov002_UpdateDisabledSlotEffects(void);
+void Ov002_UpdateEffectNode(int unusedPlayer, int unusedSlot, int index, int kind, int value);
+
 #endif /* GAME_OV002_EFFECTS_H_ */

@@ -1,6 +1,6 @@
 #include "../game/ov002_battle.h"
-
-extern void Ov002_QueueRemoveSlotEffectByPair(int player, int slot, int source, int all);
+#include "../game/ov002_queue.h"
+#include "../game/ov002_slot_effects.h"
 
 /* Remove every monster's links to the given slot. */
 void Ov002_ClearMonsterLinksToSlot(int sourcePlayer, int sourceSlot) {

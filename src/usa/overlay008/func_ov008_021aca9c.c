@@ -1,29 +1,20 @@
-typedef struct {
-    unsigned short pad[2];
-    unsigned short value : 8;
-    unsigned short upper : 8;
-} State;
-extern State gOv008_PackList;
-extern char gSharedState[];
-extern char gOv008_Shop[];
-extern unsigned short data_ov008_021b2b60[];
-extern void Ov008_AddSprites(int x, int y, int row, int col, int cell, int scale, int priority, int mode);
-extern void Ov008_DrawPacks(void);
-extern void Ov008_DrawFrame(void);
-extern void Ov008_DrawListScrollBar(int value, int max);
-extern void Ov008_DrawListCursor(int a0);
+#include "../game/ov008_core.h"
+
+/* Draws the page. Two arrows at the sides blink as long as there are more packs there. */
 void Ov008_DrawPackList(void) {
-    int blink = (*(int *)(gSharedState + 0x38) >> 4) & 1;
+    int blink = (gSharedState.frame >> 4) & 1;
+
     Ov008_DrawPacks();
-    if (gOv008_PackList.value) {
-        Ov008_AddSprites(1 - blink, 62, 0, 0, 31, 2, 1024, 0);
+    if (gOv008_PackList.first) {
+        DRAW_CELL(1 - blink, 62, CELL_MORE_LEFT);
     }
-    if (data_ov008_021b2b60[45] > 6 && data_ov008_021b2b60[45] - 6 > gOv008_PackList.value) {
-        Ov008_AddSprites(blink + 239, 62, 0, 0, 32, 2, 1024, 0);
+    if (gOv008_Shop.packCount > COLUMNS
+            && gOv008_Shop.packCount - COLUMNS > gOv008_PackList.first) {
+        DRAW_CELL(blink + 239, 62, CELL_MORE_RIGHT);
     }
-    Ov008_AddSprites(46, 164, 0, 0, (*(unsigned int *)(gOv008_Shop + 0x634) & 4) ? 3 : 2, 2, 1024, 0);
-    Ov008_AddSprites(74, 164, 0, 0, (*(unsigned int *)(gOv008_Shop + 0x634) & 8) ? 5 : 4, 2, 1024, 0);
-    Ov008_DrawListScrollBar(gOv008_PackList.value, data_ov008_021b2b60[45] - 6);
-    Ov008_DrawListCursor(gOv008_PackList.upper);
+    DRAW_CELL(46, 164, IS_BUTTON_DOWN(BUTTON_ALL) ? CELL_ALL + 1 : CELL_ALL);
+    DRAW_CELL(74, 164, IS_BUTTON_DOWN(BUTTON_NONE) ? CELL_NONE + 1 : CELL_NONE);
+    Ov008_DrawListScrollBar(gOv008_PackList.first, gOv008_Shop.packCount - COLUMNS);
+    Ov008_DrawListCursor(gOv008_PackList.column);
     Ov008_DrawFrame();
 }

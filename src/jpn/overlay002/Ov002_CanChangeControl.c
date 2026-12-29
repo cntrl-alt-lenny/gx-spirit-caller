@@ -1,8 +1,5 @@
 #include "../game/ov002_duel.h"
-
-extern int Ov002_IsTrapMonster(int player, int slot);
-extern int Ov002_FindFreeSpellZone(int player);
-extern int Ov002_IsControlChangeBlocked(int player, int slot);
+#include "../game/ov002_slot_stats.h"
 
 /* A face-down card may always change control. A trap monster also needs a free Spell/Trap zone
  * on the other side. Callers pass a card id; it is not used here. */

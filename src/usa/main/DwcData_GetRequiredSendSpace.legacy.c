@@ -1,3 +1,5 @@
+#include "../game/dwc_data.h"
+
 int DwcData_GetRequiredSendSpace(int kind) {
     switch (kind) {
     case 2:

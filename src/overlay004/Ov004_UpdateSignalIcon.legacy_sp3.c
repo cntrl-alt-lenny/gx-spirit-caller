@@ -1,9 +1,8 @@
+#include "game/wm_operations.h"
 #include "ov004_wifi.h"
 #include <nitro/wm_state.h>
 
 #define SKIP_SIGNAL_READ 0x8000   /* Keep level zero for this channel result. */
-
-extern int WM_GetLinkLevel(void);
 
 static inline u16 DisableIrq(void) {
     u16 prev = REG_IME;

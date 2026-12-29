@@ -1,7 +1,7 @@
 #include "../game/ov002_duel.h"
+#include "../game/ov002_piles.h"
 
-extern int Ov002_TakeDeckCardAt(int player, unsigned int index, int *out); /* takes a card out of the Deck */
-extern int Ov002_AddToHand(int player, const Ov002CardWord *card);
+/* Ov002_TakeDeckCardAt  takes a card out of the Deck */
 
 /* Moves the top card of the Deck to the hand. Returns 0 if the Deck is empty. */
 int Ov002_MoveDeckTopToHand(int player) {

@@ -1,8 +1,8 @@
 #include "../game/ov002_chain.h"
+#include "../game/ov002_list_actions.h"
 
 extern int gOv002_Duel_GraveCount[];
 extern unsigned int Card_GetType(int id);
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 
 /* Lists the Spell Cards in the opponent's grave. */
 void Ov002_ListCardsForWhiteHornsD(int player, int unusedEffectId, int unusedFilter) {
@@ -12,6 +12,7 @@ void Ov002_ListCardsForWhiteHornsD(int player, int unusedEffectId, int unusedFil
     int opponent = 1 - player;
     int offset = (opponent & 1) * (int)sizeof(Ov002Player);
 
+    /* A separate graveCount base keeps the first load outside the grave walk. */
     if (*(u32 *)((char *)gOv002_Duel_GraveCount + offset) > i) {
         record = (Ov002Player *)((char *)&DUEL + offset);
         card = record->grave;

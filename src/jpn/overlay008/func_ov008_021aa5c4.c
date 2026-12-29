@@ -1,92 +1,80 @@
-extern unsigned short SysWork_GetDay(void);
-extern unsigned int SysWork_GetTime(void);
-extern int Time_GetSlot(int x);
-extern void PackShop_SellSome(void);
-extern int Pack_TakeNewMark(int n);
-extern void Pack_DrawRarities(int n);
-extern void Ov008_CountCollected(void);
-extern unsigned char gSave[];
-typedef struct { char pad[0xc8]; unsigned short mode; } Mode; extern Mode data_0210586c;
-typedef struct { char pad[0x848]; int old, now; } Times; extern Times data_02105e6c;
-typedef struct { char pad[0x5c]; unsigned short flags; } Flags; extern Flags data_0210666c;
-typedef struct { char pad[0xc]; int bits; char pad10[0x554]; int flag; } State; extern State gOv008_Shop;
-extern unsigned char data_ov008_021b2670[];
-typedef struct { char pad[0x5a]; unsigned short count; } Counts; extern Counts data_ov008_021b2b60;
-typedef struct {
-    unsigned short id;
-    char pad2[6];
-    unsigned short value, a, b;
-    char pade[10];
-    int c,d,e,f,g;
-    char pad2c[8];
-} Entry;
+#include "../game/ov008_core.h"
+
+/* Fills the rows with the packs on sale, from the saved game. Before that the stock goes down once
+ * each from 8 and from 11 of the 16 parts of the day, and on a new day the rarities are new. */
 void Ov008_LoadPacks(void) {
-    Entry *out = (Entry *)data_ov008_021b2670;
+    Pack *pack = gOv008_Shop.packs;
     int i;
-    int now;
-    int old;
+    int time;
+    int day;
     int count = 0;
-    unsigned char *p;
-    old = SysWork_GetDay();
-    now = SysWork_GetTime();
-    if (Time_GetSlot(now) >= 8 && !(data_0210666c.flags & 0x8000)) {
+    SavedPack *saved;
+
+    day = SysWork_GetDay();
+    time = SysWork_GetTime();
+    if (Time_GetSlot(time) >= 8 && !(gSave.shopFlags & SHOP_FLAG_TIME_8)) {
         PackShop_SellSome();
-        (data_0210666c.flags)++;
-        data_0210666c.flags |= 0x8000;
+        gSave.shopFlags++;
+        gSave.shopFlags |= SHOP_FLAG_TIME_8;
     }
-    if (Time_GetSlot(now) >= 11 && !(data_0210666c.flags & 0x4000)) {
+    if (Time_GetSlot(time) >= 11 && !(gSave.shopFlags & SHOP_FLAG_TIME_11)) {
         PackShop_SellSome();
-        (data_0210666c.flags)++;
-        data_0210666c.flags |= 0x4000;
+        gSave.shopFlags++;
+        gSave.shopFlags |= SHOP_FLAG_TIME_11;
     }
-    for (i=0, p=gSave; i<26; p+=0x1c,i++) {
-        Pack_TakeNewMark(i+1);
-        if (gOv008_Shop.bits & (1<<i)) {
-            out->id=i+1;
-            out->value=150;
-            if (((*(unsigned int *)(gSave+0xa64) & 0x1f00000)>>20)==10) {
-                int dec=0;
-                switch (data_0210586c.mode) {
-                case 0: dec=4; break;
-                case 1: dec=9; break;
-                case 2: dec=15; break;
+
+    for (i = 0; i < PACKS; i++) {
+        Pack_TakeNewMark(i + 1);
+        if (gOv008_Shop.packsOnSale & (1 << i)) {
+            pack->id = i + 1;
+            pack->price = PACK_PRICE;
+            /* Spirit 10 makes packs cheaper. */
+            if (((gSave.looks & LOOKS_SPIRIT) >> LOOKS_SPIRIT_SHIFT) == 10) {
+                int percent = 0;
+
+                switch (gSave.spiritStates[9].level) {
+                case 0:
+                    percent = 4;
+                    break;
+                case 1:
+                    percent = 9;
+                    break;
+                case 2:
+                    percent = 15;
+                    break;
                 }
-                out->value=out->value*(100-dec)/100;
+                pack->price = pack->price * (100 - percent) / 100;
             }
-            out->b=(p+0x1000)[0x56d];
-            out->a=(p+0x1000)[0x56c];
-            out->c=*(int *)(p+0x1570);
-            out->d=*(int *)(p+0x1574);
-            out->e=*(int *)(p+0x1578);
-            out->f=*(int *)(p+0x157c);
-            out->g=(p+0x1000)[0x56f];
+            pack->stock = gSave.packs[i].stock;
+            pack->state = gSave.packs[i].state;
+            pack->rarities[0] = gSave.packs[i].rarities[0];
+            pack->rarities[1] = gSave.packs[i].rarities[1];
+            pack->rarities[2] = gSave.packs[i].rarities[2];
+            pack->rarities[3] = gSave.packs[i].rarities[3];
+            pack->luck = gSave.packs[i].luck;
             count++;
-            if (out->b!=0) gOv008_Shop.flag=1;
-            out++;
+            if (pack->stock != 0) {
+                gOv008_Shop.hadStock = 1;
+            }
+            pack++;
         }
     }
-    if (old != data_02105e6c.old) {
-        unsigned char *q;
-        Entry *out2;
-        out2=(Entry *)data_ov008_021b2670;
-        q=gSave;
-        int j;
-        for(j=0;j<26;j++,q+=0x1c) {
-            if (gOv008_Shop.bits&(1<<j)) {
-                Pack_DrawRarities(j+1);
-                out2->c=*(int *)(q+0x1570);
-                out2->d=*(int *)(q+0x1574);
-                out2->e=*(int *)(q+0x1578);
-                out2->f=*(int *)(q+0x157c);
-                out2++;
+
+    if (day != gSave.shopDay) {
+        pack = gOv008_Shop.packs;
+        for (i = 0; i < PACKS; i++) {
+            if (gOv008_Shop.packsOnSale & (1 << i)) {
+                Pack_DrawRarities(i + 1);
+                pack->rarities[0] = gSave.packs[i].rarities[0];
+                pack->rarities[1] = gSave.packs[i].rarities[1];
+                pack->rarities[2] = gSave.packs[i].rarities[2];
+                pack->rarities[3] = gSave.packs[i].rarities[3];
+                pack++;
             }
         }
     }
-    data_ov008_021b2b60.count=count;
+    gOv008_Shop.packCount = count;
     Ov008_CountCollected();
-    data_02105e6c.old=old;
-    data_02105e6c.now=now;
+    gSave.shopDay = day;
+    gSave.shopTime = time;
 }
-
-
-

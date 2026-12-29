@@ -1,7 +1,5 @@
 #include "game/ov002_effect_steps.h"
 
-extern int Ov002_CountHandExceptSource(Ov002Effect *effect, int player);
-
 /* The player's deck must hold as many cards as the hand without this card. With no other card in
  * hand, the opponent must have one. */
 int Ov002_CanActivateCardDestruction(Ov002Effect *effect) {

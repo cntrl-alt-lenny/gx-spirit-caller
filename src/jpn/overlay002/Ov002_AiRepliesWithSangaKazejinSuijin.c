@@ -1,7 +1,7 @@
 #include "../game/ov002_ai.h"
 
 int Ov002_AiRepliesWithSangaKazejinSuijin(Ov002Effect *effect) {
-    u16 *stats = (u16 *)&effect->value;
+    u16 *stats = effect->stats;
     int opponent = 1 - effect->player;
     int lifePoints = DUEL.players[opponent & 1].lifePoints;
 

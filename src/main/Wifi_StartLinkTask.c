@@ -1,10 +1,13 @@
+#include "game/wifi_link.h"
 #include "game/wifi_session.h"
 
-extern LinkTask *Wifi_GetLinkTask(void);
-extern void *Task_AllocMemory(int size, int unused1, int unused2);     /* a new task node */
-extern void Task_ClearMemory(void *block, int size);                   /* clears */
-extern int Wifi_InitLinkTask(LinkTask *task);                           /* sets the link up */
-extern void Wifi_UpdateLinkTask(TaskNode *node);                              /* one step */
+/*
+ * Task_AllocMemory  a new task node
+ * Task_ClearMemory  clears
+ * Wifi_InitLinkTask  sets the link up
+ * Wifi_UpdateLinkTask  one step
+ */
+
 extern int Wifi_ShutdownLink(TaskNode *node);                               /* shuts the link down */
 
 /* Starts the task of the link if there is none. Returns the id of its node, or 0. */

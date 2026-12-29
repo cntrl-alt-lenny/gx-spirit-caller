@@ -1,7 +1,5 @@
 #include "../game/ov002_ai.h"
-
-extern int Ov002_CountFittingSlotsOf(Ov002Effect *effect, int player);
-extern int Ov002_AiIsFirstTargetOrBroadThreat(Ov002Effect *effect, Ov002Effect *previous);
+#include "../game/ov002_ai_event.h"
 
 int Ov002_AiRepliesWithSnakeFang(Ov002Effect *effect, Ov002Effect *previous) {
     if (previous == 0) {

@@ -1,11 +1,8 @@
 /* gOv002_AiClosingPlayCards: the computer's tests before it uses a card in its own turn
  * (Ov002_AiRunClosingPlays). */
 #include "game/ov002_card_tables.h"
+#include "game/ov002_ai_event.h"
 
-extern CardFunction Ov002_AiAlwaysAcceptCard;
-extern CardFunction Ov002_AiHasFittingOpposingSlot;
-extern CardFunction Ov002_AiAcceptsFieldDuplicate;
-extern CardFunction Ov002_AiHasListableCards;
 extern CardFunction Ov002_AiUsesMesmericControl;
 extern CardFunction Ov002_AiUsesTheDarkDoor;
 extern CardFunction Ov002_AiUsesGroundCollapse;
@@ -21,10 +18,7 @@ extern CardFunction Ov002_AiUsesHieroglyphLithograph;
 extern CardFunction Ov002_AiUsesRoyalTribute;
 extern CardFunction Ov002_AiUsesWaveMotionCannon;
 extern CardFunction Ov002_AiUsesLastWill;
-extern CardFunction Ov002_AiAcceptsEquipOnStrongMonster;
-extern CardFunction Ov002_AiShouldEquipOpposingMonster;
 extern CardFunction Ov002_AiUsesLevelLimitAreaB;
-extern CardFunction Ov002_AiLacksMatchingPlayerEffect;
 extern CardFunction Ov002_AiUsesEarthquake;
 extern CardFunction Ov002_AiShouldTributeForHalfAttack;
 extern CardFunction Ov002_AiShouldTributeForFixedDamage;
@@ -34,7 +28,6 @@ extern CardFunction Ov002_AiUsesCard6113;
 extern CardFunction Ov002_AiUsesChaosEmperorDragonEnvoyOfTheEnd;
 extern CardFunction Ov002_AiUsesShiftingShadows;
 extern CardFunction Ov002_AiUsesThunderCrash;
-extern CardFunction Ov002_AiUsesMagicalBlast;
 
 const CardFunctionEntry gOv002_AiClosingPlayCards[87] = {
     { 0x1527, Ov002_AiAlwaysAcceptCard },

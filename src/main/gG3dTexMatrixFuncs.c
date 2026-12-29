@@ -1,16 +1,10 @@
+#include "game/texture_matrices.h"
 #include "game/model_callbacks.h"
 
 /* gG3dTexMatrixFuncs (32 bytes = 8 pointers). */
 #include "game/prototypes.h"
 
 struct G3dMatResult;                /* game/library_objects.h */
-extern void texmtxCalc_flag_(int texMtx[4][4], const struct G3dMatResult *material);
-extern void texmtxCalc_flagS_(int texMtx[4][4], const struct G3dMatResult *material);
-extern void texmtxCalc_flagR_(int texMtx[4][4], const struct G3dMatResult *material);
-extern void texmtxCalc_flagRS_(int texMtx[4][4], const struct G3dMatResult *material);
-extern void texmtxCalc_flagT_(int texMtx[4][4], const struct G3dMatResult *material);
-extern void texmtxCalc_flagTS_(int texMtx[4][4], const struct G3dMatResult *material);
-extern void texmtxCalc_flagTR_(int texMtx[4][4], const struct G3dMatResult *material);
 
 TextureTransform gG3dTexMatrixFuncs[8] = {
     (TextureTransform)texmtxCalc_flag_,

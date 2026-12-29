@@ -1,33 +1,22 @@
 #include "../game/ov002_summon.h"
 #include "../game/ov002_battle.h"
-#include "game/ov002_core.h"
+#include "../game/ov002_core.h"
+#include "../game/card_data.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_display_commands.h"
+#include "../game/ov002_effects.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_prediction.h"
+#include "../game/ov002_prompt.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_slot_stats.h"
 
 extern unsigned int Card_GetType(int id);
-extern unsigned int Card_GetAttribute(int id);
 extern int Card_IsBatteryman(int card);
-extern void Ov002_AskForCardPosition(int text, unsigned int copy, unsigned int faceUp);
-extern u32 Ov002_FindCard(u32 copy);
-extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
-extern int Ov002_IsSlotFaceUpWithoutFlags1Or2(int player, int slot);
-extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats);
-extern int Ov002_GetSlotBaseAttack(int player, int slot);
-extern int Ov002_SlotHasAttribute(int a, int b, int bit);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effectKey,
         int kindAndParameter,
         unsigned short value);
-extern void Ov002_QueueSetSlotCounter(int player, int slot, int value);
-extern void Ov002_QueueChangeUncappedCounters(int a, int b, int c);
-extern int Ov002_TributeOwnSlots(int player, int mask);
-extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern void Ov002_QueueShowCardEffect(int player, int cardId);
-extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
-extern int Ov002_UpdateDisabledSlotEffects(void);
-extern void Ov002_TriggerMysteriousPuppeteer(int summonPlayer, int summonSlot);
-extern void Ov002_ApplyRoyalWritOfTaxation(int cardId);
-extern int Ov002_RunSummonResponseEvent(int event);
-extern int Ov002_AiChooseSummonPosition(int player, int cardId, int faceUp, int tributeCount,
-        u16 *tributes, int specialSummon);
 
 int Ov002_RunNormalSummonOrSet(void) {
     Ov002Selection *summon = &SUMMON;

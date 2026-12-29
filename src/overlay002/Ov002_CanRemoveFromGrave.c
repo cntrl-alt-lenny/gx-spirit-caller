@@ -1,7 +1,6 @@
 #include "game/ov002_extra_cards.h"
-
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int Ov002_CountActiveCards(int id);
+#include "game/ov002_card_search.h"
+#include "game/ov002_field_counts.h"
 
 int Ov002_CanRemoveFromGrave(int player, int gravePlayer) {
     if (Ov002_CountActiveCardsOf(1 - player, KYCOO_THE_GHOST_DESTROYER, -1) != 0) {

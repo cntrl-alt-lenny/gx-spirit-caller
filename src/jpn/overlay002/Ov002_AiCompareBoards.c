@@ -1,8 +1,6 @@
 #include "../game/ov002_ai.h"
-
-extern void Ov002_AiGetHighestAttackAndDefense(int player, int *attack, int *defence,
-        int faceUpOnly);
-extern int Ov002_AiGetHighestEligibleAttack(int player, int skipSlot, int mode);
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_prediction.h"
 
 int Ov002_AiCompareBoards(int player) {
     int opponent;

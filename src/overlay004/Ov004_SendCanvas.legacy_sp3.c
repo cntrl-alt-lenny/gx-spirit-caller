@@ -1,8 +1,5 @@
+#include "game/vram_banks.h"
 #include "ov004_wifi.h"
-
-/* Copy tiles to BG0 of the main and of the sub engine. */
-extern void Vram_LoadBg0Tiles(void *src, int offset, u32 size);
-extern void Vram_LoadSubBg0Tiles(void *src, int offset, u32 size);
 
 /* Task: sends the tiles of a display's canvas to the screen if they were changed. */
 void Ov004_SendCanvas(UiTask *task, void *arg) {

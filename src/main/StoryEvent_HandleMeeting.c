@@ -1,5 +1,12 @@
 /* Choose the meeting script and decide whether the next scene will be a spirit duel. */
+#include "game/duelist.h"
+#include "game/spirit_tables.h"
+#include "game/story_chapters.h"
+#include "game/story_events.h"
+#include "game/system_calls.h"
 #include "game/scene2d.h"
+
+/* SysWork_Clear8E4HighByte  sets rareDuelistPoints to 0 */
 
 typedef unsigned long long u64;
 typedef struct {
@@ -9,18 +16,6 @@ typedef struct {
 } RandomState;
 
 extern RandomState gRandom;
-extern int SysWork_GetDuelistThunk(void);
-extern DuelistState *Duelist_GetState(int duelist);
-extern int Duelist_IsFirstMeeting(int duelist);
-extern void Duelist_SetMet(int duelist, int met);
-extern int Story_GetChapter(void);
-extern int Story_GetPart(void);
-extern int Duelist_IsSpirit(int id);
-extern void SysWork_SetDuelist(int duelist);
-extern int Spirit_GetEffect(int id);
-extern void SysWork_Clear8E4HighByte(void);        /* sets rareDuelistPoints to 0 */
-extern void *Story_LoadDuelistScript(int duelist, int kind);
-extern void Duelist_GiveCard(StoryRequest *reward, int duelist);
 extern int Ov000_HasScript(int chapter, int part, int duelist, int kind);
 
 /* The kinds of a duelist's script that are used here. */

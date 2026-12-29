@@ -196,17 +196,7 @@ enum {
 /* From Dwc_GetFriendDataType. */
 enum { DWC_RECORD_EMPTY, DWC_RECORD_LOGIN_ID, DWC_RECORD_FRIEND_KEY, DWC_RECORD_PROFILE_ID };
 
-/* This player's own record, kept with the saved game. */
-typedef struct DwcUserData {
-    int size;                       /* 0x40 */
-    DwcRecord tempLoginId;          /* 0x04: used until the server has accepted a login ID */
-    DwcRecord loginId;              /* 0x10 */
-    int profileId;                  /* 0x1c */
-    unsigned int flags;             /* 0x20: bit 0: changed, is to be saved */
-    unsigned int gameCode;          /* 0x24: four letters */
-    int unk28[5];
-    int crc;                        /* 0x3c */
-} DwcUserData;                      /* 0x40 bytes */
+#include "game/saved_user.h"
 
 /* A text made of a user ID (9 characters), the game code (4) and a player ID (7). */
 enum { DWC_USER_NAME_SIZE = 21, DWC_USER_ID_LENGTH = 9 };

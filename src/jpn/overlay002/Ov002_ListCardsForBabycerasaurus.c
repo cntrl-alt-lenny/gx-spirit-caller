@@ -1,8 +1,8 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/ov002_summon_rules.h"
 
 extern u32 Card_GetType(int id);
 extern u32 Card_GetLevel(int id);
-extern int Ov002_CanSpecialSummonCard(int player, int cardId);
 
 /* Monsters of type 9 up to level 4 in the deck that can be Special Summoned. */
 void Ov002_ListCardsForBabycerasaurus(int player, int unusedCard, int unusedFilter) {

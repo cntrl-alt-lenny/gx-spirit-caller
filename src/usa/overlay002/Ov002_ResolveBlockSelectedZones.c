@@ -1,7 +1,6 @@
 #include "../game/ov002_effect_steps.h"
-
-extern void Ov002_QueueSetSlotCounter(int player, int slot, int value);
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
+#include "../game/ov002_queue.h"
+#include "../game/ov002_resolve.h"
 
 /* Stores the chosen zones in this slot's counter, as bit zone + 16 * side, and links the
  * player to the card. For Seismic Shockwave the side in the mask is always 1. */

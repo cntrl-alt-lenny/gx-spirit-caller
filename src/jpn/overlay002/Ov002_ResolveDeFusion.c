@@ -1,29 +1,15 @@
 #include "../game/ov002_effect_choices.h"
 #include "../game/ov002_chain.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_fusion_recipe.h"
+#include "../game/ov002_fusion_rules.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_summon.h"
+#include "../game/ov002_summon_rules.h"
 
 /* Here targets 1 to 3 of the effect hold a card id, a copy and a number of materials. */
-
-extern Ov002CardWord gOv002_CardListCards[];
-extern int gOv002_PlayerTypes[];
-extern u16 Ov002_GetTargetSlot(Ov002Effect *effect, int index);
-extern int Ov002_IsTargetStillThere(Ov002Effect *effect, int index, int *location);
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_ReturnSlotToDeck(Ov002Effect *effect, int player, int slot);
-extern int Ov002_PassesRevivalMarkCheck(Ov002CardWord *card);
-extern int Ov002_GetFusionMaterialCount(int fusionId);
-extern int Ov002_ListCards(int player, int card, int filter);
-extern int Ov002_CheckFusionMaterialArray(int fusionId, int materialCount, Ov002CardWord *cards);
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int Ov002_FindInGrave(int player, int copy);
-extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
-extern int Ov002_CanSpecialSummon(int player);
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_AskYesNo(int text);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp,
-        int sourceAndFlags);
-extern void Ov002_EndEventGroup(void);
 
 int Ov002_ResolveDeFusion(Ov002Effect *effect) {
     int player, slot;

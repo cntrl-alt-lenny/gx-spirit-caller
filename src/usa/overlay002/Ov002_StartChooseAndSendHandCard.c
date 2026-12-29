@@ -1,10 +1,8 @@
 #include "../game/ov002_effect_steps.h"
-
-extern void Ov002_SendHandCardAsCost(int player, int handIndex);
-extern int Ov002_GetOwnListableHandAction(int a, int b, int c);
-extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
-extern int Ov002_IsTargetPicked(void);
-extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_costs.h"
+#include "../game/ov002_field_selection.h"
+#include "../game/ov002_start_effect.h"
 
 int Ov002_StartChooseAndSendHandCard(Ov002Effect *effect) {
     switch (EFFECTS.startState) {

@@ -1,24 +1,11 @@
-typedef struct {
-    char _pad[0x38];
-    int f_38;
-} child_a4_inner_t;
+#include "game/sockets.h"
 
-typedef struct {
-    char _pad[0xa4];
-    child_a4_inner_t *f_a4;
-} child_a4_t;
+extern OSThreadInfo gOsThreadInfo;
 
-typedef struct {
-    char _pad[0x4];
-    child_a4_t *ptr_4;
-} data_021a63d0_t;
+void CPS_SetUdpCallback(int callback) {
+    CpsSocket *socket = gOsThreadInfo.current->socket;
 
-extern data_021a63d0_t gOsThreadInfo;
-
-void CPS_SetUdpCallback(int arg) {
-    child_a4_inner_t *q = gOsThreadInfo.ptr_4->f_a4;
-
-    if (q != 0) {
-        q->f_38 = arg;
+    if (socket != 0) {
+        socket->udpCallback = (int (*)(void *, unsigned int, void *))callback;
     }
 }

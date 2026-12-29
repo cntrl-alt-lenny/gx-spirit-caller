@@ -1,8 +1,7 @@
 #include "../game/ov002_effect_steps.h"
-
-extern s32 Ov002_FindInRemoved(u32 player, u32 copy);
-extern int Ov002_QueueMoveCopyRemovedToHandOrExtra(Ov002Effect *effect, u32 player,
-        Ov002CardWord *card);
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_resolve_moves.h"
 
 /* Handles one target per call, the last one first: returns the card if it is still among the
  * removed ones, else does nothing for it. */

@@ -3,6 +3,8 @@
  * mrc is privileged, no C equivalent.
  */
 
+#include "../game/system_start.h"
+
 asm unsigned int OS_GetDTCMAddress(void) {
     nofralloc
     mrc     p15, 0, r0, c9, c1, 0

@@ -1,12 +1,11 @@
 /* CPSi_SslListen: connection thread. Reset the receive state, wait for a connection, serve it, then
  * start again with the original port and address.
  */
+#include "../game/network_packets.h"
+#include "../game/secure_session.h"
 #include <nitro/cps_hash.h>
 
 #include "../game/cps.h"
-
-extern void CPSi_TcpListenRaw(CpsSocket *self);
-extern int ssl_listen_try(CpsSocket *socket);
 
 void CPSi_SslListen(CpsSocket *socket) {
     CpsSsl *ssl = socket->ssl;

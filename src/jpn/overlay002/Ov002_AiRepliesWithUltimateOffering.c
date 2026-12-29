@@ -1,7 +1,7 @@
 #include "../game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
+#include "../game/ov002_field_counts.h"
 
-extern int Ov002_CountMonsters(int player);
 extern int Card_GetFlipKind(int id);
 
 int Ov002_AiRepliesWithUltimateOffering(Ov002Effect *effect, Ov002Effect *previous) {

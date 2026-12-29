@@ -1,18 +1,17 @@
 #include "game/ov002_turn.h"
 #include "game/ov002_battle.h"
 #include "game/ov002_chain.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_end_phase.h"
+#include "game/ov002_events.h"
+#include "game/ov002_prompt.h"
+#include "game/ov002_queue.h"
+
+#include "game/ov002_card_tables.h"
 
 enum { EFFECT_COUNT = 5 };
-extern struct {
-    u32 id;
-    int askPlayer;
-} gOv002_EndPhasePlayerEffects[EFFECT_COUNT];
 
-extern int Ov002_CheckPackedEffectActivation(u32 packed, u16 value, int extra);
-extern int Ov002_FindCopyByCardId(int a, u32 b);
-extern int Ov002_AskYesNoAboutCard(int question, int copy);
-extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
-extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
+extern int Ov002_CheckPackedEffectActivation(u32 packed, u16 copy, int value);
 
 /* Indices five to nine resume the corresponding effect after a prompt. */
 int Ov002_EndPhaseCheckPlayerEffects(u32 turnPlayer) {

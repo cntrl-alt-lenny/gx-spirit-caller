@@ -1,14 +1,7 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_ReturnSlotToHand(Ov002Effect *effect, int player, int slot);
-extern int Ov002_ResolveDestroyFittingSlots(Ov002Effect *effect, Ov002Effect *unusedPrevious);
-extern int Ov002_ResolveLifePointChanges(Ov002Effect *effect, Ov002Effect *unusedPrevious);
-extern int Ov002_ResolveDrawCards(Ov002Effect *effect, Ov002Effect *unusedPrevious);
-extern int Ov002_ResolveApplyOwnPlayerEffectByTurn(Ov002Effect *p, Ov002Effect *unused1);
-extern int Ov002_ResolveApplyOpposingPlayerEffectByTurn(Ov002Effect *effect);
-extern int Ov002_ResolveChangeFittingTargetPosition(Ov002Effect *effect);
-extern int Ov002_ResolveSetTargetFaceDownDefence(Ov002Effect *effect, Ov002Effect *unusedPrevious);
-extern int Ov002_ResolveApplyEffectToOpponent(Ov002Effect *effect);
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_resolve.h"
+#include "../game/ov002_resolve_moves.h"
 
 int Ov002_ResolveSpiritReturnOrEffect(Ov002Effect *effect, Ov002Effect *previous) {
     if (effect->category == 1 && effect->event == 5) {

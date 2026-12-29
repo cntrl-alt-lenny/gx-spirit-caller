@@ -1,8 +1,7 @@
 #include "../game/ov002_effects.h"
 #include "../game/ov002_turn.h"
-
-extern int Ov002_GetEquippedSlot(int player, int slot);
-extern int Ov002_CanActivateDefenceBattleEvent(Ov002Effect *effect, Ov002Effect *unusedContext);
+#include "../game/ov002_activation.h"
+#include "../game/ov002_slot_effects.h"
 
 int Ov002_CanActivateEquipLinkOrDefenceBattle(Ov002Effect *effect, Ov002Effect *previous) {
     if (effect->event == EVENT_STANDBY) {

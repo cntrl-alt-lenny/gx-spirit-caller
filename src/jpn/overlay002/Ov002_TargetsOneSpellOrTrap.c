@@ -1,6 +1,5 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_IsTrapMonster(int player, int slot);
+#include "../game/ov002_choose_targets.h"
 
 int Ov002_TargetsOneSpellOrTrap(Ov002Effect *effect) {
     u32 v = Ov002_GetTargetSlot(effect, 0);

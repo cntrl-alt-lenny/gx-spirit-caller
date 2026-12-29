@@ -1,8 +1,7 @@
 #include "../game/ov002_effect.h"
+#include "../game/ov002_activation.h"
 
 typedef unsigned int u32;
-
-extern int Ov002_CanActivateEnemyOwnedMonsterToGrave(Ov002Effect *effect);
 
 int Ov002_CanActivateFaceUpAttackEnemyToGrave(Ov002Effect *p) {
     if (Ov002_CanActivateEnemyOwnedMonsterToGrave(p)) {

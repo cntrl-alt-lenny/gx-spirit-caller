@@ -1,6 +1,7 @@
-/* Name comparison used by the linked-card table. */
-extern int Card_HasSameName(int first, int second);
+#include "game/card_ids.h"
+#include "../game/card_properties.h"
+#include "../game/card_tests.h"
 
 int Card_MatchesUmi(int card) {
-    return Card_HasSameName(0x10f4, card);
+    return Card_HasSameName(UMI, card);
 }

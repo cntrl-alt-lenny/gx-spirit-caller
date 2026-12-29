@@ -1,5 +1,6 @@
+#include "game/socket_service.h"
+
 struct Socket;
-extern int SOC_Fcntl(struct Socket *socket, int action, int flags);
 
 int Gs_SetSocketBlocking(struct Socket *self, int flag) {
     int cur = SOC_Fcntl(self, 3, 0);

@@ -1,8 +1,7 @@
 #include "../game/ov002_ai.h"
+#include "../game/ov002_ai_targets.h"
 
-extern int Ov002_AiShouldKeepCard(int player, int priority, int id);
 extern int Card_GetDeckLimit(int id);
-extern int Ov002_AiIsPriorityCard(int id, int excludeConditional);
 
 int Ov002_AiUsesMagicalMallet(Ov002Effect *effect) {
     unsigned int i;

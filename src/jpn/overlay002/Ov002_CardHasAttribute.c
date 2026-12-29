@@ -1,7 +1,6 @@
-/* Ov002_CardHasAttribute: `Card_GetAttribute(a) == b`. */
+#include "../game/card_data.h"
+#include "../game/ov002_slot_stats.h"
 
-extern unsigned int Card_GetAttribute(int id);
-
-int Ov002_CardHasAttribute(int a, int b) {
-    return Card_GetAttribute(a) == b;
+int Ov002_CardHasAttribute(int cardId, int attribute) {
+    return Card_GetAttribute(cardId) == attribute;
 }

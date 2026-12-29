@@ -1,5 +1,8 @@
 #include "game/ov002_command_ids.h"
 #include "../game/ov002_field.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_queue_moves.h"
 
 typedef struct {
     u32 copy : 9;
@@ -9,9 +12,6 @@ typedef struct {
     u32 destination : 4;
     u32 : 16;
 } RemovalEvent;
-
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern void Ov002_RecordEvent(int event, u32 details);
 
 /* Bit 0 of the flags means that an effect of the other player removes the card. */
 void Ov002_QueueRemoveFromPlayByHandCopy(int player, Ov002CardWord *card, int flags) {

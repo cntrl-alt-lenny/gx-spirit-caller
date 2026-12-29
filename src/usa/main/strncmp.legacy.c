@@ -1,19 +1,15 @@
 int strncmp(const unsigned char *left, const unsigned char *right, unsigned int count) {
-    if (count == 0) {
-        goto ret_zero;
-    }
-    do {
-        unsigned char c2 = *right++;
-        unsigned char c1 = *left++;
+    while (count != 0) {
+        unsigned char rightByte = *right++;
+        unsigned char leftByte = *left++;
 
-        if (c1 != c2) {
-            return c1 - c2;
+        if (leftByte != rightByte) {
+            return leftByte - rightByte;
         }
-        if (c1 == 0) {
-            goto ret_zero;
+        if (leftByte == 0) {
+            break;
         }
         count--;
-    } while (count != 0);
-ret_zero:
+    }
     return 0;
 }

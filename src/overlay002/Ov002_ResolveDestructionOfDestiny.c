@@ -1,12 +1,10 @@
 #include "game/ov002_duel.h"
 #include "game/ov002_effect.h"
-
-extern int Card_IsMonster(int id);
-extern int Ov002_GoesToGrave(int copy);
-extern int Ov002_DealEffectDamage(Ov002Effect *effect, int side, int amount);
-extern void Ov002_SendDeckTopToGrave(int a, int b, int c);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
+#include "game/card_text.h"
+#include "game/ov002_costs.h"
+#include "game/ov002_events.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_piles.h"
 
 int Ov002_ResolveDestructionOfDestiny(Ov002Effect *p) {
     int i;

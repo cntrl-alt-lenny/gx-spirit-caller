@@ -1,3 +1,4 @@
+#include "game/peer_socket.h"
 #include "game/datagrams.h"
 
 extern void Gs_ShutdownSocketsStub(void);

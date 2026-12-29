@@ -1,9 +1,6 @@
+#include "game/ov002_decision_cards.h"
 #include "../game/ov002_battle.h"
-#include "game/card_ids.h"
-
-enum { AMAZONESS_SWORDS_WOMAN = 0x14a4, DIMENSION_WALL = 0x1930 };
-
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
+#include "../game/ov002_slot_effects.h"
 
 /* A direct hit has no recipient card. Slot 5 stands in for the player. */
 void Ov002_RecordBattleDamage(Ov002BattleCard *source, Ov002BattleCard *recipient, int amount) {

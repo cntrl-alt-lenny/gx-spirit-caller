@@ -1,7 +1,7 @@
+#include "game/dwc_backup.h"
 #include "game/dwc_session.h"
 
 struct DwcConsoleId;
-extern int DWCi_AUTH_GetNewWiFiInfo(struct DwcConsoleId *rec);
 struct DwcBackupPage;
 extern int DWCi_BM_SetWiFiInfo(struct DwcConsoleId *info, struct DwcBackupPage *page);
 

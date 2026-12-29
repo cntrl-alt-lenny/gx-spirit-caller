@@ -1,3 +1,4 @@
+#include "../game/wifi_link.h"
 #include "../game/packet_queue.h"
 
 typedef struct {

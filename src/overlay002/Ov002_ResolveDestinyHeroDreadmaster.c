@@ -1,18 +1,10 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_AskYesNo(int text);
-extern Ov002CardWord *Ov002_GetListCardByOrder(int order);
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_CanSpecialSummon(int player);
-extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern int Ov002_FitsSlotOwnLevelSumOrGroupExclusion(Ov002Effect *effect, int player, int slot);
-extern u32 Ov002_GetSlotMaskWhere(void *effect, Ov002SlotTest test);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card,
-        int faceUp, int sourceAndFlags);
+#include "game/ov002_events.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_summon.h"
+#include "game/ov002_summon_rules.h"
+#include "game/ov002_target_slot.h"
 
 /* After destruction, offer up to two summons. The first two targets track progress and count. */
 int Ov002_ResolveDestinyHeroDreadmaster(Ov002Effect *effect) {

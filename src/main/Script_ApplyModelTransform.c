@@ -1,10 +1,8 @@
+#include "game/object_model.h"
+#include "game/script_layers.h"
+#include "game/script_views.h"
 #include "game/script_player.h"
 #include "game/script_objects.h"
-
-extern Script *Script_GetCurrent(void);
-extern int Script_IsModelBusy(ScriptModel *model);
-extern int Object3d_AdjustPaletteBrightness(Object3d *object, int index, int amount);
-extern unsigned int Script_GetFrame(void);
 
 int Script_ApplyModelTransform(ScriptModel *model) {
     int x = model->pos.x + model->shake.x;

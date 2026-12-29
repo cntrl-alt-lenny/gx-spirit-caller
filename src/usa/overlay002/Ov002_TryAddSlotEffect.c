@@ -1,8 +1,7 @@
 #include "game/ov002_command_ids.h"
 #include "../game/ov002_effect.h"
-
-extern int Ov002_IsSlotUnaffectedByEffect(Ov002Effect *effect, int player, int slot);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
+#include "../game/ov002_effects.h"
+#include "../game/ov002_queue.h"
 
 /* Return zero if the slot check blocks the effect. */
 int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource,

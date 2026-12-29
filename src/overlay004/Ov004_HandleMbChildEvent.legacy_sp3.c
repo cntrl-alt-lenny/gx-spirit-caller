@@ -1,11 +1,10 @@
+#include "game/download_images.h"
 #include "ov004_wifi.h"
 #include <nitro/os_irq.h>
 
 typedef struct {
     u16 error;
 } ErrorInfo;
-
-extern char *Mb_GetChildUserInfo(u32 aid);
 
 static inline void AddBitmap(u16 *bitmap, u16 aid) {
     int saved = OS_DisableIrq();

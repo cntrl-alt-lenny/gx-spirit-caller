@@ -3,9 +3,6 @@
 extern int gDepthBufferW;
 extern int gManualSort;
 
-extern void Ov002_SetDuelStatusVisible(Ov002DuelStatus *status, int visible);
-extern void Ov002_SetCardTextVisible(Ov002CardText *view, int visible);
-
 void Ov002_SetCardTextView(int showText) {
     gOv002_DuelScene.cardText = showText;
     if (showText != 0) {

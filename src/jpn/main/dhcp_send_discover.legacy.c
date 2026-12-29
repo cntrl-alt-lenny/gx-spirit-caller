@@ -1,11 +1,11 @@
-extern unsigned char gDhcpSendBuffer[];
-extern unsigned int gDhcpRequestedIpAddress;
+#include "../game/cps_addresses.h"
+#include "../game/cps_send_buffer.h"
 extern unsigned char *dhcp_setcommon(unsigned char *buffer, int messageType, unsigned int *transactionId);
 extern int pad_mem(int value, unsigned minimum, int dst, unsigned used);
 extern unsigned int CPS_SocWrite(unsigned char *data, int size);
 
 int dhcp_send_discover(void) {
-    unsigned char *buf = gDhcpSendBuffer;
+    unsigned char *buf = DHCP_SEND_BUFFER;
     unsigned int transactionId;
     unsigned char *p = dhcp_setcommon(buf, 1, &transactionId);
 

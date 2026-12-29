@@ -1,7 +1,7 @@
+#include "game/sound_capture.h"
+#include "game/sound_commands.h"
 #include <nitro/snd.h>
 #include "game/library_objects.h"
-
-extern void SND_StopTimer(int channels, int captures, unsigned int alarms, int flags);
 
 /* Before sleep: stops the channels and the alarm of a started stream and waits for it. */
 void BeginSleep_stream(void *arg) {

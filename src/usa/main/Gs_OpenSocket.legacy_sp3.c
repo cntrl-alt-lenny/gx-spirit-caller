@@ -1,5 +1,5 @@
-extern int SOC_OpenSocket(int family, int sel, int protocol);
-extern int Gs_CheckSocketResult(int result, int fallback);
+#include "../game/gs_sockets.h"
+#include "../game/server_browser.h"
 
 int Gs_OpenSocket(int family, int type, int protocol) {
     return Gs_CheckSocketResult(SOC_OpenSocket(family, type, protocol), -1);

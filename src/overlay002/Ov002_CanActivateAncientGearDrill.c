@@ -1,8 +1,8 @@
 #include "game/ov002_effect_steps.h"
+#include "game/ov002_activation.h"
+#include "game/ov002_field_counts.h"
 
-extern int Ov002_CountFaceUpMonstersWhere(int player, int (*fn)(int));
 extern int Card_IsAncientGear(int id);
-extern int Ov002_CanActivateWithDiscardCost(Ov002Effect *effect, Ov002Effect *unusedContext);
 
 /* Needs a card in the deck and, except for event 35, a face-up Ancient Gear monster and the discard. */
 int Ov002_CanActivateAncientGearDrill(Ov002Effect *effect, Ov002Effect *context) {

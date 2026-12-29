@@ -1,8 +1,8 @@
+#include "../game/heap_ops.h"
+#include "../game/sequence_player.h"
 #include <nnsys/fnd.h>
 
 #include "../game/library_objects.h"
-
-extern void NNS_FndInsertListObject(FndList *list, void *before, void *object);
 
 void InsertPlayerList(SndPlayerGroup *l, SndSeqPlayer *n) {
     SndSeqPlayer *p = NNS_FndGetNextListObject(&l->playerList, 0);

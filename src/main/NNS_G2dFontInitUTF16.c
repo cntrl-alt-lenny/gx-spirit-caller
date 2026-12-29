@@ -1,9 +1,7 @@
+#include "game/font_drawing.h"
 #include "game/text_canvas.h"
 
 struct G2dBinaryFile;
-
-extern int NNSi_G2dGetUnpackedFont(struct G2dBinaryFile *file, G2dFontInfo **out);
-extern unsigned short NNSi_G2dSplitCharUTF16(const char **pp);
 
 void NNS_G2dFontInitUTF16(G2dFont *font, void *data) {
     int sel;

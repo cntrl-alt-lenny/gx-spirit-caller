@@ -1,10 +1,5 @@
-typedef struct {
-    void (*handler)(void *arg);
-    void *arg;
-    unsigned char tag;
-} AlarmHandler;
-
-extern AlarmHandler gSNDi_AlarmHandlers[];
+#include "game/sound_commands.h"
+#include "game/sound_alarms.h"
 
 void SNDi_IncAlarmId(int slot) {
     unsigned char *tag = &gSNDi_AlarmHandlers[slot].tag;

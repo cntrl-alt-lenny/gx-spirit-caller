@@ -1,8 +1,17 @@
+#include "../game/buddy_service.h"
+#include "../game/heap_ops.h"
+#include "../game/sequence_player.h"
+#include "../game/sound_capture.h"
+#include "../game/sound_files.h"
+#include "../game/sound_load.h"
+#include "../game/sound_playback.h"
 #include "../game/sound_buffers.h"
-#include "game/fs_file.h"
+#include "../game/fs_file.h"
 #include <runtime/string.h>
 #include "../game/sound_state.h"
 #include "../game/library_objects.h"
+
+/* Runtime_GetStringLength  the length */
 
 typedef unsigned int u32;
 
@@ -14,27 +23,12 @@ typedef unsigned int u32;
 
 extern SndArc gSoundArchive;
 extern char *gSoundStreamStack;                 /* the stack of the stream thread */
-extern void Sound_ResetState(void);
 struct OSThread;
-extern struct OSThread *Sound_StartLoaderThread(char *stack, int size, int priority);
-extern void Sound_SetThreadWakeup(int flag);
-/* sets up loading: the block list, the read slots and the requests */
-extern int Sound_InitLoadState(const char *path, const char *vowPath);
-extern void Sound_InitStreaming(int priority);
-extern int Heap_SetBestFit(char *self, int newval);
-extern void *NNS_FndCreateExpHeapEx(void *address, unsigned int len, unsigned short flags);
-extern int Heap_TrimUnusedTail(FndHeapHead *heap);
-extern void NNS_SndSetMonoFlag(int n);
-extern void NNS_SndInit(void);
-extern void Snd_StartCaptureThread(int prio);
-extern void NNS_SndArcInit(SndArc *arc, const char *path, SndHeap *heap, int loadSymbols);
-extern void *NNS_SndHeapCreate(char *ptr, int size);
 extern void func_0208c758(void); /* does nothing */
 extern int Fs_OpenDirectoryByPath(void *file, const char *path);
 extern int FS_OpenFileFast(FsFile *file, FsFileId id);
 extern int FS_ConvertPathToFileID(FsFileId *id, const char *path);
-extern void *Fs_GetRomDmaChannel(void);
-extern int Runtime_GetStringLength(const char *s); /* the length */
+extern int Fs_GetRomDmaChannel(void);
 
 /* Open the sound directory and create the heap in caller-supplied memory.
  * A null path clears the sound flags. A negative size omits the capture buffer. */

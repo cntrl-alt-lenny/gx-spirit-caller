@@ -1,3 +1,4 @@
+#include "../game/wifi_link.h"
 #include "../game/wifi_session.h"
 
 /* Tells the owner of a message what became of it: `result` is LINK_MESSAGE_SENT or _DISCARDED. */

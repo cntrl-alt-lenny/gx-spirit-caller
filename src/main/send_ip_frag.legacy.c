@@ -1,3 +1,4 @@
+#include "game/network_packets.h"
 #include "game/data_strings.h"
 
 /* Completes the IP header before `header` and sends one packet or fragment: `prefix` bytes at
@@ -7,7 +8,6 @@
 
 #include "game/cps.h"
 
-extern void send_ether(u8 *packet, int headerSize, u8 *data, int size, u32 address, u16 type);
 extern void put_in_buffer(void *source, void *destination, u8 *packet, unsigned int size,
         void *data, unsigned int dataSize);
 

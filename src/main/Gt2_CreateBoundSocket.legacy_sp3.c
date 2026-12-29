@@ -1,8 +1,9 @@
+#include "game/peer_socket.h"
 #include <runtime/string.h>
 
-#include "game/datagrams.h"
+/* Gt2_FreeConnectionElement  frees the connection that a list item points to */
 
-extern void Gt2_FreeConnectionElement(void *item);  /* frees the connection that a list item points to */
+#include "game/datagrams.h"
 
 static inline void ClearAddress(int value, void *address) {
     int *words = address;

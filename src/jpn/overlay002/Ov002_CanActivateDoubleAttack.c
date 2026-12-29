@@ -1,7 +1,6 @@
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_turn.h"
-
-extern int Ov002_CanActivateWithListableOtherHandCard(Ov002Effect *effect, Ov002Effect *unusedContext);
+#include "../game/ov002_activation.h"
 
 /* Only in the first main phase, with another card in hand that the effect can use. */
 int Ov002_CanActivateDoubleAttack(Ov002Effect *effect, Ov002Effect *previous) {

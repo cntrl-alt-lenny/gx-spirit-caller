@@ -1,12 +1,10 @@
 #include "game/ov002_command.h"
 #include "game/ov002_battle.h"
 #include "game/card_ids.h"
+#include "game/ov002_screen.h"
+#include "game/ov002_slot_stats.h"
 
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern void Ov002_SetPlayerFlag(int player, int bit, int enabled);
-extern void Ov002_SetDuelFlag(int bit, int set);
 #include "game/ov002_screen_command.h"
-extern int Ov002_IsScreenCommandBusy(int screen);
 
 void Ov002_CommandAttackDirectly(void) {
     int i;

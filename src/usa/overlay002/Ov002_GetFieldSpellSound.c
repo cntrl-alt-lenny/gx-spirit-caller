@@ -1,4 +1,5 @@
 #include "game/ov002_extra_cards.h"
+#include "../game/ov002_field.h"
 
 int Ov002_GetFieldSpellSound(int cardId) {
     switch (cardId) {

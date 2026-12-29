@@ -1,4 +1,5 @@
 #include "../game/ov002_turn.h"
+#include "../game/ov002_field_selection.h"
 
 void Ov002_StartLocalSelection(int kind) {
     DUEL.selectionKind = kind;

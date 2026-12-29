@@ -1,6 +1,5 @@
 #include "../game/ov002_list.h"
-
-extern int Ov002_AiIsListCardSelected(int index);
+#include "../game/ov002_ai_targets.h"
 
 int Ov002_AiFindUnselectedCardByOwnerAndId(u32 owner, u32 cardId) {
     u32 index;

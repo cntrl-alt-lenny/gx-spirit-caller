@@ -1,9 +1,8 @@
+#include "game/cell_animation.h"
 #include "game/sprite_list.h"
 #include <nitro/mi.h>
 
-extern G2dAnimElement *NNS_G2dGetAnimCtrlCurrentElement(AnimationControl *control);
 struct G2dSrtControl;
-extern void NNSi_G2dSrtcInitControl(struct G2dSrtControl *control, int type);
 
 static inline int getPaletteOffset(int palette) {
     if (palette >= 0x200) {

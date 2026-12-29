@@ -1,7 +1,6 @@
 #include "game/ov002_ai.h"
-
-extern int Ov002_AiCompareBoards(int player);
-extern int Ov002_AiCountPriorityMonsterTargets(Ov002Effect *effect, int player, int unused2);
+#include "game/ov002_ai_targets.h"
+#include "game/ov002_prediction.h"
 
 int Ov002_AiIsBehindOrHasPriorityTarget(Ov002Effect *effect) {
     if (Ov002_AiCompareBoards(effect->player) < 0) {

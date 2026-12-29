@@ -1,8 +1,8 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/card_text.h"
+#include "../game/ov002_summon_rules.h"
 
-extern int Card_IsMonster(int id);
 extern u32 Card_GetType(int id);
-extern int Ov002_CanSpecialSummonCard(int player, int cardId);
 
 /* Lists the hand card at handIndex if it is a monster of type 18 that can be Special Summoned. */
 void Ov002_ListCardsForMagicalDimension(int player, int unusedEffectId, int handIndex) {

@@ -1,8 +1,5 @@
 #include "game/dwc_session.h"
 
-extern int Dwc_DecodeBase64Variant(const char *text, unsigned int length, char *data,
-        unsigned int size);
-
 /* Like DwcFriends_GetFriendStatus, but the game's own text comes back as the data that is coded in
  * it. *size becomes the length of the data (0 for an empty text), or -1 if the status is 0 or the
  * text has a length that cannot be decoded; data may be 0. */

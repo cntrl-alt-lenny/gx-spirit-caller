@@ -1,19 +1,13 @@
 #include <nitro/os_irq.h>
 #include <nitro/os_time.h>
 
-#include <nitro/snd.h>
+#include "game/sound_commands.h"
 
-extern int SNDi_GetFinishedCommandTag(void);
-extern int gSndFinishedCommandTag;
-extern int gSNDi_ReplyReadIndex;
 extern SndCommand *gSndFlushedCommands[];
-extern SndCommand *gSndFreeCommandTail;
-extern int gSndWaitingCommandListCount;
-extern SndCommand *gSndFreeCommands;
 
 SndCommand *SND_RecvCommandReply(int arg) {
     int saved;
-    int v;
+    unsigned int v;
     SndCommand *node;
     SndCommand *tail;
     int idx;

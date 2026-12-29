@@ -1,6 +1,6 @@
 #include "../game/ov002_chain.h"
-
-extern int Ov002_IsZoneEmptyAndUsable(int player, int slot);
+#include "../game/ov002_choose_targets.h"
+#include "../game/ov002_slot_stats.h"
 
 /* A free Spell and Trap zone of the opponent that is not among the choiceCount zones picked so far. */
 int Ov002_FitsUnusedOpponentSpellZone(Ov002Effect *effect, int player, int slot) {

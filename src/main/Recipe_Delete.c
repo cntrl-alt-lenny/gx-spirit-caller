@@ -1,8 +1,7 @@
+#include "game/save_io.h"
 #include "game/deck.h"
 
 extern void Recipe_DoNothing(void);
-extern int Save_EraseRecipe(int slot);
-extern void Recipe_SetAvailable(int group, int index, int available);
 
 int Recipe_Delete(int group, int slot) {
     Recipe_DoNothing();

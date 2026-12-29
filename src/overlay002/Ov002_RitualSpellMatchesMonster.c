@@ -1,3 +1,4 @@
+#include "game/ov002_effect_cards.h"
 #include "game/ov002_screen.h"
 #include "game/ov002_chain.h"
 #include "game/ov002_ai_filter.h"
@@ -5,7 +6,20 @@
 #include "game/ov002_battle.h"
 #include "game/ov002_turn.h"
 #include "game/ov002_effect.h"
-#include "game/card_ids.h"
+#include "game/card_text.h"
+#include "game/ov002_ai_targets.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_field_selection.h"
+#include "game/ov002_fusion_rules.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_piles.h"
+#include "game/ov002_prompt.h"
+#include "game/ov002_queue_moves.h"
+#include "game/ov002_records.h"
+#include "game/ov002_slot_stats.h"
+#include "game/ov002_summon.h"
+#include "game/ov002_summon_rules.h"
 
 /* The ritual tracks the remaining levels and the smallest tribute in the chain counters. */
 #define LEVELS_LEFT EFFECTS.targetIndex
@@ -33,7 +47,6 @@ typedef struct {
 } FaceUpRow;
 #define FACE_UP_ROW(side) ((FaceUpRow *)gOv002_Duel_SlotActive)[(side) & 1]
 
-
 enum {
     ZERA_THE_MANT = 0x110e,
     BLACK_LUSTER_SOLDIER = 0x1112,
@@ -42,19 +55,14 @@ enum {
     FORTRESS_WHALE_S_OATH = 0x1262,
     FORTRESS_WHALE = 0x1274,
     DARK_MAGIC_RITUAL = 0x1277,
-    MAGICIAN_OF_BLACK_CHAOS = 0x1278,
     BLACK_ILLUSION_RITUAL = 0x12c2,
     THE_MASKED_BEAST = 0x13e6,
     CURSE_OF_THE_MASKED_BEAST = 0x13ef,
-    MASK_OF_RESTRICT = 0x13f2,
     SHINATO_S_ARK = 0x1659,
     CONTRACT_WITH_THE_ABYSS = 0x1698,
     EARTH_CHANT = 0x1716,
-    ELEMENTAL_MISTRESS_DORIADO = 0x18c7,
     DORIADO_S_BLESSING = 0x18ce,
-    DEMISE_KING_OF_ARMAGEDDON = 0x19d5,
     END_OF_THE_WORLD = 0x19d9,
-    SAMSARA = 0x19da,
 };
 
 Ritual gOv002_Rituals[29] = {
@@ -91,43 +99,13 @@ Ritual gOv002_Rituals[29] = {
 
 extern PlayerCount gOv002_HandCounts[];
 
-extern int Card_IsMonster(int id);
 extern int Card_IsToken(int id);
-extern void Ov002_ShowPrompt(int player, int text);
-extern int Ov002_ShowRitualTributePrompt(int text, int level);
-extern void Ov002_AddToDuelRecord(int id, int amount);
-extern int Ov002_CardHasAttribute(int id, int attribute);
-extern u32 Ov002_FindCard(u32 copy);
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_IsZoneUsable(int player, int slot);
-extern int Ov002_FindFreeMonsterZone(int player);
-extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
-extern int Ov002_IsCardProhibited(int cardId, int copy);
-extern int Ov002_IsUnaffectedBySpell(int player, int slot, int opposingEffect);
-extern int Ov002_GetHandCardLevel(int side, int copy);
-extern int Ov002_CountInHand(int player, int cardId);
-extern int Ov002_FindInHandById(int player, int cardId);
-extern int Ov002_GetSlotLevel(int player, int slot);
-extern int Ov002_CanSpecialSummon(int player);
-extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
-extern void Ov002_TributeHandCard(int player, int index, int flag);
-extern int Ov002_TributeSlots(Ov002Effect *effect, int mask);
-extern void Ov002_QueueDeckShuffle(int player);
-extern void Ov002_StartKind9CardSelection(int filter);
-extern int Ov002_IsTargetPicked(void);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp,
-        int sourceAndFlags);
-extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
 #include "game/ov002_screen_command.h"
 
 #define ROW(player) DUEL.players[(player) & 1]
 #define HAND_CARDS(player) ROW(player).hand
 #define RITUALS gOv002_Rituals
 #define TRIBUTE_COPIES gOv002_ExtraTargets.raw
-
-int Ov002_CanCompleteRitualLevels(int *levels, int last, int remaining, int limit);
-
-int Ov002_CanPerformRitualSummon(Ov002Effect *request, int ritualIndex);
 
 int Ov002_RitualSpellMatchesMonster(int spellId, int ritualIndex) {
     Ritual *ritual = &RITUALS[ritualIndex];
@@ -168,6 +146,7 @@ int Ov002_SumRitualHandLevels(int player, int reservedId) {
     Ov002Player *row;
 
     /* Use the hand count label to preserve the register order. */
+    /* Keep the signed byte stride for Ov002Player.handCount to match the loop setup. */
     if (handIndex <
             *(u32 *)((char *)gOv002_HandCounts + (player & 1) * (int)sizeof(Ov002Player))) {
         row = DUEL.players + (player & 1);

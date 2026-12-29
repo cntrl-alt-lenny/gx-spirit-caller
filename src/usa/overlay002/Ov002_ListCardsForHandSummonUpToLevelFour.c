@@ -1,8 +1,7 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Card_IsMonster(int id);
-extern int Ov002_GetHandCardLevel(int side, int copy);
-extern int Ov002_CanSpecialSummonCard(int player, int cardId);
+#include "../game/card_text.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_summon_rules.h"
 
 void Ov002_ListCardsForHandSummonUpToLevelFour(int player, int unusedEffectId, int filter) {
     int id = DUEL.players[player & 1].hand[filter].id;

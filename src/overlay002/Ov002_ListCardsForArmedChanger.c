@@ -1,12 +1,12 @@
 #include "game/ov002_battle.h"
+#include "game/card_text.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_list_actions.h"
 
 struct Count { unsigned int count; char pad[0x864]; };
 extern struct Count gOv002_Duel_GraveCount[];
 extern unsigned int Card_GetIcon(int id);
 extern int Card_GetAttackOrUnknown(int id);
-extern int Card_IsMonster(int id);
-extern int Ov002_GoesToGrave(int copy);
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 
 /* With bit 28 of the filter: Graveyard monsters with at most the ATK in its low bits. Otherwise
  * the filter is a hand index, listed if it is an Equip card (icon 3) that would go to the
@@ -37,7 +37,7 @@ void Ov002_ListCardsForArmedChanger(int player, int unusedEffectId, int filter) 
         Ov002CardWord *hand;
         offset = player & 1;
         offset *= sizeof(Ov002Player);
-        hand = (Ov002CardWord *)(offset + (unsigned int)&DUEL + 0x120);
+        hand = ((Ov002Player *)(offset + (unsigned int)&DUEL))->hand;
         if (Card_GetIcon(hand[value].id) == 3) {
             if (Ov002_GoesToGrave(COPY(hand[value])) != 0)
                 Ov002_AddToCardList(player, HAND, value);

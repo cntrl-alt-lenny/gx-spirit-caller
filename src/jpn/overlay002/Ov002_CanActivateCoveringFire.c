@@ -5,25 +5,15 @@
 int Ov002_CanActivateCoveringFire(Ov002Effect *effect) {
     int player;
 
-    if (effect->event != EVENT_CALCULATE_DAMAGE && effect->event != EVENT_BEFORE_CALCULATION) {
-        goto cannotActivate;
+    if ((effect->event == EVENT_CALCULATE_DAMAGE || effect->event == EVENT_BEFORE_CALCULATION) &&
+            BATTLE.direct == 0) {
+        player = effect->player;
+        if (BATTLE.player != player && BATTLE.other == player &&
+                SLOT(BATTLE.other, BATTLE.otherSlot).card.id != 0) {
+            if (SLOT(BATTLE.other, BATTLE.otherSlot).faceUp != 0) {
+                return 1;
+            }
+        }
     }
-    if (BATTLE.direct != 0) {
-        goto cannotActivate;
-    }
-    player = effect->player;
-    if (BATTLE.player == player) {
-        goto cannotActivate;
-    }
-    if (BATTLE.other != player) {
-        goto cannotActivate;
-    }
-    if (SLOT(BATTLE.other, BATTLE.otherSlot).card.id == 0) {
-        goto cannotActivate;
-    }
-    if (SLOT(BATTLE.other, BATTLE.otherSlot).faceUp != 0) {
-        return 1;
-    }
-cannotActivate:
     return 0;
 }

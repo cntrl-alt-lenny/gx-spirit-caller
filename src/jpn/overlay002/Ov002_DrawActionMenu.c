@@ -1,6 +1,8 @@
 #include "../game/ov002_oam.h"
 #include "../game/scene2d.h"
 #include "../game/ov002_buttons.h"
+#include "../game/card_text.h"
+#include "../game/ov002_field_selection.h"
 
 typedef struct { int x, y; } Point;
 
@@ -26,12 +28,8 @@ enum { ICON_WIDTH = 12, BUTTON_WIDTH = 25, SCREEN_WIDTH = 256 };
 extern Ov002BoardView gOv002_BoardView;
 /* A label 0x500 bytes into gOv002_BoardView; the original reads the board's cursor through it. */
 extern struct { char pad0[0x90]; Ov002Selection cursor; } data_ov002_022d1830;
-extern int CardText_HasMore(void);
 extern void MTX_SetScale22_(int *matrix, int a, int b);
 extern void Ov002_GetBoardPosition(Point *out, Ov002BoardEntries *board, int player, int area, int index);
-extern int Ov002_CanCancelFieldSelection(int allowForKindsTwoAndThree);
-extern int Ov002_AcquireActionButtonTiles(Ov002ButtonPanel *menu, int action);
-extern void Ov002_DrawActionLabel(Ov002ButtonPanel *self);
 
 static inline void SetPosition(Sprite *sprite, int x, int y) {
     sprite->attr01 = (sprite->attr01 & ~ATTR01_POSITION_MASK) | ATTR01_Y(y) | ATTR01_X(x);

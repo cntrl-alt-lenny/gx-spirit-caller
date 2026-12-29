@@ -1,6 +1,6 @@
+#include "game/runtime_math.h"
 #include "game/library_objects.h"
 
-extern int Runtime_AbsoluteInt(int x);
 unsigned Heap_GetLargestAlignedSpace(FndHeapHead *heap, int alignment) {
     unsigned align = Runtime_AbsoluteInt(alignment);
     unsigned best = 0;

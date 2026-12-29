@@ -1,7 +1,5 @@
 #include "game/ov002_chain.h"
-
-extern int Ov002_CanSpecialSummon(int player);
-extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
+#include "game/ov002_summon_rules.h"
 
 /* The player may Special Summon and tribute this monster. */
 int Ov002_CanActivateHandOfNephthys(Ov002Effect *effect) {

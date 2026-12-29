@@ -2,7 +2,6 @@
 #include "game/base_ten.h"
 
 extern int __must_round(const BaseTen *number, int count);
-extern void __dorounddecup(BaseTen *number, int count);
 
 void __rounddec(BaseTen *number, int count) {
     int direction;

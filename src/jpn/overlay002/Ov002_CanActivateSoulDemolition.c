@@ -1,38 +1,24 @@
-/* Ov002_CanActivateSoulDemolition (ov002): guarded probe of two Ov002_CanRemoveFromGrave partner
- * checks (SEQUENTIAL, not else-if -- confirmed against the raw disassembly: the first attempt's
- * failure to trigger Ov002_CountListableCards falls through into the second attempt rather than
- * skipping it), then a final bits[12:13]==0 check.
- */
+#include "../game/ov002_duel.h"
+#include "../game/ov002_effect.h"
+#include "../game/ov002_activation.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_list_actions.h"
 
-typedef unsigned short u16;
-
-struct S02204084 {
-    u16 f0;
-    u16 bit0 : 1;
-    u16 b1_5 : 5;
-    u16 b6_11 : 6;
-    u16 b12_13 : 2;
-    u16 b14_15 : 2;
-};
-
-extern char gOv002_Duel[];
-extern int Ov002_CountFaceUpMonstersOfType(int player, int attr);
-extern int Ov002_CanRemoveFromGrave(int player, int gravePlayer);
-extern int Ov002_CountListableCards(int player, int card, int filter);
-
-int Ov002_CanActivateSoulDemolition(struct S02204084 *self) {
-    if (Ov002_CountFaceUpMonstersOfType(self->bit0, 3) != 0 &&
-        *(int *)(gOv002_Duel + (self->bit0 & 1) * 0x868) > 0x1f4) {
-        if (Ov002_CanRemoveFromGrave(self->bit0, 1 - self->bit0) != 0) {
-            if (Ov002_CountListableCards(self->bit0, self->f0, 0) != 0) {
+/* Try each grave in turn. If neither yields a target, check the effect category. */
+int Ov002_CanActivateSoulDemolition(Ov002Effect *self) {
+    if (Ov002_CountFaceUpMonstersOfType(self->player, 3) != 0 &&
+        gOv002_Duel.players[self->player & 1].lifePoints > 0x1f4) {
+        if (Ov002_CanRemoveFromGrave(self->player, 1 - self->player) != 0) {
+            if (Ov002_CountListableCards(self->player, self->id, 0) != 0) {
                 return 2;
             }
         }
-        if (Ov002_CanRemoveFromGrave(self->bit0, self->bit0) != 0) {
-            if (Ov002_CountListableCards(1 - self->bit0, self->f0, 0) != 0) {
+        if (Ov002_CanRemoveFromGrave(self->player, self->player) != 0) {
+            if (Ov002_CountListableCards(1 - self->player, self->id, 0) != 0) {
                 return 2;
             }
         }
     }
-    return self->b12_13 == 0;
+    return self->category == 0;
 }

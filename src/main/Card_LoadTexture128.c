@@ -1,13 +1,13 @@
+#include "game/card_properties.h"
+#include "game/memory.h"
 #include "game/card_data.h"
 
 #include <nitro/fs.h>
 #include <nitro/os_cache.h>
 
 extern char gCardTexture128Path[];
-extern void *Memory_AllocForGroup(int size, int alignment, int group);
 /* An open file of game/file_system.h, which cannot be included here. */
 #include "game/fs_file.h"
-extern int File_Read(FsFile *file, void *dst, int length);
 
 void *Card_LoadTexture128(int id) {
     FsFile file;

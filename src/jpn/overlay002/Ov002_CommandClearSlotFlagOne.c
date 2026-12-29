@@ -1,6 +1,5 @@
 #include "../game/ov002_command.h"
 
-extern void Ov002_WriteSlotFlag(int player, int slot, int bit, int enabled);
 #include "../game/ov002_screen_command.h"
 
 void Ov002_CommandClearSlotFlagOne(void) {

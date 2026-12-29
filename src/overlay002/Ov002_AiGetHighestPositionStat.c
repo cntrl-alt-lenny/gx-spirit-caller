@@ -1,6 +1,5 @@
 #include "game/ov002_ai.h"
-
-extern void Ov002_AiGetMonsterStats(int player, int slot, int *stats);
+#include "game/ov002_prediction.h"
 
 /* The highest of the player's monsters: ATK in attack position, DEF in defence position. */
 int Ov002_AiGetHighestPositionStat(int player) {

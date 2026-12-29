@@ -1,9 +1,8 @@
 #include "game/card_tables.h"
 #include "game/ov002_mini_monster.h"
 #include <nitro/mi.h>
+#include "game/card_monster.h"
 
-extern int Card_GetMonsterVisualId(int value);
-extern int Ov002_CompareMiniMonsterIds(const void *left, const void *right);
 extern int Array_FindSorted(const void *key, const void *array, unsigned short count, int size,
     int (*compare)(const void *, const void *));
 

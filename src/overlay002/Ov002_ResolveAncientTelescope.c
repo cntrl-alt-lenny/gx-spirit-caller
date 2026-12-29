@@ -1,20 +1,13 @@
-struct Ov02169a0Self {
-    unsigned short f_0;
-    unsigned short b0 : 1;
-};
+#include "game/ov002_turn.h"
+#include "game/ov002_effect.h"
+#include "game/ov002_list_actions.h"
 
-extern int gOv002_PlayerTypes[];
-extern char gOv002_Duel_DeckCount[];
-extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
+int Ov002_ResolveAncientTelescope(Ov002Effect *effect) {
+    unsigned player = effect->player;
 
-int Ov002_ResolveAncientTelescope(struct Ov02169a0Self *self) {
-    unsigned bit0 = self->b0;
-
-    if (*(int *)(gOv002_Duel_DeckCount + ((1 - bit0) & 1) * 0x868) == 0)
-        goto ret0;
-    if (gOv002_PlayerTypes[bit0] != 0)
-        goto ret0;
-    Ov002_OpenCardList(bit0, 5, self->f_0, 0);
-ret0:
+    if ((int)gOv002_Duel.players[(1 - player) & 1].deckCount != 0 &&
+            PLAYER_TYPE[player] == 0) {
+        Ov002_OpenCardList(player, 5, effect->id, 0);
+    }
     return 0;
 }

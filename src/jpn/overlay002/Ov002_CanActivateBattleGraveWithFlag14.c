@@ -1,6 +1,6 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/card_text.h"
 
-extern int Card_IsMonster(int id);
 extern char gOv002_DuelCardRecords[];
 
 int Ov002_CanActivateBattleGraveWithFlag14(Ov002Effect *effect) {

@@ -1,15 +1,12 @@
 #include "../game/ov002_command.h"
 #include "../game/ov002_battle.h"
+#include "../game/ov002_effects.h"
+#include "../game/ov002_records.h"
 
 #include "../game/ov002_turn.h"
 #include "../game/ov002_prompt.h"
 
-extern int Ov002_IsScreenCommandBusy(int screen);
-extern void Ov002_WriteSlotFlag(int player, int slot, int bit, int enabled);
-extern void Ov002_SetPlayerFlag(int player, int bit, int enabled);
-extern void Ov002_ClearFaceDownEffects(int player, int slot);
 extern unsigned int Card_GetType(int id);
-extern void Ov002_AddToDuelRecord(int id, int amount);
 
 void Ov002_CommandFlipCard(void) {
     int slot;

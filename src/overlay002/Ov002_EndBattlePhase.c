@@ -1,32 +1,21 @@
 #include "game/ov002_battle.h"
 #include "game/card_ids.h"
+#include "game/card_text.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_counters.h"
+#include "game/ov002_display_commands.h"
+#include "game/ov002_events.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_queue_moves.h"
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_slot_stats.h"
 
 #define ROW(p) (&DUEL.players[(p) & 1])
 
-extern int Card_IsMonster(int id);
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_GetSlotEffectValue(int player, int slot, int effectId);
-extern int Ov002_IsTrapMonster(int player, int slot);
-extern unsigned int Ov002_FindCard(unsigned int copy);
-extern int Ov002_GetSlotSpellCounterCount(int player, int slot);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
-extern int Ov002_FindFreeSpellZone(int self);
 extern void Ov002_QueueAddSlotEffect(int player, int slot, u16 effectKey, int kindAndParameter,
         u16 value);
-extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
 extern void Ov002_QueueLinkSlots(int player, u16 source, u16 target, int kind);
-extern int Ov002_QueueChangePosition(int player, int idx, int toggleFace, int minFlipKind, int sourceId,
-        int other);
-extern void Ov002_QueueMoveCopyToSlot(int sourcePlayer, int area, int copy, int targetPlayer,
-        int slot, int faceUp, int battlePosition);
-extern void Ov002_QueueChangeCappedCounters(int player, int slot, int change);
-extern unsigned int Ov002_DestroySlotsByCardId(int a, int b, int c);
-extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
-extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern void Ov002_QueueShowCardEffect(int player, int cardId);
-extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
-extern void Ov002_RecordEvent(int event, u32 details);
 
 /* Most scans start with the turn player. Some effects process one stored copy per call. */
 int Ov002_EndBattlePhase(int player) {

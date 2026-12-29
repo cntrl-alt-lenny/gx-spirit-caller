@@ -1,8 +1,6 @@
 #include "../game/ov002_effect_steps.h"
-
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern void Ov002_DiscardHandCardAsCost(int player, int handIndex);
+#include "../game/ov002_costs.h"
+#include "../game/ov002_events.h"
 
 /* Discards the whole hand as a cost, one card at each call. Event 35 has no cost. */
 int Ov002_StartDiscardHandUnlessCostSkipped(Ov002Effect *effect) {

@@ -1,8 +1,7 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_GetLifePointCost(Ov002Effect *effect);
-extern int Ov002_StartOptionalActivation(Ov002Effect *effect, Ov002Effect *previous);
-extern void Ov002_QueueLoseLifePointsAsCost(int player, int amount);
+#include "game/ov002_costs.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_start_effect.h"
 
 /* Returns -1 if paying would leave no life points. Else the player may refuse, or pays. */
 int Ov002_StartOptionalLifePointCost(Ov002Effect *effect, Ov002Effect *previous) {

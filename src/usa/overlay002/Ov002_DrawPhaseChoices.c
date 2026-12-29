@@ -1,12 +1,11 @@
 #include "../game/background_load.h"
 #include "../game/ov002_dialog.h"
 #include <nitro/g2.h>
+#include "../game/scene2d.h"
 
 typedef unsigned int u32;
 typedef unsigned short u16;
 extern char gOv002_PhaseChoicesBasePath[], gOv002_PhaseDialogPath2[];
-extern void *File_Load(const char *path, int alignment, int group);
-extern void Memory_Free(void *block);
 
 void Ov002_DrawPhaseChoices(Ov002Dialog *self) {
     GraphicsLoadRequest load;

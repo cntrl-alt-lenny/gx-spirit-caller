@@ -1,7 +1,7 @@
 #include "game/script_assets.h"
 #include "game/script_commands.h"
 
-extern unsigned char gEffectE0014Model5FinishCommands[];
+#include "game/script_fragments.h"
 extern u32 gEffectE0014ValueSelectCommands[];
 
 u32 gEffectE0014ModelCommands5[] = {

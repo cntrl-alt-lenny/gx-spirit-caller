@@ -1,4 +1,4 @@
-extern int sys_readc(void);
+#include "../game/standard_file.h"
 
 int Runtime_ReadConsole(void *self, char *arr, unsigned int *countPtr) {
     unsigned int i;

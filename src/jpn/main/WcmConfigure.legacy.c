@@ -1,3 +1,4 @@
+#include "../game/wireless_scan.h"
 #include <nitro/mi.h>
 #include "../game/library_objects.h"
 

@@ -2,18 +2,14 @@ struct Ov002EffectPoint;
 struct Ov002BoardEntries;
 #include "game/ov002_ai_cards.h"
 #include "game/ov002_animation.h"
+#include "game/scene2d.h"
 
 enum { TRIBUTE_SPRITE_EFFECT = 0x3a, FUSION_SPRITE_EFFECT = 0x36 };
 #define MATERIAL_SPRITE_EFFECT(argument) \
     ((argument) == 0 ? TRIBUTE_SPRITE_EFFECT : FUSION_SPRITE_EFFECT)
 
 extern Ov002BoardView gOv002_BoardView;
-extern Ov002BoardCard *Ov002_FetchBoardCardEntry(Ov002BoardEntries *board, int player,
-        int area, int index);
-extern int Ov002_GetDuelEffectPosition(Ov002Animation *effects, int player, int area,
-        int index, Ov002EffectPoint *out);
 struct SoundEntry;
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 
 static inline int contains(Ov002SpriteEffect *p, int id) {
     int i;

@@ -2,7 +2,6 @@
 #include "game/ov002_duel.h"
 
 extern unsigned int Card_GetType(int id);
-extern int Ov002_CanTargetSlot(Ov002Effect *effect, int player, int slot);
 int Ov002_FitsSlotMagicReflector(Ov002Effect *self, int player, int idx) {
     unsigned int id = gOv002_Duel.players[player & 1].slots[idx].card.id;
     if (id == 0) return 0;

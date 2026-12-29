@@ -1,12 +1,11 @@
 #include "game/ov002_areas.h"
 #include "../game/ov002_duel.h"
+#include "../game/card_text.h"
+#include "../game/ov002_list_actions.h"
+#include "../game/ov002_summon_rules.h"
 
 extern unsigned int Card_GetLevel(int id);
 extern int Card_GetLvFamily(int id);
-extern int Card_IsMonster(int id);
-extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
-extern int Ov002_PassesRevivalMarkCheck(Ov002CardWord *card);
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 
 /* `filter` holds a card id in its low half and a grave's owner in its high half. Lists the
  * monsters of that grave with the same LV family and a lower level. */

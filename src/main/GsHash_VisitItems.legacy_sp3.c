@@ -1,6 +1,6 @@
+#include "game/buddy_profiles.h"
 #include "game/buddy_service.h"
 
-extern void DArray_VisitItems(DArray *array, void (*fn)(void *, void *), void *arg);
 extern char gGsHashAssertFn[];
 extern char gGsHashFileName[];
 

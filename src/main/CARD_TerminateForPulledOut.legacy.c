@@ -5,9 +5,10 @@
  * When ok, calls Cartridge_SendPxiWord(1,1). Always finishes with
  * OS_HaltForever(). */
 
+#include "game/card_service.h"
+#include "game/power.h"
 #include <nitro/os_time.h>
 
-extern int PM_ForceToPowerOff(void);
 extern void Cartridge_SendPxiWord(int a0, int count);
 extern void OS_HaltForever(void);
 

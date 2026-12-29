@@ -1,7 +1,7 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
-extern void Ov002_QueueSetFieldSpell(int cardId);
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_resolve.h"
 
 /* Remove the opposing Field Spell, then link face-up monsters to the new source. */
 int Ov002_ResolveReplaceFieldSpell(Ov002Effect *effect, Ov002Effect *unusedPrevious) {

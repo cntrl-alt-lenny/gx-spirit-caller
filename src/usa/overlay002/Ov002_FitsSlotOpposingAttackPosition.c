@@ -1,4 +1,5 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/ov002_target_monster.h"
 
 extern char gOv002_Duel_BattlePosition[];
 
@@ -22,6 +23,7 @@ int Ov002_FitsSlotOpposingAttackPosition(Ov002Effect *effect, int player, int sl
     if (player == effect->player) {
         return 0;
     }
+    /* Keep the byte offsets for battlePosition to match the indexed loads. */
     return *(u16 *)(gOv002_Duel_BattlePosition + side * (int)sizeof(Ov002Player) +
             slot * (int)sizeof(Ov002Slot)) == 0;
 }

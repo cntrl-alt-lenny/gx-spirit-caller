@@ -1,7 +1,5 @@
 #include "../game/ov002_ai.h"
-
-extern int Ov002_CanStillEnterBattlePhase(int player);
-extern int Ov002_CanAttack(int player, int slot, int mode);
+#include "../game/ov002_attack.h"
 
 int Ov002_AiUsesCurseOfAnubis(Ov002Effect *effect) {
     int i;

@@ -1,13 +1,7 @@
+#include "game/ov002_ai_cards.h"
 #include "../game/ov002_summon.h"
-
-enum {
-    X_HEAD_CANNON = 0x1580,
-    Y_DRAGON_HEAD = 0x15b0,
-    ELEMENTAL_HERO_NEOS = 0x19fd,
-    NEO_SPACIAN_AQUA_DOLPHIN = 0x1a70
-};
-
-extern int Ov002_CountUnprohibitedSlotMatches(int player, int cardId);
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_summon_materials.h"
 
 /* Ov002_CountUnprohibitedSlotMatches counts matching slots that are not prohibited. */
 int Ov002_HasExtraDeckSummonMaterials(int player, int cardId) {

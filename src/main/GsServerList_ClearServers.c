@@ -1,6 +1,5 @@
+#include "game/buddy_profiles.h"
 #include "game/server_browser.h"
-
-extern void DArray_ClearItems(DArray *array);
 
 /* Removes all servers, without telling the callback, and frees them. */
 void GsServerList_ClearServers(GsServerList *list) {

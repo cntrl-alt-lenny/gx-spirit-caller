@@ -1,4 +1,7 @@
-unsigned char gStaffRollPairGameReverseRotationCommands[16] = {
-    0x1e, 0x00, 0x00, 0x48, 0x00, 0x00, 0x80, 0xff, 0x00, 0x00, 0x00, 0x00,
-    0x00, 0x00, 0x00, 0x11,
+#include "../../game/script_commands.h"
+#include "../../game/script_fragments.h"
+
+u32 gStaffRollPairGameReverseRotationCommands[4] = {
+    SC_ROTATE(OPERAND_NUMBER, SC_BLOCK, 30, 0, -128, 0),
+    SC_RETURN,
 };

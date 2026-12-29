@@ -1,7 +1,5 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_CanChangeControl(int player, int slot, int cardId);
-extern int Ov002_FitsSlotOpposingFaceUpMonsterTarget(Ov002Effect *effect, int player, int slot);
+#include "game/ov002_target_monster.h"
 
 /* When targets[2] holds 2, control of the monster must also be able to change. */
 int Ov002_FitsSlotEnemyController(Ov002Effect *effect, int player, int slot) {

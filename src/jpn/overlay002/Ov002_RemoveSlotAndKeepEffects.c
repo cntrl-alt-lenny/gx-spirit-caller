@@ -1,8 +1,7 @@
 #include "game/card_ids.h"
 #include "../game/ov002_chain.h"
-
-extern u32 Ov002_MoveSlotsByEffect(Ov002Effect *arg, u32 mask, int kind, int flags);
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_slot_effects.h"
 
 /* Removes the slot's card from play. If it leaves, the lasting effects with the keys below are
  * moved to its player, tagged with the card's copy number. Returns 0 if it did not leave. */

@@ -1,8 +1,6 @@
+#include "game/runtime_math.h"
 #include "game/string_source.h"
 
-extern int __StringRead(void *, int, int);
-extern double __strtold(int max, CharSource read, void *ctx, int *consumed, int *overflow);
-extern double Runtime_AbsoluteDouble(double value);
 extern int gErrno;
 
 double Runtime_ParseDouble(const char *str, char **endptr) {

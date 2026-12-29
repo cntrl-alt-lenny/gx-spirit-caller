@@ -1,7 +1,6 @@
 #include "../game/ov002_chain.h"
-
-extern void Ov002_RequestDieRoll(int player, int slot);
-extern int Ov002_DestroySlot(Ov002Effect *effect, int player, int slot);
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_request.h"
 
 int Ov002_ResolveNeedleWall(Ov002Effect *effect)
 {

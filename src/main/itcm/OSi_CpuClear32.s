@@ -1,5 +1,4 @@
-; OSi_CpuClear32 — brief 219: ITCM word-fill loop. Same shape as
-; main:INITi_CpuClear32 (paired stub).
+; Fill memory one word at a time.
 
         .text
         .global OSi_CpuClear32

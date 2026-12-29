@@ -1,9 +1,5 @@
 #include "game/text.h"
 
-/* Draws in the selected colour. */
-extern void Text_DrawOwnGlyph(TextState *text, int code, char *dst, int x, int y,
-    int size);
-
 void Text_DrawOwnWithDropShadow(TextState *text, char *string, char *tiles, int x, int y,
     int size) {
     /* Extract both colours from one copy of the style word to keep the load order. */

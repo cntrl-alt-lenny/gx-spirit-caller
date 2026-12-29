@@ -1,5 +1,6 @@
 #include "game/ov002_battle.h"
 #include "game/card_ids.h"
+#include "game/ov002_events.h"
 
 extern unsigned int Card_GetIcon(int id);
 

@@ -1,6 +1,5 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_IsZoneFreeIncludingBattle(int player, int slot);
+#include "game/ov002_choose_targets.h"
 
 /* A free monster zone of either player whose number is one off that of the first target's slot. */
 int Ov002_FitsZoneBesideFirstTarget(Ov002Effect *effect, int player, int slot) {

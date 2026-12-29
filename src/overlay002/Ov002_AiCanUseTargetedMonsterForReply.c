@@ -1,11 +1,8 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
-
-extern u16 Ov002_GetTargetSlot(Ov002Effect *, int);
-extern int Ov002_EffectFitsSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_GetSlotLevel(int player, int slot);
-extern int Ov002_CountListableCards(int player, int card, int filter);
-extern int Ov002_CountSpellsAndTraps(int a);
+#include "game/ov002_field_counts.h"
+#include "game/ov002_list_actions.h"
+#include "game/ov002_slot_stats.h"
 
 int Ov002_AiCanUseTargetedMonsterForReply(Ov002Effect *effect, Ov002Effect *previous) {
     int i;

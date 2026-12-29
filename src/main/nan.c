@@ -1,3 +1,4 @@
+#include "game/runtime_math.h"
 #include "game/float_constants.h"
 
 /* nan: the C library's nan(). It ignores the text and returns the

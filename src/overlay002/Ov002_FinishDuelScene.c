@@ -1,23 +1,25 @@
+#include "game/ov002_duel_info.h"
+#include "game/save.h"
 #include "game/ov002_duel.h"
 #include <nitro/gx.h>
 #include <nitro/mi.h>
+#include "game/card_data.h"
+#include "game/memory.h"
+#include "game/ov002_screen.h"
+#include "game/script_player.h"
+#include "game/sound_state.h"
 
 typedef struct { int index; u32 fadeStep; } State;
 typedef struct { char pad[0xb88]; int mode; u32 entry; char gap[0xc]; int result; } Duel;
 extern State gOv002_DuelScene;
 extern Duel gSharedState;
 
-extern u32 gSave_PuzzlesPlayed[], gSave_PuzzlesSolved[];
-extern char gOv002_DuelInfo[], gSharedState_DuelInfo[];
+extern char gSharedState_DuelInfo[];
 
 extern void VBlank_SetCallback(void (*callback)(void));
-extern int ScriptPlayer_Finish(void);
 extern void Object3d_Finish(void);
-extern void MonsterPicture_FreeIndex(void);
 extern void CardData_Free(void);
 extern void Text_FreeFonts(void);
-extern void Memory_FreeGroups(void);
-extern int Sound_FadeOut(unsigned int id, int frames);
 extern void G2x_SetPlaneBrightness(volatile u16 *ptr, fx32 a, fx32 brightness);
 extern void SysWork_AddTime(int ticks);
 typedef int (*SceneStep)(void);
@@ -44,7 +46,7 @@ int Ov002_FinishDuelScene(void) {
     CardData_Free();
     Text_FreeFonts();
     Memory_FreeGroups();
-    Copy32(gOv002_DuelInfo, gSharedState_DuelInfo, 0x22c);
+    Copy32(&gOv002_DuelInfo, gSharedState_DuelInfo, sizeof(gOv002_DuelInfo));
     GX_SetGraphicsMode(1, 0, 1);
     GXS_SetGraphicsMode(0);
     *(volatile u32 *)0x04000014 = 0;
@@ -62,9 +64,9 @@ int Ov002_FinishDuelScene(void) {
     GXx_SetMasterBrightness_((u16 *)0x0400106c, 0);
     if (gSharedState.mode == 3) {
         u32 entry = gSharedState.entry;
-        gSave_PuzzlesPlayed[entry >> 5] |= 1u << (entry & 31);
+        gSave.puzzlesPlayed[entry >> 5] |= 1u << (entry & 31);
         if (gSharedState.result == 1) {
-            gSave_PuzzlesSolved[entry >> 5] |= 1u << (entry & 31);
+            gSave.puzzlesSolved[entry >> 5] |= 1u << (entry & 31);
         }
     }
     if (gOv002_Duel.linked == 0 && gOv002_Duel.duelKind != 3) {

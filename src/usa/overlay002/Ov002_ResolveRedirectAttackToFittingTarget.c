@@ -1,8 +1,8 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_request.h"
+#include "../game/ov002_resolve.h"
 
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern void Ov002_RequestDamageStep(unsigned int markAttackUsed);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern int gOv002_Battle[];
 
 int Ov002_ResolveRedirectAttackToFittingTarget(Ov002Effect *effect) {

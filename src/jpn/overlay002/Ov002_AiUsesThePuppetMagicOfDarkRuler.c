@@ -1,9 +1,9 @@
 #include "../game/ov002_ai.h"
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_list_actions.h"
+#include "../game/ov002_slot_stats.h"
 
-extern int Ov002_AiChooseOneListCard(int player, int effectId, int filter);
-extern Ov002CardWord *Ov002_GetChosenListCard(void);
 extern unsigned int Card_GetLevel(int id);
-extern int Ov002_GetSlotLevel(int player, int slot);
 
 int Ov002_AiUsesThePuppetMagicOfDarkRuler(Ov002Effect *effect) {
     int i;

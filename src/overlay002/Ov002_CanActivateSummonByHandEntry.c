@@ -1,6 +1,5 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_CanSpecialSummon(int player);
+#include "game/ov002_summon_rules.h"
 
 /* The filter of these lists is a place in the hand: one of the hand cards must be listed. */
 int Ov002_CanActivateSummonByHandEntry(Ov002Effect *effect) {

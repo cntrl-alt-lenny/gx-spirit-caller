@@ -1,6 +1,5 @@
+#include "game/sound_capture.h"
 #include "game/sound_state.h"
-
-extern void NNS_SndCaptureStopReverb(int frames);
 
 /* Ends the reverb. */
 void Sound_StopReverb(int frames) {

@@ -1,12 +1,11 @@
+#include "game/peer_socket.h"
+#include "game/string_source.h"
 #include "game/dwc_match.h"
 #include "game/datagrams.h"
 
 extern int Dwc_FindFreeConnectionSlot(void);                    /* a free connection slot, or -1 */
 extern struct Gt2Connection **Dwc_GetConnectionSlot(int slot);             /* the slot's connection */
 extern DwcConnectionInfo *Dwc_GetConnectionInfo(int slot); /* the slot's connection data */
-extern unsigned int strtoul(const char *text, char **end, int base);
-extern void Gt2_RejectAttempt(void *p, char *message, int length);
-extern int Gt2_AcceptAttempt(Gt2Connection *connection, Gt2Callbacks *callbacks);
 extern char gDwcMatchInitStateRejectText[]; /* "Init state" */
 extern char gDwcMatchServerFullReason[]; /* "Server full" */
 extern char gDwcMatchUnknownAttemptText[]; /* "Unknown connect attempt" */

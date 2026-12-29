@@ -4,8 +4,6 @@
 #include "game/deck.h"
 #include <nitro/os_cache.h>
 
-extern void ErrorScreen_HaltOnRead(void);
-
 int Save_ReadRecipe(int slot, NamedDeck *recipe) {
     int result = 0;
     int lock;

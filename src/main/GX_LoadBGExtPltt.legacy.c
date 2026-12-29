@@ -1,3 +1,4 @@
+#include "game/display_load.h"
 #include <nitro/mi.h>
 #include <nitro/mi_dma.h>
 

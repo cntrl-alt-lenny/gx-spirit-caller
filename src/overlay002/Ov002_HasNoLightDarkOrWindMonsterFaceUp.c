@@ -1,6 +1,6 @@
 #include "game/ov002_effects.h"
-
-extern unsigned int Ov002_GetSlotAttributeMask(int player, int slot);
+#include "game/ov002_field_counts.h"
+#include "game/ov002_slot_stats.h"
 
 /* No face-up LIGHT, DARK or WIND monster on the player's side. */
 int Ov002_HasNoLightDarkOrWindMonsterFaceUp(int player) {

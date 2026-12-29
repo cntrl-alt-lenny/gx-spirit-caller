@@ -1,6 +1,5 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_CanChangeControl(int player, int slot, int cardId);
+#include "game/ov002_target_slot.h"
 
 int Ov002_FitsSlotTakeControlTarget(Ov002Effect *effect, int player, int slot) {
     Ov002Slot *row;

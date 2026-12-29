@@ -3,7 +3,6 @@
 
 extern char gOv002_LifeChangeMode0Path[];
 extern char gOv002_LifePointLossDigitsPath[];
-extern void Memory_Free(void *block);
 
 /* Starts the life point display of a side: loads the digits (mode 0 has its own) and plays the
  * sound of the mode. LIFE_BATTLE has no sound, LIFE_SET_TOTAL neither digits nor sound. */

@@ -1,7 +1,7 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_GetEffectDrawCount(Ov002Effect *self);
-extern int Ov002_DrawCards(int player, int count);
+#include "../game/ov002_costs.h"
+#include "../game/ov002_piles.h"
+#include "../game/ov002_resolve_moves.h"
 
 int Ov002_ResolveDrawCards(Ov002Effect *effect, Ov002Effect *unusedPrevious) {
     int player = effect->player ^ effect->swapPlayer;

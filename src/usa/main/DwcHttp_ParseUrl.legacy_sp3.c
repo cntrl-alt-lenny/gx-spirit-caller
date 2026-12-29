@@ -1,11 +1,10 @@
+#include "../game/buddy_service.h"
 #include "../game/dwc_http.h"
 #include "../game/network_text.h"
 
 #include <runtime/stdio.h>
 #include <runtime/string.h>
 #include <runtime/string_compare.h>
-
-extern int Runtime_GetStringLength(const char *s);
 
 int DwcHttp_ParseUrl(DwcHttp *self, const char *text) {
     unsigned char *port = 0;

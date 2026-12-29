@@ -1,16 +1,10 @@
 #include "../game/ov002_effect_steps.h"
-#include "game/ov002_core.h"
+#include "../game/ov002_core.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_target_slot.h"
 
-extern int Ov002_GetSlotDefense(int player, int slot);
-extern unsigned short Ov002_FindAttachedUnion(int player, int slot, int requireActive);
 extern int Card_IsArchfiend(int id);
-extern int Ov002_GetSlotAttack(int player, int slot);
-extern int Ov002_GetSlotBaseAttack(int player, int slot);
-extern int Ov002_SlotMatchesCardId(int player, int slot, int cardId);
-extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats);
-extern int Ov002_SlotHasAttribute(int player, int slot, int bit);
 extern int Card_IsEffectMonster(int id);
-extern int Ov002_CountFreeMonsterZones(int player);
 extern int Card_IsLvMonster(int id);
 
 int Ov002_FitsSlotFaceUpTargetByCardRule(Ov002Effect *effect, int player, int targetSlot) {

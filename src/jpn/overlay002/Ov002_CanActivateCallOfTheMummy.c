@@ -1,10 +1,9 @@
 #include "../game/ov002_effect.h"
 #include "../game/ov002_duel.h"
-
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
-extern int Ov002_CountMonsters(int player);
-extern int Ov002_CanActivateOncePerTurn(Ov002Effect *effect, Ov002Effect *unusedContext);
-extern int Ov002_CountListableCards(int player, int card, int filter);
+#include "../game/ov002_activation.h"
+#include "../game/ov002_activation_summon.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_list_actions.h"
 
 int Ov002_CanActivateCallOfTheMummy(Ov002Effect *c, Ov002Effect *b)
 {

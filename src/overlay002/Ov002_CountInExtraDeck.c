@@ -1,4 +1,5 @@
 #include "game/ov002_duel.h"
+#include "game/ov002_card_search.h"
 
 extern s32 Card_HasSameName(s32 first, s32 second);
 

@@ -1,16 +1,17 @@
 /* gOv002_AiNoAttackCardRules: the computer's tests before it uses a card in its own turn
  * (Ov002_AiTryBattleCards, the second of two tables). */
+#include "game/ov002_ai_cards.h"
 #include "game/ov002_card_tables.h"
+#include "game/ov002_ai.h"
 
-extern CardFunction Ov002_AiAlwaysAcceptCard;
 extern CardFunction Ov002_AiUsesBeastSoulSwap;
 extern CardFunction Ov002_AiUsesSpiritualEarthArtKurogane;
 extern CardFunction Ov002_AiUsesDeFusion;
 
 const CardFunctionEntry gOv002_AiNoAttackCardRules[5] = {
-    { 0x15e4, Ov002_AiAlwaysAcceptCard },
-    { 0x192f, Ov002_AiAlwaysAcceptCard },
-    { 0x13fe, Ov002_AiUsesDeFusion },
-    { 0x1889, Ov002_AiUsesBeastSoulSwap },
-    { 0x1927, Ov002_AiUsesSpiritualEarthArtKurogane },
+    { COMBINATION_ATTACK, Ov002_AiAlwaysAcceptCard },
+    { CONSCRIPTION, Ov002_AiAlwaysAcceptCard },
+    { DE_FUSION, Ov002_AiUsesDeFusion },
+    { BEAST_SOUL_SWAP, Ov002_AiUsesBeastSoulSwap },
+    { SPIRITUAL_EARTH_ART_KUROGANE, Ov002_AiUsesSpiritualEarthArtKurogane },
 };

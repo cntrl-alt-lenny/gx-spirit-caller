@@ -1,6 +1,6 @@
+#include "../game/buddy_profiles.h"
 #include "../game/buddy_service.h"
 
-extern int Gpi_SetProfileTextField(GpConnection **connection, int field, char *value);
 extern char gGpiDisconnectedError[];
 
 int Gp_SetProfileField(GpConnection **connection, int field, char *value) {

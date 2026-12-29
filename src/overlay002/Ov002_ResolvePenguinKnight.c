@@ -1,4 +1,7 @@
+#include "game/ov002_chain_state.h"
 #include "game/ov002_command_ids.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_queue_moves.h"
 
 typedef unsigned short u16;
 
@@ -7,17 +10,8 @@ typedef struct {
     u16 flag : 1;
 } Obj;
 
-typedef struct {
-    char pad[0x5a8];
-    int state;
-} Data;
-
-extern Data gOv002_Chain;
-extern void Ov002_QueueCommand(u16 command, u16 b, u16 c, u16 d);
-extern void Ov002_QueueDeckShuffle(int player);
-
 int Ov002_ResolvePenguinKnight(Obj *self) {
-    switch (gOv002_Chain.state) {
+    switch (gOv002_Chain.resolveResult) {
     case 0x80:
         return 0x7f;
     case 0x7f:

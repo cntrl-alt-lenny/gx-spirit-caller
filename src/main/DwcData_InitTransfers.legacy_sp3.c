@@ -1,3 +1,4 @@
+#include "game/dwc_data.h"
 #include <nitro/mi.h>
 
 #include "game/dwc_match.h"

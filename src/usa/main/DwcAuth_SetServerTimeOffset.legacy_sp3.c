@@ -1,3 +1,5 @@
+#include "../game/buddy_service.h"
+#include "../game/dwc_http.h"
 #include "../game/auth_months.h"
 
 #include <nitro/types.h>
@@ -6,7 +8,6 @@
 #include <runtime/string.h>
 #include <runtime/string_compare.h>
 
-extern int Runtime_GetStringLength(const char *s);
 extern char gDwcAuthSampleHttpDate[];
 extern int gErrno;
 extern long long gDwcAuthServerTimeOffset;

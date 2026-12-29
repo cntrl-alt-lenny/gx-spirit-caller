@@ -1,20 +1,20 @@
-extern int Ov002_GetRemoveInsteadMask(void);
+#include "../game/ov002_leave_field.h"
 
-int Ov002_GoesToGraveByOwnerAndKind(int a, int b) {
+int Ov002_GoesToGraveByOwnerAndKind(int owner, int kind) {
     int flags = Ov002_GetRemoveInsteadMask();
     if (flags & 1) {
         return 0;
     }
-    if ((flags & 2) && b != 0) {
+    if ((flags & 2) && kind != 0) {
         return 0;
     }
     if (flags & 4) {
-        if (a == 0) {
+        if (owner == 0) {
             return 0;
         }
     }
     if (flags & 8) {
-        if (a == 1) {
+        if (owner == 1) {
             return 0;
         }
     }

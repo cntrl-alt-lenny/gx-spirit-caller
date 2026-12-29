@@ -1,6 +1,5 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_HasChosenSlot(Ov002Effect *effect, u32 player, u32 slot);
+#include "../game/ov002_choose_targets.h"
 
 /* The slot fits the effect and has not been chosen yet. */
 int Ov002_FitsUnchosenSlot(Ov002Effect *effect, int player, int slot) {

@@ -1,13 +1,10 @@
 #include "../game/ov002_effect_steps.h"
-
-extern void Ov002_RequestChooseHandCard(int player, int effectId);
-extern void Ov002_QueueShowHandCard(int player, int copy);
-extern int Ov002_GetHandCardLevel(int side, int copy);
-extern void Ov002_BeginEventGroup(void);
-extern int Ov002_DealEffectDamage(Ov002Effect *effect, int player, int amount);
-extern void *Ov002_GetCardWordByCopy(int copy);
-extern void Ov002_SendHandCardToGrave(int player, void *card, int flags);
-extern void Ov002_EndEventGroup(void);
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_costs.h"
+#include "../game/ov002_display_commands.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_piles.h"
+#include "../game/ov002_request.h"
 
 /* Both players choose a hand card: targets[0] and targets[1] keep the copies. Both cards are
  * shown. The player with the lower Level is dealt 1000 damage and sends that card to the grave; at

@@ -1,17 +1,9 @@
-/* Ov002_SlotMatchesCardId: 2-call composition preserving arg2 across
- * the first call.
- *
- *     stmdb sp!, {r4, lr}
- *     mov   r4, r2
- *     bl    Ov002_GetSlotCardId
- *     mov   r1, r4
- *     bl    Card_HasSameName
- *     ldmia sp!, {r4, pc}
- */
+#include "../game/ov002_slot_stats.h"
 
-extern int Ov002_GetSlotCardId(int player, int slot);
+/* Compare card names so different IDs with the same name can match. */
+
 extern int Card_HasSameName(int first, int second);
 
-int Ov002_SlotMatchesCardId(int a, int b, int c) {
-    return Card_HasSameName(Ov002_GetSlotCardId(a, b), c);
+int Ov002_SlotMatchesCardId(int player, int slot, int cardId) {
+    return Card_HasSameName(Ov002_GetSlotCardId(player, slot), cardId);
 }

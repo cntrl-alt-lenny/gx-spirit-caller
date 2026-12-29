@@ -1,3 +1,4 @@
+#include "game/sound_stream.h"
 #include <nitro/mi.h>
 
 typedef unsigned int u32;
@@ -12,7 +13,6 @@ typedef struct { short value; unsigned char extra, sub; } out_0203aeec_t;
 typedef SoundStreamPlayer obj_0203aeec_t;
 extern int Sound_GetSavedAdpcmState(obj_0203aeec_t *o, out_0203aeec_t *out, int key, int sub);
 extern void Sound_SkipAdpcmSamples(adpcm_0203b2f4_t *state, const unsigned char *in, int count);
-extern void Sound_DecodeAdpcm(const unsigned char *in, short *out, int count, int start, SoundStreamChannel *state);
 
 static inline void save_state(SoundStreamPlayer *self, SoundStreamChannel *state, int next) {
     SoundStreamData *data = self->data;

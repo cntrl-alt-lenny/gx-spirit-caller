@@ -1,6 +1,6 @@
+#include "game/sound_commands.h"
 #include <nitro/os_irq.h>
 
-extern unsigned int gSndFinishedCommandTag;
 
 int SND_IsFinishedCommandTag(unsigned int arg) {
     int saved = OS_DisableIrq();

@@ -1,6 +1,6 @@
-struct FsFile;
+#include "../game/file_system.h"
 
-extern int FSi_ReadFileCore(struct FsFile *self, int buffer, int size, int async);
+struct FsFile;
 
 int FS_ReadFile(void *file, void *dst, int length) {
     return FSi_ReadFileCore(file, (int)dst, length, 0);

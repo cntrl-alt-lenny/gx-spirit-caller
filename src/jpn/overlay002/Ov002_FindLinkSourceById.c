@@ -1,6 +1,6 @@
 #include "../game/ov002_effects.h"
-
-extern int Ov002_GetSlotCardId(int player, int slot);
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_slot_stats.h"
 
 u16 Ov002_FindLinkSourceById(int side, int slot, int sourceId, int requireActive) {
     int player = side & 1;

@@ -46,4 +46,25 @@ extern u32 StoryEvent_GetTrigger(StoryRequest *event);
 extern void Mail_SendSpecial(int index);
 extern u32 Save_GetSchoolLevel(void);
 
+extern int MapPlace_GetBitMask(int number);
+extern void SysWork_AddDays(u32 days);
+extern void SysWork_AddShipAndRarePoints(int result);
+extern void SysWork_AddTime(int ticks);
+extern int SysWork_CheckSecondShip(void);
+extern void SysWork_Clear8E4HighByte(void);
+extern void SysWork_ClearField0x810(void);
+extern u32 SysWork_GetBackgroundVariant(void);
+extern int SysWork_GetDuelistThunk(void);
+extern void SysWork_Init(void);
+extern int SysWork_IsFirstShipDue(int weekday);
+extern int SysWork_IsSecondShipDue(int weekday);
+extern void SysWork_ResetShipPoints(void);
+extern int SysWork_ReturnZeroStub(void);
+extern void SysWork_SetArea(int area);
+extern void SysWork_SetGameCleared(u32 cleared);
+extern void SysWork_SetVisitEventSeen(u32 seen);
+extern void SysWork_StartNewDay(void);
+extern void Time_ComputeCurrentSlotBit(void);
+extern int Time_GetSlotBit(int time);
+
 #endif /* GAME_SYSTEM_CALLS_H_ */

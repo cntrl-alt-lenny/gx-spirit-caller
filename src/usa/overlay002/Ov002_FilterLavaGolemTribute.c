@@ -1,9 +1,9 @@
 #include "../game/ov002_battle.h"
 #include "../game/ov002_summon.h"
-
-extern int Ov002_IsZoneUsable(int player, int slot);
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_slot_stats.h"
+#include "../game/ov002_summon_materials.h"
+#include "../game/ov002_summon_rules.h"
 
 int Ov002_FilterLavaGolemTribute(int player, int area, int index) {
     int slot = area + index;

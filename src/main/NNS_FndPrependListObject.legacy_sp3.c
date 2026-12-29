@@ -1,6 +1,5 @@
+#include "game/heap_ops.h"
 #include "game/library_objects.h"
-
-extern void SetFirstObject(FndList *list, void *object);
 
 void NNS_FndPrependListObject(FndList *list, void *object) {
     if (list->head == 0) {

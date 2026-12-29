@@ -1,7 +1,5 @@
+#include "game/dwc_status.h"
 #include "game/dwc_match.h"
-
-extern int Dwc_HasError(void);
-extern int Dwc_GetSessionState(void);
 
 /* A host takes no more players than it has. This is published, and `callback` is run after the try
  * even if it failed: at once if the host is waiting, else when it next is. Returns 0 if this

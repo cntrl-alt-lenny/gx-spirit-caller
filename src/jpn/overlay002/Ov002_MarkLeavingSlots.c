@@ -1,31 +1,21 @@
+#include "game/ov002_decision_cards.h"
 #include "game/ov002_effect_cards.h"
-#include "game/card_ids.h"
 #include "game/ov002_areas.h"
 #include "../game/ov002_battle.h"
 #include "../game/ov002_chain.h"
 #include "../game/ov002_effects.h"
-
-enum { HEAVY_MECH_SUPPORT_PLATFORM = 0x1825 };
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_slot_stats.h"
 
 extern unsigned int Card_GetType(int id);
 extern int Card_IsToon(int id);
 extern int Card_IsSpirit(int id);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_CountEnabledSlotLinksById(int player, int slot, int sourceId);
-extern int Ov002_CanOpposingCardDestroySlot(int player, int slot, int cardId, int sourceSlot,
-        int check);
-extern u16 Ov002_FindAttachedUnion(int player, int slot, int requireActive);
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_GetSlotLinkKind(int player, int slot, int sourcePlayer, int sourceSlot);
-extern int Ov002_GetEquippedSlot(int player, int slot);
-extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
 /* The classifier reads only the source and kind at the head of this node. */
 typedef struct { u16 source : 16, kind : 4, : 12; } DepartureLink;
 extern int Ov002_ClassifyDependentDeparture(DepartureLink *node, int enabled, int modeBit24);
-extern int Ov002_IsUnaffectedBySpell(int player, int slot, int opposingEffect);
-extern int Ov002_IsUnaffectedByTrap(int player, int slot, int opposingEffect);
-extern void Ov002_QueueChangeCountersByEffect(int player, int slot, int amount, int effectId);
-extern int Ov002_HasActiveBackRowCard(int player, int cardId);
 
 #define FACE_UP(p, s) ACTIVE(PLAYER_OFFSET(p), s)
 #define CARD(p, s) (&SLOT(p, s).card)
@@ -115,9 +105,9 @@ void Ov002_MarkLeavingSlots(int player, int slot, int flags, int sourceId, int o
         if (!destroying) {
             break;
         }
-    case 0x12d3:
+    case AMPLIFIER:
     case AUTONOMOUS_ACTION_UNIT:
-    case 0x1625:
+    case BIG_BANG_SHOT:
         /* The monster it is equipped to leaves too. */
         if (IS_ACTIVE(player, slot)) {
             int pair = Ov002_GetEquippedSlot(player, slot);
@@ -127,7 +117,7 @@ void Ov002_MarkLeavingSlots(int player, int slot, int flags, int sourceId, int o
                 if (((Ov002CardWord *)((char *)&DUEL + PLAYER_OFFSET(linkedPlayer) + 0x30 +
                                 SLOT_OFFSET(linkedSlot)))->id != 0 &&
                         FACE_UP(linkedPlayer, linkedSlot) != 0) {
-                    if (cardId == 0x1625 || cardId == FULFILLMENT_OF_THE_CONTRACT ||
+                    if (cardId == BIG_BANG_SHOT || cardId == FULFILLMENT_OF_THE_CONTRACT ||
                             (u32)cardId == RE_FUSION)
                         Ov002_MarkLeavingSlots(linkedPlayer, linkedSlot, 0, cardId,
                                 linkedPlayer != player ? 1 : 0);
@@ -166,8 +156,8 @@ void Ov002_MarkLeavingSlots(int player, int slot, int flags, int sourceId, int o
             }
         }
         break;
-    case 0x17ad:
-    case 0x17ae:
+    case THE_THIRD_SARCOPHAGUS:
+    case THE_SECOND_SARCOPHAGUS:
     case THE_FIRST_SARCOPHAGUS:
         if (slot >= FIRST_BACK_ROW && FACE_UP(player, slot) != 0 &&
                 Ov002_HasActiveBackRowCard(player, THE_FIRST_SARCOPHAGUS) != 0) {
@@ -178,7 +168,8 @@ void Ov002_MarkLeavingSlots(int player, int slot, int flags, int sourceId, int o
                     card = (Ov002CardWord *)((char *)card + sizeof(Ov002Slot)),
                     row += sizeof(Ov002Slot)) {
                 if (i != slot && card->id != 0 && CURSOR_SLOT(row).faceUp != 0) {
-                    if (card->id == 0x17ad || (int)card->id == 0x17ae ||
+                    if (card->id == THE_THIRD_SARCOPHAGUS ||
+                            (int)card->id == THE_SECOND_SARCOPHAGUS ||
                             card->id == THE_FIRST_SARCOPHAGUS)
                         Ov002_MarkLeavingSlots(player, i, 0, THE_FIRST_SARCOPHAGUS, 0);
                 }

@@ -1,13 +1,6 @@
-/* SOCLi_SocketUnregisterTrash: thunk — `SOCLi_SocketUnregisterList(gSoclTrashSockets, arg)`.
- *
- *     ldr ip, =
- *     mov r1, r0
- *     ldr r0, =gSoclTrashSockets
- *     bx ip
- */
+#include "../game/socket_service.h"
 
 struct Socket;
-extern struct Socket **SOCLi_SocketUnregisterList(struct Socket **head, struct Socket *socket);
 extern struct Socket *gSoclTrashSockets;
 
 int SOCLi_SocketUnregisterTrash(int arg) {

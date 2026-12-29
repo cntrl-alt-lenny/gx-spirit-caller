@@ -6,7 +6,7 @@ extern u32 gDuelEffectsMainMeshPosition[];
 extern u32 gDuelEffectsMainMeshRotate[];
 extern u32 gDuelEffectsMainMeshSelectVertices[];
 extern u32 gDuelEffectsMainMeshScale[];
-extern unsigned char gDuelEffectsMainMeshFade[];
+#include "game/script_fragments.h"
 
 u32 gDuelEffectsMainMeshUpdateCommands[] = {
     SC_JUMP_IF(OPERAND_NUMBER, SC_BITS_CLEAR, 32, 1, 0, gDuelEffectsMainMeshUpdate_Return),

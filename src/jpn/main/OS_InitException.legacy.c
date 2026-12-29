@@ -1,3 +1,5 @@
+#include "../game/system_start.h"
+
 extern unsigned int gOsPreviousExceptionHandler;
 extern unsigned int gOsiExceptionUserHandler;
 extern void OSi_ExceptionHandler(void);

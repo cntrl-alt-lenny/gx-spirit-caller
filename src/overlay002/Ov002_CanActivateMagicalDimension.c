@@ -1,9 +1,8 @@
 #include "game/ov002_effect_steps.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_summon_rules.h"
 
 enum { TYPE_SPELLCASTER = 18 };
-
-extern int Ov002_CountFaceUpMonstersOfType(int player, int attr);
-extern int Ov002_CanSpecialSummon(int player);
 
 /* Needs a face-up Spellcaster and a hand card that can be listed. The list filter is the index of the
  * hand card to test. */

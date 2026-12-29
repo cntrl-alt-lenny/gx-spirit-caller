@@ -1,10 +1,14 @@
-extern char data_ov008_021b2c14[];
-extern void *SpriteList_AddCell(int, void *, int *, int, int, int, int, int, int, int, int, int);
+#include "../game/ov008_core.h"
 
-void Ov008_AddSprites(int x, int y, int row, int col, int cell, int scale, int priority, int mode) {
-    int pos[2];
-    pos[0] = x << 12;
-    pos[1] = y << 12;
-    SpriteList_AddCell(2, *(char **)(*(char **)(data_ov008_021b2c14 + row * 64 + col * 4 + 8) + 0x2c) + cell * 8,
-        pos, 0, 0, 0, 0, mode, scale << 7, priority, 0, 0);
+/* Adds the sprites of a cell to the lower screen: `cell` counts from the one that the animation
+ * shows. PICTURE is in steps of 128 bytes. */
+void Ov008_AddSprites(int x, int y, int set, int animation, int cell, int picture, int colours,
+        int priority) {
+    int position[2];
+    SpriteSet *sprites = &gOv008_Shop.spriteSets[set];
+
+    position[0] = FX(x);
+    position[1] = FX(y);
+    SpriteList_AddCell(ENGINE_SUB, sprites->sprites[animation]->cell + cell * CELL_SIZE, position, 0, 0,
+        0, 0, priority, TILES(picture), colours, 0, 0);
 }

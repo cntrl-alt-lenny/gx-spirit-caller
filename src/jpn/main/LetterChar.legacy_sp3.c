@@ -1,3 +1,5 @@
+#include "../game/font_drawing.h"
+
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef struct {

@@ -1,5 +1,6 @@
 #include "game/ov002_list.h"
 #include "game/ov002_card_tables.h"
+#include "game/ov002_list_actions.h"
 
 /* Run the same list builder, then restore the count. The appended entries remain. */
 int Ov002_CountListableCards(int player, int card, int filter) {

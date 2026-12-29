@@ -1,9 +1,4 @@
-extern int Ov002_StartTurn(void);
-extern int Ov002_RunDrawPhase(void);
-extern int Ov002_RunStandbyPhase(void);
-extern int Ov002_RunMainAndBattlePhases(void);
-extern int Ov002_RunEndPhase(void);
-extern int Ov002_FinishTurn(void);
+#include "game/ov002_turn.h"
 
 int (*gOv002_TurnSteps[])(void) = {
     Ov002_StartTurn,

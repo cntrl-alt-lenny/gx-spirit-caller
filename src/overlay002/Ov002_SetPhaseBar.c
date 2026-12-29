@@ -1,13 +1,12 @@
 #include "game/ov002_turn.h"
 #include "game/ov002_buttons.h"
 #include <nitro/gx_load.h>
+#include "game/scene2d.h"
 
 enum { PHASE_TILE_BYTES = 0x400, PHASE_TILE_OFFSET = 0x2c00 };
 
-extern void *File_Load(const char *path, int alignment, int group);
 struct GraphicsFile;
 extern char *GraphicsFile_GetSpriteTiles(struct GraphicsFile *file);
-extern void Memory_Free(void *block);
 extern char gOv002_PlayerPhaseBarPath[];
 extern char gOv002_OpponentPhaseBarPath[];
 

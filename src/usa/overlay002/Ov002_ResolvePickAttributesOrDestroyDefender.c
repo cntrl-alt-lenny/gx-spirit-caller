@@ -1,11 +1,9 @@
 #include "../game/ov002_battle.h"
 #include "../game/ov002_chain.h"
-
-extern int Ov002_ResolveDestroyBattleDefender(Ov002Effect *effect, Ov002Effect *unusedPrevious);
-extern int Ov002_CountInGrave(int side, u32 id);
-extern void Ov002_QueueSetSlotCounter(int player, int slot, int value);
-extern void Ov002_RequestCardPromptWithValue(int player, int effectId, int value);
-extern void Ov002_RequestAttribute(int player, int effectId, int count, int allowedAttributes);
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_request.h"
+#include "../game/ov002_resolve_moves.h"
 
 int Ov002_ResolvePickAttributesOrDestroyDefender(Ov002Effect *self, Ov002Effect *previous) {
     if (self->event == EVENT_BEFORE_CALCULATION) {

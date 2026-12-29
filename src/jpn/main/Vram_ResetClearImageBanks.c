@@ -1,6 +1,7 @@
 /* Vram_ResetClearImageBanks: thunk — `resetBankForX_(gVramBankState_ClearImage)`. */
 
-extern unsigned short resetBankForX_(unsigned short *p);
+#include "../game/vram_reset.h"
+
 extern unsigned short gVramBankState_ClearImage[];
 
 int Vram_ResetClearImageBanks(void) {

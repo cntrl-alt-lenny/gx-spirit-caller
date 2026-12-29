@@ -1,8 +1,7 @@
+#include "game/datagrams.h"
+#include "game/gs_data.h"
 #include <runtime/stdio.h>
 
-extern char *GsData_GetReplyField(char *s, char *name);
-extern int GsData_FindRequest(int a, int b, int c);
-extern void GsData_CompleteRequest(int index, int result, int modified, char *data, int size);
 extern char gGsDataSetPdrKey[], gGsDataPidKey[], gGsDataLidKey[], gGsDataModKey[];
 
 void GsData_HandleSetDataReply(char *s, int unused1) {

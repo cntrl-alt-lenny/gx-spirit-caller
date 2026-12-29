@@ -1,5 +1,8 @@
+#include "game/card_ids.h"
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_effects.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_queue_moves.h"
 
 /* Keep the full-width source bitfield for the original load. */
 typedef struct {
@@ -15,14 +18,7 @@ typedef struct {
 
 extern int Card_IsToon(int id);
 extern int Card_IsSpirit(int id);
-extern int Ov002_GetBattleCardIdBeforeAliases(Ov002Slot *slot);
-extern int Ov002_CanOpposingCardDestroySlot(int player, int slot, int cardId, int sourceSlot,
-        int check);
-extern int Ov002_GetEquippedSlot(int player, int slot);
-extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
 extern int Ov002_ClassifyDependentDeparture(DepartureLink *node, int enabled, int modeBit24);
-extern int Ov002_HasActiveBackRowCard(int player, int cardId);
-extern int Ov002_QueueSlotDeparture(int side, int slot, int kind, int flags, int cause);
 
 #define FACE_UP(p, s) ACTIVE(PLAYER_OFFSET(p), s)
 #define SLOT_FLAGS(p, s) FLAGS(PLAYER_OFFSET(p), s)
@@ -111,9 +107,9 @@ void Ov002_QueueDependentDepartures(Ov002Slot *self, int player, int slot, int f
         if (!destroyed) {
             break;
         }
-    case 0x12d3:
+    case AMPLIFIER:
     case AUTONOMOUS_ACTION_UNIT:
-    case 0x1625:
+    case BIG_BANG_SHOT:
         /* The equipped monster. */
         if (AT(player, slot)->card.id != 0 && ENABLED(player, slot)) {
             int equipped = Ov002_GetEquippedSlot(player, slot);
@@ -122,7 +118,8 @@ void Ov002_QueueDependentDepartures(Ov002Slot *self, int player, int slot, int f
                 int side = (u8)equipped, j = (u8)(equipped >> 8);
 
                 if (AT(side, j)->card.id != 0 && FACE_UP(side, j) != 0) {
-                    if (id == 0x1625 || id == FULFILLMENT_OF_THE_CONTRACT || (u32)id == RE_FUSION) {
+                    if (id == BIG_BANG_SHOT || id == FULFILLMENT_OF_THE_CONTRACT ||
+                            (u32)id == RE_FUSION) {
                         Ov002_QueueSlotDeparture(side, j, REMOVED, side != player ? 1 : 0, id);
                     } else if (Ov002_CanOpposingCardDestroySlot(side, j, id, slot, 1) != 0) {
                         Ov002_QueueSlotDeparture(side, j, GRAVE, (side != player ? 1 : 0) + 2, id);
@@ -159,8 +156,8 @@ void Ov002_QueueDependentDepartures(Ov002Slot *self, int player, int slot, int f
             }
         }
         break;
-    case 0x17ad:
-    case 0x17ae:
+    case THE_THIRD_SARCOPHAGUS:
+    case THE_SECOND_SARCOPHAGUS:
     case THE_FIRST_SARCOPHAGUS:
         if (slot >= FIRST_BACK_ROW && FACE_UP(player, slot) != 0 &&
                 Ov002_HasActiveBackRowCard(player, THE_FIRST_SARCOPHAGUS) != 0) {
@@ -171,7 +168,8 @@ void Ov002_QueueDependentDepartures(Ov002Slot *self, int player, int slot, int f
 
             for (j = FIRST_BACK_ROW; j < FIELD_SLOT; entry++, cursor += sizeof(Ov002Slot), j++) {
                 if (j != slot && entry->card.id != 0 && CURSOR_SLOT(cursor).faceUp != 0) {
-                    if (entry->card.id == 0x17ad || (int)entry->card.id == 0x17ae ||
+                    if (entry->card.id == THE_THIRD_SARCOPHAGUS ||
+                            (int)entry->card.id == THE_SECOND_SARCOPHAGUS ||
                             entry->card.id == THE_FIRST_SARCOPHAGUS) {
                         Ov002_QueueSlotDeparture(player, j, GRAVE, 0, THE_FIRST_SARCOPHAGUS);
                     }

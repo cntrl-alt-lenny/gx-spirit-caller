@@ -1,8 +1,6 @@
 #include "game/ov002_turn.h"
 #include "game/card_ids.h"
-
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int Ov002_FindFaceUpSpellOrTrap(int player, int cardId);
+#include "game/ov002_field_counts.h"
 
 int Ov002_HasCompleteDestinyBoard(int player) {
     if (Ov002_CountActiveCardsOf(player, DESTINY_BOARD, -1) == 0) {

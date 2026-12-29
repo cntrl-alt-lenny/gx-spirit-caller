@@ -1,9 +1,6 @@
 #include "game/ov002_turn.h"
 #include "game/ov002_effect.h"
-
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_TryChangePosition(Ov002Effect *effect, int player, int slot, int toggleFace,
-        int minFlipKind);
+#include "game/ov002_summon.h"
 
 /* Try each fitting monster, starting with the turn player. Immunity can block the move. */
 int Ov002_ResolveEarthquake(Ov002Effect *effect) {

@@ -1,10 +1,9 @@
 #include "game/ov002_effect.h"
 #include "game/ov002_areas.h"
 #include "game/ov002_duel.h"
+#include "game/ov002_list_actions.h"
 
 extern int Card_IsUnion(int id);
-extern int Ov002_MeetsEquipRules(Ov002Effect *self, int player, int slot);
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 void Ov002_ListCardsForRollOut(int player, int unused1, int unused2) {
  int flags[5];
  Ov002Effect m = {0};

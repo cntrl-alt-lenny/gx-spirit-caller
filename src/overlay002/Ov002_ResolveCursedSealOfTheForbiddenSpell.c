@@ -1,7 +1,6 @@
 #include "game/ov002_chain.h"
-
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
-extern int Ov002_ResolveNegateAndDestroyEffect(Ov002Effect *effect, Ov002Effect *previous);
+#include "game/ov002_resolve_moves.h"
+#include "game/ov002_slot_effects.h"
 
 int Ov002_ResolveCursedSealOfTheForbiddenSpell(Ov002Effect *effect, Ov002Effect *previous) {
     switch (EFFECTS.resolveResult) {

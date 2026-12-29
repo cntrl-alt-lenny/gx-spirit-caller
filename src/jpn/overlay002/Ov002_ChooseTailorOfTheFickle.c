@@ -1,11 +1,7 @@
 #include "../game/ov002_effect_steps.h"
-
-extern char *Card_GetName(int id);
-extern void Ov002_AddTarget(Ov002Effect *effect, int player, int slot);
-extern int Ov002_FitsNewEquipTarget(Ov002Effect *effect, int player, int slot);
-extern int Ov002_CountSlotsWhere(Ov002Effect *effect, Ov002SlotTest test);
-extern int Ov002_IsTargetPicked(void);
-extern void Ov002_FormatText(char *destination, int format, const char *replacement);
+#include "../game/card_data.h"
+#include "../game/ov002_choose_targets.h"
+#include "../game/ov002_dialog_text.h"
 
 /* The first target is the equip card, the second its new monster. For the second, the computer takes
  * the first slot that fits, starting on the side opposite to the equip card. */

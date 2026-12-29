@@ -1,15 +1,13 @@
 #include "game/ov002_effect_steps.h"
+#include "game/ov002_activation_summon.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_queue_moves.h"
+#include "game/ov002_records.h"
+#include "game/ov002_request.h"
+#include "game/ov002_resolve_summon.h"
+#include "game/ov002_summon.h"
 
 extern int Card_IsLvMonster(int id);
-extern void Ov002_AddToDuelRecord(int id, int amount);
-extern int Ov002_FindFreeMonsterZone(int player);
-extern void Ov002_QueueSetHandOpen(int player, int open);
-extern void Ov002_QueueDeckShuffle(int player);
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect,
-        Ov002Effect *unusedContext);
-extern void Ov002_RequestShowOtherDeck(int player);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp,
-        int sourceAndFlags);
 
 /* An empty list opens the hand and offers the opponent a look at the deck.
  * Then close the hand and shuffle. */

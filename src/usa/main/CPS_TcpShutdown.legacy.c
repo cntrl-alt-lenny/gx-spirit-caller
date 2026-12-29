@@ -2,9 +2,6 @@
  * depends on how far each of them is. */
 #include "../game/cps.h"
 
-extern void CPSi_SslShutdown(CpsSocket *socket);
-extern void CPSi_TcpShutdownRaw(CpsSocket *socket);
-
 void CPS_TcpShutdown(void) {
     CpsSocket *socket = gOsThreadInfo.current->socket;
 

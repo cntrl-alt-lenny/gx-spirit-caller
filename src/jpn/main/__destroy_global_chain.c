@@ -1,3 +1,4 @@
+#include "../game/runtime_state.h"
 #include "../game/destructor.h"
 
 void __destroy_global_chain(void) {

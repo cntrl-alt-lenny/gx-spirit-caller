@@ -1,10 +1,6 @@
+#include "../game/deck.h"
+#include "../game/shop_stock.h"
 #include "../game/save_io.h"
-
-extern void Pack_DrawRarities(int pack);
-extern struct {
-    char pad00[0xa0];
-    u16 level;
-} data_0210585c;
 
 #define PACK_AT(base) ((SavedPack *)((base) + (u32)&((Save *)0)->packs))
 
@@ -14,7 +10,7 @@ void PackShop_TakeDelivery(void) {
     unsigned char *base;
 
     if (((SAVE_STATE.data.looks & LOOKS_SPIRIT) >> LOOKS_SPIRIT_SHIFT) - 1 == 2) {
-        switch (data_0210585c.level) {
+        switch (SAVE_SPLIT_U16(0x9f0, spiritStates[2].level)) {
         case 0:
             bonus = 5;
             break;

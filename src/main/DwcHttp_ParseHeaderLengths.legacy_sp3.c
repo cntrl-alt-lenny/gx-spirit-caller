@@ -1,3 +1,4 @@
+#include "game/buddy_service.h"
 #include <runtime/string_compare.h>
 #include "game/network_text.h"
 
@@ -5,7 +6,6 @@
 #include <runtime/stdio.h>
 
 extern char gDwcHttpContentLengthHeader[];
-extern int Runtime_GetStringLength(const char *s);
 
 #include "game/dwc_http.h"
 

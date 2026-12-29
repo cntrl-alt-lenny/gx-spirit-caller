@@ -8,6 +8,9 @@
 #ifndef GAME_OV007_CORE_H_
 #define GAME_OV007_CORE_H_
 
+#include "../game/texture_vram.h"
+#include "../game/text.h"
+#include "../game/object_model.h"
 #include "game/card_files.h"
 #include "card_monster.h"
 #include "scene2d.h"
@@ -119,13 +122,11 @@ extern CardMonster *Ov007_FindMonster(EffectView *view, int card);
 extern char *Card_GetName(int id);           /* its name */
 
 /* The 3D engine of main; what the parameters mean is not known. */
-extern void Object3d_Init(int count);          /* room for so many models */
+/* Object3d_Init  room for so many models */
 extern void Object3d_Finish(void);                /* frees it */
-extern void Object3d_Update(void);                /* the animations of the models */
-extern void Object3d_Draw(void);                /* draws the models */
-extern int TextureVram_Init(u16 textureBanks, u16 paletteBanks, u32 compressedEnd,
-        u32 compressedStart, u32 paletteStart);
+/* Object3d_Update  the animations of the models */
+/* Object3d_Draw  draws the models */
 extern int gManualSort, gDepthBufferW;        /* the two bits for the end of a 3D frame */
-extern void Text_LoadFontsTo(int mask, char *dst, int unused);   /* a font for that memory */
+/* Text_LoadFontsTo  a font for that memory */
 
 #endif /* GAME_OV007_CORE_H_ */

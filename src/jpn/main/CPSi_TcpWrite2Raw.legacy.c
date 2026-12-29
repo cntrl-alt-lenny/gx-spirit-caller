@@ -1,11 +1,11 @@
 /* Sends two blocks over a TCP connection and sends again what the peer does not acknowledge. Stops
  * when the connection or the link goes, or after 159 ticks (OS_GetTick() >> 16) without progress.
  * Returns the bytes acknowledged. */
+#include "../game/network_packets.h"
 #include <nitro/os_time.h>
 
 #include "../game/cps.h"
 
-extern int tcp_write_do2(u8 *first, u32 firstSize, u8 *second, int secondSize, CpsSocket *socket, int single);
 extern void Cps_YieldOrSleep(void);
 extern int (*gCpsLinkIsOnFunc)(void); /* is the link up */
 

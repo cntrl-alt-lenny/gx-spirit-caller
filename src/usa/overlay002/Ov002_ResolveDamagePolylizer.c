@@ -1,4 +1,7 @@
 #include "../game/ov002_duel.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_piles.h"
 
 struct Obj {
     u16 pad;
@@ -14,10 +17,6 @@ struct Obj {
     u16 :1;
 };
 
-extern void Ov002_DisableSlotCopyAndShowNegation(int player, int area, int copy);
-extern int Ov002_DrawCards(int player, int count);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
 int Ov002_ResolveDamagePolylizer(struct Obj *self, struct Obj *other) {
     int n;
     Ov002CardWord *w;

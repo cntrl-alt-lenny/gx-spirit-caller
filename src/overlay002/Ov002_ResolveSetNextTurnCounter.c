@@ -1,8 +1,8 @@
 #include "game/ov002_duel.h"
+#include "game/ov002_queue.h"
 
 struct Input { u16 card; u16 player:1; u16 row:5; u16 rest:10; u16 pad:6; u16 number:9; u16 rest4:1; };
 
-extern void Ov002_QueueSetSlotCounter(int player, int slot, int value);
 int Ov002_ResolveSetNextTurnCounter(struct Input *self) {
  int player=self->player;
  int row=self->row;

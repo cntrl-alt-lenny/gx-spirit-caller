@@ -1,3 +1,4 @@
+#include "../game/buddy_profiles.h"
 #include "../game/buddy_service.h"
 
 extern char gGpiDisconnectedError[];
@@ -7,16 +8,9 @@ int Gp_DiscardBuddyRequest(GpConnection **connection, int profileId) {
     GpConnection *c;
     GpProfile *profile;
 
-    if (connection == 0) {
-        goto ret2_early;
+    if (connection == 0 || (c = *connection) == 0) {
+        return GP_INVALID_CALL;
     }
-    c = *connection;
-    if (c != 0) {
-        goto main_path;
-    }
-ret2_early:
-    return GP_INVALID_CALL;
-main_path:
     if (c->isIdle != 0) {
         return GP_NO_ERROR;
     }

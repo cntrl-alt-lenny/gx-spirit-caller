@@ -1,3 +1,4 @@
+#include "game/cell_animation.h"
 #include "game/library_objects.h"
 
 /* The end of the cells of a cell bank, where their OBJ data starts. */

@@ -1,6 +1,5 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_IsZoneFreeIncludingBattle(int player, int slot);
+#include "../game/ov002_choose_targets.h"
 
 /* Only the most recent choice is excluded. */
 int Ov002_FitsFreeZoneExceptLast(Ov002Effect *effect, int player, int slot) {

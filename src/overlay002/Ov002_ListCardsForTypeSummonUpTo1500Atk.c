@@ -1,10 +1,9 @@
 #include "game/ov002_effect_steps.h"
+#include "game/card_text.h"
+#include "game/ov002_summon_rules.h"
 
-extern int Card_IsMonster(int id);
 extern int Card_GetAttackOrUnknown(int id);
 extern unsigned int Card_GetType(int id);
-extern int Ov002_CanSpecialSummonCard(int player, int cardId);
-extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
 
 void Ov002_ListCardsForTypeSummonUpTo1500Atk(int player, int effectId, int unusedFilter) {
     unsigned int i = 0;

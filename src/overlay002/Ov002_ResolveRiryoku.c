@@ -1,8 +1,5 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_GetSlotAttack(int player, int slot);
-extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource,
-        u16 kindAndParameter, u16 value);
+#include "game/ov002_effects.h"
 
 /* Both targets get an effect holding half the first one's attack, in tens. It sets the first one's
  * attack to that; bit 0 of the value marks the second, which adds it instead. */

@@ -1,6 +1,5 @@
+#include "game/cell_animation.h"
 #include "game/scene2d.h"
-
-extern void NNS_G2dInitAnimCallBackFunctor(G2dAnimCallback *callback);
 
 void NNS_G2dInitAnimCtrl(AnimationControl *self) {
     NNS_G2dInitAnimCallBackFunctor(&self->callback);

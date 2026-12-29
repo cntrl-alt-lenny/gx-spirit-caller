@@ -1,8 +1,7 @@
 #include "game/ov002_chain.h"
-
-extern int Ov002_RemoveSlotAndKeepEffects(Ov002Effect *effect, int player, int slot, int flags);
-extern int Ov002_GetSlotController(int player, int slot, int keptOnly);
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
+#include "game/ov002_leave_field.h"
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_slot_stats.h"
 
 int Ov002_ResolveRemoveSelfKeepingEffects(Ov002Effect *effect) {
     if (effect->category == 1) {

@@ -1,6 +1,5 @@
+#include "game/shop_stock.h"
 #include "game/scene2d.h"
-
-extern int Store_GetClerk(void);
 
 /* As in ov013_core.h. */
 enum { CLERK_NONE, CLERK_TOME, CLERK_SEIKO, CLERK_SEIKO_LATE };

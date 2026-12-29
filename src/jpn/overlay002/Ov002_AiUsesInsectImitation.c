@@ -1,8 +1,6 @@
 #include "../game/ov002_ai.h"
-
-extern int Ov002_EffectFitsSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_GetSlotLevel(int player, int slot);
-extern int Ov002_CountListableCards(int player, int card, int filter);
+#include "../game/ov002_list_actions.h"
+#include "../game/ov002_slot_stats.h"
 
 int Ov002_AiUsesInsectImitation(Ov002Effect *effect) {
     int i;

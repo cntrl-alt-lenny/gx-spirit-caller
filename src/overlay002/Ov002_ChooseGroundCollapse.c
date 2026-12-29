@@ -1,12 +1,7 @@
 #include "game/ov002_effect_steps.h"
-
-extern void Ov002_FormatDialogNumber(char *destination, const char *format, int value);
-extern void Ov002_ShowPrompt(int player, int text);
-extern int Ov002_FitsFreeZoneExceptLast(Ov002Effect *effect, int player, int slot);
-extern void Ov002_StartKind10SlotSelection(int player, int selectionCard, Ov002SlotTest filter);
-extern int Ov002_IsTargetPicked(void);
-extern void Ov002_QueueShowTargetZone(int player, int area);
-extern void Ov002_AppendEffectChoice(Ov002Effect *effect, u16 value);
+#include "game/ov002_choose_targets.h"
+#include "game/ov002_dialog_text.h"
+#include "game/ov002_display_commands.h"
 
 /* Two rounds of picking a free monster zone; each is shown and kept in the effect's choices. */
 int Ov002_ChooseGroundCollapse(Ov002Effect *effect) {

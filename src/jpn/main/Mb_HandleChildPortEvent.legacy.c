@@ -1,23 +1,18 @@
-typedef struct {
-    unsigned char pad[0x51c];
-    void (*fn)(int event, unsigned short *arg);
-} Vt;
+#include "../game/download_play.h"
 
-extern Vt *gMbCommWork;
-
-void Mb_HandleChildPortEvent(unsigned short *p) {
-    if (p[1] != 0) {
+void Mb_HandleChildPortEvent(WmEvent *event) {
+    if (event->head.error != WM_ERRCODE_SUCCESS) {
         return;
     }
-    switch (p[2]) {
-    case 7:
-    case 9:
+    switch (event->head.state) {
+    case WM_STATECODE_CONNECTED:
+    case WM_STATECODE_DISCONNECTED:
         break;
-    case 0x15:
-        gMbCommWork->fn(9, p);
+    case WM_STATECODE_PORT_RECV:
+        gMbCommWork->eventCallback(MB_EVENT_CHILD_RECEIVED, event);
         break;
-    case 0x19:
-    case 0x1a:
+    case WM_STATECODE_PORT_INIT:
+    case WM_STATECODE_DISCONNECTED_FROM_MYSELF:
         break;
     default:
         break;

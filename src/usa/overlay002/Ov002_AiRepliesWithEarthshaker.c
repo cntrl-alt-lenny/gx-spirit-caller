@@ -1,6 +1,5 @@
 #include "../game/ov002_ai.h"
-
-extern unsigned int Card_GetAttribute(int id);
+#include "../game/card_data.h"
 
 int Ov002_AiRepliesWithEarthshaker(Ov002Effect *effect) {
     int i;

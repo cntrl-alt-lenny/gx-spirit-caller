@@ -1,5 +1,5 @@
-extern int mbtowc(unsigned short *dst, const char *src, unsigned int length);
-extern int Runtime_GetStringLength(const char *s);
+#include "../game/buddy_service.h"
+#include "../game/runtime_string.h"
 
 unsigned int mbstowcs(unsigned short *dst, const char *src, unsigned int size) {
     unsigned int used;

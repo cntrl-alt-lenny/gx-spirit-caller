@@ -1,5 +1,5 @@
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_FindFreeMonsterZoneUncapped(int player);
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_slot_stats.h"
 
 int Ov002_FindFreeMonsterZone(int player) {
     if (Ov002_CountFreeMonsterZones(player) == 0) {

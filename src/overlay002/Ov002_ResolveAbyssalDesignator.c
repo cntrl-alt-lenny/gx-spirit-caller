@@ -1,13 +1,10 @@
 #include "game/ov002_choice_ids.h"
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_FindInHand(int player, u32 copy);
-extern void Ov002_SendHandCardToGrave(int player, void *card, int opposing);
-extern void Ov002_QueueRemoveFromPlayOrSendToGrave(int player, int copy, int opposingEffect);
-extern void Ov002_QueueSetHandOpen(int player, int open);
-extern void Ov002_QueueDeckShuffle(int player);
-extern void Ov002_RequestShowOtherDeck(int player);
-extern void Ov002_RequestCardListChoice(int player, int effectId, int value);
+#include "game/ov002_card_search.h"
+#include "game/ov002_piles.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_queue_moves.h"
+#include "game/ov002_request.h"
 
 /* The other player sends one card that fits the declaration to the Graveyard. If there is none,
  * that player's hand and Deck are shown. A card that cannot go to the Graveyard is removed from

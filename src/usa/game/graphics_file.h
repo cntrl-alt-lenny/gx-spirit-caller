@@ -62,4 +62,14 @@ extern int GraphicsLoad_LoadSprites(GraphicsLoadRequest *load, SpriteBlock *spri
 extern int Layer_GetSpriteMapping(int layer);
 extern int Layer_GetSpriteLayer(int engine);
 
+extern char *GraphicsFile_GetBackgroundTiles(GraphicsFile *file);
+extern unsigned short *GraphicsFile_GetPalette(GraphicsFile *file);
+extern int GraphicsFile_GetPaletteSize(GraphicsFile *file);
+extern char *GraphicsFile_GetSpriteTiles(GraphicsFile *file);
+extern void GraphicsLoad_CopyMap(const void *src, int layer, unsigned int target,
+    unsigned int size);
+extern int GraphicsLoad_GetMapBlockOffset(GraphicsLoadRequest *load, int x, int y);
+extern void GraphicsLoad_WriteMap(GraphicsLoadRequest *load, BackgroundBlock *block);
+extern int Texture_Load(GraphicsFile *file, int texture, int palette);
+
 #endif /* GAME_GRAPHICS_FILE_H_ */

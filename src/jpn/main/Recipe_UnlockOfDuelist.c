@@ -1,7 +1,5 @@
-extern int Duelist_GetPerson(int duelist);
-extern unsigned int Recipe_GetNumberOfPerson(int person);
-extern int Recipe_IsAvailable(int group, int index);
-extern void Recipe_SetAvailable(int group, int index, int available);
+#include "../game/deck.h"
+#include "../game/system_calls.h"
 
 int Recipe_UnlockOfDuelist(int duelist) {
     int index;

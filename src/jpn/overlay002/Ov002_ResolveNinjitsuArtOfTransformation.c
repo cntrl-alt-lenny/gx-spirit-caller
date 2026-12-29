@@ -1,6 +1,5 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_ResolveSummonNamedListChoice(Ov002Effect *effect, Ov002Effect *previous);
+#include "../game/ov002_resolve_summon.h"
 
 /* After a summon the common steps return 1 and leave the monster's zone in targetIndex. Then the
  * monster gets a link to this card: kind 7 with parameter 1. */

@@ -33,7 +33,7 @@ int Ov006_MoveCards(CardStore *store, int to, int from, int card, int amount) {
         entries = store->relatedCards;
         break;
     default:
-        goto add;
+        goto addCopies;
     }
 
     count = store->counts[from];
@@ -67,7 +67,7 @@ int Ov006_MoveCards(CardStore *store, int to, int from, int card, int amount) {
         }
     }
 
-add:
+addCopies:
     switch (to) {
     case LIST_TRUNK:
         entries = store->trunk;
@@ -122,13 +122,13 @@ add:
         store->amounts[to] += amount;
     } else {
         CardEntry *entry = &entries[index];
-        int old = entry->amount;
+        int oldAmount = entry->amount;
 
-        if (old + amount >= MAX_AMOUNT) {
-            store->amounts[to] += MAX_AMOUNT - old;
+        if (oldAmount + amount >= MAX_AMOUNT) {
+            store->amounts[to] += MAX_AMOUNT - oldAmount;
             entry->amount = MAX_AMOUNT;
         } else {
-            entry->amount = old + amount;
+            entry->amount = oldAmount + amount;
             store->amounts[to] += amount;
         }
     }

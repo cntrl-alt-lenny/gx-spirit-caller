@@ -1,6 +1,9 @@
 #include "game/deck_cards.h"
 #include "game/ov002_list.h"
 #include "game/ov002_prompt.h"
+#include "game/ov002_command.h"
+#include "game/ov002_piles.h"
+#include "game/ov002_queue.h"
 
 /* Setup also uses the word immediately after the two player types. */
 typedef struct {
@@ -9,14 +12,6 @@ typedef struct {
 #define SETUP (*(DuelSetup *)&DUEL_INFO)
 enum { SCREEN_LIFE_POINTS = 13, SCREEN_REFRESH_PILE = 20 };
 extern DeckCards gOv002_DuelInfo_StartingDecks[], gOv002_DuelInfo_Player1StartingDeck[];
-
-extern void Ov002_ResetDuelState(void);
-extern void Ov002_InitPlayerDecks(int player, DeckCards *lists);
-extern void Ov002_ShuffleDeck(int player);
-
-extern void Ov002_QueueStoredCommands(int allCommands);
-extern void Ov002_QueueCommand(unsigned short command, unsigned short a, unsigned short b,
-        unsigned short c);
 
 /* Shuffle the starting player's deck first. Stored commands can replace the opening draws. */
 int Ov002_InitDuel(void) {

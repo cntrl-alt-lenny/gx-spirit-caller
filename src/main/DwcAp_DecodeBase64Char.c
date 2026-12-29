@@ -1,3 +1,5 @@
+#include "game/dwc_ap.h"
+
 int DwcAp_DecodeBase64Char(unsigned int c) {
     if (c >= 0x41 && c <= 0x5a) return c - 0x41;
     if (c >= 0x61 && c <= 0x7a) return (int)(c - 0x61) + 0x1a;

@@ -8,35 +8,15 @@
 #include "../game/ov002_status.h"
 #include "../game/ov002_turn.h"
 
+extern Ov002Animation gOv002_DuelEffects;
+
 #define PLANES_AND_BACKDROP 0x3f
 
-extern Ov002Animation gOv002_DuelEffects;
 extern Ov002SmallCardCache gOv002_SmallCardCache;
 extern Ov002BoardView gOv002_BoardView;
 extern Ov002PhaseBar gOv002_PhaseBar;
 extern Ov002Dialog gOv002_Dialog;
-extern void Ov002_InitCardTextView(Ov002CardText *view);
-extern void Ov002_InitDuelEffects(Ov002Animation *effects);
-extern void Ov002_InitSpriteEffects(Ov002SpriteEffects *effects);
-extern void Ov002_InitDuelStatus(Ov002DuelStatus *status);
-extern int Ov002_LoadSmallCardBack(Ov002SmallCardCache *cache, const void *unused1, int unused2,
-        int unused3);
-extern void Ov002_InitDuelBanners(Ov002Banner *banner);
-extern void Ov002_InitBoardView(Ov002BoardMarkers *board);
-extern void Ov002_InitPhaseBar(Ov002PhaseBar *bar);
-extern void Ov002_InitCardInfoGraphics(void *unused0);
-extern void Ov002_InitActionMenu(Ov002ButtonPanel *self);
-extern void Ov002_InitDialogGraphics(Ov002Dialog *dialog);
-extern void Ov002_SetCardTextView(int showText);
 extern int Puzzle_GetFile(int puzzle);
-extern int Ov002_InitPuzzleDuel(char *script);
-extern void *File_Load(const char *path, int alignment, int group);
-extern void Memory_FreeBlock(void *block);
-extern int Ov002_InitKind1Duel(void);
-extern int Ov002_InitDuel(void);
-extern void Ov002_LoadDuelField(void *board);
-extern void Ov002_StartDuelBannerMode(Ov002Banner *banner, unsigned int mode, int index);
-extern int Ov002_ChooseDuelMusic(void);
 
 /* Sets up everything the duel shows, then the duel itself: a puzzle, an extra game of a match
  * (duelType 2) or an ordinary one. DUEL_INFO is a copy of gSharedState from random on, players and

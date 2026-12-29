@@ -1,6 +1,5 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
+#include "../game/ov002_activation_summon.h"
 
 /* Needs a free zone. With an empty Deck, and always for card 0x1741, the card list must also offer
  * something. */

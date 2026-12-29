@@ -1,4 +1,5 @@
 /* Keep the pool header initialised here. The code needs two references to its address. */
+#include "game/script_views.h"
 #include <nitro/mi.h>
 
 #include "game/script_objects.h"
@@ -8,10 +9,6 @@ typedef struct {
     int count;
 } Pool;
 
-extern void *Memory_AllocForGroup(int size, int alignment, int group);
-extern void Memory_FreeBlock(void *block);
-extern int Script_ResetDisplayEffects(void);
-extern int Script_ResetEffect(ScriptEffect *o);
 Pool gScriptEffectPool = { 0 };
 
 int Script_InitEffectPool(int count) {

@@ -1,10 +1,9 @@
 #include "game/ov002_field.h"
 #include "game/ov002_effect.h"
 #include "game/ov002_extra_cards.h"
+#include "game/ov002_field_counts.h"
 
-extern int Ov002_GetSpellImmunityMask(int player, int slot);
 extern int Card_IsInNeosGroup(int card);
-extern int Ov002_CountActiveCardsExceptSides(int cardId, int player, int immunity);
 
 int Ov002_CanActivateNeosFusionReturn(Ov002Effect *effect) {
     int slot = effect->slot;

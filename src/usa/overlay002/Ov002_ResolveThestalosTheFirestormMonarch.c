@@ -1,10 +1,10 @@
 #include "../game/ov002_chain.h"
+#include "../game/card_text.h"
+#include "../game/ov002_costs.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_request.h"
 
 extern unsigned int Card_GetLevel(int id);
-extern int Card_IsMonster(int id);
-extern int Ov002_GoesToGrave(int copy);
-extern int Ov002_DealEffectDamage(Ov002Effect *effect, int side, int amount);
-extern void Ov002_RequestRandomDiscard(int player, int opposingEffect, int count);
 
 int Ov002_ResolveThestalosTheFirestormMonarch(Ov002Effect *card) {
     switch (EFFECTS.resolveResult) {

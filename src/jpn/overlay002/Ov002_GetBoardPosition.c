@@ -1,3 +1,5 @@
+#include "../game/ov002_duel_info.h"
+#include "../game/save.h"
 struct Ov002PileView;
 #include "../game/ov002_board.h"
 #include "../game/ov002_field.h"
@@ -5,14 +7,6 @@ struct Ov002PileView;
 #include "../game/ov002_duel_tables.h"
 
 typedef Ov002PilePoint Point;
-typedef struct {
-    int pad;
-    unsigned int low : 3;
-    unsigned int offset : 2;
-    unsigned int rest : 27;
-} Flags;
-extern Flags gSave;
-extern int gOv002_DuelInfo[];
 extern const int gOv002_FieldRowStartX[];
 extern const int gOv002_SlotBaseY[];
 extern void Ov002_GetPileBasePosition(Ov002PilePoint *out, int player, int area);
@@ -21,7 +15,7 @@ extern void Ov002_GetHandCardPosition(Point *out, Ov002HandView *hand, int index
 
 void Ov002_GetBoardPosition(Point *out, Ov002BoardEntries *board, int player, int area, int index) {
     Point point;
-    int other = gOv002_DuelInfo[1] ^ 1;
+    int other = gOv002_DuelInfo.localPlayer ^ 1;
     int isOpponent = player == other;
     int twiceOpponent = isOpponent * 2;
     int direction = 1 - twiceOpponent;
@@ -56,7 +50,7 @@ void Ov002_GetBoardPosition(Point *out, Ov002BoardEntries *board, int player, in
         point.x = 140;
         point.y = 104;
     }
-    flags = gSave.offset;
+    flags = gSave.duelLayout;
     if (flags & 1) {
         point.x -= 24;
     }

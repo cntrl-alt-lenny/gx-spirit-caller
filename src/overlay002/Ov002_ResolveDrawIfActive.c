@@ -1,6 +1,5 @@
 #include "game/ov002_chain.h"
-
-extern int Ov002_ResolveDrawCards(Ov002Effect *effect, Ov002Effect *unusedPrevious);
+#include "game/ov002_resolve_moves.h"
 
 int Ov002_ResolveDrawIfActive(Ov002Effect *effect, Ov002Effect *previous) {
     Ov002CardWord *card = &DUEL.players[effect->player & 1].slots[effect->slot].card;

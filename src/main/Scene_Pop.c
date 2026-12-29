@@ -3,7 +3,7 @@
 /* Restores the result and choice saved by the last Scene_Push and returns the mode saved with them,
  * or -1 if none is saved. */
 int Scene_Pop(void) {
-    SceneStack *stack = &gSave_SceneStack;
+    SceneStack *stack = &gSave.sceneStack;
     int depth = stack->depth;
     SavedScene *scene;
 

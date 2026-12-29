@@ -1,36 +1,23 @@
 #include "game/ov002_chain.h"
 #include "game/ov002_turn.h"
 #include "game/ov002_battle.h"
+#include "game/card_text.h"
+#include "game/ov002_duel_link.h"
+#include "game/ov002_events.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_recheck.h"
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_slot_stats.h"
 
 extern Ov002Slot gOv002_SavedBattleSlots[], gOv002_SavedTargetSlot;
 extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetIcon(int id);
-extern int Card_IsMonster(int id);
 extern int Card_TracksSpellActivation(int x);
-extern int Ov002_DecideDuelWinner(void);
-extern void Ov002_SendLinkMessage(int message, int header, void *payload, int bytes);
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_GetBattleCardIdBeforeAliases(Ov002Slot *);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effectKey,
         int kindAndParameter,
         unsigned short value);
-extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern int Ov002_IsRemoteEffect(Ov002Effect *self);
-extern void Ov002_QueuePackedEffect(int queue, u32 trigger, int copy, u32 value);
-extern int Ov002_ShouldShowChainActivation(Ov002Effect *link);
-extern int Ov002_CanReplyToChainLink(Ov002Effect *link);
-extern int Ov002_RunChainReply(Ov002Effect *link, int side);
-extern int Ov002_CheckPackedEffectActivation(u32 packed, u16 value, int extra);
-extern void Ov002_SendLinkEvents(int askForReply);
-extern int Ov002_RecheckBattlePositions(void);
-extern int Ov002_RecheckFieldEffects(void);
-extern int Ov002_StartEffect(void *effect, int previous);
-extern int Ov002_HasStartEffectHandler(Ov002Effect *effect);
-extern int Ov002_HasChooseEffectHandler(Ov002Effect *effect);
-extern int Ov002_RunEffectChoice(Ov002Effect *effect, Ov002Effect *previous);
-extern int Ov002_ShouldHighlightChainCard(Ov002Effect *effect);
+extern int Ov002_CheckPackedEffectActivation(u32 packed, u16 copy, int value);
+extern int Ov002_StartEffect(void *effect, Ov002Effect *previous);
 extern void Ov002_CopyDuelBytes(void *destination, const void *source, int size);
 
 /* Start and Choose each wait on zero, succeed on a positive result and fail on a negative. */
@@ -145,7 +132,7 @@ int Ov002_BuildChain(void) {
         EFFECTS.handlerState = 0;
     case 3:
         if (!Ov002_IsRemoteEffect(link)) {
-            result = Ov002_StartEffect(link, (int)previous);
+            result = Ov002_StartEffect(link, previous);
             if (result) {
                 link->startOK = (u16)(result > 0);
                 LINK_BUFFER.flags |= 0x2000;

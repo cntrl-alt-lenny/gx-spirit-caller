@@ -6,10 +6,8 @@
 extern s8 gOv002_ResultBannerSuffix1[], gOv002_ResultBannerSuffix2[],
         gOv002_PuzzleResultPathFormat[],
         gOv002_ResultDrawSuffix[], gOv002_MatchResultPathFormat[];
-extern void *File_Load(const char *path, int alignment, int group);
 struct GraphicsFile;
 extern char *GraphicsFile_GetSpriteTiles(struct GraphicsFile *file);
-extern void Memory_Free(void *block);
 
 void Ov002_LoadResultBanner(Ov002StatusPanel *self, int result, int unused2) {
     s8 name[32];

@@ -10,8 +10,6 @@ typedef struct {
     unsigned char b[6];
 } Packet;
 
-extern void WMi_SetCallbackTable(int index, int callback);
-
 int WM_StartScan(WmCallback callback, WmScanParameter *msg) {
     Packet pkt;
     int rc;

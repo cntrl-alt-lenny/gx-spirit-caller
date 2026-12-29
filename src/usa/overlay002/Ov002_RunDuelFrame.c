@@ -1,4 +1,11 @@
 #include "../game/ov002_oam.h"
+#include "../game/ov002_animation.h"
+#include "../game/ov002_buttons.h"
+#include "../game/ov002_card_info.h"
+#include "../game/ov002_dialog.h"
+#include "../game/ov002_turn.h"
+#include "../game/script_player.h"
+
 struct Ov002SpriteEffects;
 struct Ov002Animation;
 struct Ov002StatusPanel;
@@ -23,31 +30,9 @@ extern Ov002BoardView gOv002_BoardView;
 extern struct Ov002CardInfo gOv002_CardInfo;
 extern struct Ov002Animation gOv002_DuelEffects;
 extern int gDepthBufferW, gManualSort;
-extern void Ov002_UpdateDuelTimers(void);
 extern void Keys_Update(void), Touch_Update(void);
-extern void Ov002_AgeSmallCardPictures(struct Ov002SmallCardCache *cache);
-extern void Ov002_UpdateDuelBanner(Ov002Banner *banner);
-extern void Ov002_UpdateDialog(struct Ov002Dialog *dialog);
-extern void Ov002_UpdatePhaseBar(struct Ov002PhaseBar *bar);
-extern void Ov002_UpdateBoard(Ov002BoardView *board);
-extern void Ov002_UpdateActionMenu(Ov002ActionMenu *menu);
 extern void Ov002_UpdateCardInfoStub(struct Ov002CardInfo *unused0);
-extern void Ov002_UpdateDuelStatus(struct Ov002StatusPanel *self);
-extern void Ov002_UpdateCardText(Ov002CardText *view);
-extern void Ov002_UpdateDuelEffects(struct Ov002Animation *self);
-extern void Ov002_UpdateSpriteEffects(Ov002SpriteEffect *slot);
-extern int ScriptPlayer_Update(void), ScriptPlayer_Draw(void);
 extern void Object3d_Update(void), Object3d_Draw(void);
-extern int Ov002_RunDuelStep(void);
-extern void Ov002_DrawBoardTimersAndWaitIcon(Ov002BoardMarkers *board);
-extern void Ov002_DrawDuelBanner(Ov002Banner *banner);
-extern void Ov002_DrawDialog(struct Ov002Dialog *dialog);
-extern void Ov002_DrawActionMenu(Ov002ButtonPanel *menu);
-extern void Ov002_DrawBoard(void *board);
-extern void Ov002_DrawPhaseBar(struct Ov002PhaseBar *bar);
-extern void Ov002_DrawCardInfo(struct Ov002CardInfo *info);
-extern void Ov002_DrawDuelStatus(struct Ov002StatusPanel *self);
-extern void Ov002_DrawCardText(Ov002CardText *view);
 extern void Ov002_DrawDuelEffectsStub(struct Ov002Animation *unused0);
 extern void Ov002_DrawSpriteEffectsStub(struct Ov002SpriteEffects *unused0);
 extern int Sound_GetCurrentMusic(void);

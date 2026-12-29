@@ -2,7 +2,7 @@
 #include "game/script_commands.h"
 
 extern int gEffectE1109Mesh13Stop;
-extern unsigned char gEffectE1109SplitFlags[];
+#include "game/script_fragments.h"
 
 u32 gEffectE1109Mesh13Commands[] = {
     SC_CALL(gEffectE1109SplitFlags),

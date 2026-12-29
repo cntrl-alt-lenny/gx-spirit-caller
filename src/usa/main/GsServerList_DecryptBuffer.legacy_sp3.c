@@ -1,4 +1,4 @@
-extern unsigned char GsCipher_DecryptByte(unsigned char *s, unsigned char input);
+#include "../game/gs_encoding.h"
 
 void GsServerList_DecryptBuffer(void *obj, unsigned char *buf, int count) {
     int i;

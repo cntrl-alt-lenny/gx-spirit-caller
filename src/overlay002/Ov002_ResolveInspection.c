@@ -1,10 +1,6 @@
 #include "game/ov002_effect_steps.h"
-
-extern unsigned int Ov002_Random(unsigned int upperBound);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern void Ov002_QueueShowTargetCopy(int player, int area, int copy);
-extern void Ov002_QueueSendCardId(int player, int cardId);
-extern void Ov002_QueueShowHandCard(int player, int copy);
+#include "game/ov002_display_commands.h"
+#include "game/ov002_queue.h"
 
 /* Shows one card of the other player's hand, picked at random. */
 int Ov002_ResolveInspection(Ov002Effect *effect) {

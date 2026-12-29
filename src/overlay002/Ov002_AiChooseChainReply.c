@@ -1,9 +1,8 @@
 #include "game/ov002_ai.h"
+#include "game/card_text.h"
+#include "game/ov002_ai_event.h"
 
 extern const Ov002AiRule gOv002_AiChainReplyRules[93];
-extern int Ov002_AiTryReplyCard(int side, const Ov002AiRule *rule, Ov002Effect *previous);
-extern int Card_IsMonster(int id);
-extern int Ov002_AiChooseEventReply(int player, Ov002Effect *previous);
 
 int Ov002_AiChooseChainReply(int player, Ov002Effect *link) {
     unsigned int i;

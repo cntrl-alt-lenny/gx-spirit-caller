@@ -1,8 +1,7 @@
 #include "game/ov002_effect_choices.h"
+#include "game/ov002_summon_rules.h"
 
 extern int Card_IsRitualMonster(int id);
-/* Can the player Special Summon this card from the grave? */
-extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
 
 /* List the Ritual Monsters in the player's own grave that can be summoned. */
 void Ov002_ListCardsForFulfillmentOfTheContract(int player, int unusedCard, int unusedFilter) {

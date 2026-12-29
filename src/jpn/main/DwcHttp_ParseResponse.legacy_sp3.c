@@ -1,4 +1,7 @@
+#include "../game/buddy_service.h"
 #include "../game/network_text.h"
+
+/* Runtime_GetStringLength  the length of a text */
 
 #include <nitro/mi.h>
 #include <runtime/string_compare.h>
@@ -9,7 +12,6 @@ extern char gDwcHttpResultKey[]; /* "httpresult" */
 extern char gHttpHeaderSeparator[]; /* ": " */
 extern char gHttpKeyValueSeparator[]; /* "=" */
 extern char gHttpFormFieldSeparator[]; /* "&" */
-extern int Runtime_GetStringLength(const char *s); /* the length of a text */
 
 /* strstr for plain text. */
 #define FIND(s, n) ((char *)strstr((u8 *)(s), (const u8 *)(n)))

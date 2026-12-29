@@ -1,4 +1,4 @@
-extern int gSndLockedCaptureMask, gSndAlarmUseMask, gSndLockedChannels;
+#include "../game/sound_resources.h"
 
 void NNSi_SndInitResourceMgr(void) {
     gSndLockedChannels = 0;

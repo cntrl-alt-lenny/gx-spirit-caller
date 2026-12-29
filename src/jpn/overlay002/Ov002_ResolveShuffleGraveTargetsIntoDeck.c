@@ -1,9 +1,9 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_resolve_moves.h"
 
-extern u32 Ov002_FindCard(u32 copy);
-extern int Ov002_QueueMoveCopyGraveToDeck(int player, int copy, int flag);
 extern int Card_IsFusion(int id);
-extern void Ov002_QueueDeckShuffle(int player);
 
 /* Tries to return the targets from the Graveyards to the decks, last first. Then shuffles the deck
  * of each player for whom a card other than a Fusion was tried, even if it did not move.

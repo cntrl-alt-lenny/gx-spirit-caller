@@ -1,10 +1,9 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_request.h"
+#include "../game/ov002_resolve_summon.h"
 
 extern unsigned int Card_GetType(int id);
-extern void Ov002_QueueEquipLink(int player, int packedSource, int packedTarget);
-extern void Ov002_QueueSetSlotCounter(int player, int slot, int value);
-extern int Ov002_CanChangeControl(int player, int slot, int cardId);
-extern void Ov002_RequestChangeControl(int player, int slot);
 
 /* The original copy must still occupy the source slot. Recheck the target before linking it. */
 int Ov002_ResolveEquipTarget(Ov002Effect *effect, Ov002Effect *unusedContext) {

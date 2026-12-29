@@ -1,18 +1,13 @@
 #include "../game/ov002_chain.h"
 #include "game/ov002_choice_ids.h"
-
-extern int gOv002_PlayerTypes[];
-extern void Ov002_ShowPrompt(int player, int text);
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_CanSpecialSummon(int player);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern int Ov002_GetUnusedDarkScorpionAction(int player, int area, int index);
-extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
-extern int Ov002_IsTargetPicked(void);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp,
-        int sourceAndFlags);
-extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_battle.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_field_selection.h"
+#include "../game/ov002_prompt.h"
+#include "../game/ov002_summon.h"
+#include "../game/ov002_summon_rules.h"
 
 int Ov002_ResolveSummonDistinctDarkScorpions(Ov002Effect *self) {
     u32 i;

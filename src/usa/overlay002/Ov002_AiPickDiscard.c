@@ -1,15 +1,11 @@
 #include "../game/ov002_ai.h"
 #include "game/ov002_ai_cards.h"
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_card_search.h"
 
 extern unsigned int Card_GetLevel(int id);
 extern int Card_GetDeckLimit(int id);
 extern int Card_IsSpecialSummonOnly(int card);
-extern unsigned int Ov002_Random(unsigned int upperBound);
-extern int Ov002_CountInGrave(int side, unsigned int id);
-extern int Ov002_FindInHandById(int player, int cardId);
-extern int Ov002_AiShouldKeepCard(int player, int priority, int id);
-extern int Ov002_AiPrefersDiscard(int id, int mode, int includeOptional);
-extern int Ov002_AiHasUsableBackRowCopy(int player, int targetId);
 
 int Ov002_AiPickDiscard(int player, Ov002AiFilter filter, int flag, int excludeFallback) {
     int index;

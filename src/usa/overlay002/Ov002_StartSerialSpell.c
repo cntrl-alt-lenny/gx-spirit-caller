@@ -1,9 +1,7 @@
 #include "game/ov002_effect_cards.h"
 #include "../game/ov002_chain.h"
-
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern void Ov002_DiscardHandCardAsCost(int player, int handIndex);
+#include "../game/ov002_costs.h"
+#include "../game/ov002_events.h"
 
 int Ov002_StartSerialSpell(Ov002Effect *effect, Ov002Effect *previous) {
     int side;

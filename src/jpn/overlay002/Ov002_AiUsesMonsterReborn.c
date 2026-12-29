@@ -1,13 +1,11 @@
 #include "../game/ov002_ai.h"
+#include "../game/card_data.h"
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_list_actions.h"
+#include "../game/ov002_prediction.h"
 
-extern Ov002CardWord *Ov002_GetChosenListCard(void);
-extern int Ov002_AiChooseOneListCard(int player, int effectId, int filter);
-extern void Ov002_AiGetHighestAttackAndDefense(int player, int *attack, int *defence,
-        int faceUpOnly);
 extern int Card_GetAttack(int id);
-extern int Card_GetFrame(int id);
 extern int Card_GetFlipKind(int id);
-extern int Ov002_AiIsGraveBenefitCard(int id);
 
 int Ov002_AiUsesMonsterReborn(Ov002Effect *effect) {
     Ov002CardWord *chosen;

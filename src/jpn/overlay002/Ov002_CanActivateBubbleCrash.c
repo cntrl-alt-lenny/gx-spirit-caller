@@ -1,6 +1,5 @@
 #include "../game/ov002_field.h"
-
-extern int Ov002_CountFieldCardsIncludingBattle(int player);
+#include "../game/ov002_field_counts.h"
 
 int Ov002_CanActivateBubbleCrash(void) {
     int player;

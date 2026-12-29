@@ -1,7 +1,6 @@
 #include "game/ov002_effect.h"
-
-extern int Ov002_StartOfferEffectAndApplyCost(Ov002Effect *effect, Ov002Effect *previous);
-extern void Ov002_QueueChangeCappedCounters(int player, int slot, int change);
+#include "game/ov002_queue.h"
+#include "game/ov002_start_effect.h"
 
 int Ov002_StartPitchBlackPowerStone(Ov002Effect *self, Ov002Effect *previous) {
     if (Ov002_StartOfferEffectAndApplyCost(self, previous) != 0) {

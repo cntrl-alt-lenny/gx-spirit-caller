@@ -1,52 +1,24 @@
-/* Ov008_UpdateInfoForPack: index into a 0x34-byte-stride table by
- * (hibyte+lobyte) of a status halfword, notify two subsystems with the
- * looked-up entry, then decide a flag from either a threshold gate
- * (Ov008_IsTouched + Touch_IsPressed) or a bitfield test, and forward
- * it to Ov008_UpdatePackInfo.
- */
+#include "../game/ov008_core.h"
 
-extern void Ov008_SetInfoPercent(int x);
-extern void Ov008_SetInfoPack(int p0, int p1);
-extern int Ov008_HasMorePackText(void);
-extern int Ov008_IsTouched(int a0, int a1, int a2, int a3);
-extern unsigned int Touch_IsPressed(void);
-extern void Ov008_UpdatePackInfo(int a0);
-
-typedef struct {
-    unsigned short f0;
-    char _pad2[2];
-    int f4;
-    char _pad_rest[0x34 - 8];
-} Ov008Entry;
-extern Ov008Entry data_ov008_021b2670[];
-
-typedef struct {
-    char _pad4[4];
-    unsigned short lo : 8;
-    unsigned short hi : 8;
-} Dc0Hdr;
-extern Dc0Hdr gOv008_PackList;
-
-typedef struct {
-    char _pad54[0x54];
-    unsigned short field54;
-} Bac;
-extern Bac gKeys;
-
+/* Shows the pack under the cursor on the upper screen; Y or the sign at the top right turns the
+ * page of its text. */
 void Ov008_UpdateInfoForPack(void) {
-    int flag = 0;
-    int idx = gOv008_PackList.lo + gOv008_PackList.hi;
-    Ov008Entry *entry = &data_ov008_021b2670[idx];
+    int nextPage = 0;
+    int row = gOv008_PackList.first + gOv008_PackList.column;
+    Pack *pack = &gOv008_Shop.packs[row];
 
-    Ov008_SetInfoPercent(entry->f4);
-    Ov008_SetInfoPack(entry->f0, 0);
-
+    Ov008_SetInfoPercent(pack->percent);
+    Ov008_SetInfoPack(pack->id, 0);
     if (Ov008_HasMorePackText() != 0) {
-        if (Ov008_IsTouched(0xe3, 0, 0x100, 0x14) != 0) {
-            if (Touch_IsPressed() != 0) flag = 1;
+        if (Ov008_IsTouched(TOUCH_NEXT_PAGE) != 0) {
+            if (Touch_IsPressed() != 0) {
+                nextPage = 1;
+            }
         } else {
-            if (gKeys.field54 & 0x800) flag = 1;
+            if (gKeys.pressed & KEY_Y) {
+                nextPage = 1;
+            }
         }
     }
-    Ov008_UpdatePackInfo(flag);
+    Ov008_UpdatePackInfo(nextPage);
 }

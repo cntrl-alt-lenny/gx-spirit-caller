@@ -1,9 +1,7 @@
+#include "../game/script_views.h"
 #include "../game/script_objects.h"
 
 struct ScriptObjectState;
-extern int ScriptObject_RunCommand(struct ScriptObjectState *object);
-extern int ScriptObject_ReadOperand(struct ScriptObjectState *object, int mode, int operand);
-extern int Script_ResetLights(ScriptLightSet *o);
 extern void VEC_Fx16Normalize(short *v, short *out);
 
 int Script_UpdateLights(ScriptLightSet *o) {

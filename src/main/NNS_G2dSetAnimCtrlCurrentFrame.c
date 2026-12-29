@@ -1,5 +1,5 @@
+#include "game/cell_animation.h"
 #include "game/scene2d.h"
-extern int SetAnimCtrlCurrentFrameImpl_(AnimationControl *p, unsigned int idx);
 
 int NNS_G2dSetAnimCtrlCurrentFrame(AnimationControl *controller, int frame) {
     int r = SetAnimCtrlCurrentFrameImpl_(controller, frame);

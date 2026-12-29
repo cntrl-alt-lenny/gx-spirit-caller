@@ -1,4 +1,5 @@
 #include "../game/ov002_duel.h"
+#include "../game/ov002_slot_stats.h"
 
 struct Self {
     char pad[0x14];
@@ -7,8 +8,6 @@ struct Self {
     unsigned int slot : 4;
     unsigned int rest : 18;
 };
-
-extern int Ov002_GetSlotAttack(int player, int slot);
 
 int Ov002_CanActivateKingTigerWanghu(struct Self *self) {
     int player = self->player;

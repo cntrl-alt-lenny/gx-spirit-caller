@@ -12,6 +12,13 @@
 #ifndef GAME_OV008_CORE_H_
 #define GAME_OV008_CORE_H_
 
+#include "game/system_calls.h"
+#include "game/shop_stock.h"
+#include "game/texture_vram.h"
+#include "game/object_model.h"
+#include "game/deck.h"
+#include "game/card_text.h"
+#include "game/card_stats.h"
 #include "game/card_files.h"
 #include "game/script_lists.h"
 #include "scene2d.h"
@@ -27,7 +34,7 @@
 typedef struct {
     u16 id;                         /* from 1; 0: this row is empty */
     u16 unk02;
-    int percent;                    /* of its cards that the player has */
+    int percent;                    /* of the cards in this pack ever obtained */
     u16 price;
     u16 state;                      /* PACK_... */
     u16 stock;                      /* 0x0c: copies */
@@ -404,15 +411,15 @@ extern char gOv008_PathCardTexture[], gOv008_CardPicturePathFormat[];           
 extern char gOv008_CompleteSign[], gOv008_CompleteSignJapanese[];       /* "!" and a star */
 
 /* Main: the saved packs and the cards. PACK is a Pack.id. */
-extern int Store_GetClerk(void);                 /* who is in the store now: 1 is Tome */
-extern u32 PackShop_GetPacksOnSale(void);                 /* PackShop.packsOnSale */
-extern int Pack_TakeNewMark(int pack);             /* brings SavedPack.state up to date */
-extern void Pack_DrawRarities(int pack);            /* draws lots for SavedPack.rarities */
-extern void PackShop_PlanDelivery(void);                /* plans a delivery */
-extern void PackShop_TakeDelivery(void);                /* and here it comes */
-extern void PackShop_SellSome(void);                /* other customers buy something */
-extern u16 SysWork_GetDay(void);                 /* the day */
-extern u32 SysWork_GetTime(void);                 /* the time of the day, up to 255 */
+/* Store_GetClerk  who is in the store now: 1 is Tome */
+/* PackShop_GetPacksOnSale  PackShop.packsOnSale */
+/* Pack_TakeNewMark  brings SavedPack.state up to date */
+/* Pack_DrawRarities  draws lots for SavedPack.rarities */
+/* PackShop_PlanDelivery  plans a delivery */
+/* PackShop_TakeDelivery  the ordered packs arrive */
+/* PackShop_SellSome  other customers buy something */
+/* SysWork_GetDay  the day */
+/* SysWork_GetTime  the time of the day, up to 255 */
 extern int Time_GetSlot(int time);             /* in 16 parts */
 extern void PackText_SetWork(PackFiles *files);       /* gives the names and texts a place to live */
 extern void PackText_Load(int language);        /* loads them */
@@ -422,30 +429,26 @@ extern char *PackText_GetText(int index);           /* the text */
 extern int Pack_ListCards(int pack, int *out, int capacity);    /* its cards, with a 0 at the end */
 extern u32 Card_GetRarity(int id);             /* its kind: 4, 3, 2 and 1 are special */
 extern int Card_WasObtained(int id);             /* not 0: the player has obtained it */
-extern void Card_Give(int id, int count); /* both give it to the player */
+/* Card_Give  gives it to the player */
 extern void Card_SetPackMark(int card, int enabled);
-extern void *Card_LoadSmallPicture(int id);           /* loads its small picture; 0: the colours */
+/* Card_LoadSmallPicture  loads its small picture; 0: the colours */
 
 /* SHOP_FLAG_: the stock went down already at that time of the day. */
 #define SHOP_FLAG_TIME_8 0x8000
 #define SHOP_FLAG_TIME_11 0x4000
 
 /* The 3D engine of the upper screen, for the scripts */
-extern void Object3d_Update(void);                /* one frame */
-extern void Object3d_Draw(void);                /* draws */
-extern void Object3d_Init(int count);           /* makes room for objects */
+/* Object3d_Update  one frame */
+/* Object3d_Draw  draws */
+/* Object3d_Init  makes room for objects */
 extern void Object3d_Finish(void);                /* frees it */
-extern int TextureVram_Init(u16 textureBanks, u16 paletteBanks, u32 compressedEnd,
-        u32 compressedStart, u32 paletteStart);
 #define REG_SWAP_BUFFERS (*(volatile u32 *)0x04000540)
 
 /* The card text of main (/Duel2D/page_lr) */
-extern void CardText_Init(int background, int foreground);          /* sets it up */
-extern void CardText_SetVisible(int active);
-extern void CardText_SetCard(int id);
-extern int CardText_HasMore(void);                 /* is there more text? */
-extern void CardText_TurnPage(void);                /* turns the page */
-extern int CardText_Update(void);                 /* updates */
-extern int CardText_Draw(void);                 /* draws */
+/* CardText_Init  sets it up */
+/* CardText_HasMore  is there more text? */
+/* CardText_TurnPage  turns the page */
+/* CardText_Update  updates */
+/* CardText_Draw  draws */
 
 #endif /* GAME_OV008_CORE_H_ */

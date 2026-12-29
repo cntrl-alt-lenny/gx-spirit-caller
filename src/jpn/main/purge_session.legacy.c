@@ -1,3 +1,4 @@
+#include "../game/secure_session.h"
 #include <nitro/os_irq.h>
 #include <runtime/string.h>
 

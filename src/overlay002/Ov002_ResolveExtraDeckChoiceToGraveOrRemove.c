@@ -1,5 +1,9 @@
+#include "game/ov002_chain_state.h"
 #include "game/ov002_choice_ids.h"
 #include "game/ov002_duel.h"
+#include "game/ov002_list_actions.h"
+#include "game/ov002_piles.h"
+#include "game/ov002_prompt.h"
 
 struct Hdr {
     u16 w0;
@@ -10,19 +14,12 @@ struct Hdr {
     u16 rest : 13;
 };
 
-extern s32 gOv002_Chain[];
-
-extern void Ov002_ShowPrompt(s32 player, s32 text);
-extern void Ov002_OpenCardList(s32 player, s32 mode, s32 card, s32 filter);
-extern Ov002CardWord *Ov002_GetChosenListCard(void);
-extern void Ov002_SendDeckCardsToGraveOrRemoveById(s32 player, s32 id, s32 all, s32 flag);
-
 s32 Ov002_ResolveExtraDeckChoiceToGraveOrRemove(struct Hdr *arg)
 {
     if (arg->b2) {
         return 0;
     }
-    switch (gOv002_Chain[0x5a8 / 4]) {
+    switch (gOv002_Chain.resolveResult) {
     case 0x80:
         if (gOv002_Duel.players[arg->b0 & 1].extraCount == 0) {
             return 0;

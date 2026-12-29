@@ -138,7 +138,7 @@ int Ov016_OpenCodeInput(CodeInput *input) {
     GraphicsLoad_Run(&load);
     Memory_Free(load.file);
 
-    rest = DWC_CreateFriendKey(&gSave_DwcUserData);
+    rest = DWC_CreateFriendKey(&gSave.dwcUserData);
     if (rest) {
         int low, high;
 

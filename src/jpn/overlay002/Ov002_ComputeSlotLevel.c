@@ -1,21 +1,18 @@
 ﻿#include "game/ov002_effects.h"
 #include "../game/ov002_chain.h"
 #include "game/ov002_extra_cards.h"
+#include "../game/ov002_core.h"
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_slot_stats.h"
 
 enum { ATTR_WATER = 3 };
 
 extern u32 Card_GetType(int id);
 extern u32 Card_GetLevel(int id);
-extern int Ov002_GetEquippedSlot(int player, int slot);
-extern int Ov002_GetCopyEffectValue(int copy, int effectId);
-extern int Ov002_GetSpellImmunityMask(int player, int slot);
-extern int Ov002_GetTrapImmunityMask(int player, int slot);
-extern int Ov002_GetSlotLevel(int player, int slot);
-extern int Ov002_SlotHasAttribute(int player, int slot, int bit);
 
 /* The Level of the card in a slot. With baseOnly set, only effects that replace the Level count
  * (kind 5, and card 0x19ed, which takes the Level of the monster it is linked to). Else Level
- * Conversion Lab, Cost Down, card 0x15e3 and A Legendary Ocean change it, never below 1. */
+ * Conversion Lab, Cost Down, Demotion and A Legendary Ocean change it, never below 1. */
 int Ov002_ComputeSlotLevel(int player, int slot, int baseOnly) {
     int id, sourceId, slotOffset, nodeIndex, row, source, side, level, spellImmunity, trapImmunity;
 
@@ -31,6 +28,7 @@ int Ov002_ComputeSlotLevel(int player, int slot, int baseOnly) {
     if (slot >= MONSTER_SLOTS) {
         return level;
     }
+    /* faceUp and chain share the precomputed slot offset in the original. */
     if (*(u16 *)(gOv002_Duel_SlotActive + row + slotOffset) == 0) {
         return level;
     }
@@ -80,7 +78,7 @@ int Ov002_ComputeSlotLevel(int player, int slot, int baseOnly) {
                 level = (u8)((node->value & 0xf0) >> 4);
                 nodeIndex = gOv002_Duel_EffectNodes[gOv002_Duel_EffectNodes[nodeIndex].next].next;
                 break;
-            case EMBODIMENT_OF_APOPHIS:
+            case EFFECT_KEY_TRAP_MONSTER_RESERVATION:
                 switch (id) {
                 case EMBODIMENT_OF_APOPHIS:
                 case 0x172f:
@@ -112,7 +110,7 @@ int Ov002_ComputeSlotLevel(int player, int slot, int baseOnly) {
                             break;
                         }
                     }
-                    if (sourceId == 0x15e3 && level != 0) {
+                    if (sourceId == DEMOTION && level != 0) {
                         level -= 2;
                         if (level < 1) {
                             level = 1;

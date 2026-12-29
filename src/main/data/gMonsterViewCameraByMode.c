@@ -1,6 +1,6 @@
 #include "game/script_commands.h"
 
-extern unsigned char gMonsterViewCameraMode1[];
+#include "game/script_fragments.h"
 extern u32 gMonsterViewCameraMode2[];
 
 u32 gMonsterViewCameraByMode[16] = {

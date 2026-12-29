@@ -1,5 +1,4 @@
-extern void Main_Init(void);
-extern void Main_RunLoop(void);
+#include "../game/scene.h"
 
 void main(void) {
     Main_Init();

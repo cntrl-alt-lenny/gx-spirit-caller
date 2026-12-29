@@ -1,46 +1,42 @@
+#include "game/socket_config.h"
+#include "game/socket_service.h"
 #include <nitro/os_irq.h>
+
+/* gSoclStartupSocket was opened at startup and stays open here. */
 
 #include "game/sockets.h"
 
-extern int SOCL_Close(Socket *self);
-extern Socket *gSoclStartupSocket; /* active head */
 extern Socket *gSoclSocketList; /* list head   */
 extern Socket *gSoclTrashSockets;
 
 int SOCL_CloseAll(void) {
-    Socket *cur;
+    Socket *socket;
     int saved;
 
     for (;;) {
         saved = OS_DisableIrq();
-        cur = gSoclSocketList;
-        if (cur != 0) {
-            Socket *n = gSoclStartupSocket;
+        socket = gSoclSocketList;
+        if (socket != 0) {
+            Socket *startupSocket = gSoclStartupSocket;
 
             do {
-                if (cur != n && !(cur->flags & 0x10)) {
+                if (socket != startupSocket && !(socket->flags & SOCKET_FLAG_CLOSING)) {
                     break;
                 }
-                cur = cur->next;
-            } while (cur != 0);
+                socket = socket->next;
+            } while (socket != 0);
         }
         OS_RestoreIrq(saved);
-        if (cur == 0) {
+        if (socket == 0) {
             break;
         }
-        SOCL_Close(cur);
+        SOCL_Close(socket);
     }
-    if (gSoclSocketList != 0) {
-        if (gSoclSocketList != gSoclStartupSocket) {
-            goto ret_bad;
-        }
-        if (gSoclSocketList->next != 0) {
-            goto ret_bad;
+    if (gSoclSocketList == 0 ||
+        (gSoclSocketList == gSoclStartupSocket && gSoclSocketList->next == 0)) {
+        if (gSoclTrashSockets == 0) {
+            return 0;
         }
     }
-    if (gSoclTrashSockets == 0) {
-        return 0;
-    }
-ret_bad:
-    return ~0x19;
+    return SOCL_ERROR_BUSY;
 }

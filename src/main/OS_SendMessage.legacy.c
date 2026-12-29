@@ -2,23 +2,15 @@
 
 #include <nitro/os_irq.h>
 
+#include "game/message_queues.h"
 
-typedef struct Queue {
-    OSThreadQueue send;
-    OSThreadQueue receive;
-    void **buffer;
-    int capacity;
-    int first;
-    int count;
-} Queue;
+#include <nitro/os_sync.h>
 
-extern void OS_SleepThread(void *q);
-extern void OS_WakeupThread(OSThreadQueue *c);
-
-int OS_SendMessage(Queue *q, void *message, int flags) {
+int OS_SendMessage(void *storage, void *message, int flags) {
+    OSMessageQueue *q = storage;
     int saved = OS_DisableIrq();
 
-    if (q->capacity <= q->count) {
+    if (q->capacity <= q->used) {
         int block = flags & 1;
 
         for (;;) {
@@ -27,14 +19,14 @@ int OS_SendMessage(Queue *q, void *message, int flags) {
                 return 0;
             }
             OS_SleepThread(q);
-            if (q->capacity > q->count) {
+            if (q->capacity > q->used) {
                 break;
             }
         }
     }
-    q->buffer[(q->first + q->count) % q->capacity] = message;
-    q->count = q->count + 1;
-    OS_WakeupThread(&q->receive);
+    q->slots[(q->first + q->used) % q->capacity] = message;
+    q->used = q->used + 1;
+    OS_WakeupThread(&q->recvQueue);
     OS_RestoreIrq(saved);
     return 1;
 }

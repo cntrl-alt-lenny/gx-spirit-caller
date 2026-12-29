@@ -1,19 +1,15 @@
+#include "../game/object_animation.h"
+#include "../game/object_model.h"
 #include "../game/data_strings.h"
 
 #include <runtime/stdio.h>
 
 #include "../game/script_objects.h"
 
-extern void Memory_Free(void *block);
-extern void *Object3d_LoadFile(const char *path);
-extern int Object3d_FreeNodeAnimation(void *block);
-extern int Object3d_FreeMatrixTracks(MatrixTracks *tracks);
 struct NodeAnimationFile;
 struct MatrixTrackFile;
 extern NodeAnimation *Object3d_CreateNodeAnimation(struct NodeAnimationFile *file);
 extern MatrixTracks *Object3d_CreateMatrixTracks(struct MatrixTrackFile *file);
-extern int Object3d_SetNodeAnimationMode(Object3d *object, int mode, u32 value, int flag);
-extern int Object3d_SetMatrixAnimationMode(Object3d *object, u32 mode, u32 value, int flag);
 extern void *Archive_GetFileAddress(const char *path);
 extern int Archive_Unmount(void *archive);
 extern int Archive_MountImage(MountedArchive *archive, const char *name, struct NarcHeader *file);

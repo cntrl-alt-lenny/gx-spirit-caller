@@ -1,6 +1,6 @@
 #include "game/script_commands.h"
 
-extern unsigned char gRecipeListAnimatedSpritePaletteReturn[];
+#include "game/script_fragments.h"
 
 u32 gRecipeListAnimatedSpritePaletteTransition[21] = {
     SC_JUMP_IF(OPERAND_NUMBER, SC_BITS_CLEAR, 32, 0x20, 0, gRecipeListAnimatedSpritePaletteTransition[12]),

@@ -1,6 +1,5 @@
+#include "../game/peer_socket.h"
 #include "../game/datagrams.h"
-
-extern int Gt2_SendReliableData(Gt2Connection *p, void *data, int len);
 
 /* Sends the game's data, reliably or not. */
 int Gt2_SendPayload(Gt2Connection *connection, void *message, int size, int isReliable) {

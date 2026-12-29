@@ -1,8 +1,8 @@
+#include "game/peer_socket.h"
+#include "game/runtime_math.h"
+#include "game/runtime_state.h"
+
 extern char gGt2AuthKey[];
-extern int Runtime_GetStringLength(const char *s);
-extern int Gt2_CheckBlockParity(unsigned char *s);
-extern int rand(void);
-extern int Runtime_AbsoluteInt(int x);
 
 char *Gt2_BuildAuthReply(char *dst, char *src) {
     int i;

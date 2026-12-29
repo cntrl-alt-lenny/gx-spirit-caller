@@ -1,3 +1,4 @@
+#include "game/touch.h"
 #include "game/scene2d.h"
 
 #define REG_KEYS (*(volatile u16 *)0x04000130)

@@ -10,7 +10,6 @@ typedef struct {
     u16 size, dirId;
 } PathOutput;
 
-extern void FSi_SeekDirDirect(void *file, s32 dirId);
 extern void MI_CpuCopyBytes(const void *source, void *destination, u32 size);
 extern char gFsDriveSeparator[];
 

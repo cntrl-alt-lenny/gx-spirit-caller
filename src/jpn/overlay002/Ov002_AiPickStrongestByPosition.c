@@ -1,7 +1,5 @@
 #include "../game/ov002_ai.h"
-
-extern unsigned int Ov002_Random(unsigned int upperBound);
-extern void Ov002_AiGetMonsterStats(int player, int slot, int *stats);
+#include "../game/ov002_prediction.h"
 
 int Ov002_AiPickStrongestByPosition(int player, unsigned int mask, int position) {
     int candidates[FIELD_SLOT + 1];

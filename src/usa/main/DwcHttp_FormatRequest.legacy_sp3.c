@@ -1,9 +1,10 @@
+#include "../game/buddy_service.h"
 #include "../game/network_text.h"
+
+/* Runtime_GetStringLength  the length of a text */
 
 #include <nitro/os_format.h>
 #include "../game/dwc_http.h"
-
-extern int Runtime_GetStringLength(const char *s); /* the length of a text */
 
 /* Allocates the request and writes its first lines. Returns 0, or 1 on failure. */
 int DwcHttp_FormatRequest(DwcHttp *http) {

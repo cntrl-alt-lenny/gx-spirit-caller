@@ -1,8 +1,8 @@
 #include "../game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
 #include "../game/ov002_effects.h"
+#include "../game/ov002_ai_targets.h"
 
-extern int Ov002_AiHasCardInDeckHandGraveOrField(int player, int cardId);
 extern int Card_TracksSpellActivation(int x);
 
 /* Yes if the player has Toon World or Exodia in the deck, hand, grave or on the field, or a face-up card

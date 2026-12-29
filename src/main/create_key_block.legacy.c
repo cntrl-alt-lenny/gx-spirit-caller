@@ -4,8 +4,6 @@
 
 #include "game/cps.h"
 
-extern void CPSi_rc4_init(u8 *ctx, u8 *key, int length);
-
 void create_key_block(CpsSsl *ssl) {
     int macSize, keySize, ivSize;
     int total;

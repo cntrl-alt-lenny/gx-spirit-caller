@@ -1,9 +1,8 @@
 #include "game/ov002_ai.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_prediction.h"
 
-extern int Ov002_CountFaceUpMonstersWhere(int player, int (*fn)(int cardId));
 extern int Card_IsNormalMonster(int id);
-extern int Ov002_AiCompareBoards(int player);
-extern int Ov002_AiAcceptsFieldDuplicate(Ov002Effect *effect, Ov002Effect *previous);
 
 int Ov002_AiUsesDustBarrier(Ov002Effect *effect, Ov002Effect *previous) {
     if (Ov002_CountFaceUpMonstersWhere(effect->player, Card_IsNormalMonster) == 0) {

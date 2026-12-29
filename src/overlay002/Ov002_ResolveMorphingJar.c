@@ -1,9 +1,6 @@
 #include "game/ov002_effect_steps.h"
-
-extern void Ov002_DiscardHandCard(int player, int handIndex, int opposing);
-extern int Ov002_DrawCards(int player, int count);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
+#include "game/ov002_events.h"
+#include "game/ov002_piles.h"
 
 /* Empties both hands, one card at each call, then each player draws five cards. */
 int Ov002_ResolveMorphingJar(Ov002Effect *effect) {

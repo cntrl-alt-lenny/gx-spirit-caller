@@ -1,6 +1,7 @@
 #include "game/ov002_turn.h"
 #include "game/ov002_effects.h"
 #include "game/card_ids.h"
+#include "game/ov002_recheck.h"
 
 s32 Ov002_RecheckExodiaNecross(void) {
     s32 player, slot, pass;

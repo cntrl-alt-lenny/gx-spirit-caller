@@ -8,7 +8,7 @@ int Ov006_InitStoreForDeckEdit(CardStore *store) {
     Ov006_AllocRelatedCards(store);
     Ov006_LoadRecipes(store);
     Ov006_LoadCardLimits(store);
-    Copy32(&gSave_NamedDeck, &store->deck, sizeof(Deck));
+    Copy32(&gSave.namedDeck, &store->deck, sizeof(Deck));
 
     Ov006_SetSortOrder(store, LIST_TRUNK, SORT_NAME);
     Ov006_SetSortOrder(store, LIST_DECK, SORT_FRAME);

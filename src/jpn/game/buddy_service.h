@@ -10,6 +10,7 @@
 #ifndef GAME_BUDDY_SERVICE_H_
 #define GAME_BUDDY_SERVICE_H_
 
+#include "../game/runtime_length.h"
 /* ---- Growing array and hash table ---- */
 
 typedef struct DArray {
@@ -511,7 +512,7 @@ int Gs_GetSeconds(int *out);
 void Gs_Sleep(unsigned int milliseconds);
 int Gs_ShutDownSocket(int socket, int unused);
 int Gs_CloseSocket(int socket);
-int Runtime_GetStringLength(const char *text);    /* the length */
+/* Runtime_GetStringLength  the length */
 char *Gs_LowercaseString(char *text);        /* maps each letter by a table; for e-mail addresses */
 
 int Gp_ConnectWithTwoStrings(GpConnection **connection, char *authToken, char *tokenPassword,
@@ -565,7 +566,7 @@ int Gpi_HandleLoginReply(GpConnection **connection, GpOperation *operation, char
 
 int Gpi_AddOperation(GpConnection **connection, int type, void *data, GpOperation **out, int wait,
                      GpCallbackFunction callback, void *user);
-int Gpi_FindOperation(GpConnection **connection, GpOperation **out, int id);
+int Gpi_FindOperation(GpConnection **connection, GpOperation **out, int key);
 void Gpi_RemoveOperation(GpConnection **connection, GpOperation *operation);
 void Gpi_FreeOperation(GpConnection **connection, GpOperation *operation);
 int Gpi_QueueOperationResult(GpConnection **connection, GpOperation *operation);

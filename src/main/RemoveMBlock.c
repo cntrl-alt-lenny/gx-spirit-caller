@@ -1,3 +1,4 @@
+#include "game/heap_ops.h"
 #include "game/library_objects.h"
 
 /* Return the preceding block so the caller can insert a replacement after it. */

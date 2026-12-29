@@ -1,7 +1,7 @@
 #include "game/script_commands.h"
 
 extern ScriptMeshData gDuelEffectSubMeshes[];
-extern unsigned char gDuelEffectSubMeshFade[];
+#include "game/script_fragments.h"
 
 u32 gDuelEffectSubMeshUpdateCommands[70] = {
     SC_SET(33, 0),

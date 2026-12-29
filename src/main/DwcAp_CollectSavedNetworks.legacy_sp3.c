@@ -1,3 +1,5 @@
+#include "game/dwc_ap.h"
+
 typedef unsigned char u8;
 #include "game/dwc_session.h"
 
@@ -25,7 +27,7 @@ unsigned char DwcAp_CollectSavedNetworks(DwcApWork *work) {
     i = 0;
     DwcApCandidate *out = work->candidates;
     for (; i < DWC_CONNECTION_PAGES; i++, page++) {
-        if (work->unkA == 0 || work->unkA == i + 1) {
+        if (work->networkFilter == 0 || work->networkFilter == i + 1) {
             if (page->status != DWC_PAGE_EMPTY) {
                 if (copy(out, page->ssid, i)) {
                     count++;

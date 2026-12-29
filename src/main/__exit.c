@@ -1,4 +1,6 @@
 /* __exit: calls the registered functions, the last one first, and ends the program. */
+#include "game/cps.h"
+#include "game/standard_file.h"
 #include <nitro/os_sync.h>
 #include <nitro/os_thread.h>
 
@@ -11,7 +13,6 @@ typedef struct {
     int isAborting;             /* 0xc: set by abort */
 } ExitWork;
 
-extern OSThreadInfo gOsThreadInfo;
 extern ExitWork gExitState[]; /* one; the code differs if it is not declared as an array */
 extern ExitFunction gExitFunctions[];
 extern OSMutex gRuntimeExitMutex;   /* of the exit functions */
@@ -20,7 +21,6 @@ extern OSMutex gRuntimeExitMutex;   /* of the exit functions */
 extern int gRuntimeLockOwners;          /* the id of the thread recorded here last */
 extern int gCriticalRegionNestCounts;   /* how deep the calls of that thread are nested */
 struct StandardFile;
-extern int Runtime_FlushStream(struct StandardFile *stream);
 extern void Runtime_ExitProcess(void *status);
 
 void __exit(int status) {

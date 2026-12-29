@@ -1,6 +1,5 @@
+#include "../game/buddy_service.h"
 #include "../game/network_text.h"
-
-extern int Runtime_GetStringLength(const char *s);
 
 void Gt2_NormalisePayload(char **str, int *len) {
     if (*str == 0) {

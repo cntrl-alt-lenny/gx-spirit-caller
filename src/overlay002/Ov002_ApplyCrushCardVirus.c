@@ -1,11 +1,10 @@
 #include "game/ov002_effects.h"
 #include "game/card_ids.h"
-
-extern int Ov002_SlotHasEffectKind(int player, int slot, int effectId, int kind);
-extern int Ov002_FindInHand(int player, unsigned int copy);
-extern void Ov002_QueueUpdateEffectNodeToClear(int player, int slot, int effectId, int value);
-extern void Ov002_QueueShowCardEffect(int player, int cardId);
-extern void Ov002_DestroyHandCard(int player, int index, const Ov002CardWord *card, int opposing);
+#include "game/ov002_card_search.h"
+#include "game/ov002_display_commands.h"
+#include "game/ov002_events.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_slot_effects.h"
 
 int Ov002_ApplyCrushCardVirus(void) {
     int changed = 0;

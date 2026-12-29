@@ -6,7 +6,7 @@ asm int OS_GetLockID(void) {
     clz r2, r1
     cmp r2, #0x20
     movne r0, #0x40
-    bne block34
+    bne claimFreeBit
     add r3, r3, #0x4
     ldr r1, [r3]
     clz r2, r1
@@ -14,7 +14,7 @@ asm int OS_GetLockID(void) {
     ldr r0, =0xfffffffd
     bxeq lr
     mov r0, #0x60
-block34:
+claimFreeBit:
     add r0, r0, r2
     mov r1, #-2147483648
     mov r1, r1, lsr r2

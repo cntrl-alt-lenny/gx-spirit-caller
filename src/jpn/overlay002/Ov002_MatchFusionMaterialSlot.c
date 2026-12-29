@@ -4,8 +4,6 @@ enum { TYPE_MACHINE = 7, LAST_MONSTER_TYPE = 20 };
 
 extern int gOv002_FusionMaterials[];
 
-extern int Ov002_SlotMatchesFusionRequirement(int requirement, int player, int slot);
-extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Card_IsFusionSubstitute(int card);
 
 /* A slot with flag 6 set cannot supply a substitute. Chimeratech Overdragon

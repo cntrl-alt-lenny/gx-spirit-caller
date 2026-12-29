@@ -1,8 +1,9 @@
 #include "game/ov002_field.h"
 #include "game/card_ids.h"
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_slot_stats.h"
 
 extern int Card_HasSameName(int first, int second);
-extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
 
 /* Whether an active Prohibition names this card: its counter holds the id. Copies recorded on it are
  * exempt; copy -1 asks about the card in general. */

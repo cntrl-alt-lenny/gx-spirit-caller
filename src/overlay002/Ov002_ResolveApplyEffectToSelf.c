@@ -1,4 +1,5 @@
 #include "game/ov002_effect_steps.h"
+#include "game/ov002_resolve.h"
 
 int Ov002_ResolveApplyEffectToSelf(Ov002Effect *effect) {
     u16 index = effect->copy;

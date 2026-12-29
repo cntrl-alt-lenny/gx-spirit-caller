@@ -1,7 +1,7 @@
 #include "game/ov002_dialog.h"
+#include "game/ov002_list_actions.h"
 
 typedef struct { int x, y; } Point;
-extern int Ov002_GetCardListCount(void);
 
 void Ov002_GetDialogChoicePosition(Point *out, Ov002Dialog *dialog, int index) {
     Point point;

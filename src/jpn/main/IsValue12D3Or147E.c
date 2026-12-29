@@ -1,7 +1,10 @@
+#include "game/ov002_ai_cards.h"
+#include "../game/card_tests.h"
+
 int IsValue12D3Or147E(int card) {
     switch (card) {
-    case 0x12d3:
-    case 0x147e:
+    case AMPLIFIER:
+    case SPIRITUALISM:
         return 1;
     }
     return 0;

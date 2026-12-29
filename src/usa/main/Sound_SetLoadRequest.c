@@ -1,3 +1,4 @@
+#include "../game/sound_load.h"
 #include "../game/sound.h"
 
 /* Notes the sound in a request: ready at once if it needs no files or they were read already. */

@@ -1,7 +1,6 @@
 #include "game/ov002_chain.h"
-
-extern int Ov002_HasAttachmentFromSlot(int sourcePlayer, int sourceSlot, int player,
-        int targetSlot);
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_target_monster.h"
 
 /* Is the card in this slot attached to any monster on the field? */
 int Ov002_FitsSlotCardAttachedToMonster(Ov002Effect *unusedEffect, int player, int slot) {

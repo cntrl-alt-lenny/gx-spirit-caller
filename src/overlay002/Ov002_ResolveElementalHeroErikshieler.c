@@ -1,9 +1,6 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_QueueMoveCopyRemovedToDeck(u32 player, u32 copy);
-extern void Ov002_QueueDeckShuffle(int player);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
+#include "game/ov002_events.h"
+#include "game/ov002_queue_moves.h"
 
 /* Both players return their removed cards to their Decks (Fusion Monsters to the Fusion Deck),
  * the turn player first. */

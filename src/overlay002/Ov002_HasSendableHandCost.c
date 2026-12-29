@@ -1,11 +1,12 @@
 #include "game/card_ids.h"
 #include "game/ov002_areas.h"
 #include "game/ov002_duel.h"
+#include "game/card_text.h"
+#include "game/ov002_costs.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_slot_effects.h"
 
 extern unsigned int Card_GetType(int id);
-extern int Card_IsMonster(int id);
-extern int Ov002_GoesToGrave(int copy);
-extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
 int Ov002_HasSendableHandCost(int player, int remaining, int excluded, int check, int kind) {
     u32 i = 0;
     if (i < gOv002_Duel.players[player & 1].handCount) {

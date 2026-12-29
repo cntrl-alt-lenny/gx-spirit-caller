@@ -1,10 +1,9 @@
-#include "../game/system_work.h"
-
-extern int Spirit_GetEffect(int id);
-#include "../game/save_player.h"
+#include "../game/duelist.h"
+#include "../game/spirit_tables.h"
+#include "../game/save.h"
 
 static inline unsigned int getBase(void) {
-    return data_0210586c->level >> 1;
+    return gSave.level >> 1;
 }
 
 unsigned int Area_GetSpecialDuelistChance(void) {

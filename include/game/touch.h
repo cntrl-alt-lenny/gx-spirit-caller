@@ -16,4 +16,9 @@ extern TouchState gTouchState;
 #define RECENT_PRESSES 0x3fffffff   /* last 30 samples */
 extern u32 Bits_Count(u32 value);
 
+extern void Keys_Update(void);
+extern void Touch_GetStartPoint(int *x, int *y);
+extern int Touch_IsPressedTwice(void);
+extern void Touch_Update(void);
+
 #endif /* GAME_TOUCH_H_ */

@@ -1,6 +1,5 @@
 #include "../game/ov002_battle.h"
-
-extern int Ov002_ResolveDestroyTarget(Ov002Effect *effect, Ov002Effect *unusedPrevious);
+#include "../game/ov002_resolve_moves.h"
 
 int Ov002_ResolveDestroyTargetIfActive(Ov002Effect *effect, Ov002Effect *previous) {
     char *row = (char *)&DUEL + PLAYER_OFFSET(effect->player) + 0x30;

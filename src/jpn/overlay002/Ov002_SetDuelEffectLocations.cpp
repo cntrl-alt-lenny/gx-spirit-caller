@@ -1,9 +1,7 @@
 /* C++ because only there the parameter is read again after a small structure is assigned. */
-extern "C" {
 #include "../game/ov002_animation.h"
 
-int Ov002_GetDuelEffectPosition(Ov002Animation *effects, int player, int area, int index,
-        Ov002EffectPoint *out);
+extern "C" {
 
 /* Remembers the two board locations of an effect and works out where each one lies. */
 int Ov002_SetDuelEffectLocations(Ov002Animation *effects, Ov002BoardLocation from,

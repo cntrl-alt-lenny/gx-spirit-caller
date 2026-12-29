@@ -4,8 +4,7 @@
 #include <runtime/string.h>
 
 #include "../game/ov002_mini_monster.h"
-extern char *Ov002_GetMiniMonsterInfo(int unused, int cardId, int allowFallback, int player,
-        int slot);
+
 extern int gOv002_MiniMonsterFrameOrder3[], gOv002_MelchidFrameSequence[], gOv002_MiniMonsterDefaultFrames[];
 extern char gOv002_MiniMonsterFixedAttackSuffix[];
 extern char gOv002_MiniMonsterOpposingAttackSuffix[];

@@ -1,6 +1,6 @@
 #include "../game/ov002_field.h"
-
-extern u32 Card_GetAttribute(int id);
+#include "../game/card_data.h"
+#include "../game/ov002_card_search.h"
 
 int Ov002_CountInGraveByAttribute(int player, int attribute) {
     u32 i;

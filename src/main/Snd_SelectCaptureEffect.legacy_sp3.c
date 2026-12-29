@@ -1,13 +1,13 @@
+#include "game/sound_capture.h"
+#include "game/sound_commands.h"
 #include <nitro/mi.h>
 #include <nitro/os_irq.h>
 #include "game/library_objects.h"
 #include "game/capture_history.h"
 
 extern SndCaptureEffect gSndCaptureEffect;
-extern void SNDi_SetSurroundDecay(int decay);
 extern void Snd_ApplyStereoDifference(short *a, short *b, unsigned int size, void *work);
 extern void Snd_ApplyDelayedCrossfeed(short *a, short *b, unsigned int size, void *work);
-extern void Snd_MixToMono(short *a, short *b, unsigned int size, void *state);
 extern void Snd_SkipCaptureEffect(short *left, short *right, unsigned int size, void *state);
 
 /* Chooses what the output capture does to the sound. A change of effect clears the history. */

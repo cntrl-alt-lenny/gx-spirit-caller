@@ -1,6 +1,6 @@
+#include "game/base_ten.h"
+#include "game/cps_numbers.h"
 #include <nitro/mi.h>
-
-extern int count_digits(unsigned short *digits, int n);
 
 void CPSi_big_mult_small(unsigned short *out, unsigned short *in, unsigned int multiplier,
     int capacity) {

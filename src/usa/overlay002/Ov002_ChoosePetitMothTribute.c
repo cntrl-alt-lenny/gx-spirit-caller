@@ -1,15 +1,12 @@
 #include "../game/ov002_summon.h"
 #include "../game/ov002_prompt.h"
+#include "../game/card_data.h"
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_dialog_text.h"
+#include "../game/ov002_field_selection.h"
+#include "../game/ov002_summon_materials.h"
 
 enum { SCREEN_PICK_TRIBUTE = 0x28 };
-
-extern char *Card_GetName(int id);
-extern void Ov002_FormatText(char *destination, int format, const char *replacement);
-extern void Ov002_ShowPrompt(int player, int text);
-extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
-extern int Ov002_IsTargetPicked(void);
-extern int Ov002_FilterPetitMothTribute(int player, int area, int index);
-extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
 
 int Ov002_ChoosePetitMothTribute(void) {
     char message[256];

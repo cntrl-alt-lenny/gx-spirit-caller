@@ -122,11 +122,6 @@ enum { TEXT_NO_MAIL = 0x6ff };
 #define SET_PLANES(reg, planes) (reg) = ((reg) & ~PLANES_MASK) | PLANES(planes)
 
 extern "C" {
-extern struct {
-    char pad00[0xa4];
-    u16 count;
-} data_0210694c;                    /* a part of the saved game: how many messages there are */
-extern char gSave_Name[];        /* another one, Save.name */
 extern int gGxDmaChannel;           /* the DMA channel for video memory; -1: copy without DMA */
 extern char gOv015_LanguageMark[];                    /* "#" */
 
@@ -327,10 +322,10 @@ int Ov015_InsertPlayerName(char *dest, char *src) {
             length += 2;
         } else if (c == '^') {
             if (src[1] == 'p') {
-                int nameLength = Strlen(gSave_Name);
+                int nameLength = Strlen(gSave.name);
 
                 if (dest != 0) {
-                    STD_CopyString(dest, gSave_Name);
+                    STD_CopyString(dest, gSave.name);
                     dest += nameLength;
                 }
                 length += nameLength;
@@ -884,7 +879,7 @@ int Ov015_StartMail(void) {
     gOv015_MailScreen.screen.tree = &gOv005_Tree;
     gOv015_MailScreen.screen.list = &gOv005_TreeList;
     Ov005_ClearTree(&gOv005_Tree);
-    count = data_0210694c.count;
+    count = gSave.mailCount;
     if (count > 0) {
         screen->file = Ov005_MakeFlatTree(screen->tree, count);
         for (i = 1; i <= count; i++) {

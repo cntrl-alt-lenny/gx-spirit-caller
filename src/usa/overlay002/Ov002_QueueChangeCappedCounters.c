@@ -1,14 +1,13 @@
 #include "../game/ov002_battle.h"
 #include "game/ov002_effect_cards.h"
+#include "../game/ov002_counters.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_slot_stats.h"
 
-extern int Ov002_GetSlotSpellCounterCount(int player, int slot);
-extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Card_GetMaxCounters(int card);
-extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void Ov002_QueueAddSlotEffect(int player, int slot, u16 effectKey, int kindAndParameter,
         u16 value);
-extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
 
 /* Adds counters to the card in the slot, or takes them away if `change` is negative. Silent Magician
  * LV4 reaching five queues the slot marker that Ov002_CanActivateSilentMagicianLV4 looks for; the

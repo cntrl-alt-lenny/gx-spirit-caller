@@ -1,7 +1,5 @@
-extern void NNSi_GfdSetTexNrmSearchArray(int a, int b, int c, int d, int e);
-extern void NNS_GfdResetFrmTexVramState(void);
-extern int NNS_GfdFreeFrmTexVram(void);
-extern unsigned int NNS_GfdAllocFrmTexVram(unsigned int size, unsigned int mode);
+#include "../game/texture_vram.h"
+
 extern void *gNNS_GfdTexVramAllocFunc, *gGfdFreeTexVramFunc;
 extern unsigned short gGfdTexVramSlotCount;
 

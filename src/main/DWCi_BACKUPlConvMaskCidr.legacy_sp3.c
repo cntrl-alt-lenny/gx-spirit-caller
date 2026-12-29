@@ -1,3 +1,5 @@
+#include "game/dwc_backup.h"
+
 int DWCi_BACKUPlConvMaskCidr(unsigned char *p) {
     int count, i;
 

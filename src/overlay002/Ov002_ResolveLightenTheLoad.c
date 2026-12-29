@@ -1,15 +1,11 @@
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_turn.h"
-
-extern int Ov002_GetOwnListableHandAction(int player, int area, int index);
-extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
-/* Starts a selection by the local player with this filter. */
-extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
-extern void Ov002_QueueShowHandCard(int player, int copy);
-extern void Ov002_QueueMoveCopyHandToDeck(int player, int index, unsigned int onTop);
-extern void Ov002_QueueDeckShuffle(int player);
-extern void Ov002_QueueSetPlayerFlag(int player, int bit, int enabled);
-extern int Ov002_DrawCards(int player, int count);
+#include "game/ov002_ai_targets.h"
+#include "game/ov002_display_commands.h"
+#include "game/ov002_field_selection.h"
+#include "game/ov002_piles.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_queue_moves.h"
 
 /* Returns a chosen hand card to the Deck, shuffles and draws one card. */
 int Ov002_ResolveLightenTheLoad(Ov002Effect *effect) {

@@ -1,8 +1,7 @@
 #include "game/ov002_areas.h"
 #include "../game/ov002_duel.h"
-
-extern int Card_GetFrame(int id);
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
+#include "../game/card_data.h"
+#include "../game/ov002_list_actions.h"
 
 void Ov002_ListCardsForDarkFactoryOfMassProduction(int side, int unused1, int unused2)
 {

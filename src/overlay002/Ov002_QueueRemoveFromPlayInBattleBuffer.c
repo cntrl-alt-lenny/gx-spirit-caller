@@ -2,13 +2,11 @@
 #include "game/ov002_battle.h"
 #include "game/ov002_chain.h"
 #include "game/ov002_command_ids.h"
+#include "game/ov002_effects.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_queue_moves.h"
 
-extern int Ov002_GetBattleCardIdBeforeAliases(Ov002Slot *slot);
 extern int Card_IsToken(int id);
-extern int Ov002_IsSlotUnaffectedByEffect(Ov002Effect *effect, int player, int slot);
-extern int Ov002_IsBattleCardEffectEnabled(Ov002BattleCard *card);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern void Ov002_QueueDependentDepartures(Ov002Slot *self, int player, int slot, int flags);
 extern Ov002Slot gOv002_SavedBattleSlots[];
 
 /* Removes a card of the battle from play, working from its saved slot: combatant 0 is the

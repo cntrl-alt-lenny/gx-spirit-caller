@@ -1,8 +1,8 @@
 #include "../game/ov002_effects.h"
-
-extern int Card_IsMonster(int id);
-extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
-extern void Ov002_QueueSetSlotCounterByAddition(int player, int slot, unsigned int amount);
+#include "../game/card_text.h"
+#include "../game/ov002_counters.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_slot_stats.h"
 
 void Ov002_AddCountersToActiveCards(int cardId, int amount) {
     int player;

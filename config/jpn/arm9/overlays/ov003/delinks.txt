@@ -125,7 +125,7 @@ src/jpn/overlay003/gOv003_JankenDestructor.c:
     complete
     .bss start:0x021cf5e0 end:0x021cf5ec
 
-src/jpn/overlay003/bss/data_ov003_bss.s:
+src/jpn/overlay003/gOv003_SceneState.c:
     complete
     .bss start:0x021cf580 end:0x021cf5e0
 

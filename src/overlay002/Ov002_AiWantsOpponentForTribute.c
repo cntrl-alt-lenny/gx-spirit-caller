@@ -1,11 +1,11 @@
 #include "game/ov002_ai.h"
+#include "game/card_text.h"
+#include "game/ov002_ai_targets.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_summon_rules.h"
 
-extern int Card_IsMonster(int id);
 extern int Card_IsSpecialSummonOnly(int card);
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_CountTributesForSummon(int player, int cardId, int checkNeededCard);
-extern int Ov002_GetHandCardLevel(int side, int copy);
-extern int Ov002_AiFindPreferredTribute(int player, int forSummon);
 
 int Ov002_AiWantsOpponentForTribute(Ov002Effect *effect, Ov002Effect *unusedPrevious) {
     unsigned int i;

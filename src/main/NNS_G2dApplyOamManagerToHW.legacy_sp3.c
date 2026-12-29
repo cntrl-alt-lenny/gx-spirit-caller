@@ -1,3 +1,4 @@
+#include "game/display_load.h"
 #include "game/copy_sprites.h"
 
 #include <nitro/os_cache.h>
@@ -8,8 +9,6 @@ typedef unsigned int u32;
 
 typedef unsigned char Bank[0x540];
 extern Bank gNNS_G2dOamManagerBuffers[];
-extern void GX_LoadOAM(const void *src, unsigned int offset, unsigned int size);
-extern void GXS_LoadOAM(const void *src, unsigned int offset, u32 size);
 
 static inline int valid_range(OamManager *manager) {
     int valid = 0;

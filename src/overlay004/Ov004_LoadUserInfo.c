@@ -7,7 +7,7 @@ int Ov004_LoadUserInfo(WifiTask *task) {
     ConnectScene *scene = &gOv004_Scene;
     int i;
 
-    if (Wifi_EnsureUserRecord(&gSave_DwcUserData, GAME_CODE) == 1) {
+    if (Wifi_EnsureUserRecord(&gSave.dwcUserData, GAME_CODE) == 1) {
         char *text = GameText_Get(TEXT_SAVING);
 
         Ov004_OpenDialog(&gOv004_Dialog, text, DIALOG_AT_ONCE);
@@ -17,7 +17,7 @@ int Ov004_LoadUserInfo(WifiTask *task) {
         }
         Ov004_CloseDialog(&gOv004_Dialog);
     }
-    Wifi_SetUserRecord(Wifi_GetSession(), &gSave_DwcUserData);
+    Wifi_SetUserRecord(Wifi_GetSession(), &gSave.dwcUserData);
     {
         Friend *friend = scene->friends;
 

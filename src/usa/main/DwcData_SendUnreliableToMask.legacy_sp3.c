@@ -1,8 +1,8 @@
-extern int Dwc_GetLocalPlayerId(void);
-extern int DwcData_SendUnreliable(int playerId, void *data, int size);
-
 /* Sends to every player in `mask` but this one. Returns the mask without those the send failed
  * for. */
+#include "../game/dwc_data.h"
+#include "../game/dwc_status.h"
+
 unsigned int DwcData_SendUnreliableToMask(unsigned int mask, void *data, int size) {
     unsigned char playerId;
     unsigned int bit;

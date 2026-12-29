@@ -1,26 +1,14 @@
+#include "game/ov002_ai_cards.h"
 #include "game/ov002_choice_ids.h"
 #include "../game/ov002_turn.h"
 #include "../game/ov002_battle.h"
-#include "game/card_ids.h"
-
-enum {
-    THE_FORCEFUL_SENTRY = 0x132b,
-    DUST_TORNADO = 0x137c,
-    MONSTER_RELIEF = 0x1579,
-    ANTE = 0x15e8,
-    D_D_DESIGNATOR = 0x16d3,
-    GOOD_GOBLIN_HOUSEKEEPING = 0x1888,
-    ELEMENTAL_ABSORBER = 0x1a19
-};
-
-extern char *Card_GetName(int id);
-extern void Ov002_ShowPrompt(int player, int text);
-extern void Ov002_QueueShowTargetCopy(int player, int area, int copy);
-extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
-extern int Ov002_IsTargetPicked(void);
-extern int Ov002_FilterRequestedHandCard(int player, int area, int index);
-extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
-extern void Ov002_FormatText(char *destination, int format, const char *replacement);
+#include "../game/card_data.h"
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_dialog_text.h"
+#include "../game/ov002_display_commands.h"
+#include "../game/ov002_field_selection.h"
+#include "../game/ov002_prompt.h"
+#include "../game/ov002_selection.h"
 
 int Ov002_RunChooseHandCardRequest(int player, int effectId) {
     u16 declaredId = DUEL.requestValues[1];

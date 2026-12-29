@@ -1,3 +1,4 @@
+#include "game/socket_service.h"
 #include "game/sockets.h"
 
 #include "game/dwc_session.h"
@@ -5,9 +6,6 @@
 #include "game/socket_callbacks.h"
 
 extern SoclConfig gSocStartupConfig;
-extern int SOCL_Startup(void *param0);
-extern void *AllocFunc_SOCL(unsigned int size);
-extern void FreeFunc_SOCL(void *p);
 
 /* Convert the network addresses to host byte order before starting the socket layer. */
 int SOC_Startup(DwcApSocketSettings *settings) {

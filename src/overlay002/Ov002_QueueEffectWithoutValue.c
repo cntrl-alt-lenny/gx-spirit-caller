@@ -1,6 +1,5 @@
 #include "game/ov002_chain.h"
-
-extern void Ov002_QueuePackedEffect(int mode, u32 packed, int copy, u32 value);
+#include "game/ov002_events.h"
 
 void Ov002_QueueEffectWithoutValue(int trigger, int copy) {
     Ov002_QueuePackedEffect(QUEUE_PENDING, trigger, copy, 0);

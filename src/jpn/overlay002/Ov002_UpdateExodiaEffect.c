@@ -1,11 +1,11 @@
 #include "../game/ov002_animation.h"
 #include <runtime/stdio.h>
+#include "../game/scene2d.h"
+#include "../game/sound_state.h"
 
 extern int gOv002_ExodiaCardIds[];
 extern char gOv002_CardPictureNameFormat[];
 struct SoundEntry;
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
-extern int Sound_SetVolume(int id, int volume, unsigned short frames);
 
 static inline int IsFirstEffectRunning(int i, Ov002SpriteEffect *effect) {
     for (; i < SPRITE_EFFECT_SLOTS; i++, effect++) {

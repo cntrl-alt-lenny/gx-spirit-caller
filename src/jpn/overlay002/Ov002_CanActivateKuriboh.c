@@ -15,7 +15,7 @@ int Ov002_CanActivateKuriboh(Ov002Effect *effect, Ov002Effect *previous) {
         return 0;
     }
     if (effect->event == EVENT_BEFORE_DAMAGE) {
-        return player == ((DamageEvent *)&effect->value)->bits.target;
+        return player == effect->damage.bits.target;
     }
     return 0;
 }

@@ -1,6 +1,6 @@
 #include "../game/ov002_battle.h"
-
-extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
+#include "../game/ov002_summon_materials.h"
+#include "../game/ov002_summon_rules.h"
 
 /* A monster cannot tribute itself to pay for its own attack. */
 int Ov002_FilterAttackTribute(int player, int area, int index) {

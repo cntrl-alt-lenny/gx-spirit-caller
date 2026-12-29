@@ -24,4 +24,19 @@ typedef struct {
     char pad20[8];
 } Ov002BannerLoad;
 
+void Ov002_AnimateOpeningBanner(Ov002Banner *banner);
+void Ov002_AnimateRoundBanner(Ov002Banner *banner);
+void Ov002_DrawDuelBanner(Ov002Banner *banner);
+void Ov002_InitDuelBanners(Ov002Banner *banner);
+int Ov002_IsDuelBannerActive(Ov002Banner *banner);
+void Ov002_StartDuelBannerMode(Ov002Banner *banner, unsigned int mode, int index);
+void Ov002_StartNextTurnBanner(Ov002Banner *banner);
+void Ov002_StartOpeningBanner(void);
+void Ov002_StartPhaseBanner(Ov002Banner *banner);
+void Ov002_StartRoundBanner(Ov002Banner *banner);
+void Ov002_UpdateDuelBanner(Ov002Banner *banner);
+void Ov002_UpdateDuelNotice(Ov002Banner *banner);
+void Ov002_UpdateNextTurnBanner(Ov002Banner *banner);
+void Ov002_UpdatePhaseBanner(Ov002Banner *banner);
+
 #endif /* GAME_OV002_BANNER_H_ */

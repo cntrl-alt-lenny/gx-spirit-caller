@@ -1,6 +1,5 @@
+#include "game/dwc_backup.h"
 #include "ov004_wifi.h"
-
-extern int DWCi_BACKUPlConvMaskCidr(u8 *p);
 
 void Ov004_SaveProfile(void) {
     WifiProfile *edit = &gOv004_Settings->current;

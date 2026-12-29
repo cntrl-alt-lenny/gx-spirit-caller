@@ -2,8 +2,6 @@
 
 #include "../game/graphics_file.h"
 
-extern u16 *GraphicsFile_GetPalette(GraphicsFile *file);
-
 #define BLOCKS 32                   /* 128 pixels, across and down */
 #define OPAQUE 0x8000
 #define RED(colour) ((colour) & 31)
@@ -25,7 +23,7 @@ void Ov010_UnpackCardPicture(int dest, void *file) {
     u16 *colours;
     int opaque, mixed, number;
     int r, g, b;
-    int r0, g0, b0, r1, g1, b1;
+    int redFirst, greenFirst, blueFirst, redSecond, greenSecond, blueSecond;
 
     block = (u32 *)((ImageBlock *)GraphicsFile_FindBlock(file, 'IMGE'))->data;
     palette = GraphicsFile_GetPalette(file);
@@ -45,23 +43,23 @@ void Ov010_UnpackCardPicture(int dest, void *file) {
                     bits >>= 2;
                     if (opaque == 1) {
                         if (number >= 2 && mixed == 1) {
-                            r0 = RED(colours[0]);
-                            g0 = GREEN(colours[0]);
-                            b0 = BLUE(colours[0]);
-                            r1 = RED(colours[1]);
-                            g1 = GREEN(colours[1]);
-                            b1 = BLUE(colours[1]);
+                            redFirst = RED(colours[0]);
+                            greenFirst = GREEN(colours[0]);
+                            blueFirst = BLUE(colours[0]);
+                            redSecond = RED(colours[1]);
+                            greenSecond = GREEN(colours[1]);
+                            blueSecond = BLUE(colours[1]);
                             switch (number) {
                             case 2:
-                                r = ((r0 * 5 + r1 * 3) >> 3) & 31;
-                                g = ((g0 * 5 + g1 * 3) >> 3) & 31;
-                                b = ((b0 * 5 + b1 * 3) >> 3) & 31;
+                                r = ((redFirst * 5 + redSecond * 3) >> 3) & 31;
+                                g = ((greenFirst * 5 + greenSecond * 3) >> 3) & 31;
+                                b = ((blueFirst * 5 + blueSecond * 3) >> 3) & 31;
                                 break;
                             case 3:
                                 /* The original weights add up to seven eighths. */
-                                r = ((r0 * 3 + r1 * 4) >> 3) & 31;
-                                g = ((g0 * 3 + g1 * 4) >> 3) & 31;
-                                b = ((b0 * 3 + b1 * 4) >> 3) & 31;
+                                r = ((redFirst * 3 + redSecond * 4) >> 3) & 31;
+                                g = ((greenFirst * 3 + greenSecond * 4) >> 3) & 31;
+                                b = ((blueFirst * 3 + blueSecond * 4) >> 3) & 31;
                                 break;
                             }
                             *rows[row] = r | (g << 5) | (b << 10) | OPAQUE;

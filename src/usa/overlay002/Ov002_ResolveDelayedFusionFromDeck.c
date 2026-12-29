@@ -1,5 +1,17 @@
 #include "../game/ov002_fusion_effect.h"
 #include "../game/ov002_effect.h"
+#include "../game/ov002_activation_summon.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_dialog_text.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_piles.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_request.h"
+#include "../game/ov002_resolve_summon.h"
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_summon.h"
 
 #define NEXT_COPY ((FUSION.start + FUSION.index) & 127)
 
@@ -8,26 +20,8 @@
 enum { MATERIAL_ENTRY = 3, FUSION_ENTRY = 0x41, SUMMONED_LINK = 7 };
 
 extern int Card_GetAttack(int id);
-extern void Ov002_SelectListCardByOrder(int order);
-extern int Ov002_GetCurrentTurnEffectValue(int player, int slot, int effectId);
-extern int Ov002_FindInExtraDeckById(int player, int cardId);
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_FindFreeMonsterZone(int player);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void Ov002_QueueAddSlotEffect(
         int player, int slot, unsigned short effectKey, int kindAndParameter, unsigned short value);
-extern void Ov002_SendDeckCardsToGraveOrRemoveById(int player, int id, int all, int flag);
-extern void Ov002_QueueRemoveFromPlayOrSendToGrave(int player, int copy, int opposingEffect);
-extern void Ov002_QueueDeckShuffle(int player);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect,
-        Ov002Effect *unusedContext);
-extern void Ov002_RequestShowOtherDeck(int player);
-extern void Ov002_RequestShowSelection(int player, int effectId, int selection);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp,
-        int sourceAndFlags);
-extern void Ov002_FormatDialogNumber(char *destination, const char *format, int value);
 
 /* Category 0 sends the materials from the Deck and notes them and the Fusion Monster in the card's
  * slot. The later call summons the monster from those notes. */
@@ -36,7 +30,7 @@ int Ov002_ResolveDelayedFusionFromDeck(Ov002Effect *effect, Ov002Effect *previou
     int player = effect->player ^ effect->swapPlayer;
 
     if (effect->category == 0) {
-        switch (FUSION.step) {
+        switch (FUSION.resolveResult) {
         case RESOLVE_BEGIN:
             if (!DUEL.players[effect->player & 1].extraCount) {
                 return 0;
@@ -147,7 +141,7 @@ int Ov002_ResolveDelayedFusionFromDeck(Ov002Effect *effect, Ov002Effect *previou
             return 0;
         }
     } else {
-        switch (FUSION.step) {
+        switch (FUSION.resolveResult) {
         case RESOLVE_BEGIN: {
             int extraIndex;
             Ov002CardWord *card;

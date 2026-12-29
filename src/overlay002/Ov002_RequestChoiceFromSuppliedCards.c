@@ -1,6 +1,5 @@
 #include "game/types.h"
-
-extern void Ov002_StartPlayerRequestWithValues(int player, int kind, void *values, int count);
+#include "game/ov002_request.h"
 
 void Ov002_RequestChoiceFromSuppliedCards(int player, int effectId, const u16 *cards, int count) {
     u16 values[8];

@@ -1,7 +1,6 @@
 #pragma thumb on
+#include "game/gs_sockets.h"
 #include "ov004_aoss.h"
-
-extern int SOC_CloseSocket(int socket);
 
 /* closesocket. */
 void Ov004_AossCloseSocket(int socket) {

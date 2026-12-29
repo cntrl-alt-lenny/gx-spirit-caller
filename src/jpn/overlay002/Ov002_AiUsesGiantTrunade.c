@@ -2,13 +2,10 @@
 #include "../game/ov002_effects.h"
 #include "../game/ov002_turn.h"
 #include "game/ov002_decision_cards.h"
-
-extern int Ov002_FindFaceUpSpellOrTrap(int player, int cardId);
-extern int Ov002_CountMonsters(int player);
-extern int Ov002_CountSpellsAndTraps(int player);
-extern int Ov002_GetEquippedSlot(int player, int slot);
-extern int Ov002_AiIsPriorityCard(int id, int excludeConditional);
-extern int Ov002_AiSumMonsterAttack(int viewer, int player);
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_prediction.h"
+#include "../game/ov002_slot_effects.h"
 
 /* Use it with an own face-up Premature Burial. Before the battle phase, with monsters against back row
  * cards, the total attack decides: it must be 4000 ahead, with no priority card that is face up or has

@@ -1,9 +1,10 @@
-extern int gSndLockedCaptureMask;
+#include "game/sound_capture.h"
+#include "game/sound_resources.h"
 
-int NNS_SndLockCapture(int a0) {
-    if (a0 & gSndLockedCaptureMask) {
+int NNS_SndLockCapture(int mask) {
+    if (mask & gSndLockedCaptureMask) {
         return 0;
     }
-    gSndLockedCaptureMask |= a0;
+    gSndLockedCaptureMask |= mask;
     return 1;
 }

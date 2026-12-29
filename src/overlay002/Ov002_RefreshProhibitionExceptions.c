@@ -1,12 +1,13 @@
 #include "game/ov002_effects.h"
 #include "game/card_ids.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_recheck.h"
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_slot_stats.h"
 
-extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
-extern int Ov002_SlotMatchesCardId(int a, int b, int c);
 extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effectKey,
         int kindAndParameter,
         unsigned short value);
-extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
 
 void Ov002_RefreshProhibitionExceptions(int player, int slot) {
     int side, otherSlot, declaredId;

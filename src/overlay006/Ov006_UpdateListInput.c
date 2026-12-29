@@ -16,14 +16,14 @@ int Ov006_UpdateListInput(ListPage *page) {
     Popup *popup = &gOv006_Popup;
     Dialog *dialog = &gOv006_Dialog;
     Drag *drag = &gOv006_Drag;
-    int n;
+    int secondsLeft, choice, answer, selectedIndex, marked, row;
     int low;
     int high;
     int i;
-    int v;
+    int menu, sectionStart, dialogNumber, dropButton;
     int card;
-    int x2;
-    int y2;
+    int dropX;
+    int dropY;
     int x;
     int y;
     ListView *view;
@@ -37,11 +37,11 @@ int Ov006_UpdateListInput(ListPage *page) {
 
     page->button = NO_BUTTON;
     if (page->mode == PAGE_SIDE_EXCHANGE && page->timed) {
-        n = Ov006_GetSecondsLeft(page);
-        if (n >= 0 && n <= HURRY_SECONDS && n != page->secondsLeft) {
+        secondsLeft = Ov006_GetSecondsLeft(page);
+        if (secondsLeft >= 0 && secondsLeft <= HURRY_SECONDS && secondsLeft != page->secondsLeft) {
             PLAY_SOUND(SOUND_TIME_HURRY);
         }
-        page->secondsLeft = n;
+        page->secondsLeft = secondsLeft;
     }
     if (page->request.kind) {
         if (Ov006_RunListRequest(page)) {
@@ -53,10 +53,10 @@ int Ov006_UpdateListInput(ListPage *page) {
     } else if (IsPopupOpen(popup)) {
         if (Ov006_UpdatePopup(popup)) {
             view = &page->views[page->list];
-            n = popup->choice;
-            v = popup->menu;
-            if (n >= 0) {
-                switch (v) {
+            choice = popup->choice;
+            menu = popup->menu;
+            if (choice >= 0) {
+                switch (menu) {
                 case MENU_MOVE:
                 case MENU_TRUNK_CARD:
                 case MENU_TRUNK_FUSION_CARD:
@@ -70,7 +70,7 @@ int Ov006_UpdateListInput(ListPage *page) {
                 case MENU_EXCHANGE_SIDE_CARD:
                 case MENU_TRUNK_TRADE_CARD:
                 case MENU_TRADE_CARD:
-                    switch (n) {
+                    switch (choice) {
                     case ITEM_TO_TRUNK:
                         i = 0;
                         goto moveCard;
@@ -107,14 +107,14 @@ int Ov006_UpdateListInput(ListPage *page) {
                     }
                     break;
                 case MENU_SORT:
-                    i = Ov006_GetValueOfIcon(popup, ICONS_SORT, n);
+                    i = Ov006_GetValueOfIcon(popup, ICONS_SORT, choice);
                     if (i != Ov006_GetSortOrder(cards, page->list)) {
                         page->request.kind = LIST_REQUEST_SORT;
                         page->request.a = i;
                     }
                     break;
                 case MENU_MARK:
-                    i = Ov006_GetValueOfIcon(popup, ICONS_MARK, n);
+                    i = Ov006_GetValueOfIcon(popup, ICONS_MARK, choice);
                     if (i != Ov006_GetFilter(cards, page->list, FILTER_MARK)) {
                         page->request.kind = LIST_REQUEST_FILTER;
                         page->request.a = FILTER_MARK;
@@ -122,7 +122,7 @@ int Ov006_UpdateListInput(ListPage *page) {
                     }
                     break;
                 case MENU_FRAME:
-                    i = Ov006_GetValueOfIcon(popup, ICONS_FRAME, n);
+                    i = Ov006_GetValueOfIcon(popup, ICONS_FRAME, choice);
                     if (i != Ov006_GetFilter(cards, page->list, FILTER_FRAME)) {
                         page->request.kind = LIST_REQUEST_FILTER;
                         page->request.a = FILTER_FRAME;
@@ -130,7 +130,7 @@ int Ov006_UpdateListInput(ListPage *page) {
                     }
                     break;
                 case MENU_LEVEL:
-                    i = Ov006_GetValueOfIcon(popup, ICONS_LEVEL, n);
+                    i = Ov006_GetValueOfIcon(popup, ICONS_LEVEL, choice);
                     if (i != Ov006_GetFilter(cards, page->list, FILTER_LEVEL)) {
                         page->request.kind = LIST_REQUEST_FILTER;
                         page->request.a = FILTER_LEVEL;
@@ -138,7 +138,7 @@ int Ov006_UpdateListInput(ListPage *page) {
                     }
                     break;
                 case MENU_ATTRIBUTE:
-                    i = Ov006_GetValueOfIcon(popup, ICONS_ATTRIBUTE, n);
+                    i = Ov006_GetValueOfIcon(popup, ICONS_ATTRIBUTE, choice);
                     if (i != Ov006_GetFilter(cards, page->list, FILTER_ATTRIBUTE)) {
                         page->request.kind = LIST_REQUEST_FILTER;
                         page->request.a = FILTER_ATTRIBUTE;
@@ -146,7 +146,7 @@ int Ov006_UpdateListInput(ListPage *page) {
                     }
                     break;
                 case MENU_TYPE:
-                    i = Ov006_GetValueOfIcon(popup, ICONS_TYPE, n);
+                    i = Ov006_GetValueOfIcon(popup, ICONS_TYPE, choice);
                     if (i != Ov006_GetFilter(cards, page->list, FILTER_TYPE)) {
                         page->request.kind = LIST_REQUEST_FILTER;
                         page->request.a = FILTER_TYPE;
@@ -154,7 +154,7 @@ int Ov006_UpdateListInput(ListPage *page) {
                     }
                     break;
                 case MENU_ICON:
-                    i = Ov006_GetValueOfIcon(popup, ICONS_ICON, n);
+                    i = Ov006_GetValueOfIcon(popup, ICONS_ICON, choice);
                     if (i != Ov006_GetFilter(cards, page->list, FILTER_ICON)) {
                         page->request.kind = LIST_REQUEST_FILTER;
                         page->request.a = FILTER_ICON;
@@ -162,7 +162,7 @@ int Ov006_UpdateListInput(ListPage *page) {
                     }
                     break;
                 case MENU_GENRE:
-                    i = Ov006_GetValueOfIcon(popup, ICONS_GENRE, n);
+                    i = Ov006_GetValueOfIcon(popup, ICONS_GENRE, choice);
                     if (i != Ov006_GetFilter(cards, page->list, FILTER_GENRE)) {
                         page->request.kind = LIST_REQUEST_FILTER;
                         page->request.a = FILTER_GENRE;
@@ -178,8 +178,8 @@ int Ov006_UpdateListInput(ListPage *page) {
                 case MENU_JUMP_ICON:
                 case MENU_JUMP_LIMIT:
                 case MENU_JUMP_NEW:
-                    v = Ov006_GetSectionStart(cards, page->list, n, view->pictures);
-                    if (Ov006_SelectIndex(page, page->list, v)) {
+                    sectionStart = Ov006_GetSectionStart(cards, page->list, choice, view->pictures);
+                    if (Ov006_SelectIndex(page, page->list, sectionStart)) {
                         newRows = 1;
                     }
                     break;
@@ -194,13 +194,13 @@ int Ov006_UpdateListInput(ListPage *page) {
         }
     } else if (IsDialogOpen(dialog)) {
         if (Ov006_UpdateDialog(dialog)) {
-            n = dialog->answer;
-            v = dialog->number;
-            switch (v) {
+            answer = dialog->answer;
+            dialogNumber = dialog->number;
+            switch (dialogNumber) {
             case DIALOG_FINISH_SIDE:
             case DIALOG_FINISH_TRADE:
             case DIALOG_FINISH_DECK:
-                if (n == 0) {
+                if (answer == 0) {
                     Ov006_CloseDialog(dialog);
                     page->result = LIST_RESULT_BACK;
                     return 1;
@@ -215,11 +215,12 @@ int Ov006_UpdateListInput(ListPage *page) {
         }
     } else if (drag->active) {
         if (Ov006_UpdateDrag(drag)) {
-            Touch_GetPoint(&x2, &y2);
-            Ov006_FindTouchedInList(page, x2, y2, 0, page->list != LIST_RELATED, &dropped);
-            if (dropped.kind == TOUCH_BUTTON && (v = dropped.a) >= 14 && v <= 17) {
+            Touch_GetPoint(&dropX, &dropY);
+            Ov006_FindTouchedInList(page, dropX, dropY, 0, page->list != LIST_RELATED, &dropped);
+            if (dropped.kind == TOUCH_BUTTON && (dropButton = dropped.a) >= BUTTON_FIRST_LIST &&
+                    dropButton <= BUTTON_LAST_LIST) {
                 page->request.kind = LIST_REQUEST_MOVE;
-                page->request.a = v - BUTTON_FIRST_LIST;
+                page->request.a = dropButton - BUTTON_FIRST_LIST;
                 page->request.b = page->dragFrom;
             } else if (dropped.kind == TOUCH_LIST) {
                 page->request.kind = LIST_REQUEST_MOVE;
@@ -250,30 +251,30 @@ int Ov006_UpdateListInput(ListPage *page) {
                     case TOUCH_BUTTON:
                         i = touched.a;
                         page->button = i;
-                        if (i >= BUTTON_BACK && i <= BUTTON_FILTER_MARK && i != BUTTON_BACK
-                                && i != BUTTON_MORE_TEXT) {
-                            int n;
-                            int high;
+                        if (i >= BUTTON_BACK && i <= BUTTON_FILTER_MARK &&
+                                i != BUTTON_BACK && i != BUTTON_MORE_TEXT) {
+                            int buttonIndex;
+                            int buttonCount;
                             ButtonPlace *place;
 
                             switch (page->mode) {
                             case PAGE_DECK_EDIT:
                             case PAGE_DECK_TUNE:
                                 place = gOv006_MenuItemsDeckEdit;
-                                high = 12;
+                                buttonCount = 12;
                                 break;
                             case PAGE_TRADE_LIST:
                                 place = gOv006_MenuItemsTradeList;
-                                high = 11;
+                                buttonCount = 11;
                                 break;
                             default:
                                 place = gOv006_MenuItemsOther;
-                                high = 3;
+                                buttonCount = 3;
                                 break;
                             }
-                            for (n = 0; n < high; place++, n++) {
+                            for (buttonIndex = 0; buttonIndex < buttonCount; place++, buttonIndex++) {
                                 if (place->button == i) {
-                                    page->buttonPlace = n;
+                                    page->buttonPlace = buttonIndex;
                                     break;
                                 }
                             }
@@ -283,14 +284,14 @@ int Ov006_UpdateListInput(ListPage *page) {
                                 && touched.a <= BUTTON_LAST_MARK) {
                             if (touched.a >= BUTTON_FIRST_RELATED
                                     && touched.a <= BUTTON_LAST_RELATED) {
-                                n = touched.a - BUTTON_FIRST_RELATED;
+                                row = touched.a - BUTTON_FIRST_RELATED;
                             } else {
-                                n = touched.a - BUTTON_FIRST_MARK;
+                                row = touched.a - BUTTON_FIRST_MARK;
                             }
-                            if (n != view->row) {
+                            if (row != view->row) {
                                 newCard = 1;
                             }
-                            view->row = n;
+                            view->row = row;
                             page->cursorOnList = 1;
                         }
                         break;
@@ -322,15 +323,17 @@ int Ov006_UpdateListInput(ListPage *page) {
                 }
                 if (Touch_IsPressed() && (u32)page->mode <= PAGE_DECK_TUNE) {
                     if (touched.kind == TOUCH_CARD && page->list != LIST_RELATED) {
-                        n = Ov006_GetSelectedIndex(page, page->list);
-                        if (n >= 0) {
-                            u16 i = Ov006_GetShownCard(cards, page->list, n, view->pictures);
+                        selectedIndex = Ov006_GetSelectedIndex(page, page->list);
+                        if (selectedIndex >= 0) {
+                            u16 draggedCard = Ov006_GetShownCard(cards, page->list,
+                                    selectedIndex, view->pictures);
 
-                            if (Ov006_GetCardAmount(cards, page->list, i) > 0) {
+                            if (Ov006_GetCardAmount(cards, page->list, draggedCard) > 0) {
                                 Sound_FadeOut(SOUND_CURSOR, 0);
                                 PLAY_SOUND(SOUND_CARD_CATCH);
                                 Ov006_SetDragSource(drag, page->list, view->pictures);
-                                Ov006_StartDrag(drag, x - 16, y - 16, view->column, view->row, i);
+                                Ov006_StartDrag(drag, x - 16, y - 16, view->column,
+                                        view->row, draggedCard);
                                 page->dragFrom = page->list;
                             }
                         }
@@ -643,15 +646,15 @@ checkTime:
             current->first--;
         }
     }
-    n = Ov006_GetSelectedIndex(page, page->list);
-    if (n < 0) {
+    selectedIndex = Ov006_GetSelectedIndex(page, page->list);
+    if (selectedIndex < 0) {
         card = 0;
     } else {
-        card = Ov006_GetShownCard(cards, page->list, n, current->pictures);
+        card = Ov006_GetShownCard(cards, page->list, selectedIndex, current->pictures);
     }
     valid = Card_WasObtained(card);
-    n = Card_HasDuelUseMark(card);
-    Ov006_SetModelCard(&gOv006_ModelView, valid && n ? card : 0);
+    marked = Card_HasDuelUseMark(card);
+    Ov006_SetModelCard(&gOv006_ModelView, valid && marked ? card : 0);
     if (!Ov006_IsCardInfoShown(&gOv006_CardInfo)) {
         Ov006_ShowCardInfo(&gOv006_CardInfo, 1);
         if (page->mode == PAGE_CARD_LIST) {

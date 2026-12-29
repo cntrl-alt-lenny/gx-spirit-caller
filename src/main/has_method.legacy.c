@@ -1,3 +1,5 @@
+#include "game/secure_session.h"
+
 int has_method(unsigned char *p, int count, int stride, int target) {
     int i;
 

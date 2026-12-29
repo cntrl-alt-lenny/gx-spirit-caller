@@ -1,3 +1,4 @@
+#include "game/story_events.h"
 #include "game/system_work.h"
 
 extern void *Ov000_LoadScriptByName(const char *name);

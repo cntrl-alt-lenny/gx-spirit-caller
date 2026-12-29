@@ -1,5 +1,5 @@
 #include "../game/background_load.h"
-#include "game/ov002_banner.h"
+#include "../game/ov002_banner.h"
 #include <nitro/g2.h>
 #include <nitro/gx.h>
 #include <nitro/mi.h>
@@ -14,7 +14,6 @@ extern void MTX_SetScale22_(int *matrix, int a, int b);
 extern int Vram_ResetObjBanks(void);
 extern int Vram_ResetBgBanks(void);
 extern void G2x_SetBGyAffine_(u32, const struct Mtx22 *, int, int, int, int);
-extern void Ov002_StartDuelBannerMode(Ov002Banner *banner, unsigned int mode, int index);
 extern char gOv002_RoundBannerMode2Bg2Path[], gOv002_RoundBannerMode2Bg3Path[], gOv002_MatchRoundBannerPath[],
         gOv002_RoundNumberBannerFormat[];
 extern char gOv002_MainBg2Transform[], gOv002_MainBg3Transform[];

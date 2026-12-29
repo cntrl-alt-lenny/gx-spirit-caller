@@ -1,10 +1,8 @@
+#include "game/card_properties.h"
+#include "game/duelist.h"
+#include "game/story_chapters.h"
+
 struct SavedSystem;
-extern struct SavedSystem *GetSystemWork(void);
-extern int Duelist_PickCard(int duelist);
-extern void Card_GiveWithData(int card, int count);
-extern int Duelist_IsFirstMeeting(int duelist);
-extern int Story_GetChapter(void);
-extern int Story_GetPart(void);
 extern void *Ov000_LoadScript(int chapter, int part, int duelist, int kind);
 
 #include "game/system_work.h"

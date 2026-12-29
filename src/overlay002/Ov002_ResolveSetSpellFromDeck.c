@@ -1,15 +1,12 @@
 #include "game/ov002_effect_steps.h"
+#include "game/ov002_display_commands.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_queue_moves.h"
+#include "game/ov002_request.h"
+#include "game/ov002_resolve_moves.h"
 
 extern unsigned int Card_GetIcon(int id);
-extern int Ov002_FindFreeSpellZone(int self);
-extern void Ov002_QueueFlipCardDisplay(int player, int slot, int faceUp);
-extern void Ov002_QueueMoveCopyToSlot(int sourcePlayer, int area, int copy, int targetPlayer,
-        int slot, int faceUp, int battlePosition);
-extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
-extern void Ov002_QueueSendCardId(int player, int cardId);
-extern void Ov002_QueueDeckShuffle(int player);
-extern void Ov002_QueueWait(int threshold);
-extern void Ov002_RequestShowOtherDeck(int player);
 
 int Ov002_ResolveSetSpellFromDeck(Ov002Effect *effect) {
     switch (EFFECTS.resolveResult) {

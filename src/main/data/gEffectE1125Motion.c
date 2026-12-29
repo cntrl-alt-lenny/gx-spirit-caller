@@ -1,6 +1,6 @@
 #include "game/script_commands.h"
 
-extern unsigned char gEffectE1125MotionDecay[];
+#include "game/script_fragments.h"
 
 u32 gEffectE1125Motion[] = {
     SC_COPY(50, 35),

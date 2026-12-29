@@ -1,14 +1,14 @@
 #include "game/ov002_event_detail.h"
 #include "game/ov002_effect_steps.h"
-
-extern int Card_IsMonster(int id);
-extern int Ov002_CanSpecialSummonCard(int player, int cardId);
+#include "game/card_text.h"
+#include "game/ov002_summon_rules.h"
 
 /* The hand card at index filter, if it is a monster that can be Special Summoned and one of the
  * collected draw events (25) names its copy. */
 void Ov002_ListCardsForDestinyHeroDasher(int player, int unusedCard, int filter) {
     unsigned int side = player;
     unsigned int index = filter;
+    Ov002Player *owner;
     Ov002CardWord *hand;
     int id;
     unsigned int i;
@@ -19,8 +19,8 @@ void Ov002_ListCardsForDestinyHeroDasher(int player, int unusedCard, int filter)
     int offset;
 
     offset = (side & 1) * (int)sizeof(Ov002Player);
-    hand = (Ov002CardWord *)(offset + (int)&DUEL);
-    hand = (Ov002CardWord *)((char *)hand + 0x120);
+    owner = (Ov002Player *)(offset + (int)&DUEL);
+    hand = owner->hand;
     id = hand[index].id;
     if (Card_IsMonster(id) == 0) {
         return;

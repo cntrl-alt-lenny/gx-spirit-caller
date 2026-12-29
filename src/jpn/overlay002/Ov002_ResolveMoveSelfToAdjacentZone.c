@@ -1,7 +1,5 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_IsZoneFreeIncludingBattle(int player, int slot);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
+#include "../game/ov002_queue.h"
 
 /* The target is the zone, with the slot in the high byte. */
 int Ov002_ResolveMoveSelfToAdjacentZone(Ov002Effect *effect) {

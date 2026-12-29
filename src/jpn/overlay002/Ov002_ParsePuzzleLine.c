@@ -4,7 +4,6 @@
 #include <runtime/string_compare.h>
 
 extern int sscanf(const char *src, const char *format, ...);
-extern Ov002CardWord Ov002_MakePuzzleCard(int player, int id);
 extern unsigned char gOv002_PuzzleEndMark[]; /* "[END]" */
 extern unsigned char gOv002_PuzzleKeyTurnPlayer[]; /* "TurnPlayer" */
 extern unsigned char gOv002_PuzzlePlayerLpKey[]; /* "PlayerLP" */

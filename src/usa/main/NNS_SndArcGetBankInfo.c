@@ -1,3 +1,5 @@
+#include "../game/sound_archive.h"
+
 typedef struct {
     int count;
     int entry[1];
@@ -8,42 +10,35 @@ typedef struct {
     int rel[8];
 } Hdr;
 
-typedef struct {
-    char _pad[0x8c];
-    Hdr *h;
-} Mgr;
-
-extern Mgr *gSndArcCurrent;
-
 void *NNS_SndArcGetBankInfo(int idx) {
-    Mgr *g = gSndArcCurrent;
-    int o = g->h->rel[2];
-    RelTable *t;
-    int v;
+    SndArc *archive = gSndArcCurrent;
+    int tableOffset = ((Hdr *)archive->info)->rel[2];
+    RelTable *table;
+    int entryOffset;
     void *result;
 
-    if (o == 0) {
-        t = 0;
+    if (tableOffset == 0) {
+        table = 0;
     } else {
-        t = (RelTable *)((char *)g->h + o);
+        table = (RelTable *)((char *)archive->info + tableOffset);
     }
-    if (t == 0) {
+    if (table == 0) {
         return 0;
     }
     if (idx < 0) {
         return 0;
     }
-    if ((unsigned int)idx >= (unsigned int)t->count) {
+    if ((unsigned int)idx >= (unsigned int)table->count) {
         return 0;
     }
-    v = t->entry[idx];
+    entryOffset = table->entry[idx];
     {
-        char *h_reload = (char *)g->h;
+        char *info = (char *)archive->info;
 
-        if (v == 0) {
+        if (entryOffset == 0) {
             result = 0;
         } else {
-            result = h_reload + v;
+            result = info + entryOffset;
         }
     }
     return result;

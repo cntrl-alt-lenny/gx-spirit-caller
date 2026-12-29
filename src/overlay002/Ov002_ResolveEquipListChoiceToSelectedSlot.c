@@ -1,33 +1,25 @@
+#include "game/ov002_turn_view.h"
+#include "game/ov002_chain_state.h"
 #include "game/ov002_choice_ids.h"
 #include "game/ov002_areas.h"
-#include "game/ov002_effect.h"
+#include "game/card_data.h"
+#include "game/ov002_dialog_text.h"
+#include "game/ov002_display_commands.h"
+#include "game/ov002_events.h"
+#include "game/ov002_list_actions.h"
+#include "game/ov002_prompt.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_queue_moves.h"
+#include "game/ov002_slot_stats.h"
 
 /* targets[0] keeps the chosen card's id, targets[1] its copy. */
 typedef struct { unsigned int id:13; unsigned int flag:1; unsigned int rest:8; unsigned int count:8; unsigned int top:2; } Entry;
-extern struct { char pad[0x5a8]; int state; } gOv002_Chain;
-extern struct { char pad[0xd70]; int a; int b; int c; } data_ov002_022d016c;
-extern char *Card_GetName(int id);
-extern void Ov002_ShowPrompt(int player, int text);
-extern void Ov002_OpenCardList(int player,int mode,int card,int filter);
 struct Ov002CardWord;
-extern struct Ov002CardWord *Ov002_GetChosenListCard(void);
-extern int Ov002_FindFreeSpellZone(int self);
-extern void Ov002_QueueEquipLink(int player, int packedSource, int packedTarget);
-extern void Ov002_QueueMoveCopyToSlot(int sourcePlayer,int area,int copy,int targetPlayer,int slot,
-        int faceUp,int battlePosition);
-extern void Ov002_QueueShowTargetCopy(int player,int area,int copy);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect,int player,int slot);
-extern int Ov002_CanActivateEffect(Ov002Effect *effect, Ov002Effect *context);
-extern void Ov002_StartSlotSelection(int player,int selectionCard,int filter);
-extern int Ov002_IsTargetPicked(void);
-extern void Ov002_FormatText(char *destination,int format, const char *replacement);
 int Ov002_ResolveEquipListChoiceToSelectedSlot(Ov002Effect *self, Ov002Effect *q) {
     char text[256];
     Entry *entry;
     int a, total, slot, result;
-    switch(gOv002_Chain.state) {
+    switch(gOv002_Chain.resolveResult) {
     case 0x80:
         result = Ov002_CanActivateEffect(self,q);
         if (result == 0) return 0;
@@ -53,8 +45,8 @@ int Ov002_ResolveEquipListChoiceToSelectedSlot(Ov002Effect *self, Ov002Effect *q
         return 0x7b;
     case 0x7b:
         if (Ov002_IsTargetPicked() == 0) return 0x7c;
-        total = data_ov002_022d016c.b + data_ov002_022d016c.c;
-        a = data_ov002_022d016c.a;
+        total = data_ov002_022d016c.selectedArea + data_ov002_022d016c.selectedIndex;
+        a = data_ov002_022d016c.selectedPlayer;
         slot = Ov002_FindFreeSpellZone(self->player);
         Ov002_QueueMoveCopyToSlot(self->player,GRAVE,self->targets[1],self->player,slot,1,0);
         result = (u8)self->player | ((u8)slot << 8);
@@ -66,5 +58,4 @@ int Ov002_ResolveEquipListChoiceToSelectedSlot(Ov002Effect *self, Ov002Effect *q
     }
     return 0;
 }
-
 

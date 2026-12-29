@@ -1,8 +1,9 @@
+#include "../game/deck.h"
+#include "../game/system_calls.h"
 #include "../game/ov006_core.h"
 
+
 extern char gOv006_FormatRecipeSource[];
-extern unsigned int Recipe_GetNumberOfPerson(int person);          
-extern int Duelist_GetPerson(int duelist);          /* one number for all the looks of a duelist */
 #define DUELISTS 96
 
 int Ov006_DrawRecipeSource(RecipePage *page) {

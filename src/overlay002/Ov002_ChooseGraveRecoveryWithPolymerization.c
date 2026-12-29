@@ -1,8 +1,7 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_FindLastInGraveById(int player, int cardId);
-extern int Ov002_CanActivateRecoverFusionMaterial(Ov002Effect *effect, Ov002Effect *previous);
-extern int Ov002_ChooseListTarget(Ov002Effect *effect, Ov002Effect *unusedPrevious);
+#include "game/ov002_activation_summon.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_choose_targets.h"
 
 int Ov002_ChooseGraveRecoveryWithPolymerization(Ov002Effect *effect, Ov002Effect *previous) {
     int state = EFFECTS.choiceState;
@@ -18,25 +17,24 @@ int Ov002_ChooseGraveRecoveryWithPolymerization(Ov002Effect *effect, Ov002Effect
         int player = effect->player;
         int result = Ov002_FindLastInGraveById(player, POLYMERIZATION);
         if (result < 0) {
-            goto done;
+            break;
         }
         {
-            int bit0b = effect->player;
-            Ov002CardWord *rec = &DUEL.players[bit0b & 1].grave[result];
-            Ov002_AddListTarget(effect, bit0b, GRAVE, COPY_AT(rec));
+            int gravePlayer = effect->player;
+            Ov002CardWord *rec = &DUEL.players[gravePlayer & 1].grave[result];
+            Ov002_AddListTarget(effect, gravePlayer, GRAVE, COPY_AT(rec));
         }
         {
-            Ov002CardWord *c1 = Ov002_GetChosenListCard();
-            int c2 = Ov002_GetChosenListArea();
-            Ov002CardWord *c3 = Ov002_GetChosenListCard();
-            Ov002CardWord *c4 = Ov002_GetChosenListCard();
-            Ov002_AddListTarget(effect, c1->player, c2, c4->index * 2 + c3->player);
+            Ov002CardWord *chosen = Ov002_GetChosenListCard();
+            int area = Ov002_GetChosenListArea();
+            Ov002CardWord *ownerCard = Ov002_GetChosenListCard();
+            Ov002CardWord *indexCard = Ov002_GetChosenListCard();
+            Ov002_AddListTarget(effect, chosen->player, area, indexCard->index * 2 + ownerCard->player);
         }
     }
-        goto done;
+        break;
     default:
         break;
     }
-done:
     return 1;
 }

@@ -1,12 +1,10 @@
 #include "game/ov002_effect.h"
-
-extern int Ov002_GetHandSendCostCount(Ov002Effect *p);
-extern int Ov002_HasSendableHandCost(int player, int remaining, int excluded, int check, int kind);
-extern int Ov002_CountListableCards(int player, int card, int filter);
+#include "game/ov002_costs.h"
+#include "game/ov002_list_actions.h"
 
 int Ov002_CanActivateSpellReproduction(Ov002Effect *p)
 {
-    if (p->event != 0x23) {
+    if (p->event != EVENT_USE_SPELL_TRAP_TABLE) {
         if (!Ov002_HasSendableHandCost(p->player, Ov002_GetHandSendCostCount(p), p->copy, 0, 1)) {
             return 0;
         }

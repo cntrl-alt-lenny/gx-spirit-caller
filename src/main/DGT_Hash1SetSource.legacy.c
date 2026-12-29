@@ -1,7 +1,6 @@
 #include "game/digest_state.h"
 
 extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
-extern void ProcessBlock(Md5Context *ctx);
 
 void DGT_Hash1SetSource(Md5Context *ctx, const unsigned char *data, unsigned int len) {
     unsigned int off;

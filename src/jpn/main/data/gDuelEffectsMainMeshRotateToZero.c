@@ -1,4 +1,7 @@
-unsigned char gDuelEffectsMainMeshRotateToZero[16] = {
-    0x0c, 0x00, 0x00, 0x48, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-    0x00, 0x00, 0x00, 0x11,
+#include "../../game/script_commands.h"
+#include "../../game/script_fragments.h"
+
+u32 gDuelEffectsMainMeshRotateToZero[4] = {
+    SC_ROTATE(OPERAND_NUMBER, SC_BLOCK, 12, 0, 0, 0),
+    SC_RETURN,
 };

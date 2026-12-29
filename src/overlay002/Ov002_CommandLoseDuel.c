@@ -6,7 +6,6 @@
 enum { RESULT_PLAYER_LOSS = 11 };
 
 #include "game/ov002_screen_command.h"
-extern int Ov002_IsScreenCommandBusy(int screen);
 
 /* COMMAND.a is the reason, RESULT_... It is stored as the result of the other player, who wins. */
 void Ov002_CommandLoseDuel(void) {

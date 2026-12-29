@@ -1,15 +1,14 @@
+#include "../game/ov002_duel_info.h"
 #include "../game/ov002_command.h"
+#include "../game/ov002_effects.h"
+#include "../game/ov002_records.h"
+#include "../game/ov002_screen.h"
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_slot_stats.h"
 
 extern unsigned char gOv002_Duel_SlotCounter[];
-extern int gOv002_DuelInfo[];
 extern int Card_GetMaxCounters(int card);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern void Ov002_AddToDuelRecord(int id, int amount);
-extern void Ov002_AppendSlotEffect(int player, int slot, int kindAndParameter, int pair, int value);
-extern int Ov002_CountSlotEffectsByKind(int player, int slot, int effectId, int kind);
-extern void Ov002_RemoveEffectsById(int index, int effectId, int removeAll);
 #include "../game/ov002_screen_command.h"
-extern int Ov002_IsScreenCommandBusy(int screen);
 
 void Ov002_CommandChangeCounters(void) {
     int player = COMMAND_PLAYER;
@@ -36,7 +35,7 @@ void Ov002_CommandChangeCounters(void) {
                     count = 0;
                 }
                 *counter = count;
-                if (player == gOv002_DuelInfo[1]) {
+                if (player == gOv002_DuelInfo.localPlayer) {
                     if (change < 0) {
                         Ov002_AddToDuelRecord(0x2f, previous - count);
                     } else {

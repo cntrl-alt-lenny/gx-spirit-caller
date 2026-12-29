@@ -1,3 +1,4 @@
+#include "game/peer_socket.h"
 #include "game/datagrams.h"
 
 /* The disposer of a list of connections: frees the one that an item points to. */

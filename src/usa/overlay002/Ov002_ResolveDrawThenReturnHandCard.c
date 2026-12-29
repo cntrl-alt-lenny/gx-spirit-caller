@@ -1,8 +1,7 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_ResolveDrawCards(Ov002Effect *effect, Ov002Effect *unusedPrevious);
-extern void Ov002_RequestChooseHandCard(int player, int effectId);
-extern void Ov002_QueueMoveCopyHandToDeck(int player, int index, unsigned int onTop);
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_request.h"
+#include "../game/ov002_resolve_moves.h"
 
 int Ov002_ResolveDrawThenReturnHandCard(Ov002Effect *effect, Ov002Effect *previous) {
     switch (EFFECTS.resolveResult) {

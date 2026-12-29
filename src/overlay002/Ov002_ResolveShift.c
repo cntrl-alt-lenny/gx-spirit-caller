@@ -1,9 +1,6 @@
+#include "game/ov002_turn_view.h"
 #include "game/ov002_effect.h"
-
-extern struct { char _pad[0xd0]; unsigned int f_d0; } data_ov002_022d016c;
-extern int Ov002_ResolveRedirectEffectTarget(Ov002Effect *effect, Ov002Effect *previous);
-extern int Ov002_ResolveRedirectAttackToStoredTarget(Ov002Effect *effect,
-        Ov002Effect *unusedPrevious);
+#include "game/ov002_resolve.h"
 
 int Ov002_ResolveShift(Ov002Effect *a, Ov002Effect *b) {
     unsigned int v;
@@ -14,7 +11,7 @@ int Ov002_ResolveShift(Ov002Effect *a, Ov002Effect *b) {
     case 1:
         return Ov002_ResolveRedirectEffectTarget(a, b);
     case 2:
-        v = data_ov002_022d016c.f_d0;
+        v = data_ov002_022d016c.flags;
         if (v & 1) {
             return 0;
         }

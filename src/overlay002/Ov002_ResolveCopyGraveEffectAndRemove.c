@@ -1,8 +1,6 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_FindInGrave(int player, int copy);
-extern int Ov002_ResolveEffect(Ov002Effect *effect, Ov002Effect *previous);
-extern void Ov002_QueueRemoveFromPlayByGraveCopy(int player, void *card, int opposing);
+#include "game/ov002_card_search.h"
+#include "game/ov002_queue_moves.h"
 
 /* Temporarily resolve the chosen Trap under its own ID before removing its copy. */
 int Ov002_ResolveCopyGraveEffectAndRemove(Ov002Effect *effect, Ov002Effect *previous) {

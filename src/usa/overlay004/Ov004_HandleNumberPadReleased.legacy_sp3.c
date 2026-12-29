@@ -1,13 +1,10 @@
 #include "ov004_wifi.h"
 
-extern const u8 gOv004_NumberPadButtonCodes[];
-extern const u8 gOv004_NumberPadSmallKeyCodes[];
 extern const UiPoint gOv004_NumberPadKeySize;
 extern const UiPoint gOv004_NumberPadSmallKeySize;
 extern const UiPoint gOv004_NumberPadButtonSize;
 extern const UiPoint gOv004_NumberPadSmallKeyCorners[];
 extern const UiPoint gOv004_NumberPadButtonCorners[];
-extern const u8 gOv004_NumberPadCodes[];
 extern const UiPoint gOv004_NumberPadKeyCorners[];
 
 /* Stylus release on the on-screen number pad. The key under the stylus is pressed only if it is the
@@ -27,7 +24,7 @@ void Ov004_HandleNumberPadReleased(void) {
             if (gOv004_NumberPad->touched != i) {
                 return;
             }
-            gOv004_NumberPad->typed = gOv004_NumberPadCodes[i];
+            gOv004_NumberPad->typed = gOv004_NumberPadCodes.values[i];
             gOv004_NumberPad->cursor = i;
             Ov004_ShowNumberPadCursor();
             return;
@@ -40,7 +37,7 @@ void Ov004_HandleNumberPadReleased(void) {
             if (gOv004_NumberPad->touched != i + 10) {
                 return;
             }
-            gOv004_NumberPad->typed = gOv004_NumberPadSmallKeyCodes[i];
+            gOv004_NumberPad->typed = gOv004_NumberPadSmallKeyCodes.values[i];
             gOv004_NumberPad->cursor = i + 10;
             Ov004_ShowNumberPadCursor();
             return;
@@ -53,7 +50,7 @@ void Ov004_HandleNumberPadReleased(void) {
             if (gOv004_NumberPad->touched != i + 12) {
                 return;
             }
-            gOv004_NumberPad->typed = gOv004_NumberPadButtonCodes[i];
+            gOv004_NumberPad->typed = gOv004_NumberPadButtonCodes.values[i];
             gOv004_NumberPad->cursor = i + 12;
             Ov004_ShowNumberPadCursor();
             return;

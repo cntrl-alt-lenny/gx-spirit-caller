@@ -2,22 +2,15 @@
 #include "../game/ov002_battle.h"
 #include "../game/ov002_turn.h"
 #include "game/ov002_decision_cards.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_field_selection.h"
+#include "../game/ov002_list_actions.h"
+#include "../game/ov002_prediction.h"
+#include "../game/ov002_summon.h"
+#include "../game/ov002_summon_rules.h"
 
 extern const Ov002AiRule gOv002_AiCardRules[];
-extern int Ov002_AiTryActivateCard(int player, const Ov002AiRule *rule);
-extern int Ov002_GetCardListCount(void);
-extern int Ov002_GetVisibleListCardId(int index);
-extern int Ov002_FindInDeckById(int player, int id);
-extern int Ov002_FindLastInGraveById(int player, int cardId);
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_CountSpellsAndTraps(int a);
-extern int Ov002_CanChangeBattlePosition(int player, int slot);
-extern int Ov002_CanFlipSummon(int player, int slot);
-extern int Ov002_ListCards(int player, int card, int filter);
-extern int Ov002_CountFittingSlotsOf(Ov002Effect *effect, int player);
-extern void Ov002_RecordSelectedAction(int player, int area, int index, int action);
-extern void Ov002_RunAreaAction(int player, int area, int cardId, int copy);
-extern int Ov002_AiCompareBoards(int player);
 
 enum { AI_CARD_RULE_COUNT = 276 };
 /* The list of every card in an area that has an action available. */

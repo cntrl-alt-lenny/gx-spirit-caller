@@ -1,8 +1,5 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource,
-        u16 kindAndParameter, u16 value);
+#include "game/ov002_effects.h"
 
 /* Tries to link this card to each target that is still there and still fits (face down). */
 int Ov002_ResolveXingZhenHu(Ov002Effect *effect) {

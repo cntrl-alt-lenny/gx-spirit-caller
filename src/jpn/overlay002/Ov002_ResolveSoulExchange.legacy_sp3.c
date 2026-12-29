@@ -1,9 +1,5 @@
 #include "../game/ov002_effect_steps.h"
-
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
-extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource,
-        u16 kindAndParameter,
-        u16 value);
+#include "../game/ov002_effects.h"
 
 /* The player gets an effect even if the card was negated. If it was not, and the target is still
  * there, it tries to give the target one that names the player. */

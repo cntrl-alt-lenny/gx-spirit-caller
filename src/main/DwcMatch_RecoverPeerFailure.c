@@ -1,9 +1,7 @@
+#include "game/datagrams.h"
 #include <nitro/os_time.h>
 
 #include "game/dwc_match.h"
-
-extern void GsNat_CancelNegotiation(int cookie);
-extern void GsReport_ReportStateChange(struct GsReport *report);
 
 /* Gives up on the peer `profileId` that was on its way in, and goes back to what the match type
  * was doing; a host first has the others drop it. Returns 0 when the matching has failed. */

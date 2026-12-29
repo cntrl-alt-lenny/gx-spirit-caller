@@ -1,7 +1,6 @@
 #include "game/ov002_turn.h"
-
-extern int Card_IsMonster(int id);
-extern int Ov002_GetSlotCardId(int player, int slot);
+#include "game/card_text.h"
+#include "game/ov002_slot_stats.h"
 
 /* The lowest serial among the active copies of a card now on the player's side, or 0. A monster
  * that is being taken off the field does not count. */

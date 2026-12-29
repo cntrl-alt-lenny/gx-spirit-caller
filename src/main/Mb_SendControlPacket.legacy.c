@@ -1,6 +1,5 @@
+#include "game/download_images.h"
 #include "game/download_play.h"
-
-extern int Mb_SendPacket(int size, int aids, void *packet);
 
 int Mb_SendControlPacket(int type, int aids) {
     MbCommand command;

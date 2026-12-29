@@ -1,4 +1,11 @@
+#include "../game/heap_ops.h"
+#include "../game/sequence_player.h"
+#include "../game/sound_capture.h"
+#include "../game/sound_playback.h"
+#include "../game/thread_ops.h"
 #include "../game/sound_mutexes.h"
+
+/* Sound_StopCaptureEffect  stops the capture effect */
 
 #include <nitro/os_sync.h>
 #include <nitro/os_thread.h>
@@ -7,15 +14,7 @@
 extern OSThread gSoundLoaderThread;
 extern OSThread gSoundStreamThread;
 
-extern void NNS_SndStopSoundAll(void);
-extern void Sound_StopCaptureEffect(void);        /* stops the capture effect */
-extern void Snd_StopCaptureMode2(void);
-extern int Snd_IsCaptureActive(void);
-extern void Snd_StopCaptureThread(void);
 struct SndHeap;
-extern void NNS_SndHeapDestroy(struct SndHeap *p);
-extern void OS_DestroyThread(OSThread *thread);
-extern void Heap_Finalise(void *heap);
 
 /* Stops all sounds and the stream, load and capture threads, and gives up the heaps. */
 void Sound_Shutdown(void) {

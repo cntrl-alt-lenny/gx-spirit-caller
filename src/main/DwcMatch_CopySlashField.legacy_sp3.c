@@ -1,3 +1,4 @@
+#include "game/dwc_peers.h"
 #include <runtime/string_size.h>
 
 extern void MI_CpuCopyBytes(const void *src, void *dst, int n);

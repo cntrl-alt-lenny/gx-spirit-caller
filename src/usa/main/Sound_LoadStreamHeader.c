@@ -1,8 +1,7 @@
+#include "../game/sound_files.h"
 #include <nnsys/fnd.h>
 #include <nnsys/snd_arc.h>
 #include "../game/sound.h"
-
-extern void *NNS_SndArcGetStrmInfo(int strm);
 
 /* Like Sound_LoadArchiveFile for the header of a stream. player is not used. Returns 1, or 0 on
  * failure and in direct mode. */

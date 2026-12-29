@@ -1,23 +1,18 @@
+#include "game/ov002_decision_cards.h"
+#include "game/ov002_effect_cards.h"
 #include "game/ov002_battle.h"
 #include "game/ov002_summon.h"
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_slot_stats.h"
+#include "game/ov002_summon_materials.h"
+#include "game/ov002_summon_rules.h"
 
 enum {
-    DARK_MAGICIAN = 0xfc9,
-    BLUE_EYES_ULTIMATE_DRAGON = 0x1122,
-    ZOA = 0x112d,
-    THE_SANCTUARY_IN_THE_SKY = 0x175e,
-    ARMED_DRAGON_LV7 = 0x17db,
-    HELIOS_THE_PRIMORDIAL_SUN = 0x19f6
+    BLUE_EYES_ULTIMATE_DRAGON = 0x1122
 };
 
 extern int Card_HasSameName(int first, int second);
 extern int Card_IsInSet152E_17C7_17C8_17C9_18B1_18B2(int card);
-extern int Ov002_CountSlotLinksById(int player, int slot, int sourceId);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
-extern int Ov002_IsFieldSpell(int cardId);
-extern int Ov002_GetSlotLevel(int player, int slot);
-extern int Ov002_GetSlotType(int player, int slot);
 
 int Ov002_MatchesSpecialSummonTribute(int player, int area, int index) {
     int slot = area + index;

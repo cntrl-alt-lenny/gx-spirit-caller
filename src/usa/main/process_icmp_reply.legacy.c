@@ -1,5 +1,6 @@
 /* Gives the reply to a ping to the socket that sent it. The id is the low half of the address of the
  * socket's thread, the sequence number is in localPort. */
+#include "../game/network_packets.h"
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 

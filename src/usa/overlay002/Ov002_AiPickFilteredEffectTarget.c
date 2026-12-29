@@ -2,25 +2,15 @@
 #include "../game/ov002_turn.h"
 #include "game/ov002_ai_cards.h"
 #include "../game/ov002_effects.h"
+#include "../game/ov002_ai_event.h"
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_field_selection.h"
+#include "../game/ov002_list_actions.h"
+#include "../game/ov002_prediction.h"
+#include "../game/ov002_slot_stats.h"
 
-extern u32 Ov002_GetSlotMaskWhere(void *effect, Ov002SlotTest test);
 extern unsigned int Card_GetLevel(int id);
 extern int Card_IsFusion(int id);
-extern int Ov002_GetSlotLevel(int player, int slot);
-extern int Ov002_CountListableCards(int player, int card, int filter);
-extern void Ov002_RecordSelectedAction(int player, int area, int index, int action);
-extern void Ov002_ClearSelectionAction(void);
-extern int Ov002_AiPickPriorityOrStrongSlot(int player, u32 mask, int excludeConditional);
-extern int Ov002_AiPickExpendableSlot(int player, u32 mask, int limitTo1400);
-extern int Ov002_AiPickWeakNonPrioritySlot(int player, u32 mask);
-extern int Ov002_AiPickMaskedMonsterByStats(int player, u32 mask, int attackOrder,
-        int defenceOrder);
-extern int Ov002_AiPickSlotByScore(int player, unsigned int mask, Ov002AiScore scoreSlot);
-extern int Ov002_AiPickRandomSlot(int player, u32 mask);
-extern int Ov002_AiFindLevelUpCard(int player, int slotIndex);
-extern int Ov002_AiScoreCard6808Target(int player, int slotIndex);
-extern int Ov002_AiScoreByBaseAttack(int player, int slotIndex);
-extern int Ov002_AiIsPreviousOpposingLinkTarget(int player, int slotIndex);
 
 /* Records a target among the slots that `filter` allows for the effect being chained, if any. An
  * effect without a rule here, or whose rule finds nothing, gets a random slot, the opponent's before

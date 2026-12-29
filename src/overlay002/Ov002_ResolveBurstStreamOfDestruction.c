@@ -1,13 +1,13 @@
+#include "game/card_ids.h"
 #include "game/ov002_effect.h"
+#include "game/ov002_resolve_moves.h"
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_slot_stats.h"
 
-extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Card_HasSameName(int first, int second);
-extern int Ov002_IsSlotUnaffectedByEffect(Ov002Effect *effect, int player, int slot);
 extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effectKey,
         int kindAndParameter,
         unsigned short value);
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
-extern int Ov002_ResolveDestroyFittingSlots(Ov002Effect *effect, Ov002Effect *unusedPrevious);
 
 int Ov002_ResolveBurstStreamOfDestruction(Ov002Effect *effect, Ov002Effect *previous) {
     int i;
@@ -15,9 +15,10 @@ int Ov002_ResolveBurstStreamOfDestruction(Ov002Effect *effect, Ov002Effect *prev
     if (effect->effectNegated) {
         return 0;
     }
-    if (effect->event != 0x23) {
+    if (effect->event != EVENT_USE_SPELL_TRAP_TABLE) {
         for (i = 0; i <= 4; i++) {
-            if (Card_HasSameName(Ov002_GetSlotCardId(effect->player, i), 0xfa7) != 0
+            if (Card_HasSameName(Ov002_GetSlotCardId(effect->player, i),
+                    BLUE_EYES_WHITE_DRAGON_0FA7) != 0
                 && Ov002_IsSlotUnaffectedByEffect(effect, effect->player, i) != 0) {
                 Ov002_QueueAddSlotEffect(effect->player, i, effect->id, 1, 0);
             }

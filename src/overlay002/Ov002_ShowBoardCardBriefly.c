@@ -1,8 +1,7 @@
 #include "game/ov002_markers.h"
+#include "game/ov002_view.h"
 
 enum { PREVIEW_TICKS = 96 };
-
-extern void Ov002_SetCardTextView(int showText);
 
 void Ov002_ShowBoardCardBriefly(Ov002BoardMarkers *board, int player, int area, int index) {
     Ov002Cursor location;

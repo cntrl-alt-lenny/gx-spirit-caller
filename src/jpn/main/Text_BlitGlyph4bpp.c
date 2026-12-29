@@ -1,4 +1,4 @@
-#include "game/glyph_tiles.h"
+#include "../game/glyph_tiles.h"
 typedef unsigned int u32;
 
 static inline u32 blend(u32 pixels, u32 bg) {

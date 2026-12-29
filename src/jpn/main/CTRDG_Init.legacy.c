@@ -1,16 +1,12 @@
+#include "../game/cartridge_slot.h"
+#include "../game/pxi_callbacks.h"
 #include <nitro/pxi.h>
 
 extern int gCtrdgInitialized, gCtrdgPulledOut;
 extern int (*gCtrdgPulledOutCallback)(int);
 extern unsigned char gCtrdgTaskThreadMemory[];
-extern void Cartridge_InitLock(void), Cartridge_InitSharedInfo(void);
-extern int PXI_IsCallbackReady(int tag, int processor);
-extern void PXI_SetFifoRecvCallback(int slot, void (*value)(int, unsigned int, int));
 extern void CTRDGi_CallbackForInitModuleInfo(int, int);
-extern void CTRDGi_PulledOutCallback(int, int value);
-extern void CTRDGi_CallbackForSetPhi(void);
 extern void CTRDGi_InitTaskThread(void *self);
-extern void CTRDG_Enable(int);
 
 void CTRDG_Init(void) {
     if (gCtrdgInitialized) {

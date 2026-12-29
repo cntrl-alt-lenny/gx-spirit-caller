@@ -1,5 +1,6 @@
+#include "../game/datagrams.h"
+
 extern struct Gt2Connection *Dwc_FindPlayerConnection(int key);
-extern int Gt2_GetSendBufferSpace(struct Gt2Connection *connection);
 
 /* Keep 519 bytes of the send buffer in reserve. */
 int DwcData_GetSendSpace(int playerId) {

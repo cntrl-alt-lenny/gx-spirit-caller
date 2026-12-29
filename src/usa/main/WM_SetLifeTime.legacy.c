@@ -1,7 +1,5 @@
+#include "../game/wireless_library.h"
 #include <nitro/wm.h>
-
-extern void WMi_SetCallbackTable(int index, int callback);
-extern int WMi_SendCommand(int command, unsigned short count, ...);
 
 int WM_SetLifeTime(int callback, int b, int c, int d, unsigned short e) {
     int r = WMi_CheckIdle();

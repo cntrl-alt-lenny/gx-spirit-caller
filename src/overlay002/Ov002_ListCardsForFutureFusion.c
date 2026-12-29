@@ -1,10 +1,7 @@
 #include "game/ov002_effect_choices.h"
 #include "game/ov002_field.h"
-
-/* Whether the player's restrictions let the card's type and attribute be summoned. */
-extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
-extern int Ov002_CanFuseFromDeck(int player, int fusionId);
-extern int Ov002_GetDeckFusionMaterialAction(int player, int area, int index);
+#include "game/ov002_fusion_rules.h"
+#include "game/ov002_summon_rules.h"
 
 /* With no Fusion Monster chosen yet, lists those the deck can make. Otherwise lists the deck's
  * materials. */

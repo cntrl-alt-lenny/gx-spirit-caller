@@ -1,4 +1,5 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/ov002_target_monster.h"
 
 /* Slot flag 4 marks a Special Summoned monster. */
 int Ov002_FitsSlotSpecialSummonedMonster(Ov002Effect *effect, int player, int slot) {

@@ -1,7 +1,6 @@
 #include "ov004_wifi.h"
 
-extern u8 gOv004_TextEntryColumns[];
-extern u8 gOv004_TextEntryRows[];
+extern const u8 gOv004_TextEntryColumns[];
 
 void Ov004_PlaceTextEntryCursor(void) {
     int sel = gOv004_TextEntry->length;
@@ -13,5 +12,5 @@ void Ov004_PlaceTextEntryCursor(void) {
         row = 1;
     }
     UiOam_SetPosition(gOv004_TextEntry->cursor, gOv004_TextEntryColumns[col],
-                      gOv004_TextEntryRows[row]);
+                      gOv004_TextEntryRows.values[row]);
 }

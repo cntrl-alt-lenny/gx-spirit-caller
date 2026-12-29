@@ -1,8 +1,7 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
+#include "game/ov002_card_search.h"
 
-extern unsigned int Ov002_Random(unsigned int upperBound);
-extern int Ov002_ShouldOpenHand(int player);
 extern int Card_IsFusion(int id);
 
 int Ov002_AiChooseDeclaredCardId(int player, int id) {

@@ -1,20 +1,18 @@
+#include "game/object_model.h"
 #include "game/display_tables.h"
 
 #include <nitro/g3.h>
 
 #include "game/object3d.h"
 
-struct M {
-    int v[16];
-};
+#include "game/texture_matrices.h"
+
 typedef struct {
     int pad;
     signed int frame : 10;
     signed int rest : 22;
 } VisibilityState;
 
-extern int Object3d_ApplyMaterial(Object3d *object, int materialIndex);
-extern void G3d_LoadTextureMatrix(struct M * m);
 extern void MI_SendGXCommand(u32 dmaNo, void *src, u32 size);
 extern int gGxDmaChannel;
 
@@ -72,7 +70,7 @@ void Object3d_DrawNode(Object3d *object, int nodeIndex) {
                     }
                 }
                 if (object->textureMatrices && object->textureMatrices[object->model.drawIndices[pos]]) {
-                    G3d_LoadTextureMatrix((struct M *)object->textureMatrices[object->model.drawIndices[pos]]);
+                    G3d_LoadTextureMatrix(object->textureMatrices[object->model.drawIndices[pos]]);
                     REG_MTX_MODE = MTX_MODE_POSITION_VECTOR;
                 }
                 if (!object->model.matrices) {

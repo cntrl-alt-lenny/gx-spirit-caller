@@ -2,7 +2,6 @@
 #include "game/file_system.h"
 
 extern FSArchive *gFsArchiveList;
-extern FsDirPosition gFsCurrentDir;
 
 void FS_ReleaseArchiveName(FSArchive *archive) {
     int saved;

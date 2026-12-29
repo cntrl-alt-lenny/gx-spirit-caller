@@ -1,7 +1,4 @@
-/* Wifi_FindErrorText: iterate function-pointer array calling each with
- * (p, abs(b)); return first index where the callback returns 1, else
- * return -1.
- */
+/* Match the absolute error code and return the first matching index, or -1. */
 
 #include "../game/wifi_error.h"
 

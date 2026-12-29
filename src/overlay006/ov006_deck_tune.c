@@ -55,17 +55,17 @@ int Ov006_InitDeckTuneScreens(int use3d) {
 }
 
 int Ov006_CloseDeckTuneScreens(void) {
-    CloseScreens(&gOv006_DeckTune);
+    CloseScreens(&gOv006_DeckTune.uses3d);
     return 1;
 }
 
 int Ov006_UpdateDeckTuneScripts(void) {
-    UpdateScripts(&gOv006_DeckTune);
+    UpdateScripts(&gOv006_DeckTune.uses3d);
     return 1;
 }
 
 int Ov006_DrawDeckTuneScripts(void) {
-    DrawScripts(&gOv006_DeckTune);
+    DrawScripts(&gOv006_DeckTune.uses3d);
     return 1;
 }
 

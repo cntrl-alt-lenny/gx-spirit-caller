@@ -1,3 +1,4 @@
+#include "../game/display_load.h"
 #include "../game/vram_banks.h"
 
 /* Takes every VRAM bank from its use and switches it off. */

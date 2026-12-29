@@ -1,9 +1,8 @@
 #include "../game/ov002_effect_steps.h"
-
-extern void Ov002_SetChosenListIndex(int index);
-extern int Ov002_AddDeckCardToHand(int, void *);
-extern void Ov002_QueueDeckShuffle(int player);
-extern void Ov002_RequestShowOtherDeck(int player);
+#include "../game/ov002_piles.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_request.h"
+#include "../game/ov002_resolve_moves.h"
 
 int Ov002_ResolveSearchDeckWithAutoSelection(Ov002Effect *effect) {
     switch (EFFECTS.resolveResult) {

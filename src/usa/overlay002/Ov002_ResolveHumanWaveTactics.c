@@ -1,17 +1,13 @@
 #include "game/ov002_choice_ids.h"
 #include "../game/ov002_effect_steps.h"
-
-extern Ov002CardWord *Ov002_GetListCardByOrder(int order);
-extern int Ov002_CountSlotEffects(int player, int slot, int effectId);
-extern int Ov002_FindInDeck(int side, int copy);
-extern int Ov002_CountFreeMonsterZones(int player);
-extern void Ov002_DestroyDeckCard(int player, int index, int opposing);
-extern void Ov002_QueueDeckShuffle(int player);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
-extern void Ov002_RequestShowOtherDeck(int player);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+#include "../game/ov002_activation_summon.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_piles.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_request.h"
+#include "../game/ov002_summon.h"
 
 /* Special Summons from the Deck, up to one monster for each player effect with this card's id.
  * targets[0] is the number chosen. A chosen card with no free zone is destroyed. */

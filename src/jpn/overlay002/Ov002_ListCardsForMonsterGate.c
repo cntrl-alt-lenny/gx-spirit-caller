@@ -1,9 +1,9 @@
 #include "game/ov002_areas.h"
 #include "../game/ov002_duel.h"
+#include "../game/card_text.h"
+#include "../game/ov002_list_actions.h"
 
-extern int Card_IsMonster(int id);
 extern int Card_IsSpecialSummonOnly(int card);
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 
 void Ov002_ListCardsForMonsterGate(int player, int unused1, int unused2) {
     unsigned int i = 0;

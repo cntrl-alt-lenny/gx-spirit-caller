@@ -1,4 +1,6 @@
 #include "game/ov002_duel.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_piles.h"
 
 struct Obj {
     u16 pad;
@@ -14,9 +16,6 @@ struct Obj {
     u16 :1;
 };
 
-extern unsigned int Ov002_Random(unsigned int upperBound);
-extern void Ov002_DisableSlotCopyAndShowNegation(int player, int area, int copy);
-extern void Ov002_SendDeckCardsToGraveOrRemoveById(int player, int id, int all, int flag);
 int Ov002_ResolveFusionGuard(struct Obj *self, struct Obj *other) {
     int n;
     Ov002CardWord *w;

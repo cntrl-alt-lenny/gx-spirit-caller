@@ -22,4 +22,8 @@ typedef struct {
 
 extern MiniMonsterTable gMiniMonsterInfos;
 
+int Ov002_CompareMiniMonsterIds(const void *left, const void *right);
+char *Ov002_FindMiniMonsterInfo(int cardId);
+char *Ov002_GetMiniMonsterInfo(int unused, int cardId, int allowFallback, int player, int slot);
+
 #endif

@@ -1,7 +1,5 @@
 #include "ov004_wifi.h"
 
-extern u16 gOv004_AccessPointScroll;
-
 void Ov004_PlaceAccessPointIcons(void) {
     int y = 0x36 - FX_ModS32(gOv004_AccessPointScroll, 0x1c);
     int count = gOv004_AccessPoints->visibleCount;

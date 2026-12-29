@@ -1,3 +1,5 @@
+#include "../game/file_system.h"
+
 unsigned int FSi_GetPackedName(const char *s, int n) {
     unsigned int result = 0;
     if (n <= 3) {

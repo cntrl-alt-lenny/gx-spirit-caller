@@ -1,3 +1,4 @@
+#include "game/heap_ops.h"
 #include "game/library_objects.h"
 
 /* Frees everything taken from the start of a frame heap. */

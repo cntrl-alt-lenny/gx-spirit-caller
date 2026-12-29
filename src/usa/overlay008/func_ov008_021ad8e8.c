@@ -1,38 +1,24 @@
-extern unsigned int Ov008_CountBits(unsigned int x);
-typedef struct {
-    char pad0[8];
-    unsigned short count;
-    char pad1[6];
-    unsigned int a;
-    unsigned int b;
-    char pad2[28];
-} Item;
-typedef struct { char pad[6]; unsigned short lo : 8; unsigned short hi : 8; } Selection;
-typedef struct { char pad[12]; unsigned int a; unsigned int b; } Special;
-extern Item data_ov008_021b2670[];
-extern Selection gOv008_PackList;
-extern Special gOv008_CopiesPage;
+#include "../game/ov008_core.h"
+
+/* The price of all ordered copies. For the selected pack the marks of the copies page count. */
 int Ov008_GetTotalPrice(void) {
     int i;
-    int sum = 0;
-    int n;
-    Item *p = data_ov008_021b2670;
-    int a, b;
-    for (i = 0; i < 26; i++, p++) {
-        n = p->count;
-        if (i == gOv008_PackList.lo) {
-            a = Ov008_CountBits(gOv008_CopiesPage.a);
-            b = Ov008_CountBits(gOv008_CopiesPage.b);
+    int total = 0;
+    int price;
+    Pack *pack = gOv008_Shop.packs;
+    int count, high;
+
+    for (i = 0; i < PACKS; i++, pack++) {
+        price = pack->price;
+        if (i == gOv008_PackList.selected) {
+            count = Ov008_CountBits(gOv008_CopiesPage.marks[0]);
+            high = Ov008_CountBits(gOv008_CopiesPage.marks[1]);
         } else {
-            a = Ov008_CountBits(p->a);
-            b = Ov008_CountBits(p->b);
+            count = Ov008_CountBits(pack->ordered[0]);
+            high = Ov008_CountBits(pack->ordered[1]);
         }
-        a += b;
-        sum += a * n;
+        count += high;
+        total += count * price;
     }
-    return sum;
+    return total;
 }
-
-
-
-

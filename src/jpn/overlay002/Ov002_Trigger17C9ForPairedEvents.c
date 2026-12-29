@@ -2,12 +2,8 @@
 #include "../game/ov002_event_detail.h"
 #include "../game/ov002_effects.h"
 #include "../game/ov002_chain.h"
-
-extern int Ov002_FindCopyByCardId(int a, u32 b);
-extern int Ov002_FindInDeckById(int player, int id);
-extern int Ov002_FindInHandById(int player, int cardId);
-extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
-extern u32 Ov002_IsEffectCopyQueued(u32 player, u32 slot, u32 copy);
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_events.h"
 
 int Ov002_Trigger17C9ForPairedEvents(void) {
     Ov002PairedEvents pairs = gOv002_PairedEventsInit;

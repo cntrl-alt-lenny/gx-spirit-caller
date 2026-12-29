@@ -1,3 +1,6 @@
+#include "game/buddy_service.h"
+#include "game/runtime_string.h"
+#include "game/format_text.h"
 #include "game/wide_print_buffer.h"
 
 #include "game/base_ten.h"
@@ -5,140 +8,135 @@
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-extern u16 gWideEmptyString[];
-extern const u16 *parse_format__wide(const u16 *, int **args, WidePrintfFormat *out);
-extern u16 *wcschr(u16 *str, u16 needle);
-extern int wcslen(const u16 *);
-extern int Runtime_GetStringLength(const char *);
 extern void *memchr(const void *data, int value, int size);
 extern u16 *FindU16InArray(u16 *arr, u16 val, int count);
-extern unsigned int mbstowcs(u16 *dst, const char *src, unsigned int size);
-extern int mbtowc(u16 *dst, const char *src, unsigned int length);
-extern u16 *long2str__wide(unsigned int value, u16 *end, WidePrintfFormat fmt);
 extern u16 *longlong2str__wide(unsigned long long value, u16 *end, WidePrintfFormat format);
-extern u16 *float2str__wide(double value, u16 *end, WidePrintfFormat format);
-extern u16 *double2hex__wide(double value, u16 *end, WidePrintfFormat format);
-extern char gWideFormatNullString[];
 
 int __wpformatter(unsigned short *(*write)(WidePrintBuffer *, const u16 *, unsigned int),
-    WidePrintBuffer *ctx, const u16 *fmt, int *args) {
+    WidePrintBuffer *ctx, const u16 *formatText, int *args) {
+    enum {
+        LENGTH_NONE, LENGTH_HH, LENGTH_H, LENGTH_L, LENGTH_LL,
+        LENGTH_WIDE, LENGTH_J, LENGTH_Z, LENGTH_T, LENGTH_LONG_DOUBLE
+    };
+    enum { BUFFER_SIZE = 512, PAD_WITH_ZEROS = 2 };
+
     int total = 0;
-    int len;
+    int length;
     u16 *text;
-    u16 buf[512];
-    WidePrintfFormat f;
+    u16 buffer[BUFFER_SIZE];
+    WidePrintfFormat spec;
     u16 pad = ' ';
     u16 space;
     char ch;
-    long long wide;
+    long long wideValue;
     long value;
     const u16 *percent;
     int prefix;
     const char *bytes;
     double real;
-    while (*fmt) {
-        percent = wcschr((u16 *)fmt, '%');
+    while (*formatText) {
+        percent = wcschr((u16 *)formatText, '%');
         if (percent == 0) {
-            prefix = wcslen(fmt);
+            prefix = wcslen(formatText);
             total += prefix;
             if (!prefix) {
                 break;
             }
-            if (!write(ctx, fmt, prefix)) {
+            if (!write(ctx, formatText, prefix)) {
                 return -1;
             }
             break;
         }
-        prefix = percent - fmt;
+        prefix = percent - formatText;
         total += prefix;
-        if (prefix && !write(ctx, fmt, prefix)) {
+        if (prefix && !write(ctx, formatText, prefix)) {
             return -1;
         }
-        fmt = parse_format__wide(percent, &args, &f);
-        switch (f.conversion) {
+        formatText = parse_format__wide(percent, &args, &spec);
+        switch (spec.conversion) {
         case 'd':
         case 'i':
-            if (f.length == 3) {
+            if (spec.length == LENGTH_L) {
                 args++;
                 value = ((long *)args)[-1];
-            } else if (f.length == 4) {
+            } else if (spec.length == LENGTH_LL) {
                 args += 2;
-                wide = *(long long *)(args - 2);
-            } else if (f.length == 6) {
+                wideValue = *(long long *)(args - 2);
+            } else if (spec.length == LENGTH_J) {
                 args += 2;
-                wide = *(long long *)(args - 2);
-            } else if (f.length == 7) {
+                wideValue = *(long long *)(args - 2);
+            } else if (spec.length == LENGTH_Z) {
                 args++;
                 value = ((unsigned long *)args)[-1];
-            } else if (f.length == 8) {
+            } else if (spec.length == LENGTH_T) {
                 args++;
                 value = ((long *)args)[-1];
             } else {
                 args++;
                 value = args[-1];
             }
-            if (f.length == 2) {
+            if (spec.length == LENGTH_H) {
                 value = (short)value;
             }
-            if (f.length == 4 || f.length == 6) {
-                text = longlong2str__wide(wide, buf + 512, f);
+            if (spec.length == LENGTH_LL || spec.length == LENGTH_J) {
+                text = longlong2str__wide(wideValue, buffer + BUFFER_SIZE, spec);
                 if (text != 0) {
-                    len = buf + 511 - text;
+                    length = buffer + (BUFFER_SIZE - 1) - text;
                 } else {
-                    goto print_rest;
+                    goto writeRemainingFormat;
                 }
             } else {
-                text = long2str__wide(value, buf + 512, f);
+                text = long2str__wide(value, buffer + BUFFER_SIZE, spec);
                 if (text != 0) {
-                    len = buf + 511 - text;
+                    length = buffer + (BUFFER_SIZE - 1) - text;
                 } else {
-                    goto print_rest;
+                    goto writeRemainingFormat;
                 }
             }
-            len = buf + 511 - text;
+            length = buffer + (BUFFER_SIZE - 1) - text;
             break;
         case 'o':
         case 'u':
         case 'x':
         case 'X':
-            if (f.length == 3) {
+            if (spec.length == LENGTH_L) {
                 args++;
                 value = ((long *)args)[-1];
-            } else if (f.length == 4) {
+            } else if (spec.length == LENGTH_LL) {
                 args += 2;
-                wide = *(long long *)(args - 2);
-            } else if (f.length == 6) {
+                wideValue = *(long long *)(args - 2);
+            } else if (spec.length == LENGTH_J) {
                 args += 2;
-                wide = *(long long *)(args - 2);
-            } else if (f.length == 7) {
+                wideValue = *(long long *)(args - 2);
+            } else if (spec.length == LENGTH_Z) {
                 args++;
                 value = ((unsigned long *)args)[-1];
-            } else if (f.length == 8) {
+            } else if (spec.length == LENGTH_T) {
                 args++;
                 value = ((long *)args)[-1];
             } else {
                 args++;
                 value = args[-1];
             }
-            if (f.length == 2) {
+            if (spec.length == LENGTH_H) {
                 value = (u16)value;
             }
-            if (f.length == 4 || f.length == 6) {
-                text = longlong2str__wide(wide, buf + 512, f);
+            if (spec.length == LENGTH_LL || spec.length == LENGTH_J) {
+                text = longlong2str__wide(wideValue, buffer + BUFFER_SIZE, spec);
                 if (text != 0) {
-                    len = buf + 511 - text;
+                    length = buffer + (BUFFER_SIZE - 1) - text;
                 } else {
-                    goto print_rest;
+                    goto writeRemainingFormat;
                 }
             } else {
-                text = long2str__wide(value, buf + 512, f);
+                text = long2str__wide(value, buffer + BUFFER_SIZE, spec);
                 if (text != 0) {
-                    len = buf + 511 - text;
+                    length = buffer + (BUFFER_SIZE - 1) - text;
                 } else {
-                    goto print_rest;
+                    goto writeRemainingFormat;
                 }
             }
-            len = buf + 511 - text;
+            length = buffer + (BUFFER_SIZE - 1) - text;
             break;
         case 'f':
         case 'F':
@@ -146,56 +144,56 @@ int __wpformatter(unsigned short *(*write)(WidePrintBuffer *, const u16 *, unsig
         case 'E':
         case 'g':
         case 'G':
-            if (f.length == 9) {
+            if (spec.length == LENGTH_LONG_DOUBLE) {
                 args += 2;
                 real = *(long double *)(args - 2);
             } else {
                 args += 2;
                 real = *(double *)(args - 2);
             }
-            text = float2str__wide(real, buf + 512, f);
+            text = float2str__wide(real, buffer + BUFFER_SIZE, spec);
             if (!text) {
-                goto print_rest;
+                goto writeRemainingFormat;
             }
-            len = buf + 511 - text;
+            length = buffer + (BUFFER_SIZE - 1) - text;
             break;
         case 'a':
         case 'A':
-            if (f.length == 9) {
+            if (spec.length == LENGTH_LONG_DOUBLE) {
                 args += 2;
                 real = *(long double *)(args - 2);
             } else {
                 args += 2;
                 real = *(double *)(args - 2);
             }
-            text = double2hex__wide(real, buf + 512, f);
+            text = double2hex__wide(real, buffer + BUFFER_SIZE, spec);
             if (!text) {
-                goto print_rest;
+                goto writeRemainingFormat;
             }
-            len = buf + 511 - text;
+            length = buffer + (BUFFER_SIZE - 1) - text;
             break;
         case 's':
-            if (f.length == 5) {
+            if (spec.length == LENGTH_WIDE) {
                 args++;
                 text = (u16 *)args[-1];
                 if (!text) {
                     text = gWideEmptyString;
                 }
-                if (f.alternate) {
-                    len = *text++ & 0xff;
-                    if (f.hasPrecision && len > f.precision) {
-                        len = f.precision;
+                if (spec.alternate) {
+                    length = *text++ & 0xff;
+                    if (spec.hasPrecision && length > spec.precision) {
+                        length = spec.precision;
                     }
-                } else if (f.hasPrecision) {
+                } else if (spec.hasPrecision) {
                     u16 *end;
 
-                    len = f.precision;
-                    end = FindU16InArray(text, 0, len);
+                    length = spec.precision;
+                    end = FindU16InArray(text, 0, length);
                     if (end) {
-                        len = end - text;
+                        length = end - text;
                     }
                 } else {
-                    len = wcslen(text);
+                    length = wcslen(text);
                 }
             } else {
                 int count;
@@ -205,17 +203,17 @@ int __wpformatter(unsigned short *(*write)(WidePrintBuffer *, const u16 *, unsig
                 if (!bytes) {
                     bytes = gWideFormatNullString;
                 }
-                if (f.alternate) {
+                if (spec.alternate) {
                     /* Original library bug, kept: this reads the length from
                      * `text`, but only `bytes` was set for this argument. */
                     count = *text & 0xff;
-                    if (f.hasPrecision && count > f.precision) {
-                        count = f.precision;
+                    if (spec.hasPrecision && count > spec.precision) {
+                        count = spec.precision;
                     }
-                } else if (f.hasPrecision) {
+                } else if (spec.hasPrecision) {
                     char *end;
 
-                    count = f.precision;
+                    count = spec.precision;
                     end = memchr(bytes, 0, count);
                     if (end) {
                         count = end - bytes;
@@ -223,99 +221,99 @@ int __wpformatter(unsigned short *(*write)(WidePrintBuffer *, const u16 *, unsig
                 } else {
                     count = Runtime_GetStringLength(bytes);
                 }
-                len = mbstowcs(buf, bytes, count);
-                if (len < 0) {
-                    goto print_rest;
+                length = mbstowcs(buffer, bytes, count);
+                if (length < 0) {
+                    goto writeRemainingFormat;
                 }
-                text = buf;
+                text = buffer;
             }
             break;
         case 'n':
             args++;
             text = (u16 *)args[-1];
-            switch (f.length) {
-            case 0:
+            switch (spec.length) {
+            case LENGTH_NONE:
                 *(int *)text = total;
                 break;
-            case 2:
+            case LENGTH_H:
                 *(short *)text = total;
                 break;
-            case 3:
+            case LENGTH_L:
                 *(long *)text = total;
                 break;
-            case 6:
+            case LENGTH_J:
                 *(long long *)text = total;
                 break;
-            case 7:
+            case LENGTH_Z:
                 *(unsigned int *)text = total;
                 break;
-            case 8:
+            case LENGTH_T:
                 *(int *)text = total;
                 break;
-            case 4:
+            case LENGTH_LL:
                 *(long long *)text = total;
                 break;
             }
             continue;
         case 'c':
-            text = buf;
-            if (f.length == 5) {
-                len = 1;
+            text = buffer;
+            if (spec.length == LENGTH_WIDE) {
+                length = 1;
                 args++;
                 *text = args[-1];
             } else {
                 args++;
                 ch = args[-1];
-                len = mbtowc(text, &ch, 1);
+                length = mbtowc(text, &ch, 1);
             }
             break;
         case '%':
-            buf[0] = '%';
-            text = buf;
-            len = 1;
+            buffer[0] = '%';
+            text = buffer;
+            length = 1;
             break;
         case 0xffff:
         default:
-        print_rest:
-            len = wcslen(percent);
-            if (len && !write(ctx, percent, len)) {
+        writeRemainingFormat:
+            length = wcslen(percent);
+            if (length && !write(ctx, percent, length)) {
                 return -1;
             }
-            return total + len;
+            return total + length;
         }
-        int n = len;
+        int fieldWidth = length;
 
-        if (f.justify) {
-            int padding = f.justify == 2 ? '0' : ' ';
+        if (spec.justify) {
+            int padding = spec.justify == PAD_WITH_ZEROS ? '0' : ' ';
 
             pad = padding;
             if ((*text == '+' || *text == '-' || *text == ' ') && padding == '0') {
                 if (!write(ctx, text, 1)) {
                     return -1;
                 }
-                ++ text;
-                --len;
+                ++text;
+                --length;
             }
-            while (n < f.width) {
+            while (fieldWidth < spec.width) {
                 if (!write(ctx, &pad, 1)) {
                     return -1;
                 }
-                ++ n;
+                ++fieldWidth;
             }
         }
-        if (len && !write(ctx, text, len)) {
+        if (length && !write(ctx, text, length)) {
             return -1;
         }
-        if (!f.justify) {
-            while (n < f.width) {
+        if (!spec.justify) {
+            while (fieldWidth < spec.width) {
                 space = ' ';
                 if (!write(ctx, &space, 1)) {
                     return -1;
                 }
-                ++ n;
+                ++fieldWidth;
             }
         }
-        total += n;
+        total += fieldWidth;
     }
     return total;
 }

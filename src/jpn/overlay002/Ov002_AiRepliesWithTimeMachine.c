@@ -2,9 +2,8 @@
 #include "../game/ov002_ai.h"
 #include "../game/ov002_battle.h"
 #include "game/ov002_decision_cards.h"
+#include "../game/ov002_card_search.h"
 
-extern u32 Ov002_FindCard(u32 copy);
-extern void *Ov002_GetCardWord(int player, int area, int index);
 extern unsigned int Card_GetLevel(int id);
 
 int Ov002_AiRepliesWithTimeMachine(Ov002Effect *effect) {

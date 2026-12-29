@@ -1,5 +1,3 @@
-; MTX_RotZ33_ — brief 219: Thumb-mode leaf, stmia-style init.
-
         .text
         .global MTX_RotZ33_
         .thumb

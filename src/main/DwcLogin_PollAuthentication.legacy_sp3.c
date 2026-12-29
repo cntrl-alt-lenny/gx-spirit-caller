@@ -1,6 +1,8 @@
 /* DwcLogin_PollAuthentication: see how the authentication goes. When it is done, log in to the
  * presence server. After an error start it again, unless more than 10 seconds have passed since
  * DwcLogin_StartAuthentication: then the login fails. */
+#include "game/dwc_account.h"
+#include "game/dwc_login.h"
 #include "game/dwc_session.h"
 #include <nitro/mi.h>
 #include <nitro/os_time.h>
@@ -15,12 +17,6 @@ extern void DwcAuth_CopyResult(DwcAuthResult *out);    /* the type of dwc_http.h
 extern int DwcAuth_GetStatus(void);
 extern void DwcAuth_FreeResources(void);
 extern int DwcAuth_StartRequest(DwcAuthConfig *config, struct DwcHttp *http);
-extern int Dwc_CountWideChars(unsigned short *text);
-extern void DwcLogin_ConnectToPresence(char *authToken, char *challenge, GpLoginCallback callback,
-                                       int newState);
-extern void DwcLogin_HandleGpConnect(GpConnection **gp, GpLoginReply *reply, void *arg);
-extern void DwcLogin_FailLogin(int error, int detail);
-extern int DWCi_Acc_IsAuthentic(const void *userData);
 
 void DwcLogin_PollAuthentication(void) {
     DwcAuthResult result;

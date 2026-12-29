@@ -1,10 +1,10 @@
 #include "game/ov002_turn.h"
 #include "game/ov002_effects.h"
+#include "game/ov002_counters.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_slot_stats.h"
 
 extern char gOv002_Duel_SlotCounter[];
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern void Ov002_QueueIncrementOrResetSlotCounter(int player, int slot, int increment);
-extern void Ov002_QueueSetSlotCounter(int player, int slot, int value);
 
 int Ov002_UpdateCard1810TurnCounter(void) {
     int player, slot, rowOffset;
@@ -24,6 +24,7 @@ int Ov002_UpdateCard1810TurnCounter(void) {
             if (!(((flags >> 1) | (flags >> 2)) & 1) &&
                     (int)TURN.turnCount + 1 !=
                             (unsigned short)(CURSOR_SLOT(cursor).counter >> 16)) {
+                /* The low half of counter is reloaded from the slot counter base. */
                 count = (unsigned short)*(
                         unsigned int *)(gOv002_Duel_SlotCounter + rowOffset + slot * sizeof(Ov002Slot));
                 Ov002_QueueIncrementOrResetSlotCounter(player, slot, 1);

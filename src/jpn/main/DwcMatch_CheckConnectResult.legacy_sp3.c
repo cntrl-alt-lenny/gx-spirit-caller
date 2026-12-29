@@ -1,4 +1,6 @@
-extern void DwcMatch_Fail(int kind, int detail);
+#include "../game/dwc_status.h"
+#include "../game/dwc_peers.h"
+#include "../game/dwc_session.h"
 
 int DwcMatch_CheckConnectResult(int code) {
     int kind;
@@ -18,19 +20,19 @@ int DwcMatch_CheckConnectResult(int code) {
         code = 0;
         break;
     case 3:
-        kind = 6;
+        kind = DWC_ERROR_NETWORK;
         sub = -10;
         break;
     case 4:
-        kind = 6;
+        kind = DWC_ERROR_NETWORK;
         sub = -30;
         break;
     case 6:
-        kind = 6;
+        kind = DWC_ERROR_NETWORK;
         sub = -70;
         break;
     case 7:
-        kind = 6;
+        kind = DWC_ERROR_NETWORK;
         sub = -80;
         break;
     }

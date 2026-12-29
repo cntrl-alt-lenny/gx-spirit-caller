@@ -1,30 +1,17 @@
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_battle.h"
+#include "../game/ov002_activation_summon.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_choose_targets.h"
+#include "../game/ov002_costs.h"
+#include "../game/ov002_dialog_text.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_request.h"
+#include "../game/ov002_start_effect.h"
+#include "../game/ov002_summon_rules.h"
 
-extern char gOv002_HandCounts[], gOv002_Duel_DeckCount[];
-#define DECK_COUNT(p) (*(u32 *)(gOv002_Duel_DeckCount + PLAYER_OFFSET(p)))
-
-extern int Ov002_CountTributableMonstersExcept(int self, int excludeKey);
-extern int Ov002_CanActivateUnionEquipOrSummon(Ov002Effect *effect, Ov002Effect *context);
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_TargetsOneMonsterSlot(Ov002Effect *effect);
-extern int Ov002_HasSendableHandCost(int player, int remaining, int excluded, int check, int kind);
-extern int Ov002_FindFreeSpellZone(int self);
-extern int Ov002_CanSpecialSummon(int player);
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_CountInGrave(int side, u32 id);
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int Ov002_CountFittingSlotsOf(Ov002Effect *effect, int player);
-extern int Ov002_GetEffectOptionMessage(int id, int index);
-extern int Ov002_AskFromFourOptions(int text, int first, int second, int third, int fourth,
-        u32 flags);
-extern void Ov002_RequestShowSelection(int player, int effectId, int selection);
-extern void Ov002_RequestTributeChoice(int player, u16 excludedLocation, int options);
-extern int Ov002_StartPayLifePoints(Ov002Effect *effect, Ov002Effect *unusedPrevious);
-extern int Ov002_StartMarkOncePerTurn(Ov002Effect *effect, Ov002Effect *unusedPrevious);
-extern int Ov002_GetEquippedSlot(int player, int slot);
-extern void Ov002_TributeOwnSlot(int a, int b);
-extern void Ov002_RequestSendHandAsCost(int player, int count, int monstersOnly, int spellsOnly);
+#define DECK_COUNT(p) (gOv002_Duel.players[(p) & 1].deckCount)
 
 /* Ask which of the card's two effects to use, store the answer (1 or 2) in targets[2], and pay for
  * it. Bits 0 and 1 of `flags` say that the first and second effect are possible. */
@@ -138,7 +125,7 @@ int Ov002_StartChooseEffectAndPayCost(Ov002Effect *effect, Ov002Effect *previous
                     flags |= 1;
                 }
             }
-            if (*(u32 *)(gOv002_HandCounts + PLAYER_OFFSET(1 - effect->player))) {
+            if (gOv002_Duel.players[(1 - effect->player) & 1].handCount) {
                 flags |= 2;
             }
             break;

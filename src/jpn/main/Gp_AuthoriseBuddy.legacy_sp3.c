@@ -1,6 +1,6 @@
+#include "../game/buddy_profiles.h"
 #include "../game/buddy_service.h"
 
-extern int Gpi_AuthoriseBuddy(GpConnection **connection, int profileId);
 extern char gGpiDisconnectedError[];
 
 int Gp_AuthoriseBuddy(GpConnection **connection, int profileId) {

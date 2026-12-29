@@ -12,7 +12,6 @@ extern WcmCpsifWork gWcmCpsifWork;
 extern char gWCM_SendDcfThreadQueue[];
 extern void WcmCpsifWmCallback(union WmEvent *e);
 extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
-extern int WM_SetDCFData(WmCallback callback, const void *mac, void *data, unsigned int size);
 
 /* Only WM_ERRCODE_OPERATING keeps the mutex locked while waiting for the callback. */
 int WCM_SendDCFData(const void *address, const void *src, int size) {

@@ -1,6 +1,5 @@
+#include "../game/model_resources.h"
 #include "../game/model_callbacks.h"
-
-extern void NNS_G3dGeSendDL(unsigned char *ptr, unsigned int count);
 
 void G3d_SendDisplayList(G3dRenderState *state, int unused, G3dShape *shape,
         unsigned int unusedShapeIndex) {

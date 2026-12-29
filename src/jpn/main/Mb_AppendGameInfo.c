@@ -1,7 +1,4 @@
-/* Mb_AppendGameInfo: linked-list tail insertion. "next-ahead" loop form
- * (keep `next` one step ahead of `cur`) makes mwcc emit the orig's
- * `mov cur,next; ldr next,[next,#offset]; cmp; bne` walk.
- */
+/* Keep the next link one node ahead so the last node is still available for insertion. */
 
 #include "../game/download_play.h"
 

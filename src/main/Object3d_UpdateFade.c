@@ -1,10 +1,10 @@
+#include "game/runtime_math.h"
 #include "game/object_fade.h"
 
 /* Keep the initialiser so that the compiler emits both references to the fade state. */
 #include <nitro/types.h>
 
 FadeState gObject3dFade = { 0 };
-extern float _fflt(int x);
 extern float _fdiv(float a, float b);
 extern float _fmul(float a, float b);
 extern int _ffix(float x);

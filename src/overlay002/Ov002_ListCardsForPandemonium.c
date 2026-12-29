@@ -1,10 +1,10 @@
 #include "game/ov002_areas.h"
 #include "game/ov002_duel.h"
+#include "game/card_text.h"
+#include "game/ov002_list_actions.h"
 
-extern int Card_IsMonster(int id);
 extern int Card_IsArchfiend(int id);
 extern unsigned int Card_GetLevel(int id);
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 void Ov002_ListCardsForPandemonium(int player, int unused, int limitArg) {
     unsigned int limit = limitArg;
     int b0 = player & 1;

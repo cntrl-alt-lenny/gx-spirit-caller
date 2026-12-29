@@ -11,7 +11,7 @@ typedef struct {
 } SaveBlock;
 enum { SAVE_SLOTS = 8, SAVE_RECIPES = 50 };
 #define SAVE_MAGIC 0x59474454
-#define SAVE_BYTES 0x1b0c
+#define SAVE_BYTES sizeof(Save)
 #define SAVE_ADDRESS(slot) (0x20000 + (slot) * 0x4000)
 
 /* Save_Read and Save_Write reach the save count through the preceding lastMet word. */
@@ -43,5 +43,22 @@ static inline int readSaveData(u32 address, void *data, u32 length) {
 static inline int writeSaveData(u32 address, const void *data, u32 length) {
     return CARDi_RequestStreamCommand((u32)data, address, length, 0, 0, 0, 7, 10, 2);
 }
+
+extern void ErrorScreen_HaltOnRead(void);
+extern void ErrorScreen_HaltOnWrite(void);
+extern void ErrorScreen_Show(int error);
+extern int Save_CheckBackup(void);
+extern int Save_EraseBlocks(void);
+extern int Save_EraseFriends(void);
+extern int Save_EraseRecipe(int slot);
+extern void Save_FindRecipes(void);
+extern void Save_Init(void);
+extern int Save_Read(void);
+extern int Save_ReadRecipe(int slot, NamedDeck *recipe);
+extern void Save_ResetFlags(void);
+extern void Save_SetOwnerName(void);
+extern void Save_SetStarterDeck(void);
+extern int Save_Write(void);
+extern int Save_WriteRecipe(int slot, const NamedDeck *recipe);
 
 #endif /* GAME_SAVE_IO_H_ */

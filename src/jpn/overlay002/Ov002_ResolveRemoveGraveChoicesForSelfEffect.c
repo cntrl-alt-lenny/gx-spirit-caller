@@ -1,9 +1,7 @@
 #include "game/ov002_choice_ids.h"
 #include "../game/ov002_effect_steps.h"
-
-extern Ov002CardWord *Ov002_GetListCardByOrder(int order);
-extern int Ov002_CanRemoveFromGrave(int player, int gravePlayer);
-extern void Ov002_QueueRemoveFromPlayByGraveCopy(int player, void *card, int opposing);
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_queue_moves.h"
 
 /* Removes up to two chosen cards of the Graveyard from play and adds an effect of 300 per card to
  * this monster. */

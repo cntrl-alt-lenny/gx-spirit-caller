@@ -1,11 +1,11 @@
 /* gOv002_CardListHandlers: which cards an effect offers in a list.
  * Sorted by card number; Ov002_FindCardListHandlerIndex searches it. */
 #include "game/ov002_card_tables.h"
+#include "game/ov002_list.h"
 
 extern CardListFunction Ov002_ListCardsForSangan;
 extern CardListFunction Ov002_ListCardsForGraveTraps;
 extern CardListFunction Ov002_ListCardsForBigEye;
-extern CardListFunction Ov002_ListCardsForNamedHandOrDeckSummon;
 extern CardListFunction Ov002_ListCardsForGravePolymerization;
 extern CardListFunction Ov002_ListCardsForDirectFusionSummons;
 extern CardListFunction Ov002_ListCardsForEntireExtraDeck;
@@ -46,7 +46,6 @@ extern CardListFunction Ov002_ListCardsForFlaggedGraveSpells;
 extern CardListFunction Ov002_ListCardsForNamedHandSummon;
 extern CardListFunction Ov002_ListCardsForOwnGraveMonsters;
 extern CardListFunction Ov002_ListCardsForSameTypeGraveCards;
-extern CardListFunction Ov002_ListCardsForExactIdInHandOrDeck;
 extern CardListFunction Ov002_ListCardsForDarkSage;
 extern CardListFunction Ov002_ListCardsForCathedralOfNobles;
 extern CardListFunction Ov002_ListCardsForFoolishBurial;
@@ -164,7 +163,6 @@ extern CardListFunction Ov002_ListCardsForPowerBond;
 extern CardListFunction Ov002_ListCardsForLevelFourDeckSummon;
 extern CardListFunction Ov002_ListCardsForBubbleShuffle;
 extern CardListFunction Ov002_ListCardsForFusionRecovery;
-extern CardListFunction Ov002_ListCardsForHeroFusionAndMaterials;
 extern CardListFunction Ov002_ListCardsForDragonsMirror;
 extern CardListFunction Ov002_ListCardsForSpiritualEarthArtKurogane;
 extern CardListFunction Ov002_ListCardsForARivalAppears;

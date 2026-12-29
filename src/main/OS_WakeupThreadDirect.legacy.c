@@ -1,15 +1,13 @@
 #include <nitro/os_irq.h>
-
-typedef struct {
-    char            _pad[0x64];
-    unsigned int    flag;        /* +0x64 */
-} ctx_020919d8_t;
+#include <nitro/os_sync.h>
+#include <nitro/os_thread.h>
 
 extern void OSi_RescheduleThread(void);
 
-void OS_WakeupThreadDirect(ctx_020919d8_t *thread) {
+void OS_WakeupThreadDirect(void *thread) {
+    OSThread *target = thread;
     int saved = OS_DisableIrq();
-    thread->flag = 1;
+    target->state = OS_THREAD_READY;
     OSi_RescheduleThread();
     OS_RestoreIrq(saved);
 }

@@ -1,12 +1,11 @@
 #include "../game/ov002_effect_rows.h"
+#include "../game/ov002_display_commands.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_resolve_moves.h"
 
+/* Keep the faceUp base separate from the card ID in this byte view. */
 #define FACE_UP (*(u16 *)(gOv002_Duel_SlotActive + playerOffset + slotOffset))
-
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_TryDestroySlot(Ov002Effect *effect, int player, int slot);
-extern void Ov002_QueueFlipCardDisplay(int player, int slot, int faceUp);
-extern void Ov002_QueueSendCardId(int player, int cardId);
-extern void Ov002_QueueWait(int threshold);
 
 /* Destroys the target if it still fits. A face-down target is shown and tested as if face-up,
  * then hidden again if it was not destroyed. */

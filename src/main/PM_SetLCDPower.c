@@ -1,4 +1,4 @@
-extern int PMi_SetLCDPower(int mode, int a1, int skip, int flag);
+#include "game/power.h"
 
 int PM_SetLCDPower(int power) {
     if (power != 1) {

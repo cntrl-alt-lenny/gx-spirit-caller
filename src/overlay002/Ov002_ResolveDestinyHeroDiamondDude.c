@@ -1,5 +1,12 @@
 #include "game/ov002_areas.h"
 #include "game/ov002_command_ids.h"
+#include "game/ov002_display_commands.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_piles.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_queue_moves.h"
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_slot_stats.h"
 
 #include "game/ov002_duel.h"
 
@@ -7,13 +14,6 @@ struct Obj { u16 a; u16 b : 1; u16 pad : 15; };
 
 extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetIcon(int id);
-extern int Ov002_IsCardVisible(int player, int area, int index);
-extern int Ov002_GoesToGrave(int copy);
-extern void Ov002_QueueCommand(u16 command, u16 b, u16 c, u16 d);
-extern void Ov002_QueueShowTargetAtDeckTop(int player);
-extern void Ov002_SendDeckTopToGrave(int a, int b, int c);
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
-extern void Ov002_QueueFlipDeckTopDisplay(int player);
 int Ov002_ResolveDestinyHeroDiamondDude(struct Obj *p) {
     int id, n;
     if (gOv002_Duel.players[p->b & 1].deckCount) {

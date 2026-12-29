@@ -1,3 +1,5 @@
+#include "game/cps.h"
+
 void CPSi_rc4_init(unsigned char *ctx, unsigned char *key, int length) {
     unsigned char *table;
     int i;

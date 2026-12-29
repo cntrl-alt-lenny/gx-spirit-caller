@@ -1,7 +1,5 @@
 #include "game/ov002_ai.h"
 
-extern int Ov002_EffectFitsSlot(Ov002Effect *effect, int player, int slot);
-
 int Ov002_AiHasFittingBorrowedMonster(Ov002Effect *effect) {
     int i;
 

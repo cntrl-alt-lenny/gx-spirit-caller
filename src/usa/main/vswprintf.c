@@ -1,8 +1,5 @@
+#include "../game/format_text.h"
 #include "game/wide_print_buffer.h"
-
-extern unsigned short *__wStringWrite(WidePrintBuffer *buf, const unsigned short *src, unsigned int count);
-extern int __wpformatter(unsigned short *(*write)(WidePrintBuffer *, const unsigned short *, unsigned int),
-    WidePrintBuffer *ctx, const unsigned short *fmt, int *args);
 
 int vswprintf(unsigned short *data, unsigned int size, const unsigned short *format, void *args) {
     WidePrintBuffer buf;

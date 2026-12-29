@@ -1,7 +1,5 @@
 #include "../game/ov002_effect_steps.h"
 
-extern int Ov002_SlotHasEffectKind(int player, int slot, int effectId, int kind);
-
 int Ov002_FitsSlotFaceUpWithKindFourEffect(Ov002Effect *effect, int player, int slot) {
     if (slot >= MONSTER_SLOTS) {
         return 0;

@@ -1,3 +1,4 @@
+#include "../game/sound_capture.h"
 #include "../game/library_objects.h"
 
 /* The channel count at 0x120 lies in SndArcStrmPlayer.unk11c. */
@@ -6,8 +7,6 @@ typedef struct {
     char pad70[0x120 - sizeof(SndStrm)];
     int channelRefs;
 } PlayerChannels;
-
-extern void NNS_SndStrmFreeChannel(SndStrm *stream);
 
 void FreeChannel(SndArcStrmPlayer *player) {
     PlayerChannels *channels = (PlayerChannels *)player;

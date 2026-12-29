@@ -3,8 +3,6 @@
 
 extern char gDwcAuthWorkAllocName[];        /* the names given to alloc */
 extern char gDwcAuthWorkFreeName[];        /* and free */
-extern int DwcAuth_ParseReply(void);
-extern int DwcAuth_SaveWiFiId(DwcWifiInfo *info, void *page);
 extern int DWCi_AUTH_MakeWiFiID(void *arg);
 extern int DwcAuth_MakeRandomWiFiInfo(DwcConsoleId *id);
 

@@ -1,8 +1,7 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_DealEffectDamage(Ov002Effect *card, int side, int amount);
-extern int Ov002_CountInGrave(int side, unsigned int id);
-extern void Ov002_QueueGainLifePoints(int side, int amount);
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_costs.h"
+#include "../game/ov002_queue.h"
 
 int Ov002_ResolveRepeatLifeChangePerGraveCopy(Ov002Effect *effect) {
     int i;

@@ -1,6 +1,5 @@
+#include "game/sound_files.h"
 #include "game/sound.h"
-
-extern void *NNS_SndArcGetSeqArcInfo(int idx);
 
 /* Loads a sequence archive's file. request is not used. Returns 0 on failure. */
 int Sound_LoadSequenceArchive(SoundLoadRequest *request, int seqArcNo, int flags) {

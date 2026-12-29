@@ -1,7 +1,6 @@
 #include "game/ov002_ai.h"
-
-extern int Ov002_AiHasDiscardCandidate(int player);
-extern int Ov002_CountMonstersWithFilters(int side, int x, int y);
+#include "game/ov002_ai_targets.h"
+#include "game/ov002_field_counts.h"
 
 int Ov002_AiUsesTribeInfectingVirus(Ov002Effect *effect) {
     if (Ov002_AiHasDiscardCandidate(effect->player)) {

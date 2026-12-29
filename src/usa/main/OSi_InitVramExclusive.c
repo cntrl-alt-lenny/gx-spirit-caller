@@ -1,3 +1,4 @@
+#include "../game/system_start.h"
 #include <nitro/types.h>
 
 extern s32 gOsVramLockedBanks;

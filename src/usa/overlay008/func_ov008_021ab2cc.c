@@ -1,21 +1,16 @@
-typedef struct { int f0, f4, f8, fc; } Req;
-typedef struct { int f0, f4; } Out;
-extern Req gOv008_ButtonFiles;
-extern Req gOv008_RarityFiles;
-typedef struct { int f0, f4, f8; int pad[11]; Out out; } Obj;
-extern Obj data_ov008_021b2c14;
-extern Obj data_ov008_021b2c54;
-extern void Sprite_DoNothing();
-extern void SpriteSet_Load(int *a0, int *a1, int *a2, int a3, int s0, int s1, Req *r, int s3, int s4, Out *out);
+#include "../game/ov008_core.h"
+
+/* Loads the two sets of sprites. */
 void Ov008_LoadSprites(void) {
-    Req a = gOv008_ButtonFiles;
-    Req b = gOv008_RarityFiles;
-    int p = (int)&data_ov008_021b2c14;
+    SpriteFiles buttonFiles = gOv008_ButtonFiles;
+    SpriteFiles rarityFiles = gOv008_RarityFiles;
+    SpriteSet *set = &gOv008_Shop.spriteSets[SPRITES_BUTTONS];
+
     Sprite_DoNothing();
-    SpriteSet_Load((int *)p, (int *)(p+4), (int *)(p+8), 0x100, 0x400, 2, &a, 1, 0x200, (Out *)(p+0x38));
-    p = (int)&data_ov008_021b2c54;
+    SpriteSet_Load(&set->animations, &set->cells, set->sprites, TILES(BUTTONS_PICTURE),
+        BUTTONS_COLOURS, ENGINE_SUB, &buttonFiles, 1, EXTENDED_PALETTE_SIZE, set->loaded);
+    set = &gOv008_Shop.spriteSets[SPRITES_RARITY];
     Sprite_DoNothing();
-    SpriteSet_Load((int *)p, (int *)(p+4), (int *)(p+8), 0xf900, 0x40, 2, &b, 0, 0x20, (Out *)(p+0x38));
+    SpriteSet_Load(&set->animations, &set->cells, set->sprites, TILES(RARITY_PICTURE),
+        RARITY_COLOURS, ENGINE_SUB, &rarityFiles, 0, PALETTE_SIZE, set->loaded);
 }
-
-

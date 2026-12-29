@@ -1,17 +1,8 @@
 #include "../game/ov002_command.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_slot_stats.h"
 
 extern int Card_IsSpecialSummonOnly(int card);
-extern int Ov002_GetPileCount(int player, int area);
-extern int Ov002_TakeNextCardIndex(int player);
-extern void Ov002_InitMonsterSlot(int player, int slot, const Ov002CardWord *card, int value,
-        int active);
-extern void Ov002_InitSpellOrTrapSlot(int player, int slot, const Ov002CardWord *card, int faceUp);
-extern void Ov002_PutOnTopOfDeck(int player, const Ov002CardWord *card);
-extern void Ov002_AddToExtraDeck(int player, const Ov002CardWord *card);
-extern void Ov002_AddToGrave(const Ov002CardWord *card);
-extern void Ov002_AddToRemoved(const Ov002CardWord *card, int value);
-extern void *Ov002_GetCardWord(int player, int area, int index);
-extern int Ov002_GetRawCardIdAt(int player, int area, int index);
 #include "../game/ov002_screen_command.h"
 
 void Ov002_CommandSetUpCard(void) {

@@ -1,10 +1,9 @@
+#include "../game/wm_operations.h"
 #include <nitro/mi.h>
 #include <nitro/os_irq.h>
 
 typedef unsigned short u16;
 #include "game/wm_sharing.h"
-
-extern void *WmGetSharedDataAddress(WmDataSharing *grid, int mask, unsigned char *data, int bits);
 
 void WmDataSharingReceiveData(WmDataSharing *g, int bit, void *src) {
     u16 mask = 1 << bit;

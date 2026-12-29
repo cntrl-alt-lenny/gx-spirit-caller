@@ -1,7 +1,7 @@
 #include "game/script_commands.h"
 
 extern int gEffectE1109E02Stop;
-extern unsigned char gEffectE1109SplitFlags[];
+#include "game/script_fragments.h"
 extern ScriptModelData gEffectModelData[];
 
 u32 gEffectE1109E02Commands[] = {

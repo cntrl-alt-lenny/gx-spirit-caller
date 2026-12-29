@@ -1,7 +1,7 @@
+#include "../game/player_rewards.h"
+#include "../game/scene2d.h"
+#include "../game/system_calls.h"
 #include "../game/spirit_tables.h"
-extern int PlayerTitle_IsUnlocked(int title);
-extern void PlayerTitle_Unlock(int title);
-extern int Duelist_GetRecord(int duelist, int result);
 
 void PlayerTitle_CheckSpirits(int unused0) {
     unsigned char duelists[13];

@@ -1,4 +1,5 @@
 #include "../game/ov002_duel.h"
+#include "../game/ov002_slot_effects.h"
 
 typedef struct {
     u16 a;
@@ -6,8 +7,6 @@ typedef struct {
     u16 idx : 5;
     u16 rest : 10;
 } Arg;
-
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 
 int Ov002_CanActivateMirageOfNightmare(Arg *p)
 {

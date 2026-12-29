@@ -1,5 +1,7 @@
 #include "game/ov002_oam.h"
 #include "game/ov002_duel_tables.h"
+#include "game/card_text.h"
+
 struct Ov002Banner;
 #include "game/ov002_rewards.h"
 #include "game/ov002_banner.h"
@@ -8,23 +10,10 @@ struct Ov002Banner;
 #include "game/ov002_view.h"
 
 extern struct Ov002Banner gOv002_DuelBanner;
-extern void PlayerTitle_Unlock(int title);
 extern unsigned int Player_GetNextLevelExp(int level);
 extern void Card_Give(int id, int count);
-extern int Link_GetKind(void);
-extern unsigned short Ov002_GetSpiritCardId(int spiritIndex);
-extern int Ov002_IsDuelBannerActive(Ov002Banner *banner);
-extern void Ov002_StartDuelBannerMode(Ov002Banner *banner, unsigned int mode, int index);
-extern int Ov002_GetResultAmount(Ov002Rewards *p, int kind);
-extern int Ov002_DrawResultRow(Ov002Rewards *rewards, int row, int line);
 
 typedef struct { u32 attr; u16 tile; } ResultSprite;
-
-extern u16 gSave_Level, gSave_WifiLevel;
-extern u32 gSave_Experience, gSave_WifiExperience;    /* the second belongs to the Wi-Fi level */
-extern SavedSpirit gSave_SpiritStates[];
-/* Label on spiritStates[0].points. Successive points are one SavedSpirit apart. */
-extern int gSave_SpiritStates_Points;
 
 /* The first real thresholds are indexed by spirit number 1. */
 Ov002PhaseAndLevels gOv002_PhaseBarTouchedPath = {
@@ -262,8 +251,8 @@ void Ov002_DrawDuelResults(Ov002Rewards *self) {
     }
     sprite.attr = 0x40000000;
     sprite.tile = 0x8000;
-    level = USES_WIFI_LEVEL ? &gSave_WifiLevel : &gSave_Level;
-    experience = USES_WIFI_LEVEL ? &gSave_WifiExperience : &gSave_Experience;
+    level = USES_WIFI_LEVEL ? &gSave.wifiLevel : &gSave.level;
+    experience = USES_WIFI_LEVEL ? &gSave.wifiExperience : &gSave.experience;
     n = *level;
     if ((u32)n > 99) {
         n = 99;
@@ -292,16 +281,17 @@ void Ov002_DrawDuelResults(Ov002Rewards *self) {
         } while (value != 0);
     }
     if (SPIRIT) {
-        /* The state and points labels refer to the same SavedSpirit rows. */
         u32 rank;
+        int offset;
         int *points;
         index = SPIRIT;
-        rank = *(u16 *)((char *)gSave_SpiritStates + (index - 1) * (int)sizeof(SavedSpirit));
+        /* The original loads level and points from separate bases, one stride per spirit. */
+        offset = (index - 1) * (int)sizeof(SavedSpirit);
+        rank = ((SavedSpirit *)(&gSave.bytes[SAVE_OFFSET(spiritStates)] + offset))->level;
         if (rank > 2) {
             rank = 2;
         }
-        points = (int *)((char *)&gSave_SpiritStates_Points
-                + (index - 1) * (int)sizeof(SavedSpirit));
+        points = (int *)(&gSave.bytes[SAVE_OFFSET(spiritStates[0].points)] + offset);
         n = rank + 1;
         x = 0x66;
         do {
@@ -311,7 +301,7 @@ void Ov002_DrawDuelResults(Ov002Rewards *self) {
             x -= 10;
             n /= 10;
         } while (n != 0);
-        rank = *(u16 *)((char *)gSave_SpiritStates + (index - 1) * (int)sizeof(SavedSpirit));
+        rank = ((SavedSpirit *)(&gSave.bytes[SAVE_OFFSET(spiritStates)] + offset))->level;
         n = *points;
         {
             int cursor, value;

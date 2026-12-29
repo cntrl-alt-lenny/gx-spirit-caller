@@ -1,7 +1,7 @@
 #include "../game/ov002_command.h"
+#include "../game/ov002_end_phase.h"
 
 #include "../game/ov002_screen_command.h"
-extern void Ov002_ExpireTurnEffects(void);
 
 /* The upper half of each flag word expires at the end of a turn. */
 void Ov002_CommandClearTurnFlags(void) {

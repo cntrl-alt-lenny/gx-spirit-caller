@@ -13,9 +13,16 @@
  * The three variables belong to this file: the functions reach the members of gOv010_Puzzles by
  * their distance from the first variable, which mwccarm only does for variables that the file
  * defines. */
+#include "../game/story_events.h"
+#include "../game/system_calls.h"
 #include "game/card_files.h"
 #include <nitro/std.h>
 #include <runtime/string_size.h>
+
+/*
+ * Duel_RunScene  the duel scene
+ * SysWork_GetPartOfDay  the part of the day: 0 to 2
+ */
 
 #include "../game/ov010_core.h"
 
@@ -91,15 +98,6 @@ typedef struct { u32 ids[DIFFICULTIES]; } TextIds;
 #define MUSIC_MA1 15
 
 #include "../game/puzzle_path.h"
-
-/* Finds out which puzzles may be in the list. */
-extern void Puzzle_ListShown(u32 *shown);
-/* Prepares the duel of a puzzle for main's duel scene. A normal duel has the opponent's level where
- * the second number goes. */
-extern void Duel_SetUpPuzzle(int puzzle, int level);
-extern int Duel_RunScene(void);                 /* the duel scene */
-extern int SysWork_GetPartOfDay(void);                 /* the part of the day: 0 to 2 */
-extern void Text_DrawWithDropShadow(TextState *text, char *string, char *tiles, int x, int y, int size);
 
 static const TileArea titleArea = { 0, 1, 28, 2 };
 static const TextIds difficultyIds = { { TEXT_BEGINNER, TEXT_INTERMEDIATE, TEXT_ADVANCED } };
@@ -997,7 +995,7 @@ int Ov010_FinishPuzzles(void) {
             break;
         }
     } while (count < 4);
-    save->puzzlesComplete |= -1;
+    save->puzzles.complete |= -1;
     for (i = 1; i <= Ov005_GetTreeItemCount(puzzles->tree); i++) {
         Ov005_GetItemGroup(puzzles->tree, i);
         puzzle = Ov005_GetItemGroup(gOv010_Puzzles.tree, i);
@@ -1020,7 +1018,7 @@ int Ov010_FinishPuzzles(void) {
         }
         for (j = 0; j < count; j++) {
             if (id == difficulties[j]) {
-                save->puzzlesComplete &= ~(1 << j);
+                save->puzzles.complete &= ~(1 << j);
                 break;
             }
         }

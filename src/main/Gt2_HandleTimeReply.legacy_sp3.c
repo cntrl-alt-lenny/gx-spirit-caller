@@ -1,11 +1,10 @@
+#include "game/peer_socket.h"
 #include "game/network_text.h"
 
 #include "game/datagrams.h"
 
 #include <runtime/string.h>
 
-extern int Gs_GetMilliseconds(void);
-extern int Gt2_NotifyPingTime(Gt2Connection *self, int roundTripMs);
 extern void *__memcpy(void *dest, const void *src, unsigned long size);
 
 int Gt2_HandleTimeReply(Gt2Connection *self, unsigned char *message, int len) {

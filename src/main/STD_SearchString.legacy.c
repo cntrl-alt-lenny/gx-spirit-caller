@@ -1,3 +1,5 @@
+#include "game/runtime_string.h"
+
 char *STD_SearchString(char *text, const char *pattern) {
     int i = 0;
     int j;

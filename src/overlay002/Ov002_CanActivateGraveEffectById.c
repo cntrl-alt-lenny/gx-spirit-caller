@@ -1,7 +1,7 @@
 #include "game/ov002_turn.h"
+#include "game/ov002_card_search.h"
 
-extern int Ov002_FindLastInGraveById(int player, int cardId);
-extern int Ov002_CheckPackedEffectActivation(unsigned int packed, u16 value, int extra);
+extern int Ov002_CheckPackedEffectActivation(unsigned int packed, u16 copy, int value);
 
 int Ov002_CanActivateGraveEffectById(int player, int cardId) {
     u32 trigger = (player << 31) & 0x80000000;

@@ -1,6 +1,6 @@
+#include "../game/sequence_player.h"
+#include "../game/sound_commands.h"
 #include "../game/library_objects.h"
-
-extern void SND_PauseSeq(int player, int paused);
 
 void NNSi_SndPlayerPause(SndSeqPlayer *player, int paused) {
     if (player == 0) {

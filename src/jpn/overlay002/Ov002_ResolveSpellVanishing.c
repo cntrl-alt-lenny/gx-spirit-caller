@@ -1,11 +1,9 @@
 #include "../game/ov002_chain.h"
-
-extern void Ov002_SendHandCardToGrave(int player, void *card, int flags);
-extern void Ov002_SendDeckCardsToGraveOrRemoveById(int player, int id, int all, int flag);
-extern void Ov002_QueueSetHandOpen(int player, int open);
-extern void Ov002_QueueDeckShuffle(int player);
-extern int Ov002_ResolveNegateAndDestroyEffect(Ov002Effect *effect, Ov002Effect *previous);
-extern void Ov002_RequestShowOtherDeck(int player);
+#include "../game/ov002_piles.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_request.h"
+#include "../game/ov002_resolve_moves.h"
 
 int Ov002_ResolveSpellVanishing(Ov002Effect *effect, Ov002Effect *previous) {
     switch (EFFECTS.resolveResult) {

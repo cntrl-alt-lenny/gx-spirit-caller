@@ -1,3 +1,5 @@
+#include "game/wireless_scan.h"
+#include "game/wm_operations.h"
 #include <nitro/wcm.h>
 #include "game/library_objects.h"
 #include "game/wireless_library.h"
@@ -10,11 +12,6 @@
 #define UNK40000 (WCM_OPTION_SET_UNK40000 | WCM_OPTION_UNK40000)
 
 extern WcmWork *gWcmWork;
-extern void WcmWmcbConnect(WmEvent *event);
-extern void WcmWmcbCommon(WmEvent *event);
-/* `line` grows with the place of the call: a line number of the original file (guess). */
-extern void WcmNotify(int result, int bssDesc, int detail, int line);
-extern int WM_PowerOff(int callback);
 
 /* WM_Reset has ended. Reports the end of what ran before it and goes back to the idle phase, or on
  * with WCM_TerminateAsync. A connection refused for its rates is tried once more with more of
@@ -76,7 +73,7 @@ void WcmWcmbReset(WmEvent *event) {
             WcmNotify(WCM_RESULT_OK, (int)gWcmWork->bssDesc, 0, 2364);
             return;
         case WCM_PHASE_TERMINATING:
-            result = WM_PowerOff((int)WcmWmcbCommon);
+            result = WM_PowerOff(WcmWmcbCommon);
             switch (result) {
             case WM_ERRCODE_OPERATING:
                 return;

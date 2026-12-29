@@ -1,12 +1,10 @@
 #include "../game/ov002_effects.h"
 #include "game/card_ids.h"
-
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_IsUnaffectedByTrap(int player, int slot, int opposingEffect);
-extern int Ov002_SendSlotToGraveByCardId(int p, int slot, int q, unsigned short v);
-extern void Ov002_QueueShowActiveCardEffects(int player, int cardId);
+#include "../game/ov002_display_commands.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_piles.h"
+#include "../game/ov002_slot_effects.h"
 
 int Ov002_SendMarkedMonstersToGrave12FB(void) {
     int scan, slot, markedSlots, player, opposing;

@@ -15,6 +15,8 @@
 #ifndef GAME_DWC_MATCH_H_
 #define GAME_DWC_MATCH_H_
 
+#include "game/dwc_status.h"
+#include "game/dwc_match_keys.h"
 #include "friend.h"
 
 #define DWC_MATCH_MAX_PLAYERS 32
@@ -188,7 +190,7 @@ typedef struct {
     int state;                  /* 0x1a0: DWC_STATE_... */
     unsigned char introducedCount; /* 0x1a4: peer entries the new peer has answered */
     unsigned char friendCursor; /* 0x1a5: in listedFriends */
-    unsigned char unk1a6;       /* only cleared here; changes the friend checks if set */
+    unsigned char relaxFriendChecks;
     unsigned char waitCount;    /* 0x1a7: times told to wait */
     unsigned char closeState;   /* 0x1a8: not 0 while closing: 1 to move, 2 to drop, 3 after a
                                  * connection closed */
@@ -263,19 +265,6 @@ typedef struct {
     unsigned char isDone;       /* later reservations get DWC_CMD_HOST_DONE */
     unsigned short unk2;
 } DwcMatchOnce;
-
-/* The server keys the game adds: ids DWC_KEY_FIRST and up. DwcMatch_RegisterIntKey and
- * DwcMatch_RegisterTextKey reach the members through one symbol each. */
-#define DWC_KEY_FIRST 100
-#define DWC_KEY_COUNT 154
-
-typedef struct {
-    unsigned char id;           /* 0 for a free entry */
-    unsigned char isText;
-    unsigned short unk2;
-    char *name;
-    const void *value;          /* the text, or a pointer to the int */
-} DwcMatchKey;                  /* 12 bytes */
 
 /* The header of a match command sent through the server list; the values follow. */
 typedef struct {
@@ -359,7 +348,6 @@ void DwcMatch_ConfigureMatch(int matchType, int maxMembers, DwcMatchedCallback c
                              void *arg);
 void DwcMatch_ResetMatch(int mode);
 void DwcMatch_StopSearch(void);
-void DwcMatch_Fail(int kind, int detail);
 void DwcMatch_CancelMatch(void);
 void DwcMatch_FinishCancellation(void);
 void DwcMatch_CancelOrRestartMatch(int action);
@@ -371,8 +359,8 @@ int DwcMatch_InitServerReporting(int profileId);       /* start reporting to the
 int DwcMatch_QueryServers(int profileId);
 int DwcMatch_PublishHostCapacity(void);
 int DwcMatch_HasListedFriend(int profileId);
-int DwcMatch_PassesFriendFilter(int *profileIds, unsigned int count); /* are they friends? see there for unk1a6 */
-int DwcMatch_RequestNextFriendMatch(int a, int b, int profileId);
+int DwcMatch_PassesFriendFilter(int *profileIds, unsigned int count);
+int DwcMatch_RequestNextFriendMatch(int sendLater, int stayOnCurrent, int profileId);
 int DwcMatch_RetrySearch(void *arg);
 int DwcMatch_RequestMatch(int profileId, int sendLater); /* send the reservation */
 int DwcMatch_StartAddingClient(int profileId, int address, int port); /* grant one */

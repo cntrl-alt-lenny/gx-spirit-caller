@@ -1,7 +1,5 @@
 #include "../game/ov002_chain.h"
-
-extern void Ov002_DisableSlotCopyAndShowNegation(int player, int area, int copy);
-extern u32 Ov002_MoveSlotsByEffect(Ov002Effect *arg, u32 mask, int kind, int flags);
+#include "../game/ov002_leave_field.h"
 
 /* This event packs the summoned card into Ov002Effect.value. */
 struct Self0 {

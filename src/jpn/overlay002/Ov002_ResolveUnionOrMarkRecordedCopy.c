@@ -1,9 +1,6 @@
 #include "../game/ov002_effect_steps.h"
-
-extern u32 Ov002_FindCard(u32 copy);
-/* Equips the Union monster to its target, or Special Summons it from the back row. Without a free
- * monster zone it requests destruction of the back-row card instead. */
-extern int Ov002_ResolveUnionEquipOrSummon(Ov002Effect *effect, Ov002Effect *unusedPrevious);
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_resolve_summon.h"
 
 /* Option 2 tributed the Union monster and recorded the copy it was equipped to, see
  * Ov002_StartChooseEffectAndPayCost. That monster gets the effect if it is still face-up. */

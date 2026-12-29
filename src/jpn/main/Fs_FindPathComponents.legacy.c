@@ -9,9 +9,6 @@ typedef struct {
     void *out;
 } FindRequest;
 
-extern void FSi_SeekDirDirect(void *file, s32 dirId);
-extern int FSi_StrNICmp(const unsigned char *a, const unsigned char *b, unsigned int n);
-
 static inline int isNameChar(int c) {
     int result = 0;
 

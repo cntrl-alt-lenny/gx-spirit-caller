@@ -1,8 +1,7 @@
 #include "game/ov002_effects.h"
-
-extern void Ov002_QueueRemoveSlotEffectByPair(int player, int slot, int source, int all);
-extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
-extern int Ov002_SendSlotToGraveByCardId(int p, int slot, int q, u16 v);
+#include "game/ov002_leave_field.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_slot_effects.h"
 
 /* Walks the effect list of a slot: a kind 6 link sends card 0x19ed at its source to the grave,
  * an attachment (kinds 10 to 13) is removed and destroyed. */

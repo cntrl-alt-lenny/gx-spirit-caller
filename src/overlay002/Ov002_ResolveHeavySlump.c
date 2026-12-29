@@ -1,10 +1,8 @@
 #include "game/ov002_effect_steps.h"
+#include "game/ov002_piles.h"
+#include "game/ov002_queue_moves.h"
 
 #define SHUFFLE_BOTH EFFECTS.dieAttempt
-
-extern void Ov002_QueueMoveCopyHandToDeck(int player, int index, unsigned int onTop);
-extern void Ov002_QueueDeckShuffle(int player);
-extern int Ov002_DrawCards(int player, int count);
 
 /* Shuffle both Decks if the opponent returned a card belonging to the other player. */
 int Ov002_ResolveHeavySlump(Ov002Effect *effect) {

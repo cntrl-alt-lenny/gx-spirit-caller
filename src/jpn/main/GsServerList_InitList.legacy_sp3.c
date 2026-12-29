@@ -1,10 +1,10 @@
+#include "../game/runtime_state.h"
 #include <runtime/string.h>
 
 #include "../game/server_browser.h"
 
 extern char gGsServerListAssertText[];    /* "slist != NULL" */
 extern char gGsServerListCallbackAssertText[];    /* "callback != NULL" */
-extern void Runtime_SetRandomSeed(unsigned int seed);
 extern void Gs_DoNothing();
 
 /* Unless the caller overrides availability, only initialise the list when service is up. */

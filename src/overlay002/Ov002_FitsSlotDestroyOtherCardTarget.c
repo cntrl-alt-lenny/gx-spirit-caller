@@ -1,4 +1,5 @@
 #include "game/ov002_effect_steps.h"
+#include "game/ov002_target_slot.h"
 
 /* A card on the field, other than the effect's own copy, that the effect can target and destroy. */
 int Ov002_FitsSlotDestroyOtherCardTarget(Ov002Effect *effect, int player, int slot) {

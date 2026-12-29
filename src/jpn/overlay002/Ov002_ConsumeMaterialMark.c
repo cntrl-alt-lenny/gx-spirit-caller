@@ -1,10 +1,7 @@
 #include "../game/ov002_duel.h"
 #include "../game/ov002_markers.h"
-
-extern Ov002CardWord *Ov002_GetListCard(int index);
-extern int Ov002_GetCardCopyAt(int player, int area, int index);
-extern void Ov002_MarkTributeOrFusionMaterial(Ov002BoardMarkers *marks, int player, int area,
-        int index, int fusion);
+#include "../game/ov002_list_actions.h"
+#include "../game/ov002_slot_stats.h"
 
 void Ov002_ConsumeMaterialMark(Ov002BoardMarkers *marks, int player, int area, int index,
         int fusion) {

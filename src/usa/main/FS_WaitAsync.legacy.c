@@ -3,8 +3,6 @@
 
 #include "../game/file_system.h"
 
-extern int FSi_ExecuteSyncCommand(FsFile *self);
-
 int FS_WaitAsync(FsFile *dev) {
     int irq;
     int acquired = 0;

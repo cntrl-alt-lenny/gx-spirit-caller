@@ -1,6 +1,6 @@
 /* Wifi_StepDisconnect: thunk to Dwc_StepDisconnect, which takes no argument. */
 
-extern int Dwc_StepDisconnect(void);
+#include "game/dwc_session.h"
 
 struct WifiSession;
 int Wifi_StepDisconnect(struct WifiSession *p) {

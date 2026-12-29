@@ -1,0 +1,1 @@
+int (*gCpsLinkIsOnFunc)(void);

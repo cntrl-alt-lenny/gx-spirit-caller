@@ -1,10 +1,9 @@
 /* DwcLogin_ConnectToPresence: log in to the presence server with what the authentication server
  * gave. If the request could be sent, the login gets the new state. */
+#include "game/dwc_login.h"
 #include "game/dwc_session.h"
 #include <nitro/os_time.h>
 #include <runtime/string.h>
-
-extern int DwcLogin_CheckGpResult(int result);
 
 void DwcLogin_ConnectToPresence(char *authToken, char *challenge, GpLoginCallback callback,
                                 int newState) {

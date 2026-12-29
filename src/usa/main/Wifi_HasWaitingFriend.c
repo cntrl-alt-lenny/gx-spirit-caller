@@ -1,6 +1,6 @@
+#include "../game/wifi_link.h"
 #include "../game/wifi_session.h"
 
-extern LinkTask *Wifi_GetLinkTask(void);
 int Wifi_HasWaitingFriend(void){
     LinkTask *p = Wifi_GetLinkTask();
     if (!p) return 0;

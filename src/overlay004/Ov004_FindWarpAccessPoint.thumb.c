@@ -27,11 +27,11 @@ int Ov004_FindWarpAccessPoint(void) {
     size = gOv004_WarpScanLimit * sizeof(WarpAccessPoint) + sizeof(WarpAccessPointList);
     found = Ov004_WarpCalloc(1, size);
     if (found == 0) {
-        goto end;
+        goto freeScanResults;
     }
     before = Ov004_WarpCalloc(1, size);
     if (before == 0) {
-        goto end;
+        goto freeScanResults;
     }
     for (tries = 0; tries < 30 && gOv004_WarpStopping == 0; tries++) {
         if (Ov004_GetWarpTime() >= gOv004_WarpDeadline) {
@@ -39,7 +39,7 @@ int Ov004_FindWarpAccessPoint(void) {
         }
         if (Ov004_StartWarpWcmScan(0, 0, 0, 0x30bffe) == 0) {
             result = -2;
-            goto end;
+            goto freeScanResults;
         }
         OS_CreateAlarm(&alarm);
         OS_SetAlarm(&alarm, MS_TO_TICKS(2000), Ov004_PostWarpAlarm, (void *)QUIET_ALARM);
@@ -92,7 +92,7 @@ int Ov004_FindWarpAccessPoint(void) {
         n = 0;
         if (count >= gOv004_WarpScanLimit) {
             result = -6;
-            goto end;
+            goto freeScanResults;
         }
         for (i = 0, desc = gOv004_WarpScans; i < count; i++, desc++) {
             memcpy(found->entries[n].name, desc->name, 0x20);
@@ -125,7 +125,7 @@ int Ov004_FindWarpAccessPoint(void) {
     } else {
         result = 1;
     }
-end:
+freeScanResults:
     if (found != 0) {
         Ov004_WarpFree(found);
     }

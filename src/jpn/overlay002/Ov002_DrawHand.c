@@ -7,7 +7,6 @@
 typedef struct { unsigned int attr; unsigned short tile, pad; } HandSprite;
 
 extern int gOv002_HandCardY[];
-extern void Ov002_DrawBoardCard(Ov002BoardCard *card);
 
 static inline void position(HandSprite *s, int x, int y) {
     unsigned int flags = gSave.duelLayout;
@@ -43,7 +42,7 @@ static inline unsigned int has_next(Ov002HandView *hand) {
     return result;
 }
 
-/* Draws the visible cards of a hand and the two scroll arrows; unkB8 is -1 or 1 to light one. */
+/* Draws the visible cards of a hand and the two scroll arrows. */
 void Ov002_DrawHand(Ov002HandView *hand) {
     int i;
     Ov002BoardCard *card = hand->cards;
@@ -65,7 +64,7 @@ void Ov002_DrawHand(Ov002HandView *hand) {
             s.attr = (s.attr & 0xc1fffcff) | 0x10000000;
         }
         position(&s, x, y);
-        s.tile = (s.tile & 0xfffffc00) | (((hand->unkB8 == -1) * 512 + 1024) / 128);
+        s.tile = (s.tile & 0xfffffc00) | (((hand->highlightedArrow == -1) * 512 + 1024) / 128);
         NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, &s, 1);
     }
     if (has_next(hand)) {
@@ -79,8 +78,8 @@ void Ov002_DrawHand(Ov002HandView *hand) {
             s.attr &= 0xc1fffcff;
         }
         position(&s, x, y);
-        s.tile = (s.tile & 0xfffffc00) | (((hand->unkB8 == 1) * 512 + 1024) / 128);
+        s.tile = (s.tile & 0xfffffc00) | (((hand->highlightedArrow == 1) * 512 + 1024) / 128);
         NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, &s, 1);
     }
-    hand->unkB8 = 0;
+    hand->highlightedArrow = 0;
 }

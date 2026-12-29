@@ -1,7 +1,6 @@
 #include "game/ov002_effect.h"
 #include "game/ov002_duel.h"
-
-extern int Ov002_ResolveNegateAndMarkSpellOrTrap(Ov002Effect *unusedEffect, Ov002Effect *previous);
+#include "game/ov002_resolve.h"
 
 int Ov002_ResolveNegateFromActiveSource(Ov002Effect *self, Ov002Effect *event) {
     int player = self->player;

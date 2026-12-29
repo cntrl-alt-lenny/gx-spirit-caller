@@ -1,3 +1,4 @@
+#include "game/dwc_login.h"
 #include "game/dwc_session.h"
 
 int DwcLogin_IsLoggedIn(void) {

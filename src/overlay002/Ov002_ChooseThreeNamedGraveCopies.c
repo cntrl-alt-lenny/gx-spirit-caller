@@ -1,6 +1,5 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_FindLastInGraveById(int player, int cardId);
+#include "game/ov002_card_search.h"
 
 int Ov002_ChooseThreeNamedGraveCopies(Ov002Effect *effect) {
     int ids[3];

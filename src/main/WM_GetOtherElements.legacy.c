@@ -1,3 +1,4 @@
+#include "game/wireless_scan.h"
 #include "game/wm_scan.h"
 
 /* Skip game descriptors. Discard the list if the 8-bit running length exceeds the 8-bit bound. */

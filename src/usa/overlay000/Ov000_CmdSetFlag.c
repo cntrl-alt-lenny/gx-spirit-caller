@@ -2,6 +2,6 @@
 #include "../game/ov000_story.h"
 
 int Ov000_CmdSetFlag(int *args) {
-    gSave_ScriptFlags[args[0]] = args[1];
+    gSave.scriptFlags[args[0]] = args[1];
     return 1;
 }

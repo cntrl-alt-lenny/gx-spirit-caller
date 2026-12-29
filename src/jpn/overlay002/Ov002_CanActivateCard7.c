@@ -1,8 +1,6 @@
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_turn.h"
-
-extern int Ov002_CountFaceUpCardsOfExcept(int player, int cardId, int exceptSlot);
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
+#include "../game/ov002_field_counts.h"
 
 /* Returns 2, except 0 when two other face-up copies would make it draw but Protector of the
  * Sanctuary forbids that outside the draw phase. */

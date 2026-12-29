@@ -1,9 +1,6 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_CanChangeControl(int player, int slot, int cardId);
-extern void Ov002_QueueSwapSlots(int player, u16 first, u16 second);
-extern int Ov002_CountFittingSlotsOf(Ov002Effect *effect, int player);
-extern void Ov002_RequestChooseEffectTarget(int player, int effectId, int value);
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_request.h"
 
 /* Swaps control of this monster and one the other player picks. targetIndex keeps the picked
  * slot. */

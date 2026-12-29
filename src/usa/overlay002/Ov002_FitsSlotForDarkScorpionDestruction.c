@@ -1,9 +1,7 @@
+#include "game/card_ids.h"
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_FitsSlotDestroyOpposingMonsters(Ov002Effect *effect, int player, int slot);
-extern int Ov002_SlotMatchesCardId(int a, int b, int c);
-extern int Ov002_CanSlotGoToGrave(int player, int index);
-extern int Ov002_CountSlotsWhereExcept(void *effect, Ov002SlotTest test, int exceptLocation);
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_target_monster.h"
 
 int Ov002_FitsSlotForDarkScorpionDestruction(Ov002Effect *effect, int player, int slot) {
     if (effect->startOK) {
@@ -18,7 +16,7 @@ int Ov002_FitsSlotForDarkScorpionDestruction(Ov002Effect *effect, int player, in
     if (slot >= 5) {
         return 0;
     }
-    if (Ov002_SlotMatchesCardId(player, slot, 0x1686) == 0) {
+    if (Ov002_SlotMatchesCardId(player, slot, DARK_SCORPION_MEANAE_THE_THORN) == 0) {
         return 0;
     }
     if (Ov002_CanSlotGoToGrave(player, slot) == 0) {

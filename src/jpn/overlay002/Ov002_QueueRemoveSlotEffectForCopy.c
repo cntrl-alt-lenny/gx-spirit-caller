@@ -1,7 +1,7 @@
 #include "game/ov002_command_ids.h"
+#include "../game/ov002_slot_effects.h"
 
 #include "ov002_core.h"
-extern int Ov002_CopyHasEffect(int copy, int effectId);
 
 void Ov002_QueueRemoveSlotEffectForCopy(int copy, int effect, int all) {
     int r = Ov002_CopyHasEffect(copy, effect);

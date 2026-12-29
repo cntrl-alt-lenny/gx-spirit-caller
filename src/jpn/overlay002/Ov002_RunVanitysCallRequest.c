@@ -1,4 +1,5 @@
 #include "../game/ov002_chain.h"
+#include "../game/ov002_turn.h"
 
 extern int IsValue12D3Or147E(int card);
 

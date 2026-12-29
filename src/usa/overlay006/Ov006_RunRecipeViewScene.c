@@ -1,3 +1,4 @@
+#include "../game/scene.h"
 #include "../game/ov006_scene.h"
 
 enum {
@@ -131,17 +132,17 @@ int Ov006_InitRecipeViewScreens(int use3d) {
 }
 
 int Ov006_CloseRecipeViewScreens(void) {
-    CloseScreens(&gOv006_RecipeView.scene);
+    CloseScreens(&gOv006_RecipeView.scene.uses3d);
     return 1;
 }
 
 int Ov006_UpdateRecipeViewScripts(void) {
-    UpdateScripts(&gOv006_RecipeView.scene);
+    UpdateScripts(&gOv006_RecipeView.scene.uses3d);
     return 1;
 }
 
 int Ov006_DrawRecipeViewScripts(void) {
-    DrawScripts(&gOv006_RecipeView.scene);
+    DrawScripts(&gOv006_RecipeView.scene.uses3d);
     return 1;
 }
 

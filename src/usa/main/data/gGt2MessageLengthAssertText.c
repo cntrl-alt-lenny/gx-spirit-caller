@@ -1,6 +1,2 @@
-/* gGt2MessageLengthAssertText (8 bytes, 4-aligned): string constant. "len > 0" (7 chars + NUL).
- * Reader(s): No outgoing relocs in this span (plain text, not pointers) -- relocs.txt cross-checked
- * over 0x0210145c-0x02101464. Not const: ground truth section is .data (delinks.txt); matches this
- * wave's canonical non-const char[] convention (gOv008_CardPicturePathFormat.c).
- */
+/* Assertion text used by Gt2_SendLastQueuedMessage. */
 char gGt2MessageLengthAssertText[8] = "len > 0";

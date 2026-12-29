@@ -1,6 +1,5 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
+#include "../game/ov002_summon_rules.h"
 
 /* In the standby phase this card needs flag 5 of its slot and must be free to be tributed.
  * Any other event is accepted. */

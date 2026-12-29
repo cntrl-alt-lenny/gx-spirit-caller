@@ -1,3 +1,4 @@
+#include "../game/dwc_login.h"
 #include "../game/dwc_session.h"
 
 /* Puts the login back to DWC_LOGIN_IDLE and stops its wait for the presence server. */

@@ -1,3 +1,5 @@
+#include "../game/sound_capture.h"
+#include "../game/sound_stream.h"
 #include "../game/sound_mutexes.h"
 
 #include <nitro/os_thread.h>
@@ -6,12 +8,6 @@
 #include <nnsys/fnd.h>
 #include "../game/sound.h"
 #include "../game/library_objects.h"
-
-extern void Sound_ReleaseStreamChannels(SoundStreamPlayer *player);
-extern void Sound_FreeStreamBlocks(SoundStreamPlayer *player);
-extern void Sound_StartStreamRamp88(SoundStreamPlayer *player, int target, int frames);
-extern void NNS_SndStrmStop(SndStrm *strm);
-extern void NNS_SndStrmFreeChannel(SndStrm *strm);
 
 /* Stops a player and frees it; with fadeFrames, starts a fade to the stop instead. */
 void Sound_StopStream(SoundStreamPlayer *player, int fadeFrames) {

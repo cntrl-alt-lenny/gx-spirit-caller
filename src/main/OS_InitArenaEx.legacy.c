@@ -1,8 +1,6 @@
+#include "game/system_start.h"
+
 extern unsigned int Os_GetInitialArenaHigh(unsigned int area);
-extern void OS_SetArenaHi(unsigned int idx, unsigned int b);
-extern void *Os_GetInitialArenaLow(unsigned int area);
-extern void OS_SetArenaLo(unsigned int idx, unsigned int b);
-extern unsigned int OS_GetConsoleType(void);
 extern void OS_SetProtectionRegion1(unsigned int val);
 extern void OS_SetProtectionRegion2(unsigned int val);
 extern int gOsExtendedArenaEnabled;

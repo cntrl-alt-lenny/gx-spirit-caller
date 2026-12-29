@@ -1,10 +1,7 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_TryDestroySlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_DealEffectDamage(Ov002Effect *effect, int side, int amount);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
+#include "../game/ov002_costs.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_leave_field.h"
 
 int Ov002_ResolveStampingDestruction(Ov002Effect *effect) {
     if (Ov002_IsTargetStillThere(effect, 0, 0) != 0) {

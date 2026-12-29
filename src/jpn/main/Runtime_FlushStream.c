@@ -1,7 +1,5 @@
 #include "../game/standard_file.h"
 
-extern int Runtime_FlushAllStreams(void);
-extern int __flush_buffer(StandardFile *stream, unsigned int *out);
 int Runtime_FlushStream(StandardFile *p) {
     if (p == 0) return Runtime_FlushAllStreams();
     if (p->error != 0 || p->kind == 0) return -1;

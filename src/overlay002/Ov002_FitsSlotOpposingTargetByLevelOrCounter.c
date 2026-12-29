@@ -1,8 +1,5 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_GetSlotLevel(int player, int slot);
-extern int Ov002_CountCounters1A90(int a, int b);
-extern int Ov002_CanChangeControl(int player, int slot, int cardId);
+#include "game/ov002_counters.h"
 
 int Ov002_FitsSlotOpposingTargetByLevelOrCounter(Ov002Effect *effect, int player, int slot) {
     unsigned int i;

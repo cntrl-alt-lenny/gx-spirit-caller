@@ -1,7 +1,6 @@
 #include "game/ov002_effects.h"
 #include "game/card_ids.h"
-
-extern int Ov002_GetSlotCardId(int player, int slot);
+#include "game/ov002_slot_stats.h"
 
 /* Keep the full-width source bitfield for the original load. */
 typedef struct {

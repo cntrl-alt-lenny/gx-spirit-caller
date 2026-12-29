@@ -1,6 +1,4 @@
-/* The MD5 part of the "finished" message: hashes the sender's label, the first 0x30 bytes of a and 0x30
- * bytes of 0x36, starts again and hashes the same 0x30 bytes of a, 0x30 bytes of 0x5c and the first hash.
- * The result goes to b. The running hash lives at 0x3a4 of a. */
+/* The second hash includes the first hash, which it then replaces in b. */
 
 #include <nitro/cps_hash.h>
 #include <nitro/mi.h>

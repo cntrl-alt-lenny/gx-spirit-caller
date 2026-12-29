@@ -4,7 +4,6 @@
 
 extern char gGt2BufferFileName[];
 extern char gGt2BufferSpaceAssertText[];
-extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 
 void Gt2_AppendBytes(Gt2Buffer *b, void *src, int n) {
     if (src == 0) {

@@ -1,11 +1,7 @@
+#include "game/cell_animation.h"
 #include <nnsys/g2d_load.h>
 
-typedef struct G2dBinaryFile {
-    char pad[0xc];
-    unsigned short off, count;
-} G2dBinaryFile;
-
-extern void NNS_G2dUnpackNAN(void *bank);
+#include "game/g2d_binary_file.h"
 
 struct AnimationBank;
 int GetUnpackedAnimBankImpl_(G2dBinaryFile *container, struct AnimationBank **out) {

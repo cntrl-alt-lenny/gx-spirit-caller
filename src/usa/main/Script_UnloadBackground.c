@@ -1,7 +1,5 @@
+#include "../game/script_layers.h"
 #include "../game/script_objects.h"
-
-extern int Script_UpdateBackgroundPlanes(ScriptBackground *background);
-extern void Memory_FreeBlock(void *block);
 
 int Script_UnloadBackground(ScriptBackground *background) {
     int slot;

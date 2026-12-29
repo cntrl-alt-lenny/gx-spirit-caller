@@ -1,24 +1,7 @@
 #include "game/card_tables.h"
 
-/* gDuelistGiftCards (4260 bytes, 4-aligned): PresentCard table, 71 entries x
- * 3 tiers x 10 signed shorts. Values transcribed from
- * files/BSC/PresentCard.inc of the European game (mkPresentCard.pl, 12/2/2006) —
- * the shipping arm9 blob is byte-identical to this table.
- *
- * mwcc (2.0/sp1p5) requires an explicit brace for EVERY level here,
- * including the struct's own brace around its single `tiers` member —
- * `{ {10},{10},{10} }` (eliding the struct-level brace, standard C when
- * a struct has one member) fails with "too many initializers" even
- * though `gDuelistParams.c`'s simpler struct-of-7-scalars *does* accept
- * an elided/partial `{ -1 }`. The working form is one more brace deep:
- * `{ { {10},{10},{10} } }`. Sentinel rows (the .inc's `{ -1, }`) are
- * spelled out in full rather than relying on any further elision
- * (verified against 2 raw sentinel rows: `ff ff 00...00`). A literal -1
- * (0xffff) inside a non-sentinel row is the .inc's own "no card" slot
- * filler, distinct from the zero-fill padding in a sentinel row.
- * Trailing `// N` comments are the .inc file's own row numbers for
- * cross-referencing.
- */
+/* Gift cards by duellist and tier. Each list ends at -1. A leading -1 means the tier is empty.
+ * The extra braces group the three lists in the tiers member. */
 
 const PresentCardEntry gDuelistGiftCards[71] = {
     { { { -1, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } } },

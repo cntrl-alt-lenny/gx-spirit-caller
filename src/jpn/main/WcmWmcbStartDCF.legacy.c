@@ -1,13 +1,10 @@
+#include "../game/wireless_scan.h"
 #include <nitro/os_cache.h>
 #include <nitro/wcm.h>
 #include "../game/library_objects.h"
 #include "../game/wireless_library.h"
 
 extern WcmWork *gWcmWork;
-/* `line` grows with the place of the call: a line number of the original file (guess). */
-extern void WcmNotify(int result, int bssDesc, int detail, int line);
-extern void WCMi_CpsifRecvCallback(char *payload);
-extern void WCMi_ShelterRssi(int sample);
 
 /* The callback of WM_StartDCF: the transfer has begun, which completes the connection, or a frame
  * has arrived. The high byte at 0x0e of a frame is an encoded signal sample; WCMi_ShelterRssi

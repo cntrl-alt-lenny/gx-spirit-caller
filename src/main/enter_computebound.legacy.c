@@ -1,8 +1,8 @@
+#include "game/cps.h"
 #include <nitro/os_sync.h>
 #include <nitro/os_thread.h>
 
 extern int gCpsComputePriority;
-extern OSThreadInfo gOsThreadInfo;
 
 int enter_computebound(void) {
     if ((unsigned int)gCpsComputePriority >= 0x20) {

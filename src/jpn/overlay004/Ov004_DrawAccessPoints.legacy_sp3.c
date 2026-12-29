@@ -1,7 +1,5 @@
 #include "ov004_wifi.h"
 
-extern u16 gOv004_AccessPointScroll;
-
 void Ov004_DrawAccessPoints(void) {
     int first = FX_DivS32(gOv004_AccessPointScroll, 0x1c);
     int count = gOv004_AccessPoints->visibleCount;

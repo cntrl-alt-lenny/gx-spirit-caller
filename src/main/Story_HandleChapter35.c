@@ -1,7 +1,7 @@
 /* Chapter 35. A menu in the script of its third part can put the duel off. */
+#include "game/ov000_core.h"
+#include "game/story_chapters.h"
 #include "game/system_calls.h"
-
-extern u32 Ov000_GetMenuChoice(void);
 
 void Story_HandleChapter35(StoryRequest *event) {
     SavedSystem *system = SAVED_SYSTEM();

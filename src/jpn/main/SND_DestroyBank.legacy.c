@@ -1,7 +1,5 @@
+#include "../game/sound_commands.h"
 #include <nitro/os_cache.h>
-
-extern void Snd_UnlockMutex(void);
-extern void Snd_LockMutex(void);
 
 #include "../game/library_objects.h"
 

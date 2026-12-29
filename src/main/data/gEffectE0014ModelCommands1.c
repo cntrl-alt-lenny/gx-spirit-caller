@@ -1,6 +1,6 @@
 #include "game/script_commands.h"
 
-extern unsigned char gEffectE0014Model1RevealCommands[];
+#include "game/script_fragments.h"
 extern u32 gEffectE0014ValueSelectCommands[];
 extern ScriptModelData gEffectModelData[];
 

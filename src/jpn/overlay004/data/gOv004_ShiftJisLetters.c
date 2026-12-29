@@ -1,9 +1,8 @@
-#include "../../game/ov004_core.h"
+#include "../../game/ov004_shift_jis.h"
 
-/* Unicode by Shift JIS lead byte. Each lead has 188 entries. The reader maps both
- * 0x7f and 0x80 to entry 63.
- * A dot in the margin marks a missing entry. Ov004_ShiftJisToUnicode substitutes '?'. */
-const u16 gOv004_ShiftJisLetters[] = {
+/* The reader maps both 0x7f and 0x80 to entry 63.
+ * A dot marks a missing entry. Ov004_ShiftJisToUnicode substitutes '?'. */
+const u16 gOv004_ShiftJisLetters[SHIFT_JIS_LETTERS] = {
     /* Lead 0x81 */
     0x3000, 0x3001, 0x3002, 0xff0c, 0xff0e, 0x30fb, 0xff1a, 0xff1b, /* 　、。，．・：； */
     0xff1f, 0xff01, 0x309b, 0x309c, 0x00b4, 0xff40, 0x00a8, 0xff3e, /* ？！゛゜´｀¨＾ */

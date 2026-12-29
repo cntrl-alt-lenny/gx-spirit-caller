@@ -1,28 +1,12 @@
-struct s_020919ac_node {
-    char _pad_00[0x64];
-    int flag;
-    struct s_020919ac_node *next;
-};
+#include <nitro/os_thread.h>
 
-struct s_020919ac_head {
-    char _pad_00[8];
-    struct s_020919ac_node *first;
-};
+extern OSThreadInfo gOsThreadInfo;
 
-extern struct s_020919ac_head gOsThreadInfo;
+OSThread *OS_SelectThread(void) {
+    OSThread *thread = gOsThreadInfo.list;
 
-struct s_020919ac_node *OS_SelectThread(void) {
-    struct s_020919ac_node *n = gOsThreadInfo.first;
-
-    goto check;
-body:
-    n = n->next;
-check:
-    if (n == 0) {
-        return n;
+    while (thread != 0 && thread->state != OS_THREAD_READY) {
+        thread = thread->nextInList;
     }
-    if (n->flag == 1) {
-        return n;
-    }
-    goto body;
+    return thread;
 }

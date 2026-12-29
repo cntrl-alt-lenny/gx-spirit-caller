@@ -1,8 +1,6 @@
 #include "../game/ov002_chain.h"
-
-extern void Ov002_DisableSlotCopyAndShowNegation(int player, int area, int copy);
-extern int Ov002_DestroyNegatedSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_DrawCards(int player, int count);
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_piles.h"
 
 int Ov002_ResolveNegateDestroyAndDraw(Ov002Effect *effect, Ov002Effect *previous) {
     int step = EFFECTS.resolveResult;

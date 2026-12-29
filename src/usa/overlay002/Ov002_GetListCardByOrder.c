@@ -1,4 +1,5 @@
 #include "../game/ov002_list.h"
+#include "../game/ov002_list_actions.h"
 
 /* A miss returns the entry at count, just beyond the populated part. */
 Ov002CardWord *Ov002_GetListCardByOrder(int order) {

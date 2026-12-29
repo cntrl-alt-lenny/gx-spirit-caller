@@ -3,8 +3,6 @@
  * looked at: the product is always marked not negative. */
 #include "game/base_ten.h"
 
-extern void __dorounddecup(BaseTen *number, int count);
-
 void __timesdec(BaseTen *product, const BaseTen *left, const BaseTen *right) {
     unsigned char work[2 * BASE_TEN_DIGITS];
     unsigned int carry = 0;

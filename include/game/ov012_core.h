@@ -12,6 +12,8 @@
 #ifndef GAME_OV012_CORE_H_
 #define GAME_OV012_CORE_H_
 
+#include "game/system_calls.h"
+#include "game/graphics_file.h"
 #include "game/card_files.h"
 #include "ov000_core.h"
 #include <nitro/g3.h>
@@ -239,13 +241,13 @@ extern void Ov012_ReadInput(void);
 extern void Ov012_DrawMenuIcons(void);
 extern void Ov012_PlaceMenuIcons(int size, int menu);
 
-extern u32 SysWork_GetTime(void);                 /* the time of the day, up to 255 */
+/* SysWork_GetTime  the time of the day, up to 255 */
 #define TIME_END_OF_DAY 255
 extern int SysWork_CanSleep(void);                 /* the player can go to sleep */
 extern int Mail_TakeNew(void);                 /* new mail that was not announced yet */
 extern int Mail_HasUnread(void);                 /* mail that was not read */
 struct GraphicsFile;
-extern char *GraphicsFile_GetBackgroundTiles(struct GraphicsFile *file);           /* the tiles of a background file */
+/* GraphicsFile_GetBackgroundTiles  the tiles of a background file */
 
 /* Random numbers */
 extern struct {

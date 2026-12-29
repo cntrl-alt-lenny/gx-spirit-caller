@@ -1,11 +1,6 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_FitsSlotDestroyOpposingMonsterTarget(Ov002Effect *effect, int player, int slot);
-extern int Ov002_FitsSlotDestroyFaceUpTargetByRule(Ov002Effect *effect, int player, int targetSlot);
-extern int Ov002_FitsSlotTributeByStats(Ov002Effect *effect, int player, int slot);
-extern int Ov002_FitsSlotDestroyOtherSpellTrap(Ov002Effect *effect, int player, int slot);
-extern int Ov002_FitsSlotOwnFaceUpTargetByCardRule(Ov002Effect *effect, int player, int slot);
-extern int Ov002_FitsSlotDestroyOtherCardTarget(Ov002Effect *effect, int player, int slot);
+#include "game/ov002_target_monster.h"
+#include "game/ov002_target_slot.h"
 
 int Ov002_FitsSlotTributeOrFollowUpTarget(Ov002Effect *effect, int player, int slot) {
     if (effect->startOK) {

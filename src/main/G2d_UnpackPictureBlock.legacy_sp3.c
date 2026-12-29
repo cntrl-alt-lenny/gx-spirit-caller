@@ -1,7 +1,7 @@
+#include "game/cell_animation.h"
 #include <nnsys/g2d_load.h>
 
-typedef struct G2dBinaryFile { char pad[0xc]; unsigned short off,count; } G2dBinaryFile;
-extern void G2d_ResolvePictureData(void *p);
+#include "game/g2d_binary_file.h"
 int G2d_UnpackPictureBlock(G2dBinaryFile *container, void **out)
 {
     char *block = NNS_G2dFindBinaryBlock(container, 0x43484152);

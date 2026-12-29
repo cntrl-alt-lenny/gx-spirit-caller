@@ -1,9 +1,4 @@
-/* data_020b46b8 -- opaque tail (40 bytes), carved off data_020b46a0
- * (cm-data-inference-5). No consumer evidence found anywhere in the
- * project (textual grep + full relocs.txt cross-check across all 3
- * regions) -- left as a raw opaque byte array rather than guessing a
- * shape.
- */
+/* The layout of these bytes is unknown. */
 
 const unsigned char data_020b46b8[40] = {
     0x00, 0x01, 0x01, 0x00, 0x00, 0x01, 0x01, 0x01, 0x01, 0x00, 0x00, 0x00,

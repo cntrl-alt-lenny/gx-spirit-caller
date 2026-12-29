@@ -1,3 +1,4 @@
+#include "../game/wm_operations.h"
 #include "../game/wireless_library.h"
 
 int WM_EndDataSharing(WmDataSharing *sharing) {

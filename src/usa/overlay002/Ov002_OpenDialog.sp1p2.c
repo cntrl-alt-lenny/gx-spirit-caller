@@ -1,7 +1,9 @@
+#include "../game/save.h"
 #include "../game/ov002_turn.h"
 #include "../game/ov002_view.h"
 #include "../game/background_load.h"
 #include "../game/ov002_dialog.h"
+#include "../game/ov002_list_actions.h"
 
 #include <nitro/g2.h>
 #include <nitro/gx.h>
@@ -12,27 +14,11 @@ extern int gOv002_Duel_Phase;
 extern char gOv002_HandPromptPicturePath[];
 extern struct { char pad[0xe64]; u32 bit0:1, flag:1, rest:30; } gSharedState;
 extern struct { char pad[0x68]; u16 wifiExperience, experience, points; } data_02104dcc;
-extern struct { char pad[0xa54]; u32 experience, padA58, wifiExperience, points; } gSave;
 
 extern void *File_Load(const char *path, int alignment, int group);
 extern void Memory_Free(void *block);
 extern int Duel_IsShadowDuel(void);
 extern int Link_GetKind(void);
-extern int Ov002_GetCardListCount(void);
-extern void Ov002_InitDialogButton(Ov002DialogButton *button, int x, int y, int label,
-        int tiles, int value);
-extern void Ov002_DrawDialogFrame(Ov002Dialog *dialog, int rows);
-extern void Ov002_DrawPhaseChoices(Ov002Dialog *self);
-extern void Ov002_DrawTypeChoices(Ov002Dialog *dialog);
-extern void Ov002_DrawAttributeChoices(Ov002Dialog *self);
-extern void Ov002_DrawDieFaceChoices(Ov002Dialog *self);
-extern int Ov002_MeasureLongestReply(Ov002Dialog *self);
-extern void Ov002_DrawReplyFrame(Ov002Dialog *self, int lines);
-extern void Ov002_DrawDialogText(Ov002Dialog *self, u32 text);
-extern void Ov002_DrawDialogChoice(Ov002Dialog *dialog, int index);
-extern int Ov002_IsDialogBlocking(Ov002Dialog *dialog);
-extern void Ov002_SetActionMenuActive(struct Ov002ActionMenu *menu, unsigned short active);
-extern void Ov002_InitDuelResults(struct Ov002Rewards *rewards);
 
 /* Registers of the second screen. */
 #define REG_SUB_DISPCNT  (*(volatile u32 *)0x04001000)

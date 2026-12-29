@@ -1,10 +1,8 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/ov002_choose_targets.h"
+#include "../game/ov002_display_commands.h"
 
 #define STORED_TARGETS 5            /* places in Ov002Effect.targets */
-
-extern void Ov002_StoreListTargetCopy(Ov002Effect *effect, unsigned int side, unsigned int area,
-        unsigned int copy);
-extern void Ov002_QueueShowTarget(int player, int area, int copy, int index);
 
 /* At the sixth target, save the starting index in the shared ring. */
 void Ov002_AddListTarget(Ov002Effect *self, int player, int area, int copy) {

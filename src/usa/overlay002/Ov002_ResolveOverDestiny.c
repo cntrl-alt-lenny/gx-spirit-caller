@@ -1,7 +1,6 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_FindInGrave(int player, int copy);
-extern int Ov002_ResolveSummonFilteredDeckChoice(Ov002Effect *effect, Ov002Effect *unusedPrevious);
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_resolve_summon.h"
 
 /* On the first step the target must still be in the Graveyard. */
 int Ov002_ResolveOverDestiny(Ov002Effect *effect, Ov002Effect *previous) {

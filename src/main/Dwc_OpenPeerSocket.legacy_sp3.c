@@ -1,19 +1,17 @@
 /* Dwc_OpenPeerSocket: open the socket for the connections to other consoles, at a random port, if
  * it is not open yet. Return 0 or the error. */
+#include "game/dwc_connections.h"
+#include "game/dwc_search.h"
+#include "game/peer_socket.h"
 #include "game/dwc_session.h"
 #include "game/datagrams.h"
 
 enum { FIRST_PORT = 0xc000, PORT_COUNT = 0x4000 };
 
 extern unsigned int Dwc_GetRandomValue(unsigned int limit);
-extern char *Gt2_FormatEndpoint(unsigned int address, int port, char *text);
-extern int Dwc_CheckPeerSocketResult(int result);
-extern void Dwc_HandleSocketError(Gt2Socket *socket);
 extern void DwcMatch_HandleIncomingConnection(Gt2Socket *socket, Gt2Connection *connection,
                                               int address, int port, int latency, void *message,
                                               int size);
-extern int DwcMatch_RouteUdpDatagram(Gt2Socket *socket, int address, int port, void *data,
-                                     int length);
 
 int Dwc_OpenPeerSocket(void) {
     DwcSession *session;

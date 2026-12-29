@@ -1,4 +1,5 @@
-extern void DwcMatch_Fail(int kind, int detail);
+#include "../game/dwc_match.h"
+#include "../game/dwc_search.h"
 
 static inline void apply_effect(int kind, int sub) {
     if ((void *)kind != 0) {

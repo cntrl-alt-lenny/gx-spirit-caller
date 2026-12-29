@@ -1,8 +1,6 @@
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_battle.h"
-
-extern int Ov002_GetEquippedSlot(int player, int slot);
-extern int Ov002_DestroySlot(Ov002Effect *effect, int player, int slot);
+#include "game/ov002_leave_field.h"
 
 /* Destroy each card of the last battle that is not the equipped monster, if the same copy is still
  * in its slot. */

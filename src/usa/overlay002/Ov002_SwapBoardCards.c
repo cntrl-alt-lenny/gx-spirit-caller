@@ -2,9 +2,6 @@
 #include "../game/ov002_field.h"
 #include "../game/ov002_view.h"
 
-extern Ov002BoardCard *Ov002_FetchBoardCardEntry(Ov002BoardEntries *board, int player, int area,
-        int index);
-
 static inline int flagD(Ov002BoardLocation *v) {
     return v->faceUp;
 }

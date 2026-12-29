@@ -1,6 +1,5 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
+#include "game/ov002_summon_rules.h"
 
 void Ov002_ListCardsForDeckSummonByExactId(int player, int effectId, int unusedFilter) {
     u32 i;

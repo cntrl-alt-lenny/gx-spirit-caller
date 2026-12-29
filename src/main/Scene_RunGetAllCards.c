@@ -1,11 +1,9 @@
+#include "game/card_properties.h"
+#include "game/card_tests.h"
 #include "game/card_tables.h"
 
 #include "game/card_files.h"
 #include "game/scene2d.h"
-
-extern unsigned int Card_GetId(int index);
-extern int Card_IsToken(int id);
-extern void Card_Give(int id, int count);
 
 int Scene_RunGetAllCards(void) {
     CardFiles cardWork;

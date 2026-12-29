@@ -1,7 +1,6 @@
 #include "../game/ov002_battle.h"
-
-extern int Ov002_CanActivateAgainstFaceUpDefender(void);
-extern int Ov002_GetSlotDefense(int player, int slot);
+#include "../game/ov002_activation.h"
+#include "../game/ov002_slot_stats.h"
 
 int Ov002_CanActivateAgainstHighDefence(void) {
     if (Ov002_CanActivateAgainstFaceUpDefender() == 0) {

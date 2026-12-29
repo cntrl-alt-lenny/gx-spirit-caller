@@ -1,9 +1,8 @@
+#include "game/ov002_tables.h"
 #include "game/ov002_turn.h"
 #include "game/ov002_battle.h"
-
-extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
+#include "game/ov002_events.h"
+#include "game/ov002_slot_stats.h"
 
 int Ov002_StandbyCard5776(int player) {
     u32 i;

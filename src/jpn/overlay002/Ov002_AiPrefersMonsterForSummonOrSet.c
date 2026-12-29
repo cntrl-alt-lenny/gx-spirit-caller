@@ -1,11 +1,9 @@
 #include "../game/ov002_prediction.h"
 #include "game/ov002_decision_cards.h"
-
-extern int Ov002_AiIsGraveBenefitCard(int id);
-extern int Ov002_CanSetMonster(int player);
-extern int Ov002_CountMonsters(int player);
-extern int Ov002_CountInGraveByType(int player, int type);
-extern int Ov002_AiCompareBoards(int player);
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_summon_rules.h"
 
 int Ov002_AiPrefersMonsterForSummonOrSet(int player, int card) {
     if (Ov002_AiIsGraveBenefitCard(card)) {

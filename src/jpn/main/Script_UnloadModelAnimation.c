@@ -1,8 +1,5 @@
+#include "../game/object_animation.h"
 #include "../game/script_objects.h"
-
-extern int Object3d_FreeNodeAnimation(void *block);
-extern int Object3d_FreeMatrixTracks(MatrixTracks *tracks);
-extern void Memory_Free(void *block);
 
 /* Takes the node and matrix animations (flags: ANIMATE_*) off the 3D object. Then it frees the file
  * of the slot, but not the model's own archive (slot -1) or a file of another model. */

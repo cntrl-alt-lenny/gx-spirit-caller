@@ -1,9 +1,9 @@
 #include "game/ov002_command.h"
 #include "game/ov002_screen.h"
+#include "game/ov002_piles.h"
+#include "game/ov002_queue_moves.h"
 
 #include "game/ov002_screen_command.h"
-extern int Ov002_IsScreenCommandBusy(int screen);
-extern void Ov002_ShuffleDeck(int player);
 
 /* A and B of the command are the two halves of the random seed for the shuffle. */
 void Ov002_CommandDeckShuffle(void) {

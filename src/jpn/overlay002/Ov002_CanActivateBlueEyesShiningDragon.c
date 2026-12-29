@@ -1,7 +1,7 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/card_text.h"
 
 extern int IsValue12D3Or147E(int card);
-extern int Card_IsMonster(int id);
 
 /* The return value of the monster test is ignored. */
 int Ov002_CanActivateBlueEyesShiningDragon(Ov002Effect *effect, Ov002Effect *previous) {

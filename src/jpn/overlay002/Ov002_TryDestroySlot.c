@@ -1,6 +1,5 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
+#include "../game/ov002_leave_field.h"
 
 int Ov002_TryDestroySlot(Ov002Effect *effect, int player, int slot) {
     int mask;

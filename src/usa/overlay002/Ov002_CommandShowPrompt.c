@@ -1,15 +1,11 @@
+#include "../game/ov002_duel_info.h"
 #include "../game/ov002_command.h"
+#include "../game/card_data.h"
+#include "../game/ov002_dialog_text.h"
+#include "../game/ov002_display_commands.h"
+#include "../game/ov002_prompt.h"
 
 extern char gOv002_PromptLineBreak[];
-extern int gOv002_DuelInfo[];
-extern char *Card_GetName(int id);
-extern void Ov002_ShowPrompt(int player, int text);
-extern int Ov002_AskYesNo(int text);
-extern int Ov002_AskForReply(int text, int replyMode);
-extern int Ov002_IsPromptBusy(void);
-extern void Ov002_CopyDialogText(char *destination, unsigned int text);
-extern void Ov002_AppendDialogText(char *destination, unsigned int text);
-extern void Ov002_FormatText(char *destination, int format, const char *replacement);
 
 void Ov002_CommandShowPrompt(void) {
     char prompt[256], question[256];
@@ -27,7 +23,7 @@ void Ov002_CommandShowPrompt(void) {
             Ov002_FormatText(question, messageId, Card_GetName(cardId));
             Ov002_AskYesNo((int)question);
         } else {
-            Ov002_ShowPrompt(gOv002_DuelInfo[1], messageId);
+            Ov002_ShowPrompt(gOv002_DuelInfo.localPlayer, messageId);
         }
     }
     if (Ov002_IsPromptBusy() == 0) {

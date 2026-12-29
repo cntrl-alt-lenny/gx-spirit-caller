@@ -1,9 +1,5 @@
+#include "game/dwc_backup_wifi.h"
 #include "game/dwc_session.h"
-
-extern char gDwcBackupWifiInfo[];
-extern char gDwcBackupWifiInfo_PackedTempUserId[];
-extern char gDwcBackupWifiInfo_PackedPassword[];
-extern char gDwcBackupWifiInfo_TempUserIdSeed[];
 
 /* The two 43-bit IDs and the 10-bit password share the first twelve bytes. */
 void DWCi_BM_GetWiFiInfo(DwcConsoleId *id) {
@@ -15,5 +11,5 @@ void DWCi_BM_GetWiFiInfo(DwcConsoleId *id) {
     MI_CpuCopyBytes(gDwcBackupWifiInfo_PackedPassword, &id->passwd, 2);
     id->passwd >>= 6;
     id->passwd &= 0x3ff;
-    MI_CpuCopyBytes(gDwcBackupWifiInfo_TempUserIdSeed, &id->unk12, 2);
+    MI_CpuCopyBytes(gDwcBackupWifiInfo_TempUserIdSeed, &id->userIdSeed, 2);
 }

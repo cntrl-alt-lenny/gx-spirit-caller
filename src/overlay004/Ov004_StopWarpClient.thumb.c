@@ -1,4 +1,5 @@
 #pragma thumb on
+#include "game/ov004_wifi_scene.h"
 #include "ov004_warp.h"
 
 /* Stops the set-up and waits for its thread, then shuts the driver down. */

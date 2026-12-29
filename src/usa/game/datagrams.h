@@ -12,6 +12,7 @@
 #ifndef GAME_DATAGRAMS_H_
 #define GAME_DATAGRAMS_H_
 
+#include "../game/gs_platform.h"
 #include "buddy_service.h"
 
 /* ---- Addresses ---- */
@@ -29,22 +30,15 @@ enum { ADDRESS_FAMILY_IPV4 = 2, SOCKET_TYPE_DATAGRAM = 2 };
 typedef struct {
     int socket;
     SocketAddress server;
-    unsigned char queryType;
-    char queryBody[63];
+    char query[64];             /* type at byte 0, game name at byte 5 */
     int querySize;
     unsigned int sentTime;
     int retries;
 } AvailabilityCheck; /* 0x58 */
 
+extern AvailabilityCheck gGsAvailabilityCheck;
 
-/* What SOC_GetHostByName returns. */
-typedef struct HostEntry {
-    char *name;
-    char **aliases;
-    unsigned short addressType;
-    unsigned short addressLength;
-    unsigned int **addresses;           /* 0x0c: ends with a null */
-} HostEntry;
+#include "../game/host_entry.h"
 
 /* ---- Gt2: connections between consoles ---- */
 
@@ -485,6 +479,7 @@ typedef struct GsReport {
     void *user;                         /* 0x10c */
 } GsReport;                             /* 0x110 bytes */
 
+extern GsReport gGsReportStaticObject;
 extern GsReport *gGsReportDefault;         /* used when a function gets null */
 
 /* Starts reporting; `out` gets the new entry, null uses the one built in. Returns 0, or 3 if the
@@ -542,7 +537,6 @@ void GsReport_SetNatCookieCallback(GsReport *report, GsReportNatCallback callbac
 /* The second argument of GsQuery.callback. */
 enum { QUERY_ANSWERED = 0, QUERY_TIMED_OUT = 1, QUERY_ALL_DONE = 2 };
 
-
 void GsQuery_CancelServerQuery(GsQuery *query, GsServer *server);
 void GsQuery_ReceiveReplies(GsQuery *query, int fromReplySocket);
 void GsQuery_ExpireQueries(GsQuery *query);
@@ -598,14 +592,11 @@ void DArray_InsertSorted(DArray *array, void *item, CompareFunction compare);
 HashTable *GsHash_CreateTable(int elemSize, int bucketCount, int capacity, HashFunction hash,
                               CompareFunction compare, void (*disposeItem)(void *item));
 
-int Gs_GetMilliseconds(void);
-int Gs_OpenSocket(int family, int type, int protocol);  /* -1: failed */
 int Gs_BindSocket(int socket, SocketAddress *address, unsigned char length);
 int Gs_GetSocketAddress(int socket, SocketAddress *addressOut, int *length);
 int Gs_SendDatagram(int socket, const void *data, int size, int flags, const SocketAddress *to,
                     int toLength);      /* -1: failed */
 int Gs_ParseIpv4Address(char *text);    /* -1: not an address */
-HostEntry *SOC_GetHostByName(char *name);
 void Gs_DoNothing(void);
 
 #endif /* GAME_DATAGRAMS_H_ */

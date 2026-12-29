@@ -1,12 +1,12 @@
 #include "../game/ov002_card_info.h"
 #include "../game/scene2d.h"
+#include "../game/card_data.h"
 
 #define NAME_COLUMNS 32
 #define NAME_WIDTH 62                   /* tiles, in two rows */
 #define NAME_HEIGHT 2
 #define NAME_TILES_OFFSET 64            /* bytes: the text starts at tile 1 */
 
-extern char *Card_GetName(int id);
 extern void Text_Draw8bppWithPalette(TextState *text, const char *string, char *tiles, int x, int y,
         int size);
 

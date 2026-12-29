@@ -1,4 +1,5 @@
 #include "../game/ov002_field.h"
+#include "../game/ov002_slot_stats.h"
 
 /* Returns the slot holding the copy, player in the low byte and slot in the high, or -1. */
 int Ov002_FindSlotByCopy(int copy) {

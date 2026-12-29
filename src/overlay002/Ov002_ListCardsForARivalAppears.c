@@ -1,10 +1,9 @@
 #include "game/ov002_chain.h"
 #include "game/ov002_effect_choices.h"
 #include "game/ov002_battle.h"
-
-extern int Card_IsMonster(int id);
-extern int Ov002_GetHandCardLevel(int side, int copy);
-extern int Ov002_CanSpecialSummonCard(int player, int cardId);
+#include "game/card_text.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_summon_rules.h"
 
 /* List the hand card if it is a monster that can be summoned, with the Level that the running
  * effect keeps in targets[2]. */

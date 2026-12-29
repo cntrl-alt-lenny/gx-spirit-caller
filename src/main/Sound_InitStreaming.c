@@ -1,3 +1,7 @@
+#include "game/sound_capture.h"
+#include "game/sound_files.h"
+#include "game/sound_load.h"
+#include "game/sound_playback.h"
 #include <nitro/fs.h>
 #include <nitro/os_sync.h>
 #include <nnsys/fnd.h>
@@ -9,15 +13,9 @@
 #define STREAM_STACK_SIZE 0x600
 
 extern SoundStreamNode gSoundStreamNodes[STREAM_NODE_COUNT];
-extern unsigned char gSoundStreamChannelsUsed[SOUND_HW_CHANNEL_COUNT];    /* 1: the channel is taken */
 /* stack is gSoundStreamStack, the memory of the stream thread's stack */
 extern struct { int unk0; char *stack; } data_0219d068;
 extern OSThread gSoundStreamThread;
-extern void NNS_SndArcGetFileID(FsFileId *out);
-extern int FS_OpenFileFast(FsFile *file, FsFileId id);
-extern void NNS_SndStrmInit(struct SndStrm *strm);
-extern void Sound_SetFaderValue(SoundRamp *ramp, int value);
-extern void Sound_RunStreamThread(void);
 
 /* Sets up the stream players, their free nodes and the stream thread. */
 void Sound_InitStreaming(int priority) {

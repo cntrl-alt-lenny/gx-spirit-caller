@@ -1,8 +1,7 @@
+#include "game/socket_service.h"
 #include "game/dns_servers.h"
 
 #include <nitro/os_irq.h>
-
-extern unsigned int CPS_Resolve(char *str);
 
 int SOCL_InetAtoH(void *p) {
     int saved, s0, s4, r;

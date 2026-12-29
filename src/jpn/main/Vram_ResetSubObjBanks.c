@@ -1,6 +1,7 @@
 /* Vram_ResetSubObjBanks: thunk — `resetBankForX_(gGxVramSubObjBank)`. */
 
-extern unsigned short resetBankForX_(unsigned short *p);
+#include "../game/vram_reset.h"
+
 extern unsigned short gGxVramSubObjBank[];
 
 int Vram_ResetSubObjBanks(void) {

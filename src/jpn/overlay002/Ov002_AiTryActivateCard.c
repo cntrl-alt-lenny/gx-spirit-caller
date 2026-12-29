@@ -1,16 +1,12 @@
 #include "../game/ov002_ai.h"
 #include "../game/ov002_turn.h"
 #include "../game/ov002_effects.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_field_selection.h"
+#include "../game/ov002_selection.h"
+#include "../game/ov002_slot_stats.h"
 
 extern int Card_IsUsableByEitherPlayer(int x);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_FindInHandById(int player, int cardId);
-extern int Ov002_CanUseFaceUpEffect(Ov002Effect *effect, Ov002Effect *previous);
-extern int Ov002_CanPlayHandOrSetCard(Ov002Effect *self, Ov002Effect *other);
-extern void Ov002_RecordSelectedAction(int player, int area, int index, int action);
-extern int Ov002_AiShouldUseHandCard(int player);
-/* Not zero: do not use the effect, for example while the other side's Horus LV8 stops Spells. */
-extern int Ov002_AiShouldSkipActivation(Ov002Effect *effect);
 
 /* Try the card of the rule on the own field, then on the other field, then in the hand.
  * Returns 1 after recording the first use that is legal and passes the rule's test. */

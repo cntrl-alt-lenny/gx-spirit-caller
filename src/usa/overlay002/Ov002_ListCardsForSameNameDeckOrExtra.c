@@ -1,7 +1,6 @@
 #include "../game/ov002_effect_steps.h"
 
 extern int Card_HasSameName(int first, int second);
-extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
 
 /* Lists the cards with the same name as cardId in the player's deck and Extra Deck. In the deck, a
  * copy recorded in the player's effects for Parasite Paracide is left out. */

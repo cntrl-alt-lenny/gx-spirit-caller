@@ -1,3 +1,4 @@
+#include "game/ov004_profile.h"
 #include "ov004_wifi.h"
 
 extern char gOv004_AddressDigitsFormat[];

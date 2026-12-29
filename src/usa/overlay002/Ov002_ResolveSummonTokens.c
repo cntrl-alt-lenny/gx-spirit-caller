@@ -1,14 +1,9 @@
 #include "../game/ov002_summon.h"
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_CountMonsters(int player);
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_CanSpecialSummon(int player);
-extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern void Ov002_StartSpecialSummon(int player, Ov002CardWord *card, int faceUp, int position,
-        u32 sourceAndFlags);
+#include "../game/ov002_events.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_resolve_summon.h"
+#include "../game/ov002_summon_rules.h"
 
 int Ov002_ResolveSummonTokens(Ov002Effect *effect) {
     int card = 0;

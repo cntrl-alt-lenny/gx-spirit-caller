@@ -1,16 +1,15 @@
 #include "game/ov002_effects.h"
 #include "game/card_ids.h"
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_slot_stats.h"
 
 /* A removed card whose value has this in its low byte holds a monster zone: the player is in
  * the low nibble of the high byte, the slot in the high one. */
 enum { HOLDS_ZONE = 0x40 };
 
 extern char gOv002_Duel_PlayerEffectHead[];
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_IsTrapMonster(int player, int slot);
-extern int Ov002_GetSlotEffectValue(int player, int slot, int effectId);
 
-/* Whether nothing forbids the use of this zone. For 0x1432 and Ojama King the counter is a mask
+/* For Ground Collapse and Ojama King the counter is a mask
  * of closed monster zones, for Seismic Shockwave one of closed Spell/Trap zones. */
 int Ov002_IsZoneUsable(int player, int slot) {
     u16 next;
@@ -36,7 +35,7 @@ int Ov002_IsZoneUsable(int player, int slot) {
                     sourceSlot = (u8)(node->source >> 8);
                     id = Ov002_GetSlotCardId(sourcePlayer, sourceSlot);
                     switch (id) {
-                    case 0x1432:
+                    case GROUND_COLLAPSE:
                     case OJAMA_KING:
                         row = (char *)&DUEL.players[sourcePlayer & 1] +
                                 sourceSlot * (int)sizeof(Ov002Slot);
@@ -65,8 +64,7 @@ int Ov002_IsZoneUsable(int player, int slot) {
     } else {
         int y, location, x;
 
-        next = *(u16 *)(gOv002_Duel_PlayerEffectHead +
-                ((1 - player) & 1) * (int)sizeof(Ov002Player));
+        next = gOv002_Duel.players[(1 - player) & 1].slots[PLAYER_EFFECTS].chain;
         while (next) {
             node = &gOv002_Duel_EffectNodes[next];
             next = node->next;
@@ -93,7 +91,7 @@ int Ov002_IsZoneUsable(int player, int slot) {
         for (x = 0; x < 2; x++) {
             for (y = 0; y <= LAST_MONSTER_SLOT; y++) {
                 if (Ov002_IsTrapMonster(x, y)) {
-                    if (location == Ov002_GetSlotEffectValue(x, y, EMBODIMENT_OF_APOPHIS)) {
+                    if (location == Ov002_GetSlotEffectValue(x, y, EFFECT_KEY_TRAP_MONSTER_RESERVATION)) {
                         return 0;
                     }
                 }

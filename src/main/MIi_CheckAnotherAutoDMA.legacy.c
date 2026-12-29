@@ -1,3 +1,5 @@
+#include "game/dma.h"
+
 extern void OS_HaltForever(void);
 
 void MIi_CheckAnotherAutoDMA(int channel, unsigned int mode) {

@@ -1,25 +1,14 @@
-struct F022081b0_F2 {
-    unsigned short bit0 : 1;
-    unsigned short pad  : 5;
-    unsigned short tag6 : 6;
-    unsigned short rest : 4;
-};
+#include "../game/ov002_duel.h"
+#include "../game/ov002_effect.h"
+#include "../game/ov002_field_counts.h"
 
-struct F022081b0_Self {
-    unsigned short f0;
-    struct F022081b0_F2 f2;
-};
-
-extern char gOv002_Duel_DeckCount[];
-extern int Ov002_CountTributableMonstersExcept(int self, int excludeKey);
-
-int Ov002_CanActivateMonsterGate(struct F022081b0_Self *self) {
-    if (self->f2.tag6 != 0x23) {
-        if (Ov002_CountTributableMonstersExcept(self->f2.bit0, ~0) == 0) {
+int Ov002_CanActivateMonsterGate(Ov002Effect *self) {
+    if (self->event != EVENT_USE_SPELL_TRAP_TABLE) {
+        if (Ov002_CountTributableMonstersExcept(self->player, ~0) == 0) {
             return 0;
         }
     }
-    if (*(int *)(gOv002_Duel_DeckCount + (self->f2.bit0 & 1) * 0x868) == 0) {
+    if ((int)gOv002_Duel.players[self->player & 1].deckCount == 0) {
         return 0;
     }
     return 1;

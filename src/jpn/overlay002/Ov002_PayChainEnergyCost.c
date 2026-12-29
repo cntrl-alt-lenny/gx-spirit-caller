@@ -1,9 +1,9 @@
 #include "../game/ov002_effects.h"
 #include "game/card_ids.h"
-
-extern int Ov002_CountActiveCards(int id);
-extern void Ov002_QueueShowActiveCardEffects(int player, int cardId);
-extern void Ov002_QueueLoseLifePointsAsCost(int player, int amount);
+#include "../game/ov002_costs.h"
+#include "../game/ov002_display_commands.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_queue.h"
 
 void Ov002_PayChainEnergyCost(int player) {
     int i;

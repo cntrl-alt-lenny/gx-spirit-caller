@@ -1,6 +1,6 @@
 #include "../../game/script_commands.h"
 
-extern unsigned char gDuelEffectsMainScaleAndShow_Hide[];
+#include "../../game/script_fragments.h"
 
 u32 gDuelEffectsMainScaleAndShow[] = {
     SC_SCALE(OPERAND_VALUE, SC_BLOCK, 0, 50, 51, 52),

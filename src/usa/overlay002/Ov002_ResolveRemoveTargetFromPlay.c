@@ -1,7 +1,6 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_RemoveSlotFromPlay(Ov002Effect *effect, int player, int slot, int flags);
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_resolve_moves.h"
 
 int Ov002_ResolveRemoveTargetFromPlay(Ov002Effect *effect) {
     int out;

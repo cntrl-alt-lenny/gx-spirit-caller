@@ -1,9 +1,9 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/ov002_summon_rules.h"
 
 extern u32 Card_GetLevel(int id);
 extern int Card_CanSpecialSummonByEffect(int id);
 extern int Card_AllowsFusionSummon(int id);
-extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
 
 /* The filter is the level that the Fusion Monster must have. */
 void Ov002_ListCardsForMetamorphosis(int player, int unusedCard, int filter) {

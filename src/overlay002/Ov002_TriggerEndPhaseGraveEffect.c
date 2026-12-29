@@ -1,8 +1,7 @@
 #include "game/ov002_turn.h"
-
-extern int Ov002_GetSlotEffectValue(int player, int slot, int effectId);
-extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
-extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
+#include "game/ov002_events.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_slot_effects.h"
 
 int Ov002_TriggerEndPhaseGraveEffect(int turnPlayer, int effectId) {
     int side;

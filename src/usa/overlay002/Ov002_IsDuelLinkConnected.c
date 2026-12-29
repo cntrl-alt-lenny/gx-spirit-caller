@@ -1,6 +1,4 @@
-/* Ov002_IsDuelLinkConnected: minimal pass-through thunk to Link_IsConnected. Cross-module thunk
- * (overlay → main).
- */
+#include "../game/ov002_duel_link.h"
 
 extern int Link_IsConnected(void);
 

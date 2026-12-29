@@ -1,11 +1,8 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_core.h"
 #include "game/ov002_ai_cards.h"
+#include "game/ov002_ai_targets.h"
 
-extern unsigned int Ov002_AiGetTributeMask(int player, int forSummon);
-extern int Ov002_AiPickPreferredTributeFromMask(int player, int forSummon, u32 mask);
-extern int Ov002_AiPickFallbackTributeFromMask(int player, int forSummon, u32 mask);
-extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats);
 extern int Card_GetAttack(int id);
 
 int Ov002_AiPickNextTribute(int player, int cardId, int mode, int chosenCount, u16 *chosen) {

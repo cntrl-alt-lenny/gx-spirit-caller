@@ -1,6 +1,6 @@
+#include "game/sound_commands.h"
+#include "game/system_start.h"
 #include <nitro/os_irq.h>
-
-extern int OS_IsRunOnEmulator(void);
 
 int IsCommandAvailable(void) {
     int saved;

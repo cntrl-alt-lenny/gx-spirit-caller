@@ -1,10 +1,8 @@
 #include "game/ov002_effect_steps.h"
+#include "game/card_text.h"
+#include "game/ov002_summon_rules.h"
 
 enum { ATTR_WATER = 3 };        /* inferred from the card that asks for it */
-
-extern int Card_IsMonster(int id);
-extern int Ov002_CardHasAttribute(int cardId, int attribute);
-extern int Ov002_CanSpecialSummonCard(int player, int cardId);
 
 /* Lists the WATER monsters in the player's hand that can be Special Summoned. */
 void Ov002_ListCardsForBigWaveSmallWave(int player, int unusedEffectId, int unusedFilter) {

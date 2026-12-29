@@ -1,16 +1,11 @@
 #include "game/ov002_battle.h"
 #include "game/ov002_effect_steps.h"
-
-typedef struct {
-    u32 copy : 9;
-} EventCopy;
+#include "game/ov002_card_search.h"
+#include "game/ov002_costs.h"
 
 extern char gOv002_BattleSides_CardCopy[]; /* sides[0].packed of the battle */
 
-extern u32 Ov002_FindCard(u32 copy);
-extern int Ov002_GetSlotAttack(int player, int slot);
 extern int Card_GetAttack(int id);
-extern int Ov002_DealEffectDamage(Ov002Effect *effect, int side, int amount);
 
 /* After a destruction: the other player takes damage equal to the ATK of the battle card that is
  * not the one in the event value, its current ATK in a monster slot and else its printed ATK. */
@@ -21,12 +16,12 @@ int Ov002_ResolveDealRecordedAttackDamage(Ov002Effect *effect) {
     if (effect->event == EVENT_DESTROYED) {
         {
             int side;
-            if (BATTLE.sides[0].packed == ((EventCopy *)&effect->value)->copy) {
+            if (BATTLE.sides[0].packed == effect->eventCopy) {
                 side = 1;
             } else {
                 side = 0;
             }
-            copy = *(int *)(gOv002_BattleSides_CardCopy + side * sizeof(Ov002BattleCard));
+            copy = BATTLE.sides[side].packed;
             location = Ov002_FindCard(copy);
         }
         {

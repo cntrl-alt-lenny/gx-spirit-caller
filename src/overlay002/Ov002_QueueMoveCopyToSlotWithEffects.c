@@ -1,7 +1,7 @@
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_effects.h"
-
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
+#include "game/ov002_queue.h"
+#include "game/ov002_queue_moves.h"
 
 /* As Ov002_QueueMoveCopyToSlot, then gives the slot some of the target player's effects that are
  * stored against this copy. */

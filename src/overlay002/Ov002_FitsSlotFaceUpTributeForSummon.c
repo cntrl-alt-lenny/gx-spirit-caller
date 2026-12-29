@@ -1,11 +1,9 @@
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_battle.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_summon_rules.h"
 
 extern int Card_IsNinja(int id);
-extern int Ov002_SlotMatchesCardId(int player, int slot, int cardId);
-extern int Ov002_IsZoneUsable(int player, int slot);
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
 
 int Ov002_FitsSlotFaceUpTributeForSummon(Ov002Effect *effect, int player, int slot) {
     if (effect->event == EVENT_USE_SPELL_TRAP_TABLE) {
@@ -14,11 +12,7 @@ int Ov002_FitsSlotFaceUpTributeForSummon(Ov002Effect *effect, int player, int sl
     if (Ov002_CanTribute(effect->player, player, slot) == 0) {
         return 0;
     }
-    int slotOffset = slot * (int)sizeof(Ov002Slot);
-    int playerOffset = (player & 1) * (int)sizeof(Ov002Player);
-    char *row = gOv002_Duel_SlotActive + playerOffset;
-
-    if (*(unsigned short *)(slotOffset + row) == 0) {
+    if (ACTIVE(PLAYER_OFFSET(player), slot) == 0) {
         return 0;
     }
     if (Ov002_CountFreeMonsterZones(effect->player) == 0) {

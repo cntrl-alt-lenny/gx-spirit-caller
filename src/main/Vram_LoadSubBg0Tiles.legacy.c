@@ -1,3 +1,4 @@
+#include "game/vram_banks.h"
 #include "game/prototypes.h"
 #include <nitro/mi.h>
 

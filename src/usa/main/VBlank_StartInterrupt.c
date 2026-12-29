@@ -3,11 +3,10 @@
  * read of IME (0x4000208, result discarded) followed by writing 1, then
  * OS_EnableInterrupts().
  */
+#include "../game/irq_control.h"
+#include "../game/scene.h"
 #include <nitro/gx.h>
 #include <nitro/os_irq.h>
-
-extern void VBlank_HandleInterrupt(void);
-extern void OS_EnableInterrupts(void);
 
 void VBlank_StartInterrupt(void) {
     volatile unsigned short *ime = (volatile unsigned short *)0x4000208;

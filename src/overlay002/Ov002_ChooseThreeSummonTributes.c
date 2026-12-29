@@ -1,8 +1,7 @@
 #include "game/ov002_summon.h"
+#include "game/ov002_summon_materials.h"
 
 enum { ASK_THREE = 30 };
-
-extern int Ov002_ChooseSummonTributes(void);
 
 int Ov002_ChooseThreeSummonTributes(void) {
     if (SUMMON.phase == 0) {

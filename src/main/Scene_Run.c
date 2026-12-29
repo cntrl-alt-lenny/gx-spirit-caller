@@ -1,10 +1,8 @@
+#include "game/duelist.h"
+#include "game/system_calls.h"
 #include "game/scene.h"
 
-extern void Mail_SendSpecial(int index);
-extern void SysWork_SetGameCleared(u32 cleared);
-extern void Duelist_SetPosition(int duelist, int x, int y);
-extern void SysWork_SetArea(int area);
-extern void SysWork_AddShipAndRarePoints(int result);   /* handles the result of mode 44 */
+/* SysWork_AddShipAndRarePoints  handles the result of mode 44 */
 
 /* Scene_Run uses the callback address as the base for both adjacent objects. */
 typedef struct {

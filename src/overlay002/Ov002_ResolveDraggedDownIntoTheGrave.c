@@ -1,10 +1,7 @@
 #include "game/ov002_effect_steps.h"
-
-extern void Ov002_DiscardHandCard(int player, int index, int opposing);
-extern int Ov002_DrawCards(int player, int count);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern void Ov002_RequestChooseOtherHandCard(int player, int effectId, int reveal);
+#include "game/ov002_events.h"
+#include "game/ov002_piles.h"
+#include "game/ov002_request.h"
 
 /* Each player picks a card in the other's hand to discard, the turn player first. Then both draw
  * one card. targetIndex counts the picks. */

@@ -1,3 +1,5 @@
+#include "../../game/cartridge_slot.h"
+
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef volatile unsigned char vu8;

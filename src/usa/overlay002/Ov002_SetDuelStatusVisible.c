@@ -5,12 +5,6 @@ struct Ov002StatusPanel;
 
 extern int Vram_ResetBgBanks(void);
 extern int Vram_ResetObjBanks(void);
-extern void Layer_SetSpriteMapping(int layer, int mapping);
-extern void Ov002_LoadDuelStatusSprites(struct Ov002StatusPanel *unused);
-extern void Ov002_LoadDuelistPortrait(struct Ov002StatusPanel *self, int side, int expression);
-extern void Ov002_UpdateTurnPlayerStub(Ov002StatusPanel *display, int unused);
-extern void Ov002_LoadStatusPhase(struct Ov002StatusPanel *self, int phase);
-extern void Ov002_LoadResultBanner(struct Ov002StatusPanel *self, int result, int unused2);
 
 enum { STATUS_LAYERS = 0x1e, SPRITE_LAYER = 0x10 };
 #define REG_DISPCNT (*(volatile unsigned int *)0x04000000)

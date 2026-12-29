@@ -1,17 +1,10 @@
 #include "../game/ov002_chain.h"
 #include "game/card_ids.h"
+#include "../game/ov002_start_effect.h"
 
 struct Ov002Self;
 struct F021f8760_Self;
 typedef struct S021ff3bc S021ff3bc;
-extern int Ov002_StartOptionalActivation(Ov002Effect *effect, Ov002Effect *previous);
-extern int Ov002_StartOptionalLifePointCost(Ov002Effect *effect, Ov002Effect *previous);
-extern int Ov002_StartOptionalSpecialSummon(Ov002Effect *effect, Ov002Effect *previous);
-extern int Ov002_StartOfferEffectModesAndActivate(Ov002Effect *effect, Ov002Effect *unusedPrevious);
-extern int Ov002_StartOptionalExtraAttack(Ov002Effect *effect, Ov002Effect *previous);
-extern int Ov002_StartOptionalSummonFromHand(Ov002Effect *effect, Ov002Effect *previous);
-extern int Ov002_StartOptionalAfterCardChecks(Ov002Effect *effect, Ov002Effect *previous);
-extern int Ov002_StartOptionalLevelUp(Ov002Effect *effect, Ov002Effect *unusedPrevious);
 
 int Ov002_ShouldHighlightChainCard(Ov002Effect *effect) {
     Ov002EffectRecord *record;

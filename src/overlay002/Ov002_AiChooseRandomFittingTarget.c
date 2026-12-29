@@ -1,8 +1,5 @@
 #include "game/ov002_ai.h"
 
-extern unsigned int Ov002_Random(unsigned int upperBound);
-extern int Ov002_EffectFitsSlot(Ov002Effect *effect, int player, int slot);
-
 int Ov002_AiChooseRandomFittingTarget(Ov002Effect *effect, int player) {
     int slots[FIELD_SLOT + 1];
     int i;

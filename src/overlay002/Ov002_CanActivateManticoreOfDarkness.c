@@ -1,13 +1,12 @@
 #include "game/ov002_field.h"
 #include "game/ov002_effect.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_slot_stats.h"
+#include "game/ov002_summon_rules.h"
 
 enum { TYPE_BEAST = 11 };
 
-extern int Ov002_CanSpecialSummon(int player);
-extern int Ov002_FindInGrave(int player, int copy);
-extern int Ov002_CanSlotGoToGrave(int player, int index);
-extern int Ov002_GetSlotType(int player, int slot);
-extern int Ov002_GoesToGrave(int copy);
 extern u32 Card_GetType(int id);
 
 int Ov002_CanActivateManticoreOfDarkness(Ov002Effect *effect) {

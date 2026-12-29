@@ -1,3 +1,5 @@
+#include "game/heap_ops.h"
+
 typedef struct Node {
     char pad[8];
     void *value;

@@ -1,3 +1,4 @@
+#include "game/gs_data.h"
 #include "game/data_strings.h"
 
 /* GsData_XorWithKey: in-place XOR-decrypt of buf[0..len) against a NUL-

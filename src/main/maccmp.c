@@ -1,3 +1,5 @@
+#include "game/network_packets.h"
+
 int maccmp(const unsigned short *left, const unsigned short *right) {
     int i;
 

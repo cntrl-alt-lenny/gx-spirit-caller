@@ -4,10 +4,8 @@
  *   Gs_GetReceiveBufferSize(p); Gs_GetSendBufferSize(p)
  */
 
-extern int Gs_GetSendBufferSize(int socket);
-extern int Gs_GetReceiveBufferSize(int socket);
-extern int Gs_SetSendBufferSize(int sock, int size);
-extern int Gs_SetReceiveBufferSize(int sock, int size);
+#include "game/buddy_profiles.h"
+#include "game/gs_sockets.h"
 
 void Gpi_EnlargeSocketBuffers(int p) {
     Gs_SetReceiveBufferSize(p, 0x4000);

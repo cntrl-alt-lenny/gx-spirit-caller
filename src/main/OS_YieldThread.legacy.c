@@ -1,8 +1,7 @@
+#include "game/cps.h"
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 #include <nitro/os_thread.h>
-
-extern OSThreadInfo gOsThreadInfo;
 
 /* Lets the other threads of the same priority run first: puts the thread that runs behind the last
  * of them in the list. */

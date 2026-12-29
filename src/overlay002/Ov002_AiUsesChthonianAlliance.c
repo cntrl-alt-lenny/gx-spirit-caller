@@ -1,8 +1,5 @@
 #include "game/ov002_ai.h"
-
-extern int Ov002_GetFittingSlotsInCurrentMode(Ov002Effect *effect);
-extern int Ov002_AiPickSlotByScore(int player, unsigned int mask, Ov002AiScore scoreSlot);
-extern int Ov002_CountOtherFaceUpMonstersWithSameId(int player, int slot);
+#include "game/ov002_field_counts.h"
 
 int Ov002_AiUsesChthonianAlliance(Ov002Effect *effect) {
     int target = Ov002_AiPickSlotByScore(effect->player, Ov002_GetFittingSlotsInCurrentMode(effect),

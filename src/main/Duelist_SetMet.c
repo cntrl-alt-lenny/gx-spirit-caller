@@ -1,3 +1,4 @@
+#include "game/duelist.h"
 #include "game/system_calls.h"
 
 void Duelist_SetMet(int duelist, int met) {

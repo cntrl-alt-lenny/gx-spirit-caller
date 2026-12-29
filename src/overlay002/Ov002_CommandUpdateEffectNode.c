@@ -1,6 +1,5 @@
 #include "game/ov002_command.h"
-
-extern void Ov002_UpdateEffectNode(int player, int slot, int index, int kind, int value);
+#include "game/ov002_effects.h"
 
 #include "game/ov002_screen_command.h"
 

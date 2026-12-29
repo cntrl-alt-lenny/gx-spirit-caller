@@ -1,3 +1,4 @@
+#include "game/dwc_search.h"
 #include "game/network_text.h"
 
 #include <nitro/os_format.h>

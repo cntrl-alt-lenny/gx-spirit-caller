@@ -1,8 +1,8 @@
 #include "../game/ov002_command.h"
+#include "../game/ov002_effects.h"
+#include "../game/ov002_screen.h"
 
-extern void Ov002_AppendSlotEffect(int player, int slot, int kindAndParameter, int pair, int value);
 #include "../game/ov002_screen_command.h"
-extern int Ov002_IsScreenCommandBusy(int screen);
 
 void Ov002_CommandLinkSlots(void) {
     int sourcePlayer = COMMAND.a & 1;

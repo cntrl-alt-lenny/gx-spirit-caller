@@ -1,9 +1,5 @@
 #include "ov004_wifi.h"
 
-extern const UiArea gOv004_SlotSettingsItemArea;        /* an item in the first row */
-extern const UiArea gOv004_SlotSettingsYesArea;        /* "yes" in the first row */
-extern const UiArea gOv004_SlotSettingsNoArea;        /* "no" in the first row */
-extern const u8 gOv004_SlotSettingsLineItems[];          /* item of each line of the list */
 extern const UiRect gOv004_SlotSettingsButtons[3];     /* the buttons around the list */
 
 /* The item touched with the stylus. */
@@ -20,7 +16,7 @@ int Ov004_GetTouchedSlotSettingsItem(void) {
     for (i = 0; i < SLOT_ROWS; i++) {
         if (line != 2 && line != 6) {
             if (Ov004_IsAreaTouched(&area)) {
-                return gOv004_SlotSettingsLineItems[line];
+                return gOv004_SlotSettingsLineItems.values[line];
             }
         }
         area.y += SLOT_ROW_HEIGHT;

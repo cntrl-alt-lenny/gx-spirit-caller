@@ -1,10 +1,7 @@
-; .bss from 0x021a17d4 to 0x021a1894: objects that no C file defines yet.
+; .bss from 0x021a17d8 to 0x021a1894: objects that no C file defines yet.
 
         .bss
 
-        .global gG2dCellTransferStates
-gG2dCellTransferStates:
-        .space 0x4
         .global gG3dGlobal
 gG3dGlobal:
         .space 0x8
@@ -20,3 +17,4 @@ gG3dGlobal_LightVectors:
         .global gG3dGlobal_LightColors
 gG3dGlobal_LightColors:
         .space 0x14
+

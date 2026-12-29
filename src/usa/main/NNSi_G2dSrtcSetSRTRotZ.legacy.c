@@ -1,3 +1,4 @@
+#include "../game/cell_animation.h"
 #include "../game/library_objects.h"
 
 void NNSi_G2dSrtcSetSRTRotZ(G2dSrtControl *srt, unsigned short rotZ) {

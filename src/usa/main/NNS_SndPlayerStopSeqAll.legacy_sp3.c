@@ -1,9 +1,9 @@
+#include "../game/sequence_player.h"
 #include "../game/library_objects.h"
 
 #define SEQ_PLAYER_COUNT 16
 
 extern SndSeqPlayer gSndSeqPlayers[];
-extern void NNSi_SndPlayerStopSeq(SndSeqPlayer *player, int frames);
 
 void NNS_SndPlayerStopSeqAll(int frames) {
     int i;

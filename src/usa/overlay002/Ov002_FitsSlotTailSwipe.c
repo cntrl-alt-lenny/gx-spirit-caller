@@ -1,9 +1,7 @@
 #include "../game/ov002_duel.h"
 #include "../game/ov002_effect.h"
-
-extern int Ov002_GetSlotLevel(int player, int slot);
-extern int Ov002_FitsSlotOwnFaceUpTargetByTypeOrId(Ov002Effect *effect, int player, int slot);
-extern int Ov002_CountFittingSlotsOf(Ov002Effect *effect, int player);
+#include "../game/ov002_slot_stats.h"
+#include "../game/ov002_target_slot.h"
 
 /* targets[2] of the effect keeps the level that an opposing monster must be below. */
 int Ov002_FitsSlotTailSwipe(Ov002Effect *card, int player, int idx)

@@ -1,22 +1,17 @@
 #include "../game/ov002_ai.h"
 #include "game/ov002_ai_cards.h"
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_attack.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_prediction.h"
+#include "../game/ov002_slot_stats.h"
 
 struct State { int side; int target; int pad[5]; int attackerSlot; int targetSlot; };
 extern struct State gOv002_Battle;
 
 extern int Card_GetAttack(int id);
 extern int Card_IsDestinyHero(int id);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_CountFaceUpMonstersOfType(int player, int attr);
-extern int Ov002_CountMonstersByPosition(u32 side, u32 id);
-extern int Ov002_CanAttack(int player, int slot, int mode);
-extern int Ov002_CountMonstersInGrave(int player);
-extern int Ov002_GetSlotAttack(int player, int slot);
-extern int Ov002_GetSlotDefense(int player, int slot);
-extern int Ov002_GetSlotBaseDefense(int a, int b);
-extern int Ov002_EffectFitsSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_AiIsGraveBenefitCard(int id);
-extern int Ov002_AiCanPayDiscard(Ov002Effect *effect, Ov002Effect *previous);
 
 static inline int positive(int value) { return value < 0 ? 0 : value; }
 

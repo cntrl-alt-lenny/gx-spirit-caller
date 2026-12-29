@@ -1,7 +1,9 @@
-extern int Sound_Init(char *name, char *base, int size, int priority, int limit);
-extern void VBlank_SetSoundCallback(void (*callback)(void));
-extern void Sound_CountVBlank(void);     /* runs on each vertical blank */
-extern int Sound_SetCaptureEffect(int id);
+#include "game/scene.h"
+#include "game/sound_playback.h"
+#include "game/sound_state.h"
+
+/* Sound_CountVBlank  runs on each vertical blank */
+
 extern char gSoundDirectory[];
 extern char gSoundWorkMemory[];
 

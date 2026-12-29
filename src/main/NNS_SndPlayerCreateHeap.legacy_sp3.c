@@ -1,12 +1,10 @@
+#include "game/sequence_player.h"
+#include "game/sound_files.h"
 #include <nnsys/fnd.h>
 
 #include "game/library_objects.h"
 
 extern SndPlayerGroup gNNSi_SndPlayers[];
-extern void PlayerHeapDisposeCallback(SndPlayerHeap *o);
-extern void *NNS_SndHeapAlloc(SndHeap *heap, int size, SndHeapDisposeCallback dispose,
-    int disposeArg1, int disposeArg2);
-extern void *NNS_SndHeapCreate(char *ptr, int size);
 
 int NNS_SndPlayerCreateHeap(int groupIndex, SndHeap *pool, int size) {
     SndPlayerHeap *playerHeap;

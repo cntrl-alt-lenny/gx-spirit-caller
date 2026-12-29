@@ -1,46 +1,20 @@
-typedef unsigned short u16;
-
-typedef struct {
-    char _pad0[0x40];
-    u16 head;
-    u16 tail;
-} Queue;
-
-typedef struct {
-    int _pad0[2];
-    struct Object3d *key;
-    int _pad1[3];
-} Entry;
-
-typedef struct {
-    char _pad0[0x1940];
-    union {
-        Entry entries[0x100];
-        struct {
-            char _pad[0x17c0];
-            Queue q;
-        } ring;
-    } u;
-} Globals;
-
-extern Queue data_0218fcc8;
-extern Globals gTextureVram;
+#include "game/object3d.h"
 
 int TextureVram_CancelObjectUploads(struct Object3d *key) {
-    Globals *state = &gTextureVram;
-    u16 i = data_0218fcc8.head;
+    TextureVram *state = &gTextureVram;
+    u16 i = state->firstUpload;
 
-    if (i != data_0218fcc8.tail) {
+    if (i != state->nextUpload) {
         do {
-            Entry *e = &state->u.entries[i];
-            if (e->key == key) {
-                e->key = 0;
+            VramUpload *upload = &state->uploads[i];
+            if (upload->object == key) {
+                upload->object = 0;
             }
             i++;
             if (i >= 0x100) {
                 i = 0;
             }
-        } while (i != state->u.ring.q.tail);
+        } while (i != state->nextUpload);
     }
     return 1;
 }

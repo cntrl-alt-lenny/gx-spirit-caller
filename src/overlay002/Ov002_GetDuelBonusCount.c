@@ -1,5 +1,8 @@
 #include "game/ov002_turn.h"
 #include "game/ov002_extra_cards.h"
+#include "game/card_data.h"
+#include "game/ov002_records.h"
+#include "game/ov002_rewards.h"
 
 /* These two lists describe the starting cards. Each player occupies 0x108 bytes.
  * The count labels address the first player directly. */
@@ -17,24 +20,19 @@ enum {
 
 extern int Duel_IsShadowDuel(void);
 extern unsigned int Card_GetType(int id);
-extern unsigned int Card_GetAttribute(int id);
 extern unsigned int Card_GetLevel(int id);
 extern int Card_GetDeckLimit(int id);
 extern int Card_HasSameName(int first, int second);
 extern int Card_IsMonster(int id);
 extern int Card_IsEffectMonster(int id);
-extern int Ov002_GetDuelRecord(int id);
-extern int Ov002_IsDuelBonusCardKnown(int cardId);
-extern char gSharedState[];
+#include "game/scene2d.h"
 extern char gOv002_Duel_FailedDraw[];
-extern char gOv002_Duel_DeckCount[];
 extern char gOv002_DuelInfo_ExtraDeckCount[];
 extern char gOv002_DuelInfo_StartingDecks[];
 extern u16 gOv002_DuelBonusCardIds[];
 
 #define DECK_AT(offset) ((BonusDeck *)((char *)&DUEL_INFO + (offset)))
 #define COUNT(sym) (*(u32 *)((sym) + offset))
-#define LOCAL_VALUE(sym) (*(int *)((sym) + (DUEL_INFO.localPlayer & 1) * (int)sizeof(Ov002Player)))
 
 int Ov002_GetDuelBonusCount(int bonus) {
     u32 cardCount, offset;
@@ -51,13 +49,13 @@ int Ov002_GetDuelBonusCount(int bonus) {
         return TURN.linked;
     case 3: {
         int result = 0;
-        int v = *(int *)(gSharedState + 0xb88);
+        int duelType = gSharedState.duelType;
         int ok = 1;
-        if (v != 1 && v != 2) {
+        if (duelType != 1 && duelType != 2) {
             ok = 0;
         }
         if (ok) {
-            if (*(int *)(gSharedState + 0xb9c) == 1) {
+            if (gSharedState.duelResult == 1) {
                 result = 1;
             }
         }
@@ -97,12 +95,12 @@ int Ov002_GetDuelBonusCount(int bonus) {
     case 19:
         return (u32)((int)TURN.turnCount + 1) <= 5;
     case 22: {
-        int v = DUEL.players[DUEL_INFO.localPlayer & 1].lifePoints;
+        int lifePoints = DUEL.players[DUEL_INFO.localPlayer & 1].lifePoints;
         int r = 0;
-        if (v > 1000) {
+        if (lifePoints > 1000) {
             return r;
         }
-        if (v > 100) {
+        if (lifePoints > 100) {
             r = 1;
         }
         return r;
@@ -117,18 +115,18 @@ int Ov002_GetDuelBonusCount(int bonus) {
     case 25:
         return Ov002_GetDuelRecord(0x13) >= 20000;
     case 27: {
-        u32 v = LOCAL_VALUE(gOv002_Duel_DeckCount);
+        u32 deckCount = DUEL.players[DUEL_INFO.localPlayer & 1].deckCount;
         int r = 0;
-        if (v > 5) {
+        if (deckCount > 5) {
             return r;
         }
-        if (v) {
+        if (deckCount) {
             r = 1;
         }
         return r;
     }
     case 28:
-        return LOCAL_VALUE(gOv002_Duel_DeckCount) == 0;
+        return DUEL.players[DUEL_INFO.localPlayer & 1].deckCount == 0;
     case 29:
         if (Ov002_GetDuelRecord(0x1f) >= 50) {
             return 50;
@@ -156,8 +154,8 @@ int Ov002_GetDuelBonusCount(int bonus) {
     case 38:
         return Ov002_GetDuelRecord(0);
     case 39: {
-        int v = Ov002_GetDuelRecord(3);
-        if (v > Ov002_GetDuelRecord(1)) {
+        int recordCount = Ov002_GetDuelRecord(3);
+        if (recordCount > Ov002_GetDuelRecord(1)) {
             return Ov002_GetDuelRecord(3);
         }
         return Ov002_GetDuelRecord(1);
@@ -455,9 +453,9 @@ int Ov002_GetDuelBonusCount(int bonus) {
         return 1;
     }
     case 26: {
-        int v = DUEL.players[DUEL_INFO.localPlayer & 1].lifePoints;
+        int lifePoints = DUEL.players[DUEL_INFO.localPlayer & 1].lifePoints;
         int result = 1;
-        if (v != 5730 && v != 573) {
+        if (lifePoints != 5730 && lifePoints != 573) {
             result = 0;
         }
         return result;

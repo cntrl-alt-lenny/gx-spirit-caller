@@ -4,12 +4,12 @@
 int Ov003_HasSpirit(Janken *janken, int duelist) {
     switch (duelist) {
     case DUELIST_JADEN:
-        if (gSave.chapter >= 8) {
+        if ((u32)gSave.system.chapter >= 8) {
             return 1;
         }
         break;
     case DUELIST_CHAZZ_2:
-        if (gSave.chapter >= 23) {
+        if ((u32)gSave.system.chapter >= 23) {
             return 1;
         }
         break;

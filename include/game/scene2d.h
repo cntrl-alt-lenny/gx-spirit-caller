@@ -9,13 +9,12 @@
 #ifndef GAME_SCENE2D_H_
 #define GAME_SCENE2D_H_
 
+#include "game/sound_fade.h"
 #include "game/display_tables.h"
 
 #include "types.h"
 #include "memory.h"
-#include "deck_cards.h"
-#include "save_player.h"
-#include "system_work.h"
+#include "save.h"
 #include <nitro/g2.h>
 #include <nitro/gx.h>
 #include <nitro/gx_load.h>
@@ -242,127 +241,6 @@ enum {
     KEY_Y = 0x800
 };
 
-/* Scene_Push saves the caller. Scene_RecordCurrent saves the current scene at the next
- * free position without increasing the depth. */
-typedef struct {
-    int mode, result, choice, unk0c;
-} SavedScene;
-typedef struct {
-    SavedScene scenes[8];
-    int depth;
-} SceneStack;
-
-enum { SAVED_MAIL_COUNT = 80 };
-typedef struct {
-    u16 id : 8, unk0 : 8;
-    u16 day;
-    union {
-        u16 flags;
-        struct {
-            u16 today : 1, read : 1, announced : 1, value : 7, : 6;
-        };
-    };
-} SavedMail;                        /* 6 bytes */
-
-/* The saved game; only what these scenes use. Texts are saved with their language. */
-typedef struct {
-    u8 state;                       /* 0: not on sale yet */
-    u8 stock;
-    u8 delivery;
-    u8 luck;                        /* Pack.luck in ov008_core.h */
-    u32 rarities[4];                /* two bits for each copy in stock */
-    int firstDay;                   /* on sale */
-    u8 percent;                     /* of its cards that the player has */
-    union {
-        u8 unk19;
-        u8 newMark;                 /* 1: came on sale marked as new, not yet taken */
-    };
-    u16 pad1a;
-} SavedPack;                        /* 0x1c bytes */
-typedef struct {
-    u32 playTime;                   /* frames */
-    /* duelLayout: bit 0 the phase bar at the right edge; bit 1 field and phase bar 16 pixels
-     * higher, the card name at the bottom */
-    u32 language : 3, duelLayout : 2, : 27;
-    char pad008[4];
-    union {
-        SavedSystem system;
-        struct {                    /* shortcuts used in the scenes */
-            char pad00c[0x900];
-            u32 : 24, staysUp : 1, : 7;     /* the same bit as in SavedSystem */
-            char pad910[0x18];
-            u32 chapter, part;      /* 0x928 */
-        };
-    };
-    int spiritDuelPending;          /* 0x938, set on a successful Spirit_GetEffect(4) roll */
-    char pad93c[0x7c];
-    SceneStack sceneStack;          /* 0x9b8: also addressed as gSave_SceneStack */
-    u8 nameLanguage : 3, : 5;       /* 0xa3c */
-    char name[0x15];
-    u16 level;                      /* 0xa52: "School Lv." */
-    u32 experience;
-    u16 wifiLevel;
-    u16 padA5a;
-    u32 wifiExperience;
-    u32 points;                     /* "DP" */
-    u32 looks;                      /* 0xa64: LOOKS_... */
-    union {                         /* one bit for each kind the player has, the same below */
-        struct {
-            u32 clothes : 16, disks : 16;
-        };
-        u32 clothesAndDisks;
-    };
-    u32 titles[2];                  /* 0xa6c */
-    union {
-        u32 spirits : 16;
-        u32 anySpirit;
-    };
-    int newTitle;                   /* a title came since the last visit to the closet */
-    union {
-        struct {
-            u32 unkA7c : 10, wins : 10, losses : 8, draws : 4;
-        };
-        u32 linkDuels : 10;         /* completed games over a link, including each game of a match */
-    };
-    SavedSpirit spiritStates[16];   /* 0xa80: spirit 1 is the first one */
-    u8 deckNameLanguage;            /* 0xb00 */
-    char deckName[25];
-    char padb1a[2];
-    DeckCards deck;                 /* 0xb1c */
-    char padc24[0x40];
-    u32 recipes[2][2];              /* 0xc64: one bit per recipe */
-    u8 cardCounts[0x2f8];           /* 0xc74: two counts per byte, low half first */
-    u8 cardMarks[0x600];            /* 0xf6c: space up to packs, one byte per card index */
-    SavedPack packs[26];            /* 0x156c: of cards, in the shop */
-    int unk1844;
-    int shopDay, shopTime;          /* 0x1848: when the player was last there */
-    u16 timesSoldOut;               /* 0x1850: no pack was left */
-    u16 pad1852;
-    u32 spentAtTome, spentElsewhere;        /* 0x1854: points for packs */
-    u16 shopFlags;                  /* 0x185c: SHOP_FLAG_ in ov008_core.h */
-    u16 pad185e;
-    int unk1860;
-    union {
-        int unk1864;
-        int collectedPacks;         /* bit 0 for pack 1, set by Store_ChooseScripts at 80% */
-    };
-    /* One bit for each item of the tutorial's tree, then for each duel puzzle. */
-    u32 tutorialShown[8];           /* 0x1868: it is in the list */
-    u32 tutorialRead[8];
-    u32 puzzlesShown[2];            /* 0x18a8 */
-    u32 puzzlesPlayed[2];
-    u32 puzzlesSolved[2];
-    /* 0x18c0: one bit for each part, and one that Tutorial_TakeCompleted sets when it has said so. */
-    u16 tutorialComplete : 4, tutorialCompleteSaid : 4, : 8;
-    /* The same for the three difficulties, with Puzzle_TakeCompleted; the fourth bit is always set. */
-    u16 puzzlesComplete : 4, puzzlesCompleteSaid : 4, : 8;
-    SavedMail mail[SAVED_MAIL_COUNT];   /* 0x18c4: oldest overwritten first */
-    u16 mailCount, nextMail;
-    u32 openMail[4];                /* 0x1aa8: IDs which can still be added */
-    char pad1ab8[0x54];
-} Save;                             /* 0x1b0c bytes */
-extern Save gSave;
-
 extern void PlayerTitle_Unlock(int title);      /* sets its bit in Save.titles */
 
 /* Save.looks: hair, face, clothes, disk and title count from 1; spirit 0 is none. */
@@ -404,7 +282,7 @@ extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int f
 /* Sound effects: 49 + the number of the archive of that name in sound_data.sdat. */
 enum { SOUND_CURSOR = 0x38, SOUND_DECIDE = 0x3a, SOUND_RETURN = 0x42, SOUND_UNABLE = 0x43 };
 extern struct SoundEntry *Sound_PlayMusic(int music, int flags, int value, int fade);   /* starts music */
-extern int Sound_FadeOut(u32 id, int frames);            /* fades a group of sounds out */
+/* Sound_FadeOut  fades a group of sounds out */
 #define SOUND_GROUP(n) (0x8f00000 + (n))
 
 /* Touch screen */

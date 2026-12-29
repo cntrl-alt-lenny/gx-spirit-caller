@@ -2,15 +2,13 @@
 
 #include "../game/spirit_tables.h"
 
-extern SavedSpirit gSave_SpiritStates[];     /* gSave.spiritStates */
-
 int Spirit_GetEffect(int id) {
     int active;
     int level;
 
     GetSystemWork();
     active = ((gSave.looks & LOOKS_SPIRIT) >> LOOKS_SPIRIT_SHIFT) - 1;
-    level = gSave_SpiritStates[id].level;
+    level = gSave.spiritStates[id].level;
     if (active != id) {
         switch (id) {
         case 4:

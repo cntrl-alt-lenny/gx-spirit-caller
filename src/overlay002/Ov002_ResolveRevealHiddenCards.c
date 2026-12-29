@@ -1,11 +1,8 @@
 #include "game/ov002_effect_steps.h"
-
-extern void Ov002_QueueFlipCardDisplay(int player, int slot, int faceUp);
-extern void Ov002_QueueSetHandOpen(int player, int open);
-extern void Ov002_QueueWait(int threshold);
-extern int Ov002_RejectRevealSelection(int player, int area, int index);
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
+#include "game/ov002_display_commands.h"
+#include "game/ov002_field_selection.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_resolve_moves.h"
 
 int Ov002_ResolveRevealHiddenCards(Ov002Effect *effect) {
     int special = 0;

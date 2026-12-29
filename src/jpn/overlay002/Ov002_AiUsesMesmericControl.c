@@ -1,10 +1,8 @@
 #include "../game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
-
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_AiGetBestMonsterStat(int viewer, int player, int skipSlot, int useAttack,
-        int useDefence);
-extern int Ov002_GetSlotAttack(int player, int slot);
+#include "../game/ov002_prediction.h"
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_slot_stats.h"
 
 int Ov002_AiUsesMesmericControl(Ov002Effect *effect) {
     int i;

@@ -1,14 +1,11 @@
 #include "../game/ov002_battle.h"
 #include "game/card_ids.h"
+#include "../game/ov002_attack.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_slot_stats.h"
 
-extern int Ov002_HasAttackOption(int player, int slot, int mode); /* Has a legal attack. */
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
-extern int Ov002_SlotHasEffectKind(int player, int slot, int effectId, int kind);
-extern int Ov002_CountEffectiveSlotLinksById(int player, int slot, int sourceId);
-extern int Ov002_CountFaceUpMonstersLinkedToId(int player, int sourceId);
-extern int Ov002_IsUnaffectedBySpell(int player, int slot, int opposingEffect);
+/* Ov002_HasAttackOption  Has a legal attack. */
 
 /* Whether to allow backing out when choosing a new attack target. */
 int Ov002_CanDeclineAttackReplay(int player, int slot) {

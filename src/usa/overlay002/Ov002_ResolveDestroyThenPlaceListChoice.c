@@ -1,12 +1,8 @@
 #include "../game/ov002_summon.h"
 #include "../game/ov002_effect_steps.h"
-
-extern void Ov002_AskForCardPosition(int text, unsigned int copy, unsigned int faceUp);
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_CanSpecialSummon(int player);
-extern int Ov002_TryDestroyFirstTarget(Ov002Effect *effect);
-extern void Ov002_StartSpecialSummon(
-        int player, Ov002CardWord *card, int faceUp, int position, unsigned int sourceAndFlags);
+#include "../game/ov002_choose_targets.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_summon_rules.h"
 
 /* Summon the chosen monster on the opposing side after destroying the first target. */
 int Ov002_ResolveDestroyThenPlaceListChoice(Ov002Effect *effect) {

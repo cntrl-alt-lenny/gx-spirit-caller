@@ -1,7 +1,7 @@
 #include "game/ov002_effect_steps.h"
+#include "game/ov002_target_slot.h"
 
 extern unsigned int Card_GetType(int id);
-extern int Ov002_IsTrapMonster(int player, int slot);
 
 int Ov002_FitsSlotDestroyFaceUpTrap(Ov002Effect *effect, int player, int slot) {
     int id = SLOT(player, slot).card.id;

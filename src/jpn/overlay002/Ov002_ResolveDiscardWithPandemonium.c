@@ -1,13 +1,14 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/ov002_request.h"
 
 extern char gOv002_Duel_FieldZoneFaceUp[]; /* faceUp of the first player's field zone */
-extern void Ov002_RequestRandomDiscard(int player, int opposingEffect, int count);
 
 /* If this card's player has a face-up Pandemonium, the other player discards three cards at
  * random. */
 int Ov002_ResolveDiscardWithPandemonium(Ov002Effect *effect) {
     int player = effect->player;
     int offset = (player & 1) * (int)sizeof(Ov002Player);
+    /* Keep the byte offset for faceUp to match the indexed load. */
     u16 faceUp = *(u16 *)(gOv002_Duel_FieldZoneFaceUp + offset);
 
     if (faceUp == 0) {

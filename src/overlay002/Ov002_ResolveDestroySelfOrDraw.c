@@ -1,8 +1,7 @@
 #include "game/ov002_chain.h"
 #include "game/ov002_turn.h"
-
-extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
-extern int Ov002_ResolveDrawCards(Ov002Effect *effect, Ov002Effect *unusedPrevious);
+#include "game/ov002_leave_field.h"
+#include "game/ov002_resolve_moves.h"
 
 /* On the End Phase event the card destroys itself, if it is still in its slot. On any other event
  * the player draws. */

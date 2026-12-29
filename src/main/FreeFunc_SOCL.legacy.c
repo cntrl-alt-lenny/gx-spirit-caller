@@ -1,3 +1,4 @@
+#include "game/socket_service.h"
 #include "game/socket_callbacks.h"
 
 void FreeFunc_SOCL(void *p) {

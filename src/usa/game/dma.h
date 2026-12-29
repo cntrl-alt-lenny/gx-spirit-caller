@@ -5,6 +5,8 @@
 #ifndef GAME_DMA_H_
 #define GAME_DMA_H_
 
+#include "game/types.h"
+
 #include "../game/irq_callback.h"
 
 /* The control word of a channel. The low bits are the number of units. */
@@ -48,5 +50,15 @@ extern void MIi_CheckDma0SourceAddress(unsigned long channel, unsigned long sour
     unsigned long size, unsigned long direction);
 extern void MIi_DmaSetParams(int ch, int sad, int dad, int ctrl);
 extern void MIi_DmaSetParams_noInt(int ch, int sad, int dad, int ctrl);
+
+extern void MI_DmaFill32(u32 dmaNo, void *src, u32 value, u32 size);
+extern void MI_DmaFill32Async(int channel, void *destination, unsigned int value,
+    unsigned int size, IrqCallback callback, void *arg);
+extern void MI_SendGXCommandAsync(int channel, void *src, int size, IrqCallback callback,
+    void *arg);
+extern void MI_SendGXCommandAsyncFast(int channel, void *source, unsigned int size,
+    IrqCallback callback, void *arg);
+extern void MIi_CheckAnotherAutoDMA(int channel, unsigned int mode);
+extern void MIi_DmaSetParams_wait_noInt(u32 dmaNo, u32 src, void *dest, u32 ctrl);
 
 #endif /* GAME_DMA_H_ */

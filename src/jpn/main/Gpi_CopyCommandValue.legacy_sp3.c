@@ -1,10 +1,9 @@
+#include "../game/buddy_service.h"
 #include "../game/network_text.h"
 
 #include <runtime/string_compare.h>
 
 extern char gGpiKeyNotNullAssert[], gGpiAssertValueNotNull[], gGpiAssertCommandNotNull[], gGpiLengthAssertText[];
-extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
-extern int Runtime_GetStringLength(const char *s);
 
 int Gpi_CopyCommandValue(char *line, char *key, char *out, int size) {
     int delimiter;

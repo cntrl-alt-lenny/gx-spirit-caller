@@ -1,9 +1,11 @@
+#include "game/save.h"
 #include "game/background_load.h"
 #include "game/ov002_banner.h"
 #include <nitro/g2.h>
 #include <nitro/gx.h>
 #include <nitro/mi.h>
 #include <nitro/os_format.h>
+#include "game/scene2d.h"
 
 typedef unsigned int u32;
 typedef unsigned short u16;
@@ -13,17 +15,13 @@ typedef unsigned short u16;
 #define REG_DB_BG3CNT (*(volatile u16 *)0x0400100e)
 
 struct Mtx22 { int _[4]; };
-extern void *File_Load(const char *path, int alignment, int group);
-extern void Memory_Free(void *block);
 struct SoundEntry;
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern void MTX_SetScale22_(int *matrix, int a, int b);
 extern void G2x_SetBGyAffine_(u32 regAddress, const struct Mtx22 *mtx, int centerX, int centerY,
         int scrollX, int scrollY);
 extern char gOv002_TurnBannerPathFormat[];
 extern char gOv002_SubBg2Transform[];
 extern char gOv002_SubBg3Transform[];      /* the sub engine's BG3 transform */
-extern struct { u32 playTime; u32 language:3; u32 duelLayout:2; u32 :27; } gSave;
 
 /* Sets up the next turn banner on the sub screen: its own picture on BG2 and the other index's on
  * BG3, placed by the duel layout. */

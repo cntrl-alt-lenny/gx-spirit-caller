@@ -1,8 +1,7 @@
+#include "game/cell_animation.h"
+#include "game/runtime_math.h"
 #include "game/scene2d.h"
 #include "game/library_objects.h"
-
-extern void SequenceEdgeHandle_(AnimationControl *control);
-extern int Runtime_AbsoluteInt(int x);
 
 #define SEQUENCE(control) ((G2dAnimSequence *)(control)->sequence)
 #define ANIM_CALLBACK(control) (&(control)->callback)

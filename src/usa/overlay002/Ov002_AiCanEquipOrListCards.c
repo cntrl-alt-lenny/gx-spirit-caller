@@ -1,9 +1,6 @@
 #include "../game/ov002_ai.h"
-
-extern int Ov002_GetCardListArgument(Ov002Effect *self);
-extern int Ov002_CountListableCards(int player, int card, int filter);
-extern int Ov002_AiPickEquipTarget(Ov002Effect *effect, int player, int exclude, int allowFallback);
-extern int Ov002_AiAcceptsFieldDuplicate(Ov002Effect *effect, Ov002Effect *previous);
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_list_actions.h"
 
 int Ov002_AiCanEquipOrListCards(Ov002Effect *effect, Ov002Effect *previous) {
     if (effect->category == 0) {

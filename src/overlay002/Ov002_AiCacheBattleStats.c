@@ -1,9 +1,8 @@
 #include "game/ov002_ai.h"
+#include "game/ov002_prediction.h"
 
 typedef struct { int words[AI_STAT_WORDS]; } CachedStats;
 extern CachedStats gOv002_AiState_BattleStats[2][MONSTER_SLOTS];
-
-extern void Ov002_AiGetMonsterStats(int player, int slot, int *stats);
 
 void Ov002_AiCacheBattleStats(int viewer) {
     int player, index;

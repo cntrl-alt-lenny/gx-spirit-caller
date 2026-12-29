@@ -1,9 +1,6 @@
+#include "game/sound_commands.h"
+#include "game/sound_files.h"
 #include "game/library_objects.h"
-
-extern void Snd_ResetInstrumentCursor(SndInstCursor *cursor, SndBank *bank);
-extern int SND_GetNextInstData(SndBank *bank, SndInstData *inst, SndInstCursor *cursor);
-extern int LoadSingleWave(SndWaveArc *waveArc, unsigned int index, unsigned int file,
-    SndHeap *heap);
 
 int LoadSingleWaves(SndWaveArc *waveArc, SndBank *bank, int slot, unsigned int file,
     SndHeap *heap) {

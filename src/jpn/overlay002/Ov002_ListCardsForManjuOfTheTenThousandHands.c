@@ -1,8 +1,8 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/card_data.h"
 
 enum { FRAME_RITUAL = 2, ICON_RITUAL = 6 };
 
-extern int Card_GetFrame(int id);
 extern u32 Card_GetIcon(int id);
 
 /* Ritual Monsters and Ritual Spells in the player's deck. */

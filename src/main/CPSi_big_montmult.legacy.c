@@ -1,12 +1,9 @@
+#include "game/cps_numbers.h"
 #include <nitro/cps_big.h>
 #include <nitro/mi.h>
 #include <runtime/string.h>
 
 extern void MI_CpuCopyBytes(void *src, void *dst, int n);
-extern void CPSi_big_sqr(unsigned short *out, unsigned short *in, int capacity);
-extern void CPSi_big_add(unsigned short *out, unsigned short *left, unsigned short *right,
-        int capacity);
-extern int CPSi_big_compare(unsigned short *left, unsigned short *right, int n);
 
 void CPSi_big_montmult(unsigned short *a, unsigned short *b, unsigned short *c, int n, int k,
     unsigned short *d, unsigned short *e, unsigned short *f, unsigned short *g) {

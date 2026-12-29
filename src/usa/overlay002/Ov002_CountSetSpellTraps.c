@@ -1,4 +1,5 @@
 #include "../game/ov002_battle.h"
+#include "../game/ov002_field_counts.h"
 
 /* Face-down cards in the player's five Spell and Trap zones. */
 int Ov002_CountSetSpellTraps(int player) {

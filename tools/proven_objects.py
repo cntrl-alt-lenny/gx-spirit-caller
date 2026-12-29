@@ -98,7 +98,7 @@ def module_name(directory: Path, region_config: Path) -> str:
     return f"overlay({int(overlay.group(1))})" if overlay else "main" if last == "arm9" else last
 
 
-def _read_modules(region_config: Path) -> dict[str, _Module]:
+def _read_modules(region_config: Path, planned: dict[Path, str] | None = None) -> dict[str, _Module]:
     modules: dict[str, _Module] = {}
     for path in sorted(region_config.rglob("symbols.txt")):
         mod = modules.setdefault(module_name(path.parent, region_config), _Module())
@@ -121,7 +121,8 @@ def _read_modules(region_config: Path) -> dict[str, _Module]:
                     mod.loads.append((int(m.group(1), 16), target, m.group(4)))
         if delinks.is_file():
             source = ""
-            for line in delinks.read_text(encoding="utf-8").splitlines():
+            text = planned[delinks] if planned and delinks in planned else delinks.read_text(encoding="utf-8")
+            for line in text.splitlines():
                 source = f.group(1) if (f := _FILE.match(line)) else source
                 if m := _SECTION.match(line):
                     first, last = int(m.group(1), 16), int(m.group(2), 16)
@@ -146,7 +147,8 @@ def _ends_cleanly(mod: _Module, end: int) -> bool:
         rounded in mod.section_ends and not any(end < a < rounded for _k, a in mod.symbols.values()))
 
 
-def _length_error(mod: _Module, start: int, end: int, evidence: str) -> str:
+def _length_error(mod: _Module, start: int, end: int, evidence: str, *, pending: bool = False,
+                  ignore_files: bool = False) -> str:
     """Why the length of the range cannot be right, or "" when something confirms it."""
     sizes = [int(size, 16) for size in _SIZE.findall(evidence)]
     for size in sizes:
@@ -155,30 +157,35 @@ def _length_error(mod: _Module, start: int, end: int, evidence: str) -> str:
     defined = False
     for first, last, source in mod.sections:
         if first <= start < last:
-            if end > last:
+            if end > last and not (source and ignore_files):
                 return f"goes past 0x{last:08x}, the end of {source or 'its section'}"
             defined = defined or bool(source)
-        elif source and not sizes and start < first < end:
+        elif source and (pending or not sizes) and start < first < end and not ignore_files:
             return f"swallows data that {source} defines at 0x{first:08x}"
     if not sizes and not defined:
         return "has an unconfirmed length: the evidence gives no size, and no C file defines the object"
     return ""
 
 
-def load(root: Path, region: str) -> list[ProvenObject]:
-    """Read and verify the region's list; a missing file is an empty list."""
+def load(root: Path, region: str, *, pending: Path | None = None, deferred: list[ProvenObject] | None = None,
+         planned: dict[Path, str] | None = None) -> list[ProvenObject]:
+    """Verify both lists together. Only the region's own list may be absent.
+
+    During planning, collect pending objects that need a C file replaced in `deferred`.
+    The caller must check their replacements and load again strictly with the planned delinks.
+    """
     region_config = root / "config" / region
     path = region_config / FILE_NAME
-    if not path.is_file():
-        return []
-    where = f"config/{region}/{FILE_NAME}"
-    rows: list[tuple[int, list[str]]] = []
-    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-        if line.strip() and not line.startswith("#"):
-            rows.append((number, line.split("\t")))
+    rows: list[tuple[str, int, list[str], bool]] = []
+    for file, where, extra in ((path, f"config/{region}/{FILE_NAME}", False), (pending, str(pending), True)):
+        if file is None or (not extra and not file.is_file()):
+            continue
+        for number, line in enumerate(file.read_text(encoding="utf-8").splitlines(), 1):
+            if line.strip() and not line.startswith("#"):
+                rows.append((where, number, line.split("\t"), extra))
     if not rows:
         return []
-    modules = _read_modules(region_config)
+    modules = _read_modules(region_config, planned)
     # Which original function loads which address, over the whole region.
     loaders: dict[str, dict[str, list[int]]] = {}
     for mod in modules.values():
@@ -188,8 +195,8 @@ def load(root: Path, region: str) -> list[ProvenObject]:
                 loaders.setdefault(target_module, {}).setdefault(name, []).append(target)
 
     objects: list[ProvenObject] = []
-    for number, fields in rows:
-        def fail(why: str, number: int = number) -> ProvenObjectsError:
+    for where, number, fields, extra in rows:
+        def fail(why: str, number: int = number, where: str = where) -> ProvenObjectsError:
             return ProvenObjectsError(f"{where}:{number}: {why}")
 
         if len(fields) != 5:
@@ -223,7 +230,12 @@ def load(root: Path, region: str) -> list[ProvenObject]:
         by_name = loaders.get(module, {})
         if not any(start <= t < end for word in re.findall(r"\w+", evidence) for t in by_name.get(word, ())):
             raise fail(f"the evidence for {base} names no function that loads an address inside it")
-        if why := _length_error(mod, start, end, evidence):
-            raise fail(f"{base} {why}")
-        objects.append(ProvenObject(module, base, start, end, evidence, inside))
+        obj = ProvenObject(module, base, start, end, evidence, inside)
+        if why := _length_error(mod, start, end, evidence, pending=extra):
+            if not extra or deferred is None or planned is not None:
+                raise fail(f"{base} {why}")
+            if error := _length_error(mod, start, end, evidence, ignore_files=True):
+                raise fail(f"{base} {error}")
+            deferred.append(obj)
+        objects.append(obj)
     return objects

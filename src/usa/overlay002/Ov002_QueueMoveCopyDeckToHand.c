@@ -1,5 +1,9 @@
 #include "game/card_ids.h"
 #include "../game/ov002_battle.h"
+#include "../game/ov002_display_commands.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_queue_moves.h"
 
 typedef union {
     u32 packed;
@@ -14,11 +18,6 @@ typedef union {
 /* A place of the move command: the player in bit 0, the area from bit 1, the value from bit 6. */
 #define COPY_PLACE(side, area, value) \
     ((u16)(((u32)((value) << 22) >> 16) | ((side) | ((area) << 1))))
-
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern void Ov002_QueueShowHandCard(int player, int copy);
-extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
-extern void Ov002_RecordEvent(int event, u32 details);
 
 /* Returns 0 if the copy is not in the player's deck. */
 int Ov002_QueueMoveCopyDeckToHand(int player, Ov002CardWord *card, int show) {

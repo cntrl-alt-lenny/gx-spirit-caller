@@ -1,6 +1,6 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_CanRemoveFromGrave(int player, int gravePlayer);
+#include "../game/ov002_activation.h"
+#include "../game/ov002_card_search.h"
 
 int Ov002_CanActivateRemoveFromOpposingGrave(Ov002Effect *effect) {
     if (Ov002_CanRemoveFromGrave(effect->player, 1 - effect->player)) {

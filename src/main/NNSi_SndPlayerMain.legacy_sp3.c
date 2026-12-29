@@ -1,16 +1,9 @@
+#include "game/sequence_player.h"
+#include "game/sound_commands.h"
 #include <nnsys/fnd.h>
 #include <nnsys/snd.h>
 #include "game/library_objects.h"
 
-extern void ShutdownPlayer(SndSeqPlayer *player);
-extern void ForceStopSeq(SndSeqPlayer *player);
-extern int NNSi_SndFaderIsFinished(SndFader *fader);
-extern void NNSi_SndFaderUpdate(SndFader *fader);
-extern void SND_SetPlayerVolume(int player, int volume);
-extern void SND_StartPreparedSeq(int player);
-extern int SND_IsFinishedCommandTag(unsigned int tag);
-extern int SND_GetPlayerStatus(void);
-extern FndList gSndSeqPlayerPriorityList;
 extern const short gSndVolumeTenthDb[128]; /* tenths of a decibel for a volume of 0 to 127 */
 
 /* Once a frame: frees the players whose sequence ended, fades and sends the volumes, and starts

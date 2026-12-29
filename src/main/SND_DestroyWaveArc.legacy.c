@@ -2,10 +2,8 @@
  * node's first two fields and handing it to DC_StoreRange(node, 8)
  * before advancing (next is saved before the node is cleared).
  */
+#include "game/sound_commands.h"
 #include <nitro/os_cache.h>
-
-extern void Snd_LockMutex(void);
-extern void Snd_UnlockMutex(void);
 
 #include "game/library_objects.h"
 

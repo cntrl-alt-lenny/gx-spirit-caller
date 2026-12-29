@@ -1,3 +1,6 @@
+#include "game/save_io.h"
+#include "game/scene.h"
+#include "game/text.h"
 #include "game/card_files.h"
 #include <nitro/g2.h>
 #include <nitro/gx.h>
@@ -10,12 +13,6 @@
 #define DISPCNT_MAP_BASE 0x38000000     /* and their maps */
 #define TEXT_ERRORS 0x320               /* the game text of error 0 */
 #define TEXT_PALETTE_SLOT 15
-
-extern void Text_FreeFonts(void);
-extern void VBlank_ClearCallback(void);
-extern void Main_SetTransferPoll(int value);
-extern int GX_DisableBankForLCDC(void);
-extern void Text_LoadSingleByteFonts(int mask);
 
 /* Resets both screens and writes the message of an error on BG1 of the main engine, which is on the
  * lower screen here. */

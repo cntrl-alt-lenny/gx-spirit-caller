@@ -1,8 +1,8 @@
+#include "../game/irq_control.h"
+#include "../game/system_start.h"
 #include <nitro/os_irq.h>
 #include <nitro/os_lock.h>
 
-extern int OS_DisableInterrupts_IrqAndFiq(void);
-extern void OS_RestoreInterrupts_IrqAndFiq(int state);
 extern unsigned long MI_SwapWord(unsigned long value, volatile unsigned long *dst);
 
 /* Takes the lock if it is free, and calls callback (NULL for none) while interrupts are off; with

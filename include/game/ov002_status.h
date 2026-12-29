@@ -37,4 +37,22 @@ typedef struct {
 
 extern const PhaseNames gOv002_StatusPhaseNames, gOv002_PhaseLabelNames;
 
+void Ov002_DrawBattleValues(Ov002StatusPanel *status, int side);
+void Ov002_DrawDuelStatus(Ov002StatusPanel *self);
+void Ov002_DrawLifePointChange(Ov002StatusPanel *self, int side);
+void Ov002_DrawLifePoints(Ov002StatusPanel *self, int side);
+void Ov002_DrawPhaseAndMatchStatus(Ov002StatusPanel *status);
+void Ov002_DrawPortraitsAndTurn(Ov002StatusPanel *status);
+void Ov002_DrawResultBanner(Ov002StatusPanel *status);
+void Ov002_LoadDuelStatusSprites(Ov002StatusPanel *unused);
+void Ov002_LoadDuelistPortrait(Ov002StatusPanel *self, int side, int expression);
+void Ov002_LoadResultBanner(Ov002StatusPanel *self, int result, int unused2);
+void Ov002_LoadStatusPhase(Ov002StatusPanel *self, int phase);
+void Ov002_SetDisplayedLifePoints(Ov002StatusPanel *self, int side, int lifePoints);
+void Ov002_SetDuelistExpression(Ov002StatusPanel *self, int side, int expression);
+void Ov002_StartLifePointChange(Ov002StatusPanel *self, signed long side, int delta, int mode);
+void Ov002_StartResultBanner(Ov002StatusPanel *self);
+void Ov002_UpdateDuelStatus(Ov002StatusPanel *self);
+void Ov002_UpdateTurnPlayerStub(Ov002StatusPanel *display, int unused);
+
 #endif /* GAME_OV002_STATUS_H_ */

@@ -1,9 +1,6 @@
 #include "game/ov002_effect_steps.h"
-
-extern void Ov002_DiscardHandCard(int player, int handIndex, int opposing);
-extern int Ov002_DrawCards(int player, int count);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
+#include "game/ov002_events.h"
+#include "game/ov002_piles.h"
 
 /* targets[player] keeps how many cards each player discards, and so draws. */
 int Ov002_ResolveCardDestruction(Ov002Effect *effect) {

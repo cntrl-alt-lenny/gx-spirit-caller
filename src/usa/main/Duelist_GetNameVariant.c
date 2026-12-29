@@ -1,7 +1,7 @@
+#include "../game/duelist.h"
+#include "../game/scene2d.h"
+#include "../game/system_calls.h"
 #include "../game/script_names.h"
-
-extern int Duelist_IsSpirit(int id);
-extern char *GameText_Get(int id);
 
 char *Duelist_GetNameVariant(int duelist, int shortName) {
     SpiritNames names = gSpiritDuelistNames;

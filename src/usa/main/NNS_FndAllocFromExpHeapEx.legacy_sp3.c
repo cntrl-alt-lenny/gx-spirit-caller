@@ -1,7 +1,7 @@
 /* A negative alignment requests a block from the end of the heap. */
+#include "../game/heap_ops.h"
+
 struct FndHeapHead;
-extern void *AllocFromHead_expheap(struct FndHeapHead *heap, unsigned int size, unsigned int align);
-extern void *AllocFromTail_expheap(char *h, unsigned int size, unsigned int align);
 
 void *NNS_FndAllocFromExpHeapEx(void *heap, int requested, int align) {
     int size = requested;

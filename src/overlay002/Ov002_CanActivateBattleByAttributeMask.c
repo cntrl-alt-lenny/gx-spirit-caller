@@ -1,7 +1,7 @@
+#include "game/ov002_duel.h"
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_battle.h"
 
-extern unsigned int Ov002_GetSlotAttributeMask(int player, int slot);
 extern char gOv002_Duel_SlotCounter[]; /* The first slot's counter. */
 
 /* Before damage calculation the defender must have an attribute in the mask that is kept in the
@@ -18,8 +18,7 @@ int Ov002_CanActivateBattleByAttributeMask(Ov002Effect *effect, Ov002Effect *unu
             return 0;
         }
         attributes = Ov002_GetSlotAttributeMask(gOv002_Battle.other, gOv002_Battle.otherSlot);
-        picked = *(u32 *)(gOv002_Duel_SlotCounter + PLAYER_OFFSET(effect->player) +
-                SLOT_OFFSET(effect->slot));
+        picked = gOv002_Duel.players[effect->player & 1].slots[effect->slot].counter;
         if (picked & attributes) {
             return 1;
         }

@@ -1,3 +1,4 @@
+#include "../game/ov002_effect_areas.h"
 #include "../game/ov002_turn.h"
 #include "../game/ov002_view.h"
 #include "../game/ov002_markers.h"
@@ -9,6 +10,9 @@
 #include <runtime/stdio.h>
 #include <runtime/string.h>
 #include <runtime/string_compare.h>
+#include "../game/card_text.h"
+#include "../game/ov002_card_info.h"
+#include "../game/sound_state.h"
 
 typedef unsigned int u32;
 typedef unsigned short u16;
@@ -19,7 +23,6 @@ typedef struct { Ov002PileView piles[4]; } Player;
 
 #include "../game/card_monster.h"
 #include "../game/script_objects.h"
-typedef struct {short neighbour[2], order;} Zone;
 /* How a card is drawn in the detail view, and in the pop-up over the field. */
 typedef struct {
     short id, kind, sub, x, y, z, tx, ty, tz, scale, pad20;
@@ -27,7 +30,7 @@ typedef struct {
     unsigned char frame;
 } Detail;
 #include "../game/ov002_summon_view.h"
-extern Zone gOv002_AreaNeighbours[];
+
 extern char gOv002_CardPictureNameFormat[], gOv002_SharedCardEffectPath[];
 extern char gOv002_SmallCardPictureNameFormat[]; /* Format for the numbered picture paths below. */
 extern int gOv002_Duel_DuelKind;
@@ -37,55 +40,11 @@ extern int Script_GetCameraVectors(ScriptCamera *src, ScriptVec *, ScriptVec *,
         ScriptVec *);
 struct ScriptModel;
 extern int Script_IsModelReady(struct ScriptModel *model);
-extern int CardText_IsVisible(void);
 extern int Card_IsToon(int id);
-extern int Sound_FadeOut(unsigned int id, int frames);
-extern int Sound_SetVolume(int id, int volume, unsigned short frames);
-extern Ov002BoardCard *Ov002_ScrollToHandCardEntry(Ov002HandView *hand, int index);
-extern int Ov002_IsDialogVisible(Ov002Dialog *dialog);
-extern Ov002BoardCard *Ov002_FetchBoardCardEntry(Ov002BoardEntries *board, int player, int area,
-        int index);
-extern int Ov002_IsCursorOnOpponentCard(Ov002BoardMarkers *self);
-extern int Ov002_GetBoardCursorAlpha(Ov002BoardMarkers *self);
 struct Ov002Animation;
-extern int Ov002_GetDuelEffectPosition(Ov002Animation *effects, int player, int area,
-        int index, Ov002EffectPoint *out);
-extern int Ov002_MakeMiniMonsterPath(Ov002Animation *effects, int id, int attackPosition,
-        int opposing, char *out, int player, int slotOrForced);
-extern CardMonster *Ov002_GetCardViewInfo(void *unused, int id, int allowFallback, int player,
-        int slot);
-extern void *Ov002_GetSummonView(int unused, int cardId, int allowFallback, int player, int slot);
-extern int Ov002_GetFieldSpellSound(int cardId);
 #define GET(p,k,i) Script_FindObject((p)->main,k,i)
 #define SUBGET(p,k,i) Script_FindObject((p)->sub,k,i)
 #define SET(h,k,v) ScriptObject_SetValue(h,k,v)
-extern int Ov002_UpdateSummonEffect(Ov002Animation *effects);
-extern int Ov002_UpdateBattleDamageEffect(Ov002Animation *self);
-extern int Ov002_UpdateBattleDestructionEffect(Ov002Animation *self);
-extern int Ov002_UpdatePlacementEffect(Ov002Animation *self);
-extern int Ov002_UpdateActivationEffect(Ov002Animation *self);
-extern int Ov002_UpdateSlotLinkEffect(Ov002Animation *self);
-extern int Ov002_UpdateMaterialEffect(Ov002Animation *self);
-extern int Ov002_UpdateNegationEffect(Ov002Animation *self);
-extern int Ov002_UpdateRemovalEffect(Ov002Animation *self);
-extern int Ov002_UpdateDestructionEffect(Ov002Animation *self);
-extern int Ov002_UpdateRevealEffect(Ov002Animation *self);
-extern int Ov002_UpdateCardMoveEffect(Ov002Animation *self);
-extern int Ov002_UpdateCounterEffect(Ov002Animation *self);
-extern int Ov002_UpdateTurnCounterEffect(Ov002Animation *self);
-extern int Ov002_UpdateFieldSpellEffect(Ov002Animation *self);
-extern int Ov002_UpdateFusionEffect(Ov002Animation *self);
-extern int Ov002_UpdateExodiaEffect(Ov002Animation *self);
-extern int Ov002_UpdateDestinyBoardEffect(Ov002Animation *self);
-extern int Ov002_UpdateFinalCountdownEffect(Ov002Animation *self);
-extern int Ov002_UpdateDeckShuffleEffect(Ov002Animation *self);
-extern int Ov002_UpdateHandShuffleEffect(Ov002Animation *self);
-extern int Ov002_UpdateMonsterShuffleEffect(Ov002Animation *self);
-extern int Ov002_UpdateDieRollEffect(Ov002Animation *self);
-extern int Ov002_UpdateCoinTossEffect(Ov002Animation *self);
-extern int Ov002_UpdateHandshakeEffect(Ov002Animation *self);
-extern int Ov002_UpdateDuelStartDelay(Ov002Animation *self);
-extern int Ov002_UpdateDuelResultEffect(Ov002Animation *self);
 
 static inline int sameZone(Ov002BoardLocation *a, Ov002BoardLocation *b) {
     return a->player == b->player && a->area == b->area;
@@ -730,7 +689,7 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
         if (area == HAND) {
             start = index - handList->first;
         } else {
-            start = gOv002_AreaNeighbours[area].order;
+            start = gOv002_AreaNeighbours[area].pictureIndex;
         }
         slot = (k + start) % 3;
         item = &self->preview[slot];

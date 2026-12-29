@@ -7,36 +7,23 @@
 #include "game/ov002_command_ids.h"
 #include "../game/ov002_field.h"
 #include "../game/ov002_turn.h"
-
-enum { PIKERU_S_SECOND_SIGHT = 0x18d5 };
+#include "../game/card_text.h"
+#include "../game/ov002_counters.h"
+#include "../game/ov002_display_commands.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_slot_stats.h"
 
 extern char gOv002_Duel_DeckCount[];
 extern char gOv002_Duel_GraveCount[];
 extern unsigned int Card_GetType(int id);
 extern int Card_GetAttack(int id);
 extern int Card_GetAttackOrUnknown(int id);
-extern int Card_IsMonster(int id);
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
-extern int Ov002_SlotHasCurrentTurnEffectValue(int player, int slot, int effectId, int value);
-extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
-extern int Ov002_CountActiveMonstersOfIncludingBattle(int player, int id);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void Ov002_QueueAddSlotEffect(
         int player, int slot, unsigned short effectKey, int kindAndParameter, unsigned short value);
-extern void Ov002_QueueUpdateEffectNodeToClear(int player, int slot, int effectId, int value);
-extern void Ov002_QueueShowActiveCardEffects(int player, int cardId);
-extern void Ov002_QueueShowCardEffect(int player, int cardId);
-extern void Ov002_QueueSendCardId(int player, int cardId);
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
-extern void Ov002_QueueShowHandCard(int player, int copy);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
-extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
-extern int Ov002_HasPendingEffectForCopy(int copy);
-extern void Ov002_RecordEvent(int event, u32 details);
-extern void Ov002_AddCountersToActiveCardsOf(int player, int cardId, int amount);
 
 /* A zero reason means a normal draw. After the blocker checks, queue even an overdraw,
  * but skip card events when the Deck cannot supply all the draws. */
@@ -51,9 +38,10 @@ int Ov002_QueueDrawCards(int player, int count, int reason) {
     crushVirus = Ov002_SlotHasEffect(player, PLAYER_EFFECTS, CRUSH_CARD_VIRUS);
     devastationVirus = Ov002_SlotHasEffect(player, PLAYER_EFFECTS, DECK_DEVASTATION_VIRUS);
     offset = Ov002_SlotHasEffect(player, PLAYER_EFFECTS, PIKERU_S_SECOND_SIGHT);
-    special = reason == 0x1209 ? 1 : 0;
+    special = reason == HIRO_S_SHADOW_SCOUT ? 1 : 0;
     anyWatcher = offset | (devastationVirus | (special | crushVirus));
     offset = PLAYER_OFFSET(player);
+    /* Separate deckCount and graveCount bases preserve the indexed loads. */
     overflow = (u32)count > *(u32 *)(gOv002_Duel_DeckCount + offset) ? 1 : 0;
     if (count <= 0) {
         return 0;
@@ -99,7 +87,7 @@ int Ov002_QueueDrawCards(int player, int count, int reason) {
                                     player, DECK_DEVASTATION_VIRUS, 2, (u16)COPY_AT(card));
                     }
                     if (special && Card_GetType(cardId) == CARD_TYPE_SPELL)
-                        Ov002_AddPlayerEffect(player, 0x1209, 2, (u16)COPY_AT(card));
+                        Ov002_AddPlayerEffect(player, HIRO_S_SHADOW_SCOUT, 2, (u16)COPY_AT(card));
                 }
                 switch (card->id) {
                 case PARASITE_PARACIDE:
@@ -161,13 +149,14 @@ int Ov002_QueueDrawCards(int player, int count, int reason) {
         amount = count << (player * 8);
         for (; side < 2; side++) {
             source = &DUEL.players[side & 1].slots[FIRST_BACK_ROW].card;
+            /* The cursor starts before the slot. Keep faceUp and flags relative to it. */
             row = (char *)&DUEL + PLAYER_OFFSET(side) + SLOT_OFFSET(FIRST_BACK_ROW);
             for (slot = FIRST_BACK_ROW; slot < FIELD_SLOT;
                     source = (Ov002CardWord *)((char *)source + sizeof(Ov002Slot)),
                     row += sizeof(Ov002Slot), slot++) {
-                if (source->id == 0x1802 && *(u16 *)(row + 0x38) != 0 &&
+                if (source->id == GREED && *(u16 *)(row + 0x38) != 0 &&
                         !((*(u32 *)(row + 0x40) >> 1 | *(u32 *)(row + 0x40) >> 2) & 1))
-                    Ov002_QueueAddSlotEffect(side, slot, 0x1802, 1, (u16)amount);
+                    Ov002_QueueAddSlotEffect(side, slot, GREED, 1, (u16)amount);
             }
         }
     }

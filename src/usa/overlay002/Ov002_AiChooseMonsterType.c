@@ -1,13 +1,11 @@
 #include "../game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
 #include "../game/ov002_effects.h"
+#include "../game/ov002_prediction.h"
+#include "../game/ov002_slot_stats.h"
 
 extern Ov002CardRecord gOv002_Duel_CardRecordsFrom1[];
 extern u32 Card_GetType(int id);
-extern unsigned int Ov002_Random(unsigned int upperBound);
-extern int Ov002_GetSlotType(int player, int slot);
-extern int Ov002_AiFindStrongestMonster(int viewer, int player, int exclude, int useAttack,
-        int useDefence);
 
 enum {
     TYPE_DRAGON = 1, TYPE_ZOMBIE = 2, TYPE_FIEND = 3, TYPE_MACHINE = 7,

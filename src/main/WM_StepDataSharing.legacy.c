@@ -1,6 +1,7 @@
 /* WM_StepDataSharing: gives this console's data to the others and copies the next set to `set`; the
  * one or two that WM_StartDataSharing begins with hold no data. WM_ERRCODE_NO_DATASET when there is
  * none yet. */
+#include "game/wm_operations.h"
 #include "game/wireless_library.h"
 #include <nitro/mi.h>
 #include <nitro/wm.h>

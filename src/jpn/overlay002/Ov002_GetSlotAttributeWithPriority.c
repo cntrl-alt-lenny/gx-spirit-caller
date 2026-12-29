@@ -1,14 +1,13 @@
 #include "../game/ov002_effects.h"
 #include "../game/ov002_chain.h"
 #include "game/ov002_extra_cards.h"
+#include "../game/card_data.h"
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_slot_stats.h"
 
 enum { ATTR_WATER = 3, ATTR_EARTH = 5 };
 
 extern unsigned int Card_GetType(int id);
-extern unsigned int Card_GetAttribute(int id);
-extern int Ov002_GetEquippedSlot(int player, int slot);
-extern int Ov002_GetSpellImmunityMask(int player, int slot);
-extern int Ov002_GetTrapImmunityMask(int player, int slot);
 
 /* The attribute of a card on the field. Of the DNA Transplant and Scroll of Bewitchment cards that
  * change it, the one placed last (the highest serial) wins, and *serialOut receives its serial, or 0.
@@ -100,7 +99,7 @@ int Ov002_GetSlotAttributeWithPriority(int player, int slot, int *serialOut) {
                         index = gOv002_Duel_EffectNodes[gOv002_Duel_EffectNodes[index].next].next;
                     }
                     break;
-                case EMBODIMENT_OF_APOPHIS:
+                case EFFECT_KEY_TRAP_MONSTER_RESERVATION:
                     if (serial == 0) {
                         switch (id) {
                         case EMBODIMENT_OF_APOPHIS:

@@ -1,31 +1,17 @@
+#include "game/ov002_effect_cards.h"
+#include "game/ov002_ai_cards.h"
 #include "game/ov002_screen.h"
 #include "game/ov002_choice_ids.h"
 #include "game/ov002_turn.h"
 #include "game/ov002_battle.h"
-#include "game/card_ids.h"
+#include "game/ov002_ai_targets.h"
+#include "game/ov002_field_selection.h"
+#include "game/ov002_prompt.h"
+#include "game/ov002_selection.h"
+#include "game/ov002_slot_stats.h"
+#include "game/ov002_summon_materials.h"
 
-
-enum {
-    ECTOPLASMER = 0x12dc,
-    CREATURE_SWAP = 0x142a,
-    BUBBLE_CRASH = 0x1516,
-    DARK_COFFIN = 0x1544,
-    SPATIAL_COLLAPSE = 0x16df
-};
-
-extern void Ov002_ShowPrompt(int player, int text);
-extern int Ov002_GetCardCopyAt(int player, int area, int index);
-extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
-extern int Ov002_IsTargetPicked(void);
 #include "game/ov002_screen_command.h"
-extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
-extern int Ov002_FilterEctoplasmerTribute(int player, int area, int index);
-extern int Ov002_FilterControlExchangeMonster(int player, int area, int index);
-extern int Ov002_FilterRequestPlayerMonster(int player, int area, int index);
-extern int Ov002_FilterInfernoRecklessSummonMonster(int player, int area, int index);
-extern int Ov002_FilterBubbleCrashCard(int player, int area, int index);
-extern int Ov002_FilterSpatialCollapseCard(int player, int area, int index);
-extern int Ov002_FilterPatricianOfDarknessTarget(int player, int area, int index);
 
 /* Return the packed location first, followed by the copy key. */
 int Ov002_RunEffectTargetRequest(int player, int effectId, int argument) {

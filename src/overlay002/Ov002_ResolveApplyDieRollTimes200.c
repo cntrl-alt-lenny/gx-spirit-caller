@@ -1,4 +1,6 @@
+#include "game/ov002_chain_state.h"
 #include "game/ov002_duel.h"
+#include "game/ov002_request.h"
 
 struct Arg {
     u16 id;
@@ -10,12 +12,9 @@ struct Arg {
     u16 _r : 1;
 };
 
-extern int gOv002_Chain[];
-
 extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effectKey,
         int kindAndParameter,
         unsigned short value);
-extern void Ov002_RequestDieRoll(int player, int slot);
 
 int Ov002_ResolveApplyDieRollTimes200(struct Arg *arg)
 {
@@ -31,7 +30,7 @@ int Ov002_ResolveApplyDieRollTimes200(struct Arg *arg)
     if (gOv002_Duel.players[p & 1].slots[idx].active == 0) {
         return 0;
     }
-    switch (gOv002_Chain[0x5a8 / 4]) {
+    switch (gOv002_Chain.resolveResult) {
     case 0x80:
         Ov002_RequestDieRoll(p, idx);
         return 0x7f;

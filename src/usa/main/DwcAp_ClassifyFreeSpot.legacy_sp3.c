@@ -1,3 +1,4 @@
+#include "../game/dwc_ap.h"
 #include "../game/network_tables.h"
 #include <runtime/string_compare.h>
 
@@ -11,8 +12,6 @@ typedef struct {
     unsigned char mode : 4;
     unsigned char _hi : 4;
 } game_0203e204_t;
-
-extern void *DwcAp_GetWorkBlock(int sel);
 
 int DwcAp_ClassifyFreeSpot(entry_0203e204_t *rec) {
     game_0203e204_t *g = DwcAp_GetWorkBlock(0x10);

@@ -1,19 +1,15 @@
+#include "game/ov002_chain_state.h"
 #include "game/ov002_duel.h"
-#include "game/ov002_effect.h"
+#include "game/ov002_costs.h"
+#include "game/ov002_events.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_request.h"
 
-struct State { char pad[0x5a8]; int step; int count; };
-extern struct State gOv002_Chain;
-
-extern int Ov002_DealEffectDamage(Ov002Effect *effect, int side, int amount);
-extern void Ov002_QueueGainLifePoints(int side, int amount);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern void Ov002_RequestCoinToss(int player, int slot, int count, int prediction);
 int Ov002_ResolveThePathsOfDestiny(Ov002Effect *card) {
-    int side = gOv002_Duel.turnPlayer ^ gOv002_Chain.count;
-    switch (gOv002_Chain.step) {
+    int side = gOv002_Duel.turnPlayer ^ gOv002_Chain.resolveValue;
+    switch (gOv002_Chain.resolveResult) {
     case 0x80:
-        gOv002_Chain.count = 0;
+        gOv002_Chain.resolveValue = 0;
         Ov002_BeginEventGroup();
         return 0x7f;
     case 0x7f:
@@ -26,7 +22,7 @@ int Ov002_ResolveThePathsOfDestiny(Ov002Effect *card) {
             Ov002_DealEffectDamage(card, side, 2000);
         return 0x7d;
     case 0x7d:
-        if (++gOv002_Chain.count < 2) return 0x7f;
+        if (++gOv002_Chain.resolveValue < 2) return 0x7f;
         Ov002_EndEventGroup();
         return 0;
     }

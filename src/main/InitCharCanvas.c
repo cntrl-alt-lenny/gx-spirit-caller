@@ -1,3 +1,4 @@
+#include "game/font_drawing.h"
 #include "game/tile_surface.h"
 
 void InitCharCanvas(TileSurface *dst, void *pixels, int width, int height, int bpp,

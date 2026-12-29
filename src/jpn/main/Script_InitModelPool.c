@@ -3,9 +3,6 @@
 
 #include "../game/script_objects.h"
 
-extern void *Memory_AllocForGroup(int size, int alignment, int group);
-extern void Memory_FreeBlock(void *block);
-
 ScriptModelPool gScriptModelPool[1] = { { 0 } };
 
 int Script_InitModelPool(int count) {

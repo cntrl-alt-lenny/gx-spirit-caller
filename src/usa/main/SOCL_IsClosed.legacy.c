@@ -1,3 +1,4 @@
+#include "../game/socket_service.h"
 #include <game/sockets.h>
 
 /* 1 when a number from 0 on is in neither list of sockets. For a number that was a socket this

@@ -1,8 +1,8 @@
 #include "../game/ov002_ai.h"
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_list_actions.h"
 
-extern int Ov002_CountMonsters(int player);
-extern int Ov002_AiChooseOneListCard(int player, int effectId, int filter);
-extern Ov002CardWord *Ov002_GetChosenListCard(void);
 extern int Card_IsEffectMonster(int id);
 
 int Ov002_AiChooseDifferentEffectMonster(Ov002Effect *effect) {
