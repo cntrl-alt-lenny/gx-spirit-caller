@@ -1,3 +1,5 @@
+#include "../game/gs_requests.h"
+#include "../game/gs_request_data.h"
 #include "../game/datagrams.h"
 #include "../game/gs_data.h"
 #include "../game/data_strings.h"
@@ -5,8 +7,6 @@
 #include "../game/network_tables.h"
 
 struct DArray;
-extern struct DArray *gGsDataRequests;
-extern signed char gGsDataClosedMessageXorKey[];
 
 /* Reports every pending request as closed, passing each one a freshly
  * decrypted copy of the message, then frees the request list. */

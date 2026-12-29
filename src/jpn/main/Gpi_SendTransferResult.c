@@ -1,8 +1,6 @@
+#include "../game/profile_text.h"
 #include <runtime/stdio.h>
 #include "../game/buddy_service.h"
-
-extern char gGpiTransferResultEmptyText[];    /* an empty string */
-extern char gGpiTransferResultFormat[];    /* \version\%d\result\%d */
 
 /* Sends a message of type 201 about a transfer: version 1, the result and a text, empty if null. */
 int Gpi_SendTransferResult(GpConnection **connection, GpTransferId *transferId, GpPeer *peer,

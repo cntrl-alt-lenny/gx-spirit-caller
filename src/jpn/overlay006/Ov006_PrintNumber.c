@@ -1,6 +1,5 @@
+#include "../game/ov006_strings.h"
 #include "../game/ov006_core.h"
-
-extern char gOv006_NumberFormat[];
 
 /* In plain digits. The number is still in r2, where OS_SPrintf looks for it. */
 int Ov006_PrintNumber(void *unused, char *out, int number) {

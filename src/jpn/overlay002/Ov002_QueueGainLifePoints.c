@@ -7,14 +7,10 @@
 #include "../game/ov002_queue.h"
 
 typedef unsigned short u16;
-typedef union {
-    unsigned int packed;
-    struct { unsigned int amount:16; unsigned int side:1; unsigned int unused:15; } bits;
-} Event;
 void Ov002_QueueGainLifePoints(int side, int amount) {
     int other;
     int playerBit;
-    Event event;
+    Ov002LifePointEvent event;
     if (amount == 0) return;
     other = 1 - side;
     if (Ov002_CountActiveCardsOf(other, BAD_REACTION_TO_SIMOCHI, -1) != 0) {

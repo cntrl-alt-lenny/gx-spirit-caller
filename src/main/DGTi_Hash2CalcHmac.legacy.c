@@ -25,31 +25,31 @@ void DGTi_Hash2CalcHmac(unsigned char *out, const unsigned char *msg, int msglen
     if (desc == 0) {
         return;
     }
-    if (keylen > desc->f4) {
-        desc->init(desc->ctx);
-        desc->update(desc->ctx, key, keylen);
-        desc->final(desc->ctx, tmp);
-        keylen = desc->f0;
+    if (keylen > desc->prefix.blockSize) {
+        desc->prefix.init(desc->prefix.ctx);
+        desc->prefix.update(desc->prefix.ctx, key, keylen);
+        desc->final(desc->prefix.ctx, tmp);
+        keylen = desc->prefix.digestSize;
         key = tmp;
     }
     for (i = 0; i < keylen; i++) {
         ipad[i] = key[i] ^ 0x36;
     }
-    for (; i < desc->f4; i++) {
+    for (; i < desc->prefix.blockSize; i++) {
         ipad[i] = 0x36;
     }
-    desc->init(desc->ctx);
-    desc->update(desc->ctx, ipad, desc->f4);
-    desc->update(desc->ctx, msg, msglen);
-    desc->final(desc->ctx, desc->digest);
+    desc->prefix.init(desc->prefix.ctx);
+    desc->prefix.update(desc->prefix.ctx, ipad, desc->prefix.blockSize);
+    desc->prefix.update(desc->prefix.ctx, msg, msglen);
+    desc->final(desc->prefix.ctx, desc->prefix.digest);
     for (i = 0; i < keylen; i++) {
         opad[i] = key[i] ^ 0x5c;
     }
-    for (; i < desc->f4; i++) {
+    for (; i < desc->prefix.blockSize; i++) {
         opad[i] = 0x5c;
     }
-    desc->init(desc->ctx);
-    desc->update(desc->ctx, opad, desc->f4);
-    desc->update(desc->ctx, desc->digest, desc->f0);
-    desc->final(desc->ctx, out);
+    desc->prefix.init(desc->prefix.ctx);
+    desc->prefix.update(desc->prefix.ctx, opad, desc->prefix.blockSize);
+    desc->prefix.update(desc->prefix.ctx, desc->prefix.digest, desc->prefix.digestSize);
+    desc->final(desc->prefix.ctx, out);
 }

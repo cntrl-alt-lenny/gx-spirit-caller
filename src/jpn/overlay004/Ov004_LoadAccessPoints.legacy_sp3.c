@@ -1,8 +1,7 @@
+#include "../game/ov004_strings.h"
 #include "ov004_wifi.h"
 #include "ov004_setup_tables.h"
 #include <nitro/gx_load.h>
-
-extern char gOv004_PathJb4ApListNsc[];
 
 void Ov004_LoadAccessPoints(void) {
     UiPath25 map = gOv004_PathXb4ApListBackNsc.path;

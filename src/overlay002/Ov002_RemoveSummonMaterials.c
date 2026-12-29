@@ -15,12 +15,6 @@
 #include "game/ov002_slot_effects.h"
 #include "game/ov002_summon_materials.h"
 
-/* The second phase byte counts remaining field picks or the current list order. */
-typedef struct {
-    u32 phase : 8, count : 8, : 16;
-} RemovalStep;
-#define REMOVAL (*(RemovalStep *)&gOv002_Summon_Phase)
-
 extern unsigned int Card_GetType(int id);
 
 /* part2 selects the pass for monsters that need one material of each attribute. */
@@ -85,7 +79,7 @@ int Ov002_RemoveSummonMaterials(void) {
         SUMMON.part1 = 0;
         return 0;
     case 2:
-        REMOVAL.count++;
+        gOv002_Summon_Phase.removalCount++;
         if (DUEL.dialogResult >= SUMMON.part1) {
             Ov002_QueueRemoveFromPlayByGraveCopy(
                     SUMMON.player, Ov002_GetListCardByOrder(SUMMON.part1), 0);
@@ -122,7 +116,7 @@ int Ov002_RemoveSummonMaterials(void) {
     case 6:
         if (Ov002_IsTargetPicked()) {
             Ov002_RemoveOwnSlotFromPlay(DUEL.selectedPlayer, DUEL.selectedArea + DUEL.selectedIndex, 0);
-            REMOVAL.count--;
+            gOv002_Summon_Phase.removalCount--;
             if (SUMMON.part1 == 0) {
                 SUMMON.phase = 3;
                 return 0;

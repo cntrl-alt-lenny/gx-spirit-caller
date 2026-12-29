@@ -20,7 +20,7 @@ int Ov017_OpenDialog(Dialog *dialog, int flags, char *text) {
     dialog->buttons = flags & 15;
     dialog->visible = 1;
 
-    tiles = Vram_GetBankBaseCD() + TEXT_TILE * TILE_SIZE;
+    tiles = Vram_GetSubBg0TileBase() + TEXT_TILE * TILE_SIZE;
     MIi_CpuClearFast(0, tiles, TEXT_COLUMNS * TEXT_ROWS * TILE_SIZE);
     Text_InitArea(&gTextState, TEXT_COLUMNS, TEXT_ROWS);
     Text_DrawWithOutline(&gTextState, text, tiles, 2, 2, 12);

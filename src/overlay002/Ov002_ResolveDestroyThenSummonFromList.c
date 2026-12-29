@@ -28,7 +28,7 @@ int Ov002_ResolveDestroyThenSummonFromList(Ov002Effect *effect, Ov002Effect *pre
         Ov002_StartSpecialSummonAskPosition(effect->player, Ov002_GetChosenListCard(), 1, 0);
         return 0x64;
     case 0x64:
-        Ov002_AddPlayerEffect(effect->player, effect->id, 1, 0);
+        Ov002_QueueAddPlayerEffect(effect->player, effect->id, 1, 0);
         return 0;
     }
     return 0;

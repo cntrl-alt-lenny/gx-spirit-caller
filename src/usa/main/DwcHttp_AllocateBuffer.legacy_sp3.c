@@ -1,6 +1,5 @@
+#include "../game/dwc_http_data.h"
 #include "../game/dwc_http.h"
-
-extern char gDwcHttpAllocBufferTag[]; /* "ALLOC buf->buffer" */
 
 /* Gives buf a block of size bytes and sets it to the start. Returns 0 on failure. */
 int DwcHttp_AllocateBuffer(DwcHttp *http, DwcHttpBuffer *buf, int size) {

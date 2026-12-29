@@ -1,17 +1,9 @@
+#include "../game/gt2_data.h"
+#include "../game/datagrams.h"
 #include "../game/buddy_service.h"
 #include <runtime/string.h>
 
-typedef struct {
-    char *data;
-    int   _4;
-    int   len;
-} buf_0206133c_t;
-
-extern char gGt2BufferStartAssertText[];
-extern char gGt2BufferFileName[];
-extern char gGt2ShortenAssertText[];
-
-void Gt2_RemoveBufferRange(buf_0206133c_t *b, int off, int n) {
+void Gt2_RemoveBufferRange(Gt2Buffer *b, int off, int n) {
     signed char *p;
 
     if (off == -1) {

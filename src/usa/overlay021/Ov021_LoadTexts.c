@@ -6,7 +6,7 @@
 /* First step: fonts and texts. */
 int Ov021_LoadTexts(void) {
     Text_LoadFontsTo(4, gOv021_FontBuffer, 0x80000);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     CardData_SetWork(&gOv021_GameText);
     CardData_Load(gSave.language);
     GameText_Load(gSave.language);

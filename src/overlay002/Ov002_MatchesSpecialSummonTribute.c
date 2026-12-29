@@ -43,7 +43,7 @@ int Ov002_MatchesSpecialSummonTribute(int player, int area, int index) {
         }
         break;
     case 0x1758:
-        if (Ov002_IsFieldSpell(THE_SANCTUARY_IN_THE_SKY) == 0) {
+        if (Ov002_IsCurrentFieldSpell(THE_SANCTUARY_IN_THE_SKY) == 0) {
             return 0;
         }
         if (ACTIVE(PLAYER_OFFSET(player), slot) && tributeId == 0x173b) {
@@ -51,7 +51,7 @@ int Ov002_MatchesSpecialSummonTribute(int player, int area, int index) {
         }
         break;
     case 0x176c:
-        if (Ov002_IsFieldSpell(PANDEMONIUM) == 0) {
+        if (Ov002_IsCurrentFieldSpell(PANDEMONIUM) == 0) {
             return 0;
         }
         if (ACTIVE(PLAYER_OFFSET(player), slot) && tributeId == 0x173b) {

@@ -7,8 +7,8 @@ int Mb_StartWireless(void) {
     gMbCommWork->packetsStarted = 0;
     gMbCommWork->connectedAids = 0;
     gMbCommWork->isEnding = 0;
-    gMbCommWork->unk530[12] = 0;
-    MBi_SetScanParamAt6(10);
+    gMbCommWork->ownerNameAndList[12] = 0;
+    MBi_SetScanTime(10);
     if (gMbWork->isLibraryKept == 0) {
         do {
             result = WM_Initialize((void *)gMbWirelessBuffer, gMbCommWork->wirelessCallback,

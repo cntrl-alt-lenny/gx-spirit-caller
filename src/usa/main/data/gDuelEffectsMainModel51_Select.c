@@ -1,6 +1,5 @@
+#include "../../game/duel_scripts.h"
 #include "../../game/script_commands.h"
-
-extern int gDuelEffectsMainModel51_Return;
 
 u32 gDuelEffectsMainModel51_Select[] = {
     SC_SET(46, -1),

@@ -1,9 +1,6 @@
+#include "game/list_scripts.h"
 #include "game/script_lists.h"
 #include "game/script_objects.h"
-
-extern u32 gRecipeListBackgroundCommands[];
-extern u32 gRecipeListAnimatedSpriteCommands8[];
-extern u32 gRecipeListAnimatedSpriteCommands12[];
 
 ScriptList35 gRecipeListScript = {
     {

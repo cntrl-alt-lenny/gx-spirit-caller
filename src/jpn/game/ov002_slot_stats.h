@@ -41,7 +41,7 @@ int Ov002_IsControlChangeBlocked(int player, int slot);
 int Ov002_IsEffectMonsterInSlot(int player, int slot);
 int Ov002_IsEquipCardAt(int player, int slot, int cardId);
 int Ov002_IsFaceUpEffectMonster(Ov002Effect *unusedEffect, int player, int slot);
-int Ov002_IsFieldSpell(int cardId);
+int Ov002_IsCurrentFieldSpell(int cardId);
 int Ov002_IsNormalMonsterInSlot(int player, int slot);
 int Ov002_IsOtherCardOutsideOwnFieldZone(Ov002Effect *self, int player, int idx);
 int Ov002_IsOwnOccupiedMonsterSlot(Ov002Effect *self, int player, int idx);
@@ -52,6 +52,6 @@ int Ov002_IsZoneEmptyAndUsable(int player, int slot);
 int Ov002_IsZoneFreeIncludingBattle(int player, int slot);
 int Ov002_IsZoneUsable(int player, int slot);
 int Ov002_SlotHasAttribute(int player, int slot, int bit);
-int Ov002_SlotMatchesCardId(int player, int slot, int cardId);
+int Ov002_SlotMatchesCardName(int player, int slot, int cardId);
 
 #endif /* GAME_OV002_SLOT_STATS_H_ */

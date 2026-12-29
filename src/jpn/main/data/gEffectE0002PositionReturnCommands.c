@@ -1,3 +1,3 @@
-/* 4-byte scalar in .data. */
+#include "../../game/script_commands.h"
 
-int gEffectE0002PositionReturnCommands = 0x11000000;
+u32 gEffectE0002PositionReturnCommands[] = { SC_RETURN };

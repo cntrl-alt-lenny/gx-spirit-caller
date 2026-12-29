@@ -1,3 +1,12 @@
+#include "game/ov020_strings.h"
+#include "game/ov020_values.h"
+#include "game/text_place.h"
+/* Only the capacity call needs a local prototype. With the shared u16 result
+ * the compiler omits the narrowing in Ov020_AddCellSprites. */
+#define NNS_G2dGetOamManagerOamCapacity SharedCapacityPrototype
+#include "game/scene2d.h"
+#undef NNS_G2dGetOamManagerOamCapacity
+extern int NNS_G2dGetOamManagerOamCapacity(void *manager);
 #include "game/runtime_state.h"
 #include "game/sound_state.h"
 #include "game/save.h"
@@ -28,54 +37,11 @@
 #include <nnsys/g2d_load.h>
 #include <runtime/stdio.h>
 
-#define REG_DISPCNT (*(volatile u32 *)0x04000000)
-#define REG_BG0CNT (*(volatile u16 *)0x04000008)
-#define REG_BG1CNT (*(volatile u16 *)0x0400000a)
-#define REG_BG2CNT (*(volatile u16 *)0x0400000c)
-#define REG_BG3CNT (*(volatile u16 *)0x0400000e)
-#define REG_BG2OFS (*(volatile u32 *)0x04000018)
-#define REG_MASTER_BRIGHT ((u16 *)0x0400006c)
-#define REG_POWCNT1 (*(volatile u16 *)0x04000304)
-#define REG_DB_DISPCNT (*(volatile u32 *)0x04001000)
-#define REG_DB_BG0CNT (*(volatile u16 *)0x04001008)
-#define REG_DB_BG1CNT (*(volatile u16 *)0x0400100a)
-#define REG_DB_BG2CNT (*(volatile u16 *)0x0400100c)
-#define REG_DB_BG3CNT (*(volatile u16 *)0x0400100e)
-#define REG_DB_MASTER_BRIGHT ((u16 *)0x0400106c)
-
-#define PLANES_MASK 0x1f00          /* of DISPCNT */
-#define PLANES(planes) ((planes) << 8)
-enum { PLANE_BG0 = 1, PLANE_BG1 = 2, PLANE_BG2 = 4, PLANE_BG3 = 8, PLANE_OBJ = 16 };
-
-#define SPRITE_MAPPING_MASK 0x300010        /* of DISPCNT */
-#define SPRITE_MAPPING_1D_128K 0x200010
-
-/* BGCNT: where the tiles (steps of 0x4000) and the map (steps of 0x800) of a layer are. */
-#define BGCNT_PRIORITY 3
-#define BGCNT_KEEP 0x43                     /* the priority and the mosaic bit */
-#define BG_TILES(n) ((n) << 2)
-#define BG_MAP(n) ((n) << 8)
-#define BG_256_COLOURS 0x80
-#define BG_SLOT_PLUS_2 0x2000               /* extended palette slot 2 or 3 for BG0 and BG1 */
-
-enum {
-    VRAM_A = 1, VRAM_B = 2, VRAM_C = 4, VRAM_D = 8, VRAM_G = 0x40, VRAM_H = 0x80,
-    VRAM_ALL_BANKS = 0x1ff
-};
-
-#define ATTR0_HIDDEN 0x200
-
 #define ATTR2_PRIORITY_MASK 0xc00
-#define ATTR2_PALETTE_MASK 0xf000
 
-#define BG_PALETTE(n) ((u16 *)(0x05000000 + (n) * 0x20))
-#define DB_BG_PALETTE(n) ((u16 *)(0x05000400 + (n) * 0x20))
-
-/* A tile map has 32 columns of 16-bit entries: the tile and its palette. */
-#define MAP_COLUMNS 32
 #define MAP_ROW_SIZE (MAP_COLUMNS * 2)
 #define MAP_OFFSET(x, y) (((y) * MAP_COLUMNS + (x)) * 2)
-#define MAP_PALETTE(n) ((n) << 12)
+
 enum { CURSOR_PALETTE = 12, DIMMED_PALETTE = 14, TEXT_PALETTE = 15 };
 
 /* The texts, in tiles of 0x20 bytes. A page of the question has 18 rows, and the next page starts
@@ -91,12 +57,6 @@ enum { CURSOR_PALETTE = 12, DIMMED_PALETTE = 14, TEXT_PALETTE = 15 };
 #define ANSWER_ROWS 4
 #define ANSWER_SIZE (ANSWER_COLUMNS * ANSWER_ROWS * 0x20)
 #define ANSWER_SPACING 40                   /* pixels from one answer to the next */
-
-#define FX(n) ((n) << 12)
-#define ONE_FRAME FX(1)
-#define FRAMES(n) FX(n)
-
-enum { KEY_A = 0x1, KEY_UP = 0x40, KEY_DOWN = 0x80, KEY_Y = 0x800 };
 
 #define ROUNDS 10
 #define NO_ANSWER 0xffff            /* the time ran out */
@@ -146,9 +106,6 @@ enum {
 /* The two sprite sets: /Quiz/quiz and /Quiz/quiz_ue. */
 enum { SPRITES_LOWER, SPRITES_UPPER };
 
-/* Where the sprite library puts a picture or palette. */
-enum { VRAM_2D_MAIN = 1, VRAM_2D_SUB = 2 };
-
 /* The cells of the lower sprite set. */
 enum {
     CELL_PAGE_BUTTON,
@@ -170,8 +127,6 @@ enum { TITLE_STUDY_KING = 16, TITLE_ELITE_DUELIST = 17 };
 /* Sound effects: 49 + the number of the archive of that name in sound_data.sdat. */
 enum {
     SOUND_CARD_OPEN = 0x35,
-    SOUND_CURSOR = 0x38,
-    SOUND_DECIDE = 0x3a,
     SOUND_QUESTION1 = 0x94,
     SOUND_QUESTION2 = 0x95,
     SOUND_HURRY = 0x96,
@@ -187,48 +142,12 @@ enum { SPIRIT_MORE_TIME = 2, SPIRIT_EASIER = 8 };
 
 #include "game/sprite_manager.h"
 
-typedef struct {
-    SpriteManager manager;
-    Sprite sprites[128];
-} Screen;
-
-/* Plays the frames of an animation. */
-typedef struct {
-    void *frame;
-    int backwards;
-    int active;
-    int time;
-    int speed;
-    int mode;
-    void *sequence;
-    int callback[4];
-} AnimationControl;                 /* 0x2c bytes */
-
-typedef struct {
-    AnimationControl control;
-    void *cell;                     /* 0x2c: the one to draw now */
-    void *cellBank;
-    int unk34[4];
-    short x, y;                     /* 0x44 */
-    int unk48[3];
-} CellAnimation;                    /* 0x54 bytes */
-
-typedef struct AnimationBank AnimationBank;
-typedef struct G2dCellBank CellBank;
-
-typedef struct {
-    const void *functions;
-    int heap;
-    int alignment;
-    int unk0c;
-} Allocator;
-
 #include "game/fs_file.h"
 
 typedef struct {
     int phase;
     CardFiles gameText;               /* 0x004: game texts and language */
-    Screen screens[2];              /* 0x040: lower, upper */
+    SpriteList screens[2];              /* 0x040: lower, upper */
     int phaseLength, phaseTimer;    /* 0x878 */
     int timeLimit, timeLeft;        /* 0x880: to answer */
     int moveLength, moveTimer;      /* 0x888: of the cursor on its way to another answer */
@@ -259,25 +178,12 @@ typedef struct {
     unsigned timeIsShort : 1;
 } Quiz;                             /* 0xa54 bytes: Ov020_InitQuiz clears it in one call */
 
-typedef struct {
-    int offset, size;
-} TextPlace;
-
 #include "game/background_load.h"
 
-enum { LAYER_BG0 = 0, LAYER_BG2 = 2, LAYER_BG3 = 3, LAYER_DB_BG3 = 8 };
 #define LAYER_MASK 0xf
 #define EXTENDED_PALETTE 0x10
-#define EXTENDED_SLOT(n) ((n) << 14)
 
-/* The state of the text functions; width and height are in tiles. */
-typedef struct {
-    u32 width, height;
-    char pad08[0x14];
-    u32 unk1c_0 : 8, : 24;
-    u32 : 23, unk20_23 : 1, : 8;
-    u32 : 8, unk24_8 : 4, unk24_12 : 4, : 1, unk24_17 : 4, : 11;
-} TextState;
+#define EXTENDED_SLOT(n) ((n) << 14)
 
 #define ACTIVE_SPIRIT(save) (((save).looks & 0x1f00000) >> 20)
 
@@ -292,15 +198,6 @@ struct {
     u8 padding[4];
 } gOv020_Quiz = {0};
 
-extern char gOv020_PathQuizNcgr[];
-extern char gOv020_PathQuizNclr[];
-extern char gOv020_PathQuizNanr[];
-extern char gOv020_PathQuizNcer[];
-extern char gOv020_PathQuizUeNcgr[];
-extern char gOv020_PathQuizUeNclr[];
-extern char gOv020_PathQuizUeNanr[];
-extern char gOv020_PathQuizUeNcer[];
-
 /* Lower screen, then upper screen. */
 SpritePaths gOv020_SpriteFiles[2] = {
     { gOv020_PathQuizNcgr, gOv020_PathQuizNclr,
@@ -309,20 +206,7 @@ SpritePaths gOv020_SpriteFiles[2] = {
       gOv020_PathQuizUeNanr, gOv020_PathQuizUeNcer },
 };
 
-extern const u16 gOv020_WrongAnswerTexts[4];
-extern const int gOv020_AnimationCounts[2];
-extern char gOv020_ResultNumberFormat[];  /* "(%d)" in wide brackets */
-
-extern struct {
-    char pad00[0x52];
-    u16 held, pressed;
-} gKeys;                                /* the keys */
-extern struct {
-    char pad00[0x3c];
-    int result;                                 /* of the quiz: how many answers were right */
-} gSharedState;
 #include "game/memory.h"
-extern TextState gTextState;
 
 /* Memory and files. */
 extern void Memory_Free(void *block);
@@ -336,7 +220,7 @@ extern void Text_LoadHalfWidthFonts(int mask);           /* loads fonts, one bit
 extern void Palette_MakeGradient(u16 *palette, u16 to, u16 from);  /* 16 steps between two colours */
 extern void Text_SetColours(u32 colour, u32 shadow);
 extern void Text_InitArea(TextState *text, int width, int height);  /* starts an area of tiles */
-extern void Text_SetLanguage(int language);        /* 0 for Japanese letters */
+extern void Text_SetWidthModeForLanguage(int language);        /* 0 for Japanese letters */
 extern void Text_GetEndPoint(TextState *text, int *x, int *y);         /* where the text ended */
 extern int Text_IsFinished(TextState *text);      /* did all of it fit? */
 extern int Text_GetWidth(const char *string, int size);                   /* the width in pixels */
@@ -363,21 +247,6 @@ extern void *SpriteFile_LoadPicture(void **picture, char *path);
 extern void *SpriteFile_LoadPalette(void **colours, char *path);
 extern void *SpriteFile_LoadAnimations(AnimationBank **bank, char *path);
 extern void *SpriteFile_LoadCells(CellBank **bank, char *path);
-extern void *NNS_G2dGetAnimSequenceByIdx(AnimationBank *bank, u32 index);
-extern void *NNS_G2dGetCellDataByIdx(struct G2dCellBank *bank, unsigned int index);
-extern void NNS_G2dInitAnimCtrl(AnimationControl *self);       /* initialises */
-extern void NNS_G2dInitCellAnimation(CellAnimation *animation, const void *sequence,
-        CellBank *cellBank);
-extern void NNS_G2dSetCellAnimationSpeed(CellAnimation *animation, int value);
-extern void NNS_G2dTickCellAnimation(CellAnimation *animation, int step);
-extern void NNS_G2dInitOamManagerModule(void);                            /* empties both lists of sprites */
-extern int G2d_ReserveSpriteSlots(SpriteManager *manager, u16 first, u16 count, int screen); /* sets up */
-/* A u16 result removes the narrowing instruction in Ov020_AddCellSprites. */
-extern int NNS_G2dGetOamManagerOamCapacity(OamManager *manager);
-extern int NNS_G2dEntryOamManagerOam(OamManager *manager, const Sprite *entries, int count);
-extern void NNS_G2dApplyOamManagerToHW(OamManager *manager);          /* sends the last frame */
-extern void NNS_G2dResetOamManagerBuffer(OamManager *manager);          /* starts a new frame */
-
 /* Screens and video memory */
 extern void Screen_Reset(void);                /* resets the video memory and the scrolling */
 extern void SpriteList_Create(int engines);
@@ -586,7 +455,7 @@ void Ov020_LoadAnswerBg3(int answers) {
 void Ov020_DrawTitle(void) {
     char title[0x40];
     Quiz *q = &gOv020_Quiz.screen;
-    char *tiles = Vram_GetBankBaseCD();
+    char *tiles = Vram_GetSubBg0TileBase();
     int width;
 
     Fill32(0, title, 0x40);
@@ -596,8 +465,8 @@ void Ov020_DrawTitle(void) {
         STD_CopyString(title, GameText_Get(TEXT_RESULT));
     }
     Text_InitArea(&gTextState, TITLE_COLUMNS, TITLE_ROWS);
-    Text_SetLanguage(gSave.language);
-    gTextState.unk20_23 = 0;
+    Text_SetWidthModeForLanguage(gSave.language);
+    gTextState.oneLine = 0;
     width = Text_GetWidth(title, 14);
     Text_SetColours(15, 1);
     Text_DrawWithOutline(&gTextState, title, tiles + TITLE_TILE * 0x20,
@@ -615,7 +484,7 @@ void Ov020_HideTitle(void) {
 }
 
 void Ov020_ClearTitle(void) {
-    Fill32(0, Vram_GetBankBaseCD() + TITLE_TILE * 0x20, TITLE_COLUMNS * TITLE_ROWS * 0x20);
+    Fill32(0, Vram_GetSubBg0TileBase() + TITLE_TILE * 0x20, TITLE_COLUMNS * TITLE_ROWS * 0x20);
 }
 
 void Ov020_ShowTitle(void) {
@@ -645,7 +514,7 @@ void Ov020_DrawQuestion(int question) {
     char *tiles;
     int endX, endY;
 
-    tiles = Vram_GetBankBaseCD();
+    tiles = Vram_GetSubBg0TileBase();
     size = (Ov020_ReadQuizText(question, PART_QUESTION, 0) + 4) & ~3;
     Fill32(0, rawText = Memory_AllocForGroup(size, 4, 0), size);
     Ov020_ReadQuizText(question, PART_QUESTION, rawText);
@@ -656,10 +525,10 @@ void Ov020_DrawQuestion(int question) {
 
     /* Measure how many rows of tiles it takes. */
     Text_InitArea(&gTextState, QUESTION_COLUMNS, 0x100);
-    Text_SetLanguage(gSave.language);
-    gTextState.unk20_23 = 0;
-    gTextState.unk24_8 = 1;
-    gTextState.unk24_12 = 1;
+    Text_SetWidthModeForLanguage(gSave.language);
+    gTextState.oneLine = 0;
+    gTextState.marginRight = 1;
+    gTextState.marginBottom = 1;
     Text_Measure(&gTextState, text, 1, 1, 14);
     Text_GetEndPoint(&gTextState, &endX, &endY);
     if (endX > 1) {
@@ -668,10 +537,10 @@ void Ov020_DrawQuestion(int question) {
     q->questionRows = (endY + 7) >> 3;
 
     Text_InitArea(&gTextState, QUESTION_COLUMNS, q->questionRows);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     Text_SetColours(15, 1);
-    gTextState.unk24_8 = 0;
-    gTextState.unk24_12 = 0;
+    gTextState.marginRight = 0;
+    gTextState.marginBottom = 0;
     Text_DrawWithDropShadow(&gTextState, text, tiles + QUESTION_TILE * 0x20, 1, 1, 14);
     Memory_FreeBlock(text);
     Memory_FreeBlock(rawText);
@@ -688,7 +557,7 @@ void Ov020_HideQuestion(void) {
 }
 
 void Ov020_ClearQuestion(void) {
-    char *tiles = Vram_GetBankBaseCD();
+    char *tiles = Vram_GetSubBg0TileBase();
 
     MIi_CpuClear16(0, tiles + QUESTION_TILE * 0x20,
         gOv020_Quiz.screen.questionRows * (QUESTION_COLUMNS * 0x20));
@@ -748,15 +617,15 @@ void Ov020_DrawAnswer(int place, int question, int answer) {
     Fill32(0, text, size);
     Ov020_ExpandNameCodes(text, (signed char *)rawText);
 
-    Text_SetLanguage(gSave.language);
-    gTextState.unk20_23 = 0;
+    Text_SetWidthModeForLanguage(gSave.language);
+    gTextState.oneLine = 0;
     if (Text_GetWidth(text, 14) + 2 <= ANSWER_COLUMNS * 8) {
         y = 9;
     } else {
         y = 1;
     }
     Text_InitArea(&gTextState, ANSWER_COLUMNS, ANSWER_ROWS);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     Text_SetColours(15, 1);
     textSize = 14;
     Text_Measure(&gTextState, text, 2, y, textSize);
@@ -823,12 +692,12 @@ void Ov020_ShowAnswerDimmed(int count, int place) {
 /* Draws the number of a round, from 0, on the page with the results: two columns of five. With -1
  * it prepares that page. */
 void Ov020_DrawResultNumber(int round) {
-    char *tiles = Vram_GetBankBaseCD();
+    char *tiles = Vram_GetSubBg0TileBase();
     char text[12];
 
     gOv020_Quiz.screen.questionRows = PAGE_ROWS;
     Text_InitArea(&gTextState, QUESTION_COLUMNS, PAGE_ROWS);
-    Text_SetLanguage(0);
+    Text_SetWidthModeForLanguage(0);
     Text_SetColours(15, 1);
     if (round < 0) {
         NNS_G2dInitImageProxy(gOv020_ImageProxy);
@@ -1261,7 +1130,7 @@ int Ov020_FadeInQuiz(void) {
     int i;
     Quiz *q = &gOv020_Quiz.screen;
     int done = 0;
-    Screen *screen = gOv020_Quiz.screen.screens;
+    SpriteList *screen = gOv020_Quiz.screen.screens;
     Sprite *out[2];
     int counts[2] = {0, 0};
     int brightness;
@@ -1333,7 +1202,7 @@ int Ov020_RunQuizRounds(void) {
     Sprite *out[2];
     int counts[2] = {0, 0};
     int i;
-    Screen *screen = gOv020_Quiz.screen.screens;
+    SpriteList *screen = gOv020_Quiz.screen.screens;
 
     for (i = 0; i < 2; i++) {
         NNS_G2dApplyOamManagerToHW(&screen->manager.oam);
@@ -1762,7 +1631,7 @@ int Ov020_FadeOutQuiz(void) {
     Sprite *out[2];
     int counts[2] = {0, 0};
     int i;
-    Screen *screen = gOv020_Quiz.screen.screens;
+    SpriteList *screen = gOv020_Quiz.screen.screens;
     int brightness;
 
     for (i = 0; i < 2; i++) {
@@ -1811,7 +1680,7 @@ int Ov020_FinishQuiz(void) {
         animationFile++;
     }
 
-    gSharedState.result = 0;
+    gSharedState.result = 0; /* Number of correct answers. */
     for (i = 0; i < ROUNDS; i++) {
         /* chosen can be NO_ANSWER here, which reads far beyond the table. */
         if (q->answers[i][q->chosen[i]] <= LAST_RIGHT_ANSWER) {

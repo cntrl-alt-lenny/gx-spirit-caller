@@ -1,3 +1,3 @@
 #include "game/texture_vram.h"
 
-int NNS_GfdFreeFrmPlttVram(void) { return 0; }
+int NNS_GfdFreeFrmPlttVram(u32 key) { return 0; }

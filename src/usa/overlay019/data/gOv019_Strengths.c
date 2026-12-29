@@ -1,12 +1,5 @@
+#include "../../game/ov019_strings.h"
 #include "../../game/ov019_core.h"
-
-extern char gOv019_NoStars[];
-extern char gOv019_OneStar[];
-extern char gOv019_TwoStars[];
-extern char gOv019_ThreeStars[];
-extern char gOv019_FourStars[];
-extern char gOv019_FiveStars[];
-
 
 const Strengths gOv019_Strengths = {{
     gOv019_NoStars,

@@ -15,7 +15,7 @@ int Ov002_RecheckThunderNyanNyan(void) {
         for (slot = 0; slot <= LAST_MONSTER_SLOT; slot++) {
             if (Ov002_IsCardActiveAt(player, slot, THUNDER_NYAN_NYAN) &&
                     Ov002_HasFaceUpNonLightMonster(player)) {
-                Ov002_DestroySlotByCardId(player, slot, 0, 0);
+                Ov002_DestroySlotBySourceId(player, slot, 0, 0);
                 return 1;
             }
         }

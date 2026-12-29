@@ -1,9 +1,8 @@
+#include "game/ov002_player_fields.h"
 #include "game/ov002_areas.h"
 #include "game/ov002_ai.h"
 #include "game/ov002_field_counts.h"
 #include "game/ov002_prediction.h"
-
-extern char gOv002_Duel_PlayerFlags[];
 
 int Ov002_AiShouldClearBothMonsterRows(Ov002Effect *effect) {
     unsigned int side = effect->player;

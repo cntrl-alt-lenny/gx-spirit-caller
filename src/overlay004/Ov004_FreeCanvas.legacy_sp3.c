@@ -1,7 +1,8 @@
 #include "ov004_wifi.h"
 #include <nitro/g2.h>
 
-/* Clears the text on a display and frees its canvas. */
+/* Stop the upload task, clear main BG0 tiles using the chosen size and free the character
+ * buffer. */
 void Ov004_FreeCanvas(UiCanvas *canvas) {
     Ov004_RemoveTaskNow(UI_TASKS_VBLANK, canvas->task);
     if (canvas == &gOv004_Text->canvases[0]) {

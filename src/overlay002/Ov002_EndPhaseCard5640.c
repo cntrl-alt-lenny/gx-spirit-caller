@@ -8,7 +8,7 @@ int Ov002_EndPhaseCard5640(u32 turnPlayer) {
         u32 i = DUEL.scanIndex;
         u32 side = turnPlayer ^ (i / MONSTER_SLOTS);
         if (SLOT(side, i % MONSTER_SLOTS).card.id == 0x1608) {
-            Ov002_DestroySlotByCardId(side, i % MONSTER_SLOTS, 0, 0);
+            Ov002_DestroySlotBySourceId(side, i % MONSTER_SLOTS, 0, 0);
             DUEL.scanIndex++;
             return 0;
         }

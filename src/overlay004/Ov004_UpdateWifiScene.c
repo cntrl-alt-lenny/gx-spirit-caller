@@ -26,8 +26,8 @@ int Ov004_UpdateWifiScene(void) {
     }
     Ov004_ReadWifiPacket();
     Ov004_UpdateDialog(&gOv004_Dialog);
-    Ov004_DrawDialog(&gOv004_Dialog);
-    Ov004_DrawUpperScreen();
+    Ov004_DrawDialogButtons(&gOv004_Dialog);
+    Ov004_DrawSignalAndLinkAnimations();
     Ov004_DrawPlayerPanels();
     scene->frame++;
     SpriteList_Send(ENGINE_MAIN);

@@ -1,5 +1,5 @@
-extern unsigned char *gMbCommWork;
+#include "game/download_play.h"
 
 int Mb_HasStarted(void) {
-    return gMbCommWork[0x50d] == 1;
+    return gMbCommWork->isStarted == 1;
 }

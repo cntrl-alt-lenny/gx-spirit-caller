@@ -1,3 +1,5 @@
+#include "game/cps_random.h"
+#include "game/cps_data.h"
 #include "game/network_packets.h"
 #include "game/secure_session.h"
 #include <nitro/cps_hash.h>
@@ -5,10 +7,6 @@
 
 #include "game/cps.h"
 #include "game/cps_threads.h"
-
-extern unsigned long long gCpsRandom[];
-extern unsigned char gCpsSslRandomSeed[];
-extern unsigned char gCpsSslRandomSeed_LastByte[];
 
 void set_random(unsigned char *dst, int len) {
     CpsSha1 ctx;
@@ -21,8 +19,8 @@ void set_random(unsigned char *dst, int len) {
     unsigned char *p;
 
     if (gCpsSslRandomSeeded[0] == 0) {
-        gCpsRandom[0] = gCpsRandom[1] * gCpsRandom[0] + gCpsRandom[2];
-        value = gCpsRandom[0] >> 32;
+        gCpsRandom.state = gCpsRandom.multiplier * gCpsRandom.state + gCpsRandom.increment;
+        value = gCpsRandom.state >> 32;
         CPS_SslAddRandomSeed(&value, 4);
     }
     for (i = 0, pos = 20; i < len;) {

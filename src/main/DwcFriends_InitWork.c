@@ -26,6 +26,6 @@ void DwcFriends_InitWork(DwcFriendsWork *work, GpConnection **gp, unsigned short
     gDwcFriends->buddyArg = 0;
     gDwcFriends->unk4c = 0;
     gDwcFriends->unk50 = 0;
-    gDwcFriends->unk54 = 0;
-    gDwcFriends->unk58 = 0;
+    gDwcFriends->firstFriendCallback = 0;
+    gDwcFriends->secondFriendCallback = 0;
 }

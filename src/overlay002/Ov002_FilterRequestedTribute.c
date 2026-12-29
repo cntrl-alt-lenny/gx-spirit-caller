@@ -1,10 +1,9 @@
+#include "game/ov002_request_values.h"
 #include "game/ov002_turn.h"
 #include "game/ov002_battle.h"
 #include "game/ov002_slot_stats.h"
 #include "game/ov002_summon_materials.h"
 #include "game/ov002_summon_rules.h"
-
-extern u16 gOv002_RequestReplyValues[];
 
 int Ov002_FilterRequestedTribute(int player, int area, int index) {
     int slot = area + index;

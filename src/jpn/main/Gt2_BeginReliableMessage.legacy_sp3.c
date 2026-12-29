@@ -1,6 +1,5 @@
+#include "../game/gt2_data.h"
 #include "../game/datagrams.h"
-
-extern int gGt2MessageMagic;   /* its first 2 bytes start the messages with a header */
 
 /* Writes the header of a reliable message to the send buffer. `size` is that of the whole message;
  * the caller appends the rest and calls Gt2_SendLastQueuedMessage. If there is no room for it the
@@ -21,7 +20,7 @@ int Gt2_BeginReliableMessage(Gt2Connection *connection, int type, int size, int 
         *isClosed = 1;
         return 1;
     }
-    Gt2_AppendBytes(&connection->sendBuffer, &gGt2MessageMagic, 2);
+    Gt2_AppendBytes(&connection->sendBuffer, gGt2MessageMagic, 2);
     Gt2_AppendByte(&connection->sendBuffer, (unsigned char)type);
     Gt2_AppendBigEndian16(&connection->sendBuffer, connection->sendSequence++);
     Gt2_AppendBigEndian16(&connection->sendBuffer, connection->receiveSequence);

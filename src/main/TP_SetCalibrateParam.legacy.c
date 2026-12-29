@@ -1,15 +1,5 @@
-#include "game/touch_calibration.h"
+#include "game/touch_driver.h"
 #include <nitro/os_irq.h>
-
-#include "game/touch_panel.h"
-
-typedef struct {
-    char pad[0x18];
-    TpCalibration calibration;
-    unsigned short calibrated;
-} State;
-
-extern State gTpWork;
 
 void TP_SetCalibrateParam(TouchCalibration *p) {
     int irq;

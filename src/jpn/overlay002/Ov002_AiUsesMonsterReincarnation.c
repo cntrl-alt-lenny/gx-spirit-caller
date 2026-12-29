@@ -16,7 +16,7 @@ int Ov002_AiUsesMonsterReincarnation(Ov002Effect *effect) {
     player = effect->player;
     if (Ov002_AiHasCardInHandOrField(player, CYBER_DRAGON) == 0) {
         player = effect->player;
-        if (Ov002_CountInGrave(player, CYBER_DRAGON) != 0) {
+        if (Ov002_CountInGraveByExactId(player, CYBER_DRAGON) != 0) {
             return 1;
         }
     }

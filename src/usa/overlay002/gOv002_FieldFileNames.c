@@ -1,44 +1,6 @@
+#include "../game/ov002_strings.h"
 #include "../game/ov002_tables.h"
 /* gOv002_FieldFileNames (196 bytes = 49 pointers). */
-
-extern char gOv002_FieldFileName00[];
-extern char gOv002_FieldFileName_03E[];
-extern char gOv002_FieldFileName02[];
-extern char gOv002_FieldFileName3[];
-extern char gOv002_FieldFileName_01E[];
-extern char gOv002_FieldFileName5[];
-extern char gOv002_FieldFileName06[];
-extern char gOv002_FieldFileName7[];
-extern char gOv002_FieldFileName8[];
-extern char gOv002_FieldFileName9[];
-extern char gOv002_FieldFileName10[];
-extern char gOv002_FieldFileName11[];
-extern char gOv002_FieldFileName_05N[];
-extern char gOv002_FieldFileName19[];
-extern char gOv002_FieldFileName20[];
-extern char gOv002_FieldFileName_12N[];
-extern char gOv002_FieldFileName22[];
-extern char gOv002_FieldFileName23[];
-extern char gOv002_FieldFileName_13N[];
-extern char gOv002_FieldFileName_14D[];
-extern char gOv002_FieldFileName26[];
-extern char gOv002_FieldFileName27[];
-extern char gOv002_FieldFileName_10D[];
-extern char gOv002_FieldFileName32[];
-extern char gOv002_FieldFileName33[];
-extern char gOv002_FieldFileName34[];
-extern char gOv002_FieldFileName35[];
-extern char gOv002_FieldFileName36[];
-extern char gOv002_FieldFileName37[];
-extern char gOv002_FieldFileName40[];
-extern char gOv002_FieldFileName41[];
-extern char gOv002_FieldFileName42[];
-extern char gOv002_FieldFileName43[];
-extern char gOv002_FieldFileName44[];
-extern char gOv002_FieldFileName45[];
-extern char gOv002_FieldFileName46[];
-extern char gOv002_FieldFileName47[];
-extern char gOv002_FieldFileName48[];
 
 char *gOv002_FieldFileNames[49] = {
     gOv002_FieldFileName00,

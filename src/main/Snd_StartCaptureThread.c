@@ -1,3 +1,4 @@
+#include "game/sound_player_data.h"
 #include "game/sound_capture.h"
 #include "game/sound_resources.h"
 #include "game/message_queues.h"
@@ -5,8 +6,6 @@
 
 #include <nitro/os_sync.h>
 
-extern int gSndCaptureMessageIndex;
-extern void *gSndCaptureMessageSlots[8];
 #include "game/sound_archive.h"
 
 void Snd_StartCaptureThread(int prio)

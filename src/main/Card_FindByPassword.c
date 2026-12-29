@@ -1,8 +1,7 @@
+#include "game/card_file_data.h"
 #include "game/card_properties.h"
 #include "game/scene2d.h"
 #include "game/card_tables.h"
-
-extern char gCardPasswordPath[];
 
 int Card_FindByPassword(int password) {
     int card = -1;

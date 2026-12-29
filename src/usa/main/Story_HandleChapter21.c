@@ -25,7 +25,7 @@ void Story_HandleChapter21(StoryRequest *event) {
         }
         event->chapterScript = CHAPTER_SCRIPT(21, 1, 0);
         system->staysUp = 1;
-        SysWork_OpenPlace(ACADEMY_OFFICIAL_FIELD);
+        Academy_OpenPlace(ACADEMY_OFFICIAL_FIELD);
         break;
     case 2:
         switch (system->partStep) {

@@ -1,6 +1,5 @@
+#include "../game/gs_service_data.h"
 #include "../game/server_browser.h"
-
-extern HashTable *gGsServer_StringTable;
 
 /* The table of all shared texts, made at the first call. The list is not used. */
 HashTable *GsServer_GetStringTable(GsServerList *list) {

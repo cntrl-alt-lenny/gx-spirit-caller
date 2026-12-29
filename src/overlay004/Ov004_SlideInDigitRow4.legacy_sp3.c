@@ -1,6 +1,5 @@
+#include "game/ov004_setup_geometry.h"
 #include "ov004_wifi.h"
-
-extern const UiPoint gOv004_NumberPadKeyCorners[];
 
 void Ov004_SlideInDigitRow4(struct UiTask *task, void *arg) {
     int x;

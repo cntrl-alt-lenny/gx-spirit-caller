@@ -264,7 +264,7 @@ typedef struct {
     union {
         int textWidths[10];         /* 0x3ca4 */
         struct {
-            int unk3ca4[9];
+            int searchTextWidths[9];
             int hasForbiddenCard;   /* 0x3cc8: SEARCH_LIMIT cannot be changed */
         };
     };
@@ -408,12 +408,9 @@ extern int Link_IsHost(void);                 /* is this console the first one? 
 /* Link_Receive  receives */
 
 /* What the duel has to know about both players: the first index is the player's place there. */
-extern s8 gSharedState_NameLanguages[PLAYERS];               /* the language of the next */
-extern char gSharedState_PlayerNames[PLAYERS][26];       /* names */
+#include "duel_players.h"
 extern char gSharedState_Player1Name[26];                  /* gSharedState_PlayerNames[1] */
-extern int gDuelPlayerControls[PLAYERS];              /* 0 here, 2 on the other console */
 #include "deck_cards.h"
-extern DeckCards gDuelDecks[PLAYERS];
 struct NamedDeck;
 /* The deck in a link packet starts two bytes in, without word alignment. */
 extern void Duel_SetDeck(int player, const void *source);   /* a deck for the duel */
@@ -423,7 +420,7 @@ extern int Recipe_Load(int group, int index, struct NamedDeck *recipe);
 typedef struct DwcUserData WifiUserRecord;
 /* Where scenes leave results for others, at the end of gSharedState. */
 extern struct { char pad00[0x60]; u16 newCard; } data_02104dac;
-extern struct { char pad00[0x68]; u16 wifiExperience, experience, points; } data_02104eac;
+#include "duel_rewards.h"
 
 /* Save_Write  saves the game */
 extern int Save_HasError(void);                 /* not 0: that did not work */
@@ -492,7 +489,7 @@ extern void Ov004_DrawSprite(SpriteSheet *sheet, int engine, int x, int y, int p
 extern void *Ov004_DrawAnimation(SpriteSheet *sheet, int engine, int x, int y, int priority,
     int index);
 extern void Ov004_OpenUpperScreen(void);
-extern void Ov004_DrawUpperScreen(void);
+extern void Ov004_DrawSignalAndLinkAnimations(void);
 extern int Ov004_CloseUpperScreen(void);
 
 /* The two panels on the upper screen, with name, level and picture. */
@@ -561,7 +558,7 @@ extern int Ov004_OpenDialog(Dialog *dialog, const char *text, int flags);
 extern void Ov004_CloseDialog(Dialog *dialog);
 extern int Ov004_HideDialog(Dialog *dialog);
 extern int Ov004_UpdateDialog(Dialog *dialog);
-extern int Ov004_DrawDialog(Dialog *dialog);
+extern int Ov004_DrawDialogButtons(Dialog *dialog);
 
 /* The list of consoles. */
 extern void Ov004_OpenConsoles(void);
@@ -638,7 +635,7 @@ extern void Ov004_FinishOldGameTrade(int isDone);
 extern void Ov004_OpenCardView(void);
 extern void Ov004_ShowCard(int card);
 extern void Ov004_ReadNextPage(void);
-extern void Ov004_DrawCardPicture(int width);
+extern void Ov004_DrawCardTextAndPicture(int width);
 extern void Ov004_FreeCardModel(void **files);
 
 /* A card that somebody gave away. */
@@ -704,5 +701,12 @@ extern void Ov004_DecideFriendMenu(void);
 extern void Ov004_TakeBackFriendMenu(void);
 extern int Ov004_DoFriendChoicesFit(void);
 extern void Ov004_DrawFriendMenu(void);
+
+extern const CursorFlips gOv004_FriendsCursorFlips;
+extern const CursorFlips gOv004_TradeCursorFlips;
+extern char gOv004_FontMemory[FONT_MEMORY_SIZE];
+extern SceneStep gOv004_WifiSceneSteps[4];
+/* the steps of the scene, and 0 */
+extern SceneStep gOv004_WirelessSceneSteps[5];
 
 #endif /* GAME_OV004_CORE_H_ */

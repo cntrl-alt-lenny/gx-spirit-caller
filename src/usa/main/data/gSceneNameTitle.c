@@ -1,0 +1,8 @@
+/* Scene names in Shift-JIS. */
+/* Equal-sized strings are emitted out of declaration order. */
+char gSceneNameWifiSettings[12] = "\x57\x69\x2d\x46\x69\x90\xdd\x92\xe8";
+char gSceneNameRoom[12] = "\x82\x71\x82\x6e\x82\x6e\x82\x6c";
+char gSceneNameQuiz[12] = "\x90\x69\x8b\x89\x8e\x8e\x8c\xb1";
+char gSceneNameDuel[12] = "\x83\x66\x83\x85\x83\x47\x83\x8b";
+char gSceneNameTitle[12] = "\x83\x5e\x83\x43\x83\x67\x83\x8b";
+char gSceneNameWifi[12] = "\x57\x69\x2d\x46\x69\x90\xda\x91\xb1";

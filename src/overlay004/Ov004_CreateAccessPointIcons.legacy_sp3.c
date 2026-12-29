@@ -1,8 +1,7 @@
+#include "game/ov004_values.h"
 #include "ov004_wifi.h"
 
 #define OAM_CHAR_MASK 0x3ff
-
-extern const u8 gOv004_SignalLevelCells[SIGNAL_LEVELS];     /* cells of the signal bars */
 
 /* Makes the padlock and the signal bars of each row, and notes the first
  * character of each of their pictures. */

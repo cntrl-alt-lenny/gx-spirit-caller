@@ -19,7 +19,7 @@ extern int Duelist_GetCardGiftChance(int duelist);
 extern int Duelist_GetClosetItemChance(int duelist);
 extern int Duelist_GetDeckChapterTier(int chapter);
 extern int Duelist_GetDuelCount(int duelist);
-extern unsigned int Duelist_GetMissingItems(int duelist);
+extern unsigned int Duelist_GetUngivenClosetItemMask(int duelist);
 extern char *Duelist_GetNameVariant(int duelist, int shortName);
 extern int Duelist_GetPlaceRevealChance(int duelist);
 extern int Duelist_GetRecipeRewardChance(int duelist);

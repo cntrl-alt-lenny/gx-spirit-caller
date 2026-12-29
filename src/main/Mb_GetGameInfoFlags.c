@@ -1,7 +1,11 @@
-extern unsigned short *gMbCommWork;
+#include "game/download_play.h"
+
 unsigned char Mb_GetGameInfoFlags(void) {
- int a,b,c,d;
- a=gMbCommWork[9]?2:0; b=gMbCommWork[7]?1:0;
- c=gMbCommWork[10]?4:0; d=gMbCommWork[11]?8:0;
- return d|(c|(b|a));
+    WmParentParameter *p = &gMbCommWork->parameter;
+    int a = p->unk12 ? 2 : 0;
+    int b = p->openToChildren ? 1 : 0;
+    int c = p->sharesKeys ? 4 : 0;
+    int d = p->unk16 ? 8 : 0;
+
+    return d | (c | (b | a));
 }

@@ -81,7 +81,7 @@ int Ov002_ResolveDestinyBoard(Ov002Effect *effect) {
         return 0;
     case 0x7c:
         Ov002_QueueSetSlotCounter(player, slot, placed + 1);
-        Ov002_PlaceDeckCardById(player, (u16)messageId, freeSlot);
+        Ov002_PlaceDeckCardByName(player, (u16)messageId, freeSlot);
         Ov002_QueueCommand((u16)((player ? DUEL_CMD_PLAYER_BIT : 0) |
                 DUEL_CMD_SHOW_DESTINY_BOARD_LETTER), (u16)(placed + 1), (u16)freeSlot, 0);
         if (placed != 3) {

@@ -1,18 +1,14 @@
 #include "game/ov008_core.h"
 
-typedef struct {
-    u16 colours[4];
-} CursorColours;
-
 /* What all pages share. "Back" is missing from STEP_PAY until the page is opened again (STEP_LIST_AGAIN).
  * "Buy", "All" and "None", the price of the chosen pack and that of everything ordered are missing from
  * STEP_PAY to the step before STEP_LEAVE. The player's points always show. The shopping cart moves once
  * after an order. */
 void Ov008_DrawFrame(void) {
-    CursorColours colours = *(const CursorColours *)gOv008_CursorColours;
+    Ov008CursorColours cursor = gOv008_CursorColours;
     Pack *pack;
 
-    Ov008_PulseColours(DB_OBJ_PALETTE(0) + 7, colours.colours, 4, 0x600100);
+    Ov008_PulseColours(DB_OBJ_PALETTE(0) + 7, cursor.colours, 4, 0x600100);
     if (gOv008_Shop.step < STEP_PAY || gOv008_Shop.step >= STEP_LIST_AGAIN) {
         DRAW_CELL(227, 164, IS_BUTTON_DOWN(BUTTON_BACK) ? CELL_BACK + 1 : CELL_BACK);
     }

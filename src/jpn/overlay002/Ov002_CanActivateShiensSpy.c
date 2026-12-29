@@ -3,7 +3,8 @@
 
 /* Ov002_CanActivateShiensSpy: helper(self, 1-bit0); bool tail.
  *
- * Variant V4, size 0x28.
+ * Variant V4, size 0x28. Bool-from-helper
+ * recipe + arg variant.
  */
 
 int Ov002_CanActivateShiensSpy(Ov002Effect *self) {

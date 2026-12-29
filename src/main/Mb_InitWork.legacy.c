@@ -1,3 +1,4 @@
+#include "game/download_state.h"
 #include "game/download_play.h"
 #include <nitro/mi.h>
 #include <nitro/os_irq.h>
@@ -6,9 +7,6 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 
 #define NEW_GROUP_ID 0x10000
-
-extern u16 *gMbInitListCursor;      /* a list that ends with 0 */
-extern int gMbStartParentOption;       /* second argument of WMi_StartParentEx */
 
 /* NEW_GROUP_ID requests a fresh temporary group. Return 2 if already initialised. */
 int Mb_InitWork(void *memory, MbPlayer *owner, u32 gameGroup, u32 groupId, u32 dma) {
@@ -36,11 +34,11 @@ int Mb_InitWork(void *memory, MbPlayer *owner, u32 gameGroup, u32 groupId, u32 d
     gMbWork = work;
     Fill32(0, link, sizeof(MbLink));
     MIi_CpuClear16(0, work, (int)&((MbWork *)0)->children);
-    dest = link->unk530;
+    dest = link->ownerNameAndList;
     for (i = 0; i < owner->nameLength; i++) {
         *dest++ = owner->name[i];
     }
-    dest = &link->unk530[4]; /* a longer name is overwritten from here on if the list has numbers */
+    dest = &link->ownerNameAndList[4];
     i = 0;
     do {
         if (*gMbInitListCursor == 0) {
@@ -57,7 +55,7 @@ int Mb_InitWork(void *memory, MbPlayer *owner, u32 gameGroup, u32 groupId, u32 d
     link->childPacketSize = 8;
     link->sendBufferSize = 0;
     link->receiveBufferSize = 0;
-    link->unk52c = 1;
+    link->useZeroFrequency = 1;
     link->receiveBuffer = work->receiveBuffer;
     link->parameter.openToChildren = 0;
     link->parameter.unk12 = 0;

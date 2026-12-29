@@ -64,4 +64,11 @@ extern int StartSeq(SndHandle *handle, int playerGroup, int bankNo, int priority
 extern int StartSeqArc(SndHandle *handle, int playerGroup, int bankNo, int priority,
     SndSeqArcSeqInfo *info, SndSeqFile *seqArc, int seqArcNo, int index);
 
+typedef struct SndArcPlayerInfo {
+    unsigned char maxPlayableSequences;
+    unsigned char pad1;
+    unsigned short channelMask;
+    int heapSize;
+} SndArcPlayerInfo;
+
 #endif /* GAME_SEQUENCE_PLAYER_H_ */

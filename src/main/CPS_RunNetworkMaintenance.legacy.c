@@ -1,3 +1,5 @@
+#include "game/cps_data.h"
+#include "game/cps_link.h"
 #include "game/network_packets.h"
 #include "game/secure_session.h"
 #include "game/thread_ops.h"
@@ -9,12 +11,6 @@
 
 #include "game/cps.h"
 
-extern int gCPS_StopMaintenance, gCpsNetworkState, gCpsStartMode;
-extern CpsSocket gCpsMaintenanceSocket;
-extern u8 gCpsMaintenanceReceiveBuffer[];
-extern CpsReassembly gIpFragments[CPS_REASSEMBLY_COUNT];
-extern int (*gCpsLinkIsOnFunc)(void);
-extern void (*gCpsScavengerCallback)(void);
 extern void set_fixed_ip(void);
 extern int dhcp_discover_server(void);
 extern int dhcp_request_server(unsigned int *delay, int mode);

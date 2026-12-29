@@ -1,3 +1,4 @@
+#include "game/ov002_values.h"
 #include "game/ov002_chain.h"
 #include "game/ov002_turn.h"
 #include "game/card_data.h"
@@ -10,7 +11,6 @@
 #include "game/ov002_queue.h"
 #include "game/ov002_summon.h"
 
-extern unsigned int gOv002_ChainReplyLineBreak;
 extern void Ov002_ActivateSelectedFieldCard(Ov002Effect *previous);
 extern void Ov002_ActivateSelectedHandMonster(Ov002Effect *previous);
 
@@ -34,7 +34,7 @@ int Ov002_RunChainReply(Ov002Effect *link, int side) {
         } else {
             if (Ov002_HasChainReply(link, side, 0) == 0) {
                 Ov002_CopyDialogText(prompt, 0xcd);
-                Ov002_AppendDialogText(prompt, (u32)&gOv002_ChainReplyLineBreak);
+                Ov002_AppendDialogText(prompt, (u32)gOv002_ChainReplyLineBreak);
                 Ov002_AppendDialogText(prompt, 0xce);
                 promptMode = 0;
             } else if (Card_IsMonster(link->id)) {

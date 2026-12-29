@@ -1,13 +1,13 @@
+#include "game/ov002_result_digit.h"
+#include "game/ov002_strings.h"
 #include "game/ov002_rewards.h"
 #include "game/scene2d.h"
 #include <nitro/mi.h>
 #include <runtime/stdio.h>
 #include <nitro/g2.h>
 
-typedef struct { char bytes[3]; } Digit;    /* one two-byte character */
-
-extern char gOv002_ResultRateFormat[];
-extern const Digit gOv002_ResultZeroDigits;
+/* Only the first character is copied. An array view changes the loads. */
+extern const Ov002ResultDigit gOv002_ResultZeroDigits;
 
 extern unsigned int Duel_GetBaseResultAmount(int i);
 
@@ -20,7 +20,7 @@ int Ov002_DrawResultRow(Ov002Rewards *rewards, int row, int line) {
     int used = 1;
     int palette;
     char *dst;
-    Digit digit;
+    Ov002ResultDigit digit;
     char rateText[256];
     char amountText[256];
 
@@ -85,7 +85,7 @@ int Ov002_DrawResultRow(Ov002Rewards *rewards, int row, int line) {
         if (line == RESULT_PLAYER_EXP || line == RESULT_SPIRIT_EXP || line == RESULT_POINTS ||
                 value > 0) {
             int x;
-            Text_SetLanguage(0);
+            Text_SetWidthModeForLanguage(0);
             x = 194;
             do {
                 digit = gOv002_ResultZeroDigits;
@@ -94,7 +94,7 @@ int Ov002_DrawResultRow(Ov002Rewards *rewards, int row, int line) {
                 value /= 10;
                 x -= 10;
             } while (value != 0);
-            Text_SetLanguage(gSave.language);
+            Text_SetWidthModeForLanguage(gSave.language);
         }
         Text_WriteMap(&gTextState, (unsigned short *)((char *)G2S_GetBG2ScrPtr() + row * 128),
                 row * 52 + 2, palette);

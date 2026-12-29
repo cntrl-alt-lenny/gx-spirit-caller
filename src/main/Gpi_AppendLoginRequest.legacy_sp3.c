@@ -1,27 +1,9 @@
+#include "game/profile_text.h"
+#include "game/profile_login_text.h"
+#include "game/gs_service_data.h"
 #include "game/buddy_profiles.h"
 #include <runtime/stdio.h>
 #include "game/buddy_service.h"
-
-extern char gGpiRequestFinalTag[];    /* \final\ */
-extern char gGpiChallengeKey[];    /* \challenge\ */
-extern char gGpiUserIdKey[];    /* \userid\ */
-extern char gGpiLoginProfileIdKey[];    /* \profileid\ */
-extern char gGpiLoginUniqueNickKey[];    /* \uniquenick\ */
-extern char gGpiLoginUserFormat[];    /* %s@%s */
-extern char gGpiLoginProofFormat[];    /* %s%s%s%s%s%s */
-extern char gGpiLoginProofSpaces[];    /* 48 spaces */
-extern char gGpiProductIdKey[];    /* \productid\ */
-extern char gGpiGameNameKey[];    /* \gamename\ */
-extern char gGpiNamespaceIdKey[];    /* \namespaceid\ */
-extern char gGpiRequestIdOneField[];    /* \id\1 */
-extern char gGpiLoginKey[];    /* \login\ */
-extern char gGpiLoginAuthTokenKey[];    /* \authtoken\ */
-extern char gGpiLoginUserKey[];    /* \user\ */
-extern char gGpiLoginUserAtSign[];    /* @ */
-extern char gGpiLoginResponseKey[];    /* \response\ */
-extern char gGpiLoginFirewallField[];    /* \firewall\1 */
-extern char gGpiPortKey[];    /* \port\ */
-extern char gGsGameName[];    /* the name of the game for the service */
 
 static inline unsigned short swapPort(unsigned short port) {
     return ((port >> 8) & 0xff) | ((port << 8) & 0xff00);

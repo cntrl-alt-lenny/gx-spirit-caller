@@ -1,6 +1,7 @@
 /* DwcLogin_PollAuthentication: see how the authentication goes. When it is done, log in to the
  * presence server. After an error start it again, unless more than 10 seconds have passed since
  * DwcLogin_StartAuthentication: then the login fails. */
+#include "game/dwc_login_state.h"
 #include "game/dwc_account.h"
 #include "game/dwc_login.h"
 #include "game/dwc_session.h"
@@ -9,9 +10,6 @@
 #include <runtime/string.h>
 
 enum { RETRY_MILLISECONDS = 10000 };
-
-extern int gDwcLoginCallbackArg;                   /* argument of gDwcLoginAuthCallback */
-extern DwcAuthCallback gDwcLoginAuthCallback;       /* goes on after the authentication */
 
 extern void DwcAuth_CopyResult(DwcAuthResult *out);    /* the type of dwc_http.h, again */
 extern int DwcAuth_GetStatus(void);

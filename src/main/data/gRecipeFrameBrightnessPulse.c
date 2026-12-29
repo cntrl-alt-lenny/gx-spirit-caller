@@ -1,6 +1,5 @@
+#include "game/list_scripts.h"
 #include "game/script_commands.h"
-
-extern u32 gRecipeFrameBrightnessWait[];
 
 u32 gRecipeFrameBrightnessPulse[10] = {
     SC_CALCULATE(OPERAND_NUMBER, SC_AND, 0, 0xffef),

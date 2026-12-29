@@ -74,7 +74,7 @@ int Ov017_InitCloset(void) {
     CardData_Load(gSave.language);
     GameText_Load(gSave.language);
     Text_LoadHalfWidthFonts(6);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, -16);
     GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, -16);
     REG_BG3CNT = (REG_BG3CNT & ~BGCNT_PRIORITY) | 3;

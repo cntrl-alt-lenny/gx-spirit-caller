@@ -1,7 +1,7 @@
+#include "../game/ov002_player_fields.h"
 #include "../game/ov002_chain.h"
 #include "../game/ov002_list_actions.h"
 
-extern int gOv002_Duel_GraveCount[];
 extern unsigned int Card_GetType(int id);
 
 /* Lists the Spell Cards in the opponent's grave. */

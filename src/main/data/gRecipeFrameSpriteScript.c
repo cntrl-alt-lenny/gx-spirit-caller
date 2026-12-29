@@ -1,7 +1,6 @@
+#include "game/script_assets.h"
+#include "game/list_scripts.h"
 #include "game/script_commands.h"
-
-extern ScriptSpriteData gRecipeListSprites[];
-extern int gRecipeFrameSpriteReset;
 
 u32 gRecipeFrameSpriteScript[19] = {
     SC_WAIT_UNTIL(OPERAND_NUMBER, SC_BITS_SET, 32, 0x1),

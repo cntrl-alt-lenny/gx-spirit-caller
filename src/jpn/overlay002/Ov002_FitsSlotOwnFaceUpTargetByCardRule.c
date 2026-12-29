@@ -33,7 +33,7 @@ int Ov002_FitsSlotOwnFaceUpTargetByCardRule(Ov002Effect *effect, int player, int
     }
     switch (effect->id) {
     case MAKIU:
-        if (Ov002_SlotMatchesCardId(player, slot, SUMMONED_SKULL) != 0) {
+        if (Ov002_SlotMatchesCardName(player, slot, SUMMONED_SKULL) != 0) {
             return 1;
         }
         if (Ov002_GetSlotType(player, slot) == 0x13) {
@@ -41,7 +41,7 @@ int Ov002_FitsSlotOwnFaceUpTargetByCardRule(Ov002Effect *effect, int player, int
         }
         break;
     case GRADIUS_OPTION:
-        return Ov002_SlotMatchesCardId(player, slot, GRADIUS);
+        return Ov002_SlotMatchesCardName(player, slot, GRADIUS);
     case FORMATION_UNION:
         return Card_IsUnion(id);
     case DIFFUSION_WAVE_MOTION:
@@ -51,7 +51,7 @@ int Ov002_FitsSlotOwnFaceUpTargetByCardRule(Ov002Effect *effect, int player, int
         }
         return 0;
     case 0x169b:
-        return Ov002_SlotMatchesCardId(player, slot, 0x1691);
+        return Ov002_SlotMatchesCardName(player, slot, 0x1691);
     case BATTLE_SCARRED:
         return Card_IsArchfiend(Ov002_GetSlotCardId(player, slot));
     case WEAPON_CHANGE: {
@@ -77,7 +77,7 @@ int Ov002_FitsSlotOwnFaceUpTargetByCardRule(Ov002Effect *effect, int player, int
         }
         return 0;
     case INFERNO_FIRE_BLAST:
-        return Ov002_SlotMatchesCardId(player, slot, RED_EYES_B_DRAGON);
+        return Ov002_SlotMatchesCardName(player, slot, RED_EYES_B_DRAGON);
     case NINJITSU_ART_OF_DECOY:
         return Card_IsNinja(Ov002_GetSlotCardId(player, slot));
     case MAGICIANS_UNITE:
@@ -114,13 +114,13 @@ int Ov002_FitsSlotOwnFaceUpTargetByCardRule(Ov002Effect *effect, int player, int
     case DOUBLE_ATTACK:
         return Ov002_GetSlotLevel(player, slot) < effect->targets[2];
     case FEATHER_SHOT:
-        return Ov002_SlotMatchesCardId(player, slot, ELEMENTAL_HERO_AVIAN);
+        return Ov002_SlotMatchesCardName(player, slot, ELEMENTAL_HERO_AVIAN);
     case HERO_HEART:
         return Card_IsElementalHero(Ov002_GetSlotCardId(player, slot));
     case NEXT_TO_BE_LOST:
         return Card_IsToken(id) == 0;
     case 0x1a32:
-        return Ov002_SlotMatchesCardId(player, slot, 0x1a1c);
+        return Ov002_SlotMatchesCardName(player, slot, 0x1a1c);
     case ANCIENT_GEAR_EXPLOSIVE:
         return Card_IsAncientGear(Ov002_GetSlotCardId(player, slot));
     }

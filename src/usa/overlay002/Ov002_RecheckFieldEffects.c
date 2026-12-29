@@ -36,7 +36,7 @@ int Ov002_RecheckFieldEffects(void) {
             Ov002_SendMarkedMonstersToGrave12FB() || Ov002_RecheckTrapMonsterZones() ||
             Ov002_RecheckGradiusOption() || Ov002_RecheckPitchBlackPowerStone() ||
             Ov002_RecheckExodiaNecross() || Ov002_RecheckFallingDown() ||
-            Ov002_DestroyBackRowWithout173C() || Ov002_TriggerEffectFromCounter(SOUL_ABSORPTION) ||
+            Ov002_DestroyBackRow1760Or1765Without173C() || Ov002_TriggerEffectFromCounter(SOUL_ABSORPTION) ||
             Ov002_TriggerMarkedCardEffect(SPRING_OF_REBIRTH) ||
             Ov002_TriggerMarkedCardEffect(BLESSINGS_OF_THE_NILE) ||
             Ov002_TriggerMarkedCardEffect(SPIRIT_S_INVITATION) ||
@@ -44,7 +44,7 @@ int Ov002_RecheckFieldEffects(void) {
             Ov002_TriggerMarkedCardEffect(CYBER_SUMMON_BLASTER) ||
             Ov002_TriggerEffectFromCounter(0x18b2) || Ov002_ClearCard1744Flag5() ||
             Ov002_ApplyGuardPenalty() || Ov002_UpdateCard1810TurnCounter() ||
-            Ov002_Trigger17C9ForPairedEvents() || Ov002_RecheckReaperDestruction() ||
+            Ov002_Trigger17C9AfterPairedDestruction() || Ov002_RecheckReaperDestruction() ||
             Ov002_ApplyDuplicateRule1343() || Ov002_TriggerHarpiesHuntingGround()) {
         goto endGroupAfterChange;
     }

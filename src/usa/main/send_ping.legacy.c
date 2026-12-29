@@ -1,9 +1,8 @@
 /* Sends one echo request. The identifier is the low half of the running thread's address; the
  * sequence number is also kept in localPort, where process_icmp_reply compares it. */
+#include "../game/cps_data.h"
 #include "../game/network_packets.h"
 #include "../game/cps.h"
-
-extern u16 gCpsPingSequence; /* the next echo sequence number */
 
 void send_ping(u8 *data, int size, CpsSocket *socket) {
     u8 *frame = socket->sendBuffer;

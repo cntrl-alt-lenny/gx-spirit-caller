@@ -1,3 +1,4 @@
+#include "../game/dwc_service_data.h"
 #include "../game/buddy_profiles.h"
 #include "../game/dwc_connections.h"
 #include "../game/dwc_friends.h"
@@ -8,9 +9,6 @@
  * logged in or busy. If the friend does not wait or has no place left, the callback gets the error
  * at once. */
 #include "../game/dwc_session.h"
-
-extern char gDwcJoinFriendMaxPlayersKey[];        /* "SCM": how many players the host wants */
-extern char gDwcOnlineEmptyStatusText[];        /* an empty text */
 
 extern int Gp_GetBuddyStatus(GpConnection **gp, int index, GpBuddyStatus *status);
 extern void DwcMatch_StartFriendJoin(int profileId, DwcMatchedCallback callback, void *arg,

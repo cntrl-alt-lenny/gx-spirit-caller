@@ -1,8 +1,5 @@
+#include "game/ov005_core.h"
 #include "game/ov016_core.h"
-
-typedef struct {
-    int y[8];
-} FloatOffsets;
 
 /* Adds the sprites of the friend and, floating up and down, of the spirit. Somebody
  * not met since the code was typed has only one picture, in the place of the face. */
@@ -30,7 +27,7 @@ int Ov016_AddFriendSprites(FriendInfo *info) {
             {
                 int phase = (gSharedState.frame >> 3) & 7;
                 int y = info->spiritY;
-                FloatOffsets offsets = *(const FloatOffsets *)gOv016_FloatOffsets;
+                PortraitOffsets offsets = *(const PortraitOffsets *)gOv016_FloatOffsets;
 
                 y += offsets.y[phase];
                 position[0] = FX(info->spiritX);

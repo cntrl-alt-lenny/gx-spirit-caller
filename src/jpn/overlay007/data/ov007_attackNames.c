@@ -1,6 +1,6 @@
 /* Shift-JIS text in the original byte encoding. */
 
-char data_ov007_021b3218[12] = "E0019 \215U\214\202";
+char gOv007_NameE0019[12] = "E0019 \215U\214\202";
 char gOv007_NameE1013[16] = "E1013 \215U\214\202:\216\313\214\202";
 char gOv007_NameE1011[16] = "E1011 \215U\214\202:\225\332";
 char gOv007_NameE1001[16] = "E1001 \215U\214\202:\224\304\227p";

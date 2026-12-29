@@ -1,10 +1,7 @@
 /* gModelViewScript: the script that Ov006_OpenModelView opens. */
+#include "game/picture_scripts.h"
 #include "game/script_lists.h"
 #include "game/script_objects.h"
-
-extern u32 gModelViewEffect3Commands[];
-extern u32 gModelViewModel0Commands[];
-extern u32 gModelViewModel1Commands[];
 
 ScriptList8 gModelViewScript = {
     {

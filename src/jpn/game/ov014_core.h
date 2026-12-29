@@ -10,7 +10,7 @@
 #define GAME_OV014_CORE_H_
 
 #include "../game/text.h"
-#include "game/card_files.h"
+#include "../game/card_files.h"
 #include "ov005_core.h"
 #include "scene2d.h"
 

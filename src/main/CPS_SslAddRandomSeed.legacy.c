@@ -1,10 +1,9 @@
+#include "game/cps_data.h"
 #include "game/secure_session.h"
 #include <nitro/cps_hash.h>
 #include <nitro/os_irq.h>
 
 #include "game/cps_threads.h"
-
-extern char gCpsSslRandomSeed[];
 
 void CPS_SslAddRandomSeed(void *data, int size) {
     char localbuf[0x60];

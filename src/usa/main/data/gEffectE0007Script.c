@@ -1,18 +1,9 @@
+#include "../../game/effect_scripts.h"
+#include "../../game/script_assets.h"
 #include "../../game/sprite_scripts.h"
 #include "../../game/script_commands.h"
 
-extern int gEffectE0007Model0StopCommands;
-extern u32 gEffectE0007ModelCommands1[];
-extern u32 gEffectE0007ModelCommands2[];
-extern u32 gEffectE0007ModelCommands3[];
-extern u32 gEffectE0007ModelCommands4[];
-extern u32 gEffectE0007ModelCommands5[];
-extern u32 gEffectE0007ModelCommands6[];
-extern u32 gEffectE0007ModelCommands7[];
-extern u32 gEffectE0007ModelCommands8[];
-extern ScriptModelData gEffectModelData[];
-
-SpriteScript_020cf0f0 gEffectE0007Script = {
+SpriteScript_E0007 gEffectE0007Script = {
     SCRIPT_BEGIN,
     {
         { gEffectE0007Script.commands0, OBJECT_3D },

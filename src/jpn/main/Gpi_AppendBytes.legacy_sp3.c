@@ -1,13 +1,9 @@
+#include "../game/profile_text.h"
+#include "../game/profile_buffer_text.h"
 #include <runtime/string.h>
 #include "../game/buddy_service.h"
 
 #define GROWTH 0x800
-
-extern char gGpiStringAssertText[];
-extern char gGpiBufferFileName[];
-extern char gGpiStringLenAssertText[];
-extern char gGpiOutputBufferAssertText[];
-extern char gGpiBufferOutOfMemoryText[];
 
 /* Adds the bytes and a final zero, growing the buffer if needed. */
 int Gpi_AppendBytes(GpConnection **connection, GpBuffer *buffer, const char *data, int size) {

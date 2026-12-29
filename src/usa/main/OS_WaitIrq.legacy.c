@@ -1,10 +1,9 @@
+#include "../game/irq_wait.h"
 #include "../game/irq_control.h"
 #include "../game/irq_callback.h"
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 #include <nitro/os_thread.h>
-
-extern OSThreadQueue OSi_IrqCheckBuf; /* the threads that wait here */
 
 /* Waits until one of the interrupts in mask has come. With clear, those that came before the call
  * do not count. */

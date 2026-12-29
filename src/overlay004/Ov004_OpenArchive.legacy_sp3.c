@@ -1,3 +1,4 @@
+#include "game/ov004_strings.h"
 #include "ov004_wifi.h"
 #include <nitro/fs.h>
 #include <nitro/os_lock.h>
@@ -7,10 +8,6 @@ typedef struct {
     int offset;
     int length;
 } Region;
-
-extern const char gOv004_ArchiveName[];
-extern char gOv004_ArchivePath[];
-extern char gOv004_ArchiveRootFormat[];
 
 typedef int FsArchiveProc(struct FsFile *file, int command);
 extern void FS_SetArchiveProc(struct FSArchive *archive, FsArchiveProc *proc,

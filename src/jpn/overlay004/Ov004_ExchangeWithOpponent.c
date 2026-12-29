@@ -43,5 +43,5 @@ void Ov004_ExchangeWithOpponent(WifiTask *task) {
     if (gOv004_Scene.answer == ANSWER_NONE) {
         return;
     }
-    Ov004_WaitThenGoTo(task, WIFI_LEAVE_FOR_DUEL, 120);
+    Ov004_WaitThenGoTo(task, WIFI_LEAVE_FOR_DUEL_OR_DECK, 120);
 }

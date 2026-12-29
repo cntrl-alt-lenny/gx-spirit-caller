@@ -1,6 +1,5 @@
+#include "../game/script_tables.h"
 #include "../game/graphics_file.h"
-
-extern int gLayerSpriteMappings[2];
 
 void Layer_SetSpriteMapping(int layer, int mapping) {
     if (layer != LAYER_OBJ) {

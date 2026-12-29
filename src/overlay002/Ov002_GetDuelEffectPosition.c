@@ -1,14 +1,12 @@
+#include "game/ov002_board.h"
+#include "game/ov002_board_selection.h"
+#include "game/ov002_view.h"
 #include "game/ov002_effect_areas.h"
 #include "game/ov002_animation.h"
 #include "game/ov002_turn.h"
 #include <nitro/mi.h>
 
 enum { FULL_PILE = 40, FULL_PILE_HEIGHT = 20 };
-
-extern Ov002BoardView gOv002_BoardView;
-/* A label 0x500 bytes into gOv002_BoardView; the original reads the board's cursor through it. */
-extern struct { char pad0[0x90]; Ov002Selection cursor; } data_ov002_022d1910;
-extern Ov002HandView gOv002_HandViews[];
 
 /* Keep the base before the area check to preserve the original load order. */
 static inline Ov002PileView *GetPile(Ov002BoardEntries *board, int player, int area) {

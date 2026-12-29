@@ -11,10 +11,6 @@
 
 #include "game/ov002_fusion_effect.h"
 
-typedef struct {
-    u32 phase : 8, shuffleMask : 8, : 16;
-} MaterialStep;
-#define MATERIAL_STEP (*(MaterialStep *)&gOv002_Summon_Phase)
 enum { PHASE_PREPARE = 0, PHASE_ASK, PHASE_PICK, PHASE_REMOVE };
 
 extern int Card_IsInNeosGroup(int card);
@@ -146,8 +142,8 @@ int Ov002_ChooseExtraDeckSummonMaterials(void) {
         if (slot <= FIELD_SLOT) {
             if (Card_IsInNeosGroup(SUMMON.card)) {
                 player = SUMMON.player;
-                MATERIAL_STEP.shuffleMask |= 1 << SLOT(player, slot).card.player;
-                Ov002_ReturnSlotToDeckByCardId(player, slot, 0, 0);
+                gOv002_Summon_Phase.shuffleMask |= 1 << SLOT(player, slot).card.player;
+                Ov002_ReturnSlotToDeckBySourceId(player, slot, 0, 0);
             } else {
                 Ov002_RemoveOwnSlotFromPlay(SUMMON.player, slot, 0);
             }

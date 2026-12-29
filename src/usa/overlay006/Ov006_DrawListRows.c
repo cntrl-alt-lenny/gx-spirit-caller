@@ -136,7 +136,7 @@ int Ov006_DrawListRows(ListPage *page) {
             }
         }
     } else {
-        Text_SetLanguage(gSave.language);
+        Text_SetWidthModeForLanguage(gSave.language);
         for (i = 0; i < rows; i++) {
             int maxWidth;
             int maxChars;
@@ -372,7 +372,7 @@ int Ov006_DrawListRows(ListPage *page) {
         int y = 57;
         Glyphs *glyphs = &gOv006_Glyphs;
 
-        Text_SetLanguage(gSave.language);
+        Text_SetWidthModeForLanguage(gSave.language);
         card = page->relatedTo;
         limit = Card_GetDeckLimit(card);
         isNew = Card_IsNew(card);

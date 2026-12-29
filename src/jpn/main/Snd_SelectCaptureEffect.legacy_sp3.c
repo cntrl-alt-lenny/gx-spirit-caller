@@ -1,3 +1,4 @@
+#include "../game/sound_players.h"
 #include "../game/sound_capture.h"
 #include "../game/sound_commands.h"
 #include <nitro/mi.h>
@@ -5,7 +6,6 @@
 #include "../game/library_objects.h"
 #include "../game/capture_history.h"
 
-extern SndCaptureEffect gSndCaptureEffect;
 extern void Snd_ApplyStereoDifference(short *a, short *b, unsigned int size, void *work);
 extern void Snd_ApplyDelayedCrossfeed(short *a, short *b, unsigned int size, void *work);
 extern void Snd_SkipCaptureEffect(short *left, short *right, unsigned int size, void *state);

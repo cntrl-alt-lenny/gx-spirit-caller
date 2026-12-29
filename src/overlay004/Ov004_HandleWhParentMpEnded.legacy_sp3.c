@@ -1,6 +1,5 @@
+#include "game/ov004_strings.h"
 #include "ov004_wifi.h"
-
-extern char gOv004_WhEndParentFailedText[];
 
 void Ov004_HandleWhParentMpEnded(WirelessReply *result) {
     if (result->error != 0) {

@@ -1,7 +1,6 @@
+#include "../../game/list_scripts.h"
 #include "../../game/script_assets.h"
 #include "../../game/script_commands.h"
-
-extern int gRecipeListAnimatedSpriteReset;
 
 u32 gRecipeListAnimatedSpriteCommands12[16] = {
     SC_SCREEN(OPERAND_NUMBER, 1),

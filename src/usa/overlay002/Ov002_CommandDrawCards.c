@@ -1,10 +1,9 @@
+#include "../game/ov002_card_word.h"
 #include "../game/ov002_command.h"
 #include "../game/ov002_screen.h"
 #include "../game/ov002_piles.h"
 #include "../game/ov002_queue_moves.h"
 #include "../game/ov002_slot_stats.h"
-
-extern Ov002CardWord gOv002_MovingCard;
 
 #include "../game/ov002_screen_command.h"
 

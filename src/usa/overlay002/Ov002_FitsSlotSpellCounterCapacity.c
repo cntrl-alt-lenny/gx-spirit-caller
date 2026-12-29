@@ -4,7 +4,7 @@
 #include "../game/ov002_counters.h"
 #include "../game/ov002_slot_stats.h"
 
-extern int Card_GetMaxCounters(int card);
+extern int Card_GetSpellCounterLimit(int card);
 
 /* A face-up card with flag bit 6 clear and room for another counter. Monsters must be in a
  * monster zone and other cards outside one. Flag bits 1 and 2 are not tested. */
@@ -33,6 +33,6 @@ int Ov002_FitsSlotSpellCounterCapacity(Ov002Effect *unusedEffect, int player, in
     }
 
     count = Ov002_GetSlotSpellCounterCount(player, slot);
-    max = Card_GetMaxCounters(id);
+    max = Card_GetSpellCounterLimit(id);
     return (count < max) ? 1 : 0;
 }

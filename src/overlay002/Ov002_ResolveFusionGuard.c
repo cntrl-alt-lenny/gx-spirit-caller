@@ -1,33 +1,20 @@
+#include "game/ov002_effect.h"
 #include "game/ov002_duel.h"
 #include "game/ov002_leave_field.h"
 #include "game/ov002_piles.h"
 
-struct Obj {
-    u16 pad;
-    u16 player:1;
-    u16 index:5;
-    u16 :10;
-    u16 bit0:1;
-    u16 bit1:1;
-    u16 bit2:1;
-    u16 bit3:1;
-    u16 :2;
-    u16 value:9;
-    u16 :1;
-};
-
-int Ov002_ResolveFusionGuard(struct Obj *self, struct Obj *other) {
+int Ov002_ResolveFusionGuard(Ov002Effect *self, Ov002Effect *other) {
     int n;
     Ov002CardWord *w;
     if (gOv002_Duel.players[self->player & 1].extraCount == 0) return 0;
-    other->bit1 = 1;
-    other->bit2 = other->bit1;
-    other->bit3 = other->bit2;
-    w = &gOv002_Duel.players[other->player & 1].slots[other->index].card;
-    if (w->player + (w->index << 1) == other->value)
-        Ov002_DisableSlotCopyAndShowNegation(other->player, other->index, other->value);
+    other->activationNegated = 1;
+    other->effectNegated = other->activationNegated;
+    other->sendToGrave = other->effectNegated;
+    w = &gOv002_Duel.players[other->player & 1].slots[other->slot].card;
+    if (w->player + (w->index << 1) == other->copy)
+        Ov002_DisableSlotCopyAndShowNegation(other->player, other->slot, other->copy);
     n = Ov002_Random(gOv002_Duel.players[self->player & 1].extraCount);
     w = &gOv002_Duel.players[self->player & 1].extra[n];
-    Ov002_SendDeckCardsToGraveOrRemoveById(self->player, w->id, 0, 0);
+    Ov002_SendDeckCardsToGraveOrRemoveByName(self->player, w->id, 0, 0);
     return 0;
 }

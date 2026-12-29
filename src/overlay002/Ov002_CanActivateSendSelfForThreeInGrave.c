@@ -21,13 +21,13 @@ int Ov002_CanActivateSendSelfForThreeInGrave(Ov002Effect *effect) {
     if (Ov002_CanSpecialSummon(effect->player) == 0) {
         return 0;
     }
-    if (Ov002_CountInGrave(effect->player, 0x189e) == 0) {
+    if (Ov002_CountInGraveByExactId(effect->player, 0x189e) == 0) {
         return 0;
     }
-    if (Ov002_CountInGrave(effect->player, 0x18a0) == 0) {
+    if (Ov002_CountInGraveByExactId(effect->player, 0x18a0) == 0) {
         return 0;
     }
-    if (Ov002_CountInGrave(effect->player, 0x189f) != 0) {
+    if (Ov002_CountInGraveByExactId(effect->player, 0x189f) != 0) {
         return 2;
     }
     return 0;

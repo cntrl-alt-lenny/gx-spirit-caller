@@ -34,7 +34,8 @@ enum { LIST_TRUNK, LIST_DECK, LIST_SIDE, LIST_FUSION, LIST_RELATED, LISTS };
 
 enum { MAX_DECK = 80, MIN_DECK = 40, MAX_SIDE = 15, MAX_FUSION = 30 };
 
-#include "game/named_deck.h"
+/* A deck, as it is in the saved game, in a recipe and on the wireless link. */
+#include "named_deck.h"
 typedef NamedDeck Deck;
 
 /* One kind of card in a list. */
@@ -78,9 +79,10 @@ enum {
     KIND_LEVEL_1_TO_4, KIND_LEVEL_5_AND_6, KIND_LEVEL_7_UP, KINDS
 };
 
+/* Where a recipe is. */
 typedef enum {
-    RECIPE_OWN,                     
-    RECIPE_SAMPLE,                  
+    RECIPE_OWN,                     /* the player's: "My Recipe" */
+    RECIPE_SAMPLE,                  /* received from a duelist: "Sample Recipe" */
     RECIPE_DECK,                    /* the player's deck */
     RECIPE_DUEL                     /* a deck for a duel, Duel_GetDeck */
 } RecipeKind;
@@ -101,8 +103,8 @@ typedef struct CardStore {
     int ownCount;                   /* 0x6234 */
     int sampleCount;
     int shownKind;                  /* 0x623c: RECIPE_... on the page */
-    int shownNumber;                
-    short keptSorts[LISTS];           
+    int shownNumber;                /* 0x6240: of the recipe, or the pack in the card list */
+    short keptSorts[LISTS];           /* 0x6244: while a recipe is on the page */
     short keptFilters[LISTS][FILTERS];        /* 0x624e */
     int anyCard;                    /* 0x6294: a card can go to a list without being in another */
     int dropEmpty;                  /* 0x6298: the last copy takes the card out of the trunk */
@@ -139,7 +141,7 @@ typedef struct CardStore {
     short copySections[LISTS][MAX_SECTIONS];  /* 0xc87e: the same among the copies */
     u16 padca86;
     int (*readingIndex)[2];         /* 0xca88: where the reading of a card is in the next file */
-    char *readings;                 /* 0xca8c: how the Japanese names are read */
+    char *readings;
     u16 *related;                   /* 0xca90 */
     int relatedCount;               /* 0xca94 */
 } CardStore;                        /* 0xca98 bytes */
@@ -223,7 +225,7 @@ extern int Ov006_GetShownAmount(CardStore *store, int list, int index, int copie
 extern int Ov006_FindShownCard(CardStore *store, int list, int card, int copies);
 extern short Ov006_GetSectionStart(CardStore *store, int list, int section, int copies);
 extern int Ov006_GetCardAmount(CardStore *store, int list, int card);
-extern int Ov006_CountSameCards(CardStore *store, int list, int card, int *found);
+extern int Ov006_CountCardsWithSameName(CardStore *store, int list, int card, int *found);
 extern int Ov006_FindCardOverLimit(CardStore *store);
 extern int Ov006_MoveCards(CardStore *store, int to, int from, int card, int amount);
 extern int Ov006_MoveAndShowCards(CardStore *store, int to, int from, int card, int amount);
@@ -237,8 +239,8 @@ extern int Ov006_SetSortOrder(CardStore *store, int list, int sort);
 extern int Ov006_GetSortOrder(CardStore *store, int list);
 extern int Ov006_SetFilter(CardStore *store, int list, int filter, int value);
 extern int Ov006_GetFilter(CardStore *store, int list, int filter);
-extern int Ov006_FillTrunk(CardStore *store);
-extern int Ov006_FillTrunkFromPack(CardStore *store, int pack);
+extern int Ov006_ResetListsAndFillTrunk(CardStore *store);
+extern int Ov006_ResetListsAndFillTrunkFromPack(CardStore *store, int pack);
 extern int Ov006_TakeDeckFromTrunk(CardStore *store);
 extern int Ov006_AddDeckToTrunk(CardStore *store);
 extern int Ov006_PackDeck(CardStore *store);
@@ -524,7 +526,7 @@ enum {
     TEXT_RECEIVED_FROM,             /* "Received from:" */
     TEXT_DECK_MENU = 0x449,         /* "Deck Menu" */
     TEXT_CARD_LIST = 0x459,         /* "Card List" */
-    TEXT_MY_RECIPE = 0x45b,         
+    TEXT_MY_RECIPE = 0x45b,         /* "My Recipe", and then "Sample Recipe" */
     TEXT_DUELISTS = 0x578           /* the names of the duelists */
 };
 #define MAX_TRADE 10                /* cards for one trade */
@@ -586,7 +588,7 @@ typedef struct RecipePage {
     Script *menu;                   /* 0x0000: the deck menu */
     Script *list;                   /* the list of recipes */
     Script *frame;                  /* behind both */
-    Script *cards;                  
+    Script *cards;                  /* those of the recipe at the cursor, on the upper screen */
     TextState text;                 /* 0x0010 */
     int step;                       /* 0x0044 */
     int stepFrame;
@@ -603,7 +605,7 @@ typedef struct RecipePage {
     int isClosing;                  /* 0x0078: the changed list stays for a moment */
     ListRequest request;            /* 0x007c: RECIPE_REQUEST_... */
     Touched touched;                /* 0x0088: where the pen came down */
-    int touchedNumber;              
+    int touchedNumber;              /* 0x0094: the recipe at that time */
     int button;                     /* 0x0098: below the pen, or NO_BUTTON */
     ListPlace places[RECIPE_KINDS]; /* 0x009c */
     char cardPaths[RECIPE_CARDS][32];       /* 0x00bc */
@@ -615,6 +617,7 @@ static inline RecipeKind GetRecipeKind(RecipePage *page) {
     return page->kind == 0 ? RECIPE_OWN : RECIPE_SAMPLE;
 }
 
+/* The number of the recipe at the cursor. */
 #define CHOSEN_RECIPE(page) \
     ((page)->places[(page)->kind].first + (page)->places[(page)->kind].row)
 
@@ -899,7 +902,7 @@ typedef struct {
     int textTile, textPalette;      /* 0x40 */
     int answer;                     /* 0x48: the button from 0, or -1 for B and for time up */
     int number;                     /* 0x4c: DIALOG_... */
-    int argument;                   
+    int argument;                   /* 0x50: a card, or the address of a recipe */
     int frame;                      /* 0x54 */
     int width, height;              /* 0x58: tiles */
     int columns, rows;              /* 0x60: of buttons */
@@ -1077,7 +1080,7 @@ extern int Ov006_ShowPackInfo(PackInfo *info, int show);
 extern int Ov006_SetInfoPack(PackInfo *info, int pack, int again);
 extern int Ov006_HasMorePackText(PackInfo *info);
 extern int Ov006_TurnPackTextPage(PackInfo *info);
-extern int Ov006_SetInfoPercent(PackInfo *info, int perMille);
+extern int Ov006_SetInfoPerMille(PackInfo *info, int perMille);
 extern int Ov006_SetInfoOwned(PackInfo *info, int owned);
 extern int Ov006_SetInfoAllCards(PackInfo *info, int isAllCards);
 extern int Ov006_ShowPackInfoText(PackInfo *info, int show);
@@ -1209,6 +1212,7 @@ extern void Card_LoadLinks(void);                /* prepares the lists of relate
 /* Writes the cards that belong together with one, and returns how many; list can be 0. */
 extern int Card_ListLinked(int cardId, u16 *out);
 extern u32 Save_IsGameCleared(void);                 /* not 0: one forbidden card is allowed */
+/* Recipe_IsAvailable  is there a recipe? */
 extern int Recipe_Load(int group, int index, struct NamedDeck *recipe);           /* reads one */
 extern int Recipe_Save(int group, int slot, const struct NamedDeck *recipe);     /* saves one */
 extern int Recipe_Delete(int group, int slot);             /* deletes one */
@@ -1237,15 +1241,14 @@ struct GraphicsFile;
 /* Card_LoadSmallPicture  loads its small picture; 0: the colours */
 /* Runtime_GetStringLength  the length */
 extern void MI_CpuCopyBytes(const void *from, void *to, u32 size);        /* copies bytes */
-/* For Japanese text the overlay sets the advance with Text_SetSpacing. For other languages
- * it uses 5 here, 4 for wide text and -1 to reset. */
+/* For other languages it uses 5 here, 4 for wide text and -1 to reset. */
 extern void Text_SetSpaceWidth(TextState *text, int width);
 /* width using Text_SetSpacing */
 extern int Text_GetWidthWithAdvance(char *string, int size, int advance);
 /* width using Text_SetSpaceWidth */
 extern int Text_GetWidthWithSpaces(char *string, int size, int spaceWidth);
 
-extern int gDepthBufferW, gManualSort;        /* the buffer mode and the order of the 3D engine */
+#include "display_sort.h"
 #define REG_SWAP_BUFFERS (*(volatile u32 *)0x04000540)
 #define OBJECT_SPRITE 5                         /* of the script player */
 /* Object3d_Update  3D objects: one frame */
@@ -1262,5 +1265,15 @@ extern void Scene_SetFunction(SceneStep scene);
 /* The memory for the fonts, of all scenes. */
 #define FONT_MEMORY_SIZE 0x80000
 extern char gOv006_FontMemory[FONT_MEMORY_SIZE];
+
+/* gOv006_Filters[0][FILTER_FRAME] and so on: the original has these addresses by themselves. */
+extern short gOv006_Filters_Frame[][FILTERS];
+extern short gOv006_Filters_Level[][FILTERS];
+extern short gOv006_Filters_Attribute[][FILTERS];
+extern short gOv006_Filters_Type[][FILTERS];
+extern short gOv006_Filters_Icon[][FILTERS];
+extern short gOv006_Filters_Genre[][FILTERS];
+/* gOv006_RecipePagePlace.places: the original also has this address by itself. */
+extern ListPlace gOv006_RecipePagePlace_Places[2];
 
 #endif /* GAME_OV006_CORE_H_ */

@@ -1,3 +1,4 @@
+#include "game/display_sort.h"
 #include "game/object_model.h"
 #include "game/system_calls.h"
 #include "game/text.h"
@@ -13,10 +14,6 @@
 
 /* SEQ_MA1_1 in sound_data.sdat, then _2 and _3; the number counts the sequences in use. */
 #define MUSIC_MA1 15
-
-/* The two bits of SWAP_BUFFERS, sent by Ov009_RunPassword. */
-extern int gManualSort;                       /* sort transparent polygons by hand */
-extern int gDepthBufferW;                       /* depth buffer with W */
 
 static inline void setBgPriority(volatile u16 *control, int priority) {
     *control = (u16)((*control & ~BGCNT_PRIORITY) | priority);
@@ -111,7 +108,7 @@ int Ov009_InitPassword(void) {
     GameText_Load(gSave.language);
     Text_FreeFonts();
     Text_LoadFontsTo(0x24, gOv009_FontBuffer, 0x90000);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     MIi_CpuCopyFast(gTextPalette, DB_BG_PALETTE(7), PALETTE_SIZE);
     return 1;
 }

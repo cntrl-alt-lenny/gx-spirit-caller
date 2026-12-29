@@ -12,7 +12,7 @@ typedef struct StandardFile {
     union {
         unsigned int mode;
         struct {
-            unsigned int : 2, access : 3, buffering : 2, kind : 3, : 2, binary : 1, : 19;
+            unsigned int : 2, access : 3, buffering : 2, kind : 3, orientation : 2, binary : 1, : 19;
         };
     };
     union {
@@ -60,5 +60,7 @@ extern int Runtime_FlushStream(StandardFile *p);
 extern int __flush_buffer(StandardFile *stream, unsigned int *out);
 extern void __prep_buffer(volatile StandardFile *p);
 extern int sys_readc(void);
+
+extern StandardFile gStdioOutputStreams[2];    /* standard output followed by standard error */
 
 #endif

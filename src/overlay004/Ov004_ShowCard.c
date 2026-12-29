@@ -1,8 +1,7 @@
+#include "game/ov004_strings.h"
 #include "game/card_text.h"
 
 #include "ov004_card.h"
-
-extern char gOv004_PathCard128[];
 
 /* Card 0 is none: then the upper screen says "Wireless Connection". */
 void Ov004_ShowCard(int card) {
@@ -15,7 +14,7 @@ void Ov004_ShowCard(int card) {
             char *tiles;
             int width;
 
-            Text_SetLanguage(gSave.language);
+            Text_SetWidthModeForLanguage(gSave.language);
             Text_InitArea(&gTextState, 32, 2);
             text = GameText_Get(TEXT_CONNECTION);
             tiles = G2_GetBG1CharPtr();

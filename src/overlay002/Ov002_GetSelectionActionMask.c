@@ -1,3 +1,4 @@
+#include "game/ov002_turn_view.h"
 #include "game/ov002_areas.h"
 #include "game/ov002_battle.h"
 #include "game/ov002_summon.h"
@@ -6,19 +7,6 @@
 #include "game/ov002_slot_stats.h"
 #include "game/ov002_summon_rules.h"
 
-/* The turn state seen from 0x1000 bytes into DUEL: the selection under way. */
-typedef struct {
-    char pad0[0xd48];
-    int selectionKind;
-    int selectionActive;
-    char padd50[0x30];
-    int actionBlockReason;
-    union {
-        int (*filter)(int player, int area, int index);     /* kinds 7 and 9 */
-        Ov002SlotTest slotTest;                             /* kinds 8 and 10 */
-    };
-} SelectionView;
-#define SELECTION (*(SelectionView *)&TURN)
 enum { SELECT_MAIN = 2, SELECT_ATTACKER, SELECT_SUMMON = 6 };
 
 #define HAND_COUNT(p) (gOv002_Duel.players[(p) & 1].handCount)
@@ -30,10 +18,10 @@ extern int Ov002_GetSpellTrapActionMask(int cardId, int player, int slot);
 /* The actions the current selection offers for the card at index in the player's area. */
 int Ov002_GetSelectionActionMask(int player, int area, u32 index) {
     int actions;
-    if (!SELECTION.selectionActive) {
+    if (!TURN.selectionActive) {
         return 0;
     }
-    switch (SELECTION.selectionKind) {
+    switch (TURN.selectionKind) {
     case 1:
         switch (area) {
         case EXTRA_DECK:
@@ -106,21 +94,21 @@ int Ov002_GetSelectionActionMask(int player, int area, u32 index) {
     /* Kinds 7 and 9: the filter takes (player, area, index). */
     case 7:
     case 9:
-        if (SELECTION.filter) {
+        if (TURN.filter) {
             if (area == HAND && index >= HAND_COUNT(player)) {
                 return 0;
             }
-            return SELECTION.filter(player, area, index);
+            return TURN.filter(player, area, index);
         }
         break;
     /* Kinds 8 and 10: the filter takes (effect, player, slot), for places on the field. */
     case 8:
     case 10:
-        if (SELECTION.slotTest && (int)(area + index) <= FIELD_SLOT) {
-            if (SELECTION.slotTest(EFFECTS.effect, player, area + index)) {
+        if (TURN.slotTest && (int)(area + index) <= FIELD_SLOT) {
+            if (TURN.slotTest(EFFECTS.effect, player, area + index)) {
                 return PICK_TARGET_MASK;
             }
-            SELECTION.actionBlockReason = 9;
+            TURN.actionBlockReason = 9;
         }
         break;
     }

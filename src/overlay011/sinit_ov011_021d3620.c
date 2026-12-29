@@ -1,6 +1,7 @@
+#include "game/ov011_destructors.h"
 #include "game/ov011_core.h"
 #include "game/destructor.h"
-/* Constructs gOv011_WalkGrid before the program starts (its list has no memory yet) and registers
+/* Constructs gOv011_WalkGrid when the overlay is loaded (its list has no memory yet) and registers
  * its destructor. src/overlay005/sinit_ov005_021b16e4.c explains the pattern.
  *
  * It is assembly because C ends in a jump to __register_global_object here, where the original
@@ -10,8 +11,6 @@
 
 struct WalkGrid;
 extern struct WalkGrid *Ov011_DestructGrid(struct WalkGrid *grid);
-
-extern DestructorNode gOv011_WalkGridDestructor;
 
 #pragma define_section INIT ".init" abs32 RX
 #pragma section INIT begin

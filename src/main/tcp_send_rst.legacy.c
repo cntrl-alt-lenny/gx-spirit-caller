@@ -4,8 +4,6 @@
 
 #include "game/cps.h"
 
-extern CpsSocket gCpsResetSocket;
-
 void tcp_send_rst(CpsIpHeader *header, CpsTcpHeader *packet, u32 dataLength, int unused) {
     CpsSocket *socket = &gCpsResetSocket;
 

@@ -22,11 +22,11 @@ int Ov002_ResolveCardDestruction(Ov002Effect *effect) {
         return 0x7f;
     case 0x7f:
         Ov002_BeginEventGroup();
-        Ov002_DrawCards(DUEL.turnPlayer, effect->targets[DUEL.turnPlayer]);
+        Ov002_QueueEffectDraw(DUEL.turnPlayer, effect->targets[DUEL.turnPlayer]);
         return 0x7e;
     case 0x7e:
         player = 1 - DUEL.turnPlayer;
-        Ov002_DrawCards(player, effect->targets[player]);
+        Ov002_QueueEffectDraw(player, effect->targets[player]);
         Ov002_EndEventGroup();
         return 0x7d;
     }

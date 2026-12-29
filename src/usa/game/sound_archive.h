@@ -24,4 +24,17 @@ typedef struct {
 extern SndArc *gSndArcCurrent;
 SndArc *NNS_SndArcSetCurrent(SndArc *archive);
 
+/* Both sets of offsets are relative to the start of archive->info. */
+typedef struct {
+    char pad00[8];
+    int tableOffsets[8];
+} SndArcInfo;
+
+typedef struct {
+    int count;
+    int entryOffsets[1];   /* count offsets, zero for a missing entry */
+} SndArcInfoTable;
+
+extern SndArc gSoundArchive;
+
 #endif

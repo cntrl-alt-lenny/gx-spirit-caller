@@ -1,3 +1,4 @@
+#include "../game/ov002_player_fields.h"
 #include "../game/ov002_core.h"
 #include "../game/ov002_prediction.h"
 #include "../game/ov002_selection.h"
@@ -9,9 +10,6 @@ extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetLevel(int id);
 extern int Card_GetAttack(int id);
 extern int Card_GetDefence(int id);
-
-extern char gOv002_Duel_BattlePosition[];
-extern char gOv002_Duel_SlotCounter[];
 
 /* Fills the AI stats of a card as if summoned, by trying the summon and putting the board back.
  * Without a slot the printed values are used. */

@@ -1,3 +1,5 @@
+#include "game/ov002_battle_fields.h"
+#include "game/ov002_strings.h"
 #include "game/ov002_turn.h"
 #include "game/ov002_view.h"
 #include "game/script_lists.h"
@@ -14,15 +16,6 @@ struct Ov002BoardEntries;
 #include "game/script_player.h"
 
 #include "game/card_monster.h"
-
-/* Interior labels for mode, attack, defence and destruction in each battle record. */
-typedef struct { int value; char pad4[sizeof(Ov002BattleCard) - sizeof(int)]; } SideField;
-
-extern SideField gOv002_BattleSides_Defending[], gOv002_BattleStats_Attack[],
-        gOv002_BattleStats_Defense[],
-        gOv002_BattleDestroyed[];
-extern char gOv002_CardPictureNameFormat[];
-extern Ov002BoardView gOv002_BoardView;
 
 struct SoundEntry;
 
@@ -248,7 +241,7 @@ int Ov002_UpdateBattleDamageEffect(Ov002Animation *self) {
         if (self->timer < 33) {
             break;
         }
-        gOv002_DuelStatus.unk60 = 1;
+        gOv002_DuelStatus.showBattleValues = 1;
         attacker = BATTLE.player;
         defender = BATTLE.other;
         attackerSlot = BATTLE.slot;
@@ -412,7 +405,7 @@ int Ov002_UpdateBattleDamageEffect(Ov002Animation *self) {
             done = self->timer >= 114;
         }
         if (done) {
-            gOv002_DuelStatus.unk60 = 0;
+            gOv002_DuelStatus.showBattleValues = 0;
             Script_Close(self->supports);
             self->supports = 0;
             self->step = 4;

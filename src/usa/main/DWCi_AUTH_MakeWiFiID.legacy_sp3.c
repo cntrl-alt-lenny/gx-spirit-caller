@@ -1,9 +1,6 @@
+#include "../game/dwc_backup_wifi.h"
 #include "../game/dwc_backup.h"
 #include "../game/dwc_session.h"
-
-struct DwcConsoleId;
-struct DwcBackupPage;
-extern int DWCi_BM_SetWiFiInfo(struct DwcConsoleId *info, struct DwcBackupPage *page);
 
 int DWCi_AUTH_MakeWiFiID(void *arg) {
     DwcConsoleId ids;

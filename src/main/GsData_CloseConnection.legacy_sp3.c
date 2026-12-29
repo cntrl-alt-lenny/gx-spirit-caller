@@ -1,13 +1,9 @@
 /* Shuts down and closes the socket if it is open, forgets the open requests and frees the receive
  * buffer. */
 
+#include "game/gs_request_data.h"
 #include "game/buddy_service.h"
 #include "game/gs_data.h"
-
-extern int gGsDataSocket;
-extern int gGsDataReceivedLength;
-extern signed char *gGsDataReceiveBuffer;
-extern int gGsDataReceiveCapacity;
 
 void GsData_CloseConnection(void)
 {

@@ -1,8 +1,6 @@
+#include "../game/dwc_http_data.h"
 #include <nitro/os_sync.h>
 #include "../game/dwc_http.h"
-
-/* A copy of params.otherServer; no code of the main program seen here reads it. */
-extern int gDwcHttpUsesOtherServer;
 
 void DwcHttp_StartRequestThread(DwcHttp *http, int priority) {
     http->stop = 0;

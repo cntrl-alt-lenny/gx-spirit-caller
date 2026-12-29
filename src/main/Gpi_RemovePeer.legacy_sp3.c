@@ -1,6 +1,6 @@
+#include "game/peer_text.h"
+#include "game/profile_text.h"
 #include "game/buddy_service.h"
-
-extern char gGpiPeerAssertText[], gGpiPeerFileName[], gGpiPeerFalseAssertText[], gGpiRemovePeerNotInListText[];
 
 /* Takes the peer out of the list and frees it. The messages still waiting for it go through the
  * server instead. */

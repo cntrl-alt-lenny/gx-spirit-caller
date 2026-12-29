@@ -1,7 +1,6 @@
+#include "game/sound_memory.h"
 #include "game/sound_playback.h"
 #include "game/sound_state.h"
-
-extern unsigned char gSoundEntries_Last[];
 
 /* Match the sound index before or after a variation was chosen. */
 int Sound_VisitEntriesById(unsigned int id, void (*callback)(void *, int), int frames) {

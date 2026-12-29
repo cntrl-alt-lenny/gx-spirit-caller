@@ -10,7 +10,7 @@ int Ov002_ResolveRevivalJam(Ov002Effect *self, Ov002Effect *previous) {
     int graveIndex;
     if (self->event != EVENT_STANDBY) {
         unsigned char countdown = (DUEL.turnPlayer == self->player) + 1;
-        Ov002_AddPlayerEffect(self->player, self->id, (u16)((countdown << 4) | 1), self->copy);
+        Ov002_QueueAddPlayerEffect(self->player, self->id, (u16)((countdown << 4) | 1), self->copy);
         return 0;
     }
     if (Ov002_CanActivateSpecialSummonWithFreeZone(self, previous) == 0) {

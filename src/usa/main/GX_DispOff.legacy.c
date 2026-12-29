@@ -1,7 +1,6 @@
+#include "../game/display_mode.h"
 #include "../game/display_load.h"
 #include "../game/display_flag.h"
-
-extern short gGxDisplayMode;
 
 void GX_DispOff(void) {
     volatile unsigned int *reg = (volatile unsigned int *)0x4000000;

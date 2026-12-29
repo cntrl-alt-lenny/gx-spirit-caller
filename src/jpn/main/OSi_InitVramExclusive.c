@@ -1,8 +1,6 @@
+#include "../game/vram_owners.h"
 #include "../game/system_start.h"
 #include <nitro/types.h>
-
-extern s32 gOsVramLockedBanks;
-extern u16 gOsiVramBankOwners[9];
 
 void OSi_InitVramExclusive(void) {
     s32 i;

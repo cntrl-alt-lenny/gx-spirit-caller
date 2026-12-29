@@ -10,8 +10,6 @@ enum {
     STEP_INIT, STEP_FINISH, STEP_OPEN_DIALOG, STEP_CLOSE_DIALOG, STEP_DIALOG, STEP_END
 };
 
-extern SceneStep gOv006_ClearSaveSteps[];
-
 int Ov006_RunClearSaveScene(void) {
     SceneStep step = gOv006_ClearSaveSteps[gOv006_ClearSave.step];
 
@@ -29,7 +27,7 @@ int Ov006_InitClearSave(void) {
     CardData_Load(gSave.language);
     GameText_Load(gSave.language);
     Text_LoadFontsTo(FONT_IN_MEMORY, gOv006_FontMemory, FONT_MEMORY_SIZE);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     gOv006_ClearSave.step = STEP_OPEN_DIALOG;
     return 1;
 }

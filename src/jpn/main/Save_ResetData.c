@@ -1,10 +1,8 @@
+#include "../game/save_fields.h"
 #include "../game/mail_tables.h"
 #include "../game/system_calls.h"
 #include "../game/save_io.h"
 
-/* The label inside sceneStack is only an address base. Direct level stores shift it
- * by 16 bytes, and computing it from gSave changes the store order. */
-extern u16 data_0210585c[0x35];
 #define PLAYER_LEVEL(member) data_0210585c[(SAVE_OFFSET(member) - 0x9f0) / sizeof(u16)]
 
 void Save_ResetData(void) {
@@ -29,5 +27,5 @@ void Save_ResetData(void) {
     Mail_SendSpecial(2);
     Mail_SendSpecial(1);
     Mail_SendSpecial(0);
-    Save_ResetFlags();
+    Save_ResetLooks();
 }

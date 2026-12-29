@@ -2,6 +2,7 @@
 #define GAME_OV002_LIST_H_
 
 #include "game/ov002_choice_ids.h"
+#include "ov002_list_entries.h"
 #include "ov002_turn.h"
 
 /* The list can hold 256 entries. AddToCardList stops advancing the count at 255.
@@ -16,11 +17,8 @@ typedef struct {
 } Ov002CardList;
 
 extern Ov002CardList gOv002_CardList;
-extern Ov002CardWord gOv002_CardListCards[];
-extern u16 gOv002_CardListAreas[];
+
 #define CARD_LIST gOv002_CardList
-#define LIST_CARDS gOv002_CardListCards
-#define LIST_AREAS gOv002_CardListAreas
 
 int Ov002_CanMakeCardListLevelSum(int n, int target);
 void Ov002_ListCardsForExactIdInHandOrDeck(int player, int unused, int card);

@@ -1,11 +1,10 @@
+#include "../game/card_file_data.h"
 #include <nitro/fs.h>
 #include <nitro/os_cache.h>
 #include "../game/file_system.h"
 
 extern int MonsterPicture_Find(const char *path);
 extern void *Memory_AllocForGroup(int size, int alignment, int group);
-
-extern char gMiniMonsterImagePath[];
 
 void *MonsterPicture_Load(char *path) {
     FsFile file;

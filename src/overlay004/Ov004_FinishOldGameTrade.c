@@ -1,6 +1,7 @@
 #include "game/ov004_core.h"
 
-/* The player pays for the card; both lists lose it. */
+/* Only a completed trade costs points and removes the card from both lists.
+ * Both answers clear the selections. Refusing also goes back one step. */
 void Ov004_FinishOldGameTrade(int isDone) {
     ConnectScene *scene = &gOv004_Scene;
     int player, i;

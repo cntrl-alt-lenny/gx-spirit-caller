@@ -13,7 +13,6 @@
 #define DWC_THREAD_STACK_SIZE 0x1000
 #define DWC_THREAD_PRIORITY 0x10
 
-
 /* ---- The HTTP request ---- */
 
 /* Request line of DwcHttpParams.method. */
@@ -72,17 +71,31 @@ typedef struct DwcHttpResult {
 #define DWC_HTTP_RECV_SOCKET_SIZE 0xb68
 #define DWC_HTTP_SEND_SOCKET_SIZE 0x5ea
 
-/* What CPS_SocRegister is given, as far as this code fills it. */
+/* DwcHttp_RegisterSocket passes this layout to CPS_SocRegister. */
+struct CpsSocket;
 typedef struct DwcHttpSocket {
-    u8 unk00[0xc];
+    OSThread *thread;
+    int wait;
+    u8 state, useSsl;
+    u16 localPort;
     void *ssl; /* 0x0c: the DwcHttpSsl of an https request */
-    u8 unk10[0x2c];
+    u32 connectTick, localAddress;
+    u16 remotePort, setRemotePort;
+    u32 remoteAddress, setRemoteAddress;
+    u32 receiveSequence, sendSequence;
+    u16 peerWindow, peerMss;
+    u32 peerAck, segmentCount;
+    int (*udpCallback)(void *data, u32 size, struct CpsSocket *socket);
     int lowRecvBufSize; /* 0x3c */
     char *lowRecvBuf;   /* 0x40 */
-    u8 unk44[4];
+    u32 receiveLength;
     int lowSendBufSize; /* 0x48 */
     char *lowSendBuf;   /* 0x4c */
-    u8 unk50[0x14];
+    int extraRecvBufferSize;
+    char *extraRecvBufferData;
+    int writeBufferSize;
+    u8 *pendingData;
+    u32 pendingLength;
 } DwcHttpSocket; /* 0x64 */
 
 /* The secure connection's work, cleared before each https request. */
@@ -297,5 +310,8 @@ extern void DwcHttp_CleanupBuffer(DwcHttp *http, DwcHttpBuffer *buf);
 extern unsigned int DwcHttp_ClearErrorBit15(unsigned int errors, void *context, int certIndex);
 extern int DwcHttp_ParseHeaderLengths(DwcHttp *self);
 extern int DwcHttp_ParseUrl(DwcHttp *self, const char *text);
+
+extern DwcHttpParams gDwcNetCheckHttpParam;
+extern DwcAuthConfig gDwcNetCheckAuthConfig;
 
 #endif

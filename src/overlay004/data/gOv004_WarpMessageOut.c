@@ -1,4 +1,3 @@
-/* Where the message under construction gets its items. */
-extern char gOv004_WarpMessageItems;
+#include "game/ov004_setup_state.h"
 
-void *gOv004_WarpMessageOut = &gOv004_WarpMessageItems;
+u8 *gOv004_WarpMessageOut = gOv004_WarpMessageItems;

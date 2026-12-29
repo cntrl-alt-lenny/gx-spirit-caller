@@ -2,6 +2,6 @@
 #include "game/ov002_resolve.h"
 
 int Ov002_ResolveApplyPlayerZeroEffect(Ov002Effect *effect) {
-    Ov002_AddPlayerEffect(0, effect->id, 1, 0);
+    Ov002_QueueAddPlayerEffect(0, effect->id, 1, 0);
     return 0;
 }

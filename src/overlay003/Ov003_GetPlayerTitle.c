@@ -10,7 +10,7 @@ char *Ov003_GetPlayerTitle(Janken *janken, int side) {
     if (gSharedState_DuelistIds[side] != 0) {
         return 0;
     }
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     if (side != SIDE_PLAYER) {
         looks = gSharedState.opponentLooks;
     } else {

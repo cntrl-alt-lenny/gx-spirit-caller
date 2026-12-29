@@ -1,12 +1,7 @@
+#include "game/list_node.h"
 #include <nitro/mi.h>
 
 #include "game/object3d.h"
-
-/* The links at the start of a VramBlock. */
-typedef struct ListNode {
-    struct ListNode *prev;
-    struct ListNode *next;
-} ListNode;
 
 extern int List_Unlink(ListNode *node);
 extern void TextureVram_FatalErrorStub(void);

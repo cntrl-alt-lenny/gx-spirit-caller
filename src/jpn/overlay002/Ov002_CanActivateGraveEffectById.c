@@ -9,7 +9,7 @@ int Ov002_CanActivateGraveEffectById(int player, int cardId) {
     Ov002CardWord *card;
     trigger |= (0x400000 | (GRAVE << 16));
     trigger |= (u16)cardId;
-    graveIndex = Ov002_FindLastInGraveById(player, cardId);
+    graveIndex = Ov002_FindLastInGraveByName(player, cardId);
     if (graveIndex < 0) {
         return 0;
     }

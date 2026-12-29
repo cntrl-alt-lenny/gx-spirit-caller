@@ -1,3 +1,4 @@
+#include "../game/ov002_player_fields.h"
 #include "../game/ov002_summon.h"
 #include "../game/ov002_battle.h"
 #include "../game/ov002_display_commands.h"
@@ -8,7 +9,7 @@
 #include "../game/ov002_queue.h"
 #include "../game/ov002_slot_stats.h"
 
-/* The flip triggers read the location through a separate view of the first word. */
+/* The flip triggers read the location through a separate word. A halfword view changes the loads. */
 typedef struct {
     u32 player : 1, slot : 4, rest : 27;
 } Location;
@@ -19,7 +20,6 @@ typedef union {
     } key;
     u32 value;
 } SummonMessage;
-extern char gOv002_Duel_BattlePosition[];
 #define FLIP_TRIGGER(p, s, id) CARD_TRIGGER(TRIGGER_BITS(EVENT_FLIP_SUMMON), p, s, id)
 extern int Card_GetFlipKind(int id);
 extern int Ov002_CheckPackedEffectActivation(u32 packed, u16 copy, int value);
@@ -55,7 +55,7 @@ int Ov002_RunFlipSummon(void) {
         if (Ov002_GetSlotLevel(summon->player, summon->slot) < 3 &&
                 Ov002_CountActiveCards(GOBLIN_FAN) > 0) {
             Ov002_QueueShowActiveCardEffects(-1, GOBLIN_FAN);
-            Ov002_DestroySlotByCardId(summon->player, summon->slot,
+            Ov002_DestroySlotBySourceId(summon->player, summon->slot,
                     Ov002_CountActiveCardsOf(1 - summon->player, GOBLIN_FAN, -1) > 0, summon->card);
             return 1;
         }

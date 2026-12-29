@@ -13,7 +13,7 @@ extern char Ov004_ConnectFirstTime;
 extern char Ov004_SaveUserInfo;
 extern char Ov004_SayUserInfoSaved;
 extern char Ov004_WaitThenLeave;
-extern char Ov004_WaitEightFramesThenLeave;
+extern char Ov004_WaitForLeaveDelay;
 extern char Ov004_StartLogin;
 extern char Ov004_WaitForLogin;
 extern char Ov004_SayNameRefused;
@@ -36,7 +36,7 @@ extern char Ov004_ExchangeForNextDuel;
 extern char Ov004_Disconnect;
 extern char Ov004_Wait;
 extern char Ov004_AskToDisconnect;
-extern char Ov004_LeaveForDuel;
+extern char Ov004_LeaveForDuelOrDeck;
 extern char Ov004_WaitThenGoToMenu;
 extern char Ov004_HandleError;
 extern char Ov004_HandleFatalError;
@@ -57,7 +57,7 @@ void *gOv004_WifiStates[42] = {
     &Ov004_SaveUserInfo,
     &Ov004_SayUserInfoSaved,
     &Ov004_WaitThenLeave,
-    &Ov004_WaitEightFramesThenLeave,
+    &Ov004_WaitForLeaveDelay,
     &Ov004_StartLogin,
     &Ov004_WaitForLogin,
     &Ov004_SayNameRefused,
@@ -80,7 +80,7 @@ void *gOv004_WifiStates[42] = {
     &Ov004_Disconnect,
     &Ov004_Wait,
     &Ov004_AskToDisconnect,
-    &Ov004_LeaveForDuel,
+    &Ov004_LeaveForDuelOrDeck,
     &Ov004_WaitThenGoToMenu,
     &Ov004_HandleError,
     &Ov004_HandleFatalError,

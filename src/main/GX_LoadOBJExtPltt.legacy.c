@@ -1,8 +1,7 @@
+#include "game/gx_banks.h"
+#include "game/gx_dma.h"
 #include <nitro/mi.h>
 #include <nitro/mi_dma.h>
-
-extern int gObjExtPlttAddress;
-extern int gGxDmaChannel;
 
 void GX_LoadOBJExtPltt(void *src, int offset, int size) {
     char *dst = (char *)gObjExtPlttAddress + offset;

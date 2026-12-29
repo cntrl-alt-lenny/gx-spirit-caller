@@ -1,3 +1,6 @@
+#include "game/ov002_board.h"
+#include "game/ov002_position.h"
+#include "game/scene2d.h"
 #include "game/ov002_oam.h"
 #include "game/ov002_list_actions.h"
 
@@ -8,74 +11,47 @@ typedef unsigned int u32;
 
 #include "game/ov002_areas.h"
 
-union Sprite {
+union MenuSprite {
     struct { u32 attr; u16 tile, pad; };
     u32 raw[2];
 };
-struct Pair { int x, y; };
-struct CardTiles { int cards[53], tiles[53]; };
 
-/* The inferred base preserves the virtual call layout used by the slider constructor. */
-struct Control {
-    virtual void draw();
-    int x, y;
-};
-struct Slider : Control {
-    virtual void draw();
-    int hit, pressed, dragPart, thumbOffset, grabOffset, repeatTicks;
-    u8 shown, pad25[3];
-    int width;
-    int border, thumbSize, trackLength;
-    u8 horizontal, pad39[3];
-    int top, min, max, pageSize;
-};
-struct Menu {
-    int active, mode, bits, mask, choice, selection, invalid, cancel;
-    int index, count, scroll, unk2C, row, height, fade;
-    int showResultScroll, cycleChoices, closing, opening, total;
-    int unk50, unk54, pad58[2], cursor, sort;
-    int *cards;
-    int unk6c, *ids, unk74[0x61];
-    Slider slider;
-};
+#include "game/ov002_dialog.h"
 
 extern "C" u32 Card_GetType(int id);
 extern "C" u32 Card_GetAttribute(int id);
 extern "C" u32 Card_GetIcon(int id);
 extern "C" int Card_IsMonster(int id);
-extern "C" int NNS_G2dEntryOamManagerOam(OamManager *manager, const void *entries, int count);
-extern "C" int Ov002_AcquireSmallCardTiles(CardTiles *cache, int cardId);
-extern "C" int Ov002_GetDialogTop(Menu *dialog);
-extern "C" Pair Ov002_GetDialogChoicePosition(Menu *dialog, int index);
-extern "C" int Ov002_GetDisplayedListCardId(Menu *dialog, int index);
-extern "C" int Ov002_GetDisplayedListCardFlags(Menu *dialog, int index);
-extern "C" int Ov002_GetDisplayedListCardArea(Menu *dialog, int index);
-extern "C" int Ov002_GetDisplayedListSelectionOrder(Menu *dialog, int index);
-extern "C" void Ov002_LoadCardListSprites(Menu *menu);
+extern "C" int Ov002_AcquireSmallCardTiles(Ov002SmallCardCache *cache, int cardId);
+extern "C" int Ov002_GetDialogTop(Ov002Dialog *dialog);
+extern "C" Ov002Point Ov002_GetDialogChoicePosition(Ov002Dialog *dialog, int index);
+extern "C" int Ov002_GetDisplayedListCardId(Ov002Dialog *dialog, int index);
+extern "C" int Ov002_GetDisplayedListCardFlags(Ov002Dialog *dialog, int index);
+extern "C" int Ov002_GetDisplayedListCardArea(Ov002Dialog *dialog, int index);
+extern "C" int Ov002_GetDisplayedListSelectionOrder(Ov002Dialog *dialog, int index);
+extern "C" void Ov002_LoadCardListSprites(Ov002Dialog *menu);
 
-extern "C" int gSharedState[]; /* [14] counts frames */
-extern "C" CardTiles gOv002_SmallCardCache;
+/* The C++ slider needs its virtual draw method and constructor.
+ * The menu size assumes the slider ends immediately before the duel banner. */
+Ov002Dialog gOv002_Dialog;
 
-/* The menu size assumes the slider ends immediately before the duel banner. */
-Menu gOv002_Dialog;
-
-static inline void setPosition(Sprite *s, int x, int y) {
+static inline void setPosition(MenuSprite *s, int x, int y) {
     s->attr = (s->attr & 0xfe00ff00) | (y & 255) | ((u32)(x & 511) << 16);
 }
-static inline void setTile(Sprite *s, int offset) { s->tile = (s->tile & ~0x3ff) | (offset / 128); }
-static inline void setAttr(Sprite *s, int x, int y, u32 attr) {
+static inline void setTile(MenuSprite *s, int offset) { s->tile = (s->tile & ~0x3ff) | (offset / 128); }
+static inline void setAttr(MenuSprite *s, int x, int y, u32 attr) {
     s->attr = attr | (y & 255) | ((u32)(x & 511) << 16);
 }
-static inline void setSprite(Sprite *s, int x, int y, u32 attr, int palette, int offset) {
+static inline void setSprite(MenuSprite *s, int x, int y, u32 attr, int palette, int offset) {
     s->attr = attr | (y & 255) | ((u32)(x & 511) << 16);
     s->tile = palette | (offset / 128);
 }
-static inline void drawSprite(Sprite *s) { NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, s,
+static inline void drawSprite(MenuSprite *s) { NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, s,
         1); }
 
 /* Draw the knob and the two arrows. */
 void Slider::draw() {
-    Sprite s;
+    MenuSprite s;
     int moved, knob;
     if (!shown) {
         return;
@@ -101,9 +77,9 @@ void Slider::draw() {
 }
 
 /* Draw the sort buttons, the visible cards with their marks, and the slider. */
-extern "C" void Ov002_DrawCardListStrip(Menu *menu) {
+extern "C" void Ov002_DrawCardListStrip(Ov002Dialog *menu) {
     int colour[6], icons[6];
-    Sprite s;
+    MenuSprite s;
     int i, row;
     int selected, count, a;
     if (menu->fade < 8) {
@@ -125,7 +101,7 @@ extern "C" void Ov002_DrawCardListStrip(Menu *menu) {
     selected = -1;
     if (menu->cursor >= 2) {
         selected = menu->cursor - 2;
-        if (gSharedState[14] & 4) {
+        if (gSharedState.frame & 4) {
             setPosition(&s, selected * 24 + 32, Ov002_GetDialogTop(menu) + 24);
             drawSprite(&s);
         }
@@ -138,7 +114,7 @@ extern "C" void Ov002_DrawCardListStrip(Menu *menu) {
     s.tile = 0;
     count = Ov002_GetCardListCount() > 6 ? 6 : Ov002_GetCardListCount();
     for (a = 0; a < count; a++) {
-        Pair pos = Ov002_GetDialogChoicePosition(menu,a);
+        Ov002Point pos = Ov002_GetDialogChoicePosition(menu,a);
         int index, y, id, flags, special, area;
         index = menu->scroll + a;
         y = pos.y + Ov002_GetDialogTop(menu);
@@ -149,7 +125,7 @@ extern "C" void Ov002_DrawCardListStrip(Menu *menu) {
         /* selection order, digit by digit from the right */
         if ((Ov002_GetListSelectionLimit() > 1 || menu->mode == -72) &&
                 Ov002_GetDisplayedListSelectionOrder(menu,index)) {
-            Sprite n;
+            MenuSprite n;
             int x = pos.x + 2;
             int value = Ov002_GetDisplayedListSelectionOrder(menu,index) % 100;
             int ny = y + 5;
@@ -163,13 +139,13 @@ extern "C" void Ov002_DrawCardListStrip(Menu *menu) {
                 drawSprite(&n);
             }
             setAttr(&n, pos.x - 16, y - 16, 0x80000400);
-            n.tile = 0x3000 | ((0xda80 + (((gSharedState[14] & 16) > 0) << 9)) / 128);
+            n.tile = 0x3000 | ((0xda80 + (((gSharedState.frame & 16) > 0) << 9)) / 128);
             drawSprite(&n);
         }
         /* the frame round the chosen card, its two colours pulsing */
         if (index == menu->index && menu->invalid == 0) {
             int j, fade;
-            Sprite h;
+            MenuSprite h;
             setAttr(&h, pos.x - 16, y - 16, 0x80000400);
             h.tile = 0xb000;
             drawSprite(&h);
@@ -181,7 +157,7 @@ extern "C" void Ov002_DrawCardListStrip(Menu *menu) {
                 colour[3] = 0; colour[4] = 14; colour[5] = 31;
             }
             if (menu->cursor == 0) {
-                int delta = (gSharedState[14] & 31) - 8;
+                int delta = (gSharedState.frame & 31) - 8;
                 fade = (delta < 0 ? -delta : delta) << 5;
                 if (fade >= 256) {
                     fade = 256;
@@ -201,7 +177,7 @@ extern "C" void Ov002_DrawCardListStrip(Menu *menu) {
         /* the property the list is sorted by */
         {
             int by = y + 15;
-            Sprite b;
+            MenuSprite b;
             switch (menu->sort) {
             case 0: case 1: case 5:
                 b.attr = 0x80006400 | (by & 255) | ((u32)((pos.x - 16) & 511) << 16);
@@ -238,7 +214,7 @@ extern "C" void Ov002_DrawCardListStrip(Menu *menu) {
         /* its marks: the first one stays, the others take turns */
         {
             int by = y - 30, n, j;
-            Sprite b;
+            MenuSprite b;
             b.attr = 0x40002400;
             b.tile = 0x1000;
             if (flags & 63) {
@@ -267,7 +243,7 @@ extern "C" void Ov002_DrawCardListStrip(Menu *menu) {
                     icons[n++] = 0xd980;
                 }
                 if (n > 2) {
-                    int pick = (gSharedState[14] >> 5) % (n - 1);
+                    int pick = (gSharedState.frame >> 5) % (n - 1);
                     icons[1] = icons[pick + 1];
                     n = 2;
                 }

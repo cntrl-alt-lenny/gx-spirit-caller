@@ -51,7 +51,7 @@ button's top edge as its left edge too. [`Ov005_UpdateDialog`](../src/overlay005
 [x coordinates 104–151](../include/game/ov005_local.h). At a top edge of 120,
 a valid tap at x = 110 can miss the highlight.
 
-**9. Three wrong map pictures.** [`Ov011_GetPlayerPicture`](../src/overlay011/Ov011_GetPlayerPicture.c) indexes by the low
+**9. Three wrong map pictures.** [`Ov011_GetMapLocationPicture`](../src/overlay011/Ov011_GetMapLocationPicture.c) indexes by the low
 four bits of the map colour. [`Ov011_ShowPictureAt`](../src/overlay011/ov011_picture.c) first finds the place.
 The script lookup gives picture zero for Light House, the Coliseum for Seven
 Spirit Gates and the Haunted Dorm for Dried Well. Whether normal story scenes
@@ -93,7 +93,7 @@ colours. The exact shades are unknown.
 [`Ov002_AiPickTarget`](../src/overlay002/Ov002_AiPickTarget.c) uses the
 [number of copies of Doitsu](../src/overlay002/Ov002_CountInHand.c) as a hand index.
 One copy makes it test the second card, wherever Doitsu is. If Aitsu is
-also face up, a [search for Koitsu](../src/overlay002/Ov002_FindInHandById.c)
+also face up, a [search for Koitsu](../src/overlay002/Ov002_FindInHandByName.c)
 overrides that choice. The target still has to pass the filter.
 
 **42. Card `0x1523` compares a slot with attack values.** With `faceUp` clear,
@@ -140,7 +140,7 @@ Dimension Capsule, Dust Barrier, Swords of Concealing Light and Seismic Shockwav
 **52. A Ritual Summon can bring the wrong card.**
 [`Ov002_CanChooseRitualTribute`](../src/overlay002/Ov002_RitualSpellMatchesMonster.c) allows the Ritual Monster
 itself as a tribute if the hand holds two copies, and does not notice that one is already chosen. With both
-gone, the summon step gets −1 from [`Ov002_FindInHandById`](../src/overlay002/Ov002_FindInHandById.c) and uses
+gone, the summon step gets −1 from [`Ov002_FindInHandByName`](../src/overlay002/Ov002_FindInHandByName.c) and uses
 it as a position. It then reads the word before the hand, which holds the player's flags, as a card. For
 Fortress Whale both copies are needed only if its Level is lowered, for example by A Legendary Ocean. A player
 reports Penguin Soldier in place of Fortress Whale. That it was this case is not proved. The same function
@@ -190,7 +190,7 @@ another card in the chain to get above five. That was not traced in full.
 
 **78. Major Riot ignores a ban on Special Summons.**
 [`Ov002_ResolveMajorRiot`](../src/overlay002/Ov002_ResolveMajorRiot.c) joins two permissions with "or". The
-second, [`Ov002_LacksPlayerEffect1A1B`](../src/overlay002/Ov002_LacksPlayerEffect1A1B.c), is true unless one
+second, [`Ov002_LacksSetBlockingPlayerEffect`](../src/overlay002/Ov002_LacksSetBlockingPlayerEffect.c), is true unless one
 certain effect is on the player, so the first hardly matters. A player whose own Jam Breeding Machine forbids it
 can still Special Summon from the hand.
 
@@ -397,7 +397,7 @@ never lost a good save, and 16 of 1,024 combinations of two cuts gave this fault
 
 **113. More than 255 wins against one friend.** The [record of a friend](../include/game/friend.h) has one byte
 each for wins, losses and draws. [`Ov004_OpenWifiScene`](../src/overlay004/Ov004_OpenWifiScene.c) and
-[`Ov004_DrawUpperScreen`](../src/overlay004/Ov004_DrawUpperScreen.c) count on without a limit, so the 256th win
+[`Ov004_InitWirelessScene`](../src/overlay004/Ov004_DrawSignalAndLinkAnimations.c) count on without a limit, so the 256th win
 gives 0. The list shows 99 at most.
 
 **114. One French answer is not split (EUR).** When Professor Banner asks for a duel, `U72_S4501_BEBTL.bysc`
@@ -861,7 +861,7 @@ reflected damage uses the total instead.
 **56. A duel against yourself.** With the partner spirit whose effect can offer a way out of a duel
 (effect 4), the game may ask before a duel. If the player accepts, the map runs
 [`Ov011_MeetPerson`](../src/usa/overlay011/func_ov011_021cf318.c) again.
-[`Ov011_GetDuelistInPlace`](../src/overlay011/ov011_place_people.c) skips anyone already met, so for a duelist inside a place
+[`Ov011_FindDuelistToTalkToInPlace`](../src/overlay011/ov011_place_people.c) skips anyone already met, so for a duelist inside a place
 it finds nobody and the opponent becomes number 0. [`Duel_RunScene`](../src/main/Duel_RunScene.c) gives number 0
 the player's own name and deck. EUR clears the mark in
 [`StoryEvent_HandleMeeting`](../src/main/StoryEvent_HandleMeeting.c). Duelists outdoors are not affected.

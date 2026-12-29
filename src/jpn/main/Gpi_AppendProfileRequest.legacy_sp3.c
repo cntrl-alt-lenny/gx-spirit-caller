@@ -1,9 +1,5 @@
+#include "../game/profile_text.h"
 #include "../game/buddy_service.h"
-
-extern char gGpiGetProfileRequestText[];    /* \getprofile\\sesskey\ */
-extern char gGpiProfileIdKey[];    /* \profileid\ */
-extern char gGpiRequestIdKey[];    /* \id\ */
-extern char gGpiProfileFinalKey[];    /* \final\ */
 
 int Gpi_AppendProfileRequest(GpConnection **connection, int profileId, int operationId) {
     GpConnection *c = *connection;

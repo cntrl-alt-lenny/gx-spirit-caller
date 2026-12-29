@@ -1,21 +1,11 @@
+#include "../game/ov020_strings.h"
+#include "../game/runtime_string.h"
 #include "../game/ov020_core.h"
 #include <nitro/std.h>
 
-typedef struct {
-    int unk00;
-    u32 language : 3;
-} Save;
+#include "../game/scene2d.h"
 
-extern Save gSave;
-
-extern const char *gOv020_QuizFiles[];
-extern const char gOv020_LanguageMark[];        /* "#" */
-extern const char gOv020_LanguageLetters[];     /* "JEGFIS" */
-
-extern char *STD_SearchString(char *text, const char *pattern);
-
-/* Writes the path of one of the quiz files, with the letter of the current language in place of
- * the "#". */
+/* Replace the # in the file name with the current language letter. */
 void Ov020_MakeQuizPath(char *path, int file) {
     char *mark;
 

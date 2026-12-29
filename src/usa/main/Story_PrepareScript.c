@@ -1,3 +1,4 @@
+#include "../game/story_paths.h"
 #include "../game/duelist.h"
 #include "../game/mail_tables.h"
 #include "../game/player_rewards.h"
@@ -7,7 +8,6 @@
 #include "../game/scene2d.h"
 
 extern void Ov000_RunScriptFile(char *path);
-extern char gNoPersonScriptPath[];
 
 StoryRequest *Story_PrepareScript(void) {
     SavedSystem *system = SAVED_SYSTEM();

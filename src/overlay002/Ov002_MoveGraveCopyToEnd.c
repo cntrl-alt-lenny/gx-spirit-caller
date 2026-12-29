@@ -1,11 +1,8 @@
+#include "game/ov002_player_fields.h"
 #include "game/ov002_duel.h"
 #include "game/ov002_piles.h"
 
-typedef struct { u32 count; char pad4[sizeof(Ov002Player) - sizeof(u32)]; } GraveCount;
-
 #define PLAYER_AT(offset) ((Ov002Player *)((char *)&gOv002_Duel + (offset)))
-
-extern GraveCount gOv002_Duel_GraveCount[]; /* graveCount of player 0 */
 
 /* Moves the card with this copy number to the end of the player's Grave. Those above it move
  * down one. */
@@ -14,7 +11,7 @@ void Ov002_MoveGraveCopyToEnd(int player, int copy) {
     int i;
     Ov002Player *row;
     int offset = (player & 1) * (int)sizeof(Ov002Player);
-    u32 count = gOv002_Duel_GraveCount[player & 1].count;
+    u32 count = gOv002_Duel_GraveCount[player & 1].value;
 
     i = count - 1;
     if (i >= 0) {

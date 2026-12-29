@@ -8,5 +8,5 @@ int Ov002_SlotMatchesFusionRequirement(int requirement, int player, int slot) {
     if (requirement <= LAST_TYPE_REQUIREMENT) {
         return Ov002_GetSlotType(player, slot) == requirement;
     }
-    return Ov002_SlotMatchesCardId(player, slot, requirement);
+    return Ov002_SlotMatchesCardName(player, slot, requirement);
 }

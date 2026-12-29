@@ -167,4 +167,18 @@ extern void Ov006_DestroyPopup(Popup *popup);
 extern void Ov006_DestroyRecipePage(RecipePage *page);
 extern int Ov006_RunClearSaveRequest(void);
 
+extern SceneStep gOv006_CardListSteps[9];
+extern struct PackFiles gOv006_CardListPackTexts;
+extern SceneStep gOv006_ClearSaveSteps[6];
+extern SceneStep gOv006_DeckEditSteps[18];
+extern CardScene gOv006_DeckTune;
+extern SceneStep gOv006_DeckTuneSteps[6];
+extern CardScene gOv006_LimitListScene;
+extern SceneStep gOv006_LimitListSteps[6];
+extern SceneStep gOv006_RecipeViewSteps[9];
+extern CardScene gOv006_SideExchange;
+extern SceneStep gOv006_SideExchangeSteps[6];
+extern CardScene gOv006_TradeList;
+extern SceneStep gOv006_TradeListSteps[6];
+
 #endif /* GAME_OV006_SCENE_H_ */

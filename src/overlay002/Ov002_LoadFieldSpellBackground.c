@@ -1,3 +1,4 @@
+#include "game/ov002_strings.h"
 #include "game/ov002_tables.h"
 #include "game/ov002_view.h"
 
@@ -5,8 +6,6 @@ struct Ov002BoardView;
 #include "game/scene2d.h"
 
 enum { FIELD_PICTURES = 49 };
-
-extern char gOv002_DefaultFieldPathFormat[], gOv002_FieldSpellPathFormat[];
 
 /* A zero ID restores the default field. The layout shifts the map by whole tiles. */
 void Ov002_LoadFieldSpellBackground(struct Ov002BoardView *unusedBoard, int fieldIdOrIndex) {

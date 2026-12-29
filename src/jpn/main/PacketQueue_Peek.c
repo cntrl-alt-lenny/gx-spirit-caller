@@ -1,12 +1,8 @@
 /* A wrap header redirects the reader to the first slot. Leave the packet for PacketQueue_Drop. */
+#include "game/packet_queue_header.h"
 #include <nitro/os_irq.h>
 
 #include "../game/packet_queue.h"
-
-typedef struct {
-    unsigned char type, wrap;
-    unsigned short length;
-} PacketHeader;
 
 void *PacketQueue_Peek(PacketQueue *queue, unsigned int *length) {
     int irq;

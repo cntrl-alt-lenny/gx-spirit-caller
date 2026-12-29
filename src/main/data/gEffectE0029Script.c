@@ -1,9 +1,9 @@
+#include "game/effect_scripts.h"
 #include "game/sprite_scripts.h"
 #include "game/script_commands.h"
 #include "game/script_jumps.h"
 
 #include "game/script_fragments.h"
-extern u32 gEffectE0029ModelCommands0[];
 
 SpriteScript_020d1c90 gEffectE0029Script = {
     SCRIPT_BEGIN,

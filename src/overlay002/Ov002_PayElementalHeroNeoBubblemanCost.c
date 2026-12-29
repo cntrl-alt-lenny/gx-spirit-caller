@@ -30,9 +30,9 @@ int Ov002_PayElementalHeroNeoBubblemanCost(void) {
         player = TURN.selectedPlayer;
         area = TURN.selectedArea;
         offset = TURN.selectedIndex;
-        handIndex = Ov002_FindInHandById(SUMMON.player, METAMORPHOSIS);
+        handIndex = Ov002_FindInHandByName(SUMMON.player, METAMORPHOSIS);
         Ov002_BeginEventGroup();
-        Ov002_SendSlotToGraveByCardId(player, area + offset, 0, 0);
+        Ov002_SendSlotToGraveBySourceCardId(player, area + offset, 0, 0);
         Ov002_SendHandCardToGrave(
                 SUMMON.player, &DUEL.players[SUMMON.player & 1].hand[handIndex], 0);
         Ov002_EndEventGroup();

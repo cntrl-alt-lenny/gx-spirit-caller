@@ -1,3 +1,4 @@
+#include "../game/ov002_strings.h"
 #include "../game/ov002_card_info.h"
 #include "../game/scene2d.h"
 
@@ -6,8 +7,6 @@ enum { TYPE_CHOICE = 7, ICON_TILES = 0x2140, ICON_SIZE = 0x100 };
 struct GraphicsFile;
 extern char *GraphicsFile_GetBackgroundTiles(struct GraphicsFile *file);
 extern void Vram_LoadSubBg0Tiles(void *a, int b, unsigned int c);
-extern char gOv002_AttributeIconsPath[];
-extern char gOv002_CardTypeIconPath[];
 
 /* The cached choice code is an attribute below TYPE_CHOICE, otherwise a monster type. */
 void Ov002_LoadCounterChoiceIcon(Ov002CardInfo *info, int choice) {
@@ -15,7 +14,7 @@ void Ov002_LoadCounterChoiceIcon(Ov002CardInfo *info, int choice) {
     void *tiles;
     int iconIndex;
 
-    int *cachedChoice = &info->unkC;
+    int *cachedChoice = &info->counterChoice;
 
     if (choice == 0 || *cachedChoice == choice) {
         return;

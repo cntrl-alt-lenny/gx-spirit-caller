@@ -1,7 +1,6 @@
 #pragma thumb on
+#include "../game/ov004_values.h"
 #include "ov004_aoss.h"
-
-extern u8 gOv004_AossBlockTypes[];    /* the block's type for each sort */
 
 /* Finds the block of the given sort in a message and reads the networks in it. */
 int Ov004_ReadAossNetworks(int sort, u8 *data, int size, AossNetworks *networks,
@@ -17,7 +16,7 @@ int Ov004_ReadAossNetworks(int sort, u8 *data, int size, AossNetworks *networks,
     }
     for (;;) {
         block = (AossBlock *)data;
-        if (block->type == gOv004_AossBlockTypes[sort]) {
+        if (block->type == ((u8 *)&gOv004_AossBlockTypes)[sort]) {
             break;
         }
         length = Ov004_AossNtohs(block->length) + 4;

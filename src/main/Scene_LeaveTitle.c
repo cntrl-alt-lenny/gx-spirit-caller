@@ -4,7 +4,7 @@
 void Scene_LeaveTitle(void) {
     SharedState *shared = &gSharedState;
 
-    SysWork_ClearField0x810();
+    SysWork_ClearStoryEvent();
     switch (shared->result) {
     case 0:
         Scene_Reset();

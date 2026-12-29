@@ -1,7 +1,5 @@
+#include "../game/gt2_data.h"
 #include "../game/datagrams.h"
-
-extern char gGt2CallbackFileName[];
-extern char gGt2CallbackConnectionAssertText[];
 
 int Gt2_NotifyMessage(Gt2Connection *connection, void *message, int size, int isReliable) {
     if (connection == 0) {

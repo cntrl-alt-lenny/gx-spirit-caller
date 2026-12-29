@@ -92,7 +92,7 @@ extern DuelistList gOv019_List;
 #define NAMES_TILE 0x348
 #define NAME_TILES 12               /* of one row */
 #define NUMBERS_TILE 0x3a8          /* three for each row: won, lost, drawn */
-#define FIRST_PLACE_INSIDE 16       /* ListEntry.place */
+#define FIRST_PLACE_INSIDE 16       /* recorded area */
 
 /* The number of rows that show an entry. */
 #define SHOWN_ROWS(list) ((list)->count > ROWS ? ROWS : (list)->count)
@@ -205,7 +205,7 @@ extern int Ov019_AddDialogSprites(Dialog *dialog);
 extern int Duelist_GetRecord(int duelist, int result);
 extern int Duelist_GetPerson(int duelist);      /* the same number for all numbers of one person */
 /* Duelist_IsPlaceVisible  ListEntry.showPlace */
-extern int Duelist_GetMapPlace(int duelist);      /* ListEntry.place */
+extern int Duelist_GetRecordedArea(int duelist);      /* recorded area */
 /* Story_GetPhase  one of eight parts, from 1 */
 extern int Deck_ChooseForPerson(int person, int phase, int chapter, int part, int firstOnly);
 extern char *Deck_GetName(int index);       /* its name */

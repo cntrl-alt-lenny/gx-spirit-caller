@@ -67,7 +67,7 @@ int Ov002_ResolveMorphingJar2(Ov002Effect *effect) {
             if (Card_IsMonster(id) != 0) {
                 effect->targets[side]--;
                 if ((int)Card_GetLevel(id) < 5 && Ov002_CanSpecialSummonCard(side, id) != 0 &&
-                        Ov002_LacksPlayerEffect1A1B(side) != 0 &&
+                        Ov002_LacksSetBlockingPlayerEffect(side) != 0 &&
                         Ov002_CountFreeMonsterZones(i) > 0 && ((EFFECTS.dieAttempt >> i) & 1)) {
                     Ov002_CopyCardWord(LIST_CARDS, row->deck);
                     return 0x7d;

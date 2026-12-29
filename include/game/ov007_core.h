@@ -126,7 +126,7 @@ extern char *Card_GetName(int id);           /* its name */
 extern void Object3d_Finish(void);                /* frees it */
 /* Object3d_Update  the animations of the models */
 /* Object3d_Draw  draws the models */
-extern int gManualSort, gDepthBufferW;        /* the two bits for the end of a 3D frame */
+#include "display_sort.h"
 /* Text_LoadFontsTo  a font for that memory */
 
 #endif /* GAME_OV007_CORE_H_ */

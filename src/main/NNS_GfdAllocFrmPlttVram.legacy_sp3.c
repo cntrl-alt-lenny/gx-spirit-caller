@@ -1,13 +1,7 @@
+#include "game/palette_heap.h"
 #include "game/texture_vram.h"
 
 typedef unsigned int u32;
-typedef struct {
-    u32 cur;
-    volatile u32 end;
-    u32 base;
-} Heap;
-
-extern Heap gGfdFrmPlttVramState;
 
 u32 NNS_GfdAllocFrmPlttVram(u32 size, int flag, int direction) {
     u32 result = 0;

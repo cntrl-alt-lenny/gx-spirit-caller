@@ -70,7 +70,7 @@ int Ov002_AiGetHighestCachedAttackExcept(int player, int exclude, int checkRestr
 int Ov002_AiGetHighestPositionStat(int player);
 void Ov002_AiGetMonsterStats(int player, int slot, int *stats);
 int Ov002_AiGetPredictedBattleDamage(int player);
-int Ov002_AiHasEquipTargetWith1300Attack(Ov002Effect *effect, Ov002Effect *unusedPrevious);
+int Ov002_AiHasEquipTargetWithAtLeast1300Attack(Ov002Effect *effect, Ov002Effect *unusedPrevious);
 int Ov002_AiIsBattleResistantMonster(int cardId);
 int Ov002_AiIsMultipleAttackMonster(int cardId);
 int Ov002_AiIsRiskyBattleTarget(int id);

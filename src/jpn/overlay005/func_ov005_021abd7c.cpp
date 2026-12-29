@@ -118,7 +118,7 @@ void Ov005_DrawTreeList(TreeList *list) {
         return;
     }
     Text_InitArea(&gTextState, list->width, 32);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     Text_SetColours(15, 1);
     MI_CpuFill8(area, 0, ROW_BUFFERS * sizeof(ListRowArea));
     if (list->iconsPerRow) {

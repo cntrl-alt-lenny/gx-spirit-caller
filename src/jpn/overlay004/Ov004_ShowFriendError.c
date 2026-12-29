@@ -1,6 +1,5 @@
+#include "../game/ov004_strings.h"
 #include "ov004_wifi_task.h"
-
-extern char gOv004_NoText[];
 
 /* An error with a friend does not end the connection: back to the menu. */
 void Ov004_ShowFriendError(WifiTask *task) {

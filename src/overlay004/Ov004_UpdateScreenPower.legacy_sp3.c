@@ -1,7 +1,6 @@
+#include "game/ov004_setup_state.h"
 #include "ov004_wifi.h"
 #include <nitro/pm.h>
-
-extern u8 gOv004_ScreensOff;
 
 static inline int IsLidClosed(void) {
     return (SHARED_KEYS & SHARED_KEYS_LID) >> 15;

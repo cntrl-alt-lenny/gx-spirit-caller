@@ -1,7 +1,7 @@
 #include "../game/save_io.h"
 #include "../game/scene.h"
 #include "../game/text.h"
-#include "game/card_files.h"
+#include "../game/card_files.h"
 #include <nitro/g2.h>
 #include <nitro/gx.h>
 #include <nitro/gx_load.h>
@@ -57,7 +57,7 @@ void ErrorScreen_Show(int error) {
     REG_DB_DISPCNT |= DISPLAY_ON;
     Text_InitArea(&gTextState, 29, 24);
     Text_LoadSingleByteFonts(8);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     CardData_SetWork(&cardData);
     CardData_Load(gSave.language);
     GX_LoadBGPltt(gTextPalette, TEXT_PALETTE_SLOT * PALETTE_SIZE, PALETTE_SIZE);

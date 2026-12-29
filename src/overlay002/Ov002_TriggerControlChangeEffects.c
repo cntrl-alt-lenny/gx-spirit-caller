@@ -1,3 +1,4 @@
+#include "game/ov002_effects.h"
 #include "game/ov002_decision_cards.h"
 #include "game/card_ids.h"
 #include "game/ov002_areas.h"
@@ -5,10 +6,6 @@
 #include "game/ov002_events.h"
 #include "game/ov002_queue.h"
 #include "game/ov002_slot_stats.h"
-
-/* Ov002Node with the source as a bit field, which the code here needs to match. */
-struct Node { u16 source:16; u16 kind:4; u16 rest:12; u16 value; u16 next; };
-extern struct Node gOv002_Duel_EffectNodes[];
 
 /* For a card moving to the other side; from and to are player | slot << 8. Each Ekibyo Drakmord
  * equipped to it gets its counter updated. Ameba and 0x11c9 trigger when they go to a Monster
@@ -28,7 +25,7 @@ void Ov002_TriggerControlChangeEffects(int from, int to) {
         return;
     link = DUEL.players[player & 1].slots[slot].chain;
     while (link != 0) {
-        int source = gOv002_Duel_EffectNodes[link].source;
+        int source = gOv002_Duel_EffectNodes[link].sourceBits;
         int sourcePlayer = source & 0xff;
         int kind = gOv002_Duel_EffectNodes[link].kind;
         int sourceSlot = (source >> 8) & 0xff;

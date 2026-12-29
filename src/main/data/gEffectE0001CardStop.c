@@ -1,3 +1,3 @@
-/* 4-byte scalar in .data. */
+#include "game/script_commands.h"
 
-int gEffectE0001CardStop = 0xf0000000;
+u32 gEffectE0001CardStop[] = { SC_STOP };

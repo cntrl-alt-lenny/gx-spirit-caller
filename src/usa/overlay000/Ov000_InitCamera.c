@@ -14,8 +14,8 @@ void Ov000_InitCamera(int unk140_4, int unk140_9) {
     camera = gOv000_Camera;
     Fill32(0, camera, 4);           /* four bytes only, not the whole camera */
 
-    camera->fovySin = gSinCosTable_From192[215 - 192][0];
-    camera->fovyCos = gSinCosTable_From192[215 - 192][1];
+    camera->fovySin = gSinCosTable_From192[215 - 192].sine;
+    camera->fovyCos = gSinCosTable_From192[215 - 192].cosine;
     camera->aspect = 0x1555;        /* 4/3 */
     camera->nearClip = FX(1);
     camera->farClip = FX(512);

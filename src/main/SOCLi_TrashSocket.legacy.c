@@ -1,8 +1,8 @@
+#include "game/socket_lists.h"
 #include "game/socket_service.h"
 #include <nitro/os_irq.h>
 
 struct Socket;
-extern struct Socket *gSoclTrashSockets;
 
 void SOCLi_TrashSocket(void) {
     int state = OS_DisableIrq();

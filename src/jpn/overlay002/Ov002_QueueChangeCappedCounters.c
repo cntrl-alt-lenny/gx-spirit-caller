@@ -5,7 +5,7 @@
 #include "../game/ov002_queue.h"
 #include "../game/ov002_slot_stats.h"
 
-extern int Card_GetMaxCounters(int card);
+extern int Card_GetSpellCounterLimit(int card);
 extern void Ov002_QueueAddSlotEffect(int player, int slot, u16 effectKey, int kindAndParameter,
         u16 value);
 
@@ -14,7 +14,7 @@ extern void Ov002_QueueAddSlotEffect(int player, int slot, u16 effectKey, int ki
  * fourth counter triggers Tower of Babel. */
 void Ov002_QueueChangeCappedCounters(int player, int slot, int change) {
     int count = Ov002_GetSlotSpellCounterCount(player, slot);
-    int limit = Card_GetMaxCounters(Ov002_GetSlotCardId(player, slot));
+    int limit = Card_GetSpellCounterLimit(Ov002_GetSlotCardId(player, slot));
 
     if (limit == 0) {
         return;

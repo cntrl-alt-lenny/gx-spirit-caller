@@ -19,10 +19,15 @@ typedef struct {
 
 extern SceneEntry gSceneTable[];
 
-typedef struct {
-    unsigned long long seed, multiplier, increment;     /* the step wraps at 64 bits */
-} SceneRandom;
-extern SceneRandom gRandom;
+/* A mode selects a scene index, -1 for none, or a callback with a nonzero top byte. */
+typedef union {
+    int index;
+    SceneStep callback;
+} SceneModeTarget;
+
+extern volatile SceneModeTarget gSceneModeTargets[58];
+
+#include "scene_random.h"
 
 extern int Scene_Run(void);
 extern SceneStep Scene_RequestByMode(int mode);
@@ -43,7 +48,7 @@ extern StoryRequest *SysWork_GetStoryEvent(void);
 extern int SysWork_GetNextScene(void);
 extern void SysWork_SetNextScene(int scene);
 extern void Duel_SetUpStory(int duelist, int duelType, int value);
-extern void Duel_SetUpFixedOpponent(int value);     /* handles story duel type 4 */
+extern void Duel_SetUpFixedOpponent(int unused);     /* handles story duel type 4 */
 
 extern void Main_Init(void);
 extern void Main_RunLoop(void);

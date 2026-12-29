@@ -1,9 +1,7 @@
+#include "../game/ov002_saved_slots.h"
 #include "../game/ov002_battle.h"
 #include "../game/ov002_field_counts.h"
 #include "../game/ov002_slot_stats.h"
-
-extern Ov002Slot gOv002_SavedBattleSlots[];
-extern Ov002Slot gOv002_SavedTargetSlot;
 
 /* Count the player's monsters with this card id that are in Attack Position with their effect
  * on. While a battle is worked out, the two saved battle cards count too. */

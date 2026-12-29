@@ -1,7 +1,6 @@
+#include "game/text_formats.h"
 #include "game/card_data.h"
 #include "game/scene2d.h"
-
-extern char gGameTextIndexPath[], gGameTextPath[];
 
 /* File_Load selects the language from the save. */
 void GameText_Load(int unusedLanguage) {

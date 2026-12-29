@@ -1,16 +1,10 @@
+#include "game/profile_replies.h"
 #include "game/buddy_profiles.h"
 #include "game/buddy_service.h"
 
-typedef struct {
-    char *nick;
-    char *email;
-    GpProfile **out;
-    int isFound;
-} NickSearch;
-
 /* Writes the stored profile with this nick and e-mail address to `out`, or null. */
 int Gpi_FindProfileByNickEmail(GpConnection **connection, char *nick, char *email, GpProfile **out) {
-    NickSearch search;
+    GpNickSearch search;
 
     search.nick = nick;
     search.email = email;

@@ -1,7 +1,6 @@
+#include "../game/archive_data.h"
 #include "../game/card_service.h"
 #include "../game/file_system.h"
-
-extern int gRomArchiveLockId;
 
 /* The function of the card's archive: holds the card's lock from BEGIN to END. */
 int FSi_RomArchiveProc(FsFile *file, int command) {

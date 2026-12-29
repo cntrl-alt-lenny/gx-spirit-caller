@@ -1,7 +1,6 @@
+#include "game/picture_scripts.h"
 #include "game/script_assets.h"
 #include "game/script_commands.h"
-
-extern int gPackPageListSpriteClearValue33;
 
 u32 gPackPageListCursorCommands[16] = {
     SC_SCREEN(OPERAND_NUMBER, 1),

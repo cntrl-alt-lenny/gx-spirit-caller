@@ -1,7 +1,6 @@
+#include "game/effect_scripts.h"
+#include "game/script_assets.h"
 #include "game/script_commands.h"
-
-extern u32 gEffectE0002MotionCommands[];
-extern ScriptModelData gEffectModelData[];
 
 u32 gEffectE0002ModelCommands2[] = {
     SC_SKIP_TEXTURE(OPERAND_NUMBER, OPERAND_NUMBER, 0, 1),

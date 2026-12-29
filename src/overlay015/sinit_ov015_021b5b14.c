@@ -1,3 +1,4 @@
+#include "game/ov015_destructors.h"
 #include "game/destructor.h"
 /* Constructs gOv015_ScrollBar when the overlay is loaded and registers its destructor.
  * src/overlay005/sinit_ov005_021b16e4.c explains the pattern. */
@@ -5,8 +6,6 @@
 #include <runtime/sinit.h>
 
 #include "game/ov015_core.h"
-
-extern DestructorNode gOv015_ScrollBarDestructor;
 
 #pragma define_section INIT ".init" abs32 RX
 #pragma section INIT begin

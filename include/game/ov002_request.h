@@ -32,7 +32,7 @@ void Ov002_RequestMonsterType(int player, int effectId);
 void Ov002_RequestMultipleDiceRolls(int player, int slot, int count);
 void Ov002_RequestNumber(int player, int effectId, int amount);
 void Ov002_RequestRandomDiscard(int player, int opposingEffect, int count);
-void Ov002_RequestRandomHandChoice(int player, int removeCount);
+void Ov002_RequestRandomHandIndexOrRemoval(int player, int removeCount);
 void Ov002_RequestSendHandAsCost(int player, int count, int monstersOnly, int spellsOnly);
 void Ov002_RequestSendHandToGrave(int player, int count, int monstersOnly, int spellsOnly);
 void Ov002_RequestShowOtherDeck(int player);

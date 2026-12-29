@@ -63,8 +63,8 @@ void Ov002_ComputeBaseCardStats(int side, int slot, Ov002CardStats *out)
         break;
     case KING_OF_THE_SKULL_SERVANTS:
         if (active) {
-            int a = Ov002_CountInGrave(side, SKULL_SERVANT);
-            out->baseAttack = a * 1000 + Ov002_CountInGrave(side,
+            int a = Ov002_CountInGraveByExactId(side, SKULL_SERVANT);
+            out->baseAttack = a * 1000 + Ov002_CountInGraveByExactId(side,
                     KING_OF_THE_SKULL_SERVANTS) * 1000;
         }
         break;

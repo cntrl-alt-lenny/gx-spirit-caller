@@ -1,8 +1,8 @@
+#include "game/ov002_player_fields.h"
 #include "game/ov002_areas.h"
 #include "game/ov002_duel.h"
 #include "game/ov002_effect.h"
 
-extern char gOv002_Duel_PlayerFlags[];
 int Ov002_CanActivateLinearAcceleratorCannon(Ov002Effect *self) {
     unsigned int w;
     if (self->event == EVENT_USE_SPELL_TRAP_TABLE) return 0;

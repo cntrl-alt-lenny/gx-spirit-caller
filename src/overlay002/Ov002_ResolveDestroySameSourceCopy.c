@@ -6,6 +6,6 @@ int Ov002_ResolveDestroySameSourceCopy(Ov002Effect *effect) {
     if (effect->copy != COPY(SLOT(effect->player, effect->slot).card)) {
         return 0;
     }
-    Ov002_DestroySlotByCardId(effect->player, effect->slot, 0, 0);
+    Ov002_DestroySlotBySourceId(effect->player, effect->slot, 0, 0);
     return 0;
 }

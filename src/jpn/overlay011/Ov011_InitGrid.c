@@ -292,7 +292,7 @@ void Ov011_LoadWalkGrid(int width, int height, char *path) {
     Ov011_AddGridTiles(&gOv011_WalkGrid, path);
 }
 
-void Ov011_SetWalkGridColours(int blocked) {
+void Ov011_SetWalkGridBlockedColours(int blocked) {
     Ov011_SetBlockedColours(&gOv011_WalkGrid, blocked);
 }
 
@@ -315,9 +315,9 @@ void Ov011_FreeWalkGrid(void) {
 
 /* The random number generator of the OS library. max: 0 for all numbers. */
 static inline u32 getRandomNumber(u32 max) {
-    gRandom.state = gRandom.multiplier * gRandom.state + gRandom.increment;
-    return max == 0 ? (u32)(gRandom.state >> 32)
-        : (u32)(((gRandom.state >> 32) * max) >> 32);
+    gRandom.seed = gRandom.multiplier * gRandom.seed + gRandom.increment;
+    return max == 0 ? (u32)(gRandom.seed >> 32)
+        : (u32)(((gRandom.seed >> 32) * max) >> 32);
 }
 
 /* A tile that is free, as are the four next to it, and that is not at the edge. */

@@ -13,7 +13,7 @@ ElementList WM_GetOtherElements(ScannedNetwork *input) {
         result.count = 0;
         return result;
     }
-    result.count = input->unk3e;
+    result.count = input->elementCount;
     if (result.count == 0) {
         return result;
     }
@@ -21,8 +21,8 @@ ElementList WM_GetOtherElements(ScannedNetwork *input) {
         result.count = sizeof(result.entries) / sizeof(result.entries[0]);
     }
     bytesRead = 0;
-    element = input->unk40;
-    available = input->unk00 * 2 - 0x40;
+    element = input->elements;
+    available = input->lengthInHalfwords * 2 - 0x40;
     for (i = 0; i < result.count; i++) {
         unsigned char length;
 

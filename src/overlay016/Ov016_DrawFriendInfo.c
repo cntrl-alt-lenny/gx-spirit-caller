@@ -15,7 +15,7 @@ void Ov016_DrawFriendInfo(FriendInfo *info, Friend *friend) {
     u16 *wifiLevel, *level;
     char *title, *deck, *name;
 
-    Text_SetLanguage(friend->nameLanguage);
+    Text_SetWidthModeForLanguage(friend->nameLanguage);
     Text_InitArea(&gTextState, INFO_NAME_COLUMNS, 2);
     if (friend->name[0] == 0) {
         name = GameText_Get(0);
@@ -28,7 +28,7 @@ void Ov016_DrawFriendInfo(FriendInfo *info, Friend *friend) {
     Text_DrawWithOutline(&gTextState, name, tiles + INFO_NAME_TILE * TILE_SIZE, 2, 1, 12);
 
     deckX = 0;
-    Text_SetLanguage(friend->deckNameLanguage);
+    Text_SetWidthModeForLanguage(friend->deckNameLanguage);
     Text_InitArea(&gTextState, INFO_COLUMNS, 2);
     if (friend->deckName[0]) {
         deck = friend->deckName;
@@ -47,7 +47,7 @@ void Ov016_DrawFriendInfo(FriendInfo *info, Friend *friend) {
     Text_DrawWithOutline(&gTextState, deck, tiles + INFO_DECK_TILE * TILE_SIZE, deckX + 6, 1, 12);
 
     titleX = 0;
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     Text_InitArea(&gTextState, INFO_COLUMNS, 2);
     if (friend->looks) {
         title = GameText_Get(info->title + TEXT_TITLES);
@@ -65,7 +65,7 @@ void Ov016_DrawFriendInfo(FriendInfo *info, Friend *friend) {
     tiles = G2_GetBG1CharPtr();
     Text_DrawWithOutline(&gTextState, title, tiles + INFO_TITLE_TILE * TILE_SIZE, titleX + 6, 1, 12);
 
-    Text_SetLanguage(LANGUAGE_JAPANESE);
+    Text_SetWidthModeForLanguage(LANGUAGE_JAPANESE);
     Text_InitArea(&gTextState, INFO_LEVEL_COLUMNS, 2);
     MIi_CpuClearFast(0, G2_GetBG1CharPtr() + INFO_LEVEL_TILE * TILE_SIZE,
         INFO_LEVEL_COLUMNS * 2 * TILE_SIZE);
@@ -105,5 +105,5 @@ void Ov016_DrawFriendInfo(FriendInfo *info, Friend *friend) {
     tiles = G2_GetBG1CharPtr();
     Text_DrawWithOutline(&gTextState, (char *)wifiLevel, tiles + INFO_WIFI_TILE * TILE_SIZE,
         (INFO_LEVEL_COLUMNS * 8 - width) / 2, 3, 12);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
 }

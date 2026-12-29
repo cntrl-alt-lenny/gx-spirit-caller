@@ -1,3 +1,4 @@
+#include "../game/ov002_status.h"
 #include "../game/ov002_oam.h"
 #include "../game/ov002_field.h"
 #include "../game/ov002_view.h"
@@ -7,7 +8,6 @@
 #include "../game/ov002_duel_tables.h"
 
 typedef Ov002PilePoint Point;
-typedef struct { unsigned int attr; unsigned short tile; unsigned short pad; } Sprite;
 
 extern void Ov002_GetPileBasePosition(Ov002PilePoint *out, int player, int area);
 
@@ -15,7 +15,7 @@ extern void Ov002_GetPileBasePosition(Ov002PilePoint *out, int player, int area)
    ten cards on an icon for its height, one step for each ten up to three. */
 void Ov002_DrawPile(Ov002PileView *pile) {
     Point position;
-    Sprite digit, icon;
+    Ov002StatusSprite digit, icon;
     Point result;
     int x, rest, y, height;
 
@@ -38,8 +38,8 @@ void Ov002_DrawPile(Ov002PileView *pile) {
         } while (rest != 0);
     }
     Ov002_DrawBoardCard(&pile->top);
-    if (Ov002_GetCardAnimationDelay(&pile->top) != 0 ||
-            Ov002_GetCardAnimationDelay(&pile->second) != 0) {
+    if (Ov002_GetCardAnimationBusyValue(&pile->top) != 0 ||
+            Ov002_GetCardAnimationBusyValue(&pile->second) != 0) {
         if (pile->count > 1) {
             Ov002_DrawBoardCard(&pile->second);
         }

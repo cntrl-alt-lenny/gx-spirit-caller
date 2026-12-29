@@ -6,7 +6,7 @@
 #include "../game/ov002_slot_effects.h"
 
 int Ov002_ResolveMarkPlayerAndCheckSanctuary(Ov002Effect *self, Ov002Effect *previous) {
-    Ov002_AddPlayerEffect(self->player, self->id, 1, 0);
+    Ov002_QueueAddPlayerEffect(self->player, self->id, 1, 0);
     if (!self->effectNegated) {
         if (gOv002_Duel.players[self->player & 1].slots[FIELD_SLOT].faceUp == 0) {
             return 0;

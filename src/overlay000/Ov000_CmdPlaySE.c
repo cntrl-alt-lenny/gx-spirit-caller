@@ -1,4 +1,4 @@
-/* PlaySE(sound): some sounds stand for an ambience, and two go on until they are stopped. */
+/* PlaySE(sound): some sounds select bird calls, and two go on until they are stopped. */
 #include "game/ov000_story.h"
 
 int Ov000_CmdPlaySE(int *args) {
@@ -7,11 +7,11 @@ int Ov000_CmdPlaySE(int *args) {
     switch (sound) {
     case 0xc1:
     case 0xc2:
-        Ov000_SetAmbience(BIRDS_SEAGULLS);
+        Ov000_SetBirdAmbience(BIRDS_SEAGULLS);
         break;
     case 0xc4:
     case 0xc5:
-        Ov000_SetAmbience(BIRDS_OWLS);
+        Ov000_SetBirdAmbience(BIRDS_OWLS);
         break;
     case 0xa0:
     case 0xb0:

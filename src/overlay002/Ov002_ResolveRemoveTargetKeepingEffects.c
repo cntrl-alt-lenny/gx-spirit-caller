@@ -33,10 +33,10 @@ int Ov002_ResolveRemoveTargetKeepingEffects(Ov002Effect *effect) {
                 if (!Card_IsToken(DUEL.players[player & 1].slots[slot].card.id)) {
                     position = DUEL.players[player & 1].slots[slot].value;
                     faceUp = DUEL.players[player & 1].slots[slot].active;
-                    Ov002_AddPlayerEffect(effect->player, effect->id, 0x41,
+                    Ov002_QueueAddPlayerEffect(effect->player, effect->id, 0x41,
                             (u16)((copy << 3) + (Ov002_GetSlotController(player, slot, 1) << 2) +
                                   (position << 1) + faceUp));
-                    Ov002_AddPlayerEffect(effect->player, effect->id, 2, 0);
+                    Ov002_QueueAddPlayerEffect(effect->player, effect->id, 2, 0);
                 }
             }
         }

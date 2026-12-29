@@ -1,6 +1,6 @@
+#include "game/ov004_strings.h"
 #include "ov004_wifi_task.h"
 
-extern char gOv004_KeyGameLevel[];
 #define ANY_LEVEL_SCORE 50
 #define MAX_LEVEL_DIFFERENCE 5
 #define BEGINNER_LEVEL 10

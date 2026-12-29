@@ -1,6 +1,5 @@
+#include "../game/thread_state.h"
 #include "../game/sockets.h"
-
-extern OSThreadInfo gOsThreadInfo;
 
 void CPS_SetUdpCallback(int callback) {
     CpsSocket *socket = gOsThreadInfo.current->socket;

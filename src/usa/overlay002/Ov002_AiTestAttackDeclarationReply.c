@@ -1,3 +1,4 @@
+#include "../game/ov002_player_fields.h"
 #include "../game/ov002_battle.h"
 #include "../game/ov002_ai.h"
 #include "game/ov002_ai_cards.h"
@@ -8,11 +9,6 @@
 #include "../game/ov002_prediction.h"
 #include "../game/ov002_slot_stats.h"
 
-struct Field { u16 value; char pad[18]; };
-struct Rows { struct Field cards[12]; char pad[1912]; };
-struct Count { unsigned value; char pad[2148]; };
-extern struct Count gOv002_HandCounts[], gOv002_Duel_PlayerFlags[];
-extern struct Rows gOv002_Duel_BattlePosition[];
 extern unsigned int Card_GetLevel(int id);
 extern int Card_GetAttack(int id);
 extern int Card_IsFusion(int id);
@@ -21,8 +17,8 @@ extern int Card_GetFlipKind(int id);
 extern int Card_IsSpecialSummonOnly(int card);
 #define LIFE(p) DUEL.players[(p) & 1].lifePoints
 #define ID(p, i) SLOT(p, i).card.id
-#define POSITION_AT(p, i) gOv002_Duel_BattlePosition[(p)&1].cards[i].value
-#define FACE_UP_AT(p, i) ((struct Rows *)gOv002_Duel_SlotActive)[(p) & 1].cards[i].value
+#define POSITION_AT(p, i) gOv002_Duel_BattlePosition[(p)&1].slots[i].battlePosition
+#define FACE_UP_AT(p, i) ((Ov002FaceUpRow *)gOv002_Duel_SlotActive)[(p) & 1].slots[i].faceUp
 
 int Ov002_AiTestAttackDeclarationReply(Ov002Effect *effect, Ov002Effect *previous) {
     int side, targetSlot, attack, player, defense, direct, attackerSlot, target;

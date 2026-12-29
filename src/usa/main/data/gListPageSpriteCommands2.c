@@ -1,7 +1,6 @@
+#include "../../game/list_scripts.h"
+#include "../../game/script_assets.h"
 #include "../../game/script_commands.h"
-
-extern int gListPageSpriteHide;
-extern ScriptSpriteData gTrunkSprites[];
 
 u32 gListPageSpriteCommands2[5] = {
     SC_SCREEN(OPERAND_NUMBER, 1),

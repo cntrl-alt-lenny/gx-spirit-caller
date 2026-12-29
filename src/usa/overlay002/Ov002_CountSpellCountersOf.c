@@ -1,7 +1,7 @@
 #include "../game/ov002_field.h"
 #include "../game/ov002_counters.h"
 
-/* The total on the player's face-up cards. */
+/* Each occupied face-up slot contributes its spell counter count. */
 int Ov002_CountSpellCountersOf(int player) {
     int slot;
     int total = 0;

@@ -25,7 +25,7 @@ enum {
     WIFI_SAVE_USER_INFO,
     WIFI_USER_INFO_SAVED,
     WIFI_WAIT_THEN_LEAVE,
-    WIFI_WAIT_EIGHT_FRAMES_THEN_LEAVE,
+    WIFI_WAIT_FOR_LEAVE_DELAY,
     WIFI_START_LOGIN,
     WIFI_WAIT_FOR_LOGIN,
     WIFI_NAME_REFUSED,
@@ -43,7 +43,7 @@ enum {
     WIFI_DISCONNECT,
     WIFI_WAIT,
     WIFI_ASK_TO_DISCONNECT,
-    WIFI_LEAVE_FOR_DUEL,
+    WIFI_LEAVE_FOR_DUEL_OR_DECK,
     WIFI_WAIT_THEN_MENU,
     WIFI_ERROR,
     WIFI_FATAL_ERROR,
@@ -184,7 +184,7 @@ extern void OS_HaltForever(void);                /* stops the console */
 
 /* Main's own task for the link, Wifi_StartLinkTask starts it. */
 extern u64 Wifi_StartLinkTask(void);
-extern int Wifi_HasWaitingFriend(void);                 /* is a friend waiting? */
+extern int Wifi_HasOnlineFriend(void);                 /* is a friend waiting? */
 extern u8 *Wifi_GetDuplicateFriendMap(void);                 /* which friends are the same as another one */
 extern void Wifi_ClearDuplicateFriendMap(void);                /* forgets that */
 

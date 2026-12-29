@@ -8,7 +8,7 @@ extern u64 _ll_udiv(u64, u64);
 extern void WaitByLoop();
 extern unsigned short gDwcBackupFifoResult;
 extern int gDwcBackupNvramDone;
-extern unsigned char data_0219d9c0[];
+extern unsigned char gDwcBackupStatusBuffer[];
 static inline int send1(u32 a, u32 b, u32 c) {
     if (PXI_SendWordByFifo(4, ((a >> 16) & 0xff) | 0x02002300, 0) < 0) return 0;
     if (PXI_SendWordByFifo(4, (a & 0xffff) | 0x10000, 0) < 0) return 0;
@@ -27,9 +27,9 @@ static inline int send2(u32 a, u32 b, u32 c) {
     return 1;
 }
 static inline int send3(u32 a, u32 b, u32 c) {
-    if (PXI_SendWordByFifo(4, 0x02002200 | ((u32)data_0219d9c0 >> 24), 0) < 0) return 0;
-    if (PXI_SendWordByFifo(4, (((u32)data_0219d9c0 >> 8) & 0xffff) | 0x10000, 0) < 0) return 0;
-    if (PXI_SendWordByFifo(4, (((u32)data_0219d9c0 << 8) & 0xff00) | 0x01020000, 0) < 0) return 0;
+    if (PXI_SendWordByFifo(4, 0x02002200 | ((u32)gDwcBackupStatusBuffer >> 24), 0) < 0) return 0;
+    if (PXI_SendWordByFifo(4, (((u32)gDwcBackupStatusBuffer >> 8) & 0xffff) | 0x10000, 0) < 0) return 0;
+    if (PXI_SendWordByFifo(4, (((u32)gDwcBackupStatusBuffer << 8) & 0xff00) | 0x01020000, 0) < 0) return 0;
     return 1;
 }
 int DwcBackup_RunFifoTransaction(u32 state, u32 a, u32 b, u32 c) {
@@ -63,13 +63,13 @@ int DwcBackup_RunFifoTransaction(u32 state, u32 a, u32 b, u32 c) {
             case 3: state = 5; break;
             case 4:
             case 5:
-                DC_InvalidateRange(data_0219d9c0, 1);
+                DC_InvalidateRange(gDwcBackupStatusBuffer, 1);
                 if (state == 4) {
-                    if (data_0219d9c0[0] & 2) state = 3;
+                    if (gDwcBackupStatusBuffer[0] & 2) state = 3;
                     else return 0;
                 } else {
-                    if (!(data_0219d9c0[0] & 1)) return 1;
-                    if ((data_0219d9c0[0] & 0x20) || _ll_udiv((OS_GetTick() - start) << 6, 0x82ea) > 4000) state = 6;
+                    if (!(gDwcBackupStatusBuffer[0] & 1)) return 1;
+                    if ((gDwcBackupStatusBuffer[0] & 0x20) || _ll_udiv((OS_GetTick() - start) << 6, 0x82ea) > 4000) state = 6;
                     else WaitByLoop(0x4000);
                 }
                 break;

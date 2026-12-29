@@ -1,3 +1,6 @@
+#include "../game/ov002_board.h"
+#include "game/ov002_position.h"
+#include "../game/ov002_status.h"
 #include "../game/ov002_oam.h"
 #include "../game/angle_tables.h"
 #include "../game/ov002_card_search.h"
@@ -11,19 +14,17 @@
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
-typedef struct { int x,y; } Point;
-typedef struct { u16 side:1, area:5, index:8, pad:2; } Bits;
-typedef struct { u32 attr; u16 tile; u16 pad; } Sprite;
-extern void Ov002_GetBoardPosition(Point *out, struct Ov002BoardEntries *board, int player, int area, int index);
+
+extern void Ov002_GetBoardPosition(Ov002Point *out, struct Ov002BoardEntries *board, int player, int area, int index);
 extern void MTX_Rot22_(int *matrix, int a, int b);
 extern void MTX_ScaleApply22(int *in, int *out, int m01, int m23);
 
 void Ov002_DrawMaterialMarks(Ov002BoardMarkers *self) {
     int graveDrawn, i;
     int temp[4], scaled[4], matrix[4];
-    Sprite sprite;
-    Point hpos, pos, hp, p;
-    Bits fading, location;
+    Ov002StatusSprite sprite;
+    Ov002Point hpos, pos, hp, p;
+    Ov002BoardLocation fading, location;
     int copy, packed, n, angle, scale;
 
     if (self->markCount == 0 && self->markFade == 0) {
@@ -40,13 +41,13 @@ void Ov002_DrawMaterialMarks(Ov002BoardMarkers *self) {
             copy = self->copies[self->markCount];
         }
         packed = Ov002_FindCard(copy);
-        fading.side = (u8)packed;
+        fading.player = (u8)packed;
         fading.area = (u8)((u16)packed >> 8);
         fading.index = (u16)((u32)packed >> 16);
         if (fading.area == HAND) {
-            Ov002_ScrollHandToCard(self->entries.hands + fading.side, fading.index);
+            Ov002_ScrollHandToCard(self->entries.hands + fading.player, fading.index);
         }
-        Ov002_GetBoardPosition(&hp, &self->entries, fading.side, fading.area, fading.index);
+        Ov002_GetBoardPosition(&hp, &self->entries, fading.player, fading.area, fading.index);
         hpos = hp;
         n = self->markFade;
         scale = n < 16 ? n : 16;
@@ -83,7 +84,7 @@ void Ov002_DrawMaterialMarks(Ov002BoardMarkers *self) {
             copy = self->copies[i];
         }
         packed = Ov002_FindCard(copy);
-        location.side = (u8)packed;
+        location.player = (u8)packed;
         location.area = (u8)((u16)packed >> 8);
         location.index = (u16)((u32)packed >> 16);
         if (location.area == GRAVE) {
@@ -92,11 +93,11 @@ void Ov002_DrawMaterialMarks(Ov002BoardMarkers *self) {
             }
             graveDrawn = 1;
         }
-        if (location.area == HAND && Ov002_IsHandIndexInView(self->entries.hands + location.side,
+        if (location.area == HAND && Ov002_IsHandIndexInView(self->entries.hands + location.player,
                 location.index) == 0) {
             continue;
         }
-        Ov002_GetBoardPosition(&p, &self->entries, location.side, location.area, location.index);
+        Ov002_GetBoardPosition(&p, &self->entries, location.player, location.area, location.index);
         pos = p;
         sprite.attr = (sprite.attr & 0xfe00ff00) | ((pos.y - 16) & 255) | (((pos.x - 16) & 511) <<
                 16);

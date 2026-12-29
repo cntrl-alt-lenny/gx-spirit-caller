@@ -1,9 +1,5 @@
+#include "game/shared_work.h"
 #include <nitro/pxi.h>
-
-typedef struct {
-    char pad0[0x388];
-    unsigned int ready[2];
-} SharedWork;
 
 /* Each processor sets a tag bit on callback registration and clears it on removal. */
 int PXI_IsCallbackReady(int tag, int processor) {

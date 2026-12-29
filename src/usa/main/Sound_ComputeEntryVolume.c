@@ -1,13 +1,8 @@
+#include "../game/sound_ramp.h"
 #include "../game/sound_playback.h"
 #include "../game/sound_state.h"
 
-typedef struct {
-    unsigned short value;
-    char pad[sizeof(CategoryVolume) - sizeof(unsigned short)];
-} CategoryScale;
-
 extern int Div(int num, int denom);
-extern CategoryScale gSoundCategoryVolumes_Scale[];
 
 int Sound_ComputeEntryVolume(SoundEntry *entry) {
     int category = 0;

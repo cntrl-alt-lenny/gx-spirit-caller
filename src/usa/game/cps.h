@@ -185,7 +185,9 @@ struct CpsSocket {
     u32 receiveLength;   /* 0x44: bytes waiting in receiveBuffer */
     u32 sendCapacity;    /* 0x48 */
     u8 *sendBuffer;      /* 0x4c: outgoing frames are built here */
-    u8 unk50[0xc];
+    int extraRecvBufferSize;
+    char *extraRecvBufferData;
+    int writeBufferSize;
     u8 *pendingData;   /* 0x5c: data not yet sent */
     u32 pendingLength; /* 0x60 */
 }; /* 0x64 */
@@ -411,13 +413,12 @@ typedef struct CpsReassembly {
 
 /* ---- Shared data ---- */
 
-extern OSThreadInfo gOsThreadInfo;
+#include "../game/thread_state.h"
 #include "../game/cps_addresses.h"
-extern void *(*gCpsAlloc)(u32 size);
-extern u8 gOwnMacAddress[]; /* our MAC address */
+#include "../game/cps_alloc.h"
+#include "../game/cps_link.h"
 extern CpsSslSession gSslSessionCache[CPS_SSL_SESSION_COUNT];
 extern u16 gSslCipherSuites[2]; /* the suites we offer and accept: SSL_RSA_RC4_128_... */
-
 
 extern CpsArpEntry gArpCache[CPS_ARP_ENTRY_COUNT];
 
@@ -483,5 +484,9 @@ extern int CPS_CalmDown(void);
 extern void CPSi_rc4_crypt(CpsRc4 *ctx, unsigned char *data, int length);
 extern void CPSi_rc4_init(unsigned char *ctx, unsigned char *key, int length);
 extern void CPSi_sha1_result_prng(CpsSha1 *c, void *out);
+
+extern CpsReassembly gIpFragments[CPS_REASSEMBLY_COUNT];
+extern CpsSocket gCpsMaintenanceSocket;
+extern CpsSocket gCpsResetSocket;
 
 #endif

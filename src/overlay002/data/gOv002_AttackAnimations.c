@@ -1,13 +1,5 @@
+#include "game/ov002_values.h"
 #include "game/ov002_animation.h"
-
-extern short gOv002_AttackSoundTicksAt0And9[];
-extern short gOv002_AttackSoundTicksAt0And9And17[];
-extern short gOv002_AttackSoundTicksAt0And7And16And24[];
-extern short gOv002_AttackSoundTicksAt0And16[];
-extern short gOv002_AttackSoundTicksAt0And16And32[];
-extern short gOv002_AttackSoundTicksAt0And13And26And39[];
-extern short gOv002_AttackSoundTicksAt0And6[];
-extern short gOv002_AttackSoundTicksAt0And10[];
 
 Ov002AttackAnimation gOv002_AttackAnimations[BATTLE_SOUND_ROWS] = {
     { 0, 30, { 97, 97, 97 }, 0,

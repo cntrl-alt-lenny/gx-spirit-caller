@@ -1,9 +1,4 @@
-/* The start of an archive file (NARC). */
-typedef struct NarcHeader {
-    unsigned int    magic;          /* +0x00 */
-    unsigned short  byteOrder;      /* +0x04 */
-    unsigned short  version;        /* +0x06 */
-} NarcHeader;
+#include "game/file_system.h"
 
 int IsValidArchiveBinary(NarcHeader *header) {
     if (header->magic != 0x4352414e) {

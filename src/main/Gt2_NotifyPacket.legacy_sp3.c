@@ -1,7 +1,5 @@
+#include "game/gt2_data.h"
 #include "game/datagrams.h"
-
-extern char gGt2SocketAssertText[];
-extern char gGt2CallbackFileName[];
 
 /* Shows the game a datagram that was sent or has arrived. Returns 0 if the socket was freed. */
 int Gt2_NotifyPacket(Gt2Socket *socket, Gt2Connection *connection, int address, int port,

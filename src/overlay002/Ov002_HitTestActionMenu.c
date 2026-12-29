@@ -1,20 +1,18 @@
+#include "game/ov002_board_selection.h"
+#include "game/ov002_position.h"
 #include "game/ov002_view.h"
 struct Ov002BoardEntries;
 #include "game/ov002_buttons.h"
 
-typedef struct { int x, y; } Point;
-
-extern struct { char pad[0x90]; Ov002Selection selection; } data_ov002_022d1910;
-extern Ov002BoardView gOv002_BoardView;
-extern void Ov002_GetBoardPosition(Point *out, struct Ov002BoardEntries *board, int player, int area, int index);
+extern void Ov002_GetBoardPosition(Ov002Point *out, struct Ov002BoardEntries *board, int player, int area, int index);
 
 int Ov002_HitTestActionMenu(Ov002ActionMenu *menu, int x, int y) {
     Ov002Selection selection;
-    Point centre, result;
+    Ov002Point centre, result;
     int top, left, width, delta;
 
     if (menu->active != 0 && menu->count > 0) {
-        selection = data_ov002_022d1910.selection;
+        selection = data_ov002_022d1910.cursor;
         Ov002_GetBoardPosition(&result, &gOv002_BoardView.entries, selection.location.player,
                 selection.location.area, selection.location.index);
         centre = result;

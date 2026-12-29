@@ -28,7 +28,7 @@ int Ov002_ResolveEquipSelfOrChangeLifePoints(Ov002Effect *effect, Ov002Effect *p
                 (u16)((u8)BATTLE.player | ((u8)BATTLE.slot << 8)));
         Ov002_QueueAddSlotEffect(BATTLE.other, zone, effect->id, 0x21, 0);
     } else {
-        Ov002_DestroySlotByCardId(effect->player, effect->slot, 0, effect->id);
+        Ov002_DestroySlotBySourceId(effect->player, effect->slot, 0, effect->id);
     }
     Ov002_QueueCommand(DUEL_CMD_RESUME_BATTLE_AT_STEP_NINE, 0, 0, 0);
     return 0;

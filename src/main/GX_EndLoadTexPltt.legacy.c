@@ -1,9 +1,8 @@
+#include "game/gx_dma.h"
+#include "game/gx_banks.h"
 #include "game/texture_load.h"
 #include <nitro/gx.h>
 #include <nitro/mi.h>
-
-extern int gGxDmaChannel;
-extern int gGxTexPlttLoadBank;
 
 void GX_EndLoadTexPltt(void) {
     if (gGxDmaChannel != -1) {

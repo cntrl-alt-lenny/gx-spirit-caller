@@ -1,7 +1,5 @@
+#include "../../game/effect_scripts.h"
 #include "../../game/script_commands.h"
-
-extern u32 gEffectE1125LetterCommonCommands[];
-extern int gEffectE1125LetterStop;
 
 u32 gEffectE1125Letter2Commands[] = {
     SC_SET(34, 2),

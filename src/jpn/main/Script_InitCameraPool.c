@@ -1,4 +1,5 @@
 /* Keep the pool header initialised here. The code needs two references to its address. */
+#include "../game/scene2d.h"
 #include "../game/display_load.h"
 #include "../game/model_resources.h"
 #include "../game/object_model.h"
@@ -9,27 +10,22 @@
 #include <nnsys/fnd.h>
 #include <nnsys/gfd.h>
 
-typedef struct {
-    void *vtable;
-    int a, b, state;
-} Object;
-
 #include "../game/script_objects.h"
 
 typedef struct {
     ScriptCamera *entries;
     int count;
-} Pool;
+} ScriptCameraPool;
 
 struct Object3dView;
-Pool gScriptCameraPool = { 0 };
+ScriptCameraPool gScriptCameraPool = { 0 };
 
 int Script_InitCameraPool(int count) {
-    Pool *pool = &gScriptCameraPool;
-    Object object;
+    ScriptCameraPool *pool = &gScriptCameraPool;
+    Allocator object;
     u32 flags;
 
-    Fill32(0, pool, sizeof(Pool));
+    Fill32(0, pool, sizeof(ScriptCameraPool));
     pool->count = count;
     if (pool->entries == 0) {
         int size = pool->count * sizeof(ScriptCamera);
@@ -66,7 +62,7 @@ int Script_InitCameraPool(int count) {
 }
 
 int Script_FreeCameraPool(void) {
-    Pool *pool = &gScriptCameraPool;
+    ScriptCameraPool *pool = &gScriptCameraPool;
     u32 mode;
 
     if (pool->entries != 0) {
@@ -80,7 +76,7 @@ int Script_FreeCameraPool(void) {
 }
 
 ScriptCamera *Script_CreateCamera(const void *value) {
-    Pool *pool = &gScriptCameraPool;
+    ScriptCameraPool *pool = &gScriptCameraPool;
     ScriptCamera *slot;
     int i;
 

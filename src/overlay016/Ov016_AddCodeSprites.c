@@ -76,7 +76,7 @@ int Ov016_AddCodeSprites(CodeInput *input) {
         frame++;
     }
     Ov016_AddSprite(&gOv016_Menu, 0, frame, button);
-    button = &gOv016_EraseAllButton;
+    button = &gOv016_EraseAllButton.eraseAll;
     n = gSave.language;
     frame = n == LANGUAGE_JAPANESE ? FRAME_ERASE_ALL_JAPANESE : FRAME_ERASE_ALL + n * 2;
     if (Ov016_IsTouchInRect(button) && blocked == 0) {

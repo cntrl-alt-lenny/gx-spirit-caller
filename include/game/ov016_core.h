@@ -121,8 +121,13 @@ extern CodeInput gOv016_CodeInput;
 #define CODE_DIGIT_X(index, group) (218 - (index) * 17 - (group) * 4)
 
 /* The buttons of the page, one table; the digits follow the last one, in the order 0 to 9. */
-extern Button gOv016_CodeButtons[], gOv016_LeftButton, gOv016_RightButton, gOv016_OkButton,
-    gOv016_EraseAllButton;
+extern Button gOv016_CodeButtons[], gOv016_LeftButton, gOv016_RightButton, gOv016_OkButton;
+typedef struct {
+    Button eraseAll;
+    Button digits[10];
+    u16 padding;
+} CodeButtonTail;
+extern CodeButtonTail gOv016_EraseAllButton;
 enum {
     BUTTON_BACK, BUTTON_LEFT, BUTTON_RIGHT, BUTTON_OK, BUTTON_ERASE_ALL, BUTTON_DIGITS,
     CODE_BUTTONS = 15
@@ -360,5 +365,11 @@ extern int Save_ReadFriends(Friend *friends);  /* loads the friends */
 extern int Save_WriteFriends(Friend *friends);  /* saves them */
 extern int Save_NextLastMetNumber(void);             /* the next number for Friend.lastMet */
 extern void MI_CpuCopyBytes(const void *src, void *dst, int size);    /* copies bytes */
+
+/* The original reaches friendsChanged from a label 0x1000 after gOv016_SceneState. */
+extern struct {
+    char pad00[0x3f4];
+    int friendsChanged;
+} data_ov016_021ba740;
 
 #endif /* GAME_OV016_CORE_H_ */

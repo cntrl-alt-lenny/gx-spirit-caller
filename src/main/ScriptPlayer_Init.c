@@ -1,8 +1,7 @@
+#include "game/script_tables.h"
 #include "game/script_state.h"
 
 #include <nitro/mi.h>
-
-extern int gScriptDefaultLimits[SCRIPT_TYPES];       /* default limits by object type */
 
 int ScriptPlayer_Init(void) {
     ScriptPlayer *player = &gScriptPlayer;

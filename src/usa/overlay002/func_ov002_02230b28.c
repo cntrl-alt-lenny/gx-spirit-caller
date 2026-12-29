@@ -1,9 +1,7 @@
+#include "../game/ov002_duel_labels.h"
 #include "../game/ov002_battle.h"
 #include "../game/ov002_chain.h"
 #include "../game/ov002_summon.h"
-
-extern int gOv002_BattleSides_Slot[];      /* BATTLE.sides[0].slot */
-extern int gOv002_BattleSides_CardCopy[];
 
 /* Turns the monster that this card battled to Defence Position. */
 int Ov002_ResolveTurnBattlePartnerToDefence(Ov002Effect *effect) {

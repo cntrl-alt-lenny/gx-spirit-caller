@@ -1,8 +1,7 @@
+#include "../game/gs_service_data.h"
 #include <runtime/string.h>
 
 #include "../game/server_browser.h"
-
-extern unsigned char gGsServerListEndAddress[];   /* ff ff ff ff: the address that ends the list */
 
 /* Reads one entry of the list and adds its server. Returns the bytes read; 0 if the entry is not
  * all there, -1 at the end of the list, -2 without memory. */

@@ -8,7 +8,7 @@ void DwcAp_HandleFoundAccessPoint(DwcApFound *rec) {
     DwcApWork *g;
     g = DwcAp_GetWorkBlock(0x10);
 
-    ((unsigned char *)DwcAp_GetWorkBlock(1))[0xb] = 1;
+    ((DwcApContext *)DwcAp_GetWorkBlock(1))->foundAccessPoint = 1;
     switch (DwcAp_GetState()) {
     case 3:
         flag = g->channel;

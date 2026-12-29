@@ -1,3 +1,6 @@
+#include "game/dwc_match_data.h"
+#include "game/dwc_service_data.h"
+#include "game/buddy_status.h"
 #include "game/buddy_profiles.h"
 #include "game/dwc_login.h"
 #include "game/string_source.h"
@@ -6,15 +9,6 @@
 
 #include "game/dwc_match.h"
 
-/* A buddy's status, GpBuddyStatus of dwc_session.h; that header cannot stand beside dwc_match.h. */
-typedef struct GpBuddyStatus {
-    int profileId;
-    int status;
-    char statusText[0x100];
-    char location[0x100];
-    unsigned int address;
-    int port;
-} GpBuddyStatus;
 #define PRESENCE_SEARCHING_FRIENDS 4
 
 struct DwcRecord; /* game/dwc_record.h */
@@ -24,8 +18,6 @@ struct GpConnection;
 struct GpConnection;
 extern int Gp_GetBuddyStatus(struct GpConnection **connection, int index, GpBuddyStatus *out);
 extern int Dwc_ReadDelimitedValue(char *key, char *value, char *text, int separator);
-extern char gDwcMatchMaxMembersKey[]; /* "FME": must equal maxMembers */
-extern char gDwcStatusMdfKey[]; /* "MDF": only has to be there */
 
 /* Asks the next listed friend who searches too, with the same version and number of players, for a
  * match. `stayOnCurrent`: begins with the friend at friendCursor, not with the one after. A request

@@ -1,7 +1,5 @@
+#include "../game/ov004_strings.h"
 #include "ov004_wifi.h"
-
-extern char gOv004_WhNewChildText[];    /* "StartParent - new child (aid %x) connected\n" */
-extern char gOv004_WhChildLeftText[];    /* "StartParent - child (aid %x) disconnected\n" */
 
 /* Start exchanging packets or update the set of connected consoles. */
 void Ov004_HandleWhParentEvent(union WmEvent *event) {

@@ -1,8 +1,8 @@
+#include "../game/dwc_ap.h"
+#include "../game/gs_sockets.h"
 #include <nitro/os_time.h>
 #include "../game/dwc_session.h"
 
-extern unsigned int SOC_GetHostID(void);
-extern void DwcAp_ApplyDnsServers(DwcApWork *work);
 extern unsigned long long _ll_udiv(unsigned long long a, unsigned long long b);
 
 /* Allow ten seconds for an address. Setting 1 skips the subsequent connection check. */

@@ -1,3 +1,4 @@
+#include "game/float_formats.h"
 #include "game/format_text.h"
 #include "game/character_tables.h"
 
@@ -9,9 +10,6 @@
 #include "game/base_ten.h"
 
 #define CHAR_CLASS_UPPER 0x200
-
-extern char gNegativeInfinityUpper[], gMinusInfLowerText[], gUpperNegativeNanText[],
-    gMinusNanLowerText[], gInfText[], gInfinityText[], gNanUpperString[], gNanStringLower[];
 
 static inline int isUpper(int c) {
     return c < 0 || c >= 128 ? 0 : gCharClasses[c] & CHAR_CLASS_UPPER;

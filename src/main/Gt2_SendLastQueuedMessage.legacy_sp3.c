@@ -1,7 +1,5 @@
+#include "game/gt2_data.h"
 #include "game/datagrams.h"
-
-extern char gGt2MessageLengthAssertText[];        /* "len > 0" */
-extern char gGt2MessageFileName[];        /* "gt2Message.c" */
 
 /* Sends the newest message of the send buffer. Its header acknowledges what was received, so no
  * separate acknowledgement is due any more. */

@@ -1,10 +1,5 @@
 #include "../game/ov006_core.h"
 
-/* gOv006_Filters[0][FILTER_FRAME] and so on: the original has these addresses by themselves. */
-extern short gOv006_Filters_Frame[][FILTERS], gOv006_Filters_Level[][FILTERS];
-extern short gOv006_Filters_Attribute[][FILTERS], gOv006_Filters_Type[][FILTERS];
-extern short gOv006_Filters_Icon[][FILTERS], gOv006_Filters_Genre[][FILTERS];
-
 int Ov006_PassesFilters(int list, int card) {
     int value;
     int frame;

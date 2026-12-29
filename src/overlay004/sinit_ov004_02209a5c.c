@@ -1,3 +1,4 @@
+#include "game/ov004_destructors.h"
 #include "game/ov004_core.h"
 #include "game/destructor.h"
 /* Construct the dialog and register its destructor. */
@@ -6,8 +7,6 @@
 
 extern void Ov004_ConstructDialog(void *obj);
 extern void Ov004_DestroyDialog(void *obj);
-
-extern DestructorNode gOv004_DialogDestructor;
 
 #pragma define_section INIT ".init" abs32 RX
 #pragma section INIT begin

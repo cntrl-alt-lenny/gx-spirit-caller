@@ -6,10 +6,10 @@
  *     bx ip
  */
 
+#include "game/socket_lists.h"
 #include "game/socket_service.h"
 
 struct Socket;
-extern struct Socket *gSoclSocketList;
 
 void SOCLi_AddOpenSocket(struct Socket *socket) {
     SOCLi_AddSocketToList(&gSoclSocketList, socket);

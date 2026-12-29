@@ -1,7 +1,7 @@
+#include "game/duel_scripts.h"
 #include "game/script_commands.h"
 
 #include "game/script_fragments.h"
-extern u32 gDuelEffectsMainCamera_SelectClearColour[];
 
 u32 gDuelEffectsMainCameraCommands[] = {
     SC_DEFAULT_VIEW,

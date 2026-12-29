@@ -6,7 +6,7 @@ void Ov004_StepMoveChannelSearch(void) {
         Ov004_StartWhChannelSearch();
         break;
     case 7:
-        gOv004_MoveWork->channel = Ov004_GetWhQuietChannel();
+        gOv004_MoveWork->channel = Ov004_ChooseWhQuietChannel();
         gOv004_MoveWork->attempts = 0;
         gOv004_MoveWork->state = 3;
         break;

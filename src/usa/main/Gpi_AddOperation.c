@@ -1,6 +1,5 @@
+#include "../game/profile_text.h"
 #include "../game/buddy_service.h"
-
-extern char gGpiOperationOutOfMemoryText[];
 
 /* Puts a new operation at the head of the list. It owns `data` from then on. */
 int Gpi_AddOperation(GpConnection **connection, int type, void *data, GpOperation **out, int wait,

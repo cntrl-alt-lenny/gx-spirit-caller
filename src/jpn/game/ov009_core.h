@@ -9,7 +9,7 @@
 #define GAME_OV009_CORE_H_
 
 #include "../game/card_text.h"
-#include "game/card_files.h"
+#include "../game/card_files.h"
 #include "scene2d.h"
 #include "script_player.h"
 
@@ -124,7 +124,7 @@ typedef struct {
  * correspond to row 2 (unreachable) and row 3 (empty key). */
 #define KEYS 12                     /* the small ones */
 #define BUTTON_CURSOR 16            /* + row: where the cursor goes when there is no key */
-extern Button gOv009_Buttons[10];
+extern Button gOv009_Buttons[];
 extern Button gOv009_LeftButton, gOv009_RightButton, gOv009_OkButton, gOv009_EraseAllButton;
 extern Button gOv009_BackButton;
 extern Button gOv009_PageButton;    /* the rest of the card's text, also with the Y button */
@@ -186,7 +186,7 @@ extern int Ov009_IsButtonTouched(Keypad *keypad, Button *button);
 extern int Ov009_RunKeypad(Keypad *keypad);         /* returns 1 to leave the scene */
 extern void Ov009_FindTouchedKey(Keypad *keypad);
 extern int Ov009_GetKeyCode(Keypad *keypad);
-extern int Ov009_CheckPassword(Keypad *keypad);
+extern int Ov009_SubmitPassword(Keypad *keypad);
 extern int Ov009_IsCardAvailable(Keypad *keypad, int card);
 extern int Ov009_GetCardPrice(Keypad *keypad, int card);
 extern void Ov009_PulseColours(Keypad *keypad, u16 *dest, const u16 *colours, int count,

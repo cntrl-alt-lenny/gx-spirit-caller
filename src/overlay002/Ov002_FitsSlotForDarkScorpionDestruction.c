@@ -16,7 +16,7 @@ int Ov002_FitsSlotForDarkScorpionDestruction(Ov002Effect *effect, int player, in
     if (slot >= 5) {
         return 0;
     }
-    if (Ov002_SlotMatchesCardId(player, slot, DARK_SCORPION_MEANAE_THE_THORN) == 0) {
+    if (Ov002_SlotMatchesCardName(player, slot, DARK_SCORPION_MEANAE_THE_THORN) == 0) {
         return 0;
     }
     if (Ov002_CanSlotGoToGrave(player, slot) == 0) {

@@ -5,7 +5,7 @@
 #ifndef GAME_OV023_CORE_H_
 #define GAME_OV023_CORE_H_
 
-#include "game/card_files.h"
+#include "../game/card_files.h"
 #include "scene2d.h"
 
 /* The scene: which step runs. */

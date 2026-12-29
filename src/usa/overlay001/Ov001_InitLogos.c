@@ -1,13 +1,11 @@
 /* Overlay 1: the logos when the game starts.
  *
- * Two pairs of pictures come one after the other, one picture for each screen. Each pair fades in
- * for a second, stays for two and fades out for one. No key ends it early. The Japanese version
- * shows the logo of Konami and then who the story is from: the author on the upper screen, the
- * manga and its magazine on the lower one. The others show "Licensed by Nintendo" and the logo of
- * Konami, both on the upper screen only.
+ * Two pairs of pictures come one after the other, one picture for each screen. Each pair fades in for
+ * a second, stays for two and fades out for one. No key ends it early. The others show "Licensed by
+ * Nintendo" and the logo of Konami, both on the upper screen only.
  *
- * The files are in /logo. The table of scenes in main (gSceneTable) calls it "logo", in
- * Japanese. It runs on top of overlay 0, which has the functions for the brightness. */
+ * The files are in /logo. It runs on top of overlay 0, which has the functions for the brightness.
+ */
 #include "../game/ov000_core.h"
 
 extern int Ov001_InitLogos(void);
@@ -50,7 +48,6 @@ typedef struct {
 typedef struct {
     PicturePair pairs[2][PAIRS + 1];        /* the last one of each row is empty */
 } PictureTable;
-/* For the Japanese version, and for the others */
 const PictureTable gOv001_Pictures = { {
     {
         { gOv001_KonamiLogo, gOv001_NoPicture },

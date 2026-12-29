@@ -143,7 +143,7 @@ typedef struct ScanResults {
     unsigned short unk04;
     unsigned short unk06;
     unsigned short state;
-    unsigned short unk0a;
+    unsigned short channelList;
     unsigned short unk0c;
     unsigned short networkCount;
     struct ScannedNetwork *networks[16];
@@ -161,7 +161,7 @@ typedef struct {
     unsigned short consoleNumber;
 } HostNotice;
 
-typedef struct {
+typedef struct Callback {
         unsigned short command;
         unsigned short error;
         unsigned short state;   /* 0x04: of the indications too */
@@ -212,5 +212,13 @@ typedef struct WmScanParameter {
         unsigned short macWords[3];
     };
 } WmScanParameter;
+
+typedef struct MeasureCallback {
+    unsigned short command, error;
+    unsigned char pad4[4];
+    unsigned short channel, load;
+} MeasureCallback;
+
+extern WmPortEvent gWmPortEvent;    /* the event for the ports */
 
 #endif

@@ -1,3 +1,4 @@
+#include "../game/ov002_values.h"
 #include "../game/ov002_effects.h"
 #include "game/card_ids.h"
 #include "../game/ov002_display_commands.h"
@@ -5,15 +6,9 @@
 #include "../game/ov002_queue.h"
 #include "../game/ov002_slot_stats.h"
 
-struct Maxima {
-    int serial[5][2];
-};
-extern struct Maxima gOv002_NoPositionRuleSerials;
-extern const int gOv002_PositionRuleCardIds[5];
-
 /* Resolve conflicting position rules by the latest placement serial on either side. */
 int Ov002_RecheckBattlePositions(void) {
-    struct Maxima latest = gOv002_NoPositionRuleSerials;
+    Ov002RuleSerials latest = gOv002_NoPositionRuleSerials;
     int positionEffect[2][MONSTER_SLOTS];
     int changed = 0;
     int activeCount = 0;
@@ -27,7 +22,7 @@ int Ov002_RecheckBattlePositions(void) {
             int faceUp = SLOT(player, slot).faceUp;
             int enabled = faceUp & ~disabled;
             if (enabled & ~pending) {
-                if (Ov002_GetSlotCardId(player, slot) == 0x1704) {
+                if (Ov002_GetSlotCardId(player, slot) == CARD_ID_1704) {
                     activeCount++;
                     latest.serial[4][player] = latest.serial[4][player] > SLOT(player, slot).serial
                                                        ? latest.serial[4][player]
@@ -89,7 +84,7 @@ int Ov002_RecheckBattlePositions(void) {
                                                   0 &&
                                           Ov002_GetSlotLevel(player, slot) <= 3;
                                 break;
-                            case 0x1704:
+                            case CARD_ID_1704:
                                 applies = Ov002_IsUnaffectedByTrap(player, slot, player != side) ==
                                                   0 &&
                                           player != side && Ov002_GetSlotType(player, slot) == 10;
@@ -119,7 +114,7 @@ int Ov002_RecheckBattlePositions(void) {
                         case LEVEL_LIMIT_AREA_B:
                             applies = SLOT(player, slot).battlePosition == 0;
                             break;
-                        case 0x1704:
+                        case CARD_ID_1704:
                         case FINAL_ATTACK_ORDERS:
                         case LEVEL_LIMIT_AREA_A:
                             applies = SLOT(player, slot).battlePosition;

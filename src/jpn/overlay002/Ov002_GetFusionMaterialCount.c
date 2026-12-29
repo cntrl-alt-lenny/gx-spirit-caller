@@ -3,7 +3,8 @@
 
 #include "../game/ov002_fusion_recipe.h"
 
-/* Returns the number of materials of the Fusion Monster. */
+/* Returns the number of materials of the Fusion Monster. Two have a fixed count here; any other
+ * gives 0 without a recipe. */
 int Ov002_GetFusionMaterialCount(int fusionId)
 {
     FusionRecipe *recipe;

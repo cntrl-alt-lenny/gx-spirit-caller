@@ -69,7 +69,7 @@ typedef struct {
 
 extern Ov002Selection gOv002_Selection;
 
-int Ov002_CanPlayHandCardById(int side, int slot, int id);
+int Ov002_CanPlayHandCardById(int side, int handIndex, int id);
 int Ov002_CanPlayHandOrSetCard(Ov002Effect *self, Ov002Effect *other);
 int Ov002_CanPlaySetSlotById(int side, int slot, int id);
 int Ov002_CanUseFaceUpEffect(Ov002Effect *effect, Ov002Effect *previous);

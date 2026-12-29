@@ -1,3 +1,7 @@
+#include "game/ov002_board_selection.h"
+#include "game/ov002_card_copies.h"
+#include "game/ov002_dialog.h"
+#include "game/ov002_duel.h"
 #include "game/ov002_card_info.h"
 #include "game/ov002_turn.h"
 #include "game/ov002_command.h"
@@ -22,31 +26,14 @@ struct Ov002BoardEntries;
 
 enum { TURN_CLOCK_TICKS = 10800, TARGET_TICKS = 32, MAGIC_REFLECTOR_COUNTER = MAGIC_REFLECTOR };
 
-/* This second view keeps the location reloads after starting the effect. */
-typedef struct { u16 player : 1, area : 5, index : 8, flags : 2; } EffectLocation;
-
 /* Passing these three words separately changes the generated loads. */
 typedef struct {
     int values[3];
 } ScreenArgs;
 
-extern Ov002PileView gOv002_PileViews[][4];
 /* A typed array shifts the relocation to the shuffle timer. */
-extern char gOv002_HandViews[];
-#define HAND_VIEW(i) ((Ov002HandView *)(gOv002_HandViews + (i) * sizeof(Ov002HandView)))
-extern Ov002BoardView gOv002_BoardView;
-extern struct {
-    char pad0[0x90];
-    Ov002BoardLocation cursor;  /* gOv002_BoardView.cursor */
-    char pad92[0x5a];
-    u16 id;
-} data_ov002_022d1910;
+#define HAND_VIEW(i) ((Ov002HandView *)((char *)gOv002_HandViews + (i) * sizeof(Ov002HandView)))
 #include "game/scene2d.h"
-extern char gOv002_Dialog[];
-extern struct Ov002PhaseBar gOv002_PhaseBar;
-/* Reading the ID as a halfword keeps the original load width. */
-typedef struct { u16 id : 13, rest : 3; u16 other; } DisplayCard;
-extern DisplayCard gOv002_DuelCardRecords[];
 
 extern void Card_SetDuelUseMark(int card, int enabled);
 extern int Card_IsMonster(int id);
@@ -193,7 +180,7 @@ int Ov002_StartScreenCommand(int command, ScreenArgs args) {
             preview.index = index;
             preview.faceUp = 1;
             preview.battlePosition = 0;
-            data_ov002_022d1910.cursor = preview;
+            data_ov002_022d1910.cursor.location = preview;
             BOARD.previewTicks = TARGET_TICKS;
         }
         {
@@ -335,13 +322,13 @@ int Ov002_StartScreenCommand(int command, ScreenArgs args) {
 
     case SCREEN_PROMPT: {
         int mode = (int)args.values[0], text = (int)args.values[1], options = (int)args.values[2];
-        Ov002_OpenDialog((void *)gOv002_Dialog, mode, text, options);
+        Ov002_OpenDialog(&gOv002_Dialog, mode, text, options);
         return 1;
     }
 
     case SCREEN_CARD_LIST: {
         int *values = &args.values[0];
-        Ov002_OpenCardListDialog((void *)gOv002_Dialog, values[1]);
+        Ov002_OpenCardListDialog(&gOv002_Dialog, values[1]);
         return 1;
     }
 
@@ -413,7 +400,7 @@ int Ov002_StartScreenCommand(int command, ScreenArgs args) {
 
     case SCREEN_SET_LIFE: {
         int player = (int)args.values[0], life = (int)args.values[1];
-        Ov002_SetDisplayedLifePoints(STATUS, player, life);
+        Ov002_StartDisplayedLifePointCount(STATUS, player, life);
         return 1;
     }
 
@@ -449,8 +436,8 @@ int Ov002_StartScreenCommand(int command, ScreenArgs args) {
                 2);
         Ov002_SetDuelistExpression(STATUS, DUEL_INFO.localPlayer ^ 1, *result == 2 ?
                 1 : 2);
-        gOv002_DuelStatus.unk40 = -1;
-        gOv002_DuelStatus.unk3C = -1;
+        gOv002_DuelStatus.expressionTicks[1] = -1;
+        gOv002_DuelStatus.expressionTicks[0] = -1;
         START_EFFECT(DUEL_EFFECT_RESULT, *result);
         Ov002_RecordDuelResult(*result, *reason);
         return 1;
@@ -467,15 +454,16 @@ int Ov002_StartScreenCommand(int command, ScreenArgs args) {
         START_EFFECT(DUEL_EFFECT_ACTIVATION, 0);
         SET_CARD(cardId);
         if (Card_IsMonster(cardId)) {
-            if (((EffectLocation *)&activation)->area < 16) {
+            /* Reading the packed location here keeps the original loads after SELECT. */
+        if (((Ov002CardLocation *)&activation)->area < 16) {
                 Card_SetDuelUseMark(cardId, 1);
             }
         } else {
             Card_SetDuelUseMark(cardId, 1);
         }
-        if (((EffectLocation *)&activation)->player == DUEL_INFO.localPlayer &&
+        if (((Ov002CardLocation *)&activation)->player == DUEL_INFO.localPlayer &&
                 Ov002_IsCurrentSpiritCard(cardId)) {
-            SCENE.unkCC = 1;
+            SCENE.usedSpiritCard = 1;
         }
         return 1;
     }
@@ -550,8 +538,8 @@ int Ov002_StartScreenCommand(int command, ScreenArgs args) {
 
     case SCREEN_INVALIDATE_CARD_INFO:
         gOv002_CardInfo.dirty = 1;
-        data_ov002_022d1910.id = 0xffff;
-        BOARD.unk618 = -1;
+        data_ov002_022d1910.relations[0][0] = 0xffff;
+        BOARD.unusable = -1;
         BOARD.attackerMask = -1;
         return 1;
 
@@ -605,7 +593,7 @@ int Ov002_StartScreenCommand(int command, ScreenArgs args) {
         START_EFFECT(DUEL_EFFECT_SUMMON, 0);
         Card_SetDuelUseMark(cardId, 1);
         if (values[0] == DUEL_INFO.localPlayer && Ov002_IsCurrentSpiritCard(cardId)) {
-            SCENE.unkCC = 1;
+            SCENE.usedSpiritCard = 1;
         }
         return 1;
     }
@@ -619,7 +607,7 @@ int Ov002_StartScreenCommand(int command, ScreenArgs args) {
         START_EFFECT(DUEL_EFFECT_SUMMON, summon.faceUp ? 1 : 2);
         Card_SetDuelUseMark(cardId, 1);
         if (player == DUEL_INFO.localPlayer && Ov002_IsCurrentSpiritCard(cardId)) {
-            SCENE.unkCC = 1;
+            SCENE.usedSpiritCard = 1;
         }
         if (player == (DUEL_INFO.localPlayer ^ 1)) {
             if (cardId == URIA_LORD_OF_SEARING_FLAMES ||

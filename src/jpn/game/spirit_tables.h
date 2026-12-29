@@ -1,16 +1,19 @@
 #ifndef GAME_SPIRIT_TABLES_H_
 #define GAME_SPIRIT_TABLES_H_
 
+#include "game/types.h"
+
 typedef struct { int values[3]; } SpiritEffects;
+typedef struct { fx32 byLevel[3]; } SpiritChanceFactors;
 typedef struct { unsigned char ids[38]; } IdList;
 
-extern const unsigned short gSpiritCardIds[];
-extern const SpiritEffects gSpirit4EffectByLevel;
-extern const SpiritEffects gSpiritDuelistChanceFactors;
+extern const unsigned short gSpiritCardIds[18];
+extern const SpiritEffects gSpiritDuelChances;
+extern const SpiritChanceFactors gSpiritDuelistChanceFactors;
 extern const SpiritEffects gSpiritRecipeChances;
-extern const SpiritEffects gSpirit10EffectByLevel;
+extern const SpiritEffects gSpiritCardGiftBonuses;
 extern const SpiritEffects gSpiritClosetItemChances;
-extern const SpiritEffects gSpirit11Effects;
+extern const SpiritEffects gSpiritPlaceRevealBonuses;
 typedef struct {
     unsigned char ids[13];
     unsigned char padD;

@@ -1,7 +1,6 @@
-extern int gDwcAllocFunc;
-extern int gDwcFreeFunc;
+#include "../game/dwc_memory.h"
 
-void Dwc_SetMemoryCallbacks(int a, int b) {
-    gDwcAllocFunc = a;
-    gDwcFreeFunc = b;
+void Dwc_SetMemoryCallbacks(DwcAllocate allocate, DwcRelease release) {
+    gDwcAllocFunc = allocate;
+    gDwcFreeFunc = release;
 }

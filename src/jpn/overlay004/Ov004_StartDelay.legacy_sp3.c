@@ -1,6 +1,6 @@
 #include "ov004_wifi.h"
 
-/* Keeps the top display "fading" for some frames without changing it, so that Ov004_IsFading can be
+/* Keeps the top display "fading" for some frames without changing it, so that Ov004_IsFadeOrDelayRunning can be
  * waited for. Returns FALSE if it is fading already. */
 BOOL Ov004_StartDelay(int frames) {
     UiFades *work = gOv004_Fades;

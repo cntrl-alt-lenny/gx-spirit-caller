@@ -7,7 +7,7 @@ int Ov006_DrawListDeckName(ListPage *page) {
     int x;
     int y;
 
-    Text_SetLanguage(deck->language);
+    Text_SetWidthModeForLanguage(deck->language);
     Text_SetSpaceWidth(&page->text, 5);
     width = Text_GetWidthWithSpaces(deck->name, 12, 5);
     switch (page->mode) {

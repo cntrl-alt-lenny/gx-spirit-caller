@@ -1,17 +1,16 @@
 /* game/ov007_core.h: overlay 7, the viewer for attack effects.
  *
- * A tool of the developers: the table of scenes in main (gSceneTable) calls it "attack effect",
- * and its Japanese menu on the lower screen "effect view". The upper screen shows the card of a
- * monster in 3D, and the A button plays an attack on it. The player of scripts (script_player.h)
- * draws both; the menu chooses the kind of attack, its size and position, whether it is
- * reflected, and the monster. */
+ * The upper screen shows the card of a monster in 3D, and the A button plays an attack on it. The
+ * player of scripts (script_player.h) draws both; the menu chooses the kind of attack, its size and
+ * position, whether it is reflected, and the monster.
+ */
 #ifndef GAME_OV007_CORE_H_
 #define GAME_OV007_CORE_H_
 
 #include "../game/texture_vram.h"
 #include "../game/text.h"
 #include "../game/object_model.h"
-#include "game/card_files.h"
+#include "../game/card_files.h"
 #include "card_monster.h"
 #include "scene2d.h"
 #include "script_player.h"
@@ -52,7 +51,7 @@ extern EffectView gOv007_View;
 #define POSITIONS 3
 typedef struct {
     const u32 *script;
-    const char *name;               /* "E1001" and so on, and the Japanese name */
+    const char *name;
     int sounds[SIZES];
     const short *soundFrames[SIZES];    /* when to play it; -1 ends the list */
 } Attack;                           /* 0x20 bytes */
@@ -72,7 +71,6 @@ extern SceneStep gOv007_EffectViewerSteps[];
 extern CardFiles gOv007_GameText;
 extern char gOv007_FontBuffer[];    /* 0x80000 bytes */
 
-/* Texts of the menu, in Japanese. */
 extern char gOv007_MenuFormat[];
 extern char gOv007_TextSmall[], gOv007_TextMiddle[], gOv007_TextLarge[];
 extern char gOv007_TextLeft[], gOv007_TextRight[];
@@ -126,7 +124,7 @@ extern char *Card_GetName(int id);           /* its name */
 extern void Object3d_Finish(void);                /* frees it */
 /* Object3d_Update  the animations of the models */
 /* Object3d_Draw  draws the models */
-extern int gManualSort, gDepthBufferW;        /* the two bits for the end of a 3D frame */
+#include "display_sort.h"
 /* Text_LoadFontsTo  a font for that memory */
 
 #endif /* GAME_OV007_CORE_H_ */

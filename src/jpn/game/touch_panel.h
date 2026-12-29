@@ -1,5 +1,4 @@
-/* The touch panel driver (TP_...): one reading, and the part of its work memory that our files
- * read. */
+/* One touch reading and the touch panel driver's work memory. */
 #ifndef GAME_TOUCH_PANEL_H_
 #define GAME_TOUCH_PANEL_H_
 
@@ -23,10 +22,16 @@ typedef struct {
 } TpCalibration;
 
 typedef struct {
-    unsigned char unk00[0x30];  /* the calibration is at 0x18 */
+    void (*callback)(int, int, int);
+    TouchSample sample;
+    unsigned short index, frequency;
+    TouchSample *samples;
+    unsigned short count, pad16;
+    TpCalibration calibration;  /* 0x18: gTpCalibration */
     unsigned short calibrated;  /* 0x30 */
-    unsigned short unk32;
-    unsigned short errors;      /* 0x34: a bit for each kind of request that failed */
+    volatile unsigned short samplingStatus;
+    volatile unsigned short errors;      /* 0x34: a bit for each kind of request that failed */
+    volatile unsigned short pendingRequests;
 } TpWork;
 
 extern int TP_CalcCalibrateParam(TouchCalibration *calibration, unsigned short rawX1,

@@ -3,7 +3,7 @@
 
 #include "../game/card_tables.h"
 
-#include "game/card_files.h"
+#include "card_files.h"
 
 typedef struct {
     u16 cardId;
@@ -41,6 +41,8 @@ typedef struct {
     MonsterPictures *pictures;
 } CardData;
 extern CardData gCardData;
+/* File offsets first, then the text bytes read at those offsets. */
+extern int gTextReadBuffer[0x100];
 
 extern u16 Card_GetIndex(int id);
 extern u32 Card_GetId(int index);

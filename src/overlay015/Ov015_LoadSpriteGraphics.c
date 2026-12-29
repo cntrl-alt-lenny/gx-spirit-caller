@@ -1,8 +1,7 @@
+#include "game/ov015_palette.h"
+#include "game/ov015_values.h"
 #include "game/sprite_palette.h"
 #include "game/ov015_core.h"
-
-extern int gOv015_ImageProxy[9];
-extern SpritePaletteLocation gOv015_PaletteProxy;
 
 /* Loads the pictures and colours of the sprites; engine is VRAM_2D_MAIN or VRAM_2D_SUB. */
 void Ov015_LoadSpriteGraphics(int engine, int pictureOffset, int paletteOffset) {

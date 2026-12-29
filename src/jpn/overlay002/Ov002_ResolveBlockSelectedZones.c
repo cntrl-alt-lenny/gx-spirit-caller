@@ -27,6 +27,6 @@ int Ov002_ResolveBlockSelectedZones(Ov002Effect *effect) {
     Ov002_QueueSetSlotCounter(player, slot, mask);
     player = effect->player;
     source = (u8)player | ((u8)effect->slot << 8);
-    Ov002_AddPlayerEffect(player, source, 6, 0);
+    Ov002_QueueAddPlayerEffect(player, source, 6, 0);
     return 0;
 }

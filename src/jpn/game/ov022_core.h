@@ -9,14 +9,7 @@
 
 #include "scene2d.h"
 
-/* The letters of the message, from left to right. */
-#define MESSAGE_LETTERS 13          /* "FIN DEL JUEGO", the longest */
-#define SPACE -1
-
-typedef struct {
-    short letters[MESSAGE_LETTERS]; /* cells of game_over01, or SPACE */
-    short length;
-} Message;
+#include "game/ov022_message.h"
 
 enum { UPPER, LOWER };              /* the screens; the upper one has the main engine */
 #define BG_COLOURS 0x100
@@ -58,7 +51,6 @@ extern int gOv022_ImageProxy[9];
 extern GameOver gOv022_GameOver;
 
 extern const u16 gOv022_LetterWidths[30];           /* pixels, by cell */
-extern const Message gOv022_Messages[LANGUAGES];
 
 /* A place in the middle of gOv022_GameOver, for the flag at the end. The original code loads this
  * address, 0x1000 from the first variable. */
@@ -67,10 +59,6 @@ extern struct {
     u32 coloursChanged : 1;
     u32 : 31;
 } data_ov022_021ac9c0;
-extern const struct {               /* the same table as gOv022_Messages, 13 letters further on */
-    short length;
-    short letters[MESSAGE_LETTERS];
-} gOv022_MessageLengths[];
 
 /* The files. */
 enum {

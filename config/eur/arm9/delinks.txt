@@ -529,7 +529,7 @@ src/main/Text_InitArea.c:
     complete
     .text start:0x02001d0c end:0x02001d68
 
-src/main/Text_SetLanguage.c:
+src/main/Text_SetWidthModeForLanguage.c:
     complete
     .text start:0x02001d68 end:0x02001d84
 
@@ -1009,7 +1009,7 @@ src/main/Save_GetConsoleLanguage.c:
     complete
     .text start:0x02007e8c end:0x02007f38
 
-src/main/Save_ResetFlags.c:
+src/main/Save_ResetLooks.c:
     complete
     .text start:0x02007f38 end:0x02007f58
 
@@ -2208,7 +2208,7 @@ src/main/Story_HandleChapter32.c:
     complete
     .text start:0x02017018 end:0x02017290
 
-src/main/Duel_GetOpponentSummonFlagForThreeCards.c:
+src/main/Duel_DidOpponentSummonUriaHamonOrRaviel.c:
     complete
     .text start:0x02017290 end:0x020172a0
 
@@ -2441,7 +2441,7 @@ src/main/SysWork_GetStoryEvent.c:
 
 
 
-src/main/SysWork_ClearField0x810.c:
+src/main/SysWork_ClearStoryEvent.c:
     complete
     .text start:0x02018ba4 end:0x02018bc0
 
@@ -2922,7 +2922,7 @@ src/main/Duelist_ListClosetItems.c:
     complete
     .text start:0x02019ce0 end:0x02019ea4
 
-src/main/Duelist_GetMissingItems.c:
+src/main/Duelist_GetUngivenClosetItemMask.c:
     complete
     .text start:0x02019ea4 end:0x02019f94
 
@@ -2973,7 +2973,7 @@ src/main/SysWork_ResetShipPoints.c:
 
 
 
-src/main/SysWork_Clear8E4HighByte.c:
+src/main/SysWork_ResetRareDuelistPoints.c:
     complete
     .text start:0x0201a3a0 end:0x0201a3b8
 
@@ -3089,7 +3089,7 @@ src/main/Academy_GetScriptPath.c:
 
 
 
-src/main/SysWork_OpenPlace.c:
+src/main/Academy_OpenPlace.c:
     complete
     .text start:0x0201aabc end:0x0201aaf4
 
@@ -3318,17 +3318,17 @@ src/main/Area_ClearAllDuelists.c:
     complete
     .text start:0x0201b648 end:0x0201b690
 
-src/main/Duelist_GetMapPlace.c:
+src/main/Duelist_GetRecordedArea.c:
     complete
     .text start:0x0201b690 end:0x0201b6c4
-src/main/MapPlace_GetBitMask.c:
+src/main/MapPlace_GetBitForNumber.c:
     complete
     .text start:0x0201b6c4 end:0x0201b6d4
 
 
 
 
-src/main/MapPlace_GetBit.c:
+src/main/MapPlace_GetBitForPlace.c:
     complete
     .text start:0x0201b6d4 end:0x0201b6e4
 
@@ -3966,7 +3966,7 @@ src/main/Script_SetPath.c:
 
 
 
-src/main/Script_GetSharedHandle.c:
+src/main/Script_GetPath.c:
     complete
     .text start:0x02022290 end:0x020222a0
 
@@ -4913,11 +4913,11 @@ src/main/MonsterPicture_Load.c:
     complete
     .text start:0x0202c6ac end:0x0202c730
 
-src/main/Layer_IsOnSubEngine.c:
+src/main/Layer_IsSubBackground.c:
     complete
     .text start:0x0202c730 end:0x0202c770
 
-src/main/Layer_GetPlaneBit.c:
+src/main/Layer_GetBackgroundPlaneBit.c:
     complete
     .text start:0x0202c770 end:0x0202c7e8
 
@@ -5263,7 +5263,7 @@ src/main/Card_GetSlotCounterLimit.c:
     complete
     .text start:0x02030ea4 end:0x020310d8
 
-src/main/Card_GetMaxCounters.c:
+src/main/Card_GetSpellCounterLimit.c:
     complete
     .text start:0x020310d8 end:0x02031208
 
@@ -5299,7 +5299,7 @@ src/main/Card_CannotChangeControl.c:
     complete
     .text start:0x02031764 end:0x02031794
 
-src/main/IsValue12D3Or147E.c:
+src/main/Card_IsNegationException12D3Or147E.c:
     complete
     .text start:0x02031794 end:0x020317c0
 
@@ -5413,7 +5413,7 @@ src/main/Wifi_PackSendQueue.c:
     complete
     .text start:0x020321b0 end:0x020322e8
 
-src/main/Wifi_ProcessFlaggedNodesAtPositionZero.c:
+src/main/SendQueue_DropUnstartedDiscardableMessages.c:
     complete
     .text start:0x020322e8 end:0x02032344
 
@@ -6035,7 +6035,7 @@ src/main/Wifi_SetKeepAlive.c:
     complete
     .text start:0x02033a48 end:0x02033a80
 
-src/main/Wifi_FindEntryIndexByByteKey.c:
+src/main/Wifi_FindFriendStatusIndex.c:
     complete
     .text start:0x02033a80 end:0x02033ac0
 
@@ -6187,14 +6187,14 @@ src/main/Wifi_HandleDisconnect.c:
     complete
     .text start:0x02034238 end:0x02034270
 
-src/main/Wifi_UpdateLinkTaskBit.c:
+src/main/Wifi_UpdateFriendOnlineFlag.c:
     complete
     .text start:0x02034270 end:0x020342f0
 
-src/main/Wifi_HasWaitingFriend.c:
+src/main/Wifi_HasOnlineFriend.c:
     complete
     .text start:0x020342f0 end:0x02034320
-src/main/Wifi_StoreLinkIndexPlusOne.c:
+src/main/Wifi_RecordDuplicateFriend.c:
     complete
     .text start:0x02034320 end:0x02034344
 
@@ -6542,7 +6542,7 @@ src/main/Sound_GetStatus.c:
     complete
     .text start:0x02037be4 end:0x02037c54
 
-src/main/Sound_FadeGlobalVolume.c:
+src/main/Sound_FadeCategoryVolume.c:
     complete
     .text start:0x02037c54 end:0x02037ca0
 
@@ -6608,7 +6608,7 @@ src/main/Sound_RequestPauseOrResume.c:
     complete
     .text start:0x020382d8 end:0x020384e8
 
-src/main/Sound_GetTableValueOrAccumulatedOffset.c:
+src/main/Sound_GetVowSizeOrOffset.c:
     complete
     .text start:0x020384e8 end:0x02038594
 
@@ -6620,7 +6620,7 @@ src/main/Sound_SetFaderValue.c:
     complete
     .text start:0x020385bc end:0x020385d8
 
-src/main/Sound_InitChannelFade.c:
+src/main/Sound_InitTrackFade.c:
     complete
     .text start:0x020385d8 end:0x020385f8
 
@@ -6680,7 +6680,7 @@ src/main/Sound_ResetTrackVolumes.c:
     complete
     .text start:0x020387c0 end:0x02038810
 
-src/main/Sound_FadeChannelVolume.c:
+src/main/Sound_FadeTrackVolume.c:
     complete
     .text start:0x02038810 end:0x020388f0
 
@@ -6724,7 +6724,7 @@ src/main/Sound_FindFreeLoadSlot.c:
     complete
     .text start:0x02038d2c end:0x02038d70
 
-src/main/Sound_GetNextLoadedData.c:
+src/main/Sound_GetNextLoadRequest.c:
     complete
     .text start:0x02038d70 end:0x02038dac
 
@@ -6840,7 +6840,7 @@ src/main/Sound_ReleaseArchiveBlock.c:
     complete
     .text start:0x0203a8dc end:0x0203a950
 
-src/main/Sound_ReleaseArchiveRef.c:
+src/main/Sound_ReleaseBankWorkReference.c:
     complete
     .text start:0x0203a950 end:0x0203aae8
 
@@ -7001,7 +7001,7 @@ src/main/Sound_SetStreamVolume.c:
     complete
     .text start:0x0203c620 end:0x0203c638
 
-src/main/Sound_StartStreamRamp88.c:
+src/main/Sound_StartStreamFade.c:
     complete
     .text start:0x0203c638 end:0x0203c650
 
@@ -7009,7 +7009,7 @@ src/main/Sound_GetStreamPosition.c:
     complete
     .text start:0x0203c650 end:0x0203c698
 
-src/main/Sound_IsStreamLoaded.c:
+src/main/Sound_IsStreamHeaderLoaded.c:
     complete
     .text start:0x0203c698 end:0x0203c6e4
 
@@ -8406,7 +8406,7 @@ src/main/DwcMatch_ResetActiveTimer.legacy_sp3.c:
     complete
     .text start:0x0204b034 end:0x0204b0a8
 
-src/main/DwcMatch_ResetResendTimer.c:
+src/main/DwcMatch_ResetHostPingTimer.c:
     complete
     .text start:0x0204b0a8 end:0x0204b0d0
 
@@ -8625,7 +8625,7 @@ src/main/DwcMatch_RemovePeerAt.legacy_sp3.c:
     complete
     .text start:0x0204fa7c end:0x0204fc38
 
-src/main/DwcMatch_RemovePeerById.c:
+src/main/DwcMatch_RemovePeerByProfileId.c:
     complete
     .text start:0x0204fc38 end:0x0204fc9c
 
@@ -8854,7 +8854,7 @@ src/main/DwcData_CanSendMessage.legacy_sp3.c:
     complete
     .text start:0x02052b34 end:0x02052bc4
 
-src/main/DwcData_CanSendMessageType1.c:
+src/main/DwcData_CanSendReliableGameMessage.c:
     complete
     .text start:0x02052bc4 end:0x02052bd4
 
@@ -9654,7 +9654,7 @@ src/main/Gpi_DispatchCallbacks.legacy_sp3.c:
     complete
     .text start:0x02058244 end:0x02058334
 
-src/main/Gpi_InvokeCallback.c:
+src/main/Gpi_InvokeAndFreeQueuedCallback.c:
     complete
     .text start:0x02058334 end:0x02058528
 
@@ -9817,7 +9817,7 @@ src/main/Gpi_UpdatePeers.legacy_sp3.c:
     complete
     .text start:0x0205c830 end:0x0205c928
 
-src/main/Gpi_EnlargeSocketBuffers.c:
+src/main/Gpi_RequestLargerSocketBuffers.c:
     complete
     .text start:0x0205c928 end:0x0205c9a0
 
@@ -11034,7 +11034,7 @@ src/main/GsServer_SetReplyAddress.c:
 
 
 
-src/main/GsServer_SetPrivateAddress.c:
+src/main/GsServer_SetPrivateEndpoint.c:
     complete
     .text start:0x020684b4 end:0x020684c0
 
@@ -14051,7 +14051,7 @@ src/main/NNS_G3dGlbGetInvV.legacy_sp3.c:
     complete
     .text start:0x02082198 end:0x020821e4
 
-src/main/SetPackedField9C.c:
+src/main/G3d_SetDefaultPolygonAttributes.c:
     complete
     .text start:0x020821e4 end:0x02082210
 
@@ -15421,7 +15421,7 @@ src/main/G2_GetBG2CharPtr.legacy.c:
     complete
     .text start:0x0208de94 end:0x0208deec
 
-src/main/Vram_GetBankBaseE.c:
+src/main/Vram_GetSubBg1TileBase.c:
     complete
     .text start:0x0208deec end:0x0208df0c
 
@@ -15429,7 +15429,7 @@ src/main/G2_GetBG1CharPtr.legacy.c:
     complete
     .text start:0x0208df0c end:0x0208df40
 
-src/main/Vram_GetBankBaseCD.c:
+src/main/Vram_GetSubBg0TileBase.c:
     complete
     .text start:0x0208df40 end:0x0208df60
 
@@ -18402,7 +18402,7 @@ src/main/Mb_SendPortData.legacy.c:
     complete
     .text start:0x020a37e0 end:0x020a3830
 
-src/main/MBi_SetScanParamAt6.c:
+src/main/MBi_SetScanTime.c:
     complete
     .text start:0x020a3830 end:0x020a3840
 
@@ -19676,15 +19676,15 @@ src/main/data/gFontFileNameLC08.c:
     complete
     .data start:0x020c3ca8 end:0x020c3cb0
 
-src/main/data/data_020c3cb0.c:
+src/main/data/gFontFileNameLC10.c:
     complete
     .data start:0x020c3cb0 end:0x020c3cb8
 
-src/main/data/data_020c3cb8.c:
+src/main/data/gFontFileNameLC12.c:
     complete
     .data start:0x020c3cb8 end:0x020c3cc0
 
-src/main/data/data_020c3cc0.c:
+src/main/data/gFontFileNameLC16.c:
     complete
     .data start:0x020c3cc0 end:0x020c3cc8
 
@@ -19704,47 +19704,47 @@ src/main/gFullWidthFontPaths.c:
     complete
     .data start:0x020c3ce0 end:0x020c3cf4
 
-src/main/data/data_020c3cf4.c:
+src/main/data/gFontFileNameFwR1212l.c:
     complete
     .data start:0x020c3cf4 end:0x020c3d00
 
-src/main/data/data_020c3d00.c:
+src/main/data/gFontFileNameFwR0808l.c:
     complete
     .data start:0x020c3d00 end:0x020c3d0c
-src/main/data/data_020c3d0c.c:
+src/main/data/gFontFileNameFwR1010l.c:
     complete
     .data start:0x020c3d0c end:0x020c3d18
-src/main/data/data_020c3d18.c:
+src/main/data/gFontFileNameFwR1212a.c:
     complete
     .data start:0x020c3d18 end:0x020c3d24
-src/main/data/data_020c3d24.c:
+src/main/data/gFontFileNameFwR0808a.c:
     complete
     .data start:0x020c3d24 end:0x020c3d30
-src/main/data/data_020c3d30.c:
+src/main/data/gFontFileNameFwR1414l.c:
     complete
     .data start:0x020c3d30 end:0x020c3d3c
-src/main/data/data_020c3d3c.c:
+src/main/data/gFontFileNameFwR1616a.c:
     complete
     .data start:0x020c3d3c end:0x020c3d48
-src/main/data/data_020c3d48.c:
+src/main/data/gFontFileNameFwR1616l.c:
     complete
     .data start:0x020c3d48 end:0x020c3d54
-src/main/data/data_020c3d54.c:
+src/main/data/gFontFileNameFwR1414a.c:
     complete
     .data start:0x020c3d54 end:0x020c3d60
-src/main/data/data_020c3d60.c:
+src/main/data/gFontFileNameFwR1010a.c:
     complete
     .data start:0x020c3d60 end:0x020c3d6c
-src/main/data/data_020c3d6c.c:
+src/main/data/gFontFileNameLcLatin08.c:
     complete
     .data start:0x020c3d6c end:0x020c3d78
-src/main/data/data_020c3d78.c:
+src/main/data/gFontFileNameLcLatin10.c:
     complete
     .data start:0x020c3d78 end:0x020c3d84
-src/main/data/data_020c3d84.c:
+src/main/data/gFontFileNameLcLatin12.c:
     complete
     .data start:0x020c3d84 end:0x020c3d90
-src/main/data/data_020c3d90.c:
+src/main/data/gFontFileNameLcLatin16.c:
     complete
     .data start:0x020c3d90 end:0x020c3d9c
 src/main/data/gFontBinPathFormat.c:
@@ -19803,19 +19803,11 @@ src/main/data/gLanguagePathLetterE.c:
     .data start:0x020c3e64 end:0x020c3e68
 src/main/data/gLanguagePathMarker.c:
     complete
-    .data start:0x020c3e68 end:0x020c3e6c
-
-src/main/gLanguagePathLetters.c:
-    complete
-    .data start:0x020c3e6c end:0x020c3e84
+    .data start:0x020c3e68 end:0x020c3e84
 
 src/main/data/gOverlayTable_Id.c:
     complete
-    .data start:0x020c3e84 end:0x020c3e88
-
-src/main/data/gOverlayTable_DisableDma.c:
-    complete
-    .data start:0x020c3e88 end:0x020c3f44
+    .data start:0x020c3e84 end:0x020c3f44
 
 src/main/data/gLzPathMarker.c:
     complete
@@ -19855,30 +19847,30 @@ src/main/data/gSoundDirectory.c:
     complete
     .data start:0x020c3fa0 end:0x020c3fa8
 
-src/main/data/data_020c3fa8.c:
+src/main/data/gSceneNameLogo.c:
     complete
     .data start:0x020c3fa8 end:0x020c3fd8
 
-src/main/data/data_020c3fd8.c:
+src/main/data/gSceneNameTitle.c:
     complete
     .data start:0x020c3fd8 end:0x020c4020
 
-src/main/data/data_020c4020.c:
+src/main/data/gSceneNameSendMail.c:
     complete
     .data start:0x020c4020 end:0x020c4068
 
-src/main/data/data_020c4068.c:
+src/main/data/gSceneNameSideExchange.c:
     complete
     .data start:0x020c4068 end:0x020c40b8
 
-src/main/data/data_020c40b8.c:
+src/main/data/gSceneNameLanguageSwitch.c:
     complete
     .data start:0x020c40b8 end:0x020c40e8
 
 src/main/data/gSceneNameRecipeView.c:
     complete
     .data start:0x020c40e8 end:0x020c40f8
-src/main/data/data_020c40f8.c:
+src/main/data/gSceneNameCardList.c:
     complete
     .data start:0x020c40f8 end:0x020c4118
 src/main/data/gSceneNameCloset.c:
@@ -19893,7 +19885,7 @@ src/main/data/gSceneNameTutorial.c:
 src/main/data/gSceneNameSaveOnClear.c:
     complete
     .data start:0x020c4148 end:0x020c4158
-src/main/data/data_020c4158.c:
+src/main/data/gSceneNameGameReset.c:
     complete
     .data start:0x020c4158 end:0x020c4178
 src/main/data/gSceneNameWireless.c:
@@ -19908,10 +19900,10 @@ src/main/data/gSceneNameSoundTest.c:
 src/main/data/gSceneNameGetAllCards.c:
     complete
     .data start:0x020c41a8 end:0x020c41b8
-src/main/data/data_020c41b8.c:
+src/main/data/gSceneNameEffectViewer.c:
     complete
     .data start:0x020c41b8 end:0x020c41dc
-src/main/data/data_020c41dc.c:
+src/main/data/gSceneNameDuelistList.c:
     complete
     .data start:0x020c41dc end:0x020c4204
 src/main/data/gSceneTable.c:
@@ -20715,19 +20707,19 @@ src/main/data/gDefaultDeckPath.c:
     complete
     .data start:0x020c59c4 end:0x020c59d8
 
-src/main/data/data_020c59d8.c:
+src/main/data/gSharedScriptTokenU.c:
     complete
     .data start:0x020c59d8 end:0x020c59dc
-src/main/data/data_020c59dc.c:
+src/main/data/gStoreScriptTokenOT.c:
     complete
     .data start:0x020c59dc end:0x020c59e0
-src/main/data/data_020c59e0.c:
+src/main/data/gReferenceRoomScriptTokenNO.c:
     complete
     .data start:0x020c59e0 end:0x020c59e4
-src/main/data/data_020c59e4.c:
+src/main/data/gStoreScriptTokenSM.c:
     complete
     .data start:0x020c59e4 end:0x020c59e8
-src/main/data/data_020c59e8.c:
+src/main/data/gSharedScriptToken1ST.c:
     complete
     .data start:0x020c59e8 end:0x020c59ec
 src/main/data/gDuelistSpots.c:
@@ -20737,13 +20729,13 @@ src/main/data/gDuelistSpots.c:
 src/main/data/data_020c5a30.c:
     complete
     .data start:0x020c5a30 end:0x020c5a38
-src/main/data/data_020c5a38.c:
+src/main/data/gStoreClerkNameTome.c:
     complete
     .data start:0x020c5a38 end:0x020c5a40
 src/main/data/data_020c5a40.c:
     complete
     .data start:0x020c5a40 end:0x020c5a48
-src/main/data/data_020c5a48.c:
+src/main/data/gStoreScriptTokenSHIP.c:
     complete
     .data start:0x020c5a48 end:0x020c5a50
 src/main/data/data_020c5a50.c:
@@ -20754,74 +20746,74 @@ src/main/data/data_020c5a80.c:
     complete
     .data start:0x020c5a80 end:0x020c5a90
 
-src/main/data/data_020c5a90.c:
+src/main/data/gReferenceRoomScriptTokenTUTO.c:
     complete
     .data start:0x020c5a90 end:0x020c5a98
 src/main/data/data_020c5a98.c:
     complete
     .data start:0x020c5a98 end:0x020c5aa0
-src/main/data/data_020c5aa0.c:
+src/main/data/gReferenceRoomScriptTokenTUME.c:
     complete
     .data start:0x020c5aa0 end:0x020c5aa8
 src/main/data/data_020c5aa8.c:
     complete
     .data start:0x020c5aa8 end:0x020c5ab0
-src/main/data/data_020c5ab0.c:
+src/main/data/gStoreClerkNameSeiko.c:
     complete
     .data start:0x020c5ab0 end:0x020c5ab8
-src/main/data/data_020c5ab8.c:
+src/main/data/gSpiritDuelistNameDragonPiper.c:
     complete
     .data start:0x020c5ab8 end:0x020c5ac0
-src/main/data/data_020c5ac0.c:
+src/main/data/gStoreScriptTokenARRIVE.c:
     complete
     .data start:0x020c5ac0 end:0x020c5ac8
-src/main/data/data_020c5ac8.c:
+src/main/data/gSpiritDuelistNameSoitsu.c:
     complete
     .data start:0x020c5ac8 end:0x020c5ad0
-src/main/data/data_020c5ad0.c:
+src/main/data/gStoreScriptTokenGETOUT.c:
     complete
     .data start:0x020c5ad0 end:0x020c5ad8
-src/main/data/data_020c5ad8.c:
+src/main/data/gReferenceRoomScriptTokenFINISH.c:
     complete
     .data start:0x020c5ad8 end:0x020c5ae0
-src/main/data/data_020c5ae0.c:
+src/main/data/gReferenceRoomScriptTokenCLTT1.c:
     complete
     .data start:0x020c5ae0 end:0x020c5ae8
-src/main/data/data_020c5ae8.c:
+src/main/data/gStoreScriptTokenSHOPNO.c:
     complete
     .data start:0x020c5ae8 end:0x020c5af0
-src/main/data/data_020c5af0.c:
+src/main/data/gReferenceRoomScriptTokenCLTT2.c:
     complete
     .data start:0x020c5af0 end:0x020c5af8
-src/main/data/data_020c5af8.c:
+src/main/data/gReferenceRoomScriptTokenCLTT3.c:
     complete
     .data start:0x020c5af8 end:0x020c5b00
-src/main/data/data_020c5b00.c:
+src/main/data/gReferenceRoomScriptTokenCLTU1.c:
     complete
     .data start:0x020c5b00 end:0x020c5b08
-src/main/data/data_020c5b08.c:
+src/main/data/gReferenceRoomScriptTokenCLTU2.c:
     complete
     .data start:0x020c5b08 end:0x020c5b10
-src/main/data/data_020c5b10.c:
+src/main/data/gReferenceRoomScriptTokenCLTU3.c:
     complete
     .data start:0x020c5b10 end:0x020c5b18
-src/main/data/data_020c5b18.c:
+src/main/data/gStoreScriptTokenNEWPACK.c:
     complete
     .data start:0x020c5b18 end:0x020c5b24
-src/main/data/data_020c5b24.c:
+src/main/data/gSpiritDuelistNameHaneHane.c:
     complete
     .data start:0x020c5b24 end:0x020c5b48
 
-src/main/data/data_020c5b48.c:
+src/main/data/gStoreScriptTokenPRELIST.c:
     complete
     .data start:0x020c5b48 end:0x020c5b54
 src/main/data/data_020c5b54.c:
     complete
     .data start:0x020c5b54 end:0x020c5b60
-src/main/data/data_020c5b60.c:
+src/main/data/gStoreScriptTokenPRECARD.c:
     complete
     .data start:0x020c5b60 end:0x020c5b6c
-src/main/data/data_020c5b6c.c:
+src/main/data/gSpiritDuelistNameBlastAsmodian.c:
     complete
     .data start:0x020c5b6c end:0x020c5ba8
 
@@ -20831,14 +20823,14 @@ src/main/data/gSpiritDuelistNameHaneKuribo.c:
 src/main/data/gSpiritDuelistNameStarBoy.c:
     complete
     .data start:0x020c5bb8 end:0x020c5bc8
-src/main/data/data_020c5bc8.c:
+src/main/data/gSpiritDuelistNameWhiteMagicianPikeru.c:
     complete
     .data start:0x020c5bc8 end:0x020c5be8
 
 src/main/data/gSpiritDuelistNameSkelAngel.c:
     complete
     .data start:0x020c5be8 end:0x020c5bfc
-src/main/data/data_020c5bfc.c:
+src/main/data/gSpiritDuelistNameBatterymanC.c:
     complete
     .data start:0x020c5bfc end:0x020c5c24
 
@@ -21623,11 +21615,7 @@ src/main/data/gStaffRollPairGamePairMark1Commands.c:
 
 src/main/data/gStaffRollPairGamePairMarkSetupCommands.c:
     complete
-    .data start:0x020c757c end:0x020c7594
-src/main/data/gStaffRollPairGamePairMarkLoopCommands.c:
-    complete
-    .data start:0x020c7594 end:0x020c75cc
-
+    .data start:0x020c757c end:0x020c75cc
 src/main/data/gStaffRollPairGameFirstTileCommands.c:
     complete
     .data start:0x020c75cc end:0x020c75f8
@@ -22257,11 +22245,7 @@ src/main/data/gEffectE0025Script.c:
 
 src/main/data/gEffectE0025BaseTransformCommands.c:
     complete
-    .data start:0x020d15f0 end:0x020d1634
-src/main/data/gEffectE0025BaseLoopCommands.c:
-    complete
-    .data start:0x020d1634 end:0x020d167c
-
+    .data start:0x020d15f0 end:0x020d167c
 src/main/data/gEffectE0025BaseUnloadCommands.c:
     complete
     .data start:0x020d167c end:0x020d1680
@@ -22296,11 +22280,7 @@ src/main/data/gEffectE0025HeadSetupCommands.c:
 
 src/main/data/gEffectE0025HeadTransformCommands.c:
     complete
-    .data start:0x020d17cc end:0x020d180c
-src/main/data/gEffectE0025HeadLoopCommands.c:
-    complete
-    .data start:0x020d180c end:0x020d1870
-
+    .data start:0x020d17cc end:0x020d1870
 src/main/data/gEffectE0025HeadUnloadCommands.c:
     complete
     .data start:0x020d1870 end:0x020d1874
@@ -22335,11 +22315,7 @@ src/main/data/gEffectE0025LetterSetupCommands.c:
 
 src/main/data/gEffectE0025LetterTransformCommands.c:
     complete
-    .data start:0x020d19c4 end:0x020d1a04
-src/main/data/gEffectE0025LetterLoopCommands.c:
-    complete
-    .data start:0x020d1a04 end:0x020d1a74
-
+    .data start:0x020d19c4 end:0x020d1a74
 src/main/data/gEffectE0025LetterUnloadCommands.c:
     complete
     .data start:0x020d1a74 end:0x020d1a78
@@ -22445,9 +22421,10 @@ src/main/data/gEffectE0029HonooSetupCommands.c:
     complete
     .data start:0x020d1ec4 end:0x020d1f40
 
-src/main/data/data_020d1f40.c:
+src/main/data/gEffectE0029HonooFinishCommands.c:
     complete
     .data start:0x020d1f40 end:0x020d1f6c
+
 src/main/data/gEffectE0029HonooPositionCommands.c:
     complete
     .data start:0x020d1f6c end:0x020d1fe0
@@ -22656,11 +22633,7 @@ src/main/data/gEffectE1109Script.c:
 
 src/main/data/gEffectE1109TextureDurationCommands.c:
     complete
-    .data start:0x020d4030 end:0x020d4080
-src/main/data/gEffectE1109FrameLoop.c:
-    complete
-    .data start:0x020d4080 end:0x020d4134
-
+    .data start:0x020d4030 end:0x020d4134
 src/main/data/gEffectE1109Unload.c:
     complete
     .data start:0x020d4134 end:0x020d4144
@@ -22770,11 +22743,7 @@ src/main/data/gEffectE1125Script.c:
 
 src/main/data/gEffectE1125BaseTransform.c:
     complete
-    .data start:0x020d4ad0 end:0x020d4b14
-src/main/data/gEffectE1125BaseLoop.c:
-    complete
-    .data start:0x020d4b14 end:0x020d4b5c
-
+    .data start:0x020d4ad0 end:0x020d4b5c
 src/main/data/gEffectE1125BaseUnload.c:
     complete
     .data start:0x020d4b5c end:0x020d4b60
@@ -22809,11 +22778,7 @@ src/main/data/gEffectE1125HeadCommonCommands.c:
 
 src/main/data/gEffectE1125HeadTransform.c:
     complete
-    .data start:0x020d4cac end:0x020d4cec
-src/main/data/gEffectE1125HeadLoop.c:
-    complete
-    .data start:0x020d4cec end:0x020d4d50
-
+    .data start:0x020d4cac end:0x020d4d50
 src/main/data/gEffectE1125HeadUnload.c:
     complete
     .data start:0x020d4d50 end:0x020d4d54
@@ -22848,11 +22813,7 @@ src/main/data/gEffectE1125LetterCommonCommands.c:
 
 src/main/data/gEffectE1125LetterTransform.c:
     complete
-    .data start:0x020d4ea4 end:0x020d4ee4
-src/main/data/gEffectE1125LetterLoop.c:
-    complete
-    .data start:0x020d4ee4 end:0x020d4f54
-
+    .data start:0x020d4ea4 end:0x020d4f54
 src/main/data/gEffectE1125LetterUnload.c:
     complete
     .data start:0x020d4f54 end:0x020d4f58
@@ -23540,7 +23501,6 @@ src/main/data/gDuelEffectsMainCamera_State27.c:
 src/main/data/gDuelEffectsMainCamera_WaitLoop.c:
     complete
     .data start:0x020e1678 end:0x020e1684
-
 src/main/data/gDuelEffectsMainCamera_SelectClearColour.c:
     complete
     .data start:0x020e1684 end:0x020e1850
@@ -23559,11 +23519,7 @@ src/main/data/gDuelEffectsMainLightSet_Setup.c:
 
 src/main/data/gDuelEffectsMainLightSet_State19.c:
     complete
-    .data start:0x020e1b50 end:0x020e1b68
-src/main/data/data_020e1b68.c:
-    complete
-    .data start:0x020e1b68 end:0x020e1bc0
-
+    .data start:0x020e1b50 end:0x020e1bc0
 src/main/data/gDuelEffectsMainLightSet_State23.c:
     complete
     .data start:0x020e1bc0 end:0x020e1c30
@@ -23807,22 +23763,14 @@ src/main/data/gDuelEffectsMainModel54Commands.c:
 
 src/main/data/gDuelEffectsMainModel54_Rotate.c:
     complete
-    .data start:0x020e2844 end:0x020e2860
-src/main/data/gDuelEffectsMainModel54_RotationLoop.c:
-    complete
-    .data start:0x020e2860 end:0x020e289c
-
+    .data start:0x020e2844 end:0x020e289c
 src/main/data/gDuelEffectsMainModel55Commands.c:
     complete
     .data start:0x020e289c end:0x020e2900
 
 src/main/data/gDuelEffectsMainModel55_Rotate.c:
     complete
-    .data start:0x020e2900 end:0x020e291c
-src/main/data/gDuelEffectsMainModel55_RotationLoop.c:
-    complete
-    .data start:0x020e291c end:0x020e2958
-
+    .data start:0x020e2900 end:0x020e2958
 src/main/data/gDuelEffectsMainModel54_WaitState2.c:
     complete
     .data start:0x020e2958 end:0x020e2970
@@ -24442,7 +24390,7 @@ src/main/data/gDuelEffectSubDetailModelCommands.c:
 src/main/data/gDuelEffectSubDetailWait.c:
     complete
     .data start:0x020e6164 end:0x020e6170
-src/main/data/data_020e6170.c:
+src/main/data/gDuelEffectSubDetailUpdateLoop.c:
     complete
     .data start:0x020e6170 end:0x020e621c
 src/main/data/gDuelEffectSubDetailUnload.c:
@@ -25154,7 +25102,7 @@ src/main/data/gListPageBackgroundBase18.c:
 src/main/data/gListPageBackgroundBase22.c:
     complete
     .data start:0x020f90bc end:0x020f90c8
-src/main/data/data_020f90c8.c:
+src/main/data/gListPageApplyBackground.c:
     complete
     .data start:0x020f90c8 end:0x020f90e0
 src/main/data/gListPageSpriteCommands4.c:
@@ -25172,7 +25120,7 @@ src/main/data/gListPagePictureCommands1.c:
 src/main/data/gListPagePictureInit.c:
     complete
     .data start:0x020f98f4 end:0x020f9948
-src/main/data/data_020f9948.c:
+src/main/data/gListPagePictureUpdate.c:
     complete
     .data start:0x020f9948 end:0x020f99f4
 src/main/data/gListPagePictureWait.c:
@@ -25392,7 +25340,7 @@ src/main/data/gRecipeFrameSpriteScript.c:
 src/main/data/gRecipeFrameSpriteReset.c:
     complete
     .data start:0x020fb7a4 end:0x020fb7a8
-src/main/data/data_020fb7a8.c:
+src/main/data/gRecipeFrameSpriteUpdate.c:
     complete
     .data start:0x020fb7a8 end:0x020fb808
 
@@ -25418,7 +25366,7 @@ src/main/data/gOv006_CardInfoScript.c:
 src/main/data/gOv006_CardInfoModelCommands0.c:
     complete
     .data start:0x020fb860 end:0x020fb87c
-src/main/data/data_020fb87c.c:
+src/main/data/gOv006_CardInfoModel0SelectMaterials.c:
     complete
     .data start:0x020fb87c end:0x020fb8b0
 
@@ -25454,7 +25402,7 @@ src/main/data/gRecipeListAnimatedSpriteCommands12.c:
 src/main/data/gRecipeListAnimatedSpriteReset.c:
     complete
     .data start:0x020fbbd0 end:0x020fbbd4
-src/main/data/data_020fbbd4.c:
+src/main/data/gRecipeListAnimatedSpriteUpdate.c:
     complete
     .data start:0x020fbbd4 end:0x020fbc48
 
@@ -25497,7 +25445,7 @@ src/main/data/gOv006_DialogSpriteVisibilityLoop.c:
 src/main/data/gOv006_DialogSpriteReset.c:
     complete
     .data start:0x020fbdc0 end:0x020fbdc4
-src/main/data/data_020fbdc4.c:
+src/main/data/gOv006_DialogSpriteUpdate.c:
     complete
     .data start:0x020fbdc4 end:0x020fbe24
 
@@ -25536,7 +25484,7 @@ src/main/data/gRecipeMenuSpriteSlideIn.c:
 src/main/data/gRecipeMenuSpriteReset.c:
     complete
     .data start:0x020fbfe8 end:0x020fbfec
-src/main/data/data_020fbfec.c:
+src/main/data/gRecipeMenuSpriteUpdate.c:
     complete
     .data start:0x020fbfec end:0x020fc060
 
@@ -25576,7 +25524,7 @@ src/main/data/gRecipeListCardsSpriteCommands1.c:
 src/main/data/gRecipeListCardsSpriteReset.c:
     complete
     .data start:0x020fc5e0 end:0x020fc5e4
-src/main/data/data_020fc5e4.c:
+src/main/data/gRecipeListCardsSpriteUpdate.c:
     complete
     .data start:0x020fc5e4 end:0x020fc654
 
@@ -25671,7 +25619,7 @@ src/main/data/gModelViewModel1SelectActivateI.c:
 src/main/data/gModelViewModel1SelectActivateS.c:
     complete
     .data start:0x020fd980 end:0x020fd98c
-src/main/data/data_020fd98c.c:
+src/main/data/gModelViewModel1Pulse.c:
     complete
     .data start:0x020fd98c end:0x020fda40
 src/main/data/gPackInfoScript.c:
@@ -25680,7 +25628,7 @@ src/main/data/gPackInfoScript.c:
 src/main/data/gPackInfoModel0Commands.c:
     complete
     .data start:0x020fda60 end:0x020fda7c
-src/main/data/data_020fda7c.c:
+src/main/data/gPackInfoModel0SelectMaterials.c:
     complete
     .data start:0x020fda7c end:0x020fdac0
 
@@ -25741,7 +25689,7 @@ src/main/data/gPackPageListCursorCommands.c:
 src/main/data/gPackPageListSpriteClearValue33.c:
     complete
     .data start:0x020fdfb8 end:0x020fdfbc
-src/main/data/data_020fdfbc.c:
+src/main/data/gPackPageListSpriteUpdate.c:
     complete
     .data start:0x020fdfbc end:0x020fe030
 
@@ -25778,37 +25726,37 @@ src/main/data/gPopupSpriteDispatch.c:
     complete
     .data start:0x020fe294 end:0x020fe2d8
 
-src/main/data/gPopupSelectDialogUnite01Row24.c:
+src/main/data/gPopupSelectMenuRow24.c:
     complete
     .data start:0x020fe2d8 end:0x020fe2e4
-src/main/data/gPopupSelectFilterLevelRow16.c:
+src/main/data/gPopupSelectSortRow16.c:
     complete
     .data start:0x020fe2e4 end:0x020fe2f0
-src/main/data/gPopupSelectJumpLimitRow23.c:
+src/main/data/gPopupSelectFilterFavorRow23.c:
     complete
     .data start:0x020fe2f0 end:0x020fe2fc
-src/main/data/gPopupSelectFilterAttrRow17.c:
+src/main/data/gPopupSelectFilterFrameRow17.c:
     complete
     .data start:0x020fe2fc end:0x020fe308
-src/main/data/gPopupSelectFilterTypeRow18.c:
+src/main/data/gPopupSelectFilterLevelRow18.c:
     complete
     .data start:0x020fe308 end:0x020fe314
-src/main/data/gPopupSelectFilterIcon2Row19.c:
+src/main/data/gPopupSelectFilterAttrRow19.c:
     complete
     .data start:0x020fe314 end:0x020fe320
-src/main/data/gPopupSelectFilterEffectRow20.c:
+src/main/data/gPopupSelectFilterTypeRow20.c:
     complete
     .data start:0x020fe320 end:0x020fe32c
-src/main/data/gPopupSelectFilterFavorRow21.c:
+src/main/data/gPopupSelectFilterIcon2Row21.c:
     complete
     .data start:0x020fe32c end:0x020fe338
-src/main/data/gPopupSelectMenuRow22.c:
+src/main/data/gPopupSelectFilterEffectRow22.c:
     complete
     .data start:0x020fe338 end:0x020fe344
-src/main/data/gPopupSelectDialogUnite01Row25.c:
+src/main/data/gPopupSelectJumpLimitRow25.c:
     complete
     .data start:0x020fe344 end:0x020fe350
-src/main/data/data_020fe350.c:
+src/main/data/gPopupLoadHiddenSprite.c:
     complete
     .data start:0x020fe350 end:0x020fe360
 src/main/data/gPopupSpriteShowLoop.c:
@@ -25817,7 +25765,7 @@ src/main/data/gPopupSpriteShowLoop.c:
 src/main/data/gPopupSpriteClearValue33.c:
     complete
     .data start:0x020fe380 end:0x020fe384
-src/main/data/data_020fe384.c:
+src/main/data/gPopupSpriteUpdate.c:
     complete
     .data start:0x020fe384 end:0x020fe3f8
 
@@ -26091,7 +26039,7 @@ src/main/data/gDwcAuthPasswordFormat.c:
     complete
     .data start:0x020fe744 end:0x020fe74c
 
-src/main/data/gDwcAuthLanguageFormat.c:
+src/main/data/gDwcAuthHexByteFormat.c:
     complete
     .data start:0x020fe74c end:0x020fe754
 
@@ -28414,92 +28362,92 @@ src/main/data/gGsReportMasterHostFormat.c:
     complete
     .data start:0x021017d0 end:0x021017f0
 
-src/main/data/data_021017f0.c:
+src/main/data/gGsKeyNameEmpty.c:
     complete
     .data start:0x021017f0 end:0x021017fc
 
-src/main/data/data_021017fc.c:
+src/main/data/gGsKeyNameTeamPrefix.c:
     complete
     .data start:0x021017fc end:0x02101804
-src/main/data/data_02101804.c:
+src/main/data/gGsKeyNamePingPrefix.c:
     complete
     .data start:0x02101804 end:0x0210180c
-src/main/data/data_0210180c.c:
+src/main/data/gGsKeyNameScorePrefix.c:
     complete
     .data start:0x0210180c end:0x02101814
-src/main/data/data_02101814.c:
+src/main/data/gGsKeyNameTeamT.c:
     complete
     .data start:0x02101814 end:0x0210181c
-src/main/data/data_0210181c.c:
+src/main/data/gGsKeyNameSkillPrefix.c:
     complete
     .data start:0x0210181c end:0x02101824
-src/main/data/data_02101824.c:
+src/main/data/gGsKeyNameMapName.c:
     complete
     .data start:0x02101824 end:0x0210182c
-src/main/data/data_0210182c.c:
+src/main/data/gGsKeyNameDeathsPrefix.c:
     complete
     .data start:0x0210182c end:0x02101834
-src/main/data/data_02101834.c:
+src/main/data/gGsKeyNameGameVer.c:
     complete
     .data start:0x02101834 end:0x0210183c
-src/main/data/data_0210183c.c:
+src/main/data/gGsKeyNamePlayerPrefix.c:
     complete
     .data start:0x0210183c end:0x02101844
-src/main/data/data_02101844.c:
+src/main/data/gGsKeyNameScoreT.c:
     complete
     .data start:0x02101844 end:0x0210184c
-src/main/data/data_0210184c.c:
+src/main/data/gGsKeyNameGroupId.c:
     complete
     .data start:0x0210184c end:0x02101854
-src/main/data/data_02101854.c:
+src/main/data/gGsKeyNameGameName.c:
     complete
     .data start:0x02101854 end:0x02101860
-src/main/data/data_02101860.c:
+src/main/data/gGsKeyNameHostPort.c:
     complete
     .data start:0x02101860 end:0x0210186c
-src/main/data/data_0210186c.c:
+src/main/data/gGsKeyNamePassword.c:
     complete
     .data start:0x0210186c end:0x02101878
-src/main/data/data_02101878.c:
+src/main/data/gGsKeyNameHostName.c:
     complete
     .data start:0x02101878 end:0x02101884
-src/main/data/data_02101884.c:
+src/main/data/gGsKeyNameNumTeams.c:
     complete
     .data start:0x02101884 end:0x02101890
-src/main/data/data_02101890.c:
+src/main/data/gGsKeyNameGameMode.c:
     complete
     .data start:0x02101890 end:0x0210189c
-src/main/data/data_0210189c.c:
+src/main/data/gGsKeyNameTeamPlay.c:
     complete
     .data start:0x0210189c end:0x021018a8
-src/main/data/data_021018a8.c:
+src/main/data/gGsKeyNameGameType.c:
     complete
     .data start:0x021018a8 end:0x021018b4
-src/main/data/data_021018b4.c:
+src/main/data/gGsKeyNameRoundTime.c:
     complete
     .data start:0x021018b4 end:0x021018c0
-src/main/data/data_021018c0.c:
+src/main/data/gGsKeyNameFragLimit.c:
     complete
     .data start:0x021018c0 end:0x021018cc
-src/main/data/data_021018cc.c:
+src/main/data/gGsKeyNameTimeLimit.c:
     complete
     .data start:0x021018cc end:0x021018d8
-src/main/data/data_021018d8.c:
+src/main/data/gGsKeyNameNumPlayers.c:
     complete
     .data start:0x021018d8 end:0x021018e4
-src/main/data/data_021018e4.c:
+src/main/data/gGsKeyNameMaxPlayers.c:
     complete
     .data start:0x021018e4 end:0x021018f0
-src/main/data/data_021018f0.c:
+src/main/data/gGsKeyNameGameVariant.c:
     complete
     .data start:0x021018f0 end:0x021018fc
-src/main/data/data_021018fc.c:
+src/main/data/gGsKeyNameTimeElapsed.c:
     complete
     .data start:0x021018fc end:0x02101908
-src/main/data/data_02101908.c:
+src/main/data/gGsKeyNameRoundElapsed.c:
     complete
     .data start:0x02101908 end:0x02101918
-src/main/data/data_02101918.c:
+src/main/data/gGsKeyNameTeamFragLimit.c:
     complete
     .data start:0x02101918 end:0x02101928
 src/main/data/gGsKeyNames.s:
@@ -28518,10 +28466,10 @@ src/main/data/gGsQueryStatusRequest.c:
     complete
     .data start:0x02101d38 end:0x02101d44
 
-src/main/data/data_02101d44.c:
+src/main/data/gGsServerUnstoredFinalKey.c:
     complete
     .data start:0x02101d44 end:0x02101d4c
-src/main/data/data_02101d4c.c:
+src/main/data/gGsServerUnstoredQueryIdKey.c:
     complete
     .data start:0x02101d4c end:0x02101d54
 src/main/data/gGsServerRowKeyFormat.c:
@@ -28912,7 +28860,7 @@ src/main/data/gMbInitListCursor.c:
 src/main/data/gMbStartParentOption.c:
     complete
     .data start:0x02102700 end:0x02102704
-src/main/data/data_02102704.c:
+src/main/data/gMbMultibootText.c:
     complete
     .data start:0x02102704 end:0x02102718
 

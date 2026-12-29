@@ -1,7 +1,7 @@
+#include "game/socket_data.h"
 #include "game/gs_sockets.h"
 #include <nitro/os_format.h>
 
-extern char gSocIpAddressFormat[];
 extern void MI_CpuCopyBytes(const void *src, void *dst, int n);
 
 char *SOC_InetNtoP(int family, const void *src, char *buf, unsigned int len) {

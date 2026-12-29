@@ -93,7 +93,7 @@ int Ov002_AiShouldKeepCard(int player, int priority, int id) {
             int other = 1 - player;
             if (Ov002_CountActiveCardsOf(other, SWORDS_OF_REVEALING_LIGHT, -1) == 0) {
                 int count = Ov002_CountInHand(other, SWORDS_OF_REVEALING_LIGHT);
-                if (count + Ov002_CountInGrave(other, SWORDS_OF_REVEALING_LIGHT) > 0) {
+                if (count + Ov002_CountInGraveByExactId(other, SWORDS_OF_REVEALING_LIGHT) > 0) {
                     result = 1;
                 }
             }
@@ -104,7 +104,7 @@ int Ov002_AiShouldKeepCard(int player, int priority, int id) {
             int other = 1 - player;
             if (Ov002_CountActiveCardsOf(other, DRAGON_CAPTURE_JAR, -1) == 0) {
                 int count = Ov002_CountInHand(other, DRAGON_CAPTURE_JAR);
-                if (count + Ov002_CountInGrave(other, DRAGON_CAPTURE_JAR) > 0) {
+                if (count + Ov002_CountInGraveByExactId(other, DRAGON_CAPTURE_JAR) > 0) {
                     result = 1;
                 }
             }
@@ -122,9 +122,9 @@ int Ov002_AiShouldKeepCard(int player, int priority, int id) {
         case THE_LEGENDARY_FISHERMAN:
         case CANNONBALL_SPEAR_SHELLFISH:
         case TORPEDO_FISH:
-            if (Ov002_IsFieldSpell(UMI) == 0) {
+            if (Ov002_IsCurrentFieldSpell(UMI) == 0) {
                 int count = Ov002_CountInHand(player, UMI);
-                if (count + Ov002_CountInGrave(player, UMI) > 0) {
+                if (count + Ov002_CountInGraveByExactId(player, UMI) > 0) {
                     return 1;
                 }
             }
@@ -158,7 +158,7 @@ int Ov002_AiShouldKeepCard(int player, int priority, int id) {
             return result;
         }
         case NIGHT_ASSAILANT:
-            return Ov002_CountInGrave(player, NIGHT_ASSAILANT) > 0;
+            return Ov002_CountInGraveByExactId(player, NIGHT_ASSAILANT) > 0;
         case HAND_OF_NEPHTHYS:
             return Ov002_CountMonsters(player) == 0;
         case AMEBA:
@@ -192,7 +192,7 @@ int Ov002_AiShouldKeepCard(int player, int priority, int id) {
             }
             break;
         case DES_FROG:
-            return Ov002_CountInGrave(player, T_A_D_P_O_L_E) == 0;
+            return Ov002_CountInGraveByExactId(player, T_A_D_P_O_L_E) == 0;
         case 0x1526:
             if (Ov002_CountMonstersWithFilters(1 - player, 1, 0) < 2 &&
                     Ov002_AiCompareBoards(player) > 0) {
@@ -200,7 +200,7 @@ int Ov002_AiShouldKeepCard(int player, int priority, int id) {
             }
             return 0;
         case WROUGHTWEILER:
-            return Ov002_CountInGrave(player, POLYMERIZATION) == 0;
+            return Ov002_CountInGraveByExactId(player, POLYMERIZATION) == 0;
         case 0x1914:
             if (Ov002_CountFaceUpSlotMatches(0, 0x1784) == 0 && Ov002_CountFaceUpSlotMatches(1,
                     0x1784) == 0) {

@@ -1,10 +1,7 @@
-typedef struct {
-    volatile unsigned int f_0;   /* 0x0  -> & 0x7ff */
-    volatile unsigned int f_4;   /* 0x4  -> raw low half */
-} obj_t;
+#include "game/dwc_record.h"
 
-unsigned long long DWCi_Acc_GetUserId(obj_t *p) {
-    unsigned int hi = p->f_0 & 0x7ff;
-    unsigned int lo = p->f_4;
+unsigned long long DWCi_Acc_GetUserId(volatile DwcRecord *p) {
+    unsigned int hi = p->flags & 0x7ff;
+    unsigned int lo = p->low;
     return ((unsigned long long)hi << 32) | lo;
 }

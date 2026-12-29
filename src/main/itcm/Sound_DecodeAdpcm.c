@@ -1,15 +1,14 @@
 /* Decode IMA ADPCM: `count` samples of `in` from sample `start` on, continuing from `state`. */
+#include "game/irq_callback.h"
+#include "game/sound_memory.h"
 #include "game/sound_stream.h"
 
 typedef unsigned int u32;
 #include "game/sound.h"
 
-extern char gDtcmStart[];                     /* change of the step index per code */
-extern unsigned short gSoundAdpcmDiffTable[8][89];      /* step per code and step index */
-
 void Sound_DecodeAdpcm(const unsigned char *in, short *out, int count, int start, SoundStreamChannel *state) {
-    int sample = state->sample;
-    int index = state->index;
+    int sample = state->adpcm.sample;
+    int index = state->adpcm.index;
     int word;
     int i = 0;
     const int *next = (const int *)in;
@@ -35,7 +34,7 @@ void Sound_DecodeAdpcm(const unsigned char *in, short *out, int count, int start
             if (sample > 0x7fff)
                 sample = 0x7fff;
         }
-        index += gDtcmStart[word & 0xf];
+        index += (signed char)gDtcmStart[word & 0xf];
         if (index < 0)
             index = 0;
         else if (index >= 89)
@@ -43,6 +42,6 @@ void Sound_DecodeAdpcm(const unsigned char *in, short *out, int count, int start
         *out++ = sample;
         word >>= 4;
     }
-    state->sample = sample;
-    state->index = index;
+    state->adpcm.sample = sample;
+    state->adpcm.index = index;
 }

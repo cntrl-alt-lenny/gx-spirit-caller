@@ -23,13 +23,7 @@
 enum { SIDE_PLAYER, SIDE_OPPONENT, SIDES };
 #define SIDE_INDEX(side) (gSharedState.player ^ (side))
 #define SIDE_ENGINE(side) ((side) != SIDE_PLAYER ? ENGINE_MAIN : ENGINE_SUB)
-extern int gSharedState_DuelistIds[SIDES];            /* the duelist; 0 for a human player */
-extern int gDuelPlayerControls[SIDES];            /* CONTROL_... */
-extern int gSharedState_DuelWinsInMatch[SIDES];            /* duels won in this match */
-extern s8 gSharedState_NameLanguages[SIDES];             /* the language of the next */
-extern char gSharedState_PlayerNames[SIDES][26];       /* names */
-extern s8 gSharedState_DeckLanguages[SIDES];
-extern char gSharedState_DeckNames[SIDES][26];       /* decks */
+#include "duel_results.h"
 enum { CONTROL_PLAYER, CONTROL_COMPUTER, CONTROL_REMOTE };
 
 /* Duelists with something special, named as in ov019_core.h. */
@@ -271,9 +265,8 @@ typedef struct {
     char *texts[6];                 /* 0 to 5 black stars, white ones up to five */
 } StrengthTexts;
 extern const StrengthTexts gOv003_StrengthTexts;
-typedef struct {
-    int y[8];
-} FloatOffsets;
+#include "portrait_offsets.h"
+typedef PortraitOffsets FloatOffsets;
 extern const FloatOffsets gOv003_FloatOffsets;      /* pixels: a spirit goes up and down */
 extern char gOv003_NcerFormat[], gOv003_NanrFormat[], gOv003_NcgrFormat[], gOv003_NclrFormat[];
 extern char gOv003_HairNcerFormat[], gOv003_HairNanrFormat[], gOv003_HairNcgrFormat[],

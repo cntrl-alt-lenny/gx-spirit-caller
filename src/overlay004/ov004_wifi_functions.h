@@ -92,7 +92,7 @@ extern void Ov004_SlideOutDigitRow2(UiTask *task, void *arg);
 extern void Ov004_SlideOutDigitRow3(UiTask *task, void *arg);
 extern void Ov004_SlideOutDigitRow4(UiTask *task, void *arg);
 extern void Ov004_SlideOutNumberPadButtons(UiTask *task, void *arg);
-extern void Ov004_MoveNumberPadCursor(int key);
+extern void Ov004_MoveNumberPadCursor(int direction);
 extern void Ov004_ShowNumberPadCursor(void);
 extern void Ov004_SetNumberPadKeyLit(int index, int state);
 extern void Ov004_PlaceNumberPadRow(int row, int y);
@@ -111,7 +111,7 @@ extern int Ov004_IsNumberPadOpen(void);
 extern void Ov004_EnableNumberPadNext(u8 value);
 extern void Ov004_EnableNumberPadDigits(u8 value);
 extern void Ov004_EnableNumberPadDelete(u8 value);
-extern u8 Ov004_GetTypedDigit(void);
+extern u8 Ov004_GetNumberPadResult(void);
 extern void Ov004_CloseNumberPad(void);
 extern void Ov004_OpenNumberPad(void);
 
@@ -259,7 +259,7 @@ extern void Ov004_RunMoveDone(void);
 extern void Ov004_WaitForMoveDoneBar(void);
 extern void Ov004_WaitForMoveDoneFade(void);
 extern void Ov004_FadeInMoveDone(void);
-extern void Ov004_LoadMoveDone(void);
+extern void Ov004_SetMoveDoneLayerPriorities(void);
 extern void Ov004_OpenMoveDone(void);
 extern void Ov004_LeaveMoveAbout(void);
 extern void Ov004_FadeOutMoveAbout(void);
@@ -271,7 +271,7 @@ extern void Ov004_RunMoveAbout(void);
 extern void Ov004_WaitForMoveAboutBar(void);
 extern void Ov004_WaitForMoveAboutFade(void);
 extern void Ov004_FadeInMoveAbout(void);
-extern void Ov004_LoadMoveAbout(void);
+extern void Ov004_SetMoveAboutLayerPriorities(void);
 extern void Ov004_OpenMoveAbout(void);
 extern void Ov004_LeaveMoveWarning(void);
 extern void Ov004_FadeOutMoveWarning(void);
@@ -418,7 +418,7 @@ extern void Ov004_HandleAddressEntryAnswer(void);
 extern void Ov004_CloseAddressEntryNumberPad(void);
 extern void Ov004_CloseAddressEntry(void);
 extern void Ov004_UpdateAddressEntry(void);
-extern int Ov004_IsAddressGroupAtLeast(int limit);
+extern int Ov004_IsAddressGroupFullOrAtLeast(int limit);
 extern void Ov004_ReadAddressEntryInput(void);
 extern void Ov004_RunAddressEntry(void);
 extern void Ov004_WaitForAddressEntryNumberPad(void);
@@ -459,15 +459,15 @@ extern void Ov004_DrawSlotSettingsAddress(u8 *addr, int row);
 extern void Ov004_DrawSlotSettingsName(const u8 *name, int row);
 extern void Ov004_SetSlotSettingsFrame(int a, int b, int c);
 extern int Ov004_IsSlotSettingsItemEnabled(int item);
-extern void Ov004_DrawSlotSettingsFrames(int item, int row);
-extern void Ov004_DrawSlotSettingsLine(int item, int row);
+extern void Ov004_DrawSlotSettingsFrames(int line, int row);
+extern void Ov004_DrawSlotSettingsLine(int line, int row);
 extern void Ov004_DrawSlotSettings(void);
 extern void Ov004_LeaveSlotSettings(void);
 extern void Ov004_FadeOutSlotSettings(void);
 extern void Ov004_CloseSlotSettings(void);
 extern void Ov004_HandleSlotSettingsScrollBar(void);
 extern void Ov004_ChangeAutoDns(int value);
-extern void Ov004_ChangeAutoAddress(int index);
+extern void Ov004_ChangeAutoAddress(int enabled);
 extern void Ov004_ChooseSlotSettingsItem(int selection);
 extern int Ov004_ReadSlotSettingsStylus(void);
 extern void Ov004_ReadSlotSettingsInput(void);
@@ -678,7 +678,7 @@ extern void Ov004_CreateMap(void *map);
 
 extern void Ov004_PlaceScrollThumb(int position);
 extern void Ov004_GetScrollBarRect(int part, UiRect *rect);
-extern int Ov004_GetHeldScrollArrow(int part);
+extern int Ov004_GetHeldScrollArrow(int unusedPart);
 extern int Ov004_GetTouchedScrollPart(void);
 extern void Ov004_JumpScrollBar(void);
 extern void Ov004_PressScrollArrow(int state);
@@ -708,7 +708,7 @@ extern void Ov004_AllocNetworks(void);
 
 extern u32 Ov004_ParseHexDigit(u32 c);
 extern void Ov004_ParseAddress(const u8 *src, u8 *dst);
-extern void Ov004_WriteSettingsPage(int index);
+extern void Ov004_WriteSettingsPageAndSlotFlags(int index);
 extern void Ov004_EraseAllSettings(void);
 extern WirelessSettings *Ov004_GetSettings(void);
 extern void Ov004_SaveAossProfile(const AossSettings *src);
@@ -756,7 +756,7 @@ extern void Ov004_ReportUsbConnectors(UiTask *task, void *arg);
 
 /* ---- Search for Nintendo's USB connector ---- */
 
-extern void Ov004_FindNewUsbConnector(ScanResults *scan);
+extern void Ov004_DetectUsbRegistration(ScanResults *scan);
 extern void Ov004_CollectUsbConnectors(ScanResults *results);
 extern void Ov004_HandleUsbScan(union WmEvent *event);
 extern void Ov004_SetUsbSearchCallback(UsbApCallback callback);
@@ -807,16 +807,16 @@ extern void Ov004_ResetWh(void);
 
 /* ---- Wireless helper ---- */
 
-extern int Ov004_StepWhDataSharing(void *out);
+extern int Ov004_StepWhDataSharing(void *ownData);
 extern void *Ov004_GetWhSharedData(int aid);
-extern void Ov004_SetWhAcceptChild(int (*value)(HostNotice *notice));
+extern void Ov004_SetWhChildAdmissionCallback(int (*allowJoin)(HostNotice *notice));
 extern int Ov004_OpenWhParent(int mode, u16 groupId, u16 channel);
 extern void Ov004_HandleWhInitialized(WirelessReply *result);
 extern int Ov004_StartWhDriver(void);
 extern void Ov004_HandleWhIndication(union WmEvent *event);
 extern int Ov004_InitializeWh(void);
 extern s16 Ov004_PickWhChannel(u16 mask);
-extern u16 Ov004_GetWhQuietChannel(void);
+extern u16 Ov004_ChooseWhQuietChannel(void);
 extern int Ov004_MeasureWhChannel(void (*callback)(ChannelReading *reading), int channel);
 extern void Ov004_HandleWhChannelMeasured(ChannelReading *r);
 extern int Ov004_MeasureNextWhChannel(u16 channel);
@@ -852,18 +852,18 @@ extern void Ov004_InitWhWork(RadioSession *session);
 
 extern int Ov004_GetMoveReply(void);
 extern void Ov004_HandleMovePackets(void);
-extern void Ov004_SendMovePacket(u16 command, u16 block, const void *data);
+extern void Ov004_ExchangeMovePackets(u16 command, u16 block, const void *data);
 extern void Ov004_ClearMoveBuffers(void);
 extern int Ov004_AcceptMoveChild(HostNotice *notice);
 extern int Ov004_EndMoveWireless(void);
-extern void Ov004_SetMoveSent(void);
+extern void Ov004_SetMoveDone(void);
 extern void Ov004_StepMoveExchange(void);
 extern void Ov004_StartMoveExchange(void);
 extern void Ov004_StepMoveDownload(void);
 extern void Ov004_StartMoveDownload(void);
 extern void Ov004_StepMoveChannelSearch(void);
 extern PlayerLabel *Ov004_GetMoveChildInfo(void);
-extern void Ov004_GetMoveState(u8 *state, u8 *changed);
+extern void Ov004_PollMoveStateChange(u8 *state, u8 *changed);
 extern void Ov004_StepMove(void);
 extern int Ov004_AcceptMoveConsole(void);
 extern int Ov004_StartMove(void);
@@ -908,7 +908,7 @@ extern void Ov004_UpdateDelay(UiTask *task, void *arg);
 extern BOOL Ov004_StartDelay(int frames);
 extern void Ov004_UpdateFade(UiTask *task, void *arg);
 extern BOOL Ov004_StartFade(int kind, int display, int layers, int frames);
-extern int Ov004_IsFading(int display);
+extern int Ov004_IsFadeOrDelayRunning(int display);
 extern void Ov004_FreeFades(void);
 extern void Ov004_InitFades(void);
 
@@ -959,7 +959,7 @@ extern void Ov004_InitInput(void);
 /* ---- Interrupts ---- */
 
 extern void Ov004_HandleVBlank(void);
-extern void Ov004_RestoreInterrupts(void);
+extern void Ov004_RestoreIrqMaskAndVBlankHandler(void);
 extern void Ov004_InitInterrupts(void);
 
 /* ---- Lists ---- */

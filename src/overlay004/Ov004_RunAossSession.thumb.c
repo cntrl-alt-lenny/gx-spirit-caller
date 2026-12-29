@@ -115,7 +115,7 @@ int Ov004_RunAossSession(AossParams *params) {
     if (gOv004_AossSocket < 0) {
         return Fail(params, 15);
     }
-    if (Ov004_AossSetSocketOption(gOv004_AossSocket, 0xffff, 1, &enable, 4) < 0) {
+    if (Ov004_IgnoreAossSocketOption(gOv004_AossSocket, 0xffff, 1, &enable, 4) < 0) {
         Ov004_SetAossError(11);
         return Fail(params, 15);
     }
@@ -200,7 +200,7 @@ int Ov004_RunAossSession(AossParams *params) {
                 if (gOv004_AossSocket < 0) {
                     return Fail(params, 15);
                 }
-                if (Ov004_AossSetSocketOption(gOv004_AossSocket, 0xffff, 1, &enable, 4) < 0) {
+                if (Ov004_IgnoreAossSocketOption(gOv004_AossSocket, 0xffff, 1, &enable, 4) < 0) {
                     Ov004_SetAossError(11);
                     return Fail(params, 15);
                 }
@@ -217,11 +217,11 @@ int Ov004_RunAossSession(AossParams *params) {
                 return Fail(params, 15);
             }
             Ov004_AossMemset(packet, 0, sizeof(AossPacket));
-            Ov004_AossFdZero(&poll);
-            Ov004_AossFdSet(gOv004_AossSocket, &poll);
+            Ov004_ClearAossPoll(&poll);
+            Ov004_SetAossReadPoll(gOv004_AossSocket, &poll);
             timeval.seconds = timeout / 1000;
             timeval.microseconds = timeout % 1000 * 1000;
-            if (Ov004_AossSelect(gOv004_AossSocket + 1, &poll, 0, 0, &timeval) > 0) {
+            if (Ov004_PollAossReadSocket(gOv004_AossSocket + 1, &poll, 0, 0, &timeval) > 0) {
                 break;
             }
             failures++;
@@ -311,7 +311,7 @@ int Ov004_RunAossSession(AossParams *params) {
                 if (gOv004_AossSocket < 0) {
                     return Fail(params, 15);
                 }
-                if (Ov004_AossSetSocketOption(gOv004_AossSocket, 0xffff, 1, &enable, 4) < 0) {
+                if (Ov004_IgnoreAossSocketOption(gOv004_AossSocket, 0xffff, 1, &enable, 4) < 0) {
                     Ov004_SetAossError(11);
                     return Fail(params, 15);
                 }

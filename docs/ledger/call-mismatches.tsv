@@ -42,7 +42,7 @@ too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/
 too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandChangeCounters.c	original: three words that the function reads as one structure
 too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandChangePosition.c	original: three words that the function reads as one structure
 too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandChangeTurn.c	original: three words that the function reads as one structure
-too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandClearSlotFlagOne.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandClearPendingActivation.c	original: three words that the function reads as one structure
 too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandClearTurnFlags.c	original: three words that the function reads as one structure
 too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandCreateMonster.c	original: three words that the function reads as one structure
 too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandCycleHandHighlight.c	original: three words that the function reads as one structure

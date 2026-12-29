@@ -1,26 +1,15 @@
+#include "game/ov002_strings.h"
 #include "game/ov002_dialog.h"
 #include "game/types.h"
 #include <nitro/mi.h>
 
 #include "game/background_load.h"
 
-typedef struct {
-    int pad0;
-    int mode;
-    char pad8[0x6c];
-    u16 palette[16];
-} Cursor;
-
-extern char gOv002_PhaseCursorPath[];      /* "/duel2d/phase_cur.LZ5bg" */
-extern char gOv002_ButtonCursorPath[];      /* "/duel2d/btn_cur.LZ5bg" */
-extern char gOv002_PositionPromptCursorPath[];      /* "/duel2d/btn_cur2.LZ5bg" */
-extern char gOv002_DialogCursorPath[];      /* "/duel2d/cursor.LZ5bg" */
-
 extern void *File_Load(void *path, int alignment, int group);
 extern void Memory_Free(void *block);
 
 /* Only the icon path is stored here. The other four paths have their own labels. */
-void Ov002_LoadDialogCursor(Cursor *cursor) {
+void Ov002_LoadDialogCursor(Ov002Dialog *cursor) {
     GraphicsLoadRequest icon, pointer, picture;
     char *path = 0;
 
@@ -31,7 +20,7 @@ void Ov002_LoadDialogCursor(Cursor *cursor) {
     case PROMPT_TYPE:
     case PROMPT_ATTRIBUTE:
     case PROMPT_DIE:
-        path = "/duel2d/icon_cur.LZ5bg";
+        path = "/duel2d/icon_cur.LZ5bg\0";  /* 24 bytes, like the other cursor paths. */
         GraphicsLoad_Init(&icon);
         icon.file = File_Load(path, 4, 0);
         icon.layer = 9;
@@ -71,5 +60,5 @@ void Ov002_LoadDialogCursor(Cursor *cursor) {
     picture.paletteOffset = 0x140;
     GraphicsLoad_Run(&picture);
     Memory_Free(picture.file);
-    MIi_CpuCopyFast((void *)0x05000740, cursor->palette, sizeof(cursor->palette));
+    MIi_CpuCopyFast((void *)0x05000740, cursor->cursorPalette, sizeof(cursor->cursorPalette));
 }

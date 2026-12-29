@@ -39,7 +39,7 @@ int Ov002_ResolveUnionEquipOrSummon(Ov002Effect *effect, Ov002Effect *unusedPrev
                             effect->slot).card, 1,
                             0, 0);
                 } else {
-                    Ov002_DestroySlotByCardId(effect->player, effect->slot, 0, 0);
+                    Ov002_DestroySlotBySourceId(effect->player, effect->slot, 0, 0);
                 }
                 return 0x7f;
             }
@@ -50,7 +50,7 @@ int Ov002_ResolveUnionEquipOrSummon(Ov002Effect *effect, Ov002Effect *unusedPrev
         Ov002_QueueAddSlotEffect(effect->player, EFFECTS.targetIndex, EFFECT_KEY_ONCE_PER_TURN, 2,
                 0);
         if (effect->id != DUEL.records[effect->copy].id) {
-            Ov002_DestroySlotByCardId(effect->player, EFFECTS.targetIndex, 0, 0);
+            Ov002_DestroySlotBySourceId(effect->player, EFFECTS.targetIndex, 0, 0);
         }
         if (effect->player == DUEL_INFO.localPlayer) {
             if (EFFECTS.targetIndex >= 5) {

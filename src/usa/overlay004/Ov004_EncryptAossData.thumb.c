@@ -1,9 +1,6 @@
 #pragma thumb on
 #include "ov004_aoss.h"
 
-extern u8 gOv004_AossCipherKey[];    /* the cipher's key: the message's 2 bytes, */
-extern u8 gOv004_AossCipherSharedKey[];    /* then the shared part */
-
 /* Encrypts the contents of a message with a new random seed. */
 int Ov004_EncryptAossData(const u8 *data, u8 *out, int size, s8 *checksum, void *seed,
                           const void *key, int keyLength) {

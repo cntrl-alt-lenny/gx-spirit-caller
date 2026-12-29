@@ -14,7 +14,7 @@ void Sound_ReleaseArchiveBlocks(SoundLoadRequest *request) {
         request->soundId = 0;
         request->state = 0;
     }
-    Sound_ReleaseArchiveRef(request);
+    Sound_ReleaseBankWorkReference(request);
     i = -1;
     slot = request->blocks;
     id = request->fileIds;

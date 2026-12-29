@@ -7,7 +7,7 @@ int Ov002_ResolveUpstartGoblin(Ov002Effect *effect) {
     if (effect->effectNegated) {
         return 0;
     }
-    if (Ov002_DrawCards(effect->player, 1) != 0) {
+    if (Ov002_QueueEffectDraw(effect->player, 1) != 0) {
         Ov002_QueueGainLifePoints(1 - effect->player, 1000);
     }
     return 0;

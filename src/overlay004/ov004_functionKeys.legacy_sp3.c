@@ -1,12 +1,10 @@
+#include "game/ov004_values.h"
 #include "game/ov004_cursor_moves.h"
 #include "ov004_wifi.h"
 #include "ov004_setup_tables.h"
 
 #define REPEAT_DELAY 40
 #define REPEAT_INTERVAL 7
-
-extern const u8 gOv004_FunctionKeyCodes[];
-extern const u8 *gOv004_KeyboardCodes[KEYBOARD_LAYOUTS];
 
 const UiPoint gOv004_FunctionKeyCorners[KEYBOARD_FUNCTION_KEYS] = {
     { 4, 103 }, { 4, 125 }, { 4, 147 }, { 220, 81 }

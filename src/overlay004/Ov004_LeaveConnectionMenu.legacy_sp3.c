@@ -1,14 +1,13 @@
+#include "game/ov004_strings.h"
 #include "ov004_wifi.h"
-
-extern char gOv004_PathYbObjMainNcl5[];
 
 void Ov004_LeaveConnectionMenu(void) {
     u32 i;
 
-    if (Ov004_IsFading(UI_TOP)) {
+    if (Ov004_IsFadeOrDelayRunning(UI_TOP)) {
         return;
     }
-    if (Ov004_IsFading(UI_BOTTOM)) {
+    if (Ov004_IsFadeOrDelayRunning(UI_BOTTOM)) {
         return;
     }
     if (Ov004_IsStepBarNotClosing() == 0) {

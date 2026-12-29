@@ -1,12 +1,7 @@
+#include "game/gs_request_data.h"
 #include "game/gs_data.h"
 #include "game/server_browser.h"
 #include <runtime/string.h>
-
-extern int gGsDataSocket;
-extern int data_0219e51c;
-extern signed char *gGsDataReceiveBuffer;
-extern int gGsDataReceiveCapacity;
-extern int gGsDataReceivedLength;
 
 int GsData_ReceiveReplies(void) {
     int n;

@@ -5,7 +5,7 @@
 typedef unsigned short u16;
 int Ov002_ResolveMarkPlayerOrReviveSelf(Ov002Effect *self, Ov002Effect *unused1) {
     if (self->event != 2) {
-        Ov002_AddPlayerEffect(self->player, self->id, 0x11, self->copy);
+        Ov002_QueueAddPlayerEffect(self->player, self->id, 0x11, self->copy);
         return 0;
     }
     return Ov002_ResolveReviveSelf(self, unused1);

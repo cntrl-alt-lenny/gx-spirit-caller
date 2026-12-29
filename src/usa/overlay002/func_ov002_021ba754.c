@@ -1,4 +1,4 @@
-#include "game/deck_cards.h"
+#include "../game/deck_cards.h"
 #include "../game/ov002_field.h"
 
 /* Fills a player's Deck and Fusion Deck and records the id of each copy. The index of the cards

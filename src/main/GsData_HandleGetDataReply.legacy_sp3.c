@@ -1,11 +1,9 @@
+#include "game/gs_request_data.h"
 #include "game/datagrams.h"
 #include "game/gs_data.h"
 #include <runtime/string_compare.h>
 /* The wrapper forwards these two arguments to GsData_FindReplyField. */
 #include <runtime/stdio.h>
-
-extern char gGsDataPidKey[], gGsDataLidKey[], gGsDataModKey[];
-extern char gGsDataGetPdrKey[], gGsDataLengthKey[], gGsDataReplyDataKey[], gGsData_EmptyString[];
 
 void GsData_HandleGetDataReply(char *s, int unused1) {
     int index, n, d, c, b, a;

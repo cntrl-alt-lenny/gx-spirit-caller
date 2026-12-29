@@ -1,8 +1,6 @@
+#include "game/profile_text.h"
 #include <runtime/stdio.h>
 #include "game/buddy_service.h"
-
-extern char gGpiTransferKey[];    /* \xfer\ */
-extern char gGpiTransferIdFormat[];    /* %d %u %u */
 
 /* Reply with result 2 only when all three transfer ID fields are present. */
 int Gpi_HandleTransferHeader(GpConnection **connection, GpPeer *peer, int type, char *headers,

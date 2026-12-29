@@ -14,7 +14,7 @@ void Sound_ReleaseEntryData(SoundEntry *entry) {
         sound->duckCount = sound->duckCount - 1;
         if (sound->duckCount <= 0) {
             sound->duckCount = 0;
-            Sound_FadeGlobalVolume(0, 0x7f, 8);
+            Sound_FadeCategoryVolume(0, 0x7f, 8);
         }
     }
     Sound_ReleaseBlockReferences(entry->load);

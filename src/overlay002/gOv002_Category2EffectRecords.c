@@ -100,7 +100,7 @@ extern CardFunction Ov002_ResolveTreebornFrog;
 extern CardFunction Ov002_ResolveSummonByHandIdAndMarkCopy;
 extern CardFunction Ov002_ResolveDestinyHeroDasher;
 extern CardFunction Ov002_ResolveAddTwoCountersToFittingSlots;
-extern CardFunction Ov002_ResolveApplyBattleTargetOnFlagTwo;
+extern CardFunction Ov002_ResolvePreventDefenderBattleDestruction;
 extern CardFunction Ov002_ChooseLinkedCopyFromEffect;
 extern CardFunction Ov002_ChooseGraveTargetByOtherPlayer;
 extern CardFunction Ov002_ChooseRecordedCopyInGrave;
@@ -119,7 +119,7 @@ const CardEffect gOv002_Category2EffectRecords[193] = {
     { 0x10e0, Ov002_ResolveReturnSelfToDeckTop, 0, 0, 0, 0 },
     { 0x10e7, Ov002_ResolveReturnSelfToDeckTop, 0, 0, Ov002_StartOptionalLifePointCost, 0 },
     { 0x114f, Ov002_ResolveSearchDeckForMoreCopies, 0, Ov002_CanActivateWithCardsInOwnDeck, Ov002_StartDiscardSelfFromHand, 0 },
-    { 0x1174, Ov002_ResolveGain3000OrLose5000, 0, 0, Ov002_StartCheckSourceAndQueueActivation, 0 },
+    { 0x1174, Ov002_ResolveGain3000OrLose5000OrBoth, 0, 0, Ov002_StartCheckSourceAndQueueActivation, 0 },
     { 0x1175, Ov002_ResolveDrawCards, 0, 0, 0, 0 },
     { 0x1181, Ov002_ResolveRecoverSelfFromGrave, 0, 0, Ov002_StartOptionalGraveReturnWithMark, 0 },
     { 0x1185, Ov002_ResolveReturnSelfToDeckTop, 0, 0, 0, 0 },
@@ -136,7 +136,7 @@ const CardEffect gOv002_Category2EffectRecords[193] = {
     { 0x1335, Ov002_ResolveSummonDeckChoiceByPosition, 0, 0, Ov002_StartOptionalSpecialSummon, 0 },
     { 0x1339, Ov002_ResolveSummonCopiesAfterLifeChange, 0, 0, 0, 0 },
     { 0x133a, Ov002_ResolveSummonCopiesAfterLifeChange, 0, 0, 0, 0 },
-    { 0x133b, Ov002_ResolveReviveBothOnKindTwo, 0, 0, Ov002_StartCheckSourceAndQueueActivation, Ov002_ChooseGraveTargetsForBothPlayers },
+    { 0x133b, Ov002_ResolveReviveBothOnOffFieldTrigger, 0, 0, Ov002_StartCheckSourceAndQueueActivation, Ov002_ChooseGraveTargetsForBothPlayers },
     { 0x133c, Ov002_ResolveSummonDeckChoiceByPosition, 0, 0, Ov002_StartOptionalSpecialSummon, 0 },
     { 0x133e, Ov002_ResolveSummonDeckChoiceByPosition, 0, 0, Ov002_StartOptionalSpecialSummon, 0 },
     { 0x133f, Ov002_ResolveSummonDeckChoiceByPosition, 0, 0, Ov002_StartOptionalSpecialSummon, 0 },
@@ -289,7 +289,7 @@ const CardEffect gOv002_Category2EffectRecords[193] = {
     { 0x1b18, Ov002_ResolveLifePointChanges, 0, 0, 0, 0 },
     { 0x1b19, Ov002_ResolveLifePointChanges, 0, 0, 0, 0 },
     { 0x1b25, Ov002_ResolveSummonDeckChoiceByPosition, 0, Ov002_CanActivateSummonWithGraveCopyAndDeck, Ov002_StartRemoveSelfFromGrave, 0 },
-    { 0x1b2c, Ov002_ResolveApplyBattleTargetOnFlagTwo, 0, Ov002_CanActivateGraveReplyToSpecificAttack, Ov002_StartRemoveSelfFromGrave, Ov002_ChooseDefendingSlot },
+    { 0x1b2c, Ov002_ResolvePreventDefenderBattleDestruction, 0, Ov002_CanActivateGraveReplyToSpecificAttack, Ov002_StartRemoveSelfFromGrave, Ov002_ChooseDefendingSlot },
     { 0x1b2d, Ov002_ResolveLifePointChanges, 0, 0, 0, 0 },
     { 0x1b3e, Ov002_ResolveDestroyTarget, Ov002_FitsSlotDestroyMonsterTarget, 0, 0, Ov002_ChooseFieldTarget },
     { 0x1b3f, Ov002_ResolveDestroyTarget, Ov002_FitsSlotDestroyOtherSpellTrap, 0, 0, Ov002_ChooseFieldTarget },

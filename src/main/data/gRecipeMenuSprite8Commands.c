@@ -1,7 +1,6 @@
+#include "game/script_assets.h"
 #include "game/script_commands.h"
 #include "game/script_jumps.h"
-
-extern ScriptSpriteData gTrunkSprites[];
 
 u32 gRecipeMenuSprite8Commands[16] = {
     SC_SCREEN(OPERAND_NUMBER, 1),

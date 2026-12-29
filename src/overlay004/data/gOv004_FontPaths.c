@@ -1,5 +1,4 @@
-extern char gOv004_PathFontMedium[];
-extern char gOv004_PathFontSmall[];
+#include "game/ov004_strings.h"
 
 char *gOv004_FontPaths[] = {
     gOv004_PathFontMedium,

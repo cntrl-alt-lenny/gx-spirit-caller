@@ -1,3 +1,4 @@
+#include "game/ov002_duel_labels.h"
 #include "game/ov002_battle.h"
 #include "game/ov002_screen.h"
 #include "game/ov002_summon.h"
@@ -7,7 +8,6 @@
 #include "game/ov002_summon_materials.h"
 #include "game/ov002_summon_rules.h"
 
-extern u16 gOv002_Summon_List[];
 extern unsigned int Card_GetType(int id);
 extern int Card_IsElementalHero(int id);
 extern int Card_IsAncientGear(int id);

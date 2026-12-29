@@ -1,8 +1,7 @@
+#include "game/dwc_service_data.h"
 #include "game/dwc_account.h"
 #include <nitro/dwc_friend.h>
 #include <nitro/os_format.h>
-
-extern char gDwcUserNameFormat[];
 
 /* Writes the user name: the user ID, the four letters of the game code and the player ID. */
 void DWCi_Acc_LoginIdToUserName(void *loginId, unsigned int gameCode, char *userName) {

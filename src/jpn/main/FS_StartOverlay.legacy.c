@@ -3,13 +3,13 @@
 #include <nitro/mi.h>
 #include <nitro/os_cache.h>
 
-typedef unsigned char u8;
-typedef struct {
-    u32 digest[5];
-} Entry;
+#include "game/overlay_digest.h"
 
-static inline const Entry *hashTable(void) {
-    extern Entry gFsOverlayDigestBoundary[];
+typedef unsigned char u8;
+
+/* With a file-scope declaration the compiler folds the difference of the two addresses. */
+static inline const OverlayDigest *hashTable(void) {
+    extern OverlayDigest gFsOverlayDigestBoundary[];
 
     return gFsOverlayDigestBoundary;
 }
@@ -29,10 +29,10 @@ void FS_StartOverlay(FsOverlayInfo *p) {
         int ok = 0;
 
         if (p->flags & 2) {
-            extern Entry gFsOverlayDigestBoundary[];
+            extern OverlayDigest gFsOverlayDigestBoundary[];
             int span = (int)gFsOverlayDigestBoundary - (int)hashTable();
 
-            if (p->id < span / (int)sizeof(Entry)) {
+            if (p->id < span / (int)sizeof(OverlayDigest)) {
                 ok = FSi_CompareDigest(hashTable()[p->id].digest, p->ramStart, size);
             }
         }

@@ -1,8 +1,7 @@
+#include "../game/ov004_setup_geometry.h"
+#include "../game/ov004_values.h"
 #include "ov004_wifi.h"
 #include "ov004_setup_tables.h"
-
-extern const UiPoint gOv004_AddressEntryCellSize;
-extern const u8 gOv004_AddressEntryColumns[];
 
 void Ov004_DrawAddressEntry(void) {
     UiLabelArea area = gOv004_AddressEntryCellArea;

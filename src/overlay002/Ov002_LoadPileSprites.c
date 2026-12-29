@@ -1,9 +1,7 @@
+#include "game/ov002_strings.h"
 #include "game/background_load.h"
 #include "game/ov002_board.h"
 #include "game/scene2d.h"
-
-extern char gOv002_DeckPilePath[];
-extern char gOv002_PileDigitsPath[];
 
 /* Loads the sprites of the deck pile and of the digits shown with the piles. */
 void Ov002_LoadPileSprites(void) {

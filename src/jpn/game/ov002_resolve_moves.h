@@ -13,7 +13,7 @@ int Ov002_ResolveDestroyCountedTargets(Ov002Effect *effect);
 int Ov002_ResolveDestroyFittingSlots(Ov002Effect *effect, Ov002Effect *unusedPrevious);
 int Ov002_ResolveDestroySelectedSlots(Ov002Effect *effect);
 int Ov002_ResolveDestroyTarget(Ov002Effect *effect, Ov002Effect *unusedPrevious);
-int Ov002_ResolveDiscardChosenOpponentCard(Ov002Effect *effect);
+int Ov002_ResolveDiscardFromChosenHand(Ov002Effect *effect);
 int Ov002_ResolveDiscardDeclaredNameOrRandom(Ov002Effect *effect, Ov002Effect *previous);
 int Ov002_ResolveDrawCards(Ov002Effect *effect, Ov002Effect *unusedPrevious);
 int Ov002_ResolveDrawThenDiscard(Ov002Effect *effect);

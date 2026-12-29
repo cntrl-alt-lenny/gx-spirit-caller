@@ -13,8 +13,8 @@ typedef struct SoclConfig {
     int commandPacketCount;      /* 0x20 */
     int receiveBufferSize;       /* 0x24: 0 for the default; packets of all sockets arrive there */
     void *receiveBuffer;         /* 0x28: NULL: it is allocated */
-    int unk2c;                   /* 0x2c: 0 for 11; goes to CPS_SetThreadPriority */
-    int unk30;                   /* 0x30: 0 for 0x240; less 0x28 it becomes gCpsMss */
+    int threadPriority;           /* 0 uses 11 */
+    int mtu;                      /* 0 uses 576 */
     int streamRecvBufferSize; /* 0x34: 0 for the default */
 } SoclConfig;
 
@@ -41,5 +41,7 @@ extern struct Socket *gSoclStartupSocket;
 extern int gSoclPollSleepTime;
 extern unsigned int gSoclSavedIpAddress;
 extern unsigned int gSOCLi_DhcpState;
+
+extern SoclConfig gSocStartupConfig;
 
 #endif

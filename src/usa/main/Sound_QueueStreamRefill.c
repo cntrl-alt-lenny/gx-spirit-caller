@@ -1,11 +1,10 @@
+#include "../game/sound_threads.h"
 #include "../game/sound_load.h"
 #include "../game/sound_stream.h"
 #include <nitro/os_sync.h>
 #include <nitro/os_thread.h>
 #include <nnsys/fnd.h>
 #include "../game/sound.h"
-
-extern OSThread gSoundStreamThread;
 
 /* The set-up call (status 0) queues no work. */
 void Sound_QueueStreamRefill(int status, int channelCount, void **buffers, unsigned int length,

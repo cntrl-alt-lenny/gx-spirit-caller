@@ -1,9 +1,7 @@
+#include "game/ov002_strings.h"
 #include "game/background_load.h"
 #include "game/ov002_card_info.h"
 #include "game/scene2d.h"
-
-extern char gOv002_TextColourPath[], gOv002_CardInfoNumberFont0Path[], gOv002_CardInfoNumberFont1Path[],
-        gOv002_NumFont2Path[], gOv002_InfoIconsPath[];
 
 void Ov002_InitCardInfoGraphics(void *unused0) {
     GraphicsLoadRequest first, second, third, fourth, fifth;

@@ -1,6 +1,5 @@
+#include "../game/os_state.h"
 #include "../game/thread_ops.h"
-
-extern unsigned int gOsLastThreadId;
 
 unsigned int OSi_GetUnusedThreadId(void) {
     return ++gOsLastThreadId;

@@ -1,7 +1,6 @@
 /* Return bits 16 to 30 of the next seed. */
+#include "../game/runtime_data.h"
 #include "../game/runtime_state.h"
-
-extern unsigned int gRandSeed;
 
 int rand(void) {
     unsigned int s = gRandSeed;

@@ -26,7 +26,7 @@ extern SaveState gSaveState[SAVE_LABEL_COUNT];
 
 /* The two words after lastMet belong to gPuzzleTreeFile. */
 typedef struct {
-    PuzzleTreePath puzzle;
+    PuzzlePathAndSequence file;
     const char *tutorial;
 } SavePaths;
 typedef struct {

@@ -46,7 +46,7 @@ int Ov002_OfferElementalHeroNecroshade(void) {
                 }
             }
             Ov002_QueueCardActivation(SUMMON.player, GRAVE, graveCopy);
-            Ov002_AddPlayerEffect(SUMMON.player, ELEMENTAL_HERO_NECROSHADE, 5, (u16)graveCopy);
+            Ov002_QueueAddPlayerEffect(SUMMON.player, ELEMENTAL_HERO_NECROSHADE, 5, (u16)graveCopy);
             return 1;
         }
         SUMMON.phase = 0;

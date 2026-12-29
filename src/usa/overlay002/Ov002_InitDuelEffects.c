@@ -4,8 +4,6 @@
 #include "../game/script_lists.h"
 #include <nitro/mi.h>
 
-extern Ov002Animation gOv002_DuelEffects;
-
 struct Script;
 extern unsigned int SysWork_GetBackgroundVariant(void);
 extern int Story_GetDuelEffectVariant(void);
@@ -106,7 +104,7 @@ void Ov002_InitDuelEffects(Ov002Animation *effects) {
     effects->shownId = -1;
     effects->pendingId = -1;
     effects->detailFlags = 0;
-    effects->unkC44 = 0;
+    effects->faceUpView = 0;
     effects->fadeOtherStatsOnDetailSide = 1;
     effects->fieldSoundCard = 0;
     effects->mode = 0;

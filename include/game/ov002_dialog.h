@@ -33,16 +33,31 @@ typedef struct {
 extern const Ov002ButtonKind gOv002_DialogButtonStyles[];
 
 /* Starts at 0x1f8 in the dialogue. The C++ draw method supplies the first word. */
+#ifdef __cplusplus
+struct Control {
+    virtual void draw();
+    int x, y;
+};
+struct Slider : Control {
+    virtual void draw();
+#else
 typedef struct {
     void *vtable;
-    int x, y, hit, pressed, dragPart, thumbOffset, grabOffset, repeatTicks;
+    int x, y;
+#endif
+    int hit, pressed, dragPart, thumbOffset, grabOffset, repeatTicks;
     u8 shown;
     char pad25[3];
     int width, border, thumbSize, trackLength;
     u8 horizontal;
     char pad39[3];
     int top, min, max, pageSize;
+#ifdef __cplusplus
+};
+typedef Slider Ov002Slider;
+#else
 } Ov002Slider;
+#endif
 
 /* Sorting temporarily uses the high half of each display entry. */
 typedef union {
@@ -62,25 +77,28 @@ typedef struct Ov002ListView {
 } Ov002ListView;
 
 typedef struct Ov002Dialog {
+#ifndef __cplusplus
+    /* C++ constructs the slider directly. The other views belong to the C callers. */
     union {
         Ov002ListView list;
         Ov002Rewards rewards;
         struct {
+#endif
             int active, mode;
             u32 bits;                   /* Depends on the prompt. */
             int mask;
             u32 choice;
             int selection, invalid, cancel;
-            int index, count, scroll, unk2C;
+            int index, count, scroll, previousScroll;
             int row, height, fade, showResultScroll;
             int cycleChoices, closing, opening, total;
-            int scrollHoldFrames, unk54;
+            int scrollHoldFrames, delay;
             char pad58[8];
             int cursor, sort;           /* cursor 0 for cards, 1 for choices, 2..9 for sorting */
             int *entries;               /* 0x68, display order to list index */
-            int unk6C;
+            int unk6C;                  /* list.scratch in the sorting view */
             int *cardIds;                /* 0x70, declaration lists use IDs directly */
-            char pad74[0x20];
+            u16 cursorPalette[16];     /* 0x74 */
             union {
                 char work[0x100];       /* 0x94 */
                 u16 ids[128];
@@ -90,9 +108,13 @@ typedef struct Ov002Dialog {
             int options;                /* 0x194 */
             Ov002DialogButton buttons[3];
             Ov002Slider slider;         /* 0x1f8 */
+#ifndef __cplusplus
         };
     };
+#endif
 } Ov002Dialog;
+
+extern Ov002Dialog gOv002_Dialog;
 
 void Ov002_BuildCardListIndices(Ov002Dialog *dialog);
 void Ov002_ConfirmDialogChoice(Ov002Dialog *dialog);

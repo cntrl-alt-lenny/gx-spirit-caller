@@ -3,7 +3,7 @@
 
 int Ov002_CountFittingMonsterSlots(void *effect) {
     int count = 0;
-    Ov002EffectRecord *record = Ov002_FindEffectRecord(effect);
+    const CardEffect *record = Ov002_FindEffectRecord(effect);
 
     EFFECTS.recheckingSlot = 0;
     if (record == 0 || record->fitsSlot == 0) {

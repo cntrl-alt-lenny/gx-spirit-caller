@@ -49,7 +49,7 @@ int Ov019_InitDuelistList(void) {
     CardData_Load(gSave.language);
     GameText_Load(gSave.language);
     Text_LoadHalfWidthFonts(6);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     Ov019_InitList(&gOv019_List);
     Ov019_InitInfo(&gOv019_Info);
 

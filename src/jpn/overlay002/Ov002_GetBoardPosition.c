@@ -1,3 +1,4 @@
+#include "../game/ov002_values.h"
 #include "../game/ov002_duel_info.h"
 #include "../game/save.h"
 struct Ov002PileView;
@@ -7,8 +8,6 @@ struct Ov002PileView;
 #include "../game/ov002_duel_tables.h"
 
 typedef Ov002PilePoint Point;
-extern const int gOv002_FieldRowStartX[];
-extern const int gOv002_SlotBaseY[];
 extern void Ov002_GetPileBasePosition(Ov002PilePoint *out, int player, int area);
 extern void Ov002_GetPileTopPosition(Point *out, struct Ov002PileView *pile);
 extern void Ov002_GetHandCardPosition(Point *out, Ov002HandView *hand, int index);

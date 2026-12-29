@@ -1,6 +1,5 @@
+#include "../game/profile_text.h"
 #include "../game/buddy_service.h"
-
-extern char gGpiConnectStateAssertText[], gGpiFileName[], gGpiProcessConnectionAssertText[];
 
 /* One step of the connection. With an operation id it also waits until the server is connected. */
 int Gpi_ProcessConnection(GpConnection **connection, int operationId) {

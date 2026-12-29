@@ -1,8 +1,8 @@
+#include "game/thread_state.h"
 #include "game/thread_ops.h"
 #include <nitro/os_sync.h>
 #include <nitro/os_thread.h>
 
-extern OSThread **gOsCurrentThreadPtr;
 extern void OS_HaltForever(void);
 
 /* Ends the thread that runs and asks for a switch to another; if none happens, it halts. Does not

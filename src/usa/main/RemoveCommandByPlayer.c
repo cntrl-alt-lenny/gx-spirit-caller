@@ -1,13 +1,8 @@
+#include "game/stream_command.h"
 #include <nitro/os_irq.h>
 #include <nnsys/fnd.h>
 
-struct StreamCommand;
 extern void FreeCommandBuffer(struct StreamCommand *buffer);
-
-typedef struct StreamCommand {
-    char _pad[8];
-    struct SndArcStrmPlayer *player;
-} StreamCommand;
 
 void RemoveCommandByPlayer(void *list, struct SndArcStrmPlayer *target) {
     StreamCommand *next;

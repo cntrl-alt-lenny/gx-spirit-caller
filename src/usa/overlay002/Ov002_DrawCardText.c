@@ -8,8 +8,7 @@ struct Ov002Dialog;
 extern void G3d_ResetDrawingState(void);
 extern void G3i_OrthoW_(int top, int bottom, int nearz, int farz, int left, int right, int scale, int load,
     int *out);
-extern struct Ov002Dialog gOv002_Dialog;
-extern struct Ov002Animation gOv002_DuelEffects;
+
 #define HW(a) (*(volatile u32 *)(a))
 
 /* The picture offset is in bytes. The two fields use units of 8 and 16 bytes. */

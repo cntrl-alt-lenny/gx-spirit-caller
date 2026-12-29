@@ -4,7 +4,7 @@
 #include "game/ov002_piles.h"
 
 int Ov002_ResolveRecoverPolymerization(Ov002Effect *effect) {
-    int index = Ov002_FindLastInGraveById(effect->player, POLYMERIZATION);
+    int index = Ov002_FindLastInGraveByName(effect->player, POLYMERIZATION);
 
     if (index >= 0) {
         Ov002_ReturnGraveCardToHandOrExtra(effect, effect->player,

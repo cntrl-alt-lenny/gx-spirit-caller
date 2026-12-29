@@ -20,10 +20,6 @@
 /* LoadQueue_Run: read the next file, or only copy one that is in memory. */
 enum { LOADS_READ = 1, LOADS_COPY = 2 };
 
-extern struct {
-    char pad00[0x5a];
-    u16 held;                       /* gKeys.held */
-} data_02104ba4;
 extern void Wireless_Update(void);
 extern void PM_GoSleepMode(int, int, int);
 extern void Wireless_Shutdown(void);
@@ -54,7 +50,7 @@ void Main_RunLoop(void) {
         /* Soft reset: only without a link, and only after a frame in which not all of its keys were
          * held. */
         if (Link_GetKind() == 0) {
-            if ((data_02104ba4.held & RESET_KEYS) == RESET_KEYS) {
+            if ((data_02104ba4.keys.held & RESET_KEYS) == RESET_KEYS) {
                 if (gMainThread->shared.resetEnabled &&
                     (OS_GetConsoleType() & 0xf0000000) == 0x80000000) {
                     Wireless_Shutdown();

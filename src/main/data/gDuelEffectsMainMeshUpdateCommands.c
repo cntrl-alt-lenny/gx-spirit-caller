@@ -1,11 +1,6 @@
+#include "game/duel_scripts.h"
 #include "game/script_commands.h"
 
-extern int gDuelEffectsMainMeshUpdate_Return;
-extern u32 gDuelEffectsMainMeshFilePath[];
-extern u32 gDuelEffectsMainMeshPosition[];
-extern u32 gDuelEffectsMainMeshRotate[];
-extern u32 gDuelEffectsMainMeshSelectVertices[];
-extern u32 gDuelEffectsMainMeshScale[];
 #include "game/script_fragments.h"
 
 u32 gDuelEffectsMainMeshUpdateCommands[] = {

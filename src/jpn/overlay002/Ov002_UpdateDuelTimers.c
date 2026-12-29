@@ -1,5 +1,6 @@
 struct Ov002BoardMarkers;
 struct Ov002Dialog;
+#include "../game/scene2d.h"
 #include "../game/ov002_turn.h"
 #include "../game/ov002_view.h"
 #include "../game/ov002_dialog.h"
@@ -8,23 +9,11 @@ struct Ov002Dialog;
 
 enum { FRAMES_PER_SECOND = 60, WARNING_FRAMES = 21 * FRAMES_PER_SECOND };
 
-/* The part of SharedState that is used here. */
-typedef struct {
-    char pad0[0x30];
-    int extraFrames;                /* to catch up after a slow frame */
-    char pad34[0xb7c];
-    int timedDuel;                  /* 0xbb0 */
-    int timeLimit;                  /* 0xbb4: frames left, 1 when time is up, -1 for none */
-} TimerSettings;
-
-extern TimerSettings gSharedState;
-extern struct Ov002Dialog gOv002_Dialog;
-extern Ov002BoardView gOv002_BoardView;
 struct SoundEntry;
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 
 static inline long isStatusNegative(void) {
-    return gOv002_DuelStatus.unk3C < 0;
+    return gOv002_DuelStatus.expressionTicks[0] < 0;
 }
 
 /* The duel and turn have separate clocks. A negative status lets the turn timer

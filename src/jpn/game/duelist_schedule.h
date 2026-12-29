@@ -10,4 +10,11 @@ typedef struct {
 /* Story phase, duelist number, then weekdays and weekends. */
 extern const Schedule gDuelistSchedules[][96][2];
 
+typedef struct AreaDuelistCandidate {
+    unsigned id : 16;
+    unsigned : 16;
+} AreaDuelistCandidate;
+
+extern void Area_PickDuelists(int category, int, AreaDuelistCandidate *out, int *count);
+
 #endif

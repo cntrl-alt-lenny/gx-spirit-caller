@@ -5,14 +5,14 @@
 typedef struct {
     int active;
     u16 unk4, unk6;
-    int curveOffset;                /* of five FileCurve */
-} FileTrack;
+    int curveOffset;                /* of five MatrixFileCurve */
+} MatrixFileTrack;
 
 typedef struct {
     int keyCount;
     int unk4;
     int valueOffset, durationOffset;
-} FileCurve;
+} MatrixFileCurve;
 
 typedef struct MatrixTrackFile {
     char pad00[0x18];
@@ -26,8 +26,8 @@ MatrixTracks *Object3d_CreateMatrixTracks(MatrixTrackFile *file) {
     MatrixTracks *animation = Memory_AllocForGroup(sizeof(MatrixTracks), 4, 0);
     int count;
     int trackIndex, curveIndex;
-    FileCurve *curves;
-    FileTrack *track;
+    MatrixFileCurve *curves;
+    MatrixFileTrack *track;
 
     if (animation) {
         Fill32(0, animation, sizeof(MatrixTracks));
@@ -55,9 +55,9 @@ MatrixTracks *Object3d_CreateMatrixTracks(MatrixTrackFile *file) {
                 }
             }
         }
-        track = (FileTrack *)((char *)file + file->trackOffset);
+        track = (MatrixFileTrack *)((char *)file + file->trackOffset);
         for (trackIndex = 0; trackIndex < count; trackIndex++, track++) {
-            curves = (FileCurve *)((char *)file + track->curveOffset);
+            curves = (MatrixFileCurve *)((char *)file + track->curveOffset);
             animation->tracks[trackIndex]->active = track->active;
             animation->tracks[trackIndex]->unk4 = track->unk4;
             animation->tracks[trackIndex]->unk6 = track->unk6;

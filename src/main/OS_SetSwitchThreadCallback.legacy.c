@@ -1,8 +1,7 @@
+#include "game/thread_state.h"
 #include <nitro/os_irq.h>
 
 #include <nitro/os_thread.h>
-
-extern OSThreadInfo gOsThreadInfo;
 
 int OS_SetSwitchThreadCallback(int callback) {
     int saved = OS_DisableIrq();

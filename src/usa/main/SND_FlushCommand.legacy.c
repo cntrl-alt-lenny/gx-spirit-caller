@@ -7,8 +7,6 @@ extern void RequestCommandProc(void);
 
 #include "../game/sound_commands.h"
 
-extern SndCommand *gSndFlushedCommands[];
-
 int SND_FlushCommand(int flags) {
     int saved = OS_DisableIrq();
 

@@ -15,7 +15,7 @@ int Ov002_ResolveReplaceFieldSpell(Ov002Effect *effect, Ov002Effect *unusedPrevi
         return 0;
     }
     if (opposingFieldId && SLOT(other, FIELD_SLOT).faceUp) {
-        Ov002_DestroySlotByCardId(other, FIELD_SLOT, 0, 0);
+        Ov002_DestroySlotBySourceId(other, FIELD_SLOT, 0, 0);
     }
     for (side = 0; side < 2; side++) {
         for (slot = 0; slot <= LAST_MONSTER_SLOT; slot++) {

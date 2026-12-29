@@ -1,13 +1,8 @@
 /* Queue the command and its words together. Flush first if the whole command will not fit. */
+#include "../game/geometry_state.h"
 #include "../game/model_resources.h"
 #include <nitro/mi.h>
 
-struct Buf {
-    int count;
-    int data[1];
-};
-extern struct Buf *gG3dGeBuffer;
-extern volatile int gNNS_G3dGeIsSendingDL;
 extern void NNS_G3dGeFlushBuffer(void);
 
 void NNS_G3dGeBufferOP_N(int command, void *parameters, int n) {

@@ -88,7 +88,7 @@ int Ov002_DrawResultRow(Ov002Rewards *rewards, int row, int line) {
         if (line == RESULT_PLAYER_EXP || line == RESULT_SPIRIT_EXP || line == RESULT_POINTS ||
                 value > 0) {
             int x;
-            Text_SetLanguage(0);
+            Text_SetWidthModeForLanguage(0);
             x = 194;
             do {
                 digit = gOv002_ResultZeroDigits;
@@ -97,7 +97,7 @@ int Ov002_DrawResultRow(Ov002Rewards *rewards, int row, int line) {
                 value /= 10;
                 x -= 10;
             } while (value != 0);
-            Text_SetLanguage(gSave.language);
+            Text_SetWidthModeForLanguage(gSave.language);
         }
         Text_WriteMap(&gTextState, (unsigned short *)((char *)G2S_GetBG2ScrPtr() + row * 128),
                 row * 52 + 2, palette);

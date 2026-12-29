@@ -1,11 +1,9 @@
+#include "../game/ssl_data.h"
 #include "../game/secure_session.h"
 #include "../game/data_strings.h"
 
 /* Replaces the premaster secret by the master secret: three MD5 results, each with its own label. */
 #include "../game/cps.h"
-
-extern char gSslMasterSecretLabelA[];
-extern char gSslMasterSecretLabel2[];
 
 void create_master_secret(CpsSsl *ssl) {
     char buf[CPS_SSL_SECRET_SIZE];

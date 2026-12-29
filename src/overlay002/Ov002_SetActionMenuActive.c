@@ -1,8 +1,6 @@
 struct Ov002BoardMarkers;
 #include "game/ov002_view.h"
 
-extern Ov002BoardView gOv002_BoardView;
-
 void Ov002_SetActionMenuActive(Ov002ActionMenu *menu, u16 active) {
     int i = 0;
 

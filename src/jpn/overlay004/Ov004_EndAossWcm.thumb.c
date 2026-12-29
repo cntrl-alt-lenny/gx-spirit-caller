@@ -14,7 +14,7 @@ int Ov004_EndAossWcm(void) {
         OS_RestoreIrq(irq);
         return 1;
     }
-    if (Ov004_FinishAossWcmStep() == 1) {
+    if (Ov004_StartAossWcmTransition() == 1) {
         gOv004_AossDriverState = 2;
         OS_RestoreIrq(irq);
         return 1;

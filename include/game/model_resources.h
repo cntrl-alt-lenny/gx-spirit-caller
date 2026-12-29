@@ -31,4 +31,13 @@ extern void bindMdlPltt_Internal_(G3dMaterialSet *materials, G3dBindList *list, 
 extern void bindMdlTex_Internal_(G3dMaterialSet *materials, G3dBindList *list, G3dTex *tex,
     G3dTexDictData *data);
 
+/* The model block of a resource file. */
+typedef struct ModelSet {
+    unsigned int signature;
+    unsigned int size;
+    G3dDictionary models; /* 0x08: the data of an entry is the offset of a model */
+} ModelSet;
+
+extern int NNS_G3dBindMdlSet(struct ModelSet *modelSet, G3dTex *tex);
+
 #endif /* GAME_MODEL_RESOURCES_H_ */

@@ -1,8 +1,7 @@
+#include "../game/gs_service_data.h"
 #include "runtime/intrinsics.h"
 #include <runtime/string.h>
 #include "../game/server_browser.h"
-
-extern char gGsServerListBufferLengthAssert[];
 
 /* Handles the messages that have arrived completely: each starts with its size, high byte first, and
  * its type. After a data error the list is disconnected; if an answer cannot be sent back, the

@@ -10,6 +10,6 @@ int Ov002_EndPhaseLastTurn(int player) {
         return 1;
     }
     Ov002_QueueShowCardEffect(player, LAST_TURN);
-    Ov002_AddPlayerEffect(player, LAST_TURN, 5, 0);
+    Ov002_QueueAddPlayerEffect(player, LAST_TURN, 5, 0);
     return 0;
 }

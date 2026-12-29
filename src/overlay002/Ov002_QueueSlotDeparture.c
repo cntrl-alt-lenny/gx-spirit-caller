@@ -1,3 +1,4 @@
+#include "game/ov002_duel_labels.h"
 #include "game/ov002_decision_cards.h"
 #include "game/ov002_effect_cards.h"
 #include "game/ov002_battle.h"
@@ -13,8 +14,8 @@
 
 enum { ICON_RITUAL = 6 };
 
+/* A slot row changes the byte offset calculation used by the following two loads. */
 extern unsigned char gOv002_Duel_BattlePosition[];
-extern int gOv002_FusionMaterials[];
 extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetIcon(int id);
 extern int Card_IsToken(int id);

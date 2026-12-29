@@ -1,3 +1,4 @@
+#include "../game/ov002_player_fields.h"
 #include "../game/ov002_ai.h"
 #include "game/ov002_ai_cards.h"
 #include "../game/ov002_ai_targets.h"
@@ -5,8 +6,6 @@
 #include "../game/ov002_field_counts.h"
 #include "../game/ov002_field_selection.h"
 #include "../game/ov002_prediction.h"
-
-extern char gOv002_HandCounts[];
 
 extern int Card_GetDeckLimit(int id);
 /* The unsigned division helper returns the remainder in the high word. */
@@ -153,7 +152,7 @@ void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter) {
         u32 offset = (player & 1) * sizeof(Ov002Player);
         u32 i = 0;
         /* Keep the byte offset for handCount to match the indexed load. */
-        if (i < *(u32 *)(gOv002_HandCounts + offset)) {
+        if (i < *(u32 *)((char *)gOv002_HandCounts + offset)) {
             state = &DUEL.players[player & 1];
             card = state->hand;
             do {
@@ -185,7 +184,7 @@ void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter) {
             slotOrIndex = Ov002_CountInHand(player, DOITSU);
         }
         if (Ov002_CountFaceUpCardsOf(player, AITSU)) {
-            slotOrIndex = Ov002_FindInHandById(player, KOITSU);
+            slotOrIndex = Ov002_FindInHandByName(player, KOITSU);
         }
         if (slotOrIndex >= 0 && filter(player, HAND, slotOrIndex)) {
             Ov002_RecordSelectedAction(player, HAND, slotOrIndex, AI_TARGET_ACTION);

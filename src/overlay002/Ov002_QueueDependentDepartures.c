@@ -4,21 +4,9 @@
 #include "game/ov002_field_counts.h"
 #include "game/ov002_queue_moves.h"
 
-/* Keep the full-width source bitfield for the original load. */
-typedef struct {
-    u16 source : 16;
-    u16 kind : 4;
-    u16 : 12;
-} DepartureLink;
-typedef struct {
-    DepartureLink link;
-    u16 value;
-    u16 next;
-} DepartureNode;                    /* Ov002Node */
-
 extern int Card_IsToon(int id);
 extern int Card_IsSpirit(int id);
-extern int Ov002_ClassifyDependentDeparture(DepartureLink *node, int enabled, int modeBit24);
+extern int Ov002_ClassifyDependentDeparture(Ov002Node *node, int enabled, int modeBit24);
 
 #define FACE_UP(p, s) ACTIVE(PLAYER_OFFSET(p), s)
 #define SLOT_FLAGS(p, s) FLAGS(PLAYER_OFFSET(p), s)
@@ -35,7 +23,7 @@ void Ov002_QueueDependentDepartures(Ov002Slot *self, int player, int slot, int f
     int destroyed = (flags & 2) != 0;
     int flag4 = (flags & 4) != 0;
     int toGrave = (flags & 0x1000000) != 0;
-    DepartureNode *node;
+    Ov002Node *node;
     int inherited;
     u16 next;
 
@@ -256,12 +244,12 @@ void Ov002_QueueDependentDepartures(Ov002Slot *self, int player, int slot, int f
     }
     inherited = flags & 0x400000;
     do {
-        node = (DepartureNode *)&gOv002_Duel_EffectNodes[next];
-        int departure = Ov002_ClassifyDependentDeparture(&node->link, destroyed, toGrave);
+        node = &gOv002_Duel_EffectNodes[next];
+        int departure = Ov002_ClassifyDependentDeparture(node, destroyed, toGrave);
 
         next = node->next;
         if (departure != 0) {
-            int source = node->link.source;
+            int source = node->sourceBits;
             int side = (u8)source, j = (u8)(source >> 8);
             int destroy = departure == 1 ? 2 : 0;
 

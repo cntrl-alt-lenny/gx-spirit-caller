@@ -1,8 +1,7 @@
+#include "game/ov002_duel_labels.h"
 #include "game/ov002_fusion_effect.h"
 
 enum { TYPE_MACHINE = 7, LAST_MONSTER_TYPE = 20 };
-
-extern int gOv002_FusionMaterials[];
 
 extern int Card_IsFusionSubstitute(int card);
 

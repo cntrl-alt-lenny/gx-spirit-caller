@@ -7,8 +7,8 @@ void Ov011_RemovePerson(int slot) {
     Ov011_SetPersonPlace(slot, 0);
 }
 
-/* The duelist inside a place whom the player has not met there yet; 0: none. */
-int Ov011_GetDuelistInPlace(int place) {
+/* Return a duelist the player has yet to talk to here, or 0 if none. */
+int Ov011_FindDuelistToTalkToInPlace(int place) {
     int location = place + DUELIST_INSIDE;
     int i;
     DuelistState *record;
@@ -24,11 +24,11 @@ int Ov011_GetDuelistInPlace(int place) {
     return 0;
 }
 
-void Ov011_SetDuelistMet(int duelist, int met) {
+void Ov011_SetDuelistTalkedHere(int duelist, int talkedHere) {
     if (duelist == 0) {
         return;
     }
-    Duelist_GetState(duelist)->talkedHere = met;
+    Duelist_GetState(duelist)->talkedHere = talkedHere;
 }
 
 #define LEAST_Y 64
@@ -131,8 +131,8 @@ void Ov011_PlacePeople(void) {
             for (; index < places->count; index++) {
                 place = places->places[index];
                 open = MapPlace_GetOpenNow();
-                if (open & MapPlace_GetBit(place)) {
-                    found = Ov011_GetDuelistInPlace(place);
+                if (open & MapPlace_GetBitForPlace(place)) {
+                    found = Ov011_FindDuelistToTalkToInPlace(place);
                     if (found) {
                         Ov011_SetPersonPosition(count, FX(places->positions[index].x),
                             FX(places->positions[index].y));

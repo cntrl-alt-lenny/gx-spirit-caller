@@ -19,7 +19,7 @@ int Ov002_ChooseThreeNamedGraveCopies(Ov002Effect *effect) {
         break;
     }
     for (i = 0; i < 3; i++) {
-        idx = Ov002_FindLastInGraveById(effect->player, ids[i]);
+        idx = Ov002_FindLastInGraveByName(effect->player, ids[i]);
         if (idx >= 0) {
             Ov002CardWord *slots = DUEL.players[effect->player & 1].grave;
             Ov002_AddListTarget(effect, effect->player, GRAVE, slots[idx].index * 2 +

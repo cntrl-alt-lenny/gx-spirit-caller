@@ -14,7 +14,7 @@ int Ov002_ResolveMirageOfNightmare(Ov002Effect *self) {
             gOv002_Duel.players[self->player & 1].slots[self->slot].card.player)) return 0;
     if (gOv002_Duel.turnPlayer != self->player) {
         int n = 4 - gOv002_Duel.players[self->player & 1].handCount;
-        if (n != 0 && Ov002_DrawCards(self->player, n) != 0)
+        if (n != 0 && Ov002_QueueEffectDraw(self->player, n) != 0)
             Ov002_QueueAddSlotEffect(self->player, self->slot, self->id, 0x11, (u16)n);
     } else {
         int n = Ov002_GetSlotEffectValue(self->player, self->slot, self->id);

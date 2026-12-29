@@ -1,10 +1,9 @@
+#include "../game/ov002_player_fields.h"
 #include "../game/ov002_battle.h"
 #include "../game/card_text.h"
 #include "../game/ov002_leave_field.h"
 #include "../game/ov002_list_actions.h"
 
-struct Count { unsigned int count; char pad[0x864]; };
-extern struct Count gOv002_Duel_GraveCount[];
 extern unsigned int Card_GetIcon(int id);
 extern int Card_GetAttackOrUnknown(int id);
 

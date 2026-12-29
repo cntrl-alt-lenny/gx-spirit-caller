@@ -7,7 +7,7 @@
  * trigger it removes the mark and Summons from the deck. */
 int Ov002_ResolveLastWill(Ov002Effect *effect, Ov002Effect *previous) {
     if (effect->category != OFF_FIELD_TRIGGER || effect->event == EVENT_USE_SPELL_TRAP_TABLE) {
-        Ov002_AddPlayerEffect(effect->player, effect->id, 1, 0);
+        Ov002_QueueAddPlayerEffect(effect->player, effect->id, 1, 0);
         Ov002_ShowPrompt(effect->player, 0xa2);
         return 0;
     }

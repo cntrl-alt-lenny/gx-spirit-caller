@@ -1,3 +1,4 @@
+#include "../game/deck_paths.h"
 #include "../game/card_properties.h"
 #include "../game/deck.h"
 #include "../game/save_io.h"
@@ -5,7 +6,6 @@
 #include "../game/card_data.h"
 #include <runtime/string.h>
 
-extern char gDefaultDeckPath[];
 struct CardFiles;
 
 void Save_SetStarterDeck(void) {

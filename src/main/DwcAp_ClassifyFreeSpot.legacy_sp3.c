@@ -1,23 +1,13 @@
+#include "game/dwc_session.h"
 #include "game/dwc_ap.h"
 #include "game/network_tables.h"
 #include <runtime/string_compare.h>
 
-typedef struct {
-    char          _0[0xc];
-    unsigned char name[0x20];
-} entry_0203e204_t;
+int DwcAp_ClassifyFreeSpot(DwcApFound *rec) {
+    DwcApWork *g = DwcAp_GetWorkBlock(0x10);
 
-typedef struct {
-    char          _0[0xd0c];
-    unsigned char mode : 4;
-    unsigned char _hi : 4;
-} game_0203e204_t;
-
-int DwcAp_ClassifyFreeSpot(entry_0203e204_t *rec) {
-    game_0203e204_t *g = DwcAp_GetWorkBlock(0x10);
-
-    if (g->mode == 0 || g->mode == 6) {
-        if (strncmp(rec->name, gDwcApFreeSpotName, 8) == 0) {
+    if (g->networkFilter == 0 || g->networkFilter == 6) {
+        if (strncmp(rec->ssid, gDwcApFreeSpotName, 8) == 0) {
             return 8;
         }
     }

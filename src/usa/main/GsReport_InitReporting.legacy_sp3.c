@@ -1,13 +1,10 @@
+#include "../game/gs_report_data.h"
 #include "../game/peer_socket.h"
 #include "../game/runtime_state.h"
 #include <runtime/stdio.h>
 #include <runtime/string.h>
 
 #include "../game/datagrams.h"
-
-extern char gGsReportMasterHostFormat[];
-extern int gGsReportLocalIpCount;
-extern signed char gGsReportHostName[];
 
 /* Sets up the report in a new block stored in `out`, or in the static one when `out` is null.
  * Returns 0, or 3 when a public report's server cannot be resolved. */
@@ -47,7 +44,7 @@ int GsReport_InitReporting(GsReport **out, int socket, int port, const char *gam
     report->failed = failed;
     report->natRequested = 0;
     report->received = 0;
-    report->unkd4 = 0;
+    report->semicolonPacketCallback = 0;
     report->isPublic = isPublic;
     report->ownsSocket = 0;
     report->usesNat = usesNat;

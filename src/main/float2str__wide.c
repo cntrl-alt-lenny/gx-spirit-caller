@@ -1,6 +1,7 @@
 /* float2str for the wide printf: writes the number as bytes in a buffer on the stack, then
  * widens it to end just before `end`. Returns the first character, or 0 when the precision or a
  * tested length is over PRINTF_CONVERSION_MAX. */
+#include "game/runtime_data.h"
 #include "game/buddy_service.h"
 #include "game/runtime_string.h"
 #include "game/format_text.h"
@@ -9,8 +10,6 @@
 /* Runtime_GetStringLength  the length of a text */
 
 #define CHAR_CLASS_UPPER 0x200
-
-extern const unsigned short gWideCharClasses[];
 
 unsigned short *float2str__wide(double value, unsigned short *end, WidePrintfFormat format) {
     DigitRequest request;

@@ -1,5 +1,4 @@
-/* __sinit_ov002_022ca6f4: empty per-TU sinit (0x4 bytes — `bx lr`).
- * Twin of sinit_ov002_022ca6f0.c; see that file for the full note. */
+/* Both this file and sinit_ov002_022ca6f0.c define empty static initialisers. */
 
 #pragma define_section INIT ".init" abs32 RX
 #pragma section INIT begin

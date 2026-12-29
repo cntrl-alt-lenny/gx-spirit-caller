@@ -1,6 +1,5 @@
+#include "game/script_asset_files.h"
 #include "game/script_assets.h"
-
-extern char gPath_duel3d_cursor_blue_5tx[];
 
 struct StaffRollMeshes gStaffRollPairGameMeshes = {
     {

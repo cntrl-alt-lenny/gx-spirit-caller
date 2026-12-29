@@ -4,7 +4,7 @@
 
 #include "types.h"
 
-void Ov002_QueueAddSlotEffectForCopy(int copy, int effect, int kindAndParameter, u16 value);
+void Ov002_QueueAddCopyEffect(int copy, int effect, int kindAndParameter, u16 value);
 void Ov002_QueueCardActivation(int player, int area, int copy);
 void Ov002_QueueChangeCappedCounters(int player, int slot, int change);
 void Ov002_QueueChangeCountersByEffect(int player, int slot, int amount, int effectId);
@@ -28,8 +28,8 @@ void Ov002_QueueMarkBothPlayersActiveCardsById(int cardId);
 void Ov002_QueueMarkPlayerActiveCardsById(int player, int cardId);
 void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
 void Ov002_QueueRemoveSlotEffectByKind(int player, int slot, int effect, int kind, int all);
-void Ov002_QueueRemoveSlotEffectByPair(int player, int slot, int source, int all);
-void Ov002_QueueRemoveSlotEffectForCopy(int copy, int effect, int all);
+void Ov002_QueueRemoveSlotLinkBySource(int player, int slot, int source, int all);
+void Ov002_QueueRemoveCopyEffect(int copy, int effect, int all);
 void Ov002_QueueSetDuelFlag(int bit, int val);
 void Ov002_QueueSetFieldSpell(int cardId);
 void Ov002_QueueSetHandOpen(int player, int open);

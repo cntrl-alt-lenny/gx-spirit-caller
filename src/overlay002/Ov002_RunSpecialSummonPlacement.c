@@ -31,7 +31,7 @@ int Ov002_RunSpecialSummonPlacement(void) {
     switch (summon->phase) {
     case 0:
         if (summon->position == ASK_POSITION) {
-            if (Ov002_LacksPlayerEffect1A1B(summon->player) == 0) {
+            if (Ov002_LacksSetBlockingPlayerEffect(summon->player) == 0) {
                 summon->position = SUMMON_ATTACK;
             } else {
                 if (PLAYER_TYPE[summon->player] == COMPUTER_PLAYER) {
@@ -83,7 +83,7 @@ int Ov002_RunSpecialSummonPlacement(void) {
         } else {
             extra = 0;
             if (summon->card == LAVA_GOLEM) {
-                Ov002_AddPlayerEffect(summon->player, (u16)summon->card, 1, 0);
+                Ov002_QueueAddPlayerEffect(summon->player, (u16)summon->card, 1, 0);
             }
             if (summon->flags & SUMMON_FLAG_0) {
                 switch (summon->card) {
@@ -193,7 +193,7 @@ int Ov002_RunSpecialSummonPlacement(void) {
             break;
         case POWER_BOND:
             Ov002_QueueAddSlotEffect(summon->player, summon->slot, summon->savedCard, 3, 0);
-            Ov002_AddPlayerEffect(summon->player, summon->savedCard, 1,
+            Ov002_QueueAddPlayerEffect(summon->player, summon->savedCard, 1,
                     (u16)Ov002_GetSlotBaseAttack(summon->player, summon->slot));
             break;
         case CELESTIAL_TRANSFORMATION: {

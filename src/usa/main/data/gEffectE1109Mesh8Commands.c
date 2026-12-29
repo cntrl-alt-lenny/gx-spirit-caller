@@ -1,8 +1,7 @@
+#include "../../game/effect_scripts.h"
 #include "../../game/script_assets.h"
 #include "../../game/script_commands.h"
 #include "../../game/script_fragments.h"
-
-extern u32 gEffectE1109Mesh12Then8[];
 
 u32 gEffectE1109Mesh8Commands[] = {
     SC_CALL(gEffectE1109SplitFlags),

@@ -23,6 +23,6 @@ int Ov002_ResolveAmazonessArchers(Ov002Effect *effect) {
             Ov002_TryAddSlotEffect(effect, 1 - effect->player, i, effect->id, 3, 500);
         }
     }
-    Ov002_AddPlayerEffect(1 - effect->player, effect->id, 1, 0);
+    Ov002_QueueAddPlayerEffect(1 - effect->player, effect->id, 1, 0);
     return 0;
 }

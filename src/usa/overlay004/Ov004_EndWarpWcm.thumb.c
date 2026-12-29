@@ -14,7 +14,7 @@ int Ov004_EndWarpWcm(void) {
         OS_RestoreIrq(irq);
         return 1;
     }
-    if (Ov004_FinishWarpWcmStep() == 1) {
+    if (Ov004_StartWarpWcmTransition() == 1) {
         gOv004_WarpDriverState = 2;
         OS_RestoreIrq(irq);
         return 1;

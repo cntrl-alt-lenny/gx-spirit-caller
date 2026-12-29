@@ -1,3 +1,5 @@
+#include "game/script_tables.h"
+#include "game/picture_files.h"
 #include "game/object_animation.h"
 #include "game/object_model.h"
 #include "game/data_strings.h"
@@ -25,8 +27,6 @@ extern VisibilityTracks *Object3d_CreateVisibilityTracks(struct VisibilityTrackF
 extern void *Archive_GetFileAddress(const char *path);
 extern int Archive_Unmount(void *archive);
 extern int Archive_MountImage(MountedArchive *archive, const char *name, struct NarcHeader *file);
-extern u32 gObject3dState_TextureSkipMask;               /* textures to skip in the next model */
-extern u32 gModelPaletteSkipMask;               /* palettes to skip in the next model */
 
 /* Loads the model from its archive. source and parent are models of the current script, or -1:
  * one whose files to use, and one to hang the 3D object from. */
@@ -61,7 +61,7 @@ int Script_LoadModel(ScriptModel *model, const ScriptModelData *data, int source
     model->isMesh = 0;
     model->visible = 1;
     model->active = 1;
-    model->unkFlag5 = 1;
+    model->whiteDiffuse = 1;
     model->lightMask = 15;
     for (i = 0; i < SCRIPT_MODEL_MOTIONS; i++) {
         model->motions[i].slot = -1;

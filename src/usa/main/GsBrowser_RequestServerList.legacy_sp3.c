@@ -1,10 +1,9 @@
+#include "../game/gs_service_data.h"
 #include <runtime/stdio.h>
 
 #include "../game/server_browser.h"
 
 #define KEY_LIST_SIZE 0x100
-
-extern char gGsBrowserKeyFormat[];    /* "\%s" */
 
 /* Asks the list server for the servers. `keys` are numbers of key names. Unless `async`, returns
  * only when the list is in and no query is left active, or after an error. */

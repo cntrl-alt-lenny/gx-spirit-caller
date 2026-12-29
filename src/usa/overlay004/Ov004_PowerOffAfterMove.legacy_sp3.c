@@ -3,10 +3,10 @@
 #include <nitro/os_time.h>
 
 void Ov004_PowerOffAfterMove(void) {
-    if (Ov004_IsFading(UI_TOP)) {
+    if (Ov004_IsFadeOrDelayRunning(UI_TOP)) {
         return;
     }
-    if (Ov004_IsFading(UI_BOTTOM)) {
+    if (Ov004_IsFadeOrDelayRunning(UI_BOTTOM)) {
         return;
     }
     OS_SpinWait(0x1000000);

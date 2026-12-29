@@ -3,7 +3,8 @@
 
 /* Ov002_CanActivateAxeOfDespair: helper(bit0, -1); bool tail.
  *
- * Variant V1, size 0x28.
+ * Variant V1, size 0x28. Bool-from-helper
+ * recipe + arg variant.
  */
 
 int Ov002_CanActivateAxeOfDespair(Ov002Effect *self) {

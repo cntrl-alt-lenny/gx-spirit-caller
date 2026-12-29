@@ -37,7 +37,7 @@ void Ov002_DrawPileInfo(Ov002CardInfo *info, Ov002BoardLocation *location) {
         return;
     }
     info->name = -shown;
-    tiles = Vram_GetBankBaseCD();
+    tiles = Vram_GetSubBg0TileBase();
     Text_InitArea(&gTextState, 62, 2);
     MIi_CpuClearFast(0, tiles + 64, 0x1f00);
     Text_Draw8bppWithPalette(&gTextState, DialogText_Get(pile + FIRST_PILE_TEXT), tiles + 64, 1, 3,

@@ -43,7 +43,7 @@ int Ov002_ResolveSummonMoreCopiesFromDeck(Ov002Effect *effect) {
             return 125;
         }
         player = effect->player;
-        deckIndex = Ov002_FindInDeckById(player, effect->id);
+        deckIndex = Ov002_FindInDeckByName(player, effect->id);
         Ov002_StartSpecialSummonAskPosition(player, &DUEL.players[player & 1].deck[deckIndex], 1,
                 0);
         return 127;

@@ -6,7 +6,7 @@
 int Ov002_CanActivateSummonWithGraveCopyAndDeck(Ov002Effect *effect, Ov002Effect *unusedContext) {
     int player;
 
-    if (Ov002_FindLastInGraveById(effect->player, effect->id) < 0) {
+    if (Ov002_FindLastInGraveByName(effect->player, effect->id) < 0) {
         return 0;
     }
     player = effect->player;

@@ -16,7 +16,7 @@ void Ov013_LoadNewBackground(void) {
         load.x = 0;
         load.y = 0;
         load.extendedSlot = 2;
-        if (work->unk150 == 1) {
+        if (work->backgroundLoadMode == 1) {
             load.layer = LAYER_BG0;
             load.height = 64;
             load.left = 0;

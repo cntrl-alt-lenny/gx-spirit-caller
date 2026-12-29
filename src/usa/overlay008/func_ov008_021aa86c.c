@@ -18,7 +18,7 @@ int Ov008_InitPackShop(void) {
         SpriteList_Create(ENGINE_MAIN | ENGINE_SUB);
         Touch_Init();
         Text_LoadHalfWidthFonts(0x24);
-        Text_SetLanguage(gSave.language);
+        Text_SetWidthModeForLanguage(gSave.language);
         CardData_SetWork(&gOv008_Shop.gameText);
         CardData_Load(gSave.language);
         GameText_Load(gSave.language);

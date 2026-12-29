@@ -11,10 +11,10 @@ int Ov021_InitPairGameLayer(PairGame *game) {
     MIi_CpuClearFast(0, G2_GetBG3ScrPtr(), MAP_SIZE);
     GX_LoadBGPltt(gTextPalette, 1 * PALETTE_SIZE, PALETTE_SIZE);
     Text_InitArea(&game->text, 32, 2);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     Text_WriteMap(&game->text, G2_GetBG3ScrPtr() + MAP_AT(0, 22), 5, 1);
     Text_InitArea(&game->text, 32, 3);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     Text_WriteMap(&game->text, G2_GetBG3ScrPtr(), 0x45, 1);
     return 1;
 }

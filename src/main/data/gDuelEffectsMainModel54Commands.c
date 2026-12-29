@@ -1,9 +1,7 @@
+#include "game/script_assets.h"
+#include "game/duel_scripts.h"
 #include "game/script_commands.h"
 #include "game/script_jumps.h"
-
-extern ScriptModelData gDuelModelData[];
-extern u32 gDuelEffectsMainModel54_WaitState2[];
-extern int gDuelEffectsMainModel54And55_Stop;
 
 u32 gDuelEffectsMainModel54Commands[] = {
     SC_SET(45, 0),

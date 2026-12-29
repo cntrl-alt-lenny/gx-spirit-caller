@@ -1,7 +1,7 @@
+#include "game/fixed_math.h"
 #include "game/runtime_math.h"
 
 typedef unsigned short u16;
-extern const short gAtanIndexTable[130];
 
 u16 FX_Atan2Idx(int x, int y) {
     int base, add, n;

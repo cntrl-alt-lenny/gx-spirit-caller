@@ -1,8 +1,8 @@
+#include "../game/ov002_player_fields.h"
 #include "../game/ov002_effect_steps.h"
 #include "../game/card_text.h"
 
 extern unsigned int Card_GetType(int id);
-extern char gOv002_Duel_DeckCount[];
 
 /* declaredKind: 0 lists the monsters of the Deck, except copies marked by Parasite Paracide, 1 the
  * Spells, 2 the Traps. */
@@ -15,7 +15,7 @@ void Ov002_ListCardsForDeclaredDeckKind(int player, int unusedCard, int declared
         Ov002CardWord *card;
         Ov002Player *row;
         /* Keep the byte offset for deckCount to match the indexed load. */
-        if (*(unsigned int *)(gOv002_Duel_DeckCount + offset) > i) {
+        if (*(unsigned int *)((char *)gOv002_Duel_DeckCount + offset) > i) {
             row = &DUEL.players[side];
             card = row->deck;
             do {
@@ -37,7 +37,7 @@ void Ov002_ListCardsForDeclaredDeckKind(int player, int unusedCard, int declared
         Ov002CardWord *card;
         Ov002Player *row;
         unsigned int i = 0;
-        if (*(unsigned int *)(gOv002_Duel_DeckCount + offset) > i) {
+        if (*(unsigned int *)((char *)gOv002_Duel_DeckCount + offset) > i) {
             row = &DUEL.players[side];
             card = row->deck;
             do {
@@ -56,7 +56,7 @@ void Ov002_ListCardsForDeclaredDeckKind(int player, int unusedCard, int declared
         Ov002CardWord *card;
         Ov002Player *row;
         unsigned int i = 0;
-        if (*(unsigned int *)(gOv002_Duel_DeckCount + offset) > i) {
+        if (*(unsigned int *)((char *)gOv002_Duel_DeckCount + offset) > i) {
             row = &DUEL.players[side];
             card = row->deck;
             do {

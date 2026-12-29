@@ -1,12 +1,7 @@
-/* GsHash_CountItems: NULL-assert (warns, falls through), then a SECOND
- * null-check returning 0; accumulate DArray_GetCount(items[i]) over the
- * array. total=0 is hoisted above the assert and reused as its r2=0
- * literal (mov r2,r4). items at +0, count at +0x4. */
+/* A failed NULL assertion reports the failure and calls abort. Otherwise sum the bucket sizes. */
 
+#include "game/hash_table_text.h"
 #include "game/buddy_profiles.h"
-
-extern char gGsHashTableAssertText[];   /* -> r0 */
-extern char gGsHashFileName[];   /* -> r1 */
 
 #include "game/buddy_service.h"
 

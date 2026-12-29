@@ -1,3 +1,4 @@
+#include "game/ov002_saved_slots.h"
 #include "game/card_ids.h"
 #include "game/ov002_battle.h"
 #include "game/ov002_chain.h"
@@ -7,7 +8,6 @@
 #include "game/ov002_queue_moves.h"
 
 extern int Card_IsToken(int id);
-extern Ov002Slot gOv002_SavedBattleSlots[];
 
 /* Removes a card of the battle from play, working from its saved slot: combatant 0 is the
  * attacker, 1 the target. A Token is destroyed instead. Returns 0 if nothing was queued. */

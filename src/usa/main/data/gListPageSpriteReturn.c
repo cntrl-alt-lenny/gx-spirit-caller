@@ -1,3 +1,3 @@
-/* 4-byte scalar in .data. */
+#include "../../game/script_commands.h"
 
-int gListPageSpriteReturn = 0x11000000;
+u32 gListPageSpriteReturn[] = { SC_RETURN };

@@ -1,7 +1,5 @@
+#include "../game/ov004_values.h"
 #include "ov004_wifi.h"
-
-extern const u8 gOv004_TextEntryColumns[];
-extern const u16 gOv004_TextEntryCellSize[];
 
 void Ov004_DrawTextEntry(void) {
     UiArea area = {0, 0, 0, 0};
@@ -12,8 +10,8 @@ void Ov004_DrawTextEntry(void) {
     u8 c;
 
     area.y = gOv004_TextEntryRows.values[0];
-    area.width = gOv004_TextEntryCellSize[0];
-    area.height = gOv004_TextEntryCellSize[1];
+    area.width = gOv004_TextEntryCellSize.width;
+    area.height = gOv004_TextEntryCellSize.height;
     Ov004_ClearCanvas(gOv004_TextEntry->canvas, 0);
     i = 0;
     y2 = gOv004_TextEntryRows.values[1];

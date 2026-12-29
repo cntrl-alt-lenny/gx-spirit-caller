@@ -22,7 +22,7 @@ int Ov002_ResolveGraverobber(Ov002Effect *effect) {
             grave = gOv002_Duel.players[(1 - effect->player) & 1].grave;
             Ov002_QueueGraveToOtherHandOrExtra(effect, 1 - effect->player, &grave[graveIndex]);
             card = &grave[graveIndex];
-            Ov002_AddPlayerEffect(effect->player, effect->id, 1,
+            Ov002_QueueAddPlayerEffect(effect->player, effect->id, 1,
                                 (u16)(card->player + (card->index << 1)));
         }
     }

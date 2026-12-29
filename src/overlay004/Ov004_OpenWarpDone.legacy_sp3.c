@@ -1,6 +1,6 @@
+#include "game/ov004_setup_state.h"
 #include "ov004_wifi.h"
 
-extern u8 gOv004_WarpDoneFrames;
 void Ov004_OpenWarpDone(void) {
     gOv004_WarpDoneFrames = 0;
     Ov004_LoadWarpDone();

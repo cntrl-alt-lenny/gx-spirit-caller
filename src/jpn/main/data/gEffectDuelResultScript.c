@@ -1,9 +1,8 @@
+#include "../../game/script_assets.h"
 #include "../../game/sprite_scripts.h"
 #include "../../game/script_commands.h"
 
-extern ScriptModelData gDuelResultModelData[];
-
-SpriteScript_020d6880 gEffectDuelResultScript = {
+SpriteScript_DuelResult gEffectDuelResultScript = {
     SCRIPT_BEGIN,
     {
         { gEffectDuelResultScript.commands0, OBJECT_3D },

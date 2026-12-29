@@ -1,3 +1,4 @@
+#include "game/profile_text.h"
 #include "game/buddy_service.h"
 
 /* The answer for GP_CALLBACK_ERROR. */
@@ -7,8 +8,6 @@ typedef struct {
     char *errorMessage;
     int fatal;
 } ErrorReply;
-
-extern char gGpiConnectionAssertText[], gGpiCallbackFileName[], gGpiAssertResultNotNoError[], gGpiFatalValueAssertText[];
 
 /* Queues the call that tells the game of an error, if it has given a function for that. */
 void Gpi_QueueError(GpConnection **connection, int result, int fatal) {

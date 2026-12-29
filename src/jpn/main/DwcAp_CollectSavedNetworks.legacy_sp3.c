@@ -1,3 +1,5 @@
+#include "../game/dwc_ap.h"
+
 typedef unsigned char u8;
 #include "../game/dwc_session.h"
 

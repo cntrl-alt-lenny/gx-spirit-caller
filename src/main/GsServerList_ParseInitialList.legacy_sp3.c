@@ -1,10 +1,9 @@
+#include "game/gs_service_data.h"
 #include <runtime/string.h>
 
 #include "runtime/intrinsics.h"
 
 #include "game/server_browser.h"
-
-extern char gGsServerListInputLengthAssertText[];    /* "inlen >= 0" */
 
 /* Leave incomplete records in the buffer. A callback may disconnect and free it. */
 int GsServerList_ParseInitialList(GsServerList *list) {

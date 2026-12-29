@@ -35,7 +35,7 @@ void Ov000_DrawMenu(char *heading, char *choices) {
     if (heading != 0) {
         memory = (int)Layer_GetTiles(LAYER_BG2);
         Text_InitArea(&window->headingState, 32, 2);
-        Text_SetLanguage(gSave.language);
+        Text_SetWidthModeForLanguage(gSave.language);
         Text_SetOwnColours(&window->headingState, 15, 5);
         Text_DrawOwnWithOutline(&window->headingState, heading, (char *)(tiles + memory),
             Ov000_FindCentredX(heading, 12, 256), 2, 12);
@@ -52,7 +52,7 @@ void Ov000_DrawMenu(char *heading, char *choices) {
                 u16 *map;
                 line = buffer;
                 Text_InitArea(&window->choiceState, 32, 2);
-                Text_SetLanguage(gSave.language);
+                Text_SetWidthModeForLanguage(gSave.language);
                 Text_SetOwnColours(&window->choiceState, 15, 5);
                 Ov000_CopyLine(choices, i, line);
                 Text_DrawOwnWithOutline(&window->choiceState, line, (char *)address,

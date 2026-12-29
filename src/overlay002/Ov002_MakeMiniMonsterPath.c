@@ -1,23 +1,11 @@
+#include "game/ov002_strings.h"
+#include "game/ov002_values.h"
 #include "game/ov002_animation.h"
 #include "game/ov002_display_cards.h"
 #include <runtime/stdio.h>
 #include <runtime/string.h>
 
 #include "game/ov002_mini_monster.h"
-
-extern int gOv002_MiniMonsterFrameOrder3[], gOv002_MelchidFrameSequence[], gOv002_MiniMonsterDefaultFrames[];
-extern char gOv002_MiniMonsterFixedAttackSuffix[];
-extern char gOv002_MiniMonsterOpposingAttackSuffix[];
-extern char gOv002_MiniMonsterOpposingAttackFormat[];
-extern char gOv002_MiniMonsterFirstFrameSuffix[];
-extern char gOv002_MiniMonsterOwnAttackCycleSuffix[];
-extern char gOv002_MiniMonsterOwnAttackFormat[];
-extern char gOv002_MiniMonsterDefenceSuffix[];
-extern char gOv002_MiniMonsterOpposingDefenceSuffix[];
-extern char gOv002_MiniMonsterOpposingDefenceFormat[];
-extern char gOv002_MiniMonsterOwnDefenceAlt[];
-extern char gOv002_MiniMonsterOwnDefenceFormat[];
-extern char gOv002_MiniMonsterPathFormat[];
 
 int Ov002_MakeMiniMonsterPath(Ov002Animation *effects, int id, int attackPosition, int opposing,
         char *out, int player, int slotOrForced) {

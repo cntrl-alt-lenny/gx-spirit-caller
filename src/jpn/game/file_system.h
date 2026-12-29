@@ -26,8 +26,12 @@ typedef struct NarcHeader {
     unsigned short headerSize, blockCount;
 } NarcHeader;
 
+typedef struct NarcBlock {
+    unsigned int magic;
+    int size; /* with these two words */
+} NarcBlock;
+
 /* An archive file in memory, mounted by Archive_MountImage. */
-struct NarcBlock;
 typedef struct MountedArchive {
     FSArchive archive;
     NarcHeader *file;      /* 0x5c */
@@ -88,6 +92,7 @@ enum {
 
 #include "fs_file.h"
 
+extern FsDirPosition gFsCurrentDir;
 
 /* The functions of an archive, in FSArchive.callbackA to callbackC and procHandler. They return
  * FS_RESULT_... */

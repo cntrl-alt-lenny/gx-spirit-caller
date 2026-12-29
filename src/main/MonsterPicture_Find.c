@@ -1,39 +1,26 @@
+#include "game/card_data.h"
 #include "game/card_tables.h"
 
 #include <nitro/mi.h>
 
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef struct {
-    u16 key, base;
-    u8 count, pad;
-    u8 flags[6];
-} Entry;
-
-typedef struct {
-    Entry *entries;
-} Table;
-
 extern int MonsterPicture_CompareIds(const void *left, const void *right);
 extern int Array_FindSorted(const void *key, const void *array, unsigned short count, int size,
     int (*compare)(const void *, const void *));
-extern struct {
-    int pad[2];
-    Table *table;
-} gCardData;
 
 int MonsterPicture_Find(const char *path) {
-    Entry key;
+    MonsterPictureEntry key;
     int cardId, index;
-    Entry *entry;
+    MonsterPictureEntry *entry;
     int flags, part, i, found;
 
     cardId = (path[9] - '0') * 1000 + (path[10] - '0') * 100 + (path[11] - '0') * 10 +
         (path[12] - '0');
     Fill32(0, &key, 12);
-    key.key = cardId;
-    index = Array_FindSorted(&key, gCardData.table->entries, (u16)gMiniMonsterCount, 12, MonsterPicture_CompareIds);
-    entry = &gCardData.table->entries[index];
+    key.number = cardId;
+    index = Array_FindSorted(&key, gCardData.pictures->entries, (u16)gMiniMonsterCount, 12, MonsterPicture_CompareIds);
+    entry = &gCardData.pictures->entries[index];
     if (index < 0) {
         return 0;
     }
@@ -67,10 +54,10 @@ int MonsterPicture_Find(const char *path) {
     flags |= path[17] == 'd' ? 1 : 0;
     found = 0;
     for (i = 0; i < entry->count; i++) {
-        if (flags == entry->flags[i]) {
+        if (flags == entry->variants[i]) {
             found = i;
             break;
         }
     }
-    return entry->base + found;
+    return entry->first + found;
 }

@@ -1,3 +1,5 @@
+#include "game/ov002_board_selection.h"
+#include "game/scene2d.h"
 #include "game/save.h"
 #include "game/ov002_view.h"
 #include "game/ov002_card_info.h"
@@ -13,10 +15,6 @@
 enum { STAT_NORMAL = 1, STAT_RAISED, STAT_LOWERED };
 enum { DIGIT_ZERO = 0x91, UNKNOWN_STAT = 0x9e, MAX_SHOWN_STAT = 99999 };
 
-extern struct { char pad[0x90]; Ov002BoardLocation input; } data_ov002_022d1910;
-extern Ov002BoardView gOv002_BoardView;
-extern Ov002Dialog gOv002_Dialog;
-extern struct { char pad[0x38]; unsigned int f; } gSharedState;
 extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetLevel(int id);
 extern unsigned int Card_GetIcon(int id);
@@ -34,7 +32,7 @@ void Ov002_DrawCardInfo(Ov002CardInfo *info) {
     Ov002BoardLocation input;
 
     row = (int)gSave.duelLayout / 2 ? 22 : 0;
-    input = data_ov002_022d1910.input;
+    input = data_ov002_022d1910.cursor.location;
     id = 0;
     entry = Ov002_FetchBoardCardEntry(&gOv002_BoardView.entries, input.player, input.area, input.index);
     if (entry && entry->active) {
@@ -175,7 +173,7 @@ void Ov002_DrawCardInfo(Ov002CardInfo *info) {
                 bottom -= 2;
             }
         } else {
-            if (id == PROHIBITION && (gSharedState.f & 0x40) && (temp = DUEL.players[input.player &
+            if (id == PROHIBITION && (gSharedState.frame & 0x40) && (temp = DUEL.players[input.player &
                     1].slots[input.area + input.index].counter) != 0) {
                 Ov002_DrawCardInfoName(info, (unsigned short)temp | 0x30000);
             } else {

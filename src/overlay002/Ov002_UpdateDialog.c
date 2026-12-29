@@ -1,3 +1,4 @@
+#include "game/ov002_view.h"
 #include "game/ov002_turn_view.h"
 #include "game/ov002_fusion_rules.h"
 #include "game/ov002_list_actions.h"
@@ -7,7 +8,6 @@
 struct Ov002Rewards;
 #include "game/ov002_dialog.h"
 
-extern struct { char pad[0xd0]; int state, busy; } gOv002_DuelScene;
 extern int Ov002_GetDisplayedListSelectionOrder(Ov002Dialog *dialog, int index);
 /* The press animation must reach its last tick before the answer is returned. */
 static inline int ready(Ov002DialogButton *button) {
@@ -27,7 +27,7 @@ static inline int waiting(Ov002DialogButton *button) {
 #define REG_DB_WINOUT (*(volatile u16 *)0x0400104a)
 
 static inline int busy(void) {
-    return gOv002_DuelScene.busy > 0;
+    return gOv002_DuelScene.inputDelay > 0;
 }
 
 void Ov002_UpdateDialog(Ov002Dialog *dialog) {
@@ -47,15 +47,15 @@ void Ov002_UpdateDialog(Ov002Dialog *dialog) {
             u32 display = (REG_DB_DISPCNT & 0xe000) >> 13;
             REG_DB_DISPCNT = (REG_DB_DISPCNT & ~0xe000) | ((display & ~2) << 13);
         }
-        gOv002_DuelScene.state = 0;
+        gOv002_DuelScene.inputState = 0;
         dialog->active = 0;
-        if (dialog->cardIds) {
-            Memory_FreeBlock(dialog->cardIds);
-            dialog->cardIds = 0;
+        if (dialog->list.cardIds) {
+            Memory_FreeBlock(dialog->list.cardIds);
+            dialog->list.cardIds = 0;
         }
-        if (dialog->entries) {
-            Memory_FreeBlock(dialog->entries);
-            dialog->entries = 0;
+        if (dialog->list.entries) {
+            Memory_FreeBlock(dialog->list.entries);
+            dialog->list.entries = 0;
         }
         if (dialog->mode == PROMPT_RITUAL) {
             Ov002_OpenDialog(dialog, PROMPT_REMAINING_LEVEL, 0, dialog->bits);
@@ -86,11 +86,11 @@ void Ov002_UpdateDialog(Ov002Dialog *dialog) {
             dialog->fade += dialog->fade < 16;
         }
         if (Ov002_IsDialogBlocking(dialog)) {
-            gOv002_DuelScene.state = 2;
+            gOv002_DuelScene.inputState = 2;
         }
     } else {
         dialog->fade -= dialog->fade > 4;
-        gOv002_DuelScene.state = 0;
+        gOv002_DuelScene.inputState = 0;
     }
     switch (dialog->mode) {
     case PROMPT_HAND:
@@ -107,9 +107,9 @@ void Ov002_UpdateDialog(Ov002Dialog *dialog) {
     switch (busy()) {
     case 0: {
         if (Ov002_DoesDialogCaptureInput(dialog) && (Touch_IsHeld() || Touch_IsReleased())) {
-            gOv002_DuelScene.state = 2;
+            gOv002_DuelScene.inputState = 2;
             Ov002_HandleDialogTouch(dialog);
-        } else if (gOv002_DuelScene.state == 2) {
+        } else if (gOv002_DuelScene.inputState == 2) {
             Ov002_HandleDialogKeys(dialog);
         }
     }
@@ -212,7 +212,7 @@ void Ov002_UpdateDialog(Ov002Dialog *dialog) {
                         dialog->total--;
                     } else if (dialog->total < Ov002_GetListSelectionLimit()) {
                         int next;
-                        int entry = dialog->entries[dialog->index];
+                        int entry = dialog->list.entries[dialog->index].word;
                         dialog->total++;
                         Ov002_SetListSelectionOrder(entry, dialog->total);
                         if (dialog->total == Ov002_GetListSelectionLimit()) {

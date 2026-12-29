@@ -4,19 +4,19 @@
 void Ov004_ShowTradeButtons(int isShown) {
     int i;
 
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     Text_InitArea(&gTextState, 10, 3);
     for (i = 0; i < 2; i++) {
         int firstTile = 241 + i * 30;
         int column = i * 11;
-        char *tiles = Vram_GetBankBaseE();
+        char *tiles = Vram_GetSubBg1TileBase();
 
         MIi_CpuClearFast(0, tiles + firstTile * TILE_SIZE, 30 * TILE_SIZE);
         if (isShown) {
             char *text = GameText_Get(i + TEXT_YES);
             int isFirst;
 
-            tiles = Vram_GetBankBaseE();
+            tiles = Vram_GetSubBg1TileBase();
             isFirst = i == 0 ? 1 : 0;
             Text_Draw(&gTextState, text, tiles + firstTile * TILE_SIZE,
                           isFirst * 3 + (40 - Text_GetWidth(text, 12) / 2), 6, 12);

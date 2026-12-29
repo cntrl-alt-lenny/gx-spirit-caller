@@ -1,8 +1,6 @@
+#include "../game/profile_text.h"
 #include <runtime/string.h>
 #include "../game/buddy_service.h"
-
-extern char gGpiInvalidOperationTypeAssertText[], gGpiOperationFileName[], gGpiOperationOutOfMemoryText[];
-extern char gGpiOperationConnectionAssertText[], gGpiOperationConnectionValueAssertText[], gGpiOperationAssertText[];
 
 #define ALLOCATE_REPLY(reply, size) { \
     reply = GsMem_Alloc(size); \

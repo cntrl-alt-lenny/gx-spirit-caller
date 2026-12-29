@@ -9,5 +9,5 @@ void Ov000_UpdateStory(void) {
     Ov000_UpdatePortraits();
     Ov000_UpdateBackground();
     Ov000_UpdateScriptFades();
-    Ov000_UpdateAmbience();
+    Ov000_UpdateBirdAmbience();
 }

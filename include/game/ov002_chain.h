@@ -3,6 +3,7 @@
 #ifndef GAME_OV002_CHAIN_H_
 #define GAME_OV002_CHAIN_H_
 
+#include "ov002_card_tables.h"
 #include "ov002_field.h"
 #include "ov002_command_ids.h"
 #include "card_ids.h"
@@ -37,16 +38,7 @@ extern Ov002LinkLocation gOv002_Chain_LinkLocations[];
 typedef int (*Ov002EffectHandler)(Ov002Effect *effect, Ov002Effect *previous);
 typedef int (*Ov002SlotTest)(Ov002Effect *effect, int player, int slot);
 
-typedef struct {
-    u32 id;
-    Ov002EffectHandler resolve;
-    Ov002SlotTest fitsSlot;
-    Ov002EffectHandler canActivate;
-    Ov002EffectHandler start;
-    Ov002EffectHandler choose;
-} Ov002EffectRecord;
-
-Ov002EffectRecord *Ov002_FindEffectRecord(Ov002Effect *effect);
+const CardEffect *Ov002_FindEffectRecord(Ov002Effect *effect);
 
 void Ov002_AppendChainReply(u32 trigger, int copy, void *previous);
 int Ov002_BuildChain(void);
@@ -81,5 +73,11 @@ int Ov002_ShouldShowChainActivation(Ov002Effect *link);
 void Ov002_StartKind10SlotSelection(int player, int selectionCard, Ov002SlotTest filter);
 int Ov002_StartPendingChain(void);
 int Ov002_StartSummonResponseChain(void);
+
+/* This label starts at the copy flags of the first link. */
+extern struct {
+    u16 : 6, copy : 9, : 1;
+    char rest[sizeof(Ov002Effect) - sizeof(u16)];
+} gOv002_ChainLinks_CopyFlags[];
 
 #endif /* GAME_OV002_CHAIN_H_ */

@@ -1,8 +1,6 @@
+#include "../../game/effect_scripts.h"
 #include "../../game/script_assets.h"
 #include "../../game/script_commands.h"
-
-extern int gEffectE0013Model6StopCommands;
-extern u32 gEffectE0013ValueSplitCommands[];
 
 u32 gEffectE0013ModelCommands6[] = {
     SC_CALL(gEffectE0013ValueSplitCommands),

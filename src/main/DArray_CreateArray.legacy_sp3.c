@@ -1,9 +1,5 @@
+#include "game/array_checks.h"
 #include "game/buddy_service.h"
-
-extern char gDArrayAssertArray[];
-extern char gDArrayFileName[];
-extern char gDArrayAssertElemSize[];
-extern char gDArrayAssertList[];
 
 /* `capacity` is also the number of slots added each time the array is full; 0 means 8. */
 void *DArray_CreateArray(int elemSize, int capacity, void (*disposeItem)(void *item)) {

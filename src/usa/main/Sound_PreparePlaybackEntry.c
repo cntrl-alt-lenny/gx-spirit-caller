@@ -147,7 +147,7 @@ SoundEntry *Sound_PreparePlaybackEntry(int id, int slot, int fadeFrames, int opt
     entry->holdFrames = (def->flags & 15) * 2;
     if (sameSound) Sound_ReleaseEntryData(entry);
     Sound_UpdateEntryOrder(entry,0);
-    if (Sound_GetTableValueOrAccumulatedOffset(soundId,1) > 0) {
+    if (Sound_GetVowSizeOrOffset(soundId,1) > 0) {
         block = Sound_FindArchiveBlock(index | 0x8c00000);
         if (block) entry->vowData = (unsigned char *)block+0x20;
     }

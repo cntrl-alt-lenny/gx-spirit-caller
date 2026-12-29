@@ -9,7 +9,7 @@
 #include "game/ov002_slot_effects.h"
 #include "game/ov002_slot_stats.h"
 
-extern int Card_GetMaxCounters(int card);
+extern int Card_GetSpellCounterLimit(int card);
 extern int Card_HasUncappedCounters(int x);
 void Ov002_SetSlotEffectsDisabled(int a,int b,int c) {
     int id;
@@ -25,7 +25,7 @@ void Ov002_SetSlotEffectsDisabled(int a,int b,int c) {
             case CYBER_BLADER:
                 if (++data_ov002_022d016c.recheckCount >= 10u) {
                     data_ov002_022d016c.recheckCount = 0;
-                    Ov002_DestroySlotByCardId(a,b,0,0);
+                    Ov002_DestroySlotBySourceId(a,b,0,0);
                 }
                 break;
             case THE_LITTLE_SWORDSMAN_OF_AILE: case DARK_ARTIST: case GODDESS_OF_WHIM: case 0x1184:
@@ -44,7 +44,7 @@ void Ov002_SetSlotEffectsDisabled(int a,int b,int c) {
             case FUSILIER_DRAGON_THE_DUAL_MODE_BEAST: case 0x1864: case 0x18b4:
             case UFOROID_FIGHTER: case CHIMERATECH_OVERDRAGON: case ULTIMATE_TYRANNO:
                 Ov002_QueueSetSlotCounter(a,b,0); break;
-            case GRADIUS_OPTION: case ELEMENTAL_HERO_TEMPEST: Ov002_RemoveLinksToSlot(a,b); break;
+            case GRADIUS_OPTION: case ELEMENTAL_HERO_TEMPEST: Ov002_QueueRemoveFieldLinksFromSlot(a,b); break;
             case SLATE_WARRIOR: Ov002_QueueSetSlotFlag(a,b,5,0); break;
             case RELINQUISHED: case THOUSAND_EYES_RESTRICT: case CYBERDARK_HORN:
             case CYBERDARK_EDGE: case CYBERDARK_KEEL: case CYBERDARK_DRAGON:
@@ -60,19 +60,19 @@ void Ov002_SetSlotEffectsDisabled(int a,int b,int c) {
         case ROYAL_DECREE: case IMPERIAL_ORDER: case THE_EMPEROR_S_HOLIDAY:
             if (++data_ov002_022d016c.recheckCount >= 10u) {
                 data_ov002_022d016c.recheckCount = 0;
-                Ov002_DestroySlotByCardId(a,b,0,0);
+                Ov002_DestroySlotBySourceId(a,b,0,0);
             }
             break;
         case PROHIBITION:
             if (c == 0) Ov002_RefreshProhibitionExceptions(a,b);
             break;
         case NINJITSU_ART_OF_DECOY: case XING_ZHEN_HU:
-            if (c != 0) Ov002_RemoveLinksToSlot(a,b);
+            if (c != 0) Ov002_QueueRemoveFieldLinksFromSlot(a,b);
             break;
         }
     }
     if (c != 0) {
-        if (Card_GetMaxCounters(id) != 0) {
+        if (Card_GetSpellCounterLimit(id) != 0) {
             int v = gOv002_Duel.players[a & 1].slots[b].counter;
             if (v != 0) Ov002_QueueChangeCappedCounters(a,b,-v);
         } else if (Card_HasUncappedCounters(id) != 0) {

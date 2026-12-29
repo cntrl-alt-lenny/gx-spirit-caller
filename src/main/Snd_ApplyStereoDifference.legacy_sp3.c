@@ -1,8 +1,8 @@
+#include "game/capture_history.h"
 #include <nitro/types.h>
-typedef struct { u8 pad[0x18]; int history[2]; } State;
 void Snd_ApplyStereoDifference(s16 *a, s16 *b, unsigned int size, void *work)
 {
-    State *state = work;
+    CaptureEffectState *state = work;
     s16 saved[2];
     int count = size >> 1;
     int i;
@@ -33,16 +33,16 @@ void Snd_ApplyStereoDifference(s16 *a, s16 *b, unsigned int size, void *work)
         q--;
     }
     for (i = 1; i >= 0; i--) {
-        int v = a[i] + state->history[i];
+        int v = a[i] + state->difference[i];
         if (v < -32768) v = -32768;
         else if (v > 32767) v = 32767;
         a[i] = v;
-        v = b[i] - state->history[i];
+        v = b[i] - state->difference[i];
         if (v < -32768) v = -32768;
         else if (v > 32767) v = 32767;
         b[i] = v;
     }
-    for (i = 0; i < 2; i++) state->history[i] = saved[i];
+    for (i = 0; i < 2; i++) state->difference[i] = saved[i];
 }
 
 

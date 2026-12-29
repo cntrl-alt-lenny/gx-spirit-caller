@@ -1,9 +1,8 @@
+#include "../game/sound_players.h"
 #include "../game/sound_capture.h"
 #include <nitro/types.h>
 
 #include "../game/library_objects.h"
-
-extern SndArcStrmPlayer gSndArcStrmPlayers[];
 
 void Snd_StopActiveStreams(int arg) {
     int i;

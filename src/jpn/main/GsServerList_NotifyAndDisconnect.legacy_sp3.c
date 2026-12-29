@@ -1,8 +1,7 @@
+#include "../game/gs_service_data.h"
 #include <runtime/string_compare.h>
 
 #include "../game/server_browser.h"
-
-extern char *gGsServerListQueryErrorPrefix;     /* "Query Error: " */
 
 /* Gives up the connection to the list server. If the buffer holds an error text, reports it
  * first. */

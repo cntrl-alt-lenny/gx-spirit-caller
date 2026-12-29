@@ -1,3 +1,3 @@
-/* 4-byte scalar in .data. */
+#include "game/script_commands.h"
 
-int gEffectE0013Model6StopCommands = 0xf0000000;
+u32 gEffectE0013Model6StopCommands[] = { SC_STOP };

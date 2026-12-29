@@ -1,7 +1,7 @@
+#include "../game/ov004_trade_transforms.h"
 #include "../game/card_text.h"
 #include "ov004_card.h"
 
-extern const Vec3 gOv004_NewCardPosition, gOv004_NewCardScale;
 #define TURN_FRAME 32                           /* the back turns, and the card comes */
 
 static inline int IsMessageOpen(void) {
@@ -60,7 +60,7 @@ int Ov004_RunNewCard(void) {
     }
     Ov004_ReadNextPage();
     Ov004_UpdateDialog(&gOv004_Dialog);
-    Ov004_DrawDialog(&gOv004_Dialog);
+    Ov004_DrawDialogButtons(&gOv004_Dialog);
     width = scene->frame - TURN_FRAME;
     if (width < 0) {
         width = -width;
@@ -68,8 +68,8 @@ int Ov004_RunNewCard(void) {
     if (width > TURN_FRAMES) {
         width = TURN_FRAMES;
     }
-    Ov004_DrawCardPicture(CARD_WIDTH(width));
-    DrawCardFrame(&gOv004_NewCardPosition, &gOv004_NewCardScale);
+    Ov004_DrawCardTextAndPicture(CARD_WIDTH(width));
+    DrawCardFrame(&gOv004_NewCardBaseScale, &gOv004_NewCardBasePosition);
     scene->frame++;
     NNS_G3dGlbFlushP();
     NNS_G3dGeFlushBuffer();

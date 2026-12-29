@@ -1,7 +1,6 @@
 /* DwcData_HandleReceived -> src/main/DwcData_HandleReceived.legacy_sp3.c (mwcc 1.2/sp4) */
+#include "../game/dwc_match.h"
 #include "../game/dwc_data.h"
-
-extern void *gDwcDataWork;
 
 void DwcData_HandleReceived(void *connection, void *data, int size, int isReliable) {
     if (gDwcDataWork == 0) return;

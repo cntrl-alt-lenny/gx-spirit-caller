@@ -17,7 +17,7 @@ void Story_HandleChapter28(StoryRequest *event) {
             return;
         }
         event->chapterScript = CHAPTER_SCRIPT(28, 1, 0);
-        SysWork_OpenPlace(ACADEMY_CHANCELLORS_OFFICE);
+        Academy_OpenPlace(ACADEMY_CHANCELLORS_OFFICE);
         system->staysUp = 1;
         return;
     case 2:

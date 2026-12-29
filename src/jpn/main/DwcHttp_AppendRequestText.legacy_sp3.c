@@ -1,7 +1,7 @@
+#include "../game/dwc_http_data.h"
 #include "../game/buddy_service.h"
 #include "../game/dwc_http.h"
 
-extern char gDwcHttpTextFormat[];
 extern int OS_SNPrintf(signed char *dst, unsigned int size, const signed char *format, ...);
 
 int DwcHttp_AppendRequestText(DwcHttp *http, const char *s) {

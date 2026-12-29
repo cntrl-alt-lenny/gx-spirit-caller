@@ -84,7 +84,7 @@ int Ov002_EndBattlePhase(int player) {
             for (slot = 0; slot < MONSTER_SLOTS; slot++) {
                 if (Ov002_SlotHasEffect(owner, slot, SWORD_OF_DRAGONS_SOUL)) {
                     Ov002_QueueShowCardEffect(owner, SWORD_OF_DRAGONS_SOUL);
-                    Ov002_DestroySlotByCardId(owner, slot, 1, SWORD_OF_DRAGONS_SOUL);
+                    Ov002_DestroySlotBySourceId(owner, slot, 1, SWORD_OF_DRAGONS_SOUL);
                 }
             }
         }
@@ -192,7 +192,7 @@ int Ov002_EndBattlePhase(int player) {
             }
         }
         if (slotMask) {
-            Ov002_DestroySlotsByCardId(1 - player, MAGICAL_HATS, slotMask);
+            Ov002_DestroySlotsBySourceCardId(1 - player, MAGICAL_HATS, slotMask);
             return 0;
         }
         DUEL.battleStepState++;
@@ -216,7 +216,7 @@ int Ov002_EndBattlePhase(int player) {
             }
             if (slotMask) {
                 Ov002_QueueShowCardEffect(player, AFTER_THE_STRUGGLE);
-                Ov002_DestroySlotsByCardId(player, AFTER_THE_STRUGGLE, slotMask);
+                Ov002_DestroySlotsBySourceCardId(player, AFTER_THE_STRUGGLE, slotMask);
             }
         }
         DUEL.battleStepState++;

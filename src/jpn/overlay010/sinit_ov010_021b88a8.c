@@ -2,15 +2,14 @@
  * and registers the destructor. Probably C++ in the original (a guess); as C the compiler does not
  * keep the address of the object in r4, so the instructions are written out. */
 
+#include "../game/ov010_tutorial.h"
+#include "../game/ov010_destructors.h"
 #include <runtime/sinit.h>
 
 #include "../game/ov010_core.h"
 
 struct Tutorial;
 extern struct Tutorial *Ov010_DestructTutorial(struct Tutorial *tutorial);
-
-extern char gOv010_Tutorial[];
-extern char gOv010_TutorialDestructor[];
 
 #pragma define_section INIT ".init" abs32 RX
 #pragma section INIT begin

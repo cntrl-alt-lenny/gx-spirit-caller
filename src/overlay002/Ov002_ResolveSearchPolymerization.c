@@ -8,7 +8,7 @@
 int Ov002_ResolveSearchPolymerization(Ov002Effect *effect) {
     switch (EFFECTS.resolveResult) {
     case 0x80: {
-        int idx = Ov002_FindInDeckById(effect->player, POLYMERIZATION);
+        int idx = Ov002_FindInDeckByName(effect->player, POLYMERIZATION);
         if (idx >= 0) {
             if (Ov002_AddDeckCardToHand(effect->player, ((char *)&DUEL) + (effect->player & 1) *
                     0x868 + 0x260 + idx * 4)) {

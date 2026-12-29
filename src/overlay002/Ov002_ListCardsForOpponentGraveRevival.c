@@ -1,8 +1,7 @@
+#include "game/ov002_player_fields.h"
 #include "game/ov002_effect_steps.h"
 #include "game/card_text.h"
 #include "game/ov002_summon_rules.h"
-
-extern char gOv002_Duel_GraveCount[];
 
 void Ov002_ListCardsForOpponentGraveRevival(int player, int unusedCard, int unusedArg) {
     u32 i;
@@ -12,7 +11,7 @@ void Ov002_ListCardsForOpponentGraveRevival(int player, int unusedCard, int unus
 
     i = 0;
     /* Keep the byte offsets for graveCount to match the indexed loads. */
-    if (*(u32 *)(gOv002_Duel_GraveCount + (other & 1) * (int)sizeof(Ov002Player)) <= i) {
+    if (*(u32 *)((char *)gOv002_Duel_GraveCount + (other & 1) * (int)sizeof(Ov002Player)) <= i) {
         return;
     }
     row = (Ov002Player *)((char *)&DUEL + (other & 1) * (int)sizeof(Ov002Player));

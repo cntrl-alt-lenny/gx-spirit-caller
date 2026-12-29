@@ -1,7 +1,6 @@
+#include "game/dwc_http_data.h"
 #include <nitro/mi.h>
 #include "game/dwc_http.h"
-
-extern char gDwcHttp_FreeBufferTag[]; /* "FREE buf->buffer" */
 
 /* Frees the buffer's block and clears the buffer. */
 void DwcHttp_CleanupBuffer(DwcHttp *http, DwcHttpBuffer *buf) {

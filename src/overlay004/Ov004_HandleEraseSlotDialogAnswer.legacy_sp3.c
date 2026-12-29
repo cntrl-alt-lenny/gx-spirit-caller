@@ -1,6 +1,6 @@
+#include "game/ov004_values.h"
 #include "ov004_wifi.h"
 
-extern const u8 gOv004_ConnectionStatusCells[4];
 /* Corners of the three connections, then of their erase buttons. */
 const UiPoint gOv004_ConnectionSpritePositions[2 * SLOT_COUNT] = {
     { 8, 48 }, { 90, 48 }, { 172, 48 },

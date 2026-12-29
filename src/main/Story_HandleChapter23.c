@@ -39,7 +39,7 @@ void Story_HandleChapter23(StoryRequest *event) {
             return;
         }
         event->chapterScript = CHAPTER_SCRIPT(23, 3, 0);
-        SysWork_OpenPlace(ACADEMY_OFFICIAL_FIELD);
+        Academy_OpenPlace(ACADEMY_OFFICIAL_FIELD);
         openPlaces = MapPlace_GetBits();
         *openPlaces |= PLACE_BIT_FIRST_SHIP;
         break;

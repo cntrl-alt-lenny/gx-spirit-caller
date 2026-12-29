@@ -12,7 +12,7 @@ extern int Card_CannotChangeControl(int x);
 extern int Card_GetCardNeededForSummon(int x);
 extern int Card_GetFlipKind(int id);
 extern int Card_GetLvFamily(int id);
-extern int Card_GetMaxCounters(int card);
+extern int Card_GetSpellCounterLimit(int card);
 extern int Card_GetSlotCounterLimit(int id);
 extern int Card_GetSpecialSummonOnlyKind(int a);
 extern int Card_GetSpellSpeed(int id);

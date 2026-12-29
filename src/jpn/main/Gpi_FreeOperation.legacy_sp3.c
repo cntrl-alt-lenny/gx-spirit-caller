@@ -1,9 +1,8 @@
+#include "../game/profile_search_text.h"
+#include "../game/profile_text.h"
 #include "../game/buddy_service.h"
 
 #define SHUT_DOWN_BOTH 2        /* not used by Gs_ShutDownSocket */
-
-extern char gGpiSearchCountAssertText[];
-extern char gGpiOperationFileName[];
 
 /* Frees the operation with its data; a search closes its connection first. */
 void Gpi_FreeOperation(GpConnection **connection, GpOperation *operation) {

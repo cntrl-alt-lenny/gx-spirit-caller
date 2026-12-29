@@ -1,9 +1,8 @@
+#include "../game/peer_text.h"
 #include "../game/network_text.h"
 
 #include <runtime/stdio.h>
 #include "../game/buddy_service.h"
-
-extern char gGpiPeerAssertText[], gGpiPeerFileName[];
 
 /* Sends the length, the payload and a zero, and gives the peer its full time again. A null payload
  * is replaced by the text at gGpiEmptyPeerPayload; a length of -1 means a text. */

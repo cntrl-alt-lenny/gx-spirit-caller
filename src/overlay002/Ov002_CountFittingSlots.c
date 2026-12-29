@@ -3,7 +3,7 @@
 
 int Ov002_CountFittingSlots(Ov002Effect *effect) {
     int count = 0;
-    Ov002EffectRecord *record = Ov002_FindEffectRecord(effect);
+    const CardEffect *record = Ov002_FindEffectRecord(effect);
     int player;
 
     EFFECTS.recheckingSlot = 0;

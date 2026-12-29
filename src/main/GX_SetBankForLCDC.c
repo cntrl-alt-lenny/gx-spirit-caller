@@ -1,8 +1,7 @@
+#include "game/vram_banks.h"
 #include <nitro/gx.h>
 
-extern unsigned short gVramBankState;
-
 void GX_SetBankForLCDC(int banks) {
-    gVramBankState = gVramBankState | banks;
+    gVramBankState[0] = gVramBankState[0] | banks;
     GX_VRAMCNT_SetLCDC_(banks);
 }

@@ -1,13 +1,10 @@
+#include "game/gt2_data.h"
 #include "game/runtime_state.h"
 #include "game/server_browser.h"
-
-extern char gGt2BufferAssertText[];
-extern char gGt2AuthFileName[];
 
 unsigned char *Gt2_MakeChallenge(unsigned char *s) {
     int i;
     int state;
-
 
     if (s == 0) Assert_Fail(gGt2BufferAssertText, gGt2AuthFileName, 0, 0x2b);
     /* The existing seed setter takes void * and stores that word unchanged. */

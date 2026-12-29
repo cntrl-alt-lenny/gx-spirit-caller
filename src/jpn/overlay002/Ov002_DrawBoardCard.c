@@ -1,3 +1,4 @@
+#include "../game/ov002_status.h"
 #include "../game/ov002_oam.h"
 #include "../game/angle_tables.h"
 
@@ -6,13 +7,11 @@
 #include <nitro/g2.h>
 #include <nnsys/g2d.h>
 
-typedef struct { unsigned int attr; unsigned short tile, pad; } Sprite;
-extern Ov002SmallCardCache gOv002_SmallCardCache;
 extern void MTX_Rot22_(int *matrix, int a, int b);
 extern void MTX_ScaleApply22(int *in, int *out, int m01, int m23);
 extern int Ov002_AcquireSmallCardTiles(Ov002SmallCardCache *cache, int cardId);
 
-static inline void set_sprite(Sprite *sprite, int x, int y, unsigned flags, int affine, int tile,
+static inline void set_sprite(Ov002StatusSprite *sprite, int x, int y, unsigned flags, int affine, int tile,
         int priority) {
     switch (flags) {
     case 0x100: case 0x300:
@@ -30,7 +29,7 @@ void Ov002_DrawBoardCard(Ov002BoardCard *card) {
     unsigned long flags;
     int tile, affine, x, y, priority;
     int matrix[4], scaled[4];
-    Sprite sprite;
+    Ov002StatusSprite sprite;
 
     if (card->active == 0) {
         return;
@@ -72,7 +71,7 @@ void Ov002_DrawBoardCard(Ov002BoardCard *card) {
     }
     tile = Ov002_AcquireSmallCardTiles(&gOv002_SmallCardCache, (card->flip + 4) % 16 < 8 ? 0 :
             card->cardId);
-    priority = 2 - (Ov002_GetCardAnimationDelay(card) > 0);
+    priority = 2 - (Ov002_GetCardAnimationBusyValue(card) > 0);
     set_sprite(&sprite, x, y, flags, affine, tile, priority);
     if (card->flashTicks != 0) {
         int a = card->flashTicks - 16;

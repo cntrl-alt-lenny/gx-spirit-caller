@@ -15,8 +15,8 @@ int Ov002_ResolveDangerousMachineTYPE6(Ov002Effect *self) {
   switch(gOv002_Duel.replyValues[0]) {
   case 1: Ov002_RequestDiscard(self->player,1,0,0); return 0;
   case 2: Ov002_RequestDiscard(1-self->player,1,0,1); return 0;
-  case 3: Ov002_DrawCards(self->player,1); return 0;
-  case 4: Ov002_DrawCards(1-self->player,1); return 0;
+  case 3: Ov002_QueueEffectDraw(self->player,1); return 0;
+  case 4: Ov002_QueueEffectDraw(1-self->player,1); return 0;
   case 5: return Ov002_CountSlotsWhere(self,(Ov002SlotTest)Ov002_FitsSlotDestroyOpposingMonsters) ? 0x7e : 0;
   case 6: Ov002_DestroySlot(self,self->player,self->slot); return 0;
   default: return 0;

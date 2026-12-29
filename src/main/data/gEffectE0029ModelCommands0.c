@@ -1,6 +1,5 @@
+#include "game/script_assets.h"
 #include "game/script_commands.h"
-
-extern ScriptModelData gEffectModelData[];
 
 u32 gEffectE0029ModelCommands0[] = {
     SC_LOAD_MODEL(OPERAND_NUMBER, 63, gEffectModelData),

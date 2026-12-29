@@ -50,7 +50,7 @@ int Ov002_ResolveAncientGearFactory(Ov002Effect *self, struct Ov002Effect *q) {
         self->targets[1]-=Card_GetLevel(((Ov002CardWord *)Ov002_GetChosenListCard())->id);
         return self->targets[1] ? 124 : 122;
     case 122:
-        Ov002_AddPlayerEffect(self->player,self->id,1,self->targets[0]);
+        Ov002_QueueAddPlayerEffect(self->player,self->id,1,self->targets[0]);
         Ov002_EndEventGroup();
         return 0;
     }

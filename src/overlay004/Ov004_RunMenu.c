@@ -191,8 +191,8 @@ int Ov004_RunMenu(void) {
     } else {
         Ov004_DrawMenu();
     }
-    Ov004_DrawUpperScreen();
-    Ov004_DrawDialog(&gOv004_Dialog);
+    Ov004_DrawSignalAndLinkAnimations();
+    Ov004_DrawDialogButtons(&gOv004_Dialog);
     Ov004_DrawPlayerPanels();
     return 0;
 }

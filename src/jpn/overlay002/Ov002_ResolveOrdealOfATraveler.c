@@ -14,7 +14,7 @@ int Ov002_ResolveOrdealOfATraveler(Ov002Effect *effect) {
     switch (EFFECTS.resolveResult) {
     case 0x80:
         if (DUEL.players[effect->player & 1].handCount == 0) return 0;
-        Ov002_RequestRandomHandChoice(effect->player, 0);
+        Ov002_RequestRandomHandIndexOrRemoval(effect->player, 0);
         return 0x7f;
     case 0x7f:
         EFFECTS.targetIndex = DUEL.replyValues[0];

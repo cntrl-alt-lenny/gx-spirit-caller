@@ -1,4 +1,5 @@
 #include "game/ov022_core.h"
+#include "game/ov022_message_table.h"
 
 static inline void setPlanes(int planes) {
     REG_DISPCNT = (REG_DISPCNT & ~PLANES_MASK) | PLANES(planes);
@@ -69,9 +70,9 @@ int Ov022_InitGameOver(void) {
     VBlank_SetCallback(Ov022_VBlank);
 
     /* All letters arrive within 40 frames, whatever their number. */
-    step = FRAMES(40) / gOv022_MessageLengths[gSave.language].length;
+    step = FRAMES(40) / MESSAGE_LENGTH_AT(gSave.language);
     for (i = 0; i < MESSAGE_LETTERS; i++) {
-        if (gOv022_Messages[gSave.language].letters[i] == SPACE) {
+        if (MESSAGE_LETTERS_AT(gSave.language)[i] == SPACE) {
             game->growLengths[i] = 0;
         } else {
             game->growLengths[i] = FRAMES(30);

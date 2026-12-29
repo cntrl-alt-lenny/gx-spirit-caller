@@ -1,15 +1,9 @@
+#include "../game/oam_buffers.h"
 #include "game/oam_manager.h"
 
 typedef unsigned short u16;
 typedef unsigned int u32;
-#include "../game/sprite_cell.h"
 
-typedef struct {
-    u16 spriteOwner[0x80];
-    Sprite attrs[0x80];
-    u16 affineOwner[0x20];
-} Bank; /* 0x540 bytes */
-extern Bank gNNS_G2dOamManagerBuffers[];
 /* How many entries are left between the cursor and the end of the area. */
 static inline u16 capacity(const OamArea *a) {
     u16 count;
@@ -41,7 +35,7 @@ int NNS_G2dEntryOamManagerOam(OamManager *manager, const Sprite *entries, int co
         Sprite *dest;
         u32 base = manager->index;
 
-        base *= 0x540;
+        base *= sizeof(OamBuffers);
         base += (u32)gNNS_G2dOamManagerBuffers;
         dest = (Sprite *)(base + 0x100) + manager->sprites.current;
         for (i = 0; i < count; i++) {

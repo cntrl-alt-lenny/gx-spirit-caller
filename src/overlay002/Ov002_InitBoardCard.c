@@ -1,15 +1,14 @@
+#include "game/ov002_position.h"
 #include "game/ov002_duel_info.h"
 #include "game/ov002_view.h"
 struct Ov002BoardEntries;
 #include "game/ov002_board.h"
 
-typedef struct { int x, y; } Point;
-extern Ov002BoardView gOv002_BoardView;
-extern void Ov002_GetBoardPosition(Point *out, struct Ov002BoardEntries *board, int player, int area, int index);
+extern void Ov002_GetBoardPosition(Ov002Point *out, struct Ov002BoardEntries *board, int player, int area, int index);
 
 void Ov002_InitBoardCard(Ov002BoardCard *card, int cardId, Ov002BoardLocation *location) {
-    Point point;
-    Point out;
+    Ov002Point point;
+    Ov002Point out;
 
     card->active = 1;
     card->cardId = cardId;

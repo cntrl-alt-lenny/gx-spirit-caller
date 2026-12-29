@@ -46,7 +46,7 @@ int Ov002_GetBackRowSlotAtX(int unused, int player, int x);
 int Ov002_GetBoardCursorAlpha(Ov002BoardMarkers *self);
 void Ov002_HandleBoardKeys(Ov002BoardMarkers *board);
 void Ov002_InitBoardView(Ov002BoardMarkers *board);
-int Ov002_IsCursorOnOpponentCard(Ov002BoardMarkers *self);
+int Ov002_ShouldTreatCursorAsOpposing(Ov002BoardMarkers *self);
 void Ov002_MarkTributeOrFusionMaterial(
         Ov002BoardMarkers *marks, int player, int area, int index, int fusion);
 void Ov002_MoveBoardCard(

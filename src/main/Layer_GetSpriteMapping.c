@@ -1,6 +1,5 @@
+#include "game/script_tables.h"
 #include "game/graphics_file.h"
-
-extern int gLayerSpriteMappings[2];
 
 int Layer_GetSpriteMapping(int layer) {
     switch (layer) {

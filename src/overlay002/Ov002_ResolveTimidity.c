@@ -5,6 +5,6 @@
  */
 
 int Ov002_ResolveTimidity(Ov002Effect *p) {
-    Ov002_AddPlayerEffect(0, p->id, 0x11, 0);
+    Ov002_QueueAddPlayerEffect(0, p->id, 0x11, 0);
     return 0;
 }

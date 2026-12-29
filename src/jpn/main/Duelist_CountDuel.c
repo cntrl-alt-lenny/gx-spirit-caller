@@ -13,7 +13,7 @@ void Duelist_CountDuel(int duelist) {
     if (Duelist_IsSpirit(duelist)) {
         system->spiritDuelDay = system->day;
         system->duelsSinceSpirit = 0;
-        system->unk900_8 = 1;
+        system->duelledSpirit = 1;
     } else {
         u32 count = system->duelsSinceSpirit + 1;
 

@@ -1,7 +1,6 @@
+#include "game/ov002_card_copies.h"
 #include "game/ov002_ai.h"
 #include "game/ov002_ai_targets.h"
-
-extern Ov002CardRecord gOv002_DuelCardRecords[];
 
 int Ov002_AiCanPickTributes(int player, int copy, int mode) {
     u16 tributes[4];

@@ -1,6 +1,5 @@
+#include "game/duel_scripts.h"
 #include "game/script_commands.h"
-
-extern u32 gDuelEffectsMainLightSet_Setup[];
 
 u32 gDuelEffectsMainLightSet_State24[] = {
     SC_LIGHT_DIRECTION(OPERAND_NUMBER, OPERAND_NUMBER, 0, 256, -256, -256),

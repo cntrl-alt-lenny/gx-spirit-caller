@@ -1,13 +1,8 @@
-typedef struct {
-    int            f_0;
-    int            f_4;
-    unsigned short h_8;
-    unsigned short h_a;
-} state_4cl_t;
+#include "game/library_objects.h"
 
-void NNS_FndInitList(state_4cl_t *p, unsigned short v) {
-    p->f_0 = 0;
-    p->f_4 = 0;
-    p->h_8 = 0;
-    p->h_a = v;
+void NNS_FndInitList(FndList *p, unsigned short v) {
+    p->head = 0;
+    p->tail = 0;
+    p->count = 0;
+    p->linkOffset = v;
 }

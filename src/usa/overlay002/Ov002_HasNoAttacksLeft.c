@@ -17,7 +17,7 @@ int Ov002_HasNoAttacksLeft(int player, int slot) {
         if (EFFECT_ACTIVE(SLOT(player, slot).faceUp, SLOT(player, slot).flags)) {
             switch (Ov002_GetSlotCardId(player, slot)) {
             case 0x174f:
-                if (Ov002_IsFieldSpell(UMI) == 0) {
+                if (Ov002_IsCurrentFieldSpell(UMI) == 0) {
                     break;
                 }
                 /* fall through */
@@ -86,7 +86,7 @@ int Ov002_HasNoAttacksLeft(int player, int slot) {
         case 0x19c1: {
             int attacks = Ov002_CountSlotEffects(player, slot, 0x19c1);
 
-            return attacks >= Ov002_CountInGrave(player, 0x19c1) + 1;
+            return attacks >= Ov002_CountInGraveByExactId(player, 0x19c1) + 1;
         }
         case CHIMERATECH_OVERDRAGON:
             if (Ov002_GetSlotEffectValue(player, slot, EFFECT_KEY_MULTI_ATTACK) == 0) {

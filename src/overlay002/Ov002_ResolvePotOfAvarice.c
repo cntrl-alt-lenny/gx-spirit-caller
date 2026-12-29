@@ -32,7 +32,7 @@ int Ov002_ResolvePotOfAvarice(Ov002Effect *effect) {
         Ov002_QueueDeckShuffle(effect->player);
         return 0x7d;
     case 0x7d:
-        Ov002_DrawCards(effect->player, 2);
+        Ov002_QueueEffectDraw(effect->player, 2);
         return 0;
     }
     return 0;

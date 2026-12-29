@@ -1,8 +1,5 @@
+#include "game/ov002_saved_slots.h"
 #include "game/ov002_battle.h"
-
-/* gOv002_Battle.savedSlots[0] and [1]. */
-extern Ov002Slot gOv002_SavedBattleSlots[];
-extern Ov002Slot gOv002_SavedTargetSlot[];
 
 /* The battle position of the card at a place: 0 off the field. For a field place (area + index)
  * past the Field Spell it is that of one of the two saved battle slots. */
@@ -23,7 +20,7 @@ int Ov002_GetBattlePositionAt(int player, int area, int index) {
         if (player == BATTLE.player && area == BATTLE.slot) {
             saved = gOv002_SavedBattleSlots;
         } else {
-            saved = gOv002_SavedTargetSlot;
+            saved = &gOv002_SavedTargetSlot;
         }
         return saved->battlePosition;
     }

@@ -12,7 +12,7 @@ int Ov004_JoinAossWcm(ClientNetwork *desc, void *wepKey, u32 mode) {
         MI_CpuFill8(gOv004_AossJoinKey, 0, 0x50);
     }
     Copy32(desc, gOv004_AossJoinDesc, sizeof(*desc));
-    if (Ov004_FinishAossWcmStep() == 1) {
+    if (Ov004_StartAossWcmTransition() == 1) {
         gOv004_AossDriverState = 8;
         OS_RestoreIrq(irq);
         return 1;

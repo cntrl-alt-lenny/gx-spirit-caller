@@ -17,11 +17,11 @@ enum {
     EVENT_NORMAL_SUMMON = 6, EVENT_FLIP_SUMMON, EVENT_SPECIAL_SUMMON, EVENT_SET_MONSTER,
     RESPOND_NORMAL_SUMMON = 31, RESPOND_FLIP_SUMMON, RESPOND_SPECIAL_SUMMON
 };
-/* The same phase byte as SUMMON.phase, accessed through an interior label. */
-extern struct {
-    u32 phase : 8;
-    u32 responseStep : 8;
-    u32 : 16;
+/* The last word of SUMMON. Each handler uses the byte after phase for its own state. */
+extern union {
+    struct { u32 phase : 8, responseStep : 8, : 16; };
+    struct { u32 : 8, shuffleMask : 8, : 16; };
+    struct { u32 : 8, removalCount : 8, : 16; };
 } gOv002_Summon_Phase;
 
 void Ov002_BeginLinkedSummonPlacement(void);

@@ -24,15 +24,15 @@ extern CardListFunction Ov002_ListCardsForAncientTelescope;
 extern CardListFunction Ov002_ListCardsForSoulRelease;
 extern CardListFunction Ov002_ListCardsForLastWill;
 extern CardListFunction Ov002_ListCardsForPainfulChoice;
-extern CardListFunction Ov002_ListCardsForSettableDeckSpellsAndTraps;
+extern CardListFunction Ov002_ListCardsForMagicalHats;
 extern CardListFunction Ov002_ListCardsForGraverobber;
 extern CardListFunction Ov002_ListCardsForAttributeSummonUpTo1500Atk;
-extern CardListFunction Ov002_ListCardsForDeckFrameTwoMonsters;
+extern CardListFunction Ov002_ListCardsForDeckRitualMonsters;
 extern CardListFunction Ov002_ListCardsForDeckSummonByExactId;
 extern CardListFunction Ov002_ListCardsForDeckRitualSpells;
 extern CardListFunction Ov002_ListCardsForDustTornado;
 extern CardListFunction Ov002_ListCardsForOwnGraveRevival;
-extern CardListFunction Ov002_ListCardsForOtherGraveRevival;
+extern CardListFunction Ov002_ListGraveRevivalCardsExceptCopy;
 extern CardListFunction Ov002_ListCardsForBackupSoldier;
 extern CardListFunction Ov002_ListCardsForSerpentinePrincess;
 extern CardListFunction Ov002_ListCardsForChosenOne;
@@ -50,7 +50,7 @@ extern CardListFunction Ov002_ListCardsForDarkSage;
 extern CardListFunction Ov002_ListCardsForCathedralOfNobles;
 extern CardListFunction Ov002_ListCardsForFoolishBurial;
 extern CardListFunction Ov002_ListCardsForSameAttributeGraveMonsters;
-extern CardListFunction Ov002_ListCardsForGraveStatusTwo;
+extern CardListFunction Ov002_ListGraveFusionMaterials;
 extern CardListFunction Ov002_ListCardsForSkullLair;
 extern CardListFunction Ov002_ListCardsForMiracleDig;
 extern CardListFunction Ov002_ListCardsForRopeOfLife;
@@ -144,7 +144,7 @@ extern CardListFunction Ov002_ListCardsForLightenTheLoad;
 extern CardListFunction Ov002_ListCardsForGraveBeasts;
 extern CardListFunction Ov002_ListCardsForSameAttributeTributeFusion;
 extern CardListFunction Ov002_ListCardsForDeckBeastsUpToLevelThree;
-extern CardListFunction Ov002_ListCardsForGraveToDeckTop;
+extern CardListFunction Ov002_ListCardsForGraveReturnToDeck;
 extern CardListFunction Ov002_ListCardsForCentrifugalField;
 extern CardListFunction Ov002_ListCardsForFulfillmentOfTheContract;
 extern CardListFunction Ov002_ListCardsForReFusion;
@@ -197,7 +197,7 @@ extern CardListFunction Ov002_ListCardsForOOversoul;
 extern CardListFunction Ov002_ListCardsForHEROFlash;
 extern CardListFunction Ov002_ListCardsForDestinySignal;
 extern CardListFunction Ov002_ListCardsForDTime;
-extern CardListFunction Ov002_ListType17HandMonsterGoingToGrave;
+extern CardListFunction Ov002_ListCardsForFairyHandCost;
 extern CardListFunction Ov002_ListCardsForVisibleRemovedSameType;
 extern CardListFunction Ov002_ListCardsForSameAttributeHandSummon;
 extern CardListFunction Ov002_ListCardsForCelestialTransformation;
@@ -264,11 +264,11 @@ CardListEntry gOv002_CardListHandlers[391] = {
     { 0x1315, Ov002_ListCardsForLastWill },
     { 0x132f, Ov002_ListCardsForPainfulChoice },
     { 0x1333, Ov002_ListCardsForAttributeSummonUpTo1500Atk },
-    { 0x1334, Ov002_ListCardsForDeckFrameTwoMonsters },
+    { 0x1334, Ov002_ListCardsForDeckRitualMonsters },
     { 0x1335, Ov002_ListCardsForAttributeSummonUpTo1500Atk },
     { 0x1339, Ov002_ListCardsForDeckSummonByExactId },
     { 0x133a, Ov002_ListCardsForDeckSummonByExactId },
-    { 0x133b, Ov002_ListCardsForOtherGraveRevival },
+    { 0x133b, Ov002_ListGraveRevivalCardsExceptCopy },
     { 0x133c, Ov002_ListCardsForAttributeSummonUpTo1500Atk },
     { 0x133e, Ov002_ListCardsForAttributeSummonUpTo1500Atk },
     { 0x133f, Ov002_ListCardsForAttributeSummonUpTo1500Atk },
@@ -276,7 +276,7 @@ CardListEntry gOv002_CardListHandlers[391] = {
     { 0x1342, Ov002_ListCardsForAttributeSummonUpTo1500Atk },
     { 0x1359, Ov002_ListCardsForBackupSoldier },
     { 0x135b, Ov002_ListCardsForHandSummonUpToLevelFour },
-    { 0x1362, Ov002_ListCardsForSettableDeckSpellsAndTraps },
+    { 0x1362, Ov002_ListCardsForMagicalHats },
     { 0x1365, Ov002_ListCardsForOwnGraveRevival },
     { 0x1366, Ov002_ListCardsForOwnGraveRevival },
     { 0x136a, Ov002_ListCardsForDeckSummonByExactId },
@@ -311,7 +311,7 @@ CardListEntry gOv002_CardListHandlers[391] = {
     { 0x1486, Ov002_ListCardsForSameAttributeGraveMonsters },
     { 0x1487, Ov002_ListCardsForSameAttributeGraveMonsters },
     { 0x1488, Ov002_ListCardsForOwnGraveRevival },
-    { 0x148b, Ov002_ListCardsForGraveStatusTwo },
+    { 0x148b, Ov002_ListGraveFusionMaterials },
     { 0x1490, Ov002_ListCardsForSkullLair },
     { 0x149c, Ov002_ListCardsForHandOrFieldFusion },
     { 0x149e, Ov002_ListCardsForMiracleDig },
@@ -489,7 +489,7 @@ CardListEntry gOv002_CardListHandlers[391] = {
     { 0x1872, Ov002_ListCardsForSameAttributeTributeFusion },
     { 0x1876, Ov002_ListCardsForDeckBeastsUpToLevelThree },
     { 0x1879, Ov002_ListCardsForDragonHandSummon },
-    { 0x187a, Ov002_ListCardsForGraveToDeckTop },
+    { 0x187a, Ov002_ListCardsForGraveReturnToDeck },
     { 0x187e, Ov002_ListCardsForNamedHandOrDeckSummon },
     { 0x187f, Ov002_ListCardsForCentrifugalField },
     { 0x1880, Ov002_ListCardsForFulfillmentOfTheContract },
@@ -570,8 +570,8 @@ CardListEntry gOv002_CardListHandlers[391] = {
     { 0x1a16, Ov002_ListCardsForDTime },
     { 0x1a17, Ov002_ListCardsForDestinySignal },
     { 0x1a1a, Ov002_ListCardsForNamedHandOrDeckSummon },
-    { 0x1a24, Ov002_ListType17HandMonsterGoingToGrave },
-    { 0x1a25, Ov002_ListType17HandMonsterGoingToGrave },
+    { 0x1a24, Ov002_ListCardsForFairyHandCost },
+    { 0x1a25, Ov002_ListCardsForFairyHandCost },
     { 0x1a26, Ov002_ListCardsForVisibleRemovedSameType },
     { 0x1a2b, Ov002_ListCardsForSameAttributeHandSummon },
     { 0x1a2c, Ov002_ListCardsForSameAttributeHandSummon },
@@ -623,7 +623,7 @@ CardListEntry gOv002_CardListHandlers[391] = {
     { 0x1b27, Ov002_ListCardsForOverDestiny },
     { 0x1b44, Ov002_ListCardsForEntireOpponentGrave },
     { 0x1b53, Ov002_ListCardsForNormalHandSummonLevelFiveUp },
-    { 0x1b62, Ov002_ListCardsForGraveToDeckTop },
+    { 0x1b62, Ov002_ListCardsForGraveReturnToDeck },
     { 0x1b65, Ov002_ListCardsForNormalGraveRevival },
     { 0xfffe, Ov002_ListCardsForAvailableAreaActions },
     { 0xffff, Ov002_ListCardsForEntireSelectedArea },

@@ -1,12 +1,8 @@
+#include "game/ov002_position.h"
 #include "game/ov002_dialog.h"
 
-struct Point {
-    int x;
-    int y;
-};
-
-void Ov002_GetDialogButtonCentre(struct Point *out, Ov002DialogButton *button) {
-    struct Point centre;
+void Ov002_GetDialogButtonCentre(Ov002Point *out, Ov002DialogButton *button) {
+    Ov002Point centre;
     int width, height;
 
     Ov002_GetDialogButtonSize(button, &width, &height);

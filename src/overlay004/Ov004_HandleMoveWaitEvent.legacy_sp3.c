@@ -1,6 +1,5 @@
+#include "game/ov004_setup_state.h"
 #include "ov004_wifi.h"
-
-extern u8 gOv004_MoveWaitResult;
 
 void Ov004_HandleMoveWaitEvent(int which) {
     Ov004_StopSound();

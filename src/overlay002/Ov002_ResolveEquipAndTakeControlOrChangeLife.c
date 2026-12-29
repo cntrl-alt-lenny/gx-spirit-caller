@@ -37,7 +37,7 @@ int Ov002_ResolveEquipAndTakeControlOrChangeLife(Ov002Effect *effect, Ov002Effec
                     }
                 }
             } else {
-                Ov002_DestroySlotByCardId(effect->player, effect->slot, 0, effect->id);
+                Ov002_DestroySlotBySourceId(effect->player, effect->slot, 0, effect->id);
             }
         }
     }

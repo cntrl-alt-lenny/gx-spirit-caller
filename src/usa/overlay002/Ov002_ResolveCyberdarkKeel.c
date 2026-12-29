@@ -4,7 +4,7 @@
 
 int Ov002_ResolveCyberdarkKeel(Ov002Effect *self, Ov002Effect *arg) {
     if (self->event == 6) {
-        return Ov002_ResolveEquipGraveMonsterWithLink13(self);
+        return Ov002_ResolveEquipGraveMonsterWithCaptureLink(self);
     }
     return Ov002_ResolveLifePointChanges(self, arg);
 }

@@ -1,6 +1,5 @@
+#include "../../game/effect_scripts.h"
 #include "../../game/script_commands.h"
-
-extern int gEffectE1138ValueReturn;
 
 u32 gEffectE1138ValueCommands[] = {
     SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 48, 0, 0, gEffectE1138ValueCommands[15]),

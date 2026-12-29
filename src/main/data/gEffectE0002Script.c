@@ -1,11 +1,7 @@
+#include "game/effect_scripts.h"
+#include "game/script_assets.h"
 #include "game/sprite_scripts.h"
 #include "game/script_commands.h"
-
-extern int gEffectE0002AnimationReturnCommands;
-extern u32 gEffectE0002ModelCommands4[];
-extern u32 gEffectE0002ModelCommands2[];
-extern u32 gEffectE0002ModelCommands3[];
-extern ScriptModelData gEffectModelData[];
 
 SpriteScript_020ce650 gEffectE0002Script = {
     SCRIPT_BEGIN,

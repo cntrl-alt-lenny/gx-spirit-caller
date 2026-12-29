@@ -1,10 +1,9 @@
+#include "game/ov004_setup_state.h"
 #include "game/touch_panel.h"
 #include "ov004_wifi.h"
 
 #define REPEAT_START 40
 #define REPEAT_NEXT 47
-
-extern u8 gOv004_StylusFrames;
 
 struct TouchSample;                 /* Touch in game/touch_panel.h */
 

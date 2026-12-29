@@ -1,14 +1,12 @@
+#include "game/ov002_status.h"
+#include "game/ov002_values.h"
 #include "game/ov002_oam.h"
 #include "game/scene2d.h"
 #include "game/ov002_turn.h"
 #include "game/ov002_view.h"
 #include <nnsys/g2d.h>
 
-typedef struct { unsigned int attr; unsigned short tile, pad; } HandSprite;
-
-extern int gOv002_HandCardY[];
-
-static inline void position(HandSprite *s, int x, int y) {
+static inline void position(Ov002StatusSprite *s, int x, int y) {
     unsigned int flags = gSave.duelLayout;
 
     if (flags & 1) {
@@ -46,7 +44,7 @@ static inline unsigned int has_next(Ov002HandView *hand) {
 void Ov002_DrawHand(Ov002HandView *hand) {
     int i;
     Ov002BoardCard *card = hand->cards;
-    HandSprite s;
+    Ov002StatusSprite s;
 
     for (i = 0; i < HAND_WINDOW; i++, card++) {
         Ov002_DrawBoardCard(card);

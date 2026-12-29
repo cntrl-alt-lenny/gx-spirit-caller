@@ -1,6 +1,6 @@
+#include "game/ov004_setup_state.h"
 #include "ov004_wifi_task.h"
 
-extern int gWifiExchangeStarted;
 #define WIFI_TIME 144000                    /* 40 minutes, in frames */
 /* The values that ov003_core.h names */
 #define CONTROL_PLAYER 0                    /* gDuelPlayerControls: this console */
@@ -43,5 +43,5 @@ void Ov004_ExchangeWithOpponent(WifiTask *task) {
     if (gOv004_Scene.answer == ANSWER_NONE) {
         return;
     }
-    Ov004_WaitThenGoTo(task, WIFI_LEAVE_FOR_DUEL, 120);
+    Ov004_WaitThenGoTo(task, WIFI_LEAVE_FOR_DUEL_OR_DECK, 120);
 }

@@ -1,6 +1,6 @@
+#include "game/script_assets.h"
 #include "game/script_commands.h"
 
-extern ScriptMeshData gDuelEffectSubMeshes[];
 #include "game/script_fragments.h"
 
 u32 gDuelEffectSubMeshUpdateCommands[70] = {

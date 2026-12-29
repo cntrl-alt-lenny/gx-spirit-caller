@@ -1,19 +1,5 @@
+#include "game/ov004_strings.h"
 #include "ov004_wifi.h"
-
-extern const char *gOv004_MessagePaths[];
-extern char gOv004_PathUsaBmg[];
-extern char gOv004_PathJtMainNce[];
-extern char gOv004_PathJbMainNce[];
-extern char gOv004_PathJtBgMainNcg[];
-extern char gOv004_PathJtBgMainNcl[];
-extern char gOv004_PathJtObjMainNcg[];
-extern char gOv004_PathXtObjMainNcl[];
-extern char gOv004_PathJbBgStep1Ncg[];
-extern char gOv004_PathJbBgStep1Ncl[];
-extern char gOv004_PathJbObjMainNcg[];
-extern char gOv004_PathYbObjMainNcl[];
-extern char gOv004_PathJtTopNsc[];
-extern char gOv004_PathJtStep1Nsc[];
 
 void Ov004_LoadProgram(void) {
     Ov004_LoadSettings();

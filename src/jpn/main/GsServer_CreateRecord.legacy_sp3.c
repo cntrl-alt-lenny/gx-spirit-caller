@@ -17,7 +17,7 @@ GsServer *GsServer_CreateRecord(GsServerList *list, int address, unsigned short 
     server->listFlags = 0;
     server->next = 0;
     server->ping = 0;
-    server->unk10 = 0;
+    server->replyAddress = 0;
     server->address = address;
     server->port = port;
     server->privateAddress = 0;

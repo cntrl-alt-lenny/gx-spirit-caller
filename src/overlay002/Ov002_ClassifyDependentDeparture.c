@@ -2,15 +2,8 @@
 #include "game/card_ids.h"
 #include "game/ov002_slot_stats.h"
 
-/* Keep the full-width source bitfield for the original load. */
-typedef struct {
-    u16 source : 16;
-    u16 kind : 4;
-    u16 : 12;
-} DepartureLink;
-
-int Ov002_ClassifyDependentDeparture(DepartureLink *node, int enabled, int modeBit24) {
-    int source = node->source;
+int Ov002_ClassifyDependentDeparture(Ov002Node *node, int enabled, int modeBit24) {
+    int source = node->sourceBits;
     int sourcePlayer = source & 0xff;
     int sourceSlot = (source >> 8) & 0xff;
 

@@ -1,6 +1,6 @@
 char gOv002_DialogButtonNameOk[4] = "_ok";
 char gOv002_DialogButtonNameDecide[8] = "_decide";
-char gOv002_DialogButtonName8[8] = "_result";
+char gOv002_DialogButtonNameResult[8] = "_result";
 char gOv002_DialogButtonName_Space[8] = "_space";
 char gOv002_DialogButtonYesName[8] = "#_yes";
 char gOv002_DialogButtonBackName[8] = "_back";

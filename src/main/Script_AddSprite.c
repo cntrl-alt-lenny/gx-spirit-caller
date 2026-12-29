@@ -1,15 +1,11 @@
+#include "game/sprite_cell.h"
 #include "game/sprite_sizes.h"
 
 #include <nitro/mi.h>
 
 #include "game/script_objects.h"
 
-typedef struct {
-    u32 attr01;
-    unsigned short attr2;
-} Attributes;
-
-static inline void pack(Attributes *s, int x, int y, int palette, int mode, u32 size, int shape,
+static inline void pack(Sprite *s, int x, int y, int palette, int mode, u32 size, int shape,
     int tile, int priority) {
     if (mode == 3) {
         s->attr01 = (((size & 12) << 12) | (size << 30)) | ((y & 255) | (mode << 10)) | ((x &
@@ -22,7 +18,7 @@ static inline void pack(Attributes *s, int x, int y, int palette, int mode, u32 
 }
 
 int Script_AddSprite(ScriptSprite *sprite) {
-    Attributes s;
+    Sprite s;
     int offset;
     int size = sprite->still.data.size;
     int priority;

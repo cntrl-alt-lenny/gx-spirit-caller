@@ -1,11 +1,10 @@
+#include "../game/ov002_player_fields.h"
 #include "../game/ov002_chain.h"
 #include "../game/ov002_turn.h"
 #include "../game/ov002_activation.h"
 #include "../game/ov002_events.h"
 #include "../game/ov002_list_actions.h"
 #include "../game/ov002_slot_stats.h"
-
-extern char gOv002_HandCounts[];
 
 int Ov002_HasEventReply(int player, int applyFilter) {
     int side, slot, id;
@@ -25,7 +24,7 @@ int Ov002_HasEventReply(int player, int applyFilter) {
     }
     handIndex = 0;
     /* Keep the byte offset for handCount to match the indexed load. */
-    if (handIndex < *(unsigned *)(gOv002_HandCounts + (player & 1) * sizeof(Ov002Player))) {
+    if (handIndex < *(unsigned *)((char *)gOv002_HandCounts + (player & 1) * sizeof(Ov002Player))) {
         row = &DUEL.players[player & 1];
         card = row->hand;
         do {

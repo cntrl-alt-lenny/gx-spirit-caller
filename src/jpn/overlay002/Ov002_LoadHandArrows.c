@@ -1,7 +1,6 @@
+#include "../game/ov002_strings.h"
 #include "../game/scene2d.h"
 #include "../game/ov002_board.h"
-
-extern char gOv002_HandArrowsPath[];
 
 void Ov002_LoadHandArrows(void) {
     GraphicsLoadRequest load;

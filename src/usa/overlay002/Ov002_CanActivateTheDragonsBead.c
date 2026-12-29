@@ -2,7 +2,7 @@
 #include "../game/ov002_battle.h"
 #include "../game/ov002_activation.h"
 
-extern int IsValue12D3Or147E(int card);
+extern int Card_IsNegationException12D3Or147E(int card);
 extern unsigned int Card_GetType(int id);
 
 /* Returns 2 if the discard cost can be paid and the previous link is a Trap, other than 0x12d3 and
@@ -10,7 +10,7 @@ extern unsigned int Card_GetType(int id);
  * and 0 for the others. */
 int Ov002_CanActivateTheDragonsBead(Ov002Effect *effect, Ov002Effect *previous) {
     if (Ov002_CanActivateWithDiscardCost(effect, previous) && previous &&
-            previous->targetCount == 1 && !IsValue12D3Or147E(previous->id) &&
+            previous->targetCount == 1 && !Card_IsNegationException12D3Or147E(previous->id) &&
             Card_GetType(previous->id) == CARD_TYPE_TRAP) {
         int target = Ov002_GetTargetSlot(previous, 0);
         int slot = (u8)((u16)target >> 8);

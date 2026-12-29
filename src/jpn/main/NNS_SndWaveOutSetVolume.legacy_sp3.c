@@ -1,6 +1,6 @@
 #include "../game/sound_capture.h"
 #include "../game/sound_commands.h"
-#include "game/sound_handle.h"
+#include "../game/sound_handle.h"
 
 void NNS_SndWaveOutSetVolume(WaveChannel *self, int arg) {
     if (self->active == 0) {

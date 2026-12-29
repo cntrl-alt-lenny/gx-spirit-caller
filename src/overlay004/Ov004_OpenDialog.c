@@ -1,7 +1,6 @@
+#include "game/ov004_strings.h"
 #include "game/ov004_core.h"
 
-extern char gOv004_PathDialogBase[];
-extern char gOv004_PathDialogUnite[];
 #define TEXT_COLUMNS 28
 #define FRAME_COLUMNS (TEXT_COLUMNS + 2)
 #define TEXT_WIDTH (TEXT_COLUMNS * 8)
@@ -23,8 +22,8 @@ int Ov004_OpenDialog(Dialog *dialog, const char *text, int flags) {
 
     MIi_CpuClearFast(0, G2S_GetBG0ScrPtr(), 2 * MAP_SIZE);
     MIi_CpuClearFast(0, G2S_GetBG1ScrPtr(), 2 * MAP_SIZE);
-    MIi_CpuClearFast(0, (void *)Vram_GetBankBaseCD(), TILE_SIZE);
-    tiles = (char *)Vram_GetBankBaseCD() + TEXT_TILE * TILE_SIZE;
+    MIi_CpuClearFast(0, (void *)Vram_GetSubBg0TileBase(), TILE_SIZE);
+    tiles = (char *)Vram_GetSubBg0TileBase() + TEXT_TILE * TILE_SIZE;
     MIi_CpuClearFast(0, tiles, TEXT_COLUMNS * 18 * TILE_SIZE);
     Text_InitArea(&gTextState, TEXT_COLUMNS, 18);
     Text_DrawWithOutline(&gTextState, (char *)text, tiles, 2, 2, 12);

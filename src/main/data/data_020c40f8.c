@@ -1,6 +1,0 @@
-/* Scene name in Shift-JIS. */
-char data_020c40f8[16] =
-    "\x83\x4a\x81\x5b\x83\x68\x83\x8a\x83\x58\x83\x67";
-
-/* Scene name in Shift-JIS. */
-char data_020c4108[16] = "\x97\x46\x92\x42\x83\x81\x83\x6a\x83\x85\x81\x5b";

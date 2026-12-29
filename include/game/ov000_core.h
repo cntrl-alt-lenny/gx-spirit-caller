@@ -204,7 +204,7 @@ enum { STORY_PLACE_MAP, STORY_PLACE_ROOM, STORY_PLACE_ACADEMY };
 extern void Ov000_SetPlace(u32 place);          /* which scene there is */
 
 extern void Ov000_SendGraphics(void);           /* in the vertical blank */
-extern void Ov000_SendPortraits(void);          /* the same */
+extern void Ov000_SendPortraitPalettes(void);          /* portrait palettes */
 
 /* Of main: what the story does next */
 extern int Story_GetEventState(void);                 /* not 0: the story goes on here */

@@ -1,13 +1,13 @@
+#include "game/ov002_card_copies.h"
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_costs.h"
 
 extern int Card_GetAttack(int id);
-extern Ov002CardRecord gOv002_DuelCardRecords[]; /* DUEL.records */
 
 /* Unless negated, requests damage to the opponent equal to the printed ATK of the targeted copy. */
 int Ov002_ResolveInfernoFireBlast(Ov002Effect *effect) {
     if (effect->event != EVENT_USE_SPELL_TRAP_TABLE) {
-        Ov002_AddPlayerEffect(effect->player, effect->id, 1, 0);
+        Ov002_QueueAddPlayerEffect(effect->player, effect->id, 1, 0);
     }
     if (effect->effectNegated != 0) {
         return 0;

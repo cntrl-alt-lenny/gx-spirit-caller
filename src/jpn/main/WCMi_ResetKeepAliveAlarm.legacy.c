@@ -1,10 +1,10 @@
+#include "../game/wcm_state.h"
 #include "../game/alarm_ops.h"
 #include "../game/wireless_scan.h"
 #include <nitro/os_irq.h>
 #include "../game/alarm.h"
 #include "../game/library_objects.h"
 
-extern WcmWork *gWcmWork;
 extern void OS_SetAlarm(Alarm *alarm, unsigned long long delay, void (*handler)(void *),
     void *arg);
 

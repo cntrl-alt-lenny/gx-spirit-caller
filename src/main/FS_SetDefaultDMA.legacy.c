@@ -1,7 +1,6 @@
+#include "game/file_archives.h"
 #include <nitro/os_irq.h>
 #include "game/file_system.h"
-
-extern FSArchive gFsRomArchive;
 
 int FS_SetDefaultDMA(int newval) {
     int saved = OS_DisableIrq();

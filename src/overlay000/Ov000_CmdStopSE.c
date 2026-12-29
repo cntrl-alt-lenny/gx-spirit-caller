@@ -11,7 +11,7 @@ int Ov000_CmdStopSE(int *args) {
         case 0xc2:
         case 0xc4:
         case 0xc5:
-            Ov000_SetAmbience(BIRDS_NONE);
+            Ov000_SetBirdAmbience(BIRDS_NONE);
             break;
         case 0xa0:
         case 0xb0:
@@ -23,7 +23,7 @@ int Ov000_CmdStopSE(int *args) {
         }
     } else {
         Sound_FadeOut(SOUND_GROUP(1), 0);
-        Ov000_SetAmbience(BIRDS_NONE);
+        Ov000_SetBirdAmbience(BIRDS_NONE);
         Ov000_StopLoopSound();
     }
     return 1;

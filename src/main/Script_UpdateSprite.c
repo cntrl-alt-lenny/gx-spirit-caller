@@ -186,7 +186,7 @@ int Script_UpdateSprite(ScriptSprite *sprite) {
                     break;
                 }
             case 2:
-                sprite->still.data.file = Script_GetSharedHandle(ScriptObject_ReadOperand(&sprite->state, FIRST_MODE(cmd), (u16)cmd));
+                sprite->still.data.file = Script_GetPath(ScriptObject_ReadOperand(&sprite->state, FIRST_MODE(cmd), (u16)cmd));
                 sprite->state.pc++;
                 break;
             }

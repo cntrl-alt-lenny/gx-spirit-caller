@@ -1,20 +1,10 @@
+#include "game/alarm.h"
 #include "game/irq_callback.h"
 #include <nitro/os_irq.h>
 #include <nitro/os_time.h>
 
 typedef unsigned long long u64;
 typedef signed long long s64;
-typedef struct Alarm Alarm;
-struct Alarm {
-    void (*handler)(void *);
-    void *arg;
-    unsigned int tag;
-    u64 time;
-    Alarm *prev;
-    Alarm *next;
-    u64 period;
-    u64 start;
-};
 extern void OSi_AlarmHandler(void *x);
 
 void OSi_SetTimer(Alarm *alarm) {

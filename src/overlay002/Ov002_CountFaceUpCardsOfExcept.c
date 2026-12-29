@@ -12,7 +12,7 @@ int Ov002_CountFaceUpCardsOfExcept(int player, int cardId, int exceptSlot) {
         char *row = ROW_BYTES(player);
         for (i = 0; i < MONSTER_SLOTS; i++, row += sizeof(Ov002Slot)) {
             if (Ov002_GetSlotCardId(player, i) > 0 && i != exceptSlot &&
-                    Ov002_SlotMatchesCardId(player, i, cardId) && CURSOR_SLOT(row).faceUp) {
+                    Ov002_SlotMatchesCardName(player, i, cardId) && CURSOR_SLOT(row).faceUp) {
                 u32 flags = CURSOR_SLOT(row).flags;
                 if ((((flags >> 1) | (flags >> 2)) & 1) == 0) {
                     count++;

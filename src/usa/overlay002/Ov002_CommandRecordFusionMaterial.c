@@ -1,27 +1,10 @@
+#include "../game/ov002_card_copies.h"
+#include "../game/ov002_list_entries.h"
 #include "../game/ov002_command.h"
 #include "../game/ov002_card_search.h"
 #include "../game/ov002_piles.h"
 #include "../game/ov002_screen.h"
 
-typedef union {
-    unsigned int raw;
-    struct {
-        unsigned int id : 13;
-        unsigned int bit13 : 1;
-        unsigned int bit14 : 1;
-        unsigned int mode : 2;
-        unsigned int rest : 5;
-        unsigned int hi : 8;
-        unsigned int top : 2;
-    } b;
-} Packed;
-
-extern Packed gOv002_CardListCards[];
-extern struct {
-    unsigned short id : 13;
-    unsigned short rest : 3;
-    u16 other;
-} gOv002_DuelCardRecords[];
 #include "../game/ov002_screen_command.h"
 static inline int pack(u16 hi, u16 lo) {
     return lo | (hi << 16);
@@ -37,22 +20,22 @@ void Ov002_CommandRecordFusionMaterial(void) {
 
     switch (state) {
     case 0: {
-        Packed *p = Ov002_GetCardWordByCopy(copy);
+        Ov002CardWord *p = Ov002_GetCardWordByCopy(copy);
         if (p) {
             gOv002_CardListCards[materialIndex] = *p;
         } else {
-            Packed v = {0};
-            v.b.id = gOv002_DuelCardRecords[copy].id;
-            v.b.bit13 = copy;
-            v.b.hi = copy >> 1;
+            Ov002CardWord v = {0};
+            v.id = gOv002_DuelCardRecords[copy].id;
+            v.player = copy;
+            v.index = copy >> 1;
             gOv002_CardListCards[materialIndex] = v;
         }
     }
         if (area == 0x10) {
             int pos = ((int)(u16)Ov002_FindCard(copy) >> 8) & 0xff;
             if ((unsigned int)(pos - GRAVE) <= 1) {
-                Packed *p = Ov002_GetCardWordByCopy(copy);
-                p->b.mode = 1;
+                Ov002CardWord *p = Ov002_GetCardWordByCopy(copy);
+                p->moveMarks = 1;
             }
             COMMAND_QUEUE.active = 0;
             return;

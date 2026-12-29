@@ -1,3 +1,4 @@
+#include "../game/profile_text.h"
 #include "../game/datagrams.h"
 #include "../game/gs_sockets.h"
 #include "../game/network_text.h"
@@ -11,7 +12,6 @@ static inline void clear_addr(void *p) { int *dst = p; dst[0] = 0; dst[1] = 0; }
 struct Socket;
 extern int Gs_SetSocketBlocking(struct Socket *self, int flag);
 extern int Gs_ConnectSocket(int sock, SocketAddress *addr, unsigned char len);
-extern char gGpiConnectFileName[], gGpiSocketCreateError[], gGpiSocketNonBlockingError[], gGpiSocketBindError[], gGpiListenError[], gGpiSocketAddressError[], gGpiConnectionHostError[], gGpiAddressAssertText[], gGpiConnectSocketErrorText[];
 #define FAIL(msg) { Gpi_SetError(connection, GP_ERROR_SOCKET, msg); \
     Gpi_QueueError(connection, GP_CONNECTION_FAILED, GP_FATAL); return GP_CONNECTION_FAILED; }
 int Gpi_OpenConnectionSockets(GpConnection **connection, GpOperation *operation) {

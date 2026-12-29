@@ -1,9 +1,6 @@
+#include "game/duel_scripts.h"
 #include "game/script_commands.h"
 
-extern u32 gDuelEffectsMainMeshDepthAndId[];
-extern u32 gDuelEffectsMainMeshPosition[];
-extern u32 gDuelEffectsMainMeshRotate[];
-extern u32 gDuelEffectsMainMeshVerticesByZ[];
 #include "game/script_fragments.h"
 
 u32 gDuelEffectsMainMeshFadeAndOrientCommands[] = {

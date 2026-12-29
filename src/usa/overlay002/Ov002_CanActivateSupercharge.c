@@ -1,15 +1,14 @@
+#include "../game/ov002_battle.h"
 #include "../game/ov002_effect.h"
 #include "../game/ov002_duel.h"
 #include "../game/ov002_field_counts.h"
-
-extern u32 gOv002_Battle;
 
 int Ov002_CanActivateSupercharge(Ov002Effect *p) {
     if (p->event != 0x12)
         return 0;
     if (p->value == 0)
         return 0;
-    if (gOv002_Battle != 1 - p->player)
+    if (gOv002_Battle.player != 1 - p->player)
         return 0;
     if (gOv002_Duel.players[p->player & 1].deckCount < 2)
         return 0;

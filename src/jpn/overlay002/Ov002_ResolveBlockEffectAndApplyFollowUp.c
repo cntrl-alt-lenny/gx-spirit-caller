@@ -24,7 +24,7 @@ int Ov002_ResolveBlockEffectAndApplyFollowUp(Ov002Effect *effect, Ov002Effect *p
         return 0;
     case JAR_ROBBER:
         Ov002_DisableSlotCopyAndShowNegation(previous->player, previous->slot, previous->copy);
-        Ov002_DrawCards(effect->player, 1);
+        Ov002_QueueEffectDraw(effect->player, 1);
         return 0;
     }
     return 0;

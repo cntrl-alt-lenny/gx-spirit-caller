@@ -1,6 +1,5 @@
+#include "game/sound_memory.h"
 #include "game/sound_state.h"
-
-extern unsigned char gSoundEntries_Last[];
 
 /* Accept an entry address or search the active entries by identifier. */
 SoundEntry *Sound_FindEntry(int id) {

@@ -13,7 +13,7 @@ int Ov002_EndPhaseTheWickedWormBeast(int turnPlayer) {
         if (Ov002_IsCardActiveAt(turnPlayer, slot, THE_WICKED_WORM_BEAST) != 0) {
             Ov002Slot *entry = &SLOT(turnPlayer, slot);
             Ov002_QueueCardActivation(turnPlayer, slot, COPY(entry->card));
-            Ov002_ReturnSlotToHandByCardId(turnPlayer, slot, 0, 0);
+            Ov002_ReturnSlotToHandBySourceCardId(turnPlayer, slot, 0, 0);
             DUEL.scanIndex++;
             return 0;
         }

@@ -26,5 +26,5 @@ int Ov002_CanPickCursorCard(Ov002BoardMarkers *self) {
     if (gOv002_DuelInfo.localPlayer != cursor->player || cursor->area != DECK) {
         return 0;
     }
-    return Ov002_IsKind1SelectionActive(&gOv002_ActionMenu.active);
+    return Ov002_IsDrawSelectionActive(&gOv002_ActionMenu.active);
 }

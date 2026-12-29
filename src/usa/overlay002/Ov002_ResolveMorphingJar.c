@@ -26,10 +26,10 @@ int Ov002_ResolveMorphingJar(Ov002Effect *effect) {
         return 0x7f;
     case 0x7e:
         Ov002_BeginEventGroup();
-        Ov002_DrawCards(effect->player, 5);
+        Ov002_QueueEffectDraw(effect->player, 5);
         return 0x7d;
     case 0x7d:
-        Ov002_DrawCards(1 - effect->player, 5);
+        Ov002_QueueEffectDraw(1 - effect->player, 5);
         Ov002_EndEventGroup();
         return 0x7c;
     }

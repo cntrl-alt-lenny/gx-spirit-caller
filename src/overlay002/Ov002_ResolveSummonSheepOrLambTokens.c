@@ -1,3 +1,4 @@
+#include "game/ov002_player_fields.h"
 #include "game/ov002_areas.h"
 #include "game/ov002_tables.h"
 #include "game/ov002_summon.h"
@@ -5,8 +6,6 @@
 #include "game/ov002_events.h"
 #include "game/ov002_field_counts.h"
 #include "game/ov002_summon_rules.h"
-
-extern char gOv002_Duel_PlayerFlags[];
 
 int Ov002_ResolveSummonSheepOrLambTokens(Ov002Effect *effect) {
     int count = 0;

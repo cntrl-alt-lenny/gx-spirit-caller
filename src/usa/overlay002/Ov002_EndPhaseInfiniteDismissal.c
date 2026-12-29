@@ -30,7 +30,7 @@ int Ov002_EndPhaseInfiniteDismissal(int turnPlayer) {
                 sourcePlayer = turnPlayer;
             }
             Ov002_QueueShowActiveCardEffects(-1, INFINITE_DISMISSAL);
-            Ov002_DestroySlotsByCardId(sourcePlayer, INFINITE_DISMISSAL, slotMask);
+            Ov002_DestroySlotsBySourceCardId(sourcePlayer, INFINITE_DISMISSAL, slotMask);
             DUEL.scanIndex++;
             return 0;
         }

@@ -6,7 +6,7 @@
 /* Story progression, event scripts and duel results. */
 
 extern unsigned int Duel_GetBaseResultAmount(int i);
-extern int Duel_GetOpponentSummonFlagForThreeCards(void);
+extern int Duel_DidOpponentSummonUriaHamonOrRaviel(void);
 extern int Duel_IsShadowDuel(void);
 extern int Duel_RunScene(void);
 /* The second argument takes the place of the opponent level in a normal duel. */

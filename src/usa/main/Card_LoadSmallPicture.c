@@ -1,3 +1,4 @@
+#include "../game/card_file_data.h"
 #include "../game/card_properties.h"
 #include "../game/save.h"
 #include "../game/memory.h"
@@ -6,7 +7,6 @@
 
 #include "../game/fs_file.h"
 typedef FsFile File;
-extern char gCardSmallPicturesPath[]; /* "card/CARD_5bg26.bin" */
 
 #define SMALL_PICTURE_SIZE 0x434
 #define FIRST_PICTURE_SIZE 0x640

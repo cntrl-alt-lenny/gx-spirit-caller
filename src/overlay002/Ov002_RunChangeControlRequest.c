@@ -15,7 +15,7 @@ int Ov002_RunChangeControlRequest(int recipient, int sourceSlot) {
             }
         }
         if (destination == -1) {
-            Ov002_DestroySlotByCardId(sourcePlayer, sourceSlot, 1, 0);
+            Ov002_DestroySlotBySourceId(sourcePlayer, sourceSlot, 1, 0);
         } else {
             Ov002_QueueMoveSlot((u8)sourcePlayer | ((u8)sourceSlot << 8),
                     (u8)recipient | ((u8)destination << 8));

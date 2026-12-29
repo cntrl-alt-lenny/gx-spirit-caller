@@ -1,12 +1,10 @@
+#include "../game/gs_request_data.h"
 #include "../game/gs_data.h"
 #include <runtime/string_compare.h>
 #include "../game/reply_key.h"
 
 #include <runtime/string.h>
 
-extern int gGsDataReplyBufferIndex;
-extern char gGsDataKeySeparator[];
-extern char gGsDataReplyFieldBuffers[2][0x100];
 extern int Runtime_GetStringLength(char *s);
 
 char *GsData_FindReplyField(char *s, char *name) {

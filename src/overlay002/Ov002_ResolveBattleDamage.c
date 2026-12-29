@@ -7,8 +7,6 @@
 #include "game/ov002_queue_moves.h"
 #include "game/ov002_slot_effects.h"
 
-extern Ov002BattleDamage gOv002_BattleDamage[];
-
 /* Offer damage events before applying the two pending amounts and checking the target. */
 int Ov002_ResolveBattleDamage(int player) {
     Ov002BattleCard *attacker = &gOv002_BattleSides[player];
@@ -104,7 +102,7 @@ int Ov002_ResolveBattleDamage(int player) {
                         request.player = (u16)other;
                         Ov002_QueueDestroyCardInBattleBuffer(&request, 1);
                     } else {
-                        Ov002_DestroySlotByCardId(other, BATTLE.otherSlot, 0, 0);
+                        Ov002_DestroySlotBySourceId(other, BATTLE.otherSlot, 0, 0);
                     }
                 }
                 break;
@@ -117,7 +115,7 @@ int Ov002_ResolveBattleDamage(int player) {
                         request.player = (u16)other;
                         Ov002_QueueDestroyCardInBattleBuffer(&request, 1);
                     } else {
-                        Ov002_DestroySlotByCardId(other, BATTLE.otherSlot, 0, 0);
+                        Ov002_DestroySlotBySourceId(other, BATTLE.otherSlot, 0, 0);
                     }
                 }
                 break;

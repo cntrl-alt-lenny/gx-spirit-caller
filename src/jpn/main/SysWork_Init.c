@@ -28,7 +28,7 @@ void SysWork_Init(void) {
     system->keepMusic = 3;
     system->openPlaces = 0x177;     /* map places 1 to 3, 5 to 7 and 9 */
     SAVED_SYSTEM()->northOpen = 0;
-    SysWork_OpenPlace(FIRST_ACADEMY_PLACE);
-    SysWork_OpenPlace(FIRST_ACADEMY_PLACE + 1);
-    SysWork_OpenPlace(FIRST_ACADEMY_PLACE + 2);
+    Academy_OpenPlace(FIRST_ACADEMY_PLACE);
+    Academy_OpenPlace(FIRST_ACADEMY_PLACE + 1);
+    Academy_OpenPlace(FIRST_ACADEMY_PLACE + 2);
 }

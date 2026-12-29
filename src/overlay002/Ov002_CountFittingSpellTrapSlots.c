@@ -2,7 +2,7 @@
 
 int Ov002_CountFittingSpellTrapSlots(Ov002Effect *effect) {
     int count = 0;
-    Ov002EffectRecord *record;
+    const CardEffect *record;
     int player;
     int slot;
 

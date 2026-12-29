@@ -1,7 +1,5 @@
+#include "../game/ov004_setup_state.h"
 #include "ov004_wifi.h"
-
-extern u8 gOv004_AccessPointSearchResult;
-extern u16 gOv004_AccessPointSearchFrames;
 
 void Ov004_CheckAccessPointSearch(void) {
     Network *list;

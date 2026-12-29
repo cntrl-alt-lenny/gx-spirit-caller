@@ -1,10 +1,9 @@
+#include "game/wireless_data.h"
 #include "game/wireless_library.h"
 
 #include <nitro/mi.h>
 #include <nitro/os_cache.h>
 #include <nitro/wm.h>
-
-extern unsigned char gWmGameInfoBuffer[];
 
 int WM_SetGameInfo(WmCallback callback, void *data, unsigned int size, int d, unsigned short e,
     unsigned char f) {

@@ -1,7 +1,6 @@
+#include "game/runtime_data.h"
 #include "game/runtime_math.h"
 #include "game/string_source.h"
-
-extern int gErrno;
 
 double Runtime_ParseDouble(const char *str, char **endptr) {
     int consumed;

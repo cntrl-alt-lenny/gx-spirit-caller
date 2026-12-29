@@ -1,21 +1,9 @@
+#include "game/ov002_turn.h"
 #include "game/ov002_duel_info.h"
 #include "game/ov002_command.h"
 #include "game/ov002_duel_link.h"
 #include "game/ov002_screen.h"
 
-typedef struct {
-    u32 low : 2;
-    u32 received : 1;
-    u32 ready : 1;
-    u32 rest : 28;
-} Bits;
-typedef struct {
-    char pad[0x300];
-    Bits flags;
-} Flags;
-
-extern Flags gOv002_LinkBuffer;
-extern Ov002Command gOv002_CommandQueue_Entries[];
 extern void Ov002_CopyDuelBytes(void *destination, const void *source, int size);
 
 /* Shift the pending entries down once. A linked command also waits for a reply. */
@@ -24,7 +12,7 @@ int Ov002_RunCommandQueue(void) {
     if (Ov002_IsScreenCommandBusy(0)) {
         return 1;
     }
-    if (gOv002_Duel.linked && gOv002_LinkBuffer.flags.received) {
+    if (gOv002_Duel.linked && gOv002_LinkBuffer.commandReceived) {
         return Ov002_RunReceivedCommand();
     }
     switch (gOv002_Duel.commandState) {
@@ -38,11 +26,11 @@ int Ov002_RunCommandQueue(void) {
             Ov002_CopyDuelBytes(&gOv002_CommandQueue_Entries[i], &gOv002_CommandQueue_Entries[i + 1],
                     sizeof(Ov002Command));
         }
-        gOv002_LinkBuffer.flags.ready = 1;
+        gOv002_LinkBuffer.commandReady = 1;
         COMMAND_QUEUE.active = 1;
         if (gOv002_Duel.linked) {
             Ov002_SendLinkMessage(7, -1, &COMMAND_QUEUE.current, sizeof(Ov002Command));
-            gOv002_LinkBuffer.flags.ready = 0;
+            gOv002_LinkBuffer.commandReady = 0;
         }
         COMMAND_QUEUE.step = 0;
         COMMAND_QUEUE.scratch = 0;
@@ -56,7 +44,7 @@ int Ov002_RunCommandQueue(void) {
         gOv002_Duel.commandState++;
     /* fall through */
     case 2:
-        if (!gOv002_LinkBuffer.flags.ready) {
+        if (!gOv002_LinkBuffer.commandReady) {
             return 1;
         }
         gOv002_Duel.commandState = 0;

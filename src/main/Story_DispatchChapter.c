@@ -153,7 +153,7 @@ void Story_DispatchChapter(StoryRequest *event) {
     }
     if (system->scriptStep == STORY_READY) {
         if (system->event.chapterScript != 0) {
-            system->unk900_28 = 1;
+            system->chapterScriptReady = 1;
         }
     }
     if (system->scriptStep == STEP_UNCHANGED) {

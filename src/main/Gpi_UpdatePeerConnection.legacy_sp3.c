@@ -1,9 +1,7 @@
+#include "game/peer_text.h"
+#include "game/buddy_text.h"
 #include <runtime/string_compare.h>
 #include "game/buddy_service.h"
-
-extern char gGpiPeerConnectError[], gGpiPeerAuthTag[], gGpiPeerProfileIdKey[], gGpiPeerNickKey[];
-extern char gGpiPeerSignatureKey[], gGpiPeerFinalTag[], gGpiPeerLogNamePr[], gGpiPeerAnackTag[];
-extern char gGpiBuddyAuthError[], gGpiPeerAuthAckCommand[], gGpiBuddyMessageParseError[], gGpiPeerFalseAssertText[], gGpiPeerFileName[];
 
 /* One step of a connection to a peer that this console started. */
 int Gpi_UpdatePeerConnection(GpConnection **connection, GpPeer *peer) {

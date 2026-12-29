@@ -1,9 +1,8 @@
+#include "game/socket_data.h"
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 
 #include "game/sockets.h"
-
-extern unsigned int gSoclUdpDropCounts[2];
 
 /* Queue a copy if there is room. Restore the configured peer and wake readers even on a drop. */
 int SOCLi_UdpRecvCallback(void *data, unsigned int size, void *socket) {
@@ -38,7 +37,7 @@ int SOCLi_UdpRecvCallback(void *data, unsigned int size, void *socket) {
     if (owner->localPort == 0) {
         owner->localPort = owner->cps.localPort;
     }
-    owner->cps.remotePort = owner->cps.initialRemotePort;
+    owner->cps.remotePort = owner->cps.setRemotePort;
     owner->cps.remoteAddress = owner->cps.initialRemoteAddress;
     OS_WakeupThread(&pipe->readers);
     OS_RestoreIrq(irq);

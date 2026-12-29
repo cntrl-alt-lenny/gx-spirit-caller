@@ -1,8 +1,5 @@
+#include "../../game/duel_scripts.h"
 #include "../../game/script_commands.h"
-
-extern u32 gDuelEffectsMainMeshDepthAndId[];
-extern u32 gDuelEffectsMainMeshFilePath[];
-extern u32 gDuelEffectsMainMeshPosition[];
 
 u32 gDuelEffectsMainBillboardMeshCommands[] = {
     SC_SET(33, 0),

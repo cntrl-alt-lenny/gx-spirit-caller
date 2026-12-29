@@ -1,9 +1,9 @@
+#include "game/effect_scripts.h"
+#include "game/script_assets.h"
 #include "game/sprite_scripts.h"
 #include "game/script_commands.h"
 
-extern int gEffectM5000SingleModelStop;
 #include "game/script_fragments.h"
-extern ScriptModelData gEffectModelData[];
 
 SpriteScript_020d6330 gEffectM5000SingleScript = {
     SCRIPT_BEGIN,

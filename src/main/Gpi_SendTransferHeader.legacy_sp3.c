@@ -1,9 +1,7 @@
+#include "game/peer_text.h"
+#include "game/profile_text.h"
 #include <runtime/stdio.h>
 #include "game/buddy_service.h"
-
-extern char gGpiPeerFileName[];
-extern char gGpiTransferIdAssertText[];
-extern char gGpiTransferHeaderFormat[];    /* \m\%d\xfer\%d %u %u */
 
 int Gpi_SendTransferHeader(GpConnection **connection, GpPeer *peer, int type,
                            GpTransferId *transferId) {

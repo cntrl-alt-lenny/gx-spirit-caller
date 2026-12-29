@@ -1,7 +1,6 @@
+#include "../game/ov002_values.h"
 #include "../game/ov002_field.h"
 #include "../game/ov002_ai_targets.h"
-
-extern unsigned short gOv002_AiExchangeCardPriority[];
 
 int Ov002_AiFindExchangeCard(int opponentPlayer) {
     Ov002Player *opponent = &DUEL.players[opponentPlayer & 1];

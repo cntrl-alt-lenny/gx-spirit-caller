@@ -1,9 +1,8 @@
+#include "../../game/effect_scripts.h"
+#include "../../game/script_assets.h"
 #include "../../game/script_commands.h"
 
-extern int gEffectE1102CardReturn;
-extern u32 gEffectE1102CardMove8[];
 #include "../../game/script_fragments.h"
-extern ScriptModelData gEffectModelData[];
 
 u32 gEffectE1102CardCommands[] = {
     SC_SKIP_TEXTURE(OPERAND_NUMBER, OPERAND_NUMBER, 0, 1),

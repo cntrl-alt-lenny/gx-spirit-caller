@@ -1,6 +1,5 @@
+#include "game/profile_text.h"
 #include "game/buddy_service.h"
-
-extern char gGpiCallbackOutOfMemoryText[];
 
 /* Puts an answer at the end of the queue. `operation` may be null. */
 int Gpi_QueueCallback(GpConnection **connection, GpCallback callback, void *reply,

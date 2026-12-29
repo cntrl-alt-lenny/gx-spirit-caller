@@ -1,6 +1,8 @@
 /* Dwc_HandleBuddyMessage: a message from a friend came through the presence server. If it is a command for a
  * match ("GPCM3vMAT...") and its version is ours, carry it out while a match is being set up, or
  * while one of type HOST or JOIN is running. */
+#include "../game/dwc_service_data.h"
+#include "../game/dwc_match_data.h"
 #include "../game/dwc_peers.h"
 #include "../game/string_source.h"
 #include "../game/dwc_session.h"
@@ -8,9 +10,6 @@
 #include <runtime/string_size.h>
 
 enum { MAX_VERSION_LENGTH = 10 };
-
-extern char gDwcBuddyMessageTag[];        /* "GPCM" */
-extern char gDwcMatchMessageTag[];        /* "MAT" */
 
 void Dwc_HandleBuddyMessage(GpConnection **gp, void *reply, void *user) {
     GpMessage *message = reply;

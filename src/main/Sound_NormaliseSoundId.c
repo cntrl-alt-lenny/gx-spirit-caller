@@ -1,6 +1,5 @@
+#include "game/sound_memory.h"
 #include "game/sound_state.h"
-
-extern char gSoundEntries_Last[];
 
 unsigned int Sound_NormaliseSoundId(unsigned int id) {
     unsigned int kind;

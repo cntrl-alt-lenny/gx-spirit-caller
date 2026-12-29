@@ -1,5 +1,6 @@
 #include "../game/ov004_core.h"
 
+/* Then the last row is "Receive Recipe" instead of "Send Recipe". */
 int Ov004_IsRecipeOffered(void) {
     ConnectScene *scene = &gOv004_Scene;
 

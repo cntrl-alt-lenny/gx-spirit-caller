@@ -1,7 +1,6 @@
+#include "../game/ov004_strings.h"
 #include "../game/ov004_core.h"
 
-extern char gOv004_PathEditN_3[];
-extern char gOv004_PathEdit000n_3[];
 #define FRIEND_PICTURES 0x3480
 
 static inline void CopyRow(ListRow *dst, const ListRow *src) {
@@ -28,13 +27,13 @@ void Ov004_DrawFriend(int index) {
             void *file;
 
             if (kind >= ROW_FIRST_CARD) {
-                Text_SetLanguage(row->language);
+                Text_SetWidthModeForLanguage(row->language);
                 Ov004_LoadFriendsText(slot + 1, (char *)row->name.text, 128);
             } else if (kind == ROW_OLD_GAME) {
-                Text_SetLanguage(row->oldGame.language);
+                Text_SetWidthModeForLanguage(row->oldGame.language);
                 Ov004_LoadFriendsText(slot + 1, (char *)row->oldGame.name, 128);
             } else {
-                Text_SetLanguage(row->language);
+                Text_SetWidthModeForLanguage(row->language);
                 Ov004_LoadFriendsText(slot + 1, (char *)row->name.text, 128);
             }
             colour = 2;
@@ -59,7 +58,7 @@ void Ov004_DrawFriend(int index) {
             GraphicsLoad_Run(&portrait);
             Memory_Free(file);
         }
-        Text_SetLanguage(gSave.language);
+        Text_SetWidthModeForLanguage(gSave.language);
         {
             int y = index * ROW_HEIGHT + 36;
             int picture = slot * PORTRAIT_SIZE + FRIEND_PICTURES;

@@ -1,13 +1,7 @@
 #include "game/format_text.h"
 
-typedef struct {
-    unsigned char *data;
-    unsigned int limit;
-    int cursor;
-} Buffer;
-
 int vsnprintf(unsigned char *dst, unsigned int limit, const char *fmt, char *ap) {
-    Buffer buffer;
+    PrintBuffer buffer;
     int result;
 
     buffer.data = dst;

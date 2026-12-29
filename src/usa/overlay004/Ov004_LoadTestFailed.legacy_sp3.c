@@ -1,6 +1,5 @@
+#include "../game/ov004_strings.h"
 #include "ov004_wifi.h"
-
-extern char gOv004_PathJb4ErrorNsc[];
 
 void Ov004_LoadTestFailed(void) {
     Ov004_LoadGraphics(gOv004_PathJb4ErrorNsc, GX_LoadBG2Scr);

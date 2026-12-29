@@ -39,7 +39,7 @@ int Sound_ReleaseOrReloadWaves(SoundLoadRequest *request, int flags, int release
     if (release) {
         gSoundLoaderMutexWanted = 1;
         OS_LockMutex(&gSoundLoaderMutex);
-        Sound_ReleaseArchiveRef(request);
+        Sound_ReleaseBankWorkReference(request);
         for (i = 0; i < 4; i++) {
             if (bankInfo->waveArcNo[i] == 0xffff) {
                 continue;

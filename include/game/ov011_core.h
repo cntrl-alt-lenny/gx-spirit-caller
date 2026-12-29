@@ -435,7 +435,7 @@ typedef struct {
     char *unused[14];               /* 0x60: a 3D model with its animations, and an empty path */
 } PlacePictures;                    /* 0x98 bytes */
 extern const PlacePictures gOv011_PlacePictures;
-extern const u8 gOv011_PlacePicturesFrom1[][AREA_PLACES];   /* see Ov011_GetPlayerPicture */
+extern const u8 gOv011_PlacePicturesFrom1[][AREA_PLACES];   /* map locations */
 #define PLACE_PICTURE(area, index) gOv011_PlacePictures.pictures[area][index]
 #define AREA_SPOTS 16
 extern const u8 gOv011_SpotPictures[AREAS][AREA_SPOTS];
@@ -506,8 +506,8 @@ extern void Ov011_HideWindow(void);
 extern void Ov011_ResetWindow(void);
 extern int Ov011_IsPenLifted(void);
 extern int Ov011_IsPenDown(void);
-extern void Ov011_StopAmbience(void);
-extern void Ov011_PlayAmbience(int sound);
+extern void Ov011_StopAmbientLoop(void);
+extern void Ov011_PlayAmbientLoop(int sound);
 extern void Ov011_UpdateAmbience(int view);
 extern void Ov011_StartMusic(void);
 extern int Ov011_GetBarY(void);
@@ -557,7 +557,7 @@ extern void Ov011_AnimateEvents(void);
 extern Ov000Button *Ov011_GetTouchedButton(void);
 extern void Ov011_ResetButtons(void);
 extern int Ov011_DrawButton(Ov000Button *button);
-extern void Ov011_SetButtonShown(int button, int shown);
+extern void Ov011_SetButtonActiveAndShown(int button, int activeAndShown);
 extern void Ov011_UpdateButtons(void);
 extern int Ov011_GetWalkingTime(int distance, int view);
 extern int Ov011_GetPathTime(void);
@@ -597,8 +597,8 @@ extern u32 Ov011_HasPath(void);
 extern void Ov011_ClearPath(void);
 
 /* Who is where */
-extern int Ov011_GetDuelistInPlace(int place);
-extern void Ov011_SetDuelistMet(int duelist, int met);
+extern int Ov011_FindDuelistToTalkToInPlace(int place);
+extern void Ov011_SetDuelistTalkedHere(int duelist, int talkedHere);
 
 /* The view, the input and the walk */
 extern void Ov011_ChangeView(int view, int keepPlayer, int keepPlace);
@@ -616,8 +616,8 @@ extern int Ov011_IsNotWalking(void);
 extern void Ov011_MovePlayer(void);
 
 /* Scripts and the phases of the scene */
-extern void Ov011_StartScript(void);
-extern int Ov011_IsScriptOver(void);
+extern void Ov011_RequestMapScript(void);
+extern int Ov011_IsMapScriptIdle(void);
 extern int Ov011_IsPlaceWithScene(int slot);
 extern void Ov011_UpdateScript(void);
 extern void Ov011_SetPhase(int phase);
@@ -676,7 +676,7 @@ extern void Ov011_FindPath(RouteFinder *finder);
 extern int Ov011_GetPathTileCount(RouteFinder *finder);
 extern void Ov011_GetPathTile(RouteFinder *finder, int index, int *x, int *y);
 extern void Ov011_LoadWalkGrid(int width, int height, char *path);
-extern void Ov011_SetWalkGridColours(int blocked);
+extern void Ov011_SetWalkGridBlockedColours(int blocked);
 extern void Ov011_FreeWalkGrid(void);
 extern void Ov011_GetRandomFreeTile(int *x, int *y);
 
@@ -695,8 +695,8 @@ extern int MapPlace_GetOpenNow(void);                 /* the open places: a bit 
 enum { NUMBER_SHIP_1 = 0x73, NUMBER_SHIP_2 };   /* the same for MapPlace_IsOpen */
 extern u32 MapPlace_IsOpen(int number);           /* the place is open */
 extern int SysWork_CheckFirstShip(void), SysWork_CheckSecondShip(void);        /* two events of the story */
-extern int Duelist_GetMapPlace(int duelist);          /* DuelistState.area */
-extern void Area_ClearAllDuelists(void);                /* forgets where the duelists are and who was met */
+extern int Duelist_GetRecordedArea(int duelist);          /* DuelistState.area */
+extern void Area_ClearAllDuelists(void);                /* clears areas and talk flags */
 extern void Area_PlaceAllDuelists(void);                /* deals the duelists out over the areas */
 /* SysWork_SetVisitEventSeen  the event of this visit was seen */
 extern u32 SysWork_IsVisitEventSeen(void);
@@ -730,10 +730,7 @@ extern Sprite *SpriteList_SetAffine(int engine, int index, int scaleX, int scale
 /* <nitro/fx.h> has its own integer types and cannot be included here. */
 extern unsigned short FX_Atan2Idx(int y, int x);        /* an angle; 0x10000 is a full turn */
 
-/* Random numbers */
-extern struct {
-    unsigned long long state, multiplier, increment;
-} gRandom;
+#include "scene.h"
 
 /* The length of a line, from its two sides. */
 static inline int Ov011_GetLength(int dx, int dy) {

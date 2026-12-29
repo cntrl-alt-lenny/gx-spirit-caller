@@ -10,6 +10,11 @@ typedef struct WaveChannel {
     int channel;
     int unk4;
     int active;
+    int commandFinished;
+    unsigned int commandTag;
 } WaveChannel;
+
+extern int NNS_SndWaveOutIsPlaying(WaveChannel *output);
+extern void Snd_WaitForChannelStop(WaveChannel *handle);
 
 #endif

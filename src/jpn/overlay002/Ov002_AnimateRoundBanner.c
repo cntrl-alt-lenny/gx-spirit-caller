@@ -1,3 +1,5 @@
+#include "../game/ov002_backgrounds.h"
+#include "game/ov002_transform.h"
 #include "../game/angle_tables.h"
 #include "../game/scene2d.h"
 
@@ -6,15 +8,12 @@
 
 typedef unsigned int u32;
 typedef unsigned short u16;
-struct Mtx22 { int _[4]; };
 
 struct SoundEntry;
 extern void MTX_SetScale22_(int *matrix, int a, int b);
 extern void MTX_Rot22_(int *matrix, int a, int b);
 extern void MTX_ScaleApply22(int *in, int *out, int m01, int m23);
 extern void G2x_SetBGyAffine_(u32, const struct Mtx22 *, int, int, int, int);
-extern char gOv002_MainBg2Transform[];
-extern char gOv002_MainBg3Transform[];
 
 void Ov002_AnimateRoundBanner(Ov002Banner *banner) {
     struct Mtx22 m;
@@ -34,7 +33,7 @@ void Ov002_AnimateRoundBanner(Ov002Banner *banner) {
             index = ((u16)((frame << 16) / 8) >> 4) * 2;
             MTX_Rot22_((int *)&m, gSinCosTable[index], gSinCosTable[index + 1]);
         }
-        MTX_ScaleApply22(m._, m._, scale, scale);
+        MTX_ScaleApply22(m.m, m.m, scale, scale);
         G2x_SetBGyAffine_((u32)gOv002_MainBg2Transform, &m, 128, 20, 0, -56);
         G2x_SetBlendAlpha_((volatile unsigned short *)0x04000050, 4, 63, frame, left);
         {

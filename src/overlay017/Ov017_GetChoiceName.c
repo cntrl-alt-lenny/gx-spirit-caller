@@ -1,9 +1,5 @@
 #include "game/ov017_core.h"
 
-typedef struct {
-    u32 cards[SPIRITS + 1];
-} SpiritCards;
-
 /* The name of an entry. A spirit has the name of its card. */
 char *Ov017_GetChoiceName(ChoiceList *list, int index) {
     switch (list->kind) {

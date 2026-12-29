@@ -1,3 +1,4 @@
+#include "game/ov002_saved_slots.h"
 #include "game/ov002_effect.h"
 #include "game/ov002_battle.h"
 #include "game/card_ids.h"
@@ -12,7 +13,6 @@
 #include "game/ov002_slot_effects.h"
 #include "game/ov002_slot_stats.h"
 
-extern Ov002Slot gOv002_SavedBattleSlots, gOv002_SavedTargetSlot;
 extern int Card_IsToken(int id);
 extern void Ov002_QueueAddSlotEffect(
         int player, int slot, unsigned short effectKey, int kindAndParameter, unsigned short value);
@@ -33,7 +33,7 @@ int Ov002_ResolveBattleDestruction(int player) {
 
     switch (attacker->destroy) {
     default:
-        attackerSlot = &gOv002_SavedBattleSlots;
+        attackerSlot = gOv002_SavedBattleSlots;
         break;
     case 0:
         attackerSlot = &DUEL.players[player & 1].slots[attacker->slot];
@@ -109,7 +109,7 @@ int Ov002_ResolveBattleDestruction(int player) {
                 attacker->packed)) {
             switch (attacker->id) {
             case 0x1836:
-                Ov002_AddPlayerEffect(player, (u16)attacker->id, 1, (u16)attacker->packed);
+                Ov002_QueueAddPlayerEffect(player, (u16)attacker->id, 1, (u16)attacker->packed);
                 break;
             }
         }
@@ -128,7 +128,7 @@ int Ov002_ResolveBattleDestruction(int player) {
                 break;
             case 0x1415:
                 if (Ov002_IsBattleCardEffectEnabled(target)) {
-                    Ov002_AddPlayerEffect(other, 0x1415, 1, (u16)(COPY(attackerSlot->card)));
+                    Ov002_QueueAddPlayerEffect(other, 0x1415, 1, (u16)(COPY(attackerSlot->card)));
                 }
                 break;
             case ZOMBYRA_THE_DARK:
@@ -173,7 +173,7 @@ int Ov002_ResolveBattleDestruction(int player) {
             switch (target->id) {
             case 0x1836:
                 if (!BATTLE.revealedId) {
-                    Ov002_AddPlayerEffect(other, (u16)target->id, 1, (u16)target->packed);
+                    Ov002_QueueAddPlayerEffect(other, (u16)target->id, 1, (u16)target->packed);
                 }
                 break;
             }
@@ -193,7 +193,7 @@ int Ov002_ResolveBattleDestruction(int player) {
                 break;
             case 0x1415:
                 if (Ov002_IsBattleCardEffectEnabled(attacker)) {
-                    Ov002_AddPlayerEffect(player, 0x1415, 1, (u16)(COPY(targetSlot->card)));
+                    Ov002_QueueAddPlayerEffect(player, 0x1415, 1, (u16)(COPY(targetSlot->card)));
                 }
                 break;
             case ZOMBYRA_THE_DARK:
@@ -246,7 +246,7 @@ int Ov002_ResolveBattleDestruction(int player) {
                 request.player = (u16)player;
                 Ov002_QueueDestroyCardInBattleBuffer(&request, 0);
             } else {
-                Ov002_DestroySlotByCardId(player, attacker->slot, 0, 0);
+                Ov002_DestroySlotBySourceId(player, attacker->slot, 0, 0);
             }
         } else if (attackerDestroyed) {
             SlotDepartureEvent event = {0};
@@ -411,7 +411,7 @@ int Ov002_ResolveBattleDestruction(int player) {
                 request.player = (u16)other;
                 Ov002_QueueDestroyCardInBattleBuffer(&request, 1);
             } else {
-                Ov002_DestroySlotByCardId(other, target->slot, 0, 0);
+                Ov002_DestroySlotBySourceId(other, target->slot, 0, 0);
             }
         } else if (targetDestroyed) {
             SlotDepartureEvent event = {0};
@@ -588,7 +588,7 @@ int Ov002_ResolveBattleDestruction(int player) {
                 for (j = FIRST_BACK_ROW; j < FIELD_SLOT; card++, j++) {
                     if (card->card.id &&
                             Ov002_SlotHasEffect(sourcePlayer, j, EFFECT_KEY_UNION_REPLACE)) {
-                        Ov002_DestroySlotByCardId(sourcePlayer, j, 0, card->card.id);
+                        Ov002_DestroySlotBySourceId(sourcePlayer, j, 0, card->card.id);
                     }
                 }
             }
@@ -611,25 +611,25 @@ int Ov002_ResolveBattleDestruction(int player) {
             }
             if (destroyAttacker) {
                 Ov002_QueueCardActivation(other, BATTLE.otherSlot, target->packed);
-                Ov002_DestroySlotByCardId(player, BATTLE.slot, 1, target->id);
+                Ov002_DestroySlotBySourceId(player, BATTLE.slot, 1, target->id);
             }
         }
         if (attackerPresent && Ov002_SlotHasEffect(player, BATTLE.slot, DESTRUCTION_PUNCH)) {
             Ov002_QueueShowCardEffect(oppositeSide, DESTRUCTION_PUNCH);
-            Ov002_DestroySlotByCardId(player, BATTLE.slot, 1, DESTRUCTION_PUNCH);
+            Ov002_DestroySlotBySourceId(player, BATTLE.slot, 1, DESTRUCTION_PUNCH);
         }
         if (attackerPresent && Ov002_SlotHasEffect(player, BATTLE.slot,
                 CONTINUOUS_DESTRUCTION_PUNCH)) {
             Ov002_QueueShowCardEffect(oppositeSide, CONTINUOUS_DESTRUCTION_PUNCH);
-            Ov002_DestroySlotByCardId(player, BATTLE.slot, 1, CONTINUOUS_DESTRUCTION_PUNCH);
+            Ov002_DestroySlotBySourceId(player, BATTLE.slot, 1, CONTINUOUS_DESTRUCTION_PUNCH);
         }
         if (attackerPresent && Ov002_SlotHasEffect(player, BATTLE.slot, CROSS_COUNTER)) {
             Ov002_QueueShowCardEffect(oppositeSide, CROSS_COUNTER);
-            Ov002_DestroySlotByCardId(player, BATTLE.slot, 1, CROSS_COUNTER);
+            Ov002_DestroySlotBySourceId(player, BATTLE.slot, 1, CROSS_COUNTER);
         }
         if (Ov002_SlotHasEffect(other, BATTLE.otherSlot, 0x1140) && targetPresent) {
             Ov002_QueueCardActivation(player, BATTLE.slot, attacker->packed);
-            Ov002_DestroySlotByCardId(other, BATTLE.otherSlot, 1, attacker->id);
+            Ov002_DestroySlotBySourceId(other, BATTLE.otherSlot, 1, attacker->id);
         }
         if (shuffleMask) {
             if (shuffleMask & (1 << player)) {

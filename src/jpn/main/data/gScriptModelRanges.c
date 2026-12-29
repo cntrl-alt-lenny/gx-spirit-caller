@@ -1,6 +1,3 @@
-typedef struct {
-    short a;
-    short b;
-} Pair78;
+#include "../../game/script_objects.h"
 
-Pair78 gScriptModelRanges[4];
+ScriptModelRanges gScriptModelRanges;

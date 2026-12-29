@@ -11,7 +11,7 @@ typedef struct {
 
 typedef struct {
     DuelistSpot entry;
-    void *unexplained[16];
+    const char *timeLabels[16];  /* noon, after school, evening, night */
 } DuelistSpots;
 extern DuelistSpots gDuelistSpots;
 

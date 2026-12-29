@@ -7,7 +7,7 @@ SocketSettings gSoclSocketConfig = {
     0,                 /* recvBufferSize */
     0,                 /* consumeLimit */
     0x466,             /* sendBufferSize */
-    0,                 /* unk08 */
+    0,                 /* extraRecvBufferSize */
     0,                 /* writeBufferSize */
     0x861,             /* ringSize */
     0,                 /* datagramBytesLimit */

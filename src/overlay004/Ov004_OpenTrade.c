@@ -1,9 +1,6 @@
+#include "game/ov004_strings.h"
 #include "game/ov004_core.h"
 
-extern char gOv004_PathBgUeMusen_2[];
-extern char gOv004_PathAnimeMusen1_2[], gOv004_PathAnimeMusen2_2[];
-extern char gOv004_PathTradeObj[], gOv004_PathBgTrade[], gOv004_PathBgSita1a_2[];
-extern char gOv004_PathCursor_2[];
 #define NO_CARD_SLOT 20
 
 static inline void LoadCards(ConnectScene *scene) {
@@ -120,22 +117,22 @@ void Ov004_OpenTrade(void) {
     REG_DB_BG1CNT = (REG_DB_BG1CNT & BGCNT_KEEP) | BG_TILES(2) | BG_MAP(2);
     MIi_CpuClearFast(0, G2S_GetBG1ScrPtr(), MAP_SIZE);
     Text_InitArea(&gTextState, 18, 3);
-    MIi_CpuClearFast(0, (char *)Vram_GetBankBaseE() + 1 * TILE_SIZE, 18 * 3 * TILE_SIZE);
-    Text_SetLanguage(gSharedState_NameLanguages[Wireless_IsParent()]);
+    MIi_CpuClearFast(0, (char *)Vram_GetSubBg1TileBase() + 1 * TILE_SIZE, 18 * 3 * TILE_SIZE);
+    Text_SetWidthModeForLanguage(gSharedState_NameLanguages[Wireless_IsParent()]);
     text = gSharedState_PlayerNames[Wireless_IsParent()];
-    tiles = Vram_GetBankBaseE();
+    tiles = Vram_GetSubBg1TileBase();
     Text_DrawWithOutline(&gTextState, text, tiles + 1 * TILE_SIZE,
                   (128 - Text_GetWidth(text, 12)) / 2 + 1, 1, 12);
     Text_WriteMap(&gTextState, (u16 *)G2S_GetBG1ScrPtr() + MAP_AT(15, 1), 1, 0);
     Text_InitArea(&gTextState, 18, 3);
-    MIi_CpuClearFast(0, (char *)Vram_GetBankBaseE() + 55 * TILE_SIZE, 18 * 3 * TILE_SIZE);
-    Text_SetLanguage(gSave.nameLanguage);
+    MIi_CpuClearFast(0, (char *)Vram_GetSubBg1TileBase() + 55 * TILE_SIZE, 18 * 3 * TILE_SIZE);
+    Text_SetWidthModeForLanguage(gSave.nameLanguage);
     text = (char *)(int)gSave.name;     /* without the casts the code differs */
-    tiles = Vram_GetBankBaseE();
+    tiles = Vram_GetSubBg1TileBase();
     Text_DrawWithOutline(&gTextState, text, tiles + 55 * TILE_SIZE,
                   (128 - Text_GetWidth(text, 12)) / 2 + 3, 5, 12);
     Text_WriteMap(&gTextState, (u16 *)G2S_GetBG1ScrPtr() + MAP_AT(1, 20), 55, 0);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     Ov004_ShowTradeText(TRADE_HELP_TEXT(scene->cursorRow));
     SetPlanes(&REG_DB_DISPCNT, PLANE_BG1 | PLANE_BG2 | PLANE_BG3, 1);
 

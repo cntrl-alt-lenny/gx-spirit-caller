@@ -1,10 +1,6 @@
+#include "game/profile_text.h"
+#include "game/buddy_text.h"
 #include "game/buddy_service.h"
-
-extern char gGpiAuthAddCommand[];    /* \authadd\ */
-extern char gGpiSessionKeyTag[];    /* \sesskey\ */
-extern char gGpiFromProfileIdKey[];    /* \fromprofileid\ */
-extern char gGpiBuddySignatureKey[];    /* \sig\ */
-extern char gGpiBuddyFinalKey[];    /* \final\ */
 
 /* Accepts the buddy request of this profile. */
 int Gpi_AppendBuddyAuthorisation(GpConnection **connection, GpProfile *profile) {

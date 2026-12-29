@@ -1,3 +1,5 @@
+/* The title requires every built-in recipe except numbers 23 and 24. */
+
 #include "../game/deck.h"
 #include "../game/player_rewards.h"
 

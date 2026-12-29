@@ -29,7 +29,7 @@ int Ov002_ResolveInfernoTempest(Ov002Effect *effect, Ov002Effect *context) {
             do {
                 id = DUEL.players[player & 1].deck[i].id;
                 if (Card_IsMonster(id) != 0) {
-                    Ov002_QueueRemoveFromPlayByDeckId(
+                    Ov002_QueueRemoveFromPlayByNameInDecks(
                             player, id, 0, isOtherPlayer(player, effect));
                     return 0x7f;
                 }

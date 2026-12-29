@@ -1,11 +1,10 @@
+#include "game/gx_dma.h"
 #include "game/vram_banks.h"
 #include <nitro/g2.h>
 #include <nitro/mi.h>
 
 typedef unsigned char u8;
 typedef unsigned int u32;
-
-extern int gGxDmaChannel;
 
 void Vram_LoadSubBg2Map(const void *src, int offset, u32 size) {
     u8 *p = (u8 *)G2S_GetBG2ScrPtr();

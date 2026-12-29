@@ -4,13 +4,13 @@
 #include "game/ov002_queue.h"
 #include "game/ov002_request.h"
 
-/* Only when unk5 is set, the next link can redirect the damage, cancel it or force a discard. */
+/* The next link can redirect the damage, cancel it or force a discard. */
 int Ov002_DealEffectDamage(Ov002Effect *effect, int side, int amount) {
-    if (effect->unk5) {
+    if (effect->modifiedByReply) {
         switch (effect[1].id) {
         case SPELL_OF_PAIN:
             if (side == effect[1].player) {
-                effect->unk5 = 0;
+                effect->modifiedByReply = 0;
                 return Ov002_DealEffectDamage(effect, 1 - side, amount);
             }
             break;

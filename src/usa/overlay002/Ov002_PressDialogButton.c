@@ -1,9 +1,8 @@
+#include "../game/ov002_view.h"
 #include "../game/ov002_turn_view.h"
 #include "../game/ov002_dialog.h"
 #include "../game/scene2d.h"
 
-extern struct { char pad[0xd4]; int inputDelay; } gOv002_DuelScene;
-extern Ov002Dialog gOv002_Dialog;
 struct SoundEntry;
 
 void Ov002_PressDialogButton(Ov002DialogButton *button) {

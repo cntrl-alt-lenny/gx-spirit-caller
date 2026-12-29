@@ -20,8 +20,8 @@ unsigned short *G2_GetBG1ScrPtr(void);
 unsigned short *G2_GetBG2ScrPtr(void);
 unsigned short *G2_GetBG3ScrPtr(void);
 /* The sub engine's Char of BG0 and of BG1: */
-void *Vram_GetBankBaseCD(void);
-void *Vram_GetBankBaseE(void);
+void *Vram_GetSubBg0TileBase(void);
+void *Vram_GetSubBg1TileBase(void);
 void *G2S_GetBG2CharPtr(void);
 void *G2S_GetBG3CharPtr(void);
 unsigned short *G2S_GetBG0ScrPtr(void);

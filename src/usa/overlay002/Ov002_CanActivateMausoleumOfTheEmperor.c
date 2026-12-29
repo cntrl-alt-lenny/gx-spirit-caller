@@ -1,18 +1,11 @@
+#include "../game/ov002_effect.h"
 #include "game/ov002_areas.h"
 #include "../game/ov002_duel.h"
 #include "../game/ov002_summon_rules.h"
 
-struct Hdr {
-    u16 pad;
-    u16 b0 : 1;
-    u16 mid : 13;
-    u16 b14 : 1;
-    u16 b15 : 1;
-};
-
-s32 Ov002_CanActivateMausoleumOfTheEmperor(struct Hdr *arg)
+s32 Ov002_CanActivateMausoleumOfTheEmperor(Ov002Effect *arg)
 {
-    s32 player = arg->b0 ^ arg->b14;
+    s32 player = arg->player ^ arg->swapPlayer;
     s32 side = player & 1;
     u32 j;
     s32 i;

@@ -1,7 +1,6 @@
 /* Pack picture quad. */
+#include "../../game/picture_scripts.h"
 #include "../../game/script_assets.h"
-
-extern char gPackInfoMeshTexturePath[];
 
 struct PackPictureMesh gPackInfoMesh = {
     {

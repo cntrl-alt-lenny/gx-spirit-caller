@@ -1,11 +1,10 @@
+#include "game/ov002_player_fields.h"
 #include "game/ov002_areas.h"
 #include "game/ov002_duel.h"
 #include "game/ov002_effect.h"
 
 typedef unsigned short u16;
 typedef unsigned int   u32;
-
-extern char gOv002_Duel_PlayerFlags[];
 
 int Ov002_CanActivateMisfortune(Ov002Effect *self)
 {

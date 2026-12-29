@@ -1,3 +1,6 @@
+#include "../game/profile_buffer_text.h"
+#include "../game/profile_text.h"
+#include "game/profile_buffer.h"
 #include "../game/gs_sockets.h"
 
 extern void *GsMem_ResizeBlock(void *p, int size);
@@ -5,18 +8,16 @@ extern int Gs_ReceiveBuffer(int socket, void *buffer, int size, int flags);
 extern void Gpi_SetErrorString(void *context, char *message);
 extern void Gpi_IgnoreDebugMessage(int a, ...);
 extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
-extern char gGpiBufferFileName[], gGpiSocketValidAssertText[], gGpiInputBufferAssertText[], gGpiBytesReadAssertText[], gGpiConnClosedAssertText[], gGpiBufferOutOfMemoryText[], gGpiSocketReadErrorText[], gGpiReceiveClosedLogFormat[], gGpiReceiveTotalLogFormat[];
-struct Buffer { char *data; int size; int used; };
-int Gpi_FillInputBuffer(int *ctx, int sock, struct Buffer *buf, int *out, int *done, char *name) {
+int Gpi_FillInputBuffer(int *ctx, int sock, GpBuffer *buf, int *out, int *done, char *name) {
     char *data;
     int used, size, count, total, ended;
     if (sock == -1) Assert_Fail(gGpiSocketValidAssertText, gGpiBufferFileName, 0, 0x150);
     if (!buf) Assert_Fail(gGpiInputBufferAssertText, gGpiBufferFileName, 0, 0x151);
     if (!out) Assert_Fail(gGpiBytesReadAssertText, gGpiBufferFileName, 0, 0x152);
     if (!done) Assert_Fail(gGpiConnClosedAssertText, gGpiBufferFileName, 0, 0x153);
-    data = buf->data;
-    used = buf->used;
-    size = buf->size;
+    data = buf->buffer;
+    used = buf->len;
+    size = buf->capacity;
     total = 0;
     ended = 0;
     do {
@@ -45,9 +46,9 @@ int Gpi_FillInputBuffer(int *ctx, int sock, struct Buffer *buf, int *out, int *d
         data[used] = 0;
     } while (count != -1 && !ended && total < 0x20000);
     if (total != 0) Gpi_IgnoreDebugMessage((int)ctx, (int)gGpiReceiveTotalLogFormat, name, total);
-    buf->data = data;
-    buf->used = used;
-    buf->size = size;
+    buf->buffer = data;
+    buf->len = used;
+    buf->capacity = size;
     *out = total;
     *done = ended;
     return 0;

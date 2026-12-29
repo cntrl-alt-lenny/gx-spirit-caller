@@ -1,3 +1,6 @@
+#include "game/ov004_setup_geometry.h"
+#include "game/ov004_setup_state.h"
+#include "game/ov004_strings.h"
 #include "game/ov004_cursor_moves.h"
 #include "ov004_wifi.h"
 #include "ov004_setup_tables.h"
@@ -5,14 +8,6 @@
 #define MENU_ENTRIES 4
 #define CURSOR_RECT gOv004_SlotMenuCursorRects[Ov004_HasOption(OPTION_JAPANESE)][gOv004_SlotMenuItem]
 
-extern s8 gOv004_SlotMenuLastItem;
-extern s8 gOv004_SlotMenuItem;
-extern u8 gOv004_SlotMenuChosen;
-extern void *gOv004_SlotMenuLitPalettes;
-extern const UiRect gOv004_SlotMenuButtons[2][MENU_ENTRIES];
-extern char gOv004_PathJbBgStep2Ncg2[];
-extern char gOv004_PathYbBgStep2Ncl2[];
-extern char gOv004_PathJb3WayNsc[];
 extern void Ov004_LoadSlotMenu(void);
 extern void Ov004_FadeInSlotMenu(void);
 
@@ -82,10 +77,10 @@ void Ov004_FadeInSlotMenu(void) {
 }
 
 void Ov004_WaitForSlotMenuFade(void) {
-    if (Ov004_IsFading(UI_TOP)) {
+    if (Ov004_IsFadeOrDelayRunning(UI_TOP)) {
         return;
     }
-    if (Ov004_IsFading(UI_BOTTOM)) {
+    if (Ov004_IsFadeOrDelayRunning(UI_BOTTOM)) {
         return;
     }
     Ov004_EnterButtonBar(UI_BAR_BACK_OK);
@@ -172,7 +167,7 @@ void Ov004_CloseSlotMenu(void) {
 }
 
 void Ov004_FadeOutSlotMenu(void) {
-    if (Ov004_IsFading(UI_TOP)) {
+    if (Ov004_IsFadeOrDelayRunning(UI_TOP)) {
         return;
     }
     if (gOv004_SlotMenuChosen != 0) {
@@ -185,10 +180,10 @@ void Ov004_FadeOutSlotMenu(void) {
 
 /* Leaves the connection's menu for the chosen screen once it has faded out. */
 void Ov004_LeaveSlotMenu(void) {
-    if (Ov004_IsFading(UI_TOP)) {
+    if (Ov004_IsFadeOrDelayRunning(UI_TOP)) {
         return;
     }
-    if (Ov004_IsFading(UI_BOTTOM)) {
+    if (Ov004_IsFadeOrDelayRunning(UI_BOTTOM)) {
         return;
     }
     if (!Ov004_IsButtonBarNotClosing()) {

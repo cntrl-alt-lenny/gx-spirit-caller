@@ -1,6 +1,5 @@
+#include "game/gs_service_data.h"
 #include "game/server_browser.h"
-
-extern char gGsServerListZeroAssertText[];
 
 /* 1: the values of the list's keys are all there. */
 int GsServerList_CheckIndexedFields(GsServerList *list, unsigned char *data, int len) {

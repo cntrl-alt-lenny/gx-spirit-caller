@@ -1,3 +1,4 @@
+#include "../game/ov005_destructors.h"
 #include "../game/ov005_widgets.h"
 #include "../game/ov005_core.h"
 #include "../game/destructor.h"
@@ -8,8 +9,6 @@
  * more about it. The pragmas put the function into the section .init. */
 
 #include <runtime/sinit.h>
-
-extern DestructorNode gOv005_ScrollBarDestructor;
 
 #pragma define_section INIT ".init" abs32 RX
 #pragma section INIT begin

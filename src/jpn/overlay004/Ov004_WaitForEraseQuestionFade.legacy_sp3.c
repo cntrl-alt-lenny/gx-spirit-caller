@@ -1,10 +1,10 @@
 #include "ov004_wifi.h"
 
 void Ov004_WaitForEraseQuestionFade(void) {
-    if (Ov004_IsFading(UI_TOP)) {
+    if (Ov004_IsFadeOrDelayRunning(UI_TOP)) {
         return;
     }
-    if (Ov004_IsFading(UI_BOTTOM)) {
+    if (Ov004_IsFadeOrDelayRunning(UI_BOTTOM)) {
         return;
     }
     Ov004_EnterButtonBar(UI_BAR_NO_YES);

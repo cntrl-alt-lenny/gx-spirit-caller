@@ -1,6 +1,6 @@
 /* DwcAp_StartWireless: if WCM_GetPhase()'s state isn't 1, bail returning 1.
  * Otherwise build a 4-word record from the shared scratch object's
- * d0a byte, reset the display (DwcAp_BuildScanList, my own DwcAp_BuildScanList.c),
+ * d0a byte, build the initial network scan list (DwcAp_BuildScanList),
  * and submit it via WCM_StartupAsync with DwcAp_HandleWcmNotify as callback;
  * result 1 or >=4 triggers DwcAp_RecordError(1) and returns 0x11, else 2. */
 #include "game/dwc_ap.h"

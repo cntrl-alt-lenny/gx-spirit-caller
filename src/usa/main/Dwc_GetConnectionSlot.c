@@ -1,4 +1,4 @@
-extern struct Gt2Connection *gDwcConnectionSlots[32]; /* the connections, by slot */
+#include "../game/dwc_slots.h"
 
 /* Where the connection of a slot is kept. */
 struct Gt2Connection **Dwc_GetConnectionSlot(int slot) {

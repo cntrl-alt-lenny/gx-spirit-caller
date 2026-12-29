@@ -209,7 +209,7 @@ src/overlay004/Ov004_DrawAnimation.c:
     complete
     .text start:0x021ca128 end:0x021ca198
 
-src/overlay004/Ov004_DrawUpperScreen.c:
+src/overlay004/Ov004_DrawSignalAndLinkAnimations.c:
     complete
     .text start:0x021ca198 end:0x021cb518
     .bss start:0x0220b500 end:0x0221159c
@@ -431,7 +431,7 @@ src/overlay004/Ov004_ReadNextPage.c:
     .text start:0x021d02f4 end:0x021d03ec
 
 
-src/overlay004/Ov004_DrawCardPicture.c:
+src/overlay004/Ov004_DrawCardTextAndPicture.c:
     complete
     .text start:0x021d03ec end:0x021d0530
 
@@ -570,7 +570,7 @@ src/overlay004/Ov004_OnLogin.c:
     complete
     .text start:0x021d3dc8 end:0x021d3ddc
 
-src/overlay004/Ov004_Return123.c:
+src/overlay004/Ov004_GetWifiCallbackValue.c:
     complete
     .text start:0x021d3ddc end:0x021d3de4
 
@@ -652,7 +652,7 @@ src/overlay004/Ov004_WaitThenLeave.c:
     complete
     .text start:0x021d4870 end:0x021d48bc
 
-src/overlay004/Ov004_WaitEightFramesThenLeave.c:
+src/overlay004/Ov004_WaitForLeaveDelay.c:
     complete
     .text start:0x021d48bc end:0x021d4914
 
@@ -732,7 +732,7 @@ src/overlay004/Ov004_ExchangeForNextDuel.c:
     complete
     .text start:0x021d552c end:0x021d55d8
 
-src/overlay004/Ov004_LeaveForDuel.c:
+src/overlay004/Ov004_LeaveForDuelOrDeck.c:
     complete
     .text start:0x021d55d8 end:0x021d5638
 
@@ -908,7 +908,7 @@ src/overlay004/Ov004_UpdateDialog.c:
     complete
     .text start:0x021d8d58 end:0x021d9134
 
-src/overlay004/Ov004_DrawDialog.c:
+src/overlay004/Ov004_DrawDialogButtons.c:
     complete
     .text start:0x021d9134 end:0x021d9418
 
@@ -1045,7 +1045,7 @@ src/overlay004/Ov004_RunWifiSettingsScene.c:
     complete
     .text start:0x021dba08 end:0x021dbc78
 
-src/overlay004/Ov004_AossFdSet.thumb.c:
+src/overlay004/Ov004_SetAossReadPoll.thumb.c:
     complete
     .text start:0x021dbc78 end:0x021dbc80
 
@@ -1056,7 +1056,7 @@ src/overlay004/Ov004_AossFdSet.thumb.c:
 
 
 
-src/overlay004/Ov004_AossFdZero.thumb.c:
+src/overlay004/Ov004_ClearAossPoll.thumb.c:
     complete
     .text start:0x021dbc80 end:0x021dbc8a
 
@@ -1101,7 +1101,7 @@ src/overlay004/Ov004_AossOpenSocket.thumb.c:
     complete
     .text start:0x021dbdd0 end:0x021dbdd8
 
-src/overlay004/Ov004_AossSetSocketOption.thumb.c:
+src/overlay004/Ov004_IgnoreAossSocketOption.thumb.c:
     complete
     .text start:0x021dbdd8 end:0x021dbdda
 
@@ -1117,7 +1117,7 @@ src/overlay004/Ov004_AossSetSocketOption.thumb.c:
 src/overlay004/Ov004_AossSendTo.thumb.c:
     complete
     .text start:0x021dbddc end:0x021dbdf4
-src/overlay004/Ov004_AossSelect.thumb.c:
+src/overlay004/Ov004_PollAossReadSocket.thumb.c:
     complete
     .text start:0x021dbdf4 end:0x021dbe40
 
@@ -1156,7 +1156,7 @@ src/overlay004/Ov004_SwapAossHalves.thumb.c:
     .text start:0x021dbf6c end:0x021dbfa6
 
 
-src/overlay004/Ov004_AddAossPad.thumb.c:
+src/overlay004/Ov004_XorAossPad.thumb.c:
     complete
     .text start:0x021dbfa8 end:0x021dbfd2
 src/overlay004/Ov004_MakeAossPad.thumb.c:
@@ -1425,7 +1425,7 @@ src/overlay004/Ov004_CopyAossScan.thumb.c:
     complete
     .text start:0x021dec98 end:0x021dece2
 
-src/overlay004/Ov004_FinishAossWcmStep.thumb.c:
+src/overlay004/Ov004_StartAossWcmTransition.thumb.c:
     complete
     .text start:0x021dece4 end:0x021ded68
 
@@ -1689,7 +1689,7 @@ src/overlay004/Ov004_CopyWarpScan.thumb.c:
     complete
     .text start:0x021e2a44 end:0x021e2a8e
 
-src/overlay004/Ov004_FinishWarpWcmStep.thumb.c:
+src/overlay004/Ov004_StartWarpWcmTransition.thumb.c:
     complete
     .text start:0x021e2a90 end:0x021e2b14
 
@@ -2053,7 +2053,7 @@ src/overlay004/Ov004_EnableNumberPadDelete.legacy_sp3.c:
     complete
     .text start:0x021e729c end:0x021e72b0
 
-src/overlay004/Ov004_GetTypedDigit.legacy_sp3.c:
+src/overlay004/Ov004_GetNumberPadResult.legacy_sp3.c:
     complete
     .text start:0x021e72b0 end:0x021e72c4
 
@@ -2499,7 +2499,7 @@ src/overlay004/Ov004_FadeInMoveDone.legacy_sp3.c:
     complete
     .text start:0x021ea8c8 end:0x021ea904
 
-src/overlay004/Ov004_LoadMoveDone.legacy_sp3.c:
+src/overlay004/Ov004_SetMoveDoneLayerPriorities.legacy_sp3.c:
     complete
     .text start:0x021ea904 end:0x021ea980
 
@@ -2547,7 +2547,7 @@ src/overlay004/Ov004_FadeInMoveAbout.legacy_sp3.c:
     complete
     .text start:0x021eab78 end:0x021eabb4
 
-src/overlay004/Ov004_LoadMoveAbout.legacy_sp3.c:
+src/overlay004/Ov004_SetMoveAboutLayerPriorities.legacy_sp3.c:
     complete
     .text start:0x021eabb4 end:0x021eac30
 
@@ -3140,7 +3140,7 @@ src/overlay004/Ov004_UpdateAddressEntry.legacy_sp3.c:
     complete
     .text start:0x021ef2ec end:0x021ef2f0
 
-src/overlay004/Ov004_IsAddressGroupAtLeast.legacy_sp3.c:
+src/overlay004/Ov004_IsAddressGroupFullOrAtLeast.legacy_sp3.c:
     complete
     .text start:0x021ef2f0 end:0x021ef38c
 
@@ -4225,7 +4225,7 @@ src/overlay004/Ov004_ParseAddress.legacy_sp3.c:
     complete
     .text start:0x021f7fa4 end:0x021f8034
 
-src/overlay004/Ov004_WriteSettingsPage.legacy_sp3.c:
+src/overlay004/Ov004_WriteSettingsPageAndSlotFlags.legacy_sp3.c:
     complete
     .text start:0x021f8034 end:0x021f81a4
 
@@ -4437,7 +4437,7 @@ src/overlay004/Ov004_ReportUsbConnectors.legacy_sp3.c:
     complete
     .text start:0x021f9874 end:0x021f99c0
 
-src/overlay004/Ov004_FindNewUsbConnector.legacy_sp3.c:
+src/overlay004/Ov004_DetectUsbRegistration.legacy_sp3.c:
     complete
     .text start:0x021f99c0 end:0x021f9af8
 
@@ -4578,7 +4578,7 @@ src/overlay004/Ov004_GetWhSharedData.legacy_sp3.c:
     complete
     .text start:0x021fbb7c end:0x021fbba8
 
-src/overlay004/Ov004_SetWhAcceptChild.legacy_sp3.c:
+src/overlay004/Ov004_SetWhChildAdmissionCallback.legacy_sp3.c:
     complete
     .text start:0x021fbba8 end:0x021fbbbc
 
@@ -4606,7 +4606,7 @@ src/overlay004/Ov004_PickWhChannel.legacy_sp3.c:
     complete
     .text start:0x021fbeac end:0x021fbfa4
 
-src/overlay004/Ov004_GetWhQuietChannel.legacy_sp3.c:
+src/overlay004/Ov004_ChooseWhQuietChannel.legacy_sp3.c:
     complete
     .text start:0x021fbfa4 end:0x021fc02c
 
@@ -4746,7 +4746,7 @@ src/overlay004/Ov004_HandleMovePackets.legacy_sp3.c:
     complete
     .text start:0x021fcd0c end:0x021fcdfc
 
-src/overlay004/Ov004_SendMovePacket.legacy_sp3.c:
+src/overlay004/Ov004_ExchangeMovePackets.legacy_sp3.c:
     complete
     .text start:0x021fcdfc end:0x021fcf58
 
@@ -4762,7 +4762,7 @@ src/overlay004/Ov004_EndMoveWireless.legacy_sp3.c:
     complete
     .text start:0x021fcfe0 end:0x021fd01c
 
-src/overlay004/Ov004_SetMoveSent.legacy_sp3.c:
+src/overlay004/Ov004_SetMoveDone.legacy_sp3.c:
     complete
     .text start:0x021fd01c end:0x021fd034
 
@@ -4790,7 +4790,7 @@ src/overlay004/Ov004_GetMoveChildInfo.legacy_sp3.c:
     complete
     .text start:0x021fd524 end:0x021fd534
 
-src/overlay004/Ov004_GetMoveState.legacy_sp3.c:
+src/overlay004/Ov004_PollMoveStateChange.legacy_sp3.c:
     complete
     .text start:0x021fd534 end:0x021fd57c
 
@@ -4954,7 +4954,7 @@ src/overlay004/Ov004_StartFade.legacy_sp3.c:
     complete
     .text start:0x021fec44 end:0x021fed24
 
-src/overlay004/Ov004_IsFading.legacy_sp3.c:
+src/overlay004/Ov004_IsFadeOrDelayRunning.legacy_sp3.c:
     complete
     .text start:0x021fed24 end:0x021fed48
 
@@ -5143,7 +5143,7 @@ src/overlay004/Ov004_HandleVBlank.legacy_sp3.c:
     complete
     .text start:0x0220010c end:0x0220013c
 
-src/overlay004/Ov004_RestoreInterrupts.legacy_sp3.c:
+src/overlay004/Ov004_RestoreIrqMaskAndVBlankHandler.legacy_sp3.c:
     complete
     .text start:0x0220013c end:0x02200184
 
@@ -5279,15 +5279,15 @@ src/overlay004/data/gOv004_SpriteFileEndings.c:
     complete
     .rodata start:0x02200dbc end:0x02200de8
 
-src/overlay004/data/gOv004_NewCardScale.c:
+src/overlay004/data/gOv004_NewCardBasePosition.c:
     complete
     .rodata start:0x02200de8 end:0x02200df4
 
-src/overlay004/data/gOv004_OldGameCardScale.c:
+src/overlay004/data/gOv004_OldGameCardBasePosition.c:
     complete
     .rodata start:0x02200df4 end:0x02200e00
 
-src/overlay004/data/gOv004_OldGameCardPosition.c:
+src/overlay004/data/gOv004_OldGameCardBaseScale.c:
     complete
     .rodata start:0x02200e00 end:0x02200ea4
 
@@ -5863,7 +5863,7 @@ src/overlay004/data/gOv004_WarpKinds.c:
     complete
     .data start:0x0220a358 end:0x0220a360
 
-src/overlay004/data/data_ov004_0220a360.c:
+src/overlay004/data/gOv004_WarpSocketText.c:
     complete
     .data start:0x0220a360 end:0x0220a36c
 

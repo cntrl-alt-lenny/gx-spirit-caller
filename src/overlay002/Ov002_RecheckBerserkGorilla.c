@@ -17,7 +17,7 @@ int Ov002_RecheckBerserkGorilla(void) {
         for (slot = 0; slot <= LAST_MONSTER_SLOT; slot++, cursor += sizeof(Ov002Slot)) {
             if (Ov002_IsCardActiveAt(player, slot, BERSERK_GORILLA) != 0 &&
                     CURSOR_SLOT(cursor).battlePosition != 0) {
-                Ov002_DestroySlotByCardId(player, slot, 0, 0);
+                Ov002_DestroySlotBySourceId(player, slot, 0, 0);
                 return 1;
             }
         }

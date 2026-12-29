@@ -1,3 +1,5 @@
+#include "game/dwc_auth_text.h"
+#include "game/runtime_data.h"
 #include "game/buddy_service.h"
 #include "game/dwc_http.h"
 #include "game/auth_months.h"
@@ -8,10 +10,6 @@
 #include <runtime/string.h>
 #include <runtime/string_compare.h>
 
-extern char gDwcAuthSampleHttpDate[];
-extern int gErrno;
-extern long long gDwcAuthServerTimeOffset;
-extern int gDwcAuthHasServerTimeOffset;
 int DwcAuth_SetServerTimeOffset(const char *s) {
     int date[4];
     int time[3];

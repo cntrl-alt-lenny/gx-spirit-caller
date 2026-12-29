@@ -13,4 +13,13 @@ extern void PXI_SetFifoRecvCallback(int slot, void (*value)(int, unsigned int, i
 extern void PXIi_HandlerRecvFifoNotEmpty(void);
 extern void PxiFifoCallback(int slot, unsigned int data, int error);
 
+typedef union {
+    unsigned int raw;
+    struct {
+        unsigned int tag : 5;
+        unsigned int error : 1;
+        unsigned int data : 26;
+    } bits;
+} PxiWord;
+
 #endif

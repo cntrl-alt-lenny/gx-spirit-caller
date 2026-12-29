@@ -1,3 +1,4 @@
+#include "game/ov002_strings.h"
 #include "game/background_load.h"
 #include "game/ov002_markers.h"
 #include "game/ov002_status.h"
@@ -5,7 +6,6 @@
 
 enum { SUB_SPRITES = 9 };           /* LAYER_DB_OBJ of scene2d.h */
 
-extern char gOv002_ChainLinkGraphicsPath[];
 struct SoundEntry;
 
 /* Takes the last link off the display, with its picture and sound. Any other link is ignored. */

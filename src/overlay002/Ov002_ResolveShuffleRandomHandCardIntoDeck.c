@@ -11,7 +11,7 @@ int Ov002_ResolveShuffleRandomHandCardIntoDeck(Ov002Effect *effect) {
         if (DUEL.players[other & 1].handCount == 0) {
             return 0;
         }
-        Ov002_RequestRandomHandChoice(other, 0);
+        Ov002_RequestRandomHandIndexOrRemoval(other, 0);
         return 0x7f;
     }
     case 0x7f: {

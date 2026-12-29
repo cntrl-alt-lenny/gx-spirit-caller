@@ -3,6 +3,8 @@
  * Ov018_RunTitle does most of the work. It goes through the phases below, and in each it moves
  * layers and sprites by phaseTimer, which counts down in frames with 12 fraction bits. The main
  * engine has the upper screen. */
+#include "game/display_control.h"
+#include "game/ov018_strings.h"
 #include "game/save_io.h"
 #include "game/sound_playback.h"
 #include "game/sound_state.h"
@@ -20,35 +22,6 @@
  * Sound_GetCurrentMusic  the music that is playing, or -1
  */
 
-extern char gOv018_PathStartObj01Ncgr[];
-extern char gOv018_PathStartObj01Nclr[];
-extern char gOv018_SpriteFile7[];
-extern char gOv018_PathMenuNcer[];
-extern char gOv018_PathWhirlNcgrJ[];
-extern char gOv018_PathWhirlNclrJ[];
-extern char gOv018_PathWhirlNanrJ[];
-extern char gOv018_SpriteNcerFilesEntry4[];
-extern char gOv018_PathWhirlNcgrE[];
-extern char gOv018_PathWhirlNclrE[];
-extern char gOv018_SpriteFile11[];
-extern char gOv018_PathUzuENcer[];
-extern char gOv018_PathStartObjGNcgr[];
-extern char gOv018_PathStartObjGNclr[];
-extern char gOv018_PathStartObjGNanr[];
-extern char gOv018_PathStartObjGNcer[];
-extern char gOv018_PathStartObjFNcgr[];
-extern char gOv018_PathStartObjFNclr[];
-extern char gOv018_PathStartObjFNanr[];
-extern char gOv018_PathStartObjFNcer[];
-extern char gOv018_PathStartObjINcgr[];
-extern char gOv018_PathStartObjINclr[];
-extern char gOv018_PathStartObjINanr[];
-extern char gOv018_PathStartObjINcer[];
-extern char gOv018_PathStartObjSNcgr[];
-extern char gOv018_PathStartObjSNclr[];
-extern char gOv018_PathStartObjSNanr[];
-extern char gOv018_PathStartObjSNcer[];
-
 /* The menu and whirl for each language. The last two words align the end of .data. */
 struct {
     SpritePaths files[LANGUAGES][SPRITE_SETS];
@@ -56,39 +29,39 @@ struct {
 } gOv018_SpriteFiles = { {
     {
         { gOv018_PathStartObj01Ncgr, gOv018_PathStartObj01Nclr,
-          gOv018_SpriteFile7, gOv018_PathMenuNcer },
+          gOv018_PathStartObj01Nanr, gOv018_PathMenuNcer },
         { gOv018_PathWhirlNcgrJ, gOv018_PathWhirlNclrJ,
-          gOv018_PathWhirlNanrJ, gOv018_SpriteNcerFilesEntry4 },
+          gOv018_PathWhirlNanrJ, gOv018_PathUzuJNcer },
     },
     {
         { gOv018_PathStartObj01Ncgr, gOv018_PathStartObj01Nclr,
-          gOv018_SpriteFile7, gOv018_PathMenuNcer },
+          gOv018_PathStartObj01Nanr, gOv018_PathMenuNcer },
         { gOv018_PathWhirlNcgrE, gOv018_PathWhirlNclrE,
-          gOv018_SpriteFile11, gOv018_PathUzuENcer },
+          gOv018_PathUzuENanr, gOv018_PathUzuENcer },
     },
     {
         { gOv018_PathStartObjGNcgr, gOv018_PathStartObjGNclr,
           gOv018_PathStartObjGNanr, gOv018_PathStartObjGNcer },
         { gOv018_PathWhirlNcgrE, gOv018_PathWhirlNclrE,
-          gOv018_SpriteFile11, gOv018_PathUzuENcer },
+          gOv018_PathUzuENanr, gOv018_PathUzuENcer },
     },
     {
         { gOv018_PathStartObjFNcgr, gOv018_PathStartObjFNclr,
           gOv018_PathStartObjFNanr, gOv018_PathStartObjFNcer },
         { gOv018_PathWhirlNcgrE, gOv018_PathWhirlNclrE,
-          gOv018_SpriteFile11, gOv018_PathUzuENcer },
+          gOv018_PathUzuENanr, gOv018_PathUzuENcer },
     },
     {
         { gOv018_PathStartObjINcgr, gOv018_PathStartObjINclr,
           gOv018_PathStartObjINanr, gOv018_PathStartObjINcer },
         { gOv018_PathWhirlNcgrE, gOv018_PathWhirlNclrE,
-          gOv018_SpriteFile11, gOv018_PathUzuENcer },
+          gOv018_PathUzuENanr, gOv018_PathUzuENcer },
     },
     {
         { gOv018_PathStartObjSNcgr, gOv018_PathStartObjSNclr,
           gOv018_PathStartObjSNanr, gOv018_PathStartObjSNcer },
         { gOv018_PathWhirlNcgrE, gOv018_PathWhirlNclrE,
-          gOv018_SpriteFile11, gOv018_PathUzuENcer },
+          gOv018_PathUzuENanr, gOv018_PathUzuENcer },
     },
 } };
 
@@ -181,12 +154,6 @@ Allocator gOv018_Allocator = {0};
 int gOv018_PaletteProxy[5] = {0};
 int gOv018_ImageProxy[9] = {0};
 Title gOv018_Title = {0};
-
-typedef struct {
-    u32 : 8;
-    u32 planes : 5;
-    u32 : 19;
-} DisplayControl;
 
 typedef struct {
     short left, top, right, bottom;
@@ -1022,7 +989,7 @@ int Ov018_RunTitle(void) {
             Fill32(0, (void *)n, 0x8000);
             REG_BG0CNT = (REG_BG0CNT & BGCNT_KEEP) | BG_MAP(28);
             Text_InitArea(&gTextState, 30, 24);
-            Text_SetLanguage(getLanguage());
+            Text_SetWidthModeForLanguage(getLanguage());
             Text_SetColours(15, 1);
             text = (int)GameText_Get(TEXT_WARNING);
             Text_DrawWithOutline(&gTextState, (char *)text, (char *)n + TILE_SIZE,
@@ -1085,7 +1052,7 @@ int Ov018_RunTitle(void) {
             Fill32(0, entry, MAP_SIZE);
             Fill32(0, tiles, 0x8000);
             Text_InitArea(&gTextState, 32, 24);
-            Text_SetLanguage(getLanguage());
+            Text_SetWidthModeForLanguage(getLanguage());
             Text_SetColours(14, 1);
             text = (int)GameText_Get(TEXT_INITIALISING);
             i = Text_GetWidth((char *)text, 14);

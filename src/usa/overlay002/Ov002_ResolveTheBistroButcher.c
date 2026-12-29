@@ -8,6 +8,6 @@
  */
 
 int Ov002_ResolveTheBistroButcher(Ov002Effect *self) {
-    Ov002_DrawCards(1 - self->player, 2);
+    Ov002_QueueEffectDraw(1 - self->player, 2);
     return 0;
 }

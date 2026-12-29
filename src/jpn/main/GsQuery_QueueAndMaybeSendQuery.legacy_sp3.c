@@ -1,9 +1,7 @@
+#include "../game/gs_service_data.h"
 #include "runtime/intrinsics.h"
 
 #include "../game/server_browser.h"
-
-extern char gGsQueryBasicInfoRequest[];    /* "\basic\\info\" */
-extern char gGsQueryStatusRequest[];    /* "\status\" */
 
 /* Counts the server as active, then sends the query that its state asks for; with GS_SERVER_UNK20
  * nothing is sent. */

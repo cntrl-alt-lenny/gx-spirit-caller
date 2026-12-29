@@ -1,8 +1,6 @@
+#include "../game/peer_text.h"
+#include "../game/profile_buffer_text.h"
 #include "../game/buddy_service.h"
-
-extern char gGpiPeerOutputBufferAssertText[];
-extern char gGpiBufferFileName[];
-extern char gGpiPeerLogNamePt[];
 
 /* As Gpi_SendPeerBytes, for one byte: the lowest of `letter`. */
 int Gpi_SendPeerChar(GpConnection **connection, GpPeer *peer, int letter) {

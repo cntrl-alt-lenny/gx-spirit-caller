@@ -1,8 +1,8 @@
+#include "game/card_file_data.h"
 #include <nitro/fs.h>
 #include <nitro/os_cache.h>
 #include "game/file_system.h"
 
-extern char gCardGenrePath[];
 extern unsigned short Card_GetIndex(int id);
 
 void Card_ReadGenres(int card, int *genres) {

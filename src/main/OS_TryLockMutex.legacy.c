@@ -1,8 +1,8 @@
 /* current has to be read before the first test to match. */
+#include "game/thread_state.h"
 #include <nitro/os_irq.h>
 #include <nitro/os_thread.h>
 
-extern OSThreadInfo gOsThreadInfo;
 extern void OSi_EnqueueTail(OSThread *thread, OSMutex *mutex);
 
 int OS_TryLockMutex(OSMutex *mutex) {

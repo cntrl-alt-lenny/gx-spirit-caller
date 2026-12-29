@@ -1,3 +1,4 @@
+#include "game/ov002_player_fields.h"
 #include "game/ov002_areas.h"
 #include "game/ov002_duel.h"
 #include "game/card_ids.h"
@@ -5,8 +6,6 @@
 #include "game/ov002_field_counts.h"
 #include "game/ov002_slot_effects.h"
 #include "game/ov002_summon_rules.h"
-
-extern char gOv002_Duel_PlayerFlags[];
 
 /* No if bit 21 of the player-effect flags is set or one of these card effects forbids it. */
 int Ov002_IsNormalSummonAllowed(int player) {

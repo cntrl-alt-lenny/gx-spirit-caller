@@ -1,8 +1,7 @@
+#include "../game/wcm_state.h"
 #include <nitro/os_irq.h>
 
 #include "../game/library_objects.h"
-
-extern WcmWork *gWcmWork;
 
 int WCM_GetPhase(void) {
     int saved = OS_DisableIrq();

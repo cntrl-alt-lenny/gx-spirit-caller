@@ -8,5 +8,5 @@
  */
 
 int Ov002_CanActivateWithCard19A7InGrave(Ov002Effect *self) {
-    return Ov002_CountInGrave(self->player, 0x19a7) != 0;
+    return Ov002_CountInGraveByExactId(self->player, 0x19a7) != 0;
 }

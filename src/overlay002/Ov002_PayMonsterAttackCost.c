@@ -14,7 +14,8 @@
 enum { MSG_CALL_COIN = 0x38, MSG_PICK_TRIBUTE = 0xe0 };
 enum { ASK_TRIBUTE = 100, TAKE_TRIBUTE, RECHECK_ATTACK, TOSS_COIN = 200, CHECK_COIN };
 
-/* Charge the attacking monster's own cost once, even if the attack is replayed. */
+/* Fixed 500 and 1000 life point payments use the cost command. A failed coin call queues loss of
+ * half the current total. */
 int Ov002_PayMonsterAttackCost(int player) {
     switch (DUEL.battleStepState) {
     case 0:

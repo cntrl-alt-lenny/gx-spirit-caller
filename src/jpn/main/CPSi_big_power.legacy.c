@@ -1,10 +1,10 @@
+#include "../game/cps_alloc.h"
 #include "../game/base_ten.h"
 #include "../game/cps_numbers.h"
 #include <nitro/cps_big.h>
 #include <nitro/mi.h>
 #include "../game/socket_callbacks.h"
 
-extern void *(*gCpsAlloc)(int);
 extern void MI_CpuCopyBytes(void *src, void *dst, int n);
 
 void CPSi_big_power(unsigned short *out, unsigned short *base, unsigned short *exp, int n,

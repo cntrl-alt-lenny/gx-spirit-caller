@@ -1,9 +1,5 @@
+#include "../game/ov004_strings.h"
 #include "../game/ov004_core.h"
-
-extern char gOv004_PathBgSita1aw256[];
-extern char gOv004_PathBgWifi[];
-extern char gOv004_PathCursor_3[];
-extern char gOv004_PathWifi[];
 
 void Ov004_OpenSearch(void) {
     GraphicsLoadRequest background, buttons, cursor;

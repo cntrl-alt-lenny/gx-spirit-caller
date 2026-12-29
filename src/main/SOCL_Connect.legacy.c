@@ -1,7 +1,6 @@
+#include "game/socket_data.h"
 #include "game/socket_service.h"
 #include <game/sockets.h>
-
-extern int gSoclErrorBusy; /* holds SOCL_ERROR_BUSY */
 
 /* Connects a stream socket. A socket that does not block gets SOCL_ERROR_BUSY first; calling again
  * tells how it went. Any other socket only keeps the address for its writes. */

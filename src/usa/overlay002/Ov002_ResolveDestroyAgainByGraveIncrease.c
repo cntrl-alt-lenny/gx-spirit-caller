@@ -14,7 +14,7 @@ int Ov002_ResolveDestroyAgainByGraveIncrease(Ov002Effect *self) {
  case 0x80:
   EFFECTS.targetIndex = gOv002_Duel.players[0].graveCount + gOv002_Duel.players[1].graveCount;
   Ov002_DestroySlots(self,Ov002_GetFittingSlots(self));
-  Ov002_AddPlayerEffect(self->player, self->id, 1, 0);
+  Ov002_QueueAddPlayerEffect(self->player, self->id, 1, 0);
   return 0x7f;
  case 0x7f:
   { int a = gOv002_Duel.players[0].graveCount; int b = gOv002_Duel.players[1].graveCount; EFFECTS.targetIndex = (a + b) - EFFECTS.targetIndex; }

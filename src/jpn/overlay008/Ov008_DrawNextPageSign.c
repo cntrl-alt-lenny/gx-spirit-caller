@@ -1,15 +1,11 @@
 #include "../game/ov008_core.h"
 
-typedef struct {
-    int pictures[20];
-} NextPageFrames;
-
 #define SIGN_COLUMNS 5
 #define SIGN_ROWS 3
 
 /* The moving sign at the bottom right of the upper screen for a text that goes on. */
 void Ov008_DrawNextPageSign(int shown) {
-    NextPageFrames frames = *(const NextPageFrames *)gOv008_NextPageFrames;
+    Ov008NextPageFrames frames = gOv008_NextPageFrames;
     int picture;
     u16 *map;
     int row, column;

@@ -1,7 +1,6 @@
+#include "../game/profile_buffer_text.h"
 #include <runtime/string.h>
 #include "../game/buddy_service.h"
-
-extern char gGpiOutputBufferAssertText[], gGpiBufferFileName[], gGpiOutputLengthAssertText[], gGpiBufferPosAssertText[], gGpiOutputPositionAssertText[];
 
 /* Sends as much as the socket takes. `compact`: remove what was sent from the buffer, for a buffer
  * whose `pos` is 0; otherwise only `pos` moves on. `isClosed` may be null, and is only written if

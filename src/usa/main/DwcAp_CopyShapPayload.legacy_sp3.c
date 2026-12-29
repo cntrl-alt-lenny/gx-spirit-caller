@@ -1,6 +1,6 @@
+#include "../game/dwc_service_data.h"
 #include <runtime/string.h>
 
-extern char gDwcApShapMarker[];
 extern void DwcAp_DecodeShapData(void *in, unsigned char *out);
 extern void MI_CpuCopyBytes(void *src, void *dst, int n);
 

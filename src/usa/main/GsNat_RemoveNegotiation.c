@@ -7,11 +7,11 @@
  *              if(++i>=DArray_GetCount(*g)) return; }
  */
 
+#include "../game/nat_data.h"
 #include "../game/buddy_profiles.h"
 #include "../game/nat_session.h"
 
 struct DArray;
-extern struct DArray *gGsNatNegotiations;
 
 void GsNat_RemoveNegotiation(void *key) {
     int i = 0;

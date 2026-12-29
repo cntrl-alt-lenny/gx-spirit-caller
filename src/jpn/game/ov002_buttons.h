@@ -15,4 +15,6 @@ void Ov002_InitPhaseBar(Ov002PhaseBar *bar);
 void Ov002_SetPhaseBar(Ov002PhaseBar *bar, int player, int phase);
 void Ov002_UpdatePhaseBar(Ov002PhaseBar *bar);
 
+extern Ov002PhaseBar gOv002_PhaseBar;
+
 #endif /* GAME_OV002_BUTTONS_H_ */

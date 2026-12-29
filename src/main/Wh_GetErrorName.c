@@ -1,3 +1,4 @@
+#include "game/wh_messages.h"
 #include <nitro/mi.h>
 #include <nitro/os_irq.h>
 #include <nitro/wm_state.h>
@@ -69,13 +70,6 @@ enum {
 #define OTHER_GAME_GROUP 0x53 /* the other group a child may join */
 #define CHANNELS_RADIO_OFF 0x8000
 
-typedef struct Callback { u16 unk0, error; } Callback;
-typedef struct { u16 unk0, error, state; } MPCallback;
-typedef struct MeasureCallback {
-    u16 unk0, error;
-    u8 pad4[4];
-    u16 channel, load;
-} MeasureCallback;
 typedef struct {
     WmScanParameter request;
     u8 tail[0x20 - sizeof(WmScanParameter)];
@@ -88,13 +82,6 @@ typedef struct {
 typedef void (*TraceFunc)(const char *format, ...);
 typedef void (*ReceiveFunc)(u16 aid, void *data, u16 length);
 typedef u16 (*KeyFunc)(void *key, void *parent);
-
-extern char gWhUnknownName[], gWhOldStateFormat[], gWh_NewChildLogFormat[], gWhChildDisconnectedLog[],
-    gWhChildDisconnectedBySelfLog[], gWhUnknownIndicateLog[], gWhParentKeyShareFailedText[], gWhEndParentMpFailedLog[], gWhEndParentFailedLog[], gWhReceiveBufferSizeLog[],
-    gWhSendBufferSizeFormat[], gWh_StartScanMacLogFormat[], gWhPictochatFoundMessage[], gWhNotMyParentGgidText[], gWhNotReceivingEntryMessage[], gWhParentFoundLog[],
-    gWhEndScanStartChildFailedMessage[], gWhWepKeyStartChildFailedLog[], gWhStartChildAlreadyConnectedLog[], gWhConnectedMessage[], gWh_StartChildMpFailedLog[], gWhDisconnectedFromParentLog[],
-    gWhUnknownStateFormat[], gWhChildKeyShareFailedText[], gWhDataSharingOkLog[], gWhSetMpDataFailedLog[], gWhChannelLoadLog[], gWhDecidedChannelFormat[],
-    gWhUnknownConnectModeFormat[], gWhWmNotInitializedMessage[], gWh_AlreadyIdleLog[], gWh_FinalizeLogFormat[];
 
 extern void DC_InvalidateRange(void *start, u32 size);
 extern void DC_FlushRange(void *start, u32 size);
@@ -175,15 +162,15 @@ static inline BOOL hasGameInfo(WmScanEvent *arg) {
 #define LOG(args) if (sLog) sLog args
 
 void Wh_OnParentParametersSet(union WmEvent *event);
-void Wh_OnParentKeySet(Callback *arg);
+void Wh_OnParentKeySet(WmEventHeader *arg);
 BOOL Wh_SetParentKey(void);
 BOOL Wh_StartParent(void);
 void Wh_OnParentEvent(union WmEvent *event);
 BOOL Wh_StartParentPackets(void);
-void Wh_OnParentPackets(MPCallback *arg);
+void Wh_OnParentPackets(WmEventHeader *arg);
 BOOL WH_StateInStartParentKeyShare(void);
 BOOL WH_StateInEndParentMP(void);
-void Wh_OnParentPacketsEnded(Callback *arg);
+void Wh_OnParentPacketsEnded(WmEventHeader *arg);
 BOOL WH_StateInEndParent(void);
 void Wh_OnParentEnded(union WmEvent *event);
 BOOL Wh_ScanNextChannel(void);
@@ -195,14 +182,14 @@ void WH_StateOutSetChildWEPKey(union WmEvent *event);
 BOOL WH_StateInStartChild(void);
 void Wh_OnChildEvent(union WmEvent *event);
 BOOL WH_StateInStartChildMP(void);
-void WH_StateOutStartChildMP(MPCallback *arg);
+void WH_StateOutStartChildMP(WmEventHeader *arg);
 BOOL WH_StateInStartChildKeyShare(void);
 BOOL Wh_EndChildPackets(void);
-void Wh_OnChildPacketsEnded(Callback *arg);
+void Wh_OnChildPacketsEnded(WmEventHeader *arg);
 BOOL Wh_LeaveParent(void);
 void Wh_OnParentLeft(union WmEvent *arg);
 BOOL Wh_StartReset(void);
-void Wh_OnReset(Callback *arg);
+void Wh_OnReset(WmEventHeader *arg);
 void Wh_OnDataSent(union WmEvent *event);
 void Wh_OnPortEvent(union WmEvent *event);
 void Wh_OnEnded(union WmEvent *event);
@@ -212,7 +199,7 @@ int Wh_StartMeasuring(void (*callback)(MeasureCallback *), int channel);
 short Wh_PickRandomChannel(u16 bitmap);
 void Wh_OnIndication(union WmEvent *event);
 BOOL Wh_StartManager(void);
-void Wh_OnManagerStarted(Callback *arg);
+void Wh_OnManagerStarted(WmEventHeader *arg);
 void Wh_Reset(void);
 void WH_Finalize(void);
 void Wh_OnGameInfoSet(union WmEvent *event);
@@ -278,7 +265,7 @@ BOOL Wh_SetParentKey(void) {
     return FALSE;
 }
 
-void Wh_OnParentKeySet(Callback *arg) {
+void Wh_OnParentKeySet(WmEventHeader *arg) {
     if (arg->error != WM_ERRCODE_SUCCESS) {
         Wh_SetError(arg->error);
         Wh_SetState(WH_SYSSTATE_ERROR);
@@ -353,7 +340,7 @@ BOOL Wh_StartParentPackets(void) {
     return FALSE;
 }
 
-void Wh_OnParentPackets(MPCallback *arg) {
+void Wh_OnParentPackets(WmEventHeader *arg) {
     int result;
     if (arg->error != WM_ERRCODE_SUCCESS) {
         Wh_SetError(arg->error);
@@ -431,7 +418,7 @@ BOOL WH_StateInEndParentMP(void) {
     return FALSE;
 }
 
-void Wh_OnParentPacketsEnded(Callback *arg) {
+void Wh_OnParentPacketsEnded(WmEventHeader *arg) {
     if (arg->error != WM_ERRCODE_SUCCESS) {
         Wh_SetError(arg->error);
         Wh_Reset();
@@ -670,7 +657,7 @@ BOOL WH_StateInStartChildMP(void) {
     return FALSE;
 }
 
-void WH_StateOutStartChildMP(MPCallback *arg) {
+void WH_StateOutStartChildMP(WmEventHeader *arg) {
     int result;
     if (arg->error != WM_ERRCODE_SUCCESS) {
         if (arg->error == WM_ERRCODE_SEND_FAILED || arg->error == WM_ERRCODE_TIMEOUT
@@ -749,7 +736,7 @@ BOOL Wh_EndChildPackets(void) {
     return FALSE;
 }
 
-void Wh_OnChildPacketsEnded(Callback *arg) {
+void Wh_OnChildPacketsEnded(WmEventHeader *arg) {
     if (arg->error != WM_ERRCODE_SUCCESS) {
         Wh_SetError(arg->error);
         WH_Finalize();
@@ -787,7 +774,7 @@ BOOL Wh_StartReset(void) {
     return FALSE;
 }
 
-void Wh_OnReset(Callback *arg) {
+void Wh_OnReset(WmEventHeader *arg) {
     if (arg->error != WM_ERRCODE_SUCCESS) {
         Wh_SetState(WH_SYSSTATE_ERROR);
         Wh_SetError(arg->error);
@@ -1005,7 +992,7 @@ BOOL Wh_StartManager(void) {
     return FALSE;
 }
 
-void Wh_OnManagerStarted(Callback *arg) {
+void Wh_OnManagerStarted(WmEventHeader *arg) {
     int result;
     if (arg->error != WM_ERRCODE_SUCCESS) {
         Wh_SetError(arg->error);

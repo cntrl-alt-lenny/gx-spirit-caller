@@ -104,7 +104,7 @@ void Ov002_InitDuelEffects(Ov002Animation *effects) {
     effects->shownId = -1;
     effects->pendingId = -1;
     effects->detailFlags = 0;
-    effects->unkC44 = 0;
+    effects->faceUpView = 0;
     effects->fadeOtherStatsOnDetailSide = 1;
     effects->fieldSoundCard = 0;
     effects->mode = 0;

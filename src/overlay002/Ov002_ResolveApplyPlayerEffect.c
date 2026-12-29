@@ -8,6 +8,6 @@ int Ov002_ResolveApplyPlayerEffect(Ov002Effect *effect) {
     if (effect->id == SUPER_REJUVENATION) {
         value = effect->copy;
     }
-    Ov002_AddPlayerEffect(effect->player, effect->id, 1, (u16)value);
+    Ov002_QueueAddPlayerEffect(effect->player, effect->id, 1, (u16)value);
     return 0;
 }

@@ -175,7 +175,7 @@ int Ov006_UpdatePackInput(PackPage *page) {
         PackRow *row = &page->rows[CHOSEN_PACK(page)];
         ListPlace *place = &page->places[page->place];
 
-        Ov006_SetInfoPercent(&gOv006_PackInfo, row->perMille);
+        Ov006_SetInfoPerMille(&gOv006_PackInfo, row->perMille);
         Ov006_SetInfoOwned(&gOv006_PackInfo, row->owned);
         Ov006_SetInfoAllCards(&gOv006_PackInfo, row->id == 0);
         Ov006_SetInfoPack(&gOv006_PackInfo, row->id, 0);

@@ -16,9 +16,9 @@
 #include <runtime/string.h>
 #include <runtime/string_compare.h>
 
-typedef struct { u8 name[8]; u16 version; u16 pad; } Header;
-typedef struct { u32 magic, sequence, length, checksum; } Block;
-typedef struct { u32 type : 8; u32 size : 24; } Packed;
+typedef struct { u8 name[8]; u16 version; u16 pad; } BackupHeader;
+typedef struct { u32 magic, sequence, length, checksum; } BackupBlock;
+typedef struct { u32 type : 8; u32 size : 24; } PackedRecord;
 
 #define BLOCK_MAGIC 0x59474454 /* "TDGY" */
 #define BLOCK_BYTES sizeof(Save)
@@ -41,12 +41,12 @@ static inline int WriteBackup(u32 dst, const void *src, u32 length) {
 }
 
 int Save_CheckBackup(void) {
-    Header header;
-    Block block;
+    BackupHeader header;
+    BackupBlock block;
     int id;
     int i;
     u32 newest;
-    Packed *data;
+    PackedRecord *data;
     u32 address;
 
     sInvalid = 0;

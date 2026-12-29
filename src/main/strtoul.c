@@ -1,6 +1,5 @@
+#include "game/runtime_data.h"
 #include "game/string_source.h"
-
-extern int gErrno;
 
 /* An unsigned number from a text; one that does not fit gives all ones and sets gErrno. */
 unsigned int strtoul(const char *str, char **endptr, int base) {

@@ -18,7 +18,7 @@ int Ov002_HasDirectAttackBlocker(int player) {
             if (EFFECT_ACTIVE(faceUp, flags)) {
                 switch (cardId) {
                 case THE_LEGENDARY_FISHERMAN:
-                    if (Ov002_IsFieldSpell(UMI) != 0) {
+                    if (Ov002_IsCurrentFieldSpell(UMI) != 0) {
                         continue;
                     }
                     break;

@@ -2,7 +2,7 @@
 
 #define NAME_LETTERS 22
 
-/* The same as Ov004_ConnectToWifi. */
+/* The first connection still polls after a start error. */
 void Ov004_ConnectFirstTime(WifiTask *task) {
     int isNew;
     u16 name[NAME_LETTERS];

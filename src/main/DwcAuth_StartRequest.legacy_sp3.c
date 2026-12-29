@@ -1,9 +1,6 @@
+#include "game/dwc_auth_text.h"
 #include <nitro/mi.h>
 #include "game/dwc_http.h"
-
-extern char gDwcAuthAllocWorkTag[]; /* "ALLOC DWCauth" */
-extern int gDwcAuthResult;
-extern int gDwcAuthSendIsWfc; /* 1 would add the field "iswfc" */
 
 /* Allocates the login's block, sends the first request and starts the login thread.
  * Returns 0, or a DWC_AUTH_ status; a block that is already there counts as a memory error. */

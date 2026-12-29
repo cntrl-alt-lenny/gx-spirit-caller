@@ -9,8 +9,6 @@ enum {
 };
 
 /* option: the new deck counts. It does not when the time is up or the link is lost. */
-extern CardScene gOv006_SideExchange;
-extern SceneStep gOv006_SideExchangeSteps[];
 
 int Ov006_RunSideExchangeScene(void) {
     SceneStep step = gOv006_SideExchangeSteps[gOv006_SideExchange.step];
@@ -35,7 +33,7 @@ int Ov006_InitSideExchange(void) {
         Text_LoadSingleByteFonts(FONTS_NOT_JAPANESE);
     }
     Text_LoadFontsTo(FONT_IN_MEMORY, gOv006_FontMemory, FONT_MEMORY_SIZE);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     Ov006_InitStoreForSideExchange(&gOv006_CardStore);
     Sound_PlayMusic(MUSIC, 1, 0, -1);
     gOv006_SideExchange.step = STEP_OPEN_CARDS;

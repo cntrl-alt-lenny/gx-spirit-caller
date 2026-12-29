@@ -10,9 +10,9 @@
 typedef struct Ov002CardStats {
     int id;
     int kind;           /* 0x04 */
-    union { int unk08, attribute; };
+    int attribute;
     u32 flags;          /* 0x0c */
-    union { int unk10, level; };
+    int level;
     int attack;         /* 0x14 */
     int defense;        /* 0x18 */
     int baseAttack;     /* 0x1c */
@@ -27,7 +27,7 @@ void Ov002_ComputeFaceUpCardStats(int player, int slot, int *stats);
 int Ov002_ComputeSlotLevel(int player, int slot, int baseOnly);
 u32 Ov002_GetFieldSpellStatChanges(Ov002CardStats *card, int side, int index, int other, int slot);
 int Ov002_GetSlotRelationKind(Ov002CardStats *ctx, int side, int slot, int other, int index);
-u32 Ov002_GetStatChangesFromSlots0To9(
+u32 Ov002_GetStatChangesFromSourceSlot(
         Ov002CardStats *stats, int sourcePlayer, int sourceSlot, int player, int slot);
 
 #endif /* GAME_OV002_CORE_H_ */

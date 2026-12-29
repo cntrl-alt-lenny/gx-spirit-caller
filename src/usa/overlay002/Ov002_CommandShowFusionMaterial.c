@@ -1,10 +1,7 @@
+#include "../game/ov002_list.h"
 #include "../game/ov002_command.h"
 #include "../game/ov002_display_commands.h"
 
-typedef struct {
-    int raw;
-} Packed;
-extern Packed gOv002_CardListCards[];
 #include "../game/ov002_screen_command.h"
 static inline int pack(u16 hi, u16 lo) {
     return lo | (hi << 16);
@@ -17,7 +14,7 @@ void Ov002_CommandShowFusionMaterial(void) {
     int materialIndex = COMMAND.b;
     int copy = COMMAND.c;
 
-    gOv002_CardListCards[materialIndex] = *(Packed *)Ov002_GetCardWordByCopy(copy);
+    gOv002_CardListCards[materialIndex] = *(Ov002CardWord *)Ov002_GetCardWordByCopy(copy);
     Ov002_StartScreenCommand(0x2b, player, area, pack(materialIndex, copy));
     COMMAND_QUEUE.active = 0;
 }

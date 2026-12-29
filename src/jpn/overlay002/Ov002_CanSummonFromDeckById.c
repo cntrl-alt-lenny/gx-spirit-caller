@@ -6,7 +6,7 @@ int Ov002_CanSummonFromDeckById(int player, int cardId) {
     int deckIndex;
     Ov002CardWord *card;
 
-    deckIndex = Ov002_FindInDeckById(player, cardId);
+    deckIndex = Ov002_FindInDeckByName(player, cardId);
     if (deckIndex < 0) {
         return 0;
     }

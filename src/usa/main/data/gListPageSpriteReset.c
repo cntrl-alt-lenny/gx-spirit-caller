@@ -1,3 +1,3 @@
-/* 4-byte scalar in .data. */
+#include "../../game/script_commands.h"
 
-int gListPageSpriteReset = 0xf5210000;
+u32 gListPageSpriteReset[] = { SC_SET(33, 0) };

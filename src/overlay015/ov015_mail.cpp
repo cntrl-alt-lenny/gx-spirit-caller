@@ -10,6 +10,7 @@
  *
  * C++ like the original: __sinit_ov015_021b5b40 constructs gOv015_MailScreen.screen and registers its
  * destructor. */
+#include "game/destructor.h"
 #include "game/card_files.h"
 #include <nitro/fs.h>
 #include <nitro/os_cache.h>
@@ -92,12 +93,7 @@ struct MailScreen {
 
 /* The entry of the screen in the list of destructors. It comes first, and mwccarm reaches the
  * screen through it. */
-struct DestructorRecord {
-    void *next;
-    void (*destructor)(void *);
-    void *object;
-};
-DestructorRecord gOv015_MailScreenDestructor;
+DestructorNode gOv015_MailScreenDestructor;
 Allocator gOv015_Allocator;
 /* The screen is followed by padding to the overlay's 32-byte boundary. */
 struct {
@@ -122,8 +118,8 @@ enum { TEXT_NO_MAIL = 0x6ff };
 #define SET_PLANES(reg, planes) (reg) = ((reg) & ~PLANES_MASK) | PLANES(planes)
 
 extern "C" {
-extern int gGxDmaChannel;           /* the DMA channel for video memory; -1: copy without DMA */
-extern char gOv015_LanguageMark[];                    /* "#" */
+#include "game/display_sort.h"
+#include "game/ov015_strings.h"
 
 void *Memory_AllocForGroup(int size, int alignment, int group);      /* allocates */
 char *STD_SearchString(char *text, const char *pattern);
@@ -367,7 +363,7 @@ void Ov015_OpenMail(int id, char **tiles) {
 
     mail = Mail_Get(id - 1);
     Ov005_GetItemGroup(gOv015_MailScreen.screen.tree, id);
-    vram = Vram_GetBankBaseCD();
+    vram = Vram_GetSubBg0TileBase();
     subject = Ov015_GetMailRow(id, 0, 0);
     length = Ov015_ReadMessage(mail->message, 0);
     source = (char *)Memory_AllocForGroup(length, 4, 0);
@@ -393,7 +389,7 @@ void Ov015_OpenMail(int id, char **tiles) {
 
     /* How high does it get? */
     Text_InitArea(&gTextState, gOv015_MailScreen.screen.picture.width, 0x100);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     Text_Measure(&gTextState, subject, 4, 1, 14);
     Text_GetEndPoint(&gTextState, &x, &y);
     Text_Measure(&gTextState, text, 4, y + 17, 14);
@@ -474,7 +470,7 @@ void Ov015_DrawNoMail(void) {
     char *text = GameText_Get(TEXT_NO_MAIL);
     int x = Text_GetWidth(text, 14);
     TileArea area = wholeScreen;
-    char *tiles = (char *)Vram_GetBankBaseCD();
+    char *tiles = (char *)Vram_GetSubBg0TileBase();
 
     Text_InitArea(&gTextState, area.width, area.height);
     Fill32(0, tiles, (area.width * area.height + 1) * TILE_SIZE);
@@ -719,7 +715,7 @@ int Ov015_UpdateMessage(SpriteManager *manager, Sprite **out) {
             slot = (u32)ROW & 31;
             if (ROW != screen->picture.rows[slot]) {
                 tiles = screen->picture.tiles;
-                vram = (char *)Vram_GetBankBaseCD();
+                vram = (char *)Vram_GetSubBg0TileBase();
                 Copy32(tiles + (screen->picture.width * ROW << 6),
                     vram + ((screen->picture.width * (ROW & 31) << 6) + TILE_SIZE_256),
                     screen->picture.width << 6);
@@ -874,17 +870,17 @@ int Ov015_StartMail(void) {
 
     Ov015_LoadSubjects(&gOv015_MailScreen.screen.index, &gOv015_MailScreen.screen.subjects);
     gOv015_MailScreen.screen.bar = &gOv015_ScrollBar;
-    Ov015_ClearScrollBar(&gOv015_ScrollBar);
+    Ov015_ClearGlobalScrollBars(&gOv015_ScrollBar);
     Ov015_ClearButton(&gOv015_MailScreen.screen.button);
     gOv015_MailScreen.screen.tree = &gOv005_Tree;
     gOv015_MailScreen.screen.list = &gOv005_TreeList;
-    Ov005_ClearTree(&gOv005_Tree);
+    Ov005_ClearGlobalTreeAndResetFields(&gOv005_Tree);
     count = gSave.mailCount;
     if (count > 0) {
         screen->file = Ov005_MakeFlatTree(screen->tree, count);
         for (i = 1; i <= count; i++) {
             mail = Mail_Get(i - 1);
-            Ov005_SetItemValue(screen->tree, i, mail->message, mail->group);
+            Ov005_SetItemValueAndGroup(screen->tree, i, mail->message, mail->group);
             Ov005_SetItemState(screen->tree, i, ITEM_SHOWN);
             if (mail->isNew == 1) {
                 Ov005_SetItemState(screen->tree, i, ITEM_NEW);

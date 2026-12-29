@@ -47,7 +47,7 @@ void Story_HandleChapter14(StoryRequest *event) {
         break;
     case 4:
         event->chapterScript = CHAPTER_SCRIPT(14, 4, 0);
-        SysWork_OpenPlace(ACADEMY_OFFICIAL_FIELD);
+        Academy_OpenPlace(ACADEMY_OFFICIAL_FIELD);
         system->staysUp = 1;
         break;
     case 5:

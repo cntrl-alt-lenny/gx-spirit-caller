@@ -1,3 +1,4 @@
+#include "game/ov002_player_fields.h"
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_battle.h"
 #include "game/card_text.h"
@@ -8,9 +9,8 @@
 #include "game/ov002_queue_moves.h"
 #include "game/ov002_request.h"
 
-extern char gOv002_Duel_DeckCount[];
 /* Keep the byte offsets for deckCount to match the indexed loads. */
-#define DECK_COUNT(p) (*(int *)(gOv002_Duel_DeckCount + PLAYER_OFFSET(p)))
+#define DECK_COUNT(p) (*(int *)((char *)gOv002_Duel_DeckCount + PLAYER_OFFSET(p)))
 
 /* Shows the top cards of the deck. Monsters go to the grave; the first other card goes to the hand
  * and ends it. A deck of monsters only is shown to the other player and shuffled. */

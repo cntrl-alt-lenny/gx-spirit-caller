@@ -1,3 +1,4 @@
+#include "game/display_sort.h"
 #include "game/object_model.h"
 #include "game/ov009_core.h"
 
@@ -7,8 +8,6 @@
  */
 
 #define REG_SWAP_BUFFERS (*(int *)0x04000540)
-
-extern int gDepthBufferW, gManualSort;        /* see Ov009_InitPassword */
 
 /* Second step: one frame of the scene. */
 int Ov009_RunPassword(void) {

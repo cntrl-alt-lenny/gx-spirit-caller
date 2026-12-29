@@ -53,7 +53,7 @@ int Ov002_ResolveDDDesignator(Ov002Effect *effect, Ov002Effect *context) {
         Ov002_ShowPrompt(effect->player, MSG_NO_HAND_TARGET);
         return 0x77;
     case 0x77:
-        Ov002_RequestRandomHandChoice(effect->player, 1);
+        Ov002_RequestRandomHandIndexOrRemoval(effect->player, 1);
         return 0x64;
     case 0x64:
         Ov002_QueueSetHandOpen(1 - effect->player, 0);

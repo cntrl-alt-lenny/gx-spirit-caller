@@ -1,3 +1,4 @@
+#include "game/ov002_strings.h"
 #include "game/ov002_view.h"
 #include "game/ov002_animation.h"
 #include "game/ov002_display_cards.h"
@@ -23,8 +24,6 @@ enum {
     SPRITE_SPECIAL_FACE_DOWN = 0x41
 };
 
-extern Ov002BoardView gOv002_BoardView;
-extern char gOv002_CardPictureNameFormat[], gOv002_SharedCardEffectPath[];
 extern int Card_IsToon(int id);
 struct SoundEntry;
 

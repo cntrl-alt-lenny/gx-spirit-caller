@@ -5,7 +5,7 @@ int Ov002_StartOptionalGraveReturnWithMark(Ov002Effect *effect, Ov002Effect *pre
     int r = Ov002_StartOptionalActivation(effect, previous);
 
     if (r < 0) {
-        Ov002_AddPlayerEffect(effect->player, effect->id, 1, 0);
+        Ov002_QueueAddPlayerEffect(effect->player, effect->id, 1, 0);
     }
     return r;
 }

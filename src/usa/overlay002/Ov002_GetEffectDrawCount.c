@@ -27,7 +27,7 @@ int Ov002_GetEffectDrawCount(Ov002Effect *self) {
  case 0x1501: result=5-gOv002_Duel.players[self->player & 1].handCount; break;
  case CORPSE_OF_YATA_GARASU: result=self->targets[2]==1?1:2; break;
  case 0x17d6: result=Ov002_SlotHasEffect(self->player,PLAYER_EFFECTS,self->id)+1; break;
- case GOOD_GOBLIN_HOUSEKEEPING: result=Ov002_CountInGrave(self->player,self->id)+1; break;
+ case GOOD_GOBLIN_HOUSEKEEPING: result=Ov002_CountInGraveByExactId(self->player,self->id)+1; break;
  case ELEMENTAL_HERO_BUBBLEMAN:
  if (gOv002_Duel.players[self->player & 1].handCount==0) {
  Ov002CardWord *slot = &gOv002_Duel.players[self->player & 1].slots[self->slot].card;

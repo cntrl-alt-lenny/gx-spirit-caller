@@ -18,7 +18,7 @@ int Ov002_ResolveMisfortune(Ov002Effect *effect) {
         }
     }
     if (effect->event != EVENT_USE_SPELL_TRAP_TABLE) {
-        Ov002_AddPlayerEffect(effect->player, effect->id, 1, 0);
+        Ov002_QueueAddPlayerEffect(effect->player, effect->id, 1, 0);
     }
     return 0;
 }

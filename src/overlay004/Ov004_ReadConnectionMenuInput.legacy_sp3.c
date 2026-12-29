@@ -1,6 +1,5 @@
+#include "game/ov004_setup_geometry.h"
 #include "ov004_wifi.h"
-
-extern const UiRect gOv004_ConnectionMenuButtons[];
 
 void Ov004_ReadConnectionMenuInput(void) {
     u32 i;

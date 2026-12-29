@@ -8,6 +8,6 @@
  */
 
 int Ov002_StartGatherYourMind(Ov002Effect *self) {
-    Ov002_AddPlayerEffect(self->player, self->id, 1, 0);
+    Ov002_QueueAddPlayerEffect(self->player, self->id, 1, 0);
     return 1;
 }

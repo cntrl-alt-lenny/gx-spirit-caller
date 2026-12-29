@@ -1,17 +1,16 @@
+#include "game/ov004_setup_state.h"
+#include "game/ov004_strings.h"
 #include "game/dwc_backup.h"
 #include "ov004_wifi.h"
-
-extern char gOv004_PathYbObjMainNcl4[];
-extern u8 gOv004_SlotSettingsOrigin;
 
 void Ov004_LeaveSlotSettings(void) {
     int i;
     u32 selected;
 
-    if (Ov004_IsFading(UI_TOP)) {
+    if (Ov004_IsFadeOrDelayRunning(UI_TOP)) {
         return;
     }
-    if (Ov004_IsFading(UI_BOTTOM)) {
+    if (Ov004_IsFadeOrDelayRunning(UI_BOTTOM)) {
         return;
     }
 

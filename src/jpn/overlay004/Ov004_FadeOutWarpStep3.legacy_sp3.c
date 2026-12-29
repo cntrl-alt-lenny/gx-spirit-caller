@@ -1,9 +1,8 @@
+#include "../game/ov004_setup_state.h"
 #include "ov004_wifi.h"
 
-extern u8 gOv004_WarpStep3Result;
-
 void Ov004_FadeOutWarpStep3(void) {
-    if (Ov004_IsFading(UI_TOP)) {
+    if (Ov004_IsFadeOrDelayRunning(UI_TOP)) {
         return;
     }
     Ov004_CloseButtonBar();

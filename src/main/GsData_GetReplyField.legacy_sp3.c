@@ -1,9 +1,8 @@
 /* A missing field yields an empty string. */
 
+#include "game/gs_request_data.h"
 #include "game/datagrams.h"
 #include "game/gs_data.h"
-
-extern char gGsData_EmptyString[];
 
 char *GsData_GetReplyField(char *s, char *name) {
     char *r = GsData_FindReplyField(s, name);

@@ -1,3 +1,4 @@
+#include "game/profile_text.h"
 #include "game/buddy_service.h"
 
 /* The empty answer of an idle connection; it only matches when cleared as words. */
@@ -5,9 +6,6 @@ typedef union {
     int words[0x81];
     GpProfileReply reply;
 } IdleReply;
-
-extern char gGpiDisconnectedError[];
-extern char gGpNoCallbackError[];
 
 int Gp_RequestProfile(GpConnection **connection, int profileId, int useStored, int wait,
                       GpProfileCallback callback, void *user) {

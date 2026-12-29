@@ -2,7 +2,7 @@
 #include "../game/ov002_counters.h"
 #include "../game/ov002_queue.h"
 
-/* Takes all counters off the face-up cards for which Card_GetMaxCounters has a limit. */
+/* Takes all counters off the face-up cards for which Card_GetSpellCounterLimit has a limit. */
 int Ov002_ResolveExhaustingSpell(void) {
     int player;
     int slot;

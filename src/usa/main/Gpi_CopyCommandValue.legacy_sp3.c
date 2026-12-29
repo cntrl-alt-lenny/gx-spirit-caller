@@ -1,9 +1,8 @@
+#include "../game/profile_text.h"
 #include "../game/buddy_service.h"
 #include "../game/network_text.h"
 
 #include <runtime/string_compare.h>
-
-extern char gGpiKeyNotNullAssert[], gGpiAssertValueNotNull[], gGpiAssertCommandNotNull[], gGpiLengthAssertText[];
 
 int Gpi_CopyCommandValue(char *line, char *key, char *out, int size) {
     int delimiter;

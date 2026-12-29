@@ -1,6 +1,5 @@
+#include "game/script_assets.h"
 #include "game/script_commands.h"
-
-extern ScriptModelData gDuelModelData[];
 
 u32 gDuelEffectsMainModel56_SharedRotate14400[] = {
     SC_SKIP_TEXTURE(OPERAND_NUMBER, OPERAND_NUMBER, 0, 1),

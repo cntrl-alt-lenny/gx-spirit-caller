@@ -1,3 +1,5 @@
+#include "../game/ov002_duel_labels.h"
+#include "../game/ov002_request_values.h"
 #include "../game/ov002_turn.h"
 #include "../game/ov002_chain.h"
 #include "../game/ov002_selection.h"
@@ -10,14 +12,6 @@
 #include "../game/ov002_request.h"
 #include "../game/ov002_summon.h"
 
-extern struct {
-    u16 first;
-    u16 second;
-    u16 third;
-    u16 rest[381];
-} gOv002_LinkBuffer_Args;
-extern u16 gOv002_LinkBuffer_Payload[];
-extern char gOv002_RequestReplyValues[];
 extern void *Ov002_HasLinkEnded(void);
 extern void Ov002_CopyDuelBytes(void *destination, const void *source, int size);
 #define COPY_BYTES(d, s, n) Ov002_CopyDuelBytes(d, s, n)
@@ -54,11 +48,11 @@ int Ov002_ReceiveLinkMessage(void) {
         LINK_BUFFER.resultReady = 1;
         return 1;
     case LINK_BEGIN_PLACEMENT:
-        COPY_BYTES(&gOv002_Selection, &gOv002_LinkBuffer_Args, sizeof(Ov002Selection));
+        COPY_BYTES(&gOv002_Selection, gOv002_LinkBuffer_Args, sizeof(Ov002Selection));
         Ov002_BeginLinkedSummonPlacement();
         return 1;
     case LINK_SELECTION:
-        COPY_BYTES(&gOv002_Selection, &gOv002_LinkBuffer_Args, sizeof(Ov002Selection));
+        COPY_BYTES(&gOv002_Selection, gOv002_LinkBuffer_Args, sizeof(Ov002Selection));
         return 1;
     case LINK_PLACEMENT_ACK:
         LINK_BUFFER.flags |= LINK_PLACEMENT_DONE;
@@ -87,7 +81,7 @@ int Ov002_ReceiveLinkMessage(void) {
     case LINK_EVENTS:
         eventCount = LINK_BUFFER.args[0];
         EFFECTS.eventCount = eventCount;
-        eventData = (u16 *)&gOv002_LinkBuffer_Args;
+        eventData = (u16 *)gOv002_LinkBuffer_Args;
         ++eventData;
         for (i = 0; i < eventCount; i++) {
             EFFECTS.events[i] = eventData[0];
@@ -100,8 +94,8 @@ int Ov002_ReceiveLinkMessage(void) {
         return 1;
     case LINK_EVENT_REPLY:
         DUEL.selectionPlayer = DUEL_INFO.localPlayer ^ 1;
-        Ov002_RecordSelectedAction(gOv002_LinkBuffer_Args.first, gOv002_LinkBuffer_Args.second,
-                gOv002_LinkBuffer_Args.third, 3);
+        Ov002_RecordSelectedAction(gOv002_LinkBuffer_Args[0], gOv002_LinkBuffer_Args[1],
+                gOv002_LinkBuffer_Args[2], 3);
         EFFECTS.hasReply = 1;
         LINK_BUFFER.flags |= LINK_REPLY_READY;
         return 1;
@@ -126,8 +120,8 @@ int Ov002_ReceiveLinkMessage(void) {
         return 1;
     case LINK_CHAIN_REPLY:
         DUEL.selectionPlayer = DUEL_INFO.localPlayer ^ 1;
-        Ov002_RecordSelectedAction(gOv002_LinkBuffer_Args.first, gOv002_LinkBuffer_Args.second,
-                gOv002_LinkBuffer_Args.third, 3);
+        Ov002_RecordSelectedAction(gOv002_LinkBuffer_Args[0], gOv002_LinkBuffer_Args[1],
+                gOv002_LinkBuffer_Args[2], 3);
         EFFECTS.hasReply = 1;
         LINK_BUFFER.flags |= LINK_REPLY_READY;
         return 1;
@@ -137,7 +131,7 @@ int Ov002_ReceiveLinkMessage(void) {
         DUEL.requestRemote = 1;
         return 1;
     case LINK_ANSWER:
-        COPY_BYTES(gOv002_RequestReplyValues, &gOv002_LinkBuffer_Args, 16);
+        COPY_BYTES(gOv002_RequestReplyValues, gOv002_LinkBuffer_Args, 16);
         LINK_BUFFER.flags |= LINK_ANSWER_READY;
         return 1;
     case LINK_START:
@@ -149,7 +143,7 @@ int Ov002_ReceiveLinkMessage(void) {
         return 1;
     case LINK_STARTED:
         LINK_BUFFER.flags |= LINK_START_DONE;
-        COPY_BYTES(&LINKS[EFFECTS.current], &gOv002_LinkBuffer_Args, sizeof(Ov002Effect));
+        COPY_BYTES(&LINKS[EFFECTS.current], gOv002_LinkBuffer_Args, sizeof(Ov002Effect));
         return 1;
     case LINK_CHOOSE:
         i = LINK_BUFFER.args[0];
@@ -160,7 +154,7 @@ int Ov002_ReceiveLinkMessage(void) {
         return 1;
     case LINK_CHOSEN:
         LINK_BUFFER.flags |= LINK_CHOICE_DONE;
-        COPY_BYTES(&LINKS[EFFECTS.current], &gOv002_LinkBuffer_Args, sizeof(Ov002Effect));
+        COPY_BYTES(&LINKS[EFFECTS.current], gOv002_LinkBuffer_Args, sizeof(Ov002Effect));
         return 1;
     case LINK_RESOLVE:
         i = LINK_BUFFER.args[0];
@@ -187,9 +181,9 @@ int Ov002_ReceiveLinkMessage(void) {
             return 1;
         }
         if (EFFECTS.count > 1) {
-            COPY_BYTES(&LINKS[EFFECTS.count - 2], &gOv002_LinkBuffer_Args, 2 * sizeof(Ov002Effect));
+            COPY_BYTES(&LINKS[EFFECTS.count - 2], gOv002_LinkBuffer_Args, 2 * sizeof(Ov002Effect));
         } else {
-            COPY_BYTES(&LINKS[EFFECTS.count - 1], &gOv002_LinkBuffer_Args, sizeof(Ov002Effect));
+            COPY_BYTES(&LINKS[EFFECTS.count - 1], gOv002_LinkBuffer_Args, sizeof(Ov002Effect));
         }
         return 1;
     case 6:

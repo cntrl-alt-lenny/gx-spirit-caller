@@ -1,19 +1,27 @@
+enum {
+    DWC_AP_USB = 6,
+    DWC_AP_SHAP,
+    DWC_AP_FREE_SPOT,
+    DWC_AP_WAYPORT,
+    DWC_AP_WFC
+};
+
+#include "../game/dwc_ap.h"
+#include "../game/dwc_ap_scan.h"
+#include "../game/network_tables.h"
 #include "../game/dwc_session.h"
 
-extern unsigned char gDwcApFreeSpotName[];
-extern unsigned char DwcAp_CollectSavedNetworks(DwcApWork *g);
+unsigned char DwcAp_BuildSavedAndFreeSpotList(DwcApWork *work) {
+    DwcApCandidate *out = work->candidates;
+    unsigned char count = DwcAp_CollectSavedNetworks(work);
 
-unsigned char DwcAp_BuildSavedAndFreeSpotList(DwcApWork *g) {
-    DwcApCandidate *it = g->candidates;
-    unsigned char n = DwcAp_CollectSavedNetworks(g);
+    out += count;
 
-    it += n;
-
-    if (g->unkA == 0 || g->unkA == 6) {
-        MI_CpuCopyBytes(gDwcApFreeSpotName, it->ssid, 8);
-        it->ssidLength = 8;
-        it->kind = 8;
-        n++;
+    if (work->unkA == 0 || work->unkA == 6) {
+        MI_CpuCopyBytes(gDwcApFreeSpotName, out->ssid, 8);
+        out->ssidLength = 8;
+        out->kind = DWC_AP_FREE_SPOT;
+        count++;
     }
-    return n;
+    return count;
 }

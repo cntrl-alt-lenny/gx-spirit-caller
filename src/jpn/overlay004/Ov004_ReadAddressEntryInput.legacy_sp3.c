@@ -1,7 +1,7 @@
 #include "ov004_wifi.h"
 
 void Ov004_ReadAddressEntryInput(void) {
-    int key = Ov004_GetTypedDigit();
+    int key = Ov004_GetNumberPadResult();
     u8 *digits;
     int offset;
 
@@ -52,7 +52,7 @@ void Ov004_ReadAddressEntryInput(void) {
         Ov004_SetScreen(Ov004_CloseAddressEntry);
         return;
     default:
-        if (gOv004_AddressEntry->position == 3 && Ov004_IsAddressGroupAtLeast(26) != 0) {
+        if (gOv004_AddressEntry->position == 3 && Ov004_IsAddressGroupFullOrAtLeast(26) != 0) {
             break;
         }
         Ov004_PlaySound(UI_SOUND_TYPE);
@@ -63,7 +63,7 @@ void Ov004_ReadAddressEntryInput(void) {
         } else if (digits[offset + 1] == 0) {
             digits[offset + 1] = digits[offset + 2];
             digits[offset + 2] = key;
-            if (Ov004_IsAddressGroupAtLeast(26) != 0 && gOv004_AddressEntry->position < 3U) {
+            if (Ov004_IsAddressGroupFullOrAtLeast(26) != 0 && gOv004_AddressEntry->position < 3U) {
                 gOv004_AddressEntry->position++;
             }
         } else {
@@ -80,7 +80,7 @@ void Ov004_ReadAddressEntryInput(void) {
         } else {
             Ov004_EnableNumberPadNext(0);
         }
-        if (gOv004_AddressEntry->position == 3 && Ov004_IsAddressGroupAtLeast(26) != 0) {
+        if (gOv004_AddressEntry->position == 3 && Ov004_IsAddressGroupFullOrAtLeast(26) != 0) {
             Ov004_EnableNumberPadDigits(0);
         }
         break;

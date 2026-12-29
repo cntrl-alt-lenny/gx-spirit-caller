@@ -1,16 +1,15 @@
+#include "../game/duel_results.h"
+#include "../game/ov002_view.h"
+#include "../game/scene2d.h"
 #include "../game/ov002_duel_info.h"
 #include "../game/ov002_ai.h"
 #include "../game/ov002_screen.h"
-
-extern int gSharedState[];
-extern int gSharedState_DuelistIds[];
-extern int gOv002_DuelScene[];
 
 int Ov002_ChooseDuelMusic(void) {
     int leadTrack = 8;
     int track = 13;
     int opponent, bias, player, opponentLead;
-    int duelKind = gSharedState[738];
+    int duelKind = gSharedState.duelType;
 
     if (duelKind == 2 || DUEL.timeUpTurn != 0xffff) {
         return 12;
@@ -22,7 +21,7 @@ int Ov002_ChooseDuelMusic(void) {
     opponent = player ^ 1;
     switch (gSharedState_DuelistIds[opponent]) {
     case 0:
-        track = gSharedState[782] & 7;
+        track = gSharedState.random & 7;
         if (track > 5) {
             track += 7;
         }
@@ -148,7 +147,7 @@ int Ov002_ChooseDuelMusic(void) {
         break;
     }
     bias = 0;
-    switch (gOv002_DuelScene[54]) {
+    switch (gOv002_DuelScene.music) {
     case 8:
     case 10:
         bias = 1;

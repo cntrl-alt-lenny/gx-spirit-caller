@@ -89,7 +89,7 @@ int Ov002_ResolveDifferentDimensionGate(Ov002Effect *effect) {
                 int controller = (packed >> 2) & 1;
 
                 if (!Card_IsMonster(DUEL.records[copy].id)) {
-                    Ov002_DestroySlotByCardId(player, effect->targets[player], 0, effect->id);
+                    Ov002_DestroySlotBySourceId(player, effect->targets[player], 0, effect->id);
                 } else if (player != controller) {
                     int slot = effect->targets[player];
 

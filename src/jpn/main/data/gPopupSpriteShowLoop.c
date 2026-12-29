@@ -1,6 +1,5 @@
+#include "../../game/picture_scripts.h"
 #include "../../game/script_commands.h"
-
-extern int gPopupSpriteClearValue33;
 
 u32 gPopupSpriteShowLoop[8] = {
     SC_WAIT_UNTIL(OPERAND_NUMBER, SC_BITS_SET, 32, 0x1),

@@ -2,6 +2,8 @@
  * After an ordinary close take the player out of the match, tell the game if the player was fully
  * in it, and leave the match when the last player is gone; a host stays unless this
  * console closes all connections. */
+#include "game/dwc_slots.h"
+#include "game/dwc_service_data.h"
 #include "game/dwc_connections.h"
 #include "game/dwc_data.h"
 #include "game/dwc_friends.h"
@@ -12,9 +14,6 @@
 
 enum { CLOSED_HERE, CLOSED_THERE, CLOSED_BY_ERROR, CLOSED_BY_ERROR_3, CLOSED_OUT_OF_MEMORY };
 enum { DETAIL_CONNECTION = -7600, DETAIL_MEMORY = -7601 };
-
-extern struct Gt2Connection *gDwcConnectionSlots[32];       /* the connections, by slot */
-extern char gDwcOnlineEmptyStatusText[];        /* an empty text */
 
 extern int DwcMatch_PublishHostCapacity(void);
 extern int DwcMatch_HandleDisconnectDuringMatch(int error, int detail, int profileId);

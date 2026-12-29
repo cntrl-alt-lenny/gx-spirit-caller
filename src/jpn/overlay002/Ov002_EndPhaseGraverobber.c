@@ -27,7 +27,7 @@ int Ov002_EndPhaseGraverobber(int turnPlayer) {
                         if (Ov002_SlotHasEffectValue(
                                     side, PLAYER_EFFECTS, GRAVEROBBER, COPY(SLOT(side, j).card))) {
                             Ov002_QueueShowCardEffect(side, GRAVEROBBER);
-                            Ov002_SendSlotToGraveByCardId(side, j, 0, GRAVEROBBER);
+                            Ov002_SendSlotToGraveBySourceCardId(side, j, 0, GRAVEROBBER);
                         }
                     }
                 }

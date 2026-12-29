@@ -1,9 +1,9 @@
+#include "game/card_file_data.h"
 #include "game/card_properties.h"
 #include "game/graphics_file.h"
 #include "game/script_objects.h"
 #include "game/script_state.h"
 
-extern char gCardTexture16PathMarker[], gLoadQueueCard128Folder[], gMonsterPictureFolder[], gLoadQueueCardPictureDir[];
 extern int String_Find(const char *text, const char *pattern);
 struct GraphicsFile;                /* game/graphics_file.h */
 extern void *Card_LoadTexture16(int card);

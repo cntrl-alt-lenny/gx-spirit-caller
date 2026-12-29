@@ -1,7 +1,5 @@
-/* Vram_RejectTextureAllocation: const-return — `return 0`.
- *
- *     mov r0, #0x0
- *     bx  lr
- */
+#include "../game/texture_vram.h"
 
-int Vram_RejectTextureAllocation(void) { return 0; }
+#include "../game/vram_callbacks.h"
+
+unsigned int Vram_RejectTextureAllocation(unsigned int size, unsigned int mode, int unused) { return 0; }

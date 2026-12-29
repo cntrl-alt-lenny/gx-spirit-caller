@@ -18,7 +18,7 @@ int Ov002_ResolveNegateDestroyAndDraw(Ov002Effect *effect, Ov002Effect *previous
             }
         }
     } else {
-        Ov002_DrawCards(effect->player, 1);
+        Ov002_QueueEffectDraw(effect->player, 1);
     }
     return 0;
 }

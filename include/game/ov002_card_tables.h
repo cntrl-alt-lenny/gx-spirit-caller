@@ -54,4 +54,17 @@ typedef struct {
 extern const Ov002EndPhasePlayerEffect gOv002_EndPhasePlayerEffects[5];
 extern const unsigned short gOv002_SpiritCardIds[16];
 
+extern const CardFunctionEntry gOv002_AiChainReplyRules[93];
+extern const CardFunctionEntry gOv002_AiEventReplyCards[202];
+extern const CardFunctionEntry gOv002_AiClosingPlayCards[87];
+extern const CardFunctionEntry gOv002_AiOpeningPlayRules[67];
+extern const CardFunctionEntry gOv002_AiBattleCards[4];
+extern const CardFunctionEntry gOv002_AiNoAttackCardRules[5];
+extern const CardFunctionEntry gOv002_AiCardRules[276];
+extern const CardFunctionEntry gOv002_AiMainPhaseOneCards[185];
+extern const CardEffect gOv002_Category0Effects[812];
+extern const CardEffect gOv002_Category1EffectRecords[477];
+extern const CardEffect gOv002_Category2EffectRecords[193];
+extern const CardEffect gOv002_PlayerStartedEffects[224];
+
 #endif /* GAME_OV002_CARD_TABLES_H_ */

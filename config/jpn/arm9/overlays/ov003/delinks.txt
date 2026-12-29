@@ -180,3 +180,7 @@ src/jpn/overlay003/data/gOv003_BustupNcerFormat.c:
 src/jpn/overlay003/gOv003_BustupENclrFormat.c:
     complete
     .data start:0x021cf550 end:0x021cf580
+
+src/jpn/overlay003/data/gOv003_StrengthTexts.c:
+    complete
+    .rodata start:0x021cefa0 end:0x021cefb8

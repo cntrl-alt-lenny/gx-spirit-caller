@@ -41,7 +41,7 @@ int Ov002_GetSpellImmunityMask(int player, int slot) {
             case THE_LEGENDARY_FISHERMAN:
             case TORPEDO_FISH:
             case CANNONBALL_SPEAR_SHELLFISH:
-                if (Ov002_IsFieldSpell(UMI) != 0) {
+                if (Ov002_IsCurrentFieldSpell(UMI) != 0) {
                     if (((*(u32 *)(rowFlags + slotOffset) >> 6) & 1) == 0) {
                         return ALL_SPELLS;
                     }

@@ -18,7 +18,7 @@ int Ov002_ResolveSearchOrScaleAttackByCopyCount(Ov002Effect *effect) {
     if (effect->category == OFF_FIELD_TRIGGER) {
         switch (EFFECTS.resolveResult) {
         case RESOLVE_BEGIN:
-            deckIndex = Ov002_FindInDeckById(effect->player, effect->id);
+            deckIndex = Ov002_FindInDeckByName(effect->player, effect->id);
             if (deckIndex >= 0) {
                 if (Ov002_AddDeckCardToHand(effect->player,
                         &DUEL.players[effect->player & 1].deck[deckIndex])) {
@@ -64,7 +64,7 @@ int Ov002_ResolveSearchOrScaleAttackByCopyCount(Ov002Effect *effect) {
             }
             Ov002_ReturnSlotToDeck(effect, controller, ownSlot);
             Ov002_QueueDeckShuffle(effect->copy & 1);
-            Ov002_QueueAddSlotEffectForCopy(effect->copy, effect->id, 5, 0);
+            Ov002_QueueAddCopyEffect(effect->copy, effect->id, 5, 0);
             return 0;
         }
         }

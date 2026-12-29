@@ -1,7 +1,7 @@
 #include "ov004_wifi.h"
 
 void Ov004_FadeOutAccessPoints(void) {
-    if (Ov004_IsFading(UI_TOP)) {
+    if (Ov004_IsFadeOrDelayRunning(UI_TOP)) {
         return;
     }
     if (gOv004_AccessPoints->confirmed != 0) {

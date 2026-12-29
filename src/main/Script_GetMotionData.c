@@ -1,6 +1,7 @@
+#include "game/script_motion.h"
 #include "game/script_state.h"
 
-struct ScriptMotionCommand **Script_GetMotionData(int index, int *startFrame) {
+ScriptMotionCommand **Script_GetMotionData(int index, int *startFrame) {
     ScriptShared *shared = &gScriptShared;
 
     if (gScriptShared.items[index].id < 0) {
@@ -9,5 +10,5 @@ struct ScriptMotionCommand **Script_GetMotionData(int index, int *startFrame) {
     if (startFrame != 0) {
         *startFrame = shared->items[index].id;
     }
-    return (struct ScriptMotionCommand **)shared->items[index].unk04;
+    return &shared->items[index].command;
 }

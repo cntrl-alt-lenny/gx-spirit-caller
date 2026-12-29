@@ -20,5 +20,5 @@ void Ov004_SaveProfile(void) {
     } else {
         MI_CpuCopyBytes(edit->data.dns1, page->dns1, sizeof(page->dns1) + sizeof(page->dns2));
     }
-    Ov004_WriteSettingsPage(edit->slot);
+    Ov004_WriteSettingsPageAndSlotFlags(edit->slot);
 }

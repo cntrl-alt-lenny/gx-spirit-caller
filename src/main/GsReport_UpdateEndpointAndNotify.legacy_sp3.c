@@ -1,7 +1,6 @@
+#include "game/gs_report_data.h"
 #include "game/format_text.h"
 #include "game/datagrams.h"
-
-extern char gGsReportEndpointFormat[];
 
 /* Reads this console's public address and port from a text, and tells the game if they are new. */
 void GsReport_UpdateEndpointAndNotify(GsReport *report, char *text) {

@@ -1,3 +1,4 @@
+#include "game/ov002_player_fields.h"
 #include "game/ov002_duel_info.h"
 #include "game/ov002_command.h"
 #include "game/ov002_effects.h"
@@ -6,8 +7,7 @@
 #include "game/ov002_slot_effects.h"
 #include "game/ov002_slot_stats.h"
 
-extern unsigned char gOv002_Duel_SlotCounter[];
-extern int Card_GetMaxCounters(int card);
+extern int Card_GetSpellCounterLimit(int card);
 #include "game/ov002_screen_command.h"
 
 void Ov002_CommandChangeCounters(void) {
@@ -22,9 +22,9 @@ void Ov002_CommandChangeCounters(void) {
     case 0:
         if (cardId) {
             if (kind == 0) {
-                int limit = Card_GetMaxCounters(cardId);
+                int limit = Card_GetSpellCounterLimit(cardId);
                 int *counter =
-                        (int *)(gOv002_Duel_SlotCounter + (player & 1) * (int)sizeof(Ov002Player) +
+                        (int *)((unsigned char *)gOv002_Duel_SlotCounter + (player & 1) * (int)sizeof(Ov002Player) +
                                 slot * (int)sizeof(Ov002Slot));
                 int previous = *counter;
                 int count = previous + change;
@@ -44,7 +44,7 @@ void Ov002_CommandChangeCounters(void) {
                 }
             } else if (kind == 1) {
                 int *counter =
-                        (int *)(gOv002_Duel_SlotCounter + (player & 1) * (int)sizeof(Ov002Player) +
+                        (int *)((unsigned char *)gOv002_Duel_SlotCounter + (player & 1) * (int)sizeof(Ov002Player) +
                                 slot * (int)sizeof(Ov002Slot));
                 int count = *counter + change;
                 if (count <= 0) {

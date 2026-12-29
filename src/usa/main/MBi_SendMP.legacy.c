@@ -12,7 +12,7 @@ int MBi_SendMP(void *data, int size, int aids) {
     }
     switch (link->role) {
     case MB_ROLE_PARENT: {
-        unsigned short unused = (link->unk52c == 0) ? 1000 : 0;
+        unsigned short unused = (link->useZeroFrequency == 0) ? 1000 : 0;
 
         result = Mb_SendPortData(link->wirelessCallback, data, dataSize, unused, receivers);
         if (result == WM_ERRCODE_OPERATING) {

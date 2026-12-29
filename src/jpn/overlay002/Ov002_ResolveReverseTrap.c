@@ -2,6 +2,6 @@
 #include "../game/ov002_slot_effects.h"
 
 int Ov002_ResolveReverseTrap(Ov002Effect *p) {
-    Ov002_AddPlayerEffect(0, p->id, 1, 0);
+    Ov002_QueueAddPlayerEffect(0, p->id, 1, 0);
     return 0;
 }

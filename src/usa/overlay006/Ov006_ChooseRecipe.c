@@ -1,6 +1,7 @@
 #include "../game/ov006_core.h"
 
-/* Returns 1 when the page ends with that; most purposes ask first. */
+/* Does with the recipe at the cursor what the list is for. Returns 1 when the page ends with that;
+ * most purposes ask first. */
 int Ov006_ChooseRecipe(RecipePage *page) {
     CardStore *store = &gOv006_CardStore;
     int number;

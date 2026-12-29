@@ -1,6 +1,5 @@
+#include "../game/runtime_data.h"
 #include "../game/card_text.h"
-
-extern char gEmptyText[];
 
 char *Card_GetIconName(int icon) {
     if (icon == 0) {

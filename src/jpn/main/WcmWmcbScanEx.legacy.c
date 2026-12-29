@@ -1,3 +1,4 @@
+#include "../game/wcm_state.h"
 #include "../game/wireless_scan.h"
 #include "../game/wm_operations.h"
 #include <nitro/os_cache.h>
@@ -8,7 +9,6 @@
 #define NO_RESULT 20            /* no WM_ERRCODE_ */
 #define SCAN_ROUNDS (WCM_OPTION_SET_SCAN_ROUNDS | WCM_OPTION_SCAN_ROUNDS)
 
-extern WcmWork *gWcmWork;
 extern unsigned int OsCountZeroBits(unsigned int bits);     /* the zeros above the highest set bit */
 extern void WcmNotifyEx(int id, int result, int payload, int detail, int line);
 extern long long _u32_div_f(unsigned int a, unsigned int b);    /* the remainder is the high half */

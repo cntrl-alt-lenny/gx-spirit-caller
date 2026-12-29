@@ -3,7 +3,8 @@
 
 /* In a path the marker stands for the letter of a language. */
 extern char *gLanguagePathLetters[6];    /* indexed by gSave.language */
-extern char *gLanguagePathMarker;        /* "#" */
+/* The marker is followed by the six letters. The fallback indexes from the marker. */
+extern char *gLanguagePathMarker[];
 extern char gLanguagePathLetterE[4];
 extern char gLanguagePathLetterF[4];
 extern char gLanguagePathLetterG[4];

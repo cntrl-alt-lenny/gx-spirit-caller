@@ -1,9 +1,9 @@
 typedef unsigned short u16;
 typedef unsigned int u32;
-typedef struct Pair {
+typedef struct GlyphMapEntry {
     u16 key;
     u16 glyph;
-} Pair;
+} GlyphMapEntry;
 
 #include "game/font_ranges.h"
 
@@ -19,10 +19,10 @@ u16 GetGlyphIndex(G2dGlyphRange *r, u32 key) {
         break;
     case 2: {
         u16 *data = r->data;
-        Pair *lo = (Pair *)(data + 1);
-        Pair *hi = lo + (data[0] - 1);
+        GlyphMapEntry *lo = (GlyphMapEntry *)(data + 1);
+        GlyphMapEntry *hi = lo + (data[0] - 1);
         while (lo <= hi) {
-            Pair *mid = lo + (hi - lo) / 2;
+            GlyphMapEntry *mid = lo + (hi - lo) / 2;
 
             if (mid->key < key) {
                 lo = mid + 1;

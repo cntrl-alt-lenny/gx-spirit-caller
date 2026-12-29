@@ -1,3 +1,5 @@
+#include "game/ov002_battle.h"
+#include "game/ov002_saved_slots.h"
 #include "game/card_ids.h"
 #include "game/ov002_duel_info.h"
 #include "game/ov002_areas.h"
@@ -6,9 +8,6 @@
 #include "game/ov002_slot_effects.h"
 #include "game/ov002_slot_stats.h"
 
-extern int gOv002_Battle[];
-extern unsigned short gOv002_SavedBattleSlots[];
-extern unsigned short gOv002_SavedTargetSlot[];
 int Ov002_IsCardVisible(int player, int area, int index) {
     int sum;
     unsigned short *p;
@@ -35,8 +34,8 @@ int Ov002_IsCardVisible(int player, int area, int index) {
     }
     sum = area + index;
     if (sum > FIELD_SLOT) {
-        if (player == gOv002_Battle[0] && area == gOv002_Battle[7]) p = gOv002_SavedBattleSlots;
-        else p = gOv002_SavedTargetSlot;
+        if (player == gOv002_Battle.player && area == gOv002_Battle.slot) p = (unsigned short *)gOv002_SavedBattleSlots;
+        else p = (unsigned short *)&gOv002_SavedTargetSlot;
         return p[4];
     }
     return gOv002_Duel.players[player & 1].slots[sum].active;

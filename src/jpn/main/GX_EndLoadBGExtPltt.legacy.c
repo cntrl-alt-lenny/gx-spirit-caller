@@ -1,11 +1,8 @@
+#include "../game/gx_dma.h"
+#include "../game/gx_banks.h"
 #include "../game/display_load.h"
 #include <nitro/gx.h>
 #include <nitro/mi.h>
-
-extern int gGxDmaChannel;
-extern int gGX_LoadBgExtPlttBank;
-extern int gGxBgExtPlttLoadAddress;
-extern int gGxBgExtPlttStartOffset;
 
 void GX_EndLoadBGExtPltt(void) {
     if (gGxDmaChannel != -1) {

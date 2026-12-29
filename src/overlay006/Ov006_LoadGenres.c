@@ -1,6 +1,5 @@
+#include "game/ov006_strings.h"
 #include "game/ov006_core.h"
-
-extern char gOv006_PathGenres[];
 
 int Ov006_LoadGenres(CardStore *store) {
     if (gOv006_Order.genres == 0) {

@@ -1,11 +1,9 @@
+#include "../game/ov002_values.h"
 #include "../game/scene2d.h"
 #include "../game/ov002_status.h"
 #include <nitro/mi.h>
 #include <nitro/os_format.h>
 
-extern s8 gOv002_ResultBannerSuffix1[], gOv002_ResultBannerSuffix2[],
-        gOv002_PuzzleResultPathFormat[],
-        gOv002_ResultDrawSuffix[], gOv002_MatchResultPathFormat[];
 struct GraphicsFile;
 extern char *GraphicsFile_GetSpriteTiles(struct GraphicsFile *file);
 
@@ -20,21 +18,21 @@ void Ov002_LoadResultBanner(Ov002StatusPanel *self, int result, int unused2) {
     if (gSharedState.duelType == 3) {
         switch (result) {
         case 1:
-            suffix = gOv002_ResultBannerSuffix1;
+            suffix = gOv002_ResultWinSuffix;
             break;
         case 2:
         case 3:
-            suffix = gOv002_ResultBannerSuffix2;
+            suffix = gOv002_ResultLoseSuffix;
             break;
         }
         OS_SPrintf(name, gOv002_PuzzleResultPathFormat, suffix);
     } else {
         switch (result) {
         case 1:
-            suffix = gOv002_ResultBannerSuffix1;
+            suffix = gOv002_ResultWinSuffix;
             break;
         case 2:
-            suffix = gOv002_ResultBannerSuffix2;
+            suffix = gOv002_ResultLoseSuffix;
             break;
         case 3:
             suffix = gOv002_ResultDrawSuffix;

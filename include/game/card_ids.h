@@ -2,6 +2,20 @@
 #ifndef GAME_CARD_IDS_H_
 #define GAME_CARD_IDS_H_
 
+/* These duel and AI IDs map to index zero in CARD_IntID. */
+enum {
+    CARD_ID_143B = 0x143b,
+    CARD_ID_15F5 = 0x15f5,
+    CARD_ID_1704 = 0x1704,
+    CARD_ID_189E = 0x189e,
+    CARD_ID_189F = 0x189f,
+    CARD_ID_18A0 = 0x18a0,
+    CARD_ID_19B5 = 0x19b5,
+    CARD_ID_1A60 = 0x1a60,
+    CARD_ID_1AAC = 0x1aac,
+    CARD_ID_1B2C = 0x1b2c,
+};
+
 enum {
     BLUE_EYES_WHITE_DRAGON_0FA6 = 0xfa6,        /* Blue-Eyes White Dragon */
     BLUE_EYES_WHITE_DRAGON_0FA7 = 0xfa7,        /* Blue-Eyes White Dragon */

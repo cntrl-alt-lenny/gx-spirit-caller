@@ -1,8 +1,6 @@
+#include "game/ov005_strings.h"
 #include "game/ov005_local.h"
 #include <runtime/string_compare.h>
-
-extern char gOv005_PathBwTextJ[], gOv005_PathBwIndxJ[], gOv005_PathBwTextE[],
-    gOv005_PathBwIndxE[];
 
 /* The bad words are sorted, and the index has the offset of each one. */
 #define BAD_WORDS_JAPANESE 0x22b

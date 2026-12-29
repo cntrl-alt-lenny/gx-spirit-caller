@@ -15,7 +15,7 @@ int Ov014_OpenDialog(YesNoDialog *dialog) {
     MIi_CpuClearFast(0, &gOv014_Dialog, sizeof(gOv014_Dialog));
     MIi_CpuClearFast(0, G2S_GetBG0ScrPtr(), 0x400);
     MIi_CpuClearFast(0, G2S_GetBG1ScrPtr(), 0x400);
-    tiles = Vram_GetBankBaseCD();
+    tiles = Vram_GetSubBg0TileBase();
     MIi_CpuClearFast(0, tiles + TEXT_TILE * TILE_SIZE, TEXT_COLUMNS * TEXT_ROWS * TILE_SIZE);
     Text_InitArea(&gTextState, TEXT_COLUMNS, TEXT_ROWS);
     Text_DrawWithOutline(&gTextState, GameText_Get(TEXT_IS_THIS_OK), tiles + TEXT_TILE * TILE_SIZE,

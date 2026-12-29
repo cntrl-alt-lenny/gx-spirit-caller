@@ -1,11 +1,9 @@
+#include "game/thread_state.h"
 #include "game/system_start.h"
 #include <nitro/os_sync.h>
 #include "game/scheduler_lock.h"
 #include <nitro/os_thread.h>
 
-extern OSThreadInfo gOsThreadInfo;
-extern OSThread **gOsCurrentThreadPtr;
-extern void (*gOsSwitchThreadCallback)(OSThread *, OSThread *);
 extern OSThread *OS_SelectThread(void);
 extern int OS_SaveContext(OSThread *);
 extern void OS_LoadContext(OSThread *);

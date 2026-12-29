@@ -1,5 +1,5 @@
-/* SetBg(variant, picture, part of the day): fades to another picture. -1 stands for variant 1, for
- * the picture of the room or of the map itself, and for the part of the day that it is now. */
+/* Requests a fade for an explicit picture outside the academy. The academy sets up its own
+ * blend. The default room and map pictures load immediately. */
 #include "game/ov000_story.h"
 
 int Ov000_CmdSetBg(int *args) {

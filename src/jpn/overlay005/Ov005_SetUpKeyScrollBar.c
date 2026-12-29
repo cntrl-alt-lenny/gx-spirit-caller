@@ -6,7 +6,7 @@ int Ov005_SetUpKeyScrollBar(Keyboard *keyboard) {
     int i;
 
     if (keyboard->rows > KEY_ROWS) {
-        Ov005_ClearScrollBar(bar);
+        Ov005_ClearGlobalScrollBar(bar);
         bar->horizontal = 0;
         for (i = 0; i < SCROLL_AREAS; i++) {
             bar->areas[i].left = areas.areas[i].left;

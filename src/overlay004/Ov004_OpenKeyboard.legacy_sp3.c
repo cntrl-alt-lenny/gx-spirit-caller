@@ -1,12 +1,10 @@
+#include "game/ov004_setup_geometry.h"
+#include "game/ov004_values.h"
 #include "ov004_wifi.h"
 
 #define KEY_CELL 0x34
 #define CURSOR_CELL 0x40
 #define KEY_PITCH 18
-
-extern const u8 gOv004_FunctionKeyCells[KEYBOARD_FUNCTION_KEYS];    /* cells of the function keys */
-extern const UiPoint gOv004_KeyRowSize;                       /* size of a row's canvas */
-extern const u16 *gOv004_KeyboardCharacters[KEYBOARD_LAYOUTS];  /* characters on the keys */
 
 /* Makes the keyboard and starts to slide it in. */
 void Ov004_OpenKeyboard(void) {

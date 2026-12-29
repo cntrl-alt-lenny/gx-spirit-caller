@@ -1,7 +1,5 @@
+#include "game/display_sort.h"
 #include "game/ov002_view.h"
-
-extern int gDepthBufferW;
-extern int gManualSort;
 
 void Ov002_SetCardTextView(int showText) {
     gOv002_DuelScene.cardText = showText;

@@ -1,3 +1,4 @@
+#include "game/ov002_board.h"
 #include "game/ov002_card_info.h"
 #include "game/ov002_view.h"
 #include "game/scene2d.h"
@@ -10,10 +11,6 @@
 
 #define PLANES_AND_BACKDROP 0x3f
 
-extern Ov002SmallCardCache gOv002_SmallCardCache;
-extern Ov002BoardView gOv002_BoardView;
-extern Ov002PhaseBar gOv002_PhaseBar;
-extern Ov002Dialog gOv002_Dialog;
 extern int Puzzle_GetFile(int puzzle);
 
 /* Sets up everything the duel shows, then the duel itself: a puzzle, an extra game of a match
@@ -46,7 +43,7 @@ int Ov002_StartDuelScene(void) {
         Ov002_InitPuzzleDuel(script);
         Memory_FreeBlock(script);
     } else if (gSharedState.duelType == 2) {
-        Ov002_InitKind1Duel();
+        Ov002_InitDuelWithTimeAlreadyUp();
     } else {
         Ov002_InitDuel();
     }

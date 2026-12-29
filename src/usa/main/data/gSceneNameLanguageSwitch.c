@@ -1,0 +1,5 @@
+/* Scene names in Shift-JIS. */
+/* Equal-sized strings are emitted out of declaration order. */
+char gSceneNameSaveReset[16] = "\x83\x5a\x81\x5b\x83\x75\x8f\x89\x8a\xfa\x89\xbb";
+char gSceneNameLanguageSwitch[16] = "\x8c\xbe\x8c\xea\x90\xd8\x82\xe8\x91\xd6\x82\xa6";
+char gSceneNameTradeList[16] = "\x83\x67\x83\x8c\x81\x5b\x83\x68\x8c\xf3\x95\xe2";

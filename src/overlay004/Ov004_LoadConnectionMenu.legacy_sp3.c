@@ -1,10 +1,6 @@
+#include "game/ov004_strings.h"
 #include "ov004_wifi.h"
 #include "ov004_setup_tables.h"
-
-extern char gOv004_PathYbObjWayNcl[];
-extern char gOv004_PathJbBgStep1Ncg3[];
-extern char gOv004_PathJbBgStep1Ncl3[];
-extern char gOv004_PathJb2ApNsc[];
 
 void Ov004_LoadConnectionMenu(void) {
     UiPath22 path = gOv004_PathYbBgStep11Ncl2.path;

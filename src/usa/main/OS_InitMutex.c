@@ -1,13 +1,8 @@
-typedef struct {
-    int          f_0;
-    volatile int f_4;
-    int          f_8;
-    int          f_c;
-} state_021_4clear_t;
+#include <nitro/os_thread.h>
 
-void OS_InitMutex(state_021_4clear_t *p) {
-    p->f_4 = 0;
-    p->f_0 = p->f_4;
-    p->f_8 = 0;
-    p->f_c = 0;
+void OS_InitMutex(OSMutex *p) {
+    ((volatile OSMutex *)p)->waiting.tail = 0;
+    p->waiting.head = ((volatile OSMutex *)p)->waiting.tail;
+    p->thread = 0;
+    p->count = 0;
 }

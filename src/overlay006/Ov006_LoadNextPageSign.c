@@ -1,6 +1,5 @@
+#include "game/ov006_strings.h"
 #include "game/ov006_core.h"
-
-extern char gOv006_PathPageSign[];        /* /Duel2D/page_LR */
 
 int Ov006_LoadNextPageSign(PackInfo *info) {
     GraphicsLoadRequest load;

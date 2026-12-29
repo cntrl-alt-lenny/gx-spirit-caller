@@ -1,6 +1,5 @@
+#include "../../game/picture_scripts.h"
 #include "../../game/script_commands.h"
-
-extern u32 gModelViewEffect3FullWindow[];
 
 u32 gModelViewEffect3WindowUpdate[26] = {
     SC_JUMP_IF(OPERAND_NUMBER, SC_BITS_CLEAR, 0, 0x2, 0, gModelViewEffect3FullWindow),

@@ -1,8 +1,8 @@
 /* Link_IsConnected — mode dispatch (1,2) */
+#include "game/wifi_data.h"
 #include "game/wifi_link.h"
 
 extern int Wireless_IsConnected(void);
-extern int gWifiExchangeStarted;
 
 int Link_IsConnected(void) {
     switch (Link_ReadKind()) {

@@ -1,16 +1,10 @@
+#include "game/text.h"
+#include "game/glyph_tiles.h"
 #include "game/display_tables.h"
 
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
-typedef struct {
-    u32 rows[8];
-} Tile;
-
-extern struct {
-    u32 unused, color1, color2, unused2;
-    int mode;
-} gTextSettings;
 
 static inline u32 readWord(u32 src) {
     u32 shift = (src & 3) * 8;
@@ -33,15 +27,15 @@ static inline u32 mask(u32 v) {
 }
 
 /* Expand font bits for the offset passes around a glyph. */
-void Text_BlitOwnOutline(u32 src, int x, int y, int size, int tilesPerRow, Tile *dst, int rowBytes) {
+void Text_BlitOwnOutline(u32 src, int x, int y, int size, int tilesPerRow, GlyphTile4 *dst, int rowBytes) {
     u32 colour;
     int shift;
     int row;
 
-    if (gTextSettings.mode != 0) {
-        colour = gTextSettings.color1;
+    if (gTextSettings.drawingShadow != 0) {
+        colour = gTextSettings.shadow;
     } else {
-        colour = gTextSettings.color2;
+        colour = gTextSettings.colour;
     }
     shift = (x & 7) * 4;
     if (size + (x & 7) >= 16) {

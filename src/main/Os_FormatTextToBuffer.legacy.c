@@ -5,14 +5,6 @@ typedef short s16;
 typedef unsigned long long u64;
 typedef long long s64;
 
-/* Where the text goes. `cursor` also moves on when there is no `room` left. */
-typedef struct TextSink {
-    u32 room;
-    char *cursor;
-    char *start;
-} TextSink;
-
-
 /* Moves past the next argument, which fills whole words, and reads it. */
 #define SLOT_SIZE(type) ((sizeof(type) + 3) & ~3)
 #define NEXT_ARG(args, type) (*(type *)(((args) += SLOT_SIZE(type)) - SLOT_SIZE(type)))

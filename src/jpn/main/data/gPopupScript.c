@@ -1,8 +1,6 @@
+#include "../../game/picture_scripts.h"
 #include "../../game/script_lists.h"
 #include "../../game/script_objects.h"
-
-extern u32 gPopupCursorCommands[];
-extern u32 gPopupSpriteDispatch[];
 
 ScriptList36 gPopupScript = {
     {

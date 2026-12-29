@@ -2,8 +2,6 @@
 #include "game/script_assets.h"
 #include "game/script_commands.h"
 
-extern ScriptModelData gEffectModelData[];
-
 SpriteScript_020e0d40 gEffectE0001CardMesh12And13Script = {
     SCRIPT_BEGIN,
     {

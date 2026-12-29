@@ -1,10 +1,8 @@
+#include "game/wifi_data.h"
 #include "game/wifi_link.h"
 #include "game/wifi_session.h"
 
 extern void OS_HaltForever(void);
-
-extern char gWifiGameName[];            /* the game name */
-extern char gWifiGameSecretKey[];            /* the secret key */
 
 #define GAME_CODE 0x4159584a            /* "AYXJ" */
 

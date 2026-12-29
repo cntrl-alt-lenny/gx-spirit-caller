@@ -185,13 +185,21 @@ extern SpriteFiles gOv017_PathBuffers;  /* those four */
 extern SceneState gOv017_SceneState;
 extern SceneStep gOv017_ClosetSteps[];
 
-extern Button gOv017_ClothesButton, gOv017_DiskButton, gOv017_SpiritButton, gOv017_TitleButton,
-    gOv017_BackButton;                  /* one table */
+extern Button gOv017_ClothesButton, gOv017_DiskButton, gOv017_SpiritButton, gOv017_TitleButton;
+typedef struct {
+    Button button;
+    u16 pad0a;
+} MenuBackButton;
+extern MenuBackButton gOv017_BackButton;                  /* one table */
 extern Button gOv017_ListOkButton, gOv017_ListBackButton;
 
 extern const SpriteFiles gOv017_PdaSpriteFiles;
 extern const ScrollBarArea gOv017_ScrollBarAreas[SCROLL_AREAS];
 extern const int gOv017_FloatOffsets[8];                    /* pixels */
+typedef struct {
+    u32 cards[SPIRITS + 1];
+} SpiritCards;
+
 extern const u32 gOv017_StatusSpiritCards[SPIRITS + 1];     /* the numbers of the spirits' cards */
 extern const u32 gOv017_ListSpiritCards[SPIRITS + 1];       /* the same */
 extern u8 gOv017_TimeCharacters[];                          /* "0123456789:" */
@@ -262,7 +270,7 @@ extern int Ov017_SetScrollBar(ChoiceList *list);
 
 /* The player on the upper screen. */
 extern int Ov017_InitPlayer(ClosetPlayer *player);
-extern int Ov017_SavePlayer(ClosetPlayer *player);
+extern int Ov017_SaveLooksAndFreePlayerGraphics(ClosetPlayer *player);
 extern int Ov017_AddPlayerSprites(ClosetPlayer *player);
 extern int Ov017_UpdatePlayer(ClosetPlayer *player);
 extern void Ov017_LoadClothes(ClosetPlayer *player, SpriteFiles *paths);

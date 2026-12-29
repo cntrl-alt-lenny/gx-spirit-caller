@@ -1,5 +1,7 @@
 #include "../game/ov006_core.h"
 
+/* Puts the cards of a recipe into the lists, also those that the player does not have. Returns 0
+ * when there is no such recipe. */
 int Ov006_ShowRecipe(CardStore *store, int kind, int number) {
     int i;
 
@@ -21,7 +23,7 @@ int Ov006_ShowRecipe(CardStore *store, int kind, int number) {
         break;
     }
     store->anyCard = 1;
-    Ov006_FillTrunk(store);
+    Ov006_ResetListsAndFillTrunk(store);
     Ov006_TakeDeckFromTrunk(store);
     store->anyCard = 0;
     for (i = 0; i < LISTS; i++) {

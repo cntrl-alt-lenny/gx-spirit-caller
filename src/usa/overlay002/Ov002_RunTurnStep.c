@@ -1,13 +1,11 @@
+#include "../game/ov002_steps.h"
 #include "../game/ov002_turn.h"
 #include "game/card_ids.h"
 #include "../game/ov002_battle.h"
 #include "../game/ov002_slot_effects.h"
 
-typedef int (*TurnStep)(void);
-extern TurnStep gOv002_TurnSteps[];
-
 int Ov002_RunTurnStep(void) {
-    TurnStep step;
+    Ov002Step step;
 
     if (Ov002_SlotHasEffect(DUEL.turnPlayer, PLAYER_EFFECTS, LAST_TURN) != 0) {
         if (Ov002_RunLastTurn() == 0) {

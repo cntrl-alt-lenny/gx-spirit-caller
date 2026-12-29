@@ -1,6 +1,5 @@
+#include "../game/gs_service_data.h"
 #include "../game/gs_sockets.h"
-
-extern int gGsLastSocketError;
 
 int Gs_CheckSocketResult(int result, int fallback) {
     if (result < 0) {

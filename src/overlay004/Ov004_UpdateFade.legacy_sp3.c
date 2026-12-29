@@ -1,3 +1,4 @@
+#include "game/ov004_fade_levels.h"
 #include "game/runtime_math.h"
 #include "ov004_wifi.h"
 
@@ -5,9 +6,6 @@
 #define FADE_DARK 0x10          /* black instead of white */
 
 #include "game/ov004_fade_flags.h"
-
-extern const UiFadeFlags gOv004_FadeFlags;
-extern const UiFadeLevels gOv004_FadeEndLevels;
 
 /* Advances a fade by one frame, and ends it. */
 void Ov004_UpdateFade(UiTask *task, void *arg) {

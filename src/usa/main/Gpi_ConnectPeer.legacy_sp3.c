@@ -1,3 +1,5 @@
+#include "../game/peer_text.h"
+#include "../game/profile_text.h"
 #include "../game/gs_platform.h"
 #include "../game/buddy_profiles.h"
 #include "../game/gs_sockets.h"
@@ -8,11 +10,6 @@
 struct Socket;
 extern int Gs_SetSocketBlocking(struct Socket *self, int flag);
 extern int Gs_ConnectSocket(int sock, SocketAddress *addr, unsigned char len);
-
-extern char gGpiPeerConnectError[];
-extern char gGpiCreateSocketErrorText[];
-extern char gGpiPeerNonBlockingError[];
-extern char gGpiSocketConnectError[];
 
 int Gpi_ConnectPeer(GpConnection **connection, GpPeer *peer) {
     SocketAddress sa;
@@ -34,7 +31,7 @@ int Gpi_ConnectPeer(GpConnection **connection, GpPeer *peer) {
         Gpi_QueueError(connection, GP_CONNECTION_FAILED, GP_NON_FATAL);
         return GP_CONNECTION_FAILED;
     }
-    Gpi_EnlargeSocketBuffers(peer->socket);
+    Gpi_RequestLargerSocketBuffers(peer->socket);
     int *p = (int *)&sa;
     p[0] = 0;
     p[1] = 0;

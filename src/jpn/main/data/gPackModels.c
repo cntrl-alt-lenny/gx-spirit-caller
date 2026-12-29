@@ -1,8 +1,6 @@
 /* Pack detail, card and opening effects. */
+#include "../../game/script_asset_files.h"
 #include "../../game/script_assets.h"
-
-extern char gPath_effect_pack_detail_narc[];
-extern char gFile_pack_detail_mdl_bin[];
 
 /* These three groups preserve string layout. The pack card and effect 02 each
  * use filenames from two groups in the model table below. */

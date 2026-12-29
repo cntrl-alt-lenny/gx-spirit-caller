@@ -1,11 +1,11 @@
 #include "game/ov011_core.h"
 
-void Ov011_StopAmbience(void) {
+void Ov011_StopAmbientLoop(void) {
     Ov000_StopLoopSound();
 }
 
 /* Starts an ambient sound, unless it plays already. */
-void Ov011_PlayAmbience(int sound) {
+void Ov011_PlayAmbientLoop(int sound) {
     Ov000_PlayLoopSound(sound);
 }
 
@@ -17,11 +17,11 @@ void Ov011_UpdateAmbience(int view) {
         return;
     }
     if (view == VIEW_ISLAND) {
-        Ov000_SetAmbience(BIRDS_NONE);
-        Ov011_StopAmbience();
+        Ov000_SetBirdAmbience(BIRDS_NONE);
+        Ov011_StopAmbientLoop();
         return;
     }
-    if (!Ov011_IsScriptOver()) {
+    if (!Ov011_IsMapScriptIdle()) {
         return;
     }
     switch (view) {
@@ -30,12 +30,12 @@ void Ov011_UpdateAmbience(int view) {
 
         if (SysWork_GetPartOfDay() == DAY
                 && (picture == PICTURE_HARBOUR || picture == PICTURE_LIGHT_HOUSE)) {
-            Ov000_SetAmbience(BIRDS_SEAGULLS);
+            Ov000_SetBirdAmbience(BIRDS_SEAGULLS);
         } else if (SysWork_GetPartOfDay() == NIGHT
                 && (picture == PICTURE_PATH || picture == PICTURE_FOREST)) {
-            Ov000_SetAmbience(BIRDS_OWLS);
+            Ov000_SetBirdAmbience(BIRDS_OWLS);
         } else {
-            Ov000_SetAmbience(BIRDS_NONE);
+            Ov000_SetBirdAmbience(BIRDS_NONE);
         }
         switch (picture) {
         case PICTURE_ROCKS:
@@ -43,29 +43,29 @@ void Ov011_UpdateAmbience(int view) {
         case PICTURE_LAKE:
         case PICTURE_HARBOUR:
         case PICTURE_LIGHT_HOUSE:
-            Ov011_PlayAmbience(SOUND_WAVES);
+            Ov011_PlayAmbientLoop(SOUND_WAVES);
             return;
         case PICTURE_BEACH:
-            Ov011_PlayAmbience(SOUND_BEACH_WAVES);
+            Ov011_PlayAmbientLoop(SOUND_BEACH_WAVES);
             return;
         case PICTURE_VOLCANO:
-            Ov011_PlayAmbience(SOUND_VOLCANO);
+            Ov011_PlayAmbientLoop(SOUND_VOLCANO);
             return;
         case PICTURE_FOREST:
             if (SysWork_GetPartOfDay() == DAY) {
-                Ov011_PlayAmbience(SOUND_FOREST);
+                Ov011_PlayAmbientLoop(SOUND_FOREST);
                 return;
             }
-            Ov011_StopAmbience();
+            Ov011_StopAmbientLoop();
             return;
         default:
-            Ov011_StopAmbience();
+            Ov011_StopAmbientLoop();
             return;
         }
     }
     case VIEW_ISLAND:
-        Ov000_SetAmbience(BIRDS_NONE);
-        Ov011_StopAmbience();
+        Ov000_SetBirdAmbience(BIRDS_NONE);
+        Ov011_StopAmbientLoop();
         return;
     }
 }

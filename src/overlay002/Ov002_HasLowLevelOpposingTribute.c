@@ -1,11 +1,9 @@
+#include "game/ov002_player_fields.h"
 #include "game/ov002_effect_cards.h"
 #include "game/ov002_areas.h"
 #include "game/ov002_summon.h"
 #include "game/ov002_field_counts.h"
 #include "game/ov002_summon_materials.h"
-
-/* Interior label for the flags of the player effect slot. */
-extern char gOv002_Duel_PlayerFlags[];
 
 int Ov002_HasLowLevelOpposingTribute(int player) {
     int slot;

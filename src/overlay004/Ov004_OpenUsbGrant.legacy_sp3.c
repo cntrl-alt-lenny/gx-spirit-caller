@@ -1,6 +1,6 @@
+#include "game/ov004_setup_state.h"
 #include "ov004_wifi.h"
 
-extern u8 gOv004_UsbGrantResult;
 extern void OS_GetOwnerInfo(struct OwnerInfo *out);
 
 void Ov004_OpenUsbGrant(void) {

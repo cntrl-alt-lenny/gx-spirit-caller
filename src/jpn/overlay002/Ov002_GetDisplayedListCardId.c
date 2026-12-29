@@ -9,7 +9,7 @@ int Ov002_GetDisplayedListCardId(Ov002Dialog *dialog, int index) {
     case LIST_DECLARE:
     case DIALOG_DECLARE_NON_FUSION:
     case DIALOG_DECLARE_MONSTER:
-        return dialog->cardIds[index];
+        return dialog->list.cardIds[index].word;
     }
-    return Ov002_GetVisibleListCardId(dialog->entries[index]);
+    return Ov002_GetVisibleListCardId(dialog->list.entries[index].word);
 }

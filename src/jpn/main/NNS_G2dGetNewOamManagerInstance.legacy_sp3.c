@@ -1,17 +1,9 @@
+#include "../game/oam_buffers.h"
 #include "../game/cell_animation.h"
 
 typedef unsigned short u16;
 typedef unsigned int u32;
 #include "game/oam_manager.h"
-
-typedef struct {
-    u16 spriteOwner[128];
-    u16 attributes[512];
-    u16 affineOwner[32];
-} Bank;
-
-extern Bank gNNS_G2dOamManagerBuffers[];
-extern u16 gOamManagerNextId;
 
 static inline int all_free(u16 *table, u16 from, u16 to) {
     u16 *p = (u16 *)((char *)table + from * 2);
@@ -33,7 +25,7 @@ static inline void reserve(u16 *table, u16 from, u16 to, u16 id) {
 }
 
 static inline u16 *extra_table(int engine) {
-    Bank *bank = &gNNS_G2dOamManagerBuffers[engine];
+    OamBuffers *bank = &gNNS_G2dOamManagerBuffers[engine];
 
     return bank->affineOwner;
 }
@@ -44,7 +36,7 @@ static inline u16 new_id(void) {
 
 int NNS_G2dGetNewOamManagerInstance(OamManager *manager, u16 first, u16 count,
     u16 firstMatrix, u16 matrixCount, int engine) {
-    Bank *bank = &gNNS_G2dOamManagerBuffers[engine];
+    OamBuffers *bank = &gNNS_G2dOamManagerBuffers[engine];
 
     {
         u16 last = first + (count - 1);

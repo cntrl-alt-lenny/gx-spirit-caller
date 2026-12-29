@@ -195,7 +195,7 @@ src/jpn/overlay017/gOv017_DialogDestructor.c:
     complete
     .bss start:0x021b8990 end:0x021b89c0
 
-src/jpn/overlay017/bss/data_ov017_bss_021b86d4.s:
+src/jpn/overlay017/gOv017_NanrPath.c:
     complete
     .bss start:0x021b86d4 end:0x021b8990
 

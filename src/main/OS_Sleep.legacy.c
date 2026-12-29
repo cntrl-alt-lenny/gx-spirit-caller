@@ -1,3 +1,4 @@
+#include "game/thread_state.h"
 #include "game/alarm_ops.h"
 #include "game/irq_control.h"
 #include "game/thread_ops.h"
@@ -11,7 +12,6 @@
 
 struct Alarm;
 extern void OS_SetAlarm(Alarm *alarm, u64 delay, void (*handler)(void *), void *arg);
-extern OSThread **gOsCurrentThreadPtr;
 
 /* Lets the thread wait; delay is in milliseconds. */
 void OS_Sleep(unsigned int delay) {

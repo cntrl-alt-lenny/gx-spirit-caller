@@ -1,3 +1,7 @@
+#include "game/ov002_backgrounds.h"
+#include "game/ov002_strings.h"
+#include "game/ov002_transform.h"
+#include "game/scene2d.h"
 #include "game/background_load.h"
 #include "game/ov002_banner.h"
 #include <nitro/g2.h>
@@ -7,18 +11,14 @@
 
 typedef unsigned int u32;
 typedef unsigned short u16;
-struct Mtx22 { int _[4]; };
+
 extern void *File_Load(const char *path, int alignment, int group);
 extern void Memory_Free(void *block);
 extern void MTX_SetScale22_(int *matrix, int a, int b);
 extern int Vram_ResetObjBanks(void);
 extern int Vram_ResetBgBanks(void);
 extern void G2x_SetBGyAffine_(u32, const struct Mtx22 *, int, int, int, int);
-extern char gOv002_RoundBannerMode2Bg2Path[], gOv002_RoundBannerMode2Bg3Path[], gOv002_MatchRoundBannerPath[],
-        gOv002_RoundNumberBannerFormat[];
-extern char gOv002_MainBg2Transform[], gOv002_MainBg3Transform[];
-/* The members of gSharedState that are read here. */
-extern struct { char pad[0xb88]; int duelType; int puzzle; u32 gameNumber; } gSharedState;
+
 typedef enum { MODE_FALSE, MODE_TRUE } ModeBool;
 
 static inline int IsMatchDuel(int duelType) {

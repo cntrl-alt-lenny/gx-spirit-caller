@@ -1,7 +1,6 @@
+#include "../game/ov002_strings.h"
 #include "../game/ov002_markers.h"
 #include "../game/scene2d.h"
-
-extern char gOv002_ChainLinkGraphicsPath[];
 
 /* Mark the card of chain link linkNumber on the board. Ignored unless it is the next link. */
 void Ov002_AddChainLinkDisplay(Ov002BoardMarkers *self, int player, int area, int linkNumber) {

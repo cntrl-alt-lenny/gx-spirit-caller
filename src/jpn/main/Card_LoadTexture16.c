@@ -1,3 +1,4 @@
+#include "../game/card_file_data.h"
 #include <nitro/fs.h>
 #include <nitro/os_cache.h>
 #include "../game/file_system.h"
@@ -8,7 +9,6 @@
 
 extern unsigned short Card_GetIndex(int id);
 extern void *Memory_AllocForGroup(int size, int alignment, int group);
-extern char gCardTexture16Path[];            /* "card/CARD_5tx16.bin" */
 
 /* Loads the record of a card into a new block. */
 void *Card_LoadTexture16(int card) {

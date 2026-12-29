@@ -6,4 +6,6 @@ extern volatile unsigned long long gOsTickOverflows;
 
 extern unsigned int gOsTickResetPending;
 
+extern unsigned short gOSi_IsTickInitialised;
+
 #endif

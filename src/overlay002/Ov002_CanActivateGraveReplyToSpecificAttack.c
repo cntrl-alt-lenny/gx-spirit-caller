@@ -10,7 +10,7 @@ extern int Card_IsPhantomBeast(int card);
 int Ov002_CanActivateGraveReplyToSpecificAttack(Ov002Effect *effect) {
     unsigned i;
 
-    if (Ov002_FindLastInGraveById(effect->player, effect->id) < 0) {
+    if (Ov002_FindLastInGraveByName(effect->player, effect->id) < 0) {
         return 0;
     }
     if (Ov002_CanRemoveFromGrave(effect->player, effect->player) == 0) {

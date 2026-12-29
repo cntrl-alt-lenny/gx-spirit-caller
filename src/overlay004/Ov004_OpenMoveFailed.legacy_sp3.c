@@ -1,6 +1,5 @@
+#include "game/ov004_setup_state.h"
 #include "ov004_wifi.h"
-
-extern u8 gOv004_MoveFailedNewTopMessage;
 
 void Ov004_OpenMoveFailed(void) {
     Ov004_LoadMoveFailed();

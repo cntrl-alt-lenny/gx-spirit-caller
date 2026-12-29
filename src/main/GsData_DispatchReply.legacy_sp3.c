@@ -1,10 +1,6 @@
+#include "game/gs_request_data.h"
 #include "game/gs_data.h"
 #include <runtime/string_compare.h>
-
-extern char gGsDataAuthReplyKey[];
-extern char gGsDataProfileIdReplyKey[];
-extern char gGsDataGetReplyTag[];
-extern char gGsDataSetReplyKey[];
 
 void GsData_DispatchReply(char *self, int offset) {
     self[offset] = 0;

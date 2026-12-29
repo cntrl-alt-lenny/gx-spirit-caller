@@ -1,3 +1,4 @@
+#include "../game/sprite_cell.h"
 #include "../game/ov011_core.h"
 #include <nitro/os_format.h>
 
@@ -75,11 +76,7 @@ void Ov011_LoadPersonIcon(MapPerson *person, int onlyPalette) {
 }
 
 /* The same as Sprite, by its bits. */
-typedef struct {
-    u32 y : 8, : 2, mode : 2, mosaic : 1, : 3;
-    u32 x : 9, : 7;
-    u32 tile : 10, priority : 2, palette : 4, : 16;
-} IconSprite;
+
 #define ICON_HEIGHT 50              /* pixels, above the point where the person stands */
 #define ICON_SIZE 0x40002000        /* attributes 0 and 1: 16 x 16 pixels, 256 colours */
 
@@ -88,7 +85,7 @@ typedef struct {
 void Ov011_DrawPerson(MapPerson *person) {
     int position[2];
     int y;
-    IconSprite *icon;
+    Sprite *icon;
 
     if (!person->shown) {
         return;
@@ -145,7 +142,7 @@ void Ov011_DrawPerson(MapPerson *person) {
     if (y >= 240 || y <= -16) {
         return;
     }
-    icon = (IconSprite *)SpriteList_Add(ENGINE_MAIN, 17);
+    icon = (Sprite *)SpriteList_Add(ENGINE_MAIN, 17);
     MIi_CpuClear16(0, icon, SPRITE_SIZE);
     icon->tile = person->iconTiles >> 7;
     icon->palette = person->iconPalette >> 9;

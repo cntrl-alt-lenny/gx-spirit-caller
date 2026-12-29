@@ -1,11 +1,10 @@
+#include "../game/ov002_card_word.h"
 #include "../game/ov002_duel_info.h"
 #include "../game/ov002_command.h"
 #include "../game/ov002_effects.h"
 #include "../game/ov002_queue_moves.h"
 #include "../game/ov002_records.h"
 #include "../game/ov002_slot_effects.h"
-
-extern Ov002CardWord gOv002_MovingCard;
 
 extern void Ov002_CopyDuelBytes(void *destination, const void *source, int size);
 #include "../game/ov002_screen_command.h"
@@ -55,7 +54,7 @@ void Ov002_CommandMoveSlot(void) {
         Ov002_RetargetSlotLinks((u16)((u8)sourcePlayer | ((u8)sourceSlot << 8)),
                 (u16)((u8)targetPlayer | ((u8)targetSlot << 8)));
         if (targetSlot >= 5) {
-            Ov002_ClearMoveEffectsExcept164F(&SLOT(targetPlayer, targetSlot));
+            Ov002_ClearMoveEffectsExceptRevival(&SLOT(targetPlayer, targetSlot));
             SLOT(targetPlayer, targetSlot).battlePosition = 0;
             SLOT(targetPlayer, targetSlot).counter = 0;
         }

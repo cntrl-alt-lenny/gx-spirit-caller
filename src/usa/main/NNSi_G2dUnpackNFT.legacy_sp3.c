@@ -6,26 +6,25 @@ typedef unsigned int u32;
 #include "game/font_ranges.h"
 #include "game/text_canvas.h"
 
-union Body {
+union FontBlockData {
     G2dFontInfo info;
     G2dWidthRange widths;
     G2dGlyphRange glyphs;
 };
-struct Block {
-    u32 tag;
-    u32 size;
-    union Body body;
+struct FontBlock {
+    G2dBlockHeader header;
+    union FontBlockData body;
 };
 
 void NNSi_G2dUnpackNFT(struct G2dBinaryFile *f) {
-    struct Block *b;
+    struct FontBlock *b;
     int i = 0;
 
-    b = (struct Block *)((char *)f + f->blockOff);
+    b = (struct FontBlock *)((char *)f + f->blockOff);
     for (; i < f->blockCount; i++) {
-        union Body *p;
+        union FontBlockData *p;
 
-        switch (b->tag) {
+        switch (b->header.tag) {
         case 0x46494e46:
             p = &b->body;
             p->info.cells = (void *)((u32)p->info.cells + (u32)f);
@@ -51,6 +50,6 @@ void NNSi_G2dUnpackNFT(struct G2dBinaryFile *f) {
         case 0x43474c50:
             break;
         }
-        b = (struct Block *)((char *)b + b->size);
+        b = (struct FontBlock *)((char *)b + b->header.size);
     }
 }

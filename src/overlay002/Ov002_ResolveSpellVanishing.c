@@ -32,7 +32,7 @@ int Ov002_ResolveSpellVanishing(Ov002Effect *effect, Ov002Effect *previous) {
         return 0x7d;
     }
     case 0x7d:
-        Ov002_SendDeckCardsToGraveOrRemoveById(1 - effect->player, previous->id, 1, 1);
+        Ov002_SendDeckCardsToGraveOrRemoveByName(1 - effect->player, previous->id, 1, 1);
         return 0x7c;
     case 0x7c:
         Ov002_RequestShowOtherDeck(effect->player);

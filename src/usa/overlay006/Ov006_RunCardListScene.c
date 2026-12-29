@@ -9,9 +9,6 @@ enum {
     STEP_END
 };
 
-extern SceneStep gOv006_CardListSteps[];
-extern struct PackFiles gOv006_CardListPackTexts;
-
 /* The names and texts of the packs: where they live, loads them, frees them. */
 struct PackFiles;
 extern void PackText_SetWork(struct PackFiles *files);
@@ -37,7 +34,7 @@ int Ov006_InitCardList(void) {
     PackText_Load(gSave.language);
     Text_LoadFonts(FONTS);
     Text_LoadFontsTo(FONT_IN_MEMORY, gOv006_FontMemory, FONT_MEMORY_SIZE);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     Ov006_InitStoreForRecipes(&gOv006_CardStore);
     gOv006_PackPagePlace.place = 0;
     gOv006_PackPagePlace.places[0].row = 0;

@@ -1,21 +1,13 @@
-/* NNSi_SndArcLoadWaveArc: NNS_SndArcGetWaveArcInfo returns a Packed0203a5d4* (see
- * Sound_LoadBankWaveArchives.c for the established bitfield type: low24 data +
- * hibyte tag byte, packed into one word). */
-
+#include "../game/sound.h"
 #include "../game/sound_files.h"
 #include <nnsys/snd_arc.h>
 #include <nnsys/snd_arc_info.h>
 
 #include "../game/library_objects.h"
 
-typedef struct {
-    unsigned int low24 : 24;
-    unsigned int hibyte : 8;
-} Packed0203a5d4;
-
 int NNSi_SndArcLoadWaveArc(int waveArchive, unsigned int flags, SndHeap *heap, int setAddress,
     void **out) {
-    Packed0203a5d4 *obj = NNS_SndArcGetWaveArcInfo(waveArchive);
+    SoundWaveArcInfo *obj = NNS_SndArcGetWaveArcInfo(waveArchive);
     void *result;
 
     if (obj == 0) {
@@ -23,16 +15,16 @@ int NNSi_SndArcLoadWaveArc(int waveArchive, unsigned int flags, SndHeap *heap, i
     }
 
     if (flags & 4) {
-        if (obj->hibyte & 1) {
-            result = LoadWaveArcTable(obj->low24, heap, setAddress);
+        if (obj->flags & 1) {
+            result = LoadWaveArcTable(obj->fileId, heap, setAddress);
         } else {
-            result = Snd_GetOrLoadWaveArchive(obj->low24, heap, setAddress);
+            result = Snd_GetOrLoadWaveArchive(obj->fileId, heap, setAddress);
         }
         if (result == 0) {
             return 9;
         }
     } else {
-        result = NNS_SndArcGetFileAddress(obj->low24);
+        result = NNS_SndArcGetFileAddress(obj->fileId);
     }
 
     if (out != 0) {

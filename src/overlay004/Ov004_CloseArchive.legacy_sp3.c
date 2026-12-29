@@ -1,7 +1,6 @@
+#include "game/ov004_strings.h"
 #include "ov004_wifi.h"
 #include <nitro/os_lock.h>
-
-extern char gOv004_RomRoot[];
 
 struct FSArchive;
 extern void *FS_UnloadArchiveTables(struct FSArchive *self);

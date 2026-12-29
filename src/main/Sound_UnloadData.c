@@ -3,7 +3,7 @@
 
 /*
  * Sound_FindDataSlot  the loaded data of an identifier
- * Sound_GetNextLoadedData  the next one in use
+ * Sound_GetNextLoadRequest  the next one in use
  * Sound_ReleaseBlockReferences  drops one reference
  */
 
@@ -15,7 +15,7 @@ int Sound_UnloadData(int id, int force) {
     if (id < 0) {
         load = 0;
         for (;;) {
-            load = Sound_GetNextLoadedData(load);
+            load = Sound_GetNextLoadRequest(load);
             if (load == 0) {
                 break;
             }

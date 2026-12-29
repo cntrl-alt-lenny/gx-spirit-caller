@@ -1,9 +1,8 @@
+#include "../game/gt2_data.h"
 #include "../game/peer_socket.h"
 #include <runtime/string.h>
 
 #include "../game/datagrams.h"
-
-extern int gGt2MessageMagic;
 
 /* Handles one datagram that has arrived. One from an address without a connection is first offered
  * to the game (unknownPeer); if that does not take it, only a challenge opens a connection, and only
@@ -22,7 +21,7 @@ int Gt2_DispatchDatagram(Gt2Socket *socket, unsigned char *data, int size, int a
             return 0;
         }
     }
-    if (size > 2 && memcmp(data, &gGt2MessageMagic, 2) == 0) {
+    if (size > 2 && memcmp(data, gGt2MessageMagic, 2) == 0) {
         hasMagic = 1;
     } else {
         hasMagic = 0;
@@ -69,7 +68,7 @@ int Gt2_DispatchDatagram(Gt2Socket *socket, unsigned char *data, int size, int a
     }
     /* The magic bytes twice: the game's own data (see Gt2_SendUnreliableData). */
     if (hasMagic != 0 && size >= 4) {
-        if (memcmp(data + 2, &gGt2MessageMagic, 2) == 0) {
+        if (memcmp(data + 2, gGt2MessageMagic, 2) == 0) {
             data += 2;
             size -= 2;
             hasMagic = 0;

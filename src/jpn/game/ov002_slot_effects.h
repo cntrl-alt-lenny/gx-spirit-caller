@@ -5,11 +5,11 @@
 #include "ov002_card_word.h"
 #include "ov002_effect.h"
 
-void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
+void Ov002_QueueAddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 int Ov002_CanAttachUnionToSlot(Ov002Effect *self, int a, int b);
 void Ov002_ClearEffectsReferringToCopy(Ov002CardWord *card);
 int Ov002_ClearFairyBoxLinks(void);
-void Ov002_ClearMonsterLinksToSlot(int sourcePlayer, int sourceSlot);
+void Ov002_QueueRemoveLinksFromSlotToMonsters(int sourcePlayer, int sourceSlot);
 void Ov002_ClearSlotAndEffects(void *p);
 void Ov002_ConvertControlLinks(int player, int slot);
 int Ov002_CopyHasEffect(int copy, int effectId);
@@ -40,7 +40,7 @@ int Ov002_HasDisablingLinkFromSlot(int sourcePlayer, int sourceSlot, int player,
 int Ov002_HasPlayerStartedEffect(u16 id);
 int Ov002_IsCardEffectNegated(Ov002Effect *self);
 int Ov002_IsSlotTargetedBySlot(int a, int b, unsigned int c, unsigned int d);
-int Ov002_LacksPlayerEffect1A1B(int arg);
+int Ov002_LacksSetBlockingPlayerEffect(int arg);
 void Ov002_ProcessFaceDownSlotLinks(int player, int slot);
 void Ov002_RemoveLinksFromSlot(int sourcePlayer, int sourceSlot);
 void Ov002_RetargetSlotLinks(int oldSource, u16 newSource);

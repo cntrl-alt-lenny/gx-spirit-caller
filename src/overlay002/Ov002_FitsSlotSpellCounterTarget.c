@@ -3,7 +3,7 @@
 #include "game/ov002_counters.h"
 #include "game/ov002_target_slot.h"
 
-extern int Card_GetMaxCounters(int card);
+extern int Card_GetSpellCounterLimit(int card);
 
 int Ov002_FitsSlotSpellCounterTarget(Ov002Effect *effect, int player, int slot) {
     int cardId = Ov002_GetSlotCardId(player, slot);
@@ -37,6 +37,6 @@ int Ov002_FitsSlotSpellCounterTarget(Ov002Effect *effect, int player, int slot) 
         return 0;
     }
     counters = Ov002_GetSlotSpellCounterCount(player, slot);
-    limit = Card_GetMaxCounters(cardId);
+    limit = Card_GetSpellCounterLimit(cardId);
     return counters < limit ? 1 : 0;
 }

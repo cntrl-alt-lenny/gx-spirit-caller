@@ -1,11 +1,7 @@
-typedef struct {
-    char              _pad[0x4];
-    volatile unsigned int f_4;
-    volatile unsigned int f_8;
-} state_v_t;
+#include "game/dwc_record.h"
 
-unsigned long long DWCi_Acc_GetFriendKey(state_v_t *p) {
-    unsigned int hi = p->f_8;
-    unsigned int lo = p->f_4;
+unsigned long long DWCi_Acc_GetFriendKey(volatile DwcRecord *p) {
+    unsigned int hi = p->high;
+    unsigned int lo = p->low;
     return ((unsigned long long)hi << 32) | lo;
 }

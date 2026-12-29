@@ -1,3 +1,4 @@
+#include "game/rtc_data.h"
 #include "game/clock_read.h"
 #include "game/pxi_callbacks.h"
 #include <nitro/pxi.h>
@@ -5,8 +6,6 @@
 #define RTC_TAG 5
 
 #include "game/rtc_state.h"
-
-extern unsigned short gRtcInitDone;
 
 void RTC_Init(void) {
     if (gRtcInitDone != 0) {

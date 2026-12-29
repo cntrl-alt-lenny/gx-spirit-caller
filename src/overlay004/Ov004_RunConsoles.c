@@ -87,9 +87,9 @@ int Ov004_RunConsoles(void) {
         }
     }
     Ov004_UpdateDialog(&gOv004_Dialog);
-    Ov004_DrawUpperScreen();
+    Ov004_DrawSignalAndLinkAnimations();
     Ov004_DrawConsoles();
-    Ov004_DrawDialog(&gOv004_Dialog);
+    Ov004_DrawDialogButtons(&gOv004_Dialog);
     Ov004_DrawSprite(&scene->sprites, ENGINE_SUB, 0, 0, 2, 31);
     Ov004_DrawConsolesButton();
     Ov004_DrawSprite(&scene->sprites, ENGINE_SUB, 228, 3, 2, scene->isReturnPressed);

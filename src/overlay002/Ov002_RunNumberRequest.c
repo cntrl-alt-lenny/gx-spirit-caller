@@ -1,9 +1,9 @@
+#include "game/ov002_ai_state.h"
 #include "game/ov002_ai_cards.h"
 #include "game/ov002_turn.h"
 #include "game/ov002_ai_targets.h"
 #include "game/ov002_prompt.h"
 
-extern int gOv002_AiState;
 enum { REASONING = 0x159a };
 
 int Ov002_RunNumberRequest(int player, int effectId, int amount) {
@@ -37,7 +37,7 @@ int Ov002_RunNumberRequest(int player, int effectId, int amount) {
             }
             maximum = spendableLP / 1000;
             if (PLAYER_TYPE[player] == COMPUTER_PLAYER) {
-                gOv002_AiState = player;
+                gOv002_AiState.player = player;
                 aiLimit = (Ov002_AiGetHighestEligibleAttack(1 - player, -1, 0) + 999) / 1000;
                 if (aiLimit <= 3) {
                     aiLimit = 3;

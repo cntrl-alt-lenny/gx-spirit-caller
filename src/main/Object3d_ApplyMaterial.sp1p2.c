@@ -1,3 +1,5 @@
+#include "game/fixed_math.h"
+#include "game/object_tracks.h"
 #include "game/object_model.h"
 #include "game/angle_tables.h"
 
@@ -7,32 +9,6 @@
 #include "game/object3d.h"
 
 typedef long long s64;
-typedef struct {
-    signed int index : 10;
-    signed int step : 10;
-    signed int rest : 12;
-} ColourStep;
-
-typedef struct {
-    u32 pad;
-    ColourStep channel[COLOUR_CURVES];
-} ColourTime;
-
-typedef struct {
-    int pad;
-    struct {
-        short tick, index;
-    } channel[MATRIX_CURVES];
-} MatrixTime;
-
-typedef struct {
-    signed int active : 1;
-    signed int rest : 31;
-    signed int index : 10;
-    signed int more : 22;
-} FrameTime;
-
-extern const int gFixedPointShift;
 #define REG_POLYGON_ATTR (*(volatile u32 *)0x040004a4)
 #define REG_DIF_AMB      (*(volatile u32 *)0x040004c0)
 #define REG_SPE_EMI      (*(volatile u32 *)0x040004c4)
@@ -66,7 +42,7 @@ int Object3d_ApplyMaterial(Object3d *object, int materialIndex) {
     alpha = material->alpha;
     if (object->drawAlphaZero) {
         alpha = 0;
-    } else if (object->model.materials->unk46 == 1) {
+    } else if (object->model.materials->drawAlphaZero == 1) {
         alpha = 0;
     } else if (object->zeroAlphaMask & (1 << materialIndex)) {
         alpha = 0;
@@ -99,7 +75,7 @@ int Object3d_ApplyMaterial(Object3d *object, int materialIndex) {
         }
     }
     if (object->colourTracks) {
-        ColourTime *time = &((ColourTime *)object->colourStates)[materialIndex];
+        ColourState *time = &((ColourState *)object->colourStates)[materialIndex];
 
         if (materialIndex < (u32)object->colourTracks->count) {
             ColourTrack *track = object->colourTracks->tracks[materialIndex];
@@ -109,10 +85,10 @@ int Object3d_ApplyMaterial(Object3d *object, int materialIndex) {
 
                 for (i = 0; i < COLOUR_CURVES; i++) {
                     ColourCurve *curve = track->curves[i];
-                    ColourStep *step = &time->channel[i];
+                    ColourPosition *step = &time->values[i];
 
                     rgb[i] = 0;
-                    step->index = step->step / curve->duration;
+                    step->index = step->frame / curve->duration;
                     if (step->index < curve->count) {
                         rgb[i] = curve->values[step->index];
                     }
@@ -128,7 +104,7 @@ int Object3d_ApplyMaterial(Object3d *object, int materialIndex) {
     if (object->scaleAlpha && (object->alphaScaleMask & (1 << materialIndex))) {
         alpha = alpha * object->alpha / 31;
     }
-    if (!object->drawAlphaZero && object->model.materials->unk46 == 0 &&
+    if (!object->drawAlphaZero && object->model.materials->drawAlphaZero == 0 &&
         !(object->zeroAlphaMask & (1 << materialIndex)) && alpha == 0) {
         return 0;
     }
@@ -140,7 +116,7 @@ int Object3d_ApplyMaterial(Object3d *object, int materialIndex) {
     }
     gObject3dState.ambientColour = c1;
     cull = object->ownCull ? object->cull : material->cull;
-    if (object->unk60_8) {
+    if (object->depthUpdate) {
         attr |= 0x800;
     }
     if (object->unk60_9) {
@@ -168,14 +144,14 @@ int Object3d_ApplyMaterial(Object3d *object, int materialIndex) {
         int v[MATRIX_CURVES];
         int matrix[12];
         int a, b, c, d;
-        MatrixTime *time = &((MatrixTime *)object->matrixStates)[materialIndex];
+        MatrixState *time = &((MatrixState *)object->matrixStates)[materialIndex];
         MatrixCurve **curves = object->matrixTracks->tracks[materialIndex]->curves;
         ModelTexture *tex;
         u16 angle;
         int w, h, sinv, cosv;
 
         for (i = 0; i < MATRIX_CURVES; i++) {
-            values[i] = curves[i]->values[time->channel[i].index];
+            values[i] = curves[i]->values[time->values[i].index];
             v[i] = (int)(values[i] > 0.0f ? 0.5f + 4096.0f * values[i] : 4096.0f * values[i] -
                 0.5f);
         }
@@ -263,13 +239,13 @@ int Object3d_ApplyMaterial(Object3d *object, int materialIndex) {
             }
         }
         if (object->textureTracksOn && object->textureTracks) {
-            FrameTime *time = &((FrameTime *)object->textureStates)[materialIndex];
+            FrameState *time = &((FrameState *)object->textureStates)[materialIndex];
 
-            if (time->active && object->textureTracksOn == 1) {
+            if (time->on && object->textureTracksOn == 1) {
                 TextureTrack *track = object->textureTracks->tracks[materialIndex];
 
                 if (track && track->active) {
-                    int ti = track->textures[time->index];
+                    int ti = track->textures[time->pos.index];
                     int pi;
 
                     if (object->parent && ti >= 0) {
@@ -278,7 +254,7 @@ int Object3d_ApplyMaterial(Object3d *object, int materialIndex) {
                     } else {
                         texaddr = object->model.textures[ti].address;
                     }
-                    pi = track->palettes[time->index];
+                    pi = track->palettes[time->pos.index];
                     if (object->parent && pi >= 0) {
                         paladdr = parent->model.palettes[pi].address;
                     } else {

@@ -9,7 +9,7 @@ int Script_WriteMotionData(int slot, int *src, int count) {
         return 0;
     }
     for (i = 0; i < count; i++) {
-        shared->items[slot].unk04[i] = src[i];
+        shared->items[slot].motionData[i] = src[i];
     }
     return 1;
 }

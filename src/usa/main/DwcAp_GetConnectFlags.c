@@ -1,3 +1,4 @@
+#include "../game/dwc_ap.h"
 #include "../game/dwc_session.h"
 #include "../game/library_objects.h"
 

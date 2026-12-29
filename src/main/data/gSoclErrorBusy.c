@@ -1,3 +1,3 @@
-/* 4-byte scalar in .data. */
+#include "game/sockets.h"
 
-int gSoclErrorBusy = 0xffffffe6;
+int gSoclErrorBusy = SOCL_ERROR_BUSY;

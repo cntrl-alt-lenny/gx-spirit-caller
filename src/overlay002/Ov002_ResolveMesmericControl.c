@@ -10,6 +10,6 @@ int Ov002_ResolveMesmericControl(Ov002Effect *effect) {
     if (effect->effectNegated) {
         return 0;
     }
-    Ov002_AddPlayerEffect(player, effect->id, (u16)(((u8)(TURN.turnPlayer != player) << 4) | 1), 0);
+    Ov002_QueueAddPlayerEffect(player, effect->id, (u16)(((u8)(TURN.turnPlayer != player) << 4) | 1), 0);
     return 0;
 }

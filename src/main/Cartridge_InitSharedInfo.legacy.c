@@ -14,9 +14,6 @@
 #define INFO_IS_SET (*(unsigned char *)0x027fff9a)
 #define CARTRIDGE_IS_IN (*(unsigned char *)0x027fff9b)
 
-extern int gCtrdgSharedInfoInitDone;               /* this function has run */
-extern CartridgeHeader gCtrdgHeaderBuffer;
-extern unsigned char gCartridgeHeader_Logo[];   /* the same, from 4 on */
 extern void DC_FlushAll(void);
 
 void Cartridge_InitSharedInfo(void) {

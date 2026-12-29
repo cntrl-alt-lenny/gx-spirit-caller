@@ -1,3 +1,4 @@
+#include "game/dwc_match_data.h"
 #include "game/dwc_peers.h"
 #include <nitro/mi.h>
 #include <nitro/os_format.h>
@@ -6,8 +7,6 @@
 #include "game/dwc_match.h"
 
 extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size); /* copies bytes */
-extern char gDwcMatchNumberFormat[]; /* "%u" */
-extern char gDwcMatchNextNumberFormat[]; /* "/%u" */
 
 /* Sends a match command through the server list or as a buddy message, and keeps the ones that
  * may have to be sent again. */

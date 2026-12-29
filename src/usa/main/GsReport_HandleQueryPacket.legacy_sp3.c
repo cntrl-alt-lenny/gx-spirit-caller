@@ -16,10 +16,10 @@ void GsReport_HandleQueryPacket(GsReport *report, signed char *data, int size, S
         report = gGsReportDefault;
     }
     if (data[0] == ';') {
-        if (report->unkd4 == 0) {
+        if (report->semicolonPacketCallback == 0) {
             return;
         }
-        report->unkd4(data, size, from);
+        report->semicolonPacketCallback(data, size, from);
         return;
     }
     if (data[0] == '\\') {

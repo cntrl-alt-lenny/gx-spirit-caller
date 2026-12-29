@@ -1,3 +1,4 @@
+#include "game/profile_text.h"
 #include "game/buddy_profiles.h"
 #include "game/character_tables.h"
 
@@ -5,34 +6,6 @@
 #include "game/buddy_service.h"
 
 extern void *__memcpy(void *dst, const void *src, unsigned long size);
-extern char gGpiInvalidInfoError[];
-extern char gGpiInvalidValueError[];
-extern char gGpiNickKey[];    /* \nick\ */
-extern char gGpiProfileUniqueNickKey[];    /* \uniquenick\ */
-extern char gGpiEmailKey[];    /* \email\ */
-extern char gGpiPasswordKey[];    /* \password\ */
-extern char gGpFirstNameKey[];    /* \firstname\ */
-extern char gGpiLastNameKey[];    /* \lastname\ */
-extern char gGpiHomepageKey[];    /* \homepage\ */
-extern char gGpiZipCodeKey[];    /* \zipcode\ */
-extern char gGpiInvalidCountryCodeError[];
-extern char gGpiCountryCodeKey[];    /* \countrycode\ */
-extern char gGpi_SexMaleValue[];    /* 0 */
-extern char gGpiSexFemale[];    /* 1 */
-extern char gGpiSexUnknownValue[];    /* 2 */
-extern char gGpi_SexKey[];    /* \sex\ */
-extern char gGpIcqUinKey[];    /* \icquin\ */
-extern char gGpiVideoCard1StringKey[];    /* \videocard1string\ */
-extern char gGpiVideoCard2StringKey[];    /* \videocard2string\ */
-extern char gGpiOsStringKey[];    /* \osstring\ */
-extern char gGpiAimKey[];    /* \aim\ */
-extern char gGpiPicKey[];    /* \pic\ */
-extern char gGpiOccKey[];    /* \occ\ */
-extern char gGpiIndKey[];    /* \ind\ */
-extern char gGpiIncKey[];    /* \inc\ */
-extern char gGpiMarKey[];    /* \mar\ */
-extern char gGpiChcKey[];    /* \chc\ */
-extern char gGpiI1Key[];    /* \i1\ */
 
 #define CHECK(call) { \
     result = (call); \

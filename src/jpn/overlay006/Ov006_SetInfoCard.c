@@ -1,6 +1,6 @@
+#include "../game/ov006_strings.h"
 #include "../game/ov006_core.h"
 
-extern char gOv006_PathCardPicture[];           /* %d is the card */
 #define FILE_CARD_PICTURE 41                    /* of the files for the scripts */
 
 /* again: also when the card is the same. */

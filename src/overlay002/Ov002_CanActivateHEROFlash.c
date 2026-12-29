@@ -7,16 +7,16 @@ int Ov002_CanActivateHEROFlash(Ov002Effect *effect, Ov002Effect *previous) {
         if (Ov002_CanRemoveFromGrave(effect->player, effect->player) == 0) {
             return 0;
         }
-        if (Ov002_CountInGrave(effect->player, H_HEATED_HEART) == 0) {
+        if (Ov002_CountInGraveByExactId(effect->player, H_HEATED_HEART) == 0) {
             return 0;
         }
-        if (Ov002_CountInGrave(effect->player, E_EMERGENCY_CALL) == 0) {
+        if (Ov002_CountInGraveByExactId(effect->player, E_EMERGENCY_CALL) == 0) {
             return 0;
         }
-        if (Ov002_CountInGrave(effect->player, R_RIGHTEOUS_JUSTICE) == 0) {
+        if (Ov002_CountInGraveByExactId(effect->player, R_RIGHTEOUS_JUSTICE) == 0) {
             return 0;
         }
-        if (Ov002_CountInGrave(effect->player, O_OVERSOUL) == 0) {
+        if (Ov002_CountInGraveByExactId(effect->player, O_OVERSOUL) == 0) {
             return 0;
         }
     }

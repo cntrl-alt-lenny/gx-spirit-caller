@@ -1,6 +1,5 @@
+#include "../game/ov004_setup_geometry.h"
 #include "ov004_wifi.h"
-
-extern const UiPoint gOv004_NumberPadButtonCorners[];
 
 void Ov004_SlideInNumberPadButtons(UiTask *task, void *arg) {
     int x;

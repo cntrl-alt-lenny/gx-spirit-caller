@@ -1,7 +1,7 @@
 #pragma thumb on
 #include "ov004_aoss.h"
 
-/* Whether a text has printable characters only: 0, or -1. */
+/* Return 0 for bytes 32 to 127 inclusive, otherwise -1. */
 int Ov004_CheckAossText(const char *s, int length) {
     int i;
 

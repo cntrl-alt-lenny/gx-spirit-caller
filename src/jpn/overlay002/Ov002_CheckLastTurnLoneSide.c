@@ -10,7 +10,7 @@ int Ov002_CheckLastTurnLoneSide(int player) {
             Ov002_CountMonsters(player) != 0) {
         if (Ov002_CountMonsters(1 - player) == 0) {
             Ov002_QueueShowCardEffect(player, LAST_TURN);
-            Ov002_AddPlayerEffect(player, LAST_TURN, 5, 0);
+            Ov002_QueueAddPlayerEffect(player, LAST_TURN, 5, 0);
             return 0;
         }
     }

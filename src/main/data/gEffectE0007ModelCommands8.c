@@ -1,7 +1,7 @@
+#include "game/script_assets.h"
 #include "game/script_commands.h"
 
 #include "game/script_fragments.h"
-extern ScriptModelData gEffectModelData[];
 
 u32 gEffectE0007ModelCommands8[] = {
     SC_COPY(48, 45),

@@ -1,18 +1,13 @@
-struct Func0208b0a4Self {
-    int f0;
-    int f4;
-    int f8;
-    int f12;
-};
+#include "game/library_objects.h"
 
-int NNSi_SndFaderGet(struct Func0208b0a4Self *self) {
-    int total = self->f12;
-    int cur = self->f8;
+int NNSi_SndFaderGet(SndFader *self) {
+    int total = self->frameCount;
+    int cur = self->frame;
     int start;
 
     if (cur >= total) {
-        return self->f4;
+        return self->target;
     }
-    start = self->f0;
-    return start + cur * (self->f4 - start) / total;
+    start = self->start;
+    return start + cur * (self->target - start) / total;
 }

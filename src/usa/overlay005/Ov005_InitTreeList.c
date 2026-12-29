@@ -22,11 +22,11 @@ void Ov005_InitTreeList(TreeList *list, Tree *tree, const ScrollBarArea *window,
     list->background = background;
     switch (list->background) {
     case 0:
-        list->tiles[0] = (char *)Vram_GetBankBaseCD() + TILE_SIZE;
+        list->tiles[0] = (char *)Vram_GetSubBg0TileBase() + TILE_SIZE;
         list->map = (int)G2S_GetBG0ScrPtr();
         break;
     case 1:
-        list->tiles[0] = (char *)Vram_GetBankBaseE() + TILE_SIZE;
+        list->tiles[0] = (char *)Vram_GetSubBg1TileBase() + TILE_SIZE;
         list->map = (int)G2S_GetBG1ScrPtr();
         break;
     case 2:
@@ -46,7 +46,7 @@ void Ov005_InitTreeList(TreeList *list, Tree *tree, const ScrollBarArea *window,
     list->rows = Memory_AllocForGroup((Ov005_GetTreeItemCount(list->tree) + 1) * sizeof(ListRow), 4, 0);
     Ov005_ReadTreeRows(list);
     Text_InitArea(&gTextState, list->width, list->height);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     Ov005_ClearTreeListPage(list, 0);
     Ov005_ClearTreeListPage(list, 1);
     MIi_CpuClearFast(0, (void *)list->map, MAP_SIZE);

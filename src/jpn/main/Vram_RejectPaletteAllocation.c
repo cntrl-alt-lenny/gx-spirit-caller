@@ -1,7 +1,5 @@
-/* Vram_RejectPaletteAllocation: const-return — `return 0`.
- *
- *     mov r0, #0x0
- *     bx  lr
- */
+#include "../game/texture_vram.h"
 
-int Vram_RejectPaletteAllocation(void) { return 0; }
+#include "../game/vram_callbacks.h"
+
+unsigned int Vram_RejectPaletteAllocation(unsigned int size, int flag, int direction) { return 0; }

@@ -1,5 +1,7 @@
 /* WmReceiveFifo: an event of the wireless library has arrived. Passes it to the callback of its
  * command, of the indications or of its port, and tells every port when a console comes or goes. */
+#include "../game/wm_records.h"
+#include "../game/wireless_data.h"
 #include "../game/wm_operations.h"
 #include "../game/wireless_library.h"
 #include <nitro/mi.h>
@@ -8,9 +10,6 @@
 
 typedef unsigned short u16;
 
-extern WmPortEvent gWmPortEvent;       /* the event for the ports */
-extern unsigned char gWmPortEvent_Mac[];   /* its mac */
-extern unsigned char gWmPortEvent_Ssid[];   /* its ssid */
 extern void OS_HaltForever(void);
 extern void MI_CpuCopyBytes(const void *src, void *dst, int size);
 

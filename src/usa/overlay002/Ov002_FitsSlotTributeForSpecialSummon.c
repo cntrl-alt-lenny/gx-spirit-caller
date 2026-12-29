@@ -44,16 +44,16 @@ int Ov002_FitsSlotTributeForSpecialSummon(Ov002Effect *effect, int player, int s
         }
         return Ov002_CountListableCards(effect->player, effect->id, level) != 0;
     case DEDICATION_THROUGH_LIGHT_AND_DARKNESS:
-        return Ov002_SlotMatchesCardId(player, slot, DARK_MAGICIAN);
+        return Ov002_SlotMatchesCardName(player, slot, DARK_MAGICIAN);
     case ULTRA_EVOLUTION_PILL:
         return Ov002_GetSlotType(player, slot) == 20;
     case 0x187e:
-        return Ov002_SlotMatchesCardId(player, slot, GEARFRIED_THE_IRON_KNIGHT);
+        return Ov002_SlotMatchesCardName(player, slot, GEARFRIED_THE_IRON_KNIGHT);
     case SPIRITUAL_EARTH_ART_KUROGANE:
         return Ov002_SlotHasAttribute(player, slot, 5);
     case PHOTON_GENERATOR_UNIT:
     case 0x19b5:
-        return Ov002_SlotMatchesCardId(player, slot, CYBER_DRAGON);
+        return Ov002_SlotMatchesCardName(player, slot, CYBER_DRAGON);
     case 0x1a2b:
     case 0x1a2c:
     case 0x1a2d:

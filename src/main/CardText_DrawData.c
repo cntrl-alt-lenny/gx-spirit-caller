@@ -1,3 +1,4 @@
+#include "game/card_file_data.h"
 #include "game/card_properties.h"
 #include "game/card_tables.h"
 
@@ -12,10 +13,6 @@
 #define GENRE_COUNT 34
 #define GENRE_ICONS 6
 
-extern char gCardTextUnknownAtk[];            /* "ATK/   ?" */
-extern char gCardAttackFormat[];            /* "ATK/%4d" */
-extern char gCardUnknownDefenseText[];            /* "DEF/   ?" */
-extern char gCardTextDefenceFormat[];            /* "DEF/%4d" */
 extern void *__memcpy(void *dst, const void *src, unsigned long n);
 extern void Card_ReadGenres(int card, int *genres);
 

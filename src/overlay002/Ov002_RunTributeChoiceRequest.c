@@ -1,3 +1,4 @@
+#include "game/ov002_request_values.h"
 #include "game/ov002_screen.h"
 #include "game/ov002_choice_ids.h"
 #include "game/ov002_turn.h"
@@ -7,8 +8,6 @@
 #include "game/ov002_leave_field.h"
 #include "game/ov002_prompt.h"
 #include "game/ov002_summon_materials.h"
-
-extern u16 gOv002_RequestReplyValues[];
 
 #include "game/ov002_screen_command.h"
 

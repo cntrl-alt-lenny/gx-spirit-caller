@@ -1,7 +1,6 @@
+#include "game/vram_callbacks.h"
+#include "game/texture_allocation.h"
 #include "game/texture_vram.h"
-
-extern void *gNNS_GfdTexVramAllocFunc, *gGfdFreeTexVramFunc;
-extern unsigned short gGfdTexVramSlotCount;
 
 void NNS_GfdInitFrmTexVramManager(unsigned int slots, int callbacks) {
     if (slots <= 2) {
@@ -12,7 +11,7 @@ void NNS_GfdInitFrmTexVramManager(unsigned int slots, int callbacks) {
     gGfdTexVramSlotCount = slots;
     NNS_GfdResetFrmTexVramState();
     if (callbacks) {
-        gNNS_GfdTexVramAllocFunc = (void *)NNS_GfdAllocFrmTexVram;
-        gGfdFreeTexVramFunc = (void *)NNS_GfdFreeFrmTexVram;
+        gNNS_GfdTexVramAllocFunc = NNS_GfdAllocFrmTexVram;
+        gGfdFreeTexVramFunc = NNS_GfdFreeFrmTexVram;
     }
 }

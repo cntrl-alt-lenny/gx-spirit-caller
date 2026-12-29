@@ -34,4 +34,6 @@ typedef struct CardFiles {
     CardLink *links;
 } CardFiles;                        /* 0x3c bytes */
 
+extern CardFiles gDuelSelectCardDataWork;
+
 #endif

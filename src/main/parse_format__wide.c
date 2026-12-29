@@ -1,9 +1,8 @@
+#include "game/runtime_data.h"
 #include "game/format_text.h"
 #include "game/base_ten.h"
 
 typedef unsigned short u16;
-
-extern const u16 gWideCharClasses[];
 
 const u16 *parse_format__wide(const u16 *p, int **args, WidePrintfFormat *out) {
     WidePrintfFormat f;

@@ -28,7 +28,7 @@ int Ov002_ResolveDestroySwordsAndGrantEffect(Ov002Effect *effect) {
         {
             u8 parameter = countdown & 15;
             u32 kind = (parameter << 4) | 1;
-            Ov002_AddPlayerEffect(player, effect->id, (u16)kind, 0);
+            Ov002_QueueAddPlayerEffect(player, effect->id, (u16)kind, 0);
         }
     }
     return 0;

@@ -1,3 +1,4 @@
+#include "game/ov002_position.h"
 #include "game/ov002_oam.h"
 #include "game/angle_tables.h"
 #include "game/ov002_field_selection.h"
@@ -8,8 +9,6 @@ struct Ov002BoardView;
 #include "game/ov002_view.h"
 #include "game/ov002_turn.h"
 
-typedef struct { int x, y; } Point;
-
 #define ATTR01_POSITION_MASK (ATTR01_X(-1) | ATTR01_Y(-1))
 #define ATTR2_TILE_MASK 0x3ff
 #define RGB(red, green, blue) ((red) | ((green) << 5) | ((blue) << 10))
@@ -17,24 +16,24 @@ typedef struct { int x, y; } Point;
 /* Places of the marker pictures in sprite memory; a tile number counts steps of 128 bytes. */
 enum { MARKER_PICTURE = 0xb980, MARKER_STEP = 0x200, DECK_ARROW_STEP = 0x400 };
 
-extern void Ov002_GetBoardPosition(Point *out, Ov002BoardEntries *board, int player, int area, int index);
+extern void Ov002_GetBoardPosition(Ov002Point *out, Ov002BoardEntries *board, int player, int area, int index);
 
 /* While a choice is open, marks what can be picked among the areas below REMOVED and the hand cards
  * in view, or only the local player's deck when it is time to draw. The markers of the touched card
- * move faster. Then draws the cursor itself, in other colours if Ov002_IsCursorOnOpponentCard. */
+ * move faster. Then draws the cursor itself, in other colours if Ov002_ShouldTreatCursorAsOpposing. */
 void Ov002_DrawBoardCursor(Ov002BoardMarkers *self) {
     int colours[6];
     Sprite sprite;
-    Point deck, zone, card;
+    Ov002Point deck, zone, card;
     Sprite cursor;
-    Point cursorPosition;
-    Point deckResult, zoneResult, cardResult, cursorResult;
+    Ov002Point cursorPosition;
+    Ov002Point deckResult, zoneResult, cardResult, cursorResult;
     int normalPicture, touchedPicture, player, i, touched, picture, n, alpha;
 
     if (gOv002_ActionMenu.active != 0) {
         sprite.attr01 = ATTR01_32X32;
         sprite.attr2 = ATTR2_PALETTE(3) | ATTR2_PRIORITY(1) | MARKER_PICTURE / 128;
-        if (Ov002_IsKind1SelectionActive(&gOv002_ActionMenu.active) != 0) {
+        if (Ov002_IsDrawSelectionActive(&gOv002_ActionMenu.active) != 0) {
             Ov002_GetBoardPosition(&deckResult, &self->entries, DUEL_INFO.localPlayer, DECK, 0);
             deck = deckResult;
             n = gSharedState.frame;
@@ -113,7 +112,7 @@ void Ov002_DrawBoardCursor(Ov002BoardMarkers *self) {
         cursor.attr2 = (cursor.attr2 & ~ATTR2_TILE_MASK) | 4;
     }
     NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, &cursor, 1);
-    if (Ov002_IsCursorOnOpponentCard(self) != 0) {
+    if (Ov002_ShouldTreatCursorAsOpposing(self) != 0) {
         colours[0] = 31;
         colours[1] = 24;
         colours[2] = 28;

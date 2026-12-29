@@ -5,7 +5,7 @@ int Ov002_IsHandAnimating(Ov002HandView *hand) {
     Ov002BoardCard *card = hand->cards;
 
     for (i = 0; i < HAND_WINDOW; i++, card++) {
-        if (Ov002_GetCardAnimationDelay(card)) {
+        if (Ov002_GetCardAnimationBusyValue(card)) {
             return 1;
         }
     }

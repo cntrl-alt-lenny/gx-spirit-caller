@@ -82,4 +82,15 @@ struct TrunkAndListAnimations {
 };
 extern struct TrunkAndListAnimations gTrunkAndListAnimations;
 
+extern ScriptBackgroundData gTrunkBackgrounds[];
+extern ScriptSpriteData gTrunkSprites[];
+extern ScriptModelData gEffectModelData[];
+extern ScriptModelData gMonplaneModels[];
+extern ScriptModelData gMonplaneGuardModels[];
+extern ScriptModelData gDuelModelData[];
+extern ScriptModelData gFMagicModelData[];
+extern ScriptMeshData gDuelEffectSubMeshes[];
+extern ScriptModelData gDuelResultModelData[];
+extern ScriptSpriteData gRecipeListSprites[];
+
 #endif

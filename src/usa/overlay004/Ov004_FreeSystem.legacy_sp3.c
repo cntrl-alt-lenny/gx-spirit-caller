@@ -7,7 +7,7 @@ void Ov004_FreeSystem(void) {
     REG_DB_DISPCNT &= ~DISPLAY_ON;
     Ov004_ResetPowerLed();
     Ov004_EndInput();
-    Ov004_RestoreInterrupts();
+    Ov004_RestoreIrqMaskAndVBlankHandler();
     Ov004_EndSound();
     Ov004_FreeSpriteLists();
     Ov004_FreeOam();

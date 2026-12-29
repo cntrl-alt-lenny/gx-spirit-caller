@@ -1,9 +1,8 @@
 /* Takes one received ARP packet: gives the sender to the ARP cache, answers a request for our
  * address, and notes a reply that shows another host has our address. */
+#include "game/cps_data.h"
 #include "game/network_packets.h"
 #include "game/cps.h"
-
-extern u8 gCpsIpConflict; /* another host answered for our address */
 
 void dispatch_arp(CpsArpPacket *packet, unsigned int size) {
     u16 operation;

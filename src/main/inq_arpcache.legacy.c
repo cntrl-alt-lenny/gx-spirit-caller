@@ -1,12 +1,11 @@
 /* The MAC address for an IP address: our own, the broadcast one, or from the cache (NULL when it
  * is not there). Finding an entry counts as a use of it. */
+#include "game/cps_data.h"
 #include "game/network_packets.h"
 #include <nitro/os_irq.h>
 #include <nitro/os_time.h>
 
 #include "game/cps.h"
-
-extern u8 gCpsBroadcastMacAddress[];
 
 void *inq_arpcache(int address) {
     enum { ENTRY_SIZE = sizeof(CpsArpEntry), TICK_OFFSET = ENTRY_SIZE - sizeof(u16) };

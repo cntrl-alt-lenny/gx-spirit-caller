@@ -1,11 +1,10 @@
+#include "game/cartridge_state.h"
+#include "game/thread_state.h"
 #include "game/card_service.h"
 
 #include <nitro/mi.h>
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
-
-extern int gCartridgeRomOffset;
-extern OSThread *gOsThreadInfo[];
 
 void CARDi_ReadRom(unsigned int a, int b, void *c, int d, void (*e)(void *), void *f, int g) {
     CardService *const base = &gCartridgeState;
@@ -42,6 +41,6 @@ void CARDi_ReadRom(unsigned int a, int b, void *c, int d, void (*e)(void *), voi
         CARDi_SetTask(CARDi_ReadRomSyncCore);
         return;
     }
-    base->requestThread = gOsThreadInfo[1];
+    base->requestThread = gOsThreadInfo.current;
     CARDi_ReadRomSyncCore(base);
 }

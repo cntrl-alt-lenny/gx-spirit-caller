@@ -65,7 +65,7 @@ void Story_HandleChapter29(StoryRequest *event) {
         break;
     case 6:
         event->chapterScript = CHAPTER_SCRIPT(29, 6, 0);
-        SysWork_OpenPlace(ACADEMY_INFIRMARY);
+        Academy_OpenPlace(ACADEMY_INFIRMARY);
         return;
     }
 }

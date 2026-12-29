@@ -4,7 +4,7 @@
 #include "game/ov011_core.h"
 
 /* Back to the choice, after a menu that was closed. */
-void Ov011_CancelWalk(void) {
+void Ov011_ResumeMapAfterMenu(void) {
     MapWork *map = &gOv011_Map;
 
     gOv011_MapScene.work.step = STEP_READY;
@@ -152,7 +152,7 @@ void Ov011_UpdateViewChange(void) {
         if (timer < 256) {
             map->viewTimer = 0;
             Ov000_SetBrightness(0, 0);
-            if (Ov011_IsScriptOver()) {
+            if (Ov011_IsMapScriptIdle()) {
                 Ov000_DrawText(GameText_Get(TEXT_TOUCH_AN_AREA), 0);
             }
             map->updateChoice = 1;
@@ -178,7 +178,7 @@ int Ov011_GetGoal(void) {
 /* Runs a script before the player can choose. */
 void Ov011_StartStory(int kind) {
     gOv011_MapScene.work.scriptKind = kind;
-    Ov011_StartScript();
+    Ov011_RequestMapScript();
     Ov011_StopHighlight();
     gOv011_MapScene.work.step = STEP_SCRIPT;
 }
@@ -194,7 +194,7 @@ int Ov011_UpdateArrival(void) {
         if (map->goalDuelist) {
             map->step = STEP_GO_TO_GOAL;
         } else if (map->scriptKind == SCRIPT_MEETING) {
-            Ov011_StartScript();
+            Ov011_RequestMapScript();
             map->step = STEP_SCRIPT;
         } else {
             StoryEvent_SetTrigger(5);
@@ -209,9 +209,9 @@ int Ov011_UpdateArrival(void) {
         break;
     case STEP_SCRIPT:
         if (map->goalStarted && !map->goalDuelist) {
-            Ov011_StartScript();
+            Ov011_RequestMapScript();
             map->goalStarted = 0;
-        } else if (Ov011_IsScriptOver() && !map->goalDuelist) {
+        } else if (Ov011_IsMapScriptIdle() && !map->goalDuelist) {
             if (SysWork_GetNextScene()) {
                 if (!SYSTEM_WORK()->noFade) {
                     Ov000_FadeOut(0, 16);
@@ -340,7 +340,7 @@ int Ov011_UpdateChoosing(void) {
             map->step++;
         } else {
             if (Ov011_GetSlotKind(map->targetSlot) == SLOT_PLACE) {
-                if (Ov011_GetDuelistInPlace(Ov011_GetSlotPlace(map->targetSlot))) {
+                if (Ov011_FindDuelistToTalkToInPlace(Ov011_GetSlotPlace(map->targetSlot))) {
                     map->step = STEP_ENTER;
                 } else {
                     openMenu(heading, choices);
@@ -362,7 +362,7 @@ int Ov011_UpdateChoosing(void) {
         Ov011_UpdatePlaces();
         if (Ov000_IsMenuDone()) {
             if (Ov000_GetMenuChoice() == 0) {
-                Ov011_CancelWalk();
+                Ov011_ResumeMapAfterMenu();
             } else if (Ov000_IsButtonChosen(&map->buttons[BUTTON_PDA])) {
                 Ov011_LeaveMap();
             } else if (Ov000_IsButtonChosen(&map->buttons[BUTTON_DISK])) {
@@ -373,7 +373,7 @@ int Ov011_UpdateChoosing(void) {
                     map->step = STEP_ENTER;
                     break;
                 case 2:                         /* "Go to another location" */
-                    Ov011_CancelWalk();
+                    Ov011_ResumeMapAfterMenu();
                     break;
                 }
             }
@@ -388,7 +388,7 @@ int Ov011_UpdateChoosing(void) {
         break;
     case STEP_AFTER_SCRIPT:
         Ov011_UpdatePlaces();
-        if (Ov011_IsScriptOver()) {
+        if (Ov011_IsMapScriptIdle()) {
             if (SysWork_GetNextScene()) {
                 Ov011_LeaveMap();
                 Ov011_StopHighlight();

@@ -10,7 +10,7 @@ int Ov002_StandbyBottomlessShiftingSand(int player) {
     if (gOv002_Duel.players[player & 1].handCount <= 4) {
         for (slot = FIRST_BACK_ROW; slot < FIELD_SLOT; slot++) {
             if (Ov002_IsCardActiveAt(player, slot, BOTTOMLESS_SHIFTING_SAND) != 0) {
-                Ov002_DestroySlotByCardId(player, slot, 0, 0);
+                Ov002_DestroySlotBySourceId(player, slot, 0, 0);
                 return 0;
             }
         }

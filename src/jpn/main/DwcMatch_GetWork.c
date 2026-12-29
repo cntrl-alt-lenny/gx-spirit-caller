@@ -1,6 +1,6 @@
 #include "../game/dwc_match.h"
 
-extern void *gDwcMatchWork;
+extern DwcMatchWork *gDwcMatchWork;
 
 void *DwcMatch_GetWork(void) {
     return gDwcMatchWork;

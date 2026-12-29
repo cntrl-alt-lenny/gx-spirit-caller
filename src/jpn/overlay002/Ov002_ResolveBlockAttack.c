@@ -1,7 +1,6 @@
+#include "../game/ov002_player_fields.h"
 #include "../game/ov002_battle.h"
 #include "../game/ov002_summon.h"
-
-extern char gOv002_Duel_BattlePosition[];
 
 int Ov002_ResolveBlockAttack(Ov002Effect *effect) {
     int location;

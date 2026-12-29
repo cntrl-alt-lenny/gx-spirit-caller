@@ -1,10 +1,10 @@
+#include "../game/dwc_ap.h"
+#include "../game/dwc_ap_scan.h"
 #include <runtime/string_compare.h>
 
 #include "../game/dwc_session.h"
 
-typedef struct entry_0203e204_t entry_0203e204_t;
-extern int DwcAp_GetUsbOrShapKind(DwcApFound *rec);
-extern int DwcAp_ClassifyFreeSpot(entry_0203e204_t *rec);
+extern int DwcAp_ClassifyFreeSpot(DwcApFound *rec);
 
 /* Return the first match and mark later candidates. Each subsequent call takes and clears
  * one marked match until none remain. */
@@ -22,7 +22,7 @@ unsigned char DwcAp_NextMatchingNetworkKind(DwcApWork *work) {
                 result = 0;
             }
         } else if (network->ssidLength == 8) {
-            result = DwcAp_ClassifyFreeSpot((entry_0203e204_t *)network);
+            result = DwcAp_ClassifyFreeSpot(network);
             if (result != 0) {
                 matches++;
             } else {

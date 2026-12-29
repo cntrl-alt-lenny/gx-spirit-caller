@@ -1,21 +1,7 @@
 /* gStaffRollPairGameScript: the script of the pair game with the 3D cards in the credits (Ov021_DealCards). */
+#include "../../game/staff_roll_scripts.h"
 #include "../../game/script_lists.h"
 #include "../../game/script_objects.h"
-
-extern unsigned int gStaffRollPairGameTheEndSpriteCommands[];
-extern unsigned int gStaffRollPairGameModel0Commands[];
-extern unsigned int gStaffRollPairGameModel1Commands[];
-extern unsigned int gStaffRollPairGameCursorCommands[];
-extern unsigned int gStaffRollPairGamePairMark0Commands[];
-extern unsigned int gStaffRollPairGamePairMark1Commands[];
-extern unsigned int gStaffRollPairGameFirstTileCommands[];
-extern unsigned int gStaffRollPairGameSharedTileCommands[];
-extern unsigned int gStaffRollPairGamePicture0Commands[];
-extern unsigned int gStaffRollPairGamePicture1Commands[];
-extern unsigned int gStaffRollPairGameModelCommands17[];
-extern unsigned int gStaffRollPairGameModelCommands18[];
-extern unsigned int gStaffRollPairGameModelCommands19[];
-extern unsigned int gStaffRollPairGameModelCommands20[];
 
 ScriptList25 gStaffRollPairGameScript = {
     {

@@ -1,22 +1,16 @@
+#include "game/scene_random.h"
 #include "game/duelist.h"
 #include "game/system_calls.h"
 #include "game/card_tables.h"
 
 /* If the chosen list is empty, try the next kind. A negative one ends the list. */
 typedef unsigned long long u64;
-typedef struct {
-    u64 state;
-    u64 multiplier;
-    u64 increment;
-} RandomState;
-
-extern RandomState gRandom;
 struct SavedSystem;
 
-static inline unsigned int randomIndex(RandomState *rng, unsigned int limit) {
-    u64 state = rng->multiplier * rng->state + rng->increment;
+static inline unsigned int randomIndex(SceneRandom *rng, unsigned int limit) {
+    u64 state = rng->multiplier * rng->seed + rng->increment;
 
-    rng->state = state;
+    rng->seed = state;
     if (limit == 0) {
         return (unsigned int)(state >> 32);
     }

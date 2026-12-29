@@ -1,11 +1,8 @@
+#include "game/rtc_date.h"
 #include "../game/clock_read.h"
 #include "../game/rtc_state.h"
 
-typedef struct {
-    int year, month, day, weekday;
-} Date;
-
-extern int RTC_GetDayOfWeek(Date *date);
+extern int RTC_GetDayOfWeek(RtcDate *date);
 extern int RTCi_WriteRawStatus2Async();
 
 typedef struct {
@@ -46,7 +43,7 @@ typedef struct {
 
 void RtcCommonCallback(int unused, unsigned int message, int error) {
     void (*callback)(int, int);
-    Date *out;
+    RtcDate *out;
     int result;
     unsigned int type;
     unsigned int status;

@@ -36,7 +36,7 @@ void Sound_ApplyPendingStreamCursor(SoundStreamPlayer *player, SoundStreamCursor
     }
     *dest = *source;
     Sound_ResetStreamBlockFill(dest);
-    dest->channels[1].sub = 0xff;
-    dest->channels[0].sub = 0xff;
+    dest->channels[1].adpcm.channel = 0xff;
+    dest->channels[0].adpcm.channel = 0xff;
     player->flags &= ~SOUND_STREAM_COPY_PENDING;
 }

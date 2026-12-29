@@ -10,8 +10,7 @@ struct GsServer {
     unsigned short port;
     unsigned int privateAddress;        /* 0x08 */
     unsigned short privatePort;
-    unsigned int unk10;                 /* an address, matched in replies on the engine's socket
-                                         * unk24 */
+    unsigned int replyAddress;
     unsigned char state;                /* 0x14: GS_SERVER_... */
     unsigned char listFlags;            /* 0x15: GS_ENTRY_... */
     HashTable *keys;                    /* 0x18: of GsServerKey */

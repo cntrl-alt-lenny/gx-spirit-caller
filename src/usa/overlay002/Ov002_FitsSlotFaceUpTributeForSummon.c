@@ -25,9 +25,9 @@ int Ov002_FitsSlotFaceUpTributeForSummon(Ov002Effect *effect, int player, int sl
     }
     switch (effect->id) {
     case MULTIPLY:
-        return Ov002_SlotMatchesCardId(player, slot, KURIBOH);
+        return Ov002_SlotMatchesCardName(player, slot, KURIBOH);
     case 0x167d:
-        return Ov002_SlotMatchesCardId(player, slot, DARK_MAGICIAN);
+        return Ov002_SlotMatchesCardName(player, slot, DARK_MAGICIAN);
     case NINJITSU_ART_OF_TRANSFORMATION:
         return Card_IsNinja(Ov002_GetSlotCardId(player, slot));
     default:

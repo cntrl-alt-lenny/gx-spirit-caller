@@ -1,6 +1,5 @@
+#include "../game/cartridge_state.h"
 #include "../game/card_service.h"
-
-extern int gCartridgeRomOffset;       /* added to every ROM address in CARDi_ReadRom */
 
 void CARD_Init(void) {
     CardService *service = &gCartridgeState;

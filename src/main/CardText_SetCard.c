@@ -21,7 +21,7 @@ void CardText_SetCard(int id) {
     if (gCardText.id == id && gCardText.redraw == 0) {
         return;
     }
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     switch (gCardText.mode) {
     case CARD_SHOW_ALL:
     default:

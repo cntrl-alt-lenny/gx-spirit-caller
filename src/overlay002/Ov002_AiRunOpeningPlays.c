@@ -1,7 +1,6 @@
+#include "game/ov002_card_tables.h"
 #include "game/ov002_ai.h"
 #include "game/ov002_turn.h"
-
-extern const Ov002AiRule gOv002_AiOpeningPlayRules[67];
 
 int Ov002_AiRunOpeningPlays(void) {
     int player = TURN.turnPlayer;
@@ -10,7 +9,7 @@ int Ov002_AiRunOpeningPlays(void) {
 
     switch (AI_STATE.substep) {
     case 0:
-        rule = gOv002_AiOpeningPlayRules;
+        rule = (const Ov002AiRule *)gOv002_AiOpeningPlayRules;
         for (i = 0; i < 67; i++) {
             if (Ov002_AiTryActivateCard(player, rule) != 0) {
                 return 0;

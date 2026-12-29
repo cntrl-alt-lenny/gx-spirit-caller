@@ -1,7 +1,6 @@
+#include "../game/profile_text.h"
 #include "../game/buddy_profiles.h"
 #include "../game/buddy_service.h"
-
-extern char gGpiDisconnectedError[];
 
 /* Forgets one buddy request of the profile, without an answer to it. */
 int Gp_DiscardBuddyRequest(GpConnection **connection, int profileId) {

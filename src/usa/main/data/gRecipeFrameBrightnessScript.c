@@ -1,8 +1,7 @@
+#include "../../game/list_scripts.h"
 #include "../../game/script_commands.h"
 
 #include "../../game/script_fragments.h"
-extern u32 gRecipeFrameBrightnessPulse[];
-extern u32 gRecipeFrameFadeIn[];
 
 u32 gRecipeFrameBrightnessScript[9] = {
     SC_JUMP_IF(OPERAND_NUMBER, SC_BITS_SET, 0, 0x10, 0, gRecipeFrameFadeIn),

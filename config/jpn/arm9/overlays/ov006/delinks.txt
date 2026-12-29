@@ -138,7 +138,7 @@ src/jpn/overlay006/Ov006_GetSectionStart.c:
 src/jpn/overlay006/Ov006_GetCardAmount.c:
     complete
     .text start:0x021b6e50 end:0x021b6f10
-src/jpn/overlay006/Ov006_CountSameCards.c:
+src/jpn/overlay006/Ov006_CountCardsWithSameName.c:
     complete
     .text start:0x021b6f10 end:0x021b6ffc
 src/jpn/overlay006/Ov006_FindCardOverLimit.c:
@@ -186,10 +186,10 @@ src/jpn/overlay006/ov006_021b7be0.c:
     complete
     .text start:0x021b7be0 end:0x021b7bfc
 
-src/jpn/overlay006/Ov006_FillTrunk.c:
+src/jpn/overlay006/Ov006_ResetListsAndFillTrunk.c:
     complete
     .text start:0x021b7bfc end:0x021b7cb0
-src/jpn/overlay006/Ov006_FillTrunkFromPack.c:
+src/jpn/overlay006/Ov006_ResetListsAndFillTrunkFromPack.c:
     complete
     .text start:0x021b7cb0 end:0x021b7d80
 src/jpn/overlay006/Ov006_TakeDeckFromTrunk.c:

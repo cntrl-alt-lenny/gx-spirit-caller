@@ -1,3 +1,5 @@
+#include "game/ov002_position.h"
+#include "game/ov002_status.h"
 #include "game/ov002_oam.h"
 #include "game/angle_tables.h"
 #include "game/ov002_attack.h"
@@ -9,12 +11,11 @@
 
 typedef unsigned short u16;
 typedef unsigned int u32;
-typedef struct { int x, y; } Point;
-typedef struct { u32 packed; u16 tile; } ArrowSprite;
+
 extern void MTX_Rot22_(int *matrix, int a, int b);
 extern u16 FX_Atan2Idx(int y, int x);
 /* A returned point supplies the output pointer before the four arguments. */
-extern void Ov002_GetBoardPosition(Point *out, Ov002BoardEntries *board, int player, int area, int index);
+extern void Ov002_GetBoardPosition(Ov002Point *out, Ov002BoardEntries *board, int player, int area, int index);
 
 /* The arrow turns towards the target, then travels from the attacker to it. */
 void Ov002_DrawAttackArrows(Ov002BoardView *board) {
@@ -22,17 +23,17 @@ void Ov002_DrawAttackArrows(Ov002BoardView *board) {
     int x;
     int y;
     int matrix[4];
-    ArrowSprite arrow;
-    Point start, end, pos;
+    Ov002StatusSprite arrow;
+    Ov002Point start, end, pos;
 
     if (board->arrowState == ARROW_OFF) {
         return;
     }
-    arrow.packed = 0x80002000;
+    arrow.attr = 0x80002000;
     arrow.tile = 0x1529;
     if (board->arrowState >= ARROW_AIM) {
         {
-            Point point;
+            Ov002Point point;
             Ov002_GetBoardPosition(&point, &board->entries, board->attacker, board->attackerSlot,
                     0);
             start = point;
@@ -42,18 +43,18 @@ void Ov002_DrawAttackArrows(Ov002BoardView *board) {
                 Touch_GetPoint(&end.x, &end.y);
             } else {
                 Ov002BoardLocation *cursor = &board->cursor.location;
-                Point point;
+                Ov002Point point;
                 Ov002_GetBoardPosition(&point, &board->entries, cursor->player, cursor->area,
                         cursor->index);
                 end = point;
             }
         } else {
             if (board->targetSlot > LAST_MONSTER_SLOT) {
-                Point point;
+                Ov002Point point;
                 Ov002_GetBoardPosition(&point, &board->entries, board->target, 7, 0);
                 end = point;
             } else {
-                Point point;
+                Ov002Point point;
                 Ov002_GetBoardPosition(&point, &board->entries, board->target, board->targetSlot,
                         0);
                 end = point;
@@ -82,18 +83,18 @@ void Ov002_DrawAttackArrows(Ov002BoardView *board) {
         MTX_Rot22_(matrix, gSinCosTable[(angle >> 4) * 2], gSinCosTable[(angle >> 4) * 2 + 1]);
         x -= (angle > 0 && angle <= 0x8000 ? 1 : 0);
         y -= (angle > 0x4000 && angle <= 0xc000 ? 1 : 0);
-        arrow.packed = (arrow.packed & 0xfe00ff00) | ((y - 16) & 255) | ((u32)((x - 16) << 23) >>
+        arrow.attr = (arrow.attr & 0xfe00ff00) | ((y - 16) & 255) | ((u32)((x - 16) << 23) >>
                 7);
         {
             int affine = NNS_G2dEntryOamManagerAffine(&gOv002_BoardOamManager, matrix);
-            arrow.packed = (arrow.packed & 0xc1fffcff) | 0x100 | (affine << 25);
+            arrow.attr = (arrow.attr & 0xc1fffcff) | 0x100 | (affine << 25);
             arrow.tile = (arrow.tile & ~0x3ff) | 0x131;
         }
         NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, &arrow, 1);
         if (board->arrowProgress > ARROW_TURN_END) {
             start.x -= (angle > 0 && angle <= 0x8000 ? 1 : 0);
             start.y -= (angle > 0x4000 && angle <= 0xc000 ? 1 : 0);
-            arrow.packed = (arrow.packed & 0xfe00ff00) | ((start.y - 16) & 255) | ((u32)((start.x -
+            arrow.attr = (arrow.attr & 0xfe00ff00) | ((start.y - 16) & 255) | ((u32)((start.x -
                     16) << 23) >> 7);
             arrow.tile = (arrow.tile & ~0x3ff) | 0x139;
             NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, &arrow, 1);
@@ -116,7 +117,7 @@ void Ov002_DrawAttackArrows(Ov002BoardView *board) {
         if (!SLOT(board->attacker, slot).card.id) {
             continue;
         }
-        if (Ov002_GetCardAnimationDelay(Ov002_FetchBoardCardEntry(&board->entries, board->attacker,
+        if (Ov002_GetCardAnimationBusyValue(Ov002_FetchBoardCardEntry(&board->entries, board->attacker,
                 slot, 0)) != 0) {
             continue;
         }
@@ -124,13 +125,13 @@ void Ov002_DrawAttackArrows(Ov002BoardView *board) {
             continue;
         }
         {
-            Point point;
+            Ov002Point point;
             Ov002_GetBoardPosition(&point, &board->entries, board->attacker, slot, 0);
             pos = point;
         }
-        arrow.packed = (arrow.packed & 0xfe00ff00) | ((pos.y - 16) & 255) | ((u32)((pos.x - 16) <<
+        arrow.attr = (arrow.attr & 0xfe00ff00) | ((pos.y - 16) & 255) | ((u32)((pos.x - 16) <<
                 23) >> 7);
-        arrow.packed = (arrow.packed & 0xc1fffcff) |
+        arrow.attr = (arrow.attr & 0xc1fffcff) |
                 (board->attacker == (DUEL_INFO.localPlayer ^ 1) ? 0x30000000 : 0);
         arrow.tile = (arrow.tile & ~0x3ff) | 0x129;
         NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, &arrow, 1);

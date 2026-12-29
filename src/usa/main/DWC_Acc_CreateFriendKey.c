@@ -4,11 +4,11 @@
 typedef struct {
     int profileId;   /* sp[0] */
     unsigned int gameCode;   /* sp[4] */
-} rec_t;
+} FriendKeyInput;
 
 unsigned long long DWC_Acc_CreateFriendKey(int profileId, unsigned int gameCode) {
     unsigned char work[0x100];
-    rec_t rec;
+    FriendKeyInput rec;
     rec.profileId = profileId;
     rec.gameCode = gameCode;
     MATHi_CRC8InitTable(work, 7);

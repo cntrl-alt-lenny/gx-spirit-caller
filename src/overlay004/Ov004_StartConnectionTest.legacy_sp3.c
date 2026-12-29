@@ -1,8 +1,7 @@
+#include "game/ov004_connection_settings.h"
 #include "game/dwc_ap.h"
 #include "ov004_wifi.h"
 #include "game/dwc_session.h"
-
-extern const DwcLinkSettings gOv004_ConnectionTestParams;
 
 void Ov004_StartConnectionTest(void) {
     WifiProfile *settings = Ov004_GetProfile();

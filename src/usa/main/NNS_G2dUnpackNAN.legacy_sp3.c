@@ -1,16 +1,6 @@
+#include "game/animation_bank.h"
 #include "../game/cell_animation.h"
 #include "../game/library_objects.h"
-
-/* An animation bank as loaded: the pointers are still offsets. */
-typedef struct {
-    unsigned short sequenceCount;
-    unsigned short unk02;
-    int sequences; /* 0x04: from the bank */
-    int frames;    /* 0x08 */
-    int contents;  /* 0x0c */
-    int unk10;
-    int extended;  /* 0x14: a block with more data per sequence and frame, 0 if none */
-} AnimBankFile;
 
 /* Extended offsets start after the block header. */
 typedef struct {
@@ -28,18 +18,18 @@ typedef struct {
 
 /* Turns the offsets of a loaded animation bank into pointers. */
 void NNS_G2dUnpackNAN(void *bank) {
-    AnimBankFile *file = (AnimBankFile *)bank;
+    AnimationBank *file = (AnimationBank *)bank;
     unsigned short i, j;
     G2dAnimSequence *sequences;
     char *frames, *contents;
 
-    file->sequences += (int)file;
+    file->sequenceOffset += (int)file;
     file->frames += (int)file;
     file->contents += (int)file;
-    sequences = (G2dAnimSequence *)file->sequences;
+    sequences = file->sequences;
     frames = (char *)file->frames;
     contents = (char *)file->contents;
-    for (i = 0; i < file->sequenceCount; i++) {
+    for (i = 0; i < file->count; i++) {
         sequences[i].frames = (G2dAnimFrame *)(frames + (int)sequences[i].frames);
         for (j = 0; j < sequences[i].frameCount; j++) {
             sequences[i].frames[j].content = (void *)(contents + (int)sequences[i].frames[j].content);

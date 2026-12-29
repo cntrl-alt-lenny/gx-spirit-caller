@@ -83,7 +83,7 @@ src/usa/overlay009/Ov009_FindTouchedKey.c:
 src/usa/overlay009/Ov009_GetKeyCode.c:
     complete
     .text start:0x021ace3c end:0x021acf18
-src/usa/overlay009/Ov009_CheckPassword.c:
+src/usa/overlay009/Ov009_SubmitPassword.c:
     complete
     .text start:0x021acf18 end:0x021ad0dc
 src/usa/overlay009/Ov009_IsCardAvailable.c:

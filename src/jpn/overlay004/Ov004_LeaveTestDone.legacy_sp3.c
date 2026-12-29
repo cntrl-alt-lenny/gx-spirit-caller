@@ -3,10 +3,10 @@
 void Ov004_LeaveTestDone(void) {
     int value;
 
-    if (Ov004_IsFading(UI_TOP)) {
+    if (Ov004_IsFadeOrDelayRunning(UI_TOP)) {
         return;
     }
-    if (Ov004_IsFading(UI_BOTTOM)) {
+    if (Ov004_IsFadeOrDelayRunning(UI_BOTTOM)) {
         return;
     }
     if (Ov004_IsStepBarNotClosing() == 0) {

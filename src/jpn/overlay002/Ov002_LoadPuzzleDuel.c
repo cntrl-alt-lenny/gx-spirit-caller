@@ -1,14 +1,11 @@
+#include "../game/ov002_duel_info.h"
 #include "../game/ov002_turn.h"
 #include "../game/ov002_prompt.h"
 #include "../game/ov002_queue.h"
 
-/* Setup also uses the word immediately after the two player types. */
-typedef struct {
-    int randomSeed, localPlayer, playerType[2], startingPlayer;
-} DuelSetup;
-#define SETUP (*(DuelSetup *)&DUEL_INFO)
 enum { SCREEN_LIFE_POINTS = 13, SCREEN_REFRESH_PILE = 20 };
 
+/* The full list changes the order of stores during setup. */
 extern u32 gOv002_CardList[];
 #define STAGED_COUNT gOv002_CardList[3]
 
@@ -64,19 +61,18 @@ void Ov002_LoadPuzzleDuel(char *script, ...) {
         node->kind = 0;
         effectIndex++;
     }
-    side = SETUP.startingPlayer;
+    side = DUEL_INFO.startingPlayer;
     STAGED_COUNT = 0;
     DUEL.turnPlayer = side;
-    Ov002_QueueCommand((SETUP.startingPlayer ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_DRAW_CARDS, 0,
-            (u16)DUEL.players[SETUP.startingPlayer & 1].handCount, 0);
+    Ov002_QueueCommand((DUEL_INFO.startingPlayer ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_DRAW_CARDS, 0,
+            (u16)DUEL.players[DUEL_INFO.startingPlayer & 1].handCount, 0);
     side = 1 - DUEL.turnPlayer;
     Ov002_QueueCommand((side ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_DRAW_CARDS, 0,
             (u16)DUEL.players[side & 1].handCount, 0);
     DUEL.players[0].handCount = 0;
     DUEL.players[1].handCount = 0;
     if (DUEL.duelKind == PUZZLE_DUEL) {
-        /* All 45 EUR puzzles specify MAIN1 (2), so this queues Standby (13).
-         * The duel loop resets stepState, so turn step 3 normally starts Main 1. */
+        /* The duel loop resets stepState, so turn step 3 normally starts Main 1. */
         Ov002_QueueCommand(
                 (u16)((DUEL.phase + 11) | (DUEL_INFO.localPlayer ? DUEL_CMD_PLAYER_BIT : 0)), 0, 0,
                 0);

@@ -72,7 +72,7 @@ int Ov002_StartDestinyHeroDasher(Ov002Effect *effect, Ov002Effect *previous) {
         return 0;
     case 4:
         Ov002_QueueShowHandCard(effect->player, effect->targets[0]);
-        Ov002_AddPlayerEffect(effect->player, effect->id, 5, effect->copy);
+        Ov002_QueueAddPlayerEffect(effect->player, effect->id, 5, effect->copy);
         return 1;
     }
     return 0;

@@ -15,10 +15,10 @@ int Ov002_DestroyNewerDuplicateMonster(int id) {
                         u32 flags = SLOT(player, otherSlot).flags;
                         if ((((flags >> 1) | (flags >> 2)) & 1) == 0) {
                             if (SLOT(player, slot).serial > SLOT(player, otherSlot).serial) {
-                                Ov002_DestroySlotByCardId(player, slot, 0, 0);
+                                Ov002_DestroySlotBySourceId(player, slot, 0, 0);
                                 return 1;
                             } else {
-                                Ov002_DestroySlotByCardId(player, otherSlot, 0, 0);
+                                Ov002_DestroySlotBySourceId(player, otherSlot, 0, 0);
                                 return 1;
                             }
                         }

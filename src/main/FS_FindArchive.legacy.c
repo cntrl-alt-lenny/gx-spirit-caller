@@ -1,7 +1,6 @@
+#include "game/file_archives.h"
 #include <nitro/os_irq.h>
 #include "game/file_system.h"
-
-extern FSArchive *gFsArchiveList;
 
 FSArchive *FS_FindArchive(const char *name, int length) {
     int key = FSi_GetPackedName(name, length);

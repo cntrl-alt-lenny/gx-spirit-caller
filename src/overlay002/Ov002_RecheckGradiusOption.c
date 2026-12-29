@@ -17,7 +17,7 @@ int Ov002_RecheckGradiusOption(void) {
                     if (DUEL.players[(u8)target & 1].slots[(u8)((u16)target >> 8)].card.id != 0 &&
                             DUEL.players[(u8)target & 1].slots[(u8)((u16)target >> 8)].faceUp ==
                                     0) {
-                        Ov002_DestroySlotByCardId(player, slot, 0, 0);
+                        Ov002_DestroySlotBySourceId(player, slot, 0, 0);
                         return 1;
                     }
                 }

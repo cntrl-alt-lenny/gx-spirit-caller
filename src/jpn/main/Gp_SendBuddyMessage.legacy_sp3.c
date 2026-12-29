@@ -1,7 +1,6 @@
+#include "../game/profile_text.h"
 #include "../game/buddy_profiles.h"
 #include "../game/buddy_service.h"
-extern char gGpiDisconnectedError[];
-extern char gGpInvalidMessageError[];
 
 int Gp_SendBuddyMessage(GpConnection **connection, int profileId, char *text) {
     GpConnection *state;

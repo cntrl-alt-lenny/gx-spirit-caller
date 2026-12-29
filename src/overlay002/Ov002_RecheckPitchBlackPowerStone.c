@@ -25,7 +25,7 @@ int Ov002_RecheckPitchBlackPowerStone(void) {
                 if (((flags >> 6) & 1) == 0 &&
                         ((((flags >> 1) | (flags >> 2)) & 1) == 0 || EFFECTS.current != 0)) {
                     if (Ov002_GetSlotSpellCounterCount(player, slot) == 0) {
-                        Ov002_DestroySlotByCardId(player, slot, 0, 0);
+                        Ov002_DestroySlotBySourceId(player, slot, 0, 0);
                         return 1;
                     }
                 }

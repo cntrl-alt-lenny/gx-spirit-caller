@@ -1,11 +1,10 @@
+#include "../game/dwc_http_data.h"
 #include "../game/buddy_service.h"
 #include <runtime/string_compare.h>
 #include "../game/network_text.h"
 
 #include <nitro/os_sync.h>
 #include <runtime/stdio.h>
-
-extern char gDwcHttpContentLengthHeader[];
 
 #include "../game/dwc_http.h"
 

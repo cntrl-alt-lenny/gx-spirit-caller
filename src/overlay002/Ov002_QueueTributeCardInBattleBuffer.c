@@ -1,3 +1,4 @@
+#include "game/ov002_saved_slots.h"
 #include "game/card_ids.h"
 #include "game/ov002_areas.h"
 #include "game/ov002_battle.h"
@@ -8,7 +9,6 @@
 #include "game/ov002_queue.h"
 #include "game/ov002_queue_moves.h"
 
-extern Ov002Slot gOv002_SavedBattleSlots[];
 extern int Card_IsToken(int id);
 
 /* Tribute the saved attacker (0) or target (1). Return zero for an empty slot.

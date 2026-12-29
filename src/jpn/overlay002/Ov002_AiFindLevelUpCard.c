@@ -13,7 +13,7 @@ int Ov002_AiFindLevelUpCard(int player, int slotIndex) {
     if (Card_IsLvMonster(id) != 0) {
         last = Card_ListNamedSummonTargets(id, levels) - 1;
         if (id < levels[last]) {
-            if (Ov002_FindInHandById(player, levels[last]) >= 0 || Ov002_FindInDeckById(player,
+            if (Ov002_FindInHandByName(player, levels[last]) >= 0 || Ov002_FindInDeckByName(player,
                     levels[last]) >= 0) {
                 return levels[last];
             }

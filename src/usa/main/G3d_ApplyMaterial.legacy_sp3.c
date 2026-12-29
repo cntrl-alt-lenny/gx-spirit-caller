@@ -1,10 +1,8 @@
+#include "../game/model_globals.h"
 #include "../game/display_tables.h"
 
 #include <nnsys/g3d_ge.h>
 #include "../game/library_objects.h"
-
-extern G3dMatResult gG3dMaterialResults[];
-extern G3dGlobal gG3dGlobal;
 
 /* Recording stores results in any mode. Without that array, 0x40 can cache a result.
  * Both 0x20 and 0x40 can reuse one. */

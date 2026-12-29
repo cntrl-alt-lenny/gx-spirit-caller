@@ -32,7 +32,7 @@ void SOCLi_StartupCPS(void) {
     } else {
         settings->receiveBuffer = gSoclConfig->alloc(settings->receiveBufferSize);
     }
-    mtu = config->unk30;
+    mtu = config->mtu;
     streamBufferSize = config->streamRecvBufferSize;
     if (!mtu) {
         mtu = 576;
@@ -54,7 +54,7 @@ void SOCLi_StartupCPS(void) {
         settings->mode = 1;
         settings->notify = SOCLi_SetMyIP;
     }
-    priority = config->unk2c; /* the thread priority */
+    priority = config->threadPriority;
     if (!priority) {
         priority = 11;
     }

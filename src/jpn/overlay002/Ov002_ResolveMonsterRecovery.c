@@ -44,7 +44,7 @@ int Ov002_ResolveMonsterRecovery(Ov002Effect *effect) {
         }
         return 0x7d;
     case 0x7d:
-        Ov002_DrawCards(effect->player, DRAW_COUNT);
+        Ov002_QueueEffectDraw(effect->player, DRAW_COUNT);
         return 0x7c;
     default:
         return 0;

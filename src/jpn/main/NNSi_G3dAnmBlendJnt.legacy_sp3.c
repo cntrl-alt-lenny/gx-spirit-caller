@@ -54,8 +54,10 @@ int NNSi_G3dAnmBlendJnt(G3dJointResult *joint, G3dAnmObj *anmObj, int jointNo) {
                 scale = Fx_Divide(anmObj->weight, totalWeight);
             }
             blendScaleVec_(joint->scale, temp.scale, scale, temp.flags & G3D_JOINT_SCALE_ONE);
-            blendScaleVec_(joint->unk10, temp.unk10, scale, temp.flags & G3D_JOINT_UNK10_ONE);
-            blendScaleVec_(joint->unk1c, temp.unk1c, scale, temp.flags & G3D_JOINT_UNK1C_ONE);
+            blendScaleVec_(joint->scaleFactor, temp.scaleFactor, scale,
+                           temp.flags & G3D_JOINT_SCALE_FACTOR_ONE);
+            blendScaleVec_(joint->inverseParentScale, temp.inverseParentScale, scale,
+                           temp.flags & G3D_JOINT_INVERSE_PARENT_SCALE_ONE);
             if (!(temp.flags & G3D_JOINT_TRANS_ZERO)) {
                 joint->translation[0] += (int)(((s64)scale * temp.translation[0]) >> 12);
                 joint->translation[1] += (int)(((s64)scale * temp.translation[1]) >> 12);

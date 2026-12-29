@@ -15,7 +15,7 @@ int Ov002_ChooseGraveRecoveryWithPolymerization(Ov002Effect *effect, Ov002Effect
         return Ov002_ChooseListTarget(effect, previous);
     case 2: {
         int player = effect->player;
-        int result = Ov002_FindLastInGraveById(player, POLYMERIZATION);
+        int result = Ov002_FindLastInGraveByName(player, POLYMERIZATION);
         if (result < 0) {
             break;
         }

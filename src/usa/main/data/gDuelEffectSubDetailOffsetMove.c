@@ -1,8 +1,8 @@
+#include "../../game/script_tables.h"
+#include "../../game/duel_scripts.h"
 #include "../../game/script_commands.h"
 
-extern u32 data_020e6090[];
 #include "../../game/script_fragments.h"
-extern u32 gDuelEffectSubDetailMoveBack[];
 
 u32 gDuelEffectSubDetailOffsetMove[63] = {
     SC_WAIT_UNTIL(OPERAND_NUMBER, SC_EQ, 3, 1),
@@ -39,5 +39,5 @@ u32 gDuelEffectSubDetailOffsetMove[63] = {
     SC_FADE(OPERAND_NUMBER, SC_BLOCK, 30, 0, 0, 0),
     SC_SHOW_MODEL(OPERAND_NUMBER, 0),
     SC_WAIT_UNTIL(OPERAND_NUMBER, SC_NE, 2, 2),
-    SC_JUMP(data_020e6090),
+    SC_JUMP(gDuelEffectSubDetailUpdateLoop),
 };

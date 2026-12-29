@@ -1,4 +1,4 @@
-/* Ov011_IsStillWalking: if the view is settled (Ov011_HasArrived is false)
+/* Ov011_FinishWalkIfArrived: if the view is settled (Ov011_HasArrived is false)
  * return 1; otherwise run the three settle passes and return 0.
  *
  *     stmdb sp!, {r3, lr}
@@ -18,7 +18,7 @@ extern void Ov011_EndWalking(void);
 extern void Ov011_SpendPathTime(void);
 extern void Ov011_ClearPath(void);
 
-int Ov011_IsStillWalking(void) {
+int Ov011_FinishWalkIfArrived(void) {
     if (Ov011_HasArrived() == 0) return 1;
     Ov011_EndWalking();
     Ov011_SpendPathTime();

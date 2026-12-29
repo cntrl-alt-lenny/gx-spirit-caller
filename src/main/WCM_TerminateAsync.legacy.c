@@ -1,3 +1,4 @@
+#include "game/wcm_state.h"
 #include "game/wireless_scan.h"
 #include "game/wm_operations.h"
 #include <nitro/os_cache.h>
@@ -8,7 +9,6 @@
 #include "game/wireless_library.h"
 
 extern int WMi_GetStatusAddress(void);
-extern WcmWork *gWcmWork;
 
 /* Shuts down towards the phase after WCM_Init, from the idle, connected, searching or error phase.
  * In that phase itself there is nothing to do (OK), while terminating it is IN_PROGRESS, and the

@@ -1,4 +1,5 @@
 /* Choose the meeting script and decide whether the next scene will be a spirit duel. */
+#include "game/scene_random.h"
 #include "game/duelist.h"
 #include "game/spirit_tables.h"
 #include "game/story_chapters.h"
@@ -6,16 +7,9 @@
 #include "game/system_calls.h"
 #include "game/scene2d.h"
 
-/* SysWork_Clear8E4HighByte  sets rareDuelistPoints to 0 */
+/* SysWork_ResetRareDuelistPoints  sets rareDuelistPoints to 0 */
 
 typedef unsigned long long u64;
-typedef struct {
-    u64 state;
-    u64 multiplier;
-    u64 increment;
-} RandomState;
-
-extern RandomState gRandom;
 extern int Ov000_HasScript(int chapter, int part, int duelist, int kind);
 
 /* The kinds of a duelist's script that are used here. */
@@ -23,8 +17,8 @@ enum { SCRIPT_TALK = 0, SCRIPT_BEFORE_DUEL = 1, SCRIPT_FIRST_MEETING = 5 };
 
 /* A random number from 0 to 100. */
 static inline u32 roll(void) {
-    gRandom.state = gRandom.multiplier * gRandom.state + gRandom.increment;
-    return (u32)(((u64)(u32)(gRandom.state >> 32) * 101) >> 32);
+    gRandom.seed = gRandom.multiplier * gRandom.seed + gRandom.increment;
+    return (u32)(((u64)(u32)(gRandom.seed >> 32) * 101) >> 32);
 }
 
 void StoryEvent_HandleMeeting(void) {
@@ -36,7 +30,7 @@ void StoryEvent_HandleMeeting(void) {
     if (system->event.flags & STORY_GIVE_CARD) {
         Duelist_GiveCard(&system->event, duelist);
         Duelist_SetMet(duelist, 1);
-        SysWork_Clear8E4HighByte();
+        SysWork_ResetRareDuelistPoints();
     } else {
         if (system->event.flags & STORY_TALK_ONLY) {
             kind = SCRIPT_TALK;

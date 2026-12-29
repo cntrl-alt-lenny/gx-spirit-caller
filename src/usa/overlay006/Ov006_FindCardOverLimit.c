@@ -33,9 +33,9 @@ int Ov006_FindCardOverLimit(CardStore *store) {
         count = store->counts[list];
         for (i = 0; i < count; i++) {
             entry = &entries[i];
-            inFusion = Ov006_CountSameCards(store, LIST_FUSION, entry->id, 0);
-            inDeck = Ov006_CountSameCards(store, LIST_DECK, entry->id, 0);
-            amount = inFusion + (inDeck + Ov006_CountSameCards(store, LIST_SIDE, entry->id, 0));
+            inFusion = Ov006_CountCardsWithSameName(store, LIST_FUSION, entry->id, 0);
+            inDeck = Ov006_CountCardsWithSameName(store, LIST_DECK, entry->id, 0);
+            amount = inFusion + (inDeck + Ov006_CountCardsWithSameName(store, LIST_SIDE, entry->id, 0));
             limit = Card_GetDeckLimit(entry->id);
             if (amount > limit) {
                 if (amount == 1 && limit == 0 && oneAllowed != 0 && used == 0) {

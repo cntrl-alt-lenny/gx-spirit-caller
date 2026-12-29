@@ -26,7 +26,7 @@ void Ov002_DrawCardInfoName(Ov002CardInfo *info, unsigned int packedName) {
         colour = (unsigned short)(packedName >> 16);
         info->name = packedName;
         packedName = (unsigned short)packedName;
-        base = Vram_GetBankBaseCD();
+        base = Vram_GetSubBg0TileBase();
         Text_InitArea(&gTextState, NAME_WIDTH, NAME_HEIGHT);
         MIi_CpuClearFast(0, base + NAME_TILES_OFFSET, 0x1f00);
         Text_SetOwnColours(&gTextState, 15 - colour, 0);

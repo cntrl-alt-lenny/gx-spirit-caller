@@ -29,7 +29,7 @@ int Ov002_SendMarkedMonstersToGrave12FB(void) {
                 opposing = Ov002_CountActiveCardsOf(1 - player, 0x12fb, -1) > 0;
                 for (slot = 0; slot < MONSTER_SLOTS; slot++) {
                     if (markedSlots & (1 << (player * 16 + slot))) {
-                        Ov002_SendSlotToGraveByCardId(player, slot, opposing, 0x12fb);
+                        Ov002_SendSlotToGraveBySourceCardId(player, slot, opposing, 0x12fb);
                     }
                 }
             }

@@ -38,7 +38,7 @@ int DwcMatch_HandleMatchCommand(int command, int profileId, int address, int por
     if (DWC_MATCH == 0 || DWC_MATCH->state == DWC_STATE_NONE) return 1;
     if (Dwc_GetSessionState() == DWC_SESSION_MATCHING && DWC_MATCH->state == DWC_STATE_WAIT_HOST &&
         profileId == DWC_MATCH->profileIds[0]) {
-        DwcMatch_ResetResendTimer();
+        DwcMatch_ResetHostPingTimer();
     }
     switch (command) {
     case DWC_CMD_RESERVE:
@@ -203,7 +203,7 @@ int DwcMatch_HandleMatchCommand(int command, int profileId, int address, int por
         }
         newProfileId = data[0];
         newPlayerId = data[1] & 0xff;
-        if (DWC_MATCH->matchType == DWC_MATCH_FRIENDS && DWC_MATCH->unk1a6 == 0) {
+        if (DWC_MATCH->matchType == DWC_MATCH_FRIENDS && DWC_MATCH->relaxFriendChecks == 0) {
             values[0] = DwcMatch_HasListedFriend(newProfileId);
             if (DwcMatch_CheckCommandResult(DwcMatch_SendMatchCommand(
                     DWC_CMD_FRIEND_CHECK, profileId, address, port, values, 1))) {
@@ -339,7 +339,7 @@ int DwcMatch_HandleMatchCommand(int command, int profileId, int address, int por
         DwcMatch_Fail(12, 0);
         return 0;
     case DWC_CMD_FRIEND_CHECK:
-        if (DWC_MATCH->matchType != DWC_MATCH_FRIENDS || DWC_MATCH->unk1a6 != 0) break;
+        if (DWC_MATCH->matchType != DWC_MATCH_FRIENDS || DWC_MATCH->relaxFriendChecks != 0) break;
         for (i = 1; i <= DWC_MATCH->peerCount; i++) {
             if (profileId != DWC_MATCH->profileIds[i]) continue;
             if (data[0] == 0) {

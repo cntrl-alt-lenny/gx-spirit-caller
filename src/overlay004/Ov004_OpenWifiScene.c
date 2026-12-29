@@ -1,9 +1,8 @@
+#include "game/ov004_card_work.h"
+#include "game/ov004_core.h"
 #include "game/ov004_wifi_scene.h"
 #include "game/card_files.h"
 #include "ov004_wifi_task.h"
-
-extern char gOv004_FontMemory[FONT_MEMORY_SIZE];
-extern CardFiles gOv004_CardDataWork;
 
 /* The way back from a duel, from deck construction and from the entry of a name leads here too. */
 int Ov004_OpenWifiScene(void) {
@@ -31,7 +30,7 @@ int Ov004_OpenWifiScene(void) {
     REG_DB_DISPCNT &= ~WINDOWS_MASK;
     GX_SetGraphicsMode(1, 0, 0);
     Text_LoadFontsTo(4, gOv004_FontMemory, FONT_MEMORY_SIZE);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     CardData_SetWork(&gOv004_CardDataWork);
     Ov004_OpenUpperScreen();
     GX_SetBankForSubBG(VRAM_C);

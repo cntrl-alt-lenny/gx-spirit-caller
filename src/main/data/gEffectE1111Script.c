@@ -1,9 +1,9 @@
+#include "game/effect_scripts.h"
+#include "game/script_assets.h"
 #include "game/sprite_scripts.h"
 #include "game/script_commands.h"
 
 #include "game/script_fragments.h"
-extern u32 gEffectE1111IconCommands[];
-extern ScriptModelData gEffectModelData[];
 
 SpriteScript_020cfa90 gEffectE1111Script = {
     SCRIPT_BEGIN,

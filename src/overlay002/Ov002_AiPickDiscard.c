@@ -59,14 +59,14 @@ int Ov002_AiPickDiscard(int player, Ov002AiFilter filter, int flag, int excludeF
             }
         } while (++index < DUEL.players[player & 1].handCount);
     }
-    if (Ov002_FindInHandById(player, MONSTER_REBORN) > -1 || Ov002_FindInHandById(player,
-            PREMATURE_BURIAL) > -1 || Ov002_FindInHandById(player, O_OVERSOUL) > -1 ||
+    if (Ov002_FindInHandByName(player, MONSTER_REBORN) > -1 || Ov002_FindInHandByName(player,
+            PREMATURE_BURIAL) > -1 || Ov002_FindInHandByName(player, O_OVERSOUL) > -1 ||
             Ov002_AiHasUsableBackRowCopy(player, CALL_OF_THE_HAUNTED)) {
         if (highestLevelIndex >= 0) {
             return highestLevelIndex;
         }
     }
-    if (Ov002_CountInGrave(player, NIGHT_ASSAILANT) && DUEL.phase != END_PHASE) {
+    if (Ov002_CountInGraveByExactId(player, NIGHT_ASSAILANT) && DUEL.phase != END_PHASE) {
         if (nightAssailant >= 0) {
             return nightAssailant;
         }

@@ -1,7 +1,5 @@
+#include "../game/array_checks.h"
 #include "../game/buddy_service.h"
-
-extern char gDArrayIndexAssertText[];
-extern char gDArrayFileName[];
 
 /* An index outside the array fails an assertion. */
 void *DArray_GetItem(DArray *array, int index) {

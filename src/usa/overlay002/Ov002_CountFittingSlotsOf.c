@@ -2,7 +2,7 @@
 
 int Ov002_CountFittingSlotsOf(Ov002Effect *effect, int player) {
     int count = 0;
-    Ov002EffectRecord *record;
+    const CardEffect *record;
     int slot;
 
     record = Ov002_FindEffectRecord(effect);

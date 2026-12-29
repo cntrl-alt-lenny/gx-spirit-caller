@@ -1,9 +1,6 @@
 #pragma thumb on
 #include "ov004_aoss.h"
 
-extern u8 gOv004_AossCipherKey[];    /* the cipher's key: the message's 2 bytes, */
-extern u8 gOv004_AossCipherSharedKey[];    /* then the shared part */
-
 /* Decrypts the contents of a message and compares their checksum. */
 int Ov004_DecryptAossData(const u8 *data, u8 *out, int size, int checksum, const u8 *seed,
                           const void *key, int keyLength) {

@@ -8,8 +8,8 @@ int MapPlace_GetOpenNow(void) {
     system = SAVED_SYSTEM();
     hidden = 0;
     if (SysWork_GetPartOfDay() != 2) {
-        hidden = MapPlace_GetBit(12);
-        hidden |= MapPlace_GetBit(8);
+        hidden = MapPlace_GetBitForPlace(12);
+        hidden |= MapPlace_GetBitForPlace(8);
     }
     return system->openPlaces & ~hidden;
 }

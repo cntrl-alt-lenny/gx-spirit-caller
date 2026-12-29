@@ -20,7 +20,7 @@ int Duelist_GetClosetItemChance(int duelist) {
     GetSystemWork();
     effect = 0;
     Duelist_ListClosetItems(duelist, items);
-    missing = Duelist_GetMissingItems(duelist);
+    missing = Duelist_GetUngivenClosetItemMask(duelist);
     for (bit = 1, i = effect; i < 2; i++, bit <<= 1) {
         if (missing & bit) {
             if (items[i] >= FIRST_REWARD_DISK) {

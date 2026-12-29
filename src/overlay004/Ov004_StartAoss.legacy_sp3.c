@@ -1,8 +1,7 @@
+#include "game/ov004_values.h"
 #include "ov004_wifi.h"
 
 #define AOSS_NAME_LENGTH 12     /* "NINTENDO-DS" and the 0 */
-
-extern const u8 gOv004_AossUserName[];
 
 /* Reads this console's MAC address. */
 extern void OS_GetMacAddress(u8 *dst);

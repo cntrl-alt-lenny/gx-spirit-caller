@@ -1,6 +1,5 @@
+#include "../../game/script_assets.h"
 #include "../../game/script_commands.h"
-
-extern ScriptModelData gMonplaneModels[];
 
 u32 gMonsterViewModel2Commands[61] = {
     SC_WAIT_UNTIL(OPERAND_NUMBER, SC_BITS_SET, 0, 0x2000),

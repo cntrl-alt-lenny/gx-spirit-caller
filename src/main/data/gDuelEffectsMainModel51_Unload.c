@@ -1,6 +1,5 @@
+#include "game/duel_scripts.h"
 #include "game/script_commands.h"
-
-extern u32 gDuelEffectsMainModel51Commands[];
 
 u32 gDuelEffectsMainModel51_Unload[] = {
     SC_WAIT_UNTIL(OPERAND_NUMBER, SC_EQ, 3, 1),

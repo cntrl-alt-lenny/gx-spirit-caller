@@ -1,3 +1,4 @@
+#include "game/ov002_strings.h"
 #include "game/ov002_tables.h"
 #include "game/ov002_view.h"
 
@@ -13,8 +14,6 @@ struct Ov002BoardView;
 #define REG_DB_BG0OFS (*(volatile u32 *)0x04001010)
 #define REG_DB_BG1OFS (*(volatile u32 *)0x04001014)
 
-extern char gOv002_FieldBg1PathFormat[], gOv002_FieldLayerBPathFormat[],
-        gOv002_TimeBasePathFormat[];
 extern void MI_CpuCopyBytes(const void *source, void *dest, unsigned int size); /* copies */
 
 /* Loads the two field layers and the time base sprites of the sub engine. The maps are built in

@@ -7,7 +7,7 @@ int Ov002_CountUnprohibitedSlotMatches(int player, int cardId) {
     int count = 0;
 
     for (slot = 0; slot <= FIELD_SLOT; slot++) {
-        if (Ov002_SlotMatchesCardId(player, slot, cardId) != 0) {
+        if (Ov002_SlotMatchesCardName(player, slot, cardId) != 0) {
             if (Ov002_IsSlotProhibited(player, slot) == 0) {
                 count++;
             }

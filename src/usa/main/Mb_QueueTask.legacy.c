@@ -1,36 +1,19 @@
+#include "../game/download_play.h"
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 
-typedef struct MbTask Node;
-struct MbTask {
-    Node *next;
-    unsigned int active : 1;
-    unsigned int priority : 31;
-    int (*run)(Node *task);
-    void (*done)(Node *task);
-};
-typedef struct {
-    char _pad[0x64];
-    unsigned int flag;
-} ctx_020919d8_t;
-typedef struct {
-    char pad[0xc0];
-    Node *volatile head;
-    Node sentinel;
-} Context;
-extern Context *gMbTaskWorker;
 extern int Mb_HasTaskWorker(void);
 extern void OS_HaltForever(void);
 
-void Mb_QueueTask(Node *node, int (*run)(Node *task), void (*done)(Node *task),
+void Mb_QueueTask(MbTask *node, int (*run)(MbTask *task), void (*done)(MbTask *task),
     unsigned int priority) {
-    Context *ctx = gMbTaskWorker;
+    MbWorker *ctx = gMbTaskWorker;
     int saved;
-    Node *cur;
-    Node *next;
+    MbTask *cur;
+    MbTask *next;
     unsigned int current;
     if (!Mb_HasTaskWorker()) OS_HaltForever();
-    if (node->active) OS_HaltForever();
+    if (node->isQueued) OS_HaltForever();
     if (priority > 31) {
         current = OS_GetThreadPriority(ctx);
         if (priority == 32) priority = current ? current - 1 : 0;
@@ -39,17 +22,17 @@ void Mb_QueueTask(Node *node, int (*run)(Node *task), void (*done)(Node *task),
         else priority = 31;
     }
     saved = OS_DisableIrq();
-    node->active = 1;
+    node->isQueued = 1;
     node->priority = priority;
     node->run = run;
     node->done = done;
     if (ctx->head == 0) {
-        if (node == &ctx->sentinel) gMbTaskWorker = 0;
+        if (node == &ctx->lastTask) gMbTaskWorker = 0;
         ctx->head = node;
-        OS_WakeupThreadDirect((ctx_020919d8_t *)ctx);
+        OS_WakeupThreadDirect(ctx->thread);
     } else {
         cur = ctx->head;
-        if (node == &ctx->sentinel) {
+        if (node == &ctx->lastTask) {
             while (cur->next) cur = cur->next;
             cur->next = node;
             gMbTaskWorker = 0;

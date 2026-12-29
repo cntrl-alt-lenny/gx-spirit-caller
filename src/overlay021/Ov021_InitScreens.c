@@ -1,13 +1,10 @@
+#include "game/display_sort.h"
 #include "game/object_model.h"
 #include "game/texture_vram.h"
 #include "game/ov021_core.h"
 #include <nitro/gx.h>
 
 /* Object3d_Init  makes room for 3D objects */
-
-/* The two bits of SWAP_BUFFERS, sent by Ov021_DrawScripts. */
-extern int gManualSort;                       /* sort transparent polygons by hand */
-extern int gDepthBufferW;                       /* depth buffer with W */
 
 /* Clears the video memory, shares it out and starts the script player. The credits always use
  * 3D, for the cards. */

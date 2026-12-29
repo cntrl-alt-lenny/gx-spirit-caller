@@ -1,3 +1,7 @@
+#include "../game/display_sort.h"
+#include "../game/ov010_tutorial.h"
+#include "../game/ov010_destructors.h"
+#include "game/text_place.h"
 #include "../game/puzzle_path.h"
 #include "../game/runtime_string.h"
 #include "../game/vram_banks.h"
@@ -36,70 +40,20 @@
 /* The open text as a picture with 256 colours. */
 #define TEXT_WIDTH 26               /* tiles */
 #define TILE_SIZE_256 64
-typedef struct {
-    char *tiles;
-    u16 width, height;              /* tiles */
-    short rows[MAP_COLUMNS];        /* which row of the picture each row of the map holds */
-    short y, oldY;                  /* how far it is scrolled, in pixels */
-    u16 speed, heldFrames;          /* of scrolling with the keys */
-} TextPicture;
 
 /* The two pages come and go in turn. */
 enum {
     PAGE_LIST_COMES = 1, PAGE_LIST, PAGE_LIST_GOES, PAGE_TEXT_COMES, PAGE_TEXT, PAGE_TEXT_GOES
 };
-/* Icons of a row: numbers in Tutorial.iconCells. */
-enum { ICON_OPEN, ICON_CLOSED, ICON_NEW, ICONS };
 
-typedef struct Tutorial {
-    int chosen;                     /* the item where the cursor goes when the list is drawn */
-    int page;
-    int fade, fadeLength;
-    SpriteManager sprites;          /* 0x10 */
-    RangeScrollBar *bar;
-    int listScroll;                 /* while a text is open */
-    TouchButton returnButton;       /* 0x34 */
-    TouchButton cardButton;         /* 0x58: more of the card's text */
-    Tree *tree;
-    TreeList *list;
-    Cursor cursor;                  /* 0x84 */
-    int unkfc[22];
-    void *animationFile, *cellFile; /* 0x154 */
-    AnimationBank *animationBank;
-    CellBank *cellBank;
-    char *headings;                 /* 0x164: texts of the game, at gOv010_HeadingOffsets */
-    int *nameOffsets;
-    char *names;                    /* those of TUTO_Name */
-    TextPicture text;               /* 0x170 */
-    void *iconCells[ICONS];
-    CellAnimation newIcon;          /* 0x1cc: "NEW" flashes */
-    struct {
-        u32 redraw : 1;
-        u32 findCursor : 1;         /* puts the cursor on the chosen item */
-        u32 back : 1;               /* the button or B */
-        u32 nextCardText : 1;       /* the other button or Y */
-        u32 confirm : 1;            /* A or a touch */
-        u32 cardLoading : 1;        /* its text is still being drawn */
-        u32 cardShown : 1;
-        u32 : 25;
-    } flags;                        /* 0x220 */
-} Tutorial;                         /* 0x224 bytes */
+                        /* what BGCNT holds */
 
-typedef struct {
-    u16 priority : 2, charBase : 4, mosaic : 1, colours256 : 1, screenBase : 5, highSlot : 1,
-        size : 2;
-} BgControl;                        /* what BGCNT holds */
-
-typedef struct { u16 cells[2]; } ButtonCells;
-typedef struct { u16 cells[BAR_CELLS]; } BarCells;
 typedef struct {
     u16 pairs[32];                  /* the last and the first colour of a palette for texts */
 } TextColours;
 
 /* What the beginning of a text's buffer holds before the text itself: a part of its index row. */
-typedef struct {
-    int offset, size;
-} TextPlace;
+
 /* The index file: 16 bytes for each text, the place of its name and the place of itself. */
 #define INDEX_ROW 16
 enum { KIND_NAME, KIND_TEXT };
@@ -116,15 +70,13 @@ typedef FsFile File;
 #define BLEND_TOTAL 16              /* the weight of a layer and the one behind it together */
 #define MAX_MOSAIC 15
 
-extern int gGxDmaChannel;           /* the DMA channel for video memory; -1: copy without DMA */
-
 static const TileArea titleArea = { 0, 1, 28, 2 };
-static const BarCells barCells = { {
+static const Ov010BarCells barCells = { {
     CELL_BAR_BACK, CELL_BAR_BACK_TOUCHED, CELL_BAR_ON, CELL_BAR_ON_TOUCHED, CELL_BAR_THUMB,
     CELL_BAR_THUMB_TOUCHED,
 } };
-static const ButtonCells cardButtonCells = { { CELL_CARD_PAGE, CELL_CARD_PAGE_TOUCHED } };
-static const ButtonCells returnButtonCells = { { CELL_RETURN, CELL_RETURN_TOUCHED } };
+static const Ov010ButtonCells cardButtonCells = { { CELL_CARD_PAGE, CELL_CARD_PAGE_TOUCHED } };
+static const Ov010ButtonCells returnButtonCells = { { CELL_RETURN, CELL_RETURN_TOUCHED } };
 static const Area listArea = { LIST_LEFT, LIST_TOP, 220, LIST_BOTTOM };
 static const Area cursorArea = { 7, LIST_TOP, 224, LIST_BOTTOM };
 /* In the order of ICON_...; the last one is an animation. */
@@ -143,7 +95,7 @@ static const TextColours textColours = { {
     0x7c1f, 0x1084, 0x319f, 0x210a, 0x7e10, 0x2000, 0x7fff, 0x1084,
 } };
 
-int gOv010_TutorialDestructor[3] = {0};     /* the entry in the list of destructors */
+DestructorNode gOv010_TutorialDestructor = {0};
 int gOv010_HeadingOffsets[HEADINGS] = {0};
 Tutorial gOv010_Tutorial = {0};
 Sprite gOv010_TutorialSprites[128] = {0};
@@ -274,7 +226,7 @@ void Ov010_OpenTutorialPage(int itemIndex, char **tiles) {
     u16 count, tile;
 
     row = (u16)(Ov005_GetItemGroup(gOv010_Tutorial.tree, itemIndex) >> 16);
-    vram = Vram_GetBankBaseCD();
+    vram = Vram_GetSubBg0TileBase();
     name = Ov010_GetTutorialRow(itemIndex, 0, 0);
     text = Memory_AllocForGroup(Ov010_GetTutorialTextSize(KIND_TEXT, row), 4, 0);
     picture->width = TEXT_WIDTH;
@@ -282,7 +234,7 @@ void Ov010_OpenTutorialPage(int itemIndex, char **tiles) {
 
     /* How high does it get? */
     Text_InitArea(&gTextState, picture->width, 256);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     Text_Measure(&gTextState, name, 4, 1, 14);
     Text_GetEndPoint(&gTextState, &x, &y);
     Text_Measure(&gTextState, text, 4, y + 17, 12);
@@ -573,7 +525,7 @@ int Ov010_UpdateTutorialPage(Sprite **out) {
             slot = (u32)ROW & 31;
             if (ROW != picture->rows[slot]) {
                 tiles = picture->tiles;
-                vram = Vram_GetBankBaseCD();
+                vram = Vram_GetSubBg0TileBase();
                 Copy32(tiles + (picture->width * ROW << 6),
                     vram + ((picture->width * (ROW & 31) << 6) + TILE_SIZE_256),
                     picture->width << 6);
@@ -798,14 +750,14 @@ int Ov010_InitTutorial(void) {
     REG_DB_MOSAIC_OBJ = 0;
 
     tutorial->bar = &gOv010_ScrollBar;
-    Ov010_ClearScrollBar(tutorial->bar);
+    Ov010_ClearGlobalScrollBars(tutorial->bar);
     tutorial->bar->base.page = 0;
     Ov010_ClearButton(&tutorial->returnButton);
     Ov010_ClearButton(&tutorial->cardButton);
     tutorial->list = &gOv005_TreeList;
     tutorial->tree = &gOv005_Tree;
     area = listArea;
-    Ov005_ClearTree(tutorial->tree);
+    Ov005_ClearGlobalTreeAndResetFields(tutorial->tree);
     Ov005_LoadTree(tutorial->tree, gTutorialTreePath); /* "/DataRoom/tutotree.bin" */
     Tutorial_ListShown(shown, read);
     Copy32(shown, save->tutorialShown, sizeof(shown));
@@ -896,7 +848,7 @@ int Ov010_LoadTutorialGraphics(void) {
     Ov005_SetTreeListIcons(tutorial->list, ICONS_PER_ROW, tutorial->iconCells,
         tutorial->animationBank, tutorial->cellBank);
     {
-        BarCells cells = barCells;
+        Ov010BarCells cells = barCells;
 
         Ov010_PlaceScrollBarPart(tutorial->bar, BAR_PART_BACK, BAR_X, 35);
         Ov010_PlaceScrollBarPart(tutorial->bar, BAR_PART_ON, BAR_X, 164);
@@ -906,7 +858,7 @@ int Ov010_LoadTutorialGraphics(void) {
         Ov010_SetScrollBarCells(tutorial->bar, tutorial->cellBank, cells.cells);
     }
     {
-        ButtonCells cells = returnButtonCells;
+        Ov010ButtonCells cells = returnButtonCells;
 
         Ov010_SetButtonCells(&tutorial->returnButton, tutorial->cellBank, cells.cells);
         Ov010_SetButtonArea(&tutorial->returnButton, BAR_X, 4, 24, 24);
@@ -914,7 +866,7 @@ int Ov010_LoadTutorialGraphics(void) {
         Ov010_SetButtonKind(&tutorial->returnButton, BUTTON_PUSH);
     }
     {
-        ButtonCells cells = cardButtonCells;
+        Ov010ButtonCells cells = cardButtonCells;
 
         Ov010_SetButtonCells(&tutorial->cardButton, tutorial->cellBank, cells.cells);
         Ov010_SetButtonArea(&tutorial->cardButton, 189, 3, 34, 26);
@@ -953,10 +905,10 @@ int Ov010_FadeTutorialIn(void) {
     int used;
 
     REG_DB_DISPCNT = (REG_DB_DISPCNT & ~PLANES_MASK) | PLANES(ALL_PLANES);
-    ((volatile BgControl *)&REG_DB_BG0CNT)->priority = 2;
-    ((volatile BgControl *)&REG_DB_BG1CNT)->priority = 0;
-    ((volatile BgControl *)&REG_DB_BG2CNT)->priority = 1;
-    ((volatile BgControl *)&REG_DB_BG3CNT)->priority = 3;
+    ((volatile Ov010BgControl *)&REG_DB_BG0CNT)->priority = 2;
+    ((volatile Ov010BgControl *)&REG_DB_BG1CNT)->priority = 0;
+    ((volatile Ov010BgControl *)&REG_DB_BG2CNT)->priority = 1;
+    ((volatile Ov010BgControl *)&REG_DB_BG3CNT)->priority = 3;
     REG_DB_BG0OFS = SCROLL_Y(-LIST_TOP);
     REG_DB_BG1OFS = 0;
     REG_DB_BG2OFS = 0;
@@ -985,8 +937,8 @@ static inline void startFade(int length) {
     gOv010_Tutorial.fade = gOv010_Tutorial.fadeLength = length;
 }
 
-static inline volatile BgControl getSubBg0Control(void) {
-    return *(volatile BgControl *)&REG_DB_BG0CNT;
+static inline volatile Ov010BgControl getSubBg0Control(void) {
+    return *(volatile Ov010BgControl *)&REG_DB_BG0CNT;
 }
 
 static inline void setSubBg0Control(int size, int colours256, int screenBase, int charBase,
@@ -1061,7 +1013,7 @@ int Ov010_UpdateTutorial(void) {
         if (tutorial->fade == tutorial->fadeLength) {
             int itemIndex = Ov005_GetItemInRow(tutorial->list, tutorial->cursor.row);
             int group = Ov005_GetItemGroup(tutorial->tree, itemIndex);
-            BgControl control = getSubBg0Control();
+            Ov010BgControl control = getSubBg0Control();
 
             control.colours256 = 1;
             setSubBg0Control(control.size, control.colours256, control.screenBase,
@@ -1115,7 +1067,7 @@ int Ov010_UpdateTutorial(void) {
         if (Ov010_BlendTutorialOut(ONE_FRAME) == 0) {
             used += Ov010_UpdateTutorialPage(&out);
         } else {
-            BgControl control = getSubBg0Control();
+            Ov010BgControl control = getSubBg0Control();
 
             Memory_FreeBlock(tutorial->text.tiles);
             tutorial->text.tiles = 0;

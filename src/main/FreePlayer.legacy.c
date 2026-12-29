@@ -1,16 +1,11 @@
-struct SndArcStrmPlayer {
-    char _pad_000[0x110];
-    volatile int f110;
-    char _pad_114[0x14c - 0x110 - 4];
-    int *f14c;
-};
+#include "game/library_objects.h"
 
 void FreePlayer(struct SndArcStrmPlayer *self) {
-    if (self->f14c != 0) {
-        *self->f14c = 0;
-        self->f14c = 0;
+    if (self->unk14c != 0) {
+        *self->unk14c = 0;
+        self->unk14c = 0;
     }
-    self->f110 &= ~1;
-    self->f110 &= ~4;
-    self->f110 &= ~2;
+    ((volatile SndArcStrmPlayer *)self)->flags.active = 0;
+    ((volatile SndArcStrmPlayer *)self)->flags.startRequested = 0;
+    ((volatile SndArcStrmPlayer *)self)->flags.playing = 0;
 }

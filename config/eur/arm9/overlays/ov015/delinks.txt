@@ -41,7 +41,7 @@ src/overlay015/Ov015_DestructScrollBar.c:
 
 
 
-src/overlay015/Ov015_ClearScrollBar.c:
+src/overlay015/Ov015_ClearGlobalScrollBars.c:
     complete
     .text start:0x021b235c end:0x021b238c
 

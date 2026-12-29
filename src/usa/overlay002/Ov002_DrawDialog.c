@@ -1,3 +1,6 @@
+#include "../game/ov002_card_copies.h"
+#include "game/ov002_position.h"
+#include "../game/ov002_status.h"
 #include "../game/save.h"
 #include "../game/ov002_oam.h"
 #include "../game/ov002_fusion_rules.h"
@@ -11,12 +14,9 @@ struct Ov002Rewards;
 
 typedef unsigned int u32;
 typedef unsigned short u16;
-typedef struct { int x, y; } Point;
-typedef struct { u32 attr; u16 tile, pad; } Sprite;
-extern struct { unsigned short key:13; unsigned short rest:3; u16 pad; } gOv002_DuelCardRecords[];
-extern Ov002SmallCardCache gOv002_SmallCardCache;
+
 extern int Ov002_AcquireSmallCardTiles(Ov002SmallCardCache *cache, int cardId);
-extern void Ov002_GetDialogButtonCentre(Point *out, Ov002DialogButton *button);
+extern void Ov002_GetDialogButtonCentre(Ov002Point *out, Ov002DialogButton *button);
 extern int Ov002_GetDialogTop(Ov002Dialog *dialog);
 extern void Ov002_DrawCardListStrip(Ov002Dialog *);
 
@@ -38,15 +38,15 @@ static inline int frame(Ov002DialogButton *p) {
     return v;
 }
 
-static inline void pos(Sprite *p, int x, int y) {
+static inline void pos(Ov002StatusSprite *p, int x, int y) {
     p->attr = (p->attr & 0xfe00ff00) | (y & 255) | ((x & 511) << 16);
 }
 
-static inline void tile(Sprite *p, int t) {
+static inline void tile(Ov002StatusSprite *p, int t) {
     p->tile = (p->tile & ~0x3ff) | t;
 }
 
-static inline void set(Sprite *p, int x, int y, int t) {
+static inline void set(Ov002StatusSprite *p, int x, int y, int t) {
     pos(p, x, y);
     tile(p, t);
 }
@@ -61,11 +61,11 @@ static inline u32 pack(int x, int y) {
 #define REG_DB_BG2OFS (*(volatile u32 *)0x04001018)
 #define REG_DB_BG3OFS (*(volatile u32 *)0x0400101c)
 
-typedef struct { Point p; Sprite sprite; } DialogSprite;
+typedef struct { Ov002Point p; Ov002StatusSprite sprite; } DialogSprite;
 
 void Ov002_DrawDialog(Ov002Dialog *dialog) {
     DialogSprite coords;
-    Sprite sprite;
+    Ov002StatusSprite sprite;
     int j, i, y, x;
 
     if (!dialog->active) {
@@ -81,12 +81,12 @@ void Ov002_DrawDialog(Ov002Dialog *dialog) {
             u16 flag = dialog->bits >> 16;
             {
                 u32 t = (u32)Ov002_AcquireSmallCardTiles(&gOv002_SmallCardCache,
-                        gOv002_DuelCardRecords[(u16)dialog->bits].key) >> 7;
+                        gOv002_DuelCardRecords[(u16)dialog->bits].id) >> 7;
                 coords.sprite.attr = 0x80002400;
                 coords.sprite.tile = t;
             }
             {
-                Point t;
+                Ov002Point t;
                 int enabled;
                 Ov002_GetDialogButtonCentre(&t, &dialog->buttons[0]);
                 x = t.x;
@@ -107,7 +107,7 @@ void Ov002_DrawDialog(Ov002Dialog *dialog) {
             pos(&coords.sprite, x, y);
             NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, &coords.sprite, 1);
             {
-                Point t;
+                Ov002Point t;
                 int y, x, enabled;
                 Ov002_GetDialogButtonCentre(&t, &dialog->buttons[1]);
                 x = t.x;

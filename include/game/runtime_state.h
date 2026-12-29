@@ -16,4 +16,9 @@ extern void abort(void);
 extern void exit(int arg);
 extern int rand(void);
 
+extern char BuildInfo[];
+
+typedef void (*ctor_fn)(void);
+extern ctor_fn ARM9_CTOR_START[];
+
 #endif /* GAME_RUNTIME_STATE_H_ */

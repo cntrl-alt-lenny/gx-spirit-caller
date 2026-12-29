@@ -1,9 +1,8 @@
+#include "../game/ov002_values.h"
 #include "../game/ov002_chain.h"
 #include "../game/ov002_events.h"
 #include "../game/ov002_summon.h"
 #include "../game/ov002_summon_rules.h"
-
-extern const unsigned int gOv002_OjamaTokenIds[];
 
 /* Summons three Ojama Tokens to the opponent's field. */
 int Ov002_ResolveOjamaTrio(Ov002Effect *effect, Ov002Effect *context) {

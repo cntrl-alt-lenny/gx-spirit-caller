@@ -1,3 +1,4 @@
+#include "../game/picture_files.h"
 #include "../game/file_io.h"
 #include "../game/heap_ops.h"
 #include "../game/system_start.h"
@@ -23,7 +24,6 @@ typedef FsFile File;
 /* A compressed file starts with a word whose upper 24 bits are the unpacked size. */
 #define UNPACKED_SIZE(header) ((unsigned)(header) >> 8)
 
-extern char gLzPathMarker[];            /* ".LZ", in the name of a compressed file */
 extern int FS_TryLoadTable(void *buffer, int size);
 extern int FS_UnloadOverlay(int target, int id);
 extern int FS_SetDefaultDMA(int newval);
@@ -115,7 +115,7 @@ int File_Exists(const char *path) {
 /* Opens the file in the player's language, or in English if there is none. name takes the
  * changed path. Returns the path of the opened file, or null. */
 const char *File_OpenForLanguage(File *file, const char *path, char *name) {
-    int markerAt = String_Find(path, gLanguagePathMarker);
+    int markerAt = String_Find(path, gLanguagePathMarker[0]);
     int result;
 
     if (markerAt != -1) {
@@ -127,7 +127,7 @@ const char *File_OpenForLanguage(File *file, const char *path, char *name) {
     result = FS_OpenFile(file, path);
     if (result == 0 && markerAt != -1) {
         /* The original reaches the English letter from the preceding marker label. */
-        name[markerAt] = *(&gLanguagePathMarker)[2];
+        name[markerAt] = **(char **)((unsigned)gLanguagePathMarker + 2 * sizeof(char *));
         result = FS_OpenFile(file, path);
     }
     if (result == 0) {

@@ -1,6 +1,5 @@
+#include "../game/ov004_values.h"
 #include "ov004_wifi.h"
-
-extern const u8 gOv004_AddressEntryColumns[];
 
 void Ov004_PlaceAddressEntryCursor(void) {
     DigitScreen *work = gOv004_AddressEntry;

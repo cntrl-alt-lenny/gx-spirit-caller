@@ -1,11 +1,10 @@
+#include "../game/ov002_strings.h"
 #include "../game/background_load.h"
 #include "../game/ov002_duel.h"
 #include "../game/ov002_markers.h"
 #include "../game/ov002_list_actions.h"
 #include "../game/ov002_slot_stats.h"
 #include "../game/scene2d.h"
-
-extern char gOv002_FusionMaterialMarkPath[], gOv002_TributeMarkPath[];
 
 void Ov002_MarkTributeOrFusionMaterial(Ov002BoardMarkers *marks, int player, int area, int index,
         int fusion) {

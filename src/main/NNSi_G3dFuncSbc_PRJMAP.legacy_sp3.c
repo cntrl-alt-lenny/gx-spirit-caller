@@ -1,3 +1,4 @@
+#include "game/model_globals.h"
 #include "game/matrix_ops.h"
 #include "game/model_commands.h"
 #include "game/model_resources.h"
@@ -10,7 +11,6 @@
 #include <nnsys/g3d_ge.h>
 #include "game/library_objects.h"
 
-extern G3dGlobal gG3dGlobal;
 struct MtxFx43;
 
 static inline unsigned int packTexCoord(int s, int t) {
@@ -36,8 +36,8 @@ void NNSi_G3dFuncSbc_PRJMAP(G3dRenderState *state) {
             state->matResult->texImageParam &= 0x3fffffff;
             state->matResult->texImageParam |= 0xc0000000;
             /* The adjacent argument must be addressed through the command for the original store. */
-            gG3dPrjmapTexParamCommand[1] = state->matResult->texImageParam;
-            NNS_G3dGeBufferOP_N(gG3dPrjmapTexParamCommand[0], gG3dPrjMapTexImageParam, 1);
+            *TexImageArgument(gG3dPrjmapTexParamCommand) = state->matResult->texImageParam;
+            NNS_G3dGeBufferOP_N(gG3dPrjmapTexParamCommand[TEX_COMMAND], gG3dPrjMapTexImageParam, 1);
         }
         timing = state->callback[G3D_SBC_PRJMAP] ? state->callbackTiming[G3D_SBC_PRJMAP] : 0;
         if (timing == 1) {

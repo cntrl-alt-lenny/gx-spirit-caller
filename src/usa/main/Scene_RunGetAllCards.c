@@ -2,7 +2,7 @@
 #include "../game/card_tests.h"
 #include "../game/card_tables.h"
 
-#include "game/card_files.h"
+#include "../game/card_files.h"
 #include "../game/scene2d.h"
 
 int Scene_RunGetAllCards(void) {

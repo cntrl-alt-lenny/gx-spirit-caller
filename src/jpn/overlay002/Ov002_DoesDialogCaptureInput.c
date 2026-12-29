@@ -1,15 +1,7 @@
+#include "../game/ov002_view.h"
+#include "../game/scene2d.h"
 #include "../game/ov002_dialog.h"
 
-typedef struct {
-    char _pad00[0xd4];
-    int inputDelay;
-} StateA;
-typedef struct {
-    char _pad00[0x52];
-    unsigned short held;
-} InputState;
-extern StateA gOv002_DuelScene;
-extern InputState gKeys;
 extern unsigned int Touch_IsReleased(void);
 extern unsigned int Touch_IsHeld(void);
 

@@ -2,8 +2,8 @@
 #include "../game/ov004_wifi_scene.h"
 #include "ov004_aoss.h"
 
-/* Shuts the driver down and gives its memory back: 0 for message 20, -1 for any
- * other. */
+/* Shuts the driver down and gives its memory back on message 20. Ignores messages 4 and 5.
+ * Returns 0 on success or -1 on failure. */
 int Ov004_EndAossDriver(void) {
     int running = 1;
     int result = -1;

@@ -1,3 +1,3 @@
-/* 4-byte scalar in .data. */
+#include "../../game/script_commands.h"
 
-int gModelViewModel0AnimationReturn = 0x11000000;
+u32 gModelViewModel0AnimationReturn[] = { SC_RETURN };

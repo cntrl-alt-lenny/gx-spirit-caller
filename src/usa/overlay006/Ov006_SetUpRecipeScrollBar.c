@@ -8,7 +8,7 @@ int Ov006_SetUpRecipeScrollBar(RecipePage *page) {
         ScrollBar *scrollBar = &gOv005_ScrollBar;
         ScrollBarAreas areas = gOv006_RecipeScrollBarAreas;
 
-        Ov005_ClearScrollBar(&gOv005_ScrollBar);
+        Ov005_ClearGlobalScrollBar(&gOv005_ScrollBar);
         gOv005_ScrollBar.horizontal = 0;
         for (i = 0; i < SCROLL_AREAS; i++) {
             scrollBar->areas[i].left = areas.areas[i].left;

@@ -19,7 +19,7 @@ void Sound_StopStream(SoundStreamPlayer *player, int fadeFrames) {
     }
     if (fadeFrames) {
         player->flags |= SOUND_STREAM_FADE_STOP;
-        Sound_StartStreamRamp88(player, 0, fadeFrames);
+        Sound_StartStreamFade(player, 0, fadeFrames);
         return;
     }
     gSoundLoaderMutexWanted = 1;

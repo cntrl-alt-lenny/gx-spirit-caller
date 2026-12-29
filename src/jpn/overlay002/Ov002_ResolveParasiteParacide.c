@@ -25,7 +25,7 @@ int Ov002_ResolveParasiteParacide(Ov002Effect *self) {
         if (gOv002_Duel.players[side & 1].slots[slot].faceUp == 0) {
             return 0;
         }
-        Ov002_AddPlayerEffect(1 - side, self->id, 5, self->copy);
+        Ov002_QueueAddPlayerEffect(1 - side, self->id, 5, self->copy);
         Ov002_ReturnSlotToOpposingDeck(self, self->player, self->slot);
         Ov002_QueueDeckShuffle(1 - self->player);
     } else {

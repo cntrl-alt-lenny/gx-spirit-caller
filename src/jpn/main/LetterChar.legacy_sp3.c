@@ -1,21 +1,16 @@
+#include "game/glyph_reader.h"
 #include "../game/font_drawing.h"
 
 typedef unsigned char u8;
 typedef unsigned int u32;
-typedef struct {
-    unsigned char *p;
-    signed char bits;
-    unsigned char cur;
-} BitReader;
-
 #include "game/tile_surface.h"
 
-extern int NNSi_G2dBitReaderRead(BitReader *s, int n);
+extern int NNSi_G2dBitReaderRead(GlyphBitReader *s, int n);
 
-static inline void BitReader_Init(BitReader *r, u8 *src) {
-    r->p = src;
-    r->bits = 0;
-    r->cur = 0;
+static inline void BitReader_Init(GlyphBitReader *r, u8 *src) {
+    r->next = src;
+    r->bitsLeft = 0;
+    r->current = 0;
 }
 
 /* Draw one 8x8 tile's worth of a packed glyph into a 4bpp or 8bpp tile. */
@@ -52,7 +47,7 @@ void LetterChar(GlyphTile *a) {
 
         base4 = a->colorBase;
         for (; dst < end; dst++) {
-            BitReader reader;
+            GlyphBitReader reader;
             u32 word = *dst;
 
             BitReader_Init(&reader, src + (u32)offset / 8);
@@ -73,7 +68,7 @@ void LetterChar(GlyphTile *a) {
 
         base = a->colorBase;
         for (; dst < end; dst += 2) {
-            BitReader reader;
+            GlyphBitReader reader;
             u32 shift;
 
             lo = dst[0];

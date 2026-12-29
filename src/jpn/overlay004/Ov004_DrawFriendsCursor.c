@@ -1,7 +1,5 @@
 #include "../game/ov004_core.h"
 
-extern const CursorFlips gOv004_FriendsCursorFlips;
-
 void Ov004_DrawFriendsCursor(int x, int y, int width, int height) {
     Sprite sprite;
     CursorFlips flips;

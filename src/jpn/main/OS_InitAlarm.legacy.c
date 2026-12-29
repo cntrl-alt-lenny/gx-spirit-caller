@@ -2,7 +2,6 @@
 #include "../game/system_start.h"
 #include <nitro/os_irq.h>
 
-extern unsigned short gOsAlarmAvailable;
 #include "../game/alarm.h"
 
 void OS_InitAlarm(void) {

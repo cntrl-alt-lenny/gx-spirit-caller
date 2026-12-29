@@ -1,8 +1,7 @@
+#include "../game/gs_report_data.h"
 #include <runtime/string_compare.h>
 
 #include "../game/datagrams.h"
-
-extern char gGsReportBroadcastAddressText[];        /* "255.255.255.255" */
 
 /* Fills in the socket address for a host, given as numbers or by name, and a port; null is address
  * 0. Returns 0 if the name was not found. Else *entryOut, if wanted, gets what the look-up of a

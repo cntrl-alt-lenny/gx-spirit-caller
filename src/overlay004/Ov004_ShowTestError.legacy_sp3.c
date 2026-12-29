@@ -1,6 +1,7 @@
+#include "game/ov004_setup_state.h"
+#include "game/ov004_values.h"
 #include "ov004_wifi.h"
 #include "ov004_setup_tables.h"
-
 
 const UiPoint gOv004_TestErrorNumberPositions[] = {
     { 98, 34 },
@@ -10,9 +11,6 @@ const UiPoint gOv004_TestErrorNumberPositions[] = {
     { 108, 34 },
     { 52, 34 },
 };
-
-extern u16 gOv004_TestErrorFormat[];
-extern int gOv004_TestError;
 
 /* Draw the connection error screen's text: pick the message that belongs to the error code, then
  * write the code's number and the message on the text canvas of BG0. */

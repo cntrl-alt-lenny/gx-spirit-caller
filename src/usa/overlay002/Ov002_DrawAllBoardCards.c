@@ -1,9 +1,6 @@
+#include "../game/scene2d.h"
 #include "../game/ov002_board.h"
 #include "../game/ov002_turn.h"
-
-typedef struct { u8 pad[0x38]; u32 flags; } FlagData;
-
-extern FlagData gSharedState;
 
 /* Draws the hands, the piles (local player's first) and the cards on the field. */
 void Ov002_DrawAllBoardCards(Ov002BoardEntries *entries) {
@@ -27,7 +24,7 @@ void Ov002_DrawAllBoardCards(Ov002BoardEntries *entries) {
     }
     extra = entries->extra[0];
     for (i = 0; i < 2; i++) {
-        if (gSharedState.flags & 8) {
+        if (gSharedState.frame & 8) {
             for (j = 0; j < 5; j++) {
                 Ov002_DrawBoardCard(&extra[j]);
             }

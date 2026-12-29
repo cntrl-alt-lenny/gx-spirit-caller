@@ -1,3 +1,4 @@
+#include "../game/dwc_backup_data.h"
 #include "../game/digest_tables.h"
 #include "../game/dwc_backup.h"
 #include "../game/pxi_callbacks.h"
@@ -8,17 +9,6 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 #include "../game/dwc_session.h"
-/* A saved page ends with its owner and a checksum; the buffer goes on with the
- * page read back for comparison and the checksum table. */
-typedef struct DwcBackupPage {
-    u8 data[0xf0];
-    u8 owner[14];
-    u16 crc;
-    u8 check[0x100];
-    u16 table[0x100];
-} DwcBackupPage;
-
-extern u32 gDwcBackupWifiAddress;
 extern int verify(void *expected, u32 source, u32 length, void *scratch);
 extern void OS_HaltForever(void);
 extern void MI_CpuCopyBytes(const void *src, void *dst, u32 n);

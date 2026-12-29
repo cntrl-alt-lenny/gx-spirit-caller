@@ -25,7 +25,7 @@ int Ov002_CanChangeBattlePosition(int player, int slot) {
     /* Test SLOT_POSITION_CHANGE_BLOCKED by shifting the flag into bit zero. */
     if ((SLOT_FLAGS >> 21) & 1) {
         if (player == DUEL_INFO.localPlayer) {
-            TURN.unkd80 = 3;
+            TURN.actionBlockReason = 3;
         }
         return 0;
     }
@@ -49,7 +49,7 @@ int Ov002_CanChangeBattlePosition(int player, int slot) {
                     SLOT_ACTIVE != 0)) {
         if (Ov002_IsSlotProhibited(player, slot) != 0) {
             if (player == DUEL_INFO.localPlayer) {
-                TURN.unkd80 = 0x10;
+                TURN.actionBlockReason = 0x10;
             }
             return 0;
         }
@@ -64,7 +64,7 @@ int Ov002_CanChangeBattlePosition(int player, int slot) {
         }
     }
     if (player == DUEL_INFO.localPlayer) {
-        TURN.unkd80 = 0x12;
+        TURN.actionBlockReason = 0x12;
     }
     return 0;
 }

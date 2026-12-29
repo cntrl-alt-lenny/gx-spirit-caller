@@ -1,2 +1,2 @@
-/* String used by Gpi_InvokeCallback and Gpi_QueueError. */
+/* String used by Gpi_InvokeAndFreeQueuedCallback and Gpi_QueueError. */
 char gGpiCallbackFileName[16] = "gpiCallback.c";

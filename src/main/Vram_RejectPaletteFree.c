@@ -1,7 +1,5 @@
-/* Vram_RejectPaletteFree: const-return — `return -1` (mvn #0).
- *
- *     mvn #0
- *     bx  lr
- */
+#include "game/texture_vram.h"
 
-int Vram_RejectPaletteFree(void) { return -1; }
+#include "game/vram_callbacks.h"
+
+int Vram_RejectPaletteFree(unsigned int key) { return -1; }

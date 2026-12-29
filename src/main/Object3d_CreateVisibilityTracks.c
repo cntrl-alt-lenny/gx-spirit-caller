@@ -12,14 +12,14 @@ typedef struct {
     int active;
     unsigned short keyCount, frameCount;
     int visibilityOffset, frameOffset;
-} FileTrack;
+} VisibilityFileTrack;
 
 VisibilityTracks *Object3d_CreateVisibilityTracks(VisibilityTrackFile *base) {
     VisibilityTracks *animation;
     int count;
     int trackIndex;
-    FileTrack *src;
-    FileTrack *cursor;
+    VisibilityFileTrack *src;
+    VisibilityFileTrack *cursor;
 
     animation = Memory_AllocForGroup(sizeof(*animation), 4, 0);
     if (animation) {
@@ -37,7 +37,7 @@ VisibilityTracks *Object3d_CreateVisibilityTracks(VisibilityTrackFile *base) {
             }
             Fill32(0, animation->tracks[trackIndex], sizeof(VisibilityTrack));
         }
-        src = (FileTrack *)((char *)base + base->trackOffset);
+        src = (VisibilityFileTrack *)((char *)base + base->trackOffset);
         for (trackIndex = 0; trackIndex < count; trackIndex++) {
             cursor = &src[trackIndex];
             animation->tracks[trackIndex]->active = src[trackIndex].active;

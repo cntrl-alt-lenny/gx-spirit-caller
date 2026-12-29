@@ -1,3 +1,4 @@
+#include "../game/ov002_battle.h"
 #include "../game/ov002_ai.h"
 #include "game/ov002_ai_cards.h"
 #include "../game/ov002_ai_targets.h"
@@ -7,9 +8,6 @@
 #include "../game/ov002_prediction.h"
 #include "../game/ov002_slot_stats.h"
 
-struct State { int side; int target; int pad[5]; int attackerSlot; int targetSlot; };
-extern struct State gOv002_Battle;
-
 extern int Card_GetAttack(int id);
 extern int Card_IsDestinyHero(int id);
 
@@ -18,10 +16,10 @@ static inline int positive(int value) { return value < 0 ? 0 : value; }
 int Ov002_AiTestDamageStepReply(Ov002Effect *effect, Ov002Effect *previous) {
     if (effect->event == 20) {
         unsigned owner = effect->player;
-        int side = gOv002_Battle.side;
-        int slot = gOv002_Battle.attackerSlot;
-        unsigned target = gOv002_Battle.target;
-        int targetSlot = gOv002_Battle.targetSlot;
+        int side = gOv002_Battle.player;
+        int slot = gOv002_Battle.slot;
+        unsigned target = gOv002_Battle.other;
+        int targetSlot = gOv002_Battle.otherSlot;
         int direct = targetSlot >= MONSTER_SLOTS;
         int i;
         int attackChange = 0, defenceChange = 0;

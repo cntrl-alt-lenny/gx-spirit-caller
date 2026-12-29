@@ -1,33 +1,25 @@
-#include "../game/runtime_state.h"
+#include "../game/runtime_locks.h"
+#include "../game/thread_state.h"
+extern void exit(int arg);
 #include <nitro/os_sync.h>
 
-typedef struct Obj { char pad[8]; int f8; int fc; } Obj;
-typedef struct Thread { char pad[0x6c]; int id; } Thread;
-typedef struct { int pad; Thread *current; } ThreadState;
-typedef struct { char pad[0x1c]; int value; } State;
-typedef void (*Callback)(int);
-extern Obj gRuntimeSignalMutex;
-extern ThreadState gOsThreadInfo;
-extern State gRuntimeLockOwners;
-extern State gCriticalRegionNestCounts;
-extern Callback gSignalHandlers[];
 int Runtime_RaiseSignal(int n) {
-    Callback callback;
+    SignalHandler callback;
     if (n < 1 || n > 7) return -1;
     if (OS_TryLockMutex(&gRuntimeSignalMutex) == 0) {
-        gRuntimeLockOwners.value = gOsThreadInfo.current->id;
-        gCriticalRegionNestCounts.value = 1;
-    } else if (gRuntimeLockOwners.value == gOsThreadInfo.current->id) {
-        gCriticalRegionNestCounts.value++;
+        gRuntimeLockOwners[7] = gOsThreadInfo.current->id;
+        gCriticalRegionNestCounts[7] = 1;
+    } else if (gRuntimeLockOwners[7] == gOsThreadInfo.current->id) {
+        gCriticalRegionNestCounts[7]++;
     } else {
         OS_LockMutex((char *)&gRuntimeSignalMutex);
-        gRuntimeLockOwners.value = gOsThreadInfo.current->id;
-        gCriticalRegionNestCounts.value = 1;
+        gRuntimeLockOwners[7] = gOsThreadInfo.current->id;
+        gCriticalRegionNestCounts[7] = 1;
     }
     callback = gSignalHandlers[n - 1];
-    if (callback != (Callback)1) gSignalHandlers[n - 1] = 0;
-    if (--gCriticalRegionNestCounts.value == 0) OS_UnlockMutex(&gRuntimeSignalMutex);
-    if (callback == (Callback)1 || (callback == 0 && n == 1)) return 0;
+    if (callback != (SignalHandler)1) gSignalHandlers[n - 1] = 0;
+    if (--gCriticalRegionNestCounts[7] == 0) OS_UnlockMutex(&gRuntimeSignalMutex);
+    if (callback == (SignalHandler)1 || (callback == 0 && n == 1)) return 0;
     if (callback == 0) exit(0);
     callback(n);
     return 0;

@@ -1,7 +1,7 @@
 #ifndef GAME_SOUND_ENTRY_H_
 #define GAME_SOUND_ENTRY_H_
 
-#include "game/sound_handle.h"
+#include "sound_handle.h"
 #include "sound_ramp.h"
 
 struct SoundArcBlock;
@@ -25,6 +25,7 @@ typedef struct SoundLoadRequest {
     unsigned char pad5b;
 } SoundLoadRequest;                 /* 0x5c bytes */
 
+typedef struct { int x, y; } SoundPosition;
 typedef struct SoundEntry SoundEntry;
 struct SoundEntry {
     SoundLoadRequest *load;
@@ -45,10 +46,10 @@ struct SoundEntry {
     signed char pan;                        /* 0x24: 0x40 is the middle */
     signed char appliedPan;
     signed char volume;                     /* 0x26 */
-    union { unsigned char unk27, volumeScale; };  /* 127 leaves the entry volume unchanged */
+    unsigned char volumeScale;  /* 127 leaves the entry volume unchanged */
     unsigned char pauseVolume;              /* 0x28 */
-    union { unsigned char unk29, trackParam26; };
-    union { unsigned char unk2a, trackParam25; };
+    unsigned char trackParam26;
+    unsigned char trackParam25;
     signed char holdFrames;                 /* 0x2b: not restarted until these have passed */
     unsigned char unk2c;
     unsigned char pauseTimer;               /* 0x2d */
@@ -59,7 +60,11 @@ struct SoundEntry {
     int streamPosition;                     /* 0x38: kept while paused */
     int options;                            /* 0x3c: the flags it was started with */
     SoundRamp waveVolume;                   /* 0x40 */
-    int x, y;                               /* 0x4c: of the source; x alone may be a pointer */
+    union {
+        struct { int x, y; };
+        SoundPosition position;         /* 0x4c */
+        SoundPosition *source;          /* SOUND_SPATIAL_POINTER */
+    };
     unsigned char pad54[4];
     unsigned short spatial;                 /* 0x58: SOUND_SPATIAL_... */
     unsigned short unk5a;
@@ -78,7 +83,7 @@ struct SoundEntry {
     unsigned char nextPauseState;
     unsigned char unk72;
     signed char isWatched;                /* 0x73: 1: Sound_SpeedUpAsValueFalls looks at it */
-    union { unsigned short requestedIndex, alias; }; /* 0x74: before a variation was picked */
+    unsigned short requestedIndex;          /* 0x74: before a variation was picked */
     unsigned short unk76;
 };                                          /* 0x78 bytes */
 

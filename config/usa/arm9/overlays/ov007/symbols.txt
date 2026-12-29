@@ -58,7 +58,7 @@ gOv007_SoundFramesE1004Large kind:data(any) addr:0x021b2fae
 gOv007_Attacks kind:data(any) addr:0x021b2fb8
 data_ov007_021b2fbc kind:data(any) addr:0x021b2fbc
 data_ov007_021b2fc0 kind:data(any) addr:0x021b2fc0
-data_ov007_021b3218 kind:data(any) addr:0x021b3218
+gOv007_NameE0019 kind:data(any) addr:0x021b3218
 gOv007_NameE1009 kind:data(any) addr:0x021b3224
 gOv007_NameE1011 kind:data(any) addr:0x021b3234
 gOv007_NameE1002 kind:data(any) addr:0x021b3244

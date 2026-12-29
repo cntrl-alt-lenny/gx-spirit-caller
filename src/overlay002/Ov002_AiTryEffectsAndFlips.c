@@ -1,3 +1,4 @@
+#include "game/ov002_card_tables.h"
 #include "game/ov002_ai.h"
 #include "game/ov002_battle.h"
 #include "game/ov002_turn.h"
@@ -9,8 +10,6 @@
 #include "game/ov002_prediction.h"
 #include "game/ov002_summon.h"
 #include "game/ov002_summon_rules.h"
-
-extern const Ov002AiRule gOv002_AiCardRules[];
 
 enum { AI_CARD_RULE_COUNT = 276 };
 /* The list of every card in an area that has an action available. */
@@ -34,7 +33,7 @@ static inline int CountTargets(int player, int slot, int id, Ov002CardWord *entr
  * flipping or turning a monster to use its effect. Returns 1 if it did one. */
 int Ov002_AiTryEffectsAndFlips(int player) {
     unsigned i;
-    const Ov002AiRule *rule = gOv002_AiCardRules;
+    const Ov002AiRule *rule = (const Ov002AiRule *)gOv002_AiCardRules;
 
     for (i = 0; i < AI_CARD_RULE_COUNT; i++, rule++) {
         if (Ov002_AiTryActivateCard(player, rule)) {
@@ -44,7 +43,7 @@ int Ov002_AiTryEffectsAndFlips(int player) {
     if (Ov002_ListCards(player, LIST_AREA_ACTIONS, DECK)) {
         while (Ov002_GetCardListCount() > 0) {
             int id = Ov002_GetVisibleListCardId(0);
-            int index = Ov002_FindInDeckById(player, id);
+            int index = Ov002_FindInDeckByName(player, id);
             Ov002_RunAreaAction(player, DECK, id, index < 0 ? 0 : COPY(DUEL.players[player &
                     1].deck[index]));
             return 1;
@@ -53,7 +52,7 @@ int Ov002_AiTryEffectsAndFlips(int player) {
     if (Ov002_ListCards(player, LIST_AREA_ACTIONS, GRAVE)) {
         while (Ov002_GetCardListCount() > 0) {
             int id = Ov002_GetVisibleListCardId(0);
-            int index = Ov002_FindLastInGraveById(player, id);
+            int index = Ov002_FindLastInGraveByName(player, id);
             Ov002_RunAreaAction(player, GRAVE, id, index < 0 ? 0 : COPY(DUEL.players[player &
                     1].grave[index]));
             return 1;

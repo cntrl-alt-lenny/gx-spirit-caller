@@ -37,7 +37,7 @@ int Ov002_GetSlotRelationKind(Ov002CardStats *ctx, int side, int slot, int other
             if (index == 10) {
                 if (Ov002_GetFieldSpellStatChanges(ctx,other,index,side,slot)) return 3;
             } else {
-                if (Ov002_GetStatChangesFromSlots0To9(ctx,other,index,side,slot)) return 5;
+                if (Ov002_GetStatChangesFromSourceSlot(ctx,other,index,side,slot)) return 5;
                 if (Ov002_IsCardActiveAt(other,index,DARK_DREADROUTE)) {
                     if (side != other || slot != index) return 5;
                 }

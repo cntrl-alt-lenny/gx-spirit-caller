@@ -1,6 +1,6 @@
+#include "game/ov004_trade_transforms.h"
 #include "ov004_card.h"
 
-extern const Vec3 gOv004_OldGameCardPosition, gOv004_OldGameCardScale;
 #define MAX_POINTS 9999999
 typedef struct {
     u16 pad00[WAVES_LEFT];
@@ -73,8 +73,8 @@ int Ov004_DrawOldGameTrade(void) {
             }
             width = CARD_WIDTH(width);
         }
-        Ov004_DrawCardPicture(width);
-        DrawCardFrame(&gOv004_OldGameCardPosition, &gOv004_OldGameCardScale);
+        Ov004_DrawCardTextAndPicture(width);
+        DrawCardFrame(&gOv004_OldGameCardBaseScale, &gOv004_OldGameCardBasePosition);
         if (CardText_HasMore() != 0) {
             Ov004_DrawSprite(&scene->sprites, ENGINE_SUB, 227, 0, 0, (scene->pressedPart == 1) + 2);
         }

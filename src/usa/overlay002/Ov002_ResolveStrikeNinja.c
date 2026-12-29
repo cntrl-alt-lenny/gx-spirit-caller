@@ -18,7 +18,7 @@ int Ov002_ResolveStrikeNinja(Ov002Effect *effect) {
         if (Ov002_RemoveSlotFromPlay(effect, effect->player, effect->slot, 0) != 0) {
             position = DUEL.players[effect->player & 1].slots[effect->slot].battlePosition;
             controller = Ov002_GetSlotController(effect->player, effect->slot, 1);
-            Ov002_AddPlayerEffect(effect->player, effect->id, 1,
+            Ov002_QueueAddPlayerEffect(effect->player, effect->id, 1,
                     (u16)((effect->copy << 3) + (controller << 2) + (position << 1) + 1));
         }
     }

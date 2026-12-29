@@ -40,7 +40,7 @@ int Ov004_RunTrade(void) {
             Ov004_ReadNextPage();
             Script_CountFrame();
             Ov004_DrawOldGameTrade();
-            Ov004_DrawDialog(&gOv004_Dialog);
+            Ov004_DrawDialogButtons(&gOv004_Dialog);
             NNS_G3dGlbFlushP();
             NNS_G3dGeFlushBuffer();
             SwapBuffers(0);
@@ -120,7 +120,7 @@ int Ov004_RunTrade(void) {
         Ov004_ReadNextPage();
         Script_CountFrame();
         Ov004_DrawOldGameTrade();
-        Ov004_DrawDialog(&gOv004_Dialog);
+        Ov004_DrawDialogButtons(&gOv004_Dialog);
         NNS_G3dGlbFlushP();
         NNS_G3dGeFlushBuffer();
         SwapBuffers(0);

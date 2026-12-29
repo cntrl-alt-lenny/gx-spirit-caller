@@ -1,30 +1,21 @@
+#include "game/ov002_effect.h"
 #include "game/ov002_chain_state.h"
 #include "game/ov002_duel.h"
 #include "game/ov002_request.h"
-
-struct Arg {
-    u16 id;
-    u16 player : 1;
-    u16 idx : 5;
-    u16 _p : 10;
-    u16 _q : 6;
-    u16 val : 9;
-    u16 _r : 1;
-};
 
 extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effectKey,
         int kindAndParameter,
         unsigned short value);
 
-int Ov002_ResolveApplyDieRollTimes200(struct Arg *arg)
+int Ov002_ResolveApplyDieRollTimes200(Ov002Effect *arg)
 {
     Ov002Slot *s;
     int p = arg->player;
-    int idx = arg->idx;
+    int idx = arg->slot;
 
     s = &gOv002_Duel.players[p & 1].slots[idx];
 
-    if (arg->val != s->card.index * 2 + s->card.player) {
+    if (arg->copy != s->card.index * 2 + s->card.player) {
         return 0;
     }
     if (gOv002_Duel.players[p & 1].slots[idx].active == 0) {

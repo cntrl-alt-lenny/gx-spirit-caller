@@ -1,5 +1,7 @@
+#include "game/angle_tables.h"
+
 /* Sine and cosine in units of 1/4096, continuing gSinCosTable_QuarterTurn. */
-const short gSinCosTable_From2500[][2] = {
+const SinCosPair gSinCosTable_From2500[572] = {
     { -2618, -3150 }, { -2623, -3146 }, { -2628, -3142 }, { -2632, -3138 },
     { -2637, -3134 }, { -2642, -3130 }, { -2647, -3126 }, { -2652, -3122 },
     { -2656, -3118 }, { -2661, -3114 }, { -2666, -3110 }, { -2671, -3106 },

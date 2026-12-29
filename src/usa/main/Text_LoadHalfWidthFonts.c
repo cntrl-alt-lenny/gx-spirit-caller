@@ -1,11 +1,9 @@
+#include "../game/glyph_data.h"
 #include "../game/text.h"
 #include "../game/memory.h"
 #include <nitro/fs.h>
 #include <nitro/mi.h>
 #include <nitro/os_format.h>
-
-extern char gTextHalfWidthFontPathFormat[];
-extern char gMonoFontLc08Path[];
 
 /* The 8-pixel sheet is copied into a separate allocation in the same group. */
 void Text_LoadHalfWidthFonts(int mask) {

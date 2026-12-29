@@ -5,12 +5,6 @@
 #include "game/ov002_slot_effects.h"
 #include "game/ov002_slot_stats.h"
 
-struct State {
-    u16 flags, slot, active, cleanup;
-    char pad[2052];
-    int pending;
-};
-
 void Ov002_CommandSetAttackUsed(void) {
     int player, slot, used, cleanup, cardId;
 

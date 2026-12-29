@@ -1,7 +1,6 @@
+#include "game/ov004_values.h"
 #include "game/dwc_backup.h"
 #include "ov004_wifi.h"
-
-extern const u8 gOv004_NoAddress[];
 
 void Ov004_LoadProfile(int index) {
     WirelessSettings *settings = gOv004_Settings;

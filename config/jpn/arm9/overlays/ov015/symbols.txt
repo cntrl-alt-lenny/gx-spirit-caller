@@ -1,7 +1,7 @@
 Ov015_AddScrollBarSprite kind:function(arm,size=0xb4) addr:0x021b2180
 Ov015_ConstructScrollBar kind:function(arm,size=0x14) addr:0x021b2234
 Ov015_DestructScrollBar kind:function(arm,size=0x14) addr:0x021b2248
-Ov015_ClearScrollBar kind:function(arm,size=0x30) addr:0x021b225c
+Ov015_ClearGlobalScrollBars kind:function(arm,size=0x30) addr:0x021b225c
 Ov015_GetScrollValue kind:function(arm,size=0x68) addr:0x021b228c
 Ov015_SetScrollValue kind:function(arm,size=0x5c) addr:0x021b22f4
 Ov015_SetScrollRange kind:function(arm,size=0x30) addr:0x021b2350

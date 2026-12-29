@@ -1,8 +1,6 @@
+#include "../../game/list_scripts.h"
 #include "../../game/script_commands.h"
 #include "../../game/script_jumps.h"
-
-extern u32 gRecipeMenuSpritePlayback[];
-extern u32 gRecipeMenuSpriteOrder[];
 
 u32 gRecipeMenuSpriteSlideIn[27] = {
     SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 34, 0, 0, gRecipeMenuSpriteReset),

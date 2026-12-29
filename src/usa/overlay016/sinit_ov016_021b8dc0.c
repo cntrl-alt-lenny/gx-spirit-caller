@@ -1,6 +1,6 @@
 #include "../game/ov016_core.h"
 /* Constructs gOv016_FriendInfo when the overlay is loaded and registers its destructor.
- * src/overlay005/sinit_ov005_021b15dc.c explains the pattern. */
+ * src/usa/overlay005/sinit_ov005_021b15dc.c explains the pattern. */
 
 #include <runtime/sinit.h>
 

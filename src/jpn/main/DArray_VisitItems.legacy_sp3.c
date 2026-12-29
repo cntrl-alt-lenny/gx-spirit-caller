@@ -1,8 +1,6 @@
+#include "../game/array_checks.h"
 #include "../game/buddy_profiles.h"
 #include "../game/buddy_service.h"
-
-extern char gDArrayCallbackAssertText[];
-extern char gDArrayFileName[];
 
 /* Calls `fn` with every item, the last one first. */
 void DArray_VisitItems(DArray *array, void (*fn)(void *, void *), void *arg) {

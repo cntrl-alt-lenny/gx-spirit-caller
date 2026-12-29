@@ -1,3 +1,4 @@
+#include "game/ov002_card_word.h"
 #include "game/ov002_command.h"
 #include "game/ov002_prompt.h"
 #include "game/ov002_turn.h"
@@ -9,8 +10,6 @@
 #include "game/ov002_queue_moves.h"
 #include "game/ov002_records.h"
 #include "game/ov002_slot_stats.h"
-
-extern Ov002CardWord gOv002_MovingCard;
 
 /* Moves a card copy to a slot. A Graveyard or removed card is first brought to the top of its
  * pile. */

@@ -1,3 +1,4 @@
+#include "../game/ov002_player_fields.h"
 #include "../game/ov002_command.h"
 #include "../game/ov002_screen.h"
 #include "../game/ov002_records.h"
@@ -10,7 +11,6 @@
     ((char *)&DUEL + ((player) & 1) * (int)sizeof(Ov002Player) + 0x30 +                            \
             (slot) * (int)sizeof(Ov002Slot))
 
-extern char gOv002_Duel_BattlePosition[];
 #include "../game/ov002_screen_command.h"
 
 extern void Ov002_CopyDuelBytes(void *destination, const void *source, int size);
@@ -67,14 +67,14 @@ void Ov002_CommandSwapSlots(void) {
         from.index = 0;
         /* Both cards lose the restriction on position changes when they swap slots. */
         from.battlePosition =
-                *(u16 *)(gOv002_Duel_BattlePosition + (firstPlayer & 1) * (int)sizeof(Ov002Player) +
+                *(u16 *)((char *)gOv002_Duel_BattlePosition + (firstPlayer & 1) * (int)sizeof(Ov002Player) +
                          firstSlot * (int)sizeof(Ov002Slot));
         from.faceUp = ACTIVE(PLAYER_OFFSET(firstPlayer), firstSlot);
         to.player = (u16)secondPlayer;
         to.area = (u16)secondSlot;
         to.index = 0;
         to.battlePosition =
-                *(u16 *)(gOv002_Duel_BattlePosition + (secondPlayer & 1) * (int)sizeof(Ov002Player) +
+                *(u16 *)((char *)gOv002_Duel_BattlePosition + (secondPlayer & 1) * (int)sizeof(Ov002Player) +
                          secondSlot * (int)sizeof(Ov002Slot));
         to.faceUp = ACTIVE(PLAYER_OFFSET(secondPlayer), secondSlot);
         Ov002_StartScreenCommand(SCREEN_SWAP_CARDS, 0, *(u16 *)&from, *(u16 *)&to);

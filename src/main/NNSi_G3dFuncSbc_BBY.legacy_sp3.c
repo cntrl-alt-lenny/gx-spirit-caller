@@ -1,3 +1,4 @@
+#include "game/model_globals.h"
 #include "game/model_commands.h"
 #include "game/model_matrices.h"
 #include "game/billboard_commands.h"
@@ -12,18 +13,9 @@
 
 typedef unsigned char u8;
 typedef unsigned int u32;
-#include "game/matrix44.h"
 
-struct M44 {
-    union {
-        Matrix44 value;
-        int m[16];
-        struct { Vec3 axis; int w; } rows[4];
-    };
-};
 struct Mtx43;
 struct Mtx44;
-extern G3dGlobal gG3dGlobal;
 extern struct Mtx43 *G3d_GetInverseModelViewMatrix(void);
 extern struct Mtx43 *G3d_GetModelViewMatrix(void);
 struct MtxFx43;
@@ -34,7 +26,7 @@ extern int VEC_Mag(Vec3 *v);
 
 void NNSi_G3dFuncSbc_BBY(G3dRenderState *render, int mode) {
     int restoreIndex, storeIndex;
-    struct M44 matrix, modelView, camera;
+    struct BillboardMatrix matrix, modelView, camera;
     int commandSize = 2;
     int *position = gG3dBbyGeCommands.position, *scale = gG3dBbyGeCommands.scale;
     Vec3 *out = gG3dBbyGeCommands.rotation;

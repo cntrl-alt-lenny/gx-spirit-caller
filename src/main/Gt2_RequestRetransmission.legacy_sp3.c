@@ -1,16 +1,15 @@
+#include "game/gt2_data.h"
 #include "game/peer_socket.h"
 #include "runtime/intrinsics.h"
 
 #include "game/datagrams.h"
-
-extern int gGt2MessageMagic;
 
 /* Asks for the messages `first` to `last` again; a single number is sent once. */
 int Gt2_RequestRetransmission(Gt2Connection *connection, int first, int last) {
     char packet[7];
     int size = 0;
 
-    __memcpy(packet, &gGt2MessageMagic, 2);
+    __memcpy(packet, gGt2MessageMagic, 2);
     packet[2] = GT2_MESSAGE_RESEND;
     Gt2_WriteBigEndian16(packet, 3, first);
     size += 5;

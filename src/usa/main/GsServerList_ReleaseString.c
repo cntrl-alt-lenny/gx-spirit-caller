@@ -1,6 +1,5 @@
+#include "../game/gs_service_data.h"
 #include "../game/server_browser.h"
-
-extern char gGsServerListValAssertText[];
 
 /* Gives one use of a shared text back; the last one deletes it. */
 void GsServerList_ReleaseString(GsServerList *list, char *text) {

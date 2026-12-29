@@ -1,10 +1,9 @@
+#include "game/effect_scripts.h"
+#include "game/script_assets.h"
 #include "game/sprite_scripts.h"
 #include "game/script_commands.h"
 
-extern int gEffectM4998ModelStop;
-extern u32 gEffectM4998FlaCommands[];
 #include "game/script_fragments.h"
-extern ScriptModelData gEffectModelData[];
 
 SpriteScript_020d5f00 gEffectM4998Script = {
     SCRIPT_BEGIN,

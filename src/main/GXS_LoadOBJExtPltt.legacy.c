@@ -1,11 +1,10 @@
+#include "game/gx_dma.h"
 #include <nitro/gx_load.h>
 #include <nitro/mi.h>
 #include <nitro/mi_dma.h>
 
 /* Bank I as the processor sees it. */
 #define LCDC_BANK_I 0x068a0000
-
-extern int gGxDmaChannel;
 
 void GXS_LoadOBJExtPltt(const void *src, unsigned int offset, unsigned int size) {
     int channel = gGxDmaChannel;

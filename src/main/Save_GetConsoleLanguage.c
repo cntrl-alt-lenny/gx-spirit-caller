@@ -1,13 +1,7 @@
+#include "game/owner_info.h"
 #include "game/scene2d.h"
 
 /* The European version swaps the console codes for French and German. */
-/* Only the language of OS_GetOwnerInfo's record is read. */
-struct OwnerInfo {
-    unsigned char language;
-    unsigned char unk01[0x4f];
-};
-extern void OS_GetOwnerInfo(struct OwnerInfo *out);
-
 int Save_GetConsoleLanguage(void) {
     struct OwnerInfo owner;
 

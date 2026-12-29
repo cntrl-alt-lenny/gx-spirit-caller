@@ -1,8 +1,6 @@
+#include "../../game/staff_roll_scripts.h"
 #include "../../game/script_assets.h"
 #include "../../game/script_commands.h"
-
-extern u32 gStaffRollPairGameUpdateLoopCommands[];
-extern u32 gStaffRollPairGameTileEntryCommands[];
 
 u32 gStaffRollPairGameTileCommands[] = {
     SC_ROTATE(OPERAND_NUMBER, SC_BLOCK, 0, 0, -128, 0),

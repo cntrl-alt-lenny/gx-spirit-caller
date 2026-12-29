@@ -1,8 +1,6 @@
+#include "../../game/effect_scripts.h"
+#include "../../game/script_assets.h"
 #include "../../game/script_commands.h"
-
-extern int gEffectE1112ModelBStop;
-extern u32 gEffectE1112Model2BCommands[];
-extern ScriptModelData gEffectModelData[];
 
 u32 gEffectE1112ModelBCommands[] = {
     SC_JUMP_IF(OPERAND_NUMBER, SC_BITS_SET, 45, 1, 0, gEffectE1112Model2BCommands),

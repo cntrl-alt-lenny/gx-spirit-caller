@@ -21,8 +21,8 @@ extern CardTextState gCardText;
 
 extern u16 *Layer_GetMap(int layer);
 extern void *Layer_GetTiles(int layer);
-extern int Layer_IsOnSubEngine(int layer);
-extern int Layer_GetPlaneBit(int layer);
+extern int Layer_IsSubBackground(int layer);
+extern int Layer_GetBackgroundPlaneBit(int layer);
 extern int Link_GetKind(void);
 extern void CardText_StartPage(int nextPage);
 extern int Card_IsMonster(int id);
@@ -53,5 +53,7 @@ extern char *Card_GetTypeName(int type);
 extern void *Card_ReadText(int card);
 extern char *GameText_GetCardAttribute(int id);
 extern char *GameText_GetCardType(int id);
+
+extern TextState gCardTextTextState;
 
 #endif /* GAME_CARD_TEXT_H_ */

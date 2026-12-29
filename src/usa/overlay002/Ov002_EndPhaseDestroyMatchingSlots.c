@@ -1,3 +1,4 @@
+#include "../game/ov002_values.h"
 #include "../game/ov002_turn.h"
 #include "../game/ov002_battle.h"
 #include "../game/ov002_chain.h"
@@ -5,8 +6,6 @@
 #include "../game/ov002_end_phase.h"
 #include "../game/ov002_leave_field.h"
 #include "../game/ov002_slot_effects.h"
-
-extern const u32 gOv002_EndPhaseDestroyCardIds[2];
 
 int Ov002_EndPhaseDestroyMatchingSlots(int turnPlayer) {
     while (TURN.scanIndex < 2) {
@@ -20,7 +19,7 @@ int Ov002_EndPhaseDestroyMatchingSlots(int turnPlayer) {
             slotMask = Ov002_GetFittingSlotsInCurrentMode(&effect);
             if (slotMask) {
                 Ov002_QueueShowCardEffect(turnPlayer, effect.id);
-                Ov002_DestroySlotsByCardId(turnPlayer, effect.id, slotMask);
+                Ov002_DestroySlotsBySourceCardId(turnPlayer, effect.id, slotMask);
                 TURN.scanIndex++;
                 return 0;
             }

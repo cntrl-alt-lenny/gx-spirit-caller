@@ -6,13 +6,13 @@ typedef struct {
     int active;
     int unk4;
     u16 unk8, unkA;
-    int curveOffset;                /* of thirteen FileCurve */
-} FileTrack;
+    int curveOffset;                /* of thirteen ColourFileCurve */
+} ColourFileTrack;
 
 typedef struct {
     u16 count, duration;
     int valueOffset;
-} FileCurve;
+} ColourFileCurve;
 
 typedef struct ColourTrackFile {
     char pad00[0x18];
@@ -26,8 +26,8 @@ ColourTracks *Object3d_CreateColourTracks(ColourTrackFile *file) {
     ColourTracks *animation;
     int count;
     int trackIndex, curveIndex;
-    FileTrack *tracks;
-    FileCurve *curves;
+    ColourFileTrack *tracks;
+    ColourFileCurve *curves;
 
     animation = Memory_AllocForGroup(sizeof(ColourTracks), 4, 0);
     if (animation) {
@@ -56,9 +56,9 @@ ColourTracks *Object3d_CreateColourTracks(ColourTrackFile *file) {
                 }
             }
         }
-        tracks = (FileTrack *)((char *)file + file->trackOffset);
+        tracks = (ColourFileTrack *)((char *)file + file->trackOffset);
         for (trackIndex = 0; trackIndex < count; trackIndex++) {
-            curves = (FileCurve *)((char *)file + tracks[trackIndex].curveOffset);
+            curves = (ColourFileCurve *)((char *)file + tracks[trackIndex].curveOffset);
             animation->tracks[trackIndex]->active = tracks[trackIndex].active;
             if (tracks[trackIndex].active) {
                 animation->tracks[trackIndex]->unk4 = tracks[trackIndex].unk4;

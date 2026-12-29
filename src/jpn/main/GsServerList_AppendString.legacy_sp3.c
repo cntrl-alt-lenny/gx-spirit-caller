@@ -3,9 +3,9 @@
  * the default string gGsServerEmptyString; n = strlen(src)+1; memcpy(*pdst, src, n);
  * *padv += n; *pdst += n. VERIFIED byte-exact under sp3, incl. the
  * movs r7,r1 / ldreq r7,=data idiom and the literal pool. */
+#include "../game/gs_availability.h"
 #include <runtime/string.h>
 
-extern char gGsServerEmptyString[];
 extern int  Runtime_GetStringLength(char *s);                       /* strlen */
 
 void GsServerList_AppendString(char **pdst, char *src, int *padv) {

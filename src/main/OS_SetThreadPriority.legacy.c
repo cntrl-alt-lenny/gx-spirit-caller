@@ -1,10 +1,10 @@
+#include "game/thread_state.h"
 #include "game/cps.h"
 #include "game/thread_ops.h"
 #include <nitro/os_irq.h>
 #include <nitro/os_thread.h>
 
 extern void OSi_RescheduleThread(void);
-extern OSThread gOsIdleThread;
 
 /* The list is sorted by priority, so a thread whose priority changes is taken out and put in again.
  * Returns 0 when it is not in the list or is the idle thread, else 1. */

@@ -7,7 +7,7 @@ int Ov006_DrawInfoPackName(PackInfo *info) {
 
     MIi_CpuClearFast(0, tiles + INFO_NAME_TILE * TILE_SIZE, MAP_COLUMNS * 3 * TILE_SIZE);
     Text_InitArea(&info->text, MAP_COLUMNS, 3);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     Text_SetSpaceWidth(&info->text, 5);
     if (info->pack == 0) {
         name = GameText_Get(TEXT_ALL_CARDS);

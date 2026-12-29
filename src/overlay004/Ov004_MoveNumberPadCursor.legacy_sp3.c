@@ -1,11 +1,11 @@
 #include "game/ov004_cursor_moves.h"
 #include "ov004_wifi.h"
 
-void Ov004_MoveNumberPadCursor(int key) {
+void Ov004_MoveNumberPadCursor(int direction) {
     int old = gOv004_NumberPad->cursor;
 
-    gOv004_NumberPad->cursor = gOv004_NumberPadCursorMoves[old][key];
-    if (gOv004_NumberPad->cursor == 0xd && (key == UI_MOVE_UP || key == UI_MOVE_DOWN)) {
+    gOv004_NumberPad->cursor = gOv004_NumberPadCursorMoves[old][direction];
+    if (gOv004_NumberPad->cursor == 0xd && (direction == UI_MOVE_UP || direction == UI_MOVE_DOWN)) {
         gOv004_NumberPad->previous = old;
     } else if (gOv004_NumberPad->cursor == PAD_ABOVE) {
         if (gOv004_NumberPad->previous == 1 || gOv004_NumberPad->previous == 0xa) {

@@ -1,11 +1,16 @@
+#include "../game/ov006_strings.h"
 #include "../game/deck.h"
 #include "../game/system_calls.h"
 #include "../game/ov006_core.h"
 
+/*
+ * Recipe_GetNumberOfPerson  the number of a recipe, from 1
+ * Duelist_GetPerson  one number for all the looks of a duelist
+ */
 
-extern char gOv006_FormatRecipeSource[];
 #define DUELISTS 96
 
+/* The duelist who has given the player the sample recipe at the cursor. */
 int Ov006_DrawRecipeSource(RecipePage *page) {
     CardStore *store = &gOv006_CardStore;
     char *tiles = (char *)G2S_GetBG3CharPtr() + RECIPE_SOURCE_TILE * TILE_SIZE;
@@ -46,7 +51,7 @@ int Ov006_DrawRecipeSource(RecipePage *page) {
         }
     }
     if (found) {
-        Text_SetLanguage(recipe->language);
+        Text_SetWidthModeForLanguage(recipe->language);
         Text_SetSpaceWidth(&page->text, 5);
         label = GameText_Get(TEXT_RECEIVED_FROM);
         if (duelist == 0) {

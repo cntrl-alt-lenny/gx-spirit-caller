@@ -59,8 +59,8 @@ void Ov002_ComputeBattleStats(int apply, int cached) {
         out->mode = SLOT(player, slot).battlePosition;
         out->packed = COPY(SLOT(player, slot).card);
         out->id = id;
-        out->unk14 = 0;
-        out->unk18 = 0;
+        out->baseAttack = 0;
+        out->baseDefense = 0;
         out->atk = 0;
         out->def = 0;
         out->type = currentStats->kind;
@@ -443,10 +443,9 @@ void Ov002_ComputeBattleStats(int apply, int cached) {
     if (!BATTLE.direct && stats[1 - attackingPlayer].attack >= 1300 && apply) {
         Ov002_DestroyMatchingEquips(defendingPlayer, BATTLE.otherSlot, HEART_OF_CLEAR_WATER, 1);
     }
-    /* The first two stat words hold base attack and defence. */
     for (i = 0; i < 2; i++) {
-        BATTLE.sides[i].unk14 = stats[i].baseAttack < 0 ? 0 : stats[i].baseAttack;
-        BATTLE.sides[i].unk18 = stats[i].baseDefense < 0 ? 0 : stats[i].baseDefense;
+        BATTLE.sides[i].baseAttack = stats[i].baseAttack < 0 ? 0 : stats[i].baseAttack;
+        BATTLE.sides[i].baseDefense = stats[i].baseDefense < 0 ? 0 : stats[i].baseDefense;
         BATTLE.sides[i].atk = stats[i].attack < 0 ? 0 : stats[i].attack;
         BATTLE.sides[i].def = stats[i].defense < 0 ? 0 : stats[i].defense;
         if (apply && !cached && DUEL_INFO.localPlayer == BATTLE.sides[i].player) {

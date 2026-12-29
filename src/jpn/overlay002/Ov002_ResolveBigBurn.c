@@ -1,12 +1,11 @@
+#include "../game/ov002_effect.h"
 #include "../game/ov002_chain_state.h"
 #include "../game/ov002_duel.h"
 #include "../game/card_text.h"
 #include "../game/ov002_events.h"
 #include "../game/ov002_queue_moves.h"
 
-struct Self { unsigned short f0; unsigned short bit:1; unsigned short rest:15; };
-
-int Ov002_ResolveBigBurn(struct Self *self) {
+int Ov002_ResolveBigBurn(Ov002Effect *self) {
     int current;
     int player;
     Ov002Player *list;
@@ -25,7 +24,7 @@ int Ov002_ResolveBigBurn(struct Self *self) {
         list = &gOv002_Duel.players[player & 1];
         do {
             if (Card_IsMonster(list->grave[current].id) != 0) {
-                Ov002_QueueRemoveFromPlayByGraveCopy(player, &list->grave[current], player != self->bit);
+                Ov002_QueueRemoveFromPlayByGraveCopy(player, &list->grave[current], player != self->player);
                 return 0x7f;
             }
         } while (--current >= 0);

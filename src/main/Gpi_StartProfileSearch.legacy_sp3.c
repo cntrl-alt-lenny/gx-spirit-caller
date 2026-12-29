@@ -1,6 +1,5 @@
+#include "game/profile_text.h"
 #include "game/buddy_service.h"
-
-extern char gGpiNoSearchCriteriaError[];
 
 int Gpi_StartProfileSearch(GpConnection **connection, char *nick, char *uniqueNick, char *email,
                            char *firstName, char *lastName, int icquin, int skip, int wait,

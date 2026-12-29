@@ -3,7 +3,7 @@
 
 typedef struct {
     unsigned int lo, hi;
-} Row;
+} GlyphRow;
 
 void ClearChar(unsigned char *base, int off, int idx, int w, int n, unsigned int val, int unit) {
     if (w == 8 && n == 8) {
@@ -31,8 +31,8 @@ void ClearChar(unsigned char *base, int off, int idx, int w, int n, unsigned int
         unsigned int lo;
         unsigned int vl;
         unsigned int vh;
-        Row *p;
-        Row *end;
+        GlyphRow *p;
+        GlyphRow *end;
         unsigned int left;
         unsigned int cl;
         unsigned int ch;
@@ -54,7 +54,7 @@ void ClearChar(unsigned char *base, int off, int idx, int w, int n, unsigned int
         } else {
             hi = hi >> r;
         }
-        p = (Row *)base + idx;
+        p = (GlyphRow *)base + idx;
         end = p + n;
         vl = val & lo;
         vh = val & hi;

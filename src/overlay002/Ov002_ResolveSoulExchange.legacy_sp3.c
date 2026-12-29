@@ -6,7 +6,7 @@
 int Ov002_ResolveSoulExchange(Ov002Effect *effect) {
     int target;
 
-    Ov002_AddPlayerEffect(effect->player, effect->id, 1, 0);
+    Ov002_QueueAddPlayerEffect(effect->player, effect->id, 1, 0);
     if (effect->effectNegated) {
         return 0;
     }

@@ -1,7 +1,6 @@
+#include "game/texture_allocation.h"
 #include "game/texture_vram.h"
 #include "game/texture_region.h"
-
-extern unsigned short gGfdTexVramSlotCount;
 
 void NNS_GfdResetFrmTexVramState(void) {
     int count;

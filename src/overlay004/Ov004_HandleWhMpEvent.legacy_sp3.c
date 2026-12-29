@@ -1,12 +1,10 @@
+#include "game/ov004_strings.h"
 #include "game/wm_operations.h"
 #include "ov004_wifi.h"
 
 #define PACKET_PORT 13
 #define CONSOLE_MASK 0x7
 #define BYTES_PER_CONSOLE 0x44
-
-/* "DWCi_MOV_WH_StateInStartParentKeyShare failed\n" */
-extern char gOv004_WhKeyShareFailedText[];
 
 struct WmDataSharing;
 

@@ -1,3 +1,5 @@
+#include "game/ov002_duel_labels.h"
+#include "game/ov002_player_fields.h"
 #include "game/ov002_decision_cards.h"
 #include "game/ov002_effect_cards.h"
 #include "game/card_ids.h"
@@ -16,8 +18,6 @@
 #define W(p) (*(int *)(p))
 #define U(p) (*(u32 *)(p))
 #define H(p) (*(u16 *)(p))
-extern char gOv002_HandCounts[], gOv002_Duel_RemovedCounts[];
-extern char gOv002_Duel_SlotCounter[];
 extern int Card_IsDestinyHero(int id);
 extern int Card_IsInCard6826Group(int card);
 extern int Card_IsPhantomBeast(int card);
@@ -119,7 +119,7 @@ void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats) {
             break;
         case MUKA_MUKA:
             {
-                int n = W(gOv002_HandCounts + playerOffset) * 300;
+                int n = W((char *)gOv002_HandCounts + playerOffset) * 300;
                 attack += n;
                 defense += n;
             }
@@ -147,8 +147,8 @@ void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats) {
             attack += Ov002_CountFaceUpMonstersOfType(1, 10) * 200;
             break;
         case COPYCAT:
-            stats->attack = (u16)U(gOv002_Duel_SlotCounter + playerOffset + slotOffset);
-            stats->defense = (u16)(U(gOv002_Duel_SlotCounter + playerOffset + slotOffset) >> 16);
+            stats->attack = (u16)U((char *)gOv002_Duel_SlotCounter + playerOffset + slotOffset);
+            stats->defense = (u16)(U((char *)gOv002_Duel_SlotCounter + playerOffset + slotOffset) >> 16);
             break;
         case BUSTER_BLADER:
             {
@@ -165,7 +165,7 @@ void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats) {
             break;
         case 0x1336:
             {
-                int n = W(gOv002_HandCounts + playerOffset) * 400;
+                int n = W((char *)gOv002_HandCounts + playerOffset) * 400;
                 attack -= n;
                 defense -= n;
             }
@@ -177,19 +177,19 @@ void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats) {
             break;
         case SLIFER_THE_SKY_DRAGON:
             {
-                int n = W(gOv002_HandCounts + playerOffset) * 1000;
+                int n = W((char *)gOv002_HandCounts + playerOffset) * 1000;
                 stats->defense = n;
                 stats->attack = n;
             }
             break;
         case THE_WINGED_DRAGON_OF_RA:
             if ((U(flags + slotOffset) >> 4) & 1) {
-                int n = W(gOv002_Duel_SlotCounter + playerOffset + slotOffset);
+                int n = W((char *)gOv002_Duel_SlotCounter + playerOffset + slotOffset);
                 attack += n;
                 defense += n;
             } else {
-                stats->attack = (u16)U(gOv002_Duel_SlotCounter + playerOffset + slotOffset);
-                stats->defense = (u16)(U(gOv002_Duel_SlotCounter + playerOffset +
+                stats->attack = (u16)U((char *)gOv002_Duel_SlotCounter + playerOffset + slotOffset);
+                stats->defense = (u16)(U((char *)gOv002_Duel_SlotCounter + playerOffset +
                         slotOffset) >> 16);
             }
             break;
@@ -239,7 +239,7 @@ void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats) {
             }
             break;
         case 0x1570:
-            if (U(gOv002_HandCounts + playerOffset) <= 1) {
+            if (U((char *)gOv002_HandCounts + playerOffset) <= 1) {
                 attack += 400;
             }
             break;
@@ -263,7 +263,7 @@ void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats) {
             break;
         case 0x1654:
         case 0x1688:
-            stats->attack = W(gOv002_Duel_SlotCounter + playerOffset + slotOffset);
+            stats->attack = W((char *)gOv002_Duel_SlotCounter + playerOffset + slotOffset);
             break;
         case 0x16ac:
             attack += Ov002_CountFaceUpMonstersOfTypeExcept(player, 7, slot) * 500;
@@ -297,7 +297,7 @@ void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats) {
             }
             break;
         case 0x1789:
-            if (W(gOv002_HandCounts + playerOffset) == 0 &&
+            if (W((char *)gOv002_HandCounts + playerOffset) == 0 &&
                     Ov002_CountSpellsAndTrapsWithFilters(player, 0, 0, 0) == 0) {
                 attack += 1500;
             }
@@ -318,7 +318,7 @@ void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats) {
             break;
         case 0x17eb:
             {
-                int n = W(gOv002_HandCounts + playerOffset) * 400;
+                int n = W((char *)gOv002_HandCounts + playerOffset) * 400;
                 attack += n;
                 defense += n;
             }
@@ -355,7 +355,7 @@ void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats) {
             }
             break;
         case 0x190f:
-            if (W(gOv002_HandCounts + playerOffset) == 0) {
+            if (W((char *)gOv002_HandCounts + playerOffset) == 0) {
                 attack += 1000;
             }
             break;
@@ -390,18 +390,18 @@ void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats) {
             }
             break;
         case BEELZE_FROG:
-            attack += Ov002_CountInGrave(player, T_A_D_P_O_L_E) * 300;
+            attack += Ov002_CountInGraveByExactId(player, T_A_D_P_O_L_E) * 300;
             break;
         case 0x19d1:
-            attack += Ov002_CountInGrave(player, stats->id) * 500;
+            attack += Ov002_CountInGraveByExactId(player, stats->id) * 500;
             break;
         case 0x19d3:
-            if (W(gOv002_Duel_SlotCounter + playerOffset + slotOffset) & 1) {
+            if (W((char *)gOv002_Duel_SlotCounter + playerOffset + slotOffset) & 1) {
                 attack += 1000;
             }
             break;
         case 0x19d6:
-            attack += Ov002_CountInGrave(player, TREEBORN_FROG) * 500;
+            attack += Ov002_CountInGraveByExactId(player, TREEBORN_FROG) * 500;
             break;
         case ELEMENTAL_HERO_ERIKSHIELER:
             {
@@ -515,7 +515,7 @@ void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats) {
                 int enabled = PLAYER(i).slots[j].faceUp;
                 enabled &= ~((f >> 6) & 1);
                 if (enabled & ~(((f >> 1) | (f >> 2)) & 1)) {
-                    u32 n = Ov002_GetStatChangesFromSlots0To9(stats, i, j, player, slot);
+                    u32 n = Ov002_GetStatChangesFromSourceSlot(stats, i, j, player, slot);
                     auraAttack += (short) (u16)n;
                     auraDefense += (short) (u16)(n >> 16);
                 }
@@ -1072,7 +1072,7 @@ void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats) {
                         equipAttack += PLAYER(side).slots[sourceSlot].counter * 1000;
                         break;
                     case CHTHONIAN_ALLIANCE:
-                        equipAttack += Ov002_CountOtherFaceUpMonstersWithSameId(player, slot) * 800;
+                        equipAttack += Ov002_CountOtherFaceUpMonstersWithSameName(player, slot) * 800;
                         break;
                     case Y_DRAGON_HEAD:
                     case 0x15ce:

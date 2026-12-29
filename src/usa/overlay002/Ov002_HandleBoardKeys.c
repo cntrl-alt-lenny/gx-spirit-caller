@@ -1,4 +1,7 @@
 struct Ov002ButtonPanel;
+#include "../game/ov002_board_selection.h"
+#include "game/ov002_position.h"
+#include "../game/ov002_values.h"
 #include "../game/scene2d.h"
 #include "../game/ov002_markers.h"
 #include "../game/ov002_view.h"
@@ -7,16 +10,9 @@ struct Ov002ButtonPanel;
 #include "../game/ov002_turn.h"
 #include "../game/ov002_field_selection.h"
 
-typedef struct { int x, y; } Point;
-
 #define ARROW_KEYS (KEY_RIGHT | KEY_LEFT | KEY_UP | KEY_DOWN)
 
-extern struct { char pad[0xec]; u16 relations[2][11]; } data_ov002_022d1830;
-/* The area next to each one, for the local player's half. gOv002_AreaInFront goes upwards. */
-extern const signed char gOv002_AreaInFront[], gOv002_CursorDownAreas[],
-        gOv002_BoardCursorMovesRight[], gOv002_CursorLeftAreas[];
-extern Ov002Dialog gOv002_Dialog;
-extern void Ov002_GetBoardPosition(Point *out, Ov002BoardEntries *board, int player, int area, int index);
+extern void Ov002_GetBoardPosition(Ov002Point *out, Ov002BoardEntries *board, int player, int area, int index);
 
 static inline void CopyBits(Ov002Cursor *dst, const Ov002Cursor *src) {
     dst->raw = src->raw;
@@ -46,8 +42,8 @@ static inline void Move(Ov002Cursor *cursor, const signed char *theirs, const si
     cursor->index = 0;
 }
 
-static inline Point CursorPos(Ov002BoardMarkers *board) {
-    Point point;
+static inline Ov002Point CursorPos(Ov002BoardMarkers *board) {
+    Ov002Point point;
 
     Ov002_GetBoardPosition(&point, &board->entries, board->cursor.player, board->cursor.area,
             board->cursor.index);
@@ -186,7 +182,7 @@ void Ov002_HandleBoardKeys(Ov002BoardMarkers *board) {
         }
     } else if (gKeys.pressed & (KEY_L | KEY_R)) {
         /* Selection kind 1 is the draw of the Draw Phase. */
-        if (Ov002_IsKind1SelectionActive(&gOv002_ActionMenu.active)) {
+        if (Ov002_IsDrawSelectionActive(&gOv002_ActionMenu.active)) {
             cursor.player = DUEL_INFO.localPlayer;
             cursor.area = DECK;
             cursor.index = 0;

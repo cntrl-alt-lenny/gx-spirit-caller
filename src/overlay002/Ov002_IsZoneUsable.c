@@ -1,3 +1,4 @@
+#include "game/ov002_duel_labels.h"
 #include "game/ov002_effects.h"
 #include "game/card_ids.h"
 #include "game/ov002_slot_effects.h"
@@ -6,8 +7,6 @@
 /* A removed card whose value has this in its low byte holds a monster zone: the player is in
  * the low nibble of the high byte, the slot in the high one. */
 enum { HOLDS_ZONE = 0x40 };
-
-extern char gOv002_Duel_PlayerEffectHead[];
 
 /* For Ground Collapse and Ojama King the counter is a mask
  * of closed monster zones, for Seismic Shockwave one of closed Spell/Trap zones. */

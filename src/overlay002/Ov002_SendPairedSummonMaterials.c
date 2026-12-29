@@ -34,8 +34,8 @@ int Ov002_SendPairedSummonMaterials(void) {
         return 0;
     case 4:
         Ov002_BeginEventGroup();
-        Ov002_SendSlotToGraveByCardId((u8)SUMMON.list[0], (u8)(SUMMON.list[0] >> 8), 0, 0);
-        Ov002_SendSlotToGraveByCardId((u8)SUMMON.list[1], (u8)(SUMMON.list[1] >> 8), 0, 0);
+        Ov002_SendSlotToGraveBySourceCardId((u8)SUMMON.list[0], (u8)(SUMMON.list[0] >> 8), 0, 0);
+        Ov002_SendSlotToGraveBySourceCardId((u8)SUMMON.list[1], (u8)(SUMMON.list[1] >> 8), 0, 0);
         Ov002_EndEventGroup();
         SUMMON.count = 0;
         SUMMON.phase++;

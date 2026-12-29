@@ -1,9 +1,8 @@
+#include "../game/ov002_card_tables.h"
 #include "../game/ov002_ai.h"
 #include "../game/ov002_turn.h"
 #include "../game/ov002_field_counts.h"
 #include "../game/ov002_summon_rules.h"
-
-extern Ov002AiRule gOv002_AiClosingPlayCards[];
 
 int Ov002_AiRunClosingPlays(void) {
     int player = TURN.turnPlayer;
@@ -12,7 +11,7 @@ int Ov002_AiRunClosingPlays(void) {
     switch (AI_STATE.substep) {
     case 0:
         for (i = 0; i < 87; i++) {
-            if (Ov002_AiTryActivateCard(player, &gOv002_AiClosingPlayCards[i]) != 0) {
+            if (Ov002_AiTryActivateCard(player, (const Ov002AiRule *)&gOv002_AiClosingPlayCards[i]) != 0) {
                 return 0;
             }
         }

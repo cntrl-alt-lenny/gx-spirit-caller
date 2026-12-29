@@ -2,6 +2,7 @@
 #define GAME_OV002_TURN_H_
 
 #include "ov002_field.h"
+#include "ov002_command.h"
 #include "ov002_duel_info.h"
 #include "ov002_turn_view.h"
 #include "game/ov002_command_ids.h"
@@ -18,7 +19,7 @@ typedef struct {
 extern Ov002RequestAndReply gOv002_DuelRequestAndReply;
 #define REQUEST gOv002_DuelRequestAndReply
 
-extern int gOv002_PlayerTypes[];
+#include "ov002_player_types.h"
 #define DUEL_INFO gOv002_DuelInfo
 #define PLAYER_TYPE gOv002_PlayerTypes
 
@@ -67,7 +68,9 @@ typedef struct {
         struct {
             u32 resultReady : 1;
             u32 placementDone : 1;
-            u32 : 3;
+            u32 commandReceived : 1;
+            u32 commandReady : 1;
+            u32 : 1;
             u32 replyReady : 1;
             u32 : 3;
             u32 answerReady : 1;
@@ -84,12 +87,13 @@ typedef struct {
 } Ov002LinkBuffer;
 
 extern Ov002LinkBuffer gOv002_LinkBuffer;
+extern Ov002Command gOv002_ReceivedCommand;
 #define LINK_BUFFER gOv002_LinkBuffer
 
 /* Link requests reset one byte at a time. The handlers also address each
  * halfword through its own label. */
 typedef struct {
-    u16 : 8;
+    u16 commandStep : 8;
     u16 start : 8;
 } Ov002LinkStart;
 typedef struct {
@@ -100,7 +104,7 @@ extern struct {
     u32 : 15;
     signed int balance : 4;
     u32 : 13;
-    char pad4[8];
+    Ov002Command command;
     Ov002LinkStart first;
     Ov002LinkChoiceResolve second;
 } gOv002_LinkState;
@@ -162,5 +166,7 @@ int Ov002_RunTurnStep(void);
 int Ov002_RunVanitysCallRequest(int unusedPlayer, int linkCount);
 void Ov002_SelectPhase(int phase);
 int Ov002_StartTurn(void);
+
+extern u16 gOv002_LinkBuffer_Args[383];
 
 #endif /* GAME_OV002_TURN_H_ */

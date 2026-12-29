@@ -3,6 +3,7 @@
 #define FIRST_PERCENT_SPRITE 9
 enum { PICTURE_DIGITS = 8, PICTURE_PERCENT = 18 };
 
+/* How many percent of the cards of each recipe the player has: three digits and the sign. */
 int Ov006_UpdateRecipePercents(RecipePage *page) {
     ListPlace *place = &page->places[page->kind];
     RecipeKind kind;

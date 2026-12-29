@@ -1,6 +1,5 @@
+#include "game/duel_scripts.h"
 #include "game/script_commands.h"
-
-extern int gDuelEffectsMainCamera_ClearReturn;
 
 u32 gDuelEffectsMainCamera_SelectClearColour[] = {
     SC_SET_CLEAR_COLOUR(OPERAND_NUMBER, 31, 0, 0, 0),

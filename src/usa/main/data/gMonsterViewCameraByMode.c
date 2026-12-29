@@ -1,7 +1,7 @@
+#include "../../game/picture_scripts.h"
 #include "../../game/script_commands.h"
 
 #include "../../game/script_fragments.h"
-extern u32 gMonsterViewCameraMode2[];
 
 u32 gMonsterViewCameraByMode[16] = {
     SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 2, 0, 0, gMonsterViewCameraByMode[9]),

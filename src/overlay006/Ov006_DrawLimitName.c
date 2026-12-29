@@ -4,7 +4,7 @@ int Ov006_DrawLimitName(ListPage *page) {
     char *tiles = G2S_GetBG3CharPtr();
 
     MIi_CpuClearFast(0, tiles + TEXT_TILES(0, 0), MAP_AT(0, 4) * TILE_SIZE);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     Text_SetSpaceWidth(&page->text, 5);
     {
         char *name = GameText_Get(page->list + TEXT_LIMIT_LISTS);

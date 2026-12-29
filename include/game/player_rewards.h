@@ -4,7 +4,7 @@
 /* Check title requirements and record player rewards. */
 
 extern void Closet_AddItem(int bit);
-extern void PlayerTitle_CheckDuelists(int id);
+extern void PlayerTitle_CheckDuelists(int unusedDuelist);
 extern void PlayerTitle_CheckRecipes(void);
 /* The caller supplies a duelist ID which the function ignores. */
 extern void PlayerTitle_CheckSpirits(int unused0);

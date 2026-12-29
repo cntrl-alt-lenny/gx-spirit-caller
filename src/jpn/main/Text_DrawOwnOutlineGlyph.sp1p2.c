@@ -1,14 +1,9 @@
+#include "../game/glyph_data.h"
+#include "../game/glyph_tiles.h"
 #include "../game/text.h"
 
-typedef struct { u32 rows[8]; } Tile;
-
-/* Glyph sheets per size: [0] half width, [1] full width. */
-extern u32 gTextGlyphSheets8[];      /*  8 pixels */
-extern u32 gTextOwnGlyphs10[];      /* 10 pixels */
-extern u32 gOwnGlyphSheets12[];      /* 12 pixels */
-extern u32 gOwnGlyphSheets16[];      /* 16 pixels */
-typedef void (*BlitGlyph)(u32 src, int x, int y, int count, int stride, Tile *dst, int step);
-extern void Text_BlitOwnOutline(u32 src, int x, int y, int size, int tilesPerRow, Tile *dst,
+typedef void (*BlitGlyph)(u32 src, int x, int y, int count, int stride, GlyphTile4 *dst, int step);
+extern void Text_BlitOwnOutline(u32 src, int x, int y, int size, int tilesPerRow, GlyphTile4 *dst,
         int rowBytes);
 
 /* Position of a Shift-JIS code in the font: 188 glyphs per lead byte, with
@@ -32,7 +27,7 @@ static inline int glyphIndex(int code) {
     }
 }
 
-static inline void drawGlyph(TextState *text, int code, Tile *dst, int x, int y,
+static inline void drawGlyph(TextState *text, int code, GlyphTile4 *dst, int x, int y,
     int size, BlitGlyph blit) {
     int half = gTextSettings.halfWidth;
     int glyphBytes;
@@ -75,5 +70,5 @@ static inline void drawGlyph(TextState *text, int code, Tile *dst, int x, int y,
 }
 
 void Text_DrawOwnOutlineGlyph(TextState *text, int code, char *dst, int x, int y, int size) {
-    drawGlyph(text, code, (Tile *)dst, x, y, size, Text_BlitOwnOutline);
+    drawGlyph(text, code, (GlyphTile4 *)dst, x, y, size, Text_BlitOwnOutline);
 }

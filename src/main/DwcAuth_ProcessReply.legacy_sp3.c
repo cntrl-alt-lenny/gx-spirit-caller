@@ -1,8 +1,7 @@
+#include "game/dwc_auth_text.h"
 #include <nitro/types.h>
 #include "game/dwc_http.h"
 
-extern char gDwcAuthWorkAllocName[];        /* the names given to alloc */
-extern char gDwcAuthWorkFreeName[];        /* and free */
 extern int DWCi_AUTH_MakeWiFiID(void *arg);
 extern int DwcAuth_MakeRandomWiFiInfo(DwcConsoleId *id);
 

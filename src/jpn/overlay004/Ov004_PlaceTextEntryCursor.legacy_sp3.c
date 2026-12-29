@@ -1,6 +1,5 @@
+#include "../game/ov004_values.h"
 #include "ov004_wifi.h"
-
-extern const u8 gOv004_TextEntryColumns[];
 
 void Ov004_PlaceTextEntryCursor(void) {
     int sel = gOv004_TextEntry->length;

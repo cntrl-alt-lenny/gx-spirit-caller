@@ -8,7 +8,7 @@ int Ov006_SetUpPackScrollBar(PackPage *page) {
         ScrollBarAreas areas = gOv006_PackScrollBarAreas;
         int i;
 
-        Ov005_ClearScrollBar(scrollBar);
+        Ov005_ClearGlobalScrollBar(scrollBar);
         gOv005_ScrollBar.horizontal = 0;
         for (i = 0; i < SCROLL_AREAS; i++) {
             scrollBar->areas[i].left = areas.areas[i].left;

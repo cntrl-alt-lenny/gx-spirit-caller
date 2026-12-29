@@ -1,6 +1,5 @@
+#include "../game/ov004_setup_state.h"
 #include "ov004_wifi.h"
-
-extern u16 gOv004_AossFinishFrames;
 
 void Ov004_FinishAossSearch(void) {
     Ov004_ReadAossSearchInput();

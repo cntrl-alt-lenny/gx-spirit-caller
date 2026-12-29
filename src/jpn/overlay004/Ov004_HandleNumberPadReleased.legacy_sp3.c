@@ -1,11 +1,5 @@
+#include "../game/ov004_setup_geometry.h"
 #include "ov004_wifi.h"
-
-extern const UiPoint gOv004_NumberPadKeySize;
-extern const UiPoint gOv004_NumberPadSmallKeySize;
-extern const UiPoint gOv004_NumberPadButtonSize;
-extern const UiPoint gOv004_NumberPadSmallKeyCorners[];
-extern const UiPoint gOv004_NumberPadButtonCorners[];
-extern const UiPoint gOv004_NumberPadKeyCorners[];
 
 /* Stylus release on the on-screen number pad. The key under the stylus is pressed only if it is the
  * one first touched. */
@@ -13,7 +7,7 @@ void Ov004_HandleNumberPadReleased(void) {
     UiRect rect;
     int i;
 
-    gOv004_NumberPad->typed = 0;
+    gOv004_NumberPad->result = 0;
     if (!Ov004_IsRectReleased(&gOv004_WholeScreen)) {
         return;
     }
@@ -24,7 +18,7 @@ void Ov004_HandleNumberPadReleased(void) {
             if (gOv004_NumberPad->touched != i) {
                 return;
             }
-            gOv004_NumberPad->typed = gOv004_NumberPadCodes.values[i];
+            gOv004_NumberPad->result = gOv004_NumberPadCodes.values[i];
             gOv004_NumberPad->cursor = i;
             Ov004_ShowNumberPadCursor();
             return;
@@ -37,7 +31,7 @@ void Ov004_HandleNumberPadReleased(void) {
             if (gOv004_NumberPad->touched != i + 10) {
                 return;
             }
-            gOv004_NumberPad->typed = gOv004_NumberPadSmallKeyCodes.values[i];
+            gOv004_NumberPad->result = gOv004_NumberPadSmallKeyCodes.values[i];
             gOv004_NumberPad->cursor = i + 10;
             Ov004_ShowNumberPadCursor();
             return;
@@ -50,7 +44,7 @@ void Ov004_HandleNumberPadReleased(void) {
             if (gOv004_NumberPad->touched != i + 12) {
                 return;
             }
-            gOv004_NumberPad->typed = gOv004_NumberPadButtonCodes.values[i];
+            gOv004_NumberPad->result = gOv004_NumberPadButtonCodes.values[i];
             gOv004_NumberPad->cursor = i + 12;
             Ov004_ShowNumberPadCursor();
             return;

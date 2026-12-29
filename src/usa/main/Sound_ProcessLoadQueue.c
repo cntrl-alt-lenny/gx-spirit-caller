@@ -7,9 +7,8 @@
  *
  * requestFlags is volatile because it is set from outside the loop below: this function clears
  * 0x80 and tests it on every pass, and nothing the loop calls sets it. Sound_LoadArchiveFile and
- * Sound_PrepareBankWaveData, among others, store 0x81 there, and neither takes the mutex at gSoundLoaderMutex
- * that this function holds (nor does the path to them from Sound_UpdatePlayback). That those
- * run on another thread is inferred.
+ * Sound_PrepareBankWaveData, among others, store 0x81 there, and neither takes gSoundLoaderMutex
+ * itself. Sound_LoadData and Sound_LoadSoundData take it around resource preparation.
  *
  * Sound_UnlockForWaitingLoad unlocks the mutex itself before it returns 1, so the two early returns after it
  * do not.

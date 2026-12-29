@@ -148,7 +148,7 @@ int Ov002_ResolveDelayedFusionFromDeck(Ov002Effect *effect, Ov002Effect *previou
             u32 next;
             FUSION.fusionId = Ov002_GetCurrentTurnEffectValue(effect->player, effect->slot,
                     effect->id);
-            extraIndex = Ov002_FindInExtraDeckById(player, FUSION.fusionId);
+            extraIndex = Ov002_FindInExtraDeckByName(player, FUSION.fusionId);
             if (extraIndex < 0) {
                 return 0;
             }
@@ -158,7 +158,7 @@ int Ov002_ResolveDelayedFusionFromDeck(Ov002Effect *effect, Ov002Effect *previou
             FUSION.totalAttack = 0;
             if (!Ov002_CanActivateSpecialSummonWithFreeZone(effect, previous) ||
                     Ov002_CountActiveCards(NON_FUSION_AREA)) {
-                Ov002_SendDeckCardsToGraveOrRemoveById(effect->player, FUSION.fusionId, 0, 0);
+                Ov002_SendDeckCardsToGraveOrRemoveByName(effect->player, FUSION.fusionId, 0, 0);
                 return 0;
             }
             next = DUEL.players[effect->player & 1].slots[effect->slot].chain;

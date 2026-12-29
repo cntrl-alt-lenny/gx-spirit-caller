@@ -1,3 +1,6 @@
+#include "../game/display_sort.h"
+#include "../game/ov002_board.h"
+#include "../game/scene2d.h"
 #include "../game/ov002_oam.h"
 #include "../game/ov002_animation.h"
 #include "../game/ov002_buttons.h"
@@ -21,15 +24,7 @@ struct Ov002SmallCardCache;
 
 typedef unsigned int u32;
 typedef unsigned short u16;
-typedef struct { char pad[0x30]; int catchUp; int gap; int count; } FrameTiming;
-extern FrameTiming gSharedState;
-extern Ov002SmallCardCache gOv002_SmallCardCache;
-extern struct Ov002PhaseBar gOv002_PhaseBar;
-extern struct Ov002Dialog gOv002_Dialog;
-extern Ov002BoardView gOv002_BoardView;
-extern struct Ov002CardInfo gOv002_CardInfo;
-extern struct Ov002Animation gOv002_DuelEffects;
-extern int gDepthBufferW, gManualSort;
+
 extern void Keys_Update(void), Touch_Update(void);
 extern void Ov002_UpdateCardInfoStub(struct Ov002CardInfo *unused0);
 extern void Object3d_Update(void), Object3d_Draw(void);
@@ -42,11 +37,11 @@ int Ov002_RunDuelFrame(void) {
     int result, i;
 
     Ov002_UpdateDuelTimers();
-    for (i = 0; i <= (gSharedState.catchUp < 4 ? gSharedState.catchUp : 4); i++) {
+    for (i = 0; i <= (gSharedState.extraFrames < 4 ? gSharedState.extraFrames : 4); i++) {
         if (i > 0) {
             Keys_Update();
             Touch_Update();
-            gSharedState.count++;
+            gSharedState.frame++;
         }
         if (gOv002_DuelScene.inputDelay != 0) {
             gOv002_DuelScene.inputDelay--;

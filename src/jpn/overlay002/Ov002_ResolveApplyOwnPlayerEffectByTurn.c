@@ -23,7 +23,7 @@ int Ov002_ResolveApplyOwnPlayerEffectByTurn(Ov002Effect *p, Ov002Effect *unused1
     }
     {
         unsigned char t = v & 0xf;
-        Ov002_AddPlayerEffect(p->player, h, (u16)((t << 4) | 1), p->copy);
+        Ov002_QueueAddPlayerEffect(p->player, h, (u16)((t << 4) | 1), p->copy);
     }
     return 0;
 }

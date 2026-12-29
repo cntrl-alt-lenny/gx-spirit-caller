@@ -1,7 +1,5 @@
+#include "../game/gt2_data.h"
 #include "../game/datagrams.h"
-
-extern char gGt2SocketConnectionAssertText[];
-extern char gGt2CallbackFileName[];
 
 /* Tells the game that a console wants to connect. Returns 0 if the socket was freed. */
 int Gt2_NotifyConnectionAttempt(Gt2Socket *socket, Gt2Connection *connection, int address, int port,

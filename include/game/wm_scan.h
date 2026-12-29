@@ -4,16 +4,18 @@
 #include "game/types.h"
 
 typedef struct ScannedNetwork {
-    u16 unk00;
+    u16 lengthInHalfwords;
     u16 unk02;
     u8 address[6];
-    u16 unk0a;
+    u16 networkNameBytes;
     u8 networkName[0x20];
     u16 flags;
-    u16 unk_2e[7];
+    u16 unk2e[4];
+    u16 channel;
+    u16 unk38[2];
     u16 gameBytes;          /* WM_GetOtherElements returns no elements when game info is present. */
-    u16 unk3e;
-    u8 unk40[0x80];
+    u16 elementCount;
+    u8 elements[0x80];
 } ScannedNetwork;
 
 typedef struct {

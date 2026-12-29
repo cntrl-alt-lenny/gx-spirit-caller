@@ -9,7 +9,7 @@ int Ov017_AddMenuSprites(ClosetMenu *menu) {
     if (gOv017_Dialog.visible != 0) {
         Ov017_AddDialogSprites(&gOv017_Dialog);
     }
-    button = &gOv017_BackButton;
+    button = &gOv017_BackButton.button;
     frame = 0;
     if (Ov017_IsTouchInRect(button) != 0) {
         if (gOv017_Dialog.visible == 0) {

@@ -39,7 +39,7 @@ void Story_HandleChapter33(StoryRequest *event) {
             }
             if (SysWork_GetDuelResult() == RESULT_WON) {
                 /* Duel_RunScene clears this flag before each duel. */
-                if (Duel_GetOpponentSummonFlagForThreeCards() != 0) {
+                if (Duel_DidOpponentSummonUriaHamonOrRaviel() != 0) {
                     event->chapterScript = CHAPTER_SCRIPT(33, 2, 1);
                     return;
                 }
@@ -83,7 +83,7 @@ void Story_HandleChapter33(StoryRequest *event) {
                 return;
             }
             if (SysWork_GetDuelResult() == RESULT_WON) {
-                if (Duel_GetOpponentSummonFlagForThreeCards() != 0) {
+                if (Duel_DidOpponentSummonUriaHamonOrRaviel() != 0) {
                     event->chapterScript = CHAPTER_SCRIPT(33, 3, 1);
                     return;
                 }
@@ -127,7 +127,7 @@ void Story_HandleChapter33(StoryRequest *event) {
                 return;
             }
             if (SysWork_GetDuelResult() == RESULT_WON) {
-                if (Duel_GetOpponentSummonFlagForThreeCards() != 0) {
+                if (Duel_DidOpponentSummonUriaHamonOrRaviel() != 0) {
                     event->chapterScript = CHAPTER_SCRIPT(33, 4, 1);
                     return;
                 }

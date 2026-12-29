@@ -1,9 +1,8 @@
+#include "../game/dwc_auth_text.h"
 #include "../game/cps.h"
 #include <nitro/os_sync.h>
 #include <runtime/string_compare.h>
 #include "../game/dwc_http.h"
-
-extern char gDwcAuthReleaseUrl[]; /* "https://nas.nintendowifi.net/ac" */
 
 /* Builds the login request and starts its thread. Returns 0, or DWC_AUTH_ERROR_REQUEST. */
 int DwcAuth_SendRequest(int readWifiInfo) {

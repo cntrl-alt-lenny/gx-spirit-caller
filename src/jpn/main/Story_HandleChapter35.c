@@ -45,7 +45,7 @@ void Story_HandleChapter35(StoryRequest *event) {
             }
             event->chapterScript = CHAPTER_SCRIPT(35, 3, 0);
             system->staysUp = 1;
-            SysWork_OpenPlace(ACADEMY_OFFICIAL_FIELD);
+            Academy_OpenPlace(ACADEMY_OFFICIAL_FIELD);
             return;
         case 4:
             if (StoryEvent_GetTrigger(event) != STORY_TRIGGER_ACADEMY) {

@@ -1,6 +1,5 @@
+#include "../game/ov004_setup_state.h"
 #include "ov004_wifi.h"
-
-extern u8 gOv004_MoveSendingResult;
 
 void Ov004_HandleMoveSendingEvent(int mode) {
     if (mode == 2) {

@@ -32,7 +32,7 @@ Ov003_ReceiveMessage kind:function(arm,size=0xc4) addr:0x021ced78
 Ov003_SendOrder kind:function(arm,size=0x74) addr:0x021cee3c
 Ov003_IsTouchInRect kind:function(arm,size=0x78) addr:0x021ceeb0
 Ov003_IsReleaseInRect kind:function(arm,size=0x78) addr:0x021cef28
-data_ov003_021cefa0 kind:data(any) addr:0x021cefa0
+gOv003_StrengthTexts kind:data(any) addr:0x021cefa0
 gOv003_FloatOffsets kind:data(any) addr:0x021cefb8
 __sinit_ov003_021cefd8 kind:function(arm,size=0x2c) addr:0x021cefd8
 .p__sinit_ov003_021cefd8 kind:data(word) addr:0x021cf004

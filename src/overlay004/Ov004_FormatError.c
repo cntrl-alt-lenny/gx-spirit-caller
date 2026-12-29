@@ -1,7 +1,6 @@
+#include "game/ov004_strings.h"
 #include "ov004_wifi_task.h"
 
-extern char gOv004_ErrorFormat[];     /* the text and the number */
-extern char gOv004_TextFormat[];
 #define FIRST_SHOWN_CODE 10000
 
 /* Without a text for it, fallback is shown, and without that one a general text. */

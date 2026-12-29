@@ -1,7 +1,7 @@
+#include "../game/ov002_request_values.h"
 #include "../game/ov002_turn.h"
 #include "../game/ov002_request.h"
 
-extern char gOv002_RequestValues[];
 extern void Ov002_CopyDuelBytes(void *destination, void *source, int size);
 
 void Ov002_StartPlayerRequestWithValues(int player, int kind, void *values, int count) {

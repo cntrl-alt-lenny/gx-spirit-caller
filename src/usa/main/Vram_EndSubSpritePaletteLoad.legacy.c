@@ -1,9 +1,8 @@
+#include "../game/gx_dma.h"
+#include "../game/gx_banks.h"
 #include "../game/vram_banks.h"
 #include <nitro/gx.h>
 #include <nitro/mi.h>
-
-extern int gGxDmaChannel;
-extern int gGxSubObjExtPlttLoadBank;
 
 void Vram_EndSubSpritePaletteLoad(void)
 {

@@ -17,7 +17,7 @@ int Ov021_DrawScore(PairGame *game) {
         x = 0;
     }
     Text_InitArea(&game->text, 32, 3);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     Text_Draw(&game->text, string, tiles + 0x45 * TILE_SIZE, x, 6, 12);
     return 1;
 }

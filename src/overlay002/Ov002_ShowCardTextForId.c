@@ -1,3 +1,4 @@
+#include "game/ov002_strings.h"
 #include "game/card_text.h"
 #include "game/script_load_request.h"
 #include "game/ov002_animation.h"
@@ -9,10 +10,6 @@ struct Ov002Dialog;
 #include <nitro/mi.h>
 #include <nitro/os_format.h>
 #include <runtime/string.h>
-
-extern struct Ov002Animation gOv002_DuelEffects;
-extern char gOv002_CardTextPicturePathFormat[];
-extern struct Ov002Dialog gOv002_Dialog;
 
 /* Shows the text of the card and asks for its picture if it is a new card. Y turns the page. */
 void Ov002_ShowCardTextForId(Ov002CardText *view, int cardId) {

@@ -1,7 +1,6 @@
+#include "game/effect_scripts.h"
+#include "game/script_assets.h"
 #include "game/script_commands.h"
-
-extern int gEffectE0007Model7StopCommands;
-extern ScriptModelData gEffectModelData[];
 
 u32 gEffectE0007ModelCommands7[] = {
     SC_COPY(48, 45),

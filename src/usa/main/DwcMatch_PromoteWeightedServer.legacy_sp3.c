@@ -1,3 +1,4 @@
+#include "../game/dwc_match_data.h"
 #include "../game/dwc_search.h"
 #include "../game/network_text.h"
 
@@ -8,8 +9,6 @@
 enum { MAX_CHOICES = 6 };
 
 #define BROWSER (DWC_MATCH->browser)
-
-extern const int gDwcMatchServerPickWeights[];           /* chances by place in the list: 3, 3, 2, 2, 1, 1 */
 
 struct GsServer;
 

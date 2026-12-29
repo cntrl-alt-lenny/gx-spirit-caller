@@ -21,5 +21,5 @@ void Ov004_ExchangeForNextDuel(WifiTask *task) {
         return;
     }
     Ov004_CloseDialog(&gOv004_Dialog);
-    Ov004_WaitThenGoTo(task, WIFI_LEAVE_FOR_DUEL, 120);
+    Ov004_WaitThenGoTo(task, WIFI_LEAVE_FOR_DUEL_OR_DECK, 120);
 }

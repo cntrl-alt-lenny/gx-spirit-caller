@@ -7,7 +7,7 @@ struct F021f8760_Self;
 typedef struct S021ff3bc S021ff3bc;
 
 int Ov002_ShouldHighlightChainCard(Ov002Effect *effect) {
-    Ov002EffectRecord *record;
+    const CardEffect *record;
 
     switch (effect->category) {
     case 0:

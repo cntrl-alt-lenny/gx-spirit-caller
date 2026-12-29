@@ -1,15 +1,8 @@
-typedef int (*StepFn)(void);
-
-typedef struct {
-    int index;
-    int stepFrame;
-} StepState;
-
-extern StepState gOv002_DuelScene;
-extern StepFn gOv002_DuelSceneSteps[];
+#include "../game/ov002_steps.h"
+#include "../game/ov002_view.h"
 
 int Ov002_RunDuelScene(void) {
-    StepFn step = gOv002_DuelSceneSteps[gOv002_DuelScene.index];
+    Ov002Step step = gOv002_DuelSceneSteps[gOv002_DuelScene.index];
 
     if (step != 0) {
         if (step() != 0) {

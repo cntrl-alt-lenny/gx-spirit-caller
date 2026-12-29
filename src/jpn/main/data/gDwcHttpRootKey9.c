@@ -1,8 +1,5 @@
+#include "../../game/http_key_data.h"
 #include "../../game/cps.h"
-
-extern char gDwcHttpRootKey9Name[];
-extern int gDwcHttpRootKey9Exponent;
-extern u8 gDwcHttpRootKey9Modulus[128];
 
 CpsSslPublicKey gDwcHttpRootKey9 = {
     gDwcHttpRootKey9Name, sizeof(gDwcHttpRootKey9Modulus), gDwcHttpRootKey9Modulus, 3, (u8 *)&gDwcHttpRootKey9Exponent,

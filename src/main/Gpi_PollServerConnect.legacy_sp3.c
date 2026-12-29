@@ -1,8 +1,5 @@
+#include "game/profile_text.h"
 #include "game/buddy_service.h"
-
-extern char gGpiConnectionRefusedError[];
-extern char gGpiConnectedAssertText[];
-extern char gGpiConnectFileName[];
 
 /* Tests whether the server has accepted the connection; the login begins then. */
 int Gpi_PollServerConnect(GpConnection **connection) {

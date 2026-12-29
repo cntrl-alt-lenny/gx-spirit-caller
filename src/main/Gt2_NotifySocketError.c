@@ -1,7 +1,5 @@
+#include "game/gt2_data.h"
 #include "game/datagrams.h"
-
-extern char gGt2SocketAssertText[];
-extern char gGt2CallbackFileName[];
 
 int Gt2_NotifySocketError(Gt2Socket *self) {
     if (self == 0) {

@@ -1,7 +1,6 @@
 #pragma thumb on
+#include "../game/ov004_values.h"
 #include "ov004_aoss.h"
-
-extern int gOv004_AossStep;     /* the current step */
 
 /* Reports a new step to the caller; -1 only clears the current one. */
 int Ov004_ReportAossStep(int step) {

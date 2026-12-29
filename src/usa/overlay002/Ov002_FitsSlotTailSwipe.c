@@ -3,7 +3,7 @@
 #include "../game/ov002_slot_stats.h"
 #include "../game/ov002_target_slot.h"
 
-/* targets[2] of the effect keeps the level that an opposing monster must be below. */
+/* With targets[2] set, face-up opposing monsters must be below that Level. */
 int Ov002_FitsSlotTailSwipe(Ov002Effect *card, int player, int idx)
 {
     int result;

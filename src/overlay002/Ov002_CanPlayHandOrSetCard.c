@@ -20,7 +20,7 @@ int Ov002_CanPlayHandOrSetCard(Ov002Effect *self, Ov002Effect *other) {
         return 0;
     }
     if (self->player == DUEL_INFO.localPlayer) {
-        DUEL.unk1d80 = 4;
+        DUEL.actionBlockReason = 4;
     }
     self->category = 0;
     if (self->swapPlayer) {
@@ -95,13 +95,13 @@ int Ov002_CanPlayHandOrSetCard(Ov002Effect *self, Ov002Effect *other) {
             if (Card_GetType(self->id) == CARD_TYPE_TRAP &&
                     Ov002_CountActiveCardsOf(self->player, CATHEDRAL_OF_NOBLES, -1) == 0) {
                 if (self->player == DUEL_INFO.localPlayer) {
-                    DUEL.unk1d80 = 1;
+                    DUEL.actionBlockReason = 1;
                 }
                 return 0;
             }
             if (Card_GetIcon(self->id) == 5) {
                 if (self->player == DUEL_INFO.localPlayer) {
-                    DUEL.unk1d80 = 1;
+                    DUEL.actionBlockReason = 1;
                 }
                 return 0;
             }

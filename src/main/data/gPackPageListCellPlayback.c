@@ -1,6 +1,5 @@
+#include "game/picture_scripts.h"
 #include "game/script_commands.h"
-
-extern int gPackPageListCellPlaybackReturn;
 
 u32 gPackPageListCellPlayback[29] = {
     SC_JUMP_IF(OPERAND_NUMBER, SC_NE, 44, 0, 0, gPackPageListCellPlayback[12]),

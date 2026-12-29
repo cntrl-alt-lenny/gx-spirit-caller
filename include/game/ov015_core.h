@@ -40,7 +40,7 @@ extern RangeScrollBar gOv015_ScrollBar;
 
 extern RangeScrollBar *Ov015_ConstructScrollBar(RangeScrollBar *bar);
 extern RangeScrollBar *Ov015_DestructScrollBar(RangeScrollBar *bar);
-extern void Ov015_ClearScrollBar(RangeScrollBar *bar);
+extern void Ov015_ClearGlobalScrollBars(RangeScrollBar *bar);
 extern int Ov015_GetScrollValue(RangeScrollBar *bar);
 extern void Ov015_SetScrollValue(RangeScrollBar *bar, int value);
 extern void Ov015_SetScrollRange(RangeScrollBar *bar, int min, int max);

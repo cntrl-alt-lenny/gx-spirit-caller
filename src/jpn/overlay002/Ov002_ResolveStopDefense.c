@@ -1,9 +1,8 @@
+#include "../game/ov002_player_fields.h"
 #include "../game/ov002_duel.h"
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_battle.h"
 #include "../game/ov002_summon.h"
-
-extern char gOv002_Duel_BattlePosition[];
 
 /* Turns a monster in defence position to attack position, face up if it was face down. */
 int Ov002_ResolveStopDefense(Ov002Effect *effect) {

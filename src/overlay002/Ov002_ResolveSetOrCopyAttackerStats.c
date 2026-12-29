@@ -1,3 +1,4 @@
+#include "game/ov002_battle.h"
 #include "game/card_ids.h"
 #include "game/ov002_duel.h"
 #include "game/ov002_core.h"
@@ -5,7 +6,6 @@
 #include "game/ov002_slot_effects.h"
 #include "game/ov002_slot_stats.h"
 
-extern int gOv002_Battle[];
 extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effectKey,
         int kindAndParameter,
         unsigned short value);
@@ -21,8 +21,8 @@ int Ov002_ResolveSetOrCopyAttackerStats(Ov002Effect *effect) {
   if ((unsigned char)value == side && Ov002_CanTurnMonsterFaceDown(side) != 0)
    Ov002_TrySetFaceDownDefence(effect, effect->player, effect->slot);
  } else {
-  side = gOv002_Battle[0];
-  idx = gOv002_Battle[7];
+  side = gOv002_Battle.player;
+  idx = gOv002_Battle.slot;
   if (gOv002_Duel.players[side & 1].slots[idx].card.id != 0 && gOv002_Duel.players[side & 1].slots[idx].active != 0) {
    Ov002_ComputeCardStats(side, idx, (Ov002CardStats *)out);
    value = out[5];

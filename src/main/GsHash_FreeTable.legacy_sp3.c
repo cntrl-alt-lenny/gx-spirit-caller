@@ -1,7 +1,5 @@
+#include "game/hash_table_text.h"
 #include "game/buddy_service.h"
-
-extern char gGsHashTableAssertText[];
-extern char gGsHashFileName[];
 
 void GsHash_FreeTable(HashTable *table) {
     int i;

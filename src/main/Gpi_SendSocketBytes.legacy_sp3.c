@@ -1,9 +1,7 @@
+#include "game/profile_text.h"
 #include "game/gs_sockets.h"
 #include "game/server_browser.h"
 #include "game/buddy_service.h"
-
-extern char gGpiSocketSendErrorText[];
-extern char gGpiSendClosedLogFormat[];
 
 /* Sends once. For the socket errors -6, -26 and -76 nothing counts as sent and no error is
  * returned; any other error is a failure. `name` tells who sends: "CM" to the server, "SM" to the

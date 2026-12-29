@@ -4,12 +4,10 @@
 #include "game/sound_playback.h"
 #include "game/library_objects.h"
 
-typedef struct Obj Obj;
-
 #include "game/sound_state.h"
+
 extern void Sound_DoNothing(void);
 extern void Sound_StopEntryStream(struct SoundStreamPlayer **p, int fadeFrames);
-extern void Snd_WaitForChannelStop(Obj *handle);
 
 void Sound_StopEntry(SoundEntry *p, int frames) {
     int kind;

@@ -1,6 +1,6 @@
+#include "../game/ov004_trade_transforms.h"
 #include "ov004_card.h"
 
-extern const Vec3 gOv004_TradeCardPosition, gOv004_TradeCardScale;
 #define TOP_THEIRS 37
 #define TOP_OWN 106
 #define IS_BLINK_ON(frames) (((frames) & ~0x1b) != 0)
@@ -155,8 +155,8 @@ void Ov004_DrawTrade(void) {
             }
             width = CARD_WIDTH(width);
         }
-        Ov004_DrawCardPicture(width);
-        DrawCardFrame(&gOv004_TradeCardPosition, &gOv004_TradeCardScale);
+        Ov004_DrawCardTextAndPicture(width);
+        DrawCardFrame(&gOv004_TradeCardBaseScale, &gOv004_TradeCardBasePosition);
         if (CardText_HasMore() != 0) {
             Ov004_DrawSprite(&scene->sprites, ENGINE_SUB, 227, 0, 0, (scene->pressedPart == 1) + 2);
         }

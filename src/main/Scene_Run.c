@@ -4,7 +4,7 @@
 
 /* SysWork_AddShipAndRarePoints  handles the result of mode 44 */
 
-/* Scene_Run uses the callback address as the base for both adjacent objects. */
+/* Using gRandom directly adds a word. The loop addresses it from the preceding callback. */
 typedef struct {
     SceneDispatch dispatch;
     SceneRandom random;

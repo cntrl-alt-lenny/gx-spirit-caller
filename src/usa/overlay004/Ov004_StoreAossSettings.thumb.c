@@ -1,8 +1,7 @@
 #pragma thumb on
 #include "ov004_aoss.h"
 
-/* Hands the networks received to the caller. Names and pass phrases must be
- * printable. */
+/* Hands the received networks to the caller. The text check accepts bytes 32 to 127 inclusive. */
 int Ov004_StoreAossSettings(AossParams *params) {
     AossSettings *out;
     AossWepNetwork *wep64;

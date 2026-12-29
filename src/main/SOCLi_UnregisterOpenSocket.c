@@ -6,10 +6,10 @@
  *     bx ip
  */
 
+#include "game/socket_lists.h"
 #include "game/socket_service.h"
 
 struct Socket;
-extern struct Socket *gSoclSocketList;
 
 int SOCLi_UnregisterOpenSocket(int arg) {
     return (int)SOCLi_SocketUnregisterList(&gSoclSocketList, (struct Socket *)arg);

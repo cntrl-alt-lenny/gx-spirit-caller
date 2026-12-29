@@ -1,12 +1,8 @@
+#include "game/profile_text.h"
 #include <runtime/stdio.h>
 #include <runtime/string_compare.h>
 
 #include "game/buddy_service.h"
-
-extern char gGpiServerErrorTag[];        /* "\\error\\" */
-extern char gGpiErrorCodeKey[];        /* "\\err\\" */
-extern char gGpiErrorMessageKey[];        /* "\\errmsg\\" */
-extern char gGpiServerFatalKey[];        /* "\\fatal\\" */
 
 /* If `line` is an error message of the server: stores its code (if it has one) and its text (empty
  * if it has none), reports it if queueError is set, and returns 1. Returns 0 for any other

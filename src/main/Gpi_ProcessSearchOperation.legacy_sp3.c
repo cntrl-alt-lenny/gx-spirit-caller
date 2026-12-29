@@ -1,3 +1,7 @@
+#include "game/profile_text.h"
+#include "game/profile_search_text.h"
+#include "game/gs_service_data.h"
+#include "game/profile_replies.h"
 #include "game/buddy_profiles.h"
 #include <runtime/stdio.h>
 #include <runtime/string.h>
@@ -13,101 +17,9 @@ typedef struct {
 } EmailValidReply;
 
 typedef struct {
-    int result;
-    char email[GP_EMAIL_SIZE];
-    int count;
-    char **nicks;
-    char **uniqueNicks;
-} NicksReply;
-
-typedef struct {
-    int profileId;
-    char nick[GP_NICK_SIZE];
-    int statusCode;
-    char status[GP_STATUS_SIZE];
-} ProductPlayer;            /* 0x128 bytes */
-
-typedef struct {
-    int result;
-    int productId;
-    int count;
-    ProductPlayer *players;
-} ProductPlayersReply;
-
-typedef struct {
     int result;             /* the error number of the server, or 0 */
     int profileId;
 } UserReply;
-
-typedef struct {
-    int result;
-    int count;
-    GpProfileMatch *profiles;
-} OthersReply;
-
-typedef struct {
-    int result;
-    int numSuggestedNicks;
-    char **suggestedNicks;
-} UniqueNicksReply;
-
-extern char gGpiOutOfMemoryText[], gGpiSearchFileName[], gGpiSearchConnectionName[], gGpiSearchConnectError[];
-extern char gGpiSearchReadErrorMessage[], gGpiSearchReadError[];
-extern char gGsGameName[];    /* the name of the game for the service */
-/* Keys that are sent */
-extern char gGpiSearchCommandKey[];    /* \search\ */
-extern char gGpiSessKeyKey[];    /* \sesskey\ */
-extern char gGpiSearchProfileIdKey[];    /* \profileid\ */
-extern char gGpiSearchNamespaceIdKey[];    /* \namespaceid\ */
-extern char gGpiSearchNickKey[];    /* \nick\ */
-extern char gGpiSearchUniqueNickKey[];    /* \uniquenick\ */
-extern char gGpiSearchEmailKey[];    /* \email\ */
-extern char gGpiSearchFirstNameKey[];    /* \firstname\ */
-extern char gGpiSearchLastNameKey[];    /* \lastname\ */
-extern char gGpiSearchIcqUinKey[];    /* \icquin\ */
-extern char gGpiSearchSkipKey[];    /* \skip\ */
-extern char gGpiSearchValidRequest[];    /* \valid\ */
-extern char gGpiNicksCommand[];    /* \nicks\ */
-extern char gGpiSearchPassKey[];    /* \pass\ */
-extern char gGpiPlayerMatchCommand[];    /* \pmatch\ */
-extern char gGpiSearchProductPlayersIdKey[];    /* \productid\ */
-extern char gGpiSearchCheckRequest[];    /* \check\ */
-extern char gGpiSearchNewUserKey[];    /* \newuser\ */
-extern char gGpiSearchNewUserProductIdKey[];    /* \productID\ */
-extern char gGpiSearchCdKeyKey[];    /* \cdkey\ */
-extern char gGpiOthersCommand[];    /* \others\ */
-extern char gGpiUniqueSearchRequest[];    /* \uniquesearch\ */
-extern char gGpiPreferredNickKey[];    /* \preferrednick\ */
-extern char gGpiSearchZeroText[];    /* 0 */
-extern char gGpiSearchGameNameKey[];    /* \gamename\ */
-extern char gGpiSearchFinalTag[];    /* \final\ */
-/* Keys that are received */
-extern char gGpiSearchResultsDoneKey[];    /* bsrdone */
-extern char gGpiSearchReplyMoreKey[];    /* more */
-extern char gGpiSearchResultKey[];    /* bsr */
-extern char gGpiSearchNickReplyKey[];    /* nick */
-extern char gGpiSearchUniqueNickReplyKey[];    /* uniquenick */
-extern char gGpiFirstNameField[];    /* firstname */
-extern char gGpiSearchLastNameReplyKey[];    /* lastname */
-extern char gGpiSearchEmailField[];    /* email */
-extern char gGpiEmailValidReplyKey[];    /* vr */
-extern char gGpiSearchNrKey[];    /* nr */
-extern char gGpiNicksDoneKey[];    /* ndone */
-extern char gGpiPlayerSearchDoneKey[];    /* psrdone */
-extern char gGpiSearchPlayerKey[];    /* psr */
-extern char gGpiSearchReplyStatusKey[];    /* status */
-extern char gGpiSearchStatusCodeKey[];    /* statuscode */
-extern char gGpiSearchCurReplyKey[];    /* cur */
-extern char gGpiSearchPidKey[];    /* \pid\ */
-extern char gGpiSearchNewUserReplyKey[];    /* nur */
-extern char gGpiOthersReplyKey[];    /* others */
-extern char gGpiSearchOthersDoneKey[];    /* odone */
-extern char gGpiSearchOtherKey[];    /* o */
-extern char gGpiSearchReplyFirstNameKey[];    /* first */
-extern char gGpiLastNameField[];    /* last */
-extern char gGpiSuggestedNicksReplyKey[];    /* us */
-extern char gGpiSearchSuggestionsDoneKey[];    /* usdone */
-extern char gGpiNickCountAssertText[];
 
 #define SEND_TEXT(text) Gpi_AppendString(connection, &search->outputBuffer, text)
 #define SEND_NUMBER(number) Gpi_AppendInt(connection, &search->outputBuffer, number)
@@ -141,8 +53,8 @@ int Gpi_ProcessSearchOperation(GpConnection **connection, GpOperation *operation
     int isSearchDone;
     GpConnection *c = *connection;
     GpSearch *search = operation->data;
-    ProductPlayersReply *playersReply;
-    OthersReply *othersReply;
+    GpProductPlayersReply *playersReply;
+    GpOthersReply *othersReply;
     int isOthersDone;
     int isPlayersDone;
     int isMatchDone;
@@ -402,7 +314,7 @@ int Gpi_ProcessSearchOperation(GpConnection **connection, GpOperation *operation
                 } else if (search->type == SEARCH_NICKS) {
                     onNicks = operation->callback;
                     if (onNicks.function != 0) {
-                        NicksReply *reply = (NicksReply *)GsMem_Alloc(sizeof(NicksReply));
+                        GpNicksReply *reply = (GpNicksReply *)GsMem_Alloc(sizeof(GpNicksReply));
                         int isDone;
 
                         if (reply == 0) {
@@ -467,7 +379,7 @@ int Gpi_ProcessSearchOperation(GpConnection **connection, GpOperation *operation
                     onPlayers = operation->callback;
                     if (onPlayers.function != 0) {
                         playersReply =
-                            (ProductPlayersReply *)GsMem_Alloc(sizeof(ProductPlayersReply));
+                            (GpProductPlayersReply *)GsMem_Alloc(sizeof(GpProductPlayersReply));
                         if (playersReply == 0) {
                             RETURN_OUT_OF_MEMORY
                         }
@@ -481,18 +393,18 @@ int Gpi_ProcessSearchOperation(GpConnection **connection, GpOperation *operation
                             if (IS_TEXT(key, gGpiPlayerSearchDoneKey)) {
                                 isPlayersDone = 1;
                             } else if (IS_TEXT(key, gGpiSearchPlayerKey)) {
-                                ProductPlayer *player;
+                                GpProductPlayer *player;
                                 int isPlayerDone;
 
                                 playersReply->count++;
-                                playersReply->players = (ProductPlayer *)GsMem_ResizeBlock(
+                                playersReply->players = (GpProductPlayer *)GsMem_ResizeBlock(
                                     playersReply->players,
-                                    playersReply->count * sizeof(ProductPlayer));
+                                    playersReply->count * sizeof(GpProductPlayer));
                                 if (playersReply->players == 0) {
                                     RETURN_OUT_OF_MEMORY
                                 }
                                 player = &playersReply->players[playersReply->count - 1];
-                                memset(player, 0, sizeof(ProductPlayer));
+                                memset(player, 0, sizeof(GpProductPlayer));
                                 player->statusCode = 1;
                                 player->profileId = atol(value);
                                 isPlayerDone = 0;
@@ -582,7 +494,7 @@ int Gpi_ProcessSearchOperation(GpConnection **connection, GpOperation *operation
                 } else if (search->type == SEARCH_OTHERS) {
                     onOthers = operation->callback;
                     if (onOthers.function != 0) {
-                        othersReply = (OthersReply *)GsMem_Alloc(sizeof(OthersReply));
+                        othersReply = (GpOthersReply *)GsMem_Alloc(sizeof(GpOthersReply));
                         if (othersReply == 0) {
                             RETURN_OUT_OF_MEMORY
                         }
@@ -649,8 +561,8 @@ int Gpi_ProcessSearchOperation(GpConnection **connection, GpOperation *operation
                     onUniqueNicks = operation->callback;
                     if (onUniqueNicks.function != 0) {
                         int count = 0;
-                        UniqueNicksReply *reply =
-                            (UniqueNicksReply *)GsMem_Alloc(sizeof(UniqueNicksReply));
+                        GpUniqueNicksReply *reply =
+                            (GpUniqueNicksReply *)GsMem_Alloc(sizeof(GpUniqueNicksReply));
                         int isDone;
 
                         if (reply == 0) {

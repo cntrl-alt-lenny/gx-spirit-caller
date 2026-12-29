@@ -3,8 +3,6 @@
 
 #include "game/sound_commands.h"
 
-extern SndCommand *gSndFlushedCommands[];
-
 SndCommand *SND_RecvCommandReply(int arg) {
     int saved;
     unsigned int v;

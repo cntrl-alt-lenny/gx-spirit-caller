@@ -1,3 +1,5 @@
+#include "../game/ov002_player_fields.h"
+#include "../game/ov002_slot_rows.h"
 #include "game/ov002_effect_cards.h"
 #include "../game/ov002_screen.h"
 #include "../game/ov002_chain.h"
@@ -31,21 +33,9 @@ typedef struct {
     u32 level : 6;
 } Ritual;
 
-/* Interior label at the first hand count. */
-typedef struct {
-    u32 handCount;
-    char pad4[sizeof(Ov002Player) - sizeof(u32)];
-} PlayerCount;
-
 /* This load starts at the first slot's faceUp label. */
-typedef struct {
-    struct {
-        u16 faceUp;
-        char pad2[sizeof(Ov002Slot) - sizeof(u16)];
-    } slots[12];
-    char padf0[sizeof(Ov002Player) - 12 * sizeof(Ov002Slot)];
-} FaceUpRow;
-#define FACE_UP_ROW(side) ((FaceUpRow *)gOv002_Duel_SlotActive)[(side) & 1]
+
+#define FACE_UP_ROW(side) ((Ov002FaceUpRow *)gOv002_Duel_SlotActive)[(side) & 1]
 
 enum {
     ZERA_THE_MANT = 0x110e,
@@ -97,8 +87,6 @@ Ritual gOv002_Rituals[29] = {
         {0, 0, 0},
 };
 
-extern PlayerCount gOv002_HandCounts[];
-
 extern int Card_IsToken(int id);
 #include "../game/ov002_screen_command.h"
 
@@ -125,7 +113,7 @@ int Ov002_RitualSpellMatchesMonster(int spellId, int ritualIndex) {
 int Ov002_HasAllowedRitualMonsterInHand(int player, int ritualIndex) {
     u32 handIndex = 0;
 
-    if (handIndex < gOv002_HandCounts[player & 1].handCount) {
+    if (handIndex < gOv002_HandCounts[player & 1].value) {
         do {
             if (RITUALS[ritualIndex].id == ROW(player).hand[handIndex].id) {
                 if (!Ov002_IsCardProhibited(ROW(player).hand[handIndex].id, -1)) {
@@ -270,7 +258,7 @@ int Ov002_CanChooseRitualTribute(Ov002Effect *request, int side, int area, int o
     remaining -= level;
     levelCount = 0;
     i = 0;
-    if (i < gOv002_HandCounts[request->player & 1].handCount) {
+    if (i < gOv002_HandCounts[request->player & 1].value) {
         do {
             int cardId = ROW(request->player).hand[i].id;
             int handCopy;
@@ -417,7 +405,7 @@ int Ov002_CanPerformRitualSummon(Ov002Effect *request, int ritualIndex) {
             }
         }
         i = 0;
-        if (i < gOv002_HandCounts[request->player & 1].handCount) {
+        if (i < gOv002_HandCounts[request->player & 1].value) {
             do {
                 cardId = ROW(request->player).hand[i].id;
                 if (Card_IsMonster(cardId) != 0) {
@@ -494,7 +482,7 @@ int Ov002_ResolveRitualSummon(Ov002Effect *request) {
             side = request->player;
             if (PLAYER_TYPE[side] == COMPUTER_PLAYER) {
                 handIndex = 0;
-                if (handIndex < gOv002_HandCounts[side & 1].handCount) {
+                if (handIndex < gOv002_HandCounts[side & 1].value) {
                     do {
                         if (Ov002_GetRitualMonsterAction(side, HAND, handIndex) != 0) {
                             id = HAND_CARDS(request->player)[handIndex].id;
@@ -608,7 +596,7 @@ int Ov002_ResolveRitualSummon(Ov002Effect *request) {
         Ov002_TributeSlots((Ov002Effect *)request, slotMask);
         return SUMMON_MONSTER;
     case SUMMON_MONSTER:
-        i = Ov002_FindInHandById(request->player, RITUALS[request->ritual.index].id);
+        i = Ov002_FindInHandByName(request->player, RITUALS[request->ritual.index].id);
         side = request->player;
         Ov002_StartSpecialSummonAskPosition(side, &HAND_CARDS(side)[i], 1, 1);
         if (request->player == DUEL_INFO.localPlayer) {

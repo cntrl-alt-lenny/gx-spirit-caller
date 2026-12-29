@@ -1,3 +1,4 @@
+#include "game/effect_scripts.h"
 #include "game/script_commands.h"
 #include "game/script_fragments.h"
 
@@ -11,4 +12,18 @@ u32 gEffectE0025BaseTransformCommands[17] = {
     SC_COPY(51, 36),
     SC_COPY(52, 37),
     SC_SET(49, 0),
+};
+
+/* Execution falls through to this loop. */
+u32 gEffectE0025BaseLoopCommands[18] = {
+    SC_JUMP_IF(OPERAND_NUMBER, SC_NE, 45, 5, 0, gEffectE0025BaseLoopCommands[10]),
+    SC_CALL(gEffectE0025OscillationCommands),
+    SC_CALL(gEffectE0025EntryOffsetCommands),
+    SC_SET_POSITION(OPERAND_VALUE, 38, 39, 40),
+
+    /* data_020d165c */
+    SC_WAIT(OPERAND_NUMBER, 1),
+    SC_CALCULATE(OPERAND_NUMBER, SC_ADD, 49, 1),
+    SC_JUMP_IF(OPERAND_VALUE, SC_GE, 49, 44, 0, gEffectE0025BaseUnloadCommands),
+    SC_JUMP(gEffectE0025BaseLoopCommands),
 };

@@ -3,13 +3,12 @@
  * dispatch to MI_SendGXCommandAsyncFast or MI_SendGXCommandAsync depending on
  * gNNS_G3dGeSendDLFast, both fed the same (gGxDmaChannel, ptr, count,
  * &simpleUnlock_, &gNNS_G3dGeIsSendingDL) argument set. */
+#include "game/gx_dma.h"
+#include "game/geometry_state.h"
 #include "game/dma.h"
 #include "game/model_resources.h"
 #include <nnsys/g3d_ge.h>
 
-extern int gGxDmaChannel;
-extern int gNNS_G3dGeIsSendingDL;
-extern int gNNS_G3dGeSendDLFast;
 #include "game/irq_callback.h"
 
 extern void simpleUnlock_(void *arg);

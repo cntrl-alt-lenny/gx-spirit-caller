@@ -1,9 +1,11 @@
+#include "../game/ov006_strings.h"
 #include "../game/ov006_core.h"
-
-extern char gOv006_PathRecipeCard[];      /* a picture; %d is the card */
 
 enum { DECK_COLUMNS = 10 };                     /* at least */
 
+/* The cards of the recipe at the cursor, small, on the upper screen: the deck in four rows, then
+ * the side deck and the fusion deck. A copy that the player does not have looks different. load
+ * says whether the recipe is new; every caller gives 1. */
 int Ov006_UpdateRecipeCards(RecipePage *page, int load) {
     CardStore *store = &gOv006_CardStore;
     int counts[3];

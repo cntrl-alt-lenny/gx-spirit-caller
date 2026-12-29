@@ -1,9 +1,6 @@
+#include "game/ov004_setup_geometry.h"
 #include "ov004_wifi.h"
 #include "ov004_setup_tables.h"
-
-extern const UiPoint gOv004_NumberPadSmallKeyCorners[];
-extern const UiPoint gOv004_NumberPadButtonCorners[];
-extern const UiPoint gOv004_NumberPadKeyCorners[];
 
 /* Move one row of the on-screen number pad to a new height while the pad slides in or out. A row
  * holds up to three digit keys, their text sprites and, on the lower rows, the wide keys. */

@@ -1,9 +1,8 @@
+#include "../game/download_state.h"
 #include "../game/download_play.h"
 #include <nitro/os_time.h>
 
 typedef unsigned int u32;
-
-extern int gMbStartParentOption;       /* 1 from Mb_InitWork */
 
 void Mb_HandleParentWirelessEvent(WmEvent *event) {
     switch (event->head.command) {
@@ -57,7 +56,7 @@ void Mb_HandleParentWirelessEvent(WmEvent *event) {
                 Mb_ReportWirelessError(WM_COMMAND_START_MP,
                     WM_StartMPEx(Mb_HandleParentWirelessEvent, gMbCommWork->receiveBuffer,
                         gMbCommWork->receiveBufferSize, gMbCommWork->sendBuffer,
-                        gMbCommWork->sendBufferSize, gMbCommWork->unk52c == 0 ? 1 : 0,
+                        gMbCommWork->sendBufferSize, gMbCommWork->useZeroFrequency == 0 ? 1 : 0,
                         0, 0, 0, 1, 1));
             } else if (Mb_CanSendPacket() != 0) {
                 gMbCommWork->eventCallback(MB_EVENT_MAY_SEND, 0);
@@ -96,8 +95,7 @@ void Mb_HandleParentWirelessEvent(WmEvent *event) {
         }
         break;
     case WM_COMMAND_SET_MP_DATA:
-        /* Mb_InitParentSession saved processor 1's readiness for PXI tag 15. */
-        if (gMbWork->unk74c8 != 0) {
+        if (gMbWork->pxiTag15Ready != 0) {
             u32 used = 0;
             u32 i;
 

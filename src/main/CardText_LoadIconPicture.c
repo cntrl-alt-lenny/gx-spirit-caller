@@ -1,10 +1,9 @@
+#include "game/card_file_data.h"
 #include "game/file_names.h"
 
 #include "game/card_text.h"
 #include <nitro/mi.h>
 #include <nitro/os_format.h>
-
-extern char gCardTextIconPathFormat[];
 
 void CardText_LoadIconPicture(int icon) {
     GraphicsLoadRequest load;

@@ -11,7 +11,7 @@ int Ov006_InitStoreForTradeList(CardStore *store) {
     Ov006_LoadGenres(store);
     Ov006_LoadCardLimits(store);
     Copy32(&gSave.namedDeck, &store->deck, sizeof(Deck));
-    Ov006_FillTrunk(store);
+    Ov006_ResetListsAndFillTrunk(store);
     Ov006_TakeDeckFromTrunk(store);
     for (i = 0; i < LISTS; i++) {
         if (i != LIST_TRUNK) {

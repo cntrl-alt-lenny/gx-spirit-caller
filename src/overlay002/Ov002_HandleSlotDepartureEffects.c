@@ -1,3 +1,5 @@
+#include "game/ov002_battle_fields.h"
+#include "game/ov002_player_fields.h"
 #include "game/ov002_decision_cards.h"
 #include "game/ov002_effect_cards.h"
 #include "game/ov002_battle.h"
@@ -16,13 +18,7 @@
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
-struct Field { u32 value; char pad[sizeof(Ov002Slot) - sizeof(u32)]; };
-struct Row { struct Field cells[12]; char pad[sizeof(Ov002Player) - 12 * sizeof(Ov002Slot)]; };
-struct Count { int count; char pad[sizeof(Ov002Player) - sizeof(int)]; };
-extern struct Count gOv002_HandCounts[], gOv002_Duel_GraveCount[];
-struct Status { int monsterType; char pad[sizeof(Ov002BattleCard) - sizeof(int)]; };
-extern struct Status gOv002_BattleSides_Type[];
-extern struct Row gOv002_Duel_SlotCounter[];
+
 #include "game/ov002_turn.h"
 
 extern unsigned int Card_GetType(int id), Card_GetIcon(int id);
@@ -66,7 +62,7 @@ void Ov002_HandleSlotDepartureEffects(SlotDepartureEvent event, Ov002Slot *self,
     int i, j;
 
     if (battleLoss) {
-        monsterType = gOv002_BattleSides_Type[BATTLE.sides[1].packed == copy].monsterType;
+        monsterType = gOv002_BattleSides_Type[BATTLE.sides[1].packed == copy].value;
     } else {
         monsterType = Ov002_GetSlotType(side, departureSlot);
     }
@@ -229,20 +225,20 @@ void Ov002_HandleSlotDepartureEffects(SlotDepartureEvent event, Ov002Slot *self,
         break;
     case KOZAKY_S_SELF_DESTRUCT_BUTTON:
         if (!self->faceUp && countsAsDestroyed &&
-                !((((struct Row *) gOv002_Duel_SlotFlags)[side & 1].cells[departureSlot].value >> 6) & 1)) {
+                !((((Ov002SlotWordRow *) gOv002_Duel_SlotFlags)[side & 1].cells[departureSlot].value >> 6) & 1)) {
             result = 3;
         }
         break;
     case SMOKE_GRENADE_OF_THE_THIEF:
         if (f19 && countsAsDestroyed && Ov002_GetEquippedSlot(side, departureSlot) != 0xffff &&
-                !((((struct Row *) gOv002_Duel_SlotFlags)[side & 1].cells[departureSlot].value >> 6) & 1)) {
+                !((((Ov002SlotWordRow *) gOv002_Duel_SlotFlags)[side & 1].cells[departureSlot].value >> 6) & 1)) {
             result = 3;
         }
         break;
     case BLAST_WITH_CHAIN:
         if (f19 && countsAsDestroyed && Ov002_GetEquippedSlot(side, departureSlot) != 0xffff &&
                 !(TURN.flags & 1) &&
-                !((((struct Row *) gOv002_Duel_SlotFlags)[side & 1].cells[departureSlot].value >> 6) & 1)) {
+                !((((Ov002SlotWordRow *) gOv002_Duel_SlotFlags)[side & 1].cells[departureSlot].value >> 6) & 1)) {
             result = 3;
         }
         break;
@@ -373,19 +369,19 @@ void Ov002_HandleSlotDepartureEffects(SlotDepartureEvent event, Ov002Slot *self,
             }
         }
     }
-    if (id == WINGED_KURIBOH && countsAsDestroyed && Ov002_FindInDeckById(side, 0x1445) >= 0) {
+    if (id == WINGED_KURIBOH && countsAsDestroyed && Ov002_FindInDeckByName(side, 0x1445) >= 0) {
         Ov002_TryTriggerEffect(PACK(side, eventType, 16, 0x1445, 0x400000), 0, event.raw);
     }
     if (Card_GetType(id) == 11 && countsAsDestroyed && toGrave) {
         int pileIndex;
-        for (pileIndex = gOv002_Duel_GraveCount[side & 1].count - 1; pileIndex >= 0; pileIndex--) {
+        for (pileIndex = gOv002_Duel_GraveCount[side & 1].value - 1; pileIndex >= 0; pileIndex--) {
             card = &gOv002_Duel.players[side & 1].grave[pileIndex];
             if (card->id == FOREST_GUARD_GREEN_BABOON && !card->used) {
                 Ov002_TryTriggerEffect(PACK(side, eventType, GRAVE, FOREST_GUARD_GREEN_BABOON,
                         0x400000), TOKEN(card), event.raw);
             }
         }
-        for (pileIndex = gOv002_HandCounts[side & 1].count - 1; pileIndex >= 0; pileIndex--) {
+        for (pileIndex = gOv002_HandCounts[side & 1].value - 1; pileIndex >= 0; pileIndex--) {
             card = &gOv002_Duel.players[side & 1].hand[pileIndex];
             if (card->id == FOREST_GUARD_GREEN_BABOON) {
                 Ov002_TryTriggerEffect(PACK(side, eventType, 16, FOREST_GUARD_GREEN_BABOON,
@@ -395,7 +391,7 @@ void Ov002_HandleSlotDepartureEffects(SlotDepartureEvent event, Ov002Slot *self,
     }
     if (battleLoss && toGrave && ((self->flags >> 25) & 1) && Ov002_CountSlotEffects(side,
             PLAYER_EFFECTS, 0x197d) == 1) {
-        for (int handIndex = gOv002_HandCounts[side & 1].count - 1; handIndex >= 0; handIndex--) {
+        for (int handIndex = gOv002_HandCounts[side & 1].value - 1; handIndex >= 0; handIndex--) {
             card = &gOv002_Duel.players[side & 1].hand[handIndex];
             if (card->id == 0x197d) {
                 Ov002_TryTriggerEffect(PACK(side, eventType, 16, 0x197d, 0x400000), TOKEN(card),
@@ -420,12 +416,12 @@ void Ov002_HandleSlotDepartureEffects(SlotDepartureEvent event, Ov002Slot *self,
     case MAKYURA_THE_DESTRUCTOR:
         if (effectAllowed && toGrave && !self->card.used) {
             Ov002_QueueCardActivation(owner, GRAVE, copy);
-            Ov002_AddPlayerEffect(owner, (u16)id, 1, (u16)copy);
+            Ov002_QueueAddPlayerEffect(owner, (u16)id, 1, (u16)copy);
         }
         break;
     case HELPOEMER:
         if (!effectAllowed) {
-            Ov002_AddPlayerEffect(owner, (u16)id, 5, (u16)copy);
+            Ov002_QueueAddPlayerEffect(owner, (u16)id, 5, (u16)copy);
         }
         break;
         /* Token 0x15bd stores the player who takes the damage in the counter word. */
@@ -443,19 +439,19 @@ void Ov002_HandleSlotDepartureEffects(SlotDepartureEvent event, Ov002Slot *self,
         break;
     case MANTICORE_OF_DARKNESS:
         if (effectAllowed && toGrave) {
-            Ov002_AddPlayerEffect(owner, (u16)id, 1, (u16)copy);
+            Ov002_QueueAddPlayerEffect(owner, (u16)id, 1, (u16)copy);
         }
         break;
     case TWIN_HEADED_BEHEMOTH:
         if (effectAllowed && checkEffects && countsAsDestroyed && toGrave &&
                 !Ov002_CopyHasEffect(copy, self->card.id)) {
-            Ov002_AddPlayerEffect(owner, (u16)self->card.id, 1, (u16)copy);
+            Ov002_QueueAddPlayerEffect(owner, (u16)self->card.id, 1, (u16)copy);
         }
         break;
     case DARK_NECROFEAR:
         if (effectAllowed && side == owner && departureSlot < 5 && countsAsDestroyed && toGrave &&
                 opposing) {
-            Ov002_AddPlayerEffect(side, (u16)id, 1, (u16)copy);
+            Ov002_QueueAddPlayerEffect(side, (u16)id, 1, (u16)copy);
         }
         break;
     case 0x156b:
@@ -466,48 +462,48 @@ void Ov002_HandleSlotDepartureEffects(SlotDepartureEvent event, Ov002Slot *self,
         if (effectAllowed && side == owner && departureSlot < 5 && !battleLoss && countsAsDestroyed &&
                 toGrave && opposing) {
             p = owner == TURN.turnPlayer ? (TURN.phase != 0) * 2 : 1;
-            Ov002_AddPlayerEffect(owner, (u16)id, (u16)(((u8)(p & 15) << 4) | 1), (u16)copy);
+            Ov002_QueueAddPlayerEffect(owner, (u16)id, (u16)(((u8)(p & 15) << 4) | 1), (u16)copy);
         }
         break;
     case 0x17de:
         if (effectAllowed && checkEffects && toGrave && Card_GetType(causeId) == 22 &&
                 Card_GetIcon(causeId) == 4) {
             p = owner == TURN.turnPlayer ? (TURN.phase != 0) * 2 : 1;
-            Ov002_AddPlayerEffect(owner, (u16)id, (u16)(((u8)(p & 15) << 4) | 1), (u16)copy);
+            Ov002_QueueAddPlayerEffect(owner, (u16)id, (u16)(((u8)(p & 15) << 4) | 1), (u16)copy);
         }
         break;
     case SACRED_PHOENIX_OF_NEPHTHYS:
         if (effectAllowed && departureSlot < 5 && !battleLoss && countsAsDestroyed && toGrave) {
             p = owner == TURN.turnPlayer ? (TURN.phase != 0) * 2 : 1;
-            Ov002_AddPlayerEffect(owner, (u16)id, (u16)(((u8)(p & 15) << 4) | 1), (u16)copy);
+            Ov002_QueueAddPlayerEffect(owner, (u16)id, (u16)(((u8)(p & 15) << 4) | 1), (u16)copy);
         }
         break;
     case 0x18bc:
         if (effectAllowed && checkEffects && event.destination == REMOVED && self->faceUp &&
                 (!battleLoss || BATTLE.revealedId != id)) {
-            Ov002_AddPlayerEffect(side, (u16)id, 1, (u16)copy);
+            Ov002_QueueAddPlayerEffect(side, (u16)id, 1, (u16)copy);
         }
         break;
     case HELIOS_DUO_MEGISTUS:
     case HELIOS_TRIS_MEGISTUS:
         if (effectAllowed && battleLoss && countsAsDestroyed && toGrave) {
-            Ov002_AddPlayerEffect(owner, (u16)id, 1, (u16)copy);
+            Ov002_QueueAddPlayerEffect(owner, (u16)id, 1, (u16)copy);
         }
         break;
     case 0x1a62:
         if (effectAllowed && countsAsDestroyed && toGrave) {
-            Ov002_AddPlayerEffect(owner, (u16)id, (u16)((((u8)((owner == TURN.turnPlayer) + 1)) << 4) | 1), (u16)copy);
+            Ov002_QueueAddPlayerEffect(owner, (u16)id, (u16)((((u8)((owner == TURN.turnPlayer) + 1)) << 4) | 1), (u16)copy);
         }
         break;
     case DESTINY_HERO_FEAR_MONGER:
         if (effectAllowed && battleLoss && countsAsDestroyed && toGrave) {
-            Ov002_AddPlayerEffect(owner, (u16)id, (u16)((((u8)((owner == TURN.turnPlayer) + 1)) << 4) | 1), (u16)copy);
+            Ov002_QueueAddPlayerEffect(owner, (u16)id, (u16)((((u8)((owner == TURN.turnPlayer) + 1)) << 4) | 1), (u16)copy);
         }
         break;
     case 0x1a9f:
         if (owner == side && departureSlot >= 5 && !self->faceUp && opposing && countsAsDestroyed &&
                 !battleLoss && toGrave) {
-            Ov002_AddPlayerEffect(owner, (u16)id, 1, (u16)copy);
+            Ov002_QueueAddPlayerEffect(owner, (u16)id, 1, (u16)copy);
         }
         break;
     }
@@ -538,7 +534,7 @@ void Ov002_HandleSlotDepartureEffects(SlotDepartureEvent event, Ov002Slot *self,
             }
         }
         if (monsterType == 1 && (flags & 0x1000)) {
-            Ov002_AddPlayerEffect(side, SUPER_REJUVENATION, 2, 0);
+            Ov002_QueueAddPlayerEffect(side, SUPER_REJUVENATION, 2, 0);
         }
     }
     if (battleLoss && toGrave && Card_IsDestinyHero(id)) {

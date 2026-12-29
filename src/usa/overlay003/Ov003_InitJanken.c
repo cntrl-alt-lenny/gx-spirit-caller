@@ -48,7 +48,7 @@ int Ov003_InitJanken(void) {
     CardData_Load(gSave.language);
     GameText_Load(gSave.language);
     Text_LoadHalfWidthFonts(6);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     OS_InitTick();
     Ov003_LoadGraphics(&gOv003_Janken);
     G2x_SetPlaneBrightness(&REG_BLDCNT, 0, 0);

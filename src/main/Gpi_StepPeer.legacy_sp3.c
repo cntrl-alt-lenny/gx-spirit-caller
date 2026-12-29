@@ -1,6 +1,5 @@
+#include "game/peer_text.h"
 #include "game/buddy_service.h"
-
-extern char gGpiPeerStateAssertText[], gGpiPeerFileName[];
 
 /* One step of a peer connection: gets it connected, then exchanges messages. */
 int Gpi_StepPeer(GpConnection **connection, GpPeer *peer) {

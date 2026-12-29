@@ -35,6 +35,6 @@ void Ov008_FinishOpeningPage(void) {
     gOv008_OpeningPage.cards = 0;
     Ov008_ShowCardInfo(0);
     Ov008_ShowPackInfo(0);
-    Ov008_CountCollected();
+    Ov008_UpdatePackCollectionRates();
     Ov008_SetInfoPercent(gOv008_Shop.packs[0].percent);
 }

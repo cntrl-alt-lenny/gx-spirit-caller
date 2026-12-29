@@ -1,10 +1,7 @@
+#include "../../game/list_scripts.h"
 #include "../../game/script_commands.h"
 
-extern int gListPageSpriteReturn;
-extern u32 gListPageSpriteFrame[];
-extern u32 gListPageSpriteOrder[];
 #include "../../game/script_fragments.h"
-extern u32 gListPageSpritePaletteOffset[];
 
 u32 gListPageSpriteUpdateLoop[29] = {
     SC_JUMP_IF(OPERAND_NUMBER, SC_BITS_CLEAR, 32, 0x1, 0, gListPageSpriteReturn),

@@ -9,7 +9,7 @@ int Ov002_ResolveDiffusionWaveMotion(Ov002Effect *effect) {
         int byte1 = ((unsigned short)packed >> 8) & 0xff;
         if (Ov002_EffectStillFitsSlot(effect, byte0, byte1) != 0) {
             Ov002_TryAddSlotEffect(effect, byte0, byte1, effect->id, 2, 1);
-            Ov002_AddPlayerEffect(byte0, effect->id, 1, 0);
+            Ov002_QueueAddPlayerEffect(byte0, effect->id, 1, 0);
         }
     }
     return 0;

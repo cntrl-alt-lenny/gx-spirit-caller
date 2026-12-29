@@ -2,29 +2,11 @@
 
 #include "../game/card_service.h"
 
-/* The union keeps CardRequest.unk18 and the backup fields on one base. A separate
- * pointer to the parameters changes the stores. */
-typedef struct {
-    u32 capacity, sectorSize, unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c, unk40, unk44;
-    unsigned char unk48;
-    char pad49[3];
-    u32 flags;
-    char pad50[0x10];
-} BackupSpec;
-
-typedef union {
-    CardRequest request;
-    struct {
-        char pad00[0x18];
-        BackupSpec spec;
-    };
-} BackupRequest;
-
 void Cartridge_SetBackupParameters(int backupType) {
-    BackupRequest *const backup = (BackupRequest *)gCartridgeState.request;
+    CardRequest *const backup = gCartridgeState.request;
 
     MI_CpuFill8(&backup->spec, 0, sizeof(BackupSpec));
-    backup->request.backupType = backupType;
+    backup->backupType = backupType;
     backup->spec.flags = 0x3f;
     if (backupType != 0) {
         const u32 capacity = 1 << ((backupType >> 8) & 0xff);
@@ -115,7 +97,7 @@ void Cartridge_SetBackupParameters(int backupType) {
             }
         }
     rejectBackupType:
-        backup->request.backupType = 0;
+        backup->backupType = 0;
         backup->spec.capacity = 0;
         gCartridgeState.request->result = 3;
         return;

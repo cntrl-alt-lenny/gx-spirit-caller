@@ -8,6 +8,6 @@
  */
 
 int Ov002_ResolveFrozenSoul(Ov002Effect *self) {
-    Ov002_AddPlayerEffect(1 - self->player, self->id, 5, 0);
+    Ov002_QueueAddPlayerEffect(1 - self->player, self->id, 5, 0);
     return 0;
 }

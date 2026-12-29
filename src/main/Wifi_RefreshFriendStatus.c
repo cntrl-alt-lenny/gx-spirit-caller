@@ -11,7 +11,7 @@ void Wifi_RefreshFriendStatus(FriendWatch *watch, DwcRecord *friends, int friend
     }
 
     {
-        int entry = Wifi_FindEntryIndexByByteKey(watch, friendIndex);
+        int entry = Wifi_FindFriendStatusIndex(watch, friendIndex);
         if (entry >= 0) {
             FriendStatus *status = &watch->status[entry];
             FriendDetails *details = watch->details;

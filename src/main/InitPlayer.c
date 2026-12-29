@@ -4,7 +4,7 @@
 #include "game/library_objects.h"
 
 void InitPlayer(SndSeqPlayer *player) {
-    player->unk2e = 0;
+    player->paused = 0;
     player->started = 0;
     player->startPending = 0;
     player->seqType = 0;

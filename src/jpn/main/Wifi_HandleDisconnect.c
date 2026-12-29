@@ -1,9 +1,9 @@
+#include "../game/wifi_data.h"
 #include "../game/wifi_link.h"
 
 struct WifiSession;                 /* game/wifi_session.h */
 
 struct LinkTask;
-extern int  gWifiExchangeStarted;
 
 /* The callback for closed connections; ignores what it is told and ends the match if other players
  * are left. */

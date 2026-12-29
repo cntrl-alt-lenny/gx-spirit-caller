@@ -1,9 +1,8 @@
+#include "game/cps_data.h"
 #include <game/sockets.h>
 #include <nitro/mi.h>
 
 #define MAC_ADDRESS_SIZE 6
-
-extern char gDhcpHostName[]; /* "NintendoDS" */
 
 static inline u16 swap(u16 x) {
     return SWAP16(x);

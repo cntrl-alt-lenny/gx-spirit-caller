@@ -1,3 +1,3 @@
-/* 4-byte scalar in .data. */
+#include "game/script_commands.h"
 
-int gRecipeListCardsSpriteReset = 0xf5210000;
+u32 gRecipeListCardsSpriteReset[] = { SC_SET(33, 0) };

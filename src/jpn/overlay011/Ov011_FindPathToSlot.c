@@ -53,7 +53,7 @@ void Ov011_ChooseSpot(int atTarget) {
             map->spot = spot;
             break;
         }
-    } else if (Ov011_GetGoalStep() == GOAL_NONE && Ov011_IsScriptOver() != 0
+    } else if (Ov011_GetGoalStep() == GOAL_NONE && Ov011_IsMapScriptIdle() != 0
             && !map->storyFollows) {
         spot = Ov011_GetHitMapColour(x, y) & 0xf;
         if (spot) {
@@ -127,7 +127,7 @@ void Ov011_ChooseSpot(int atTarget) {
         map->shownSignal = map->signal;
         map->shownSlot = map->targetSlot;
     }
-    if (Ov011_IsScriptOver()) {
+    if (Ov011_IsMapScriptIdle()) {
         Ov011_ShowChoiceText();
     }
 }

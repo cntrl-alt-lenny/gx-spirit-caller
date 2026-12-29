@@ -1,9 +1,6 @@
+#include "game/staff_roll_scripts.h"
 #include "game/script_commands.h"
 #include "game/script_jumps.h"
-
-extern u32 gStaffRollLogoScrollCommands[];
-extern u32 gStaffRollPageLoadCommands[];
-extern u32 gStaffRollPageUnloadCommands[];
 
 u32 gStaffRollBackgroundDispatchCommands[] = {
     SC_JUMP_IF(OPERAND_NUMBER, SC_BITS_SET, 0, 1, 0, gStaffRollLogoScrollCommands),

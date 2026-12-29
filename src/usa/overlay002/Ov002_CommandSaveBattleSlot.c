@@ -1,17 +1,9 @@
+#include "../game/ov002_battle_fields.h"
+#include "../game/ov002_saved_slots.h"
 #include "../game/ov002_command.h"
 #include "../game/ov002_battle.h"
 #include "../game/ov002_prompt.h"
 #include "../game/ov002_slot_effects.h"
-
-extern Ov002Slot gOv002_SavedBattleSlots[];
-
-/* The original load uses the label at gOv002_BattleSides[0].effectSuppression.
- * Indexing from that field still advances by a whole battle card. */
-typedef struct {
-    int effectSuppression;
-    char pad[sizeof(Ov002BattleCard) - sizeof(int)];
-} BattleSideStatus;
-extern BattleSideStatus gOv002_BattleSides_EffectSuppression[];
 
 extern void Ov002_CopyDuelBytes(void *destination, const void *source, int size);
 
@@ -43,7 +35,7 @@ void Ov002_CommandSaveBattleSlot(void) {
         Ov002_CopyDuelBytes(&gOv002_SavedBattleSlots[battleIndex], &SLOT(player, slot),
                 sizeof(Ov002Slot));
         gOv002_SavedBattleSlots[battleIndex].card.used =
-                gOv002_BattleSides_EffectSuppression[BATTLE.player ^ battleIndex].effectSuppression > 0 ? 1 : 0;
+                gOv002_BattleSides_EffectSuppression[BATTLE.player ^ battleIndex].value > 0 ? 1 : 0;
         Ov002_ClearDuelBytes(&SLOT(player, slot), sizeof(Ov002Slot));
         DUEL.leavingSlots &= ~(1 << (slot + (player << 4)));
         COMMAND_QUEUE.active = 0;

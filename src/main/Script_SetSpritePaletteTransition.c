@@ -1,3 +1,5 @@
+#include "game/script_tables.h"
+#include "game/sprite_palette.h"
 #include "game/card_properties.h"
 #include "game/graphics_file.h"
 #include "game/script_layers.h"
@@ -5,15 +7,9 @@
 
 struct GraphicsFile;
 extern int String_Find(const char *text, const char *pattern);
-extern char gScriptCardPictureDir[];
-
-typedef struct {
-    char pad[12];
-    void *data;
-} Palette;
 
 int Script_SetSpritePaletteTransition(ScriptSprite *sprite, int amount, int duration) {
-    Palette *pal;
+    SpritePalette *pal;
     ScriptLoadCancel cancel;
 
     sprite->paletteFading = 0;

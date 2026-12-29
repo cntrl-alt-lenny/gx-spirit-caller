@@ -3,8 +3,8 @@
 
 #define PACKET_SIZE 0x800
 
-/* The whole set-up, one step every half second: finds the access point, joins its
- * network and exchanges the messages. Returns 1, or the error below 0. */
+/* Find the access point, join and exchange messages in half-second steps. Return 1 on success, a
+ * negative error on failure or 0 if the join returns 0. */
 int Ov004_RunWarpSetup(void) {
     int socket = 0;
     int result = -5;

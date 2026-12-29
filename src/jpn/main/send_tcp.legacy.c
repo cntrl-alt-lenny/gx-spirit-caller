@@ -1,9 +1,7 @@
 /* Builds one TCP segment and sends it; nothing for a closed socket. A SYN segment carries our
  * largest segment size as an option. Advances sendSequence past what was sent. */
+#include "../game/cps_data.h"
 #include "../game/cps.h"
-
-extern u8 gCpsTcpipThreadTcpHeader[]; /* where the receive thread builds the TCP header */
-extern u16 gCpsMss;        /* the largest segment: told to the peer, and a limit for our own */
 
 void send_tcp(void *data, u32 size, CpsSocket *socket, u32 flags, u32 unused) {
     u8 *p;

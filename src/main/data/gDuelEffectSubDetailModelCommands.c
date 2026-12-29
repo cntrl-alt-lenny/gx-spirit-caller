@@ -1,9 +1,7 @@
+#include "game/duel_scripts.h"
+#include "game/script_tables.h"
+#include "game/script_assets.h"
 #include "game/script_commands.h"
-
-extern u32 gDuelEffectSubDetailWait[];
-extern u32 data_020e6170[];
-extern u32 gDuelEffectSubDetailAnimation[];
-extern ScriptModelData gMonplaneModels[];
 
 u32 gDuelEffectSubDetailModelCommands[103] = {
     SC_SET(32, 0),
@@ -40,7 +38,7 @@ u32 gDuelEffectSubDetailModelCommands[103] = {
     SC_FADE(OPERAND_NUMBER, SC_BLOCK, 0, 0, 0, 0),
     SC_FADE(OPERAND_NUMBER, SC_ASYNC, 15, 31, 0, 0),
     SC_WAIT(OPERAND_NUMBER, 15),
-    SC_JUMP_IF(OPERAND_NUMBER, SC_BITS_CLEAR, 32, 0x2000, 0, data_020e6170),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_BITS_CLEAR, 32, 0x2000, 0, gDuelEffectSubDetailUpdateLoop),
     SC_COPY(48, 42),
     SC_CALCULATE(OPERAND_NUMBER, SC_MULTIPLY, 48, 8),
     SC_CALCULATE(OPERAND_NUMBER, SC_DIVIDE, 48, 256),
@@ -58,5 +56,5 @@ u32 gDuelEffectSubDetailModelCommands[103] = {
     SC_WAIT(OPERAND_NUMBER, 10),
     SC_SCALE(OPERAND_VALUE, SC_ASYNC, 15, 48, 48, 48),
     SC_WAIT(OPERAND_NUMBER, 15),
-    SC_JUMP(data_020e6170),
+    SC_JUMP(gDuelEffectSubDetailUpdateLoop),
 };

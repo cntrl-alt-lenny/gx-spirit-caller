@@ -1,4 +1,5 @@
 struct Ov002Animation;
+#include "game/ov002_strings.h"
 #include "game/background_load.h"
 #include "game/ov002_banner.h"
 #include "game/ov002_screen.h"
@@ -13,9 +14,6 @@ typedef unsigned short u16;
 extern int Duel_IsShadowDuel(void);
 extern int Vram_ResetBgBanks(void);
 extern int Vram_ResetObjBanks(void);
-extern char gOv002_ShadowOpeningBg2Path[], gOv002_ShadowDuelOpeningBg3Path[];
-extern char gOv002_DuelStartBannerPath1[], gOv002_OpeningBg3Path[];
-extern struct Ov002Animation gOv002_DuelEffects;
 
 /* Sets up both screens with the two backgrounds of the duel's opening, then starts the start
  * effect. A shadow duel has its own pictures. The bytes need the flags and the placement of a load

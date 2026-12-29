@@ -4,4 +4,6 @@
 
 #include "types.h"
 
+extern int data_02186afc;
+
 #endif /* GAME_MAIN_CORE_H_ */

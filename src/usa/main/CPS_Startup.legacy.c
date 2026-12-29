@@ -1,3 +1,7 @@
+#include "../game/cps_alloc.h"
+#include "../game/cps_link.h"
+#include "../game/cps_data.h"
+#include "../game/cps_random.h"
 #include "../game/cps_addresses.h"
 #include "../game/socket_config.h"
 #include "../game/cps_receive.h"
@@ -8,18 +12,6 @@
 
 typedef void (*Callback)(void *);
 
-typedef struct {
-    u64 seed, multiplier, increment;
-} Random;
-
-extern Random gCpsRandom;
-extern void *(*gCpsAlloc)(unsigned int);
-extern int (*gCpsLinkIsOnFunc)(void);
-extern int gCpsStartMode, gCpsPollSleepTime;
-extern unsigned short gCpsMss, gCpsLastLocalPort;
-extern unsigned char gOwnMacAddress[], gCpsIpConflict;
-
-extern int gCPS_ThreadPriority;
 extern void func_02000b60(void *unused0);
 /* Empty fallback shared by the callback slots, defined without a prototype. */
 extern void empty_func();
@@ -31,15 +23,15 @@ extern void OS_CreateThread(OSThread *thread, void (*entry)(), void *arg, void *
         int stackSize, int priority);
 extern void OS_WakeupThreadDirect(void *thread);
 
-static inline void initRandom(Random *r, u64 seed) {
-    r->seed = seed;
+static inline void initRandom(CpsRandom *r, u64 seed) {
+    r->state = seed;
     r->multiplier = 0x5d588b656c078965ULL;
     r->increment = 0x269ec3;
 }
 
-static inline unsigned int randomBelow(Random *r, unsigned int max) {
-    r->seed = r->multiplier * r->seed + r->increment;
-    return (unsigned int)(((r->seed >> 32) * max) >> 32);
+static inline unsigned int randomBelow(CpsRandom *r, unsigned int max) {
+    r->state = r->multiplier * r->state + r->increment;
+    return (unsigned int)(((r->state >> 32) * max) >> 32);
 }
 
 void CPS_Startup(CpsSettings *p) {
@@ -78,8 +70,8 @@ void CPS_Startup(CpsSettings *p) {
     gCpsReceiveBufferSize = p->receiveBufferSize;
     gCpsReceiveReadOffset = 0;
     gCpsReceiveWriteOffset = 0;
-    gCpsRandom.seed = gCpsRandom.multiplier * gCpsRandom.seed + gCpsRandom.increment;
-    gCpsLastLocalPort = (unsigned int)(((gCpsRandom.seed >> 32) * 0xf88) >> 32) + 0x400;
+    gCpsRandom.state = gCpsRandom.multiplier * gCpsRandom.state + gCpsRandom.increment;
+    gCpsLastLocalPort = (unsigned int)(((gCpsRandom.state >> 32) * 0xf88) >> 32) + 0x400;
     OS_GetMacAddress(gOwnMacAddress);
     gCpsIpConflict = 0;
     OS_CreateThread(&gCpsTcpipThread, tcpip, 0, CPS_TCPIP_STACK_TOP,

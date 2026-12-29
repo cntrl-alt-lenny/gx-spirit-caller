@@ -1,7 +1,5 @@
+#include "../game/ov006_strings.h"
 #include "../game/ov006_core.h"
-
-extern char gOv006_PathPackPicture[];           /* %d is the pack */
-extern char gOv006_PathPackPictureE[];
 
 /* again: also when the pack is the same. */
 int Ov006_SetInfoPack(PackInfo *info, int pack, int again) {

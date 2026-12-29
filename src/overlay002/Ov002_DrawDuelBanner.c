@@ -1,3 +1,4 @@
+#include "game/ov002_status.h"
 #include "game/save.h"
 #include "game/ov002_oam.h"
 #include "game/angle_tables.h"
@@ -7,18 +8,18 @@
 
 typedef unsigned int u32;
 typedef unsigned short u16;
-typedef struct { u32 attr; u16 tile; u16 pad; } Oam;
+
 extern void MTX_SetScale22_(int *matrix, int a, int b);
 
-static inline void pos(Oam *o, int y, int x) {
+static inline void pos(Ov002StatusSprite *o, int y, int x) {
     o->attr = (o->attr & 0xfe00ff00) | (y & 255) | ((x & 511) << 16);
 }
 
-static inline void tile(Oam *o, int t) {
+static inline void tile(Ov002StatusSprite *o, int t) {
     o->tile = (o->tile & ~0x3ff) | t;
 }
 
-static inline void small(Oam *o, int x, int y, int t) {
+static inline void small(Ov002StatusSprite *o, int x, int y, int t) {
     pos(o, y, x);
     tile(o, t);
 }
@@ -32,7 +33,7 @@ void Ov002_DrawDuelBanner(Ov002Banner *banner) {
         Ov002_AnimateOpeningBanner(banner);
         break;
     case BANNER_PICTURE: {
-        Oam sprite;
+        Ov002StatusSprite sprite;
         int angle = banner->step;
         int y;
         if (angle >= 32) {
@@ -59,7 +60,7 @@ void Ov002_DrawDuelBanner(Ov002Banner *banner) {
         break;
     }
     case BANNER_LEVEL_UP: {
-        Oam sprite;
+        Ov002StatusSprite sprite;
         int frame = (banner->step / 4) % 4;
         int width = 32;
         int half;

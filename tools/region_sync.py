@@ -20,6 +20,12 @@ How it finds counterparts:
      names the calls known to go elsewhere in another region: only these have no vote.
      A single such call can use the regional target if another call in the same
      matched function independently proves it.
+     In a referenced ARM caller, two independently proven calls can bound a matching
+     prefix with a moved literal pool. The loads must use the same registers. Also
+     recognise whole callers with the session fields eight bytes earlier and at
+     least two proven calls. One extra load record for the same raw constant is
+     ignored only where everything else matches. This case needs no minimum
+     call count, but every call must be proven. These callers are not equal pairs.
   3. Data rule 1 is a unanimous reference from a proven pair. Rule 2 uses order within a
      module and section. Between consecutive referenced objects the entire run must match
      in count and, object by object, size, masked bytes and relocation sites, kinds and
@@ -34,6 +40,10 @@ How it finds counterparts:
      two identical neighbours that swapped places. Functions have the same limitation.
      Only references reached again in this pass split a run. Old votes still veto
      conflicts, including crossings, even when their source has lost its proof.
+     A matching run with different inner labels can still place EUR file starts
+     that have regional symbols. Proven code can bound the start of .rodata. A
+     last .data file can vote with up to 31 more zero bytes in the region if both
+     outer pointers already match. A constructor slot can follow its own initialiser.
   4. Compile candidate C and C++ files separately. Check alignment and claimed sizes, allowing
      up to 31 trailing bytes in .bss and three in other data sections. Compare masked bytes
      after zero padding outside .bss. Check references by name, section offset or an accepted
@@ -41,6 +51,8 @@ How it finds counterparts:
      in claimed sections against their addresses, ignoring the low bit for code. A data-only
      file must define its recorded names except for unused inner data placeholders or
      ambiguous labels, and inner names whose original readers all port without using them.
+     An unused label inside a relocated pointer also needs no definition. If a
+     private object needs a global label, compile and check the new definition too.
      Check again after refusals. Keep names at the start and aliases. EUR assembly can
      supply votes but is not ported. These checks do not prove a full build.
 
@@ -63,6 +75,9 @@ new names and declarations lost from their old headers. The tool checks compiled
 images of staying regional C and C++ files in scope. If it suppresses a new declaration to
 avoid a local conflict, it gives the declaration to proposed sources that need it
 and also checks consumers it finds outside the selected modules.
+After refusals, restore regional prototypes for definitions that stay with other
+types and check the affected ports again. A private header can supply older field
+spellings if its record layout agrees, without changing that header.
 Replacement headers are written before sources. Only removal of obsolete headers comes last,
 after another check for uses. A header marked "region_sync: this region's own header" is
 protected from replacement and removal. Writes are not atomic.
@@ -296,7 +311,41 @@ def bounded_tables(eur: Region, other: Region, direct: dict[Key, Key], data: Cod
             yield key, end
 
 
-def data_places(ours: dict, theirs: dict, mapping: dict[Key, Key], reached: set[Key] | None = None
+def final_tables(eur: Region, other: Region, mapping: dict[Key, Key], reached: set[Key],
+                 data: Code, other_data: Code):
+    """A longer regional section can contain the whole last EUR file followed by zero fill.
+
+    Never trim the EUR file. Require independent matches for the first and last pointers,
+    and check every byte and relocation between and outside them.
+    """
+    for module, ranges in eur.units.values():
+        if len(ranges) != 1 or ".data" not in ranges:
+            continue
+        a, b = ranges[".data"]
+        key = (module, a)
+        if (key not in reached or key not in data or data[key][0] != b - a
+                or b != eur.sections[module][".data"][1]):
+            continue
+        target = mapping[key]
+        end = other.sections[module][".data"][1]
+        start = target[1]
+        stop = start + b - a
+        if (target not in other_data or other_data[target][0] != end - start or end % 32
+                or not 0 < end - stop < 32 or any(other.original(module, stop, end, mask=False))):
+            continue
+        sites = data_sites(eur, module, a, b)
+        if (len(sites) < 3 or sites[-1][0] + 4 > b - a or sites != data_sites(other, module, start, end)
+                or eur.original(module, a, b) != other.original(module, start, stop)):
+            continue
+        pairs = parallel_targets(eur, other, key, target, b - a)
+        if (len(pairs) == len(sites) and pairs[0] != pairs[-1]
+                and all(mapping.get(x) == y for x, y in (pairs[0], pairs[-1]))):
+            yield key, b - a
+
+
+def data_places(ours: dict, theirs: dict, mapping: dict[Key, Key], reached: set[Key] | None = None,
+                files: set[Key] | None = None, regions: tuple[Region, Region] | None = None,
+                equal: dict[Key, Key] | None = None
                 ) -> list[tuple[Key, Key, list[tuple[Key, Key]]]]:
     """Whole runs between consecutive anchors. No earlier or later anchor may cross the run."""
     gaps = []
@@ -313,6 +362,23 @@ def data_places(ours: dict, theirs: dict, mapping: dict[Key, Key], reached: set[
             following[i] = low
         high = -1
         left = None
+        # The very first file in .rodata can follow the last proven function
+        # without a gap. Compare right through to the next referenced object.
+        module, section = group
+        if anchors and files and keys[0] in files and section == ".rodata" and regions and equal:
+            eur, other = regions
+            i, j = anchors[0]
+            start, end = keys[0][1], keys[i][1]
+            there, stop = targets[0][1], targets[j][1]
+            code = [(module, at) for at, size in eur.functions[module] if at + size == start]
+            twin = [(module, at) for at, size in other.functions[module] if at + size == there]
+            if (i and j and following[i] == j and (reached is None or keys[i] in reached)
+                    and len(code) == len(twin) == 1 and equal.get(code[0]) == twin[0]
+                    and start == eur.sections[module][section][0] and there == other.sections[module][section][0]
+                    and end - start == stop - there
+                    and eur.original(module, start, end) == other.original(module, there, stop)
+                    and data_sites(eur, module, start, end) == data_sites(other, module, there, stop)):
+                gaps.append((code[0], keys[i], [(keys[0], targets[0])]))
         for i, j in anchors:
             high = max(high, j)
             if reached is not None and keys[i] not in reached:
@@ -322,6 +388,20 @@ def data_places(ours: dict, theirs: dict, mapping: dict[Key, Key], reached: set[
                 if i - x == j - y and i - x > 1:
                     run = list(zip(keys[x + 1:i], targets[y + 1:j], strict=True))
                     if all(a[k] == b[t] for k, t in run):
+                        gaps.append((keys[x], keys[i], run))
+                        left = (i, j) if high == j else None
+                        continue
+                # A stray inner label can divide an otherwise identical run. Only
+                # match actual file starts, never invent an inner label by offset.
+                if files and regions and i > x + 1 and j > y + 1:
+                    module, start = keys[x]
+                    end, there, stop = keys[i][1], targets[y][1], targets[j][1]
+                    eur, other = regions
+                    run = [(k, (module, there + k[1] - start)) for k in keys[x + 1:i]
+                           if k in files and (module, there + k[1] - start) in b]
+                    if (run and end - start == stop - there
+                            and eur.original(module, start, end) == other.original(module, there, stop)
+                            and data_sites(eur, module, start, end) == data_sites(other, module, there, stop)):
                         gaps.append((keys[x], keys[i], run))
             left = (i, j) if high == j else None
     return gaps
@@ -386,6 +466,88 @@ def in_place(aligned: dict[Key, Key], once: set[Key], ours: Code, theirs: Code) 
     return out
 
 
+def literal_targets(eur: Region, other: Region, key: Key, target: Key, ours: bytes, theirs: bytes,
+                    anchors: dict[Key, Key], known: dict[Key, Key]) -> list[tuple[Key, Key]]:
+    """An independently located ARM caller can still pass the same pointers to known functions.
+
+    A moved pool needs a matching prefix through two distinct proven calls. A shift
+    of the session fields needs those calls and a whole-function comparison.
+    Separately, one extra load record is harmless if the raw word is identical,
+    the rest matches and all non-load targets are proven. No calls are required
+    in this case and the extra word never votes.
+    """
+    if key[1] % 4 or target[1] % 4 or len(ours) % 4 or len(theirs) % 4:
+        return []
+
+    def sites(region: Region, k: Key, size: int) -> dict:
+        return {at - k[1]: (kind, add, (module, to))
+                for at, kind, to, add, module in region.relocs_in(*k, k[1] + size)}
+
+    a, b = sites(eur, key, len(ours)), sites(other, target, len(theirs))
+    whole = len(ours) == len(theirs)
+    if whole and {i: v[:2] for i, v in a.items()} != {i: v[:2] for i, v in b.items()}:
+        # A constant can have a load record in only one region. Compare its
+        # actual bytes and never use it as evidence for a target.
+        extra = a.keys() ^ b.keys()
+        if len(extra) != 1 or any(a[i][:2] != b[i][:2] for i in a.keys() & b.keys()):
+            return []
+        at = extra.pop()
+        if (a.get(at) or b[at])[:2] != ("load", 0):
+            return []
+        if (ours[:at] != theirs[:at] or ours[at + 4:] != theirs[at + 4:]
+                or eur.original(key[0], key[1] + at, key[1] + at + 4, False)
+                != other.original(target[0], target[1] + at, target[1] + at + 4, False)):
+            return []
+        common = a.keys() & b.keys()
+        if any(known.get(a[i][2]) != b[i][2] for i in common if a[i][0] != "load"):
+            return []
+        return [(a[i][2], b[i][2]) for i in common if a[i][:2] == ("load", 0)]
+    # In a whole caller even a single known disagreement rules out its loads.
+    if whole:
+        for i, (kind, _, left) in a.items():
+            right = b[i][2]
+            if kind != "load" and anchors.get(left) != right and (left in anchors or right in anchors.values()):
+                return []
+    calls, shifted, loads, unconfirmed = set(), set(), [], []
+    through = 0
+    complete = False
+    for i in range(0, min(len(ours), len(theirs)), 4):
+        x, y = struct.unpack_from("<I", ours, i)[0], struct.unpack_from("<I", theirs, i)[0]
+        if i in a or i in b:
+            if i not in a or i not in b or a[i][:2] != b[i][:2] or x != y:
+                break
+            if a[i][:2] == ("arm_call", 0) and x == 0xeb000000 and anchors.get(a[i][2]) == b[i][2]:
+                calls.add(a[i][2])
+                through = i
+            elif not whole:
+                break
+            elif a[i][:2] == ("arm_call", 0) and x == 0xeb000000:
+                unconfirmed.append((a[i][2], b[i][2]))
+        elif x & 0xffff0000 == y & 0xffff0000 == 0xe59f0000 and (x >> 12) == (y >> 12):
+            # ldr Rd, [pc, #offset], with the same register and an actual relocated word.
+            left, right = i + 8 + (x & 4095), i + 8 + (y & 4095)
+            if (left not in a or right not in b or a[left][:2] != ("load", 0)
+                    or b[right][:2] != ("load", 0) or whole and left != right):
+                break
+            loads.append((i, a[left][2], b[right][2]))
+        elif x != y:
+            if not whole:
+                break
+            if (x >> 12 == y >> 12 and x & 0xffe00000 == 0xe5800000 and x - y == 8
+                    and (x >> 16) & 15 not in (13, 15)):
+                shifted.add(x & 4095)
+            elif not (x & 0xfff00f00 == 0xe2800f00 and x >> 8 == y >> 8 and x - y == 2):
+                return []
+    else:
+        complete = True
+    if len(calls) < 2 or whole and (not complete or len(shifted) < 2):
+        return []
+    targets = [(x, y) for at, x, y in loads if at < through]
+    if whole and len(unconfirmed) == 1:
+        targets.extend(unconfirmed)
+    return targets
+
+
 def map_addresses(eur: Region, other: Region, by_order: set[Key] | None = None
                   ) -> tuple[dict[Key, Key], dict[Key, Key], dict[Key, Key]]:
     """Return the map, equal pairs and similar functions. Keep every relocation claim as a veto.
@@ -399,6 +561,8 @@ def map_addresses(eur: Region, other: Region, by_order: set[Key] | None = None
     counts = [Counter((k[0], c) for k, c in code.items()) for code in (ours, theirs)]
     once = {k for k in aligned if all(count[(k[0], ours[k])] == 1 for count in counts)}
     data, other_data = data_code(eur), data_code(other)
+    files = {(m, next(iter(r.values()))[0]) for path, (m, r) in eur.units.items()
+             if len(r) == 1 and path.endswith((".c", ".cpp"))}
     groups, other_groups = data_groups(eur, data), data_groups(other, other_data)
     tables, other_tables = table_signatures(eur, groups), table_signatures(other, other_groups)
     signatures, other_signatures = ({key: value for rows in table.values() for key, value in rows.items()}
@@ -428,7 +592,9 @@ def map_addresses(eur: Region, other: Region, by_order: set[Key] | None = None
         # overrides a reference, even if it points at a different kind of object.
         direct = {x: y for x, targets in votes.items() for y in targets if allowed(x, y)}
         bounded = dict(bounded_tables(eur, other, direct, data, other_data))
+        final = set()
         sure = {k for k in once if allowed(k, aligned[k])}
+        anchors = {k: aligned[k] for k in sure}
         placed = in_place(aligned, sure, ours, theirs)
         mapping = {k: t for k, t in placed.items() if allowed(k, t)}
         pairs = {}
@@ -436,10 +602,13 @@ def map_addresses(eur: Region, other: Region, by_order: set[Key] | None = None
         reached = set()
         before = len(says)
         pending = [(k, 0) for k in mapping]
+        deferred = []
+        known = None
         while pending:
             while pending:
                 k, span = pending.pop()
                 t = mapping[k]
+                literals = None
                 if span:
                     size = span
                 elif k in ours and ours[k] == theirs.get(t):
@@ -448,15 +617,27 @@ def map_addresses(eur: Region, other: Region, by_order: set[Key] | None = None
                     size = data[k][0]
                 elif k in reached and k in tables and tables[k] == other_tables.get(t):
                     size = tables[k][0]
+                elif k in reached and k in ours and t in theirs:
+                    if known is None:
+                        deferred.append((k, 0))
+                        continue
+                    literals = literal_targets(eur, other, k, t, ours[k][1], theirs[t][1], anchors, known)
+                    if not literals:
+                        continue
+                    size = 0
                 else:
-                    continue        # a reference can locate a changed object, but it cannot vote
-                pairs[k] = t
-                if (k, t, size) not in says:
-                    says[k, t, size] = [v for v in parallel_targets(eur, other, k, t, size) if (k, v[0]) not in no_vote]
-                    for x, y in says[k, t, size]:
+                    continue
+                if size:
+                    pairs[k] = t
+                # Literal evidence depends on which independent calls still hold.
+                proof = k, t, size, tuple(literals or ())
+                if proof not in says:
+                    targets = literals or parallel_targets(eur, other, k, t, size)
+                    says[proof] = [v for v in targets if (k, v[0]) not in no_vote and v[0][0] == v[1][0]]
+                    for x, y in says[proof]:
                         votes[x].add(y)
                         claims[y].add(x)
-                for x, y in says[k, t, size]:
+                for x, y in says[proof]:
                     if direct.get(x) == y and x not in reached:
                         reached.add(x)
                         if x in mapping:
@@ -467,6 +648,14 @@ def map_addresses(eur: Region, other: Region, by_order: set[Key] | None = None
                 if left in reached and right in reached:
                     del bounded[left]
                     pending.append((left, right[1] - left[1]))
+            for key, size in final_tables(eur, other, mapping, reached, data, other_data):
+                if key not in final:
+                    final.add(key)
+                    pending.append((key, size))
+            # Finish ordinary reference chains before using any literal votes as evidence.
+            if known is None and not pending:
+                known = {x: mapping[x] for x in sure | reached}
+                pending = deferred
             # Finish all reference chains, including bounded tables, before
             # admitting order. Later votes may depend on order even through a cycle.
             if independent is None:
@@ -475,7 +664,7 @@ def map_addresses(eur: Region, other: Region, by_order: set[Key] | None = None
                 independent = set(mapping)
             # A table placed by order may point back into its own run. Those
             # votes must not break the run before we have proved it again.
-            for _left, _right, run in data_places(groups, other_groups, direct, reached):
+            for _left, _right, run in data_places(groups, other_groups, direct, reached, files, (eur, other), pairs):
                 if all(allowed(k, t) for k, t in run):
                     for k, t in run:
                         if k not in mapping:
@@ -498,6 +687,7 @@ class Names:
     map: dict[Key, Key]
     places: dict[int, set[int]] = field(default_factory=lambda: defaultdict(set))
     tails: dict[tuple[str, str], set[int]] = field(default_factory=lambda: defaultdict(set))
+    types: dict[str, str] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
         for (_module, address), (_there, place) in self.map.items():
@@ -539,18 +729,19 @@ class Names:
 
 PIECES = re.compile(r"""(/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')""", re.S)
 PROCESS_NOTE = re.compile(
-    r"\b(?:briefs?[- ]?\d+|brief|campaign|unverified|swarm|waves?[- ]?\d+|cm-[a-z][a-z0-9-]*|docs/research\S*"
-    r"|iteration-expected|recipe|drained|permuter|decomper|scaffolder|C-\d\d\w*|(?:PR|see|issue)[\s*]+#\d+"
+    r"\b(?:briefs?[- ]?\d+|campaign note|cm-[a-z][a-z0-9-]*|docs/research\S*"
+    r"|iteration-expected|permuter|decomper|scaffolder|C-\d\d\w*|(?:PR|see|issue)[\s*]+#\d+"
     r"|build/(?:eur|usa|jpn)\S*)\b", re.I)
+REGION_NOTE = re.compile(r"\b(?:EUR|Europe|European|USA|American|JPN|Japan|Japanese)\b", re.I)
 EXTERN = re.compile(r"^[ \t]*extern\b[^;{}]*;[ \t]*(?:(?:/\*[^\n]*?\*/|//[^\n]*)[ \t]*)?\n", re.M)
 EXTERN_ANYWHERE = re.compile(r"\bextern\b[^;{}]*;")
-SENTENCE = re.compile(r"(?<=[.;:!?])\s+(?=[A-Z`(])")
+SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z`(])")
 
 
 def translate_comment(comment: str, names: Names, module: str) -> str:
     """Translate the names and addresses in one comment; leave out what would be wrong or stale."""
     def usable(text: str) -> str | None:
-        if PROCESS_NOTE.search(text):
+        if PROCESS_NOTE.search(text) or REGION_NOTE.search(text):
             return None
         bad = False
 
@@ -579,7 +770,8 @@ def translate_comment(comment: str, names: Names, module: str) -> str:
     if whole is not None:
         return whole
     if comment.startswith("//"):
-        return ""
+        kept = [s for s in map(usable, SENTENCE.split(comment[2:].strip())) if s]
+        return "// " + " ".join(kept) if kept else ""
     lines = [re.sub(r"^\s*\*? ?", "", line) if i else line.strip() for i, line in
              enumerate(comment[2:-2].strip("*").split("\n"))]
     kept: list[str] = []
@@ -587,7 +779,7 @@ def translate_comment(comment: str, names: Names, module: str) -> str:
         same = usable(paragraph)
         if same is not None:
             kept.append(same)
-        elif not re.search(r"^\s|\S {2,}\S|\t|^[-*\d]", paragraph, re.M):       # prose, not a table
+        elif not re.search(r"^\s|\t|^[-*]", paragraph, re.M):       # prose, not a table
             sentences = [s for s in map(usable, SENTENCE.split(" ".join(paragraph.split()))) if s]
             if sentences:
                 kept.append(textwrap.fill(" ".join(sentences), 100))
@@ -600,16 +792,22 @@ def translate_comment(comment: str, names: Names, module: str) -> str:
 DECLARATOR = re.compile(r"(?P<type>.*?)(?P<own>[*\s]*\b(?P<name>[A-Za-z_]\w*)\s*(?:\[[^\]]*\]\s*|\([^()]*\)\s*)*)", re.S)
 
 
-def without_declarators(declaration: str, gone: set[str]) -> str:
-    """An `extern` declaration without the names in `gone`; empty if it needs them or nothing is left."""
-    # Comments and strings become blanks of the same length, so that places in both texts agree.
-    plain = "".join(" " * len(p) if i % 2 else p for i, p in enumerate(PIECES.split(declaration)))
+def declarator_ranges(plain: str) -> list[tuple[int, int]]:
+    """Split at commas outside parameter lists and array bounds."""
     end, depth, edges = plain.index(";"), 0, [-1]
     for at, c in enumerate(plain[:end]):
         depth += (c in "([") - (c in ")]")
         if c == "," and not depth:
             edges.append(at)
-    parts = [(a + 1, b) for a, b in zip(edges, [*edges[1:], end], strict=True)]
+    return [(a + 1, b) for a, b in zip(edges, [*edges[1:], end], strict=True)]
+
+
+def without_declarators(declaration: str, gone: set[str]) -> str:
+    """An extern declaration without the names in gone; empty if it needs them or nothing is left."""
+    # Comments and strings become blanks of the same length, so that places in both texts agree.
+    plain = "".join(" " * len(p) if i % 2 else p for i, p in enumerate(PIECES.split(declaration)))
+    end = plain.index(";")
+    parts = declarator_ranges(plain)
     found = [DECLARATOR.fullmatch(plain, a, b) for a, b in parts]
     if None in found or any(set(WORD.findall(plain[a:b])) & gone - {m["name"]}
                             for (a, b), m in zip(parts, found, strict=True) if m):
@@ -623,6 +821,38 @@ def without_declarators(declaration: str, gone: set[str]) -> str:
 def uncommented(text: str) -> str:
     """Leave strings and offsets intact when looking for includes."""
     return PIECES.sub(lambda m: " " * len(m[0]) if m[0].startswith("/") else m[0], text)
+
+
+def attached_comments(text: str) -> dict[int, int]:
+    """Start of the standalone comments immediately above each declaration."""
+    attached = {}
+    for m in PIECES.finditer(text):
+        start = text.rfind("\n", 0, m.start()) + 1
+        end = text.find("\n", m.end())
+        if (m[0].startswith("/") and end >= 0 and not text[start:m.start()].strip()
+                and not text[m.end():end].strip()):
+            attached[end + 1] = attached.get(start, start)
+    return attached
+
+
+def edit_declarations(text: str, edits: list[tuple[int, int, str]]) -> str:
+    attached = attached_comments(text) if any(not replacement for _, _, replacement in edits) else {}
+    for start, end, replacement in reversed(edits):
+        if not replacement:
+            start = attached.get(start, start)
+        text = text[:start] + replacement + text[end:]
+    return text
+
+
+def script_types(names: Names, header: str) -> dict[str, str]:
+    """Name a shared script shape after the effect at its EUR address."""
+    types = {}
+    for m in re.finditer(r"}\s*(SpriteScript_([0-9a-f]{8}));\s*extern\s+\1\s+(gEffect(\w+)Script);",
+                         uncommented(header)):
+        if (names.eur.address_of.get(m[3]) == ("main", int(m[2], 16)) and names.name(m[3]) == m[3]
+                and f"SpriteScript_{m[4]}" not in header):
+            types[m[1]] = f"SpriteScript_{m[4]}"
+    return types
 
 
 def translate(text: str, names: Names, module: str, own_headers: set[str],
@@ -640,19 +870,26 @@ def translate(text: str, names: Names, module: str, own_headers: set[str],
             here = code_words(m[0])
             gone = [w for w in here if w in unknown and (header or here[w] == count[w])]
             return without_declarators(m[0], set(gone)) if gone else m[0]
-        text = EXTERN.sub(drop, text)
+        text = edit_declarations(text, [(m.start(), m.end(), drop(m)) for m in EXTERN.finditer(text)])
         unknown &= set(code_words(text))
     if '"game/' in text:
         for m in reversed(list(INCLUDE.finditer(uncommented(text)))):
             at = m.start(1)
             if text[at - 1] == '"' and m[1] in own_headers:
                 text = text[:at] + "../" * depth + text[at:]
+    pieces = PIECES.split(text)
     out = []
-    for i, piece in enumerate(PIECES.split(text)):
+    for i, piece in enumerate(pieces):
         if i % 2 == 0:
-            piece = WORD.sub(lambda m: (names.name(m[0]) or m[0]) if m[0] in symbols else m[0], piece)
+            piece = WORD.sub(lambda m: (names.name(m[0]) or m[0]) if m[0] in symbols
+                             else names.types.get(m[0], m[0]), piece)
             if out and out[-1] == "" and i > 1:     # a comment went: take its empty line with it
-                piece = re.sub(r"^[ \t]*\n", "", piece) if text_before_is_blank(out) else piece
+                if re.match(r"^[ \t]*(?:\n|$)", piece):
+                    out[-2] = out[-2].rstrip(" \t")
+                    if text_before_is_blank(out):
+                        piece = re.sub(r"^[ \t]*\n", "", piece)
+                elif out[-2] and not out[-2][-1].isspace() and not piece[0].isspace():
+                    piece = " " + piece
         elif piece[0] == "/":
             piece = translate_comment(piece, names, module)
         out.append(piece)
@@ -713,6 +950,7 @@ class Built:
     images: dict[str, bytearray] = field(default_factory=dict)
     align: dict[str, int] = field(default_factory=dict)
     defines: list[tuple[str, str, int, int]] = field(default_factory=list)  # name, section, offset, data size
+    locals: list[tuple[str, str, int, int]] = field(default_factory=list)
 
 
 def read_built(path: Path) -> Built:
@@ -742,9 +980,11 @@ def read_built(path: Path) -> Built:
         if section[1] == 2:
             for at in range(section[4], section[4] + section[5], 16):
                 name, value, size, info, _other, index = struct.unpack_from("<IIIBBH", buf, at)
-                if info >> 4 == 1 and 0 < index < count:
+                if info >> 4 in (0, 1) and 0 < index < count:
                     data = info & 15 == 1 and sections[index][2] & 2 and value + size <= sections[index][5]
-                    built.defines.append((text(section[6], name), names[index], places[index] + value, size if data else 0))
+                    if info >> 4 == 1 or data:
+                        entries = built.defines if info >> 4 else built.locals
+                        entries.append((text(section[6], name), names[index], places[index] + value, size if data else 0))
     return built
 
 
@@ -876,6 +1116,157 @@ def regional_call(text: str, names: Names, key: Key, there: Key, size: int) -> s
     return text
 
 
+def separate_path(port: Port, region: Region, label: str, name: str, size: int) -> str:
+    """Pull one path out of a packed group. The model lists build their strings with macros."""
+    text = port.text
+    start = port.ranges[".data"][0]
+
+    def original(path: str) -> bool:
+        data = path.encode() + b"\0"
+        return len(data) < size and region.original(port.module, start, start + len(data), False) == data
+
+    pair = re.search(r'^static char ' + name + r'\[\]\[sizeof\("([^"\\]+)"\)\] = \{\s*"\1",\s*"([^"\\]+)",\s*};',
+                     text, re.M)
+    if pair:
+        width = len(pair[1].encode()) + 1
+        second = region.symbol_at.get((port.module, start + width))
+        if (not original(pair[1]) or size != 2 * width or not second or not WORD.fullmatch(second)
+                or len(pair[2].encode()) + 1 != width or second in WORD.findall(text)):
+            return text
+        lines = f'char {label}[] = "{pair[1]}";\nchar {second}[] = "{pair[2]}";'
+        first = text.index("static char ")
+        result = text[:first] + lines + "\n" + text[first:pair.start()] + text[pair.end():]
+        return result.replace(name + "[0]", label).replace(name + "[1]", second)
+
+    group = re.search(r"^static struct \{\n([^{}]*)\} " + name + r" = \{\n([^{}]*)\};", text, re.M)
+    if not group:
+        return text
+    direct = re.match(r'    MODEL_PATHS\("(\w+)"\) (\w+);\n', group[1])
+    if direct:
+        files = re.search(r'#define MODEL_FILES\(name\) \{ "([^"]*)" name "([^"]*)", name "([^"]+)" \}', text)
+        initial = f'    MODEL_FILES("{direct[1]}"),\n'
+        if not files or not group[2].startswith(initial):
+            return text
+        path = files[1] + direct[1] + files[2]
+        fields = {"model": direct[1] + files[3]}
+        body = group[1][direct.end():]
+        values = group[2][len(initial):]
+        member = name + "." + direct[2]
+        result = text.replace(member + ".archive", label).replace(member + ".model", name + ".model")
+    else:
+        # Expand just the first ordinary MODEL row in the list of popup models.
+        use = re.fullmatch(r"    (\w+)\(PATHS, EXTRA_PATH, EXTRA_PATH\)\n", group[1])
+        if not use or group[2] != f"    {use[1]}(FILES, COLOUR_FILES, MATRIX_FILES)\n":
+            return text
+        row = re.search(r"#define " + use[1] + r"\(MODEL, COLOUR, MATRIX\) \\\n(    MODEL\(" + name
+                        + r", (\w+)\) \\\n)", text)
+        files = re.search(r'#define FILES\(group, id\) \{ "([^"]*)" #id "([^"]*)", #id "([^"]+)", #id "([^"]+)" \},', text)
+        entry = re.search(r"#define ENTRY\(paths, colour, matrix\) \\\n    \{ paths.archive, paths.model, paths.nodes,"
+                          r" colour, matrix(.*)\n", text)
+        if not row or not files or not entry:
+            return text
+        path = files[1] + row[2] + files[2]
+        fields = {"model": row[2] + files[3], "nodes": row[2] + files[4]}
+        body, values = group[1], group[2]
+        use_line = f"    {use[1]}(MODEL, COLOUR, MATRIX)\n"
+        first = f"    {{ {label}, {name}.model, {name}.nodes, 0, 0{entry[1]}\n"
+        result = text.replace(row[1], "", 1).replace(use_line, first + use_line, 1)
+    if not original(path):
+        return text
+    members = "".join(f'    char {field}[sizeof("{value}")];\n' for field, value in fields.items())
+    strings = "".join(f'    "{value}",\n' for value in fields.values())
+    replacement = (f'char {label}[] = "{path}";\nstatic struct {{\n{members}{body}}} {name} = {{\n'
+                   f'{strings}{values}}};')
+    return result.replace(group[0], replacement, 1)
+
+
+def export_base(port: Port, region: Region, built: Built) -> str:
+    """Give the first private object its required global name, then compile and check again.
+
+    A path name can be given to one string, never to a group containing it.
+    """
+    if set(port.ranges) != {".data"}:
+        return port.text
+    start, end = port.ranges[".data"]
+    label = region.symbol_at.get((port.module, start))
+    first = [(name, size) for name, section, at, size in built.locals
+             if section == ".data" and not at and 0 < size <= end - start]
+    if not label or len(first) != 1 or label in WORD.findall(port.text):
+        return port.text
+    name, size = first[0]
+    if not WORD.fullmatch(name):
+        return port.text
+    single = re.search(r'^static char ' + name + r'\[\] = "([^"\\\n]*)";', port.text, re.M)
+    group = re.search(r"^static struct \{[^{}]+\} " + name + r" = \{", port.text, re.M)
+    if single and len(single[1].encode()) + 1 == size and (label.startswith("gPath_") or PLACEHOLDER.fullmatch(label)):
+        at = single.start()
+    elif group and PLACEHOLDER.fullmatch(label):
+        at = group.start()
+    elif label.startswith("gPath_"):
+        return separate_path(port, region, label, name, size)
+    else:
+        return port.text
+    pieces = PIECES.split(port.text[:at] + port.text[at + len("static "):])
+    pieces[::2] = [substitute(p, {name: label}) for p in pieces[::2]]
+    return "".join(pieces)
+
+
+def split_pairs(port: Port, region: Region) -> str:
+    """Preserve a regional break in a table of short pairs only at the named index."""
+    if set(port.ranges) != {".rodata"}:
+        return port.text
+    start, end = port.ranges[".rodata"]
+    text = port.text
+    decl = re.search(r"^const short ((\w+_From)(\d+))\[\]\[2\] = \{\n", text, re.M)
+    if not decl or region.symbol_at.get((port.module, start)) != decl[1]:
+        return text
+    pairs = list(re.finditer(r"\{\s*-?\d+,\s*-?\d+\s*\}", text))
+    if len(pairs) * 4 != end - start:
+        return text
+    for i, pair in enumerate(pairs[1:], 1):
+        name = decl[2] + str(int(decl[3]) + i)
+        if region.symbol_at.get((port.module, start + 4*i)) == name:
+            return text[:pair.start()].rstrip() + "\n};\n\nconst short " + name + "[][2] = {\n    " + text[pair.start():]
+    return text
+
+
+def regional_count(text: str, old: str) -> str:
+    """Keep a regional literal multiplier in an otherwise unchanged call, e.g. a tile count."""
+    lines = uncommented(text).splitlines(keepends=True)
+    previous = uncommented(old)
+    candidates = []
+    at = 0
+    for i, line in enumerate(lines):
+        match = re.match(r"^\s*([A-Z_][A-Z_0-9]*)\s*\*\s*\w+.*\);", line)
+        if match and 0 < i < len(lines) - 1 and "(" in lines[i - 1] and lines[i + 1].strip():
+            left = lines[i - 1] + line[:match.start(1)]
+            right = line[match.end(1):] + lines[i + 1]
+            for value in re.findall(re.escape(left) + r"(\d+)" + re.escape(right), previous):
+                candidates.append((at + match.start(1), at + match.end(1), value))
+        at += len(line)
+    if len(candidates) == 1:
+        start, end, value = candidates[0]
+        return text[:start] + value + text[end:]
+    return text
+
+
+def constructor_slot(names: Names, module: str, ranges: Ranges) -> Key | None:
+    """The same slot of equal constructor lists must point at the mapped initialiser of this file."""
+    a, b = ranges[".ctor"]
+    first, end = names.eur.sections[module][".ctor"]
+    start, stop = names.other.sections.get(module, {}).get(".ctor", (0, 0))
+    there = start + a - first
+    if b - a != 4 or stop - start != end - first or ".init" not in ranges:
+        return None
+    init = module, ranges[".init"][0]
+    twin = names.map.get(init)
+    if (twin and names.eur.relocs_in(module, a, b) == [(a, "load", init[1], 0, module)]
+            and names.other.relocs_in(module, there, there + 4) == [(there, "load", twin[1], 0, module)]
+            and (module, there) not in names.map.values()):
+        return module, there
+    return None
+
+
 def plan_unit(root: Path, source: str, names: Names, equal: dict[Key, Key], similar: dict[Key, Key],
               owner: dict[Key, str], renames: dict[str, str], own_headers: set[str]) -> Port:
     eur, region = names.eur, names.other
@@ -899,6 +1290,8 @@ def plan_unit(root: Path, source: str, names: Names, equal: dict[Key, Key], simi
     for section, (a, b) in ranges.items():
         if section != code:
             there = names.map.get((module, a))
+            if there is None and section == ".ctor":
+                there = constructor_slot(names, module, ranges)
             if there is None:
                 port.problems.append(f"its {section} has no proven place")
                 return port
@@ -953,9 +1346,15 @@ def settle(root: Path, ports: list[Port], region: Region, renames: dict[str, str
                 for key, name in labels[i:j]:
                     if name in port.defines:
                         continue
+                    # A label in the middle of a relocated pointer cannot
+                    # start another object. Still check every reader below.
+                    inside_pointer = any(
+                        kind == "load" and at % 4 == 0 and any(lo <= at and at + 4 <= hi
+                                                               for lo, hi in port.data_objects.values())
+                        for at, kind, *_ in region.relocs_in(port.module, key[1] - 3, key[1]))
                     if (key[1] > a and region.symbol_at.get(key) == name and not name.endswith("_alias")
                             and (key in region.ambiguous or re.fullmatch(r"data_(?:ov\d+_)?[0-9a-f]{8}", name)
-                                 or name in readers)):
+                                 or name in readers or inside_pointer)):
                         interior[port.target].append(name)
                         continue
                     port.problems.append(f"nobody would define {name} inside {port.target}")
@@ -1119,6 +1518,12 @@ def settle_ranges(root: Path, ports: list[Port], region: Region, renames: dict[s
                 at = a
                 for x, y in sorted(p.ranges[section] for p in wanting if section in p.ranges):
                     at = max(at, y) if x <= at else at
+                if (unit.endswith(".s") and section == ".data" and a < at < b and b % 32 == 0 and b - at < 32
+                        and region.sections.get(module, {}).get(section, (0, 0))[1] == b
+                        and not any((module, i) in region.symbol_at for i in range(at, b))
+                        and not region.relocs_in(module, at, b)
+                        and region.original(module, at, b, mask=False) == bytes(b - at)):
+                    continue
                 if at < b:
                     for port in wanting:
                         port.problems.append(f"{unit} also covers other code or data")
@@ -1358,8 +1763,77 @@ def take_names(root: Path, eur: Region, other: Region, mapping: dict[Key, Key],
     return out, refused
 
 
+FUNCTION = re.compile(r"^[ \t]*(?:extern\s+)?(?P<result>(?!static\b|typedef\b)\w+[\w \t*]*?[ \t*])"
+                      r"(?P<name>[A-Za-z_]\w*)\s*\((?P<args>[^;{}]*)\)\s*(?P<end>[;{])", re.M)
+
+
+def signature(match: re.Match) -> tuple[str, ...]:
+    """Ignore spacing and ordinary parameter names. Keep unfamiliar declarators distinct."""
+    args = re.sub(r"\(\s*\*\s*\w+\s*\)", "(*)", match["args"])
+    types = {"int", "long", "short", "signed", "unsigned", "char", "float", "double", "void", "const", "volatile"}
+    tokens = re.findall(r"\w+|\S", args)
+    for i in reversed(range(1, len(tokens))):
+        if (WORD.fullmatch(tokens[i]) and tokens[i] not in types
+                and (i + 1 == len(tokens) or tokens[i + 1] in (",", ")", "["))
+                and (tokens[i - 1] == "*" or WORD.fullmatch(tokens[i - 1]))
+                and tokens[i - 1] not in ("struct", "union", "enum", "const", "volatile")):
+            del tokens[i]
+    return (*re.findall(r"\w+|\S", match["result"]), "(", *tokens)
+
+
+PROTOTYPE_GROUP = re.compile(r"^(?P<base>[ \t]*(?:extern\s+)?(?!static\b|typedef\b)\w+(?:[ \t]+\w+)*?)"
+                             r"(?=[ \t*]+(?:[A-Za-z_]\w*\s*[(,\[]|\(\s*\w+\s*\)\s*\())"
+                             r"[^;{}]*\([^;{}]*;(?:[ \t]*(?:\n|$))?", re.M)
+
+
+def prototype_groups(text: str):
+    """Keep the whole declaration and its comments together. Statements in a body are none."""
+    attached = attached_comments(text)
+    plain = re.sub(r'extern\s*"C"\s*\{', lambda m: " " * len(m[0]), uncommented(text))
+    count = 1
+    while count:
+        plain, count = re.subn(r"\{[^{}]*\}", lambda m: re.sub(r"[^\n]", " ", m[0]), plain)
+    for m in PROTOTYPE_GROUP.finditer(plain):
+        yield attached.get(m.start(), m.start()), m.end(), m
+
+
+def protect_prototypes(root: Path, region: Region, headers: dict[str, str], renames: dict[str, str],
+                       gone: set[str]) -> None:
+    """Use the regional declaration where the corresponding C definition stays with different types."""
+    definitions = {}
+    for unit in region.units.keys() - gone:
+        if not unit.startswith(f"src/{region.name}/") or not unit.endswith((".c", ".cpp")):
+            continue
+        text = substitute((root / unit).read_text(encoding="utf-8"), renames)
+        for m in FUNCTION.finditer(uncommented(text)):
+            if m["end"] == "{" and m["name"] in region.address_of:
+                definitions[m["name"]] = signature(m)
+
+    for path, text in headers.items():
+        edits = []
+        for start, end, m in prototype_groups(text):
+            body = m[0][len(m["base"]):]
+            names = definitions.keys() & WORD.findall(body)
+            if not names:
+                continue
+            for a, b in declarator_ranges(body):
+                p = FUNCTION.fullmatch(m["base"] + " " + body[a:b].strip() + ";")
+                if not p or p.start("name") < len(m["base"]) or (
+                        p["name"] in definitions and signature(p) != definitions[p["name"]]):
+                    edits.append((start, end, names))
+                    break
+        if not edits:
+            continue
+        old = substitute((root / path).read_text(encoding="utf-8"), renames) if (root / path).is_file() else ""
+        groups = list(prototype_groups(old))
+        for start, end, names in reversed(edits):
+            original = "".join(old[a:b] for a, b, m in groups if names.intersection(WORD.findall(m[0])))
+            text = text[:start] + original + text[end:]
+        headers[path] = text
+
+
 def protect_declarations(root: Path, region: Region, headers: dict[str, str], renames: dict[str, str],
-                         removed: dict[str, dict[str, str]] | None = None) -> set[str]:
+                         removed: dict[str, dict[str, str]] | None = None, gone: set[str] | None = None) -> set[str]:
     """Keep a newly mapped array out of a header if a consumer already declares it another way.
 
     The regional source can use a structure to copy a whole array. An added extern for the
@@ -1401,23 +1875,28 @@ def protect_declarations(root: Path, region: Region, headers: dict[str, str], re
     changed = set()
     if not added:
         return changed
-    for source in region.units:
+
+    def updated(path: str) -> str | None:
+        return headers[path] if path in headers else read(path)
+
+    for source in region.units.keys() - (gone or set()):
         if not source.startswith(f"src/{region.name}/") or not source.endswith((".c", ".cpp")):
             continue
         text = (root / source).read_text(encoding="utf-8")
         if "extern" not in text:
             continue
-        for include in INCLUDE.findall(uncommented(text)):
-            path = os.path.normpath(os.path.join(os.path.dirname(source), include)).replace("\\", "/")
-            if path not in added:
-                continue
+        seen = set()
+        reached_headers(source, text, updated, seen)
+        for path in added.keys() & seen:
             plain = "".join(PIECES.split(text)[::2])
             for m in EXTERN_ANYWHERE.finditer(plain):
                 item = declaration(substitute(m[0], renames))
                 if item and item[0] in added[path]:
                     expected, line = added[path][item[0]]
                     if item[1] != expected:
-                        headers[path] = headers[path].replace(line, "")
+                        current = headers[path]
+                        headers[path] = edit_declarations(current, [(m.start(), m.end(), "")
+                                                                    for m in EXTERN.finditer(current) if m[0] == line])
                         if removed is not None:
                             removed.setdefault(path, {})[item[0]] = line
                         changed.add(path)
@@ -1446,11 +1925,78 @@ def restore_declarations(port: Port, removed: dict[str, dict[str, str]], read: C
     seen = set()
     reached_headers(port.target, port.text, read, seen)
     lines = [line for path, items in removed.items() if path in seen for name, line in items.items() if name in used]
+    insert_externs(port, lines)
+
+
+def insert_externs(port: Port, lines: list[str]) -> None:
     includes = list(INCLUDE.finditer(uncommented(port.text)))
     if lines and includes:
         at = port.text.find("\n", includes[-1].end())
         if at >= 0:
             port.text = port.text[:at + 1] + "\n" + "".join(dict.fromkeys(lines)) + port.text[at + 1:]
+
+
+def private_externs(port: Port, proposed: str, kept: str, symbols: set[str]) -> None:
+    """A private header can also lack an include, or a callback passed as an argument."""
+    code = "".join(PIECES.split(port.text)[::2])
+    missing = symbols.intersection(WORD.findall(code)) - set(WORD.findall(uncommented(kept)))
+    for m in EXTERN_ANYWHERE.finditer(code):
+        missing.difference_update(WORD.findall(m[0]))
+    lines = []
+    for m in EXTERN.finditer(proposed):
+        plain = uncommented(m[0]).strip()
+        decl = FUNCTION.fullmatch(plain) or DECLARATOR.fullmatch(plain.removesuffix(";"))
+        if decl and decl["name"] in missing and (decl.re is FUNCTION or "," not in plain):
+            lines.append(m[0])
+    insert_externs(port, lines)
+
+
+def regional_members(text: str, proposed: str, kept: str) -> str:
+    """Retry with the spellings of an older private header. Require the whole record to agree.
+
+    Two consecutive unsigned bytes can be a two-byte array in the old header.
+    Never edit the private header or introduce aliases into other consumers.
+    """
+    record = re.compile(r"typedef\s+struct(?:\s+\w+)?\s*\{([^{}]+)\}\s*(\w+)\s*;")
+    field = re.compile(r"unsigned char (\w+)(\s*:\s*\d+)?;")
+
+    def layout(body: str) -> tuple[list[str], list[str]]:
+        body = " ".join(body.split())
+        body = re.sub(r"unsigned char (unk\w+)\[2\];", r"unsigned char \1_0; unsigned char \1_1;", body)
+        return (re.findall(r"\w+|\S", field.sub(r"unsigned char _\2;", body)),
+                [m[1] for m in field.finditer(body)])
+
+    proposed, kept = uncommented(proposed), uncommented(kept)
+    old = {m[2]: layout(m[1]) for m in record.finditer(kept)}
+    code = " ".join(PIECES.split(text)[::2])
+    members = defaultdict(set)
+    for m in record.finditer(proposed):
+        if m[2] not in old:
+            continue
+        shape, names = layout(m[1])
+        other, fields = old[m[2]]
+        if shape != other or len(names) != len(fields):
+            continue
+        variables = re.findall(r"\b" + m[2] + r"\s+(\*?)\s*(\w+)\b", code + "\n" + kept)
+        for name, before in zip(names, fields, strict=True):
+            if name == before or not before.startswith("unk"):
+                continue
+            for pointer, var in variables:
+                members[var, "->" if pointer else ".", name].add(re.sub(r"_([01])$", r"[\1]", before))
+
+    def access(m: re.Match) -> str:
+        choices = members.get(m.groups(), set())
+        return m[1] + m[2] + next(iter(choices)) if len(choices) == 1 else m[0]
+
+    pieces = PIECES.split(text)
+    pieces[::2] = [re.sub(r"\b(\w+)(->|\.)(\w+)", access, p) for p in pieces[::2]]
+    result = "".join(pieces)
+    # A missing anonymous enum of integer constants can travel with this consumer.
+    for enum in re.finditer(r"\benum\s*\{\s*\w+\s*=\s*\d+(?:\s*,\s*\w+)+\s*,?\s*\};", proposed):
+        constants = set(WORD.findall(enum[0])) - {"enum"}
+        if constants.intersection(WORD.findall(code)) and constants.isdisjoint(WORD.findall(kept)):
+            result = enum[0] + "\n\n" + result
+    return result
 
 
 def renamed_objects(objects: list[proven_objects.ProvenObject], renames: dict[str, str]
@@ -1477,12 +2023,22 @@ def make_plan(root: Path, region: str, modules: set[str], jobs: int, pending: Pa
     file_names = file_renames(renames, held_files)
     names = Names(eur, other, mapping)
     own = own_game_headers(root, eur)
+    scripts = f"src/{region}/game/sprite_scripts.h"
+    if ("game/sprite_scripts.h" in own and (not (root / scripts).exists()
+            or not is_own_header((root / scripts).read_text(encoding="utf-8")))):
+        names.types = script_types(names, (root / "include/game/sprite_scripts.h").read_text(encoding="utf-8"))
     fakes = {line.split("\t")[1] for line in (root / "tools/fake_match_baseline.txt").read_text(
         encoding="utf-8").splitlines() if "\t" in line}
     headers, unknown = region_headers(root, names, own)
     headers = {p: t for p, t in headers.items() if in_modules(p, modules)}
+    private = {p: headers[p] for p in headers.keys() - without_own(root, headers).keys()}
     removed = {}
-    changed = protect_declarations(root, other, headers, renames, removed)
+    # First try EUR against its own declarations. Old private externs count
+    # only once we know which of their consumers will actually stay.
+    changed = protect_declarations(root, other, headers, renames, removed, set(other.units))
+    unknown = [line for line in unknown if line.partition(": ")[0] in headers]
+    if names.types:
+        changed.add(scripts)
     owner = {(m, next(iter(r.values()))[0]): u for u, (m, r) in other.units.items() if r}
     ports = [plan_unit(root, unit, names, equal, similar, owner, file_names, own)
              for unit, (module, ranges) in eur.units.items()
@@ -1506,9 +2062,24 @@ def make_plan(root: Path, region: str, modules: set[str], jobs: int, pending: Pa
         def updated(path: str) -> str | None:
             return after[path] if path in after else on_disk(path)
 
+        def with_private(path: str) -> str | None:
+            return private[path] if path in private else updated(path)
+
+        symbols = set(other.address_of)
+
         def prove(port: Port) -> None:
             if not port.problems:
                 built = compile_unit(root, shadow, region, port.target, port.text)
+                if isinstance(built, str) and private and port.same_code:
+                    seen = set()
+                    kept = reached_headers(port.target, port.text, updated, seen)
+                    relevant = sorted(seen & private.keys())
+                    if relevant:
+                        before = port.text
+                        port.text = regional_members(before, "\n".join(private[p] for p in relevant), kept)
+                        private_externs(port, reached_headers(port.target, before, with_private), kept, symbols)
+                        if port.text != before:
+                            built = compile_unit(root, shadow, region, port.target, port.text)
                 if isinstance(built, str) and removed and port.same_code:
                     before = port.text
                     restore_declarations(port, removed, updated)
@@ -1520,7 +2091,26 @@ def make_plan(root: Path, region: str, modules: set[str], jobs: int, pending: Pa
                             built = built.replace(str(folder) + os.sep, "")
                     port.problems.append(f"compile error: {built}")
                     return
-                port.problems += differences(other, objects, port.module, port.ranges, built)
+                errors = differences(other, objects, port.module, port.ranges, built)
+                if not errors and port.data_size:
+                    candidate = split_pairs(port, other) if ".rodata" in port.ranges else export_base(
+                        port, other, read_built(built))
+                    if candidate != port.text:
+                        retry = compile_unit(root, shadow, region, port.target, candidate)
+                        if isinstance(retry, Path) and not differences(other, objects, port.module, port.ranges, retry):
+                            port.text, built = candidate, retry
+                        else:
+                            port.problems.append("nobody would define the regional label with matching bytes")
+                            return
+                if not port.same_code and errors == [".text: 1 words differ"] and port.target in other.units:
+                    candidate = regional_count(port.text, substitute(on_disk(port.target), renames))
+                    if candidate != port.text:
+                        retry = compile_unit(root, shadow, region, port.target, candidate)
+                        if isinstance(retry, Path) and not differences(other, objects, port.module, port.ranges, retry):
+                            port.text, built, errors = candidate, retry, []
+                port.problems += errors
+                if errors:
+                    return
                 for name, section, offset, size in read_built(built).defines:
                     if section in port.ranges:
                         port.defines.add(name)
@@ -1530,7 +2120,35 @@ def make_plan(root: Path, region: str, modules: set[str], jobs: int, pending: Pa
                 port.refers = {ref.target for rows in read_object(built).relocs.values() for ref in rows.values()}
 
         list(pool.map(prove, ports))
-        good = settle(root, ports, other, renames)
+        # A refused implementation can bring back an older signature. Check all
+        # consumers against the actual headers, repeating if another port falls out.
+        proposed = headers.copy()
+        while True:
+            good = settle(root, ports, other, renames)
+            gone = {u for p in good for u in p.replaces} | {p.target for p in good}
+            headers = proposed.copy()
+            changed.update(protect_declarations(root, other, headers, renames, removed, gone))
+            protect_prototypes(root, other, headers, renames, gone)
+            revised = {path for path in headers if headers[path] != after[path]}
+            if not revised:
+                break
+            changed.update(revised)
+            for path in revised:
+                after[path] = headers[path]
+                (shadow / path).write_text(headers[path], encoding="utf-8", newline="\n")
+            again = []
+            for port in good:
+                if port.source.endswith(".s"):
+                    continue
+                seen = set()
+                reached_headers(port.target, port.text, updated, seen)
+                if not revised.isdisjoint(seen):
+                    port.defines.clear()
+                    port.data_objects.clear()
+                    again.append(port)
+            list(pool.map(prove, again))
+            if not again:
+                break
         planned = None
         if pending is not None:
             planned = planned_delinks(module_dirs(root, region), good, names)
@@ -1539,8 +2157,6 @@ def make_plan(root: Path, region: str, modules: set[str], jobs: int, pending: Pa
             check_replacements(root, other, good, renamed_objects(deferred, renames))
 
         # Files of the region that stay as they are must still compile to the same with the new headers.
-        gone = {u for p in good for u in p.replaces} | {p.target for p in good}
-
         stays = []
         for u, (m, r) in other.units.items():
             if not u.startswith(f"src/{region}/") or u in gone or not u.endswith((".c", ".cpp")):
@@ -1553,8 +2169,12 @@ def make_plan(root: Path, region: str, modules: set[str], jobs: int, pending: Pa
             new = reached_headers(u, text, updated, seen)
             if not selected and changed.isdisjoint(seen):
                 continue
-            # A module left out gets the global renames only. Check exactly that text.
+            # A module left out gets the renames, also of script types, and nothing else. Check exactly that text.
             final = substitute(text, renames)
+            if scripts in seen:
+                pieces = PIECES.split(final)
+                pieces[::2] = [substitute(p, names.types) for p in pieces[::2]]
+                final = "".join(pieces)
             if selected:
                 final = keep_declarations(final, substitute(reached_headers(u, text, on_disk), renames), new)
             stays.append(Port(u, m, 0, u, r, final))

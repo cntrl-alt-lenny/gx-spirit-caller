@@ -1,8 +1,6 @@
+#include "game/array_checks.h"
 #include "game/buddy_profiles.h"
 #include "game/buddy_service.h"
-
-extern char gDArrayCallbackAssertText[];
-extern char gDArrayFileName[];
 
 /* The first item, from the end, for which `fn` returns 0, or null. */
 void *DArray_FindByCallback(DArray *array, int (*fn)(void *, void *), void *arg) {

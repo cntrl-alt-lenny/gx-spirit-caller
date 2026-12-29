@@ -2,7 +2,7 @@
 #define GAME_DECK_H_
 
 #include "scene2d.h"
-#include "game/named_deck.h"
+#include "named_deck.h"
 
 enum { DECK_COUNT = 145, DECK_NAME_BASE = 0x8ca };
 typedef struct {
@@ -18,9 +18,8 @@ extern int Deck_RemoveMissingCards(DeckCards *deck);
 extern int Duelist_GetForPerson(int person);
 extern u32 Save_IsGameCleared(void);
 
-extern s8 gSharedState_DeckLanguages[];           /* gSharedState.deckNameLanguages */
-extern char gSharedState_DeckNames[][26];     /* gSharedState.deckNames */
-extern DeckCards gDuelDecks[];    /* gSharedState.decks */
+extern s8 gSharedState_DeckLanguages[2];    /* gSharedState.deckNameLanguages */
+extern char gSharedState_DeckNames[2][26];  /* gSharedState.deckNames */
 extern void MI_CpuCopyBytes(const void *src, void *dst, u32 size);   /* copy the deck */
 
 extern int Deck_GetCount(void);

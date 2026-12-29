@@ -1,7 +1,5 @@
+#include "game/list_scripts.h"
 #include "game/script_commands.h"
-
-extern int gListPageBackgroundReset;
-extern u32 gListPageSelectBackground[];
 
 u32 gListPageBackgroundCommands[10] = {
     SC_WAIT_UNTIL(OPERAND_NUMBER, SC_BITS_SET, 32, 0x1),

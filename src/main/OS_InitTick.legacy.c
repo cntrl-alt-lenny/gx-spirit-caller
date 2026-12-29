@@ -5,8 +5,6 @@
 #include "game/irq_callback.h"
 #include <nitro/os_irq.h>
 
-extern unsigned short gOSi_IsTickInitialised;
-
 static inline void setup_timer(volatile unsigned short *control,
                                volatile unsigned short *count) {
     *control = 0;

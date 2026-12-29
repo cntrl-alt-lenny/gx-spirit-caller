@@ -96,6 +96,8 @@ enum {
     GT2_MESSAGE_CLOSED = 104            /* the connection does not exist any more */
 };
 
+extern unsigned char gGt2MessageMagic[4];
+
 /* The header of a reliable message: the 2 bytes at gGt2MessageMagic, the type, the number of this
  * message, and the number expected next from the other side; the numbers with the high byte
  * first. */
@@ -471,7 +473,7 @@ typedef struct GsReport {
     int ownsSocket;                     /* 0xc4: read queries from it here, close it at the end */
     int usesNat;                        /* 0xc8: \natneg\ */
     SocketAddress server;               /* 0xcc */
-    void (*unkd4)(signed char *data, int size, SocketAddress *from);    /* packets with ';' */
+    void (*semicolonPacketCallback)(signed char *data, int size, SocketAddress *from);
     int recentIds[10];                  /* 0xd8: of client messages, to drop repeats */
     int recentIndex;                    /* 0x100: the newest of them */
     unsigned int publicAddress;         /* 0x104 */
@@ -579,7 +581,7 @@ typedef struct {
     GsDataCallback callback;            /* 0x18: may be null */
 } GsDataRequest;                        /* the size is not proven: nothing here creates one */
 
-extern DArray *gGsDataRequests;           /* of GsDataRequest */
+#include "game/gs_requests.h"
 
 char *GsData_GetReplyField(char *reply, char *key);     /* empty if the key is missing */
 int GsData_FindRequest(int type, int localId, int profileId);   /* an index, or -1 */

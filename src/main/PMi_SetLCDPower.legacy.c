@@ -1,6 +1,5 @@
+#include "game/power_state.h"
 #include "game/power.h"
-
-extern int gPmLcdOffFrame;
 
 int PMi_SetLCDPower(int mode, int a, int skip, int flag) {
     if (mode != 0) {

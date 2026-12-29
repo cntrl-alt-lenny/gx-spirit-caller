@@ -1,7 +1,6 @@
+#include "game/ov004_setup_geometry.h"
+#include "game/ov004_strings.h"
 #include "ov004_wifi.h"
-
-extern char gOv004_PathJtNullNsc[];
-extern const UiArea gOv004_TopMessageBox;
 
 /* Shows a text on the upper screen. The character at `index`, unless it is negative, becomes
  * `digit`. Returns FALSE if one is there already. */

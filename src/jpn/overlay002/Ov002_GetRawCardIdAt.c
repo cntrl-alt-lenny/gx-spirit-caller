@@ -1,8 +1,6 @@
+#include "../game/ov002_saved_slots.h"
 #include "../game/ov002_battle.h"
 #include "../game/ov002_slot_stats.h"
-
-extern Ov002Slot gOv002_SavedBattleSlots[];     /* BATTLE.savedSlots */
-extern Ov002Slot gOv002_SavedTargetSlot;        /* BATTLE.savedSlots[1] */
 
 /* The card id in a pile or slot. Past the last slot, a saved battle card is meant. */
 int Ov002_GetRawCardIdAt(int player, int area, int index) {

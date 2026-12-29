@@ -1,7 +1,7 @@
 /* gStandardInput: the standard input of the C library. The outputs follow it in gStdioOutputStreams. */
+#include "../../game/runtime_data.h"
 #include "../../game/standard_file.h"
 
-extern char gStdinBuffer[]; /* its buffer */
 extern int Runtime_ReadConsole(void *self, char *arr, unsigned int *countPtr);
 extern int Runtime_WriteConsole(int handle, char *arr, unsigned int *countPtr, int arg);
 extern int Stdio_CloseConsoleStub(void);

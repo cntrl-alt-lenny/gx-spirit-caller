@@ -65,7 +65,7 @@ int Ov002_ResolveTheFirstSarcophagus(Ov002Effect *effect, Ov002Effect *previous)
                 }
                 break;
             case DECK:
-                Ov002_PlaceDeckCardById(player, (u16)cardId, zone);
+                Ov002_PlaceDeckCardByName(player, (u16)cardId, zone);
                 Ov002_QueueDeckShuffle(player);
                 break;
             }

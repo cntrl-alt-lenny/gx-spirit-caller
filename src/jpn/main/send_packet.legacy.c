@@ -1,3 +1,4 @@
+#include "../game/cps_data.h"
 #include "../game/data_strings.h"
 
 /* Sends an Ethernet frame by radio. `data` is put behind the first `size` bytes, unless it is there
@@ -5,7 +6,6 @@
  * frame. */
 #include "../game/cps.h"
 
-extern u8 gCpsSendFailed;
 extern int WCM_SendDCFData(void *address, void *src, int size);
 
 void send_packet(void *frame, int size, void *data, int dataSize) {

@@ -1,3 +1,5 @@
+#include "game/gx_dma.h"
+#include "game/object_tracks.h"
 #include "game/object_model.h"
 #include "game/display_tables.h"
 
@@ -7,14 +9,7 @@
 
 #include "game/texture_matrices.h"
 
-typedef struct {
-    int pad;
-    signed int frame : 10;
-    signed int rest : 22;
-} VisibilityState;
-
 extern void MI_SendGXCommand(u32 dmaNo, void *src, u32 size);
-extern int gGxDmaChannel;
 
 void Object3d_DrawNode(Object3d *object, int nodeIndex) {
     ModelNode *node;
@@ -38,10 +33,10 @@ void Object3d_DrawNode(Object3d *object, int nodeIndex) {
     }
     if (object->visibilityTracks) {
         VisibilityTrack *track = object->visibilityTracks->tracks[nodeIndex];
-        VisibilityState *state = &((VisibilityState *)object->visibilityStates)[nodeIndex];
+        FrameState *state = &((FrameState *)object->visibilityStates)[nodeIndex];
 
         if (track->active) {
-            visible = track->visible[state->frame];
+            visible = track->visible[state->pos.index];
         }
     }
     if (node->drawCount > 0 && visible) {

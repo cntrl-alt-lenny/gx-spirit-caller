@@ -1,7 +1,6 @@
+#include "game/staff_roll_scripts.h"
+#include "game/script_assets.h"
 #include "game/script_commands.h"
-
-extern u32 gStaffRollPairGameTileCommands[];
-extern ScriptModelData gEffectModelData[];
 
 u32 gStaffRollPairGameSharedTileCommands[] = {
     SC_WAIT_UNTIL(OPERAND_NUMBER, SC_BITS_SET, 32, 1),

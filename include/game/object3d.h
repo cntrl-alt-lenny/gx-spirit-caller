@@ -37,7 +37,7 @@ typedef struct {
     s8 cull;                        /* as in the polygon attributes */
     s8 alpha;                       /* 0 to 31 */
     /* 1 in the first material: the alpha of all starts at 0 (a colour animation sets it again) */
-    s8 unk46;
+    s8 drawAlphaZero;
     s8 palette, texture;            /* index, -1 for none */
     s8 wrapS, wrapT;                /* 0 clamp, 1 repeat, 2 repeat and flip */
     s8 diffuse[3], ambient[3], specular[3], emission[3];        /* 0x4b: red, green, blue */
@@ -224,7 +224,7 @@ struct Object3d {
     u32 drawAlphaZero : 1;          /* the alpha of all materials starts at 0 */
     u32 scaleAlpha : 1;             /* for the materials in alphaScaleMask */
     u32 useLightMask : 1;
-    u32 unk60_8 : 1, unk60_9 : 1;   /* bits 11 and 15 of the polygon attributes */
+    u32 depthUpdate : 1, unk60_9 : 1;   /* bits 11 and 15 of the polygon attributes */
     u32 transparentZero : 1;        /* colour 0 of all textures is transparent */
     u32 ownCull : 1;
     u32 rotateXFirst : 1;           /* the order X, Y, Z instead of Z, Y, X */

@@ -1,3 +1,5 @@
+#include "game/ov002_duel_labels.h"
+#include "game/ov002_player_fields.h"
 #include "game/ov002_tables.h"
 #include "game/ov002_turn.h"
 #include "game/ov002_effects.h"
@@ -23,15 +25,13 @@
 
 #define TURN_SIDE (*(Ov002Player *)((char *)&DUEL + (player & 1) * (int)sizeof(Ov002Player)))
 
-extern char gOv002_Duel_PlayerFlags[], gOv002_Duel_PlayerEffectHead[];
-
 int Ov002_RunStandbyPhase(void) {
     int id, destroy;
     int slot;
     int player = TURN.turnPlayer;
     unsigned skip = 1;
     /* Keep the byte offsets for flags and chain to match the indexed loads. */
-    int skipTurn = (*(u32 *)(gOv002_Duel_PlayerFlags + PLAYER_OFFSET(player)) >> 24) & 1;
+    int skipTurn = (*(u32 *)((char *)gOv002_Duel_PlayerFlags + PLAYER_OFFSET(player)) >> 24) & 1;
     u32 handler;
     char costPrompt[0x100], costText[0x100], tributePrompt[0x100], counterPrompt[0x100];
 
@@ -156,7 +156,7 @@ int Ov002_RunStandbyPhase(void) {
                             break;
                         }
                         if (destroy) {
-                            Ov002_DestroySlotByCardId((player ^ row), slot, 0, 0);
+                            Ov002_DestroySlotBySourceId((player ^ row), slot, 0, 0);
                         }
                     }
                 }
@@ -226,7 +226,7 @@ int Ov002_RunStandbyPhase(void) {
                         break;
                     }
                     if (destroy) {
-                        Ov002_DestroySlotByCardId(player, slot, 0, 0);
+                        Ov002_DestroySlotBySourceId(player, slot, 0, 0);
                         TURN.scanIndex++;
                         return 0;
                     }
@@ -271,7 +271,7 @@ int Ov002_RunStandbyPhase(void) {
             Ov002_QueueLoseLifePointsAsCost(player,
                     Ov002_GetStandbyLifePointCost(Ov002_GetSlotCardId(player, TURN.scanIndex)));
         } else {
-            Ov002_DestroySlotByCardId(player, TURN.scanIndex, 0, 0);
+            Ov002_DestroySlotBySourceId(player, TURN.scanIndex, 0, 0);
         }
         TURN.scanIndex++;
         TURN.stepState = 101;
@@ -293,7 +293,7 @@ int Ov002_RunStandbyPhase(void) {
             Ov002_StartKind7LocalSelection(Ov002_FilterStandbyTribute);
             return 0;
         }
-        Ov002_DestroySlotByCardId(player, TURN.scanIndex, 0, 0);
+        Ov002_DestroySlotBySourceId(player, TURN.scanIndex, 0, 0);
         TURN.scanIndex++;
         TURN.stepState = 101;
         return 0;
@@ -325,7 +325,7 @@ int Ov002_RunStandbyPhase(void) {
             Ov002_StartKind7LocalSelection(Ov002_FilterStandbySpellCounter);
             return 0;
         }
-        Ov002_DestroySlotByCardId(player ^ TURN.phaseSubstep, TURN.scanIndex, 0, 0);
+        Ov002_DestroySlotBySourceId(player ^ TURN.phaseSubstep, TURN.scanIndex, 0, 0);
         TURN.scanIndex++;
         TURN.stepState = 101;
         return 0;
@@ -374,7 +374,7 @@ int Ov002_RunStandbyPhase(void) {
                             int storedCopy = Ov002_GetSlotEffectValue(
                                     player, slot, DIFFERENT_DIMENSION_CAPSULE);
                             Ov002_QueueCardActivation(player, slot, COPY(SLOT(player, slot).card));
-                            Ov002_DestroySlotByCardId(player, slot, 0, 0);
+                            Ov002_DestroySlotBySourceId(player, slot, 0, 0);
                             Ov002_QueueCommand(DUEL_CMD_MOVE_COPY,
                                     (u16)((storedCopy & 1) | 0x1e |
                                             (((u32)storedCopy & 0x3ff) << 6)),
@@ -405,14 +405,14 @@ int Ov002_RunStandbyPhase(void) {
                         Ov002_QueueIncrementOrResetSlotCounter(player, slot, 1);
                         if (!skip && Ov002_GetSlotCounterBelowLimit(player, slot) + 1 == 2) {
                             Ov002_QueueCardActivation(player, slot, COPY(SLOT(player, slot).card));
-                            Ov002_DestroySlotByCardId(player, slot, 0, 0);
+                            Ov002_DestroySlotBySourceId(player, slot, 0, 0);
                         }
                         break;
                     case SEISMIC_SHOCKWAVE:
                         Ov002_QueueIncrementOrResetSlotCounter(player, slot, 1);
                         if (!skip && Ov002_GetSlotCounterBelowLimit(player, slot) + 1 == 3) {
                             Ov002_QueueCardActivation(player, slot, COPY(SLOT(player, slot).card));
-                            Ov002_DestroySlotByCardId(player, slot, 0, SLOT(player, slot).card.id);
+                            Ov002_DestroySlotBySourceId(player, slot, 0, SLOT(player, slot).card.id);
                         }
                         break;
                     case FUTURE_FUSION:
@@ -430,8 +430,7 @@ int Ov002_RunStandbyPhase(void) {
                         Ov002Node *node = gOv002_Duel_EffectNodes + next;
                         next = node->next;
                         if (node->kind == 1 && node->effectId == LIGHTFORCE_SWORD) {
-                            /* Subtract elapsed turns from the duration to display turns left. */
-                            int turns = 4 - node->unk2High;
+                            int turns = 4 - node->remainingTurnPairs;
                             Ov002_QueueCommand((u16)((player ? DUEL_CMD_PLAYER_BIT : 0) |
                                                        DUEL_CMD_UPDATE_COUNTER),
                                     LIGHTFORCE_SWORD, 1, turns);
@@ -459,7 +458,7 @@ int Ov002_RunStandbyPhase(void) {
                         Ov002Node *node = gOv002_Duel_EffectNodes + next;
                         next = node->next;
                         if (node->kind == 1 && node->effectId == SEALED_GOLD_COFFER) {
-                            int turns = 2 - node->unk2High;
+                            int turns = 2 - node->remainingTurnPairs;
                             Ov002_QueueCommand((u16)((player ? DUEL_CMD_PLAYER_BIT : 0) |
                                                        DUEL_CMD_UPDATE_COUNTER),
                                     SEALED_GOLD_COFFER, 1, turns);

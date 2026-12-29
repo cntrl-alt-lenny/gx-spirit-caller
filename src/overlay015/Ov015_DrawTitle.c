@@ -53,7 +53,7 @@ int Ov015_DrawTitle(int title, int layer, const TileArea *area, int tile, int pa
         }
     }
     Text_InitArea(&gTextState, width, height);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     Text_SetColours(15, 1);
     Text_DrawWithOutline(&gTextState, text, tiles, (width * 8 - textWidth) >> 1,
         (height * 8 - size) >> 1, size);

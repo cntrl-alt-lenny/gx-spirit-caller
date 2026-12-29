@@ -56,15 +56,17 @@ typedef struct ScriptCamera {
 /* The four lights of the 3D engine. */
 typedef struct { short x, y, z; } ScriptLightDirection;
 
+typedef struct {
+    union {
+        ScriptLightDirection direction;
+        struct { short x, y, z; };
+    };
+    u16 colour;
+} ScriptLight;
+
 typedef struct ScriptLightSet {
     ScriptObjectState state;
-    struct {
-        union {
-            ScriptLightDirection direction;
-            struct { short x, y, z; };
-        };
-        u16 colour;
-    } lights[4];                    /* 0x68 */
+    ScriptLight lights[4];                    /* 0x68 */
 } ScriptLightSet;                   /* 0x88 bytes */
 
 /* A model made of triangles or quads of its own, as it stands in the script data. */
@@ -155,10 +157,10 @@ typedef struct ScriptModel {
         struct {
             u16 active : 1, visible : 1, isMesh : 1, billboard : 1;
             u16 unscaled : 1;       /* (guess) else positions and scale are drawn times 16 */
-            u16 unkFlag5 : 1, unkFlag6 : 1;
+            u16 whiteDiffuse : 1, useAmbientInLists : 1;
             u16 depthUpdate : 1;    /* (guess) translucent polygons write depth */
             u16 hideWhileBusy : 1;
-            u16 unkFlag9 : 1;
+            u16 useNodeMask : 1;
             u16 loading : 1, : 1;
             u16 lightMask : 4;
         };
@@ -190,13 +192,20 @@ typedef struct {
 
 extern const ScriptRangeTable gScriptModelRangeCounts;
 
+typedef struct {
+    ScriptIdRange ids[3];           /* unknown, MODEL_ID_CYCLE, MODEL_ID_OFFSET */
+    u16 drawCounter;                /* walks the range of MODEL_ID_CYCLE */
+    u8 pad0e[2];
+} ScriptModelRanges;
+
+extern ScriptModelRanges gScriptModelRanges;
+
 /* The model pool with the data that follows it under other labels: the texture at gScriptModelTexture, the
  * ranges and the counter at gScriptModelRanges. Some functions reach all of it from the pool. */
 typedef struct {
     ScriptModelPool pool;
     ModelTexture texture;           /* 0x08: a command describes it, for an override */
-    ScriptIdRange ids[3];           /* 0x28: first: unk, then MODEL_ID_CYCLE and _OFFSET */
-    u16 drawCounter;                /* 0x34: walks the range of MODEL_ID_CYCLE */
+    ScriptModelRanges ranges;       /* 0x28, with drawCounter at 0x34 */
 } ScriptModelState;                 /* 0x38 bytes */
 
 /* A background in the script data. */
@@ -255,13 +264,8 @@ typedef struct {
     CellBank *cells;
     CellAnimation *cellAnimations[SCRIPT_SPRITE_CELLS];     /* 0x08 */
     void *loaded[2];                /* 0x68: the files */
-    union {
-        char unk70[0x60];
-        struct {
-            u16 paused[SCRIPT_SPRITE_CELLS];
-            u16 playbackFlags[SCRIPT_SPRITE_CELLS];  /* bit 0 restarts the animation */
-        };
-    };
+    u16 paused[SCRIPT_SPRITE_CELLS];
+    u16 playbackFlags[SCRIPT_SPRITE_CELLS];  /* bit 0 restarts the animation */
     u32 mask;                       /* 0xd0: bit n: animation n is drawn */
 } ScriptCellSet;                    /* 0xd4 bytes */
 
@@ -325,7 +329,7 @@ enum { CANCEL_ALL, CANCEL_TEXTURE, CANCEL_PALETTE, CANCEL_CALLBACK };
 extern Script *Script_GetCurrent(void);
 /* A null slot selects the current script. */
 extern int Script_ReplaceObjects(Script *script, u32 *commands);
-extern void *Script_GetSharedHandle(int index);
+extern void *Script_GetPath(int index);
 extern int ScriptObject_RunCommand(ScriptObjectState *object);
 extern int Script_RunMotionCommand(ScriptObjectState *object, ScriptMotion *motion,
     ScriptVec *value);

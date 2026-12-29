@@ -1,12 +1,10 @@
 /* The SHA-1 half of a Finished message. The label names its sender: us when `fromPeer` is 0, the
  * peer when it is 1. Uses up the handshake digest. */
+#include "game/ssl_data.h"
 #include <nitro/cps_hash.h>
 #include <nitro/mi.h>
 
 #include "game/cps.h"
-
-extern char gSslServerFinishedLabel[]; /* "SRVR" */
-extern char gSslClientSenderTag[]; /* "CLNT" */
 
 void finished_sha1(CpsSsl *ssl, u8 *digest, int fromPeer) {
     u8 pad[0x28];

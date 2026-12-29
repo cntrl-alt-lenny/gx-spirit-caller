@@ -1,11 +1,11 @@
 /* Ends an MD5 sum: pads it, appends the bit count and writes the 16 bytes to `digest`, which
  * holds the count in between. */
+#include "../game/digest_padding.h"
 #include <nitro/cps_hash.h>
 
 #include "../game/cps.h"
 
 extern void Cps_CopyMd5ResultBytes(void *dst, const void *src, int size);
-extern unsigned int gMd5Padding[16]; /* the padding: the byte 0x80, then zeros */
 
 void CPSi_md5_result(void *context, void *digest) {
     CpsMd5 *md5 = context;

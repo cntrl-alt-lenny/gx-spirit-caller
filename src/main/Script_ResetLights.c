@@ -1,32 +1,23 @@
 #include "game/script_views.h"
 #include "game/script_lights.h"
 
-typedef struct {
-    short a, b, c;
-} Tri;
-
-#include "game/script_objects.h"
-
 extern void VEC_Fx16Normalize(short *a, short *out);
 
 int Script_ResetLights(ScriptLightSet *o) {
-    LightDirections big = gDefaultLightDirections;
-    LightColours small = gScriptLightColours;
+    LightDirections directions = gDefaultLightDirections;
+    LightColours colours = gScriptLightColours;
     int i;
-    short *dst;
-    short *src;
-    short *arg;
+    ScriptLight *dst;
+    ScriptLightDirection *src;
 
-    src = big.v;
-    arg = src;
-    dst = &o->lights[0].x;
+    src = directions.vectors;
+    dst = o->lights;
     for (i = 0; i < 4; i++) {
-        VEC_Fx16Normalize(arg, src);
-        *(Tri *)dst = *(Tri *)src;
-        dst[3] = small.v[i];
-        src += 3;
-        dst += 4;
-        arg += 3;
+        VEC_Fx16Normalize(&directions.vectors[i].x, &src->x);
+        dst->direction = *src;
+        dst->colour = colours.rgb555[i];
+        src++;
+        dst++;
     }
     return 1;
 }

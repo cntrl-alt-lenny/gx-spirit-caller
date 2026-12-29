@@ -1,11 +1,10 @@
+#include "game/wcm_state.h"
 #include "game/wireless_scan.h"
 #include <nitro/mi.h>
 #include "game/library_objects.h"
 
 /* The bytes from an address to the next multiple of four. */
 #define BYTES_TO_ALIGN(address) ((4 - ((address) & 3)) & 3)
-
-extern WcmWork *gWcmWork;
 
 /* Keeps the callback and the settings, and clears the buffer for the access point list. A buffer
  * too small for the list's head is not used. */

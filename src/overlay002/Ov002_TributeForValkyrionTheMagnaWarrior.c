@@ -1,3 +1,5 @@
+#include "game/ov002_duel_labels.h"
+#include "game/ov002_values.h"
 #include "game/ov002_summon.h"
 #include "game/ov002_prompt.h"
 #include "game/card_data.h"
@@ -10,9 +12,6 @@
 #include "game/ov002_summon_materials.h"
 
 enum { SCREEN_PICK_TRIBUTE = 0x28 };
-extern const int gOv002_ValkyrionTributeCards[];
-/* Interior label at SUMMON.refs. */
-extern u16 gOv002_Selection_TributeCopies[];
 
 /* Hand tributes use the copy's current index. Field tributes are queued together. */
 int Ov002_TributeForValkyrionTheMagnaWarrior(void) {

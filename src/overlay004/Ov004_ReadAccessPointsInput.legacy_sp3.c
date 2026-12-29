@@ -1,7 +1,6 @@
+#include "game/ov004_setup_geometry.h"
+#include "game/ov004_setup_state.h"
 #include "ov004_wifi.h"
-
-extern const UiRect gOv004_AccessPointButtons[5];
-extern u8 gOv004_AccessPointCursor;
 
 void Ov004_ReadAccessPointsInput(void) {
     int i;

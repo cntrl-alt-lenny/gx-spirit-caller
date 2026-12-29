@@ -1,11 +1,9 @@
+#include "game/heap_region.h"
 #include "../game/heap_ops.h"
 #include <nitro/mi.h>
 
 #include "../game/library_objects.h"
 
-typedef struct HeapRegion {
-    unsigned int start, end;
-} HeapRegion;
 extern void GetRegionOfMBlock(HeapRegion *out, FndMBlock *block);
 
 void *Heap_AllocateFromBlock(FndExpHeapBody *h, FndMBlock *n, unsigned int addr, unsigned int size, unsigned short flag) {

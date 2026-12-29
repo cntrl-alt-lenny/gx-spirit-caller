@@ -1,9 +1,10 @@
-/* Ov002_RecheckBattlePositions starts with -1 for every rule serial. */
+#include "game/ov002_values.h"
 
-const int gOv002_NoPositionRuleSerials[5][2] = {
+/* Ov002_RecheckBattlePositions starts with -1 for every rule serial. */
+const Ov002RuleSerials gOv002_NoPositionRuleSerials = { {
     { -1, -1 },
     { -1, -1 },
     { -1, -1 },
     { -1, -1 },
     { -1, -1 },
-};
+} };

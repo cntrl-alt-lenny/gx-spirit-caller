@@ -1,3 +1,5 @@
+#include "game/profile_text.h"
+#include "game/buddy_text.h"
 #include <runtime/stdio.h>
 #include <runtime/string.h>
 #include <runtime/string_compare.h>
@@ -6,18 +8,6 @@
 
 #define FINAL_LENGTH 7          /* of \final\ */
 #define LINE_GROWTH 0x800
-
-extern char gGpiServerBufferName[];
-extern char gGpiServerReadError[];
-extern char gGpiServerFinalDelimiter[];    /* \final\ */
-extern char gGpiCommandDebugFormat[];
-extern char gGpiServerMessagesOutOfMemoryText[];
-extern char gGpiServerMessageIdKey[];    /* \id\ */
-extern char gGpiNoMatchingOperationLog[];
-extern char gGpiBuddyMessagePrefix[];    /* \bm\ */
-extern char gGpiKaTag[];    /* \ka\ */
-extern char gGpiUnsolicitedMessageLog[];
-extern char gGpiServerClosedErrorText[];
 
 /* Sends what is waiting, receives, and handles every complete message. One with an id answers an
  * operation; the others are errors, buddy messages or \ka\, which needs no action. Repeats while

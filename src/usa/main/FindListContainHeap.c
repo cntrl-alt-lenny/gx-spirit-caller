@@ -7,8 +7,7 @@ FndList *FindListContainHeap(void *key) {
 
     heap = FindContainHeap(root, key);
     if (heap != 0) {
-        /* The child list lies inside FndHeapHead.unk04 at heap offset 0xc. */
-        root = (FndList *)((char *)heap + 0xc);
+        root = &heap->children;
     }
     return root;
 }

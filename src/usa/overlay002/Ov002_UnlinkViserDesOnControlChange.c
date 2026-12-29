@@ -20,6 +20,6 @@ void Ov002_UnlinkViserDesOnControlChange(int from, int to) {
     equipped = Ov002_GetEquippedSlot(player, slot);
     if (equipped == 0xffff)
         return;
-    Ov002_QueueRemoveSlotEffectByPair(equipped & 0xff, ((u16)equipped >> 8) & 0xff,
+    Ov002_QueueRemoveSlotLinkBySource(equipped & 0xff, ((u16)equipped >> 8) & 0xff,
             (u16)((u8)player | ((u8)slot << 8)), 1);
 }

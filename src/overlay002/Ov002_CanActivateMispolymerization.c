@@ -1,7 +1,7 @@
+#include "game/ov002_card_copies.h"
 #include "game/ov002_chain.h"
 #include "game/ov002_summon.h"
 
-extern Ov002CardRecord gOv002_DuelCardRecords[];
 extern int Card_IsFusion(int id);
 
 /* Reply to the Special Summon of a Fusion Monster. */

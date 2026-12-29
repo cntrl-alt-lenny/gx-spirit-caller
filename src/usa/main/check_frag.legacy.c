@@ -6,8 +6,6 @@
 
 #include "../game/cps.h"
 
-extern CpsReassembly gIpFragments[CPS_REASSEMBLY_COUNT];
-
 u8 *check_frag(u8 *packet, int *complete) {
     u16 id;
     u32 offset, header;

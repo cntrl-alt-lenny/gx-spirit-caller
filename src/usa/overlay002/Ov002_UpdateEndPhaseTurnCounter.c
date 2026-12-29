@@ -12,7 +12,7 @@ int Ov002_UpdateEndPhaseTurnCounter(int player, int effectId, int duration) {
             index = entry->next;
             if (entry->kind == 1 && entry->effectId == effectId) {
                 Ov002_QueueCommand((player ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_UPDATE_COUNTER,
-                        effectId, 1, duration - entry->unk2High);
+                        effectId, 1, duration - entry->remainingTurnPairs);
             }
         }
     }

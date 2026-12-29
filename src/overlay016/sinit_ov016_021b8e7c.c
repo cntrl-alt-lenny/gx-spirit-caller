@@ -1,3 +1,4 @@
+#include "game/ov016_destructors.h"
 #include "game/ov016_core.h"
 #include "game/destructor.h"
 /* Constructs gOv016_Menu when the overlay is loaded and registers its destructor.
@@ -7,8 +8,6 @@
 
 extern void Ov016_ConstructMenu(void *obj);
 extern void Ov016_DestructMenu(void *obj);
-
-extern DestructorNode gOv016_MenuDestructor;
 
 #pragma define_section INIT ".init" abs32 RX
 #pragma section INIT begin

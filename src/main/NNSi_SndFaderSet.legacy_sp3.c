@@ -1,14 +1,10 @@
-struct Func0208b0a4Self {
-    int f0;
-    int f4;
-    int f8;
-    int f12;
-};
-extern int NNSi_SndFaderGet(struct Func0208b0a4Self *self);
+#include "game/library_objects.h"
 
-void NNSi_SndFaderSet(struct Func0208b0a4Self *self, int target, int frames) {
-    self->f0 = NNSi_SndFaderGet(self);
-    self->f4 = target;
-    self->f12 = frames;
-    self->f8 = 0;
+extern int NNSi_SndFaderGet(SndFader *self);
+
+void NNSi_SndFaderSet(SndFader *self, int target, int frames) {
+    self->start = NNSi_SndFaderGet(self);
+    self->target = target;
+    self->frameCount = frames;
+    self->frame = 0;
 }

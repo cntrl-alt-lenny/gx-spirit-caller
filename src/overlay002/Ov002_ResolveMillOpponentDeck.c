@@ -14,7 +14,7 @@ int Ov002_ResolveMillOpponentDeck(Ov002Effect *effect, Ov002Effect *unusedPrevio
         r = 2;
         break;
     case 0x19d0:
-        r = Ov002_CountInGrave(effect->player, effect->id);
+        r = Ov002_CountInGraveByExactId(effect->player, effect->id);
         break;
     }
     Ov002_SendDeckTopToGrave(1 - effect->player, r, 1);

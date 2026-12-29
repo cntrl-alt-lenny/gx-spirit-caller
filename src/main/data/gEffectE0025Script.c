@@ -1,20 +1,9 @@
+#include "game/effect_scripts.h"
+#include "game/script_assets.h"
 #include "game/sprite_scripts.h"
 #include "game/script_commands.h"
 
 #include "game/script_fragments.h"
-extern int gEffectE0025BaseStopCommands;
-extern u32 gEffectE0025ModelCommands5[];
-extern u32 gEffectE0025ModelCommands6[];
-extern u32 gEffectE0025ModelCommands7[];
-extern u32 gEffectE0025ModelCommands8[];
-extern u32 gEffectE0025ModelCommands9[];
-extern u32 gEffectE0025ModelCommands10[];
-extern u32 gEffectE0025ModelCommands11[];
-extern u32 gEffectE0025ModelCommands12[];
-extern u32 gEffectE0025ModelCommands13[];
-extern u32 gEffectE0025ModelCommands14[];
-extern u32 gEffectE0025GroupLayoutCommands[];
-extern ScriptModelData gEffectModelData[];
 
 SpriteScript_020d13a0 gEffectE0025Script = {
     SCRIPT_BEGIN,

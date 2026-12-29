@@ -1,7 +1,6 @@
+#include "../../game/script_assets.h"
+#include "../../game/duel_scripts.h"
 #include "../../game/script_commands.h"
-
-extern ScriptMeshData gDuelEffectSubMeshes[];
-extern u32 gDuelEffectSubMeshUpdateCommands[];
 
 #define DUEL_QUAD(start, n) { \
         SC_SET(32, 0), \

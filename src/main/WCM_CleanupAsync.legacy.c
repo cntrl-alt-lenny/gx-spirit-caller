@@ -1,11 +1,10 @@
+#include "game/wcm_state.h"
 #include "game/wireless_scan.h"
 #include "game/wm_operations.h"
 #include <nitro/os_irq.h>
 #include <nitro/wcm.h>
 #include "game/library_objects.h"
 #include "game/wireless_library.h"
-
-extern WcmWork *gWcmWork;
 
 /* Undoes WCM_StartupAsync: from the idle phase back to the one after WCM_Init. Returns a
  * WCM_RESULT_. */

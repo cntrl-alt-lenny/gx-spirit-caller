@@ -45,7 +45,7 @@ typedef struct {
     int state;                      /* 0x198 */
     unsigned char unk19c;           /* 0x19c */
     unsigned char unk19d;           /* 0x19d */
-    unsigned char unk19e;           /* 0x19e */
+    unsigned char relaxFriendChecks;           /* 0x19e */
     unsigned char unk19f;           /* 0x19f */
     unsigned char unk1a0;           /* 0x1a0 */
     unsigned char unk1a1;           /* 0x1a1 */
@@ -53,7 +53,7 @@ typedef struct {
     unsigned char unk1a3;           /* 0x1a3 */
     unsigned char unk1a4;           /* 0x1a4 */
     unsigned char unk1a5;           /* 0x1a5 */
-    unsigned char unk1a6;           /* 0x1a6 */
+    unsigned char closeRequested;           /* 0x1a6 */
     unsigned char unk1a7;           /* 0x1a7 */
     unsigned short unk1a8;          /* 0x1a8 */
     unsigned short unk1aa;          /* 0x1aa */

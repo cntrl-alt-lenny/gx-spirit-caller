@@ -2,8 +2,6 @@
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 
-extern MbWorker *gMbTaskWorker;
-
 /* Use the space following the worker as its stack, rounded down to whole words. */
 void Mb_StartTaskWorker(MbWorker *memory, int size) {
     int irq;

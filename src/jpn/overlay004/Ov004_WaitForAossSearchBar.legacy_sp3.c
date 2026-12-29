@@ -1,6 +1,5 @@
+#include "../game/ov004_setup_state.h"
 #include "ov004_wifi.h"
-
-extern UiTask *gOv004_AossSearchTask;
 
 void Ov004_WaitForAossSearchBar(void) {
     if (Ov004_GetBarResult() == -2) {

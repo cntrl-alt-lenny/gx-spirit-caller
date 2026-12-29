@@ -8,14 +8,14 @@
 typedef struct {
     ScriptSprite *entries;
     int count;
-} Pool;
+} ScriptSpritePool;
 
-Pool gScriptSpritePool = { 0 };
+ScriptSpritePool gScriptSpritePool = { 0 };
 
 int Script_InitSpritePool(int count) {
-    Pool *pool = &gScriptSpritePool;
+    ScriptSpritePool *pool = &gScriptSpritePool;
 
-    Fill32(0, pool, sizeof(Pool));
+    Fill32(0, pool, sizeof(ScriptSpritePool));
     pool->count = count;
     if (pool->entries == 0) {
         int size = pool->count * sizeof(ScriptSprite);
@@ -40,7 +40,7 @@ int Script_InitSpritePool(int count) {
 }
 
 int Script_FreeSpritePool(void) {
-    Pool *pool = &gScriptSpritePool;
+    ScriptSpritePool *pool = &gScriptSpritePool;
     int i;
 
     for (i = 0; i < pool->count; i++) {
@@ -74,7 +74,7 @@ int Script_SendSpriteLists(void) {
 }
 
 ScriptSprite *Script_CreateSprite(const void *value) {
-    Pool *pool = &gScriptSpritePool;
+    ScriptSpritePool *pool = &gScriptSpritePool;
     ScriptSprite *slot;
     int i;
 

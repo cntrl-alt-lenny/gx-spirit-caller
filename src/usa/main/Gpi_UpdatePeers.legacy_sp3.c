@@ -3,7 +3,7 @@
 #include "../game/server_browser.h"
 #include "../game/buddy_service.h"
 
-/* Gpi_EnlargeSocketBuffers  tries larger and larger socket buffers */
+/* Gpi_RequestLargerSocketBuffers  tries larger and larger socket buffers */
 
 struct Socket;
 extern int Gs_SetSocketBlocking(struct Socket *socket, int isBlocking);
@@ -26,7 +26,7 @@ int Gpi_UpdatePeers(GpConnection **connection) {
                 peer->state = GPI_PEER_WAITING;
                 peer->socket = socket;
                 Gs_SetSocketBlocking((struct Socket *)socket, 0);
-                Gpi_EnlargeSocketBuffers(peer->socket);
+                Gpi_RequestLargerSocketBuffers(peer->socket);
             } else {
                 Gs_CloseSocket(socket);
             }

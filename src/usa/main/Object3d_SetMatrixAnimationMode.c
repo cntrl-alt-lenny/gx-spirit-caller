@@ -1,22 +1,6 @@
+#include "../game/object_tracks.h"
 #include "../game/object_animation.h"
 #include "../game/object3d.h"
-
-/* One of Object3d.matrixStates. */
-typedef struct {
-    unsigned int on : 1;
-    unsigned int b1 : 1;
-    unsigned int b2 : 1;
-    unsigned int b3 : 1;
-    unsigned int b4 : 1;
-    unsigned int flag : 1;
-    unsigned int val : 16;
-    unsigned int b22 : 1;
-    unsigned int rest : 9;
-    struct {
-        short value;
-        short zero;
-    } values[5];
-} Entry;
 
 int Object3d_SetMatrixAnimationMode(Object3d *object, unsigned int mode, unsigned int val,
     int flag) {
@@ -25,11 +9,11 @@ int Object3d_SetMatrixAnimationMode(Object3d *object, unsigned int mode, unsigne
         unsigned int count = object->matrixTracks->count;
 
         for (i = 0; i < count; i++) {
-            Entry *e = &((Entry *)object->matrixStates)[i];
+            MatrixState *e = &((MatrixState *)object->matrixStates)[i];
 
-            e->on = 1;
+            e->flags.on = -1;
             if (flag >= 0) {
-                e->flag = flag;
+                e->flags.loop = flag;
             }
             switch (mode) {
             case 0:
@@ -38,37 +22,37 @@ int Object3d_SetMatrixAnimationMode(Object3d *object, unsigned int mode, unsigne
                     int j;
 
                     for (j = 0; j < 5; j++) {
-                        e->values[j].value = val;
-                        e->values[j].zero = 0;
+                        e->values[j].tick = val;
+                        e->values[j].index = 0;
                     }
-                    e->val = val;
+                    e->flags.frame = val;
                 }
             case 5:
-                e->b1 = 0;
-                e->b2 = 0;
-                e->b3 = 0;
-                e->b4 = 0;
+                e->flags.forward = 0;
+                e->flags.backward = 0;
+                e->flags.stepForward = 0;
+                e->flags.stepBackward = 0;
                 break;
             case 7:
-                e->b22 = 0;
+                e->flags.done = 0;
                 break;
             case 1:
-                e->b1 = 1;
-                e->b2 = 0;
-                e->b4 = 0;
+                e->flags.forward = -1;
+                e->flags.backward = 0;
+                e->flags.stepBackward = 0;
                 break;
             case 2:
-                e->b2 = 1;
-                e->b1 = 0;
-                e->b3 = 0;
+                e->flags.backward = -1;
+                e->flags.forward = 0;
+                e->flags.stepForward = 0;
                 break;
             case 3:
-                e->b3 = 1;
-                e->b2 = 0;
+                e->flags.stepForward = -1;
+                e->flags.backward = 0;
                 break;
             case 4:
-                e->b4 = 1;
-                e->b1 = 0;
+                e->flags.stepBackward = -1;
+                e->flags.forward = 0;
                 break;
             }
         }

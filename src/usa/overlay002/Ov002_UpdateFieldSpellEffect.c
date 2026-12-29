@@ -1,17 +1,11 @@
+#include "../game/card_tables.h"
+#include "../game/ov002_strings.h"
 #include "../game/ov002_animation.h"
 #include <runtime/stdio.h>
 #include "../game/scene2d.h"
 #include "../game/script_player.h"
 #include "../game/sound_state.h"
 
-/* An entry of gFieldSpellKinds. */
-typedef struct {
-    u16 cardId;
-    short fieldKind;
-} FieldSpell;
-
-extern char gOv002_CardPictureNameFormat[];
-extern char gOv002_SharedCardEffectPath[];
 struct SoundEntry;
 
 /* One frame of the change to the field of cardId, or back to the default one for 0. The sound of
@@ -48,7 +42,7 @@ int Ov002_UpdateFieldSpellEffect(Ov002Animation *self) {
         if (entry == 0) {
             entry = Ov002_FindFieldSpellEntry(0);
         }
-        value = ((FieldSpell *)entry)->fieldKind;
+        value = (short)((FieldSpellKind *)entry)->fieldKind;
         self->fieldKind = value;
         Script_SetSharedValue(8, value);
         value = Ov002_GetFieldSpellSound(self->fieldSoundCard);

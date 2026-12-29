@@ -45,6 +45,14 @@ enum {
     CARD_MODE_DIRECT            /* the addresses go to the other processor as they are */
 };
 
+typedef struct {
+    u32 capacity, sectorSize, unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c, unk40, unk44;
+    unsigned char unk48;
+    char pad49[3];
+    u32 flags;
+    char pad50[0x10];
+} BackupSpec;
+
 /* Read by the other processor. */
 typedef struct {
     int result;                 /* 0x00: 0 is success */
@@ -53,9 +61,15 @@ typedef struct {
     unsigned int source;        /* 0x0c */
     unsigned int dest;          /* 0x10 */
     unsigned int size;          /* 0x14 */
-    int unk18;                  /* 0x18: how to use the backup memory, up to the end */
-    int sectorSize;             /* 0x1c: CARD_GetBackupSectorSize */
-    int unk20[16];
+    /* Keep the fields on one base. A separate pointer changes the stores. */
+    union {
+        BackupSpec spec;        /* 0x18, filled by Cartridge_SetBackupParameters */
+        struct {
+            unsigned int capacity;
+            int sectorSize;     /* 0x1c, read by CARD_GetBackupSectorSize */
+            int unk20[16];
+        };
+    };
 } CardRequest;                  /* 0x60 bytes: gCardRequest ends where gCartridgeState starts */
 
 typedef struct CardService {

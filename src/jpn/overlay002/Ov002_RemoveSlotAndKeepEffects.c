@@ -21,7 +21,7 @@ int Ov002_RemoveSlotAndKeepEffects(Ov002Effect *effect, int player, int slot, in
                 case 0x1a21: case 0x1ad7: case 0x1ad8:
                     {
                         Ov002Slot *entry = &DUEL.players[player & 1].slots[slot];
-                        Ov002_AddPlayerEffect(player, node->effectId,
+                        Ov002_QueueAddPlayerEffect(player, node->effectId,
                                 (u16)((kind & 15) | ((unsigned char)(node->parameter & 15) << 4)),
                                 (u16)(entry->card.index * 2 + entry->card.player));
                     }

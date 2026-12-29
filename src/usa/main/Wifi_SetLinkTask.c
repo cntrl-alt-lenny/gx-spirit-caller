@@ -1,5 +1,8 @@
+#include "../game/wifi_session.h"
+
+extern LinkTask *gWifiLinkTask;
+
 struct LinkTask;
-extern struct LinkTask *gWifiLinkTask;
 
 void Wifi_SetLinkTask(struct LinkTask *task) {
     gWifiLinkTask = task;

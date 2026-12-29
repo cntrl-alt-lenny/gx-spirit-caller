@@ -1,10 +1,8 @@
+#include "game/gs_request_data.h"
 #include "game/gs_data.h"
 #include <runtime/stdio.h>
 
 #include "game/datagrams.h"
-
-extern char gGsDataLidKey[];        /* "lid" */
-extern char gGsDataGetPidrKey[];        /* "getpidr" */
 
 /* The reply to a request for a profile id: the id, or a number below 1 if there is none. */
 void GsData_HandleProfileIdReply(void *reply, int unused1) {
