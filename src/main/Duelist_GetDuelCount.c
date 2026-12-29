@@ -1,3 +1,4 @@
+#include "game/duelist.h"
 #include "game/system_calls.h"
 
 int Duelist_GetDuelCount(int duelist) {

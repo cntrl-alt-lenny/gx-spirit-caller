@@ -2,31 +2,21 @@
 #include <nitro/os_cache.h>
 #include <nitro/os_irq.h>
 
-typedef struct {
-    char _pad[0x86];
-    unsigned short h_86;
-} state_inner_t;
-
-typedef struct {
-    int f_0;
-    state_inner_t *p;
-} state_t;
-
-extern state_t *gWmSystemWork;
+#include "../game/wireless_library.h"
 
 int WMi_GetMPReadyAIDs(void) {
-    state_inner_t *p;
-    unsigned short value;
+    WmStatus *status;
+    unsigned short aids;
     int saved;
     saved = OS_DisableIrq();
     if (gWmSystemWork) {
-        p = gWmSystemWork->p;
-        DC_InvalidateRange(&p->h_86, 2);
-        value = p->h_86;
+        status = gWmSystemWork->status;
+        DC_InvalidateRange(&status->mpReadyAids, 2);
+        aids = status->mpReadyAids;
     } else {
-        value = 0;
+        aids = 0;
     }
     OS_RestoreIrq(saved);
-    return value;
+    return aids;
 }
 

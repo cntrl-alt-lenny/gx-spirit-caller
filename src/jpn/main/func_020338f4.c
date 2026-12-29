@@ -1,10 +1,8 @@
+#include "../game/dwc_connections.h"
+#include "../game/dwc_data.h"
 #include "../game/wifi_session.h"
 
-extern int Dwc_GetLocalPlayerId(void);
-extern int DwcData_CanSendMessageType1(int playerId);         /* can a message to the player be sent? */
-extern int Dwc_IsPlayerConnected(int playerId);
-/* Sends to the other players of the mask; returns the mask without those that failed. */
-extern unsigned int DwcData_ProcessRemotePlayerMask(unsigned int mask, void *data, int size);
+/* DwcData_CanSendMessageType1  can a message to the player be sent? */
 
 /* Sends the data to the other players of the mask once all of them can take it. Returns the mask
  * without those it did not go to, or 0 while a connected one is still busy. This player's own bit

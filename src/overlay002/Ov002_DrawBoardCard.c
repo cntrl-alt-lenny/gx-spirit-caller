@@ -11,7 +11,6 @@ extern Ov002SmallCardCache gOv002_SmallCardCache;
 extern void MTX_Rot22_(int *matrix, int a, int b);
 extern void MTX_ScaleApply22(int *in, int *out, int m01, int m23);
 extern int Ov002_AcquireSmallCardTiles(Ov002SmallCardCache *cache, int cardId);
-extern int Ov002_GetCardAnimationDelay(Ov002BoardCard *card);
 
 static inline void set_sprite(Sprite *sprite, int x, int y, unsigned flags, int affine, int tile,
         int priority) {

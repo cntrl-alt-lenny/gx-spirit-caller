@@ -1,3 +1,4 @@
+#include "../game/model_resources.h"
 #include "../game/library_objects.h"
 
 /* The signatures of the other resource files; BTX0 is in the header. */
@@ -8,16 +9,7 @@
 #define G3D_SIGNATURE_BVA0 0x30415642
 #define G3D_SIGNATURE_BTP0 0x30505442
 
-extern void *NNS_G3dGetTex(G3dResFile *file);
-extern void *NNS_G3dGetMdlSet(G3dResFile *file);
-extern int NNS_G3dTexGetRequiredSize(const unsigned short *tex);
-extern int NNS_G3dTex4x4GetRequiredSize(const unsigned short *tex);
 struct ModelSet;
-extern int NNS_G3dPlttGetRequiredSize(G3dTex *tex);
-extern void NNS_G3dTexSetTexKey(G3dTex *tex, int texKey, int tex4x4Key);
-extern void NNS_G3dPlttSetPlttKey(void *tex, int key);
-extern void NNS_G3dTexLoad(G3dTex *tex, int beginAndEnd);
-extern void NNS_G3dPlttLoad(G3dTex *tex, int beginAndEnd);
 extern int NNS_G3dBindMdlSet(struct ModelSet *modelSet, G3dTex *tex);
 extern unsigned int (*gNNS_GfdTexVramAllocFunc)(unsigned int size, unsigned int mode, int unused);
 extern int (*gGfdFreeTexVramFunc)(unsigned int key);

@@ -1,7 +1,6 @@
 #include "../game/ov002_effect_steps.h"
-
-extern void Ov002_SendSlotsWithoutSourceId(Ov002Effect *effect, int mask);
-extern void Ov002_SendHandCardAsCost(int player, int handIndex);
+#include "../game/ov002_costs.h"
+#include "../game/ov002_leave_field.h"
 
 /* Cost: sends the player's other cards on the field, then the hand one card per call, to the
  * Grave. Nothing is paid when the event is EVENT_USE_SPELL_TRAP_TABLE. */

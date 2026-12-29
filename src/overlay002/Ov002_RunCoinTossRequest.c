@@ -1,18 +1,12 @@
 #include "game/ov002_turn.h"
+#include "game/ov002_display_commands.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_prompt.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_records.h"
+#include "game/ov002_slot_effects.h"
 
 enum { SECOND_COIN_TOSS = 0x150f };
-
-extern int Ov002_AskYesNo(int text);
-extern unsigned int Ov002_Random(unsigned int upperBound);
-extern int Ov002_GetDuelRecord(int id);
-extern void Ov002_SetDuelRecord(int id, int value);
-extern void Ov002_UpdateDuelRecordMax(int id, int value);
-extern void Ov002_AddToDuelRecord(int id, int amount);
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern void Ov002_QueueShowActiveCardEffects(int player, int cardId);
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 
 /* The first reply packs one bit per toss. The second counts predictions that matched. */
 int Ov002_RunCoinTossRequest(void) {

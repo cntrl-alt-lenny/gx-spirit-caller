@@ -1,9 +1,6 @@
 #include "../game/ov002_list.h"
-
-extern void Ov002_ShowPrompt(int player, int text);
-extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
-extern Ov002CardWord *Ov002_GetChosenListCard(void);
-extern void Ov002_RunAreaAction(int player, int area, int cardId, int copy);
+#include "../game/ov002_list_actions.h"
+#include "../game/ov002_prompt.h"
 
 void Ov002_ChooseAreaAction(int unused, int player, int area) {
     Ov002CardWord *idEntry, *playerEntry, *indexEntry;

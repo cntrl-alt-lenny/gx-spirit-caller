@@ -1,11 +1,6 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_FitsUnusedOpponentMonsterZone(Ov002Effect *effect, int player, int slot);
-extern int Ov002_CountSlotsWhere(Ov002Effect *effect, Ov002SlotTest test);
-extern void Ov002_StartKind10SlotSelection(int player, int selectionCard, Ov002SlotTest filter);
-extern int Ov002_IsTargetPicked(void);
-extern void Ov002_QueueShowTargetZone(int player, int area);
-extern void Ov002_AppendEffectChoice(Ov002Effect *effect, u16 value);
+#include "game/ov002_choose_targets.h"
+#include "game/ov002_display_commands.h"
 
 /* Picks up to three free monster zones of the opponent. choiceCount counts the zones picked so far: with
  * at least one, declining ends the choice. */

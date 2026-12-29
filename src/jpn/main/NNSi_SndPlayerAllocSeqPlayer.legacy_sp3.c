@@ -1,13 +1,9 @@
+#include "../game/sequence_player.h"
 #include <nnsys/fnd.h>
 
 #include "../game/library_objects.h"
 
 extern SndPlayerGroup gNNSi_SndPlayers[];
-
-extern void NNS_SndHandleReleaseSeq(SndHandle *pp);
-extern void ForceStopSeq(SndSeqPlayer *player);
-extern SndSeqPlayer *AllocSeqPlayer(int lvl);
-extern void InsertPlayerList(SndPlayerGroup *e, SndSeqPlayer *node);
 
 SndSeqPlayer *NNSi_SndPlayerAllocSeqPlayer(SndHandle *a, int idx, int id) {
     SndPlayerGroup *e = &gNNSi_SndPlayers[idx];

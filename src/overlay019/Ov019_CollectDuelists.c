@@ -13,26 +13,26 @@ void Ov019_CollectDuelists(DuelistList *list) {
         duelist = i;
         switch (i) {
         case DUELIST_SYRUS:
-            if (gSave.chapter >= 0x24) {
+            if ((u32)gSave.system.chapter >= 0x24) {
                 duelist = DUELIST_SYRUS_2;
             }
             break;
         case DUELIST_CHUMLEY:
-            if (gSave.chapter >= 0x29) {
+            if ((u32)gSave.system.chapter >= 0x29) {
                 duelist = DUELIST_CHUMLEY_2;
             }
             break;
         case DUELIST_CHAZZ:
-            if (gSave.chapter > 0x17) {
+            if ((u32)gSave.system.chapter > 0x17) {
                 duelist = DUELIST_CHAZZ_2;
-            } else if (gSave.chapter == 0x17 && gSave.part >= 4) {
+            } else if ((u32)gSave.system.chapter == 0x17 && gSave.system.part >= 4) {
                 duelist = DUELIST_CHAZZ_2;
             }
             break;
         case DUELIST_ZANE:
-            if (gSave.chapter > 0x2b) {
+            if ((u32)gSave.system.chapter > 0x2b) {
                 duelist = DUELIST_DARK_ZANE;
-            } else if (gSave.chapter == 0x2b && gSave.part >= 3) {
+            } else if ((u32)gSave.system.chapter == 0x2b && gSave.system.part >= 3) {
                 duelist = DUELIST_DARK_ZANE;
             }
             break;

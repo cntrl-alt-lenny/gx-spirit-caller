@@ -1,4 +1,6 @@
 /* `magnitude` with the sign of `sign`: the sign is the top bit of a double's second word. */
+#include "game/runtime_math.h"
+
 double Runtime_CopyDoubleSign(double magnitude, double sign)
 {
     ((unsigned int *)&magnitude)[1] =

@@ -100,7 +100,6 @@ typedef struct SavedSystem {
     u32 partStep;
     union { int unk928, holdPart; };
 } SavedSystem;                      /* 0x92c bytes, at gSave + 0xc */
-extern SavedSystem gSave_System;
 
 enum { SHIP_POINTS_DUE = 15 };
 

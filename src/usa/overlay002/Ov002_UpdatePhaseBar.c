@@ -1,19 +1,14 @@
 #include "../game/ov002_duel_tables.h"
 #include "../game/ov002_buttons.h"
 #include <nitro/gx_load.h>
+#include "../game/ov002_field_selection.h"
+#include "../game/ov002_turn.h"
+#include "../game/scene2d.h"
 
-extern void Touch_GetPoint(int *x, int *y);
 extern void Touch_GetStartPoint(int *x, int *y);
-extern unsigned int Touch_IsReleased(void);
-extern unsigned int Touch_IsHeld(void);
-extern void *File_Load(const char *path, int alignment, int group);
-extern void Memory_Free(void *block);
 struct GraphicsFile;
 extern char *GraphicsFile_GetSpriteTiles(struct GraphicsFile *file);
-extern int Ov002_GetPhaseChoiceMask(void);
 struct SoundEntry;
-extern struct SoundEntry *Ov002_ConfirmPhaseChoice(void *menu, int phase);
-extern int Ov002_HitTestPhaseBar(Ov002PhaseBar *unused, int x, int y, int phaseMask);
 
 static inline int IsInputDelayed(void) {
     return gOv002_DuelScene.inputDelay > 0;

@@ -11,6 +11,7 @@ typedef struct {
     u32 end;
     u32 commands0[25];
 } SpriteScript_020ce420;
+extern SpriteScript_020ce420 gEffectE0000Script;
 
 typedef struct {
     u32 begin;
@@ -21,6 +22,7 @@ typedef struct {
     u32 commands2[7];
     u32 commands3[11];
 } SpriteScript_020ce4f0;
+extern SpriteScript_020ce4f0 gEffectE0001Script;
 
 typedef struct {
     u32 begin;
@@ -41,6 +43,7 @@ typedef struct {
     u32 commands12[8];
     u32 commands13[5];
 } SpriteScript_020ce650;
+extern SpriteScript_020ce650 gEffectE0002Script;
 
 typedef struct {
     u32 begin;
@@ -52,6 +55,7 @@ typedef struct {
     u32 commands3[7];
     u32 commands4[10];
 } SpriteScript_020ced10;
+extern SpriteScript_020ced10 gEffectE0003Script;
 
 typedef struct {
     u32 begin;
@@ -60,6 +64,7 @@ typedef struct {
     u32 commands0[27];
     u32 commands1[11];
 } SpriteScript_020ceea0;
+extern SpriteScript_020ceea0 gEffectE0004Script;
 
 typedef struct {
     u32 begin;
@@ -69,6 +74,8 @@ typedef struct {
     u32 commands1[11];
     u32 commands2[2];
 } SpriteScript_020cef50;
+extern SpriteScript_020cef50 gEffectE0005Script;
+extern SpriteScript_020cef50 gEffectE1105Script;
 
 typedef struct {
     u32 begin;
@@ -79,6 +86,7 @@ typedef struct {
     u32 commands2[4];
     u32 commands3[29];
 } SpriteScript_020cf010;
+extern SpriteScript_020cf010 gEffectE0006Script;
 
 typedef struct {
     u32 begin;
@@ -86,6 +94,7 @@ typedef struct {
     u32 end;
     u32 commands0[37];
 } SpriteScript_020cf0f0;
+extern SpriteScript_020cf0f0 gEffectE0007Script;
 
 typedef struct {
     u32 begin;
@@ -93,6 +102,10 @@ typedef struct {
     u32 end;
     u32 commands0[16];
 } SpriteScript_020cf640;
+extern SpriteScript_020cf640 gEffectE0008Script;
+extern SpriteScript_020cf640 gEffectE0016Script;
+extern SpriteScript_020cf640 gEffectE1117Script;
+extern SpriteScript_020cf640 gEffectE1130Script;
 
 typedef struct {
     u32 begin;
@@ -105,6 +118,7 @@ typedef struct {
     u32 commands4[8];
     u32 commands5[10];
 } SpriteScript_020cf690;
+extern SpriteScript_020cf690 gEffectE0009Script;
 
 typedef struct {
     u32 begin;
@@ -113,6 +127,7 @@ typedef struct {
     u32 commands0[36];
     u32 commands1[10];
 } SpriteScript_020cf9c0;
+extern SpriteScript_020cf9c0 gEffectE0010Script;
 
 typedef struct {
     u32 begin;
@@ -120,6 +135,8 @@ typedef struct {
     u32 end;
     u32 commands0[15];
 } SpriteScript_020cfa90;
+extern SpriteScript_020cfa90 gEffectE0011Script;
+extern SpriteScript_020cfa90 gEffectE1111Script;
 
 typedef struct {
     u32 begin;
@@ -127,6 +144,9 @@ typedef struct {
     u32 end;
     u32 commands0[14];
 } SpriteScript_020cfb90;
+extern SpriteScript_020cfb90 gEffectE0012Script;
+extern SpriteScript_020cfb90 gEffectE0015Script;
+extern SpriteScript_020cfb90 gEffectE1108Script;
 
 typedef struct {
     u32 begin;
@@ -136,6 +156,7 @@ typedef struct {
     u32 commands1[16];
     u32 commands2[6];
 } SpriteScript_020cfd10;
+extern SpriteScript_020cfd10 gEffectE0013Script;
 
 typedef struct {
     u32 begin;
@@ -144,6 +165,7 @@ typedef struct {
     u32 commands0[8];
     u32 commands1[21];
 } SpriteScript_020d0480;
+extern SpriteScript_020d0480 gEffectE0014Script;
 
 typedef struct {
     u32 begin;
@@ -151,6 +173,8 @@ typedef struct {
     u32 end;
     u32 commands0[24];
 } SpriteScript_020d0e80;
+extern SpriteScript_020d0e80 gEffectE0017Script;
+extern SpriteScript_020d0e80 gEffectM5451Script;
 
 typedef struct {
     u32 begin;
@@ -159,6 +183,7 @@ typedef struct {
     u32 commands0[20];
 } SpriteScript_020d0f60;
 extern SpriteScript_020d0f60 gEffectE0019Script;
+extern SpriteScript_020d0f60 gEffectM4766Script;
 
 typedef struct {
     u32 begin;
@@ -207,6 +232,7 @@ typedef struct {
     u32 commands10[13];
     u32 commands11[5];
 } SpriteScript_020d13a0;
+extern SpriteScript_020d13a0 gEffectE1125Script;
 
 typedef struct {
     u32 begin;
@@ -338,6 +364,7 @@ typedef struct {
     u32 commands1[10];
     u32 commands2[7];
 } SpriteScript_020d2fa0;
+extern SpriteScript_020d2fa0 gEffectE1100Script;
 
 typedef struct {
     u32 begin;
@@ -348,6 +375,7 @@ typedef struct {
     u32 commands2[7];
     u32 commands3[10];
 } SpriteScript_020d30a0;
+extern SpriteScript_020d30a0 gEffectE1101Script;
 
 typedef struct {
     u32 begin;
@@ -368,6 +396,7 @@ typedef struct {
     u32 commands12[8];
     u32 commands13[5];
 } SpriteScript_020d3200;
+extern SpriteScript_020d3200 gEffectE1102Script;
 
 typedef struct {
     u32 begin;
@@ -377,6 +406,7 @@ typedef struct {
     u32 commands1[7];
     u32 commands2[11];
 } SpriteScript_020d36c0;
+extern SpriteScript_020d36c0 gEffectE1103Script;
 
 typedef struct {
     u32 begin;
@@ -385,6 +415,7 @@ typedef struct {
     u32 commands0[31];
     u32 commands1[11];
 } SpriteScript_020d37e0;
+extern SpriteScript_020d37e0 gEffectE1104Script;
 
 typedef struct {
     u32 begin;
@@ -402,6 +433,7 @@ typedef struct {
     u32 commands9[65];
     u32 commands10[38];
 } SpriteScript_020d39c0;
+extern SpriteScript_020d39c0 gEffectE1109Script;
 
 typedef struct {
     u32 begin;
@@ -410,6 +442,7 @@ typedef struct {
     u32 commands0[35];
     u32 commands1[11];
 } SpriteScript_020d4420;
+extern SpriteScript_020d4420 gEffectE1110Script;
 
 typedef struct {
     u32 begin;
@@ -417,6 +450,7 @@ typedef struct {
     u32 end;
     u32 commands0[14];
 } SpriteScript_020d45f0;
+extern SpriteScript_020d45f0 gEffectE1112Script;
 
 typedef struct {
     u32 begin;
@@ -426,6 +460,7 @@ typedef struct {
     u32 commands1[8];
     u32 commands2[9];
 } SpriteScript_020d4750;
+extern SpriteScript_020d4750 gEffectE1124Script;
 
 typedef struct {
     u32 begin;
@@ -434,6 +469,7 @@ typedef struct {
     u32 commands0[11];
     u32 commands1[14];
 } SpriteScript_020d5270;
+extern SpriteScript_020d5270 gEffectE1138Script;
 
 typedef struct {
     u32 begin;
@@ -446,6 +482,7 @@ typedef struct {
     u32 commands4[7];
     u32 commands5[10];
 } SpriteScript_020d5cf0;
+extern SpriteScript_020d5cf0 gEffectE1117_2Script;
 
 typedef struct {
     u32 begin;
@@ -453,6 +490,9 @@ typedef struct {
     u32 end;
     u32 commands0[26];
 } SpriteScript_020d5f00;
+extern SpriteScript_020d5f00 gEffectM4998Script;
+extern SpriteScript_020d5f00 gEffectM4999Script;
+extern SpriteScript_020d5f00 gEffectM5000Script;
 
 typedef struct {
     u32 begin;
@@ -461,6 +501,9 @@ typedef struct {
     u32 commands0[26];
     u32 commands1[23];
 } SpriteScript_020d6330;
+extern SpriteScript_020d6330 gEffectM4999SingleScript;
+extern SpriteScript_020d6330 gEffectM5000SingleScript;
+extern SpriteScript_020d6330 gEffectM4998SingleScript;
 
 typedef struct {
     u32 begin;
@@ -490,6 +533,7 @@ typedef struct {
     u32 commands21[8];
     u32 commands22[7];
 } SpriteScript_020e0980;
+extern SpriteScript_020e0980 gEffectMesh3Paths67And68Script;
 
 typedef struct {
     u32 begin;
@@ -504,6 +548,7 @@ typedef struct {
     u32 commands6[32];
     u32 commands7[28];
 } SpriteScript_020d6690;
+extern SpriteScript_020d6690 gEffectE0001CardScript;
 
 typedef struct {
     u32 begin;
@@ -513,6 +558,7 @@ typedef struct {
     u32 commands1[7];
     u32 commands2[9];
 } SpriteScript_020e0d40;
+extern SpriteScript_020e0d40 gEffectE0001CardMesh12And13Script;
 
 typedef struct {
     u32 begin;
@@ -529,5 +575,6 @@ typedef struct {
     u32 commands8[12];
     u32 commands9[8];
 } SpriteScript_020d6880;
+extern SpriteScript_020d6880 gEffectDuelResultScript;
 
 #endif

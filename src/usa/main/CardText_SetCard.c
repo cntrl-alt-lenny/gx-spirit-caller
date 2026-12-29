@@ -1,9 +1,6 @@
 #include "../game/card_text.h"
 #include <nitro/mi.h>
 
-extern void CardText_DrawName(void);
-extern void CardText_DrawData(void);
-
 /* ID 1 keeps the panel enabled but draws card zero. */
 void CardText_SetCard(int id) {
     if (gCardText.visible == 0) {

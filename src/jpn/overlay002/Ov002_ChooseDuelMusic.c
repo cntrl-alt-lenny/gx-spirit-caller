@@ -1,7 +1,8 @@
+#include "../game/ov002_duel_info.h"
 #include "../game/ov002_ai.h"
+#include "../game/ov002_screen.h"
 
 extern int gSharedState[];
-extern int gOv002_DuelInfo[];
 extern int gSharedState_DuelistIds[];
 extern int gOv002_DuelScene[];
 
@@ -17,7 +18,7 @@ int Ov002_ChooseDuelMusic(void) {
     if (duelKind == 3) {
         return 27;
     }
-    player = gOv002_DuelInfo[1];
+    player = gOv002_DuelInfo.localPlayer;
     opponent = player ^ 1;
     switch (gSharedState_DuelistIds[opponent]) {
     case 0:

@@ -2,10 +2,8 @@
  * character until the iterator callback returns 0 or newline (10); *end
  * receives the iterator state after a newline (else 0); the trailing
  * spacing is dropped. */
+#include "game/font_drawing.h"
 #include "game/text_canvas.h"
-
-extern unsigned short NNS_G2dFontFindGlyphIndex(G2dFont *c, unsigned int key);
-extern signed char *NNS_G2dFontGetCharWidthsFromIndex(G2dFont *c, unsigned int key);
 
 int NNSi_G2dFontGetStringWidth(G2dFont *c, int spacing, const char *str, const char **end) {
     int width;

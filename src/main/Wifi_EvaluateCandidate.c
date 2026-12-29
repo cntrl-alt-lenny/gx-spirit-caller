@@ -1,3 +1,4 @@
+#include "game/wifi_link.h"
 #include "game/wifi_session.h"
 
 /* The library's question how well a server found fits (DwcEvaluateCallback); `arg` is the session.

@@ -1,16 +1,12 @@
+#include "../game/sound_capture.h"
 #include <nnsys/snd.h>
-
-struct F02088ea8 {
-    void *f0;
-    int f4;
-};
-extern struct F02088ea8 gNNSi_SndCaptureState;
+#include "../game/library_objects.h"
 
 void NNS_SndCaptureStopEffect(void) {
-    if (gNNSi_SndCaptureState.f0 == 0) {
+    if (gNNSi_SndCaptureState.active == 0) {
         return;
     }
-    if (gNNSi_SndCaptureState.f4 != 1) {
+    if (gNNSi_SndCaptureState.type != SND_CAPTURE_EFFECT) {
         return;
     }
     NNSi_SndCaptureStop();

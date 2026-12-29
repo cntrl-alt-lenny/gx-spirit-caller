@@ -2,14 +2,11 @@
 #include "game/save_io.h"
 #include <nitro/mi.h>
 
-/* A part of gSave, which the original addresses by a label of its own. */
-extern struct {
-    char pad00[0x62];
-    u16 level;
-} data_0210593c;
-
 /* shown[word], as a byte offset: the plain form does not match. */
 #define SHOWN(word) (*(int *)((char *)shown + (word) * 4))
+
+/* The compiler needs a byte pointer here to keep the original level load and registers. */
+#define PLAYER_LEVEL (*(u16 *)((u8 *)(u32)&gSave.bytes[0x9f0] + (SAVE_OFFSET(level) - 0x9f0)))
 
 /* Fills in which duel puzzles are in the list: those of the saved game, and those for which the
  * player's level is high enough now. TreeItem.group has the number of the puzzle in its lower half
@@ -48,7 +45,7 @@ void Puzzle_ListShown(u32 *shown) {
                 ready = 1;
                 break;
             default:
-                if (data_0210593c.level >= level + 1) {
+                if (PLAYER_LEVEL >= level + 1) {
                     ready = 1;
                 }
                 break;

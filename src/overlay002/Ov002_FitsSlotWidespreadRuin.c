@@ -1,8 +1,7 @@
 #include "game/ov002_effect.h"
 #include "game/ov002_areas.h"
 #include "game/ov002_duel.h"
-
-extern int Ov002_GetSlotAttack(int player, int slot);
+#include "game/ov002_slot_stats.h"
 
 int Ov002_FitsSlotWidespreadRuin(Ov002Effect *effect, int player, int slot) {
     if (slot >= MONSTER_SLOTS) {

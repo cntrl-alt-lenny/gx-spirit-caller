@@ -1,6 +1,5 @@
 #include "../game/ov002_view.h"
-
-extern void CardText_Init(int background, int foreground);
+#include "../game/card_text.h"
 
 void Ov002_InitCardTextView(Ov002CardText *view) {
     CardText_Init(2, 3);

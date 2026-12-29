@@ -1,7 +1,7 @@
 #include "game/script_assets.h"
 #include "game/script_commands.h"
 
-extern unsigned char gEffectE0002MeshFinishCommands[];
+#include "game/script_fragments.h"
 
 u32 gEffectE0002ModelCommands3[] = {
     SC_JUMP_IF(OPERAND_NUMBER, SC_NE, 45, 0, 0, gEffectE0002ModelCommands3[8]),

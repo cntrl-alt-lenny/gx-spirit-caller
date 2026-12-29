@@ -27,8 +27,8 @@ int WM_SetMPDataToPortEx(WmCallback callback, void *arg, void *data, unsigned in
     if (peers == 0) {
         return WM_ERRCODE_NO_CHILD;
     }
-    DC_InvalidateRange(&status->unk07c, 2);
-    if (data == status->unk07c) {
+    DC_InvalidateRange(&status->excludedSendAddress, 2);
+    if (data == status->excludedSendAddress) {
         return WM_ERRCODE_INVALID_PARAM;
     }
     if (size > WM_MP_DATA_MAX) {

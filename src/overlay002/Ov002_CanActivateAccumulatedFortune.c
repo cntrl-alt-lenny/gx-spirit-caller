@@ -1,6 +1,5 @@
 #include "game/ov002_chain.h"
-
-extern int Ov002_CanActivateWithDistinctChainIds(Ov002Effect *effect, Ov002Effect *previous);
+#include "game/ov002_activation.h"
 
 /* Only as chain link 4 or higher, with no card ID twice among the links already in the chain and two
  * cards in the deck. */

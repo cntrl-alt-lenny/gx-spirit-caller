@@ -1,7 +1,6 @@
 #include "../game/ov002_ai.h"
-
-extern int Ov002_GetSlotCounterBelowLimit(int player, int slot);
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
+#include "../game/ov002_counters.h"
+#include "../game/ov002_field_counts.h"
 
 int Ov002_AiUsesWaveMotionCannon(Ov002Effect *effect) {
     int count;

@@ -1,16 +1,5 @@
-typedef struct {
-    char pad[0x10];
-    int f10;
-    unsigned char f14, f15, f16;
-} Obj;
-struct DwcApContext;
-
-extern void *DwcAp_GetWorkBlock(int sel);
-extern int DwcAp_GetErrorCode(void);
-extern int DwcAp_GetCodeForErrorKind(int n);
-extern int DwcAp_GetError4Code(void);
-extern int DwcAp_GetError5Code(struct DwcApContext *p);
-extern int DwcAp_GetConnectErrorCode(Obj *p);
+#include "game/dwc_ap.h"
+#include "game/dwc_session.h"
 
 int DwcAp_GetConnectionError(void)
 {

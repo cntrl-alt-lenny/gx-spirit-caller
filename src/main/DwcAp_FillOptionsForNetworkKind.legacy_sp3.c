@@ -1,7 +1,6 @@
+#include "game/dwc_ap.h"
+#include "game/dwc_ap_scan.h"
 #include "game/dwc_session.h"
-
-extern void DwcAp_DeriveBytesFromName(void *ssid, void *key);
-extern void DwcAp_DeriveShapKey(void *ssid, void *key);
 
 /* Kinds 0 to 2 use the saved keys and 3 to 5 use the alternate keys on the same pages. */
 int DwcAp_FillOptionsForNetworkKind(DwcApWork *work, int kind, WepOptions *out) {

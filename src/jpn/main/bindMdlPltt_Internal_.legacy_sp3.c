@@ -1,3 +1,4 @@
+#include "../game/model_resources.h"
 #include "../game/library_objects.h"
 
 /* Writes one palette's address into every material that names it. */

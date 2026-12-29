@@ -1,48 +1,24 @@
+#include "../game/cps_addresses.h"
+#include "../game/socket_config.h"
+#include "../game/cps_receive.h"
+#include "../game/cps_threads.h"
 #include "../game/socket_callbacks.h"
 
 #include <nitro/os_time.h>
 
-typedef unsigned int u32;
-typedef unsigned long long u64;
-typedef struct {
-    char pad[0x64];
-    u32 flag;
-} ctx_020919d8_t;
-
 typedef void (*Callback)(void *);
-typedef struct CpsSettings {
-    int mode; /* 1 when the address is set by hand, 0 with DHCP */
-    void *(*alloc)(unsigned int size);
-    void (*free)(void *block);
-    void (*notify)(void); /* 0x0c */
-    int (*linkIsOn)(void);
-    unsigned long long seed; /* 0x14: of the random numbers; 0 takes the tick count */
-    void *receiveBuffer;
-    unsigned int receiveBufferSize; /* 0x20 */
-    unsigned int mss;
-    int requestedIpAddress; /* 0x28: asked of the DHCP server */
-    int pollSleepTime;
-} CpsSettings;
 
 typedef struct {
     u64 seed, multiplier, increment;
 } Random;
 
 extern Random gCpsRandom;
-extern void *(*gCpsAlloc)(u32);
-extern void (*gCpsNotify)(void);
+extern void *(*gCpsAlloc)(unsigned int);
 extern int (*gCpsLinkIsOnFunc)(void);
-extern int gCpsStartMode, gDhcpRequestedIpAddress, gCpsPollSleepTime;
-extern unsigned char *gCPS_ReceiveBuffer;
-/* Ring-buffer size, read offset and write offset: shared between threads and
- * declared as in put_in_buffer, which re-reads them. */
-extern volatile unsigned int gCpsReceiveBufferSize, gCpsReceiveReadOffset, gCpsReceiveWriteOffset;
+extern int gCpsStartMode, gCpsPollSleepTime;
 extern unsigned short gCpsMss, gCpsLastLocalPort;
 extern unsigned char gOwnMacAddress[], gCpsIpConflict;
 
-typedef struct OSThread OSThread;
-extern OSThread gCpsTcpipThread, gCpsMaintenanceThread;
-extern int gCpsSslRandomSeeded[], gCpsTcpipThreadStack[];
 extern int gCPS_ThreadPriority;
 extern void func_02000b60(void *unused0);
 /* Empty fallback shared by the callback slots, defined without a prototype. */
@@ -53,7 +29,7 @@ extern void tcpip(void);
 extern void CPS_RunNetworkMaintenance(void);
 extern void OS_CreateThread(OSThread *thread, void (*entry)(), void *arg, void *stackTop,
         int stackSize, int priority);
-extern void OS_WakeupThreadDirect(ctx_020919d8_t *thread);
+extern void OS_WakeupThreadDirect(void *thread);
 
 static inline void initRandom(Random *r, u64 seed) {
     r->seed = seed;
@@ -61,9 +37,9 @@ static inline void initRandom(Random *r, u64 seed) {
     r->increment = 0x269ec3;
 }
 
-static inline u32 randomBelow(Random *r, u32 max) {
+static inline unsigned int randomBelow(Random *r, unsigned int max) {
     r->seed = r->multiplier * r->seed + r->increment;
-    return (u32)(((r->seed >> 32) * max) >> 32);
+    return (unsigned int)(((r->seed >> 32) * max) >> 32);
 }
 
 void CPS_Startup(CpsSettings *p) {
@@ -77,7 +53,7 @@ void CPS_Startup(CpsSettings *p) {
         gCpsAlloc = p->alloc;
         gCpsFree = p->free;
     } else {
-        gCpsAlloc = (void *(*)(u32)) empty_func;
+        gCpsAlloc = (void *(*)(unsigned int)) empty_func;
         gCpsFree = empty_func;
     }
     gCpsStartMode = p->mode;
@@ -103,11 +79,13 @@ void CPS_Startup(CpsSettings *p) {
     gCpsReceiveReadOffset = 0;
     gCpsReceiveWriteOffset = 0;
     gCpsRandom.seed = gCpsRandom.multiplier * gCpsRandom.seed + gCpsRandom.increment;
-    gCpsLastLocalPort = (u32)(((gCpsRandom.seed >> 32) * 0xf88) >> 32) + 0x400;
+    gCpsLastLocalPort = (unsigned int)(((gCpsRandom.seed >> 32) * 0xf88) >> 32) + 0x400;
     OS_GetMacAddress(gOwnMacAddress);
     gCpsIpConflict = 0;
-    OS_CreateThread(&gCpsTcpipThread, tcpip, 0, gCpsSslRandomSeeded, 0x800, gCPS_ThreadPriority);
-    OS_CreateThread(&gCpsMaintenanceThread, CPS_RunNetworkMaintenance, 0, gCpsTcpipThreadStack, 0x800, gCPS_ThreadPriority);
-    OS_WakeupThreadDirect((ctx_020919d8_t *)& gCpsTcpipThread);
-    OS_WakeupThreadDirect((ctx_020919d8_t *)& gCpsMaintenanceThread);
+    OS_CreateThread(&gCpsTcpipThread, tcpip, 0, CPS_TCPIP_STACK_TOP,
+                    sizeof(gCpsTcpipThreadStack), gCPS_ThreadPriority);
+    OS_CreateThread(&gCpsMaintenanceThread, CPS_RunNetworkMaintenance, 0,
+                    CPS_MAINTENANCE_STACK_TOP, 0x800, gCPS_ThreadPriority);
+    OS_WakeupThreadDirect(&gCpsTcpipThread);
+    OS_WakeupThreadDirect(&gCpsMaintenanceThread);
 }

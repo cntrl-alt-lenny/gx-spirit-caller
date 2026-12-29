@@ -1,6 +1,6 @@
 #include "game/script_commands.h"
 
-extern unsigned char gMonsterViewCameraClearColour[];
+#include "game/script_fragments.h"
 extern u32 gMonsterViewCameraByMode[];
 
 u32 gMonsterViewCameraLoop[8] = {

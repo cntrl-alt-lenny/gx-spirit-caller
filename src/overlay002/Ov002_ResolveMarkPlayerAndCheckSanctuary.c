@@ -2,9 +2,8 @@
 #include "game/ov002_effect.h"
 #include "game/ov002_areas.h"
 #include "game/ov002_duel.h"
-
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
-extern int Ov002_ResolveLifePointChanges(Ov002Effect *effect, Ov002Effect *unusedPrevious);
+#include "game/ov002_resolve.h"
+#include "game/ov002_slot_effects.h"
 
 int Ov002_ResolveMarkPlayerAndCheckSanctuary(Ov002Effect *self, Ov002Effect *previous) {
     Ov002_AddPlayerEffect(self->player, self->id, 1, 0);

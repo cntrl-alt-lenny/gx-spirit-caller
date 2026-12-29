@@ -1,9 +1,7 @@
 #include "../game/ov002_ai_event.h"
 #include "../game/ov002_ai.h"
-
-extern int Ov002_CanTargetSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_GetSlotAttack(int player, int slot);
-extern int Ov002_CountInDeck(int player, int cardId);
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_slot_stats.h"
 
 int Ov002_AiRepliesWithChainDestruction(Ov002Effect *effect) {
     unsigned int i;

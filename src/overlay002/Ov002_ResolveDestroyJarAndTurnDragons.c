@@ -1,11 +1,9 @@
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_effects.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_summon.h"
 
 enum { TYPE_DRAGON = 1 };
-
-extern int Ov002_TryChangePosition(Ov002Effect *effect, int player, int slot, int toggleFace,
-        int minFlipKind);
-extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
 
 /* Destroys every face-up Dragon Capture Jar. If there was one, destroyed or not, face-up Dragons
  * in defence position then change to attack, except those unaffected by this card. */

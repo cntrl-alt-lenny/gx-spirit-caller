@@ -1,5 +1,6 @@
-extern unsigned int Card_GetType(int id);
-extern unsigned int Card_GetIcon(int id);
+#include "game/card_ids.h"
+#include "../game/card_properties.h"
+#include "../game/card_rules.h"
 
 int Card_GetSpellSpeed(int id) {
     unsigned int type = Card_GetType(id);
@@ -11,26 +12,26 @@ int Card_GetSpellSpeed(int id) {
         return attr == 5 ? 2 : 1;
     }
     switch (id) {
-    case 0xfe0:
-    case 0x1119:
-    case 0x111a:
-    case 0x111b:
-    case 0x13a7:
+    case KURIBOH:
+    case SANGA_OF_THE_THUNDER:
+    case KAZEJIN:
+    case SUIJIN:
+    case INJECTION_FAIRY_LILY:
     case 0x148c:
     case 0x14b6:
     case 0x14c7:
     case 0x158a:
     case 0x1594:
-    case 0x15fc:
+    case DARK_PALADIN:
     case 0x168f:
-    case 0x16b9:
-    case 0x1771:
+    case STRIKE_NINJA:
+    case SKULL_DESCOVERY_KNIGHT:
     case 0x1774:
-    case 0x17c2:
+    case BLUE_EYES_SHINING_DRAGON:
     case 0x17c6:
-    case 0x17d4:
+    case HORUS_THE_BLACK_FLAME_DRAGON_LV8:
     case 0x183a:
-    case 0x1906:
+    case WINGED_KURIBOH_LV10:
     case 0x1936:
     case 0x1a24:
     case 0x1a25:

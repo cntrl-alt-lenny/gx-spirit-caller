@@ -1,8 +1,6 @@
 #include "../game/ov002_effect_steps.h"
-
-extern void Ov002_QueueSetSlotCounter(int player, int slot, int value);
-extern void Ov002_RequestCardPromptWithValue(int player, int effectId, int value);
-extern void Ov002_RequestMonsterType(int player, int effectId);
+#include "../game/ov002_queue.h"
+#include "../game/ov002_request.h"
 
 int Ov002_ChooseMonsterType(Ov002Effect *effect, Ov002Effect *unusedPrevious) {
     switch (EFFECTS.choiceState) {

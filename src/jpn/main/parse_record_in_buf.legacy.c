@@ -1,14 +1,10 @@
 /* Processes a complete record, decrypting it once the peer has changed cipher. Application data
  * stays in the buffer for CPSi_SslRead; every other record is freed. */
+#include "../game/network_packets.h"
+#include "../game/secure_session.h"
 #include <nitro/mi.h>
 
 #include "../game/cps.h"
-
-extern int rcv_finished(CpsSsl *ssl, u8 *digests);
-extern void rcv_client_key_exchange(CpsSsl *ssl, u8 *secret);
-extern void client_hello(CpsSsl *ssl, u8 *p);
-extern void rcv_server_hello(CpsSsl *ssl, u8 *p);
-extern void rcv_certificate(CpsSsl *ssl, u8 *p);
 
 void parse_record_in_buf(CpsSsl *ssl, u8 *record) {
     u8 *p;

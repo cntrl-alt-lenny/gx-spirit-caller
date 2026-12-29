@@ -1,7 +1,6 @@
 #include "game/ov002_duel.h"
 #include "game/ov002_effect_steps.h"
 
-extern Ov002CardWord *Ov002_GetListCard(int index);
 #define LIST_CARD(index) (*Ov002_GetListCard(index))
 
 /* Target the first two listed Hydrogeddon and the first listed Oxygeddon in the grave. */

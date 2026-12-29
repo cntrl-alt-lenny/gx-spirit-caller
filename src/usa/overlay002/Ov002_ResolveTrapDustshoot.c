@@ -1,11 +1,8 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_CountMonstersInHand(int player);
-extern void *Ov002_GetCardWord(int player, int area, int index);
-extern void Ov002_QueueMoveCopyHandToDeck(int player, int index, unsigned int onTop);
-extern void Ov002_QueueSetHandOpen(int player, int open);
-extern void Ov002_QueueDeckShuffle(int player);
-extern void Ov002_RequestChooseOtherHandCard(int player, int effectId, int reveal);
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_request.h"
 
 /* Returns a card of the other player's hand to the deck. A hand without monsters is only shown. */
 int Ov002_ResolveTrapDustshoot(Ov002Effect *effect) {

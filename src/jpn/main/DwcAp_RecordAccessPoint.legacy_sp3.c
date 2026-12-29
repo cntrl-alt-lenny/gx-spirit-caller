@@ -1,7 +1,5 @@
+#include "../game/dwc_ap_scan.h"
 #include "../game/dwc_session.h"
-
-extern void DwcAp_StoreNewCandidate(unsigned char kind, DwcApFound *rec, int flag, DwcApWork *g);
-extern void DwcAp_UpdateFoundAp(int idx, DwcApFound *rec, int flag, DwcApWork *g);
 
 int DwcAp_RecordAccessPoint(int kind, DwcApFound *rec, int flag, DwcApWork *g) {
     unsigned char *mac;

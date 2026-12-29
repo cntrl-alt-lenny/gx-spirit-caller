@@ -1,9 +1,8 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_field.h"
 #include "game/ov002_decision_cards.h"
-
-extern int Ov002_CountSlotMatches(int player, int cardId);
-extern int Ov002_CountInHand(int player, int cardId);
+#include "game/ov002_card_search.h"
+#include "game/ov002_field_counts.h"
 
 /* Five opposing Graveyard cards suffice. The Exchange of the Spirit route needs
  * over 1000 LP and at least 15 cards in our Graveyard. */

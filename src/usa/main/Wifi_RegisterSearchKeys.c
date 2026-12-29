@@ -1,7 +1,5 @@
+#include "../game/dwc_search.h"
 #include "game/search_key.h"
-
-extern int DwcMatch_RegisterIntKey(unsigned int id, const char *name, const int *value);
-extern int DwcMatch_RegisterTextKey(unsigned int id, const char *name, const char *value);
 
 void Wifi_RegisterSearchKeys(SearchKey *e, int n) {
     int i;

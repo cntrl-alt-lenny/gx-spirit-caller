@@ -1,53 +1,33 @@
+#include "../game/socket_config.h"
 #include <nitro/os_irq.h>
 
-typedef struct {
-    char pad[0x2c];
-    unsigned short limit2c;
-    unsigned short limit2e;
-} Limits;
+#include "../game/cps.h"
 
-typedef struct {
-    char pad[0xa4];
-    Limits *limits;
-} Context;
-
-typedef struct {
-    void *head;
-    Context *context;
-} GlobalList;
-
-typedef struct {
-    char pad[0x24];
-    int limit;
-} Settings;
-
-extern GlobalList gOsThreadInfo;
-extern Settings gSOCLi_CpsSettings;
 int SOCLi_GetOptimumSendBufLen(int size) {
-    Limits *limits = gOsThreadInfo.context->limits;
+    CpsSocket *socket = gOsThreadInfo.current->socket;
     int saved = OS_DisableIrq();
     int quantum;
     int count;
 
-    if (limits != 0) {
-        int a = limits->limit2e;
+    if (socket != 0) {
+        int segmentSize = socket->peerMss;
 
-        if (a != 0 && limits->limit2c != 0) {
-            int b = limits->limit2c;
-            int cap = gSOCLi_CpsSettings.limit;
+        if (segmentSize != 0 && socket->peerWindow != 0) {
+            int window = socket->peerWindow;
+            int localMss = gSOCLi_CpsSettings.mss;
 
-            if (a > b) {
-                a = b;
+            if (segmentSize > window) {
+                segmentSize = window;
             }
-            if (a > cap) {
-                a = cap;
+            if (segmentSize > localMss) {
+                segmentSize = localMss;
             }
-            quantum = a * 2;
+            quantum = segmentSize * 2;
         } else {
-            quantum = gSOCLi_CpsSettings.limit * 2;
+            quantum = gSOCLi_CpsSettings.mss * 2;
         }
     } else {
-        quantum = gSOCLi_CpsSettings.limit * 2;
+        quantum = gSOCLi_CpsSettings.mss * 2;
     }
     OS_RestoreIrq(saved);
     if (quantum > 0) {

@@ -1,4 +1,6 @@
 #include "../game/ov002_tables.h"
+#include "../game/ov002_view.h"
+
 struct Ov002BoardView;
 #include "../game/scene2d.h"
 
@@ -17,7 +19,7 @@ void Ov002_LoadFieldSpellBackground(struct Ov002BoardView *unusedBoard, int fiel
     layerMap = G2S_GetBG0ScrPtr();
     GraphicsLoad_Init(&load);
     if (fieldIdOrIndex == 0) {
-        fieldIdOrIndex = gSharedState.unkb84 % FIELD_PICTURES;
+        fieldIdOrIndex = gSharedState.fieldBackground % FIELD_PICTURES;
         OS_SPrintf(path, gOv002_DefaultFieldPathFormat, gOv002_FieldFileNames[fieldIdOrIndex]);
     } else {
         OS_SPrintf(path, gOv002_FieldSpellPathFormat, fieldIdOrIndex);

@@ -1,10 +1,6 @@
 #include "../game/ov002_command.h"
-
-extern unsigned int Ov002_FindCard(unsigned int copy);
-extern void *Ov002_GetCardWord(int player, int area, int index);
-extern int Ov002_RemoveDeckCardByWord(int player, struct Ov002CardWord *value);
-extern void Ov002_PutOnBottomOfDeck(int player, const Ov002CardWord *card);
-extern void Ov002_PutOnTopOfDeck(int player, const Ov002CardWord *card);
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_queue_moves.h"
 
 void Ov002_CommandReorderDeckCard(void) {
     int player = COMMAND_PLAYER;

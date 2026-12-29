@@ -1,7 +1,5 @@
 #include "../game/ov002_effect_steps.h"
 
-extern int Ov002_CountHandExceptSource(Ov002Effect *effect, int player);
-
 /* Needs a card in the player's Deck, one in the other player's hand and one besides this card in
  * the player's own hand. */
 int Ov002_CanActivateDraggedDownIntoTheGrave(Ov002Effect *effect) {

@@ -1,7 +1,6 @@
 #include "game/ov002_chain.h"
 #include "game/ov002_turn.h"
-
-extern void Ov002_SendLinkMessage(int message, int header, void *payload, int bytes);
+#include "game/ov002_duel_link.h"
 
 void Ov002_SendLinkEvents(int askForReply) {
     u16 packet[2 + 3 * MAX_EVENTS];

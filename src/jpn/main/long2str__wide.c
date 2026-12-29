@@ -1,4 +1,5 @@
-#include "game/base_ten.h"
+#include "../game/format_text.h"
+#include "../game/base_ten.h"
 
 typedef unsigned short u16;
 typedef unsigned char u8;

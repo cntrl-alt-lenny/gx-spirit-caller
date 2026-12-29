@@ -6,9 +6,9 @@
  *     bx ip
  */
 
+#include "game/power.h"
+
 struct PmCallback;
-extern void PMi_PrependList(struct PmCallback **head,
-        struct PmCallback *new_node);
 extern struct PmCallback *gPmSleepCallbackList;
 
 void Pm_PrependSleepCallback(struct PmCallback *arg) {

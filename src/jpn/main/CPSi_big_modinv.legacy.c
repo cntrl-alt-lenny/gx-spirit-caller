@@ -1,9 +1,7 @@
+#include "../game/cps_numbers.h"
 #include <nitro/cps_big.h>
 
 extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
-extern void CPSi_big_add(unsigned short *out, unsigned short *left, unsigned short *right,
-        int capacity);
-extern int CPSi_big_sign(unsigned short *arr, int idx);
 
 void CPSi_big_modinv(unsigned short *out, unsigned short *a, unsigned short *b, int digits,
     unsigned short *work) {

@@ -1,9 +1,6 @@
 #include "game/ov002_effect.h"
 #include "game/ov002_duel.h"
-
-extern int Card_IsMonster(int id);
-extern unsigned short Ov002_GetTargetSlot(struct Ov002Effect *effect, int index);
-extern int Ov002_GetTargetCopy(struct Ov002Effect *effect, int index);
+#include "game/card_text.h"
 
 int Ov002_CanActivateBigBurn(Ov002Effect *self, Ov002Effect *other) {
     int i;

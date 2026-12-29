@@ -1,7 +1,6 @@
 #include "../game/ov002_field.h"
-
-extern int Card_GetFrame(int id);
-extern int Ov002_IsEffectMonsterInSlot(int player, int slot);
+#include "../game/card_data.h"
+#include "../game/ov002_slot_stats.h"
 
 /* Card frames 0 and 7 always count; a card with frame 8 only while it is not an Effect Monster
  * in this slot. */

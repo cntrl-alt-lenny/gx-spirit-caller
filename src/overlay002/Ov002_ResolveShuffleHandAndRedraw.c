@@ -1,8 +1,6 @@
 #include "game/ov002_effect_steps.h"
-
-extern void Ov002_QueueMoveCopyHandToDeck(int player, int index, unsigned int flag);
-extern void Ov002_QueueDeckShuffle(int player);
-extern int Ov002_DrawCards(int player, int count);
+#include "game/ov002_piles.h"
+#include "game/ov002_queue_moves.h"
 
 int Ov002_ResolveShuffleHandAndRedraw(Ov002Effect *effect) {
     int side;

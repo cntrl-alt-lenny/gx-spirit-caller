@@ -1,16 +1,11 @@
-/* game/ov017_core.h: overlay 17, the closet.
- *
- * The upper screen shows the player with their clothes, duel disk and spirit, and beside them the
- * name, the deck and the title. The lower screen shows the status (points, levels, the effect of
- * the spirit, the play time) and five buttons. Four of them open a list to choose other clothes,
- * another disk, spirit or title; the last one ends the scene, and the choice is saved.
- *
- * The files are in /Closet and /CharaMake: "huku" is clothes, "seirei" spirit, "syougo" title. */
+/* The closet lets the player choose clothes, a duel disk, a spirit and a title. */
 #ifndef GAME_OV017_CORE_H_
 #define GAME_OV017_CORE_H_
 
+#include "game/player_rewards.h"
+#include "game/runtime_state.h"
+#include "game/card_tests.h"
 #include "game/card_tables.h"
-
 #include "game/card_files.h"
 #include "pda_screen.h"
 
@@ -282,18 +277,18 @@ extern int Ov017_CloseDialog(Dialog *dialog);
 extern int Ov017_UpdateDialog(Dialog *dialog);
 extern int Ov017_AddDialogSprites(Dialog *dialog);
 
-extern u32 Player_GetNextLevelExp(int level);   /* the experience for the level after this one */
+/* Player_GetNextLevelExp  the experience for the level after this one */
 #define HIGHEST_LEVEL 99
 
 /* Cards. */
 extern u32 Card_GetId(int index);            /* the number of a card */
 extern char *Card_GetName(int id);           /* its name */
 extern int Card_GetFrame(int id);             /* its kind: 0 to 3 monster, 7 spell, 8 trap */
-extern int Card_IsToken(int id);             /* it is a token */
+/* Card_IsToken  it is a token */
 extern int Card_WasObtained(int id);             /* not 0: the player has obtained it */
 extern int Card_HasDuelUseMark(int card);             /* the player has used it; not certain */
 
-extern void Runtime_SetRandomSeed(u32 seed);            /* starts the random numbers */
-extern int rand(void);                 /* a random number */
+/* Runtime_SetRandomSeed  starts the random numbers */
+/* rand  a random number */
 
 #endif /* GAME_OV017_CORE_H_ */

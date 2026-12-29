@@ -1,7 +1,6 @@
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_battle.h"
-
-extern void Ov002_QueueChangeUncappedCounters(int player, int, int flag);
+#include "../game/ov002_queue.h"
 
 int Ov002_ResolveAddUncappedSelfCounter(Ov002Effect *effect) {
     u16 location = effect->locationFlags;

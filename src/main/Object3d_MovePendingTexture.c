@@ -1,3 +1,5 @@
+#include "game/object_model.h"
+#include "game/texture_vram.h"
 #include <nitro/gx_load.h>
 #include <nitro/os_cache.h>
 
@@ -5,7 +7,6 @@
 
 typedef struct ListNode ListNode;
 extern int List_Unlink(ListNode *node);
-extern VramBlock *TextureVram_FindTextureByAddress(ModelTexture *query);
 
 /* Move one texture and put its block back into address order. */
 int Object3d_MovePendingTexture(void) {

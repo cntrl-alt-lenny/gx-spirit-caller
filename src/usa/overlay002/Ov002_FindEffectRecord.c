@@ -22,7 +22,7 @@ Ov002EffectRecord *Ov002_FindEffectRecord(Ov002Effect *effect) {
         high = 476;
         break;
     case 2:
-        if (effect->event == 35) {
+        if (effect->event == EVENT_USE_SPELL_TRAP_TABLE) {
             table = gOv002_Category0Effects;
             high = 811;
         } else {

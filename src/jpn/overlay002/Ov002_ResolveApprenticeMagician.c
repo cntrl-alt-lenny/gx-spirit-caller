@@ -3,10 +3,7 @@
  * Ov002_EffectStillFitsSlot(self,byte0,byte1) is nonzero notify
  * Ov002_QueueChangeCappedCounters(byte0,byte1,1). Always returns 0. */
 #include "ov002_core.h"
-extern int Ov002_IsTargetStillThere(struct Ov002Effect *effect, int index, int *location);
 struct Ov002Effect;
-extern int Ov002_EffectStillFitsSlot(struct Ov002Effect *effect, int player, int slot);
-extern void Ov002_QueueChangeCappedCounters(int player, int slot, int change);
 
 struct Ov002Effect;
 int Ov002_ResolveApprenticeMagician(struct Ov002Effect *self) {

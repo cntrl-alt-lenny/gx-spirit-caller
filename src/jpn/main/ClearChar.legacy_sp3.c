@@ -1,3 +1,4 @@
+#include "../game/font_drawing.h"
 #include <nitro/mi.h>
 
 typedef struct {

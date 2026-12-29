@@ -1,6 +1,6 @@
+#include "../game/scheduler_lock.h"
 #include <nitro/os_irq.h>
 
-extern unsigned int gOsSchedulerLockCount;
 
 unsigned int OS_DisableScheduler(void) {
     unsigned int prev;          /* leave UNINITIALISED — C-9 trick */

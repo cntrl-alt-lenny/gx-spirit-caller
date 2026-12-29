@@ -2,68 +2,10 @@
 #define GAME_OV002_TURN_H_
 
 #include "ov002_field.h"
+#include "ov002_duel_info.h"
+#include "ov002_turn_view.h"
 #include "game/ov002_command_ids.h"
 
-/* Some functions address the duel through a label 0x1000 bytes into it.
- * The offsets here are relative to that label, not the start of Ov002Duel. */
-typedef struct {
-    char pad0[0xd0];
-    u32 flags;
-    u32 leavingSlots;               /* 0xd4: DUEL.leavingSlots */
-    char padd8[8];
-    int over;
-    char pade4[0xc00];
-    u32 randomSeed;
-    int serial;
-    int turnPlayer;                 /* 0xcec */
-    u32 turnCount;
-    int timeUpTurn;
-    int phase;
-    int savedPhase;
-    int winner;
-    int duelKind;
-    int lethalCard;
-    int linked;                     /* 0xd0c */
-    int linkEnded;
-    int idle;
-    int duelStep;
-    int turnStep;
-    u32 stepState;
-    u32 phaseSubstep;
-    u32 scanIndex;
-    u32 battleStep;
-    char padd30[12];
-    int recheckField;
-    int recheckCount;
-    int dialogResult;
-    union {
-        char padd48[8];
-        struct { int selectionKind, selectionActive; };
-    };
-    int selectionDone;
-    int actionRunning;
-    int selectionCard;
-    int selectedId;
-    int selectedCopy;
-    int selectedAction;
-    int actionState;
-    int selectionPlayer;
-    int selectedPlayer;
-    u32 selectedArea;
-    int selectedIndex;
-    char padd7c[4];
-    union { int unkd80, actionBlockReason; };
-    char padd84[8];
-    int requestRemote;              /* 0xd8c */
-    int requestActive;
-    int requestPlayer;
-    u32 requestKind;
-    int requestState;
-    u16 requestValues[8];
-    u16 replyValues[8];
-} Ov002TurnView;
-
-extern Ov002TurnView data_ov002_022d008c;
 #define TURN data_ov002_022d008c
 
 /* The label the original uses for a request's values and the reply to them. They are
@@ -76,17 +18,6 @@ typedef struct {
 extern Ov002RequestAndReply gOv002_DuelRequestAndReply;
 #define REQUEST gOv002_DuelRequestAndReply
 
-typedef struct {
-    union { int unk0, randomSeed; };
-    int localPlayer;
-    int playerType[2];
-    int startingPlayer;             /* 0x10: as gSharedState.firstPlayer */
-    char pad14[0x210];
-    int winner;
-    int result;
-} Ov002DuelInfo;
-
-extern Ov002DuelInfo gOv002_DuelInfo;
 extern int gOv002_PlayerTypes[];
 #define DUEL_INFO gOv002_DuelInfo
 #define PLAYER_TYPE gOv002_PlayerTypes
@@ -188,5 +119,48 @@ enum {
     LINK_START_DONE = 0x2000,
     LINK_RESOLUTION_REQUESTED = 0x4000
 };
+
+void Ov002_ChooseAreaAction(int unused, int player, int area);
+struct SoundEntry *Ov002_ConfirmPhaseChoice(void *menu, int phase);
+void Ov002_ConfirmSurrender(void);
+void Ov002_DiscardHandCardForHandLimit(int player, int handIndex);
+int Ov002_EnforceEndPhaseHandLimit(int turnPlayer);
+void Ov002_EnterPhase(int phase);
+int Ov002_FinishTurn(void);
+void Ov002_RunAreaAction(int player, int area, int cardId, int copy);
+int Ov002_RunAttributeRequest(int player, int effectId, int options);
+int Ov002_RunCardListChoiceRequest(int player, int effectId);
+int Ov002_RunCardPromptRequest(int player, int effectId, int value);
+int Ov002_RunChangeControlRequest(int recipient, int sourceSlot);
+int Ov002_RunChooseHandCardRequest(int player, int effectId);
+int Ov002_RunChooseOtherHandCardRequest(int player, int effectId, int reveal);
+int Ov002_RunCoinTossRequest(void);
+int Ov002_RunDamageStepRequest(int player, int setAttackUsed);
+int Ov002_RunDiceRollRequest(void);
+int Ov002_RunDrawPhase(void);
+int Ov002_RunDuelPlayStep(void);
+int Ov002_RunDuelResultStep(void);
+int Ov002_RunDuelStep(void);
+int Ov002_RunEffectTargetRequest(int player, int effectId, int argument);
+int Ov002_RunEndPhase(void);
+int Ov002_RunGraveCardChoiceRequest(int player, int effectId, int filter);
+int Ov002_RunHandDiscardOrSendRequest(int side, int count, int flags);
+int Ov002_RunLinkEffectRequests(void);
+int Ov002_RunMainAndBattlePhases(void);
+int Ov002_RunMonsterTypeRequest(int player, int effectId);
+int Ov002_RunNumberRequest(int player, int effectId, int amount);
+int Ov002_RunPlayerRequest(void);
+int Ov002_RunRandomHandChoiceRequest(int side, int flag, int count);
+int Ov002_RunRandomHandSendRequest(int side, int opposingEffect, int count, int discard);
+int Ov002_RunRemoteTurn(void);
+int Ov002_RunSelectedAction(void);
+int Ov002_RunShowOtherDeckRequest(int player);
+int Ov002_RunShowSelectionRequest(int player, int effectId, int selection);
+int Ov002_RunStandbyPhase(void);
+int Ov002_RunTributeChoiceRequest(int player, int excludedLocation, int count);
+int Ov002_RunTurnStep(void);
+int Ov002_RunVanitysCallRequest(int unusedPlayer, int linkCount);
+void Ov002_SelectPhase(int phase);
+int Ov002_StartTurn(void);
 
 #endif /* GAME_OV002_TURN_H_ */

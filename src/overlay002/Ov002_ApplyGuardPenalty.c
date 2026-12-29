@@ -1,11 +1,11 @@
 #include "game/ov002_turn.h"
 #include "game/ov002_effects.h"
 #include "game/card_ids.h"
-
-extern int Ov002_CountSlotEffects(int player, int slot, int effectId);
-extern void Ov002_QueueShowCardEffect(int player, int cardId);
-extern int Ov002_DrawCards(int player, int count);
-extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
+#include "game/ov002_display_commands.h"
+#include "game/ov002_events.h"
+#include "game/ov002_piles.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_slot_effects.h"
 
 int Ov002_ApplyGuardPenalty(void) {
     int pass;

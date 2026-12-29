@@ -1,6 +1,4 @@
-/* Mb_HasTaskWorker: returns 1 iff `*gMbTaskWorker` is non-zero.
- * Same shape as Dwc_HasError on a different data global.
- */
+#include "../game/download_play.h"
 
 extern int gMbTaskWorker;
 

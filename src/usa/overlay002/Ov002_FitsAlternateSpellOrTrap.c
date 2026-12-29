@@ -1,7 +1,6 @@
 #include "../game/ov002_chain.h"
-
-extern int Ov002_IsTrapMonster(int player, int slot);
-extern int Ov002_IsAlternateEffectTarget(Ov002Effect *effect, int player, int slot);
+#include "../game/ov002_choose_targets.h"
+#include "../game/ov002_slot_stats.h"
 
 /* In a monster zone only a Trap Monster counts as a Spell or Trap. */
 int Ov002_FitsAlternateSpellOrTrap(Ov002Effect *effect, int player, int slot) {

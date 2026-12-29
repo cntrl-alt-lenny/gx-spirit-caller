@@ -1,12 +1,9 @@
 #include <nitro/gx_load.h>
 #include <nitro/mi.h>
 #include <nitro/os_cache.h>
+#include "game/ov002_rewards.h"
 
-extern void *Memory_AllocForGroup(int size, int alignment, int group);
-extern void Memory_FreeBlock(void *block);
 #include "game/scene2d.h"
-
-extern void Text_DrawWithOutline(TextState *text, char *string, char *tiles, int x, int y, int size);
 
 /* Draws a label into a buffer, copies its two tile rows of four blocks into the sub engine's
  * object tiles, and returns the word at gTextState + 8. */

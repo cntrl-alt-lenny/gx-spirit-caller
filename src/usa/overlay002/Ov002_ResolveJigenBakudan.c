@@ -1,9 +1,8 @@
 #include "../game/ov002_chain.h"
-
-extern int Ov002_GetSlotAttack(int player, int slot);
-extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
-extern int Ov002_DealEffectDamage(Ov002Effect *effect, int side, int amount);
-extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
+#include "../game/ov002_costs.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_slot_stats.h"
 
 int Ov002_ResolveJigenBakudan(Ov002Effect *effect) {
     int i;

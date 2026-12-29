@@ -1,8 +1,6 @@
+#include "game/dwc_account.h"
 #include <nitro/dwc_friend.h>
 #include "game/dwc_session.h"
-
-extern void Dwc_FormatFriendKey(unsigned long long key, void *text);
-extern void DWCi_Acc_LoginIdToUserName(void *loginId, unsigned int gameCode, char *userName);
 
 /* Turns a record into text, each kind its own way, in a buffer nobody reads; a profile ID is only
  * asked whether it is a buddy, and the answer is dropped. */

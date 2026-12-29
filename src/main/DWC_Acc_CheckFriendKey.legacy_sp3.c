@@ -1,5 +1,5 @@
-extern void MATHi_CRC8InitTable(unsigned char *table, int poly);
-extern int MATH_CalcCRC8(unsigned char *table, const void *data, int size);
+#include "game/digest_tables.h"
+#include "game/dwc_account.h"
 
 int DWC_Acc_CheckFriendKey(unsigned long long id, int extra) {
     unsigned int key[2];

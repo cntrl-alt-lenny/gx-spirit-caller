@@ -1,10 +1,8 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_AskYesNo(int text);
-extern int Ov002_CanSetSpellOrTrap(int player);
-extern int Ov002_QueuePlaceSpellOrTrap(int player, int index, int flag);
-extern int Ov002_TryDestroyFirstTarget(Ov002Effect *effect);
-extern void Ov002_RequestChooseHandCard(int player, int effectId);
+#include "../game/ov002_choose_targets.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_request.h"
+#include "../game/ov002_summon_rules.h"
 
 /* Destroys the target, then the player may set a card from the hand. The computer never does. */
 int Ov002_ResolveDustTornado(Ov002Effect *effect) {

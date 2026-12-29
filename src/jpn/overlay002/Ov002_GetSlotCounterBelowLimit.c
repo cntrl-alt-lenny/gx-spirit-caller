@@ -1,11 +1,11 @@
 #include "../game/ov002_effects.h"
 #include "game/card_ids.h"
+#include "../game/card_text.h"
+#include "../game/ov002_counters.h"
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_slot_stats.h"
 
-extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Card_GetSlotCounterLimit(int id);
-extern int Ov002_GetEquippedSlot(int player, int slot);
-extern int Ov002_SlotHasEffectKind(int player, int slot, int effectId, int kind);
-extern int Card_IsMonster(int id);
 
 /* The slot's counter, or -1 when the card has no counter, has reached its limit, lacks the link or
  * effect it counts for, or is in the wrong row. Cocoon of Evolution counts from the back row. */

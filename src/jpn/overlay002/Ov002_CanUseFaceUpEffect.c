@@ -1,16 +1,15 @@
 #include "../game/ov002_turn.h"
 #include "../game/ov002_chain.h"
 #include "../game/ov002_effects.h"
+#include "../game/card_text.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_selection.h"
+#include "../game/ov002_slot_effects.h"
 
 enum { PLAYER_STARTED = 3, UNION_LINK = 11 };
 
-extern int Card_IsMonster(int id);
 extern int Card_IsUnion(int id);
 extern int Card_IsUsableByEitherPlayer(int cardId);
-extern int Ov002_GetEquippedSlot(int player, int slot);
-extern int Ov002_HasPlayerStartedEffect(u16 id);
-extern int Ov002_IsActivationTimingAllowed(Ov002Effect *effect, Ov002Effect *previous);
-extern int Ov002_CheckEffectActivation(Ov002Effect *effect, Ov002Effect *other);
 
 /* Can the acting player start the effect of this face-up card? A monster in the back row must be a
  * Union in use as equipment. Pending events are tried one by one until one passes. The

@@ -1,3 +1,4 @@
+#include "../game/runtime_state.h"
 #include "game/types.h"
 
 extern u32 gRandSeed;

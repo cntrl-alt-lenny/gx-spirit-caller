@@ -1,7 +1,6 @@
 #include "../game/dma.h"
 #include <nitro/mi.h>
 
-extern void MIi_CheckAnotherAutoDMA(int channel, unsigned int mode);
 extern void MIi_DMAFastCallback(void *unused);
 
 /* Sends commands to the 3D engine in one copy that the engine itself paces. callback gets arg at

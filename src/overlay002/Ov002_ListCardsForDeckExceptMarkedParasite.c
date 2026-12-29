@@ -1,7 +1,5 @@
 #include "game/ov002_effect_steps.h"
 
-extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
-
 void Ov002_ListCardsForDeckExceptMarkedParasite(int player, int unusedEffectId, int unusedFilter) {
     unsigned int i = 0;
     Ov002CardWord *p;

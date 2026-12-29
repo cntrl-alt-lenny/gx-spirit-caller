@@ -1,6 +1,5 @@
+#include "game/dwc_peers.h"
 #include "game/dwc_match.h"
-
-extern void DwcMatch_RecountPeers(void);
 
 /* Takes the player at `index` out of the lists, which hold `count` players, and closes the gap.
  * Returns the player's profile id. */

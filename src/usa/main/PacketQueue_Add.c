@@ -39,7 +39,7 @@ int PacketQueue_Add(PacketQueue *queue, int type, const void *src, unsigned int 
         tail = 0;
         if (slot > queue->head) {
             result = -1;
-            goto cleanup;
+            goto restoreInterrupts;
         }
     }
     end = tail + slot;
@@ -59,7 +59,7 @@ int PacketQueue_Add(PacketQueue *queue, int type, const void *src, unsigned int 
             result = -1;
         }
     }
-cleanup:
+restoreInterrupts:
     OS_RestoreIrq(irq);
     return result;
 }

@@ -1,7 +1,5 @@
 #include "../game/ov002_buttons.h"
 
-extern void Ov002_LoadActionButtonTiles(struct Ov002ButtonPanel *unused, int slot, int action);
-
 int Ov002_AcquireActionButtonTiles(Ov002ButtonPanel *menu, int action) {
     int i, oldest;
 

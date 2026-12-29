@@ -1,8 +1,5 @@
+#include "game/script_layers.h"
 #include "game/script_objects.h"
-
-extern void *Memory_AllocForGroup(int size, int alignment, int group);
-extern void Memory_FreeBlock(void *block);
-extern int Script_UploadSpritePalette(ScriptSprite *sprite, void *buffer, int dest, int size);
 
 int Script_StepSpritePalette(ScriptSprite *sprite) {
     long i;

@@ -1,8 +1,9 @@
+#include "game/runtime_state.h"
 #include "game/story_tables.h"
 
-#include "game/deck.h"
+/* rand  random choice within person list */
 
-extern int rand(void);     /* random choice within person list */
+#include "game/deck.h"
 
 /* A negative entry selects person list of decks. Some chapters override the random choice. */
 int Deck_ChooseForPerson(int person, int phase, int chapter, int part, int firstOnly) {

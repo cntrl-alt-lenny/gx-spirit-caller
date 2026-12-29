@@ -1,3 +1,4 @@
+#include "../game/alarm_ops.h"
 #include <nitro/os_irq.h>
 
 extern unsigned short gOsVAlarmAvailable;

@@ -1,7 +1,5 @@
 #include "game/ov002_ai.h"
-
-extern int Ov002_AiPickPriorityOrStrongSlot(int player, u32 mask, int excludeConditional);
-extern int Ov002_AiPickExpendableSlot(int player, u32 mask, int limitTo1400);
+#include "game/ov002_ai_targets.h"
 
 /* Try the opponent first. A successful result packs the slot above the player byte. */
 int Ov002_AiPickFallbackTributeFromMask(int player, int forSummon, u32 mask) {

@@ -1,9 +1,8 @@
 #include "../game/ov002_effect_steps.h"
-#include "game/ov002_screen.h"
+#include "../game/ov002_screen.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_start_effect.h"
 
-extern int Ov002_TributeOwnSlots(int player, int mask);
-extern int Ov002_EffectFitsUnmarkedSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_IsTargetPicked(void);
 #include "../game/ov002_screen_command.h"
 
 int Ov002_StartChooseTwoOrThreeTributes(Ov002Effect *effect) {

@@ -1,8 +1,8 @@
 #include "game/ov002_ai.h"
+#include "game/card_text.h"
+#include "game/ov002_slot_stats.h"
+#include "game/ov002_summon_rules.h"
 
-extern int Ov002_CanSpecialSummon(int player);
-extern int Ov002_FindFreeSpellZone(int self);
-extern int Card_IsMonster(int id);
 extern int Card_IsDarkScorpion(int id);
 
 int Ov002_AiUsesMusteringOfTheDarkScorpions(Ov002Effect *effect) {

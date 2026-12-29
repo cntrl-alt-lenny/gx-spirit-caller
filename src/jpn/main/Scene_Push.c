@@ -2,7 +2,7 @@
 
 /* Saves the current scene mode, to return to it later, with result and choice as they are now. */
 void Scene_Push(void) {
-    u32 base = (u32)&gSave_SceneStack;    /* held as a number: the original register order */
+    u32 base = (u32)&gSave.sceneStack;    /* held as a number: the original register order */
     u32 depth = ((SceneStack *)base)->depth;
     SavedScene *scene;
 

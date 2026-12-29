@@ -1,9 +1,7 @@
 #include "../game/ov002_turn.h"
 #include "game/ov002_result.h"
-
-extern void Ov002_ShowPrompt(int player, int text);
-extern int Ov002_AskYesNo(int text);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
+#include "../game/ov002_prompt.h"
+#include "../game/ov002_queue.h"
 
 void Ov002_ConfirmSurrender(void) {
     switch (DUEL.actionState) {

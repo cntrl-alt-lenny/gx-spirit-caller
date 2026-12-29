@@ -1,5 +1,6 @@
-extern int SOCL_CalmDown(void);
-extern int SOC_CleanUpSockets(void);
+#include "game/dwc_ap.h"
+#include "game/gs_sockets.h"
+#include "game/socket_service.h"
 
 int DwcAp_TrySocketShutdown(void) {
     int r;

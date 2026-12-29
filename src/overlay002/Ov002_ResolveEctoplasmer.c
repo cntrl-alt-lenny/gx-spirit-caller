@@ -1,11 +1,9 @@
 #include "game/ov002_chain.h"
+#include "game/ov002_costs.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_request.h"
 
 extern int Card_GetAttack(int id);
-extern int Ov002_IsSlotUnaffectedByEffect(Ov002Effect *effect, int player, int slot);
-extern int Ov002_TributeSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_DealEffectDamage(Ov002Effect *effect, int side, int amount);
-extern int Ov002_CountFittingSlots(Ov002Effect *effect);
-extern void Ov002_RequestChooseEffectTarget(int player, int effectId, int value);
 int Ov002_ResolveEctoplasmer(Ov002Effect *self) {
  int player, slot, amount;
  int pair;

@@ -1,11 +1,9 @@
 #include "../game/ov002_chain.h"
-
-extern int Ov002_CanActivateReviveUnmarkedSelf(Ov002Effect *effect, Ov002Effect *context);
-extern void Ov002_QueueAddSlotEffectForCopy(int copy, int effect, int kindAndParameter,
-        unsigned short value);
-extern int Ov002_FindInGrave(int player, int copy);
-extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+#include "../game/ov002_activation_summon.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_summon.h"
+#include "../game/ov002_summon_rules.h"
 
 /* Puts a lasting effect on this copy of the card, then summons it from the graveyard if it may be
  * summoned. The effect is put on it either way. */

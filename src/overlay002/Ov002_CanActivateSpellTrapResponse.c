@@ -1,24 +1,18 @@
+#include "game/ov002_duel.h"
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_battle.h"
+#include "game/card_text.h"
+#include "game/ov002_activation.h"
+#include "game/ov002_choose_targets.h"
+#include "game/ov002_costs.h"
+#include "game/ov002_counters.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_summon_rules.h"
 
 extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetIcon(int id);
-extern int Card_IsMonster(int id);
 extern int Card_IsResponseTargetFor12DA(int x);
 extern int IsValue12D3Or147E(int card);
-extern int Ov002_GetSpellTrapThreatClass(Ov002Effect *effect);
-extern int Ov002_TargetsOneMonsterSlot(Ov002Effect *);
-extern int Ov002_CountFaceUpCardsOf(int player, int id);
-extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
-extern int Ov002_CountSpellCountersOf(int player);
-extern int Ov002_GetSpellCounterCost(Ov002Effect *effect);
-extern int Ov002_HasDiscardCostCards(int player, int count, int excludedCopy, int monstersOnly,
-        int spellsOnly);
-extern int Ov002_HasSendableHandCost(int player, int remaining, int excluded, int check, int kind);
-extern int Ov002_CountHandExceptSource(Ov002Effect *effect, int player);
-extern int Ov002_CanActivateWithDiscardCost(Ov002Effect *effect, Ov002Effect *unusedContext);
-extern int Ov002_CanActivateWithListableOtherHandCard(Ov002Effect *effect, Ov002Effect *unusedContext);
-extern char gOv002_HandCounts[];
 
 /* The previous link must come from the Spell/Trap table on the field. */
 int Ov002_CanActivateSpellTrapResponse(Ov002Effect *effect, Ov002Effect *previous) {
@@ -233,7 +227,7 @@ int Ov002_CanActivateSpellTrapResponse(Ov002Effect *effect, Ov002Effect *previou
         }
         switch (previous->id) {
         case THE_CHEERFUL_COFFIN:
-            if (*(int *)(gOv002_HandCounts + ((1 - effect->player) & 1) * 0x868) == 0) {
+            if ((int)gOv002_Duel.players[(1 - effect->player) & 1].handCount == 0) {
                 return 0;
             }
             break;

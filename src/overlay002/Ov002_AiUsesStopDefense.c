@@ -1,10 +1,8 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_core.h"
-
-extern int Ov002_CanStillEnterBattlePhase(int player);
-extern int Ov002_CountMonsters(int player);
-extern int Ov002_GetSlotAttack(int player, int slot);
-extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats);
+#include "game/ov002_attack.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_slot_stats.h"
 
 int Ov002_AiUsesStopDefense(Ov002Effect *effect) {
     int out[11];

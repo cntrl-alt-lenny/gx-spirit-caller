@@ -1,4 +1,9 @@
 /* The first eligible reward gets the roll. A failed roll does not try a later reward. */
+#include "game/duelist.h"
+#include "game/spirit_tables.h"
+#include "game/story_chapters.h"
+#include "game/story_events.h"
+#include "game/system_calls.h"
 #include "game/system_work.h"
 
 typedef unsigned long long u64;
@@ -6,26 +11,8 @@ struct Rng {
     u64 state, mult, add;
 };
 extern struct Rng gRandom;
-extern int SysWork_GetDuelistThunk(void);
-extern unsigned int StoryEvent_GetTrigger(StoryRequest *event);
-extern int Duelist_GetPerson(int duelist);
-extern unsigned int Duelist_GetArea(int duelist);
 extern int SysWork_GetPointDistance(void);
-extern int Story_GetChapter(void);
-extern int Story_GetPart(void);
 extern int Ov000_HasDuelScript(int chapter, int part, int duelist, int);
-extern unsigned int SysWork_GetDuelResult(void);
-extern int Duelist_IsSpirit(int id);
-extern int Spirit_GetObtainChance(int duelist);
-extern unsigned int Duelist_GetMissingItems(int duelist);
-extern int Duelist_GetClosetItemChance(int);
-extern int Duelist_IsPlaceVisible(int duelist);
-extern int Duelist_CanRollPlaceReveal(int duelist);
-extern int Duelist_GetPlaceRevealChance(int);
-extern int Duelist_GetBaseRecipeChance(int duelist);
-extern int Duelist_HasReceivedRecipe(int duelist);
-extern int Duelist_GetRecipeRewardChance(int id);
-extern int Duelist_GetCardGiftChance(int duelist);
 
 #define RANDOM() (gRandom.state = \
     gRandom.mult * gRandom.state + gRandom.add, \

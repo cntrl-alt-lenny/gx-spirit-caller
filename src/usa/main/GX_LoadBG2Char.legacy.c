@@ -1,3 +1,4 @@
+#include "../game/display_load.h"
 #include <nitro/g2.h>
 #include <nitro/mi.h>
 

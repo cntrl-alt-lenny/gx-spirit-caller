@@ -1,11 +1,7 @@
+#include "game/story_chapters.h"
+#include "game/story_events.h"
+#include "game/system_calls.h"
 #include "game/system_work.h"
-
-extern int SysWork_GetDuelistThunk(void);
-extern u32 StoryEvent_GetTrigger(StoryRequest *event);
-extern void Story_DispatchChapter(StoryRequest *event);
-extern int StoryEvent_CheckDuelist(StoryRequest *event);
-extern int StoryEvent_CheckGoHome(StoryRequest *event);
-extern int StoryEvent_CheckGoToSchool(StoryRequest *event);
 
 void StoryEvent_Prepare(StoryRequest *event) {
     int duelist, home, school;

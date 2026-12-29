@@ -1,23 +1,9 @@
+#include "game/texture_vram.h"
 #include "game/object3d.h"
 #include <nitro/gx_load.h>
 #include <nitro/os_cache.h>
 
-typedef struct {
-    s8 format;
-    char pad01[11];
-    u32 pixelBytes;
-} TextureSize;
-
-/* The first count check starts inside the upload array. */
-extern struct {
-    char pad[0x40];
-    u16 firstUpload, nextUpload, uploadCount;
-} data_0218fcc8;
-
-extern VramBlock *TextureVram_FindReusableTexture(ModelTexture *query);
-extern VramBlock *TextureVram_FindReusablePalette(ModelPalette *query);
-extern int TextureVram_AcquireBlock(void *item, VramBlock *node, int kind, int locked, int notShared);
-extern unsigned int TextureVram_FindTextureSpace(TextureSize *texture);
+extern unsigned int TextureVram_FindTextureSpace(ModelTexture *texture);
 extern unsigned int TextureVram_FindPaletteSpace(ModelPalette *q);
 extern void TextureVram_FatalErrorStub(void);
 
@@ -25,7 +11,7 @@ int TextureVram_ProcessUpload(void) {
     TextureVram *vram = &gTextureVram;
     VramUpload *upload;
 
-    if (data_0218fcc8.uploadCount == 0) {
+    if (vram->uploadCount == 0) {
         return 0;
     }
     if (vram->nextUpload == vram->firstUpload) {
@@ -57,7 +43,7 @@ int TextureVram_ProcessUpload(void) {
                             object->textureMovePending = 0;
                         }
                     } else {
-                        address = TextureVram_FindTextureSpace((TextureSize *)item);
+                        address = TextureVram_FindTextureSpace(item);
                     }
                     if (address == 0x80000) {
                         TextureVram_FatalErrorStub();

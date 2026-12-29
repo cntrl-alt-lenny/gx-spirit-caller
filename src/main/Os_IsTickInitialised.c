@@ -5,6 +5,8 @@
  * the cluster shape-discrimination intel.
  */
 
+#include "game/system_start.h"
+
 extern char gOSi_IsTickInitialised[];
 
 unsigned int Os_IsTickInitialised(void) {

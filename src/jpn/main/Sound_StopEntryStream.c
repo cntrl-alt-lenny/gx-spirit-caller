@@ -1,5 +1,6 @@
+#include "../game/sound_stream.h"
+
 struct SoundStreamPlayer;
-extern void Sound_StopStream(struct SoundStreamPlayer *player, int fadeFrames);
 
 void Sound_StopEntryStream(struct SoundStreamPlayer **p, int fadeFrames) {
     struct SoundStreamPlayer *t = *p;

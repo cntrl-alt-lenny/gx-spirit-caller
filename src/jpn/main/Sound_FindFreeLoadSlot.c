@@ -1,6 +1,5 @@
 #include "../game/sound.h"
 
-extern SoundReadSlot gSoundReadSlots[];
 
 /* A free one of the two slots for the priority of the block. */
 SoundReadSlot *Sound_FindFreeLoadSlot(SoundArcBlock *block) {

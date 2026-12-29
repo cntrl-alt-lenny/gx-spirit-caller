@@ -247,22 +247,7 @@ struct CommandPacket {
     } args;
 };
 
-/* What SOCL_Startup is given. SOC_Startup builds it in gSocStartupConfig, 0x38 bytes. */
-typedef struct SoclConfig {
-    int useDhcp;               /* 0x00 */
-    unsigned int address;      /* 0x04: this and the next four count without DHCP */
-    unsigned int subnetMask;   /* 0x08 */
-    unsigned int gateway;      /* 0x0c */
-    unsigned int nameServers[2]; /* 0x10 */
-    void *(*alloc)(unsigned int size); /* 0x18 */
-    void (*free)(void *block);   /* 0x1c */
-    int commandPacketCount;      /* 0x20 */
-    int receiveBufferSize;       /* 0x24: 0 for the default; packets of all sockets arrive there */
-    void *receiveBuffer;         /* 0x28: NULL: it is allocated */
-    int unk2c;                   /* 0x2c: 0 for 11; goes to CPS_SetThreadPriority */
-    int unk30;                   /* 0x30: 0 for 0x240; less 0x28 it becomes gCpsMss */
-    int streamRecvBufferSize; /* 0x34: 0 for the default */
-} SoclConfig;
+#include "../game/socket_config.h"
 
 /* An address as the SOC_ functions take it, port and address in network byte order. */
 #include "game/socket_address.h"
@@ -316,7 +301,7 @@ enum {
     DHCP_RESPONSE_OTHER = 3
 };
 
-/* In halves and bytes, because the buffer gDhcpSendBuffer is not at a multiple of 4. */
+/* In halves and bytes, because the DHCP send buffer is not at a multiple of 4. */
 typedef struct DhcpMessage {
     u8 op;                /* 0x00 */
     u8 hardwareType;      /* 0x01 */
@@ -338,25 +323,16 @@ typedef struct DhcpMessage {
 
 /* ---- Data ---- */
 
-extern SoclConfig *gSoclConfig; /* the configuration in use, or NULL */
-/* Made at startup; its send pipe serves sockets without one. SOCL_ERROR_NO_MEMORY (-49) if making it
- * failed. */
-extern Socket *gSoclStartupSocket;
 extern void *gSoclCommandPacketBuffer;       /* the block of the command packets */
 extern SocketSettings gSoclSocketConfig; /* settings of a stream socket */
 extern SocketSettings gSoclDatagramSocketConfig;     /* settings of a datagram socket */
 
-extern unsigned int gOwnIpAddress;
-extern unsigned int gSubnetMask;    /* the subnet mask */
-extern unsigned int gDhcpServerAddress;    /* the DHCP server */
-extern unsigned int gGatewayIpAddress;    /* the gateway */
-extern unsigned int gDhcpRequestedIpAddress;    /* the address that the DHCP server has offered */
+#include "../game/cps_addresses.h"
 extern unsigned int gDhcpRetryDelay;    /* seconds; dhcp_request_server halves it after a failure */
 extern unsigned int gDhcpLeaseTime;    /* the lease time in seconds */
 extern CpsRandom gCpsRandom;
 extern u8 gOwnMacAddress[];             /* the console's own MAC address */
 extern int (*gCpsLinkIsOnFunc)(void);     /* 0 when the wireless link is down */
-extern u8 gDhcpSendBuffer[];             /* the DHCP message to send */
 
 /* ---- Functions ---- */
 

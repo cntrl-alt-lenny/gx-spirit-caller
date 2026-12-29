@@ -1,4 +1,10 @@
 #include "game/ov002_effect_steps.h"
+#include "game/ov002_dialog_text.h"
+#include "game/ov002_events.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_request.h"
+#include "game/ov002_start_effect.h"
 
 /* Bits for Ov002_AskFromFourOptions. The third option is to do nothing, and always there. */
 enum { OPTION_FIRST = 1, OPTION_SECOND = 2, OPTION_NONE = 4 };
@@ -7,17 +13,7 @@ enum { TEXT_NO_OPTION = 0x1ac };            /* what Ov002_GetEffectOptionMessage
 #define HAND_COUNT(p) (DUEL.players[(p) & 1].handCount)
 #define DECK_COUNT(p) (DUEL.players[(p) & 1].deckCount)
 
-extern int Ov002_IsTriggerEventMissing(Ov002Effect *self);
-extern int Ov002_CountFaceUpMonstersWhere(int player, int (*test)(int cardId));
 extern int Card_IsElementalOrDestinyHero(int id);
-extern int Ov002_CountMonsters(int player);
-extern int Ov002_CountFittingSlotsOf(Ov002Effect *effect, int player);
-extern int Ov002_GetEffectOptionMessage(int id, int index);
-extern int Ov002_AskFromFourOptions(int text, int first, int second, int third, int fourth,
-        u32 flags);
-extern void Ov002_RequestShowSelection(int player, int effectId, int selection);
-extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern void Ov002_QueueLoseLifePointsAsCost(int player, int amount);
 
 /* Offers the two effects of the card, as far as each is possible, and shows the other player what
  * was chosen. targets[2] keeps the option, counted from 1. The Winged Dragon of Ra also pays here:

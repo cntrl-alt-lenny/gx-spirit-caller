@@ -1,4 +1,5 @@
-extern unsigned int SOCL_GetHostID(void);
+#include "../game/gs_sockets.h"
+#include "../game/sockets.h"
 
 unsigned int SOC_GetHostID(void) {
     unsigned int v = SOCL_GetHostID();

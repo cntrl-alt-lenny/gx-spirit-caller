@@ -1,49 +1,101 @@
 #include "../game/buddy_service.h"
 
 extern char gGpiCallbackNotNullAssert[], gGpiCallbackFileName[], gGpiCallbackArgAssertText[];
-/* The answers, as far as their blocks are freed here. */
-typedef struct { int x0; int count; void *items; void *xc; void *x10; } Data;
-typedef struct { char pad[0x38]; int count; void **a; void **b; } Arrays;
+
+typedef struct {
+    int profileId;
+    int date;
+    char *text;
+} TextReply;
+
+typedef struct {
+    int result;
+    char email[GP_EMAIL_SIZE];
+    int count;
+    char **nicks;
+    char **uniqueNicks;
+} NicksReply;
+
+typedef struct {
+    int profileId;
+    char nick[GP_NICK_SIZE];
+    int statusCode;
+    char status[GP_STATUS_SIZE];
+} ProductPlayer;
+
+typedef struct {
+    int result;
+    int productId;
+    int count;
+    ProductPlayer *players;
+} ProductPlayersReply;
+
+typedef struct {
+    int result;
+    int count;
+    GpProfileMatch *profiles;
+} OthersReply;
+
+typedef struct {
+    int result;
+    int numSuggestedNicks;
+    char **suggestedNicks;
+} UniqueNicksReply;
+
+typedef struct {
+    char pad[0x10];
+    void *unk10;
+} Reply7;
 
 void Gpi_InvokeCallback(GpConnection **connection, GpQueuedCallback *item) {
-    if (item->callback.function == 0) Assert_Fail(gGpiCallbackNotNullAssert, gGpiCallbackFileName, 0, 0x6e);
-    if (item->reply == 0) Assert_Fail(gGpiCallbackArgAssertText, gGpiCallbackFileName, 0, 0x6f);
+    if (item->callback.function == 0) {
+        Assert_Fail(gGpiCallbackNotNullAssert, gGpiCallbackFileName, 0, 0x6e);
+    }
+    if (item->reply == 0) {
+        Assert_Fail(gGpiCallbackArgAssertText, gGpiCallbackFileName, 0, 0x6f);
+    }
     item->callback.function(connection, item->reply, item->callback.user);
     if (item->kind == CALLBACK_BUDDY_MESSAGE) {
-        GsMem_Free(((Data *)item->reply)->items);
-        ((Data *)item->reply)->items = 0;
+        GsMem_Free(((TextReply *)item->reply)->text);
+        ((TextReply *)item->reply)->text = 0;
     } else if (item->kind == CALLBACK_NICKS) {
-        Arrays *p = item->reply;
+        NicksReply *reply = item->reply;
         int i;
-        for (i = 0; i < p->count; i++) {
-            GsMem_Free(p->a[i]);
-            p->a[i] = 0;
-            GsMem_Free(p->b[i]);
-            p->b[i] = 0;
+        for (i = 0; i < reply->count; i++) {
+            GsMem_Free(reply->nicks[i]);
+            reply->nicks[i] = 0;
+            GsMem_Free(reply->uniqueNicks[i]);
+            reply->uniqueNicks[i] = 0;
         }
-        GsMem_Free(p->a);
-        p->a = 0;
-        GsMem_Free(p->b);
-        p->b = 0;
+        GsMem_Free(reply->nicks);
+        reply->nicks = 0;
+        GsMem_Free(reply->uniqueNicks);
+        reply->uniqueNicks = 0;
     } else if (item->kind == CALLBACK_PRODUCT_PLAYERS) {
-        Data *p = item->reply;
-        GsMem_Free(p->xc);
-        p->xc = 0;
+        ProductPlayersReply *reply = item->reply;
+        GsMem_Free(reply->players);
+        reply->players = 0;
     } else if (item->kind == 7) {
-        Data *p = item->reply;
-        if (p->x10 != 0) { GsMem_Free(p->x10); p->x10 = 0; }
-    } else if (item->kind == CALLBACK_OTHERS) {
-        Data *p = item->reply;
-        if (p->items != 0) { GsMem_Free(p->items); p->items = 0; }
-    } else if (item->kind == CALLBACK_UNIQUE_NICKS) {
-        Data *p = item->reply;
-        int i;
-        for (i = 0; i < p->count; i++) {
-            GsMem_Free(((void **)p->items)[i]);
-            ((void **)p->items)[i] = 0;
+        Reply7 *reply = item->reply;
+        if (reply->unk10 != 0) {
+            GsMem_Free(reply->unk10);
+            reply->unk10 = 0;
         }
-        GsMem_Free(p->items);
-        p->items = 0;
+    } else if (item->kind == CALLBACK_OTHERS) {
+        OthersReply *reply = item->reply;
+        if (reply->profiles != 0) {
+            GsMem_Free(reply->profiles);
+            reply->profiles = 0;
+        }
+    } else if (item->kind == CALLBACK_UNIQUE_NICKS) {
+        UniqueNicksReply *reply = item->reply;
+        int i;
+        for (i = 0; i < reply->numSuggestedNicks; i++) {
+            GsMem_Free(reply->suggestedNicks[i]);
+            reply->suggestedNicks[i] = 0;
+        }
+        GsMem_Free(reply->suggestedNicks);
+        reply->suggestedNicks = 0;
     }
     GsMem_Free(item->reply);
     item->reply = 0;

@@ -1,3 +1,5 @@
+#include "game/scene2d.h"
+
 extern unsigned int Sound_NormaliseSoundId(unsigned int a);
 struct SoundEntry;
 extern struct SoundEntry *Sound_PreparePlaybackEntry(int id, int slot, int fadeFrames, int options);

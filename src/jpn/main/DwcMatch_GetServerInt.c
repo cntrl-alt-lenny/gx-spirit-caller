@@ -1,9 +1,8 @@
+#include "../game/dwc_status.h"
+#include "../game/server_browser.h"
 #include "../game/dwc_match.h"
 
-extern int Dwc_HasError(void);
 struct GsServer;
-extern struct GsServer *GsBrowser_GetServer(struct GsBrowser *browser, int index);
-extern int GsServer_GetIntField(struct GsServer *server, const unsigned char *name, int fallback);
 
 /* An integer key of the server at `index` of the list, or `fallback`. */
 int DwcMatch_GetServerInt(int index, const unsigned char *name, int fallback) {

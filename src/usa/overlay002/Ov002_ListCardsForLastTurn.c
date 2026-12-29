@@ -1,11 +1,10 @@
 #include "game/ov002_areas.h"
 #include "../game/ov002_duel.h"
 #include "game/card_ids.h"
-
-extern int Card_IsMonster(int id);
-extern int Ov002_CanSpecialSummonCard(int player, int cardId);
-extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
+#include "../game/card_text.h"
+#include "../game/ov002_list_actions.h"
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_summon_rules.h"
 
 /* Lists the Deck monsters that can be Special Summoned, leaving out copies recorded under
  * Parasite Paracide. */

@@ -1,10 +1,7 @@
 #include "../game/ov002_chain.h"
 #include "../game/ov002_turn.h"
-
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_CanActivateSlotAgainstEffect(int player, int side, int zone, Ov002Effect *other);
-extern int Ov002_CanActivateHandAgainstEffect(int player, int index, Ov002Effect *other);
-extern int Ov002_IsChainReplyException(u16 *linkId, int replyId);
+#include "../game/ov002_activation.h"
+#include "../game/ov002_slot_stats.h"
 
 int Ov002_HasChainReply(Ov002Effect *link, int player, int applyFilter) {
     int restricted = 0;

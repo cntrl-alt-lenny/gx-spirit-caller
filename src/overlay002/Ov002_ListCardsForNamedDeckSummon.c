@@ -1,7 +1,7 @@
 #include "game/ov002_effect_steps.h"
+#include "game/ov002_summon_rules.h"
 
 extern int Card_HasSameName(int first, int second);
-extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
 
 void Ov002_ListCardsForNamedDeckSummon(int player, int effectId, int unusedFilter) {
     unsigned i;

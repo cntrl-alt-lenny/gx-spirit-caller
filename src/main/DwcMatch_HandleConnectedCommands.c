@@ -1,8 +1,7 @@
+#include "game/dwc_status.h"
 #include <nitro/os_time.h>
 
 #include "game/dwc_match.h"
-
-extern int Dwc_GetSessionState(void);
 
 /* Handles the three drop-a-player commands from `profileId`. `value` is the profile id of the
  * player to drop; only DWC_CMD_DROP_PEER carries it. Returns 0 when the matching has failed. */

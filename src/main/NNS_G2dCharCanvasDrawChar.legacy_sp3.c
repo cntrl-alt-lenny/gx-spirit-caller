@@ -1,11 +1,9 @@
+#include "game/font_drawing.h"
 #include "game/tile_surface.h"
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef signed char s8;
 typedef unsigned char u8;
-
-extern u16 NNS_G2dFontFindGlyphIndex(G2dFont *o, u32 key);
-extern s8 *NNS_G2dFontGetCharWidthsFromIndex(G2dFont *o, u32 key);
 
 int NNS_G2dCharCanvasDrawChar(TileSurface *charCanvas, G2dFont *font, int x, int y, int colour, u16 key) {
     Glyph out;

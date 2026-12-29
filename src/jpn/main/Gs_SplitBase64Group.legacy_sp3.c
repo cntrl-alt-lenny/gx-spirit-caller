@@ -1,3 +1,5 @@
+#include "../game/gs_encoding.h"
+
 void Gs_SplitBase64Group(char *src, unsigned char *dst, int len) {
     unsigned char buf[4];
     int i;

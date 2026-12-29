@@ -1,9 +1,6 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_IsTargetPicked(void);
-extern int Ov002_SendSlotWithoutSourceId(Ov002Effect *effect, int player, int slot);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
+#include "../game/ov002_events.h"
+#include "../game/ov002_leave_field.h"
 
 int Ov002_StartCathedralOfNobles(Ov002Effect *effect) {
     switch (EFFECTS.startState) {

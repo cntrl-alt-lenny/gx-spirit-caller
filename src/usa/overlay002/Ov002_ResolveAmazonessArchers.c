@@ -1,13 +1,9 @@
 #include "../game/ov002_field.h"
 #include "../game/ov002_duel.h"
 #include "../game/ov002_effect.h"
-
-extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource,
-        u16 kindAndParameter, u16 value);
-extern void Ov002_FlipCardByEffect(const Ov002Effect *effect, int player, int slot, int checkFlip);
-extern int Ov002_TryChangePosition(Ov002Effect *effect, int player, int slot, int toggleFace,
-        int minFlipKind);
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
+#include "../game/ov002_effects.h"
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_summon.h"
 
 int Ov002_ResolveAmazonessArchers(Ov002Effect *effect) {
     unsigned int id;

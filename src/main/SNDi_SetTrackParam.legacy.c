@@ -1,3 +1,4 @@
+#include "game/sound_commands.h"
 #include <nitro/snd.h>
 
 void SNDi_SetTrackParam(int playerNumber, int trackMask, int param, int value, int flag) {

@@ -1,3 +1,4 @@
+#include "../game/sequence_player.h"
 #include <nnsys/snd.h>
 #include "../game/library_objects.h"
 

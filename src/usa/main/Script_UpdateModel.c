@@ -1,3 +1,4 @@
+#include "../game/object_model.h"
 #include "../game/display_tables.h"
 
 #include "../game/script_objects.h"
@@ -51,20 +52,6 @@ enum {
 
 /* Where MODEL_SET_TEXTURE_FILE takes the name from. */
 enum { NAME_IN_COMMAND, NAME_FROM_LIST, NAME_FROM_PATHS };
-
-extern int Object3d_SetTextureOverride(Object3d *object, int index, int address,
-    ModelTexture *texture);
-extern int Object3d_RequestTextureMove(Object3d *object, int index, u32 address, int mode);
-extern int Object3d_SetPaletteOverride(Object3d *object, int index, int address);
-extern int Object3d_RequestPaletteMove(Object3d *object, int index, u32 address, int mode);
-extern int Object3d_AdjustPaletteBrightness(Object3d *object, int index, int amount);
-extern int Object3d_DiscardPaletteBackup(Object3d *object);
-extern int Object3d_SetNodeVisibilityMask(Object3d *object, int bit, int enabled);
-extern int Object3d_SetMaterialEnableMask(Object3d *object, int bit, int enabled);
-extern int Object3d_SetAlphaScaleMask(Object3d *object, int bit, int enabled);
-extern int Object3d_SetZeroAlphaMask(Object3d *object, int bit, int enabled);
-extern int Object3d_SetMaterialLights(Object3d *object, int index, u32 flags);
-extern int Object3d_SetTextureMatrixOverride(Object3d *object, int index, int value);
 
 /* The value of an operand: word & 0xffff, or a half of a later word, read as mode says. */
 #define OPERAND(mode, half) ScriptObject_ReadOperand(&model->state, mode, (u16)(half))
@@ -318,7 +305,7 @@ int Script_UpdateModel(ScriptModel *model) {
             int n = OPERAND(OPERAND_MODE(word), word);
 
             if (!model->isMesh) {
-                Object3d_SetTextureMatrixOverride(model->resources.object, n, model->state.pc[1]);
+                Object3d_SetTextureMatrixOverride(model->resources.object, n, (Matrix44 *)model->state.pc[1]);
             }
             model->state.pc += 2;
             break;

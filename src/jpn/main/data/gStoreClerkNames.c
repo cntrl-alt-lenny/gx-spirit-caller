@@ -1,3 +1,5 @@
+#include "game/ov002_decision_cards.h"
+#include "game/ov002_effect_cards.h"
 #include "../../game/script_names.h"
 #include "../../game/spirit_tables.h"
 #include "game/card_ids.h"
@@ -18,12 +20,12 @@ const SpiritTitleIds gPlayerTitleRequiredSpirits = { {
     76, 78, 79, 80, 81, 82, 83, 85, 86, 88, 89, 90, 91,
 }, 0 };
 const unsigned short gSpiritCardIds[] = {
-    0xfce, 0xfd3, 0x11b2,
-    0x11c2, 0x11c3, 0x1649,
-    0x1757, 0x190b, 0x190d,
-    0x191c, 0x191d, ADHESIVE_EXPLOSIVE,
-    0x19cc, BATTERYMAN_D, 0x1a8f,
-    BLAST_ASMODIAN, 0x18aa, 0x16b3,
+    DRAGON_PIPER, OSCILLO_HERO_2, STAR_BOY,
+    SKELENGEL, HANE_HANE, ACROBAT_MONKEY,
+    WHITE_MAGICIAN_PIKERU, SOITSU, JERRY_BEANS_MAN,
+    BATTERYMAN_C, EBON_MAGICIAN_CURRAN, ADHESIVE_EXPLOSIVE,
+    BEELZE_FROG, BATTERYMAN_D, BABYCERASAURUS,
+    BLAST_ASMODIAN, WINGED_KURIBOH, OJAMA_YELLOW,
 };
 
 const IdList gPlayerTitleRequiredPeople = {

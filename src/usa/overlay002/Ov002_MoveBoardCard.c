@@ -2,17 +2,10 @@ struct Ov002BoardView;
 #include "../game/ov002_board_copy.h"
 #include "../game/ov002_field.h"
 #include "../game/ov002_view.h"
+#include "../game/scene2d.h"
 
 extern int Card_IsToken(int id);
 struct SoundEntry;
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
-extern Ov002BoardCard *Ov002_FetchBoardCardEntry(Ov002BoardEntries *board, int player, int area,
-        int index);
-extern void Ov002_AddCardToHandView(Ov002HandView *hand, Ov002BoardCard *src);
-extern void Ov002_RemoveCardFromHandView(Ov002HandView *hand, int index);
-extern void Ov002_AddCardToPileView(Ov002PileView *pile, Ov002BoardCard *src, int onTop);
-extern void Ov002_RemoveCardFromPileView(Ov002PileView *pile);
-extern void Ov002_SetBoardCursor(struct Ov002BoardMarkers *board, int player, int area, int index);
 
 void Ov002_MoveBoardCard(Ov002BoardMarkers *board, int cardId, Ov002BoardLocation *src,
         Ov002BoardLocation *dst) {

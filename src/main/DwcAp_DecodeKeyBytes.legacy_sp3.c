@@ -1,7 +1,6 @@
+#include "game/dwc_ap.h"
 #include "game/network_tables.h"
 #include "game/data_strings.h"
-
-extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
 
 void DwcAp_DecodeKeyBytes(unsigned char *in, unsigned char *out) {
     unsigned char tmp[13];

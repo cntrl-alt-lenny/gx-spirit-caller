@@ -1,7 +1,6 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_GetFittingSlots(void *effect);
-extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_resolve_moves.h"
 
 int Ov002_ResolveDestroyFittingSlots(Ov002Effect *effect, Ov002Effect *unusedPrevious) {
     Ov002_DestroySlots(effect, Ov002_GetFittingSlots(effect));

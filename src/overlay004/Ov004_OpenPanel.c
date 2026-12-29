@@ -22,7 +22,7 @@ void Ov004_OpenPanel(int player) {
     }
     if (player == PLAYER_SELF) {
         Text_SetLanguage(gSave.nameLanguage);
-        Ov004_LoadPanelText(0, gSave_Name);
+        Ov004_LoadPanelText(0, gSave.name);
     } else {
         Text_SetLanguage(gSharedState_NameLanguages[Link_IsHost()]);
         Ov004_LoadPanelText(1, gSharedState_PlayerNames[Link_IsHost()]);
@@ -32,14 +32,14 @@ void Ov004_OpenPanel(int player) {
         if (player != PLAYER_SELF) {
             level = gSharedState.opponentLevel;
         } else {
-            level = data_0210594c->wifiLevel;
+            level = gSave.wifiLevel;
         }
         sprintf(levelText, gOv004_LevelFormat, GameText_Get(TEXT_WIFI_LEVEL), level);
     } else {
         if (player != PLAYER_SELF) {
             level = gSharedState.opponentLevel;
         } else {
-            level = data_0210594c->level;
+            level = gSave.level;
         }
         sprintf(levelText, gOv004_LevelFormat, GameText_Get(TEXT_SCHOOL_LEVEL), level);
     }

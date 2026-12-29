@@ -1,35 +1,17 @@
 #include "../game/ov002_chain.h"
 #include "../game/ov002_turn.h"
 #include "../game/ov002_battle.h"
+#include "../game/ov002_dialog_text.h"
+#include "../game/ov002_prompt.h"
 
 extern unsigned char gOv002_DialogLineBreak[];
-typedef union {
-    unsigned int raw;
-    struct {
-        unsigned int p0 : 9;
-        unsigned int b9 : 1;
-        unsigned int p1 : 5;
-        unsigned int b15 : 1;
-        unsigned int b16 : 1;
-        unsigned int p2 : 4;
-        unsigned int b21 : 1;
-        unsigned int p3 : 10;
-    } b;
-    struct {
-        unsigned int p0 : 19;
-        unsigned int kind : 4;
-        unsigned int p1 : 9;
-    } k;
-} Packed;
-extern void Ov002_CopyDialogText(char *destination, unsigned int text);
-extern void Ov002_AppendDialogText(char *destination, unsigned int text);
 
 /* The first event supplies the text for the entire group. */
 void Ov002_FormatEventReplyPrompt(char *prompt) {
     int message = 0;
     int event;
 
-    Packed details;
+    Ov002EventDetail details;
     *(unsigned short *)prompt = 0;
     if (EFFECTS.eventCount != 0) {
         event = EFFECTS.events[0];
@@ -65,7 +47,7 @@ void Ov002_FormatEventReplyPrompt(char *prompt) {
         case 31:
         case 32:
         case 33: {
-            Packed *selection = &details;
+            Ov002EventDetail *selection = &details;
             switch (event) {
             case 6:
                 message = 0xfc;
@@ -93,7 +75,7 @@ void Ov002_FormatEventReplyPrompt(char *prompt) {
                 break;
             }
             Ov002_CopyDialogText(prompt, message + ((DUEL_INFO.localPlayer ^ 1) ==
-                                                           (selection->b.b9 ^ selection->b.b16)));
+                                                           (selection->player ^ selection->bit16)));
             break;
         }
         case EVENT_ATTACK:
@@ -116,7 +98,8 @@ void Ov002_FormatEventReplyPrompt(char *prompt) {
             Ov002_CopyDialogText(prompt, 0x105);
             break;
         case EVENT_DAMAGE:
-            Ov002_CopyDialogText(prompt, 0xb9 + ((DUEL_INFO.localPlayer ^ 1) == details.b.b21));
+            Ov002_CopyDialogText(prompt,
+                    0xb9 + ((DUEL_INFO.localPlayer ^ 1) == details.damage.bits.target));
             break;
         case EVENT_DESTROYED:
             Ov002_CopyDialogText(prompt, 0xb8);
@@ -128,19 +111,19 @@ void Ov002_FormatEventReplyPrompt(char *prompt) {
             Ov002_CopyDialogText(prompt, 0xb3);
             break;
         case 16:
-            Ov002_CopyDialogText(prompt, 0xbd + ((DUEL_INFO.localPlayer ^ 1) == details.b.b16));
+            Ov002_CopyDialogText(prompt, 0xbd + ((DUEL_INFO.localPlayer ^ 1) == details.bit16));
             break;
         case 24:
             Ov002_CopyDialogText(prompt, 0xc4);
             break;
-        case 25:
-            Ov002_CopyDialogText(prompt, 0xc5 + ((DUEL_INFO.localPlayer ^ 1) == details.b.b9));
+        case EVENT_CARD_DRAWN:
+            Ov002_CopyDialogText(prompt, 0xc5 + ((DUEL_INFO.localPlayer ^ 1) == details.player));
             break;
-        case 27:
-            if (details.b.b15) {
+        case EVENT_SLOT_DEPARTURE:
+            if (details.departure.countsAsDestroyed) {
                 Ov002_CopyDialogText(prompt, 0x10b);
             } else {
-                switch (details.k.kind) {
+                switch (details.departure.destination) {
                 case HAND:
                     Ov002_CopyDialogText(prompt, 0xc7);
                     break;
@@ -154,7 +137,7 @@ void Ov002_FormatEventReplyPrompt(char *prompt) {
             Ov002_CopyDialogText(prompt, 0xc8);
             break;
         case 29:
-            Ov002_CopyDialogText(prompt, 0xc9 + ((DUEL_INFO.localPlayer ^ 1) == details.b.b9));
+            Ov002_CopyDialogText(prompt, 0xc9 + ((DUEL_INFO.localPlayer ^ 1) == details.player));
             break;
         case 30:
             Ov002_CopyDialogText(prompt, 0xcb);

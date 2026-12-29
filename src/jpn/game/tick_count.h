@@ -4,4 +4,6 @@
 /* Shared between the timer interrupt and normal code. */
 extern volatile unsigned long long gOsTickOverflows;
 
+extern unsigned int gOsTickResetPending;
+
 #endif

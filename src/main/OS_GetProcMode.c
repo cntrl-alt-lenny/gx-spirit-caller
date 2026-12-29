@@ -2,6 +2,8 @@
  * OS_DisableIrq's mrs/msr family — mrs is privileged, no C equivalent.
  */
 
+#include "game/system_start.h"
+
 asm int OS_GetProcMode(void) {
     nofralloc
     mrs     r0, cpsr

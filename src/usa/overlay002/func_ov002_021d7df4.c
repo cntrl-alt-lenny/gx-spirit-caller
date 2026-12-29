@@ -1,11 +1,12 @@
 #include "game/ov002_areas.h"
 #include "../game/ov002_chain.h"
 #include "game/ov002_command_ids.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_display_commands.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_queue_moves.h"
 
-extern int Ov002_FindInRemoved(u32 player, u32 copy);
 extern int Card_IsFusion(int id);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern void Ov002_QueueShowHandCard(int player, int copy);
 
 /* Returns a removed card to the hand, or a Fusion monster to the Extra Deck. 0 if it is not among
  * the removed cards. */

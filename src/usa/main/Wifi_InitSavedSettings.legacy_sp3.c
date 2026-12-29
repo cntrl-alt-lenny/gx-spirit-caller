@@ -1,6 +1,8 @@
+/* The work buffer is temporary. Release it even if initialisation fails. */
+
+#include "../game/dwc_status.h"
 #include "../game/wifi_settings.h"
 
-extern int Dwc_InitLibrary(void *self);
 extern int gWifiUserInfoStatus;
 
 int Wifi_InitSavedSettings(WifiSettingsAlloc alloc, WifiSettingsFree finish, int unused2) {

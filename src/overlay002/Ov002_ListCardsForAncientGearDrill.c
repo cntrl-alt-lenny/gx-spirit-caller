@@ -1,12 +1,11 @@
 #include "game/ov002_chain.h"
+#include "game/ov002_list_actions.h"
+#include "game/ov002_slot_stats.h"
 
 enum { ICON_FIELD = 2 };
 
 extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetIcon(int id);
-extern int Ov002_IsSpellTrapSetBlocked(int cardId);
-extern int Ov002_FindFreeSpellZone(int self);
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 
 void Ov002_ListCardsForAncientGearDrill(int player, int unusedCard, int unusedFilter) {
     int side = player & 1;

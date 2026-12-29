@@ -1,16 +1,14 @@
+#include "game/ov002_effect_cards.h"
 #include "game/ov002_duel.h"
 #include "game/ov002_core.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_slot_stats.h"
 
 extern int Card_GetAttack(int id);
 extern int Card_GetDefence(int id);
 extern int Card_IsHarpie(int id);
-extern int Ov002_GetEquippedSlot(int player, int slot);
-extern int Ov002_IsTrapMonster(int player, int slot);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_CountFaceUpMonstersWhere(int player, int (*fn)(int));
-extern int Ov002_CountRemovedByType(u32 player, u32 type);
-extern int Ov002_CountInGrave(int side, unsigned int id);
-extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats);
 void Ov002_ComputeBaseCardStats(int side, int slot, Ov002CardStats *out)
 {
     u32 flags;
@@ -41,20 +39,20 @@ void Ov002_ComputeBaseCardStats(int side, int slot, Ov002CardStats *out)
             }
         }
         break;
-    case 0x1472:
+    case EMBODIMENT_OF_APOPHIS:
         if (Ov002_IsTrapMonster(side, slot)) { out->baseAttack = 1600; out->baseDefense = 1800; }
         break;
-    case 0x14fc: swapped = 1; break;
-    case 0x1636:
+    case GRADIUS_OPTION: swapped = 1; break;
+    case METAL_REFLECT_SLIME:
         if (Ov002_IsTrapMonster(side, slot)) out->baseDefense = 3000;
         break;
     case 0x172f:
         if (Ov002_IsTrapMonster(side, slot)) { out->baseAttack = 1800; out->baseDefense = 500; }
         break;
-    case 0x1809:
+    case STRONGHOLD_THE_MOVING_FORTRESS:
         if (Ov002_IsTrapMonster(side, slot)) out->baseDefense = 2000;
         break;
-    case 0x1838:
+    case FUSILIER_DRAGON_THE_DUAL_MODE_BEAST:
         if (gOv002_Duel.players[side & 1].slots[slot].counter) { out->baseAttack /= 2; out->baseDefense /= 2; }
         break;
     case 0x1864:
@@ -63,13 +61,14 @@ void Ov002_ComputeBaseCardStats(int side, int slot, Ov002CardStats *out)
     case 0x18b0:
         if (active) out->baseDefense = Ov002_CountRemovedByType(side, 6) * 700;
         break;
-    case 0x18c5:
+    case KING_OF_THE_SKULL_SERVANTS:
         if (active) {
-            int a = Ov002_CountInGrave(side, 0xfbe);
-            out->baseAttack = a * 1000 + Ov002_CountInGrave(side, 0x18c5) * 1000;
+            int a = Ov002_CountInGrave(side, SKULL_SERVANT);
+            out->baseAttack = a * 1000 + Ov002_CountInGrave(side,
+                    KING_OF_THE_SKULL_SERVANTS) * 1000;
         }
         break;
-    case 0x18b4: case 0x18fb:
+    case 0x18b4: case UFOROID_FIGHTER:
         out->baseAttack = gOv002_Duel.players[side & 1].slots[slot].counter;
         out->baseDefense = gOv002_Duel.players[side & 1].slots[slot].counter;
         break;
@@ -84,7 +83,7 @@ void Ov002_ComputeBaseCardStats(int side, int slot, Ov002CardStats *out)
     case 0x1a1e:
         if (active && Ov002_CountFaceUpMonstersWhere(side, Card_IsHarpie) >= 2) { out->baseAttack *= 2; out->baseDefense *= 2; }
         break;
-    case 0x1a4e:
+    case CHIMERATECH_OVERDRAGON:
         out->baseAttack = gOv002_Duel.players[side & 1].slots[slot].counter * 800;
         out->baseDefense = gOv002_Duel.players[side & 1].slots[slot].counter * 800;
         break;
@@ -105,10 +104,10 @@ void Ov002_ComputeBaseCardStats(int side, int slot, Ov002CardStats *out)
         link = e->next;
         switch (kind) { case 2: case 4: case 5:
             switch (effect) {
-            case 0x12cb: case 0x19f1:
+            case SHIELD_SWORD: case 0x19f1:
                 if (!swapped) { int t = out->baseAttack; out->baseAttack = out->baseDefense; out->baseDefense = t; }
                 break;
-            case 0x14b0: out->baseAttack = e->value; break;
+            case AMAZONESS_SPELLCASTER: out->baseAttack = e->value; break;
             case 0x1602: case 0x1608:
                 e = &gOv002_Duel.nodes[link];
                 out->baseAttack = e->value;

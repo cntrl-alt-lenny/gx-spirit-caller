@@ -1,3 +1,4 @@
+#include "game/dwc_ap_scan.h"
 #include "game/dwc_session.h"
 
 unsigned char DwcAp_UpdateReadyFlagsAndCountUnready(DwcApWork *g) {

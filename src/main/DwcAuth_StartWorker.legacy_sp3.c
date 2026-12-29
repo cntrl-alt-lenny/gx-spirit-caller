@@ -1,8 +1,6 @@
 #include <nitro/os_sync.h>
 #include "game/dwc_http.h"
 
-extern void DwcAuth_RunWorker(void);
-
 void DwcAuth_StartWorker(void) {
     OS_InitMutex(&gDwcAuthWork->mutex);
     gDwcAuthWork->stop = 0;

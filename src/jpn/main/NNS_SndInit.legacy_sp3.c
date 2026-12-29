@@ -1,3 +1,5 @@
+#include "../game/sequence_player.h"
+#include "../game/sound_commands.h"
 #include "../game/library_objects.h"
 #include "../game/prototypes.h"
 
@@ -5,8 +7,6 @@ extern int gSndInitialized;
 
 extern PmCallback gSndBeginSleepCallback;
 extern PmCallback gSndWakeCallbackInfo;
-extern void SND_Init(void);
-extern void NNSi_SndPlayerInit(void);
 extern signed char data_021a474c;
 extern int data_021a4750;
 

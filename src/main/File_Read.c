@@ -1,9 +1,9 @@
+#include "game/alarm_ops.h"
+#include "game/system_start.h"
+#include "game/thread_ops.h"
 #include <nitro/fs.h>
 #include "game/file_system.h"
 
-extern int OS_IsThreadAvailable(void);
-extern unsigned int Os_IsTickInitialised(void);
-extern unsigned int OS_IsAlarmAvailable(void);
 extern int File_ReadInTimedChunks(int *pos, void *buf, int len, int wait);
 
 int File_Read(FsFile *file, void *dst, int length) {

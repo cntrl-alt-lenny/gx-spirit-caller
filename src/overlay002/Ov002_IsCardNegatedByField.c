@@ -1,10 +1,12 @@
 #include "game/ov002_chain.h"
 #include "game/ov002_decision_cards.h"
+#include "game/card_text.h"
+#include "game/ov002_recheck.h"
 
 #include "game/ov002_negation.h"
+
 extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetIcon(int id);
-extern int Card_IsMonster(int id);
 extern int IsValue12D3Or147E(int card);
 
 /* Whether an effect on the field negates this card of the player. */

@@ -1,8 +1,6 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_effects.h"
 
-extern int Ov002_AiAcceptsFieldDuplicate(Ov002Effect *effect, Ov002Effect *previous);
-
 /* Category 0 uses the duplicate rule. Otherwise a face-down monster with flag bit 8 is needed. */
 int Ov002_AiUsesShiftingShadows(Ov002Effect *effect, Ov002Effect *previous) {
     int i;

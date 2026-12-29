@@ -1,3 +1,4 @@
+#include "game/socket_service.h"
 #include <game/sockets.h>
 
 /* Starts to close a socket and does not wait for it; SOCL_IsClosed tells when it is done. */

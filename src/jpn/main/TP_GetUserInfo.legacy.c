@@ -1,3 +1,4 @@
+#include "../game/touch_panel.h"
 #include "../game/touch_calibration.h"
 
 typedef struct {
@@ -11,10 +12,6 @@ typedef struct {
     unsigned char g;
     unsigned char h;
 } Hdr;
-
-extern int TP_CalcCalibrateParam(TouchCalibration *out, unsigned short a, unsigned short b,
-        unsigned short sx1, unsigned short sy1, unsigned short e, unsigned short f,
-        unsigned short sx2, unsigned short sy2);
 
 int TP_GetUserInfo(TouchCalibration *out) {
     Hdr *hdr = (Hdr *)0x027ffc80;

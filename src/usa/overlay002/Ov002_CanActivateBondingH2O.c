@@ -1,7 +1,6 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_CanActivateSummonFromDeckOrList(Ov002Effect *effect, Ov002Effect *previous);
-extern int Ov002_CountFreeMonsterZonesFor(const void *unusedEffect, int player);
+#include "../game/ov002_activation_summon.h"
+#include "../game/ov002_field_counts.h"
 
 int Ov002_CanActivateBondingH2O(Ov002Effect *effect, Ov002Effect *previous) {
     if (Ov002_CanActivateSummonFromDeckOrList(effect, previous) == 0) {

@@ -1,12 +1,11 @@
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_battle.h"
+#include "../game/ov002_activation.h"
+#include "../game/ov002_attack.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_request.h"
 
-extern int Ov002_CanActivateOnOpposingAttack(Ov002Effect *effect, Ov002Effect *unusedContext);
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern void Ov002_RequestChangeControl(int player, int slot);
-extern int Ov002_CanAttack(int player, int slot, int mode); /* whether a monster can still attack */
-extern void Ov002_QueueCommand(u16 command, u16 a1, u16 a2, u16 a3);
-extern void Ov002_RequestDamageStep(u32 markAttackUsed);
+/* Ov002_CanAttack  whether a monster can still attack */
 
 /* Takes control of the targeted monster and makes the attacker attack it. */
 int Ov002_ResolveMagicalArmShield(Ov002Effect *effect, Ov002Effect *previous) {

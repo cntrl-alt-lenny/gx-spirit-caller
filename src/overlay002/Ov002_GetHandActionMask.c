@@ -1,25 +1,21 @@
+#include "game/ov002_effect_cards.h"
 #include "game/ov002_turn.h"
 #include "game/ov002_chain.h"
+#include "game/card_text.h"
+#include "game/ov002_costs.h"
+#include "game/ov002_selection.h"
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_slot_stats.h"
+#include "game/ov002_summon_rules.h"
 
 enum { SET_BACK_ROW_MASK = 0x80 };
-enum { COLD_WAVE = 0x1407 };
 enum { ICON_QUICK_PLAY = 5 };
 
 extern u32 Card_GetType(int id);
 extern u32 Card_GetIcon(int id);
-extern int Card_IsMonster(int id);
 extern int Card_IsSpecialSummonOnly(int card);
 extern int Card_HasHandActivation(int x);
 extern int Card_IsBackRowSettableMonster(int x);
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_IsSpellTrapSetBlocked(int cardId);
-extern int Ov002_HasSpellZoneForCard(int player, int cardId);
-extern int Ov002_IsCardProhibited(int cardId, int copy);
-extern int Ov002_PassesCardBanAndLifePointChecks(int player, int cardId);
-extern int Ov002_CanSetSpellOrTrap(int player);
-extern int Ov002_CanPlayHandCardById(int side, int slot, int id);
-extern int Ov002_GetNormalSummonOrSetMask(int player, int copy);
-extern int Ov002_GetSpecialSummonMask(int player, int copy);
 
 /* The actions, one bit each, that the local player has for a hand card in the current phase. Where
  * something is not possible, DUEL.actionBlockReason mostly gets a number for the reason. */

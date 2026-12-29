@@ -1,14 +1,18 @@
+#include "game/object_model.h"
+#include "game/system_calls.h"
+#include "game/text.h"
+#include "game/texture_vram.h"
 #include "game/ov009_core.h"
 #include <nitro/gx.h>
 
+/*
+ * SysWork_GetPartOfDay  0 to 2: which of the three
+ * Object3d_Init  makes room for 3D objects
+ * Text_LoadFontsTo  loads fonts, one bit for each
+ */
+
 /* SEQ_MA1_1 in sound_data.sdat, then _2 and _3; the number counts the sequences in use. */
 #define MUSIC_MA1 15
-extern int SysWork_GetPartOfDay(void);                 /* 0 to 2: which of the three */
-extern void Object3d_Init(int count);           /* makes room for 3D objects */
-extern int TextureVram_Init(u16 textureBanks, u16 paletteBanks, u32 compressedEnd,
-        u32 compressedStart,
-        u32 paletteStart);
-extern void Text_LoadFontsTo(int mask, char *dst, int unused);   /* loads fonts, one bit for each */
 
 /* The two bits of SWAP_BUFFERS, sent by Ov009_RunPassword. */
 extern int gManualSort;                       /* sort transparent polygons by hand */

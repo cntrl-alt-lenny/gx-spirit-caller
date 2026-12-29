@@ -1,10 +1,10 @@
 #pragma thumb on
+#include "../game/wireless_scan.h"
 #include "ov004_aoss.h"
 
 extern AossWepHeader gOv004_AossWepKey;
 extern u8 gOv004_AossWepKeyBytes[];
 extern ClientNetwork gOv004_AossFoundNetwork;
-extern void WCM_ClearApList(void);
 
 /* Joins a network: looks for its name, then connects to what was found. */
 int Ov004_JoinAossNetwork(AossJoin *join, AossScanList *out) {
@@ -13,7 +13,7 @@ int Ov004_JoinAossNetwork(AossJoin *join, AossScanList *out) {
     int tries;
     int connected;
     u32 mode;
-    u32 message;
+    void *message;
     ClientTimer alarm;
 
     running = 1;
@@ -44,7 +44,7 @@ int Ov004_JoinAossNetwork(AossJoin *join, AossScanList *out) {
         mode |= 0x30000;
         do {
             OS_ReceiveMessage(&gOv004_AossMessageQueue, &message, 1);
-            switch (message) {
+            switch ((u32)message) {
             case 18:
                 if (!connected) {
                     running = 0;

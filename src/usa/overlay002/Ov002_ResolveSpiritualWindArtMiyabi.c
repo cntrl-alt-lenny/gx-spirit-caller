@@ -1,8 +1,5 @@
 #include "../game/ov002_effect_steps.h"
-
-/* Asks to move a slot's card to the deck, or to the Extra Deck if it is a Fusion. */
-extern int Ov002_ReturnSlotToDeckBottom(Ov002Effect *effect, int player, int slot);
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
+#include "../game/ov002_leave_field.h"
 
 /* Asks for that move if the target is still there and still fits. */
 int Ov002_ResolveSpiritualWindArtMiyabi(Ov002Effect *effect) {

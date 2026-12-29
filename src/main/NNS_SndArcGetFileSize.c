@@ -1,6 +1,5 @@
+#include "game/sound_files.h"
 #include "game/library_objects.h"
-
-extern SndArc *gSndArcCurrent;
 
 /* 0 for a number the current archive does not have. */
 unsigned int NNS_SndArcGetFileSize(unsigned int file) {

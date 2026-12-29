@@ -1,7 +1,6 @@
 #include "game/ov002_field.h"
 #include "game/ov002_effect.h"
-
-extern int Ov002_CanActivateOncePerTurn(Ov002Effect *effect, Ov002Effect *unusedContext);
+#include "game/ov002_activation.h"
 
 int Ov002_CanActivateOnceWithSlotCounter(Ov002Effect *effect, Ov002Effect *previous) {
     if (Ov002_CanActivateOncePerTurn(effect, previous) != 0) {

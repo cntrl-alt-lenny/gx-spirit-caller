@@ -1,3 +1,4 @@
+#include "../game/model_commands.h"
 #include "../game/library_objects.h"
 
 typedef unsigned char u8;
@@ -10,10 +11,10 @@ void NNSi_G3dFuncSbc_NODE(G3dRenderState *state) {
         u8 timing;
         int skip;
 
-        state->unkac = state->pc[1];
-        nodeIndex = state->unkac;
+        state->visibilityNode = state->pc[1];
+        nodeIndex = state->visibilityNode;
         state->flags |= 4;
-        state->unkb8 = &state->unk184;
+        state->visibilityResult = &state->tmpVisibilityResult;
         if (state->callback[G3D_SBC_NODE] != 0) {
             timing = state->callbackTiming[G3D_SBC_NODE];
         } else {
@@ -35,8 +36,8 @@ void NNSi_G3dFuncSbc_NODE(G3dRenderState *state) {
             G3dRenderObj *object = state->renderObj;
 
             if (object->visAnm == 0 || !(object->visHints[(u32)nodeIndex >> 5] & (1 << (nodeIndex & 0x1f))) ||
-                !object->unk1c(state->unkb8, object->visAnm, nodeIndex)) {
-                *state->unkb8 = state->pc[2] & 1;
+                !object->visAnmFunc(state->visibilityResult, object->visAnm, nodeIndex)) {
+                *state->visibilityResult = state->pc[2] & 1;
             }
         }
         if (timing == 2) {
@@ -52,7 +53,7 @@ void NNSi_G3dFuncSbc_NODE(G3dRenderState *state) {
             skip = 0;
         }
         if (skip == 0) {
-            if (*state->unkb8 != 0) {
+            if (*state->visibilityResult != 0) {
                 state->flags |= G3D_STATE_VISIBLE;
             } else {
                 state->flags &= ~G3D_STATE_VISIBLE;

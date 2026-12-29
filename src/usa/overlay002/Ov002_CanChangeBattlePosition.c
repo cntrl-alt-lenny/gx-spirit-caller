@@ -1,25 +1,17 @@
 #include "../game/ov002_battle.h"
 #include "../game/ov002_turn.h"
 #include "game/ov002_decision_cards.h"
+#include "../game/ov002_counters.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_slot_stats.h"
+#include "../game/ov002_summon.h"
 
-enum { GRAVITY_AXE_GRARL = 0x165e };
 enum { TYPE_DRAGON = 1 };
 
+/* Precompute both offsets so flags and faceUp share the slot stride. */
 #define SLOT_FLAGS (*(u32 *)(gOv002_Duel_SlotFlags + row + entry))
 #define SLOT_ACTIVE (*(u16 *)(gOv002_Duel_SlotActive + row + entry))
-
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_CountEffectiveSlotLinksById(int player, int slot, int sourceId);
-extern int Ov002_CountEnabledSlotLinksById(int player, int slot, int sourceId);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_CountActiveCardsExceptSides(int cardId, int player, int immunity);
-extern int Ov002_CountSpellTrapsBelowCounterLimit(int player, int cardId);
-extern int Ov002_IsSlotProhibited(int player, int slot);
-extern int Ov002_GetSpellImmunityMask(int player, int slot);
-extern int Ov002_GetTrapImmunityMask(int player, int slot);
-extern int Ov002_GetSlotType(int player, int slot);
 
 /* For an occupied slot, a refusal also records the reason for the local player. */
 int Ov002_CanChangeBattlePosition(int player, int slot) {

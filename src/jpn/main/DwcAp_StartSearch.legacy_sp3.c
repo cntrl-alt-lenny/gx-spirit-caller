@@ -1,5 +1,7 @@
+#include "../game/dwc_ap_scan.h"
+#include "../game/wireless_scan.h"
+
 extern const int gDwcApSearchChannelMasks[13]; /* one option word per channel number */
-extern int WCM_SearchAsync(const unsigned char *bssid, const unsigned char *ssid, unsigned int options);
 
 /* Starts a search of the wireless manager on a channel, numbered from 0 (above 12 counts as
  * 12). */

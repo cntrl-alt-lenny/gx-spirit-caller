@@ -1,9 +1,9 @@
 #include "game/ov002_effect_steps.h"
+#include "game/card_text.h"
+#include "game/ov002_summon_rules.h"
 
-extern int Card_IsMonster(int id);
 extern int Card_IsDestinyHero(int id);
 extern unsigned int Card_GetLevel(int id);
-extern int Ov002_CanSpecialSummonCard(int player, int cardId);
 
 /* With filter 0, the Destiny Heroes in the Grave. Otherwise the Destiny Heroes in the Deck of at
  * most half that level that can be Special Summoned. */

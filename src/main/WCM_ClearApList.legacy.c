@@ -1,27 +1,24 @@
 /* WCM_ClearApList: with interrupts off, clear the table at gWcmWork +
  * 0x2270 (size at +0x2274) when present. */
+#include "game/wireless_scan.h"
 #include <nitro/mi.h>
 #include <nitro/os_irq.h>
 #include <nitro/wcm.h>
 
-typedef struct {
-    unsigned char _pad_00[0x2270];
-    void *table;
-    int size;
-} Block;
+#include "game/library_objects.h"
 
 void WCM_ClearApList(void) {
     int irq;
-    Block *b;
+    WcmWork *work;
 
     irq = OS_DisableIrq();
-    b = WCMi_GetSystemWork();
-    if (b == 0) {
+    work = WCMi_GetSystemWork();
+    if (work == 0) {
         OS_RestoreIrq(irq);
         return;
     }
-    if (b->table != 0 && b->size > 0) {
-        MI_CpuFill8(b->table, 0, b->size);
+    if (work->apList != 0 && (int)work->apListSize > 0) {
+        MI_CpuFill8(work->apList, 0, work->apListSize);
     }
     OS_RestoreIrq(irq);
 }

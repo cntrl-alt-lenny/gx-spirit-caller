@@ -1,3 +1,4 @@
+#include "../game/wm_operations.h"
 #include "game/wm_sharing.h"
 
 extern unsigned char Math_CountSetBits(unsigned int bits);

@@ -1,5 +1,5 @@
+#include "game/system_calls.h"
 #include "game/system_work.h"
-extern void SysWork_SetVisitEventSeen(unsigned int seen);
 
 void Area_ClearAllDuelists(void) {
     SavedSystem *w = GetSystemWork();

@@ -1,6 +1,7 @@
+#include "../game/vram_reset.h"
+
 extern int gObjExtPlttAddress;
 extern int gGxObjExtPlttBank;
-extern int Vram_ResetObjExtPaletteBanks(void);
 
 void GX_BeginLoadOBJExtPltt(void) {
     int r = Vram_ResetObjExtPaletteBanks();

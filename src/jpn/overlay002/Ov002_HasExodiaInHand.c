@@ -1,7 +1,6 @@
 #include "../game/ov002_turn.h"
 #include "game/card_ids.h"
-
-extern int Ov002_CountInHand(int player, int cardId);
+#include "../game/ov002_card_search.h"
 
 int Ov002_HasExodiaInHand(int player) {
     if (Ov002_CountInHand(player, RIGHT_LEG_OF_THE_FORBIDDEN_ONE) == 0) {

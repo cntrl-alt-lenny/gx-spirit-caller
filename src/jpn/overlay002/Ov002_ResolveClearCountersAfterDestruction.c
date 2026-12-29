@@ -1,8 +1,8 @@
 #include "../game/ov002_duel.h"
 #include "../game/ov002_effect.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_queue.h"
 
-extern int Ov002_DestroyValidTargetSlots(Ov002Effect *effect);
-extern void Ov002_QueueChangeUncappedCounters(int a, int b, int c);
 int Ov002_ResolveClearCountersAfterDestruction(Ov002Effect *self) {
     if (Ov002_DestroyValidTargetSlots(self) != 0) {
         int side = self->player;

@@ -1,9 +1,8 @@
 #include "game/ov002_chain.h"
+#include "game/ov002_activation_summon.h"
+#include "game/ov002_choose_targets.h"
 
 extern unsigned int Card_GetType(int id);
-extern int Ov002_ChooseFieldTarget(Ov002Effect *effect, Ov002Effect *previous);
-extern int Ov002_CanActivateSpecialSummonFromList(Ov002Effect *effect, Ov002Effect *unusedContext);
-extern int Ov002_ChooseListTarget(Ov002Effect *effect, Ov002Effect *unusedPrevious);
 
 int Ov002_ChooseFieldOrSummonListTarget(Ov002Effect *a, Ov002Effect *b) {
     if (Card_GetType(a->value) == CARD_TYPE_SPELL) {

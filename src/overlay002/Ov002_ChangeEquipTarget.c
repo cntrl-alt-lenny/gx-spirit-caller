@@ -1,7 +1,7 @@
 #include "game/ov002_effects.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_slot_effects.h"
 
-extern int Ov002_GetEquippedSlot(int player, int slot);
-extern void Ov002_QueueRemoveSlotEffectByPair(int player, int slot, int source, int all);
 extern void Ov002_QueueLinkSlots(int player, unsigned short source, unsigned short target, int kind);
 
 /* Moves the link of an equip card to another slot and keeps its kind. Both arguments hold the

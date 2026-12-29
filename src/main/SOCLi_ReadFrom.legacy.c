@@ -1,9 +1,8 @@
+#include "game/system_start.h"
 #include <game/sockets.h>
 #include <nitro/os_sync.h>
 
 #define PROC_MODE_IRQ 0x12 /* the CPU runs an interrupt handler, which cannot wait */
-
-extern int OS_GetProcMode(void);
 
 /* Reads data. Returns the bytes copied, for a datagram its full size even when that is more than
  * `size`, or an error below 0. remotePort and remoteAddress can be NULL. They get the sender; a

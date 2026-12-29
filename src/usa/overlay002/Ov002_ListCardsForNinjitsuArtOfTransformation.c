@@ -1,10 +1,14 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_summon_rules.h"
+
+/*
+ * Ov002_GetHandCardLevel  the Level of a copy in the hand
+ * Ov002_CanSpecialSummonCard  may the player Special Summon it?
+ */
 
 extern u32 Card_GetType(int id);
 extern u32 Card_GetLevel(int id);
-extern int Ov002_GetHandCardLevel(int side, int copy);     /* the Level of a copy in the hand */
-extern int Ov002_CanSpecialSummonCard(int player, int cardId);     /* may the player Special Summon it? */
-extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
 
 /* Lists the monsters of types 10, 11 and 16 in the hand and the Deck up to a Level, which is that
  * of the tribute plus 3. Copies marked by Parasite Paracide are left out. */

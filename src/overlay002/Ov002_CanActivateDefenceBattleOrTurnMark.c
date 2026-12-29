@@ -1,7 +1,5 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_SlotHasCurrentTurnEffect(int player, int slot, int effectId);
-extern int Ov002_CanActivateDefenceBattleEvent(Ov002Effect *self, Ov002Effect *previous);
+#include "game/ov002_activation.h"
 
 int Ov002_CanActivateDefenceBattleOrTurnMark(Ov002Effect *effect, Ov002Effect *context) {
     if (effect->event == 2) {

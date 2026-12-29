@@ -1,8 +1,7 @@
+#include "game/dwc_search.h"
 #include <nitro/os_time.h>
 
 #include "game/dwc_match.h"
-
-extern int DwcMatch_CheckBrowserResult(int result);
 
 /* Forgets the player asked for a match and looks for another one; a joining player fails instead.
  * `arg` is the profile id of the last one, for DwcMatch_RequestNextFriendMatch. Returns 0 after an

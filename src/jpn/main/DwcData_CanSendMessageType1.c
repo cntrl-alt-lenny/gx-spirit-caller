@@ -1,6 +1,5 @@
-/* DwcData_CanSendMessageType1: thunk — `DwcData_CanSendMessage` with r1 = 1. */
-
-extern int DwcData_CanSendMessage(int a, int b);
+#include "../game/dwc_data.h"
+#include "../game/dwc_match.h"
 
 int DwcData_CanSendMessageType1(int a) {
     return DwcData_CanSendMessage(a, 1);

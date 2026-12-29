@@ -2,8 +2,6 @@
 
 typedef unsigned short u16;
 
-extern void PMi_CallCallbackAndUnlock(int result);
-
 /* Gets every message about power from the other processor. For an answer that carries a value, the
  * value is stored and the result is 0; for the others the low byte is the result. An error gives
  * 2. */

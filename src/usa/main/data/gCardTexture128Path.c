@@ -1,7 +1,2 @@
-/* gCardTexture128Path (24 bytes, 4-aligned): string constant. "card/CARD_5tx128.bin" (20 chars + NUL,
- * zero-padded to 24 bytes (automatic from array size > literal length)). Reader(s): No outgoing relocs
- * in this span (plain text, not pointers) -- relocs.txt cross-checked over 0x020c69e8-0x020c6a00. Not
- * const: ground truth section is .data (delinks.txt); matches this wave's canonical non-const char[]
- * convention (gOv008_CardPicturePathFormat.c).
- */
+/* String used by Card_LoadTexture128. */
 char gCardTexture128Path[24] = "card/CARD_5tx128.bin";

@@ -1,12 +1,8 @@
 #include "game/ov002_chain.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_prompt.h"
+#include "game/ov002_resolve_moves.h"
 
-extern int Ov002_CountFittingSlots(Ov002Effect *effect);
-extern void Ov002_ShowPrompt(int player, int text);
-extern void Ov002_StartSlotSelection(int player, int selectionCard, int filter);
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_IsTargetPicked(void);
-extern int Ov002_ReturnSlotToHand(Ov002Effect *effect, int player, int slot);
-extern int Ov002_ResolveDestroyFittingSlots(Ov002Effect *effect, Ov002Effect *unused1);
 int Ov002_ResolveAWingbeatOfGiantDragon(Ov002Effect *self, Ov002Effect *arg) {
     switch (EFFECTS.resolveResult) {
     case 0x80:

@@ -3,7 +3,7 @@
 extern int gListPageSpriteReturn;
 extern u32 gListPageSpriteFrame[];
 extern u32 gListPageSpriteOrder[];
-extern unsigned char gListPageSpritePosition[];
+#include "game/script_fragments.h"
 extern u32 gListPageSpritePaletteOffset[];
 
 u32 gListPageSpriteUpdateLoop[29] = {

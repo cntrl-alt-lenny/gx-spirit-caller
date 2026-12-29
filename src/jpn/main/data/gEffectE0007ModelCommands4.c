@@ -1,0 +1,34 @@
+#include "../../game/script_commands.h"
+
+extern int gEffectE0007Model4StopCommands;
+extern ScriptModelData gEffectModelData[];
+
+u32 gEffectE0007ModelCommands4[] = {
+    SC_COPY(48, 45),
+    SC_CALCULATE(OPERAND_NUMBER, SC_AND, 48, 255),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 48, 1, 0, gEffectE0007Model4StopCommands),
+    SC_LOAD_SHARED(OPERAND_NUMBER, 17, gEffectModelData, 3, 3),
+    SC_SET_POSITION(OPERAND_NUMBER, -36, 148, 224),
+    SC_SCALE(OPERAND_NUMBER, SC_BLOCK, 0, 16, 16, 16),
+    SC_ANIMATION_MODES(OPERAND_NUMBER, 2, 0, 0),
+    SC_WAIT(OPERAND_NUMBER, 15),
+    SC_ANIMATION_MODES(OPERAND_NUMBER, 0, 0, 0),
+    SC_WAIT(OPERAND_NUMBER, 80),
+    SC_COPY(48, 45),
+    SC_CALCULATE(OPERAND_NUMBER, SC_DIVIDE, 48, 8192),
+    SC_CALCULATE(OPERAND_NUMBER, SC_AND, 48, 1),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_BITS_CLEAR, 48, 1, 0, gEffectE0007ModelCommands4[38]),
+    SC_ROTATE(OPERAND_NUMBER, SC_BLOCK, 0, 128, 0, 0),
+    SC_WAIT(OPERAND_NUMBER, 30),
+    SC_ROTATE(OPERAND_NUMBER, SC_ASYNC, 30, 167, 0, 0),
+    SC_JUMP(gEffectE0007ModelCommands4[44]),
+
+    /* data_020cf378 */
+    SC_WAIT(OPERAND_NUMBER, 30),
+    SC_ROTATE(OPERAND_NUMBER, SC_ASYNC, 30, 39, 0, 0),
+    SC_JUMP(gEffectE0007ModelCommands4[44]),
+
+    /* data_020cf390 */
+    SC_WAIT(OPERAND_NUMBER, 115),
+    SC_UNLOAD_MODEL,
+};

@@ -1,35 +1,13 @@
-/* Entry: CRT entrypoint, ARM-mode, 0x13c bytes.
- *
- * Called by the NDS ROM header's ARM9 reset vector. Does the full
- * startup sequence: polls a hardware register for sync, runs the
- * CP15/MPU setup thunk (init_cp15), sets up three separate
- * stacks for SVC / IRQ / SYS CPU modes, zeros main RAM / WRAM / ITCM
- * regions, invalidates the data/instruction cache, patches the IRQ
- * vector table to jump to OS_IrqHandler, runs three runtime init
- * hooks, then tail-calls `main` with `lr = 0xffff0000` so that if
- * main ever returns the CPU jumps into the BIOS exception area.
- *
- *         mov r0, #0x0                   ; fill value = 0
- *         ldr r1, =gDtcmStart         ; dst = main RAM base
- *         mov r2, #0x4000                ; count = 0x4000 bytes
- *         bl INITi_CpuClear32               ; memset
- *         mov r0, #0x0
- *         ldr r1, =0x5000000             ; dst = palette RAM
- *         mov r2, #0x400
- *         bl INITi_CpuClear32
- *         mov r0, #0x200                 ; fill = 0x200
- *         ldr r1, =0x7000000             ; dst = OAM
- *         mov r2, #0x400
- *         bl INITi_CpuClear32
- */
+/* Entry sets up separate stacks for supervisor, IRQ and system modes.
+ * It hands control to main with lr set to 0xffff0000. */
 
+#include "../game/runtime_state.h"
 #include "../game/prototypes.h"
 
 extern void init_cp15(void);
 extern void INITi_CpuClear32(int value, void *dst, int size);
 extern void MIi_UncompressBackward(int count);
 extern void do_autoload(void);
-extern void __call_static_initializers(void);
 extern void OS_IrqHandler(void);
 
 extern char gDtcmStart[];
@@ -39,10 +17,10 @@ asm void Entry(void) {
     nofralloc
     mov  ip, #0x4000000
     str  ip, [ip, #0x208]
-wait_sync:
+waitForScanlineZero:
     ldrh r0, [ip, #0x6]
     cmp  r0, #0x0
-    bne  wait_sync
+    bne  waitForScanlineZero
     bl   init_cp15
     mov  r0, #0x13
     msr  cpsr_c, r0
@@ -83,18 +61,18 @@ wait_sync:
     ldr  r2, [r0, #0x10]
     mov  r3, r1
     mov  r0, #0x0
-bss_clear:
+clearBss:
     cmp  r1, r2
     strlo r0, [r1], #0x4
-    blo  bss_clear
+    blo  clearBss
     bic  r1, r3, #0x1f
-cache_inv:
+invalidateCacheLines:
     mcr  p15, 0, r0, c7, c10, 4
     mcr  p15, 0, r1, c7, c5, 1
     mcr  p15, 0, r1, c7, c14, 1
     add  r1, r1, #0x20
     cmp  r1, r2
-    blt  cache_inv
+    blt  invalidateCacheLines
     ldr  r1, =0x27fff9c
     str  r0, [r1, #0x0]
     ldr  r1, =gDtcmStart

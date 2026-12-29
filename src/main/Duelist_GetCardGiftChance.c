@@ -1,9 +1,8 @@
+#include "game/duelist.h"
+#include "game/spirit_tables.h"
 #include "game/system_work.h"
 
 struct SavedSystem;
-extern struct SavedSystem *GetSystemWork(void);
-extern int Duelist_GetDuelCount(int duelist);
-extern int Spirit_GetEffect(int id);
 
 int Duelist_GetCardGiftChance(int duelist) {
     int value;

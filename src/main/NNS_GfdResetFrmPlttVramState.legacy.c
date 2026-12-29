@@ -1,3 +1,5 @@
+#include "game/texture_vram.h"
+
 typedef struct {
     int cur;
     int end;

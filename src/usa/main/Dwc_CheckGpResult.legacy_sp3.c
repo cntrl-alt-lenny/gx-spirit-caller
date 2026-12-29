@@ -1,8 +1,6 @@
+#include "../game/dwc_friends.h"
+#include "../game/dwc_login.h"
 #include "../game/dwc_session.h"
-
-extern void DwcLogin_FailLogin(int a0, int a1);
-extern void DwcFriends_FailUpdate(int a, int b);
-extern void DwcMatch_Fail(int kind, int detail);
 
 int Dwc_CheckGpResult(int code) {
     int detail;

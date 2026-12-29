@@ -1,10 +1,10 @@
 #include "../game/ov002_effect.h"
+#include "../game/ov002_choose_targets.h"
+#include "../game/ov002_slot_stats.h"
+
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef int s32;
-
-extern s32 Ov002_IsZoneFreeIncludingBattle(s32 player, s32 slot);
-
 
 s32 Ov002_FitsAdjacentFreeMonsterZone(Ov002Effect *obj, s32 a, s32 b) {
     s32 v;

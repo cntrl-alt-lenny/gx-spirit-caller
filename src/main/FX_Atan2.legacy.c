@@ -1,6 +1,5 @@
+#include "game/runtime_math.h"
 #include "game/angle_tables.h"
-
-extern int Fx_Divide(int numerator, int denominator);
 
 short FX_Atan2(int x, int y) {
     int numerator, denominator, base, add;

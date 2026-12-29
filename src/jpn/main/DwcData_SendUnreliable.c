@@ -1,6 +1,7 @@
+#include "../game/dwc_data.h"
+#include "../game/dwc_status.h"
 #include "../game/dwc_match.h"
 
-extern int Dwc_HasError(void);
 extern int Dwc_IsPlayerConnected(int playerId);
 
 /* Sends a message to a player unreliably, if it fits in one piece. Returns 1 if the send was asked

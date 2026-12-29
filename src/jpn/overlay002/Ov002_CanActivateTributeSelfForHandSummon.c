@@ -1,9 +1,6 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
-extern int Ov002_CountFreeMonsterZonesFor(const void *unusedEffect, int player);
-extern int Ov002_IsZoneUsable(int player, int slot);
-extern int Ov002_CanSpecialSummon(int player);
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_summon_rules.h"
 
 /* The tribute frees its own zone, so a full field is allowed if that zone stays usable.
  * The list handler of this card tests one hand card at a time. */

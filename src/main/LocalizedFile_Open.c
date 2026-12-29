@@ -1,14 +1,8 @@
+#include "game/file_io.h"
+#include "game/save.h"
 #include "game/file_names.h"
 
 #include <nitro/fs.h>
-
-/* Using the shared, writable gSave here changes the language lookup code. */
-struct Settings {
-    unsigned int pad;
-    unsigned int language : 3;
-    unsigned int rest : 29;
-};
-extern const struct Settings gSave;
 
 int LocalizedFile_Open(void *file, const char *path) {
     char localPath[32];
@@ -16,11 +10,12 @@ int LocalizedFile_Open(void *file, const char *path) {
 
     if (path[0] != 0) {
         char *dst = localPath;
+        unsigned int language = gSave.language;
 
         do {
             *dst = path[i++];
             if (*dst == '#') {
-                *dst = *gLanguageSuffixes[gSave.language];
+                *dst = *gLanguageSuffixes[language];
             }
             dst++;
         } while (path[i] != 0);

@@ -1,3 +1,4 @@
+#include "game/wm_operations.h"
 #include <nitro/os_irq.h>
 
 #include "game/wireless_library.h"

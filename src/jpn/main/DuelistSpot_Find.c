@@ -1,7 +1,5 @@
+#include "../game/story_chapters.h"
 #include "../game/duelist_spots.h"
-
-extern int Story_GetChapter(void);
-extern int Story_GetPart(void);
 
 DuelistSpot *DuelistSpot_Find(int duelist) {
     int chapter = Story_GetChapter();

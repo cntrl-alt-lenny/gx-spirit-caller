@@ -1,5 +1,5 @@
+#include "game/gs_encoding.h"
 #include "game/network_tables.h"
-extern void Gs_SplitBase64Group(char *src, unsigned char *dst, int len);
 
 void Gs_EncodeBase64Variant(char *src, signed char *dst, int len, int mode) {
     const signed char *table;

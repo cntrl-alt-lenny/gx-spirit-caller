@@ -1,42 +1,26 @@
 /* CPS_SocWrite: drain the pending-bytes buffer of the connection held by
  * gOsThreadInfo: send through CPSi_SocWrite2, then slide any unsent tail down. */
+#include "game/cps.h"
 #include <runtime/string.h>
 
-typedef struct {
-    unsigned char _pad_00[0x5c];
-    unsigned char *buf;
-    unsigned int len;
-} Conn;
-
-typedef struct {
-    char pad[0xa4];
-    Conn *f_a4;
-} Mid;
-
-typedef struct {
-    char pad[4];
-    Mid *ptr_4;
-} Root;
-
-extern Root gOsThreadInfo;
 extern int CPSi_SocWrite2(unsigned char *first, int firstSize, unsigned char *second,
         int secondSize);
 
 unsigned int CPS_SocWrite(unsigned char *data, int size) {
-    Conn *c = gOsThreadInfo.ptr_4->f_a4;
+    CpsSocket *socket = gOsThreadInfo.current->socket;
     unsigned int sent;
-    unsigned int len;
+    unsigned int pending;
 
-    if (c != 0) {
-        if (c->len != 0) {
-            sent = CPSi_SocWrite2(c->buf, c->len, data, size);
-            len = c->len;
-            if (sent >= len) {
-                c->len = 0;
-                return sent - len;
+    if (socket != 0) {
+        if (socket->pendingLength != 0) {
+            sent = CPSi_SocWrite2(socket->pendingData, socket->pendingLength, data, size);
+            pending = socket->pendingLength;
+            if (sent >= pending) {
+                socket->pendingLength = 0;
+                return sent - pending;
             }
-            memmove(c->buf, c->buf + sent, len - sent);
-            c->len = c->len - sent;
+            memmove(socket->pendingData, socket->pendingData + sent, pending - sent);
+            socket->pendingLength = socket->pendingLength - sent;
             return 0;
         }
         return CPSi_SocWrite2(data, size, 0, 0);

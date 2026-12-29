@@ -1,12 +1,5 @@
+#include "../game/script_layers.h"
 #include "../game/script_objects.h"
-
-extern int Script_ResetBackground(ScriptBackground *background, ScriptBackgroundData *data);
-extern int Script_QueueBackgroundLoad(ScriptBackground *background);
-extern int Script_UpdateBackgroundPlanes(ScriptBackground *background);
-extern int Script_SetBackgroundPriority(ScriptBackground *o);
-extern int Script_UploadBackgroundPalette(ScriptBackground *background, void *colours, int offset,
-    int size);
-extern int Script_SetBackgroundPaletteTransition(ScriptBackground *background, int amount, int duration);
 
 int Script_UpdateBackground(ScriptBackground *background) {
     int offset, y;

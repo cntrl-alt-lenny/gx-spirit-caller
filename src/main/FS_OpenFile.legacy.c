@@ -1,8 +1,7 @@
+#include "game/file_system.h"
 #include <nitro/fs.h>
 
 struct FsFile;
-extern int FS_ConvertPathToFileID(FsFileId *id, const char *path);
-extern int FS_OpenFileFast(struct FsFile *file, FsFileId id);
 
 /* Open the file called name: look its ID up, then open by ID. */
 int FS_OpenFile(void *file, const char *name) {

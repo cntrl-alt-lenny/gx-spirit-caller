@@ -1,7 +1,7 @@
-#include "game/touch_panel.h"
+#include "../game/touch_panel.h"
 
 typedef struct {
-    unsigned char pad00[4];
+    void (*callback)(int, int, int);
     TouchSample sample;
     unsigned short index;
 } TouchInput;

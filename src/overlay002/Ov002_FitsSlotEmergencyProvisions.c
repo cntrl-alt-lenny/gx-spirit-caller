@@ -1,7 +1,6 @@
 #include "game/ov002_chain.h"
-
-extern int Ov002_IsTrapMonster(int player, int slot);
-extern int Ov002_CanSlotGoToGrave(int player, int index);
+#include "game/ov002_leave_field.h"
+#include "game/ov002_slot_stats.h"
 
 /* Another Spell or Trap of the player that can go to the grave. In a monster slot it must be a Trap
  * Monster. */

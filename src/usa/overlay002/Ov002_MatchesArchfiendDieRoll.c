@@ -1,4 +1,5 @@
 #include "game/card_ids.h"
+#include "../game/ov002_events.h"
 
 /* The card ID determines which die rolls negate the effect. */
 

@@ -1,3 +1,4 @@
+#include "game/sound_files.h"
 #include "game/library_objects.h"
 
 /* The sound heap calls it when the memory with an archive's info block goes. */

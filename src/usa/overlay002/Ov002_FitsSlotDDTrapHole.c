@@ -1,11 +1,9 @@
 #include "../game/ov002_event_detail.h"
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_summon.h"
+#include "../game/ov002_target_monster.h"
 
 #define EVENTS_OFFSET 0x5dc             /* of Ov002Chain.events */
-
-extern int Ov002_FitsSlotTargetableOwnMonster(Ov002Effect *effect, int player, int slot);
-extern int Ov002_CountSlotsWhereExcept(void *effect, Ov002SlotTest test, int exceptLocation);
 
 /* The first target (none stored yet) is a face-down Defense Position monster that the opponent
  * just Special Summoned or Set, with an own target left besides it. The second is an own

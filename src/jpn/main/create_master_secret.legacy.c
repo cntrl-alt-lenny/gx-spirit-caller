@@ -1,9 +1,8 @@
+#include "../game/secure_session.h"
 #include "../game/data_strings.h"
 
 /* Replaces the premaster secret by the master secret: three MD5 results, each with its own label. */
 #include "../game/cps.h"
-
-extern void create_ms_sub(void *output, char *label, char *ssl);
 
 extern char gSslMasterSecretLabelA[];
 extern char gSslMasterSecretLabel2[];

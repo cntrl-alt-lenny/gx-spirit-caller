@@ -1,9 +1,7 @@
+#include "game/sound_commands.h"
 #include <nitro/os_cache.h>
 
 #include "game/library_objects.h"
-
-extern void Snd_UnlockMutex(void);
-extern void Snd_LockMutex(void);
 
 /* Gives slot `slot` of the bank a wave archive, and moves the slot from the old archive's list of
  * users to the new one's. */

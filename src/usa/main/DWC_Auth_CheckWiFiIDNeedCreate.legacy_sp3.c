@@ -1,5 +1,6 @@
 /* DWC_Auth_CheckWiFiIDNeedCreate: 1 if the console has no user ID yet, neither one in use nor a new
  * one. */
+#include "../game/dwc_backup.h"
 #include "../game/dwc_session.h"
 
 extern void DWCi_BM_GetWiFiInfo(DwcConsoleId *id);

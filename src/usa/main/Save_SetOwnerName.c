@@ -7,7 +7,6 @@
 #include <runtime/string.h>
 #include "../game/save_io.h"
 
-extern char gSave_Name[];
 /* OS_GetOwnerInfo's record, as far as this file reads it: the nickname and its length. */
 struct OwnerInfo {
     unsigned int header;
@@ -331,12 +330,12 @@ void Save_SetOwnerName(void) {
     *dst = 0;
     if (out[0] == 0) {
         if (SAVE_STATE.data.language == LANGUAGE_JAPANESE) {
-            __memcpy(gSave_Name, gDefaultOwnerNameJapanese, 3);
+            __memcpy(gSave.name, gDefaultOwnerNameJapanese, 3);
         } else {
-            __memcpy(gSave_Name, gDefaultOwnerName, 2);
+            __memcpy(gSave.name, gDefaultOwnerName, 2);
         }
     } else {
-        strncpy(gSave_Name, out, 20);
+        strncpy(gSave.name, out, 20);
         SAVE_STATE.data.name[20] = 0;
     }
     SAVE_STATE.data.nameLanguage = (unsigned char)SAVE_STATE.data.language;

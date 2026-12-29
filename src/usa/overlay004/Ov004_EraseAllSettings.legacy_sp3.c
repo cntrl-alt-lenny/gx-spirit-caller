@@ -1,8 +1,7 @@
+#include "../game/dwc_backup.h"
 #include "ov004_wifi.h"
 
 struct DwcConsoleId;
-extern int DWCi_AUTH_GetNewWiFiInfo(struct DwcConsoleId *rec);
-extern unsigned char *DWCi_BACKUPlConvWifiInfo(struct DwcConsoleId *id);
 
 void Ov004_EraseAllSettings(void) {
     ConsoleIdentity rec;

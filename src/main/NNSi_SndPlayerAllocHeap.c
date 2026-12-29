@@ -1,9 +1,9 @@
+#include "game/sequence_player.h"
 #include <nnsys/fnd.h>
 
 #include "game/library_objects.h"
 
 extern SndPlayerGroup gNNSi_SndPlayers[];
-extern void NNS_SndHeapClear(SndHeap *heap);
 
 SndHeap *NNSi_SndPlayerAllocHeap(int idx, SndSeqPlayer *o) {
     SndPlayerGroup *e = &gNNSi_SndPlayers[idx];

@@ -1,4 +1,7 @@
 #include "../game/ov002_card_info.h"
+#include "../game/ov002_request.h"
+#include "../game/scene2d.h"
+
 struct Ov002BoardMarkers;
 struct Ov002ButtonPanel;
 #include "../game/ov002_view.h"
@@ -7,30 +10,8 @@ struct Ov002ButtonPanel;
 
 extern Ov002Dialog gOv002_Dialog;
 extern struct { char pad[0xec]; u16 id; } data_ov002_022d1830;
-extern void Touch_GetPoint(int *, int *);
-extern unsigned int Touch_IsPressed(void), Touch_IsReleased(void), Touch_IsHeld(void);
 extern int Touch_IsPressedTwice(void);
 struct SoundEntry;
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
-extern int Ov002_IsWaitingForPlayer(int idx);
-extern void Ov002_SetCardTextView(int showText);
-extern void Ov002_UpdateBoardCard(Ov002BoardCard *card);
-extern void Ov002_UpdateHandView(Ov002HandView *hand);
-extern void Ov002_UpdatePileView(Ov002PileView *pile);
-extern int Ov002_DoesDialogCaptureInput(Ov002Dialog *dialog);
-extern Ov002BoardCard *Ov002_FetchBoardCardEntry(Ov002BoardEntries *board, int player, int area,
-        int index);
-extern int Ov002_SelectBoardByTouch(struct Ov002BoardMarkers *self, int x, int y);
-extern void Ov002_HandleBoardKeys(struct Ov002BoardMarkers *board);
-extern int Ov002_CanPickCursorCard(struct Ov002BoardMarkers *self);
-/* This caller passes board to both helpers, which ignore it. */
-extern void Ov002_LoadOpponentWaitIcon(struct Ov002BoardView *unusedBoard);
-extern int Ov002_CanTouchBoard(Ov002BoardMarkers *board);
-extern void Ov002_SetActionMenuActive(Ov002ActionMenu *menu, u16 active);
-extern int Ov002_OpenActionMenu(Ov002ActionMenu *self, int selectFirst);
-extern void Ov002_ConfirmFieldSelection(Ov002ActionMenu *menu);
-extern void Ov002_PressActionButton(Ov002ActionMenu *menu, int button);
-extern void Ov002_ShowCardTextForId(Ov002CardText *view, int cardId);
 
 void Ov002_UpdateBoard(Ov002BoardView *board) {
     int player, index;

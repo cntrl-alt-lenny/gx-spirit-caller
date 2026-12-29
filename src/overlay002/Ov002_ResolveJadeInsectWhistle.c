@@ -1,13 +1,8 @@
 #include "game/ov002_effect_steps.h"
-
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern void Ov002_QueueShowTargetAtDeckTop(int player);
-extern void Ov002_QueueFlipDeckTopDisplay(int player);
-extern void Ov002_QueueDeckShuffle(int player);
-extern int Ov002_ListCards(int player, int card, int filter);
-extern void Ov002_RequestShowOtherDeck(int player);
-extern void Ov002_RequestCardPrompt(int player, int effectId);
-extern void Ov002_RequestCardListChoice(int player, int effectId, int value);
+#include "game/ov002_display_commands.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_queue_moves.h"
+#include "game/ov002_request.h"
 
 /* The opponent picks a card from their deck, which goes to the top after a shuffle. If none can be
  * picked, there is a prompt, a request to show the deck, and only the shuffle. */

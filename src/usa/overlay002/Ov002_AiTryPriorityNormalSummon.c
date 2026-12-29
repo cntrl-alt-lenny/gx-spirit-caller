@@ -1,16 +1,10 @@
 #include "../game/ov002_prediction.h"
 #include "game/ov002_decision_cards.h"
-
-extern int Ov002_IsNormalSummonAllowed(int player);
-extern int Ov002_GetNormalSummonOrSetMask(int player, int copy);
-extern int Ov002_CountMonsters(int player);
-extern int Ov002_CountTributesForSummon(int player, int cardId, int checkNeededCard);
-extern int Ov002_CountSpellsAndTraps(int a);
-extern int Ov002_CountSlotMatches(int player, int cardId);
-extern int Ov002_AiHasCardInHandOrField(int player, int cardId);
-extern int Ov002_CountTributableMonstersExcept(int self, int excludeKey);
-extern int Ov002_CountListableCards(int player, int card, int filter);
-extern int Ov002_StartSelectedSummon(int normalOrSet, int special, int options);
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_list_actions.h"
+#include "../game/ov002_summon.h"
+#include "../game/ov002_summon_rules.h"
 
 int Ov002_AiTryPriorityNormalSummon(int player) {
     unsigned int i;

@@ -2,8 +2,6 @@
 
 #include <nitro/g2.h>
 
-extern void Ov002_GetDialogButtonSize(Ov002DialogButton *button, s32 *width, s32 *height);
-
 static inline int isPressed(Ov002DialogButton *button) {
     if (button->active != 0 && button->pressTicks != 0) {
         return 1;

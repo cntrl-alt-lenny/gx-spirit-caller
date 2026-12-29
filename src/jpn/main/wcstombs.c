@@ -1,3 +1,4 @@
+#include "../game/runtime_string.h"
 #include <runtime/string.h>
 
 #include "../game/multibyte_functions.h"

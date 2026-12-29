@@ -12,36 +12,3 @@ gTpCalibration:
         .global gPmInitialised
 gPmInitialised:
         .space 0x4
-        .global gPMi_SleepStartReceived
-gPMi_SleepStartReceived:
-        .space 0x4
-        .global gPMi_Command62Received
-gPMi_Command62Received:
-        .space 0x4
-        .global gPmSleepCallbackList
-gPmSleepCallbackList:
-        .space 0x4
-        .global gPmLcdOffFrame
-gPmLcdOffFrame:
-        .space 0x4
-        .global gPmWakeCallbackList
-gPmWakeCallbackList:
-        .space 0x4
-        .global gPmiWork
-gPmiWork:
-        .space 0x10
-        .global gPmiMutex
-gPmiMutex:
-        .space 0x18
-        .global gPMi_RegisterReadRequests
-gPMi_RegisterReadRequests:
-        .space 0x4
-        .global data_021a8410
-data_021a8410:
-        .space 0x24
-        .global gRtcInitDone
-gRtcInitDone:
-        .space 0x4
-        .global gRtcState
-gRtcState:
-        .space 0x24

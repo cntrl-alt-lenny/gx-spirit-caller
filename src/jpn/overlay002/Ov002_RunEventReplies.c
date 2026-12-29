@@ -1,22 +1,17 @@
 #include "../game/ov002_chain.h"
 #include "../game/ov002_turn.h"
+#include "../game/card_text.h"
+#include "../game/ov002_ai_event.h"
+#include "../game/ov002_dialog_text.h"
+#include "../game/ov002_duel_link.h"
+#include "../game/ov002_field_selection.h"
+#include "../game/ov002_list_actions.h"
+#include "../game/ov002_prompt.h"
+#include "../game/ov002_summon.h"
 
 extern char gOv002_DialogLineBreak[];
-extern int Card_IsMonster(int id);
-extern int Ov002_AskForReply(int text, int replyMode);
-extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
-extern int Ov002_DecideDuelWinner(void);
-extern void Ov002_SendLinkEvents(int askForReply);
-extern int Ov002_HasEventReply(int player, int applyFilter);
-extern void Ov002_FormatEventReplyPrompt(char *prompt);
-extern void Ov002_ActivateSelectedFieldCard(int previous);
-extern void Ov002_ActivateSelectedHandMonster(int previous);
-extern void Ov002_PlaceSelectedSpellOrTrap(int activate, int reply, void *previous);
-extern void Ov002_ChooseAreaAction(int unused, int player, int area);
-extern void Ov002_StartLocalSelection(int kind);
-extern int Ov002_AiChooseEventReply(int player, Ov002Effect *previous);
-extern void Ov002_CopyDialogText(char *destination, unsigned int text);
-extern void Ov002_AppendDialogText(char *destination, unsigned int text);
+extern void Ov002_ActivateSelectedFieldCard(Ov002Effect *previous);
+extern void Ov002_ActivateSelectedHandMonster(Ov002Effect *previous);
 
 int Ov002_RunEventReplies(void) {
     char prompt[0x100];

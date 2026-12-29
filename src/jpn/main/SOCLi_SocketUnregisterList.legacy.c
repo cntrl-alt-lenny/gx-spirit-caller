@@ -1,6 +1,5 @@
+#include "../game/socket_service.h"
 #include "../game/sockets.h"
-
-extern Socket **SOCLi_SocketGetNextPtr(Socket **head, Socket *target);
 
 Socket **SOCLi_SocketUnregisterList(Socket **head, Socket *p) {
     Socket **r = SOCLi_SocketGetNextPtr(head, p);

@@ -1,8 +1,6 @@
 #include "game/ov002_summon.h"
-
-extern int Ov002_FindInHand(int player, u32 copy);
-extern void Ov002_PayChainEnergyCost(int player);
-extern void Ov002_BeginSummonPlacement(void);
+#include "game/ov002_card_search.h"
+#include "game/ov002_costs.h"
 
 void Ov002_StartSpecialSummonInSlot(
         int player, int copy, int slot, int position, int tributeCount) {

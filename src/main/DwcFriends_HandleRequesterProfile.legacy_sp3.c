@@ -1,16 +1,14 @@
 /* DwcFriends_HandleRequesterProfile: the profile of a player who asks this one to be a friend. If a saved friend has
  * this profile, accept and ask back; if not, forget the request. */
+#include "game/buddy_profiles.h"
+#include "game/dwc_account.h"
+#include "game/dwc_friends.h"
+#include "game/dwc_login.h"
 #include "game/dwc_session.h"
 #include <nitro/dwc_friend.h>
 #include <runtime/string_compare.h>
 
-extern void *DwcLogin_GetUserData(void);
-extern int DwcFriends_RequestBuddy(int profileId);
-extern void DWC_LoginIdToUserName(DwcUserData *userData, DwcRecord *loginId, char *out);
-extern int DWC_GetGsProfileId(DwcUserData *userData, DwcRecord *friendRecord);
-extern int Dwc_GetFriendDataType(const void *friendRecord);
-extern int Gp_DiscardBuddyRequest(GpConnection **gp, int profileId); /* drops one request of the profile */
-extern int Gp_AuthoriseBuddy(GpConnection **gp, int profileId);
+/* Gp_DiscardBuddyRequest  drops one request of the profile */
 
 /* The record of the loop. The original keeps its offset beside the index. */
 #define RECORD ((DwcRecord *)((char *)gDwcFriends->friends + offset))

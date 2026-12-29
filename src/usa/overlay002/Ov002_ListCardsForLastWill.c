@@ -1,9 +1,8 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/card_text.h"
+#include "../game/ov002_summon_rules.h"
 
-extern int Card_IsMonster(int id);
 extern int Card_GetAttackOrUnknown(int id);
-extern int Ov002_CanSpecialSummonCard(int player, int cardId);
-extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
 
 /* Lists the monsters in the player's deck with at most 1500 ATK that can be Special Summoned.
  * A copy recorded in the player's effects for Parasite Paracide is left out. */

@@ -1,6 +1,6 @@
 #include "../game/ov002_chain.h"
-
-extern int Ov002_IsZoneFreeIncludingBattle(int player, int slot);
+#include "../game/ov002_choose_targets.h"
+#include "../game/ov002_slot_stats.h"
 
 /* A free monster zone of the other player that is not among the zones chosen so far. */
 int Ov002_FitsUnusedOpponentMonsterZone(Ov002Effect *effect, int player, int slot) {

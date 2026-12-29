@@ -1,10 +1,7 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
-
-extern unsigned int Card_GetAttribute(int id);
-extern unsigned int Ov002_Random(unsigned int upperBound);
-extern int Ov002_AiFindStrongestMonster(int viewer, int player, int exclude, int useAttack,
-        int useDefence);
+#include "game/card_data.h"
+#include "game/ov002_prediction.h"
 
 int Ov002_AiChooseAttributes(int player, int effectId, int options) {
     int count = (unsigned char)options;

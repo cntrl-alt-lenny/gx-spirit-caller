@@ -1,7 +1,6 @@
 #include "../game/ov002_effect_steps.h"
-
-extern void Ov002_DisableSlotCopyAndShowNegation(int player, int area, int copy);
-extern int Ov002_DestroyNegatedSlot(Ov002Effect *effect, int player, int slot);
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_resolve_moves.h"
 
 int Ov002_ResolveNegateAndDestroyEffect(Ov002Effect *effect, Ov002Effect *previous) {
     if (previous == 0) {

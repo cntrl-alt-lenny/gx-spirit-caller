@@ -1,7 +1,6 @@
 #include "game/ov002_turn.h"
-
-extern int Ov002_IsAdjustedLinkBalancePositive(void);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
+#include "game/ov002_duel_link.h"
+#include "game/ov002_queue.h"
 
 void Ov002_MarkDuelTimeUp(void) {
     if (TURN.timeUpTurn == 0xffff) {

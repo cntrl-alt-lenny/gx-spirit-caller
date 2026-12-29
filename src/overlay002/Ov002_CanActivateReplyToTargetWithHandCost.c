@@ -1,13 +1,13 @@
 #include "game/ov002_effect_steps.h"
+#include "game/card_data.h"
+#include "game/card_text.h"
+#include "game/ov002_activation.h"
+#include "game/ov002_costs.h"
 
 /* Ov002_HasHandCostByCategory accepts only Spell Cards for this kind. */
 enum { HAND_COST_SPELL = 7 };
 
 extern int IsValue12D3Or147E(int card);
-extern int Card_IsMonster(int id);
-extern int Card_GetFrame(int id);
-extern int Ov002_CanActivateOncePerTurn(Ov002Effect *effect, Ov002Effect *unusedContext);
-extern int Ov002_HasHandCostByCategory(int player, int remaining, int excluded, int kind);
 
 /* Answers an effect that targets this card. The frame of the answered card decides which hand cards
  * can pay the cost; a monster in the back row or the field slot counts as a Spell. */

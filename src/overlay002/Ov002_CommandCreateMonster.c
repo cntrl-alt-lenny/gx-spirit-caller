@@ -1,11 +1,10 @@
 #include "game/ov002_command.h"
 #include "game/card_ids.h"
+#include "game/ov002_queue_moves.h"
+#include "game/ov002_screen.h"
+#include "game/ov002_slot_stats.h"
 
-extern int Ov002_TakeNextCardIndex(int player);
-extern void Ov002_InitMonsterSlot(
-        int player, int slot, const Ov002CardWord *card, int value, int active);
 #include "game/ov002_screen_command.h"
-extern int Ov002_IsScreenCommandBusy(int screen);
 
 void Ov002_CommandCreateMonster(void) {
     int side = COMMAND_PLAYER;

@@ -1,5 +1,6 @@
 #include "../game/ov002_duel.h"
 #include "../game/ov002_effect.h"
+#include "../game/ov002_choose_targets.h"
 
 void Ov002_StoreFieldTargetCopy(Ov002Effect *effect, unsigned int side, unsigned int slot) {
     Ov002PackedTarget entry;

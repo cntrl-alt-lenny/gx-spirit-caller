@@ -1,13 +1,6 @@
 #include <nitro/fs.h>
 #include "../game/file_system.h"
 
-extern int FS_LoadOverlayInfo(FsOverlayInfo *info, int processor, unsigned int id);
-extern FsFileId FS_GetOverlayFileID(const FsOverlayInfo *info);
-extern int FS_OpenFileFast(FsFile *file, FsFileId id);
-extern void FS_ClearOverlayImage(FsOverlayInfo *info);
-extern int File_Read(FsFile *file, void *dst, int length);
-extern void FS_StartOverlay(FsOverlayInfo *info);
-
 /* Reads overlay id from the card and starts it. Returns 1, or 0 when it could not be read. */
 int Overlay_LoadAndStart(int id) {
     FsOverlayInfo info;

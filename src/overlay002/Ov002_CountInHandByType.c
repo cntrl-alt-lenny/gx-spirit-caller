@@ -1,7 +1,7 @@
 #include "game/ov002_battle.h"
+#include "game/ov002_card_search.h"
 
 extern unsigned int Card_GetType(int id);
-extern char gOv002_HandCounts[];
 
 int Ov002_CountInHandByType(int player, int type) {
     int offset = PLAYER_OFFSET(player);
@@ -9,7 +9,7 @@ int Ov002_CountInHandByType(int player, int type) {
     int count;
 
     i = count = 0;
-    if (i < *(unsigned int *)(gOv002_HandCounts + offset)) {
+    if (i < gOv002_Duel.players[player & 1].handCount) {
         Ov002CardWord *card;
         Ov002Player *row = (Ov002Player *)((char *)&DUEL + offset);
         card = row->hand;

@@ -1,4 +1,5 @@
 #include "../game/ov002_field.h"
+#include "../game/ov002_card_search.h"
 
 /* Returns where in the player's hand a copy is, or -1. The copy number is index * 2 + player with
  * the index and player of the card word. */

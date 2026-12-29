@@ -1,9 +1,10 @@
 #include "game/ov002_command_ids.h"
 #include "../game/ov002_field.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_queue_moves.h"
 
 extern int Card_HasSameName(int first, int second);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern void Ov002_RecordEvent(int event, u32 details);
 
 /* Removes from play the cards of that name in the deck and the Fusion Deck: every one with all,
  * else only the first one found. */

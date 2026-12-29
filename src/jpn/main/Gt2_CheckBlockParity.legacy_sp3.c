@@ -1,3 +1,5 @@
+#include "../game/peer_socket.h"
+
 int Gt2_CheckBlockParity(unsigned char *s) {
     int state = 0;
     int i;

@@ -1,6 +1,5 @@
 #include "../game/ov002_duel.h"
-
-extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
+#include "../game/ov002_leave_field.h"
 
 void Ov002_DestroyLinkedSlotsByKind(int player, int slot, int kind) {
     unsigned short nodeIndex = gOv002_Duel.players[player & 1].slots[slot].chain;

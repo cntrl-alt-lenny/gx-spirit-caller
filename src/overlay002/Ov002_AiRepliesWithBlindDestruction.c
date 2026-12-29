@@ -1,7 +1,6 @@
 #include "game/ov002_ai.h"
-
-extern int Ov002_AiIsOpponentsEndPhase(Ov002Effect *effect);
-extern int Ov002_CountMonsters(int player);
+#include "game/ov002_ai_event.h"
+#include "game/ov002_field_counts.h"
 
 int Ov002_AiRepliesWithBlindDestruction(Ov002Effect *effect) {
     if (Ov002_AiIsOpponentsEndPhase(effect)) {

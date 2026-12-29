@@ -1,3 +1,4 @@
+#include "../game/object_model.h"
 #include "../game/object3d.h"
 
 /* Prepares and enables one of the two views, and returns it. */

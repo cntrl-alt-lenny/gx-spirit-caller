@@ -1,9 +1,10 @@
+#include "../../game/ov004_cursor_moves.h"
 #include "../ov004_wifi.h"
 
-
-const signed char gOv004_SlotMenuMoves[2][4][4] = {
-    {{-1, -2, -1, -2}, {3, 0, 3, 0}, {-1, -1, -1, -1}, {1, 0, 1, 0}},
-    {{-1, -2, -1, -2}, {3, 0, 2, 0}, {1, 0, 3, 0}, {2, 0, 1, 0}},
+const UiCursorMoves gOv004_SlotMenuMoves[2][4] = {
+    {{SLOT_STAY, SLOT_PREVIOUS, SLOT_STAY, SLOT_PREVIOUS}, {3, 0, 3, 0},
+     {SLOT_STAY, SLOT_STAY, SLOT_STAY, SLOT_STAY}, {1, 0, 1, 0}},
+    {{SLOT_STAY, SLOT_PREVIOUS, SLOT_STAY, SLOT_PREVIOUS}, {3, 0, 2, 0}, {1, 0, 3, 0}, {2, 0, 1, 0}},
 };
 const UiRect gOv004_SlotMenuButtons[2][4] = {
     {{8, 32, 248, 92}, {8, 100, 126, 160}, {0, 0, 0, 0}, {131, 100, 248, 160}},

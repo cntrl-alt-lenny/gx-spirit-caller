@@ -1,16 +1,13 @@
-#include "game/ov002_effect.h"
+#include "game/ov002_chain_state.h"
 #include "game/ov002_duel.h"
-
-struct State { char pad[0x5b4]; int phase; };
-extern struct State gOv002_Chain;
-
-extern int gOv002_PlayerTypes[];
-extern int Ov002_CanActivateDiscardSpellOrPlay(Ov002Effect *self, Ov002Effect *unused1);
-extern int Ov002_AskYesNo(int text);
-extern void Ov002_RequestDiscardAsCost(int player, int count, int monstersOnly, int spellsOnly);
+#include "game/ov002_activation.h"
+#include "game/ov002_battle.h"
+#include "game/ov002_prompt.h"
+#include "game/ov002_request.h"
+#include "game/ov002_start_effect.h"
 
 int Ov002_StartTypeZeroMagicCrusher(Ov002Effect *self, Ov002Effect *arg) {
-    switch (gOv002_Chain.phase) {
+    switch (gOv002_Chain.startState) {
     case 0:
         if (self->category == 3) {
             gOv002_Duel.dialogResult = 1;
@@ -23,7 +20,7 @@ int Ov002_StartTypeZeroMagicCrusher(Ov002Effect *self, Ov002Effect *arg) {
         } else {
             gOv002_Duel.dialogResult = 0;
         }
-        gOv002_Chain.phase++;
+        gOv002_Chain.startState++;
         return 0;
     case 1:
         self->discardChoice = gOv002_Duel.dialogResult;

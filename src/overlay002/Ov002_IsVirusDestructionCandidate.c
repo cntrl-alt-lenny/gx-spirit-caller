@@ -1,6 +1,6 @@
 #include "game/ov002_effect_steps.h"
+#include "game/ov002_target_slot.h"
 
-extern int Ov002_GetSlotAttack(int player, int slot);
 extern int Card_GetAttackOrUnknown(int id);
 
 /* An opposing monster that the virus card destroys: ATK 1500 or more for Crush Card Virus, 1500 or

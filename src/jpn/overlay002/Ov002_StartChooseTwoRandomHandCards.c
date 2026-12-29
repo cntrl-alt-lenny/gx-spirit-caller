@@ -1,7 +1,6 @@
 #include "../game/ov002_effect.h"
-
-extern int Ov002_CountHandExceptSource(Ov002Effect *effect, int player);
-extern void Ov002_RequestRandomHandChoice(int player, int removeCount);
+#include "../game/ov002_list_actions.h"
+#include "../game/ov002_request.h"
 
 int Ov002_StartChooseTwoRandomHandCards(Ov002Effect *p) {
     if (Ov002_CountHandExceptSource(p, p->player) >= 2) {

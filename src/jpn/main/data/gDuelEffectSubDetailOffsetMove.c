@@ -1,7 +1,7 @@
 #include "../../game/script_commands.h"
 
 extern u32 data_020e6090[];
-extern unsigned char gDuelEffectSubDetailBrightnessSteps[];
+#include "../../game/script_fragments.h"
 extern u32 gDuelEffectSubDetailMoveBack[];
 
 u32 gDuelEffectSubDetailOffsetMove[63] = {

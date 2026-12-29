@@ -1,3 +1,4 @@
+#include "game/wifi_link.h"
 #include "game/wifi_session.h"
 
 /* A friend has accepted too: the records are to be saved, and the game is told. */

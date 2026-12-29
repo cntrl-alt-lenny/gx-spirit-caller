@@ -1,6 +1,5 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_ReturnSlotsToHand(Ov002Effect *effect, int mask);
+#include "game/ov002_leave_field.h"
 
 /* Only runs when choiceCount is 2, the number of targets to test. */
 int Ov002_ResolveReturnRemainingPairToHand(Ov002Effect *effect) {

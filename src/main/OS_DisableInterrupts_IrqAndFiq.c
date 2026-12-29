@@ -1,5 +1,7 @@
 /* Disables IRQs and FIQs and returns their previous mask bits. */
 
+#include "game/irq_control.h"
+
 asm int OS_DisableInterrupts_IrqAndFiq(void) {
     nofralloc
     mrs     r0, cpsr

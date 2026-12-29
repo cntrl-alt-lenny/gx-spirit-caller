@@ -1,9 +1,9 @@
 #include "game/ov002_areas.h"
 #include "../game/ov002_duel.h"
+#include "../game/ov002_list_actions.h"
+#include "../game/ov002_summon_rules.h"
 
 extern unsigned int Card_GetType(int id);
-extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 
 void Ov002_ListCardsForGraveBeastRevival(int player, int unused1, int unused2) {
     unsigned int i = 0;

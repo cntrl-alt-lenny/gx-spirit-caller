@@ -1,3 +1,5 @@
+#include "../game/secure_session.h"
+
 void ssl_sha1_char_from_long(void *a, void *b, int n) {
     unsigned char *out = a;
     unsigned int *in = b;

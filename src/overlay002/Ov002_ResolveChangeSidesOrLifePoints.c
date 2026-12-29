@@ -1,8 +1,7 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_ResolveLifePointChanges(Ov002Effect *effect, Ov002Effect *unusedPrevious);
-extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
-extern void Ov002_RequestChangeControl(int player, int slot);
+#include "game/ov002_queue.h"
+#include "game/ov002_request.h"
+#include "game/ov002_resolve.h"
 
 int Ov002_ResolveChangeSidesOrLifePoints(Ov002Effect *effect, Ov002Effect *previous) {
     if (effect->event == EVENT_STANDBY) {

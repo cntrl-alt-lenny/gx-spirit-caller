@@ -1,9 +1,7 @@
 #include "../game/ov002_effect.h"
 #include "../game/ov002_duel.h"
+#include "../game/ov002_summon_rules.h"
 
-
-extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
-extern int Ov002_CountFittingSlots(Ov002Effect *effect);
 int Ov002_CanActivateStandbyTributeForTwoTargets(Ov002Effect *self) {
     int player = self->player;
     int index;

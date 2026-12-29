@@ -1,6 +1,5 @@
 #include "game/ov002_chain.h"
-
-extern int Ov002_GetHandOrFieldFusionAction(int player, int area, int index);
+#include "game/ov002_fusion_rules.h"
 
 /* Only the acting side of the current effect can use its cards as materials. */
 int Ov002_GetOwnFusionMaterialAction(int player, int area, int index) {

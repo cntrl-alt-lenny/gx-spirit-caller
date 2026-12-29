@@ -1,7 +1,6 @@
 #include "../game/ov002_effect.h"
-
-extern int Ov002_CountHandExceptSource(Ov002Effect *effect, int player);
-extern int Ov002_CanActivateOnOpposingAttack(Ov002Effect *effect, Ov002Effect *unusedContext);
+#include "../game/ov002_activation.h"
+#include "../game/ov002_list_actions.h"
 
 int Ov002_CanActivateOrdealOfATraveler(Ov002Effect *effect, Ov002Effect *previous) {
     if (Ov002_CountHandExceptSource(effect, effect->player) == 0) {

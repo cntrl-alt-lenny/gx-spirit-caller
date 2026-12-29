@@ -1,14 +1,12 @@
 /* Draw without replacement from each set of ten. Each copy uses two bits in the save. */
+#include "game/deck.h"
+#include "game/runtime_state.h"
 #include "game/save_io.h"
 
-extern SavedPack gSave_Packs[]; /* gSave.packs */
-extern struct {
-    char pad00[0xf8];
-    u16 level;
-} data_0210593c;
-
-extern void Runtime_SetRandomSeed(u32 seed); /* seed the generator with the frame number */
-extern int rand(void); /* next value, 0 to 32767 */
+/*
+ * Runtime_SetRandomSeed  seed the generator with the frame number
+ * rand  next value, 0 to 32767
+ */
 
 static inline void init_weights(int *weights) {
     unsigned int spirit = SAVE_STATE.data.looks;
@@ -18,7 +16,7 @@ static inline void init_weights(int *weights) {
     weights[2] = 1;
     spirit = (spirit & LOOKS_SPIRIT) >> LOOKS_SPIRIT_SHIFT;
     if (spirit == 14) {
-        switch (data_0210593c.level) {
+        switch (SAVE_SPLIT_U16(0x9f0, spiritStates[13].level)) {
         case 0:
             weights[0] = 6;
             weights[1] = 3;
@@ -48,7 +46,7 @@ void Pack_DrawRarities(int pack) {
         return;
     }
     Runtime_SetRandomSeed(gSharedState.frame);
-    entry = &gSave_Packs[pack - 1];
+    entry = &gSave.packs[pack - 1];
     slot = 0;
     entry->rarities[3] = 0;
     entry->rarities[2] = 0;

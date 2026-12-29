@@ -1,6 +1,6 @@
+#include "game/pxi_callbacks.h"
+#include "game/sound_commands.h"
 #include <nitro/os_irq.h>
-
-extern void SNDi_CallAlarmHandler(int code);
 
 void PxiFifoCallback(int slot, unsigned int data, int error) {
     int saved = OS_DisableIrq();

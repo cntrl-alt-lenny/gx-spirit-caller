@@ -1,7 +1,6 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
-extern int Ov002_FindInGrave(int player, int copy);
+#include "../game/ov002_activation_summon.h"
+#include "../game/ov002_card_search.h"
 
 int Ov002_CanActivateStandbySelfRevival(Ov002Effect *effect, Ov002Effect *context) {
     if (effect->event == 2) {

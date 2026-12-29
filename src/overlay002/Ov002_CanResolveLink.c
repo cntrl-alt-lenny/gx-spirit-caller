@@ -1,9 +1,7 @@
+#include "game/ov002_decision_cards.h"
 #include "game/ov002_effect_steps.h"
 
-enum { SKILL_DRAIN = 0x166c };
-
 extern u32 Card_GetIcon(int id);
-extern int Ov002_HasResolveEffectHandler(Ov002Effect *effect);
 
 /* An effect can pass the negation check and still need the same copy in its source slot. */
 int Ov002_CanResolveLink(Ov002Effect *card) {
@@ -36,7 +34,7 @@ int Ov002_CanResolveLink(Ov002Effect *card) {
             case SHADOW_SPELL:
             case SOUL_EXCHANGE:
             case MASK_OF_DISPEL:
-            case 0x1432:
+            case GROUND_COLLAPSE:
             case NIGHTMARE_WHEEL:
             case BLAST_WITH_CHAIN:
             case SKILL_DRAIN:

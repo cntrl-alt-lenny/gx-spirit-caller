@@ -1,17 +1,9 @@
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_effects.h"
+#include "../game/ov002_card_search.h"
 
-extern char gOv002_HandCounts[];
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_CountMonstersInGrave(int player);
-extern int Ov002_GetSlotDefense(int player, int slot);
-extern int Ov002_GetSlotAttack(int player, int slot);
-extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource,
-        u16 kindAndParameter,
-        u16 value);
 extern int Card_IsToken(int id);
 extern int Card_GetAttack(int id);
-extern int Ov002_CountInGrave(int side, unsigned int id);
 
 /* Works out a number for the card and stores it with a lasting effect on the target. */
 int Ov002_ResolveCalculateTargetStatEffect(Ov002Effect *effect) {
@@ -41,7 +33,7 @@ int Ov002_ResolveCalculateTargetStatEffect(Ov002Effect *effect) {
                 }
                 break;
             case ENERGY_DRAIN:
-                value = *(int *)(gOv002_HandCounts + PLAYER_OFFSET(1 - effect->player)) * 200;
+                value = (int)gOv002_Duel.players[(1 - effect->player) & 1].handCount * 200;
                 break;
             case UNION_ATTACK:
                 for (i = 0, offset = 0; i <= LAST_MONSTER_SLOT; i++, offset += sizeof(Ov002Slot)) {

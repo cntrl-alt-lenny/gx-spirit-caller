@@ -1,12 +1,7 @@
+#include "game/sound_capture.h"
 #include <nitro/mi.h>
 #include <nitro/os_cache.h>
 #include "game/library_objects.h"
-
-extern void NNS_SndCaptureStopEffect(void);
-extern SndCapture gNNSi_SndCaptureState;
-extern int NNSi_SndCaptureStart(int type, char *left, char *right, unsigned int size, int format,
-    int optionBit28, int optionBit27, int loop, int sampleRate, int volume, int leftPan,
-    int rightPan, int blocksPerBuffer, SndCaptureCallback callback, int arg);
 
 /* Runs the whole output through callback, block by block. buffer is halved between left and right.
  * 0 when another capture runs or this one cannot start. */

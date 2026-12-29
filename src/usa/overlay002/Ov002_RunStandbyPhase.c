@@ -2,56 +2,35 @@
 #include "../game/ov002_turn.h"
 #include "../game/ov002_effects.h"
 #include "../game/ov002_chain.h"
+#include "../game/card_data.h"
+#include "../game/card_text.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_counters.h"
+#include "../game/ov002_dialog_text.h"
+#include "../game/ov002_display_commands.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_field_selection.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_prediction.h"
+#include "../game/ov002_prompt.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_recheck.h"
+#include "../game/ov002_selection.h"
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_slot_stats.h"
 
 #define TURN_SIDE (*(Ov002Player *)((char *)&DUEL + (player & 1) * (int)sizeof(Ov002Player)))
 
 extern char gOv002_Duel_PlayerFlags[], gOv002_Duel_PlayerEffectHead[];
-extern char *Card_GetName(int id);
-extern int Card_IsMonster(int id);
-extern void Ov002_ShowPrompt(int player, int text);
-extern int Ov002_AskYesNo(int text);
-extern int Ov002_CountEffectiveLinksFromPlayer(int player, int slot, int sourceId,
-        int sourcePlayer);
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_SlotHasCurrentTurnEffect(int player, int slot, int effectId);
-extern int Ov002_GetSlotEffectValue(int player, int slot, int effectId);
-extern u32 Ov002_FindCard(u32 copy);
-extern int Ov002_GetSlotCounterBelowLimit(int player, int slot);
-extern int Ov002_CanIncreaseSlotCounter(int player, int slot);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_CountTributableMonstersExcept(int self, int excludeKey);
-extern int Ov002_CountSpellCountersOf(int player);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern void Ov002_QueueIncrementOrResetSlotCounter(int player, int slot, int increment);
-extern void Ov002_QueueChangeCappedCounters(int player, int slot, int change);
-extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
-extern void Ov002_TributeOwnSlot(int a, int b);
-extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern void Ov002_QueueShowCardEffect(int player, int cardId);
-extern void Ov002_QueueLoseLifePointsAsCost(int player, int amount);
-extern int Ov002_QueueLoseLifePointsByEffect(int side, int amount, int check, int card);
-extern void Ov002_QueueHandShuffle(int player);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern void Ov002_RecordEvent(int event, u32 details);
-extern void Ov002_UpdateCastleOfDarkIllusions(int player, int slot, int skip);
-extern void Ov002_UpdatePumpking(int standbyPlayer, int skip);
-extern void Ov002_UpdateViserDes(int player, int slot, int skip);
-extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
-extern int Ov002_IsTargetPicked(void);
-extern int Ov002_GetStandbyLifePointCost(int cardId);
-extern int Ov002_FilterStandbyTribute(int player, int area, int index);
-extern int Ov002_FilterStandbySpellCounter(int player, int area, int index);
-extern int Ov002_AiCompareBoards(int player);
-extern void Ov002_FormatText(char *destination, int format, const char *replacement);
-extern void Ov002_FormatDialogNumber(char *destination, const char *format, int value);
 
 int Ov002_RunStandbyPhase(void) {
     int id, destroy;
     int slot;
     int player = TURN.turnPlayer;
     unsigned skip = 1;
+    /* Keep the byte offsets for flags and chain to match the indexed loads. */
     int skipTurn = (*(u32 *)(gOv002_Duel_PlayerFlags + PLAYER_OFFSET(player)) >> 24) & 1;
     u32 handler;
     char costPrompt[0x100], costText[0x100], tributePrompt[0x100], counterPrompt[0x100];

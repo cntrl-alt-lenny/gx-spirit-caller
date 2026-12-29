@@ -1,14 +1,12 @@
 #include "game/ov002_duel.h"
+#include "game/card_text.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_events.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_piles.h"
+#include "game/ov002_queue_moves.h"
 
-extern int Card_IsMonster(int id);
 extern int Card_HasSameName(int first,int second);
-extern int Ov002_GoesToGraveByOwnerAndKind(int a,int b);
-extern int Ov002_CountInDeck(int player, int cardId);
-extern int Ov002_CountInExtraDeck(int side,int id);
-extern void Ov002_QueueRemoveFromPlayByDeckId(int player, int cardId, int all, int opposing);
-extern void Ov002_QueueMoveCopyDeckToGrave(int player, int copy, int opposingEffect);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
 void Ov002_SendDeckCardsToGraveOrRemoveById(int player,int id,int all,int flag) {
     Ov002CardWord *q;
     int sum;

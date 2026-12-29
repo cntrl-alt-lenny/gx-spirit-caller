@@ -1,10 +1,6 @@
 #include "../game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
-
-extern int Ov002_GetSpellTrapThreatClass(Ov002Effect *effect);
-extern u16 Ov002_GetTargetSlot(Ov002Effect *, int);
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_CountFittingSlotsOf(Ov002Effect *effect, int player);
+#include "../game/ov002_ai_event.h"
 
 int Ov002_AiShouldCounterOpposingThreat(Ov002Effect *effect, Ov002Effect *previous) {
     if (!previous) {

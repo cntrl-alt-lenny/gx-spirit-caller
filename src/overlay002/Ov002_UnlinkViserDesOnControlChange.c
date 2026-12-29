@@ -1,9 +1,8 @@
 #include "game/card_ids.h"
 #include "game/ov002_battle.h"
-
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_GetEquippedSlot(int player, int slot);
-extern void Ov002_QueueRemoveSlotEffectByPair(int player, int slot, int source, int all);
+#include "game/ov002_queue.h"
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_slot_stats.h"
 
 /* A face-up Viser Des changing sides lets go of the monster it is linked to. from and to are
  * player | slot << 8. */

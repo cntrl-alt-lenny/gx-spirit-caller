@@ -1,15 +1,11 @@
 #include "game/ov002_effect_steps.h"
+#include "game/ov002_events.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_summon.h"
+#include "game/ov002_summon_rules.h"
 
 #define SUMMON_COUNT EFFECTS.targetIndex
 #define SUMMON_INDEX EFFECTS.dieAttempt /* scratch index into the list */
-
-extern Ov002CardWord *Ov002_GetListCardByOrder(int order);
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_CanSpecialSummon(int player);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card,
-        int faceUp, int sourceAndFlags);
 
 /* Summon a fixed number of list entries in order, capped by free zones. */
 int Ov002_ResolveDestinyMirage(Ov002Effect *effect) {

@@ -1,9 +1,9 @@
+#include "../game/cps.h"
+#include "../game/thread_ops.h"
 #include <nitro/os_irq.h>
 #include <nitro/os_thread.h>
 
-extern void OSi_InsertThreadToList(OSThread *thread);
 extern void OSi_RescheduleThread(void);
-extern OSThreadInfo gOsThreadInfo;
 extern OSThread gOsIdleThread;
 
 /* The list is sorted by priority, so a thread whose priority changes is taken out and put in again.

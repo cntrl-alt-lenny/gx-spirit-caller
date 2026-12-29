@@ -1,4 +1,5 @@
 /* Sends one UDP datagram from the socket to its remote end. */
+#include "game/network_packets.h"
 #include "game/cps.h"
 
 void send_udp(u8 *data, u32 size, CpsSocket *socket) {

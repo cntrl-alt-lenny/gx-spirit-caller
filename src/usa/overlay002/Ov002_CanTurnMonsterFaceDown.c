@@ -1,10 +1,11 @@
-/* Ov002_CanTurnMonsterFaceDown: bail if Ov002_CountActiveCards(0x135D) fires, else report
- * Ov002_SlotHasEffect(player, 11, 0x1A1B) clear. */
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
+#include "game/card_ids.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_slot_stats.h"
+
 
 int Ov002_CanTurnMonsterFaceDown(int player) {
-    if (Ov002_CountActiveCards(0x135D) != 0)
+    if (Ov002_CountActiveCards(LIGHT_OF_INTERVENTION) != 0)
         return 0;
     return Ov002_SlotHasEffect(player, 0xB, 0x1A1B) == 0;
 }

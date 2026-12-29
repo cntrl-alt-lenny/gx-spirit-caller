@@ -1,6 +1,6 @@
 #include "game/script_commands.h"
 
-extern unsigned char gRecipeFrameFadeOut[];
+#include "game/script_fragments.h"
 extern u32 gRecipeFrameBrightnessPulse[];
 extern u32 gRecipeFrameFadeIn[];
 

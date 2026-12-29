@@ -1,7 +1,7 @@
 #include "game/sprite_scripts.h"
 #include "game/script_commands.h"
 
-extern unsigned char gEffectE0000FinishCommands[];
+#include "game/script_fragments.h"
 extern u32 gEffectE0000ModelCommands1[];
 extern ScriptModelData gEffectModelData[];
 

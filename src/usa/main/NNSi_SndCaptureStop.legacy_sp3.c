@@ -1,17 +1,12 @@
+#include "../game/sequence_player.h"
+#include "../game/sound_capture.h"
+#include "../game/sound_commands.h"
 #include "../game/message_queues.h"
 
 #include <nitro/os_sync.h>
 #include <nitro/snd.h>
 
 #include "../game/library_objects.h"
-
-extern SndCapture gNNSi_SndCaptureState;
-extern void SND_StopTimer(int channels, int capture, unsigned int alarms, int d);
-extern void NNS_SndUnlockCapture(unsigned int mask);
-extern void NNS_SndUnlockChannel(int n);
-extern void NNS_SndFreeAlarm(int bit);
-extern void SND_SetOutputSelector(int leftSource, int rightSource, int channel1NotMixed,
-    int channel3NotMixed);
 
 /* With an alarm, wait for the stop command and drain queued messages before freeing it. */
 void NNSi_SndCaptureStop(void) {

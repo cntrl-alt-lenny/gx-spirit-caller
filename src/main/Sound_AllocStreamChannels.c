@@ -1,11 +1,10 @@
+#include "game/sound_capture.h"
+#include "game/sound_stream.h"
 #include "game/sound_buffers.h"
 
 #include "game/sound.h"
 
-extern signed char gSoundStreamChannelsUsed[];
-extern int Snd_IsCaptureActive(void);
 struct SndStrm;
-extern int NNS_SndStrmAllocChannel(struct SndStrm *stream, int count, unsigned char *channels);
 
 int Sound_AllocStreamChannels(SoundStreamPlayer *player) {
     unsigned int c;

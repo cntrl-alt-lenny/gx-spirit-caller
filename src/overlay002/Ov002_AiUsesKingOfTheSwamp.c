@@ -1,10 +1,8 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
-
-extern int Ov002_FindInDeckById(int player, int id);
-extern int Ov002_AiHasCardInHandOrField(int player, int cardId);
-extern int Ov002_CountMonsters(int player);
-extern int Ov002_CountMonstersInHand(int player);
+#include "game/ov002_ai_targets.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_field_counts.h"
 
 int Ov002_AiUsesKingOfTheSwamp(Ov002Effect *effect) {
     if (Ov002_FindInDeckById(effect->player, POLYMERIZATION) < 0) {

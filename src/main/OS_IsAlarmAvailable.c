@@ -5,6 +5,8 @@
  * the cluster shape-discrimination intel.
  */
 
+#include "game/alarm_ops.h"
+
 extern char gOsAlarmAvailable[];
 
 unsigned int OS_IsAlarmAvailable(void) {

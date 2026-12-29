@@ -1,7 +1,5 @@
 #include "game/ov002_ai.h"
-
-extern int Ov002_AiHasDiscardCandidate(int player);
-extern int Ov002_CountFittingSlotsOf(Ov002Effect *effect, int player);
+#include "game/ov002_ai_targets.h"
 
 int Ov002_AiCanDiscardToHitMoreOpposingSlots(Ov002Effect *effect) {
     if (Ov002_AiHasDiscardCandidate(effect->player) == 0) {

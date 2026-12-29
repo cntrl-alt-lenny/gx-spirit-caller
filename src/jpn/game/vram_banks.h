@@ -51,4 +51,31 @@ extern u16 gVramBankState[];
 #define REG_VRAMCNT_H (*(volatile u8 *)0x04000248)
 #define REG_VRAMCNT_I (*(volatile u8 *)0x04000249)
 
+extern void GX_SetBankForARM7(int banks);
+extern void GX_SetBankForClearImage(int banks);
+extern void Vram_BeginSubBgPaletteLoad(void);
+extern void Vram_BeginSubSpritePaletteLoad(void);
+extern int Vram_DisableArm7Banks(void);
+extern int Vram_DisableBgBanks(void);
+extern int Vram_DisableBgExtPaletteBanks(void);
+extern int Vram_DisableClearImageBanks(void);
+extern int Vram_DisableObjBanks(void);
+extern int Vram_DisableObjExtPaletteBanks(void);
+extern int Vram_DisableSubBgBanks(void);
+extern int Vram_DisableSubBgExtPaletteBanks(void);
+extern int Vram_DisableSubObjBanks(void);
+extern int Vram_DisableSubObjExtPaletteBanks(void);
+extern int Vram_DisableTextureBanks(void);
+extern int Vram_DisableTexturePaletteBanks(void);
+extern void Vram_EndSubBgPaletteLoad(void);
+extern void Vram_EndSubSpritePaletteLoad(void);
+extern unsigned int Vram_GetBgExtPaletteBanks(void);
+extern void Vram_LoadBg0Tiles(void *src, int offset, u32 size);
+extern void Vram_LoadSubBg0Tiles(void *src, int offset, u32 size);
+extern void Vram_LoadSubBg2Map(const void *src, int offset, u32 size);
+extern void Vram_LoadSubBg2Tiles(void *src, int offset, u32 size);
+extern void Vram_LoadSubBg3Map(const void *src, int offset, u32 size);
+extern void Vram_LoadSubBg3Tiles(void *src, int offset, u32 size);
+extern u32 disableBankForX_(u16 *held);
+
 #endif /* GAME_VRAM_BANKS_H_ */

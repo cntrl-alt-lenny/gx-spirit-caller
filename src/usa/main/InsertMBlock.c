@@ -1,5 +1,6 @@
 /* InsertMBlock: doubly-linked insert-after `a2` (or at head of `a0`); patch
  * neighbour f8/f12 links; return n. */
+#include "../game/heap_ops.h"
 #include "../game/library_objects.h"
 
 FndMBlock *InsertMBlock(FndMBlockList *head, FndMBlock *block, FndMBlock *previous) {

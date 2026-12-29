@@ -1,18 +1,16 @@
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_summon.h"
+#include "../game/ov002_activation_summon.h"
+#include "../game/ov002_field_counts.h"
 
-extern int Ov002_CountMonstersWithFilters(int side, int x, int y);
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect,
-        Ov002Effect *unusedContext);
 extern int Card_IsToken(int id);
-extern int Ov002_GetSlotAttack(int player, int slot);
 
 /* Only one Special Summon may be in the group. Its copy must still be face up. */
 int Ov002_CanActivateInfernoRecklessSummon(Ov002Effect *effect, Ov002Effect *previous) {
     u32 i, count;
     int eventCount;
     int player, slot, id;
-    Ov002SummonEvent *summon = (Ov002SummonEvent *)&effect->value;
+    Ov002SummonEvent *summon = &effect->detail.summon;
 
     if (Ov002_CountMonstersWithFilters(1 - effect->player, 1, 0) == 0) {
         return 0;

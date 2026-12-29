@@ -1,17 +1,12 @@
 #include "../game/ov002_chain.h"
+#include "../game/ov002_display_commands.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_queue_moves.h"
 
-extern int Ov002_GetFittingSlots(void *effect);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern int Ov002_RemoveSlotsFromPlay(Ov002Effect *effect, int mask, int flags);
 extern int Card_HasSameName(int first, int second);
-extern void *Ov002_GetCardWord(int player, int area, int index);
-extern void Ov002_QueueRemoveFromPlayByHandCopy(int player, Ov002CardWord *card, int flags);
-extern void Ov002_QueueRemoveFromPlayByDeckId(int player, int cardId, int all, int opposing);
 extern int Card_IsToken(int id);
 extern int Card_IsFusion(int id);
-extern void Ov002_QueueWait(int threshold);
-extern void Ov002_QueueDeckShuffle(int player);
 
 /* Removes the fitting cards from play, and all cards of the same names in the other player's hand,
  * Deck and Fusion Deck. */

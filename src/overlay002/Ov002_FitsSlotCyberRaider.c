@@ -1,9 +1,5 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_HasAttachmentFromSlot(int sourcePlayer, int sourceSlot, int player,
-        int targetSlot);
-extern int Ov002_CanRetargetEquip(int player, int slot, int targetPlayer, int targetSlot);
-extern int Ov002_FitsSlotCardAttachedToMonster(Ov002Effect *unusedEffect, int player, int slot);
+#include "game/ov002_target_monster.h"
 
 /* A back row card attached to a monster. When targets[2] holds 2, it must also be able to move
  * from that monster to the effect's own slot. */

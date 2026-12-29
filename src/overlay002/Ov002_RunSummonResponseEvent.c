@@ -1,13 +1,12 @@
 #include "game/ov002_summon.h"
 #include "game/ov002_chain.h"
+#include "game/ov002_duel_link.h"
+#include "game/ov002_events.h"
 
 typedef union {
     Ov002SummonEvent fields;
     u32 value;
 } SummonMessage;
-extern void Ov002_SendLinkMessage(int message, int header, void *payload, int bytes);
-extern void Ov002_RecordEvent(int event, u32 details);
-extern int Ov002_RunSummonResponses(void);
 
 int Ov002_RunSummonResponseEvent(int event) {
     SummonMessage message;

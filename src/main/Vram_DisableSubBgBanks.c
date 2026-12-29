@@ -1,6 +1,7 @@
 /* Vram_DisableSubBgBanks: thunk — `disableBankForX_(gVramBankState_SubBg)`. */
 
-extern unsigned int disableBankForX_(unsigned short *p);
+#include "game/vram_banks.h"
+
 extern unsigned short gVramBankState_SubBg[];
 
 int Vram_DisableSubBgBanks(void) {

@@ -1,4 +1,6 @@
 /* Check the next two-byte character before deciding where to wrap the line. */
+#include "../game/text.h"
+
 int Text_IsForbiddenLineStart(const unsigned char *text) {
     int code = (text[0] << 8) | text[1];
     switch (code) {

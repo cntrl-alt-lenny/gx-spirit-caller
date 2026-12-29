@@ -1,3 +1,5 @@
+#include "game/cps_numbers.h"
+
 void CPSi_big_subsmall(unsigned short *out, unsigned short *in, unsigned int borrow, int count) {
     int i = 0;
 

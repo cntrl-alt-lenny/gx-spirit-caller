@@ -1,8 +1,6 @@
 #include "../game/ov002_ai.h"
-
-extern int Ov002_CountFittingSlots(Ov002Effect *effect);
-extern int Ov002_CountMonsters(int player);
-extern int Ov002_AiFindPreferredTribute(int player, int forSummon);
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_field_counts.h"
 
 int Ov002_AiUsesCard5516(Ov002Effect *effect) {
     int side = effect->player;

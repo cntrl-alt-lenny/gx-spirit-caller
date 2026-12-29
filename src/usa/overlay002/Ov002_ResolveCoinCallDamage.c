@@ -1,22 +1,13 @@
+#include "../game/ov002_chain_state.h"
 #include "../game/ov002_duel.h"
-#include "../game/ov002_effect.h"
-
-typedef struct {
-    char pad[0x5a8];
-    int state;
-} State;
-
-extern State gOv002_Chain;
-extern int gOv002_PlayerTypes[];
-
-extern unsigned int Ov002_Random(unsigned int upperBound);
-extern int Ov002_AskForCoinChoice(int text);
-extern int Ov002_DealEffectDamage(Ov002Effect *effect, int side, int amount);
-extern void Ov002_RequestCoinToss(int player, int slot, int count, int prediction);
+#include "../game/ov002_battle.h"
+#include "../game/ov002_costs.h"
+#include "../game/ov002_prompt.h"
+#include "../game/ov002_request.h"
 
 int Ov002_ResolveCoinCallDamage(Ov002Effect *o)
 {
-    switch (gOv002_Chain.state) {
+    switch (gOv002_Chain.resolveResult) {
     case 0x80:
         if (gOv002_PlayerTypes[o->player] == 1) {
             gOv002_Duel.dialogResult = Ov002_Random(2);

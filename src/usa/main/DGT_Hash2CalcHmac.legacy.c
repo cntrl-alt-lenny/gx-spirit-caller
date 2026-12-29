@@ -2,9 +2,6 @@
 
 #include "../game/digest_callbacks.h"
 
-extern void DGT_Hash2GetDigest(Sha1Ctx *ctx, unsigned char *out);
-extern void DGT_Hash2SetSource(Sha1Ctx *ctx, const unsigned char *data, unsigned int len);
-extern void DGT_Hash2Reset(Sha1Ctx *ctx);
 extern void DGTi_Hash2CalcHmac(unsigned char *out, const unsigned char *msg, int msglen,
     const unsigned char *key, int keylen, DigestCallbacks *desc);
 

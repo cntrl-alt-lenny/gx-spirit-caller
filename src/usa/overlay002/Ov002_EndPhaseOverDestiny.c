@@ -1,6 +1,6 @@
 #include "game/card_ids.h"
-
-extern int Ov002_DestroyEndPhaseMonsters(unsigned int turnPlayer, int effectId);
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_tables.h"
 
 int Ov002_EndPhaseOverDestiny(int turnPlayer, int unused1, int unused2, int unused3) {
     return Ov002_DestroyEndPhaseMonsters(turnPlayer, OVER_DESTINY);

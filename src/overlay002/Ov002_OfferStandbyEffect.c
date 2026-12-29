@@ -1,11 +1,10 @@
 #include "game/ov002_battle.h"
 #include "game/ov002_turn.h"
+#include "game/ov002_events.h"
+#include "game/ov002_request.h"
+#include "game/ov002_slot_stats.h"
 
-extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern void Ov002_QueueEffectWithoutValue(int trigger, int copy);
-extern int Ov002_CheckPackedEffectActivation(unsigned int packed, unsigned short value, int extra);
-extern void Ov002_RequestCardPrompt(int player, int effectId);
+extern int Ov002_CheckPackedEffectActivation(unsigned int packed, unsigned short copy, int value);
 
 /* A nonzero scan index keeps the slot while the player answers. */
 int Ov002_OfferStandbyEffect(int player, int cardId) {

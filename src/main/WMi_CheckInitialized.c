@@ -1,4 +1,4 @@
-extern unsigned short gWmInitialized;
+#include "game/wireless_library.h"
 
 int WMi_CheckInitialized(void) {
     if (gWmInitialized != 0) {

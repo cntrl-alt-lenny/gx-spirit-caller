@@ -1,6 +1,6 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/card_text.h"
 
-extern int Card_IsMonster(int id);
 extern int Card_GetAttackOrUnknown(int id);
 extern int Card_IsEffectMonster(int id);
 

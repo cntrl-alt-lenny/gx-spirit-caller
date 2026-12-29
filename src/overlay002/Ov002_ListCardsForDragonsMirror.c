@@ -1,11 +1,11 @@
 #include "game/ov002_areas.h"
 #include "game/ov002_duel.h"
+#include "game/ov002_fusion_rules.h"
+#include "game/ov002_list.h"
+#include "game/ov002_list_actions.h"
+#include "game/ov002_summon_rules.h"
 
 extern unsigned int Card_GetType(int id);
-extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
-extern int Ov002_CanFuseFromFieldOrGrave(int player, int fusionId);
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
-extern void Ov002_ListCardsForHeroFusionAndMaterials(int player, int unused, int mode);
 
 /* Mode 0 lists the Dragon (type 1) Fusion monsters that can be made from the field and Graveyard;
  * other modes are passed on. */

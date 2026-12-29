@@ -1,22 +1,16 @@
+#include "../game/ov002_chain_state.h"
 #include "../game/ov002_duel.h"
-#include "../game/ov002_effect.h"
+#include "../game/ov002_choose_targets.h"
+#include "../game/ov002_display_commands.h"
+#include "../game/ov002_queue.h"
 
-struct State { char pad[0x5a8]; int mode; };
-extern struct State gOv002_Chain;
-
-extern u16 Ov002_GetTargetSlot(Ov002Effect *effect, int index);
-extern int Ov002_IsTargetStillThere(Ov002Effect *effect, int index, int *location);
-extern void Ov002_QueueFlipCardDisplay(int player, int slot, int faceUp);
-extern void Ov002_QueueSendCardId(int player, int cardId);
-extern void Ov002_QueueWait(int threshold);
 extern int Card_IsEffectMonster(int id);
-extern int Ov002_TryDestroyFirstTarget(Ov002Effect *effect);
 int Ov002_ResolveRevealAndTestEffectMonster(Ov002Effect *self) {
  int pair = Ov002_GetTargetSlot(self, 0);
  int player = (u8)pair;
  int slot = (u8)((u16)pair >> 8);
  int id = gOv002_Duel.players[player & 1].slots[slot].card.id;
- switch (gOv002_Chain.mode) {
+ switch (gOv002_Chain.resolveResult) {
  case 0x80:
   if (Ov002_IsTargetStillThere(self, 0, 0) != 0 &&
       gOv002_Duel.players[player & 1].slots[slot].active == 0 &&

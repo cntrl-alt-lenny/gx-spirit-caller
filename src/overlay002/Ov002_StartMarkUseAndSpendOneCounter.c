@@ -1,7 +1,6 @@
 #include "game/ov002_effect.h"
-
-extern int Ov002_StartMarkOncePerTurn(Ov002Effect *effect, Ov002Effect *unusedPrevious);
-extern void Ov002_QueueChangeUncappedCounters(int bit, int multi, int sentinel);
+#include "game/ov002_queue.h"
+#include "game/ov002_start_effect.h"
 
 int Ov002_StartMarkUseAndSpendOneCounter(Ov002Effect *self, Ov002Effect *previous) {
     Ov002_StartMarkOncePerTurn(self, previous);

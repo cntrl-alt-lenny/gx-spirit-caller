@@ -1,4 +1,5 @@
 #include "game/ov002_effect_steps.h"
+#include "game/ov002_target_slot.h"
 
 /* Any card of the effect's player that is not its source and not immune to it. */
 int Ov002_FitsSlotOtherOwnAffectedCard(Ov002Effect *effect, int player, int slot) {

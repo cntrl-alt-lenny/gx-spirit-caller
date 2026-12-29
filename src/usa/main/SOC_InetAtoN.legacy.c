@@ -1,7 +1,8 @@
 /* SOC_InetAtoN: on a non-zero SOCL_InetAtoH(p) result, byte-swap it into
  * *out and report success. */
 
-extern int SOCL_InetAtoH(void *p);
+#include "../game/gs_sockets.h"
+#include "../game/socket_service.h"
 
 int SOC_InetAtoN(void *p, int *out) {
     unsigned int v = SOCL_InetAtoH(p);

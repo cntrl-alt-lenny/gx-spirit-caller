@@ -3,7 +3,7 @@
 extern int gStaffRollPairGameExitReturnCommands;
 extern u32 gStaffRollPairGamePositionCommands[];
 extern u32 gStaffRollPairGameRotationCommands[];
-extern unsigned char gStaffRollPairGameAlphaCommands[];
+#include "../../game/script_fragments.h"
 extern u32 gStaffRollPairGameExitCommands[];
 
 u32 gStaffRollPairGameUpdateLoopCommands[] = {

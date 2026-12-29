@@ -4,7 +4,7 @@ extern u32 gRecipeFrameSpriteWait[];
 extern int gRecipeFrameSpriteReturn;
 extern u32 gRecipeFrameSpriteFrame[];
 extern u32 gRecipeFrameSpriteOrder[];
-extern unsigned char gRecipeFrameSpritePosition[];
+#include "game/script_fragments.h"
 
 u32 data_020fb7a8[24] = {
     SC_JUMP_IF(OPERAND_NUMBER, SC_BITS_CLEAR, 32, 0x1, 0, gRecipeFrameSpriteReturn),

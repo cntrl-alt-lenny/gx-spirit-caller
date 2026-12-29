@@ -1,3 +1,5 @@
+#include "../game/duelist.h"
+#include "../game/system_calls.h"
 #include "../game/card_tables.h"
 
 /* If the chosen list is empty, try the next kind. A negative one ends the list. */
@@ -10,8 +12,6 @@ typedef struct {
 
 extern RandomState gRandom;
 struct SavedSystem;
-extern struct SavedSystem *GetSystemWork(void);
-extern int Duelist_GetPerson(int duelist);
 
 static inline unsigned int randomIndex(RandomState *rng, unsigned int limit) {
     u64 state = rng->multiplier * rng->state + rng->increment;

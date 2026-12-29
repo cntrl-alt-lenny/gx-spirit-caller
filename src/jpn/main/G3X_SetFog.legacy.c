@@ -1,3 +1,5 @@
+#include "../game/display_load.h"
+
 typedef unsigned short u16;
 typedef unsigned int u32;
 

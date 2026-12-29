@@ -1,8 +1,7 @@
 #include "../game/ov002_ai.h"
-
-extern int Ov002_CanAttack(int player, int slot, int mode);
-extern int Ov002_PassesAttackRestrictions(int player, int slot, int declaring);
-extern void Ov002_AiGetMonsterStats(int player, int slot, int *stats);
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_attack.h"
+#include "../game/ov002_prediction.h"
 
 int Ov002_AiGetHighestEligibleAttack(int player, int skipSlot, int mode) {
     int slot;

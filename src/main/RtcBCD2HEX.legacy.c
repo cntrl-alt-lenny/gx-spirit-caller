@@ -1,3 +1,5 @@
+#include "game/clock_read.h"
+
 int RtcBCD2HEX(unsigned int bcd) {
     int result = 0;
     int i;

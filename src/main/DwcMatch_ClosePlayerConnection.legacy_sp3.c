@@ -1,9 +1,9 @@
+#include "game/dwc_peers.h"
+#include "game/peer_socket.h"
 #include "game/dwc_match.h"
 
 struct Gt2Connection;
 extern struct Gt2Connection **Dwc_FindConnectionSlotById(int profileId, int count);
-extern void Gt2_CloseConnectionNow(struct Gt2Connection *connection);
-extern int DwcMatch_RemovePeerById(int profileId, int count);
 
 /* Drops a player: closes its connection and returns 1. If none is found, removes the player from
  * the arrays of peers, if it is there, and returns 0. */

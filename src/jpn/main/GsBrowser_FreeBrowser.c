@@ -4,9 +4,8 @@
  *   mov r0, r4; bl GsMem_Free        ; (self)
  *   pop
  */
+#include "../game/server_list.h"
 #include "../game/server_browser.h"
-
-extern void GsServerList_FreeList(GsServerList *list);
 
 void GsBrowser_FreeBrowser(GsBrowser *browser) {
     GsServerList_FreeList(&browser->list);

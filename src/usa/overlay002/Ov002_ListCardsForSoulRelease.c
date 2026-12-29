@@ -1,7 +1,6 @@
 #include "game/ov002_areas.h"
 #include "../game/ov002_chain.h"
-
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
+#include "../game/ov002_list_actions.h"
 
 /* Every card in both Graveyards, the other player's first. */
 void Ov002_ListCardsForSoulRelease(int player, int unused1, int unused2) {

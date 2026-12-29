@@ -1,10 +1,9 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_fusion_rules.h"
+#include "../game/ov002_summon_rules.h"
 
 extern int Card_IsElementalHero(int id);
-extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
-extern int Ov002_CanRemoveFromGrave(int player, int gravePlayer);
-extern int Ov002_GetFieldOrGraveFusionAction(int player, int area, int index);
-extern int Ov002_CanFuseFromFieldOrGrave(int player, int fusionId);
 
 /* Without a chosen Fusion Monster (0): the Elemental Hero ones that can be made now.
  * With one: its possible materials on the field and in the grave. */

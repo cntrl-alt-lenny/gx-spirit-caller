@@ -1,15 +1,11 @@
 /* DwcFriends_HandleSearchResults: the presence server answered the search for a friend of whom only the login ID is
  * known. If one of the profiles found is a friend already, note that; if not, ask the player to be
  * one. Then the update goes on with the next friend. */
+#include "game/buddy_profiles.h"
+#include "game/dwc_account.h"
+#include "game/dwc_friends.h"
 #include "game/dwc_session.h"
 #include <nitro/dwc_friend.h>
-
-extern int DwcFriends_CheckBuddyResult(int result);
-extern int DwcFriends_RequestBuddy(int profileId);
-extern int DwcFriends_RemoveDuplicate(DwcRecord *friends, int friendIndex, int profileId);
-extern void DwcFriends_NotifyFriendChange(int friendIndex);
-extern int Dwc_GetFriendDataType(const void *friendRecord);
-extern int Gp_GetBuddyIndex(GpConnection **gp, int profileId, int *index);
 
 /* `arg` is the index of the friend. */
 void DwcFriends_HandleSearchResults(GpConnection **gp, GpProfileSearchReply *reply, void *arg) {

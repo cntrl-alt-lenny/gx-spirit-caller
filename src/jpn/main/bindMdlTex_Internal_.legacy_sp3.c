@@ -1,6 +1,6 @@
+#include "../game/model_resources.h"
+#include "../game/runtime_math.h"
 #include "../game/library_objects.h"
-
-extern int Fx_Divide(int numerator, int denominator);
 
 #define TEXPARAM_FORMAT_MASK 0x1c000000
 #define TEXPARAM_FORMAT_4X4 0x14000000

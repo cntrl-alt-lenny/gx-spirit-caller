@@ -1,6 +1,5 @@
 #include "game/ov002_chain.h"
-
-extern int Ov002_IsTrapMonster(int player, int slot);
+#include "game/ov002_slot_stats.h"
 
 /* Any face-down card outside the field zone, but not this card. In a monster slot it must be a Trap
  * Monster. Slot flag 9 also excludes a card. */

@@ -1,7 +1,6 @@
+#include "game/server_browser.h"
 #include "runtime/intrinsics.h"
 struct GsServerList;
-extern int GsServerList_SendDirectedMessage(struct GsServerList *list, unsigned int address,
-                                            unsigned short port, void *data, int len);
 int GsServerList_SendNatId(struct GsServerList *o,unsigned int addr, unsigned short port, unsigned int value) {
     unsigned char packet[10];
 

@@ -5,7 +5,8 @@
 
 #include "game/types.h"
 
-enum { EVENT_CARD_DRAWN = 25, EVENT_SLOT_DEPARTURE = 27 };
+/* Ov002_FindEffectRecord redirects category 2 to the Spell/Trap table for event 35. */
+enum { EVENT_CARD_DRAWN = 25, EVENT_SLOT_DEPARTURE = 27, EVENT_USE_SPELL_TRAP_TABLE = 35 };
 
 typedef union {
     struct {
@@ -28,6 +29,61 @@ typedef union {
     };
     u32 raw;
 } SlotDepartureEvent;
+
+typedef union {
+    u32 raw;
+    struct {
+        u32 copy : 9;
+        u32 handPlayer : 1;
+        u32 bit10 : 1;
+        u32 sourcePlayer : 1;
+        u32 destination : 4;
+        u32 : 16;
+    };
+} HandDeparture;
+
+typedef struct {
+    u32 copy : 9;
+    u32 player : 1;
+    u32 slot : 4;
+    u32 position : 1;
+    u32 faceUp : 1;
+    u32 opposingSide : 1;
+    u32 flag17 : 1;
+    u32 distinct : 2;               /* adjacent repeats count as one tribute */
+    u32 : 12;
+} Ov002SummonEvent;
+
+/* The pre-damage event leaves the direct bit unwritten. */
+typedef union {
+    u32 packed;
+    struct {
+        u32 amount : 16;
+        u32 source : 1;
+        u32 slot : 4;
+        u32 target : 1;
+        u32 targetSlot : 4;
+        u32 direct : 1;
+        u32 pad27 : 5;
+    } bits;
+} DamageEvent;
+
+/* Each number in the chain's event list selects the view of the corresponding word. */
+typedef union {
+    struct {
+        u32 copy : 9;
+        u32 player : 1;
+        u32 slot : 4;
+        u32 : 2;
+        u32 bit16 : 1;
+        u32 : 15;
+    };
+    u32 raw;
+    DamageEvent damage;
+    SlotDepartureEvent departure;
+    Ov002SummonEvent summon;
+    struct { u32 copy : 9, player : 1, hasReason : 1, : 21; } draw;
+} Ov002EventDetail;
 
 typedef struct {
     u16 player : 1, slot : 4, copy : 9, state : 2;
@@ -84,6 +140,10 @@ typedef struct Ov002Effect {
     union {                         /* 0x14: event details or effect-specific data */
         u32 value;
         SlotDepartureEvent departure;
+        DamageEvent damage;
+        Ov002EventDetail detail;
+        u16 stats[2];
+        HandDeparture handDeparture;
         struct {
             u32 eventCopy : 9;
             u32 eventPlayer : 1;
@@ -111,5 +171,43 @@ typedef struct Ov002Effect {
 /* Both write into the effect's targets: a chosen field slot, or a plain value. */
 void Ov002_AddTarget(Ov002Effect *effect, int player, int slot);
 void Ov002_AppendEffectChoice(Ov002Effect *effect, u16 value);
+
+/* Slot checks for immunity, targeting, destruction and equipping, respectively. */
+int Ov002_IsSlotUnaffectedByEffect(Ov002Effect *effect, int player, int slot);
+int Ov002_CanTargetSlot(Ov002Effect *effect, int player, int slot);
+int Ov002_CanEffectDestroySlot(Ov002Effect *card, int side, int slot, int check);
+int Ov002_MeetsEquipRules(Ov002Effect *self, int player, int slot);
+
+/* Build the list filter and record an off-field target. */
+int Ov002_GetCardListArgument(Ov002Effect *self);
+void Ov002_AddListTarget(Ov002Effect *self, int player, int area, int copy);
+
+int Ov002_CanActivateEffect(Ov002Effect *effect, Ov002Effect *context);
+int Ov002_CanEffectDestroyMonster(Ov002Effect *effect);
+int Ov002_CanOpposingCardDestroySlot(int player, int slot, int cardId, int sourceSlot, int check);
+int Ov002_CanRetargetEquip(int player, int slot, int targetPlayer, int targetSlot);
+void Ov002_ChangeEquipTarget(u16 equip, u16 target);
+int Ov002_CountFittingMonsterSlots(void *effect);
+int Ov002_CountFittingSlots(Ov002Effect *effect);
+int Ov002_CountFittingSlotsOf(Ov002Effect *effect, int player);
+int Ov002_EffectFitsSlot(Ov002Effect *effect, int player, int slot);
+int Ov002_EffectFitsUnmarkedSlot(Ov002Effect *effect, int player, int slot);
+int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
+int Ov002_FindExtremeMonsterStat(Ov002Effect *p, unsigned short *out);
+void Ov002_FlipCardByEffect(const Ov002Effect *effect, int player, int slot, int checkFlip);
+int Ov002_GetFittingSlots(void *effect);
+int Ov002_GetFittingSlotsInCurrentMode(Ov002Effect *effect);
+int Ov002_GetSpellImmunityMask(int player, int slot);
+int Ov002_GetTargetCopy(Ov002Effect *effect, int index);
+/* The effect holds five targets. Further targets wrap around a shared buffer. */
+u16 Ov002_GetTargetSlot(Ov002Effect *effect, int index);
+int Ov002_GetTrapImmunityMask(int player, int slot);
+/* Return one if the completed selection was a target pick. */
+int Ov002_IsTargetPicked(void);
+int Ov002_IsTargetStillThere(Ov002Effect *effect, int index, int *location);
+int Ov002_IsUnaffectedBySpell(int player, int slot, int opposingEffect);
+int Ov002_IsUnaffectedByTrap(int player, int slot, int opposingEffect);
+void Ov002_RefreshMovedTargetSlot(Ov002Effect *self, int index);
+void Ov002_TrySetFaceDownDefence(Ov002Effect *effect, int player, int slot);
 
 #endif /* GAME_OV002_EFFECT_H_ */

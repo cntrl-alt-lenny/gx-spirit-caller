@@ -1,10 +1,10 @@
 #include "game/ov002_areas.h"
 #include "game/ov002_command_ids.h"
+#include "game/ov002_list_actions.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_queue_moves.h"
 
 #include "game/ov002_duel.h"
-
-extern Ov002CardWord *Ov002_GetListCardByOrder(int order);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 
 void Ov002_QueueReorderDeckCardFromList(int player) {
     int i;

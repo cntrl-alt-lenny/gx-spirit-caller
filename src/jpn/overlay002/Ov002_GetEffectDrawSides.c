@@ -1,49 +1,53 @@
+#include "game/ov002_decision_cards.h"
+#include "game/ov002_effect_cards.h"
+#include "../game/ov002_costs.h"
+
 int Ov002_GetEffectDrawSides(int id)
 {
     switch (id) {
-    case 0x12cc:
-    case 0x12ec:
-    case 0x131f:
-    case 0x1420:
-    case 0x145a:
-    case 0x14e2:
-    case 0x1548:
-    case 0x1567:
-    case 0x161a:
-    case 0x162a:
+    case GRACEFUL_CHARITY:
+    case POT_OF_GREED:
+    case UPSTART_GOBLIN:
+    case MONSTER_RECOVERY:
+    case JAR_OF_GREED:
+    case SUPER_REJUVENATION:
+    case RECKLESS_GREED:
+    case CARD_OF_SANCTITY:
+    case ROYAL_MAGICAL_LIBRARY:
+    case JAR_ROBBER:
     case 0x16c1:
-    case 0x16d2:
-    case 0x16d9:
+    case CHAOS_GREED:
+    case RELOAD:
     case 0x1748:
     case 0x1774:
-    case 0x1776:
+    case CORPSE_OF_YATA_GARASU:
     case 0x1790:
-    case 0x1888:
-    case 0x196f:
-    case 0x198d:
-    case 0x19b7:
-    case 0x1a5b:
-    case 0x1b04:
-    case 0x1b26:
+    case GOOD_GOBLIN_HOUSEKEEPING:
+    case POT_OF_AVARICE:
+    case MAGICAL_MALLET:
+    case TREASURE_MAP:
+    case SUPERCHARGE:
+    case ACCUMULATED_FORTUNE:
+    case DESTINY_DRAW:
     case 0x1b59:
         return 1;
-    case 0x15aa:
-    case 0x17f3:
-    case 0x1801:
-    case 0x1944:
+    case DISTURBANCE_STRATEGY:
+    case MIND_WIPE:
+    case HEAVY_SLUMP:
+    case LEVEL_MODULATION:
         return 2;
-    case 0x12d5:
-    case 0x14e8:
-    case 0x1b23:
+    case CARD_DESTRUCTION:
+    case DRAGGED_DOWN_INTO_THE_GRAVE:
+    case DAMAGE_POLYLIZER:
     case 0x1b5a:
         return 3;
-    case 0x1403:
-    case 0x16cd:
-    case 0x17a5:
-    case 0x1841:
-    case 0x1847:
-    case 0x184e:
-    case 0x18f9:
+    case CARD_OF_SAFE_RETURN:
+    case HEART_OF_THE_UNDERDOG:
+    case CARD_7:
+    case NECKLACE_OF_COMMAND:
+    case LIGHTEN_THE_LOAD:
+    case FUH_RIN_KA_ZAN:
+    case ELEMENTAL_HERO_BUBBLEMAN:
     case 0x191a:
         break;
     }

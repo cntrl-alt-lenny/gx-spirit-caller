@@ -1,16 +1,7 @@
 #include "game/ov002_effect_steps.h"
-
-/* A two-bit field keeps the original code for the selection limit. */
-typedef struct {
-    u32 : 18;
-    u32 count : 2;
-    u32 : 12;
-} TargetLimit;
-
-extern void Ov002_SelectListCardByOrder(int order);
-extern Ov002CardWord *Ov002_GetListCardByOrder(int order);
-extern int Ov002_CountFreeMonsterZones(int player);
-extern void Ov002_FormatDialogNumber(char *destination, const char *format, int value);
+#include "game/ov002_choose_targets.h"
+#include "game/ov002_dialog_text.h"
+#include "game/ov002_field_counts.h"
 
 int Ov002_ChooseMultipleListTargets(Ov002Effect *effect, Ov002Effect *previous) {
     char prompt[256];
@@ -59,8 +50,8 @@ int Ov002_ChooseMultipleListTargets(Ov002Effect *effect, Ov002Effect *previous) 
         listMode = (limitOrArea >= 32 ? 32 : limitOrArea) + LIST_ADJUSTED_BASE;
         break;
     case 0x1864:
-        listMode = (((TargetLimit *)&effect->value)->count >= 32 ? 32 :
-                ((TargetLimit *)&effect->value)->count) + 6;
+        listMode = (effect->detail.summon.distinct >= 32 ? 32 :
+                effect->detail.summon.distinct) + 6;
         break;
     case POT_OF_AVARICE:
         message = MSG_MONSTER_TO_DECK;

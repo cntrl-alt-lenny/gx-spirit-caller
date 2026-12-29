@@ -1,3 +1,4 @@
+#include <nitro/wm_state.h>
 #include <nitro/wm.h>
 
 int WM_GetAllowedChannel(void) {

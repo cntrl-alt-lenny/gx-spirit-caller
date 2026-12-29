@@ -1,3 +1,5 @@
+#include "game/texture_vram.h"
+
 typedef struct {
     int cur;   /* +0x0 */
     int end;   /* +0x4 */
@@ -7,9 +9,6 @@ typedef struct {
 extern Heap0207e370 gGfdFrmPlttVramState;
 extern void *gGfdPlttVramAlloc;
 extern void *gGfdFreePlttVram;
-extern void  NNS_GfdResetFrmPlttVramState(void);
-extern unsigned int NNS_GfdAllocFrmPlttVram(unsigned int size, int flag, int direction);
-extern int   NNS_GfdFreeFrmPlttVram(void);
 
 void NNS_GfdInitFrmPlttVramManager(int size, int flag) {
     gGfdFrmPlttVramState.base = size;

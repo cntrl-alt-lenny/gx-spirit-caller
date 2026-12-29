@@ -1,3 +1,4 @@
+#include "../game/sound_playback.h"
 #include "../game/sound.h"
 
 /* Looks a number up in gSound.sizeTable: groups of 32 numbers, each a base value (negative: an

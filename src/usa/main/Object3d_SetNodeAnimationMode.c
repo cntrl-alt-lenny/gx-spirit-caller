@@ -1,3 +1,4 @@
+#include "../game/object_animation.h"
 #include "../game/object3d.h"
 
 int Object3d_SetNodeAnimationMode(Object3d *object, int mode, unsigned int val, int flag) {

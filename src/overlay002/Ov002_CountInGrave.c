@@ -1,5 +1,6 @@
 /* Ov002_CountInGrave: count the copies of a card in a player's graveyard. */
 #include "game/ov002_duel.h"
+#include "game/ov002_card_search.h"
 
 int Ov002_CountInGrave(int side, u32 id)
 {

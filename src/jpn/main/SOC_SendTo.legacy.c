@@ -1,3 +1,4 @@
+#include "../game/gs_sockets.h"
 #include "../game/sockets.h" /* A socket number is the address of its object. */
 typedef struct Socket Socket;
 extern int SOCL_WriteTo(Socket *s, char *data, int size, unsigned short port, int address,

@@ -1,7 +1,7 @@
 #include "../game/ov002_ai.h"
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_list_actions.h"
 
-extern Ov002CardWord *Ov002_GetChosenListCard(void);
-extern int Ov002_AiChooseOneListCard(int player, int effectId, int filter);
 extern int Card_GetDefence(int id);
 
 int Ov002_AiUsesSilentFiend(Ov002Effect *effect) {

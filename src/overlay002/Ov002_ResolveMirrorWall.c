@@ -1,10 +1,6 @@
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_effects.h"
 
-extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource,
-        u16 kindAndParameter,
-        u16 value);
-
 /* Links the attacker to this card, once, while the card is still in its slot. */
 int Ov002_ResolveMirrorWall(Ov002Effect *effect) {
     int attacker = BATTLE.player;

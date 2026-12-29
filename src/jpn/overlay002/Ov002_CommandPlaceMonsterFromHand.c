@@ -1,21 +1,17 @@
+#include "../game/ov002_duel_info.h"
 #include "../game/ov002_command.h"
 #include "game/card_ids.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_effects.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_records.h"
+#include "../game/ov002_screen.h"
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_slot_stats.h"
 
 extern Ov002CardWord gOv002_MovingCard;
 
-extern int gOv002_DuelInfo[];
-extern void Ov002_AddToDuelRecord(int id, int amount);
-extern void Ov002_AppendSlotEffect(int player, int slot, int kindAndParameter, int pair, int value);
-extern int Ov002_CountSlotEffects(int player, int slot, int effectId);
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern void Ov002_CopyCardWord(Ov002CardWord *dst, const Ov002CardWord *src);
-extern void Ov002_InitMonsterSlot(int player, int slot, const Ov002CardWord *card, int value,
-        int active);
-extern int Ov002_FindInHand(int player, u32 copy);
-extern void Ov002_RemoveCardAt(int player, int kind, int extra);
-extern void Ov002_WriteSlotFlag(int player, int slot, int bit, int enabled);
 #include "../game/ov002_screen_command.h"
-extern int Ov002_IsScreenCommandBusy(int screen);
 static inline int word(u16 hi, u16 lo) {
     return lo | (hi << 16);
 }
@@ -75,7 +71,7 @@ void Ov002_CommandPlaceMonsterFromHand(void) {
             SLOT(DUEL.turnPlayer, PLAYER_EFFECTS).flags |= 0x100000;
         }
         if (!faceUp) {
-            if (player == gOv002_DuelInfo[1]) {
+            if (player == gOv002_DuelInfo.localPlayer) {
                 Ov002_AddToDuelRecord(0x15, 1);
                 Ov002_AddToDuelRecord(0x1c, 1);
             }

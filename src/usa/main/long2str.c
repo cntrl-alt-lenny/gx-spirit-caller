@@ -1,4 +1,4 @@
-#include "game/base_ten.h"
+#include "../game/base_ten.h"
 
 char *long2str(unsigned int value, char *end, PrintfFormat format) {
     unsigned int base;

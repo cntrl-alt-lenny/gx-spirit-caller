@@ -1,5 +1,6 @@
+#include "game/runtime_math.h"
+
 typedef unsigned short u16;
-extern int Fx_Divide(int numerator, int denominator);
 extern const short gAtanIndexTable[130];
 
 u16 FX_Atan2Idx(int x, int y) {

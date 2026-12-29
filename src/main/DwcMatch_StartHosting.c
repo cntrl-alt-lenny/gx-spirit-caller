@@ -1,6 +1,5 @@
+#include "game/dwc_peers.h"
 #include "game/dwc_match.h"
-
-extern int DwcMatch_CheckGpResult(int result);
 
 /* Waits for up to `maxMembers` friends to join this console, which is player 0. */
 void DwcMatch_StartHosting(int maxMembers, DwcMatchedCallback callback, void *arg,

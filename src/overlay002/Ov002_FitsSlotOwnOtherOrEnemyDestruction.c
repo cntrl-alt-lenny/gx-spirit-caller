@@ -1,7 +1,5 @@
 #include "game/ov002_effect_steps.h"
 
-extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
-
 /* With targets[2] clear: the player's own cards except the source. Once it is set (see
  * Ov002_ResolveDestroyAgainByGraveIncrease): opposing cards that can be destroyed. An active card
  * 0x1434 in a monster slot never fits. */

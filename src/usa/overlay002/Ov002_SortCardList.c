@@ -1,21 +1,15 @@
 struct Ov002Dialog;
 #include "../game/ov002_list_view.h"
+#include "../game/card_data.h"
+#include "../game/card_text.h"
 
 extern int Ov002_GetDisplayedListCardId(struct Ov002Dialog *dialog, int index);
-extern void Ov002_MergeSortCardList(Ov002ListView *list, int lo, int hi);
 extern unsigned short Card_GetSortOrder(int id);
 extern unsigned int Card_GetType(int id);
-extern unsigned int Card_GetAttribute(int id);
 extern unsigned int Card_GetLevel(int id);
 extern unsigned int Card_GetIcon(int id);
 extern int Card_GetAttack(int id);
 extern int Card_GetDefence(int id);
-extern int Card_GetFrame(int id);
-extern int Card_IsMonster(int id);
-extern void Memory_FreeBlock(void *block);
-extern void *Memory_AllocForGroup(int size, int alignment, int group);
-extern void Ov002_DrawDialogChoice(struct Ov002Dialog *dialog, int index);
-extern void Ov002_DrawListCardDetails(Ov002Dialog *dialog);
 
 void Ov002_SortCardList(Ov002Dialog *dialog, int mode) {
     Ov002ListView *list = &dialog->list;

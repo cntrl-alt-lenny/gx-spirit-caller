@@ -1,3 +1,4 @@
+#include "../game/sound_playback.h"
 #include "../game/sound_state.h"
 
 SoundEntry *Sound_StartMusicWithOptionalLink(int a, int b, int c, int d, int e, int f) {

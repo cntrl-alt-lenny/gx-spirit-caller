@@ -1,4 +1,5 @@
 #include "../game/ov002_effects.h"
+#include "../game/ov002_slot_effects.h"
 
 int Ov002_SumSlotEffectValues(int player, int slot, int effectId) {
     int sum = 0;

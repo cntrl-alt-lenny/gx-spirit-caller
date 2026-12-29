@@ -1,6 +1,5 @@
+#include "game/secure_session.h"
 #include "game/cps.h"
-
-extern void try_fill_record(CpsSocket *a0);
 
 int CPSi_SslGetLength(CpsSocket *connection) {
     CpsSsl *ctx = connection->ssl;
@@ -12,17 +11,9 @@ int CPSi_SslGetLength(CpsSocket *connection) {
             return ctx->recordLength - ctx->recordPosition;
         }
     }
-    if (ctx->record != 0) {
-        goto ret0;
+    if (ctx->record == 0 &&
+        (connection->state != CPS_STATE_ESTABLISHED || ctx->state == CPS_SSL_FAILED)) {
+        return -1;
     }
-    if (connection->state != 4) {
-        goto retm1;
-    }
-    if (ctx->state != 9) {
-        goto ret0;
-    }
-retm1:
-    return -1;
-ret0:
     return 0;
 }

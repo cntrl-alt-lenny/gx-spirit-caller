@@ -1,4 +1,5 @@
 /* WM_SetWEPKeyEx: WM_SetWEPKey with a key number (guess) as well. */
+#include "game/wm_operations.h"
 #include "game/wireless_library.h"
 #include <nitro/os_cache.h>
 #include <nitro/wm.h>

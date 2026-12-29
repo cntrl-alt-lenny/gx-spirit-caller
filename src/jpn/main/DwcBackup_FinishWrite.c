@@ -1,12 +1,11 @@
+#include "../game/pxi_callbacks.h"
 #include <nitro/pxi.h>
 #include <nitro/swi.h>
 
 #define PXI_TAG_NVRAM 4
 
-extern void PXI_SetFifoRecvCallback(int slot, void (*value)(int, unsigned int, int));
 extern int DwcBackup_RunFifoTransaction(unsigned int state, unsigned int address,
                                         unsigned int size, unsigned int buffer);
-extern void Callback_NVRAM(int tag, unsigned int data, int error);
 
 /* Runs state 7 of DwcBackup_RunFifoTransaction (FIFO word 0x03002100 on tag 4) until it succeeds,
  * after writing. Returns 1. */

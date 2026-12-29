@@ -1,9 +1,8 @@
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_battle.h"
-
-extern u32 Ov002_FindCard(u32 copy);
-extern int Ov002_QueueTributeCardInBattleBuffer(int combatant);
-extern void Ov002_TributeOwnSlot(int player, int slot);
+#include "game/ov002_card_search.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_queue_moves.h"
 
 /* The cost: tributes this card. A location from Ov002_FindCard that names a monster slot has an
  * index only if the card was found in the saved slots of the battle. */

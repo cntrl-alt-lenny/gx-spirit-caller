@@ -1,3 +1,5 @@
+#include "../game/irq_control.h"
+
 extern volatile unsigned short gOsiResetReady;    /* OSi_DoResetSystem waits for it */
 extern void OS_HaltForever(void);
 

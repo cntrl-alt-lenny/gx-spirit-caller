@@ -7,6 +7,8 @@
  *  .L_02052394: .word gDwcDataWork
  */
 
+#include "game/dwc_data.h"
+
 extern char gDwcDataWork[];
 
 void DwcData_ClearWorkPointer(void) {

@@ -1,4 +1,6 @@
 #include "game/ov002_turn.h"
+#include "game/ov002_duel_link.h"
+#include "game/ov002_request.h"
 
 extern struct {
     char pad[0x808];
@@ -6,29 +8,6 @@ extern struct {
 } gOv002_CommandQueue;
 extern char gOv002_RequestValues[], gOv002_RequestReplyValues[];
 extern void Ov002_CopyDuelBytes(void *destination, const void *source, int size);
-extern void Ov002_SendLinkMessage(int message, int header, void *payload, int bytes);
-extern int Ov002_RunHandDiscardOrSendRequest(int side, int count, int flags);
-extern int Ov002_RunRandomHandSendRequest(int side, int opposingEffect, int count, int discard);
-extern int Ov002_RunRandomHandChoiceRequest(int side, int flag, int count);
-extern int Ov002_RunChooseOtherHandCardRequest(int player, int effectId, int reveal);
-extern int Ov002_RunChooseHandCardRequest(int player, int effectId);
-extern int Ov002_RunShowOtherDeckRequest(int player);
-extern int Ov002_RunTributeChoiceRequest(int player, int excludedLocation, int count);
-extern int Ov002_RunEffectTargetRequest(int player, int effectId, int argument);
-extern int Ov002_RunChangeControlRequest(int recipient, int sourceSlot);
-extern int Ov002_RunVanitysCallRequest(int unusedPlayer, int linkCount);
-extern int Ov002_RunMonsterTypeRequest(int player, int effectId);
-extern int Ov002_RunAttributeRequest(int player, int effectId, int options);
-extern int Ov002_RunCardListChoiceRequest(int player, int effectId);
-/* The caller passes the player even though this handler ignores it. */
-extern int Ov002_CompleteRequest16(int side);
-extern int Ov002_RunGraveCardChoiceRequest(int player, int effectId, int filter);
-extern int Ov002_RunCardPromptRequest(int player, int effectId, int value);
-extern int Ov002_RunShowSelectionRequest(int player, int effectId, int selection);
-extern int Ov002_RunDamageStepRequest(int player, int setAttackUsed);
-extern int Ov002_RunCoinTossRequest(void);
-extern int Ov002_RunDiceRollRequest(void);
-extern int Ov002_RunNumberRequest(int player, int effectId, int amount);
 
 int Ov002_RunPlayerRequest(void) {
     struct {

@@ -1,3 +1,4 @@
+#include "game/texture_matrices.h"
 #include "game/library_objects.h"
 
 /* The texture matrix of a material without translation and rotation: scale only. */

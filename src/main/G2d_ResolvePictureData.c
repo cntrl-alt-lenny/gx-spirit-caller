@@ -1,9 +1,6 @@
-/* The data of a picture block, after the block's header. */
-typedef struct {
-    unsigned char unk00[0x14];
-    unsigned int data; /* 0x14: an offset from the start in the file, an address after this */
-} PictureData;
+#include "game/cell_animation.h"
+#include "game/picture_data.h"
 
 void G2d_ResolvePictureData(void *picture) {
-    ((PictureData *)picture)->data += (int)picture;
+    ((PictureData *)picture)->offset += (int)picture;
 }

@@ -1,8 +1,7 @@
+#include "game/sequence_player.h"
 #include <nnsys/fnd.h>
 #include "game/library_objects.h"
 
-extern FndList gSndSeqPlayerPriorityList; /* the players in use, lowest priority first */
-extern FndList gSndFreeSeqPlayers; /* the free players */
 
 /* Detaches a sequence player from its handle, group and heap and puts it back on the free list. */
 void ShutdownPlayer(SndSeqPlayer *player) {

@@ -1,7 +1,6 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
-extern int Ov002_CountFaceUpCardsOf(int player, int id);
+#include "../game/ov002_activation_summon.h"
+#include "../game/ov002_field_counts.h"
 
 int Ov002_CanActivateSummonWithNamedAlly(Ov002Effect *effect, Ov002Effect *context) {
     int requiredId;
@@ -10,23 +9,17 @@ int Ov002_CanActivateSummonWithNamedAlly(Ov002Effect *effect, Ov002Effect *conte
         return 0;
     }
     if (effect->event != EVENT_USE_SPELL_TRAP_TABLE) {
-        unsigned short effectId = effect->id;
-        if (effectId == 0x15b6) {
-            goto case1;
-        }
-        if (effectId == SAGES_STONE) {
-            goto case2;
-        }
-        if (effectId == MUSTERING_OF_THE_DARK_SCORPIONS) {
+        switch (effect->id) {
+        case 0x15b6:
+            requiredId = 0x157f;
+            break;
+        case SAGES_STONE:
+            requiredId = DARK_MAGICIAN_GIRL;
+            break;
+        case MUSTERING_OF_THE_DARK_SCORPIONS:
             requiredId = DON_ZALOOG;
+            break;
         }
-        goto cont;
-case1:
-        requiredId = 0x157f;
-        goto cont;
-case2:
-        requiredId = DARK_MAGICIAN_GIRL;
-cont:
         if (Ov002_CountFaceUpCardsOf(effect->player, requiredId) == 0) {
             return 0;
         }

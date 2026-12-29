@@ -1,7 +1,7 @@
+#include "game/texture_load.h"
 #include <nitro/mi.h>
 #include <nitro/mi_dma.h>
 
-extern unsigned char *gGxTexPlttLoadAddress;
 extern int gGxDmaChannel;
 
 void GX_LoadTexPltt(const void *source, unsigned int offset, unsigned int size) {

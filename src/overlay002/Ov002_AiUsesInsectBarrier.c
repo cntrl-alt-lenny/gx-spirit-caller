@@ -1,7 +1,5 @@
 #include "game/ov002_ai.h"
-
-extern int Ov002_AiAcceptsFieldDuplicate(Ov002Effect *effect, Ov002Effect *previous);
-extern int Ov002_CountFaceUpMonstersOfType(int player, int attr);
+#include "game/ov002_field_counts.h"
 
 int Ov002_AiUsesInsectBarrier(Ov002Effect *effect, Ov002Effect *previous) {
     if (Ov002_AiAcceptsFieldDuplicate(effect, previous) != 0) {

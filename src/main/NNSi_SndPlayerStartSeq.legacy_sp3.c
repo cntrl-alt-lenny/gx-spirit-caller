@@ -1,10 +1,8 @@
+#include "game/sequence_player.h"
+#include "game/sound_commands.h"
 #include <nitro/snd.h>
 
 #include "game/library_objects.h"
-
-extern void SND_PrepareSeq(int player, const unsigned char *data, int offset, void *bank);
-extern void SND_SetTrackAllocatableChannel(int player, int tracks, int channels);
-extern void InitPlayer(SndSeqPlayer *player);
 
 /* Gets the sequence ready on the player; it is marked playing, its start still to be sent. */
 void NNSi_SndPlayerStartSeq(SndSeqPlayer *player, const unsigned char *data, int offset, void *bank) {

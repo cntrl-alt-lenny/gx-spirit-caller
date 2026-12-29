@@ -1,36 +1,24 @@
 #include "../game/ov002_turn.h"
 #include "game/card_ids.h"
+#include "../game/card_data.h"
+#include "../game/card_text.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_costs.h"
+#include "../game/ov002_counters.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_slot_stats.h"
+#include "../game/ov002_summon.h"
+#include "../game/ov002_summon_materials.h"
+#include "../game/ov002_summon_rules.h"
 
 enum { NORMAL_SUMMON_MASK = 0x10, SET_MONSTER_MASK = 0x40 };
-enum { ANCIENT_GEAR_FACTORY = 0x19ad };
-
 extern unsigned int Card_GetType(int id);
-extern unsigned int Card_GetAttribute(int id);
-extern int Card_IsMonster(int id);
 extern int Card_IsArchfiend(int id);
 extern int Card_IsElementalHero(int id);
 extern int Card_IsAncientGear(int id);
 extern int Card_CanBeNormalSummoned(int arg);
 extern int Card_GetCardNeededForSummon(int cardId);
-extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_CountFaceUpCardsOf(int player, int id);
-extern int Ov002_CountEnabledCardsWithCounter(int player, int cardId, int counter);
-extern int Ov002_CountMonsters(int player);
-extern int Ov002_CountFaceUpMonstersWhere(int player, int (*fn)(int));
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_CountTributesForSummon(int player, int cardId, int checkNeededCard);
-extern int Ov002_IsCardProhibited(int cardId, int copy);
-extern int Ov002_GetHandCardLevel(int side, int copy);
-extern int Ov002_PassesCardBanAndLifePointChecks(int player, int cardId);
-extern int Ov002_CanSetMonster(int player);
-extern int Ov002_IsNormalSummonAllowed(int player);
-extern int Ov002_HasThreeSameTypeTributes(int player, int card);
-extern int Ov002_HasAlternativeSummonTribute(int summoner, int cardId);
-extern int Ov002_CanUseElementalHeroNecroshade(int player, int copy);
-extern int Ov002_CanUseAncientGearCastle(int player, int copy);
-extern int Ov002_CanUseBigEvolutionPill(int player, int copy);
-extern int Ov002_HasFreeOrTributableMonsterZone(int player, int useGeneralTributeCheck);
 
 int Ov002_GetNormalSummonOrSetMaskByMode(int player, int copy, int mode, int option) {
     int id = DUEL.records[copy].id;

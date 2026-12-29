@@ -1,5 +1,6 @@
 /* Reset brightness, window enables and blend control on both screens.
  * Leave the OBJ-window outside mask and blend coefficients in place. */
+#include "game/script_views.h"
 #include <nitro/gx.h>
 
 typedef struct {

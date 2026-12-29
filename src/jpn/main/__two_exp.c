@@ -1,9 +1,7 @@
 /* 2 to the power `exponent` in decimal, to at most 32 digits: from a table of digit strings, or
  * else as the square of the half power, times 2 or 1/2 when `exponent` is odd. */
-#include "game/base_ten.h"
+#include "../game/base_ten.h"
 
-extern void __str2dec(BaseTen *out, const char *text, int power10);
-extern void __timesdec(BaseTen *product, const BaseTen *left, const BaseTen *right);
 extern char gTwoPowMinus64Digits[], gTwoExpMinus53Digits[], gTwoExpMinus32Digits[],
     gTwoExpMinus16Digits[], gTwoExpMinus8Digits[], gTwoExpDigitsNeg7[], gTwoExpDigitsNeg6[],
     gTwoExpMinus5Digits[], gTwoExpMinus4Digits[], gTwoExpMinus3Digits[], gTwoPowMinus2Digits[],

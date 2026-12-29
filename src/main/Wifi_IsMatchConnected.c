@@ -2,8 +2,6 @@
 
 #include "game/wifi_session.h"
 
-extern int Dwc_GetPlayerCount(void);
-
 /* 1 in a match with at least one other player, else 0. */
 int Wifi_IsMatchConnected(WifiSession *session) {
     int irq;

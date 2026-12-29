@@ -1,8 +1,7 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_IsZoneUsable(int player, int slot);
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_summon_rules.h"
+#include "../game/ov002_target_slot.h"
 
 /* A monster that the effect's player can Tribute. With no free zone left, the Tribute must also
  * make room on that player's own side. */

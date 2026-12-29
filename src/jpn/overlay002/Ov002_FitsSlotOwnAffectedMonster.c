@@ -1,4 +1,5 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/ov002_target_monster.h"
 
 /* A monster of the effect's player that is not immune to the effect. */
 int Ov002_FitsSlotOwnAffectedMonster(Ov002Effect *effect, int player, int slot) {

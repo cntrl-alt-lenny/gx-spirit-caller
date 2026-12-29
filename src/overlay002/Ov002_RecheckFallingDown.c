@@ -1,9 +1,10 @@
 #include "game/ov002_effects.h"
 #include "game/card_ids.h"
 #include "game/ov002_chain.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_recheck.h"
 
 extern int Card_IsArchfiend(int id);
-extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
 
 int Ov002_RecheckFallingDown(void) {
     int side;

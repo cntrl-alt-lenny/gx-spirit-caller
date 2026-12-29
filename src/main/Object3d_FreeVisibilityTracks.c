@@ -1,7 +1,7 @@
+#include "game/object_animation.h"
 #include "game/object3d.h"
 
 /* Free each block, then the array and the list itself. */
-extern void Memory_FreeBlock(void *block);
 
 int Object3d_FreeVisibilityTracks(VisibilityTracks *list) {
     int i;

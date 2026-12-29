@@ -1,13 +1,11 @@
 #include "game/ov002_choice_ids.h"
 #include "game/ov002_summon.h"
+#include "game/ov002_prompt.h"
+#include "game/ov002_summon_materials.h"
+#include "game/ov002_summon_rules.h"
 
 enum { NORMAL_SUMMON_MASK = 0x10, SET_MONSTER_MASK = 0x40 };
 enum { CHOOSE_ONE = 11 };
-
-extern int Ov002_GetNormalSummonOrSetMaskByMode(int player, int copy, int mode, int option);
-extern int Ov002_AskYesNoAboutCard(int question, int copy);
-extern int Ov002_ChooseSummonTributes(void);
-extern void Ov002_ShowPrompt(int player, int text);
 
 int Ov002_OfferSingleTributeSummon(void) {
     int actionMask;

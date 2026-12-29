@@ -4,18 +4,18 @@
  * nothing. */
 int Ov006_GetPopupChoice(Popup *popup, int column, int row) {
     int value;
+    int letter;
     int index;
     CardStore *store;
 
-    value = popup->columns;
-    index = value * row + column;
+    index = popup->columns * row + column;
     switch (popup->menu) {
     case MENU_JUMP_LETTER:
         store = &gOv006_CardStore;
-        value = gSave.language != LANGUAGE_JAPANESE ? gOv006_LetterJumpAscii[index]
+        letter = gSave.language != LANGUAGE_JAPANESE ? gOv006_LetterJumpAscii[index]
             : (u16)((u8)gOv006_LetterJumpKana.letters[index][1]
                 | ((u8)gOv006_LetterJumpKana.letters[index][0] << 8));
-        value = Ov006_GetLetterSection(store, value);
+        value = Ov006_GetLetterSection(store, letter);
         goto checkSection;
     case MENU_JUMP_FRAME:
         value = Ov006_GetValueOfIcon(popup, ICONS_FRAME, Ov006_GetPopupItem(popup, column, row));

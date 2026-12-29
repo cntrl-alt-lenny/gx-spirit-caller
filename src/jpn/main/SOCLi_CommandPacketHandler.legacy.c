@@ -1,12 +1,11 @@
 /* SOCLi_CommandPacketHandler: worker thread. Peek a task, run it, then take it off the queue and
  * deliver its result with interrupts off. A null task ends the thread.
  */
+#include "../game/thread_ops.h"
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 
 #include "../game/sockets.h"
-
-extern int OS_ReadMessage(OSMessageQueue *queue, void **out, int flagarg);
 
 void SOCLi_CommandPacketHandler(CommandPipe *pipe) {
     CommandPacket *task;

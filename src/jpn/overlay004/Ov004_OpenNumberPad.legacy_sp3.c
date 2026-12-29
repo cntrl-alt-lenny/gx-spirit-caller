@@ -1,22 +1,14 @@
 #include "ov004_wifi.h"
+#include "ov004_setup_tables.h"
 
-typedef struct {
-    UiPoint position;
-    UiPoint size;
-} LabelRect;
-
-extern const u8 gOv004_NumberPadSmallKeyCells[];
-extern const u8 gOv004_NumberPadButtonCells[];
 extern const UiPoint gOv004_NumberPadKeySize;
 extern const UiPoint gOv004_NumberPadRowSize;
-extern const LabelRect gOv004_NumberPadLabelArea;
-extern const u16 gOv004_NumberPadCharacters[];
 
 void Ov004_OpenNumberPad(void) {
     int i;
     int index;
     int j;
-    LabelRect rect = gOv004_NumberPadLabelArea;
+    UiLabelArea rect = gOv004_NumberPadLabelArea;
     int tile;
     u16 text[2];
 
@@ -35,13 +27,13 @@ void Ov004_OpenNumberPad(void) {
     }
     for (i = 0; i < 2; i++) {
         gOv004_NumberPad->smallKeys[i] =
-            Ov004_CreateCellEntry(UI_BOTTOM, gOv004_NumberPadSmallKeyCells[i]);
+            Ov004_CreateCellEntry(UI_BOTTOM, gOv004_NumberPadSmallKeyCells.values[i]);
         UiOam_Hide(gOv004_NumberPad->smallKeys[i]);
         gOv004_NumberPad->smallKeys[i]->priority = 3;
     }
     for (i = 0; i < 2; i++) {
         gOv004_NumberPad->wideKeys[i] =
-            Ov004_CreateCellSprite(UI_BOTTOM, gOv004_NumberPadButtonCells[i], 1);
+            Ov004_CreateCellSprite(UI_BOTTOM, gOv004_NumberPadButtonCells.values[i], 1);
         Ov004_SetSpriteEffect(gOv004_NumberPad->wideKeys[i], UI_WHOLE_SPRITE, UI_OAM_HIDDEN, 0);
         Ov004_SetSpritePriority(gOv004_NumberPad->wideKeys[i], UI_WHOLE_SPRITE, 3);
     }
@@ -55,7 +47,7 @@ void Ov004_OpenNumberPad(void) {
         index = i * 3;
         rect.position.x = 0;
         for (j = 0; j < 3; j++, index++, rect.position.x += 0x20) {
-            text[0] = gOv004_NumberPadCharacters[index];
+            text[0] = gOv004_NumberPadCharacters.values[index];
             Ov004_DrawTextInBox(gOv004_NumberPad->canvases[i], rect.position.x, rect.position.y,
                                 rect.size.x, rect.size.y, UI_TEXT_COLOR, UI_TEXT_CENTRED, text);
         }

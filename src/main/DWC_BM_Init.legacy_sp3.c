@@ -1,6 +1,8 @@
 /* DWC_BM_Init: read the console's Wi-Fi settings, check their four pages and repair what is broken.
  * The first two pages keep copies of the owner and of the mask of used connections, so that one of
  * them can restore the other. */
+#include "game/digest_tables.h"
+#include "game/dwc_backup.h"
 #include "game/dwc_session.h"
 #include <nitro/math_crc.h>
 #include <nitro/mi.h>
@@ -14,14 +16,7 @@ enum {
 };
 #define CRC16_POLYNOMIAL 0xa001
 
-extern void DWCi_BACKUPlSetWiFi(const unsigned char *owner);
-extern int DWCi_BACKUPlWriteAll(DwcSettingsWork *work);
-extern int DWCi_BACKUPlRead(void *work);
-extern int DWCi_BACKUPlInit(unsigned short *work);
-extern void initPage(DwcSettingsPage *pages, int index);
 extern int init(DwcSettingsPage *pages);
-extern int DWC_BM_CheckApRecord(DwcSettingsPage *page);
-extern void MATHi_CRC16InitTableRev(unsigned short *table, unsigned int polynomial);
 
 int DWC_BM_Init(DwcSettingsWork *work) {
     int isValid[DWC_SETTINGS_PAGES];

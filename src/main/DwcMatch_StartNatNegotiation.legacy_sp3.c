@@ -1,13 +1,10 @@
+#include "game/dwc_search.h"
+#include "game/nat_session.h"
+#include "game/peer_socket.h"
 #include "game/dwc_match.h"
 
-extern char *Gt2_FormatEndpoint(unsigned int address, int port, char *buffer);
 extern int GsBrowser_SendNatId(struct GsBrowser *browser, char *host, int port, int cookie);
-extern int DwcMatch_CheckBrowserResult(int result);
 extern void DwcMatch_NatCallbackStub(void);
-extern int Gt2_GetSocketHandle(void *socket);
-/* `progress` and `completed` are functions and `arg` the DwcMatchNat; the definition takes int. */
-extern int GsNat_StartNegotiation(int socketHandle, int cookie, int clientIndex, int progress,
-                                  int completed, int arg);
 
 /* Starts NAT negotiation; the side that waits (client index 0) first passes the cookie on to the
  * peer. Returns 0 on success. */

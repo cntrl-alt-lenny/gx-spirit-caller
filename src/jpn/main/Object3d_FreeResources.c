@@ -1,16 +1,7 @@
 /* Release the model buffers and each attached list. */
+#include "../game/object_animation.h"
+#include "../game/object_model.h"
 #include "../game/object3d.h"
-
-extern void Memory_FreeBlock(void *block);
-extern int Object3d_FreeNodeAnimation(void *block);
-extern int Object3d_FreeColourTracks(ColourTracks *group);
-extern int Object3d_FreeMatrixTracks(MatrixTracks *group);
-extern int Object3d_FreeTextureTracks(TextureTracks *list);
-extern int Object3d_FreeVisibilityTracks(VisibilityTracks *list);
-extern int Object3d_FreeColourStates(void *block);
-extern int Object3d_FreeMatrixStates(void *block);
-extern int Object3d_FreeTextureStates(void *block);
-extern int Object3d_FreeVisibilityStates(void *block);
 
 int Object3d_FreeResources(Object3d *object) {
     if (!object) {

@@ -1,3 +1,4 @@
+#include "../game/object_model.h"
 #include "../game/scene2d.h"
 #include "../game/object3d.h"
 

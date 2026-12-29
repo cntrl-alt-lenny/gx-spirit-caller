@@ -1,17 +1,19 @@
+#include "game/alarm_ops.h"
+#include "game/display_load.h"
+#include "game/dwc_backup.h"
+#include "game/system_start.h"
+#include "game/touch_panel.h"
 #include "ov004_wifi.h"
 #include <nitro/gx.h>
 #include <nitro/rtc.h>
 
+/* Os_IsTickInitialised  checks the tick timer */
+
 #define BACKUP_WORK_SIZE 0x700
 
-extern void GX_DispOff(void);
-extern u32 Os_IsTickInitialised(void);     /* checks the tick timer */
-extern u32 OS_IsAlarmAvailable(void);
 extern void func_0208c840();        /* sets up the displays */
 extern void FS_Init(u32 dmaChannel);
-extern void TP_Init(void);
 struct DwcSettingsWork;
-extern int DWC_BM_Init(struct DwcSettingsWork *work);
 
 /* Checks the libraries, keeps what the game had and starts all parts. */
 void Ov004_InitSystem(void) {

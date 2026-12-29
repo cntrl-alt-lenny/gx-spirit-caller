@@ -1,10 +1,7 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_GetChosenListArea(void);
-extern int Ov002_ReturnGraveCardToHandOrExtra(Ov002Effect *effect, u32 player, Ov002CardWord *card);
-extern int Ov002_AddDeckCardToHand(int a, void *b);
-extern void Ov002_QueueDeckShuffle(int player);
-extern void Ov002_RequestShowOtherDeck(int player);
+#include "game/ov002_piles.h"
+#include "game/ov002_queue_moves.h"
+#include "game/ov002_request.h"
 
 int Ov002_ResolveEmblemOfDragonDestroyer(Ov002Effect *effect) {
     switch (EFFECTS.resolveResult) {

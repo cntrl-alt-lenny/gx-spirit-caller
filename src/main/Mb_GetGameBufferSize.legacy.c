@@ -1,3 +1,4 @@
+#include "game/download_images.h"
 #include <nitro/fs.h>
 
 #include "game/file_system.h"

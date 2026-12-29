@@ -1,11 +1,7 @@
+#include "game/ov002_duel_info.h"
 #include "game/ov002_command.h"
+#include "game/ov002_records.h"
 
-extern struct {
-    char _pad0[4];
-    int localPlayer;
-} gOv002_DuelInfo;
-
-extern void Ov002_SetDuelRecord(int id, int value);
 #include "game/ov002_screen_command.h"
 
 void Ov002_CommandChangeTurn(void) {

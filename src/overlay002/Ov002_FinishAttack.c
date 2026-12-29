@@ -1,5 +1,12 @@
 #include "game/ov002_battle.h"
 #include "game/ov002_chain.h"
+#include "game/ov002_attack.h"
+#include "game/ov002_counters.h"
+#include "game/ov002_events.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_slot_stats.h"
 
 extern char gOv002_Duel_BattlePosition[]; /* Position. */
 extern char gOv002_Duel_SlotCounter[]; /* Counter. */
@@ -10,23 +17,8 @@ extern char gOv002_Duel_SlotCounter[]; /* Counter. */
 
 #define EQUIP_LINK 10
 
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
-extern int Ov002_SlotHasEffectKind(int player, int slot, int effectId, int kind);
-extern int Ov002_CountCounters1439(int player, int slot);
-extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
-extern int Ov002_PassesAttackRestrictions(int player, int slot, int declaring);
-extern void Ov002_QueueCommand(u16 command, u16 first, u16 second, u16 third);
 extern void Ov002_QueueAddSlotEffect(int player, int slot, u16 effectKey, int kindAndParameter,
         u16 value);
-extern int Ov002_QueueChangePosition(int player, int idx, int toggleFace, int minFlipKind, int sourceId,
-        int other);
-extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
-extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
-extern int Ov002_IsLastTurnBattle(void);
 #include "game/ov002_screen_command.h"
 
 /* Check surviving copies and their equipment before returning to attacker selection. */

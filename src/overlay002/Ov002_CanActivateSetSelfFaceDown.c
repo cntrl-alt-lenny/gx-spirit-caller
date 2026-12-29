@@ -1,7 +1,5 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_LacksPlayerEffect1A1B(int bit0);
+#include "game/ov002_field_counts.h"
 
 int Ov002_CanActivateSetSelfFaceDown(Ov002Effect *effect) {
     if (Ov002_CountActiveCards(LIGHT_OF_INTERVENTION) != 0) {

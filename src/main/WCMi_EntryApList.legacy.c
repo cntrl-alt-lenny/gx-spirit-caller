@@ -1,11 +1,7 @@
+#include "game/wireless_scan.h"
 #include <nitro/mi.h>
 #include <nitro/wcm.h>
 #include "game/library_objects.h"
-
-extern WcmApEntry *WcmSearchApList(unsigned char *addr);
-extern WcmApEntry *WcmAllocApList(void);
-extern void *Wcm_GetAccessPointListHead(void);
-extern void WcmAppendApList(WcmApEntry *entry);
 
 /* Refresh an existing access point or take a new entry. Mode 1 can reuse the oldest. */
 void WCMi_EntryApList(char *bssDesc, int scanValue) {

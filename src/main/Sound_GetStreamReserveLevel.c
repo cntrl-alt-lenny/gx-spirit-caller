@@ -1,5 +1,5 @@
-/* The blocks a stream has in reserve: q[0].blockCount - q[1].blockCount, but not below 0. First, in this
- * order: 8 if bit 15 of its flags is clear, 2 if it is not ready, 8 if bit 1 or 13 is set. */
+/* Keep a single read of the flags for both tests. */
+#include "game/sound_stream.h"
 #include "game/sound.h"
 
 int Sound_GetStreamReserveLevel(SoundStreamPlayer *p) {

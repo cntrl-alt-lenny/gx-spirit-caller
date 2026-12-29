@@ -1,14 +1,11 @@
+#include "../game/sequence_player.h"
+#include "../game/sound_files.h"
 #include <nitro/mi.h>
 #include <nitro/os_cache.h>
 #include <nnsys/snd_arc.h>
 #include <nnsys/snd_arc_info.h>
 #include "../game/library_objects.h"
 
-extern int NNS_SndArcReadFile(unsigned int file, void *dst, unsigned int size, int offset);
-extern void *NNS_SndHeapAlloc(SndHeap *heap, int size, SndHeapDisposeCallback dispose,
-        int disposeArg1,
-    int disposeArg2);
-extern void WaveArcTableDisposeCallback(void *memory, int size, int arc, int file);
 extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size); /* copies bytes */
 extern unsigned char gSndArcWaveArcHeader[SND_WAVE_ARC_HEADER_SIZE]; /* for reading a header */
 

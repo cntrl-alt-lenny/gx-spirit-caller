@@ -1,8 +1,6 @@
 #include "game/ov002_ai.h"
-
-extern int Ov002_AiPickEquipTarget(Ov002Effect *effect, int player, int exclude, int allowFallback);
-extern int Ov002_GetSlotAttack(int player, int slot);
-extern int Ov002_AiAcceptsFieldDuplicate(Ov002Effect *effect, Ov002Effect *previous);
+#include "game/ov002_ai_targets.h"
+#include "game/ov002_slot_stats.h"
 
 int Ov002_AiUsesHeartOfClearWater(Ov002Effect *effect, Ov002Effect *previous) {
     int target = Ov002_AiPickEquipTarget(effect, effect->player, -1, 0);

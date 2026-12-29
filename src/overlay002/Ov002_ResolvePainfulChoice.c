@@ -1,17 +1,11 @@
 #include "game/ov002_effect_steps.h"
+#include "game/card_data.h"
+#include "game/ov002_activation.h"
+#include "game/ov002_piles.h"
+#include "game/ov002_queue_moves.h"
+#include "game/ov002_request.h"
 
 enum { OFFERED_CARDS = 5 };
-
-extern char *Card_GetName(int id);
-extern void Ov002_ShowOpponentSelection(int player, int selection);
-extern void *Ov002_GetCardWordByCopy(int copy);
-extern int Ov002_AddDeckCardToHand(int player, void *card);
-extern void Ov002_SendDeckTopToGrave(int player, int count, int opposing);
-extern void Ov002_QueueReorderDeckCardFromList(int player);
-extern void Ov002_QueueDeckShuffle(int player);
-extern int Ov002_CanActivateWithFiveListableCards(Ov002Effect *effect, Ov002Effect *unusedPrevious);
-extern void Ov002_RequestChoiceFromSuppliedCards(int player, int effectId, const u16 *cards,
-        int count);
 
 /* The player brings five cards to the top of the Deck. The other player picks one of them for the
  * player's hand. The remaining four are sent to the Graveyard, or removed from play if a rule says

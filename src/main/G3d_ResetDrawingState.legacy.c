@@ -1,6 +1,7 @@
+#include "game/model_resources.h"
+
 typedef unsigned short u16;
 typedef unsigned int u32;
-extern void G3d_ResetMatrixStacks(void);
 
 void G3d_ResetDrawingState(void)
 {

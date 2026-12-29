@@ -1,18 +1,13 @@
-typedef struct {
-    char _pad0[0xf4];
-    int ids[1]; /* +0xf4 */
-} Ctx;
+#include "../game/dwc_peers.h"
+#include "../game/dwc_match.h"
 
-extern void *DwcMatch_GetWork(void);
-extern int DwcMatch_RemovePeerAt(int index, int count);
-
-int DwcMatch_RemovePeerById(int key, int count) {
+int DwcMatch_RemovePeerById(int profileId, int count) {
     int i;
     if (DwcMatch_GetWork() == 0) {
         return 0;
     }
     for (i = 0; i < count; i++) {
-        if (key == ((Ctx *)DwcMatch_GetWork())->ids[i]) {
+        if (profileId == DWC_MATCH->profileIds[i]) {
             DwcMatch_RemovePeerAt(i, count);
             return 1;
         }

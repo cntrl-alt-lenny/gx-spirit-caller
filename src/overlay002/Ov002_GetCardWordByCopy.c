@@ -1,7 +1,6 @@
-typedef unsigned short u16;
+#include "game/ov002_card_search.h"
 
-extern unsigned int Ov002_FindCard(unsigned int copy);
-extern void *Ov002_GetCardWord(int player, int area, int index);
+typedef unsigned short u16;
 
 void *Ov002_GetCardWordByCopy(int copy) {
     int v = Ov002_FindCard(copy);

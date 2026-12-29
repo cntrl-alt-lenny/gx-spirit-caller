@@ -1,7 +1,6 @@
 #include "game/ov002_command_ids.h"
 #include "game/ov002_field.h"
-
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
+#include "game/ov002_queue.h"
 
 /* The second value of the command is 1 if the card was face down. */
 void Ov002_QueueFlipCardForActivation(int player, int slot) {

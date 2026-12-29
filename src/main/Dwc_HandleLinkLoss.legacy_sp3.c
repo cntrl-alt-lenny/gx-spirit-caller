@@ -1,9 +1,6 @@
+#include "game/dwc_ap_scan.h"
+#include "game/dwc_connections.h"
 #include "game/dwc_session.h"
-
-extern void Dwc_StepConnection(void);
-extern int Dwc_IsLinkLost(void);
-extern int DwcAp_GetSelectedKind(void);
-extern void Dwc_CloseConnection(void);
 
 /* Runs the connection to the internet one step. If it is lost, sets an error that names the kind
  * of network (99 at most), closes the connection and returns 1; else returns 0. */

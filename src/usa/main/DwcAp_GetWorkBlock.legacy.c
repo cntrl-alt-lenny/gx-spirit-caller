@@ -1,8 +1,5 @@
-extern void *gDwcApSearch;
-extern void *gDwcAp_WorkBlock2;
-extern void *gDwcApSocketSettings;
-extern void *gDwcApCallbacks;
-extern void *gDwcApContext;
+#include "../game/dwc_ap.h"
+#include "../game/dwc_ap_blocks.h"
 
 void *DwcAp_GetWorkBlock(int sel) {
     if (sel & 0x1) {

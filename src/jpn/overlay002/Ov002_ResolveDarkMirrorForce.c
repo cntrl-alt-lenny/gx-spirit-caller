@@ -1,7 +1,5 @@
 #include "../game/ov002_chain.h"
-
-extern int Ov002_GetFittingSlots(void *effect);
-extern int Ov002_RemoveSlotsFromPlay(Ov002Effect *effect, int mask, int flags);
+#include "../game/ov002_leave_field.h"
 
 int Ov002_ResolveDarkMirrorForce(Ov002Effect *effect) {
     if (effect->effectNegated) {

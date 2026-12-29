@@ -1,8 +1,6 @@
-/* G3X_SetOneDotDepth: store `(arg >> 9) & 0x7fff` to halfword at 0x04000610.
- *
- * Two pool-words (mask + addr); the asr-shift is folded into the AND
- * via ARM's barrel shifter.
- */
+/* The depth register takes bits 9 to 23. */
+
+#include "../game/display_load.h"
 
 void G3X_SetOneDotDepth(int arg) {
     *(volatile unsigned short *)0x04000610 = (arg >> 9) & 0x7fff;

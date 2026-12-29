@@ -1,7 +1,5 @@
 #include "game/ov002_field.h"
-
-extern unsigned int Ov002_Random(unsigned int upperBound);
-extern void Ov002_SwapCardWords(Ov002CardWord *a, Ov002CardWord *b);
+#include "game/ov002_piles.h"
 
 void Ov002_ShuffleDeck(int player) {
     Ov002CardWord *deck;

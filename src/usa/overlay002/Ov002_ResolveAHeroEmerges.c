@@ -1,12 +1,10 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Card_IsMonster(int id);
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_CanSpecialSummon(int player);
-extern int Ov002_CanSpecialSummonCard(int player, int cardId);
-extern void Ov002_DiscardHandCard(int player, int handIndex, int opposing);
-extern void Ov002_RequestChooseOtherHandCard(int player, int effectId, int reveal);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+#include "../game/card_text.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_piles.h"
+#include "../game/ov002_request.h"
+#include "../game/ov002_summon.h"
+#include "../game/ov002_summon_rules.h"
 
 /* The other player picks a card of the hand: a monster that may be summoned is summoned, any other
  * card is discarded. */

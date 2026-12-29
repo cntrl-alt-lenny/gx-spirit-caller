@@ -2,17 +2,14 @@
 #include "game/ov002_areas.h"
 #include "game/ov002_battle.h"
 #include "game/ov002_command_ids.h"
+#include "game/ov002_effects.h"
+#include "game/ov002_events.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_queue_moves.h"
 
 extern Ov002Slot gOv002_SavedBattleSlots[];
-extern int Ov002_GetBattleCardIdBeforeAliases(Ov002Slot *slot);
 extern int Card_IsToken(int id);
-extern int Ov002_GoesToGrave(int copy);
-extern int Ov002_IsBattleCardEffectEnabled(Ov002BattleCard *card);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern void Ov002_HandleSlotDepartureEffects(SlotDepartureEvent event, Ov002Slot *self, int causeId,
-        u32 flags);
-extern void Ov002_RecordEvent(int event, u32 details);
-extern void Ov002_QueueDependentDepartures(Ov002Slot *self, int player, int slot, int flags);
 
 /* Tribute the saved attacker (0) or target (1). Return zero for an empty slot.
  * Remove tokens, enabled Dark Magician of Chaos and cards that fail GoesToGrave. */

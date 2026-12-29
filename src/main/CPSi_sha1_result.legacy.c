@@ -1,3 +1,4 @@
+#include "game/secure_session.h"
 #include <nitro/cps_hash.h>
 
 /* The context, as far as this file reads it: CPSi_sha1_calc counts the bits from 0x14 on. */
@@ -7,7 +8,6 @@ typedef struct {
     unsigned int countLow;      /* 0x18 */
 } Sha1Context;
 
-extern void ssl_sha1_char_from_long(void *dst, void *src, int n);
 extern unsigned char gSha1Padding[64];
 
 /* Pads to 56 bytes of a block, adds the 8 bytes of the bit count and writes the digest. */

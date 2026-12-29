@@ -1,11 +1,11 @@
 /* Reads the server's hello. When it gives back the session id we sent, the session is resumed;
  * otherwise the old session is forgotten, and a new id, if there is one, is kept: 32 bytes are
  * copied whatever length it has. */
+#include "game/network_packets.h"
+#include "game/secure_session.h"
 #include <runtime/string.h>
 
 #include "game/cps.h"
-
-extern void purge_session(CpsSsl *ssl);
 
 void rcv_server_hello(CpsSsl *ssl, u8 *p) {
     unsigned int offered;

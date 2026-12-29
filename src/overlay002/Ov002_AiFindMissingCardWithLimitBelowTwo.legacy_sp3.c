@@ -1,8 +1,7 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_list.h"
+#include "game/ov002_ai_targets.h"
 
-extern int Ov002_AiIsListCardSelected(int index);
-extern int Ov002_AiHasCardInHandOrField(int player, int cardId);
 extern int Card_GetDeckLimit(int id);
 
 int Ov002_AiFindMissingCardWithLimitBelowTwo(int player) {

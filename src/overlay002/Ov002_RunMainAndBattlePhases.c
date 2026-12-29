@@ -1,19 +1,14 @@
 #include "game/ov002_turn.h"
 #include "game/card_ids.h"
-
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern int Ov002_AiRunMainAndBattleStep(void);
-extern void Ov002_StartLocalSelection(int kind);
-extern int Ov002_CanStillEnterBattlePhase(int player);
-extern int Ov002_CanFinishAttacking(int player);
-extern int Ov002_AskForPhase(int phases);
-extern void Ov002_ShowPrompt(int player, int text);
-extern int Ov002_IsBattlePhaseSkipped(int player);
-extern void Ov002_RecordEvent(int event, u32 details);
-extern int Ov002_RunBattleStep(int player);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
+#include "game/ov002_attack.h"
+#include "game/ov002_battle.h"
+#include "game/ov002_events.h"
+#include "game/ov002_field_selection.h"
+#include "game/ov002_prediction.h"
+#include "game/ov002_prompt.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_slot_stats.h"
 
 int Ov002_RunMainAndBattlePhases(void) {
     int slot;

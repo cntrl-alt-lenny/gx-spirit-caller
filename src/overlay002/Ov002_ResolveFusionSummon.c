@@ -1,35 +1,20 @@
 #include "game/ov002_prompt.h"
 #include "game/ov002_fusion_effect.h"
 #include "game/ov002_screen.h"
+#include "game/ov002_activation_summon.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_costs.h"
+#include "game/ov002_dialog_text.h"
+#include "game/ov002_field_selection.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_piles.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_queue_moves.h"
+#include "game/ov002_resolve_summon.h"
+#include "game/ov002_summon.h"
 
 extern int Card_GetAttack(int id);
 extern int Card_AllowsFusionSubstitute(int x);
-extern u32 Ov002_FindCard(u32 copy);
-extern int Ov002_FindSlotByCopy(int copy);
-extern int Ov002_FindInExtraDeck(int side, int id);
-extern int Ov002_FindInHand(int player, u32 copy);
-extern void *Ov002_GetCardWordByCopy(int copy);
-extern int Ov002_GetSlotBaseAttack(int player, int slot);
-extern void *Ov002_GetCardWord(int player, int area, int index);
-extern int Ov002_GetRawCardIdAt(int player, int area, int index);
-extern int Ov002_GoesToGrave(int copy);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern void Ov002_QueueRemoveFromPlayByHandCopy(int player, Ov002CardWord *card, int flags);
-extern void Ov002_SendHandCardToGrave(int a, void *b, int c);
-extern void Ov002_QueueRemoveFromPlayByGraveCopyWithFlags(int player, void *card, int flags);
-extern u32 Ov002_MoveSlotsByEffect(Ov002Effect *arg, u32 mask, int kind, int flags);
-extern int Ov002_RemoveSlotsFromPlay(Ov002Effect *effect, int mask, int flags);
-extern int Ov002_GetOwnFusionMaterialAction(int player, int area, int index);
-extern void *Ov002_FindHandOrFieldFusionMaterial(int a);
-extern int Ov002_CanFuseFromHandOrField(int player, int fusionId);
-/* The test ignores the previous link. Passing it keeps the original call sequence. */
-extern int Ov002_CanActivateFusionFromList(Ov002Effect *effect, Ov002Effect *previous);
-extern void Ov002_PayChainEnergyCost(int player);
-extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
-extern int Ov002_IsTargetPicked(void);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp,
-        int sourceAndFlags);
-extern void Ov002_FormatDialogNumber(char *destination, const char *format, int value);
 
 static inline int pack(u16 index, u16 copy) {
     return copy | (index << 16);
@@ -55,7 +40,7 @@ int Ov002_ResolveFusionSummon(Ov002Effect *effect, Ov002Effect *previous) {
     unsigned char area;
     Ov002CardWord *cardWord;
 
-    switch (FUSION.step) {
+    switch (FUSION.resolveResult) {
     case RESOLVE_BEGIN:
         if (!Ov002_CanActivateFusionFromList(effect, previous)) {
             return 0;

@@ -1,9 +1,7 @@
 #include "game/ov002_effect_steps.h"
-
-extern void Ov002_QueueRemoveFromPlayOrSendToGrave(int player, int copy, int opposingEffect);
-extern void Ov002_QueueDeckShuffle(int player);
-extern void Ov002_RecordEvent(int event, unsigned int details);
-extern void Ov002_RequestShowOtherDeck(int player);
+#include "game/ov002_events.h"
+#include "game/ov002_queue_moves.h"
+#include "game/ov002_request.h"
 
 int Ov002_ResolveFoolishBurial(Ov002Effect *effect) {
     Ov002CardWord *card;

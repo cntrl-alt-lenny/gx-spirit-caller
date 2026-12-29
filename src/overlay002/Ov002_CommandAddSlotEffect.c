@@ -1,7 +1,6 @@
 #include "game/ov002_command.h"
+#include "game/ov002_effects.h"
 
-extern void Ov002_AppendSlotEffect(int player, int slot, int kindAndParameter, int pair, int value);
-extern void Ov002_AppendCopyEffect(int copy, int kindAndParameter, int pair, int value);
 #include "game/ov002_screen_command.h"
 
 void Ov002_CommandAddSlotEffect(void) {

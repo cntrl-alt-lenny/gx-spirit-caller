@@ -1,15 +1,11 @@
 #include "../game/ov002_duel.h"
 #include "../game/ov002_effect.h"
 #include "game/ov002_areas.h"
-
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect,
-        Ov002Effect *unusedContext);
-
-extern int Card_IsMonster(int id);
-extern u32 Ov002_FindCard(u32 copy);
-extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp,
-        int sourceAndFlags);
+#include "../game/card_text.h"
+#include "../game/ov002_activation_summon.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_summon.h"
+#include "../game/ov002_summon_rules.h"
 
 int Ov002_ResolveReviveRecordedMonster(Ov002Effect *self, Ov002Effect *previous) {
     int location;

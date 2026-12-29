@@ -1,10 +1,6 @@
 #include "game/touch.h"
 #include "game/touch_panel.h"
 
-extern void TP_RequestSamplingAsync(void);
-extern int TP_WaitRawResult(TouchSample *out);
-extern void TP_GetCalibratedPoint(TouchSample *result, const TouchSample *raw);
-
 void Touch_Update(void) {
     TouchSample raw;
     TouchSample sample;

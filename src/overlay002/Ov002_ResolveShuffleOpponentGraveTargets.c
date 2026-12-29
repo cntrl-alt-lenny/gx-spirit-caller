@@ -1,11 +1,9 @@
 #include "game/ov002_effect.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_queue_moves.h"
+
 struct Ov002Effect;
 #include "game/ov002_duel.h"
-
-extern int Ov002_GetTargetCopy(Ov002Effect *effect, int index);
-extern int Ov002_FindInGrave(int player, int copy);
-extern int Ov002_QueueMoveCopyGraveToDeck(int player, int copy, int flag);
-extern void Ov002_QueueDeckShuffle(int player);
 
 int Ov002_ResolveShuffleOpponentGraveTargets(Ov002Effect *self) {
     if (self->choiceCount) {

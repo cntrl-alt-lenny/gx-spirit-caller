@@ -1,4 +1,7 @@
-unsigned char gListPagePicturePosition[16] = {
-    0x00, 0x00, 0x01, 0x89, 0x23, 0x00, 0x24, 0x00, 0x00, 0x00, 0x00, 0x00,
-    0x00, 0x00, 0x00, 0x11,
+#include "../../game/script_commands.h"
+#include "../../game/script_fragments.h"
+
+u32 gListPagePicturePosition[4] = {
+    SC_SPRITE_POSITION(OPERAND_VALUE, 35, 36),
+    SC_RETURN,
 };

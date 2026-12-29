@@ -1,9 +1,7 @@
+#include "game/buddy_profiles.h"
 #include "game/buddy_service.h"
 
 #define FREE_AND_CLEAR(pointer) { GsMem_Free(pointer); (pointer) = 0; }
-
-/* Clears buddy, both signatures and requestCount of a profile. */
-extern int Gpi_ClearProfileFields(GpConnection **connection, GpProfile *profile, void *unused);
 
 /* Back to the state before a login. The callbacks and the profile table stay. */
 int Gpi_ResetConnection(GpConnection **connection) {

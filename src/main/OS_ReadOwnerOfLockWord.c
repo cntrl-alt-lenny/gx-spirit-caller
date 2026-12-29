@@ -1,3 +1,4 @@
+#include "game/system_start.h"
 #include <nitro/os_lock.h>
 
 /* The number of the lock's holder, 0 when it is free. */

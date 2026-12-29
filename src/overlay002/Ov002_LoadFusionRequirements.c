@@ -1,7 +1,5 @@
 #include "game/ov002_fusion_effect.h"
 
-extern int Ov002_GetFusionMaterialRequirement(int key, int idx);
-
 void Ov002_LoadFusionRequirements(void) {
     int max;
     int i;

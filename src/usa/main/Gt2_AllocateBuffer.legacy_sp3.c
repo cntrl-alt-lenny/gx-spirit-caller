@@ -1,3 +1,4 @@
+#include "../game/peer_socket.h"
 #include "../game/datagrams.h"
 
 int Gt2_AllocateBuffer(char *storage, int size) {

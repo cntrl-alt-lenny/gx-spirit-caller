@@ -1,11 +1,9 @@
 /* Wifi_EnsureUserRecord — branch dispatch wrapper, returns 0/1 */
 
-struct DwcUserData;
+#include "game/dwc_account.h"
+#include "game/dwc_session.h"
 
-extern int  DWC_CheckUserData(struct DwcUserData *a);
-extern void Dwc_InspectLoginIds(struct DwcUserData *a);
-extern void Dwc_ClearUserDataDirtyFlag(struct DwcUserData *userData);
-extern void Dwc_CreateUserRecord(struct DwcUserData *userData, int gameCode);
+struct DwcUserData;
 
 int Wifi_EnsureUserRecord(struct DwcUserData *a, int gameCode)
 {

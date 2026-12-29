@@ -1,33 +1,29 @@
+#include "game/card_properties.h"
 #include "game/ov009_core.h"
 
-extern void Card_Give(int id, int count);     /* adds cards to those of the player */
-extern void Card_SetPasswordMark(int card, int enabled); /* sets bit 6 of the card in the saved game */
-extern char gSave_PasswordCardsBought[];             /* saved: how many cards were bought here */
-extern char gSave_PasswordPointsSpent[];             /* saved: the DP they cost */
+/*
+ * Card_Give  adds cards to those of the player
+ * Card_SetPasswordMark  sets bit 6 of the card in the saved game
+ */
 
 enum { TITLE_CARDS_BOUGHT = 2, TITLE_MONEY_SPENT };
 
 #define SLIDE_OFFSET(dialog, distance) \
     SCROLL_Y((dialog)->height - (distance) * (dialog)->slide / DIALOG_SLIDE_FRAMES)
 
-#define ADD_TO_COUNT(name, number) \
-    { \
-        u16 *counter = (u16 *)(name); \
-        u16 sum = *counter + (number); \
-        *counter = sum; \
-    }
-
 /* Pays for the card and gives it to the player. */
 static inline void buyCard(void) {
     gSave.points -= gOv009_Keypad.price;
     Card_Give(Ov009_GetDisplayCard(&gOv009_Display), 1);
     Card_SetPasswordMark(Ov009_GetDisplayCard(&gOv009_Display), 1);
-    ADD_TO_COUNT(gSave_PasswordCardsBought, 1)
-    if (*(u16 *)gSave_PasswordCardsBought >= 10) {
+    u16 *bought = &gSave.passwordCardsBought;
+    (*bought)++;
+    if (*bought >= 10) {
         PlayerTitle_Unlock(TITLE_CARDS_BOUGHT);
     }
-    ADD_TO_COUNT(gSave_PasswordPointsSpent, gOv009_Keypad.price)
-    if (*(u16 *)gSave_PasswordPointsSpent >= 10000) {
+    u16 *spent = &gSave.passwordPointsSpent;
+    *spent += gOv009_Keypad.price;
+    if (*spent >= 10000) {
         PlayerTitle_Unlock(TITLE_MONEY_SPENT);
     }
 }

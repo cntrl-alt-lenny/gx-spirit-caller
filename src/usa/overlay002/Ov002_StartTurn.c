@@ -1,12 +1,9 @@
 #include "../game/ov002_turn.h"
 #include "game/card_ids.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_slot_effects.h"
 
 extern int gOv002_AiState;
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern void Ov002_QueueCommand(unsigned short command, unsigned short a, unsigned short b,
-        unsigned short c);
-extern void Ov002_QueueSetPlayerFlag(int player, int bit, int enabled);
-extern void Ov002_ClearDuelBytes(void *dst, int size);
 
 int Ov002_StartTurn(void) {
     int side = DUEL.turnPlayer;

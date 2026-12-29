@@ -1,8 +1,5 @@
 #include "../game/ov002_ai.h"
-
-extern int Ov002_AiAtRiskOfLethalAttack(int player);
-extern int Ov002_AiCompareBoards(int player);
-extern int Ov002_CountFittingSlotsOf(Ov002Effect *effect, int player);
+#include "../game/ov002_prediction.h"
 
 int Ov002_AiShouldClearOpposingMonsters(Ov002Effect *effect) {
     if (Ov002_AiAtRiskOfLethalAttack(effect->player) != 0) {

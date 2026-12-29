@@ -7,7 +7,7 @@ void Ov004_WaitForSearchMenu(WifiTask *task) {
 
     if (TakeIsNew(task)) {
         text.nameLanguage = gSave.nameLanguage;
-        strcpy(text.name, gSave_Name);
+        strcpy(text.name, gSave.name);
         text.looks = gSave.looks;
         DwcFriends_SetEncodedLocation(&text, sizeof(text));
         if (gOv004_Scene.nextScreen == SCREEN_LIST) {

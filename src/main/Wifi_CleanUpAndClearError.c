@@ -1,8 +1,5 @@
+#include "game/wifi_link.h"
 #include "game/wifi_session.h"
-
-extern int Wifi_LogOut(WifiSession *session);
-extern void Wifi_CloseConnection(void *session);
-extern void Dwc_ClearError(void);
 
 /* Ends what the last error has made useless (type 3: the login, 6: the connection too), then
  * forgets the error. All types are listed: the original has a jump table. */

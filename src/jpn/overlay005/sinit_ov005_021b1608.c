@@ -1,12 +1,10 @@
+#include "../game/ov005_widgets.h"
 #include "../game/ov005_core.h"
 #include "../game/destructor.h"
 /* Constructs gOv005_Tree when the overlay is loaded and registers its destructor.
  * sinit_ov005_021b15dc.c explains the pattern. */
 
 #include <runtime/sinit.h>
-
-extern void Ov005_ConstructTree(void *obj);
-extern void Ov005_DestructTree(void *obj);
 
 extern DestructorNode gOv005_TreeDestructor;
 

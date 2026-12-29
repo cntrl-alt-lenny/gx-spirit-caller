@@ -1,12 +1,7 @@
+#include "game/dwc_ap.h"
+#include "game/dwc_ap_scan.h"
 #include "game/dwc_session.h"
 
-extern unsigned int DwcAp_GetState(void);
-extern void *DwcAp_GetWorkBlock(int sel);
-extern int DwcAp_RecordAccessPoint(int kind, DwcApFound *rec, int flag, DwcApWork *g);
-extern int DwcAp_GetSsidType(DwcApFound *rec,int n,DwcApCandidate *items);
-extern int DwcAp_FindApType(DwcApFound *rec,DwcApWork *g);
-extern void DwcAp_MoveFoundApUp(int idx,DwcApWork *g);
-extern void DwcAp_MarkChannel(unsigned int n);
 void DwcAp_HandleFoundAccessPoint(DwcApFound *rec) {
     int result = -1;
     unsigned char flag;

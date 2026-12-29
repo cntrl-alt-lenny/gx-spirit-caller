@@ -1,12 +1,14 @@
+#include "../game/ov004_wifi_scene.h"
+#include "../game/scene.h"
 #include "ov004_wifi_task.h"
 #include <runtime/intrinsics.h>
+
+/* Ov006_RunWifiDeckEditScene  deck construction */
 
 #define DUEL_DEPOSIT 100
 
 /* A wide question mark (Shift-JIS): a stranger's deck is called this. */
 extern const char gOv004_OpponentName[4];
-extern int Ov006_RunWifiDeckEditScene(void);           /* deck construction */
-extern int Ov023_RunNameEntryScene(void);
 
 static inline u32 Deposit(u32 amount) {
     return amount >= DUEL_DEPOSIT ? DUEL_DEPOSIT : amount;

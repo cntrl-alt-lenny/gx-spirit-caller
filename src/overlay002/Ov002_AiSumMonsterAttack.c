@@ -1,7 +1,6 @@
 #include "game/ov002_ai.h"
-
-extern void Ov002_ComputeFaceUpCardStats(int player, int slot, int *stats);
-extern void Ov002_AiEstimateCardStats(int player, int slot, int *stats);
+#include "game/ov002_core.h"
+#include "game/ov002_prediction.h"
 
 int Ov002_AiSumMonsterAttack(int viewer, int player) {
     int stats[AI_STAT_WORDS];

@@ -1,22 +1,6 @@
-; DTCM data block — brief 115 wave 1 (cluster E).
-;
-; 5 DTCM symbols (1568 bytes total): 4 .data + 1 .bss.
-; First production data-tier wave. mwasmarm-style .s file because mwcc C
-; emits one .data section per global, breaking the strict address ordering
-; required for the .dtcm output section (workflow wall W5 resolution).
-;
-; See docs/research/dtcm-section-attribute.md for the recipe.
-
-; External symbol references (resolved by linker per-region):
-        .extern OS_DefaultIrqHandler
-        .extern OSi_IrqHandlerTimer0
-        .extern OSi_IrqHandlerTimer1
-        .extern OSi_IrqHandlerTimer2
-        .extern OSi_IrqHandlerTimer3
-        .extern OSi_IrqHandlerDma0
-        .extern OSi_IrqHandlerDma1
-        .extern OSi_IrqHandlerDma2
-        .extern OSi_IrqHandlerDma3
+; Sound_DecodeAdpcm and Sound_SkipAdpcmSamples index 16 signed step changes,
+; then eight rows of 89 unsigned halfword differences. The label at +0x21
+; is used as a register value by init_cp15.
 
         .data
 
@@ -122,32 +106,6 @@ data_027e0021:
         .byte 0x20, 0x54, 0x89, 0x5c, 0xcb, 0x65, 0xfa, 0x6f, 0x2d, 0x7b, 0x7f, 0x87, 0x0b, 0x95, 0xf3, 0xa3
         .byte 0x56, 0xb4, 0x61, 0xc6, 0x37, 0xda, 0xfc, 0xef
 
-        .global OSi_IrqCallbackTable
-OSi_IrqCallbackTable:
-        .word OS_DefaultIrqHandler
-        .word OS_DefaultIrqHandler
-        .word OS_DefaultIrqHandler
-        .word OSi_IrqHandlerTimer0
-        .word OSi_IrqHandlerTimer1
-        .word OSi_IrqHandlerTimer2
-        .word OSi_IrqHandlerTimer3
-        .word OS_DefaultIrqHandler
-        .word OSi_IrqHandlerDma0
-        .word OSi_IrqHandlerDma1
-        .word OSi_IrqHandlerDma2
-        .word OSi_IrqHandlerDma3
-        .word OS_DefaultIrqHandler
-        .word OS_DefaultIrqHandler
-        .word OS_DefaultIrqHandler
-        .word OS_DefaultIrqHandler
-        .word OS_DefaultIrqHandler
-        .word OS_DefaultIrqHandler
-        .word OS_DefaultIrqHandler
-        .word OS_DefaultIrqHandler
-        .word OS_DefaultIrqHandler
-        .word OS_DefaultIrqHandler
-        .word 0
-        .word 0
 
         .bss
 

@@ -1,7 +1,6 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_turn.h"
-
-extern int Ov002_GetStandbyLifePointCost(int cardId);
+#include "game/ov002_events.h"
 
 /* In the opponent's turn only, and only if a card on the player's side, face up or not, has a
  * listed Standby Phase cost. Cards with flag 6 set are left out. */

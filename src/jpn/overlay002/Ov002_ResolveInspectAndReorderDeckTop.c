@@ -1,10 +1,7 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Card_IsMonster(int id);
-extern int Ov002_AskFromFourOptions(int text, int first, int second, int third, int fourth,
-        u32 flags);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern void Ov002_RequestShowSelection(int player, int effectId, int selection);
+#include "../game/card_text.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_request.h"
 
 /* Shows the player the top card of the deck. If there is another card, they may send the top one to
  * the bottom. The computer keeps it if the deck of player (id & 1) has a monster on top, whoever

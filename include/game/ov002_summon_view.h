@@ -16,4 +16,7 @@ typedef struct {
 extern SummonViewTable gSummonViews;
 extern SummonView *Ov002_FindSummonView(int cardId);
 
+int Ov002_CompareSummonViewIds(const void *left, const void *right);
+void *Ov002_GetSummonView(int unused, int cardId, int allowFallback, int player, int slot);
+
 #endif /* GAME_OV002_SUMMON_VIEW_H_ */

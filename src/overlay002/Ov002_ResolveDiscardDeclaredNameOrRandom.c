@@ -1,13 +1,12 @@
 #include "game/ov002_effect_steps.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_events.h"
+#include "game/ov002_piles.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_request.h"
+#include "game/ov002_resolve_moves.h"
 
 extern int Card_HasSameName(int first, int second);
-extern int Ov002_CountInHand(int player, int cardId);
-extern void Ov002_DiscardHandCard(int player, int handIndex, int opposing);
-extern void Ov002_QueueSetHandOpen(int player, int open);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern int Ov002_RunCanActivateTest(Ov002Effect *effect, Ov002Effect *context);
-extern void Ov002_RequestRandomDiscard(int player, int opposingEffect, int count);
 
 /* The other player's hand is opened, and its cards with the name in targets[0] are discarded. If
  * there are none, Mind Crush makes the effect's own player discard at random. */

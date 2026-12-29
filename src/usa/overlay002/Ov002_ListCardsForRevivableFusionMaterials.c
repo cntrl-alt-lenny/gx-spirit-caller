@@ -1,8 +1,7 @@
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_effects.h"
-
-extern int Ov002_FindInGrave(int player, int copy);
-extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_summon_rules.h"
 
 /* POLYMERIZATION marks material links on the Fusion Monster. Check each
  * copy is still marked in this Graveyard and can be summoned. */

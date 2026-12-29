@@ -1,6 +1,6 @@
+#include "../game/sequence_player.h"
+#include "../game/sound_commands.h"
 #include "../game/library_objects.h"
-
-extern void SND_SetPlayerChannelPriority(int a, int b);
 
 void Snd_SetChannelPriority(SndHandle *handle, int priority) {
     SndSeqPlayer *player = handle->player;

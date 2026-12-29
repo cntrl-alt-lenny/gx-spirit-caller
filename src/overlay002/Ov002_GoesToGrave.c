@@ -1,7 +1,6 @@
 #include "game/ov002_duel.h"
-
-extern int Ov002_GetRemoveInsteadMask(void);
-extern int Card_IsMonster(int id);
+#include "game/card_text.h"
+#include "game/ov002_leave_field.h"
 
 int Ov002_GoesToGrave(int copy) {
     int flags = Ov002_GetRemoveInsteadMask();

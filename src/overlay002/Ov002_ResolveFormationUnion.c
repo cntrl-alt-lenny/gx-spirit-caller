@@ -1,16 +1,11 @@
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_turn.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_records.h"
+#include "game/ov002_summon.h"
+#include "game/ov002_summon_rules.h"
 
-extern void Ov002_AddToDuelRecord(int id, int amount);
-extern int Ov002_FindFreeMonsterZone(int player);
-extern int Ov002_FindFreeSpellZone(int player);
-extern int Ov002_CanSpecialSummon(int player);
 extern void Ov002_QueueLinkSlots(int player, u16 source, u16 target, int kind);
-extern int Ov002_MoveSlotByEffect(Ov002Effect *effect, int player, int slot, int otherPlayer,
-        int kind);
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern void Ov002_StartSpecialSummon(int player, Ov002CardWord *card, int faceUp, int position,
-        u32 sourceAndFlags);
 
 /* targets[2] holds the chosen option. 1 or 3 moves the first target to a spell zone and
  * links it to the second; 2 Special Summons the first target. */

@@ -1,8 +1,6 @@
+#include "../game/duelist.h"
+#include "../game/spirit_tables.h"
 #include "../game/system_calls.h"
-
-extern const CharParam gDuelistParams[];
-extern int Duelist_GetDuelCount(int duelist);
-extern int Spirit_GetEffect(int id);
 
 /* Each duel against the duelist adds two. */
 int Duelist_GetRecipeRewardChance(int duelist) {

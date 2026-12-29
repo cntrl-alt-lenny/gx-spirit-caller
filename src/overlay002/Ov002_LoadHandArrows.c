@@ -1,6 +1,5 @@
 #include "game/scene2d.h"
-
-extern void Memory_Free(void *block);
+#include "game/ov002_board.h"
 
 extern char gOv002_HandArrowsPath[];
 

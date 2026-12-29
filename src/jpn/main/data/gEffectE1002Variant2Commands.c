@@ -1,4 +1,7 @@
-unsigned char gEffectE1002Variant2Commands[16] = {
-    0x46, 0x00, 0x2e, 0xf5, 0x00, 0x00, 0x00, 0x11, 0x00, 0x00, 0x00, 0x00,
-    0x00, 0x00, 0x00, 0x00,
+#include "../../game/script_commands.h"
+#include "../../game/script_fragments.h"
+
+u32 gEffectE1002Variant2Commands[4] = {
+    SC_SET(46, 70),
+    SC_RETURN,
 };

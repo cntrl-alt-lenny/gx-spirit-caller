@@ -1,6 +1,5 @@
 #include "../game/ov002_prediction.h"
-
-extern int Ov002_PassesAttackRestrictions(int player, int slot, int declaring);
+#include "../game/ov002_attack.h"
 
 /* The highest cached ATK among the player's monsters outside slot `exclude`, or -1 if none counts.
  * With checkRestrictions, only monsters that pass the attack restrictions count. */

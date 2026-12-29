@@ -1,10 +1,8 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
-
-extern int Ov002_CountListableCards(int player, int card, int filter);
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_CanStillEnterBattlePhase(int player);
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
+#include "game/ov002_attack.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_list_actions.h"
 
 int Ov002_AiUsesMassSummonFromRemoved(Ov002Effect *effect, Ov002Effect *unusedPrevious) {
     int capacity;

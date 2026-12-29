@@ -14,8 +14,8 @@ gSave_DuelBonusSeenBits:
         .global gSave_Packs
 gSave_Packs:
         .space 0x1
-        .global data_021063d9
-data_021063d9:
+        .global gSave_PackStock
+gSave_PackStock:
         .space 0x13
         .global gSave_PackFirstDay
 gSave_PackFirstDay:
@@ -23,8 +23,8 @@ gSave_PackFirstDay:
         .global gSave_PackPercent
 gSave_PackPercent:
         .space 0x1
-        .global data_021063f1
-data_021063f1:
+        .global gSave_PackNewMark
+gSave_PackNewMark:
         .space 0x26b
         .global data_0210665c
 data_0210665c:
@@ -38,8 +38,8 @@ gSave_PasswordPointsSpent:
         .global gSave_PasswordCardsBought
 gSave_PasswordCardsBought:
         .space 0x8
-        .global data_021066d4
-data_021066d4:
+        .global gSave_TutorialShown
+gSave_TutorialShown:
         .space 0x20
         .global gSave_TutorialRead
 gSave_TutorialRead:

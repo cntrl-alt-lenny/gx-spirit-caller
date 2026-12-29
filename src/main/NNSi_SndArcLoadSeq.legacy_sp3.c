@@ -3,14 +3,12 @@
  * (even a1), writing the result through an optional out-param.
  */
 
+#include "game/sound_files.h"
 #include <nnsys/snd_arc.h>
 #include <nnsys/snd_arc_info.h>
 
 #include "game/library_objects.h"
 #include "game/sound.h"
-
-extern int NNSi_SndArcLoadBank(int id, unsigned int flags, SndHeap *heap, int setAddress, void **out);
-extern void *Snd_GetOrLoadSequence(int file, SndHeap *heap, int setAddress);
 
 int NNSi_SndArcLoadSeq(int sequence, int flags, SndHeap *heap, int setAddress, SndSeqFile **out) {
     SoundSeqInfo *n = NNS_SndArcGetSeqInfo(sequence);

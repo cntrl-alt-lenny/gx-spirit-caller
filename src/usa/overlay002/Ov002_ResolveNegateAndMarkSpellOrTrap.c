@@ -1,6 +1,6 @@
 #include "../game/ov002_effect_steps.h"
-
-extern void Ov002_DisableSlotCopyAndShowNegation(int player, int area, int copy);
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_resolve.h"
 
 int Ov002_ResolveNegateAndMarkSpellOrTrap(Ov002Effect *unusedEffect, Ov002Effect *previous) {
     previous->effectNegated = 1;

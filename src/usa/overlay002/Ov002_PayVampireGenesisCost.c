@@ -1,11 +1,10 @@
 #include "../game/ov002_summon.h"
-
-extern void Ov002_ShowPrompt(int player, int text);
-extern int Ov002_RemoveOwnSlotFromPlay(int a, int b, int c);
-extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
-extern int Ov002_IsTargetPicked(void);
-extern int Ov002_FilterRequiredSummonMonster(int player, int area, int index);
-extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_costs.h"
+#include "../game/ov002_field_selection.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_prompt.h"
+#include "../game/ov002_summon_materials.h"
 
 int Ov002_PayVampireGenesisCost(void) {
     switch (SUMMON.phase) {

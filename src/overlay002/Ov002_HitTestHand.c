@@ -7,8 +7,6 @@ struct Point { int x, y; };
 extern int gOv002_HandCardY[];
 extern const int gOv002_HandArrowX[];       /* x of the two scroll arrows */
 extern void Ov002_GetHandCardPosition(struct Point *out, Ov002HandView *hand, int index);
-extern unsigned int Touch_IsPressed(void);
-extern unsigned int Touch_IsHeld(void);
 
 static inline int canLeft(Ov002HandView *hand) {
     if (hand->first > 0) {

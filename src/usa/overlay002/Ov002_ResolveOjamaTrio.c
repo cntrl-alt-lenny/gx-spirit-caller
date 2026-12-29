@@ -1,12 +1,9 @@
 #include "../game/ov002_chain.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_summon.h"
+#include "../game/ov002_summon_rules.h"
 
 extern const unsigned int gOv002_OjamaTokenIds[];
-extern int Ov002_CanActivateEffect(Ov002Effect *effect, Ov002Effect *context);
-extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern void Ov002_StartSpecialSummon(int player, Ov002CardWord *card, int faceUp, int position,
-        u32 sourceAndFlags);
 
 /* Summons three Ojama Tokens to the opponent's field. */
 int Ov002_ResolveOjamaTrio(Ov002Effect *effect, Ov002Effect *context) {

@@ -1,9 +1,7 @@
+#include "game/ov002_duel_info.h"
 #include "game/ov002_view.h"
 #include "game/ov002_markers.h"
-
-extern int Ov002_GetActiveSelectionKind(void);
-extern int Ov002_IsKind1SelectionActive(unsigned short *active);
-extern u32 gOv002_DuelInfo[];
+#include "game/ov002_field_selection.h"
 
 int Ov002_CanPickCursorCard(Ov002BoardMarkers *self) {
     int selectionKind = Ov002_GetActiveSelectionKind();
@@ -25,7 +23,7 @@ int Ov002_CanPickCursorCard(Ov002BoardMarkers *self) {
         return (self->selectable[cursor->player] >> (cursor->index -
                 self->entries.hands[cursor->player].first + HAND_MASK_SHIFT)) & 1;
     }
-    if (gOv002_DuelInfo[1] != cursor->player || cursor->area != DECK) {
+    if (gOv002_DuelInfo.localPlayer != cursor->player || cursor->area != DECK) {
         return 0;
     }
     return Ov002_IsKind1SelectionActive(&gOv002_ActionMenu.active);

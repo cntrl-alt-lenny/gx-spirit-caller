@@ -1,8 +1,7 @@
+#include "game/datagrams.h"
+
 struct Gt2Connection;
-extern int Gt2_BeginReliableMessage(struct Gt2Connection *connection, int type, int size,
-        int *isClosed);
 struct Gt2Connection;
-extern int Gt2_SendLastQueuedMessage(struct Gt2Connection *connection);
 
 int Gt2_SendAcceptance(struct Gt2Connection *connection) {
     int local;

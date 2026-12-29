@@ -1,3 +1,4 @@
+#include "game/card_tests.h"
 #include "game/card_ids.h"
 
 int Card_IsGravekeeper(int id) {
@@ -6,7 +7,7 @@ int Card_IsGravekeeper(int id) {
     case 5509:
     case 5510:
     case 5511:
-    case 5512:
+    case GRAVEKEEPER_S_SPEAR_SOLDIER:
     case 5513:
     case 5514:
     case 5515:

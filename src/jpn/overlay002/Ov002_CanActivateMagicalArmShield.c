@@ -1,3 +1,5 @@
+#include "../game/ov002_field_counts.h"
+
 typedef unsigned short u16;
 extern char gOv002_Battle[];
 
@@ -10,9 +12,6 @@ struct Self02005ac {
     char _pad[0x14 - 4];
     int f_14;
 };
-
-extern int Ov002_CountMonsters(int player);
-extern int Ov002_CountFreeMonsterZonesFor(const void *unusedEffect, int player);
 
 int Ov002_CanActivateMagicalArmShield(struct Self02005ac *self) {
     if (self->kind != 0x12)

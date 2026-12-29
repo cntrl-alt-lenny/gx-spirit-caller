@@ -23,54 +23,59 @@ typedef struct ColourTrackFile {
  * what it has allocated by then is not freed. For a track that is not active nothing else is copied
  * from the file. */
 ColourTracks *Object3d_CreateColourTracks(ColourTrackFile *file) {
-    ColourTracks *out;
+    ColourTracks *animation;
     int count;
-    int i, j;
+    int trackIndex, curveIndex;
     FileTrack *tracks;
     FileCurve *curves;
 
-    out = Memory_AllocForGroup(sizeof(ColourTracks), 4, 0);
-    if (out) {
-        Fill32(0, out, sizeof(ColourTracks));
+    animation = Memory_AllocForGroup(sizeof(ColourTracks), 4, 0);
+    if (animation) {
+        Fill32(0, animation, sizeof(ColourTracks));
         count = file->count;
-        out->count = count;
-        out->tracks = Memory_AllocForGroup(count * sizeof(ColourTrack *), 4, 0);
-        if (!out->tracks) {
-            goto failure;
+        animation->count = count;
+        animation->tracks = Memory_AllocForGroup(count * sizeof(ColourTrack *), 4, 0);
+        if (!animation->tracks) {
+            goto allocationFailed;
         }
-        for (i = 0; i < count; i++) {
-            out->tracks[i] = Memory_AllocForGroup(sizeof(ColourTrack), 4, 0);
-            if (!out->tracks[i]) {
-                goto failure;
+        for (trackIndex = 0; trackIndex < count; trackIndex++) {
+            animation->tracks[trackIndex] = Memory_AllocForGroup(sizeof(ColourTrack), 4, 0);
+            if (!animation->tracks[trackIndex]) {
+                goto allocationFailed;
             }
-            out->tracks[i]->curves = Memory_AllocForGroup(COLOUR_CURVES * sizeof(ColourCurve *), 4, 0);
-            if (!out->tracks[i]->curves) {
-                goto failure;
+            animation->tracks[trackIndex]->curves =
+                Memory_AllocForGroup(COLOUR_CURVES * sizeof(ColourCurve *), 4, 0);
+            if (!animation->tracks[trackIndex]->curves) {
+                goto allocationFailed;
             }
-            for (j = 0; j < COLOUR_CURVES; j++) {
-                out->tracks[i]->curves[j] = Memory_AllocForGroup(sizeof(ColourCurve), 4, 0);
-                if (!out->tracks[i]->curves[j]) {
-                    goto failure;
+            for (curveIndex = 0; curveIndex < COLOUR_CURVES; curveIndex++) {
+                animation->tracks[trackIndex]->curves[curveIndex] =
+                    Memory_AllocForGroup(sizeof(ColourCurve), 4, 0);
+                if (!animation->tracks[trackIndex]->curves[curveIndex]) {
+                    goto allocationFailed;
                 }
             }
         }
         tracks = (FileTrack *)((char *)file + file->trackOffset);
-        for (i = 0; i < count; i++) {
-            curves = (FileCurve *)((char *)file + tracks[i].curveOffset);
-            out->tracks[i]->active = tracks[i].active;
-            if (tracks[i].active) {
-                out->tracks[i]->unk4 = tracks[i].unk4;
-                out->tracks[i]->unk8 = tracks[i].unk8;
-                out->tracks[i]->unkA = tracks[i].unkA;
-                for (j = 0; j < COLOUR_CURVES; j++) {
-                    out->tracks[i]->curves[j]->count = curves[j].count;
-                    out->tracks[i]->curves[j]->duration = curves[j].duration;
-                    out->tracks[i]->curves[j]->values = (u8 *)file + curves[j].valueOffset;
+        for (trackIndex = 0; trackIndex < count; trackIndex++) {
+            curves = (FileCurve *)((char *)file + tracks[trackIndex].curveOffset);
+            animation->tracks[trackIndex]->active = tracks[trackIndex].active;
+            if (tracks[trackIndex].active) {
+                animation->tracks[trackIndex]->unk4 = tracks[trackIndex].unk4;
+                animation->tracks[trackIndex]->unk8 = tracks[trackIndex].unk8;
+                animation->tracks[trackIndex]->unkA = tracks[trackIndex].unkA;
+                for (curveIndex = 0; curveIndex < COLOUR_CURVES; curveIndex++) {
+                    animation->tracks[trackIndex]->curves[curveIndex]->count =
+                        curves[curveIndex].count;
+                    animation->tracks[trackIndex]->curves[curveIndex]->duration =
+                        curves[curveIndex].duration;
+                    animation->tracks[trackIndex]->curves[curveIndex]->values =
+                        (u8 *)file + curves[curveIndex].valueOffset;
                 }
             }
         }
     }
-    return out;
-failure:
+    return animation;
+allocationFailed:
     return 0;
 }

@@ -1,11 +1,8 @@
 #include "../game/ov002_ai.h"
 #include "../game/ov002_turn.h"
 #include "game/ov002_decision_cards.h"
-
-extern int  Ov002_IsFieldSpell(int cardId);
-extern int  Ov002_GetFittingSlotsInCurrentMode(Ov002Effect *effect);
-extern int Ov002_AiPickSlotByScore(int player, unsigned int mask, Ov002AiScore scoreSlot);
-extern int  Ov002_AiScoreByStandbyCost(int player, int slotIndex);
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_slot_stats.h"
 
 int Ov002_AiRepliesWithBattleScarred(Ov002Effect *effect) {
     int mask;

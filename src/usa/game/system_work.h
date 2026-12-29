@@ -100,7 +100,6 @@ typedef struct SavedSystem {
     u32 partStep;
     union { int unk928, holdPart; };
 } SavedSystem;                      /* 0x92c bytes, at gSave + 0xc */
-extern SavedSystem gSave_System;
 
 enum { SHIP_POINTS_DUE = 15 };
 
@@ -179,6 +178,7 @@ typedef struct {
     s8 cardChance;
     s8 closetItemChance;
 } CharParam;                        /* 7 bytes */
+extern const CharParam gDuelistParams[96];
 enum {
     CHAR_UNUSED = -1,
     CHAR_SHADOW = 2,                /* duels are shadow duels */

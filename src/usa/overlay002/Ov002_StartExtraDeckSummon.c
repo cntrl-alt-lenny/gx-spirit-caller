@@ -1,6 +1,5 @@
 #include "../game/ov002_turn.h"
-
-extern int Ov002_StartSelectedSummon(int normalOrSet, int special, int options);
+#include "../game/ov002_summon.h"
 
 int Ov002_StartExtraDeckSummon(int player, int unusedCardId, int copy) {
     TURN.selectedPlayer = player;

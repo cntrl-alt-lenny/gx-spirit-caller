@@ -1,9 +1,9 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
+#include "game/ov002_ai_targets.h"
 
 extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetIcon(int id);
-extern int Ov002_AiHasCardInDeckHandGraveOrField(int player, int cardId);
 
 int Ov002_AiPassesSetDuplicateCheck(int player, int id) {
     int i;

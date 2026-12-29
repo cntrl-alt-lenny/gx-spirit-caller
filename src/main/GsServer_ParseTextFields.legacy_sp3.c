@@ -1,9 +1,7 @@
+#include "game/server_list.h"
 #include "game/network_text.h"
 
 struct GsServer;
-extern signed char *GsServer_NextToken(signed char *s, int delim);
-extern int GsServer_ShouldStoreKey(char *str);
-extern void GsServer_SetStringField(struct GsServer *server, char *name, char *value);
 
 void GsServer_ParseTextFields(struct GsServer *rec, signed char *s) {
     signed char *name;

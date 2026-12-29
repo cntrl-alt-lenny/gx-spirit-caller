@@ -1,8 +1,6 @@
 #include "../game/ov002_effects.h"
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_TryChangePosition(Ov002Effect *effect, int player, int slot, int toggleFace,
-        int minFlipKind);
+#include "../game/ov002_summon.h"
 
 /* Try to move face-up Dragons in Attack Position to Defence Position. */
 int Ov002_ResolveDragonCaptureJar(Ov002Effect *effect) {

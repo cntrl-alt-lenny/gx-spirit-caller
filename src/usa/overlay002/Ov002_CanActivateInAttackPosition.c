@@ -3,8 +3,6 @@
 extern char gOv002_Duel_BattlePosition[];
 
 int Ov002_CanActivateInAttackPosition(Ov002Effect *effect) {
-    unsigned short v = *(unsigned short *)(gOv002_Duel_BattlePosition + (effect->player & 1) *
-            (int)sizeof(Ov002Player) +
-            effect->slot * (int)sizeof(Ov002Slot));
+    unsigned short v = gOv002_Duel.players[effect->player & 1].slots[effect->slot].battlePosition;
     return v == 0;
 }

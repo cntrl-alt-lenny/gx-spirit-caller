@@ -1,14 +1,9 @@
+#include "../game/model_resources.h"
+#include "../game/script_layers.h"
+#include "../game/script_views.h"
 #include "../game/script_objects.h"
 
-extern void G3d_ResetDrawingState(void);
-extern int Script_ApplyCamera(ScriptCamera *camera);
-extern int Script_ApplyLights(ScriptLightSet *lights);
-extern int Script_DrawModel(ScriptModel *model);
-extern int Script_DrawBackground(ScriptBackground *background);
 struct ScriptEffect;
-extern int Script_ApplyEffect(struct ScriptEffect *o);
-extern int Script_SendSpriteLists(void);
-extern int Script_ReturnOneStub(void);
 
 int Script_DrawAll(ScriptPlayer *player) {
     Script *script;

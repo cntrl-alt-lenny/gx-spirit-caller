@@ -1,16 +1,13 @@
 #include "game/ov002_command.h"
 #include "game/ov002_battle.h"
 #include "game/card_ids.h"
+#include "game/ov002_effects.h"
+#include "game/ov002_screen.h"
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_slot_stats.h"
 
-extern void Ov002_RemoveEffectsById(int index, int effectId, int removeAll);
-extern void Ov002_AppendSlotEffect(int player, int slot, int kindAndParameter, int pair, int value);
-extern int Ov002_CountSlotLinksById(int player, int slot, int sourceId);
-extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Card_GetFlipKind(int id);
-extern void Ov002_SetPlayerFlag(int player, int bit, int enabled);
-extern void Ov002_SetDuelFlag(int bit, int set);
 #include "game/ov002_screen_command.h"
-extern int Ov002_IsScreenCommandBusy(int screen);
 
 void Ov002_CommandAttackMonster(void) {
     int i;

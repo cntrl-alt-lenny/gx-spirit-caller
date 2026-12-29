@@ -1,10 +1,10 @@
 #include "game/ov002_areas.h"
 #include "../game/ov002_duel.h"
+#include "../game/card_text.h"
+#include "../game/ov002_list_actions.h"
+#include "../game/ov002_slot_stats.h"
 
-extern int Card_IsMonster(int id);
 extern unsigned int Card_GetType(int id);
-extern int Ov002_IsCardVisible(int player, int area, int index);
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 void Ov002_ListCardsForVisibleRemovedSameType(int player, int card, int unused2) {
     unsigned i = 0;
     if (i < gOv002_Duel.players[player & 1].removedCount) {

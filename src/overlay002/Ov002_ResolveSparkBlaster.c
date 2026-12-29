@@ -1,12 +1,8 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_TryChangePosition(Ov002Effect *effect, int player, int slot,
-        int toggleFace, int minFlipKind);
-/* Queues a counter increment when increment is set, else a reset. */
-extern void Ov002_QueueIncrementOrResetSlotCounter(int player, int slot, int increment);
-extern int Ov002_GetSlotCounterBelowLimit(int player, int slot);
-extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
+#include "game/ov002_counters.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_summon.h"
 
 /* Tries to change the target's position. Whether or not that happened, counts a use if the source
  * card is still the same copy, and requests its destruction on the third. */

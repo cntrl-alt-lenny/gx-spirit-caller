@@ -1,7 +1,6 @@
+#include "game/dwc_peers.h"
+#include "game/dwc_status.h"
 #include "game/dwc_match.h"
-
-extern int Dwc_HasError(void);
-extern int Dwc_GetSessionState(void);
 
 /* 1 while matching runs and is not being cancelled already. */
 int DwcMatch_CanCancelMatch(void) {

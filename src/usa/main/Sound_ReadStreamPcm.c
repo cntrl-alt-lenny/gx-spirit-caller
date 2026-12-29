@@ -1,10 +1,10 @@
+#include "../game/file_io.h"
+#include "../game/sound_stream.h"
 #include <nitro/mi.h>
 
 typedef unsigned int u32;
 typedef unsigned short u16;
 #include "../game/sound.h"
-
-extern int File_ReadRomLocked(int *pos, int offset, void *buf, int count);
 
 int Sound_ReadStreamPcm(SoundStreamPlayer *self, void **buffers, int index) {
     int i = 0;

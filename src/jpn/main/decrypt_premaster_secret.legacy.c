@@ -1,16 +1,10 @@
+#include "../game/cps_numbers.h"
+#include "../game/secure_session.h"
 #include <nitro/cps_big.h>
 
 #include "../game/cps.h"
 extern void exit_computebound(int id);
 extern int enter_computebound(void);
-extern void CPSi_char_from_big(unsigned char *dst, unsigned short *src, int length, int capacity);
-extern void CPSi_big_from_char(unsigned short *out, unsigned char *in, int length, int capacity);
-extern void CPSi_big_montpower(unsigned short *out, unsigned short *a, unsigned short *exponent,
-    int n, unsigned short *mod);
-extern void CPSi_big_negate(unsigned short *p, int n);
-extern void CPSi_big_add(unsigned short *out, unsigned short *left, unsigned short *right,
-        int capacity);
-extern int CPSi_big_sign(unsigned short *arr, int idx);
 
 void decrypt_premaster_secret(unsigned char *out, unsigned char *in, CpsSslPrivateKey *key) {
     int n, saved;

@@ -1,2 +1,14 @@
-/* Five colours of the cursor on the touch screen; Ov009_PulseColours makes them glow. */
-const unsigned short gOv009_CursorColours[6] = {0x0863, 0x114b, 0x0eb9, 0x031f, 0x13bf, 0x0000};
+#include "game/ov009_core.h"
+
+#define RGB5(r, g, b) ((r) | ((g) << 5) | ((b) << 10))
+
+/* Ov009_PulseColours blends these five colours towards white. */
+const Ov009CursorColours gOv009_CursorColours = {
+    {
+        RGB5(3, 3, 2),
+        RGB5(11, 10, 4),
+        RGB5(25, 21, 3),
+        RGB5(31, 24, 0),
+        RGB5(31, 29, 4),
+    },
+};

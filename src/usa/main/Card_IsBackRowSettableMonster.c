@@ -4,6 +4,8 @@
  *  .L: mov r0,#0; bx lr
  */
 
+#include "../game/card_tests.h"
+
 int Card_IsBackRowSettableMonster(int x) {
     switch (x) {
     case 0x1A9F:

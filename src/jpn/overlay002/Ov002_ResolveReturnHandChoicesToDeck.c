@@ -1,11 +1,7 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_AskYesNo(int text);
-extern void Ov002_QueueMoveCopyHandToDeck(int player, int index, unsigned int onTop);
-extern int Ov002_GetOwnHandAction(int player, int area, int unusedIndex);
-/* starts a selection with this filter */
-extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
-extern int Ov002_IsTargetPicked(void);
+#include "../game/ov002_field_selection.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_selection.h"
 
 /* Offers to return a hand card to the Deck, again and again until the player says no or the hand is
  * empty. The computer returns none. */

@@ -1,8 +1,9 @@
 #include "game/ov002_effect.h"
 #include "game/ov002_duel.h"
+#include "game/ov002_activation.h"
+#include "game/ov002_summon_rules.h"
 
 extern int IsValue12D3Or147E(int card);
-extern int Ov002_IsSpecialSummonEffect(Ov002Effect *p);
 
 int Ov002_CanActivateRoyalOppression(Ov002Effect *a, Ov002Effect *b) {
     if (b) {

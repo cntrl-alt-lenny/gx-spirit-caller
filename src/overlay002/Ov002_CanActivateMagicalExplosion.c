@@ -1,6 +1,5 @@
 #include "game/ov002_chain.h"
-
-extern int Ov002_CountInGraveByType(int player, int type);
+#include "game/ov002_card_search.h"
 
 /* Needs a Spell Card in the Graveyard and an empty hand. */
 int Ov002_CanActivateMagicalExplosion(Ov002Effect *effect) {

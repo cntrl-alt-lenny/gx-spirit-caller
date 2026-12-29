@@ -1,12 +1,10 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_AskYesNoAboutCard(int question, int copy);
-extern int Ov002_CanSpecialSummonCard(int player, int cardId);
-extern int Ov002_AddDeckCardToHand(int player, void *card);
-extern void Ov002_QueueDeckShuffle(int player);
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
-extern void Ov002_RequestShowOtherDeck(int player);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+#include "game/ov002_activation_summon.h"
+#include "game/ov002_piles.h"
+#include "game/ov002_queue_moves.h"
+#include "game/ov002_request.h"
+#include "game/ov002_summon.h"
+#include "game/ov002_summon_rules.h"
 
 /* The player picks a card of the deck, then may summon it. Else it goes to the hand. The computer
  * summons only WINGED_KURIBOH. */

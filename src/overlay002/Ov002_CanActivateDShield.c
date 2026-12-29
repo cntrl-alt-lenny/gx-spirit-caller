@@ -8,28 +8,18 @@ extern char gOv002_Duel_BattlePosition[];
 int Ov002_CanActivateDShield(Ov002Effect *effect) {
     int player, slot, row;
 
-    if (effect->event != EVENT_ATTACK) {
-        goto no;
+    if (effect->event == EVENT_ATTACK) {
+        player = BATTLE.other;
+        slot = BATTLE.otherSlot;
+        if (player == effect->player && BATTLE.direct == 0 &&
+                Card_IsDestinyHero(Ov002_GetSlotCardId(player, slot)) != 0) {
+            row = PLAYER_OFFSET(player);
+            /* Keep the byte offset for battlePosition to match the indexed load. */
+            if (*(u16 *)(gOv002_Duel_BattlePosition + row + SLOT_OFFSET(slot)) == 0 &&
+                    ACTIVE(row, slot) != 0) {
+                return 1;
+            }
+        }
     }
-
-    player = BATTLE.other;
-    slot = BATTLE.otherSlot;
-    if (player != effect->player || BATTLE.direct != 0) {
-        goto no;
-    }
-
-    if (Card_IsDestinyHero(Ov002_GetSlotCardId(player, slot)) == 0) {
-        goto no;
-    }
-
-    row = PLAYER_OFFSET(player);
-    if (*(u16 *)(gOv002_Duel_BattlePosition + row + SLOT_OFFSET(slot)) != 0) {
-        goto no;
-    }
-    if (ACTIVE(row, slot) != 0) {
-        return 1;
-    }
-
-no:
     return 0;
 }

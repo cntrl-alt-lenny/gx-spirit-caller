@@ -1,3 +1,4 @@
+#include "game/dma.h"
 #include <nitro/mi.h>
 #include <nitro/os_cache.h>
 
@@ -8,7 +9,6 @@ typedef unsigned int u32;
 typedef unsigned char Bank[0x540];
 extern Bank gNNS_G2dOamManagerBuffers[];
 extern int gGxDmaChannel;
-extern void MI_DmaFill32(u32 dmaNo, void *src, u32 value, u32 size);
 
 /* Fill the valid range in whole-range mode or just the first halfword of each sprite otherwise.
  * Rewind both allocation cursors in either mode. */

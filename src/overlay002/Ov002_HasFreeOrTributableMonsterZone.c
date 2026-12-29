@@ -1,9 +1,6 @@
 #include "game/ov002_turn.h"
-
-extern int Ov002_FindFreeMonsterZone(int player);
-extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
-extern int Ov002_CanTributeForSummon(int player, int slotPlayer, int slot);
-extern int Ov002_IsZoneUsable(int player, int slot);
+#include "game/ov002_slot_stats.h"
+#include "game/ov002_summon_rules.h"
 
 int Ov002_HasFreeOrTributableMonsterZone(int player, int useGeneralTributeCheck) {
     int slot;

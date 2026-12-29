@@ -1,3 +1,7 @@
+#include "game/network_packets.h"
+#include "game/secure_session.h"
+#include "game/thread_ops.h"
+#include "game/cps_send_buffer.h"
 #include <nitro/cps_soc.h>
 #include <nitro/mi.h>
 #include <nitro/os_sync.h>
@@ -6,18 +10,14 @@
 #include "game/cps.h"
 
 extern int gCPS_StopMaintenance, gCpsNetworkState, gCpsStartMode;
-extern u32 gGatewayIpAddress;
 extern CpsSocket gCpsMaintenanceSocket;
-extern u8 gCpsMaintenanceReceiveBuffer[], gCpsMaintenanceSendBuffer[];
+extern u8 gCpsMaintenanceReceiveBuffer[];
 extern CpsReassembly gIpFragments[CPS_REASSEMBLY_COUNT];
 extern int (*gCpsLinkIsOnFunc)(void);
 extern void (*gCpsScavengerCallback)(void);
-extern void OS_Sleep(unsigned int delay);
 extern void set_fixed_ip(void);
 extern int dhcp_discover_server(void);
 extern int dhcp_request_server(unsigned int *delay, int mode);
-extern void reset_network_vars(int networkState);
-extern void CPSi_SslPeriodical(int now);
 extern void dhcp_release_server(void);
 
 void CPS_RunNetworkMaintenance(void) {

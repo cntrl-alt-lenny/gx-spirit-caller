@@ -1,10 +1,7 @@
 #include "../game/ov002_effect.h"
 #include "../game/ov002_duel.h"
+#include "../game/ov002_slot_stats.h"
 
-
-extern int Ov002_IsTargetStillThere(Ov002Effect *effect, int index, int *location);
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_GetSlotBaseDefense(int bit, int i);
 extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effectKey,
         int kindAndParameter,
         unsigned short value);

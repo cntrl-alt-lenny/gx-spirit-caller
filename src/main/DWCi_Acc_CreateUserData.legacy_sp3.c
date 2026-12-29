@@ -1,9 +1,9 @@
+#include "game/dwc_account.h"
 #include "game/dwc_session.h"
 
 #include <nitro/dwc_friend.h>
 #include <nitro/mi.h>
 
-extern void DWCi_Acc_CreateTempLoginId(void *self);
 extern void MATHi_CRC32InitTableRev(unsigned int *table, unsigned int poly);
 extern int MATH_CalcCRC32(unsigned int *table, const void *data, int size);
 

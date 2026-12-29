@@ -1,8 +1,5 @@
 #include "../game/ov002_ai.h"
 
-extern u16 Ov002_GetTargetSlot(Ov002Effect *, int);
-extern int Ov002_EffectFitsSlot(Ov002Effect *effect, int player, int slot);
-
 int Ov002_AiCanEvadeTargetBySetting(Ov002Effect *effect, Ov002Effect *previous) {
     int pair, side, slot;
     int result;

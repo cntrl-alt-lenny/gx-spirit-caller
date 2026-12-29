@@ -1,14 +1,12 @@
+#include "game/ov002_effect_cards.h"
 #include "../game/ov002_turn.h"
 #include "../game/ov002_battle.h"
 #include "../game/ov002_chain.h"
-
-enum { PROTECTOR_OF_THE_SANCTUARY = 0x178b };
-
-extern int Ov002_GetSlotEffectValueByKind(int player, int slot, int effectId, int kind);
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int Ov002_CountSlotEffectsByKind(int player, int slot, int effectId, int kind);
-extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
-extern void Ov002_QueueRemoveSlotEffectByKind(int player, int slot, int effect, int kind, int all);
+#include "../game/ov002_end_phase.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_slot_effects.h"
 
 int Ov002_EndPhaseSuperRejuvenation(int turnPlayer) {
     int i = TURN.scanIndex;

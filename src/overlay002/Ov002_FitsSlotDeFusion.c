@@ -1,9 +1,8 @@
 #include "game/ov002_areas.h"
 #include "game/ov002_effect.h"
 #include "game/ov002_duel.h"
+#include "game/ov002_battle.h"
 
-extern char gOv002_Duel_SlotActive[];
-extern int Ov002_CanTargetSlot(Ov002Effect *effect, int player, int slot);
 extern int Card_IsFusion(int id);
 
 int Ov002_FitsSlotDeFusion(Ov002Effect *self, int player, int slot) {
@@ -20,6 +19,7 @@ int Ov002_FitsSlotDeFusion(Ov002Effect *self, int player, int slot) {
     if (id == 0) {
         return 0;
     }
+    /* Keep the byte offset for faceUp to match the indexed load. */
     if (*(unsigned short *)(gOv002_Duel_SlotActive + row + col) == 0) {
         return 0;
     }

@@ -1,20 +1,16 @@
+#include "game/ov002_effect_cards.h"
 #include "game/ov002_choice_ids.h"
 #include "game/ov002_chain.h"
+#include "game/ov002_battle.h"
+#include "game/ov002_dialog_text.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_piles.h"
+#include "game/ov002_prompt.h"
+#include "game/ov002_request.h"
+#include "game/ov002_target_monster.h"
+#include "game/ov002_target_slot.h"
 
-
-extern int gOv002_PlayerTypes[];
-extern int Ov002_FitsSlotDestroyOpposingMonsters(Ov002Effect *effect, int player, int slot);
-extern int Ov002_FitsSlotDestroyOpposingSpellTraps(Ov002Effect *effect, int player, int slot);
-extern int Ov002_CountSlotsWhere(Ov002Effect *effect, Ov002SlotTest test);
-extern int Ov002_DrawCards(int player, int count);
-extern u32 Ov002_GetSlotMaskWhere(void *effect, Ov002SlotTest test);
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
-extern void Ov002_RequestRandomDiscard(int player, int opposingEffect, int count);
-extern void Ov002_RequestShowSelection(int player, int effectId, int selection);
-extern int Ov002_GetEffectOptionMessage(int id, int index);
-extern int Ov002_AskFromFourOptions(int text, int first, int second, int third, int fourth,
-        u32 flags);
 int Ov002_ResolveFuhRinKaZan(Ov002Effect *self) {
  int mask, side, i;
  int a,b,c,d;
@@ -26,7 +22,8 @@ int Ov002_ResolveFuhRinKaZan(Ov002Effect *self) {
   side=self->player;
   if (gOv002_Duel.players[(1-side)&1].handCount) mask |= 4;
   if (gOv002_Duel.players[side&1].deckCount >= 2) {
-   if (gOv002_Duel.phase == 0 || Ov002_CountActiveCardsOf(1-side,0x178b,-1)==0) mask |= 8;
+   if (gOv002_Duel.phase == 0 ||
+           Ov002_CountActiveCardsOf(1-side,PROTECTOR_OF_THE_SANCTUARY,-1)==0) mask |= 8;
   }
   if (!mask) return 0;
   if (gOv002_PlayerTypes[self->player] == 1) {

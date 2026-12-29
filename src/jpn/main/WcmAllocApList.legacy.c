@@ -1,63 +1,51 @@
 /* WcmAllocApList: allocate the first free 0xd0-byte slot of the table at
  * gWcmWork + 0x2270 and append it to the list; NULL when the table is
  * missing or too small, the last slot when none is free. */
+#include "../game/wireless_scan.h"
 #include <nitro/wcm.h>
 
 #include "../game/library_objects.h"
 
-typedef struct {
-    unsigned int count;
-    WcmApEntry *first;
-    WcmApEntry *last;
-    WcmApEntry slots[1];
-} Head;
-
-typedef struct {
-    unsigned char _pad_00[0x2270];
-    Head *head;
-    unsigned int size;
-} Block;
-
 WcmApEntry *WcmAllocApList(void) {
-    Block *b = WCMi_GetSystemWork();
-    Head *h = b->head;
-    unsigned int n;
+    WcmWork *work = WCMi_GetSystemWork();
+    WcmApList *list = work->apList;
+    unsigned int capacity;
     int i;
-    WcmApEntry *e;
+    WcmApEntry *entry;
 
-    e = 0;
-    if (h == 0) {
+    entry = 0;
+    if (list == 0) {
         return 0;
     }
-    if (b->size <= 0xc) {
+    if (work->apListSize <= sizeof(WcmApList)) {
         return 0;
     }
-    n = (b->size - 0xc) / 0xd0;
-    if (n == 0) {
+    capacity = (work->apListSize - sizeof(WcmApList)) / sizeof(WcmApEntry);
+    if (capacity == 0) {
         return 0;
     }
-    if (n <= h->count) {
+    if (capacity <= list->count) {
         return 0;
     }
-    for (i = 0; i < n; i++) {
-        e = (WcmApEntry *)((char *)h + 0xc + i * sizeof(WcmApEntry));
-        if (e->used == 0) {
+    for (i = 0; i < capacity; i++) {
+        entry = (WcmApEntry *)((char *)list + sizeof(WcmApList) + i * sizeof(WcmApEntry));
+        if (entry->used == 0) {
             break;
         }
     }
-    if (i >= n) {
-        return e;
+    if (i >= capacity) {
+        return entry;
     }
-    e->used = 1;
-    e->index = h->count;
-    e->next = 0;
-    e->prev = h->last;
-    h->last = e;
-    if (e->prev != 0) {
-        e->prev->next = e;
+    entry->used = 1;
+    entry->index = list->count;
+    entry->next = 0;
+    entry->prev = list->tail;
+    list->tail = entry;
+    if (entry->prev != 0) {
+        entry->prev->next = entry;
     } else {
-        h->first = e;
+        list->head = entry;
     }
-    h->count++;
-    return e;
+    list->count++;
+    return entry;
 }

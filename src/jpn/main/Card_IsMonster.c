@@ -1,3 +1,4 @@
+#include "../game/card_text.h"
 #include "../game/card_data.h"
 
 /* The original compares the attribute as a signed value. */

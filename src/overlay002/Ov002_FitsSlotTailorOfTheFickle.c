@@ -1,8 +1,5 @@
 #include "game/ov002_effect_steps.h"
 
-extern int Ov002_IsEquipCardAt(int player, int slot, int id);
-extern int Ov002_GetEquippedSlot(int player, int slot);
-extern int Ov002_CanRetargetEquip(int player, int slot, int targetPlayer, int targetSlot);
 int Ov002_FitsSlotTailorOfTheFickle(Ov002Effect *effect, int player, int idx) {
     int i, j, link;
     Ov002Slot *slot;

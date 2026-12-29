@@ -2,22 +2,13 @@
 #include "../game/scene2d.h"
 #include "../game/ov002_view.h"
 #include "../game/ov002_turn.h"
-
-/* Bits of gSave that the whole duel board uses: bit 0 of the shift moves it to the left, bit 1 up. */
-typedef struct {
-    u32 playTime;
-    u32 language : 3;
-    u32 shift : 2;
-} BoardSettings;
-#define BOARD_SETTINGS (*(BoardSettings *)&gSave)
+#include "../game/ov002_request.h"
 
 #define ATTR01_POSITION_MASK (ATTR01_X(-1) | ATTR01_Y(-1))
 #define ATTR01_SIZE_MASK 0xc000c000
 #define ATTR2_TILE_MASK 0x3ff
 
 enum { NO_DIGIT = -1, DIGIT_PICTURES = 0x8980, FIRST_DIGIT_PALETTE = 13 };
-
-extern int Ov002_IsWaitingForPlayer(int player);
 
 /* In a timed duel, shows the time left for the duel and under it gOv002_DuelScene.clock. The first
  * one is empty without a limit and for duelType 2, and blinks in its last minute. The second one
@@ -32,7 +23,7 @@ void Ov002_DrawDuelTimers(void *unusedBoard) {
     if (gSharedState.timedDuel == 0) {
         return;
     }
-    shift = BOARD_SETTINGS.shift;
+    shift = gSave.duelLayout;
     sprite.attr01 = ATTR01_32X32;
     sprite.attr2 = 0xc10f;
     if (shift % 2 != 0) {

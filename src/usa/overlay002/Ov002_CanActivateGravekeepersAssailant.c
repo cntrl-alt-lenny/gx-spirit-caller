@@ -1,7 +1,6 @@
-/* Ov002_CanActivateGravekeepersAssailant: helper-call + bool. */
-
-extern int Ov002_CountFaceUpCards(int cardId);
+#include "game/ov002_extra_cards.h"
+#include "../game/ov002_field_counts.h"
 
 int Ov002_CanActivateGravekeepersAssailant(void) {
-    return Ov002_CountFaceUpCards(0x159d) != 0;
+    return Ov002_CountFaceUpCards(NECROVALLEY) != 0;
 }

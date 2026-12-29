@@ -1,3 +1,4 @@
+#include "game/object_animation.h"
 #include "game/object3d.h"
 
 /* As Object3d_CreateChild, and with mode 1 also with texture tracks. */

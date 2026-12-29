@@ -1,6 +1,7 @@
+#include "../game/buddy_service.h"
 #include "ov004_wifi.h"
 
-extern int Runtime_GetStringLength(const char *text);     /* strlen */
+/* Runtime_GetStringLength  strlen */
 
 /* Whether the last `length` characters are the same. */
 int Ov004_HasSuffix(const char *text, const char *suffix, int length) {

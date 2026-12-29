@@ -2,9 +2,9 @@
 
 #include <nitro/fs_inner.h>
 
-int FS_OpenFileDirect(FsFile *file, FSArchive *archive, int start, int end, int a4) {
+int FS_OpenFileDirect(FsFile *file, FSArchive *archive, int start, int end, int id) {
     file->archive = archive;
-    file->arg.openDirect.id = a4;
+    file->arg.openDirect.id = id;
     file->arg.openDirect.top = start;
     file->arg.openDirect.bottom = end;
     if (FSi_SendCommand(file, 7) == 0) {

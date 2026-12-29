@@ -1,5 +1,2 @@
-/* gDeckPathSS1301 (16 bytes, 4-aligned): string constant. "deck/SS1301.ydc" (15 chars + NUL). No
- * outgoing relocs in this span (plain text, not pointers) -- relocs.txt cross-checked over
- * 0x020c4ac8-0x020c4ad8.
- */
+/* String used by gDeckRecords. */
 char gDeckPathSS1301[16] = "deck/SS1301.ydc";

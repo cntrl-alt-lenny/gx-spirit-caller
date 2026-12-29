@@ -1,8 +1,5 @@
 #include "../game/script_objects.h"
 
-extern void Memory_FreeBlock(void *block);
-extern void Memory_Free(void *block);
-
 int Script_UnloadAnimatedSprite(ScriptSprite *sprite) {
     ScriptCellSet *set = &sprite->animated.set;
     u8 *motionFlags;

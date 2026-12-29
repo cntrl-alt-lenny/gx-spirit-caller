@@ -5,6 +5,8 @@
 #ifndef GAME_POWER_H_
 #define GAME_POWER_H_
 
+#include "../game/library_objects.h"
+
 /* `out` is what the caller gave with the callback; PMi_DummyCallback stores the result there. */
 typedef void (*PowerCallback)(int result, int *out);
 
@@ -39,5 +41,32 @@ extern PowerRegisterRead gPMi_RegisterReadRequests[5];
 /* PMi_CommonCallback sets them, PMi_SendSleepStart waits for the first and clears both. */
 extern volatile int gPMi_SleepStartReceived;
 extern volatile int gPMi_Command62Received; /* message 0x62 */
+
+extern int PM_ForceToPowerOff(void);
+extern int PM_ForceToPowerOffAsync(PowerCallback callback, int *out);
+extern int PM_GetBackLight(int *backlightBit3, int *backlightBit2);
+extern int PM_GetLCDPower(void);
+extern int PM_GetLEDPatternAsync(int *pattern, PowerCallback callback, int *out);
+extern void PM_Init(void);
+extern int PM_SendUtilityCommandAsync(unsigned int code, PowerCallback callback, int *out);
+extern int PM_SetBackLightAsync(int screen, int state, PowerCallback callback, int *arg);
+extern void PMi_AppendList(PmCallback **head, PmCallback *new_node);
+extern void PMi_CallCallbackAndUnlock(int result);
+extern void PMi_DeleteList(PmCallback **head, PmCallback *node);
+extern void PMi_DummyCallback(int value, int *ptr);
+extern void PMi_PrependList(PmCallback **head, PmCallback *new_node);
+extern int PMi_ReadRegisterAsync(int index, unsigned short *value, void (*callback)(int result,
+    int *out), int *out);
+extern int PMi_SendLEDPatternCommand(int pattern);
+extern int PMi_SendLEDPatternCommandAsync(int pattern, PowerCallback callback, int *out);
+extern int PMi_SetLCDPower(int mode, int a, int skip, int flag);
+extern int PMi_SetLEDAsync(int mode, PowerCallback callback, int *arg);
+/* Return zero after reading the light pattern. */
+extern int Pm_ReadLedPattern(int *value);
+extern int Pm_ReadRegister(int index, unsigned short *value);
+extern int Pm_SetBacklight(int screen, int state);
+extern int Pm_SetLed(int mode);
+extern int Sleep_IsDisabled(void);
+extern void Sleep_SetDisabled(int disabled);
 
 #endif /* GAME_POWER_H_ */

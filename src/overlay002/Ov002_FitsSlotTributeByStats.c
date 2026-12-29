@@ -1,23 +1,10 @@
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_core.h"
+#include "game/ov002_summon_rules.h"
+#include "game/ov002_target_monster.h"
+#include "game/ov002_target_slot.h"
 
-extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
-extern int Ov002_SlotMatchesCardId(int a, int b, int c);
-extern int Ov002_CountSlotsWhere(Ov002Effect *effect, Ov002SlotTest test);
-extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats);
 extern int Card_IsToken(int id), Card_IsArchfiend(int id);
-extern unsigned int Ov002_CountSetBits(unsigned int bits);
-extern int Ov002_SlotHasAttribute(int a, int b, int bit);
-extern int Ov002_CountSlotsWhereExcept(void *effect, Ov002SlotTest test, int exceptLocation);
-extern int Ov002_FitsSlotDestroyFaceUpTargetByRule(Ov002Effect *effect, int player,
-        int targetSlot);
-extern int Ov002_FitsSlotFaceUpMonsterForMassDestruction(Ov002Effect *effect, int player,
-        int slot);
-extern int Ov002_FitsSlotOwnFaceUpTargetByCardRule(Ov002Effect *effect, int player, int slot);
-extern int Ov002_FitsSlotDestroyMonsterTarget(Ov002Effect *effect, int player, int targetSlot);
-extern int Ov002_FitsSlotDestroyOtherSpellTrap(Ov002Effect *effect, int player, int slot);
-extern int Ov002_FitsSlotDestroyOtherCardTarget(Ov002Effect *effect, int player, int slot);
-extern int Ov002_FitsSlotDestroyOpposingMonsterTarget(Ov002Effect *effect, int player, int slot);
 
 int Ov002_FitsSlotTributeByStats(Ov002Effect *effect, int player, int slot) {
     int buf[11];

@@ -130,7 +130,7 @@ void Ov004_OpenTrade(void) {
     Text_InitArea(&gTextState, 18, 3);
     MIi_CpuClearFast(0, (char *)Vram_GetBankBaseE() + 55 * TILE_SIZE, 18 * 3 * TILE_SIZE);
     Text_SetLanguage(gSave.nameLanguage);
-    text = (char *)(int)gSave_Name;     /* without the casts the code differs */
+    text = (char *)(int)gSave.name;     /* without the casts the code differs */
     tiles = Vram_GetBankBaseE();
     Text_DrawWithOutline(&gTextState, text, tiles + 55 * TILE_SIZE,
                   (128 - Text_GetWidth(text, 12)) / 2 + 3, 5, 12);

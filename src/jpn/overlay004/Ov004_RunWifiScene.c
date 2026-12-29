@@ -1,3 +1,4 @@
+#include "../game/scene.h"
 #include "ov004_wifi_task.h"
 
 extern SceneStep gOv004_WifiSceneSteps[];

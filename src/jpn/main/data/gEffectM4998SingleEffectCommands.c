@@ -1,0 +1,14 @@
+#include "../../game/script_commands.h"
+#include "../../game/script_fragments.h"
+
+u32 gEffectM4998SingleEffectCommands[16] = {
+    SC_WAIT(OPERAND_NUMBER, 72),
+    SC_WAIT(OPERAND_NUMBER, 78),
+    SC_WAIT(OPERAND_NUMBER, 75),
+    SC_FADE_BRIGHTNESS_EFFECT(OPERAND_NUMBER, SC_BLOCK, 0, 0, 0, 0),
+    SC_FADE_BRIGHTNESS_EFFECT(OPERAND_NUMBER, SC_BLOCK, 60, 16, 0, 0),
+    SC_WAIT(OPERAND_NUMBER, 15),
+    SC_FADE_BRIGHTNESS_EFFECT(OPERAND_NUMBER, SC_BLOCK, 30, 0, 0, 0),
+    SC_REQUEST(OPERAND_NUMBER, SC_CLOSE),
+    SC_STOP,
+};

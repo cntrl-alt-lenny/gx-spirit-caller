@@ -1,10 +1,10 @@
 #include "../game/ov002_command.h"
 #include "game/card_ids.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_display_commands.h"
+#include "../game/ov002_screen.h"
 
-extern unsigned int Ov002_FindCard(unsigned int copy);
-extern void *Ov002_GetCardWordByCopy(int copy);
 #include "../game/ov002_screen_command.h"
-extern int Ov002_IsScreenCommandBusy(int screen);
 
 /* Screen 0x21 skips the hand. Its use for negation is inferred from the callers. */
 void Ov002_CommandSendScreen21(void) {

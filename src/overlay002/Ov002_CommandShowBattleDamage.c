@@ -1,9 +1,9 @@
 #include "game/ov002_command.h"
+#include "game/ov002_battle.h"
+#include "game/ov002_display_commands.h"
+#include "game/ov002_screen.h"
 
-extern void Ov002_RefreshBattleStats(int apply);
-extern void Ov002_CalculateLiveBattleDamage(int apply);
 #include "game/ov002_screen_command.h"
-extern int Ov002_IsScreenCommandBusy(int screen);
 
 void Ov002_CommandShowBattleDamage(void) {
     int firstAmount = COMMAND.a;

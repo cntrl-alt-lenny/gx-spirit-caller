@@ -1,11 +1,9 @@
 #include "../game/ov002_turn.h"
 #include "../game/ov002_effects.h"
 #include "game/card_ids.h"
-
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern void Ov002_QueueSetSlotCounter(int player, int slot, int value);
-extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern int Ov002_QueueLoseLifePointsByEffect(int side, int amount, int check, int card);
+#include "../game/ov002_events.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_slot_stats.h"
 
 int Ov002_ApplyFirePrincess(void) {
     int changed = 0;

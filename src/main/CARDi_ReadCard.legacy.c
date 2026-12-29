@@ -1,6 +1,4 @@
 #include "game/card_service.h"
-extern void CARDi_SetRomOp(unsigned int cmd, unsigned int arg);
-extern int CARDi_ReadFromCache(CardRomReader *request);
 
 void CARDi_ReadCard(CardRomReader *req) {
     CardService *const c = &gCartridgeState;

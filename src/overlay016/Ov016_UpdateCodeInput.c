@@ -13,10 +13,10 @@ int Ov016_UpdateCodeInput(CodeInput *input) {
         planes = (REG_DB_DISPCNT & PLANES_MASK) >> 8;
         REG_DB_DISPCNT = (REG_DB_DISPCNT & ~PLANES_MASK) | PLANES(planes | PLANE_BG2 | PLANE_OBJ);
         input->state = INPUT_RUN;
-        if (DWC_CreateFriendKey(&gSave_DwcUserData) == 0) {
+        if (DWC_CreateFriendKey(&gSave.dwcUserData) == 0) {
             Ov016_OpenDialog(&gOv016_Dialog, DIALOG_SECOND_LOOK | DIALOG_OK,
                 GameText_Get(TEXT_NO_OWN_CODE));
-        } else if (DWC_CheckValidConsole(&gSave_DwcUserData) == 0) {
+        } else if (DWC_CheckValidConsole(&gSave.dwcUserData) == 0) {
             Ov016_OpenDialog(&gOv016_Dialog, DIALOG_SECOND_LOOK | DIALOG_OK,
                 GameText_Get(TEXT_OTHER_CONSOLE));
         }

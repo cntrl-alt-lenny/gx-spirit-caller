@@ -1,4 +1,5 @@
 /* WM_GetLinkLevel: how good the connection is; 0 without one. */
+#include "game/wm_operations.h"
 #include "game/wireless_library.h"
 #include <nitro/os_cache.h>
 #include <nitro/wm.h>

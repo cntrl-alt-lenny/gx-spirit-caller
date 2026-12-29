@@ -1,3 +1,6 @@
+#include "game/ov002_card_search.h"
+#include "game/ov002_slot_stats.h"
+
 typedef unsigned short u16;
 
 struct S022037dc {
@@ -11,9 +14,6 @@ struct S022037dc {
     u16 f4b6_14 : 9;
     u16 f4b15 : 1;
 };
-
-extern int Ov002_FindFreeSpellZone(int self);
-extern int Ov002_FindInGrave(int player, int copy);
 
 int Ov002_CanActivateDarkNecrofear(struct S022037dc *self) {
     if (self->b12_13 != 2) return 0;

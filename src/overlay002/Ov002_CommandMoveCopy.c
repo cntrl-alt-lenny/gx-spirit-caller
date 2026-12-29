@@ -3,24 +3,15 @@
 #include "game/ov002_prompt.h"
 #include "game/ov002_turn.h"
 #include "game/card_ids.h"
+#include "game/card_text.h"
+#include "game/ov002_battle.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_counters.h"
+#include "game/ov002_piles.h"
+#include "game/ov002_queue_moves.h"
+#include "game/ov002_slot_stats.h"
 
 extern Ov002CardWord gOv002_MovingCard;
-
-extern int Card_IsMonster(int id);
-extern void Ov002_CopyCardWord(Ov002CardWord *dst, const Ov002CardWord *src);
-extern unsigned int Ov002_FindCard(unsigned int copy);
-extern int Ov002_FindInGrave(int player, int copy);
-extern s32 Ov002_FindInRemoved(u32 player, u32 copy);
-extern void Ov002_RemoveCardAt(int player, int kind, int extra);
-extern void Ov002_PlaceCardAt(int player, int area, int value, Ov002CardWord *card);
-extern void Ov002_AddToActiveCardCounters(int player, int cardId, int amount);
-extern void Ov002_SetActiveCardFlag5(int player, int cardId);
-extern void Ov002_MoveGraveCopyToEnd(int player, int copy);
-extern void Ov002_MoveRemovedCopyToEnd(int player, u16 copy);
-extern void *Ov002_GetCardWord(int player, int area, int index);
-extern int Ov002_GetBattlePositionAt(int player, int area, int index);
-extern int Ov002_IsCardVisible(int player, int area, int index);
-extern int Ov002_IsScreenCommandBusy(int screen);
 
 /* The source names the copy in place of an index. A card in the graveyard or among the removed
  * cards first moves to the end of its pile. The command ends if the copy is no longer there. */
@@ -69,14 +60,14 @@ void Ov002_CommandMoveCopy(void) {
         card->battleDestructionMark = 0;
         card->fromEarlierTurn = 0;
         if (area == HAND) {
-            card->unk15 = (((flags & 0x20) ? 1 : 0) << 1) | ((flags & 0x10) ? 1 : 0);
+            card->moveMarks = (((flags & 0x20) ? 1 : 0) << 1) | ((flags & 0x10) ? 1 : 0);
         }
         switch (targetArea) {
         case HAND:
         case EXTRA_DECK:
         case DECK:
             card->marked = 0;
-            card->unk15 = 0;
+            card->moveMarks = 0;
             card->used = 0;
             break;
         }

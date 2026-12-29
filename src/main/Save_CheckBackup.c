@@ -1,3 +1,4 @@
+#include "game/save_io.h"
 #include "game/save_words.h"
 #include "game/data_strings.h"
 
@@ -20,21 +21,11 @@ typedef struct { u32 magic, sequence, length, checksum; } Block;
 typedef struct { u32 type : 8; u32 size : 24; } Packed;
 
 #define BLOCK_MAGIC 0x59474454 /* "TDGY" */
-#define BLOCK_BYTES 0x1b0c
+#define BLOCK_BYTES sizeof(Save)
 #define BLOCK_ADDRESS(i) (0x20000 + (i) * 0x4000)
 
-extern int CARD_IsEnabled(void);
 /* The caller narrows the lock ID to 16 bits before both calls. */
-extern void Cartridge_LockBackup(int lock_id);
-extern void Cartridge_UnlockBackup(int lock_id);
 extern int CARD_IdentifyBackup(int type);
-extern int CARDi_RequestStreamCommand(unsigned int src, unsigned int dst, unsigned int length,
-    void (*callback)(void *), void *arg, int async, int type, int retry, int mode);
-extern void *Memory_AllocForGroup(int size, int alignment, int group);
-extern void Memory_FreeBlock(void *block);
-extern u32 Save_GetChecksum(const void *data, u32 length);
-extern int Save_HasError(void);
-extern void ErrorScreen_HaltOnRead(void);
 
 static int sInvalid = 0;
 static int sError = 0;

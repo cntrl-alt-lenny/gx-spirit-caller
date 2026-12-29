@@ -1,22 +1,14 @@
 #include "../game/ov002_prediction.h"
 #include "../game/ov002_battle.h"
 #include "game/ov002_decision_cards.h"
+#include "../game/ov002_counters.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_slot_stats.h"
 
 /* BATTLE.sides[player], with the offset added first: indexing does not match for atk. */
 #define BATTLE_SIDE(player) \
     (((Ov002Battle *)((char *)&BATTLE + (player) * (int)sizeof(Ov002BattleCard)))->sides[0])
-
-extern void Ov002_ComputeBattleStats(int apply, int cached);
-extern void Ov002_ComputeBattleDamage(int apply, int cached);
-extern int Ov002_CountEnabledSlotLinksById(int player, int slot, int sourceId);
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_CountCounters1439(int player, int slot);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_CountMonstersByPosition(u32 side, u32 id);
-extern int Ov002_AiPredictRemovalByEffect(int player, int source, int target);
-extern int Ov002_AiGetHighestCachedAttackExcept(int player, int exclude, int checkRestrictions);
 
 /* Works out the damage and the monsters lost if source attacks target, and whether the computer
  * should do it. */
@@ -123,9 +115,10 @@ void Ov002_AiPredictAttack(int player, int source, int target, int mandatory,
         if (Ov002_SlotHasEffect(player, PLAYER_EFFECTS, AMAZONESS_ARCHERS)) {
             forceIfMandatory = 1;
         }
-        /* The simulation also marks losses from effects such as Getsu Fuhma in unk30. */
-        out->removeAttacker |= BATTLE.sides[player].destroy | BATTLE.sides[player].unk30;
-        out->removeTarget |= BATTLE.sides[1 - player].destroy | BATTLE.sides[1 - player].unk30;
+        /* The simulation also marks losses from effects such as Getsu Fuhma in destroyByEffect. */
+        out->removeAttacker |= BATTLE.sides[player].destroy | BATTLE.sides[player].destroyByEffect;
+        out->removeTarget |= BATTLE.sides[1 - player].destroy |
+                BATTLE.sides[1 - player].destroyByEffect;
         out->acceptable = out->damageDealt > 0 || out->removeTarget > out->removeAttacker;
         if (out->removeTarget && out->removeAttacker) {
             if (CACHED_ATTACK(player, source) > CACHED_DEFENCE(player, source)) {

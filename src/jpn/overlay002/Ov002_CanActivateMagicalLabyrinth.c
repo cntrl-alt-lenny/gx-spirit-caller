@@ -1,11 +1,7 @@
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_effects.h"
-
-extern int Ov002_GetEquippedSlot(int player, int slot);
-extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
-extern int Ov002_CountFreeMonsterZonesUncapped(int self);
-extern int Ov002_IsZoneUsable(int player, int slot);
-extern int Ov002_CanSpecialSummon(int player);
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_summon_rules.h"
 
 /* The equipped monster is tributed for a summon from the deck. With no free zone, its own zone
  * must be on the acting side and usable. */

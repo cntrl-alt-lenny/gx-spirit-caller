@@ -1,7 +1,5 @@
 #include "../game/ov002_effect_steps.h"
 
-extern int Ov002_IsNormalMonsterInSlot(int player, int slot);
-
 /* Every monster the effect can destroy, except face-up Normal Monsters in attack position. */
 int Ov002_FitsSlotJustiBreak(Ov002Effect *effect, int player, int slot) {
     if (slot >= MONSTER_SLOTS) {

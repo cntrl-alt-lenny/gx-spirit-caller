@@ -1,6 +1,5 @@
+#include "game/display_load.h"
 #include "ov004_wifi.h"
-
-extern void GX_DispOff(void);
 
 /* Ends all parts and gives the hardware back to the game. */
 void Ov004_FreeSystem(void) {

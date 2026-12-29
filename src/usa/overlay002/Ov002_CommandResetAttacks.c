@@ -2,13 +2,9 @@
 #include "../game/ov002_battle.h"
 #include "../game/ov002_effects.h"
 #include "game/card_ids.h"
-
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_CountMonsters(int player);
-extern void Ov002_WriteSlotFlag(int player, int slot, int bit, int enabled);
-extern void Ov002_AppendSlotEffect(int player, int slot, int kindAndParameter, int pair, int value);
-extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
-extern int Ov002_HasAttackOption(int player, int slot, int mode);
+#include "../game/ov002_attack.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_slot_stats.h"
 
 /* Prepare the player's monsters for a new battle phase. If the opponent has two or more monsters,
  * each gets flag 25 and the opponent one effect 0x197d for it. If the opponent has any monster,

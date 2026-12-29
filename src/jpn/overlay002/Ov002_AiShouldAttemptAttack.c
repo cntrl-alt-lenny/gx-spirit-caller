@@ -1,11 +1,8 @@
 #include "../game/ov002_prediction.h"
 #include "game/ov002_decision_cards.h"
-
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_CanChangeBattlePosition(int player, int slot);
-extern int Ov002_CanAttackDirectlyWithoutBlockers(int player, int slot);
-extern int Ov002_AiChooseSlotPosition(int player, int slot);
-extern int Ov002_AiGetHighestCachedAttackExcept(int player, int exclude, int checkRestrictions);
+#include "../game/ov002_attack.h"
+#include "../game/ov002_slot_stats.h"
+#include "../game/ov002_summon.h"
 
 int Ov002_AiShouldAttemptAttack(int player, int attacker, int target, int checkCost) {
     int direct = target > LAST_MONSTER_SLOT;

@@ -1,3 +1,4 @@
+#include "game/touch_panel.h"
 #include "ov004_wifi.h"
 
 #define REPEAT_START 40
@@ -6,8 +7,6 @@
 extern u8 gOv004_StylusFrames;
 
 struct TouchSample;                 /* Touch in game/touch_panel.h */
-extern void TP_GetCalibratedPoint(struct TouchSample *result, const struct TouchSample *raw);
-extern u32 TP_GetLatestIndexInAuto(void);
 
 /* Takes the newest of the last four samples that is a touch, and works out whether the stylus was
  * put down or lifted. Holding it repeats like a key. */

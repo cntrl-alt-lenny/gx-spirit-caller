@@ -1,7 +1,5 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_CanActivateOncePerTurn(Ov002Effect *effect, Ov002Effect *unusedContext);
-extern int Ov002_CanActivateWithDiscardCost(Ov002Effect *effect, Ov002Effect *unusedContext);
+#include "../game/ov002_activation.h"
 
 int Ov002_CanActivateMainPhaseOneDiscardOnce(Ov002Effect *effect, Ov002Effect *context) {
     if (TURN.phase != MAIN_PHASE_1) {

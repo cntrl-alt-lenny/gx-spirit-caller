@@ -1,4 +1,5 @@
 #include "../game/display_tables.h"
+#include "../game/scene2d.h"
 
 #include "../game/ov002_tables.h"
 #include "../game/background_load.h"
@@ -7,8 +8,6 @@
 #include <nitro/os_format.h>
 
 extern char gOv002_ActionMenuCursorPath[], gOv002_CommandIconSmallPath[], gOv002_ActionButtonPathFormat[];
-extern void *File_Load(const char *path, int alignment, int group);
-extern void Memory_Free(void *block);
 
 void Ov002_InitActionMenu(Ov002ButtonPanel *self) {
     int i;

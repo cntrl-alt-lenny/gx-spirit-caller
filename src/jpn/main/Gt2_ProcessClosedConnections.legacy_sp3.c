@@ -1,3 +1,4 @@
+#include "../game/peer_socket.h"
 #include "../game/datagrams.h"
 
 /* Tries to remove each closed connection of the socket, from the last to the first. */

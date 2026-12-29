@@ -1,12 +1,7 @@
 #include "../game/ov002_effect_steps.h"
-
-/* These open and close a group of events. */
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern int Ov002_CanRemoveFromGrave(int player, int gravePlayer);
-extern u32 Ov002_FindCard(u32 copy);
-extern void *Ov002_GetCardWord(int player, int area, int index);
-extern void Ov002_QueueRemoveFromPlayByGraveCopy(int player, void *card, int opposing);
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_queue_moves.h"
 
 /* Removes from play the targets still in a Graveyard. The monster then gains 300 ATK for each,
  * if it is still face-up in its slot. */

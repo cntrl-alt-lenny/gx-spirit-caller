@@ -1,9 +1,7 @@
 #include "game/ov002_turn.h"
 #include "game/ov002_chain.h"
-
-extern int Ov002_CanActivateSlotAgainstEffect(int player, int side, int zone, Ov002Effect *other);
-extern int Ov002_CanActivateHandAgainstEffect(int player, int index, Ov002Effect *other);
-extern int Ov002_GetAreaViewMask(int player, int area);
+#include "game/ov002_activation.h"
+#include "game/ov002_slot_stats.h"
 
 /* What the choosing player may do with a card in reply to the previous link, one bit per action. */
 int Ov002_GetChainReplyActionMask(Ov002Effect *previousLink, int player, int area, u32 index) {

@@ -2,6 +2,8 @@
  * nonzero entries). for-loop rotated by mwcc to: test arr[0], then
  * do{i++}while(arr[i]). i<<1 scales the halfword index; r2 holds i and result. */
 
+#include "../game/dwc_session.h"
+
 int Dwc_CountWideChars(unsigned short *arr) {
     int i;
 

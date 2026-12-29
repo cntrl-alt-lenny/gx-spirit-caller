@@ -1,13 +1,8 @@
 #include "../game/ov002_effect_steps.h"
-
-extern void Ov002_TributeOwnSlot(int a, int b);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern int Ov002_SlotMatchesFusionRequirement(int requirement, int player, int slot);
-extern int Ov002_GetFusionMaterialCount(int fusionId);
-extern int Ov002_GetFusionMaterialRequirement(int key, int idx);
-extern void Ov002_StartKind10SlotSelection(int player, int selectionCard, Ov002SlotTest filter);
-extern int Ov002_IsTargetPicked(void);
+#include "../game/ov002_events.h"
+#include "../game/ov002_fusion_recipe.h"
+#include "../game/ov002_fusion_rules.h"
+#include "../game/ov002_leave_field.h"
 
 /* Choose a Fusion Monster, then tribute its materials: all but one from the field, and the card of
  * the effect itself. targets holds the chosen ID, a bit for each requirement met, and the number of

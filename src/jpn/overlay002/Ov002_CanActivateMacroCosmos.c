@@ -1,6 +1,5 @@
 #include "../game/ov002_chain.h"
-
-extern int Ov002_CanActivateSummonWithZoneAndDeckOrList(Ov002Effect *effect, Ov002Effect *context);
+#include "../game/ov002_activation_summon.h"
 
 /* Returns 2 when the Special Summon can be offered. Otherwise only category 0 can activate. */
 int Ov002_CanActivateMacroCosmos(Ov002Effect *effect, Ov002Effect *context) {

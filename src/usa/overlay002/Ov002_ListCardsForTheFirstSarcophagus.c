@@ -1,7 +1,6 @@
-/* Ov002_ListCardsForTheFirstSarcophagus: 3-arg dispatch — `arg3 ? T1(...) : T2(...)`. */
+#include "../game/ov002_list.h"
 
-extern void Ov002_ListCardsForExactIdInHandOrDeck(int player, int unused, int card);
-extern void Ov002_ListCardsForNamedHandOrDeckSummon(int player, int effectId, int filter);
+/* Ov002_ListCardsForTheFirstSarcophagus: 3-arg dispatch — `arg3 ? T1(...) : T2(...)`. */
 
 void Ov002_ListCardsForTheFirstSarcophagus(int a, int b, int c) {
     if (c != 0) {

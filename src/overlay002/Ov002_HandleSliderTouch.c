@@ -1,11 +1,7 @@
 #include "game/ov002_list_view.h"
+#include "game/scene2d.h"
 
-extern void Touch_GetPoint(int *out_a, int *out_b);
 extern void Touch_GetStartPoint(int *out_a, int *out_b);
-extern unsigned int Touch_IsPressed(void);
-extern unsigned int Touch_IsHeld(void);
-extern void Ov002_SetSliderPosition(Ov002Slider *slider, int offset);
-extern int Ov002_HitTestSlider(Ov002Slider *slider, int x, int y);
 
 static inline int position(Ov002Slider *slider) {
     if (slider->dragPart == SLIDER_THUMB) {

@@ -1,10 +1,8 @@
+#include "game/ov002_effect_cards.h"
 #include "game/ov002_chain.h"
-
-extern int Ov002_CountFaceUpMonstersOfAttribute(int player, int attr);
-extern int Ov002_CountSlotsWhere(Ov002Effect *effect, Ov002SlotTest test);
-extern int Ov002_FitsSlotDestroyOpposingMonsters(Ov002Effect *effect, int player, int slot);
-extern int Ov002_FitsSlotDestroyOpposingSpellTraps(Ov002Effect *effect, int player, int slot);
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
+#include "game/ov002_field_counts.h"
+#include "game/ov002_target_monster.h"
+#include "game/ov002_target_slot.h"
 
 int Ov002_CanActivateFuhRinKaZan(Ov002Effect *effect) {
     if (!Ov002_CountFaceUpMonstersOfAttribute(effect->player, 3) &&
@@ -37,7 +35,8 @@ int Ov002_CanActivateFuhRinKaZan(Ov002Effect *effect) {
             return 1;
         }
         if (DUEL.players[player & 1].deckCount >= 2) {
-            if (DUEL.phase == 0 || Ov002_CountActiveCardsOf(other, 0x178b, -1) == 0) {
+            if (DUEL.phase == 0 ||
+                    Ov002_CountActiveCardsOf(other, PROTECTOR_OF_THE_SANCTUARY, -1) == 0) {
                 return 1;
             }
         }

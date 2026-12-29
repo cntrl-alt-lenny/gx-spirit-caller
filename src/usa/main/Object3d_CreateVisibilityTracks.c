@@ -5,51 +5,53 @@
 typedef struct VisibilityTrackFile {
     char pad[0x18];
     int count;
-    int offset;
+    int trackOffset;
 } VisibilityTrackFile;
 
 typedef struct {
-    int kind;
-    unsigned short a, b;
-    int x, y;
-} Record;
+    int active;
+    unsigned short keyCount, frameCount;
+    int visibilityOffset, frameOffset;
+} FileTrack;
 
 VisibilityTracks *Object3d_CreateVisibilityTracks(VisibilityTrackFile *base) {
-    VisibilityTracks *out;
+    VisibilityTracks *animation;
     int count;
-    int i;
-    Record *src;
-    Record *cursor;
+    int trackIndex;
+    FileTrack *src;
+    FileTrack *cursor;
 
-    out = Memory_AllocForGroup(8, 4, 0);
-    if (out) {
-        Fill32(0, out, 8);
+    animation = Memory_AllocForGroup(sizeof(*animation), 4, 0);
+    if (animation) {
+        Fill32(0, animation, sizeof(*animation));
         count = base->count;
-        out->count = count;
-        out->tracks = Memory_AllocForGroup((count * 4), 4, 0);
-        if (!out->tracks) {
-            goto failure;
+        animation->count = count;
+        animation->tracks = Memory_AllocForGroup(count * sizeof(*animation->tracks), 4, 0);
+        if (!animation->tracks) {
+            goto allocationFailed;
         }
-        for (i = 0; i < count; i++) {
-            out->tracks[i] = Memory_AllocForGroup(0x10, 4, 0);
-            if (!out->tracks[i]) {
-                goto failure;
+        for (trackIndex = 0; trackIndex < count; trackIndex++) {
+            animation->tracks[trackIndex] = Memory_AllocForGroup(sizeof(VisibilityTrack), 4, 0);
+            if (!animation->tracks[trackIndex]) {
+                goto allocationFailed;
             }
-            Fill32(0, out->tracks[i], 0x10);
+            Fill32(0, animation->tracks[trackIndex], sizeof(VisibilityTrack));
         }
-        src = (Record *)((char *)base + base->offset);
-        for (i = 0; i < count; i++) {
-            cursor = &src[i];
-            out->tracks[i]->active = src[i].kind;
-            if (src[i].kind) {
-                out->tracks[i]->keyCount = cursor->a;
-                out->tracks[i]->frameCount = cursor->b;
-                out->tracks[i]->visible = (void *)(cursor->x + (unsigned int)base);
-                out->tracks[i]->frames = (void *)(cursor->y + (unsigned int)base);
+        src = (FileTrack *)((char *)base + base->trackOffset);
+        for (trackIndex = 0; trackIndex < count; trackIndex++) {
+            cursor = &src[trackIndex];
+            animation->tracks[trackIndex]->active = src[trackIndex].active;
+            if (src[trackIndex].active) {
+                animation->tracks[trackIndex]->keyCount = cursor->keyCount;
+                animation->tracks[trackIndex]->frameCount = cursor->frameCount;
+                animation->tracks[trackIndex]->visible =
+                        (void *)(cursor->visibilityOffset + (unsigned int)base);
+                animation->tracks[trackIndex]->frames =
+                        (void *)(cursor->frameOffset + (unsigned int)base);
             }
         }
     }
-    return out;
-failure:
+    return animation;
+allocationFailed:
     return 0;
 }

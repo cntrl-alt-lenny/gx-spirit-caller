@@ -1,14 +1,9 @@
 #include "game/ov002_duel.h"
 #include "game/ov002_effect.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_slot_stats.h"
 
-
-extern u16 Ov002_GetTargetSlot(Ov002Effect *, int);
-extern int Ov002_IsTargetStillThere(Ov002Effect *effect, int index, int *location);
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
 extern int Card_IsToken(int id);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
-extern void Ov002_QueueSetSlotCounter(int player, int slot, int value);
 extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effectKey,
         int kindAndParameter,
         unsigned short value);

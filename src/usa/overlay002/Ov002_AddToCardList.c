@@ -1,4 +1,5 @@
 #include "../game/ov002_field.h"
+#include "../game/ov002_list_actions.h"
 
 extern char gOv002_Duel_Slots[];
 extern char gOv002_Duel_Hand[];

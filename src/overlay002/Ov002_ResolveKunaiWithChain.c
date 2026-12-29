@@ -1,10 +1,7 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_TryChangePosition(Ov002Effect *effect, int player, int slot, int toggleFace,
-        int minFlipKind);
-extern void Ov002_QueueEquipLink(int player, int packedSource, int packedTarget);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
+#include "game/ov002_events.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_summon.h"
 
 /* targets[2] is the chosen effect: 1 turns an opposing attacker to defence, 2 equips an own
  * monster, any other value does both. If the card does not become an equip card it goes to the grave. */

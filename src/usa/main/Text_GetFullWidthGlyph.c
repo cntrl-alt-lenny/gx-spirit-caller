@@ -13,8 +13,7 @@
 #define CACHED_GLYPHS 32
 
 /* An open file of game/file_system.h, which cannot be included here. */
-#include "game/fs_file.h"
-extern int File_Read(FsFile *file, void *dst, int length);
+#include "../game/fs_file.h"
 
 /* Members of gTextSettings which the original addresses by their own symbols. */
 extern u16 gTextCachedGlyphCodes[];             /* glyphCode */

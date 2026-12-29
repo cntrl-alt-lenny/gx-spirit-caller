@@ -1,28 +1,18 @@
-extern int OS_GetProcMode(void);
-extern void OS_Sleep(unsigned int delay);
-extern int gOwnIpAddress;
-extern int gSOCLi_DhcpState;
-extern int gSoclSavedIpAddress;
+#include "game/sockets.h"
+#include "game/system_start.h"
+#include "game/thread_ops.h"
+#include "game/cps_addresses.h"
+#include "game/socket_config.h"
 
 unsigned int SOCL_GetHostID(void) {
-    int v = gOwnIpAddress;
-    if (v != 0) {
-        goto check_ece0;
-    }
-    if ((gSOCLi_DhcpState & 3) != 1) {
-        goto done;
-    }
-    if (OS_GetProcMode() == 0x12) {
-        goto done;
-    }
-    OS_Sleep(0xa);
-    goto done;
+    int address = gOwnIpAddress;
 
-check_ece0:
-    if (gSoclSavedIpAddress == 0) {
-        gSoclSavedIpAddress = v;
+    if (address == 0) {
+        if ((gSOCLi_DhcpState & 3) == 1 && OS_GetProcMode() != 0x12) {
+            OS_Sleep(10);
+        }
+    } else if (gSoclSavedIpAddress == 0) {
+        gSoclSavedIpAddress = address;
     }
-
-done:
     return gOwnIpAddress;
 }

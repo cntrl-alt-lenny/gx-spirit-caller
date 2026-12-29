@@ -1,3 +1,4 @@
+#include "../game/server_list.h"
 #include "../game/character_tables.h"
 
 extern long long _u32_div_f(unsigned int a, unsigned int b);

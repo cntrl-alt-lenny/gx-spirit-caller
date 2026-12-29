@@ -63,7 +63,7 @@ int Ov016_PressCodeKey(CodeInput *input, int button) {
             Ov016_OpenDialog(&gOv016_Dialog, DIALOG_OK, GameText_Get(TEXT_INVALID_CODE));
             return 0;
         }
-        if (DWC_CheckFriendKey(&gSave_DwcUserData, code) == 0) {
+        if (DWC_CheckFriendKey(&gSave.dwcUserData, code) == 0) {
             PLAY_SOUND(SOUND_UNABLE);
             Ov016_OpenDialog(&gOv016_Dialog, DIALOG_OK, GameText_Get(TEXT_INVALID_CODE));
             return 0;

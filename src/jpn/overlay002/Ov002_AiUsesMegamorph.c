@@ -1,9 +1,8 @@
 #include "../game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
-
-extern int Ov002_AiPickEquipTarget(Ov002Effect *effect, int player, int exclude, int allowFallback);
-extern int Ov002_CountSlotLinksById(int player, int slot, int sourceId);
-extern int Ov002_GetSlotAttack(int player, int slot);
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_slot_stats.h"
 
 int Ov002_AiUsesMegamorph(Ov002Effect *effect) {
     int targetSlot;

@@ -1,4 +1,5 @@
 /* Return -1 on an error and -2 if the queue is full. */
+#include <nitro/pxi.h>
 #include <nitro/os_irq.h>
 
 typedef struct {

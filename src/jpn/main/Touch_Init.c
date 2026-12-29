@@ -1,8 +1,8 @@
+#include "../game/touch_panel.h"
 #include "../game/touch.h"
 
 #include <nitro/mi.h>
 
-extern void TP_Init(void);
 #include "../game/touch_calibration.h"
 extern void OS_HaltForever(void);    /* called if calibration data is unavailable */
 

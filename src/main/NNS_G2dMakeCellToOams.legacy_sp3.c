@@ -6,7 +6,7 @@ typedef struct {
 } Vec;
 
 #include "game/sprite_cell.h"
-#include "game/obj_shapes.h"
+#include "game/sprite_dimensions.h"
 
 static inline int getX(const Sprite *p) {
     s16 x = (p->attr01 & 0x01ff0000) >> 16;

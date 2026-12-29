@@ -1,8 +1,8 @@
+#include "game/sequence_player.h"
+#include "game/sound_playback.h"
 #include "game/sound.h"
 
-extern int Sound_StartShortRamp(SoundShortRamp *ramp, int target, unsigned short frames);
 struct SndHandle;                   /* game/library_objects.h: the handle of an entry */
-extern void Snd_SetHandleTrackVolume(struct SndHandle *handle, int trackMask, int volume);
 
 /* Ramps the volume of tracks of a sequence in one of the first four entries. trackMask below
  * 0x10000 is the number of one track; from 0x10000 on, its low 16 bits are a mask of tracks. */

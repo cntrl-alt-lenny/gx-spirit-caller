@@ -1,5 +1,6 @@
-extern int gNNSi_SndCaptureState;       /* its first word: not 0 while the capture runs */
+#include "game/sound_capture.h"
+#include "game/library_objects.h"
 
 int Snd_IsCaptureActive(void) {
-    return gNNSi_SndCaptureState;
+    return gNNSi_SndCaptureState.active;
 }

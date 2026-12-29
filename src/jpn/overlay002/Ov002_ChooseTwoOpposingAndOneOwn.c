@@ -1,9 +1,5 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_CountFittingSlotsOf(Ov002Effect *effect, int player);
-extern int Ov002_IsTargetPicked(void);
-extern void Ov002_AddTarget(Ov002Effect *effect, int player, int slot);
-extern int Ov002_FitsTwoOpposingThenOwn(Ov002Effect *effect, int player, int slot);
+#include "../game/ov002_choose_targets.h"
 
 /* Pick three targets: two of the opponent's, then one of the player's own. */
 int Ov002_ChooseTwoOpposingAndOneOwn(Ov002Effect *effect) {

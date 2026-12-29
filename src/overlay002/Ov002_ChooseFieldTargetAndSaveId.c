@@ -1,7 +1,6 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_AiChooseEffectTarget(Ov002Effect *effect, Ov002Effect *previous, int policy);
-extern int Ov002_ChoosePlayerFieldTarget(Ov002Effect *self, Ov002Effect *context);
+#include "game/ov002_ai_targets.h"
+#include "game/ov002_choose_targets.h"
 
 int Ov002_ChooseFieldTargetAndSaveId(Ov002Effect *effect, Ov002Effect *previous) {
     int side, slot;

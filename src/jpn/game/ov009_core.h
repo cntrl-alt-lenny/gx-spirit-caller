@@ -8,9 +8,21 @@
 #ifndef GAME_OV009_CORE_H_
 #define GAME_OV009_CORE_H_
 
+#include "../game/card_text.h"
 #include "game/card_files.h"
 #include "scene2d.h"
 #include "script_player.h"
+
+typedef struct {
+    u8 tiles[16];
+} CursorTiles;
+
+typedef struct {
+    u16 colours[5];
+} Ov009CursorColours;
+
+extern const CursorTiles gOv009_CursorTiles;
+extern const Ov009CursorColours gOv009_CursorColours;
 
 /* The dialog on the touch screen. It slides in from above. */
 enum { DIALOG_OK, DIALOG_YES_NO, DIALOG_NO_BUTTON };            /* type */
@@ -187,13 +199,11 @@ extern void Ov009_PulseColours(Keypad *keypad, u16 *dest, const u16 *colours, in
 #define SHARED_FLAG_END 1
 
 /* The card that main shows with its text (/Duel2D/page_lr) */
-extern void CardText_Init(int background, int foreground);       /* sets it up */
-extern void CardText_SetVisible(int active);
-extern void CardText_SetCard(int id);
-extern int CardText_HasMore(void);                     /* is there more text? */
-extern void CardText_TurnPage(void);                    /* turns the page */
-extern int CardText_Update(void);                     /* updates */
-extern int CardText_Draw(void);                     /* draws */
+/* CardText_Init  sets it up */
+/* CardText_HasMore  is there more text? */
+/* CardText_TurnPage  turns the page */
+/* CardText_Update  updates */
+/* CardText_Draw  draws */
 
 /* A cell of the animation that runs. */
 #define CELL(object, n) ((object)->animation->cell + (n) * CELL_SIZE)

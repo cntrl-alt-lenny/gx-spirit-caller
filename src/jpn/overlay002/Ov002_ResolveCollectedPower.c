@@ -1,12 +1,7 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_IsEquipCardAt(int player, int slot, int id);
-extern int Ov002_GetSlotLinkKind(int player, int slot, int sourcePlayer, int sourceSlot);
-extern int Ov002_CanRetargetEquip(int player, int slot, int targetPlayer, int targetSlot);
-extern void Ov002_ChangeEquipTarget(u16 equip, u16 target);
-extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
+#include "../game/ov002_effects.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_leave_field.h"
 
 /* Moves the equip cards that may go to the target there, one at each call. One with flag bit 1 or 2
  * set is not moved; if it is the card of the previous link, that link gets this target instead.

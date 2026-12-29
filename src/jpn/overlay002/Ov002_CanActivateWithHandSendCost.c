@@ -1,7 +1,6 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_GetHandSendCostCount(Ov002Effect *p);
-extern int Ov002_HasSendableHandCost(int player, int remaining, int excluded, int check, int kind);
+#include "../game/ov002_activation.h"
+#include "../game/ov002_costs.h"
 
 int Ov002_CanActivateWithHandSendCost(Ov002Effect *effect) {
     if (effect->event != EVENT_USE_SPELL_TRAP_TABLE) {

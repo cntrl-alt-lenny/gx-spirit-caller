@@ -1,7 +1,7 @@
 #include "game/ov002_ai.h"
+#include "game/ov002_ai_targets.h"
+#include "game/ov002_list_actions.h"
 
-extern int Ov002_AiChooseOneListCard(int player, int effectId, int filter);
-extern Ov002CardWord *Ov002_GetChosenListCard(void);
 extern unsigned int Card_GetLevel(int id);
 
 int Ov002_AiChooseListCardAtLeastLevelFive(Ov002Effect *effect) {

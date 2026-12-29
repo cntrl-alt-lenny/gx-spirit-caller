@@ -1,9 +1,8 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/card_text.h"
+#include "../game/ov002_summon_rules.h"
 
-extern int Card_IsMonster(int id);
 extern int Card_HasSameName(int first, int second);
-extern int Ov002_CanSpecialSummonCard(int player, int cardId);
-extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
 
 void Ov002_ListCardsForSameNameDeckSummon(int player, int unusedEffectId, int filter) {
     unsigned int i = 0;

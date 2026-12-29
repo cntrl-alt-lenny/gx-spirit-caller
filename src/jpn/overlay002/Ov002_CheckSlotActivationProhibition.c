@@ -1,8 +1,6 @@
 #include "../game/ov002_effect.h"
-#include "game/ov002_card_word.h"
-
-extern void *Ov002_GetCardWord(int player, int area, int index);
-extern int Ov002_IsActivationProhibited(Ov002Effect *effect);
+#include "../game/ov002_card_word.h"
+#include "../game/ov002_field.h"
 
 int Ov002_CheckSlotActivationProhibition(int player, int slot, int index) {
     Ov002CardWord *card;

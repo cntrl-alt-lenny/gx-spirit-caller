@@ -1,13 +1,7 @@
 /* Checks a TCP segment and hands it on by its flags, with the length of its data. SYN together with
  * PSH or URG is ignored. */
+#include "game/network_packets.h"
 #include "game/cps.h"
-
-extern int check_tcpudpsum(void *packet, unsigned int a1, unsigned char *header, unsigned int initial);
-extern void dt_syn(CpsIpHeader *header, CpsTcpHeader *packet, int size);
-extern void dt_synack(CpsIpHeader *header, CpsTcpHeader *packet, int size);
-extern void dt_ack(CpsIpHeader *header, CpsTcpHeader *packet, unsigned int size);
-extern void dt_fin(CpsIpHeader *header, CpsTcpHeader *packet, int size);
-extern void dt_rst(CpsIpHeader *header, CpsTcpHeader *packet);
 
 void dispatch_tcp(CpsIpHeader *header, CpsTcpHeader *packet, int size) {
     int flags;

@@ -3,7 +3,7 @@
 
 #include "ov002_markers.h"
 #include "ov002_status.h"
-#include "game/ov002_banner.h"
+#include "ov002_banner.h"
 
 /* The status panel and the card text take turns using the main display. */
 typedef struct {
@@ -95,5 +95,45 @@ extern Ov002Banner gOv002_DuelBanner;
 extern Ov002ActionMenu gOv002_ActionMenu;
 extern Ov002DuelStatus gOv002_DuelStatus;
 extern Ov002CardText gOv002_CardTextView;
+
+int Ov002_AcquireActionButtonTiles(Ov002ButtonPanel *menu, int action);
+void Ov002_BuildActionMenu(Ov002ActionMenu *menu, int mask);
+void Ov002_CancelFieldSelection(Ov002ActionMenu *obj);
+void Ov002_ConfirmFieldSelection(Ov002ActionMenu *menu);
+void Ov002_DrawActionLabel(Ov002ButtonPanel *self);
+void Ov002_DrawActionMenu(Ov002ButtonPanel *menu);
+void Ov002_DrawAttackArrows(Ov002BoardView *board);
+void Ov002_DrawBoard(void *board);
+void Ov002_DrawCardText(Ov002CardText *view);
+void Ov002_DrawDuelTimers(void *unusedBoard);
+void Ov002_EnableDuelStatus(Ov002DuelStatus *status, int enabled);
+void Ov002_HideDuelStatus(void);
+int Ov002_HitTestActionMenu(Ov002ActionMenu *menu, int x, int y);
+int Ov002_HitTestBoardButtons(Ov002ActionMenu *menu, int x, int y);
+void Ov002_InitActionMenu(Ov002ButtonPanel *self);
+void Ov002_InitCardTextView(Ov002CardText *view);
+void Ov002_InitDuelStatus(Ov002DuelStatus *status);
+int Ov002_IsBoardBusy(Ov002BoardView *board);
+int Ov002_IsDuelStatusBusy(Ov002DuelStatus *status);
+void Ov002_LoadActionButtonTiles(struct Ov002ButtonPanel *unused, int slot, int action);
+void Ov002_LoadDuelField(void *board);
+void Ov002_LoadFieldSpellBackground(struct Ov002BoardView *unusedBoard, int fieldIdOrIndex);
+void Ov002_LoadOpponentWaitIcon(struct Ov002BoardView *unusedBoard);
+void Ov002_LoadSelectionCursor(struct Ov002BoardView *unused0);
+int Ov002_OpenActionMenu(Ov002ActionMenu *self, int selectFirst);
+void Ov002_PressActionButton(Ov002ActionMenu *menu, int button);
+void Ov002_SetActionMenuActive(Ov002ActionMenu *menu, u16 active);
+void Ov002_SetActionMenuEntry(Ov002ActionMenu *menu, int button, int action);
+void Ov002_SetCardTextView(int showText);
+void Ov002_SetCardTextVisible(Ov002CardText *view, int visible);
+void Ov002_SetDuelStatusVisible(Ov002DuelStatus *status, int visible);
+void Ov002_SetStatusPhase(Ov002DuelStatus *status, int player, int phase);
+void Ov002_ShowCardTextForId(Ov002CardText *view, int cardId);
+void Ov002_StartActionButtonDelay(Ov002ActionMenu *obj, int button);
+void Ov002_StartAttackArrow(Ov002BoardView *board, int target, int targetSlot);
+void Ov002_ToggleCardText(Ov002ActionMenu *menu);
+void Ov002_UpdateActionMenu(Ov002ActionMenu *menu);
+void Ov002_UpdateBoard(Ov002BoardView *board);
+void Ov002_UpdateCardText(Ov002CardText *view);
 
 #endif /* GAME_OV002_VIEW_H_ */

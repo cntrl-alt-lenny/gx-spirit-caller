@@ -1,20 +1,14 @@
+#include "../game/mail_tables.h"
+#include "../game/player_rewards.h"
+#include "../game/system_calls.h"
 #include "../game/save_io.h"
 
 enum { MAIL_ALREADY_READ = 0x79, TITLE_ALL_MAIL = 10 };
 
-/* The end of gSave, which the original addresses by a label of its own. */
-extern struct {
-    char pad00[0xb6];
-    u16 nextMail;
-} data_0210685c;
-
-extern int PlayerTitle_IsUnlocked(int title);
-extern u16 SysWork_GetDay(void);
-
 /* Each mail ID can arrive once. A full mailbox replaces the oldest message. */
 void Mail_Add(int id, int value) {
     Save *save = &gSave;
-    SavedMail *mail = &gSave.mail[data_0210685c.nextMail];
+    SavedMail *mail = &gSave.mail[SAVE_SPLIT_U16(0x19f0, nextMail)];
     int i, empty;
 
     if (!(gSave.openMail[id >> 5] & (1 << (id & 31)))) {

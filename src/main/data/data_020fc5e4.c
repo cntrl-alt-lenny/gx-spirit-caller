@@ -4,7 +4,7 @@ extern u32 gRecipeListCardsSpriteWait[];
 extern int gRecipeListCardsSpriteReturn0;
 extern u32 gRecipeListCardsSpriteFilePath[];
 extern u32 gRecipeListCardsSpriteOrder[];
-extern unsigned char gRecipeListCardsSpritePosition[];
+#include "game/script_fragments.h"
 extern u32 gRecipeListCardsSpritePaletteOffset[];
 
 u32 data_020fc5e4[28] = {

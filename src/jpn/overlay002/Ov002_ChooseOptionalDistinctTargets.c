@@ -1,10 +1,5 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_AskYesNo(int text);
-extern int Ov002_CountSlotsWhere(Ov002Effect *effect, Ov002SlotTest test);
-extern int Ov002_CountFittingSlotsOf(Ov002Effect *effect, int player);
-extern int Ov002_IsTargetPicked(void);
-extern int Ov002_FitsUnchosenSlot(Ov002Effect *effect, int player, int slot);
+#include "../game/ov002_choose_targets.h"
 
 /* Choose up to two or three different targets. Before each further one, ask whether to go on; the
  * computer goes on while the opponent has more fitting slots than were chosen (choiceCount). */

@@ -4,6 +4,8 @@
  *     bx  lr
  */
 
+#include "../game/peer_socket.h"
+
 int Gt2_GetSocketHandle(void *p) {
     return *(int *)p;
 }

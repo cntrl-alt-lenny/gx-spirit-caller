@@ -1,7 +1,5 @@
 #include "../game/ov002_duel.h"
 
-extern void Ov002_CopyCardWord(Ov002CardWord *dst, const Ov002CardWord *src);
-extern int Ov002_CardWordsEqual(Ov002CardWord *a, Ov002CardWord *b);
 int Ov002_RemoveDeckCardByWord(int player, Ov002CardWord *value) {
     unsigned int index = 0;
     player &= 1;

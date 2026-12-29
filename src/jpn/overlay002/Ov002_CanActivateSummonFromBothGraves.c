@@ -1,8 +1,8 @@
 #include "../game/ov002_effect.h"
-
-extern int Ov002_CanSpecialSummon(int player);
-extern int Ov002_CountFreeMonsterZonesFor(const void *unusedEffect, int player);
-extern int Ov002_CountListableCards(int player, int card, int filter);
+#include "../game/ov002_activation_summon.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_list_actions.h"
+#include "../game/ov002_summon_rules.h"
 
 int Ov002_CanActivateSummonFromBothGraves(Ov002Effect *self, Ov002Effect *unused1) {
     int i;

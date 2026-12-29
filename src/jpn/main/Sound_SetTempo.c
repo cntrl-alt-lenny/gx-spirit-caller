@@ -1,6 +1,6 @@
+#include "../game/sequence_player.h"
+#include "../game/sound_playback.h"
 #include "../game/sound_state.h"
-
-extern void Snd_SetTempoRatio(SndHandle *handle, int ratio);
 
 /* Only for a sequence. One that has not started yet gets the tempo when it does. */
 int Sound_SetTempo(int id, int v) {

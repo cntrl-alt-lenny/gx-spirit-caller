@@ -1,7 +1,6 @@
+#include "game/duelist.h"
+#include "game/spirit_tables.h"
 #include "game/system_calls.h"
-
-extern int Duelist_GetDuelCount(int duelist);
-extern int Spirit_GetEffect(int id);
 
 /* The place is told when a roll of 0 to 100 is below the result. 0 for a duelist whose base is 0;
  * for the others each duel against them adds one, up to 100 in all. */

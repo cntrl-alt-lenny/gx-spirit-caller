@@ -1,12 +1,12 @@
+#include "game/ov002_extra_cards.h"
 #include "game/card_ids.h"
 #include "game/ov002_areas.h"
 #include "../game/ov002_duel.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_slot_stats.h"
 
 extern unsigned int Card_GetLevel(int id);
-extern int Ov002_GetCopyEffectValue(int copy, int effectId);
-extern int Ov002_CardHasAttribute(int a, int b);
-extern int Ov002_IsFieldSpell(int cardId);
-extern int Ov002_CountSlotEffects(int player, int slot, int effectId);
 int Ov002_GetHandCardLevel(int side, int copy) {
     int i;
     int temp;
@@ -22,7 +22,8 @@ int Ov002_GetHandCardLevel(int side, int copy) {
         i = 0;
         do {
             slot = &gOv002_Duel.players[i & 1];
-            if (slot->slots[FIELD_SLOT].card.id == 0x150b && (slot->slots[FIELD_SLOT].active &
+            if (slot->slots[FIELD_SLOT].card.id == A_LEGENDARY_OCEAN &&
+                    (slot->slots[FIELD_SLOT].active &
                     ~((slot->slots[FIELD_SLOT].flags >> 6) & 1) &
                     ~(((slot->slots[FIELD_SLOT].flags >> 1) | (slot->slots[FIELD_SLOT].flags >>
                     2)) & 1)) != 0) {

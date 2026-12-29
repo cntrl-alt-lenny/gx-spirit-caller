@@ -5,31 +5,18 @@ struct Ov002ButtonPanel;
 #include "../game/ov002_card_info.h"
 #include "../game/ov002_dialog.h"
 #include "../game/ov002_turn.h"
+#include "../game/ov002_field_selection.h"
 
 typedef struct { int x, y; } Point;
 
 #define ARROW_KEYS (KEY_RIGHT | KEY_LEFT | KEY_UP | KEY_DOWN)
 
 extern struct { char pad[0xec]; u16 relations[2][11]; } data_ov002_022d1830;
-extern Ov002CardInfo gOv002_CardInfo;
 /* The area next to each one, for the local player's half. gOv002_AreaInFront goes upwards. */
 extern const signed char gOv002_AreaInFront[], gOv002_CursorDownAreas[],
         gOv002_BoardCursorMovesRight[], gOv002_CursorLeftAreas[];
 extern Ov002Dialog gOv002_Dialog;
-extern struct { u32 language : 3, duelLayout : 2, : 27; } gSave_OptionBits;    /* of gSave */
 extern void Ov002_GetBoardPosition(Point *out, Ov002BoardEntries *board, int player, int area, int index);
-extern int Ov002_GetBackRowSlotAtX(int unused, int player, int x);
-extern int Ov002_GetHandIndexAtX(Ov002HandView *hand, int x);
-extern int Ov002_ScrollHandToCard(Ov002HandView *hand, int index);
-extern void Ov002_RefreshSelectableCards(Ov002BoardMarkers *board, int reset);
-extern int Ov002_CanPickCursorCard(Ov002BoardMarkers *self);
-extern int Ov002_OpenActionMenu(Ov002ActionMenu *self, int selectFirst);
-extern void Ov002_ConfirmFieldSelection(Ov002ActionMenu *menu);
-extern void Ov002_ToggleCardText(Ov002ActionMenu *menu);
-extern void Ov002_CancelFieldSelection(Ov002ActionMenu *obj);
-extern int Ov002_IsKind1SelectionActive(unsigned short *active);
-extern int Ov002_IsDialogBlocking(Ov002Dialog *dialog);
-extern void Ov002_LoadDuelField(void *board);
 
 static inline void CopyBits(Ov002Cursor *dst, const Ov002Cursor *src) {
     dst->raw = src->raw;
@@ -217,10 +204,10 @@ void Ov002_HandleBoardKeys(Ov002BoardMarkers *board) {
         return;
     }
     if (gKeys.pressed & (KEY_LEFT | KEY_RIGHT)) {
-        gSave_OptionBits.duelLayout ^= 1;
+        gSave.duelLayout ^= 1;
     }
     if (gKeys.pressed & (KEY_UP | KEY_DOWN)) {
-        gSave_OptionBits.duelLayout ^= 2;
+        gSave.duelLayout ^= 2;
     }
     Ov002_LoadDuelField(board);
     gOv002_CardInfo.name = 0;

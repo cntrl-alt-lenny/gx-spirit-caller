@@ -1,3 +1,4 @@
+#include "../game/clock_read.h"
 #include <nitro/pxi.h>
 
 int RtcSendPxiCommand(int command) {

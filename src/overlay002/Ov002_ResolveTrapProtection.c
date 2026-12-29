@@ -1,12 +1,10 @@
+#include "game/ov002_decision_cards.h"
 #include "game/ov002_effect_steps.h"
+#include "game/ov002_display_commands.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_queue.h"
 
 extern u32 Card_GetType(int id);
-extern void Ov002_QueueFlipCardDisplay(int player, int slot, int faceUp);
-extern int Ov002_DestroySlot(Ov002Effect *effect, int player, int slot);
-extern void Ov002_QueueSendCardId(int player, int cardId);
-extern void Ov002_QueueWait(int threshold);
-
-enum { HEAVY_STORM = 0x131b };
 
 /* Reveal and reset the affected face-down Traps. For the listed single-target effects,
  * destroy this card only if a different Trap is targeted.
@@ -39,8 +37,8 @@ int Ov002_ResolveTrapProtection(Ov002Effect *effect, Ov002Effect *previous) {
     case GUST:
     case DRIVING_SNOW:
     case NOBLEMAN_OF_EXTERMINATION:
-    case 0x149b:
-    case 0x16b8:
+    case BAIT_DOLL:
+    case CRIMSON_NINJA:
         Ov002_IsTargetStillThere(previous, 0, &target);
         player = target & 0xff;
         slot = ((int)(u16)target >> 8) & 0xff;
@@ -75,7 +73,7 @@ int Ov002_ResolveTrapProtection(Ov002Effect *effect, Ov002Effect *previous) {
             base = (u32)&DUEL.players[targetPlayer & 1];
             targetId = (u16)((Ov002Slot *)((char *)base + slotOffset + 0x30))->card.id;
             if (targetId && Card_GetType(targetId) == CARD_TYPE_TRAP &&
-                    *(u16 *)(base + slotOffset + 0x38) == 0) {      /* faceUp */
+                    ((Ov002Slot *)(base + slotOffset + 0x30))->faceUp == 0) {
                 Ov002_QueueFlipCardDisplay(targetPlayer, targetSlot, 1);
                 Ov002_QueueSendCardId(effect->player, targetId);
                 Ov002_QueueWait(30);
@@ -87,7 +85,7 @@ int Ov002_ResolveTrapProtection(Ov002Effect *effect, Ov002Effect *previous) {
     case HARPIES_FEATHER_DUSTER:
     case HEAVY_STORM:
     case 0x131c:
-    case 0x1321: {
+    case FINAL_DESTINY: {
         Ov002Player *players = DUEL.players;
         for (i = FIRST_BACK_ROW; i <= FIELD_SLOT; i++) {
             id = (u16)players[effect->player & 1].slots[i].card.id;

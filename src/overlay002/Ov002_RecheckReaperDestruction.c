@@ -1,12 +1,9 @@
 #include "game/ov002_turn.h"
 #include "game/ov002_effects.h"
 #include "game/card_ids.h"
-
-extern int Ov002_IsReaperTargetingNode(Ov002Node *node, void *unusedContext);
-extern Ov002Node *Ov002_FindSlotNodeWhere(
-        int player, int slot, int (*test)(Ov002Node *, void *), void *context);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
+#include "game/ov002_leave_field.h"
+#include "game/ov002_recheck.h"
+#include "game/ov002_slot_stats.h"
 
 int Ov002_RecheckReaperDestruction(void) {
     int player, slot, pass;

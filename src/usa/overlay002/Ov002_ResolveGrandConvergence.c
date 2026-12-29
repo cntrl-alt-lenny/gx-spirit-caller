@@ -1,11 +1,8 @@
 #include "../game/ov002_chain.h"
-
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern int Ov002_DealEffectDamage(Ov002Effect *effect, int side, int amount);
-extern u32 Ov002_GetSlotMaskWhere(void *effect, Ov002SlotTest test);
-extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
-extern int Ov002_FitsSlotDestroyAllMonsters(Ov002Effect *effect, int player, int slot);
+#include "../game/ov002_costs.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_target_monster.h"
 
 int Ov002_ResolveGrandConvergence(Ov002Effect *effect) {
     Ov002_BeginEventGroup();

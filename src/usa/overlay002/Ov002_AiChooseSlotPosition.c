@@ -1,16 +1,12 @@
 #include "../game/ov002_ai.h"
-#include "game/ov002_core.h"
+#include "../game/ov002_core.h"
 #include "game/ov002_decision_cards.h"
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_prediction.h"
+#include "../game/ov002_slot_stats.h"
 
-extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Card_GetFlipKind(int id);
-extern int Ov002_CountMonsters(int player);
-extern int Ov002_CountFaceUpCardsOf(int player, int id);
-extern int Ov002_CountFaceUpMonstersOfType(int player, int attr);
-extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats);
-extern int Ov002_AiWeighBattlePosition(int player, int attack, int defense);
-extern int Ov002_AiFindPreferredTribute(int player, int forSummon);
-extern int Ov002_GetSlotBaseAttack(int player, int slot);
 
 int Ov002_AiChooseSlotPosition(int player, int slot) {
     int stats[AI_STAT_WORDS];

@@ -1,3 +1,4 @@
+#include "game/dwc_search.h"
 #include "game/network_text.h"
 
 #include "game/dwc_match.h"

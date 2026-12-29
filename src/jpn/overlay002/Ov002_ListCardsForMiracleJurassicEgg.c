@@ -1,10 +1,12 @@
 #include "game/ov002_areas.h"
 #include "../game/ov002_field.h"
+#include "../game/ov002_list_actions.h"
+#include "../game/ov002_summon_rules.h"
+
+/* Ov002_CanSpecialSummonCard  may this card be Special Summoned? */
 
 extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetLevel(int id);
-extern int Ov002_CanSpecialSummonCard(int player, int cardId); /* may this card be Special Summoned? */
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 
 /* Lists the Deck's Dinosaurs (type 9) up to maxLevel that may be summoned. */
 void Ov002_ListCardsForMiracleJurassicEgg(int player, int unusedEffectId, int maxLevel) {

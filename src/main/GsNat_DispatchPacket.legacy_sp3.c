@@ -1,16 +1,10 @@
+#include "game/nat_session.h"
 #include "game/datagrams.h"
 
 #include "game/gs_registration.h"
 
 typedef struct { unsigned char bytes[20]; } SmallPacket;
 
-extern int GsNat_HasPacketMarker(const unsigned char *arg);
-extern void GsNat_HandlePacketTypes1And2(GsNatNegotiation *negotiation,
-        RegistrationHeader *packet, SocketAddress *from);
-extern void GsNat_HandlePeerPacket(GsNatNegotiation *negotiation, GsNatPacket *packet,
-    SocketAddress *from);
-extern void GsNat_HandleNegotiationResult(GsNatNegotiation *negotiation, GsNatPacket *packet,
-    SocketAddress *from);
 void GsNat_DispatchPacket(unsigned char *p, int len, int arg) {
     union {
         SmallPacket bytes;

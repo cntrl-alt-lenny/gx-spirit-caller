@@ -1,13 +1,11 @@
 #include "../game/ov002_battle.h"
 #include "../game/ov002_summon.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_slot_stats.h"
+#include "../game/ov002_summon_materials.h"
+#include "../game/ov002_summon_rules.h"
 
 extern const int gOv002_ValkyrionTributeFilterIds[];
-
-extern int Ov002_FindSlotByCopy(int copy);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_IsZoneUsable(int player, int slot);
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
 
 /* A hand tribute is possible only if another choice leaves a usable monster zone. */
 int Ov002_FilterValkyrionTheMagnaWarriorTribute(int player, int area, int index) {

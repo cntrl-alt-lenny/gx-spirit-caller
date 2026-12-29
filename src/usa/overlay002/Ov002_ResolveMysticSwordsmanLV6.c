@@ -1,9 +1,7 @@
 #include "../game/ov002_chain.h"
 #include "../game/ov002_battle.h"
-
-extern int Ov002_AskYesNo(int text);
-extern int Ov002_DestroySlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_DestroySlotToDeckOrExtra(Ov002Effect *effect, int player, int slot);
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_prompt.h"
 
 int Ov002_ResolveMysticSwordsmanLV6(Ov002Effect *effect) {
     switch (EFFECTS.resolveResult) {

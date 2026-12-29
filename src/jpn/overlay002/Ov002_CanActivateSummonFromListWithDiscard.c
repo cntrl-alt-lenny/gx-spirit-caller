@@ -1,7 +1,6 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_CanActivateSpecialSummonFromList(Ov002Effect *effect, Ov002Effect *unusedContext);
-extern int Ov002_CanActivateWithDiscardCost(Ov002Effect *effect, Ov002Effect *unusedContext);
+#include "../game/ov002_activation.h"
+#include "../game/ov002_activation_summon.h"
 
 int Ov002_CanActivateSummonFromListWithDiscard(Ov002Effect *effect, Ov002Effect *context) {
     if (Ov002_CanActivateSpecialSummonFromList(effect, context) == 0) {

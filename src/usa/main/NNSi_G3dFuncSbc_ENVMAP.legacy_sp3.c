@@ -1,12 +1,13 @@
+#include "../game/model_commands.h"
+#include "../game/model_resources.h"
 #include "../game/geometry_commands.h"
 #include "../game/model_matrices.h"
 
+#include <nitro/fx_mtx.h>
 #include <nnsys/g3d_ge.h>
 #include "../game/library_objects.h"
 
 extern G3dGlobal gG3dGlobal;
-extern int gNNS_G3dGlb_CameraMtx[];
-extern void NNS_G3dGetCurrentMtx(void *position, void *vector);
 
 /* Environment mapping: texture coordinates from the normals, as if the model mirrored the
  * texture. */
@@ -107,11 +108,11 @@ void NNSi_G3dFuncSbc_ENVMAP(G3dRenderState *state) {
             textureMode2 = 3;
             NNS_G3dGeBufferOP_N(0x10, &textureMode2, 1);
             if (gG3dGlobal.flags & 1) {
-                NNS_G3dGeBufferOP_N(0x1a, gNNS_G3dGlb_CameraMtx, 9);
+                NNS_G3dGeBufferOP_N(0x1a, gNNS_G3dGlb_CameraMtx.m, 9);
                 NNS_G3dGeBufferOP_N(0x1a, (int *)&gG3dGlobal_ModelRotation, 9);
                 NNS_G3dGeBufferOP_N(0x1a, matrix, 9);
             } else if (gG3dGlobal.flags & 2) {
-                NNS_G3dGeBufferOP_N(0x1a, gNNS_G3dGlb_CameraMtx, 9);
+                NNS_G3dGeBufferOP_N(0x1a, gNNS_G3dGlb_CameraMtx.m, 9);
                 NNS_G3dGeBufferOP_N(0x1a, matrix, 9);
             } else {
                 NNS_G3dGeBufferOP_N(0x1a, matrix, 9);

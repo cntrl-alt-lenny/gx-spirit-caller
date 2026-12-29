@@ -1,8 +1,7 @@
+#include "../game/dwc_backup.h"
+
 extern void func_02000b60(void *unused);
 struct DwcSettingsWork;
-extern int DWC_BM_Init(struct DwcSettingsWork *work);
-extern int  DWC_Auth_CheckWiFiIDNeedCreate(void);
-extern int DWCi_AUTH_MakeWiFiID(void *self);
 
 int Dwc_InitLibrary(void *self) {
     int flag = 0;

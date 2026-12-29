@@ -1,3 +1,4 @@
+#include "../game/sound_commands.h"
 #include <nitro/snd.h>
 
 #include "game/sound_handle.h"
@@ -7,8 +8,6 @@ typedef struct Obj {
     int commandFinished;
     int tag;
 } Obj;
-
-extern int SND_GetChannelStatus(void);
 
 void Snd_WaitForChannelStop(Obj *handle) {
     if (handle->wave.active == 0) {

@@ -1,7 +1,7 @@
-extern int gOwnIpAddress;
+#include "../game/thread_ops.h"
+#include "../game/cps_addresses.h"
 extern void send_arprequest(unsigned int ip);
 extern void *inq_arpcache(int address);
-extern void OS_Sleep(unsigned int delay);
 
 void *arprequest(int value) {
     unsigned int outer;

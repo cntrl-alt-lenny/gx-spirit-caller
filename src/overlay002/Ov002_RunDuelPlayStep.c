@@ -1,15 +1,9 @@
 #include "game/ov002_turn.h"
-
-extern int Ov002_IsAtEndOfStoredCommandsStub(void);
-extern int Ov002_IsPromptBusy(void);
-extern int Ov002_RunFieldSelectionScreen(void);
-extern int Ov002_RunPlayerRequest(void);
-extern int Ov002_RunSummon(void);
-extern int Ov002_RunSelectedAction(void);
-extern int Ov002_RunChainsAndEvents(void);
-extern int Ov002_DecideDuelWinner(void);
-extern int Ov002_RunRemoteTurn(void);
-extern int Ov002_RunTurnStep(void);
+#include "game/ov002_chain.h"
+#include "game/ov002_command.h"
+#include "game/ov002_field_selection.h"
+#include "game/ov002_prompt.h"
+#include "game/ov002_summon.h"
 
 /* Service one busy handler at a time. Only an idle duel can advance the turn. */
 int Ov002_RunDuelPlayStep(void) {
@@ -21,20 +15,10 @@ int Ov002_RunDuelPlayStep(void) {
         return Ov002_IsAtEndOfStoredCommandsStub();
     }
 
-    if (TURN.linked != 0) {
-        if (LINK_BUFFER.resultReady) {
-            goto finished;
-        }
+    if ((TURN.linked != 0 && LINK_BUFFER.resultReady) || TURN.over != 0) {
+        return 1;
     }
-    if (TURN.over != 0) {
-        goto finished;
-    }
-    goto play;
 
-finished:
-    return 1;
-
-play:
     busy = Ov002_IsPromptBusy();
     if (busy == 0) {
         busy = Ov002_RunFieldSelectionScreen();

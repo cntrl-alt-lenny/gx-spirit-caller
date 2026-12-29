@@ -3,7 +3,7 @@
 
 int Ov002_FitsSlotBattleDamageEventMonster(Ov002Effect *effect, unsigned int player,
         unsigned int targetSlot) {
-    DamageEvent *damage = (DamageEvent *)&effect->value;
+    DamageEvent *damage = &effect->damage;
     Ov002CardWord *slot;
 
     if ((int)targetSlot >= MONSTER_SLOTS) {

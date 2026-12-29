@@ -3,12 +3,6 @@
 
 extern const Ov002AiRule gOv002_AiOpeningPlayRules[67];
 
-extern int Ov002_AiTryActivateCard(int player, const Ov002AiRule *rule);
-extern int Ov002_AiShouldSetBackRow(int player, int checkHand);
-extern int Ov002_AiTrySetSpellOrTrap(int player);
-extern int Ov002_AiTryEffectsAndFlips(int player);
-extern int Ov002_AiTrySpecialSummon(int player, int allowTributes);
-
 int Ov002_AiRunOpeningPlays(void) {
     int player = TURN.turnPlayer;
     unsigned int i;

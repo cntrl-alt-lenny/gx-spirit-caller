@@ -1,8 +1,6 @@
+#include "../game/buddy_profiles.h"
 #include <runtime/string.h>
 #include "../game/buddy_service.h"
-
-/* Frees the text of a GpPeerMessage. */
-extern void Gpi_FreePeerMessage(void *item);
 
 /* Adds a peer that is not connected yet to the list. Returns null without memory. */
 GpPeer *Gpi_CreatePeer(GpConnection **connection, int profileId, int isOutgoing) {

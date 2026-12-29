@@ -1,9 +1,8 @@
 #include "game/script_assets.h"
 #include "game/script_commands.h"
+#include "game/script_fragments.h"
 
-extern unsigned char gEffectE1109Path58[];
 extern u32 gEffectE1109Mesh12Then8[];
-extern unsigned char gEffectE1109SplitFlags[];
 
 u32 gEffectE1109Mesh8Commands[] = {
     SC_CALL(gEffectE1109SplitFlags),

@@ -1,10 +1,10 @@
 #include "game/ov002_chain.h"
+#include "game/ov002_slot_stats.h"
 
 enum { ICON_CONTINUOUS = 4 };
 
 extern u32 Card_GetType(int id);
 extern u32 Card_GetIcon(int id);
-extern int Ov002_IsTrapMonster(int player, int slot);
 
 /* A face-up Continuous Trap, also one that is a monster now, unless flag 9 of its slot is set. */
 int Ov002_FitsSlotMaliceDispersion(Ov002Effect *unusedEffect, int player, int slot) {

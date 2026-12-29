@@ -14,8 +14,9 @@ int Ov002_ResolveRocketWarrior(Ov002Effect *effect) {
     char *row = (char *)&DUEL + offset;
     Ov002CardWord *card = (Ov002CardWord *)(row + 0x30 + slot * sizeof(Ov002Slot));
 
-    if (*(int *)(gOv002_BattleSides_CardCopy + (1 - player) * (int)sizeof(Ov002BattleCard)) ==
+    if (BATTLE.sides[1 - player].packed ==
             card->index * 2 + card->player) {
+        /* The faceUp load needs the precomputed player offset to match. */
         if (*(u16 *)(gOv002_Duel_SlotActive + offset + slot * sizeof(Ov002Slot)) != 0) {
             Ov002_QueueAddSlotEffect(other, slot, effect->id, 2, 0);
         }

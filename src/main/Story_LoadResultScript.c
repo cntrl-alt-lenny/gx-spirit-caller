@@ -1,8 +1,8 @@
+#include "game/story_chapters.h"
+#include "game/story_events.h"
+#include "game/system_calls.h"
 #include "game/system_work.h"
 
-extern int Story_GetChapter(void);
-extern int Story_GetPart(void);
-extern unsigned int SysWork_GetDuelResult(void);
 extern void *Ov000_LoadScript(int chapter, int part, int duelist, int kind);
 
 void Story_LoadResultScript(StoryRequest *event) {

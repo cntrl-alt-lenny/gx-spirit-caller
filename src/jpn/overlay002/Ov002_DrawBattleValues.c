@@ -1,9 +1,9 @@
+#include "../game/ov002_duel_info.h"
 #include "../game/ov002_oam.h"
 #include "../game/ov002_status.h"
 #include <nnsys/g2d.h>
 
 extern struct { int player, other, direct; } gOv002_Battle;
-extern int gOv002_DuelInfo[];
 typedef struct { int value; int rest[13]; } PlayerField;
 extern PlayerField gOv002_BattleSides_Defending[];
 extern PlayerField gOv002_BattleSides_BaseAttack[], gOv002_BattleStats_BaseDefense[];
@@ -21,7 +21,7 @@ void Ov002_DrawBattleValues(Ov002StatusPanel *status, int side) {
     }
     sprite.attr = 0x2000;
     sprite.tile = 0;
-    x = side == gOv002_DuelInfo[1] ? 0x20 : 0x98;
+    x = side == gOv002_DuelInfo.localPlayer ? 0x20 : 0x98;
     playerOrDigits = side == gOv002_Battle.player ? gOv002_Battle.player : 1 -
             gOv002_Battle.player;
     defendingOrTile = 0;

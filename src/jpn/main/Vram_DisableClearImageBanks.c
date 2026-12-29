@@ -1,6 +1,7 @@
 /* Vram_DisableClearImageBanks: thunk — `disableBankForX_(gVramBankState_ClearImage)`. */
 
-extern unsigned int disableBankForX_(unsigned short *p);
+#include "../game/vram_banks.h"
+
 extern unsigned short gVramBankState_ClearImage[];
 
 int Vram_DisableClearImageBanks(void) {

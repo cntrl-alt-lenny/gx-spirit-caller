@@ -1,8 +1,7 @@
 #include "game/ov002_effect_steps.h"
-
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
-extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
-extern int Ov002_ResolveSummonFilteredDeckChoice(Ov002Effect *effect, Ov002Effect *unusedPrevious);
+#include "game/ov002_queue.h"
+#include "game/ov002_resolve.h"
+#include "game/ov002_resolve_summon.h"
 
 /* Played as a card it only marks the player and shows message 0xa2. As the later off-field
  * trigger it removes the mark and Summons from the deck. */

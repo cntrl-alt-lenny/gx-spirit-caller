@@ -1,7 +1,5 @@
 #include "game/ov002_summon.h"
-
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect,
-        Ov002Effect *unusedContext);
+#include "game/ov002_activation_summon.h"
 
 int Ov002_CanActivateOnOpposingSummonWithSpace(Ov002Effect *effect, Ov002Effect *previous) {
     /* The halfword wraps to zero for a Normal Summon and one for a Flip Summon. */

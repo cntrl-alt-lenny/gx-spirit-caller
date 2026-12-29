@@ -1,3 +1,4 @@
+#include "../game/texture_matrices.h"
 #include "../game/model_callbacks.h"
 
 #include <nnsys/g3d_ge.h>

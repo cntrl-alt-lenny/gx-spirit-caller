@@ -1,9 +1,7 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_queue_moves.h"
 
-extern int Ov002_FindInGrave(int player, int copy);
-extern int Ov002_FindFreeSpellZone(int self);
-extern void Ov002_QueueMoveCopyToSlot(int sourcePlayer, int area, int copy, int targetPlayer,
-        int slot, int faceUp, int battlePosition);
 extern void Ov002_QueueLinkSlots(int player, u16 source, u16 target, int kind);
 
 int Ov002_ResolveEquipGraveTargetToSelf(Ov002Effect *effect) {

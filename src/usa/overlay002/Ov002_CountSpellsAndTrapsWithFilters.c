@@ -1,6 +1,6 @@
 #include "../game/ov002_effects.h"
-
-extern int Ov002_IsTrapMonster(int player, int slot);
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_slot_stats.h"
 
 /* Counts Spell and Trap cards, trap monsters included. With both filters 0 every card counts. */
 int Ov002_CountSpellsAndTrapsWithFilters(int player, int countFaceUp, int countFaceDown,

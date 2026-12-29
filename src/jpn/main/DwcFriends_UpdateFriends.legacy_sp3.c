@@ -1,12 +1,8 @@
+#include "../game/dwc_friends.h"
+#include "../game/gs_data.h"
 #include "../game/dwc_session.h"
 
-extern int Dwc_HasError(void);
 extern int func_0204828c(void);
-extern int GsData_HasSocket(void);
-extern int GsData_ReceiveReplies(void);
-extern int DwcFriends_PollPresence(void);
-extern void DwcFriends_ReconcileBuddyList(DwcRecord *entries, int count);
-extern void DwcFriends_FinishUpdate(void);
 
 void DwcFriends_UpdateFriends(void) {
     if (gDwcFriends == 0) {

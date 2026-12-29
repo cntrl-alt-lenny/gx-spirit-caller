@@ -1,3 +1,5 @@
+#include "game/runtime_string.h"
+
 unsigned short *wcschr(unsigned short *str, unsigned short needle) {
     unsigned short c = *str++;
 

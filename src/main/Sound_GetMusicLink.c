@@ -1,3 +1,4 @@
+#include "game/sound_playback.h"
 #include "game/sound_state.h"
 
 /* The sound to start along with `music`: `link`, or if that is negative the one the definition of

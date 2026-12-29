@@ -1,5 +1,8 @@
-extern char gSndPlayers_AllocatableChannels[];
+#include "../game/sequence_player.h"
+#include "../game/library_objects.h"
+
+extern SndPlayerGroup gNNSi_SndPlayers[32];
 
 void NNS_SndPlayerSetAllocatableChannel(int idx, int arg) {
-    *(int *)(gSndPlayers_AllocatableChannels + idx * 0x24) = arg;
+    gNNSi_SndPlayers[idx].channels = arg;
 }

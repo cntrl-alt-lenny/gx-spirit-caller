@@ -1,8 +1,7 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Card_IsMonster(int id);
-extern void Ov002_DiscardHandCard(int player, int handIndex, int opposing);
-extern void Ov002_QueueSetHandOpen(int player, int open);
+#include "game/card_text.h"
+#include "game/ov002_piles.h"
+#include "game/ov002_queue.h"
 
 /* Opens both hands and discards all their monsters, the turn player's first. Then each hand closes,
  * unless another card keeps it open. */

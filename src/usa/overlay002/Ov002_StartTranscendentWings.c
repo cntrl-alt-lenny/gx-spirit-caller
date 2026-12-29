@@ -1,9 +1,7 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_SendSlotWithoutSourceId(Ov002Effect *effect, int player, int slot);
-extern int Ov002_GetHandSendCostCount(Ov002Effect *effect);
-extern int Ov002_IsTargetPicked(void);
-extern void Ov002_RequestSendHandAsCost(int player, int count, int monstersOnly, int spellsOnly);
+#include "../game/ov002_costs.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_request.h"
 
 int Ov002_StartTranscendentWings(Ov002Effect *effect) {
     switch (EFFECTS.startState) {

@@ -1,4 +1,6 @@
 #include "game/ov002_oam.h"
+#include "game/ov002_list_actions.h"
+
 /* The duel menu draws the card strip and calls the slider through its virtual draw method. */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -42,8 +44,6 @@ extern "C" u32 Card_GetAttribute(int id);
 extern "C" u32 Card_GetIcon(int id);
 extern "C" int Card_IsMonster(int id);
 extern "C" int NNS_G2dEntryOamManagerOam(OamManager *manager, const void *entries, int count);
-extern "C" int Ov002_GetListSelectionLimit(void);
-extern "C" int Ov002_GetCardListCount(void);
 extern "C" int Ov002_AcquireSmallCardTiles(CardTiles *cache, int cardId);
 extern "C" int Ov002_GetDialogTop(Menu *dialog);
 extern "C" Pair Ov002_GetDialogChoicePosition(Menu *dialog, int index);

@@ -1,12 +1,12 @@
 /* SaveGame(): waits for the end of the text, then saves. If Save_CheckBackup finds the saved data
  * wrong, the scene ends with an error message. */
+#include "../game/save_io.h"
 #include "../game/ov000_story.h"
 
-extern int Save_CheckBackup(void);
+/* Save_Write  writes; 1: without an error */
+
 /* The read error handler has no return value. */
 extern void Scene_SetFunction(void (*scene)(void));
-extern void ErrorScreen_HaltOnRead(void);
-extern int Save_Write(void);                 /* writes; 1: without an error */
 
 int Ov000_CmdSaveGame(int *args) {
     Script *script = &gOv000_Script;

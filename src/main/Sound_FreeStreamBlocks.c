@@ -1,3 +1,4 @@
+#include "game/sound_stream.h"
 #include "game/sound.h"
 
 void Sound_FreeStreamBlocks(SoundStreamPlayer *p) {

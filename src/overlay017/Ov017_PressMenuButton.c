@@ -9,13 +9,13 @@ int Ov017_PressMenuButton(ClosetMenu *menu) {
     if (menu->button == CHOOSE_SPIRIT) {
         if (!HAS_SPIRITS()) {
             PLAY_SOUND(SOUND_UNABLE);
-            goto end;               /* the code does not match with a return here */
+            goto stayInMenu;
         }
     }
     if (menu->button == CHOOSE_DISK) {
         if (HIDES_DISK(gOv017_Player.clothes)) {
             PLAY_SOUND(SOUND_UNABLE);
-            goto end;
+            goto stayInMenu;
         }
     }
     {
@@ -30,6 +30,6 @@ int Ov017_PressMenuButton(ClosetMenu *menu) {
     Ov017_OpenList(&gOv017_List, menu->button);
     menu->page = PAGE_LIST;
     PLAY_SOUND(SOUND_DECIDE);
-end:
+stayInMenu:
     return 0;
 }

@@ -1,7 +1,5 @@
 #include "game/ov002_ai.h"
-
-extern int Ov002_CountSpellsAndTraps(int a);
-extern int Ov002_AiCanReplaceDifferentFieldSpell(Ov002Effect *effect, Ov002Effect *);
+#include "game/ov002_field_counts.h"
 
 int Ov002_AiUsesHarpiesHuntingGround(Ov002Effect *effect, Ov002Effect *previous) {
     if (Ov002_CountSpellsAndTraps(1 - effect->player) == 0) {

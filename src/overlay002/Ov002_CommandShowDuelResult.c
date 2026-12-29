@@ -1,15 +1,9 @@
+#include "game/ov002_duel_info.h"
 #include "game/ov002_command.h"
-
-struct Ov002Cd73c {
-    char _pad0[4];
-    int localPlayer;
-    char _pad1[0x228 - 8];
-    int result;
-};
-extern struct Ov002Cd73c gOv002_DuelInfo;
+#include "game/ov002_display_commands.h"
+#include "game/ov002_screen.h"
 
 #include "game/ov002_screen_command.h"
-extern int Ov002_IsScreenCommandBusy(int screen);
 
 /* Winner codes 1 and 2 are relative to the console that sent the result. */
 void Ov002_CommandShowDuelResult(void) {

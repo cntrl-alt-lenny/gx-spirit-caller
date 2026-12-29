@@ -1,3 +1,4 @@
+#include "game/format_text.h"
 #include <runtime/string.h>
 
 typedef struct {

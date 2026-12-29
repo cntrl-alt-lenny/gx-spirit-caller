@@ -6,20 +6,14 @@
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_effects.h"
 #include "game/ov002_field.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_recheck.h"
 
 extern unsigned int Card_GetType(int id);
-extern u16 Ov002_FindLinkSourceById(int side, int slot, int sourceId, int requireActive);
-extern u16 Ov002_FindActiveLinkSourceByFlag5(int side, int slot, int sourceId, int flag5);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats);
 extern void Ov002_QueueAddSlotEffect(
         int player, int slot, unsigned short effectKey, int kindAndParameter, unsigned short value);
-extern void Ov002_QueueRemoveSlotEffectByPair(int player, int slot, int source, int all);
-extern void Ov002_ProcessFaceDownSlotLinks(int player, int slot);
-extern void Ov002_DisableSlotCopyAndShowNegation(int player, int area, int copy);
-extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
-extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
 
 #define SLOT_COPY(p, s) \
     (DUEL.players[(p) & 1].slots[s].card.player + (DUEL.players[(p) & 1].slots[s].card.index << 1))
@@ -45,6 +39,7 @@ int Ov002_RecheckSlotLinks(int player, int slot) {
         count = Ov002_CountActiveCardsOf(player, 0x14ca, -1);
         metalmorph = Ov002_FindActiveLinkSourceByFlag5(player, slot, RARE_METALMORPH, 0);
         Ov002_ComputeCardStats(player, slot, &stats);
+        /* Keep the byte offset for chain to match the indexed load. */
         next = *(u16 *)(gOv002_SlotEffectChains + PLAYER_OFFSET(player) + slotOffset);
         if (next != 0) {
             self = (char *)&DUEL + PLAYER_OFFSET(player) + slotOffset;

@@ -1,30 +1,13 @@
 #include "../game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_list_actions.h"
+#include "../game/ov002_prediction.h"
+#include "../game/ov002_slot_stats.h"
 
 extern int Card_IsHarpie(int id);
-extern int Ov002_CountInDeck(int player, int cardId);
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_CountFaceUpCardsOf(int player, int id);
-extern int Ov002_CountFaceUpSlotMatches(int player, int cardId);
-extern int Ov002_CountSlotMatches(int player, int cardId);
-extern int Ov002_CountMonsters(int player);
-extern int Ov002_CountFaceUpMonstersWhere(int player, int (*test)(int cardId));
-extern int Ov002_CountMonstersWithFilters(int side, int x, int y);
-extern int Ov002_CountMonstersByFaceAndPosition(int player, u16 faceUp, u16 battlePosition);
-extern int Ov002_CountSpellsAndTrapsWithFilters(int player, int countFaceUp, int countFaceDown,
-        int includeFieldZone);
-extern int Ov002_CountSetSpellTraps(int player);
-extern int Ov002_CountInGraveByType(int player, int type);
-extern int Ov002_IsFieldSpell(int cardId);
-extern int Ov002_IsEquipCardAt(int player, int slot, int id);
-extern int Ov002_CountInGrave(int side, u32 id);
-extern int Ov002_CountInHand(int player, int cardId);
-extern int Ov002_CountListableCards(int player, int card, int filter);
-extern s32 Ov002_HasFaceUpNonLightMonster(s32 player);
-extern int Ov002_AiCompareBoards(int player);
-extern int Ov002_AiHasCardInDeckHandGraveOrField(int player, int cardId);
-extern int Ov002_AiHasCardInHandOrField(int player, int cardId);
 
 int Ov002_AiShouldKeepCard(int player, int priority, int id) {
     switch (id) {

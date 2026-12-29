@@ -1,13 +1,10 @@
+#include "game/display_load.h"
+#include "game/script_layers.h"
+#include "game/vram_banks.h"
 #include <nitro/gx_load.h>
 #include <nitro/os_cache.h>
 
 #include "game/script_objects.h"
-
-extern void GX_BeginLoadBGExtPltt(void);
-extern void GX_LoadBGExtPltt(void *src, int offset, int size);
-extern void GX_EndLoadBGExtPltt(void);
-extern void Vram_BeginSubBgPaletteLoad(void);
-extern void Vram_EndSubBgPaletteLoad(void);
 
 int Script_UploadBackgroundPalette(ScriptBackground *background, void *colours, int offset, int size) {
     int extended;

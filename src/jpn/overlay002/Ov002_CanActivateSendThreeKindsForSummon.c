@@ -1,7 +1,6 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_CanSlotGoToGrave(int player, int index);
-extern int Ov002_CanSpecialSummon(int player);
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_summon_rules.h"
 
 /* Each choice count selects another slot test. A failed test leaves that count in place. */
 int Ov002_CanActivateSendThreeKindsForSummon(Ov002Effect *effect) {

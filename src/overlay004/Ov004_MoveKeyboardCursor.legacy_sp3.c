@@ -1,28 +1,28 @@
+#include "game/ov004_cursor_moves.h"
 #include "ov004_wifi.h"
-
-extern const s8 gOv004_KeyboardCursorMoves[][4];
 
 /* Moves the cursor to the key next to it: 0 left, 1 up, 2 right, 3 down. */
 void Ov004_MoveKeyboardCursor(int direction) {
     s8 last = gOv004_Keyboard->selectedKey;
 
     gOv004_Keyboard->selectedKey = gOv004_KeyboardCursorMoves[last][direction];
-    if (gOv004_Keyboard->selectedKey == 0x2e && direction == 3) {
+    if (gOv004_Keyboard->selectedKey == 0x2e && direction == UI_MOVE_DOWN) {
         gOv004_Keyboard->previousKey = last;
-    } else if (gOv004_Keyboard->selectedKey == KEY_BUTTONS && (direction == 1 || direction == 3)) {
+    } else if (gOv004_Keyboard->selectedKey == KEY_BUTTONS &&
+               (direction == UI_MOVE_UP || direction == UI_MOVE_DOWN)) {
         gOv004_Keyboard->previousKey = last;
     } else if (gOv004_Keyboard->selectedKey == KEY_BUTTONS + 1 &&
-               (direction == 1 || direction == 3)) {
+               (direction == UI_MOVE_UP || direction == UI_MOVE_DOWN)) {
         if (last != 0x2e) {
             gOv004_Keyboard->previousKey = last;
         }
-    } else if (gOv004_Keyboard->selectedKey == -1) {
+    } else if (gOv004_Keyboard->selectedKey == KEY_ABOVE_LAST) {
         if (gOv004_Keyboard->previousKey == 0x23 || gOv004_Keyboard->previousKey == KEY_DELETE) {
             gOv004_Keyboard->selectedKey = 0x23;
         } else {
             gOv004_Keyboard->selectedKey = 0x22;
         }
-    } else if (gOv004_Keyboard->selectedKey == -2) {
+    } else if (gOv004_Keyboard->selectedKey == KEY_ABOVE_FIRST_BUTTON) {
         switch (gOv004_Keyboard->previousKey) {
         case 0:
         case KEY_SPACE:
@@ -48,7 +48,7 @@ void Ov004_MoveKeyboardCursor(int direction) {
             gOv004_Keyboard->selectedKey = 0x25;
             break;
         }
-    } else if (gOv004_Keyboard->selectedKey == -3) {
+    } else if (gOv004_Keyboard->selectedKey == KEY_ABOVE_SECOND_BUTTON) {
         switch (gOv004_Keyboard->previousKey) {
         case 6:
         case 0x29:
@@ -76,7 +76,7 @@ void Ov004_MoveKeyboardCursor(int direction) {
             gOv004_Keyboard->selectedKey = 0x2b;
             break;
         }
-    } else if (gOv004_Keyboard->selectedKey == -4) {
+    } else if (gOv004_Keyboard->selectedKey == KEY_BELOW_FIRST_BUTTON) {
         switch (gOv004_Keyboard->previousKey) {
         case 0:
         case KEY_SPACE:
@@ -102,7 +102,7 @@ void Ov004_MoveKeyboardCursor(int direction) {
             gOv004_Keyboard->selectedKey = 2;
             break;
         }
-    } else if (gOv004_Keyboard->selectedKey == -5) {
+    } else if (gOv004_Keyboard->selectedKey == KEY_BELOW_SECOND_BUTTON) {
         switch (gOv004_Keyboard->previousKey) {
         case 6:
         case 0x29:

@@ -1,4 +1,4 @@
-extern unsigned int Ov002_DestroySlotsByCardId(int a, int b, int c);
+#include "game/ov002_leave_field.h"
 
 /* Destroys one slot through Ov002_DestroySlotsByCardId and tells whether it went. The destroying
  * card is cardId, on the slot's own side or, with opposing set, on the other one. */

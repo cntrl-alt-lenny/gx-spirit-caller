@@ -1,6 +1,6 @@
 #include "game/ov002_effect_steps.h"
-
-extern void Ov002_RequestTributeChoice(int player, unsigned short excludedLocation, int options);
+#include "game/ov002_request.h"
+#include "game/ov002_start_effect.h"
 
 int Ov002_StartChooseOneTribute(Ov002Effect *effect) {
     if (effect->event != EVENT_USE_SPELL_TRAP_TABLE) {

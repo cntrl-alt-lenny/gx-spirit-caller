@@ -1,4 +1,7 @@
+#include "../game/sound_playback.h"
 #include "../game/angle_tables.h"
+
+/* Sound_SetPan  sets the pan */
 
 #include "../game/sound_state.h"
 
@@ -6,7 +9,6 @@ typedef struct { int x, y; } Position;
 
 extern SoundListener gSoundListener;
 extern int Div(int numerator, int denominator);
-extern int Sound_SetPan(int id, int pan, unsigned short frames);   /* sets the pan */
 extern unsigned int Sqrt(unsigned int x);
 extern unsigned short FX_Atan2Idx(int y, int x);
 

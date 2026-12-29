@@ -1,11 +1,10 @@
 #pragma thumb on
 #include "ov004_aoss.h"
 
+#include "game/cps_addresses.h"
 #include "game/dwc_session.h"
 
 extern DwcApSocketSettings gOv004_AossSocketConfig;
-extern int gOwnIpAddress;       /* the address in use, 0 until the start */
-extern int SOC_Startup(struct DwcApSocketSettings *settings);
 extern void OS_Sleep(u32 delay);
 
 /* Starts the socket library with a fixed address and waits until it is up. */

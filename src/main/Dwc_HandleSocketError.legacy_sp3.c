@@ -1,8 +1,9 @@
+#include "game/dwc_connections.h"
+#include "game/gs_sockets.h"
+#include "game/peer_socket.h"
 #include "game/dwc_session.h"
 #include "game/datagrams.h"
 
-extern int Gt2_GetSocketHandle(void *);
-extern int Gs_GetSocketError(int unused0);
 extern int gDwcLastSocketError;
 
 /* A Gt2SocketErrorCallback: the socket for the other consoles has failed. The caller frees it after

@@ -1,12 +1,10 @@
+#include "game/irq_control.h"
 #include "game/irq_callback.h"
 
 #include "ov004_wifi.h"
 #include <nitro/os_irq.h>
 
 #define PROGRAM_IRQS 0x40018        /* two timers and the other processor */
-
-extern IrqCallback OS_GetIrqFunction(u32 mask);
-extern void OS_EnableInterrupts(void);
 
 /* Keeps the game's interrupts and sets up the program's own. */
 void Ov004_InitInterrupts(void) {

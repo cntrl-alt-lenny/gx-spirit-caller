@@ -1,7 +1,6 @@
 #include "../game/ov002_dialog.h"
 #include "../game/ov002_list.h"
-
-extern int Ov002_GetVisibleListCardId(int index);
+#include "../game/ov002_list_actions.h"
 
 int Ov002_GetDisplayedListCardId(Ov002Dialog *dialog, int index) {
     int listKind = -dialog->mode;

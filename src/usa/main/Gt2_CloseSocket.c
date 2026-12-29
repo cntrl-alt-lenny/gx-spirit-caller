@@ -1,3 +1,4 @@
+#include "../game/peer_socket.h"
 #include "../game/datagrams.h"
 
 /* Closes the socket's connections, then frees the socket. */

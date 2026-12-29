@@ -1,11 +1,9 @@
 #include "../game/ov002_board.h"
+#include "../game/ov002_markers.h"
+#include "../game/scene2d.h"
 
-extern Ov002BoardCard *Ov002_FetchBoardCardEntry(Ov002BoardEntries *board, int player, int area,
-        int index);
 struct Ov002BoardMarkers;
-extern void Ov002_SetBoardCursor(struct Ov002BoardMarkers *board, int player, int area, int index);
 struct SoundEntry;
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 
 void Ov002_ChangeBoardCardPosition(void *board, Ov002BoardLocation *location) {
     Ov002BoardCard *card = Ov002_FetchBoardCardEntry(board, location->player, location->area,

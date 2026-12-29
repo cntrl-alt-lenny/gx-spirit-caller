@@ -1,4 +1,4 @@
-extern int Ov002_GetLowestActiveSerialOf(int player, int cardId);
+#include "../game/ov002_slot_stats.h"
 
 int Ov002_GetLowestActiveSerial(int cardId) {
     int first = Ov002_GetLowestActiveSerialOf(0, cardId);

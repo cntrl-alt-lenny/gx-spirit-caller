@@ -1,3 +1,4 @@
+#include "../game/vram_banks.h"
 #include <nitro/gx.h>
 
 typedef unsigned char u8;
@@ -16,8 +17,6 @@ typedef unsigned short u16;
 #define REG_VRAMCNT_G (*(u8 *)0x04000246)
 /* Switched on for texture palettes, place is the bank's offset, 0 to 3. */
 #define TEX_PLTT_AT(place) (0x83 | (place) << 3)
-
-extern u16 gVramBankState[];
 
 /* Old banks that are not in `banks` go back to the processor. */
 void GX_SetBankForTexPltt(int banks) {

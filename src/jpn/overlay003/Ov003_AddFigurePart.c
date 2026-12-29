@@ -14,7 +14,7 @@ void Ov003_AddFigurePart(Janken *janken, int side, int part, int animation, int 
     int *offsets;
 
     if (duelist == DUELIST_CHAZZ_2) {
-        if (gSave.chapter >= 23) {
+        if ((u32)gSave.system.chapter >= 23) {
             lower = 32;
         }
     }

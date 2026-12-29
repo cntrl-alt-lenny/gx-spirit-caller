@@ -1,8 +1,8 @@
-extern int Dwc_GetSessionState(void);
-extern void DwcLogin_FailLogin(int a, int b);
-extern void DwcFriends_FailUpdate(int a, int b);
-extern void DwcMatch_Fail(int kind, int detail);
-extern void Dwc_SetError(int a0, int a1);
+#include "game/dwc_status.h"
+#include "game/dwc_friends.h"
+#include "game/dwc_login.h"
+#include "game/dwc_search.h"
+#include "game/dwc_session.h"
 
 int DwcMatch_CheckReportingResult(int code) {
     int sub;
@@ -12,23 +12,23 @@ int DwcMatch_CheckReportingResult(int code) {
     }
     switch (code) {
     case 1:
-        kind = 6;
+        kind = DWC_ERROR_NETWORK;
         sub = -50;
         break;
     case 2:
-        kind = 6;
+        kind = DWC_ERROR_NETWORK;
         sub = -60;
         break;
     case 3:
-        kind = 6;
+        kind = DWC_ERROR_NETWORK;
         sub = -30;
         break;
     case 4:
-        kind = 6;
+        kind = DWC_ERROR_NETWORK;
         sub = -80;
         break;
     case 5:
-        kind = 6;
+        kind = DWC_ERROR_NETWORK;
         sub = -20;
         break;
     }

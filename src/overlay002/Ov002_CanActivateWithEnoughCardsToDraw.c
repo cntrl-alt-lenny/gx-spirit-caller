@@ -1,7 +1,5 @@
 #include "game/ov002_effect_steps.h"
 
-extern char gOv002_Duel_DeckCount[];
-
 /* The acting player's Deck must hold the cards drawn: 3 for Graceful Charity, 2 for Pot of
  * Greed, 1 otherwise. */
 int Ov002_CanActivateWithEnoughCardsToDraw(Ov002Effect *effect) {
@@ -20,6 +18,6 @@ int Ov002_CanActivateWithEnoughCardsToDraw(Ov002Effect *effect) {
         break;
     }
     player = (effect->player ^ effect->swapPlayer) & 1;
-    deckCount = *(int *)(gOv002_Duel_DeckCount + player * (int)sizeof(Ov002Player));
+    deckCount = (int)gOv002_Duel.players[player].deckCount;
     return (unsigned)deckCount >= (unsigned)needed;
 }

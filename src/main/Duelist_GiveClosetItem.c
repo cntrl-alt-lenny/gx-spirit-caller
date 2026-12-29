@@ -1,7 +1,6 @@
+#include "game/duelist.h"
+#include "game/player_rewards.h"
 #include "game/scene2d.h"
-
-extern DuelistState *Duelist_GetState(int duelist);
-extern void Closet_AddItem(int bit);
 
 /* Gives the player a closet item of the duelist: clothes are the items 0 to 15, duel disks those from
  * 16 on. choice has a bit for each of the two items that some duelists have. For duelists 5 and 75,

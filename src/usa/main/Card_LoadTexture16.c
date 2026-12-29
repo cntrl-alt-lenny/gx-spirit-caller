@@ -8,7 +8,6 @@
 
 extern unsigned short Card_GetIndex(int id);
 extern void *Memory_AllocForGroup(int size, int alignment, int group);
-extern int File_Read(FsFile *file, void *dst, int length);
 extern char gCardTexture16Path[];            /* "card/CARD_5tx16.bin" */
 
 /* Loads the record of a card into a new block. */

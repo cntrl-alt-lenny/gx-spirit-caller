@@ -1,7 +1,6 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_CountMonsters(int player);
-extern int Ov002_ResolveSpecialSummonFromHand(Ov002Effect *effect, Ov002Effect *previous);
+#include "game/ov002_field_counts.h"
+#include "game/ov002_resolve_summon.h"
 
 int Ov002_ResolveCallOfTheMummy(Ov002Effect *effect, Ov002Effect *previous) {
     if (EFFECTS.resolveResult == RESOLVE_BEGIN) {

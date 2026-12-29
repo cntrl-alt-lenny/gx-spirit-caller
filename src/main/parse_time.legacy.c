@@ -1,28 +1,28 @@
-int parse_time(unsigned char *table, int kind) {
-    unsigned int a;
-    int b, c, d;
-    int r4;
+int parse_time(unsigned char *digits, int kind) {
+    unsigned int firstPair;
+    int secondPair, month, day;
+    int year;
 
-    a = table[0] * 10 + table[1] - 0x210;
-    table += 2;
+    firstPair = digits[0] * 10 + digits[1] - 0x210;
+    digits += 2;
 
     if (kind == 23) {
-        if (a < 50) {
-            r4 = a + 0x7d0;
+        if (firstPair < 50) {
+            year = firstPair + 2000;
         } else {
-            r4 = a + 0x76c;
+            year = firstPair + 1900;
         }
     } else {
-        b = table[0] * 10 + table[1] - 0x210;
-        table += 2;
-        r4 = a * 100 + b;
+        secondPair = digits[0] * 10 + digits[1] - 0x210;
+        digits += 2;
+        year = firstPair * 100 + secondPair;
     }
 
     {
-        int partial;
-        c = table[0] * 10 + table[1] - 0x210;
-        partial = (r4 << 16) + (c << 8);
-        d = table[2] * 10 + table[3] - 0x210;
-        return partial + d;
+        int yearAndMonth;
+        month = digits[0] * 10 + digits[1] - 0x210;
+        yearAndMonth = (year << 16) + (month << 8);
+        day = digits[2] * 10 + digits[3] - 0x210;
+        return yearAndMonth + day;
     }
 }

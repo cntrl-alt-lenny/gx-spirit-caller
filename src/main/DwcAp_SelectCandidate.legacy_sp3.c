@@ -1,8 +1,8 @@
+#include "game/dwc_ap.h"
+#include "game/dwc_ap_scan.h"
+#include "game/wireless_scan.h"
 #include "game/dwc_session.h"
 #include "game/library_objects.h"
-
-extern void DwcAp_RecordError(int error);
-extern int WCM_EndSearchAsync(void);
 
 /* Only step 6 can select a network below signal level 20. */
 int DwcAp_SelectCandidate(DwcApWork *work, int state) {

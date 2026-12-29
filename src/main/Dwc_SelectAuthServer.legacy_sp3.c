@@ -1,6 +1,6 @@
+#include "game/dwc_http.h"
+#include "game/dwc_status.h"
 #include "game/network_text.h"
-
-extern void DwcAuth_SetServerUrl(void *p);
 
 void Dwc_SelectAuthServer(int sel) {
     switch (sel) {

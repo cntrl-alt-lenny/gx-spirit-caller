@@ -1,12 +1,11 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
+#include "game/ov002_ai_event.h"
+#include "game/ov002_ai_targets.h"
+#include "game/ov002_field_counts.h"
 
-extern int Ov002_CountSpellsAndTrapsWithFilters(int player, int countFaceUp, int countFaceDown,
-        int includeFieldZone);
-extern int Ov002_AiIsFirstTargetOrBroadThreat(Ov002Effect *effect, Ov002Effect *previous);
 extern unsigned int Card_GetIcon(int id);
 extern int Card_GetDeckLimit(int id);
-extern int Ov002_AiIsPriorityCard(int id, int excludeConditional);
 
 int Ov002_AiShouldRemoveOpposingBackRow(Ov002Effect *effect, Ov002Effect *previous) {
     if (previous == 0) {

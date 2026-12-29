@@ -1,17 +1,14 @@
 #include "../game/ov002_battle.h"
 #include "game/card_ids.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_recheck.h"
+#include "../game/ov002_slot_stats.h"
 
 extern int Card_GetFlipKind(int id);
-extern int Ov002_IsBattleCardEffectEnabled(Ov002BattleCard *card);
-extern int Ov002_GetSlotType(int player, int slot);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effectKey,
         int kindAndParameter, unsigned short value);
-extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
 extern int Ov002_CheckPackedEffectActivation(u32 packed, u16 copy, int value);
-extern int Ov002_ApplyDuplicateRule1343(void);
-extern int Ov002_RecheckReaperDestruction(void);
 
 /* Using the macro directly changes the compiled instructions. */
 static inline u32 pack(u32 player, u32 slot, int cardId) {

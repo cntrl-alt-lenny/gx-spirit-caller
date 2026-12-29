@@ -1,8 +1,8 @@
+#include "game/sound_capture.h"
+#include "game/sound_commands.h"
 #include <nitro/os_irq.h>
 
 #include "game/library_objects.h"
-extern void StrmCallback(SndStrm *p, int v);
-extern void SND_StartTimer(int channels, int capture, int alarms, int a3);
 
 void EndSleep_stream(void *arg) {
     SndStrm *p = arg;

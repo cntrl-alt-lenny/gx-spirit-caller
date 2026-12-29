@@ -1,17 +1,13 @@
-/* gEffectE0013Model0FinishCommands (60 bytes, array shape, zero internal outgoing relocations):
- * opaque byte content -- reader is a DATA pointer table, invisible to the
- * pre-cm-restock-carve-10 function-only reader count. No shape-specific
- * structure imposed; matches this wave's canonical unsigned-char[] recipe for
- * array-shaped candidates with zero embedded pointers (cm-restock-carve-13,
- * following data_020b46b8.c's precedent).
- * No outgoing relocs in this span -- relocs.txt cross-checked over
- * 0x020cfdc8-0x020cfe04.
- * Not const: ground truth section is .data (delinks.txt).
- */
-unsigned char gEffectE0013Model0FinishCommands[60] = {
-    0x00, 0x00, 0x00, 0x49, 0x08, 0x00, 0x08, 0x00, 0x08, 0x00, 0x00, 0x00,
-    0x00, 0x00, 0x00, 0x5f, 0x00, 0x00, 0x00, 0x00, 0x5a, 0x00, 0x00, 0xf2,
-    0x00, 0x00, 0x00, 0x4a, 0x1f, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-    0x0f, 0x00, 0x00, 0x4a, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-    0x00, 0x00, 0x00, 0x44, 0x00, 0x00, 0x00, 0xff, 0x00, 0x00, 0x00, 0xf0,
+#include "game/script_commands.h"
+#include "game/script_fragments.h"
+
+u32 gEffectE0013Model0FinishCommands[15] = {
+    SC_SCALE(OPERAND_NUMBER, SC_BLOCK, 0, 8, 8, 8),
+    SC_ANIMATION_MODES(OPERAND_NUMBER, 0, 0, 0),
+    SC_WAIT(OPERAND_NUMBER, 90),
+    SC_FADE(OPERAND_NUMBER, SC_BLOCK, 0, 31, 0, 0),
+    SC_FADE(OPERAND_NUMBER, SC_BLOCK, 15, 0, 0, 0),
+    SC_UNLOAD_MODEL,
+    SC_REQUEST(OPERAND_NUMBER, SC_CLOSE),
+    SC_STOP,
 };

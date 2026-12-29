@@ -1,5 +1,6 @@
 #include "game/ov002_battle.h"
 #include "game/ov002_chain.h"
+#include "game/ov002_selection.h"
 
 /* Selection filter: allow the hand cards of these five that the running effect has not summoned yet.
  * Ov002_ResolveSummonDistinctDarkScorpions keeps one bit for each card in targets[0]. */

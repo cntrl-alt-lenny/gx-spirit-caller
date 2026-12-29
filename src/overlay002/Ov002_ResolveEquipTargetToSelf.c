@@ -1,11 +1,8 @@
 #include "game/ov002_effect_rows.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_slot_stats.h"
 
-extern int Ov002_EffectStillFitsSlot(struct Ov002Effect *effect, int player, int slot);
-extern int Ov002_FindFreeSpellZone(int self);
-extern int Ov002_SendSlotToGrave(Ov002Effect *effect, int player, int slot);
-extern int Ov002_MoveSlotByEffect(Ov002Effect *effect, int player, int slot, int otherPlayer,
-        int kind);
-extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
 extern void Ov002_QueueLinkSlots(int player, u16 source, u16 target, int kind);
 
 int Ov002_ResolveEquipTargetToSelf(Ov002Effect *effect) {
@@ -25,6 +22,7 @@ int Ov002_ResolveEquipTargetToSelf(Ov002Effect *effect) {
             slotOffset = effect->slot * SLOT_BYTES;
             if (((SlotId *)((int)(gOv002_Duel + playerOffset) + slotOffset +
                     FIRST_SLOT_OFFSET))->id &&
+                    /* Keep the byte offset for faceUp to match the indexed load. */
                     *(u16 *)(gOv002_Duel_SlotActive + playerOffset + slotOffset) && freeSlot >= 0) {
                 otherPlayer = 1 - player;
                 Ov002_MoveSlotByEffect(effect, player, slot, otherPlayer, freeSlot);

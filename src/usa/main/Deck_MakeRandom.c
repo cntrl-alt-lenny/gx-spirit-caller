@@ -1,21 +1,12 @@
+#include "../game/card_properties.h"
+#include "../game/card_tests.h"
+#include "../game/card_text.h"
+#include "../game/deck.h"
+#include "../game/runtime_state.h"
 #include "../game/card_tables.h"
 
 /* Build the main and side decks from owned cards. Fusion cards have a separate draw. */
 #include "game/deck_cards.h"
-
-extern void *Memory_AllocForGroup(int size, int alignment, int group);
-extern void Memory_FreeBlock(void *block);
-extern unsigned int Save_IsGameCleared(void);
-extern unsigned int Card_GetId(int index);
-extern unsigned int Card_GetLevel(int id);
-extern int Card_GetDeckLimit(int id);
-extern unsigned char Card_GetOwnedCount(int id);
-extern int Card_HasSameName(int first, int second);
-extern int Card_IsMonster(int id);
-extern int Card_IsFusion(int id);
-extern int Card_IsToken(int id);
-extern int rand(void);
-extern void Runtime_SetRandomSeed(u32 seed);
 
 void Deck_MakeRandom(DeckCards *deck, u32 seed) {
     int slot, k;

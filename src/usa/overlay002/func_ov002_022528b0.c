@@ -1,9 +1,9 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/card_text.h"
+#include "../game/ov002_summon_rules.h"
 
-extern int Card_IsMonster(int id);
 extern unsigned int Card_GetLevel(int id);
 extern int Card_IsInSet1A90(int card);
-extern int Ov002_CanSpecialSummonCard(int player, int cardId);
 
 /* The Deck monsters of set 1A90 with the level in filter that can be Special Summoned. */
 void Ov002_ListCardsForCard6808(int player, int unusedCard, int filter) {

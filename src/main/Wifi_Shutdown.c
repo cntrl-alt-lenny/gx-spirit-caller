@@ -1,14 +1,8 @@
 /* Logs out, closes the connection and frees the session with all its memory. */
 
-struct WifiSession;                 /* game/wifi_session.h */
+#include "game/wifi_link.h"
 
-extern int Wifi_LogOut(struct WifiSession *session);
-extern void Wifi_CloseConnection(void *session);
-extern void Wifi_FreeFriendList(struct WifiSession *session);
-extern void Wifi_FreeSessionBuffer(struct WifiSession *session);
-extern void Wifi_FreeBlock(struct WifiSession *session, void *block);
-extern void Wifi_SetSession(struct WifiSession *session);
-extern void Link_SetKind(int v);
+struct WifiSession;                 /* game/wifi_session.h */
 
 void Wifi_Shutdown(struct WifiSession *session)
 {

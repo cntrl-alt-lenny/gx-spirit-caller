@@ -1,8 +1,5 @@
 #include "game/file_system.h"
 
-extern int FS_ResumeArchive(FSArchive *archive);
-extern int FS_SuspendArchive(FSArchive *archive);
-
 /* Goes back to reading the tables from the image. Returns the buffer that FS_LoadArchiveTables was
  * given, or 0 when the tables were not loaded. */
 void *FS_UnloadArchiveTables(FSArchive *self) {

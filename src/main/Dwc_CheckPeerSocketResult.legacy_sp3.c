@@ -1,4 +1,5 @@
-extern void DwcLogin_FailLogin(int a, int b);
+#include "game/dwc_connections.h"
+#include "game/dwc_login.h"
 
 int Dwc_CheckPeerSocketResult(int code) {
     int kind;

@@ -1,5 +1,6 @@
 /* Moves received bytes into the current SSL record, or starts a new one, without waiting. A
  * complete record is processed. */
+#include "game/secure_session.h"
 #include "game/cps.h"
 
 void try_fill_record(CpsSocket *socket) {

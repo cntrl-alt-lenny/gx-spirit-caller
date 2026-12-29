@@ -1,5 +1,6 @@
 /* Checks the peer's Finished message: the MD5 digest, then the SHA-1 digest. Returns the new
  * state. */
+#include "game/network_packets.h"
 #include <runtime/string.h>
 
 #include "game/cps.h"

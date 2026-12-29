@@ -1,3 +1,4 @@
+#include "game/ov004_cursor_moves.h"
 #include "ov004_wifi.h"
 #include "ov004_setup_tables.h"
 
@@ -196,10 +197,10 @@ void Ov004_HandleKeyHeld(void) {
             Ov004_MakeRect(&gOv004_KeyCorners[i], &gOv004_KeySize, &rect);
             if (Ov004_IsRectHeld(&rect)) {
                 if (gOv004_Keyboard->touchedKey != i) {
-                    goto none;
+                    goto clearKeyHighlight;
                 }
                 Ov004_LightKey(i);
-                goto released;
+                goto resetHold;
             }
         }
         size = &gOv004_FunctionKeySizes[KEY_SPACE - KEY_CAPS];
@@ -208,7 +209,7 @@ void Ov004_HandleKeyHeld(void) {
             Ov004_MakeRect(corner, size, &rect);
             if (Ov004_IsRectHeld(&rect)) {
                 if (gOv004_Keyboard->touchedKey != i + KEY_CAPS) {
-                    goto none;
+                    goto clearKeyHighlight;
                 }
                 Ov004_LightKey(i + KEY_CAPS);
                 if (i != KEY_DELETE - KEY_CAPS) {
@@ -232,16 +233,16 @@ void Ov004_HandleKeyHeld(void) {
             Ov004_MakeRect(&gOv004_KeyboardButtonCorners[i], &gOv004_KeyboardButtonSize, &rect);
             if (Ov004_IsRectHeld(&rect)) {
                 if (gOv004_Keyboard->touchedKey != i + KEY_BUTTONS) {
-                    goto none;
+                    goto clearKeyHighlight;
                 }
                 Ov004_LightKey(i + KEY_BUTTONS);
-                goto released;
+                goto resetHold;
             }
         }
     }
-none:
+clearKeyHighlight:
     Ov004_LightKey(-1);
-released:
+resetHold:
     gOv004_Keyboard->heldFrames = 0;
 }
 
@@ -257,16 +258,16 @@ void Ov004_LightKey(int a) {
 /* Works the keyboard with the console's buttons. */
 void Ov004_ReadKeyboardButtons(void) {
     if (Ov004_IsKeyRepeated(UI_KEY_LEFT)) {
-        Ov004_MoveKeyboardCursor(0);
+        Ov004_MoveKeyboardCursor(UI_MOVE_LEFT);
     }
     if (Ov004_IsKeyRepeated(UI_KEY_UP)) {
-        Ov004_MoveKeyboardCursor(1);
+        Ov004_MoveKeyboardCursor(UI_MOVE_UP);
     }
     if (Ov004_IsKeyRepeated(UI_KEY_RIGHT)) {
-        Ov004_MoveKeyboardCursor(2);
+        Ov004_MoveKeyboardCursor(UI_MOVE_RIGHT);
     }
     if (Ov004_IsKeyRepeated(UI_KEY_DOWN)) {
-        Ov004_MoveKeyboardCursor(3);
+        Ov004_MoveKeyboardCursor(UI_MOVE_DOWN);
     }
     if (Ov004_IsKeyPressed(UI_KEY_A)) {
         int key = gOv004_Keyboard->selectedKey;
@@ -384,7 +385,6 @@ void Ov004_SetKeyboardLayout(int mode) {
     Ov004_SetKeyLit(0x2f, first);
     Ov004_SetKeyLit(0x30, second);
 }
-
 
 static inline void setPalette(UiOam *sprite, int palette) {
     sprite->attr01 &= ~0xc00;

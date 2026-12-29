@@ -1,3 +1,7 @@
+#include "../game/buddy_profiles.h"
+#include "../game/dwc_connections.h"
+#include "../game/dwc_friends.h"
+#include "../game/string_source.h"
 #include "../game/network_text.h"
 
 /* Dwc_JoinFriend: join the match of a friend who waits for players. Return 0 if this console is not
@@ -8,18 +12,9 @@
 extern char gDwcJoinFriendMaxPlayersKey[];        /* "SCM": how many players the host wants */
 extern char gDwcOnlineEmptyStatusText[];        /* an empty text */
 
-extern void Dwc_ClearConnections(void);
-extern int DwcFriends_GetFriendProfileId(int friendIndex);
-extern int Gp_IsBuddy(GpConnection **gp, int profileId);
-extern int Gp_GetBuddyIndex(GpConnection **gp, int profileId, int *index);
 extern int Gp_GetBuddyStatus(GpConnection **gp, int index, GpBuddyStatus *status);
-extern int Dwc_ReadDelimitedValue(char *key, char *value, char *text, int separator);
-extern unsigned int strtoul(const char *text, char **end, int base);
 extern void DwcMatch_StartFriendJoin(int profileId, DwcMatchedCallback callback, void *arg,
                                      DwcNewPeerCallback newPeerCallback, void *newPeerArg);
-extern void Dwc_HandleMatchResult(int error, int isCancelled, int isSelf, int isHost,
-                                  int friendIndex, void *unused);
-extern int DwcFriends_SetPresence(int status, char *statusString, char *locationString);
 
 int Dwc_JoinFriend(int friendIndex, DwcFriendMatchCallback callback, int arg,
                    DwcNewPeerCallback newPlayerCallback, void *newPlayerArg) {

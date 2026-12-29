@@ -1,6 +1,5 @@
 #include "../game/ov002_chain.h"
-
-extern u32 Ov002_MoveSlotsByEffect(Ov002Effect *arg, u32 mask, int kind, int flags);
+#include "../game/ov002_leave_field.h"
 
 /* Like Ov002_ReturnSlotToDeck, with flag 0x800000. */
 int Ov002_ReturnSlotToDeckBottom(Ov002Effect *effect, int player, int slot) {

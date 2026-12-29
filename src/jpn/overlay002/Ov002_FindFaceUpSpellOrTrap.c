@@ -1,6 +1,6 @@
 #include "../game/ov002_field.h"
-
-extern int Ov002_GetSlotCardId(int player, int slot);
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_slot_stats.h"
 
 /* The slot, from the back row or the field zone, or -1. */
 int Ov002_FindFaceUpSpellOrTrap(int player, int cardId) {

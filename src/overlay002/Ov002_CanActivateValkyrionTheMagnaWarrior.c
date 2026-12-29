@@ -1,10 +1,8 @@
 #include "game/ov002_effect.h"
 #include "game/ov002_effect_cards.h"
-
-extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
-extern int Ov002_CountFreeMonsterZonesFor(const void *unusedEffect, int player);
-extern int Ov002_CanSpecialSummon(int player);
-extern int Ov002_CountInGrave(int side, u32 id);
+#include "game/ov002_card_search.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_summon_rules.h"
 
 int Ov002_CanActivateValkyrionTheMagnaWarrior(Ov002Effect *effect) {
     int actingPlayer = effect->player ^ effect->swapPlayer;

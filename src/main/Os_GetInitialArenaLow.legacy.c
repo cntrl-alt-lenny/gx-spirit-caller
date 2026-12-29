@@ -1,5 +1,6 @@
+#include "game/system_start.h"
+
 extern int gOsExtendedArenaEnabled;
-extern unsigned int OS_GetConsoleType(void);
 void *Os_GetInitialArenaLow(unsigned int area) {
     switch (area) {
     case 0: return (void *)0x022d2980;

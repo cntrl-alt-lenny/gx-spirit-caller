@@ -1,8 +1,7 @@
 #include "game/ov002_turn.h"
+#include "game/ov002_duel_link.h"
 
 extern void Ov002_CopyDuelBytes(void *destination, void *source, int size);
-extern int Ov002_SendDuelLinkData(void *packet, int byteCount);
-extern void Ov002_AdjustLinkMessageBalance(int message, int sending);
 
 /* A header of -1 omits the second halfword. Payload lengths are in bytes. */
 void Ov002_SendLinkMessage(int message, int header, void *payload, int bytes) {

@@ -1,22 +1,13 @@
 #include "../game/ov002_ai.h"
 #include "../game/ov002_turn.h"
+#include "../game/ov002_ai_event.h"
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_prediction.h"
+#include "../game/ov002_summon_rules.h"
 
 #define SUMMON_USED(player) \
     ((SLOT(player, PLAYER_EFFECTS).flags >> PLAYER_SUMMON_USED_BIT) & 1)
-
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int Ov002_CanSetMonster(int player);
-extern int Ov002_IsNormalSummonAllowed(int player);
-extern int Ov002_AiCanAffordChainEnergy(int player);
-extern int Ov002_AiFindPreferredTribute(int player, int forSummon);
-extern int Ov002_AiCompareBoards(int player);
-extern int Ov002_AiGetPredictedBattleDamage(int player);
-extern int Ov002_AiPickSummonForBattle(int player, int tributeFilter);
-extern int Ov002_AiPickMonsterToSummonOrSet(int player, int *setMonster);
-extern int Ov002_AiTryMainPhaseOneCards(int player);
-extern int Ov002_AiTryEffectsAndFlips(int player);
-extern int Ov002_AiStartSummonOrFlipTribute(int player, int handIndex, int setMonster);
-extern int Ov002_AiTryPriorityNormalSummon(int player);
 
 /* Summon for the coming battle, then try effects and cards. Returns 1 when finished. */
 int Ov002_AiRunPreBattleSummons(void) {

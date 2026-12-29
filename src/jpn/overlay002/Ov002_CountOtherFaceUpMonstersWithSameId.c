@@ -1,8 +1,7 @@
 #include "../game/ov002_battle.h"
 #include "../game/ov002_effects.h"
-
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_SlotMatchesCardId(int a, int b, int c);
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_slot_stats.h"
 
 /* Counts other face-up monsters of the same name on both sides, leaving out those with flag bit 1
  * or 2. A face-down or empty source gives 0. */

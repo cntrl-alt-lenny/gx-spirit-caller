@@ -1,5 +1,6 @@
 /* Object3d_Create: allocate a record (Object3d_FindFree), zero it, copy the
  * model to its start, then hand it to Object3d_Activate. Null/alloc-fail -> return 0. */
+#include "../game/object_model.h"
 #include "../game/object3d.h"
 #include <nitro/mi.h>
 

@@ -1,13 +1,11 @@
 #include "../game/ov002_duel.h"
-
-extern char gOv002_Duel_DeckCount[];
-extern void Ov002_SwapCardWords(Ov002CardWord *a, Ov002CardWord *b);
+#include "../game/ov002_piles.h"
 
 void Ov002_ReverseDeck(int player)
 {
     int offset = (player & 1) * (int)sizeof(Ov002Player);
     int i = 0;
-    int count = *(int *)(gOv002_Duel_DeckCount + offset);
+    int count = (int)gOv002_Duel.players[player & 1].deckCount;
     int half = count / 2;
     Ov002CardWord *deck;
     Ov002CardWord *card;

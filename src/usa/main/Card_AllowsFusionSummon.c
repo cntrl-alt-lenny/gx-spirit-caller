@@ -1,13 +1,16 @@
-int Card_AllowsFusionSummon(int a0) {
-    switch (a0) {
-    case 0x15b1:
-    case 0x15b4:
-    case 0x15f9:
-    case 0x15fa:
+#include "game/card_ids.h"
+#include "../game/card_rules.h"
+
+int Card_AllowsFusionSummon(int cardId) {
+    switch (cardId) {
+    case XY_DRAGON_CANNON:
+    case XYZ_DRAGON_CANNON:
+    case XZ_TANK_CANNON:
+    case YZ_TANK_DRAGON:
     case 0x1953:
     case 0x1954:
     case 0x1a6d:
-    case 0x1a6e:
+    case ELEMENTAL_HERO_AQUA_NEOS:
     case 0x1a6f:
     case 0x1b4c:
     case 0x1b4d:

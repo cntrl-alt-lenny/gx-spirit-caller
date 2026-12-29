@@ -2,6 +2,9 @@ struct Ov002BoardMarkers;
 struct Ov002Dialog;
 #include "game/ov002_turn.h"
 #include "game/ov002_view.h"
+#include "game/ov002_dialog.h"
+#include "game/ov002_field_selection.h"
+#include "game/ov002_request.h"
 
 enum { FRAMES_PER_SECOND = 60, WARNING_FRAMES = 21 * FRAMES_PER_SECOND };
 
@@ -17,15 +20,8 @@ typedef struct {
 extern TimerSettings gSharedState;
 extern struct Ov002Dialog gOv002_Dialog;
 extern Ov002BoardView gOv002_BoardView;
-extern int Ov002_IsDialogBlocking(struct Ov002Dialog *dialog);
-extern void Ov002_RequestDialogClose(struct Ov002Dialog *dialog);
-extern int Ov002_IsWaitingForPlayer(int player);
-extern void Ov002_ClearSelectionAction(void);
-extern void Ov002_ClearSelectableMasks(Ov002BoardMarkers *board);
-extern void Ov002_EndDuelWithPlayerLoss(int loser);
 struct SoundEntry;
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
-extern void Ov002_MarkDuelTimeUp(void);
 
 static inline long isStatusNegative(void) {
     return gOv002_DuelStatus.unk3C < 0;

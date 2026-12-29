@@ -12,6 +12,18 @@
 #ifndef GAME_OV004_CORE_H_
 #define GAME_OV004_CORE_H_
 
+#include "../game/story_events.h"
+#include "../game/scene.h"
+#include "../game/touch.h"
+#include "../game/save_io.h"
+#include "../game/vram_reset.h"
+#include "../game/link_packets.h"
+#include "../game/text.h"
+#include "../game/graphics_file.h"
+#include "../game/file_io.h"
+#include "../game/cell_animation.h"
+#include "../game/card_text.h"
+#include "../game/card_stats.h"
 extern const char *gOv004_WorldTypes[3];
 
 #include "game/card_files.h"
@@ -385,23 +397,15 @@ extern int Wh_GetState(void);                 /* the state of the wireless part,
 /* What a console says about itself, while it waits or joins. */
 extern void Wh_SetGameInfo(const void *info, int open);
 
-/* The six give back the banks of video memory that GX_SetBankForBG and the others took. */
-extern int Vram_ResetTexturePaletteBanks(void);
-extern int Vram_ResetTextureBanks(void);
-extern int Vram_ResetObjExtPaletteBanks(void);
-extern int Vram_ResetBgExtPaletteBanks(void);
-extern int Vram_ResetObjBanks(void);
-extern int Vram_ResetBgBanks(void);
-
 /* Either kind of connection. */
-extern void Link_SetKind(int kind);            /* LINK_KIND_... */
+/* Link_SetKind  LINK_KIND_... */
 extern int Link_GetKind(void);                 /* which one */
 enum { LINK_KIND_NONE, LINK_KIND_WIRELESS, LINK_KIND_WIFI };
-extern int Link_IsConnected(void);                 /* is it still connected? */
-extern int Link_GetSignalStrength(void);                 /* the strength of the signal */
+/* Link_IsConnected  is it still connected? */
+/* Link_GetSignalStrength  the strength of the signal */
 extern int Link_IsHost(void);                 /* is this console the first one? */
-extern int Link_Send(int channel, void *data, int size);  /* sends */
-extern int Link_Receive(int channel, void *out);            /* receives */
+/* Link_Send  sends */
+/* Link_Receive  receives */
 
 /* What the duel has to know about both players: the first index is the player's place there. */
 extern s8 gSharedState_NameLanguages[PLAYERS];               /* the language of the next */
@@ -416,19 +420,12 @@ extern void Duel_SetDeck(int player, const void *source);   /* a deck for the du
 extern void Duel_GetDeck(int player, void *destination);
 extern int Recipe_Load(int group, int index, struct NamedDeck *recipe);
 
-/* Parts of the saved game that the code reaches by their own addresses. The one without
- * a size gives the order of loads that the original has. */
-extern char gSave_Name[];                    /* gSave.name */
-extern char gSave_DeckName[];                    /* .deckName */
-extern DeckCards gSave_DeckCards;                      /* the deck */
-#include "save_player.h"
 typedef struct DwcUserData WifiUserRecord;
-#include "../game/saved_user.h"
 /* Where scenes leave results for others, at the end of gSharedState. */
 extern struct { char pad00[0x60]; u16 newCard; } data_02104ccc;
 extern struct { char pad00[0x68]; u16 wifiExperience, experience, points; } data_02104dcc;
 
-extern int Save_Write(void);                 /* saves the game */
+/* Save_Write  saves the game */
 extern int Save_HasError(void);                 /* not 0: that did not work */
 extern int Save_ReadFriends(Friend *friends);      /* loads the friends */
 extern int Save_WriteFriends(Friend *friends);      /* saves them */
@@ -438,49 +435,43 @@ extern int DWC_IsEqualFriendData(const void *left, const void *right);
 
 /* Cards */
 extern char *Card_GetName(int id);           /* its name */
-extern int Card_GetDeckLimit(int id);             /* how many a deck may have */
+/* Card_GetDeckLimit  how many a deck may have */
 /* Both console and friend selection use the full return register. */
 /* A byte result changes the comparison in both choice handlers. */
 extern int Card_GetOwnedCount(int id);             /* how many the player has */
 #define MAX_COPIES 3
-extern void Card_Give(int id, int count); /* gives it to the player */
+/* Card_Give  gives it to the player */
 extern void Card_Take(int id, int count); /* takes it away */
 extern void Card_SetOldGameTradeMark(int card, int enabled);
-extern void *Card_LoadSmallPicture(int id);           /* loads its small picture; 0: the colours */
-extern int Card_GetPasswordPrice(int card);             /* its price */
+/* Card_LoadSmallPicture  loads its small picture; 0: the colours */
+/* Card_GetPasswordPrice  its price */
 #define OLD_GAME_PRICE(card) (Card_GetPasswordPrice(card) * 7 / 10)
 
 /* The page with the text of a card, on two layers. */
 struct CardTextState;
-extern struct CardTextState *CardText_GetState(void);                /* is it shown? then the card */
-extern void CardText_Init(int background, int foreground);  /* sets it up */
-extern int CardText_IsEnabled(void);                 /* there is a card */
-extern int CardText_IsVisible(void);                 /* is it shown? */
-extern void CardText_SetVisible(int active);           /* shows or hides it */
-extern void CardText_SetCard(int id);            /* the text of this card */
-extern int CardText_HasMore(void);                 /* is there more text? */
-extern void CardText_TurnPage(void);                /* turns the page */
-extern int CardText_Update(void);                 /* updates */
-extern int CardText_Draw(void);                 /* draws */
+/* CardText_GetState  is it shown? then the card */
+/* CardText_Init  sets it up */
+/* CardText_IsEnabled  there is a card */
+/* CardText_IsVisible  is it shown? */
+/* CardText_SetVisible  shows or hides it */
+/* CardText_SetCard  the text of this card */
+/* CardText_HasMore  is there more text? */
+/* CardText_TurnPage  turns the page */
+/* CardText_Update  updates */
+/* CardText_Draw  draws */
 
 /* More of the sprites, and other things. */
-extern void Touch_GetStartPoint(int *x, int *y);      /* where the stylus was put down */
+/* Touch_GetStartPoint  where the stylus was put down */
 extern Sprite *SpriteList_GetAffine(int engine, int index);  /* the matrix of turned sprites */
-extern int File_Exists(const char *path);     /* is there such a file? */
-extern void Text_LoadFontsTo(int mask, char *dst, int unused);   /* loads them to that place */
+/* File_Exists  is there such a file? */
+/* Text_LoadFontsTo  loads them to that place */
 #define FONT_MEMORY_SIZE 0x80000
-extern void Text_LoadFonts(int mask);
 struct GraphicsFile;
-extern unsigned short *GraphicsFile_GetPalette(struct GraphicsFile *file);         /* the colours in a background file */
-/* Like SpriteList_AddCell, but the next frame of an animation. */
-extern Sprite *SpriteList_AddAnimation(int engine, CellAnimation *anim, int *position,
-        u16 affineIndex,
-    int doubleSize, void *matrix, int order, int priority, int pictureOffset, int palette,
-    int mode, int mosaic);
+/* GraphicsFile_GetPalette  the colours in a background file */
 extern void Scene_SetFunction(SceneStep scene);     /* goes to a scene */
-extern void Overlay_Request(int first, int second, SceneStep start);     /* the same */
-extern int Scene_ReturnToPrevious(void);                 /* back to the scene before */
-extern int Duel_RunScene(void);                 /* the duel */
+/* Overlay_Request  load the overlays before switching to the next scene */
+/* Scene_ReturnToPrevious  back to the scene before */
+/* Duel_RunScene  the duel */
 extern void MI_CpuCopy8(const void *src, void *dst, int size);
 
 /* Pixels per step of the scroll bar. */
@@ -518,16 +509,19 @@ typedef struct {
     SpriteFiles endings;
     u32 unk10;
 } SpriteEndingTable;
+extern const SpriteEndingTable gOv004_SpriteFileEndings;
 
 typedef struct {
     CursorFlips flips;
     u32 unk10;
 } SearchCursorTable;
+extern const SearchCursorTable gOv004_SearchCursorFlips;
 
 typedef struct {
     CursorFlips flips;
     u32 unk10, unk14;
 } ConsolesCursorTable;
+extern const ConsolesCursorTable gOv004_ConsolesCursorFlips;
 
 typedef struct {
     unsigned long long powers[12];

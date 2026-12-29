@@ -1,4 +1,5 @@
 /* Queue the command and its words together. Flush first if the whole command will not fit. */
+#include "game/model_resources.h"
 #include <nitro/mi.h>
 
 struct Buf {
@@ -7,7 +8,6 @@ struct Buf {
 };
 extern struct Buf *gG3dGeBuffer;
 extern volatile int gNNS_G3dGeIsSendingDL;
-extern void NNS_G3dGeWaitSendDL(void);
 extern void NNS_G3dGeFlushBuffer(void);
 
 void NNS_G3dGeBufferOP_N(int command, void *parameters, int n) {

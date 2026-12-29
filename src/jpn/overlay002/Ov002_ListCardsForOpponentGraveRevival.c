@@ -1,7 +1,7 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/card_text.h"
+#include "../game/ov002_summon_rules.h"
 
-extern int Card_IsMonster(int id);
-extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
 extern char gOv002_Duel_GraveCount[];
 
 void Ov002_ListCardsForOpponentGraveRevival(int player, int unusedCard, int unusedArg) {
@@ -11,6 +11,7 @@ void Ov002_ListCardsForOpponentGraveRevival(int player, int unusedCard, int unus
     int other = 1 - player;
 
     i = 0;
+    /* Keep the byte offsets for graveCount to match the indexed loads. */
     if (*(u32 *)(gOv002_Duel_GraveCount + (other & 1) * (int)sizeof(Ov002Player)) <= i) {
         return;
     }

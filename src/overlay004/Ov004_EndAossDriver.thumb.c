@@ -1,4 +1,5 @@
 #pragma thumb on
+#include "game/ov004_wifi_scene.h"
 #include "ov004_aoss.h"
 
 /* Shuts the driver down and gives its memory back: 0 for message 20, -1 for any
@@ -6,7 +7,7 @@
 int Ov004_EndAossDriver(void) {
     int running = 1;
     int result = -1;
-    u32 message;
+    void *message;
     int irq;
 
     if (gOv004_AossFreeFunc == 0) {
@@ -17,7 +18,7 @@ int Ov004_EndAossDriver(void) {
     }
     do {
         OS_ReceiveMessage(&gOv004_AossMessageQueue, &message, 1);
-        switch (message) {
+        switch ((u32)message) {
         case 4:
         case 5:
             break;

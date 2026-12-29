@@ -1,4 +1,3 @@
-/* Gt2_CloseOnProtocolError: thunk — `Gt2_CloseAndNotify(connection, 7, 2)`. */
 #include "game/datagrams.h"
 
 int Gt2_CloseOnProtocolError(Gt2Connection *connection) {

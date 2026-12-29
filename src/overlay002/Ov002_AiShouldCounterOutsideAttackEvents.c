@@ -1,6 +1,5 @@
 #include "game/ov002_ai.h"
-
-extern int Ov002_AiShouldCounterOpposingThreat(Ov002Effect *effect, Ov002Effect *previous);
+#include "game/ov002_ai_event.h"
 
 int Ov002_AiShouldCounterOutsideAttackEvents(Ov002Effect *effect, Ov002Effect *previous) {
     int eventCount = EFFECTS.eventCount;

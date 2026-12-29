@@ -1,7 +1,6 @@
 #include "game/ov002_command_ids.h"
 #include "game/ov002_effects.h"
-
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
+#include "game/ov002_queue.h"
 
 /* Removes the link from the source to the slot; source has the player in the low byte and the slot
  * in the high byte. */

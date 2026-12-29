@@ -1,10 +1,10 @@
+#include "game/gs_sockets.h"
 #include "game/system_values.h"
 
 #include <runtime/string.h>
 
 #include "game/datagrams.h"
 
-extern unsigned char gGsAvailabilityAddress_Ip[];
 
 /* Only accept flags from the expected server and port. */
 int Gs_ParseAvailabilityReply(signed char *reply, int len, unsigned char *sender, int *out) {
@@ -14,7 +14,7 @@ int Gs_ParseAvailabilityReply(signed char *reply, int len, unsigned char *sender
     if (len < 7) {
         return 1;
     }
-    if (memcmp(&from->address, gGsAvailabilityAddress_Ip, 4) != 0) {
+    if (memcmp(&from->address, &gGsAvailabilityCheck.server.address, 4) != 0) {
         return 1;
     }
     if (from->port != gGsAvailabilityCheck.server.port) {

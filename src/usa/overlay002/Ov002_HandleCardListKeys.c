@@ -1,19 +1,14 @@
 struct Ov002ActionMenu;
 struct Ov002ListView;
 #include "../game/ov002_list_view.h"
+#include "../game/ov002_list_actions.h"
 
 extern struct { char pad[0x54]; unsigned short pressed, repeat; } gKeys;
 extern struct Ov002ActionMenu gOv002_ActionMenu;
 extern struct { char pad[0xd0]; int state; } gOv002_DuelScene;
 struct SoundEntry;
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
-extern int Ov002_GetListSelectionLimit(void);
-extern int Ov002_GetCardListCount(void);
-extern void Ov002_PressDialogButton(Ov002DialogButton *button);
-extern int Ov002_IsDialogChoiceEnabled(Ov002Dialog *dialog, int index);
-extern void Ov002_DrawDialogChoice(Ov002Dialog *dialog, int index);
 extern int Ov002_GetDisplayedListSelectionOrder(Ov002Dialog *dialog, int index);
-extern void Ov002_SortCardList(Ov002Dialog *dialog, int mode);
 extern void Ov002_ToggleCardText(struct Ov002ActionMenu *menu);
 
 void Ov002_HandleCardListKeys(Ov002Dialog *dialog) {

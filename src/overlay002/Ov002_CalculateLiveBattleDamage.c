@@ -1,4 +1,4 @@
-extern void Ov002_ComputeBattleDamage(int apply, int cached);
+#include "game/ov002_battle.h"
 
 void Ov002_CalculateLiveBattleDamage(int apply) {
     Ov002_ComputeBattleDamage(apply, 0);

@@ -1,5 +1,6 @@
 #include "game/ov002_effects.h"
 #include "game/card_ids.h"
+#include "game/ov002_end_phase.h"
 
 void Ov002_ExpireTurnEffects(void) {
     int index, player, slot, otherSlot;

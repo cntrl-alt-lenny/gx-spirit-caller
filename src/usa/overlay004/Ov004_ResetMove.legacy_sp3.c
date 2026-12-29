@@ -1,6 +1,5 @@
+#include "../game/wireless_library.h"
 #include "ov004_wifi.h"
-
-extern u16 WM_GetNextTgid(void);
 
 void Ov004_ResetMove(void) {
     Ov004_SetWhGameId(gOv004_MoveWork->game.gameId);

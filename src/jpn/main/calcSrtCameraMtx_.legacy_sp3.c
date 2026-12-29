@@ -1,3 +1,5 @@
+#include "../game/matrix_ops.h"
+#include "../game/model_commands.h"
 #include "../game/model_matrices.h"
 
 #include <nitro/fx_mtx.h>
@@ -11,13 +13,11 @@ typedef struct {
 } Scale_021a18b8;
 
 extern Scale_021a18b8 gG3dGlobal;
-extern int gNNS_G3dGlb_CameraMtx;
 extern MtxFx43 gNNS_G3dGlb_InvSrtCameraMtx;
 
 struct Matrix43;
 extern void MTX_Concat43(struct Matrix43 *left, struct Matrix43 *right, struct Matrix43 *out);
 extern void MTX_ScaleApply43(MtxFx43 *src, MtxFx43 *dst, fx32 x, fx32 y, fx32 z);
-extern int MTX_Inverse43(const MtxFx43 *src, MtxFx43 *dst);
 
 void calcSrtCameraMtx_(void) {
     /* the rotation is followed by the translation: together a 4x3 matrix */

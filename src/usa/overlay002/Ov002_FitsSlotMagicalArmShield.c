@@ -1,8 +1,6 @@
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_battle.h"
 
-extern int Ov002_CanChangeControl(int player, int slot, int cardId);
-
 /* An opposing face-up monster, not the attacker, that can be targeted, taken over and is not
  * immune. */
 int Ov002_FitsSlotMagicalArmShield(Ov002Effect *effect, int player, int slot) {
@@ -17,7 +15,7 @@ int Ov002_FitsSlotMagicalArmShield(Ov002Effect *effect, int player, int slot) {
     row = PLAYER_OFFSET(player);
     offset = SLOT_OFFSET(slot);
 
-    if (*(u16 *)(gOv002_Duel_SlotActive + row + offset) == 0)
+    if (ACTIVE(row, slot) == 0)
         return 0;
 
     {

@@ -1,4 +1,2 @@
-/* gNanStringLower (4 bytes): "nan", the lower-case partner of gNanUpperString. Split from the old
- * 12-byte bundle that also held the two empty strings now in gEmptyWideText.c.
- */
+/* Lower-case NaN text used by double2hex and float2str. */
 char gNanStringLower[4] = "nan";

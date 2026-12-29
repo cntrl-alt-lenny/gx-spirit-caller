@@ -1,3 +1,4 @@
+#include "game/dwc_data.h"
 #include "game/dwc_match.h"
 
 int DwcData_SetReceiveBuffer(int playerId, unsigned char *buffer, int size) {

@@ -1,3 +1,6 @@
+#include "game/dwc_ap.h"
+#include "game/dwc_ap_scan.h"
+#include "game/wireless_scan.h"
 #include <nitro/wcm.h>
 
 typedef struct {
@@ -18,13 +21,6 @@ typedef struct {
     char              _d0f[0x4];
     unsigned char     self;
 } game_0203e2f0_t;
-
-extern void *DwcAp_GetWorkBlock(int sel);
-extern void DwcAp_StartSearchForState(int mode);
-extern int WCM_EndSearchAsync(void);
-extern int WCM_DisconnectAsync(void);
-extern int WCM_TerminateAsync(void);
-extern void DwcAp_RecordError(int a0);
 
 int DwcAp_StepRadioCleanup(void) {
     game_0203e2f0_t *g = DwcAp_GetWorkBlock(0x10);

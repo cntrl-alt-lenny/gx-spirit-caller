@@ -1,6 +1,6 @@
 #include "game/ov002_duel.h"
-
-extern int Card_IsMonster(int id);
+#include "game/card_text.h"
+#include "game/ov002_card_search.h"
 
 int Ov002_CountMonstersInDeck(int player) {
     u32 i = 0;

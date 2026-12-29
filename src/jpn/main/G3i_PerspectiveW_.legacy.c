@@ -1,10 +1,9 @@
+#include "../game/display_load.h"
+#include "../game/runtime_math.h"
 #include <nitro/fx_div.h>
 
 typedef long long s64;
 typedef unsigned long long u64;
-/* These wrappers leave the hardware division result in r0 and r0/r1. */
-extern int Fx_Divide(int numerator, int denominator);
-extern s64 FX_GetDivResultFx64c(void);
 extern s64 _ll_sdiv(s64 numerator, s64 denominator);
 
 void G3i_PerspectiveW_(int a, int b, int aspect, int nearz, int farz, int scale, int load,

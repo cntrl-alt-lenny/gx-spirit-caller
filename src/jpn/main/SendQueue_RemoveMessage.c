@@ -1,3 +1,4 @@
+#include "../game/wifi_link.h"
 #include "../game/wifi_session.h"
 
 /* Takes a message out of the list and frees it, with its data unless that is to be kept. */

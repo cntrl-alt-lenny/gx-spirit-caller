@@ -1,7 +1,5 @@
 #include "game/ov002_ai.h"
-
-extern unsigned int Ov002_Random(unsigned int upperBound);
-extern void Ov002_AiGetMonsterStats(int player, int slot, int *stats);
+#include "game/ov002_prediction.h"
 
 /* Shuffle first so tied scores favour a random candidate. */
 int Ov002_AiPickMaskedMonsterByStats(int player, unsigned int mask, int attackOrder,

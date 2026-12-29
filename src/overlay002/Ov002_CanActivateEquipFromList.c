@@ -1,6 +1,5 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_FindFreeSpellZone(int self);
+#include "game/ov002_activation.h"
 
 int Ov002_CanActivateEquipFromList(Ov002Effect *effect) {
     int freeSlot;

@@ -1,5 +1,5 @@
-extern int gGatewayIpAddress;
-extern int ip_islocal(unsigned int ip);
+#include "../game/network_packets.h"
+#include "../game/cps_addresses.h"
 
 int get_targetip(int address) {
     if (ip_islocal(address)) {

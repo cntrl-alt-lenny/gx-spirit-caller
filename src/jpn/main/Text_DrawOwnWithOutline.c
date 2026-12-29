@@ -1,10 +1,5 @@
 #include "../game/text.h"
 
-/* Draws in the selected colour. */
-extern void Text_DrawOwnGlyph(TextState *text, int code, char *dst, int x, int y, int size);
-/* Draws the outline in the selected colour. */
-extern void Text_DrawOwnOutlineGlyph(TextState *text, int code, char *dst, int x, int y, int size);
-
 void Text_DrawOwnWithOutline(TextState *text, char *string, char *tiles, int x, int y, int size) {
     /* Extract both colours from one copy of the style word to keep the load order. */
     u32 style = text->style;

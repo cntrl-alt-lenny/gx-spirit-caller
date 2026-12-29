@@ -1,7 +1,7 @@
+#include "game/datagrams.h"
 #include "game/dwc_match.h"
 
 struct Gt2Socket;
-extern void Gt2_CloseAllConnections(struct Gt2Socket *socket);
 
 /* Sends the peers the list in `move`, then disconnects them. Returns 0, or the result of the
  * command that failed. */

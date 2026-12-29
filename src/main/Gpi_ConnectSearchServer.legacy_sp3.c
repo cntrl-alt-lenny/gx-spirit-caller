@@ -1,21 +1,14 @@
+#include "game/gs_sockets.h"
 #include "game/network_text.h"
 
 #include "game/buddy_service.h"
 
-typedef struct HostEntry {
-    char *name;
-    char **aliases;
-    unsigned short addrtype;
-    unsigned short length;
-    unsigned int **addr_list;
-} HostEntry;
+#include "game/host_entry.h"
 #include "game/socket_address.h"
-extern int Gs_GetSocketError(int socket);
 extern int Gs_ConnectSocket(int sock, SocketAddress *addr, unsigned char len);
 extern int Gs_OpenSocket(int family, int type, int protocol);
 struct Socket;
 extern int Gs_SetSocketBlocking(struct Socket *self, int flag);
-extern HostEntry *SOC_GetHostByName(char *name);
 extern char gGpiOutOfMemoryText[], gGpiSearchFileName[], gGpiSearchSocketCreateError[], gGpiSearchNonBlockingError[], gGpiSearchHostErrorText[], gGpiSearchAddressAssertText[], gGpiSearchSocketConnectError[];
 int Gpi_ConnectSearchServer(GpConnection **connection, GpOperation *operation) {
     GpSearch *search = operation->data;
@@ -48,7 +41,7 @@ int Gpi_ConnectSearchServer(GpConnection **connection, GpOperation *operation) {
     }
     SocketAddress addr = {0};
     addr.family = 2;
-    addr.address = **host->addr_list;
+    addr.address = **host->addresses;
     if (addr.address == 0) {
         Assert_Fail(gGpiSearchAddressAssertText, gGpiSearchFileName, 0, 0x59);
     }

@@ -10,6 +10,7 @@
 #ifndef GAME_SOUND_STATE_H_
 #define GAME_SOUND_STATE_H_
 
+#include "game/sound_fade.h"
 #include "sound_handle.h"
 
 /* ---- Identifiers ---- */
@@ -118,7 +119,7 @@ typedef struct {
     int unk2c;
     void *soundHeap;                        /* 0x30: from NNS_SndHeapCreate */
     SoundDef *defs;                         /* 0x34 */
-    void *romDmaChannel;                    /* 0x38 */
+    int romDmaChannel;                       /* 0x38 */
     char *table;                            /* 0x3c: between the header and the definitions */
     unsigned int heapSize;                  /* 0x40: of `heap` */
     unsigned int memorySize;                /* 0x44: of the caller's memory */
@@ -184,7 +185,6 @@ extern SoundEntry *gSound_MusicEntries[];        /* the music of each of the SOU
 extern int Sound_InitArchiveAndHeap(char *path, char *memory, int size, int priority,
                                     int loadPriority);
 extern void Sound_Shutdown(void);
-extern int Sound_FadeOut(unsigned int id, int frames);
 extern int Sound_SetVolume(int id, int volume, unsigned short frames);
 extern void Sound_SetEntryVolume(SoundEntry *entry, int volume, unsigned short frames);
 extern void Sound_StopLinkedEntries(SoundEntry *entry, int frames);     /* and its link */

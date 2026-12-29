@@ -1,11 +1,11 @@
 #include "game/ov002_ai.h"
+#include "game/ov002_ai_targets.h"
 
 enum { ICON_FIELD = 2, ICON_EQUIP = 3, ICON_CONTINUOUS = 4 };
 
 /* Slot flags 1 and 2: either one keeps a face-up card from being active, as in EFFECT_ACTIVE. */
 #define NOT_YET_ACTIVE(flags) ((((flags) >> 1) | ((flags) >> 2)) & 1)
 
-extern u32 Ov002_Random(u32 upperBound);
 extern u32 Card_GetIcon(int id);
 
 /* Picks one of the player's back row and field slots in the mask, or -1 without any. In order:

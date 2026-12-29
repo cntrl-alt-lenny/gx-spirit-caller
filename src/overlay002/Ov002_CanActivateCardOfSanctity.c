@@ -1,7 +1,5 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_CanRemoveSlotFromPlay(int player, int slot, int unused2);
-extern int Ov002_CountHandExceptSource(Ov002Effect *effect, int player);
+#include "game/ov002_leave_field.h"
 
 /* Needs two cards in the Deck. With the Spell/Trap table event nothing else is checked. Otherwise
  * the first other card on the field must be removable from play. With no other card there, another

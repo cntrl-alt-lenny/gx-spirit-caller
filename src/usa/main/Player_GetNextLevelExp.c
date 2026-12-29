@@ -1,3 +1,4 @@
+#include "../game/player_rewards.h"
 #include "../game/story_tables.h"
 
 /* How much experience the player needs for the level after this one; 0 for the highest, 99. */

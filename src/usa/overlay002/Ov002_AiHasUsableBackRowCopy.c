@@ -1,7 +1,6 @@
 #include "../game/ov002_ai.h"
-
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_CanActivateSlotAgainstEffect(int player, int side, int zone, Ov002Effect *other);
+#include "../game/ov002_activation.h"
+#include "../game/ov002_slot_stats.h"
 
 int Ov002_AiHasUsableBackRowCopy(int player, int targetId) {
     int i;

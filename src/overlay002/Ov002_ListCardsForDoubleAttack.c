@@ -1,9 +1,7 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Card_IsMonster(int id);
-extern int Ov002_GoesToGrave(int copy);
-extern int Ov002_GetHandCardLevel(int side, int copy);
-extern int Ov002_CountFittingSlotsOf(Ov002Effect *effect, int player);
+#include "game/card_text.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_leave_field.h"
 
 /* Tests one hand card: a monster that would go to the grave and whose Level leaves a target on the
  * player's field. The Level is stored in targets[2] first, for the test of the slots. */

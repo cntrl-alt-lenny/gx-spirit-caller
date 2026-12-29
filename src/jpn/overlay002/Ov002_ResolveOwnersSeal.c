@@ -1,12 +1,7 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_GetFittingSlots(void *effect);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource,
-        u16 kindAndParameter,
-        u16 value);
-extern void Ov002_RequestChangeControl(int player, int slot);
+#include "../game/ov002_effects.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_request.h"
 
 /* Changes the control of each fitting monster, one request at a time. Here targetIndex holds the
  * mask of the slots and dieAttempt the next slot to look at. */

@@ -1,3 +1,4 @@
+#include "game/sound_playback.h"
 #include "game/sound_state.h"
 
 /* A stopping linked entry yields only to an eligible unlinked entry.

@@ -1,4 +1,6 @@
 #include "game/ov002_effects.h"
+#include "game/ov002_field_counts.h"
+
 extern int Card_IsToon(int id);
 
 extern int Card_IsToon(int id);

@@ -1,41 +1,19 @@
+#include "game/ov002_effect_cards.h"
 #include "game/ov002_choice_ids.h"
 #include "game/ov002_turn.h"
-#include "game/card_ids.h"
+#include "game/card_text.h"
+#include "game/ov002_ai.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_dialog_text.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_prompt.h"
 
-extern char gOv002_HandCounts[];
-#define HAND_COUNT(p) (*(int *)(gOv002_HandCounts + ((p) & 1) * sizeof(Ov002Player)))
+#define HAND_COUNT(p) ((int)gOv002_Duel.players[(p) & 1].handCount)
 
 enum {
-    SOLEMN_JUDGMENT = 0x12fd,
-    HORN_OF_HEAVEN = 0x1300,
-    DNA_SURGERY = 0x1357,
-    MAGIC_DRAIN = 0x140d,
     DRAMATIC_RESCUE = 0x14b3,
-    BUBBLE_CRASH = 0x1516,
-    DARK_COFFIN = 0x1544,
-    YU_JO_FRIENDSHIP = 0x167a,
-    SPATIAL_COLLAPSE = 0x16df,
-    DNA_TRANSPLANT = 0x171f,
-    SIXTH_SENSE = 0x1739,
-    TRIAGE = 0x1932,
-    ELEMENTAL_ABSORBER = 0x1a19,
-    MAUSOLEUM_OF_THE_EMPEROR = 0x1a67
+    SIXTH_SENSE = 0x1739
 };
-
-extern char *Card_GetTypeName(int type);
-extern char *Card_GetAttributeName(int attribute);
-extern void Ov002_ShowPrompt(int player, int text);
-extern void Ov002_ShowOpponentSelection(int player, int selection);
-extern int Ov002_AskYesNo(int text);
-extern int Ov002_AskYesNoAboutCard(int question, int copy);
-extern int Ov002_AskFromFourOptions(int text, int first, int second, int third, int fourth,
-        u32 flags);
-extern int Ov002_FindCopyByCardId(int a, unsigned int b);
-extern int Ov002_CountMonsters(int player);
-extern int Ov002_GetEffectOptionMessage(int id, int index);
-extern int Ov002_AiHasSpellDiscardCandidate(int player);
-extern int Ov002_AiGuessHandCardKind(int player, int handIndex);
-extern void Ov002_FormatDialogNumber(char *destination, const char *format, int value);
 
 int Ov002_RunCardPromptRequest(int player, int effectId, int value) {
     char message[256];

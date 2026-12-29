@@ -1,4 +1,5 @@
 #include "../game/ov002_battle.h"
+#include "../game/ov002_activation.h"
 
 /* The attacked card must be face up in Defense Position. */
 int Ov002_CanActivateAgainstFaceUpDefender(void) {

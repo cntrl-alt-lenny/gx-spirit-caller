@@ -1,12 +1,8 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_CountMonsters(int player);
-extern void Ov002_RequestCardPrompt(int player, int effectId);
-extern int Ov002_GetEffectOptionMessage(int id, int index);
-extern void Ov002_ShowOpponentSelection(int player, int selection);
-extern void Ov002_RequestRandomDiscard(int player, int opposingEffect, int count);
-extern void Ov002_RequestChooseEffectTarget(int player, int effectId, int value);
-extern int Ov002_DestroySlot(Ov002Effect *effect, int player, int slot);
+#include "game/ov002_dialog_text.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_request.h"
 
 /* The opponent chooses: discard one random card, or pick one of their monsters to be destroyed. */
 int Ov002_ResolveDarkCoffin(Ov002Effect *effect) {

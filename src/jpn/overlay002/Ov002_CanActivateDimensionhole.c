@@ -1,6 +1,5 @@
 #include "../game/ov002_effect_steps.h"
-
-extern u32 Ov002_FindCard(u32 copy);
+#include "../game/ov002_card_search.h"
 
 /* Only as an off-field trigger. The value holds a copy number from bit 3 up: that copy must be
  * removed from play, with 0x40 in the low byte of its removed value. */

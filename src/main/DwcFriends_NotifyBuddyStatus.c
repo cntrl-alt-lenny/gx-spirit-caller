@@ -1,3 +1,4 @@
+#include "game/dwc_friends.h"
 #include "game/dwc_session.h"
 
 /* What the status event of the presence server brings. */
@@ -7,7 +8,6 @@ typedef struct GpStatusEvent {
     int buddyIndex; /* 0x08 */
 } GpStatusEvent;
 
-extern int DwcFriends_FindFriendIndex(int key);
 extern int Gp_GetBuddyStatus(GpConnection **connection, int index, GpBuddyStatus *out);
 
 /* Fetch status by local GP buddy index. Pass the saved friend-list index to the callback. */

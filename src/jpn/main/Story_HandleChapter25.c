@@ -1,4 +1,5 @@
 /* Chapter 25. Its first part opens the northern part of the map for its duel. */
+#include "../game/story_chapters.h"
 #include "../game/system_calls.h"
 
 void Story_HandleChapter25(StoryRequest *event) {

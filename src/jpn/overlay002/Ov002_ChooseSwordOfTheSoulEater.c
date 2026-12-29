@@ -1,12 +1,11 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/ov002_choose_targets.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_queue.h"
 
 enum { TARGET_CHOSEN = 10 };
 
 extern int Card_IsToken(int id);
-extern int Ov002_IsNormalMonsterInSlot(int player, int slot);
-extern void Ov002_QueueSetSlotCounter(int player, int slot, int value);
-extern void Ov002_TributeOwnSlot(int player, int slot);
-extern int Ov002_ChooseEquipTarget(Ov002Effect *effect, Ov002Effect *previous);
 
 static inline int highByte(int packed) {
     return (u8)((u16)packed >> 8);

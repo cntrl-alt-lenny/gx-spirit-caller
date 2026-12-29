@@ -1,19 +1,16 @@
 #include "../game/ov002_battle.h"
 #include "../game/ov002_effect_steps.h"
+#include "../game/ov002_display_commands.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_selection.h"
 
 /* No card can answer this event, see Ov002_CanReplyToChainLink. */
 enum { EVENT_FORCED_ACTIVATION = 34 };
 
 extern unsigned int Card_GetType(int id);
-extern void Ov002_FlipCardByEffect(const Ov002Effect *effect, int player, int slot, int checkFlip);
-extern int Ov002_TryDestroySlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_ReturnSlotToDeck(Ov002Effect *effect, int player, int slot);
-extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern void Ov002_QueueSendCardId(int player, int cardId);
-extern void Ov002_QueueDeckShuffle(int player);
-extern void Ov002_QueueWait(int threshold);
-extern void Ov002_QueueEffectWithoutValue(int trigger, int copy);
-extern int Ov002_CanPlaySetSlotById(int side, int slot, int id);
 
 /* Reveal the target. Try to activate an unprotected Trap or try to destroy it in
  * a later step if unusable. Turn other cards back down. If the source remains,

@@ -1,14 +1,8 @@
+#include "../game/texture_vram.h"
 #include <nitro/gx.h>
 #include <nitro/mi.h>
 
 #include "../game/object3d.h"
-
-typedef struct {
-    char pad[0x914];
-    u32 rangeCount;
-} StateAlias;
-
-extern StateAlias data_0218dae8;
 
 int TextureVram_Init(u16 textureBanks, u16 paletteBanks, u32 compressedEnd, u32 compressedStart, u32 paletteStart) {
     TextureVram *state = &gTextureVram;
@@ -16,7 +10,7 @@ int TextureVram_Init(u16 textureBanks, u16 paletteBanks, u32 compressedEnd, u32 
     GX_SetBankForTex(textureBanks);
     GX_SetBankForTexPltt(paletteBanks);
     Fill32(0, state, sizeof(*state));
-    data_0218dae8.rangeCount = 1;
+    state->rangeCount = 1;
     switch (textureBanks) {
     case 0:
         state->ranges[0].end = 0;

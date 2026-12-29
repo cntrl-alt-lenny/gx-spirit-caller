@@ -2,6 +2,9 @@
 #include "game/ov002_battle.h"
 #include "game/ov002_summon.h"
 #include "game/ov002_chain.h"
+#include "game/ov002_field_selection.h"
+#include "game/ov002_slot_stats.h"
+#include "game/ov002_summon_rules.h"
 
 /* The turn state seen from 0x1000 bytes into DUEL: the selection under way. */
 typedef struct {
@@ -18,20 +21,11 @@ typedef struct {
 #define SELECTION (*(SelectionView *)&TURN)
 enum { SELECT_MAIN = 2, SELECT_ATTACKER, SELECT_SUMMON = 6 };
 
-extern char gOv002_HandCounts[];
-#define HAND_COUNT(p) (*(u32 *)(gOv002_HandCounts + ((p) & 1) * sizeof(Ov002Player)))
+#define HAND_COUNT(p) (gOv002_Duel.players[(p) & 1].handCount)
 
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_GetHandActionMask(int id, int player, int handIndex);
 /* Both slot functions take u16 card IDs. Narrowing here adds two shifts before each call. */
 extern int Ov002_GetMonsterActionMask(int card, int player, int slot);
 extern int Ov002_GetSpellTrapActionMask(int cardId, int player, int slot);
-extern int Ov002_GetEventActionMask(int player, int area, u32 index);
-extern int Ov002_GetChainReplyActionMask(Ov002Effect *previousLink, int player, int area,
-        u32 index);
-extern int Ov002_GetAreaViewMask(int player, int area);
-extern int Ov002_GetAreaEffectMask(int player, int area);
-extern int Ov002_GetNormalSummonOrSetMaskByMode(int player, int copy, int mode, int option);
 
 /* The actions the current selection offers for the card at index in the player's area. */
 int Ov002_GetSelectionActionMask(int player, int area, u32 index) {

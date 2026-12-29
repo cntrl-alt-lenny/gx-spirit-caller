@@ -1,8 +1,7 @@
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_battle.h"
+#include "../game/ov002_card_search.h"
 
-extern int Ov002_FindLastInGraveById(int player, int cardId);
-extern int Ov002_CanRemoveFromGrave(int player, int gravePlayer);
 extern int Card_IsInCard6826Group(int card);
 extern int Card_IsPhantomBeast(int card);
 

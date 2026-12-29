@@ -1,6 +1,7 @@
 /* A double in decimal, as at most 32 digits 0 to 9, rounded when it needs more: its mantissa
  * without the trailing zero bits, times a power of two. A first digit 'N' or 'I' marks NaN or
  * infinity. */
+#include "game/runtime_math.h"
 #include "game/base_ten.h"
 
 typedef unsigned long long u64;
@@ -10,14 +11,7 @@ typedef union {
     u64 bits;
 } Double;
 
-extern int __signbitd(double x);
-extern int __fpclassifyd(double value);
-extern double Runtime_SplitDoubleExponent(double x, int *eptr);
-extern double Runtime_ScaleDoubleByPowerOfTwo(double x, int n);
 extern unsigned char __msl_generic_count_bits64(u64 value);
-extern void __two_exp(BaseTen *out, int exponent);
-extern void __ull2dec(BaseTen *out, u64 value);
-extern void __timesdec(BaseTen *product, const BaseTen *left, const BaseTen *right);
 
 void __num2dec_internal(BaseTen *out, double value) {
     int exponent;

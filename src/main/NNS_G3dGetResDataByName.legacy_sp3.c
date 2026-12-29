@@ -2,6 +2,7 @@
  * dictionary. Small dictionaries are scanned; larger ones walk the
  * Patricia tree and then confirm the name. Returns the entry's data or 0.
  */
+#include "game/model_resources.h"
 #include "game/library_objects.h"
 
 static inline G3dResName *nameAt(const G3dDictionary *dict, unsigned int index) {

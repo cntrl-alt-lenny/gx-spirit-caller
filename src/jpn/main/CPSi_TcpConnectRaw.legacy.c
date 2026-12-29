@@ -1,14 +1,12 @@
 /* Sends SYN up to three times and sleeps after each until the socket's thread is woken. Without an
  * IP address of our own it does not sleep and does not try again. Returns 0 when the connection is
  * established, 1 otherwise. */
+#include "../game/secure_session.h"
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 #include <nitro/os_time.h>
 
 #include "../game/cps.h"
-
-extern unsigned int get_seqno(void);
-extern void tcp_send_handshake(CpsSocket *socket, int flags, int unused);
 
 int CPSi_TcpConnectRaw(CpsSocket *socket) {
     unsigned int retry;

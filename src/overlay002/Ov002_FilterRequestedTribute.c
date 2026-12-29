@@ -1,10 +1,10 @@
 #include "game/ov002_turn.h"
 #include "game/ov002_battle.h"
+#include "game/ov002_slot_stats.h"
+#include "game/ov002_summon_materials.h"
+#include "game/ov002_summon_rules.h"
 
 extern u16 gOv002_RequestReplyValues[];
-
-extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
-extern int Ov002_GetSlotType(int player, int slot);
 
 int Ov002_FilterRequestedTribute(int player, int area, int index) {
     int slot = area + index;

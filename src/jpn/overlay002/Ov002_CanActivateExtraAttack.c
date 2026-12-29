@@ -1,7 +1,5 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_SlotHasEffectKind(int player, int slot, int effectId, int kind);
-extern int Ov002_CanActivateOncePerTurn(Ov002Effect *effect, Ov002Effect *unusedContext);
+#include "../game/ov002_activation.h"
 
 int Ov002_CanActivateExtraAttack(Ov002Effect *effect, Ov002Effect *context) {
     Ov002CardWord *entry = &SLOT(effect->player, effect->slot).card;

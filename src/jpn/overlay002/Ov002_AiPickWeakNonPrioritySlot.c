@@ -1,10 +1,6 @@
 #include "../game/ov002_ai.h"
-
-extern unsigned int Ov002_Random(unsigned int upperBound);
-extern int Ov002_AiIsPriorityCard(int id, int excludeConditional);
-extern int Ov002_AiPickMaskedMonsterByStats(int player, unsigned int mask, int attackOrder,
-        int defenceOrder);
-extern int Ov002_AiPickRandomSlot(int player, unsigned int mask);
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_prediction.h"
 
 int Ov002_AiPickWeakNonPrioritySlot(int player, unsigned int mask) {
     int candidates[FIELD_SLOT + 1];

@@ -1,16 +1,10 @@
 #include "game/ov002_duel.h"
 #include "game/ov002_effect.h"
+#include "game/ov002_ai_targets.h"
+#include "game/ov002_prompt.h"
 
 #include "game/ov002_chain.h"
 #include "game/ov002_battle.h"
-extern int gOv002_PlayerTypes[];
-
-extern void Ov002_ShowFieldTargetPrompt(Ov002Effect *self, Ov002Effect *unused1);
-extern int Ov002_EffectFitsSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_CountFittingSlots(Ov002Effect *effect);
-extern void Ov002_StartSlotSelection(int player, int selectionCard, int filter);
-extern int Ov002_IsTargetPicked(void);
-extern int Ov002_AiChooseEffectTarget(Ov002Effect *effect, Ov002Effect *previous, int policy);
 
 int Ov002_ChooseDarkSpiritOfTheSilent(Ov002Effect *self, Ov002Effect *previous) {
     switch (EFFECTS.choiceState) {

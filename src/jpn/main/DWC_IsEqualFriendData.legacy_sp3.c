@@ -1,24 +1,24 @@
+#include "../game/dwc_account.h"
+#include "../game/dwc_session.h"
+
 #include <nitro/dwc_friend.h>
 
-extern int DWCi_Acc_GetGsProfileId(void *friendData);
-extern int DWCi_Acc_GetPlayerId(void *loginId);
-
 int DWC_IsEqualFriendData(void *left, void *right) {
-    int ta = DWCi_Acc_GetFlag_DataType(left);
-    int tb = DWCi_Acc_GetFlag_DataType(right);
-    if (ta != tb) {
+    int leftType = DWCi_Acc_GetFlag_DataType(left);
+    int rightType = DWCi_Acc_GetFlag_DataType(right);
+    if (leftType != rightType) {
         return 0;
     }
-    if (ta == 3) {
+    if (leftType == DWC_RECORD_PROFILE_ID) {
         return DWCi_Acc_GetGsProfileId(left) == DWCi_Acc_GetGsProfileId(right);
-    } else if (ta == 1) {
-        long long v1 = DWCi_Acc_GetUserId(left);
-        long long v2 = DWCi_Acc_GetUserId(right);
-        return (v1 == v2) && (DWCi_Acc_GetPlayerId(left) == DWCi_Acc_GetPlayerId(right));
-    } else if (ta == 2) {
-        long long v1 = DWCi_Acc_GetFriendKey(left);
-        long long v2 = DWCi_Acc_GetFriendKey(right);
-        return v1 == v2;
+    } else if (leftType == DWC_RECORD_LOGIN_ID) {
+        unsigned long long leftId = DWCi_Acc_GetUserId(left);
+        unsigned long long rightId = DWCi_Acc_GetUserId(right);
+        return (leftId == rightId) && (DWCi_Acc_GetPlayerId(left) == DWCi_Acc_GetPlayerId(right));
+    } else if (leftType == DWC_RECORD_FRIEND_KEY) {
+        unsigned long long leftKey = DWCi_Acc_GetFriendKey(left);
+        unsigned long long rightKey = DWCi_Acc_GetFriendKey(right);
+        return leftKey == rightKey;
     }
     return 0;
 }

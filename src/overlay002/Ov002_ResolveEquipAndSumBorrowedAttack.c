@@ -1,9 +1,8 @@
 #include "game/ov002_effects.h"
 #include "game/ov002_chain.h"
-
-extern int Ov002_ResolveEquipTarget(Ov002Effect *effect, Ov002Effect *unusedContext);
-extern int Ov002_GetSlotAttack(int player, int slot);
-extern void Ov002_QueueSetSlotCounter(int player, int slot, int value);
+#include "game/ov002_queue.h"
+#include "game/ov002_resolve_summon.h"
+#include "game/ov002_slot_stats.h"
 
 /* Tries to equip, then in any case stores on this slot the summed ATK, at most 65535, of the
  * face-up monsters that the player controls but the other player owns. */

@@ -1,6 +1,7 @@
+#include "../game/format_text.h"
 #include "../game/character_tables.h"
 
-#include "game/base_ten.h"
+#include "../game/base_ten.h"
 
 char *parse_format(char *format, char **args, PrintfFormat *out) {
     PrintfFormat f;

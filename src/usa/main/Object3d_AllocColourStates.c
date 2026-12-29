@@ -1,6 +1,5 @@
+#include "../game/object_animation.h"
 #include <nitro/mi.h>
-
-extern void *Memory_AllocForGroup(int size, int alignment, int group);
 
 void *Object3d_AllocColourStates(int count) {
     void *entries;

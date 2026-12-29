@@ -1,9 +1,8 @@
+#include "game/sequence_player.h"
+#include "game/sound_capture.h"
+#include "game/sound_commands.h"
+#include "game/sound_files.h"
 #include <nitro/snd.h>
-
-extern SndCommand *SND_RecvCommandReply(int a);
-extern void NNSi_SndPlayerMain(void);
-extern void NNSi_SndCaptureMain(void);
-extern void NNSi_SndArcStrmMain(void);
 
 void NNS_SndMain(void) {
     int i = 0;

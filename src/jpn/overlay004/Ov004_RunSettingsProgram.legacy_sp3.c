@@ -1,3 +1,4 @@
+#include "../game/ov004_wifi_scene.h"
 #include "ov004_wifi.h"
 
 extern void Os_WaitForVBlank(void);    /* waits for the vertical blank */

@@ -1,4 +1,5 @@
 #include "game/ov002_duel.h"
+#include "game/ov002_summon_rules.h"
 
 extern int Card_IsSpecialSummonOnly(int card);
 

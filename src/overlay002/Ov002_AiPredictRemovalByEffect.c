@@ -1,7 +1,6 @@
 #include "game/ov002_prediction.h"
 #include "game/ov002_decision_cards.h"
-
-extern int Ov002_GetSlotCardId(int player, int slot);
+#include "game/ov002_slot_stats.h"
 
 int Ov002_AiPredictRemovalByEffect(int player, int source, int target) {
     int result;

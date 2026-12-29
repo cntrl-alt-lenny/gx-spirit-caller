@@ -1,10 +1,7 @@
+#include "../game/touch_panel.h"
 #include "ov004_wifi.h"
 
 #define STYLUS_STOP_MASK 4
-
-extern void TP_RequestAutoSamplingStopAsync(void);
-extern void TP_WaitBusy(int mask);
-extern u32 TP_CheckError(u32 mask);
 
 void Ov004_EndInput(void) {
     do {

@@ -1,4 +1,5 @@
 #include "game/ov002_effects.h"
+#include "game/ov002_field_counts.h"
 
 int Ov002_CountOccupiedAttachments(int player, int targetSlot) {
     int count;

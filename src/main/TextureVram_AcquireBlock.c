@@ -1,3 +1,4 @@
+#include "game/texture_vram.h"
 #include <nitro/mi.h>
 
 #include "game/object3d.h"

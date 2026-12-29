@@ -8,6 +8,10 @@
 
 typedef void (*IrqCallback)(void *arg);
 
+/* The initial handlers take no argument. OS_SetIrqFunction also accepts callbacks. */
+typedef void (*DtcmIrqHandler)();
+enum { IRQ_HANDLER_COUNT = 22 };
+
 typedef struct {
     IrqCallback callback;
     unsigned int enabled;           /* not 0: the interrupt stays switched on after the callback */
@@ -15,6 +19,7 @@ typedef struct {
 } IrqCallbackInfo;                  /* 0xc bytes */
 
 extern IrqCallbackInfo gOsiDmaTimerCallbacks[8];
+extern unsigned short gOsiDmaTimerIrqBits[8];
 
 /* The interrupts that have come, one bit each, for OS_WaitIrq. Near the end of the fast data memory
  * (DTCM), which starts at gDtcmStart. */

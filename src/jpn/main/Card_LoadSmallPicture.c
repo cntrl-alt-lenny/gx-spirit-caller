@@ -1,13 +1,12 @@
+#include "../game/card_properties.h"
+#include "../game/save.h"
 #include "../game/memory.h"
 #include <nitro/fs.h>
 #include <nitro/os_cache.h>
 
-#include "game/fs_file.h"
+#include "../game/fs_file.h"
 typedef FsFile File;
-extern unsigned short Card_GetIndex(int id);
-extern int File_Read(struct FsFile *file, void *dst, int length);
 extern char gCardSmallPicturesPath[]; /* "card/CARD_5bg26.bin" */
-extern unsigned char gSave_CardMarks[];
 
 #define SMALL_PICTURE_SIZE 0x434
 #define FIRST_PICTURE_SIZE 0x640
@@ -34,6 +33,6 @@ void *Card_LoadSmallPicture(int id) {
     File_Read(&file, picture, size);
     FS_CloseFile(&file);
     DC_StoreRange(picture, size);
-    gSave_CardMarks[index] |= 2;
+    gSave.cardMarks[index] |= 2;
     return picture;
 }

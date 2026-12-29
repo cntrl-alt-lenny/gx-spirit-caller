@@ -1,9 +1,9 @@
 #include "../game/ov002_battle.h"
 #include "../game/ov002_summon.h"
 #include "../game/ov002_chain.h"
-
-extern int Ov002_IsTrapMonster(int player, int slot);
-extern int Ov002_CanSlotGoToGrave(int player, int index);
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_slot_stats.h"
+#include "../game/ov002_summon_materials.h"
 
 int Ov002_FilterMaterialForCard6600(int player, int area, int index) {
     Ov002Slot *entry;

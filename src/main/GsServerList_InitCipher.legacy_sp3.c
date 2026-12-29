@@ -1,3 +1,6 @@
+#include "game/buddy_service.h"
+#include "game/gs_encoding.h"
+
 typedef struct {
     char          _0[0x54];
     signed char   name[0x20];
@@ -5,9 +8,6 @@ typedef struct {
     char          _7c[0x440];
     unsigned char sbox[0x100];
 } obj_0206a984_t;
-
-extern int Runtime_GetStringLength(const char *s);
-extern void GsCipher_InitState(unsigned char *sbox, unsigned char *key, unsigned int keylen);
 
 void GsServerList_InitCipher(obj_0206a984_t *o, signed char *in, int len) {
     signed char t;

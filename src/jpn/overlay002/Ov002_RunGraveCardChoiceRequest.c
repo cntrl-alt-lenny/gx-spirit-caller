@@ -1,14 +1,9 @@
+#include "game/ov002_ai_cards.h"
 #include "../game/ov002_list.h"
 #include "../game/ov002_turn.h"
-#include "game/card_ids.h"
-
-
-enum { THE_SHALLOW_GRAVE = 0x1365 };
-
-extern void Ov002_ShowPrompt(int player, int text);
-extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
-extern Ov002CardWord *Ov002_GetChosenListCard(void);
-extern int Ov002_AiChooseOneListCard(int player, int effectId, int filter);
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_list_actions.h"
+#include "../game/ov002_prompt.h"
 
 int Ov002_RunGraveCardChoiceRequest(int player, int effectId, int filter) {
     Ov002CardWord *ownerEntry;

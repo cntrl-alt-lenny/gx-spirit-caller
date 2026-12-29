@@ -1,7 +1,5 @@
 #include "game/ov002_chain.h"
-
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern void Ov002_QueueChangeCappedCounters(int player, int slot, int change);
+#include "game/ov002_queue.h"
 
 int Ov002_ResolveAddCountersToFittingSlots(Ov002Effect *effect) {
     int k;

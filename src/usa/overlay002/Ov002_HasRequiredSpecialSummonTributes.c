@@ -1,9 +1,8 @@
 #include "../game/ov002_summon.h"
-
-extern int Ov002_GetSpecialSummonTributeCount(int cardId);
-extern int Ov002_MatchesSpecialSummonTribute(int player, int area, int index);
-extern int Ov002_IsZoneUsable(int player, int slot);
-extern int Ov002_CountFreeMonsterZones(int player);
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_slot_stats.h"
+#include "../game/ov002_summon_materials.h"
+#include "../game/ov002_summon_rules.h"
 
 int Ov002_HasRequiredSpecialSummonTributes(int summoner, int cardId) {
     int player;

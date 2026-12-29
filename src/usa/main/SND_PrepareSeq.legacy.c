@@ -1,3 +1,4 @@
+#include "../game/sound_commands.h"
 #include <nitro/snd.h>
 
 /* data and bank are the addresses of the sequence data and of the bank; offset is where in the

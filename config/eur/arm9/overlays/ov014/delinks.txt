@@ -185,7 +185,7 @@ src/overlay014/data/ov014_clothingPaths.c:
     complete
     .data start:0x021b4f34 end:0x021b5040
 
-src/overlay014/bss/data_ov014_bss.s:
+src/overlay014/gOv014_Scene.c:
     complete
     .bss start:0x021b5040 end:0x021b5088
 

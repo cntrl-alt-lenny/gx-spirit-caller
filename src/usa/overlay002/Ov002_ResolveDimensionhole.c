@@ -1,18 +1,14 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/card_text.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_resolve.h"
 
 enum { REMOVED_FOR_RETURN = 0x40 };     /* low byte of the removed card's value */
 
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_RemoveSlotAndKeepEffects(Ov002Effect *effect, int player, int slot, int flags);
 extern int Card_IsToken(int id);
-extern int Ov002_GetSlotController(int player, int slot, int keptOnly);
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
-extern u32 Ov002_FindCard(u32 copy);
-extern void Ov002_QueueMoveCopyToSlotWithEffects(int sourcePlayer, int area, int copy,
-        int targetPlayer, int slot, int faceUp, int battlePosition);
-extern int Card_IsMonster(int id);
-extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
-extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
 
 /* When played, removes the target and notes its copy and controller in a player effect. Later that
  * note comes back in effect->value, and the card returns to the slot saved with it. */

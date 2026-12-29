@@ -1,15 +1,14 @@
+#include "game/ov002_areas.h"
 #include "game/ov002_ai.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_prediction.h"
 
 extern char gOv002_Duel_PlayerFlags[];
-extern int Ov002_CountFittingSlotsOf(Ov002Effect *effect, int player);
-extern int Ov002_AiAtRiskOfLethalAttack(int player);
-extern int Ov002_CountMonsters(int player);
-extern int Ov002_AiCompareBoards(int player);
 
 int Ov002_AiShouldClearBothMonsterRows(Ov002Effect *effect) {
     unsigned int side = effect->player;
 
-    if ((*(unsigned int *)(gOv002_Duel_PlayerFlags + (side & 1) * (int)sizeof(Ov002Player)) >> 17) &
+    if ((gOv002_Duel.players[side & 1].slots[PLAYER_EFFECTS].flags >> 17) &
             1) {
         return 0;
     }

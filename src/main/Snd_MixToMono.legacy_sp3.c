@@ -1,3 +1,4 @@
+#include "game/sound_capture.h"
 #include <nitro/mi.h>
 
 /* A SndCaptureProcess; it keeps no state. */

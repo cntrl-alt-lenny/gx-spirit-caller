@@ -1,8 +1,13 @@
 #include "game/ov002_effect_steps.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_summon_rules.h"
+
+/*
+ * Ov002_GetHandCardLevel  the copy's level, with modifiers
+ * Ov002_CanSpecialSummonCard  may this card be Special Summoned?
+ */
 
 extern int Card_IsDestinyHero(int id);
-extern int Ov002_GetHandCardLevel(int side, int copy); /* the copy's level, with modifiers */
-extern int Ov002_CanSpecialSummonCard(int player, int cardId); /* may this card be Special Summoned? */
 
 /* Lists the hand card if it is a Destiny Hero of level 4 or lower that may be summoned. */
 void Ov002_ListCardsForDSpirit(int player, int unusedEffectId, int handIndex) {

@@ -1,3 +1,4 @@
+#include "game/server_list.h"
 #include <runtime/string_compare.h>
 
 #include "game/network_tables.h"

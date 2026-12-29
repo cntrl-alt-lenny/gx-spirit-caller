@@ -1,10 +1,12 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/ov002_choose_targets.h"
+#include "../game/ov002_costs.h"
+#include "../game/ov002_events.h"
 
-extern int Ov002_GetSlotAttack(int player, int slot);
-extern int Ov002_TryDestroyFirstTarget(Ov002Effect *effect);
-extern int Ov002_DealEffectDamage(Ov002Effect *card, int side, int amount);
-extern void Ov002_BeginEventGroup(void); /* Opens a group of events. */
-extern void Ov002_EndEventGroup(void); /* Closes it. */
+/*
+ * Ov002_BeginEventGroup  Opens a group of events.
+ * Ov002_EndEventGroup  Closes it.
+ */
 
 /* Tries to destroy the face-up target. If that succeeds, requests damage to both players, the
  * opponent first: the target's ATK for Ring of Destruction, else 1000. */

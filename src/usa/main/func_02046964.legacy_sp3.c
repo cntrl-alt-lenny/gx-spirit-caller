@@ -1,6 +1,5 @@
+#include "../game/dwc_connections.h"
 #include "../game/dwc_session.h"
-
-extern int Dwc_HasPlayerConnection(int playerId);
 
 /* Is that player in the match, with a connection to this console? */
 int Dwc_IsPlayerConnected(int playerId) {

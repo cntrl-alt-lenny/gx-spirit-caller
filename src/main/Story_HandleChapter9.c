@@ -1,7 +1,7 @@
 /* Chapter 9. A menu in its script can skip the duel and move on to chapter 10. */
+#include "game/ov000_core.h"
+#include "game/story_chapters.h"
 #include "game/system_calls.h"
-
-extern u32 Ov000_GetMenuChoice(void);
 
 void Story_HandleChapter9(StoryRequest *event) {
     SavedSystem *system = SAVED_SYSTEM();

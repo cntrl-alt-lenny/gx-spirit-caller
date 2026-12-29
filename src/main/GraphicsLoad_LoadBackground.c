@@ -1,21 +1,11 @@
 /* Split a map crossing a 32-tile boundary into up to four rectangles. */
+#include "game/display_load.h"
+#include "game/vram_banks.h"
 #include "game/graphics_file.h"
 #include <nitro/gx_load.h>
 #include <nitro/os_cache.h>
 
-extern void GraphicsLoad_WriteMap(GraphicsLoadRequest *load, BackgroundBlock *block);
-extern int GraphicsLoad_GetMapBlockOffset(GraphicsLoadRequest *load, int x, int y);
-extern void Vram_LoadSubBg3Tiles(void *src, int offset, u32 size);
-extern void GX_LoadBG3Char(const void *src, unsigned int offset, u32 size);
-extern void Vram_LoadSubBg2Tiles(void *src, int offset, u32 size);
-extern void GX_LoadBG2Char(const void *src, unsigned int offset, u32 size);
 extern void GXS_LoadBG1Char(const void *src, unsigned int offset, u32 size);
-extern void GX_LoadBG1Char(const void *src, unsigned int offset, u32 size);
-extern void Vram_LoadSubBg0Tiles(void *src, int offset, u32 size);
-extern void Vram_LoadBg0Tiles(void *src, int offset, u32 size);
-extern void Vram_LoadSubBg3Map(void *src, int offset, u32 size);
-extern void Vram_LoadSubBg2Map(void *src, int offset, u32 size);
-extern void GX_LoadBG2Scr(const void *src, unsigned int offset, u32 size);
 
 int GraphicsLoad_LoadBackground(GraphicsLoadRequest *load, BackgroundBlock *block) {
     int tileStart;

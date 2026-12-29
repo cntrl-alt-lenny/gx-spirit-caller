@@ -11229,7 +11229,7 @@ gSave_PlayerTitleBits kind:bss addr:0x021059b8
 data_021059c6 kind:bss addr:0x021059c6
 gSave_DuelCounts kind:bss addr:0x021059c8
 gSave_SpiritStates kind:bss addr:0x021059cc
-data_021059ce kind:bss addr:0x021059ce
+gSave_SpiritStates_Rest kind:bss addr:0x021059ce
 gSave_SpiritStates_Points kind:bss addr:0x021059d0
 gSave_NamedDeck kind:bss addr:0x02105a4c
 gSave_DeckName kind:bss addr:0x02105a4d
@@ -11242,15 +11242,15 @@ data_02105f3c kind:bss addr:0x02105f3c
 data_02105f4c kind:bss addr:0x02105f4c
 gSave_DuelBonusSeenBits kind:bss addr:0x021064a8
 gSave_Packs kind:bss addr:0x021064b8
-data_021064b9 kind:bss addr:0x021064b9
+gSave_PackStock kind:bss addr:0x021064b9
 gSave_PackFirstDay kind:bss addr:0x021064cc
 gSave_PackPercent kind:bss addr:0x021064d0
-data_021064d1 kind:bss addr:0x021064d1
+gSave_PackNewMark kind:bss addr:0x021064d1
 data_0210673c kind:bss addr:0x0210673c
 data_0210674c kind:bss addr:0x0210674c
 gSave_PasswordPointsSpent kind:bss addr:0x021067aa
 gSave_PasswordCardsBought kind:bss addr:0x021067ac
-data_021067b4 kind:bss addr:0x021067b4
+gSave_TutorialShown kind:bss addr:0x021067b4
 gSave_TutorialRead kind:bss addr:0x021067d4
 gSave_PuzzlesShown kind:bss addr:0x021067f4
 gSave_PuzzlesPlayed kind:bss addr:0x021067fc

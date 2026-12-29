@@ -1,7 +1,6 @@
 #include "../game/ov002_ai.h"
-
-extern int Ov002_CanStillEnterBattlePhase(int player);
-extern int Ov002_CountMonstersByPosition(unsigned int side, unsigned int id);
+#include "../game/ov002_attack.h"
+#include "../game/ov002_field_counts.h"
 
 int Ov002_AiUsesFeatherShot(Ov002Effect *effect) {
     if (Ov002_CanStillEnterBattlePhase(effect->player) == 0) {

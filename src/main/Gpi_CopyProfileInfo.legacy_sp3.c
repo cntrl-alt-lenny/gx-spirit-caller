@@ -1,68 +1,73 @@
-extern void Gpi_CopyString(char *dst, char *src, int capacity);
-typedef struct {
-    char *s0, *s4, *s8, *sc, *s10, *s14;
-    int f18;
-    char s1c[0xb];
-    char s27[3];
-    int f2c, f30;
-    char s34[0x80];
-    int fb4, fb8, fbc, fc0, fc4;
-    char *sc8;
-    int fcc, fd0, fd4, fd8, fdc, fe0, fe4, fe8, fec;
-} Src;
-typedef struct {
-    char pad[8];
-    char s8[0x1f], s27[0x15], s3c[0x33], s6f[0x1f], s8e[0x1f], sad[0x4c];
-    int ffc;
-    char s100[0xb], s10b[3];
-    int f110, f114;
-    char s118[0x80];
-    int f198, f19c, f1a0, f1a4, f1a8;
-    char s1ac[0x33];
-    int f1e0, f1e4, f1e8, f1ec, f1f0, f1f4, f1f8, f1fc, f200;
-} Dst;
-void Gpi_CopyProfileInfo(Src *src, Dst *dst) {
-    if (src->s0 == 0) dst->s8[0] = 0;
-    else Gpi_CopyString(dst->s8, src->s0, 0x1f);
-    if (src->s4 == 0) dst->s27[0] = 0;
-    else Gpi_CopyString(dst->s27, src->s4, 0x15);
-    if (src->s8 == 0) dst->s3c[0] = 0;
-    else Gpi_CopyString(dst->s3c, src->s8, 0x33);
-    if (src->sc == 0) dst->s6f[0] = 0;
-    else Gpi_CopyString(dst->s6f, src->sc, 0x1f);
-    if (src->s10 == 0) dst->s8e[0] = 0;
-    else Gpi_CopyString(dst->s8e, src->s10, 0x1f);
-    if (src->s14 == 0) dst->sad[0] = 0;
-    else Gpi_CopyString(dst->sad, src->s14, 0x4c);
-    dst->ffc = src->f18;
-    Gpi_CopyString(dst->s100, src->s1c, 0xb);
-    Gpi_CopyString(dst->s10b, src->s27, 3);
-    dst->f110 = src->f2c;
-    dst->f114 = src->f30;
-    if (src->s34 == 0) dst->s118[0] = 0;
-    else Gpi_CopyString(dst->s118, src->s34, 0x80);
-    dst->f198 = src->fb4;
-    dst->f19c = src->fb8;
-    dst->f1a0 = src->fbc;
-    dst->f1a4 = src->fc0;
-    dst->f1a8 = src->fc4;
-    if (src->sc8 == 0) dst->s1ac[0] = 0;
-    else Gpi_CopyString(dst->s1ac, src->sc8, 0x33);
-    dst->ffc = src->f18;
-    dst->f110 = src->f2c;
-    dst->f114 = src->f30;
-    dst->f198 = src->fb4;
-    dst->f19c = src->fb8;
-    dst->f1a0 = src->fbc;
-    dst->f1a4 = src->fc0;
-    dst->f1a8 = src->fc4;
-    dst->f1e0 = src->fcc;
-    dst->f1e4 = src->fd0;
-    dst->f1e8 = src->fd4;
-    dst->f1ec = src->fd8;
-    dst->f1f0 = src->fdc;
-    dst->f1f4 = src->fe0;
-    dst->f1f8 = src->fe4;
-    dst->f1fc = src->fe8;
-    dst->f200 = src->fec;
+#include "game/buddy_service.h"
+
+void Gpi_CopyProfileInfo(GpProfileInfo *info, GpProfileReply *reply) {
+    if (info->nick == 0) {
+        reply->nick[0] = 0;
+    } else {
+        Gpi_CopyString(reply->nick, info->nick, sizeof(reply->nick));
+    }
+    if (info->uniqueNick == 0) {
+        reply->uniqueNick[0] = 0;
+    } else {
+        Gpi_CopyString(reply->uniqueNick, info->uniqueNick, sizeof(reply->uniqueNick));
+    }
+    if (info->email == 0) {
+        reply->email[0] = 0;
+    } else {
+        Gpi_CopyString(reply->email, info->email, sizeof(reply->email));
+    }
+    if (info->firstName == 0) {
+        reply->firstName[0] = 0;
+    } else {
+        Gpi_CopyString(reply->firstName, info->firstName, sizeof(reply->firstName));
+    }
+    if (info->lastName == 0) {
+        reply->lastName[0] = 0;
+    } else {
+        Gpi_CopyString(reply->lastName, info->lastName, sizeof(reply->lastName));
+    }
+    if (info->homepage == 0) {
+        reply->homepage[0] = 0;
+    } else {
+        Gpi_CopyString(reply->homepage, info->homepage, sizeof(reply->homepage));
+    }
+    reply->icquin = info->icquin;
+    Gpi_CopyString(reply->zipCode, info->zipCode, sizeof(reply->zipCode));
+    Gpi_CopyString(reply->countryCode, info->countryCode, sizeof(reply->countryCode));
+    reply->longitude = info->longitude;
+    reply->latitude = info->latitude;
+    /* place is inline, but copying it unconditionally drops three original instructions. */
+    if (info->place == 0) {
+        reply->place[0] = 0;
+    } else {
+        Gpi_CopyString(reply->place, info->place, sizeof(reply->place));
+    }
+    reply->birthDay = info->birthDay;
+    reply->birthMonth = info->birthMonth;
+    reply->birthYear = info->birthYear;
+    reply->sex = info->sex;
+    reply->pmask = info->pmask;
+    if (info->aim == 0) {
+        reply->aim[0] = 0;
+    } else {
+        Gpi_CopyString(reply->aim, info->aim, sizeof(reply->aim));
+    }
+    /* The repeated assignments after copying aim are present in the original. */
+    reply->icquin = info->icquin;
+    reply->longitude = info->longitude;
+    reply->latitude = info->latitude;
+    reply->birthDay = info->birthDay;
+    reply->birthMonth = info->birthMonth;
+    reply->birthYear = info->birthYear;
+    reply->sex = info->sex;
+    reply->pmask = info->pmask;
+    reply->pic = info->pic;
+    reply->occ = info->occ;
+    reply->ind = info->ind;
+    reply->inc = info->inc;
+    reply->mar = info->mar;
+    reply->chc = info->chc;
+    reply->i1 = info->i1;
+    reply->o1 = info->o1;
+    reply->conn = info->conn;
 }

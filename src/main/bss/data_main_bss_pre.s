@@ -1,6 +1,3 @@
-; Cluster A .bss wave 1 — pre-cluster (0x02102c60..0x02102d44, 10 symbols).
-; Per brief 116. mwasmarm syntax + dsd LCF auto-routing.
-
         .bss
 
         .global gSceneCallback

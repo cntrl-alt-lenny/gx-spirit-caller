@@ -30,16 +30,16 @@ int Script_AddSprite(ScriptSprite *sprite) {
 
     if (sprite->still.frame != 0) {
         offset = sprite->still.data.colourMode == 1 ? 1 : 2;
-        offset = (((int (*)[2])&gScriptSpriteSizes)[size][0] >> 3) * (((int (*)[2])gScriptSpriteSizes_Height)[size][0] >> 3) *
-            sprite->still.frame >> offset;
+        offset = (gScriptSpriteSizes[size].width >> 3) *
+            (gScriptSpriteSizes[size].height >> 3) * sprite->still.frame >> offset;
     } else {
         offset = 0;
     }
     priority = sprite->still.data.colourMode == 1
         ? (u32)sprite->still.data.paletteOffset >> 9
         : (u32)sprite->still.data.paletteOffset >> 5;
-    pack(&s, (sprite->pos.x >> 4) - (((int (*)[2])&gScriptSpriteSizes)[size][0] >> 1),
-        (sprite->pos.y >> 4) - (((int (*)[2])gScriptSpriteSizes_Height)[size][0] >> 1), sprite->priority,
+    pack(&s, (sprite->pos.x >> 4) - (gScriptSpriteSizes[size].width >> 1),
+        (sprite->pos.y >> 4) - (gScriptSpriteSizes[size].height >> 1), sprite->priority,
         sprite->blend ? 1 : 0, size, sprite->still.data.colourMode,
         offset + ((u32)sprite->still.data.pictureOffset >> 7), priority);
     if (sprite->screen == 0) {

@@ -1,4 +1,5 @@
 /* Chapter 2. Its second part closes the place of the first ship. */
+#include "../game/story_chapters.h"
 #include "../game/system_calls.h"
 
 void Story_HandleChapter2(StoryRequest *event) {

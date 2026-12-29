@@ -1,7 +1,5 @@
 #include "../game/ov002_effect_steps.h"
-
-extern void Ov002_QueueRemoveFromPlayByDeckCopy(int player, int copy, int flags);
-extern void Ov002_QueueDeckShuffle(int player);
+#include "../game/ov002_queue_moves.h"
 
 /* Removes a chosen deck card from play and keeps its copy number with this card. With nothing to
  * choose this card goes to the grave. */

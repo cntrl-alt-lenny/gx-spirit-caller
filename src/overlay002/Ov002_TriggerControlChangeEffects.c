@@ -1,18 +1,17 @@
+#include "game/ov002_decision_cards.h"
 #include "game/card_ids.h"
 #include "game/ov002_areas.h"
 #include "game/ov002_battle.h"
+#include "game/ov002_events.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_slot_stats.h"
 
 /* Ov002Node with the source as a bit field, which the code here needs to match. */
 struct Node { u16 source:16; u16 kind:4; u16 rest:12; u16 value; u16 next; };
 extern struct Node gOv002_Duel_EffectNodes[];
 
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern void Ov002_QueueIncrementOrResetSlotCounter(int player, int slot, int increment);
-extern void Ov002_QueueSetSlotCounter(int player, int slot, int value);
-extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
-
 /* For a card moving to the other side; from and to are player | slot << 8. Each Ekibyo Drakmord
- * equipped to it gets its counter updated. 0x118a and 0x11c9 trigger when they go to a Monster
+ * equipped to it gets its counter updated. Ameba and 0x11c9 trigger when they go to a Monster
  * slot with no counter in the slot they leave; the counter is then set on the new one. */
 void Ov002_TriggerControlChangeEffects(int from, int to) {
     int player = from & 0xff;
@@ -44,7 +43,7 @@ void Ov002_TriggerControlChangeEffects(int from, int to) {
         }
     }
     cardId = Ov002_GetSlotCardId(player, slot);
-    if (cardId != 0x118a && cardId != 0x11c9)
+    if (cardId != AMEBA && cardId != 0x11c9)
         return;
     if (newSlot >= MONSTER_SLOTS)
         return;

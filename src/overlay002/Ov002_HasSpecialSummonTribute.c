@@ -1,6 +1,5 @@
 #include "game/ov002_summon.h"
-
-extern int Ov002_FilterSpecialSummonTribute(int player, int area, int index);
+#include "game/ov002_summon_materials.h"
 
 int Ov002_HasSpecialSummonTribute(int summoner, int cardId) {
     int player;

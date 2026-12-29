@@ -1,3 +1,5 @@
+#include "game/runtime_math.h"
+
 typedef unsigned long long u64;
 
 void FX_InvAsync(unsigned int x) {

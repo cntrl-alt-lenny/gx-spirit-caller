@@ -1,6 +1,6 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
+#include "game/ov002_summon_rules.h"
+#include "game/ov002_target_monster.h"
 
 int Ov002_FitsSlotTributeOtherMonster(Ov002Effect *effect, int player, int targetSlot) {
     Ov002CardWord *slot;

@@ -2,8 +2,6 @@
 #include <nitro/os_sync.h>
 
 #include "game/card_service.h"
-extern int CARDi_ReadFromCache(CardRomReader *request);
-extern unsigned int CARDi_ReadRomIDCore(void);
 extern void CARDi_CheckPulledOutCore(unsigned int value);
 
 void CARDi_ReadRomSyncCore(CardService *unused) {

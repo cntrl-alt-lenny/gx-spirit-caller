@@ -2,7 +2,6 @@
 
 extern void MIi_CardDmaCopy32(unsigned int dmaNo, unsigned int src, unsigned int dest,
     unsigned int size);
-extern void CARDi_SetRomOp(unsigned int cmd, unsigned int arg);
 
 /* The read command splits the ROM address across two words. */
 void CARDi_SetCardDma(void) {

@@ -1,9 +1,9 @@
 #include "game/ov002_areas.h"
 #include "game/ov002_duel.h"
+#include "game/card_data.h"
+#include "game/ov002_list_actions.h"
 
 extern unsigned int Card_GetType(int id);
-extern unsigned int Card_GetAttribute(int id);
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 void Ov002_ListCardsForAbyssalDesignator(int player, int unused, int key) {
     unsigned int i = 0;
     u8 hi, lo;

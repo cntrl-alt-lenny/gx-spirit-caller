@@ -1,7 +1,7 @@
 #include "game/ov002_animation.h"
+#include "game/scene2d.h"
 
 struct SoundEntry;
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 
 int Ov002_UpdateHandShuffleEffect(Ov002Animation *self) {
     int state = self->step;

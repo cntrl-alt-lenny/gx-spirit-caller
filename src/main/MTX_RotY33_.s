@@ -1,5 +1,3 @@
-; MTX_RotY33_ — brief 219: Thumb-mode leaf, struct-init variant.
-
         .text
         .global MTX_RotY33_
         .thumb

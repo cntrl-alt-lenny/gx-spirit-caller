@@ -1,4 +1,4 @@
-extern int DwcAp_DecodeBase64Char(unsigned int c);
+#include "game/dwc_ap.h"
 
 int DwcAp_DecodeBase64(unsigned char *src, unsigned char *dst, unsigned int len, unsigned int cap) {
     int full, rem;

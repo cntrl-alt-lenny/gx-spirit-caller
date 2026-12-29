@@ -1,4 +1,9 @@
-unsigned char gDuelEffectsMainScaleAndShow_Hide[16] = {
-    0x00, 0x00, 0x00, 0x45, 0x00, 0x00, 0x00, 0x11, 0x00, 0x00, 0x00, 0x45,
-    0x00, 0x00, 0x00, 0x11,
+#include "../../game/script_commands.h"
+#include "../../game/script_fragments.h"
+
+u32 gDuelEffectsMainScaleAndShow_Hide[4] = {
+    SC_SHOW_MODEL(OPERAND_NUMBER, 0),
+    SC_RETURN,
+    SC_SHOW_MODEL(OPERAND_NUMBER, 0),
+    SC_RETURN,
 };

@@ -1,9 +1,11 @@
+#include "game/buddy_service.h"
 #include <nitro/os_format.h>
 #include "game/dwc_http.h"
 
+/* Runtime_GetStringLength  the length of a text */
+
 extern char gDwcHttpFirstFieldFormat[];             /* "%s=" */
 extern char gDwcHttpNextFieldFormat[];             /* "&%s=" */
-extern int Runtime_GetStringLength(const char *s); /* the length of a text */
 extern int Dwc_EncodeBase64Variant(const void *src, unsigned int size, char *dst,
         unsigned int capacity);
 

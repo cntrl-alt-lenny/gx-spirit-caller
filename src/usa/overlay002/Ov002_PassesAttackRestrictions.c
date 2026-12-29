@@ -1,52 +1,36 @@
-#include "game/card_ids.h"
 #include "game/ov002_decision_cards.h"
-#include "game/ov002_core.h"
+#include "game/ov002_effect_cards.h"
+#include "../game/ov002_duel_bytes.h"
+#include "../game/ov002_turn_view.h"
+#include "../game/ov002_duel_info.h"
+#include "../game/ov002_core.h"
 #include "game/ov002_areas.h"
+#include "../game/ov002_attack.h"
+#include "../game/ov002_slot_flags.h"
+#include "../game/ov002_counters.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_slot_stats.h"
 
-#include "game/ov002_card_word.h"
+#include "../game/ov002_card_word.h"
 
 /* Use byte labels here to keep the original order of the player and slot loads. */
 typedef struct { Ov002CardWord card; char rest[16]; } AttackSlot;
-extern char gOv002_Duel[], gOv002_DuelInfo[], data_ov002_022d008c[];
-#define LOCAL_PLAYER (*(int *)(gOv002_DuelInfo + 4))
-#define ACTION_BLOCK_REASON (*(int *)(data_ov002_022d008c + 0xd80))
+#define LOCAL_PLAYER gOv002_DuelInfo.localPlayer
+#define ACTION_BLOCK_REASON data_ov002_022d008c.actionBlockReason
 #define PLAYER_OFFSET(p) (((p) & 1) * 0x868)
 #define SLOT_OFFSET(s) ((s) * (int)sizeof(AttackSlot))
 #define COPY(word) ((word).index * 2 + (word).player)
 
-/* Cards this file checks that no shared list it includes names. */
-enum { BURST_STREAM_OF_DESTRUCTION = 0x175b, UNION_ATTACK = 0x1890 };
-
 /* Shown as the reason the card cannot attack. */
 enum { MESSAGE_ATTACK_PROHIBITED = 0x10, MESSAGE_CANNOT_ATTACK = 0x13 };
 
-extern char gOv002_HandCounts[], gOv002_Duel_DeckCount[], gOv002_Duel_SlotCounter[],
-        gOv002_Duel_SlotFlags[];
+extern char gOv002_HandCounts[];
+extern char gOv002_Duel_DeckCount[];
+extern char gOv002_Duel_SlotCounter[];
 extern char gOv002_Duel_FieldZoneCounter[];      /* the counter of the first player's field spell zone */
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_IsSlotProhibited(int player, int slot);
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats);
-extern int Ov002_GetSpellImmunityMask(int player, int slot);
-extern int Ov002_GetTrapImmunityMask(int player, int slot);
-extern int Ov002_CountEffectiveSlotLinksById(int player, int slot, int sourceId);
-extern int Ov002_CountEnabledSlotLinksById(int player, int slot, int sourceId);
-extern int Ov002_CountEnabledSpellTrapsCounterAtLeast(int player, int id, int minimum);
-extern int Ov002_CountSpellTrapsBelowCounterLimit(int player, int cardId);
-extern int Ov002_CountActiveCardsExceptSides(int cardId, int player, int immunity);
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_GetSlotEffectValue(int player, int slot, int effectId);
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
-extern int Ov002_SlotHasEffectKind(int player, int slot, int effectId, int kind);
-extern int Ov002_CountFieldCardsIncludingBattle(int player);
-extern int Ov002_HasDirectAttackBlocker(int player);
-extern int Ov002_PassesDirectAttackRestrictions(int player, int slot);
-extern int Ov002_CountEnabledCardsWithCounter(int player, int cardId, int counter);
-extern int Ov002_SlotHasCurrentTurnEffect(int player, int slot, int effectId);
-extern int Ov002_CountFaceUpMonstersOfTypeExcept(int player, int type, int exceptSlot);
-extern int Ov002_CountTributableMonstersExcept(int player, int excludeKey);
 
+/* The flags and counter loads need the player and slot offsets in this order. */
 #define SLOT_FLAGS (*(u32 *)(flags + slotOffset))
 #define ANY_OF_BITS_16_TO_18 \
     (((SLOT_FLAGS >> 16) & 1) || ((SLOT_FLAGS >> 17) & 1) || ((SLOT_FLAGS >> 18) & 1))
@@ -102,13 +86,14 @@ int Ov002_PassesAttackRestrictions(int player, int slot, int declaring) {
     otherSpellImmune = spellImmunity & 2;
     if (otherSpellImmune <= 0 && Ov002_CountSpellTrapsBelowCounterLimit(1 - player,
             NIGHTMARE_S_STEELCAGE)) FAIL;
-    if (Ov002_CountActiveCardsExceptSides(0x14a1, player, spellImmunity) &&
+    if (Ov002_CountActiveCardsExceptSides(VENGEFUL_BOG_SPIRIT, player, spellImmunity) &&
             ANY_OF_BITS_16_TO_18) FAIL;
     if (level >= 4 && Ov002_CountActiveCardsExceptSides(GRAVITY_BIND, player, trapImmunity)) FAIL;
     if (Ov002_CountActiveCards(THE_DARK_DOOR)) {
         int copy = Ov002_GetSlotEffectValue(player, PLAYER_EFFECTS, THE_DARK_DOOR);
         if (copy >= 0 &&
-                copy != COPY(((AttackSlot *)(gOv002_Duel + row + 0x30 + slotOffset))->card)) FAIL;
+                copy != COPY(((AttackSlot *)(gOv002_Duel + row +
+                        0x30 + slotOffset))->card)) FAIL;
     }
     if (Ov002_CountEnabledSlotLinksById(player, slot, 0x1280)) FAIL;
     if (Ov002_CountEnabledSlotLinksById(player, slot, INVITATION_TO_A_DARK_SLEEP)) FAIL;
@@ -156,7 +141,7 @@ int Ov002_PassesAttackRestrictions(int player, int slot, int declaring) {
     case BLUE_EYES_TOON_DRAGON:
     case TOON_MASKED_SORCERER:
     case TOON_GEMINI_ELF:
-    case 0x1565:
+    case TOON_CANNON_SOLDIER:
     case TOON_GOBLIN_ATTACK_FORCE:
         if (effectsOn && ANY_OF_BITS_16_TO_18) FAIL;
         break;
@@ -198,7 +183,7 @@ int Ov002_PassesAttackRestrictions(int player, int slot, int declaring) {
                 spellImmunity)) FAIL;
         if (type == 10 && otherSpellImmune <= 0 && Ov002_CountActiveCardsOf(opponent,
                 INSECT_BARRIER, -1)) FAIL;
-        if (Ov002_SlotHasEffect(player, slot, 0x12d1)) FAIL;
+        if (Ov002_SlotHasEffect(player, slot, MIND_CONTROL)) FAIL;
         if (Ov002_CountActiveCardsExceptSides(ARRAY_OF_REVEALING_LIGHT, player, spellImmunity) &&
                 ANY_OF_BITS_16_TO_18) {
             if (type == *(int *)(gOv002_Duel_FieldZoneCounter + row)) FAIL;
@@ -234,8 +219,8 @@ int Ov002_PassesAttackRestrictions(int player, int slot, int declaring) {
             }
             FAIL;
         case 0x1813:
-        case 0x1815:
-        case 0x195a:
+        case TRICKY_TOKEN:
+        case PHANTASM_TOKEN:
             FAIL;
         case SUPER_CONDUCTOR_TYRANNO:
             if (Ov002_SlotHasEffect(player, slot, TIME_WIZARD) != 0) FAIL;

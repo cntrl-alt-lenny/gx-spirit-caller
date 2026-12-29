@@ -1,3 +1,4 @@
+#include "../game/nat_session.h"
 #include "../game/datagrams.h"
 
 #include "game/gs_registration.h"

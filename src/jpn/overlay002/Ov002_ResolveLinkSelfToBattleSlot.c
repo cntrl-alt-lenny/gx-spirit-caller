@@ -1,9 +1,7 @@
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_battle.h"
-
-extern int Ov002_RunCanActivateTest(Ov002Effect *effect, Ov002Effect *context);
-extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource,
-        u16 kindAndParameter, u16 value);
+#include "../game/ov002_effects.h"
+#include "../game/ov002_resolve.h"
 
 int Ov002_ResolveLinkSelfToBattleSlot(Ov002Effect *effect, Ov002Effect *previous) {
     if ((DUEL.flags & 1)) {

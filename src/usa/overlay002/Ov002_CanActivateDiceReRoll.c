@@ -1,5 +1,6 @@
 #include "../game/ov002_effect.h"
 #include "game/ov002_areas.h"
+#include "../game/ov002_slot_effects.h"
 
 /* Ov002_CanActivateDiceReRoll: helper(bit0, 11, f0, 2) == 0.
  *
@@ -7,8 +8,6 @@
  *     lsl/lsr → bit0; mov r3, #2; bl helper(bit0, 11, f0, 2)
  *     cmp #0; moveq #1; movne #0; pop
  */
-
-extern int Ov002_SlotHasEffectKind(int player, int slot, int effectId, int kind);
 
 int Ov002_CanActivateDiceReRoll(Ov002Effect *self) {
     return Ov002_SlotHasEffectKind(self->player, PLAYER_EFFECTS, self->id, 2) == 0;

@@ -1,5 +1,7 @@
 /* Enables IRQs and leaves the previous IRQ mask bit in r0. */
 
+#include "../game/irq_control.h"
+
 asm void OS_EnableInterrupts(void) {
     nofralloc
     mrs     r0, cpsr

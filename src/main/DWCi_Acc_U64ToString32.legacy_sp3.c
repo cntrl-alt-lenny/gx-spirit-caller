@@ -1,3 +1,5 @@
+#include "game/dwc_account.h"
+
 extern char gDwcAccBase32Digits[];
 
 void DWCi_Acc_U64ToString32(unsigned long long v, int bits, char *out) {

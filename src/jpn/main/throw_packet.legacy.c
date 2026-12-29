@@ -1,10 +1,8 @@
+#include "../game/network_packets.h"
+#include "../game/cps_receive.h"
 #include <nitro/os_irq.h>
 
 /* The target rereads the queue cursor before indexing and after updating it. */
-extern volatile unsigned int gCpsReceiveReadOffset;
-extern unsigned char *gCPS_ReceiveBuffer;
-extern volatile unsigned int gCpsReceiveBufferSize;
-
 void throw_packet(void) {
     int state = OS_DisableIrq();
 

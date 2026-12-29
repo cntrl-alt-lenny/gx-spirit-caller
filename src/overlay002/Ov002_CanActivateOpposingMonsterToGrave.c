@@ -1,7 +1,6 @@
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_battle.h"
-
-extern int Card_IsMonster(int id);
+#include "game/card_text.h"
 
 int Ov002_CanActivateOpposingMonsterToGrave(Ov002Effect *effect) {
     SlotDepartureEvent *details = &effect->departure;

@@ -1,5 +1,2 @@
-/* gPath_monplane_m4490_anm_narc (28 bytes, 4-aligned): string constant. "/monplane/m4490_anm.narc.LZ"
- * (27 chars + NUL). No outgoing relocs in this span (plain text, not pointers) -- relocs.txt cross-
- * checked over 0x020e8eac-0x020e8ec8.
- */
+/* File path used by gMonplaneModels. */
 char gPath_monplane_m4490_anm_narc[28] = "/monplane/m4490_anm.narc.LZ";

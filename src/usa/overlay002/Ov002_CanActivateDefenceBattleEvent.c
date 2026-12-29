@@ -1,5 +1,6 @@
 #include "../game/ov002_battle.h"
 #include "../game/ov002_effect_steps.h"
+#include "../game/ov002_activation.h"
 
 /* Before damage calculation, unless both battle sides are the same player: the effect's own
  * card must be in Defence Position. */

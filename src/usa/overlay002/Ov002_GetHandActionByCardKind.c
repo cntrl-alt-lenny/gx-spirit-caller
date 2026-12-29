@@ -1,8 +1,8 @@
 #include "../game/ov002_chain.h"
 #include "../game/ov002_battle.h"
-
-extern int Card_IsMonster(int id);
-extern int Ov002_CanSpecialSummonCard(int player, int cardId);
+#include "../game/card_text.h"
+#include "../game/ov002_selection.h"
+#include "../game/ov002_summon_rules.h"
 
 /* The Chosen One takes three hand cards: a monster that can be Special Summoned, then two different cards
  * that are no monsters. choiceCount counts the cards chosen so far, targets holds their places in the hand. */

@@ -1,47 +1,65 @@
-typedef struct { unsigned short id; char pad[50]; } Entry;
-extern Entry data_ov008_021b2670[];
-extern unsigned int Card_GetRarity(int id);
-extern int Pack_ListCards(int val, int *out, int max);
-extern int Card_WasObtained(int a);
-int Ov008_ListPackCards(int index, int *out, int flags) {
-    int list[60];
+#include "../game/ov008_core.h"
+
+/* Lists the cards of a pack that have one of the wanted rarities (CARDS_...), with a 0 at the end,
+ * and returns how many there are. */
+int Ov008_ListPackCards(int row, int *cards, int kinds) {
+    int packCards[MAX_PACK_CARDS];
     int count = 0;
     int i;
-    Pack_ListCards(data_ov008_021b2670[index].id, list, 60);
-    for (i = 0; i < 60; i++) {
-        if (list[i] == 0) break;
-        switch (Card_GetRarity(list[i])) {
+
+    Pack_ListCards(gOv008_Shop.packs[row].id, packCards, MAX_PACK_CARDS);
+    for (i = 0; i < MAX_PACK_CARDS; i++) {
+        if (packCards[i] == 0) {
+            break;
+        }
+        switch (Card_GetRarity(packCards[i])) {
         case 4:
-            if (flags & 2) {
-                if (flags & 16) {
-                    if (Card_WasObtained(list[i]) == 0) out[count++] = list[i];
-                } else out[count++] = list[i];
+            if (kinds & CARDS_RARE) {
+                if (kinds & CARDS_MISSING) {
+                    if (Card_WasObtained(packCards[i]) == 0) {
+                        cards[count++] = packCards[i];
+                    }
+                } else {
+                    cards[count++] = packCards[i];
+                }
             }
             break;
         case 3:
-            if (flags & 4) {
-                if (flags & 16) {
-                    if (Card_WasObtained(list[i]) == 0) out[count++] = list[i];
-                } else out[count++] = list[i];
+            if (kinds & CARDS_SUPER_RARE) {
+                if (kinds & CARDS_MISSING) {
+                    if (Card_WasObtained(packCards[i]) == 0) {
+                        cards[count++] = packCards[i];
+                    }
+                } else {
+                    cards[count++] = packCards[i];
+                }
             }
             break;
         case 1:
         case 2:
-            if (flags & 8) {
-                if (flags & 16) {
-                    if (Card_WasObtained(list[i]) == 0) out[count++] = list[i];
-                } else out[count++] = list[i];
+            if (kinds & CARDS_ULTRA_RARE) {
+                if (kinds & CARDS_MISSING) {
+                    if (Card_WasObtained(packCards[i]) == 0) {
+                        cards[count++] = packCards[i];
+                    }
+                } else {
+                    cards[count++] = packCards[i];
+                }
             }
             break;
         default:
-            if (flags & 1) {
-                if (flags & 16) {
-                    if (Card_WasObtained(list[i]) == 0) out[count++] = list[i];
-                } else out[count++] = list[i];
+            if (kinds & CARDS_COMMON) {
+                if (kinds & CARDS_MISSING) {
+                    if (Card_WasObtained(packCards[i]) == 0) {
+                        cards[count++] = packCards[i];
+                    }
+                } else {
+                    cards[count++] = packCards[i];
+                }
             }
             break;
         }
     }
-    out[count] = 0;
+    cards[count] = 0;
     return count;
 }

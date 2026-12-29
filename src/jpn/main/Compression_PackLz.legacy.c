@@ -1,3 +1,5 @@
+#include "../game/file_io.h"
+
 extern unsigned int Compression_FindLongestMatch(unsigned char *begin, unsigned char *pos, unsigned int left,
         unsigned short *outDistance);
 

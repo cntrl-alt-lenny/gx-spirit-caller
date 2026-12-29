@@ -1,29 +1,24 @@
+#include "../game/ov002_duel_info.h"
 #include "../game/ov002_command.h"
 #include "../game/ov002_battle.h"
-#include "game/ov002_screen.h"
+#include "../game/ov002_screen.h"
 #include "game/card_ids.h"
+#include "../game/card_data.h"
+#include "../game/card_text.h"
+#include "../game/ov002_counters.h"
+#include "../game/ov002_effects.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_records.h"
+#include "../game/ov002_slot_stats.h"
 
 #define NO_SCREEN 0x4a                  /* no screen has this number: it waits for the board */
 
 extern Ov002CardWord gOv002_MovingCard;
-extern int gOv002_DuelInfo[];
 extern unsigned int Card_GetLevel(int id);
-extern int Card_GetFrame(int id), Card_IsMonster(int id), Card_IsToken(int id),
-        Card_IsElementalHero(int id), Card_IsInSet1837_1913_1962_19BF(int card);
-extern void Ov002_AddToDuelRecord(int id, int amount);
-extern void Ov002_AppendSlotEffect(int player, int slot, int kindAndParameter, int pair, int value);
-extern void Ov002_RemoveEffectsById(int index, int effectId, int removeAll);
-extern int Ov002_CardHasAttribute(int id, int attribute);
-extern void Ov002_CopyCardWord(Ov002CardWord *dst, const Ov002CardWord *src);
-extern void Ov002_RemoveCardAt(int player, int kind, int extra);
-extern void Ov002_PlaceCardAt(int player, int area, int value, Ov002CardWord *card);
-extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
-extern void Ov002_AddToActiveCardCounters(int player, int id, int amount),
-        Ov002_SetActiveCardFlag5(int player, int id);
-extern int Ov002_GetBattlePositionAt(int player, int area, int index),
-        Ov002_IsCardVisible(int player, int area, int index);
+extern int Card_IsToken(int id);
+extern int Card_IsElementalHero(int id);
+extern int Card_IsInSet1837_1913_1962_19BF(int card);
 #include "../game/ov002_screen_command.h"
-extern int Ov002_IsScreenCommandBusy(int screen);
 
 /* A is the slot, B the area the card goes to, and bit 0 of C says the opponent destroyed it. */
 void Ov002_CommandDestroyInBattle(void) {
@@ -100,7 +95,7 @@ void Ov002_CommandDestroyInBattle(void) {
             Ov002_AppendSlotEffect(player, PLAYER_EFFECTS, 2, HERO_SPIRIT, 0);
         }
         Ov002_CopyCardWord(&gOv002_MovingCard, &saved->card);
-        if (player == (gOv002_DuelInfo[1] ^ 1) && opposing) {
+        if (player == (gOv002_DuelInfo.localPlayer ^ 1) && opposing) {
             Ov002_AddToDuelRecord(15, 1);
             if (DUEL.turnPlayer == player) {
                 Ov002_AddToDuelRecord(16, 1);

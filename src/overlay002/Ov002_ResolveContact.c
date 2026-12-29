@@ -1,9 +1,7 @@
 #include "game/ov002_chain.h"
-
-extern int Ov002_CanSpecialSummon(int player);
-extern int Ov002_SendSlotsToGrave(Ov002Effect *effect, int mask);
-extern int Ov002_GetFittingSlotsInCurrentMode(Ov002Effect *effect);
-extern int Ov002_ResolveSummonNamedListChoice(Ov002Effect *effect, Ov002Effect *previous);
+#include "game/ov002_leave_field.h"
+#include "game/ov002_resolve_summon.h"
+#include "game/ov002_summon_rules.h"
 
 int Ov002_ResolveContact(Ov002Effect *effect, Ov002Effect *previous) {
     int result;

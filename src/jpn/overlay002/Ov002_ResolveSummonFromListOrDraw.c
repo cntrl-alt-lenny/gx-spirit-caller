@@ -1,7 +1,6 @@
 #include "../game/ov002_chain.h"
-
-extern int Ov002_ResolveSummonNamedListChoice(Ov002Effect *effect, Ov002Effect *previous);
-extern int Ov002_ResolveDrawCards(Ov002Effect *effect, Ov002Effect *unusedPrevious);
+#include "../game/ov002_resolve_moves.h"
+#include "../game/ov002_resolve_summon.h"
 
 int Ov002_ResolveSummonFromListOrDraw(Ov002Effect *effect, Ov002Effect *previous) {
     if (effect->event == 2) {

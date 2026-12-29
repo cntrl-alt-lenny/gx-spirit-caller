@@ -3,15 +3,14 @@
 #include "game/ov002_status.h"
 #include <nitro/mi.h>
 #include <nitro/os_format.h>
+#include "game/scene2d.h"
 
 enum { MAIN_SPRITES = 4 };          /* LAYER_OBJ of scene2d.h */
 enum { TILE_ROW = 128 };            /* bytes of the four tiles that are copied together */
 #define OBJ_TILES 0x6400000
 
-extern void *File_Load(const char *path, int alignment, int group);
 struct GraphicsFile;
 extern char *GraphicsFile_GetSpriteTiles(struct GraphicsFile *file);
-extern void Memory_Free(void *block);
 extern s8 gOv002_StatusPhasePathFormat[], gOv002_SmallPhasePathFormat[];
 
 /* Loads the picture of a phase, which depends on whose turn it is, and its small label. */

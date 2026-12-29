@@ -1,9 +1,5 @@
 #include "game/ov002_effect.h"
-
-extern int Ov002_IsTargetStillThere(Ov002Effect *effect, int index, int *location);
-extern u16 Ov002_GetTargetSlot(Ov002Effect *effect, int index);
-extern int Ov002_TryChangePosition(Ov002Effect *effect, int player, int slot, int toggleFace,
-        int minFlipKind);
+#include "game/ov002_summon.h"
 
 int Ov002_ResolveChangeTargetPosition(Ov002Effect *effect) {
     if (Ov002_IsTargetStillThere(effect, 0, 0) != 0) {

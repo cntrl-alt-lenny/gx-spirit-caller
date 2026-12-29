@@ -1,16 +1,14 @@
 /* Checks a certificate's signature with the issuer's RSA public key: decrypted, it must be 0, 1,
  * bytes of 0xff, 0, then the tag of a DER sequence, and its last bytes must be our digest. The
  * sequence itself is not read. Returns 0 or CPS_CERT_BAD_SIGNATURE. */
+#include "../game/cps_numbers.h"
+#include "../game/secure_session.h"
 #include <runtime/string.h>
 
 #include "../game/cps.h"
 
 #define DER_SEQUENCE 0x30
 
-extern void CPSi_big_from_char(unsigned short *out, unsigned char *in, int length, int capacity);
-extern void CPSi_big_power(unsigned short *out, unsigned short *base, unsigned short *exp, int n,
-    unsigned short *mod);
-extern void CPSi_char_from_big(unsigned char *dst, unsigned short *src, int n, int capacity);
 extern int enter_computebound(void);
 extern void exit_computebound(int id);
 

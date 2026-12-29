@@ -1,10 +1,9 @@
 #include "../game/ov002_chain.h"
-
-extern int Ov002_CanSlotGoToGrave(int player, int index);
-extern int Ov002_CountFreeMonsterZonesFor(const void *unusedEffect, int player);
-extern int Ov002_IsZoneUsable(int player, int slot);
-extern int Ov002_CanSpecialSummon(int player);
-extern int Ov002_CountInGrave(int side, u32 id);
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_slot_stats.h"
+#include "../game/ov002_summon_rules.h"
 
 /* Three monsters need zones. This card leaves one, so two free zones are enough unless that zone cannot be
  * used again. Result 2 skips the later search for a target. */

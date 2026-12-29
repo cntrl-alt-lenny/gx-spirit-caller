@@ -1,3 +1,4 @@
+#include "game/cps_numbers.h"
 #include <nitro/mi.h>
 
 void CPSi_big_from_char(unsigned short *out, unsigned char *in, int length, int capacity) {

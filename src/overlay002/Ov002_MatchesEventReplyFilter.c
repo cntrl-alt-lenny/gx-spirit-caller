@@ -1,8 +1,9 @@
 #include "game/ov002_chain.h"
 #include "game/ov002_turn.h"
 #include "game/ov002_battle.h"
+#include "game/card_text.h"
+#include "game/ov002_events.h"
 
-extern int Card_IsMonster(int id);
 extern int Card_HasHandActivation(int x);
 
 int Ov002_MatchesEventReplyFilter(int side, int card) {

@@ -1,7 +1,6 @@
 #include "../game/ov002_chain.h"
-
-extern int Ov002_CountTributableMonstersExcept(int self, int excludeKey);
-extern void Ov002_RequestTributeChoice(int player, u16 excludedLocation, int options);
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_request.h"
 
 /* Has the opponent choose a Tribute, if they have one. */
 int Ov002_ResolveShareThePain(Ov002Effect *effect) {

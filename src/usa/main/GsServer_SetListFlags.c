@@ -1,10 +1,6 @@
-/* GsServer_SetListFlags: u8 setter at offset 0x15 (adjacent byte to the 0x14
- * slot touched by GsServer_SetDataFlags).
- *
- *     strb r1, [r0, #0x15]
- *     bx   lr
- */
+#include "../game/server_record.h"
 
-void GsServer_SetListFlags(void *p, unsigned char value) {
-    *((unsigned char *)p + 0x15) = value;
+void GsServer_SetListFlags(void *record, unsigned char listFlags) {
+    GsServer *server = record;
+    server->listFlags = listFlags;
 }

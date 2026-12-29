@@ -1,4 +1,7 @@
+#include "game/ov002_duel_info.h"
 #include "game/ov002_command.h"
+#include "game/ov002_duel_link.h"
+#include "game/ov002_screen.h"
 
 typedef struct {
     u32 low : 2;
@@ -10,20 +13,10 @@ typedef struct {
     char pad[0x300];
     Bits flags;
 } Flags;
-typedef struct {
-    char pad[8];
-    int mode;
-} Mode;
 
 extern Flags gOv002_LinkBuffer;
 extern Ov002Command gOv002_CommandQueue_Entries[];
-extern Mode gOv002_DuelInfo;
-extern int Ov002_IsScreenCommandBusy(int screen);
 extern void Ov002_CopyDuelBytes(void *destination, const void *source, int size);
-extern int Ov002_RunReceivedCommand(void);
-extern void Ov002_DispatchCommand(void);
-extern void Ov002_SendLinkMessage(int message, int header, void *payload, int bytes);
-extern void Ov002_QueueStoredCommands(int allCommands);
 
 /* Shift the pending entries down once. A linked command also waits for a reply. */
 int Ov002_RunCommandQueue(void) {
@@ -70,7 +63,7 @@ int Ov002_RunCommandQueue(void) {
         if (COMMAND_QUEUE.count) {
             return 1;
         }
-        if (gOv002_DuelInfo.mode == 3 && COMMAND_QUEUE.active == 0) {
+        if (gOv002_DuelInfo.playerType[0] == 3 && COMMAND_QUEUE.active == 0) {
             Ov002_QueueStoredCommands(0);
             return 1;
         }

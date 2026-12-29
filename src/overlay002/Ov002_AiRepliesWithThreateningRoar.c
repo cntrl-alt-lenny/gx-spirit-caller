@@ -1,6 +1,5 @@
 #include "game/ov002_ai.h"
-
-extern int Ov002_CountMonstersByFaceAndPosition(int player, u16 faceUp, u16 battlePosition);
+#include "game/ov002_field_counts.h"
 
 int Ov002_AiRepliesWithThreateningRoar(Ov002Effect *effect) {
     if (effect->event != 3) {

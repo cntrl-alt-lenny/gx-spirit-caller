@@ -1,6 +1,6 @@
+#include "../game/wifi_link.h"
+
 extern int Wireless_IsParent(void);
-extern int Link_ReadKind(void);
-extern int Dwc_GetLocalPlayerId(void);
 
 int Link_IsHost(void) {
     switch (Link_ReadKind()) {

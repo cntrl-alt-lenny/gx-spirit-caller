@@ -1,8 +1,8 @@
 #include "game/ov002_prediction.h"
+#include "game/ov002_summon.h"
+#include "game/ov002_summon_rules.h"
 
 extern int Card_GetFlipKind(int id);
-extern int Ov002_CanChangeBattlePosition(int player, int slot);
-extern int Ov002_CanPlayerFlipSummon(int player);
 
 void Ov002_AiSimulateAttackPositions(int player) {
     int i;

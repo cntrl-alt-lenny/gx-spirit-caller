@@ -1,3 +1,5 @@
+#include "game/cell_animation.h"
+
 typedef struct CellTransferState {
     int unk00[9];
     int requested;

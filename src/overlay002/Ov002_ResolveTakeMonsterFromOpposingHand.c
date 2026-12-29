@@ -1,9 +1,7 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_CountMonstersInHand(int player);
-extern void Ov002_QueueSetHandOpen(int player, int open);
-extern void Ov002_RequestChooseOtherHandCard(int player, int effectId, int reveal);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
+#include "game/ov002_card_search.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_request.h"
 
 /* The effect's player takes a monster out of the other player's hand. A hand without monsters is
  * shown instead. */

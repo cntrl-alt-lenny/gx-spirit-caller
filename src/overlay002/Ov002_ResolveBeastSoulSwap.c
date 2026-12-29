@@ -1,16 +1,13 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_effect_steps.h"
+#include "game/ov002_activation_summon.h"
+#include "game/ov002_ai_targets.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_field_selection.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_summon.h"
 
-extern int Ov002_IsTargetPicked(void);
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_ReturnSlotToHand(Ov002Effect *effect, int player, int slot);
-extern int Ov002_FindInHand(int player, u32 copy);
 extern u32 Card_GetLevel(int id);
-extern int Ov002_CanActivateSummonFromHandList(Ov002Effect *effect, Ov002Effect *context);
-extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
-extern int Ov002_GetOwnListableHandAction(int player, int area, int index);
-extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 
 /* Returns the target to the hand, then summons a card of the hand. targetIndex keeps the copy
  * of the returned card, targets[2] its Level for the list of cards to choose from. */
@@ -19,31 +16,17 @@ int Ov002_ResolveBeastSoulSwap(Ov002Effect *effect, Ov002Effect *context) {
 
     switch (EFFECTS.resolveResult) {
     case RESOLVE_BEGIN:
-        if (Ov002_IsTargetStillThere(effect, 0, 0) == 0) {
-            goto fail;
-        }
-
-        {
+        if (Ov002_IsTargetStillThere(effect, 0, 0)) {
             int target = Ov002_GetTargetSlot(effect, 0);
-
             player = (u8)target;
             slot = (u8)((u16)target >> 8);
+            if (Ov002_EffectStillFitsSlot(effect, player, slot)) {
+                Ov002CardWord *card = &DUEL.players[player & 1].slots[slot].card;
+                EFFECTS.targetIndex = COPY_AT(card);
+                Ov002_ReturnSlotToHand(effect, player, slot);
+                return 0x7f;
+            }
         }
-
-        if (Ov002_EffectStillFitsSlot(effect, player, slot) == 0) {
-            goto fail;
-        }
-
-        {
-            Ov002CardWord *card = &DUEL.players[player & 1].slots[slot].card;
-
-            EFFECTS.targetIndex = COPY_AT(card);
-        }
-
-        Ov002_ReturnSlotToHand(effect, player, slot);
-        return 0x7f;
-
-    fail:
         return 0;
 
     case 0x7f: {

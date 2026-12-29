@@ -1,8 +1,8 @@
 #include "../game/ov002_summon.h"
+#include "../game/ov002_summon_materials.h"
+#include "../game/ov002_summon_rules.h"
 
 extern unsigned int Card_GetType(int id);
-extern int Ov002_OfferBigEvolutionPill(void);
-extern int Ov002_ChooseSummonTributes(void);
 
 int Ov002_SkipTributesForSpecialSummon(void) {
     u32 special = SUMMON.specialSummon;

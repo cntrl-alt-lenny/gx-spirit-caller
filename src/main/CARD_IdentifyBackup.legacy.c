@@ -1,13 +1,11 @@
+#include "game/cps.h"
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 #include "game/card_service.h"
 
-extern OSThreadInfo gOsThreadInfo;
 extern void func_02000b60(void *unused); /* empty */
 extern void OS_HaltForever(void);
-extern void CARD_CheckEnabled(void);
 extern void Cartridge_SetBackupParameters(int backupType);
-extern int CARDi_Request(CardService *p, int command, int count);
 
 /* Sets the kind of the backup memory and reads one byte of it to see that it answers. Returns 1
  * when that read succeeds; the result of the identify request is not looked at. */

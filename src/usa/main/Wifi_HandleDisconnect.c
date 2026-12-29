@@ -1,10 +1,8 @@
+#include "../game/wifi_link.h"
+
 struct WifiSession;                 /* game/wifi_session.h */
 
 struct LinkTask;
-extern struct LinkTask *Wifi_GetLinkTask(void);
-extern int  Dwc_GetPlayerCount(void);
-extern struct WifiSession *Wifi_GetSession(void);
-extern int Wifi_EndMatch(struct WifiSession *session);
 extern int  gWifiExchangeStarted;
 
 /* The callback for closed connections; ignores what it is told and ends the match if other players

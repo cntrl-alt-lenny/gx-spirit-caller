@@ -1,9 +1,7 @@
 #include "../game/ov002_effect_steps.h"
-
-extern Ov002CardWord *Ov002_GetListCardByOrder(int order);
-extern void Ov002_QueueRemoveFromPlayByGraveCopy(int player, void *card, int opposing);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
+#include "../game/ov002_events.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_start_effect.h"
 
 int Ov002_StartRemoveChosenGraveCards(Ov002Effect *effect, Ov002Effect *unusedPrevious) {
     u32 i;

@@ -1,9 +1,8 @@
 #include "../game/ov002_chain.h"
-
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
-extern int Ov002_GetLifePointCost(Ov002Effect *effect);
-extern int Ov002_StartOptionalActivation(Ov002Effect *effect, Ov002Effect *previous);
-extern void Ov002_QueueLoseLifePointsAsCost(int player, int amount);
+#include "../game/ov002_activation_summon.h"
+#include "../game/ov002_costs.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_start_effect.h"
 
 int Ov002_StartForestGuardGreenBaboon(Ov002Effect *effect, Ov002Effect *context) {
     unsigned int player = effect->player ^ effect->swapPlayer;

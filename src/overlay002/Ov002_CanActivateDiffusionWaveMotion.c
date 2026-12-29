@@ -1,21 +1,18 @@
+#include "game/ov002_turn_view.h"
 #include "ov002_core.h"
+#include "game/ov002_attack.h"
+#include "game/ov002_field_counts.h"
 
-struct Ov0262e0Self {
-    char _pad0[2];
-    unsigned short b0 : 1;
-};
+#include "game/ov002_effect.h"
 
-extern int Ov002_CountMonsters(int player);
-extern int Ov002_CanStillEnterBattlePhase(int player);
-
-int Ov002_CanActivateDiffusionWaveMotion(struct Ov0262e0Self *self) {
+int Ov002_CanActivateDiffusionWaveMotion(Ov002Effect *self) {
     int result;
 
-    result = Ov002_CountMonsters(1 - self->b0);
+    result = Ov002_CountMonsters(1 - self->player);
     if (result == 0)
         return 0;
-    if (D016C->f_cf8 != 2)
+    if (data_ov002_022d016c.phase != 2)
         return 0;
-    result = Ov002_CanStillEnterBattlePhase(self->b0);
+    result = Ov002_CanStillEnterBattlePhase(self->player);
     return (result != 0) ? 1 : 0;
 }

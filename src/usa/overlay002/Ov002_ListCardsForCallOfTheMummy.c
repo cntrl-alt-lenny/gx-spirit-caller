@@ -1,9 +1,9 @@
 #include "../game/ov002_effect_choices.h"
+#include "../game/ov002_summon_rules.h"
 
 enum { TYPE_ZOMBIE = 2 };
 
 extern u32 Card_GetType(int id);
-extern int Ov002_CanSpecialSummonCard(int player, int cardId);
 
 /* List the hand card if it is a Zombie that can be summoned. */
 void Ov002_ListCardsForCallOfTheMummy(int player, int unusedCard, int handIndex) {

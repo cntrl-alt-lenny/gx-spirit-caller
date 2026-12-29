@@ -1,15 +1,14 @@
+#include "../game/heap_ops.h"
 #include "../game/library_objects.h"
-
-extern FndList gRootHeapList;
-extern FndHeapHead *FindContainHeap(FndList *node, void *key);
 
 FndList *FindListContainHeap(void *key) {
     FndList *root = &gRootHeapList;
-    FndHeapHead *r;
+    FndHeapHead *heap;
 
-    r = FindContainHeap(root, key);
-    if (r != 0) {
-        root = (FndList *)((char *)r + 0xc);
+    heap = FindContainHeap(root, key);
+    if (heap != 0) {
+        /* The child list lies inside FndHeapHead.unk04 at heap offset 0xc. */
+        root = (FndList *)((char *)heap + 0xc);
     }
     return root;
 }

@@ -1,9 +1,8 @@
 #include "../game/ov002_chain.h"
+#include "../game/ov002_list_actions.h"
 
 extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetIcon(int id);
-extern int Ov002_CanActivateEffect(Ov002Effect *effect, Ov002Effect *context);
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 
 /* Test each normal Trap in place of the resolving card, then restore ID 0x1935. */
 void Ov002_ListCardsForActivatableGraveTraps(int player, int unusedCard, int unusedFilter) {

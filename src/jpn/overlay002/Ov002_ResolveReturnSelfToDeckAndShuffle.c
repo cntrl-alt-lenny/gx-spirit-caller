@@ -1,7 +1,6 @@
 #include "../game/ov002_chain.h"
-
-extern int Ov002_ReturnSlotToDeck(Ov002Effect *effect, int player, int slot);
-extern void Ov002_QueueDeckShuffle(int player);
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_queue_moves.h"
 
 int Ov002_ResolveReturnSelfToDeckAndShuffle(Ov002Effect *self) {
     if (self->effectNegated) {

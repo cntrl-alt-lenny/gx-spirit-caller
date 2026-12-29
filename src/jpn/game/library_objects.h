@@ -23,6 +23,16 @@ typedef struct FndList {
     unsigned short linkOffset; /* where each object holds its FndLink */
 } FndList;                     /* 0xc bytes */
 
+extern FndList gRootHeapList;
+extern FndList gSndFreeSeqPlayers;
+extern FndList gSndSeqPlayerPriorityList;
+
+typedef struct {
+    int buffer;
+    int volumeOffset;
+} SndStreamChannel;
+
+
 #define FND_LINK(list, object) ((FndLink *)((char *)(object) + (list)->linkOffset))
 
 /* The start of every heap. */
@@ -313,10 +323,18 @@ typedef struct G3dResFile {
 #define G3D_SIGNATURE_BTX0 0x30585442 /* 'BTX0' */
 
 typedef struct G3dModel {
-    unsigned char unk00[8];
+    unsigned int unk00;
+    unsigned int sbcOffset;      /* 0x04: the commands */
     unsigned int materialOffset; /* 0x08: to the G3dMaterialSet, from the model */
-    unsigned char unk0c[0xc];
+    unsigned int shapeOffset;
+    int envelopeOffset;
+    unsigned char unk14;
+    unsigned char jointMode;
+    unsigned char textureMatrixMode;
+    unsigned char unk17;
     unsigned char materialCount; /* 0x18: G3d_SetAllCullModes */
+    unsigned char unk19[3];
+    unsigned int positionScale, alternatePositionScale;
 } G3dModel;
 
 typedef struct {
@@ -379,6 +397,7 @@ typedef struct G3dMatResult {
 
 typedef struct G3dAnmObj G3dAnmObj;
 typedef struct G3dRenderState G3dRenderState;
+extern G3dRenderState *gG3dRenderState;
 typedef void (*G3dSbcCallback)(G3dRenderState *state);
 
 #define G3D_OBJ_RECORD 0x01       /* becomes G3D_STATE_RECORD */
@@ -431,7 +450,7 @@ typedef struct G3dRenderObj {
     G3dAnmObj *jntAnm;  /* 0x10 */
     G3dBlendJnt *jntAnmFunc; /* 0 when not handled */
     G3dAnmObj *visAnm;  /* 0x18 */
-    G3dBlendVis *unk1c; /* asked by NODE when visAnm is set */
+    G3dBlendVis *visAnmFunc; /* asked by NODE when visAnm is set */
     G3dSbcCallback callback; /* 0x20 */
     unsigned char callbackCommand;
     unsigned char callbackTiming;
@@ -474,28 +493,27 @@ struct G3dRenderState {
     unsigned int flags; /* 0x08: G3D_STATE_... */
     G3dSbcCallback callback[32];
     unsigned char callbackTiming[32]; /* 0x8c: which of a command's points 1, 2, 3 calls it */
-    unsigned char unkac;
+    unsigned char visibilityNode;
     unsigned char material; /* 0xad: the present one */
     unsigned char node; /* 0xae: of the present node command */
     unsigned char padaf;
     G3dMatResult *matResult; /* 0xb0 */
     G3dJointResult *jointResult; /* 0xb4: of the node command that runs */
-    unsigned int *unkb8;                /* NODE points it at unk184: whether the node shows */
+    unsigned int *visibilityResult;
     unsigned int matCached[2]; /* 0xbc: materials whose result is already made */
-    int unkc4;                 /* starts as 1 */
-    unsigned char unkc8[4];
-    unsigned int unkcc[2]; /* NODEMIX: one bit for each node whose matrices are made */
-    void *unkd4;              /* at 0x40 in the model: the node dictionary */
+    unsigned int unitScale[2]; /* 0xc4: one bit per joint with unit scale */
+    unsigned int nodeMixCached[2]; /* one bit per joint with cached matrices */
+    void *nodeDictionary;     /* at 0x40 in the model */
     unsigned char *materials; /* 0xd8: the G3dMaterialSet */
-    unsigned char *unkdc;
-    unsigned int unke0, unke4; /* two words of the model's header */
+    unsigned char *shapeDictionary;
+    unsigned int positionScale, alternatePositionScale;
     void (*jointScaleFunc)(G3dJointResult *result, const void *data, unsigned char *pc,
         int nodeFlags); /* 0xe8 */
     void (*sendJointSrtFunc)(G3dJointResult *result);
     void (*sendTexMtx)(G3dMatResult *result); /* 0xf0 */
     G3dMatResult tmpMatResult;                /* 0xf4 */
     G3dJointResult tmpJointResult;            /* 0x12c */
-    unsigned int unk184;
+    unsigned int tmpVisibilityResult;
 }; /* 0x188 bytes */
 
 /* The part of gG3dGlobal that these files use. */
@@ -722,6 +740,8 @@ typedef struct {
     int volume;                /* 0x50: the volume last set */
 } SndCapture;                  /* 0x54 bytes */
 
+extern SndCapture gNNSi_SndCaptureState;
+
 #define SND_EFFECT_NONE 0
 #define SND_EFFECT_SURROUND 1
 #define SND_EFFECT_CROSSFEED 2
@@ -801,6 +821,6 @@ typedef struct {
     SndArcFile files[1]; /* 0x0c */
 } SndArcFat;
 
-#include "game/sound_archive.h"
+#include "sound_archive.h"
 
 #endif

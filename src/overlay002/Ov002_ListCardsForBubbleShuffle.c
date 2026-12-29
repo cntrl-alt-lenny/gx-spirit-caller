@@ -1,7 +1,7 @@
 #include "game/ov002_effect_steps.h"
+#include "game/ov002_summon_rules.h"
 
 extern int Card_IsElementalHero(int id);
-extern int Ov002_CanSpecialSummonCard(int player, int cardId);
 
 /* List the hand card at handIndex if it is an Elemental HERO that can be Special Summoned. */
 void Ov002_ListCardsForBubbleShuffle(int player, int unusedCard, int handIndex) {

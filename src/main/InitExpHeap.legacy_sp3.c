@@ -1,8 +1,5 @@
+#include "game/heap_ops.h"
 #include "game/library_objects.h"
-
-extern void NNSi_FndInitHeapHead(FndHeapHead *heap,int tag, void *start, void *end,
-    unsigned short flags);
-extern FndMBlock *InitMBlock(void **region, int signature);
 
 /* Makes [heap, end) an exp heap with one free block. */
 void *InitExpHeap(FndHeapHead *heap, void *end, unsigned short flags) {

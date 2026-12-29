@@ -1,6 +1,6 @@
 #include "game/ov002_effects.h"
-
-extern int Ov002_CountEnabledSlotLinksById(int player, int slot, int sourceId);
+#include "game/ov002_field_counts.h"
+#include "game/ov002_slot_effects.h"
 
 int Ov002_CountFaceUpMonstersLinkedToId(int player, int sourceId) {
     int slot;

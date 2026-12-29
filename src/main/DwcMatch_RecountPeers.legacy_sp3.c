@@ -1,3 +1,4 @@
+#include "game/dwc_peers.h"
 #include "game/dwc_match.h"
 
 /* Counts the players in playerMask, without one for this console, into maskedPeerCount. */

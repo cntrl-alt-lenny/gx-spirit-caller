@@ -2,8 +2,12 @@
 #define GAME_OV002_ANIMATION_H_
 
 #include "ov002_view.h"
-#include "game/ov002_screen.h"
+#include "ov002_screen.h"
 #include "ov002_field.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 extern short gOv002_AttackSoundTicksAtStart[2];
 
@@ -67,5 +71,54 @@ typedef struct Ov002Animation {
 } Ov002Animation;
 
 extern Ov002AttackAnimation gOv002_AttackAnimations[];
+
+int Ov002_DoesPictureBlockCardText(Ov002Animation *effects);
+int Ov002_GetCardPictureOffsets(
+        struct Ov002Animation *unusedEffects, u32 *pictureOffset, u32 *paletteOffset);
+int Ov002_GetDuelEffectPosition(
+        Ov002Animation *effects, int player, int area, int index, Ov002EffectPoint *out);
+void Ov002_InitDuelEffects(Ov002Animation *effects);
+int Ov002_IsBattleSoundTick(Ov002Animation *effects, int side, int frame);
+/* The caller supplies the animation even though this routine ignores it. */
+int Ov002_LoadMiniMonsterPalette(Ov002Animation *unusedEffects);
+int Ov002_MakeMiniMonsterPath(
+        Ov002Animation *effects, int id, int attackPosition, int opposing, char *out, int player,
+        int slotOrForced);
+int Ov002_SetDuelEffectCard(Ov002Animation *effects, int cardId);
+int Ov002_SetDuelEffectLocations(
+        Ov002Animation *effects, Ov002BoardLocation from, Ov002BoardLocation to);
+int Ov002_StartDuelEffect(Ov002Animation *effects, int mode, int argument);
+int Ov002_UpdateActivationEffect(Ov002Animation *self);
+int Ov002_UpdateBattleDamageEffect(Ov002Animation *self);
+int Ov002_UpdateBattleDestructionEffect(Ov002Animation *self);
+int Ov002_UpdateCardMoveEffect(Ov002Animation *self);
+int Ov002_UpdateCoinTossEffect(Ov002Animation *self);
+int Ov002_UpdateCounterEffect(Ov002Animation *self);
+int Ov002_UpdateDeckShuffleEffect(Ov002Animation *self);
+int Ov002_UpdateDestinyBoardEffect(Ov002Animation *self);
+int Ov002_UpdateDestructionEffect(Ov002Animation *self);
+int Ov002_UpdateDieRollEffect(Ov002Animation *self);
+void Ov002_UpdateDuelEffects(Ov002Animation *self);
+int Ov002_UpdateDuelResultEffect(Ov002Animation *self);
+int Ov002_UpdateDuelStartDelay(Ov002Animation *self);
+int Ov002_UpdateExodiaEffect(Ov002Animation *self);
+int Ov002_UpdateFieldSpellEffect(Ov002Animation *self);
+int Ov002_UpdateFinalCountdownEffect(Ov002Animation *self);
+int Ov002_UpdateFusionEffect(Ov002Animation *self);
+int Ov002_UpdateHandShuffleEffect(Ov002Animation *self);
+int Ov002_UpdateHandshakeEffect(Ov002Animation *self);
+int Ov002_UpdateMaterialEffect(Ov002Animation *self);
+int Ov002_UpdateMonsterShuffleEffect(Ov002Animation *self);
+int Ov002_UpdateNegationEffect(Ov002Animation *self);
+int Ov002_UpdatePlacementEffect(Ov002Animation *self);
+int Ov002_UpdateRemovalEffect(Ov002Animation *self);
+int Ov002_UpdateRevealEffect(Ov002Animation *self);
+int Ov002_UpdateSlotLinkEffect(Ov002Animation *self);
+int Ov002_UpdateSummonEffect(Ov002Animation *effects);
+int Ov002_UpdateTurnCounterEffect(Ov002Animation *self);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* GAME_OV002_ANIMATION_H_ */

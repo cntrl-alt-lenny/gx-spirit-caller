@@ -1,7 +1,7 @@
 #include "game/ov002_effects.h"
-
-extern int Card_IsMonster(int id);
-extern int Ov002_GetSlotCardId(int player, int slot);
+#include "game/card_text.h"
+#include "game/ov002_counters.h"
+#include "game/ov002_slot_stats.h"
 
 /* Counts the player's active cards with this ID whose counter has the given value. Monsters are
  * looked for in the monster zones, other cards in the back row and the field slot. */

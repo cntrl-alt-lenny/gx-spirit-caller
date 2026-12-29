@@ -1,3 +1,5 @@
+#include "../game/ov002_card_search.h"
+
 typedef unsigned short u16;
 typedef unsigned int u32;
 

@@ -1,6 +1,5 @@
 #include "game/ov002_ai.h"
 
-extern int Ov002_AiCanPayDiscard(Ov002Effect *effect, Ov002Effect *previous);
 extern unsigned int Card_GetType(int id);
 extern int Card_GetAttack(int id);
 

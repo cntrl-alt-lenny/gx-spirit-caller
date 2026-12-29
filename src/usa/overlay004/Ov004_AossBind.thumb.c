@@ -1,8 +1,8 @@
 #pragma thumb on
+#include "../game/gs_sockets.h"
 #include "ov004_aoss.h"
 
 struct SocketAddress;
-extern int SOC_BindSocket(int socket, struct SocketAddress *src);
 
 /* bind. The library takes the length from the address itself. */
 int Ov004_AossBind(int socket, SocketAddress *address, int length) {

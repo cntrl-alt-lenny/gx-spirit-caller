@@ -1,8 +1,8 @@
+#include "../game/dwc_ap.h"
+#include "../game/dwc_ap_scan.h"
 #include <runtime/string_compare.h>
 
 #include "../game/dwc_session.h"
-
-extern int DwcAp_GetUsbOrShapKind(DwcApFound *rec);
 
 int DwcAp_GetSsidType(DwcApFound *rec, int n, DwcApCandidate *items) {
     int r;

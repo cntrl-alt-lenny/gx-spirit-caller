@@ -1,7 +1,5 @@
 #include "game/ov002_battle.h"
-
-extern void Ov002_WriteSlotFlag(int player, int slot, int bit, int enabled);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
+#include "game/ov002_queue.h"
 
 /* Writes the flag at once and queues the command, unless it already has that value. */
 void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled) {

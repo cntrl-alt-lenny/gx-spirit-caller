@@ -1,4 +1,4 @@
-extern void OSi_ArrangeTimer(void);
+#include "game/alarm_ops.h"
 
 asm void OSi_AlarmHandler(void *x) {
     nofralloc

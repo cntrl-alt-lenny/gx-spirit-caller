@@ -1,13 +1,10 @@
+#include "game/nat_session.h"
 #include "game/datagrams.h"
 
 extern unsigned char gGsNatReceiveBuffer[];
 extern int Gs_ReceiveDatagram(int sock, void *buffer, int size, int flags, SocketAddress *from,
                               int *fromLen);
 extern int Gs_IsSocketReadable(int a0);
-extern int Gs_GetMilliseconds(void);
-extern void GsNat_DispatchPacket(unsigned char *p, int len, int arg);
-extern void GsNat_SendInitialPackets(GsNatNegotiation *negotiation);
-extern void GsNat_RemoveNegotiation(void *key);
 void GsNat_UpdateNegotiation(GsNatNegotiation *negotiation) {
     SocketAddress source;
     int size = 8;

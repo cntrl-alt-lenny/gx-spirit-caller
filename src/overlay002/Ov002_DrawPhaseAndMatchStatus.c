@@ -1,10 +1,10 @@
+#include "game/ov002_duel_info.h"
 #include "game/ov002_oam.h"
 #include "game/ov002_status.h"
 #include <nnsys/g2d.h>
+#include "game/ov002_battle.h"
+#include "game/ov002_request.h"
 
-extern int Ov002_IsWaitingForPlayer(int idx);
-extern int gOv002_DuelInfo[];
-extern int gOv002_PlayerTypes[];
 extern int gSharedState[];
 
 void Ov002_DrawPhaseAndMatchStatus(Ov002StatusPanel *status) {
@@ -45,7 +45,7 @@ void Ov002_DrawPhaseAndMatchStatus(Ov002StatusPanel *status) {
     }
     y = 10 - (4 - status->slide) * 8;
     for (int i = 0; i < 2; i++) {
-        x = i == (gOv002_DuelInfo[1] ^ 1) ? 189 : 52;
+        x = i == (gOv002_DuelInfo.localPlayer ^ 1) ? 189 : 52;
         sprite.attr = (sprite.attr & 0xfe00ff00) | (y & 255) | ((x & 511) << 16);
         x = (Ov002_IsWaitingForPlayer(i) == 0) * 256;
         unsigned short old = sprite.tile;
@@ -61,7 +61,7 @@ void Ov002_DrawPhaseAndMatchStatus(Ov002StatusPanel *status) {
         sprite.attr &= 0x3fff3fff;
         y += 16;
         for (int i = 0; i < 2; i++) {
-            x = i == (gOv002_DuelInfo[1] ^ 1) ? 189 : 52;
+            x = i == (gOv002_DuelInfo.localPlayer ^ 1) ? 189 : 52;
             int j = gSharedState[0xb94 / 4 + i];
             sprite.attr = (sprite.attr & 0xfe00ff00) | (y & 255) | ((x & 511) << 16);
             sprite.tile = (sprite.tile & ~1023) | ((0x3280 + (i * 2 + (j > i)) * 64) / 32);
@@ -71,8 +71,8 @@ void Ov002_DrawPhaseAndMatchStatus(Ov002StatusPanel *status) {
             NNS_G2dEntryOamManagerOam(&gOv002_DuelSpriteOamManager, &sprite, 1);
         }
     }
-    if (status->promptHidden == 0 && gOv002_PlayerTypes[gOv002_DuelInfo[1]] == 0 &&
-            Ov002_IsWaitingForPlayer(gOv002_DuelInfo[1]) != 0) {
+    if (status->promptHidden == 0 && gOv002_PlayerTypes[gOv002_DuelInfo.localPlayer] == 0 &&
+            Ov002_IsWaitingForPlayer(gOv002_DuelInfo.localPlayer) != 0) {
         x = (status->tick / 8 & 3) + 157;
         sprite.attr = (sprite.attr & 0x3fff3fff) | 0x80000000;
         sprite.tile = (sprite.tile & ~1023) | 508;

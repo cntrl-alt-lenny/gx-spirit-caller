@@ -1,4 +1,5 @@
-extern int RTCi_ConvertTimeToSecond(int *time);
+#include "../game/clock_read.h"
+
 struct RtcDate;
 extern unsigned int RTC_ConvertDateToDay(struct RtcDate *date);
 

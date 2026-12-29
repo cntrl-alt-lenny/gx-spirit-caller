@@ -1,6 +1,6 @@
-extern int NNS_G2dBindAnimCtrl(void *x, const void *);
+#include "game/cell_animation.h"
+
 struct CellAnimation;
-extern void ApplyCurrentAnimResult_(struct CellAnimation *anim);
 
 void NNS_G2dSetCellAnimationSequence(void *animation, const void *sequence) {
     NNS_G2dBindAnimCtrl(animation, sequence);

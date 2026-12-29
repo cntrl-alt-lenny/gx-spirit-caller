@@ -1,21 +1,16 @@
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_battle.h"
+#include "../game/card_text.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_display_commands.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_piles.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_request.h"
 
 extern char gOv002_Duel_DeckCount[];
+/* Keep the byte offsets for deckCount to match the indexed loads. */
 #define DECK_COUNT(p) (*(int *)(gOv002_Duel_DeckCount + PLAYER_OFFSET(p)))
-
-extern int Card_IsMonster(int id);
-extern int Ov002_CountMonstersInDeck(int player);
-extern int Ov002_IsCardVisible(int player, int area, int index);
-extern int Ov002_AddDeckCardToHand(int player, void *card);
-extern void Ov002_QueueShowTargetAtDeckTop(int player);
-extern void Ov002_QueueSendCardId(int player, int cardId);
-extern void Ov002_SendDeckTopToGrave(int player, int count, int opposing);
-extern void Ov002_QueueFlipDeckTopDisplay(int player);
-extern void Ov002_QueueDeckShuffle(int player);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern void Ov002_RequestShowOtherDeck(int player);
 
 /* Shows the top cards of the deck. Monsters go to the grave; the first other card goes to the hand
  * and ends it. A deck of monsters only is shown to the other player and shuffled. */

@@ -1,8 +1,6 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern void Ov002_RequestDieRoll(int player, int slot);
-extern int Ov002_TryDestroyFirstTarget(Ov002Effect *effect);
+#include "../game/ov002_choose_targets.h"
+#include "../game/ov002_request.h"
 
 /* If the target still fits, rolls a die and tries to destroy it on 2 to 5. */
 int Ov002_ResolveDestroyOnDieTwoThroughFive(Ov002Effect *effect) {

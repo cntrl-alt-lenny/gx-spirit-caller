@@ -1,3 +1,5 @@
+#include "../game/object_animation.h"
+#include "../game/object_model.h"
 #include "../game/data_strings.h"
 
 #include <nitro/mi.h>
@@ -8,9 +10,6 @@
 /* Shared value of the scripts: 1 when the archive could not be opened or did not fit. */
 enum { SHARED_MODEL_NOT_LOADED = 28 };
 
-extern void Memory_FreeBlock(void *block);
-extern void *Object3d_LoadFile(const char *path);
-extern int Object3d_CheckFileFits(const char *path);
 struct NodeAnimationFile;
 struct MatrixTrackFile;
 struct ModelFile;
@@ -23,19 +22,6 @@ struct TextureTrackFile;
 extern TextureTracks *Object3d_CreateTextureTracks(struct TextureTrackFile *file);
 struct VisibilityTrackFile;
 extern VisibilityTracks *Object3d_CreateVisibilityTracks(struct VisibilityTrackFile *file);
-extern void *Object3d_AllocColourStates(int count);
-extern void *Object3d_AllocMatrixStates(int count);
-extern void *Object3d_AllocTextureStates(int count);
-extern void *Object3d_AllocVisibilityStates(int count);
-extern Object3d *Object3d_Create(Model *model);
-extern Object3d *Object3d_CreateWithAnimation(Model *model, TextureTracks *animation, int mode);
-extern Object3d *Object3d_CreateAnimatedChild(Model *model, Object3d *parent,
-    TextureTracks *animation, int mode);
-extern int Object3d_SetNodeAnimationMode(Object3d *object, int mode, u32 value, int flag);
-extern int Object3d_SetMatrixAnimationMode(Object3d *object, u32 mode, u32 value, int flag);
-extern int Object3d_SetColourAnimationMode(Object3d *object, u32 mode, int value, int flag);
-extern int Object3d_SetTextureFrameMode(Object3d *object, u32 mode, int value, int flag);
-extern int Object3d_SetVisibilityFrameMode(Object3d *object, u32 mode, int value, int flag);
 extern void *Archive_GetFileAddress(const char *path);
 extern int Archive_Unmount(void *archive);
 extern int Archive_MountImage(MountedArchive *archive, const char *name, struct NarcHeader *file);

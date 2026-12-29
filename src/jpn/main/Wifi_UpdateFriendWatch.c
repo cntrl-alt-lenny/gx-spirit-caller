@@ -6,9 +6,7 @@ void Wifi_UpdateFriendWatch(FriendWatch *watch, DwcRecord *friends, int friendCo
                             int stateMask) {
     if (watch->mode == FRIEND_WATCH_OFF) return;
 
-    if (watch->wait != 0) goto waiting;
-
-    {
+    if (watch->wait == 0) {
         signed char perFrame = watch->perFrame;
         signed char i = 0;
         signed char next = watch->next;
@@ -29,6 +27,5 @@ void Wifi_UpdateFriendWatch(FriendWatch *watch, DwcRecord *friends, int friendCo
         return;
     }
 
-waiting:
     watch->wait = watch->wait - 1;
 }

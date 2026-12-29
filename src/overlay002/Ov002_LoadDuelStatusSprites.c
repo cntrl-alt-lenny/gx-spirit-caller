@@ -2,6 +2,7 @@
 #include "game/background_load.h"
 #include "game/ov002_status.h"
 #include <nitro/gx_load.h>
+#include "game/card_text.h"
 
 enum { MAIN_SPRITES = 4, LINK_WIFI = 2 };       /* MAIN_SPRITES is LAYER_OBJ of scene2d.h */
 
@@ -9,11 +10,8 @@ typedef struct { const char *name; int offset; } Entry;
 
 extern Entry gOv002_DuelStatusPictures[];
 extern char gOv002_DuelStatusSpriteSheetPath[];              /* path of a file with 0x100 bytes per picture */
-extern void *File_Load(const char *path, int alignment, int group);
-extern void Memory_Free(void *block);
 struct GraphicsFile;
 extern char *GraphicsFile_GetSpriteTiles(struct GraphicsFile *file);
-extern int Link_GetKind(void);
 
 /* The first picture brings the palette. The last of the 11 is for Wi-Fi duels only. Duel types 1
  * and 2 also get one of the pictures of a further file. */

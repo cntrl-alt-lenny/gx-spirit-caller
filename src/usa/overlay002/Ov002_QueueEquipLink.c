@@ -1,3 +1,5 @@
+#include "../game/ov002_queue.h"
+
 /* Ov002_QueueEquipLink: thunk — tail-call Ov002_QueueLinkSlots with r3=0xa.
  *
  *     ldr ip, =

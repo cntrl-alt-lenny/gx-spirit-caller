@@ -1,8 +1,9 @@
 #include "game/ov002_command.h"
+#include "game/ov002_display_commands.h"
+#include "game/ov002_records.h"
+#include "game/ov002_screen.h"
 
 #include "game/ov002_screen_command.h"
-extern int Ov002_IsScreenCommandBusy(int screen);
-extern void Ov002_SetDuelRecord(int id, int value);
 
 /* Yu-Jo Friendship uses two stages of screen 0x39. */
 void Ov002_CommandShowFriendshipScreen(void) {

@@ -1,10 +1,8 @@
 #include "../game/ov002_ai.h"
-
-extern char gOv002_HandCounts[];
-extern int Ov002_CountMonstersInHand(int player);
+#include "../game/ov002_card_search.h"
 
 int Ov002_AiUsesRoyalTribute(Ov002Effect *effect) {
-    int handCount = *(int *)(gOv002_HandCounts + (effect->player & 1) * (int)sizeof(Ov002Player));
+    int handCount = (int)gOv002_Duel.players[effect->player & 1].handCount;
 
     if ((unsigned int)handCount < 3) {
         return 0;

@@ -1,10 +1,8 @@
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_battle.h"
-
-extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
-extern int Ov002_SlotMatchesFusionRequirement(int requirement, int player, int slot);
-extern int Ov002_GetFusionMaterialCount(int fusionId);
-extern int Ov002_GetFusionMaterialRequirement(int key, int idx);
+#include "../game/ov002_fusion_recipe.h"
+#include "../game/ov002_fusion_rules.h"
+#include "../game/ov002_summon_rules.h"
 
 /* The monster can be tributed for a requirement of the Fusion Monster in targets[0] that is still
  * open. targets[1] has a bit for each requirement met. Opposing monsters must be face-up. */

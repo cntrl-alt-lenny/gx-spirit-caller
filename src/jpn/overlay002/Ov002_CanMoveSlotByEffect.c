@@ -1,8 +1,8 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_leave_field.h"
 
 extern u32 Card_GetType(int id);
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int Ov002_CanRemoveSlotFromPlay(int player, int slot, int unusedCardId);
 
 /* Destruction and removal from play each have an additional protection check. */
 int Ov002_CanMoveSlotByEffect(Ov002Effect *effect, int player, int slot, int destination,

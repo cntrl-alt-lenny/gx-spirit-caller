@@ -1,6 +1,5 @@
 #include "game/types.h"
-
-extern void Ov002_StartPlayerRequest(int player, int kind, u16 first, u16 second);
+#include "../game/ov002_request.h"
 
 void Ov002_RequestDiscardAsCost(int player, int count, int monstersOnly, int spellsOnly) {
     int category = 0;

@@ -1,7 +1,5 @@
 #include "game/ov002_effect_steps.h"
 
-extern int Ov002_IsTrapMonster(int player, int slot);
-
 int Ov002_FitsSlotDestroySetSpellTrap(Ov002Effect *effect, int player, int slot) {
     if (slot < MONSTER_SLOTS) {
         if (Ov002_IsTrapMonster(player, slot) == 0) {

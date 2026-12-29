@@ -1,6 +1,6 @@
+#include "game/scheduler_lock.h"
 #include <nitro/os_irq.h>
 
-extern unsigned int gOsSchedulerLockCount;
 
 unsigned int OS_EnableScheduler(void) {
     int saved = OS_DisableIrq();

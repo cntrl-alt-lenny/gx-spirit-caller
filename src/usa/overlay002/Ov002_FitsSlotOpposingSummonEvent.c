@@ -1,9 +1,6 @@
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_ai_event.h"
 
-extern int Ov002_GetSlotAttack(int player, int slot);
-extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
-
 int Ov002_FitsSlotOpposingSummonEvent(Ov002Effect *effect, int player, int slot) {
     unsigned int i;
 

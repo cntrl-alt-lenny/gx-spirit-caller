@@ -1,7 +1,7 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/ov002_summon_rules.h"
 
 extern int Card_IsNeoSpacian(int card);
-extern int Ov002_CanSpecialSummonCard(int player, int cardId);
 
 /* Tests one hand card: a Neo-Spacian that can be Special Summoned. */
 void Ov002_ListCardsForCommonSoul(int player, int unusedEffectId, int handIndex) {

@@ -1,4 +1,9 @@
+#include "../game/buddy_service.h"
+#include "../game/cps.h"
+#include "../game/thread_ops.h"
 #include "../game/data_strings.h"
+
+/* Runtime_GetStringLength  the length of a text */
 
 /* The connection check, on its own thread:
  * 1. GET the connection test page: it answers 200, or a hot spot redirects with 302.
@@ -22,7 +27,6 @@ extern int gDwcNetCheck_IsRedirected; /* 1 after a 302: the login request then c
 extern int gErrno; /* 0x22 after atol when the number does not fit */
 extern DwcHttpParams gDwcNetCheckHttpParam;
 extern DwcAuthConfig gDwcNetCheckAuthConfig;
-extern OSThreadInfo gOsThreadInfo;
 
 extern char gDwcNetCheckAllocBody302Tag[]; /* "ALLOC DWCnetcheck->body_302" */
 extern char gDwcNetCheckFreeBody302Tag[]; /* "FREE DWCnetcheck->body_302" */
@@ -46,41 +50,37 @@ extern char gDwcNetCheckFreeUrlTag[]; /* "FREE url" */
 extern char gDwcNetCheckFreeDataTag[]; /* "FREE data" */
 extern char gDwcNetCheckFreeWaitTag[]; /* "FREE wait" */
 
-extern void DwcAuth_CopyResult(DwcAuthResult *out);
-extern int DwcAuth_LoadDeviceFields(DwcAuthDeviceFields *out);
-extern int DwcHttp_AppendRequestText(DwcHttp *http, const char *text);
-extern void OS_Sleep(unsigned int delay);
-extern int Runtime_GetStringLength(const char *s); /* the length of a text */
-
 /* Ends the thread with a status; CLOSE first releases what the request holds
  * (DwcHttp_CleanupRequest). */
 #define CLOSE(n)                                  \
     {                                             \
         DwcHttp_CleanupRequest(gDwcNetCheckHttp);    \
         DwcNetCheck_SetStatus(n);                 \
-        goto cleanup;                             \
+        goto freeFields;                          \
     }
 #define STATUS(n)                 \
     {                             \
         DwcNetCheck_SetStatus(n); \
-        goto cleanup;             \
+        goto freeFields;          \
     }
 
 void DwcNetCheck_RunWorker(void) {
     char *url = 0;
-    int code;
+    int httpStatus;
     DwcHttpAllocFunc allocFunc = gDwcNetCheckWork->config.alloc;
     DwcHttpFreeFunc freeFunc = gDwcNetCheckWork->config.free;
     char *body = 0;
-    char *s;
+    char *response;
     int urlSize;
     int bodySize;
     char *waitText = 0;
     int waitSize;
-    int n;
-    int wait;
+    int returnCode;
+    int decodedSize;
+    int waitSeconds;
+    int waitMs;
     char *copy;
-    char returncd[4];
+    char returnCodeText[4];
     DwcWifiInfo wifiInfo;
     DwcAuthResult authResult;
     DwcAuthDeviceFields fields;
@@ -115,12 +115,12 @@ void DwcNetCheck_RunWorker(void) {
         if (DwcHttp_ParseResponse(gDwcNetCheckHttp, 0) != 1) {
             CLOSE(DWC_NETCHECK_ERROR_REPLY)
         }
-        code = atol(DwcHttp_FindField(gDwcNetCheckHttp, gDwcNetCheckHttpResultKey));
+        httpStatus = atol(DwcHttp_FindField(gDwcNetCheckHttp, gDwcNetCheckHttpResultKey));
         if (gErrno == 0x22) {
             STATUS(DWC_NETCHECK_ERROR_REPLY)
         }
-        if (code != 200) {
-            if (code == 302) {
+        if (httpStatus != 200) {
+            if (httpStatus == 302) {
                 gDwcNetCheck_IsRedirected = 1;
                 if (gDwcNetCheckWork->bodyWayport) {
                     gDwcNetCheckWork->errorCode = -6;
@@ -142,9 +142,9 @@ void DwcNetCheck_RunWorker(void) {
                         CLOSE(DWC_NETCHECK_ERROR_FIELD)
                     }
                     if (DwcHttp_AppendFormField(gDwcNetCheckHttp, gDwcNetCheckActionKey, gDwcNetCheckMessageValue, 7) ||
-                        ((s = gDwcNetCheckWork->bodyWayport),
-                         DwcHttp_AppendFormField(gDwcNetCheckHttp, gDwcNetCheckHotSpotResponseKey, s,
-                                                 Runtime_GetStringLength(s)))) {
+                        ((response = gDwcNetCheckWork->bodyWayport),
+                         DwcHttp_AppendFormField(gDwcNetCheckHttp, gDwcNetCheckHotSpotResponseKey, response,
+                                                 Runtime_GetStringLength(response)))) {
                         CLOSE(DWC_NETCHECK_ERROR_FIELD)
                     }
                     freeFunc(gDwcNetCheckFreeBodyWayportLabel, gDwcNetCheckWork->bodyWayport, 0);
@@ -167,16 +167,16 @@ void DwcNetCheck_RunWorker(void) {
                     }
                     CLOSE(DWC_NETCHECK_HOTSPOT_ANSWERED)
                 }
-                s = gDwcNetCheckHttp->reply.buffer;
-                if (!s) {
+                response = gDwcNetCheckHttp->reply.buffer;
+                if (!response) {
                     CLOSE(DWC_NETCHECK_ERROR_REPLY)
                 }
-                gDwcNetCheckWork->body302 = allocFunc(gDwcNetCheckAllocBody302Tag, Runtime_GetStringLength(s) + 1);
+                gDwcNetCheckWork->body302 = allocFunc(gDwcNetCheckAllocBody302Tag, Runtime_GetStringLength(response) + 1);
                 copy = gDwcNetCheckWork->body302;
                 if (!copy) {
                     CLOSE(DWC_NETCHECK_ERROR_MEMORY)
                 }
-                strncpy(copy, s, Runtime_GetStringLength(s));
+                strncpy(copy, response, Runtime_GetStringLength(response));
             } else {
                 CLOSE(DWC_NETCHECK_ERROR_HTTP_STATUS)
             }
@@ -213,7 +213,7 @@ void DwcNetCheck_RunWorker(void) {
             }
             DwcAuth_FreeResources();
         }
-        if (code == 200) {
+        if (httpStatus == 200) {
             gDwcNetCheckWork->errorCode = 0;
             STATUS(DWC_NETCHECK_CONNECTED)
         }
@@ -235,8 +235,8 @@ void DwcNetCheck_RunWorker(void) {
             CLOSE(DWC_NETCHECK_ERROR_FIELD)
         }
         if (DwcHttp_AppendFormField(gDwcNetCheckHttp, gDwcNetCheckActionKey, gDwcNetCheckParseAction, 5) ||
-            ((s = gDwcNetCheckWork->body302),
-             DwcHttp_AppendFormField(gDwcNetCheckHttp, gDwcNetCheckHtmlFieldName, s, Runtime_GetStringLength(s)))) {
+            ((response = gDwcNetCheckWork->body302),
+             DwcHttp_AppendFormField(gDwcNetCheckHttp, gDwcNetCheckHtmlFieldName, response, Runtime_GetStringLength(response)))) {
             CLOSE(DWC_NETCHECK_ERROR_FIELD)
         }
         freeFunc(gDwcNetCheckFreeBody302Tag, gDwcNetCheckWork->body302, 0);
@@ -267,30 +267,31 @@ void DwcNetCheck_RunWorker(void) {
         if (DwcHttp_ParseResponse(gDwcNetCheckHttp, 0) != 1) {
             CLOSE(DWC_NETCHECK_ERROR_REPLY)
         }
-        code = atol(DwcHttp_FindField(gDwcNetCheckHttp, gDwcNetCheckHttpResultKey));
+        httpStatus = atol(DwcHttp_FindField(gDwcNetCheckHttp, gDwcNetCheckHttpResultKey));
         if (gErrno == 0x22) {
             CLOSE(DWC_NETCHECK_ERROR_REPLY)
         }
-        if (code != 200) {
+        if (httpStatus != 200) {
             DwcHttp_CleanupRequest(gDwcNetCheckHttp);
-            if (gDwcNetCheck_AcceptsFailures == 1 && code == 302) {
+            if (gDwcNetCheck_AcceptsFailures == 1 && httpStatus == 302) {
                 gDwcNetCheckWork->errorCode = 0;
                 STATUS(DWC_NETCHECK_CONNECTED)
             }
             STATUS(DWC_NETCHECK_ERROR_REPLY)
         }
-        if (DwcHttp_DecodeField(gDwcNetCheckHttp, gDwcNetCheckReturnCodeKey, returncd, sizeof(returncd)) <= 0) {
+        if (DwcHttp_DecodeField(gDwcNetCheckHttp, gDwcNetCheckReturnCodeKey,
+                                returnCodeText, sizeof(returnCodeText)) <= 0) {
             CLOSE(DWC_NETCHECK_ERROR_PARSE_REPLY)
         }
-        n = atol(returncd);
+        returnCode = atol(returnCodeText);
         if (gErrno == 0x22) {
             CLOSE(DWC_NETCHECK_ERROR_PARSE_REPLY)
         }
-        if (gDwcNetCheck_AcceptsFailures == 1 && n == 114) {
+        if (gDwcNetCheck_AcceptsFailures == 1 && returnCode == 114) {
             gDwcNetCheckWork->errorCode = 0;
             STATUS(DWC_NETCHECK_CONNECTED)
         }
-        if (n >= 100) {
+        if (returnCode >= 100) {
             CLOSE(DWC_NETCHECK_ERROR_AUTH)
         }
         urlSize = DwcHttp_DecodeField(gDwcNetCheckHttp, gDwcNetCheckUrlKey, 0, 0);
@@ -316,31 +317,31 @@ void DwcNetCheck_RunWorker(void) {
                 CLOSE(DWC_NETCHECK_ERROR_MEMORY)
             }
         }
-        n = DwcHttp_DecodeField(gDwcNetCheckHttp, gDwcNetCheckUrlKey, url, urlSize + 1);
-        if (n < 0) {
+        decodedSize = DwcHttp_DecodeField(gDwcNetCheckHttp, gDwcNetCheckUrlKey, url, urlSize + 1);
+        if (decodedSize < 0) {
             CLOSE(DWC_NETCHECK_ERROR_PARSE_REPLY)
         }
-        url[n] = 0;
-        n = DwcHttp_DecodeField(gDwcNetCheckHttp, gDwcNetCheckDataKey, body, bodySize + 1);
-        if (n < 0) {
+        url[decodedSize] = 0;
+        decodedSize = DwcHttp_DecodeField(gDwcNetCheckHttp, gDwcNetCheckDataKey, body, bodySize + 1);
+        if (decodedSize < 0) {
             CLOSE(DWC_NETCHECK_ERROR_PARSE_REPLY)
         }
-        body[n] = 0;
-        wait = 0;
+        body[decodedSize] = 0;
+        waitMs = 0;
         if (waitSize > 0) {
-            n = DwcHttp_DecodeField(gDwcNetCheckHttp, gDwcNetCheckWaitKey, waitText, waitSize + 1);
-            if (n < 0) {
+            decodedSize = DwcHttp_DecodeField(gDwcNetCheckHttp, gDwcNetCheckWaitKey, waitText, waitSize + 1);
+            if (decodedSize < 0) {
                 CLOSE(DWC_NETCHECK_ERROR_PARSE_REPLY)
             }
-            waitText[n] = 0;
-            n = atol(waitText);
+            waitText[decodedSize] = 0;
+            waitSeconds = atol(waitText);
             if (gErrno == 0x22) {
                 CLOSE(DWC_NETCHECK_ERROR_PARSE_REPLY)
             }
             /* The reply counts in seconds. */
-            wait = n * 1000;
-            if (wait > MAX_WAIT_MS) {
-                wait = MAX_WAIT_MS;
+            waitMs = waitSeconds * 1000;
+            if (waitMs > MAX_WAIT_MS) {
+                waitMs = MAX_WAIT_MS;
             }
         }
         DwcHttp_CleanupRequest(gDwcNetCheckHttp);
@@ -376,20 +377,20 @@ void DwcNetCheck_RunWorker(void) {
         if (DwcHttp_ParseResponse(gDwcNetCheckHttp, 1) != 1) {
             CLOSE(DWC_NETCHECK_ERROR_REPLY)
         }
-        s = gDwcNetCheckHttp->reply.buffer;
-        if (!s) {
+        response = gDwcNetCheckHttp->reply.buffer;
+        if (!response) {
             CLOSE(DWC_NETCHECK_ERROR_REPLY)
         }
-        gDwcNetCheckWork->bodyWayport = allocFunc(gDwcNetCheckAllocBodyWayportLabel, Runtime_GetStringLength(s) + 1);
+        gDwcNetCheckWork->bodyWayport = allocFunc(gDwcNetCheckAllocBodyWayportLabel, Runtime_GetStringLength(response) + 1);
         copy = gDwcNetCheckWork->bodyWayport;
         if (!copy) {
             CLOSE(DWC_NETCHECK_ERROR_MEMORY)
         }
-        strncpy(copy, s, Runtime_GetStringLength(s));
+        strncpy(copy, response, Runtime_GetStringLength(response));
         DwcHttp_CleanupRequest(gDwcNetCheckHttp);
-        OS_Sleep(wait);
+        OS_Sleep(waitMs);
     }
-cleanup:
+freeFields:
     if (url) {
         freeFunc(gDwcNetCheckFreeUrlTag, url, 0);
     }

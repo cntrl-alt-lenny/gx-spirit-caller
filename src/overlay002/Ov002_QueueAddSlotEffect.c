@@ -1,7 +1,5 @@
 #include "game/ov002_command_ids.h"
-
-extern void Ov002_QueueCommand(unsigned short command, unsigned short b,
-                               unsigned short c, unsigned short d);
+#include "game/ov002_queue.h"
 
 void Ov002_QueueAddSlotEffect(
         int player, int slot, unsigned short effectKey, int kindAndParameter,

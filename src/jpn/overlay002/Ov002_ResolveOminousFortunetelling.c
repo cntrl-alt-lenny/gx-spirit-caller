@@ -1,19 +1,15 @@
 #include "../game/ov002_chain.h"
+#include "../game/card_text.h"
+#include "../game/ov002_ai.h"
+#include "../game/ov002_battle.h"
+#include "../game/ov002_costs.h"
+#include "../game/ov002_display_commands.h"
+#include "../game/ov002_prompt.h"
+#include "../game/ov002_request.h"
 
 /* Here target 0 of the effect holds the kind of card that was guessed. */
 
-extern int gOv002_PlayerTypes[];
-
 extern unsigned int Card_GetType(int id);
-extern int Card_IsMonster(int id);
-extern int Ov002_AskFromFourOptions(int text, int first, int second, int third, int fourth,
-        u32 flags);
-extern int Ov002_DealEffectDamage(Ov002Effect *effect, int side, int amount);
-extern void Ov002_QueueShowHandCard(int player, int copy);
-extern int Ov002_RunCanActivateTest(Ov002Effect *effect, Ov002Effect *context);
-extern void Ov002_RequestRandomHandChoice(int player, int removeCount);
-extern void Ov002_RequestShowSelection(int player, int effectId, int selection);
-extern int Ov002_AiGuessHandCardKind(int player, int handIndex);
 
 int Ov002_ResolveOminousFortunetelling(Ov002Effect *self, Ov002Effect *previous) {
     int result;

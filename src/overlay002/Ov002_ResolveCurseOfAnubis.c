@@ -1,13 +1,8 @@
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_turn.h"
-
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_TryChangePosition(Ov002Effect *effect, int player, int slot, int toggleFace,
-        int minFlipKind);
-extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource,
-        u16 kindAndParameter, u16 value);
+#include "game/ov002_effects.h"
+#include "game/ov002_events.h"
+#include "game/ov002_summon.h"
 
 /* Both sides, the turn player's first. */
 int Ov002_ResolveCurseOfAnubis(Ov002Effect *effect) {

@@ -1,3 +1,4 @@
+#include "../game/buddy_profiles.h"
 #include "../game/buddy_service.h"
 
 /* To be called again and again while there is a connection. */

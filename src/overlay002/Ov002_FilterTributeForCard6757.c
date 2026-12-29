@@ -1,8 +1,9 @@
 #include "game/ov002_battle.h"
 #include "game/ov002_summon.h"
+#include "game/ov002_slot_stats.h"
+#include "game/ov002_summon_materials.h"
+#include "game/ov002_summon_rules.h"
 
-extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
-extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Card_IsDestinyHero(int id);
 
 int Ov002_FilterTributeForCard6757(int player, int area, int index) {
@@ -18,8 +19,7 @@ int Ov002_FilterTributeForCard6757(int player, int area, int index) {
 
     if (SUMMON.count == 0) {
         if (player != SUMMON.player) {
-            char *row = gOv002_Duel_SlotActive + (player & 1) * sizeof(Ov002Player);
-            if (*(u16 *)(row + slot * sizeof(Ov002Slot)) == 0) {
+            if (ACTIVE(PLAYER_OFFSET(player), slot) == 0) {
                 return 0;
             }
         }

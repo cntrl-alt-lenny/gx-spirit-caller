@@ -1,8 +1,7 @@
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_battle.h"
-
-extern int Ov002_QueueRemoveFromPlayInBattleBuffer(Ov002Effect *effect, int combatant, int flags);
-extern int Ov002_RemoveSlotFromPlay(Ov002Effect *effect, int player, int slot, int flags);
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_queue_moves.h"
 
 int Ov002_ResolveRemoveBothBattleMonsters(Ov002Effect *effect) {
     int i;

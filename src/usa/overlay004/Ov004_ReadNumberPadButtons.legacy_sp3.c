@@ -1,23 +1,20 @@
+#include "../game/ov004_cursor_moves.h"
 #include "ov004_wifi.h"
-
-extern const u8 gOv004_NumberPadButtonCodes[];
-extern const u8 gOv004_NumberPadSmallKeyCodes[];
-extern const u8 gOv004_NumberPadCodes[];
 
 /* Button input for the on-screen number pad. The D-pad moves the cursor, A presses the key under it
  * (keys that are switched off only make the error sound) and B deletes the last character. */
 void Ov004_ReadNumberPadButtons(void) {
     if (Ov004_IsKeyRepeated(UI_KEY_LEFT)) {
-        Ov004_MoveNumberPadCursor(0);
+        Ov004_MoveNumberPadCursor(UI_MOVE_LEFT);
     }
     if (Ov004_IsKeyRepeated(UI_KEY_UP)) {
-        Ov004_MoveNumberPadCursor(1);
+        Ov004_MoveNumberPadCursor(UI_MOVE_UP);
     }
     if (Ov004_IsKeyRepeated(UI_KEY_RIGHT)) {
-        Ov004_MoveNumberPadCursor(2);
+        Ov004_MoveNumberPadCursor(UI_MOVE_RIGHT);
     }
     if (Ov004_IsKeyRepeated(UI_KEY_DOWN)) {
-        Ov004_MoveNumberPadCursor(3);
+        Ov004_MoveNumberPadCursor(UI_MOVE_DOWN);
     }
 
     if (Ov004_IsKeyPressed(UI_KEY_A)) {
@@ -25,7 +22,7 @@ void Ov004_ReadNumberPadButtons(void) {
 
         if (key < 10) {
             if (gOv004_NumberPad->canType) {
-                gOv004_NumberPad->typed = gOv004_NumberPadCodes[key];
+                gOv004_NumberPad->typed = gOv004_NumberPadCodes.values[key];
                 return;
             }
             Ov004_PlaySound(UI_SOUND_REFUSED);
@@ -37,10 +34,10 @@ void Ov004_ReadNumberPadButtons(void) {
                 Ov004_PlaySound(UI_SOUND_REFUSED);
                 return;
             }
-            gOv004_NumberPad->typed = gOv004_NumberPadSmallKeyCodes[key - 10];
+            gOv004_NumberPad->typed = gOv004_NumberPadSmallKeyCodes.values[key - 10];
             return;
         }
-        gOv004_NumberPad->typed = gOv004_NumberPadButtonCodes[key - 12];
+        gOv004_NumberPad->typed = gOv004_NumberPadButtonCodes.values[key - 12];
     }
 
     if (Ov004_IsKeyRepeated(UI_KEY_B)) {

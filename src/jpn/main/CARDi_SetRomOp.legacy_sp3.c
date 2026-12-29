@@ -1,3 +1,5 @@
+#include "../game/card_service.h"
+
 void CARDi_SetRomOp(unsigned int cmd, unsigned int arg) {
     while (*(volatile unsigned int *)0x040001a4 & 0x80000000) {
     }

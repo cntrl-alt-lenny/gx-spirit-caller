@@ -1,6 +1,5 @@
+#include "game/secure_session.h"
 #include "game/cps.h"
-
-extern int CPSi_TcpWrite2Raw(u8 *first, u32 firstSize, u8 *second, int secondSize, CpsSocket *socket);
 
 int CPSi_SslWrite2(u8 *a, u32 n, u8 *b, int m, CpsSocket *conn) {
     CpsSsl *ctx = conn->ssl;

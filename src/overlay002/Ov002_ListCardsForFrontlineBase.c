@@ -1,9 +1,9 @@
 #include "game/ov002_effect_choices.h"
 #include "game/ov002_battle.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_summon_rules.h"
 
 extern int Card_IsUnion(int id);
-extern int Ov002_GetHandCardLevel(int side, int copy);
-extern int Ov002_CanSpecialSummonCard(int player, int cardId);
 
 /* List the hand card if it is a Union monster up to Level 4 that can be summoned. */
 void Ov002_ListCardsForFrontlineBase(int player, int unusedCard, int handIndex) {

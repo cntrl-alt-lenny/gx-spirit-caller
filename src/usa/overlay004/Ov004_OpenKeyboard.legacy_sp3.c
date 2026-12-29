@@ -5,7 +5,6 @@
 #define KEY_PITCH 18
 
 extern const u8 gOv004_FunctionKeyCells[KEYBOARD_FUNCTION_KEYS];    /* cells of the function keys */
-extern const u8 gOv004_KeyboardButtonCells[KEYBOARD_BUTTONS];          /* cells of the buttons */
 extern const UiPoint gOv004_KeyRowSize;                       /* size of a row's canvas */
 extern const u16 *gOv004_KeyboardCharacters[KEYBOARD_LAYOUTS];  /* characters on the keys */
 
@@ -46,7 +45,7 @@ void Ov004_OpenKeyboard(void) {
     }
     for (i = 0; i < KEYBOARD_BUTTONS; i++) {
         gOv004_Keyboard->buttons[i] =
-            Ov004_CreateCellSprite(UI_BOTTOM, gOv004_KeyboardButtonCells[i], 1);
+            Ov004_CreateCellSprite(UI_BOTTOM, gOv004_KeyboardButtonCells.values[i], 1);
         Ov004_SetSpriteEffect(gOv004_Keyboard->buttons[i], UI_WHOLE_SPRITE, UI_OAM_HIDDEN, 0);
         Ov004_SetSpritePriority(gOv004_Keyboard->buttons[i], UI_WHOLE_SPRITE, 3);
     }

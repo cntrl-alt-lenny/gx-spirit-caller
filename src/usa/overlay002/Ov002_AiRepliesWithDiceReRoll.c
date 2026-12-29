@@ -1,7 +1,6 @@
 #include "../game/ov002_ai.h"
+#include "../game/ov002_slot_stats.h"
 
-extern unsigned short Ov002_GetTargetSlot(Ov002Effect *effect, int index);
-extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Card_IsNormalMonster(int id);
 extern int Card_IsArchfiend(int id);
 

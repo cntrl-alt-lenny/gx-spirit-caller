@@ -1,9 +1,7 @@
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_battle.h"
 #include "../game/ov002_turn.h"
-
-extern int Ov002_GetEquippedSlot(int player, int slot);
-extern int Ov002_RemoveSlotFromPlay(Ov002Effect *effect, int player, int slot, int flags);
+#include "../game/ov002_leave_field.h"
 
 /* Unless the attack is direct, asks to remove from play each of the two battling cards that is
  * still in its slot and is not the one the effect's card is equipped to. */

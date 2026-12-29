@@ -1,9 +1,9 @@
 #include "game/ov002_areas.h"
 #include "../game/ov002_duel.h"
+#include "../game/ov002_list_actions.h"
 
 extern int Card_IsDestinyHero(int id);
 extern unsigned int Card_GetLevel(int id);
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 void Ov002_ListCardsForDTime(int a, int unused, int limitArg) {
     u32 limit = limitArg;
     int player = a & 1;

@@ -1,6 +1,6 @@
+#include "game/dwc_account.h"
+#include "game/system_values.h"
 #include <nitro/dwc_friend.h>
-
-extern void OS_GetLowEntropyData(unsigned int *out);
 
 #include "game/console_ids.h"
 
@@ -10,7 +10,6 @@ typedef struct {
 } Node;
 
 extern void DWCi_Acc_SetUserId(Node *node, unsigned long long id);
-extern void DWCi_Acc_SetPlayerId(void *loginId, int playerId);
 
 void DWCi_Acc_CreateTempLoginId(void *self) {
     ConsoleIds ids;

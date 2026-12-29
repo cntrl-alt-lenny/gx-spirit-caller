@@ -4,9 +4,7 @@
 
 #include "../game/card_service.h"
 
-extern unsigned int CARDi_ReadRomIDCore(void);
 extern void CARDi_CheckPulledOutCore(unsigned int value);
-extern void CARDi_SetCardDma(void);
 
 /* Each DMA interrupt completes one block. Wake waiters before calling back on the last one. */
 void CARDi_OnReadCard(void) {

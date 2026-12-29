@@ -1,8 +1,6 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_RemoveSlotFromPlay(Ov002Effect *effect, int player, int slot, int flags);
-extern void Ov002_QueueSetSlotCounter(int player, int slot, int value);
+#include "game/ov002_leave_field.h"
+#include "game/ov002_queue.h"
 
 int Ov002_ResolveTheWingedDragonOfRa(Ov002Effect *effect) {
     switch (effect->targets[2]) {

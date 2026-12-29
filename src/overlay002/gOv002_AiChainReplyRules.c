@@ -1,17 +1,15 @@
 /* gOv002_AiChainReplyRules: the computer's tests before it answers with a card in a chain
  * (Ov002_AiChooseChainReply). */
 #include "game/ov002_card_tables.h"
+#include "game/ov002_ai_event.h"
 
 extern CardFunction Ov002_AiRepliesWithGraverobber;
 extern CardFunction Ov002_AiRepliesWithDisappear;
 extern CardFunction Ov002_AiRepliesToOpposingLink;
 extern CardFunction Ov002_AiRepliesWithNonFusionArea;
-extern CardFunction Ov002_AiRepliesToOpposingCard;
-extern CardFunction Ov002_AiShouldCounterOpposingThreat;
 extern CardFunction Ov002_AiRepliesWithTheDragonsBead;
 extern CardFunction Ov002_AiRepliesWithImperialOrder;
 extern CardFunction Ov002_AiRepliesWithRoyalDecree;
-extern CardFunction Ov002_AiRepliesWithSolemnJudgment;
 extern CardFunction Ov002_AiShouldCounterOutsideAttackEvents;
 extern CardFunction Ov002_AiFitsFirstOpposingLinkTarget;
 extern CardFunction Ov002_AiRepliesWithCard5183;
@@ -24,7 +22,6 @@ extern CardFunction Ov002_AiRepliesWithFormationUnion;
 extern CardFunction Ov002_AiRepliesWithOjamaTrio;
 extern CardFunction Ov002_AiRepliesWithSerialSpell;
 extern CardFunction Ov002_AiRepliesWithDiceReRoll;
-extern CardFunction Ov002_AiIsFirstTargetOrBroadThreat;
 extern CardFunction Ov002_AiShouldRemoveOpposingBackRow;
 extern CardFunction Ov002_AiCanRespondWithOwnTarget;
 extern CardFunction Ov002_AiRepliesWithSnakeFang;
@@ -33,7 +30,6 @@ extern CardFunction Ov002_AiHasOwnControlledMonsterTarget;
 extern CardFunction Ov002_AiCanUseTargetedMonsterForReply;
 extern CardFunction Ov002_AiRepliesWithDivineWrath;
 extern CardFunction Ov002_AiWouldLinkLowerOwnLife;
-extern CardFunction Ov002_AiAlwaysAcceptCard;
 
 const CardFunctionEntry gOv002_AiChainReplyRules[93] = {
     { 0x17c2, Ov002_AiRepliesToOpposingLink },

@@ -1,8 +1,8 @@
 #include "../game/ov002_battle.h"
 #include "game/ov002_decision_cards.h"
-
-extern unsigned int Card_GetAttribute(int id);
-extern int Ov002_GetSlotCardId(int player, int slot);
+#include "../game/card_data.h"
+#include "../game/ov002_slot_stats.h"
+#include "../game/ov002_summon_rules.h"
 
 /* Whether the monster in a slot is worth two tributes for summoning `id`: six cards are, for a
  * monster of their own attribute. An opposing one must be face-up. */

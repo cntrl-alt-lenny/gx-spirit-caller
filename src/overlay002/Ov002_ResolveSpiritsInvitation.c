@@ -1,7 +1,6 @@
 #include "game/ov002_effect_steps.h"
-
-extern void Ov002_RequestChooseEffectTarget(int player, int effectId, int value);
-extern int Ov002_ReturnSlotToHand(Ov002Effect *effect, int player, int slot);
+#include "game/ov002_leave_field.h"
+#include "game/ov002_request.h"
 
 int Ov002_ResolveSpiritsInvitation(Ov002Effect *effect, Ov002Effect *context) {
     u16 target;

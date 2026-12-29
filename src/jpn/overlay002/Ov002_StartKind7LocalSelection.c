@@ -1,5 +1,6 @@
 #include "../game/ov002_turn.h"
 #include "../game/ov002_ai.h"
+#include "../game/ov002_field_selection.h"
 
 void Ov002_StartKind7LocalSelection(Ov002AiFilter filter) {
     DUEL.selectionKind = 7;

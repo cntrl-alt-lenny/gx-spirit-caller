@@ -1,8 +1,7 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
-extern int Card_IsMonster(int id);
-extern int Ov002_CanSpecialSummonCard(int player, int cardId);
+#include "game/card_text.h"
+#include "game/ov002_activation_summon.h"
+#include "game/ov002_summon_rules.h"
 
 /* Besides this card, the hand must hold a monster that can be summoned and two other cards that
  * are no monsters. */

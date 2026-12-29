@@ -1,3 +1,4 @@
+#include "../game/scene.h"
 #include "../game/data_strings.h"
 
 #include <nitro/g2.h>

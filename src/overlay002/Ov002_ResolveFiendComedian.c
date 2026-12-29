@@ -1,22 +1,15 @@
-#include "game/ov002_effect.h"
+#include "game/ov002_chain_state.h"
 #include "game/ov002_duel.h"
+#include "game/ov002_battle.h"
+#include "game/ov002_events.h"
+#include "game/ov002_piles.h"
+#include "game/ov002_prompt.h"
+#include "game/ov002_queue_moves.h"
+#include "game/ov002_request.h"
 
-struct State { char pad[0x5a8]; int state; };
-extern struct State gOv002_Chain;
-
-extern int gOv002_PlayerTypes[];
-
-extern int Ov002_CanActivateEffect(struct Ov002Effect *effect, struct Ov002Effect *context);
-extern unsigned int Ov002_Random(unsigned int upperBound);
-extern int Ov002_AskForCoinChoice(int text);
-extern void Ov002_RequestCoinToss(int player,int slot,int count,int prediction);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern void Ov002_QueueRemoveFromPlayByGraveCopy(int player,void *card,int opposing);
-extern void Ov002_SendDeckTopToGrave(int a, int b, int c);
 struct Ov002Effect;
 int Ov002_ResolveFiendComedian(Ov002Effect *self, struct Ov002Effect *q) {
-    switch(gOv002_Chain.state) {
+    switch(gOv002_Chain.resolveResult) {
     case 0x80:
         if(Ov002_CanActivateEffect(self,q)==0) return 0;
         if(gOv002_PlayerTypes[self->player]==1)

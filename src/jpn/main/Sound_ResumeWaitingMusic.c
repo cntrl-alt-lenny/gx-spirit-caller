@@ -1,10 +1,7 @@
+#include "../game/sound_playback.h"
 #include "../game/sound_state.h"
 
 extern void Sound_DoNothing(void);
-extern int Sound_UpdateCurrentMusicSlot(void);
-extern int Sound_IsOtherEntryActive(SoundEntry *self);
-extern SoundEntry *Sound_StartMusicWithOptionalLink(int a, int b, int c, int d, int e, int f);
-extern int Sound_RequestPauseOrResume(int id, int mode, int pauseFrames, int unk30, int resumeFrames);
 
 /* When no music plays: loads the music that waits, or else resumes the one suspended last. */
 void Sound_ResumeWaitingMusic(void) {

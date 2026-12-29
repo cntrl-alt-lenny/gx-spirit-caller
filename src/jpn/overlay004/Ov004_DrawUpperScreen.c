@@ -1,3 +1,4 @@
+#include "../game/scene.h"
 #include "../game/ov004_core.h"
 
 ConnectScene gOv004_Scene = {0};
@@ -7,10 +8,6 @@ extern char gOv004_PathBgUeWifi[], gOv004_PathBgUeMusen[];
 extern char gOv004_PathAnimeWifi1[], gOv004_PathAnimeWifi2[], gOv004_PathAnimeWifi3[];
 extern const char gOv004_PathAnimeMusen1[], gOv004_PathAnimeMusen2[];
 extern char gOv004_FontMemory[FONT_MEMORY_SIZE];
-/* Overlay 6: the scenes of the trunk and the recipes. */
-extern int Ov006_RunTradeListScene(void);
-extern int Ov006_RunSendRecipeScene(void);
-extern int Ov006_RunReceiveRecipeScene(void);
 extern void Ov004_DoNothing(void);
 #define WAVE_TILES 4
 #define GLOBE_TILES 10

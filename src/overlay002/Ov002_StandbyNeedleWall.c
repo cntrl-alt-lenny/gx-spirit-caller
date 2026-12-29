@@ -1,6 +1,7 @@
-enum { NEEDLE_WALL = 0x1545 };
+#include "game/ov002_tables.h"
+#include "game/ov002_events.h"
 
-extern int Ov002_ScanStandbySpellTrapEffects(int player, int cardId);
+enum { NEEDLE_WALL = 0x1545 };
 
 int Ov002_StandbyNeedleWall(int turnPlayer, int unused1, int unused2, int unused3) {
     return Ov002_ScanStandbySpellTrapEffects(turnPlayer, NEEDLE_WALL);

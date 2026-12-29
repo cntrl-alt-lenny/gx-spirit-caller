@@ -1,9 +1,8 @@
 #include "game/ov002_battle.h"
-
-extern int Ov002_CardHasAttribute(int id, int attribute);
-extern int Ov002_GetHandCardLevel(int side, int copy);
-extern int Ov002_CanSpecialSummonCard(int player, int cardId);
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
+#include "game/ov002_card_search.h"
+#include "game/ov002_list_actions.h"
+#include "game/ov002_slot_stats.h"
+#include "game/ov002_summon_rules.h"
 
 /* Lists the hand card at `handIndex` if it is a DARK monster of Level 4 or less that may
  * be Special Summoned. */

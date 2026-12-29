@@ -1,22 +1,15 @@
 #include "../game/ov002_effects.h"
 #include "game/card_ids.h"
+#include "../game/ov002_display_commands.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_slot_stats.h"
 
 struct Maxima {
     int serial[5][2];
 };
 extern struct Maxima gOv002_NoPositionRuleSerials;
 extern const int gOv002_PositionRuleCardIds[5];
-
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_IsUnaffectedBySpell(int player, int slot, int opposingEffect);
-extern int Ov002_IsUnaffectedByTrap(int player, int slot, int opposingEffect);
-extern int Ov002_GetSlotLevel(int player, int slot);
-extern int Ov002_GetSlotType(int player, int slot);
-extern int Ov002_QueueChangePosition(int player, int idx, int toggleFace, int minFlipKind, int sourceId,
-        int other);
-extern void Ov002_QueueShowActiveCardEffects(int player, int cardId);
-extern void Ov002_BeginEventGroupKeepingEvents(void);
-extern void Ov002_EndEventGroup(void);
 
 /* Resolve conflicting position rules by the latest placement serial on either side. */
 int Ov002_RecheckBattlePositions(void) {

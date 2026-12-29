@@ -1,7 +1,6 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_ResolveLifePointChanges(Ov002Effect *effect, Ov002Effect *unusedPrevious);
-extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
+#include "game/ov002_queue.h"
+#include "game/ov002_resolve.h"
 
 int Ov002_ResolveGreed(Ov002Effect *effect, Ov002Effect *previous) {
     Ov002_ResolveLifePointChanges(effect, previous);

@@ -1,6 +1,6 @@
 #include "game/script_commands.h"
 
-extern unsigned char gListPageSpritePaletteOffset0[];
+#include "game/script_fragments.h"
 extern u32 gListPageSpriteAltPaletteOffset[];
 
 u32 gListPageSpritePaletteOffset[10] = {

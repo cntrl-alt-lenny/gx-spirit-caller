@@ -1,7 +1,5 @@
+#include "game/sound_capture.h"
 #include "game/sound_state.h"
-
-extern void Snd_SelectCaptureEffect(int effect);
-extern int Snd_StartCaptureEffect(void *buffer, int size, int effect);
 
 /* Starts a capture effect, or changes to it. Returns 0 without a capture buffer, while unk10 is not
  * negative, or if the effect does not start. */

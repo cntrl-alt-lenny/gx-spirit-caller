@@ -1,3 +1,4 @@
+#include "../game/card_text.h"
 #include "../game/graphics_file.h"
 
 void *Layer_GetTiles(int layer) {

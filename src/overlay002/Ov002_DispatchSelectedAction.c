@@ -1,5 +1,8 @@
 #include "game/ov002_turn.h"
 #include "game/ov002_chain.h"
+#include "game/card_text.h"
+#include "game/ov002_list_actions.h"
+#include "game/ov002_summon.h"
 
 enum {
     ACTION_LIST = 1,
@@ -12,16 +15,8 @@ enum {
     ACTION_POSITION_9,
     ACTION_SURRENDER
 };
-extern int Card_IsMonster(int id);
-extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
-extern void Ov002_ActivateSelectedFieldCard(int previous);
-extern void Ov002_ActivateSelectedHandMonster(int previous);
-extern void Ov002_StartSelectedFlipSummon(void);
-extern void Ov002_PlaceSelectedSpellOrTrap(int activate, int reply, void *previous);
-extern void Ov002_ChangeSelectedBattlePosition(int action);
-extern void Ov002_ChooseAreaAction(int unused, int player, int area);
-extern void Ov002_ConfirmSurrender(void);
-extern int Ov002_StartSelectedSummon(int normalOrSet, int special, int options);
+extern void Ov002_ActivateSelectedFieldCard(Ov002Effect *previous);
+extern void Ov002_ActivateSelectedHandMonster(Ov002Effect *previous);
 
 void Ov002_DispatchSelectedAction(void) {
     int action = TURN.selectedAction;

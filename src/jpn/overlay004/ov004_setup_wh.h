@@ -5,7 +5,7 @@
 #include "game/types.h"
 
 /* WM_SetParentParameter reads 0x40 bytes. The caller supplies no extra data here. */
-#include "game/wm_records.h"
+#include "../game/wm_records.h"
 
 typedef WmParentParameter HostSettings;
 

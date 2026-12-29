@@ -1,7 +1,7 @@
 #include "game/ov002_command_ids.h"
+#include "game/ov002_queue.h"
 
 typedef unsigned short u16;
-extern void Ov002_QueueCommand(u16 command, u16 b, u16 c, u16 d);
 
 void Ov002_QueueLoseLifePointsAsCost(int player, int amount) {
     int v;

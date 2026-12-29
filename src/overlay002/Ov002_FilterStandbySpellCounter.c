@@ -1,7 +1,7 @@
 #include "game/ov002_turn.h"
 #include "game/ov002_battle.h"
-
-extern int Ov002_GetSlotSpellCounterCount(int player, int slot);
+#include "game/ov002_counters.h"
+#include "game/ov002_selection.h"
 
 int Ov002_FilterStandbySpellCounter(int player, int area, int index) {
     int slot = area + index;

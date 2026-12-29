@@ -1,4 +1,8 @@
 /* Keep the pool header initialised here. The code needs two references to its address. */
+#include "game/display_load.h"
+#include "game/model_resources.h"
+#include "game/object_model.h"
+#include "game/script_views.h"
 #include <nitro/g3.h>
 #include <nitro/gx.h>
 #include <nitro/mi.h>
@@ -17,15 +21,7 @@ typedef struct {
     int count;
 } Pool;
 
-extern void *Memory_AllocForGroup(int size, int alignment, int group);
 struct Object3dView;
-extern struct Object3dView *Object3d_InitView(int mode, int index);
-extern void NNS_G3dInit(void);
-extern void G3X_SetOneDotDepth(int arg);
-extern void G3X_SetFog(int a, int b, int c, short d);
-extern void G3X_Init(void);
-extern int Script_ResetCamera(ScriptCamera *o);
-extern void Memory_FreeBlock(void *block);
 Pool gScriptCameraPool = { 0 };
 
 int Script_InitCameraPool(int count) {

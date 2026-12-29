@@ -1,9 +1,7 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
-
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int Ov002_CountInHand(int player, int cardId);
-extern int Ov002_CountInDeck(int player, int cardId);
+#include "game/ov002_card_search.h"
+#include "game/ov002_field_counts.h"
 
 int Ov002_AiRateLifeGain(int player) {
     if (Ov002_CountActiveCardsOf(1 - player, BAD_REACTION_TO_SIMOCHI, -1) != 0) {

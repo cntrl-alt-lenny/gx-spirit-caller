@@ -1,10 +1,10 @@
+#include "../game/digest_state.h"
+#include "../game/file_system.h"
 #include <nitro/mi.h>
 
 extern void *gFsDigestHmacKeyPointer;
 extern int gFsDigestKeySize;
 extern void MI_CpuCopyBytes(void *src, void *dst, int size);
-extern void DGT_Hash2CalcHmac(unsigned char *output, const unsigned char *data, int size,
-    const unsigned char *key, int keySize);
 
 int FSi_CompareDigest(const unsigned long *expected, const unsigned char *data, int size) {
     union {

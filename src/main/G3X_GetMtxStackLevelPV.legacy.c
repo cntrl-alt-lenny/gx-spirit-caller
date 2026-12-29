@@ -1,3 +1,5 @@
+#include "game/display_load.h"
+
 int G3X_GetMtxStackLevelPV(int *level) {
     volatile unsigned *reg = (volatile unsigned *)0x04000600;
 

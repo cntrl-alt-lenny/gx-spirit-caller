@@ -1,3 +1,4 @@
+#include "../game/card_properties.h"
 #include "../game/card_tables.h"
 
 #include "../game/card_text.h"
@@ -17,15 +18,6 @@ extern char gCardUnknownDefenseText[];            /* "DEF/   ?" */
 extern char gCardTextDefenceFormat[];            /* "DEF/%4d" */
 extern void *__memcpy(void *dst, const void *src, unsigned long n);
 extern void Card_ReadGenres(int card, int *genres);
-extern char *Card_GetAttributeName(int attribute);
-extern char *Card_GetIconName(int icon);
-extern unsigned int Card_GetAttribute(int id);
-extern unsigned int Card_GetIcon(int id);
-extern int Card_GetAttackOrUnknown(int id);
-extern int Card_GetDefenceOrUnknown(int id);
-extern void CardText_LoadIconPicture(int icon);
-extern void CardText_LoadAttributePicture(int attribute);
-extern void CardText_LoadEffectPicture(int slot, int genre);
 
 /* Draws the data of the card: attribute, ATK and DEF or the icon of a Spell or Trap, and the
  * genre icons. Each picture is a block of two by two tiles. */

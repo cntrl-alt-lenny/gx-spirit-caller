@@ -1,6 +1,8 @@
+#include "game/buddy_service.h"
 #include "game/dwc_http.h"
 
-extern int Runtime_GetStringLength(const char *s);    /* the length of a text */
+/* Runtime_GetStringLength  the length of a text */
+
 extern int Dwc_DecodeBase64Variant(const char *src, unsigned int len, char *dst, unsigned int size);
 
 /* Decodes a field of the reply into `buf`, with a final zero if there is room for it. Returns what

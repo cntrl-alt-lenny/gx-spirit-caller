@@ -1,5 +1,4 @@
-extern void MATHi_CRC32UpdateRev(unsigned int *table, unsigned int *crcPtr, const void *data,
-    unsigned int len);
+#include "../game/digest_tables.h"
 
 int MATH_CalcCRC32(unsigned int *table, const void *data, int size) {
     unsigned int out = -1;

@@ -1,4 +1,4 @@
-extern int vsscanf(const char *src, const char *format, char *args);
+#include "../game/format_text.h"
 
 int sscanf(const char *src, const char *format, ...) {
     unsigned int addr = ((unsigned int)&format & ~3) + sizeof(format);

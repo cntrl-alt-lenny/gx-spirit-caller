@@ -1,8 +1,7 @@
 #include "../game/ov002_view.h"
+#include "../game/scene2d.h"
 
 struct SoundEntry;
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
-extern void Ov002_SetCardTextView(int showText);
 
 void Ov002_ToggleCardText(Ov002ActionMenu *menu) {
     int wasVisible = gOv002_DuelScene.cardText;

@@ -1,7 +1,6 @@
+#include "../game/sequence_player.h"
+#include "../game/sound_playback.h"
 #include "../game/sound_state.h"
-
-extern void Snd_SetHandleTrackParam26(SndHandle *handle, unsigned int trackMask, int value);
-extern void Snd_SetHandleTrackParam25(SndHandle *handle, unsigned int trackMask, int value);
 
 int Sound_SetTrackParams26And25(int id, int param26, int param25) {
     SoundEntry *entry = Sound_FindEntry(id);

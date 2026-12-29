@@ -1,7 +1,6 @@
 #include "game/ov002_battle.h"
 #include "game/card_ids.h"
-
-extern int Ov002_SlotHasAttribute(int player, int slot, int bit);
+#include "game/ov002_slot_stats.h"
 
 /* Usually a signed ATK change. Dark Artist and 0x1621 return a yes/no condition
  * for the caller to handle. Zero clears an old modifier, -1 leaves it alone. */

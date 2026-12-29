@@ -1,8 +1,6 @@
 #include "game/ov002_effect_choices.h"
-
-extern int Card_IsMonster(int id);
-/* Can the player Special Summon this card from the grave? */
-extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
+#include "game/card_text.h"
+#include "game/ov002_summon_rules.h"
 
 /* List the monsters in the player's own grave that can be summoned, except one copy. */
 void Ov002_ListCardsForOtherGraveRevival(int player, int unusedCard, int exceptCopy) {

@@ -1,7 +1,8 @@
+#include "game/display_load.h"
+#include "game/runtime_math.h"
+
 typedef long long s64;
 typedef unsigned long long u64;
-extern void FX_InvAsync(unsigned int x);
-extern s64 FX_GetDivResultFx64c(void);
 extern s64 _ll_sdiv(s64 numerator, s64 denominator);
 
 void G3i_OrthoW_(int top, int bottom, int nearz, int farz, int left, int right, int scale, int load,

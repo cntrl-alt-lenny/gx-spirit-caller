@@ -1,7 +1,5 @@
+#include "../game/heap_ops.h"
 #include "../game/library_objects.h"
-
-extern void *Heap_AllocateFromBlock(FndExpHeapBody *heap, FndMBlock *block, unsigned int address,
-    unsigned int size, unsigned short flag);
 
 /* Searches the free list from its head for a block that holds `size` bytes at a multiple of
  * `alignment`: the first one when bit 0 of allocMode is clear, else the smallest, stopping at one

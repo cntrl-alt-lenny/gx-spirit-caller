@@ -1,9 +1,8 @@
 #include "../game/ov002_effect_steps.h"
-
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern int Ov002_FindInGrave(int player, int copy);
-extern int Ov002_ReturnGraveCardToHandOrExtra(Ov002Effect *effect, u32 player, Ov002CardWord *card);
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_piles.h"
+#include "../game/ov002_resolve_moves.h"
 
 /* Recover the last remaining target first. The copy may have left the Graveyard. */
 int Ov002_ResolveRecoverGraveTargets(Ov002Effect *effect) {

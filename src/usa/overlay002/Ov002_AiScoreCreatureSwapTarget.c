@@ -1,8 +1,8 @@
 #include "../game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
+#include "../game/ov002_ai_targets.h"
 
 extern int Card_IsToken(int id);
-extern int Ov002_AiIsCreatureSwapCandidate(int cardId);
 
 int Ov002_AiScoreCreatureSwapTarget(int player, int slotIndex) {
     Ov002CardWord *slot = &DUEL.players[player & 1].slots[slotIndex].card;

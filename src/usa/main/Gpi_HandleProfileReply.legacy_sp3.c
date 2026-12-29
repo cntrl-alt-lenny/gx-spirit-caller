@@ -1,12 +1,11 @@
+#include "../game/buddy_profiles.h"
+#include "../game/runtime_math.h"
 #include <runtime/stdio.h>
 #include <runtime/string_compare.h>
 
 #include "../game/buddy_service.h"
 
-extern double Runtime_ParseDoubleValue(const char *str);
 extern float _d2f(double);
-extern int Gpi_UnpackDate(GpConnection **connection, int date, int *dayOut, int *monthOut,
-                          int *yearOut);
 extern char gGpiProfileOutOfMemoryText[],gGpiProfileIdKey[],gGpiBirthdayKey[],gGpiNickKey[],gGpiProfileUniqueNickKey[],gGpiEmailKey[],gGpFirstNameKey[],gGpiLastNameKey[],gGpiHomepageKey[],gGpiZipCodeKey[],gGpiCountryCodeKey[],gGpi_SexKey[],gGpIcqUinKey[],gGpiAimKey[],gGpiPicKey[],gGpiOccKey[],gGpiIndKey[],gGpiIncKey[],gGpiMarKey[],gGpiChcKey[],gGpiI1Key[],gGpiProfileReplyTag[],gGpiProfileUnexpectedDataError[],gGpiAssertProfileIdPositive[],gGpiInfoFileName[],gGpiLongitudeKey[],gGpiLatitudeKey[],gGpiProfileLocationKey[],gGpiPmaskKey[],gGpiO1Key[],gGpiInfoConnKey[],gGpiProfileSignatureKey[];
 
 /* The answer to OPERATION_GET_PROFILE: reads the profile, stores it if profiles are kept, and gives

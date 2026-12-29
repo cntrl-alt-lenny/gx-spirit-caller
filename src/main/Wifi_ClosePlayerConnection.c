@@ -4,7 +4,9 @@
  *     mov r0, r1
  *     bx ip
  */
-extern int Dwc_ClosePlayerConnection(int key);
+#include "game/dwc_connections.h"
+#include "game/wifi_link.h"
+
 int Wifi_ClosePlayerConnection(int unused, int b) {
     return Dwc_ClosePlayerConnection(b);
 }

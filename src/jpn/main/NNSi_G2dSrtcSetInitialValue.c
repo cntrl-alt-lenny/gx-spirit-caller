@@ -1,3 +1,4 @@
+#include "../game/cell_animation.h"
 #include <nitro/mi.h>
 
 #include "../game/library_objects.h"

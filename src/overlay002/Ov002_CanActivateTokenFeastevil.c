@@ -9,5 +9,5 @@ int Ov002_CanActivateTokenFeastevil(Ov002Effect *effect) {
     if (effect->event != EVENT_SPECIAL_SUMMON) {
         return 0;
     }
-    return Card_IsToken(gOv002_DuelCardRecords[((Ov002SummonEvent *)&effect->value)->copy].id);
+    return Card_IsToken(gOv002_DuelCardRecords[effect->detail.summon.copy].id);
 }

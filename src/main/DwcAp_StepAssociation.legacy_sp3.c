@@ -1,8 +1,7 @@
-extern unsigned int DwcAp_GetState(void);
-extern void *DwcAp_GetWorkBlock(int sel);
+#include "game/dwc_ap.h"
+#include "game/dwc_ap_scan.h"
+
 struct DwcApWork;
-extern int DwcAp_TryConnect(struct DwcApWork *work);
-extern int DwcAp_PrepareFoundNetwork(struct DwcApWork *work);
 
 int DwcAp_StepAssociation(void) {
     int v = DwcAp_GetState();

@@ -1,10 +1,12 @@
+#include "../game/buddy_profiles.h"
+#include "../game/gs_sockets.h"
+#include "../game/server_browser.h"
 #include "../game/buddy_service.h"
 
-extern int Gs_AcceptSocket(int socket, unsigned char *address, int *size);
-extern int Gs_IsSocketReadable(int socket);
+/* Gpi_EnlargeSocketBuffers  tries larger and larger socket buffers */
+
 struct Socket;
 extern int Gs_SetSocketBlocking(struct Socket *socket, int isBlocking);
-extern void Gpi_EnlargeSocketBuffers(int socket);    /* tries larger and larger socket buffers */
 
 /* If there is a listening socket (Gpi_StartConnection leaves none), tries to accept a connection
  * from another player. Then lets every peer do its next step and removes those that are closed,

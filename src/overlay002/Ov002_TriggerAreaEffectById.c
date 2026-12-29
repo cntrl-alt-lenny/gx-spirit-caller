@@ -1,6 +1,5 @@
 #include "game/ov002_chain.h"
-
-extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
+#include "game/ov002_events.h"
 
 int Ov002_TriggerAreaEffectById(int player, u32 cardId) {
     u32 packed = (((u32)player << 31) & 0x80000000u) | (0x400000u | (NO_EFFECT_SLOT << 16)) |

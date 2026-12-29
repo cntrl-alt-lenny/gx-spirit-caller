@@ -1,3 +1,4 @@
+#include "../game/sound_commands.h"
 #include "../game/library_objects.h"
 
 /* Gives the next entry of a bank's instruments and steps the cursor; 0 at the end. */

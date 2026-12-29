@@ -1,3 +1,4 @@
+#include "game/ov005_widgets.h"
 #include "game/ov005_local.h"
 
 /* Second step. */

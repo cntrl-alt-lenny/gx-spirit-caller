@@ -1,11 +1,8 @@
+#include "game/cell_animation.h"
+#include "game/vram_banks.h"
 #include "game/sprite_list.h"
 #include <nitro/gx_load.h>
 #include <nitro/os_cache.h>
-
-/* Begin and end the sub engine transfer. */
-extern void Vram_BeginSubSpritePaletteLoad(void);
-extern void Vram_EndSubSpritePaletteLoad(void);
-extern void NNS_G2dSetImagePaletteLocation(SpritePaletteLocation *location, int engine, int offset);
 
 void SpriteFile_SendPalette(SpritePalette *palette, int offset, int engine,
     SpritePaletteLocation *location, int size) {

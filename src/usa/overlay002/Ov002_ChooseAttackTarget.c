@@ -1,6 +1,16 @@
 #include "../game/ov002_prompt.h"
 #include "../game/ov002_battle.h"
 #include "game/card_ids.h"
+#include "../game/ov002_attack.h"
+#include "../game/ov002_choose_targets.h"
+#include "../game/ov002_display_commands.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_field_selection.h"
+#include "../game/ov002_prediction.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_request.h"
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_slot_stats.h"
 
 #define DIRECT_SLOT 5
 enum { MSG_REPLAY = 0xdf, MSG_DIRECT_ATTACK = 0xe1 };
@@ -12,37 +22,6 @@ enum {
     READ_DIRECT_REPLY = 10,
     READ_TARGET_REPLY
 };
-
-extern int Ov002_AskYesNo(int text);
-extern int Ov002_CountEnabledSlotLinksById(int player, int slot, int sourceId);
-extern int Ov002_CountFaceUpMonstersLinkedToId(int player, int sourceId);
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int Ov002_CountFaceUpCards(int cardId);
-extern int Ov002_CanAttackMonster(int player, int slot, int targetPlayer, int targetSlot,
-        int checkRestrictions);
-extern int Ov002_CountAttackTargets(int player, int slot);
-extern int Ov002_CanAttackDirectlyWithoutBlockers(int player, int slot);
-extern int Ov002_GetDirectAttackEffectMode(int player, int slot, int includeOwn);
-extern int Ov002_IsUnaffectedBySpell(int player, int slot, int opposingEffect);
-extern void Ov002_QueueCommand(u16 command, u16 first, u16 second, u16 third);
-extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
-extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern void Ov002_QueueShowActiveCardEffects(int player, int cardId);
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
-extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
-extern void Ov002_StartKind9CardSelection(int filter);
-extern int Ov002_CanFinishAttacking(int player);
-extern int Ov002_CanDeclineAttackReplay(int player, int slot);
-extern void Ov002_CancelAttackSelection(int player, int slot);
-extern int Ov002_FilterAttackTarget(int player, int area, int index);
-extern int Ov002_FindLastTurnDefender(int player);
-extern int Ov002_IsLastTurnBattle(void);
-extern void Ov002_RequestChooseEffectTarget(int player, int effectId, int value);
-extern void Ov002_RequestCardPrompt(int player, int effectId);
-extern int Ov002_AiChooseAttackTarget(int player, int attackerSlot, int checkCost, int mandatory);
 
 /* Choose a target or attack directly. Some effects give the choice to the opponent. */
 int Ov002_ChooseAttackTarget(int player) {

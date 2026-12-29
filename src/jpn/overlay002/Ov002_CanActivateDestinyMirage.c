@@ -1,8 +1,8 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_summon_rules.h"
 
 extern int Card_IsDestinyHero(int id);
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_CanSpecialSummon(int player);
 
 int Ov002_CanActivateDestinyMirage(Ov002Effect *effect) {
     SlotDepartureEvent *details = &effect->departure;

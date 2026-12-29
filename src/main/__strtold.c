@@ -1,4 +1,7 @@
+#include "game/runtime_math.h"
 #include "game/float_constants.h"
+
+/* nan  The definition ignores the NaN text. */
 
 #include "game/character_tables.h"
 
@@ -19,7 +22,6 @@ typedef struct {
 #include "game/float_text.h"
 
 extern int gFloatInfinity; /* the bits of +infinity as a float */
-extern double nan(const char *tag);  /* The definition ignores the NaN text. */
 extern double __dec2num(const BaseTen *decimal);
 extern double _f2d(float);
 extern float _fsub(float, float);

@@ -5,14 +5,9 @@ typedef struct Pair {
     u16 glyph;
 } Pair;
 
-typedef struct G2dGlyphRange {
-    u16 lo, hi;
-    u16 kind, pad;
-    struct G2dGlyphRange *next;
-    u16 data[1];
-} Rng;
+#include "game/font_ranges.h"
 
-u16 GetGlyphIndex(Rng *r, u32 key) {
+u16 GetGlyphIndex(G2dGlyphRange *r, u32 key) {
     u16 glyph = 0xffff;
 
     switch (r->kind) {

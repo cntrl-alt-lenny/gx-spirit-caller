@@ -1,11 +1,10 @@
 #include "ov004_wifi.h"
 
-extern const u8 gOv004_TextEntryMessages[2];
 
 void Ov004_OpenTextEntry(void) {
     int mode;
     int option;
-    u8 messages[2] = {gOv004_TextEntryMessages[0], gOv004_TextEntryMessages[1]};
+    u8 messages[2] = {gOv004_TextEntryMessages.values[0], gOv004_TextEntryMessages.values[1]};
 
     gOv004_TextEntry = Ov004_AllocCleared(sizeof(TextScreen), 4);
     Ov004_GetScreenArgs(&mode, &option);

@@ -1,3 +1,4 @@
+#include "game/gs_encoding.h"
 #include "game/network_text.h"
 
 #include <runtime/stdio.h>

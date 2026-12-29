@@ -1,3 +1,5 @@
+#include "../game/ov002_screen.h"
+
 typedef struct {
     unsigned int w0;
     unsigned int w1;

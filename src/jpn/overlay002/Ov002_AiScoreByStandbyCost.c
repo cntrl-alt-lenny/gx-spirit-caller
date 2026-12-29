@@ -1,6 +1,6 @@
 #include "../game/ov002_ai.h"
-
-extern int Ov002_GetStandbyLifePointCost(int cardId);
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_events.h"
 
 int Ov002_AiScoreByStandbyCost(int player, int slotIndex) {
     char *base = (char *)&DUEL + (player & 1) * (int)sizeof(Ov002Player);

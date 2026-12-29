@@ -9,6 +9,15 @@
 #include <nitro/fs_archive.h>
 #include <nitro/os_thread.h>
 
+typedef struct {
+    unsigned int offset;
+    unsigned int length;
+} RomRegion;
+
+extern int gFsDefaultDmaNo;
+extern RomRegion gFsArm9OverlayTable;
+extern RomRegion gFsArm7OverlayTable;
+
 /* The header of an archive file (NARC). */
 typedef struct NarcHeader {
     unsigned int magic;
@@ -79,6 +88,8 @@ enum {
 
 #include "fs_file.h"
 
+extern FsDirPosition gFsCurrentDir;
+
 /* The functions of an archive, in FSArchive.callbackA to callbackC and procHandler. They return
  * FS_RESULT_... */
 typedef int FsArchiveRead(FSArchive *archive, void *dst, unsigned int offset, int size);
@@ -121,5 +132,35 @@ void FSi_OnRomReadDone(void *archive);
 /* With `dir` it looks for a directory, else for a file, whose archive and number go to `fileId`. */
 int FSi_FindPath(FsFile *file, const unsigned char *name, void *fileId, FsDirPosition *dir);
 int Fs_OpenDirectoryByRecord(FsFile *file, FsDirPosition *dir);
+
+extern void FS_ClearOverlayImage(FsOverlayInfo *r);
+extern int FS_ConvertPathToFileID(FsFileId *id, const char *path);
+extern void FS_EndOverlay(FsOverlayInfo *range);
+extern FSArchive *FS_FindArchive(const char *name, int length);
+extern FsFileId FS_GetOverlayFileID(const FsOverlayInfo *info);
+extern void FS_InitArchive(FSArchive *archive);
+extern unsigned int FS_LoadArchiveTables(FSArchive *archive, void *tables, unsigned int limit);
+extern int FS_LoadOverlayInfo(FsOverlayInfo *info, int processor, unsigned int id);
+extern int FS_OpenFileDirect(FsFile *file, FSArchive *archive, int start, int end, int a4);
+extern int FS_OpenFileFast(FsFile *file, FsFileId id);
+extern int FS_RegisterArchiveName(FSArchive *archive, const char *name, int length);
+extern void FS_ReleaseArchiveName(FSArchive *archive);
+extern int FS_ResumeArchive(FSArchive *archive);
+extern void FS_StartOverlay(FsOverlayInfo *p);
+extern int FS_StopOverlay(FsOverlayInfo *x);
+extern int FS_SuspendArchive(FSArchive *archive);
+extern int FS_UnloadArchive(FSArchive *archive);
+extern int FS_WaitAsync(FsFile *dev);
+extern int FSi_CompareDigest(const unsigned long *expected, const unsigned char *data, int size);
+extern int FSi_ExecuteSyncCommand(FsFile *file);
+extern unsigned int FSi_GetPackedName(const char *s, int n);
+extern int FSi_LoadOverlayInfoCore(FsOverlayInfo *info, int processor, unsigned int id,
+    FSArchive *archive, unsigned int arm9Offset, unsigned int arm9Size, unsigned int arm7Offset,
+    unsigned int arm7Size);
+extern int FSi_ReadFileCore(FsFile *self, int buffer, int size, int async);
+extern void FSi_SeekDirDirect(void *file, s32 dirId);
+extern int FSi_StrNICmp(const unsigned char *a, const unsigned char *b, unsigned int n);
+extern int Fs_RejectEmptyArchiveRead(void);
+extern int Fs_RejectRomWrite(void);
 
 #endif /* GAME_FILE_SYSTEM_H_ */

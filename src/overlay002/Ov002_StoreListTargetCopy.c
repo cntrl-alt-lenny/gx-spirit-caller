@@ -1,4 +1,5 @@
 #include "game/ov002_effect.h"
+#include "game/ov002_choose_targets.h"
 
 void Ov002_StoreListTargetCopy(Ov002Effect *effect, unsigned int side, unsigned int area,
         unsigned int copy) {

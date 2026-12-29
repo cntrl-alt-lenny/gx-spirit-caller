@@ -1,3 +1,4 @@
+#include "../game/ov006_scene.h"
 #include "../game/ov006_core.h"
 
 /* The model view has nothing to construct. */

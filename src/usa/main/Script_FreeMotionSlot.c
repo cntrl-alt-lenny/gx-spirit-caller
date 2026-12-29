@@ -1,3 +1,4 @@
+#include "../game/script_objects.h"
 #include "../game/script_state.h"
 
 int Script_FreeMotionSlot(int slot) {

@@ -1,8 +1,7 @@
+#include "game/dwc_ap_scan.h"
 #include <runtime/string_compare.h>
 
-#include "game/dwc_session.h"
-
-extern DwcApWork *gDwcApSearch;
+#include "game/dwc_ap_blocks.h"
 
 /* strncmp starts at each BSSID and stops at a zero byte or the other SSID's length. */
 int DwcAp_CheckOtherSlotNamePrefix(void) {

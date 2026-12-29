@@ -1,9 +1,9 @@
+#include "game/card_ids.h"
 #include "../game/ov002_chain.h"
 #include "../game/ov002_summon.h"
+#include "../game/ov002_events.h"
 
 extern int Card_GetSpellSpeed(int id);
-extern int Ov002_IsDamageStepReplyAllowed(int id, int event);
-extern int Ov002_IsSummonResponseCard(int a);
 
 /* A reply needs speed 2 or higher and must keep up with the preceding link.
  * Most slower effects require the acting player's Main Phase. Also check late events,
@@ -29,7 +29,7 @@ int Ov002_IsActivationTimingAllowed(Ov002Effect *effect, Ov002Effect *previous) 
         }
     } else {
         if (Card_GetSpellSpeed(effect->id) < 2 && effect->id != CURSE_OF_FIEND &&
-                effect->id != 0x14d7 && effect->id != 0x154c) {
+                effect->id != 0x14d7 && effect->id != EXARION_UNIVERSE) {
             if (effect->event > EVENT_END_PHASE) {
                 int summonedMonster = 0;
 

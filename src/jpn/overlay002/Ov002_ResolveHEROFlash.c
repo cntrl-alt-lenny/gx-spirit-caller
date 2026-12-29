@@ -1,12 +1,10 @@
 #include "../game/ov002_duel.h"
 #include "../game/ov002_effect.h"
+#include "../game/ov002_effects.h"
+#include "../game/ov002_resolve_summon.h"
+#include "../game/ov002_slot_stats.h"
 
-extern int Ov002_ResolveSummonDeckChoiceByPosition(Ov002Effect *effect);
-extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Card_IsElementalHero(int id);
-extern int Ov002_IsNormalMonsterInSlot(int player, int slot);
-extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource,
-        u16 kindAndParameter, u16 value);
 
 int Ov002_ResolveHEROFlash(Ov002Effect *effect)
 {

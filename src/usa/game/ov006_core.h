@@ -1,23 +1,21 @@
-/* game/ov006_core.h: overlay 6, everything that shows lists of cards. It runs on top of overlay 5.
- *
- * It has eight scenes, each in a file of its own (ov006_deck_edit.c and so on): deck building, the
- * exchange with the side deck between two duels, the cards for a wireless trade, deck tuning, the
- * recipes (to look at, to send, and one that was received), the lists of limited cards, the card
- * list with its packs, and saving when the game is cleared.
- *
- * What they share:
- *  - CardStore: the cards themselves, as five lists, sorted and filtered, and the saved recipes;
- *  - the pages of the lower screen: ListPage, RecipePage and PackPage;
- *  - the upper screen: CardInfo with ModelView, and PackInfo;
- *  - what comes on top of a page: Popup (a menu), Dialog (a question) and Drag (a card on the pen).
- *
- * The names of the scenes are from the table of scenes in main (gSceneTable, gSceneTable). Most
- * functions return 1, and nothing looks at that.
- *
- * "Related" cards belong together with the chosen one; main has the lists. */
+/* Overlay 6 runs with overlay 5. The card list scenes share CardStore.
+ * The clear-save scene handles the save dialogue. */
 #ifndef GAME_OV006_CORE_H_
 #define GAME_OV006_CORE_H_
 
+#include "../game/runtime_length.h"
+#include "../game/texture_vram.h"
+#include "../game/runtime_state.h"
+#include "../game/script_layers.h"
+#include "../game/scene.h"
+#include "../game/link_packets.h"
+#include "../game/text.h"
+#include "../game/object_model.h"
+#include "../game/graphics_file.h"
+#include "../game/deck.h"
+#include "../game/card_text.h"
+#include "../game/card_tests.h"
+#include "../game/card_stats.h"
 #include "../game/destructor.h"
 #include "../game/card_tables.h"
 
@@ -38,7 +36,6 @@ enum { MAX_DECK = 80, MIN_DECK = 40, MAX_SIDE = 15, MAX_FUSION = 30 };
 
 #include "game/named_deck.h"
 typedef NamedDeck Deck;
-#include "save_player.h"
 
 /* One kind of card in a list. */
 typedef union {
@@ -454,9 +451,6 @@ typedef struct ListPage {
     char cardPaths[LIST_ROWS * LIST_COLUMNS][32];   /* 0x174: file 1 and so on */
 } ListPage;                         /* 0x674 bytes */
 extern ListPage gOv006_ListPage;
-/* In the save, offset 8: which lists show pictures, one bit for each. The second one is for the
- * limit list, the third one for the card list. */
-extern u8 gSave_ListPictureBits[3];
 
 /* A button on the screen: where it is and its pictures. */
 typedef struct {
@@ -1171,31 +1165,29 @@ enum {
 /* ---- Main, without a name so far ---- */
 
 /* The view of a card, with its text, on two layers of the main engine. */
-extern void CardText_Init(int background, int foreground);      /* sets it up */
-extern void CardText_SetVisible(int active);
-extern void CardText_SetView(int mode);            /* 0 for all; 1 and 2 leave some of it out */
-extern void CardText_SetCard(int id);
-extern int CardText_HasMore(void);                 /* is there more text? */
-extern void CardText_TurnPage(void);                /* turns the page */
-extern int CardText_Update(void);                 /* updates */
-extern int CardText_Draw(void);                 /* draws */
+/* CardText_Init  sets it up */
+/* CardText_SetView  0 for all; 1 and 2 leave some of it out */
+/* CardText_HasMore  is there more text? */
+/* CardText_TurnPage  turns the page */
+/* CardText_Update  updates */
+/* CardText_Draw  draws */
 
 extern char *PackText_GetText(int index);           /* the text about a pack */
 extern int Pack_ListCards(int pack, int *out, int capacity);    /* its cards, with a 0 at the end */
-extern int Card_IsToken(int id);             /* it is a token */
+/* Card_IsToken  it is a token */
 extern u32 Card_GetId(int index);            /* the card number of an index, from 1 */
 extern u16 Card_GetIndex(int id);             /* and back */
 extern char *Card_GetName(int id);           /* the name */
-extern u16 Card_GetSortOrder(int id);             /* its place when all cards are sorted by name */
+/* Card_GetSortOrder  its place when all cards are sorted by name */
 extern int Card_GetFrame(int id);             /* FRAME_... */
-extern u32 Card_GetLevel(int id);             /* the level */
+/* Card_GetLevel  the level */
 extern unsigned int Card_GetAttribute(int id);    /* bits 7 to 4 of the second word */
-extern u32 Card_GetType(int id);             /* card type, including Spell (0x16) and Trap (0x17) */
-extern u32 Card_GetIcon(int id);             /* the icon of a spell or trap; 0 for none */
-extern int Card_GetAttackOrUnknown(int id);             /* attack points; 0xffff is "?" */
-extern int Card_GetDefenceOrUnknown(int id);             /* defence points */
-extern int Card_GetDeckLimit(int id);             /* how many copies a deck may have: 0 to 3 */
-extern u32 Card_GetPack(int id);             /* the pack it comes from */
+/* Card_GetType  card type, including Spell (0x16) and Trap (0x17) */
+/* Card_GetIcon  the icon of a spell or trap; 0 for none */
+/* Card_GetAttackOrUnknown  attack points; 0xffff is "?" */
+/* Card_GetDefenceOrUnknown  defence points */
+/* Card_GetDeckLimit  how many copies a deck may have: 0 to 3 */
+/* Card_GetPack  the pack it comes from */
 extern int Card_WasObtained(int id);             /* not 0: the player has obtained it */
 extern u8 Card_GetOwnedCount(int id);              /* how many copies the player has */
 extern int Card_IsNew(int id);             /* not 0: it is new */
@@ -1205,18 +1197,18 @@ extern int Card_HasDuelUseMark(int card);             /* the player has used it;
 extern int Card_HasPackMark(int card);             /* flag 5 of a card; not clear */
 extern int Save_TestPackFlag(u32 pack);            /* a flag of a pack, from 0; not clear */
 extern int Card_IsMonster(int id);             /* it is a monster */
-extern int Card_GetAttack(int id), Card_GetDefence(int id);    /* attack, defence; 0 for "?" */
+/* Card_GetAttack  attack points, 0 for "?" */
+/* Card_GetDefence  defence points, 0 for "?" */
 extern char *PackText_GetName(int index);           /* the name of a pack */
 extern int Link_GetKind(void);                 /* the kind of link: 1 or 2, 0 for none */
-extern int Link_IsConnected(void);                 /* the link still works */
-extern int Link_GetSignalStrength(void);                 /* how strong the signal is */
-extern int LoadQueue_Reset(void);                 /* frees files that the scripts have loaded */
-extern int Card_HasSameName(int first, int second);  /* do they count as the same in a deck? */
+/* Link_IsConnected  the link still works */
+/* Link_GetSignalStrength  how strong the signal is */
+/* LoadQueue_Reset  frees files that the scripts have loaded */
+/* Card_HasSameName  do they count as the same in a deck? */
 extern void Card_LoadLinks(void);                /* prepares the lists of related cards */
 /* Writes the cards that belong together with one, and returns how many; list can be 0. */
 extern int Card_ListLinked(int cardId, u16 *out);
 extern u32 Save_IsGameCleared(void);                 /* not 0: one forbidden card is allowed */
-extern int Recipe_IsAvailable(int group, int index);             
 extern int Recipe_Load(int group, int index, struct NamedDeck *recipe);           /* reads one */
 extern int Recipe_Save(int group, int slot, const struct NamedDeck *recipe);     /* saves one */
 extern int Recipe_Delete(int group, int slot);             /* deletes one */
@@ -1227,8 +1219,7 @@ extern int Deck_Load(DeckCards *deck, const char *path);     /* a deck from a yd
 /* A search in a sorted list: the index, or count when nothing is equal. */
 extern int Array_FindSorted(const void *key, const void *base, u16 count, int size,
     int (*compare)(const void *, const void *));
-extern void Runtime_SortArray(void *base, u32 count, u32 size,
-    int (*compare)(const void *, const void *));            /* sorts */
+/* Runtime_SortArray  sorts */
 /* Takes equal neighbours out of a sorted list and returns how many are left. */
 extern u16 Array_RemoveAdjacentDuplicates(void *base, u16 count, int size,
     int (*compare)(const void *, const void *));
@@ -1239,12 +1230,12 @@ extern int String_Find(const char *text, const char *pattern);
 struct GraphicsFile;
 extern void *GraphicsFile_GetMap(struct GraphicsFile *file);          /* the map in the file of a background */
 struct GraphicsFile;
-extern char *GraphicsFile_GetBackgroundTiles(struct GraphicsFile *file);         /* its tiles */
-extern char *GraphicsFile_GetSpriteTiles(struct GraphicsFile *file);         /* the tiles of a sprite file */
+/* GraphicsFile_GetBackgroundTiles  its tiles */
+/* GraphicsFile_GetSpriteTiles  the tiles of a sprite file */
 struct GraphicsFile;
-extern unsigned short *GraphicsFile_GetPalette(struct GraphicsFile *file);          /* the colours of either */
-extern void *Card_LoadSmallPicture(int id);           /* loads its small picture; 0: the colours */
-extern int Runtime_GetStringLength(const char *string);   /* the length */
+/* GraphicsFile_GetPalette  the colours of either */
+/* Card_LoadSmallPicture  loads its small picture; 0: the colours */
+/* Runtime_GetStringLength  the length */
 extern void MI_CpuCopyBytes(const void *from, void *to, u32 size);        /* copies bytes */
 /* For Japanese text the overlay sets the advance with Text_SetSpacing. For other languages
  * it uses 5 here, 4 for wide text and -1 to reset. */
@@ -1257,18 +1248,16 @@ extern int Text_GetWidthWithSpaces(char *string, int size, int spaceWidth);
 extern int gDepthBufferW, gManualSort;        /* the buffer mode and the order of the 3D engine */
 #define REG_SWAP_BUFFERS (*(volatile u32 *)0x04000540)
 #define OBJECT_SPRITE 5                         /* of the script player */
-extern void Object3d_Update(void);                /* 3D objects: one frame */
-extern void Object3d_Draw(void);                /* draws them */
-extern void Object3d_Init(int count);           /* makes room for them */
+/* Object3d_Update  3D objects: one frame */
+/* Object3d_Draw  draws them */
+/* Object3d_Init  makes room for them */
 extern void Object3d_Finish(void);                /* frees it */
-extern int TextureVram_Init(u16 textureBanks, u16 paletteBanks, u32 compressedEnd,
-        u32 compressedStart, u32 paletteStart);
-extern void Text_LoadFonts(int mask);           /* loads fonts, one bit for each */
-extern void Text_LoadSingleByteFonts(int mask); /* only the first of the two files of each */
-extern void Text_LoadFontsTo(int mask, char *dst, int unused);   /* loads fonts to a given place */
-/* The next scene, with the overlays that it needs, and the next one with these overlays. */
-extern void Overlay_Request(int first, int second, SceneStep start);
+/* Text_LoadFonts  loads fonts, one bit for each */
+/* Text_LoadSingleByteFonts  only the first of the two files of each */
+/* Text_LoadFontsTo  loads fonts to a given place */
+/* Switch to the next scene. */
 extern void Scene_SetFunction(SceneStep scene);
+/* Overlay_Request  load the overlays before switching to the next scene. */
 
 /* The memory for the fonts, of all scenes. */
 #define FONT_MEMORY_SIZE 0x80000

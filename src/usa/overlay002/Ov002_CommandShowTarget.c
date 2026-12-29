@@ -1,19 +1,11 @@
-#include "../game/ov002_effect.h"
+#include "../game/ov002_chain_state.h"
 #include "../game/ov002_command.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_display_commands.h"
+#include "../game/ov002_piles.h"
+#include "../game/ov002_screen.h"
 
-typedef struct {
-    unsigned char pad[0x494];
-    volatile int index;
-} History;
-
-extern History gOv002_Chain;
-extern int Ov002_FindInGrave(int player, int copy);
-extern int Ov002_FindInRemoved(unsigned int player, unsigned int copy);
-extern int Ov002_FindInHand(int player, unsigned int copy);
-extern void Ov002_MoveGraveCopyToEnd(int player, int copy);
-extern void Ov002_MoveRemovedCopyToEnd(int player, unsigned short copy);
 #include "../game/ov002_screen_command.h"
-extern int Ov002_IsScreenCommandBusy(int screen);
 
 void Ov002_CommandShowTarget(void) {
     int player = COMMAND_PLAYER;
@@ -48,8 +40,8 @@ void Ov002_CommandShowTarget(void) {
             rec.target.slot = (unsigned short)area;
             rec.target.copy = (unsigned short)copy;
             rec.target.state = DUEL.records[rec.target.copy].count;
-            gOv002_ExtraTargets.raw[gOv002_Chain.index] = rec.raw;
-            gOv002_Chain.index = (gOv002_Chain.index + 1) & 0x7f;
+            gOv002_ExtraTargets.raw[gOv002_Chain.targetCursor] = rec.raw;
+            gOv002_Chain.targetCursor = (gOv002_Chain.targetCursor + 1) & 0x7f;
         }
         if (area != HAND) {
             handIndex = 0;

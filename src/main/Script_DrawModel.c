@@ -1,7 +1,5 @@
+#include "game/script_views.h"
 #include "game/script_objects.h"
-
-extern int Script_DrawModelVertices(ScriptModel *model);
-extern int Script_ApplyModelTransform(ScriptModel *model);
 
 int Script_DrawModel(ScriptModel *model) {
     int draw;

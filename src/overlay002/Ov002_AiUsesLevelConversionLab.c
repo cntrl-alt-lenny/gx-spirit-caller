@@ -1,9 +1,9 @@
 #include "game/ov002_ai.h"
+#include "game/card_text.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_field_counts.h"
 
-extern int Card_IsMonster(int id);
 extern int Card_IsSpecialSummonOnly(int card);
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_GetHandCardLevel(int side, int copy);
 
 int Ov002_AiUsesLevelConversionLab(Ov002Effect *effect) {
     unsigned int i;

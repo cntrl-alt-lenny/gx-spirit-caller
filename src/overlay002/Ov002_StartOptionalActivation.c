@@ -1,10 +1,9 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_IsTriggerEventMissing(Ov002Effect *self);
-extern int Ov002_AiAnswerEffectPrompt(Ov002Effect *effect);
-extern int Ov002_AskYesNoAboutCard(int question, int copy);
-extern void Ov002_RequestCardPrompt(int player, int effectId);
-extern void Ov002_QueueCardActivation(int player, int area, int copy);
+#include "game/ov002_ai_event.h"
+#include "game/ov002_events.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_request.h"
+#include "game/ov002_start_effect.h"
 
 /* A declined activation can show a prompt to the other player before the link is dropped. */
 int Ov002_StartOptionalActivation(Ov002Effect *effect, Ov002Effect *previous) {

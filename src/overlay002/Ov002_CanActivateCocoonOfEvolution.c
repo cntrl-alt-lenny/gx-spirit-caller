@@ -1,7 +1,6 @@
 #include "game/ov002_chain.h"
-
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_FindFreeSpellZone(int player);
+#include "game/ov002_field_counts.h"
+#include "game/ov002_slot_stats.h"
 
 /* Needs an unused Normal Summon and a free monster zone; from the hand, a spell zone too. */
 int Ov002_CanActivateCocoonOfEvolution(Ov002Effect *effect) {

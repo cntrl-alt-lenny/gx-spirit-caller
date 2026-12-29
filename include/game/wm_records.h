@@ -4,6 +4,17 @@
 typedef union WmEvent WmEvent;
 typedef void (*WmCallback)(WmEvent *event);
 
+/* WmInitCore queues ten 0x100-byte slots. WMi_SendCommand starts words at byte 4. */
+typedef struct {
+    unsigned short command;
+    int arguments[63];
+} WmCommandBuffer;
+
+enum { WM_COMMAND_BUFFERS = 10 };
+extern WmCommandBuffer gWmCommandBuffers[WM_COMMAND_BUFFERS];
+extern void *gWmCommandBufferMessages[WM_COMMAND_BUFFERS];
+WmCommandBuffer *WmGetCommandBuffer4Arm7(void);
+
 /* WM_EVENT_PORT. gWmPortEvent_Mac and gWmPortEvent_Ssid are `mac` and `ssid` of one that WmReceiveFifo
  * builds itself. */
 typedef struct {

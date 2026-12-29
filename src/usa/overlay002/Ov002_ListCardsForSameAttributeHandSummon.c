@@ -1,8 +1,6 @@
 #include "../game/ov002_effect_steps.h"
-
-extern unsigned int Card_GetAttribute(int id);
-extern int Ov002_CardHasAttribute(int a, int b);
-extern int Ov002_CanSpecialSummonCard(int player, int cardId);
+#include "../game/card_data.h"
+#include "../game/ov002_summon_rules.h"
 
 void Ov002_ListCardsForSameAttributeHandSummon(int targetPlayer, int effectId, int filter) {
     int player = targetPlayer & 1;

@@ -1,7 +1,5 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_TryChangePosition(Ov002Effect *effect, int player, int slot, int toggleFace,
-        int minFlipKind);
+#include "game/ov002_summon.h"
 
 int Ov002_ResolveTurnSelfToDefence(Ov002Effect *effect) {
     int player = effect->player;

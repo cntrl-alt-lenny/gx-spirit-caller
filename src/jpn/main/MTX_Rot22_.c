@@ -1,6 +1,8 @@
+#include "../game/matrix_ops.h"
+
 #pragma thumb on
 
-asm void MTX_Rot22_(int *matrix, int a, int b) {
+asm void MTX_Rot22_(int *matrix, int sinAngle, int cosAngle) {
     nofralloc
     str r2, [r0, #0]
     str r1, [r0, #4]

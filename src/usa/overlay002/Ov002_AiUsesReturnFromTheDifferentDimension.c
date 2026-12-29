@@ -1,7 +1,5 @@
 #include "../game/ov002_ai.h"
-
-extern int Ov002_CountMonsters(int player);
-extern int Ov002_AiUsesMassSummonFromRemoved(Ov002Effect *effect, Ov002Effect *unusedPrevious);
+#include "../game/ov002_field_counts.h"
 
 /* Used below 6000 Life Points while the opponent has no monster, if Ov002_AiUsesMassSummonFromRemoved also
  * agrees. */

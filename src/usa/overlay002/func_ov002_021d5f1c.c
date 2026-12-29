@@ -1,11 +1,10 @@
 #include "../game/ov002_field.h"
 #include "game/ov002_ai_cards.h"
 #include "game/card_ids.h"
-
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern u32 Card_GetAttribute(int id);
-extern int Ov002_SlotHasAttribute(int player, int slot, int bit);
-extern void Ov002_QueueUpdateEffectNode(int player, int slot, int node, u16 kind, u16 value);
+#include "../game/card_data.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_slot_stats.h"
 
 /* Each link on the slot whose source card gives control of the monster (Snatch Steal and the like)
  * gets a queued update that makes it a node of kind 5, holding the player who is to control it. */

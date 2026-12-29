@@ -1,9 +1,9 @@
+#include "game/ov002_effect_cards.h"
 #include "game/ov002_areas.h"
+#include "game/ov002_field.h"
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_slot_stats.h"
 
-enum { COLD_WAVE = 0x1407 };
-
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_IsCardProhibited(int cardId, int copy);
 extern int Card_IsPlacedByEffectOnly(int card);
 
 int Ov002_IsSpellTrapSetBlocked(int cardId) {

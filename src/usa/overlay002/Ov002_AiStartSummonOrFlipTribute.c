@@ -1,13 +1,7 @@
 #include "../game/ov002_ai.h"
-
-extern int Ov002_CountsAsTwoTributes(int summoner, int id, int player, int slot);
-extern int Ov002_IsNormalSummonAllowed(int player);
-extern int Ov002_StartSelectedSummon(int normalOrSet, int special, int options);
-extern void Ov002_StartFlipSummon(int player, int slot);
-extern int Ov002_AiPickNextTribute(int player, int cardId, int mode, int chosenCount,
-        unsigned short *chosen);
-extern int Ov002_AiGetTributeCount(int player, int copy, int checkSet);
-extern int Ov002_AiShouldFlipBeforeTribute(int player, int slotIndex);
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_summon.h"
+#include "../game/ov002_summon_rules.h"
 
 int Ov002_AiStartSummonOrFlipTribute(int player, int handIndex, int setMonster) {
     u16 tributes[4];

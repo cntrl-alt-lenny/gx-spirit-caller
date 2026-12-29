@@ -1,6 +1,5 @@
 #include "../game/ov002_ai.h"
-
-extern int Ov002_CountFieldCardsIncludingBattle(int player);
+#include "../game/ov002_field_counts.h"
 
 int Ov002_AiUsesChaosEmperorDragonEnvoyOfTheEnd(Ov002Effect *effect) {
     int opponent;

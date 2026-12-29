@@ -1,6 +1,6 @@
 #include "../game/ov002_effect_steps.h"
-
-extern void Ov002_QueueReorderDeckCardFromList(int player);
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_resolve_moves.h"
 
 int Ov002_ResolveReorderDeckTop(Ov002Effect *effect) {
     int count = 0;

@@ -1,46 +1,20 @@
+#include "game/ov002_effect_cards.h"
 #include "game/ov002_effect.h"
+#include "game/ov002_decision_cards.h"
+#include "game/ov002_costs.h"
 
-/* Ov002_GetHandSendCostCount: classifies p->id against several id-range
- * windows, returning 0/1/2. goto-mirrors the original branch structure
- * directly (leaf function, no stack frame).
- */
-
-int Ov002_GetHandSendCostCount(Ov002Effect *p)
-{
-    int v = p->id;
-
-    if (v > 0x1661) goto L_ce8;
-    if (v < 0x165f) goto L_cc4;
-    switch (v) {
-    case 0x165f:
-    case 0x1661:
-        goto L_d18;
+int Ov002_GetHandSendCostCount(Ov002Effect *effect) {
+    switch (effect->id) {
+    case SPELL_SHIELD_TYPE_8:
+    case WICKED_BREAKING_FLAMBERGE_BAOU:
+    case TWIN_SWORDS_OF_FLASHING_LIGHT_TRYCE:
+    case ARMED_DRAGON_LV10:
+        return 1;
+    case SPELL_REPRODUCTION:
+    case TRANSCENDENT_WINGS:
+    case PHANTASMAL_MARTYRS:
+        return 2;
+    default:
+        return 0;
     }
-    goto L_d28;
-
-L_cc4:
-    if (v > 0x14ea) goto L_cd8;
-    if (v != 0x14ea) goto L_d28;
-    goto L_d20;
-
-L_cd8:
-    if (v != 0x15f1) goto L_d28;
-    goto L_d18;
-
-L_ce8:
-    if (v > 0x198c) goto L_d08;
-    if (v >= 0x198c) goto L_d18;
-    if (v != 0x1907) goto L_d28;
-    goto L_d20;
-
-L_d08:
-    if (v != 0x19af) goto L_d28;
-    goto L_d20;
-
-L_d18:
-    return 1;
-L_d20:
-    return 2;
-L_d28:
-    return 0;
 }

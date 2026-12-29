@@ -1,12 +1,11 @@
 #include "../game/ov002_chain.h"
+#include "../game/ov002_costs.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_leave_field.h"
 
 struct Positions { int side0; int side1; int pad[5]; int pos0; int pos1; };
 
 extern struct Positions gOv002_Battle;
-extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
-extern int Ov002_DealEffectDamage(Ov002Effect *effect, int side, int amount);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
 int Ov002_ResolveClayCharge(Ov002Effect *card) {
     unsigned int flags = gOv002_Duel.flags;
     int mask = 0;

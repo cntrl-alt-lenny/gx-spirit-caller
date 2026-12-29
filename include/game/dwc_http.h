@@ -7,14 +7,12 @@
 #define GAME_DWC_HTTP_H_
 
 #include "game/dwc_console_id.h"
+#include "game/dwc_net_check_config.h"
 #include <nitro/os_thread.h>
 
 #define DWC_THREAD_STACK_SIZE 0x1000
 #define DWC_THREAD_PRIORITY 0x10
 
-/* `name` is a text such as "ALLOC url"; DwcHttp passes 0 as `size` when it frees. */
-typedef void *(*DwcHttpAllocFunc)(const char *name, int size);
-typedef void (*DwcHttpFreeFunc)(const char *name, void *block, int size);
 
 /* ---- The HTTP request ---- */
 
@@ -200,13 +198,6 @@ typedef struct DwcAuth {
 
 /* ---- The connection check ---- */
 
-/* What DwcNetCheck_StartCheck is given. */
-typedef struct DwcNetCheckConfig {
-    DwcHttpAllocFunc alloc; /* 0x00 */
-    DwcHttpFreeFunc free;   /* 0x04 */
-    int unk8;
-} DwcNetCheckConfig; /* 0x0c */
-
 /* DwcNetCheck.status; anything but RUNNING ends the check. */
 enum {
     DWC_NETCHECK_RUNNING = 0,
@@ -290,5 +281,21 @@ void DwcNetCheck_StopWorker(void);
 void DwcNetCheck_FreeResources(void);
 int DwcNetCheck_GetStatus(void);
 void DwcNetCheck_SetStatus(int status);
+
+extern int DwcAuth_BuildRequestFields(DwcHttp *http, const char *gsbrcd, const u16 *ingamesn);
+extern void DwcAuth_CopyResult(DwcAuthResult *out);
+extern int DwcAuth_LoadDeviceFields(DwcAuthDeviceFields *out);
+extern int DwcAuth_ParseReply(void);
+extern int DwcAuth_ProcessReply(void);
+extern void DwcAuth_RunWorker(void);
+extern int DwcAuth_SaveWiFiId(DwcWifiInfo *info, void *page);
+extern int DwcAuth_SetServerTimeOffset(const char *s);
+extern void DwcAuth_SetServerUrl(void *p);
+extern void DwcAuth_SetStatus(int status);
+extern int DwcHttp_AppendRequestText(DwcHttp *http, const char *s);
+extern void DwcHttp_CleanupBuffer(DwcHttp *http, DwcHttpBuffer *buf);
+extern unsigned int DwcHttp_ClearErrorBit15(unsigned int errors, void *context, int certIndex);
+extern int DwcHttp_ParseHeaderLengths(DwcHttp *self);
+extern int DwcHttp_ParseUrl(DwcHttp *self, const char *text);
 
 #endif

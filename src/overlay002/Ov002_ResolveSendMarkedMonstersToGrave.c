@@ -1,6 +1,6 @@
+#include "game/card_ids.h"
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_SendSlotToGrave(Ov002Effect *effect, int player, int slot);
+#include "game/ov002_leave_field.h"
 
 int Ov002_ResolveSendMarkedMonstersToGrave(Ov002Effect *effect) {
     Ov002Slot *source;
@@ -18,7 +18,7 @@ int Ov002_ResolveSendMarkedMonstersToGrave(Ov002Effect *effect) {
         side = DUEL.turnPlayer ^ i;
         slot = 0;
         do {
-            if (Ov002_SlotHasEffect(side, slot, 0x12ea)) {
+            if (Ov002_SlotHasEffect(side, slot, MONSTER_REBORN)) {
                 Ov002_SendSlotToGrave(effect, side, slot);
             }
             slot++;

@@ -1,3 +1,5 @@
+#include "game/digest_tables.h"
+
 void MATHi_CRC16InitTableRev(unsigned short *table, unsigned int polynomial) {
     unsigned int value;
     unsigned int i;

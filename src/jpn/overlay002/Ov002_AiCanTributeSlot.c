@@ -1,5 +1,5 @@
-extern int Ov002_CanTributeForSummon(int player, int slotPlayer, int slot);
-extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
+#include "../game/ov002_ai.h"
+#include "../game/ov002_summon_rules.h"
 
 int Ov002_AiCanTributeSlot(int player, int slotPlayer, int slot, int forSummon) {
     if (forSummon != 0) {

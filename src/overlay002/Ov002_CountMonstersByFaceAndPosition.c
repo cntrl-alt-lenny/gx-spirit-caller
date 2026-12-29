@@ -1,4 +1,5 @@
 #include "game/ov002_duel.h"
+#include "game/ov002_field_counts.h"
 
 int Ov002_CountMonstersByFaceAndPosition(int player, u16 faceUp, u16 battlePosition) {
     int count = 0;

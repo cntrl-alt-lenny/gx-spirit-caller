@@ -1,7 +1,5 @@
 #include "../game/power.h"
 
-extern int PM_SendUtilityCommandAsync(unsigned int code, PowerCallback callback, int *out);
-
 int PM_SetBackLightAsync(int screen, int state, PowerCallback callback, int *arg) {
     int id = 0;
     if (screen == 0) {

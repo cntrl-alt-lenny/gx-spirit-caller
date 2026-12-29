@@ -1,9 +1,8 @@
 #include "../game/ov002_effect.h"
 #include "game/ov002_areas.h"
 #include "../game/ov002_duel.h"
-
-extern int Ov002_CanSlotGoToGrave(int player, int index);
-extern int Ov002_GetSlotLevel(int player, int slot);
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_slot_stats.h"
 
 int Ov002_FitsSlotSendWithinLevelTwelve(Ov002Effect *effect, int player, int slot) {
     Ov002CardWord *card;

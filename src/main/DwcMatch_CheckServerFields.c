@@ -1,3 +1,4 @@
+#include "game/dwc_search.h"
 #include "game/network_text.h"
 
 /* Return the field under gDwcMatchPidKey, or zero if a required field is missing.

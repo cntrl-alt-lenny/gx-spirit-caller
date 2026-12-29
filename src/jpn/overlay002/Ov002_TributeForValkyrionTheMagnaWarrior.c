@@ -1,22 +1,18 @@
 #include "../game/ov002_summon.h"
 #include "../game/ov002_prompt.h"
+#include "../game/card_data.h"
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_dialog_text.h"
+#include "../game/ov002_field_selection.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_piles.h"
+#include "../game/ov002_summon_materials.h"
 
 enum { SCREEN_PICK_TRIBUTE = 0x28 };
 extern const int gOv002_ValkyrionTributeCards[];
 /* Interior label at SUMMON.refs. */
 extern u16 gOv002_Selection_TributeCopies[];
-
-extern char *Card_GetName(int id);
-extern void Ov002_ShowPrompt(int player, int text);
-extern unsigned int Ov002_FindCard(unsigned int copy);
-extern void Ov002_TributeHandCard(int player, int index, int flag);
-extern int Ov002_TributeOwnSlots(int player, int mask);
-extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
-extern int Ov002_IsTargetPicked(void);
-extern int Ov002_FilterValkyrionTheMagnaWarriorTribute(int player, int area, int index);
-extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
-
-extern void Ov002_FormatText(char *destination, int format, const char *replacement);
 
 /* Hand tributes use the copy's current index. Field tributes are queued together. */
 int Ov002_TributeForValkyrionTheMagnaWarrior(void) {

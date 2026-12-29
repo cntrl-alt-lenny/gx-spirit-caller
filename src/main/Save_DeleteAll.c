@@ -1,12 +1,9 @@
+#include "game/wifi_link.h"
 #include "game/save_io.h"
-
-extern int Wifi_EnsureUserData(void);        /* reset before erasing the backup */
-extern int Save_EraseBlocks(void);
-extern int Save_EraseFriends(void);
-extern int Save_EraseRecipe(int slot);
 
 int Save_DeleteAll(void) {
     Save_ResetData();
+    /* Reset the user data before erasing the backup. */
     Wifi_EnsureUserData();
     if (Save_Exists()) {
         int i;

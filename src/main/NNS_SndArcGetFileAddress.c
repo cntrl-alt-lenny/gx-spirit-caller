@@ -2,8 +2,6 @@
 
 #include "game/library_objects.h"
 
-extern SndArc *gSndArcCurrent;
-
 /* Where a file of the current archive is in memory; 0 if it is not there. */
 void *NNS_SndArcGetFileAddress(unsigned int file) {
     SndArcFat *fat = (SndArcFat *)gSndArcCurrent->fat;

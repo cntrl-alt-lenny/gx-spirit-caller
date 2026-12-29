@@ -1,8 +1,8 @@
-#include "../../game/obj_shapes.h"
+#include "../../game/sprite_dimensions.h"
 
-const unsigned short gObjShapeHeights[][4] = {
+const SpriteSizes gObjShapeHeights[3] = {
     { 8, 16, 32, 64 }, { 8, 8, 16, 32 }, { 16, 32, 32, 64 },
 };
-const unsigned short gObjShapeWidths[][4] = {
+const SpriteSizes gObjShapeWidths[3] = {
     { 8, 16, 32, 64 }, { 16, 32, 32, 64 }, { 8, 8, 16, 32 },
 };

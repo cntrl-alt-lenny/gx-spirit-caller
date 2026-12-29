@@ -1,13 +1,12 @@
-#include "game/ov002_core.h"
+#include "../game/ov002_core.h"
 #include "../game/ov002_effects.h"
 #include "../game/ov002_turn.h"
 #include "game/ov002_decision_cards.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_slot_stats.h"
 
 extern char gOv002_Duel_BattlePosition[];
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_CountFaceUpMonstersOfType(int player, int attr);
-extern int Ov002_CountOtherFaceUpMonstersWithSameId(int player, int slot);
 extern int Card_IsAncientGear(int id);
 
 /* The ATK (low half) and DEF (high half) change that the card in the source slot gives the
@@ -20,34 +19,33 @@ u32 Ov002_GetStatChangesFromSlots0To9(Ov002CardStats *stats, int sourcePlayer, i
     int defense = 0;
     if (sourceSlot <= LAST_MONSTER_SLOT) {
         switch (id) {
-        case 0x1192:
+        case HOSHININGEN:
             if (stats->flags & (1 << ATTR_LIGHT)) attack += 500;
             if (stats->flags & (1 << ATTR_DARK)) attack -= 400;
             break;
-        case 0x121a:
+        case WITCH_S_APPRENTICE:
             if (stats->flags & (1 << ATTR_DARK)) attack += 500;
             if (stats->flags & (1 << ATTR_LIGHT)) attack -= 400;
             break;
-        case 0x11b2:
+        case STAR_BOY:
             if (stats->flags & (1 << 3)) attack += 500;
             if (stats->flags & (1 << 4)) attack -= 400;
             break;
-        case 0x11fc:
+        case LITTLE_CHIMERA:
             if (stats->flags & (1 << 4)) attack += 500;
             if (stats->flags & (1 << 3)) attack -= 400;
             break;
-        case 0x11b5:
+        case MILUS_RADIANT:
             if (stats->flags & (1 << 5)) attack += 500;
             if (stats->flags & (1 << ATTR_WIND)) attack -= 400;
             break;
-        case 0x1207:
+        case BLADEFLY:
             if (stats->flags & (1 << ATTR_WIND)) attack += 500;
             if (stats->flags & (1 << 5)) attack -= 400;
             break;
         case FAIRY_KING_TRUESDALE:
             if (stats->kind == 13 && player == sourcePlayer) {
-                if (*(u16 *)(gOv002_Duel_BattlePosition + PLAYER_OFFSET(sourcePlayer) +
-                        SLOT_OFFSET(sourceSlot)) != 0) {
+                if (gOv002_Duel.players[sourcePlayer & 1].slots[sourceSlot].battlePosition != 0) {
                     attack += 500;
                     defense += 500;
                 }
@@ -117,10 +115,10 @@ u32 Ov002_GetStatChangesFromSlots0To9(Ov002CardStats *stats, int sourcePlayer, i
                 attack += Ov002_CountFaceUpMonstersOfType(player, 18) * 200; /* Spellcasters */
             }
             break;
-        case 0x1429:
+        case YELLOW_LUSTER_SHIELD:
             if (player == sourcePlayer) defense += 300;
             break;
-        case 0x15a2:
+        case BANNER_OF_COURAGE:
             if (player == sourcePlayer && player == TURN.turnPlayer &&
                     TURN.phase == BATTLE_PHASE) {
                 attack += 200;

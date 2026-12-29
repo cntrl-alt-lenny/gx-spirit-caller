@@ -1,3 +1,4 @@
+#include "game/system_start.h"
 #include <nitro/pxi.h>
 
 void OSi_SendToPxi(int a) {

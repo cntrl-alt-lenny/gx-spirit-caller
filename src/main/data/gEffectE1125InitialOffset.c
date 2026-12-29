@@ -1,6 +1,6 @@
 #include "game/script_commands.h"
 
-extern unsigned char gEffectE1125OffsetReturn[];
+#include "game/script_fragments.h"
 
 u32 gEffectE1125InitialOffset[] = {
     SC_COPY(38, 50),

@@ -1,3 +1,6 @@
+#include "game/matrix_ops.h"
+#include "game/model_commands.h"
+#include "game/model_resources.h"
 #include "game/geometry_commands.h"
 #include "game/model_matrices.h"
 
@@ -9,8 +12,6 @@
 
 extern G3dGlobal gG3dGlobal;
 struct MtxFx43;
-extern struct MtxFx43 *NNS_G3dGlbGetInvV(void);
-extern void NNS_G3dGetCurrentMtx(void *position, void *vector);
 
 static inline unsigned int packTexCoord(int s, int t) {
     return (unsigned short)(short)(s >> 8) | ((unsigned short)(short)(t >> 8) << 16);
@@ -50,11 +51,11 @@ void NNSi_G3dFuncSbc_PRJMAP(G3dRenderState *state) {
         if (!skip) {
             width = state->matResult->width;
             height = state->matResult->height;
-            gG3dPrjMapTexMtx[0] = width << 15;
-            gG3dPrjMapTexMtx[5] = (-height) << 15;
-            gG3dPrjMapTexMtx[12] = width << 15;
-            gG3dPrjMapTexMtx[13] = height << 15;
-            NNS_G3dGeBufferOP_N(0x16, gG3dPrjMapTexMtx, 0x10);
+            gG3dPrjMapTexMtx.m[0] = width << 15;
+            gG3dPrjMapTexMtx.m[5] = (-height) << 15;
+            gG3dPrjMapTexMtx.m[12] = width << 15;
+            gG3dPrjMapTexMtx.m[13] = height << 15;
+            NNS_G3dGeBufferOP_N(0x16, gG3dPrjMapTexMtx.m, 0x10);
         }
         if (timing == 2) {
             state->flags &= ~G3D_STATE_SKIP;

@@ -1,6 +1,6 @@
 #include "game/script_commands.h"
 
-extern unsigned char gEffectE0025HeadTransformCommands[];
+#include "game/script_fragments.h"
 extern int gEffectE0025HeadStopCommands;
 extern u32 gEffectE0025GroupLayoutCommands[];
 extern ScriptModelData gEffectModelData[];

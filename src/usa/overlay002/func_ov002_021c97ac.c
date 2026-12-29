@@ -1,12 +1,14 @@
+#include "game/card_ids.h"
+#include "../game/ov002_duel_info.h"
 #include "game/ov002_areas.h"
 #include "../game/ov002_duel.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_slot_stats.h"
 
-extern int gOv002_DuelInfo[];
 extern int gOv002_Battle[];
 extern unsigned short gOv002_SavedBattleSlots[];
 extern unsigned short gOv002_SavedTargetSlot[];
-extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
-extern int Ov002_IsHandOpen(int a0);
 int Ov002_IsCardVisible(int player, int area, int index) {
     int sum;
     unsigned short *p;
@@ -14,7 +16,8 @@ int Ov002_IsCardVisible(int player, int area, int index) {
     case EXTRA_DECK: return 0;
     case DECK: {
         Ov002CardWord *c = &gOv002_Duel.players[player & 1].deck[index];
-        return Ov002_SlotHasEffectValue(player, PLAYER_EFFECTS, 0x12a1, c->index * 2 + c->player)
+        return Ov002_SlotHasEffectValue(player, PLAYER_EFFECTS, PARASITE_PARACIDE,
+                c->index * 2 + c->player)
                 ^ ((gOv002_Duel.flags >> 2) & 1);
     }
     case GRAVE: return 1;
@@ -27,7 +30,7 @@ int Ov002_IsCardVisible(int player, int area, int index) {
         }
     }
     case HAND:
-        if (player == gOv002_DuelInfo[1] || Ov002_IsHandOpen(player)) return 1;
+        if (player == gOv002_DuelInfo.localPlayer || Ov002_IsHandOpen(player)) return 1;
         return 0;
     }
     sum = area + index;

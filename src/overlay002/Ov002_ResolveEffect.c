@@ -1,7 +1,6 @@
 #include "game/ov002_chain.h"
 #include "game/card_ids.h"
-
-extern void Ov002_RequestRandomDiscard(int player, int opposingEffect, int count);
+#include "game/ov002_request.h"
 
 /* If the next link is Dark Deal, replace this effect with a random discard unless negated. */
 int Ov002_ResolveEffect(Ov002Effect *effect, Ov002Effect *previous) {

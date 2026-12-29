@@ -1,21 +1,18 @@
+#include "../game/ov002_duel_info.h"
 #include "../game/ov002_command.h"
 #include "game/card_ids.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_effects.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_records.h"
+#include "../game/ov002_screen.h"
+#include "../game/ov002_slot_stats.h"
 
 extern Ov002CardWord gOv002_MovingCard;
 extern char gOv002_Duel_PlayerFlags[];
 
-extern int gOv002_DuelInfo[];
 extern unsigned int Card_GetType(int id);
-extern void Ov002_AddToDuelRecord(int id, int amount);
-extern void Ov002_AppendSlotEffect(int player, int slot, int kindAndParameter, int pair, int value);
-extern void Ov002_CopyCardWord(Ov002CardWord *dst, const Ov002CardWord *src);
-extern void Ov002_InitSpellOrTrapSlot(int player, int slot, const Ov002CardWord *card, int faceUp);
-extern int Ov002_FindInHand(int player, u32 copy);
-extern void Ov002_RemoveCardAt(int player, int kind, int extra);
-extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
-extern void Ov002_WriteSlotFlag(int player, int slot, int bit, int enabled);
 #include "../game/ov002_screen_command.h"
-extern int Ov002_IsScreenCommandBusy(int screen);
 static inline u16 pair(int lo, int hi) {
     return (unsigned char)lo | ((unsigned char)hi << 8);
 }
@@ -67,7 +64,7 @@ void Ov002_CommandPlaceSpellOrTrap(void) {
     case 2:
         if (!faceUp) {
             if (DUEL.phase == MAIN_PHASE_1) {
-                *(int *)(gOv002_Duel_PlayerFlags + (DUEL.turnPlayer & 1) * (int)sizeof(Ov002Player)) |=
+                gOv002_Duel.players[DUEL.turnPlayer & 1].slots[PLAYER_EFFECTS].flags |=
                         0x100000;
             }
             if (Card_GetType(cardId) == 0x16) {
@@ -80,7 +77,7 @@ void Ov002_CommandPlaceSpellOrTrap(void) {
                 }
             }
             Ov002_StartScreenCommand(0x1c, player, slot, 0);
-            if (player == gOv002_DuelInfo[1]) {
+            if (player == gOv002_DuelInfo.localPlayer) {
                 Ov002_AddToDuelRecord(0x1d, 1);
             }
         } else {

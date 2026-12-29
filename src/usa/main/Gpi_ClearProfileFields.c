@@ -1,3 +1,4 @@
+#include "../game/buddy_profiles.h"
 #include "../game/buddy_service.h"
 
 /* A GpProfileVisitor. Clears buddy, both signatures and requestCount of a profile. */

@@ -1,12 +1,7 @@
-/* ldr r0, [pc, #N]; ldr r0, [r0, #3440]; mov r1, #17; mov r2, #1
- *   bl Ov002_QueueSetPlayerFlag(*(data + 3440), 17, 1)
- *   mov r0, #1; pop
- */
-
-extern char data_ov002_022d008c[];
-extern void Ov002_QueueSetPlayerFlag(int player, int bit, int enabled);
+#include "../game/ov002_turn_view.h"
+#include "../game/ov002_queue.h"
 
 int Ov002_StartCocoonOfEvolution(void) {
-    Ov002_QueueSetPlayerFlag(((int *)data_ov002_022d008c)[860], 17, 1);
+    Ov002_QueueSetPlayerFlag(data_ov002_022d008c.selectedPlayer, 17, 1);
     return 1;
 }

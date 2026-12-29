@@ -1,10 +1,10 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/card_text.h"
+#include "../game/ov002_costs.h"
 
 enum { ICON_CONTINUOUS = 4 };
 
-extern int Card_IsMonster(int id);
 extern u32 Card_GetIcon(int id);
-extern int Ov002_GetEffectDamageSides(Ov002Effect *self);
 
 /* Reply to a damaging effect of a monster, or of a Spell or Trap being played that is not
  * Continuous. Damage Polylizer needs a card in both decks, Fusion Guard one in the Fusion Deck. */

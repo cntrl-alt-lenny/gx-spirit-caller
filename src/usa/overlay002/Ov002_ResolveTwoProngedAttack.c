@@ -1,8 +1,5 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern unsigned int Ov002_CountSetBits(unsigned int bits);
-extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
+#include "../game/ov002_leave_field.h"
 
 /* Needs exactly three targets, and destroys them only if all three are still there. */
 int Ov002_ResolveTwoProngedAttack(Ov002Effect *effect) {

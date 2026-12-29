@@ -1,38 +1,41 @@
+#include "game/ov002_decision_cards.h"
+#include "game/ov002_effect_cards.h"
+#include "../game/card_rules.h"
 #include "game/card_ids.h"
 
 int Card_GetFlipKind(int id) {
     switch (id) {
-    case 4046:
+    case DRAGON_PIPER:
     case CASTLE_OF_DARK_ILLUSIONS:
-    case 4090:
-    case 4108:
-    case 4177:
-    case 4230:
-    case 4272:
-    case 4434:
+    case REAPER_OF_THE_CARDS:
+    case MASK_OF_DARKNESS:
+    case BIG_EYE:
+    case TRAP_MASTER:
+    case PRINCESS_OF_TSURUGI:
+    case MAGICIAN_OF_FAITH:
     case 4468:
-    case 4475:
+    case ARMED_NINJA:
     case 4496:
-    case 4507:
-    case 4546:
-    case 4547:
-    case 4568:
+    case MAN_EATER_BUG:
+    case SKELENGEL:
+    case HANE_HANE:
+    case NEEDLE_WORM:
     case WEATHER_REPORT:
-    case 4592:
-    case 4597:
-    case 4608:
-    case 4617:
+    case GREENKAPPA:
+    case MORPHING_JAR:
+    case PENGUIN_SOLDIER:
+    case HIRO_S_SHADOW_SCOUT:
     case 4647:
     case 4736:
     case JIGEN_BAKUDAN:
     case PARASITE_PARACIDE:
     case 4777:
     case 4879:
-    case 4913:
+    case CYBER_JAR:
     case 4923:
-    case 4969:
+    case MORPHING_JAR_2:
     case 4970:
-    case 5035:
+    case JOWLS_OF_DARK_DEMISE:
     case SLATE_WARRIOR:
     case ELECTROMAGNETIC_BAGWORM:
     case RIGRAS_LEEVER:
@@ -48,28 +51,28 @@ int Card_GetFlipKind(int id) {
     case 5325:
     case 5326:
     case 5359:
-    case 5371:
+    case FIBER_JAR:
     case 5413:
     case 5424:
     case 5509:
     case 5511:
-    case 5520:
+    case A_CAT_OF_ILL_OMEN:
     case 5523:
     case 5525:
     case 5597:
     case 5651:
     case 5656:
-    case 5661:
+    case DES_KOALA:
     case 5663:
     case 5667:
     case 5703:
     case 5769:
-    case 5816:
+    case CRIMSON_NINJA:
     case 5818:
     case 5826:
     case 6030:
     case 6037:
-    case 6042:
+    case NIGHT_ASSAILANT:
     case 6101:
     case 6112:
     case 6122:

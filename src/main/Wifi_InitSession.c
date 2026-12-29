@@ -1,3 +1,4 @@
+#include "game/wifi_link.h"
 #include <nitro/mi.h>
 
 #include "game/wifi_session.h"
@@ -5,11 +6,6 @@
 #define MAX_FRIEND_RECORDS 64
 
 extern int gWifiUserInfoStatus;             /* below 0: the saved settings are not read yet */
-extern void Link_SetKind(int kind);
-extern void Wifi_SetSession(WifiSession *session);
-extern void *Wifi_AllocateSessionMemory(int a, int b, int c);
-extern void Wifi_FreeSessionMemory(int kind, void *block);
-extern int Wifi_AllocateFriendList(WifiSession *session, int count);
 #include "game/wifi_settings.h"
 extern void Dwc_SetMemoryCallbacks(int alloc, int free);
 

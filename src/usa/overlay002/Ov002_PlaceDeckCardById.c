@@ -1,9 +1,9 @@
 #include "../game/ov002_field.h"
+#include "../game/ov002_piles.h"
+#include "../game/ov002_queue_moves.h"
 
 extern char gOv002_Duel_DeckCount[];
 extern int Card_HasSameName(int first, int second);
-extern void Ov002_QueueMoveCopyToSlot(int sourcePlayer, int area, int copy, int targetPlayer,
-        int slot, int faceUp, int battlePosition);
 
 /* Moves the first card of that name from the deck to the slot, face up. Returns 0 if none is
  * there. */
@@ -14,6 +14,7 @@ int Ov002_PlaceDeckCardById(int player, int cardId, int slot) {
     int side = player & 1;
 
     i = 0;
+    /* Keep the byte offsets for deckCount to match the indexed loads. */
     if (i < *(u32 *)(gOv002_Duel_DeckCount + side * (int)sizeof(Ov002Player))) {
         state = &DUEL.players[side];
         card = state->deck;

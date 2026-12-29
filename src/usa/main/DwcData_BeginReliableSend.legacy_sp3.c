@@ -1,3 +1,4 @@
+#include "../game/dwc_data.h"
 #include "../game/dwc_match.h"
 
 /* Starts sending a message to a player reliably: the header, then the first piece of the body if

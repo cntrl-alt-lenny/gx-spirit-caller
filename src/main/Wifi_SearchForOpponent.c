@@ -1,9 +1,6 @@
+#include "game/dwc_connections.h"
+#include "game/wifi_link.h"
 #include "game/wifi_session.h"
-
-extern int Wifi_EvaluateCandidate(int serverIndex, void *arg);
-extern void Wifi_OnSearchDone(int error, int isCancelled, int arg);
-extern int Dwc_SearchForOpponent(int playerCount, const char *filter, DwcMatchCallback callback,
-                                 int arg, DwcEvaluateCallback rateCallback, void *rateArg);
 
 /* Looks for strangers to play with. Returns 0 if that cannot start now. */
 int Wifi_SearchForOpponent(WifiSession *session, int playerCount, const char *filter) {

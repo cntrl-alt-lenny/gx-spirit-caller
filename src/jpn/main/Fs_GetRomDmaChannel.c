@@ -1,7 +1,7 @@
 /* The DMA channel for reading the game card (gFsDefaultDmaNo). */
 
-extern void *gFsDefaultDmaNo;
+#include "../game/file_system.h"
 
-void *Fs_GetRomDmaChannel(void) {
+int Fs_GetRomDmaChannel(void) {
     return gFsDefaultDmaNo;
 }

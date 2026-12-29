@@ -1,8 +1,6 @@
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_battle.h"
 
-extern int Ov002_GetEquippedSlot(int player, int slot);
-
 int Ov002_CanActivateAgainstOtherCombatant(Ov002Effect *effect) {
     int side = DUEL.turnPlayer;
     Ov002BattleCard *turnCard = &gOv002_BattleSides[side];

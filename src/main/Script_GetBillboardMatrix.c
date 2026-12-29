@@ -1,3 +1,4 @@
+#include "game/script_views.h"
 #include "game/script_state.h"
 
 #include "game/object3d.h"

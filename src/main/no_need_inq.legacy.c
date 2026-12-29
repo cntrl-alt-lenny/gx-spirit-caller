@@ -1,5 +1,4 @@
-extern int get_targetip(int address);
-extern void *inq_arpcache(int address);
+#include "game/cps.h"
 
 int no_need_inq(int address) {
     int ip = get_targetip(address);

@@ -1,7 +1,7 @@
 #include "game/ov002_areas.h"
 #include "../game/ov002_duel.h"
+#include "../game/ov002_slot_stats.h"
 
-extern int Ov002_IsEquipCardAt(int player, int slot, int id);
 int Ov002_CanActivateCollectedPower(void) {
     int side, slot;
     Ov002Slot *entry;

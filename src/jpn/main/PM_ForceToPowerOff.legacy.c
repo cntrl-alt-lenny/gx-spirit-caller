@@ -2,9 +2,6 @@
 
 #include <nitro/pm.h>
 
-extern void PMi_DummyCallback(int value, int *ptr);
-extern int PM_ForceToPowerOffAsync(PowerCallback callback, int *out);
-
 int PM_ForceToPowerOff(void) {
     int out;
     int r = PM_ForceToPowerOffAsync(PMi_DummyCallback, &out);

@@ -1,11 +1,9 @@
 #include "game/ov002_turn.h"
 #include "game/ov002_battle.h"
 #include "game/card_ids.h"
-
-extern int Ov002_GetSlotEffectValue(int player, int slot, int effectId);
-extern void Ov002_QueueCommand(unsigned short command, unsigned short a, unsigned short b,
-        unsigned short c);
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
+#include "game/ov002_end_phase.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_slot_effects.h"
 
 int Ov002_EndPhaseFinalCountdown(int side) {
     int i;

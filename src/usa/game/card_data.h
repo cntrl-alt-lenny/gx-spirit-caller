@@ -5,6 +5,14 @@
 
 #include "game/card_files.h"
 
+typedef struct {
+    u16 cardId;
+    u16 limit;
+} CardDeckLimit;
+
+enum { CARD_LIMIT_COUNT = 98 };
+extern const CardDeckLimit gCardDeckLimits[];
+
 /* CARD_IntID maps a card number to a row. Row zero is the fallback. The two
  * combat values in each row count tens, with all nine bits set for "?". */
 enum { CARD_FIRST_ID = 4000, CARD_STAT_UNKNOWN = 0x1ff };

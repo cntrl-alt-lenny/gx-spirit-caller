@@ -1,6 +1,5 @@
+#include "../game/dwc_peers.h"
 #include "../game/wifi_session.h"
-
-extern int DwcMatch_SetMatchOption(int option, void *value, int size);
 
 /* After `timeout` ms a match may start with as few as `minPlayers` players. The session is not
  * used. */

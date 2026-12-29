@@ -1,8 +1,6 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_HasDiscardCostCards(int player, int count, int excludedCopy, int monstersOnly,
-        int spellsOnly);
+#include "../game/ov002_costs.h"
+#include "../game/ov002_field_counts.h"
 
 int Ov002_CanActivateDarknessApproaches(Ov002Effect *effect) {
     if (Ov002_CountActiveCards(LIGHT_OF_INTERVENTION) != 0) {

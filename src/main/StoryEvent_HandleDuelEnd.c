@@ -1,20 +1,12 @@
+#include "game/deck.h"
+#include "game/duelist.h"
+#include "game/mail_tables.h"
+#include "game/player_rewards.h"
+#include "game/story_chapters.h"
+#include "game/story_events.h"
+#include "game/system_calls.h"
 #include "game/system_work.h"
 
-extern int Recipe_UnlockOfDuelist(int duelist);
-extern void Mail_SendFromDuelist(int duelist);
-extern void Duelist_SetPlaceVisible(int duelist, int value);
-extern int Story_GetChapter(void);
-extern int Story_GetPart(void);
-extern int Duelist_GetPerson(int duelist);
-extern int Duelist_IsSpirit(int id);
-extern void Duelist_SetRecipeReceived(int duelist, unsigned int value);
-extern void Duelist_GiveClosetItem(int duelist, int choice);
-extern int Duelist_ListClosetItems(int duelist, unsigned char *items);
-extern unsigned int Duelist_GetMissingItems(int duelist);
-extern void Spirit_Obtain(int duelist);
-extern void StoryEvent_Prepare(StoryRequest *event);
-extern void Story_LoadResultScript(StoryRequest *event);
-extern void Duelist_GiveCard(StoryRequest *reward, int duelist);
 extern void *Ov000_LoadScript(int chapter, int part, int duelist, int kind);
 
 void StoryEvent_HandleDuelEnd(StoryRequest *event) {

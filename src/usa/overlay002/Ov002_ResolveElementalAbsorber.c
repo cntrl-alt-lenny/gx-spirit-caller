@@ -1,21 +1,17 @@
+#include "../game/ov002_chain_state.h"
 #include "../game/ov002_duel.h"
+#include "../game/card_data.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_request.h"
 
 typedef struct { unsigned short id; unsigned short bit : 1; unsigned short row : 5; } Self;
-struct Global { char pad[0x5a8]; int state; };
-extern struct Global gOv002_Chain;
-
-extern unsigned int Card_GetAttribute(int id);
-extern int Ov002_CountMonstersInHand(int player);
-extern void Ov002_QueueRemoveFromPlayByHandCopy(int player, Ov002CardWord *card, int flags);
-extern void Ov002_QueueSetSlotCounter(int player, int slot, int value);
-extern void Ov002_QueueSetHandOpen(int player, int open);
-extern void Ov002_RequestChooseHandCard(int player, int effectId);
-extern void Ov002_RequestCardPrompt(int player, int effectId);
 
 int Ov002_ResolveElementalAbsorber(Self *self) {
     int i;
     int attr;
-    switch (gOv002_Chain.state) {
+    switch (gOv002_Chain.resolveResult) {
     case 0x80:
         if (Ov002_CountMonstersInHand(self->bit) == 0) {
             Ov002_QueueSetHandOpen(self->bit, 1);

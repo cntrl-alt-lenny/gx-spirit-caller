@@ -1,6 +1,5 @@
+#include "game/runtime_string.h"
 #include "game/server_browser.h"
-
-extern int Runtime_CompareIgnoringCase(const char *a, const char *b);
 
 /* Sort callback: compares the texts of the sort key, ignoring case. */
 int GsServerList_CompareTextKeys(GsServer **a, GsServer **b) {

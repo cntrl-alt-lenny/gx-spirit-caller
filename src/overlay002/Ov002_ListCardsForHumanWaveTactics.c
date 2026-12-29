@@ -1,9 +1,9 @@
 #include "game/ov002_effect_steps.h"
+#include "game/card_data.h"
+#include "game/card_text.h"
+#include "game/ov002_summon_rules.h"
 
-extern int Card_IsMonster(int id);
 extern unsigned int Card_GetLevel(int id);
-extern int Card_GetFrame(int id);
-extern int Ov002_CanSpecialSummonCard(int player, int cardId);
 
 /* Lists the monsters in the Deck of Level 2 or lower with card frame 0 that can be Special
  * Summoned. */

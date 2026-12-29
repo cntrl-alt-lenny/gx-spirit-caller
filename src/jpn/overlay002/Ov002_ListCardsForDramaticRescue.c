@@ -1,8 +1,7 @@
 #include "../game/ov002_effect.h"
 #include "../game/ov002_effect_steps.h"
-
-extern int Card_IsMonster(int id);
-extern int Ov002_CanSpecialSummonCard(int player, int cardId);
+#include "../game/card_text.h"
+#include "../game/ov002_summon_rules.h"
 
 /* Lists the hand card at handIndex if it is a monster that can be Special Summoned and is not yet
  * picked. The ring holds the number of picked copies, then the copies. */

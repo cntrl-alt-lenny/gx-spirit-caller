@@ -1,5 +1,7 @@
 #include "../game/ov002_oam.h"
 #include "../game/angle_tables.h"
+#include "../game/ov002_attack.h"
+#include "../game/scene2d.h"
 
 #include "../game/ov002_view.h"
 #include "../game/ov002_turn.h"
@@ -9,17 +11,10 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef struct { int x, y; } Point;
 typedef struct { u32 packed; u16 tile; } ArrowSprite;
-extern void Touch_GetPoint(int *, int *);
-extern unsigned int Touch_IsHeld(void);
 extern void MTX_Rot22_(int *matrix, int a, int b);
 extern u16 FX_Atan2Idx(int y, int x);
-extern int Ov002_HasAttackOption(int player, int slot, int mode);
-extern int Ov002_GetCardAnimationDelay(Ov002BoardCard *card);
-extern Ov002BoardCard *Ov002_FetchBoardCardEntry(Ov002BoardEntries *board, int player, int area,
-        int index);
 /* A returned point supplies the output pointer before the four arguments. */
 extern void Ov002_GetBoardPosition(Point *out, Ov002BoardEntries *board, int player, int area, int index);
-extern int Ov002_CanTouchBoard(Ov002BoardMarkers *board);
 
 /* The arrow turns towards the target, then travels from the attacker to it. */
 void Ov002_DrawAttackArrows(Ov002BoardView *board) {

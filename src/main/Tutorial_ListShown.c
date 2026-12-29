@@ -1,9 +1,8 @@
+#include "game/card_data.h"
+#include "game/deck.h"
 #include "game/ov005_core.h"
 #include "game/save_io.h"
 #include <nitro/mi.h>
-
-extern int Card_HasMark(int id, int bit);
-extern unsigned int Save_IsGameCleared(void);
 
 /* In the tutorial the lower half of TreeItem.group is a condition: a card, from this number on, that
  * the player must have obtained (Card_WasObtained), or one of the values below. */
@@ -63,12 +62,12 @@ void Tutorial_ListShown(u32 *shown, u32 *read) {
                     ready = 1;
                     break;
                 case NEEDS_CHAPTER_7:
-                    if (gSave.chapter >= 7) {
+                    if ((u32)gSave.system.chapter >= 7) {
                         ready = 1;
                     }
                     break;
                 case NEEDS_CHAPTER_24:
-                    if (gSave.chapter >= 24) {
+                    if ((u32)gSave.system.chapter >= 24) {
                         ready = 1;
                     }
                     break;
@@ -78,7 +77,7 @@ void Tutorial_ListShown(u32 *shown, u32 *read) {
                     }
                     break;
                 case NEEDS_CHAPTER_40:
-                    if (gSave.chapter >= 40) {
+                    if ((u32)gSave.system.chapter >= 40) {
                         ready = 1;
                     }
                     break;

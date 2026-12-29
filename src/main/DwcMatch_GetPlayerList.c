@@ -1,3 +1,4 @@
+#include "game/dwc_peers.h"
 #include "game/dwc_match.h"
 
 /* Gives the player ids of the match, and returns how many there are, with this console. */

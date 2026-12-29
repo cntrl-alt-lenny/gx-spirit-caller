@@ -1,13 +1,11 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_piles.h"
+#include "../game/ov002_summon.h"
+#include "../game/ov002_summon_rules.h"
 
-extern int Ov002_FindInGrave(int player, int copy);
-extern int Ov002_PassesRevivalMarkCheck(Ov002CardWord *card); /* 0 if Special-Summon-only and not marked */
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_CanSpecialSummon(int player);
-extern int Ov002_DrawCards(int player, int count);
-/* Special Summons a card. The player chooses the position. */
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp,
-        int sourceAndFlags);
+/* Ov002_PassesRevivalMarkCheck  0 if Special-Summon-only and not marked */
 
 /* The opponent draws two cards. Then the chosen monster is summoned from the Graveyard if it is
  * still there and the player can summon it. */

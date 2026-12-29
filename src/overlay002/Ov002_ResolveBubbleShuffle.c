@@ -1,11 +1,8 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_TryChangePosition(Ov002Effect *effect, int player, int slot, int toggleFace,
-        int minFlipKind);
-extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
-extern int Ov002_TributeSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_ResolveSpecialSummonFromHand(Ov002Effect *effect, Ov002Effect *previous);
+#include "game/ov002_leave_field.h"
+#include "game/ov002_resolve_summon.h"
+#include "game/ov002_summon.h"
+#include "game/ov002_summon_rules.h"
 
 /* Tries to change the position of each target and goes on even if that fails. Then tributes the
  * first, if it can be, and Special Summons from the hand. */

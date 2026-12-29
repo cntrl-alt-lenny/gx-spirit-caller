@@ -1,8 +1,6 @@
 #include "../game/ov002_effect_steps.h"
-
-extern void Ov002_DiscardHandCard(int player, int handIndex, int opposing);
-extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
-extern int Ov002_GetFittingSlots(void *effect);
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_piles.h"
 
 /* Discard the player's hand and then the opponent's, one card a call. Then request destruction of
  * all slots that do not fit Ov002_FitsSlotTheLawOfTheNormal, except this card's own slot. */

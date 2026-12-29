@@ -1,8 +1,8 @@
 /* gOv002_AiEventReplyCards: the computer's tests before it answers with a card in a chain
  * (Ov002_AiChooseEventReply). */
 #include "game/ov002_card_tables.h"
+#include "game/ov002_ai_event.h"
 
-extern CardFunction Ov002_AiIsOpponentsEndPhase;
 extern CardFunction Ov002_AiRepliesWithMaskOfRestrict;
 extern CardFunction Ov002_AiRepliesWithSangaKazejinSuijin;
 extern CardFunction Ov002_AiRepliesWithInjectionFairyLily;
@@ -31,7 +31,6 @@ extern CardFunction Ov002_AiRepliesWithTheEyeOfTruth;
 extern CardFunction Ov002_AiShouldRevealSetMonsters;
 extern CardFunction Ov002_AiRepliesWithAquaChorus;
 extern CardFunction Ov002_AiRepliesWithChainDestruction;
-extern CardFunction Ov002_AiHasNoOwnSummonEvent;
 extern CardFunction Ov002_AiShouldClearOnSummon;
 extern CardFunction Ov002_AiRepliesWithTwoProngedAttack;
 extern CardFunction Ov002_AiRepliesWithUltimateOffering;
@@ -70,16 +69,11 @@ extern CardFunction Ov002_AiRepliesWithThreateningRoar;
 extern CardFunction Ov002_AiRepliesWithChthonianBlast;
 extern CardFunction Ov002_AiRepliesWithOptionHunter;
 extern CardFunction Ov002_AiRepliesWithInfernoRecklessSummon;
-extern CardFunction Ov002_AiRepliesWithSolemnJudgment;
 extern CardFunction Ov002_AiRepliesWithArmoredGlass;
 extern CardFunction Ov002_AiRepliesWithDDTrapHole;
 extern CardFunction Ov002_AiRepliesWithExarionUniverse;
 extern CardFunction Ov002_AiRepliesWithBottomlessShiftingSand;
 extern CardFunction Ov002_AiRepliesWithZeroGravity;
-extern CardFunction Ov002_AiAlwaysAcceptCard;
-extern CardFunction Ov002_AiHasFittingOpposingSlot;
-extern CardFunction Ov002_AiHasListableCards;
-extern CardFunction Ov002_AiHasNoFittingOwnSlot;
 
 const CardFunctionEntry gOv002_AiEventReplyCards[202] = {
     { 0x1119, Ov002_AiRepliesWithSangaKazejinSuijin },

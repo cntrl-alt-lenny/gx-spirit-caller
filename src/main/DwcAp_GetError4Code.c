@@ -6,4 +6,6 @@
  * `mvn` encodes ~5 = 0xfffffffa = -6 in one instruction.
  */
 
+#include "game/dwc_ap.h"
+
 int DwcAp_GetError4Code(void) { return -6; }

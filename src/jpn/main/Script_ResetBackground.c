@@ -1,3 +1,4 @@
+#include "../game/script_layers.h"
 #include "../game/script_objects.h"
 
 #include "../game/vram_banks.h"
@@ -22,11 +23,6 @@ typedef enum {
 typedef enum {
     EXT_PLTT_01, EXT_PLTT_23
 } ExtPltt;
-
-extern int Script_QueueBackgroundLoad(ScriptBackground *background);
-extern int Script_UpdateBackgroundPlanes(ScriptBackground *background);
-extern int Script_SetBackgroundPriority(ScriptBackground *o);
-extern unsigned int Vram_GetBgExtPaletteBanks(void);
 
 #define REG16(addr) (*(u16 *)(addr))
 

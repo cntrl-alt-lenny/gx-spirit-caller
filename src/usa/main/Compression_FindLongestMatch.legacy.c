@@ -30,7 +30,7 @@ u32 Compression_FindLongestMatch(const u8 *begin, const u8 *pos, u32 left, u16 *
         while (ahead[0] != candidate[0] || ahead[1] != candidate[1] || ahead[2] != candidate[2]) {
             candidate++;
             if (pos - candidate < MIN_DISTANCE) {
-                goto done;
+                goto finishSearch;
             }
         }
         behind = candidate + MIN_RUN;
@@ -53,7 +53,7 @@ u32 Compression_FindLongestMatch(const u8 *begin, const u8 *pos, u32 left, u16 *
         }
         candidate++;
     }
-done:
+finishSearch:
     if (best < MIN_RUN) {
         return 0;
     }

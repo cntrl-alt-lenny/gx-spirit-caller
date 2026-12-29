@@ -1,7 +1,5 @@
 #include "game/ov002_ai.h"
-
-extern int Ov002_GetCardListArgument(Ov002Effect *self);
-extern int Ov002_CountListableCards(int player, int card, int filter);
+#include "game/ov002_list_actions.h"
 
 int Ov002_AiHasListableCards(Ov002Effect *effect, Ov002Effect *previous) {
     int argument = Ov002_GetCardListArgument(effect);

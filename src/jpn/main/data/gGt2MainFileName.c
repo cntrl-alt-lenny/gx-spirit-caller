@@ -1,7 +1,2 @@
-/* gGt2MainFileName (12 bytes, 4-aligned): string constant. "gt2Main.c" (9 chars + NUL, zero-padded to
- * 12 bytes (automatic from array size > literal length)). Reader(s): No outgoing relocs in this span
- * (plain text, not pointers) -- relocs.txt cross-checked over 0x02101444-0x02101450. Not const: ground
- * truth section is .data (delinks.txt); matches this wave's canonical non-const char[] convention
- * (gOv008_CardPicturePathFormat.c).
- */
+/* String used by Gt2_GetConnectionData and Gt2_SetConnectionData. */
 char gGt2MainFileName[12] = "gt2Main.c";

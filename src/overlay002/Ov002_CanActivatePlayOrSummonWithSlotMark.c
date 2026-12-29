@@ -1,7 +1,6 @@
 #include "game/ov002_chain.h"
-
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
+#include "game/ov002_activation_summon.h"
+#include "game/ov002_slot_effects.h"
 
 /* Category 0 needs an unused Normal Summon and no Ultimate Offering mark. Other categories need
  * the mark of this card on its slot, a card in the deck and what a Special Summon needs. */

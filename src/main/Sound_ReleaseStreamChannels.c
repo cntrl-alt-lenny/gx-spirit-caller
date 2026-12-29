@@ -1,6 +1,6 @@
+#include "game/sound_stream.h"
 #include "game/sound.h"
 
-extern unsigned char gSoundStreamChannelsUsed[];
 
 /* Gives the hardware channels of the player back. The index is signed: the original compares so. */
 void Sound_ReleaseStreamChannels(SoundStreamPlayer *player) {

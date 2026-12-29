@@ -1,6 +1,6 @@
 #include "../game/ov002_effect_steps.h"
-
-extern void Ov002_TributeOwnSlot(int bit, int fld);
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_start_effect.h"
 
 int Ov002_StartTributeSelf(Ov002Effect *effect, Ov002Effect *unusedPrevious) {
     Ov002_TributeOwnSlot(effect->player, effect->slot);

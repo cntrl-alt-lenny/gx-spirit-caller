@@ -1,8 +1,7 @@
 #include "../game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
-
-extern int Ov002_AiIsBattleResistantMonster(int cardId);
-extern int Ov002_AiIsRiskyBattleTarget(int id);
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_prediction.h"
 
 int Ov002_AiIsPriorityCard(int id, int excludeConditional) {
     switch (id) {

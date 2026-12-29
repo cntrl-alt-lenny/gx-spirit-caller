@@ -4,10 +4,9 @@
 #include <nitro/os_irq.h>
 #include "../game/file_system.h"
 
-extern FSArchive *gFsArchiveList;
 extern FsDirPosition gFsCurrentDir;
-extern FSArchive *FS_FindArchive(const char *name, int length);
-extern unsigned int FSi_GetPackedName(const char *name, int length);
+
+extern FSArchive *gFsArchiveList;
 
 int FS_RegisterArchiveName(FSArchive *archive, const char *name, int length) {
     int result = 0;

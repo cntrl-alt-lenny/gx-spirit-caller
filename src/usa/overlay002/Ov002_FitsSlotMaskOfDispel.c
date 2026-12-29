@@ -1,5 +1,5 @@
 #include "../game/ov002_effect_rows.h"
-#include "game/ov002_card_word.h"
+#include "../game/ov002_card_word.h"
 
 typedef struct {
     char pad[FIRST_SLOT_OFFSET];
@@ -26,6 +26,7 @@ int Ov002_FitsSlotMaskOfDispel(Ov002Effect *effect, int player, int slot) {
     if (id == 0) {
         return 0;
     }
+    /* The byte view uses the faceUp label separately from the card word. */
     if (*(u16 *)(gOv002_Duel_SlotActive + row + col) == 0) {
         return 0;
     }

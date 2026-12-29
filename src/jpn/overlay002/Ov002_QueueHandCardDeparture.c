@@ -3,32 +3,19 @@
 #include "../game/ov002_duel.h"
 #include "game/ov002_areas.h"
 #include "game/ov002_command_ids.h"
+#include "../game/ov002_effect.h"
+#include "../game/ov002_counters.h"
+#include "../game/ov002_display_commands.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_slot_stats.h"
 
 enum { HAND_COST = 1, HAND_LIMIT = 2, EVENT_DISCARD = 29, EVENT_LEFT_FOR_PILE = 30 };
 
-typedef struct {
-    u32 copy : 9;
-    u32 side : 1;
-    u32 bit10 : 1;
-    u32 sourcePlayer : 1;
-    u32 destination : 4;
-    u32 unused : 16;
-} HandDeparture;
 extern unsigned int Card_GetType(int id);
-extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
-extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
-extern int Ov002_GoesToGrave(int copy);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern void Ov002_QueueShowCardEffect(int player, int cardId);
-extern int Ov002_QueueLoseLifePointsByEffect(int side, int amount, int check, int card);
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
-extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
-extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
-extern void Ov002_RecordEvent(int event, u32 details);
-extern void Ov002_AddCountersToActiveCardsOf(int player, int cardId, int amount);
-extern void Ov002_QueueMarkPlayerActiveCardsById(int player, int cardId);
-extern void Ov002_TriggerForcedRequisition(int player);
 
 void Ov002_QueueHandCardDeparture(int player, Ov002CardWord *card, int flags, int destination,
         int discard, int reason) {
@@ -41,7 +28,7 @@ void Ov002_QueueHandCardDeparture(int player, Ov002CardWord *card, int flags, in
         }
     }
     details.copy = COPY_AT(card);
-    details.side = player;
+    details.handPlayer = player;
     details.bit10 = 0;
     details.sourcePlayer = player ^ opposing;
     details.destination = destination;
@@ -109,7 +96,7 @@ void Ov002_QueueHandCardDeparture(int player, Ov002CardWord *card, int flags, in
         if (flags != 0) {
             Ov002_TryTriggerEffect(((u32)card->player << 31 & 0x80000000) |
                     ((u32)event << 25 & 0x7e000000) | 0x4e0000 | (u16)card->id,
-                    (u16)(card->player + card->index * 2), *(u32 *) & details);
+                    (u16)(card->player + card->index * 2), details.raw);
         }
         if (opposing != 0 && reason == 0 && discard != 0 && player == card->player) {
             Ov002_QueueMarkPlayerActiveCardsById(player, BLESSINGS_OF_THE_NILE);
@@ -123,7 +110,7 @@ void Ov002_QueueHandCardDeparture(int player, Ov002CardWord *card, int flags, in
             }
         }
     }
-    Ov002_RecordEvent((u16)event, *(u32 *) & details);
+    Ov002_RecordEvent((u16)event, details.raw);
     if (discard != 0) {
         if (player == card->player && destination == GRAVE) {
             Ov002_AddCountersToActiveCardsOf(1 - player, MAGICAL_THORN, 1);

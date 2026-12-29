@@ -1,3 +1,5 @@
+#include "../game/story_events.h"
+
 int Story_GetPhase(int chapter) {
     if (chapter < 3) {
         return 1;

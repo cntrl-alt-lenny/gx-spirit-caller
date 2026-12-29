@@ -1,11 +1,14 @@
-typedef unsigned short u16;
-struct Ov002Self { u16 f0; u16 b0:1; u16 b1_5:5; u16 b6_11:6; u16 b12_15:4; };
+#include "game/ov002_areas.h"
+#include "../game/ov002_duel.h"
+#include "../game/ov002_effect.h"
+
 extern char gOv002_Duel_PlayerFlags[];
-int Ov002_CanActivateLinearAcceleratorCannon(struct Ov002Self *self) {
+int Ov002_CanActivateLinearAcceleratorCannon(Ov002Effect *self) {
     unsigned int w;
-    if (self->b6_11 == 0x23) return 0;
-    if (self->b6_11 == 0x23) goto ret1;
-    w = *(unsigned int *)(gOv002_Duel_PlayerFlags + (self->b0 & 1) * 0x868);
+    if (self->event == EVENT_USE_SPELL_TRAP_TABLE) return 0;
+    /* The original repeats the test even though the first one already returned. */
+    if (self->event == EVENT_USE_SPELL_TRAP_TABLE) goto ret1;
+    w = gOv002_Duel.players[self->player & 1].slots[PLAYER_EFFECTS].flags;
     if ((w >> 26) & 1) return 0;
 ret1:
     return 1;

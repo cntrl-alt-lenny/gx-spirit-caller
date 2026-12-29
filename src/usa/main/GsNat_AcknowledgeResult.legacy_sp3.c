@@ -1,3 +1,4 @@
+#include "../game/nat_session.h"
 #include "../game/network_text.h"
 
 #include "runtime/intrinsics.h"

@@ -1,4 +1,5 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/ov002_target_slot.h"
 
 /* The equip test must return one here. Resolution accepts any nonzero result. */
 int Ov002_FitsSlotEquipTarget(Ov002Effect *effect, int player, int slot) {

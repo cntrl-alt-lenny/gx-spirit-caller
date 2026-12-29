@@ -1,13 +1,11 @@
 #include "game/ov002_decision_cards.h"
 #include "game/ov002_battle.h"
-
-enum { ROYAL_COMMAND = 0x148e };
+#include "game/ov002_field_counts.h"
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_slot_stats.h"
 
 extern int Card_IsEffectMonster(int id);
 extern int Card_GetFlipKind(int id);
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_IsCardProhibited(int cardId, int copy);
 
 int Ov002_IsBattleCardEffectEnabled(Ov002BattleCard *card) {
     if (Card_IsEffectMonster(card->id) != 0) {

@@ -1,10 +1,8 @@
 #include "game/ov002_effect_steps.h"
-
-extern void Ov002_ComputeEffectLifePointChanges(Ov002Effect *self, int *out);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern int Ov002_DealEffectDamage(Ov002Effect *card, int side, int amount);
-extern void Ov002_QueueGainLifePoints(int side, int amount);
+#include "game/ov002_costs.h"
+#include "game/ov002_events.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_resolve.h"
 
 /* Apply both losses before either gain. Losses start with the opponent, gains with the source. */
 int Ov002_ResolveLifePointChanges(Ov002Effect *effect, Ov002Effect *unusedPrevious) {

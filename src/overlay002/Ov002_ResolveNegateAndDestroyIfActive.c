@@ -1,6 +1,5 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_ResolveNegateAndDestroyEffect(Ov002Effect *effect, Ov002Effect *previous);
+#include "game/ov002_resolve_moves.h"
 
 int Ov002_ResolveNegateAndDestroyIfActive(Ov002Effect *effect, Ov002Effect *previous) {
     Ov002CardWord *w = &SLOT(effect->player, effect->slot).card;

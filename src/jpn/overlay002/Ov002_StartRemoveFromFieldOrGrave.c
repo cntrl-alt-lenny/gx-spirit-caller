@@ -1,16 +1,10 @@
 #include "../game/ov002_effect_steps.h"
-
-struct Ov002Self;
-
-extern int Ov002_StartMarkOncePerTurn(Ov002Effect *effect, Ov002Effect *unusedPrevious);
-extern int Ov002_CanRemoveFromGrave(int player, int gravePlayer);
-extern void Ov002_QueueShowCardEffect(int player, int cardId);
-extern int Ov002_CountMonsters(int player);
-extern int Ov002_IsOwnOccupiedMonsterSlot(struct Ov002Self *self, int player, int idx);
-extern int Ov002_IsTargetPicked(void);
-extern int Ov002_RemoveSlotFromPlay(Ov002Effect *effect, int player, int slot, int flags);
-extern Ov002CardWord *Ov002_GetListCardByOrder(int order);
-extern void Ov002_QueueRemoveFromPlayByGraveCopy(int player, void *card, int opposing);
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_display_commands.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_start_effect.h"
 
 /* While the player has the effect of card 0x14a0 the cards come from their monsters instead of
  * their graveyard, up to three. targets[0] counts them. */

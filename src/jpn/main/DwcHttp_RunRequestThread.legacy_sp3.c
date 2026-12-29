@@ -1,29 +1,23 @@
+#include "../game/buddy_service.h"
+#include "../game/sockets.h"
 #include <nitro/cps_soc.h>
 #include <nitro/mi.h>
 #include <nitro/os_sync.h>
 #include <nitro/os_time.h>
+#include "../game/cps_addresses.h"
 #include "../game/dwc_http.h"
+
+/* Runtime_GetStringLength  the length of a text */
 
 #define DWC_HTTP_DEFAULT_TIMEOUT 60000
 #define DWC_HTTP_ROOT_CA_COUNT 11
 
 struct CpsSslPublicKey; /* game/cps.h */
 extern struct CpsSslPublicKey *gDwcHttpRootKeys[]; /* public keys of the root authorities of https */
-extern int gOwnIpAddress;
-extern unsigned int DwcHttp_ClearErrorBit15(unsigned int errors, void *context, int certIndex);
-extern int DwcHttp_ParseHeaderLengths(DwcHttp *http);
 extern void Cps_FlushSocketWrite(void);
-extern int CPS_SocGetLength(void);
-extern unsigned int CPS_SocWrite(unsigned char *data, int size);
-extern unsigned char *CPS_SocRead(int *length);
-extern void CPS_TcpClose(void);
-extern void CPS_TcpShutdown(void);
-extern int CPS_TcpConnect(void);
-extern void Cps_SetSocketEndpoints(int localPort, int port, int address);
 extern void CPS_SetSsl(int enabled);
 extern void CPS_SetRootCa(struct CpsSslPublicKey **rootCas, int count);
-extern void MI_CpuCopyBytes(const void *src, void *dst, int size); /* copies bytes */
-extern int Runtime_GetStringLength(const char *s);                         /* the length of a text */
+/* MI_CpuCopyBytes  copies bytes */
 extern unsigned long long _ll_udiv(unsigned long long a, unsigned long long b);
 
 /* The request thread: connects, sends http->request and collects the reply in http->reply until
@@ -33,19 +27,19 @@ void DwcHttp_RunRequestThread(DwcHttp *http) {
     int timeout = http->params.timeout;
     DwcHttpSocket *socket;
     DwcHttpSsl *ssl;
-    DwcHttpBuffer *buf;
+    DwcHttpBuffer *reply;
     int address;
     const char *request;
     int count;
     unsigned long long start;
-    int n;
+    int copySize;
     unsigned char *src;
-    int parsed;
+    int headerParsed;
 
     socket = &http->socket;
     ssl = &http->ssl;
-    buf = &http->reply;
-    parsed = 0;
+    reply = &http->reply;
+    headerParsed = 0;
     if (timeout <= 0) {
         timeout = DWC_HTTP_DEFAULT_TIMEOUT;
     }
@@ -80,13 +74,13 @@ void DwcHttp_RunRequestThread(DwcHttp *http) {
         if (DwcHttp_SleepUnlessCancelled(http) == 0) {
             http->result = DWC_HTTP_STOPPED;
         } else {
-            buf->cur = buf->buffer;
-            buf->end = buf->buffer + buf->size;
+            reply->cur = reply->buffer;
+            reply->end = reply->buffer + reply->size;
             start = OS_GetTick();
             for (;;) {
                 if (gOwnIpAddress == 0) {
                     http->result = DWC_HTTP_ERROR_SEND;
-                    goto cleanup;
+                    goto closeSocket;
                 }
                 count = CPS_SocGetLength();
                 if (count < 0) {
@@ -99,22 +93,23 @@ void DwcHttp_RunRequestThread(DwcHttp *http) {
                         break;
                     }
                     /* One byte stays free for the terminator. */
-                    n = count < buf->end - 1 - buf->cur ? count : buf->end - 1 - buf->cur;
-                    MI_CpuCopyBytes(src, buf->cur, n);
-                    buf->cur += n;
-                    *buf->cur = 0;
-                    if (parsed == 1) {
+                    copySize = count < reply->end - 1 - reply->cur ? count :
+                               reply->end - 1 - reply->cur;
+                    MI_CpuCopyBytes(src, reply->cur, copySize);
+                    reply->cur += copySize;
+                    *reply->cur = 0;
+                    if (headerParsed == 1) {
                         OS_LockMutex(&http->lengthMutex);
-                        http->bodyLength += n;
+                        http->bodyLength += copySize;
                         OS_UnlockMutex(&http->lengthMutex);
                     } else {
-                        parsed = DwcHttp_ParseHeaderLengths(http);
+                        headerParsed = DwcHttp_ParseHeaderLengths(http);
                     }
-                    if ((unsigned int)count > (unsigned int)n) {
+                    if ((unsigned int)count > (unsigned int)copySize) {
                         CPS_SocConsume(count);
                         break;
                     }
-                    CPS_SocConsume(n);
+                    CPS_SocConsume(copySize);
                 }
                 if (http->contentLength >= 0 && http->bodyLength >= http->contentLength) {
                     break;
@@ -123,11 +118,11 @@ void DwcHttp_RunRequestThread(DwcHttp *http) {
                 if (_ll_udiv((OS_GetTick() - start) << 6, 33514) >
                     (unsigned long long)(long long)timeout) {
                     http->result = DWC_HTTP_ERROR_TIMEOUT;
-                    goto cleanup;
+                    goto closeSocket;
                 }
                 if (DwcHttp_SleepUnlessCancelled(http) == 0) {
                     http->result = DWC_HTTP_STOPPED;
-                    goto cleanup;
+                    goto closeSocket;
                 }
             }
             CPS_TcpShutdown();
@@ -138,7 +133,7 @@ void DwcHttp_RunRequestThread(DwcHttp *http) {
             return;
         }
     }
-cleanup:
+closeSocket:
     CPS_TcpShutdown();
     CPS_TcpClose();
     CPS_SocRelease();

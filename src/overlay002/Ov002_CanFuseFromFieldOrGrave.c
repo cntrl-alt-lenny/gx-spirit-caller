@@ -1,14 +1,12 @@
 #include "game/ov002_field.h"
 #include "game/ov002_fusion_effect.h"
+#include "game/card_data.h"
+#include "game/ov002_card_search.h"
 
 #define FRAME_FUSION 3
 
-extern int Card_GetFrame(int id);
 extern int Card_AllowsFusionSummon(int fusionId);
 extern int Card_AllowsFusionSubstitute(int fusionId);
-extern int Ov002_IsCardProhibited(int cardId, int copy);
-extern int Ov002_CanRemoveFromGrave(int player, int gravePlayer);
-extern int Ov002_GetFieldOrGraveFusionAction(int player, int area, int index);
 
 /* Save accepted copies in FUSION.copies, field first, then removable Graveyard cards. */
 int Ov002_CanFuseFromFieldOrGrave(int player, int fusionId) {
@@ -26,7 +24,7 @@ int Ov002_CanFuseFromFieldOrGrave(int player, int fusionId) {
     FUSION.fusionId = fusionId;
     FUSION.required = Ov002_GetFusionMaterialCount(fusionId);
     FUSION.index = 0;
-    FUSION.unk6b0 = Card_AllowsFusionSubstitute(fusionId) == 0;     /* 1 rules out substitutes */
+    FUSION.blockSubstitutes = Card_AllowsFusionSubstitute(fusionId) == 0;
     Ov002_LoadFusionRequirements();
     for (index = 0; index <= LAST_MONSTER_SLOT; index++) {
         if (Ov002_GetFieldOrGraveFusionAction(player, index, 0)) {

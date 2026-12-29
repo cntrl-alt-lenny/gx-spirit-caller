@@ -334,6 +334,8 @@ typedef struct SoundStreamPlayer {
 #define SOUND_STREAM_PLAYER_COUNT 8
 #define SOUND_HW_CHANNEL_COUNT 16
 
+extern signed char gSoundStreamChannelsUsed[SOUND_HW_CHANNEL_COUNT];
+
 enum {
     SOUND_STREAM_STOPPED = 0x1,
     SOUND_STREAM_NO_LOOP = 0x2,         /* (guess) */
@@ -405,5 +407,8 @@ int Sound_LoadSequenceArchive(SoundLoadRequest *request, int seqArcNo, int flags
 void Sound_ResetStreamBlockFill(SoundStreamCursor *cursor);
 void Sound_ApplyPendingStreamCursor(SoundStreamPlayer *player, SoundStreamCursor *source);
 int Sound_FillStreamBuffer(SoundStreamPlayer *player, void **dest, int index);
+
+extern int Sound_AssignWaveArchive(SoundBankInfo *a, SoundWaveArcInfo *b);
+extern SoundReadSlot *Sound_FindFreeLoadSlot(SoundArcBlock *block);
 
 #endif /* GAME_SOUND_H_ */

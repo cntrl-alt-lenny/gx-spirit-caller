@@ -1,3 +1,4 @@
+#include "../game/model_resources.h"
 #include "../game/library_objects.h"
 
 /* The model block: the first block, whose offset follows the header. */

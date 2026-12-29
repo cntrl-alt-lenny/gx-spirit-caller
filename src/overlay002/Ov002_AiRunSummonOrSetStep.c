@@ -1,11 +1,8 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_turn.h"
-
-extern int Ov002_AiCanAffordChainEnergy(int player);
-extern int Ov002_IsNormalSummonAllowed(int player);
-extern int Ov002_CanSetMonster(int player);
-extern int Ov002_AiPickMonsterToSummonOrSet(int player, int *setMonster);
-extern int Ov002_AiStartSummonOrFlipTribute(int player, int handIndex, int setMonster);
+#include "game/ov002_ai_event.h"
+#include "game/ov002_ai_targets.h"
+#include "game/ov002_summon_rules.h"
 
 /* The computer's one Normal Summon or Set. Returns 1 once the step is over. */
 int Ov002_AiRunSummonOrSetStep(void) {

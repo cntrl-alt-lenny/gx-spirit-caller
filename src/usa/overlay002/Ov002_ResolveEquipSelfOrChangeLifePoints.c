@@ -1,13 +1,11 @@
 #include "../game/ov002_battle.h"
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_turn.h"
-
-extern int Ov002_ResolveLifePointChanges(Ov002Effect *effect, Ov002Effect *unusedPrevious);
-extern int Ov002_FindFreeSpellZone(int player);
-extern void Ov002_QueueMoveSlot(u16 source, u16 destination);
-extern void Ov002_QueueEquipLink(int player, int packedSource, int packedTarget);
-extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_resolve.h"
+#include "../game/ov002_resolve_summon.h"
 
 /* In the Standby Phase it changes life points. Otherwise it moves to a Spell & Trap zone of the
  * battle's other side and equips itself to the attacker, or is destroyed if no zone is free. */

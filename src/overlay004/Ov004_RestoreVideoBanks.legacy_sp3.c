@@ -1,14 +1,7 @@
+#include "game/vram_banks.h"
 #include "ov004_wifi.h"
 #include <nitro/gx.h>
 #include <nitro/pm.h>
-
-/* Take the banks away from one use. */
-extern int Vram_DisableBgBanks(void);
-extern int Vram_DisableObjBanks(void);
-extern int Vram_DisableSubBgBanks(void);
-extern int Vram_DisableSubObjBanks(void);
-
-extern void GX_SetBankForClearImage(int banks);
 
 /* Gives the banks back to the uses that Ov004_SaveVideoBanks found. */
 void Ov004_RestoreVideoBanks(void) {

@@ -1,3 +1,4 @@
+#include "game/heap_ops.h"
 #include "game/library_objects.h"
 
 /* Sets the group of an exp heap; its next blocks get the low byte of it. Returns the old one. */

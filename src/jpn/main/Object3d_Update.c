@@ -1,3 +1,5 @@
+#include "../game/object_animation.h"
+#include "../game/object_model.h"
 #include "../game/object3d.h"
 
 typedef struct {
@@ -44,10 +46,6 @@ typedef struct {
 } TrackEntry;
 
 extern void Object3d_ProcessRemoval(Object3d *object);
-extern int Object3d_SetMatrixAnimationMode(Object3d *object, unsigned int mode, unsigned int val, int flag);
-extern int Object3d_SetColourAnimationMode(Object3d *o, unsigned int mode, int val, int flag);
-extern int Object3d_SetTextureFrameMode(Object3d *o, unsigned int mode, int val, int flag);
-extern int Object3d_SetVisibilityFrameMode(Object3d *o, unsigned int mode, int val, int flag);
 
 /* Skip uploads in progress. A matrix animation with no track list also skips texture
  * and visibility updates. Objects without matrix animation continue. */

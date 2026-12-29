@@ -1,7 +1,6 @@
 #include "game/ov002_ai.h"
-
-extern s32 Ov002_AiFindFallbackTribute(int player, s32 forSummon);
-extern s32 Ov002_GetSlotAttack(s32 player, s32 slot);
+#include "game/ov002_ai_targets.h"
+#include "game/ov002_slot_stats.h"
 
 s32 Ov002_AiUsesTributeDoll(Ov002Effect *effect) {
     s32 tribute = Ov002_AiFindFallbackTribute(effect->player, 0);

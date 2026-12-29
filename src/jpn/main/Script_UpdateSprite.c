@@ -1,14 +1,5 @@
+#include "../game/script_layers.h"
 #include "../game/script_objects.h"
-
-extern int Script_ResetSprite(ScriptSprite *sprite, ScriptSpriteData *data);
-extern int Script_QueueSpriteLoad(ScriptSprite *sprite);
-extern int Script_LoadAnimatedSprite(ScriptSprite *sprite, ScriptAnimationData *data, int source);
-extern int Script_TickCellAnimations(ScriptSprite *sprite);
-extern int Script_SetCellPlayback(ScriptSprite *sprite, int paused, int playbackFlags, int index,
-    int startFrame);
-extern int Script_SetAnimationMask(ScriptSprite *sprite, int index, int on);
-extern int Script_UploadSpritePalette(ScriptSprite *sprite, void *a, int b, int c);
-extern int Script_SetSpritePaletteTransition(ScriptSprite *sprite, int amount, int duration);
 
 int Script_UpdateSprite(ScriptSprite *sprite) {
     long long offset;

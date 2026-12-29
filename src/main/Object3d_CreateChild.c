@@ -3,8 +3,6 @@
 #include "game/object3d.h"
 #include <nitro/mi.h>
 
-extern void Memory_FreeBlock(void *block);
-
 Object3d *Object3d_CreateChild(Model *model, Object3d *parent) {
     Object3d *object = Object3d_FindFree();
 

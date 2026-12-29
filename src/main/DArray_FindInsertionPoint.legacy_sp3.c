@@ -1,3 +1,5 @@
+#include "game/buddy_profiles.h"
+
 void *DArray_FindInsertionPoint(void *key, char *base, int n, int size, int (*cmp)(void *, void *), int *found) {
     int lo = 0;
     int hi;

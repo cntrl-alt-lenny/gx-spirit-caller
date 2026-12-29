@@ -1,8 +1,6 @@
 #include "game/ov002_ai.h"
-
-extern int Ov002_AiCompareBoards(int player);
-extern int Ov002_AiShouldKeepCard(int player, int priority, int id);
-extern int Ov002_AiIsPriorityCard(int id, int excludeConditional);
+#include "game/ov002_ai_targets.h"
+#include "game/ov002_prediction.h"
 
 /* When the boards compare as AI_BEHIND or AI_FACING_2000_ATK, with at least four cards in hand and
  * none of them worth keeping. */

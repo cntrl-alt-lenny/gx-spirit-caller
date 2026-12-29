@@ -1,14 +1,10 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_AskYesNo(int text);
-extern int Ov002_CountFaceUpCards(int cardId);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern int Ov002_AddDeckCardToHand(int player, void *card);
-extern void Ov002_QueueFlipDeckTopDisplay(int player);
-extern void Ov002_QueueDeckShuffle(int player);
-extern void Ov002_QueueWait(int threshold);
-extern void Ov002_RequestShowOtherDeck(int player);
-extern void Ov002_RequestShowSelection(int player, int effectId, int selection);
+#include "../game/ov002_display_commands.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_piles.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_request.h"
 
 int Ov002_ResolveChooseDeckTopOrHand(Ov002Effect *effect) {
     switch (EFFECTS.resolveResult) {

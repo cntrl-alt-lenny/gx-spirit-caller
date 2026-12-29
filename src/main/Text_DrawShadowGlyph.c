@@ -1,12 +1,6 @@
 #include "game/glyph_tiles.h"
 #include "game/text.h"
 
-/* Fetch a full-width glyph from the sheet or the file cache. */
-extern u8 *Text_GetFullWidthGlyph(int code, int size);
-/* Copy the glyph into the destination tiles. */
-extern void Text_BlitShadowMask(u32 src, int x, int y, int size, int tilesPerRow,
-    GlyphTile4 *dst, int rowBytes);
-
 void Text_DrawShadowGlyph(TextState *text, int code, char *tiles, int x, int y, int size) {
     int glyphBytes;
     int rowBytes;

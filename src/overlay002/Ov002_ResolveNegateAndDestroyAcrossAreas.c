@@ -1,12 +1,10 @@
 #include "game/ov002_chain.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_piles.h"
+#include "game/ov002_queue_moves.h"
+#include "game/ov002_resolve_moves.h"
 
-extern unsigned int Ov002_FindCard(u32 copy);
-extern void Ov002_DisableSlotCopyAndShowNegation(int player, int area, int copy);
-extern int Ov002_DestroySlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_QueueDestroyCardInBattleBuffer(Ov002Effect *effect, int battleSide);
-extern void Ov002_DestroyHandCard(int player, int index, const Ov002CardWord *card, int opposing);
-extern void Ov002_DestroyDeckCard(int player, int index, int opposing);
-extern void Ov002_QueueDeckShuffle(int player);
 extern int gOv002_Battle[];
 
 /* Negates the previous link and requests the destruction of its card where that card is now: on

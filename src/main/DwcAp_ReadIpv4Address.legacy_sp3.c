@@ -1,3 +1,5 @@
+#include "game/dwc_ap.h"
+
 unsigned int DwcAp_ReadIpv4Address(const unsigned char *p) {
     unsigned int v = 0;
 

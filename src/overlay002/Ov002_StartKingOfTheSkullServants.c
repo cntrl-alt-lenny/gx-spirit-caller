@@ -1,8 +1,7 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_CanActivateSpecialSummonFromList(Ov002Effect *effect, Ov002Effect *unusedContext);
-extern int Ov002_CanRemoveFromGrave(int player, int gravePlayer);
-extern void Ov002_QueueRemoveFromPlayByGraveCopy(int player, void *card, int opposing);
+#include "game/ov002_activation_summon.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_queue_moves.h"
 
 /* The cost: removes a card in the player's own grave, chosen from a list, from play. The list gets
  * the copy of this card as its argument. */

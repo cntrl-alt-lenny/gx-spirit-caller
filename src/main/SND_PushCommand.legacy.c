@@ -1,9 +1,7 @@
 #include <nitro/os_irq.h>
 
-#include <nitro/snd.h>
+#include "game/sound_commands.h"
 
-extern SndCommand *gSndPendingCommandHead;  /* head */
-extern SndCommand *gSndCommandListTail;  /* tail */
 
 void SND_PushCommand(SndCommand *command) {
     int saved = OS_DisableIrq();

@@ -1,11 +1,9 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
-extern u32 Ov002_FindCard(u32 copy);
-extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
-extern int Ov002_CanRemoveFromGrave(int player, int gravePlayer);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
-extern void Ov002_QueueRemoveFromPlayByGraveCopy(int player, void *card, int opposing);
+#include "game/ov002_activation_summon.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_queue_moves.h"
+#include "game/ov002_summon.h"
+#include "game/ov002_summon_rules.h"
 
 /* Summons the first target, then removes the second from play. Each must still be in a graveyard,
  * but the second step does not depend on the first. */

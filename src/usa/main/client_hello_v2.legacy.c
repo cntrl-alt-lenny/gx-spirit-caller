@@ -1,10 +1,10 @@
 /* Server: reads a ClientHello in the SSL 2.0 format; it must still offer version 3. Its challenge
  * becomes the client random, right-aligned and zero-filled when shorter than 32 bytes. */
+#include "../game/secure_session.h"
 #include <nitro/mi.h>
 
 #include "../game/cps.h"
 
-extern int version_ok(int major, int minor);
 extern u16 select_method(void *list, int count, int stride);
 
 void client_hello_v2(CpsSsl *ssl, u8 *p) {

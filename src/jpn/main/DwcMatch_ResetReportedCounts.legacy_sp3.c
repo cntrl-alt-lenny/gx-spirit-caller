@@ -1,6 +1,5 @@
+#include "../game/dwc_search.h"
 #include "../game/dwc_match.h"
-
-extern void GsReport_ReportStateChange(struct GsReport *report);
 
 /* Zeroes the player counts of this console's server entry, unless it hosts for friends. */
 void DwcMatch_ResetReportedCounts(void) {

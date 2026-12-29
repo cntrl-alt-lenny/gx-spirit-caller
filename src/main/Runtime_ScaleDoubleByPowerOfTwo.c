@@ -11,8 +11,8 @@
  * Changed to match this game's copy of the function; from s_scalbn.c of fdlibm.
  */
 /* Runtime_ScaleDoubleByPowerOfTwo: ldexp from the C library: x times 2 to the power n. Its body is fdlibm's scalbn. */
-extern int __fpclassifyd(double value);
-extern double Runtime_CopyDoubleSign(double magnitude, double sign);
+#include "game/runtime_math.h"
+
 extern double _dmul(double a, double b);
 
 double Runtime_ScaleDoubleByPowerOfTwo(double x, int n)

@@ -1,4 +1,7 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/ov002_attack.h"
+#include "../game/ov002_summon_rules.h"
+#include "../game/ov002_target_slot.h"
 
 extern int Card_IsToken(int id);
 extern int Card_IsUnion(int id);
@@ -6,13 +9,6 @@ extern int Card_IsArchfiend(int id);
 extern int Card_IsNinja(int id);
 extern int Card_IsElementalHero(int id);
 extern int Card_IsAncientGear(int id);
-extern int Ov002_IsNormalMonsterInSlot(int player, int slot);
-extern int Ov002_SlotMatchesCardId(int a, int b, int c);
-extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
-extern int Ov002_PassesAttackRestrictions(int player, int slot, int declaring);
-extern int Ov002_PassesDirectAttackRestrictions(int player, int slot);
-extern int Ov002_GetSlotAttack(int player, int slot);
-extern int Ov002_GetSlotLevel(int player, int slot);
 
 int Ov002_FitsSlotOwnFaceUpTargetByCardRule(Ov002Effect *effect, int player, int slot) {
     int id = SLOT(player, slot).card.id;

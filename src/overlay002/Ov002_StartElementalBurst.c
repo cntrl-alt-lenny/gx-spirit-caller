@@ -1,14 +1,11 @@
 #include "game/ov002_choice_ids.h"
 #include "game/ov002_chain.h"
 #include "game/ov002_screen.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_prompt.h"
+#include "game/ov002_slot_stats.h"
+#include "game/ov002_summon_materials.h"
 
-extern void Ov002_ShowPrompt(int player, int text);
-extern void Ov002_StartSlotSelection(int player, int selectionCard, int filter);
-extern int Ov002_IsTargetPicked(void);
-extern unsigned int Ov002_GetSlotAttributeMask(int player, int slot);
-extern unsigned int Ov002_CountSetBits(unsigned int bits);
-extern int Ov002_TributeOwnSlots(int player, int mask);
-extern int Ov002_IsUnselectedStatTribute(Ov002Effect *effect, int player, int slot);
 #include "game/ov002_screen_command.h"
 
 /* The player picks Tributes until four attributes are covered. targets[0] has the attributes of

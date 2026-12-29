@@ -1,9 +1,9 @@
 #include "../game/ov002_chain.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_events.h"
 
-extern int Ov002_FindCopyByCardId(int player, u32 cardId);
 /* A u16 copy parameter adds a narrowing instruction here. */
 extern int Ov002_CheckPackedEffectActivation(u32 packed, int copy, int value);
-extern void Ov002_QueuePackedEffect(int mode, u32 packed, int copy, u32 value);
 
 /* An accepted trigger can still be discarded as a duplicate by the pending queue. */
 int Ov002_TryTriggerEffect(int trigger, int copy, int value) {

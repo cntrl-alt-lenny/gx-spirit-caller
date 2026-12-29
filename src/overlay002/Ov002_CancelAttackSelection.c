@@ -1,6 +1,6 @@
 #include "game/ov002_battle.h"
-
-extern void Ov002_QueueCommand(u16 command, u16 first, u16 second, u16 third);
+#include "game/ov002_field_selection.h"
+#include "game/ov002_queue.h"
 
 /* A cancelled replay still uses up the attack. */
 void Ov002_CancelAttackSelection(int player, int slot) {

@@ -1,23 +1,12 @@
-#include "game/ov002_effects.h"
 #include "game/ov002_decision_cards.h"
-
-/* ov002_effect_cards.h has these, but it cannot be included with ov002_decision_cards.h. */
-enum { DARK_SCORPION_COMBINATION = 0x16a3, HERO_FLASH = 0x1a13 };
+#include "game/ov002_effect_cards.h"
+#include "game/ov002_effects.h"
+#include "game/ov002_attack.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_slot_stats.h"
 
 extern char gOv002_Duel_SlotCounter[];
-extern int Ov002_CountEffectiveSlotLinksById(int player, int slot, int sourceId);
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_HasFaceUpToonWorld(int player);
-extern int Ov002_CountMonstersWithFilters(int side, int x, int y);
-extern int Ov002_CountSpellsAndTrapsWithFilters(int player, int countFaceUp, int countFaceDown,
-        int includeFieldZone);
-extern int Ov002_HasFaceUpToon(int player);
-extern int Ov002_HasNoLightDarkOrWindMonsterFaceUp(int player);
-extern int Ov002_IsFieldSpell(int cardId);
-extern int Ov002_PassesDirectAttackRestrictions(int player, int slot);
-extern int Ov002_GetTrapImmunityMask(int player, int slot);
-extern int Ov002_GetSlotAttack(int player, int slot);
 
 /* Returns 0 for no direct attack by an effect, 1 if the monster may attack directly and 2 if it
  * attacks directly without choosing. With includeOwn 0 most of the card's own rules are skipped. */
@@ -28,7 +17,7 @@ int Ov002_GetDirectAttackEffectMode(int player, int slot, int includeOwn) {
     if (Ov002_CountEffectiveSlotLinksById(player, slot, TOON_DEFENSE) != 0) return 2;
     if (Ov002_CountEffectiveSlotLinksById(player, slot, ASTRAL_BARRIER) != 0) return 2;
     if ((immunity & 2) <= 0) {
-        if (Ov002_SlotHasEffect(player, PLAYER_EFFECTS, 0x17fd) != 0) return 2;
+        if (Ov002_SlotHasEffect(player, PLAYER_EFFECTS, ABSOLUTE_END) != 0) return 2;
     }
     id = Ov002_GetSlotCardId(player, slot);
     if (id == 0x14fe && includeOwn != 0) {
@@ -39,8 +28,9 @@ int Ov002_GetDirectAttackEffectMode(int player, int slot, int includeOwn) {
     if (id == ULTIMATE_TYRANNO) {
         int row = PLAYER_OFFSET(player);
         int offset = SLOT_OFFSET(slot);
-        u32 flags = *(u32 *)(gOv002_Duel_SlotFlags + row + offset);
-        u32 faceUp = *(u16 *)(gOv002_Duel_SlotActive + row + offset);
+        /* Keep the byte offset for counter to match the indexed load. */
+        u32 flags = FLAGS(row, slot);
+        u32 faceUp = ACTIVE(row, slot);
         if (EFFECT_ACTIVE(faceUp, flags)) {
             if (*(int *)(gOv002_Duel_SlotCounter + row + offset) != 0) return 0;
         }
@@ -60,7 +50,7 @@ int Ov002_GetDirectAttackEffectMode(int player, int slot, int includeOwn) {
             case 0x118e:
             case 0x1221:
             case MUCUS_YOLK:
-            case 0x13b3:
+            case SERVANT_OF_CATABOLISM:
             case 0x1597:
             case 0x1598:
             case RAGING_FLAME_SPRITE:
@@ -69,7 +59,7 @@ int Ov002_GetDirectAttackEffectMode(int player, int slot, int includeOwn) {
                 return 1;
             case TOON_MASKED_SORCERER:
             case TOON_GEMINI_ELF:
-            case 0x1565:
+            case TOON_CANNON_SOLDIER:
             case TOON_GOBLIN_ATTACK_FORCE:
                 if (Ov002_HasFaceUpToonWorld(player) == 0) break;
                 /* fall through */
@@ -80,8 +70,9 @@ int Ov002_GetDirectAttackEffectMode(int player, int slot, int includeOwn) {
             case TOON_DARK_MAGICIAN_GIRL:
                 if (Ov002_HasFaceUpToon(1 - player) == 0) return 1;
                 break;
-            case 0x1295:
-                if (Ov002_SlotHasEffect(player, slot, 0x1295) != 0) return 1;
+            case GEAR_GOLEM_THE_MOVING_FORTRESS:
+                if (Ov002_SlotHasEffect(player, slot,
+                        GEAR_GOLEM_THE_MOVING_FORTRESS) != 0) return 1;
                 break;
             case ALLIGATORS_SWORD_DRAGON:
                 if (Ov002_HasNoLightDarkOrWindMonsterFaceUp(1 - player) != 0) return 1;
@@ -149,7 +140,7 @@ int Ov002_GetDirectAttackEffectMode(int player, int slot, int includeOwn) {
             case 0x1a01:
                 if (Ov002_CountSpellsAndTrapsWithFilters(player, 0, 1, 1) != 0) return 1;
                 break;
-            case 0x1a08: {
+            case CYBER_TUTU: {
                 /* Every opposing monster is face-up and has more ATK. */
                 int i;
                 Ov002CardWord *monster;
@@ -206,10 +197,10 @@ int Ov002_GetDirectAttackEffectMode(int player, int slot, int includeOwn) {
     if (Ov002_SlotHasEffect(player, slot, 0x15cf) != 0) return 1;
     if (Ov002_SlotHasEffect(player, slot, 0x169b) != 0) return 1;
     if (Ov002_SlotHasEffect(player, slot, DARK_SCORPION_COMBINATION) != 0) return 1;
-    if (Ov002_SlotHasEffect(player, slot, 0x17aa) != 0) return 1;
+    if (Ov002_SlotHasEffect(player, slot, DELTA_ATTACKER) != 0) return 1;
     if (Ov002_SlotHasEffect(player, slot, OVERPOWERING_EYE) != 0) return 1;
     if (Ov002_SlotHasEffect(player, slot, HERO_FLASH) != 0) return 1;
-    if (Ov002_CountEffectiveSlotLinksById(player, slot, 0x1759) != 0) return 1;
+    if (Ov002_CountEffectiveSlotLinksById(player, slot, OPTI_CAMOUFLAGE_ARMOR) != 0) return 1;
     if (Ov002_CountEffectiveSlotLinksById(player, slot, SHOOTING_STAR_BOW_CEAL) != 0) return 1;
     return 0;
 }

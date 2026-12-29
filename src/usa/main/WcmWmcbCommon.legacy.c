@@ -1,3 +1,5 @@
+#include "../game/wireless_scan.h"
+#include "../game/wm_operations.h"
 #include <nitro/wcm.h>
 #include <nitro/wm_state.h>
 #include "../game/library_objects.h"
@@ -15,12 +17,6 @@
     (*(short *)&gWcmWork->notifyId == WCM_NOTICE_CONNECT ? (int)gWcmWork->bssDesc : 0)
 
 extern WcmWork *gWcmWork;
-extern void WcmWmcbConnect(WmEvent *event);
-/* `line` grows with the place of the call: a line number of the original file (guess). */
-extern void WcmNotify(int result, int bssDesc, int detail, int line);
-extern int WM_PowerOn(int callback);
-extern int WM_Disable(int callback);
-extern int WM_SetWEPKeyEx(int callback, int mode, int keyId, int key);
 
 /* One step of a request has ended; starts the next. Startup: enable, power on. Cleanup and
  * termination: power off, disable. Connection: life time, beacon indication, WEP key, connect. */
@@ -31,7 +27,7 @@ void WcmWmcbCommon(WmEvent *event) {
     case WM_ERRCODE_SUCCESS:
         switch ((int)event->head.command) {
         case WM_COMMAND_ENABLE:
-            result = WM_PowerOn((int)WcmWmcbCommon);
+            result = WM_PowerOn(WcmWmcbCommon);
             break;
         case WM_COMMAND_DISABLE:
             switch (WM_Finish()) {
@@ -50,7 +46,7 @@ void WcmWmcbCommon(WmEvent *event) {
             WcmNotify(WCM_RESULT_OK, 0, 0, 1651);
             return;
         case WM_COMMAND_POWER_OFF:
-            result = WM_Disable((int)WcmWmcbCommon);
+            result = WM_Disable(WcmWmcbCommon);
             break;
         case WM_COMMAND_SET_LIFE_TIME:
             result = WM_SetBeaconIndication((int)WcmWmcbCommon, 0);

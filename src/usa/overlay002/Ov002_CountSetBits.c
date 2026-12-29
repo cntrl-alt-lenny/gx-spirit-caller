@@ -1,3 +1,5 @@
+#include "../game/ov002_duel.h"
+
 unsigned int Ov002_CountSetBits(unsigned int bits) {
     bits = ((bits & 0xaaaaaaaa) >> 1) + (bits & 0x55555555);
     bits = ((bits & 0xcccccccc) >> 2) + (bits & 0x33333333);

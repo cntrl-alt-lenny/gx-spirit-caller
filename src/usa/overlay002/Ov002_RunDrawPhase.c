@@ -1,26 +1,16 @@
 #include "../game/ov002_turn.h"
 #include "../game/ov002_effects.h"
 #include "../game/ov002_chain.h"
-
-extern void Ov002_ShowPrompt(int player, int text);
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_SlotHasCurrentTurnEffectValue(int player, int slot, int effectId, int value);
-extern int Ov002_GetCurrentTurnEffectValue(int player, int slot, int effectId);
-extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern void Ov002_QueueUpdateEffectNodeToClear(int player, int slot, int effectId, int value);
-extern void Ov002_DiscardHandCard(int player, int handIndex, int opposing);
-extern void Ov002_QueueShowCardEffect(int player, int cardId);
-extern int Ov002_QueueDrawCards(int player, int count, int reason);
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern void Ov002_QueueSetPlayerFlag(int player, int bit, int enabled);
-extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
-extern void Ov002_RecordEvent(int event, u32 details);
-extern void Ov002_StartLocalSelection(int kind);
-extern int Ov002_IsLockedByYataGarasu(int a);
+#include "../game/ov002_display_commands.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_field_selection.h"
+#include "../game/ov002_piles.h"
+#include "../game/ov002_prompt.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_slot_stats.h"
 
 /* Trigger words of cards that are not in a slot: category 2, with the area in place of the slot. */
 #define OFF_FIELD_TRIGGER_BITS(event, area) (((event) << 25) | (2 << 21) | ((area) << 16))

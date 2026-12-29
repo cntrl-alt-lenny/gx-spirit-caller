@@ -1,7 +1,6 @@
+#include "game/dwc_backup.h"
 #include "ov004_wifi.h"
 #include <nitro/math_crc.h>
-
-extern int DWCi_BACKUPlWritePage(char *dst, int *flags, void *arg);
 
 void Ov004_WriteSettingsPage(int index) {
     int flags[4];

@@ -1,7 +1,6 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
-
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
+#include "game/ov002_field_counts.h"
 
 int Ov002_AiRepliesWithMysticalSpaceTyphoon(Ov002Effect *effect) {
     if (Ov002_CountActiveCardsOf(effect->player, MIRAGE_OF_NIGHTMARE, -1) != 0) {

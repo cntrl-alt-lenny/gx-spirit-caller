@@ -1,3 +1,4 @@
+#include "../game/wireless_mutex.h"
 #include <nitro/os_sync.h>
 #include <nitro/os_thread.h>
 

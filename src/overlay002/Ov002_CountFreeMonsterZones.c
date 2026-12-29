@@ -1,11 +1,9 @@
 #include "game/ov002_ai_cards.h"
 #include "game/ov002_areas.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_slot_stats.h"
 
 #define SPATIAL_COLLAPSE_LIMIT 5
-
-extern int Ov002_IsZoneFreeIncludingBattle(int player, int slot);
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_CountFieldCardsIncludingBattle(int player);
 
 int Ov002_CountFreeMonsterZones(int player) {
     int slot;

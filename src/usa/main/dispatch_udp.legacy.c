@@ -1,14 +1,13 @@
 /* Gives a UDP datagram to the first socket that waits on its port. `header` is the IP header,
  * `packet` the UDP header and `size` the length of the two UDP parts. The datagram is dropped
  * while the socket still holds an earlier one. */
+#include "../game/network_packets.h"
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 
 #include "../game/cps.h"
 
 #define IP_BROADCAST_ADDRESS 0xffffffff
-
-extern int check_tcpudpsum(void *packet, unsigned int a1, unsigned char *header, unsigned int initial);
 
 void dispatch_udp(CpsIpHeader *header, CpsUdpHeader *packet, unsigned int size) {
     CpsSocket *socket;
@@ -46,8 +45,10 @@ void dispatch_udp(CpsIpHeader *header, CpsUdpHeader *packet, unsigned int size) 
                     socket->wait = CPS_WAIT_NONE;
                     OS_WakeupThreadDirect(socket->thread);
                 } else if (socket->udpCallback) {
-                    if (socket->udpCallback(socket->receiveBuffer, socket->receiveLength,
-                                            socket)) {
+                    /* SOCLi_UdpRecvCallback takes the socket as void * in sockets.h. */
+                    typedef int (*UdpReceiver)(void *, unsigned int, void *);
+                    UdpReceiver receive = (UdpReceiver)socket->udpCallback;
+                    if (receive(socket->receiveBuffer, socket->receiveLength, socket)) {
                         socket->receiveLength = 0;
                     }
                 }

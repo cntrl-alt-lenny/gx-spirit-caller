@@ -1,3 +1,4 @@
+#include "../game/sound_playback.h"
 #include "../game/sound.h"
 
 extern int Div(int num, int denom);

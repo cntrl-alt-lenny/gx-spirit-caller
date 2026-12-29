@@ -1,6 +1,5 @@
 #include "game/standard_file.h"
 extern void __convert_from_newlines(char *buffer, int *length);
-extern void __prep_buffer(volatile StandardFile *p);
 
 int __flush_buffer(StandardFile *stream, unsigned int *out) {
     int buffered = stream->position - stream->buffer;

@@ -7,7 +7,7 @@ typedef struct {
 } PlayerEntry;
 
 typedef struct {
-    int finishedTag;
+    unsigned int finishedTag;
     int playerStatus;
     unsigned short channelStatus;
     short unk0a;
@@ -15,6 +15,9 @@ typedef struct {
     PlayerEntry players[16];
     short tail[16];
 } SoundSharedWork;
+
+extern SoundSharedWork gSndSharedWorkBuffer;
+extern SoundSharedWork *gSndSharedWork;
 
 void SNDi_InitSharedWork(SoundSharedWork *work);
 

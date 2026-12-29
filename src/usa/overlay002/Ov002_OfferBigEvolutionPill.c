@@ -1,11 +1,10 @@
 #include "../game/ov002_summon.h"
+#include "../game/ov002_display_commands.h"
+#include "../game/ov002_prompt.h"
+#include "../game/ov002_summon_materials.h"
+#include "../game/ov002_summon_rules.h"
 
 enum { NORMAL_SUMMON_MASK = 0x10, SET_MONSTER_MASK = 0x40 };
-
-extern int Ov002_GetNormalSummonOrSetMaskByMode(int player, int copy, int mode, int option);
-extern int Ov002_AskYesNoAboutCard(int question, int copy);
-extern void Ov002_QueueShowActiveCardEffects(int player, int cardId);
-extern int Ov002_ChooseSummonTributes(void);
 
 int Ov002_OfferBigEvolutionPill(void) {
     int actionMask;

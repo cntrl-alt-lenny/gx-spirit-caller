@@ -1,8 +1,4 @@
-#include "../game/ov004_core.h"
-
-extern const u16 gOv004_ShiftJisLetters[];
-#define SHIFT_JIS_LETTERS 0x2c10
-#define SHIFT_JIS_ROW 188                       /* second bytes: 0x40 to 0xfc without 0x7f */
+#include "../game/ov004_shift_jis.h"
 
 /* Returns the number of letters with the zero at the end. A letter without a match becomes "?". */
 int Ov004_ShiftJisToUnicode(const char *src, u16 *dst) {

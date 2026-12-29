@@ -1,8 +1,8 @@
+#include "../game/save.h"
 #include "../game/ov002_oam.h"
 #include "../game/ov002_buttons.h"
 #include <nnsys/g2d.h>
 
-extern int gSave[];
 extern const int gOv002_PhaseBarHeights[];
 typedef struct { unsigned int attr; unsigned short tile; unsigned short pad; } Sprite;
 
@@ -16,7 +16,7 @@ void Ov002_DrawPhaseBar(Ov002PhaseBar *bar) {
 
     sprite.attr = 0x80002000;
     sprite.tile = 0x1400;
-    field = (unsigned)(gSave[1] << 27) >> 30;
+    field = gSave.duelLayout;
     x = field % 2 ? 0xe7 : 0;
     y = field / 2 ? 0 : 0x10;
     for (i = 0; i < 6; i++) {

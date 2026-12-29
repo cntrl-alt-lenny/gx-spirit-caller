@@ -1,17 +1,11 @@
+#include "../game/cell_animation.h"
+#include "../game/font_drawing.h"
 #include <nnsys/g2d_load.h>
 
 typedef unsigned short u16;
 typedef unsigned int u32;
 #include "game/text_canvas.h"
-struct G2dBinaryFile {
-    u32 tag;
-    u16 endian;
-    u16 version;
-    char pad[4];
-    u16 blockOff;
-    u16 blockCount;
-};
-extern void NNSi_G2dUnpackNFT(struct G2dBinaryFile *f);
+#include "game/g2d_binary_file.h"
 extern void OS_HaltForever(void);
 
 static inline int signature(struct G2dBinaryFile *f) {

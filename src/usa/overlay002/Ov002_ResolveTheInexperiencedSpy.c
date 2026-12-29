@@ -1,11 +1,7 @@
 #include "../game/ov002_effect_steps.h"
-
-extern void Ov002_QueueShowTargetCopy(int player, int area, int copy);
-extern void Ov002_QueueSendCardId(int player, int cardId);
-extern void Ov002_QueueShowHandCard(int player, int copy);
-extern int Ov002_GetOpponentHandAction(int player, int area, int unusedIndex);
-extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
-extern int Ov002_IsTargetPicked(void);
+#include "../game/ov002_display_commands.h"
+#include "../game/ov002_field_selection.h"
+#include "../game/ov002_selection.h"
 
 int Ov002_ResolveTheInexperiencedSpy(Ov002Effect *effect) {
     int side;

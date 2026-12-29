@@ -1,11 +1,10 @@
 #include "game/ov002_effect.h"
 #include "game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_slot_effects.h"
 
 extern unsigned int Card_GetType(int id);
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_IsCardEffectNegated(Ov002Effect *self);
 
 int Ov002_AiShouldSkipActivation(Ov002Effect *effect) {
     if (Card_GetType(effect->id) == CARD_TYPE_SPELL) {

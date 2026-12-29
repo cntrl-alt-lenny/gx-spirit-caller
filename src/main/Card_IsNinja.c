@@ -1,9 +1,11 @@
+#include "game/ov002_ai_cards.h"
+#include "game/card_tests.h"
 #include "game/card_ids.h"
 
 int Card_IsNinja(int id) {
     switch (id) {
-    case 4475:
-    case 5816:
+    case ARMED_NINJA:
+    case CRIMSON_NINJA:
     case STRIKE_NINJA:
     case 5972:
     case NINJA_GRANDMASTER_SASUKE:

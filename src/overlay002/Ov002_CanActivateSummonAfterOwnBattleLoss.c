@@ -1,7 +1,6 @@
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_battle.h"
-
-extern int Ov002_CanSpecialSummon(int player);
+#include "game/ov002_summon_rules.h"
 
 int Ov002_CanActivateSummonAfterOwnBattleLoss(Ov002Effect *effect) {
     SlotDepartureEvent *details = &effect->departure;

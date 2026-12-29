@@ -1,8 +1,6 @@
 #include "../game/ov002_view.h"
 #include "../game/script_player.h"
-
-extern int CardText_Update(void);
-extern int CardText_IsEnabled(void);
+#include "../game/card_text.h"
 
 void Ov002_UpdateCardText(Ov002CardText *view) {
     void *handle;

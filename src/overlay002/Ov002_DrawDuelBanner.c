@@ -1,3 +1,4 @@
+#include "game/save.h"
 #include "game/ov002_oam.h"
 #include "game/angle_tables.h"
 
@@ -7,9 +8,6 @@
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef struct { u32 attr; u16 tile; u16 pad; } Oam;
-extern struct { u32 unused; u32 low:3, next:2, rest:27; } gSave;
-extern void Ov002_AnimateRoundBanner(Ov002Banner *banner);
-extern void Ov002_AnimateOpeningBanner(Ov002Banner *banner);
 extern void MTX_SetScale22_(int *matrix, int a, int b);
 
 static inline void pos(Oam *o, int y, int x) {
@@ -46,7 +44,7 @@ void Ov002_DrawDuelBanner(Ov002Banner *banner) {
         sprite.tile = 0x7593;
         y = ((y << 7) >> 12) - 32;
         if (y - 40 > -64) {
-            int x = ((int)gSave.next % 2) ? -12 : 12;
+            int x = ((int)gSave.duelLayout % 2) ? -12 : 12;
             sprite.attr = (sprite.attr & 0xfe00ff00) | ((y - 40) & 255) | (((x + 96) & 511) << 16);
             NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, &sprite, 1);
         } else {
@@ -65,7 +63,7 @@ void Ov002_DrawDuelBanner(Ov002Banner *banner) {
         int frame = (banner->step / 4) % 4;
         int width = 32;
         int half;
-        switch (gSave.low) {
+        switch (gSave.language) {
         case 4:
         case 5:
             frame = (banner->step / 4) % 2;

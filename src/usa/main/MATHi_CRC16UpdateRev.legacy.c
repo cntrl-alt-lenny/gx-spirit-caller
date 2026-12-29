@@ -2,6 +2,8 @@
  * state = table[(state ^ *data++) & 0xff] ^ (state >> 8) for each of
  * `len` bytes, then stores the final state back through *state_ptr.
  */
+#include "../game/digest_tables.h"
+
 void MATHi_CRC16UpdateRev(unsigned short *table, unsigned short *state_ptr, unsigned char *data,
     unsigned int len) {
     unsigned int s = *state_ptr;

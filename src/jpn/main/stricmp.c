@@ -1,3 +1,4 @@
+#include "../game/runtime_string.h"
 #include "../game/character_tables.h"
 
 int stricmp(const unsigned char *s1, const unsigned char *s2) {

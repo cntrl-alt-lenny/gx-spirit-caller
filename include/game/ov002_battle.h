@@ -2,6 +2,7 @@
 #ifndef GAME_OV002_BATTLE_H_
 #define GAME_OV002_BATTLE_H_
 
+#include "game/ov002_slot_flags.h"
 #include "ov002_field.h"
 #include "ov002_effect.h"
 #include "ov002_ai_state.h"
@@ -64,8 +65,8 @@ typedef struct {
     int type;                       /* 0x24 */
     int level;                      /* 0x28: stats +0x10 from Ov002_GetSlotLevel */
     int destroy;                    /* 0x2c */
-    union { int unk30, destroyByEffect; };
-    union { int unk34, effectSuppression; };
+    int destroyByEffect;
+    int effectSuppression;
 } Ov002BattleCard;                  /* 0x38 bytes */
 
 typedef struct {
@@ -101,20 +102,6 @@ typedef struct {
     AttackSnapshot snapshot;        /* 0xec */
 } Ov002Battle;                      /* 0x130 bytes */
 
-/* The pre-damage event leaves the direct bit unwritten. */
-typedef union {
-    u32 packed;
-    struct {
-        u32 amount : 16;
-        u32 source : 1;
-        u32 slot : 4;
-        u32 target : 1;
-        u32 targetSlot : 4;
-        u32 direct : 1;
-        u32 pad27 : 5;
-    } bits;
-} DamageEvent;
-
 typedef union {
     struct {
         u32 copy : 9;
@@ -143,7 +130,6 @@ extern Ov002BattleCard gOv002_BattleSides[];
 extern AttackSnapshot gOv002_AttackSnapshot;
 extern char gOv002_Duel_SlotActive[]; /* First slot's active halfword. */
 extern char gOv002_SlotEffectChains[]; /* Chain head. */
-extern char gOv002_Duel_SlotFlags[]; /* Flags. */
 
 #define PLAYER_OFFSET(p) (((p) & 1) * (int)sizeof(Ov002Player))
 #define SLOT_OFFSET(s) ((s) * (int)sizeof(Ov002Slot))
@@ -154,5 +140,35 @@ extern char gOv002_Duel_SlotFlags[]; /* Flags. */
 extern int gOv002_PlayerTypes[];
 
 void Ov002_SaveAttackChoices(AttackSnapshot *snapshot);
+
+void Ov002_ApplyBattleDamage(Ov002BattleDamage *damage);
+int Ov002_BattleSlotHasEffect(int player, int slot, int effectId);
+void Ov002_CalculateLiveBattleDamage(int apply);
+int Ov002_CheckLastTurnLoneSide(int player);
+void Ov002_ClearBattleEffects(void);
+void Ov002_ComputeBattleDamage(int apply, int cached);
+void Ov002_ComputeBattleStats(int apply, int cached);
+int Ov002_DidOpponentTakeBattleDamage(Ov002Effect *effect, Ov002Effect *unusedContext);
+int Ov002_EndBattlePhase(int player);
+int Ov002_FindLastTurnAttacker(int player);
+int Ov002_FindLastTurnDefender(int player);
+int Ov002_GetBattleCardIdBeforeAliases(Ov002Slot *p);
+int Ov002_GetBattlePositionAt(int player, int area, int index);
+int Ov002_GetBattleStatModifier(int cardId, int attacking);
+u16 Ov002_GetLinkedBattleSlot(int sourcePlayer, int sourceSlot);
+int Ov002_HaveBattleParticipantsChanged(void);
+int Ov002_IsBattleCardEffectEnabled(Ov002BattleCard *card);
+int Ov002_IsLastTurnBattle(void);
+int Ov002_RecheckBattlePositions(void);
+void Ov002_RecordBattleDamage(Ov002BattleCard *source, Ov002BattleCard *recipient, int amount);
+void Ov002_RefreshBattleStats(int apply);
+int Ov002_ResolveBattleDamage(int player);
+int Ov002_ResolveBattleDestruction(int player);
+int Ov002_ResolveDamageCalculation(int player);
+int Ov002_RunBattleStep(int player);
+int Ov002_RunLastTurn(void);
+void Ov002_SendBattleDestroyedMonster(Ov002Slot *saved, u32 event);
+int Ov002_StartBattlePhase(int player);
+int Ov002_StartDamageStep(int player);
 
 #endif /* GAME_OV002_BATTLE_H_ */

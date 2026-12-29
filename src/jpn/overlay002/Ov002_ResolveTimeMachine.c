@@ -1,12 +1,8 @@
 #include "../game/ov002_chain.h"
-
-extern u32 Ov002_FindCard(u32 copy);
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_CanSpecialSummon(int player);
-extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
-extern void *Ov002_GetCardWord(int player, int area, int index);
-extern void Ov002_StartSpecialSummon(int player, Ov002CardWord *card, int faceUp,
-        int position, u32 sourceAndFlags);
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_summon.h"
+#include "../game/ov002_summon_rules.h"
 
 int Ov002_ResolveTimeMachine(Ov002Effect *self) {
     int packed;

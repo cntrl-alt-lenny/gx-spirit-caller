@@ -1,23 +1,11 @@
+#include "game/mail_tables.h"
+#include "game/system_calls.h"
 #include "game/save_io.h"
 
-extern void SysWork_Init(void);
-extern void Save_SetOwnerName(void);
-extern void Save_SetStarterDeck(void);
-extern void Mail_ResetOpen(void);
-extern void Mail_SendSpecial(int index);
-extern void Save_ResetFlags(void);
-
-/* These labels address parts of gSave from different bases. */
-extern struct {
-    char pad00[0x62];
-    short level;
-    char pad64[4];
-    short wifiLevel;
-} data_0210593c;
-extern struct {
-    char pad00[0x858];
-    int shopDay;
-} data_02105f3c;
+/* The label inside sceneStack is only an address base. Direct level stores shift it
+ * by 16 bytes, and computing it from gSave changes the store order. */
+extern u16 data_0210593c[0x35];
+#define PLAYER_LEVEL(member) data_0210593c[(SAVE_OFFSET(member) - 0x9f0) / sizeof(u16)]
 
 void Save_ResetData(void) {
     unsigned int language;
@@ -25,8 +13,8 @@ void Save_ResetData(void) {
     MI_CpuFill8(&gSave, 0, SAVE_BYTES);
     SysWork_Init();
 
-    data_0210593c.level = 1;
-    data_0210593c.wifiLevel = 1;
+    PLAYER_LEVEL(level) = 1;
+    PLAYER_LEVEL(wifiLevel) = 1;
     SAVE_STATE.data.points = 500;
 
     language = Save_GetConsoleLanguage();
@@ -34,7 +22,7 @@ void Save_ResetData(void) {
 
     Save_SetOwnerName();
 
-    data_02105f3c.shopDay = -1;
+    SAVE_SPLIT_INT(0xff0, shopDay) = -1;
 
     Save_SetStarterDeck();
     Mail_ResetOpen();

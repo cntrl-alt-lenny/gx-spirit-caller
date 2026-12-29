@@ -1,6 +1,6 @@
 #include "../game/ov002_effects.h"
-
-extern int Ov002_GetSlotCardId(int player, int slot);
+#include "../game/ov002_counters.h"
+#include "../game/ov002_slot_stats.h"
 
 /* Count the active copies of a card in the back row and Field Spell zone by their slot counter. */
 int Ov002_CountEnabledSpellTrapsCounterAtLeast(int player, int id, int minimum) {

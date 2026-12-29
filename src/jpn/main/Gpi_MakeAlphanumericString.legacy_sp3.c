@@ -1,4 +1,6 @@
-extern int rand(void);
+#include "../game/buddy_profiles.h"
+#include "../game/runtime_state.h"
+
 extern char gGpiAlphanumericChars[];
 
 void Gpi_MakeAlphanumericString(char *out, int n) {

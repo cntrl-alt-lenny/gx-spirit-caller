@@ -1,3 +1,4 @@
+#include "game/dwc_account.h"
 #include <nitro/math_crc.h>
 #include "game/dwc_session.h"
 

@@ -1,3 +1,4 @@
+#include "game/nat_session.h"
 #include "game/datagrams.h"
 
 /* The disposer of the list of negotiations: closes the socket of one and marks it finished. */

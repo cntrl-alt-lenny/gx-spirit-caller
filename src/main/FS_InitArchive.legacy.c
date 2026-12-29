@@ -1,4 +1,5 @@
 /* FS_InitArchive: clears the archive and empties its two thread queues. */
+#include "game/file_system.h"
 #include <nitro/mi.h>
 #include <nitro/fs_archive.h>
 

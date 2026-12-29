@@ -1,24 +1,12 @@
 #include "game/ov002_duel.h"
+#include "game/ov002_leave_field.h"
 
-typedef struct {
-    unsigned short f0;
-    struct {
-        unsigned short side : 1;
-        unsigned short idx : 5;
-        unsigned short rest : 10;
-    } f2;
-    struct {
-        unsigned short pad : 6;
-        unsigned short val : 9;
-        unsigned short rest : 1;
-    } f4;
-} Self;
+#include "game/ov002_effect.h"
 
-extern int Ov002_RemoveOwnSlotFromPlay(int a, int b, int c);
-int Ov002_ResolveRemoveActiveSelfFromPlay(Self *self) {
-    unsigned int side = self->f2.side;
-    unsigned int idx = self->f2.idx;
-    unsigned int val = self->f4.val;
+int Ov002_ResolveRemoveActiveSelfFromPlay(Ov002Effect *self) {
+    unsigned int side = self->player;
+    unsigned int idx = self->slot;
+    unsigned int val = self->copy;
     Ov002Slot *p = &gOv002_Duel.players[side & 1].slots[idx];
     if (val != p->card.index * 2 + p->card.player) return 0;
     if (gOv002_Duel.players[side & 1].slots[idx].active == 0) return 0;

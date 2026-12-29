@@ -1,6 +1,12 @@
 #include "game/ov002_battle.h"
 #include "game/ov002_ai.h"
 #include "game/ov002_ai_cards.h"
+#include "game/ov002_ai_targets.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_list_actions.h"
+#include "game/ov002_prediction.h"
+#include "game/ov002_slot_stats.h"
 
 struct Field { u16 value; char pad[18]; };
 struct Rows { struct Field cards[12]; char pad[1912]; };
@@ -13,32 +19,6 @@ extern int Card_IsFusion(int id);
 extern int Card_IsElementalHero(int id);
 extern int Card_GetFlipKind(int id);
 extern int Card_IsSpecialSummonOnly(int card);
-extern Ov002CardWord *Ov002_GetChosenListCard(void);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int Ov002_CountSlotMatches(int player, int cardId);
-extern int Ov002_CountMonsters(int player);
-extern int Ov002_CountFaceUpMonstersWhere(int player, int (*fn)(int));
-extern int Ov002_CountMonstersWithFilters(int side, int x, int y);
-extern int Ov002_CountSpellsAndTraps(int a);
-extern int Ov002_IsSlotUnaffectedByEffect(Ov002Effect *effect, int player, int slot);
-extern int Ov002_CountInHandAtOrAboveLevel(int player, int level);
-extern int Ov002_GetSlotAttack(int player, int slot), Ov002_GetSlotDefense(int player, int slot);
-extern int Ov002_GetSlotLevel(int player, int slot);
-extern int Ov002_FindExtremeMonsterStat(Ov002Effect *effect, unsigned short *out);
-/* This dispatcher forwards the integer player to its handler. */
-extern int Ov002_CountListableCards(int player, int card, int filter);
-extern int Ov002_EffectFitsSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_CountFittingSlotsOf(Ov002Effect *effect, int player);
-extern int Ov002_AiGetHighestEligibleAttack(int player, int skipSlot, int mode);
-extern int Ov002_AiRateLifeGain(int player);
-extern int Ov002_AiChooseOneListCard(int player, int effectId, int filter);
-extern int Ov002_AiCompareBoards(int player);
-extern int Ov002_AiGetHighestPositionStat(int player);
-extern int Ov002_AiGetBestMonsterStat(int viewer, int player, int skipSlot, int useAttack,
-        int useDefence);
-extern int Ov002_AiAtRiskOfLethalAttack(int player);
-extern int Ov002_AiHasListableCards(Ov002Effect *effect, Ov002Effect *previous);
 #define LIFE(p) DUEL.players[(p) & 1].lifePoints
 #define ID(p, i) SLOT(p, i).card.id
 #define POSITION_AT(p, i) gOv002_Duel_BattlePosition[(p)&1].cards[i].value

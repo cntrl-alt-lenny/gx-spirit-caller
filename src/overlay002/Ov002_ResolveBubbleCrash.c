@@ -1,15 +1,11 @@
 #include "game/ov002_chain.h"
-
-extern int Ov002_CountFieldCardsIncludingBattle(int player);
-extern int Ov002_CountSlotsWhere(Ov002Effect *effect, Ov002SlotTest test);
-extern void Ov002_RequestCardPrompt(int player, int effectId);
-extern void Ov002_RequestChooseEffectTarget(int player, int effectId, int value);
-extern int Ov002_FindInHand(int player, u32 copy);
-extern void Ov002_SendHandCardToGrave(int player, void *card, int flags);
-extern int Ov002_SendSlotToGrave(Ov002Effect *effect, int player, int slot);
-extern int Ov002_FitsSlotOtherOwnAffectedCard(Ov002Effect *effect, int player, int slot);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
+#include "game/ov002_card_search.h"
+#include "game/ov002_events.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_piles.h"
+#include "game/ov002_request.h"
+#include "game/ov002_target_slot.h"
 
 int Ov002_ResolveBubbleCrash(Ov002Effect *effect) {
     int state = EFFECTS.resolveResult;

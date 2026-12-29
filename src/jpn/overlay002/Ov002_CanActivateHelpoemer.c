@@ -1,7 +1,5 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_FindInGrave(int player, int copy);
-extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
+#include "../game/ov002_card_search.h"
 
 /* The copy must be in the Graveyard after destruction by battle, with no effect of this id
  * and copy on the player, and the other player must hold a card. */

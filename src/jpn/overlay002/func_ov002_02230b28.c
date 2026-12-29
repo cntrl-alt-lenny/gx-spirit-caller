@@ -1,11 +1,9 @@
 #include "../game/ov002_battle.h"
 #include "../game/ov002_chain.h"
+#include "../game/ov002_summon.h"
 
-extern int gOv002_BattleSides_Slot[];      /* gOv002_BattleSides[0].slot */
+extern int gOv002_BattleSides_Slot[];      /* BATTLE.sides[0].slot */
 extern int gOv002_BattleSides_CardCopy[];
-
-extern int Ov002_TryChangePosition(Ov002Effect *effect, int player, int slot,
-        int toggleFace, int minFlipKind);
 
 /* Turns the monster that this card battled to Defence Position. */
 int Ov002_ResolveTurnBattlePartnerToDefence(Ov002Effect *effect) {
@@ -15,10 +13,10 @@ int Ov002_ResolveTurnBattlePartnerToDefence(Ov002Effect *effect) {
     } else {
         which = 0;
     }
-    int player = *(int *)((char *)gOv002_BattleSides + which * sizeof(Ov002BattleCard));
-    int slot = *(int *)((char *)gOv002_BattleSides_Slot + which * sizeof(Ov002BattleCard));
+    int player = BATTLE.sides[which].player;
+    int slot = BATTLE.sides[which].slot;
     Ov002CardWord *card = &DUEL.players[player & 1].slots[slot].card;
-    if (*(int *)((char *)gOv002_BattleSides_CardCopy + which * sizeof(Ov002BattleCard)) ==
+    if (BATTLE.sides[which].packed ==
             card->index * 2 + card->player) {
         if (DUEL.players[player & 1].slots[slot].battlePosition == 0) {
             Ov002_TryChangePosition(effect, player, slot, 0, 1);

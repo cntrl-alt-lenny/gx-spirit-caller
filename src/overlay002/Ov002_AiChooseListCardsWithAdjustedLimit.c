@@ -1,11 +1,8 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_list.h"
-
-extern int Ov002_ListCards(int player, int card, int filter);
-extern int Ov002_CountSpellsAndTraps(int player);
-extern int Ov002_AiPickListIndex(int player, int effectId, int filter);
-extern void Ov002_SetChosenListIndex(int index);
-extern void Ov002_SetListSelectionOrder(int index, int order);
+#include "game/ov002_ai_targets.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_list_actions.h"
 
 int Ov002_AiChooseListCardsWithAdjustedLimit(int player, int effectId, int filter, int requested) {
     int limit = requested;

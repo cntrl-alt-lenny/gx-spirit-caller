@@ -1,8 +1,8 @@
+#include "../game/pxi_callbacks.h"
 #include <nitro/os_irq.h>
 #include <nitro/wm.h>
 
 extern void WmClearFifoRecvFlag(void);
-extern void PXI_SetFifoRecvCallback(int slot, void (*value)(int, unsigned int, int));
 extern int gWmSystemWork;
 extern unsigned short gWmInitialized;
 

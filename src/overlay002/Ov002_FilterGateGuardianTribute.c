@@ -1,10 +1,9 @@
 #include "game/ov002_battle.h"
 #include "game/ov002_summon.h"
-
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_IsZoneUsable(int player, int slot);
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
+#include "game/ov002_field_counts.h"
+#include "game/ov002_slot_stats.h"
+#include "game/ov002_summon_materials.h"
+#include "game/ov002_summon_rules.h"
 
 /* With a full row, check this tribute, earlier picks and the remaining required IDs for space. */
 int Ov002_FilterGateGuardianTribute(int player, int area, int index) {

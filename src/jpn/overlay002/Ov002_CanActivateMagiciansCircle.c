@@ -1,8 +1,7 @@
 #include "../game/ov002_battle.h"
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
-extern int Ov002_CountFreeMonsterZonesFor(const void *unusedEffect, int player);
+#include "../game/ov002_activation_summon.h"
+#include "../game/ov002_field_counts.h"
 
 /* On an attack by a monster of type 18. The player needs a Deck, and both sides a free zone. */
 int Ov002_CanActivateMagiciansCircle(Ov002Effect *effect, Ov002Effect *context) {

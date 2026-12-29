@@ -31,14 +31,14 @@ void Ov004_ChooseConsole(int index) {
             gSharedState.nameLanguages[0] = oldRow->language;
             gSharedState.nameLanguages[1] = gSave.nameLanguage;
             strcpy(gSharedState_PlayerNames[0], (char *)oldRow->name);
-            strcpy(gSharedState_Player1Name, gSave_Name);
+            strcpy(gSharedState_Player1Name, gSave.name);
             scene->isOldGame = 1;
             Wireless_JoinParent(index);
         } else {
             gSharedState.nameLanguages[0] = row.language;
             gSharedState.nameLanguages[1] = gSave.nameLanguage;
             strcpy(gSharedState_PlayerNames[0], (char *)row.name.text);
-            strcpy(gSharedState_Player1Name, gSave_Name);
+            strcpy(gSharedState_Player1Name, gSave.name);
             scene->isOldGame = 0;
             Wireless_JoinParent(index);
         }

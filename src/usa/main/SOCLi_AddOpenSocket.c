@@ -6,8 +6,9 @@
  *     bx ip
  */
 
+#include "../game/socket_service.h"
+
 struct Socket;
-extern void SOCLi_AddSocketToList(struct Socket **head, struct Socket *new_node);
 extern struct Socket *gSoclSocketList;
 
 void SOCLi_AddOpenSocket(struct Socket *socket) {

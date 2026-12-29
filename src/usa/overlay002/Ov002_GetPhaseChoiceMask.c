@@ -1,11 +1,8 @@
 #include "../game/ov002_turn.h"
+#include "../game/ov002_attack.h"
+#include "../game/ov002_field_selection.h"
 
 enum { SELECT_MAIN = 2, SELECT_ATTACKER };
-
-extern int Ov002_GetActiveSelectionKind(void);
-extern int Ov002_CanStillEnterBattlePhase(int player);
-extern int Ov002_CanFinishAttacking(int player);
-extern int Ov002_CanLeaveBattleForEndPhase(int player);
 
 int Ov002_GetPhaseChoiceMask(void) {
     int phases = 0;

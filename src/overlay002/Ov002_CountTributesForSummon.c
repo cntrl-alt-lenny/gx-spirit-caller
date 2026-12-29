@@ -1,14 +1,12 @@
 #include "game/ov002_field.h"
 #include "game/ov002_effect_cards.h"
+#include "game/card_data.h"
+#include "game/ov002_effects.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_slot_stats.h"
+#include "game/ov002_summon_rules.h"
 
-extern int Ov002_CountActiveCards(int id);
 extern int Card_GetCardNeededForSummon(int x);
-extern unsigned int Card_GetAttribute(int id);
-extern int Ov002_GetSlotLinkKind(int player, int slot, int sourcePlayer, int sourceSlot);
-extern int Ov002_CanTributeForSummon(int player, int slotPlayer, int slot);
-extern int Ov002_CountsAsTwoTributes(int summoner, int id, int player, int slot);
-extern int Ov002_GetSlotAttack(int player, int slot);
-extern int Ov002_SlotHasAttribute(int a, int b, int bit);
 
 /* How many tributes the monsters on the field offer player for summoning cardId. For 0x164a to
  * 0x164f, checkNeededCard counts only monsters that a face-up copy of the needed card, in a

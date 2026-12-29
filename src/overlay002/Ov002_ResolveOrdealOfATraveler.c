@@ -1,14 +1,14 @@
 #include "game/ov002_chain.h"
 #include "game/ov002_battle.h"
+#include "game/card_text.h"
+#include "game/ov002_dialog_text.h"
+#include "game/ov002_display_commands.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_prompt.h"
+#include "game/ov002_request.h"
+#include "game/ov002_resolve.h"
 
 extern unsigned int Card_GetType(int id);
-extern int Card_IsMonster(int id);
-extern void Ov002_ShowOpponentSelection(int player, int selection);
-extern int Ov002_ReturnSlotToHand(Ov002Effect *effect, int player, int slot);
-extern void Ov002_QueueShowHandCard(int player, int copy);
-extern int Ov002_GetEffectOptionMessage(int id, int index);
-extern void Ov002_RequestRandomHandChoice(int player, int removeCount);
-extern void Ov002_RequestCardPromptWithValue(int player, int effectId, int value);
 
 int Ov002_ResolveOrdealOfATraveler(Ov002Effect *effect) {
     switch (EFFECTS.resolveResult) {

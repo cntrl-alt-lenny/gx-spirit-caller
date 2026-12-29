@@ -1,12 +1,8 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_FindInGrave(int player, int copy);
-extern int Ov002_CanRemoveFromGrave(int player, int gravePlayer);
-extern void Ov002_QueueRemoveFromPlayByGraveCopy(int player, void *card, int opposing);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern void Ov002_RequestCardPrompt(int player, int effectId);
-extern void Ov002_RequestCardListChoice(int player, int effectId, int value);
+#include "game/ov002_card_search.h"
+#include "game/ov002_events.h"
+#include "game/ov002_queue_moves.h"
+#include "game/ov002_request.h"
 
 /* Each player in turn, the turn player first, may remove cards from the other's graveyard. The
  * reply holds how many, then their copies. targetIndex counts the players. */

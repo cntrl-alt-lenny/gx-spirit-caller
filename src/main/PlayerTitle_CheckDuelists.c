@@ -1,12 +1,10 @@
+#include "game/deck.h"
+#include "game/player_rewards.h"
+#include "game/system_calls.h"
+
 struct SavedSystem;
-extern struct SavedSystem *GetSystemWork(void);
 
 #include "game/spirit_tables.h"
-
-extern int PlayerTitle_IsUnlocked(int title);
-extern void PlayerTitle_Unlock(int title);
-extern int Duelist_GetForPerson(int person);
-extern int Duelist_GetRecord(int duelist, int result);
 
 void PlayerTitle_CheckDuelists(int id) {
     IdList people;

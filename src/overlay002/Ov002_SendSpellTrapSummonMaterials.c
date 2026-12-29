@@ -1,13 +1,11 @@
 #include "game/ov002_choice_ids.h"
 #include "game/ov002_summon.h"
 #include "game/ov002_chain.h"
-
-extern void Ov002_ShowPrompt(int player, int text);
-extern int Ov002_SendSlotsToGrave(Ov002Effect *effect, int mask);
-extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
-extern int Ov002_IsTargetPicked(void);
-extern int Ov002_FilterSpellTrapSummonMaterial(int player, int area, int index);
-extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
+#include "game/ov002_ai_targets.h"
+#include "game/ov002_field_selection.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_prompt.h"
+#include "game/ov002_summon_materials.h"
 
 int Ov002_SendSpellTrapSummonMaterials(void) {
     switch (SUMMON.phase) {

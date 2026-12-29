@@ -1,8 +1,5 @@
+#include "../game/gs_data.h"
 #include <runtime/string_compare.h>
-extern void GsData_HandleAuthReply(void *self, int offset);
-extern void GsData_HandleProfileIdReply(void *self, int offset);
-extern void GsData_HandleGetDataReply(char *s, int unused1);
-extern void GsData_HandleSetDataReply(char *s, int unused1);
 
 extern char gGsDataAuthReplyKey[];
 extern char gGsDataProfileIdReplyKey[];

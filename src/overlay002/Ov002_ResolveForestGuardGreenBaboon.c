@@ -1,10 +1,8 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
-extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
-extern int Ov002_FindInGrave(int player, int copy);
-extern int Ov002_FindInHand(int player, u32 copy);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+#include "game/ov002_activation_summon.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_summon.h"
+#include "game/ov002_summon_rules.h"
 
 /* Special Summons this card if it is found: in the grave if its slot is GRAVE, else the hand. */
 int Ov002_ResolveForestGuardGreenBaboon(Ov002Effect *effect, Ov002Effect *context) {

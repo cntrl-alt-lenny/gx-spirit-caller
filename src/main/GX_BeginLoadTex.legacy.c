@@ -1,11 +1,6 @@
+#include "game/vram_reset.h"
+#include "game/texture_load.h"
 #include "game/display_tables.h"
-
-/* The selected banks, both addresses and the first block size in bytes. */
-extern int gGxLoadTexBanks;
-extern int gGxLoadTexFirstAddr;
-extern int gGxLoadTexSecondAddress;
-extern int gGxTexFirstBlockSize;
-extern int Vram_ResetTextureBanks(void);
 
 /* Takes the texture banks to the processor, so that GX_LoadTex can write to them. */
 void GX_BeginLoadTex(void) {

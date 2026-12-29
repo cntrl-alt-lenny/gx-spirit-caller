@@ -1,13 +1,12 @@
+#include "game/matrix_ops.h"
+#include "game/model_commands.h"
+#include "game/runtime_math.h"
 #include <nitro/mi.h>
 #include <nitro/vec.h>
 
 #include "game/library_objects.h"
 
 typedef long long s64;
-
-extern void blendScaleVec_(int *a, int *b, int s, int flag);
-extern int Fx_Divide(int numerator, int denominator);
-extern void VEC_CrossProduct(Vec3 *left, Vec3 *right, Vec3 *result);
 
 /* A single object uses its mapping regardless of weight. Longer chains reject zero total weight
  * before using a sole match directly or blending several matches. */

@@ -1,6 +1,5 @@
+#include "game/object_model.h"
 #include "game/object3d.h"
-
-extern void Memory_FreeBlock(void *block);
 
 int Object3d_DiscardPaletteBackup(Object3d *object) {
     if (object->paletteBackup) {

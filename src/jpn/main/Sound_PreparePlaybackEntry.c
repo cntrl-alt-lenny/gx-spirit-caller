@@ -1,14 +1,15 @@
+#include "../game/sound_load.h"
+#include "../game/sound_playback.h"
 #include "../game/sound_state.h"
 
-extern int Sound_ApplyPlayLimit(SoundEntry *entry, int id);    /* nonzero: leave the entry as it is */
-extern void Sound_ReleaseEntryData(SoundEntry *entry);
-extern void Sound_InitEntry(SoundEntry *entry, int id, int index);    /* sets the entry up */
+/*
+ * Sound_ApplyPlayLimit  nonzero: leave the entry as it is
+ * Sound_InitEntry  sets the entry up
+ * Sound_GetRandomBelow  picks a variation
+ * Sound_LoadData  loads the data
+ */
+
 extern void Sound_DoNothing(void);
-extern int Sound_GetTableValueOrAccumulatedOffset(int id, int mode);
-extern void Sound_ResetTrackVolumes(unsigned int channel);
-extern unsigned int Sound_GetRandomBelow(int count);           /* picks a variation */
-extern SoundLoadRequest *Sound_LoadData(int soundNo, int flags);   /* loads the data */
-extern SoundLoadRequest *Sound_LoadSoundData(int soundNo, int flags, int player);
 struct SoundArcBlock;                       /* game/sound.h: a head of 0x20 bytes, then the data */
 extern struct SoundArcBlock *Sound_FindArchiveBlock(int id);
 struct SoundStreamPlayer;

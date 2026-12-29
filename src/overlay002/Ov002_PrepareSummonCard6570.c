@@ -1,6 +1,5 @@
 #include "game/ov002_summon.h"
-
-extern int Ov002_ChooseSummonTributes(void);
+#include "game/ov002_summon_materials.h"
 
 int Ov002_PrepareSummonCard6570(void) {
     if (SUMMON.specialSummon) {

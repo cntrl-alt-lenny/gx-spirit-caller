@@ -1,16 +1,13 @@
 #include "../game/ov002_ai.h"
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_turn.h"
-
-extern int Ov002_AskYesNoAboutCard(int question, int copy);
-extern int Ov002_CountFaceUpCardsOf(int player, int id);
-extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern int Ov002_FilterManticoreOfDarknessCost(int a, int b, int c);
-extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
-extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
-extern int Ov002_IsTargetPicked(void);
-extern void Ov002_SendHandCardToGrave(int player, void *card, int flags);
-extern int Ov002_SendSlotWithoutSourceId(Ov002Effect *effect, int player, int slot);
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_costs.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_field_selection.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_piles.h"
+#include "../game/ov002_queue.h"
 
 /* Offers the activation, then asks to send a chosen card from the hand or field to the grave.
  * Returns -1 if the player declines. The computer declines while one is already face up. */

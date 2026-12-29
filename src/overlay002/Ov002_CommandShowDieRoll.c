@@ -1,8 +1,8 @@
 #include "game/ov002_command.h"
+#include "game/ov002_display_commands.h"
+#include "game/ov002_screen.h"
 
-extern int Ov002_NextDuelRandom15(void);
 #include "game/ov002_screen_command.h"
-extern int Ov002_IsScreenCommandBusy(int screen);
 
 void Ov002_CommandShowDieRoll(void) {
     int player = COMMAND_PLAYER;

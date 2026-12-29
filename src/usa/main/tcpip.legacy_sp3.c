@@ -1,9 +1,8 @@
+#include "../game/network_packets.h"
 #include "../game/cps.h"
 
 extern void *receive_packet(int *out);
 extern void dispatch_ip(unsigned char *packet, unsigned int length);
-extern void dispatch_arp(CpsArpPacket *packet, unsigned int size);
-extern void throw_packet(void);
 
 void tcpip(void) {
     unsigned int length[1];

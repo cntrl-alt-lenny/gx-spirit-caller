@@ -1,10 +1,7 @@
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_core.h"
-
-extern void Ov002_AddTarget(Ov002Effect *effect, int player, int slot);
-extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats);
-extern void Ov002_RequestNumber(int player, int effectId, int amount);
-extern void Ov002_QueueLoseLifePointsAsCost(int player, int amount);
+#include "game/ov002_queue.h"
+#include "game/ov002_request.h"
 
 /* Targets the first fitting monster, then asks how many hundreds of life points to pay: at
  * most its higher stat, the player's life points less one, and 255 hundreds. targets[2] keeps the

@@ -1,6 +1,5 @@
 #include "../game/ov002_ai.h"
-
-extern int Ov002_CountSpellsAndTraps(int a);
+#include "../game/ov002_field_counts.h"
 
 int Ov002_AiRepliesWithOrderToSmash(Ov002Effect *effect) {
     return Ov002_CountSpellsAndTraps(1 - effect->player) >= 2;

@@ -1,6 +1,5 @@
+#include "../game/sound_playback.h"
 #include "../game/sound_state.h"
-
-extern int Sound_SetTempo(int id, int value);
 
 void Sound_SpeedUpAsValueFalls(SoundEntry *o) {
     int limit;

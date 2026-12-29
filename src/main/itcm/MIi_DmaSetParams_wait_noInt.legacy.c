@@ -1,5 +1,7 @@
 /* Program one DMA channel, wait two reads of the DMA registers, and leave channel 0 in its
  * reset state (MIi_DmaSetParams_wait without the interrupt lock). */
+#include "game/dma.h"
+
 typedef unsigned int u32;
 typedef volatile unsigned int vu32;
 

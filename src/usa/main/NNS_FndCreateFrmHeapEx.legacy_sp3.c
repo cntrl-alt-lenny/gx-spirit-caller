@@ -1,7 +1,8 @@
 /* NNS_FndCreateFrmHeapEx: round [start, start + len) inward to 4 bytes; when at least
  * 0x30 bytes remain, hand the range (and arg) to InitFrameHeap, else return 0. */
+#include "../game/heap_ops.h"
+
 struct FndHeapHead;
-extern void *InitFrameHeap(struct FndHeapHead *heap,void *end, unsigned short flags);
 
 void *NNS_FndCreateFrmHeapEx(void *memory, unsigned int len, unsigned short arg) {
     unsigned int start = (unsigned int)memory;

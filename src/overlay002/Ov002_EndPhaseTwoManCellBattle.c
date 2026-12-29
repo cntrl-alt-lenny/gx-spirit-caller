@@ -1,11 +1,9 @@
+#include "game/card_ids.h"
 #include "game/ov002_turn.h"
 #include "game/ov002_battle.h"
-
-enum { TWO_MAN_CELL_BATTLE = 0x17f8 };
-
-extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
+#include "game/ov002_end_phase.h"
+#include "game/ov002_events.h"
+#include "game/ov002_slot_stats.h"
 
 int Ov002_EndPhaseTwoManCellBattle(u32 turnPlayer) {
     u32 i = DUEL.scanIndex;

@@ -1,16 +1,18 @@
 #include "../game/ov002_command.h"
-#include "game/ov002_screen.h"
+#include "../game/ov002_screen.h"
 #include "../game/ov002_records.h"
+#include "../game/ov002_battle.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_slot_effects.h"
 
 /* Byte indexing keeps the original order of the slot address calculations. */
 #define SLOT_ADDRESS(player, slot)                                                                 \
     ((char *)&DUEL + ((player) & 1) * (int)sizeof(Ov002Player) + 0x30 +                            \
             (slot) * (int)sizeof(Ov002Slot))
 
-extern char gOv002_Duel_SlotFlags[], gOv002_Duel_BattlePosition[], gOv002_Duel_SlotActive[];
-extern void Ov002_AddToDuelRecord(int id, int amount);
-extern void Ov002_RetargetSlotLinks(int oldSource, u16 newSource);
+extern char gOv002_Duel_BattlePosition[];
 #include "../game/ov002_screen_command.h"
+
 extern void Ov002_CopyDuelBytes(void *destination, const void *source, int size);
 static inline void CopySlot(const Ov002Slot *source, Ov002Slot *destination) {
     Ov002_CopyDuelBytes(destination, source, sizeof(Ov002Slot));
@@ -39,10 +41,9 @@ void Ov002_CommandSwapSlots(void) {
         CopySlot((Ov002Slot *)SLOT_ADDRESS(firstPlayer, firstSlot),
                 (Ov002Slot *)SLOT_ADDRESS(secondPlayer, secondSlot));
         CopySlot(&secondCopy, (Ov002Slot *)SLOT_ADDRESS(firstPlayer, firstSlot));
-        *(u32 *)(gOv002_Duel_SlotFlags + (firstPlayer & 1) * (int)sizeof(Ov002Player) +
-                 firstSlot * (int)sizeof(Ov002Slot)) &= ~SLOT_POSITION_CHANGE_BLOCKED;
-        *(u32 *)(gOv002_Duel_SlotFlags + (secondPlayer & 1) * (int)sizeof(Ov002Player) +
-                 secondSlot * (int)sizeof(Ov002Slot)) &= ~SLOT_POSITION_CHANGE_BLOCKED;
+        /* Both cards lose the restriction on position changes when they swap slots. */
+        FLAGS(PLAYER_OFFSET(firstPlayer), firstSlot) &= ~SLOT_POSITION_CHANGE_BLOCKED;
+        FLAGS(PLAYER_OFFSET(secondPlayer), secondSlot) &= ~SLOT_POSITION_CHANGE_BLOCKED;
         /* Swap the links by way of the second slot with its player raised by 2. */
         Ov002_RetargetSlotLinks((u16)((u8)firstPlayer | ((u8)firstSlot << 8)),
                 (u16)((u8)(secondPlayer + 2) | ((u8)secondSlot << 8)));
@@ -64,19 +65,18 @@ void Ov002_CommandSwapSlots(void) {
         from.player = (u16)firstPlayer;
         from.area = (u16)firstSlot;
         from.index = 0;
+        /* Both cards lose the restriction on position changes when they swap slots. */
         from.battlePosition =
                 *(u16 *)(gOv002_Duel_BattlePosition + (firstPlayer & 1) * (int)sizeof(Ov002Player) +
                          firstSlot * (int)sizeof(Ov002Slot));
-        from.faceUp = *(u16 *)(gOv002_Duel_SlotActive + (firstPlayer & 1) * (int)sizeof(Ov002Player) +
-                               firstSlot * (int)sizeof(Ov002Slot));
+        from.faceUp = ACTIVE(PLAYER_OFFSET(firstPlayer), firstSlot);
         to.player = (u16)secondPlayer;
         to.area = (u16)secondSlot;
         to.index = 0;
         to.battlePosition =
                 *(u16 *)(gOv002_Duel_BattlePosition + (secondPlayer & 1) * (int)sizeof(Ov002Player) +
                          secondSlot * (int)sizeof(Ov002Slot));
-        to.faceUp = *(u16 *)(gOv002_Duel_SlotActive + (secondPlayer & 1) * (int)sizeof(Ov002Player) +
-                             secondSlot * (int)sizeof(Ov002Slot));
+        to.faceUp = ACTIVE(PLAYER_OFFSET(secondPlayer), secondSlot);
         Ov002_StartScreenCommand(SCREEN_SWAP_CARDS, 0, *(u16 *)&from, *(u16 *)&to);
         COMMAND_QUEUE.step++;
         return;

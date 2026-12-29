@@ -1,7 +1,10 @@
+#include "../game/scene.h"
 #include "../game/ov021_core.h"
 
-extern int Ov009_RunPasswordScene(void);  /* the password scene of overlay 9 */
-extern void Overlay_Request(int first, int second, SceneStep start);   /* the next scene */
+/*
+ * Ov009_RunPasswordScene  the password scene of overlay 9
+ * Overlay_Request  the next scene
+ */
 
 /* Runs the current step. Returns 1 when the credits are over and no other scene follows. */
 int Ov021_RunCreditsScene(void) {

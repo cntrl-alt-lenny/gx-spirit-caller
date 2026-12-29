@@ -1,11 +1,8 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_GetSpellCounterCost(Ov002Effect *effect);
-extern void Ov002_FormatDialogNumber(char *destination, const char *format, int value);
-extern void Ov002_StartKind10SlotSelection(int player, int selectionCard, Ov002SlotTest filter);
-extern int Ov002_IsOwnSpellCounterSource(Ov002Effect *effect, int side, int idx);
-extern int Ov002_IsTargetPicked(void);
-extern void Ov002_QueueChangeCappedCounters(int player, int slot, int change);
+#include "../game/ov002_costs.h"
+#include "../game/ov002_counters.h"
+#include "../game/ov002_dialog_text.h"
+#include "../game/ov002_queue.h"
 
 int Ov002_StartChooseSpellCountersToSpend(Ov002Effect *effect) {
     char buf[256];

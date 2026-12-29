@@ -1,7 +1,7 @@
 #include "../../game/script_commands.h"
 
 extern u32 gRecipeFrameBrightnessLoop[];
-extern unsigned char gRecipeFrameFadeOut[];
+#include "../../game/script_fragments.h"
 
 u32 gRecipeFrameBrightnessWait[15] = {
     SC_WAIT_UNTIL(OPERAND_NUMBER, SC_BITS_SET, 0, 0x21),

@@ -1,3 +1,4 @@
+#include "../game/object_model.h"
 #include "../game/object3d.h"
 
 int Object3d_SetMaterialLights(Object3d *object, int index, unsigned int flags) {

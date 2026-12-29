@@ -1,3 +1,5 @@
+#include "../game/file_system.h"
+
 int FSi_StrNICmp(const unsigned char *a, const unsigned char *b, unsigned int n) {
     unsigned int i;
 

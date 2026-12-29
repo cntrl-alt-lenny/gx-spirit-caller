@@ -3,11 +3,8 @@
  * Ov002_TryAddSlotEffect(effect,outer,inner,effect->id,2,0). Afterward, always
  * notify Ov002_AddPlayerEffect(effect->player, effect->id, 1, 0). Returns 0. */
 #include "../game/ov002_effect.h"
-
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource,
-        u16 kindAndParameter, u16 value);
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
+#include "../game/ov002_effects.h"
+#include "../game/ov002_slot_effects.h"
 
 int Ov002_ResolveTriangleEcstasySpark(Ov002Effect *effect) {
     int outer, inner;

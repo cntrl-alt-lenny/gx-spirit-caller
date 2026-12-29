@@ -1,7 +1,5 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Card_IsMonster(int id);
-extern int Ov002_CanEffectDestroyMonster(Ov002Effect *effect);
+#include "game/card_text.h"
 
 /* Answers the other player's effect if it could destroy a monster.
  * A card that is not a monster must be in handler category 0. */

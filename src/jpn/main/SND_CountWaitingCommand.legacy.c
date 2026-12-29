@@ -1,5 +1,4 @@
-extern int Snd_CountFreeCommands(void);
-extern int Snd_CountUnsentCommands(void);
+#include "../game/sound_commands.h"
 
 int SND_CountWaitingCommand(void) {
     int a = Snd_CountFreeCommands();

@@ -1,3 +1,4 @@
+#include "../game/object_model.h"
 #include "../game/angle_tables.h"
 
 #include <nitro/g3.h>
@@ -31,9 +32,6 @@ typedef struct {
     signed int more : 22;
 } FrameTime;
 
-extern void Object3d_SetTextureParameters(Object3d *object, ModelTexture *texture,
-    ModelMaterial *material, int texgen, unsigned int address);
-extern void Object3d_SetPaletteBase(unsigned int x, int mode);
 extern const int gFixedPointShift;
 #define REG_POLYGON_ATTR (*(volatile u32 *)0x040004a4)
 #define REG_DIF_AMB      (*(volatile u32 *)0x040004c0)

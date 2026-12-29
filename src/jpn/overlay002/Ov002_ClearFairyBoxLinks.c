@@ -1,7 +1,6 @@
 #include "../game/ov002_battle.h"
 #include "game/card_ids.h"
-
-extern void Ov002_ClearMonsterLinksToSlot(int sourcePlayer, int sourceSlot);
+#include "../game/ov002_slot_effects.h"
 
 /* Clear Fairy Box links from both monster rows, even when the phase was skipped. */
 int Ov002_ClearFairyBoxLinks(void) {

@@ -1,13 +1,12 @@
 #include "game/ov002_effect_choices.h"
 #include "game/ov002_field.h"
+#include "game/card_data.h"
+#include "game/card_text.h"
+#include "game/ov002_summon_rules.h"
 
 #define FRAME_NORMAL 0
 
-extern int Card_IsMonster(int id);
-extern int Card_GetFrame(int id);
 extern int Card_IsElementalHero(int id);
-/* Whether the player may Special Summon the card. */
-extern int Ov002_CanSpecialSummonCard(int player, int cardId);
 
 /* Lists the Normal Elemental HERO monsters in the deck that can be Special Summoned. */
 void Ov002_ListCardsForHEROFlash(int player, int unusedCard, int unusedArg) {

@@ -1,3 +1,5 @@
+#include "game/dwc_search.h"
+#include "game/nat_session.h"
 #include "game/network_text.h"
 
 #include <nitro/mi.h>
@@ -5,8 +7,6 @@
 
 #include "game/dwc_match.h"
 #include "game/datagrams.h"
-
-extern void GsNat_DispatchPacket(unsigned char *data, int length, int from);
 
 /* A datagram on the game's socket: server list queries (0xfe 0xfd or '\') go to this console's
  * entry, NAT negotiation packets to the negotiation. Returns 1 if it was one of these. */

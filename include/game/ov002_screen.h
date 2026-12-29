@@ -119,4 +119,12 @@ enum {
     DUEL_EFFECT_RESULT = 27
 };
 
+void Ov002_ApplyDuelTransformsOnVBlank(void);
+int Ov002_ChooseDuelMusic(void);
+int Ov002_FinishDuelScene(void);
+int Ov002_InitDuelGraphics(void);
+int Ov002_IsScreenCommandBusy(int screen);
+int Ov002_RunDuelFrame(void);
+int Ov002_StartDuelScene(void);
+
 #endif /* GAME_OV002_SCREEN_H_ */

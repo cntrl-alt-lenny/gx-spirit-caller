@@ -1,7 +1,5 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Card_IsMonster(int id);
-extern int Ov002_CardHasAttribute(int a, int b);
+#include "../game/card_text.h"
 
 void Ov002_ListCardsForLightOrDarkGraveCost(int player, int unusedEffectId, int filter) {
     int side = player & 1;

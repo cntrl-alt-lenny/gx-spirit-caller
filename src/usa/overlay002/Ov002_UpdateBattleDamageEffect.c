@@ -1,13 +1,16 @@
 #include "../game/ov002_turn.h"
 #include "../game/ov002_view.h"
 #include "../game/script_lists.h"
+#include "../game/ov002_card_info.h"
+#include "../game/scene2d.h"
+
 struct Ov002StatusPanel;
 struct Ov002BoardEntries;
 #include "../game/ov002_animation.h"
 #include "game/ov002_ai_cards.h"
 #include <runtime/stdio.h>
 #include "../game/ov002_battle.h"
-#include "game/ov002_core.h"
+#include "../game/ov002_core.h"
 #include "../game/script_player.h"
 
 #include "../game/card_monster.h"
@@ -22,16 +25,6 @@ extern char gOv002_CardPictureNameFormat[];
 extern Ov002BoardView gOv002_BoardView;
 
 struct SoundEntry;
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
-extern Ov002BoardCard *Ov002_FetchBoardCardEntry(Ov002BoardEntries *board, int player,
-        int area, int index);
-extern CardMonster *Ov002_GetCardViewInfo(void *unused, int id, int allowFallback, int player,
-        int slot);
-extern int Ov002_IsBattleSoundTick(Ov002Animation *effects, int side, int frame);
-extern void Ov002_StartLifePointChange(Ov002StatusPanel *self, signed long side,
-        int delta, int mode);
-extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats);
-extern int Ov002_GetSlotRelationKind(Ov002CardStats *ctx, int side, int slot, int other, int index);
 
 /* Both damage amounts arrive in one word, with player zero in the low half.
  * The original code needs long and _Bool for the player calculations to match. */

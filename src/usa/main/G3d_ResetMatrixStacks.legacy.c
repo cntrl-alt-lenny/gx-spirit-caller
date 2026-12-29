@@ -1,7 +1,7 @@
-typedef unsigned int u32;
+#include "../game/display_load.h"
+#include "../game/model_resources.h"
 
-extern int G3X_GetMtxStackLevelPJ(int *level);
-extern int G3X_GetMtxStackLevelPV(int *level);
+typedef unsigned int u32;
 
 void G3d_ResetMatrixStacks(void)
 {

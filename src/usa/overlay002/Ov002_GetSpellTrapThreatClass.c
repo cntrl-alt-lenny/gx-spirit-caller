@@ -1,10 +1,8 @@
+#include "game/ov002_decision_cards.h"
 #include "../game/ov002_effect_steps.h"
+#include "../game/ov002_field_counts.h"
 
-/* Named as in ov002_decision_cards.h, which clashes with ov002_effect_cards.h. */
-enum { DRAGON_PIPER = 0xfce, HEAVY_STORM = 0x131b };
-
-extern int Ov002_CountSpellsAndTraps(int player);
-extern int Ov002_CountFittingSpellTrapSlots(int effect);
+extern int Ov002_CountFittingSpellTrapSlots(Ov002Effect *effect);
 
 /* Sorts an effect by the threat to Spell and Trap Cards, 0 for none. 1 and 2 are the
  * targeted classes, 4 and 6 the broad ones; neither tells how many cards are hit. 2 and 6 are for
@@ -62,8 +60,8 @@ int Ov002_GetSpellTrapThreatClass(Ov002Effect *effect) {
     case XZ_TANK_CANNON:
     case BREAKER_THE_MAGICAL_WARRIOR:
     case CLIFF_THE_TRAP_REMOVER:
-    case 0x16b2:
-    case 0x16b8:
+    case CHIRON_THE_MAGE:
+    case CRIMSON_NINJA:
     case 0x1753:
     case MOBIUS_THE_FROST_MONARCH:
     case GRANMARG_THE_ROCK_MONARCH:
@@ -105,37 +103,37 @@ int Ov002_GetSpellTrapThreatClass(Ov002Effect *effect) {
     case 0x131c:
     case MOISTURE_CREATURE:
     case GEARFRIED_THE_IRON_KNIGHT:
-    case 0x1406:
+    case BURNING_LAND:
     case ENCHANTED_ARROW:
     case A_WINGBEAT_OF_GIANT_DRAGON:
     case CALAMITY_OF_THE_WICKED:
-    case 0x1633:
+    case DISARMAMENT:
     case GIGANTES:
     case GRYPHONS_FEATHER_DUSTER:
-    case 0x17a9:
+    case DARK_MAGIC_ATTACK:
     case ORDER_TO_SMASH:
-    case 0x1848:
-    case 0x1851:
+    case MALICE_DISPERSION:
+    case SPELL_PURIFICATION:
     case SACRED_PHOENIX_OF_NEPHTHYS:
     case 0x18e0:
     case 0x18f8:
     case CYCLONE_BOOMERANG:
     case 0x1a0a:
     case R_RIGHTEOUS_JUSTICE:
-    case 0x1aff:
+    case STRAIGHT_FLUSH:
         return 4;
-    case 0x1321:
+    case FINAL_DESTINY:
     case 0x15ef:
-    case 0x162d:
-    case 0x16cf:
+    case MEGA_TON_MAGICAL_CANNON:
+    case OJAMA_DELTA_HURRICANE:
     case 0x1707:
-    case 0x17a8:
+    case THE_LAW_OF_THE_NORMAL:
     case 0x17bc:
     case ELEMENTAL_BURST:
-    case 0x1923:
-    case 0x19d5:
+    case DES_CROAKING:
+    case DEMISE_KING_OF_ARMAGEDDON:
     case VOLCANIC_ERUPTION:
-        if (Ov002_CountFittingSpellTrapSlots((int)effect)) {
+        if (Ov002_CountFittingSpellTrapSlots(effect)) {
             return 6;
         }
         break;
@@ -153,7 +151,7 @@ int Ov002_GetSpellTrapThreatClass(Ov002Effect *effect) {
             return 1;
         }
         break;
-    case 0x12fd:
+    case SOLEMN_JUDGMENT:
     case ROYAL_OPPRESSION:
         event = effect->event;
         switch (event) {
@@ -166,7 +164,7 @@ int Ov002_GetSpellTrapThreatClass(Ov002Effect *effect) {
         }
     case THE_DRAGONS_BEAD:
         return effect->targets[0] == 1;
-    case 0x162b:
+    case MY_BODY_AS_A_SHIELD:
         /* The link before this one in the chain. */
         return effect[-1].slot >= FIRST_BACK_ROW && effect[-1].slot <= FIELD_SLOT;
     case 0x1a28:

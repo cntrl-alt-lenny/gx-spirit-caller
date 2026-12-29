@@ -1,4 +1,5 @@
 #include "../game/ov002_command.h"
+#include "../game/ov002_duel_link.h"
 
 typedef struct {
     u16 state : 8;
@@ -17,8 +18,6 @@ extern State gOv002_LinkHandlerStep;
 extern u32 gOv002_ReceivedCommand;
 extern Flags gOv002_LinkBuffer;
 extern void Ov002_CopyDuelBytes(void *destination, const void *source, int size);
-extern void Ov002_DispatchCommand(void);
-extern void Ov002_SendShortLinkMessage(int message, int first, int second, int third);
 
 /* Acknowledge message 7 only after its handler finishes. */
 int Ov002_RunReceivedCommand(void) {

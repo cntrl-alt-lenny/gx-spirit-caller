@@ -1,25 +1,14 @@
 #include "game/ov002_duel.h"
 #include "game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
-
-extern int Card_IsMonster(int id);
-extern Ov002CardWord *Ov002_GetListCard(int index);
-extern int Ov002_GetCardListCount(void);
-extern int Ov002_GetVisibleListCardId(int index);
-extern int Ov002_CountSlotMatches(int player, int cardId);
-extern int Ov002_CountMonsters(int player);
-extern int Ov002_CountMonstersByFace(int player, int faceUp);
-extern int Ov002_CountSpellsAndTrapsWithFilters(int player, int countFaceUp, int countFaceDown,
-        int includeFieldZone);
-extern int Ov002_CountMonstersInGrave(int player);
-extern int Ov002_CountInHand(int player, int cardId);
-extern int Ov002_ListCards(int player, int card, int filter);
-extern int Ov002_CountListableCards(int player, int card, int filter);
-extern void Ov002_RecordSelectedAction(int player, int area, int index, int action);
-extern void Ov002_RunAreaAction(int player, int area, int cardId, int copy);
-extern int Ov002_GetSpecialSummonMask(int player, int copy);
-extern int Ov002_AiCanPickTributes(int player, int copy, int mode);
-extern int Ov002_AiSumMonsterAttack(int viewer, int player);
+#include "game/card_text.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_field_selection.h"
+#include "game/ov002_list_actions.h"
+#include "game/ov002_prediction.h"
+#include "game/ov002_summon_rules.h"
+#include "game/ov002_turn.h"
 
 int Ov002_AiTrySpecialSummon(int player, int allowTributes) {
     unsigned int i;

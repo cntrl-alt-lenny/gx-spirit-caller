@@ -1,32 +1,26 @@
-/* Ov002_CountTributableMonstersExcept: if Ov002_CountActiveCards(0x13f2) is already active,
- * bail with 0. Otherwise walk both players' 5 Ov002Slot sub-rows
- * (0x868/player, 0x14/slot, base +0x30); for every occupied slot whose
- * packed (player | slot<<8) doesn't equal excludeKey, sum
- * Ov002_CanTribute(self, player, slot).
- */
+#include "game/ov002_effect_cards.h"
+#include "game/ov002_duel.h"
+#include "game/ov002_field_counts.h"
+
 #include "ov002_core.h"
 
-extern char gOv002_Duel[];
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
-
-int Ov002_CountTributableMonstersExcept(int self, int excludeKey) {
+int Ov002_CountTributableMonstersExcept(int tributingPlayer, int excludeKey) {
     int player;
     int slot;
     int sum;
     char *p;
 
     sum = 0;
-    if (Ov002_CountActiveCards(0x13f2) > 0) {
+    if (Ov002_CountActiveCards(MASK_OF_RESTRICT) > 0) {
         return sum;
     }
 
     for (player = 0; player < 2; player++) {
-        p = (char *)gOv002_Duel + (player & 1) * 0x868 + 0x30;
+        p = (char *)&gOv002_Duel + (player & 1) * 0x868 + 0x30;
         for (slot = 0; slot < 5; slot++, p += 20) {
             if (((Ov002CardWord *)p)->id == 0) continue;
             if (excludeKey == (u16)((u8)player | ((u8)slot << 8))) continue;
-            sum += Ov002_CanTribute(self, player, slot);
+            sum += Ov002_CanTribute(tributingPlayer, player, slot);
         }
     }
     return sum;

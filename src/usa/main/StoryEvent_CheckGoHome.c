@@ -1,6 +1,5 @@
+#include "../game/story_events.h"
 #include "../game/system_calls.h"
-
-extern u32 StoryEvent_GetTrigger(StoryRequest *event);
 
 #define DAY_OVER 0xff
 

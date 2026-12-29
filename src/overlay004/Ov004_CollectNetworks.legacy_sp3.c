@@ -1,8 +1,7 @@
+#include "game/wireless_scan.h"
 #include "ov004_wifi.h"
 #include <nitro/os_cache.h>
 
-
-extern ElementList WM_GetOtherElements(ScannedNetwork *input);
 
 /* Collect the access points one wireless scan reported. Each one that shows a name and is not
  * another console's network is stored in the list of up to 20, over its earlier entry when it was

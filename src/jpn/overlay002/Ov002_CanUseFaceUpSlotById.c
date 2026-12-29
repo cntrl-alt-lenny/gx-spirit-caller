@@ -1,7 +1,7 @@
 #include "../game/ov002_duel.h"
 #include "../game/ov002_effect.h"
+#include "../game/ov002_selection.h"
 
-extern int Ov002_CanUseFaceUpEffect(Ov002Effect *effect, Ov002Effect *previous);
 int Ov002_CanUseFaceUpSlotById(int side, int slot, u16 id) {
     Ov002Effect card = {0};
     Ov002CardWord *flags;

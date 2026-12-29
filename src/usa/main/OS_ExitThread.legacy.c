@@ -1,9 +1,9 @@
+#include "../game/cps.h"
+#include "../game/thread_ops.h"
+#include <nitro/os_sync.h>
 #include "nitro/os_thread.h"
 
 #include <nitro/os_irq.h>
-
-extern OSThreadInfo gOsThreadInfo;
-extern void OSi_ExitThread_ArgSpecified(OSThread *thread, int value);
 
 void OS_ExitThread(void) {
     OS_DisableIrq();

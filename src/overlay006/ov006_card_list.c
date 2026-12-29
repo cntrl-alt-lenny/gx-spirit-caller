@@ -1,4 +1,5 @@
 /* The card list: a page with the packs, and one with the cards of the chosen pack or all cards. */
+#include "game/card_data.h"
 #include "game/ov006_scene.h"
 
 enum {
@@ -15,7 +16,6 @@ extern struct PackFiles gOv006_CardListPackTexts;
 struct PackFiles;
 extern void PackText_SetWork(struct PackFiles *files);
 extern void PackText_Load(int language);
-extern void PackText_Free(void);
 
 int Ov006_RunCardListScene(void) {
     SceneStep step = gOv006_CardListSteps[gOv006_CardList.scene.step];
@@ -72,17 +72,17 @@ int Ov006_InitCardListScreens(int use3d) {
 }
 
 int Ov006_CloseCardListScreens(void) {
-    CloseScreens(&gOv006_CardList.scene);
+    CloseScreens(&gOv006_CardList.scene.uses3d);
     return 1;
 }
 
 int Ov006_UpdateCardListScripts(void) {
-    UpdateScripts(&gOv006_CardList.scene);
+    UpdateScripts(&gOv006_CardList.scene.uses3d);
     return 1;
 }
 
 int Ov006_DrawCardListScripts(void) {
-    DrawScripts(&gOv006_CardList.scene);
+    DrawScripts(&gOv006_CardList.scene.uses3d);
     return 1;
 }
 

@@ -1,11 +1,11 @@
 #include "../game/ov002_effect_choices.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_summon_rules.h"
 
 enum { MAX_LEVEL = 4 };
 
 extern int Card_IsDestinyHero(int id);
 extern u32 Card_GetLevel(int id);
-extern int Ov002_GetHandCardLevel(int side, int copy);
-extern int Ov002_CanSpecialSummonCard(int player, int cardId);
 
 /* List the Destiny Heroes up to Level 4 in the hand and deck that can be summoned. */
 void Ov002_ListCardsForDestinySignal(int player, int unusedCard, int unusedFilter) {

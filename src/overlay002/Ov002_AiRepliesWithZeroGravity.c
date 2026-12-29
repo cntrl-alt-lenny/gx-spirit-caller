@@ -1,7 +1,6 @@
 #include "game/ov002_ai.h"
-
-extern int Ov002_AiIsOpponentsEndPhase(Ov002Effect *effect);
-extern int Ov002_CountMonstersByFaceAndPosition(int player, u16 faceUp, u16 battlePosition);
+#include "game/ov002_ai_event.h"
+#include "game/ov002_field_counts.h"
 
 int Ov002_AiRepliesWithZeroGravity(Ov002Effect *effect) {
     if (Ov002_AiIsOpponentsEndPhase(effect) != 0) {

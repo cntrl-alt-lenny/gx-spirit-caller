@@ -2,24 +2,6 @@
 
 #pragma pool_strings on
 
-extern unsigned short gDuelEffectsMesh0Vertices[];
-extern unsigned short gDuelEffectsMesh1Vertices[];
-extern unsigned short gDuelEffectsMesh2Vertices[];
-extern unsigned short gDuelEffectsMesh3Vertices[];
-extern unsigned short gDuelEffectsMesh10Vertices[];
-extern unsigned short gDuelEffectsMesh14Vertices[];
-extern unsigned short gDuelEffectsMesh15Vertices[];
-extern unsigned short gDuelEffectsMesh16Vertices[];
-extern unsigned short gDuelEffectsMesh4Vertices[];
-extern unsigned short gDuelEffectsMesh6Vertices[];
-extern unsigned short gDuelEffectsMesh7Vertices[];
-extern short gDuelEffectsMesh0TexCoords[];
-extern short gDuelEffectsMesh1TexCoords[];
-extern short gDuelEffectsMesh2TexCoords[];
-extern short gDuelEffectsMesh3TexCoords[];
-extern short gDuelEffectsMesh8TexCoords[];
-extern short gDuelEffectsMesh14TexCoords[];
-
 /* The card path follows the field path without a separate mesh pointer. */
 static struct {
     char field[sizeof("/duel3d/field_3d.5tx")];

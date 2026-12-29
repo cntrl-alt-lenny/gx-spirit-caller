@@ -1,10 +1,10 @@
 #include "game/ov002_turn.h"
 #include "game/ov002_battle.h"
 #include "game/card_ids.h"
-
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern int Ov002_SendSlotToGraveByCardId(int p, int slot, int q, unsigned short v);
+#include "game/ov002_leave_field.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_slot_stats.h"
+#include "game/ov002_tables.h"
 
 int Ov002_EndPhaseGodCards(int turnPlayer) {
     int side;

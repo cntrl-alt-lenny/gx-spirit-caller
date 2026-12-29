@@ -1,6 +1,5 @@
+#include "game/peer_socket.h"
 #include "game/datagrams.h"
-
-extern void Gt2_WriteBigEndian16(char *p, int idx, int hw);
 
 /* Sends a message again, with the number that is expected next now. */
 int Gt2_ResendMessage(Gt2Connection *connection, Gt2SentMessage *message) {

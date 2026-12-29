@@ -1,6 +1,6 @@
+#include "game/cps.h"
+#include "game/thread_ops.h"
 #include <nitro/os_thread.h>
-
-extern OSThreadInfo gOsThreadInfo;
 
 /* Takes a thread out of the list of all threads. It must be in the list: that is not checked. */
 void OSi_RemoveThreadFromList(OSThread *thread) {

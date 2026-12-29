@@ -1,9 +1,7 @@
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_battle.h"
-
-extern int Card_IsMonster(int id);
-extern int Ov002_CardHasAttribute(int a, int b);
-extern int Ov002_GoesToGrave(int copy);
+#include "../game/card_text.h"
+#include "../game/ov002_leave_field.h"
 
 void Ov002_ListCardsForLightMonsterHandCost(int player, int unusedCard, int handIndex) {
     int offset = (player & 1) * (int)sizeof(Ov002Player);

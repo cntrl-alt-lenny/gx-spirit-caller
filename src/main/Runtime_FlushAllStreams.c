@@ -1,5 +1,4 @@
 #include "game/standard_file.h"
-extern int Runtime_FlushStream(StandardFile *p);
 static inline StandardFile *next_entry(int *i) {
     if (*i < 3) {
         return &gStandardInput + (*i)++;

@@ -4,9 +4,6 @@
 
 #include "game/cps.h"
 
-extern void tck_send_finack(struct CpsSocket *connection, int unused);
-extern void tck_send_ack(struct CpsSocket *connection, int unused);
-
 void CPSi_TcpShutdownRaw(CpsSocket *socket) {
     u8 state;
 

@@ -1,7 +1,5 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Card_IsMonster(int id);
-extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
+#include "game/card_text.h"
 
 /* The Deck monsters, without the copies recorded under Parasite Paracide's effect key. */
 void Ov002_ListCardsForFoolishBurial(int player, int unusedCard, int unusedFilter) {

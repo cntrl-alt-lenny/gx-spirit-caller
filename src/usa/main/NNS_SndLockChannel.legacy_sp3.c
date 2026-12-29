@@ -1,5 +1,6 @@
-extern int gSndLockedChannels;
-extern void SND_LockChannel(int channels, int b);
+#include "../game/sound_capture.h"
+#include "../game/sound_commands.h"
+#include "../game/sound_resources.h"
 
 int NNS_SndLockChannel(int mask) {
     if (mask == 0) {

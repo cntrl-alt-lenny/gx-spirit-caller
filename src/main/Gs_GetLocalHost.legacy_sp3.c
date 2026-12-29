@@ -1,32 +1,25 @@
-typedef struct {
-    char *h_name;
-    char **h_aliases;
-    unsigned short h_addrtype;
-    unsigned short h_length;
-    char **h_addr_list;
-} HostEnt;
+#include "game/gs_sockets.h"
+#include "game/sockets.h"
+#include "game/gs_local_host.h"
 
-extern HostEnt gGsLocalHost;
-extern char *gGsLocalHostAddressList[2];
-extern int gGsLocalHostAddress;
-extern char *gGsLocalHostAliases[];
+extern unsigned int *gGsLocalHostAddressList[2];
+extern unsigned int gGsLocalHostAddress;
+extern char *gGsLocalHostAliases[1];
 extern char gGsLocalHostName[];
-extern unsigned int SOCL_GetHostID(void);
-extern void SOC_U32to4U8(unsigned int v, unsigned char *dst);
 
-HostEnt *Gs_GetLocalHost(void) {
-    gGsLocalHost.h_name = gGsLocalHostName;
-    gGsLocalHost.h_aliases = gGsLocalHostAliases;
-    gGsLocalHost.h_addrtype = 2;
-    gGsLocalHost.h_length = 0;
-    gGsLocalHost.h_addr_list = gGsLocalHostAddressList;
+HostEntry *Gs_GetLocalHost(void) {
+    gGsLocalHost.name = gGsLocalHostName;
+    gGsLocalHost.aliases = gGsLocalHostAliases;
+    gGsLocalHost.addressType = 2;
+    gGsLocalHost.addressLength = 0;
+    gGsLocalHost.addresses = gGsLocalHostAddressList;
     gGsLocalHostAddress = 0;
     SOC_U32to4U8(SOCL_GetHostID(), (unsigned char *)&gGsLocalHostAddress);
     if (gGsLocalHostAddress == 0) {
         return 0;
     }
-    gGsLocalHostAddressList[0] = (char *)&gGsLocalHostAddress;
-    gGsLocalHost.h_length = 4;
+    gGsLocalHostAddressList[0] = &gGsLocalHostAddress;
+    gGsLocalHost.addressLength = 4;
     gGsLocalHostAddressList[1] = 0;
     return &gGsLocalHost;
 }

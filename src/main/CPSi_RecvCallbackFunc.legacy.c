@@ -1,6 +1,6 @@
+#include "game/cps_receive.h"
 #include <nitro/os_sync.h>
 
-extern void *volatile gCpsReceiveWaitThread;
 extern void put_in_buffer(void *source, void *destination, unsigned char *packet,
                           unsigned int size, void *data, unsigned int dataSize);
 

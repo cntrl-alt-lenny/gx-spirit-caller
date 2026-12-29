@@ -1,11 +1,10 @@
 #include "game/ov002_turn.h"
 #include "game/card_ids.h"
 #include "game/ov002_result.h"
-
-extern int Ov002_HasExodiaInHand(int player);
-extern int Ov002_HasCompleteDestinyBoard(int player);
-extern int Ov002_SlotHasEffectKind(int player, int slot, int effectId, int kind);
-extern int Ov002_CountMonsters(int player);
+#include "game/ov002_card_search.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_rewards.h"
+#include "game/ov002_slot_effects.h"
 
 int Ov002_EvaluatePlayerWinResult(int player) {
     int other = (1 - player) & 1;

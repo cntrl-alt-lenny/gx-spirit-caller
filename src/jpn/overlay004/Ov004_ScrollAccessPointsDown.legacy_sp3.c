@@ -1,7 +1,5 @@
 #include "ov004_wifi.h"
 
-extern u16 gOv004_AccessPointScroll;
-
 void Ov004_ScrollAccessPointsDown(void) {
     if (gOv004_AccessPointScroll == gOv004_AccessPoints->maxScroll ||
         gOv004_AccessPoints->visibleCount <= 4) {

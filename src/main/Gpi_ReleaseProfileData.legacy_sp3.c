@@ -1,3 +1,4 @@
+#include "game/buddy_profiles.h"
 #include "game/buddy_service.h"
 
 /* A GpProfileVisitor. Frees what a profile holds for this login; returns 0 if it removed the

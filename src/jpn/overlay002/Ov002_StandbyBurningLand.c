@@ -1,11 +1,9 @@
+#include "../game/ov002_tables.h"
+#include "game/card_ids.h"
 #include "../game/ov002_turn.h"
 #include "../game/ov002_battle.h"
-
-enum { BURNING_LAND = 0x1406 };
-
-extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
-extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern int Ov002_QueueLoseLifePointsByEffect(int side, int amount, int check, int card);
+#include "../game/ov002_queue.h"
+#include "../game/ov002_slot_stats.h"
 
 int Ov002_StandbyBurningLand(int player) {
     u32 i;

@@ -1,7 +1,7 @@
 #include "../game/ov002_ai.h"
 #include "../game/ov002_effects.h"
-
-extern int Ov002_GetSlotCardId(int player, int slot);
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_slot_stats.h"
 
 /* Count the player's face-up monsters with working effects whose card ID passes the test. */
 int Ov002_AiCountEnabledMonstersByTest(int player, int (*test)(int)) {

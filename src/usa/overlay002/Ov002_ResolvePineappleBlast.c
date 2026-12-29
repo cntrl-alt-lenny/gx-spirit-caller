@@ -1,10 +1,8 @@
 #include "../game/ov002_chain.h"
-
-extern int Ov002_CountMonsters(int player);
-extern int Ov002_DestroySlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_FitsSlotDestroyOpposingMonsters(Ov002Effect *effect, int player, int slot);
-extern int Ov002_CountSlotsWhere(Ov002Effect *effect, Ov002SlotTest test);
-extern void Ov002_RequestChooseEffectTarget(int player, int effectId, int value);
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_request.h"
+#include "../game/ov002_target_monster.h"
 
 int Ov002_ResolvePineappleBlast(Ov002Effect *effect) {
     int count = Ov002_CountMonsters(1 - effect->player);

@@ -1,7 +1,7 @@
 #include "game/ov002_areas.h"
 #include "../game/ov002_duel.h"
+#include "../game/ov002_fusion_rules.h"
 
-extern int Ov002_GetHandOrFieldFusionAction(int player, int area, int index);
 void *Ov002_FindHandOrFieldFusionMaterial(int a)
 {
     u32 i;

@@ -1,4 +1,4 @@
-/* Os_ReserveTimer: set bit `arg` in halfword at `gOsReservedTimers`. */
+#include "../game/system_start.h"
 
 extern unsigned short gOsReservedTimers;
 

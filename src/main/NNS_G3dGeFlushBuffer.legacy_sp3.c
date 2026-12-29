@@ -1,3 +1,5 @@
+#include "game/model_resources.h"
+#include <nnsys/g3d_ge.h>
 #include <nitro/mi.h>
 
 struct Buf {
@@ -6,7 +8,6 @@ struct Buf {
 };
 extern struct Buf *gG3dGeBuffer;
 extern int gNNS_G3dGeIsSendingDL;
-extern void NNS_G3dGeWaitSendDL(void);
 
 void NNS_G3dGeFlushBuffer(void) {
     struct Buf *b;

@@ -2,10 +2,8 @@
  * null, or field_0->field_0x108 is nonzero. Otherwise notifies
  * Gpi_Disconnect(obj, 1) then Gpi_ResetConnection(obj).
  */
+#include "../game/buddy_profiles.h"
 #include "../game/buddy_service.h"
-
-extern void Gpi_Disconnect(GpConnection **connection, int sendLogout);
-extern int Gpi_ResetConnection(GpConnection **connection);
 
 void Gp_Disconnect(GpConnection **obj) {
     GpConnection *inner;

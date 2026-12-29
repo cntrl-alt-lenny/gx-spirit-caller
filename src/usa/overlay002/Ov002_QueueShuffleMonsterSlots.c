@@ -1,7 +1,7 @@
 #include "../game/ov002_turn.h"
 #include "../game/ov002_effects.h"
-
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
+#include "../game/ov002_queue.h"
+#include "../game/ov002_queue_moves.h"
 
 /* Require two eligible face-down defenders across the field. The requested mask
  * can leave fewer than two in the command. */

@@ -1,14 +1,8 @@
+#include "game/dwc_ap.h"
+#include "game/dwc_ap_scan.h"
 #include <nitro/wcm.h>
 #include "game/dwc_session.h"
 
-extern unsigned int DwcAp_GetState(void);
-extern void *DwcAp_GetWorkBlock(int sel);
-extern int DwcAp_StartSockets(DwcApWork *work);
-extern int DwcAp_WaitForHostAddress(DwcApWork *work);
-extern int DwcAp_StartNetworkCheck(void);
-extern int DwcAp_PollNetworkCheck(DwcApWork *work);
-extern int DwcAp_RecordSelectedKind(DwcApWork *work);
-extern int DwcAp_StepSocketCleanup(void);
 extern void DwcNetCheck_StopWorker(void);
 extern void DwcNetCheck_FreeResources(void);
 

@@ -1,6 +1,7 @@
 /* Sends data in segments, within the peer's window and without waiting for its answers. With
  * `single` one byte at most. Returns the size of the last segment, 0 if it ended
  * without one, for example because the wait took too many steps. */
+#include "../game/network_packets.h"
 #include <nitro/os_sync.h>
 
 #include "../game/cps.h"

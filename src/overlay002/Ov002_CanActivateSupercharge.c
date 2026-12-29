@@ -1,11 +1,8 @@
 #include "game/ov002_effect.h"
 #include "game/ov002_duel.h"
-
+#include "game/ov002_field_counts.h"
 
 extern u32 gOv002_Battle;
-
-extern int Ov002_CountMonsters(int player);
-extern int Ov002_CountFittingSlots(Ov002Effect *effect);
 
 int Ov002_CanActivateSupercharge(Ov002Effect *p) {
     if (p->event != 0x12)

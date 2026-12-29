@@ -4,13 +4,11 @@
 SoundEntry *Sound_GetCurrentMusicEntry(void) {
     int channel = gSound.currentMusic;
     SoundEntry *entry;
-    if (channel < 0) {
-        goto none;
+    if (channel >= 0) {
+        entry = gSound_MusicEntries[channel];
+        if (entry != 0) {
+            return entry;
+        }
     }
-    entry = gSound_MusicEntries[channel];
-    if (entry != 0) {
-        return entry;
-    }
-none:
     return 0;
 }

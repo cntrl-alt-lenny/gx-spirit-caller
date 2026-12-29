@@ -1,3 +1,4 @@
+#include "game/scene.h"
 #include <nitro/os_irq.h>
 #include "game/scene2d.h"
 

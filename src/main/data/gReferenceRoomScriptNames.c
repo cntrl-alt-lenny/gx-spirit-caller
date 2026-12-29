@@ -1,3 +1,4 @@
+#include "game/scene_names.h"
 #include "game/script_names.h"
 
 extern char data_020c59e0[];
@@ -14,22 +15,15 @@ extern char data_020c5b10[];
 extern char data_020c5ad8[];
 extern char data_020c5ab8[];
 extern char data_020c5b84[];
-extern unsigned char gSpiritDuelistNameStarBoy[];
-extern unsigned char gSpiritDuelistNameSkelAngel[];
 extern char data_020c5b24[];
-extern unsigned char gSpiritDuelistNameAcrobatMonkey[];
 extern char data_020c5bc8[];
 extern char data_020c5ac8[];
-extern unsigned char gSpiritDuelistNameJellyBeansMan[];
 extern char data_020c5bfc[];
 extern char data_020c5bd8[];
 extern char data_020c5b90[];
 extern char data_020c5b9c[];
 extern char data_020c5c10[];
-extern unsigned char gSpiritDuelistNameBebiKerasaurusu[];
 extern char data_020c5b6c[];
-extern unsigned char gSpiritDuelistNameHaneKuribo[];
-extern unsigned char gSpiritDuelistNameOjamaYellow[];
 extern char data_020c5ae8[];
 extern char data_020c5ac0[];
 extern char data_020c5b18[];
@@ -50,10 +44,10 @@ const ReferenceRoomNames gReferenceRoomScriptNames = {
 
 const SpiritNames gSpiritDuelistNames = {
     {
-        data_020c5ab8, data_020c5b84, (char *)gSpiritDuelistNameStarBoy, (char *)gSpiritDuelistNameSkelAngel, data_020c5b24,
-        (char *)gSpiritDuelistNameAcrobatMonkey, data_020c5bc8, data_020c5ac8, (char *)gSpiritDuelistNameJellyBeansMan, data_020c5bfc,
-        data_020c5bd8, data_020c5b90, data_020c5b9c, data_020c5c10, (char *)gSpiritDuelistNameBebiKerasaurusu,
-        data_020c5b6c, (char *)gSpiritDuelistNameHaneKuribo, (char *)gSpiritDuelistNameOjamaYellow,
+        data_020c5ab8, data_020c5b84, gSpiritDuelistNameStarBoy, gSpiritDuelistNameSkelAngel, data_020c5b24,
+        gSpiritDuelistNameAcrobatMonkey, data_020c5bc8, data_020c5ac8, gSpiritDuelistNameJellyBeansMan, data_020c5bfc,
+        data_020c5bd8, data_020c5b90, data_020c5b9c, data_020c5c10, gSpiritDuelistNameBebiKerasaurusu,
+        data_020c5b6c, gSpiritDuelistNameHaneKuribo, gSpiritDuelistNameOjamaYellow,
     },
 };
 

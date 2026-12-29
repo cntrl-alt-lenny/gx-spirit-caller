@@ -1,9 +1,9 @@
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_battle.h"
+#include "../game/ov002_activation.h"
+#include "../game/ov002_field_counts.h"
 
 extern int Card_IsToon(int id);
-extern int Ov002_CountFaceUpMonstersLinkedToId(int player, int sourceId);
-extern int Ov002_GetSlotLevel(int player, int slot);
 
 /* 2 when an attack (with a value other than 0) on the player's face-up Toon of level 4 or lower can
  * be answered, unless a face-up monster of the player has an enabled link from Ring of Magnetism.

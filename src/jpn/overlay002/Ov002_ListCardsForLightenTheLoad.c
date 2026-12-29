@@ -1,10 +1,9 @@
 #include "game/ov002_areas.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_list_actions.h"
 
 /* Ov002_ListCardsForLightenTheLoad: adds this hand card to the card list if it has level 7 or higher. */
 #include "../game/ov002_duel.h"
-
-extern int Ov002_GetHandCardLevel(int side, int copy);
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 
 void Ov002_ListCardsForLightenTheLoad(int player, int unused, int index) {
     Ov002CardWord *card = &gOv002_Duel.players[player & 1].hand[index];

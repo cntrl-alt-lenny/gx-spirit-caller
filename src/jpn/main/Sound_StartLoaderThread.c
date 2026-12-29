@@ -1,9 +1,9 @@
+#include "../game/sound_load.h"
 #include <nitro/os_sync.h>
 #include <nitro/os_thread.h>
 #include "../game/sound.h"
 
 extern OSThread gSoundLoaderThread;
-extern void Sound_RunLoadThread(void);
 
 OSThread *Sound_StartLoaderThread(char *stack, int size, int priority) {
     gSound.flags |= 2;

@@ -5,13 +5,9 @@
 
 extern void RequestCommandProc(void);
 
-#include <nitro/snd.h>
+#include "game/sound_commands.h"
 
-extern SndCommand *SND_RecvCommandReply(int);
-extern SndCommand *gSndPendingCommandHead, *gSndCommandListTail;
-extern int gSndSentListWriteIndex, gSndWaitingCommandListCount, gSndCurrentCommandTag;
 extern SndCommand *gSndFlushedCommands[];
-extern char gSndCommandPool[];
 
 int SND_FlushCommand(int flags) {
     int saved = OS_DisableIrq();
@@ -29,7 +25,7 @@ int SND_FlushCommand(int flags) {
             SND_RecvCommandReply(1);
         } while (gSndWaitingCommandListCount >= 8);
     }
-    DC_FlushRange(gSndCommandPool, 0x1800);
+    DC_FlushRange(gSndCommandPool, sizeof(gSndCommandPool));
     if (PXI_SendWordByFifo(7, (int)gSndPendingCommandHead, 0) < 0) {
         if (!(flags & 1)) {
             OS_RestoreIrq(saved);

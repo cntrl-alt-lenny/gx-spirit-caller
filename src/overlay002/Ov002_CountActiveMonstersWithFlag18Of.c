@@ -1,7 +1,7 @@
 #include "game/ov002_effects.h"
 #include "game/ov002_turn.h"
-
-extern int Ov002_GetSlotCardId(int player, int slot);
+#include "game/ov002_field_counts.h"
+#include "game/ov002_slot_stats.h"
 
 /* Count the player's active monsters of this card that have slot flag 18 set and are not leaving. */
 int Ov002_CountActiveMonstersWithFlag18Of(int player, int cardId) {

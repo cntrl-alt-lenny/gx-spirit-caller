@@ -1,7 +1,7 @@
+#include "game/socket_service.h"
 #include <nitro/os_irq.h>
 
 struct Socket;
-extern void SOCLi_CleanupSocket(struct Socket *socket);
 extern struct Socket *gSoclTrashSockets;
 
 void SOCLi_TrashSocket(void) {

@@ -1,3 +1,4 @@
+#include "game/object_model.h"
 #include "game/object3d.h"
 #include <nitro/gx_load.h>
 #include <nitro/os_cache.h>

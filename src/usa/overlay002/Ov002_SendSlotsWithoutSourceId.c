@@ -1,6 +1,5 @@
 #include "../game/ov002_chain.h"
-
-extern u32 Ov002_MoveSlotsByEffect(Ov002Effect *arg, u32 mask, int kind, int flags);
+#include "../game/ov002_leave_field.h"
 
 /* Request a Graveyard move with source ID zero. The mask is filtered and departures may
  * be redirected to REMOVED. */

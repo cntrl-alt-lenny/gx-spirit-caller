@@ -1,9 +1,9 @@
 #include "game/ov002_animation.h"
+#include "game/scene2d.h"
 
 enum { DIE_SPRITE_EFFECT = 7 };
 
 struct SoundEntry;
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 
 static inline int isDieShown(Ov002SpriteEffect *p, int i) {
     for (; i < SPRITE_EFFECT_SLOTS; i++, p++) {

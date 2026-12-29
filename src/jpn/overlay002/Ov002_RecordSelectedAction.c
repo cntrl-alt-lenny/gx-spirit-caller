@@ -1,7 +1,6 @@
 #include "../game/ov002_turn.h"
-
-extern void *Ov002_GetCardWord(int player, int area, int index);
-extern int Ov002_GetSlotCardId(int player, int slot);
+#include "../game/ov002_field_selection.h"
+#include "../game/ov002_slot_stats.h"
 
 void Ov002_RecordSelectedAction(int player, int area, int index, int action) {
     Ov002CardWord *idEntry;

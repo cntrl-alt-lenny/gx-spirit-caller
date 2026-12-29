@@ -3,11 +3,6 @@
 /* Cells of pw_ue: each digit normal and dark, then these. */
 enum { CELL_WRONG = 20, CELL_NO_DIGIT = 22, CELL_L, CELL_R = 25 };
 
-typedef struct {
-    u8 tiles[16];                   /* in steps of 8 */
-} CursorTiles;
-extern CursorTiles gOv009_CursorTiles;    /* the cursor glows: one of three pictures */
-
 #define DRAW_CELL(n) SpriteList_AddCell(1, CELL(display, n), place, 0, 0, 0, 0, 3, 0xc00, 0, 0, 0)
 
 /* Draws the eight digits with the cursor, and L and R; or the card. */

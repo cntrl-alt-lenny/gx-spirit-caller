@@ -1,10 +1,11 @@
 #include "../game/ov002_battle.h"
 #include "../game/ov002_summon.h"
 #include "../game/ov002_chain.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_summon_materials.h"
 
 extern unsigned int Card_GetIcon(int id);
 extern unsigned int Card_GetType(int id);
-extern int Ov002_CanSlotGoToGrave(int player, int index);
 
 int Ov002_FilterHamonLordOfStrikingThunderSpell(int player, int area, int index) {
     int slot = area + index;

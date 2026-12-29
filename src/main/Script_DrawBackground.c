@@ -1,6 +1,5 @@
+#include "game/script_layers.h"
 #include "game/script_objects.h"
-
-extern int Script_StepBackgroundPalette(ScriptBackground *background);
 
 int Script_DrawBackground(ScriptBackground *background) {
     int x, y;

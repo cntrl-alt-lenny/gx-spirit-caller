@@ -1,5 +1,5 @@
-extern void SND_SetMasterPan(int pan);
-extern void SND_ResetMasterPan(void);
+#include "../game/sequence_player.h"
+#include "../game/sound_commands.h"
 
 void NNS_SndSetMonoFlag(int n) {
     if (n != 0) {

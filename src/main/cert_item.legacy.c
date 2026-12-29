@@ -1,14 +1,16 @@
 /* Walks one DER item of an X.509 certificate and everything inside it, filling in `ssl`.
  * `mode` 0 keeps the public key as the server's; 2 takes only the public key, into issuerKey; any
  * other value keeps no key. `index` is the item's place in its sequence. Returns 1 on an error. */
+#include "game/buddy_service.h"
+#include "game/network_packets.h"
+#include "game/secure_session.h"
 #include <runtime/string.h>
+
+/* Runtime_GetStringLength  the length of a string */
 
 #include "game/cps.h"
 
-extern int cert_item_len(u8 **pp);
-extern void make_dn(char *dst, char *src, int n);
 extern int parse_time(u8 *table, int kind);
-extern int Runtime_GetStringLength(const char *s); /* the length of a string */
 #include "game/cert_oids.h"
 
 int cert_item(CpsSsl *ssl, u8 **pp, int depth, int index, int mode) {

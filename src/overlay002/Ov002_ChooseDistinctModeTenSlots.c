@@ -1,9 +1,6 @@
 #include "game/ov002_effect_steps.h"
-
-extern void Ov002_FormatDialogNumber(char *destination, const char *format, int value);
-extern void Ov002_StartKind10SlotSelection(int player, int selectionCard, Ov002SlotTest filter);
-extern int Ov002_FitsUnchosenSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_IsTargetPicked(void);
+#include "game/ov002_choose_targets.h"
+#include "game/ov002_dialog_text.h"
 
 /* Choose two different slots. Even states start a selection, odd states wait for its answer. */
 int Ov002_ChooseDistinctModeTenSlots(Ov002Effect *effect) {

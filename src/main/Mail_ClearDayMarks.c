@@ -1,9 +1,8 @@
+#include "game/mail_tables.h"
 #include "game/scene2d.h"
 
-extern SavedMail gSave_Mail[];      /* gSave.mail */
-
 void Mail_ClearDayMarks(void) {
-    SavedMail *message = gSave_Mail;
+    SavedMail *message = gSave.mail;
     int i = 0;
 
     do {

@@ -1,5 +1,16 @@
 #include "game/sprite_sizes.h"
 
-/* 4-byte scalar in .data. */
-
-int gScriptSpriteSizes = 0x8;
+ScriptSpriteSize gScriptSpriteSizes[12] = {
+    { 8, 8 },
+    { 16, 16 },
+    { 32, 32 },
+    { 64, 64 },
+    { 16, 8 },
+    { 32, 8 },
+    { 32, 16 },
+    { 64, 32 },
+    { 8, 16 },
+    { 8, 32 },
+    { 16, 32 },
+    { 32, 64 },
+};

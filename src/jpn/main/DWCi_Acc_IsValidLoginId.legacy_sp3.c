@@ -1,3 +1,4 @@
+#include "../game/dwc_account.h"
 #include "../game/dwc_session.h"
 
 #include <nitro/dwc_friend.h>

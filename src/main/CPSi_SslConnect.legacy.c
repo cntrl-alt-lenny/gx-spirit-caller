@@ -1,9 +1,8 @@
 /* Connects TCP if needed and runs the client's handshake. Returns 0 on success, 1 on failure. */
+#include "game/secure_session.h"
 #include <nitro/cps_hash.h>
 
 #include "game/cps.h"
-
-extern int ssl_connect_try(CpsSocket *socket);
 
 int CPSi_SslConnect(CpsSocket *socket) {
     CpsSsl *ssl = socket->ssl;

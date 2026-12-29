@@ -1,19 +1,16 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_ai_cards.h"
+#include "game/ov002_ai_event.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_field_selection.h"
+#include "game/ov002_selection.h"
+#include "game/ov002_slot_stats.h"
 
 enum { ICON_CONTINUOUS = 4 };
 
 extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetIcon(int id);
 extern int Card_IsUsableByEitherPlayer(int id);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_CountInHand(int player, int cardId);
-extern int Ov002_FindInHandById(int player, int cardId);
-extern int Ov002_CanUseFaceUpEffect(Ov002Effect *effect, Ov002Effect *previous);
-extern int Ov002_CanPlayHandOrSetCard(Ov002Effect *self, Ov002Effect *other);
-extern void Ov002_RecordSelectedAction(int player, int area, int index, int action);
-extern int Ov002_AiShouldUseHandCard(int player);
-extern int Ov002_AiShouldSkipActivation(Ov002Effect *effect);
 
 /* Look for the card of one rule on the field, then in the hand, and select it as the reply to the
  * previous effect. With Uria in hand the computer turns up its set Continuous Traps without asking

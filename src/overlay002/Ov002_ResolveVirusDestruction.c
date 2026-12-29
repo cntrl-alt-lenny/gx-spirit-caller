@@ -1,22 +1,15 @@
 #include "game/ov002_effect_steps.h"
+#include "game/card_text.h"
+#include "game/ov002_display_commands.h"
+#include "game/ov002_events.h"
+#include "game/ov002_field_selection.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_target_monster.h"
+#include "game/ov002_target_slot.h"
 
 extern int Card_GetAttack(int id);
 extern int Card_GetAttackOrUnknown(int id);
-extern int Card_IsMonster(int id);
-extern void Ov002_QueueFlipCardDisplay(int player, int slot, int faceUp);
-extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
-extern void Ov002_DestroyHandCard(int player, int index, const Ov002CardWord *card, int opposing);
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
-extern void Ov002_QueueSetHandOpen(int player, int open);
-extern void Ov002_QueueWait(int threshold);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern int Ov002_FitsSlotRevealOpposingMonster(Ov002Effect *effect, int player, int slot);
-extern int Ov002_IsVirusDestructionCandidate(Ov002Effect *effect, int player, int slot);
-extern int Ov002_RejectRevealSelection(int player, int area, int index);
-extern u32 Ov002_GetSlotMaskWhere(void *effect, Ov002SlotTest test);
-extern int Ov002_CountSlotsWhere(Ov002Effect *effect, Ov002SlotTest test);
-extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
 
 int Ov002_ResolveVirusDestruction(Ov002Effect *effect) {
     int other = 1 - effect->player;

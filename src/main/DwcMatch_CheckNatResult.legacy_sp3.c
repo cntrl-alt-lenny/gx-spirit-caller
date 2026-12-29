@@ -1,4 +1,6 @@
-extern void DwcMatch_Fail(int kind, int detail);
+#include "game/dwc_status.h"
+#include "game/dwc_search.h"
+#include "game/dwc_session.h"
 
 int DwcMatch_CheckNatResult(int code) {
     int kind;
@@ -12,11 +14,11 @@ int DwcMatch_CheckNatResult(int code) {
         sub = -1;
         break;
     case 2:
-        kind = 6;
+        kind = DWC_ERROR_NETWORK;
         sub = -50;
         break;
     case 3:
-        kind = 6;
+        kind = DWC_ERROR_NETWORK;
         sub = -30;
         break;
     }

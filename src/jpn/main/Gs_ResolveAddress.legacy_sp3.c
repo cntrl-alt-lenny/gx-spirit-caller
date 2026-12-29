@@ -1,7 +1,5 @@
+#include "../game/gs_sockets.h"
 #include "../game/datagrams.h"
-
-extern int Gs_ParseIpv4Address(char *text);
-extern HostEntry *SOC_GetHostByName(char *name);
 
 /* Fills `address` from a dotted address or a host name; a text that parses to -1 is looked up as a
  * host name. Returns 0 when the name is not found. */

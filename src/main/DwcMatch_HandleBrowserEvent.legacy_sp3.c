@@ -1,3 +1,4 @@
+#include "game/dwc_search.h"
 #include "game/network_text.h"
 #include "game/dwc_session.h"
 #include <nitro/os_time.h>
@@ -12,19 +13,14 @@ extern void DwcMatch_IgnoreBrowserEvent0(void *unused0);
 extern int GsBrowser_GetServerCount(struct GsBrowser *browser);
 extern struct GsServer *GsBrowser_GetServer(struct GsBrowser *browser, int index);
 extern void GsBrowser_RemoveServer(struct GsBrowser *browser, struct GsServer *server);
-extern int DwcMatch_CheckServerFields(void *self);
 extern int GsServer_GetAddress(void *p);
 extern unsigned short GsServer_GetPort(struct GsServer *server);
-extern int DwcMatch_FilterServers(int sortServers);
-extern void DwcMatch_PromoteWeightedServer(void);
 extern int DwcMatch_RequestMatch(int profileId, int sendLater);
 extern int DwcMatch_CheckCommandResult(int a0);
 extern int DwcMatch_SendHostChangeAndDisconnect(void);
 extern int DwcMatch_CancelPeerRequest(int profileId);
 extern int DwcMatch_RequestNextFriendMatch(int sendLater, int stayOnCurrent, int lastProfileId);
 extern int DwcMatch_StartPeerConnection(int clientIndex, unsigned int cookie, void *server);
-extern int DwcMatch_CheckNatResult(int code);
-extern int DwcMatch_CheckBrowserResult(int code);
 extern int DwcMatch_QueryServers(int profileId);
 extern int GsServer_GetIntField(struct GsServer *server, const unsigned char *name, int fallback);
 

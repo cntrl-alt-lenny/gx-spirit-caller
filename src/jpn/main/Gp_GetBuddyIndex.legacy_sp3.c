@@ -1,3 +1,4 @@
+#include "../game/buddy_profiles.h"
 #include "../game/buddy_service.h"
 
 /* Writes the index for Gp_GetBuddyStatus, or -1 if the profile is not a buddy. An idle connection

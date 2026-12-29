@@ -1,7 +1,6 @@
 #include "game/ov002_chain.h"
-
-extern int Ov002_GetSlotCounterBelowLimit(int player, int slot);
-extern int Ov002_SendSlotWithoutSourceId(Ov002Effect *effect, int player, int slot);
+#include "game/ov002_counters.h"
+#include "game/ov002_leave_field.h"
 
 /* targets[1] keeps the counter of the slot, read before the card leaves. */
 int Ov002_StartWaveMotionCannon(Ov002Effect *effect) {

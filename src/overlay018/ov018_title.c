@@ -3,9 +3,22 @@
  * Ov018_RunTitle does most of the work. It goes through the phases below, and in each it moves
  * layers and sprites by phaseTimer, which counts down in frames with 12 fraction bits. The main
  * engine has the upper screen. */
+#include "game/save_io.h"
+#include "game/sound_playback.h"
+#include "game/sound_state.h"
+#include "game/touch.h"
 #include "game/card_files.h"
 #include "game/ov018_core.h"
 #include "game/sprite_paths.h"
+
+/*
+ * Touch_GetStartPoint  where the touch began
+ * Save_Exists  is there a saved game?
+ * Save_DeleteAll  starts a new one and forgets the old
+ * Save_Read  loads it
+ * Sound_SetCaptureEffect  a setting of the sound; not known
+ * Sound_GetCurrentMusic  the music that is playing, or -1
+ */
 
 extern char gOv018_PathStartObj01Ncgr[];
 extern char gOv018_PathStartObj01Nclr[];
@@ -178,13 +191,6 @@ typedef struct {
 typedef struct {
     short left, top, right, bottom;
 } Rect;
-
-extern void Touch_GetStartPoint(int *x, int *y);      /* where the touch began */
-extern int Save_Exists(void);                 /* is there a saved game? */
-extern int Save_DeleteAll(void);                 /* starts a new one and forgets the old */
-extern int Save_Read(void);                 /* loads it */
-extern int Sound_SetCaptureEffect(int effect);               /* a setting of the sound; not known */
-extern int Sound_GetCurrentMusic(void);                 /* the music that is playing, or -1 */
 
 static inline int getLanguage(void) {
     return gSave.language;

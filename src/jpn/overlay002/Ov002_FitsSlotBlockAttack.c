@@ -1,9 +1,6 @@
 #include "../game/ov002_duel.h"
 #include "../game/ov002_effect.h"
 
-extern int Ov002_CanTargetSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_IsSlotUnaffectedByEffect(Ov002Effect *effect, int player, int slot);
-
 int Ov002_FitsSlotBlockAttack(Ov002Effect *effect, int player, int idx) {
 
     if (idx >= 5) {

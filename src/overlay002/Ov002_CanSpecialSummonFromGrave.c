@@ -1,17 +1,14 @@
 #include "game/ov002_field.h"
 #include "game/ov002_effect_cards.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_summon_rules.h"
 
 enum { TYPE_DRAGON = 1 };
 
 extern int Card_CanSpecialSummonByEffect(int a);
 extern int Card_IsSpecialSummonOnly(int card);
 extern int Card_IsToon(int id);
-extern int Ov002_HasFaceUpToonWorld(int arg);
-extern int Ov002_CountFaceUpCardsOf(int player, int id);
-extern int Ov002_CountTributableMonstersOfType(int tributingPlayer, int type);
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_CanSpecialSummonCard(int player, int cardId);
-extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
 
 /* A card that can only be Special Summoned must carry the mark in its card word. */
 int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex) {

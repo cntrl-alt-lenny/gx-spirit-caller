@@ -2,16 +2,14 @@
 
 #include "../game/save_io.h"
 
-extern unsigned int gSave_Recipes[];
 struct NamedDeck;
-extern int Save_ReadRecipe(int slot, struct NamedDeck *recipe);
 
 void Save_FindRecipes(void) {
     unsigned int *available;
     int i;
     NamedDeck recipe;
 
-    available = gSave_Recipes;
+    available = gSave.recipes[0];
     i = 0;
     available[1] = 0;
     available[0] = 0;

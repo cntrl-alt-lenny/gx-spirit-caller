@@ -1,6 +1,6 @@
+#include "game/datagrams.h"
+#include "game/gs_sockets.h"
 #include "game/socket_address.h"
-extern int SOC_BindSocket(int socket, struct SocketAddress *address);
-extern int Gs_CheckSocketResult(int result, int fallback);
 
 int Gs_BindSocket(int sock, SocketAddress *addr, unsigned char len) {
     SocketAddress tmp;

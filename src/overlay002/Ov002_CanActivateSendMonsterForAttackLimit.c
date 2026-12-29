@@ -1,8 +1,8 @@
 #include "game/ov002_effect_steps.h"
+#include "game/card_text.h"
+#include "game/ov002_leave_field.h"
 
 extern int Card_GetAttackOrUnknown(int id);
-extern int Card_IsMonster(int id);
-extern int Ov002_GoesToGrave(int copy);
 
 int Ov002_CanActivateSendMonsterForAttackLimit(Ov002Effect *effect) {
     u32 i;

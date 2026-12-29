@@ -1,8 +1,8 @@
 #include "../game/ov002_effect.h"
+#include "../game/ov002_piles.h"
+#include "../game/ov002_resolve_moves.h"
 
 typedef unsigned short u16;
-extern int Ov002_ResolveReturnTargetToDeck(Ov002Effect *effect, Ov002Effect *unusedPrevious);
-extern void Ov002_SendDeckTopToGrave(int x, int a, int b);
 int Ov002_ResolveDarkScorpionGorgTheStrong(Ov002Effect *self, Ov002Effect *arg) {
     switch (self->targets[2]) {
     case 1:

@@ -1,19 +1,16 @@
 #include <nitro/os_irq.h>
 
-typedef struct {
-    char _pad[0x2260];
-    int  f_2260;
-} state_021a088c_inner_t;
+#include "game/library_objects.h"
 
-extern state_021a088c_inner_t *gWcmWork;
+extern WcmWork *gWcmWork;
 
 int WCM_GetPhase(void) {
     int saved = OS_DisableIrq();
-    int v = 0;
-    state_021a088c_inner_t *p = gWcmWork;
-    if (p) {
-        v = p->f_2260;
+    int phase = 0;
+    WcmWork *work = gWcmWork;
+    if (work) {
+        phase = work->phase;
     }
     OS_RestoreIrq(saved);
-    return v;
+    return phase;
 }

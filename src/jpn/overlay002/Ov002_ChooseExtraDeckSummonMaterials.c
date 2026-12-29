@@ -1,6 +1,13 @@
+#include "game/card_ids.h"
 #include "../game/ov002_effect.h"
 #include "game/ov002_choice_ids.h"
 #include "../game/ov002_summon.h"
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_field_selection.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_summon_materials.h"
 
 #include "../game/ov002_fusion_effect.h"
 
@@ -8,23 +15,9 @@ typedef struct {
     u32 phase : 8, shuffleMask : 8, : 16;
 } MaterialStep;
 #define MATERIAL_STEP (*(MaterialStep *)&gOv002_Summon_Phase)
-enum {
-    X_HEAD_CANNON = 0x1580,
-    Y_DRAGON_HEAD = 0x15b0,
-};
 enum { PHASE_PREPARE = 0, PHASE_ASK, PHASE_PICK, PHASE_REMOVE };
 
 extern int Card_IsInNeosGroup(int card);
-extern void Ov002_ShowPrompt(int player, int text);
-extern unsigned int Ov002_FindCard(unsigned int copy);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_RemoveOwnSlotFromPlay(int player, int slot, int flags);
-extern int Ov002_ReturnSlotToDeckByCardId(int p, int slot, int q, u16 val);
-extern void Ov002_QueueDeckShuffle(int player);
-extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
-extern int Ov002_IsTargetPicked(void);
-extern int Ov002_FilterExtraDeckSummonMaterial(int player, int area, int index);
-extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
 
 /* Lets the summoning player pick the listed materials, then takes one card off the field per call, in
  * reverse order. Returns 1 when done. */

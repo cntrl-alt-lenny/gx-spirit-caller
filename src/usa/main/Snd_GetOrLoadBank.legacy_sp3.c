@@ -1,12 +1,8 @@
+#include "../game/sound_files.h"
 #include <nnsys/snd_arc.h>
 #include <nnsys/snd_arc_info.h>
 
 #include "../game/library_objects.h"
-
-extern void *NNSi_SndArcLoadFile(int file, SndHeapDisposeCallback dispose, int disposeArg1,
-        int disposeArg2,
-    SndHeap *heap);
-extern void Snd_DisposeBank(void *memory, int size, int arc, int file);
 
 /* Reuse the loaded bank. On a new load, setAddress tells the archive to keep its address. */
 void *Snd_GetOrLoadBank(int file, SndHeap *heap, int setAddress) {

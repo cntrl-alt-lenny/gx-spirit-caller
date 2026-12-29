@@ -1,10 +1,11 @@
+#include "../game/dwc_backup.h"
+#include "../game/system_start.h"
 #include <nitro/os_time.h>
 #include <nitro/rtc.h>
 
 #include "../game/dwc_session.h"
 
 extern void DWCi_BM_GetWiFiInfo(DwcConsoleId *id);
-extern unsigned int Os_IsTickInitialised(void);
 extern void OS_GetMacAddress(unsigned char *out);
 extern unsigned long long DwcAuth_BuildPackedWifiValue(unsigned int a, unsigned int b,
     unsigned int c, unsigned int d);
@@ -45,21 +46,23 @@ int DWCi_AUTH_GetNewWiFiInfo(DwcConsoleId *id) {
     seed = seed * multiplier + addend;
     id->passwd = (((unsigned int)seed >> 16) * 1000) >> 16;
     id->userId = 0;
-    if (id->unk12 == 0) {
+    if (id->userIdSeed == 0) {
         id->newUserId = 0;
         while (id->newUserId == 0) {
             seed = seed * multiplier + addend;
             while (seed == 0) {
                 seed = seed * multiplier + addend;
             }
-            id->unk12 = seed;
-            id->newUserId = DwcAuth_BuildPackedWifiValue(id->unk12, macSuffix, macPrefixDiffers, 0);
+            id->userIdSeed = seed;
+            id->newUserId = DwcAuth_BuildPackedWifiValue(id->userIdSeed,
+                    macSuffix, macPrefixDiffers, 0);
         }
     } else {
         id->newUserId = 0;
         while (id->newUserId == 0) {
-            id->unk12++;
-            id->newUserId = DwcAuth_BuildPackedWifiValue(id->unk12, macSuffix, macPrefixDiffers, 0);
+            id->userIdSeed++;
+            id->newUserId = DwcAuth_BuildPackedWifiValue(id->userIdSeed,
+                    macSuffix, macPrefixDiffers, 0);
         }
     }
     return 1;

@@ -1,7 +1,7 @@
 #include "game/sprite_scripts.h"
 #include "game/script_commands.h"
 
-extern unsigned char gEffectE1105PositionCommands[];
+#include "game/script_fragments.h"
 extern ScriptModelData gEffectModelData[];
 
 SpriteScript_020cef50 gEffectE1105Script = {

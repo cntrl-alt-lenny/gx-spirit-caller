@@ -1,13 +1,9 @@
 #include "game/card_ids.h"
 #include "../game/ov002_duel.h"
-#include "game/ov002_core.h"
+#include "../game/ov002_core.h"
+#include "../game/ov002_slot_stats.h"
 
 extern unsigned int Card_GetIcon(int id);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
-extern u32 Ov002_GetFieldSpellStatChanges(Ov002CardStats *card, int side, int index, int other, int slot);
-extern u32 Ov002_GetStatChangesFromSlots0To9(Ov002CardStats *stats, int sourcePlayer,
-        int sourceSlot, int player, int slot);
 int Ov002_GetSlotRelationKind(Ov002CardStats *ctx, int side, int slot, int other, int index) {
     int nodeIndex = gOv002_Duel.players[side & 1].slots[slot].chain;
     while (nodeIndex) {

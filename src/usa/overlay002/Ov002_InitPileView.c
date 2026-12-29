@@ -1,7 +1,6 @@
 #include "../game/ov002_board.h"
 #include "../game/ov002_field.h"
-
-extern int Ov002_IsCardVisible(int player, int area, int index);
+#include "../game/ov002_slot_stats.h"
 
 void Ov002_InitPileView(Ov002PileView *pile, int player, int area) {
     Ov002BoardLocation location;

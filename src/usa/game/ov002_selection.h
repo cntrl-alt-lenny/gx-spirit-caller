@@ -3,6 +3,7 @@
 #define GAME_OV002_SELECTION_H_
 
 #include "game/types.h"
+#include "ov002_effect.h"
 
 /* gOv002_Selection is one object: Ov002_ResetDuelState clears all 0x1c bytes
  * of it with one call, and 32 functions reach its last word through its start.
@@ -67,5 +68,36 @@ typedef struct {
 } Ov002Selection;               /* 0x1c bytes */
 
 extern Ov002Selection gOv002_Selection;
+
+int Ov002_CanPlayHandCardById(int side, int slot, int id);
+int Ov002_CanPlayHandOrSetCard(Ov002Effect *self, Ov002Effect *other);
+int Ov002_CanPlaySetSlotById(int side, int slot, int id);
+int Ov002_CanUseFaceUpEffect(Ov002Effect *effect, Ov002Effect *previous);
+int Ov002_CanUseFaceUpSlotById(int side, int slot, u16 id);
+void Ov002_ChangeSelectedBattlePosition(int action);
+void Ov002_DispatchSelectedAction(void);
+int Ov002_FilterAncientGearCastle(int player, int area, int index);
+int Ov002_FilterBubbleCrashCard(int player, int area, int index);
+int Ov002_FilterControlExchangeMonster(int player, int area, int index);
+int Ov002_FilterFengshengMirrorSpirit(int player, int area, int index);
+int Ov002_FilterHandDiscardOrSend(int player, int area, int index);
+int Ov002_FilterHandMonsterByTargetAttack(int player, int kind, int idx);
+unsigned int Ov002_FilterMovableSlots(Ov002Effect *a, unsigned int mask, int b, int c);
+int Ov002_FilterOtherHandCard(int player, int area, int unusedIndex);
+int Ov002_FilterOtherHandMonster(int player, int area, int index);
+int Ov002_FilterPatricianOfDarknessTarget(int player, int area, int index);
+int Ov002_FilterRequestPlayerMonster(int player, int area, int index);
+int Ov002_FilterRequestedHandCard(int player, int area, int index);
+int Ov002_FilterSpatialCollapseCard(int player, int area, int index);
+int Ov002_FilterStandbySpellCounter(int player, int area, int index);
+int Ov002_FilterStandbyTribute(int player, int area, int index);
+int Ov002_FilterTheTrickyDiscard(int player, int area, int handIndex);
+int Ov002_GetEventActionMask(int player, int area, u32 index);
+int Ov002_GetHandActionByCardKind(int player, int area, int index);
+int Ov002_GetHandActionMask(int id, int player, int handIndex);
+int Ov002_GetOpponentHandAction(int player, int area, int unusedIndex);
+int Ov002_GetOpponentHandOrSlotAction(int player, int area, int index);
+int Ov002_GetOwnHandAction(int player, int area, int unusedIndex);
+int Ov002_GetUnusedDarkScorpionAction(int player, int area, int index);
 
 #endif /* GAME_OV002_SELECTION_H_ */

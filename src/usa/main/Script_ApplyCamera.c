@@ -1,12 +1,10 @@
+#include "../game/display_load.h"
+#include "../game/script_views.h"
 #include <nitro/vec.h>
 
 #include "../game/script_objects.h"
 
-extern void G3i_LookAt_(Vec3 *eye, Vec3 *up, Vec3 *target, int load, int *out);
 extern void Matrix_TransposeBasis(int *in, int *out);
-extern int Script_SetBillboardMatrix(const Matrix43 *src);
-extern void G3i_PerspectiveW_(int a, int b, int aspect, int nearz, int farz, int scale, int load,
-        int *out);
 
 int Script_ApplyCamera(ScriptCamera *camera) {
     Matrix43 matrix, billboard;

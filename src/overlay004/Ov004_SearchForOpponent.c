@@ -28,7 +28,7 @@ void Ov004_SearchForOpponent(WifiTask *task) {
                       gOv004_Scene.settings[SEARCH_DUEL_TYPE] + FIRST_DUEL_TYPE);
         Wifi_InitSearchKey(&task->keys[KEY_WORLD], gOv004_KeyWorldType, gSharedState.version);
         Wifi_InitSearchKey(&task->keys[KEY_LEVEL], gOv004_KeyGameLevel,
-                      GetLevelKey(gOv004_Scene.settings[SEARCH_LEVEL], data_0210594c->wifiLevel));
+                      GetLevelKey(gOv004_Scene.settings[SEARCH_LEVEL], gSave.wifiLevel));
         Wifi_InitSearchKey(&task->keys[KEY_LIMIT_OFF], gOv004_KeyLimitOff,
                       gOv004_Scene.hasForbiddenCard);
         Wifi_InitSearchKey(&task->keys[KEY_ALL_WORLD], gOv004_KeyAllWorld,

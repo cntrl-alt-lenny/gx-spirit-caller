@@ -1,10 +1,8 @@
 #include "game/ov002_duel.h"
 #include "game/ov002_effect.h"
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_slot_stats.h"
 
-extern int Ov002_CanEffectDestroySlot(Ov002Effect *card, int side, int slot, int check);
-extern int Ov002_FindSlotByCopy(int copy);
-extern int Ov002_HasAttachmentFromSlot(int sourcePlayer, int sourceSlot, int player,
-        int targetSlot);
 int Ov002_FitsSlotGearfriedTheIronKnight(Ov002Effect *effect, int player, int idx) {
     int loc;
     int result;

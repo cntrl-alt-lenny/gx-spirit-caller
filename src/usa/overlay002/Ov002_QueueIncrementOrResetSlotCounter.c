@@ -1,10 +1,9 @@
 #include "game/ov002_command_ids.h"
+#include "../game/ov002_counters.h"
 
 #include "ov002_core.h"
 
-extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Card_GetSlotCounterLimit(int id);
-extern int Ov002_GetSlotCounterBelowLimit(int player, int slot);
 
 /* Queues an increment or a reset. The reset is left out only if Ov002_GetSlotCounterBelowLimit
  * gives 0; it is queued when that gives -1, for example at the limit. */

@@ -1,6 +1,5 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Card_IsMonster(int id);
+#include "game/card_text.h"
 
 /* The monsters in the player's grave. */
 void Ov002_ListCardsForPotOfAvarice(int player, int unusedCard, int unusedFilter) {

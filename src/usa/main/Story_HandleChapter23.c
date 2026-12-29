@@ -1,5 +1,6 @@
 /* Chapter 23. It opens the place of the first ship for a while; its last part enables the second
  * ship. */
+#include "../game/story_chapters.h"
 #include "../game/system_calls.h"
 
 void Story_HandleChapter23(StoryRequest *event) {

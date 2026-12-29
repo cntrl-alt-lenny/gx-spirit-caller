@@ -1,5 +1,4 @@
-extern int Card_IsElementalHero(int id);
-extern int Card_IsDestinyHero(int id);
+#include "game/card_tests.h"
 
 int Card_IsElementalOrDestinyHero(int id) {
     if (Card_IsElementalHero(id) != 0) {

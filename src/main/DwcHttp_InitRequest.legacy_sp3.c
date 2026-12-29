@@ -3,7 +3,6 @@
 
 extern char gDwcHttpAllocLowRecvBufTag[]; /* "ALLOC http->lowrecvbuf" */
 extern char gDwcHttpAllocLowSendBufTag[]; /* "ALLOC http->lowsendbuf" */
-extern int DwcHttp_ParseUrl(DwcHttp *http, const char *url);
 
 /* Clears the block, takes a copy of params, allocates the buffers and writes the first lines of the
  * request. Returns http->result: DWC_HTTP_OK or DWC_HTTP_ERROR_INIT. */

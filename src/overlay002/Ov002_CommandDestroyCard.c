@@ -2,31 +2,20 @@
 #include "game/ov002_screen.h"
 #include "game/ov002_turn.h"
 #include "game/card_ids.h"
+#include "game/card_text.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_counters.h"
+#include "game/ov002_effects.h"
+#include "game/ov002_queue_moves.h"
+#include "game/ov002_records.h"
+#include "game/ov002_slot_stats.h"
 
 extern Ov002CardWord gOv002_MovingCard;
 
 extern u32 Card_GetLevel(int id);
-extern int Card_IsMonster(int id);
 extern int Card_IsToken(int id);
 extern int Card_IsInSet1837_1913_1962_19BF(int card);
-extern void Ov002_AddToDuelRecord(int id, int amount);
-extern void Ov002_AppendSlotEffect(int player, int slot, int kindAndParameter, int pair, int value);
-extern int Ov002_CardHasAttribute(int cardId, int attribute);
-extern void Ov002_CopyCardWord(Ov002CardWord *dst, const Ov002CardWord *src);
-extern int Ov002_FindInDeck(int side, int copy);
-extern int Ov002_FindInExtraDeck(int side, int id);
-extern int Ov002_FindInHand(int player, u32 copy);
-extern void Ov002_RemoveCardAt(int player, int kind, int extra);
-extern void Ov002_PlaceCardAt(int player, int area, int value, Ov002CardWord *card);
-extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
-extern void Ov002_AddToActiveCardCounters(int player, int cardId, int amount);
-extern void Ov002_SetActiveCardFlag5(int player, int cardId);
-extern void *Ov002_GetCardWord(int player, int area, int index);
-extern int Ov002_GetRawCardIdAt(int player, int area, int index);
-extern int Ov002_GetBattlePositionAt(int player, int area, int index);
-extern int Ov002_IsCardVisible(int player, int area, int index);
 #include "game/ov002_screen_command.h"
-extern int Ov002_IsScreenCommandBusy(int screen);
 
 /* Shows the destruction, updates the cards that count it, then takes the card out of its
  * area and places it in the new one; a token can go nowhere (destination 16). A holds the area and

@@ -1,3 +1,4 @@
+#include "game/secure_session.h"
 #include "game/cps.h"
 
 /* cache_session: store (g, key, port) in the 4-entry cache: reuse the entry

@@ -1,12 +1,10 @@
+#include "game/ov002_tables.h"
+#include "game/card_ids.h"
 #include "game/ov002_turn.h"
 #include "game/ov002_battle.h"
-
-enum { GRAVEROBBER_S_RETRIBUTION = 0x1491 };
-
-extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
-extern int Ov002_CountRemovedMonstersExceptValue80(int player);
-extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern int Ov002_QueueLoseLifePointsByEffect(int side, int amount, int check, int card);
+#include "game/ov002_card_search.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_slot_stats.h"
 
 int Ov002_StandbyGraverobbersRetribution(int player) {
     u32 slot;

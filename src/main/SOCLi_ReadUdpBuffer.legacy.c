@@ -1,3 +1,4 @@
+#include "game/socket_config.h"
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 
@@ -36,12 +37,6 @@ typedef struct {
     short flags; /* bit 0 means open */
 } Socket;
 
-typedef struct {
-    char pad0[0x1c];
-    void (*free)(void *);
-} Allocator;
-
-extern Allocator *gSoclConfig;
 /* This caller needs the pointer declaration. Passing an integer changes the wait loop. */
 extern int SOCL_SocketIsInvalid(Socket *socket);
 extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);

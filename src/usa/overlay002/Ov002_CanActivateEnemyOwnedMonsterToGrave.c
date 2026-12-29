@@ -1,8 +1,7 @@
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_battle.h"
-
-extern void *Ov002_GetCardWordByCopy(int copy);
-extern int Card_IsMonster(int id);
+#include "../game/card_text.h"
+#include "../game/ov002_activation.h"
 
 int Ov002_CanActivateEnemyOwnedMonsterToGrave(Ov002Effect *effect) {
     SlotDepartureEvent *details = &effect->departure;

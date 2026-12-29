@@ -1,1 +1,3 @@
-char gOv004_AossWpaAes[968];
+#include "ov004_aoss.h"
+
+AossNetworksTail gOv004_AossWpaAes;

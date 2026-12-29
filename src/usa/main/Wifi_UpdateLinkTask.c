@@ -1,6 +1,5 @@
+#include "../game/wifi_link.h"
 #include "../game/wifi_session.h"
-
-extern void Wifi_UpdateSession(struct WifiSession *session);
 
 void Wifi_UpdateLinkTask(TaskNode *node) {
     LinkTask *self = (LinkTask *)node; /* node is the first member */

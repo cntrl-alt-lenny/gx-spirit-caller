@@ -1,3 +1,6 @@
+/* Save the next link before handing the block to the callback. */
+
+#include "../game/heap_ops.h"
 #include "../game/library_objects.h"
 
 void Heap_VisitAllocatedBlocks(FndHeapHead *head, void (*fn)(void *block, void *heap, int group), int arg) {

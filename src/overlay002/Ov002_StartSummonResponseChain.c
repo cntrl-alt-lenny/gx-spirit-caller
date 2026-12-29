@@ -1,6 +1,5 @@
 #include "game/ov002_chain.h"
 
-extern int Ov002_IsSummonResponseCard(int a);
 extern void Ov002_CopyDuelBytes(void *destination, const void *source, int size);
 
 /* A summon takes only the first eligible pending effect. */

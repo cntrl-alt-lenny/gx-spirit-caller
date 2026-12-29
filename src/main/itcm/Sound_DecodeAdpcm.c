@@ -1,4 +1,6 @@
 /* Decode IMA ADPCM: `count` samples of `in` from sample `start` on, continuing from `state`. */
+#include "game/sound_stream.h"
+
 typedef unsigned int u32;
 #include "game/sound.h"
 

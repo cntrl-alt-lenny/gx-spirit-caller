@@ -1,8 +1,8 @@
 #include "game/ov002_turn.h"
 #include "game/ov002_effects.h"
-
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
+#include "game/ov002_queue.h"
+#include "game/ov002_recheck.h"
+#include "game/ov002_slot_stats.h"
 
 int Ov002_ClearCard1744Flag5(void) {
     int player;

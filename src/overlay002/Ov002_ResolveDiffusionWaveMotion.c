@@ -1,10 +1,6 @@
 #include "game/ov002_effect.h"
-
-extern int Ov002_IsTargetStillThere(Ov002Effect *effect, int index, int *location);
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource,
-        u16 kindAndParameter, u16 value);
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
+#include "game/ov002_effects.h"
+#include "game/ov002_slot_effects.h"
 
 int Ov002_ResolveDiffusionWaveMotion(Ov002Effect *effect) {
     int packed;

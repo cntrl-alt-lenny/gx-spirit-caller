@@ -2,9 +2,9 @@
 #define GAME_OV002_DIALOG_H_
 
 #include "game/ov002_choice_ids.h"
-#include "game/ov002_screen.h"
+#include "ov002_screen.h"
 #include "game/types.h"
-#include "game/ov002_rewards.h"
+#include "ov002_rewards.h"
 
 enum {
     DIALOG_TEXT_LAYER = 1 << 2,
@@ -31,17 +31,6 @@ typedef struct {
 } Ov002ButtonKind;
 
 extern const Ov002ButtonKind gOv002_DialogButtonStyles[];
-
-typedef struct {
-    int unk0, unk4;
-    int unk8, unkC, unk10;
-    u8 shown;
-    char pad15[3];
-    int unk18, unk1C, unk20, unk24;
-    u8 horizontal;
-    char pad29[3];
-    int top, min, max, pageSize;
-} Ov002DialogScroll;
 
 /* Starts at 0x1f8 in the dialogue. The C++ draw method supplies the first word. */
 typedef struct {
@@ -85,7 +74,7 @@ typedef struct Ov002Dialog {
             int index, count, scroll, unk2C;
             int row, height, fade, showResultScroll;
             int cycleChoices, closing, opening, total;
-            int unk50, unk54;
+            int scrollHoldFrames, unk54;
             char pad58[8];
             int cursor, sort;           /* cursor 0 for cards, 1 for choices, 2..9 for sorting */
             int *entries;               /* 0x68, display order to list index */
@@ -100,10 +89,43 @@ typedef struct Ov002Dialog {
             };
             int options;                /* 0x194 */
             Ov002DialogButton buttons[3];
-            int unk1F8, sliderX, sliderY, unk204;
-            Ov002DialogScroll bar;      /* 0x208 */
+            Ov002Slider slider;         /* 0x1f8 */
         };
     };
 } Ov002Dialog;
+
+void Ov002_BuildCardListIndices(Ov002Dialog *dialog);
+void Ov002_ConfirmDialogChoice(Ov002Dialog *dialog);
+int Ov002_DoesDialogCaptureInput(Ov002Dialog *dialog);
+void Ov002_DrawAttributeChoices(Ov002Dialog *self);
+void Ov002_DrawDialog(Ov002Dialog *dialog);
+void Ov002_DrawDialogButton(Ov002DialogButton *button);
+void Ov002_DrawDialogChoice(Ov002Dialog *dialog, int index);
+void Ov002_DrawDialogCursor(Ov002Dialog *dialog);
+void Ov002_DrawDialogFrame(Ov002Dialog *dialog, int rows);
+void Ov002_DrawDialogText(Ov002Dialog *self, u32 text);
+void Ov002_DrawDieFaceChoices(Ov002Dialog *self);
+void Ov002_DrawListCardDetails(Ov002Dialog *dialog);
+void Ov002_DrawPhaseChoices(Ov002Dialog *self);
+void Ov002_DrawReplyFrame(Ov002Dialog *self, int lines);
+void Ov002_DrawTypeChoices(Ov002Dialog *dialog);
+void Ov002_GetDialogButtonSize(Ov002DialogButton *button, s32 *width, s32 *height);
+void Ov002_HandleDialogKeys(Ov002Dialog *dialog);
+void Ov002_HandleDialogTouch(Ov002Dialog *dialog);
+int Ov002_HitTestDialog(Ov002Dialog *dialog, int currentPoint);
+int Ov002_HitTestDialogButton(Ov002DialogButton *button, int x, int y);
+void Ov002_InitDialogButton(
+        Ov002DialogButton *button, int x, int y, int label, int tiles, int value);
+void Ov002_InitDialogGraphics(Ov002Dialog *dialog);
+int Ov002_IsDialogBlocking(Ov002Dialog *dialog);
+int Ov002_IsDialogChoiceEnabled(Ov002Dialog *dialog, int index);
+int Ov002_IsDialogVisible(Ov002Dialog *dialog);
+int Ov002_MeasureLongestReply(Ov002Dialog *self);
+/* The text can be a message number or a text address. */
+void Ov002_OpenDialog(Ov002Dialog *self, int mode, u32 text, u32 bits);
+void Ov002_PressDialogButton(Ov002DialogButton *button);
+void Ov002_RequestDialogClose(Ov002Dialog *dialog);
+void Ov002_UpdateDialog(Ov002Dialog *dialog);
+void Ov002_UpdateDialogButton(Ov002DialogButton *button);
 
 #endif /* GAME_OV002_DIALOG_H_ */

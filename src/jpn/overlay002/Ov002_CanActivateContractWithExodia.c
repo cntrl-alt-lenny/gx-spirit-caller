@@ -1,8 +1,6 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
-extern int Ov002_CountInGrave(int side, u32 id);
-extern int Ov002_CountInHand(int player, int cardId);
+#include "../game/ov002_activation_summon.h"
+#include "../game/ov002_card_search.h"
 
 /* Needs Exodia Necross in the hand. The five Exodia cards in the grave are not checked for event 35. */
 int Ov002_CanActivateContractWithExodia(Ov002Effect *effect, Ov002Effect *unusedContext) {

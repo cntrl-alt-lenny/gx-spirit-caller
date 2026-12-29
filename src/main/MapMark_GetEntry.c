@@ -1,7 +1,7 @@
+#include "game/system_work.h"
 #include "game/map_marks.h"
 
 struct SavedSystem;
-extern struct SavedSystem *GetSystemWork(void);
 
 const MapMark *MapMark_GetEntry(int idx) {
     (void)GetSystemWork();

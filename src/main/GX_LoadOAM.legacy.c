@@ -1,3 +1,4 @@
+#include "game/display_load.h"
 #include <nitro/mi.h>
 
 #define OAM 0x07000000 /* the main engine's sprites */

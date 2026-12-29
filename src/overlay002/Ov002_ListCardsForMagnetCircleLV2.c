@@ -1,9 +1,14 @@
 #include "game/ov002_effect_steps.h"
+#include "game/card_text.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_summon_rules.h"
 
-extern int Card_IsMonster(int id);
+/*
+ * Ov002_GetHandCardLevel  the Level of a copy in the hand
+ * Ov002_CanSpecialSummonCard  may the player Special Summon it?
+ */
+
 extern u32 Card_GetType(int id);
-extern int Ov002_GetHandCardLevel(int side, int copy);     /* the Level of a copy in the hand */
-extern int Ov002_CanSpecialSummonCard(int player, int cardId);     /* may the player Special Summon it? */
 
 /* Lists the hand card at handIndex if it is a monster of type 7 and Level 2 or less that can be
  * summoned. */

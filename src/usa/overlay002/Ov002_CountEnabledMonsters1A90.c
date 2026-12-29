@@ -1,6 +1,6 @@
 #include "../game/ov002_duel.h"
-
-extern s32 Ov002_GetSlotCardId(s32 player, s32 slot);
+#include "../game/ov002_counters.h"
+#include "../game/ov002_slot_stats.h"
 
 s32 Ov002_CountEnabledMonsters1A90(void)
 {

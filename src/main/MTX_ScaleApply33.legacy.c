@@ -1,3 +1,4 @@
+#include "game/matrix_ops.h"
 #include <nitro/fx_mtx.h>
 
 void MTX_ScaleApply33(const fx32 src[9], fx32 dst[9], fx32 x, fx32 y, fx32 z) {

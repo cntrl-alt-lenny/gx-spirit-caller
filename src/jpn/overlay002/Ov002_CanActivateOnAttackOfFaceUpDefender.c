@@ -1,5 +1,6 @@
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_battle.h"
+#include "../game/ov002_activation.h"
 
 /* When the opponent attacks one of the player's face-up monsters in defence position. The value of the
  * effect must not be 0. */

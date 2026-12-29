@@ -2,7 +2,8 @@
 
 #include "../game/card_service.h"
 
-/* The backup parameters occupy the tail of CardRequest, beginning at unk18. */
+/* The union keeps CardRequest.unk18 and the backup fields on one base. A separate
+ * pointer to the parameters changes the stores. */
 typedef struct {
     u32 capacity, sectorSize, unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c, unk40, unk44;
     unsigned char unk48;
@@ -52,7 +53,7 @@ void Cartridge_SetBackupParameters(int backupType) {
                 backup->spec.unk48 = 0;
                 break;
             default:
-                goto invalid;
+                goto rejectBackupType;
             }
             backup->spec.sectorSize = backup->spec.unk20;
             backup->spec.flags |= 0x40;
@@ -88,7 +89,7 @@ void Cartridge_SetBackupParameters(int backupType) {
                 backup->spec.flags |= 0x1000;
                 break;
             default:
-                goto invalid;
+                goto rejectBackupType;
             }
             backup->spec.sectorSize = 0x10000;
             backup->spec.unk20 = 0x100;
@@ -113,7 +114,7 @@ void Cartridge_SetBackupParameters(int backupType) {
                 return;
             }
         }
-    invalid:
+    rejectBackupType:
         backup->request.backupType = 0;
         backup->spec.capacity = 0;
         gCartridgeState.request->result = 3;

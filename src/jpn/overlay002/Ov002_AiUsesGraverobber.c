@@ -1,9 +1,9 @@
 #include "../game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_selection.h"
 
 extern unsigned int Card_GetType(int id);
-extern int Ov002_CountInGrave(int side, u32 id);
-extern int Ov002_CanPlayHandOrSetCard(Ov002Effect *self, Ov002Effect *other);
 
 extern const Ov002AiRule gOv002_AiMainPhaseOneCards[];
 

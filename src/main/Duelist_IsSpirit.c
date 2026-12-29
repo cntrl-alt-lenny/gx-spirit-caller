@@ -1,3 +1,5 @@
+#include "game/system_calls.h"
+
 int Duelist_IsSpirit(int id) {
     switch (id) {
     case 76:

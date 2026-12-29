@@ -3,16 +3,19 @@
 #ifndef GAME_OV000_STORY_H_
 #define GAME_OV000_STORY_H_
 
+#include "../game/vram_banks.h"
+#include "../game/system_calls.h"
+#include "../game/runtime_math.h"
+#include "../game/file_io.h"
+#include "../game/cell_animation.h"
 #include "../game/file_names.h"
-
 #include "../game/angle_tables.h"
-
 #include "../game/card_data.h"
 #include "ov000_core.h"
 
 typedef long long s64;
 #define FX_MUL(a, b) ((int)(((s64)(a) * (b) + 0x800) >> 12))
-extern int Fx_Divide(int numerator, int denominator);         /* a / b with 12 fraction bits */
+/* Fx_Divide  a / b with 12 fraction bits */
 extern int FX_Sqrt(int value);
 extern short FX_Atan2(int y, int x);            /* radians, 12 fraction bits */
 #define RADIANS_TO_ANGLE(r) ((short)(((s64)(r) * 0x28be60db9391LL + 0x80000000000LL) >> 44))
@@ -265,12 +268,7 @@ typedef struct Portrait {
 } Portrait;                         /* 0xa0 bytes */
 extern Portrait gOv000_Portraits[PORTRAITS];
 extern int Duelist_IsSpirit(int id);           /* is it a spirit? It has no icon */
-extern int CellAnimation_IsPlaying(CellAnimation *sprite);            /* does it still play? */
-/* The same as SpriteList_AddCell with the cell that the animation shows. */
-extern Sprite *SpriteList_AddAnimation(int engine, CellAnimation *anim, int *position,
-        u16 affineIndex,
-    int doubleSize, void *matrix, int order, int priority, int pictureOffset, int palette,
-    int mode, int mosaic);
+/* CellAnimation_IsPlaying  does it still play? */
 extern int Layer_GetSpriteEngine(int layer);            /* the engine of a sprite layer */
 extern void SpriteFile_SendPalette(SpritePalette *palette, int offset, int engine,
         SpritePaletteLocation *location, int size);
@@ -491,7 +489,6 @@ typedef struct {
 extern StoryScriptNames gOv000_ScriptNames;
 extern const u16 gOv000_DuelistChapters[][16];  /* 100 * chapter + part of its scripts */
 
-extern char gSave_Name[];                    /* gSave.name */
 extern char *Card_GetName(int id);           /* its name */
 extern void PackText_LoadNames(int language);        /* loads the names of the packs */
 extern void PackText_Free(void);                /* frees them */
@@ -500,10 +497,9 @@ extern char *Duelist_GetShortName(int duelist);
 extern void PackText_SetWork(PackFiles *files);      /* of the names of the packs */
 
 /* What the commands use of main and of the map, overlay 11 */
-extern int gSave_ScriptFlags[];                     /* numbers for the scripts, in the saved game */
 extern int SysWork_GetTimeSlot(void);                 /* the time of the day in 16 steps */
 extern void SysWork_SetTimeSlot(int slot);            /* sets it */
-extern void SysWork_AddTime(int ticks);          /* lets time pass, to the end of the day at most */
+/* SysWork_AddTime  lets time pass, to the end of the day at most */
 extern void SysWork_StartDayAtTimeZero(void);
 extern int Scene_GetDefaultBgVariant(int place, int area);  /* the variant of a picture: always 1 */
 extern void OS_Halt(void);
@@ -569,10 +565,9 @@ extern u16 gOv000_ShiftedColours[256];              /* and as they are shown */
 #define FILE_COLOURS(file) ((u16 *)(GraphicsFile_FindBlock(file, FILE_PART_PALETTE) + 12))
 struct GraphicsFile;
 extern void *GraphicsFile_FindBlock(struct GraphicsFile *file, u32 tag);
-extern int File_Exists(const char *path);         /* is there such a file? */
-extern u32 SysWork_GetBackgroundVariant(void);
-extern void Vram_BeginSubBgPaletteLoad(void);                    /* before and after the extended palettes of */
-extern void Vram_EndSubBgPaletteLoad(void);                    /* the sub engine's layers are loaded */
+/* File_Exists  is there such a file? */
+/* Vram_BeginSubBgPaletteLoad  call before loading the sub engine's extended BG palettes */
+/* Vram_EndSubBgPaletteLoad  call after loading them */
 
 /* Colours with 5 bits for red, green and blue, and with components from 0 to FX(255) */
 static inline void SplitColour(u16 colour, int *r, int *g, int *b) {

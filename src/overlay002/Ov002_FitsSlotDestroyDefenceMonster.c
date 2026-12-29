@@ -1,4 +1,5 @@
 #include "game/ov002_effect_steps.h"
+#include "game/ov002_target_monster.h"
 
 /* A monster in defence position that the effect may target, destroy and affect. */
 int Ov002_FitsSlotDestroyDefenceMonster(Ov002Effect *effect, int player, int targetSlot) {

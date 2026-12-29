@@ -1,4 +1,5 @@
-extern void Cartridge_SendFifoWord(int x);
+#include "../game/cartridge_slot.h"
+
 extern void OS_HaltForever(void);
 
 void CTRDG_TerminateForPulledOut(void) {

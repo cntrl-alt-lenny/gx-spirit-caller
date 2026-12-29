@@ -1,3 +1,4 @@
+#include "game/sound_commands.h"
 #include <nitro/snd.h>
 
 /* loop: 1 loops, 2 plays once. words counts 4-byte words. */

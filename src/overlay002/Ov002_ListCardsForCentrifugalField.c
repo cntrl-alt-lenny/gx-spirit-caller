@@ -1,11 +1,10 @@
 #include "game/ov002_areas.h"
 #include "game/ov002_duel.h"
+#include "game/ov002_fusion_recipe.h"
+#include "game/ov002_list_actions.h"
+#include "game/ov002_summon_rules.h"
 
-extern int Ov002_GetFusionMaterialCount(int fusionId);
-extern int Ov002_GetFusionMaterialRequirement(int key, int idx);
 extern int Card_HasSameName(int first, int second);
-extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 void Ov002_ListCardsForCentrifugalField(int player, int unused, int key) {
     int i;
     int j;

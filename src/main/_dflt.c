@@ -1,3 +1,5 @@
+#include "game/runtime_math.h"
+
 asm double _dflt(int x) {
     nofralloc
     ands r2, r0, #-2147483648

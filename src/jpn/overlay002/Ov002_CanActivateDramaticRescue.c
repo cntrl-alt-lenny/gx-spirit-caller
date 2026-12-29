@@ -1,6 +1,6 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/ov002_activation_summon.h"
 
-extern int Ov002_CanActivateSummonFromHandList(Ov002Effect *effect, Ov002Effect *context);
 extern int Card_IsAmazoness(int id);
 
 int Ov002_CanActivateDramaticRescue(Ov002Effect *effect, Ov002Effect *previous) {

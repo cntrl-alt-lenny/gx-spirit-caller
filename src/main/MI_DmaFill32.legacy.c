@@ -1,7 +1,7 @@
+#include "game/dma.h"
 #include <nitro/os_irq.h>
 
 typedef unsigned int u32;
-extern void MIi_DmaSetParams_wait_noInt(u32 dmaNo, u32 src, void *dest, u32 ctrl);
 
 void MI_DmaFill32(u32 dmaNo, void *src, u32 value, u32 size) {
     u32 *cnt;

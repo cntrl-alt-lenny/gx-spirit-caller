@@ -1,22 +1,14 @@
 #include "../game/ov002_battle.h"
 #include "game/card_ids.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_slot_stats.h"
 
 #define CARD(p, s) SLOT(p, s).card
 
-extern int Ov002_HasAttachmentFromSlot(int sourcePlayer, int sourceSlot, int player,
-        int targetSlot);
-extern u16 Ov002_GetCaptureSource(int side, int slot);
-extern u16 Ov002_FindAttachedUnion(int player, int slot, int requireActive);
-extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
-extern void Ov002_QueueCommand(u16 command, u16 first, u16 second, u16 third);
 extern void Ov002_QueueAddSlotEffect(int player, int slot, u16 effectKey, int kindAndParameter,
         u16 value);
-extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern int Ov002_QueueLoseLifePointsByEffect(int side, int amount, int check, int card);
-extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
-extern void Ov002_RecordEvent(int event, u32 details);
 
 /* Queue one nonzero hit and check effects on the source, the target and both back rows. */
 void Ov002_ApplyBattleDamage(Ov002BattleDamage *damage) {

@@ -1,12 +1,7 @@
 #include "../game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
-
-extern int Ov002_AiAtRiskOfLethalAttack(int player);
-extern int Ov002_EffectFitsSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_IsSlotUnaffectedByEffect(Ov002Effect *, int, int);
-extern int Ov002_CanChangeControl(int player, int slot, int cardId);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_GetSlotAttack(int player, int slot);
+#include "../game/ov002_prediction.h"
+#include "../game/ov002_slot_stats.h"
 
 int Ov002_AiUsesControlEquip(Ov002Effect *effect, Ov002Effect *unusedPrevious) {
     int i;

@@ -1,7 +1,6 @@
 #include "game/ov002_effect_steps.h"
+#include "game/ov002_target_slot.h"
 
-extern int Ov002_FitsSlotTakeControlTarget(Ov002Effect *effect, int player, int slot);
-extern int Ov002_GetSlotLevel(int player, int slot);
 extern int Card_IsUnion(int id);
 
 int Ov002_FitsSlotTakeControlFaceUpByRule(Ov002Effect *effect, int player, int targetSlot) {

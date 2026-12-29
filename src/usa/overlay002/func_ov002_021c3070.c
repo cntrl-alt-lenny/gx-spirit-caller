@@ -1,7 +1,5 @@
 #include "../game/ov002_duel.h"
-
-extern int Ov002_CardWordsEqual(Ov002CardWord *a, Ov002CardWord *b);
-extern int Ov002_DeleteRemovedCardAt(u32 player, u32 index);
+#include "../game/ov002_piles.h"
 
 int Ov002_RemoveRemovedCardByWord(int player, Ov002CardWord *card)
 {

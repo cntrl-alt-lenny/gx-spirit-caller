@@ -1,9 +1,7 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_FindInGrave(int player, int copy);
-extern int Ov002_QueueMoveCopyGraveToDeck(int player, int copy, int flag);
-extern void Ov002_QueueDeckShuffle(int player);
-extern int Ov002_DrawCards(int player, int count);
+#include "game/ov002_card_search.h"
+#include "game/ov002_piles.h"
+#include "game/ov002_queue_moves.h"
 
 /* Check the whole list at the start. Recheck each copy before returning it, last first. */
 int Ov002_ResolvePotOfAvarice(Ov002Effect *effect) {

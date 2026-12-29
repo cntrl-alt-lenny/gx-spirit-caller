@@ -1,12 +1,11 @@
+#include "game/nat_session.h"
 #include "game/datagrams.h"
 
 extern int gGsServiceStatus;
 extern GsNatNegotiation *GsNat_AddNegotiation(void);
-extern int Gs_OpenSocket(int family, int type, int protocol);
-extern void GsNat_RemoveNegotiation(void *key);
-extern void GsNat_SendInitialPackets(GsNatNegotiation *negotiation);
 
-int GsNat_StartNegotiation(int a, int b, int c, int d, int e, int f) {
+int GsNat_StartNegotiation(int gameSocket, int cookie, int clientIndex, int progress,
+    int completed, int user) {
     GsNatNegotiation *s;
 
     if (gGsServiceStatus != 1) {
@@ -19,13 +18,13 @@ int GsNat_StartNegotiation(int a, int b, int c, int d, int e, int f) {
     if (s == 0) {
         return 1;
     }
-    s->gameSocket = a;
-    s->clientIndex = c;
-    s->cookie = b;
+    s->gameSocket = gameSocket;
+    s->clientIndex = clientIndex;
+    s->cookie = cookie;
     /* the two functions and their pointer come in as numbers */
-    s->progress = (void (*)(int, void *))d;
-    s->completed = (void (*)(int, int, SocketAddress *, void *))e;
-    s->user = (void *)f;
+    s->progress = (void (*)(int, void *))progress;
+    s->completed = (void (*)(int, int, SocketAddress *, void *))completed;
+    s->user = (void *)user;
     s->socket = Gs_OpenSocket(ADDRESS_FAMILY_IPV4, SOCKET_TYPE_DATAGRAM, 0);
     s->retries = 0;
     s->hasPeerPing = 0;

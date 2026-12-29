@@ -1,6 +1,6 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_DealEffectDamage(Ov002Effect *card, int side, int amount);
+#include "game/ov002_costs.h"
+#include "game/ov002_resolve.h"
 
 /* If the start step chose to discard a Spell (discardChoice) and the card is still in its slot,
  * requests 500 damage to the opponent, unless negated. */

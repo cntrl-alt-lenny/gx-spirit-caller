@@ -1,14 +1,11 @@
+#include "game/ov002_effect_cards.h"
 #include "game/ov002_turn.h"
-
-enum { MASK_OF_RESTRICT = 0x13f2 };
+#include "game/ov002_field_counts.h"
+#include "game/ov002_slot_stats.h"
+#include "game/ov002_summon_materials.h"
+#include "game/ov002_summon_rules.h"
 
 extern unsigned int Card_GetType(int id);
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_IsZoneUsable(int player, int slot);
-extern int Ov002_FindFreeMonsterZone(int player);
-extern int Ov002_CanTributeForSummon(int player, int slotPlayer, int slot);
-extern int Ov002_CountsAsTwoTributes(int summoner, int id, int player, int slot);
-extern int Ov002_GetSlotType(int player, int slot);
 
 int Ov002_HasThreeSameTypeTributes(int player, int card) {
     int i;

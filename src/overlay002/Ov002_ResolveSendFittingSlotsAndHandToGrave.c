@@ -1,8 +1,6 @@
 #include "game/ov002_chain.h"
-
-extern void Ov002_SendHandCardToGrave(int player, void *card, int flags);
-extern int Ov002_SendSlotsToGrave(Ov002Effect *effect, int mask);
-extern int Ov002_GetFittingSlots(void *effect);
+#include "game/ov002_leave_field.h"
+#include "game/ov002_piles.h"
 
 int Ov002_ResolveSendFittingSlotsAndHandToGrave(Ov002Effect *effect) {
     int side;

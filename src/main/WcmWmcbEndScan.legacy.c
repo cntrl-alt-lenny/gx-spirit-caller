@@ -1,8 +1,7 @@
+#include "game/wireless_scan.h"
 #include "game/wireless_library.h"
 
 #include <nitro/wcm.h>
-
-extern void WcmNotify(int result, int bssDesc, int detail, int line);
 
 void WcmWmcbEndScan(WmEvent *self) {
     switch (self->head.error) {

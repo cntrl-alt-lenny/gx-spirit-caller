@@ -1,9 +1,5 @@
+#include "../game/buddy_profiles.h"
 #include "../game/buddy_service.h"
-
-extern void *DArray_FindInsertionPoint(void *key, char *base, int count, int size,
-                                       int (*compare)(void *, void *), int *found);
-extern void *DArray_FindLinearMatch(void *key, char *base, int count, int size,
-                                    int (*compare)(void *, void *));
 
 /* The index of the item that matches `key`, from `start` on, or -1. With `isSorted` the search is
  * binary. */

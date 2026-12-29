@@ -1,7 +1,5 @@
 #include "../game/ov002_chain.h"
-
-extern void Ov002_DestroyHandCard(int player, int index, const Ov002CardWord *card, int opposing);
-extern void Ov002_RequestRandomHandChoice(int player, int removeCount);
+#include "../game/ov002_request.h"
 
 int Ov002_ResolveElementalHeroAquaNeos(Ov002Effect *effect) {
     int other;

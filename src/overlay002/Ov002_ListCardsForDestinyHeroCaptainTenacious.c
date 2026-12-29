@@ -1,9 +1,9 @@
 #include "game/ov002_areas.h"
 #include "game/ov002_duel.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_list_actions.h"
+#include "game/ov002_summon_rules.h"
 
-extern u32 Ov002_FindCard(u32 copy);
-extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 void Ov002_ListCardsForDestinyHeroCaptainTenacious(int a, int b, int c) {
     u16 n = gOv002_Duel.players[a & 1].slots[c].chain;
     while (n != 0) {

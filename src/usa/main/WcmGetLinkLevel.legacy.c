@@ -1,4 +1,4 @@
-extern int WCMi_GetRssiAverage(void);
+#include "../game/wireless_scan.h"
 
 int WcmGetLinkLevel(void) {
     unsigned int v = WCMi_GetRssiAverage();

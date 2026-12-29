@@ -1,5 +1,6 @@
 /* WM_StartDataSharing: begins to share `stride` bytes from this console and each console in `aids`
  * over a port. The parent starts by sending one empty set, or two when `isDouble`. */
+#include "../game/wm_operations.h"
 #include "../game/wireless_library.h"
 #include <nitro/mi.h>
 #include <nitro/wm.h>
@@ -7,8 +8,6 @@
 
 typedef unsigned short u16;
 
-extern void WmDataSharingReceiveCallback_Child(WmEvent *event);
-extern void WmDataSharingReceiveCallback_Parent(WmEvent *event);
 extern unsigned char Math_CountSetBits(unsigned int x);
 
 int WM_StartDataSharing(WmDataSharing *sharing, unsigned int port, unsigned int aids, int stride,

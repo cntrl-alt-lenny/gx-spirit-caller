@@ -41,8 +41,8 @@ gSave_DuelCounts:
         .global gSave_SpiritStates
 gSave_SpiritStates:
         .space 0x2
-        .global data_021058ee
-data_021058ee:
+        .global gSave_SpiritStates_Rest
+gSave_SpiritStates_Rest:
         .space 0x2
         .global gSave_SpiritStates_Points
 gSave_SpiritStates_Points:

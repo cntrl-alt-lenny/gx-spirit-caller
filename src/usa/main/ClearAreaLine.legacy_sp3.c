@@ -1,6 +1,5 @@
+#include "../game/font_drawing.h"
 #include "game/tile_surface.h"
-
-extern void ClearChar(unsigned char *base, int off, int idx, int, int, unsigned int val, int unit);
 
 void ClearAreaLine(TileSurface *s, unsigned int color, int x, int y, int w, int h) {
     int yy, right, bottom, endy;

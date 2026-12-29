@@ -1,8 +1,6 @@
 /* Drop the fourth column of the projection matrix before copying it to both transforms. */
+#include "../game/display_load.h"
 #include "../game/object3d.h"
-
-extern void G3i_OrthoW_(int top, int bottom, int nearz, int farz, int left, int right, int scale,
-        int load, int *out);
 
 int Object3d_SetOrthographicView(Object3dView *view) {
     int projection[16];

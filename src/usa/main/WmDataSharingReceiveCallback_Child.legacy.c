@@ -1,3 +1,4 @@
+#include "../game/wm_operations.h"
 #include <nitro/mi.h>
 #include <nitro/wm_state.h>
 

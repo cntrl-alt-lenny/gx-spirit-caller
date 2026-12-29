@@ -1,10 +1,6 @@
 #include "game/ov002_effect_steps.h"
-
-extern Ov002CardWord *Ov002_GetListCardByOrder(int order);
-extern void Ov002_DiscardHandCard(int player, int handIndex, int opposing);
-extern int Ov002_ReturnGraveCardToHandOrExtra(Ov002Effect *effect, u32 player, Ov002CardWord *card);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
+#include "game/ov002_events.h"
+#include "game/ov002_piles.h"
 
 /* Discards the whole hand, then returns as many chosen cards from the Graveyard. Nothing comes
  * back if fewer cards can be listed than the hand held. */

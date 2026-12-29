@@ -1,10 +1,9 @@
+#include "game/ov006_scene.h"
 #include "game/destructor.h"
 /* Constructs the menu when the overlay is loaded, and registers its destructor. */
 #include "game/ov006_core.h"
 #include <runtime/sinit.h>
 
-extern void Ov006_ConstructPopup(Popup *popup);
-extern void Ov006_DestroyPopup(Popup *popup);
 extern DestructorNode gOv006_PopupDestructor;
 
 #pragma define_section INIT ".init" abs32 RX

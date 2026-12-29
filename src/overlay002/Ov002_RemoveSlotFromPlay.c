@@ -1,6 +1,5 @@
 #include "game/ov002_chain.h"
-
-extern u32 Ov002_MoveSlotsByEffect(Ov002Effect *arg, u32 mask, int kind, int flags);
+#include "game/ov002_leave_field.h"
 
 /* Requests removal of one slot's card from play. Returns 1 if the slot changed. */
 int Ov002_RemoveSlotFromPlay(Ov002Effect *effect, int player, int slot, int flags) {

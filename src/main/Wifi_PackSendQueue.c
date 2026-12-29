@@ -1,8 +1,7 @@
+#include "game/wifi_link.h"
 #include <nitro/mi.h>
 
 #include "game/wifi_session.h"
-
-extern void SendQueue_FinishPackedMessages(LinkSendList *list);
 
 unsigned int Wifi_PackSendQueue(LinkSendList *list, unsigned char *dst, unsigned int capacity) {
     unsigned int used;

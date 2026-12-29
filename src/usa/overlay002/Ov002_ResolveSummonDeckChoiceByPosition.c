@@ -1,15 +1,10 @@
 #include "../game/ov002_summon.h"
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_LacksPlayerEffect1A1B(int arg);
-extern int Ov002_CanSpecialSummon(int player);
-extern void Ov002_QueueDeckShuffle(int player);
-extern void Ov002_RequestShowOtherDeck(int player);
-extern void Ov002_StartSpecialSummon(int player, Ov002CardWord *card, int faceUp, int position,
-        u32 sourceAndFlags);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp,
-        int sourceAndFlags);
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_request.h"
+#include "../game/ov002_resolve_summon.h"
+#include "../game/ov002_summon_rules.h"
 
 int Ov002_ResolveSummonDeckChoiceByPosition(Ov002Effect *effect) {
     int player = effect->player ^ effect->swapPlayer;

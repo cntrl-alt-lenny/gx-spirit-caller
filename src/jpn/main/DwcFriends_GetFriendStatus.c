@@ -1,12 +1,9 @@
+#include "../game/string_source.h"
 #include "../game/dwc_session.h"
 #include <runtime/string.h>
 
 extern char gDwcStatusMaxPlayersKey[];        /* "SCM" */
 extern char gDwcFriendsPlayerCountKey[];        /* "SCN" */
-
-extern int DwcFriends_GetBuddyStatus(DwcRecord *friendRecord, GpBuddyStatus *status);
-extern int Dwc_ReadDelimitedValue(char *key, char *out, char *text, int sep);
-extern unsigned int strtoul(const char *text, char **end, int base);
 
 /* Only a host reports counts. All three output pointers are optional. */
 unsigned char DwcFriends_GetFriendStatus(DwcRecord *friendRecord, char *maxPlayers, char *playerCount,

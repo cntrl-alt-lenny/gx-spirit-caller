@@ -1,9 +1,7 @@
 #include "../game/ov002_battle.h"
 #include "../game/ov002_turn.h"
-
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_GetBattleCardIdBeforeAliases(Ov002Slot *p);
-extern int Ov002_IsBattleCardEffectEnabled(Ov002BattleCard *p);
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_slot_stats.h"
 
 /* The player's face-up monsters of this id whose effect works and which are not leaving the field.
  * While a battle is worked out, the saved attacker and target count as well. */

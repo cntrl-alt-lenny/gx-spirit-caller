@@ -1,3 +1,4 @@
+#include "../game/ov002_effect_areas.h"
 #include "../game/ov002_view.h"
 #include "../game/ov002_animation.h"
 #include "../game/script_objects.h"
@@ -6,7 +7,6 @@
 /* Ov002_StartScreenCommand writes this cursor as an Ov002BoardLocation. */
 extern struct { char pad0[0x90]; Ov002Selection cursor; } data_ov002_022d1830;
 extern Ov002BoardView gOv002_BoardView;
-extern short gOv002_PictureIndexByArea[][3];
 
 /* Whether the card picture at the board cursor is busy, or its value 0 has bit 0x100. */
 int Ov002_DoesPictureBlockCardText(Ov002Animation *effects) {
@@ -19,7 +19,7 @@ int Ov002_DoesPictureBlockCardText(Ov002Animation *effects) {
     if (cursor.location.area == HAND) {
         pictureIndex = (cursor.location.index - board->hands[cursor.location.player].first) % 3;
     } else {
-        pictureIndex = gOv002_PictureIndexByArea[cursor.location.area][0];
+        pictureIndex = gOv002_AreaNeighbours[cursor.location.area].pictureIndex;
     }
     picture = Script_FindObject((Script *)effects->main, 3, pictureIndex + 0x2e);
     if (Script_IsModelBusy(

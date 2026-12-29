@@ -1,6 +1,5 @@
 #include "game/ov002_ai.h"
-
-extern int Ov002_CountOtherFaceUpMonstersWithSameId(int player, int slot);
+#include "game/ov002_field_counts.h"
 
 /* A face-up own monster shares its name with another face-up monster, on either side. */
 int Ov002_AiRepliesWithAquaChorus(Ov002Effect *effect) {

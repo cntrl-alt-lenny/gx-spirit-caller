@@ -1,8 +1,6 @@
 #include "../game/ov002_board.h"
 #include "../game/ov002_field.h"
 
-extern Ov002BoardCard *Ov002_ScrollToHandCardEntry(Ov002HandView *hand, int index);
-
 /* Field lookups add the index to the area. An index of 256 selects the extra monster row. */
 Ov002BoardCard *Ov002_FetchBoardCardEntry(Ov002BoardEntries *board, int player, int area,
         int index) {

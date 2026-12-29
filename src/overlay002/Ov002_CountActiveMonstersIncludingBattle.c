@@ -1,4 +1,4 @@
-extern int Ov002_CountActiveMonstersOfIncludingBattle(int player, int id);
+#include "game/ov002_field_counts.h"
 
 int Ov002_CountActiveMonstersIncludingBattle(int cardId) {
     return Ov002_CountActiveMonstersOfIncludingBattle(0, cardId) +

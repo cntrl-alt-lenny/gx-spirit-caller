@@ -1,13 +1,12 @@
 #include "../game/ov002_ai_event.h"
 #include "../game/ov002_ai.h"
 #include "../game/ov002_battle.h"
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_prediction.h"
 
 extern unsigned int Card_GetLevel(int id);
 extern int Card_GetAttack(int id);
 extern int Card_IsSpecialSummonOnly(int card);
-extern int Ov002_AiHasDiscardCandidate(int player);
-extern void Ov002_AiGetHighestAttackAndDefense(int player, int *attack, int *defence,
-        int faceUpOnly);
 
 int Ov002_AiRepliesWithRopeOfLife(Ov002Effect *effect) {
     int attack, defence;

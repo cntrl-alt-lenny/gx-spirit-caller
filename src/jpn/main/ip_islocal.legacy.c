@@ -1,7 +1,7 @@
+#include "../game/network_packets.h"
+#include "../game/cps_addresses.h"
 /* ip_islocal: non-zero when ip is the broadcast or loopback address, or
  * lies on the same network as gOwnIpAddress under the mask gSubnetMask. */
-extern unsigned int gSubnetMask;
-extern unsigned int gOwnIpAddress;
 
 int ip_islocal(unsigned int ip) {
     int same = 1;

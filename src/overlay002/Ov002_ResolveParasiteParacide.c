@@ -1,20 +1,18 @@
 #include "game/ov002_summon.h"
 #include "game/ov002_chain.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_costs.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_queue_moves.h"
+#include "game/ov002_resolve.h"
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_slot_stats.h"
+#include "game/ov002_summon_rules.h"
 
-extern int Ov002_FindInHand(int player, u32 copy);
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_FindFreeMonsterZone(int player);
-extern int Ov002_CanSpecialSummon(int player);
 extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effectKey,
         int kindAndParameter,
         unsigned short value);
-extern int Ov002_ReturnSlotToOpposingDeck(Ov002Effect *effect, int player, int slot);
-extern int Ov002_DealEffectDamage(Ov002Effect *effect, int side, int amount);
-extern void Ov002_DestroyHandCard(int player, int index, const Ov002CardWord *card, int opposing);
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
-extern void Ov002_QueueDeckShuffle(int player);
-extern void Ov002_StartSpecialSummon(int player, Ov002CardWord *card, int faceUp, int position,
-        u32 sourceAndFlags);
 
 int Ov002_ResolveParasiteParacide(Ov002Effect *self) {
     if (self->category != 2) {

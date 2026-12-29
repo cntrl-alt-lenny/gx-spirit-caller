@@ -1,19 +1,13 @@
 #include "../game/ov002_effect.h"
 #include "../game/ov002_battle.h"
 #include "game/card_ids.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_slot_effects.h"
 
 extern Ov002BattleDamage gOv002_BattleDamage[];
-extern int Ov002_GetSlotEffectValue(int player, int slot, int effectId);
-extern int Ov002_IsBattleCardEffectEnabled(Ov002BattleCard *card);
-extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
-extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
-extern int Ov002_QueueDestroyCardInBattleBuffer(Ov002Effect *effect, int battleSide);
-extern int Ov002_QueueLoseLifePointsByEffect(int side, int amount, int check, int card);
-extern void Ov002_ApplyBattleDamage(Ov002BattleDamage *damage);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
-extern void Ov002_RecordEvent(int event, u32 details);
 
 /* Offer damage events before applying the two pending amounts and checking the target. */
 int Ov002_ResolveBattleDamage(int player) {

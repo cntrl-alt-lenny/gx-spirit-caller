@@ -1,5 +1,4 @@
-extern int Ov002_CanAttackMonster(int player, int slot, int targetPlayer, int targetSlot,
-        int checkRestrictions);
+#include "game/ov002_attack.h"
 
 int Ov002_CountAttackTargets(int a, int b) {
     int i;

@@ -1,9 +1,7 @@
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_turn.h"
-
-extern int Ov002_AiAnswerEffectPrompt(Ov002Effect *effect);
-extern int Ov002_AskYesNoAboutCard(int question, int copy);
-extern void Ov002_QueueLoseLifePointsAsCost(int player, int amount);
+#include "../game/ov002_ai_event.h"
+#include "../game/ov002_queue.h"
 
 /* With more than 2000 life points, offers to pay 2000. targets[2] keeps the answer. */
 int Ov002_StartOptionalPay2000(Ov002Effect *effect) {

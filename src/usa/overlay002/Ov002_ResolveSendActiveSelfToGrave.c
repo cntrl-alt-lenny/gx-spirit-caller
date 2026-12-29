@@ -1,8 +1,7 @@
 #include "../game/ov002_battle.h"
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_SendSlotToGraveByCardId(int player, int slot, int opposing,
-        unsigned short cardId);
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_resolve_moves.h"
 
 /* Asks to send the card to the graveyard, if it is still in its slot and face up. The move can
  * still turn into a removal from play. */

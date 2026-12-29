@@ -1,13 +1,8 @@
+#include "../game/download_play.h"
 #include "ov004_wifi.h"
 #include "game/mb_player.h"
 
-/* As in game/download_play.h, which does not fit with ov004_wifi.h. */
-typedef void (*MbChildEventCallback)(int child, int state, void *data);
-
 extern void OS_GetOwnerInfo(struct OwnerInfo *out);
-extern void Mb_SetChildEventCallback(MbChildEventCallback callback);
-extern int Mb_SetTransferSizes(int parentPacketSize, int maxChildren);
-extern int Mb_InitWork(void *memory, MbPlayer *owner, u32 gameGroup, u32 groupId, u32 dma);
 
 /* Prepares the host that sends the program, under this console owner's name. Ov004_StartMb starts
  * it later. */

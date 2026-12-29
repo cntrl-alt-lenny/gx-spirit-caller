@@ -1,23 +1,21 @@
+#include "game/ov002_chain_state.h"
 #include "game/ov002_areas.h"
 #include "game/ov002_duel.h"
+#include "game/ov002_queue_moves.h"
+#include "game/ov002_request.h"
+#include "game/ov002_slot_effects.h"
 
 struct Obj {
     u16 id;
     u16 side:1, rest:15;
     u16 pad:2, skip:1, rest4:13;
 };
-struct State { char pad[0x5a8]; int state; };
-extern struct State gOv002_Chain;
 
-extern void *Ov002_GetCardWord(int player, int area, int index);
-extern void Ov002_QueueRemoveFromPlayByHandCopy(int player, Ov002CardWord *card, int flag);
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
-extern void Ov002_RequestRandomHandChoice(int player, int removeCount);
 int Ov002_ResolveLightforceSword(struct Obj *p) {
     Ov002CardWord *node;
     unsigned char kind;
     if (p->skip) return 0;
-    switch (gOv002_Chain.state) {
+    switch (gOv002_Chain.resolveResult) {
     case 0x80:
         if (gOv002_Duel.players[(1 - p->side) & 1].handCount == 0) return 0;
         Ov002_RequestRandomHandChoice(1 - p->side, 0);

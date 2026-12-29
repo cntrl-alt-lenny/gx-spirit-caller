@@ -1,7 +1,8 @@
 #include "../game/ov002_turn.h"
 #include "../game/ov002_battle.h"
+#include "../game/card_text.h"
+#include "../game/ov002_summon_materials.h"
 
-extern int Card_IsMonster(int id);
 extern int Card_IsToken(int id);
 extern int Card_CanSpecialSummonByEffect(int id);
 

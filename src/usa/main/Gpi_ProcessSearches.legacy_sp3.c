@@ -1,6 +1,6 @@
+#include "../game/buddy_profiles.h"
 #include "../game/buddy_service.h"
 
-extern int Gpi_ProcessSearchOperation(GpConnection **connection, GpOperation *operation);
 extern char gGpiOutOfMemoryText[], gGpiSearchIndexAssertText[], gGpiSearchFileName[];
 
 /* One step of each search that is neither done nor being processed already. */

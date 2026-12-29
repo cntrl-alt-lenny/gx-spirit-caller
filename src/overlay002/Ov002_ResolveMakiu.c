@@ -1,11 +1,6 @@
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_effects.h"
-
-extern int Ov002_GetSlotAttack(int player, int slot);
-extern int Ov002_GetSlotDefense(int player, int slot);
-extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
+#include "game/ov002_leave_field.h"
 
 /* Requests destruction of the face-up monsters opposite the target whose DEF is not above the
  * target's ATK. */

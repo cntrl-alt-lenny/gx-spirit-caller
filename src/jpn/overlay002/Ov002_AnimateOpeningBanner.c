@@ -18,7 +18,6 @@ extern void MTX_Rot22_(int *matrix, int sine, int cosine);
 extern void MTX_ScaleApply22(int *in, int *out, int x, int y);
 extern void G2x_SetBGyAffine_(u32 reg, const struct Mtx22 *matrix, int centreX, int centreY, int x,
         int y);
-extern void Ov002_EnableDuelStatus(Ov002DuelStatus *status, int enabled);
 extern char gOv002_MainBg2Transform[], gOv002_MainBg3Transform[], gOv002_SubBg2Transform[],
         gOv002_SubBg3Transform[];          /* the last one is the sub screen's BG3 */
 

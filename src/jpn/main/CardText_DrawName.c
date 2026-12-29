@@ -1,9 +1,6 @@
+#include "../game/card_data.h"
 #include "../game/card_text.h"
 #include <nitro/mi.h>
-
-extern char *Card_GetRubyName(int id);
-extern char *Card_GetName(int id);
-extern void Text_DrawWithRuby(signed char *string, char *tiles, int x, int y, int size);
 
 /* The name occupies a 64-tile strip. Centre short names in the visible part. */
 void CardText_DrawName(void) {

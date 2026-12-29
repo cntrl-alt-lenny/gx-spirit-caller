@@ -1,8 +1,6 @@
 #include "../game/ov002_ai.h"
 #include "../game/ov002_effects.h"
-
-extern int Ov002_GetSlotAttack(int player, int slot);
-extern int Ov002_GetSlotDefense(int player, int slot);
+#include "../game/ov002_slot_stats.h"
 
 /* A face-up opposing monster has more ATK than the highest ATK or DEF on the own side. */
 int Ov002_AiRepliesWithTwoProngedAttack(Ov002Effect *effect) {

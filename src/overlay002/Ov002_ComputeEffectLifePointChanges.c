@@ -1,24 +1,25 @@
+#include "game/ov002_decision_cards.h"
+#include "game/ov002_effect_cards.h"
 #include "game/card_ids.h"
 #include "game/ov002_effect.h"
 #include "game/ov002_duel.h"
+#include "game/card_text.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_costs.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_slot_stats.h"
 
 #include "game/ov002_battle.h"
 
 #include "game/ov002_chain.h"
 
 extern unsigned int Card_GetLevel(int id);
-extern int Card_GetAttack(int id), Card_GetDefence(int id), Card_IsMonster(int id),
-        Card_IsToken(int id), Card_IsElementalHero(int id);
+extern int Card_GetAttack(int id);
+extern int Card_GetDefence(int id);
+extern int Card_IsToken(int id);
+extern int Card_IsElementalHero(int id);
 extern int Card_IsNormalMonster(int id);
-extern int Ov002_GetEquippedSlot(int player, int slot), Ov002_SumSlotEffectValues(int player,
-        int slot, int effectId);
-extern int Ov002_CountFaceUpMonstersOfType(int player, int attr);
-extern int Ov002_CountFaceUpMonstersOfAttribute(int player, int attr);
-extern int Ov002_CountFieldCardsIncludingBattle(int player), Ov002_CountMonsters(int),
-        Ov002_CountSpellsAndTraps(int), Ov002_CountInGraveByType(int player, int),
-        Ov002_GetSlotAttack(int, int);
-extern int Ov002_CountFaceUpMonstersWhere(int player, int (*fn)(int)),
-        Ov002_CountInGraveWhere(int self, int (*cb)(int));
 
 void Ov002_ComputeEffectLifePointChanges(Ov002Effect *self, int *out) {
     int side = self->player ^ self->swapPlayer;
@@ -26,19 +27,19 @@ void Ov002_ComputeEffectLifePointChanges(Ov002Effect *self, int *out) {
     int v, t;
     out[0] = out[1] = 0;
     switch (self->id) {
-    case 0x10f8:
+    case MOOYAN_CURRY:
         out[target] = 200;
         break;
-    case 0x10f9:
+    case RED_MEDICINE:
         out[target] = 500;
         break;
-    case 0x10fa:
+    case GOBLIN_S_SECRET_REMEDY:
         out[target] = 600;
         break;
-    case 0x10fb:
+    case SOUL_OF_THE_PURE:
         out[target] = 800;
         break;
-    case 0x10fc:
+    case DIAN_KETO_THE_CURE_MASTER:
         out[target] = 1000;
         break;
     case MYSTERIOUS_PUPPETEER:
@@ -46,11 +47,11 @@ void Ov002_ComputeEffectLifePointChanges(Ov002Effect *self, int *out) {
     case CHAIN_HEALING:
         out[side] = 500;
         break;
-    case 0x12a2:
+    case SKULL_MARK_LADYBUG:
     case 0x1450:
-    case 0x1451:
+    case DANCING_FAIRY:
     case 0x1455:
-    case 0x1467:
+    case DARK_MAGICIAN_S_TOME_OF_BLACK_MAGIC:
     case BLESSINGS_OF_THE_NILE:
         out[side] = 1000;
         break;
@@ -58,12 +59,12 @@ void Ov002_ComputeEffectLifePointChanges(Ov002Effect *self, int *out) {
     case 0x1793:
         out[side] = 2000;
         break;
-    case 0x137a:
+    case GIFT_OF_THE_MYSTICAL_ELF:
         v = Ov002_CountMonsters(0);
         v += Ov002_CountMonsters(1);
         out[side] = v * 300;
         break;
-    case 0x1757:
+    case WHITE_MAGICIAN_PIKERU:
         out[side] = Ov002_CountMonsters(side) * 400;
         break;
     case 0x19cd:
@@ -72,7 +73,7 @@ void Ov002_ComputeEffectLifePointChanges(Ov002Effect *self, int *out) {
     case SOUL_ABSORPTION:
         out[side] = self->value * 500;
         break;
-    case 0x1a14:
+    case ELEMENTAL_RECHARGE:
         out[side] = Ov002_CountFaceUpMonstersWhere(side, Card_IsElementalHero) * 1000;
         break;
     case 0x1370:
@@ -83,50 +84,50 @@ void Ov002_ComputeEffectLifePointChanges(Ov002Effect *self, int *out) {
     case 0x1877:
         out[1 - side] = 500;
         break;
-    case 0x1322:
-    case 0x137b:
+    case SNATCH_STEAL:
+    case THE_EYE_OF_TRUTH:
     case 0x16f5:
         out[1 - side] = 1000;
         break;
-    case 0x141f:
+    case RAIN_OF_MERCY:
         out[side] = 1000;
         out[1 - side] = 1000;
         break;
     case EMERGENCY_PROVISIONS:
         out[side] = self->targets[0] * 1000;
         break;
-    case 0x15e7:
+    case POISON_OF_THE_OLD_MAN:
         switch (self->targets[2]){case 1:out[side] = 1200;
         break;
         case 2:out[1 - side] = -800;
         break;
         }break;
-    case 0x16a0:
+    case ALTAR_FOR_TRIBUTE:
         if (!Card_IsToken(self->targets[1])&&Card_IsMonster(self->targets[1])) out[side] = Card_GetAttack(self->targets[1]);
         break;
     case CESTUS_OF_DAGLA:
     case 0x1506:
         out[side] = (u16)self->value;
         break;
-    case 0x1aa2:
+    case SURVIVAL_INSTINCT:
         out[side] = self->targets[0] * 400;
         break;
-    case 0x1101:
+    case TREMENDOUS_FIRE:
         out[1 - side] = -1000;
         out[side] = -500;
         break;
-    case 0xfff:
+    case CATAPULT_TURTLE:
     case 0x1855:
-    case 0x18da:
-    case 0x1929:
+    case ROCK_BOMBARDMENT:
+    case SPIRITUAL_FIRE_ART_KURENAI:
     case LINEAR_ACCELERATOR_CANNON:
         out[1 - side] = -self->targets[0];
         break;
-    case 0x10b0:
+    case PRINCESS_OF_TSURUGI:
         side = 1 - side;
         out[side] = Ov002_CountSpellsAndTraps(side) * -500;
         break;
-    case 0x191d:
+    case EBON_MAGICIAN_CURRAN:
         side = 1 - side;
         out[side] = Ov002_CountMonsters(side) * -300;
         break;
@@ -140,18 +141,18 @@ void Ov002_ComputeEffectLifePointChanges(Ov002Effect *self, int *out) {
     case CYBERDARK_KEEL:
         out[1 - side] = -300;
         break;
-    case 0x1627:
+    case MASS_DRIVER:
         out[1 - side] = -400;
         break;
-    case 0x10dd:
-    case 0x11a6:
-    case 0x1355:
-    case 0x13a8:
+    case BLACK_PENDANT:
+    case CANNON_SOLDIER:
+    case MINOR_GOBLIN_OFFICIAL:
+    case WOODLAND_SPRITE:
     case 0x1435:
     case NIGHTMARE_WHEEL:
     case 0x1520:
     case 0x1525:
-    case 0x1565:
+    case TOON_CANNON_SOLDIER:
     case 0x1586:
     case 0x1756:
     case BACKFIRE:
@@ -163,27 +164,27 @@ void Ov002_ComputeEffectLifePointChanges(Ov002Effect *self, int *out) {
     case CHAIN_DETONATION:
         out[1 - side] = -500;
         break;
-    case 0x1637:
-    case 0x1aba:
+    case BOWGANIAN:
+    case ANCIENT_GEAR_TANK:
         out[1 - side] = -600;
         break;
     case 0x158c:
         out[1 - side] = -700;
         break;
-    case 0x14e0:
+    case DRAGONS_GUNFIRE:
     case 0x1702:
     case 0x179b:
         out[1 - side] = -800;
         break;
     case 0x11bc:
-    case 0x1460:
+    case METEOR_OF_DESTRUCTION:
     case STEALTH_BIRD:
     case HAMON_LORD_OF_STRIKING_THUNDER:
     case 0x19f0:
     case SUPER_CONDUCTOR_TYRANNO:
         out[1 - side] = -1000;
         break;
-    case 0x144b:
+    case AMAZON_ARCHER:
         out[1 - side] = -1200;
         break;
     case 0x190a:
@@ -192,16 +193,16 @@ void Ov002_ComputeEffectLifePointChanges(Ov002Effect *self, int *out) {
     case MASKED_CHOPPER:
         out[1 - side] = -2000;
         break;
-    case 0x10fd:
+    case SPARKS:
         out[target] = -200;
         break;
-    case 0x10fe:
+    case HINOTAMA:
         out[target] = -500;
         break;
-    case 0x10ff:
+    case FINAL_FLAME:
         out[target] = -600;
         break;
-    case 0x1100:
+    case OOKAZI:
         out[target] = -800;
         break;
     case MASK_OF_DISPEL:
@@ -217,7 +218,7 @@ void Ov002_ComputeEffectLifePointChanges(Ov002Effect *self, int *out) {
     case LAVA_GOLEM:
         out[side] = -1000;
         break;
-    case 0x118a:
+    case AMEBA:
         out[side] = -2000;
         break;
     case FALLING_DOWN:
@@ -226,21 +227,21 @@ void Ov002_ComputeEffectLifePointChanges(Ov002Effect *self, int *out) {
     case 0x11c9:
         out[1 - side] = 3000;
         break;
-    case 0x12e9:
+    case RAIMEI:
         out[target] = -300;
         break;
-    case 0x1301:
+    case JUST_DESSERTS:
         side = 1 - side;
         out[side] = Ov002_CountMonsters(side) * -500;
         break;
-    case 0x1307:
+    case RESTRUCTER_REVOLUTION:
         out[target] = gOv002_Duel.players[target & 1].handCount * -200;
         break;
-    case 0x161d:
+    case DES_KOALA:
         side = 1 - side;
         out[side] = gOv002_Duel.players[side & 1].handCount * -400;
         break;
-    case 0x1421:
+    case TYPE_ZERO_MAGIC_CRUSHER:
         if (self->targets[0]) out[1 - side] = -500;
         break;
     case DARK_ROOM_OF_NIGHTMARE:
@@ -249,7 +250,7 @@ void Ov002_ComputeEffectLifePointChanges(Ov002Effect *self, int *out) {
     case WAVE_MOTION_CANNON:
         out[1 - side] = self->targets[1] * -1000;
         break;
-    case 0x15f4:
+    case SECRET_BARREL:
         side = 1 - side;
         out[side] = (gOv002_Duel.players[side & 1].handCount + Ov002_CountFieldCardsIncludingBattle(side)) * -200;
         break;
@@ -265,7 +266,7 @@ void Ov002_ComputeEffectLifePointChanges(Ov002Effect *self, int *out) {
         break;
     case SHINATO_KING_OF_A_HIGHER_PLANE:
     case ELEMENTAL_HERO_FLAME_WINGMAN:
-    case 0x18d1:
+    case NITRO_UNIT:
     case 0x193b:
     case ELEMENTAL_HERO_SHINING_FLARE_WINGMAN:
     case 0x19d3:
@@ -298,10 +299,10 @@ void Ov002_ComputeEffectLifePointChanges(Ov002Effect *self, int *out) {
     case INFERNO:
         out[1 - side] = -1500;
         break;
-    case 0x16cc:
+    case FUHMA_SHURIKEN:
         out[1 - side] = -700;
         break;
-    case 0x16dc:
+    case BLASTING_THE_RUINS:
         out[1 - side] = -3000;
         break;
     case 0x16fe:
@@ -310,13 +311,13 @@ void Ov002_ComputeEffectLifePointChanges(Ov002Effect *self, int *out) {
     case 0x1794:
         out[1 - side] = -2000;
         break;
-    case 0x1804:
+    case CEMETARY_BOMB:
         out[target] = gOv002_Duel.players[target & 1].graveCount * -100;
         break;
-    case 0x188b:
+    case D_D_DYNAMITE:
         out[target] = gOv002_Duel.players[target & 1].removedCount * -300;
         break;
-    case 0x1761:
+    case GOBLIN_THIEF:
         out[1 - side] = -500;
         out[side] = 500;
         break;
@@ -328,17 +329,17 @@ void Ov002_ComputeEffectLifePointChanges(Ov002Effect *self, int *out) {
         v = gOv002_Duel.players[side & 1].lifePoints-gOv002_Duel.players[t & 1].lifePoints;
         out[t] = -(v < 0 ? 0 : v);
         break;
-    case 0x1767:
+    case SOLAR_RAY:
         out[1 - side] = Ov002_CountFaceUpMonstersOfAttribute(side, 1) * -600;
         break;
     case MARSHMALLON:
         out[BATTLE.player] = -1000;
         break;
     case 0x174e:
-    case 0x18d7:
+    case KOZAKY_S_SELF_DESTRUCT_BUTTON:
         out[self->valueBit18] = -1000;
         break;
-    case 0x1802:
+    case GREED:
         v = Ov002_SumSlotEffectValues(self->player, self->slot, self->id);
         out[0] = (v & 255) * -500;
         out[1] = (((u16)v >> 8) & 255) * -500;
@@ -351,11 +352,11 @@ void Ov002_ComputeEffectLifePointChanges(Ov002Effect *self, int *out) {
         v = Card_GetAttack(self->id);
         out[self->eventPlayer] = -v;
         break;
-    case 0x1950:
+    case OXYGEDDON:
         out[1 - side] = -800;
         out[side] = -800;
         break;
-    case 0x192c:
+    case MAGICAL_EXPLOSION:
         out[1 - side] = Ov002_CountInGraveByType(side, 22) * -200;
         break;
     case 0x194a:
@@ -405,22 +406,22 @@ void Ov002_ComputeEffectLifePointChanges(Ov002Effect *self, int *out) {
     case 0x1b4f:
         out[1 - side] = Ov002_CountInGraveWhere(side, Card_IsNormalMonster) * -200;
         break;
-    case 0x12e8:
+    case BLUE_MEDICINE:
         out[target] = 400;
         break;
     case 0x1454:
         out[side] = 800;
         break;
-    case 0x1459:
+    case MARIE_THE_FALLEN_ONE:
         out[side] = 200;
         break;
     case NUTRIENT_Z:
         out[side] = 4000;
         break;
-    case 0x175a:
+    case MYSTIK_WOK:
         out[side] = self->targets[2];
         break;
-    case 0x17a5:
+    case CARD_7:
         out[side] = 700;
         break;
     }

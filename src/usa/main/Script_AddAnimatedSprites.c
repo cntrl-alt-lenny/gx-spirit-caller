@@ -1,8 +1,5 @@
+#include "../game/cell_animation.h"
 #include "../game/script_objects.h"
-
-extern Sprite *SpriteList_AddAnimation(int engine, CellAnimation *anim, int *position,
-        unsigned short affineIndex, int doubleSize, void *matrix, int order, int priority,
-        int pictureOffset, int palette, int mode, int mosaic);
 
 int Script_AddAnimatedSprites(ScriptSprite *sprite) {
     int xs[2];

@@ -1,5 +1,6 @@
-/* Vram_BeginSubSpritePaletteLoad: StyleA thunk — global = helper(). (.legacy.c sp2p3) */
-extern int GX_ResetBankForSubOBJExtPltt(void);
+#include "game/vram_banks.h"
+#include "game/vram_reset.h"
+
 extern int gGxSubObjExtPlttLoadBank;
 void Vram_BeginSubSpritePaletteLoad(void) {
     gGxSubObjExtPlttLoadBank = GX_ResetBankForSubOBJExtPltt();

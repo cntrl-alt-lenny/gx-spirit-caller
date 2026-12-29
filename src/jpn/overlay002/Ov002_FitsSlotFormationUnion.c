@@ -1,15 +1,12 @@
 #include "../game/ov002_duel.h"
 #include "../game/ov002_effect.h"
+#include "../game/ov002_effects.h"
+#include "../game/ov002_slot_stats.h"
+#include "../game/ov002_target_slot.h"
 
 /* A record built on the stack for the equip test: the start of an Ov002Effect. */
 
-extern int Ov002_FitsSlotOwnFaceUpTargetByCardRule(Ov002Effect *effect, int player, int slot);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_FitsSlotEquipTarget(Ov002Effect *effect, int player, int slot);
 extern int Card_IsUnion(int id);
-extern int Ov002_CanTargetSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_GetSlotLinkKind(int player, int slot, int sourcePlayer, int sourceSlot);
-extern u16 Ov002_GetTargetSlot(Ov002Effect *, int);
 int Ov002_FitsSlotFormationUnion(Ov002Effect *self, int player, int idx) {
  switch(self->targets[2]) {
  case 1:

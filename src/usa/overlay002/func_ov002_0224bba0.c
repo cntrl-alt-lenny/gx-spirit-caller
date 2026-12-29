@@ -1,7 +1,7 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/ov002_summon_rules.h"
 
 extern unsigned int Card_GetType(int id);
-extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
 
 /* Lists the revivable cards of card type 13 in the grave, without any copy of the asking card. */
 void Ov002_ListCardsForOtherPlantGraveRevival(int player, int card, int unusedArg) {

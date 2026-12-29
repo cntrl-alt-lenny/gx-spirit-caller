@@ -1,6 +1,7 @@
-extern int SysWork_ReturnZeroStub(void);
-extern int Story_GetChapter(void);
-extern int Story_GetPart(void);
+#include "../game/story_chapters.h"
+#include "../game/story_events.h"
+#include "../game/system_calls.h"
+
 extern void *Ov000_LoadScript(int chapter, int part, int duelist, int kind);
 
 void *Story_LoadDuelistScript(int duelist, int mode) {

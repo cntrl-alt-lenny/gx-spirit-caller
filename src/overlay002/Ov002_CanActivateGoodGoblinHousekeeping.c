@@ -1,7 +1,6 @@
 #include "game/ov002_field.h"
 #include "game/ov002_effect.h"
-
-extern int Ov002_CountInGrave(int side, u32 id);
+#include "game/ov002_card_search.h"
 
 int Ov002_CanActivateGoodGoblinHousekeeping(Ov002Effect *effect) {
     u32 inGrave;

@@ -1,11 +1,10 @@
+#include "../game/status_text.h"
 #include "../game/character_tables.h"
 
 #include <runtime/stdio.h>
 #include <runtime/string_compare.h>
 
 #include "../game/server_browser.h"
-
-extern unsigned int gGsServerPingKey[2];              /* "ping" */
 
 /* The value of a key as a number. `fallback` if the server has no such key, or if its value does
  * not start with a digit. The name "ping" gives the server's ping. */

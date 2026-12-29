@@ -1,12 +1,9 @@
+#include "../game/ov002_tables.h"
 #include "../game/ov002_turn.h"
 #include "../game/ov002_battle.h"
-
-extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
-extern int Ov002_CountMonsters(int player);
-extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern int Ov002_QueueChangePosition(int player, int idx, int toggleFace, int minFlipKind, int sourceId,
-        int other);
-extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_slot_stats.h"
 
 int Ov002_StandbyCard4920(int turnPlayer) {
     u32 slot;

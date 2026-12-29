@@ -1,16 +1,12 @@
 #include "game/ov002_effect.h"
 #include "game/ov002_choice_ids.h"
 #include "game/ov002_chain.h"
-
-extern int Ov002_GetFittingSlots(void *effect);
-extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
-extern int Ov002_CanActivateSpecialSummonFromList(Ov002Effect *effect, Ov002Effect *unusedContext);
-extern void Ov002_ShowPrompt(int player, int text);
-extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
-extern Ov002CardWord *Ov002_GetChosenListCard(void);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp,
-        int sourceAndFlags);
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
+#include "game/ov002_activation_summon.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_list_actions.h"
+#include "game/ov002_prompt.h"
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_summon.h"
 
 int Ov002_ResolveDestroyThenSummonFromList(Ov002Effect *effect, Ov002Effect *previous) {
     switch (EFFECTS.resolveResult) {

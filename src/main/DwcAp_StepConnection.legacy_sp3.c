@@ -1,16 +1,9 @@
+#include "game/dwc_ap.h"
+#include "game/dwc_ap_scan.h"
 #include <nitro/os_irq.h>
 
-extern unsigned int DwcAp_GetState(void);
-extern int DwcAp_StartWireless(void);
-extern int DwcAp_StepSearch(void);
 /* A byte parameter changes the narrowing instructions here. */
 extern void DwcAp_SetState(int level);
-extern int DwcAp_StepAssociation(void);
-extern int DwcAp_StepRadioCleanup(void);
-extern unsigned int DwcAp_StepNetworkSetup(void);
-extern int DwcAp_StepErrorCleanup(void);
-extern int DwcAp_CheckOtherSlotNamePrefix(void);
-extern void DwcAp_ReleaseSetupBlocks(void);
 
 int DwcAp_StepConnection(void) {
     unsigned int state;

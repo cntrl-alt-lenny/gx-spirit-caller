@@ -1,3 +1,4 @@
+#include "game/dwc_backup.h"
 #include <nitro/mi.h>
 
 #include "game/dwc_session.h"

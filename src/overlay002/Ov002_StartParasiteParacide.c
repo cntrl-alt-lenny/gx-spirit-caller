@@ -1,6 +1,5 @@
 #include "game/ov002_effect_steps.h"
-
-extern void Ov002_QueueUpdateEffectNodeToClear(int player, int slot, int effectId, int value);
+#include "game/ov002_queue.h"
 
 /* Clears the player effect that Parasite Paracide recorded for this copy; its node stays in the
  * chain. */

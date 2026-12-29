@@ -1,8 +1,7 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_effects.h"
-
-extern int Ov002_CountMonstersInGrave(int player);
-extern int Ov002_GetSlotLevel(int player, int slot);
+#include "game/ov002_card_search.h"
+#include "game/ov002_slot_stats.h"
 
 /* Reply when the opponent has a face-up monster whose level the monsters in the own Grave can
  * pay for. */

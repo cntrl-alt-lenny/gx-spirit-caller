@@ -1,8 +1,9 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/ov002_activation_summon.h"
+#include "../game/ov002_counters.h"
+#include "../game/ov002_summon_rules.h"
 
-extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
-extern int Ov002_GetUncappedSlotCounterCount(int player, int slot); /* the slot's counter, if it is uncapped */
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
+/* Ov002_GetUncappedSlotCounterCount  the slot's counter, if it is uncapped */
 
 /* The card itself must be tributable and have counters, and the Deck must not be empty. */
 int Ov002_CanActivateMiracleJurassicEgg(Ov002Effect *effect, Ov002Effect *context) {

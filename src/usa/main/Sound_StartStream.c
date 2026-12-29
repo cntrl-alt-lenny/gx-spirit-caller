@@ -1,8 +1,13 @@
+#include "../game/sound_capture.h"
+#include "../game/sound_files.h"
+#include "../game/sound_load.h"
+#include "../game/sound_stream.h"
 #include <nitro/mi.h>
 #include "../game/sound.h"
 #include "../game/library_objects.h"
 
-/* A cursor as the set-up loop sees it: its head and the two channels, 12 bytes apart. */
+/* The loop steps from SoundStreamCursor.pos to each channel offset in 12-byte steps.
+ * Starting at channels instead changes the generated loop. */
 typedef struct {
     int pos;
     unsigned short count, block;
@@ -10,19 +15,6 @@ typedef struct {
 } CursorPart;
 
 extern int Mod(int, int);
-extern void *NNS_SndArcGetStrmInfo(int idx);
-extern unsigned int NNS_SndArcGetFileOffset(unsigned int file);
-extern int Sound_AllocStreamChannels(SoundStreamPlayer *player);
-extern void Sound_ReleaseStreamChannels(SoundStreamPlayer *player);
-extern int NNS_SndStrmSetup(SndStrm *p, int format, int waveBuffer, int totalBytes,
-    int timer, int bufferInterval,
-    SndStrmCallback callback, void *arg);
-/* The stream's callback. */
-extern void Sound_QueueStreamRefill(int status, int channelCount, void **buffers,
-                                    unsigned int length, int format, void *arg);
-extern void NNS_SndStrmSetChannelPan(SndStrm *stream, int channel, int pan);
-extern int NNS_SndStrmStart(SndStrm *strm);
-extern void Sound_SetStreamVolume(SoundStreamPlayer *player, int volume, unsigned short frames);
 
 /* Starts a prepared player, from player->pos milliseconds on. Needs the block of the stream's
  * header; returns 0 without it or when the stream cannot be set up. */
@@ -116,7 +108,7 @@ int Sound_StartStream(SoundStreamPlayer *player) {
                 player->end = samples + header->lastBlockSamples;
                 break;
             default:
-                goto done;
+                goto unsupportedWaveType;
             }
             if (Sound_AllocStreamChannels(player)) {
                 MIi_CpuClearFast(0, player->waveBuffer, player->channelCount << 11);
@@ -138,6 +130,6 @@ int Sound_StartStream(SoundStreamPlayer *player) {
             }
         }
     }
-done:
+unsupportedWaveType:
     return result;
 }

@@ -1,3 +1,4 @@
+#include "game/script_views.h"
 #include "game/script_state.h"
 
 int Script_WriteMotionData(int slot, int *src, int count) {

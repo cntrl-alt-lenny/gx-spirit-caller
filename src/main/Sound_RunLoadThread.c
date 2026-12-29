@@ -1,11 +1,10 @@
+#include "game/sound_load.h"
 #include <nitro/os_sync.h>
 #include "game/sound.h"
 
 extern unsigned short gSound_Flags;            /* gSound.flags; 4: the thread is to end */
 extern void (*gSound_LoadThreadSleepCallback)(void *);           /* called before the thread sleeps */
 extern void *gSound_LoadIdleCallbackArg;                     /* its argument */
-
-extern int Sound_ProcessLoadWork(void);
 
 /* The load thread: works until there is nothing left, then sleeps. */
 void Sound_RunLoadThread(void) {

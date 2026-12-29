@@ -2,8 +2,6 @@
 
 #include "game/scene.h"
 
-extern void Overlay_Request(int first, int second, SceneStep start);
-
 /* The callback of a scene mode, asking for its overlays first; 0 for a mode without one. */
 SceneStep Scene_RequestByMode(int mode) {
     int index = gSceneModeTargets[mode];

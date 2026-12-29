@@ -1,11 +1,10 @@
 #include "../game/ov002_field.h"
 #include "game/ov002_extra_cards.h"
 #include "game/ov002_decision_cards.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_list_actions.h"
 
 extern int Card_HasSameName(int first, int second);
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int Ov002_CountActiveCards(int id);
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 
 /* Every Buster Blader in the deck, then in the grave. An active Necrovalley leaves out the grave,
  * unless the player has an active 0x158b. */
@@ -13,7 +12,7 @@ void Ov002_ListCardsForEmblemOfDragonDestroyer(int player, int card, int unusedF
     u32 i;
     int wantedId;                   /* Not set for any other card. */
 
-    if (card == 0x1629) {
+    if (card == EMBLEM_OF_DRAGON_DESTROYER) {
         wantedId = BUSTER_BLADER;
     }
     for (i = 0; i < DUEL.players[player & 1].deckCount; i++) {

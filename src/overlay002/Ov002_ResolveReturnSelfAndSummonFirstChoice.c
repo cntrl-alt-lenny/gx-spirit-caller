@@ -1,8 +1,6 @@
 #include "game/ov002_effect_steps.h"
-
-extern void Ov002_SetChosenListIndex(int index);
-extern int Ov002_ReturnSlotToDeck(Ov002Effect *effect, int player, int slot);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+#include "game/ov002_leave_field.h"
+#include "game/ov002_summon.h"
 
 int Ov002_ResolveReturnSelfAndSummonFirstChoice(Ov002Effect *effect, Ov002Effect *previous) {
     switch (EFFECTS.resolveResult) {

@@ -1,6 +1,4 @@
-extern unsigned int OS_GetArenaLo(unsigned int idx);
-extern unsigned int OS_GetArenaHi(unsigned int idx);
-extern void OS_SetArenaLo(unsigned int idx, unsigned int v);
+#include "../game/system_start.h"
 
 void *OS_AllocFromArenaLo(unsigned int idx, unsigned int size, unsigned int alignment) {
     unsigned int start;

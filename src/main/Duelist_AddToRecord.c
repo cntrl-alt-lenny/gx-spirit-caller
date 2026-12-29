@@ -1,3 +1,4 @@
+#include "game/duelist.h"
 #include "game/system_calls.h"
 
 void Duelist_AddToRecord(int duelist, int result, int change) {

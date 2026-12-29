@@ -43,35 +43,27 @@ int Gt2_BufferOutOfOrderMessage(Gt2Connection *connection, int type, int sequenc
     Gt2_AppendBytes(&connection->receiveBuffer, data, size);
 
     if (count == 0) {
-        if (Gt2_RequestRetransmission(connection, connection->receiveSequence, (unsigned short)(sequence - 1))
-            != 0) {
-            goto done;
+        if (Gt2_RequestRetransmission(connection, connection->receiveSequence,
+                (unsigned short)(sequence - 1)) == 0) {
+            return 0;
         }
-        return 0;
     } else {
         Gt2EarlyMessage *previous;
         unsigned short lastSequence =
             ((Gt2EarlyMessage *)DArray_GetItem(connection->earlyMessages, count))->sequence;
 
         /* Not the last one: the messages before it have been asked for already. */
-        if (lastSequence != sequence) {
-            goto done;
-        }
-
-        previous = DArray_GetItem(connection->earlyMessages, count - 1);
-
-        if ((unsigned short)Gt2_CompareSequences(sequence, previous->sequence) <= 1) {
-            goto done;
-        }
-
-        if (Gt2_RequestRetransmission(connection, (unsigned short)(previous->sequence + 1),
-                          (unsigned short)(sequence - 1))
-            == 0) {
-            return 0;
+        if (lastSequence == sequence) {
+            previous = DArray_GetItem(connection->earlyMessages, count - 1);
+            if ((unsigned short)Gt2_CompareSequences(sequence, previous->sequence) > 1) {
+                if (Gt2_RequestRetransmission(connection, (unsigned short)(previous->sequence + 1),
+                        (unsigned short)(sequence - 1)) == 0) {
+                    return 0;
+                }
+            }
         }
     }
 
-done:
     *isOutOfMemory = 0;
     return 1;
 }

@@ -1,7 +1,6 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_FindInHand(int player, u32 copy);
-extern int Ov002_CountMonsters(int player);
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_field_counts.h"
 
 /* Only in the player's own Standby Phase, for no event after EVENT_END_PHASE, not from the hand,
  * and with a monster on either side. */

@@ -1,6 +1,6 @@
+#include "game/duelist.h"
+#include "game/scene.h"
 #include "game/scene2d.h"
-
-extern int Duelist_ChooseDeck(int duelist, int unused);
 
 /* Set up a single duel with the computer controlling both decks. */
 void Duel_SetUpFixedOpponent(int unused) {

@@ -1,3 +1,4 @@
+#include "../game/nat_session.h"
 #include "../game/network_text.h"
 
 #include "runtime/intrinsics.h"
@@ -10,9 +11,6 @@ typedef unsigned int u32;
 typedef struct { u8 header[6]; u8 type, command; u32 id; u8 kind, value, flag; u8 addr[4]; u8 port[2]; char name[64]; } Packet;
 extern char gGsGameName[];
 extern u32 gGsNatServer1Address, gGsNatServer2Address;
-extern int Gs_GetMilliseconds(void);
-extern u32 GsNat_ChooseLocalAddress(void);
-extern int Runtime_GetStringLength(const char *s);
 void GsNat_SendInitialPackets(GsNatNegotiation *negotiation) {
     u8 buffer[88];
     int len, sock;

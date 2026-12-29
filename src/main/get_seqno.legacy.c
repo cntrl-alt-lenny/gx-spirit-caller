@@ -1,5 +1,7 @@
 /* get_seqno: advance the 64-bit LCG state (state = mul * state + add)
  * and return the new high word. */
+#include "game/secure_session.h"
+
 typedef struct {
     unsigned long long state, mul, add;
 } Lcg;

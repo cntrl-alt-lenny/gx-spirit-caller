@@ -1,19 +1,16 @@
+#include "game/ov002_effect_cards.h"
 #include "../game/ov002_turn.h"
 #include "../game/ov002_chain.h"
+#include "../game/card_text.h"
+#include "../game/ov002_selection.h"
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_slot_stats.h"
 
-enum { COLD_WAVE = 0x1407 };
 enum { ICON_EQUIP = 3, ICON_QUICK_PLAY = 5 };
 
 extern u32 Card_GetType(int id);
 extern unsigned int Card_GetIcon(int id);
-extern int Card_IsMonster(int id);
 extern int Card_IsUsableByEitherPlayer(int id);
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_IsSlotProhibited(int player, int slot);
-extern int Ov002_CanUseFaceUpEffect(Ov002Effect *effect, Ov002Effect *previous);
-extern int Ov002_CanUseFaceUpSlotById(int side, int slot, u16 id);
-extern int Ov002_CanPlaySetSlotById(int side, int slot, int id);
-extern int Ov002_HasPlayerStartedEffect(u16 id);
 
 /* What the local player can do with a Spell or Trap on the field: activate it or nothing. On the other
  * player's side only the face-up cards that both players may use count. */

@@ -1,8 +1,7 @@
+#include "../game/sound_files.h"
 #include <nitro/mi.h>
 
 #include "../game/library_objects.h"
-
-extern SndArc *gSndArcCurrent;
 
 /* Resolve offsets in place. The memory archive requires a FAT even when other offsets are zero. */
 void NNS_SndArcInitOnMemory(SndArc *archive, char *base) {

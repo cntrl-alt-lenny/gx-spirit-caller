@@ -1,7 +1,5 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern void Ov002_QueueChangeCountersByEffect(int player, int slot, int amount, int effectId);
+#include "game/ov002_queue.h"
 
 int Ov002_ResolveAddTwoCountersToFittingSlots(Ov002Effect *effect) {
     int player, slot;

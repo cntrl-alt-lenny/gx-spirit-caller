@@ -1,12 +1,12 @@
 /* Decrypts a record in place, checks its SSL 3.0 MAC and counts it. A wrong MAC sets the state to
  * CPS_SSL_FAILED. Returns the record's size without the MAC. */
+#include "../game/secure_session.h"
 #include <nitro/cps_hash.h>
 #include <nitro/mi.h>
 #include <runtime/string.h>
 
 #include "../game/cps.h"
 
-extern int decrypt(CpsSsl *ssl, u8 *data, int length);
 extern void add1_be8(u8 *end);
 
 int make_plaintext(CpsSsl *ssl, u8 *record) {

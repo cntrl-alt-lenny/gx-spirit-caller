@@ -1,3 +1,4 @@
+#include "../game/duelist.h"
 #include "../game/story_tables.h"
 
 int Duelist_GetDeckChapterTier(int chapter) {

@@ -1,3 +1,4 @@
+#include "../game/model_resources.h"
 #include "../game/library_objects.h"
 
 /* Sets the lights (bits 0-3 of the polygon attributes) of one material of a model. */

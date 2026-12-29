@@ -5,7 +5,6 @@
 #include <nnsys/snd_arc_info.h>
 #include "../game/sound.h"
 
-extern int Sound_AssignWaveArchive(SoundBankInfo *bankInfo, SoundWaveArcInfo *waveArcInfo);
 extern void Sound_FreeBlockLocked(struct SoundArcBlock *block);
 struct FndHeapHead;
 extern unsigned int Heap_GetLargestAlignedSpace(struct FndHeapHead *heap, int alignment);

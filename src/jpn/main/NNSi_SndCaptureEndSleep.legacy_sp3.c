@@ -1,9 +1,8 @@
+#include "../game/sound_capture.h"
+#include "../game/sound_commands.h"
 #include <nitro/mi.h>
 #include <nitro/os_cache.h>
 #include "../game/library_objects.h"
-
-extern SndCapture gNNSi_SndCaptureState;
-extern void SND_StartTimer(int channels, int capture, int alarms, int flags);
 
 /* After sleep: clears both buffers and starts the capture again from the first block. */
 void NNSi_SndCaptureEndSleep(void) {

@@ -1,10 +1,7 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/ov002_choose_targets.h"
 
-/* Is the only target a Spell or Trap on the field, or a Trap Monster? */
-extern int Ov002_TargetsOneSpellOrTrap(Ov002Effect *effect);
 extern unsigned int Card_GetType(int id);
-extern int Ov002_IsTrapMonster(int player, int slot);
-extern int Ov002_IsAlternateEffectTarget(Ov002Effect *effect, int player, int slot);
 
 /* Reply to an opposing Spell that targets one Spell or Trap, if another one could be its target.
  * This card counts as face up during the search. */

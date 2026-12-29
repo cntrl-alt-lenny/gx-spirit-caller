@@ -1,7 +1,6 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_DrawCards(int player, int count);
-extern void Ov002_QueueGainLifePoints(int side, int amount);
+#include "game/ov002_piles.h"
+#include "game/ov002_queue.h"
 
 /* The other player gains the life points only if the draw worked. */
 int Ov002_ResolveUpstartGoblin(Ov002Effect *effect) {

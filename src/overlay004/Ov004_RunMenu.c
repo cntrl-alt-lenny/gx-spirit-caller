@@ -103,13 +103,13 @@ int Ov004_RunMenu(void) {
                             Wireless_SetActivity(LINK_DUEL);
                             scene->step = STEP_DUEL_START;
                             Ov004_ShowStatusText(TEXT_TRANSMITTING);
-                            Duel_SetDeck(Link_IsHost() == 0, &gSave_NamedDeck);
+                            Duel_SetDeck(Link_IsHost() == 0, &gSave.namedDeck);
                             break;
                         case MENU_MATCH:
                             Wireless_SetActivity(LINK_MATCH);
                             scene->step = STEP_DUEL_START;
                             Ov004_ShowStatusText(TEXT_TRANSMITTING);
-                            Duel_SetDeck(Link_IsHost() == 0, &gSave_NamedDeck);
+                            Duel_SetDeck(Link_IsHost() == 0, &gSave.namedDeck);
                             break;
                         case MENU_TRADE:
                             Wireless_SetActivity(LINK_TRADE);

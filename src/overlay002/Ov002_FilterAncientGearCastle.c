@@ -1,13 +1,12 @@
+#include "game/ov002_effect_cards.h"
 #include "game/ov002_battle.h"
 #include "game/ov002_summon.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_slot_stats.h"
 
 /* Interior label at the first slot's counter. */
 extern char gOv002_Duel_SlotCounter[];
-enum { MASK_OF_RESTRICT = 0x13f2 };
-
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
-extern int Ov002_GetHandCardLevel(int side, int copy);
 
 int Ov002_FilterAncientGearCastle(int player, int area, int index) {
     int slot = area + index;
@@ -30,8 +29,7 @@ int Ov002_FilterAncientGearCastle(int player, int area, int index) {
     {
         int level = Ov002_GetHandCardLevel(SUMMON.player, SUMMON.copy);
         int required = (level >= 7 ? 1 : 0) + 1;
-        int playerOffset = (SUMMON.player & 1) * sizeof(Ov002Player);
-        int counters = *(int *)(gOv002_Duel_SlotCounter + playerOffset + slot * sizeof(Ov002Slot));
+        int counters = (int)gOv002_Duel.players[SUMMON.player & 1].slots[slot].counter;
         if ((u32)counters >= (u32)required) {
             return PICK_TARGET_MASK;
         }

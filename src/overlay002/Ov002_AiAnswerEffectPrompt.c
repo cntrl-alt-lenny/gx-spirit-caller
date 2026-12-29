@@ -2,27 +2,15 @@
 #include "game/ov002_effects.h"
 #include "game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
-
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_CountMonsters(int player);
-extern int Ov002_CountSpellsAndTraps(int player);
-extern int Ov002_CountMonstersInHand(int player);
-extern int Ov002_CountInHandAtOrAboveLevel(int player, int level);
-extern int Ov002_GetSlotAttack(int player, int slot);
-extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
-extern int Ov002_IsCardEffectNegated(Ov002Effect *self);
-extern int Ov002_GetCardListArgument(Ov002Effect *self);
-extern int Ov002_CountListableCards(int player, int card, int filter);
-extern int Ov002_GetFittingSlotsInCurrentMode(Ov002Effect *effect);
-extern int Ov002_CountFittingSlotsOf(Ov002Effect *effect, int player);
-extern void Ov002_AiGetMonsterStats(int player, int slot, int *stats);
-extern int Ov002_AiPrefersDiscard(int id, int mode, int includeOptional);
-extern int Ov002_AiIsMultipleAttackMonster(int cardId);
-extern int Ov002_AiCountEnabledMonstersByTest(int player, int (*test)(int));
-extern int Ov002_AiPickEquipTarget(Ov002Effect *effect, int player, int exclude, int allowFallback);
-extern int Ov002_AiPickSlotByScore(int player, unsigned int mask, Ov002AiScore scoreSlot);
-extern int Ov002_AiScoreDefenseMinusAttack(int player, int slotIndex);
-extern int Ov002_AiUsesMagicalBlast(Ov002Effect *effect, int unused);
+#include "game/ov002_ai_event.h"
+#include "game/ov002_ai_targets.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_list_actions.h"
+#include "game/ov002_prediction.h"
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_slot_stats.h"
+#include "game/ov002_summon_rules.h"
 
 /* The computer's answer when it may use an effect: 0 is no. It takes all effects not named here. */
 int Ov002_AiAnswerEffectPrompt(Ov002Effect *effect) {

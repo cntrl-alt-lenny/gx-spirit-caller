@@ -1,9 +1,9 @@
+#include "game/duelist.h"
+#include "game/story_chapters.h"
+#include "game/system_calls.h"
 #include "game/deck.h"
 
-extern int Duelist_GetPerson(int duelist);
-extern int Duelist_GetDeckChapterTier(int chapter);      /* phase for deck selection */
-extern int Story_GetChapter(void);
-extern int Story_GetPart(void);
+/* Duelist_GetDeckChapterTier  phase for deck selection */
 
 int Duelist_ChooseDeck(int duelist, int unused) {
     int person = Duelist_GetPerson(duelist);

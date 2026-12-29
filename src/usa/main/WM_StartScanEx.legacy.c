@@ -2,8 +2,7 @@
 #include "../game/library_objects.h"
 #include "../game/wireless_library.h"
 
-/* The original sends 60 bytes although the known fields end at byte 53. */
-#define SCAN_COMMAND_SIZE 60
+/* WMi_SendCommandDirect copies all 60 bytes. The last field written ends at byte 55. */
 typedef struct {
     unsigned short command, channelList;
     void *scanBuffer;
@@ -12,6 +11,7 @@ typedef struct {
     unsigned short scanType, ssidLength;
     unsigned char ssid[32];
     unsigned short unk34;
+    unsigned char unk38[4];
 } ScanCommand;
 
 extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
@@ -55,7 +55,7 @@ int WM_StartScanEx(WmCallback callback, WcmScanParam *param) {
     command.unk34 = param->unk34;
     command.ssidLength = param->ssidLength;
     MI_CpuCopyBytes(param->ssid, command.ssid, sizeof(command.ssid));
-    result = WMi_SendCommandDirect(&command, SCAN_COMMAND_SIZE);
+    result = WMi_SendCommandDirect(&command, sizeof(command));
     if (result == WM_ERRCODE_SUCCESS) {
         result = WM_ERRCODE_OPERATING;
     }

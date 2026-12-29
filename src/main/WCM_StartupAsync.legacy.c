@@ -1,3 +1,5 @@
+#include "game/wireless_scan.h"
+#include "game/wm_operations.h"
 #include <nitro/os_irq.h>
 #include <nitro/wcm.h>
 #include <nitro/wm_state.h>
@@ -5,11 +7,6 @@
 #include "game/wireless_library.h"
 
 extern WcmWork *gWcmWork;
-
-extern void WcmConfigure(const WcmConfig *config, void (*notify)(void *event));
-extern int WM_Enable(int callback);
-extern void WcmWmcbIndication(WmEvent *event);
-extern void WcmWmcbCommon(WmEvent *event);
 
 /* Starts the wireless library for the manager; WcmWmcbCommon does the steps after the first.
  * `notify` gets every notice, `config` may be NULL. Returns a WCM_RESULT_. */
@@ -68,7 +65,7 @@ int WCM_StartupAsync(const WcmConfig *config, void (*notify)(void *event)) {
         OS_RestoreIrq(irq);
         return WCM_RESULT_FATAL;
     }
-    switch (WM_Enable((int)WcmWmcbCommon)) {
+    switch (WM_Enable(WcmWmcbCommon)) {
     case WM_ERRCODE_OPERATING:
         WcmSetPhase(WCM_PHASE_STARTING);
         gWcmWork->notifyId = WCM_NOTICE_STARTUP;

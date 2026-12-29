@@ -1268,6 +1268,7 @@ src/jpn/overlay004/Ov004_GetTextFlags.legacy_sp3.c:
 src/jpn/overlay004/Ov004_ShowMessageWithName.legacy_sp3.c:
     complete
     .text start:0x021e3730 end:0x021e37f8
+    .rodata start:0x02208d78 end:0x02208d90
 
 src/jpn/overlay004/Ov004_ShowMessage.legacy_sp3.c:
     complete
@@ -1375,43 +1376,8 @@ src/jpn/overlay004/Ov004_MoveKeyboardCursor.legacy_sp3.c:
 
 src/jpn/overlay004/Ov004_ShowKeyboardCursor.legacy_sp3.c:
     complete
-    .text start:0x021e4720 end:0x021e47fc
-
-src/jpn/overlay004/Ov004_SetKeyLit.legacy_sp3.c:
-    complete
-    .text start:0x021e47fc end:0x021e48d8
-
-src/jpn/overlay004/Ov004_SetKeyboardLayout.legacy_sp3.c:
-    complete
-    .text start:0x021e48d8 end:0x021e4964
-
-src/jpn/overlay004/Ov004_PlaceKeyboardRow.legacy_sp3.c:
-    complete
-    .text start:0x021e4964 end:0x021e4c10
-
-src/jpn/overlay004/Ov004_ReadKeyboardButtons.legacy_sp3.c:
-    complete
-    .text start:0x021e4c10 end:0x021e4e3c
-
-src/jpn/overlay004/Ov004_LightKey.legacy_sp3.c:
-    complete
-    .text start:0x021e4e3c end:0x021e4e90
-
-src/jpn/overlay004/Ov004_HandleKeyHeld.legacy_sp3.c:
-    complete
-    .text start:0x021e4e90 end:0x021e5094
-
-src/jpn/overlay004/Ov004_ToggleShift.legacy_sp3.c:
-    complete
-    .text start:0x021e5094 end:0x021e50cc
-
-src/jpn/overlay004/Ov004_ToggleCaps.legacy_sp3.c:
-    complete
-    .text start:0x021e50cc end:0x021e5104
-
-src/jpn/overlay004/Ov004_HandleKeyReleased.legacy_sp3.c:
-    complete
-    .text start:0x021e5104 end:0x021e53ec
+    .text start:0x021e4720 end:0x021e53ec
+    .rodata start:0x02208dec end:0x02208f9c
 
 src/jpn/overlay004/Ov004_HandleKeyTouched.legacy_sp3.c:
     complete
@@ -1929,55 +1895,8 @@ src/jpn/overlay004/Ov004_LightOptionsMenuChoice.legacy_sp3.c:
 
 src/jpn/overlay004/Ov004_MoveOptionsMenuCursor.legacy_sp3.c:
     complete
-    .text start:0x021e9a64 end:0x021e9b04
-
-src/jpn/overlay004/Ov004_LeaveOptionsMenu.legacy_sp3.c:
-    complete
-    .text start:0x021e9b04 end:0x021e9c44
-
-src/jpn/overlay004/Ov004_FadeOutOptionsMenu.legacy_sp3.c:
-    complete
-    .text start:0x021e9c44 end:0x021e9cb4
-
-src/jpn/overlay004/Ov004_CloseOptionsMenu.legacy_sp3.c:
-    complete
-    .text start:0x021e9cb4 end:0x021e9cdc
-
-src/jpn/overlay004/Ov004_HandleOptionsMenuAnswer.legacy_sp3.c:
-    complete
-    .text start:0x021e9cdc end:0x021e9d88
-
-src/jpn/overlay004/Ov004_UpdateOptionsMenu.legacy_sp3.c:
-    complete
-    .text start:0x021e9d88 end:0x021e9d8c
-
-src/jpn/overlay004/Ov004_ReadOptionsMenuInput.legacy_sp3.c:
-    complete
-    .text start:0x021e9d8c end:0x021e9e9c
-
-src/jpn/overlay004/Ov004_RunOptionsMenu.legacy_sp3.c:
-    complete
-    .text start:0x021e9e9c end:0x021e9eb8
-
-src/jpn/overlay004/Ov004_WaitForOptionsMenuBar.legacy_sp3.c:
-    complete
-    .text start:0x021e9eb8 end:0x021e9eec
-
-src/jpn/overlay004/Ov004_WaitForOptionsMenuFade.legacy_sp3.c:
-    complete
-    .text start:0x021e9eec end:0x021e9f38
-
-src/jpn/overlay004/Ov004_FadeInOptionsMenu.legacy_sp3.c:
-    complete
-    .text start:0x021e9f38 end:0x021e9f94
-
-src/jpn/overlay004/Ov004_LoadOptionsMenu.legacy_sp3.c:
-    complete
-    .text start:0x021e9f94 end:0x021ea130
-
-src/jpn/overlay004/Ov004_OpenOptionsMenu.legacy_sp3.c:
-    complete
-    .text start:0x021ea130 end:0x021ea224
+    .text start:0x021e9a64 end:0x021ea224
+    .rodata start:0x02209230 end:0x02209248
 
 src/jpn/overlay004/Ov004_HandleMoveSendingEvent.legacy_sp3.c:
     complete
@@ -2779,6 +2698,7 @@ src/jpn/overlay004/Ov004_FadeInTestFailed.legacy_sp3.c:
 src/jpn/overlay004/Ov004_ShowTestError.legacy_sp3.c:
     complete
     .text start:0x021efa98 end:0x021efe70
+    .rodata start:0x02209368 end:0x02209380
 
 src/jpn/overlay004/Ov004_LoadTestFailed.legacy_sp3.c:
     complete
@@ -3353,55 +3273,8 @@ src/jpn/overlay004/Ov004_LightSlotMenuChoice.legacy_sp3.c:
 
 src/jpn/overlay004/Ov004_MoveSlotMenuCursor.legacy_sp3.c:
     complete
-    .text start:0x021f4f18 end:0x021f5010
-
-src/jpn/overlay004/Ov004_LeaveSlotMenu.legacy_sp3.c:
-    complete
-    .text start:0x021f5010 end:0x021f5170
-
-src/jpn/overlay004/Ov004_FadeOutSlotMenu.legacy_sp3.c:
-    complete
-    .text start:0x021f5170 end:0x021f51e0
-
-src/jpn/overlay004/Ov004_CloseSlotMenu.legacy_sp3.c:
-    complete
-    .text start:0x021f51e0 end:0x021f5208
-
-src/jpn/overlay004/Ov004_HandleSlotMenuAnswer.legacy_sp3.c:
-    complete
-    .text start:0x021f5208 end:0x021f5268
-
-src/jpn/overlay004/Ov004_UpdateSlotMenu.legacy_sp3.c:
-    complete
-    .text start:0x021f5268 end:0x021f526c
-
-src/jpn/overlay004/Ov004_ReadSlotMenuInput.legacy_sp3.c:
-    complete
-    .text start:0x021f526c end:0x021f5414
-
-src/jpn/overlay004/Ov004_RunSlotMenu.legacy_sp3.c:
-    complete
-    .text start:0x021f5414 end:0x021f5430
-
-src/jpn/overlay004/Ov004_WaitForSlotMenuBar.legacy_sp3.c:
-    complete
-    .text start:0x021f5430 end:0x021f5464
-
-src/jpn/overlay004/Ov004_WaitForSlotMenuFade.legacy_sp3.c:
-    complete
-    .text start:0x021f5464 end:0x021f54b0
-
-src/jpn/overlay004/Ov004_FadeInSlotMenu.legacy_sp3.c:
-    complete
-    .text start:0x021f54b0 end:0x021f550c
-
-src/jpn/overlay004/Ov004_LoadSlotMenu.legacy_sp3.c:
-    complete
-    .text start:0x021f550c end:0x021f5600
-
-src/jpn/overlay004/Ov004_OpenSlotMenu.legacy_sp3.c:
-    complete
-    .text start:0x021f5600 end:0x021f5730
+    .text start:0x021f4f18 end:0x021f5730
+    .rodata start:0x022095c8 end:0x02209608
 
 src/jpn/overlay004/Ov004_FreeTestMemory.legacy_sp3.c:
     complete
@@ -4089,47 +3962,8 @@ src/jpn/overlay004/Ov004_WaitBeforeSetupDialogSlidesOut.legacy_sp3.c:
 
 src/jpn/overlay004/Ov004_LightSetupDialogButton.legacy_sp3.c:
     complete
-    .text start:0x021f9fa8 end:0x021fa068
-
-src/jpn/overlay004/Ov004_HideEntriesOffScreen.legacy_sp3.c:
-    complete
-    .text start:0x021fa068 end:0x021fa0f4
-
-src/jpn/overlay004/Ov004_PlaceSetupDialog.legacy_sp3.c:
-    complete
-    .text start:0x021fa0f4 end:0x021fa2a8
-
-src/jpn/overlay004/Ov004_UpdateTimedSetupDialog.legacy_sp3.c:
-    complete
-    .text start:0x021fa2a8 end:0x021fa320
-
-src/jpn/overlay004/Ov004_UpdateSetupDialog.legacy_sp3.c:
-    complete
-    .text start:0x021fa320 end:0x021fa478
-
-src/jpn/overlay004/Ov004_SlideSetupDialogIn.legacy_sp3.c:
-    complete
-    .text start:0x021fa478 end:0x021fa55c
-
-src/jpn/overlay004/Ov004_DimBehindSetupDialog.legacy_sp3.c:
-    complete
-    .text start:0x021fa55c end:0x021fa5bc
-
-src/jpn/overlay004/Ov004_IsSetupDialogOpen.legacy_sp3.c:
-    complete
-    .text start:0x021fa5bc end:0x021fa5d8
-
-src/jpn/overlay004/Ov004_GetSetupDialogAnswer.legacy_sp3.c:
-    complete
-    .text start:0x021fa5d8 end:0x021fa5ec
-
-src/jpn/overlay004/Ov004_CloseSetupDialog.legacy_sp3.c:
-    complete
-    .text start:0x021fa5ec end:0x021fa638
-
-src/jpn/overlay004/Ov004_OpenSetupDialog.legacy_sp3.c:
-    complete
-    .text start:0x021fa638 end:0x021fa990
+    .text start:0x021f9fa8 end:0x021fa990
+    .rodata start:0x02209738 end:0x022097d4
 
 src/jpn/overlay004/Ov004_FindMbChild.legacy_sp3.c:
     complete
@@ -5029,13 +4863,257 @@ src/jpn/overlay004/gOv004_AossFoundNetwork.c:
     complete
     .bss start:0x02292220 end:0x022922e0
 
+src/jpn/overlay004/gOv004_AossMallocFunc.c:
+    complete
+    .bss start:0x02292170 end:0x02292174
+
+src/jpn/overlay004/gOv004_AossStepFunc.c:
+    complete
+    .bss start:0x02292174 end:0x02292178
+
+src/jpn/overlay004/gOv004_AossDriverMemory.c:
+    complete
+    .bss start:0x02292178 end:0x0229217c
+
+src/jpn/overlay004/gOv004_AossFreeFunc.c:
+    complete
+    .bss start:0x0229217c end:0x02292180
+
+src/jpn/overlay004/gOv004_AossMessages.c:
+    complete
+    .bss start:0x02292180 end:0x02292190
+
+src/jpn/overlay004/gOv004_AossMessageQueue.c:
+    complete
+    .bss start:0x02292190 end:0x022921b0
+
 src/jpn/overlay004/bss/data_ov004_bss_02292170.s:
     complete
-    .bss start:0x02292170 end:0x02292220
+    .bss start:0x022921b0 end:0x02292220
+
+src/jpn/overlay004/gOv004_AossWcmWork.c:
+    complete
+    .bss start:0x022922e0 end:0x022922e4
+
+src/jpn/overlay004/gOv004_AossScanMode.c:
+    complete
+    .bss start:0x022922e4 end:0x022922e8
+
+src/jpn/overlay004/gOv004_AossWcmConfig.c:
+    complete
+    .bss start:0x022922e8 end:0x022922ec
+
+src/jpn/overlay004/gOv004_AossJoinMode.c:
+    complete
+    .bss start:0x022922ec end:0x022922f0
+
+src/jpn/overlay004/gOv004_AossDriverState.c:
+    complete
+    .bss start:0x022922f8 end:0x022922fc
+
+src/jpn/overlay004/gOv004_AossWcmHandler.c:
+    complete
+    .bss start:0x022922fc end:0x02292300
+
+src/jpn/overlay004/gOv004_AossJoinDesc.c:
+    complete
+    .bss start:0x02292300 end:0x02292304
+
+src/jpn/overlay004/gOv004_AossJoinKey.c:
+    complete
+    .bss start:0x02292304 end:0x02292308
+
+src/jpn/overlay004/gOv004_AossScanNameBuffer.c:
+    complete
+    .bss start:0x02292310 end:0x02292330
+
+src/jpn/overlay004/gOv004_WarpMallocFunc.c:
+    complete
+    .bss start:0x02292334 end:0x02292338
+
+src/jpn/overlay004/gOv004_WarpWcmConfig.c:
+    complete
+    .bss start:0x02292338 end:0x0229233c
+
+src/jpn/overlay004/gOv004_WarpFreeFunc.c:
+    complete
+    .bss start:0x0229233c end:0x02292340
+
+src/jpn/overlay004/gOv004_WarpStopping.c:
+    complete
+    .bss start:0x02292340 end:0x02292344
+
+src/jpn/overlay004/gOv004_WarpSentSize.c:
+    complete
+    .bss start:0x02292344 end:0x02292348
+
+src/jpn/overlay004/gOv004_WarpNetworkIndex.c:
+    complete
+    .bss start:0x02292348 end:0x0229234c
+
+src/jpn/overlay004/gOv004_WarpExchangeStep.c:
+    complete
+    .bss start:0x0229234c end:0x02292350
+
+src/jpn/overlay004/gOv004_WarpHasJoined.c:
+    complete
+    .bss start:0x02292350 end:0x02292354
+
+src/jpn/overlay004/gOv004_WarpSocketsRunning.c:
+    complete
+    .bss start:0x02292354 end:0x02292358
+
+src/jpn/overlay004/gOv004_WarpJoinKey.c:
+    complete
+    .bss start:0x02292358 end:0x0229235c
+
+src/jpn/overlay004/gOv004_WarpDriverState.c:
+    complete
+    .bss start:0x0229235c end:0x02292360
+
+src/jpn/overlay004/gOv004_WarpStack.c:
+    complete
+    .bss start:0x02292360 end:0x02292364
+
+src/jpn/overlay004/gOv004_WarpMessageSize.c:
+    complete
+    .bss start:0x02292364 end:0x02292368
+
+src/jpn/overlay004/gOv004_WarpStep.c:
+    complete
+    .bss start:0x02292368 end:0x0229236c
+
+src/jpn/overlay004/gOv004_WarpWcmWork.c:
+    complete
+    .bss start:0x0229236c end:0x02292370
+
+src/jpn/overlay004/gOv004_WarpDriverPart.c:
+    complete
+    .bss start:0x02292370 end:0x02292374
+
+src/jpn/overlay004/gOv004_WarpJoinDesc.c:
+    complete
+    .bss start:0x0229237c end:0x02292380
+
+src/jpn/overlay004/gOv004_WarpWantsMac.c:
+    complete
+    .bss start:0x02292380 end:0x02292384
+
+src/jpn/overlay004/gOv004_WarpDriverMemory.c:
+    complete
+    .bss start:0x02292384 end:0x02292388
+
+src/jpn/overlay004/gOv004_WarpJoinMode.c:
+    complete
+    .bss start:0x02292388 end:0x0229238c
+
+src/jpn/overlay004/gOv004_WarpScans.c:
+    complete
+    .bss start:0x0229238c end:0x02292390
+
+src/jpn/overlay004/gOv004_WarpScanMode.c:
+    complete
+    .bss start:0x02292390 end:0x02292394
+
+src/jpn/overlay004/gOv004_WarpThreadStarted.c:
+    complete
+    .bss start:0x02292394 end:0x02292398
+
+src/jpn/overlay004/gOv004_WarpMessageIn.c:
+    complete
+    .bss start:0x02292398 end:0x0229239c
+
+src/jpn/overlay004/gOv004_WarpMessageNext.c:
+    complete
+    .bss start:0x0229239c end:0x022923a0
+
+src/jpn/overlay004/gOv004_WarpScanLimit.c:
+    complete
+    .bss start:0x022923a0 end:0x022923a4
+
+src/jpn/overlay004/gOv004_WarpDriverStarted.c:
+    complete
+    .bss start:0x022923a4 end:0x022923a8
+
+src/jpn/overlay004/gOv004_WarpResult.c:
+    complete
+    .bss start:0x022923a8 end:0x022923ac
+
+src/jpn/overlay004/gOv004_WarpReportFunc.c:
+    complete
+    .bss start:0x022923ac end:0x022923b0
+
+src/jpn/overlay004/gOv004_WarpWcmHandler.c:
+    complete
+    .bss start:0x022923b0 end:0x022923b4
+
+src/jpn/overlay004/gOv004_WarpMessages.c:
+    complete
+    .bss start:0x022923cc end:0x022923dc
+
+src/jpn/overlay004/gOv004_WarpFirstKey.c:
+    complete
+    .bss start:0x022923dc end:0x022923ec
+
+src/jpn/overlay004/gOv004_WarpSocketMutex.c:
+    complete
+    .bss start:0x022923ec end:0x02292404
+
+src/jpn/overlay004/gOv004_WarpScanNameBuffer.c:
+    complete
+    .bss start:0x02292424 end:0x02292444
+
+src/jpn/overlay004/gOv004_WarpPeerName.c:
+    complete
+    .bss start:0x02292444 end:0x02292468
+
+src/jpn/overlay004/gOv004_WarpThread.c:
+    complete
+    .bss start:0x02292468 end:0x02292528
+
+src/jpn/overlay004/gOv004_WarpSettings.c:
+    complete
+    .bss start:0x02292528 end:0x02292610
+
+src/jpn/overlay004/gOv004_WarpReceived.c:
+    complete
+    .bss start:0x02292610 end:0x02292864
+
+src/jpn/overlay004/gOv004_WarpPacket.c:
+    complete
+    .bss start:0x02293064 end:0x02293864
 
 src/jpn/overlay004/bss/data_ov004_bss_02292170_022922e0.s:
     complete
-    .bss start:0x022922e0 end:0x02293aa0
+    .bss start:0x022922f0 end:0x022922f8
+
+src/jpn/overlay004/bss/data_ov004_bss_02292170_022922e0_02292308.s:
+    complete
+    .bss start:0x02292308 end:0x02292310
+
+src/jpn/overlay004/bss/data_ov004_bss_02292170_022922e0_02292330.s:
+    complete
+    .bss start:0x02292330 end:0x02292334
+
+src/jpn/overlay004/bss/data_ov004_bss_02292170_022922e0_02292374.s:
+    complete
+    .bss start:0x02292374 end:0x0229237c
+
+src/jpn/overlay004/bss/data_ov004_bss_02292170_022922e0_022923b4.s:
+    complete
+    .bss start:0x022923b4 end:0x022923cc
+
+src/jpn/overlay004/bss/data_ov004_bss_02292170_022922e0_02292404.s:
+    complete
+    .bss start:0x02292404 end:0x02292424
+
+src/jpn/overlay004/bss/data_ov004_bss_02292170_022922e0_02292864.s:
+    complete
+    .bss start:0x02292864 end:0x02293064
+
+src/jpn/overlay004/bss/data_ov004_bss_02292170_022922e0_02293864.s:
+    complete
+    .bss start:0x02293864 end:0x02293aa0
 
 src/jpn/overlay004/ov004_021dba64.thumb.c:
     complete

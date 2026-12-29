@@ -1,3 +1,4 @@
+#include "../game/ov004_wifi_scene.h"
 #include "ov004_wifi.h"
 
 void *Ov004_AllocTestMemory(int unused, int size) {

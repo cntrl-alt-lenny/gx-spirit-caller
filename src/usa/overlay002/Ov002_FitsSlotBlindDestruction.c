@@ -1,8 +1,7 @@
 #include "../game/ov002_duel.h"
+#include "../game/ov002_slot_stats.h"
 
 struct Self { char pad[8]; u16 value; };
-
-extern int Ov002_GetSlotLevel(int player, int slot);
 
 int Ov002_FitsSlotBlindDestruction(struct Self *self, int player, int idx) {
     int n;

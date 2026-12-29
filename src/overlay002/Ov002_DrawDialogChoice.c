@@ -1,6 +1,9 @@
 struct Ov002ListView;
 #include "game/ov002_dialog.h"
 #include "game/scene2d.h"
+#include "game/card_text.h"
+#include "game/ov002_dialog_text.h"
+#include "game/ov002_list_actions.h"
 
 #include <nitro/mi.h>
 #include <runtime/stdio.h>
@@ -13,19 +16,8 @@ extern char gOv002_HandPromptIndexFormat[];
 extern char gOv002_TypeChoiceFormat[];
 extern char gOv002_AttributeChoiceTextFormat[];
 extern char gOv002_DisabledChoiceFormat[];
-extern void Text_Draw8bppWithPalette(TextState *text, const char *string, char *tiles, int x, int y, int size);
-extern void Text_DrawMixed8bppWithPalette(TextState *text, char *string, char *tiles, int x, int y,
-        int size);
-extern char *DialogText_Get(int index);
-extern char *Card_GetTypeName(int type);
-extern char *Card_GetAttributeName(int attribute);
-extern int Ov002_GetListSelectionLimit(void);
-extern int Ov002_GetVisibleListCardId(int index);
-extern void Ov002_StripDialogColourCodes(char *destination, int text);
-extern int Ov002_IsDialogChoiceEnabled(Ov002Dialog *dialog, int index);
 extern int Ov002_GetDisplayedListCardId(Ov002Dialog *dialog, int index);
 extern int Ov002_GetDisplayedListSelectionOrder(Ov002Dialog *dialog, int index);
-extern void Ov002_DrawListCardDetails(Ov002Dialog *dialog);
 
 /* Draws choice number index of the open prompt; in a card list (mode below 0) it moves to that card. */
 void Ov002_DrawDialogChoice(Ov002Dialog *dialog, int index) {
@@ -123,11 +115,11 @@ void Ov002_DrawDialogChoice(Ov002Dialog *dialog, int index) {
             dialog->index = index;
             if (index < dialog->scroll) {
                 dialog->scroll = index;
-                dialog->bar.top = index;
+                dialog->slider.top = index;
                 Ov002_DrawListCardDetails(dialog);
             } else if (index >= dialog->scroll + DIALOG_VISIBLE_CARDS) {
                 dialog->scroll = index - (DIALOG_VISIBLE_CARDS - 1);
-                dialog->bar.top = index - (DIALOG_VISIBLE_CARDS - 1);
+                dialog->slider.top = index - (DIALOG_VISIBLE_CARDS - 1);
                 Ov002_DrawListCardDetails(dialog);
             }
             if (Ov002_GetListSelectionLimit() > 1 || -dialog->mode == 0x48) {

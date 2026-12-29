@@ -1,7 +1,5 @@
 #include "game/ov002_ai.h"
 
-extern int Ov002_CountFittingSlotsOf(Ov002Effect *effect, int player);
-
 int Ov002_AiHasFlipTargetAfterPlacement(Ov002Effect *effect) {
     int targets;
     u32 player = effect->player & 1;

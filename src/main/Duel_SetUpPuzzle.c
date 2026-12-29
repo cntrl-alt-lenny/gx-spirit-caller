@@ -1,3 +1,4 @@
+#include "game/story_events.h"
 #include "game/scene.h"
 
 /* Prepares gSharedState for a duel puzzle, which the player begins. Duel_RunScene plays it. */

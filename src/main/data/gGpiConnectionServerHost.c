@@ -1,10 +1,5 @@
 #include "game/network_text.h"
 
-/* gGpiConnectionServerHost (64 bytes, main .data, cm-restock-carve-7): opaque 16-word array,
- * real ROM bytes verified via extract/eur/arm9/arm9.bin + cross-checked
- * against config/eur/arm9/relocs.txt for every relocated word (0/16
- * words are relocations to other main addresses, annotated per-word below).
- * Reader: Gpi_OpenConnectionSockets (opaque .word literal load)
- */
+/* Server address used by Gpi_OpenConnectionSockets. */
 
 char gGpiConnectionServerHost[64] = "gpcm.gs.nintendowifi.net";

@@ -1,6 +1,6 @@
 #include "game/script_commands.h"
 
-extern unsigned char gDuelEffectSubDetailUnload[];
+#include "game/script_fragments.h"
 extern u32 gDuelEffectSubDetailPosition[];
 extern u32 gDuelEffectSubDetailAnimation[];
 extern u32 gDuelEffectSubDetailMoveAndFade[];

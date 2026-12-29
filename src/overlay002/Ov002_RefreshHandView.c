@@ -1,8 +1,6 @@
 #include "game/ov002_board.h"
 #include "game/ov002_field.h"
-
-extern int Ov002_IsCardVisible(int player, int area, int index);
-extern void Ov002_InitBoardCard(Ov002BoardCard *card, int cardId, Ov002BoardLocation *location);
+#include "game/ov002_slot_stats.h"
 
 void Ov002_RefreshHandView(Ov002HandView *hand, int index, int clearRevealed) {
     int i;

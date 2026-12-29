@@ -1,8 +1,8 @@
+#include "game/buddy_profiles.h"
 #include "game/buddy_service.h"
 
 extern char gDArrayFileName[];
 extern char gDArrayIndexAssertText[];
-extern void DArray_RemoveSlot(DArray *array, int index);
 
 void DArray_DeleteItem(DArray *array, int index) {
     if (index < 0 || index >= array->count)

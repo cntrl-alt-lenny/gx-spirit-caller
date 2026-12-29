@@ -1,7 +1,5 @@
 #include "game/ov002_command_ids.h"
-
-extern void Ov002_QueueCommand(unsigned short command, unsigned short a,
-                               unsigned short b, unsigned short c);
+#include "game/ov002_queue.h"
 
 void Ov002_QueueSetSlotCounter(int player, int slot, int value) {
     unsigned char slotByte = (unsigned char)slot;

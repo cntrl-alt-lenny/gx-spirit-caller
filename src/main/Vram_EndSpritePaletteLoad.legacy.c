@@ -2,6 +2,7 @@
  * MI_WaitDma with it. Always forwards gGxObjExtPlttBank to
  * GX_SetBankForOBJExtPltt, then clears both gGxObjExtPlttBank and gObjExtPlttAddress.
  */
+#include "game/scene2d.h"
 #include <nitro/gx.h>
 #include <nitro/mi.h>
 

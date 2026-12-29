@@ -1,3 +1,4 @@
+#include "../game/scene.h"
 #include "../game/ov004_core.h"
 
 extern const SceneStep gOv004_WirelessSceneSteps[];   /* the steps of the scene, and 0 */

@@ -1,12 +1,8 @@
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_effect.h"
 #include "../game/ov002_turn.h"
-
-extern void Ov002_QueueShowTargetZone(int player, int area);
-extern int Ov002_FitsZoneBesideFirstTarget(Ov002Effect *effect, int player, int slot);
-
-extern int Ov002_ChoosePlayerFieldTarget(Ov002Effect *self, Ov002Effect *context);
-extern int Ov002_IsTargetPicked(void);
+#include "../game/ov002_choose_targets.h"
+#include "../game/ov002_display_commands.h"
 
 /* Choose a monster on the field, then a zone beside it. */
 int Ov002_ChooseTargetThenAdjacentZone(Ov002Effect *effect, Ov002Effect *context) {

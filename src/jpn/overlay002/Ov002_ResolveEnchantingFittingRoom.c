@@ -1,19 +1,17 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/card_data.h"
+#include "../game/ov002_display_commands.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_piles.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_summon.h"
+#include "../game/ov002_summon_rules.h"
+
+/* Ov002_IsCardVisible  whether a card shows */
 
 extern unsigned int Card_GetLevel(int id);
-extern int Card_GetFrame(int id);
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_IsCardVisible(int player, int area, int index); /* whether a card shows */
-extern int Ov002_CanSpecialSummon(int player);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern void Ov002_QueueShowTargetAtDeckTop(int player);
-extern void Ov002_SendDeckTopToGrave(int a, int b, int c);
-extern void Ov002_QueueFlipDeckTopDisplay(int player);
-extern void Ov002_QueueDeckShuffle(int player);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp,
-        int sourceAndFlags);
 
 /* Goes through the top four cards of the deck: a card of frame 0 and level 3 or less is summoned, or
  * sent to the Graveyard if that is not possible. targets[0..3] keep the four copies, targets[4] whether

@@ -23,7 +23,6 @@ typedef struct {
     unsigned long long seed, multiplier, increment;     /* the step wraps at 64 bits */
 } SceneRandom;
 extern SceneRandom gRandom;
-extern SceneStack gSave_SceneStack;       /* gSave.sceneStack */
 
 extern int Scene_Run(void);
 extern SceneStep Scene_RequestByMode(int mode);
@@ -45,5 +44,28 @@ extern int SysWork_GetNextScene(void);
 extern void SysWork_SetNextScene(int scene);
 extern void Duel_SetUpStory(int duelist, int duelType, int value);
 extern void Duel_SetUpFixedOpponent(int value);     /* handles story duel type 4 */
+
+extern void Main_Init(void);
+extern void Main_RunLoop(void);
+extern void Main_SetTransferPoll(int value);
+extern int Ov004_RunWifiScene(void);
+extern int Ov004_RunWirelessScene(void);
+extern int Ov006_RunReceiveRecipeScene(void);
+extern int Ov006_RunSendRecipeScene(void);
+extern int Ov006_RunSideExchangeScene(void);
+extern int Ov006_RunTradeListScene(void);
+extern int Ov006_RunWifiDeckEditScene(void);
+extern int Ov009_RunPasswordScene(void);
+extern int Ov010_RunPuzzleScene(void);
+extern int Ov021_RunCreditsScene(void);
+extern int Ov023_RunNameEntryScene(void);
+extern void Overlay_Request(int first, int second, SceneStep start);
+extern void Overlay_RunRequest(void);
+extern int Scene_DrawConfirmHint(void);
+extern void Scene_RecordCurrent(void);
+extern int Scene_ReturnToPrevious(void);
+extern void VBlank_HandleInterrupt(void);
+extern void VBlank_SetSoundCallback(void (*callback)(void));
+extern void VBlank_StartInterrupt(void);
 
 #endif /* GAME_SCENE_H_ */

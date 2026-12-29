@@ -1,7 +1,5 @@
 #include "../game/ov002_ai.h"
-
-extern int Ov002_AiCountPriorityMonsterTargets(Ov002Effect *effect, int player, int unused2);
-extern int Ov002_CountFittingSlotsOf(Ov002Effect *effect, int player);
+#include "../game/ov002_ai_targets.h"
 
 int Ov002_AiUsesArmedDragonLV10(Ov002Effect *effect) {
     if (Ov002_AiCountPriorityMonsterTargets(effect, 1 - effect->player, 1) != 0) {

@@ -79,4 +79,6 @@ typedef struct FsFile {
     } arg;                  /* 0x30 */
 } FsFile;                   /* 0x48 bytes */
 
+extern int File_Read(FsFile *file, void *dst, int length);
+
 #endif

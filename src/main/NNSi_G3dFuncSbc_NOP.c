@@ -1,3 +1,4 @@
+#include "game/model_commands.h"
 #include "game/library_objects.h"
 
 /* The command that does nothing but call its callback. */

@@ -1,9 +1,6 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
-extern void Ov002_DisableSlotCopyAndShowNegation(int player, int area, int copy);
-extern int Ov002_DrawCards(int player, int count);
-extern int Ov002_GetFittingSlots(void *effect);
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_piles.h"
 
 int Ov002_ResolveBlockEffectAndApplyFollowUp(Ov002Effect *effect, Ov002Effect *previous) {
     previous->effectNegated = 1;

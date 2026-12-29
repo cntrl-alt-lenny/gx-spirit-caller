@@ -1,7 +1,5 @@
 #include "../game/ov002_battle.h"
-
-extern int Ov002_CanAttackMonster(int player, int slot, int targetPlayer, int targetSlot,
-        int checkRestrictions);
+#include "../game/ov002_attack.h"
 
 /* A replay depends on the whole choice of targets, including the empty slots. */
 void Ov002_SaveAttackChoices(AttackSnapshot *snapshot) {

@@ -1,7 +1,7 @@
 #include "game/ov002_command_ids.h"
+#include "../game/ov002_slot_effects.h"
 
 #include "ov002_core.h"
-extern int Ov002_SlotHasEffectKind(int player, int slot, int effectId, int kind);
 
 void Ov002_QueueRemoveSlotEffectByKind(int player, int slot, int effect, int kind, int all) {
     int r = Ov002_SlotHasEffectKind(player, slot, effect, kind);

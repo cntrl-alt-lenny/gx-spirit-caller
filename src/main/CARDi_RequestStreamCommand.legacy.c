@@ -1,13 +1,10 @@
+#include "game/cps.h"
 #include "game/card_service.h"
 
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 
 extern void func_02000b60(void *unused);
-extern void CARDi_SetTask(void (*task)(CardService *service));
-extern void CARDi_RequestStreamCommandCore(CardService *service);
-
-extern OSThreadInfo gOsThreadInfo;
 
 int CARDi_RequestStreamCommand(unsigned int src, unsigned int dst, unsigned int length,
     void (*callback)(void *), void *arg, int async, int type, int retry, int mode) {

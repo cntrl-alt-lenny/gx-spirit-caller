@@ -1,10 +1,9 @@
 #include "../game/ov002_duel.h"
+#include "../game/ov002_slot_stats.h"
+#include "../game/ov002_summon_rules.h"
 
 struct Self { u16 id; u16 player:1; u16 rest:15; };
 
-extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
-extern unsigned int Ov002_GetSlotAttributeMask(int player, int slot);
-extern unsigned int Ov002_CountSetBits(unsigned int bits);
 int Ov002_CanActivateElementalBurst(struct Self *self) {
     int player;
     int slot;

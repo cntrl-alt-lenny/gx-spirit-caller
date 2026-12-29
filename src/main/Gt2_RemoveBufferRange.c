@@ -1,3 +1,4 @@
+#include "game/buddy_service.h"
 #include <runtime/string.h>
 
 typedef struct {
@@ -9,7 +10,6 @@ typedef struct {
 extern char gGt2BufferStartAssertText[];
 extern char gGt2BufferFileName[];
 extern char gGt2ShortenAssertText[];
-extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 
 void Gt2_RemoveBufferRange(buf_0206133c_t *b, int off, int n) {
     signed char *p;

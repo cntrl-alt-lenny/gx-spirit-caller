@@ -1,10 +1,8 @@
 #include "game/ov002_effect_steps.h"
-
-extern char *Card_GetName(int id);
-extern int Ov002_ChooseFieldTarget(Ov002Effect *effect, Ov002Effect *previous);
-extern int Ov002_IsTargetPicked(void);
-extern int Ov002_AiChooseEffectTarget(Ov002Effect *effect, Ov002Effect *previous, int policy);
-extern void Ov002_FormatText(char *destination, int format, const char *replacement);
+#include "game/card_data.h"
+#include "game/ov002_ai_targets.h"
+#include "game/ov002_choose_targets.h"
+#include "game/ov002_dialog_text.h"
 
 /* targets[2] holds the option. Option 2 takes one target. Options 1 and 3 are the two steps of
  * one choice: a first target while it is 1, then a second one while it is 3. */

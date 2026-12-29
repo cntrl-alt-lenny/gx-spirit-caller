@@ -1,10 +1,10 @@
+#include "../game/ov002_turn_view.h"
 #include "../game/ov002_dialog.h"
+#include "../game/scene2d.h"
 
 extern struct { char pad[0xd4]; int inputDelay; } gOv002_DuelScene;
 extern Ov002Dialog gOv002_Dialog;
-extern int data_ov002_022d008c[];
 struct SoundEntry;
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 
 void Ov002_PressDialogButton(Ov002DialogButton *button) {
     if (button->label >= DIALOG_PREVIOUS) {
@@ -25,7 +25,7 @@ void Ov002_PressDialogButton(Ov002DialogButton *button) {
             Sound_PlayEffect(0x42, -1, 0, 1);
             break;
         case DIALOG_PHASE_BUTTON:
-            if (button->value == data_ov002_022d008c[0x33e]) {
+            if (button->value == data_ov002_022d008c.phase) {
                 Sound_PlayEffect(0x42, -1, 0, 1);
             } else {
                 Sound_PlayEffect(0x3a, -1, 0, 1);

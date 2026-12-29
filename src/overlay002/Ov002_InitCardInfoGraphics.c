@@ -1,6 +1,7 @@
 #include "game/background_load.h"
-extern void *File_Load(const char *path, int alignment, int group);
-extern void Memory_Free(void *block);
+#include "game/ov002_card_info.h"
+#include "game/scene2d.h"
+
 extern char gOv002_TextColourPath[], gOv002_CardInfoNumberFont0Path[], gOv002_CardInfoNumberFont1Path[],
         gOv002_NumFont2Path[], gOv002_InfoIconsPath[];
 

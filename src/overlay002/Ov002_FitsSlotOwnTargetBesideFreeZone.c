@@ -6,8 +6,6 @@
 #include "ov002_core.h"
 #include "game/ov002_effect.h"
 
-extern int Ov002_IsZoneFreeIncludingBattle(int player, int slot);
-
 int Ov002_FitsSlotOwnTargetBesideFreeZone(Ov002Effect *effect, int player, int idx) {
     if (effect->player != player) {
         return 0;

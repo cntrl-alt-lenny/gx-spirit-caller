@@ -1,4 +1,9 @@
-unsigned char gDuelEffectSubDetailUnload[20] = {
-    0x01, 0x05, 0x00, 0xf7, 0xfe, 0xff, 0x00, 0x00, 0x00, 0x00, 0x00, 0x44,
-    0x03, 0x00, 0x00, 0xf2, 0x00, 0x00, 0x00, 0x11,
+#include "../../game/script_commands.h"
+#include "../../game/script_fragments.h"
+
+u32 gDuelEffectSubDetailUnload[5] = {
+    SC_CALCULATE(OPERAND_NUMBER, SC_AND, 1, -2),
+    SC_UNLOAD_MODEL,
+    SC_WAIT(OPERAND_NUMBER, 3),
+    SC_RETURN,
 };

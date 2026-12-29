@@ -1,3 +1,4 @@
+#include "game/wifi_link.h"
 #include "game/wifi_session.h"
 
 /* The library's callback for a friend's status (DwcStatusCallback): passes it on to the game.

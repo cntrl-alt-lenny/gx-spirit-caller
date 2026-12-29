@@ -1,16 +1,10 @@
+#include "../game/socket_service.h"
+#include "../game/socket_config.h"
 #include "../game/message_queues.h"
 
 #include <nitro/os_sync.h>
 
-typedef struct {
-    char _0[0x18];
-    void *(*alloc)(int size);
-} vt_0206c074_t;
-
-extern vt_0206c074_t *gSoclConfig;
-extern void *gSoclCommandPacketBuffer;
 struct CommandPacket;
-extern void SOCLi_FreeCommandPacket(struct CommandPacket *packet);
 
 int SOCLi_StartupCommandPacketQueue(int n) {
     int body = (n * 0x2c + 3) & ~3;

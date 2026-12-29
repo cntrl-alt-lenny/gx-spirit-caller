@@ -1,7 +1,7 @@
+#include "game/font_drawing.h"
 #include "ov004_wifi.h"
 
 extern int NNSi_G2dCalcRequiredOBJ(u32 x, u32 y);
-extern void NNS_G2dCharCanvasInitForOBJ1D(void *canvas, int chars, int width, int height, int bpp);
 
 /* Where the tiles that were given out are; numbers count in steps of four tiles. */
 static inline int GetTileAddress(int display, int tile) {

@@ -1,7 +1,7 @@
+#include "../game/datagrams.h"
+
 struct DArray;
 extern struct DArray *gGsDataRequests;
-extern int DArray_GetCount(void *array);
-extern void *DArray_GetItem(struct DArray *array, int index);
 
 int GsData_FindRequest(int a, int b, int c) {
     int *e;

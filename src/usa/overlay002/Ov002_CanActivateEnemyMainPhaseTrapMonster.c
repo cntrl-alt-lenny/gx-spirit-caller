@@ -1,8 +1,6 @@
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_turn.h"
-
-extern int Ov002_CanActivateSummonTrapMonster(Ov002Effect *effect, Ov002Effect *previous);
-extern int Ov002_IsTrapMonster(int player, int slot);
+#include "../game/ov002_activation_summon.h"
 
 /* Category 0: only in the opponent's Main Phase, if the trap monster can be summoned. Other
  * categories: the source slot must hold a trap monster. */

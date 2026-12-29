@@ -1,4 +1,4 @@
-extern void DwcFriends_FailUpdate(int type, int code);
+#include "../game/dwc_friends.h"
 
 int DwcFriends_CheckBuddyResult(int result) {
     int type;

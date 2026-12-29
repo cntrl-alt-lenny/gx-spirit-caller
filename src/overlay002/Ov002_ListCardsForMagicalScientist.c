@@ -1,13 +1,13 @@
 #include "game/ov002_effect_choices.h"
+#include "game/ov002_summon_rules.h"
 
 extern u32 Card_GetLevel(int id);
 /* Both return 0 for fixed lists of ids. The first also refuses Spirit monsters. */
 extern int Card_CanSpecialSummonByEffect(int id);
 extern int Card_AllowsFusionSummon(int id);
-/* May the player summon a card of this attribute? */
-extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
 
-/* List the cards of Level 6 or lower in the Fusion Deck that pass the three checks above. */
+/* List the cards of Level 6 or lower in the Fusion Deck that these checks let through:
+ * special summon by an effect, Fusion Summon, and the type and attribute rules of the field. */
 void Ov002_ListCardsForMagicalScientist(int player, int unusedCard, int unusedFilter) {
     u32 i;
     int side = player & 1;

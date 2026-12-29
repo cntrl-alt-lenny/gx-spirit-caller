@@ -1,8 +1,8 @@
+#include "../game/cell_animation.h"
 #include "../game/sprite_list.h"
 
 /* Unpack the picture from the file. */
 struct G2dBinaryFile;
-extern int G2d_UnpackPictureBlock(struct G2dBinaryFile *container, void **out);
 
 void *SpriteFile_LoadPicture(void **picture, char *path) {
     void *file = SpriteFile_Load(path);

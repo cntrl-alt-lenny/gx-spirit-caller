@@ -1,12 +1,9 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_GetSlotEffectValue(int player, int slot, int effectId);
-extern int Ov002_FindInHand(int player, u32 copy);
-extern void Ov002_QueueUpdateEffectNodeToClear(int player, int slot, int effectId, int value);
-extern void Ov002_DiscardHandCard(int player, int handIndex, int opposing);
-extern int Ov002_QueueDrawCards(int player, int count, int reason);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_piles.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_queue_moves.h"
 
 /* The other player draws three cards. Effects under this card's id on that player then hold the
  * copies to discard: one is discarded, and its effect cleared, at each call. */

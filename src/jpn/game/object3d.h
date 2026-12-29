@@ -13,6 +13,7 @@
 
 #include "game/types.h"
 #include "memory.h"
+#include "game/matrix44.h"
 #include "game/model_palette.h"
 
 /* The matrix stack of the 3D engine. */
@@ -280,7 +281,7 @@ struct Object3d {
     u16 *paletteBackup;             /* 0x274: the colours before Object3d_AdjustPaletteBrightness */
     int adjustedPalette;
     Object3d *parent;               /* 0x27c: lends its textures and palettes; hides this one too */
-    int *textureMatrices;           /* 0x280: 32 addresses of matrices, one for each material */
+    Matrix44 **textureMatrices;     /* 0x280: 32 matrix pointers, one for each material */
 };                                  /* 0x284 bytes */
 
 typedef struct {
@@ -396,6 +397,7 @@ extern int Object3d_SetOrthographicView(Object3dView *view);
 
 /* Those with an int * take the twelve values of a Matrix43. */
 extern void Object3d_SetIdentityMatrix(int *matrix);
+extern int Object3d_SetTextureMatrixOverride(Object3d *object, int index, Matrix44 *matrix);
 extern void Object3d_CopyMatrix(Matrix43 *src, Matrix43 *dst);
 extern void Object3d_MultiplyMatrices(Matrix43 *a, Matrix43 *b, Matrix43 *dst);
 extern void Object3d_ShiftMatrixBasis(int *matrix, int shift);

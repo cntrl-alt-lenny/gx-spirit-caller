@@ -7,8 +7,6 @@
 struct Script;
 extern unsigned int SysWork_GetBackgroundVariant(void);
 extern int Story_GetDuelEffectVariant(void);
-/* Passed the object, though it does not use it. */
-extern int Ov002_LoadMiniMonsterPalette(Ov002Animation *unusedEffects);
 
 void Ov002_InitDuelEffects(Ov002Animation *effects) {
     int i, set, variant, key;
@@ -38,12 +36,12 @@ void Ov002_InitDuelEffects(Ov002Animation *effects) {
     Script_Start(effects->sub);
     /* The scripts get a set number, looked up in a table of 65 pairs (12 if absent), and a
      * variant of that set. */
-    key = gSharedState.unkb84;
+    key = gSharedState.fieldBackground;
     variant = 0;
     set = 12;
-    for (i = 0; i < 65; i++) {
+    for (i = 0; i < OV002_EFFECT_SET_COUNT; i++) {
         if (key == gOv002_DuelEffectSetByField[i].field) {
-            set = gOv002_DuelPlaceEffectSets[i][0];
+            set = gOv002_DuelEffectSetByField[i].set;
             break;
         }
     }

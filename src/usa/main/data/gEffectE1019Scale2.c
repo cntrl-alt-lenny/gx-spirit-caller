@@ -1,4 +1,7 @@
-unsigned char gEffectE1019Scale2[16] = {
-    0x10, 0x00, 0x2a, 0xf5, 0x00, 0x00, 0x00, 0x11, 0x00, 0x00, 0x00, 0x00,
-    0x00, 0x00, 0x00, 0x00,
+#include "../../game/script_commands.h"
+#include "../../game/script_fragments.h"
+
+u32 gEffectE1019Scale2[4] = {
+    SC_SET(42, 16),
+    SC_RETURN,
 };

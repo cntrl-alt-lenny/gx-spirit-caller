@@ -1,10 +1,7 @@
 #include "../game/ov002_board_copy.h"
 #include "../game/ov002_field.h"
 #include "../game/ov002_view.h"
-
-extern int Ov002_GetRawCardIdAt(int player, int area, int index);
-extern int Ov002_IsCardVisible(int player, int area, int index);
-extern void Ov002_InitBoardCard(Ov002BoardCard *card, int cardId, Ov002BoardLocation *location);
+#include "../game/ov002_slot_stats.h"
 
 void Ov002_AddCardToPileView(Ov002PileView *pile, Ov002BoardCard *src, int onTop) {
     Ov002BoardLocation location;

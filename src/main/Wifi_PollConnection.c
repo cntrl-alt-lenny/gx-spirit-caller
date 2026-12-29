@@ -6,10 +6,9 @@
  *     ldmia sp!, {r3, pc}
  */
 
-extern void Dwc_StepConnection(void);
-extern int Dwc_CheckConnectionCompletion(void);
-
 /* Every caller passes the Wifi_GetSession() object; it is not used here. */
+#include "game/dwc_connections.h"
+
 struct WifiSession;
 int Wifi_PollConnection(struct WifiSession *p) {
     Dwc_StepConnection();

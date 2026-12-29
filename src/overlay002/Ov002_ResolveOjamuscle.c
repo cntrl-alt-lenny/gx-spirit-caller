@@ -1,13 +1,7 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_FitsSlotFaceUpMonsterForMassDestruction(Ov002Effect *effect, int player, int slot);
-extern u32 Ov002_GetSlotMaskWhere(void *effect, Ov002SlotTest test);
-extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern unsigned int Ov002_CountSetBits(unsigned int bits);
-extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource,
-        u16 kindAndParameter,
-        u16 value);
+#include "game/ov002_effects.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_target_monster.h"
 
 /* Tries to give the target 1000 for each slot in the mask that the destruction returns, if it is
  * still there and still fits. */

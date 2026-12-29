@@ -1,7 +1,8 @@
+#include "game/story_chapters.h"
+#include "game/story_events.h"
 #include "game/system_work.h"
 
 extern void *Ov000_LoadChapterScript(int number);
-extern void Story_Advance(unsigned int parts);
 
 void Story_StartChapterScript(void) {
     SavedSystem *system = SAVED_SYSTEM();

@@ -1,5 +1,6 @@
+#include "../game/duelist.h"
+#include "../game/system_calls.h"
 #include "../game/system_work.h"
-extern int Duelist_GetPerson(int duelist);
 struct AreaDuelistCandidate;
 extern void Area_PickDuelists(int category, int, struct AreaDuelistCandidate *out, int *count);
 struct AreaDuelistCandidate {

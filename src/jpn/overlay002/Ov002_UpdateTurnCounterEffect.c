@@ -1,10 +1,10 @@
 #include "game/ov002_ai_cards.h"
 #include "../game/ov002_animation.h"
 #include <runtime/stdio.h>
+#include "../game/scene2d.h"
 
 extern char gOv002_CardPictureNameFormat[];
 struct SoundEntry;
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 
 static inline int contains(int i, Ov002SpriteEffect *p) {
     for (; i < SPRITE_EFFECT_SLOTS; i++, p++) {

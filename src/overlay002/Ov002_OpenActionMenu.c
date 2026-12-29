@@ -1,9 +1,8 @@
 struct Ov002ActionMenu;
 #include "game/ov002_buttons.h"
+#include "game/scene2d.h"
 
 struct SoundEntry;
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
-extern void Ov002_SetActionMenuEntry(struct Ov002ActionMenu *menu, int button, int action);
 
 int Ov002_OpenActionMenu(Ov002ActionMenu *self, int selectFirst) {
     int count;

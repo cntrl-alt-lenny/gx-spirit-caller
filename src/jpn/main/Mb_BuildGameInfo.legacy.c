@@ -1,8 +1,7 @@
+#include "../game/download_images.h"
 #include <nitro/mi.h>
 
 #include "../game/download_play.h"
-
-extern int Mb_CountTextUnits(const unsigned short *text);
 
 /* Fills an MbGameInfo for one game. Without both picture files it is marked as having no picture. */
 void Mb_BuildGameInfo(char *info, const MbProgram *program, void *owner) {

@@ -1,21 +1,25 @@
+#include "../game/buddy_service.h"
+#include "../game/secure_session.h"
 #include <nitro/cps_hash.h>
+#include "../game/cps.h"
 
-extern int  Runtime_GetStringLength(const char *s);
+#define CPS_SSL_RANDOMS_OFFSET 0x34 /* CpsSsl.clientRandom and serverRandom */
 
-void create_ms_sub(void *output, char *a1, char *context) {
-    char local[0x14];
-    void *p;
+void create_ms_sub(void *output, char *label, char *context) {
+    u8 digest[CPS_SHA1_SIZE];
+    void *sha1;
+    void *md5;
 
-    p = context + 0x348;
-    CPSi_sha1_init(p);
-    CPSi_sha1_calc(p, a1, Runtime_GetStringLength(a1));
-    CPSi_sha1_calc(p, context, 0x30);
-    CPSi_sha1_calc(p, context + 0x34, 0x40);
-    CPSi_sha1_result(p, local);
+    sha1 = &((CpsSsl *)context)->sha1;
+    CPSi_sha1_init(sha1);
+    CPSi_sha1_calc(sha1, label, Runtime_GetStringLength(label));
+    CPSi_sha1_calc(sha1, ((CpsSsl *)context)->masterSecret, CPS_SSL_SECRET_SIZE);
+    CPSi_sha1_calc(sha1, context + CPS_SSL_RANDOMS_OFFSET, 2 * CPS_SSL_RANDOM_SIZE);
+    CPSi_sha1_result(sha1, digest);
 
-    p = context + 0x3fc;
-    CPSi_md5_init(p);
-    CPSi_md5_calc(p, context, 0x30);
-    CPSi_md5_calc(p, local, 0x14);
-    CPSi_md5_result(p, output);
+    md5 = &((CpsSsl *)context)->md5;
+    CPSi_md5_init(md5);
+    CPSi_md5_calc(md5, ((CpsSsl *)context)->masterSecret, CPS_SSL_SECRET_SIZE);
+    CPSi_md5_calc(md5, digest, sizeof(digest));
+    CPSi_md5_result(md5, output);
 }

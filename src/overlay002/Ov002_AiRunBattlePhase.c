@@ -1,13 +1,10 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_turn.h"
-
-extern int Ov002_CanStillEnterBattlePhase(int player);
-extern int Ov002_CanFinishAttacking(int player);
-extern int Ov002_AiChooseAttacker(int player, int mandatory);
-extern int Ov002_AiTryBattleCards(int player, int willAttack);
-extern void Ov002_RecordEvent(int event, unsigned int details);
-extern int Ov002_RunBattleStep(int player);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
+#include "game/ov002_attack.h"
+#include "game/ov002_battle.h"
+#include "game/ov002_events.h"
+#include "game/ov002_prediction.h"
+#include "game/ov002_queue.h"
 
 int Ov002_AiRunBattlePhase(void) {
     int player = DUEL.turnPlayer;

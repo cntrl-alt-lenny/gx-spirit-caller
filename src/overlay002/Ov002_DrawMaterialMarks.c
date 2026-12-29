@@ -1,5 +1,7 @@
 #include "game/ov002_oam.h"
 #include "game/angle_tables.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_list_actions.h"
 
 #include "game/ov002_duel.h"
 #include "game/ov002_markers.h"
@@ -12,10 +14,6 @@ typedef unsigned char u8;
 typedef struct { int x,y; } Point;
 typedef struct { u16 side:1, area:5, index:8, pad:2; } Bits;
 typedef struct { u32 attr; u16 tile; u16 pad; } Sprite;
-extern Ov002CardWord *Ov002_GetListCard(int index);
-extern unsigned int Ov002_FindCard(unsigned int copy);
-extern int Ov002_ScrollHandToCard(Ov002HandView *hand, int index);
-extern int Ov002_IsHandIndexInView(Ov002HandView *hand, int index);
 extern void Ov002_GetBoardPosition(Point *out, struct Ov002BoardEntries *board, int player, int area, int index);
 extern void MTX_Rot22_(int *matrix, int a, int b);
 extern void MTX_ScaleApply22(int *in, int *out, int m01, int m23);

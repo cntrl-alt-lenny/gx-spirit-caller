@@ -1,13 +1,10 @@
 #include "game/ov002_battle.h"
 #include "game/ov002_effect_steps.h"
+#include "game/ov002_effects.h"
+#include "game/ov002_request.h"
+#include "game/ov002_resolve.h"
 
 #define MSG_CALL_COIN 0x38
-
-extern int Ov002_AskForCoinChoice(int text);
-extern unsigned int Ov002_Random(unsigned int upperBound);
-extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource,
-        u16 kindAndParameter, u16 value);
-extern void Ov002_RequestCoinToss(int player, int slot, int count, int prediction);
 
 /* On an attack by the other player, a correct coin call links this card to the attacker. */
 int Ov002_ResolveFairyBox(Ov002Effect *effect) {

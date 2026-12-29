@@ -1,8 +1,7 @@
 #include "game/ov002_effect.h"
+#include "game/ov002_field.h"
 
 typedef unsigned char u8;
-
-extern u16 Ov002_GetTargetSlot(Ov002Effect *effect, int index);
 
 /* Reading targetCount directly drops the halfword load and shifts. */
 #define TARGET_COUNT(effect) ((int)((u32)(*(u16 *)((char *)(effect) + 6) << 24) >> 24))

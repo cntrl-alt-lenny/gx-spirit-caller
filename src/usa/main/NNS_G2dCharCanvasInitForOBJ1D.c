@@ -1,3 +1,4 @@
+#include "../game/font_drawing.h"
 #include "../game/display_tables.h"
 
 /* NNS_G2dCharCanvasInitForOBJ1D: looks up two bytes in gObjMaxSizeShifts, by the logarithms of height and width (3 at
@@ -6,12 +7,6 @@
  * Kept as assembly: it uses the clz instruction, which the compiler does not make from plain C. */
 
 #include "game/tile_surface.h"
-
-extern void InitCharCanvas(TileSurface *dst, void *pixels, int width, int height, int bpp,
-        CanvasDraw draw, CanvasFill clear, CanvasClearArea clearArea, int layout);
-extern void DrawGlyph1D(TileSurface *img, G2dFont *font, int x, int y, int n, Glyph *src);
-extern void ClearContinuous(TileSurface *img, unsigned int v);
-extern void ClearArea1D(TileSurface *s, unsigned int color, int x, int y, int w, int h);
 
 asm void NNS_G2dCharCanvasInitForOBJ1D(void *canvas, int chars, int width, int height, int bpp) {
     nofralloc

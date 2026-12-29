@@ -1,5 +1,7 @@
 #include "../game/card_text.h"
 #include "../game/script_load_request.h"
+#include "../game/ov002_animation.h"
+#include "../game/ov002_dialog.h"
 
 struct Ov002Animation;
 struct Ov002Dialog;
@@ -7,12 +9,6 @@ struct Ov002Dialog;
 #include <nitro/mi.h>
 #include <nitro/os_format.h>
 #include <runtime/string.h>
-
-extern CardTextState *CardText_GetState(void);
-extern int Ov002_GetCardPictureOffsets(struct Ov002Animation *unusedEffects, u32 *pictureOffset, u32 *paletteOffset);
-extern int Ov002_IsDialogVisible(struct Ov002Dialog *dialog);
-extern void CardText_SetCard(int id);
-extern void CardText_TurnPage(void);
 
 extern struct Ov002Animation gOv002_DuelEffects;
 extern char gOv002_CardTextPicturePathFormat[];

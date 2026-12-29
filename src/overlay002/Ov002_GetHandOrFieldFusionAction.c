@@ -1,12 +1,6 @@
 #include "game/ov002_battle.h"
 #include "game/ov002_fusion_effect.h"
 
-extern int Ov002_IsZoneUsable(int player, int slot);
-extern int Ov002_FindFreeMonsterZone(int player);
-extern int Ov002_IsSlotProhibited(int player, int slot);
-extern int Ov002_IsCardProhibited(int cardId, int copy);
-extern int Ov002_IsUnaffectedBySpell(int player, int slot, int opposingEffect);
-
 /* Selection filter: allow a monster on the field or a hand card that still fits as Fusion Material
  * and is not chosen yet. With no free monster zone, the first material must free a usable one. */
 int Ov002_GetHandOrFieldFusionAction(int player, int area, int index) {

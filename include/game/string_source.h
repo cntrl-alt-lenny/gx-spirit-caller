@@ -21,4 +21,12 @@ enum {
 /* gErrno after a number that does not fit. */
 #define ERRNO_OUT_OF_RANGE 0x22
 
+extern int __StringRead(void *context, int ch, int action);
+extern double __strtold(int max, CharSource read, void *ctx, int *consumed, int *overflow);
+extern unsigned int __strtoul(int base, int limit, CharSource fn, void *src, int *consumed,
+    int *negative, int *overflow);
+extern int strtol(const char *str, char **endptr, int base);
+extern int strtol10(char *str, char **out);
+extern unsigned int strtoul(const char *str, char **endptr, int base);
+
 #endif

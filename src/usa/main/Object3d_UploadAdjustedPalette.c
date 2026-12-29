@@ -1,4 +1,5 @@
 /* Upload at most one pending palette per call. */
+#include "../game/object_model.h"
 #include <nitro/gx_load.h>
 #include <nitro/os_cache.h>
 

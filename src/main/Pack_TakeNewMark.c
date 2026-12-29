@@ -1,6 +1,5 @@
+#include "game/deck.h"
 #include "game/scene2d.h"
-
-extern void Pack_UpdateState(int pack);
 
 /* Brings the state of a pack up to date, and returns 1 once for a pack that got the new mark when
  * it came on sale (packs 1 to 4 never do). */

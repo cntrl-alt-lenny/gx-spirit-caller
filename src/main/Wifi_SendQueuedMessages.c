@@ -1,6 +1,5 @@
+#include "game/wifi_link.h"
 #include "game/wifi_session.h"
-
-extern int Link_GetLocalPlayerId(void);
 
 /* In a match: packs the waiting messages once the last packet has gone to everyone, and sends it.
  * Player 0 sends to all, the others to player 0 alone. */

@@ -1,3 +1,4 @@
+#include "../game/pxi_callbacks.h"
 #include "../game/card_service.h"
 #include <nitro/mi.h>
 #include <nitro/os_cache.h>
@@ -10,7 +11,6 @@
 
 extern char gCartridgeRomOffset[];    /* the end of gCartridgeState, so of the thread's stack */
 extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
-extern void PXI_SetFifoRecvCallback(int slot, void (*value)(int, unsigned int, int));
 
 static inline void FillMem(void *dst, unsigned int value, unsigned int size) {
     MIi_CpuClearFast(value, dst, size);

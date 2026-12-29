@@ -1,4 +1,4 @@
-/* The first halfword is read even though it does not contribute to the return value. */
+/* The halfword at last supplies the upper 16 bits of the 48-bit result. */
 asm unsigned long long get48bits_3(const unsigned short *last) {
     nofralloc
     ldrh    r1, [r0, #0x0]

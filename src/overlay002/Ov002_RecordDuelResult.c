@@ -1,9 +1,9 @@
 #include "game/scene2d.h"
 #include "game/ov002_turn.h"
 #include "game/ov002_result.h"
+#include "game/ov002_records.h"
 
-/* DUEL_INFO.startingPlayer goes back to gSharedState.firstPlayer after the duel. These values make
- * the next scene decide who begins, as FIRST_PLAYER_... in ov003_core.h. */
+/* These choices leave the next scene to decide who goes first. */
 enum { PICK_WINNER = 2, PICK_PLAYER_SAYS, PICK_OPPONENT_SAYS };
 
 extern u32 gSharedState_DuelWinsInMatch[];

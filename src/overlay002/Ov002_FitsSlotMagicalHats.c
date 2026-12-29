@@ -1,7 +1,6 @@
 #include "game/ov002_effect_steps.h"
 
 extern int Card_IsToken(int id);
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 
 /* An own monster that is no token and does not carry this effect yet. */
 int Ov002_FitsSlotMagicalHats(Ov002Effect *effect, int player, int slot) {

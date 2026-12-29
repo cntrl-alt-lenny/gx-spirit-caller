@@ -1,7 +1,6 @@
 #include "game/ov002_field.h"
-
-extern int Ov002_GetSlotSpellCounterCount(int player, int slot);
-extern void Ov002_QueueChangeCappedCounters(int player, int slot, int change);
+#include "game/ov002_counters.h"
+#include "game/ov002_queue.h"
 
 /* Takes all counters off the face-up cards for which Card_GetMaxCounters has a limit. */
 int Ov002_ResolveExhaustingSpell(void) {

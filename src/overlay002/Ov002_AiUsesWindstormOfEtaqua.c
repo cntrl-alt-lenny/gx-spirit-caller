@@ -1,9 +1,6 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_core.h"
-
-extern void Ov002_AiGetHighestAttackAndDefense(int player, int *attack, int *defence,
-        int faceUpOnly);
-extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats);
+#include "game/ov002_prediction.h"
 
 int Ov002_AiUsesWindstormOfEtaqua(Ov002Effect *effect) {
     int out[11];

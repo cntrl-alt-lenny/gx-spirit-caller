@@ -1,6 +1,5 @@
+#include "game/nat_session.h"
 #include "game/datagrams.h"
-
-extern void GsNat_AcknowledgeResult(GsNatNegotiation *negotiation, SocketAddress *from);
 
 void GsNat_HandleNegotiationResult(GsNatNegotiation *negotiation, GsNatPacket *packet,
     SocketAddress *from) {

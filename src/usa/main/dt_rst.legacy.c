@@ -1,5 +1,6 @@
 /* Takes a segment with RST: closes the socket and wakes its thread if that waits for a connection
  * or for stream data. */
+#include "../game/network_packets.h"
 #include <nitro/os_sync.h>
 
 #include "../game/cps.h"

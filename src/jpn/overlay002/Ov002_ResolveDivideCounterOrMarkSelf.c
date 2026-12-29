@@ -1,6 +1,5 @@
 #include "../game/ov002_effect_steps.h"
-
-extern void Ov002_QueueSetSlotCounter(int player, int slot, int value);
+#include "../game/ov002_queue.h"
 
 /* Takes a tenth of the card's counter. If that is 0x18c3, adds a slot effect of the
  * card's own id; otherwise it becomes the new counter. */

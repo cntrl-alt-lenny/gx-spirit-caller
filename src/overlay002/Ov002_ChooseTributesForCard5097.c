@@ -1,18 +1,14 @@
+#include "game/ov002_effect_cards.h"
+#include "game/ov002_display_cards.h"
 #include "game/ov002_summon.h"
 #include "game/ov002_prompt.h"
+#include "game/card_data.h"
+#include "game/ov002_ai_targets.h"
+#include "game/ov002_dialog_text.h"
+#include "game/ov002_field_selection.h"
+#include "game/ov002_summon_materials.h"
 
 enum { SCREEN_PICK_TRIBUTE = 0x28, SCREEN_CANCEL_TRIBUTES = 0x29 };
-
-enum { GRAND_TIKI_ELDER = 0x13e5, MELCHID_THE_FOUR_FACE_BEAST = 0x13e7 };
-
-extern char *Card_GetName(int id);
-extern void Ov002_ShowPrompt(int player, int text);
-extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
-extern int Ov002_IsTargetPicked(void);
-extern int Ov002_FilterTributeForCard5097(int player, int area, int index);
-extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
-
-extern void Ov002_FormatText(char *destination, int format, const char *replacement);
 
 int Ov002_ChooseTributesForCard5097(void) {
     char message[256], templateText[256];

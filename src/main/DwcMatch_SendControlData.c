@@ -1,8 +1,7 @@
+#include "game/dwc_data.h"
 #include <nitro/os_time.h>
 
 #include "game/dwc_match.h"
-
-extern int DwcData_BeginReliableSend(int type, int playerId, void *data, int size);
 
 /* Sends one of the messages DWC_CONTROL_... and notes the time. DwcMatch_HandleControlData reads
  * them. */

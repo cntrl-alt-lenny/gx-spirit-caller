@@ -1,10 +1,10 @@
 struct Ov002Animation;
 struct Ov002Dialog;
 #include "game/ov002_view.h"
+#include "game/card_text.h"
+#include "game/ov002_animation.h"
+#include "game/ov002_dialog.h"
 
-extern int CardText_Draw(void);
-extern int Ov002_IsDialogVisible(struct Ov002Dialog *dialog);
-extern int Ov002_DoesPictureBlockCardText(struct Ov002Animation *effects);
 extern void G3d_ResetDrawingState(void);
 extern void G3i_OrthoW_(int top, int bottom, int nearz, int farz, int left, int right, int scale, int load,
     int *out);

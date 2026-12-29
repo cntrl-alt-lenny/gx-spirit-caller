@@ -1,18 +1,14 @@
 #include "../game/ov002_field.h"
 #include "game/ov002_effect_cards.h"
 #include "game/card_ids.h"
+#include "../game/ov002_battle.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_slot_stats.h"
 
 enum { OWN_SPELLS = 1, OPPOSING_SPELLS = 2, ALL_SPELLS = OWN_SPELLS | OPPOSING_SPELLS };
 
 #include "../game/ov002_chain.h"
-extern char gOv002_Duel_SlotActive[];
-extern char gOv002_Duel_SlotFlags[];
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_CountEnabledLinksFromPlayer(int player, int slot, int sourceId, int sourcePlayer);
-extern int Ov002_IsEffectMonsterInSlot(int player, int slot);
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_IsFieldSpell(int cardId);
 
 /* Which Spells the monster in this slot is immune to: the OWN_SPELLS and OPPOSING_SPELLS bits.
  */
@@ -33,7 +29,7 @@ int Ov002_GetSpellImmunityMask(int player, int slot) {
     }
     row = (player & 1) * (int)sizeof(Ov002Player);
     slotOffset = slot * (int)sizeof(Ov002Slot);
-    if (*(u16 *)(gOv002_Duel_SlotActive + row + slotOffset) == 0) {
+    if (gOv002_Duel.players[player & 1].slots[slot].faceUp == 0) {
         return 0;
     }
     rowFlags = gOv002_Duel_SlotFlags + row;
@@ -70,7 +66,7 @@ int Ov002_GetSpellImmunityMask(int player, int slot) {
         result |= OWN_SPELLS;
     }
     if (Ov002_IsEffectMonsterInSlot(player, slot) == 0) {
-        if (Ov002_CountActiveCards(0x1667) != 0) {
+        if (Ov002_CountActiveCards(NON_SPELLCASTING_AREA) != 0) {
             return ALL_SPELLS;
         }
         if (Ov002_CountActiveCardsOf(player, DUST_BARRIER, -1) != 0) {

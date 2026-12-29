@@ -1,7 +1,5 @@
 #include "../game/ov002_effect_steps.h"
 
-extern int Ov002_IsTrapMonster(int player, int slot);
-
 /* A card on the effect's own side that is not its source and may be destroyed by it. In a monster
  * zone only a Trap Monster counts. */
 int Ov002_FitsSlotGryphonsFeatherDuster(Ov002Effect *effect, int player, int slot) {

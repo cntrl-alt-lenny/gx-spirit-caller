@@ -1,10 +1,10 @@
 #include "game/ov002_turn.h"
 #include "game/card_ids.h"
+#include "game/ov002_battle.h"
+#include "game/ov002_slot_effects.h"
 
 typedef int (*TurnStep)(void);
 extern TurnStep gOv002_TurnSteps[];
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_RunLastTurn(void);
 
 int Ov002_RunTurnStep(void) {
     TurnStep step;

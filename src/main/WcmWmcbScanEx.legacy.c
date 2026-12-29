@@ -1,3 +1,5 @@
+#include "game/wireless_scan.h"
+#include "game/wm_operations.h"
 #include <nitro/os_cache.h>
 #include <nitro/wcm.h>
 #include "game/library_objects.h"
@@ -7,15 +9,8 @@
 #define SCAN_ROUNDS (WCM_OPTION_SET_SCAN_ROUNDS | WCM_OPTION_SCAN_ROUNDS)
 
 extern WcmWork *gWcmWork;
-extern int WcmCountBits(unsigned int x);
 extern unsigned int OsCountZeroBits(unsigned int bits);     /* the zeros above the highest set bit */
-extern void WcmWmcbEndScan(WmEvent *self);
-/* `line` grows with the place of the call: a line number of the original file (guess). */
-extern void WcmNotifyEx(unsigned short id, unsigned short result, int bssDesc, int detail, int line);
-extern void WcmNotify(int result, int bssDesc, int detail, int line);
-extern unsigned short WcmGetNextScanChannel(int previous);
-extern void WCMi_EntryApList(char *bssDesc, int scanValue);
-extern int WM_EndScan(WmCallback callback);
+extern void WcmNotifyEx(int id, int result, int payload, int detail, int line);
 extern long long _u32_div_f(unsigned int a, unsigned int b);    /* the remainder is the high half */
 
 /* The scan of one channel has ended. While searching it lists and reports what was found and goes

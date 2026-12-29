@@ -1,9 +1,9 @@
 #include "../game/ov002_animation.h"
+#include "../game/scene2d.h"
 
 enum { COIN_SPRITE = 8 };
 
 struct SoundEntry;
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 
 static inline int highHalf(unsigned int packed) {
     return (unsigned short)(packed >> 16);

@@ -1,5 +1,14 @@
 #include "game/ov002_battle.h"
 #include "game/card_ids.h"
+#include "game/ov002_effects.h"
+#include "game/ov002_events.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_slot_effects.h"
+
+/*
+ * Ov002_RefreshBattleStats  Refresh battle stats.
+ * Ov002_CalculateLiveBattleDamage  Calculate damage and destruction.
+ */
 
 typedef union {
     u16 stats[2];
@@ -11,21 +20,12 @@ extern int gOv002_BattleSides_Defending[]; /* mode */
 extern int gOv002_BattleStats_Attack[]; /* atk */
 extern int gOv002_BattleStats_Defense[]; /* def */
 extern int gOv002_BattleDestroyed[]; /* destroy */
+/* Separate addresses for mode, atk, def and destroy keep the original indexed loads. */
 #define SIDE_FIELD(label, offset) (*(int *)((char *)(label) + (offset)))
 #define DESTROYED(side) SIDE_FIELD(gOv002_BattleDestroyed, (side) * (int)sizeof(Ov002BattleCard))
 extern int Card_GetFlipKind(int id);
-extern int Ov002_HaveBattleParticipantsChanged(void);
-extern void Ov002_RefreshBattleStats(int apply); /* Refresh battle stats. */
-extern void Ov002_CalculateLiveBattleDamage(int apply); /* Calculate damage and destruction. */
-extern int Ov002_GetSlotLinkKind(int player, int slot, int sourcePlayer, int sourceSlot);
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void Ov002_QueueAddSlotEffect(
         int player, int slot, unsigned short effectKey, int kindAndParameter, unsigned short value);
-extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
-extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
-extern void Ov002_RecordEvent(int event, u32 details);
 
 /* Resolve damage in stages so effects can change the cards before the final comparison. */
 int Ov002_ResolveDamageCalculation(int player) {

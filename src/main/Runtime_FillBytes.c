@@ -1,3 +1,5 @@
+#include "game/runtime_string.h"
+
 void Runtime_FillBytes(unsigned char *dst, int value, unsigned int size)
 {
     unsigned int word = (unsigned char)value;

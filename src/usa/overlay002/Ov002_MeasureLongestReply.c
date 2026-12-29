@@ -1,14 +1,13 @@
 #include "../game/ov002_dialog.h"
 #include <nitro/g2.h>
+#include "../game/ov002_dialog_text.h"
+#include "../game/ov002_list_actions.h"
 
 typedef unsigned int u32;
 
 #include "../game/scene2d.h"
-extern int Ov002_GetVisibleListCardId(int index);
-extern void Ov002_StripDialogColourCodes(char *destination, int text);
+
 extern int Runtime_GetStringLength(char *plainText);
-extern void Text_InitArea(TextState *text, int width, int height);
-extern char *DialogText_Get(int index);
 extern void Text_Draw8bppWithPalette(TextState *text, const char *string, char *tiles, int c, int e, int size);
 
 int Ov002_MeasureLongestReply(Ov002Dialog *self) {

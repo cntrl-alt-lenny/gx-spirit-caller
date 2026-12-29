@@ -1,21 +1,18 @@
 #include "game/ov002_chain.h"
 #include "game/ov002_turn.h"
+#include "game/card_data.h"
+#include "game/card_text.h"
+#include "game/ov002_ai_event.h"
+#include "game/ov002_dialog_text.h"
+#include "game/ov002_duel_link.h"
+#include "game/ov002_field_selection.h"
+#include "game/ov002_prompt.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_summon.h"
 
 extern unsigned int gOv002_ChainReplyLineBreak;
-extern char *Card_GetName(int id);
-extern int Card_IsMonster(int id);
-extern int Ov002_AskForReply(int text, int replyMode);
-extern void Ov002_SendShortLinkMessage(int message, int first, int second, int third);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern int Ov002_HasChainReply(Ov002Effect *link, int player, int applyFilter);
-extern void Ov002_ActivateSelectedFieldCard(int previous);
-extern void Ov002_ActivateSelectedHandMonster(int previous);
-extern void Ov002_PlaceSelectedSpellOrTrap(int activate, int reply, void *previous);
-extern void Ov002_StartLocalSelection(int kind);
-extern int Ov002_AiChooseChainReply(int player, Ov002Effect *link);
-extern void Ov002_CopyDialogText(char *destination, unsigned int text);
-extern void Ov002_AppendDialogText(char *destination, unsigned int text);
-extern void Ov002_FormatText(char *destination, int format, const char *replacement);
+extern void Ov002_ActivateSelectedFieldCard(Ov002Effect *previous);
+extern void Ov002_ActivateSelectedHandMonster(Ov002Effect *previous);
 
 int Ov002_RunChainReply(Ov002Effect *link, int side) {
     char prompt[256];
@@ -100,7 +97,7 @@ int Ov002_RunChainReply(Ov002Effect *link, int side) {
         switch (DUEL.selectedArea) {
         case HAND:
             if (Card_IsMonster(DUEL.selectedId)) {
-                Ov002_ActivateSelectedHandMonster((int)link);
+                Ov002_ActivateSelectedHandMonster(link);
             } else {
                 Ov002_PlaceSelectedSpellOrTrap(1, 1, link);
             }
@@ -111,7 +108,7 @@ int Ov002_RunChainReply(Ov002Effect *link, int side) {
         case REMOVED:
             break;
         default:
-            Ov002_ActivateSelectedFieldCard((int)link);
+            Ov002_ActivateSelectedFieldCard(link);
             break;
         }
         if (DUEL.selectionDone != 0) {

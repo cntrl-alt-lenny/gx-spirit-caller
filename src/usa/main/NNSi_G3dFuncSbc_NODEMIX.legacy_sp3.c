@@ -1,3 +1,6 @@
+#include "../game/display_load.h"
+#include "../game/model_commands.h"
+#include "../game/node_mix_cache.h"
 #include <nitro/g3.h>
 #include <nitro/mi.h>
 #include <nnsys/g3d_ge.h>
@@ -7,42 +10,15 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef int s32;
 typedef long long s64;
-typedef struct {
-    s32 m[4][4];
-} Mtx44;
 
 typedef struct {
     s32 m[4][3];
 } Mtx43;
 
 typedef struct {
-    s32 m[3][3];
-} Mtx33;
-/* One cache record is a Mtx44 followed by a Mtx33 (0x64 bytes, 64 records from
- * gG3dNodeMixMtxCache to gG3dGeBuffer). gG3dNodeMixCache_Normal is the Mtx33 of record 0, so
- * indexing it walks the same records from there. */
-typedef struct {
-    Mtx44 pos;
-    Mtx33 nrm;
-} CachedMtx;
-
-typedef struct {
-    Mtx33 nrm;
-    Mtx44 nextPos;
-} CachedNrm;
-
-typedef struct {
     Mtx43 invPos;
     Mtx33 invNrm;
 } EnvelopeMtx;
-struct Resource {
-    char pad[0x10];
-    int envelopeOffset;
-};
-extern CachedMtx gG3dNodeMixMtxCache[];
-extern CachedNrm gG3dNodeMixCache_Normal[];
-extern void G3_MultMtx33(const void *matrix);
-extern void G3_MultMtx43(const void *matrix);
 extern int G3X_GetVectorMtx(int *out);
 #define REG_MTX_MODE (*(volatile u32 *)0x04000440)
 #define REG_MTX_STORE (*(volatile u32 *)0x0400044c)
@@ -71,7 +47,7 @@ static inline void addNormal(Mtx33 *sum, const Mtx33 *src, s64 weight) {
 
 /* Blend position and normal matrices. Cache each joint after applying its inverse bind matrix. */
 void NNSi_G3dFuncSbc_NODEMIX(G3dRenderState *ctx) {
-    struct Resource *res = (struct Resource *)ctx->renderObj->model;
+    G3dModel *res = ctx->renderObj->model;
     u8 *pc = ctx->pc;
     EnvelopeMtx *envelope = (EnvelopeMtx *)((u8 *)res + res->envelopeOffset);
     u32 count = pc[2];
@@ -94,11 +70,11 @@ void NNSi_G3dFuncSbc_NODEMIX(G3dRenderState *ctx) {
     REG_MTX_MODE = 2;
     for (i = 0; i < count; i++) {
         u32 jointIndex = entry[1];
-        int cached = isBitSet(ctx->unkcc, jointIndex);
+        int cached = isBitSet(ctx->nodeMixCached, jointIndex);
 
         mtx = &gG3dNodeMixMtxCache[jointIndex].pos;
         if (!cached) {
-            setBit(ctx->unkcc, jointIndex);
+            setBit(ctx->nodeMixCached, jointIndex);
             REG_MTX_RESTORE = entry[0];
             REG_MTX_MODE = 1;
             G3_MultMtx43(&envelope[jointIndex].invPos);
@@ -126,7 +102,8 @@ void NNSi_G3dFuncSbc_NODEMIX(G3dRenderState *ctx) {
         sum.pos.m[3][0] += (weight * mtx->m[3][0]) >> 12;
         sum.pos.m[3][1] += (weight * mtx->m[3][1]) >> 12;
         sum.pos.m[3][2] += (weight * mtx->m[3][2]) >> 12;
-        nrm = &gG3dNodeMixCache_Normal[jointIndex].nrm;
+        /* The literal points past the first position matrix. Index within the whole cache. */
+        nrm = (Mtx33 *)((u32)&gG3dNodeMixMtxCache[0].nrm + jointIndex * sizeof(CachedMtx));
         entry += 3;
         if (!cached) {
             while (G3X_GetVectorMtx(&nrm->m[0][0]) != 0) {

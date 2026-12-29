@@ -1,8 +1,7 @@
 #include "game/ov002_effect_steps.h"
-
-extern void Ov002_QueueSetSlotCounter(int player, int slot, int value);
-extern void Ov002_RequestCardPromptWithValue(int player, int effectId, int value);
-extern void Ov002_RequestAttribute(int player, int effectId, int count, int allowedAttributes);
+#include "game/ov002_choose_targets.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_request.h"
 
 int Ov002_ChooseAttribute(Ov002Effect *effect) {
     switch (EFFECTS.choiceState) {

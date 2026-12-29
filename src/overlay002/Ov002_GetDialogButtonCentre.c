@@ -5,8 +5,6 @@ struct Point {
     int y;
 };
 
-extern void Ov002_GetDialogButtonSize(Ov002DialogButton *button, int *width, int *height);
-
 void Ov002_GetDialogButtonCentre(struct Point *out, Ov002DialogButton *button) {
     struct Point centre;
     int width, height;

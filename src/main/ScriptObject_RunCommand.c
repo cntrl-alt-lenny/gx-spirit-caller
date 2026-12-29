@@ -1,9 +1,5 @@
+#include "game/script_views.h"
 #include "game/script_state.h"
-
-/* Replace the script in the given slot, or the current one when slot is null. */
-extern int Script_ReplaceObjects(Script *obj, u32 *list);
-extern int ScriptObject_Calculate(ScriptObjectState *object, int operation, int index, int right);
-extern int ScriptObject_Compare(ScriptObjectState *object, u32 flags, int index, int right);
 
 enum {
     CMD_CALL = 0x10,

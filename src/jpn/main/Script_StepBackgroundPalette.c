@@ -1,7 +1,5 @@
+#include "../game/script_layers.h"
 #include "../game/script_objects.h"
-
-extern int Script_UploadBackgroundPalette(ScriptBackground *background, void *colours, int offset,
-    int size);
 
 /* Repeat a pulse from the original colours towards white (positive) or black (negative) and back. */
 int Script_StepBackgroundPalette(ScriptBackground *background) {

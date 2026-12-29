@@ -30,7 +30,7 @@ unsigned int CPS_Resolve(char *name) {
             if (active[j]) {
                 address = resolve_sub(name, gDnsServers[j], id[j]);
                 if (address != 0 && address != -1) {
-                    goto done;
+                    goto addressFound;
                 }
                 if (address == -1) {
                     active[j] = 0;
@@ -38,7 +38,7 @@ unsigned int CPS_Resolve(char *name) {
             }
         }
     }
-done:
+addressFound:
     if (address == -1) {
         address = 0;
     }

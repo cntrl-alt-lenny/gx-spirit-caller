@@ -1,10 +1,8 @@
 /* Dwc_HostFriendMatch: wait for friends to join a match with playerCount players. Return 0 if this
  * console is not logged in or busy. */
+#include "game/dwc_connections.h"
 #include "game/dwc_session.h"
 
-extern void Dwc_ClearConnections(void);
-extern void Dwc_HandleMatchResult(int error, int isCancelled, int isSelf, int isHost,
-                                  int friendIndex, void *unused);
 extern void DwcMatch_StartHosting(int maxMembers, DwcMatchedCallback callback, void *arg,
                                   DwcNewPeerCallback newPeerCallback, void *newPeerArg);
 

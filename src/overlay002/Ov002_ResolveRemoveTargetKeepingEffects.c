@@ -1,10 +1,7 @@
 #include "game/ov002_effect_steps.h"
+#include "game/ov002_leave_field.h"
 
 extern int Card_IsToken(int id);
-extern int Ov002_GetSlotController(int player, int slot, int keptOnly);
-extern int Ov002_RemoveSlotAndKeepEffects(Ov002Effect *effect, int player, int slot, int flags);
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
 
 int Ov002_ResolveRemoveTargetKeepingEffects(Ov002Effect *effect) {
     int player, slot;

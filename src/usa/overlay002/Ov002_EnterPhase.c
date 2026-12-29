@@ -1,9 +1,10 @@
 #include "../game/ov002_command.h"
+#include "../game/ov002_battle.h"
+#include "../game/ov002_end_phase.h"
+#include "../game/ov002_screen.h"
+#include "../game/ov002_turn.h"
 
-extern void Ov002_ExpirePhaseLinks(void);
-extern void Ov002_ClearBattleEffects(void);
 #include "../game/ov002_screen_command.h"
-extern int Ov002_IsScreenCommandBusy(int screen);
 
 void Ov002_EnterPhase(int phase) {
     int player = COMMAND_PLAYER;

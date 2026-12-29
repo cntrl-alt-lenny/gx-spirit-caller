@@ -1,3 +1,5 @@
+#include "../game/buddy_service.h"
+
 typedef struct {
     char _0[0x8];
     int  key;
@@ -5,8 +7,6 @@ typedef struct {
 
 struct DArray;
 extern struct DArray *gGsNatNegotiations;
-extern int DArray_GetCount(void *array);
-extern void *DArray_GetItem(struct DArray *array, int index);
 
 entry_02065fa8_t *GsNat_FindNegotiation(int key) {
     entry_02065fa8_t *e;

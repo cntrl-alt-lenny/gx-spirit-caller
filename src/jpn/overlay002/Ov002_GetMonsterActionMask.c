@@ -1,20 +1,23 @@
 #include "../game/ov002_turn.h"
 #include "../game/ov002_chain.h"
+#include "../game/card_text.h"
+#include "../game/ov002_attack.h"
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_slot_stats.h"
+#include "../game/ov002_summon.h"
+#include "../game/ov002_summon_rules.h"
+
+/*
+ * Ov002_HasNoAttacksLeft  Has it no attack left?
+ * Ov002_HasAttackOption  Has it a legal attack?
+ */
 
 /* Bit n offers selected action n. Ov002_ChooseAttacker handles action 0, the attack, and
  * Ov002_DispatchSelectedAction the others. Actions 8 and 9 both change the battle position: 8 is
  * offered in defence position, 9 in attack position. */
 enum { ATTACK_MASK = 1, FLIP_SUMMON_MASK = 0x20, TO_ATTACK_MASK = 0x100, TO_DEFENCE_MASK = 0x200 };
 
-extern int Card_IsMonster(int id);
 extern int Card_IsUsableByEitherPlayer(int cardId); /* May the other player use this card too? */
-extern int Ov002_IsSlotProhibited(int player, int slot);
-extern int Ov002_CanChangeBattlePosition(int player, int slot);
-extern int Ov002_CanFlipSummon(int a, int b);
-extern int Ov002_HasNoAttacksLeft(int player, int slot); /* Has it no attack left? */
-extern int Ov002_HasAttackOption(int player, int slot, int mode); /* Has it a legal attack? */
-extern int Ov002_CanUseFaceUpEffect(Ov002Effect *effect, Ov002Effect *previous);
-extern int Ov002_HasPlayerStartedEffect(u16 id);
 
 /* What the local player can do with a monster. On the other side of the field that is only the
  * effect of a card that both players may use. */

@@ -1,6 +1,5 @@
+#include "game/sound_capture.h"
 #include "game/sound_state.h"
-
-extern int Snd_IsCaptureActive(void);
 
 /* gSound.defs read through its address: the plain member swaps two stack slots. */
 #define DEFS (*(SoundDef **)&gSound.defs)

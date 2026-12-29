@@ -1,7 +1,8 @@
 #include "game/ov002_areas.h"
 #include "../game/ov002_duel.h"
+#include "../game/ov002_list.h"
+#include "../game/ov002_list_actions.h"
 
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 void Ov002_ListCardsForExactIdInHandOrDeck(int player, int unused, int card) {
     unsigned idx = 0;
     if (gOv002_Duel.players[player & 1].handCount > idx) {

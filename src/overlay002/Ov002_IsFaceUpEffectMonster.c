@@ -1,6 +1,5 @@
 #include "game/ov002_chain.h"
-
-extern int Ov002_IsEffectMonsterInSlot(int player, int slot);
+#include "game/ov002_slot_stats.h"
 
 /* Slot filter: a face-up card in a monster zone that Ov002_IsEffectMonsterInSlot accepts. */
 int Ov002_IsFaceUpEffectMonster(Ov002Effect *unusedEffect, int player, int slot) {

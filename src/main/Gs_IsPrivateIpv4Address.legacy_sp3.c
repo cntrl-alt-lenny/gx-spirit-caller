@@ -1,3 +1,5 @@
+#include "game/gs_sockets.h"
+
 int Gs_IsPrivateIpv4Address(unsigned int *addr) {
     unsigned int v = *addr;
     int a;

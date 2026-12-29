@@ -1,12 +1,12 @@
+#include "game/sound_capture.h"
+#include "game/sound_load.h"
+#include "game/sound_playback.h"
 #include "game/library_objects.h"
 
 #include "game/sound.h"
 
 extern int data_0219d068;
 extern const short gSndVolumeTenthDb[128];
-extern int Sound_StepLinearRamp(SoundRamp *a);
-extern void NNS_SndStrmSetVolume(SndStrm *strm, int volume);
-extern void NNS_SndStrmSetChannelPan(SndStrm *stream, int channel, int pan);
 
 void Sound_UpdateStreams(void) {
     int i;

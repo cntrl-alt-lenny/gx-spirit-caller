@@ -1,3 +1,4 @@
+#include "../game/script_layers.h"
 #include "../game/script_objects.h"
 
 int Script_ClearSharedObjects(void) {

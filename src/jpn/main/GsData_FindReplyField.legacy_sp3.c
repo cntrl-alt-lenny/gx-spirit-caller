@@ -1,3 +1,4 @@
+#include "../game/gs_data.h"
 #include <runtime/string_compare.h>
 #include "../game/reply_key.h"
 

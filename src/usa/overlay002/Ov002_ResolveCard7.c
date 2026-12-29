@@ -1,10 +1,8 @@
 #include "../game/ov002_chain.h"
-
-extern int Ov002_ResolveLifePointChanges(Ov002Effect *effect, Ov002Effect *unusedPrevious);
-extern int Ov002_CountFaceUpCardsOfExcept(int player, int cardId, int exceptSlot);
-extern int Ov002_DrawCards(int player, int count);
-extern int Ov002_GetFittingSlots(void *effect);
-extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_piles.h"
+#include "../game/ov002_resolve.h"
 
 int Ov002_ResolveCard7(Ov002Effect *effect, Ov002Effect *previous) {
     if (effect->category == 2) {

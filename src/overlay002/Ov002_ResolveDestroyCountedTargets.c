@@ -1,16 +1,12 @@
 #include "game/ov002_effect_steps.h"
+#include "game/ov002_dialog_text.h"
+#include "game/ov002_display_commands.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_resolve_moves.h"
 
 extern int Card_IsElementalHero(int id);
 extern int Card_IsElementalOrDestinyHero(int id);
-extern int Ov002_CountFaceUpMonstersWhere(int player, int (*fn)(int));
-extern int Ov002_GetCopyEffectValue(int copy, int effectId);
-extern int Ov002_CountFaceUpSlotMatches(int player, int cardId);
-extern int Ov002_CountSlotsWhere(Ov002Effect *effect, Ov002SlotTest test);
-extern int Ov002_EffectFitsUnmarkedSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_IsTargetPicked(void);
-extern void Ov002_QueueShowTargetSlot(int player, int area);
-extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
-extern void Ov002_FormatDialogNumber(char *destination, const char *format, int value);
 
 int Ov002_ResolveDestroyCountedTargets(Ov002Effect *effect) {
     char buffer[256];

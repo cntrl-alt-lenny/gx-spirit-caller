@@ -1,3 +1,4 @@
+#include "game/wm_operations.h"
 #include <nitro/os_cache.h>
 #include <nitro/wm.h>
 
@@ -10,9 +11,6 @@ typedef struct {
     int pad;
     Shared *shared;
 } Context;
-
-extern void WMi_SetCallbackTable(int index, int callback);
-extern int WMi_SendCommand(int command, unsigned short count, ...);
 
 int WM_StartDCF(int callback, void *buffer, unsigned int size) {
     Context *ctx = WMi_GetSystemWork();

@@ -1,5 +1,6 @@
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_battle.h"
+#include "game/ov002_target_slot.h"
 
 /* Inferred from the cards that ask for them. */
 #define TYPE_DRAGON 1
@@ -7,9 +8,6 @@
 #define TYPE_BEAST 11
 #define ATTRIBUTE_WATER 3
 
-extern int Ov002_GetSlotLevel(int player, int slot);
-extern int Ov002_IsNormalMonsterInSlot(int player, int slot);
-extern int Ov002_SlotHasAttribute(int a, int b, int bit);
 extern int Card_IsToken(int id);
 extern int Card_IsDestinyHero(int id);
 

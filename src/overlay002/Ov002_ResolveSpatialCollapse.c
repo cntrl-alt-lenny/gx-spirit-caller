@@ -1,11 +1,8 @@
 #include "game/ov002_chain.h"
-
-extern int Ov002_CountFieldCardsIncludingBattle(int player);
-extern int Ov002_CountSlotsWhere(Ov002Effect *effect, Ov002SlotTest test);
-extern void Ov002_RequestCardPrompt(int player, int effectId);
-extern void Ov002_RequestChooseEffectTarget(int player, int effectId, int value);
-extern int Ov002_SendSlotToGrave(Ov002Effect *effect, int player, int slot);
-extern int Ov002_FitsSlotOtherOwnAffectedCard(Ov002Effect *effect, int player, int slot);
+#include "game/ov002_field_counts.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_request.h"
+#include "game/ov002_target_slot.h"
 
 /* targetIndex keeps the player who sends cards. */
 int Ov002_ResolveSpatialCollapse(Ov002Effect *effect) {

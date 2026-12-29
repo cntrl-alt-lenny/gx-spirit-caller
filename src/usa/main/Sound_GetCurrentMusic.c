@@ -1,6 +1,5 @@
+#include "../game/sound_playback.h"
 #include "../game/sound_state.h"
-
-extern SoundEntry *Sound_GetCurrentMusicEntry(void);
 
 int Sound_GetCurrentMusic(void) {
     SoundEntry *entry = Sound_GetCurrentMusicEntry();

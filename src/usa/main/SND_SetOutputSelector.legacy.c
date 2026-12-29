@@ -1,3 +1,4 @@
+#include "../game/sound_commands.h"
 #include <nitro/snd.h>
 
 /* Picks what the two speakers get; the last two flags keep channels 1 and 3 out of the mix. That

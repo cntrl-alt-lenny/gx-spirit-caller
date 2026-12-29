@@ -1,7 +1,5 @@
 #include "../game/ov002_command.h"
-
-extern void Ov002_RefreshBattleStats(int apply);
-extern void Ov002_CalculateLiveBattleDamage(int apply);
+#include "../game/ov002_battle.h"
 
 void Ov002_CommandCalculateBattleDamage(void) {
     Ov002_RefreshBattleStats(0);

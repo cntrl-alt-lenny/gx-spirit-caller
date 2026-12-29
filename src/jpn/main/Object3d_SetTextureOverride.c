@@ -1,3 +1,4 @@
+#include "../game/object_model.h"
 #include "../game/object3d.h"
 
 /* Records another texture, already at this address in video memory, to draw in place of the one

@@ -1,5 +1,15 @@
+#include "../game/ov002_chain_state.h"
 #include "../game/ov002_duel.h"
 #include "../game/ov002_selection.h"
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_battle.h"
+#include "../game/ov002_field_selection.h"
+#include "../game/ov002_prompt.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_request.h"
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_summon.h"
+#include "../game/ov002_summon_rules.h"
 
 struct Node {
  unsigned short id;
@@ -7,18 +17,7 @@ struct Node {
  unsigned short :2; unsigned short blocked:1; unsigned short :3; unsigned short key:9; unsigned short :1;
  unsigned short pad[3]; unsigned short enabled;
 };
-struct State { char pad[0x5a8]; int state; };
 
-extern struct State gOv002_Chain;
-extern int gOv002_PlayerTypes[];
-extern void Ov002_ShowPrompt(int player, int text);
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
-extern void Ov002_QueueSetHandOpen(int player, int open);
-extern void Ov002_StartLocalSelection(int kind);
-extern void Ov002_RequestCardPrompt(int player, int effectId);
-extern int Ov002_GetNormalSummonOrSetMask(int player, int copy);
-extern int Ov002_StartSelectedSummon(int normalOrSet, int special, int options);
-extern void Ov002_AiChooseHandSummonOrSet(int player);
 int Ov002_ResolveUltimateOffering(struct Node *self) {
  unsigned side;
  unsigned key;
@@ -28,7 +27,7 @@ int Ov002_ResolveUltimateOffering(struct Node *self) {
  if (key != gOv002_Duel.players[side & 1].slots[self->index].card.index * 2 + gOv002_Duel.players[side & 1].slots[self->index].card.player) return 0;
  if (gOv002_Duel.flags & 1) return 0;
  if (self->enabled == 0) return 0;
- switch(gOv002_Chain.state) {
+ switch(gOv002_Chain.resolveResult) {
  case 0x80: {
  unsigned i, count=0;
  unsigned limit = gOv002_Duel.players[side & 1].handCount;

@@ -1,6 +1,5 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Card_IsMonster(int id);
+#include "../game/card_text.h"
 
 /* The monsters in both Graves that were destroyed and are not from an earlier turn, the player's
  * own first. */

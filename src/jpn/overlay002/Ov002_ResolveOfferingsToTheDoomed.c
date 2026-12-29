@@ -8,9 +8,8 @@
  */
 
 #include "../game/ov002_effect.h"
-
-extern int Ov002_TryDestroyFirstTarget(Ov002Effect *effect);
-extern void Ov002_QueueSetPlayerFlag(int player, int bit, int enabled);
+#include "../game/ov002_choose_targets.h"
+#include "../game/ov002_queue.h"
 
 int Ov002_ResolveOfferingsToTheDoomed(Ov002Effect *effect) {
     Ov002_TryDestroyFirstTarget(effect);

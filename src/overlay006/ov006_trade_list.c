@@ -1,5 +1,6 @@
 /* The cards that the player offers for a trade over the wireless link: up to ten. It comes from the
  * wireless scene of overlay 4 and goes back there. */
+#include "game/scene.h"
 #include "game/ov006_scene.h"
 
 enum {
@@ -61,17 +62,17 @@ int Ov006_InitTradeListScreens(int use3d) {
 }
 
 int Ov006_CloseTradeListScreens(void) {
-    CloseScreens(&gOv006_TradeList);
+    CloseScreens(&gOv006_TradeList.uses3d);
     return 1;
 }
 
 int Ov006_UpdateTradeListScripts(void) {
-    UpdateScripts(&gOv006_TradeList);
+    UpdateScripts(&gOv006_TradeList.uses3d);
     return 1;
 }
 
 int Ov006_DrawTradeListScripts(void) {
-    DrawScripts(&gOv006_TradeList);
+    DrawScripts(&gOv006_TradeList.uses3d);
     return 1;
 }
 

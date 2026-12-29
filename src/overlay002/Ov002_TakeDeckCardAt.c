@@ -1,9 +1,10 @@
 #include "game/ov002_duel.h"
+#include "game/ov002_piles.h"
 
 extern char gOv002_Duel_DeckCount[]; /* deckCount of player 0 */
-extern void Ov002_CopyCardWord(Ov002CardWord *dst, const Ov002CardWord *src);
 
 #define DECK_ROW(offset) ((Ov002Player *)((char *)&gOv002_Duel + (offset)))
+/* Using the deck row for deckCount folds two address calculations together. */
 #define DECK_COUNT(offset) (*(u32 *)(gOv002_Duel_DeckCount + (offset)))
 
 /* Takes one card out of the deck and closes the gap. Returns 0 if there is no such card. */

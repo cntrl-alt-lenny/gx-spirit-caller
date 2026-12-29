@@ -1,35 +1,18 @@
 #include "game/ov002_turn.h"
 #include "game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
+#include "game/ov002_ai_targets.h"
+#include "game/ov002_attack.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_counters.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_list_actions.h"
+#include "game/ov002_prediction.h"
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_slot_stats.h"
 
 extern u32 Card_GetType(int id);
 extern int Card_GetMaxCounters(int card);
-
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_GetSlotSpellCounterCount(int player, int slot);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_CountFaceUpSlotMatches(int player, int cardId);
-extern int Ov002_CountSlotMatches(int player, int cardId);
-extern int Ov002_CountMonsters(int player);
-extern int Ov002_CountMonstersByFaceAndPosition(int player, u16 faceUp, u16 battlePosition);
-extern int Ov002_CountMonstersByFace(int player, int faceUp);
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_CountSpellsInGraveByIcon(int player, int icon);
-extern int Ov002_IsFieldSpell(int cardId);
-extern int Ov002_CountInHandByType(int player, int type);
-extern int Ov002_CountInHand(int player, int cardId);
-extern int Ov002_CountListableCards(int player, int card, int filter);
-extern int Ov002_CanStillEnterBattlePhase(int player);
-extern int Ov002_AiPrefersDefenceWhenFaceDown(int id);
-extern int Ov002_AiIsCreatureSwapCandidate(int cardId);
-extern int Ov002_AiFindWeakestMonster(int viewer, int player, int exclude, int useAttack,
-        int useDefence);
-extern int Ov002_AiHasCardInHandOrField(int player, int cardId);
-extern int Ov002_AiHasDiscardCandidate(int player);
-extern int Ov002_CountFaceUpCardsOf(int player, int id);
-extern int Ov002_CountFaceUpMonstersOfType(int player, int attr);
 
 /* The position that the computer wants for a monster because of what the card does;
  * AI_UNDECIDED when that does not settle it. */

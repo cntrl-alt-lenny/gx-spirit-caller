@@ -1,7 +1,6 @@
 #include "game/ov002_effect.h"
-
-extern int Ov002_DrawCards(int player, int count);
-extern void Ov002_RequestRandomDiscard(int player, int opposingEffect, int count);
+#include "game/ov002_piles.h"
+#include "game/ov002_request.h"
 
 int Ov002_ResolveNecklaceOfCommand(Ov002Effect *self) {
     switch (self->targets[2]) {

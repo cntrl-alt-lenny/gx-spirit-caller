@@ -1,5 +1,5 @@
 /* An integer as decimal digits 0 to 9, with the power of ten of the first one. */
-#include "game/base_ten.h"
+#include "../game/base_ten.h"
 
 void __ull2dec(BaseTen *out, unsigned long long value) {
     unsigned char *first;

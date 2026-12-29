@@ -1,16 +1,10 @@
+#include "game/sound_commands.h"
 #include <nitro/mi.h>
 #include <nitro/os_irq.h>
 #include <nnsys/snd_arc.h>
 #include <nnsys/snd_arc_info.h>
 #include "game/sound.h"
 #include "game/library_objects.h"
-
-extern int SND_GetWaveDataCount(SndWaveArc *waveArc);
-extern void Snd_ResetInstrumentCursor(SndInstCursor *cursor, SndBank *bank);
-extern int SND_GetNextInstData(SndBank *bank, SndInstData *inst, SndInstCursor *cursor);
-extern int SND_GetWaveDataAddress(SndWaveArc *waveArc, int index);
-extern void SND_SetWaveDataAddress(SndWaveArc *waveArc, int index, int address);
-extern void SND_AssignWaveArc(SndBank *bank, int slot, SndWaveArc *waveArc);
 
 /* Assigns to a loaded bank the wave archives it names. */
 static inline int link_refs(int bankNo) {

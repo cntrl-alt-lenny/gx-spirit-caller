@@ -1,7 +1,2 @@
-/* gGpiInfoFileName (12 bytes, 4-aligned): string constant. "gpiInfo.c" (9 chars + NUL, zero-padded to
- * 12 bytes (automatic from array size > literal length)). Reader(s): No outgoing relocs in this span
- * (plain text, not pointers) -- relocs.txt cross-checked over 0x02100940-0x0210094c. Not const: ground
- * truth section is .data (delinks.txt); matches this wave's canonical non-const char[] convention
- * (gOv008_CardPicturePathFormat.c).
- */
+/* String used by Gpi_HandleProfileReply and Gpi_UnpackDate. */
 char gGpiInfoFileName[12] = "gpiInfo.c";

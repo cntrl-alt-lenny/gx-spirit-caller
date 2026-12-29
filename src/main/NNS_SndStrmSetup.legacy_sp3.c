@@ -1,69 +1,58 @@
+#include "game/sequence_player.h"
+#include "game/sound_capture.h"
+#include "game/sound_commands.h"
 #include <nitro/os_irq.h>
 #include <nnsys/fnd.h>
 #include "game/library_objects.h"
 
-struct Slot {
-    int addr;
-    int zero;
-};
-extern struct Slot gNNS_SndStrmChannels[];
-extern char gSndStrmList[];
-extern void NNS_SndStrmStop(SndStrm *strm);
 extern int _u32_div_f(int a, int b);
-extern int NNS_SndAllocAlarm(void);
-extern void StrmCallback(SndStrm *strm, int status);
-extern void AlarmCallback_stream(void *a);
-extern void SND_SetupChannelPcm(int channel, int format, int data, int loop, int loopStart,
-    int words, int volume, int volumeShift, int timer, int pan);
-extern void SND_SetupAlarm(int slot, int delay, int interval, void (*d)(void *), void *e);
 
-int NNS_SndStrmSetup(SndStrm *p, int mode, int buf, int total, int a4, int a5,
-    SndStrmCallback callback, void *arg) {
-    int tmp;
+int NNS_SndStrmSetup(SndStrm *stream, int format, int waveBuffer, int totalBytes,
+    int ticksPerSample, int blocksPerBuffer, SndStrmCallback callback, void *arg) {
+    int alarmInterval;
     int irq;
     int i;
 
-    if ((((int)(p->flags << 31)) >> 31) != 0) {
-        NNS_SndStrmStop(p);
+    if ((((int)(stream->flags << 31)) >> 31) != 0) {
+        NNS_SndStrmStop(stream);
     }
     {
-        int q = _u32_div_f(total, p->channelCount * (a5 << 5));
-        int x;
+        int unitsPerBlock = _u32_div_f(totalBytes, stream->channelCount * (blocksPerBuffer << 5));
+        int samples;
 
-        q = q * a5;
-        p->bufferSize = q << 5;
-        x = p->bufferSize;
-        if (mode == 1) {
-            x = (unsigned int)x >> 1;
+        stream->bufferSize = (unitsPerBlock * blocksPerBuffer) << 5;
+        samples = stream->bufferSize;
+        if (format == 1) {
+            samples = (unsigned int)samples >> 1;
         }
-        tmp = _u32_div_f(a4 * x, a5);
+        alarmInterval = _u32_div_f(ticksPerSample * samples, blocksPerBuffer);
     }
-    p->alarmNo = NNS_SndAllocAlarm();
-    if (p->alarmNo < 0) {
+    stream->alarmNo = NNS_SndAllocAlarm();
+    if (stream->alarmNo < 0) {
         return 0;
     }
-    for (i = 0; i < p->channelCount; i++) {
-        int ch = p->channelNo[i];
+    for (i = 0; i < stream->channelCount; i++) {
+        int channel = stream->channelNo[i];
 
-        gNNS_SndStrmChannels[ch].addr = buf + p->bufferSize * i;
-        gNNS_SndStrmChannels[ch].zero = 0;
-        SND_SetupChannelPcm(ch, mode, gNNS_SndStrmChannels[ch].addr, 1, 0,
-            (unsigned int)p->bufferSize >> 2, 0x7f, 0, a4 << 5, 0x40);
+        gNNS_SndStrmChannels[channel].buffer = waveBuffer + stream->bufferSize * i;
+        gNNS_SndStrmChannels[channel].volumeOffset = 0;
+        SND_SetupChannelPcm(channel, format, gNNS_SndStrmChannels[channel].buffer, 1, 0,
+            (unsigned int)stream->bufferSize >> 2, 0x7f, 0, ticksPerSample << 5, 0x40);
     }
-    SND_SetupAlarm(p->alarmNo, tmp, tmp, AlarmCallback_stream, p);
-    NNS_FndAppendListObject(gSndStrmList, p);
-    p->format = mode;
-    p->interval = a5;
-    p->callback = callback;
-    p->callbackArg = arg;
-    p->curBlock = 0;
-    p->volume = 0;
-    p->flags = (p->flags & ~SND_STRM_SET_UP) | SND_STRM_SET_UP;
+    SND_SetupAlarm(stream->alarmNo, alarmInterval, alarmInterval, AlarmCallback_stream, stream);
+    NNS_FndAppendListObject(&gSndStrmList, stream);
+    stream->format = format;
+    stream->interval = blocksPerBuffer;
+    stream->callback = callback;
+    stream->callbackArg = arg;
+    stream->curBlock = 0;
+    stream->volume = 0;
+    stream->flags = (stream->flags & ~SND_STRM_SET_UP) | SND_STRM_SET_UP;
     irq = OS_DisableIrq();
     /* With one block, the call at set-up fills the whole buffer. */
-    p->interval = 1;
-    StrmCallback(p, 0);
-    p->interval = a5;
+    stream->interval = 1;
+    StrmCallback(stream, 0);
+    stream->interval = blocksPerBuffer;
     OS_RestoreIrq(irq);
     return 1;
 }

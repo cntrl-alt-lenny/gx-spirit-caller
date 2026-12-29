@@ -1,6 +1,14 @@
+#include "game/ov002_decision_cards.h"
+#include "game/ov002_effect_cards.h"
 #include "game/card_ids.h"
 #include "game/ov002_areas.h"
-#include "game/ov002_core.h"
+#include "../game/ov002_core.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_counters.h"
+#include "../game/ov002_effects.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_slot_stats.h"
 
 #include "../game/ov002_turn.h"
 
@@ -9,63 +17,14 @@
 #define U(p) (*(u32 *)(p))
 #define H(p) (*(u16 *)(p))
 extern char gOv002_HandCounts[], gOv002_Duel_RemovedCounts[];
-extern char gOv002_Duel_SlotActive[], gOv002_SlotEffectChains[], gOv002_Duel_SlotCounter[], gOv002_Duel_SlotFlags[];
-extern Ov002Node gOv002_Duel_EffectNodes[];
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_GetSlotType(int player, int slot);
-extern int Ov002_GetSlotLevel(int player, int slot);
-extern int Ov002_GetSlotAttributeWithPriority(int player, int slot, int *serialOut);
-extern void Ov002_ComputeBaseCardStats(int side, int slot, Ov002CardStats *out);
-extern int Ov002_GetSpellImmunityMask(int player, int slot);
-extern int Ov002_GetTrapImmunityMask(int player, int slot);
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_CountFaceUpCardsOf(int player, int id);
-extern int Ov002_CountFaceUpMonstersOfType(int player, int type);
-extern int Ov002_CountFaceUpMonstersOfAttribute(int player, int attr);
-extern int Ov002_CountMonstersInGrave(int player);
-extern int Ov002_CountFaceUpCards(int cardId);
-extern int Ov002_CountOccupiedAttachments(int player, int targetSlot);
-extern int Ov002_CountInGraveByType(int player, int type);
-extern int Ov002_CountMonstersIncludingBattle(int player);
-extern int Ov002_CountFaceUpMonstersOfTypeExcept(int player, int type, int exceptSlot);
-extern int Ov002_CountFaceUpTraps(int player);
-extern int Ov002_GetEquippedSlot(int player, int slot);
-extern int Ov002_CountFaceUpMonstersWhere(int player, int (*fn)(int));
-extern int Ov002_GetSlotSpellCounterCount(int player, int slot);
-extern int Ov002_CountSpellsAndTrapsWithFilters(int player, int countFaceUp, int countFaceDown,
-        int includeFieldZone);
-extern int Ov002_CountFaceUpMonstersOfAttributeExcept(int player, int attribute, int exceptSlot);
-extern int Ov002_IsTrapMonster(int player, int slot);
-extern int Ov002_CountInGraveWhere(int player, int (*test)(int id));
-extern int Ov002_CountMonsters(int player);
-extern int Ov002_CountTrapsInGraveByIcon(int player, int icon);
-extern int Ov002_CountTokensOnField(u32 side);
-extern int Ov002_CountInGrave(int side, unsigned int id);
-extern u32 Ov002_GetSlotAttributeMask(int player, int slot);
-extern int Ov002_CountRemovedMonstersExceptValue80(int player);
+extern char gOv002_Duel_SlotCounter[];
 extern int Card_IsDestinyHero(int id);
-extern int Ov002_GetSlotBaseAttack(int player, int slot);
-extern int Ov002_CountSpellsAndTraps(int a);
-extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
-extern u32 Ov002_GetStatChangesFromSlots0To9(Ov002CardStats *stats, int sourcePlayer,
-        int sourceSlot, int player, int slot);
 extern int Card_IsInCard6826Group(int card);
-extern int Ov002_CountUnusedInGrave(int side, u32 id);
 extern int Card_IsPhantomBeast(int card);
-extern u32 Ov002_GetFieldSpellStatChanges(Ov002CardStats *card, int side, int index, int other,
-        int slot);
-extern int Ov002_GetSlotLinkKind(int player, int slot, int sourcePlayer, int sourceSlot);
-extern int Ov002_GetSlotCounterBelowLimit(int player, int slot);
 extern u32 Card_GetIcon(int id);
 extern u32 Card_GetType(int id);
-extern int Ov002_CountMonstersWithFilters(int side, int faceUpOnly, int attackOnly);
-extern int Ov002_GetSlotTypeExceptSerial(int player, int slot, int exclude);
-extern int Ov002_CountOtherFaceUpMonstersWithSameId(int player, int slot);
 extern int Card_GetAttack(int id);
 extern int Card_GetDefence(int id);
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_CountEffectiveSlotLinksById(int player, int slot, int sourceId);
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
 extern int Card_IsAmazoness(int id), Card_IsElementalHero(int id), Card_IsGadget(int id);
 
 void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats) {
@@ -112,7 +71,8 @@ void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats) {
     presence = gOv002_Duel_SlotActive + playerOffset;
     active = H(presence + slotOffset) & ~((U(flags + slotOffset) >> 6) & 1) & ~(((U(flags +
             slotOffset) >> 1) | (U(flags + slotOffset) >> 2)) & 1);
-    if (attributeSerial == 0 && (stats->id == 0x18c7 || stats->id == ELEMENTAL_HERO_ERIKSHIELER) &&
+    if (attributeSerial == 0 && (stats->id == ELEMENTAL_MISTRESS_DORIADO ||
+            stats->id == ELEMENTAL_HERO_ERIKSHIELER) &&
             active) {
         stats->flags |= 0x78;
     }
@@ -124,11 +84,11 @@ void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats) {
     }
     stats->mask24 = Ov002_GetSpellImmunityMask(player, slot);
     stats->mask28 = Ov002_GetTrapImmunityMask(player, slot);
-    reverse = Ov002_SlotHasEffect(0, PLAYER_EFFECTS, 0x1257);
+    reverse = Ov002_SlotHasEffect(0, PLAYER_EFFECTS, REVERSE_TRAP);
     if (active) {
         switch (stats->id) {
-        case 0xfb2:
-            attack += Ov002_CountFaceUpCardsOf(player, 0x11d0) * 500;
+        case SWAMP_BATTLEGUARD:
+            attack += Ov002_CountFaceUpCardsOf(player, LAVA_BATTLEGUARD) * 500;
             break;
         case PUMPKING_THE_KING_OF_GHOSTS:
             if ((U(flags + slotOffset) >> 5) & 1) {
@@ -136,45 +96,46 @@ void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats) {
                 defense += 100;
             }
             break;
-        case 0x1116:
+        case SHADOW_GHOUL:
             attack += Ov002_CountMonstersInGrave(player) * 100;
             break;
         case 0x1091:
             attack += Ov002_CountFaceUpMonstersOfType(0, 13) * 100;
             attack += Ov002_CountFaceUpMonstersOfType(1, 13) * 100;
             break;
-        case 0x1128:
+        case HARPIE_S_PET_DRAGON:
             {
                 int n = Ov002_CountFaceUpCards(HARPIE_LADY) * 300;
                 attack += n;
                 defense += n;
             }
             break;
-        case 0x113d:
+        case MACHINE_KING:
             attack += Ov002_CountFaceUpMonstersOfType(0, 7) * 100;
             attack += Ov002_CountFaceUpMonstersOfType(1, 7) * 100;
             break;
-        case 0x1193:
+        case MAHA_VAILO:
             attack += Ov002_CountOccupiedAttachments(player, slot) * 500;
             break;
-        case 0x11aa:
+        case MUKA_MUKA:
             {
                 int n = W(gOv002_HandCounts + playerOffset) * 300;
                 attack += n;
                 defense += n;
             }
             break;
-        case 0x11d0:
-            attack += Ov002_CountFaceUpCardsOf(player, 0xfb2) * 500;
+        case LAVA_BATTLEGUARD:
+            attack += Ov002_CountFaceUpCardsOf(player, SWAMP_BATTLEGUARD) * 500;
             break;
-        case 0x129e:
-        case 0x154a:
+        case DARK_MAGICIAN_GIRL:
+        case TOON_DARK_MAGICIAN_GIRL:
             {
                 for (link = 0; link < 2; link++) {
                     int id;
                     for (i = 0; i < PLAYER(link).graveCount; i++) {
                         id = PLAYER(link).grave[i].id;
-                        if (id == 0xfc9 || id == 0x1278 || id == 0x142d) {
+                        if (id == DARK_MAGICIAN || id == MAGICIAN_OF_BLACK_CHAOS ||
+                                id == DARK_MAGICIAN_142D) {
                             attack += 300;
                         }
                     }
@@ -189,7 +150,7 @@ void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats) {
             stats->attack = (u16)U(gOv002_Duel_SlotCounter + playerOffset + slotOffset);
             stats->defense = (u16)(U(gOv002_Duel_SlotCounter + playerOffset + slotOffset) >> 16);
             break;
-        case 0x1377:
+        case BUSTER_BLADER:
             {
                 int other = 1 - player;
                 attack += Ov002_CountInGraveByType(other, 1) * 500;
@@ -232,7 +193,7 @@ void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats) {
                         slotOffset) >> 16);
             }
             break;
-        case 0x13a9:
+        case ARSENAL_BUG:
             if (Ov002_CountFaceUpMonstersOfTypeExcept(player, 10, slot) == 0) {
                 stats->attack = 1000;
                 stats->defense = 1000;
@@ -282,10 +243,10 @@ void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats) {
                 attack += 400;
             }
             break;
-        case 0x157d:
+        case MASTER_OF_DRAGON_SOLDIER:
             attack += Ov002_CountFaceUpMonstersOfTypeExcept(player, 1, slot) * 500;
             break;
-        case 0x160d:
+        case AMAZONESS_PALADIN:
             attack += Ov002_CountFaceUpMonstersWhere(player, Card_IsAmazoness) * 100;
             break;
         case AMAZONESS_TIGER:
@@ -297,7 +258,7 @@ void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats) {
         case BREAKER_THE_MAGICAL_WARRIOR:
             attack += Ov002_GetSlotSpellCounterCount(player, slot) * 300;
             break;
-        case 0x1651:
+        case GYAKU_GIRE_PANDA:
             attack += Ov002_CountMonstersIncludingBattle(1 - player) * 500;
             break;
         case 0x1654:
@@ -317,7 +278,8 @@ void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats) {
             break;
         case 0x1742:
             {
-                if (((Ov002Player *)((char *)&gOv002_Duel + playerOffset))->slots[FIELD_SLOT].card.id == 0x175e) {
+                if (((Ov002Player *)((char *)&gOv002_Duel +
+                        playerOffset))->slots[FIELD_SLOT].card.id == THE_SANCTUARY_IN_THE_SKY) {
                     int n = PLAYER(player).lifePoints - PLAYER(1 - player).lifePoints;
                     if (n < 0) {
                         n = 0;
@@ -327,7 +289,7 @@ void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats) {
                 }
             }
             break;
-        case 0x1755:
+        case GOBLIN_KING:
             {
                 stats->attack = Ov002_CountFaceUpMonstersOfType(1 - player, 3) * 1000 +
                         Ov002_CountFaceUpMonstersOfTypeExcept(player, 3, slot) * 1000;
@@ -427,8 +389,8 @@ void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats) {
                 stats->attack = stats->defense;
             }
             break;
-        case 0x19cc:
-            attack += Ov002_CountInGrave(player, 0x1919) * 300;
+        case BEELZE_FROG:
+            attack += Ov002_CountInGrave(player, T_A_D_P_O_L_E) * 300;
             break;
         case 0x19d1:
             attack += Ov002_CountInGrave(player, stats->id) * 500;
@@ -457,11 +419,11 @@ void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats) {
                 attack += countMatches * 300;
             }
             break;
-        case 0x19f5:
+        case GOLDEN_HOMUNCULUS:
             attack = W(gOv002_Duel_RemovedCounts + playerOffset) * 300;
             defense = attack;
             break;
-        case 0x19f6:
+        case HELIOS_THE_PRIMORDIAL_SUN:
             {
                 int n = Ov002_CountRemovedMonstersExceptValue80(1);
                 int m = Ov002_CountRemovedMonstersExceptValue80(0);
@@ -532,7 +494,7 @@ void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats) {
     }
 
     switch (stats->id) {
-    case 0x1782:
+    case MOKEY_MOKEY:
         if ((stats->mask24 & 1) <= 0) {
             for (i = 5; i <= 10; i++) {
                 if (Ov002_IsCardActiveAt(player, i, MOKEY_MOKEY_SMACKDOWN) != 0 &&
@@ -612,7 +574,7 @@ void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats) {
             case 0x17bc:
             case 0x1835:
             case THE_BIG_MARCH_OF_ANIMALS:
-            case 0x18ca:
+            case GIFT_OF_THE_MARTYR:
             case OJAMUSCLE:
             case WHITE_HORNS_D:
             case RAVIEL_LORD_OF_PHANTASMS:
@@ -634,11 +596,11 @@ void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats) {
             case 0x18ae:
             case 0x1941:
             case ETOILE_CYBER:
-            case 0x1a0f:
+            case H_HEATED_HEART:
             case 0x1aef:
                 attack += 500;
                 break;
-            case 0x10ac:
+            case THE_LITTLE_SWORDSMAN_OF_AILE:
             case RUSH_RECKLESSLY:
             case 0x154d:
             case 0x172b:
@@ -727,13 +689,13 @@ void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats) {
                 stats->defense = value;
                 defense = equipDefense = auraDefense = 0;
                 break;
-            case 0x1819:
+            case MAGICIANS_UNITE:
                 if (value != 0) {
                     stats->attack = 3000;
                     attack = 0;
                 }
                 break;
-            case 0x1840:
+            case TRIANGLE_ECSTASY_SPARK:
                 stats->attack = 2700;
                 attack = 0;
                 break;
@@ -757,7 +719,7 @@ void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats) {
                     defense = equipDefense = auraDefense = 0;
                 }
                 break;
-            case 0x1153:
+            case GODDESS_OF_WHIM:
                 if (!locked) {
                     if (value) {
                         stats->attack = (stats->attack + attack + equipAttack + auraAttack) * 2;
@@ -802,7 +764,7 @@ void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats) {
                     stats->attack = (stats->baseAttack + 1) >> 1;
                 }
                 break;
-            case 0x19ab:
+            case HERO_HEART:
             case CELESTIAL_TRANSFORMATION:
                 if (!locked) {
                     stats->attack = value;
@@ -832,15 +794,15 @@ void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats) {
                     break;
                 }
                 break;
-            case 0x17ab:
+            case THOUSAND_ENERGY:
                 stats->attack += reverse ? -1000 : 1000;
                 stats->defense += reverse ? -1000 : 1000;
                 break;
-            case 0x17ac:
+            case TRIANGLE_POWER:
                 stats->attack += reverse ? -2000 : 2000;
                 stats->defense += reverse ? -2000 : 2000;
                 break;
-            case 0x1890:
+            case UNION_ATTACK:
                 if (value != 1 && TURN.phase == 3) {
                     attack += value;
                 }
@@ -853,13 +815,13 @@ void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats) {
                     attack += stats->baseAttack;
                 }
                 break;
-            case 0x154c:
+            case EXARION_UNIVERSE:
                 attack -= 400;
                 break;
             case DARK_JEROID:
                 attack -= 800;
                 break;
-            case 0x17b3:
+            case CURSE_OF_ANUBIS:
                 stats->defense = 0;
                 break;
             case RISING_ENERGY:
@@ -976,34 +938,34 @@ void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats) {
                         continue;
                     }
                     switch (id) {
-                    case 0x1496:
-                    case 0x165c:
-                    case 0x193a:
+                    case CYCLON_LASER:
+                    case BUTTERFLY_DAGGER_ELMA:
+                    case DIVINE_SWORD_PHOENIX_BLADE:
                         equipAttack += 300;
                         break;
-                    case 0x10dd:
-                    case 0x10e3:
+                    case BLACK_PENDANT:
+                    case CYBER_SHIELD:
                     case KUNAI_WITH_CHAIN:
                     case CESTUS_OF_DAGLA:
                     case BLAST_WITH_CHAIN:
-                    case 0x165e:
-                    case 0x165f:
-                    case 0x19b0:
+                    case GRAVITY_AXE_GRARL:
+                    case WICKED_BREAKING_FLAMBERGE_BAOU:
+                    case CYCLONE_BOOMERANG:
                     case D_CHAIN:
                         equipAttack += 500;
                         break;
-                    case 0x10d8:
-                    case 0x10e7:
-                    case 0x1234:
-                    case 0x1242:
+                    case INSECT_ARMOR_WITH_LASER_CANNON:
+                    case MALEVOLENT_NUZZLER:
+                    case SALAMANDRA:
+                    case BRIGHT_CASTLE:
                     case SWORD_OF_DRAGONS_SOUL:
-                    case 0x1467:
-                    case 0x16cc:
+                    case DARK_MAGICIAN_S_TOME_OF_BLACK_MAGIC:
+                    case FUHMA_SHURIKEN:
                         equipAttack += 700;
                         break;
-                    case 0x13f6:
-                    case 0x150c:
-                    case 0x1989:
+                    case LIGHTNING_BLADE:
+                    case FUSION_SWORD_MURASAME_BLADE:
+                    case BUBBLE_BLASTER:
                     case 0x19d8:
                         equipAttack += 800;
                         break;
@@ -1013,47 +975,47 @@ void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats) {
                     case 0x143c:
                         equipAttack += PLAYER(side).slots[sourceSlot].counter;
                         break;
-                    case 0x10df:
+                    case HORN_OF_LIGHT:
                         equipDefense += 800;
                         break;
-                    case 0x10d3:
-                    case 0x10d5:
-                    case 0x10d7:
-                    case 0x10da:
-                    case 0x10dc:
-                    case 0x10de:
-                    case 0x10e1:
-                    case 0x10e2:
-                    case 0x10e5:
-                    case 0x10e8:
-                    case 0x10e9:
-                    case 0x10eb:
-                    case 0x10ec:
-                    case 0x10ed:
-                    case 0x10ee:
+                    case LEGENDARY_SWORD:
+                    case DARK_ENERGY:
+                    case LASER_CANNON_ARMOR:
+                    case BEAST_FANGS:
+                    case VILE_GERMS:
+                    case SILVER_BOW_AND_ARROW:
+                    case DRAGON_TREASURE:
+                    case ELECTRO_WHIP:
+                    case MYSTICAL_MOON:
+                    case VIOLET_CRYSTAL:
+                    case BOOK_OF_SECRET_ARTS:
+                    case MACHINE_CONVERSION_FACTORY:
+                    case RAISE_BODY_HEAT:
+                    case FOLLOW_WIND:
+                    case POWER_OF_KAISHIN:
                     case METALMORPH:
                         equipAttack += 300;
                         equipDefense += 300;
                         break;
-                    case 0x10e0:
+                    case HORN_OF_THE_UNICORN:
                         equipAttack += 700;
                         equipDefense += 700;
                         break;
-                    case 0x17fa:
-                    case 0x17fb:
+                    case FUSION_WEAPON:
+                    case RITUAL_WEAPON:
                         equipAttack += 1500;
                         equipDefense += 1500;
                         break;
-                    case 0x13e3:
-                    case 0x1661:
+                    case ARCHFIEND_OF_GILFER:
+                    case TWIN_SWORDS_OF_FLASHING_LIGHT_TRYCE:
                         equipAttack -= 500;
                         break;
-                    case 0x10d4:
-                    case 0x10d9:
-                    case 0x10db:
-                    case 0x10ea:
-                    case 0x12ee:
-                    case 0x12ef:
+                    case SWORD_OF_DARK_DESTRUCTION:
+                    case ELFS_LIGHT:
+                    case STEEL_SHELL:
+                    case INVIGORATION:
+                    case BURNING_SPEAR:
+                    case GUST_FAN:
                         equipAttack += 400;
                         equipDefense -= 200;
                         break;
@@ -1061,7 +1023,7 @@ void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats) {
                         equipAttack += 1000;
                         equipDefense -= 1000;
                         break;
-                    case 0x1237:
+                    case MEGAMORPH:
                         if (!locked) {
                             if (PLAYER(side).lifePoints < PLAYER(1 - side).lifePoints) {
                                 stats->attack = stats->baseAttack * 2;
@@ -1071,7 +1033,7 @@ void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats) {
                             }
                         }
                         break;
-                    case 0x12c6:
+                    case CARD_7_COMPLETED:
                         if (stats->kind == 7) {
                             switch (PLAYER(side).slots[sourceSlot].counter) {
                             case 1:
@@ -1091,28 +1053,28 @@ void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats) {
                     case STIM_PACK:
                         equipAttack += 700 - Ov002_GetSlotCounterBelowLimit(side, sourceSlot) * 200;
                         break;
-                    case 0x145c:
+                    case UNITED_WE_STAND:
                         equipAttack += Ov002_CountMonstersWithFilters(side, 1, 0) * 800;
                         equipDefense += Ov002_CountMonstersWithFilters(side, 1, 0) * 800;
                         break;
-                    case 0x145d:
+                    case MAGE_POWER:
                         equipAttack += Ov002_CountSpellsAndTraps(side) * 500;
                         equipDefense += Ov002_CountSpellsAndTraps(side) * 500;
                         break;
-                    case 0x149f:
+                    case DRAGONIC_ATTACK:
                         if (Ov002_GetSlotTypeExceptSerial(player, slot,
                                 PLAYER(side).slots[sourceSlot].serial) == 15) {
                             equipAttack += 500;
                             equipDefense += 500;
                         }
                         break;
-                    case 0x17a0:
+                    case SWORD_OF_THE_SOUL_EATER:
                         equipAttack += PLAYER(side).slots[sourceSlot].counter * 1000;
                         break;
-                    case 0x1959:
+                    case CHTHONIAN_ALLIANCE:
                         equipAttack += Ov002_CountOtherFaceUpMonstersWithSameId(player, slot) * 800;
                         break;
-                    case 0x15b0:
+                    case Y_DRAGON_HEAD:
                     case 0x15ce:
                     case 0x194b:
                         if (kind == 11) {
@@ -1133,7 +1095,7 @@ void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats) {
                         }
                         break;
                     case 0x15d1:
-                    case 0x1825:
+                    case HEAVY_MECH_SUPPORT_PLATFORM:
                         if (kind == 11) {
                             equipAttack += 500;
                             equipDefense += 500;
@@ -1142,12 +1104,12 @@ void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats) {
                     case KOITSU:
                         equipAttack += 3000;
                         break;
-                    case 0x1917:
+                    case DOITSU:
                         if (kind == 11) {
                             equipAttack += 2500;
                         }
                         break;
-                    case 0x1309:
+                    case SWORD_OF_DEEP_SEATED:
                         equipAttack += 500;
                         equipDefense += 500;
                         break;
@@ -1155,10 +1117,10 @@ void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats) {
                         equipAttack -= 500;
                         equipDefense -= 500;
                         break;
-                    case 0x1625:
+                    case BIG_BANG_SHOT:
                         equipAttack += 400;
                         break;
-                    case 0x165d:
+                    case SHOOTING_STAR_BOW_CEAL:
                         equipAttack -= 1000;
                         break;
                     case ROD_OF_SILENCE_KAY_EST:
@@ -1167,7 +1129,7 @@ void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats) {
                     case FLINT:
                         equipAttack -= 300;
                         break;
-                    case 0x1aba:
+                    case ANCIENT_GEAR_TANK:
                         equipAttack += 600;
                         break;
                     }
@@ -1182,7 +1144,7 @@ void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats) {
         case 13:
             switch (stats->id) {
             case RELINQUISHED:
-            case 0x1284:
+            case THOUSAND_EYES_RESTRICT:
                 {
                     if (PLAYER(side).slots[sourceSlot].faceUp != 0) {
                         int id = PLAYER(side).slots[sourceSlot].card.id;
@@ -1243,10 +1205,11 @@ void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats) {
             stats->attack += attack + equipAttack + auraAttack;
             stats->defense += defense + equipDefense + auraDefense;
         }
-        if (Ov002_CountActiveCards(0x1951) != 0 && (stats->kind == 4 || (stats->flags & 16))) {
+        if (Ov002_CountActiveCards(WATER_DRAGON) != 0 && (stats->kind == 4 ||
+                (stats->flags & 16))) {
             stats->attack = 0;
         }
-        if (Ov002_IsCardActiveAt(player, slot, 0x1955) != 0 &&
+        if (Ov002_IsCardActiveAt(player, slot, CYBER_BLADER) != 0 &&
                 Ov002_CountMonstersIncludingBattle(1 - player) == 2) {
             stats->attack *= 2;
         }

@@ -1,11 +1,11 @@
 /* DwcFriends_PollPresence: see what the presence server has sent, but only every 300 milliseconds.
  * Return its result, or 0 if it is too early. */
+#include "../game/buddy_profiles.h"
+#include "../game/dwc_friends.h"
 #include "../game/dwc_session.h"
 #include <nitro/os_time.h>
 
 enum { POLL_MILLISECONDS = 300 };
-
-extern int Gp_UpdateConnection(GpConnection **gp);
 
 int DwcFriends_PollPresence(void) {
     int result = 0;

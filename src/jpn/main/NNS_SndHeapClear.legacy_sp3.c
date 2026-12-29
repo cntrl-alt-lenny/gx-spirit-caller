@@ -1,11 +1,10 @@
+#include "../game/heap_ops.h"
+#include "../game/sequence_player.h"
 #include <nnsys/fnd.h>
 
 #include "../game/library_objects.h"
 
-extern void *NNS_FndGetPrevListObject(FndList *list, void *object);
-extern void NNS_FndFreeToFrmHeap(void *p, int flags);
 extern void EraseSync(void);
-extern int NewSection(SndHeap *heap);
 
 /* Dispose blocks in reverse allocation order. Synchronise once if any callback ran. */
 void NNS_SndHeapClear(SndHeap *heap) {

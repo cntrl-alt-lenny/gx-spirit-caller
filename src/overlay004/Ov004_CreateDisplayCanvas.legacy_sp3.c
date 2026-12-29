@@ -1,3 +1,4 @@
+#include "game/font_drawing.h"
 #include "ov004_wifi.h"
 #include <nitro/g2.h>
 
@@ -5,11 +6,6 @@ const CanvasSize gOv004_CanvasSizes[] = {
     { 32, 24 },
     { 32, 12 },
 };
-
-extern void NNS_G2dMapScrToCharText(u16 *base, int width, int height, int x, int y, int mapWidth,
-                                    int idx, int pal);
-extern void NNS_G2dCharCanvasInitForBG(TileSurface *canvas, void *tiles, int width, int height,
-                                       int bpp);
 
 static inline void SetTextLayout(TextLayout *text, TileSurface *canvas, Font *font, int letterGap,
                                   int lineGap) {

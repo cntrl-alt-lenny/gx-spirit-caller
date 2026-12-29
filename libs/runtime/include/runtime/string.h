@@ -13,7 +13,7 @@ extern "C" {
 void *memcpy(void *dst, const void *src, unsigned int size);
 void *memmove(void *dst, const void *src, unsigned int size);
 void *memset(void *dst, int value, unsigned int size);
-int memcmp(const void *a, const void *b, unsigned int size);
+int memcmp(const void *left, const void *right, unsigned int count);
 char *strcpy(char *dst, const char *src);
 char *strncpy(char *dst, const char *src, unsigned int size);
 char *strcat(char *dst, const char *src);

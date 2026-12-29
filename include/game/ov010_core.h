@@ -219,11 +219,10 @@ extern int Ov010_FadePuzzlesOut(void);
 extern int Ov010_FinishPuzzles(void);
 
 /* Main */
-extern CardTextState *CardText_GetState(void);
-extern void CardText_SetVisible(int active);           /* shows or hides the card page */
-extern int CardText_HasMore(void);                 /* is there more text? */
-extern void CardText_TurnPage(void);                /* turns the page */
-extern int CardText_Update(void);                 /* updates */
-extern int CardText_Draw(void);                 /* draws */
+/* CardText_SetVisible  shows or hides the card page */
+/* CardText_HasMore  is there more text? */
+/* CardText_TurnPage  turns the page */
+/* CardText_Update  updates */
+/* CardText_Draw  draws */
 
 #endif /* GAME_OV010_CORE_H_ */

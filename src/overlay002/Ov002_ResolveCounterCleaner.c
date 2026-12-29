@@ -1,15 +1,7 @@
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_extra_cards.h"
-
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_GetSlotSpellCounterCount(int player, int slot);
-extern int Ov002_GetUncappedSlotCounterCount(int player, int slot);
-extern int Ov002_CountMagicReflectorCounters(int player, int slot);
-extern int Ov002_CountCounters1A90(int player, int slot);
-extern int Ov002_CountCounters1439(int player, int slot);
-extern void Ov002_QueueChangeCappedCounters(int player, int slot, int change);
-extern void Ov002_QueueChangeUncappedCounters(int player, int slot, int change);
-extern void Ov002_QueueChangeCountersByEffect(int player, int slot, int amount, int effectId);
+#include "game/ov002_counters.h"
+#include "game/ov002_queue.h"
 
 /* Takes the counters of all five kinds off every slot that fits, the turn player's side first. */
 int Ov002_ResolveCounterCleaner(Ov002Effect *effect) {

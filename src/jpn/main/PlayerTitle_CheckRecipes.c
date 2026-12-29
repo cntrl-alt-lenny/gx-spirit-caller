@@ -1,6 +1,5 @@
-extern int PlayerTitle_IsUnlocked(int title);
-extern int Recipe_IsAvailable(int group, int index);
-extern void PlayerTitle_Unlock(int title);
+#include "../game/deck.h"
+#include "../game/player_rewards.h"
 
 void PlayerTitle_CheckRecipes(void) {
     int index;

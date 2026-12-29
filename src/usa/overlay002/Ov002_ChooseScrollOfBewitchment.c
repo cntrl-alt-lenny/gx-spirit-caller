@@ -1,10 +1,6 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_ChooseEquipTarget(Ov002Effect *effect, Ov002Effect *previous);
-extern int Ov002_GetSlotAttribute(int player, int slot);
-extern void Ov002_RequestAttribute(int player, int effectId, int count, int allowedAttributes);
-extern void Ov002_AppendEffectChoice(Ov002Effect *effect, u16 value);
-extern void Ov002_RequestCardPromptWithValue(int player, int effectId, int value);
+#include "../game/ov002_choose_targets.h"
+#include "../game/ov002_request.h"
 
 /* Chooses the monster to equip (no choice in category OFF_FIELD_TRIGGER), then an Attribute other
  * than the one it has. */

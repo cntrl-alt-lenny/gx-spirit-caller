@@ -1,8 +1,8 @@
 #include "game/ov002_turn.h"
-
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_ReturnSlotToHandByCardId(int p, int slot, int q, u16 val);
-extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
+#include "game/ov002_end_phase.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_slot_effects.h"
 
 int Ov002_ReturnEndPhaseMonsters(u32 turnPlayer, u16 effectId) {
     while (DUEL.scanIndex < 2 * MONSTER_SLOTS) {

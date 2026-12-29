@@ -1,3 +1,4 @@
+#include "../game/socket_service.h"
 #include <game/sockets.h>
 
 /* Only checks that SOCL_Accept can use the socket; nothing listens yet. */

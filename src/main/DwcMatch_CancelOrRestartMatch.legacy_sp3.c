@@ -1,7 +1,6 @@
+#include "game/dwc_friends.h"
+#include "game/dwc_search.h"
 #include "game/dwc_match.h"
-
-extern int DwcFriends_FindFriendIndex(int profileId);
-extern int DwcMatch_CheckBrowserResult(int result);
 
 /* `action` 0: finishes a cancellation. Else resets the match with it as the mode; then a host or
  * a joining player reports the match as cancelled, and with 1 the other types search again. */

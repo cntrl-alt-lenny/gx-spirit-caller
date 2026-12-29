@@ -2,10 +2,11 @@
 
 /* Writes the current scene above the top of the stack, without pushing it. */
 void Scene_RecordCurrent(void) {
-    int depth = gSave_SceneStack.depth;
+    SceneStack *stack = &gSave.sceneStack;
+    int depth = stack->depth;
     SavedScene *scene;
 
-    scene = &gSave_SceneStack.scenes[depth];
+    scene = &stack->scenes[depth];
     scene->mode = Scene_GetMode();
     scene->result = gSharedState.result;
     scene->choice = gSharedState.choice;

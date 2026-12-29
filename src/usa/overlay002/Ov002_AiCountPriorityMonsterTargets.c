@@ -1,8 +1,6 @@
 #include "../game/ov002_ai.h"
 #include "../game/ov002_effects.h"
-
-extern int Ov002_EffectFitsSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_AiIsPriorityCard(int id, int excludeConditional);
+#include "../game/ov002_ai_targets.h"
 
 /* Counts the player's monsters with slot flag bit 8 that the effect fits and that are priority
  * cards for the computer. */

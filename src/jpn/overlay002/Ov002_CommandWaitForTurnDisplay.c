@@ -1,7 +1,7 @@
 #include "../game/ov002_command.h"
-
-extern int Ov002_IsScreenCommandBusy(int screen);
-extern void Ov002_SetDuelRecord(int id, int value);
+#include "../game/ov002_display_commands.h"
+#include "../game/ov002_records.h"
+#include "../game/ov002_screen.h"
 
 /* Screen 5 starts in the turn change command. */
 void Ov002_CommandWaitForTurnDisplay(void) {

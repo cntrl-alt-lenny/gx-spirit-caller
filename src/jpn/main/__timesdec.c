@@ -1,9 +1,7 @@
 /* product = left * right, by long multiplication, one column of the result at a time. What does
  * not fit in 32 digits is rounded off; an exact half goes to the even digit. The signs are not
  * looked at: the product is always marked not negative. */
-#include "game/base_ten.h"
-
-extern void __dorounddecup(BaseTen *number, int count);
+#include "../game/base_ten.h"
 
 void __timesdec(BaseTen *product, const BaseTen *left, const BaseTen *right) {
     unsigned char work[2 * BASE_TEN_DIGITS];

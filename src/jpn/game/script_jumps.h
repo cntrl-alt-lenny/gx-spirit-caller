@@ -3,6 +3,10 @@
 
 #include "game/types.h"
 
+extern u32 gStaffRollEffectDispatchCommands[];
+extern u32 gStaffRollEffectLoopCommands[];
+extern u32 gStaffRollBackgroundDispatchCommands[];
+extern u32 gStaffRollBackgroundLoopCommands[];
 extern u32 gAttackReflectionFinishCommands[];
 extern u32 gDuelEffectsMainModel53_Row101[];
 extern u32 gDuelEffectsMainModel53_Wait[];
@@ -129,6 +133,8 @@ extern u32 gDuelEffectsMainModel61To64_Scale[];
 extern u32 gDuelEffectsMainModel61To64_Wait[];
 extern u32 gRecipeMenuSpriteSlideIn[];
 extern u32 gRecipeMenuSpriteReset[];
+extern u32 gPackPageFrameBookReset[];
+extern u32 gPackPageFrameBookLoop[];
 extern u32 gAttackReflectionModelCommands[];
 extern u32 gDuelEffectsMainModel53Commands[];
 extern u32 gDuelEffectsMainModel53_Return[];

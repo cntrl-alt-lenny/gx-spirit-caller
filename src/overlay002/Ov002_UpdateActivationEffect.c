@@ -1,11 +1,11 @@
 #include "game/ov002_animation.h"
 #include <runtime/stdio.h>
+#include "game/card_data.h"
+#include "game/scene2d.h"
 
 extern char gOv002_CardPictureNameFormat[];
 extern char gOv002_SharedCardEffectPath[];
-extern int Card_GetFrame(int id);
 struct SoundEntry;
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 
 static inline int map_kind(int value) {
     if (value == 8) {

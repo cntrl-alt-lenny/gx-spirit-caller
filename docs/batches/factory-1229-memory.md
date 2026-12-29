@@ -29,7 +29,7 @@ Bytes that stand in C and C++ files, by the files that `config/<region>/**/delin
 - **Names** for about 1,000 more variables and tables. The memory functions that were called
   `Task_...` have names that say what they do (`Memory_AllocForGroup`, `Memory_FreeBlock`, ...).
 - **Numbers that were taken for pointers:** words of tables that happen to equal an address
-  (visual IDs, days, sines, texture coordinates) had relocations in `config/<region>/**/relocs.txt`.
+  (visual IDs, location codes, sines, texture coordinates) had relocations in `config/<region>/**/relocs.txt`.
   They are out, each with its proof in `tools/relocs_exceptions.txt`, and 30 lines of
   `tools/reference_baseline.txt` that excused them are gone too.
 - **The port tool** `tools/region_sync.py` finds the place of data in USA and JPN in more ways,

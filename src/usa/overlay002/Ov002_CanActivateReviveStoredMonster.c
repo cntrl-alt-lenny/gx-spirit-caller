@@ -1,16 +1,14 @@
 #include "../game/ov002_field.h"
 #include "../game/ov002_effect.h"
+#include "../game/card_text.h"
+#include "../game/ov002_activation_summon.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_summon_rules.h"
 
-extern int Ov002_GetSlotEffectValue(int player, int slot, int effectId);
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect,
-        Ov002Effect *unusedContext);
-extern u32 Ov002_FindCard(u32 copy);
-extern void *Ov002_GetCardWord(int player, int area, int index);
-extern int Card_IsMonster(int id);
-extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
 extern int Card_IsToon(int id);
 extern int Card_IsSpecialSummonOnly(int card);
-extern int Ov002_HasFaceUpToonWorld(int arg);
 
 int Ov002_CanActivateReviveStoredMonster(Ov002Effect *effect, Ov002Effect *previous) {
     int copy;

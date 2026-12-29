@@ -1,8 +1,7 @@
 #include "game/ov002_battle.h"
 #include "game/ov002_turn.h"
-
-extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
-extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
+#include "game/ov002_events.h"
+#include "game/ov002_slot_stats.h"
 
 /* Advance before yielding so the next call resumes at the following monster. */
 int Ov002_ScanStandbyMonsterEffects(int player, int cardId) {

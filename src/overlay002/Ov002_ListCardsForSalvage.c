@@ -1,10 +1,10 @@
 #include "game/ov002_areas.h"
 #include "game/ov002_duel.h"
+#include "game/card_text.h"
+#include "game/ov002_list_actions.h"
+#include "game/ov002_slot_stats.h"
 
-extern int Card_IsMonster(int id);
 extern int Card_GetAttackOrUnknown(int id);
-extern int Ov002_CardHasAttribute(int a, int b);
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 void Ov002_ListCardsForSalvage(int player, int unused1, int unused2) {
     int side = player & 1;
     unsigned int idx = 0;

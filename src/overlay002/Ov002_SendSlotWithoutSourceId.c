@@ -1,6 +1,5 @@
 #include "game/ov002_chain.h"
-
-extern u32 Ov002_MoveSlotsByEffect(Ov002Effect *arg, u32 mask, int kind, int flags);
+#include "game/ov002_leave_field.h"
 
 /* Like Ov002_SendSlotToGrave, but the effect's card id (a halfword) reads 0 during the call. */
 int Ov002_SendSlotWithoutSourceId(Ov002Effect *effect, int player, int slot) {

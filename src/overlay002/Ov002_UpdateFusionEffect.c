@@ -1,11 +1,11 @@
 #include "game/ov002_duel.h"
 #include "game/ov002_animation.h"
 #include <runtime/stdio.h>
+#include "game/ov002_list_actions.h"
+#include "game/scene2d.h"
 
 extern char gOv002_CardPictureNameFormat[];
 struct SoundEntry;
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
-extern Ov002CardWord *Ov002_GetListCard(int index);
 
 static inline int contains(int i, Ov002SpriteEffect *p) {
     for (; i < SPRITE_EFFECT_SLOTS; i++, p++) {

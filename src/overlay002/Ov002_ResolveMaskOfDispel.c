@@ -1,8 +1,6 @@
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_effects.h"
 
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-
 /* Links the target to this card, if this card is still in its slot. */
 int Ov002_ResolveMaskOfDispel(Ov002Effect *effect) {
     u32 slot, player;

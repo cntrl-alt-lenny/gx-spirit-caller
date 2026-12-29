@@ -1,8 +1,7 @@
 #include "game/ov002_chain.h"
-
-extern int Ov002_RemoveSlotFromPlay(Ov002Effect *effect, int player, int slot, int flags);
-extern int Ov002_GetSlotController(int player, int slot, int keptOnly);
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
+#include "game/ov002_leave_field.h"
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_slot_stats.h"
 
 /* The player effect keeps the copy, its controller and its battle position. */
 int Ov002_ResolveStrikeNinja(Ov002Effect *effect) {

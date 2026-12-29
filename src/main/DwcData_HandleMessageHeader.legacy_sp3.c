@@ -1,50 +1,34 @@
-typedef struct {
-    char _pad0[0x4];
-    int x4;
-    int x8;
-    int xc;
-    int x10;
-    int x14;
-    int x18;
-    unsigned char x1c;
-    unsigned char x1d;
-    unsigned char x1e;
-    char _pad1f[0x3];
-    unsigned short x22;
-    char _pad24[0xc];
-} Rec;
+#include "game/dwc_data.h"
+#include "game/dwc_match.h"
 
-extern Rec *gDwcDataWork;
-extern unsigned char DwcData_GetReceiveState(int playerId);
-extern int DwcData_GetMessageType(void *message);
-extern void MI_CpuCopyBytes(void *src, void *dst, int n);
+extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
 
-void DwcData_HandleMessageHeader(int idx, void *msg, int len) {
-    Rec *rec = &gDwcDataWork[idx];
-    int buf[2];
-    int kind;
+void DwcData_HandleMessageHeader(int playerId, void *message, int size) {
+    DwcDataPlayer *player = &gDwcDataWork->players[playerId];
+    int header[2];
+    int type;
 
-    rec->x1e = DwcData_GetReceiveState(idx);
-    kind = DwcData_GetMessageType(msg);
-    switch (kind) {
-    case 1:
-        if (len != 8) {
+    player->previousState = DwcData_GetReceiveState(playerId);
+    type = DwcData_GetMessageType(message);
+    switch (type) {
+    case DWC_MESSAGE_GAME:
+        if (size != sizeof(header)) {
             return;
         }
-        MI_CpuCopyBytes(msg, buf, 8);
-        rec->x18 = buf[0];
-        rec->x10 = 0;
-        if (rec->x4 != 0 && rec->x8 >= rec->x18) {
-            rec->x1d = 2;
+        MI_CpuCopyBytes(message, header, sizeof(header));
+        player->messageLength = header[0];
+        player->receivedLength = 0;
+        if (player->receiveBuffer != 0 && player->receiveBufferSize >= player->messageLength) {
+            player->receiveState = DWC_DATA_BODY;
             break;
         }
-        rec->x1d = 4;
+        player->receiveState = DWC_DATA_DISCARD;
         break;
-    case 2:
-    case 3:
-    case 4:
-        rec->x1d = 3;
+    case DWC_CONTROL_SYNC:
+    case DWC_CONTROL_SYNC_ACK:
+    case DWC_CONTROL_SYNC_END:
+        player->receiveState = DWC_DATA_CONTROL;
         break;
     }
-    rec->x22 = kind;
+    player->messageType = type;
 }

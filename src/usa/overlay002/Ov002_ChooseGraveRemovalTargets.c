@@ -1,6 +1,5 @@
 #include "../game/ov002_effect_steps.h"
-
-extern Ov002CardWord *Ov002_GetListCardByOrder(int order);
+#include "../game/ov002_choose_targets.h"
 
 int Ov002_ChooseGraveRemovalTargets(Ov002Effect *effect) {
     int limit = 0;

@@ -1,9 +1,7 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_TryDestroySlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource,
-        u16 kindAndParameter, u16 value);
-extern void Ov002_RequestChangeControl(int player, int slot);
+#include "../game/ov002_effects.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_request.h"
 
 /* Destroys the first target, then gives the second to the other player. */
 int Ov002_ResolveMysticBox(Ov002Effect *effect) {

@@ -2,9 +2,9 @@
 #include "../game/ov002_effects.h"
 #include "game/card_ids.h"
 #include "../game/ov002_chain.h"
-
-extern int Ov002_GetSlotSpellCounterCount(int player, int slot);
-extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
+#include "../game/ov002_counters.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_recheck.h"
 
 /* Tries to destroy the first face-up Pitch-Black Power Stone without counters that passes the flag
  * checks, the turn player's first. Returns 1 if it tried, whether or not the card went. */

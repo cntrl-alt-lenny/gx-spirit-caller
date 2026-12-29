@@ -1,10 +1,7 @@
 #include "../game/ov002_effect_steps.h"
-#include "game/ov002_core.h"
+#include "../game/ov002_core.h"
 
 enum { MAX_EFFECT_VALUE = 0xffff };
-
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats);
 
 /* Links this card to the target with the turn count as value, then stores the target's current DEF
  * and ATK, in that order, as two effects of kind 2 with parameter 1. */

@@ -1,3 +1,5 @@
+#include "game/system_start.h"
+#include "game/system_values.h"
 #include "game/tick_count.h"
 
 typedef unsigned int u32;
@@ -34,8 +36,6 @@ typedef struct {
 } SharedWork;
 
 #define SHARED_WORK ((SharedWork *)0x027ffc00)
-
-extern unsigned int Os_ReadTimerZero(void);
 
 /* Collect and combine timer, display, console and input values into eight seed words. */
 void OS_GetLowEntropyData(u32 *out) {

@@ -4,6 +4,9 @@
 #include "game/ov002_turn.h"
 #include "game/script_player.h"
 #include <runtime/stdio.h>
+#include "game/ov002_card_info.h"
+#include "game/scene2d.h"
+#include "game/sound_state.h"
 
 #include "game/ov002_summon_view.h"
 #include "game/card_monster.h"
@@ -22,15 +25,8 @@ enum {
 
 extern Ov002BoardView gOv002_BoardView;
 extern char gOv002_CardPictureNameFormat[], gOv002_SharedCardEffectPath[];
-extern Ov002BoardCard *Ov002_FetchBoardCardEntry(Ov002BoardEntries *board, int player, int area,
-        int index);
-extern void *Ov002_GetSummonView(int unused, int cardId, int allowFallback, int player, int slot);
-extern CardMonster *Ov002_GetCardViewInfo(void *unused, int id, int allowFallback, int player,
-        int slot);
 extern int Card_IsToon(int id);
 struct SoundEntry;
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
-extern int Sound_SetVolume(int id, int volume, unsigned short frames);
 
 /* The IDs of the three Egyptian Gods follow each other, and so do those of the Sacred Beasts. */
 static inline int isGodOrSacredBeast(int id) {

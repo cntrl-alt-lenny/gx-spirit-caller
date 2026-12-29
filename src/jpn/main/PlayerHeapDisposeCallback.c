@@ -1,10 +1,11 @@
+#include "../game/sequence_player.h"
+#include "../game/sound_files.h"
 #include <nnsys/fnd.h>
 
 #include "../game/library_objects.h"
 
 extern SndPlayerGroup gNNSi_SndPlayers[];
 struct SndHeap;
-extern void NNS_SndHeapDestroy(struct SndHeap *p);
 
 void PlayerHeapDisposeCallback(SndPlayerHeap *o) {
     SndSeqPlayer *l;

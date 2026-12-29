@@ -1,3 +1,4 @@
+#include "game/duelist.h"
 #include "game/system_calls.h"
 
 DuelistState *Duelist_GetState(int duelist) {

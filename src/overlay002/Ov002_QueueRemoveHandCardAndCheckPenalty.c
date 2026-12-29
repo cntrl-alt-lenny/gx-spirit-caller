@@ -1,11 +1,9 @@
 #include "game/ov002_field.h"
 #include "game/card_ids.h"
-
-extern void *Ov002_GetCardWord(int player, int area, int index);
-extern void Ov002_QueueRemoveFromPlayByHandCopy(int player, Ov002CardWord *card, int flags);
-extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
-extern void Ov002_QueueShowCardEffect(int player, int cardId);
-extern int Ov002_QueueLoseLifePointsByEffect(int side, int amount, int check, int card);
+#include "game/ov002_display_commands.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_queue_moves.h"
+#include "game/ov002_slot_effects.h"
 
 /* Check the copy removed from the hand for the life point penalty. */
 void Ov002_QueueRemoveHandCardAndCheckPenalty(int player, int handIndex) {

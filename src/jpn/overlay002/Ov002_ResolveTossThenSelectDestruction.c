@@ -1,15 +1,10 @@
 #include "game/ov002_choice_ids.h"
 #include "../game/ov002_chain.h"
-
-extern void Ov002_ShowPrompt(int player, int text);
-extern int Ov002_DestroySlot(Ov002Effect *effect, int player, int slot);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern int Ov002_CountSlotsWhere(Ov002Effect *effect, Ov002SlotTest test);
-extern int Ov002_FitsSlotDestroyAllMonsters(Ov002Effect *effect, int player, int slot);
-extern void Ov002_StartSlotSelection(int player, int selectionCard, int filter);
-extern int Ov002_IsTargetPicked(void);
-extern void Ov002_RequestCoinToss(int player, int slot, int count, int prediction);
+#include "../game/ov002_events.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_prompt.h"
+#include "../game/ov002_request.h"
+#include "../game/ov002_target_monster.h"
 
 int Ov002_ResolveTossThenSelectDestruction(Ov002Effect *effect) {
     switch (EFFECTS.resolveResult) {

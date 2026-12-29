@@ -1,10 +1,10 @@
+#include "../game/sound_capture.h"
+#include "../game/sound_commands.h"
 #include <nitro/snd.h>
 #include "../game/library_objects.h"
 
-extern void SND_StopTimer(int channels, int captures, unsigned int alarms, int flags);
 extern void Pm_RemoveSleepCallback(PmCallback *callback);
 extern void Pm_RemoveWakeCallback(PmCallback *callback);
-extern void ShutdownStrm(SndStrm *strm);
 
 /* Stops the stream if it is started, then takes it off the list of set up streams. */
 void ForceStopStrm(SndStrm *strm) {

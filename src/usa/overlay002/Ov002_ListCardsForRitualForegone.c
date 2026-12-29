@@ -1,7 +1,7 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/ov002_summon_rules.h"
 
 extern int Card_IsRitualMonster(int id);
-extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
 
 /* Lists the hand card at handIndex if it is a Ritual Monster whose type and attribute may be
  * summoned. */

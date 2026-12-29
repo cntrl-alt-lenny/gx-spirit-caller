@@ -1,7 +1,6 @@
 #include "../game/ov002_ai.h"
-
-extern int Ov002_CanStillEnterBattlePhase(int player);
-extern int Ov002_AiFindPreferredTribute(int player, int forSummon);
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_attack.h"
 
 int Ov002_AiUsesDestinyHeroDasher(Ov002Effect *effect) {
     if (Ov002_CanStillEnterBattlePhase(effect->player) == 0) {

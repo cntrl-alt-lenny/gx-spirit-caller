@@ -99,7 +99,7 @@ void Ov000_StepScript(void) {
                 } else {
                     pc--;
                 }
-                goto done;
+                goto saveScriptState;
             }
             break;
         case OP_FUNCTION:
@@ -187,20 +187,20 @@ void Ov000_StepScript(void) {
             case OPERATE_NOTHING_13:
                 break;
             case OPERATE_REST:
-                goto done;
+                goto saveScriptState;
             case OPERATE_DROP_AND_REST:
                 sp--;
-                goto done;
+                goto saveScriptState;
             case OPERATE_DROP:
                 sp--;
                 break;
             default:
-                goto done;
+                goto saveScriptState;
             }
             break;
         }
     } while (pc);
-done:
+saveScriptState:
     script->state.sp = sp;
     script->state.pc = pc;
 }

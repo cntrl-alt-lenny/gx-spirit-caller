@@ -1,5 +1,6 @@
 /* Looks up the cached session of a server by address and port. On a hit its ID and master secret
  * go into `ssl` and hasSessionId is 1, else 0. */
+#include "game/network_packets.h"
 #include <nitro/os_irq.h>
 #include <nitro/os_time.h>
 

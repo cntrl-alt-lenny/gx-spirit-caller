@@ -1,8 +1,5 @@
 #include "game/ov002_buttons.h"
-
-extern int Ov002_CanCancelFieldSelection(int allowForKindsTwoAndThree);
-extern void Ov002_ClearSelectionAction(void);
-extern void Ov002_SetActionMenuActive(Ov002ActionMenu *menu, unsigned short active);
+#include "game/ov002_field_selection.h"
 
 void Ov002_CancelFieldSelection(Ov002ActionMenu *obj) {
     int delay;

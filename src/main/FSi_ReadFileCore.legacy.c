@@ -2,8 +2,6 @@
 
 #include <nitro/fs_inner.h>
 
-extern int FS_WaitAsync(FsFile *dev);
-
 int FSi_ReadFileCore(FsFile *self, int buffer, int size, int async) {
     int old = (int)self->open.file.position;
     int requested = size;

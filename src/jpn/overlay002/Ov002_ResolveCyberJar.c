@@ -1,5 +1,20 @@
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_battle.h"
+#include "../game/card_text.h"
+#include "../game/ov002_display_commands.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_piles.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_summon.h"
+#include "../game/ov002_summon_rules.h"
+
+/*
+ * Ov002_IsCardVisible  is the card there visible?
+ * Ov002_CanSpecialSummonCard  may the player Special Summon it?
+ * Ov002_QueueShuffleMonsterSlots  shuffles face-down cards
+ */
 
 enum { PICKED_UP_CARDS = 5 };
 enum { ALL_MONSTER_ZONES = 0x1f001f };  /* bit slot + 16 * player */
@@ -14,26 +29,6 @@ enum { ALL_MONSTER_ZONES = 0x1f001f };  /* bit slot + 16 * player */
 #define CAN_SUMMON(player) effect->targets[(player) + 2]
 
 extern u32 Card_GetLevel(int id);
-extern int Card_IsMonster(int id);
-extern void Ov002_CopyCardWord(Ov002CardWord *dst, const Ov002CardWord *src);
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_FindFreeMonsterZone(int player);
-extern int Ov002_IsCardVisible(int player, int area, int index);    /* is the card there visible? */
-extern int Ov002_CanSpecialSummon(int player);
-extern int Ov002_CanSpecialSummonCard(int player, int cardId);     /* may the player Special Summon it? */
-extern int Ov002_QueueMoveCopyDeckToHand(int player, Ov002CardWord *card, int show);
-extern void Ov002_QueueShowTargetAtDeckTop(int player);
-extern void Ov002_QueueShuffleMonsterSlots(unsigned int player, unsigned int mask);    /* shuffles face-down cards */
-extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
-extern int Ov002_QueueDestroyCardInBattleBuffer(Ov002Effect *effect, int battleSide);
-extern void Ov002_QueueSendCardId(int player, int cardId);
-extern void Ov002_SendDeckTopToGrave(int player, int count, int opposing);
-extern void Ov002_QueueFlipDeckTopDisplay(int player);
-extern void Ov002_QueueHandShuffle(int player);
-extern void Ov002_QueueWait(int threshold);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 
 /* Requests destruction of all monsters. Then each player, the turn player first, picks up to five
  * cards. A monster up to Level 4 that can be summoned is placed on the field, face down or face

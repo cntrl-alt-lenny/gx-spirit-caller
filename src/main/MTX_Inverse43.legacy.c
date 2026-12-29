@@ -1,7 +1,8 @@
+#include "game/matrix_ops.h"
+#include "game/runtime_math.h"
 #include <nitro/fx_div.h>
 #include <nitro/fx_mtx.h>
 
-extern void FX_InvAsync(unsigned int x);
 extern void MI_Copy48B(const void *src, void *dst);
 
 /* a * b in fixed point, and the determinant of a, b over c, d. The ROUNDED one goes to the nearest

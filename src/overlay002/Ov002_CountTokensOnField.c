@@ -1,4 +1,5 @@
 #include "game/ov002_duel.h"
+#include "game/ov002_field_counts.h"
 
 extern s32 Card_IsToken(int id);
 

@@ -1,9 +1,7 @@
+#include "game/dwc_ap.h"
 #include "game/data_strings.h"
 
 #include "game/network_tables.h"
-
-extern int DwcAp_DecodeBase64(unsigned char *src, unsigned char *dst, unsigned int len,
-        unsigned int cap);
 
 void DwcAp_DecodeShapData(void *in, unsigned char *out) {
     ShapByteOrder perm = gDwcApShapByteOrder;

@@ -3,8 +3,7 @@
 
 #include "ov002_extra_cards.h"
 
-/* Additional English names from CARD_IntID, CARD_Indx_E and CARD_Name_E.
- * Some summon and battle files still declare these IDs locally. */
+/* Additional English names from CARD_IntID, CARD_Indx_E and CARD_Name_E. */
 enum {
     SANGAN = 0xfd6,                              /* Sangan */
     REAPER_OF_THE_CARDS = 0xffa,                 /* Reaper of the Cards */

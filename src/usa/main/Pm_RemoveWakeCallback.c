@@ -6,8 +6,9 @@
  *     bx ip
  */
 
+#include "../game/power.h"
+
 struct PmCallback;
-extern void PMi_DeleteList(struct PmCallback **head, struct PmCallback *node);
 extern struct PmCallback *gPmWakeCallbackList;
 
 void Pm_RemoveWakeCallback(struct PmCallback *arg) {

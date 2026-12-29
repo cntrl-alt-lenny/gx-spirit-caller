@@ -1,11 +1,8 @@
+#include "../game/sound_playback.h"
 #include "../game/sound_state.h"
 
 /* Stops an entry, and its link if frames >= 0. */
 extern void Sound_StopAndRestore(struct SoundEntry *entry, int frames);
-extern void Sound_FadeOutEntryCallback(void *entry, int frames);
-/* Calls `callback` on every playing entry whose own or requested index is that of `id`; `id` can
- * also be the address of an entry with that index. */
-extern int Sound_VisitEntriesById(unsigned int id, void (*callback)(void *, int), int frames);
 
 /* Fades out every playing copy of a sound, or each playing sound of a group (SOUND_ALL_...).
  * "Unkept" effects are those without SOUND_DEF_KEPT. */

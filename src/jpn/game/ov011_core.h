@@ -15,6 +15,10 @@
 #ifndef GAME_OV011_CORE_H_
 #define GAME_OV011_CORE_H_
 
+#include "../game/system_calls.h"
+#include "../game/graphics_file.h"
+#include "../game/duelist.h"
+#include "../game/cell_animation.h"
 #include "game/card_files.h"
 #include "ov000_route.h"
 #include "ov000_story.h"
@@ -677,7 +681,6 @@ extern void Ov011_FreeWalkGrid(void);
 extern void Ov011_GetRandomFreeTile(int *x, int *y);
 
 /* Of main */
-extern DuelistState *Duelist_GetState(int duelist);
 #include "map_marks.h"
 extern int SysWork_GetNextMapMark(int start); /* the next event from this one on; 0: none */
 extern const MapMark *MapMark_GetEntry(int idx);
@@ -695,19 +698,19 @@ extern int SysWork_CheckFirstShip(void), SysWork_CheckSecondShip(void);        /
 extern int Duelist_GetMapPlace(int duelist);          /* DuelistState.area */
 extern void Area_ClearAllDuelists(void);                /* forgets where the duelists are and who was met */
 extern void Area_PlaceAllDuelists(void);                /* deals the duelists out over the areas */
-extern void SysWork_SetVisitEventSeen(u32 seen);            /* the event of this visit was seen */
+/* SysWork_SetVisitEventSeen  the event of this visit was seen */
 extern u32 SysWork_IsVisitEventSeen(void);
 /* prepares the script of the story; a copy */
 struct StoryRequest;
 extern int StoryEvent_PreviewScript(struct StoryRequest *event);
-extern u32 SysWork_GetTime(void);                 /* the time of the day, up to TIME_END_OF_DAY */
+/* SysWork_GetTime  the time of the day, up to TIME_END_OF_DAY */
 extern int Time_GetPartOfDay(int time);             /* its part: 0 to 2 */
 extern int SysWork_GetWeekday(void);                 /* the day of the week */
-extern void Duelist_SetPosition(int duelist, int x, int y);       /* sets the position; 0: the player */
+/* Duelist_SetPosition  sets the position; 0: the player */
 extern void Duelist_GetPosition(int duelist, int *x, int *y);     /* gets it */
 #define NO_POSITION -1              /* on the island */
-extern void SysWork_SetArea(int area);            /* sets the player's area */
-extern u32 Duelist_GetArea(int duelist);          /* gets an area; 0: the player's */
+/* SysWork_SetArea  sets the player's area */
+/* Duelist_GetArea  gets an area; 0: the player's */
 extern void SysWork_SetPlace(u32 place);          /* the place where the player is now */
 extern void SysWork_SetDuelist(int duelist);         /* the one whom the player meets */
 #define NUMBER_EVENT 0x65           /* for SysWork_SetPlace */
@@ -715,11 +718,11 @@ extern int Touch_IsDoubleTapped(void);                 /* touched twice */
 extern int Sound_GetStatus(int id);            /* it plays */
 extern int Sound_SetPitch(int id, int target, unsigned short frames, int relative);
 struct GraphicsFile;
-extern char *GraphicsFile_GetBackgroundTiles(struct GraphicsFile *file);           /* the tiles of a background file */
+/* GraphicsFile_GetBackgroundTiles  the tiles of a background file */
 extern void *GraphicsFile_GetMap(struct GraphicsFile *file);         /* its map */
 extern int GraphicsFile_GetMapEntrySize(struct GraphicsFile *file);           /* the size of an entry of the map */
 extern u32 CellAnimation_GetFrame(CellAnimation *sprite);            /* its frame */
-extern u16 CellAnimation_GetFrameCount(CellAnimation *sprite);            /* the number of frames */
+/* CellAnimation_GetFrameCount  the number of frames */
 extern void SpriteList_MakeMatrix(int scaleX, int scaleY, int angle, int *matrix);
 extern Sprite *SpriteList_SetAffine(int engine, int index, int scaleX, int scaleY, int angle,
         int *matrix);

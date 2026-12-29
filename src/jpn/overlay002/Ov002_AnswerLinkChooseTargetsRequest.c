@@ -1,8 +1,6 @@
 #include "../game/ov002_chain.h"
 #include "../game/ov002_turn.h"
-
-extern int Ov002_RunEffectChoice(Ov002Effect *effect, Ov002Effect *previous);
-extern void Ov002_SendLinkMessage(int message, int header, void *payload, int bytes);
+#include "../game/ov002_duel_link.h"
 
 int Ov002_AnswerLinkChooseTargetsRequest(void) {
     int index = EFFECTS.current;

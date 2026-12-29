@@ -1,7 +1,6 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_TryDestroyFirstTarget(Ov002Effect *effect);
-extern void Ov002_RequestDiscard(int player, int count, int monstersOnly, int opposingEffect);
+#include "game/ov002_choose_targets.h"
+#include "game/ov002_request.h"
 
 /* The player discards one card, but only if the target was destroyed. */
 int Ov002_ResolveDarkWorldLightning(Ov002Effect *effect) {

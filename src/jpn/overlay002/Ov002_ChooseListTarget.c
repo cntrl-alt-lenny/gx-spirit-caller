@@ -1,4 +1,5 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/ov002_choose_targets.h"
 
 /* Read the selection again for each part of the copy key, as in the original. */
 int Ov002_ChooseListTarget(Ov002Effect *effect, Ov002Effect *unusedPrevious) {

@@ -1,6 +1,13 @@
 #include "../game/ov002_summon.h"
 #include "../game/ov002_battle.h"
 #include "../game/ov002_chain.h"
+#include "../game/ov002_display_commands.h"
+#include "../game/ov002_duel_link.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_slot_stats.h"
 
 extern char gOv002_Duel_BattlePosition[];
 #define SUMMON_COPY(entry) ((entry).card.player + (entry).card.index * 2)
@@ -9,34 +16,9 @@ static inline u32 SummonTrigger(u32 player, u32 slot, u32 event, u16 id) {
            ((slot << 16) & 0x1f0000) | id;
 }
 extern int Card_HasSameName(int first, int second);
-extern void Ov002_SendShortLinkMessage(int message, int first, int second, int third);
-extern int Ov002_CountSlotEffectsByValue(int player, int slot, int effectId, int value);
-extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
-extern int Ov002_IsSlotFaceUpWithoutFlags1Or2(int player, int slot);
-extern int Ov002_IsUnaffectedBySpell(int player, int slot, int opposingEffect);
-extern int Ov002_GetSlotLevel(int player, int slot);
-extern int Ov002_GetSlotType(int player, int slot);
 extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effectKey,
         int kindAndParameter,
         unsigned short value);
-extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
-extern void Ov002_QueueSetSlotCounter(int player, int slot, int value);
-extern void Ov002_QueueSetSlotCounterByAddition(int player, int slot, u32 amount);
-extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
-extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern void Ov002_QueueShowCardEffect(int player, int cardId);
-extern int Ov002_QueueLoseLifePointsByEffect(int side, int amount, int check, int card);
-extern void Ov002_BeginEventGroupKeepingEvents(void);
-extern void Ov002_EndEventGroup(void);
-extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
-extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
-extern void Ov002_RecordEvent(int event, u32 details);
-extern void Ov002_QueueMarkBothPlayersActiveCardsById(int cardId);
-extern int Ov002_RunSummonChoices(void);
-extern int Ov002_RunNormalSummonOrSet(void);
-extern int Ov002_RunFlipSummon(void);
-extern int Ov002_RunSpecialSummonPlacement(void);
-extern int Ov002_RunSelectedSpecialSummon(void);
 
 int Ov002_RunSummon(void) {
     Ov002Selection *summon = &SUMMON;
@@ -84,7 +66,8 @@ int Ov002_RunSummon(void) {
             id = SLOT(summon->player, summon->slot).card.id;
             if (id) {
                 int flags;
-                faceUp = *(u16 *)((char *)gOv002_Duel_SlotActive + PLAYER_OFFSET(summon->player) +
+                /* Keep the precomputed slot offset for Ov002Slot.faceUp to match the loads. */
+                faceUp = *(u16 *)(gOv002_Duel_SlotActive + PLAYER_OFFSET(summon->player) +
                                   slotOffset);
                 flags = summon->flags;
                 event.player = summon->player;

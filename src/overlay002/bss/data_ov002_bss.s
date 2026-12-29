@@ -12,9 +12,3 @@ gOv002_Summon_List:
         .global gOv002_Summon_Phase
 gOv002_Summon_Phase:
         .space 0x4
-        .global gOv002_DuelRecordCounters
-gOv002_DuelRecordCounters:
-        .space 0xd4
-        .global gOv002_DuelRecordBits
-gOv002_DuelRecordBits:
-        .space 0x4

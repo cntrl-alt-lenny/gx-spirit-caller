@@ -1,6 +1,5 @@
 #include "../game/ov002_effect_steps.h"
-
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
+#include "../game/ov002_resolve.h"
 
 int Ov002_ResolveApplyOpposingPlayerEffectByTurn(Ov002Effect *effect) {
     int player = effect->player;

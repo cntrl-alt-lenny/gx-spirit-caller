@@ -1,7 +1,5 @@
+#include "game/ov002_duel.h"
 #include "ov002_core.h"
-
-extern int Ov002_IsNormalMonsterInSlot(int player, int slot);
-extern int Ov002_GetSlotLevel(int player, int slot);
 
 struct Ov002Effect;
 int Ov002_FitsSlotTheLawOfTheNormal(struct Ov002Effect *unusedEffect, int player, int idx) {
@@ -13,10 +11,11 @@ int Ov002_FitsSlotTheLawOfTheNormal(struct Ov002Effect *unusedEffect, int player
     }
 
     row = (player & 1) * 0x868;
-    slot = (Ov002CardWord *)(gOv002_Duel + row + 0x30 + idx * 20);
+    slot = (Ov002CardWord *)((char *)&gOv002_Duel + row + 0x30 + idx * 20);
     if (slot->id == 0) {
         return 0;
     }
+    /* Keep the byte offset for faceUp to match the indexed load. */
     if (*(u16 *)(gOv002_Duel_SlotActive + row + idx * 20) == 0) {
         return 0;
     }

@@ -1,0 +1,1 @@
+char gSocInetNtoaBuffer[16];

@@ -1,25 +1,20 @@
+#include "game/card_ids.h"
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_battle.h"
 #include "game/ov002_choice_ids.h"
+#include "game/ov002_costs.h"
+#include "game/ov002_display_commands.h"
+#include "game/ov002_events.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_piles.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_queue_moves.h"
+#include "game/ov002_request.h"
+#include "game/ov002_resolve_summon.h"
 
-extern int Ov002_FindFreeSpellZone(int self);
-extern void Ov002_QueueMoveCopyToSlot(int sourcePlayer, int area, int copy, int targetPlayer, int slot,
-        int faceUp, int battlePosition);
-extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
-extern void Ov002_QueueShowCardEffect(int player, int cardId);
-extern int Ov002_DealEffectDamage(Ov002Effect *card, int side, int amount);
-extern void Ov002_QueueDeckShuffle(int player);
-extern int Ov002_PlaceDeckCardById(int player, int cardId, int slot);
-extern void Ov002_QueueSetSlotCounter(int player, int slot, int value);
-extern int Ov002_FindFaceUpSpellOrTrap(int player, int cardId);
-extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
-extern void Ov002_QueueSetHandOpen(int player, int open);
-extern void Ov002_RequestShowOtherDeck(int player);
-extern int Ov002_ResolveSummonNamedListChoice(Ov002Effect *effect, Ov002Effect *previous);
-
-/* In event 5 the source places card 0x17ae, on a later use card 0x17ad, from the hand or deck in a
- * Spell and Trap zone; its slot counter says which is next. Otherwise, with targets[2] set, the
- * effect resolves as a summon from a list choice. */
+/* In event 5 the slot counter selects The Second Sarcophagus, then The Third Sarcophagus.
+ * Each goes from hand or deck to a Spell and Trap zone. Otherwise targets[2] requests a summon
+ * from a list choice. */
 int Ov002_ResolveTheFirstSarcophagus(Ov002Effect *effect, Ov002Effect *previous) {
     int player, slot, counter, cardId, zone, copy;
     Ov002CardWord *card;
@@ -39,8 +34,8 @@ int Ov002_ResolveTheFirstSarcophagus(Ov002Effect *effect, Ov002Effect *previous)
             return 0;
         }
         switch (counter) {
-        case 0: cardId = 0x17ae; break;
-        case 1: cardId = 0x17ad; break;
+        case 0: cardId = THE_SECOND_SARCOPHAGUS; break;
+        case 1: cardId = THE_THIRD_SARCOPHAGUS; break;
         }
         switch (EFFECTS.resolveResult) {
         case RESOLVE_BEGIN:
@@ -79,8 +74,8 @@ int Ov002_ResolveTheFirstSarcophagus(Ov002Effect *effect, Ov002Effect *previous)
             if (counter < 2) {
                 Ov002_QueueSetSlotCounter(player, slot, counter + 1);
             }
-            if (Ov002_FindFaceUpSpellOrTrap(player, 0x17ae) >= 0 &&
-                    Ov002_FindFaceUpSpellOrTrap(player, 0x17ad) >= 0) {
+            if (Ov002_FindFaceUpSpellOrTrap(player, THE_SECOND_SARCOPHAGUS) >= 0 &&
+                    Ov002_FindFaceUpSpellOrTrap(player, THE_THIRD_SARCOPHAGUS) >= 0) {
                 Ov002_TryTriggerEffect(SLOT_TRIGGER(player, slot, effect->id),
                         (u16)(DUEL.players[player & 1].slots[slot].card.index * 2 +
                                 DUEL.players[player & 1].slots[slot].card.player),

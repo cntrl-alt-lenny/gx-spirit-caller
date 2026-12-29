@@ -4,11 +4,9 @@
 #include <nitro/wcm.h>
 #include "../game/library_objects.h"
 
-extern int WcmCpsifTryLockMutexInIRQ(OSMutex *mutex);
 typedef union WmEvent WmEvent;
 typedef void (*WmCallback)(WmEvent *event);
 extern int WM_SetDCFData(WmCallback callback, const void *mac, void *data, unsigned int size);
-extern void WcmCpsifUnlockMutexInIRQ(OSMutex *mutex);
 extern void WcmCpsifKACallback(union WmEvent *event);
 
 /* Sends an empty frame to the access point, to keep the connection. Skipped while another thread

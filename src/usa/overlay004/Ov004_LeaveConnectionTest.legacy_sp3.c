@@ -1,9 +1,8 @@
+#include "../game/dwc_ap.h"
+#include "../game/dwc_backup.h"
 #include "ov004_wifi.h"
 
 extern u8 gOv004_TestSucceeded;
-
-extern int DwcAp_StepShutdown(void);
-extern char *DWCi_BACKUPlGetWifi(void);
 
 void Ov004_LeaveConnectionTest(void) {
     WirelessSettings *settings = Ov004_GetSettings();

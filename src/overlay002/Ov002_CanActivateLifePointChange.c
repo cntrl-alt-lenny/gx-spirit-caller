@@ -1,6 +1,5 @@
 #include "game/ov002_effect_steps.h"
-
-extern void Ov002_ComputeEffectLifePointChanges(Ov002Effect *self, int *out);
+#include "game/ov002_costs.h"
 
 int Ov002_CanActivateLifePointChange(Ov002Effect *effect) {
     int buf[2];

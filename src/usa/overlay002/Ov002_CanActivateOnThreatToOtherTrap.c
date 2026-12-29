@@ -1,9 +1,8 @@
+#include "game/ov002_decision_cards.h"
 #include "../game/ov002_effect_steps.h"
-
-enum { HEAVY_STORM = 0x131b };
+#include "../game/ov002_selection.h"
 
 extern u32 Card_GetType(int id);
-extern int Ov002_CanPlaySetSlotById(int side, int slot, int id);
 
 /* Check the first target, both targets or the activating player's Spell and Trap zones,
  * skipping the source slot in the full scan. */
@@ -27,7 +26,7 @@ int Ov002_CanActivateOnThreatToOtherTrap(Ov002Effect *effect, Ov002Effect *previ
     case GUST:
     case DRIVING_SNOW:
     case NOBLEMAN_OF_EXTERMINATION:
-    case 0x16b8: {
+    case CRIMSON_NINJA: {
         location = Ov002_GetTargetSlot(previous, 0);
         player = (u8)location;
         slot = (u8)((u16)location >> 8);
@@ -40,7 +39,7 @@ int Ov002_CanActivateOnThreatToOtherTrap(Ov002Effect *effect, Ov002Effect *previ
         }
         return Card_GetType(id) == CARD_TYPE_TRAP;
     }
-    case 0x149b: {
+    case BAIT_DOLL: {
         location = Ov002_GetTargetSlot(previous, 0);
         player = (u8)location;
         slot = (u8)((u16)location >> 8);
@@ -74,7 +73,7 @@ int Ov002_CanActivateOnThreatToOtherTrap(Ov002Effect *effect, Ov002Effect *previ
     case HARPIES_FEATHER_DUSTER:
     case HEAVY_STORM:
     case 0x131c:
-    case 0x1321: {
+    case FINAL_DESTINY: {
         for (i = FIRST_BACK_ROW; i < FIELD_SLOT; i++) {
             id = SLOT(effect->player, i).card.id;
             if (id != 0 && i != effect->slot) {

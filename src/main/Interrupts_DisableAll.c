@@ -1,4 +1,5 @@
 /* Disable the master switch before masking interrupts on the processor. */
+#include "game/irq_control.h"
 #include <nitro/os_irq.h>
 
 #define REG_IME (*(volatile unsigned short *)0x04000208)

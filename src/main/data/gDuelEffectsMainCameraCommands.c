@@ -1,6 +1,6 @@
 #include "game/script_commands.h"
 
-extern unsigned char gDuelEffectsMainCamera_State27[];
+#include "game/script_fragments.h"
 extern u32 gDuelEffectsMainCamera_SelectClearColour[];
 
 u32 gDuelEffectsMainCameraCommands[] = {

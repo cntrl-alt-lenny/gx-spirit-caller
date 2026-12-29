@@ -1,6 +1,6 @@
 #include "game/script_commands.h"
 
-extern unsigned char gEffectE0007Model8StopCommands[];
+#include "game/script_fragments.h"
 extern ScriptModelData gEffectModelData[];
 
 u32 gEffectE0007ModelCommands8[] = {

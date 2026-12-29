@@ -1,3 +1,5 @@
+#include "game/ov002_slot_stats.h"
+#include "game/ov002_duel.h"
 typedef unsigned short u16;
 typedef unsigned int u32;
 
@@ -19,10 +21,9 @@ typedef struct {
 
 extern char gOv002_Duel_SlotCounter[];
 extern Pair gOv002_Battle;
-extern int Ov002_GetSlotType(int player, int slot);
 
 int Ov002_CanActivateBattleAgainstStoredType(Obj *self) {
-    int val = *(int *)(gOv002_Duel_SlotCounter + (self->bit0 & 1) * 0x868 + self->idx * 0x14);
+    int val = (int)gOv002_Duel.players[self->bit0 & 1].slots[self->idx].counter;
     u32 bit = self->bit0;
     u32 idx = self->idx;
     int r;

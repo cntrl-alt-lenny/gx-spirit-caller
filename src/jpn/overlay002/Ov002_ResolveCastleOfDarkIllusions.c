@@ -1,6 +1,5 @@
 #include "../game/ov002_effect_steps.h"
-
-extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
+#include "../game/ov002_queue.h"
 
 int Ov002_ResolveCastleOfDarkIllusions(Ov002Effect *effect) {
     int side, slot;

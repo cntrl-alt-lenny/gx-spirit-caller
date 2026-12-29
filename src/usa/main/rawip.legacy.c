@@ -1,46 +1,42 @@
-extern int strtol10(char *str, char **out);
+#include "../game/string_source.h"
 
 int rawip(char *str, unsigned int *out) {
-    unsigned int val = 0;
+    unsigned int address = 0;
     int i;
-    char *p = str;
+    char *cursor = str;
 
     for (i = 0; i < 4; i++) {
         char *next;
         int octet;
 
-        val = val << 8;
-        octet = strtol10(p, &next);
-        if (p == next) {
+        address = address << 8;
+        octet = strtol10(cursor, &next);
+        if (cursor == next) {
             return 0;
         }
-        p = next;
+        cursor = next;
         if ((unsigned int)octet > 0xff) {
-            goto fail;
+            goto invalidAddress;
         }
-        if (i == 3) {
-            goto check3;
-        }
-        {
-            unsigned char c = *(unsigned char *)p;
+        if (i != 3) {
+            unsigned char separator = *(unsigned char *)cursor;
 
-            p = p + 1;
-            if (c != '.') {
-                goto fail;
+            cursor = cursor + 1;
+            if (separator != '.') {
+                goto invalidAddress;
             }
         }
-    check3:
         if (i != 3) {
-            goto success;
+            goto appendOctet;
         }
-        if (*(unsigned char *)p == 0) {
-            goto success;
+        if (*(unsigned char *)cursor == 0) {
+            goto appendOctet;
         }
-    fail:
+    invalidAddress:
         return 0;
-    success:
-        val |= octet;
+    appendOctet:
+        address |= octet;
     }
-    *out = val;
+    *out = address;
     return 1;
 }

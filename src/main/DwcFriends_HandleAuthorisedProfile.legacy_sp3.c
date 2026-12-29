@@ -1,16 +1,12 @@
 /* DwcFriends_HandleAuthorisedProfile: the profile of a player who accepted this one as a friend.
  * Mark the saved friends with this profile as accepted, and tell the game unless any saved friend
  * was marked before. */
+#include "game/dwc_account.h"
+#include "game/dwc_friends.h"
+#include "game/dwc_login.h"
 #include "game/dwc_session.h"
 #include <nitro/dwc_friend.h>
 #include <runtime/string_compare.h>
-
-extern void *DwcLogin_GetUserData(void);
-extern int DwcFriends_FindAndMergeDuplicates(DwcRecord *friends, int friendCount, int profileId);
-extern void DwcFriends_NotifyFriendChange(int friendIndex);
-extern void DWC_LoginIdToUserName(DwcUserData *userData, DwcRecord *loginId, char *out);
-extern int DWC_GetGsProfileId(DwcUserData *userData, DwcRecord *friendRecord);
-extern int Dwc_GetFriendDataType(const void *friendRecord);
 
 /* The record of the loop. The original keeps its offset beside the index. */
 #define RECORD ((DwcRecord *)((char *)gDwcFriends->friends + offset))

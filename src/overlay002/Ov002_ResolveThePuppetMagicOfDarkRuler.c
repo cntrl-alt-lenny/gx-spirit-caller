@@ -1,18 +1,12 @@
 #include "game/ov002_effect_steps.h"
+#include "game/ov002_activation_summon.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_display_commands.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_summon.h"
+#include "game/ov002_summon_rules.h"
 
 extern unsigned int Card_GetLevel(int id);
-extern u32 Ov002_FindCard(u32 copy);
-extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
-extern int Ov002_GetSlotLevel(int player, int slot);
-extern int Ov002_CanSpecialSummon(int player);
-extern void Ov002_QueueShowTargetSlot(int player, int area);
-extern int Ov002_RemoveSlotsFromPlay(Ov002Effect *effect, int mask, int flags);
-extern int Ov002_EffectFitsUnmarkedSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect,
-        Ov002Effect *unusedContext);
-extern int Ov002_TrySummonSingleGraveTarget(Ov002Effect *effect);
-extern int Ov002_CountSlotsWhere(Ov002Effect *effect, Ov002SlotTest test);
-extern int Ov002_IsTargetPicked(void);
 
 /* While slots are chosen, targets[0] and targets[1] are the slot masks of the two players,
  * targets[2] the levels still to pay and targets[3] the first target. */

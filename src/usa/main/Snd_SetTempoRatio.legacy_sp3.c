@@ -1,6 +1,6 @@
+#include "../game/sequence_player.h"
+#include "../game/sound_commands.h"
 #include "../game/library_objects.h"
-
-extern void SND_SetPlayerTempoRatio(int a, int b);
 
 void Snd_SetTempoRatio(SndHandle *handle, int ratio) {
     SndSeqPlayer *player = handle->player;

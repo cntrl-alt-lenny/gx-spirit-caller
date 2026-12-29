@@ -1,3 +1,5 @@
+#include "game/card_tests.h"
+
 int Card_IsThreePartMonsterGroup(int card) {
     switch (card) {
     case 0x189e:

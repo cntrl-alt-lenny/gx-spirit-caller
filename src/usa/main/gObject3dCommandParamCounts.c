@@ -1,15 +1,6 @@
 #include "../game/display_tables.h"
 
-/* gObject3dCommandParamCounts -- 256-entry signed-byte lookup table (256 bytes).
- *
- * Sole consumer Object3d_DrawNode reads it via 3 independent, reachable
- * `ldrsb` (sign-extending byte load) sites, each with a runtime-variable
- * index sourced from another buffer -- computed-stride evidence, and
- * `ldrsb` (never `ldrb`) uniformly across all 3 sites indicates the
- * original element type was signed. Values themselves are all <=0x20,
- * so signed/unsigned reinterpretation changes no stored byte, only the
- * C type.
- */
+/* Object3d_DrawNode uses the command number to look up the number of parameters. */
 
 const signed char gObject3dCommandParamCounts[256] = {
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,

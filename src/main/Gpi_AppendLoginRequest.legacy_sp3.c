@@ -1,7 +1,6 @@
+#include "game/buddy_profiles.h"
 #include <runtime/stdio.h>
 #include "game/buddy_service.h"
-
-extern void Gpi_MakeAlphanumericString(char *out, int length);
 
 extern char gGpiRequestFinalTag[];    /* \final\ */
 extern char gGpiChallengeKey[];    /* \challenge\ */

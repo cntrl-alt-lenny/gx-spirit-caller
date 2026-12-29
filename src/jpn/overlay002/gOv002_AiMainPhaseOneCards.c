@@ -1,22 +1,19 @@
 /* gOv002_AiMainPhaseOneCards: the computer's tests before it uses a card in its own turn
  * (Ov002_AiUsesGraverobber, Ov002_AiTryMainPhaseOneCards). */
 #include "../game/ov002_card_tables.h"
+#include "../game/ov002_ai_event.h"
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_prediction.h"
 
-extern CardFunction Ov002_AiAlwaysAcceptCard;
-extern CardFunction Ov002_AiHasFittingOpposingSlot;
-extern CardFunction Ov002_AiHasNoFittingOwnSlot;
 extern CardFunction Ov002_AiUsesDestinyHeroDasher;
 extern CardFunction Ov002_AiUsesBlackIllusionRitual;
-extern CardFunction Ov002_AiShouldClearBothMonsterRows;
 extern CardFunction Ov002_AiUsesSpecialHurricane;
 extern CardFunction Ov002_AiShouldClearOpposingMonsters;
 extern CardFunction Ov002_AiShouldRemoveSelectedMonster;
 extern CardFunction Ov002_AiUsesFinalDestiny;
-extern CardFunction Ov002_AiWantsOpponentForTribute;
 extern CardFunction Ov002_AiUsesSoulExchange;
 extern CardFunction Ov002_AiUsesShareThePain;
 extern CardFunction Ov002_AiUsesMysticBox;
-extern CardFunction Ov002_AiUsesControlEquip;
 extern CardFunction Ov002_AiUsesFallingDown;
 extern CardFunction Ov002_AiUsesMindControl;
 extern CardFunction Ov002_AiUsesMonsterReborn;
@@ -38,22 +35,18 @@ extern CardFunction Ov002_AiUsesExchange;
 extern CardFunction Ov002_AiUsesMegamorph;
 extern CardFunction Ov002_AiShouldRecoverPriorityCard;
 extern CardFunction Ov002_AiUsesBlastWithChain;
-extern CardFunction Ov002_AiHasEquipTargetWith1300Attack;
-extern CardFunction Ov002_AiAcceptsEquipOnStrongMonster;
 extern CardFunction Ov002_AiUsesBusterRancher;
 extern CardFunction Ov002_AiUsesHeartOfClearWater;
 extern CardFunction Ov002_AiUsesBigEvolutionPill;
 extern CardFunction Ov002_AiUsesRiryoku;
 extern CardFunction Ov002_AiShouldReplaceHand;
 extern CardFunction Ov002_AiUsesMagicalMallet;
-extern CardFunction Ov002_AiUsesMassSummonFromRemoved;
 extern CardFunction Ov002_AiUsesReturnFromTheDifferentDimension;
 extern CardFunction Ov002_AiUsesBigWaveSmallWave;
 extern CardFunction Ov002_AiUsesBeckoningLight;
 extern CardFunction Ov002_AiChooseListCardAtLeastLevelFive;
 extern CardFunction Ov002_AiUsesCard5181;
 extern CardFunction Ov002_AiUsesThePuppetMagicOfDarkRuler;
-extern CardFunction Ov002_AiIsBehindOrHasPriorityTarget;
 extern CardFunction Ov002_AiUsesBatteryCharger;
 
 const CardFunctionEntry gOv002_AiMainPhaseOneCards[185] = {

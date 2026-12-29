@@ -1,6 +1,5 @@
+#include "game/gs_sockets.h"
 #include "game/socket_address.h"
-
-extern int SOC_Poll(PollFd *fds, unsigned int n, long long timeout);
 
 int Gs_PollSocket(int fd, int *rd, int *wr, int *ex) {
     PollFd p;

@@ -1,6 +1,5 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_CanSpecialSummon(int player);
+#include "game/ov002_summon_rules.h"
 
 /* Flag 18 is the one of the card's own slot. */
 int Ov002_CanActivateSummonFromListIfFlagClear(Ov002Effect *effect) {

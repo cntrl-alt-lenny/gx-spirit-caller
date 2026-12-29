@@ -1,5 +1,5 @@
 /* Whether `left` is smaller than `right` in magnitude; the signs are not compared. */
-#include "game/base_ten.h"
+#include "../game/base_ten.h"
 
 int __less_dec(const BaseTen *left, const BaseTen *right) {
     int i;

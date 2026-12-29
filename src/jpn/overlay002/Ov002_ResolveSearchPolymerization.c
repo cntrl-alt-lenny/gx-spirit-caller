@@ -1,9 +1,9 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_FindInDeckById(int player, int id);
-extern int Ov002_AddDeckCardToHand(int, void *);
-extern void Ov002_QueueDeckShuffle(int player);
-extern void Ov002_RequestShowOtherDeck(int player);
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_piles.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_request.h"
+#include "../game/ov002_resolve_moves.h"
 
 int Ov002_ResolveSearchPolymerization(Ov002Effect *effect) {
     switch (EFFECTS.resolveResult) {

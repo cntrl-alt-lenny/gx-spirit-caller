@@ -1,5 +1,4 @@
-extern unsigned int SysWork_GetTime(void);
-extern int Time_GetSlotBit(int time);
+#include "../game/system_calls.h"
 
 void Time_ComputeCurrentSlotBit(void) {
     Time_GetSlotBit(SysWork_GetTime());

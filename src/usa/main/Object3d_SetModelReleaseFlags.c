@@ -1,14 +1,11 @@
-typedef struct {
-    char pad[0x60];
-    unsigned int flags;
-} Obj;
+#include "../game/object3d.h"
 
-int Object3d_SetModelReleaseFlags(Obj *o) {
-    if (o == 0) {
+int Object3d_SetModelReleaseFlags(Object3d *object) {
+    if (object == 0) {
         return 0;
     }
-    o->flags &= ~4;
-    o->flags |= 8;
-    o->flags &= ~0x1e00000;
+    object->ready = 0;
+    object->removing = 1;
+    object->removalFrames = 0;
     return 1;
 }

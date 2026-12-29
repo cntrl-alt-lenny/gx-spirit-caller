@@ -1,5 +1,6 @@
 /* Turns an echo request into its reply and sends it back. When the MAC address is unknown it only
  * asks for it, and no reply goes out. */
+#include "game/network_packets.h"
 #include "game/cps.h"
 
 void reply_icmp(CpsIpHeader *header, CpsIcmpHeader *packet, int length) {

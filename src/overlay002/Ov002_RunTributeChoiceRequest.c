@@ -1,16 +1,15 @@
 #include "game/ov002_screen.h"
 #include "game/ov002_choice_ids.h"
 #include "game/ov002_turn.h"
+#include "game/ov002_ai_targets.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_field_selection.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_prompt.h"
+#include "game/ov002_summon_materials.h"
 
 extern u16 gOv002_RequestReplyValues[];
 
-extern int Ov002_FilterRequestedTribute(int player, int area, int index);
-extern int Ov002_CountSlotsPassingTest(int (*test)(int, int, int));
-extern void Ov002_ShowPrompt(int player, int text);
-extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
-extern int Ov002_IsTargetPicked(void);
-extern int Ov002_TributeOwnSlots(int player, int mask);
-extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
 #include "game/ov002_screen_command.h"
 
 /* The filter reads the excluded location and type directly. A zero count just returns a pick. */

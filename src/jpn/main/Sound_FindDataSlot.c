@@ -1,3 +1,4 @@
+#include "../game/sound_load.h"
 #include "../game/sound.h"
 
 /* The request of a sound, searched from the last one down; 0 if there is none. */

@@ -1,3 +1,4 @@
+#include "../game/sound_playback.h"
 #include "../game/sound_state.h"
 
 extern unsigned char gSoundEntries_Last[];

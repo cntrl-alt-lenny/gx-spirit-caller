@@ -1,15 +1,12 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
+#include "game/ov002_ai_targets.h"
+#include "game/ov002_attack.h"
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_slot_stats.h"
+#include "game/ov002_target_slot.h"
 
 extern unsigned int Card_GetType(int id);
-extern int Ov002_CountEnabledSlotLinksById(int player, int slot, int sourceId);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_PassesAttackRestrictions(int player, int slot, int declaring);
-extern int Ov002_GetSlotController(int player, int slot, int keptOnly);
-extern int Ov002_CanChangeControl(int player, int slot, int cardId);
-extern int Ov002_IsSlotUnaffectedByEffect(Ov002Effect *, int, int);
-extern int Ov002_GetSlotAttack(int player, int slot);
-extern int Ov002_FitsSlotEquipTarget(Ov002Effect *effect, int player, int slot);
 
 int Ov002_AiPickEquipTarget(Ov002Effect *effect, int player, int exclude, int allowFallback) {
     int bestSlot = -1;

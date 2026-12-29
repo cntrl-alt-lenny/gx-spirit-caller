@@ -1,3 +1,6 @@
+#include <nitro/mi.h>
+#include <nitro/os_irq.h>
+#include <nitro/wm_state.h>
 #include "../game/wh_names.h"
 #include "../game/data_strings.h"
 
@@ -10,7 +13,7 @@
  * also decides how the assertions compile. */
 /* The WH_ and WM_ names of states, results and events are the ones that the game prints. */
 #include "game/wireless.h"
-#include "game/wm_records.h"
+#include "../game/wm_records.h"
 #include "game/wm_sharing.h"
 
 typedef unsigned char u8;
@@ -93,18 +96,13 @@ extern char gWhUnknownName[], gWhOldStateFormat[], gWh_NewChildLogFormat[], gWhC
     gWhUnknownStateFormat[], gWhChildKeyShareFailedText[], gWhDataSharingOkLog[], gWhSetMpDataFailedLog[], gWhChannelLoadLog[], gWhDecidedChannelFormat[],
     gWhUnknownConnectModeFormat[], gWhWmNotInitializedMessage[], gWh_AlreadyIdleLog[], gWh_FinalizeLogFormat[];
 
-extern int OS_DisableIrq(void);
-extern int OS_RestoreIrq(int previous);
 extern void DC_InvalidateRange(void *start, u32 size);
 extern void DC_FlushRange(void *start, u32 size);
 extern void DC_WaitWriteBufferEmpty(void);
 extern void OS_GetMacAddress(u8 *dst);
 extern void OS_HaltForever(void);
-extern void MIi_CpuCopy16(const void *src, void *dst, u32 size);
 extern void MI_CpuCopyBytes(const void *src, void *dst, u32 size);
-extern u16 WM_GetDispersionScanPeriod(void);
 extern u16 WM_GetDispersionBeaconPeriod(void);
-extern int WM_GetAllowedChannel(void);
 extern int WM_SetPortCallback(int port, WmCallback callback, int arg);
 extern int WM_SetIndCallback(WmCallback callback);
 extern int WM_Disconnect(WmCallback callback, unsigned int aid);

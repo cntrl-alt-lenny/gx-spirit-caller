@@ -1,11 +1,7 @@
 #include "game/ov002_turn.h"
 #include "game/ov002_core.h"
-
-extern int Ov002_IsSlotProhibited(int a, int b);
-extern int Ov002_CheckSlotActivationProhibition(int player, int slot, int index);
-extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats);
-extern int Ov002_GetSlotRelationKind(Ov002CardStats *ctx, int side, int slot, int other, int index);
-extern int Ov002_IsSlotTargetedBySlot(int a, int b, unsigned int c, unsigned int d);
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_slot_stats.h"
 
 /* The low byte selects the relation marker. Bit 8 also marks a targeting link. */
 void Ov002_BuildSlotRelations(int player, int slot, u16 out[2][FIELD_SLOT + 1]) {

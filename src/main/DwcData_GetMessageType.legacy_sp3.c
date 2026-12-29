@@ -1,3 +1,4 @@
+#include "game/dwc_data.h"
 #include "game/network_text.h"
 
 #include <runtime/string.h>

@@ -1,11 +1,8 @@
 #include "../game/ov002_effects.h"
 #include "game/card_ids.h"
-
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern void Ov002_QueueSetSlotCounter(int player, int slot, int value);
-extern void Ov002_QueueSetSlotCounterByAddition(int player, int slot, unsigned int amount);
-extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
-extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
+#include "../game/ov002_events.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_queue.h"
 
 /* The player's hand lost a card. The first one triggers each active Forced Requisition of that
  * player and sets flag 5; while the flag is set, every further card adds one to the counter. */

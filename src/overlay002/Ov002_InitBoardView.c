@@ -5,10 +5,6 @@
 enum { STANDARD_PALETTE = 0, EXTENDED_PALETTE = 1 };
 enum { NO_PALETTE = -1, NO_TILES = -1 };
 
-extern void Ov002_LoadHandArrows(void);
-extern void Ov002_LoadPileSprites(void);
-extern void Ov002_InitHandView(Ov002HandView *hand, int player);
-extern void Ov002_InitPileView(Ov002PileView *pile, int player, int area);
 /* The paths of the files. */
 extern char gOv002_CursorPath[], gOv002_AttackIconPath[], gOv002_ChainCirclePath[],
         gOv002_ChainNumberPath[], gOv002_AffectIconPath[], gOv002_BoardSpritePath3400[], gOv002_TimeNumberPath0[],

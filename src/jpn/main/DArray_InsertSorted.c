@@ -1,10 +1,8 @@
+#include "../game/buddy_profiles.h"
 #include "../game/datagrams.h"
 
 extern char gDArrayFileName[];
 extern char gDArrayComparatorAssertText[];
-extern void *DArray_FindInsertionPoint(void *key, char *base, int count, int size,
-                                       int (*compare)(void *, void *), int *found);
-extern void DArray_InsertItem(DArray *array, void *item, int index);
 
 void DArray_InsertSorted(DArray *array, void *item, CompareFunction compare) {
     int found[2];

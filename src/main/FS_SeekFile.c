@@ -1,30 +1,27 @@
-typedef struct {
-    char _pad0[0x24];
-    int lo;
-    int hi;
-    int cur;
-} obj_t;
+#include "game/fs_file.h"
 
-int FS_SeekFile(obj_t *p, int val, int mode) {
-    switch (mode) {
+int FS_SeekFile(void *file, int offset, int origin) {
+    FsFile *stream = file;
+
+    switch (origin) {
     case 0:
-        val += p->lo;
+        offset += (int)stream->open.file.top;
         break;
     case 1:
-        val += p->cur;
+        offset += stream->open.file.position;
         break;
     case 2:
-        val += p->hi;
+        offset += (int)stream->open.file.bottom;
         break;
     default:
         return 0;
     }
-    if (val < p->lo) {
-        val = p->lo;
+    if (offset < (int)stream->open.file.top) {
+        offset = (int)stream->open.file.top;
     }
-    if (val > p->hi) {
-        val = p->hi;
+    if (offset > (int)stream->open.file.bottom) {
+        offset = (int)stream->open.file.bottom;
     }
-    p->cur = val;
+    stream->open.file.position = offset;
     return 1;
 }

@@ -1,7 +1,6 @@
 #include "game/ov002_summon.h"
-
-extern void Ov002_QueueSetPlayerFlag(int player, int bit, int enabled);
-extern void Ov002_SendLinkMessage(int message, int header, void *payload, int bytes);
+#include "game/ov002_duel_link.h"
+#include "game/ov002_queue.h"
 
 void Ov002_BeginSummonPlacement(void) {
     int i;

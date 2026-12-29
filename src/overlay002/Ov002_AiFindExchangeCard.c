@@ -1,4 +1,5 @@
 #include "game/ov002_field.h"
+#include "game/ov002_ai_targets.h"
 
 extern unsigned short gOv002_AiExchangeCardPriority[];
 

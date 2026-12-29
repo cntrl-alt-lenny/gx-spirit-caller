@@ -1,3 +1,4 @@
+#include "../game/file_io.h"
 #include "../game/memory.h"
 
 /* `header` is the first word of the compressed file: its upper 24 bits are the unpacked size. */

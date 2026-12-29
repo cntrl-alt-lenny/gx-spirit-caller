@@ -1,8 +1,8 @@
+#include "../game/graphics_file.h"
+#include "../game/script_layers.h"
 #include "../game/script_objects.h"
 
 struct GraphicsFile;
-extern u16 *GraphicsFile_GetPalette(struct GraphicsFile *file);
-extern int Script_StepBackgroundPalette(ScriptBackground *background);
 
 /* Negative duration releases saved colours. Zero applies full brightness adjustment once
  * if a palette is available or can be made. Otherwise only the settings are saved. */

@@ -1,8 +1,7 @@
 /* Dwc_OnLoginDone: the login has ended, with an error or with this player's profile ID. Tell the
  * game. */
+#include "../game/dwc_friends.h"
 #include "../game/dwc_session.h"
-
-extern void DwcFriends_ResetCounterAndTick(void);
 
 void Dwc_OnLoginDone(int error, int profileId, int unused) {
     DwcSession *session;

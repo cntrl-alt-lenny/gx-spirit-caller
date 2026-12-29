@@ -1,12 +1,8 @@
 #include <nnsys/g3d_ge.h>
 
-typedef struct {
-    int type;
-    unsigned char data[0xfc - 4];
-    unsigned int flags;
-} Data_021a18b8;
+#include "../game/library_objects.h"
 
-extern Data_021a18b8 gG3dGlobal;
+extern G3dGlobal gG3dGlobal;
 
 void NNS_G3dGlbFlushP(void) {
     int *p = (int *)&gG3dGlobal;

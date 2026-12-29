@@ -1,3 +1,5 @@
+#include "game/texture_vram.h"
+
 typedef unsigned int u32;
 typedef struct {
     u32 cur;

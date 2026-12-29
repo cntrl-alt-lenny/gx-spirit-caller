@@ -1,24 +1,15 @@
 #include "../game/ov002_chain.h"
 #include "../game/ov002_turn.h"
-
-extern char *Card_GetName(int id);
-extern int Card_IsMonster(int id);
-extern void Ov002_ShowPrompt(int player, int text);
-extern void Ov002_ShowOpponentSelection(int player, int selection);
-extern unsigned int Ov002_Random(unsigned int upperBound);
-extern void *Ov002_GetCardWordByCopy(int copy);
-extern void Ov002_SendHandCardToGrave(int a, void *b, int c);
-extern void Ov002_QueueShowTargetCopy(int player, int area, int copy);
-extern int Ov002_CanActivateSummonOneWithTwoNonMonsters(Ov002Effect *effect, Ov002Effect *context);
-extern int Ov002_GetHandActionByCardKind(int player, int area, int index);
-extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
-extern void Ov002_StartKind9CardSelection(int filter);
-extern int Ov002_IsTargetPicked(void);
-extern void Ov002_RequestChoiceFromSuppliedCards(int player, int effectId, const u16 *cards,
-        int count);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp,
-        int sourceAndFlags);
-extern void Ov002_FormatDialogNumber(char *destination, const char *format, int value);
+#include "../game/card_data.h"
+#include "../game/card_text.h"
+#include "../game/ov002_activation_summon.h"
+#include "../game/ov002_dialog_text.h"
+#include "../game/ov002_display_commands.h"
+#include "../game/ov002_field_selection.h"
+#include "../game/ov002_piles.h"
+#include "../game/ov002_prompt.h"
+#include "../game/ov002_request.h"
+#include "../game/ov002_summon.h"
 
 /* Shuffle three hand indices. Take the first match for the ID the opponent returns.
  * Save copies before sending the others away. Summon the chosen monster or send

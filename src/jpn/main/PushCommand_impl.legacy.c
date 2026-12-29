@@ -1,8 +1,8 @@
+#include "../game/sound_commands.h"
 #include <nitro/snd.h>
 
+/* SND_AllocCommand  returns an address; bit 0 of a: wait until one is free */
 
-extern int SND_AllocCommand(int a); /* returns an address; bit 0 of a: wait until one is free */
-extern void SND_PushCommand(SndCommand *command);
 
 /* Puts a command and its arguments at the end of the list to be sent. */
 void PushCommand_impl(int command, int a, int b, int c, int d) {

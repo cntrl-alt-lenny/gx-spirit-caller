@@ -1,8 +1,7 @@
 #include "../game/ov002_field.h"
 #include "game/ov002_decision_cards.h"
-
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_IsFieldSpell(int cardId);
+#include "../game/ov002_attack.h"
+#include "../game/ov002_slot_stats.h"
 
 /* Does the player have a monster that keeps the opponent from attacking directly? An active card
  * 0x164e does not, nor an active The Legendary Fisherman while Umi is in force. */

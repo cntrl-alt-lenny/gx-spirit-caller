@@ -1,13 +1,13 @@
+#include "../game/sockets.h"
+#include "../game/thread_ops.h"
+#include "../game/cps_addresses.h"
+#include "../game/socket_callbacks.h"
 /* set_fixed_ip: poll loop; waits up to 0x17 ticks (48-bit timer >> 16)
  * while the callback at gCpsLinkIsOnFunc stays non-zero. */
 #include <nitro/os_time.h>
 
-extern int (*gCpsNotify)(void);
-extern int (*gCpsLinkIsOnFunc)(void);
-extern int gOwnIpAddress;
 extern unsigned char gCpsIpConflict;
 extern void send_arprequest(unsigned int ip);
-extern void OS_Sleep(unsigned int delay);
 extern void reset_network_vars(int networkState);
 
 void set_fixed_ip(void) {

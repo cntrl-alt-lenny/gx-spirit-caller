@@ -1,7 +1,5 @@
 #include "../game/ov002_board.h"
 
-extern int Ov002_GetCardAnimationDelay(Ov002BoardCard *card);
-
 int Ov002_IsHandAnimating(Ov002HandView *hand) {
     int i;
     Ov002BoardCard *card = hand->cards;

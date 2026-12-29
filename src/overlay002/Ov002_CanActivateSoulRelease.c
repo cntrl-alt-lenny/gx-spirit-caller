@@ -1,7 +1,6 @@
 #include "game/ov002_field.h"
 #include "game/ov002_effect.h"
-
-extern int Ov002_CanRemoveFromGrave(int player, int gravePlayer);
+#include "game/ov002_card_search.h"
 
 int Ov002_CanActivateSoulRelease(Ov002Effect *effect) {
     if (Ov002_CanRemoveFromGrave(effect->player, 0) && DUEL.players[0].graveCount) {

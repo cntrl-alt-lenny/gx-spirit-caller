@@ -1,6 +1,5 @@
 #include "../game/ov002_effect_steps.h"
-
-extern void Ov002_RequestCardListChoice(int player, int effectId, int value);
+#include "../game/ov002_request.h"
 
 /* The other player picks a card listed from the Graveyard of the effect's player. Returns 0 while the
  * choice runs, 1 when done, -1 if there is no card to list. */

@@ -1,10 +1,10 @@
+#include "game/gs_sockets.h"
 #include "game/buddy_service.h"
 
 extern char gGpiConnectErrorDebugText[];
 extern char gGpiConnectCheckErrorText[];
 extern char gGpiConnectionRejectedText[];
 extern char gGpiConnectionAcceptedLog[];
-extern int Gs_PollSocket(int fd, int *rd, int *wr, int *ex);
 
 int Gpi_PollConnection(GpConnection **connection, int socket, int *state) {
     int a = 0;

@@ -1,12 +1,11 @@
+#include "game/heap_ops.h"
+#include "game/sound_commands.h"
 #include <nnsys/fnd_heap.h>
 #include <nnsys/snd_arc.h>
 #include "game/sound.h"
 
-extern int Heap_GetBlockSize(void *p);
 struct SndBank;
-extern void SND_DestroyBank(struct SndBank *bank);
 struct SndWaveArc;
-extern void SND_DestroyWaveArc(struct SndWaveArc *waveArc);
 
 /* Gives a block back to the sound heap. With unregister, the library first lets go of a bank or a
  * wave archive whose file it still has the address of. */

@@ -1,5 +1,6 @@
+#include "game/system_work.h"
+
 struct SavedSystem;
-extern struct SavedSystem *GetSystemWork(void);
 
 int Deck_LevelToStars(int level) {
     int rounded;

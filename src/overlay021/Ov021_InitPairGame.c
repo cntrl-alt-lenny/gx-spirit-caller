@@ -1,10 +1,14 @@
+#include "game/card_data.h"
+#include "game/card_tests.h"
 #include "game/card_tables.h"
 
-#include "game/ov021_core.h"
+/*
+ * Card_GetId  the id of a card
+ * Card_IsToken  is it a token?
+ * Card_WasObtained  a flag of the card in the saved game
+ */
 
-extern u32 Card_GetId(int index);            /* the id of a card */
-extern int Card_IsToken(int id);             /* is it a token? */
-extern int Card_WasObtained(int id);             /* a flag of the card in the saved game */
+#include "game/ov021_core.h"
 
 /* The three Egyptian gods */
 enum { CARD_OBELISK = 4998, CARD_SLIFER = 4999, CARD_RA = 5000 };

@@ -1,10 +1,4 @@
-extern int Ov002_AiRunOpeningPlays(void);
-extern int Ov002_AiRunPreBattleSummons(void);
-extern int Ov002_AiRunBattlePreparation(void);
-extern int Ov002_AiRunBattlePhase(void);
-extern int Ov002_AiRunSummonOrSetStep(void);
-extern int Ov002_AiRunLateSummonsAndPositions(void);
-extern int Ov002_AiRunClosingPlays(void);
+#include "../../game/ov002_prediction.h"
 
 int (*gOv002_AiTurnSteps[])(void) = {
     Ov002_AiRunOpeningPlays,

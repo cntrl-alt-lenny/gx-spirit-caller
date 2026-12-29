@@ -1,7 +1,5 @@
 #include "game/ov002_effects.h"
 
-extern void Ov002_ClearDuelBytes(void *dst, int size);
-
 /* Redirect every head and predecessor, including the two saved battle slots. */
 void Ov002_DeleteEffectNode(int index) {
     unsigned int next;

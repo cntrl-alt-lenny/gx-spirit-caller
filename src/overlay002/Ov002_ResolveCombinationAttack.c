@@ -1,17 +1,10 @@
 #include "game/ov002_effect_steps.h"
+#include "game/ov002_activation_summon.h"
+#include "game/ov002_events.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_summon.h"
 
 #define RESTORE_MARK EFFECTS.dieAttempt
-
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern u16 Ov002_FindAttachedUnion(int player, int slot, int requireActive);
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect,
-        Ov002Effect *unusedContext);
-extern int Ov002_FindFreeMonsterZone(int player);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card,
-        int faceUp, int sourceAndFlags);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
 
 /* Restore the TIME_WIZARD marker on the saved slot after requesting the Union summon. */
 int Ov002_ResolveCombinationAttack(Ov002Effect *effect, Ov002Effect *previous) {

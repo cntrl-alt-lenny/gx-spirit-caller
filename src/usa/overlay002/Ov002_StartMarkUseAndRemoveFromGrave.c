@@ -1,7 +1,5 @@
 #include "../game/ov002_chain.h"
-
-extern int Ov002_StartMarkOncePerTurn(Ov002Effect *effect, Ov002Effect *unusedPrevious);
-extern int Ov002_StartRemoveChosenGraveCards(Ov002Effect *effect, Ov002Effect *unusedPrevious);
+#include "../game/ov002_start_effect.h"
 
 /* The first call also marks the effect as used this turn. */
 int Ov002_StartMarkUseAndRemoveFromGrave(Ov002Effect *effect, Ov002Effect *previous) {

@@ -1,6 +1,6 @@
 #include "../game/character_tables.h"
 
-#include "game/string_source.h"
+#include "../game/string_source.h"
 
 extern unsigned int _u32_div_f(unsigned int, unsigned int);
 

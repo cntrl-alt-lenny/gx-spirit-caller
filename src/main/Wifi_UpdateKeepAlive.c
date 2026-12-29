@@ -1,7 +1,6 @@
 #include <nitro/os_time.h>
 #include "game/wifi_session.h"
 
-extern int Dwc_GetPlayerCount(void);
 extern unsigned long long _ll_udiv(unsigned long long, unsigned long long);
 
 /* Sends the keep-alive message again once a quarter of the timeout has passed. */

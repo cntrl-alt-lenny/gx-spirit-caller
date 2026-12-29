@@ -1,9 +1,7 @@
 #include "../game/ov002_chain.h"
-
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect,
-        Ov002Effect *unusedContext);
-extern int Ov002_ResolveDestroySelectedSlots(Ov002Effect *effect);
-extern int Ov002_ResolveReviveSelf(Ov002Effect *effect, Ov002Effect *unusedPrevious);
+#include "../game/ov002_activation_summon.h"
+#include "../game/ov002_resolve_moves.h"
+#include "../game/ov002_resolve_summon.h"
 
 int Ov002_ResolveReviveSelfThenDestroyTargets(Ov002Effect *self, Ov002Effect *previous) {
     int step = EFFECTS.resolveResult;

@@ -1,12 +1,7 @@
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_turn.h"
-
-extern void Ov002_AddTarget(Ov002Effect *effect, int player, int slot);
-extern int Ov002_AiFindStrongestMonster(int viewer, int player, int exclude, int useAttack,
-        int useDefence);
-extern int Ov002_AskYesNo(int text);
-extern int Ov002_IsTargetPicked(void);
-extern int Ov002_FitsUnchosenSlot(Ov002Effect *effect, int player, int slot);
+#include "game/ov002_choose_targets.h"
+#include "game/ov002_prediction.h"
 
 /* Picks up to two monsters. The computer takes its own source card, if still there, and tries
  * the opponent's monsters that it rates strongest. One that does not fit still uses up a pick. A

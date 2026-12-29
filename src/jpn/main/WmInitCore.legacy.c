@@ -1,3 +1,5 @@
+#include "../game/pxi_callbacks.h"
+#include "../game/wm_operations.h"
 #include "../game/message_queues.h"
 
 #include <nitro/os_cache.h>
@@ -7,22 +9,15 @@
 
 #include "../game/wireless_library.h"
 
-#define COMMAND_BUFFER_STRIDE 0x100
-#define COMMAND_BUFFERS 10
 #define WM_FIFO_CHANNEL 10
 
-extern u8 gWmCommandBufferMessages[];
-extern u16 gWmCommandBuffers[];
 extern void MI_DmaFill32(unsigned int dmaNo, void *src, unsigned int value, unsigned int size);
-extern void PXI_SetFifoRecvCallback(int slot, void (*value)(int, unsigned int, int));
-extern void WmClearFifoRecvFlag(void);
-extern void WmReceiveFifo(int tag, WmEvent *event, int flag);
 
 int WmInitCore(u8 *memory, unsigned int dma, unsigned int size) {
     unsigned int irq;
     int i;
     int j;
-    u16 *command;
+    WmCommandBuffer *command;
 
     irq = OS_DisableIrq();
     if (gWmInitialized != 0) {
@@ -49,8 +44,8 @@ int WmInitCore(u8 *memory, unsigned int dma, unsigned int size) {
     DC_InvalidateRange(memory, size);
     MI_DmaFill32(dma, memory, 0, size);
     gWmSystemWork = (WmWork *)memory;
-    gWmSystemWork->unk000 = memory + 0x200;
-    gWmSystemWork->status = (WmStatus *)((u8 *)gWmSystemWork->unk000 + 0x300);
+    gWmSystemWork->sharedWork = memory + 0x200;
+    gWmSystemWork->status = (WmStatus *)((u8 *)gWmSystemWork->sharedWork + 0x300);
     gWmSystemWork->unk00c = gWmSystemWork->status + 1;
     gWmSystemWork->eventBuffer = (WmEvent *)((u8 *)gWmSystemWork->unk00c + 0x100);
     WmClearFifoRecvFlag();
@@ -61,12 +56,12 @@ int WmInitCore(u8 *memory, unsigned int dma, unsigned int size) {
         gWmSystemWork->portCallbacks[i] = 0;
         gWmSystemWork->portArgs[i] = 0;
     }
-    OS_InitMessageQueue(&gWmCommandBufferQueue, gWmCommandBufferMessages, COMMAND_BUFFERS);
-    for (command = gWmCommandBuffers, j = 0; j < COMMAND_BUFFERS; j++) {
-        *command = WM_COMMAND_BUFFER_FREE;
+    OS_InitMessageQueue(&gWmCommandBufferQueue, gWmCommandBufferMessages, WM_COMMAND_BUFFERS);
+    for (command = gWmCommandBuffers, j = 0; j < WM_COMMAND_BUFFERS; j++) {
+        command->command = WM_COMMAND_BUFFER_FREE;
         DC_StoreRange(command, 2);
         OS_SendMessage(&gWmCommandBufferQueue, command, 1);
-        command += COMMAND_BUFFER_STRIDE / sizeof(*command);
+        command++;
     }
     PXI_SetFifoRecvCallback(WM_FIFO_CHANNEL, (void (*)(int, unsigned int, int))WmReceiveFifo);
     gWmInitialized = 1;

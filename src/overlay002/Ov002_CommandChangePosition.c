@@ -1,15 +1,11 @@
 #include "game/ov002_command.h"
 #include "game/card_ids.h"
+#include "game/ov002_effects.h"
+#include "game/ov002_records.h"
+#include "game/ov002_slot_stats.h"
 
 #include "game/ov002_turn.h"
 #include "game/ov002_prompt.h"
-
-extern void Ov002_AddToDuelRecord(int id, int amount);
-extern void Ov002_RemoveLinksBySource(int index, u16 source, int removeAll);
-extern void Ov002_ClearFaceDownEffects(int player, int slot);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern void Ov002_WriteSlotFlag(int player, int slot, int bit, int enabled);
-extern int Ov002_IsScreenCommandBusy(int screen);
 
 void Ov002_CommandChangePosition(void) {
     int player = (COMMAND.p & DUEL_CMD_PLAYER_BIT) ? 1 : 0;

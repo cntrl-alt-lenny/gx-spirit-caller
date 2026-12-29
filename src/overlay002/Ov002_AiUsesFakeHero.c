@@ -1,8 +1,8 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_field_counts.h"
 
-extern int Ov002_CountInHand(int bit, int code);
-extern int Ov002_CountFaceUpMonstersWhere(int player, int (*fn)(int));
 extern int Card_IsNeoSpacian(int card);
 
 int Ov002_AiUsesFakeHero(Ov002Effect *effect) {

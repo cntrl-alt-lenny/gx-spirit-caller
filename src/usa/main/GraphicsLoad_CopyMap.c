@@ -1,17 +1,14 @@
 /* GraphicsLoad_CopyMap: copies a map to a background layer. `target` is an offset in the memory of the
  * layer, or an address if one of its upper 12 bits is set. Layer 4 has no
  * case here. */
+#include "../game/display_load.h"
+#include "../game/graphics_file.h"
+#include "../game/vram_banks.h"
 #include <nitro/gx_load.h>
 #include <nitro/mi.h>
 #include <nitro/os_cache.h>
 
 extern void Vram_LoadBg0Map(const void *src, int offset, unsigned int size);
-extern void GX_LoadBG1Scr(const void *src, unsigned int offset, unsigned int size);
-extern void GX_LoadBG2Scr(const void *src, unsigned int offset, unsigned int size);
-extern void GXS_LoadBG0Scr(const void *src, unsigned int offset, unsigned int size);
-extern void GXS_LoadBG1Scr(const void *src, unsigned int offset, unsigned int size);
-extern void Vram_LoadSubBg2Map(const void *src, int offset, unsigned int size);
-extern void Vram_LoadSubBg3Map(const void *src, int offset, unsigned int size);
 
 void GraphicsLoad_CopyMap(const void *src, int layer, unsigned int target, unsigned int size) {
     if (target & 0xfff00000) {

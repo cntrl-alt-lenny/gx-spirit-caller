@@ -1,7 +1,6 @@
-#include "game/types.h"
-
-extern u32 gSave_PlayerTitleBits[];         /* gSave.titles */
+#include "game/player_rewards.h"
+#include "game/save.h"
 
 int PlayerTitle_IsUnlocked(int title) {
-    return gSave_PlayerTitleBits[title / 32] & (1 << (title % 32));
+    return gSave.titles[title / 32] & (1 << (title % 32));
 }

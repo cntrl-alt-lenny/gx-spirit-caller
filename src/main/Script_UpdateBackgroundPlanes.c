@@ -1,3 +1,4 @@
+#include "game/script_layers.h"
 #include "game/script_objects.h"
 
 int Script_UpdateBackgroundPlanes(ScriptBackground *background) {
@@ -6,16 +7,16 @@ int Script_UpdateBackgroundPlanes(ScriptBackground *background) {
     switch (background->layer) {
     case 0:
         mask = PLANE_BG0;
-        goto main_update;
+        goto updateMainLayers;
     case 1:
         mask = PLANE_BG1;
-        goto main_update;
+        goto updateMainLayers;
     case 2:
         mask = PLANE_BG2;
-        goto main_update;
+        goto updateMainLayers;
     case 3:
         mask = PLANE_BG3;
-    main_update:
+    updateMainLayers:
         if (background->active && background->visible) {
             u32 layers = (REG_DISPCNT & PLANES_MASK) >> 8;
 
@@ -28,16 +29,16 @@ int Script_UpdateBackgroundPlanes(ScriptBackground *background) {
         break;
     case 4:
         mask = PLANE_BG0;
-        goto sub_update;
+        goto updateSubLayers;
     case 5:
         mask = PLANE_BG1;
-        goto sub_update;
+        goto updateSubLayers;
     case 6:
         mask = PLANE_BG2;
-        goto sub_update;
+        goto updateSubLayers;
     case 7:
         mask = PLANE_BG3;
-    sub_update:
+    updateSubLayers:
         if (background->active && background->visible) {
             u32 layers = (REG_DB_DISPCNT & PLANES_MASK) >> 8;
 

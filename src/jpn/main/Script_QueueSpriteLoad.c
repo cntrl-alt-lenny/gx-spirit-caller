@@ -1,3 +1,4 @@
+#include "../game/script_layers.h"
 #include <nitro/mi.h>
 #include <runtime/string.h>
 

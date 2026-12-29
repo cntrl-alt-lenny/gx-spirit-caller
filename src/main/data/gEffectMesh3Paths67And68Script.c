@@ -2,7 +2,7 @@
 #include "game/script_assets.h"
 #include "game/script_commands.h"
 
-extern unsigned char gEffectMesh3Paths67And68Rotation[];
+#include "game/script_fragments.h"
 
 SpriteScript_020e0980 gEffectMesh3Paths67And68Script = {
     SCRIPT_BEGIN,

@@ -1,6 +1,6 @@
 #include "game/ov002_field.h"
-
-extern int Card_IsMonster(int id);
+#include "game/card_text.h"
+#include "game/ov002_card_search.h"
 
 /* Monsters among the player's removed cards whose removedValues low byte is not 0x80. */
 int Ov002_CountRemovedMonstersExceptValue80(int player) {

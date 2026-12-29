@@ -1,3 +1,4 @@
+#include "../game/download_images.h"
 #include "../game/download_play.h"
 
 int Mb_IsChildBootable(unsigned int child) {

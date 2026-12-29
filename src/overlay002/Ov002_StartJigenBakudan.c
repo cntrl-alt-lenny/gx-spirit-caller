@@ -1,8 +1,7 @@
 #include "game/ov002_effect.h"
+#include "game/ov002_leave_field.h"
 
 /* Ov002_StartJigenBakudan: if (tag6 == 2) helper(bit0, fld5); return 1. */
-
-extern void Ov002_TributeOwnSlot(int bit, int fld);
 
 int Ov002_StartJigenBakudan(Ov002Effect *self) {
     if (self->event == 2) {

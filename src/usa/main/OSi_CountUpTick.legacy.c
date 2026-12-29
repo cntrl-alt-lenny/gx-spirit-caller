@@ -1,8 +1,8 @@
+#include "../game/alarm_ops.h"
 #include "../game/tick_count.h"
 
 #include "../game/irq_callback.h"
 
-extern int gOsTickResetPending;
 
 void OSi_CountUpTick(void *unused) {
     gOsTickOverflows++;

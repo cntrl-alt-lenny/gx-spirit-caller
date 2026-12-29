@@ -109,4 +109,27 @@ void CARD_Enable(int enabled);
 void CARD_InitPulledOutCallback(void);
 void *CARDi_GetRomAccessor(void);
 
+extern void CARD_CheckEnabled(void);
+extern int CARD_GetBackupSectorSize(void);
+extern void CARD_Init(void);
+extern int CARD_IsPulledOut(void);
+extern void CARD_LockRom(unsigned short lockId);
+extern void CARD_TerminateForPulledOut(void);
+extern void CARD_UnlockRom(unsigned short lockId);
+extern void CARD_WaitRomAsync(void *p);
+extern void CARDi_OnReadCard(void);
+extern void CARDi_PulledOutCallback(int tag, unsigned int data, int flag);
+extern void CARDi_ReadCard(CardRomReader *req);
+extern int CARDi_ReadFromCache(CardRomReader *request);
+extern void CARDi_ReadRom(unsigned int a, int b, void *c, int d, void (*e)(void *), void *f, int g);
+extern unsigned int CARDi_ReadRomIDCore(void);
+extern void CARDi_ReadRomSyncCore(CardService *unused);
+extern int CARDi_Request(CardService *service, int command, int count);
+extern void CARDi_RequestStreamCommandCore(CardService *service);
+extern void CARDi_SetCardDma(void);
+extern void CARDi_SetRomOp(unsigned int cmd, unsigned int arg);
+extern void CARDi_SetTask(void (*task)(CardService *service));
+extern int CARDi_TryReadCardDma(CardRomReader *out);
+extern int CARDi_WaitAsync(void);
+
 #endif /* GAME_CARD_SERVICE_H_ */

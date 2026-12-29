@@ -14,4 +14,11 @@ extern const MailTable gMailThirtyDuelsIds, gPersonMailIds;
 
 extern const unsigned int gMailInitialOpenMask[4];
 
+extern void Mail_Add(int id, int value);
+extern void Mail_CheckThirtyDuels(int duelist);
+extern void Mail_ClearDayMarks(void);
+extern void Mail_ResetOpen(void);
+extern void Mail_SendAfterThirtyDuels(int duelist);
+extern void Mail_SendFromDuelist(int duelist);
+
 #endif

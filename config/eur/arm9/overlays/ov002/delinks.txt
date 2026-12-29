@@ -14447,21 +14447,13 @@ src/overlay002/data/gOv002_ExodiaCardIds.c:
     complete
     .data start:0x022ccc48 end:0x022ccc5c
 
-src/overlay002/data/gOv002_DuelEffectAreaPositions.s:
+src/overlay002/data/gOv002_DuelEffectAreaPositions.c:
     complete
     .data start:0x022ccc5c end:0x022cccbc
 
 src/overlay002/data/gOv002_AreaNeighbours.c:
     complete
-    .data start:0x022cccbc end:0x022cccc0
-
-src/overlay002/data/gOv002_PictureIndexByArea.s:
-    complete
-    .data start:0x022cccc0 end:0x022ccd24
-
-src/overlay002/data/gOv002_DuelPlaceEffectSets.s:
-    complete
-    .data start:0x022ccd24 end:0x022cce28
+    .data start:0x022cccbc end:0x022cce28
 
 src/overlay002/data/gOv002_AttackAnimations.c:
     complete
@@ -14496,7 +14488,11 @@ src/overlay002/data/gOv002_SpriteEffectDefinitions.c:
     .data start:0x022cd090 end:0x022cd300
 src/overlay002/bss/data_ov002_bss.s:
     complete
-    .bss start:0x022cd300 end:0x022cd3f4
+    .bss start:0x022cd300 end:0x022cd31c
+
+src/overlay002/gOv002_DuelRecordCounters.c:
+    complete
+    .bss start:0x022cd31c end:0x022cd3f4
 
 src/overlay002/bss/data_ov002_bss_battle.s:
     complete

@@ -1,10 +1,10 @@
 #include "game/ov002_effect_steps.h"
+#include "game/card_data.h"
+#include "game/card_text.h"
+#include "game/ov002_summon_rules.h"
 
-extern int Card_IsMonster(int id);
-extern int Card_GetFrame(int id);
 extern u32 Card_GetType(int id);
 extern unsigned int Card_GetLevel(int id);
-extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
 
 /* Lists the monsters in the Graveyard with card frame 0, of Level 2 or lower and of the same type as
  * the effect's card, that can be Special Summoned. */

@@ -1,12 +1,10 @@
+#include "../game/wifi_link.h"
 #include "../game/packet_queue.h"
 
 struct WifiSession;                 /* both: game/wifi_session.h */
 struct LinkSendList;
 
-extern struct WifiSession *Wifi_GetSession(void);
 extern void Wifi_Shutdown(struct WifiSession *session);
-extern struct LinkSendList *SendQueue_GetCurrent(void);
-extern void SendQueue_Free(struct LinkSendList *list);
 struct LinkTask;
 extern void Wifi_SetLinkTask(struct LinkTask *task);
 

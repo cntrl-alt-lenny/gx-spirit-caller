@@ -1,8 +1,7 @@
 /* Handles a SYN segment for a socket that find_socket finds. Returns 0 when there is none, else 1.
  * `size` is the length of the data. */
+#include "../game/network_packets.h"
 #include "../game/cps.h"
-
-extern void dt_syn_LISTEN(CpsIpHeader *header, CpsTcpHeader *packet, CpsSocket *socket);
 
 int find_specific_socket(CpsIpHeader *header, CpsTcpHeader *packet, int size) {
     CpsSocket *socket = find_socket(header, packet);

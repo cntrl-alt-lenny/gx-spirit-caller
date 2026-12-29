@@ -1,11 +1,9 @@
 #include "game/ov002_effect_steps.h"
+#include "game/ov002_choose_targets.h"
+#include "game/ov002_costs.h"
+#include "game/ov002_events.h"
 
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
 extern int Card_GetAttack(int id);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern int Ov002_TryDestroyFirstTarget(Ov002Effect *effect);
-extern int Ov002_DealEffectDamage(Ov002Effect *effect, int side, int amount);
 
 /* Destroys the target and deals half of its printed ATK to the opponent. */
 int Ov002_ResolveAncientGearExplosive(Ov002Effect *effect) {

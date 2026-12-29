@@ -1,8 +1,6 @@
 #include "game/ov002_effect_steps.h"
-
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern void Ov002_RequestDiscard(int player, int count, int monstersOnly, int opposingEffect);
+#include "game/ov002_events.h"
+#include "game/ov002_request.h"
 
 /* Each player with cards in hand discards one, this card's player first. */
 int Ov002_ResolveRigrasLeever(Ov002Effect *effect) {

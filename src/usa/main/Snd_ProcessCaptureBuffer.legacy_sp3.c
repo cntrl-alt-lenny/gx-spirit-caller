@@ -1,3 +1,4 @@
+#include "../game/sound_capture.h"
 #include <nitro/os_cache.h>
 #include "../game/library_objects.h"
 

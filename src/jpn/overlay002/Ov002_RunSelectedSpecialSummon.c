@@ -1,16 +1,13 @@
 #include "../game/ov002_summon.h"
 #include "../game/ov002_battle.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_prediction.h"
+#include "../game/ov002_prompt.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_slot_effects.h"
 
 extern int Card_AllowsSpecialSummonResponse(int a);
-extern void Ov002_AskForCardPosition(int text, unsigned int copy, unsigned int faceUp);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern int Ov002_TributeOwnSlots(int player, int mask);
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
-extern void Ov002_QueueDeckShuffle(int player);
-extern int Ov002_RunSummonResponseEvent(int event);
-extern int Ov002_RunSpecialSummonPlacement(void);
-extern int Ov002_AiChooseSummonPosition(int player, int cardId, int faceUp, int tributeCount,
-        u16 *tributes, int specialSummon);
 
 int Ov002_RunSelectedSpecialSummon(void) {
     Ov002Selection *summon = &SUMMON;

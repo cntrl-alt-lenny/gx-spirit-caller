@@ -1,3 +1,5 @@
+#include "game/ov002_effect_cards.h"
+#include "game/card_tests.h"
 #include "game/card_ids.h"
 
 int Card_IsDarkScorpion(int id) {
@@ -9,8 +11,8 @@ int Card_IsDarkScorpion(int id) {
     case DARK_SCORPION_CHICK_THE_YELLOW:
     case DARK_SCORPION_GORG_THE_STRONG:
     case DARK_SCORPION_MEANAE_THE_THORN:
-    case 5790:
-    case 5795:
+    case MUSTERING_OF_THE_DARK_SCORPIONS:
+    case DARK_SCORPION_COMBINATION:
         return 1;
     default:
         return 0;

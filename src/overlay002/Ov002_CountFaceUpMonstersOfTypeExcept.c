@@ -1,6 +1,6 @@
 #include "game/ov002_effects.h"
-
-extern int Ov002_GetSlotType(int player, int slot);
+#include "game/ov002_field_counts.h"
+#include "game/ov002_slot_stats.h"
 
 /* Pass -1 as exceptSlot to count every monster slot. */
 int Ov002_CountFaceUpMonstersOfTypeExcept(int player, int type, int exceptSlot) {

@@ -6,8 +6,6 @@ typedef struct { char pad[0x52]; unsigned short held; } InputState;
 extern StateA gOv002_DuelScene;
 extern InputState gKeys;
 extern struct Ov002ActionMenu gOv002_ActionMenu;
-extern int Ov002_IsDialogBlocking(Ov002Dialog *dialog);
-extern int Ov002_HitTestDialog(Ov002Dialog *dialog, int currentPoint);
 extern unsigned int Touch_IsReleased(void);
 extern unsigned int Touch_IsHeld(void);
 extern void Touch_GetStartPoint(int *out_a, int *out_b);

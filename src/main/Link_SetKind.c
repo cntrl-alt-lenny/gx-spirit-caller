@@ -5,6 +5,8 @@
  * the cluster shape-discrimination intel.
  */
 
+#include "game/wifi_link.h"
+
 extern int gLinkKind;
 
 void Link_SetKind(int p) {

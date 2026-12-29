@@ -1,3 +1,4 @@
+#include "game/texture_matrices.h"
 #include "game/library_objects.h"
 
 /* The 4x4 texture matrix of a material that is only moved. */

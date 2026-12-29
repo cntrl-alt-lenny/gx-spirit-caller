@@ -1,6 +1,5 @@
 #include "../game/ov002_ai.h"
-
-extern int Ov002_AiCountMachineDuplicationChoices(int player, int slotIndex);
+#include "../game/ov002_ai_targets.h"
 
 int Ov002_AiUsesMachineDuplication(Ov002Effect *effect) {
     int i;

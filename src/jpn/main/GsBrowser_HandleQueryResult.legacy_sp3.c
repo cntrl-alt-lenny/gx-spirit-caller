@@ -1,3 +1,4 @@
+#include "../game/server_list.h"
 #include "../game/server_browser.h"
 
 /* The browser's callback of its query engine: tells the game. */

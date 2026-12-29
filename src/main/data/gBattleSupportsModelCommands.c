@@ -1,7 +1,7 @@
 #include "game/script_assets.h"
 #include "game/script_commands.h"
 
-extern unsigned char gBattleSupportsStopCommands[];
+#include "game/script_fragments.h"
 
 u32 gBattleSupportsModelCommands[] = {
     SC_JUMP_IF(OPERAND_NUMBER, SC_BITS_CLEAR, 32, 1, 0, gBattleSupportsStopCommands),

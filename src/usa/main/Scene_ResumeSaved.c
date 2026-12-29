@@ -4,14 +4,15 @@
  * back past modes which cannot resume directly. For each of those result and choice become 0.
  * Returns 1 from mode 4 on. */
 int Scene_ResumeSaved(void) {
-    int depth = gSave_SceneStack.depth;
+    SceneStack *stack = &gSave.sceneStack;
+    int depth = stack->depth;
     SavedScene *caller;
     int mode;
 
     if (depth == 0) {
         return 0;
     }
-    caller = &gSave_SceneStack.scenes[depth - 1];
+    caller = &stack->scenes[depth - 1];
     gSharedState.result = caller->result;
     gSharedState.choice = caller->choice;
     gSharedState.unk044 = caller->unk0c;

@@ -1,10 +1,10 @@
+#include "../game/save.h"
 #include "../game/ov002_oam.h"
 #include "../game/ov002_markers.h"
 #include <nnsys/g2d.h>
 
 typedef unsigned int u32;
 typedef struct { u32 attr; unsigned short tile, pad; } Sprite;
-extern struct { int f0; u32 :3; u32 mode:2; u32 :27; } gSave;
 
 void Ov002_DrawOpponentWaitIcon(Ov002BoardMarkers *self) {
     Sprite sprite;
@@ -15,7 +15,7 @@ void Ov002_DrawOpponentWaitIcon(Ov002BoardMarkers *self) {
         return;
     }
     tile = (0xc980 + ((frame / 32 % 4) << 10)) / 128;
-    mode = (int)gSave.mode;
+    mode = (int)gSave.duelLayout;
     y = (mode / 2 == 0) * 16;
     x = 224 - (mode % 2 ? 24 : 0);
     sprite.attr = ((x & 511) << 16) | ((y & 255) | 0x2000 | 0x80000000);

@@ -1,16 +1,14 @@
 #include "game/ov002_turn.h"
+#include "game/ov002_display_commands.h"
+#include "game/ov002_events.h"
+#include "game/ov002_prompt.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_slot_stats.h"
 
 enum { DICE_RE_ROLL = 0x16a5 };
 
 extern int Card_IsArchfiend(int id);
-extern int Ov002_AskYesNo(int text);
-extern unsigned int Ov002_Random(unsigned int upperBound);
-extern int Ov002_SlotHasEffectKind(int player, int slot, int effectId, int kind);
-extern int Ov002_MatchesArchfiendDieRoll(int id, int roll);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern void Ov002_QueueShowCardEffect(int player, int cardId);
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 
 int Ov002_RunDiceRollRequest(void) {
     int player = DUEL.requestPlayer;

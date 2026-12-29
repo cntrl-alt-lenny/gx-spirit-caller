@@ -1,10 +1,6 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_FitsUnchosenSlot(Ov002Effect *effect, int player, int slot);
-extern void Ov002_StartKind10SlotSelection(int player, int selectionCard, Ov002SlotTest filter);
-extern int Ov002_IsTargetPicked(void);
-extern void Ov002_CopyDialogText(char *destination, unsigned int text);
-extern void Ov002_FormatDialogNumber(char *destination, const char *format, int value);
+#include "../game/ov002_choose_targets.h"
+#include "../game/ov002_dialog_text.h"
 
 /* Pick two different cards on the field as targets, or for 0x18f8 as many as its counter. */
 int Ov002_ChooseDistinctFieldTargets(Ov002Effect *effect) {

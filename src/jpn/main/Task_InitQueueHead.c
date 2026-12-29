@@ -24,7 +24,6 @@ typedef struct {
 
 State gTaskSystem = {0};
 
-extern void Task_ClearMemory(void *self, int size);
 extern void OS_HaltForever(void);
 void Task_NotifyChildren(TaskNode *h, int id, int a, int b);
 
@@ -242,50 +241,50 @@ void Task_EndNode(TaskNode *node) {
     node->id = 0;
 }
 
-void *Task_AllocMemory(int arg, int unused1, int unused2) {
-    return gTaskSystem.fnptr_c(arg);
+void *Task_AllocMemory(int size, int unused1, int unused2) {
+    return gTaskSystem.fnptr_c(size);
 }
 
 /* Runs the nodes of all queues. */
 void Task_RunQueues(void) {
-    Queue *q2;
-    Queue *q;
-    TaskNode *n;
+    Queue *runQueue;
+    Queue *pendingQueue;
+    TaskNode *node;
     TaskNode *next;
     int i;
 
-    q2 = gTaskSystem.queues;
-    q = q2;
-    for (i = 0; i < QUEUES; i++, q++) {
-        n = q->pending.next;
-        while (n != &q->pending) {
-            next = n->next;
-            Task_InsertByPriority(&q->head, n);
-            n = next;
+    runQueue = gTaskSystem.queues;
+    pendingQueue = runQueue;
+    for (i = 0; i < QUEUES; i++, pendingQueue++) {
+        node = pendingQueue->pending.next;
+        while (node != &pendingQueue->pending) {
+            next = node->next;
+            Task_InsertByPriority(&pendingQueue->head, node);
+            node = next;
         }
-        Task_InitQueueHead(&q->pending);
+        Task_InitQueueHead(&pendingQueue->pending);
     }
 
-    for (i = 0; i < QUEUES; i++, q2++) {
-        if (q2->mask & gTaskSystem.mask) {
+    for (i = 0; i < QUEUES; i++, runQueue++) {
+        if (runQueue->mask & gTaskSystem.mask) {
             continue;
         }
-        n = q2->head.next;
-        while (n != &q2->head) {
-            if (n->flags & 0x30) {
-                n = n->next;
+        node = runQueue->head.next;
+        while (node != &runQueue->head) {
+            if (node->flags & 0x30) {
+                node = node->next;
             } else {
-                gTaskSystem.cursor = n->next;
-                if (n->on_run != 0) {
-                    n->on_run(n);
+                gTaskSystem.cursor = node->next;
+                if (node->on_run != 0) {
+                    node->on_run(node);
                 }
-                n = gTaskSystem.cursor;
+                node = gTaskSystem.cursor;
             }
         }
     }
 
-    n = gTaskSystem.idle.next;
-    while (n != &gTaskSystem.idle) {
-        n = Task_ProcessIdleNode(n);
+    node = gTaskSystem.idle.next;
+    while (node != &gTaskSystem.idle) {
+        node = Task_ProcessIdleNode(node);
     }
 }

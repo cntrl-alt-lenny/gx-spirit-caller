@@ -5,6 +5,8 @@
  *     andhi r0, r0, #0xff    ; if x > 2: r0 &= 0xff
  *     bx lr
  */
+#include "game/dwc_ap_scan.h"
+
 unsigned int DwcAp_NormaliseNetworkKind(unsigned int x) {
     if (x > 2) return (x - 3) & 0xff;
     return x;

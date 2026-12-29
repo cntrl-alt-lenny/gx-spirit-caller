@@ -1,4 +1,6 @@
 #include "game/ov002_chain.h"
+#include "game/ov002_battle.h"
+#include "game/ov002_counters.h"
 
 typedef struct {
     u32 val : 13;
@@ -19,9 +21,6 @@ typedef struct {
 typedef struct {
     SlotB slot[1];
 } SideB;
-
-extern char gOv002_Duel_SlotActive[];
-extern int Ov002_GetSlotSpellCounterCount(int player, int slot);
 
 int Ov002_IsOwnSpellCounterSource(Ov002Effect *effect, int side, int idx) {
     char *a;

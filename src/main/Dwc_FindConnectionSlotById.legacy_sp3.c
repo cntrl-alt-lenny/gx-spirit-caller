@@ -3,7 +3,6 @@
 #include "game/dwc_session.h"
 
 extern struct Gt2Connection *Dwc_FindPlayerConnection(int playerId);
-extern unsigned char Dwc_GetConnectionSlotIndex(void *connection);
 extern struct Gt2Connection **Dwc_GetConnectionSlot(int slot);
 
 struct Gt2Connection **Dwc_FindConnectionSlotById(int profileId, int count) {

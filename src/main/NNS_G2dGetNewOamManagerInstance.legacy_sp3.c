@@ -1,3 +1,5 @@
+#include "game/cell_animation.h"
+
 typedef unsigned short u16;
 typedef unsigned int u32;
 #include "game/oam_manager.h"
@@ -10,8 +12,6 @@ typedef struct {
 
 extern Bank gNNS_G2dOamManagerBuffers[];
 extern u16 gOamManagerNextId;
-/* This caller computes the destination as an integer. Pointer arithmetic changes reserve. */
-extern void MIi_CpuClear16(int value, void *dst, unsigned int size);
 
 static inline int all_free(u16 *table, u16 from, u16 to) {
     u16 *p = (u16 *)((char *)table + from * 2);
@@ -26,6 +26,7 @@ static inline int all_free(u16 *table, u16 from, u16 to) {
     return 1;
 }
 
+/* Integer arithmetic for the destination preserves the original instruction order. */
 static inline void reserve(u16 *table, u16 from, u16 to, u16 id) {
     /* The original tests both endpoints but leaves the last one free. */
     MIi_CpuClear16(id, (void *)((int)table + from * 2), (to - from) * 2);

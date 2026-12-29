@@ -1,10 +1,10 @@
 #include "game/ov002_command.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_screen.h"
+#include "game/ov002_slot_stats.h"
 
 extern int Card_GetSlotCounterLimit(int id);
-extern int Ov002_FindCopyByCardId(int player, u32 cardId);
-extern int Ov002_GetSlotCardId(int player, int slot);
 #include "game/ov002_screen_command.h"
-extern int Ov002_IsScreenCommandBusy(int screen);
 
 /* A can identify a slot or a card. A non-zero C supplies an explicit count. */
 void Ov002_CommandUpdateCounter(void) {

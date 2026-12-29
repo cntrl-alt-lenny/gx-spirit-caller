@@ -1,4 +1,5 @@
 #include "game/ov002_effects.h"
+#include "game/ov002_slot_effects.h"
 
 u16 Ov002_GetCaptureSource(int side, int slot) {
     int player = side & 1;

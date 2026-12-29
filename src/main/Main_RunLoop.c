@@ -1,3 +1,12 @@
+#include "game/card_text.h"
+#include "game/object_model.h"
+#include "game/power.h"
+#include "game/script_objects.h"
+#include "game/sound_playback.h"
+#include "game/system_start.h"
+#include "game/task_node.h"
+#include "game/texture_vram.h"
+#include "game/touch.h"
 #include <nitro/gx.h>
 #include <nitro/os_sync.h>
 #include <nitro/pm.h>
@@ -15,24 +24,10 @@ extern struct {
     char pad00[0x5a];
     u16 held;                       /* gKeys.held */
 } data_02104ba4;
-extern void Keys_Update(void);
-extern void Touch_Update(void);
-extern void Overlay_RunRequest(void);
 extern void Wireless_Update(void);
-extern void Task_RunQueues(void);
-extern int Sleep_IsDisabled(void);
-extern int Link_GetKind(void);
 extern void PM_GoSleepMode(int, int, int);
-extern unsigned int OS_GetConsoleType(void);
 extern void Wireless_Shutdown(void);
 extern void OS_Sleep(unsigned int delay);
-extern void OS_ResetSystem(unsigned int arg);
-extern void Sound_UpdatePlaybackThunk(void);
-extern int LoadQueue_Run(int mode);
-extern int Object3d_MovePendingTexture(void);
-extern int Object3d_MovePendingPalette(void);
-extern int TextureVram_ProcessUpload(void);
-extern int Object3d_UploadAdjustedPalette(void);
 
 /* Ticks the scene, sleeps until vertical blank, then spends the remaining time on loads. */
 void Main_RunLoop(void) {

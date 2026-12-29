@@ -1,13 +1,9 @@
 #include "game/ov002_choice_ids.h"
 #include "../game/ov002_chain.h"
-
-extern int Ov002_ListCards(int player, int card, int filter);
-extern void Ov002_ShowPrompt(int player, int text);
-extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
-extern Ov002CardWord *Ov002_GetChosenListCard(void);
-extern void Ov002_QueueRemoveFromPlayByDeckCopy(int player, int copy, int flags);
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
-extern void Ov002_QueueDeckShuffle(int player);
+#include "../game/ov002_list_actions.h"
+#include "../game/ov002_prompt.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_slot_effects.h"
 
 int Ov002_ResolveSealedGoldCoffer(Ov002Effect *self) {
     Ov002CardWord *card;

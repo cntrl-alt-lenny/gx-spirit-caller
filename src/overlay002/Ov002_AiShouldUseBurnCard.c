@@ -1,11 +1,9 @@
 #include "game/ov002_effect.h"
 #include "game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
-
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int Ov002_CountInHand(int player, int cardId);
-extern int Ov002_CountInDeck(int player, int cardId);
-extern void Ov002_ComputeEffectLifePointChanges(Ov002Effect *self, int *out);
+#include "game/ov002_card_search.h"
+#include "game/ov002_costs.h"
+#include "game/ov002_field_counts.h"
 
 int Ov002_AiShouldUseBurnCard(Ov002Effect *effect) {
     int lifeChange[2];

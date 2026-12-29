@@ -1,5 +1,6 @@
-extern int Card_GetFrame(int id);
-extern int Card_GetSpecialSummonOnlyKind(int a);
+#include "../game/card_data.h"
+#include "../game/card_rules.h"
+#include "../game/card_tests.h"
 
 int Card_IsSpecialSummonOnly(int card) {
     switch (Card_GetFrame(card)) {

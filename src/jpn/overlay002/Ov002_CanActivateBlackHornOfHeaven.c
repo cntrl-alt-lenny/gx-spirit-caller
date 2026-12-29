@@ -5,7 +5,7 @@ int Ov002_CanActivateBlackHornOfHeaven(Ov002Effect *effect, Ov002Effect *previou
         return 0;
     }
     if (effect->event == RESPOND_SPECIAL_SUMMON) {
-        Ov002SummonEvent *summon = (Ov002SummonEvent *)&effect->value;
+        Ov002SummonEvent *summon = &effect->detail.summon;
         int player = summon->player;
 
         if ((player ^ summon->opposingSide) == effect->player) {

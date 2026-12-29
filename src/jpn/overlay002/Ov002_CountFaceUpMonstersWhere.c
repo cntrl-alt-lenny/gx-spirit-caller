@@ -1,6 +1,6 @@
 #include "../game/ov002_field.h"
-
-extern int Ov002_GetSlotCardId(int player, int slot);
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_slot_stats.h"
 
 /* Leaves out monsters whose slot flags 1 or 2 are set. */
 int Ov002_CountFaceUpMonstersWhere(int player, int (*test)(int cardId)) {

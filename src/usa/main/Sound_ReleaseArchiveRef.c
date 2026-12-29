@@ -1,9 +1,9 @@
+#include "../game/sound_commands.h"
 #include <nitro/os_irq.h>
 #include <nnsys/fnd.h>
 #include "../game/sound.h"
 
 struct SndWaveArc;
-extern void SND_SetWaveDataAddress(struct SndWaveArc *waveArc, int index, int address);
 
 /* Drops the request's reference to its SoundBankWork. With the last one the work is freed, and so
  * is every wave it has listed so far that no other work refers to. */

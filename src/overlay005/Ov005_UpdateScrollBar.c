@@ -1,9 +1,12 @@
+#include "game/scene2d.h"
 #include "game/ov005_core.h"
 
-extern void Touch_GetPoint(int *x, int *y);      /* the touched point */
-extern u32 Touch_IsPressed(void);                 /* touched since the last frame */
-extern u32 Touch_IsReleased(void);                 /* let go since the last frame */
-extern u32 Touch_IsHeld(void);                 /* touched now */
+/*
+ * Touch_GetPoint  the touched point
+ * Touch_IsPressed  touched since the last frame
+ * Touch_IsReleased  let go since the last frame
+ * Touch_IsHeld  touched now
+ */
 
 /* An arrow or a page acts at once, again after 20 frames, and then after every third one. */
 #define REPEATS(bar) ((bar)->timer == 0 || (bar)->timer == 20)

@@ -1,9 +1,8 @@
+#include "../game/buddy_service.h"
 #include "../game/network_text.h"
 
 /* The capacity includes the final zero, even if the source fills the buffer. */
 #include <runtime/string.h>
-
-extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 
 void Gpi_CopyString(char *dst, char *src, int capacity) {
     if (dst == 0) {

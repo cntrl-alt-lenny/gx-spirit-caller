@@ -1,3 +1,5 @@
+#include "game/dwc_backup.h"
+
 int DWC_BACKUPlCheckSsid(const unsigned char *buf) {
     int i;
 

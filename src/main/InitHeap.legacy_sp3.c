@@ -1,7 +1,8 @@
+#include "game/heap_ops.h"
+#include "game/sequence_player.h"
 #include <nnsys/fnd.h>
 
 #include "game/library_objects.h"
-extern int NewSection(SndHeap *p);
 
 int InitHeap(SndHeap *p, void *heap) {
     NNS_FndInitList(&p->sectionList, 0xc);

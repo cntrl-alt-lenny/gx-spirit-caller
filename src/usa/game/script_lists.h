@@ -45,6 +45,7 @@ extern ScriptList8 gModelViewScript;
 extern ScriptList6 gMonsterViewScript;
 extern ScriptList3 gOv006_CardInfoScript;
 extern ScriptList108 gListPageScript;
+extern ScriptList34 gPackPageListScript;
 extern ScriptList36 gPopupScript;
 extern ScriptList35 gRecipeListScript;
 extern ScriptList126 gRecipeListCardsScript;

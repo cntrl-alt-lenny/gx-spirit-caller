@@ -1,11 +1,9 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_CountTributableMonstersExcept(int self, int excludeKey);
-extern int Ov002_CanSpecialSummon(int player);
-extern void Ov002_RequestTributeChoice(int player, u16 excludedLocation, int options);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp,
-        int sourceAndFlags);
+#include "game/ov002_field_counts.h"
+#include "game/ov002_request.h"
+#include "game/ov002_resolve_summon.h"
+#include "game/ov002_summon.h"
+#include "game/ov002_summon_rules.h"
 
 int Ov002_ResolveSummonFusionWithEffectId(Ov002Effect *effect) {
     switch (EFFECTS.resolveResult) {

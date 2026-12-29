@@ -1,11 +1,9 @@
-#include "game/touch_panel.h"
-
-extern void TP_WaitBusy(int mask);
+#include "../game/touch_panel.h"
 
 typedef union {
     TpWork input;
     struct {
-        unsigned char pad00[4];
+        void (*callback)(int, int, int);
         TouchSample sample;
     };
 } TouchDriver;

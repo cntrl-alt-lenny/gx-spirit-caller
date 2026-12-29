@@ -2,6 +2,12 @@
  * After an ordinary close take the player out of the match, tell the game if the player was fully
  * in it, and leave the match when the last player is gone; a host stays unless this
  * console closes all connections. */
+#include "game/dwc_connections.h"
+#include "game/dwc_data.h"
+#include "game/dwc_friends.h"
+#include "game/dwc_peers.h"
+#include "game/dwc_search.h"
+#include "game/nat_session.h"
 #include "game/dwc_session.h"
 
 enum { CLOSED_HERE, CLOSED_THERE, CLOSED_BY_ERROR, CLOSED_BY_ERROR_3, CLOSED_OUT_OF_MEMORY };
@@ -10,20 +16,9 @@ enum { DETAIL_CONNECTION = -7600, DETAIL_MEMORY = -7601 };
 extern struct Gt2Connection *gDwcConnectionSlots[32];       /* the connections, by slot */
 extern char gDwcOnlineEmptyStatusText[];        /* an empty text */
 
-extern int Dwc_RemovePlayer(int playerId);
-extern int DwcFriends_SetPresence(int status, char *statusString, char *locationString);
-extern int DwcFriends_FindFriendIndex(int profileId);
-extern int DwcMatch_IsWorkMissing(int connection);
 extern int DwcMatch_PublishHostCapacity(void);
-extern int DwcMatch_RemovePeerAt(int index, int count);
-extern int DwcMatch_RecoverPeerUnlessClosing(int profileId);
 extern int DwcMatch_HandleDisconnectDuringMatch(int error, int detail, int profileId);
-extern void DwcMatch_ResetReportedCounts(void);
-extern void DwcData_ResetPlayerSlot(int playerId);
 struct Gt2Connection;
-extern void *Gt2_GetConnectionData(struct Gt2Connection *connection);
-extern void GsNat_FreeNegotiations(void);
-extern void GsReport_ReportStateChange(struct GsReport *report);
 
 void Dwc_HandlePeerDisconnect(struct Gt2Connection *connection, int reason) {
     int playerId;

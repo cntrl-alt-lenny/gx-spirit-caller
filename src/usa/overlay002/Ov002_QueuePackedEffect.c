@@ -1,11 +1,9 @@
 #include "../game/ov002_chain.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_duel_link.h"
+#include "../game/ov002_events.h"
 
 #include "../game/ov002_turn.h"
-
-extern void Ov002_SendLinkMessage(int message, int header, void *payload, int bytes);
-extern int Ov002_FindCopyByCardId(int a, u32 b);
-extern int Ov002_AllowsDuplicateTrigger(int id);
-extern void Ov002_ClearDuelBytes(void *dst, int size);
 
 /* Adds an effect to the pending list, or with APPEND_REPLY straight to the chain. `trigger` has
  * the card id in bits 0 to 15, slot 16 to 20, category 21 to 23, swapPlayer 24, event 25 to 30

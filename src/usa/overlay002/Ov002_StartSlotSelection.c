@@ -1,7 +1,7 @@
 #include "../game/ov002_chain.h"
 #include "../game/ov002_turn.h"
-
-extern void Ov002_AiPickFilteredEffectTarget(int player, int effectId, Ov002SlotTest filter);
+#include "../game/ov002_ai.h"
+#include "../game/ov002_prompt.h"
 
 void Ov002_StartSlotSelection(int player, int selectionCard, int filter) {
     if (PLAYER_TYPE[player] == COMPUTER_PLAYER) {

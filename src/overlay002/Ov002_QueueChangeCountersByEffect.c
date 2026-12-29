@@ -1,10 +1,9 @@
 #include "game/ov002_command_ids.h"
 #include "game/ov002_duel.h"
 #include "game/ov002_field.h"
-
-extern int Ov002_CountSlotEffects(int player, int slot, int effectId);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
+#include "game/ov002_leave_field.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_slot_effects.h"
 
 /* Queues a change of the slot's counters of one effect. When that leaves no 0x1a90 counter, each
  * active 0x1a9c joined to the slot by a kind 7 link is destroyed. */

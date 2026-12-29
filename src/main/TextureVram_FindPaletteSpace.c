@@ -1,61 +1,36 @@
-#include "game/model_palette.h"
+#include "game/object3d.h"
 
-typedef struct Node {
-    struct Node *next;
-    struct Node *prev;
-    int f8;
-    unsigned int used : 1;
-    unsigned int locked : 1;
-    unsigned int skip : 1;
-    unsigned int refs : 9;
-    unsigned int addr : 20;
-    unsigned int size;
-} Node;
-
-typedef struct {
-    char pad[0x910];
-    Node *head;
-} Heads;
-
-typedef struct {
-    char pad[0x1930];
-    unsigned int start, end;
-} Globals;
-
-extern Heads data_0218dbc8;
-extern Globals gTextureVram;
-
-unsigned int TextureVram_FindPaletteSpace(ModelPalette *q) {
-    Globals *g;
-    Node *node;
-    Node *next;
+unsigned int TextureVram_FindPaletteSpace(ModelPalette *palette) {
+    TextureVram *vram;
+    VramBlock *node;
+    VramBlock *next;
     unsigned int start;
     unsigned int size;
 
-    node = data_0218dbc8.head;
-    g = &gTextureVram;
+    node = gTextureVram.palettes;
+    vram = &gTextureVram;
     if (node == 0) {
-        return g->start;
+        return vram->paletteRange.start;
     }
-    start = g->start;
-    size = q->size;
-    if (size <= node->addr - start) {
-        goto found;
+    start = vram->paletteRange.start;
+    size = palette->size;
+    if (size <= node->address - start) {
+        goto alignAddress;
     }
     next = node->next;
     while (next != 0) {
-        start = node->addr + node->size;
-        if (size <= next->addr - start) {
-            goto found;
+        start = node->address + node->size;
+        if (size <= next->address - start) {
+            goto alignAddress;
         }
         node = next;
         next = next->next;
     }
-    start = node->addr + node->size;
-    if (size > g->end - start) {
+    start = node->address + node->size;
+    if (size > vram->paletteRange.end - start) {
         return 0x80000;
     }
-found:
+alignAddress:
     if (start & 0xf) {
         start = (start + 0xe) & ~0xf;
     }

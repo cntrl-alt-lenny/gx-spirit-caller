@@ -1,7 +1,5 @@
+#include "game/font_drawing.h"
 #include "game/library_objects.h"
-
-extern int NNS_G2dCharCanvasDrawChar(struct TileSurface *charCanvas, G2dFont *font, int x, int y,
-    int colour, unsigned short key);
 
 /* Draws one line of text. *end is where the next line starts, 0 after the last one. */
 void NNSi_G2dTextCanvasDrawString(G2dTextCanvas *canvas, int x, int y, int colour,

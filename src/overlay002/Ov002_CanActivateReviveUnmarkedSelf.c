@@ -1,8 +1,6 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_CopyHasEffect(int copy, int effectId);
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
-extern int Ov002_FindInGrave(int player, int copy);
+#include "game/ov002_activation_summon.h"
+#include "game/ov002_card_search.h"
 
 /* The copy must not carry this card's effect yet, a zone must be free for the summon, and the copy
  * must be in the Graveyard. */

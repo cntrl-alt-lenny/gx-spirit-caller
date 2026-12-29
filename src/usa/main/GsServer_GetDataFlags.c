@@ -1,9 +1,6 @@
-/* GsServer_GetDataFlags: u8 getter at offset 0x14 (ldrb — zero-extended).
- *
- *     ldrb r0, [r0, #0x14]
- *     bx   lr
- */
+#include "../game/server_record.h"
 
-unsigned char GsServer_GetDataFlags(void *p) {
-    return *((unsigned char *)p + 0x14);
+unsigned char GsServer_GetDataFlags(void *record) {
+    GsServer *server = record;
+    return server->state;
 }

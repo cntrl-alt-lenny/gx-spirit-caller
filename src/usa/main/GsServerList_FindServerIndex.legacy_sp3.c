@@ -1,3 +1,4 @@
+#include "../game/server_list.h"
 #include "../game/server_browser.h"
 
 /* The index of the server in the list, or -1. */

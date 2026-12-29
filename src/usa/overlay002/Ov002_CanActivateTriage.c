@@ -1,7 +1,7 @@
 #include "../game/ov002_summon.h"
+#include "../game/ov002_field_counts.h"
 
 extern u32 Card_GetType(int id);
-extern int Ov002_CountFaceUpMonstersOfTypeExcept(int player, int type, int exceptSlot);
 
 int Ov002_CanActivateTriage(Ov002Effect *effect, Ov002Effect *previous) {
     u32 type;

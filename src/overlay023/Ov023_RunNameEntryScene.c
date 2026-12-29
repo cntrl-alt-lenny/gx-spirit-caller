@@ -1,3 +1,4 @@
+#include "game/scene.h"
 #include "game/ov023_core.h"
 
 /* Runs the current step. Returns 1 when all are done. */

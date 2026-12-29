@@ -1,8 +1,6 @@
 #include "../game/ov002_ai.h"
-
-extern int Ov002_AiHasDiscardCandidate(int player);
-extern int Ov002_AiCountPriorityMonsterTargets(Ov002Effect *effect, int player, int unused2);
-extern int Ov002_CountMonsters(int player);
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_field_counts.h"
 
 int Ov002_AiRepliesWithNonAggressionArea(Ov002Effect *effect) {
     if (Ov002_AiHasDiscardCandidate(effect->player) == 0) {

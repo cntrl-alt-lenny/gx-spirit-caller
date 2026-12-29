@@ -1,6 +1,7 @@
 #include "game/ov002_command.h"
+#include "game/ov002_piles.h"
+#include "game/ov002_queue_moves.h"
 
-extern void Ov002_SwapDeckAndGrave(int player);
 #include "game/ov002_screen_command.h"
 
 void Ov002_CommandSwapDecksAndGraves(void) {

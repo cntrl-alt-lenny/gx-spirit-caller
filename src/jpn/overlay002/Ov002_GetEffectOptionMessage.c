@@ -1,33 +1,36 @@
+#include "game/ov002_effect_cards.h"
+#include "../game/ov002_dialog_text.h"
+
 int Ov002_GetEffectOptionMessage(int id, int index)
 {
     switch (id) {
-    case 0x10f8:
+    case MOOYAN_CURRY:
         switch (index) {
         case 0: return 0x196;
         case 1: return 0x197;
         }
         break;
-    case 0x1298:
+    case CYBER_RAIDER:
         switch (index) {
         case 0: return 0x1c6;
         case 1: return 0x1c7;
         }
         break;
-    case 0x12c6:
-    case 0x153d:
-    case 0x175a:
+    case CARD_7_COMPLETED:
+    case PYRAMID_ENERGY:
+    case MYSTIK_WOK:
         switch (index) {
         case 0: return 0x198;
         case 1: return 0x199;
         }
         break;
-    case 0x1388:
+    case THE_WINGED_DRAGON_OF_RA:
         switch (index) {
         case 0: return 0x1ad;
         case 1: return 0x1ae;
         }
         break;
-    case 0x14e0:
+    case DRAGONS_GUNFIRE:
         switch (index) {
         case 0: return 0x1a4;
         case 1: return 0x1ad;
@@ -39,10 +42,10 @@ int Ov002_GetEffectOptionMessage(int id, int index)
         case 1: return 0x1b7;
         }
         break;
-    case 0x1519:
-    case 0x1522:
-    case 0x153f:
-    case 0x15a5:
+    case OMINOUS_FORTUNETELLING:
+    case VAMPIRE_LORD:
+    case ORDEAL_OF_A_TRAVELER:
+    case REVERSAL_QUIZ:
     case 0x1746:
         switch (index) {
         case 0: return 0x1b8;
@@ -50,25 +53,25 @@ int Ov002_GetEffectOptionMessage(int id, int index)
         case 2: return 0x1ba;
         }
         break;
-    case 0x1532:
+    case DON_ZALOOG:
         switch (index) {
         case 0: return 0x1a6;
         case 1: return 0x1a7;
         }
         break;
-    case 0x1544:
+    case DARK_COFFIN:
         switch (index) {
         case 0: return 0x1aa;
         case 1: return 0x1ab;
         }
         break;
-    case 0x1581:
+    case ENEMY_CONTROLLER:
         switch (index) {
         case 0: return 0x1be;
         case 1: return 0x1bf;
         }
         break;
-    case 0x1599:
+    case CARD_SHUFFLE:
         switch (index) {
         case 0: return 0x1a8;
         case 1: return 0x1a9;
@@ -87,31 +90,31 @@ int Ov002_GetEffectOptionMessage(int id, int index)
         case 1: return 0x1cc;
         }
         break;
-    case 0x15e7:
+    case POISON_OF_THE_OLD_MAN:
         switch (index) {
         case 0: return 0x196;
         case 1: return 0x1a4;
         }
         break;
-    case 0x15f1:
+    case SPELL_SHIELD_TYPE_8:
         switch (index) {
         case 0: return 0x1c2;
         case 1: return 0x1c3;
         }
         break;
-    case 0x15f7:
+    case FORMATION_UNION:
         switch (index) {
         case 0: return 0x1c4;
         case 1: return 0x1c5;
         }
         break;
-    case 0x161e:
+    case CLIFF_THE_TRAP_REMOVER:
         switch (index) {
         case 0: return 0x1af;
         case 1: return 0x1a7;
         }
         break;
-    case 0x1656:
+    case DARK_SCORPION_CHICK_THE_YELLOW:
         switch (index) {
         case 0: return 0x1b0;
         case 1: return 0x1b1;
@@ -119,37 +122,37 @@ int Ov002_GetEffectOptionMessage(int id, int index)
         case 4: return 0x1b7;
         }
         break;
-    case 0x1679:
+    case JUDGMENT_OF_PHARAOH:
         switch (index) {
         case 0: return 0x1c8;
         case 1: return 0x1c9;
         }
         break;
-    case 0x1685:
+    case DARK_SCORPION_GORG_THE_STRONG:
         switch (index) {
         case 0: return 0x1b2;
         case 1: return 0x1b3;
         }
         break;
-    case 0x1686:
+    case DARK_SCORPION_MEANAE_THE_THORN:
         switch (index) {
         case 0: return 0x1b4;
         case 1: return 0x1b5;
         }
         break;
-    case 0x1776:
+    case CORPSE_OF_YATA_GARASU:
         switch (index) {
         case 0: return 0x1c0;
         case 1: return 0x1c1;
         }
         break;
-    case 0x1841:
+    case NECKLACE_OF_COMMAND:
         switch (index) {
         case 0: return 0x1c0;
         case 1: return 0x1a6;
         }
         break;
-    case 0x184e:
+    case FUH_RIN_KA_ZAN:
         switch (index) {
         case 0: return 0x1ca;
         case 1: return 0x1cb;
@@ -157,7 +160,7 @@ int Ov002_GetEffectOptionMessage(int id, int index)
         case 3: return 0x1c1;
         }
         break;
-    case 0x1885:
+    case PENALTY_GAME:
         switch (index) {
         case 0: return 0x1d1;
         case 1: return 0x1d2;
@@ -178,7 +181,7 @@ int Ov002_GetEffectOptionMessage(int id, int index)
         case 2: return 0x1d5;
         }
         break;
-    case 0x1a80:
+    case ELEMENTAL_HERO_AIRMAN:
         switch (index) {
         case 0: return 0x1d6;
         case 1: return 0x1d7;

@@ -1,11 +1,10 @@
 #include "game/ov002_records.h"
 #include "game/ov002_turn.h"
+#include "game/ov002_recheck.h"
+#include "game/ov002_slot_stats.h"
 
 extern int Card_HasSameName(int first, int second);
 extern int Card_IsToken(int id);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_IsZoneUsable(int player, int slot);
-extern int Ov002_GetSlotAttack(int player, int slot);
 
 void Ov002_UpdateFieldRecords(void) {
     int cards[MONSTER_SLOTS];

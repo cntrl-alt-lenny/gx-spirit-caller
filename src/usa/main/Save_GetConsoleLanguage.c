@@ -19,15 +19,13 @@ int Save_GetConsoleLanguage(void) {
         case 4: return LANGUAGE_ITALIAN;
         case 5: return LANGUAGE_SPANISH;
         case 0: return LANGUAGE_JAPANESE;
-        default: goto english;
+        default: break;
+        }
+    } else {
+        switch (owner.language) {
+        case 0: return LANGUAGE_JAPANESE;
+        default: break;
         }
     }
-
-    switch (owner.language) {
-    case 0: return LANGUAGE_JAPANESE;
-    default: goto english;
-    }
-
-english:
     return LANGUAGE_ENGLISH;
 }

@@ -1,20 +1,16 @@
+#include "game/ov002_decision_cards.h"
+#include "game/ov002_effect_cards.h"
+#include "game/ov002_turn_view.h"
 #include "game/ov002_duel.h"
+#include "game/ov002_effects.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_recheck.h"
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_slot_stats.h"
 
-struct State { char pad[0xd40]; u32 counter; };
-extern struct State data_ov002_022d016c;
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern void Ov002_QueueSetSlotFlag(int player,int slot,int bit,int enabled);
-extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
-extern void Ov002_QueueRemoveSlotEffect(int player,int slot,int effect,int all);
-extern void Ov002_QueueUpdateEffectNodeToClear(int player, int slot, int effectId, int value);
-extern void Ov002_QueueSetSlotCounter(int player,int slot,int value);
-extern void Ov002_RemoveLinksToSlot(int lo,int hi);
-extern void Ov002_DestroyLinkedSlotsByKind(int player,int slot,int kind);
-extern void Ov002_RefreshProhibitionExceptions(int player,int slot);
 extern int Card_GetMaxCounters(int card);
 extern int Card_HasUncappedCounters(int x);
-extern void Ov002_QueueChangeCappedCounters(int player,int slot,int change);
-extern void Ov002_QueueChangeUncappedCounters(int a,int b,int c);
 void Ov002_SetSlotEffectsDisabled(int a,int b,int c) {
     int id;
     if (c == ((gOv002_Duel.players[a & 1].slots[b].flags >> 6) & 1)) return;
@@ -24,23 +20,34 @@ void Ov002_SetSlotEffectsDisabled(int a,int b,int c) {
     if (b <= 4) {
         if (c != 0) {
             switch (id) {
-            case 0x1296: case 0x15da: case 0x172e: case 0x1812: case 0x1814: case 0x1816: case 0x181a: case 0x1955:
-                if (++data_ov002_022d016c.counter >= 10) {
-                    data_ov002_022d016c.counter = 0;
+            case JINZO: case SPELL_CANCELLER: case 0x172e: case SILENT_SWORDSMAN_LV3:
+            case SILENT_SWORDSMAN_LV5: case SILENT_SWORDSMAN_LV7: case SILENT_MAGICIAN_LV8:
+            case CYBER_BLADER:
+                if (++data_ov002_022d016c.recheckCount >= 10u) {
+                    data_ov002_022d016c.recheckCount = 0;
                     Ov002_DestroySlotByCardId(a,b,0,0);
                 }
                 break;
-            case 0x10ac: case 0x10c6: case 0x1153: case 0x1184: case 0x12ac: case 0x1337: case 0x1397: case 0x147a: case 0x147d: case 0x1482: case 0x1527: case 0x154c: case 0x154d: case 0x1644: case 0x1645: case 0x164d: case 0x172b: case 0x1737: case 0x17c9: case 0x17ed: case 0x182d: case 0x1835: case 0x183b: case 0x188f: case 0x18ae: case 0x1996: case 0x19a5: case 0x19f7: case 0x19f8:
+            case THE_LITTLE_SWORDSMAN_OF_AILE: case DARK_ARTIST: case GODDESS_OF_WHIM: case 0x1184:
+            case SATELLITE_CANNON: case 0x1337: case LUMINOUS_SOLDIER: case MYSTICAL_BEAST_SERKET:
+            case ZOMBYRA_THE_DARK: case 0x1482: case 0x1527: case EXARION_UNIVERSE: case 0x154d:
+            case 0x1644: case EXODIA_NECROSS: case 0x164d: case 0x172b: case 0x1737: case 0x17c9:
+            case 0x17ed: case RAGING_FLAME_SPRITE: case 0x1835: case 0x183b: case 0x188f:
+            case 0x18ae: case WHITE_HORNS_D: case RAVIEL_LORD_OF_PHANTASMS:
+            case HELIOS_DUO_MEGISTUS: case HELIOS_TRIS_MEGISTUS:
                 Ov002_QueueRemoveSlotEffect(a,b,id,1); break;
-            case 0x13b2: Ov002_QueueUpdateEffectNodeToClear(a,b,id,1); break;
-            case 0x1009:
+            case MUCUS_YOLK: Ov002_QueueUpdateEffectNodeToClear(a,b,id,1); break;
+            case PUMPKING_THE_KING_OF_GHOSTS:
                 Ov002_QueueSetSlotFlag(a,b,5,0);
                 Ov002_QueueRemoveSlotEffect(a,b,id,1); break;
-            case 0x120e: case 0x12bb: case 0x1388: case 0x1654: case 0x1688: case 0x1838: case 0x1864: case 0x18b4: case 0x18fb: case 0x1a4e: case 0x1a79:
+            case 0x120e: case COPYCAT: case THE_WINGED_DRAGON_OF_RA: case 0x1654: case 0x1688:
+            case FUSILIER_DRAGON_THE_DUAL_MODE_BEAST: case 0x1864: case 0x18b4:
+            case UFOROID_FIGHTER: case CHIMERATECH_OVERDRAGON: case ULTIMATE_TYRANNO:
                 Ov002_QueueSetSlotCounter(a,b,0); break;
-            case 0x14fc: case 0x1957: Ov002_RemoveLinksToSlot(a,b); break;
-            case 0x13ad: Ov002_QueueSetSlotFlag(a,b,5,0); break;
-            case 0x1281: case 0x1284: case 0x1aae: case 0x1aaf: case 0x1ab0: case 0x1ab1:
+            case GRADIUS_OPTION: case ELEMENTAL_HERO_TEMPEST: Ov002_RemoveLinksToSlot(a,b); break;
+            case SLATE_WARRIOR: Ov002_QueueSetSlotFlag(a,b,5,0); break;
+            case RELINQUISHED: case THOUSAND_EYES_RESTRICT: case CYBERDARK_HORN:
+            case CYBERDARK_EDGE: case CYBERDARK_KEEL: case CYBERDARK_DRAGON:
                 Ov002_DestroyLinkedSlotsByKind(a,b,13); break;
             case 0x12a6: Ov002_DestroyLinkedSlotsByKind(a,b,12); break;
             case 0x1a1d:
@@ -50,16 +57,16 @@ void Ov002_SetSlotEffectsDisabled(int a,int b,int c) {
         }
     } else {
         switch (id) {
-        case 0x1302: case 0x1360: case 0x1495:
-            if (++data_ov002_022d016c.counter >= 10) {
-                data_ov002_022d016c.counter = 0;
+        case ROYAL_DECREE: case IMPERIAL_ORDER: case THE_EMPEROR_S_HOLIDAY:
+            if (++data_ov002_022d016c.recheckCount >= 10u) {
+                data_ov002_022d016c.recheckCount = 0;
                 Ov002_DestroySlotByCardId(a,b,0,0);
             }
             break;
-        case 0x1368:
+        case PROHIBITION:
             if (c == 0) Ov002_RefreshProhibitionExceptions(a,b);
             break;
-        case 0x17ff: case 0x184a:
+        case NINJITSU_ART_OF_DECOY: case XING_ZHEN_HU:
             if (c != 0) Ov002_RemoveLinksToSlot(a,b);
             break;
         }

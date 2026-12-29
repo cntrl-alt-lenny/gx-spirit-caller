@@ -1,7 +1,6 @@
 #include "game/ov002_effect_steps.h"
-
-extern void Ov002_QueueLoseLifePointsKindThree(int player, int amount);
-extern void Ov002_QueueGainLifePoints(int side, int amount);
+#include "game/ov002_queue.h"
+#include "game/ov002_resolve.h"
 
 /* On an unnegated off-field trigger, bit 23 adds the gain before the loss of 5000. */
 int Ov002_ResolveGain3000OrLose5000(Ov002Effect *effect) {

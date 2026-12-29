@@ -1,7 +1,6 @@
 #include "game/ov002_effect_steps.h"
-
-extern void Ov002_TributeOwnSlot(int player, int slot);
-extern int Ov002_GetSlotCounterBelowLimit(int player, int slot);
+#include "game/ov002_counters.h"
+#include "game/ov002_leave_field.h"
 
 /* The tribute is only queued, so the counter can still be read. The effect summons that many
  * tokens. */

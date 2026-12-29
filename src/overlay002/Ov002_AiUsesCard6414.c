@@ -1,9 +1,6 @@
 #include "game/ov002_ai.h"
-
-extern int Ov002_AiCanPayDiscard(Ov002Effect *effect, Ov002Effect *previous);
-extern int Ov002_CanStillEnterBattlePhase(int player);
-extern int Ov002_EffectFitsSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_AiScoreAttackAgainst2000(int player, int slotIndex);
+#include "game/ov002_attack.h"
+#include "game/ov002_prediction.h"
 
 int Ov002_AiUsesCard6414(Ov002Effect *effect, Ov002Effect *previous) {
     int player, slot;

@@ -1,7 +1,5 @@
 #include "../game/ov002_chain.h"
-
-extern int Ov002_FitsSlotOwnTokenOrSendableMonster(Ov002Effect *effect, int player, int slot);
-extern int Ov002_FitsSlotOwnFaceUpMonsterTarget(Ov002Effect *effect, int player, int slot);
+#include "../game/ov002_target_monster.h"
 
 /* targets[1] holds the id of the monster sent as the cost. Before it is sent, a monster fits if
  * another one is left to target; afterwards this tests the target. */

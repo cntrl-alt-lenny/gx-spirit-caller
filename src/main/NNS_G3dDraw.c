@@ -1,9 +1,8 @@
+#include "game/model_commands.h"
 #include <nitro/mi.h>
 #include "game/library_objects.h"
 
-extern G3dRenderState *gG3dRenderState;
 extern void updateHintVec_(unsigned int *hints, G3dAnmObj *anm);
-extern void G3dDrawInternal_(G3dRenderState *state, G3dRenderObj *obj);
 
 /* Draws a model. The render state is the one gG3dRenderState points to, else one on the stack. */
 void NNS_G3dDraw(G3dRenderObj *obj) {

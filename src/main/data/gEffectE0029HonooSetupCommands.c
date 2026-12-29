@@ -1,7 +1,7 @@
 #include "game/script_commands.h"
 #include "game/script_jumps.h"
 
-extern unsigned char gEffectE0029HonooPositionCommands[];
+#include "game/script_fragments.h"
 extern ScriptModelData gEffectModelData[];
 
 u32 gEffectE0029HonooSetupCommands[] = {

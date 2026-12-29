@@ -1,3 +1,4 @@
+#include "game/buddy_profiles.h"
 #include "game/buddy_service.h"
 
 #define SHUT_DOWN_BOTH 2        /* not used by Gs_ShutDownSocket */
@@ -5,9 +6,6 @@
 extern char gGpiLogoutRequestTag[];    /* \logout\\sesskey\ */
 extern char gGpiRequestFinalTag[];    /* \final\ */
 extern char gGpiCmLabel[];
-
-/* Frees what a profile holds for this login; returns 0 if it removed the profile. */
-extern int Gpi_ReleaseProfileData(GpConnection **connection, GpProfile *profile, void *unused);
 
 /* Closes the connection and frees its buffers, operations and peers. `sendLogout`: tell the server
  * first. Does nothing when the state is already GPI_DISCONNECTED, as after the server closed it. */

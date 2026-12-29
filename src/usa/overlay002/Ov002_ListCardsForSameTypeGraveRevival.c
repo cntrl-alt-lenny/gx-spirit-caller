@@ -1,7 +1,7 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/ov002_summon_rules.h"
 
 extern unsigned int Card_GetType(int id);
-extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
 
 void Ov002_ListCardsForSameTypeGraveRevival(int player, int effectId, int unusedFilter) {
     unsigned int i = 0;

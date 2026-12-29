@@ -1,3 +1,4 @@
+#include "../game/matrix_ops.h"
 #include "nitro/vec.h"
 
 #include <nitro/types.h>

@@ -1,16 +1,10 @@
 #include "game/ov002_choice_ids.h"
 #include "../game/ov002_chain.h"
-
-extern int gOv002_PlayerTypes[];
-extern int Ov002_FitsSlotFaceUpGroupEffect(Ov002Effect *effect, int player, int slot);
-extern void Ov002_RequestMultipleDiceRolls(int player, int slot, int count);
-extern int Ov002_CountPlayerSlotsWhere(void *effect, int player, Ov002SlotTest test);
-extern void Ov002_AskBetweenDieRolls(int text, unsigned int count, unsigned int rollMask);
-extern int Ov002_CountSlotsWhere(Ov002Effect *effect, Ov002SlotTest test);
-extern void Ov002_ShowPrompt(int player, int text);
-extern void Ov002_StartSlotSelection(int player, int selectionCard, int filter);
-extern int Ov002_IsTargetPicked(void);
-extern int Ov002_DestroySlot(Ov002Effect *effect, int player, int slot);
+#include "../game/ov002_battle.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_prompt.h"
+#include "../game/ov002_request.h"
+#include "../game/ov002_target_slot.h"
 
 /* targets[2] holds the die value the slot test compares with. */
 int Ov002_ResolveRouletteBarrel(Ov002Effect *effect) {

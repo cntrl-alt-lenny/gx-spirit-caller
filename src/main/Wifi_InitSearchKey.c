@@ -1,6 +1,5 @@
+#include "game/runtime_string.h"
 #include "game/search_key.h"
-
-extern int STD_CopyLString(char *dst, const char *src, int size);
 
 void Wifi_InitSearchKey(SearchKey *key, const char *src, int value) {
     key->isUsed = 1;

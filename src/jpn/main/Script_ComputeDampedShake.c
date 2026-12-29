@@ -1,4 +1,6 @@
 /* Reduce the amplitude to zero, reversing the sign every two steps. */
+#include "../game/script_layers.h"
+
 int Script_ComputeDampedShake(int elapsed, int duration, int unused, int *target, int *out) {
     int remaining = duration - elapsed;
     out[0] = target[0] * remaining / duration;

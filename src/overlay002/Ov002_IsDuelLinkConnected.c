@@ -1,7 +1,4 @@
-/* Ov002_IsDuelLinkConnected: minimal pass-through thunk to Link_IsConnected.
- * Cross-module thunk (overlay → main). Tests whether mwcc-C also handles
- * cross-module pool relocs cleanly (.s pipeline tripped on these in wave 9).
- */
+#include "game/ov002_duel_link.h"
 
 extern int Link_IsConnected(void);
 

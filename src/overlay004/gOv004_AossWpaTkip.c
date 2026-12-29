@@ -1,1 +1,3 @@
-char gOv004_AossWpaTkip[112];
+#include "ov004_aoss.h"
+
+AossWpaNetwork gOv004_AossWpaTkip;

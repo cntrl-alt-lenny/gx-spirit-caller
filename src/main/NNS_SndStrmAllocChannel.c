@@ -1,6 +1,5 @@
+#include "game/sound_capture.h"
 #include "game/library_objects.h"
-
-extern int NNS_SndLockChannel(int mask);
 
 int NNS_SndStrmAllocChannel(SndStrm *stream, int count, unsigned char *channels) {
     int i;

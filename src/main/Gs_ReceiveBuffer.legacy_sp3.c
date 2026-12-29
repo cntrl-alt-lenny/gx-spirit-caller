@@ -1,7 +1,8 @@
-struct Socket;
+#include "game/gs_sockets.h"
+#include "game/server_browser.h"
+#include "game/socket_service.h"
 
-extern int SOC_ReceiveBuffer(struct Socket *socket, int buffer, int size, int flags);
-extern int Gs_CheckSocketResult(int result, int fallback);
+struct Socket;
 
 /* Returns the number of bytes received, or -1 for an error. */
 int Gs_ReceiveBuffer(int sock, void *buffer, int size, int flags) {

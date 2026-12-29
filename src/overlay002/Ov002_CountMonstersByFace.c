@@ -1,4 +1,5 @@
 #include "game/ov002_field.h"
+#include "game/ov002_field_counts.h"
 
 int Ov002_CountMonstersByFace(int player, int faceUp) {
     int i;

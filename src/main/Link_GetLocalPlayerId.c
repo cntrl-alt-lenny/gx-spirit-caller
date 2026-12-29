@@ -1,8 +1,7 @@
+#include "game/wifi_link.h"
 #include "game/wifi_session.h"
 
-extern int Link_ReadKind(void);
 extern void *Wireless_GetLinkWork(void);
-extern int Dwc_GetLocalPlayerId(void);
 
 int Link_GetLocalPlayerId(void) {
     switch (Link_ReadKind()) {

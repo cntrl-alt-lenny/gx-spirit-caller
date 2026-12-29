@@ -1,8 +1,8 @@
+#include "game/vram_banks.h"
 #include <nitro/gx.h>
 
 typedef unsigned char u8;
 typedef unsigned short u16;
-extern u16 gVramBankState[];
 
 void GX_SetBankForClearImage(int banks) {
     u16 c = gVramBankState[0];

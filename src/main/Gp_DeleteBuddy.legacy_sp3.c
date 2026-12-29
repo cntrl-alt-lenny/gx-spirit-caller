@@ -1,6 +1,6 @@
+#include "game/buddy_profiles.h"
 #include "game/buddy_service.h"
 
-extern int Gpi_DeleteBuddy(GpConnection **connection, int profileId);
 extern char gGpiDisconnectedError[];
 
 int Gp_DeleteBuddy(GpConnection **connection, int profileId) {

@@ -1,10 +1,7 @@
 #include "../game/ov002_chain.h"
-
-extern int Ov002_FitsSlotDestroyOpposingMonsterTarget(Ov002Effect *effect, int player, int slot);
-extern int Ov002_HasAttachmentFromSlot(int sourcePlayer, int sourceSlot, int player,
-        int targetSlot);
-extern int Ov002_CanSlotGoToGrave(int player, int index);
-extern int Ov002_CountSlotsWhereExcept(void *effect, Ov002SlotTest test, int exceptLocation);
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_target_monster.h"
 
 int Ov002_FitsSlotSendEquipOrDestroyEnemyMonster(Ov002Effect *self, int player, int idx) {
     if (self->targets[1] != 0) {

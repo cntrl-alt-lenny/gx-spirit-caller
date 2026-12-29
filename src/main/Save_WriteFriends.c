@@ -3,8 +3,6 @@
 
 #include "game/friend.h"
 
-extern void ErrorScreen_HaltOnWrite(void);
-
 int Save_WriteFriends(Friend *friends) {
     int lock;
     u32 header[2];

@@ -6,13 +6,10 @@
 
 typedef struct { char bytes[3]; } Digit;    /* one two-byte character */
 
-#include "game/save_player.h"
 extern char gOv002_ResultRateFormat[];
 extern const Digit gOv002_ResultZeroDigits;
 
 extern unsigned int Duel_GetBaseResultAmount(int i);
-extern int Ov002_IsNewDuelBonus(int bonus);
-extern int Ov002_GetResultAmount(Ov002Rewards *p, int kind);
 
 #define SPIRIT ((gSave.looks & LOOKS_SPIRIT) >> 20)
 
@@ -42,13 +39,13 @@ int Ov002_DrawResultRow(Ov002Rewards *rewards, int row, int line) {
         MIi_CpuClearFast(0, dst, 0x680);
         if (line == RESULT_PLAYER_EXP && SPIRIT == 4) {
             int rate, bonus;
-            rate = data_0210594c->spiritStates[3].level * 4 + 102;
+            rate = gSave.spiritStates[3].level * 4 + 102;
             bonus = Duel_GetBaseResultAmount(gSharedState.opponentLevel);
             sprintf(rateText, gOv002_ResultRateFormat, GameText_Get(line + 0x838), bonus, rate);
             Text_DrawWithOutline(&gTextState, rateText, dst, 1, 2, 12);
         } else if (line == RESULT_POINTS && SPIRIT == 1) {
             sprintf(amountText, gOv002_ResultRateFormat, GameText_Get(line + 0x838), rewards->total,
-                    data_0210594c->spiritStates[0].level * 4 + 102);
+                    gSave.spiritStates[0].level * 4 + 102);
             Text_DrawWithOutline(&gTextState, amountText, dst, 1, 2, 12);
         } else {
             switch (line) {

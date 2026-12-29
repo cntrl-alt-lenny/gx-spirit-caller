@@ -23,4 +23,19 @@ extern char gSharedState_DeckNames[][26];     /* gSharedState.deckNames */
 extern DeckCards gDuelDecks[];    /* gSharedState.decks */
 extern void MI_CpuCopyBytes(const void *src, void *dst, u32 size);   /* copy the deck */
 
+extern int Deck_GetCount(void);
+extern const char *Deck_GetFile(int index);
+extern u32 Deck_GetLevel(int index);
+extern void Deck_MakeRandom(DeckCards *deck, u32 seed);
+extern void Pack_DrawRarities(int pack);
+extern unsigned char Pack_GetPercent(int pack);
+extern int Pack_TakeNewMark(int pack);
+extern void Pack_UpdateState(int pack);
+extern const char *Recipe_GetDeckFile(int recipe);
+extern char *Recipe_GetDeckName(int recipe);
+extern unsigned int Recipe_GetNumberOfPerson(int person);
+extern int Recipe_IsAvailable(int group, int index);
+extern void Recipe_SetAvailable(int group, int index, int available);
+extern int Recipe_UnlockOfDuelist(int duelist);
+
 #endif /* GAME_DECK_H_ */

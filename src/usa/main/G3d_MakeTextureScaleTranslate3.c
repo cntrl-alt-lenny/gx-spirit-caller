@@ -1,3 +1,4 @@
+#include "../game/texture_matrices.h"
 #include "../game/library_objects.h"
 
 typedef long long s64;

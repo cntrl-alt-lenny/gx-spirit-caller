@@ -1,3 +1,4 @@
+#include "game/dwc_peers.h"
 #include "game/dwc_match.h"
 
 /* Gives up on a peer (DwcMatch_RecoverPeerFailure), unless the connections are being dropped

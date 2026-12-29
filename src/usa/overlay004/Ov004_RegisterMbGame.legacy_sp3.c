@@ -1,11 +1,10 @@
+#include "../game/download_images.h"
+#include "../game/download_play.h"
 #include "ov004_wifi.h"
-#include "game/fs_file.h"
+#include "../game/fs_file.h"
 
 typedef struct FsFile MbFile;
 struct MbImage;
-extern u32 Mb_GetGameBufferSize(struct FsFile *file);
-extern int Mb_LoadGameImage(MbFile *file, struct MbImage *image, u32 size);
-extern int Mb_RegisterGame(const MbProgram *in, struct MbImage *file);
 
 int Ov004_RegisterMbGame(const MbProgram *in) {
     FsFile file;

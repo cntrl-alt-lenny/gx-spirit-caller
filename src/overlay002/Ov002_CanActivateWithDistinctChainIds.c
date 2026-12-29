@@ -1,4 +1,5 @@
 #include "game/ov002_chain.h"
+#include "game/ov002_activation.h"
 
 int Ov002_CanActivateWithDistinctChainIds(Ov002Effect *effect, Ov002Effect *previous) {
     int i, j;

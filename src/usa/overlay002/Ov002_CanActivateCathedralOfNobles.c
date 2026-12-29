@@ -1,4 +1,6 @@
 #include "../game/ov002_effect.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_summon_rules.h"
 
 /* Ov002_CanActivateCathedralOfNobles: eq-check early + helper2(bit0, fld5) tail.
  *
@@ -8,9 +10,6 @@
  *
  * Multi-bitfield: bit0 (bit 0) + fld5 (5 bits starting at bit 1).
  */
-
-extern int Ov002_CanSpecialSummon(int player);
-extern int Ov002_CanSlotGoToGrave(int player, int index);
 
 int Ov002_CanActivateCathedralOfNobles(Ov002Effect *self) {
     if (Ov002_CanSpecialSummon(self->player) == 0) return 0;

@@ -1,10 +1,7 @@
 #include "../game/ov002_battle.h"
-
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern void Ov002_HandleSlotDepartureEffects(SlotDepartureEvent event, Ov002Slot *self,
-        int causeId, u32 flags);
-extern void Ov002_RecordEvent(int event, u32 details);
-extern void Ov002_QueueDependentDepartures(Ov002Slot *self, int player, int slot, int flags);
+#include "../game/ov002_effects.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_queue.h"
 
 /* The field slot has already been cleared. Use the saved monster for its effects. */
 void Ov002_SendBattleDestroyedMonster(Ov002Slot *saved, u32 event) {

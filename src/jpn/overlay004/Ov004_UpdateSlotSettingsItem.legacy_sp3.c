@@ -1,7 +1,5 @@
 #include "ov004_wifi.h"
 
-extern const u8 gOv004_SlotSettingsLineItems[];
-
 void Ov004_UpdateSlotSettingsItem(void) {
     WifiProfile *work;
     int index;
@@ -28,7 +26,7 @@ void Ov004_UpdateSlotSettingsItem(void) {
         }
         break;
     default:
-        gOv004_SlotSettingsItem = gOv004_SlotSettingsLineItems[index];
+        gOv004_SlotSettingsItem = gOv004_SlotSettingsLineItems.values[index];
         break;
     }
     Ov004_ShowSlotSettingsCursor();

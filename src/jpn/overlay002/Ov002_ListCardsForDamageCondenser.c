@@ -1,12 +1,14 @@
 #include "game/ov002_areas.h"
 #include "../game/ov002_chain.h"
 #include "game/card_ids.h"
+#include "../game/card_text.h"
+#include "../game/ov002_list_actions.h"
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_summon_rules.h"
+
+/* Ov002_CanSpecialSummonCard  whether the player may summon the card */
 
 extern int Card_GetAttackOrUnknown(int id);
-extern int Card_IsMonster(int id);
-extern int Ov002_CanSpecialSummonCard(int player, int cardId); /* whether the player may summon the card */
-extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 
 /* Monsters in the deck with at most maxAttack ATK that may be summoned and are not marked with the
  * Parasite Paracide effect. */

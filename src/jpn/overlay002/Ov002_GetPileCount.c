@@ -1,4 +1,5 @@
 #include "../game/ov002_field.h"
+#include "../game/ov002_card_search.h"
 
 int Ov002_GetPileCount(int player, int area) {
     switch (area) {

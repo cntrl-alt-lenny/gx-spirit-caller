@@ -1,6 +1,5 @@
+#include "../game/sound_stream.h"
 #include "../game/sound.h"
-
-extern int Sound_GetStreamReserveLevel(SoundStreamPlayer *p);
 
 SoundStreamPlayer *Sound_FindUrgentStream(void) {
     int i;

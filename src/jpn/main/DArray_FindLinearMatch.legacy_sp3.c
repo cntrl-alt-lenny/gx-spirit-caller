@@ -1,3 +1,5 @@
+#include "../game/buddy_profiles.h"
+
 void *DArray_FindLinearMatch(void *key, char *base, int n, int size, int (*cmp)(void *, void *)) {
     int i;
 

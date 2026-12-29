@@ -1,5 +1,5 @@
-#include "game/save_player.h"
+#include "game/save.h"
 
 u32 Save_GetSchoolLevel(void) {
-    return data_0210594c->level;
+    return gSave.level;
 }

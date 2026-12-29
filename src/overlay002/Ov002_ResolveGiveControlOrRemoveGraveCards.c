@@ -1,11 +1,11 @@
 #include "game/ov002_effect.h"
 #include "game/ov002_duel.h"
+#include "game/ov002_request.h"
+#include "game/ov002_resolve_moves.h"
+#include "game/ov002_slot_stats.h"
 
 extern void Ov002_QueueAddSlotEffect(
         int player, int slot, unsigned short effectKey, int kindAndParameter, unsigned short value);
-extern int Ov002_CanChangeControl(int player, int slot, int cardId);
-extern void Ov002_RequestChangeControl(int player, int slot);
-extern int Ov002_ResolveRemoveGraveTargets(Ov002Effect *effect, Ov002Effect *unusedPrevious);
 
 int Ov002_ResolveGiveControlOrRemoveGraveCards(Ov002Effect *effect, Ov002Effect *previous) {
  if (effect->event == 6) {

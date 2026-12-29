@@ -1,30 +1,14 @@
+#include "game/ov002_turn_view.h"
+#include "game/ov002_fusion_rules.h"
+#include "game/ov002_list_actions.h"
+#include "game/ov002_request.h"
+#include "game/scene2d.h"
+
 struct Ov002Rewards;
 #include "game/ov002_dialog.h"
 
 extern struct { char pad[0xd0]; int state, busy; } gOv002_DuelScene;
-extern struct { char pad[0xd44]; int dialogResult; } data_ov002_022d016c;
-extern void Memory_FreeBlock(void *block);
-extern unsigned int Touch_IsReleased(void);
-extern unsigned int Touch_IsHeld(void);
-extern int Ov002_GetListSelectionLimit(void);
-extern int Ov002_GetCardListCount(void);
-extern void Ov002_SetListSelectionOrder(int index, int order);
-extern void Ov002_RemoveListSelection(int removedOrder);
-extern int Ov002_GetRemainingRitualLevel(void);
-extern unsigned short Ov002_GetSecondReplyValue(void);
-extern void Ov002_UpdateDialogButton(Ov002DialogButton *button);
-extern void Ov002_RequestDialogClose(Ov002Dialog *dialog);
-extern void Ov002_OpenDialog(Ov002Dialog *self, int mode, u32 text, u32 bits);
-extern void Ov002_DrawDialogChoice(Ov002Dialog *dialog, int index);
-extern int Ov002_DoesDialogCaptureInput(Ov002Dialog *dialog);
-extern int Ov002_IsDialogVisible(Ov002Dialog *dialog);
-extern int Ov002_IsDialogBlocking(Ov002Dialog *dialog);
-extern void Ov002_HandleDialogTouch(Ov002Dialog *dialog);
-extern void Ov002_HandleDialogKeys(Ov002Dialog *dialog);
-extern void Ov002_ConfirmDialogChoice(Ov002Dialog *dialog);
 extern int Ov002_GetDisplayedListSelectionOrder(Ov002Dialog *dialog, int index);
-extern void Ov002_MarkDuelBonusSeen(int bonus);
-extern void Ov002_UpdateDuelResults(struct Ov002Rewards *p);
 /* The press animation must reach its last tick before the answer is returned. */
 static inline int ready(Ov002DialogButton *button) {
     return button->active && button->pressTicks;

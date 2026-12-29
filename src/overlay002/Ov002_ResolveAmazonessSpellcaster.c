@@ -1,7 +1,5 @@
 #include "game/ov002_effect_steps.h"
 
-extern int Ov002_GetSlotBaseAttack(int player, int slot);
-
 /* The two targets swap their base attack. */
 int Ov002_ResolveAmazonessSpellcaster(Ov002Effect *effect) {
     int first, second;

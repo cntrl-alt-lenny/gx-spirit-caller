@@ -1,7 +1,5 @@
 #include "game/ov002_chain.h"
-
-extern void Ov002_DisableSlotCopyAndShowNegation(int player, int area, int copy);
-extern int Ov002_ReturnSlotToHand(Ov002Effect *effect, int player, int slot);
+#include "game/ov002_leave_field.h"
 
 int Ov002_ResolveGoblinOutOfTheFryingPan(Ov002Effect *effect, Ov002Effect *previous) {
     Ov002CardWord *row;

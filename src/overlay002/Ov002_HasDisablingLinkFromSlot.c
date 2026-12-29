@@ -1,4 +1,5 @@
 #include "game/ov002_effects.h"
+#include "game/ov002_slot_effects.h"
 
 int Ov002_HasDisablingLinkFromSlot(int sourcePlayer, int sourceSlot, int player, int targetSlot) {
     u16 index;

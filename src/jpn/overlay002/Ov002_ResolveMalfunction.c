@@ -1,8 +1,6 @@
 #include "../game/ov002_duel.h"
 #include "../game/ov002_effect.h"
-
-extern void Ov002_DisableSlotCopyAndShowNegation(int player, int area, int copy);
-extern void Ov002_FlipCardByEffect(const Ov002Effect *effect, int player, int slot, int checkFlip);
+#include "../game/ov002_leave_field.h"
 
 int Ov002_ResolveMalfunction(Ov002Effect *self, Ov002Effect *ent) {
     Ov002Player *s = gOv002_Duel.players;

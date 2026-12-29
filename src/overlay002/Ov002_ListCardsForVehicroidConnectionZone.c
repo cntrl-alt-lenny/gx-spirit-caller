@@ -1,9 +1,9 @@
 #include "game/ov002_field.h"
+#include "game/ov002_fusion_rules.h"
+#include "game/ov002_list_actions.h"
+#include "game/ov002_summon_rules.h"
 
 extern int Card_IsVehicroid(int id);
-extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
-extern int Ov002_CanFuseFromHandOrField(int player, int fusionId);
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 
 /* Lists the Vehicroid fusion monsters that could be fused now. */
 void Ov002_ListCardsForVehicroidConnectionZone(int player, int unusedCard, int unusedFilter) {

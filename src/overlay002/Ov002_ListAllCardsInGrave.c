@@ -1,7 +1,6 @@
 #include "game/ov002_areas.h"
 #include "game/ov002_duel.h"
-
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
+#include "game/ov002_list_actions.h"
 
 void Ov002_ListAllCardsInGrave(int argArg, int unused1, int unused2)
 {

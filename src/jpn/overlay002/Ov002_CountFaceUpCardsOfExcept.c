@@ -1,8 +1,7 @@
 #include "../game/ov002_effects.h"
-
-extern int Card_IsMonster(int id);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_SlotMatchesCardId(int a, int b, int c);
+#include "../game/card_text.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_slot_stats.h"
 
 /* Count the player's face-up copies of a card outside exceptSlot whose flags have bits 1 and 2
  * clear. A monster counts by name in the monster zones, another card by id in the other zones. */

@@ -1,11 +1,11 @@
+#include "game/ov002_tables.h"
 #include "game/ov002_turn.h"
 #include "game/ov002_battle.h"
 #include "game/card_ids.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_slot_stats.h"
 
-extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
-extern int Ov002_SlotHasEffectKind(int player, int slot, int effectId, int kind);
-extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern int Ov002_GetSlotCardId(int player, int slot);
 extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effectKey,
         int kindAndParameter,
         unsigned short value);

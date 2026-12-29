@@ -1,15 +1,9 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_FindFreeSpellZone(int player);
-extern int Ov002_CanChangeControl(int player, int slot, int cardId);
-extern int Ov002_IsUnaffectedBySpell(int player, int slot, int opposingEffect);
-/* Attach the source slot's card to the target slot (link kind 10). */
-extern void Ov002_QueueEquipLink(int player, int packedSource, int packedTarget);
-extern void Ov002_QueueMoveSlot(u16 source, u16 destination);
-extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
-extern int Ov002_ResolveLifePointChanges(Ov002Effect *effect, Ov002Effect *unusedPrevious);
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern void Ov002_RequestChangeControl(int player, int slot);
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_request.h"
+#include "../game/ov002_resolve.h"
 
 /* In the Standby Phase, change life points. Otherwise move this card to a free Spell zone, attach
  * it to the target and, if the target is the opponent's, take control of it when that is allowed.

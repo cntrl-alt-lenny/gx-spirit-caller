@@ -1,12 +1,6 @@
+#include "game/cell_animation.h"
 #include "game/scene2d.h"
 #include "game/library_objects.h"
-
-extern G2dAnimElement *NNS_G2dGetAnimCtrlCurrentElement(AnimationControl *control);
-extern void NNSi_G2dSrtcInitControl(G2dSrtControl *control, int type);
-extern void NNSi_G2dSrtcSetSRTScale(G2dSrtControl *srt, int scaleX, int scaleY);
-extern void NNSi_G2dSrtcSetSRTRotZ(G2dSrtControl *srt, unsigned short rotZ);
-extern void NNSi_G2dSrtcSetTrans(G2dSrtControl *srt, short x, short y);
-extern void NNS_G2dSetCellTransferStateRequested(int handle, int source, int size);
 
 /* The members from transform on are the SRT control. */
 #define SRT(anim) ((G2dSrtControl *)&(anim)->transform)

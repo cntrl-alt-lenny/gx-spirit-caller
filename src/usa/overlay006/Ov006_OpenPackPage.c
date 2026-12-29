@@ -1,7 +1,6 @@
 #include "../game/ov006_core.h"
 #include "../game/script_lists.h"
 
-extern const u32 gPackPageListScript[];      /* the scripts */
 
 int Ov006_OpenPackPage(PackPage *page) {
     page->ready = 0;
@@ -23,7 +22,7 @@ int Ov006_OpenPackPage(PackPage *page) {
         Script_Start(page->frame);
     }
     if (page->list == 0) {
-        page->list = Script_Open(gPackPageListScript);
+        page->list = Script_Open(gPackPageListScript.words);
         Script_Start(page->list);
     }
     Ov006_UpdatePackBackground(page);

@@ -9,4 +9,7 @@ typedef struct FusionRecipe {
 extern FusionRecipe gOv002_FusionRecipes[96];
 FusionRecipe *Ov002_FindFusionRecipe(int key);
 
+int Ov002_GetFusionMaterialCount(int fusionId); /* number of materials */
+int Ov002_GetFusionMaterialRequirement(int key, int idx);
+
 #endif

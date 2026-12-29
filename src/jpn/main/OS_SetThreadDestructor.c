@@ -1,3 +1,4 @@
+#include "../game/thread_ops.h"
 #include <nitro/os_thread.h>
 
 /* OSi_ExitThread calls destructor with the exit value; NULL for none. */

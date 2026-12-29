@@ -1,13 +1,8 @@
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_turn.h"
-
-/* Table handler: the second argument is passed on, though the callee ignores it. */
-extern int Ov002_ResolveReturnTargetToHand(Ov002Effect *effect, Ov002Effect *unusedPrevious);
-extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
-extern int Ov002_AskFromFourOptions(int text, int first, int second, int third, int fourth,
-        u32 flags);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern void Ov002_RequestShowSelection(int player, int effectId, int selection);
+#include "../game/ov002_queue.h"
+#include "../game/ov002_request.h"
+#include "../game/ov002_resolve_moves.h"
 
 /* targets[2] is the option chosen: 1 returns the target to the hand. 2 is for the opponent's
  * top deck card: a player of type 0 sees it in a list. On a non-zero reply, command 87 is queued

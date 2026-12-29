@@ -1,6 +1,5 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_CountFaceUpCardsOf(int player, int id);
+#include "game/ov002_field_counts.h"
 
 /* Needs a face-up card 0x1433 or 0x1434, this turn's Normal Summon still unused, and no player effect
  * of Ultimate Offering. */

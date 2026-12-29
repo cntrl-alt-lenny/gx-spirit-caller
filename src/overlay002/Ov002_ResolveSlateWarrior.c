@@ -1,6 +1,5 @@
 #include "game/ov002_chain.h"
-
-extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
+#include "game/ov002_queue.h"
 
 /* Sets flag bit 5 of this card's slot, if the card is still there. */
 int Ov002_ResolveSlateWarrior(Ov002Effect *effect) {

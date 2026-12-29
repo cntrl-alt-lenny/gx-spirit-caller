@@ -1,9 +1,9 @@
 #include "game/card_tables.h"
+#include "game/ov002_field.h"
 
 /* Array_FindSorted requires a generic comparison callback. */
 #include <nitro/mi.h>
 
-extern int Ov002_CompareFieldSpellIds(const void *left, const void *right);
 extern int Array_FindSorted(const void *key, const void *array, unsigned short count, int size,
     int (*compare)(const void *, const void *));
 

@@ -1,10 +1,10 @@
 #include "../game/ov002_command.h"
+#include "../game/ov002_display_commands.h"
 
 typedef struct {
     int raw;
 } Packed;
 extern Packed gOv002_CardListCards[];
-extern void *Ov002_GetCardWordByCopy(int copy);
 #include "../game/ov002_screen_command.h"
 static inline int pack(u16 hi, u16 lo) {
     return lo | (hi << 16);

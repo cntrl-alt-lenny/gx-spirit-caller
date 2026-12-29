@@ -1,11 +1,10 @@
+#include "../game/vram_banks.h"
 #include <nitro/gx_load.h>
 #include <nitro/os_cache.h>
 
 #include "game/sprite_palette.h"
 
 extern void Vram_EndSpritePaletteLoad(void);
-extern void Vram_BeginSubSpritePaletteLoad(void);
-extern void Vram_EndSubSpritePaletteLoad(void);
 extern void NNS_G2dSetImagePaletteLocation(SpritePaletteLocation *palette, int engine, int offset);
 
 /* Load a texture palette or a normal or extended sprite palette, then record its location. */

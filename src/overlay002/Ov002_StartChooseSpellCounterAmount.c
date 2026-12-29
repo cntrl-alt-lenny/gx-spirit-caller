@@ -1,8 +1,11 @@
 #include "game/ov002_effect_steps.h"
+#include "game/ov002_counters.h"
+#include "game/ov002_queue.h"
 
-extern int Ov002_GetSlotSpellCounterCount(int player, int slot);   /* the counters on that card */
-extern void Ov002_AskForNumber(int text, int secondText, int minimum, int maximum);
-extern void Ov002_QueueChangeCappedCounters(int player, int slot, int change);  /* adds or removes counters */
+/*
+ * Ov002_GetSlotSpellCounterCount  the counters on that card
+ * Ov002_QueueChangeCappedCounters  adds or removes counters
+ */
 
 /* Asks how many counters to pay, from the lowest number for which a slot fits. The computer pays
  * all of them. The amount stays in targets[2] for the slot test. */

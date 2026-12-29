@@ -1,11 +1,6 @@
 #include "game/ov002_chain.h"
 #include "game/ov002_summon.h"
 
-extern int Ov002_RunEventReplies(void);
-extern int Ov002_ResolveChain(void);
-extern int Ov002_BuildChain(void);
-extern int Ov002_StartSummonResponseChain(void);
-
 int Ov002_RunSummonResponses(void) {
     switch (SUMMON.part1) {
     case 0:

@@ -1,9 +1,9 @@
 #include "game/ov002_effect_steps.h"
+#include "game/ov002_summon_rules.h"
 
 enum { TYPE_DINOSAUR = 9 };     /* inferred from the cards that ask for it */
 
 extern unsigned int Card_GetType(int id);
-extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
 
 /* Lists the Dinosaurs in the player's grave that can be Special Summoned. */
 void Ov002_ListCardsForFossilExcavation(int player, int unusedEffectId, int unusedFilter) {

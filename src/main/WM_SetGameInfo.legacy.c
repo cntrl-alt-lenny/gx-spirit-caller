@@ -4,8 +4,6 @@
 #include <nitro/os_cache.h>
 #include <nitro/wm.h>
 
-extern void WMi_SetCallbackTable(int index, int callback);
-extern int WMi_SendCommand(int command, unsigned short count, ...);
 extern unsigned char gWmGameInfoBuffer[];
 
 int WM_SetGameInfo(WmCallback callback, void *data, unsigned int size, int d, unsigned short e,

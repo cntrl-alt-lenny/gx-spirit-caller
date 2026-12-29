@@ -1,14 +1,13 @@
 #include "game/ov002_fusion_effect.h"
-
-extern int Ov002_CanActivateFusionFromList(Ov002Effect *effect, Ov002Effect *previous);
-extern int Ov002_ResolveFusionSummon(Ov002Effect *effect, Ov002Effect *previous);
+#include "game/ov002_activation_summon.h"
+#include "game/ov002_resolve_summon.h"
 
 /* Chooses the Fusion Monster, then goes on in Ov002_ResolveFusionSummon at step 0x63 with no
  * materials. */
 int Ov002_ResolveInstantFusion(Ov002Effect *effect, Ov002Effect *previous) {
     unsigned player = effect->player ^ effect->swapPlayer;
 
-    switch (FUSION.step) {
+    switch (FUSION.resolveResult) {
     case RESOLVE_BEGIN:
         if (Ov002_CanActivateFusionFromList(effect, previous) == 0) {
             return 0;

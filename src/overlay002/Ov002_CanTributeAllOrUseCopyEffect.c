@@ -1,4 +1,8 @@
 #include "game/ov002_effect.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_summon_rules.h"
 
 /* Ov002_CanTributeAllOrUseCopyEffect: branch on self+0x2's bits[13:12]. When ==2:
  * gate chain (Ov002_CanSpecialSummon, Ov002_CountInHand, Ov002_CountTributableMonstersExcept) then
@@ -6,12 +10,6 @@
  * result. Otherwise: return Ov002_GetCopyEffectValue(self+0x4's bits[14:6],
  * self->id) > 0.
  */
-
-extern int Ov002_CanSpecialSummon(int player);
-extern int Ov002_CountInHand(int player, int cardId);
-extern int Ov002_CountTributableMonstersExcept(int self, int excludeKey);
-extern int Ov002_CountMonsters(int player);
-extern int Ov002_GetCopyEffectValue(int copy, int effectId);
 
 int Ov002_CanTributeAllOrUseCopyEffect(Ov002Effect *self, Ov002Effect *unusedPrevious) {
     int last;

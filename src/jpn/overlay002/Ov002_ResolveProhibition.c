@@ -1,6 +1,5 @@
 #include "../game/ov002_chain.h"
-
-extern void Ov002_RefreshProhibitionExceptions(int player, int slot);
+#include "../game/ov002_recheck.h"
 
 int Ov002_ResolveProhibition(Ov002Effect *self) {
     if (self->effectNegated) {

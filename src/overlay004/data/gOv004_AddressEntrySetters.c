@@ -1,10 +1,5 @@
+#include "game/ov004_profile.h"
 #include "../ov004_setup_tables.h"
-
-extern void Ov004_SetIpAddress(const u8 *digits);
-extern void Ov004_SetSubnetMask(const u8 *digits);
-extern void Ov004_SetGateway(const u8 *digits);
-extern void Ov004_SetPrimaryDns(const u8 *digits);
-extern void Ov004_SetSecondaryDns(const u8 *digits);
 
 const UiAddressSetters gOv004_AddressEntrySetters = {
     {

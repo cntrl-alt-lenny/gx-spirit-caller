@@ -1,13 +1,9 @@
+#include "../game/model_commands.h"
 #include <nnsys/g3d_ge.h>
 #include "../game/library_objects.h"
 
 extern void MI_Zero36B(void *dst);
-/* For each of the nine places the pivot (the +1 or -1) can take in the rotation matrix, where its
- * four other values go. */
-extern unsigned char gG3dPivotCells[][4];
-extern unsigned char gG3dPivotRotationIndices_Second[][4];
-extern unsigned char gG3dPivotRotationCells_SecondY[][4];
-extern unsigned char gG3dPivotRotationCells_SecondX[][4];
+#include "../game/g3d_pivot.h"
 
 /* The node transform command: gets the node's transform (recorded, animated or from the model) and
  * sends it. mode is the option of the command: 0x40 and 0x60 restore a matrix first, 0x20 and 0x60
@@ -84,7 +80,7 @@ void G3d_RunNodeTransformCommand(G3dRenderState *state, int mode) {
             result->flags = 0;
             if (state->renderObj->jntAnm == 0 ||
                 state->renderObj->jntAnmFunc(result, state->renderObj->jntAnm, node) == 0) {
-                unsigned char *nodes = state->unkd4;
+                unsigned char *nodes = state->nodeDictionary;
                 unsigned char *entries = nodes + ((G3dDictionary *)nodes)->entriesOffset;
 
                 nodeData = (unsigned short *)(nodes + *(int *)(entries +
@@ -107,16 +103,16 @@ void G3d_RunNodeTransformCommand(G3dRenderState *state, int mode) {
                     MI_Zero36B(result->rotation);
                     result->rotation[pivot] = (*nodeData & 0x100) ? -0x1000 : 0x1000;
                     data += 2;
-                    result->rotation[gG3dPivotCells[pivot][0]] = a;
-                    result->rotation[gG3dPivotRotationIndices_Second[pivot][0]] = b;
+                    result->rotation[gG3dPivotCells[pivot].firstA] = a;
+                    result->rotation[gG3dPivotCells[pivot].firstB] = b;
                     if (*nodeData & 0x200) {
                         b = -b;
                     }
-                    result->rotation[gG3dPivotRotationCells_SecondY[pivot][0]] = b;
+                    result->rotation[gG3dPivotCells[pivot].secondB] = b;
                     if (*nodeData & 0x400) {
                         a = -a;
                     }
-                    result->rotation[gG3dPivotRotationCells_SecondX[pivot][0]] = a;
+                    result->rotation[gG3dPivotCells[pivot].secondA] = a;
                 } else {
                     result->rotation[0] = ((short *)nodeData)[1];
                     result->rotation[1] = data[0];

@@ -5,9 +5,6 @@
 #include "game/save_io.h"
 
 extern void Recipe_DoNothing(void);
-extern int Save_ReadRecipe(int slot, NamedDeck *recipe);
-extern char *Recipe_GetDeckName(int recipe);
-extern const char *Recipe_GetDeckFile(int recipe);
 
 int Recipe_Load(int group, int index, NamedDeck *recipe) {
     Recipe_DoNothing();

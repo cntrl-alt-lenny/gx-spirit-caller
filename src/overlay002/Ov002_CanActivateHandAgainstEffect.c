@@ -1,6 +1,7 @@
 #include "game/ov002_chain.h"
+#include "game/ov002_activation.h"
+#include "game/ov002_selection.h"
 
-extern int Ov002_CanPlayHandOrSetCard(Ov002Effect *self, Ov002Effect *other);
 int Ov002_CanActivateHandAgainstEffect(int player, int index, Ov002Effect *other) {
  Ov002Effect card;
  int *z = (int *)&card;

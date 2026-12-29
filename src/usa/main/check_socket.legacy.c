@@ -1,5 +1,6 @@
 /* Is the segment for this socket? Its ports and the sender's address must be those of the
  * connection. Stops checking as soon as one test fails. */
+#include "../game/network_packets.h"
 #include "../game/cps.h"
 
 int check_socket(CpsIpHeader *header, CpsTcpHeader *packet, CpsSocket *socket) {

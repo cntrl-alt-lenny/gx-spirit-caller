@@ -1,4 +1,4 @@
-; .bss from 0x021a65fc to 0x021a6654: objects that no C file defines yet.
+; .bss from 0x021a65fc to 0x021a6630: objects that no C file defines yet.
 
         .bss
 
@@ -26,9 +26,3 @@ gOsVramLockedBanks:
         .global gOsiVramBankOwners
 gOsiVramBankOwners:
         .space 0x14
-        .global gMiGxCommandState
-gMiGxCommandState:
-        .space 0x20
-        .global gSndInitDone
-gSndInitDone:
-        .space 0x4

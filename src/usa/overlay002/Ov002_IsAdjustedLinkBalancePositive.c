@@ -1,4 +1,5 @@
 #include "../game/ov002_turn.h"
+#include "../game/ov002_duel_link.h"
 
 int Ov002_IsAdjustedLinkBalancePositive(void) {
     int remoteTurn = 0;

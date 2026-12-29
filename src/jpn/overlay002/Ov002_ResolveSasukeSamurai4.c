@@ -1,10 +1,8 @@
 #include "../game/ov002_chain.h"
 #include "../game/ov002_battle.h"
-
-extern int Ov002_AskForCoinChoice(int text);
-extern unsigned int Ov002_Random(unsigned int upperBound);
-extern int Ov002_DestroySlot(Ov002Effect *effect, int player, int slot);
-extern void Ov002_RequestCoinToss(int player, int slot, int count, int prediction);
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_prompt.h"
+#include "../game/ov002_request.h"
 
 int Ov002_ResolveSasukeSamurai4(Ov002Effect *effect) {
     switch (EFFECTS.resolveResult) {

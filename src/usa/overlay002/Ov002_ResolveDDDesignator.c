@@ -1,13 +1,11 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_display_commands.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_request.h"
 
-extern int Ov002_RunCanActivateTest(Ov002Effect *effect, Ov002Effect *context);
-extern void Ov002_QueueSetHandOpen(int player, int open);
-extern void Ov002_QueueWait(int threshold);
-extern int Ov002_CountInHand(int player, int cardId);
 extern int Card_HasSameName(int first, int second);
-extern void Ov002_RequestDDDesignatorHandChoice(int player, int effectId, int declaredId);
-extern void Ov002_QueueRemoveFromPlayByHandCopy(int player, Ov002CardWord *card, int flags);
-extern void Ov002_RequestRandomHandChoice(int player, int removeCount);
 
 /* targets[0] is the declared card. If the other player's hand has it, it is removed from play: they
  * choose which one if there are several. If not, a random card of the hand of this

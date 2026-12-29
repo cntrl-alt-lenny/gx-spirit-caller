@@ -1,3 +1,4 @@
+#include "game/sound_commands.h"
 #include "game/library_objects.h"
 
 /* The fake-match baseline knows the volatile local by this type name and by its own, tmp. */

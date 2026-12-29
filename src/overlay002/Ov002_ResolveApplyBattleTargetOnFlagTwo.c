@@ -1,8 +1,6 @@
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_turn.h"
-
-extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource,
-        u16 kindAndParameter, u16 value);
+#include "game/ov002_effects.h"
 
 /* Only while bit 1 of the duel flags is set and bit 0 (a battle is worked out) is clear. */
 int Ov002_ResolveApplyBattleTargetOnFlagTwo(Ov002Effect *effect) {

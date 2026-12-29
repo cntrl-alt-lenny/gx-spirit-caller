@@ -1,3 +1,4 @@
+#include "../game/texture_vram.h"
 #include "../game/texture_region.h"
 
 void NNSi_GfdSetTexNrmSearchArray(int a, int b, int c, int d, int e) {

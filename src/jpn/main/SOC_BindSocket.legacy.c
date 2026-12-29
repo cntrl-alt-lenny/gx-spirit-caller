@@ -1,3 +1,4 @@
+#include "../game/gs_sockets.h"
 #include <game/sockets.h>
 
 /* Uses only the port of `address`. */

@@ -1,8 +1,8 @@
+#include "game/irq_control.h"
 #include "game/dma.h"
 #include <nitro/mi.h>
 #include <nitro/os_irq.h>
 
-extern IrqCallback OS_GetIrqFunction(unsigned int mask);
 extern void MIi_FIFOCallback(void);
 
 /* Sends commands to the 3D engine in parts: MIi_FIFOCallback sends one each time the engine's queue

@@ -1,11 +1,8 @@
 #include "game/ov002_chain.h"
+#include "game/ov002_slot_stats.h"
+#include "game/ov002_summon.h"
 
 extern int Card_IsToken(int id);
-extern int Ov002_CanTurnMonsterFaceDown(int player);
-extern int Ov002_IsSlotUnaffectedByEffect(Ov002Effect *effect, int player, int slot);
-extern void Ov002_FlipCardByEffect(const Ov002Effect *effect, int player, int slot, int checkFlip);
-extern int Ov002_TryChangePosition(Ov002Effect *effect, int player, int slot,
-        int toggleFace, int minFlipKind);
 
 /* Puts the monster face down in Defence Position. A Token, or a face-down monster, is only
  * turned to Defence Position. */

@@ -5,7 +5,11 @@
 #ifndef OV004_WIFI_TASK_H_
 #define OV004_WIFI_TASK_H_
 
+#include "game/task_memory.h"
+#include "game/dwc_status.h"
 #include "game/ov004_core.h"
+
+extern char gOv004_FriendCodeFormat[64];
 
 typedef unsigned long long u64;
 
@@ -118,13 +122,12 @@ typedef struct {
     u32 flags;                      /* 0xeb4: SESSION_... */
     int nameState;                  /* 0xeb8: 2: the name was refused */
 } WifiSession;
+#include "game/wifi_session_actions.h"
 /* WifiSession.error */
 enum { ERROR_FRIEND_10 = 10, ERROR_FRIEND_11, ERROR_FRIEND_12, ERROR_FRIEND_FULL };
 
 /* Tasks */
-/* Only the size is forwarded to the allocator. */
-extern void *Task_AllocMemory(int size, int unused1, int unused2);
-extern void Task_ClearMemory(void *self, int size);              /* clears it */
+/* Task_ClearMemory  clears it */
 extern void Wifi_RequestLinkTaskStop(void);             /* ends main's own task for the link */
 
 /* Main's part of the Wi-Fi library, the session */
@@ -146,7 +149,7 @@ extern int Wifi_StartConnection(WifiSession *session, int useServer2); /* starts
 extern int Wifi_PollConnection(WifiSession *session);                 /* is that finished? */
 extern int Wifi_CaptureConnectionError(WifiSession *session);                 /* below 0: an error */
 extern int Wifi_StartLogin(WifiSession *session);                 /* logs in */
-extern int Wifi_LogOut(WifiSession *session);                 /* logs out */
+/* Wifi_LogOut  logs out */
 extern int Wifi_StepDisconnect(WifiSession *session);                 /* ends the connection */
 extern int Wifi_GetError(WifiSession *session);                 /* .error */
 extern int Wifi_GetErrorCode(WifiSession *session);                 /* .errorCode */
@@ -162,7 +165,7 @@ extern int Wifi_CancelMatch(WifiSession *session);                 /* cancels it
 extern int Wifi_CloseMatchToNewPlayers(WifiSession *session, int isClosed);   /* nobody else may come */
 extern void Wifi_SetSearchOption(WifiSession *session, int minPlayers, int timeout);      /* an option */
 extern int Wifi_EndMatch(WifiSession *session);                 /* ends the match */
-extern int Wifi_ResetMatch(WifiSession *session);                 /* ready for the next match */
+/* Wifi_ResetMatch  ready for the next match */
 extern int Wifi_GetFriendKey(WifiSession *session, int index, DwcRecord *key);       /* gives it */
 extern void Wifi_StartFriendWatch(FriendWatch *watch, int perFrame, int interval, int flag,
                           FriendStatus *status, FriendDetails *details);
@@ -172,10 +175,10 @@ extern void Wifi_InitSearchKey(SearchKey *key, const char *src, int value);
 extern void Wifi_RegisterSearchKeys(SearchKey *keys, int count);          /* tells the library */
 extern int Wifi_FindErrorText(int type, int code);                   /* the text for an error */
 extern int Wifi_ShouldLogOutForError(u32 text);                             /* is it the end? */
-extern int Dwc_UpdateConnectionStatus(void);                                 /* 4: connected */
+/* Dwc_UpdateConnectionStatus  4: connected */
 enum { INTERNET_CONNECTED = 4 };
-extern int Dwc_GetLocalPlayerId(void);                 /* this player's number in the match */
-extern int Dwc_GetPlayerCount(void);                 /* how many players there are */
+/* Dwc_GetLocalPlayerId  this player's number in the match */
+/* Dwc_GetPlayerCount  how many players there are */
 extern int DwcFriends_SetEncodedLocation(FriendIntroduction *text, int size);   /* tells the friends */
 extern int DwcMatch_GetServerInt(int candidate, const unsigned char *key, int fallback);
 extern void OS_HaltForever(void);                /* stops the console */

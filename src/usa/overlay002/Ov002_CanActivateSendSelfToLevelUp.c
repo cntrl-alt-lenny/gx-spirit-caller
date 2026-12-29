@@ -1,7 +1,7 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_CanSlotGoToGrave(int player, int index);
-extern int Ov002_CanSpecialSummon(int player);
+#include "../game/ov002_activation_summon.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_summon_rules.h"
 
 /* The next form is searched for only when the deck is empty: any card in the deck is enough. */
 int Ov002_CanActivateSendSelfToLevelUp(Ov002Effect *effect, Ov002Effect *unusedContext) {

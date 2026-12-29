@@ -1,7 +1,6 @@
 #include "game/ov002_chain.h"
 #include "game/ov002_turn.h"
-
-extern int Ov002_ResolveSwitchTargetByPosition(Ov002Effect *effect, Ov002Effect *unusedPrevious);
+#include "game/ov002_resolve.h"
 
 /* Only while bit 1 of the duel flags is set and bit 0 (a battle is worked out) is clear. */
 int Ov002_ResolveSwitchTargetOnFlagTwo(Ov002Effect *effect, Ov002Effect *previous) {

@@ -1,7 +1,19 @@
-#include "../game/ov002_effect_choices.h"
+#include "../game/ov002_effect_steps.h"
 #include "../game/ov002_chain.h"
 #include "../game/ov002_turn.h"
 #include "../game/ov002_battle.h"
+#include "../game/card_text.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_counters.h"
+#include "../game/ov002_display_commands.h"
+#include "../game/ov002_duel_link.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_recheck.h"
+#include "../game/ov002_request.h"
+#include "../game/ov002_slot_effects.h"
 
 extern struct {
     struct {
@@ -28,63 +40,10 @@ typedef struct {
 
 extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetIcon(int id);
-extern int Card_IsMonster(int id);
 extern int Card_IsArchfiend(int id);
 extern int Card_GetMaxCounters(int card);
-extern int Ov002_DecideDuelWinner(void);
-extern void Ov002_RecordSpellTrapActivation(Ov002Effect *link, int index);
-extern void Ov002_SendShortLinkMessage(int message, int first, int second, int third);
-extern void Ov002_SendLinkMessage(int message, int header, void *payload, int bytes);
-extern int Ov002_CountEnabledSlotLinksById(int player, int slot, int sourceId);
-extern u16 Ov002_FindLinkSourceById(int side, int slot, int sourceId, int requireActive);
-extern unsigned short Ov002_FindActiveLinkSourceByFlag5(int side, int slot, int sourceId,
-        int flag5);
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
-extern int Ov002_MatchesArchfiendDieRoll(int id, int roll);
-extern int Ov002_GetSlotCounterBelowLimit(int player, int slot);
-extern int Ov002_GetSlotSpellCounterCount(int player, int slot);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_CountActiveAttackMonstersWithBattle(int player, int cardId);
-extern int Ov002_IsSlotProhibited(int a, int b);
-extern int Ov002_CountInHand(int player, int cardId);
-extern int Ov002_FindInHandById(int player, int cardId);
-extern int Ov002_GetSlotType(int player, int slot);
-extern void Ov002_QueueCommand(unsigned short command, unsigned short a, unsigned short b,
-        unsigned short c);
 extern void Ov002_QueueAddSlotEffect(
         int player, int slot, unsigned short effectKey, int kindAndParameter, unsigned short value);
-extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
-extern void Ov002_QueueFlipCard(int player, int index, int checkFlip, int card, int extra);
-extern int Ov002_QueueChangePosition(int player, int idx, int toggleFace, int minFlipKind, int sourceId,
-        int other);
-extern void Ov002_DisableSlotCopyAndShowNegation(int player, int area, int copy);
-extern void Ov002_QueueChangeCappedCounters(int player, int slot, int change);
-extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
-extern int Ov002_DestroyNegatedSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_SendSlotToGraveByCardId(int p, int slot, int q, unsigned short v);
-extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern void Ov002_QueueShowActiveCardEffects(int player, int cardId);
-extern void Ov002_QueueShowCardEffect(int player, int cardId);
-extern int Ov002_QueueLoseLifePointsByEffect(int side, int amount, int check, int card);
-extern void Ov002_QueueGainLifePoints(int side, int amount);
-extern void Ov002_QueueWait(int threshold);
-extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
-extern int Ov002_IsRemoteEffect(Ov002Effect *self);
-extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
-extern int Ov002_ShouldSendToGraveAfterChain(Ov002Effect *link);
-extern int Ov002_CanResolveLink(Ov002Effect *card);
-extern int Ov002_IsCardEffectNegated(Ov002Effect *self);
-extern unsigned short Ov002_GetTargetSlot(Ov002Effect *effect, int index);
-extern int Ov002_IsTargetStillThere(Ov002Effect *effect, int index, int *location);
-extern void Ov002_RefreshMovedTargetSlot(Ov002Effect *self, int index);
-extern void Ov002_ApplyRoyalWritOfTaxation(int cardId);
-extern int Ov002_RecheckFieldEffects(void);
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_ResolveEffect(Ov002Effect *effect, Ov002Effect *previous);
-extern void Ov002_RequestDieRoll(int player, int slot);
 
 /* Resolve the newest link first. Recheck the field before removing each link. */
 int Ov002_ResolveChain(void) {
@@ -639,7 +598,7 @@ int Ov002_ResolveChain(void) {
                         Ov002_QueueRemoveSlotEffect(side, index, EFFECT_KEY_TARGETED, 1);
                     }
                     Ov002_QueueRemoveSlotEffect(side, index, EFFECT_KEY_ACTIVATION, 1);
-                    Ov002_QueueRemoveSlotEffect(side, index, BOTTOMLESS_TRAP_HOLE, 1);
+                    Ov002_QueueRemoveSlotEffect(side, index, EFFECT_KEY_SUMMON_TARGET, 1);
                     Ov002_QueueRemoveSlotEffect(side, index, EFFECT_KEY_CHAIN_LENGTH, 1);
                 }
             }

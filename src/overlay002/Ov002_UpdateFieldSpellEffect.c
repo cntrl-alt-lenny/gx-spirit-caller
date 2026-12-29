@@ -1,5 +1,8 @@
 #include "game/ov002_animation.h"
 #include <runtime/stdio.h>
+#include "game/scene2d.h"
+#include "game/script_player.h"
+#include "game/sound_state.h"
 
 /* An entry of gFieldSpellKinds. */
 typedef struct {
@@ -9,13 +12,7 @@ typedef struct {
 
 extern char gOv002_CardPictureNameFormat[];
 extern char gOv002_SharedCardEffectPath[];
-extern int Script_SetSharedValue(u32 index, u32 value);
-extern int Sound_FadeOut(unsigned int id, int frames);
 struct SoundEntry;
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
-extern int Sound_SetVolume(int id, int volume, unsigned short frames);
-extern int Ov002_GetFieldSpellSound(int cardId);
-extern char *Ov002_FindFieldSpellEntry(int cardId);
 
 /* One frame of the change to the field of cardId, or back to the default one for 0. The sound of
  * the old Field Spell fades out. A new one with a sound keeps the music silent for soundDelay

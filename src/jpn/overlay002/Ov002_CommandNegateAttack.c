@@ -1,8 +1,7 @@
 #include "../game/ov002_command.h"
+#include "../game/ov002_attack.h"
+#include "../game/ov002_battle.h"
 
-extern int gOv002_PlayerTypes[];
-
-extern void Ov002_RecordSlotAttack(int player, int slot);
 #include "../game/ov002_screen_command.h"
 
 /* An attack still counts when it is negated. */

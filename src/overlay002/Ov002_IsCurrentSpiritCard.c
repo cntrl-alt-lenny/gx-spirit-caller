@@ -1,12 +1,10 @@
-extern struct {
-    char pad[0xa64];
-    unsigned int settings;
-} gSave;
+#include "game/save.h"
+#include "game/ov002_duel.h"
 
-extern unsigned short gOv002_SpiritCardIds[];
+#include "game/ov002_card_tables.h"
 
 int Ov002_IsCurrentSpiritCard(int cardId) {
-    int spiritNumber = (gSave.settings & 0x1f00000) >> 20;
+    int spiritNumber = (gSave.looks & 0x1f00000) >> 20;
 
     if (spiritNumber > 0 && gOv002_SpiritCardIds[spiritNumber - 1] == cardId) {
         return 1;

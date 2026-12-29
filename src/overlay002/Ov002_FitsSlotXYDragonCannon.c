@@ -1,8 +1,6 @@
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_battle.h"
 
-extern int Ov002_IsTrapMonster(int player, int slot);
-
 /* An opposing face-up Spell or Trap card, trap monsters included, that can be targeted and
  * destroyed. */
 int Ov002_FitsSlotXYDragonCannon(Ov002Effect *effect, int player, int slot) {
@@ -19,7 +17,7 @@ int Ov002_FitsSlotXYDragonCannon(Ov002Effect *effect, int player, int slot) {
         if (Ov002_IsTrapMonster(player, slot) == 0)
             return 0;
     }
-    if (*(u16 *)(gOv002_Duel_SlotActive + row + offset) == 0)
+    if (ACTIVE(row, slot) == 0)
         return 0;
     if (Ov002_CanTargetSlot(effect, player, slot) == 0)
         return 0;

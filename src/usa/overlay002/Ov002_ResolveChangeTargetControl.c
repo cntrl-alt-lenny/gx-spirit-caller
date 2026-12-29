@@ -1,7 +1,6 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern void Ov002_RequestChangeControl(int player, int slot);
+#include "../game/ov002_request.h"
+#include "../game/ov002_resolve.h"
 
 int Ov002_ResolveChangeTargetControl(Ov002Effect *effect) {
     int out;

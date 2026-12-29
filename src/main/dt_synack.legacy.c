@@ -1,5 +1,6 @@
 /* Takes the peer's answer to our SYN: the connection is established. `size` is the length of the
  * data. */
+#include "game/network_packets.h"
 #include <nitro/os_sync.h>
 
 #include "game/cps.h"

@@ -1,12 +1,7 @@
 #include "game/ov002_effects.h"
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_TryChangePosition(Ov002Effect *effect, int player, int slot, int toggleFace,
-        int minFlipKind);
-extern void Ov002_FlipCardByEffect(const Ov002Effect *effect, int player, int slot, int checkFlip);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
+#include "game/ov002_events.h"
+#include "game/ov002_summon.h"
 
 /* Turns the player's monsters to face-up Defence Position. */
 int Ov002_ResolveDesertSunlight(Ov002Effect *effect) {

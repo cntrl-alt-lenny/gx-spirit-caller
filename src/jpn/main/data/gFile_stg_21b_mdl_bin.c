@@ -1,5 +1,2 @@
-/* gFile_stg_21b_mdl_bin (16 bytes, 4-aligned): string constant. "stg_21b_mdl.bin" (15 chars + NUL). No
- * outgoing relocs in this span (plain text, not pointers) -- relocs.txt cross-checked over
- * 0x020dc6e0-0x020dc6f0.
- */
+/* String used by gDuelModelData. */
 char gFile_stg_21b_mdl_bin[16] = "stg_21b_mdl.bin";

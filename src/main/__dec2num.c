@@ -1,6 +1,7 @@
 /* The double nearest to a decimal of digit characters ('I', 'N' and '0' included): read groups of
  * eight digits, scale by a power of five and the binary exponent, then step one ulp at a time until
  * two neighbouring doubles bracket the decimal and pick the nearer one. */
+#include "game/runtime_math.h"
 #include "game/base_ten.h"
 
 typedef unsigned int u32;
@@ -11,15 +12,6 @@ typedef unsigned long long u64;
 #define DOUBLE_QUIET_NAN_BIT 0x0008000000000000ULL
 #define DOUBLE_MAX_BITS 0x7fefffffffffffffULL
 
-extern double Runtime_CopyDoubleSign(double magnitude, double sign);
-extern double Runtime_ScaleDoubleByPowerOfTwo(double x, int n);
-extern double Runtime_Power(double x, double y);
-extern void __str2dec(BaseTen *out, const char *text, int power10);
-extern int __equals_dec(const BaseTen *left, const BaseTen *right);
-extern int __less_dec(const BaseTen *left, const BaseTen *right);
-extern void __minus_dec(BaseTen *difference, const BaseTen *larger, const BaseTen *smaller);
-extern void __num2dec_internal(BaseTen *out, double value);
-extern int __fpclassifyd(double value);
 extern int gFloatInfinity; /* the bits of +infinity as a float */
 extern double gDec2NumPowersOfTen[]; /* 1e1..1e8 */
 extern char gDec2NumOverflowLimitDigits[];
@@ -126,7 +118,7 @@ double __dec2num(const BaseTen *decimal) {
                         ++* bits;
                         switch (__fpclassifyd(next)) {
                         case FPCLASS_INFINITE:
-                            goto done;
+                            goto applySign;
                         }
                     } else {
                         --* bits;
@@ -161,7 +153,7 @@ double __dec2num(const BaseTen *decimal) {
                 }
             }
         }
-    done:
+    applySign:
         if (digits.negative) {
             guess = 0.0 - guess;
         }

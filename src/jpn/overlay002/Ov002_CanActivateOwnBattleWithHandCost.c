@@ -1,8 +1,7 @@
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_battle.h"
 #include "../game/ov002_turn.h"
-
-extern int Ov002_CanActivateWithListableOtherHandCard(Ov002Effect *effect, Ov002Effect *unusedContext);
+#include "../game/ov002_activation.h"
 
 /* Only on the player's own turn, on an attack or a reply, with the source card in the battle;
  * then another card in the hand must qualify. */

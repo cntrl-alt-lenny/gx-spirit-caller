@@ -1,26 +1,21 @@
 #include "game/ov002_battle.h"
 #include "game/ov002_effect_steps.h"
+#include "game/card_text.h"
+#include "game/ov002_events.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_queue_moves.h"
+#include "game/ov002_request.h"
+#include "game/ov002_summon.h"
+#include "game/ov002_summon_rules.h"
 
 extern char gOv002_HandCounts[]; /* handCount of player 0 */
+/* Keep the byte offsets for handCount to match the indexed loads. */
 #define HAND_COUNT(player) (*(u32 *)(gOv002_HandCounts + PLAYER_OFFSET(player)))
 
-extern int Card_IsMonster(int id);
 extern int Card_IsFusion(int id);
 extern int Card_IsToken(int id);
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_FindFreeMonsterZone(int player);
-extern int Ov002_LacksPlayerEffect1A1B(int player);
-extern int Ov002_CanSpecialSummon(int player);
-extern void Ov002_QueueShuffleMonsterSlots(unsigned int player, unsigned int mask);
-extern int Ov002_ReturnSlotsToHand(Ov002Effect *effect, int mask);
-extern void Ov002_QueueSetHandOpen(int player, int open);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern void Ov002_RequestChooseHandCard(int player, int effectId);
-extern void Ov002_RequestCardPrompt(int player, int effectId);
-extern void Ov002_RequestCardPromptWithValue(int player, int effectId, int value);
-extern void Ov002_StartSpecialSummon(int player, Ov002CardWord *card, int faceUp, int position,
-        u32 sourceAndFlags);
 
 /* Asks to return all monsters to the hands; Fusion Monsters go to the extra deck. Then each player
  * summons at most as many as they own of those that left, without tokens and Fusion Monsters. It

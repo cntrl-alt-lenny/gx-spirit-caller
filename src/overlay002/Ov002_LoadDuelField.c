@@ -1,4 +1,6 @@
 #include "game/ov002_tables.h"
+#include "game/ov002_view.h"
+
 struct Ov002BoardView;
 #include <nitro/g2.h>
 #include <nitro/os_format.h>
@@ -13,9 +15,7 @@ struct Ov002BoardView;
 
 extern char gOv002_FieldBg1PathFormat[], gOv002_FieldLayerBPathFormat[],
         gOv002_TimeBasePathFormat[];
-extern void Memory_Free(void *block);
 extern void MI_CpuCopyBytes(const void *source, void *dest, unsigned int size); /* copies */
-extern void Ov002_LoadFieldSpellBackground(struct Ov002BoardView *unusedBoard, int fieldIdOrIndex);
 
 /* Loads the two field layers and the time base sprites of the sub engine. The maps are built in
  * `map` and copied to the screen, shifted by two rows with duelLayout bit 1. */
@@ -33,7 +33,7 @@ void Ov002_LoadDuelField(void *board) {
 
     void *file;
     u32 planes;
-    fieldName = gOv002_FieldFileNames[gSharedState.unkb84 % 49];
+    fieldName = gOv002_FieldFileNames[gSharedState.fieldBackground % 49];
     REG_DB_BG1OFS = 0;
     REG_DB_BG1CNT = (REG_DB_BG1CNT & ~3) | 3;
     REG_DB_BG1CNT = (REG_DB_BG1CNT & 0x43) | 0x1d80;

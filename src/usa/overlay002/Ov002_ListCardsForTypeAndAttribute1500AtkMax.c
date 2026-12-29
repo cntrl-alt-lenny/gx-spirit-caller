@@ -1,11 +1,10 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/card_data.h"
+#include "../game/card_text.h"
+#include "../game/ov002_summon_rules.h"
 
 extern u32 Card_GetType(int id);
-extern u32 Card_GetAttribute(int id);
 extern int Card_GetAttackOrUnknown(int id);
-extern int Card_IsMonster(int id);
-extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
-extern int Ov002_CanSpecialSummonCard(int player, int cardId);
 
 /* Monsters in the player's deck with at most 1500 ATK and the type and attribute of the effect's own
  * card. Copies recorded under Parasite Paracide are left out. */

@@ -1,9 +1,8 @@
+#include "../game/ov002_tables.h"
+#include "game/card_ids.h"
 #include "../game/ov002_turn.h"
 #include "../game/ov002_battle.h"
-
-enum { MARIE_THE_FALLEN_ONE = 0x1459 };
-
-extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
+#include "../game/ov002_events.h"
 
 int Ov002_StandbyMarieTheFallenOne(int player) {
     u32 index;

@@ -1,4 +1,6 @@
 /* Encode a texture dimension as the number of doublings from eight pixels. */
+#include "game/object_model.h"
+
 int Object3d_EncodeTextureWidth(int pixels) {
     if (pixels == 0x008) {
         return 0;

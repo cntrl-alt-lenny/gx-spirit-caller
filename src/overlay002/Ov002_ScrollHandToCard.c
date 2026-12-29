@@ -1,7 +1,6 @@
 #include "game/ov002_board.h"
 
 /* Only refresh if the card falls outside the eight visible positions. */
-extern void Ov002_RefreshHandView(Ov002HandView *hand, int index, int clearRevealed);
 
 int Ov002_ScrollHandToCard(Ov002HandView *hand, int index) {
     int first = hand->first;

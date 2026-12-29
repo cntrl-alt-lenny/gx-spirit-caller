@@ -2,7 +2,7 @@
 #include "game/script_commands.h"
 #include "game/script_jumps.h"
 
-extern unsigned char gEffectE0029EffectCommands[];
+#include "game/script_fragments.h"
 extern u32 gEffectE0029ModelCommands0[];
 
 SpriteScript_020d1c90 gEffectE0029Script = {

@@ -1,3 +1,4 @@
+#include "game/sound_load.h"
 #include "game/sound.h"
 
 /* Sound_GetStream: return data + arg * 0xc4. Pointer to slot in

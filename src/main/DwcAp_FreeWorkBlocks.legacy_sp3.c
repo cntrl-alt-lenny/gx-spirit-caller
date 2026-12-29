@@ -1,9 +1,10 @@
+#include "game/dwc_ap.h"
+
 typedef struct {
     int pad;
     void (*fn)(int, void *, int);
     unsigned char flags;
 } Context;
-extern void *DwcAp_GetWorkBlock(int sel);
 
 void DwcAp_FreeWorkBlocks(void) {
     Context *ctx = DwcAp_GetWorkBlock(1);

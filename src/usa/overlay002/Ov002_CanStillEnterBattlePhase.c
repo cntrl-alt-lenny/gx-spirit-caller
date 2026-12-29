@@ -1,6 +1,5 @@
 #include "../game/ov002_turn.h"
-
-extern int Ov002_IsBattlePhaseAllowed(int player);
+#include "../game/ov002_attack.h"
 
 int Ov002_CanStillEnterBattlePhase(int player) {
     if (DUEL.phase > BATTLE_PHASE) {

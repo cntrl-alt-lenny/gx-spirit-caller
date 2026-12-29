@@ -1,7 +1,4 @@
-/* Code-pointer slot.
- *
- * gDgtHash2BlockFunc holds a 4-byte pointer to Dgt_ProcessHash2Blocks (an arm- mode function).
- */
+/* Dgt_ProcessHash2Blocks runs in ARM mode, so its address needs no Thumb bit. */
 
 extern char Dgt_ProcessHash2Blocks;
 

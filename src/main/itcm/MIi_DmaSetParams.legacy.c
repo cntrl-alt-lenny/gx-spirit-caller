@@ -1,3 +1,4 @@
+#include "game/dma.h"
 #include <nitro/os_irq.h>
 
 #define REG_BASE 0x04000000

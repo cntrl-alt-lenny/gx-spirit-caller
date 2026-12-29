@@ -1,6 +1,6 @@
 #include "../game/ov002_summon.h"
+#include "../game/ov002_field_counts.h"
 
-extern int Ov002_CountTributableMonstersExcept(int self, int excludeKey);
 extern int Card_IsFusion(int id);
 extern int Card_AllowsFusionSummon(int a0);
 

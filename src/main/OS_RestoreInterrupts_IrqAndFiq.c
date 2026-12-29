@@ -1,5 +1,7 @@
 /* Restores the IRQ and FIQ mask bits and leaves their previous values in r0. */
 
+#include "game/irq_control.h"
+
 asm void OS_RestoreInterrupts_IrqAndFiq(int state) {
     nofralloc
     mrs     r1, cpsr

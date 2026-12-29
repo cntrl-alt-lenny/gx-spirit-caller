@@ -1,6 +1,5 @@
+#include "game/datagrams.h"
 #include "game/dwc_match.h"
-
-extern void GsNat_CancelNegotiation(int cookie);
 
 /* Gives up on the host: a join fails, a search looks for another one. The callers give a profile
  * id, which is not used. Returns 0 when the matching has failed. */

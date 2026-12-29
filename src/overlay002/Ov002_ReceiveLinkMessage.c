@@ -1,6 +1,14 @@
 #include "game/ov002_turn.h"
 #include "game/ov002_chain.h"
 #include "game/ov002_selection.h"
+#include "game/card_text.h"
+#include "game/ov002_command.h"
+#include "game/ov002_duel_link.h"
+#include "game/ov002_events.h"
+#include "game/ov002_field_selection.h"
+#include "game/ov002_prompt.h"
+#include "game/ov002_request.h"
+#include "game/ov002_summon.h"
 
 extern struct {
     u16 first;
@@ -10,24 +18,7 @@ extern struct {
 } gOv002_LinkBuffer_Args;
 extern u16 gOv002_LinkBuffer_Payload[];
 extern char gOv002_RequestReplyValues[];
-extern int Card_IsMonster(int id);
-extern int Ov002_ShowResultPrompt(void);
 extern void *Ov002_HasLinkEnded(void);
-extern void Ov002_SendShortLinkMessage(int message, int first, int second, int third);
-extern void Ov002_AdjustLinkMessageBalance(int message, int sending);
-extern void Ov002_RecordSpellTrapActivation(Ov002Effect *link, int index);
-extern void Ov002_ReceiveCommand(u16 command, u16 a, u16 b, u16 c);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_BeginEventGroupKeepingEvents(void);
-extern void Ov002_EndEventGroup(void);
-extern void Ov002_QueuePackedEffect(int queue, u32 trigger, int copy, u32 value);
-extern int Ov002_CanResolveLink(Ov002Effect *card);
-extern void Ov002_RecordEvent(int event, u32 details);
-extern void Ov002_RecordSelectedAction(int player, int area, int index, int action);
-extern void Ov002_StartPlayerRequestWithValues(int player, int kind, void *values, int count);
-extern void Ov002_BeginLinkedSummonPlacement(void);
-extern int Ov002_ReceiveDuelLinkData(void *buffer);
-extern int Ov002_IsDuelLinkConnected(void);
 extern void Ov002_CopyDuelBytes(void *destination, const void *source, int size);
 #define COPY_BYTES(d, s, n) Ov002_CopyDuelBytes(d, s, n)
 

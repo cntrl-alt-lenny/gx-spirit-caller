@@ -1,17 +1,17 @@
+#include "game/dwc_friends.h"
+#include "game/dwc_status.h"
+#include "game/status_text.h"
 #include "game/dwc_match.h"
 #include "game/server_browser.h"
 
-extern void Dwc_FreeMemory(int allocationKind, void *memory, int size);
-extern void *Dwc_AllocateMemory(int allocationKind, int size);
+/* Runtime_GetStringLength  strlen */
+
 extern int DwcMatch_FormatSearchFilter(char *buffer, int profileId, int players, int type);
-extern int Runtime_GetStringLength(const char *text); /* strlen */
 extern void MI_CpuCopyBytes(const void *source, void *destination, int size); /* copies bytes */
 extern int DwcMatch_CheckBrowserResult(int result);
-extern int DwcFriends_SetPresence(int status, char *statusString, char *locationString);
 extern void DwcMatch_HandleBrowserEvent(struct GsBrowser *browser, int event,
                                         struct GsServer *newServer, void *unused);
 extern char gDwcMatchFilterJoinText[]; /* " and ()" */
-extern unsigned int gDwcEmptyStatusText[1]; /* a zero word: an empty text */
 
 /* Looks for strangers to play with: up to `maxMembers` others. `filter`, if not null, narrows
  * the search; `evaluate` rates the servers found. */
@@ -50,7 +50,7 @@ void DwcMatch_StartOpponentSearch(int maxMembers, const char *filter,
     if (DWC_MATCH->browser == 0) {
         if (DwcMatch_CheckBrowserResult(5) != 0) return;
     }
-    DwcFriends_SetPresence(3, (char *)gDwcEmptyStatusText, 0);
+    DwcFriends_SetPresence(3, gDwcEmptyStatusText, 0);
     if (DwcMatch_CheckBrowserResult(DwcMatch_QueryServers(DWC_MATCH->ownProfileId)) != 0) return;
     if (DWC_MATCH->report == 0) {
         DwcMatch_InitServerReporting(DWC_MATCH->ownProfileId);

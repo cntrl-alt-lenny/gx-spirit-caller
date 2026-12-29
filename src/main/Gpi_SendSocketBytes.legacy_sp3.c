@@ -1,7 +1,7 @@
+#include "game/gs_sockets.h"
+#include "game/server_browser.h"
 #include "game/buddy_service.h"
 
-extern int Gs_SendBuffer(int socket, const void *data, int size, int flags);
-extern int Gs_GetSocketError(int socket);
 extern char gGpiSocketSendErrorText[];
 extern char gGpiSendClosedLogFormat[];
 

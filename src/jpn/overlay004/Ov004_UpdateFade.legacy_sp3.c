@@ -1,3 +1,4 @@
+#include "../game/runtime_math.h"
 #include "ov004_wifi.h"
 
 #define FADE_REVERSED 0x01      /* towards the normal picture */
@@ -7,8 +8,6 @@
 
 extern const UiFadeFlags gOv004_FadeFlags;
 extern const UiFadeLevels gOv004_FadeEndLevels;
-
-extern int FX_DivS32(int numer, int denom);
 
 /* Advances a fade by one frame, and ends it. */
 void Ov004_UpdateFade(UiTask *task, void *arg) {

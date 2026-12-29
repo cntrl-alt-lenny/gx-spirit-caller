@@ -1,7 +1,7 @@
 /* Chapter 44. */
+#include "game/ov000_core.h"
+#include "game/story_chapters.h"
 #include "game/system_calls.h"
-
-extern u32 Ov000_GetMenuChoice(void);
 
 void Story_HandleChapter44(StoryRequest *event) {
     SavedSystem *system = SAVED_SYSTEM();

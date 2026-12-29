@@ -1,3 +1,4 @@
+#include "../game/sound_load.h"
 #include "../game/sound.h"
 
 extern char data_0219cf88[];    /* other data; here only the address after the last request */

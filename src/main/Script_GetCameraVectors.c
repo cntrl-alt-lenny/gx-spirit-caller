@@ -1,3 +1,4 @@
+#include "game/script_views.h"
 #include "game/script_objects.h"
 
 int Script_GetCameraVectors(ScriptCamera *src, ScriptVec *o1, ScriptVec *o2,

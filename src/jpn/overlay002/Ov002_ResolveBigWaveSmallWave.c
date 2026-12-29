@@ -1,16 +1,9 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_AskYesNo(int text);
-extern Ov002CardWord *Ov002_GetListCardByOrder(int order);
-extern unsigned int Ov002_CountSetBits(unsigned int bits);
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_CanSpecialSummon(int player);
-extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern int Ov002_GetFittingSlots(void *effect);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card,
-        int faceUp, int sourceAndFlags);
+#include "../game/ov002_events.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_summon.h"
+#include "../game/ov002_summon_rules.h"
 
 /* The number destroyed limits the summon list. Store the limit in targets[1]. */
 int Ov002_ResolveBigWaveSmallWave(Ov002Effect *effect) {

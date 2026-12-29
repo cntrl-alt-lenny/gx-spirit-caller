@@ -1,4 +1,5 @@
 #include "../game/ov002_ai.h"
+#include "../game/ov002_ai_targets.h"
 
 int Ov002_AiGetTargetMask(Ov002AiFilter filter) {
     int bitmask = 0;

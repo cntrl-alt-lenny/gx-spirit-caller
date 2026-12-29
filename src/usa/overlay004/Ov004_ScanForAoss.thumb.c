@@ -12,7 +12,7 @@ int Ov004_ScanForAoss(AossScanList **out) {
     int count;
     int tries;
     int i;
-    u32 message;
+    void *message;
     ClientTimer alarm;
 
     ending = 0;
@@ -33,14 +33,14 @@ int Ov004_ScanForAoss(AossScanList **out) {
         OS_SetAlarm(&alarm, MS_TO_TICKS(8000), Ov004_PostAossAlarm, (void *)19);
         do {
             OS_ReceiveMessage(&gOv004_AossMessageQueue, &message, 1);
-            switch (message) {
+            switch ((u32)message) {
             case 19:
                 if (!ending) {
                     if (tries != 0) {
                         count = Ov004_CopyAossScan(desc, 0x40);
                     }
                     if (Ov004_EndAossWcmScan() == 0) {
-                        goto stop;
+                        goto cancelScanAlarm;
                     }
                     ending = 1;
                 }
@@ -52,7 +52,7 @@ int Ov004_ScanForAoss(AossScanList **out) {
                     } else {
                         count = Ov004_CopyAossScan(desc, 0x40);
                         if (Ov004_EndAossWcmScan() == 0) {
-                            goto stop;
+                            goto cancelScanAlarm;
                         }
                         ending = 1;
                     }
@@ -69,19 +69,19 @@ int Ov004_ScanForAoss(AossScanList **out) {
             case 12:
             case 13:
             default:
-                goto stop;
+                goto cancelScanAlarm;
             }
         } while (running);
         if (count != 0) {
             list =
                 gOv004_AossMallocFunc((count - 1) * sizeof(AossScanEntry) + sizeof(AossScanList));
             if (list == 0) {
-                goto stop;
+                goto cancelScanAlarm;
             }
         } else {
             list = gOv004_AossMallocFunc(sizeof(AossScanList));
             if (list == 0) {
-                goto stop;
+                goto cancelScanAlarm;
             }
         }
         *out = list;
@@ -90,7 +90,7 @@ int Ov004_ScanForAoss(AossScanList **out) {
             Ov004_FillAossScanEntry(desc, &list->entries[i]);
             desc++;
         }
-stop:
+cancelScanAlarm:
         Os_CancelAlarm(&alarm);
         while (OS_ReceiveMessage(&gOv004_AossMessageQueue, &message, 0) == 1) {}
     }

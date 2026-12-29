@@ -1,23 +1,8 @@
+#include "game/ov002_decision_cards.h"
 #include "game/ov002_list.h"
-#include "game/card_ids.h"
-
-enum {
-    PAINFUL_CHOICE = 0x132f,
-    CHOSEN_ONE = 0x13ed,
-    SOUL_DEMOLITION = 0x14c2,
-    DE_SPELL_GERM_WEAPON = 0x14ee,
-    ARSENAL_ROBBER = 0x166b,
-    DIMENSION_FUSION = 0x1712,
-    ABYSSAL_DESIGNATOR = 0x17f4,
-    MAGICIAN_S_CIRCLE = 0x1818
-};
-
-extern void Ov002_ShowPrompt(int player, int text);
-extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
-extern Ov002CardWord *Ov002_GetChosenListCard(void);
-extern Ov002CardWord *Ov002_GetListCardByOrder(int order);
-extern int Ov002_CountFreeMonsterZones(int player);
-extern int Ov002_CountListableCards(int player, int card, int filter);
+#include "game/ov002_field_counts.h"
+#include "game/ov002_list_actions.h"
+#include "game/ov002_prompt.h"
 
 /* Multiple picks return a count and up to seven copy keys. A single pick returns ID and copy. */
 int Ov002_RunCardListChoiceRequest(int player, int effectId) {
@@ -52,7 +37,7 @@ int Ov002_RunCardListChoiceRequest(int player, int effectId) {
             Ov002_ShowPrompt(player, MSG_LIST_TARGET);
             break;
         case DIMENSION_FUSION:
-        case MAGICIAN_S_CIRCLE:
+        case MAGICIANS_CIRCLE:
         case INFERNO_RECKLESS_SUMMON:
             Ov002_ShowPrompt(player, MSG_SUMMON_MONSTERS);
             break;
@@ -72,7 +57,7 @@ int Ov002_RunCardListChoiceRequest(int player, int effectId) {
         case SOUL_DEMOLITION:
         case JADE_INSECT_WHISTLE:
         case 0x1796:
-        case MAGICIAN_S_CIRCLE:
+        case MAGICIANS_CIRCLE:
         case 0x19c0:
             Ov002_OpenCardList(player, LIST_CHOOSE_ONE, effectId, 1);
             break;

@@ -1,13 +1,10 @@
 /* Client: reads the server's certificates, the server's own first, and checks each against its
  * issuer until one is accepted. certificateCallback has the last word on each result. */
+#include "../game/network_packets.h"
+#include "../game/secure_session.h"
 #include <nitro/rtc.h>
 
 #include "../game/cps.h"
-
-extern u32 auth_cert(CpsSsl *ssl);
-extern int compare_fqdn(char *str, char *pattern);
-extern int validate_signature(CpsSsl *ssl, CpsSslPublicKey *key);
-extern int cert_item(CpsSsl *ssl, u8 **pp, int depth, int index, int mode);
 
 #define CERT_WRONG_NAME 0x4000 /* the name is not serverName */
 

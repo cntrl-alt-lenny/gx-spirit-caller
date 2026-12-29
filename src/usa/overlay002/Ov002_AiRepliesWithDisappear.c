@@ -1,8 +1,5 @@
 #include "../game/ov002_ai.h"
 
-extern unsigned short Ov002_GetTargetSlot(Ov002Effect *effect, int index);
-extern int Ov002_GetTargetCopy(Ov002Effect *effect, int index);
-
 int Ov002_AiRepliesWithDisappear(Ov002Effect *effect, Ov002Effect *previous) {
     int i;
 

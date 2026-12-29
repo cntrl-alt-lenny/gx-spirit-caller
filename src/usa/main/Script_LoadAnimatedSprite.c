@@ -1,8 +1,7 @@
+#include "../game/script_layers.h"
 #include "../game/script_objects.h"
 
 #include "../game/sprite_list.h"
-
-extern int Script_SetAnimationMask(ScriptSprite *sprite, int index, int on);
 
 int Script_LoadAnimatedSprite(ScriptSprite *sprite, ScriptAnimationData *data, int source) {
     ScriptObjectState saved;

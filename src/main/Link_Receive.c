@@ -1,6 +1,6 @@
+#include "game/wifi_link.h"
+
 extern int Wireless_Receive(int channel, unsigned short *out);
-extern int Link_ReadKind(void);
-extern int Wifi_Receive(int channel, char *out);
 
 int Link_Receive(int channel, void *out) {
     switch (Link_ReadKind()) {

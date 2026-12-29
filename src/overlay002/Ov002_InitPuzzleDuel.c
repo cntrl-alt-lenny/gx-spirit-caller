@@ -1,8 +1,5 @@
 #include "game/ov002_turn.h"
 
-extern void Ov002_ResetDuelState(void);
-extern void Ov002_LoadPuzzleDuel(char *script, ...);
-
 int Ov002_InitPuzzleDuel(char *script) {
     Ov002_ResetDuelState();
     DUEL.duelKind = PUZZLE_DUEL;

@@ -1,9 +1,7 @@
+#include "../game/socket_service.h"
 #include <game/sockets.h>
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
-
-extern void SOCLi_FreeCommandPipe(CommandPipe *pipe);
-extern int SOCLi_SocketUnregisterTrash(int arg);
 
 void SOCLi_CleanupSocket(Socket *p) {
     int flag;

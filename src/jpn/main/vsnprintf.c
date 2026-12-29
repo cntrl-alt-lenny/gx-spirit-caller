@@ -1,12 +1,10 @@
+#include "../game/format_text.h"
+
 typedef struct {
     unsigned char *data;
     unsigned int limit;
     int cursor;
 } Buffer;
-
-extern int __StringWrite(void *context, const char *src, int size);
-extern int __pformatter(int (*write)(void *, const char *, int), void *context, char *fmt,
-    char *ap);
 
 int vsnprintf(unsigned char *dst, unsigned int limit, const char *fmt, char *ap) {
     Buffer buffer;

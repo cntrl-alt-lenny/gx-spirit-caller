@@ -1,12 +1,8 @@
 #include "../game/ov002_turn.h"
-
-extern int Ov002_IsControlChangeBlocked(int player, int slot);
-extern int Ov002_GetSlotController(int player, int slot, int keptOnly);
-extern int Ov002_FindFreeMonsterZone(int player);
-extern int Ov002_IsTrapMonster(int player, int slot);
-extern int Ov002_FindFreeSpellZone(int player);
-extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
-extern void Ov002_QueueMoveSlot(u16 source, u16 destination);
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_recheck.h"
+#include "../game/ov002_slot_stats.h"
 
 /* Moves the card to the player who should control it. It is destroyed if there is no room (a trap
  * monster also needs a free back row zone). All slots share one count of the moves, which

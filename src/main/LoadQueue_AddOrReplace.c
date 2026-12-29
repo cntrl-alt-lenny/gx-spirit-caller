@@ -1,7 +1,5 @@
 #include "game/script_objects.h"
 
-extern void Memory_Free(void *block);
-
 /* Queues a load. One already queued for the same place is replaced. */
 int LoadQueue_AddOrReplace(ScriptLoadRequest *request) {
     ScriptShared *shared = &gScriptShared;

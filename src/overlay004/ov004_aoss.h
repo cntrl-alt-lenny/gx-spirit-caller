@@ -1,6 +1,7 @@
 #ifndef OV004_AOSS_H
 #define OV004_AOSS_H
 
+#include "game/ov004_wifi_scene.h"
 /* Buffalo's AOSS client (one-button wireless set-up), the Thumb code of overlay
  * 004: joins the access point's "ESSID-AOSS" network, talks to it over UDP port
  * 0x5790 and collects the wireless settings it hands out. */
@@ -167,7 +168,20 @@ extern int gOv004_AossError;                     /* the last error */
 extern AossPacket *gOv004_AossPacket;
 extern AossId gOv004_AossPeerId;                  /* the access point's */
 extern AossSession gOv004_AossSession;
-extern u8 gOv004_AossTexts[][0x80]; /* texts: an AossStation, then a name for each sort */
+/* Separate labels in the first of the two records cleared by Ov004_HandleAossAnswer2. */
+extern AossWepNetwork gOv004_AossWep64;
+extern AossWepNetwork gOv004_AossWep128;
+extern AossWpaNetwork gOv004_AossWpaTkip;
+typedef struct {
+    AossWpaNetwork aes;
+    u8 unk70[8];                    /* unk348 of the first record */
+    AossNetworks second;
+} AossNetworksTail;
+extern AossNetworksTail gOv004_AossWpaAes;
+
+extern u8 gOv004_AossCipherKey[2];
+extern u8 gOv004_AossCipherSharedKey[98];
+extern u8 gOv004_AossTexts[5][0x80]; /* texts: an AossStation, then a name for each sort */
 extern AossNetworks gOv004_AossNetworks[];
 extern int gOv004_AossSocket;                     /* the socket, -1 for none */
 extern AossAttempts gOv004_AossScanAttempts;            /* {-1, -1} */
@@ -282,7 +296,7 @@ typedef struct {
 } AossWepHeader;
 
 extern ClientQueue gOv004_AossMessageQueue;
-extern u32 gOv004_AossMessages[4];                  /* its messages */
+extern void *gOv004_AossMessages[4];                  /* its messages */
 extern void *gOv004_AossDriverMemory;                   /* the memory of it all */
 extern void Ov004_PostAossAlarm(void *message);      /* alarm: posts the message */
 
@@ -295,7 +309,6 @@ extern int Ov004_EndAossWcmScan(void);
 extern int Ov004_StartAossWcmScan(const u8 *bssid, const u8 *name, int nameLength, u32 channels);
 extern int Ov004_CopyAossScan(ClientNetwork *desc, int count);
 extern int Ov004_LeaveAossNetwork(void);
-extern int Ov004_EndAossDriver(void);
 extern int Ov004_StartAossDriver(void *(*alloc)(int size), void (*release)(void *p));
 extern int Ov004_JoinAossNetwork(AossJoin *join, AossScanList *out);
 extern int Ov004_ScanForAoss(AossScanList **out);

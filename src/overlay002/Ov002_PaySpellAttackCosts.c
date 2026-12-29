@@ -1,15 +1,18 @@
 #include "game/ov002_battle.h"
 #include "game/card_ids.h"
+#include "game/ov002_costs.h"
+#include "game/ov002_display_commands.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_piles.h"
+#include "game/ov002_queue.h"
+
+/*
+ * Ov002_GetSpellImmunityMask  Spell immunity mask.
+ * Ov002_SendDeckTopToGrave  From the top of the deck.
+ */
 
 #define IGNORE_OPPOSING_SPELLS 0x2
 #define TOLL_COST 500
-
-extern int Ov002_GetSpellImmunityMask(int player, int slot); /* Spell immunity mask. */
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern void Ov002_QueueShowActiveCardEffects(int player, int cardId);
-extern void Ov002_SendDeckTopToGrave(int player, int count, int mode); /* From the top of the deck. */
-extern int Ov002_CountActiveCardsExceptSides(int cardId, int player, int immunity);
-extern void Ov002_QueueLoseLifePointsAsCost(int player, int amount);
 
 /* Replaying the attack must not charge either cost a second time. */
 int Ov002_PaySpellAttackCosts(int player) {

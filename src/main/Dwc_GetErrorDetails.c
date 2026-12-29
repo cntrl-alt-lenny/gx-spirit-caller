@@ -1,3 +1,5 @@
+#include "game/dwc_status.h"
+
 extern int gDwcErrorKind;
 extern int gDwcErrorCode;
 

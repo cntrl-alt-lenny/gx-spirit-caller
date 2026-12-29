@@ -1,7 +1,7 @@
 #include "game/ov002_effects.h"
-
-extern int Card_IsMonster(int id);
-extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
+#include "game/card_text.h"
+#include "game/ov002_counters.h"
+#include "game/ov002_slot_stats.h"
 
 /* Add to the counter of every active copy of a card on one side. The field slot is not searched. */
 void Ov002_AddToActiveCardCounters(int player, int cardId, int amount) {

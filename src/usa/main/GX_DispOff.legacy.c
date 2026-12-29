@@ -1,3 +1,4 @@
+#include "../game/display_load.h"
 #include "../game/display_flag.h"
 
 extern short gGxDisplayMode;

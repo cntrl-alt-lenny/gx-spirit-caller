@@ -2,26 +2,12 @@
 #include "../game/ov002_event_detail.h"
 #include "game/ov002_choice_ids.h"
 #include "../game/ov002_effect_steps.h"
-
-extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
-extern Ov002CardWord *Ov002_GetChosenListCard(void);
-extern void Ov002_SelectListCardByOrder(int order);
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_FindFreeMonsterZone(int player);
-extern int Ov002_TryChangePosition(Ov002Effect *effect, int player, int slot,
-        int toggleFace, int minFlipKind);
-extern void Ov002_TrySetFaceDownDefence(Ov002Effect *effect, int player, int slot);
-extern void Ov002_QueueShuffleMonsterSlots(unsigned int player, unsigned int mask);
-extern void Ov002_QueueDeckShuffle(int player);
-extern void Ov002_QueueWait(int threshold);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
-extern int Ov002_CanActivateSetTwoCardsDuringEnemyBattle(Ov002Effect *self, Ov002Effect *unused1);
-extern void Ov002_RecordEvent(int event, u32 details);
-extern int Ov002_ListCards(int player, int card, int filter);
-extern void Ov002_RequestShowOtherDeck(int player);
-extern void Ov002_StartSpecialSummon(int player, Ov002CardWord *card, int faceUp,
-        int position, u32 sourceAndFlags);
+#include "../game/ov002_activation.h"
+#include "../game/ov002_display_commands.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_request.h"
 
 /* Save the target's copy and position before shuffling the three zones.
  * The two Deck cards get summon events. Only a change to the target can give it an event. */

@@ -1,11 +1,11 @@
+#include "../game/network_packets.h"
+#include "../game/secure_session.h"
 #include <nitro/cps_hash.h>
 #include <nitro/os_irq.h>
 
 #include "../game/cps.h"
+#include "../game/cps_threads.h"
 
-extern void CPS_SslAddRandomSeed(void *data, int size);
-extern void CPSi_sha1_result_prng(CpsSha1 *ctx, void *out);
-extern unsigned char gCpsSslRandomSeeded[];
 extern unsigned long long gCpsRandom[];
 extern unsigned char gCpsSslRandomSeed[];
 extern unsigned char gCpsSslRandomSeed_LastByte[];

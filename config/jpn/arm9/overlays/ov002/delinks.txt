@@ -12211,11 +12211,11 @@ src/jpn/overlay002/Ov002_RitualSpellMatchesMonster.c:
 
 src/jpn/overlay002/data/data_ov002_022cac34.c:
     complete
-    .data start:0x022cac34 end:0x022cac38
+    .data start:0x022cac34 end:0x022cb86c
 
-src/jpn/overlay002/data/data_ov002_022cac38.s:
+src/jpn/overlay002/data/gOv002_BattleSteps.c:
     complete
-    .data start:0x022cac38 end:0x022cb8a8
+    .data start:0x022cb86c end:0x022cb8a8
 
 src/jpn/overlay002/data/data_ov002_022cb958.c:
     complete
@@ -12241,17 +12241,17 @@ src/jpn/overlay002/data/gOv002_AttackSoundTicksAtStart.c:
     complete
     .data start:0x022ccae8 end:0x022ccaec
 
-src/jpn/overlay002/data/data_ov002_022ccb68.s:
+src/jpn/overlay002/data/gOv002_DuelEffectAreaPositions.c:
     complete
-    .data start:0x022ccb68 end:0x022ccb6c
+    .data start:0x022ccb68 end:0x022ccbc8
 
 src/jpn/overlay002/data/gOv002_AreaNeighbours.c:
     complete
-    .data start:0x022ccbc8 end:0x022ccbcc
+    .data start:0x022ccbc8 end:0x022ccd34
 
-src/jpn/overlay002/data/data_ov002_022ccc30.s:
+src/jpn/overlay002/data/gOv002_AttackAnimations.c:
     complete
-    .data start:0x022ccc30 end:0x022ccee4
+    .data start:0x022ccd34 end:0x022ccee4
 
 src/jpn/overlay002/data/gOv002_CardPictureNameFormat.c:
     complete
@@ -12289,9 +12289,17 @@ src/jpn/overlay002/gOv002_CardRotationAffines.c:
     complete
     .bss start:0x022d0f2c end:0x022d10dc
 
+src/jpn/overlay002/gOv002_DuelRecordCounters.c:
+    complete
+    .bss start:0x022cd23c end:0x022cd314
+
 src/jpn/overlay002/bss/data_ov002_bss.s:
     complete
-    .bss start:0x022cd220 end:0x022d0f2c
+    .bss start:0x022cd220 end:0x022cd23c
+
+src/jpn/overlay002/bss/data_ov002_bss_022cd314.s:
+    complete
+    .bss start:0x022cd314 end:0x022d0f2c
 
 src/jpn/overlay002/gOv002_DuelBanner.c:
     complete

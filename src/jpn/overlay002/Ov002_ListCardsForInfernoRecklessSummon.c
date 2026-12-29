@@ -1,12 +1,11 @@
+#include "game/ov002_extra_cards.h"
 #include "game/ov002_areas.h"
 #include "../game/ov002_duel.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_list_actions.h"
+#include "../game/ov002_summon_rules.h"
 
 extern int Card_HasSameName(int first, int second);
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
-extern int Ov002_CanSpecialSummonCard(int player, int cardId);
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 void Ov002_ListCardsForInfernoRecklessSummon(int player, int unused, int card) {
     unsigned int i = 0;
     if (gOv002_Duel.players[player & 1].deckCount > i) {
@@ -19,7 +18,8 @@ void Ov002_ListCardsForInfernoRecklessSummon(int player, int unused, int card) {
             e++;
         } while (i < base->deckCount);
     }
-    if (Ov002_CountActiveCards(0x159d) == 0 || Ov002_CountActiveCardsOf(player, 0x158b, -1) != 0) {
+    if (Ov002_CountActiveCards(NECROVALLEY) == 0 ||
+            Ov002_CountActiveCardsOf(player, 0x158b, -1) != 0) {
         i = 0;
         if (gOv002_Duel.players[player & 1].graveCount > i) {
             Ov002CardWord *e = gOv002_Duel.players[player & 1].grave;

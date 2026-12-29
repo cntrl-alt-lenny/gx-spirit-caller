@@ -1,7 +1,6 @@
+#include "game/dwc_friends.h"
+#include "game/dwc_login.h"
 #include "game/dwc_session.h"
-
-extern void *DwcLogin_GetUserData(void);
-extern int DWC_GetGsProfileId(DwcUserData *userData, DwcRecord *friendRecord);
 
 int DwcFriends_GetFriendProfileId(int index) {
     DwcRecord *friends = gDwcFriends->friends;

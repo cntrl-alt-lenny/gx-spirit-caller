@@ -1,10 +1,9 @@
+#include "../game/script_layers.h"
+#include "../game/vram_banks.h"
 #include <nitro/gx_load.h>
 #include <nitro/os_cache.h>
 
 #include "../game/script_objects.h"
-
-extern void Vram_EndSubSpritePaletteLoad(void);
-extern void Vram_BeginSubSpritePaletteLoad(void);
 
 int Script_UploadSpritePalette(ScriptSprite *sprite, void *a, int b, int c) {
     int v;

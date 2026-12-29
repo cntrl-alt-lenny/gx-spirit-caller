@@ -1,15 +1,13 @@
+#include "../game/ov002_chain_state.h"
 #include "game/ov002_areas.h"
 #include "../game/ov002_duel.h"
+#include "../game/ov002_list.h"
+#include "../game/ov002_list_actions.h"
+#include "../game/ov002_slot_stats.h"
+#include "../game/ov002_summon_rules.h"
 
-struct State { char pad[0x494]; int index; u16 entries[128]; };
-extern struct State gOv002_Chain;
-
-extern int Ov002_GetSlotLevel(int player, int slot);
 extern unsigned int Card_GetLevel(int id);
 extern unsigned int Card_GetType(int id);
-extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
-extern int Ov002_CanMakeCardListLevelSum(int n, int target);
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 void Ov002_ListCardsForThePuppetMagicOfDarkRuler(int player, int unused1, int unused2) {
  int flags[13];
  int n, i, k;
@@ -18,7 +16,8 @@ void Ov002_ListCardsForThePuppetMagicOfDarkRuler(int player, int unused1, int un
  for (i = 1; i <= 12; i++) flags[i] = 0;
  for (i = 0; i <= 4; i++) {
   if (gOv002_Duel.players[player & 1].slots[i].card.id != 0) {
-   gOv002_Chain.entries[(gOv002_Chain.index + n) & 0x7f] = Ov002_GetSlotLevel(player, i);
+   gOv002_Chain.extraTargets[(gOv002_Chain.nextExtraTarget + n) & 0x7f] =
+           Ov002_GetSlotLevel(player, i);
    n++;
   }
  }

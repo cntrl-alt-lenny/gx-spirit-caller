@@ -1,3 +1,4 @@
+#include "game/ov002_duel.h"
 /* Ov002_FitsSlotStraightFlush: guard chain (player!=effect->player, 5<=idx<10,
  * slot.id!=0) to a shared "return 0" tail; else forward to
  * Ov002_CanEffectDestroySlot as a boolean. */
@@ -15,7 +16,7 @@ int Ov002_FitsSlotStraightFlush(Ov002Effect *effect, int player, int idx) {
         return 0;
     }
     {
-        char *row = gOv002_Duel + (player & 1) * 0x868;
+        char *row = (char *)&gOv002_Duel + (player & 1) * 0x868;
         Ov002CardWord *slot = (Ov002CardWord *)(idx * 20 + row + 0x30);
         if (slot->id == 0) {
             return 0;

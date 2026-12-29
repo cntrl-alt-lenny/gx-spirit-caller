@@ -5,8 +5,6 @@
 #include <nitro/os_format.h>
 
 extern int File_Exists(const char *path);
-extern void *File_Load(const char *path, int alignment, int group);
-extern void Memory_Free(void *block);
 extern int gOv002_PortraitExpressionLetters[];
 extern s8 gOv002_LooksPortraitPathFormat[], gOv002_DuelistPortraitPathFormat[],
         gOv002_FallbackPortraitPath[];

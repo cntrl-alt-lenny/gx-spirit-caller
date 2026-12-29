@@ -1,8 +1,5 @@
+#include "game/format_text.h"
 #include "game/string_source.h"
-
-extern int __StringRead(void *, int, int);
-extern int __sformatter(CharSource read, void *context, const char *format,
-        char *args, int secure);
 
 int vsscanf(const char *src, const char *format, char *args) {
     StringSource in;

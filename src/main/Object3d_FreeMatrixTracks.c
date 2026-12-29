@@ -1,7 +1,6 @@
 /* Free the cells of each entry before releasing the list and its owner. */
+#include "game/object_animation.h"
 #include "game/object3d.h"
-
-extern void Memory_FreeBlock(void *block);
 
 int Object3d_FreeMatrixTracks(MatrixTracks *group) {
     int i;

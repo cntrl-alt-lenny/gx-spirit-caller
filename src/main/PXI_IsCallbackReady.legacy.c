@@ -1,3 +1,5 @@
+#include <nitro/pxi.h>
+
 typedef struct {
     char pad0[0x388];
     unsigned int ready[2];

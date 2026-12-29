@@ -1,6 +1,10 @@
 #include "game/ov002_decision_cards.h"
 #include "game/card_ids.h"
 #include "../game/ov002_field.h"
+#include "../game/ov002_effects.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_slot_stats.h"
 
 enum { CARD_TYPE_TRAP = 0x17, SPELL_TRAP_ICON_CONTINUOUS = 4 };
 
@@ -11,18 +15,6 @@ extern unsigned int Card_GetIcon(int id);
 extern int Card_IsEffectMonster(int id);
 extern int Card_GetFlipKind(int id);
 extern int IsValue12D3Or147E(int card);
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_IsSlotProhibited(int a, int b);
-extern int Ov002_CountSlotLinksById(int player, int slot, int sourceId);
-extern int Ov002_CountEnabledSlotLinksById(int player, int slot, int sourceId);
-extern int Ov002_IsTrapMonster(int player, int slot);
-extern int Ov002_IsEquipCardAt(int player, int slot, int id);
-extern int Ov002_CountActiveAttackMonstersWithBattle(int player, int cardId);
-extern int Ov002_HasDisablingLinkFromSlot(int sourcePlayer, int sourceSlot,
-        int player, int targetSlot);
-extern int Ov002_GetSlotType(int player, int slot);
-extern void Ov002_SetSlotEffectsDisabled(int player, int slot, int disabled);
 
 /* Both byte pointers start at a player and advance by one slot per iteration. */
 #define CURRENT_SLOT(cursor) (((Ov002Player *)(cursor))->slots[0])

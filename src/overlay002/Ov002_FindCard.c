@@ -1,5 +1,6 @@
 #include "game/ov002_areas.h"
 #include "game/ov002_duel.h"
+#include "game/ov002_card_search.h"
 
 typedef struct { Ov002CardWord card; char pad[16]; } Row;
 

@@ -1,21 +1,13 @@
+#include "../game/sound_capture.h"
+#include "../game/sound_resources.h"
 #include "../game/message_queues.h"
 
 #include <nitro/os_cache.h>
 #include <nitro/os_sync.h>
 
-#include "../game/library_objects.h"
+#include "../game/capture_messages.h"
 
-typedef struct {
-    SndCapture *owner;
-    int size;
-    int offset;
-    char *left;
-    char *right;
-} CaptureMessage;
-
-extern int gSndCaptureThreadCreated;
 extern int gSndCaptureMessageIndex;
-extern CaptureMessage gSndCaptureMessages[];
 
 /* Queue the completed stereo block, or deliver it here without a capture thread. */
 void AlarmCallback_capture(void *arg) {

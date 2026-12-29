@@ -1,6 +1,5 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Card_IsMonster(int id);
+#include "../game/card_text.h"
 
 void Ov002_ListCardsForOpponentGraveMonsters(int player, int unusedEffectId, int unusedFilter) {
     u32 i = 0;

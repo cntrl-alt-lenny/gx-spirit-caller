@@ -1,4 +1,5 @@
-extern int SOCL_SetResolver(int a, int b);
+#include "game/gs_sockets.h"
+#include "game/socket_service.h"
 
 int SOC_SetResolverAddresses(unsigned int *pa, unsigned int *pb) {
     unsigned int b = *pb;

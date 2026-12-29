@@ -1,5 +1,11 @@
 /* Step each category ramp once. Elapsed counters advance by one to four frames.
  * When commands pile up, defer individual entries before streams. */
+#include "../game/sequence_player.h"
+#include "../game/sound_capture.h"
+#include "../game/sound_commands.h"
+#include "../game/sound_files.h"
+#include "../game/sound_load.h"
+#include "../game/sound_playback.h"
 #include "game/types.h"
 #include <nitro/os_sync.h>
 
@@ -20,36 +26,14 @@ typedef struct {
 } PlaybackState;
 extern TrackFades gSoundTrackFades[];
 extern struct OSThread gSoundLoaderThread;
-extern int Sound_ApplyPlayLimit(struct SoundEntry *self, int idArg);
-extern int Sound_UpdatePlaybackState(SoundEntry *entry);
-extern void Sound_SpeedUpAsValueFalls(SoundEntry *o);
 extern void Sound_StopAndRestore(struct SoundEntry *entry, int frames);
-extern int Sound_IsOtherEntryActive(struct SoundEntry *self);
-extern int Sound_GetPendingWork(void);
-extern void Sound_FadeGlobalVolume(int index, int target, u16 frames);
-extern int Sound_SetPan(int id, int pan, u16 frames);
 /* The definition takes unsigned short frames; declared so, the ramp's count is loaded unsigned here
  * and the bytes differ. */
 extern int Sound_SetPitch(int id, int target, int frames, int relative);
-extern int Sound_SetTempo(int id, int v);
-extern int Sound_SetTrackParam26(int a, int b);
-extern int Sound_SetTrackParam25(int a, int b);
-extern int Sound_StepLinearRamp(SoundRamp *a);
-extern int Sound_StepTrackFade(SoundShortRamp *a);
-extern int Sound_FadeChannelVolume(int id, u32 trackIndexOrMask, int volume, u16 frames);
-extern void Sound_UpdateStreams(void);
 extern int Sound_StartStream(struct SoundStreamPlayer *player);
 extern int Sound_IsStreamReady(struct SoundStreamPlayer *player);
 extern int Sound_IsStreamMissingOrEnded(struct SoundStreamPlayer *player);
-extern void NNS_SndMain(void);
 extern int NNS_SndWaveOutIsPlaying(struct Obj *output);
-extern void NNS_SndWaveOutSetVolume(WaveChannel *self, int arg);
-extern void Snd_SetHandleTrackVolume(struct SndHandle *handle, int tracks, int volume);
-extern int NNS_SndArcPlayerStartSeqArcEx(SndHandle *handle, int playerGroup, int bankNo, int priority,
-        int seqArcNo, int index);
-extern int NNS_SndArcPlayerStartSeqEx(SndHandle *handle, int playerGroup, int bankNo, int priority,
-    int seqNo);
-extern int Snd_CountUnsentCommands(void);
 
 /* The original loads the index twice in a row. The compiler does that when only one of the two goes
  * through a pointer to const, and merges them otherwise. */
@@ -86,7 +70,8 @@ void Sound_UpdatePlayback(void) {
                     if (entry->number < 0) {
                         continue;
                     }
-                    if ((((PlaybackState *)&gSound)->listener.flags & 0x80) && (entry->spatial & 0x80)) {
+                    if ((((PlaybackState *)&gSound)->listener.flags & 0x80) &&
+                        (entry->spatial & 0x80)) {
                         Sound_UpdateSpatialSound(entry);
                     }
                     if (entry->holdFrames != 0) {
@@ -122,15 +107,15 @@ void Sound_UpdatePlayback(void) {
                         if (entry->number < 0) {
                             continue;
                         }
-                        /* The jumps to setup and apply: the original has each block once. */
+                        /* The original shares both blocks between playback modes. */
                         switch (kind) {
                         case SOUND_KIND_SEQUENCE_ARCHIVE:
                         case SOUND_KIND_SEQUENCE_ARCHIVE_3:
-                            if (!NNS_SndArcPlayerStartSeqArcEx(&entry->sequence, entry->number, -1, -1,
-                                    definition->number, definition->param)) {
+                            if (!NNS_SndArcPlayerStartSeqArcEx(&entry->sequence, entry->number, -1,
+                                    -1, definition->number, definition->param)) {
                                 continue;
                             }
-                            goto setup;
+                            goto setSequenceParams;
                         case SOUND_KIND_SEQUENCE:
                             if (!NNS_SndArcPlayerStartSeqEx(&entry->sequence, entry->number, -1,
                                     definition->priority & 0x7f, definition->number)) {
@@ -146,9 +131,10 @@ void Sound_UpdatePlayback(void) {
                                     }
                                 }
                             }
-setup:
+setSequenceParams:
                             if (entry->pitch) {
-                                Sound_SetPitch((int)entry, entry->pitch, entry->pitchRamp.frames, 0);
+                                Sound_SetPitch((int)entry, entry->pitch,
+                                    entry->pitchRamp.frames, 0);
                             }
                             speed = &entry->speed;
                             if (entry->speed) {
@@ -160,7 +146,7 @@ setup:
                             if (entry->trackParam25) {
                                 Sound_SetTrackParam25((int)entry, entry->trackParam25);
                             }
-apply:
+applyVolumeAndPan:
                             Sound_SetVolume((int)entry, entry->volume, entry->fadeFrames);
                             if (entry->pan != 0x40) {
                                 Sound_SetPan((int)entry, entry->pan, 0);
@@ -179,7 +165,7 @@ apply:
                                 Sound_StopLinkedEntries(entry, 0);
                                 continue;
                             }
-                            goto apply;
+                            goto applyVolumeAndPan;
                         }
                         if (definition->kind >> 4) {
                             int value = (15 - (definition->kind >> 4)) * 127 >> 4;
@@ -247,7 +233,8 @@ apply:
                             elapsed -= sample >> 3;
                             /* The original writes zero again for a zero value. */
                             if (entry->vowValue != 7) {
-                                entry->vowValue = entry->vowValue ? entry->vowValue | 0x80 : entry->vowValue;
+                                entry->vowValue =
+                                    entry->vowValue ? entry->vowValue | 0x80 : entry->vowValue;
                             }
                             entry->vowPos++;
                             vow++;
@@ -255,7 +242,8 @@ apply:
                         entry->vowElapsed = elapsed;
                     }
                     if (kind == SOUND_KIND_STREAM) {
-                        if (!(entry->flags & SOUND_PAUSED) && Sound_IsStreamMissingOrEnded(entry->handle)) {
+                        if (!(entry->flags & SOUND_PAUSED) &&
+                            Sound_IsStreamMissingOrEnded(entry->handle)) {
                             Sound_StopAndRestore(entry, -1);
                         }
                     } else if (kind == SOUND_KIND_WAVE) {

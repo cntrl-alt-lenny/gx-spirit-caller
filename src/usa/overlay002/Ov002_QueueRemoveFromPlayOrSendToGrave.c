@@ -1,15 +1,13 @@
 #include "game/ov002_command_ids.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_queue_moves.h"
 
 #include "../game/ov002_duel.h"
 #include "game/ov002_areas.h"
 
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-
-extern int Ov002_GoesToGrave(int copy);
-
 extern int Card_IsFusion(int id);
-extern void Ov002_RecordEvent(int event, u32 details);
-extern void Ov002_QueueMoveCopyDeckToGrave(int player, int copy, int opposingEffect);
 
 void Ov002_QueueRemoveFromPlayOrSendToGrave(int player, int copy, int opposingEffect) {
     int id = gOv002_Duel.records[copy].id;

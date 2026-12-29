@@ -30,10 +30,6 @@ src/usa/overlay008/func_ov008_021aa820.c:
     complete
     .text start:0x021aa820 end:0x021aa86c
 
-src/usa/overlay008/func_ov008_021aa86c.c:
-    complete
-    .text start:0x021aa86c end:0x021aa9d4
-    .bss start:0x021b2660 end:0x021b2670
 src/usa/overlay008/func_ov008_021aa9d4.c:
     complete
     .text start:0x021aa9d4 end:0x021aad24
@@ -278,17 +274,10 @@ src/usa/overlay008/Ov008_OpenPack.c:
     .text start:0x021af910 end:0x021b0294
     .bss start:0x021b2cc4 end:0x021b2d8c
 
-src/usa/overlay008/data_ov008_021b2bcc.c:
+src/usa/overlay008/func_ov008_021aa86c.c:
     complete
-    .bss start:0x021b2bcc end:0x021b2c08
-
-src/usa/overlay008/bss/data_ov008_bss.s:
-    complete
-    .bss start:0x021b2670 end:0x021b2bcc
-
-src/usa/overlay008/bss/data_ov008_bss_021b2c08.s:
-    complete
-    .bss start:0x021b2c08 end:0x021b2ca0
+    .text start:0x021aa86c end:0x021aa9d4
+    .bss start:0x021b2660 end:0x021b2ca0
 
 src/usa/overlay008/gOv008_Info.c:
     complete

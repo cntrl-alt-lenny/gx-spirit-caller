@@ -1,20 +1,10 @@
+#include "../game/clock_read.h"
+#include "../game/rtc_state.h"
+
 typedef struct {
     int year, month, day, weekday;
 } Date;
 
-typedef struct {
-    int busy;
-    void (*callback)(int, int);
-    Date *out;
-    Date *out2;
-    int arg;
-    unsigned command;
-    int pending;
-    void (*alarm)(void);
-} State;
-
-extern State gRtcState;
-extern int RtcBCD2HEX(unsigned int bcd);
 extern int RTC_GetDayOfWeek(Date *date);
 extern int RTCi_WriteRawStatus2Async();
 
@@ -147,7 +137,7 @@ void RtcCommonCallback(int unused, unsigned int message, int error) {
             break;
         case 9:
             if (gRtcState.pending == 0) {
-                if (gRtcState.out->year == 1) {
+                if (*(int *)gRtcState.out == 1) {
                     if (((StatusBits *)0x027ffdea)->mode != 4) {
                         gRtcState.pending++;
                         ((StatusBits *)0x027ffdea)->mode = 4;
@@ -172,7 +162,7 @@ void RtcCommonCallback(int unused, unsigned int message, int error) {
             break;
         case 10:
             if (gRtcState.pending == 0) {
-                if (gRtcState.out->year == 1) {
+                if (*(int *)gRtcState.out == 1) {
                     if (((StatusBits *)0x027ffdea)->flag == 0) {
                         gRtcState.pending++;
                         ((StatusBits *)0x027ffdea)->flag = 1;

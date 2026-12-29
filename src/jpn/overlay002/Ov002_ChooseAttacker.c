@@ -1,31 +1,19 @@
 #include "../game/ov002_battle.h"
 #include "game/card_ids.h"
+#include "../game/ov002_attack.h"
+#include "../game/ov002_choose_targets.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_field_selection.h"
+#include "../game/ov002_prediction.h"
+#include "../game/ov002_prompt.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_slot_stats.h"
 
 #define SELECT_ATTACKER 3
 #define PHASE_ACTION 13
 #define MSG_SECOND_BATTLE 0xdd
 
-extern int Ov002_AskYesNo(int text);
-extern int Ov002_AskForPhase(int phases);
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int Ov002_HasAttackOption(int player, int slot, int mode);
-extern int Ov002_CanAttack(int player, int slot, int mode);
-extern int Ov002_CanAttackMonster(int player, int slot, int targetPlayer, int targetSlot,
-        int checkRestrictions);
-extern void Ov002_QueueCommand(u16 command, u16 first, u16 second, u16 third);
-extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
-extern void Ov002_QueueSetSlotCounter(int player, int slot, int value);
-extern void Ov002_StartLocalSelection(int kind);
-extern int Ov002_CanFinishAttacking(int player);
-extern int Ov002_CanLeaveBattleForEndPhase(int player);
-extern int Ov002_FindLastTurnAttacker(int player);
-extern int Ov002_FindLastTurnDefender(int player);
-extern int Ov002_IsLastTurnBattle(void);
-/* Computer selects an attacker. */
-extern int Ov002_AiChooseAttacker(int player, int mandatory);
-extern int Ov002_AiTryBattleCards(int player, int willAttack);
 #include "../game/ov002_screen_command.h"
 
 /* Select the attacking monster or leave the Battle Phase. Last Turn fixes both slots. */

@@ -1,0 +1,1 @@
+char *gGsLocalHostAliases[1];

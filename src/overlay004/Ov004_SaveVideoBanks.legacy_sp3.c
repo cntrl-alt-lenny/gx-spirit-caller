@@ -1,20 +1,8 @@
+#include "game/vram_banks.h"
 #include "ov004_wifi.h"
 
 /* Take the banks away from one use, and return which they were. */
-extern int Vram_DisableBgBanks(void);
-extern int Vram_DisableObjBanks(void);
-extern int Vram_DisableBgExtPaletteBanks(void);
-extern int Vram_DisableObjExtPaletteBanks(void);
-extern int Vram_DisableTextureBanks(void);
-extern int Vram_DisableTexturePaletteBanks(void);
-extern int Vram_DisableClearImageBanks(void);
-extern int Vram_DisableSubBgBanks(void);
-extern int Vram_DisableSubObjBanks(void);
-extern int Vram_DisableSubBgExtPaletteBanks(void);
-extern int Vram_DisableSubObjExtPaletteBanks(void);
-extern int Vram_DisableArm7Banks(void);
 extern int GX_DisableBankForLCDC(void);
-extern void GX_SetBankForARM7(int banks);
 
 void Ov004_SaveVideoBanks(void) {
     gOv004_OldVideoBanks.bg = Vram_DisableBgBanks();

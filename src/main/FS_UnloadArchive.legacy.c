@@ -2,9 +2,6 @@
 #include <nitro/os_irq.h>
 #include "game/file_system.h"
 
-extern int FS_SuspendArchive(FSArchive *archive);
-extern int FS_ResumeArchive(FSArchive *archive);
-
 static inline int acquire(FSArchive *archive, unsigned int flags) {
     return FS_SuspendArchive(archive);
 }

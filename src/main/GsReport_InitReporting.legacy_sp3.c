@@ -1,3 +1,5 @@
+#include "game/peer_socket.h"
+#include "game/runtime_state.h"
 #include <runtime/stdio.h>
 #include <runtime/string.h>
 
@@ -6,9 +8,6 @@
 extern char gGsReportMasterHostFormat[];
 extern int gGsReportLocalIpCount;
 extern signed char gGsReportHostName[];
-extern void Runtime_SetRandomSeed(unsigned int seed);
-extern int rand(void);
-extern void GsReport_CollectLocalAddresses(void);
 
 /* Sets up the report in a new block stored in `out`, or in the static one when `out` is null.
  * Returns 0, or 3 when a public report's server cannot be resolved. */

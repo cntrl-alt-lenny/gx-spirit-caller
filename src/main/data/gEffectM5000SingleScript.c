@@ -2,7 +2,7 @@
 #include "game/script_commands.h"
 
 extern int gEffectM5000SingleModelStop;
-extern unsigned char gEffectM5000SingleEffectCommands[];
+#include "game/script_fragments.h"
 extern ScriptModelData gEffectModelData[];
 
 SpriteScript_020d6330 gEffectM5000SingleScript = {

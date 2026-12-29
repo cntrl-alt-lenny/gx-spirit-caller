@@ -13,6 +13,7 @@
 #ifndef GAME_SERVER_BROWSER_H_
 #define GAME_SERVER_BROWSER_H_
 
+#include "game/gs_platform.h"
 #include "game/gs_key_names.h"
 
 #include "game/buddy_service.h" /* DArray, HashTable, GsMem_, Assert_Fail */
@@ -144,7 +145,6 @@ typedef struct {
 typedef void (*GsListCallback)(GsServerList *list, int event, GsServer *server, void *arg);
 typedef void (*GsBrowserCallback)(GsBrowser *browser, int event, GsServer *server, void *arg);
 
-
 /* The state of the cipher of the list's replies. */
 typedef struct {
     unsigned char table[0x100];
@@ -258,7 +258,7 @@ int GsServerList_DecodeServerFields(GsServerList *list, GsServer *server, unsign
 void GsServerList_SetLastError(GsServerList *list, char *lastError);
 int GsServerList_CStringSize(signed char *text, int len);
 /* The size of an entry's fixed part, from its first byte. */
-int GsServerList_GetEndpointSize(int listFlags);
+int GsServerList_GetEndpointSize(int entryFlags);
 /* 1: the values of the list's keys, or the pairs of name and value, are all there. */
 int GsServerList_CheckIndexedFields(GsServerList *list, unsigned char *data, int len);
 int GsServerList_CheckStringPairs(signed char *data, int len);
@@ -338,7 +338,6 @@ int GsBrowser_GetAddressForComparison(GsBrowser *browser);  /* GsServerList.publ
 
 /* ---- The socket wrappers, as they are defined ---- */
 
-int Gs_OpenSocket(int family, int type, int protocol);
 int Gs_ConnectSocket(int sock, GsSockAddr *address, unsigned char len);
 int Gs_IsSocketReadable(int sock);
 int Gs_SendBuffer(int sock, const void *data, int len, int flags);
@@ -347,6 +346,5 @@ int Gs_SendDatagram(int sock, const void *data, int len, int flags, const GsSock
                     int toLen);
 int Gs_ReceiveDatagram(int sock, void *buffer, int size, int flags, unsigned char *from,
                        int *fromLen);
-int Gs_GetMilliseconds(void);
 
 #endif /* GAME_SERVER_BROWSER_H_ */

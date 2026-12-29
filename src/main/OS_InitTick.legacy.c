@@ -1,12 +1,11 @@
+#include "game/alarm_ops.h"
+#include "game/system_start.h"
 #include "game/tick_count.h"
 
 #include "game/irq_callback.h"
 #include <nitro/os_irq.h>
 
 extern unsigned short gOSi_IsTickInitialised;
-extern unsigned int gOsTickResetPending;
-extern void Os_ReserveTimer(int bit);
-extern void OSi_CountUpTick(void *unused);
 
 static inline void setup_timer(volatile unsigned short *control,
                                volatile unsigned short *count) {

@@ -1,3 +1,4 @@
+#include "game/cell_animation.h"
 #include "game/scene2d.h"
 
 unsigned int NNS_G2dGetAnimCtrlCurrentFrame(AnimationControl *control) {

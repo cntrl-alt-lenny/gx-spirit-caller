@@ -1,20 +1,15 @@
 #include "../game/ov002_chain.h"
 #include "game/ov002_choice_ids.h"
-
-extern int gOv002_PlayerTypes[];
-
-extern int Ov002_CanActivateSummonFromHandList(Ov002Effect *effect, Ov002Effect *context);
-extern int Ov002_AiAnswerEffectPrompt(Ov002Effect *effect);
-extern int Ov002_AskYesNoAboutCard(int question, int copy);
-extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern int Ov002_CountListableCards(int player, int card, int filter);
-extern void Ov002_ShowPrompt(int player, int text);
-extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
-extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
-extern int Ov002_IsTargetPicked(void);
-extern void Ov002_QueueShowHandCard(int player, int copy);
-extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
-extern int Ov002_GetOwnListableHandAction(int a, int b, int c);
+#include "../game/ov002_activation_summon.h"
+#include "../game/ov002_ai_event.h"
+#include "../game/ov002_ai_targets.h"
+#include "../game/ov002_battle.h"
+#include "../game/ov002_display_commands.h"
+#include "../game/ov002_field_selection.h"
+#include "../game/ov002_list_actions.h"
+#include "../game/ov002_prompt.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_slot_effects.h"
 
 int Ov002_StartDestinyHeroDasher(Ov002Effect *effect, Ov002Effect *previous) {
     unsigned int i;

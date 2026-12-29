@@ -1,3 +1,5 @@
+#include "game/format_text.h"
+#include "game/runtime_string.h"
 #include "game/float_constants.h"
 
 #include "game/character_tables.h"
@@ -8,18 +10,14 @@ typedef unsigned int u32;
 typedef unsigned long long u64;
 typedef long long s64;
 typedef struct {
-    unsigned char suppress, width_set, length, conversion;
+    unsigned char suppress, widthSet, length, conversion;
     int width;
     unsigned char set[32];
 } ScanFormat;
 
 extern const char *Runtime_ParseScanFormat(const char *input, ScanFormat *out);
-extern int mbtowc(unsigned short *dst, const char *src, unsigned int length);
-extern u32 __strtoul(int base, int limit, CharSource fn, void *src, int *consumed, int *negative,
-        int *overflow);
 extern u64 __strtoull(int base, int limit, CharSource read, void *context, int *consumed,
         int *negative, int *overflow);
-extern double __strtold(int max, CharSource read, void *ctx, int *consumed, int *overflow);
 extern float _d2f(double);
 extern double _f2d(float);
 
@@ -31,20 +29,20 @@ static inline int SPACE(int c) {
 }
 
 int __sformatter(CharSource read, void *context, const char *format, char *args, int secure) {
-    ScanFormat f;
+    ScanFormat spec;
     int count, negative, overflow;
     char ch;
-    int eof_s, eof_c;
+    int stringEof, charEof;
     int assignments;
     int conversions;
-    u32 unsigned_value;
-    u64 unsigned_wide;
+    u32 unsignedValue;
+    u64 unsignedWide;
     int failed;
-    char *start_c, *start_s;
-    s64 signed_wide;
-    int signed_value;
+    char *charStart, *stringStart;
+    s64 signedWide;
+    int signedValue;
     int chars;
-    int fc = *format;
+    int formatChar = *format;
     void *dest;
     int input;
     unsigned int capacity;
@@ -53,25 +51,25 @@ int __sformatter(CharSource read, void *context, const char *format, char *args,
     int base;
     int space, outside;
 
-    signed_wide = 0;
+    signedWide = 0;
     failed = 0;
     chars = 0;
     assignments = 0;
     conversions = 0;
-    while (fc) {
+    while (formatChar) {
         outside = 1;
-        if (fc >= 0 && fc < 128) {
+        if (formatChar >= 0 && formatChar < 128) {
             outside = 0;
         }
-        space = outside ? 0 : (gCharClasses[fc] & 0x100);
+        space = outside ? 0 : (gCharClasses[formatChar] & 0x100);
         if (space) {
             do {
-                fc = *++format;
+                formatChar = *++format;
                 outside = 1;
-                if (fc >= 0 && fc < 128) {
+                if (formatChar >= 0 && formatChar < 128) {
                     outside = 0;
                 }
-                space = outside ? 0 : (gCharClasses[fc] & 0x100);
+                space = outside ? 0 : (gCharClasses[formatChar] & 0x100);
             } while (space);
             if (!failed) {
                 while (ch = read(context, 0, 0), SPACE(ch)) {
@@ -79,9 +77,9 @@ int __sformatter(CharSource read, void *context, const char *format, char *args,
                 }
                 read(context, ch, 1);
             }
-        } else if (fc != '%' && !failed) {
+        } else if (formatChar != '%' && !failed) {
             ch = read(context, 0, 0);
-            if ((unsigned char)fc != ch) {
+            if ((unsigned char)formatChar != ch) {
                 read(context, ch, 1);
                 if (!secure) {
                     break;
@@ -93,86 +91,86 @@ int __sformatter(CharSource read, void *context, const char *format, char *args,
                 ++format;
             }
         } else {
-            format = Runtime_ParseScanFormat(format, &f);
-            if (!f.suppress && f.conversion != '%') {
+            format = Runtime_ParseScanFormat(format, &spec);
+            if (!spec.suppress && spec.conversion != '%') {
                 args += 4;
                 dest = ((void **)args)[-1];
             } else {
                 dest = 0;
             }
-            if (f.conversion != 'n' && !failed && read(context, 0, 2)) {
+            if (spec.conversion != 'n' && !failed && read(context, 0, 2)) {
                 if (!secure) {
                     break;
                 }
                 failed = 1;
             }
-            switch (f.conversion) {
+            switch (spec.conversion) {
             case 'd':
                 base = 10;
-                goto scan_signed;
+                goto scanSigned;
             case 'i':
                 base = 0;
-            scan_signed:
+            scanSigned:
                 if (failed) {
-                    signed_value = 0;
-                    signed_wide = 0;
+                    signedValue = 0;
+                    signedWide = 0;
                 } else {
-                    if (f.length == 7 || f.length == 4) {
-                        unsigned_wide = __strtoull(base, f.width, read, context, &count, &negative,
-                            &overflow);
+                    if (spec.length == 7 || spec.length == 4) {
+                        unsignedWide = __strtoull(base, spec.width, read, context, &count,
+                            &negative, &overflow);
                     } else {
-                        unsigned_value = __strtoul(base, f.width, read, context, &count, &negative,
-                            &overflow);
+                        unsignedValue = __strtoul(base, spec.width, read, context, &count,
+                            &negative, &overflow);
                     }
                     if (!count) {
                         if (!secure) {
-                            goto done;
+                            goto finishScan;
                         }
                         failed = 1;
-                        signed_value = 0;
-                        signed_wide = 0;
+                        signedValue = 0;
+                        signedWide = 0;
                     } else {
                         chars += count;
-                        if (f.length == 7 || f.length == 4) {
+                        if (spec.length == 7 || spec.length == 4) {
                             if (negative) {
-                                signed_wide = -unsigned_wide;
+                                signedWide = -unsignedWide;
                             } else {
-                                signed_wide = unsigned_wide;
+                                signedWide = unsignedWide;
                             }
                         } else {
                             if (negative) {
-                                signed_value = -unsigned_value;
+                                signedValue = -unsignedValue;
                             } else {
-                                signed_value = unsigned_value;
+                                signedValue = unsignedValue;
                             }
                         }
                     }
                 }
                 if (dest) {
-                    switch (f.length) {
+                    switch (spec.length) {
                     case 0:
-                        *(int *)dest = signed_value;
+                        *(int *)dest = signedValue;
                         break;
                     case 1:
-                        *(signed char *)dest = signed_value;
+                        *(signed char *)dest = signedValue;
                         break;
                     case 2:
-                        *(short *)dest = signed_value;
+                        *(short *)dest = signedValue;
                         break;
                     case 3:
-                        *(long *)dest = signed_value;
+                        *(long *)dest = signedValue;
                         break;
                     case 4:
-                        *(s64 *)dest = signed_wide;
+                        *(s64 *)dest = signedWide;
                         break;
                     case 5:
-                        *(int *)dest = signed_value;
+                        *(int *)dest = signedValue;
                         break;
                     case 6:
-                        *(int *)dest = signed_value;
+                        *(int *)dest = signedValue;
                         break;
                     case 7:
-                        *(s64 *)dest = signed_wide;
+                        *(s64 *)dest = signedWide;
                         break;
                     }
                     if (!failed) {
@@ -183,68 +181,68 @@ int __sformatter(CharSource read, void *context, const char *format, char *args,
                 break;
             case 'o':
                 base = 8;
-                goto scan_unsigned;
+                goto scanUnsigned;
             case 'u':
                 base = 10;
-                goto scan_unsigned;
+                goto scanUnsigned;
             case 'x':
             case 'X':
                 base = 16;
-            scan_unsigned:
+            scanUnsigned:
                 if (failed) {
-                    unsigned_value = 0;
-                    unsigned_wide = 0;
+                    unsignedValue = 0;
+                    unsignedWide = 0;
                 } else {
-                    if (f.length == 7 || f.length == 4) {
-                        unsigned_wide = __strtoull(base, f.width, read, context, &count, &negative,
-                            &overflow);
+                    if (spec.length == 7 || spec.length == 4) {
+                        unsignedWide = __strtoull(base, spec.width, read, context, &count,
+                            &negative, &overflow);
                     } else {
-                        unsigned_value = __strtoul(base, f.width, read, context, &count, &negative,
-                            &overflow);
+                        unsignedValue = __strtoul(base, spec.width, read, context, &count,
+                            &negative, &overflow);
                     }
                     if (!count) {
                         if (!secure) {
-                            goto done;
+                            goto finishScan;
                         }
                         failed = 1;
-                        unsigned_value = 0;
-                        unsigned_wide = 0;
+                        unsignedValue = 0;
+                        unsignedWide = 0;
                     } else {
                         chars += count;
                         if (negative) {
-                            if (f.length == 7) {
-                                unsigned_wide = -unsigned_wide;
+                            if (spec.length == 7) {
+                                unsignedWide = -unsignedWide;
                             } else {
-                                unsigned_value = -unsigned_value;
+                                unsignedValue = -unsignedValue;
                             }
                         }
                     }
                 }
                 if (dest) {
-                    switch (f.length) {
+                    switch (spec.length) {
                     case 0:
-                        *(unsigned int *)dest = unsigned_value;
+                        *(unsigned int *)dest = unsignedValue;
                         break;
                     case 1:
-                        *(unsigned char *)dest = unsigned_value;
+                        *(unsigned char *)dest = unsignedValue;
                         break;
                     case 2:
-                        *(unsigned short *)dest = unsigned_value;
+                        *(unsigned short *)dest = unsignedValue;
                         break;
                     case 3:
-                        *(unsigned long *)dest = unsigned_value;
+                        *(unsigned long *)dest = unsignedValue;
                         break;
                     case 4:
-                        *(u64 *)dest = unsigned_wide;
+                        *(u64 *)dest = unsignedWide;
                         break;
                     case 5:
-                        *(unsigned int *)dest = unsigned_value;
+                        *(unsigned int *)dest = unsignedValue;
                         break;
                     case 6:
-                        *(unsigned int *)dest = unsigned_value;
+                        *(unsigned int *)dest = unsignedValue;
                         break;
                     case 7:
-                        *(u64 *)dest = unsigned_wide;
+                        *(u64 *)dest = unsignedWide;
                         break;
                     }
                     if (!failed) {
@@ -264,10 +262,10 @@ int __sformatter(CharSource read, void *context, const char *format, char *args,
                 if (failed) {
                     real = _f2d(gFloatNanBits.value);
                 } else {
-                    real = __strtold(f.width, read, context, &count, &overflow);
+                    real = __strtold(spec.width, read, context, &count, &overflow);
                     if (!count) {
                         if (!secure) {
-                            goto done;
+                            goto finishScan;
                         }
                         failed = 1;
                         real = _f2d(gFloatNanBits.value);
@@ -276,7 +274,7 @@ int __sformatter(CharSource read, void *context, const char *format, char *args,
                     }
                 }
                 if (dest) {
-                    switch (f.length) {
+                    switch (spec.length) {
                     case 0:
                         *(float *)dest = _d2f(real);
                         break;
@@ -294,8 +292,8 @@ int __sformatter(CharSource read, void *context, const char *format, char *args,
                 ++ conversions;
                 break;
             case 'c':
-                if (!f.width_set) {
-                    f.width = 1;
+                if (!spec.widthSet) {
+                    spec.width = 1;
                 }
                 if (dest) {
                     if (secure) {
@@ -310,12 +308,12 @@ int __sformatter(CharSource read, void *context, const char *format, char *args,
                         }
                         break;
                     }
-                    start_c = dest;
-                    eof_c = -1;
-                    while (f.width-- && (!secure || (fits = capacity > count)) && (input =
-                        read(context, 0, 0)) != eof_c) {
+                    charStart = dest;
+                    charEof = -1;
+                    while (spec.width-- && (!secure || (fits = capacity > count)) && (input =
+                        read(context, 0, 0)) != charEof) {
                         ch = input;
-                        if (f.length != 10) {
+                        if (spec.length != 10) {
                             *(char *)dest = ch;
                             dest = (char *)dest + 1;
                         } else {
@@ -327,11 +325,11 @@ int __sformatter(CharSource read, void *context, const char *format, char *args,
                     ch = input;
                     if (!count || (secure && !fits)) {
                         if (!secure) {
-                            goto done;
+                            goto finishScan;
                         }
                         failed = 1;
                         if (capacity) {
-                            *start_c = 0;
+                            *charStart = 0;
                         }
                         break;
                     }
@@ -339,14 +337,14 @@ int __sformatter(CharSource read, void *context, const char *format, char *args,
                     ++assignments;
                 } else {
                     count = 0;
-                    eof_c = -1;
-                    while (f.width-- && (input = read(context, 0, 0)) != eof_c) {
+                    charEof = -1;
+                    while (spec.width-- && (input = read(context, 0, 0)) != charEof) {
                         ch = input;
                         ++count;
                     }
                     ch = input;
                     if (!count) {
-                        goto done;
+                        goto finishScan;
                     }
                 }
                 ++ conversions;
@@ -361,7 +359,7 @@ int __sformatter(CharSource read, void *context, const char *format, char *args,
                 if (ch != '%') {
                     read(context, ch, 1);
                     if (!secure) {
-                        goto done;
+                        goto finishScan;
                     }
                     failed = 1;
                     break;
@@ -391,15 +389,15 @@ int __sformatter(CharSource read, void *context, const char *format, char *args,
                         }
                         break;
                     }
-                    start_s = dest;
-                    eof_s = -1;
-                    while (f.width-- && (!secure || (fits = capacity >= count)) && (input =
-                        read(context, 0, 0)) != eof_s) {
+                    stringStart = dest;
+                    stringEof = -1;
+                    while (spec.width-- && (!secure || (fits = capacity >= count)) && (input =
+                        read(context, 0, 0)) != stringEof) {
                         ch = input;
-                        if (!(f.set[(unsigned char)ch >> 3] & (1 << (ch & 7)))) {
+                        if (!(spec.set[(unsigned char)ch >> 3] & (1 << (ch & 7)))) {
                             break;
                         }
-                        if (f.length != 10) {
+                        if (spec.length != 10) {
                             *(char *)dest = ch;
                             dest = (char *)dest + 1;
                         } else {
@@ -412,16 +410,16 @@ int __sformatter(CharSource read, void *context, const char *format, char *args,
                     if (!count || (secure && !fits)) {
                         read(context, ch, 1);
                         if (!secure) {
-                            goto done;
+                            goto finishScan;
                         }
                         failed = 1;
                         if (capacity) {
-                            *start_s = 0;
+                            *stringStart = 0;
                         }
                         break;
                     }
                     chars += count;
-                    if (f.length == 10) {
+                    if (spec.length == 10) {
                         *(unsigned short *)dest = 0;
                     } else {
                         *(char *)dest = 0;
@@ -429,10 +427,10 @@ int __sformatter(CharSource read, void *context, const char *format, char *args,
                     ++ assignments;
                 } else {
                     count = 0;
-                    eof_s = -1;
-                    while (f.width-- && (input = read(context, 0, 0)) != eof_s) {
+                    stringEof = -1;
+                    while (spec.width-- && (input = read(context, 0, 0)) != stringEof) {
                         ch = input;
-                        if (!(f.set[(unsigned char)ch >> 3] & (1 << (ch & 7)))) {
+                        if (!(spec.set[(unsigned char)ch >> 3] & (1 << (ch & 7)))) {
                             break;
                         }
                         ++ count;
@@ -444,14 +442,14 @@ int __sformatter(CharSource read, void *context, const char *format, char *args,
                     }
                     chars += count;
                 }
-                if (f.width >= 0) {
+                if (spec.width >= 0) {
                     read(context, ch, 1);
                 }
                 ++ conversions;
                 break;
             case 'n':
                 if (dest) {
-                    switch (f.length) {
+                    switch (spec.length) {
                     case 0:
                         *(int *)dest = chars;
                         break;
@@ -472,12 +470,12 @@ int __sformatter(CharSource read, void *context, const char *format, char *args,
                 break;
             case 255:
             default:
-                goto done;
+                goto finishScan;
             }
         }
-        fc = *format;
+        formatChar = *format;
     }
-done:
+finishScan:
     if (read(context, 0, 2) && !conversions) {
         return -1;
     }

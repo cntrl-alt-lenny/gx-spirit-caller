@@ -1,7 +1,6 @@
 #include "game/ov002_effect_choices.h"
-
-extern int Ov002_CanFuseFromHandOrField(int player, int fusionId);
-extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
+#include "game/ov002_fusion_rules.h"
+#include "game/ov002_summon_rules.h"
 
 /* List the Fusion Monsters that the player can make from cards in the hand or on the field. */
 void Ov002_ListCardsForHandOrFieldFusion(int player, int unusedCard, int unusedFilter) {

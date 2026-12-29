@@ -1,27 +1,14 @@
 #include "../game/ov002_effect_steps.h"
-
-extern char *Card_GetName(int id);
-extern int Ov002_AskYesNo(int text);
-extern int Ov002_AskForCoinChoice(int text);
-extern u32 Ov002_Random(u32 upperBound);
-extern int Ov002_GetSlotAttack(int player, int slot);
-extern int Ov002_CanSpecialSummon(int player);
-extern int Ov002_AddDeckCardToHand(int player, void *card);
-extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
-extern Ov002CardWord *Ov002_GetChosenListCard(void);
-extern int Ov002_CountSlotsWhere(Ov002Effect *effect, Ov002SlotTest test);
-extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
-extern void Ov002_TributeOwnSlot(int player, int slot);
-extern int Ov002_DealEffectDamage(Ov002Effect *effect, int player, int amount);
-extern void Ov002_QueueDeckShuffle(int player);
-extern int Ov002_FitsDarkMagicianTribute(Ov002Effect *effect, int player, int slot);
-extern int Ov002_ListCards(int player, int card, int filter);
-extern int Ov002_CountListableCards(int player, int card, int filter);
-extern void Ov002_StartSlotSelection(int player, int selectionCard, int filter);
-extern int Ov002_IsTargetPicked(void);
-extern void Ov002_RequestCoinToss(int player, int slot, int count, int prediction);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
-extern void Ov002_FormatText(char *destination, int format, const char *replacement);
+#include "../game/card_data.h"
+#include "../game/ov002_choose_targets.h"
+#include "../game/ov002_costs.h"
+#include "../game/ov002_dialog_text.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_piles.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_request.h"
+#include "../game/ov002_summon.h"
+#include "../game/ov002_summon_rules.h"
 
 /* A right call tries to destroy the other player's monsters. Then DARK_MAGICIAN may be tributed to
  * summon DARK_SAGE, which adds a card of the deck to the hand. A wrong call adds up the ATK of all

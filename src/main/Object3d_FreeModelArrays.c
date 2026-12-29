@@ -1,8 +1,6 @@
 /* Release the allocated model tables, including those filled before a load failed. */
 #include "game/object3d.h"
 
-extern void Memory_FreeBlock(void *block);
-
 int Object3d_FreeModelArrays(Model *model) {
     if (!model) {
         return 0;

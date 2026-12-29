@@ -1,13 +1,9 @@
+#include "../game/object_model.h"
 #include "../game/object3d.h"
 
 typedef enum {
     OPAQUE, TRANSPARENT
 } ColourZero;
-
-extern int Object3d_EncodeTextureWidth(int pixels);
-extern int Object3d_EncodeTextureHeight(int pixels);
-extern int Object3d_GetTextureRepeatMask(int sMode, int tMode);
-extern int Object3d_GetTextureFlipMask(int sMode, int tMode);
 
 static inline ColourZero colourZero(ModelTexture *texture) {
     if (texture->opaque) {

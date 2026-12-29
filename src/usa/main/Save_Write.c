@@ -1,10 +1,10 @@
+#include "../game/file_io.h"
+#include "../game/scene.h"
 #include "../game/save_io.h"
 
-#include <nitro/os_lock.h>
+/* Compression_PackLz  compress, zero on failure */
 
-extern void Scene_RecordCurrent(void);
-extern u32 Compression_PackLz(u8 *src, u32 size, u8 *dst); /* compress, zero on failure */
-extern void ErrorScreen_HaltOnWrite(void);
+#include <nitro/os_lock.h>
 
 /* The checksum covers the bytes as stored, including compression when it succeeds. */
 int Save_Write(void) {

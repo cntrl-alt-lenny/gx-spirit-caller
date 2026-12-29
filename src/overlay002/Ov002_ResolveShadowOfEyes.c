@@ -1,8 +1,7 @@
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_battle.h"
+#include "game/ov002_summon.h"
 
-extern int Ov002_TryChangePosition(Ov002Effect *effect, int player, int slot, int toggleFace,
-        int minFlipKind);
 extern char gOv002_Duel_BattlePosition[];
 
 /* Turns a face-down card in defence position face up in attack position. */
@@ -22,6 +21,7 @@ int Ov002_ResolveShadowOfEyes(Ov002Effect *effect) {
 
         row = PLAYER_OFFSET(player);
 
+        /* Keep the byte offset for battlePosition to match the indexed load. */
         if (*(u16 *)(gOv002_Duel_BattlePosition + row + SLOT_OFFSET(slot)) == 0) {
             return 0;
         }

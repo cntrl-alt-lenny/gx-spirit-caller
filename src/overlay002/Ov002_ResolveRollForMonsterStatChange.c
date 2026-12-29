@@ -1,10 +1,6 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource,
-        u16 kindAndParameter,
-        u16 value);
-extern void Ov002_RequestDieRoll(int player, int slot);
+#include "game/ov002_effects.h"
+#include "game/ov002_request.h"
 
 /* Every monster that the effect fits gets a lasting effect worth 100 times the die. */
 int Ov002_ResolveRollForMonsterStatChange(Ov002Effect *effect) {

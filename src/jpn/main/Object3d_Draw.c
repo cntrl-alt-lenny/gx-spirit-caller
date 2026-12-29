@@ -1,3 +1,4 @@
+#include "../game/object_model.h"
 #include "../game/object3d.h"
 
 extern void MTX_Concat43(Matrix43 *left, Matrix43 *right, Matrix43 *out);

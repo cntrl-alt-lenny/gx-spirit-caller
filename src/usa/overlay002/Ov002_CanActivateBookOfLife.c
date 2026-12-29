@@ -1,8 +1,6 @@
 #include "../game/ov002_effect_steps.h"
-
-extern int Ov002_CanRemoveFromGrave(int player, int gravePlayer);
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect,
-        Ov002Effect *unusedContext);
+#include "../game/ov002_activation_summon.h"
+#include "../game/ov002_card_search.h"
 
 int Ov002_CanActivateBookOfLife(Ov002Effect *effect, Ov002Effect *previous) {
     int player = effect->player;

@@ -1,3 +1,4 @@
+#include "game/sound_playback.h"
 #include "game/sound_state.h"
 
 /* Is any entry but this one playing? Paused, suspended and waiting ones do not count. */

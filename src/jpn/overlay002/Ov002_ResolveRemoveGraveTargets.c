@@ -1,11 +1,8 @@
 #include "../game/ov002_effect_steps.h"
-
-extern u32 Ov002_FindCard(u32 copy);
-extern void *Ov002_GetCardWord(int player, int area, int index);
-extern int Ov002_CanRemoveFromGrave(int player, int gravePlayer);
-extern void Ov002_QueueRemoveFromPlayByGraveCopy(int player, void *card, int opposing);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_EndEventGroup(void);
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_resolve_moves.h"
 
 /* Removes the targets that are still in a grave from play. If one of them may not be removed, none
  * is. A location has the player in bits 0-7, the area in bits 8-15 and the index above. */

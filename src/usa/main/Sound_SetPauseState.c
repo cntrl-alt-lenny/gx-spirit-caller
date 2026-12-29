@@ -7,6 +7,7 @@
  *     bx   lr
  */
 
+#include "../game/sound_playback.h"
 #include "../game/sound_state.h"
 
 void Sound_SetPauseState(SoundEntry *p, unsigned char b, unsigned char c) {

@@ -1,6 +1,7 @@
 #include "../game/ov002_chain.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_slot_stats.h"
 
-extern int Ov002_IsTrapMonster(int player, int slot);
 extern unsigned int Card_GetType(int id);
 
 /* Face-up Trap cards in the monster zones (as Trap Monsters) and the back row. */

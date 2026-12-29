@@ -1,9 +1,7 @@
+#include "game/pxi_callbacks.h"
+#include "game/sound_commands.h"
 #include <nitro/os_time.h>
 #include <nitro/pxi.h>
-
-extern int IsCommandAvailable(void);
-extern void PxiFifoCallback(int slot, unsigned int data, int error);
-extern void PXI_SetFifoRecvCallback(int slot, void (*value)(int, unsigned int, int));
 
 void InitPXI(void) {
     PXI_SetFifoRecvCallback(7, PxiFifoCallback);

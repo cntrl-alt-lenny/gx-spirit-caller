@@ -1,16 +1,9 @@
+#include "../game/wifi_link.h"
 #include "../game/packet_queue.h"
 #include "../game/wifi_session.h"
 
 extern void Wifi_SetLinkTask(LinkTask *task);
 extern void OS_HaltForever(void);
-extern void Task_ClearMemory(void *self, int n);
-extern void *Wifi_AllocQueueMemory(int a, int b);
-extern void Link_FreeMemory(void *p);
-extern void Wifi_QueueReceivedPackets(int ctx, unsigned char *buf, unsigned int size);
-extern void Wifi_HandleDisconnect(int error, int isLocal, int isHost, int playerId,
-                                  int friendIndex);
-extern void Wifi_UpdateLinkTaskBit(int idx, int set, char *location);
-extern void Wifi_StoreLinkIndexPlusOne(int p, int idx);
 
 int Wifi_InitLinkTask(LinkTask *task) {
     Wifi_SetLinkTask(task);

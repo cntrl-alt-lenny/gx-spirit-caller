@@ -1,13 +1,11 @@
 #include "game/ov002_battle.h"
 #include "game/card_ids.h"
+#include "game/ov002_activation_summon.h"
+#include "game/ov002_slot_stats.h"
+#include "game/ov002_summon_rules.h"
 
 enum { TYPE_ZOMBIE = 2, TYPE_MACHINE = 7 };
 enum { ATTR_WATER = 3, ATTR_EARTH = 5 };
-
-extern int Ov002_FindFreeMonsterZoneUncapped(int player);
-extern int Ov002_CanSpecialSummon(int player);
-extern int Ov002_IsSummonTypeAllowed(int unused0, int unused1);
-extern int Ov002_IsSummonAttributeValueAllowed(int player, int attribute);
 
 int Ov002_CanActivateSummonTrapMonster(Ov002Effect *effect, Ov002Effect *previous) {
     int type;

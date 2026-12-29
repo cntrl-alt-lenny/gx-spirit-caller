@@ -1,11 +1,7 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
-
-extern int Ov002_AiHasDiscardCandidate(int player);
-extern int Ov002_CountInGraveByType(int player, int type);
-extern int Ov002_AiHasCardInHandOrField(int player, int cardId);
-extern int Ov002_CountInGrave(int side, unsigned int id);
-extern int Ov002_CountMonstersInHand(int player);
+#include "game/ov002_ai_targets.h"
+#include "game/ov002_card_search.h"
 
 int Ov002_AiUsesMonsterReincarnation(Ov002Effect *effect) {
     int player = effect->player;

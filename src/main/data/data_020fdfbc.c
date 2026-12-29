@@ -4,7 +4,7 @@ extern u32 gPackPageListSpriteRetry[];
 extern int gPackPageListSpriteReturn;
 extern u32 gPackPageListCellPlayback[];
 extern u32 gPackPageListSpriteOrder[];
-extern unsigned char gPackPageListSpritePosition[];
+#include "game/script_fragments.h"
 extern u32 gPackPageListPaletteUpdate[];
 
 u32 data_020fdfbc[29] = {

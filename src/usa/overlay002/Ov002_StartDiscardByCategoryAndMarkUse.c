@@ -1,11 +1,10 @@
 #include "../game/ov002_effect_steps.h"
+#include "../game/card_data.h"
+#include "../game/card_text.h"
+#include "../game/ov002_request.h"
+#include "../game/ov002_start_effect.h"
 
 enum { FRAME_SPELL = 7 };
-
-extern int Card_GetFrame(int id);
-extern int Card_IsMonster(int id);
-extern void Ov002_RequestDiscardCostByCategory(int player, int count, int category);
-extern int Ov002_StartMarkOncePerTurn(Ov002Effect *effect, Ov002Effect *unusedPrevious);
 
 /* The cost is one card of the previous link's kind: a monster, a Spell or a Trap. A monster in the
  * back row or the field slot counts as a Spell. For frames other than 1, 7 and 8 the discard

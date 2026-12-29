@@ -1,3 +1,4 @@
+#include "game/story_events.h"
 #include "game/system_calls.h"
 
 /* Up to chapter 2, sets a bit when duelist 4 is met at the light house. What the bit means is not

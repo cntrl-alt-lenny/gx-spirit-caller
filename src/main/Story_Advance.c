@@ -1,6 +1,7 @@
+#include "game/story_chapters.h"
 #include "game/system_calls.h"
 
-extern u32 Story_GetChapterPartLimit(int idx);      /* last part of this chapter */
+/* Story_GetChapterPartLimit  last part of this chapter */
 
 /* Count down the scripts in this part. At the last step, holdPart keeps the current part
  * even when the requested advance would start a new chapter. */

@@ -1,8 +1,7 @@
 #include "game/ov002_effect_steps.h"
+#include "game/card_text.h"
 
 extern unsigned int Card_GetType(int id);
-extern int Card_IsMonster(int id);
-extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
 extern char gOv002_Duel_DeckCount[];
 
 /* declaredKind: 0 lists the monsters of the Deck, except copies marked by Parasite Paracide, 1 the
@@ -15,6 +14,7 @@ void Ov002_ListCardsForDeclaredDeckKind(int player, int unusedCard, int declared
         int offset = side * (int)sizeof(Ov002Player);
         Ov002CardWord *card;
         Ov002Player *row;
+        /* Keep the byte offset for deckCount to match the indexed load. */
         if (*(unsigned int *)(gOv002_Duel_DeckCount + offset) > i) {
             row = &DUEL.players[side];
             card = row->deck;

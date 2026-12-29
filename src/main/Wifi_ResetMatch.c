@@ -1,6 +1,5 @@
+#include "game/wifi_link.h"
 #include "game/wifi_session.h"
-
-extern int Dwc_GetPlayerCount(void);
 
 /* Leaves the match, if there is one, and forgets how matching went. Always returns 0. */
 int Wifi_ResetMatch(WifiSession *session) {

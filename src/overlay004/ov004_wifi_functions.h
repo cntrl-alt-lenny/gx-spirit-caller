@@ -1,3 +1,5 @@
+
+#include "game/ov004_profile.h"
 /* The functions of the Wi-Fi settings program that are called from a file other than their own.
  * Those that the ov004_setup headers describe are declared there. */
 
@@ -713,10 +715,6 @@ extern void Ov004_SaveAossProfile(const AossSettings *src);
 extern void Ov004_SaveWarpProfile(const WarpSettings *src);
 extern void Ov004_SaveProfile(void);
 extern void Ov004_GetNetworkName(void *dst);
-extern void Ov004_SetSecondaryDns(const u8 *src);
-extern void Ov004_SetPrimaryDns(const u8 *src);
-extern void Ov004_SetGateway(const u8 *src);
-extern void Ov004_SetNetworkName(const void *src);
 extern void Ov004_SetAutoDns(int value);
 extern void Ov004_SetAutoAddress(int value);
 extern void Ov004_FreeSettings(void);

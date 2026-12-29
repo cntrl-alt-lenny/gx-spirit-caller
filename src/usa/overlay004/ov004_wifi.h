@@ -1,6 +1,9 @@
 #ifndef OV004_WIFI_H
 #define OV004_WIFI_H
 
+#include "../game/thread_sleep.h"
+#include "../game/runtime_math.h"
+#include "../game/display_load.h"
 #include "game/dwc_console_id.h"
 #include "game/sound_handle.h"
 #include <nitro/gx_load.h>
@@ -147,7 +150,7 @@ typedef struct {
     u8 penUp : 1;
 } InputWork;
 
-#include "game/sound_archive.h"
+#include "../game/sound_archive.h"
 
 typedef struct {
     SndArc archive;
@@ -623,10 +626,8 @@ extern u32 gOv004_OldIrqMask;
 
 /* ---- Main program ---- */
 
-/* Remainder and quotient. */
+/* Remainder. */
 extern int FX_ModS32(int numer, int denom);
-extern int FX_DivS32(int numer, int denom);
-extern void OS_Sleep(u32 delay);
 /* Stops the program. */
 extern void OS_HaltForever(void);
 /* Copies by byte; the other fills and copies are in <nitro/mi.h>. */
@@ -634,14 +635,8 @@ extern void MI_CpuCopyBytes(const void *src, void *dst, u32 size);
 /* Formats text in 16-bit characters. */
 extern int swprintf(u16 *dst, u32 size, const u16 *format, ...);
 
-/* Copies to the screens' memory: palettes, characters, maps, sprites. */
-extern void GX_LoadBG2Char(const void *src, unsigned int offset, unsigned int size);
+/* Copy character data to background 1 of the sub engine. */
 extern void GXS_LoadBG1Char(const void *src, unsigned int offset, unsigned int size);
-extern void GX_LoadBG1Char(const void *src, unsigned int offset, unsigned int size);
-extern void GX_LoadBG2Scr(const void *src, unsigned int offset, unsigned int size);
-extern void GXS_LoadBG1Scr(const void *src, unsigned int offset, unsigned int size);
-extern void GX_LoadBG1Scr(const void *src, unsigned int offset, unsigned int size);
-extern void GXS_LoadBG0Scr(const void *src, unsigned int offset, unsigned int size);
 
 /* Wireless library: everything answers through a callback. */
 extern int WM_Disconnect(WmCallback callback, u32 aid);
@@ -677,18 +672,52 @@ typedef struct { u8 values[3]; u8 pad[1]; } UiTriple;
 typedef struct { u8 values[8]; u8 pad[4]; } UsbConnectorId;
 
 extern const UiBarCounts gOv004_BarButtonCounts;
+extern const UiLanguagePositions gOv004_EraseSlotDigitPlaces;
+extern const UiPair gOv004_KeyboardButtonCells;
+extern const UiPair gOv004_KeyboardButtonCodes;
+extern const UiPair gOv004_KeyboardButtonPalettes;
+extern const UiPair gOv004_KeyPalettes;
+extern const UiLanguageBytes gOv004_LanguageLetters;
+extern const UiLanguagePositions gOv004_ManualSetupDigitPlaces;
+extern const UiMacAddress gOv004_NoUsbConnectorMac;
+extern const UiPair gOv004_NumberPadButtonCells;
+extern const UiPair gOv004_NumberPadButtonCodes;
+extern const UiPair gOv004_NumberPadButtonPalettes;
+extern const UiKeyLabels gOv004_NumberPadCharacters;
+extern const UiDigitCodes gOv004_NumberPadCodes;
+extern const UiPair gOv004_NumberPadKeyPalettes;
+extern const UiPair gOv004_NumberPadSmallKeyCells;
+extern const UiPair gOv004_NumberPadSmallKeyCodes;
+extern const UiTriple gOv004_OptionsMenuPalettes;
+extern const UiTriple gOv004_SecurityCells;
+extern const UiDialogCounts gOv004_SetupDialogButtonCounts;
+extern const UiLanguagePositions gOv004_SlotMenuDigitPlaces;
+extern const UiPair gOv004_TaskCapacities;
+extern const UiLanguageBytes gOv004_TestErrorFonts;
+extern const UiPair gOv004_TextEntryMessages;
+extern const UiPair gOv004_TextEntryRows;
+extern const UsbConnectorId gOv004_UsbConnectorName;
 extern const UiTriple gOv004_WaitIconPalettes;
+extern const UiArea gOv004_NamedMessageBox;
 extern const UiArea gOv004_MessageBox;
 extern const UiArea gOv004_SlotSettingsItemArea;
 extern const UiArea gOv004_SlotSettingsYesArea;
 extern const UiArea gOv004_SlotSettingsNoArea;
 /* Four visible rows and five more rows of scroll. */
 typedef struct { u8 values[9]; u8 pad[3]; } UiSettingsRows;
+extern const UiSettingsRows gOv004_SlotSettingsLineItems;
+extern const UiSettingsRows gOv004_SlotSettingsMapShifts;
+extern const u8 gOv004_SlotSettingsItemLines[12];
+extern const int gOv004_TextFlags[6];
+extern const UiPoint gOv004_OptionsMenuPicturePosition;
 extern const UiPoint gOv004_BarButtonSize;
 extern const ScanRequest gOv004_NetworkScanParams;
 extern const ScanRequest gOv004_UsbScanParams;
+extern const UiTriple gOv004_ScrollThumbCells;
 extern const UiTriple gOv004_ScrollThumbHeights;
 typedef struct { u8 bytes[4]; } WpaTag;
+extern const WpaTag gOv004_WpaElementStart;
+extern const UiMacAddress gOv004_NoNetworkMac;
 
 /* ---- Overlay 004 ---- */
 

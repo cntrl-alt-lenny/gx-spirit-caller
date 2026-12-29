@@ -1,7 +1,6 @@
 #include "game/ov002_effect_steps.h"
-
-extern int Ov002_FindInHand(int player, u32 copy);
-extern void Ov002_SendHandCardAsCost(int player, int handIndex);
+#include "game/ov002_card_search.h"
+#include "game/ov002_costs.h"
 
 /* The cost is sending this card from the hand to the Graveyard. */
 int Ov002_StartSendSelfFromHand(Ov002Effect *effect) {

@@ -1,30 +1,21 @@
+#include "game/ov002_chain_state.h"
 #include "game/ov002_choice_ids.h"
 #include "game/ov002_duel.h"
+#include "game/ov002_ai_targets.h"
+#include "game/ov002_battle.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_display_commands.h"
+#include "game/ov002_events.h"
+#include "game/ov002_field_selection.h"
+#include "game/ov002_list_actions.h"
+#include "game/ov002_prompt.h"
+#include "game/ov002_queue_moves.h"
+#include "game/ov002_slot_effects.h"
 
-#include "game/ov002_effect.h"
-struct State { char pad[0x5a8]; int phase; };
-extern struct State gOv002_Chain;
-
-extern int gOv002_PlayerTypes[];
-
-extern int Ov002_CanActivateEffect(Ov002Effect *effect, Ov002Effect *context);
-extern void Ov002_ShowPrompt(int player,int text);
-extern int Ov002_GetOwnListableHandAction(int a,int b,int c);
-extern void Ov002_AiPickTarget(int player,int policy,Ov002AiFilter filter);
-extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
-extern int Ov002_IsTargetPicked(void);
-extern int Ov002_GetHandCardLevel(int side,int copy);
-extern void Ov002_QueueShowHandCard(int player,int copy);
-extern void Ov002_BeginEventGroup(void);
-extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
-extern Ov002CardWord *Ov002_GetChosenListCard(void);
-extern void Ov002_QueueRemoveFromPlayByGraveCopy(int player,void *card,int opposing);
 extern unsigned int Card_GetLevel(int id);
-extern void Ov002_AddPlayerEffect(int player,int effectKey,int kindAndParameter,int value);
-extern void Ov002_EndEventGroup(void);
 struct Ov002Effect;
 int Ov002_ResolveAncientGearFactory(Ov002Effect *self, struct Ov002Effect *q) {
-    switch(gOv002_Chain.phase) {
+    switch(gOv002_Chain.resolveResult) {
     case 128:
         if (!Ov002_CanActivateEffect(self,q)) return 0;
         Ov002_ShowPrompt(self->player,0x49);

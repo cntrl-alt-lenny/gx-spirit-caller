@@ -1,6 +1,5 @@
+#include "../game/wifi_link.h"
 #include "../game/wifi_session.h"
-
-extern LinkTask *Wifi_GetLinkTask(void);
 
 /* The callback for a friend's status; ignores the location. */
 void Wifi_UpdateLinkTaskBit(int idx, int set, char *location) {

@@ -1,24 +1,20 @@
+#include "game/card_ids.h"
 #include "game/ov002_summon.h"
+#include "game/card_data.h"
+#include "game/ov002_ai_targets.h"
+#include "game/ov002_card_search.h"
+#include "game/ov002_dialog_text.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_field_selection.h"
+#include "game/ov002_leave_field.h"
+#include "game/ov002_prompt.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_slot_effects.h"
+#include "game/ov002_summon_materials.h"
+#include "game/ov002_summon_rules.h"
 
 enum { NORMAL_SUMMON_MASK = 0x10, SET_MONSTER_MASK = 0x40 };
-enum { ANCIENT_GEAR_FACTORY = 0x19ad };
-
-extern char *Card_GetName(int id);
 extern int Card_IsAncientGear(int id);
-extern void Ov002_ShowPrompt(int player, int text);
-extern int Ov002_AskYesNoAboutCard(int question, int copy);
-extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
-extern int Ov002_FindCopyByCardId(int a, unsigned int b);
-extern int Ov002_CountFreeMonsterZones(int player);
-extern void Ov002_TributeOwnSlot(int a, int b);
-extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
-extern int Ov002_IsTargetPicked(void);
-extern int Ov002_GetNormalSummonOrSetMaskByMode(int player, int copy, int mode, int option);
-extern int Ov002_FilterAncientGearCastle(int player, int area, int index);
-extern int Ov002_ChooseSummonTributes(void);
-extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
-extern void Ov002_FormatText(char *destination, int format, const char *replacement);
 
 int Ov002_OfferAncientGearCastle(void) {
     char message[256];

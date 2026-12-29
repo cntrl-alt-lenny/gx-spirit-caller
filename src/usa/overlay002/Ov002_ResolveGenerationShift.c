@@ -1,14 +1,14 @@
 #include "game/ov002_choice_ids.h"
 #include "../game/ov002_effect_steps.h"
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_choose_targets.h"
+#include "../game/ov002_piles.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_request.h"
 
 extern int Card_GetDeckLimit(int id);
 extern int Card_IsFusion(int id);
 extern int Card_IsToken(int id);
-extern int Ov002_CountOwnedOnFieldAndInGrave(int player, int id);
-extern int Ov002_AddDeckCardToHand(int player, void *card);
-extern void Ov002_QueueDeckShuffle(int player);
-extern int Ov002_TryDestroyFirstTarget(Ov002Effect *effect);
-extern void Ov002_RequestShowOtherDeck(int player);
 
 /* Destroys the target, then adds a card from the Deck; after a Fusion Monster or Token it only
  * destroys. targets[1] keeps the destroyed card's id. With no card to add, the Deck is shown

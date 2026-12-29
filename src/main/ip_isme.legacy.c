@@ -1,6 +1,5 @@
-extern int gOwnIpAddress;
-extern int is_broadcast(int address);
-extern int is_multicast(unsigned int address);
+#include "game/network_packets.h"
+#include "game/cps_addresses.h"
 
 int ip_isme(int address) {
     int result = 1;

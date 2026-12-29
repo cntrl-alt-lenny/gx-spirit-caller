@@ -1,6 +1,7 @@
 /* Drops cached sessions whose tick is more than 957 old, and closes connections that wait for
  * data with the handshake unfinished more than 239 ticks after the SYN. `now` is
  * OS_GetTick() >> 16. */
+#include "../game/secure_session.h"
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 

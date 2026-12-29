@@ -1,9 +1,10 @@
+#include "game/dwc_ap.h"
+#include "game/dwc_ap_scan.h"
+
 typedef struct {
     char           _0[0xd16];
     unsigned short mask;
 } game_0203eaa8_t;
-
-extern void *DwcAp_GetWorkBlock(int sel);
 
 signed char DwcAp_GetNthSeenChannelIndex(int k) {
     game_0203eaa8_t *g = DwcAp_GetWorkBlock(0x10);

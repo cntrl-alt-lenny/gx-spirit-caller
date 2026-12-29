@@ -1,8 +1,9 @@
+#include "game/ov002_ai_cards.h"
 #include "game/ov002_duel.h"
 #include "game/ov002_core.h"
+#include "game/ov002_slot_stats.h"
 
 extern short gOv002_FieldSpellTypeModifiers[][24];
-extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Card_IsGravekeeper(int id);
 extern int Card_IsInNeosGroup(int card);
 u32 Ov002_GetFieldSpellStatChanges(Ov002CardStats *card, int side, int index, int other, int slot) {
@@ -11,49 +12,52 @@ u32 Ov002_GetFieldSpellStatChanges(Ov002CardStats *card, int side, int index, in
     int defense = 0;
     if ((card->mask24 & ((other != side) + 1)) > 0) return 0;
     switch (id) {
-    case 0x1323:
+    case CHORUS_OF_SANCTUARY:
         if (gOv002_Duel.players[other & 1].slots[slot].value != 0) defense += 500;
         break;
-    case 0x10f0: case 0x10f1: case 0x10f2: case 0x10f3: case 0x10f4: case 0x10f5:
+    case FOREST: case WASTELAND: case MOUNTAIN: case SOGEN: case UMI: case YAMI:
         { int kind = card->kind;
           if (kind != 0 && kind <= 20) {
-              int value = gOv002_FieldSpellTypeModifiers[id - 0x10f0][kind];
+              int value = gOv002_FieldSpellTypeModifiers[id - FOREST][kind];
               attack += value; defense += value;
           }
         }
         break;
-    case 0x183f:
+    case HARPIES_HUNTING_GROUND:
         if (card->kind == 16) { attack += 200; defense += 200; }
         break;
-    case 0x1aa7:
+    case JURASSIC_WORLD:
         if (card->kind == 9) { attack += 300; defense += 300; }
         break;
-    case 0x1344:
+    case GAIA_POWER:
         if (card->flags & 0x20) { attack += 500; defense -= 400; }
         break;
-    case 0x1345:
+    case UMIIRUKA:
         if (card->flags & 8) { attack += 500; defense -= 400; }
         break;
-    case 0x1346:
+    case MOLTEN_DESTRUCTION:
         if (card->flags & 0x10) { attack += 500; defense -= 400; }
         break;
-    case 0x1347:
+    case RISING_AIR_CURRENT:
         if (card->flags & 0x40) { attack += 500; defense -= 400; }
         break;
-    case 0x1348:
+    case LUMINOUS_SPARK:
         if (card->flags & 2) { attack += 500; defense -= 400; }
         break;
-    case 0x1349:
+    case MYSTIC_PLASMA_ZONE:
         if (card->flags & 4) { attack += 500; defense -= 400; }
         break;
-    case 0x150b:
+    case A_LEGENDARY_OCEAN:
         if (card->flags & 8) { attack += 200; defense += 200; }
         break;
-    case 0x159d:
+    case NECROVALLEY:
         if (Card_IsGravekeeper(Ov002_GetSlotCardId(other, slot)) != 0) { attack += 500; defense += 500; }
         break;
-    case 0x1a77:
-        if (Ov002_GetSlotCardId(other, slot) == 0x19fd || Card_IsInNeosGroup(gOv002_Duel.players[other & 1].slots[slot].card.id) != 0) attack += 500;
+    case NEO_SPACE:
+        if (Ov002_GetSlotCardId(other, slot) == ELEMENTAL_HERO_NEOS ||
+                Card_IsInNeosGroup(gOv002_Duel.players[other & 1].slots[slot].card.id) != 0) {
+            attack += 500;
+        }
         break;
     }
     return (u16)attack | ((u16)defense << 16);

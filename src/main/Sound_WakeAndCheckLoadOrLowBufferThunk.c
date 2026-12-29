@@ -1,6 +1,6 @@
 /* Sound_WakeAndCheckLoadOrLowBufferThunk: minimal pass-through thunk to Sound_WakeAndCheckLoadOrLowBuffer. */
 
-extern int Sound_WakeAndCheckLoadOrLowBuffer(int lock);
+#include "game/sound_load.h"
 
 int Sound_WakeAndCheckLoadOrLowBufferThunk(int p) {
     return Sound_WakeAndCheckLoadOrLowBuffer(p);

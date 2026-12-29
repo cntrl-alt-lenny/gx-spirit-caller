@@ -1,12 +1,11 @@
 #include "../game/ov002_effect_choices.h"
 #include "game/card_ids.h"
+#include "../game/card_text.h"
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_summon_rules.h"
 
-extern int Card_IsMonster(int id);
 extern int Card_CanSpecialSummonByEffect(int a);
 extern int Card_AllowsFusionSummon(int a0);
-extern int Ov002_CanSpecialSummonCard(int player, int cardId);
-extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
-extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
 
 /* List the monsters in the hand, deck and Fusion Deck that can be summoned. A copy recorded for
  * Parasite Paracide is left out of the deck's. */

@@ -1,8 +1,7 @@
 #include "../game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
-
-extern int Ov002_CountInHand(int player, int cardId);
-extern int Ov002_CountSlotMatches(int player, int cardId);
+#include "../game/ov002_card_search.h"
+#include "../game/ov002_field_counts.h"
 
 /* With fewer than five cards left, skip the other checks if the opposing Deck is larger. */
 int Ov002_AiRepliesWithExchangeOfTheSpirit(Ov002Effect *effect) {

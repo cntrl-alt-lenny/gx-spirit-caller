@@ -1,8 +1,7 @@
 #include "../game/ov002_prompt.h"
 #include "../game/ov002_turn.h"
-
-extern char *Card_GetName(int id);
-extern void Ov002_FormatText(char *destination, int format, const char *replacement);
+#include "../game/card_data.h"
+#include "../game/ov002_dialog_text.h"
 
 int Ov002_AskYesNoAboutCard(int question, int copy) {
     char prompt[256];

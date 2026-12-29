@@ -1,11 +1,13 @@
+#include "game/buddy_service.h"
 #include <runtime/string.h>
 #include "game/dwc_http.h"
+
+/* Runtime_GetStringLength  the length of a text */
 
 extern char gDwcHttpAllocLabelTag[]; /* "ALLOC result->entry[i].label" */
 extern char gDwcHttp_AllocValueTag[]; /* "ALLOC result->entry[i].value" */
 extern char gDwcHttpFreeEntryLabelTag[]; /* "FREE result->entry[i].label" */
 extern char gDwcHttp_FreeValueTag[]; /* "FREE result->entry[i].value" */
-extern int Runtime_GetStringLength(const char *s); /* the length of a text */
 
 /* Appends copies of label and value. Returns 0 on failure. A list that is exactly full is still
  * written to: the test is count > capacity. */

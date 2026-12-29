@@ -1,11 +1,10 @@
+#include "game/ov002_effect_cards.h"
 #include "../game/ov002_chain.h"
+#include "../game/ov002_leave_field.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_slot_stats.h"
 
-enum { TORNADO_WALL = 0x13f7 };
-
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern int Ov002_IsFieldSpell(int cardId);
 extern int Card_HasSameName(int first, int second);
-extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
 
 /* Sets the field spell. If that replaces Umi, it asks to destroy the face-up Tornado Walls whose
  * flag bit 6 (effect off) is clear. */

@@ -1,12 +1,11 @@
 #include "../game/ov002_field.h"
 #include "game/ov002_ai_cards.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_slot_stats.h"
 
 enum { FIELD_SPELL_ICON = 2 };
 
 extern unsigned int Card_GetIcon(int id);
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_CountFieldCardsIncludingBattle(int player);
-extern int Ov002_FindFreeSpellZone(int self);
 
 /* Whether the card has a zone to go to. A Field Spell always has one, unless Spatial Collapse is
  * active, the field zone is empty and the player already has five cards. */

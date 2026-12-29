@@ -1,3 +1,4 @@
+#include "../game/duelist.h"
 #include "../game/system_calls.h"
 
 void Duelist_SetPosition(int duelist, int x, int y) {

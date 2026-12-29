@@ -1,6 +1,5 @@
 #include "game/ov002_ai.h"
-
-extern int Ov002_CountMonsters(int player);
+#include "game/ov002_field_counts.h"
 
 int Ov002_AiRepliesWithDestructionRing(Ov002Effect *effect) {
     int ownLife = DUEL.players[effect->player & 1].lifePoints;

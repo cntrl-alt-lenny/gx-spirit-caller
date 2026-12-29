@@ -1,9 +1,7 @@
 #include "../game/ov002_effect_steps.h"
-
-extern unsigned int Card_GetAttribute(int id);
-extern int Card_IsMonster(int id);
-extern int Ov002_CardHasAttribute(int a, int b);
-extern int Ov002_GoesToGrave(int copy);
+#include "../game/card_data.h"
+#include "../game/card_text.h"
+#include "../game/ov002_leave_field.h"
 
 void Ov002_ListCardsForSameAttributeHandCost(int player, int sourceCardId, int handIndex) {
     int id = DUEL.players[player & 1].hand[handIndex].id;

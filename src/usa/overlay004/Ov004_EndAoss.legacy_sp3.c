@@ -1,6 +1,5 @@
+#include "../game/ov004_wifi_scene.h"
 #include "ov004_wifi.h"
-
-extern int Ov004_EndAossDriver(void);
 
 /* Ends AOSS; on request it takes over the settings, if there are any. */
 void Ov004_EndAoss(int save) {

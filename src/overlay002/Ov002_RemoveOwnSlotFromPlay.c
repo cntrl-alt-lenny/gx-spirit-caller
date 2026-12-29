@@ -1,4 +1,5 @@
 #include "game/ov002_chain.h"
+#include "game/ov002_leave_field.h"
 
 struct QB {
     unsigned short h0;
@@ -14,8 +15,6 @@ struct Q {
     int w14;
 };
 
-extern u32 Ov002_MoveSlotsByEffect(Ov002Effect *arg, u32 mask, int kind, int flags);
-
 static inline void Q_init(struct Q *p, int a) {
     int *ip = (int *)p;
     ip[0] = 0;
@@ -27,9 +26,9 @@ static inline void Q_init(struct Q *p, int a) {
     p->b.bit = (unsigned short)a;
 }
 
-int Ov002_RemoveOwnSlotFromPlay(int a, int b, int c) {
+int Ov002_RemoveOwnSlotFromPlay(int player, int slot, int flags) {
     struct Q q;
-    u32 mask = 1 << (b + a * 16);
-    Q_init(&q, a);
-    return (mask & Ov002_MoveSlotsByEffect((Ov002Effect *)&q, mask, REMOVED, c)) != 0;
+    u32 mask = 1 << (slot + player * 16);
+    Q_init(&q, player);
+    return (mask & Ov002_MoveSlotsByEffect((Ov002Effect *)&q, mask, REMOVED, flags)) != 0;
 }

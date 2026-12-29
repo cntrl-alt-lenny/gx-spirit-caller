@@ -1,9 +1,11 @@
+#include "game/ov002_decision_cards.h"
+#include "game/ov002_effect_cards.h"
 #include "game/ov002_effect.h"
+#include "game/card_data.h"
+#include "game/card_text.h"
+#include "game/ov002_dialog_text.h"
+#include "game/ov002_prompt.h"
 
-extern char *Card_GetName(int id);
-extern char *Card_GetTypeName(int type);
-extern void Ov002_FormatText(char *destination, int format, const char *replacement);
-extern void Ov002_ShowPrompt(int player, int text);
 void Ov002_ShowFieldTargetPrompt(Ov002Effect *self, Ov002Effect *unused1) {
     char buf[256];
     char tmp[256];
@@ -13,82 +15,82 @@ void Ov002_ShowFieldTargetPrompt(Ov002Effect *self, Ov002Effect *unused1) {
         Ov002_FormatText(buf, 0x45, Card_GetName(0x13ea));
         message = (int)buf;
         break;
-    case 0x1298:
+    case CYBER_RAIDER:
         message = self->targets[2] == 2 ? 0x8b : 0x119;
         break;
-    case 0x12bb:
+    case COPYCAT:
         message = 0x44;
         break;
-    case 0x140a:
+    case SHIFT:
     case 0x148a:
         message = 0xf;
         break;
-    case 0x1476:
+    case ANCIENT_LAMP:
         message = 0x10;
         break;
     case 0x1485:
     case 0x1487:
     case 0x1503:
-    case 0x158d:
+    case GRAVEKEEPERS_ASSAILANT:
     case 0x1913:
         message = 0x57;
         break;
-    case 0x1005:
+    case CRASS_CLOWN:
     case 0x16ba:
     case 0x186e:
     case 0x18ba:
     case 0x1b4e:
         message = 0x61;
         break;
-    case 0xffa:
-    case 0x1086:
-    case 0x128e:
-    case 0x12e6:
-    case 0x16b8:
+    case REAPER_OF_THE_CARDS:
+    case TRAP_MASTER:
+    case HANNIBAL_NECROMANCER:
+    case REMOVE_TRAP:
+    case CRIMSON_NINJA:
         message = 0x5f;
         break;
-    case 0x101e:
-    case 0x128d:
-    case 0x139e:
-    case 0x142e:
-    case 0x152a:
-    case 0x15fa:
+    case DREAM_CLOWN:
+    case BARREL_DRAGON:
+    case KRYUEL:
+    case THOUSAND_KNIVES:
+    case SWARM_OF_SCARABS:
+    case YZ_TANK_DRAGON:
     case 0x1613:
     case 0x164b:
-    case 0x166f:
-    case 0x179a:
-    case 0x17da:
+    case SOUL_TAKER:
+    case NIGHT_ASSAILANT:
+    case ARMED_DRAGON_LV5:
     case 0x1868:
     case 0x186b:
     case 0x18bb:
     case 0x19f4:
     case 0x1a09:
-    case 0x1b1e:
+    case EDGE_HAMMER:
         message = 0x62;
         break;
-    case 0x1281:
-    case 0x1284:
+    case RELINQUISHED:
+    case THOUSAND_EYES_RESTRICT:
         message = 0x63;
         break;
-    case 0x1103:
-    case 0x1243:
-    case 0x128a:
-    case 0x13eb:
-    case 0x14ac:
-    case 0x14b2:
-    case 0x1581:
+    case SPELLBINDING_CIRCLE:
+    case SHADOW_SPELL:
+    case INVITATION_TO_A_DARK_SLEEP:
+    case SOUL_EXCHANGE:
+    case VISER_DES:
+    case NIGHTMARE_WHEEL:
+    case ENEMY_CONTROLLER:
     case 0x15d8:
     case 0x15f5:
     case 0x160e:
-    case 0x1685:
-    case 0x17b0:
+    case DARK_SCORPION_GORG_THE_STRONG:
+    case DORA_OF_FATE:
     case 0x1863:
-    case 0x192b:
+    case A_RIVAL_APPEARS:
     case 0x1953:
     case 0x19b4:
-    case 0x19db:
+    case KARMA_CUT:
     case 0x1a02:
-    case 0x1a0d:
+    case MISFORTUNE:
     case 0x1a74:
     case 0x1a90:
     case 0x1a96:
@@ -98,69 +100,69 @@ void Ov002_ShowFieldTargetPrompt(Ov002Effect *self, Ov002Effect *unused1) {
     case 0x1af2:
         message = 0x64;
         break;
-    case 0x13e3:
-    case 0x1842:
+    case ARCHFIEND_OF_GILFER:
+    case FLINT:
         message = 0x65;
         break;
-    case 0x10e6:
+    case STOP_DEFENSE:
         message = 0x66;
         break;
-    case 0x117b:
-    case 0x12eb:
+    case ARMED_NINJA:
+    case DE_SPELL:
         message = 0x6b;
         break;
-    case 0x119a:
-    case 0x119b:
-    case 0x12f8:
-    case 0x134b:
-    case 0x138d:
-    case 0x145e:
+    case DRAGON_SEEKER:
+    case MAN_EATER_BUG:
+    case TRIBUTE_TO_THE_DOOMED:
+    case MICHIZURE:
+    case RING_OF_DESTRUCTION:
+    case OFFERINGS_TO_THE_DOOMED:
     case 0x14c5:
-    case 0x14cb:
-    case 0x14e0:
-    case 0x156c:
+    case EXILED_FORCE:
+    case DRAGONS_GUNFIRE:
+    case NEWDORIA:
     case 0x1615:
     case 0x16c0:
-    case 0x174d:
-    case 0x1773:
+    case ZABORG_THE_THUNDER_MONARCH:
+    case SHIELD_CRASH:
     case 0x186a:
     case 0x18be:
-    case 0x18c9:
-    case 0x19a9:
+    case ELEMENTAL_HERO_THUNDER_GIANT:
+    case CYBER_LASER_DRAGON:
     case 0x1b3e:
     case 0x1b63:
     case 0x1b64:
         message = 0x6d;
         break;
-    case 0x11c3:
+    case HANE_HANE:
     case 0x14e9:
-    case 0x1579:
+    case MONSTER_RELIEF:
     case 0x1587:
-    case 0x171a:
-    case 0x1889:
+    case COMPULSORY_EVACUATION_DEVICE:
+    case BEAST_SOUL_SWAP:
         message = 0x6e;
         break;
     case 0x1280:
     case 0x12a9:
-    case 0x1388:
-    case 0x148d:
+    case THE_WINGED_DRAGON_OF_RA:
+    case COLLECTED_POWER:
     case 0x14b9:
     case 0x14bb:
-    case 0x14eb:
-    case 0x1511:
-    case 0x1537:
-    case 0x157b:
-    case 0x15e4:
-    case 0x15ff:
-    case 0x1763:
-    case 0x1844:
-    case 0x184b:
-    case 0x1909:
+    case SHRINK:
+    case THE_SECRET_OF_THE_BANDIT:
+    case BOOK_OF_TAIYOU:
+    case DARK_JEROID:
+    case COMBINATION_ATTACK:
+    case DIFFUSION_WAVE_MOTION:
+    case MICRO_RAY:
+    case BACK_TO_SQUARE_ONE:
+    case RARE_METALMORPH:
+    case SPARK_BLASTER:
     case 0x190e:
-    case 0x1945:
+    case OJAMUSCLE:
     case 0x19f1:
     case 0x1a6d:
-    case 0x1afb:
+    case LEVEL_DOWN:
         message = 0x6f;
         break;
     case 0x11ea:
@@ -171,9 +173,9 @@ void Ov002_ShowFieldTargetPrompt(Ov002Effect *self, Ov002Effect *unused1) {
     case 0x1227:
         message = 0x76;
         break;
-    case 0x12d1:
-    case 0x12fc:
-    case 0x13ab:
+    case MIND_CONTROL:
+    case CHANGE_OF_HEART:
+    case JOWLS_OF_DARK_DEMISE:
     case 0x17e0:
     case 0x18bf:
     case 0x18c0:
@@ -186,123 +188,123 @@ void Ov002_ShowFieldTargetPrompt(Ov002Effect *self, Ov002Effect *unused1) {
     case 0x1b43:
         message = 0x77;
         break;
-    case 0x12c3:
-    case 0x1322:
-    case 0x1466:
-    case 0x169a:
+    case BRAIN_CONTROL:
+    case SNATCH_STEAL:
+    case DARK_NECROFEAR:
+    case FALLING_DOWN:
         message = 0x78;
         break;
-    case 0x1253:
+    case ACID_TRAP_HOLE:
         message = 0x7a;
         break;
-    case 0x1718:
-    case 0x19dd:
+    case DESTRUCTION_RING:
+    case GENERATION_SHIFT:
         message = 0x7b;
         break;
-    case 0x1362:
-    case 0x1420:
-    case 0x157a:
-    case 0x1669:
-    case 0x167b:
+    case MAGICAL_HATS:
+    case MONSTER_RECOVERY:
+    case MACHINE_DUPLICATION:
+    case STAUNCH_DEFENDER:
+    case UNITY:
     case 0x169b:
-    case 0x16a2:
-    case 0x16e3:
-    case 0x175d:
-    case 0x179f:
-    case 0x17b8:
-    case 0x17fc:
-    case 0x17ff:
-    case 0x1819:
-    case 0x1853:
-    case 0x188a:
-    case 0x1893:
-    case 0x18cb:
-    case 0x18d3:
-    case 0x1957:
-    case 0x195b:
-    case 0x1978:
-    case 0x19ab:
-    case 0x19dc:
-    case 0x1a0f:
+    case BATTLE_SCARRED:
+    case ENERGY_DRAIN:
+    case WEAPON_CHANGE:
+    case ORDER_TO_CHARGE:
+    case ORDER_TO_SMASH:
+    case TAUNT:
+    case NINJITSU_ART_OF_DECOY:
+    case MAGICIANS_UNITE:
+    case COVERING_FIRE:
+    case ASSAULT_ON_GHQ:
+    case OVERPOWERING_EYE:
+    case DOUBLE_ATTACK:
+    case IMPENETRABLE_FORMATION:
+    case ELEMENTAL_HERO_TEMPEST:
+    case FEATHER_SHOT:
+    case THE_LEAGUE_OF_UNIFORM_NOMENCLATURE:
+    case HERO_HEART:
+    case NEXT_TO_BE_LOST:
+    case H_HEATED_HEART:
     case 0x1a32:
-    case 0x1aa6:
-    case 0x1abb:
+    case TAIL_SWIPE:
+    case ANCIENT_GEAR_EXPLOSIVE:
     case 0x1afd:
-    case 0x1b21:
+    case MERCILESS_CROSSOUT:
         message = 0x7c;
         break;
-    case 0x140c:
-    case 0x15b8:
+    case DIMENSIONHOLE:
+    case INTERDIMENSIONAL_MATTER_TRANSPORTER:
         message = 0x7e;
         break;
-    case 0x12e2:
+    case MAGICAL_ARM_SHIELD:
         message = 0x80;
         break;
-    case 0x12f1:
-    case 0x1329:
-    case 0x1492:
+    case REINFORCEMENTS:
+    case RUSH_RECKLESSLY:
+    case DEAL_OF_PHANTOM:
     case 0x1690:
-    case 0x16ce:
-    case 0x1890:
-    case 0x18ca:
-    case 0x192d:
+    case WILD_NATURE_S_RELEASE:
+    case UNION_ATTACK:
+    case GIFT_OF_THE_MARTYR:
+    case RISING_ENERGY:
         message = 0x85;
         break;
-    case 0x12f2:
-    case 0x132a:
+    case CASTLE_WALLS:
+    case THE_RELIABLE_GUARDIAN:
         message = 0x86;
         break;
-    case 0x1330:
+    case SNAKE_FANG:
         message = 0x87;
         break;
-    case 0x130a:
+    case BLOCK_ATTACK:
         message = 0x88;
         break;
-    case 0x1326:
+    case DARKNESS_APPROACHES:
         message = 0x89;
         break;
-    case 0x132d:
-    case 0x134c:
-    case 0x134d:
-    case 0x14e1:
-    case 0x152b:
+    case MYSTICAL_SPACE_TYPHOON:
+    case GUST:
+    case DRIVING_SNOW:
+    case STAMPING_DESTRUCTION:
+    case SWARM_OF_LOCUSTS:
     case 0x15d6:
     case 0x15d7:
-    case 0x1617:
-    case 0x161e:
+    case BREAKER_THE_MAGICAL_WARRIOR:
+    case CLIFF_THE_TRAP_REMOVER:
     case 0x1753:
-    case 0x183f:
+    case HARPIES_HUNTING_GROUND:
     case 0x1962:
     case 0x19f3:
     case 0x1a1c:
     case 0x1a9a:
-    case 0x1a9e:
-    case 0x1afa:
+    case CYCLONE_BLADE:
+    case MYSTICAL_WIND_TYPHOON:
     case 0x1b3f:
     case 0x1b57:
         message = 0x8d;
         break;
-    case 0x137c:
-    case 0x15b1:
-    case 0x15f9:
-    case 0x16b2:
-    case 0x19a3:
+    case DUST_TORNADO:
+    case XY_DRAGON_CANNON:
+    case XZ_TANK_CANNON:
+    case CHIRON_THE_MAGE:
+    case URIA_LORD_OF_SEARING_FLAMES:
     case 0x19c8:
-    case 0x1ab9:
+    case ANCIENT_GEAR_ENGINEER:
         message = 0x8e;
         break;
-    case 0x1363:
+    case NOBLEMAN_OF_CROSSOUT:
         message = 0x8f;
         break;
-    case 0x1364:
+    case NOBLEMAN_OF_EXTERMINATION:
         message = 0x90;
         break;
-    case 0x1475:
-        Ov002_FormatText(tmp, 0x97, Card_GetName(0xfbc));
+    case MAKIU:
+        Ov002_FormatText(tmp, 0x97, Card_GetName(SUMMONED_SKULL));
         Ov002_FormatText(buf, (int)tmp, Card_GetTypeName(0x13));
         message = (int)buf;
         break;
-    case 0x13b0:
+    case ELECTROMAGNETIC_BAGWORM:
         Ov002_FormatText(buf, 0x98, Card_GetTypeName(7));
         message = (int)buf;
         break;
@@ -314,67 +316,67 @@ void Ov002_ShowFieldTargetPrompt(Ov002Effect *self, Ov002Effect *unused1) {
         Ov002_FormatText(buf, 0x98, Card_GetTypeName(1));
         message = (int)buf;
         break;
-    case 0x1402:
-        Ov002_FormatText(buf, 0x99, Card_GetName(0x13c7));
+    case JAM_DEFENDER:
+        Ov002_FormatText(buf, 0x99, Card_GetName(REVIVAL_JAM));
         message = (int)buf;
         break;
     case 0x143b:
         Ov002_FormatText(buf, 0x99, Card_GetName(0x1439));
         message = (int)buf;
         break;
-    case 0x14fc:
-        Ov002_FormatText(buf, 0x127, Card_GetName(0x1414));
+    case GRADIUS_OPTION:
+        Ov002_FormatText(buf, 0x127, Card_GetName(GRADIUS));
         message = (int)buf;
         break;
-    case 0x17f6:
-        Ov002_FormatText(buf, 0x127, Card_GetName(0xff8));
+    case INFERNO_FIRE_BLAST:
+        Ov002_FormatText(buf, 0x127, Card_GetName(RED_EYES_B_DRAGON));
         message = (int)buf;
         break;
     case 0x1412:
         message = 0x9d;
         break;
-    case 0x13f0:
+    case MASK_OF_DISPEL:
         message = 0x9e;
         break;
-    case 0x146b:
+    case DARK_SPIRIT_OF_THE_SILENT:
         message = 0xa3;
         break;
-    case 0x147e:
+    case SPIRITUALISM:
         message = 0xa6;
         break;
-    case 0x149b:
+    case BAIT_DOLL:
         message = 0xa7;
         break;
-    case 0x13fe:
+    case DE_FUSION:
         message = 0xa8;
         break;
-    case 0x14c3:
-    case 0x1514:
-    case 0x15a8:
-    case 0x15b4:
+    case DOUBLE_SNARE:
+    case BLAST_WITH_CHAIN:
+    case RAIGEKI_BREAK:
+    case XYZ_DRAGON_CANNON:
     case 0x167c:
-    case 0x1708:
-    case 0x174c:
-    case 0x185f:
+    case ORCA_MEGA_FORTRESS_OF_DARKNESS:
+    case BLOWBACK_DRAGON:
+    case GRANMARG_THE_ROCK_MONARCH:
     case 0x1a1e:
-    case 0x1a35:
+    case ICARUS_ATTACK:
     case 0x1adf:
     case 0x1aea:
         message = 0x119;
         break;
-    case 0x14d3:
-    case 0x1538:
-    case 0x1694:
+    case READY_FOR_INTERCEPTING:
+    case BOOK_OF_MOON:
+    case TSUKUYOMI:
     case 0x172a:
     case 0x178e:
         message = 0x11a;
         break;
-    case 0x15e9:
-    case 0x16c9:
-    case 0x16cb:
+    case DARK_CORE:
+    case CHAOS_SORCERER:
+    case BLACK_LUSTER_SOLDIER_ENVOY_OF_THE_BEGINNING:
         message = 0x125;
         break;
-    case 0x1925:
+    case SHIEN_S_SPY:
         message = 0x95;
         break;
     default:

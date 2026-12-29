@@ -1,8 +1,8 @@
 #pragma thumb on
+#include "../game/gs_sockets.h"
 #include "ov004_aoss.h"
 
 struct PollFd;
-extern int SOC_Poll(struct PollFd *fds, unsigned int count, long long timeout);
 
 /* select, for one readable socket: polls it for the time given in seconds and
  * microseconds. */

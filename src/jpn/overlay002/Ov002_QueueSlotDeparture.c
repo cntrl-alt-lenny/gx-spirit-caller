@@ -1,29 +1,23 @@
+#include "game/ov002_decision_cards.h"
+#include "game/ov002_effect_cards.h"
 #include "../game/ov002_battle.h"
 #include "../game/ov002_chain.h"
-#include "game/ov002_extra_cards.h"
+#include "../game/card_text.h"
+#include "../game/ov002_effects.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_field_counts.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_queue_moves.h"
+#include "../game/ov002_slot_effects.h"
+#include "../game/ov002_slot_stats.h"
 
-enum { HEAVY_MECH_SUPPORT_PLATFORM = 0x1825, GOBLIN_OUT_OF_THE_FRYING_PAN = 0x19e1 };
-enum { ICON_RITUAL = 6, SAMSARA = 0x19da };
+enum { ICON_RITUAL = 6 };
 
 extern unsigned char gOv002_Duel_BattlePosition[];
-extern unsigned char gOv002_HandCounts[];
 extern int gOv002_FusionMaterials[];
 extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetIcon(int id);
-extern int Card_IsMonster(int id);
 extern int Card_IsToken(int id);
-extern int Ov002_CountEnabledSlotLinksById(int player, int slot, int sourceId);
-extern u16 Ov002_FindAttachedUnion(int player, int slot, int requireActive);
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_IsUnaffectedBySpell(int player, int slot, int opposingEffect);
-extern int Ov002_IsUnaffectedByTrap(int player, int slot, int opposingEffect);
-extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern void Ov002_HandleSlotDepartureEffects(SlotDepartureEvent event, Ov002Slot *self, int causeId,
-        u32 flags);
-extern void Ov002_QueueDependentDepartures(Ov002Slot *self, int player, int slot, int flags);
-extern void Ov002_RecordEvent(int event, u32 details);
 
 /* kind is the area the card goes to, or a slot number. Flag bits: 1 the cause is an opposing card,
  * 2 destroyed, 8 skips the Dark Magician of Chaos and Degenerate Circuit redirects (and Toon
@@ -64,8 +58,8 @@ int Ov002_QueueSlotDeparture(int side, int slot, int kind, int flags, int cause)
         }
     }
     if (kind != GRAVE && kind != REMOVED) {
-        if ((*(u32 *)(gOv002_Duel_SlotFlags + row + offset) >> 3) & 1) {
-            if (cause != 0x14fb && cause != GOBLIN_OUT_OF_THE_FRYING_PAN) {
+        if ((FLAGS(row, slot) >> 3) & 1) {
+            if (cause != FIBER_JAR && cause != GOBLIN_OUT_OF_THE_FRYING_PAN) {
                 return 0;
             }
         }
@@ -117,6 +111,7 @@ int Ov002_QueueSlotDeparture(int side, int slot, int kind, int flags, int cause)
             event.copy = copy;
             event.controller = side;
             event.slot = slot;
+            /* The battlePosition and faceUp loads use the same byte offsets as the copy above. */
             event.battlePosition = *(u16 *)(gOv002_Duel_BattlePosition + cardRow + cardOffset);
             event.faceUp = *(u16 *)(gOv002_Duel_SlotActive + cardRow + cardOffset);
             event.sourcePlayer = side ^ opposing;
@@ -159,7 +154,7 @@ int Ov002_QueueSlotDeparture(int side, int slot, int kind, int flags, int cause)
                 /* 1 puts the card after the last one of the pile, 0 before the first. */
                 switch (kind) {
                 case HAND:
-                    index = *(int *)(gOv002_HandCounts + PLAYER_OFFSET(owner));
+                    index = (int)gOv002_Duel.players[owner & 1].handCount;
                     break;
                 case EXTRA_DECK:
                     index = 1;

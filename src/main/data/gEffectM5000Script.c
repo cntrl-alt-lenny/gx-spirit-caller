@@ -3,7 +3,7 @@
 
 extern int gEffectM5000ModelStop;
 extern u32 gEffectM5000FlaCommands[];
-extern unsigned char gEffectM5000EffectCommands[];
+#include "game/script_fragments.h"
 extern ScriptModelData gEffectModelData[];
 
 SpriteScript_020d5f00 gEffectM5000Script = {

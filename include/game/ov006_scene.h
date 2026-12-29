@@ -3,6 +3,7 @@
 #ifndef GAME_OV006_SCENE_H_
 #define GAME_OV006_SCENE_H_
 
+#include "game/scene.h"
 #include "game/card_files.h"
 #include "ov006_core.h"
 
@@ -34,7 +35,7 @@ extern CardList gOv006_CardList;
 enum { FONT_IN_MEMORY = 0x4, FONTS = 0xa0, FONTS_NOT_JAPANESE = 0xa2 };
 #define MUSIC 0x24                  /* that of all these scenes */
 
-extern int Ov004_RunWirelessScene(void);           /* the scene of the wireless link */
+/* Ov004_RunWirelessScene  the scene of the wireless link */
 
 /* The texts of the game, which each scene loads for itself (CardData_SetWork). */
 #define TEXTS_WORDS 15
@@ -99,25 +100,25 @@ static inline void Init3dAndKeys(int use3d) {
     Keys_SetFastRepeat(20, 1);
 }
 
-static inline void CloseScreens(CardScene *scene) {
+static inline void CloseScreens(const int *uses3d) {
     REG_DISPCNT &= ~PLANES_MASK;
     REG_DB_DISPCNT &= ~PLANES_MASK;
     ScriptPlayer_Finish();
-    if (scene->uses3d) {
+    if (*uses3d) {
         Object3d_Finish();
     }
 }
 
-static inline void UpdateScripts(CardScene *scene) {
+static inline void UpdateScripts(const int *uses3d) {
     ScriptPlayer_Update();
-    if (scene->uses3d) {
+    if (*uses3d) {
         Object3d_Update();
     }
 }
 
-static inline void DrawScripts(CardScene *scene) {
+static inline void DrawScripts(const int *uses3d) {
     ScriptPlayer_Draw();
-    if (scene->uses3d) {
+    if (*uses3d) {
         Object3d_Draw();
         REG_SWAP_BUFFERS = (gDepthBufferW << 1) | gManualSort;
     }
@@ -143,5 +144,27 @@ static inline void CloseCards(void) {
     Ov006_FinishModelView(&gOv006_ModelView);
     Ov006_FinishListPage(&gOv006_ListPage);
 }
+
+extern void Ov006_ConstructCardInfo(CardInfo *info);
+extern void Ov006_ConstructDialog(Dialog *dialog);
+extern void Ov006_ConstructDrag(Drag *drag);
+extern void Ov006_ConstructGlyphs(Glyphs *glyphs);
+extern void Ov006_ConstructListPage(ListPage *page);
+extern void Ov006_ConstructModelView(ModelView *view);
+extern void Ov006_ConstructPackInfo(PackInfo *info);
+extern void Ov006_ConstructPackPage(PackPage *page);
+extern void Ov006_ConstructPopup(Popup *popup);
+extern void Ov006_ConstructRecipePage(RecipePage *page);
+extern void Ov006_DestroyCardInfo(CardInfo *info);
+extern void Ov006_DestroyDialog(Dialog *dialog);
+extern void Ov006_DestroyDrag(Drag *drag);
+extern void Ov006_DestroyGlyphs(Glyphs *glyphs);
+extern void Ov006_DestroyListPage(ListPage *page);
+extern void Ov006_DestroyModelView(ModelView *view);
+extern void Ov006_DestroyPackInfo(PackInfo *info);
+extern void Ov006_DestroyPackPage(PackPage *page);
+extern void Ov006_DestroyPopup(Popup *popup);
+extern void Ov006_DestroyRecipePage(RecipePage *page);
+extern int Ov006_RunClearSaveRequest(void);
 
 #endif /* GAME_OV006_SCENE_H_ */

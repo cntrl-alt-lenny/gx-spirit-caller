@@ -2,8 +2,6 @@
 #include "../game/ov002_effect.h"
 #include "ov002_core.h"
 
-extern int Ov002_CanChangeControl(int player, int slot, int cardId);
-
 int Ov002_FitsSlotMysticBox(Ov002Effect *effect, int player, int idx) {
     Ov002Slot *row;
     if (idx >= 5) return 0;

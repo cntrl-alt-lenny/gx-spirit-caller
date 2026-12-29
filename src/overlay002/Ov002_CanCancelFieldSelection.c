@@ -1,4 +1,4 @@
-extern int Ov002_GetActiveSelectionKind(void);
+#include "game/ov002_field_selection.h"
 
 int Ov002_CanCancelFieldSelection(int allowForKindsTwoAndThree) {
     int selectionKind = Ov002_GetActiveSelectionKind();

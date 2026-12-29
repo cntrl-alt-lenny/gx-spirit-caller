@@ -1,7 +1,5 @@
+#include "../game/server_list.h"
 #include "../game/server_browser.h"
-
-extern void GsBrowser_HandleQueryResult(GsQueryEngine *engine, int event, GsServer *server,
-                                        void *arg);
 
 /* A new browser for the servers of `gameName`, or null: the online services are not available or
  * there is no memory. `callback` is told what happens. */

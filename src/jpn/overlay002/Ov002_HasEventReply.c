@@ -1,12 +1,11 @@
 #include "../game/ov002_chain.h"
 #include "../game/ov002_turn.h"
+#include "../game/ov002_activation.h"
+#include "../game/ov002_events.h"
+#include "../game/ov002_list_actions.h"
+#include "../game/ov002_slot_stats.h"
 
 extern char gOv002_HandCounts[];
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_CanActivateSlotAgainstEffect(int player, int side, int zone, Ov002Effect *other);
-extern int Ov002_CanActivateHandAgainstEffect(int player, int index, Ov002Effect *other);
-extern int Ov002_MatchesEventReplyFilter(int side, int card);
-extern int Ov002_CountListableCards(int player, int card, int filter);
 
 int Ov002_HasEventReply(int player, int applyFilter) {
     int side, slot, id;
@@ -25,6 +24,7 @@ int Ov002_HasEventReply(int player, int applyFilter) {
         }
     }
     handIndex = 0;
+    /* Keep the byte offset for handCount to match the indexed load. */
     if (handIndex < *(unsigned *)(gOv002_HandCounts + (player & 1) * sizeof(Ov002Player))) {
         row = &DUEL.players[player & 1];
         card = row->hand;

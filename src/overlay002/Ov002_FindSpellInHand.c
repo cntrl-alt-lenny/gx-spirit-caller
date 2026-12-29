@@ -1,4 +1,5 @@
 #include "game/ov002_chain.h"
+#include "game/ov002_card_search.h"
 
 extern u32 Card_GetType(int id);
 

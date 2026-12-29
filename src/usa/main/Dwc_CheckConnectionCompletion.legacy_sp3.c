@@ -1,8 +1,7 @@
 /* Dwc_CheckConnectionCompletion: 1 if connecting to the internet has come to an end, good or bad;
  * Dwc_UpdateConnectionStatus then finds out which. */
+#include "../game/dwc_connections.h"
 #include "../game/dwc_session.h"
-
-extern int Dwc_UpdateConnectionStatus(void);
 
 int Dwc_CheckConnectionCompletion(void) {
     if (gDwcLink == 0) {

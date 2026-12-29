@@ -1,6 +1,5 @@
 #include "game/ov002_chain.h"
-
-extern u32 Ov002_MoveSlotsByEffect(Ov002Effect *arg, u32 mask, int kind, int flags);
+#include "game/ov002_leave_field.h"
 
 /* Requests a tribute of the masked slots. Returns those of them that changed. */
 int Ov002_TributeSlots(Ov002Effect *effect, int mask) {

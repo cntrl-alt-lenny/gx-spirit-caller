@@ -1,3 +1,4 @@
+#include "../game/dwc_ap_scan.h"
 #include <nitro/mi.h>
 
 #include "../game/dwc_session.h"

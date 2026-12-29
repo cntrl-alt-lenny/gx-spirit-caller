@@ -1,16 +1,14 @@
 #include "game/ov002_effects.h"
 #include "game/card_ids.h"
+#include "game/ov002_counters.h"
+#include "game/ov002_field_counts.h"
+#include "game/ov002_queue.h"
+#include "game/ov002_recheck.h"
+#include "game/ov002_slot_stats.h"
 
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_GetSlotCounterBelowLimit(int player, int slot);
-extern int Ov002_CountFaceUpCards(int cardId);
 extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effectKey,
         int kindAndParameter,
         unsigned short value);
-extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
-extern void Ov002_QueueIncrementOrResetSlotCounter(int player, int slot, int increment);
-extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
 
 /* For each face-up Pumpking (flag bits 1 and 2 clear). With a face-up Castle of Dark Illusions it
  * gets flag 5, and in its controller's Standby Phase counts up to four turns, with one more effect

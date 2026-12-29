@@ -1,3 +1,4 @@
+#include "../game/puzzle_path.h"
 #include "../game/puzzle_paths.h"
 
 /* Puzzle_GetFile: word-lookup `data[arg]`. */

@@ -1,7 +1,5 @@
 #include "../game/ov002_ai.h"
-
-extern void Ov002_AiGetHighestAttackAndDefense(int player, int *attack, int *defence,
-        int faceUpOnly);
+#include "../game/ov002_prediction.h"
 
 int Ov002_AiUsesShieldSword(Ov002Effect *effect) {
     int A, B, C, D;

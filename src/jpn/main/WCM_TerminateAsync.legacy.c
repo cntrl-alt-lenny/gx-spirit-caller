@@ -1,3 +1,5 @@
+#include "../game/wireless_scan.h"
+#include "../game/wm_operations.h"
 #include <nitro/os_cache.h>
 #include <nitro/os_irq.h>
 #include <nitro/wcm.h>
@@ -6,10 +8,6 @@
 #include "../game/wireless_library.h"
 
 extern int WMi_GetStatusAddress(void);
-extern int WM_Disable(int callback);
-extern int WM_PowerOff(int callback);
-extern void WcmWmcbCommon(WmEvent *event);
-extern void WcmWcmbReset(WmEvent *event);
 extern WcmWork *gWcmWork;
 
 /* Shuts down towards the phase after WCM_Init, from the idle, connected, searching or error phase.
@@ -61,10 +59,10 @@ int WCM_TerminateAsync(void) {
             }
             break;
         case WM_STATE_ENABLED:
-            result = WM_Disable((int)WcmWmcbCommon);
+            result = WM_Disable(WcmWmcbCommon);
             break;
         case WM_STATE_IDLE:
-            result = WM_PowerOff((int)WcmWmcbCommon);
+            result = WM_PowerOff(WcmWmcbCommon);
             break;
         default:
             gWcmWork->resetting = 1;

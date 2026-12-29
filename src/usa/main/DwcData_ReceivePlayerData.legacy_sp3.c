@@ -1,8 +1,9 @@
+#include "../game/dwc_data.h"
+#include "../game/dwc_status.h"
 #include <nitro/os_time.h>
 
 #include "../game/dwc_match.h"
 
-extern unsigned char Dwc_GetConnectionPlayerId(void *connection);
 extern void MI_CpuCopyBytes(const void *source, void *destination, int size); /* copies bytes */
 
 /* A message sent unreliably: it arrives whole and has no header. */

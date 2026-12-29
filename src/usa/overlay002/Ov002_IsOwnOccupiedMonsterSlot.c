@@ -1,9 +1,10 @@
 #include "../game/ov002_duel.h"
+#include "../game/ov002_slot_stats.h"
 
-struct Ov002Self { u16 f0; u16 b0 : 1; };
+#include "../game/ov002_effect.h"
 
-int Ov002_IsOwnOccupiedMonsterSlot(struct Ov002Self *self, int player, int idx) {
-    if (self->b0 != player)
+int Ov002_IsOwnOccupiedMonsterSlot(Ov002Effect *self, int player, int idx) {
+    if (self->player != player)
         return 0;
     if (idx > 4)
         return 0;

@@ -1,23 +1,24 @@
+#include "../game/buddy_profiles.h"
 #include "../game/buddy_service.h"
 extern char gGpiDisconnectedError[];
 extern char gGpInvalidMessageError[];
 
-int Gp_SendBuddyMessage(GpConnection **pp, int a1, char *a2) {
-    GpConnection *c;
+int Gp_SendBuddyMessage(GpConnection **connection, int profileId, char *text) {
+    GpConnection *state;
 
-    if (pp == 0 || (c = *pp) == 0) {
-        return 2;
+    if (connection == 0 || (state = *connection) == 0) {
+        return GP_INVALID_CALL;
     }
-    if (c->isIdle != 0) {
-        return 0;
+    if (state->isIdle != 0) {
+        return GP_NO_ERROR;
     }
-    if (c->connectState == 4) {
-        Gpi_SetErrorString(pp, gGpiDisconnectedError);
-        return 2;
+    if (state->connectState == GPI_DISCONNECTED) {
+        Gpi_SetErrorString(connection, gGpiDisconnectedError);
+        return GP_INVALID_CALL;
     }
-    if (a2 == 0) {
-        Gpi_SetErrorString(pp, gGpInvalidMessageError);
-        return 2;
+    if (text == 0) {
+        Gpi_SetErrorString(connection, gGpInvalidMessageError);
+        return GP_INVALID_CALL;
     }
-    return Gpi_RouteBuddyMessage(pp, a1, 1, a2);
+    return Gpi_RouteBuddyMessage(connection, profileId, BUDDY_MESSAGE_TEXT, text);
 }

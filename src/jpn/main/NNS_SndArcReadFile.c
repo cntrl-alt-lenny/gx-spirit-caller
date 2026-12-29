@@ -1,8 +1,7 @@
+#include "../game/sound_files.h"
 #include <nitro/fs.h>
 
 #include "../game/library_objects.h"
-
-extern SndArc *gSndArcCurrent;
 
 int NNS_SndArcReadFile(unsigned int file, void *dst, unsigned int size, int offset) {
     SndArc *archive = gSndArcCurrent;

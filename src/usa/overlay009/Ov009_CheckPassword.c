@@ -1,10 +1,10 @@
+#include "../game/card_properties.h"
 #include "../game/ov009_core.h"
+
+/* Card_FindByPassword  the card in /bin/CARD_Pass.bin, or -1 */
 
 #define PASSWORD_CREDITS 44323104
 #define SOUND_PASSWORD 0x98             /* SEQARC_GX2_PASSWORD in sound_data.sdat */
-
-extern int Card_FindByPassword(int password);     /* the card in /bin/CARD_Pass.bin, or -1 */
-#include "../game/save_player.h"
 
 /* The "OK" key: looks for the card and its price, and starts the check that the player sees.
  * Returns 1 when the credits follow. */
@@ -28,7 +28,7 @@ int Ov009_CheckPassword(Keypad *keypad) {
         digits >>= 4;
     }
     Sound_PlayEffect(SOUND_DECIDE, -1, 0, 1);
-    if (password == PASSWORD_CREDITS && gSave.chapter >= 45) {
+    if (password == PASSWORD_CREDITS && (u32)gSave.system.chapter >= 45) {
         Script_SetSharedValue(SHARED_FLAGS, Script_GetSharedValue(SHARED_FLAGS) | SHARED_FLAG_END);
         gSharedState.creditsByPassword = 1;
         return 1;
@@ -40,7 +40,7 @@ int Ov009_CheckPassword(Keypad *keypad) {
         if (((gSave.looks & LOOKS_SPIRIT) >> LOOKS_SPIRIT_SHIFT) == 13) {
             int discount = 0;           /* per cent */
 
-            switch (data_0210586c->spiritStates[12].level) {
+            switch (gSave.spiritStates[12].level) {
             case 0:
                 discount = 4;
                 break;

@@ -6,13 +6,13 @@ int Ov004_SendPlayerDataWifi(int command) {
     Friend player;
 
     packet.command = command;
-    DWC_CreateExchangeToken(&gSave_DwcUserData, &player.key);
-    player.level = data_0210586c->level;
-    player.wifiLevel = data_0210586c->wifiLevel;
+    DWC_CreateExchangeToken(&gSave.dwcUserData, &player.key);
+    player.level = gSave.level;
+    player.wifiLevel = gSave.wifiLevel;
     player.nameLanguage = gSave.nameLanguage;
-    strcpy(player.name, gSave_Name);
-    player.deckNameLanguage = gSave.deckNameLanguage;
-    strcpy(player.deckName, gSave_DeckName);
+    strcpy(player.name, gSave.name);
+    player.deckNameLanguage = gSave.namedDeck.language;
+    strcpy(player.deckName, gSave.namedDeck.name);
     player.looks = gSave.looks;
     player.wins = player.losses = player.draws = 0;
     player.isUsed = 1;

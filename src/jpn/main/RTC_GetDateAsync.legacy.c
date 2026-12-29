@@ -1,31 +1,21 @@
 /* Only one request can be pending at a time. */
+#include "../game/clock_read.h"
 #include <nitro/os_irq.h>
 
-typedef struct {
-    int f_0;
-    int f_4;
-    int f_8;
-    char _pad_c[4];
-    int f_10;
-    int f_14;
-    int f_18;
-} data_t;
-
-extern data_t gRtcState;
-extern int RTCi_ReadRawDateAsync(void);
+#include "../game/rtc_state.h"
 
 int RTC_GetDateAsync(void *date, void (*callback)(int result, int arg), int arg) {
     int saved = OS_DisableIrq();
-    if (gRtcState.f_0 != 0) {
+    if (gRtcState.busy != 0) {
         OS_RestoreIrq(saved);
         return 1;
     }
-    gRtcState.f_0 = 1;
+    gRtcState.busy = 1;
     OS_RestoreIrq(saved);
-    gRtcState.f_14 = 0;
-    gRtcState.f_18 = 0;
-    gRtcState.f_8 = (int)date;
-    gRtcState.f_4 = (int)callback;
-    gRtcState.f_10 = arg;
+    gRtcState.command = 0;
+    gRtcState.pending = 0;
+    gRtcState.out = date;
+    gRtcState.callback = callback;
+    gRtcState.arg = arg;
     return (RTCi_ReadRawDateAsync() != 0) ? 0 : 3;
 }

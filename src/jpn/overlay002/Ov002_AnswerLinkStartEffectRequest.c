@@ -1,8 +1,8 @@
 #include "../game/ov002_chain.h"
 #include "../game/ov002_turn.h"
+#include "../game/ov002_duel_link.h"
 
-extern int Ov002_StartEffect(void *effect, int previous);
-extern void Ov002_SendLinkMessage(int message, int header, void *payload, int bytes);
+extern int Ov002_StartEffect(void *effect, Ov002Effect *previous);
 
 int Ov002_AnswerLinkStartEffectRequest(void) {
     int index = EFFECTS.current;
@@ -19,7 +19,7 @@ int Ov002_AnswerLinkStartEffectRequest(void) {
     case 1: {
         int result;
         EFFECTS.effect = current;
-        result = Ov002_StartEffect(current, (int)previous);
+        result = Ov002_StartEffect(current, previous);
         if (result != 0) {
             unsigned short done = result > 0 ? 1 : 0;
             current->startOK = done;

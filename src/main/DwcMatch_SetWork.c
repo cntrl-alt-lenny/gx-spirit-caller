@@ -5,6 +5,8 @@
  * the cluster shape-discrimination intel.
  */
 
+#include "game/dwc_peers.h"
+
 extern char gDwcMatchWork[];
 
 void DwcMatch_SetWork(void *p) {

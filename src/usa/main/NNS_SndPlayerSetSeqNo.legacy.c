@@ -1,3 +1,4 @@
+#include "../game/sequence_player.h"
 #include "../game/library_objects.h"
 
 /* Notes on the player that it plays sequence seqNo. */

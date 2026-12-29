@@ -1,15 +1,14 @@
 #include "game/ov002_battle.h"
 #include "game/ov002_effect_steps.h"
+#include "game/card_text.h"
 
-extern char gOv002_Duel_GraveCount[];
-extern int Card_IsMonster(int id);
 extern int Card_IsInSet1961(int card);
 
 /* The monsters of Card_IsInSet1961 in the player's graveyard. */
 void Ov002_ListGraveSet1961Monsters(int player, int unusedEffectId, int unusedFilter) {
     int side = player & 1;
     u32 i = 0;
-    u32 graveCount = *(u32 *)(gOv002_Duel_GraveCount + side * (int)sizeof(Ov002Player));
+    u32 graveCount = gOv002_Duel.players[side].graveCount;
 
     if (graveCount > i) {
         Ov002CardWord *card = DUEL.players[side].grave;
