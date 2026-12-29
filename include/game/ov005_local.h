@@ -160,7 +160,7 @@ typedef struct {
     int step;
     int flags;
     int unk1c;
-} Dialog;                           /* 0x20 bytes are cleared, with room for 0x34 */
+} Dialog;                           /* 0x20 bytes */
 extern Dialog gOv005_Dialog;
 extern int Ov005_OpenDialog(Dialog *dialog, int flags, char *text);
 extern int Ov005_CloseDialog(Dialog *dialog);

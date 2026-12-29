@@ -7,7 +7,7 @@ int Ov004_JoinAossWcm(ClientNetwork *desc, void *wepKey, u32 mode) {
 
     gOv004_AossJoinMode = mode;
     if (wepKey != 0) {
-        func_02094688(wepKey, gOv004_AossJoinKey, 0x50);
+        MI_CpuCopyBytes(wepKey, gOv004_AossJoinKey, 0x50);
     } else {
         MI_CpuFill8(gOv004_AossJoinKey, 0, 0x50);
     }

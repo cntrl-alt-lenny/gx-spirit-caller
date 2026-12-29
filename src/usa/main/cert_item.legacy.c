@@ -42,7 +42,7 @@ int cert_item(CpsSsl *ssl, u8 **pp, int depth, int index, int mode) {
                         ssl->issuerKey.modulus = p;
                     }
                 } else if (n <= (int)sizeof(ssl->modulus)) {
-                    func_02094688(p, ssl->modulus, n);
+                    MI_CpuCopyBytes(p, ssl->modulus, n);
                     ssl->modulusLength = n;
                 }
             } else if (index == 1) {
@@ -56,7 +56,7 @@ int cert_item(CpsSsl *ssl, u8 **pp, int depth, int index, int mode) {
                         ssl->issuerKey.exponent = p;
                     }
                 } else if (n <= (int)sizeof(ssl->exponent)) {
-                    func_02094688(p, ssl->exponent, n);
+                    MI_CpuCopyBytes(p, ssl->exponent, n);
                     ssl->exponentLength = n;
                 }
             }
@@ -117,7 +117,7 @@ int cert_item(CpsSsl *ssl, u8 **pp, int depth, int index, int mode) {
                 make_dn(ssl->subject, (char *)p, n);
                 if (ssl->pendingNameOid == CPS_OID_COMMON_NAME &&
                     n <= (int)sizeof(ssl->commonName) - 1) {
-                    func_02094688(p, ssl->commonName, n);
+                    MI_CpuCopyBytes(p, ssl->commonName, n);
                     ssl->commonName[n] = 0;
                 }
             } else {

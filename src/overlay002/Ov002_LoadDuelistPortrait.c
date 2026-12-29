@@ -6,7 +6,7 @@
 
 extern int File_Exists(const char *path);
 extern void *File_Load(const char *path, int alignment, int group);
-extern void Task_Invoke(void *block);
+extern void Memory_Free(void *block);
 extern int gOv002_PortraitExpressionLetters[];
 extern s8 gOv002_LooksPortraitPathFormat[], gOv002_DuelistPortraitPathFormat[],
         gOv002_FallbackPortraitPath[];
@@ -49,5 +49,5 @@ void Ov002_LoadDuelistPortrait(Ov002StatusPanel *self, int side, int expression)
     load.tileOffset = side == DUEL_INFO.localPlayer ? 0x400 : 0x1400;
     load.paletteOffset = -1;
     GraphicsLoad_Run(&load);
-    Task_Invoke(file);
+    Memory_Free(file);
 }

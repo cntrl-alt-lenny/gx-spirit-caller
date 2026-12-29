@@ -1,7 +1,7 @@
 #ifndef GAME_DUEL_SELECT_TEXT_H_
 #define GAME_DUEL_SELECT_TEXT_H_
 
-extern char *data_020c4ee8[14];
+extern char *gDuelSelectFormatNamesAndDeckPaths[14];
 extern char *gDuelSelectPlaceNames[65];
 
 extern signed char gDuelSelectYouName[];
@@ -92,7 +92,7 @@ extern char gDuelSelectPlaceName63[];
 extern char gDuelSelectPlaceName64[];
 extern char gDuelSelectSingleDuelName[];
 extern char gDuelSelectFormatName1[];
-extern char data_020c4568[];
+extern char gDuelSelectExtraName[];
 extern char gDeckPath_SD0Starter[];
 extern char gDeckPathSd1Dragon[];
 extern char gDeckPathSD2Undead[];

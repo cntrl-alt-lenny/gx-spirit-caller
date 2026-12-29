@@ -4,21 +4,8 @@
 
 enum { CARD_TYPE_TRAP = 0x17, SPELL_TRAP_ICON_CONTINUOUS = 4 };
 
-/* What is negated on the field, filled by Ov002_CollectEffectNegationFlags. The arrays are indexed
- * by the player whose cards are negated. */
-struct NegationFlags {
-    int trapsNegated[2];            /* 1: all Traps; 2: all but Royal Decree */
-    int spellsNegated[2];
-    int monsterEffectsNegated[2];   /* 1, or the serial of the card that negates */
-    int flipEffectsNegated;
-    int continuousTrapsNegated;
-    int continuousSpellsNegated;
-    int fieldSpellsNegated;
-    int equipsNegated;
-    int defenceMonstersNegated;
-};
+#include "../game/ov002_negation.h"
 
-extern void Ov002_CollectEffectNegationFlags(struct NegationFlags *state);
 extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetIcon(int id);
 extern int Card_IsEffectMonster(int id);

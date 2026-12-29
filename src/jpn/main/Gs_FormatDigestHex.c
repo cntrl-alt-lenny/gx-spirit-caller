@@ -1,6 +1,6 @@
 #include "../game/buddy_service.h"
 
-#include "game/digest_state.h"
+#include "../game/digest_state.h"
 
 extern void Gs_ResetDigest(void *p);
 extern void Gs_UpdateDigest(void *context, void *data, unsigned int size);

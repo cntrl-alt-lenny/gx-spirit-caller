@@ -63,6 +63,7 @@ typedef struct Ov002SpriteEffects {
     Ov002SpriteEffect slots[SPRITE_EFFECT_SLOTS];
     int unk80;
 } Ov002SpriteEffects;
+extern Ov002SpriteEffects gOv002_SpriteEffects;
 
 extern struct Script *Ov002_StartSpriteEffect(Ov002SpriteEffect *slots, int effectId, unsigned int packed,
         const void *firstPosition, const void *secondPosition);

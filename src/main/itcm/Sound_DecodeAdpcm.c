@@ -2,8 +2,8 @@
 typedef unsigned int u32;
 #include "game/sound.h"
 
-extern char data_027e0000[];                     /* change of the step index per code */
-extern unsigned short data_027e0010[8][89];      /* step per code and step index */
+extern char gDtcmStart[];                     /* change of the step index per code */
+extern unsigned short gSoundAdpcmDiffTable[8][89];      /* step per code and step index */
 
 void Sound_DecodeAdpcm(const unsigned char *in, short *out, int count, int start, SoundStreamChannel *state) {
     int sample = state->sample;
@@ -23,7 +23,7 @@ void Sound_DecodeAdpcm(const unsigned char *in, short *out, int count, int start
     for (; i < count; i++) {
         if ((i & 7) == 0)
             word = *next++;
-        int diff = data_027e0010[word & 7][index];
+        int diff = gSoundAdpcmDiffTable[word & 7][index];
         if (word & 8) {
             sample -= diff;
             if (sample < -0x8000)
@@ -33,7 +33,7 @@ void Sound_DecodeAdpcm(const unsigned char *in, short *out, int count, int start
             if (sample > 0x7fff)
                 sample = 0x7fff;
         }
-        index += data_027e0000[word & 0xf];
+        index += gDtcmStart[word & 0xf];
         if (index < 0)
             index = 0;
         else if (index >= 89)

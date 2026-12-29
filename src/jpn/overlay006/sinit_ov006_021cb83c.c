@@ -11,7 +11,7 @@ extern void Ov006_DestroyPackPage(PackPage *page);
 void __sinit_ov006_021cb83c(void) {
     Ov006_ConstructPackPage(&gOv006_PackPage);
     __register_global_object(&gOv006_PackPage, (void (*)(void *))Ov006_DestroyPackPage,
-        gOv006_PackPageDestructor);
+        &gOv006_PackPageDestructor.destructor);
 }
 
 #pragma section INIT end

@@ -6,7 +6,7 @@ void Ov000_FreeBlockList(void) {
     while (block != 0) {
         ListedBlock *next = block->next;
 
-        Task_InvokeLocked(block);
+        Memory_FreeBlock(block);
         block = next;
     }
 }

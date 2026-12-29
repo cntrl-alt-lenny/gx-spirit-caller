@@ -16,7 +16,7 @@ void Ov008_LoadCardPictures(int number, int slot) {
         load.useExtendedPalette = 1;
         load.extendedSlot = 7;
         GraphicsLoad_Run(&load);
-        Task_Invoke(load.file);
+        Memory_Free(load.file);
         i++;
     } while (i < CARDS_IN_PACK);
 }

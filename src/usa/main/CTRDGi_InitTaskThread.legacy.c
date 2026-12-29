@@ -12,7 +12,7 @@ typedef struct {
 } TaskThread;                   /* 0xe8 bytes: gCtrdgTaskThreadMemory */
 
 extern TaskThread *gCtrdgTaskThread;       /* 0 until the thread exists */
-extern char data_021a9a2c[];            /* a task; the thread's stack comes after it */
+extern char gCtrdgTaskInfo[];            /* a task; the thread's stack comes after it */
 extern char gExitState[];            /* the end of that stack */
 extern void CTRDGi_InitTaskInfo(void *task);
 extern void CTRDGi_TaskThread(void *arg);
@@ -24,7 +24,7 @@ void CTRDGi_InitTaskThread(void *memory) {
     if (gCtrdgTaskThread == 0) {
         gCtrdgTaskThread = self;
         CTRDGi_InitTaskInfo(self->lastTask);
-        CTRDGi_InitTaskInfo(data_021a9a2c);
+        CTRDGi_InitTaskInfo(gCtrdgTaskInfo);
         self->task = 0;
         OS_CreateThread(&self->thread, CTRDGi_TaskThread, self, gExitState, 0x400, 20);
         OS_WakeupThreadDirect(&self->thread);

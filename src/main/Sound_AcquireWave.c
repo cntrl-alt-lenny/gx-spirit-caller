@@ -44,7 +44,7 @@ SoundArcBlock *Sound_AcquireWave(void *waveArc, int waveArcNo, unsigned int wave
             row = (SndWaveArc *)((unsigned int *)arc + (arc->waveCount + waveNo));
             offset = row->waveOffset[0];
             size = ((waveNo < arc->waveCount - 1) ? row->waveOffset[1] : arc->fileSize) - offset;
-            block = Sound_AllocateArchiveBlock(data_0219b330, size + SOUND_BLOCK_HEADER_SIZE,
+            block = Sound_AllocateArchiveBlock(gSoundArchiveHeap, size + SOUND_BLOCK_HEADER_SIZE,
                                                direction << 5);
             if (!block) {
                 return 0;
@@ -63,7 +63,7 @@ SoundArcBlock *Sound_AcquireWave(void *waveArc, int waveArcNo, unsigned int wave
                 }
                 block->state = SOUND_BLOCK_READY;
             }
-            NNS_FndAppendListObject(gSoundArchiveBlocks, block);
+            NNS_FndAppendListObject(&gSoundArchiveBlocks, block);
         }
     }
     gSoundLoadState.requestFlags = 0x81;

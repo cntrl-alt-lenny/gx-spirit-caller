@@ -59,5 +59,5 @@ void Puzzle_ListShown(u32 *shown) {
         }
         item++;
     }
-    Task_Invoke(tree);
+    Memory_Free(tree);
 }

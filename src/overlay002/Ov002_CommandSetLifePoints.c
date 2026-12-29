@@ -2,7 +2,7 @@
 
 extern int gOv002_DuelInfo[];
 
-extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
+#include "game/ov002_screen_command.h"
 extern int Ov002_IsScreenCommandBusy(int screen);
 extern void Ov002_SetDuelRecord(int id, int value);
 extern void Ov002_UpdateDuelRecordMax(int id, int value);

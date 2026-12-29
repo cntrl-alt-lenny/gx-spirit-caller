@@ -27,7 +27,7 @@ int Script_StepBackgroundPalette(ScriptBackground *background) {
         count = 0x100;
     }
     size = count * sizeof(*out);
-    out = Task_PostLocked(size, 4, 0);
+    out = Memory_AllocForGroup(size, 4, 0);
     i = 0;
     half = background->fadeDuration / 2;
     step = background->fadeStep;
@@ -65,7 +65,7 @@ int Script_StepBackgroundPalette(ScriptBackground *background) {
         } while (i < count);
     }
     Script_UploadBackgroundPalette(background, out, destination, size);
-    Task_InvokeLocked(out);
+    Memory_FreeBlock(out);
     background->fadeStep++;
     if (background->fadeStep >= background->fadeDuration) {
         background->fadeStep = 0;

@@ -175,7 +175,7 @@ void Ov011_LoadHighlight(void) {
             load.paletteBytes = 32;
         }
         GraphicsLoad_Run(&load);
-        Task_Invoke(load.file);
+        Memory_Free(load.file);
         map->highlightFile = 0;
         GX_SetGraphicsMode(1, map->view == VIEW_AREA ? 0 : 3, 0);
     }
@@ -212,7 +212,7 @@ void Ov011_LoadBackground(int view) {
         break;
     }
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
 }
 
 /* The first text in the window: what to do. */

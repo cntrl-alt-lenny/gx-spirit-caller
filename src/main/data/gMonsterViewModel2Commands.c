@@ -1,10 +1,10 @@
 #include "game/script_commands.h"
 
-extern ScriptModelData data_020f0de0[];
+extern ScriptModelData gMonplaneModels[];
 
 u32 gMonsterViewModel2Commands[61] = {
     SC_WAIT_UNTIL(OPERAND_NUMBER, SC_BITS_SET, 0, 0x2000),
-    SC_LOAD_MODEL(OPERAND_VALUE, 46, data_020f0de0),
+    SC_LOAD_MODEL(OPERAND_VALUE, 46, gMonplaneModels),
     SC_COPY(50, 35),
     SC_COPY(51, 36),
     SC_COPY(52, 37),

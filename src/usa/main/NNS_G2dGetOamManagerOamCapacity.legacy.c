@@ -1,22 +1,19 @@
 typedef unsigned short u16;
 typedef unsigned int u32;
-typedef struct {
-    int index;
-    u16 first, last, previous;
-} State;
+#include "game/oam_manager.h"
 
-u16 NNS_G2dGetOamManagerOamCapacity(State *s) {
+u16 NNS_G2dGetOamManagerOamCapacity(OamManager *s) {
     int valid = 0;
-    int last = s->last;
+    int last = s->sprites.to;
 
-    if (s->previous <= last + 1) {
-        if (s->first <= (u32)last) {
+    if (s->sprites.current <= last + 1) {
+        if (s->sprites.from <= (u32)last) {
             valid = 1;
         }
     }
     if (!valid) {
         return 0;
     } else {
-        return (u16)(last - s->previous + 1);
+        return (u16)(last - s->sprites.current + 1);
     }
 }

@@ -1,0 +1,1 @@
+char gNNS_G2dOamManagerBuffers_AffineOwners2[64];

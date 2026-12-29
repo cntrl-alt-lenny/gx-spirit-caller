@@ -41,7 +41,7 @@ int Ov005_OpenDialog(Dialog *dialog, int flags, char *text) {
     load.paletteOffset = PALETTE_SIZE;
     load.map = -1;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
     GraphicsLoad_Init(&load);
     load.file = File_Load(unitePath, 4, 0);
     load.layer = LAYER_DB_OBJ;
@@ -49,7 +49,7 @@ int Ov005_OpenDialog(Dialog *dialog, int flags, char *text) {
     load.useExtendedPalette = 0;
     load.paletteOffset = 6 * PALETTE_SIZE;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
     dialog->height = gTextState.y + 12;
     switch (dialog->flags & DIALOG_BUTTONS) {
     case DIALOG_OK: {

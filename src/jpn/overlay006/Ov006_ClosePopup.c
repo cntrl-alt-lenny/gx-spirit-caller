@@ -8,7 +8,7 @@ int Ov006_ClosePopup(Popup *popup) {
     Ov006_ShowPopupWindow(popup, 0);
     Ov006_ShowPopupText(popup, 0);
     if (popup->windowMap != 0) {
-        Task_InvokeLocked(popup->windowMap);
+        Memory_FreeBlock(popup->windowMap);
         popup->windowMap = 0;
     }
     return 1;

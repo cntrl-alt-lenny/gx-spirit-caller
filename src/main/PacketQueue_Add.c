@@ -2,7 +2,7 @@
 #include <nitro/os_irq.h>
 
 /* Copy the payload after the header. */
-extern void func_02094688(const void *src, void *dst, unsigned int size);
+extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
 
 #include "game/packet_queue.h"
 
@@ -51,7 +51,7 @@ int PacketQueue_Add(PacketQueue *queue, int type, const void *src, unsigned int 
         header->type = type;
         header->wrap = 0;
         header->length = length;
-        func_02094688(src, header + 1, length);
+        MI_CpuCopyBytes(src, header + 1, length);
         queue->tail = end;
         if (end == queue->size) {
             queue->tail = 0;

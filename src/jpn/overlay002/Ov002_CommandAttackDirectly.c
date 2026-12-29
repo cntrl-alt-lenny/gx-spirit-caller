@@ -5,7 +5,7 @@
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern void Ov002_SetPlayerFlag(int player, int bit, int enabled);
 extern void Ov002_SetDuelFlag(int bit, int set);
-extern int Ov002_StartScreenCommand(int command, ...);
+#include "../game/ov002_screen_command.h"
 extern int Ov002_IsScreenCommandBusy(int screen);
 
 void Ov002_CommandAttackDirectly(void) {

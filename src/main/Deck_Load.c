@@ -26,6 +26,6 @@ int Deck_Load(DeckCards *deck, const char *path) {
     for (i = 0; i < deck->sideCount; i++) {
         deck->side[i] = *next++;
     }
-    Task_Invoke(file);
+    Memory_Free(file);
     return 1;
 }

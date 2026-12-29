@@ -3,7 +3,7 @@
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .extern data_027e0000
+        .extern gDtcmStart
         .extern data_027e0021
         .global init_cp15
         .arm
@@ -59,7 +59,7 @@ _LIT1: .word 0x04000033
 _LIT2: .word 0x0200002d
 _LIT3: .word data_027e0021
 _LIT4: .word 0x08000035
-_LIT5: .word data_027e0000
+_LIT5: .word gDtcmStart
 _LIT6: .word 0x0100002f
 _LIT7: .word 0xffff001d
 _LIT8: .word 0x027ff017

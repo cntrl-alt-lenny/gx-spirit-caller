@@ -35,7 +35,7 @@ int Ov004_JoinAossNetwork(AossJoin *join, AossScanList *out) {
         return -1;
     }
     gOv004_AossWepKey.index = 0;
-    func_02094688(join->key, gOv004_AossWepKeyBytes, join->keyLength);
+    MI_CpuCopyBytes(join->key, gOv004_AossWepKeyBytes, join->keyLength);
     WCM_ClearApList();
     if (Ov004_StartAossWcmScan(0, join->name, join->nameLength, 0x30bffe) != 0) {
         tries = 0;

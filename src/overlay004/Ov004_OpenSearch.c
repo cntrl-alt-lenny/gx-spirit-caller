@@ -32,7 +32,7 @@ void Ov004_OpenSearch(void) {
     background.extendedSlot = 3;
     background.paletteOffset = EXTENDED_PALETTE_SIZE;
     GraphicsLoad_Run(&background);
-    Task_Invoke(file);
+    Memory_Free(file);
     file = File_Load(gOv004_PathBgWifi, 4, 0);
     GraphicsLoad_Init(&buttons);
     buttons.file = file;
@@ -45,7 +45,7 @@ void Ov004_OpenSearch(void) {
     buttons.extendedSlot = 3;
     buttons.paletteOffset = 2 * EXTENDED_PALETTE_SIZE;
     GraphicsLoad_Run(&buttons);
-    Task_Invoke(file);
+    Memory_Free(file);
     planes = (REG_DB_DISPCNT & PLANES_MASK) >> 8;
     REG_DB_DISPCNT =
         (REG_DB_DISPCNT & ~PLANES_MASK) | PLANES((planes & ~PLANE_BG2) | PLANE_BG3);
@@ -58,7 +58,7 @@ void Ov004_OpenSearch(void) {
     cursor.paletteOffset = PALETTE_SIZE;
     GraphicsLoad_Run(&cursor);
     MIi_CpuCopyFast(GraphicsFile_GetPalette(file), gOv004_Scene.cursorPalette, PALETTE_SIZE);
-    Task_Invoke(file);
+    Memory_Free(file);
     Ov004_LoadSprites(&gOv004_Scene.sprites, gOv004_PathWifi, ENGINE_SUB, 0x3080, 2);
     Palette_MakeGradient(palette, 0x3040, 0x6a71);
     MIi_CpuCopyFast(palette, DB_OBJ_PALETTE(2), PALETTE_SIZE);

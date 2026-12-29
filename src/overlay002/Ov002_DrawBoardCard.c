@@ -1,3 +1,4 @@
+#include "game/ov002_oam.h"
 #include "game/angle_tables.h"
 
 #include "game/ov002_board.h"
@@ -6,8 +7,6 @@
 #include <nnsys/g2d.h>
 
 typedef struct { unsigned int attr; unsigned short tile, pad; } Sprite;
-extern int gOv002_CardRotationAffines[];
-extern char gOv002_BoardOamManager[];
 extern Ov002SmallCardCache gOv002_SmallCardCache;
 extern void MTX_Rot22_(int *matrix, int a, int b);
 extern void MTX_ScaleApply22(int *in, int *out, int m01, int m23);
@@ -70,7 +69,7 @@ void Ov002_DrawBoardCard(Ov002BoardCard *card) {
         }
         MTX_ScaleApply22(matrix, scaled, 0x1000000 / c, 0x1000);
         flags |= 0x100;
-        affine = NNS_G2dEntryOamManagerAffine(gOv002_BoardOamManager, scaled);
+        affine = NNS_G2dEntryOamManagerAffine(&gOv002_BoardOamManager, scaled);
     }
     tile = Ov002_AcquireSmallCardTiles(&gOv002_SmallCardCache, (card->flip + 4) % 16 < 8 ? 0 :
             card->cardId);
@@ -85,5 +84,5 @@ void Ov002_DrawBoardCard(Ov002BoardCard *card) {
         sprite.tile &= ~0xf000;
         G2x_SetBlendAlpha_((volatile unsigned short *)0x04001050, 0, 0x3f, a, 16 - a);
     }
-    NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &sprite, 1);
+    NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, &sprite, 1);
 }

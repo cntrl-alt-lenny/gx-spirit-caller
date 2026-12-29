@@ -24,7 +24,7 @@ extern int Gp_GetBuddyStatus(struct GpConnection **connection, int index, GpBudd
 extern int Dwc_ReadDelimitedValue(char *key, char *value, char *text, int separator);
 extern unsigned int strtoul(const char *text, char **end, int base);
 extern int DwcMatch_RequestMatch(int profileId, int sendLater);
-extern unsigned int data_020ff9c8[1]; /* one word with the text "VER" */
+extern unsigned int gDwcStatusVersionKey[1]; /* one word with the text "VER" */
 extern char gDwcMatchMaxMembersKey[]; /* "FME": must equal maxMembers */
 extern char gDwcStatusMdfKey[]; /* "MDF": only has to be there */
 
@@ -106,7 +106,7 @@ int DwcMatch_RequestNextFriendMatch(int sendLater, int stayOnCurrent, int lastPr
         if (status.status != PRESENCE_SEARCHING_FRIENDS) {
             continue;
         }
-        i = Dwc_ReadDelimitedValue((char *)data_020ff9c8, version, status.statusText, '/');
+        i = Dwc_ReadDelimitedValue((char *)gDwcStatusVersionKey, version, status.statusText, '/');
         result = Dwc_ReadDelimitedValue(gDwcMatchMaxMembersKey, fme, status.statusText, '/');
         mdfLength = Dwc_ReadDelimitedValue(gDwcStatusMdfKey, mdf, status.statusText, '/');
         if (i <= 0 || result <= 0 || mdfLength <= 0) {

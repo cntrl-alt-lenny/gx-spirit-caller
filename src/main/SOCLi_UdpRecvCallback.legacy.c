@@ -21,7 +21,7 @@ int SOCLi_UdpRecvCallback(void *data, unsigned int size, void *socket) {
             packet->remotePort = owner->cps.remotePort;
             /* The current peer can still be the configured broadcast address. */
             packet->remoteAddress = owner->cps.remoteAddress;
-            func_02094688(data, packet + 1, size);
+            MI_CpuCopyBytes(data, packet + 1, size);
             if (pipe->lastDatagram != 0) {
                 pipe->lastDatagram->next = packet;
             }

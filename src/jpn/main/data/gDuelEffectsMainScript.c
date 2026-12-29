@@ -1,0 +1,146 @@
+/* gDuelEffectsMainScript: the first script that Ov002_InitDuelEffects opens. */
+#include "../../game/script_lists.h"
+#include "../../game/script_jumps.h"
+#include "../../game/script_objects.h"
+
+extern unsigned int gDuelEffectsMainCameraCommands[];
+extern unsigned int gDuelEffectsMainModel51Commands[];
+extern unsigned int gDuelEffectsMainModel52Commands[];
+extern unsigned int gDuelEffectsMainModel54Commands[];
+extern unsigned int gDuelEffectsMainModel55Commands[];
+extern unsigned int gDuelEffectsMainModel56Commands[];
+extern unsigned int gDuelEffectsMainModel49Commands[];
+extern unsigned int gDuelEffectsMainModel50Commands[];
+extern unsigned int gDuelEffectsMainModel57Commands[];
+extern unsigned int gDuelEffectsMainModel58Commands[];
+extern unsigned int gDuelEffectsMainModel59Commands[];
+extern unsigned int gDuelEffectsMainModel60Commands[];
+extern unsigned int gDuelEffectsMainModel61Commands[];
+extern unsigned int gDuelEffectsMainModel62Commands[];
+extern unsigned int gDuelEffectsMainModel63Commands[];
+extern unsigned int gDuelEffectsMainModel64Commands[];
+extern unsigned int gDuelEffectsMainModelCommands46[];
+extern unsigned int gDuelEffectsMainModelCommands47[];
+extern unsigned int gDuelEffectsMainModelCommands48[];
+extern unsigned int gDuelEffectsMainModelCommands0[];
+extern unsigned int gDuelEffectsMainModelCommands1[];
+extern unsigned int gDuelEffectsMainModelCommands2[];
+extern unsigned int gDuelEffectsMainModelCommands3[];
+extern unsigned int gDuelEffectsMainModelCommands4[];
+extern unsigned int gDuelEffectsMainModelCommands5[];
+extern unsigned int gDuelEffectsMainModelCommands6[];
+extern unsigned int gDuelEffectsMainModelCommands7[];
+extern unsigned int gDuelEffectsMainModelCommands8[];
+extern unsigned int gDuelEffectsMainModelCommands9[];
+extern unsigned int gDuelEffectsMainModelCommands10[];
+extern unsigned int gDuelEffectsMainModelCommands11[];
+extern unsigned int gDuelEffectsMainModelCommands12[];
+extern unsigned int gDuelEffectsMainModelCommands13[];
+extern unsigned int gDuelEffectsMainModelCommands14[];
+extern unsigned int gDuelEffectsMainModel15Commands[];
+extern unsigned int gDuelEffectsMainModel16Commands[];
+extern unsigned int gDuelEffectsMainModel17Commands[];
+extern unsigned int gDuelEffectsMainModel18Commands[];
+extern unsigned int gDuelEffectsMainModel19Commands[];
+extern unsigned int gDuelEffectsMainModel20Commands[];
+extern unsigned int gDuelEffectsMainModel21Commands[];
+extern unsigned int gDuelEffectsMainModel22Commands[];
+extern unsigned int gDuelEffectsMainModel23Commands[];
+extern unsigned int gDuelEffectsMainModel24Commands[];
+extern unsigned int gDuelEffectsMainModel25Commands[];
+extern unsigned int gDuelEffectsMainModel26Commands[];
+extern unsigned int gDuelEffectsMainModel27Commands[];
+extern unsigned int gDuelEffectsMainModel28Commands[];
+extern unsigned int gDuelEffectsMainModel29Commands[];
+extern unsigned int gDuelEffectsMainModel30Commands[];
+extern unsigned int gDuelEffectsMainModel31Commands[];
+extern unsigned int gDuelEffectsMainModel32Commands[];
+extern unsigned int gDuelEffectsMainModel33Commands[];
+extern unsigned int gDuelEffectsMainModel34Commands[];
+extern unsigned int gDuelEffectsMainModelCommands35[];
+extern unsigned int gDuelEffectsMainModelCommands36[];
+extern unsigned int gDuelEffectsMainModelCommands37[];
+extern unsigned int gDuelEffectsMainModelCommands38[];
+extern unsigned int gDuelEffectsMainModelCommands39[];
+extern unsigned int gDuelEffectsMainModelCommands40[];
+extern unsigned int gDuelEffectsMainModelCommands41[];
+extern unsigned int gDuelEffectsMainModelCommands42[];
+extern unsigned int gDuelEffectsMainModelCommands43[];
+extern unsigned int gDuelEffectsMainModelCommands44[];
+extern unsigned int gDuelEffectsMainModelCommands45[];
+
+ScriptList67 gDuelEffectsMainScript = {
+    {
+        SCRIPT_BEGIN,
+        {
+            { gDuelEffectsMainCameraCommands, OBJECT_CAMERA },
+            { gDuelEffectsMainLightSetCommands, OBJECT_LIGHTS },
+            { gDuelEffectsMainModelCommands0, OBJECT_3D },
+            { gDuelEffectsMainModelCommands1, OBJECT_3D },
+            { gDuelEffectsMainModelCommands2, OBJECT_3D },
+            { gDuelEffectsMainModelCommands3, OBJECT_3D },
+            { gDuelEffectsMainModelCommands4, OBJECT_3D },
+            { gDuelEffectsMainModelCommands5, OBJECT_3D },
+            { gDuelEffectsMainModelCommands6, OBJECT_3D },
+            { gDuelEffectsMainModelCommands7, OBJECT_3D },
+            { gDuelEffectsMainModelCommands8, OBJECT_3D },
+            { gDuelEffectsMainModelCommands9, OBJECT_3D },
+            { gDuelEffectsMainModelCommands10, OBJECT_3D },
+            { gDuelEffectsMainModelCommands11, OBJECT_3D },
+            { gDuelEffectsMainModelCommands12, OBJECT_3D },
+            { gDuelEffectsMainModelCommands13, OBJECT_3D },
+            { gDuelEffectsMainModelCommands14, OBJECT_3D },
+            { gDuelEffectsMainModel15Commands, OBJECT_3D },
+            { gDuelEffectsMainModel16Commands, OBJECT_3D },
+            { gDuelEffectsMainModel17Commands, OBJECT_3D },
+            { gDuelEffectsMainModel18Commands, OBJECT_3D },
+            { gDuelEffectsMainModel19Commands, OBJECT_3D },
+            { gDuelEffectsMainModel20Commands, OBJECT_3D },
+            { gDuelEffectsMainModel21Commands, OBJECT_3D },
+            { gDuelEffectsMainModel22Commands, OBJECT_3D },
+            { gDuelEffectsMainModel23Commands, OBJECT_3D },
+            { gDuelEffectsMainModel24Commands, OBJECT_3D },
+            { gDuelEffectsMainModel25Commands, OBJECT_3D },
+            { gDuelEffectsMainModel26Commands, OBJECT_3D },
+            { gDuelEffectsMainModel27Commands, OBJECT_3D },
+            { gDuelEffectsMainModel28Commands, OBJECT_3D },
+            { gDuelEffectsMainModel29Commands, OBJECT_3D },
+            { gDuelEffectsMainModel30Commands, OBJECT_3D },
+            { gDuelEffectsMainModel31Commands, OBJECT_3D },
+            { gDuelEffectsMainModel32Commands, OBJECT_3D },
+            { gDuelEffectsMainModel33Commands, OBJECT_3D },
+            { gDuelEffectsMainModel34Commands, OBJECT_3D },
+            { gDuelEffectsMainModelCommands35, OBJECT_3D },
+            { gDuelEffectsMainModelCommands36, OBJECT_3D },
+            { gDuelEffectsMainModelCommands37, OBJECT_3D },
+            { gDuelEffectsMainModelCommands38, OBJECT_3D },
+            { gDuelEffectsMainModelCommands39, OBJECT_3D },
+            { gDuelEffectsMainModelCommands40, OBJECT_3D },
+            { gDuelEffectsMainModelCommands41, OBJECT_3D },
+            { gDuelEffectsMainModelCommands42, OBJECT_3D },
+            { gDuelEffectsMainModelCommands43, OBJECT_3D },
+            { gDuelEffectsMainModelCommands44, OBJECT_3D },
+            { gDuelEffectsMainModelCommands45, OBJECT_3D },
+            { gDuelEffectsMainModelCommands46, OBJECT_3D },
+            { gDuelEffectsMainModelCommands47, OBJECT_3D },
+            { gDuelEffectsMainModelCommands48, OBJECT_3D },
+            { gDuelEffectsMainModel49Commands, OBJECT_3D },
+            { gDuelEffectsMainModel50Commands, OBJECT_3D },
+            { gDuelEffectsMainModel51Commands, OBJECT_3D },
+            { gDuelEffectsMainModel52Commands, OBJECT_3D },
+            { gDuelEffectsMainModel53Commands, OBJECT_3D },
+            { gDuelEffectsMainModel54Commands, OBJECT_3D },
+            { gDuelEffectsMainModel55Commands, OBJECT_3D },
+            { gDuelEffectsMainModel56Commands, OBJECT_3D },
+            { gDuelEffectsMainModel57Commands, OBJECT_3D },
+            { gDuelEffectsMainModel58Commands, OBJECT_3D },
+            { gDuelEffectsMainModel59Commands, OBJECT_3D },
+            { gDuelEffectsMainModel60Commands, OBJECT_3D },
+            { gDuelEffectsMainModel61Commands, OBJECT_3D },
+            { gDuelEffectsMainModel62Commands, OBJECT_3D },
+            { gDuelEffectsMainModel63Commands, OBJECT_3D },
+            { gDuelEffectsMainModel64Commands, OBJECT_3D },
+        },
+        SCRIPT_END,
+    },
+};

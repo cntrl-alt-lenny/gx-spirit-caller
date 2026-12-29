@@ -1,6 +1,6 @@
 #include "../game/ov006_core.h"
 
-extern const u32 gPopupScript[];               /* the script of the window */
+#include "../game/script_lists.h"
 
 /* Opens a menu with the anchor of its table at a point; item is the one with the cursor, or -1. The
  * two menus of related cards cannot move a card from where there is none. */
@@ -95,7 +95,7 @@ int Ov006_OpenPopup(Popup *popup, int number, int item, int x, int y) {
     if (menu->texts != 0 || IS_JUMP_MENU(popup->menu)) {
         Ov006_ShowPopupText(popup, 1);
     }
-    popup->script = Script_Open(gPopupScript);
+    popup->script = Script_Open(gPopupScript.words);
     Script_Start(popup->script);
     Script_SetSharedValue(5, menu->icons);
     Ov006_UpdatePopupItems(popup);

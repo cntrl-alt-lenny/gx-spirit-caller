@@ -11,7 +11,7 @@ extern void Ov006_DestroyRecipePage(RecipePage *page);
 void __sinit_ov006_021cb810(void) {
     Ov006_ConstructRecipePage(&gOv006_RecipePage);
     __register_global_object(&gOv006_RecipePage, (void (*)(void *))Ov006_DestroyRecipePage,
-        gOv006_RecipePageDestructor);
+        &gOv006_RecipePageDestructor.destructor);
 }
 
 #pragma section INIT end

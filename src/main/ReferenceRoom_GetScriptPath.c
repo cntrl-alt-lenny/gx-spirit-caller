@@ -2,20 +2,18 @@
 
 #include <nitro/os_format.h>
 
+#include "game/script_names.h"
+
 typedef unsigned long long u64;
-struct Table {
-    int a[12];
-};
 struct Rng {
     u64 state;
     u64 mult;
     u64 add;
 };
-extern struct Table gReferenceRoomScriptNames;
 extern struct Rng gRandom;
 
 void ReferenceRoom_GetScriptPath(int script, char *path) {
-    struct Table table = gReferenceRoomScriptNames;
+    ReferenceRoomNames table = gReferenceRoomScriptNames;
 
     if (script == 14) {
         gRandom.state = gRandom.mult * gRandom.state + gRandom.add;

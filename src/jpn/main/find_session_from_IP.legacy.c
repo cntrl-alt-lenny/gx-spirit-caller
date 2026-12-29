@@ -24,8 +24,8 @@ void find_session_from_IP(CpsSsl *ssl, u32 address, int port) {
         if (session->port != port) {
             continue;
         }
-        func_02094688(session->id, ssl->at74.sessionId, CPS_SSL_SESSION_ID_SIZE);
-        func_02094688(session->masterSecret, ssl->masterSecret, CPS_SSL_SECRET_SIZE);
+        MI_CpuCopyBytes(session->id, ssl->at74.sessionId, CPS_SSL_SESSION_ID_SIZE);
+        MI_CpuCopyBytes(session->masterSecret, ssl->masterSecret, CPS_SSL_SECRET_SIZE);
         {
             long long tick = OS_GetTick();
 

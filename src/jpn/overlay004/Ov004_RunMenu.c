@@ -103,13 +103,13 @@ int Ov004_RunMenu(void) {
                             Wireless_SetActivity(LINK_DUEL);
                             scene->step = STEP_DUEL_START;
                             Ov004_ShowStatusText(TEXT_TRANSMITTING);
-                            Duel_SetDeck(Link_IsHost() == 0, data_0210596c);
+                            Duel_SetDeck(Link_IsHost() == 0, &gSave_NamedDeck);
                             break;
                         case MENU_MATCH:
                             Wireless_SetActivity(LINK_MATCH);
                             scene->step = STEP_DUEL_START;
                             Ov004_ShowStatusText(TEXT_TRANSMITTING);
-                            Duel_SetDeck(Link_IsHost() == 0, data_0210596c);
+                            Duel_SetDeck(Link_IsHost() == 0, &gSave_NamedDeck);
                             break;
                         case MENU_TRADE:
                             Wireless_SetActivity(LINK_TRADE);
@@ -162,7 +162,7 @@ int Ov004_RunMenu(void) {
             case STEP_RECIPE_CHOSEN:
                 if (gSharedState.result >= 0) {
                     recipe.command = PACKET_RECIPE;
-                    Recipe_Load(0, gSharedState.result, (char *)recipe.data);
+                    Recipe_Load(0, gSharedState.result, (struct NamedDeck *)recipe.data);
                     Link_Send(CHANNEL_MENU, &recipe, DECK_PACKET_SIZE);
                 } else {
                     noRecipe = PACKET_NO_RECIPE;

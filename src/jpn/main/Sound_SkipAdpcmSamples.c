@@ -3,8 +3,8 @@ typedef struct {
     unsigned char index;
 } adpcm_0203b2f4_t;
 
-extern char data_027e0000[];
-extern unsigned short data_027e0010[8][89];
+extern char gDtcmStart[];
+extern unsigned short gSoundAdpcmDiffTable[8][89];
 
 void Sound_SkipAdpcmSamples(adpcm_0203b2f4_t *state, const unsigned char *in, int count) {
     int sample;
@@ -24,7 +24,7 @@ void Sound_SkipAdpcmSamples(adpcm_0203b2f4_t *state, const unsigned char *in, in
             word = *(int *)in;
             in += 4;
         }
-        diff = data_027e0010[word & 7][index];
+        diff = gSoundAdpcmDiffTable[word & 7][index];
         if (word & 8) {
             sample -= diff;
             if (sample < -0x8000) {
@@ -36,7 +36,7 @@ void Sound_SkipAdpcmSamples(adpcm_0203b2f4_t *state, const unsigned char *in, in
                 sample = 0x7fff;
             }
         }
-        index += data_027e0000[word & 0xf];
+        index += gDtcmStart[word & 0xf];
         if (index < 0) {
             index = 0;
         } else if (index >= 89) {

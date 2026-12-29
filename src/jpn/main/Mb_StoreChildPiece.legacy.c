@@ -15,7 +15,7 @@ unsigned char *Mb_StoreChildPiece(unsigned char *reply, int child) {
     }
     index = child - 1;
     pieces = gMbParentPieceBuffer->pieces[index];
-    func_02094688(packet->body.piece.data, pieces + piece * gMbPieceSizes.size, gMbPieceSizes.size);
+    MI_CpuCopyBytes(packet->body.piece.data, pieces + piece * gMbPieceSizes.size, gMbPieceSizes.size);
     gMbParentPieceBuffer->received[index] |= 1 << piece;
     if (Mb_HasAllPieces(child)) {
         return gMbParentPieceBuffer->pieces[index];

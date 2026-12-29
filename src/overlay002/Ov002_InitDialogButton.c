@@ -5,7 +5,7 @@
 
 extern char gOv002_DialogButtonPathFormat[];
 extern void *File_Load(const char *path, int alignment, int group);
-extern void Task_Invoke(void *block);
+extern void Memory_Free(void *block);
 
 
 void Ov002_InitDialogButton(Ov002DialogButton *button, int x, int y, int label, int tiles,
@@ -35,5 +35,5 @@ void Ov002_InitDialogButton(Ov002DialogButton *button, int x, int y, int label, 
     cfg.tileOffset = tiles;
     cfg.paletteOffset = cfg.map;
     GraphicsLoad_Run(&cfg);
-    Task_Invoke(cfg.file);
+    Memory_Free(cfg.file);
 }

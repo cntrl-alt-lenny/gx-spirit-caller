@@ -55,7 +55,7 @@ void Memory_Init(void) {
     gMemoryState.heap = NNS_FndCreateExpHeapEx(OS_AllocFromArenaLo(0, size, 4), size, 0);
     OS_EnableIrqMask(IRQ_IPC_RECEIVE);
     tableSize = FS_TryLoadTable(0, 0);
-    FS_TryLoadTable(Task_PostLocked(tableSize, 4, 4), tableSize);
+    FS_TryLoadTable(Memory_AllocForGroup(tableSize, 4, 4), tableSize);
 }
 
 /* Loads the overlay of a table entry and starts it. */
@@ -157,22 +157,22 @@ void *File_Load(const char *path, int alignment, int group) {
 
         File_Read(&file, &header, offset);
         DC_StoreRange(&header, offset);
-        dst = Task_PostLocked(UNPACKED_SIZE(header), alignment, group);
+        dst = Memory_AllocForGroup(UNPACKED_SIZE(header), alignment, group);
         available = Heap_GetLargestAlignedSpace(gMemoryState.heap, offset);
         if (available >= size) {
-            void *buffer = Task_PostLocked(size, alignment, group);
+            void *buffer = Memory_AllocForGroup(size, alignment, group);
             FS_SeekFile(&file, 0, 0);
             File_Read(&file, buffer, size);
             FS_CloseFile(&file);
             MI_UncompressLZ8(buffer, dst);
-            Task_InvokeLocked(buffer);
+            Memory_FreeBlock(buffer);
         } else {
             void *buffer;
             int n;
             /* Unpack in chunks when the whole file will not fit. */
             int limit = (unsigned)available > (unsigned)size - 4 ? size - 4 : available;
 
-            buffer = Task_PostLocked(limit, alignment, group);
+            buffer = Memory_AllocForGroup(limit, alignment, group);
             Compression_InitLzUnpacker(&unpacker, dst, &header);
             for (; offset < size; offset += n) {
                 n = limit <= size - offset ? limit : size - offset;
@@ -182,13 +182,13 @@ void *File_Load(const char *path, int alignment, int group) {
                 Compression_UnpackLzChunk(&unpacker, buffer, n);
             }
             FS_CloseFile(&file);
-            Task_InvokeLocked(buffer);
+            Memory_FreeBlock(buffer);
         }
         DC_FlushRange(dst, UNPACKED_SIZE(header));
         return dst;
     } else {
         int size = file.open.file.bottom - file.open.file.top;
-        void *buffer = Task_PostLocked(size, alignment, group);
+        void *buffer = Memory_AllocForGroup(size, alignment, group);
         File_Read(&file, buffer, size);
         FS_CloseFile(&file);
         DC_FlushRange(buffer, size);
@@ -196,8 +196,8 @@ void *File_Load(const char *path, int alignment, int group) {
     }
 }
 
-void Task_Invoke(void *block) {
-    Task_InvokeLocked(block);
+void Memory_Free(void *block) {
+    Memory_FreeBlock(block);
 }
 
 /* Whether the heap has room for the unpacked file. */
@@ -249,19 +249,19 @@ int File_LoadTo(const char *path, void *dst, int unused) {
         DC_StoreRange(&header, offset);
         available = Heap_GetLargestAlignedSpace(gMemoryState.heap, offset);
         if (available >= size) {
-            void *buffer = Task_PostLocked(size, offset, 0);
+            void *buffer = Memory_AllocForGroup(size, offset, 0);
             FS_SeekFile(&file, 0, 0);
             File_Read(&file, buffer, size);
             FS_CloseFile(&file);
             MI_UncompressLZ8(buffer, dst);
-            Task_InvokeLocked(buffer);
+            Memory_FreeBlock(buffer);
         } else {
             void *buffer;
             int n;
             /* Unpack in chunks when the whole file will not fit. */
             int limit = (unsigned)available > (unsigned)size - 4 ? size - 4 : available;
 
-            buffer = Task_PostLocked(limit, 4, 0);
+            buffer = Memory_AllocForGroup(limit, 4, 0);
             Compression_InitLzUnpacker(&unpacker, dst, &header);
             for (; offset < size; offset += n) {
                 n = limit <= size - offset ? limit : size - offset;
@@ -271,7 +271,7 @@ int File_LoadTo(const char *path, void *dst, int unused) {
                 Compression_UnpackLzChunk(&unpacker, buffer, n);
             }
             FS_CloseFile(&file);
-            Task_InvokeLocked(buffer);
+            Memory_FreeBlock(buffer);
         }
         DC_StoreRange(dst, UNPACKED_SIZE(header));
         return UNPACKED_SIZE(header);

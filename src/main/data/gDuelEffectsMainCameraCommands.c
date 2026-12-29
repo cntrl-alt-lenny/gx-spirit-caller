@@ -1,12 +1,12 @@
 #include "game/script_commands.h"
 
-extern unsigned char data_020e1654[];
-extern u32 data_020e1684[];
+extern unsigned char gDuelEffectsMainCamera_State27[];
+extern u32 gDuelEffectsMainCamera_SelectClearColour[];
 
 u32 gDuelEffectsMainCameraCommands[] = {
     SC_DEFAULT_VIEW,
     SC_SET_PRIORITY(OPERAND_NUMBER, 2),
-    SC_CALL(data_020e1684),
+    SC_CALL(gDuelEffectsMainCamera_SelectClearColour),
     SC_SET_TARGET(OPERAND_NUMBER, 0, 0, 0),
     SC_SET_EYE(OPERAND_NUMBER, 0, 352, 1),
     SC_WAIT_UNTIL(OPERAND_NUMBER, SC_EQ, 2, 26),
@@ -33,7 +33,7 @@ u32 gDuelEffectsMainCameraCommands[] = {
     SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 2, 23, 0, gDuelEffectsMainCameraCommands[291]),
     SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 2, 24, 0, gDuelEffectsMainCameraCommands[317]),
     SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 2, 25, 0, gDuelEffectsMainCameraCommands[343]),
-    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 2, 27, 0, data_020e1654),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 2, 27, 0, gDuelEffectsMainCamera_State27),
     SC_WAIT_UNTIL(OPERAND_NUMBER, SC_BITS_SET, 0, 1),
     SC_MOVE_TARGET(OPERAND_VALUE, SC_ASYNC, 8, 32, 33, 34),
     SC_MOVE_EYE(OPERAND_VALUE, SC_ASYNC, 8, 35, 36, 37),
@@ -42,7 +42,7 @@ u32 gDuelEffectsMainCameraCommands[] = {
     SC_JUMP(gDuelEffectsMainCameraCommands[24]),
 
     /* data_020e11c4 */
-    SC_CALL(data_020e1684),
+    SC_CALL(gDuelEffectsMainCamera_SelectClearColour),
     SC_WAIT_UNTIL(OPERAND_NUMBER, SC_BITS_SET, 0, 1),
     SC_SET(33, 96),
     SC_CALCULATE(OPERAND_NUMBER, SC_ADD, 35, -32),

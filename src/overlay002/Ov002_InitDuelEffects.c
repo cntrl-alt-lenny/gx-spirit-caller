@@ -1,21 +1,14 @@
 #include "game/scene2d.h"
 #include "game/ov002_animation.h"
+#include "game/ov002_effect_set.h"
 #include "game/script_lists.h"
 #include <nitro/mi.h>
 
 struct Script;
-extern struct Script *Script_Open(const unsigned int *script);
-extern int Script_Start(struct Script *script);
 extern unsigned int SysWork_GetBackgroundVariant(void);
 extern int Story_GetDuelEffectVariant(void);
-extern int Script_SetSharedValue(unsigned int index, unsigned int value);
-extern int Script_SetPath(int index, const char *path);
 /* Passed the object, though it does not use it. */
 extern int Ov002_LoadMiniMonsterPalette(Ov002Animation *unusedEffects);
-extern char gOv002_DuelEffects[];
-typedef struct { short key, value; } Pair;
-extern Pair gOv002_DuelEffectSetByField[];
-extern Pair gOv002_DuelPlaceEffectSets[];
 
 void Ov002_InitDuelEffects(Ov002Animation *effects) {
     int i, set, variant, key;
@@ -31,7 +24,7 @@ void Ov002_InitDuelEffects(Ov002Animation *effects) {
     int n;
     Ov002BoardLocation *current, *last;
 
-    Fill32(0, gOv002_DuelEffects, sizeof(Ov002Animation));
+    Fill32(0, &gOv002_DuelEffects, sizeof(Ov002Animation));
     effects->main = 0;
     effects->sub = 0;
     effects->cutIn = 0;
@@ -49,8 +42,8 @@ void Ov002_InitDuelEffects(Ov002Animation *effects) {
     variant = 0;
     set = 12;
     for (i = 0; i < 65; i++) {
-        if (key == gOv002_DuelEffectSetByField[i].key) {
-            set = gOv002_DuelPlaceEffectSets[i].key;
+        if (key == gOv002_DuelEffectSetByField[i].field) {
+            set = gOv002_DuelPlaceEffectSets[i][0];
             break;
         }
     }

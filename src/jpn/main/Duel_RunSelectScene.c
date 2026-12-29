@@ -105,7 +105,7 @@ int Duel_RunSelectScene(void) {
  Text_DrawMixed4bpp(&gTextState,buf,G2_GetBG1CharPtr(),16,(line+3)*10,10);
  OS_SPrintf(buf,gDuelSelectRandomFormat,S.c38);
  Text_DrawMixed4bpp(&gTextState,buf,G2_GetBG1CharPtr(),16,(line+4)*10,10);
- OS_SPrintf(buf,gDuelSelectFormatLabel,data_020c4e08[S.b88]);
+ OS_SPrintf(buf,gDuelSelectFormatLabel,gDuelSelectFormatNamesAndDeckPaths[S.b88]);
  Text_DrawMixed4bpp(&gTextState,buf,G2_GetBG1CharPtr(),16,(line+5)*10,10);
  OS_SPrintf(buf,gDuelSelectPlaceFormat,gDuelSelectPlaceNames[S.b84]);
  Text_DrawMixed4bpp(&gTextState,buf,G2_GetBG1CharPtr(),16,(line+6)*10,10);

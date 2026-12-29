@@ -1,7 +1,7 @@
-/* Wifi_Free: minimal pass-through thunk to Task_InvokeLocked. */
+/* Wifi_Free: minimal pass-through thunk to Memory_FreeBlock. */
 
-extern void Task_InvokeLocked(void *block);
+extern void Memory_FreeBlock(void *block);
 
 void Wifi_Free(void *p) {
-    Task_InvokeLocked(p);
+    Memory_FreeBlock(p);
 }

@@ -77,12 +77,12 @@ int Ov002_RunStandbyPhase(void) {
         return 0;
     case 1:
         for (handler = 0; handler < 4; handler++) {
-            if (!data_ov002_022c83b4[handler](player)) {
+            if (!gOv002_StandbyPhaseRepeatedSteps[handler](player)) {
                 return 0;
             }
         }
         while (TURN.phaseSubstep < 67) {
-            if (!data_ov002_022c83c4[TURN.phaseSubstep](player)) {
+            if (!gOv002_StandbyPhaseSteps[TURN.phaseSubstep](player)) {
                 return 0;
             }
             TURN.scanIndex = 0;
@@ -101,7 +101,7 @@ int Ov002_RunStandbyPhase(void) {
             return 0;
         }
         for (handler = 0; handler < 4; handler++) {
-            if (!data_ov002_022c83b4[handler](player)) {
+            if (!gOv002_StandbyPhaseRepeatedSteps[handler](player)) {
                 return 0;
             }
         }

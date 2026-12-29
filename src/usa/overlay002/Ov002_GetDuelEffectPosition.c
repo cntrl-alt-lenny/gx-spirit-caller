@@ -6,8 +6,6 @@ enum { AREAS = 16, FULL_PILE = 40, FULL_PILE_HEIGHT = 20 };
 
 /* Positions of the areas for the local player: x, y and z of each. */
 extern short gOv002_DuelEffectAreaPositions[][3], gOv002_EffectAreaPosition_Y[][3], gOv002_EffectAreaPositions_Z[][3];
-/* The position of HAND in that table, by another label. */
-extern struct { char pad[0xc2]; short x, y, z; } gOv002_AttackSoundTicksAtStart;
 extern Ov002BoardView gOv002_BoardView;
 /* A label 0x500 bytes into gOv002_BoardView; the original reads the board's cursor through it. */
 extern struct { char pad0[0x90]; Ov002Selection cursor; } data_ov002_022d1830;
@@ -34,9 +32,13 @@ int Ov002_GetDuelEffectPosition(Ov002Animation *effects, int player, int area, i
     Ov002Selection cursor;
 
     if (area < 0 || area >= AREAS) {
-        position.x = gOv002_AttackSoundTicksAtStart.x;
-        position.y = gOv002_AttackSoundTicksAtStart.y;
-        position.z = gOv002_AttackSoundTicksAtStart.z;
+        /* The original uses the tick label as a base. The area table starts 0x80
+         * bytes later and HAND is row 11, another 0x42 bytes into that table. */
+        typedef struct { char pad[0x80 + HAND * 6]; short x, y, z; } HandPositionView;
+
+        position.x = ((HandPositionView *)gOv002_AttackSoundTicksAtStart)->x;
+        position.y = ((HandPositionView *)gOv002_AttackSoundTicksAtStart)->y;
+        position.z = ((HandPositionView *)gOv002_AttackSoundTicksAtStart)->z;
         Copy32(&position, out, sizeof(position));
         return 1;
     }

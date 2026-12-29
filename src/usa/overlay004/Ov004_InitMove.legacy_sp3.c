@@ -13,14 +13,14 @@ void Ov004_InitMove(ShareWork *work, const MoveOptions *params) {
     gOv004_MoveWork->prevState = LINK_START;
     gOv004_MoveWork->timer = 0;
     Ov004_ClearMoveBuffers();
-    gOv004_MoveWork->game.filePath = params->filePath;
+    gOv004_MoveWork->game.path = params->filePath;
     gOv004_MoveWork->game.title = params->title;
     gOv004_MoveWork->game.description = params->description;
     gOv004_MoveWork->game.pictureFile = params->pictureFile;
     gOv004_MoveWork->game.colourFile = params->colourFile;
     gOv004_MoveWork->game.gameId = params->gameId;
     gOv004_MoveWork->id = params->languageDigit;
-    gOv004_MoveWork->game.consoleLimit = 2;
+    gOv004_MoveWork->game.maxPlayers = 2;
     OS_GetTick();
     DWCi_BACKUPlRead(gOv004_MoveWork->savedSettings);
     OS_GetTick();

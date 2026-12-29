@@ -23,14 +23,22 @@ How it finds counterparts:
      in count and, object by object, size, masked bytes and relocation sites, kinds and
      addends. A pair by order cannot cross another pair. Unique bytes alone prove nothing.
      Objects run from one symbol to the next or the section end. Only matching initialised
-     objects can vote. Uninitialised storage needs a reference. Order cannot distinguish
+     data can vote. For a referenced table, read through a label splitting a relocated
+     pointer to the next boundary. Compare trailing zeroes too, even at the section end.
+     A whole single-section data file can also vote if
+     references prove both its start and the first address beyond it. Require equal size,
+     masked bytes and relocation sites, kinds and addends throughout. This places no inner
+     label by offset. Uninitialised storage needs a reference. Order cannot distinguish
      two identical neighbours that swapped places. Functions have the same limitation.
   4. Compile candidate C and C++ files separately. Check alignment and claimed sizes, allowing
      up to 31 trailing bytes in .bss and three in other data sections. Compare masked bytes
      after zero padding outside .bss. Check references by name, section offset or an accepted
      proven object. Unclaimed .rodata can be ignored if unused. Check known global definitions
      in claimed sections against their addresses, ignoring the low bit for code. A data-only
-     file must define all recorded names in its ranges. These checks do not prove a full build.
+     file must define its recorded names except for unused inner data placeholders or
+     ambiguous labels, and inner names whose original readers all port without using them.
+     Check again after refusals. Keep names at the start and aliases. EUR assembly can
+     supply votes but is not ported. These checks do not prove a full build.
 
 With --write, accepted ports replace whole entries or take part of a splittable .bss listing.
 New files can contain data alone. The tool updates delinks.txt and can rename files. Baselines
@@ -117,6 +125,7 @@ class Region:
     images: dict[str, tuple[int, bytes]] = field(default_factory=dict)
     units: dict[str, tuple[str, Ranges]] = field(default_factory=dict)             # source -> module
     sections: dict[str, Ranges] = field(default_factory=dict)
+    ambiguous: set[Key] = field(default_factory=set)
 
     def relocs_in(self, module: str, start: int, end: int) -> list[tuple[int, str, int, int, str]]:
         rows = self.relocs.get(module, [])
@@ -164,6 +173,8 @@ def load_region(root: Path, name: str) -> Region:
             key = (module, int(m[4], 16))
             (labels if m[2] == "label" or m[1].endswith("_alias") else region.symbol_at)[key] = m[1]
             region.address_of.setdefault(m[1], key)
+            if line.endswith(" ambiguous"):
+                region.ambiguous.add(key)
             if m[2] == "function":
                 sizes[key[1]] = int(re.search(r"size=0x([0-9a-f]+)", m[3])[1], 16)
         for key, label in labels.items():
@@ -214,14 +225,66 @@ def data_code(region: Region) -> Code:
     return code
 
 
+def data_sites(region: Region, module: str, start: int, end: int) -> tuple:
+    return tuple((f - start, kind, add) for f, kind, _, add, _ in region.relocs_in(module, start, end))
+
+
 def data_groups(region: Region, data: Code) -> dict[tuple[str, str], dict]:
     """Keep relocation sites distinct from ordinary zeroes, even when the masked bytes agree."""
     groups = defaultdict(dict)
     for (module, at), (size, content) in data.items():
         section = next((s for s, (a, b) in region.sections.get(module, {}).items() if a <= at < b), ".data")
-        sites = tuple((f - at, kind, add) for f, kind, _, add, _ in region.relocs_in(module, at, at + size))
+        sites = data_sites(region, module, at, at + size)
         groups[module, section][module, at] = (size, content, sites)
     return groups
+
+
+def table_signatures(region: Region, groups: dict) -> dict:
+    """A second comparison for referenced tables only. Never change the runs used for order."""
+    tables = {}
+    for (module, _section), objects in groups.items():
+        for key, (size, content, sites) in objects.items():
+            if not sites:
+                continue
+            start = key[1]
+            # A symbol in the middle of a pointer cannot end the table. Read through
+            # the word to the next symbol, masking the complete relocation this time.
+            end = start + size
+            while sites[-1][1] == "load" and sites[-1][0] + 4 > end - start and (module, end) in objects:
+                end += objects[module, end][0]
+                sites = data_sites(region, module, start, end)
+            if sites[-1][0] + 4 > end - start:
+                continue
+            if end != start + size:
+                content = region.original(module, start, end)
+            tables[key] = (end - start, content, sites)
+    return tables
+
+
+def bounded_tables(eur: Region, other: Region, direct: dict[Key, Key], data: Code, other_data: Code):
+    """Two references can bound a whole EUR data file despite different inner labels."""
+    for module, ranges in eur.units.values():
+        if len(ranges) != 1:
+            continue
+        section, (a, b) = next(iter(ranges.items()))
+        key, end = (module, a), (module, b)
+        target = direct.get(key)
+        if (section not in (".data", ".rodata", ".ctor") or key not in data
+                or target not in other_data or end not in direct):
+            continue
+        start = target[1]
+        stop = start + b - a
+        low, high = eur.sections[module].get(section, (0, 0))
+        first, last = other.sections[module].get(section, (0, 0))
+        if direct[end] != (module, stop) or not (low <= a < b <= high and first <= start < stop <= last):
+            continue
+        if data[key][0] == other_data[target][0] == b - a:
+            continue
+        ours = data_sites(eur, module, a, b)
+        theirs = data_sites(other, module, start, stop)
+        if (ours and ours == theirs and ours[-1][0] + 4 <= b - a
+                and eur.original(module, a, b) == other.original(module, start, stop)):
+            yield key, end
 
 
 def data_places(ours: dict, theirs: dict, mapping: dict[Key, Key]) -> list[tuple[Key, Key, list[tuple[Key, Key]]]]:
@@ -322,6 +385,7 @@ def map_addresses(eur: Region, other: Region, by_order: set[Key] | None = None
     once = {k for k in aligned if all(count[(k[0], ours[k])] == 1 for count in counts)}
     data, other_data = data_code(eur), data_code(other)
     groups, other_groups = data_groups(eur, data), data_groups(other, other_data)
+    tables, other_tables = table_signatures(eur, groups), table_signatures(other, other_groups)
     signatures, other_signatures = ({key: value for rows in table.values() for key, value in rows.items()}
                                     for table in (groups, other_groups))
 
@@ -349,40 +413,49 @@ def map_addresses(eur: Region, other: Region, by_order: set[Key] | None = None
         # overrides a reference, even if it points at a different kind of object.
         direct = {x: y for x, targets in votes.items() for y in targets if allowed(x, y)}
         gaps = data_places(groups, other_groups, direct)
+        bounded = dict(bounded_tables(eur, other, direct, data, other_data))
         sure = {k for k in once if allowed(k, aligned[k])}
         placed = in_place(aligned, sure, ours, theirs)
         mapping = {k: t for k, t in placed.items() if allowed(k, t)}
         pairs = {}
         ordered = set()
         before = len(says)
-        pending = list(mapping)
+        pending = [(k, 0) for k in mapping]
         while pending:
             while pending:
-                k = pending.pop()
+                k, span = pending.pop()
                 t = mapping[k]
-                if k in ours and ours[k] == theirs.get(t):
+                if span:
+                    size = span
+                elif k in ours and ours[k] == theirs.get(t):
                     size = ours[k][0]
                 elif k in signatures and signatures[k] == other_signatures.get(t):
                     size = data[k][0]
+                elif k in direct and k in tables and tables[k] == other_tables.get(t):
+                    size = tables[k][0]
                 else:
                     continue        # a reference can locate a changed object, but it cannot vote
                 pairs[k] = t
-                if (k, t) not in says:
-                    says[k, t] = [v for v in parallel_targets(eur, other, k, t, size) if (k, v[0]) not in no_vote]
-                    for x, y in says[k, t]:
+                if (k, t, size) not in says:
+                    says[k, t, size] = [v for v in parallel_targets(eur, other, k, t, size) if (k, v[0]) not in no_vote]
+                    for x, y in says[k, t, size]:
                         votes[x].add(y)
                         claims[y].add(x)
-                for x, y in says[k, t]:
+                for x, y in says[k, t, size]:
                     if direct.get(x) == y and x not in mapping:
                         mapping[x] = y
-                        pending.append(x)
+                        pending.append((x, 0))
+            for left, right in list(bounded.items()):
+                if left in mapping and right in mapping:
+                    del bounded[left]
+                    pending.append((left, right[1] - left[1]))
             for left, right, run in gaps:
                 if left in mapping and right in mapping:
                     for k, t in run:
                         if k not in mapping and k not in votes and t not in claims and allowed(k, t):
                             mapping[k] = t
                             ordered.add(k)
-                            pending.append(k)
+                            pending.append((k, 0))
         if len(says) == before:
             break
     if by_order is not None:
@@ -798,7 +871,7 @@ def check_paths(ports: list[Port]) -> None:
 
 
 def settle(root: Path, ports: list[Port], region: Region, renames: dict[str, str]) -> list[Port]:
-    """The ports that can be written together: every entry replaced as a whole, every name still defined.
+    """Keep ports that replace whole entries and define every name still needed.
 
     A name inside the entry of a file is defined only if that file says so; dsd defines the rest itself.
     So a port may not take a name that its holder lacks, nor hold a name that it lacks and others take.
@@ -806,6 +879,13 @@ def settle(root: Path, ports: list[Port], region: Region, renames: dict[str, str
     known_words: dict[tuple[str, bool], set[str]] = {}
     check_paths(ports)
     labels = sorted((key, name) for name, key in region.address_of.items())
+    readers = defaultdict(list)
+    for module, relocs in region.relocs.items():
+        for at, _kind, to, _add, there in relocs:
+            for target in modules_of(there):
+                if name := region.symbol_at.get((target, to)):
+                    readers[name].append((module, at))
+    interior = defaultdict(list)
     claims = defaultdict(list)
     for port in ports:
         if port.problems:
@@ -814,10 +894,16 @@ def settle(root: Path, ports: list[Port], region: Region, renames: dict[str, str
             if not port.size:
                 i = bisect_left(labels, ((port.module, a),))
                 j = bisect_left(labels, ((port.module, b),))
-                for _, name in labels[i:j]:
-                    if name not in port.defines:
-                        port.problems.append(f"nobody would define {name} inside {port.target}")
-                        break
+                for key, name in labels[i:j]:
+                    if name in port.defines:
+                        continue
+                    if (key[1] > a and region.symbol_at.get(key) == name and not name.endswith("_alias")
+                            and (key in region.ambiguous or re.fullmatch(r"data_(?:ov\d+_)?[0-9a-f]{8}", name)
+                                 or name in readers)):
+                        interior[port.target].append(name)
+                        continue
+                    port.problems.append(f"nobody would define {name} inside {port.target}")
+                    break
             claims[port.module, section].append((a, b, port))
     for rows in claims.values():
         last, end = None, 0
@@ -870,17 +956,30 @@ def settle(root: Path, ports: list[Port], region: Region, renames: dict[str, str
             return sorted(out)
 
         bad = 0
+        # A gap or a staying reader still needs the original name. A replacement
+        # has passed differences(), so its actual relocations tell us what it needs.
+        # Repeat after every rejection: an old reader can come back.
+        used = {name for p in good for name in p.refers}
+        for unit in stays:
+            used.update(words(unit, False))
+        for port in good:
+            for name in interior.get(port.target, ()):
+                if name in used or any(holder(site) not in ported for site in readers[name]):
+                    port.problems.append(f"nobody would define {name} inside {port.target}")
+                    bad += 1
+                    break
+        if bad:
+            continue
         for port in good:
             for name, unit in missing(port.refers):
                 if unit != port.target:
                     port.problems.append(f"nobody defines {name}, which lies in {unit}")
                     bad += 1
         # What dsd delinks itself, and the files that stay, take names from the ports.
-        takers = {f"the original at 0x{at:08x}": {region.symbol_at.get((modules_of(there)[0], to), "")}
-                  for module, relocs in region.relocs.items() for at, _k, to, _a, there in relocs
-                  if holder((module, at)) is None}
-        takers.update((unit, words(unit, False)) for unit in stays)
-        for taker, names in takers.items():
+        takers = [(f"the original in {module} at 0x{at:08x}", {name})
+                  for name, sites in readers.items() for module, at in sites if holder((module, at)) is None]
+        takers.extend((unit, words(unit, False)) for unit in stays)
+        for taker, names in takers:
             for name, unit in missing(names):
                 # A piece of a cut listing lacks only what the listing lacked before.
                 if unit in ported and ported[unit].source.endswith((".c", ".cpp")) and not ported[unit].problems:

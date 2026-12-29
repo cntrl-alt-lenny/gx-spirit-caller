@@ -17,7 +17,7 @@ void Ov004_EraseAllSettings(void) {
     DWCi_AUTH_GetNewWiFiInfo(&rec);
     id = DWCi_BACKUPlConvWifiInfo(&rec);
     for (i = 0; i < 2; i++) {
-        func_02094688(id, gOv004_Settings->pages[i].owner, 0xe);
+        MI_CpuCopyBytes(id, gOv004_Settings->pages[i].owner, 0xe);
     }
     for (k = 0; k < 4; k++) {
         Ov004_WriteSettingsPage(k);

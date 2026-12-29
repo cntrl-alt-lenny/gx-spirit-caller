@@ -29,7 +29,7 @@ void Ov013_LoadNewBackground(void) {
             load.paletteOffset = 0;
         }
         GraphicsLoad_Run(&load);
-        Task_Invoke(load.file);
+        Memory_Free(load.file);
         work->newBackground = 0;
         Ov000_ShowPlanes(0, PLANE_BG0);
         GX_SetGraphicsMode(1, 0, 0);

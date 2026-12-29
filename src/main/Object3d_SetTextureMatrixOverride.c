@@ -1,6 +1,6 @@
 #include <nitro/mi.h>
 
-extern void *Task_PostLocked(int size, int alignment, int group);
+extern void *Memory_AllocForGroup(int size, int alignment, int group);
 
 typedef struct {
     char  _pad[0x280];
@@ -9,7 +9,7 @@ typedef struct {
 
 int Object3d_SetTextureMatrixOverride(Object3d *object, int index, int value) {
     if (object->values == 0) {
-        object->values = (int *)Task_PostLocked(0x80, 4, 0);
+        object->values = (int *)Memory_AllocForGroup(0x80, 4, 0);
         Fill32(0, object->values, 0x80);
     }
     object->values[index] = value;

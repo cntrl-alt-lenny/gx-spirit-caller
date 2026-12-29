@@ -63,7 +63,7 @@ int Mb_LoadGameImage(MbFile *file, MbImage *image, unsigned int size) {
                 usedSize + MB_TRAILER_SIZE, -1);
             file = &ownFile;
             offset = ownFile.open.file.position - ownFile.open.file.top;
-            func_02094688(running, header, MB_ROM_HEADER_SIZE);
+            MI_CpuCopyBytes(running, header, MB_ROM_HEADER_SIZE);
             header->cardControl |= 0x00406000;
         }
         if (room >= MB_TRAILER_SIZE) {
@@ -86,7 +86,7 @@ int Mb_LoadGameImage(MbFile *file, MbImage *image, unsigned int size) {
             name = (const signed char *)file->archive;
             for (n = 0; n < 3 && name[n] != 0; n++) {
             }
-            func_02094688(name, cache->archiveName, n);
+            MI_CpuCopyBytes(name, cache->archiveName, n);
             cache->archiveNameLength = n;
         } else {
             room = 0;

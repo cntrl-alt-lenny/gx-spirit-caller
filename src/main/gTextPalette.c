@@ -9,7 +9,7 @@
  * confirmed by relocs.txt to target only the base address (no embedded
  * pointers, no sub-offset access). Values decode to a clean 16-step
  * black-to-white RGB555 grayscale ramp. Matches the exact type/idiom of
- * the immediately-adjacent, already-shipped sibling data_020b4748
+ * the immediately-adjacent, already-shipped sibling gStoryMenuWindowPalette
  * (const unsigned short[16]), confirmed consumed the identical way.
  */
 

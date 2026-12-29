@@ -24,7 +24,7 @@ int Ov004_LoadDialog(Dialog *dialog) {
         load.paletteOffset = paletteOffset;
         load.map = paletteOffset - 2 * PALETTE_SIZE - 1;
         GraphicsLoad_Run(&load);
-        Task_Invoke(load.file);
+        Memory_Free(load.file);
         {
             int zero = 0;
 
@@ -35,7 +35,7 @@ int Ov004_LoadDialog(Dialog *dialog) {
             load.paletteOffset = zero;
             load.useExtendedPalette = 0;
             GraphicsLoad_Run(&load);
-            Task_Invoke(load.file);
+            Memory_Free(load.file);
         }
     }
     MIi_CpuCopyFast(gTextPalette, DB_BG_PALETTE(3), PALETTE_SIZE);

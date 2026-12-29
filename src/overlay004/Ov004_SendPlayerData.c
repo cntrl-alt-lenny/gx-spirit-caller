@@ -36,7 +36,7 @@ int Ov004_SendPlayerData(int command) {
         player.wins = player.losses = player.draws = 0;
         player.isUsed = 1;
         player.unk4c = 0;
-        func_02094688(&player, packet.friend, sizeof(Friend));
+        MI_CpuCopyBytes(&player, packet.friend, sizeof(Friend));
         Wireless_Send(CHANNEL_LIST, &packet, sizeof(packet));
     }
     return 1;

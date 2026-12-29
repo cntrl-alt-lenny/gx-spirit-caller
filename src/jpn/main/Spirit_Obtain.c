@@ -1,8 +1,8 @@
 #include "../game/scene2d.h"
+#include "../game/spirit_tables.h"
 
 extern int Duelist_GetPerson(int duelist);
 extern void Card_GiveWithData(int card, int count);
-extern const unsigned short gSpiritCardIds[];
 
 void Spirit_Obtain(int duelist) {
     int index = Duelist_GetPerson(duelist) - 68;

@@ -37,11 +37,11 @@ gOv018_PathGx1E kind:data(any) addr:0x021ad268
 gOv018_SpriteNcerFilesEntry4 kind:data(any) addr:0x021ad27c
 gOv018_PathGx2J kind:data(any) addr:0x021ad290
 gOv018_PathSc2E kind:data(any) addr:0x021ad2a4
-data_ov018_021ad2b8 kind:data(any) addr:0x021ad2b8
+gOv018_PathWhirlNclrJ kind:data(any) addr:0x021ad2b8
 gOv018_PathSc1E kind:data(any) addr:0x021ad2cc
 gOv018_SpriteFile11 kind:data(any) addr:0x021ad2e0
 gOv018_PathSs2J kind:data(any) addr:0x021ad2f4
-data_ov018_021ad308 kind:data(any) addr:0x021ad308
+gOv018_PathWhirlNanrJ kind:data(any) addr:0x021ad308
 gOv018_PathWhirlNcgrE kind:data(any) addr:0x021ad31c
 gOv018_PathSs1J kind:data(any) addr:0x021ad330
 gOv018_PathUzuENcer kind:data(any) addr:0x021ad344
@@ -73,7 +73,7 @@ gOv018_PathStartObjSNcgr kind:data(any) addr:0x021ad5b0
 gOv018_PathStartObj01Nclr kind:data(any) addr:0x021ad5cc
 gOv018_SpriteFile7 kind:data(any) addr:0x021ad5e8
 gOv018_PathMenuNcer kind:data(any) addr:0x021ad604
-data_ov018_021ad620 kind:data(any) addr:0x021ad620
+gOv018_PathStartObj01Ncgr kind:data(any) addr:0x021ad620
 gOv018_TitleSteps kind:data(any) addr:0x021ad63c
 gOv018_BgFiles kind:data(any) addr:0x021ad658
 gOv018_SpriteFiles kind:data(any) addr:0x021ad6b8

@@ -1,4 +1,4 @@
-#include "game/digest_state.h"
+#include "../game/digest_state.h"
 
 extern void DGT_Hash1SetSource(Md5Context *ctx, const unsigned char *data, unsigned int len);
 

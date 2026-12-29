@@ -11,21 +11,21 @@ int DwcAp_BuildNetworkNameList(DwcApWork *g) {
     n = DwcAp_CollectSavedNetworks(g);
     out += n;
     if (g->unkA == 0 || g->unkA == 4) {
-        func_02094688(gDwcApUsbNetworkName, out->ssid, 8);
+        MI_CpuCopyBytes(gDwcApUsbNetworkName, out->ssid, 8);
         out->ssidLength = 8;
         out->kind = 6;
         n = (u8)(n + 1);
         out++;
     }
     if (g->unkA == 0 || g->unkA == 7) {
-        func_02094688(gDwcApWayportNetworkName, out->ssid, 8);
+        MI_CpuCopyBytes(gDwcApWayportNetworkName, out->ssid, 8);
         out->ssidLength = 8;
         out->kind = 9;
         n = (u8)(n + 1);
         out++;
     }
     if (g->unkA == 0 || g->unkA == 8) {
-        func_02094688(gDwcApWfcNetworkName, out->ssid, 0xb);
+        MI_CpuCopyBytes(gDwcApWfcNetworkName, out->ssid, 0xb);
         out->ssidLength = 0xb;
         out->kind = 0xa;
         n = (u8)(n + 1);

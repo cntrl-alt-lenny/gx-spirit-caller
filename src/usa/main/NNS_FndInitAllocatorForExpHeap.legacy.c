@@ -1,13 +1,11 @@
-extern unsigned char gExpHeapAllocatorFunctions[];
+#include "../game/exp_heap_allocator.h"
+#include <nnsys/fnd.h>
 
-typedef struct {
-    void *vtable;
-    int a, b, state;
-} Object;
+void NNS_FndInitAllocatorForExpHeap(void *storage, void *heap, int alignment) {
+    Allocator *allocator = storage;
 
-void NNS_FndInitAllocatorForExpHeap(Object *allocator, int a, int b) {
-    allocator->vtable = gExpHeapAllocatorFunctions;
-    allocator->a = a;
-    allocator->b = b;
+    allocator->functions = &gExpHeapAllocatorFunctions;
+    allocator->heap = heap;
+    allocator->align = alignment;
     allocator->state = 0;
 }

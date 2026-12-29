@@ -39,8 +39,8 @@ void Ov004_CollectNetworks(ScanResults *result) {
             }
         }
 
-        func_02094688(bss->address, found[slot].bssid, 6);
-        func_02094688(bss->networkName, found[slot].ssid, 0x20);
+        MI_CpuCopyBytes(bss->address, found[slot].bssid, 6);
+        MI_CpuCopyBytes(bss->networkName, found[slot].ssid, 0x20);
         found[slot].linkLevel = result->signal[i];
 
         if (!(bss->flags & 0x10)) {

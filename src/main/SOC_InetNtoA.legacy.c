@@ -1,8 +1,5 @@
+#include "game/ipv4.h"
 extern char gSocInetNtoaBuffer[];
-
-typedef struct {
-    int addr;
-} InAddr;
 
 extern char *SOC_InetNtoP(int family, const void *src, char *buf, unsigned int len);
 

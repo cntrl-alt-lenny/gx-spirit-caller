@@ -33,14 +33,14 @@ void send_change_cipher_spec_and_finished(CpsSocket *socket) {
     buf[0xc] = 0;
     buf[0xd] = 0;
     buf[0xe] = CPS_MD5_SIZE + CPS_SHA1_SIZE;
-    func_02094688(&ssl->handshakeMd5, &ssl->md5, sizeof(CpsMd5));
+    MI_CpuCopyBytes(&ssl->handshakeMd5, &ssl->md5, sizeof(CpsMd5));
 
     finished_md5((char *)ssl, (char *)buf + 0xf, 0);
-    func_02094688(&ssl->md5, &ssl->handshakeMd5, sizeof(CpsMd5));
-    func_02094688(&ssl->handshakeSha1, &ssl->sha1, sizeof(CpsSha1));
+    MI_CpuCopyBytes(&ssl->md5, &ssl->handshakeMd5, sizeof(CpsMd5));
+    MI_CpuCopyBytes(&ssl->handshakeSha1, &ssl->sha1, sizeof(CpsSha1));
 
     finished_sha1(ssl, buf + 0x1f, 0);
-    func_02094688(&ssl->sha1, &ssl->handshakeSha1, sizeof(CpsSha1));
+    MI_CpuCopyBytes(&ssl->sha1, &ssl->handshakeSha1, sizeof(CpsSha1));
 
     update_digest((char *)ssl, buf + 0xb, 0x28);
 

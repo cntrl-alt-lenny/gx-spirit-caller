@@ -3,8 +3,8 @@
 /* Build the main and side decks from owned cards. Fusion cards have a separate draw. */
 #include "game/deck_cards.h"
 
-extern void *Task_PostLocked(int size, int alignment, int group);
-extern void Task_InvokeLocked(void *block);
+extern void *Memory_AllocForGroup(int size, int alignment, int group);
+extern void Memory_FreeBlock(void *block);
 extern unsigned int Save_IsGameCleared(void);
 extern unsigned int Card_GetId(int index);
 extern unsigned int Card_GetLevel(int id);
@@ -23,7 +23,7 @@ void Deck_MakeRandom(DeckCards *deck, u32 seed) {
     unsigned int total = gCardTableLength;
     int lowLevel = 0, nonMonsters = 0, highPicked = 0, nonMonstersPicked = 0, monsterPicked = 0,
         poolSize = 0;
-    int *pool = Task_PostLocked(total * 4, 4, 0);
+    int *pool = Memory_AllocForGroup(total * 4, 4, 0);
     int usedForbidden = 0;
     u32 gameCleared = Save_IsGameCleared();
     u32 length, j;
@@ -159,5 +159,5 @@ void Deck_MakeRandom(DeckCards *deck, u32 seed) {
             break;
         }
     }
-    Task_InvokeLocked(pool);
+    Memory_FreeBlock(pool);
 }

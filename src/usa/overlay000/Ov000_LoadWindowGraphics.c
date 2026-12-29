@@ -43,8 +43,8 @@ int Ov000_LoadWindowGraphics(void) {
         window->barFile = load.file;
         window->barColoursWaiting = 1;
     }
-    GX_LoadBGPltt(data_020b4654, 0x1a0, 0x20);
-    GXS_LoadBGPltt(data_020b4654, 0, 0x20);
+    GX_LoadBGPltt(gStoryMenuWindowPalette, 0x1a0, 0x20);
+    GXS_LoadBGPltt(gStoryMenuWindowPalette, 0, 0x20);
 
     if (!window->spritesLoaded) {
         window->spritesLoaded = 1;

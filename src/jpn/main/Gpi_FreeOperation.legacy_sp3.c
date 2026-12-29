@@ -2,7 +2,7 @@
 
 #define SHUT_DOWN_BOTH 2        /* not used by Gs_ShutDownSocket */
 
-extern char data_02100a08[];
+extern char gGpiSearchCountAssertText[];
 extern char gGpiOperationFileName[];
 
 /* Frees the operation with its data; a search closes its connection first. */
@@ -14,7 +14,7 @@ void Gpi_FreeOperation(GpConnection **connection, GpOperation *operation) {
 
         c->numSearches -= 1;
         if (c->numSearches < 0) {
-            Assert_Fail(data_02100a08, gGpiOperationFileName, 0, 0xb6);
+            Assert_Fail(gGpiSearchCountAssertText, gGpiOperationFileName, 0, 0xb6);
         }
         Gs_ShutDownSocket(search->socket, SHUT_DOWN_BOTH);
         Gs_CloseSocket(search->socket);

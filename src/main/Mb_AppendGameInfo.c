@@ -2,7 +2,7 @@
  * (keep `next` one step ahead of `cur`) makes mwcc emit the orig's
  * `mov cur,next; ldr next,[next,#offset]; cmp; bne` walk.
  *
- *     ldr   r1, .L_020a337c           ; data_021a9850.first
+ *     ldr   r1, .L_020a337c           ; gMbGameInfoSendStatus.first
  *     ldr   r2, [r1, #0x0]
  *     cmp   r2, #0x0
  *     streq r0, [r1, #0x0]
@@ -26,9 +26,9 @@
 #include "game/download_play.h"
 
 void Mb_AppendGameInfo(MbGameInfo *node) {
-    MbGameInfo *cur = data_021a9850.first;
+    MbGameInfo *cur = gMbGameInfoSendStatus.first;
     if (cur == 0) {
-        data_021a9850.first = node;
+        gMbGameInfoSendStatus.first = node;
     } else {
         MbGameInfo *next = cur->next;
         while (next != 0) {

@@ -1,7 +1,7 @@
 #include "game/buddy_service.h"
 
 extern int Gpi_ProcessSearchOperation(GpConnection **connection, GpOperation *operation);
-extern char gGpiOutOfMemoryText[], data_02100e30[], gGpiSearchFileName[];
+extern char gGpiOutOfMemoryText[], gGpiSearchIndexAssertText[], gGpiSearchFileName[];
 
 /* One step of each search that is neither done nor being processed already. */
 int Gpi_ProcessSearches(GpConnection **connection) {
@@ -21,7 +21,7 @@ int Gpi_ProcessSearches(GpConnection **connection) {
         }
         operation = c->operations;
         if (operation != 0) {
-            message = data_02100e30;
+            message = gGpiSearchIndexAssertText;
             do {
                 if (operation->type == OPERATION_SEARCH && operation->state != SEARCH_DONE &&
                     ((GpSearch *)operation->data)->processing == 0) {

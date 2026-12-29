@@ -14,6 +14,7 @@
 #include "game/types.h"
 #include "memory.h"
 #include "game/deck_cards.h"
+#include "save_player.h"
 #include "system_work.h"
 #include <nitro/g2.h>
 #include <nitro/gx.h>
@@ -265,11 +266,6 @@ typedef struct {
 
 /* The saved game; only what these scenes use. Texts are saved with their language. */
 typedef struct {
-    u16 level;                      /* shown from 1, saved from 0 */
-    u16 rest;                       /* not 0: the spirit cannot be chosen */
-    int points;
-} SavedSpirit;
-typedef struct {
     u8 state;                       /* 0: not on sale yet */
     u8 stock;
     u8 delivery;
@@ -389,10 +385,9 @@ enum {
     LANGUAGE_SPANISH, LANGUAGES
 };
 
-/* Memory and files. In spite of their names Task_Invoke and Task_InvokeLocked are part of the
- * allocator: they free. */
+/* Memory and files. */
 extern void Os_WaitForVBlank(void);                /* waits a moment */
-extern void Task_Invoke(void *block);
+extern void Memory_Free(void *block);
 extern void *File_Load(const char *path, int alignment, int group);
 
 typedef struct {
@@ -437,25 +432,7 @@ extern void Layer_SetSpriteMapping(int layer, int mapping);  /* the sprite mappi
  * <nitro/g2.h>. */
 
 /* A sprite as the hardware wants it; the size to copy is SPRITE_SIZE. */
-typedef struct Sprite {
-    union {
-        u32 attr01;
-        struct { u16 attr0, attr1; };
-        struct {
-            u32 y : 8, affineMode : 2, mode : 2, mosaic : 1, : 3;
-            u32 x : 9, : 7;
-        };
-    };
-    union {
-        struct {
-            u16 attr2;
-            u16 affine;
-        };
-        struct {
-            u32 tile : 10, priority : 2, palette : 4, : 16;
-        };
-    };
-} Sprite;
+#include "sprite_cell.h"
 #define SPRITE_SIZE 6
 #define ATTR01_X(x) (((x) & 0x1ff) << 16)
 #define ATTR01_Y(y) ((y) & 0xff)
@@ -474,15 +451,7 @@ typedef struct Sprite {
 #define ATTR2_PALETTE_MASK 0xf000
 #define ATTR2_PALETTE(n) ((n) << 12)
 
-/* Hands out sprite numbers while a frame is being built. */
-typedef struct SpriteManager {
-    int screen;
-    u16 first, last, next;
-    u16 firstAffine, lastAffine, nextAffine;
-    u16 id;
-    int copyWhole;
-    int unk18;
-} SpriteManager;                    /* 0x1c bytes */
+#include "game/sprite_manager.h"
 
 typedef struct {
     SpriteManager manager;
@@ -497,13 +466,6 @@ typedef struct AnimationBank {
     G2dAnimSequence *sequences;
 } AnimationBank;
 typedef G2dAnimSequence SpriteSequence;
-typedef struct {
-    u16 attr0, attr1, attr2;
-} CellPart;
-typedef struct SpriteCell {
-    u16 count, flags;
-    CellPart *parts;
-} SpriteCell;
 typedef struct G2dCellBank CellBank;
 
 /* Plays the frames of an animation. */
@@ -543,9 +505,6 @@ extern void *SpriteFile_LoadPalette(void **colours, char *path);     /* loads an
 extern void *SpriteFile_LoadAnimations(AnimationBank **bank, char *path);   /* loads an nanr file */
 extern void *SpriteFile_LoadCells(CellBank **bank, char *path);        /* loads an ncer file */
 extern void NNS_G2dInitAnimCtrl(AnimationControl *self); /* initialises */
-extern u32 NNS_G2dMakeCellToOams(Sprite *out, u32 count, const void *cell, void *matrix,
-        int *offset,
-    u16 idx, int dbl);
 
 /* The other way: whole sprite sets, and one list of sprites for each engine. */
 typedef struct SpriteFiles {

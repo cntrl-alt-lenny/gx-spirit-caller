@@ -20,7 +20,7 @@ extern void G2x_SetBGyAffine_(u32 reg, const struct Mtx22 *matrix, int centreX, 
         int y);
 extern void Ov002_EnableDuelStatus(Ov002DuelStatus *status, int enabled);
 extern char gOv002_MainBg2Transform[], gOv002_MainBg3Transform[], gOv002_SubBg2Transform[],
-        data_ov002_022d0fe4[];          /* the last one is the sub screen's BG3 */
+        gOv002_SubBg3Transform[];          /* the last one is the sub screen's BG3 */
 
 #define SET_LAYER(reg, y) \
     G2x_SetBGyAffine_((u32)(reg), (const struct Mtx22 *)matrix, 128, 28, 0, (y))
@@ -46,7 +46,7 @@ void Ov002_AnimateOpeningBanner(Ov002Banner *banner) {
     }
     frame = banner->step;
     if (frame <= 1) {
-        SET_LAYER(data_ov002_022d0fe4, 192);
+        SET_LAYER(gOv002_SubBg3Transform, 192);
     } else if (frame < 16) {
         int angle = (unsigned short)((frame << 16) / 16) >> 4;
         int scale;
@@ -55,7 +55,7 @@ void Ov002_AnimateOpeningBanner(Ov002Banner *banner) {
         scale = 65536 / (32 - frame);
         MTX_ScaleApply22(matrix, matrix, scale, scale);
         SET_LAYER(gOv002_MainBg2Transform, -68);
-        SET_LAYER(data_ov002_022d0fe4, -68);
+        SET_LAYER(gOv002_SubBg3Transform, -68);
         SHOW_PLANES(REG_DISPCNT, PLANE_BG2);
         SHOW_PLANES(REG_DB_DISPCNT, PLANE_BG3);
     } else if (frame < 40) {
@@ -65,7 +65,7 @@ void Ov002_AnimateOpeningBanner(Ov002Banner *banner) {
         SET_LAYER(gOv002_MainBg3Transform, -192);
         SHOW_PLANES(REG_DISPCNT, PLANE_BG2);
         SET_LAYER(gOv002_SubBg2Transform, -192);
-        SET_LAYER(data_ov002_022d0fe4, -68);
+        SET_LAYER(gOv002_SubBg3Transform, -68);
         SHOW_PLANES(REG_DB_DISPCNT, PLANE_BG3);
         brightness = (frame - 16) / 2 - 16;
         G2x_SetPlaneBrightness(&REG_BLDCNT, OTHER_PLANES, brightness);
@@ -97,7 +97,7 @@ void Ov002_AnimateOpeningBanner(Ov002Banner *banner) {
         } else {
             SET_LAYER(gOv002_SubBg2Transform, -192);
         }
-        SET_LAYER(data_ov002_022d0fe4, -subY);
+        SET_LAYER(gOv002_SubBg3Transform, -subY);
         SHOW_PLANES(REG_DISPCNT, PICTURE_PLANES);
         SHOW_PLANES(REG_DB_DISPCNT, PICTURE_PLANES);
         REG_BLDCNT = 0;

@@ -8,7 +8,7 @@ void Object3d_Init(int count) {
     void *objects;
 
     state->count = count;
-    objects = Task_PostLocked(size, 4, 0);
+    objects = Memory_AllocForGroup(size, 4, 0);
     state->objects = objects;
     Fill32(0, objects, state->count * sizeof(Object3d));
     Fill32(0, &gScriptCameraMatrix, sizeof(gScriptCameraMatrix));

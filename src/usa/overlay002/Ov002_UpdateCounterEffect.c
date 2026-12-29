@@ -42,7 +42,7 @@ int Ov002_UpdateCounterEffect(Ov002Animation *self) {
         Ov002BoardLocation selection = self->selected;
         entry = Ov002_FetchBoardCardEntry(&gOv002_BoardView.entries, selection.player, selection.area,
                 selection.index);
-        Ov002SpriteEffect *array = gOv002_SpriteEffects;
+        Ov002SpriteEffect *array = gOv002_SpriteEffects.slots;
         int rotationFlag = entry->location.battlePosition ? 0x200 : 0;
         int lowFlags = magnitude | (decrease ? 0x100 : 0);
         int modeFlag = self->counterKind == 2 ? 0x400 : 0;
@@ -56,7 +56,7 @@ int Ov002_UpdateCounterEffect(Ov002Animation *self) {
         break;
     }
     case 1: {
-        Ov002SpriteEffect *p = gOv002_SpriteEffects;
+        Ov002SpriteEffect *p = gOv002_SpriteEffects.slots;
         if (((unsigned short)self->argument >> 8) & 255) {
             if (self->timer == 27) {
                 Sound_PlayEffect(0x58, -1, 0, 1);

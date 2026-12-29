@@ -1,14 +1,14 @@
 #include "../../game/cps.h"
 
-extern char data_020ff3b0[];
-extern int data_020ff318;
-extern u8 data_020ff330[128];
+extern char gDwcHttpRootKey_VeriSignClass3G2Name[];
+extern int gDwcHttpRootKey_VeriSignClass3G2Exponent;
+extern u8 gDwcHttpRootKey_VeriSignClass3G2Modulus[128];
 
 CpsSslPublicKey gDwcHttpRootKey_VeriSignClass3G2 = {
-    data_020ff3b0, sizeof(data_020ff330), data_020ff330, 3, (u8 *)&data_020ff318,
+    gDwcHttpRootKey_VeriSignClass3G2Name, sizeof(gDwcHttpRootKey_VeriSignClass3G2Modulus), gDwcHttpRootKey_VeriSignClass3G2Modulus, 3, (u8 *)&gDwcHttpRootKey_VeriSignClass3G2Exponent,
 };
 
-u8 data_020ff330[128] = {
+u8 gDwcHttpRootKey_VeriSignClass3G2Modulus[128] = {
     0xcc, 0x5e, 0xd1, 0x11, 0x5d, 0x5c, 0x69, 0xd0, 0xab, 0xd3, 0xb9, 0x6a,
     0x4c, 0x99, 0x1f, 0x59, 0x98, 0x30, 0x8e, 0x16, 0x85, 0x20, 0x46, 0x6d,
     0x47, 0x3f, 0xd4, 0x85, 0x20, 0x84, 0xe1, 0x6d, 0xb3, 0xf8, 0xa4, 0xed,

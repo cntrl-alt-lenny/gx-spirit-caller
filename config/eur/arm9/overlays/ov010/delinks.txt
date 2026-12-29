@@ -416,7 +416,7 @@ src/overlay010/gOv010_LanguageMark.c:
     complete
     .data start:0x021b8c14 end:0x021b8c20
 
-src/overlay010/bss/data_ov010_bss.s:
+src/overlay010/gOv010_ScrollBarDestructor.c:
     complete
     .bss start:0x021b8c20 end:0x021b8c2c
 
@@ -424,7 +424,7 @@ src/overlay010/gOv010_ScrollBar.c:
     complete
     .bss start:0x021b8c2c end:0x021b8cd0
 
-src/overlay010/bss/data_ov010_bss_2.s:
+src/overlay010/gOv010_PaletteProxy.c:
     complete
     .bss start:0x021b8cd0 end:0x021b8d08
 

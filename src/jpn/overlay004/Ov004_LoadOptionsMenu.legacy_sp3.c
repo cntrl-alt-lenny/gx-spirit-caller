@@ -38,7 +38,7 @@ void Ov004_LoadOptionsMenu(void) {
         src = &palettes[6];
         dst = &palettes[2];
         for (i = 0; i < 2; i++) {
-            func_02094688(src, dst, sizeof(Palette));
+            MI_CpuCopyBytes(src, dst, sizeof(Palette));
             src++;
             dst++;
         }

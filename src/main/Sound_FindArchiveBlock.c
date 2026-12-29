@@ -15,7 +15,7 @@ SoundArcBlock *Sound_FindArchiveBlock(int id) {
         }
     }
 
-    list = gSoundArchiveBlocks;
+    list = &gSoundArchiveBlocks;
     block = 0;
     while ((block = NNS_FndGetNextListObject(list, block)) != 0 && block->id != id) {
     }

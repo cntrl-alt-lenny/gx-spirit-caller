@@ -12,7 +12,7 @@ int Ov014_FreePlayerSprites(CharaMakePlayer *player) {
     VBlank_ClearCallback();
     for (i = 0; i < 2; i++) {
         if (gOv014_PlayerPalettes[i] != 0) {
-            Task_InvokeLocked(gOv014_PlayerPalettes[i]);
+            Memory_FreeBlock(gOv014_PlayerPalettes[i]);
         }
     }
     return 1;

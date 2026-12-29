@@ -205,6 +205,6 @@ int Ov006_DrawPopupSections(Popup *popup) {
     load.tileOffset = -1;
     load.paletteOffset = popup->textPalette * PALETTE_SIZE;
     GraphicsLoad_Run(&load);
-    Task_Invoke(file);
+    Memory_Free(file);
     return 1;
 }

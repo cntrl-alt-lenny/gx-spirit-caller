@@ -1,4 +1,9 @@
-/* The step-sign-aware clamp is what distinguishes this from
+/* 22 ARM instructions, 0x58 bytes. Same SoundRamp (game/sound_ramp.h)
+ * as Sound_StartRamp, but returns int (0 = snapped-already, 1 = ramp
+ * computed) and knows about **signed** deltas — when Div rounds a
+ * tiny negative delta to 0, the clamp goes to -1 rather than +1.
+ *
+ * The step-sign-aware clamp is what distinguishes this from
  * Sound_StartRamp's step-is-always-positive clamp: here the ramp can
  * run in either direction, and the smallest meaningful step shares
  * the sign of delta.

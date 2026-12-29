@@ -4,7 +4,8 @@
 
 extern signed char gSoundStreamChannelsUsed[];
 extern int Snd_IsCaptureActive(void);
-extern int NNS_SndStrmAllocChannel(void *stream, int count, unsigned char *channels);
+struct SndStrm;
+extern int NNS_SndStrmAllocChannel(struct SndStrm *stream, int count, unsigned char *channels);
 
 int Sound_AllocStreamChannels(SoundStreamPlayer *player) {
     unsigned int c;
@@ -46,5 +47,6 @@ int Sound_AllocStreamChannels(SoundStreamPlayer *player) {
         player->hwChannel[0] = 0xff;
         return 0;
     }
-    return NNS_SndStrmAllocChannel(player->strm, player->channelCount, player->hwChannel) != 0;
+    return NNS_SndStrmAllocChannel((struct SndStrm *)player->strm, player->channelCount,
+            player->hwChannel) != 0;
 }

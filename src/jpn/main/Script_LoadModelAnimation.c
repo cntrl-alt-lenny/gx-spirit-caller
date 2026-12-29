@@ -4,7 +4,7 @@
 
 #include "../game/script_objects.h"
 
-extern void Task_Invoke(void *block);
+extern void Memory_Free(void *block);
 extern void *Object3d_LoadFile(const char *path);
 extern int Object3d_FreeNodeAnimation(void *block);
 extern int Object3d_FreeMatrixTracks(MatrixTracks *tracks);
@@ -31,7 +31,7 @@ int Script_LoadModelAnimation(ScriptModel *model, int slot, u32 flags,
 
     slot = (signed char)slot;
     if (slot >= 0 && resources->animationFiles[slot] != 0) {
-        Task_Invoke(resources->animationFiles[slot]);
+        Memory_Free(resources->animationFiles[slot]);
         resources->animationFiles[slot] = 0;
     }
     if (resources->borrowed) {

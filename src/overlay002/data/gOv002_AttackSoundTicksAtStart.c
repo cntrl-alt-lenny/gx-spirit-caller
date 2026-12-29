@@ -1,3 +1,3 @@
-/* 4-byte scalar in .data. */
+#include "game/ov002_animation.h"
 
-int gOv002_AttackSoundTicksAtStart = 0xffff0000;
+short gOv002_AttackSoundTicksAtStart[2] = { 0, -1 };

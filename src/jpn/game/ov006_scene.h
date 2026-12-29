@@ -14,6 +14,22 @@ typedef struct {
     int option;                     /* see the scene */
 } CardScene;
 
+/* scene.option: the recipes start with their list, not with their menu. */
+typedef struct {
+    CardScene scene;
+    int use;                        /* 0x10: USE_... */
+    int recipeKind;                 /* RECIPE_..., or -1 when the link was lost */
+    int recipeNumber;
+} RecipeView;                       /* 0x1c bytes */
+extern RecipeView gOv006_RecipeView;
+
+/* scene.option: returning from the card page restores the pack position. */
+typedef struct {
+    CardScene scene;
+    int pack;                       /* 0 for all cards */
+} CardList;                         /* 0x14 bytes */
+extern CardList gOv006_CardList;
+
 /* The fonts: one bit for each. FONT_IN_MEMORY goes to gOv006_FontMemory. */
 enum { FONT_IN_MEMORY = 0x4, FONTS = 0xa0, FONTS_NOT_JAPANESE = 0xa2 };
 #define MUSIC 0x24                  /* that of all these scenes */

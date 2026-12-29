@@ -15,5 +15,5 @@ void create_master_secret(CpsSsl *ssl) {
     create_ms_sub(buf + 1 * CPS_MD5_SIZE, gSslMasterSecretLabel2, (char *)ssl);
     create_ms_sub(buf + 2 * CPS_MD5_SIZE, gSslMasterSecretLabelCcc, (char *)ssl);
 
-    func_02094688(buf, ssl->masterSecret, CPS_SSL_SECRET_SIZE);
+    MI_CpuCopyBytes(buf, ssl->masterSecret, CPS_SSL_SECRET_SIZE);
 }

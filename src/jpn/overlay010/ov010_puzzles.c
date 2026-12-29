@@ -589,7 +589,7 @@ int Ov010_InitPuzzles(void) {
             puzzles->textOffsets[i] = size;
             size = (size + Strlen(GameText_Get(i + FIRST_TEXT)) + 4) & ~3;
         }
-        puzzles->texts = Task_PostLocked(size, 4, 0);
+        puzzles->texts = Memory_AllocForGroup(size, 4, 0);
         Fill32(0, puzzles->texts, size);
         ids = difficultyIds;
         size = 0;
@@ -597,7 +597,7 @@ int Ov010_InitPuzzles(void) {
             puzzles->difficultyOffsets[i] = size;
             size = (size + Strlen(GameText_Get(ids.ids[i])) + 4) & ~3;
         }
-        puzzles->difficulties = Task_PostLocked(size, 4, 0);
+        puzzles->difficulties = Memory_AllocForGroup(size, 4, 0);
         Fill32(0, puzzles->difficulties, size);
         for (i = 0; i < TEXTS; i++) {
             STD_CopyString(puzzles->texts + puzzles->textOffsets[i],
@@ -1027,8 +1027,8 @@ int Ov010_FinishPuzzles(void) {
     }
     Ov005_FreeTreeList(puzzles->list);
     Ov005_FreeTree(puzzles->tree);
-    Task_InvokeLocked(puzzles->texts);
-    Task_InvokeLocked(puzzles->difficulties);
+    Memory_FreeBlock(puzzles->texts);
+    Memory_FreeBlock(puzzles->difficulties);
     return 1;
 }
 

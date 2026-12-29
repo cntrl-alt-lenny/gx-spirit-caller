@@ -18,7 +18,7 @@ static inline int contains(Ov002SpriteEffect *p, int i) {
 int Ov002_UpdateMonsterShuffleEffect(Ov002Animation *self) {
     switch (self->step) {
     case 0: {
-        Ov002SpriteEffect *p = gOv002_SpriteEffects;
+        Ov002SpriteEffect *p = gOv002_SpriteEffects.slots;
         self->monsterPlayer = (unsigned short)self->packed;
         self->monsterMask = (unsigned short)(self->packed >> 16);
         Ov002_StartSpriteEffect(p, 0x4a, (self->monsterMask & 0xff) |
@@ -30,7 +30,7 @@ int Ov002_UpdateMonsterShuffleEffect(Ov002Animation *self) {
         break;
     }
     case 1: {
-        Ov002SpriteEffect *p = gOv002_SpriteEffects;
+        Ov002SpriteEffect *p = gOv002_SpriteEffects.slots;
         if (self->timer == 60) {
             self->hideMonsters = 0;
             Sound_PlayEffect(0x33, -1, 0, 1);

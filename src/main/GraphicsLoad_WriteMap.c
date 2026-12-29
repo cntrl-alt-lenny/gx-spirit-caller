@@ -20,7 +20,7 @@ void GraphicsLoad_WriteMap(GraphicsLoadRequest *load, BackgroundBlock *block) {
     if (block->mapSize == 0) {
         return;
     }
-    scratch = (u16 *)Task_PostLocked(0x2000, 4, 0);
+    scratch = (u16 *)Memory_AllocForGroup(0x2000, 4, 0);
     paletteShift = load->largePalette ? 9 : 5;
     map.tiles = src;
     DC_FlushRange(src, block->mapSize);
@@ -69,5 +69,5 @@ void GraphicsLoad_WriteMap(GraphicsLoadRequest *load, BackgroundBlock *block) {
                 load->y) + load->x), entryBytes * (load->right - load->left));
         }
     }
-    Task_InvokeLocked(scratch);
+    Memory_FreeBlock(scratch);
 }

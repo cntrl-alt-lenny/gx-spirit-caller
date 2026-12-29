@@ -29,7 +29,7 @@ void PMi_CommonCallback(int unused, unsigned int word, int error) {
     } else if (command == PM_SLEEP_START) {
         gPMi_SleepStartReceived = 1;
     } else if (command == 0x62) {
-        data_021a83d4 = 1;
+        gPMi_Command62Received = 1;
     } else if (command == PM_GET_LED_PATTERN) {
         if (gPmiWork.ledPattern != 0) {
             *gPmiWork.ledPattern = result;

@@ -169,7 +169,7 @@ extern int  Ov002_CanTargetSlot(struct Ov002Effect *effect, int player, int slot
 extern int  Ov002_IsSlotUnaffectedByEffect(struct Ov002Effect *effect, int player, int slot); /* [member1] */
 
 /* command sink: r0 = command id, r1..r3 = (often packed) payload.          */
-extern int  Ov002_StartScreenCommand(int command, int args, int b, int c);   /* [member1] */
+#include "game/ov002_screen_command.h"
 
 /* list sink: (player, kind=13, 0) is the dominant call shape.              */
 extern void Ov002_AddToCardList(int player, int area, int sourceIndex);            /* [member2] */

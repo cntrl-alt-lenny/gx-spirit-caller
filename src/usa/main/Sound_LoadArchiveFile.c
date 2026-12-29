@@ -35,7 +35,7 @@ void *Sound_LoadArchiveFile(int fileId, int type, int flags) {
             return 0;
         }
 
-        block = Sound_AllocateArchiveBlock(data_0219b250, size + SOUND_BLOCK_HEADER_SIZE,
+        block = Sound_AllocateArchiveBlock(gSoundArchiveHeap, size + SOUND_BLOCK_HEADER_SIZE,
                                            direction << 5);
         if (block == 0) {
             return 0;
@@ -58,7 +58,7 @@ void *Sound_LoadArchiveFile(int fileId, int type, int flags) {
             block->state = SOUND_BLOCK_READY;
             NNS_SndArcSetFileAddress(fileId, SOUND_BLOCK_DATA(block));
         }
-        NNS_FndAppendListObject(gSoundArchiveBlocks, block);
+        NNS_FndAppendListObject(&gSoundArchiveBlocks, block);
     }
 
     gSoundLoadState.requestFlags = 0x81;

@@ -3,11 +3,7 @@
 #include <runtime/stdio.h>
 #include <runtime/string.h>
 
-typedef struct {
-    short id;
-    u8 opposingAttack, ownAttack, opposingDefence, ownDefence;
-    u16 flags;
-} MiniMonster;
+#include "../game/ov002_mini_monster.h"
 extern char *Ov002_GetMiniMonsterInfo(int unused, int cardId, int allowFallback, int player,
         int slot);
 extern int gOv002_MiniMonsterFrameOrder3[], gOv002_MelchidFrameSequence[], gOv002_MiniMonsterDefaultFrames[];
@@ -33,7 +29,7 @@ int Ov002_MakeMiniMonsterPath(Ov002Animation *effects, int id, int attackPositio
     int frame;
 
     entry = (MiniMonster *)Ov002_GetMiniMonsterInfo((int)effects, id, 1, player, slotOrForced);
-    if (attackPosition == 0 && (entry->flags & 1)) {
+    if (attackPosition == 0 && (entry->flags & MINI_USE_ATTACK)) {
         slotOrForced = 1;
     } else {
         slotOrForced = 0;
@@ -41,12 +37,12 @@ int Ov002_MakeMiniMonsterPath(Ov002Animation *effects, int id, int attackPositio
     if (attackPosition != 0 || slotOrForced != 0) {
         if (opposing != 0) {
             int flags = entry->flags;
-            if (flags & 4) {
+            if (flags & MINI_FIXED_ATTACK) {
                 if (effects->tick % 40 == 0) {
                     sprintf(suffix, gOv002_MiniMonsterFixedAttackSuffix);
                     result = 256;
                 }
-            } else if (flags & 16) {
+            } else if (flags & MINI_OPPOSING_ATTACK_CYCLE) {
                 if (effects->tick % 40 == 0) {
                     sprintf(suffix, gOv002_MiniMonsterOpposingAttackSuffix);
                     result = effects->tick / 40 % 2 + 256;
@@ -85,22 +81,22 @@ int Ov002_MakeMiniMonsterPath(Ov002Animation *effects, int id, int attackPositio
                         break;
                     }
                     if (frame >= 0) {
-                        if (slotOrForced != 0 && (flags & 2)) {
+                        if (slotOrForced != 0 && (flags & MINI_FIRST_FRAME)) {
                             frame = 0;
                         }
                         sprintf(suffix, gOv002_MiniMonsterOpposingAttackFormat, frame + 1);
-                        if (frame == 0 && (entry->flags & 2)) {
+                        if (frame == 0 && (entry->flags & MINI_FIRST_FRAME)) {
                             strcat(suffix, gOv002_MiniMonsterFirstFrameSuffix);
                         }
                         result = 0;
                     }
                 } else if (effects->tick % 40 == 0) {
                     frame = effects->tick / 40 % count;
-                    if (slotOrForced != 0 && (flags & 2)) {
+                    if (slotOrForced != 0 && (flags & MINI_FIRST_FRAME)) {
                         frame = 0;
                     }
                     sprintf(suffix, gOv002_MiniMonsterOpposingAttackFormat, count == 1 ? frame : frame + 1);
-                    if (frame == 0 && (entry->flags & 2)) {
+                    if (frame == 0 && (entry->flags & MINI_FIRST_FRAME)) {
                         strcat(suffix, gOv002_MiniMonsterFirstFrameSuffix);
                     }
                     result = 0;
@@ -108,12 +104,12 @@ int Ov002_MakeMiniMonsterPath(Ov002Animation *effects, int id, int attackPositio
             }
         } else {
             int flags = entry->flags;
-            if (flags & 4) {
+            if (flags & MINI_FIXED_ATTACK) {
                 if (effects->tick % 40 == 0) {
                     sprintf(suffix, gOv002_MiniMonsterFixedAttackSuffix);
                     result = 257;
                 }
-            } else if (flags & 32) {
+            } else if (flags & MINI_OWN_ATTACK_CYCLE) {
                 if (effects->tick % 40 == 0) {
                     sprintf(suffix, gOv002_MiniMonsterOwnAttackCycleSuffix);
                     result = effects->tick / 40 % 2 + 256;
@@ -152,22 +148,22 @@ int Ov002_MakeMiniMonsterPath(Ov002Animation *effects, int id, int attackPositio
                         break;
                     }
                     if (frame >= 0) {
-                        if (slotOrForced != 0 && (flags & 2)) {
+                        if (slotOrForced != 0 && (flags & MINI_FIRST_FRAME)) {
                             frame = 0;
                         }
                         sprintf(suffix, gOv002_MiniMonsterOwnAttackFormat, frame + 1);
-                        if (frame == 0 && (entry->flags & 2)) {
+                        if (frame == 0 && (entry->flags & MINI_FIRST_FRAME)) {
                             strcat(suffix, gOv002_MiniMonsterFirstFrameSuffix);
                         }
                         result = 0;
                     }
                 } else if (effects->tick % 40 == 0) {
                     frame = effects->tick / 40 % count;
-                    if (slotOrForced != 0 && (flags & 2)) {
+                    if (slotOrForced != 0 && (flags & MINI_FIRST_FRAME)) {
                         frame = 0;
                     }
                     sprintf(suffix, gOv002_MiniMonsterOwnAttackFormat, count == 1 ? frame : frame + 1);
-                    if (frame == 0 && (entry->flags & 2)) {
+                    if (frame == 0 && (entry->flags & MINI_FIRST_FRAME)) {
                         strcat(suffix, gOv002_MiniMonsterFirstFrameSuffix);
                     }
                     result = 0;
@@ -176,12 +172,12 @@ int Ov002_MakeMiniMonsterPath(Ov002Animation *effects, int id, int attackPositio
         }
     } else {
         if (opposing != 0) {
-            if (entry->flags & 8) {
+            if (entry->flags & MINI_FIXED_DEFENCE) {
                 if (effects->tick % 40 == 0) {
                     sprintf(suffix, gOv002_MiniMonsterDefenceSuffix);
                     result = 256;
                 }
-            } else if (entry->flags & 64) {
+            } else if (entry->flags & MINI_OPPOSING_DEFENCE_CYCLE) {
                 if (effects->tick % 40 == 0) {
                     sprintf(suffix, gOv002_MiniMonsterOpposingDefenceSuffix);
                     result = effects->tick / 40 % 2 + 256;
@@ -201,12 +197,12 @@ int Ov002_MakeMiniMonsterPath(Ov002Animation *effects, int id, int attackPositio
                 }
             }
         } else {
-            if (entry->flags & 8) {
+            if (entry->flags & MINI_FIXED_DEFENCE) {
                 if (effects->tick % 40 == 0) {
                     sprintf(suffix, gOv002_MiniMonsterDefenceSuffix);
                     result = 257;
                 }
-            } else if (entry->flags & 128) {
+            } else if (entry->flags & MINI_OWN_DEFENCE_CYCLE) {
                 if (effects->tick % 40 == 0) {
                     sprintf(suffix, gOv002_MiniMonsterOwnDefenceAlt);
                     result = effects->tick / 40 % 2 + 256;

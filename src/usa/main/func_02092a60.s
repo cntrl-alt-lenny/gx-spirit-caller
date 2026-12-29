@@ -4,7 +4,7 @@
 
         .text
         .extern gOsExtendedArenaEnabled
-        .extern data_027e0000
+        .extern gDtcmStart
         .extern OS_GetConsoleType
         .global Os_GetInitialArenaHigh
         .arm
@@ -89,7 +89,7 @@ Os_GetInitialArenaHigh:
     bx lr
 _LIT0: .word 0x023e0000
 _LIT1: .word gOsExtendedArenaEnabled
-_LIT2: .word data_027e0000
+_LIT2: .word gDtcmStart
 _LIT3: .word 0x00000000
 _LIT4: .word 0x00000400
 _LIT5: .word 0x027e0620

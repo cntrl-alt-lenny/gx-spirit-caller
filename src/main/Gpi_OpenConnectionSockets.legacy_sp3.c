@@ -7,7 +7,8 @@
 static inline void clear_addr(void *p) { int *dst = p; dst[0] = 0; dst[1] = 0; }
 typedef struct HostEntry { char *name; char **aliases; unsigned short addrtype, length; unsigned int **addr_list; } HostEntry;
 extern int Gs_OpenSocket(int family, int type, int protocol);
-extern int Gs_SetSocketBlocking(void *self, int flag);
+struct Socket;
+extern int Gs_SetSocketBlocking(struct Socket *self, int flag);
 extern int Gs_BindSocket(int sock, SocketAddress *addr, unsigned char len);
 extern int Gs_ListenOnSocket(int sock, int backlog);
 extern int Gs_GetSocketAddress(int a, SocketAddress *b, int *c);
@@ -27,7 +28,7 @@ int Gpi_OpenConnectionSockets(GpConnection **connection, GpOperation *operation)
         c->peerSocket = Gs_OpenSocket(2, 1, 0);
         socket = c->peerSocket;
         if (socket == -1) FAIL(gGpiSocketCreateError)
-        if (Gs_SetSocketBlocking((void *)socket, 0) == 0) FAIL(gGpiSocketNonBlockingError)
+        if (Gs_SetSocketBlocking((struct Socket *)socket, 0) == 0) FAIL(gGpiSocketNonBlockingError)
         clear_addr(&addr);
         addr.family = 2;
         if (Gs_BindSocket(c->peerSocket, &addr, 8) == -1) FAIL(gGpiSocketBindError)
@@ -42,7 +43,7 @@ int Gpi_OpenConnectionSockets(GpConnection **connection, GpOperation *operation)
     c->socket = Gs_OpenSocket(2, 1, 0);
     socket = c->socket;
     if (socket == -1) FAIL(gGpiSocketCreateError)
-    if (Gs_SetSocketBlocking((void *)socket, 0) == 0) FAIL(gGpiSocketNonBlockingError)
+    if (Gs_SetSocketBlocking((struct Socket *)socket, 0) == 0) FAIL(gGpiSocketNonBlockingError)
     host = SOC_GetHostByName(gGpiConnectionServerHost);
     if (host == 0) FAIL(gGpiConnectionHostError)
     clear_addr(&addr);

@@ -7,7 +7,7 @@
 #define FIRST_RECORD_SIZE 0x330
 
 extern unsigned short Card_GetIndex(int id);
-extern void *Task_PostLocked(int size, int alignment, int group);
+extern void *Memory_AllocForGroup(int size, int alignment, int group);
 extern int File_Read(FsFile *file, void *dst, int length);
 extern char gCardTexture16Path[];            /* "card/CARD_5tx16.bin" */
 
@@ -22,7 +22,7 @@ void *Card_LoadTexture16(int card) {
 
     FS_InitFile(&file);
     FS_OpenFile(&file, gCardTexture16Path);
-    record = Task_PostLocked(size, 4, 0);
+    record = Memory_AllocForGroup(size, 4, 0);
     FS_SeekFile(&file, offset + extra, 0);
     File_Read(&file, record, size);
     FS_CloseFile(&file);

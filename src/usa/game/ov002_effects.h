@@ -12,11 +12,11 @@ enum { FIRST_LINK_KIND = 6, FIRST_ATTACHMENT_KIND = 10, CAPTURE_LINK = 13 };
 #define ROW_BYTES(player) ((char *)&DUEL.players[(player) & 1])
 
 /* Interior labels used for walks that start at the chain head or the node table. */
-extern char data_ov002_022cd3e2[];
-extern char data_ov002_022d0172[];
+extern char gOv002_SavedBattleSlots_Chain[];
+extern char gOv002_DuelCardRecords_Chain[];
 extern Ov002Node gOv002_Duel_EffectNodes[];
-#define SAVED_CHAIN(side) (*(u16 *)(data_ov002_022cd3e2 + SLOT_OFFSET(side)))
-#define COPY_CHAIN(copy) (*(u16 *)(data_ov002_022d0172 + (copy) * (int)sizeof(Ov002CardRecord)))
+#define SAVED_CHAIN(side) (*(u16 *)(gOv002_SavedBattleSlots_Chain + SLOT_OFFSET(side)))
+#define COPY_CHAIN(copy) (*(u16 *)(gOv002_DuelCardRecords_Chain + (copy) * (int)sizeof(Ov002CardRecord)))
 
 int Ov002_FindFreeEffectNode(int unused);
 void Ov002_DeleteEffectNode(int index);

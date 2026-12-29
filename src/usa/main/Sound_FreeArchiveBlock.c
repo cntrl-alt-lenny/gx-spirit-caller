@@ -37,5 +37,5 @@ void Sound_FreeArchiveBlock(void *memory, int unregister) {
             break;
         }
     }
-    NNS_FndFreeToExpHeap(data_0219b250, memory);
+    NNS_FndFreeToExpHeap(gSoundArchiveHeap, memory);
 }

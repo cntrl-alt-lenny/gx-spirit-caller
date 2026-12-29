@@ -11,7 +11,7 @@ enum { TILE_ROW = 128 };            /* bytes of the four tiles that are copied t
 extern void *File_Load(const char *path, int alignment, int group);
 struct GraphicsFile;
 extern char *GraphicsFile_GetSpriteTiles(struct GraphicsFile *file);
-extern void Task_Invoke(void *block);
+extern void Memory_Free(void *block);
 extern s8 gOv002_StatusPhasePathFormat[], gOv002_SmallPhasePathFormat[];
 
 /* Loads the picture of a phase, which depends on whose turn it is, and its small label. */
@@ -41,7 +41,7 @@ void Ov002_LoadStatusPhase(Ov002StatusPanel *self, int phase) {
     load.tileOffset = 0x2e80;
     load.paletteOffset = -1;                /* no palette */
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
     OS_SPrintf(path, gOv002_SmallPhasePathFormat, labelNames.names[phase]);
     load.file = File_Load((char *)path, 4, 0);
     tiles = GraphicsFile_GetSpriteTiles(load.file);
@@ -52,5 +52,5 @@ void Ov002_LoadStatusPhase(Ov002StatusPanel *self, int phase) {
                     (int *)(OBJ_TILES + (row * 2 + column) * TILE_ROW) + 0x2980 / 4, TILE_ROW);
         }
     }
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
 }

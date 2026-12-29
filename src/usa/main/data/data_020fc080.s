@@ -6,271 +6,271 @@
 
         .section .data
 
-        .extern data_020faf60
-        .extern data_020fc5d4
+        .extern gRecipeListSprites
+        .extern gRecipeListCardsSpriteDispatch
         .extern data_020fc500
 
         .global gRecipeListCardsScript
 gRecipeListCardsScript:
         .byte 0x00, 0x00, 0x00, 0xf1
-        .word data_020fc478
+        .word gRecipeListCardsSpriteCommands0
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00
-        .word data_020fc4c4
+        .word gRecipeListCardsSpriteCommands1
         .byte 0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xf0
 
-        .global data_020fc478
-data_020fc478:
+        .global gRecipeListCardsSpriteCommands0
+gRecipeListCardsSpriteCommands0:
         .byte 0x20, 0x10, 0x00, 0xfa, 0x01, 0x00, 0x00, 0x00
         .byte 0x00, 0x00, 0x00, 0x87, 0x00, 0x00, 0x00, 0x80
-        .word data_020faf60
+        .word gRecipeListSprites
         .byte 0x00, 0x00, 0x00, 0x88, 0x00, 0x00, 0x00, 0x6d
         .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x85
         .byte 0x00, 0x00, 0x00, 0x80, 0x00, 0x02, 0x00, 0x00
@@ -279,11 +279,11 @@ data_020fc478:
         .byte 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0xf2
         .byte 0x00, 0x00, 0x00, 0x86, 0x00, 0x00, 0x00, 0xf0
 
-        .global data_020fc4c4
-data_020fc4c4:
+        .global gRecipeListCardsSpriteCommands1
+gRecipeListCardsSpriteCommands1:
         .byte 0x20, 0x10, 0x00, 0xfa, 0x01, 0x00, 0x00, 0x00
         .byte 0x00, 0x00, 0x00, 0x87, 0x00, 0x00, 0x00, 0x10
-        .word data_020fc5d4
+        .word gRecipeListCardsSpriteDispatch
         .byte 0x01, 0x00, 0x00, 0x8d, 0x00, 0x00, 0x00, 0x88
 
         .global data_020fc4e0

@@ -4,7 +4,7 @@
 extern int Ov002_TributeOwnSlots(int player, int mask);
 extern int Ov002_EffectFitsUnmarkedSlot(Ov002Effect *effect, int player, int slot);
 extern int Ov002_IsTargetPicked(void);
-extern int Ov002_StartScreenCommand(int command, int args, int, int);
+#include "game/ov002_screen_command.h"
 
 int Ov002_StartChooseTwoOrThreeTributes(Ov002Effect *effect) {
     int required = 2;

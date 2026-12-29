@@ -12,7 +12,7 @@ extern void Ov002_AddToGrave(const Ov002CardWord *card);
 extern void Ov002_AddToRemoved(const Ov002CardWord *card, int value);
 extern void *Ov002_GetCardWord(int player, int area, int index);
 extern int Ov002_GetRawCardIdAt(int player, int area, int index);
-extern int Ov002_StartScreenCommand(int command, ...);
+#include "game/ov002_screen_command.h"
 
 void Ov002_CommandSetUpCard(void) {
     int player, area, offset, cardId, flags, copy;

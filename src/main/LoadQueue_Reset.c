@@ -1,6 +1,6 @@
 #include "game/script_state.h"
 
-extern void Task_Invoke(void *block);
+extern void Memory_Free(void *block);
 
 /* The original advances the end of the ring, so it only frees data at the front. */
 int LoadQueue_Reset(void) {
@@ -12,7 +12,7 @@ int LoadQueue_Reset(void) {
         do {
             entry = &shared->loads[index];
             if (entry->data != 0) {
-                Task_Invoke(entry->data);
+                Memory_Free(entry->data);
                 entry->data = 0;
             }
             shared->loadEnd++;

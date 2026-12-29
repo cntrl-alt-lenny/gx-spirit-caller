@@ -2,7 +2,7 @@
 #include "game/ov002_battle.h"
 
 extern Ov002BattleDamage gOv002_BattleDamage[];
-extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
+#include "game/ov002_screen_command.h"
 
 void Ov002_CommandCancelBattleDamage(void) {
     int player = COMMAND_PLAYER;

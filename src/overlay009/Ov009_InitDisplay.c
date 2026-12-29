@@ -20,7 +20,7 @@ int Ov009_InitDisplay(Display *display) {
     load.paletteOffset = 0;
     load.extendedSlot = 3;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
 
     GraphicsLoad_Init(&load);
     load.file = File_Load(gOv009_PathCursorUe, 4, 0);
@@ -29,7 +29,7 @@ int Ov009_InitDisplay(Display *display) {
     load.tileOffset = 0;
     load.paletteOffset = 4 * PALETTE_SIZE;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
 
     files = gOv009_DisplayFiles;
     Sprite_DoNothing();

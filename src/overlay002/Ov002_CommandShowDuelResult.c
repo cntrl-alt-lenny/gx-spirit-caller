@@ -8,7 +8,7 @@ struct Ov002Cd73c {
 };
 extern struct Ov002Cd73c gOv002_DuelInfo;
 
-extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
+#include "game/ov002_screen_command.h"
 extern int Ov002_IsScreenCommandBusy(int screen);
 
 /* Winner codes 1 and 2 are relative to the console that sent the result. */

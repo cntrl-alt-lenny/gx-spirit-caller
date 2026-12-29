@@ -678,12 +678,9 @@ extern void Ov011_GetRandomFreeTile(int *x, int *y);
 
 /* Of main */
 extern DuelistState *Duelist_GetState(int duelist);
-typedef struct {
-    u8 area;                        /* AREA_ */
-    short x, y;                       /* pixels */
-} StoryEvent;
+#include "map_marks.h"
 extern int SysWork_GetNextMapMark(int start); /* the next event from this one on; 0: none */
-extern StoryEvent *MapMark_GetEntry(int idx);
+extern const MapMark *MapMark_GetEntry(int idx);
 typedef struct {
     u32 : 20;
     u32 spot : 4, : 8;              /* the duelist is only there; 0: anywhere */

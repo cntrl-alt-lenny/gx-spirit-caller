@@ -1,4 +1,4 @@
-extern void Task_InvokeLocked(void *block);
+extern void Memory_FreeBlock(void *block);
 
 typedef struct {
     char _pad_00[0x14];
@@ -13,6 +13,6 @@ void Object3d_Finish(void) {
     if (objects == 0) {
         return;
     }
-    Task_InvokeLocked(objects);
+    Memory_FreeBlock(objects);
     gObject3dState.objects = 0;
 }

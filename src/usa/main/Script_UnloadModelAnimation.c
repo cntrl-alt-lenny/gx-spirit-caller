@@ -2,7 +2,7 @@
 
 extern int Object3d_FreeNodeAnimation(void *block);
 extern int Object3d_FreeMatrixTracks(MatrixTracks *tracks);
-extern void Task_Invoke(void *block);
+extern void Memory_Free(void *block);
 
 /* Takes the node and matrix animations (flags: ANIMATE_*) off the 3D object. Then it frees the file
  * of the slot, but not the model's own archive (slot -1) or a file of another model. */
@@ -33,7 +33,7 @@ int Script_UnloadModelAnimation(ScriptModel *model, int slot, u32 flags) {
         resources->object->matrixTracks = 0;
     }
     if (!resources->borrowed && slot >= 0 && resources->animationFiles[slot] != 0) {
-        Task_Invoke(resources->animationFiles[slot]);
+        Memory_Free(resources->animationFiles[slot]);
         resources->animationFiles[slot] = 0;
     }
     return 1;

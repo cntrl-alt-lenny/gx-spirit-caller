@@ -1,20 +1,22 @@
 #include "ov004_wifi.h"
-#include <nitro/fs.h>
+#include "game/fs_file.h"
 
-extern u32 Mb_GetGameBufferSize(CardFile *file);
-extern int Mb_LoadGameImage(CardFile *file, void *image, u32 size);
-extern int Mb_RegisterGame(const DownloadProgram *in, u8 *file);
+typedef struct FsFile MbFile;
+struct MbImage;
+extern u32 Mb_GetGameBufferSize(struct FsFile *file);
+extern int Mb_LoadGameImage(MbFile *file, struct MbImage *image, u32 size);
+extern int Mb_RegisterGame(const MbProgram *in, struct MbImage *file);
 
-int Ov004_RegisterMbGame(const DownloadProgram *in) {
-    CardFile file;
-    CardFile *p;
+int Ov004_RegisterMbGame(const MbProgram *in) {
+    FsFile file;
+    FsFile *p;
     int result = 0;
 
-    if (in->filePath == 0) {
+    if (in->path == 0) {
         p = 0;
     } else {
         FS_InitFile(&file);
-        if (!FS_OpenFile(&file, in->filePath)) {
+        if (!FS_OpenFile(&file, in->path)) {
             return 0;
         }
         p = &file;

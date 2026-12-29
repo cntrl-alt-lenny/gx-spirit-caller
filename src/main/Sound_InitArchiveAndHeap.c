@@ -72,7 +72,7 @@ int Sound_InitArchiveAndHeap(char *path, char *memory, int size, int priority, i
     NNS_SndInit();
     NNS_SndSetMonoFlag(0);
     gSound.romDmaChannel = Fs_GetRomDmaChannel();
-    data_020fe480.priority = priority;
+    gSoundCaptureSettings.priority = priority;
     /* The path buffers are in .rodata in the image, but the game writes them in RAM. */
     strcpy((char *)gSoundArchivePath, path);
     strcpy((char *)gSoundHeaderPath, path);

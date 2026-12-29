@@ -6,7 +6,7 @@ extern void DwcAp_BuildSocketSettings(DwcApContext *context, DwcApWork *work,
 extern int SOC_Startup(DwcApSocketSettings *settings);
 extern void DwcAp_RecordError(int error);
 
-extern int data_0219ecdc;
+extern int gSoclPollSleepTime;
 
 /* State 10: starts the sockets. Returns 12, or 17 when that failed. */
 int DwcAp_StartSockets(DwcApWork *work) {
@@ -14,7 +14,7 @@ int DwcAp_StartSockets(DwcApWork *work) {
     DwcApSocketSettings *settings = DwcAp_GetWorkBlock(4);
 
     DwcAp_BuildSocketSettings(context, work, settings);
-    data_0219ecdc = 4;
+    gSoclPollSleepTime = 4;
 
     if (SOC_Startup(settings) == 0) {
         return 12;

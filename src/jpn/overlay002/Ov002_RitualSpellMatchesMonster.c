@@ -118,7 +118,7 @@ extern int Ov002_IsTargetPicked(void);
 extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp,
         int sourceAndFlags);
 extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
-extern int Ov002_StartScreenCommand(int command, ...);
+#include "../game/ov002_screen_command.h"
 
 #define ROW(player) DUEL.players[(player) & 1]
 #define HAND_CARDS(player) ROW(player).hand

@@ -3,7 +3,7 @@
 extern int Card_GetSlotCounterLimit(int id);
 extern int Ov002_FindCopyByCardId(int player, u32 cardId);
 extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
+#include "game/ov002_screen_command.h"
 extern int Ov002_IsScreenCommandBusy(int screen);
 
 /* A can identify a slot or a card. A non-zero C supplies an explicit count. */

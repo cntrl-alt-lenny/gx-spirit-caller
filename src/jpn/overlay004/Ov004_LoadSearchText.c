@@ -8,7 +8,7 @@ void Ov004_LoadSearchText(int index, char *text, int width) {
     int i;
     int size = (width << 4) / 2;
 
-    tiles = (int)Task_PostLocked(size, 4, 0);
+    tiles = (int)Memory_AllocForGroup(size, 4, 0);
     MIi_CpuClearFast(0, (void *)tiles, size);
     Text_InitArea(&gTextState, width / 8, 2);
     textWidth = &gOv004_Scene.textWidths[index];
@@ -25,5 +25,5 @@ void Ov004_LoadSearchText(int index, char *text, int width) {
         GXS_LoadOBJ((void *)(tiles + i * 128 + size / 2),
                     (index * width << 4) / 2 + SEARCH_TEXT_PICTURES + (i * 2 + 1) * 128, 128);
     }
-    Task_InvokeLocked((void *)tiles);
+    Memory_FreeBlock((void *)tiles);
 }

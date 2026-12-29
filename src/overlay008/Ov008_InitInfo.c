@@ -29,7 +29,7 @@ void Ov008_InitInfo(void) {
     load.tileOffset = SIGN_TILE_OFFSET;
     load.paletteOffset = PALETTE_SIZE * 4;
     GraphicsLoad_Run(&load);
-    Task_Invoke(file);
+    Memory_Free(file);
 
     gOv008_InfoPointer->background = Script_Open(gShopInfoBackgroundScript.words);
     Script_Start(gOv008_InfoPointer->background);

@@ -5,15 +5,8 @@
 
 /* Seed once from the clock, or use zero if the clock read fails. */
 typedef struct {
-    u32 value, multiplier, increment;
-} AossGenerator;
-
-typedef struct {
     u32 hour, minute, second;
 } ClockReading;
-
-extern int gOv004_AossRandomSeeded;     /* seeded */
-extern AossGenerator gOv004_AossRandomContext;
 
 static inline void SeedGenerator(AossGenerator *context, u32 seed) {
     context->value = seed;

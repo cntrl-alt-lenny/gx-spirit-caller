@@ -3,7 +3,7 @@
 struct SavedSystem;
 extern struct SavedSystem *GetSystemWork(void);
 
-char *MapMark_GetEntry(int idx) {
+const MapMark *MapMark_GetEntry(int idx) {
     (void)GetSystemWork();
-    return (char *)gMapMarkEntries.entries + (idx - 1) * 6;
+    return &gMapMarkEntries.entries[idx - 1];
 }

@@ -1,16 +1,6 @@
 typedef unsigned short u16;
 typedef unsigned int u32;
-typedef struct {
-    u16 from, to, current;
-} OamRange;
-
-typedef struct {
-    int engine;
-    OamRange sprites;
-    OamRange matrices;
-    u16 id;
-    int copyWholeRange;
-} OamManager;
+#include "game/oam_manager.h"
 
 typedef struct {
     u16 spriteOwner[128];
@@ -90,6 +80,6 @@ int NNS_G2dGetNewOamManagerInstance(OamManager *manager, u16 first, u16 count,
         }
     }
     manager->copyWholeRange = 0;
-    manager->engine = engine;
+    manager->index = engine;
     return 1;
 }

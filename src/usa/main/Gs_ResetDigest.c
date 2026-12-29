@@ -1,4 +1,4 @@
-#include "game/digest_state.h"
+#include "../game/digest_state.h"
 
 /* Gs_ResetDigest: minimal pass-through thunk to DGT_Hash1Reset. */
 

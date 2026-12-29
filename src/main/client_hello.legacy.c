@@ -15,13 +15,13 @@ void client_hello(CpsSsl *ssl, u8 *p) {
     if (version_ok(p[0], p[1]) == 0) {
         return;
     }
-    func_02094688(p + 2, ssl->clientRandom, CPS_SSL_RANDOM_SIZE);
+    MI_CpuCopyBytes(p + 2, ssl->clientRandom, CPS_SSL_RANDOM_SIZE);
     idLength = p[0x22];
     sessionId = p + 0x23;
     if (idLength != CPS_SSL_SESSION_ID_SIZE) {
         ssl->hasSessionId = 0;
     } else {
-        func_02094688(sessionId, ssl->at74.sessionId, CPS_SSL_SESSION_ID_SIZE);
+        MI_CpuCopyBytes(sessionId, ssl->at74.sessionId, CPS_SSL_SESSION_ID_SIZE);
         find_session_from_id(ssl);
     }
     end = sessionId + idLength;

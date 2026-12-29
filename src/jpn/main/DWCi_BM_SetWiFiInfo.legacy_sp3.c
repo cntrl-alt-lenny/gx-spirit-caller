@@ -22,7 +22,7 @@ extern int verify(void *expected, u32 source, u32 length, void *scratch);
 extern void DwcBackup_WriteBytes(u32 destination, u32 length, void *address);
 extern int DwcBackup_ReadBytes(u32 source, u32 size, void *address);
 extern void OS_HaltForever(void);
-extern void func_02094688(const void *src, void *dst, u32 n);
+extern void MI_CpuCopyBytes(const void *src, void *dst, u32 n);
 extern void MATHi_CRC16InitTableRev(unsigned short *table, unsigned int polynomial);
 
 int DWCi_BM_SetWiFiInfo(DwcConsoleId *arg, DwcBackupPage *page) {
@@ -37,7 +37,7 @@ int DWCi_BM_SetWiFiInfo(DwcConsoleId *arg, DwcBackupPage *page) {
             OS_HaltForever();
             return 0;
         }
-        func_02094688(gDwcBackupWifiInfo, page->owner, 14);
+        MI_CpuCopyBytes(gDwcBackupWifiInfo, page->owner, 14);
         page->crc = MATH_CalcCRC16(page->table, page, 0xfe);
         do {
             DwcBackup_WriteBytes(address, 0x100, page);

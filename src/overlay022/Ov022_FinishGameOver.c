@@ -7,11 +7,11 @@ int Ov022_FinishGameOver(void) {
     Sound_FadeOut(SOUND_GROUP(0), 0);
     Sound_FadeOut(SOUND_GROUP(3), 0);
     if (gOv022_Allocator.gameOver.animationFile != 0) {
-        Task_Invoke(game->animationFile);
+        Memory_Free(game->animationFile);
         game->animationFile = 0;
     }
     if (game->cellFile != 0) {
-        Task_Invoke(game->cellFile);
+        Memory_Free(game->cellFile);
         game->cellFile = 0;
     }
     VBlank_ClearCallback();

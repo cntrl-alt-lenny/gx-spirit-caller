@@ -121,9 +121,13 @@ src/jpn/overlay003/gOv003_Janken.c:
     complete
     .bss start:0x021cf5ec end:0x021cfb00
 
+src/jpn/overlay003/gOv003_JankenDestructor.c:
+    complete
+    .bss start:0x021cf5e0 end:0x021cf5ec
+
 src/jpn/overlay003/bss/data_ov003_bss.s:
     complete
-    .bss start:0x021cf580 end:0x021cf5ec
+    .bss start:0x021cf580 end:0x021cf5e0
 
 src/jpn/overlay003/Ov003_InitJanken.c:
     complete

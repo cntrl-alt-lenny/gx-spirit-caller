@@ -34,9 +34,9 @@ int SOCLi_ExecWriteCommand(Socket *socket, char *data, int size, int offset, u16
         packet->args.write.second = ring;
         packet->args.write.secondSize = size - packet->args.write.firstSize;
         offset = packet->args.write.secondSize;
-        func_02094688(data + packet->args.write.firstSize, packet->args.write.second, offset);
+        MI_CpuCopyBytes(data + packet->args.write.firstSize, packet->args.write.second, offset);
     }
-    func_02094688(data, packet->args.write.first, packet->args.write.firstSize);
+    MI_CpuCopyBytes(data, packet->args.write.first, packet->args.write.firstSize);
     savedOffset = sendPipe->writeOffset;
     packet->args.write.endOffset = offset;
     sendPipe->writeOffset = packet->args.write.endOffset;

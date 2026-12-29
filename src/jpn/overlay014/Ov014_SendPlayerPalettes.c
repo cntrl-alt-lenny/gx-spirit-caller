@@ -23,7 +23,7 @@ void Ov014_SendPlayerPalettes(void) {
             GX_LoadOBJExtPltt(gOv014_PlayerPalettes[i] + NCLR_COLOURS, palette << 9,
                 EXTENDED_PALETTE_SIZE);
             Vram_EndSpritePaletteLoad();
-            Task_InvokeLocked(gOv014_PlayerPalettes[i]);
+            Memory_FreeBlock(gOv014_PlayerPalettes[i]);
             gOv014_PlayerPalettes[i] = 0;
         }
     }

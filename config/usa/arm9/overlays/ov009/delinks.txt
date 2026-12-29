@@ -114,7 +114,7 @@ src/usa/overlay009/Ov009_RunPasswordScene.c:
 
 src/usa/overlay009/data/gOv009_Buttons.c:
     complete
-    .data start:0x021ad938 end:0x021ad93c
+    .data start:0x021ad938 end:0x021ad9b0
 
 src/usa/overlay009/gOv009_Display.c:
     complete
@@ -128,15 +128,19 @@ src/usa/overlay009/gOv009_Password.c:
     complete
     .bss start:0x021adbb4 end:0x021adbbc
 
-src/usa/overlay009/bss/data_ov009_bss.s:
+src/usa/overlay009/gOv009_DialogDestructor.c:
     complete
-    .bss start:0x021adae0 end:0x021adb20
+    .bss start:0x021adae0 end:0x021adb14
 
-src/usa/overlay009/bss/data_ov009_bss_021adb68.s:
+src/usa/overlay009/gOv009_DisplayDestructor.c:
+    complete
+    .bss start:0x021adb14 end:0x021adb20
+
+src/usa/overlay009/gOv009_KeypadDestructor.c:
     complete
     .bss start:0x021adb68 end:0x021adb74
 
-src/usa/overlay009/bss/data_ov009_bss_021adbbc.s:
+src/usa/overlay009/gOv009_GameText.c:
     complete
     .bss start:0x021adbbc end:0x0223dc00
 

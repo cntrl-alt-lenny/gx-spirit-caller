@@ -33,7 +33,7 @@ typedef struct {
     u32 lastMet;
     SavePaths paths[];
 } SaveGlobals;
-extern SaveGlobals data_020c3f48[SAVE_LABEL_COUNT];
-#define SAVE_GLOBALS data_020c3f48[0].paths[0]
+extern SaveGlobals gSaveGlobals[SAVE_LABEL_COUNT];
+#define SAVE_GLOBALS gSaveGlobals[0].paths[0]
 
 #endif

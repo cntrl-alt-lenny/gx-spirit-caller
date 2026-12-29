@@ -261,7 +261,7 @@ static inline void freePicture(TextPicture *picture) {
     if (!picture->tiles) {
         return;
     }
-    Task_InvokeLocked(picture->tiles);
+    Memory_FreeBlock(picture->tiles);
     picture->tiles = 0;
 }
 
@@ -278,7 +278,7 @@ void Ov010_OpenTutorialPage(int itemIndex, char **tiles) {
     row = (u16)(Ov005_GetItemGroup(gOv010_Tutorial.tree, itemIndex) >> 16);
     vram = Vram_GetBankBaseCD();
     name = Ov010_GetTutorialRow(itemIndex, 0, 0);
-    text = Task_PostLocked(Ov010_GetTutorialTextSize(KIND_TEXT, row), 4, 0);
+    text = Memory_AllocForGroup(Ov010_GetTutorialTextSize(KIND_TEXT, row), 4, 0);
     picture->width = TEXT_WIDTH;
     Ov010_ReadTutorialText(KIND_TEXT, (TextPlace *)text, row);
 
@@ -292,7 +292,7 @@ void Ov010_OpenTutorialPage(int itemIndex, char **tiles) {
     picture->height = (y + 19) >> 3;
     freePicture(picture);
     size = picture->width * picture->height * TILE_SIZE_256;
-    *tiles = Task_PostLocked(size, 4, 0);
+    *tiles = Memory_AllocForGroup(size, 4, 0);
     Fill32(0, *tiles, size);
 
     Text_InitArea(&gTextState, picture->width, picture->height);
@@ -326,7 +326,7 @@ void Ov010_OpenTutorialPage(int itemIndex, char **tiles) {
         }
         map += MAP_COLUMNS - picture->width;
     }
-    Task_InvokeLocked(text);
+    Memory_FreeBlock(text);
     picture->y = 0;
     picture->oldY = 0;
     y = bottom - LIST_HEIGHT;
@@ -832,16 +832,16 @@ int Ov010_InitTutorial(void) {
         gOv010_HeadingOffsets[i] = headingsSize;
         headingsSize = (headingsSize + Strlen(GameText_Get(i + FIRST_HEADING)) + 4) & ~3;
     }
-    tutorial->nameOffsets = Task_PostLocked((last + 1) * 4, 4, 0);
+    tutorial->nameOffsets = Memory_AllocForGroup((last + 1) * 4, 4, 0);
     Fill32(0, tutorial->nameOffsets, last * 4);
     namesSize = 0;
     for (i = 0; i <= last; i++) {
         tutorial->nameOffsets[i] = namesSize;
         namesSize = (namesSize + Ov010_GetTutorialTextSize(KIND_NAME, i) + 4) & ~3;
     }
-    tutorial->headings = Task_PostLocked(headingsSize, 4, 0);
+    tutorial->headings = Memory_AllocForGroup(headingsSize, 4, 0);
     Fill32(0, tutorial->headings, headingsSize);
-    tutorial->names = Task_PostLocked(namesSize, 4, 0);
+    tutorial->names = Memory_AllocForGroup(namesSize, 4, 0);
     Fill32(0, tutorial->names, namesSize);
     for (i = 0; i < HEADINGS; i++) {
         STD_CopyString(tutorial->headings + gOv010_HeadingOffsets[i],
@@ -1119,7 +1119,7 @@ int Ov010_UpdateTutorial(void) {
         } else {
             BgControl control = getSubBg0Control();
 
-            Task_InvokeLocked(tutorial->text.tiles);
+            Memory_FreeBlock(tutorial->text.tiles);
             tutorial->text.tiles = 0;
             Ov010_SetScrollRange(tutorial->bar, 0, Ov010_GetTutorialScrollMax());
             Ov010_SetScrollValue(tutorial->bar, tutorial->listScroll);
@@ -1272,9 +1272,9 @@ int Ov010_FinishTutorial(void) {
     markCompleteParts();
     Ov005_FreeTreeList(tutorial->list);
     Ov005_FreeTree(tutorial->tree);
-    Task_InvokeLocked(tutorial->headings);
-    Task_InvokeLocked(tutorial->names);
-    Task_InvokeLocked(tutorial->nameOffsets);
+    Memory_FreeBlock(tutorial->headings);
+    Memory_FreeBlock(tutorial->names);
+    Memory_FreeBlock(tutorial->nameOffsets);
     return 1;
 }
 

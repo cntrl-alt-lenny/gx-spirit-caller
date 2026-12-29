@@ -5,7 +5,7 @@ int Ov006_FreeGlyphs(Glyphs *glyphs) {
 
     for (i = 0; i < GLYPH_SETS; i++) {
         if (glyphs->files[i] != 0) {
-            Task_Invoke(glyphs->files[i]);
+            Memory_Free(glyphs->files[i]);
             glyphs->files[i] = 0;
         }
     }

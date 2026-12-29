@@ -2,7 +2,7 @@
 #include "../game/scene2d.h"
 
 extern void *Card_LoadSmallPicture(int id);
-extern void Task_Invoke(void *block);
+extern void Memory_Free(void *block);
 
 /* Loads the small picture of a card (0: the card back) into a tile slot of the sub engine's
  * sprites. Returns the tile offset. */
@@ -19,6 +19,6 @@ int Ov002_LoadSmallCardTiles(Ov002SmallCardCache *cache, int tileSlot, int cardI
     load.useExtendedPalette = 1;
     load.paletteOffset = (cardId != 0) ? -1 : 0;
     GraphicsLoad_Run(&load);
-    Task_Invoke(file);
+    Memory_Free(file);
     return tileOffset;
 }

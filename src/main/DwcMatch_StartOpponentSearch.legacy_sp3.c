@@ -5,7 +5,7 @@ extern void Dwc_FreeMemory(int allocationKind, void *memory, int size);
 extern void *Dwc_AllocateMemory(int allocationKind, int size);
 extern int DwcMatch_FormatSearchFilter(char *buffer, int profileId, int players, int type);
 extern int Runtime_GetStringLength(const char *text); /* strlen */
-extern void func_02094688(const void *source, void *destination, int size); /* copies bytes */
+extern void MI_CpuCopyBytes(const void *source, void *destination, int size); /* copies bytes */
 extern int DwcMatch_CheckBrowserResult(int result);
 extern int DwcFriends_SetPresence(int status, char *statusString, char *locationString);
 extern void DwcMatch_HandleBrowserEvent(struct GsBrowser *browser, int event,
@@ -35,7 +35,7 @@ void DwcMatch_StartOpponentSearch(int maxMembers, const char *filter,
             DwcMatch_Fail(9, -80001);
             return;
         }
-        func_02094688(filter, gDwcMatchExtraFilter, size);
+        MI_CpuCopyBytes(filter, gDwcMatchExtraFilter, size);
         (gDwcMatchExtraFilter + size)[-1] = 0;
     }
     DwcMatch_ConfigureMatch(DWC_MATCH_ANYBODY, maxMembers, callback, arg);

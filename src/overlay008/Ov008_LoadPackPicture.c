@@ -21,5 +21,5 @@ void Ov008_LoadPackPicture(int row, int slot) {
     load.useExtendedPalette = 1;
     load.extendedSlot = 7;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
 }

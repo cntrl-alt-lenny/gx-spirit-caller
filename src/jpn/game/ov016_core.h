@@ -11,6 +11,7 @@
 #ifndef GAME_OV016_CORE_H_
 #define GAME_OV016_CORE_H_
 
+#include "../game/destructor.h"
 #include "game/card_files.h"
 #include "game/friend.h"
 #include "pda_screen.h"
@@ -223,7 +224,7 @@ extern char *gOv016_FriendPalettes[PARTS];  /* nclr files, until the vertical bl
 /* The same behind the variable before it, which registers the destructor of gOv016_FriendInfo: the
  * code that loads a part starts from there. */
 extern struct {
-    int destructor[3];
+    DestructorNode destructor;
     char *palettes[PARTS];
 } gOv016_FriendInfoDestructor;
 extern SpriteFiles gOv016_FriendSpriteFiles;     /* the four path buffers above */
@@ -358,6 +359,6 @@ extern u64 DWC_GetFriendKey(const void *friendData);
 extern int Save_ReadFriends(Friend *friends);  /* loads the friends */
 extern int Save_WriteFriends(Friend *friends);  /* saves them */
 extern int Save_NextLastMetNumber(void);             /* the next number for Friend.lastMet */
-extern void func_02094688(const void *src, void *dst, int size);    /* copies bytes */
+extern void MI_CpuCopyBytes(const void *src, void *dst, int size);    /* copies bytes */
 
 #endif /* GAME_OV016_CORE_H_ */

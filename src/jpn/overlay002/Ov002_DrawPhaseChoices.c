@@ -6,7 +6,7 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 extern char gOv002_PhaseChoicesBasePath[], gOv002_PhaseDialogPath2[];
 extern void *File_Load(const char *path, int alignment, int group);
-extern void Task_Invoke(void *block);
+extern void Memory_Free(void *block);
 
 void Ov002_DrawPhaseChoices(Ov002Dialog *self) {
     GraphicsLoadRequest load;
@@ -25,7 +25,7 @@ void Ov002_DrawPhaseChoices(Ov002Dialog *self) {
     load.paletteOffset = 0x800;
     load.useExtendedPalette = 1;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
     GraphicsLoad_Init(&load);
     load.file = File_Load(gOv002_PhaseDialogPath2, 4, 0);
     load.layer = 8;
@@ -35,7 +35,7 @@ void Ov002_DrawPhaseChoices(Ov002Dialog *self) {
     load.paletteOffset = 0x800;
     load.useExtendedPalette = 1;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
     for (i = 0; i < 7; i++) {
         int offset = i * 4;
         int x = 4 + i * 4;

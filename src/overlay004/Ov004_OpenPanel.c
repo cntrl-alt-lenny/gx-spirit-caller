@@ -68,6 +68,6 @@ void Ov004_OpenPanel(int player) {
     portrait.useExtendedPalette = 1;
     portrait.paletteOffset = player != PLAYER_SELF ? -1 : 0x400;
     GraphicsLoad_Run(&portrait);
-    Task_Invoke(file);
+    Memory_Free(file);
     scene->panelSlide[player] = 16;
 }

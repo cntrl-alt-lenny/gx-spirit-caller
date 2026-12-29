@@ -1,3 +1,4 @@
+#include "game/ov002_oam.h"
 #include "game/angle_tables.h"
 
 struct Ov002BoardView;
@@ -15,7 +16,6 @@ typedef struct { int x, y; } Point;
 /* Places of the marker pictures in sprite memory; a tile number counts steps of 128 bytes. */
 enum { MARKER_PICTURE = 0xb980, MARKER_STEP = 0x200, DECK_ARROW_STEP = 0x400 };
 
-extern char gOv002_BoardOamManager[];
 extern int Ov002_IsKind1SelectionActive(unsigned short *active);
 extern void Ov002_GetBoardPosition(Point *out, Ov002BoardEntries *board, int player, int area, int index);
 extern int Ov002_CanTouchBoard(Ov002BoardMarkers *board);
@@ -50,7 +50,7 @@ void Ov002_DrawBoardCursor(Ov002BoardMarkers *self) {
             sprite.attr2 = (sprite.attr2 & ~ATTR2_PALETTE_MASK) | ATTR2_PALETTE(1);
             n = ((n / 16) & 1) * DECK_ARROW_STEP + MARKER_PICTURE;
             sprite.attr2 = (sprite.attr2 & ~ATTR2_TILE_MASK) | (n / 128);
-            NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &sprite, 1);
+            NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, &sprite, 1);
         } else {
             normalPicture = (((u32)self->tick >> 1) & 3) * MARKER_STEP;
             touchedPicture = (self->tick & 3) * MARKER_STEP;
@@ -70,7 +70,7 @@ void Ov002_DrawBoardCursor(Ov002BoardMarkers *self) {
                                 ATTR01_Y(zone.y - 16) | ATTR01_X(zone.x - 16);
                         n = picture + MARKER_PICTURE + ((i < FIELD_SLOT) << 11);
                         sprite.attr2 = (sprite.attr2 & ~ATTR2_TILE_MASK) | (n / 128);
-                        NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &sprite, 1);
+                        NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, &sprite, 1);
                     }
                 }
                 if (player == self->previous.player && self->previous.area == HAND &&
@@ -94,7 +94,7 @@ void Ov002_DrawBoardCursor(Ov002BoardMarkers *self) {
                                 ATTR01_Y(card.y - 16) | ATTR01_X(card.x - 16);
                         n = picture + MARKER_PICTURE;
                         sprite.attr2 = (sprite.attr2 & ~ATTR2_TILE_MASK) | (n / 128);
-                        NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &sprite, 1);
+                        NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, &sprite, 1);
                     }
                 }
             }
@@ -115,7 +115,7 @@ void Ov002_DrawBoardCursor(Ov002BoardMarkers *self) {
     if (self->cursor.area <= FIELD_SLOT - 1) {
         cursor.attr2 = (cursor.attr2 & ~ATTR2_TILE_MASK) | 4;
     }
-    NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &cursor, 1);
+    NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, &cursor, 1);
     if (Ov002_IsCursorOnOpponentCard(self) != 0) {
         colours[0] = 31;
         colours[1] = 24;

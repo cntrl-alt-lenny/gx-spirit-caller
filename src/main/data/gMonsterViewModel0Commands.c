@@ -1,6 +1,6 @@
 #include "game/script_commands.h"
 
-extern ScriptModelData data_020dcfc0[];
+extern ScriptModelData gEffectModelData[];
 
 u32 gMonsterViewModel0Commands[37] = {
     SC_ID_RANGES(OPERAND_NUMBER, 56, 0, 8),
@@ -8,7 +8,7 @@ u32 gMonsterViewModel0Commands[37] = {
     SC_SKIP_TEXTURE(OPERAND_NUMBER, OPERAND_NUMBER, 1, 1),
     SC_SKIP_PALETTE(OPERAND_NUMBER, OPERAND_NUMBER, 0, 1),
     SC_SKIP_PALETTE(OPERAND_NUMBER, OPERAND_NUMBER, 1, 1),
-    SC_LOAD_MODEL(OPERAND_NUMBER, 2, data_020dcfc0),
+    SC_LOAD_MODEL(OPERAND_NUMBER, 2, gEffectModelData),
     SC_SET_POSITION(OPERAND_NUMBER, 0, 41, -26),
     SC_SCALE(OPERAND_NUMBER, SC_BLOCK, 0, 14, 14, 14),
     SC_SET_TEXTURE(OPERAND_NUMBER, 1, 0x17000),

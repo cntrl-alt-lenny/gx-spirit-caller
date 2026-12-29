@@ -2,8 +2,8 @@
 
         .bss
 
-        .global data_0219b2bc
-data_0219b2bc:
+        .global gSoundMutex3
+gSoundMutex3:
         .space 0x18
         .global gSoundListener
 gSoundListener:

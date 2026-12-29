@@ -2,7 +2,7 @@
 #include "game/script_commands.h"
 
 u32 gShopPackPictureModel2Commands[13] = {
-    SC_SET_MESH(OPERAND_NUMBER, 0, data_020f7fe0.entries),
+    SC_SET_MESH(OPERAND_NUMBER, 0, gPackMeshes.entries),
     SC_FILE_PATH(OPERAND_VALUE, 34),
     SC_SHOW_MODEL(OPERAND_NUMBER, 0),
 

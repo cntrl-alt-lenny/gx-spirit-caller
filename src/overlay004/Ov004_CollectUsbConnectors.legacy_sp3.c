@@ -35,7 +35,7 @@ void Ov004_CollectUsbConnectors(ScanResults *results) {
             }
             for (j = 0; j < 16; j++) {
                 if (memcmp(ctx->aps[j].mac, gOv004_NoUsbConnectorMac.values, 6) == 0) {
-                    func_02094688(desc->address, ctx->aps[j].mac, 6);
+                    MI_CpuCopyBytes(desc->address, ctx->aps[j].mac, 6);
                     gOv004_UsbSearch->aps[j].registered = (desc->networkName[9] & 1) ? 1 : 0;
                     break;
                 }

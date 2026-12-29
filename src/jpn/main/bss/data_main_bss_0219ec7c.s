@@ -35,8 +35,8 @@ gCpsIpPacketId:
         .global gCpsLastLocalPort
 gCpsLastLocalPort:
         .space 0x4
-        .global data_0219edf8
-data_0219edf8:
+        .global gCpsNetworkState
+gCpsNetworkState:
         .space 0x4
         .global gCpsStartMode
 gCpsStartMode:

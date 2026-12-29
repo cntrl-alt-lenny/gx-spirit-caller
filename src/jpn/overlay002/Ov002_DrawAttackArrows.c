@@ -1,3 +1,4 @@
+#include "../game/ov002_oam.h"
 #include "../game/angle_tables.h"
 
 #include "../game/ov002_view.h"
@@ -8,7 +9,6 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef struct { int x, y; } Point;
 typedef struct { u32 packed; u16 tile; } ArrowSprite;
-extern char gOv002_BoardOamManager[];
 extern void Touch_GetPoint(int *, int *);
 extern unsigned int Touch_IsHeld(void);
 extern void MTX_Rot22_(int *matrix, int a, int b);
@@ -90,18 +90,18 @@ void Ov002_DrawAttackArrows(Ov002BoardView *board) {
         arrow.packed = (arrow.packed & 0xfe00ff00) | ((y - 16) & 255) | ((u32)((x - 16) << 23) >>
                 7);
         {
-            int affine = NNS_G2dEntryOamManagerAffine(gOv002_BoardOamManager, matrix);
+            int affine = NNS_G2dEntryOamManagerAffine(&gOv002_BoardOamManager, matrix);
             arrow.packed = (arrow.packed & 0xc1fffcff) | 0x100 | (affine << 25);
             arrow.tile = (arrow.tile & ~0x3ff) | 0x131;
         }
-        NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &arrow, 1);
+        NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, &arrow, 1);
         if (board->arrowProgress > ARROW_TURN_END) {
             start.x -= (angle > 0 && angle <= 0x8000 ? 1 : 0);
             start.y -= (angle > 0x4000 && angle <= 0xc000 ? 1 : 0);
             arrow.packed = (arrow.packed & 0xfe00ff00) | ((start.y - 16) & 255) | ((u32)((start.x -
                     16) << 23) >> 7);
             arrow.tile = (arrow.tile & ~0x3ff) | 0x139;
-            NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &arrow, 1);
+            NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, &arrow, 1);
         }
     }
     if (board->attackerMask < 0) {
@@ -138,6 +138,6 @@ void Ov002_DrawAttackArrows(Ov002BoardView *board) {
         arrow.packed = (arrow.packed & 0xc1fffcff) |
                 (board->attacker == (DUEL_INFO.localPlayer ^ 1) ? 0x30000000 : 0);
         arrow.tile = (arrow.tile & ~0x3ff) | 0x129;
-        NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &arrow, 1);
+        NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, &arrow, 1);
     }
 }

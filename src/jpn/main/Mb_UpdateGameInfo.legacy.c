@@ -5,7 +5,7 @@ void Mb_UpdateGameInfo(int gameGroup, unsigned short groupId, unsigned char flag
     int selected;
 
     for (;;) {
-        switch (data_021a9770.state) {
+        switch (gMbGameInfoSendStatus.state) {
         case 0:
         case MB_INFO_IDLE:
             selected = Mb_SelectGameInfo();

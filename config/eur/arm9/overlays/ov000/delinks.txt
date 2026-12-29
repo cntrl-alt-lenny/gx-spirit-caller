@@ -410,11 +410,11 @@ src/overlay000/Ov000_GetTextLength.c:
     complete
     .text start:0x021ac7dc end:0x021ac810
 
-src/overlay000/func_ov000_021ac810.c:
+src/overlay000/Ov000_ClearMenuWaitValue.c:
     complete
     .text start:0x021ac810 end:0x021ac834
 
-src/overlay000/func_ov000_021ac834.c:
+src/overlay000/Ov000_ShouldMenuWait.c:
     complete
     .text start:0x021ac834 end:0x021ac85c
 
@@ -786,7 +786,7 @@ src/overlay000/Ov000_IsTextRunning.c:
 
 
 
-src/overlay000/func_ov000_021af3d0.c:
+src/overlay000/Ov000_SetWindowFlag13.c:
     complete
     .text start:0x021af3d0 end:0x021af3f0
 

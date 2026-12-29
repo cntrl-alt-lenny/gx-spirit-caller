@@ -34,7 +34,7 @@ void Ov017_ShowEffectWindow(ChoiceList *list) {
     load.right = 20;
     load.bottom = 9;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
 
     map = G2_GetBG1ScrPtr() + MAP_AT(0, 18);
     tile = EFFECT_TILE + 18;

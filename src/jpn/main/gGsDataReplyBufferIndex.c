@@ -1,0 +1,2 @@
+int gGsDataReceiveCapacity;
+int gGsDataReplyBufferIndex;

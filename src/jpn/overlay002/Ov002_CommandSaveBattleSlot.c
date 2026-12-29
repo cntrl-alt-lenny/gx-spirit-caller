@@ -10,7 +10,7 @@ typedef struct {
     int unk34;
     char pad[sizeof(Ov002BattleCard) - sizeof(int)];
 } BattleSideStatus;
-extern BattleSideStatus data_ov002_022cd374[];
+extern BattleSideStatus gOv002_BattleSides_EffectSuppression[];
 
 extern void Ov002_RemoveLinksFromSlot(int sourcePlayer, int sourceSlot);
 extern void Ov002_CopyDuelBytes(void *destination, const void *source, int size);
@@ -44,7 +44,7 @@ void Ov002_CommandSaveBattleSlot(void) {
         Ov002_CopyDuelBytes(&gOv002_SavedBattleSlots[battleIndex], &SLOT(player, slot),
                 sizeof(Ov002Slot));
         gOv002_SavedBattleSlots[battleIndex].card.used =
-                data_ov002_022cd374[BATTLE.player ^ battleIndex].unk34 > 0 ? 1 : 0;
+                gOv002_BattleSides_EffectSuppression[BATTLE.player ^ battleIndex].unk34 > 0 ? 1 : 0;
         Ov002_ClearDuelBytes(&SLOT(player, slot), sizeof(Ov002Slot));
         DUEL.leavingSlots &= ~(1 << (slot + (player << 4)));
         COMMAND_QUEUE.active = 0;

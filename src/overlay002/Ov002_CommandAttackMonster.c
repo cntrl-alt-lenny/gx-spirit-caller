@@ -9,7 +9,7 @@ extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Card_GetFlipKind(int id);
 extern void Ov002_SetPlayerFlag(int player, int bit, int enabled);
 extern void Ov002_SetDuelFlag(int bit, int set);
-extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
+#include "game/ov002_screen_command.h"
 extern int Ov002_IsScreenCommandBusy(int screen);
 
 void Ov002_CommandAttackMonster(void) {

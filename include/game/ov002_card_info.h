@@ -11,5 +11,6 @@ typedef struct Ov002CardInfo {
     Ov002CardStats stats;       /* unk08 is attribute and unk10 is level in this view. */
     int baseLevel;
 } Ov002CardInfo;
+extern Ov002CardInfo gOv002_CardInfo;
 
 #endif /* GAME_OV002_CARD_INFO_H_ */

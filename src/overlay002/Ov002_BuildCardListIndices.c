@@ -3,8 +3,8 @@
 #include "game/ov002_dialog.h"
 #include "game/ov002_list.h"
 
-extern void Task_InvokeLocked(void *block);
-extern void *Task_PostLocked(int size, int alignment, int group);
+extern void Memory_FreeBlock(void *block);
+extern void *Memory_AllocForGroup(int size, int alignment, int group);
 extern unsigned int Card_GetId(int index);
 extern int Card_WasObtained(int id);
 extern int Card_HasMark1(int card);
@@ -22,11 +22,11 @@ void Ov002_BuildCardListIndices(Ov002Dialog *dialog) {
     int i;
 
     if (dialog->entries != 0) {
-        Task_InvokeLocked(dialog->entries);
+        Memory_FreeBlock(dialog->entries);
         dialog->entries = 0;
     }
     if (dialog->cardIds != 0) {
-        Task_InvokeLocked(dialog->cardIds);
+        Memory_FreeBlock(dialog->cardIds);
         dialog->cardIds = 0;
     }
     switch (-dialog->mode) {
@@ -34,10 +34,10 @@ void Ov002_BuildCardListIndices(Ov002Dialog *dialog) {
     case DIALOG_DECLARE_NON_FUSION:
     case DIALOG_DECLARE_MONSTER:
         count = gCardTableLength;
-        dialog->cardIds = Task_PostLocked((count * 4), 4, 0);
+        dialog->cardIds = Memory_AllocForGroup((count * 4), 4, 0);
         break;
     default:
-        dialog->entries = Task_PostLocked((Ov002_GetCardListCount() * 4), 4, 0);
+        dialog->entries = Memory_AllocForGroup((Ov002_GetCardListCount() * 4), 4, 0);
         for (j = 0; j < Ov002_GetCardListCount(); j++) {
             dialog->entries[j] = j;
         }

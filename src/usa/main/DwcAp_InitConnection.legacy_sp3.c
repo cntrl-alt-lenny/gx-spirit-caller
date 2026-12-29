@@ -13,7 +13,7 @@ typedef struct {
 
 extern DwcApWork *gDwcApSearch;
 extern void *gDwcAp_WorkBlock2;                 /* block 2: the wireless manager's work memory */
-extern DwcApSocketSettings *data_0219d8e0;
+extern DwcApSocketSettings *gDwcApSocketSettings;
 extern CheckConfig *gDwcApCallbacks;
 extern DwcApContext *gDwcApContext;
 
@@ -40,11 +40,11 @@ int DwcAp_InitConnection(DwcLinkSettings *settings) {
 
     gDwcApSearch = DwcAp_AllocateWorkBlock(0x10, sizeof(DwcApWork));
     gDwcAp_WorkBlock2 = DwcAp_AllocateWorkBlock(2, WCM_WORK_MIN_SIZE);
-    data_0219d8e0 = DwcAp_AllocateWorkBlock(4, sizeof(DwcApSocketSettings));
+    gDwcApSocketSettings = DwcAp_AllocateWorkBlock(4, sizeof(DwcApSocketSettings));
     gDwcApCallbacks = DwcAp_AllocateWorkBlock(8, sizeof(CheckConfig));
     Fill32(0, gDwcApSearch, sizeof(DwcApWork));
     Fill32(0, gDwcAp_WorkBlock2, WCM_WORK_MIN_SIZE);
-    Fill32(0, data_0219d8e0, sizeof(DwcApSocketSettings));
+    Fill32(0, gDwcApSocketSettings, sizeof(DwcApSocketSettings));
     Fill32(0, gDwcApCallbacks, sizeof(CheckConfig));
 
     work = gDwcApSearch;

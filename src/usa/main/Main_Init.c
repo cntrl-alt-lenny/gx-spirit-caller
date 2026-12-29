@@ -26,7 +26,7 @@ extern void Task_InitQueues(void);
 extern void Task_SetAllocator(void *(*fn)(int arg));
 extern void Task_SetRemovalCallback(void (*fn)(void *node));
 extern void *Memory_AllocIrqOff(int size);
-extern void Task_InvokeLockedIrq(void *block);
+extern void Memory_FreeBlockIrqOff(void *block);
 extern void *Cartridge_GetHeaderCopy(void);       /* the cartridge header */
 extern void Save_Init(void);
 extern void G3d_InstallCommandBuffer(int *p);
@@ -64,7 +64,7 @@ void Main_Init(void) {
     data_02186a1c = 0;
     Task_InitQueues();
     Task_SetAllocator(Memory_AllocIrqOff);
-    Task_SetRemovalCallback(Task_InvokeLockedIrq);
+    Task_SetRemovalCallback(Memory_FreeBlockIrqOff);
     Scene_SetFunction(Scene_Run);
     switch (((unsigned char *)Cartridge_GetHeaderCopy())[HEADER_REGION]) {
     case 'J': gMainThread->shared.version = GAME_JAPANESE; break;

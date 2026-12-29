@@ -9,16 +9,16 @@ extern char gGpiFatalKey[];    /* \fatal\ */
 extern char gGpiLoginChallengeHeader[];    /* \lc\1 */
 extern char gGpiLoginUnexpectedDataError[];
 extern char gGpiChallengeKey[];    /* \challenge\ */
-extern char data_02100414[];    /* \nur\ */
+extern char gGpiLoginNewUserReplyKey[];    /* \nur\ */
 extern char gGpiUserIdKey[];    /* \userid\ */
 extern char gGpiLoginUnexpectedDataText[];
 extern char gGpiLoginProfileIdKey[];    /* \profileid\ */
 extern char gGpiLoginReplyTag[];    /* \lc\2 */
 extern char gGpiLoginSessionKeyKey[];    /* \sesskey\ */
-extern char data_02100478[];    /* \uniquenick\ */
+extern char gGpiLoginUniqueNickKey[];    /* \uniquenick\ */
 extern char gGpiLoginLtKey[];    /* \lt\ */
 extern char gGpiLoginUserFormat[];    /* %s@%s */
-extern char data_02100498[];    /* %s%s%s%s%s%s */
+extern char gGpiLoginProofFormat[];    /* %s%s%s%s%s%s */
 extern char gGpiLoginProofSpaces[];    /* 48 spaces */
 extern char gGpiProofKey[];    /* \proof\ */
 extern char gGpiServerNotAuthenticError[];
@@ -92,7 +92,7 @@ int Gpi_HandleLoginReply(GpConnection **connection, GpOperation *operation, char
         }
         break;
     case LOGIN_WAIT_NEW_USER:
-        if (!STARTS_WITH(line, data_02100414)) {
+        if (!STARTS_WITH(line, gGpiLoginNewUserReplyKey)) {
             RETURN_ERROR(GP_ERROR_UNEXPECTED_DATA, gGpiLoginUnexpectedDataError)
         }
         if (!Gpi_CopyCommandValue(line, gGpiUserIdKey, work.value, sizeof(work.value))) {
@@ -125,7 +125,7 @@ int Gpi_HandleLoginReply(GpConnection **connection, GpOperation *operation, char
             RETURN_ERROR(GP_ERROR_UNEXPECTED_DATA, gGpiLoginUnexpectedDataText)
         }
         c->profileId = atol(work.value);
-        if (!Gpi_CopyCommandValue(line, data_02100478, work.uniqueNick, sizeof(work.uniqueNick))) {
+        if (!Gpi_CopyCommandValue(line, gGpiLoginUniqueNickKey, work.uniqueNick, sizeof(work.uniqueNick))) {
             work.uniqueNick[0] = 0;
         }
         if (!Gpi_CopyCommandValue(line, gGpiLoginLtKey, c->loginLt, sizeof(c->loginLt))) {
@@ -140,7 +140,7 @@ int Gpi_HandleLoginReply(GpConnection **connection, GpOperation *operation, char
             user = work.nickAndEmail;
         }
         /* As the \response\ of the request, with the two challenges changed over. */
-        sprintf(work.value, data_02100498, login->passwordDigest, gGpiLoginProofSpaces, user,
+        sprintf(work.value, gGpiLoginProofFormat, login->passwordDigest, gGpiLoginProofSpaces, user,
                 login->serverChallenge, login->clientChallenge, login->passwordDigest);
         result = Runtime_GetStringLength(work.value);
         Gs_FormatDigestHex(work.value, result, work.digest);

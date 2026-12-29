@@ -16,7 +16,7 @@ int Ov013_StartAcademy(void) {
     Ov000_InitWindow();
     Ov000_HideTimeBar(1);
     Ov000_ShowFinger(1);
-    func_ov000_021af3d0(1);
+    Ov000_SetWindowFlag13(1);
     Ov000_OpenWindow();
     Ov000_SetNameColour(9);
     Ov000_RunWindowFree();

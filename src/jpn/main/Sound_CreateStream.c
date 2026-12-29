@@ -6,7 +6,7 @@
 
 #include "../game/sound.h"
 extern int gSoundLoaderMutexWanted;
-extern void *data_0219b250;
+extern void *gSoundArchiveHeap;
 
 extern void *Sound_AllocateArchiveBlock(void *heap, int size, int alignment);
 extern void Sound_FreeStreamBlocks(SoundStreamPlayer *p);
@@ -35,26 +35,26 @@ int Sound_CreateStream(SoundStreamPlayer **owner, int index, int id, int arg) {
     if (entry->attr & 0x40) count = 2;
     o->channelCount = count;
 
-    buf = Sound_AllocateArchiveBlock(data_0219b250, 0xe0, -32);
+    buf = Sound_AllocateArchiveBlock(gSoundArchiveHeap, 0xe0, -32);
     if (!buf) goto fail;
     o->cursors = buf;
     DC_FlushRange(buf, 0xe0);
 
     size = (count << 11) + 0x20;
-    buf = Sound_AllocateArchiveBlock(data_0219b250, size, -32);
+    buf = Sound_AllocateArchiveBlock(gSoundArchiveHeap, size, -32);
     if (!buf) goto fail;
     o->waveBuffer = buf;
     DC_FlushRange(buf, size);
 
     size = (count << 12) + 0x20;
-    buf = Sound_AllocateArchiveBlock(data_0219b250, size, -32);
+    buf = Sound_AllocateArchiveBlock(gSoundArchiveHeap, size, -32);
     if (!buf) goto fail;
     o->ringBuffer = buf;
     DC_FlushRange(buf, size);
 
     if (entry->attr & 0x20) {
         size = (count << 10) + 0x20;
-        buf = Sound_AllocateArchiveBlock(data_0219b250, size, -32);
+        buf = Sound_AllocateArchiveBlock(gSoundArchiveHeap, size, -32);
         if (!buf) goto fail;
         o->extraBuffer = buf;
         DC_FlushRange(buf, size);

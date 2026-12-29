@@ -34,7 +34,7 @@ void Ov008_OpenPack(int number) {
             load.useExtendedPalette = 1;
             load.extendedSlot = 7;
             GraphicsLoad_Run(&load);
-            Task_Invoke(load.file);
+            Memory_Free(load.file);
         }
     }
     gOv008_OpeningPage.opened++;
@@ -233,7 +233,7 @@ int Ov008_InitOpeningPage(void) {
     load.useExtendedPalette = 1;
     load.paletteOffset = EXTENDED_PALETTE_SIZE * 3;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
 
     total = gOv008_CopiesPage.total;
     gSave.points -= total;
@@ -251,7 +251,7 @@ int Ov008_InitOpeningPage(void) {
         }
     }
 
-    gOv008_OpeningPage.cards = Task_PostLocked(
+    gOv008_OpeningPage.cards = Memory_AllocForGroup(
         gOv008_OpeningPage.count * (CARDS_IN_PACK * sizeof(u16)), 4, 0);
     G2x_SetPlaneBrightness(&REG_DB_BLDCNT, PLANE_BG0 | PLANE_BG1 | PLANE_BG2 | PLANE_BG3 | PLANE_OBJ, 0);
     REG_DB_DISPCNT &= ~WINDOWS_MASK;

@@ -3,7 +3,8 @@
 #include "game/socket_address.h"
 
 extern int Gs_OpenSocket(int family, int type, int protocol);
-extern int Gs_SetSocketBlocking(int self, int flag);
+struct Socket;
+extern int Gs_SetSocketBlocking(struct Socket *self, int flag);
 extern void Gpi_EnlargeSocketBuffers(int fd);
 extern int Gs_ConnectSocket(int sock, SocketAddress *addr, unsigned char len);
 extern int Gs_GetSocketError(int fd);
@@ -28,7 +29,7 @@ int Gpi_ConnectPeer(GpConnection **connection, GpPeer *peer) {
         Gpi_QueueError(connection, GP_CONNECTION_FAILED, GP_NON_FATAL);
         return GP_CONNECTION_FAILED;
     }
-    if (!Gs_SetSocketBlocking(peer->socket, 0)) {
+    if (!Gs_SetSocketBlocking((struct Socket *)peer->socket, 0)) {
         Gpi_SetError(connection, GP_ERROR_SOCKET, gGpiPeerNonBlockingError);
         Gpi_QueueError(connection, GP_CONNECTION_FAILED, GP_NON_FATAL);
         return GP_CONNECTION_FAILED;

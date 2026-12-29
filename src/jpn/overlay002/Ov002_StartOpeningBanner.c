@@ -10,7 +10,7 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 extern int Duel_IsShadowDuel(void);
 extern void *File_Load(const char *path, int alignment, int group);
-extern void Task_Invoke(void *block);
+extern void Memory_Free(void *block);
 extern int Vram_ResetBgBanks(void);
 extern int Vram_ResetObjBanks(void);
 extern void G2x_SetPlaneBrightness(volatile u16 *, int, int);
@@ -94,7 +94,7 @@ void Ov002_StartOpeningBanner(void) {
     subLoad.placement = (subLoad.placement & ~0x1c000) | 0x1c000;
     subLoad.paletteOffset = 0x200;
     GraphicsLoad_Run(&subLoad);
-    Task_Invoke(firstFile);
-    Task_Invoke(secondFile);
+    Memory_Free(firstFile);
+    Memory_Free(secondFile);
     Ov002_StartDuelEffect(&gOv002_DuelEffects, DUEL_EFFECT_START_DELAY, 0);
 }

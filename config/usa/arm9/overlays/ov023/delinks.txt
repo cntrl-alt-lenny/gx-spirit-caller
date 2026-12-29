@@ -15,7 +15,7 @@ src/usa/overlay023/gOv023_NameEntry.c:
     complete
     .bss start:0x021b22a0 end:0x021b22a8
 
-src/usa/overlay023/bss/data_ov023_bss.s:
+src/usa/overlay023/gOv023_GameText.c:
     complete
     .bss start:0x021b22a8 end:0x021b2300
 

@@ -1,8 +1,9 @@
+#include "game/destructor.h"
 #include <runtime/sinit.h>
 
 #include "game/ov007_core.h"
 
-extern char gOv007_ViewDestructor[];       /* the entry in the list of objects to destroy */
+extern DestructorNode gOv007_ViewDestructor;       /* the entry in the list of objects to destroy */
 
 #pragma define_section INIT ".init" abs32 RX
 #pragma section INIT begin
@@ -10,7 +11,7 @@ extern char gOv007_ViewDestructor[];       /* the entry in the list of objects t
 void __sinit_ov007_021b2f64(void) {
     Ov007_ConstructView(&gOv007_View);
     __register_global_object(&gOv007_View, (void (*)(void *))Ov007_DestructView,
-        gOv007_ViewDestructor);
+        &gOv007_ViewDestructor);
 }
 
 #pragma section INIT end

@@ -1,16 +1,12 @@
+#include "../game/ipv4.h"
 #include "../game/network_text.h"
 
 #include <runtime/stdio.h>
-
-typedef struct {
-    unsigned int s_addr;
-} InAddr;
 
 extern char gGt2EndpointFormat[];
 extern char gGt2AddressOnlyFormat[];
 extern int gGt2EndpointBufferIndex;
 extern char gGt2EndpointTextBuffers[2][0x16];
-extern char *SOC_InetNtoA(InAddr address);
 
 char *Gt2_FormatEndpoint(unsigned int addr, int port, char *buf) {
     InAddr in;
@@ -22,7 +18,7 @@ char *Gt2_FormatEndpoint(unsigned int addr, int port, char *buf) {
         gGt2EndpointBufferIndex = idx;
     }
     if (addr != 0) {
-        in.s_addr = addr;
+        in.addr = addr;
         if (port != 0) {
             sprintf(buf, gGt2EndpointFormat, SOC_InetNtoA(in), port);
         } else {

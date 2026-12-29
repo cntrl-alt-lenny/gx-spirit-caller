@@ -1,4 +1,4 @@
-#include "game/digest_state.h"
+#include "../game/digest_state.h"
 
 void DGT_Hash1Reset(Md5Context *ctx) {
     ctx->state[0] = 0x67452301;

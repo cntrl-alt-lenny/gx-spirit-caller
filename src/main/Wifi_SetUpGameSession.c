@@ -7,7 +7,7 @@ extern void Wifi_Free(void *block);
 extern void Wifi_ClearLinkReady(int error, int errorCode, int errorType);
 
 extern char gWifiGameName[];            /* the game name */
-extern char data_020fe478[];            /* the secret key */
+extern char gWifiGameSecretKey[];            /* the secret key */
 
 #define GAME_CODE 0x4159584a            /* "AYXJ" */
 
@@ -24,7 +24,7 @@ int Wifi_SetUpGameSession(LinkTask *task) {
 
     Wifi_SetSocketBufferSizes(Wifi_GetSession(), 0, 0);
     Wifi_SetGameCode(Wifi_GetSession(), GAME_CODE);
-    Wifi_SetServiceParameters(Wifi_GetSession(), 10767, gWifiGameName, data_020fe478);
+    Wifi_SetServiceParameters(Wifi_GetSession(), 10767, gWifiGameName, gWifiGameSecretKey);
     Wifi_SetErrorCallback(Wifi_GetSession(), Wifi_ClearLinkReady);
     Wifi_GetSession()->timeout = 30000;
 

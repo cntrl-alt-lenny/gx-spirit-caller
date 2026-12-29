@@ -50,3 +50,7 @@ src/usa/overlay018/gOv018_TitleSteps.c:
 src/usa/overlay018/gOv018_BgFiles.c:
     complete
     .data start:0x021ad658 end:0x021ad6b8
+
+src/usa/overlay018/data/ov018_titlePaths.c:
+    complete
+    .data start:0x021ad240 end:0x021ad63c

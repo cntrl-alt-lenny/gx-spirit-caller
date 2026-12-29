@@ -1,7 +1,6 @@
 #include "../game/system_values.h"
 
 typedef unsigned int u32;
-extern const u32 gMd5SineTable[];
 #define ROT(x,n) (((x) << (n)) | ((x) >> (32-(n))))
 #define F(x,y,z) (((x)&(y)) | (~(x)&(z)))
 #define G(x,y,z) (((x)&(z)) | ((y)&~(z)))
@@ -9,7 +8,7 @@ extern const u32 gMd5SineTable[];
 #define I(x,y,z) ((y)^((x)|~(z)))
 #define STEP(f,a,b,c,d,x,k,s) { u32 constant = k; u32 t = constant + (x + (a + f(b,c,d))); a = b + ROT(t,s); }
 
-#include "game/digest_state.h"
+#include "../game/digest_state.h"
 
 void ProcessBlock(Md5Context *ctx) {
     const u32 *idx;

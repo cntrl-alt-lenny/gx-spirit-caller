@@ -4,7 +4,7 @@
 
 extern char gOv002_FusionMaterialMarkPath[], gOv002_TributeMarkPath[];
 extern void *File_Load(const char *path, int alignment, int group);
-extern void Task_Invoke(void *block);
+extern void Memory_Free(void *block);
 extern Ov002CardWord *Ov002_GetListCard(int index);
 extern int Ov002_GetCardCopyAt(int player, int area, int index);
 
@@ -24,7 +24,7 @@ void Ov002_MarkTributeOrFusionMaterial(Ov002BoardMarkers *marks, int player, int
         d.flags |= 0x10;
         d.paletteOffset = -1;
         GraphicsLoad_Run(&d);
-        Task_Invoke(task);
+        Memory_Free(task);
     }
     if (fusion) {
         marks->materialNumber = 0;

@@ -8,7 +8,7 @@ extern void Ov002_AddToDuelRecord(int id, int amount);
 extern void Ov002_AppendSlotEffect(int player, int slot, int kindAndParameter, int pair, int value);
 extern int Ov002_CountSlotEffectsByKind(int player, int slot, int effectId, int kind);
 extern void Ov002_RemoveEffectsById(int index, int effectId, int removeAll);
-extern int Ov002_StartScreenCommand(int command, ...);
+#include "../game/ov002_screen_command.h"
 extern int Ov002_IsScreenCommandBusy(int screen);
 
 void Ov002_CommandChangeCounters(void) {

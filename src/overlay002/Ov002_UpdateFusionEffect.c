@@ -40,7 +40,7 @@ int Ov002_UpdateFusionEffect(Ov002Animation *self) {
         } else if (flags > 5) {
             flags = 5;
         }
-        Ov002_StartSpriteEffect(gOv002_SpriteEffects, 0x37, flags, 0, 0);
+        Ov002_StartSpriteEffect(gOv002_SpriteEffects.slots, 0x37, flags, 0, 0);
         count = self->argument;
         if (self->cycleMaterials) {
             if (count >= 3) {
@@ -65,7 +65,7 @@ int Ov002_UpdateFusionEffect(Ov002Animation *self) {
     }
     case 2: {
         int i;
-        Ov002SpriteEffect *p = gOv002_SpriteEffects;
+        Ov002SpriteEffect *p = gOv002_SpriteEffects.slots;
         int count = cardCount(self);
         int delay;
         if (self->cycleMaterials) {

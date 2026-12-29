@@ -243,19 +243,15 @@ src/overlay021/gOv021_GameText.c:
 
 src/overlay021/gOv021_FontBuffer.c:
     complete
-    .bss start:0x021acec8 end:0x021acfb0
+    .bss start:0x021acec8 end:0x0222cec8
 
-src/overlay021/bss/data_ov021_bss_2.s:
+src/overlay021/gOv021_StaffRollDestructor.c:
     complete
-    .bss start:0x021acfb0 end:0x021ad7d4
+    .bss start:0x0222cec8 end:0x0222cf38
 
-src/overlay021/data_ov021_021ad7d4.c:
+src/overlay021/gOv021_PairGameDestructor.c:
     complete
-    .bss start:0x021ad7d4 end:0x021ad8dc
-
-src/overlay021/bss/data_ov021_bss_2_2.s:
-    complete
-    .bss start:0x021ad8dc end:0x0222cf44
+    .bss start:0x0222cf38 end:0x0222cf44
 
 src/overlay021/gOv021_PairGame.c:
     complete

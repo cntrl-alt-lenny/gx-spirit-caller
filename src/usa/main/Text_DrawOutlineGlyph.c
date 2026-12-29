@@ -1,10 +1,11 @@
+#include "game/glyph_tiles.h"
 #include "../game/text.h"
 
 /* Fetch a full-width glyph from the sheet or the file cache. */
 extern u8 *Text_GetFullWidthGlyph(int code, int size);
 /* Copy the glyph into the destination tiles. */
 extern void Text_BlitOutlineMask(u32 src, int x, int y, int size, int tilesPerRow,
-    void *dst, int rowBytes);
+    GlyphTile4 *dst, int rowBytes);
 
 void Text_DrawOutlineGlyph(TextState *text, int code, char *tiles, int x, int y, int size) {
     int glyphBytes;
@@ -37,8 +38,10 @@ void Text_DrawOutlineGlyph(TextState *text, int code, char *tiles, int x, int y,
         if (base == 0) {
             return;
         }
-        Text_BlitOutlineMask((u32)(base + glyphBytes * code), x, y, size, text->width, tiles, rowBytes);
+        Text_BlitOutlineMask((u32)(base + glyphBytes * code), x, y, size, text->width,
+                (GlyphTile4 *)tiles, rowBytes);
     } else {
-        Text_BlitOutlineMask((u32)Text_GetFullWidthGlyph(code, size), x, y, size, text->width, tiles, size / 2);
+        Text_BlitOutlineMask((u32)Text_GetFullWidthGlyph(code, size), x, y, size,
+                text->width, (GlyphTile4 *)tiles, size / 2);
     }
 }

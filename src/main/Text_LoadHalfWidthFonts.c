@@ -25,8 +25,8 @@ void Text_LoadHalfWidthFonts(int mask) {
     if (gTextSettings.fonts[FONT_MONO_FIRST][1] != 0) {
         return;
     }
-    gTextSettings.fonts[FONT_MONO_FIRST][1] = Task_PostLocked(0x1000, 4, FONT_GROUP);
+    gTextSettings.fonts[FONT_MONO_FIRST][1] = Memory_AllocForGroup(0x1000, 4, FONT_GROUP);
     sheet = File_Load(gMonoFontLc08Path, 4, FONT_GROUP);
     MIi_CpuCopyFast(sheet, gTextSettings.fonts[FONT_MONO_FIRST][1], 0x1000);
-    Task_InvokeLocked(sheet);
+    Memory_FreeBlock(sheet);
 }

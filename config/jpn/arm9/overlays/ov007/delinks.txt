@@ -112,19 +112,23 @@ src/jpn/overlay007/data/data_ov007_021b2f78.c:
     complete
     .data start:0x021b2f78 end:0x021b2fb8
 
-src/jpn/overlay007/data/data_ov007_021b2fc0.s:
+src/jpn/overlay007/data/gOv007_Attacks.c:
     complete
-    .data start:0x021b2fc0 end:0x021b3218
+    .data start:0x021b2fb8 end:0x021b3218
 
 src/jpn/overlay007/gOv007_Menu.c:
     complete
     .bss start:0x022333d0 end:0x02233420
 
-src/jpn/overlay007/bss/data_ov007_bss.s:
+src/jpn/overlay007/gOv007_SceneState.c:
     complete
-    .bss start:0x021b3380 end:0x022333d0
+    .bss start:0x021b3380 end:0x022333c4
 
-src/jpn/overlay007/bss/data_ov007_bss_02233420.s:
+src/jpn/overlay007/gOv007_MenuDestructor.c:
+    complete
+    .bss start:0x022333c4 end:0x022333d0
+
+src/jpn/overlay007/gOv007_ViewDestructor.c:
     complete
     .bss start:0x02233420 end:0x02233480
 
@@ -159,3 +163,7 @@ src/jpn/overlay007/gOv007_PositionTexts.c:
 src/jpn/overlay007/gOv007_MenuFormat.c:
     complete
     .data start:0x021b2ef4 end:0x021b2f78
+
+src/jpn/overlay007/data/ov007_attackNames.c:
+    complete
+    .data start:0x021b3218 end:0x021b3380

@@ -1,4 +1,4 @@
-; .bss from 0x021b86d4 to 0x021b89c0: objects that no C file defines yet.
+; .bss from 0x021b86d4 to 0x021b8990: objects that no C file defines yet.
 
         .bss
 
@@ -17,10 +17,3 @@ gOv017_Player:
         .global data_ov017_021b8894
 data_ov017_021b8894:
         .space 0xfc
-        .global gOv017_DialogDestructor
-gOv017_DialogDestructor:
-        .space 0xc
-        .global gOv017_Dialog
-gOv017_Dialog:
-        .space 0x24
-

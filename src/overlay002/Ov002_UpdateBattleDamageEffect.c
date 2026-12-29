@@ -386,12 +386,12 @@ int Ov002_UpdateBattleDamageEffect(Ov002Animation *self) {
             point->z = self->position.z - 26;
         }
         if (self->timer == 12) {
-            Ov002_StartSpriteEffect(gOv002_SpriteEffects, self->effect[attacker],
+            Ov002_StartSpriteEffect(gOv002_SpriteEffects.slots, self->effect[attacker],
                     (u16)((u8)self->strength[attacker] | ((u8)(sign[1] + 1) << 8)), &position[1],
                     0);
         }
         if (self->timer == 27 && self->returnHit) {
-            Ov002_StartSpriteEffect(gOv002_SpriteEffects, self->effect[defender],
+            Ov002_StartSpriteEffect(gOv002_SpriteEffects.slots, self->effect[defender],
                     (u16)((u8)self->strength[defender] | ((u8)(sign[0] + 1) << 8)), &position[0],
                     0);
         }
@@ -405,7 +405,7 @@ int Ov002_UpdateBattleDamageEffect(Ov002Animation *self) {
         }
         if (self->timer == 15 && !self->hit[defender]) {
             Ov002EffectPoint *at = &position[1];
-            Ov002_StartSpriteEffect(gOv002_SpriteEffects, 19, BATTLE.direct ? 1 : 0, at, 0);
+            Ov002_StartSpriteEffect(gOv002_SpriteEffects.slots, 19, BATTLE.direct ? 1 : 0, at, 0);
         }
         if (self->timer == 27) {
             Ov002_StartLifePointChange(&gOv002_DuelStatus.panel, defender, -damage[defender], 4);

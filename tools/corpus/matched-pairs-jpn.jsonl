@@ -41,8 +41,8 @@
 {"name":"func_020062f8","module":"main","addr":33579768,"size":32,"c_path":"src/jpn/main/func_020062f8.c","mnemonics":"ldr ldr ldrh mov strh msr"}
 {"name":"func_02006318","module":"main","addr":33579800,"size":52,"c_path":"src/jpn/main/func_02006318.c","mnemonics":"push mov bl mov mov mvn mov bl mov mov bl mov pop"}
 {"name":"func_0200634c","module":"main","addr":33579852,"size":44,"c_path":"src/jpn/main/func_0200634c.c","mnemonics":"push mov bl mov cmp beq mov bl mov bl pop"}
-{"name":"Task_PostLocked","module":"main","addr":33581024,"size":116,"c_path":"src/jpn/main/Task_PostLocked.c","mnemonics":"push mov mov mov bl lsl ldr mov ldr lsr bl ldr mov ldr mov bl mov mov bl ldr cmp ldr add str bne bl mov pop"}
-{"name":"Task_InvokeLocked","module":"main","addr":33581140,"size":68,"c_path":"src/jpn/main/Task_InvokeLocked.c","mnemonics":"push movs popeq ldr ldr sub str bl ldr mov ldr mov bl mov bl pop"}
+{"name":"Memory_AllocForGroup","module":"main","addr":33581024,"size":116,"c_path":"src/jpn/main/Memory_AllocForGroup.c","mnemonics":"push mov mov mov bl lsl ldr mov ldr lsr bl ldr mov ldr mov bl mov mov bl ldr cmp ldr add str bne bl mov pop"}
+{"name":"Memory_FreeBlock","module":"main","addr":33581140,"size":68,"c_path":"src/jpn/main/Memory_FreeBlock.c","mnemonics":"push movs popeq ldr ldr sub str bl ldr mov ldr mov bl mov bl pop"}
 {"name":"func_02006898","module":"main","addr":33581208,"size":64,"c_path":"src/jpn/main/func_02006898.c","mnemonics":"push mov mov mov bl cmp popne ldr mov ldr mov sub str bl pop"}
 {"name":"func_020068d8","module":"main","addr":33581272,"size":36,"c_path":"src/jpn/main/func_020068d8.c","mnemonics":"ldr ldr mov ldr ldr msr"}
 {"name":"func_020068fc","module":"main","addr":33581308,"size":56,"c_path":"src/jpn/main/func_020068fc.c","mnemonics":"push ldr ldr mov ldr mov mov bl add cmp blt pop"}

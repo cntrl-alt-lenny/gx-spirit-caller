@@ -1,7 +1,5 @@
+#include "game/glyph_tiles.h"
 typedef unsigned int u32;
-typedef struct {
-    u32 rows[16];
-} Tile;
 
 static inline u32 readword(u32 src) {
     u32 shift = (src & 3) * 8;
@@ -32,7 +30,8 @@ static inline void put(u32 *out, u32 v, u32 palette) {
 }
 
 /* Expand four-bit pixels into bytes, with the palette in the high nibble. */
-void Text_BlitGlyph8bpp(u32 src, int x, int y, int size, u32 paletteIndex, int tilesPerRow, Tile *dst,
+void Text_BlitGlyph8bpp(u32 src, int x, int y, int size, u32 paletteIndex,
+        int tilesPerRow, GlyphTile8 *dst,
     int rowBytes) {
     int row;
     int shift = (x & 7) * 4;

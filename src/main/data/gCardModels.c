@@ -3,14 +3,9 @@
  * and Ov007_WriteMenuText use the row number. Overlay 2 searches by id in Ov002_FindCardViewInfo.
  *
  * Each row is 0x18 bytes. See CardMonster in game/card_monster.h for the two sets of coordinates
- * read by Ov006_UpdateModel. The last word (unk14, kind and sub) happens to equal
- * an address in rows 104, 415 and 579. Keep the relocations there. Four zero bytes follow the sentinel.
+ * read by Ov006_UpdateModel. The last word is unk14, kind and sub. Four zero bytes follow the sentinel.
  */
 #include "game/card_monster.h"
-
-extern unsigned char data_020d1f40[];
-extern const short gSinCosTable_From2500[][2];
-extern u32 data_020e1b68[];
 
 CardModelTable gCardModels = {
     {
@@ -118,7 +113,7 @@ CardModelTable gCardModels = {
         { 4177, 101, 0, 0, 0, 0, 0, 0, 0, 224, { 0x00041c80 } },
         { 4205, 102, 0, 0, 0, 0, 0, 0, 0, 224, { 0x00011bf0 } },
         { 4219, 103, 0, 0, 4, 0, 0, 4, 0, 256, { 0x08101620 } },
-        { 4223, 104, 4, 0, 0, 0, 0, 0, 0, 256, { (u32)&data_020d1f40 } },
+        { 4223, 104, 4, 0, 0, 0, 0, 0, 0, 256, { 0x020d1f40 } },
         { 4226, 105, 0, 0, 8, 0, 0, 8, 0, 224, { 0x080d0e58 } },
         { 4230, 106, 0, 0, 8, 0, 0, 8, 0, 224, { 0x080110c0 } },
         { 4240, 107, 0, -8, 0, 0, -4, 0, 0, 224, { 0x000115f8 } },
@@ -429,7 +424,7 @@ CardModelTable gCardModels = {
         { 5687, 412, 0, -8, 8, 0, 0, 8, 0, 256, { 0x08061868 } },
         { 5689, 413, 0, 0, 0, 0, 0, 0, 0, 160, { 0x000d0ea8 } },
         { 5695, 414, 0, 0, 0, 0, 0, 0, 0, 256, { 0x00051658 } },
-        { 5697, 415, 10, 0, 0, 0, 0, 0, 0, 288, { (u32)&gSinCosTable_From2500 } },
+        { 5697, 415, 10, 0, 0, 0, 0, 0, 0, 288, { 0x020c1690 } },
         { 5701, 416, 0, 0, 0, 0, 0, 0, 0, 384, { 0x010d1f40 } },
         { 5705, 417, 0, 0, 0, 0, 0, 0, 0, 160, { 0x00041f40 } },
         { 5713, 418, 0, 0, 0, 0, 0, 0, 0, 256, { 0x00041f40 } },
@@ -593,7 +588,7 @@ CardModelTable gCardModels = {
         { 6645, 576, 0, 0, 0, 0, 0, 0, 0, 256, { 0x00021f40 } },
         { 6646, 577, 0, 0, 8, 0, 0, 8, 0, 256, { 0x080e1b68 } },
         { 6647, 578, 0, 0, 16, 0, 0, 16, 0, 160, { 0x080e1ad0 } },
-        { 6648, 579, 13, 0, 12, 0, 0, 12, 0, 192, { (u32)&data_020e1b68 } },
+        { 6648, 579, 13, 0, 12, 0, 0, 12, 0, 192, { 0x020e1b68 } },
         { 6653, 580, 3, 0, 0, 0, 0, 0, 0, 224, { 0x00021cb8 } },
         { 6654, 581, 0, 0, 0, 0, 0, 0, 0, 160, { 0x00031670 } },
         { 6659, 582, 0, 8, 0, 0, 0, 0, 0, 288, { 0x00021d00 } },

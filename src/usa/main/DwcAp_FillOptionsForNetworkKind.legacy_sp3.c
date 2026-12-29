@@ -1,6 +1,6 @@
 #include "../game/dwc_session.h"
 
-extern void func_02094688(const void *src, void *dst, unsigned int n);
+extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int n);
 extern void DwcAp_DeriveBytesFromName(void *p, void *out);
 extern void DwcAp_DeriveShapKey(void *arg0, void *arg1);
 
@@ -14,7 +14,7 @@ int DwcAp_FillOptionsForNetworkKind(DwcApWork *g, int kind, WepOptions *out) {
         r++;
     case 0:
         out->mode = r->keyMode;
-        func_02094688(r->key, out->key, 0x50);
+        MI_CpuCopyBytes(r->key, out->key, 0x50);
         break;
     case 5:
         r++;
@@ -22,7 +22,7 @@ int DwcAp_FillOptionsForNetworkKind(DwcApWork *g, int kind, WepOptions *out) {
         r++;
     case 3:
         out->mode = 1;
-        func_02094688(r->alternateKey, out->key, 0x14);
+        MI_CpuCopyBytes(r->alternateKey, out->key, 0x14);
         out->key[0x14] = 0;
         break;
     case 6:

@@ -13,6 +13,6 @@ int Ov006_LoadNextPageSign(PackInfo *info) {
     load.tileOffset = 0x4140;
     load.paletteOffset = 3 * PALETTE_SIZE;
     GraphicsLoad_Run(&load);
-    Task_Invoke(file);
+    Memory_Free(file);
     return 1;
 }

@@ -2,7 +2,7 @@
 #include <nitro/mi.h>
 #include <runtime/string.h>
 
-extern void func_02094688(void *src, void *dst, int n);
+extern void MI_CpuCopyBytes(void *src, void *dst, int n);
 extern void CPSi_big_sqr(unsigned short *out, unsigned short *in, int capacity);
 extern void CPSi_big_add(unsigned short *out, unsigned short *left, unsigned short *right,
         int capacity);
@@ -13,7 +13,7 @@ void CPSi_big_montmult(unsigned short *a, unsigned short *b, unsigned short *c, 
     int bytes;
     int rest;
 
-    func_02094688(a, b, n * 2);
+    MI_CpuCopyBytes(a, b, n * 2);
     if (c == (unsigned short *)1) {
         CPSi_big_sqr(a, b, n);
     } else if (c != 0) {

@@ -35,8 +35,8 @@ gCtrdgTaskThreadMemory:
         .global gCtrdgTaskThread
 gCtrdgTaskThread:
         .space 0x4
-        .global data_021a9a2c
-data_021a9a2c:
+        .global gCtrdgTaskInfo
+gCtrdgTaskInfo:
         .space 0x424
         .global gExitState
 gExitState:

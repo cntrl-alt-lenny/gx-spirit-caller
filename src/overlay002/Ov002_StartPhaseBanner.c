@@ -37,7 +37,7 @@ void Ov002_StartPhaseBanner(Ov002Banner *banner) {
     load.extendedSlot = 7;
     load.paletteOffset = EXTENDED_PALETTE_SIZE;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
     if (banner->index == BATTLE_PHASE) {
         PLAY_SOUND(0x87);
     }

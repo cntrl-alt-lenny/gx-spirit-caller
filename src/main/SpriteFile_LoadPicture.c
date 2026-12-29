@@ -11,7 +11,7 @@ void *SpriteFile_LoadPicture(void **picture, char *path) {
         if (G2d_UnpackPictureBlock(file, picture) != 0) {
             return file;
         }
-        Task_InvokeLocked(file);
+        Memory_FreeBlock(file);
     }
     return 0;
 }

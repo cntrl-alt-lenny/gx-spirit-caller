@@ -11,7 +11,7 @@ typedef struct {
 } PathOutput;
 
 extern void FSi_SeekDirDirect(void *file, s32 dirId);
-extern void func_02094688(const void *source, void *destination, u32 size);
+extern void MI_CpuCopyBytes(const void *source, void *destination, u32 size);
 extern char gFsDriveSeparator[];
 
 static inline int isDirectory(FsFile *file) {
@@ -126,9 +126,9 @@ int Fs_BuildPath(void *file) {
     } else {
         len = 3;
     }
-    func_02094688(archive, buffer, len);
+    MI_CpuCopyBytes(archive, buffer, len);
     pos += len;
-    func_02094688(gFsDriveSeparator, buffer + pos, 2);
+    MI_CpuCopyBytes(gFsDriveSeparator, buffer + pos, 2);
     FSi_SeekDirDirect(&ctx, dirId);
     if (fileId != NO_PATH_ID) {
         ctx.arg.readDir.entry = &entry;
@@ -141,7 +141,7 @@ int Fs_BuildPath(void *file) {
             } while (FSi_TranslateCommand(&ctx, FS_COMMAND_READ_DIR) == FS_RESULT_OK);
         }
         len = entry.nameLength + 1;
-        func_02094688(entry.name, buffer + size - len, len);
+        MI_CpuCopyBytes(entry.name, buffer + size - len, len);
         size -= len;
     } else {
         buffer[size - 1] = 0;
@@ -158,7 +158,7 @@ int Fs_BuildPath(void *file) {
                 do {
                     if (entry.isDirectory != 0 && entry.id.dir.dirId == dirId) {
                         len = entry.nameLength;
-                        func_02094688(entry.name, buffer + size - len, len);
+                        MI_CpuCopyBytes(entry.name, buffer + size - len, len);
                         size -= len;
                         break;
                     }

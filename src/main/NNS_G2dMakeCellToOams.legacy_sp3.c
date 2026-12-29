@@ -5,29 +5,11 @@ typedef struct {
     int x, y;
 } Vec;
 
-typedef struct {
-    int a, b, c, d;
-} Mtx;
+#include "game/sprite_cell.h"
+#include "game/obj_shapes.h"
 
-typedef union {
-    u32 word;
-    u16 h[4];
-} Oam;
-
-typedef struct {
-    u16 h[3];
-} Entry;
-
-typedef struct {
-    u16 count, pad;
-    Entry *entries;
-} Cell;
-
-extern const u16 gObjShapeWidths[][4];
-extern const u16 gObjShapeHeights[][4];
-
-static inline int getX(const Oam *p) {
-    s16 x = (p->word & 0x01ff0000) >> 16;
+static inline int getX(const Sprite *p) {
+    s16 x = (p->attr01 & 0x01ff0000) >> 16;
 
     if (x > 255) {
         x |= 0xff00;
@@ -35,8 +17,8 @@ static inline int getX(const Oam *p) {
     return x;
 }
 
-static inline int getY(const Oam *p) {
-    s16 y = p->word & 255;
+static inline int getY(const Sprite *p) {
+    s16 y = p->attr01 & 255;
 
     if (y > 127) {
         y |= 0xff00;
@@ -44,17 +26,17 @@ static inline int getY(const Oam *p) {
     return y;
 }
 
-static inline u32 effect(const Oam *p) {
-    u32 v = p->word & 0x300;
+static inline u32 effect(const Sprite *p) {
+    u32 v = p->attr01 & 0x300;
 
     if (v == 0x100 || v == 0x300) {
         return v;
     }
-    return v | (p->word & 0x30000000);
+    return v | (p->attr01 & 0x30000000);
 }
 
-static inline void addHalfSize(const Oam *p, Vec *pos) {
-    int v = p->word & 0xc000c000;
+static inline void addHalfSize(const Sprite *p, Vec *pos) {
+    int v = p->attr01 & 0xc000c000;
     int shape = (v & 0xc000) >> 14;
     u32 sz = (v & 0xc0000000) >> 30;
 
@@ -62,8 +44,8 @@ static inline void addHalfSize(const Oam *p, Vec *pos) {
     pos->y += gObjShapeHeights[shape][sz] << 11;
 }
 
-static inline void correct(const Oam *p, Vec *pos, const Mtx *m, int dbl) {
-    int v = p->word & 0xc000c000;
+static inline void correct(const Sprite *p, Vec *pos, const SpriteMatrix *m, int dbl) {
+    int v = p->attr01 & 0xc000c000;
     int shape = (v & 0xc000) >> 14;
     u32 sz = (v & 0xc0000000) >> 30;
     int hw = gObjShapeWidths[shape][sz] >> 1;
@@ -77,7 +59,7 @@ static inline void correct(const Oam *p, Vec *pos, const Mtx *m, int dbl) {
     }
 }
 
-static inline void transform(const Vec *v, const Mtx *m, Vec *out) {
+static inline void transform(const Vec *v, const SpriteMatrix *m, Vec *out) {
     Vec temp;
     Vec *p = out;
 
@@ -91,21 +73,22 @@ static inline void transform(const Vec *v, const Mtx *m, Vec *out) {
     }
 }
 
-static inline void setEffect(Oam *p, u32 e, u16 idx) {
+static inline void setEffect(Sprite *p, u32 e, u16 idx) {
     if (e != 0x100 && e != 0x300) {
-        p->word = (p->word & 0xc1fffcff) | e;
+        p->attr01 = (p->attr01 & 0xc1fffcff) | e;
     } else {
-        p->word = (p->word & 0xc1fffcff) | e | (idx << 25);
+        p->attr01 = (p->attr01 & 0xc1fffcff) | e | (idx << 25);
     }
 }
 
-static inline void copyOam(Oam *d, const Entry *s) {
-    d->h[0] = s->h[0];
-    d->h[1] = s->h[1];
-    d->h[2] = s->h[2];
+static inline void copyOam(Sprite *d, const CellPart *s) {
+    d->attr0 = s->attr0;
+    d->attr1 = s->attr1;
+    d->attr2 = s->attr2;
 }
 
-u32 NNS_G2dMakeCellToOams(Oam *out, u32 count, const Cell *cell, const Mtx *m, const Vec *offset,
+u32 NNS_G2dMakeCellToOams(Sprite *out, u32 count, const SpriteCell *cell,
+        const SpriteMatrix *m, const int offset[2],
     u16 idx, int dbl) {
     u16 i;
 
@@ -113,9 +96,9 @@ u32 NNS_G2dMakeCellToOams(Oam *out, u32 count, const Cell *cell, const Mtx *m, c
         count = cell->count;
     }
     for (i = 0; i < count; i++) {
-        Oam *p = &out[i];
+        Sprite *p = &out[i];
 
-        copyOam(p, &cell->entries[i]);
+        copyOam(p, &cell->parts[i]);
         if (m || offset) {
             Vec pos;
 
@@ -135,10 +118,10 @@ u32 NNS_G2dMakeCellToOams(Oam *out, u32 count, const Cell *cell, const Mtx *m, c
                 correct(p, &pos, m, isdouble);
             }
             if (offset) {
-                pos.x += offset->x;
-                pos.y += offset->y;
+                pos.x += offset[0];
+                pos.y += offset[1];
             }
-            p->word = (p->word & 0xfe00ff00) | (((pos.y + 0x800) >> 12) & 255) | ((((pos.x +
+            p->attr01 = (p->attr01 & 0xfe00ff00) | (((pos.y + 0x800) >> 12) & 255) | ((((pos.x +
                 0x800) >> 12) & 0x1ff) << 16);
         }
     }

@@ -22,10 +22,10 @@ void Sound_RunStreamThread(void) {
         for (;;) {
             OS_LockMutex(&gSoundStreamMutex);
             irq = OS_DisableIrq();
-            node = (SoundStreamNode *)NNS_FndGetNextListObject(gSoundStreamPendingRequests, 0);
+            node = (SoundStreamNode *)NNS_FndGetNextListObject(&gSoundStreamPendingRequests, 0);
             if (node) {
                 node->player->queuedCount--;
-                NNS_FndRemoveListObject(gSoundStreamPendingRequests, node);
+                NNS_FndRemoveListObject(&gSoundStreamPendingRequests, node);
             }
             OS_RestoreIrq(irq);
             if (!node) {
@@ -99,7 +99,7 @@ void Sound_RunStreamThread(void) {
                 }
             }
             irq = OS_DisableIrq();
-            NNS_FndAppendListObject(gSoundFreeStreamRequests, node);
+            NNS_FndAppendListObject(&gSoundFreeStreamRequests, node);
             OS_RestoreIrq(irq);
             OS_UnlockMutex(&gSoundStreamMutex);
         }

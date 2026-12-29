@@ -27,6 +27,6 @@ void Ov002_AddChainLinkDisplay(Ov002BoardMarkers *self, int player, int area, in
     load.tileOffset = 0xb980;
     load.paletteOffset = -1;
     GraphicsLoad_Run(&load);
-    Task_Invoke(file);
+    Memory_Free(file);
     PLAY_SOUND(0x36);
 }

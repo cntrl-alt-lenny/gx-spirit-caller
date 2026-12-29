@@ -15,8 +15,8 @@ gSndArcCurrent:
         .global gSndArcWaveArcHeader
 gSndArcWaveArcHeader:
         .space 0x3c
-        .global data_021a5840
-data_021a5840:
+        .global gSndStreamExtraCommandWork
+gSndStreamExtraCommandWork:
         .space 0x4
         .global gSndStreamFreeCommandBuffers
 gSndStreamFreeCommandBuffers:

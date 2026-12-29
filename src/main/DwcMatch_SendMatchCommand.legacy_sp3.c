@@ -6,7 +6,7 @@
 
 extern int DwcMatch_SendBuddyCommand(void *gpConnection, int command, int profileId,
                                      char *message);
-extern void func_02094688(const void *src, void *dst, unsigned int size); /* copies bytes */
+extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size); /* copies bytes */
 extern char gDwcMatchNumberFormat[]; /* "%u" */
 extern char gDwcMatchNextNumberFormat[]; /* "/%u" */
 
@@ -30,7 +30,7 @@ int DwcMatch_SendMatchCommand(unsigned char command, int profileId, int address,
             length = OS_SNPrintf(message, sizeof(message), gDwcMatchNumberFormat, values[0]);
             for (i = 1; i < count; i++) {
                 int added = OS_SNPrintf(number, sizeof(number), gDwcMatchNextNumberFormat, values[i]);
-                func_02094688(number, message + length, added);
+                MI_CpuCopyBytes(number, message + length, added);
                 length += added;
             }
         }

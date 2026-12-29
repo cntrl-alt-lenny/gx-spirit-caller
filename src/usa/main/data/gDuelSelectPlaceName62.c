@@ -1,0 +1,7 @@
+/* Duel place and format names in Shift-JIS. */
+/* Equal-sized strings are emitted out of declaration order. */
+char gDuelSelectPlaceName60[12] = "\x83\x6d\x83\x41\x2f\x8d\x84\x8e\x4f\x98\x59";
+char gDuelSelectPlaceName_54[12] = "\x93\x73\x89\xef\x81\x45\x8c\xdf\x91\x4f";
+char gDuelSelectSingleDuelName[12] = "\x83\x56\x83\x93\x83\x4f\x83\x8b\x90\xed";
+char gDuelSelectPlaceName62[12] = "\x88\xc5\x82\xcc\x83\x51\x81\x5b\x83\x80";
+char gDuelSelectPlaceName44[16] = "\x90\xb8\x97\xec\x82\xcc\x82\xb7\x82\xdd\x82\xa9";

@@ -4,7 +4,7 @@ extern void FreeChannel(SndArcStrmPlayer *o);
 extern void RemoveCommandByPlayer(void *list, SndArcStrmPlayer *target);
 extern void FreePlayer(SndArcStrmPlayer *self);
 extern char gSndStreamCommandList[];
-extern char *data_021a5760;
+extern char *gSndStreamExtraCommandWork;
 
 void Snd_ReleaseStreamPlayer(SndArcStrmPlayer *o) {
     if (o->flags.active == 0) {
@@ -13,8 +13,8 @@ void Snd_ReleaseStreamPlayer(SndArcStrmPlayer *o) {
     FreeChannel(o);
     o->releaseCallback(o);
     RemoveCommandByPlayer(gSndStreamCommandList, o);
-    if (data_021a5760 != 0) {
-        RemoveCommandByPlayer(data_021a5760 + 0x4e0, o);
+    if (gSndStreamExtraCommandWork != 0) {
+        RemoveCommandByPlayer(gSndStreamExtraCommandWork + 0x4e0, o);
     }
     FreePlayer(o);
 }

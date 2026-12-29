@@ -1,9 +1,9 @@
+#include "game/ov002_oam.h"
 #include "game/ov002_status.h"
 #include <nnsys/g2d.h>
 
 typedef unsigned short u16;
 typedef unsigned int u32;
-extern char gOv002_DuelSpriteOamManager[];
 extern void G2x_SetPlaneBrightness(volatile u16 *reg, int planes, int brightness);
 
 void Ov002_DrawResultBanner(Ov002StatusPanel *status) {
@@ -47,7 +47,7 @@ void Ov002_DrawResultBanner(Ov002StatusPanel *status) {
             sprite.tile = (sprite.tile & ~0x3ff) | ((tile + col * 0x180) / 32);
             sprite.attr = (sprite.attr & 0xfe00ff00) | ((68 + col * 24 + ((row & 1) ? offset :
                     -offset)) & 255) | ((x & 511) << 16);
-            NNS_G2dEntryOamManagerOam(gOv002_DuelSpriteOamManager, &sprite, 1);
+            NNS_G2dEntryOamManagerOam(&gOv002_DuelSpriteOamManager, &sprite, 1);
         }
     }
     status->resultBanner += 2;

@@ -119,7 +119,7 @@ static inline void loadPicture(const char *path, int layer) {
     load.useExtendedPalette = 0;
     load.paletteOffset = 0;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
 }
 
 /* Loads a pair of pictures. The lower one can be missing; then the lower screen keeps its own. */

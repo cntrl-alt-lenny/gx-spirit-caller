@@ -64,5 +64,5 @@ void Ov015_LoadBackground(u32 layer, int highSlot, u32 file) {
     load.file = data;
     load.useExtendedPalette = 1;
     GraphicsLoad_Run(&load);
-    Task_Invoke(data);
+    Memory_Free(data);
 }

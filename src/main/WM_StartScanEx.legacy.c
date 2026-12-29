@@ -14,7 +14,7 @@ typedef struct {
     unsigned short unk34;
 } ScanCommand;
 
-extern void func_02094688(const void *src, void *dst, unsigned int size);
+extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
 
 int WM_StartScanEx(WmCallback callback, WcmScanParam *param) {
     ScanCommand command;
@@ -50,11 +50,11 @@ int WM_StartScanEx(WmCallback callback, WcmScanParam *param) {
     command.scanBuffer = param->scanBuffer;
     command.scanBufferSize = param->scanBufferSize;
     command.maxChannelTime = param->maxChannelTime;
-    func_02094688(param->bssid, command.bssid, sizeof(command.bssid));
+    MI_CpuCopyBytes(param->bssid, command.bssid, sizeof(command.bssid));
     command.scanType = param->scanType;
     command.unk34 = param->unk34;
     command.ssidLength = param->ssidLength;
-    func_02094688(param->ssid, command.ssid, sizeof(command.ssid));
+    MI_CpuCopyBytes(param->ssid, command.ssid, sizeof(command.ssid));
     result = WMi_SendCommandDirect(&command, SCAN_COMMAND_SIZE);
     if (result == WM_ERRCODE_SUCCESS) {
         result = WM_ERRCODE_OPERATING;

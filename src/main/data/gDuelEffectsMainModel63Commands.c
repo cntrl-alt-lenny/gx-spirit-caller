@@ -7,10 +7,10 @@ u32 gDuelEffectsMainModel63Commands[] = {
     SC_SET(36, 0),
     SC_SET(37, -42),
     SC_SET(45, 2),
-    SC_LOAD_SHARED(OPERAND_NUMBER, 8, data_020ce1c0.entries, 57, 57),
+    SC_LOAD_SHARED(OPERAND_NUMBER, 8, gDuelFieldAndCardModels.entries, 57, 57),
     SC_SET_POSITION(OPERAND_VALUE, 35, 36, 37),
     SC_SCALE(OPERAND_NUMBER, SC_BLOCK, 0, 11, 10, 10),
     SC_ID(OPERAND_NUMBER, 2, 0),
-    SC_CALL(data_020e3674),
+    SC_CALL(gDuelEffectsMainModel61To64_Scale),
     SC_JUMP(gDuelEffectsMainModel63Commands),
 };

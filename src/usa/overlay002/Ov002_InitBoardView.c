@@ -10,8 +10,8 @@ extern void Ov002_LoadPileSprites(void);
 extern void Ov002_InitHandView(Ov002HandView *hand, int player);
 extern void Ov002_InitPileView(Ov002PileView *pile, int player, int area);
 /* The paths of the files. */
-extern char data_ov002_022cc124[], data_ov002_022cc13c[], data_ov002_022cc154[],
-        gOv002_ChainNumberPath[], data_ov002_022cc18c[], gOv002_BoardSpritePath3400[], gOv002_TimeNumberPath0[],
+extern char gOv002_CursorPath[], gOv002_AttackIconPath[], gOv002_ChainCirclePath[],
+        gOv002_ChainNumberPath[], gOv002_AffectIconPath[], gOv002_BoardSpritePath3400[], gOv002_TimeNumberPath0[],
         gOv002_TimeNumber1Path[];
 
 static inline void loadSprites(char *path, int paletteKind, int tileOffset, int paletteOffset) {
@@ -27,7 +27,7 @@ static inline void loadSprites(char *path, int paletteKind, int tileOffset, int 
     load.tileOffset = tileOffset;
     load.paletteOffset = paletteOffset;
     GraphicsLoad_Run(&load);
-    Task_Invoke(file);
+    Memory_Free(file);
 }
 
 /* Reset the markers and the cursor, load the sprites, and set up the views of both players. */
@@ -45,11 +45,11 @@ void Ov002_InitBoardView(Ov002BoardMarkers *board) {
     board->cursor.area = HAND;
     board->cursor.index = 0;
     board->cursor.visible = 0;
-    loadSprites(data_ov002_022cc124, STANDARD_PALETTE, 0, 0);
-    loadSprites(data_ov002_022cc13c, EXTENDED_PALETTE, 0x9480, 0x200);
-    loadSprites(data_ov002_022cc154, EXTENDED_PALETTE, 0xa080, NO_PALETTE);
+    loadSprites(gOv002_CursorPath, STANDARD_PALETTE, 0, 0);
+    loadSprites(gOv002_AttackIconPath, EXTENDED_PALETTE, 0x9480, 0x200);
+    loadSprites(gOv002_ChainCirclePath, EXTENDED_PALETTE, 0xa080, NO_PALETTE);
     loadSprites(gOv002_ChainNumberPath, EXTENDED_PALETTE, 0xa480, NO_PALETTE);
-    loadSprites(data_ov002_022cc18c, EXTENDED_PALETTE, 0xb280, NO_PALETTE);
+    loadSprites(gOv002_AffectIconPath, EXTENDED_PALETTE, 0xb280, NO_PALETTE);
     loadSprites(gOv002_BoardSpritePath3400, STANDARD_PALETTE, 0x3400, 0x80);
     loadSprites(gOv002_TimeNumberPath0, STANDARD_PALETTE, 0x8980, 0x1a0);
     loadSprites(gOv002_TimeNumber1Path, STANDARD_PALETTE, NO_TILES, 0x1c0);

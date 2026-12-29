@@ -1,9 +1,9 @@
 #include "../../game/ov002_tables.h"
-extern char data_ov002_022cc640[];
-extern char data_ov002_022cc658[];
+extern char gOv002_ActButtonPath[];
+extern char gOv002_OperatingPath[];
 
 
 char *const gOv002_ActAndOperatingPaths[] = {
-    data_ov002_022cc640,
-    data_ov002_022cc658,
+    gOv002_ActButtonPath,
+    gOv002_OperatingPath,
 };

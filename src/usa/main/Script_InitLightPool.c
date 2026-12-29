@@ -8,8 +8,8 @@ typedef struct {
     int count;
 } Pool;
 
-extern void *Task_PostLocked(int size, int alignment, int group);
-extern void Task_InvokeLocked(void *block);
+extern void *Memory_AllocForGroup(int size, int alignment, int group);
+extern void Memory_FreeBlock(void *block);
 extern int Script_ResetLights(ScriptLightSet *o);
 Pool gScriptLightPool = { 0 };
 
@@ -21,7 +21,7 @@ int Script_InitLightPool(int count) {
     if (pool->entries == 0) {
         int size = pool->count * sizeof(ScriptLightSet);
 
-        pool->entries = Task_PostLocked(size, 4, 0);
+        pool->entries = Memory_AllocForGroup(size, 4, 0);
         Fill32(0, pool->entries, size);
     }
     return 1;
@@ -31,7 +31,7 @@ int Script_FreeLightPool(void) {
     Pool *pool = &gScriptLightPool;
 
     if (pool->entries != 0) {
-        Task_InvokeLocked(pool->entries);
+        Memory_FreeBlock(pool->entries);
         pool->entries = 0;
     }
     return 1;

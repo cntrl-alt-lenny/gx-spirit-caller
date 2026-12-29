@@ -199,7 +199,11 @@ src/overlay003/gOv003_BustupENclrFormat.c:
 
 src/overlay003/bss/data_ov003_bss.s:
     complete
-    .bss start:0x021cf6c0 end:0x021cf72c
+    .bss start:0x021cf6c0 end:0x021cf720
+
+src/overlay003/gOv003_JankenDestructor.c:
+    complete
+    .bss start:0x021cf720 end:0x021cf72c
 
 src/overlay003/gOv003_Janken.c:
     complete

@@ -1,7 +1,7 @@
-/* Link_AllocMemory: thunk — `Task_PostLocked` with r2 = 0. */
+/* Link_AllocMemory: thunk — `Memory_AllocForGroup` with r2 = 0. */
 
-extern void *Task_PostLocked(int size, int alignment, int group);
+extern void *Memory_AllocForGroup(int size, int alignment, int group);
 
 void *Link_AllocMemory(int size, int alignment) {
-    return Task_PostLocked(size, alignment, 0);
+    return Memory_AllocForGroup(size, alignment, 0);
 }

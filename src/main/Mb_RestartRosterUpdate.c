@@ -2,7 +2,7 @@
 #include "game/download_play.h"
 
 void Mb_RestartRosterUpdate(void) {
-    data_021a9850.current->sentPlayers = 1;
-    data_021a9850.version = data_021a9850.current->version;
-    data_021a9850.state = MB_INFO_ROSTER;
+    gMbGameInfoSendStatus.current->sentPlayers = 1;
+    gMbGameInfoSendStatus.version = gMbGameInfoSendStatus.current->version;
+    gMbGameInfoSendStatus.state = MB_INFO_ROSTER;
 }

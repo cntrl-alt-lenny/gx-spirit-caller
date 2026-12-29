@@ -23,7 +23,7 @@ void CardText_LoadIconPicture(int icon) {
         load.tileOffset = 0x2160;
         load.paletteOffset = 0x60;
         GraphicsLoad_Run(&load);
-        Task_Invoke(load.file);
+        Memory_Free(load.file);
     } else {
         MIi_CpuClearFast(0, (char *)Layer_GetTiles(gCardText.foreground) + 0x2160, 0x80);
     }

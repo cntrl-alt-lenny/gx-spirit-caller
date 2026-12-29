@@ -4,7 +4,7 @@ extern void *File_Load(const char *path, int alignment, int group);
 struct GraphicsFile;
 extern char *GraphicsFile_GetBackgroundTiles(struct GraphicsFile *file);
 extern void Vram_LoadSubBg0Tiles(void *a, int b, unsigned int c);
-extern void Task_Invoke(void *block);
+extern void Memory_Free(void *block);
 extern char gOv002_CardTypeIconPath[];
 
 void Ov002_LoadCardTypeIcon(Ov002CardInfo *info, int kind) {
@@ -17,5 +17,5 @@ void Ov002_LoadCardTypeIcon(Ov002CardInfo *info, int kind) {
     task = (void *)File_Load(gOv002_CardTypeIconPath, 4, 0);
     tiles = GraphicsFile_GetBackgroundTiles(task);
     Vram_LoadSubBg0Tiles((char *)tiles + (kind - 1) * 0x100, 0x1f40, 0x100);
-    Task_Invoke(task);
+    Memory_Free(task);
 }

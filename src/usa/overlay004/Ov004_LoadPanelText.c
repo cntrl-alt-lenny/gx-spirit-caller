@@ -10,7 +10,7 @@ void Ov004_LoadPanelText(int index, char *text) {
     int i;
     int offset;
 
-    tiles = (int)Task_PostLocked(PANEL_TEXT_SIZE, 4, 0);
+    tiles = (int)Memory_AllocForGroup(PANEL_TEXT_SIZE, 4, 0);
     MIi_CpuClearFast(0, (void *)tiles, PANEL_TEXT_SIZE);
     Text_InitArea(&gTextState, 16, 2);
     x = 64 - Text_GetWidth(text, 12) / 2;
@@ -26,5 +26,5 @@ void Ov004_LoadPanelText(int index, char *text) {
                    index * 2048 / 2 + PANEL_TEXT_PICTURES + (i * 2 + 1) * 128, 128);
         offset += 256;
     }
-    Task_InvokeLocked((void *)tiles);
+    Memory_FreeBlock((void *)tiles);
 }

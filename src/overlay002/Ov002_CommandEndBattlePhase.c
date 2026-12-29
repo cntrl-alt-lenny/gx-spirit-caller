@@ -5,7 +5,7 @@ extern int gOv002_PlayerTypes[];
 
 extern void Ov002_RemoveEffectsById(int index, int effectId, int removeAll);
 extern void Ov002_ClearBattleEffects(void);
-extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
+#include "game/ov002_screen_command.h"
 
 /* Only the console running this turn advances the battle step. */
 void Ov002_CommandEndBattlePhase(void) {

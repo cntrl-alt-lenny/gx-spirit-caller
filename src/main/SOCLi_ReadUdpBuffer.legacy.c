@@ -44,7 +44,7 @@ typedef struct {
 extern Allocator *gSoclConfig;
 /* This caller needs the pointer declaration. Passing an integer changes the wait loop. */
 extern int SOCL_SocketIsInvalid(Socket *socket);
-extern void func_02094688(const void *src, void *dst, unsigned int size);
+extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
 
 static inline int is_open(const Socket *socket) {
     int open = 0;
@@ -80,7 +80,7 @@ int SOCLi_ReadUdpBuffer(Socket *socket, void *buffer, int size, u16 *remotePort,
         if (size > packet->size) {
             size = packet->size;
         }
-        func_02094688(packet + 1, buffer, size);
+        MI_CpuCopyBytes(packet + 1, buffer, size);
         if (remotePort != 0) {
             *remotePort = packet->remotePort;
         }

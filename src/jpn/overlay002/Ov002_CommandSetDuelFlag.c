@@ -1,6 +1,6 @@
 #include "../game/ov002_command.h"
 
-extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
+#include "../game/ov002_screen_command.h"
 
 void Ov002_CommandSetDuelFlag(void) {
     u16 enabled = COMMAND.b;

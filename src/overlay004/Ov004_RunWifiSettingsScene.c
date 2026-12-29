@@ -56,7 +56,7 @@ int Ov004_RunWifiSettingsScene(void) {
     Dwc_CloseConnection();
     options = 1;
     language = PROGRAM_ENGLISH;
-    heap = (int)Task_PostLocked(PROGRAM_HEAP_SIZE, 4, 0);
+    heap = (int)Memory_AllocForGroup(PROGRAM_HEAP_SIZE, 4, 0);
     Dwc_SelectAuthServer(2);
     switch (gSharedState.version) {
     case 0:
@@ -95,7 +95,7 @@ int Ov004_RunWifiSettingsScene(void) {
         options = 0;
     }
     Ov004_RunSettingsProgram(heap, language, options);
-    Task_InvokeLocked((void *)heap);
+    Memory_FreeBlock((void *)heap);
     VBlank_StartInterrupt();
     Sound_Start();
     Os_WaitForVBlank();

@@ -142,10 +142,10 @@ int Script_UpdateBackground(ScriptBackground *background) {
                 b = ScriptObject_ReadOperand(&background->state, OPERAND_MODE(background->state.pc[0]), (u16)(background->state.pc[3] >>
                     16));
                 c = ScriptObject_ReadOperand(&background->state, OPERAND_MODE(background->state.pc[0]), (u16)background->state.pc[4]);
-                buf = Task_PostLocked(size, 4, 0);
+                buf = Memory_AllocForGroup(size, 4, 0);
                 MIi_CpuClear16((u16)(a | b << 5 | c << 10), buf, size);
                 Script_UploadBackgroundPalette(background, buf, y + offset, size);
-                Task_InvokeLocked(buf);
+                Memory_FreeBlock(buf);
                 background->state.pc += 5;
             }
             break;

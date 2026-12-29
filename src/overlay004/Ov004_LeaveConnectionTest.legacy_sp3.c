@@ -11,8 +11,8 @@ void Ov004_LeaveConnectionTest(void) {
     if (DwcAp_StepShutdown() == 0) {
         return;
     }
-    func_02094688(DWCi_BACKUPlGetWifi(), settings->pages[0].owner, 0xe);
-    func_02094688(DWCi_BACKUPlGetWifi(), settings->pages[1].owner, 0xe);
+    MI_CpuCopyBytes(DWCi_BACKUPlGetWifi(), settings->pages[0].owner, 0xe);
+    MI_CpuCopyBytes(DWCi_BACKUPlGetWifi(), settings->pages[1].owner, 0xe);
     Ov004_HideWaitIcon();
     Ov004_FreeDisplayCanvas(UI_BOTTOM);
     Ov004_HideLayers(UI_BOTTOM, UI_SCREEN_LAYERS);

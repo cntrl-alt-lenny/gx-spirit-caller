@@ -5,7 +5,7 @@
 
 #include "game/cps.h"
 
-extern int gCPS_StopMaintenance, data_0219eed8, gCpsStartMode;
+extern int gCPS_StopMaintenance, gCpsNetworkState, gCpsStartMode;
 extern u32 gGatewayIpAddress;
 extern CpsSocket gCpsMaintenanceSocket;
 extern u8 gCpsMaintenanceReceiveBuffer[], gCpsMaintenanceSendBuffer[];
@@ -39,7 +39,7 @@ void CPS_RunNetworkMaintenance(void) {
     arpCountdown = 1;
     firstDiscovery = 1;
     countdown = 1;
-    data_0219eed8 = 1;
+    gCpsNetworkState = 1;
     state = 0;
     for (;;) {
         OS_Sleep(1000);
@@ -58,7 +58,7 @@ void CPS_RunNetworkMaintenance(void) {
                     switch (state) {
                     case 0:
                         if (firstDiscovery) {
-                            data_0219eed8 = 2;
+                            gCpsNetworkState = 2;
                             firstDiscovery = 0;
                         }
                         if (!dhcp_discover_server() || !dhcp_request_server(&countdown, 0)) {

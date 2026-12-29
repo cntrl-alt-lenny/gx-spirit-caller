@@ -9,7 +9,7 @@
 #define CARD_FIFO_TAG 11
 
 extern char gCartridgeRomOffset[];    /* the end of gCartridgeState, so of the thread's stack */
-extern void func_02094688(const void *src, void *dst, unsigned int size);
+extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
 extern void PXI_SetFifoRecvCallback(int slot, void (*value)(int, unsigned int, int));
 
 static inline void FillMem(void *dst, unsigned int value, unsigned int size) {
@@ -31,7 +31,7 @@ void CARDi_InitCommon(void) {
     DC_FlushRange(&gCardRequest, sizeof(gCardRequest));
     if (BOOT_SOURCE != BOOT_WITHOUT_CARD) {
         /* keep a copy of the ROM header */
-        func_02094688((void *)0x027ffe00, (void *)0x027ffa80, 0x160);
+        MI_CpuCopyBytes((void *)0x027ffe00, (void *)0x027ffa80, 0x160);
     }
     InitQueue(&service->lockQueue);
     InitQueue(&service->busyQueue);

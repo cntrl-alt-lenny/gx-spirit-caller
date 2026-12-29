@@ -3,7 +3,7 @@
 
 #include "types.h"
 
-/* Both views use the same 24-byte row. Three final words carry linker relocations. */
+/* Both views use the same 24-byte row. */
 typedef struct {
     short id, index;
     short palette;

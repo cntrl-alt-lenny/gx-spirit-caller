@@ -1,13 +1,6 @@
 #include "../game/datagrams.h"
 
-/* Fields through byte 12 of a 21-byte datagram. Case 2 echoes bytes 13 through 20 unchanged. */
-typedef struct {
-    unsigned char marker[6];
-    unsigned char version;
-    unsigned char type;
-    unsigned int cookie;
-    unsigned char index;
-} RegistrationHeader;
+#include "game/gs_registration.h"
 
 void GsNat_HandlePacketTypes1And2(GsNatNegotiation *negotiation, RegistrationHeader *packet,
     SocketAddress *from) {

@@ -175,17 +175,29 @@ src/usa/overlay017/gOv017_NcerPath.c:
     complete
     .bss start:0x021b8694 end:0x021b86d4
 
-src/usa/overlay017/bss/data_ov017_bss.s:
+src/usa/overlay017/gOv017_GameText.c:
     complete
-    .bss start:0x021b8428 end:0x021b857c
+    .bss start:0x021b8428 end:0x021b8464
 
-src/usa/overlay017/bss/data_ov017_bss_021b867c.s:
+src/usa/overlay017/gOv017_MenuDestructor.c:
+    complete
+    .bss start:0x021b8464 end:0x021b8504
+
+src/usa/overlay017/gOv017_ListDestructor.c:
+    complete
+    .bss start:0x021b8504 end:0x021b857c
+
+src/usa/overlay017/gOv017_PlayerPalettes.c:
     complete
     .bss start:0x021b867c end:0x021b8694
 
+src/usa/overlay017/gOv017_DialogDestructor.c:
+    complete
+    .bss start:0x021b8990 end:0x021b89c0
+
 src/usa/overlay017/bss/data_ov017_bss_021b86d4.s:
     complete
-    .bss start:0x021b86d4 end:0x021b89c0
+    .bss start:0x021b86d4 end:0x021b8990
 
 src/usa/overlay017/Ov017_CountBits.c:
     complete

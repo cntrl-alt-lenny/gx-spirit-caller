@@ -349,8 +349,13 @@ typedef struct {
     void *item;                     /* a ModelTexture or a ModelPalette */
     int kind;                       /* VRAM_KIND_... */
     Object3d *object;               /* 0 when it was removed in the meantime */
-    u32 flags;
-    u32 source;                     /* 0x10 */
+    u32 useExistingAddress : 1;
+    u32 offset : 22;
+    u32 unused : 6;
+    u32 clearMove : 1;
+    u32 compressedExtra : 1;
+    u32 acquire : 1;
+    const void *source;
     u32 size;
 } VramUpload;                       /* 0x18 bytes */
 

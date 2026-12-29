@@ -5,7 +5,7 @@ typedef struct {
 } Packed;
 extern Packed gOv002_CardListCards[];
 extern void *Ov002_GetCardWordByCopy(int copy);
-extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
+#include "../game/ov002_screen_command.h"
 static inline int pack(u16 hi, u16 lo) {
     return lo | (hi << 16);
 }

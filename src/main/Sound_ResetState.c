@@ -5,9 +5,9 @@
 
 #include "game/sound_state.h"
 
-extern OSMutex data_0219b354, data_0219b39c;
+extern OSMutex gSoundMutex0, gSoundMutex3;
 extern void Sound_SetFaderValue(SoundRamp *ramp, int value);
-extern void func_020387ac(void);
+extern void Sound_ClearListenerFlags(void);
 extern void Sound_SetRandomSeed(int arg);
 extern void Snd_ClearHandle(SndHandle *p);
 
@@ -35,13 +35,13 @@ void Sound_ResetState(void) {
         Snd_ClearHandle(&entry->sequence);
         entry->handle = 0;
     }
-    func_020387ac();
+    Sound_ClearListenerFlags();
     OS_InitMutex(&gSoundLoaderMutex);
     OS_InitMutex(&gSoundStreamMutex);
-    OS_InitMutex(&data_0219b354);
-    OS_InitMutex(&data_0219b39c);
+    OS_InitMutex(&gSoundMutex0);
+    OS_InitMutex(&gSoundMutex3);
     gSound.pendingFrames = 0;
     gSound.frameCount = 0;
-    data_020fe480.effect = -1;
+    gSoundCaptureSettings.effect = -1;
     Sound_SetRandomSeed(0x55555555);
 }

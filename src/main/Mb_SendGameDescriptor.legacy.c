@@ -52,7 +52,7 @@ int Mb_SendGameDescriptor(int children) {
     command.game = chosen;
     layout = Mb_WriteParentCommand(&command, work->packet);
     if (layout != 0) {
-        func_02094688(&gMbWork->games[chosen].layout, layout, sizeof(MbLayout));
+        MI_CpuCopyBytes(&gMbWork->games[chosen].layout, layout, sizeof(MbLayout));
     }
     return Mb_SendPacket(sizeof(MbLayout) + MB_PACKET_HEADER_SIZE, aids, gMbWork->packet);
 }

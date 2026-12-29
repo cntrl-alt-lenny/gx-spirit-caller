@@ -9,6 +9,7 @@ src/overlay006/ov006_deck_edit.c:
     complete
     .text start:0x021b2280 end:0x021b2e58
     .data start:0x021cbac0 end:0x021cbb08
+    .bss start:0x021cf140 end:0x021cf174
 
 src/overlay006/ov006_side_exchange.c:
     complete
@@ -2422,10 +2423,6 @@ src/overlay006/data/gOv006_PathGlyphsLarge.c:
     complete
     .data start:0x021cf0d8 end:0x021cf140
 
-src/overlay006/bss/data_ov006_bss.s:
-    complete
-    .bss start:0x021cf140 end:0x021cf174
-
 src/overlay006/gOv006_DeckEditTexts.c:
     complete
     .bss start:0x021cf174 end:0x021cf1b0
@@ -2434,7 +2431,7 @@ src/overlay006/gOv006_FontMemory.c:
     complete
     .bss start:0x021cf1b0 end:0x0224f1b0
 
-src/overlay006/bss/data_ov006_bss_2.s:
+src/overlay006/gOv006_SideExchange.c:
     complete
     .bss start:0x0224f1b0 end:0x0224f1c0
 
@@ -2442,7 +2439,7 @@ src/overlay006/gOv006_SideExchangeTexts.c:
     complete
     .bss start:0x0224f1c0 end:0x0224f1fc
 
-src/overlay006/bss/data_ov006_bss_2_2.s:
+src/overlay006/gOv006_TradeList.c:
     complete
     .bss start:0x0224f1fc end:0x0224f20c
 
@@ -2458,7 +2455,7 @@ src/overlay006/gOv006_DeckTuneTexts.c:
     complete
     .bss start:0x0224f254 end:0x0224f290
 
-src/overlay006/bss/data_ov006_bss_2_4.s:
+src/overlay006/gOv006_RecipeView.c:
     complete
     .bss start:0x0224f290 end:0x0224f2ac
 
@@ -2474,7 +2471,7 @@ src/overlay006/gOv006_LimitListTexts.c:
     complete
     .bss start:0x0224f2f4 end:0x0224f330
 
-src/overlay006/bss/data_ov006_bss_2_5.s:
+src/overlay006/gOv006_CardList.c:
     complete
     .bss start:0x0224f330 end:0x0224f344
 
@@ -2482,25 +2479,49 @@ src/overlay006/gOv006_CardListTexts.c:
     complete
     .bss start:0x0224f344 end:0x0224f380
 
+src/overlay006/gOv006_CardListPackTexts.c:
+    complete
+    .bss start:0x0224f380 end:0x0224f38c
+
 src/overlay006/bss/data_ov006_bss_2_7.s:
     complete
-    .bss start:0x0224f380 end:0x0224f448
+    .bss start:0x0224f38c end:0x0224f3a4
+
+src/overlay006/gOv006_ClearSaveTexts.c:
+    complete
+    .bss start:0x0224f3a4 end:0x0224f3e0
+
+src/overlay006/gOv006_Order.c:
+    complete
+    .bss start:0x0224f3e0 end:0x0224f400
+
+src/overlay006/bss/data_ov006_bss_2_7_filters.s:
+    complete
+    .bss start:0x0224f400 end:0x0224f448
 
 src/overlay006/gOv006_CardStore.c:
     complete
     .bss start:0x0224f448 end:0x0225bee0
 
-src/overlay006/bss/data_ov006_bss_3.s:
+src/overlay006/gOv006_CardLimits.c:
     complete
-    .bss start:0x0225bee0 end:0x0225c4dc
+    .bss start:0x0225bee0 end:0x0225c4d0
+
+src/overlay006/gOv006_ListPageDestructor.c:
+    complete
+    .bss start:0x0225c4d0 end:0x0225c4dc
 
 src/overlay006/gOv006_ListPage.c:
     complete
     .bss start:0x0225c4dc end:0x0225cb50
 
+src/overlay006/gOv006_ModelViewDestructor.c:
+    complete
+    .bss start:0x0225cb50 end:0x0225cb7c
+
 src/overlay006/bss/data_ov006_bss_4.s:
     complete
-    .bss start:0x0225cb50 end:0x0225cbb8
+    .bss start:0x0225cb7c end:0x0225cbb8
 
 src/overlay006/gOv006_RecipePage.c:
     complete
@@ -2508,13 +2529,21 @@ src/overlay006/gOv006_RecipePage.c:
 
 src/overlay006/bss/data_ov006_bss_5.s:
     complete
-    .bss start:0x0225dc14 end:0x0225deb4
+    .bss start:0x0225dc14 end:0x0225de64
+
+src/overlay006/gOv006_CardInfoDestructor.c:
+    complete
+    .bss start:0x0225de64 end:0x0225dea8
+
+src/overlay006/gOv006_PackInfoDestructor.c:
+    complete
+    .bss start:0x0225dea8 end:0x0225deb4
 
 src/overlay006/gOv006_PackInfo.c:
     complete
     .bss start:0x0225deb4 end:0x0225df2c
 
-src/overlay006/bss/data_ov006_bss_5_3.s:
+src/overlay006/gOv006_TradeCardItems.c:
     complete
     .bss start:0x0225df2c end:0x0225df3c
 
@@ -2522,6 +2551,14 @@ src/overlay006/gOv006_Popup.c:
     complete
     .bss start:0x0225df3c end:0x0225e05c
 
-src/overlay006/bss/data_ov006_bss_5_2.s:
+src/overlay006/gOv006_DialogDestructor.c:
     complete
-    .bss start:0x0225e05c end:0x0225e1a0
+    .bss start:0x0225e05c end:0x0225e0f4
+
+src/overlay006/gOv006_DragDestructor.c:
+    complete
+    .bss start:0x0225e0f4 end:0x0225e12c
+
+src/overlay006/gOv006_GlyphsDestructor.c:
+    complete
+    .bss start:0x0225e12c end:0x0225e1a0

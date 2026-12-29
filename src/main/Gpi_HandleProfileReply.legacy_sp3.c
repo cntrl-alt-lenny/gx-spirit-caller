@@ -7,7 +7,7 @@ extern double Runtime_ParseDoubleValue(const char *str);
 extern float _d2f(double);
 extern int Gpi_UnpackDate(GpConnection **connection, int date, int *dayOut, int *monthOut,
                           int *yearOut);
-extern char gGpiProfileOutOfMemoryText[],gGpiProfileIdKey[],gGpiBirthdayKey[],gGpiNickKey[],data_021007fc[],gGpiEmailKey[],gGpFirstNameKey[],gGpiLastNameKey[],gGpiHomepageKey[],gGpiZipCodeKey[],gGpiCountryCodeKey[],gGpi_SexKey[],gGpIcqUinKey[],gGpiAimKey[],gGpiPicKey[],gGpiOccKey[],gGpiIndKey[],gGpiIncKey[],gGpiMarKey[],gGpiChcKey[],gGpiI1Key[],gGpiProfileReplyTag[],gGpiProfileUnexpectedDataError[],gGpiAssertProfileIdPositive[],gGpiInfoFileName[],gGpiLongitudeKey[],gGpiLatitudeKey[],gGpiProfileLocationKey[],gGpiPmaskKey[],gGpiO1Key[],gGpiInfoConnKey[],gGpiProfileSignatureKey[];
+extern char gGpiProfileOutOfMemoryText[],gGpiProfileIdKey[],gGpiBirthdayKey[],gGpiNickKey[],gGpiProfileUniqueNickKey[],gGpiEmailKey[],gGpFirstNameKey[],gGpiLastNameKey[],gGpiHomepageKey[],gGpiZipCodeKey[],gGpiCountryCodeKey[],gGpi_SexKey[],gGpIcqUinKey[],gGpiAimKey[],gGpiPicKey[],gGpiOccKey[],gGpiIndKey[],gGpiIncKey[],gGpiMarKey[],gGpiChcKey[],gGpiI1Key[],gGpiProfileReplyTag[],gGpiProfileUnexpectedDataError[],gGpiAssertProfileIdPositive[],gGpiInfoFileName[],gGpiLongitudeKey[],gGpiLatitudeKey[],gGpiProfileLocationKey[],gGpiPmaskKey[],gGpiO1Key[],gGpiInfoConnKey[],gGpiProfileSignatureKey[];
 
 /* The answer to OPERATION_GET_PROFILE: reads the profile, stores it if profiles are kept, and gives
  * it to the game. A peer that waits for the profile can go on. */
@@ -50,7 +50,7 @@ int Gpi_HandleProfileReply(GpConnection **connection, GpOperation *operation, ch
     info.homepage = homepage;
     info.aim = aim;
     if (!Gpi_CopyCommandValue(line, gGpiNickKey, info.nick, GP_NICK_SIZE)) info.nick[0] = 0;
-    if (!Gpi_CopyCommandValue(line, data_021007fc, info.uniqueNick, GP_UNIQUE_NICK_SIZE)) info.uniqueNick[0] = 0;
+    if (!Gpi_CopyCommandValue(line, gGpiProfileUniqueNickKey, info.uniqueNick, GP_UNIQUE_NICK_SIZE)) info.uniqueNick[0] = 0;
     if (!Gpi_CopyCommandValue(line, gGpiEmailKey, info.email, GP_EMAIL_SIZE)) info.email[0] = 0;
     if (!Gpi_CopyCommandValue(line, gGpFirstNameKey, info.firstName, GP_FIRST_NAME_SIZE)) info.firstName[0] = 0;
     if (!Gpi_CopyCommandValue(line, gGpiLastNameKey, info.lastName, GP_LAST_NAME_SIZE)) info.lastName[0] = 0;

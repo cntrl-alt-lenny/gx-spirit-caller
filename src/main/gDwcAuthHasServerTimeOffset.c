@@ -1,0 +1,2 @@
+int gDwcAuthHasServerTimeOffset;
+long long gDwcAuthServerTimeOffset;

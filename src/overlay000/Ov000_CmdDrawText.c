@@ -5,7 +5,7 @@ int Ov000_CmdDrawText(int *args) {
     Script *script = &gOv000_Script;
 
     if (data_ov000_021c8c8c.state.text) {
-        Task_InvokeLocked(script->state.text);
+        Memory_FreeBlock(script->state.text);
     }
     if (args[0] == -1) {
         script->state.text = 0;

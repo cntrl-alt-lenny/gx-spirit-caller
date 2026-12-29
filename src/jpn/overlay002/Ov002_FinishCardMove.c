@@ -1,6 +1,6 @@
+#include "../game/ov002_card_info.h"
 #include "../game/ov002_view.h"
 
-extern struct { char pad[0x20]; int dirty; } gOv002_CardInfo;
 /* gOv002_BoardView from offset 0x500 on; the relations are those of Ov002BoardMarkers. */
 extern struct { char pad[0xec]; u16 relations[2][11]; } data_ov002_022d1830;
 extern Ov002BoardView gOv002_BoardView;

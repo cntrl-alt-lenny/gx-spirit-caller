@@ -1,11 +1,8 @@
 struct SavedSystem;
 extern struct SavedSystem *GetSystemWork(void);
 
-typedef struct {
-    unsigned char ids[38];
-} IdList;
+#include "game/spirit_tables.h"
 
-extern const IdList gPlayerTitleRequiredPeople;
 extern int PlayerTitle_IsUnlocked(int title);
 extern void PlayerTitle_Unlock(int title);
 extern int Duelist_GetForPerson(int person);

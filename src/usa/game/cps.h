@@ -423,7 +423,7 @@ extern CpsArpEntry gArpCache[CPS_ARP_ENTRY_COUNT];
 /* ---- Functions that several files use ---- */
 
 /* Copies `size` bytes. */
-extern void func_02094688(const void *source, void *destination, u32 size);
+extern void MI_CpuCopyBytes(const void *source, void *destination, u32 size);
 
 /* The Internet checksum: calc_checksum_do adds `size` bytes to a sum, invert_checksum ends it. */
 extern int calc_checksum(u8 *data, int size);

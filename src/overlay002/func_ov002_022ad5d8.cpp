@@ -1,3 +1,4 @@
+#include "game/ov002_oam.h"
 /* The duel menu draws the card strip and calls the slider through its virtual draw method. */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -40,7 +41,7 @@ extern "C" u32 Card_GetType(int id);
 extern "C" u32 Card_GetAttribute(int id);
 extern "C" u32 Card_GetIcon(int id);
 extern "C" int Card_IsMonster(int id);
-extern "C" int NNS_G2dEntryOamManagerOam(void *manager, const void *entries, int count);
+extern "C" int NNS_G2dEntryOamManagerOam(OamManager *manager, const void *entries, int count);
 extern "C" int Ov002_GetListSelectionLimit(void);
 extern "C" int Ov002_GetCardListCount(void);
 extern "C" int Ov002_AcquireSmallCardTiles(CardTiles *cache, int cardId);
@@ -53,7 +54,6 @@ extern "C" int Ov002_GetDisplayedListSelectionOrder(Menu *dialog, int index);
 extern "C" void Ov002_LoadCardListSprites(Menu *menu);
 
 extern "C" int gSharedState[]; /* [14] counts frames */
-extern "C" u8 gOv002_BoardOamManager[];
 extern "C" CardTiles gOv002_SmallCardCache;
 
 /* The menu size assumes the slider ends immediately before the duel banner. */
@@ -70,7 +70,7 @@ static inline void setSprite(Sprite *s, int x, int y, u32 attr, int palette, int
     s->attr = attr | (y & 255) | ((u32)(x & 511) << 16);
     s->tile = palette | (offset / 128);
 }
-static inline void drawSprite(Sprite *s) { NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, s,
+static inline void drawSprite(Sprite *s) { NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, s,
         1); }
 
 /* Draw the knob and the two arrows. */

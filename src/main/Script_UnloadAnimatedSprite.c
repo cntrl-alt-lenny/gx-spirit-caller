@@ -1,7 +1,7 @@
 #include "game/script_objects.h"
 
-extern void Task_InvokeLocked(void *block);
-extern void Task_Invoke(void *block);
+extern void Memory_FreeBlock(void *block);
+extern void Memory_Free(void *block);
 
 int Script_UnloadAnimatedSprite(ScriptSprite *sprite) {
     ScriptCellSet *set = &sprite->animated.set;
@@ -10,13 +10,13 @@ int Script_UnloadAnimatedSprite(ScriptSprite *sprite) {
 
     for (i = 0; i < SCRIPT_SPRITE_CELLS; i++) {
         if (set->cellAnimations[i] != 0) {
-            Task_InvokeLocked(set->cellAnimations[i]);
+            Memory_FreeBlock(set->cellAnimations[i]);
             set->cellAnimations[i] = 0;
         }
     }
     for (i = 0; i < 2; i++) {
         if (set->loaded[i] != 0) {
-            Task_Invoke(set->loaded[i]);
+            Memory_Free(set->loaded[i]);
             set->loaded[i] = 0;
         }
     }
@@ -27,7 +27,7 @@ int Script_UnloadAnimatedSprite(ScriptSprite *sprite) {
         *motionFlags &= ~1;                 /* active */
     }
     if (sprite->paletteBuffer != 0) {
-        Task_InvokeLocked(sprite->paletteBuffer);
+        Memory_FreeBlock(sprite->paletteBuffer);
         sprite->paletteBuffer = 0;
     }
     sprite->active = 0;

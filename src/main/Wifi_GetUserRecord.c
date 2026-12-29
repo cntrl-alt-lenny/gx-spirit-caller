@@ -6,7 +6,7 @@
 int Wifi_GetUserRecord(WifiSession *session, DwcUserData *userData) {
     int irq = OS_DisableIrq();
 
-    func_02094688(&session->player.userData, userData, sizeof(DwcUserData));
+    MI_CpuCopyBytes(&session->player.userData, userData, sizeof(DwcUserData));
     OS_RestoreIrq(irq);
     return 0;
 }

@@ -26,7 +26,7 @@ extern int Ov002_IsLastTurnBattle(void);
 /* Computer selects an attacker. */
 extern int Ov002_AiChooseAttacker(int player, int mandatory);
 extern int Ov002_AiTryBattleCards(int player, int willAttack);
-extern int Ov002_StartScreenCommand(int command, int args, int second, int third);
+#include "game/ov002_screen_command.h"
 
 /* Select the attacking monster or leave the Battle Phase. Last Turn fixes both slots. */
 int Ov002_ChooseAttacker(int player) {

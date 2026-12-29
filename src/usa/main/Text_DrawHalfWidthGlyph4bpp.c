@@ -1,8 +1,9 @@
+#include "game/glyph_tiles.h"
 #include "../game/text.h"
 
 /* Copy the glyph into the destination tiles. */
 extern void Text_BlitGlyph4bpp(u32 src, int x, int y, int size, int tilesPerRow,
-    void *dst, u32 rowBytes);
+    GlyphTile4 *dst, u32 rowBytes);
 
 void Text_DrawHalfWidthGlyph4bpp(TextState *text, int code, char *tiles, int x, int y, int size) {
     int glyphBytes;
@@ -38,5 +39,6 @@ void Text_DrawHalfWidthGlyph4bpp(TextState *text, int code, char *tiles, int x, 
     default:
         return;
     }
-    Text_BlitGlyph4bpp((u32)(base + glyphBytes * code), x, y, size, text->width, tiles, rowBytes);
+    Text_BlitGlyph4bpp((u32)(base + glyphBytes * code), x, y, size, text->width,
+            (GlyphTile4 *)tiles, rowBytes);
 }

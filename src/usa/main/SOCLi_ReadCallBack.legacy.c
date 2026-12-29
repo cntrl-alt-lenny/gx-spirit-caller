@@ -43,7 +43,7 @@ int SOCLi_ReadCallBack(CommandPacket *packet) {
         if (length > (unsigned int)count) {
             length = count;
         }
-        func_02094688((const void *)result, (void *)dest, length);
+        MI_CpuCopyBytes((const void *)result, (void *)dest, length);
         CPS_SocConsume(length);
         return length;
     }

@@ -6,7 +6,7 @@ extern struct {
 } gOv002_DuelInfo;
 
 extern void Ov002_SetDuelRecord(int id, int value);
-extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
+#include "../game/ov002_screen_command.h"
 
 void Ov002_CommandChangeTurn(void) {
     int outgoingPlayer = COMMAND_PLAYER;

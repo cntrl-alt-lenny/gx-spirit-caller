@@ -13,6 +13,6 @@ int Ov010_ShowCard(int card) {
     CardText_SetCard(card);
     file = Card_LoadTexture128(card);
     Ov010_UnpackCardPicture(OBJ_TILES, file);
-    Task_InvokeLocked(file);
+    Memory_FreeBlock(file);
     return 1;
 }

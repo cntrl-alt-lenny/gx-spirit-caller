@@ -4,7 +4,7 @@ extern int Link_ReadKind(void);
 extern int Wireless_Send(int channel, void *buffer, int size);
 extern struct LinkSendList *SendQueue_GetCurrent(void);
 extern void *SendQueue_AllocCleared(struct LinkSendList *list, int size);
-extern void func_02094688(const void *src, void *dst, unsigned int size);
+extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
 extern int Dwc_GetLocalPlayerId(void);
 extern void Link_DoNothingAfterSend(int result, int id, unsigned short channel,
                                     unsigned short sender);
@@ -24,7 +24,7 @@ int Link_Send(int channel, void *data, int size) {
         struct LinkSendList *c;
         int d, result;
 
-        func_02094688(data, buffer, size);
+        MI_CpuCopyBytes(data, buffer, size);
 
         c = SendQueue_GetCurrent();
         d = Dwc_GetLocalPlayerId();

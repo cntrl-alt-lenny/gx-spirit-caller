@@ -9,7 +9,7 @@ extern int DwcFriends_SetPresence(int status, char *statusString, char *location
 extern char gDwcMatchNumberFormat[]; /* "%u" */
 extern char gDwcMatchHostCapacityKey[]; /* "SCM" */
 extern char gDwcMatchHostPlayerCountKey[]; /* "SCN" */
-extern unsigned int data_020ff9c8[1]; /* one word with the text "VER" */
+extern unsigned int gDwcStatusVersionKey[1]; /* one word with the text "VER" */
 
 /* A host puts into its online status how many players it takes and has (itself included). */
 int DwcMatch_PublishHostCapacity(void) {
@@ -24,6 +24,6 @@ int DwcMatch_PublishHostCapacity(void) {
     OS_SNPrintf(number, sizeof(number), gDwcMatchNumberFormat, DWC_MATCH->peerCount + 1);
     Dwc_AppendDelimitedPair(gDwcMatchHostPlayerCountKey, number, text, '/');
     OS_SNPrintf(number, sizeof(number), gDwcMatchNumberFormat, DWC_MATCH_VERSION);
-    Dwc_AppendDelimitedPair((char *)data_020ff9c8, number, text, '/');
+    Dwc_AppendDelimitedPair((char *)gDwcStatusVersionKey, number, text, '/');
     return DwcFriends_SetPresence(6, text, 0);
 }

@@ -1,10 +1,10 @@
+#include "game/ov002_oam.h"
 #include "game/ov002_duel_tables.h"
 struct Ov002Banner;
 #include "game/ov002_rewards.h"
 #include "game/ov002_banner.h"
 
 #include "game/scene2d.h"
-#include "game/oam_manager.h"
 #include "game/ov002_view.h"
 
 extern struct Ov002Banner gOv002_DuelBanner;
@@ -25,7 +25,6 @@ extern u32 gSave_Experience, gSave_WifiExperience;    /* the second belongs to t
 extern SavedSpirit gSave_SpiritStates[];
 /* Label on spiritStates[0].points. Successive points are one SavedSpirit apart. */
 extern int gSave_SpiritStates_Points;
-extern OamManager gOv002_BoardOamManager;
 
 /* The first real thresholds are indexed by spirit number 1. */
 Ov002PhaseAndLevels gOv002_PhaseBarTouchedPath = {

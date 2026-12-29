@@ -59,7 +59,7 @@ void Ov002_StartDuelBannerMode(Ov002Banner *banner, unsigned int mode, int index
         load.tileOffset = 0x4780;
         load.paletteOffset = -1;
         GraphicsLoad_Run(&load);
-        Task_Invoke(task);
+        Memory_Free(task);
         break;
     }
     case BANNER_LEVEL_UP: {
@@ -70,7 +70,7 @@ void Ov002_StartDuelBannerMode(Ov002Banner *banner, unsigned int mode, int index
         load.tileOffset = 0xb980;
         load.paletteOffset = -1;
         GraphicsLoad_Run(&load);
-        Task_Invoke(load.file);
+        Memory_Free(load.file);
         Sound_PlayEffect(0x57, -1, 0, 1);
         break;
     }

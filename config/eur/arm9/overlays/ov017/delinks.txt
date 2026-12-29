@@ -353,15 +353,23 @@ src/overlay017/gOv017_SceneState.c:
     complete
     .bss start:0x021b8520 end:0x021b8528
 
-src/overlay017/bss/data_ov017_bss.s:
+src/overlay017/gOv017_GameText.c:
     complete
-    .bss start:0x021b8528 end:0x021b867c
+    .bss start:0x021b8528 end:0x021b8564
+
+src/overlay017/gOv017_MenuDestructor.c:
+    complete
+    .bss start:0x021b8564 end:0x021b8604
+
+src/overlay017/gOv017_ListDestructor.c:
+    complete
+    .bss start:0x021b8604 end:0x021b867c
 
 src/overlay017/gOv017_ChoiceName.c:
     complete
     .bss start:0x021b867c end:0x021b877c
 
-src/overlay017/bss/data_ov017_bss_2.s:
+src/overlay017/gOv017_PlayerPalettes.c:
     complete
     .bss start:0x021b877c end:0x021b8794
 
@@ -369,6 +377,10 @@ src/overlay017/gOv017_NcerPath.c:
     complete
     .bss start:0x021b8794 end:0x021b87d4
 
-src/overlay017/bss/data_ov017_bss_3.s:
+src/overlay017/gOv017_NanrPath.c:
     complete
-    .bss start:0x021b87d4 end:0x021b8ac0
+    .bss start:0x021b87d4 end:0x021b8a90
+
+src/overlay017/gOv017_DialogDestructor.c:
+    complete
+    .bss start:0x021b8a90 end:0x021b8ac0

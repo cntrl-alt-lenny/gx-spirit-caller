@@ -22,7 +22,7 @@ void SpriteSet_Load(AnimationBank **animations, CellBank **cells, CellAnimation 
     if (files->ncgr != 0) {
         file = SpriteFile_LoadPicture(&picture, files->ncgr);
         NNS_G2dLoadImage1DMapping(picture, pictureOffset, engine, imageLocation);
-        Task_InvokeLocked(file);
+        Memory_FreeBlock(file);
     }
     if (files->nclr != 0) {
         file = SpriteFile_LoadPalette(&colours, files->nclr);
@@ -30,6 +30,6 @@ void SpriteSet_Load(AnimationBank **animations, CellBank **cells, CellAnimation 
         if (paletteSize > 0) {
             SpriteFile_SendPalette(colours, paletteOffset, engine, &paletteLocation, paletteSize);
         }
-        Task_InvokeLocked(file);
+        Memory_FreeBlock(file);
     }
 }

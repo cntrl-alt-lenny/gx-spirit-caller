@@ -49,7 +49,7 @@ int Ov016_OpenCodeInput(CodeInput *input) {
     load.paletteOffset = EXTENDED_PALETTE_SIZE;
     load.useArea = 1;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
     GraphicsLoad_Init(&load);
     load.file = File_Load(gOv016_PathBgNewcode, 4, 0);
     load.layer = LAYER_BG2;
@@ -64,7 +64,7 @@ int Ov016_OpenCodeInput(CodeInput *input) {
     load.useArea = 1;
     load.y = 13;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
 
     MIi_CpuClearFast(0, G2_GetBG0CharPtr() + SCREEN_TITLE_TILE * TILE_SIZE,
         SCREEN_TITLE_COLUMNS * 2 * TILE_SIZE);
@@ -117,7 +117,7 @@ int Ov016_OpenCodeInput(CodeInput *input) {
     load.tileOffset = 0x5700;
     load.paletteOffset = PALETTE_SIZE;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
 
     files = gOv016_FcUeFiles;
     Sprite_DoNothing();
@@ -129,7 +129,7 @@ int Ov016_OpenCodeInput(CodeInput *input) {
     load.tileOffset = 0x4000;
     load.paletteOffset = 0;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
     GraphicsLoad_Init(&load);
     load.file = File_Load(gOv016_PathCursorSita, 4, 0);
     load.tileOffset = 0x15400;
@@ -137,7 +137,7 @@ int Ov016_OpenCodeInput(CodeInput *input) {
     load.useExtendedPalette = 0;
     load.paletteOffset = 4 * PALETTE_SIZE;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
 
     rest = DWC_CreateFriendKey(&gSave_DwcUserData);
     if (rest) {

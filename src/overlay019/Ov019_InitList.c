@@ -20,7 +20,7 @@ int Ov019_InitList(DuelistList *list) {
     load.paletteOffset = 0;
     load.extendedSlot = 3;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
 
     if (list->count > 0) {
         /* The bars behind the name, the deck and the strength. */
@@ -49,7 +49,7 @@ int Ov019_InitList(DuelistList *list) {
         load.x = 13;
         load.y = 13;
         GraphicsLoad_Run(&load);
-        Task_Invoke(load.file);
+        Memory_Free(load.file);
     }
 
     GraphicsLoad_Init(&load);
@@ -60,7 +60,7 @@ int Ov019_InitList(DuelistList *list) {
     load.paletteOffset = 0;
     load.extendedSlot = 3;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
 
     if (list->count > 0) {
         /* A plate for each row. */

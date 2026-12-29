@@ -3,7 +3,7 @@
 
 extern unsigned int Ov002_FindCard(unsigned int copy);
 extern void *Ov002_GetCardWordByCopy(int copy);
-extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
+#include "game/ov002_screen_command.h"
 extern int Ov002_IsScreenCommandBusy(int screen);
 
 /* Screen 0x21 skips the hand. Its use for negation is inferred from the callers. */

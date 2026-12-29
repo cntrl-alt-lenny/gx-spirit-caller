@@ -30,7 +30,7 @@ unsigned int Wifi_PackSendQueue(LinkSendList *list, unsigned char *dst, unsigned
                 packet->flags = 0;
                 if (message->sent == 0) packet->flags |= LINK_PACKET_FIRST;
                 if (message->sent + size >= message->size) packet->flags |= LINK_PACKET_LAST;
-                func_02094688((unsigned char *)message->data + message->sent, dst + used, size);
+                MI_CpuCopyBytes((unsigned char *)message->data + message->sent, dst + used, size);
                 used += size;
                 if (size < aligned) {
                     int padding = aligned - size;

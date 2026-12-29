@@ -4,8 +4,8 @@ struct Ov002ButtonPanel;
 
 typedef int s32;
 extern void *File_Load(const char *path, int alignment, int group);
-extern void Task_Invoke(void *block);
-extern char *const data_ov002_022ca4e4[];
+extern void Memory_Free(void *block);
+extern char *const gOv002_ActionButtonNames[];
 extern char gOv002_ActionButtonPathFormat[];
 
 void Ov002_LoadActionButtonTiles(struct Ov002ButtonPanel *unused, int slot, int action) {
@@ -16,7 +16,7 @@ void Ov002_LoadActionButtonTiles(struct Ov002ButtonPanel *unused, int slot, int 
     if (action > 10) {
         return;
     }
-    OS_SPrintf(path, gOv002_ActionButtonPathFormat, data_ov002_022ca4e4[action]);
+    OS_SPrintf(path, gOv002_ActionButtonPathFormat, gOv002_ActionButtonNames[action]);
     task = File_Load(path, 4, 0);
     GraphicsLoad_Init(&load);
     load.file = task;
@@ -24,5 +24,5 @@ void Ov002_LoadActionButtonTiles(struct Ov002ButtonPanel *unused, int slot, int 
     load.tileOffset = (slot << 11) + 0x4080;
     load.paletteOffset = -1;
     GraphicsLoad_Run(&load);
-    Task_Invoke(task);
+    Memory_Free(task);
 }

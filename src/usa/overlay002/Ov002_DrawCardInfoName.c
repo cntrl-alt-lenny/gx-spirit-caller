@@ -1,4 +1,4 @@
-#include "game/ov002_card_info.h"
+#include "../game/ov002_card_info.h"
 #include "../game/scene2d.h"
 
 #define NAME_COLUMNS 32

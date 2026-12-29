@@ -18,6 +18,7 @@
 #ifndef GAME_OV006_CORE_H_
 #define GAME_OV006_CORE_H_
 
+#include "game/destructor.h"
 #include "game/card_tables.h"
 
 #include "card_monster.h"
@@ -36,18 +37,9 @@ enum { LIST_TRUNK, LIST_DECK, LIST_SIDE, LIST_FUSION, LIST_RELATED, LISTS };
 enum { MAX_DECK = 80, MIN_DECK = 40, MAX_SIDE = 15, MAX_FUSION = 30 };
 
 /* A deck, as it is in the saved game, in a recipe and on the wireless link. */
-typedef struct NamedDeck {
-    u8 language;                    /* of the name: LANGUAGE_... */
-    char name[25];
-    u8 pad1a[2];
-    int deckCount;                  /* 0x1c */
-    int sideCount;
-    int fusionCount;
-    u16 deck[80];                   /* 0x28: card numbers */
-    u16 side[15];                   /* 0xc8 */
-    u16 fusion[31];                 /* 0xe6 */
-} Deck;                             /* 0x124 bytes */
-extern Deck data_02105a4c;          /* the player's deck in the saved game */
+#include "named_deck.h"
+typedef NamedDeck Deck;
+#include "save_player.h"
 
 /* One kind of card in a list. */
 typedef union {
@@ -647,12 +639,12 @@ extern RecipePagePlace gOv006_RecipePagePlace;
 /* The memory of the page, as its static variables lie one after the other. In two functions the
  * original counts from the first one. */
 typedef struct {
-    int destructor[3];
+    DestructorNode destructor;
     RecipePagePlace place;
     RecipePage page;
 } RecipePageMemory;
-extern int gOv006_RecipePageDestructor[3];
-#define RECIPE_PAGE_MEMORY ((RecipePageMemory *)gOv006_RecipePageDestructor)
+extern RecipePageMemory gOv006_RecipePageDestructor;
+#define RECIPE_PAGE_MEMORY (&gOv006_RecipePageDestructor)
 
 /* For each purpose. */
 enum { SHOWS_OWN, SHOWS_SAMPLES, SHOWS_BOTH };
@@ -733,12 +725,12 @@ enum { PACK_TITLE_TILE = 2, PACK_NAMES_TILE = 98 };         /* the areas for tex
 
 /* As RecipePageMemory. */
 typedef struct {
-    int destructor[3];
+    DestructorNode destructor;
     PackPagePlace place;
     PackPage page;
 } PackPageMemory;
-extern int gOv006_PackPageDestructor[3];
-#define PACK_PAGE_MEMORY ((PackPageMemory *)gOv006_PackPageDestructor)
+extern PackPageMemory gOv006_PackPageDestructor;
+#define PACK_PAGE_MEMORY (&gOv006_PackPageDestructor)
 
 /* ---- The upper screen ---- */
 
@@ -1228,23 +1220,20 @@ extern void Card_LoadLinks(void);                /* prepares the lists of relate
 extern int Card_ListLinked(int cardId, u16 *out);
 extern u32 Save_IsGameCleared(void);                 /* not 0: one forbidden card is allowed */
 extern int Recipe_IsAvailable(int group, int index);             /* is there a recipe? */
-struct NamedDeck;
 extern int Recipe_Load(int group, int index, struct NamedDeck *recipe);           /* reads one */
 extern int Recipe_Save(int group, int slot, const struct NamedDeck *recipe);     /* saves one */
 extern int Recipe_Delete(int group, int slot);             /* deletes one */
-extern int Deck_GetOwnedPercent(const int *deck); /* how many percent of a deck the player has */
-struct NamedDeck;
+extern int Deck_GetOwnedPercent(const DeckCards *deck); /* how many percent of a deck the player has */
 extern void Duel_GetDeck(int player, struct NamedDeck *destination); /* gets one of the decks for a duel */
-struct NamedDeck;
 extern void Duel_SetDeck(int player, const struct NamedDeck *source);    /* puts it back */
-extern int Deck_Load(int *deck, const char *path);     /* a deck from a ydc file */
+extern int Deck_Load(DeckCards *deck, const char *path);     /* a deck from a ydc file */
 /* A search in a sorted list: the index, or count when nothing is equal. */
 extern int Array_FindSorted(const void *key, const void *base, u16 count, int size,
     int (*compare)(const void *, const void *));
 extern void Runtime_SortArray(void *base, u32 count, u32 size,
     int (*compare)(const void *, const void *));            /* sorts */
 /* Takes equal neighbours out of a sorted list and returns how many are left. */
-extern int Array_RemoveDuplicates(void *base, u16 count, int size,
+extern u16 Array_RemoveAdjacentDuplicates(void *base, u16 count, int size,
     int (*compare)(const void *, const void *));
 /* Draws text in the colour set by Text_SetOwnColours. */
 extern void Text_DrawOwn(TextState *text, char *string, char *tiles, int x, int y, int size);
@@ -1259,7 +1248,7 @@ struct GraphicsFile;
 extern unsigned short *GraphicsFile_GetPalette(struct GraphicsFile *file);          /* the colours of either */
 extern void *Card_LoadSmallPicture(int id);           /* loads its small picture; 0: the colours */
 extern int Runtime_GetStringLength(const char *string);   /* the length */
-extern void func_02094688(const void *from, void *to, u32 size);        /* copies bytes */
+extern void MI_CpuCopyBytes(const void *from, void *to, u32 size);        /* copies bytes */
 /* For Japanese text the overlay sets the advance with Text_SetSpacing. For other languages
  * it uses 5 here, 4 for wide text and -1 to reset. */
 extern void Text_SetSpaceWidth(TextState *text, int width);

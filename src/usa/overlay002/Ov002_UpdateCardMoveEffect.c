@@ -1,7 +1,7 @@
 #include "../game/ov002_animation.h"
 #include <runtime/stdio.h>
 
-extern char data_ov002_022ccf0c[];
+extern char gOv002_SmallCardPictureNameFormat[];
 extern char gOv002_CardMoveSecondPicturePath[];
 extern int Ov002_GetDuelEffectPosition(Ov002Animation *effects, int player, int area, int index,
         Ov002EffectPoint *out);
@@ -9,7 +9,7 @@ extern int Ov002_GetDuelEffectPosition(Ov002Animation *effects, int player, int 
 int Ov002_UpdateCardMoveEffect(Ov002Animation *self) {
     switch (self->step) {
     case 0: {
-        Ov002SpriteEffect *array = gOv002_SpriteEffects;
+        Ov002SpriteEffect *array = gOv002_SpriteEffects.slots;
         int flags = (self->from.battlePosition ? 1 : 0) | (self->from.faceUp ? 2 : 0) |
                 (self->from.area == HAND ? 4 : 0) | (self->to.battlePosition ? 16 : 0) |
                 (self->to.faceUp ? 32 : 0) | (self->to.area == HAND ? 64 : 0);
@@ -24,7 +24,7 @@ int Ov002_UpdateCardMoveEffect(Ov002Animation *self) {
             self->end.y += 2;
         }
         Ov002_StartSpriteEffect(array, 0x49, flags, &self->start, &self->end);
-        sprintf(self->extra[0].path, data_ov002_022ccf0c, self->cardId);
+        sprintf(self->extra[0].path, gOv002_SmallCardPictureNameFormat, self->cardId);
         sprintf(self->extra[1].path, gOv002_CardMoveSecondPicturePath);
         self->step = 1;
         self->timer = 0;

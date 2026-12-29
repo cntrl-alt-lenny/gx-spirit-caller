@@ -3,7 +3,7 @@
 #include <nitro/os_cache.h>
 #include <nitro/wm.h>
 
-extern void func_02094688(const void *src, void *dst, unsigned int size);
+extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
 
 int WM_SetDCFData(WmCallback callback, const void *mac, void *data, unsigned int size) {
     WmWork *work = WMi_GetSystemWork();
@@ -23,7 +23,7 @@ int WM_SetDCFData(WmCallback callback, const void *mac, void *data, unsigned int
     }
     DC_StoreRange(data, size);
     WMi_SetCallbackTable(WM_COMMAND_SET_DCF_DATA, (int)callback);
-    func_02094688(mac, macWords, 6);
+    MI_CpuCopyBytes(mac, macWords, 6);
     result = WMi_SendCommand(WM_COMMAND_SET_DCF_DATA, 4, macWords[0], macWords[1], data, size);
     return result == 0 ? WM_ERRCODE_OPERATING : result;
 }

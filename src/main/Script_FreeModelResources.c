@@ -12,12 +12,12 @@ int Script_FreeModelResources(ScriptModel *model) {
         resources->object = 0;
     }
     if (resources->file != 0 && !resources->borrowed) {
-        Task_Invoke(resources->file);
+        Memory_Free(resources->file);
         resources->file = 0;
     }
     for (i = 0; i < SCRIPT_MODEL_ANIMATION_FILES; i++) {
         if (resources->animationFiles[i] != 0 && !resources->borrowed) {
-            Task_Invoke(resources->animationFiles[i]);
+            Memory_Free(resources->animationFiles[i]);
             resources->animationFiles[i] = 0;
         }
     }

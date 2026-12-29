@@ -218,7 +218,7 @@ src/usa/overlay011/bss/data_ov011_bss_021d4138.s:
     complete
     .bss start:0x021d4138 end:0x021d4594
 
-src/usa/overlay011/bss/data_ov011_bss_021d4720.s:
+src/usa/overlay011/gOv011_WalkGridDestructor.c:
     complete
     .bss start:0x021d4720 end:0x021d4740
 

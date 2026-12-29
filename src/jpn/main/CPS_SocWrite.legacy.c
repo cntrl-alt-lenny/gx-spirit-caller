@@ -19,16 +19,17 @@ typedef struct {
 } Root;
 
 extern Root gOsThreadInfo;
-extern unsigned int CPSi_SocWrite2(int first, unsigned int firstSize, int second, int secondSize);
+extern int CPSi_SocWrite2(unsigned char *first, int firstSize, unsigned char *second,
+        int secondSize);
 
-unsigned int CPS_SocWrite(int data, int size) {
+unsigned int CPS_SocWrite(unsigned char *data, int size) {
     Conn *c = gOsThreadInfo.ptr_4->f_a4;
     unsigned int sent;
     unsigned int len;
 
     if (c != 0) {
         if (c->len != 0) {
-            sent = CPSi_SocWrite2((int)c->buf, c->len, data, size);
+            sent = CPSi_SocWrite2(c->buf, c->len, data, size);
             len = c->len;
             if (sent >= len) {
                 c->len = 0;

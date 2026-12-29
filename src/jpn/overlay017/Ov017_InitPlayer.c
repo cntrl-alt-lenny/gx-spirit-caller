@@ -73,7 +73,7 @@ int Ov017_InitPlayer(ClosetPlayer *player) {
     GraphicsLoad_Run(&load);
     load.y = 13;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
 
     /* "Name", "Deck", "Title". */
     for (i = 0; i < 3; i++) {
@@ -154,7 +154,7 @@ int Ov017_InitPlayer(ClosetPlayer *player) {
     load.paletteOffset = 2 * EXTENDED_PALETTE_SIZE;
     load.map = -1;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
 
     value = gSave.looks;
     gOv017_PlayerPalettes[2] = 0;
@@ -238,7 +238,7 @@ int Ov017_SavePlayer(ClosetPlayer *player) {
     VBlank_ClearCallback();
     for (i = 0; i < 3; i++) {
         if (gOv017_PlayerPalettes[i]) {
-            Task_InvokeLocked(gOv017_PlayerPalettes[i]);
+            Memory_FreeBlock(gOv017_PlayerPalettes[i]);
         }
     }
     return 1;

@@ -1,6 +1,6 @@
 #include <runtime/string_size.h>
 
-extern void func_02094688(const void *src, void *dst, int n);
+extern void MI_CpuCopyBytes(const void *src, void *dst, int n);
 
 int DwcMatch_CopySlashField(char *out, char *path, int count) {
     char *end = Strchr(path, 0);
@@ -24,7 +24,7 @@ int DwcMatch_CopySlashField(char *out, char *path, int count) {
     }
     {
         int len = next - p;
-        func_02094688(p, out, len);
+        MI_CpuCopyBytes(p, out, len);
         out[len] = 0;
         return len;
     }

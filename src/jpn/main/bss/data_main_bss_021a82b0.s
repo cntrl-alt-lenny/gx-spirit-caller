@@ -1,4 +1,4 @@
-; .bss from 0x021a82b0 to 0x021a8a20: objects that no C file defines yet.
+; .bss from 0x021a82b0 to 0x021a837c: objects that no C file defines yet.
 
         .bss
 
@@ -17,8 +17,8 @@ gPmInitialised:
         .global gPMi_SleepStartReceived
 gPMi_SleepStartReceived:
         .space 0x4
-        .global data_021a82f4
-data_021a82f4:
+        .global gPMi_Command62Received
+gPMi_Command62Received:
         .space 0x4
         .global gPmSleepCallbackList
 gPmSleepCallbackList:
@@ -47,15 +47,3 @@ gRtcInitDone:
         .global gRtcState
 gRtcState:
         .space 0x24
-        .global gCardEnabled
-gCardEnabled:
-        .space 0x4
-        .global gCardRequest
-gCardRequest:
-        .space 0x60
-        .global gCartridgeState
-gCartridgeState:
-        .space 0x620
-        .global gCartridgeRomOffset
-gCartridgeRomOffset:
-        .space 0x20

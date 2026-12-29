@@ -10,7 +10,7 @@ extern int Ov002_CanAttackMonster(int player, int slot, int targetPlayer, int ta
         int checkRestrictions);
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern void Ov002_QueueCommand(u16 command, u16 first, u16 second, u16 third);
-extern int Ov002_StartScreenCommand(int command, int args, int second, int third);
+#include "../game/ov002_screen_command.h"
 extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
 
 /* Return 1 if the current step must stop. Keep the attacker for a replay only

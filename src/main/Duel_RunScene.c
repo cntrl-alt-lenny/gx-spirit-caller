@@ -34,8 +34,7 @@ extern int gDuelPlayerControls[];             /* controls */
 extern int gSharedState_DuelistIds[];             /* duelists */
 /* These are parts of gSave. */
 extern DuelCounts gSave_DuelCounts;        /* linkDuels, wins, losses and draws */
-extern struct NamedDeck data_02105a4c;              /* the player's deck with its name and language */
-extern u16 data_0210594c[];             /* number 0x29 is the player's level */
+#include "game/save_player.h"
 extern char gSave_Name[];            /* the player's name */
 
 extern int Ov010_RunPuzzleScene(void), Ov006_RunSideExchangeScene(void);
@@ -93,8 +92,8 @@ int Duel_RunScene(void) {
                     deckIndex = gSharedState.deckIds[i];
                     if (!deckIndex) {
                         /* The player's own deck. */
-                        Duel_SetDeck(i, &data_02105a4c);
-                        gSharedState.opponentLevel = data_0210594c[0x29];
+                        Duel_SetDeck(i, &gSave_NamedDeck);
+                        gSharedState.opponentLevel = data_0210594c->level;
                     } else if (deckIndex < Deck_GetCount()) {
                         Deck_Load(deck, Deck_GetFile(deckIndex));
                         strcpy(deckName, Deck_GetName(deckIndex));
@@ -104,7 +103,7 @@ int Duel_RunScene(void) {
                         Deck_MakeRandom(deck, gSharedState.random + seedOffset);
                         strcpy(deckName, GameText_Get(TEXT_RANDOM_DECK));
                         languageBase[OFFSET_OF(deckNameLanguages)] = gSave.language;
-                        gSharedState.opponentLevel = data_0210594c[0x29];
+                        gSharedState.opponentLevel = data_0210594c->level;
                     }
                 }
                 if (gSharedState.duelists[i] == 0) {

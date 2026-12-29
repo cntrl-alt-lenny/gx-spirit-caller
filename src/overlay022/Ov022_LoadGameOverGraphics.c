@@ -14,10 +14,10 @@ int Ov022_LoadGameOverGraphics(void) {
     Ov022_LoadBackground(FILE_LOWER_BG, LAYER_DB_BG0, 1, gOv022_GameOver.colours[LOWER]);
     file = SpriteFile_LoadPicture(&picture, gOv022_GameOverFilePaths[FILE_NCGR]);
     NNS_G2dLoadImage1DMapping(picture, 0, VRAM_2D_MAIN, gOv022_ImageProxy);
-    Task_Invoke(file);
+    Memory_Free(file);
     file = SpriteFile_LoadPalette(&colours, gOv022_GameOverFilePaths[FILE_NCLR]);
     NNS_G2dLoadPalette(colours, 0, VRAM_2D_MAIN, gOv022_PaletteProxy);
-    Task_Invoke(file);
+    Memory_Free(file);
     Copy32(OBJ_PALETTE(0), gOv022_GameOver.letterColours, PALETTE_SIZE);
 
     gOv022_Allocator.gameOver.animationFile =

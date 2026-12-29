@@ -3,7 +3,7 @@ struct Ov002Rewards;
 
 extern struct { char pad[0xd0]; int state, busy; } gOv002_DuelScene;
 extern struct { char pad[0xd44]; int dialogResult; } data_ov002_022d016c;
-extern void Task_InvokeLocked(void *block);
+extern void Memory_FreeBlock(void *block);
 extern unsigned int Touch_IsReleased(void);
 extern unsigned int Touch_IsHeld(void);
 extern int Ov002_GetListSelectionLimit(void);
@@ -66,11 +66,11 @@ void Ov002_UpdateDialog(Ov002Dialog *dialog) {
         gOv002_DuelScene.state = 0;
         dialog->active = 0;
         if (dialog->cardIds) {
-            Task_InvokeLocked(dialog->cardIds);
+            Memory_FreeBlock(dialog->cardIds);
             dialog->cardIds = 0;
         }
         if (dialog->entries) {
-            Task_InvokeLocked(dialog->entries);
+            Memory_FreeBlock(dialog->entries);
             dialog->entries = 0;
         }
         if (dialog->mode == PROMPT_RITUAL) {

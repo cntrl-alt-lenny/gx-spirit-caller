@@ -1,7 +1,7 @@
 /* Release the model buffers and each attached list. */
 #include "game/object3d.h"
 
-extern void Task_InvokeLocked(void *block);
+extern void Memory_FreeBlock(void *block);
 extern int Object3d_FreeNodeAnimation(void *block);
 extern int Object3d_FreeColourTracks(ColourTracks *group);
 extern int Object3d_FreeMatrixTracks(MatrixTracks *group);
@@ -17,10 +17,10 @@ int Object3d_FreeResources(Object3d *object) {
         return 0;
     }
     if (object->paletteBackup) {
-        Task_InvokeLocked(object->paletteBackup);
+        Memory_FreeBlock(object->paletteBackup);
     }
     if (object->textureMatrices) {
-        Task_InvokeLocked(object->textureMatrices);
+        Memory_FreeBlock(object->textureMatrices);
     }
     Object3d_FreeModelArrays(&object->model);
     Object3d_FreeNodeAnimation(object->nodeAnimation);

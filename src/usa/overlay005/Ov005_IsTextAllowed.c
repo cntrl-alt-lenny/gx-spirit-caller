@@ -9,8 +9,8 @@ extern char gOv005_PathBwTextJ[], gOv005_PathBwIndxJ[], gOv005_PathBwTextE[],
 #define BAD_WORDS 0x5a6
 
 #define FREE_WORDS() \
-    Task_Invoke(words); \
-    Task_Invoke(index)
+    Memory_Free(words); \
+    Memory_Free(index)
 
 /* Compares only as many letters as the bad word has. */
 static inline int compareWithWord(u8 *text, u8 *words, int offset) {

@@ -12,5 +12,5 @@ void Ov004_LoadTradeCard(int slot, int card) {
     picture.file = file;
     picture.paletteOffset = card != 0 ? -1 : 0x400;
     GraphicsLoad_Run(&picture);
-    Task_Invoke(file);
+    Memory_Free(file);
 }

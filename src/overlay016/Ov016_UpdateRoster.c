@@ -207,7 +207,7 @@ int Ov016_UpdateRoster(Roster *roster) {
             load.paletteOffset = 0;
             load.extendedSlot = 7;
             GraphicsLoad_Run(&load);
-            Task_Invoke(load.file);
+            Memory_Free(load.file);
         }
         roster->timer++;
         REG_BG1OFS = SCROLL_X(-roster->timer << 4);

@@ -118,17 +118,7 @@ typedef struct {
 #include "game/mb_player.h"
 
 /* What the caller of Mb_RegisterGame describes. */
-typedef struct MbProgram {
-    const char *path;           /* 0x00 */
-    const unsigned short *title; /* 0x04 */
-    const unsigned short *description; /* 0x08 */
-    const char *pictureFile;    /* 0x0c */
-    const char *colourFile;     /* 0x10 */
-    unsigned int gameId;        /* 0x14 */
-    unsigned char maxPlayers;   /* 0x18 */
-    unsigned char pad19[3];
-    unsigned char unk1c[0x20];  /* 0x1c: copied to the end of the layout */
-} MbProgram;                    /* 0x3c bytes */
+#include "game/mb_program.h"
 
 /* The start of a DS program. Offsets are public knowledge. */
 typedef struct {
@@ -401,7 +391,7 @@ typedef struct {
     unsigned short unk52c;      /* 0x52c: 0: frequency 1 for WM_StartMPEx, else 0 */
     unsigned short unk52e;
     unsigned short unk530[20];  /* 0x530: Mb_InitWork writes the owner's name, up to 10 characters,
-                                 * then from 0x538 on the list data_0210261c, up to 16 numbers;
+                                 * then from 0x538 on the list gMbInitListCursor, up to 16 numbers;
                                  * Mb_StartWireless clears 0x548 */
     unsigned char unk558[0x88];
     unsigned short parentCount; /* 0x5e0: used records */
@@ -427,7 +417,7 @@ enum {
     MB_INFO_ROSTER = 5
 };
 
-/* data_021a9770: shows the games one after another, a part with every beacon. */
+/* gMbGameInfoSendStatus: shows the games one after another, a part with every beacon. */
 typedef struct {
     MbGameInfo *first;          /* 0x00 */
     MbGameInfo *current;        /* 0x04 */
@@ -473,7 +463,7 @@ typedef struct {
 
 extern MbWork *gMbWork;
 extern MbLink *gMbCommWork;
-extern MbInfoSender data_021a9770;
+extern MbInfoSender gMbGameInfoSendStatus;
 extern MbBeacon gMbGameInfoBeacon;
 extern unsigned short gMbBeacon_Checksum[];
 extern unsigned int gMbRequestedGameMask;      /* games of which a child asked for a block */
@@ -491,7 +481,7 @@ int Mb_InitWork(void *memory, MbPlayer *owner, unsigned int gameGroup, unsigned 
 int Mb_SetTransferSizes(int parentPacketSize, int maxChildren);
 int Mb_StartParent(int channel);
 int Mb_LoadGameImage(MbFile *file, MbImage *image, unsigned int size);
-int Mb_RegisterGame(MbProgram *program, MbImage *image);
+int Mb_RegisterGame(const MbProgram *program, MbImage *image);
 int Mb_RequestChildAction(unsigned int child, unsigned int action);
 void MB_DisconnectChild(unsigned int child);
 
@@ -545,7 +535,7 @@ void Mb_RunTaskWorker(void *worker);
 void Mb_QueueShutdownTask(void (*done)(MbTask *task));
 
 /* Game information. */
-void Mb_BuildGameInfo(char *info, MbProgram *program, void *owner);
+void Mb_BuildGameInfo(char *info, const MbProgram *program, void *owner);
 int Mb_ReadGameInfoFile(void *path, char *info, int isPicture);
 void Mb_AppendGameInfo(MbGameInfo *info);
 void Mb_UpdateRosterAndMemberMask(unsigned char *info, const void *children, int joinedAids, int changedAids);
@@ -580,6 +570,6 @@ void MBi_SetScanParamAt6(unsigned int time); /* sets gMbScanParam.time */
 unsigned int Mb_GetBeaconIntervalOffset(void); /* a number from 0 to 19 for the beacon interval */
 
 extern void OS_HaltForever(void);        /* stops the program */
-extern void func_02094688(const void *src, void *dst, unsigned int size);
+extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
 
 #endif /* GAME_DOWNLOAD_PLAY_H_ */

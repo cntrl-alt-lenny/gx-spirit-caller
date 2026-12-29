@@ -246,6 +246,60 @@ class TestDataMap(unittest.TestCase):
         del other.address_of["data_0210000c"]
         self.assertIsNone(mapped(eur, other).name("data_02100004"))
 
+    def test_an_inner_label_cannot_cut_a_relocated_word_in_two(self):
+        eur = self.data("eur", [1, 9, 7, 4], [0], [(4, 256), (8, 260)])
+        other = self.data("usa", [1, 8, 5, 4], [0], [(4, 260), (8, 256)])
+        for item in (eur, other):
+            for offset in (4, 8):
+                del item.symbol_at["main", BASE + offset]
+        for offset, expected in ((6, "next"), (4, None), (9, "next")):
+            eur.symbol_at["main", BASE + offset] = "inside"
+            self.assertEqual(mapped(eur, other).name("state"), expected)
+            del eur.symbol_at["main", BASE + offset]
+        eur.symbol_at["main", BASE + 6] = "inside"
+        other.relocs["main"][-1] = (BASE + 8, "load", BASE + 256, 4, "main")
+        self.assertIsNone(mapped(eur, other).name("state"))
+
+    def test_a_last_table_cannot_drop_zero_fields_as_alignment_fill(self):
+        def build(name, prefix, tail, target):
+            item = self.data(name, prefix + [0, 7] + tail, [4 * len(prefix)], [(4 * len(prefix), target)])
+            for i in range(len(prefix) + 1, len(prefix) + 2 + len(tail)):
+                del item.symbol_at["main", BASE + 4*i]
+            return item
+
+        # Both sections end at +32. Only EUR has a zero field before the five fill words.
+        fill = [0] * 5
+        eur = build("eur", [], [0] + fill, 256)
+        self.assertEqual(mapped(eur, build("usa", [], [0] + fill, 260)).name("state"), "next")
+        self.assertIsNone(mapped(eur, build("usa", [3], fill, 260)).name("state"))
+
+    def test_a_whole_data_file_can_vote_between_referenced_ends_without_pairing_inner_labels(self):
+        def build(name, inner, target, anchors, value=7):
+            item = self.data(name, [1, 0, value, 4], anchors, [(4, target)])
+            del item.symbol_at["main", BASE + inner]
+            return item
+
+        for anchors, expected in (([0, 12], "next"), ([0], None), ([12], None)):
+            eur = build("eur", 8, 256, anchors)
+            eur.units["table.c"] = ("main", {".data": (BASE, BASE + 12)})
+            other = build("usa", 4, 260, anchors)
+            names = mapped(eur, other)
+            self.assertEqual(names.name("state"), expected)
+            self.assertNotIn(("main", BASE + 4), names.map)
+            self.assertIsNone(mapped(eur, build("usa", 4, 260, anchors, 8)).name("state"))
+            other.relocs["main"][-1] = (BASE + 4, "load", BASE + 260, 4, "main")
+            self.assertIsNone(mapped(eur, other).name("state"))
+
+        eur = build("eur", 8, 256, [0, 12])
+        eur.units["table.c"] = ("main", {".data": (BASE, BASE + 12)})
+        # Both have a label at +4, but only the USA table has one at +8.
+        other = self.data("usa", [1, 0, 7, 4], [0, 12], [(4, 260)])
+        names = mapped(eur, other)
+        self.assertEqual(names.name("state"), "next")
+        self.assertNotIn(("main", BASE + 4), names.map)
+        longer = self.data("usa", [1, 0, 7, 4, 5], [0, 16], [(4, 260)])
+        self.assertIsNone(mapped(eur, longer).name("state"))
+
     def test_a_disputed_place_cannot_be_restored_by_order(self):
         eur = self.data("eur", [1, 8, 8, 2], [0, 12, 4, 4])
         for last, expected in ((4, "data_02100004"), (8, None)):
@@ -1003,6 +1057,10 @@ class TestCompiler(unittest.TestCase):
         self.assertEqual((self.root / port.target).read_text(encoding="utf-8"), text)
         self.assertEqual(rs.load_region(self.root, "usa").units,
                          {port.target: ("main", {".data": (BASE + 8, BASE + 20)})})
+        self.write("config/usa/arm9/symbols.txt",
+                   "middle kind:data(any) addr:0x02100008 ambiguous\n"
+                   "first kind:data(any) addr:0x0210000c\n")
+        self.assertEqual(rs.load_region(self.root, "usa").ambiguous, {("main", BASE + 8)})
 
 
 class TestWrite(unittest.TestCase):
@@ -1129,6 +1187,55 @@ class TestEntries(unittest.TestCase):
             self.assertEqual(good, [port])
             self.assertIn(f"new.c:\n    complete\n    {section} start:0x02100000 end:0x02100008",
                           rs.new_delinks(self.OLD, good))
+
+    def test_unused_inner_data_labels_but_never_the_base_or_an_alias(self):
+        for name, offset, ok in (("data_02100004", 4, True), ("data_02100000", 0, False),
+                                 ("part", 4, True), ("part_alias", 4, False), ("second", 4, False)):
+            usa = region("usa", [], extra=[(name, BASE + offset)])
+            if name in ("part", "part_alias"):
+                usa.ambiguous.add(("main", BASE + offset))
+            port = rs.Port("a.c", "main", 0, "new.c", {".data": (BASE, BASE + 8)})
+            self.assertEqual(rs.settle(Path("."), [port], usa, {}), [port] if ok else [], name)
+
+    def test_ambiguous_is_no_excuse_to_lose_a_live_label(self):
+        for taken in (False, True):
+            usa = region("usa", [], [(BASE + 8, "load", BASE + 4)] if taken else [], [("part", BASE + 4)])
+            usa.ambiguous = {("main", BASE + 4)}
+            port = rs.Port("a.c", "main", 0, "new.c", {".bss": (BASE, BASE + 8)})
+            self.assertEqual(rs.settle(Path("."), [port], usa, {}), [] if taken else [port])
+
+    def test_only_the_port_that_replaces_the_reader_can_drop_its_reference(self):
+        for name in ("second", "data_02100004"):
+            usa = region("usa", [], [(BASE + 8, "load", BASE + 4)], [(name, BASE + 4), ("first", BASE)])
+            for mode in ("member", "name", "gap", "refused", "self", "late"):
+                data = rs.Port("a.c", "main", 0, "new.c", {".data": (BASE, BASE + 8)}, defines={"first"})
+                reader = rs.Port("b.c", "main", 4, "user.c", {".text": (BASE + 8, BASE + 12)},
+                                 refers={name if mode == "name" else "first"})
+                if mode == "refused":
+                    reader.problems.append("compile error")
+                if mode == "self":
+                    data.refers.add(name)
+                if mode == "late":
+                    # A gap needs a label the reader lacks. Losing that reader
+                    # brings back the original relocation to the data.
+                    usa.address_of["entry"] = ("main", BASE + 8)
+                    usa.symbol_at["main", BASE + 8] = "entry"
+                    usa.relocs["main"].append((BASE + 20, "load", BASE + 8, 0, "main"))
+                good = rs.settle(Path("."), [data] if mode == "gap" else [data, reader], usa, {})
+                self.assertEqual(data in good, mode == "member", (mode, name))
+
+    def test_a_staying_reader_and_overlapping_overlay_addresses_still_count(self):
+        name = "data_02100004"
+        with tempfile.TemporaryDirectory() as d:
+            for use in (False, True):
+                (Path(d) / "old.s").write_text(".word old\n" if use else "; old\n", encoding="utf-8")
+                usa = region("usa", [], extra=[(name, BASE + 4)], units={"old.s": ("main", {})})
+                port = rs.Port("a.c", "main", 0, "new.c", {".data": (BASE, BASE + 8)})
+                self.assertEqual(rs.settle(Path(d), [port], usa, {"old": name}), [] if use else [port])
+        usa = region("usa", [], [(BASE + 8, "load", BASE + 4)], [(name, BASE + 4)])
+        usa.relocs["ov001"] = [(BASE + 8, "load", BASE + 20, 0, "main")]
+        port = rs.Port("a.c", "main", 0, "new.c", {".data": (BASE, BASE + 8)})
+        self.assertEqual(rs.settle(Path("."), [port], usa, {}), [])
 
     def test_new_data_cannot_take_another_range_or_path(self):
         usa = region("usa", [])

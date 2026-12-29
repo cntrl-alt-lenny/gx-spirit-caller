@@ -1,6 +1,6 @@
 #include <nitro/mi.h>
 
-#include "game/digest_state.h"
+#include "../game/digest_state.h"
 
 extern void (*gDgtHash2BlockFunc)(Sha1Ctx *, const unsigned char *, unsigned int);
 /* Fill32's assembly consumes value, destination and byte count. */

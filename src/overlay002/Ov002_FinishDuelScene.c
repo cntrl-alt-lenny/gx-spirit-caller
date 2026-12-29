@@ -8,7 +8,7 @@ extern State gOv002_DuelScene;
 extern Duel gSharedState;
 
 extern u32 gSave_PuzzlesPlayed[], gSave_PuzzlesSolved[];
-extern char gOv002_DuelInfo[], data_02104ce4[];
+extern char gOv002_DuelInfo[], gSharedState_DuelInfo[];
 
 extern void VBlank_SetCallback(void (*callback)(void));
 extern int ScriptPlayer_Finish(void);
@@ -44,7 +44,7 @@ int Ov002_FinishDuelScene(void) {
     CardData_Free();
     Text_FreeFonts();
     Memory_FreeGroups();
-    Copy32(gOv002_DuelInfo, data_02104ce4, 0x22c);
+    Copy32(gOv002_DuelInfo, gSharedState_DuelInfo, 0x22c);
     GX_SetGraphicsMode(1, 0, 1);
     GXS_SetGraphicsMode(0);
     *(volatile u32 *)0x04000014 = 0;

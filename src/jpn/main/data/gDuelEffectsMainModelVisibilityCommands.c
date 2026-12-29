@@ -1,0 +1,12 @@
+#include "../../game/script_commands.h"
+
+u32 gDuelEffectsMainModelVisibilityCommands[] = {
+    SC_WAIT_UNTIL(OPERAND_NUMBER, SC_EQ, 3, 1),
+    SC_WAIT_UNTIL(OPERAND_NUMBER, SC_EQ, 3, 2),
+    SC_SHOW_MODEL(OPERAND_NUMBER, 0),
+    SC_WAIT_UNTIL(OPERAND_NUMBER, SC_EQ, 3, 4),
+    SC_WAIT_UNTIL(OPERAND_NUMBER, SC_EQ, 3, 5),
+    SC_SHOW_MODEL(OPERAND_NUMBER, 1),
+    SC_WAIT_UNTIL(OPERAND_NUMBER, SC_NE, 2, 2),
+    SC_RETURN,
+};

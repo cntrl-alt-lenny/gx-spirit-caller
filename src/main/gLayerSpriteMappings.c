@@ -1,0 +1,1 @@
+int gLayerSpriteMappings[2];

@@ -12,14 +12,14 @@ void send_arprequest(u32 ip) {
 
     MI_CpuFill8(&frame, 0, sizeof(frame));
     MI_CpuFill8(frame.ether.destination, 0xff, CPS_MAC_SIZE);
-    func_02094688(gOwnMacAddress, frame.ether.source, CPS_MAC_SIZE);
+    MI_CpuCopyBytes(gOwnMacAddress, frame.ether.source, CPS_MAC_SIZE);
     frame.ether.type = Net_Swap16(ETHER_TYPE_ARP);
     /* one byte each: the frame is already zero */
     ((u8 *)&frame.arp.hardwareType)[1] = 1;
     ((u8 *)&frame.arp.operation)[1] = ARP_REQUEST;
     ((u8 *)&frame.arp.protocolType)[0] = ETHER_TYPE_IP >> 8;
     frame.arp.addressSizes = Net_Swap16(0x604);
-    func_02094688(gOwnMacAddress, frame.arp.senderMac, CPS_MAC_SIZE);
+    MI_CpuCopyBytes(gOwnMacAddress, frame.arp.senderMac, CPS_MAC_SIZE);
     own = gOwnIpAddress;
     frame.arp.senderIp[0] = Net_Swap16((u16)(own >> 16));
     frame.arp.senderIp[1] = Net_Swap16((u16)own);

@@ -32,11 +32,11 @@ int send_server_hello(CpsSocket *socket) {
     *p++ = 0x46; /* length */
     *p++ = 3;    /* version 3.0 */
     *p++ = 0;
-    func_02094688(ssl->serverRandom, p, CPS_SSL_RANDOM_SIZE);
+    MI_CpuCopyBytes(ssl->serverRandom, p, CPS_SSL_RANDOM_SIZE);
     p += CPS_SSL_RANDOM_SIZE;
     *p++ = CPS_SSL_SESSION_ID_SIZE;
     if (ssl->hasSessionId) {
-        func_02094688(ssl->at74.sessionId, p, CPS_SSL_SESSION_ID_SIZE);
+        MI_CpuCopyBytes(ssl->at74.sessionId, p, CPS_SSL_SESSION_ID_SIZE);
         ssl->resumed = 1;
         p += CPS_SSL_SESSION_ID_SIZE;
     } else {
@@ -49,7 +49,7 @@ int send_server_hello(CpsSocket *socket) {
         *p++ = counter >> 16;
         *p++ = counter >> 8;
         *p++ = counter;
-        func_02094688(p - CPS_SSL_SESSION_ID_SIZE, ssl->at74.sessionId, CPS_SSL_SESSION_ID_SIZE);
+        MI_CpuCopyBytes(p - CPS_SSL_SESSION_ID_SIZE, ssl->at74.sessionId, CPS_SSL_SESSION_ID_SIZE);
         gCpsSslSessionIdCounter++;
         ssl->resumed = 0;
     }
@@ -72,7 +72,7 @@ int send_server_hello(CpsSocket *socket) {
             *p++ = size >> 16;
             *p++ = size >> 8;
             *p++ = size;
-            func_02094688(certificate->data, p, size);
+            MI_CpuCopyBytes(certificate->data, p, size);
             p += size;
         }
         *p++ = SSL_SERVER_HELLO_DONE;

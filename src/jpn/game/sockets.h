@@ -361,7 +361,7 @@ extern u8 gDhcpSendBuffer[];             /* the DHCP message to send */
 /* ---- Functions ---- */
 
 /* Copies bytes. */
-extern void func_02094688(const void *src, void *dst, unsigned int size);
+extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
 
 /* 1 unless the socket is in the list of sockets in use. */
 int SOCL_SocketIsInvalid(int socket);
@@ -463,7 +463,7 @@ void CPS_TcpClose(void);
 int CPS_SocWho(u16 *remotePort, int *localAddress);
 int CPS_SocGetLength(void);
 u8 *CPS_SocRead(int *length); /* waits; returns the unread data, or NULL */
-unsigned int CPS_SocWrite(int data, int size);
+unsigned int CPS_SocWrite(unsigned char *data, int size);
 unsigned short CPS_SocGetEport(void); /* a free port number */
 /* localPort 0 takes a free one. */
 void Cps_SetSocketEndpoints(int localPort, int remotePort, int remoteAddress);

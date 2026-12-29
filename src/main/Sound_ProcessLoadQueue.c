@@ -110,7 +110,7 @@ finish_request:
             if (gSoundLoadState.requestFlags & 0x80) {
                 break;
             }
-            block = (SoundArcBlock *)NNS_FndGetNextListObject(gSoundArchiveBlocks, block);
+            block = (SoundArcBlock *)NNS_FndGetNextListObject(&gSoundArchiveBlocks, block);
             if (block == 0) {
                 if (completed != 0) {
                     break;

@@ -4,7 +4,7 @@
 #include "../game/card_service.h"
 
 extern void func_02000b60(void *unused); /* empty */
-extern void func_02094688(const void *src, void *dst, unsigned int size); /* copies bytes */
+extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size); /* copies bytes */
 extern int CARD_GetBackupSectorSize(void);
 extern int CARDi_Request(CardService *p, int command, int count);
 
@@ -40,7 +40,7 @@ void CARDi_RequestStreamCommandCore(CardService *service) {
             break;
         case CARD_MODE_WRITE:
         case CARD_MODE_WRITE_VERIFY:
-            func_02094688((const void *)service->source, service->buffer, size);
+            MI_CpuCopyBytes((const void *)service->source, service->buffer, size);
             DC_FlushRange(service->buffer, size);
             DC_WaitWriteBufferEmpty();
             service->request->source = (int)service->buffer;
@@ -59,7 +59,7 @@ void CARDi_RequestStreamCommandCore(CardService *service) {
                 break;
             }
         } else if (mode == CARD_MODE_READ) {
-            func_02094688(service->buffer, (void *)service->dest, size);
+            MI_CpuCopyBytes(service->buffer, (void *)service->dest, size);
         }
         service->source += size;
         service->dest += size;

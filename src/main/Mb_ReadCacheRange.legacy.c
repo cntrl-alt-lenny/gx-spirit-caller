@@ -6,7 +6,7 @@ typedef struct {
     unsigned char *data;
     unsigned int active;
 } Entry;
-extern void func_02094688(const void *src, void *dst, unsigned int size);
+extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
 
 int Mb_ReadCacheRange(char *ctx, int address, void *dst, unsigned int size) {
     int result = 0;
@@ -20,7 +20,7 @@ int Mb_ReadCacheRange(char *ctx, int address, void *dst, unsigned int size) {
         if (entry->active >= 2) {
             int offset = address - entry->start;
             if (offset >= 0 && offset + size <= entry->size) {
-                func_02094688(entry->data + offset, dst, size);
+                MI_CpuCopyBytes(entry->data + offset, dst, size);
                 *(int *)ctx = 0;
                 result = 1;
                 break;

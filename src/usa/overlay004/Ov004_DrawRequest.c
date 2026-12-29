@@ -30,7 +30,7 @@ void Ov004_DrawRequest(void) {
             portrait.useExtendedPalette = 1;
             portrait.paletteOffset = -1;
             GraphicsLoad_Run(&portrait);
-            Task_Invoke(file);
+            Memory_Free(file);
             Text_SetLanguage(gSave.language);
             for (i = 0; i < 2; i++) {
                 Ov004_LoadConsolesText(i + 3, GameText_Get(i + TEXT_REQUEST_BUTTONS), 128);

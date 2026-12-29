@@ -3,7 +3,7 @@
 
 extern char gOv002_LifeChangeMode0Path[];
 extern char gOv002_LifePointLossDigitsPath[];
-extern void Task_Invoke(void *block);
+extern void Memory_Free(void *block);
 
 /* Starts the life point display of a side: loads the digits (mode 0 has its own) and plays the
  * sound of the mode. LIFE_BATTLE has no sound, LIFE_SET_TOTAL neither digits nor sound. */
@@ -34,7 +34,7 @@ void Ov002_StartLifePointChange(Ov002StatusPanel *self, signed long side, int de
         load.tileOffset = 0x4780;
         load.paletteOffset = 0;
         GraphicsLoad_Run(&load);
-        Task_Invoke(file);
+        Memory_Free(file);
     }
     /* The slot -1 is worked out from the sound number to match. */
     switch (self->changeMode) {

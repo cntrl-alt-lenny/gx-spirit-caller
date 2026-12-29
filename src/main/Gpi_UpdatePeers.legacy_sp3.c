@@ -2,7 +2,8 @@
 
 extern int Gs_AcceptSocket(int socket, unsigned char *address, int *size);
 extern int Gs_IsSocketReadable(int socket);
-extern int Gs_SetSocketBlocking(void *socket, int isBlocking);
+struct Socket;
+extern int Gs_SetSocketBlocking(struct Socket *socket, int isBlocking);
 extern void Gpi_EnlargeSocketBuffers(int socket);    /* tries larger and larger socket buffers */
 
 /* If there is a listening socket (Gpi_StartConnection leaves none), tries to accept a connection
@@ -22,7 +23,7 @@ int Gpi_UpdatePeers(GpConnection **connection) {
             if (peer != 0) {
                 peer->state = GPI_PEER_WAITING;
                 peer->socket = socket;
-                Gs_SetSocketBlocking((void *)socket, 0);
+                Gs_SetSocketBlocking((struct Socket *)socket, 0);
                 Gpi_EnlargeSocketBuffers(peer->socket);
             } else {
                 Gs_CloseSocket(socket);

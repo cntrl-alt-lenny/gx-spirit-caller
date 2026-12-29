@@ -1,6 +1,6 @@
 #include "game/script_commands.h"
 
-extern ScriptModelData data_020deda8[];
+extern ScriptModelData gFMagicModelData[];
 
 u32 gDuelEffectsMainModel52Commands[] = {
     SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 2, 2, 0, gDuelEffectsMainModel52Commands[9]),
@@ -13,7 +13,7 @@ u32 gDuelEffectsMainModel52Commands[] = {
     SC_UNLOAD_MODEL,
     SC_WAIT_UNTIL(OPERAND_NUMBER, SC_EQ, 3, 5),
     SC_WAIT(OPERAND_NUMBER, 3),
-    SC_LOAD_MODEL(OPERAND_VALUE, 8, data_020deda8),
+    SC_LOAD_MODEL(OPERAND_VALUE, 8, gFMagicModelData),
     SC_SCALE(OPERAND_NUMBER, SC_BLOCK, 0, 9, 9, 9),
     SC_DEPTH_UPDATE(OPERAND_NUMBER, 1),
     SC_ANIMATION_MODES(OPERAND_NUMBER, 0, 29, 0),
@@ -35,7 +35,7 @@ u32 gDuelEffectsMainModel52Commands[] = {
     SC_UNLOAD_MODEL,
     SC_WAIT(OPERAND_NUMBER, 3),
     SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 8, 0, 0, gDuelEffectsMainModel52Commands[99]),
-    SC_LOAD_MODEL(OPERAND_VALUE, 8, data_020deda8),
+    SC_LOAD_MODEL(OPERAND_VALUE, 8, gFMagicModelData),
     SC_SCALE(OPERAND_NUMBER, SC_BLOCK, 0, 9, 9, 9),
     SC_DEPTH_UPDATE(OPERAND_NUMBER, 1),
     SC_MOVE_TEXTURE(OPERAND_NUMBER, 0, 0, 0xe000),

@@ -16,7 +16,7 @@ int Wifi_Receive(int channel, char *out) {
                 return 0;
             }
 
-            func_02094688(packet + 1, out + packet->pos, packet->size);
+            MI_CpuCopyBytes(packet + 1, out + packet->pos, packet->size);
 
             if (packet->flags & LINK_PACKET_LAST) {
                 PacketQueue_Drop(PacketQueue_GetCurrent());

@@ -55,7 +55,7 @@ void Ov004_OpenMenu(void) {
         frame.map = 0;
         frame.paletteOffset = 8 * PALETTE_SIZE;
         GraphicsLoad_Run(&frame);
-        Task_Invoke(file);
+        Memory_Free(file);
     }
     REG_DB_BG3CNT = (REG_DB_BG3CNT & ~BGCNT_PRIORITY) | 3;
     REG_DB_BG3OFS = 0;
@@ -75,7 +75,7 @@ void Ov004_OpenMenu(void) {
     background.useExtendedPalette = 1;
     background.paletteOffset = 0;
     GraphicsLoad_Run(&background);
-    Task_Invoke(file);
+    Memory_Free(file);
     SetPlanes(&REG_DB_DISPCNT, PLANE_BG2 | PLANE_BG3, 1);
     Ov004_LoadSprites(&scene->sprites, gOv004_PathCommSita_2, ENGINE_SUB, 0xc00, 1);
     Ov004_LoadDialog(&gOv004_Dialog);

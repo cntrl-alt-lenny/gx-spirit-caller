@@ -31,7 +31,7 @@ int Ov002_UpdateMaterialEffect(Ov002Animation *self) {
     switch (self->step) {
     case 0: {
         Ov002BoardLocation selection = self->selected;
-        Ov002SpriteEffect *array = gOv002_SpriteEffects;
+        Ov002SpriteEffect *array = gOv002_SpriteEffects.slots;
         Ov002BoardCard *entry = Ov002_FetchBoardCardEntry(&gOv002_BoardView.entries,
                 selection.player,
                 selection.area, selection.index);
@@ -68,7 +68,7 @@ int Ov002_UpdateMaterialEffect(Ov002Animation *self) {
         break;
     }
     case 1: {
-        Ov002SpriteEffect *array = gOv002_SpriteEffects;
+        Ov002SpriteEffect *array = gOv002_SpriteEffects.slots;
         if (self->timer == 3) {
             Sound_PlayEffect(0x3f, -1, 0, 1);
         } else if ((self->argument == 0 && self->timer == 45) || (self->argument != 0 &&

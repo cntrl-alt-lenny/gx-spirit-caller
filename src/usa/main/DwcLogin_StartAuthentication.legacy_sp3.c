@@ -49,7 +49,7 @@ void DwcLogin_StartAuthentication(DwcAuthCallback callback, int arg) {
         DWCi_Acc_LoginIdToUserName(&gDwcLogin->tempLoginId, gDwcLogin->gameCode,
                                    gDwcLogin->userName);
     }
-    func_02094688(gDwcLogin->playerName, config.playerName,
+    MI_CpuCopyBytes(gDwcLogin->playerName, config.playerName,
                   (Dwc_CountWideChars(gDwcLogin->playerName) << 1) + 2);
     strcpy(config.userName, &gDwcLogin->userName[DWC_USER_ID_LENGTH]);
     config.alloc = Dwc_AllocateMemory;

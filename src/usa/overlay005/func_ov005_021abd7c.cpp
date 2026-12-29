@@ -165,7 +165,7 @@ void Ov005_DrawTreeList(TreeList *list) {
             if (row->drawnY < 0) {
                 int goesOn = 0;         /* some letters of the next word fit on the line too */
                 int length = Strlen(row->text);
-                char *text = (char *)Task_PostLocked(length + 4, 4, 0);
+                char *text = (char *)Memory_AllocForGroup(length + 4, 4, 0);
                 char *rest;
                 int endX, endY;
 
@@ -259,7 +259,7 @@ void Ov005_DrawTreeList(TreeList *list) {
                         lineY + 1, TEXT_HEIGHT);
                 }
                 row->drawnY = lineY;
-                Task_InvokeLocked(text);
+                Memory_FreeBlock(text);
             }
             area->id = row->id;
             area->area.left = list->window.left;

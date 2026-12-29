@@ -1,6 +1,6 @@
 extern void *gDwcApSearch;
 extern void *gDwcAp_WorkBlock2;
-extern void *data_0219d8e0;
+extern void *gDwcApSocketSettings;
 extern void *gDwcApCallbacks;
 extern void *gDwcApContext;
 
@@ -12,7 +12,7 @@ void *DwcAp_GetWorkBlock(int sel) {
         return gDwcAp_WorkBlock2;
     }
     if (sel & 0x4) {
-        return data_0219d8e0;
+        return gDwcApSocketSettings;
     }
     if (sel & 0x8) {
         return gDwcApCallbacks;

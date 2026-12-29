@@ -10,7 +10,7 @@ int Script_SetBackgroundPaletteTransition(ScriptBackground *background, int amou
     background->paletteFading = 0;
     if (duration < 0) {
         if (background->paletteBuffer != 0) {
-            Task_InvokeLocked(background->paletteBuffer);
+            Memory_FreeBlock(background->paletteBuffer);
             background->paletteBuffer = 0;
         }
     } else {
@@ -20,13 +20,13 @@ int Script_SetBackgroundPaletteTransition(ScriptBackground *background, int amou
             void *dest;
             void *source;
 
-            background->paletteBuffer = Task_PostLocked(size, 4, 0);
+            background->paletteBuffer = Memory_AllocForGroup(size, 4, 0);
             Fill32(0, background->paletteBuffer, size);
             handle = File_Load(background->data.file, 4, 0);
             dest = background->paletteBuffer;
             source = GraphicsFile_GetPalette(handle);
             Copy32(source, dest, size);
-            Task_InvokeLocked(handle);
+            Memory_FreeBlock(handle);
         }
         background->fadeAmount = amount;
         background->fadeDuration = duration;

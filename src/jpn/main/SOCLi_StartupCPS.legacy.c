@@ -17,7 +17,7 @@ typedef struct CpsSettings {
 } CpsSettings;
 
 extern CpsSettings gSOCLi_CpsSettings;
-extern int data_0219ebfc, gSoclSavedIpAddress, gSOCLi_DhcpState;
+extern int gSoclPollSleepTime, gSoclSavedIpAddress, gSOCLi_DhcpState;
 extern int SOCL_LinkIsOn(void);
 extern void SOCLi_DhcpTimeout(void);
 extern void SOCLi_SetMyIP(void);
@@ -41,7 +41,7 @@ void SOCLi_StartupCPS(void) {
     settings->free = config->free;
     settings->linkIsOn = SOCL_LinkIsOn;
     settings->seed = 0;
-    settings->pollSleepTime = data_0219ebfc;
+    settings->pollSleepTime = gSoclPollSleepTime;
     if (config->receiveBufferSize) {
         settings->receiveBufferSize = config->receiveBufferSize;
     } else {

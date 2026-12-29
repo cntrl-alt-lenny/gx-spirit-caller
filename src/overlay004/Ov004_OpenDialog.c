@@ -46,7 +46,7 @@ int Ov004_OpenDialog(Dialog *dialog, const char *text, int flags) {
         load.map = -1;
         load.useExtendedPalette = 0;
         GraphicsLoad_Run(&load);
-        Task_Invoke(load.file);
+        Memory_Free(load.file);
         GraphicsLoad_Init(&load);
         load.file = File_Load(buttonPath, 4, 0);
         load.layer = LAYER_DB_OBJ;
@@ -54,7 +54,7 @@ int Ov004_OpenDialog(Dialog *dialog, const char *text, int flags) {
         load.paletteOffset = 0;
         load.useExtendedPalette = 0;
         GraphicsLoad_Run(&load);
-        Task_Invoke(load.file);
+        Memory_Free(load.file);
     }
     dialog->flags = flags;
     buttons = flags & DIALOG_BUTTONS;

@@ -1,6 +1,6 @@
-#include "game/digest_state.h"
+#include "../game/digest_state.h"
 
-extern void func_02094688(const void *src, void *dst, unsigned int size);
+extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
 extern void ProcessBlock(Md5Context *ctx);
 
 void DGT_Hash1SetSource(Md5Context *ctx, const unsigned char *data, unsigned int len) {
@@ -15,16 +15,16 @@ void DGT_Hash1SetSource(Md5Context *ctx, const unsigned char *data, unsigned int
         if (len == 0) {
             return;
         }
-        func_02094688(data, ctx->buf + off, len);
+        MI_CpuCopyBytes(data, ctx->buf + off, len);
         return;
     }
-    func_02094688(data, ctx->buf + off, space);
+    MI_CpuCopyBytes(data, ctx->buf + off, space);
     ProcessBlock(ctx);
     len -= space;
     blocks = len >> 6;
     p = data + space;
     while ((int)blocks > 0) {
-        func_02094688(p, ctx->buf, 0x40);
+        MI_CpuCopyBytes(p, ctx->buf, 0x40);
         p += 0x40;
         ProcessBlock(ctx);
         blocks--;
@@ -32,5 +32,5 @@ void DGT_Hash1SetSource(Md5Context *ctx, const unsigned char *data, unsigned int
     if ((len & 0x3f) == 0) {
         return;
     }
-    func_02094688(p, ctx->buf, len & 0x3f);
+    MI_CpuCopyBytes(p, ctx->buf, len & 0x3f);
 }

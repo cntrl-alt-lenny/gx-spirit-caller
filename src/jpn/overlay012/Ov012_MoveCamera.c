@@ -143,7 +143,7 @@ void Ov012_LoadHitMap(void) {
     const char *path;
 
     if (gOv012_Room.room.hitMap != 0) {
-        Task_InvokeLocked(room->hitMap);
+        Memory_FreeBlock(room->hitMap);
     }
     switch (room->view) {
     case VIEW_ROOM:
@@ -163,7 +163,7 @@ void Ov012_FreeHitMap(void) {
     if (gOv012_Room.room.hitMap == 0) {
         return;
     }
-    Task_InvokeLocked(room->hitMap);
+    Memory_FreeBlock(room->hitMap);
 }
 
 /* The object at a point: the colour of the hit map there. */
@@ -301,7 +301,7 @@ void Ov012_LoadHighlight(void) {
         load.paletteOffset = 0;
     }
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
     room->highlight = 0;
     Ov000_ShowPlanes(0, PLANE_BG0);
     GX_SetGraphicsMode(1, 0, 0);
@@ -341,7 +341,7 @@ void Ov012_LoadBackground(int view) {
         load.file = File_Load(path, 4, 0);
     }
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
 }
 
 static inline int setButtonAnimation(Ov000Button *button, const ButtonAnimation *from) {
@@ -392,7 +392,7 @@ int Ov012_StartRoom(void) {
     Ov000_InitWindow();
     Ov000_HideTimeBar(1);
     Ov000_ShowFinger(1);
-    func_ov000_021af2e4(1);
+    Ov000_SetWindowFlag13(1);
     Ov000_OpenWindow();
     Ov000_SetNameColour(9);
     Ov000_RunWindowFree();

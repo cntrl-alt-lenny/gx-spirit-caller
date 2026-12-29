@@ -8,8 +8,8 @@ typedef struct {
     int count;
 } Pool;
 
-extern void *Task_PostLocked(int size, int alignment, int group);
-extern void Task_InvokeLocked(void *block);
+extern void *Memory_AllocForGroup(int size, int alignment, int group);
+extern void Memory_FreeBlock(void *block);
 extern int ScriptPlayer_GetOption(int option);
 Pool gScriptSpritePool = { 0 };
 
@@ -21,7 +21,7 @@ int Script_InitSpritePool(int count) {
     if (pool->entries == 0) {
         int size = pool->count * sizeof(ScriptSprite);
 
-        pool->entries = Task_PostLocked(size, 4, 0);
+        pool->entries = Memory_AllocForGroup(size, 4, 0);
         Fill32(0, pool->entries, size);
     }
     if (ScriptPlayer_GetOption(0) != 0) {
@@ -50,7 +50,7 @@ int Script_FreeSpritePool(void) {
         }
     }
     if (pool->entries != 0) {
-        Task_InvokeLocked(pool->entries);
+        Memory_FreeBlock(pool->entries);
         pool->entries = 0;
     }
     if (ScriptPlayer_GetOption(0) != 0) {

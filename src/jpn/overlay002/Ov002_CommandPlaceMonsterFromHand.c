@@ -14,7 +14,7 @@ extern void Ov002_InitMonsterSlot(int player, int slot, const Ov002CardWord *car
 extern int Ov002_FindInHand(int player, u32 copy);
 extern void Ov002_RemoveCardAt(int player, int kind, int extra);
 extern void Ov002_WriteSlotFlag(int player, int slot, int bit, int enabled);
-extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
+#include "../game/ov002_screen_command.h"
 extern int Ov002_IsScreenCommandBusy(int screen);
 static inline int word(u16 hi, u16 lo) {
     return lo | (hi << 16);

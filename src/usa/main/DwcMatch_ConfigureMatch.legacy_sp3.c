@@ -5,7 +5,7 @@ extern char gDwcMatchEvalKeyName[]; /* "dwc_eval" */
 extern char gDwcMatchPidKey[]; /* "dwc_pid" */
 extern char gDwcMatchTypeKey[]; /* "dwc_mtype" */
 extern char gDwcMatchReservationKey[]; /* "dwc_mresv" */
-extern char data_020ff8d8[]; /* "dwc_mver" */
+extern char gDwcMatchVersionKey[]; /* "dwc_mver" */
 
 /* Starts a match of the given kind afresh and names the server keys matching uses. */
 void DwcMatch_ConfigureMatch(int matchType, int maxMembers, DwcMatchedCallback callback,
@@ -20,6 +20,6 @@ void DwcMatch_ConfigureMatch(int matchType, int maxMembers, DwcMatchedCallback c
     GsReport_RegisterKeyName(DWC_KEY_PID, (int)gDwcMatchPidKey);
     GsReport_RegisterKeyName(DWC_KEY_MTYPE, (int)gDwcMatchTypeKey);
     GsReport_RegisterKeyName(DWC_KEY_MRESV, (int)gDwcMatchReservationKey);
-    GsReport_RegisterKeyName(DWC_KEY_MVER, (int)data_020ff8d8);
+    GsReport_RegisterKeyName(DWC_KEY_MVER, (int)gDwcMatchVersionKey);
     GsReport_RegisterKeyName(DWC_KEY_EVAL, (int)gDwcMatchEvalKeyName);
 }

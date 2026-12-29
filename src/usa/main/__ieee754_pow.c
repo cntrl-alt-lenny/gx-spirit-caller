@@ -1,3 +1,4 @@
+#include "../game/pow_tables.h"
 #include "../game/float_constants.h"
 
 /*
@@ -24,9 +25,6 @@ extern double _dsqrt(double);
 extern double scalbn(double, int);
 extern double _dflt(int x);
 extern double _f2d(float);
-extern double gPowLog2High[2]; /* dp_h */
-extern double gPowBreakpoints[2]; /* bp */
-extern double gPowLog2BaseLow[2]; /* dp_l */
 extern int gErrno;
 #define A(a,b) _dadd((a),(b))
 #define S(a,b) _dsub((a),(b))

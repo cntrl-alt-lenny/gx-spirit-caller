@@ -6,6 +6,6 @@ void Ov000_FreeScript(void) {
     if (data_ov000_021c8b60.state.code == 0) {
         return;
     }
-    Task_InvokeLocked(script->state.code);
+    Memory_FreeBlock(script->state.code);
     script->state.code = 0;
 }

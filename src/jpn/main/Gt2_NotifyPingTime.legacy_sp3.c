@@ -3,11 +3,11 @@
 extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 
 extern char gGt2CallbackFileName[];
-extern char data_02101414[];
+extern char gGt2CallbackConnectionAssertText[];
 
 int Gt2_NotifyPingTime(Gt2Connection *self, int roundTripMs) {
     if (self == 0) {
-        Assert_Fail(data_02101414, gGt2CallbackFileName, 0, 217);
+        Assert_Fail(gGt2CallbackConnectionAssertText, gGt2CallbackFileName, 0, 217);
     }
     if (self == 0) {
         return 1;

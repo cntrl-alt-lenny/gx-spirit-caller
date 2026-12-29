@@ -14,11 +14,11 @@ int Sound_SetCaptureEffect(int effect) {
     if (gSound.unk10 >= 0) {
         return 0;
     }
-    if (data_020fe3a0.effect >= 0) {
+    if (gSoundCaptureSettings.effect >= 0) {
         Snd_SelectCaptureEffect(effect);
     } else if (Snd_StartCaptureEffect(buffer, 0x3000, effect) == 0) {
         return 0;
     }
-    data_020fe3a0.effect = effect;
+    gSoundCaptureSettings.effect = effect;
     return 1;
 }

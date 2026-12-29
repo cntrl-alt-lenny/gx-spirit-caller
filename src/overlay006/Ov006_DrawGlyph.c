@@ -44,7 +44,7 @@ int Ov006_DrawGlyph(Glyphs *glyphs, int set, int glyph, int x, int y) {
                     value &= 0x0f;
                     value |= colour << 4;
                 }
-                func_02094688(&value, pixels + offset, 1);
+                MI_CpuCopyBytes(&value, pixels + offset, 1);
             }
         }
     }

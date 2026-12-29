@@ -7,7 +7,7 @@ int Ov004_JoinWarpWcm(ClientNetwork *desc, void *wepKey, u32 mode) {
 
     gOv004_WarpJoinMode = mode;
     if (wepKey != 0) {
-        func_02094688(wepKey, gOv004_WarpJoinKey, 0x60);
+        MI_CpuCopyBytes(wepKey, gOv004_WarpJoinKey, 0x60);
     } else {
         MI_CpuFill8(gOv004_WarpJoinKey, 0, 0x60);
     }

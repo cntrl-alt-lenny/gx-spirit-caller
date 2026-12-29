@@ -3,9 +3,15 @@
 
 /* An entry of the table at gSummonViews, sorted by id. */
 typedef struct {
-    unsigned short id;              /* from Card_GetMonsterVisualId */
-    unsigned short pad2[17];
+    short id, kind, scale, angle, x, y, z, rx, ry, rz;
+    short values[6];                /* 0x14, script values 6 to 11 */
+    int frame;
 } SummonView;                       /* 0x24 bytes */
+
+typedef struct {
+    SummonView entries[57];         /* 56 searchable views and the -1 terminator */
+    unsigned int pad804[2];
+} SummonViewTable;
 
 extern SummonView *Ov002_FindSummonView(int cardId);
 

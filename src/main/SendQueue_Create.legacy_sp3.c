@@ -2,8 +2,6 @@
 
 #include "game/wifi_session.h"
 
-extern void *gCurrentSendQueue;
-
 /* Makes the list the current one, with these two functions for its memory. Without a list it
  * allocates and clears one. */
 void SendQueue_Create(LinkSendList *list, void *(*alloc)(int size, int align),

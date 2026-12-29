@@ -1,13 +1,7 @@
-; .bss from 0x021a1908 to 0x021a512c: objects that no C file defines yet.
+; .bss from 0x021a1938 to 0x021a512c: objects that no C file defines yet.
 
         .bss
 
-        .global gG3dGlobal_SrtCameraMtx
-gG3dGlobal_SrtCameraMtx:
-        .space 0x5
-        .global data_021a190d
-data_021a190d:
-        .space 0x2b
         .global gNNS_G3dGlb_InvSrtCameraMtx
 gNNS_G3dGlb_InvSrtCameraMtx:
         .space 0x104
@@ -110,3 +104,4 @@ gSndCaptureThreadCreated:
         .global gSndCaptureMessageIndex
 gSndCaptureMessageIndex:
         .space 0x4
+

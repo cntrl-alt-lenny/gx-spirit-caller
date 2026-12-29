@@ -6,7 +6,7 @@ void Ov004_SaveWarpProfile(const WarpSettings *src) {
     int i;
 
     MI_CpuFill8(s, 0, 0xef);
-    func_02094688(src, s->data.ssid, 0x20);
+    MI_CpuCopyBytes(src, s->data.ssid, 0x20);
     switch (src->security) {
     case 1:
         s->data.wepMode = 1;
@@ -27,7 +27,7 @@ void Ov004_SaveWarpProfile(const WarpSettings *src) {
     }
     s->data.wepFormat = 0;
     for (i = 0; i < 4; i++) {
-        func_02094688(src->wepKeys[i], s->data.wepKeys[i], size);
+        MI_CpuCopyBytes(src->wepKeys[i], s->data.wepKeys[i], size);
     }
     s->data.status = 2;
     MI_CpuFill8(s->subnetMask, 0, 4);

@@ -78,13 +78,13 @@ void put_in_buffer(void *source, void *destination, unsigned char *packet, unsig
         gCpsReceiveWriteOffset = 0;
     }
     *(u16 *)(gCPS_ReceiveBuffer + gCpsReceiveWriteOffset) = length;
-    func_02094688(destination, gCPS_ReceiveBuffer + gCpsReceiveWriteOffset + RING_DESTINATION,
+    MI_CpuCopyBytes(destination, gCPS_ReceiveBuffer + gCpsReceiveWriteOffset + RING_DESTINATION,
                   CPS_MAC_SIZE);
-    func_02094688(source, gCPS_ReceiveBuffer + gCpsReceiveWriteOffset + RING_SOURCE, CPS_MAC_SIZE);
-    func_02094688(packet + LLC_SNAP_TYPE,
+    MI_CpuCopyBytes(source, gCPS_ReceiveBuffer + gCpsReceiveWriteOffset + RING_SOURCE, CPS_MAC_SIZE);
+    MI_CpuCopyBytes(packet + LLC_SNAP_TYPE,
                   gCPS_ReceiveBuffer + gCpsReceiveWriteOffset + RING_TYPE, size - LLC_SNAP_TYPE);
     if (data != 0 && dataSize != 0) {
-        func_02094688(data,
+        MI_CpuCopyBytes(data,
                       gCPS_ReceiveBuffer + gCpsReceiveWriteOffset + (RING_TYPE - LLC_SNAP_TYPE) +
                           size,
                       dataSize);

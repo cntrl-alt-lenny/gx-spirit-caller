@@ -18,7 +18,7 @@ void Ov004_InitMb(u32 gameGroup, u32 groupId) {
     OS_GetOwnerInfo(&owner);
     label.colour = owner.colour;
     label.nameLength = owner.nameChars;
-    func_02094688(owner.displayName, label.name, owner.nameChars << 1);
+    MI_CpuCopyBytes(owner.displayName, label.name, owner.nameChars << 1);
     label.number = 0;
     {
         DownloadProgress status = {0};

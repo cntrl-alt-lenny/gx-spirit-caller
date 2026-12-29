@@ -1,11 +1,9 @@
+#include <runtime/string_compare.h>
 #include "../game/buddy_service.h"
 
 extern char gGpiPeerConnectError[], gGpiPeerAuthTag[], gGpiPeerProfileIdKey[], gGpiPeerNickKey[];
 extern char gGpiPeerSignatureKey[], gGpiPeerFinalTag[], gGpiPeerLogNamePr[], gGpiPeerAnackTag[];
 extern char gGpiBuddyAuthError[], gGpiPeerAuthAckCommand[], gGpiBuddyMessageParseError[], gGpiPeerFalseAssertText[], gGpiPeerFileName[];
-
-extern char *strstr(char *haystack, char *needle);
-extern int strncmp(char *left, char *right, int count);
 
 /* One step of a connection to a peer that this console started. */
 int Gpi_UpdatePeerConnection(GpConnection **connection, GpPeer *peer) {
@@ -73,11 +71,13 @@ int Gpi_UpdatePeerConnection(GpConnection **connection, GpPeer *peer) {
         if (result != GP_NO_ERROR) {
             return result;
         }
-        end = strstr(peer->inputBuffer.buffer, gGpiPeerFinalTag);
+        end = (char *)strstr((unsigned char *)peer->inputBuffer.buffer,
+                (const unsigned char *)gGpiPeerFinalTag);
         if (end != 0) {
             *end = 0;
             text = peer->inputBuffer.buffer;
-            if (strncmp(text, gGpiPeerAnackTag, 7) == 0) {
+            if (strncmp((const unsigned char *)text,
+                    (const unsigned char *)gGpiPeerAnackTag, 7) == 0) {
                 peer->refusals = peer->refusals + 1;
                 if (peer->refusals > 1) {
                     Gpi_SetErrorString(connection, gGpiBuddyAuthError);
@@ -87,7 +87,8 @@ int Gpi_UpdatePeerConnection(GpConnection **connection, GpPeer *peer) {
                 if (result != GP_NO_ERROR) {
                     return result;
                 }
-            } else if (strncmp(text, gGpiPeerAuthAckCommand, 6) != 0) {
+            } else if (strncmp((const unsigned char *)text,
+                    (const unsigned char *)gGpiPeerAuthAckCommand, 6) != 0) {
                 Gpi_SetErrorString(connection, gGpiBuddyMessageParseError);
                 return GP_CONNECTION_FAILED;
             }

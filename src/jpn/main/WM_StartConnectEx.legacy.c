@@ -13,7 +13,7 @@ typedef struct {
     unsigned short unk26;
 } StartConnectCommand;          /* 0x28 bytes */
 
-extern void func_02094688(const void *src, void *dst, unsigned int size);
+extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
 
 /* The parent descriptor length counts halfwords. Copy 24 bytes to unk08 or clear it if null. */
 int WM_StartConnectEx(WmCallback callback, unsigned short *parent, void *unk08, unsigned int unk20,
@@ -37,7 +37,7 @@ int WM_StartConnectEx(WmCallback callback, unsigned short *parent, void *unk08, 
     command.command = WM_COMMAND_START_CONNECT;
     command.parent = parent;
     if (unk08 != 0) {
-        func_02094688(unk08, command.unk08, sizeof(command.unk08));
+        MI_CpuCopyBytes(unk08, command.unk08, sizeof(command.unk08));
     } else {
         MI_CpuFill8(command.unk08, 0, sizeof(command.unk08));
     }

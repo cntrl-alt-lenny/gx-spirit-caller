@@ -9,7 +9,7 @@ extern void MTX_SetScale22_(int *matrix, int a, int b);
 extern void G2x_SetPlaneBrightness(volatile u16 *, int, int);
 extern void G2x_SetBGyAffine_(u32, const struct Mtx22 *, int, int, int, int);
 extern void Ov002_PhaseDisplayStub(void *unused0, int unused1);
-extern char data_ov002_022d0fe4[];
+extern char gOv002_SubBg3Transform[];
 extern Ov002BoardView gOv002_BoardView;
 extern struct { int f0; u32 :3; u32 mode:2; u32 :27; } gSave;
 
@@ -28,12 +28,12 @@ void Ov002_UpdatePhaseBanner(Ov002Banner *banner) {
         scale = 0x1000 - (left << 10) / 8;
         G2x_SetBlendAlpha_((volatile unsigned short *)0x04001050, 8, 63, banner->step, left);
         MTX_SetScale22_((int *)&m, scale, scale);
-        G2x_SetBGyAffine_((u32)data_ov002_022d0fe4, &m, 128, 16, -x, -y);
+        G2x_SetBGyAffine_((u32)gOv002_SubBg3Transform, &m, 128, 16, -x, -y);
         banner->timer = 0;
     } else if (banner->step == 16) {
         if (banner->timer == 0) {
             MTX_SetScale22_((int *)&m, 0x1000, 0x1000);
-            G2x_SetBGyAffine_((u32)data_ov002_022d0fe4, &m, 128, 16, -x, -y);
+            G2x_SetBGyAffine_((u32)gOv002_SubBg3Transform, &m, 128, 16, -x, -y);
             *(volatile u16 *)0x0400100e &= ~3;
         }
         ++banner->timer;

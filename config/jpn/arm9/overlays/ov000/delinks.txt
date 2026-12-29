@@ -220,10 +220,10 @@ src/jpn/overlay000/ov000_021ac6e4.c:
 src/jpn/overlay000/Ov000_GetTextLength.c:
     complete
     .text start:0x021ac6fc end:0x021ac730
-src/jpn/overlay000/func_ov000_021ac730.c:
+src/jpn/overlay000/Ov000_ClearMenuWaitValue.c:
     complete
     .text start:0x021ac730 end:0x021ac754
-src/jpn/overlay000/func_ov000_021ac754.c:
+src/jpn/overlay000/Ov000_ShouldMenuWait.c:
     complete
     .text start:0x021ac754 end:0x021ac77c
 
@@ -493,9 +493,9 @@ src/jpn/overlay000/Ov000_StartSwingingEffect.c:
     complete
     .text start:0x021af6bc end:0x021af6e4
 
-src/jpn/overlay000/data/data_ov000_021b9ff4.c:
+src/jpn/overlay000/gOv000_ScriptNames.c:
     complete
-    .data start:0x021b9ff4 end:0x021b9ff8
+    .data start:0x021b9ff0 end:0x021c7238
 
 src/jpn/overlay000/bss/data_ov000_bss.s:
     complete
@@ -1146,3 +1146,7 @@ src/jpn/overlay000/gOv000_BackgroundFormats.c:
 src/jpn/overlay000/gOv000_Commands.c:
     complete
     .data start:0x021b680c end:0x021b68e4
+
+src/jpn/overlay000/gOv000_DuelistChapters.c:
+    complete
+    .rodata start:0x021b5708 end:0x021b62c8

@@ -1,5 +1,5 @@
 #include "../game/card_service.h"
-extern void func_02094688(void *dst, u32 src, u32 len);
+extern void MI_CpuCopyBytes(void *dst, u32 src, u32 len);
 
 int CARDi_ReadFromCache(CardRomReader *request) {
     CardService *g = &gCartridgeState;
@@ -12,7 +12,7 @@ int CARDi_ReadFromCache(CardRomReader *request) {
         if (chunk > g->remaining) {
             chunk = g->remaining;
         }
-        func_02094688(request->cache.bytes + rem, g->dest, chunk);
+        MI_CpuCopyBytes(request->cache.bytes + rem, g->dest, chunk);
         g->source += chunk;
         g->dest += chunk;
         g->remaining -= chunk;

@@ -365,14 +365,14 @@ extern SoundWaveArcEntry *gSoundWaveArcEntries;
 extern SoundDef *gSoundDefs;
 extern unsigned short *gSoundBankFreeSizesIn32ByteUnits;       /* per bank: room for its waves, in 32 bytes */
 extern int gSoundLoaderMutexWanted;                   /* a caller waits: the load thread lets go */
-extern void *data_0219b330;                 /* the heap of the blocks */
+extern void *gSoundArchiveHeap;                 /* the heap of the blocks */
 extern SoundLoadState gSoundLoadState;
-extern char gSoundArchiveBlocks[0xc];       /* the list of blocks */
+extern struct FndList gSoundArchiveBlocks;       /* the list of blocks */
 extern short gSoundCurrentBlockSlot[2];              /* [0]: the block cursor's index in the request */
 extern SoundLoadRequest gSoundLoadRequests[];
 extern SoundLoadRequest gSoundLoadRequests_Last[];    /* the last request */
-extern char gSoundStreamPendingRequests[0xc];             /* the list of queued stream nodes */
-extern char gSoundFreeStreamRequests[0xc];             /* the list of free ones */
+extern struct FndList gSoundStreamPendingRequests;             /* the list of queued stream nodes */
+extern struct FndList gSoundFreeStreamRequests;             /* the list of free ones */
 extern SoundStreamPlayer gSoundStreamPlayers[8];
 extern SoundReadSlot gSoundReadSlots[6];
 

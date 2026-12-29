@@ -1,12 +1,8 @@
-typedef struct {
-    char pad[0xd4];
-    short hd4;
-    short hd6;
-} Obj;
+#include "game/script_objects.h"
 
-int Script_SetBackgroundPriority(Obj *o) {
-    int index = o->hd4;
-    int value = o->hd6;
+int Script_SetBackgroundPriority(ScriptBackground *o) {
+    int index = o->layer;
+    int value = o->priority;
 
     switch (index) {
     case 0:

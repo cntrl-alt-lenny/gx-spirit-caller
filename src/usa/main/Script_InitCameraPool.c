@@ -17,7 +17,7 @@ typedef struct {
     int count;
 } Pool;
 
-extern void *Task_PostLocked(int size, int alignment, int group);
+extern void *Memory_AllocForGroup(int size, int alignment, int group);
 struct Object3dView;
 extern struct Object3dView *Object3d_InitView(int mode, int index);
 extern void NNS_G3dInit(void);
@@ -25,7 +25,7 @@ extern void G3X_SetOneDotDepth(int arg);
 extern void G3X_SetFog(int a, int b, int c, short d);
 extern void G3X_Init(void);
 extern int Script_ResetCamera(ScriptCamera *o);
-extern void Task_InvokeLocked(void *block);
+extern void Memory_FreeBlock(void *block);
 Pool gScriptCameraPool = { 0 };
 
 int Script_InitCameraPool(int count) {
@@ -38,7 +38,7 @@ int Script_InitCameraPool(int count) {
     if (pool->entries == 0) {
         int size = pool->count * sizeof(ScriptCamera);
 
-        pool->entries = Task_PostLocked(size, 4, 0);
+        pool->entries = Memory_AllocForGroup(size, 4, 0);
         Fill32(0, pool->entries, size);
     }
     Object3d_InitView(0, 0);
@@ -74,7 +74,7 @@ int Script_FreeCameraPool(void) {
     u32 mode;
 
     if (pool->entries != 0) {
-        Task_InvokeLocked(pool->entries);
+        Memory_FreeBlock(pool->entries);
         pool->entries = 0;
     }
     mode = (*(volatile u32 *)0x04000000 & 0x1f00) >> 8;

@@ -1,43 +1,21 @@
-typedef struct Node_0200fc78 Node_0200fc78;
-struct Node_0200fc78 {
-    Node_0200fc78 *next;
-    Node_0200fc78 *prev;
-    int value;
-    unsigned int flagsAndAddress;
-};
+#include "game/object3d.h"
 
-typedef struct {
-    signed char type;
-    char pad[0x17];
-    int address;
-} Query_0200fc78;
-
-typedef struct {
-    char pad[0x1900];
-    Node_0200fc78 *buckets[3];
-    Node_0200fc78 *special;
-    Node_0200fc78 *palettes;
-    unsigned int count;
-} Table_0200fc78;
-
-extern Table_0200fc78 gTextureVram;
-
-Node_0200fc78 *TextureVram_FindTextureByAddress(Query_0200fc78 *query) {
-    Table_0200fc78 *table = &gTextureVram;
-    Node_0200fc78 *node;
+VramBlock *TextureVram_FindTextureByAddress(ModelTexture *query) {
+    TextureVram *table = &gTextureVram;
+    VramBlock *node;
     unsigned int i;
 
     /* Type 5 textures have their own list outside the address ranges. */
-    if (query->type == 5) {
-        for (node = table->special; node != 0; node = node->next) {
-            if (query->address == (node->flagsAndAddress >> 12)) {
+    if (query->format == TEXTURE_FORMAT_COMPRESSED) {
+        for (node = table->compressed; node != 0; node = node->next) {
+            if (query->address == node->address) {
                 return node;
             }
         }
     } else {
-        for (i = 0; i < table->count; i++) {
-            for (node = table->buckets[i]; node != 0; node = node->next) {
-                if (query->address == (node->flagsAndAddress >> 12)) {
+        for (i = 0; i < table->rangeCount; i++) {
+            for (node = table->textures[i]; node != 0; node = node->next) {
+                if (query->address == node->address) {
                     return node;
                 }
             }

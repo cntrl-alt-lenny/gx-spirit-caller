@@ -9,7 +9,7 @@ extern unsigned short *long2str__wide(unsigned int value, unsigned short *end,
                                       WidePrintfFormat fmt);
 extern unsigned short gWideHexFloatZeroText[], gWideUpperNegativeInfText[],
     gWideNegativeInfinityLower[], gWideInfString[], gWideInfinityText[];
-extern unsigned short data_021029f8[], data_02102a04[]; /* L"-NAN", L"-nan" */
+extern unsigned short gWideNegativeNanUpperText[], gWideNegativeNanLowerText[]; /* L"-NAN", L"-nan" */
 extern unsigned short gWideNanText[], gWideNanLowerText[];
 
 unsigned short *double2hex__wide(double value, unsigned short *end, WidePrintfFormat format) {
@@ -58,9 +58,9 @@ unsigned short *double2hex__wide(double value, unsigned short *end, WidePrintfFo
         if (decimal.negative) {
             out = end - 5;
             if (format.conversion == 'A') {
-                wcscpy(out, data_021029f8);
+                wcscpy(out, gWideNegativeNanUpperText);
             } else {
-                wcscpy(out, data_02102a04);
+                wcscpy(out, gWideNegativeNanLowerText);
             }
         } else {
             out = end - 4;

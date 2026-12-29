@@ -7,7 +7,7 @@ extern void Ov002_CopyCardWord(Ov002CardWord *dst, const Ov002CardWord *src);
 extern int Ov002_MoveDeckTopToHand(int player);
 extern int Ov002_IsCardVisible(int player, int area, int index);
 extern void Ov002_SetPlayerFlag(int player, int bit, int enabled);
-extern int Ov002_StartScreenCommand(int command, ...);
+#include "../game/ov002_screen_command.h"
 extern int Ov002_IsScreenCommandBusy(int screen);
 
 /* a is 1 for a draw with a reason, else 0; b counts the cards still to draw. The Deck is checked

@@ -17,7 +17,7 @@ int Ov006_LoadListIcons(ListPage *page) {
     load.tileOffset = TILE_ATTACK * TILE_SIZE;
     load.paletteOffset = PALETTE_ICONS * PALETTE_SIZE;
     GraphicsLoad_Run(&load);
-    Task_Invoke(file);
+    Memory_Free(file);
 
     file = File_Load(gOv006_PathInfoNumbers, 4, 0);
     GraphicsLoad_Init(&load);
@@ -27,7 +27,7 @@ int Ov006_LoadListIcons(ListPage *page) {
     load.tileOffset = TILE_DIGITS * TILE_SIZE;
     load.paletteOffset = PALETTE_DIGITS * PALETTE_SIZE;
     GraphicsLoad_Run(&load);
-    Task_Invoke(file);
+    Memory_Free(file);
 
     file = File_Load(gOv006_PathInfoLimits, 4, 0);
     GraphicsLoad_Init(&load);
@@ -37,7 +37,7 @@ int Ov006_LoadListIcons(ListPage *page) {
     load.tileOffset = TILE_LIMITS * TILE_SIZE;
     load.paletteOffset = PALETTE_LIMITS * PALETTE_SIZE;
     GraphicsLoad_Run(&load);
-    Task_Invoke(file);
+    Memory_Free(file);
 
     return 1;
 }

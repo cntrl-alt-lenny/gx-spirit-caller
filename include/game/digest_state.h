@@ -15,4 +15,6 @@ typedef struct Sha1Ctx {
     unsigned char buf[64];
 } Sha1Ctx;
 
+extern unsigned int gMd5SineTable[64];
+
 #endif

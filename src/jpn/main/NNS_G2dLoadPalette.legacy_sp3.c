@@ -11,7 +11,7 @@ extern void NNS_G2dSetImagePaletteLocation(SpritePaletteLocation *palette, int e
 /* Load a texture palette or a normal or extended sprite palette, then record its location. */
 void NNS_G2dLoadPalette(const SpritePalette *palette, int offset, int engine, SpritePaletteLocation *out) {
     void *data = palette->data;
-    int size = palette->unk08;
+    int size = palette->size;
 
     DC_FlushRange(data, size);
     switch (engine) {

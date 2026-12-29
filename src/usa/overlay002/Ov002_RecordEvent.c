@@ -4,7 +4,7 @@
 
 /* These labels are one element before the arrays. Count is one-based here. */
 extern u8 gOv002_Chain_EventsOneBased[];
-extern u32 data_ov002_022ce7a0[];
+extern u32 gOv002_Chain_EventDetailsOneBased[];
 
 extern void Ov002_SendLinkMessage(int message, int header, void *payload, int bytes);
 
@@ -30,7 +30,7 @@ void Ov002_RecordEvent(int event, u32 details) {
         EFFECTS.eventCount = count;
         gOv002_Chain_EventsOneBased[count] = event;
         /* The original reloads count after the event byte store. */
-        data_ov002_022ce7a0[*(volatile u32 *)&EFFECTS.eventCount] = details;
+        gOv002_Chain_EventDetailsOneBased[*(volatile u32 *)&EFFECTS.eventCount] = details;
     } else {
         EFFECTS.eventCount = 1;
         EFFECTS.eventGroup++;

@@ -35,7 +35,7 @@ void Ov004_OpenFriends(void) {
     panel.map = (int)gOv004_Scene.panelMap;
     panel.paletteOffset = 4 * PALETTE_SIZE;
     GraphicsLoad_Run(&panel);
-    Task_Invoke(file);
+    Memory_Free(file);
     for (i = 0; i < 2; i++) {
         OS_SPrintf(path, gOv004_PathBgIta_2, i != 0 ? 6 : 2);
         file = File_Load(path, 4, 0);
@@ -46,7 +46,7 @@ void Ov004_OpenFriends(void) {
         panel.tileOffset = -1;
         panel.map = -1;
         GraphicsLoad_Run(&panel);
-        Task_Invoke(file);
+        Memory_Free(file);
     }
     file = File_Load(gOv004_PathBgIta5_2, 4, 0);
     GraphicsLoad_Init(&panel);
@@ -56,7 +56,7 @@ void Ov004_OpenFriends(void) {
     panel.map = (int)scene->windowMap;
     panel.paletteOffset = 4 * PALETTE_SIZE;
     GraphicsLoad_Run(&panel);
-    Task_Invoke(file);
+    Memory_Free(file);
     REG_DB_BG3CNT = (REG_DB_BG3CNT & ~BGCNT_PRIORITY) | 3;
     REG_DB_BG3OFS = 0;
     REG_DB_BG3CNT = (REG_DB_BG3CNT & BGCNT_KEEP) | BG_TILES(1) | BG_MAP(6);
@@ -70,7 +70,7 @@ void Ov004_OpenFriends(void) {
     background.useExtendedPalette = 0;
     background.paletteOffset = 8 * PALETTE_SIZE;
     GraphicsLoad_Run(&background);
-    Task_Invoke(file);
+    Memory_Free(file);
     file = File_Load(gOv004_PathEdit001n_2, 4, 0);
     GraphicsLoad_Init(&portraitPalette);
     portraitPalette.file = file;
@@ -79,7 +79,7 @@ void Ov004_OpenFriends(void) {
     portraitPalette.useExtendedPalette = 1;
     portraitPalette.paletteOffset = 0x400;
     GraphicsLoad_Run(&portraitPalette);
-    Task_Invoke(file);
+    Memory_Free(file);
     Palette_MakeGradient(palette, 0x7fff, 0x3128);
     MIi_CpuCopyFast(palette, DB_OBJ_PALETTE(2), PALETTE_SIZE);
     Palette_MakeGradient(palette, 0x3860, 0x779b);
@@ -98,7 +98,7 @@ void Ov004_OpenFriends(void) {
     cursor.paletteOffset = PALETTE_SIZE;
     GraphicsLoad_Run(&cursor);
     MIi_CpuCopyFast(GraphicsFile_GetPalette(file), scene->cursorPalette, PALETTE_SIZE);
-    Task_Invoke(file);
+    Memory_Free(file);
     Ov004_LoadSprites(&scene->sprites, gOv004_PathCommSita_4, ENGINE_SUB, 0x8480, 1);
     Fill32(0, scene->drawn, sizeof(scene->drawn));
     i = 0;

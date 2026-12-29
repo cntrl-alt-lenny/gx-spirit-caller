@@ -1,8 +1,7 @@
+#include "game/network_tables.h"
 #include "game/data_strings.h"
 
-extern unsigned char data_020bece4[];
-extern unsigned char gDwcApKeyNibbleTable[];
-extern void func_02094688(const void *src, void *dst, unsigned int size);
+extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
 
 void DwcAp_DecodeKeyBytes(unsigned char *in, unsigned char *out) {
     unsigned char tmp[13];
@@ -17,9 +16,9 @@ void DwcAp_DecodeKeyBytes(unsigned char *in, unsigned char *out) {
     for (i = 0; i < 13; i++) {
         out[i] ^= gDwcApKeyFirstTableXorPointer[i];
     }
-    func_02094688(out, tmp, 13);
+    MI_CpuCopyBytes(out, tmp, 13);
     for (i = 0; i < 13; i++) {
-        out[data_020bece4[i]] = tmp[i];
+        out[gDwcApKeyByteOrder[i]] = tmp[i];
     }
     for (i = 0; i < 13; i++) {
         out[i] ^= gDwcApKeyPostShuffleXorKey[i];

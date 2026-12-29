@@ -81,11 +81,11 @@ int DWC_BM_Init(DwcSettingsWork *work) {
     }
     if (!isValid[0]) {
         initPage(work->pages, 0);
-        func_02094688(work->pages[1].owner, work->pages[0].owner, sizeof(work->pages[0].owner));
+        MI_CpuCopyBytes(work->pages[1].owner, work->pages[0].owner, sizeof(work->pages[0].owner));
         work->pages[0].active = work->pages[1].active;
     } else if (!isValid[1]) {
         initPage(work->pages, 1);
-        func_02094688(work->pages[0].owner, work->pages[1].owner, sizeof(work->pages[1].owner));
+        MI_CpuCopyBytes(work->pages[0].owner, work->pages[1].owner, sizeof(work->pages[1].owner));
         work->pages[1].active = work->pages[0].active;
     }
     DWCi_BACKUPlSetWiFi(work->pages[0].owner);

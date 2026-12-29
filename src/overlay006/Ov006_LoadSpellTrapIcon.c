@@ -19,7 +19,7 @@ int Ov006_LoadSpellTrapIcon(ListPage *page, int icon, int row) {
         load.tileOffset = (row * 4 + TILE_TYPES) * TILE_SIZE;
         load.paletteOffset = (row + PALETTE_TYPES) * PALETTE_SIZE;
         GraphicsLoad_Run(&load);
-        Task_Invoke(file);
+        Memory_Free(file);
     } else {
         MIi_CpuClearFast(0, (char *)G2S_GetBG3CharPtr() + ((row * 4 + TILE_TYPES) * TILE_SIZE),
             4 * TILE_SIZE);

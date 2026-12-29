@@ -11,7 +11,7 @@ void GsQuery_ExpireQueries(GsQuery *o) {
         n->listFlags |= 0x10;
         o->active.head->ping = 2500;
         o->active.head->listFlags &= 0xd3;
-        o->callback(o, 1, o->active.head, o->user);
+        o->callback(o, 1, o->active.head, o->arg);
         GsQuery_PopServer(&o->active);
     }
 }

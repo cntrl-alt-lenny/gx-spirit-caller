@@ -4,11 +4,11 @@
 void Ov010_FreeSpriteBanks(void **animationFile, void **cellFile, AnimationBank **animationBank,
     CellBank **cellBank) {
     if (*animationFile != 0) {
-        Task_Invoke(*animationFile);
+        Memory_Free(*animationFile);
         *animationFile = 0;
     }
     if (*cellFile != 0) {
-        Task_Invoke(*cellFile);
+        Memory_Free(*cellFile);
         *cellFile = 0;
     }
 }

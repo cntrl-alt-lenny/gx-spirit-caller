@@ -8,8 +8,8 @@ extern int Ov002_IsTargetPicked(void);
 extern unsigned int Ov002_GetSlotAttributeMask(int player, int slot);
 extern unsigned int Ov002_CountSetBits(unsigned int bits);
 extern int Ov002_TributeOwnSlots(int player, int mask);
-extern int Ov002_IsUnselectedStatTribute(void *effect, int player, int slot);
-extern int Ov002_StartScreenCommand(int command, int args, int c, int d);
+extern int Ov002_IsUnselectedStatTribute(Ov002Effect *effect, int player, int slot);
+#include "game/ov002_screen_command.h"
 
 /* The player picks Tributes until four attributes are covered. targets[0] has the attributes of
  * the monsters with one, targets[1] counts those with several, targets[2] and targets[3] are

@@ -9,8 +9,6 @@
  */
 #include "../game/server_browser.h"
 
-extern void GsQuery_UpdateQueries(void *engine);
-
 int GsBrowser_UpdateBrowser(GsBrowser *browser) {
     GsQuery_UpdateQueries(&browser->engine);
     return GsServerList_UpdateList(&browser->list);

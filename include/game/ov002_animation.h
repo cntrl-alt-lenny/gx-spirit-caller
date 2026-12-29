@@ -5,6 +5,8 @@
 #include "ov002_screen.h"
 #include "ov002_field.h"
 
+extern short gOv002_AttackSoundTicksAtStart[2];
+
 enum { EFFECT_RECOVERY_TICKS = 12, BATTLE_SOUND_ROWS = 18 };
 
 typedef struct {
@@ -64,7 +66,7 @@ typedef struct Ov002Animation {
     int taskIndex, effect[2], strength[2], sound[2];
 } Ov002Animation;
 
-extern Ov002SpriteEffect gOv002_SpriteEffects[];
+extern Ov002Animation gOv002_DuelEffects;
 extern Ov002AttackAnimation gOv002_AttackAnimations[];
 
 #endif /* GAME_OV002_ANIMATION_H_ */

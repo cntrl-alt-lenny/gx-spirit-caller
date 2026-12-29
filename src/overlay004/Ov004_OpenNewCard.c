@@ -29,7 +29,7 @@ void Ov004_OpenNewCard(void) {
     upper.useExtendedPalette = 1;
     upper.paletteOffset = 0;
     GraphicsLoad_Run(&upper);
-    Task_Invoke(upper.file);
+    Memory_Free(upper.file);
     MIi_CpuCopyFast(data, G2_GetBG3ScrPtr(), 24 * 64);
 
     REG_DB_BG3CNT = (REG_DB_BG3CNT & ~BGCNT_PRIORITY) | 3;
@@ -45,7 +45,7 @@ void Ov004_OpenNewCard(void) {
     background.useExtendedPalette = 0;
     background.paletteOffset = 8 * PALETTE_SIZE;
     GraphicsLoad_Run(&background);
-    Task_Invoke(data);
+    Memory_Free(data);
     ShowPlanes(&REG_DISPCNT, PLANE_BG3);
     dispcnt = &REG_DB_DISPCNT;
     planes = (*dispcnt & PLANES_MASK) >> 8;

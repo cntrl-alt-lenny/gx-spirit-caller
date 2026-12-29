@@ -44,7 +44,7 @@ void Mb_HandleChildWirelessEvent(WmEvent *event) {
         link->eventCallback(MB_EVENT_READY, event);
         Mb_ReportWirelessError(WM_COMMAND_SET_LIFE_TIME,
             WM_SetLifeTime((int)Mb_HandleChildWirelessEvent, gMbLifeTimeParam1[0], gMbLifeTimeParam2[0],
-                data_0210260c[0], gMbWmLifeTimeLastArg[0]));
+                gMbLifeTimeParam3[0], gMbWmLifeTimeLastArg[0]));
         break;
     case WM_COMMAND_SET_LIFE_TIME:
         if (event->head.error != 0) {

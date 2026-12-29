@@ -1,16 +1,8 @@
 #include "game/scene2d.h"
 
-typedef struct {
-    int values[3];
-} SpiritEffects;
+#include "game/spirit_tables.h"
 
 extern SavedSpirit gSave_SpiritStates[];     /* gSave.spiritStates */
-extern const SpiritEffects gSpirit4EffectByLevel;
-extern const SpiritEffects gSpiritDuelistChanceFactors;
-extern const SpiritEffects gSpiritRecipeChances;
-extern const SpiritEffects gSpirit10EffectByLevel;
-extern const SpiritEffects gSpiritClosetItemChances;
-extern const SpiritEffects gSpirit11Effects;
 
 int Spirit_GetEffect(int id) {
     int active;

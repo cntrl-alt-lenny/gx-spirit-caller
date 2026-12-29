@@ -1,3 +1,4 @@
+#include "game/ov002_oam.h"
 #include "game/scene2d.h"
 #include "game/ov002_turn.h"
 #include "game/ov002_view.h"
@@ -6,7 +7,6 @@
 typedef struct { unsigned int attr; unsigned short tile, pad; } HandSprite;
 
 extern int gOv002_HandCardY[];
-extern char gOv002_BoardOamManager[];
 extern void Ov002_DrawBoardCard(Ov002BoardCard *card);
 
 static inline void position(HandSprite *s, int x, int y) {
@@ -66,7 +66,7 @@ void Ov002_DrawHand(Ov002HandView *hand) {
         }
         position(&s, x, y);
         s.tile = (s.tile & 0xfffffc00) | (((hand->unkB8 == -1) * 512 + 1024) / 128);
-        NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &s, 1);
+        NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, &s, 1);
     }
     if (has_next(hand)) {
         int x, y;
@@ -80,7 +80,7 @@ void Ov002_DrawHand(Ov002HandView *hand) {
         }
         position(&s, x, y);
         s.tile = (s.tile & 0xfffffc00) | (((hand->unkB8 == 1) * 512 + 1024) / 128);
-        NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &s, 1);
+        NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, &s, 1);
     }
     hand->unkB8 = 0;
 }

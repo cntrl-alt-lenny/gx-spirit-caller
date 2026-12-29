@@ -1,4 +1,4 @@
-int strncmp(unsigned char *left, unsigned char *right, int count) {
+int strncmp(const unsigned char *left, const unsigned char *right, unsigned int count) {
     if (count == 0) {
         goto ret_zero;
     }

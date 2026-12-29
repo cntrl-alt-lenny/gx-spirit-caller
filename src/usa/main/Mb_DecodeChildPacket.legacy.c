@@ -18,7 +18,7 @@ unsigned char *Mb_DecodeChildPacket(unsigned char *packet, MbReply *reply, int c
         if (reply->body.piece.index > gMbPieceSizes.count) {
             return 0;
         }
-        func_02094688(packet + 2, reply->body.piece.data, gMbPieceSizes.size);
+        MI_CpuCopyBytes(packet + 2, reply->body.piece.data, gMbPieceSizes.size);
         result = Mb_StoreChildPiece((unsigned char *)reply, child);
         break;
 
@@ -32,7 +32,7 @@ unsigned char *Mb_DecodeChildPacket(unsigned char *packet, MbReply *reply, int c
         result = packet + 3;
         reply->body.block = packet[1] & 0xff;
         reply->body.block = reply->body.block | ((packet[2] << 8) & 0xff00);
-        func_02094688(packet + 3, reply + 1, gMbPieceSizes.size);
+        MI_CpuCopyBytes(packet + 3, reply + 1, gMbPieceSizes.size);
         result = result + gMbPieceSizes.size;
         break;
 

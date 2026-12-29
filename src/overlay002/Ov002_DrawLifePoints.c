@@ -1,8 +1,8 @@
+#include "game/ov002_oam.h"
 #include "game/ov002_status.h"
 #include <nnsys/g2d.h>
 
 extern int gOv002_DuelInfo[];
-extern unsigned char gOv002_DuelSpriteOamManager[];
 
 void Ov002_DrawLifePoints(Ov002StatusPanel *self, int side) {
     int digits[5];
@@ -27,7 +27,7 @@ void Ov002_DrawLifePoints(Ov002StatusPanel *self, int side) {
         cursor -= 7;
         digit.attr = (digit.attr & 0xfe00ff00) | ((y + 1) & 0xff) | ((cursor & 0x1ff) << 16);
         digit.tile = (digit.tile & ~0x3ff) | ((0x2400 + (digits[i] << 6)) / 32);
-        NNS_G2dEntryOamManagerOam(gOv002_DuelSpriteOamManager, &digit, 1);
+        NNS_G2dEntryOamManagerOam(&gOv002_DuelSpriteOamManager, &digit, 1);
     }
     icon.attr = ((x & 0x1ff) << 16) | ((y & 0xff) | 0x40002000);
     if (side == (gOv002_DuelInfo[1] ^ 1)) {
@@ -36,12 +36,12 @@ void Ov002_DrawLifePoints(Ov002StatusPanel *self, int side) {
         reverse = 0;
     }
     icon.tile = (0x2700 + reverse * 0x180) / 32;
-    NNS_G2dEntryOamManagerOam(gOv002_DuelSpriteOamManager, &icon, 1);
+    NNS_G2dEntryOamManagerOam(&gOv002_DuelSpriteOamManager, &icon, 1);
     icon.attr = (icon.attr & 0xfe00ff00) | (y & 0xff) | (((x + 15) & 0x1ff) << 16);
-    NNS_G2dEntryOamManagerOam(gOv002_DuelSpriteOamManager, &icon, 1);
+    NNS_G2dEntryOamManagerOam(&gOv002_DuelSpriteOamManager, &icon, 1);
     icon.attr = (icon.attr & 0xfe00ff00) | (y & 0xff) | (((x + 21) & 0x1ff) << 16);
     icon.attr = (icon.attr & 0xc1fffcff) | 0x10000000;
-    NNS_G2dEntryOamManagerOam(gOv002_DuelSpriteOamManager, &icon, 1);
+    NNS_G2dEntryOamManagerOam(&gOv002_DuelSpriteOamManager, &icon, 1);
     cursor = 0x58;
     n = self->lifePoints[side];
     if (n >= 8000) {
@@ -60,7 +60,7 @@ void Ov002_DrawLifePoints(Ov002StatusPanel *self, int side) {
                 cursor += 16 - n;
             }
             bar.attr = (bar.attr & 0xfe00ff00) | (y & 0xff) | ((cursor & 0x1ff) << 16);
-            NNS_G2dEntryOamManagerOam(gOv002_DuelSpriteOamManager, &bar, 1);
+            NNS_G2dEntryOamManagerOam(&gOv002_DuelSpriteOamManager, &bar, 1);
             n -= 16;
         }
     } else {
@@ -69,7 +69,7 @@ void Ov002_DrawLifePoints(Ov002StatusPanel *self, int side) {
                 cursor -= 16 - n;
             }
             bar.attr = (bar.attr & 0xfe00ff00) | (y & 0xff) | ((cursor & 0x1ff) << 16);
-            NNS_G2dEntryOamManagerOam(gOv002_DuelSpriteOamManager, &bar, 1);
+            NNS_G2dEntryOamManagerOam(&gOv002_DuelSpriteOamManager, &bar, 1);
             n -= 16;
             cursor += 16;
         }

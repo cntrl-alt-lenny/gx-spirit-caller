@@ -7,18 +7,7 @@
 enum { ROYAL_DECREE = 0x1302, SPELL_CANCELLER = 0x15da, SKILL_DRAIN = 0x166c,
     CYBER_BLADER = 0x1955 };
 
-/* What is negated on the field. The arrays are indexed by the player whose cards are negated. */
-struct State {
-    int trapsNegated[2];            /* 1: all Traps; 2: all but Royal Decree */
-    int spellsNegated[2];
-    int monsterEffectsNegated[2];   /* 1, or the serial of the card that negates */
-    int flipEffectsNegated;
-    int continuousTrapsNegated;
-    int continuousSpellsNegated;
-    int fieldSpellsNegated;
-    int equipsNegated;
-    int defenceMonstersNegated;
-};
+#include "../game/ov002_negation.h"
 
 extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
@@ -32,7 +21,7 @@ extern int Ov002_CountMonsters(int player);
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
 extern int Ov002_CountFaceUpCardsOf(int player, int id);
 
-void Ov002_CollectEffectNegationFlags(struct State *state) {
+void Ov002_CollectEffectNegationFlags(struct NegationFlags *state) {
     int player, slot, minimum, offset;
     char *row;
     int other, selected, id;

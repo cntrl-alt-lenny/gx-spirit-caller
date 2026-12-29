@@ -15,7 +15,7 @@ extern struct { char pad[0x68]; u16 wifiExperience, experience, points; } data_0
 extern struct { char pad[0xa54]; u32 experience, padA58, wifiExperience, points; } gSave;
 
 extern void *File_Load(const char *path, int alignment, int group);
-extern void Task_Invoke(void *block);
+extern void Memory_Free(void *block);
 extern int Duel_IsShadowDuel(void);
 extern int Link_GetKind(void);
 extern int Ov002_GetCardListCount(void);
@@ -159,7 +159,7 @@ void Ov002_OpenDialog(Ov002Dialog *self, int mode, u32 text, u32 bits) {
         request.paletteOffset = 0x400;
         request.useExtendedPalette = 1;
         GraphicsLoad_Run(&request);
-        Task_Invoke(request.file);
+        Memory_Free(request.file);
         Ov002_DrawDialogFrame(self, self->row + 4);
         break;
     case PROMPT_REMAINING_LEVEL:

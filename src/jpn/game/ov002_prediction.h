@@ -18,8 +18,8 @@ typedef struct {
     int damageDealt;
 } Ov002AttackPrediction;
 
-extern Ov002AttackPrediction data_ov002_022cd63c;
-#define AI_ATTACK data_ov002_022cd63c
+extern Ov002AttackPrediction gOv002_AiState_AttackPrediction;
+#define AI_ATTACK gOv002_AiState_AttackPrediction
 
 /* Interior labels for one stat in each 11-word monster entry. */
 typedef struct {

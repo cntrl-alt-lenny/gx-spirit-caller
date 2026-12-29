@@ -11,7 +11,7 @@ typedef struct {
 
 extern int Link_GetKind(void);
 extern int Ov002_DrawResultLabelTiles(char *text, unsigned int tileOffset, int size);
-extern char data_ov002_022cc8a8[], data_ov002_022cc8c4[];
+extern char gOv002_ResultFontPath[], gOv002_ResultScrollPath[];
 extern Digit gOv002_ResultZeroDigits[];
 
 /* Load the pictures and colours of the result list, and draw its digits and labels as sprites. */
@@ -24,20 +24,20 @@ void Ov002_InitDuelResults(Ov002Rewards *rewards) {
     int usesWifiLevel;
 
     GraphicsLoad_Init(&load);
-    load.file = File_Load(data_ov002_022cc8a8, 4, 0);
+    load.file = File_Load(gOv002_ResultFontPath, 4, 0);
     load.layer = LAYER_DB_OBJ;
     load.tileOffset = 0xf980;
     load.paletteOffset = 10 * PALETTE_SIZE;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
 
     GraphicsLoad_Init(&load);
-    load.file = File_Load(data_ov002_022cc8c4, 4, 0);
+    load.file = File_Load(gOv002_ResultScrollPath, 4, 0);
     load.layer = LAYER_DB_OBJ;
     load.tileOffset = 0x10300;
     load.paletteOffset = 11 * PALETTE_SIZE;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
 
     MIi_CpuCopyFast(gTextPalette, DB_OBJ_PALETTE(7), PALETTE_SIZE);
     Palette_MakeGradient(palette, 0x3ff, 0);

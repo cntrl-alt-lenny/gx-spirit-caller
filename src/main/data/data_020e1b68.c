@@ -1,6 +1,6 @@
 #include "game/script_commands.h"
 
-extern u32 data_020e1858[];
+extern u32 gDuelEffectsMainLightSet_Setup[];
 
 u32 data_020e1b68[] = {
     SC_LIGHT_DIRECTION(OPERAND_NUMBER, OPERAND_NUMBER, 1, -256, -256, -256),
@@ -10,5 +10,5 @@ u32 data_020e1b68[] = {
     SC_LIGHT_DIRECTION(OPERAND_NUMBER, OPERAND_NUMBER, 3, -256, -256, 256),
     SC_LIGHT_COLOUR(OPERAND_NUMBER, OPERAND_NUMBER, 3, 31, 31, 31),
     SC_WAIT_UNTIL(OPERAND_NUMBER, SC_NE, 2, 19),
-    SC_JUMP(data_020e1858),
+    SC_JUMP(gDuelEffectsMainLightSet_Setup),
 };

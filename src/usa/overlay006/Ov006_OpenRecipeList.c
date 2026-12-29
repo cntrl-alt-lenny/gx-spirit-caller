@@ -1,7 +1,6 @@
 #include "../game/ov006_core.h"
 #include "../game/script_lists.h"
 
-extern const u32 gRecipeListScript[], gRecipeListCardsScript[];     /* the scripts */
 
 int Ov006_OpenRecipeList(RecipePage *page) {
     int i;
@@ -53,11 +52,11 @@ int Ov006_OpenRecipeList(RecipePage *page) {
         page->menu = 0;
     }
     if (page->list == 0) {
-        page->list = Script_Open(gRecipeListScript);
+        page->list = Script_Open(gRecipeListScript.words);
         Script_Start(page->list);
     }
     if (page->cards == 0) {
-        page->cards = Script_Open(gRecipeListCardsScript);
+        page->cards = Script_Open(gRecipeListCardsScript.words);
         Script_Start(page->cards);
     }
     path = page->cardPaths[0];

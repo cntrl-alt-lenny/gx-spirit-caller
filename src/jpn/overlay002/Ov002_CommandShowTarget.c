@@ -12,7 +12,7 @@ extern int Ov002_FindInRemoved(unsigned int player, unsigned int copy);
 extern int Ov002_FindInHand(int player, unsigned int copy);
 extern void Ov002_MoveGraveCopyToEnd(int player, int copy);
 extern void Ov002_MoveRemovedCopyToEnd(int player, unsigned short copy);
-extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
+#include "../game/ov002_screen_command.h"
 extern int Ov002_IsScreenCommandBusy(int screen);
 
 void Ov002_CommandShowTarget(void) {

@@ -17,6 +17,6 @@ int Ov006_LoadModelBackground(ModelView *view) {
     load.tileOffset = 0x66e0;
     load.paletteOffset = 15 * PALETTE_SIZE;
     GraphicsLoad_Run(&load);
-    Task_Invoke(file);
+    Memory_Free(file);
     return 1;
 }

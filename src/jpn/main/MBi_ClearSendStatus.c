@@ -3,12 +3,12 @@ typedef struct {
     unsigned char b0, b1, b2, b3, b4;
 } T_020a32e4;
 
-extern T_020a32e4 data_021a9770;
+extern T_020a32e4 gMbGameInfoSendStatus;
 
 void MBi_ClearSendStatus(void) {
-    data_021a9770.b0 = 0;
-    data_021a9770.b1 = 0;
-    data_021a9770.b2 = 0;
-    data_021a9770.b3 = 0;
-    data_021a9770.b4 = 0;
+    gMbGameInfoSendStatus.b0 = 0;
+    gMbGameInfoSendStatus.b1 = 0;
+    gMbGameInfoSendStatus.b2 = 0;
+    gMbGameInfoSendStatus.b3 = 0;
+    gMbGameInfoSendStatus.b4 = 0;
 }

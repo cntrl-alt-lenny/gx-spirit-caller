@@ -2,7 +2,7 @@
 
 
 static inline int contains(int i) {
-    Ov002SpriteEffect *p = gOv002_SpriteEffects;
+    Ov002SpriteEffect *p = gOv002_SpriteEffects.slots;
 
     for (; i < SPRITE_EFFECT_SLOTS; i++, p++) {
         if (p->script && p->effectId == 0x19) {
@@ -23,7 +23,7 @@ int Ov002_UpdateHandshakeEffect(Ov002Animation *self) {
         if (self->timer < 15) {
             break;
         }
-        Ov002_StartSpriteEffect(gOv002_SpriteEffects, 0x19, self->argument, 0, 0);
+        Ov002_StartSpriteEffect(gOv002_SpriteEffects.slots, 0x19, self->argument, 0, 0);
         self->step = 2;
         self->timer = 0;
         break;

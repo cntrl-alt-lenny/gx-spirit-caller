@@ -6,7 +6,7 @@ typedef struct {
     int            n2;
 } ring_0206d360_t;
 
-extern void func_02094688(const void *src, void *dst, int n);
+extern void MI_CpuCopyBytes(const void *src, void *dst, int n);
 
 int SOCLi_MemCpy(unsigned char *dst, int len, ring_0206d360_t *rb) {
     int n1 = rb->n1;
@@ -19,12 +19,12 @@ int SOCLi_MemCpy(unsigned char *dst, int len, ring_0206d360_t *rb) {
         n2 = len - n1;
     }
     if (n1 > 0) {
-        func_02094688(rb->p1, dst, n1);
+        MI_CpuCopyBytes(rb->p1, dst, n1);
         rb->p1 += n1;
         rb->n1 -= n1;
     }
     if (n2 > 0) {
-        func_02094688(rb->p2, dst + n1, n2);
+        MI_CpuCopyBytes(rb->p2, dst + n1, n2);
         rb->p2 += n2;
         rb->n2 -= n2;
     }

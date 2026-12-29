@@ -10,7 +10,7 @@
         .extern gOsIdleThread
         .extern gOsMainThread
         .extern gOsArenaInitialized
-        .extern data_027e0000
+        .extern gDtcmStart
         .extern OSi_IdleThreadProc
         .extern OS_SetSwitchThreadCallback
         .extern OS_CreateThread
@@ -94,7 +94,7 @@ _LIT1: .word 0x00000000
 _LIT2: .word gOsMainThread
 _LIT3: .word gOsThreadInfo
 _LIT4: .word 0x027e0620
-_LIT5: .word data_027e0000
+_LIT5: .word gDtcmStart
 _LIT6: .word 0x00000400
 _LIT7: .word gOsThreadInfo_CurrentThread
 _LIT8: .word gOsCurrentThreadPtr

@@ -18,7 +18,7 @@ void CPSi_md5_calc(CpsMd5 *c, unsigned char *data, unsigned int len) {
     part = 64 - index;
     c->countHigh += len >> 29;
     if (len >= part) {
-        func_02094688(data, c->block + index, part);
+        MI_CpuCopyBytes(data, c->block + index, part);
         index = 0;
         CPSi_md5_block(c->state, c->block);
         for (i = part; i + 63 < len; i += 64) {
@@ -27,5 +27,5 @@ void CPSi_md5_calc(CpsMd5 *c, unsigned char *data, unsigned int len) {
     } else {
         i = 0;
     }
-    func_02094688(data + i, c->block + index, len - i);
+    MI_CpuCopyBytes(data + i, c->block + index, len - i);
 }

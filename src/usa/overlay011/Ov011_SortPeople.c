@@ -71,7 +71,7 @@ void Ov011_LoadPersonIcon(MapPerson *person, int onlyPalette) {
         break;
     }
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
 }
 
 /* The same as Sprite, by its bits. */

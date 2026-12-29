@@ -513,7 +513,7 @@ src/overlay016/gOv016_SceneState.c:
     complete
     .bss start:0x021b9740 end:0x021b9748
 
-src/overlay016/bss/data_ov016_bss.s:
+src/overlay016/gOv016_GameText.c:
     complete
     .bss start:0x021b9748 end:0x021b9784
 
@@ -523,12 +523,36 @@ src/overlay016/gOv016_Friends.c:
 
 src/overlay016/bss/data_ov016_bss_2.s:
     complete
-    .bss start:0x021ba740 end:0x021babec
+    .bss start:0x021ba740 end:0x021bab38
+
+src/overlay016/gOv016_MenuDestructor.c:
+    complete
+    .bss start:0x021bab38 end:0x021babe0
+
+src/overlay016/gOv016_CodeInputDestructor.c:
+    complete
+    .bss start:0x021babe0 end:0x021babec
 
 src/overlay016/gOv016_CodeInput.c:
     complete
     .bss start:0x021babec end:0x021bac2c
 
+src/overlay016/gOv016_DialogDestructor.c:
+    complete
+    .bss start:0x021bac2c end:0x021bac58
+
+src/overlay016/gOv016_RosterDestructor.c:
+    complete
+    .bss start:0x021bac58 end:0x021bac8c
+
+src/overlay016/gOv016_NameBuffer.c:
+    complete
+    .bss start:0x021bac8c end:0x021bb1a4
+
 src/overlay016/bss/data_ov016_bss_2_2.s:
     complete
-    .bss start:0x021bac2c end:0x021bb4c0
+    .bss start:0x021bb1a4 end:0x021bb1c4
+
+src/overlay016/gOv016_NcerPath.c:
+    complete
+    .bss start:0x021bb1c4 end:0x021bb4c0

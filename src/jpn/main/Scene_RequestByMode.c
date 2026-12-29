@@ -2,14 +2,6 @@
 
 #include "../game/scene.h"
 
-/* An entry of the scene table. overlay and secondOverlay are indices for Overlay_Request. */
-typedef struct {
-    SceneStep callback;
-    int overlay, secondOverlay;     /* overlay -1: nothing to load */
-    const char *label;              /* the name of the scene, in Shift_JIS */
-} SceneEntry;
-
-extern SceneEntry gSceneTable[];
 extern void Overlay_Request(int first, int second, SceneStep start);
 
 /* The callback of a scene mode, asking for its overlays first; 0 for a mode without one. */

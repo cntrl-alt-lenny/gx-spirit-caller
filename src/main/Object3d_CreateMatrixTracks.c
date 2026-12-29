@@ -23,7 +23,7 @@ typedef struct MatrixTrackFile {
 /* The movement of the textures of a model, one track for each material. Returns 0 when there is no
  * room; what it has allocated by then is not freed. */
 MatrixTracks *Object3d_CreateMatrixTracks(MatrixTrackFile *file) {
-    MatrixTracks *out = Task_PostLocked(sizeof(MatrixTracks), 4, 0);
+    MatrixTracks *out = Memory_AllocForGroup(sizeof(MatrixTracks), 4, 0);
     int count;
     int i, j;
     FileCurve *curves;
@@ -33,21 +33,21 @@ MatrixTracks *Object3d_CreateMatrixTracks(MatrixTrackFile *file) {
         Fill32(0, out, sizeof(MatrixTracks));
         count = file->count;
         out->count = count;
-        out->tracks = Task_PostLocked(count * sizeof(MatrixTrack *), 4, 0);
+        out->tracks = Memory_AllocForGroup(count * sizeof(MatrixTrack *), 4, 0);
         if (!out->tracks) {
             goto fail;
         }
         for (i = 0; i < count; i++) {
-            out->tracks[i] = Task_PostLocked(sizeof(MatrixTrack), 4, 0);
+            out->tracks[i] = Memory_AllocForGroup(sizeof(MatrixTrack), 4, 0);
             if (!out->tracks[i]) {
                 goto fail;
             }
-            out->tracks[i]->curves = Task_PostLocked(MATRIX_CURVES * sizeof(MatrixCurve *), 4, 0);
+            out->tracks[i]->curves = Memory_AllocForGroup(MATRIX_CURVES * sizeof(MatrixCurve *), 4, 0);
             if (!out->tracks[i]->curves) {
                 goto fail;
             }
             for (j = 0; j < MATRIX_CURVES; j++) {
-                out->tracks[i]->curves[j] = Task_PostLocked(sizeof(MatrixCurve), 4, 0);
+                out->tracks[i]->curves[j] = Memory_AllocForGroup(sizeof(MatrixCurve), 4, 0);
                 if (!out->tracks[i]->curves[j]) {
                     goto fail;
                 }

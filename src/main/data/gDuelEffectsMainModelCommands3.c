@@ -1,14 +1,14 @@
 #include "game/script_assets.h"
 #include "game/script_commands.h"
 
-extern u32 data_020e4204[];
+extern u32 gDuelEffectsMainBillboardMeshCommands[];
 
 u32 gDuelEffectsMainModelCommands3[] = {
     SC_SET(32, 0),
     SC_SET(34, 3),
     SC_WAIT_UNTIL(OPERAND_NUMBER, SC_BITS_SET, 32, 1),
-    SC_SET_MESH_AT(OPERAND_NUMBER, 3, data_020cdd30.entries, 0x33300, 0x0),
-    SC_CALL(data_020e4204),
+    SC_SET_MESH_AT(OPERAND_NUMBER, 3, gDuelEffectsMeshes.entries, 0x33300, 0x0),
+    SC_CALL(gDuelEffectsMainBillboardMeshCommands),
     SC_UNLOAD_MODEL,
     SC_JUMP(gDuelEffectsMainModelCommands3),
 };

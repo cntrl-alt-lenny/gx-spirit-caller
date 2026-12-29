@@ -1,9 +1,9 @@
+#include "../game/gs_key_names.h"
 #include "../game/network_text.h"
 
 #include <runtime/stdio.h>
 #include "../game/datagrams.h"
 
-extern char *gGsKeyNames[];
 extern char gGsReportUnknownName[];
 
 /* Appends every key of one kind and its value as key\value\. */

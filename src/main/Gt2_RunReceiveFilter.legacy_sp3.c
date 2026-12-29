@@ -1,7 +1,7 @@
 #include "game/datagrams.h"
 
 extern char gGt2CallbackFileName[];        /* "gt2Callback.c" */
-extern char data_021014f4[];        /* "connection" */
+extern char gGt2CallbackConnectionAssertText[];        /* "connection" */
 
 /* Gives a received message to receive filter `index`, if there is one. Returns 0 if the socket was
  * freed afterwards, else 1. */
@@ -9,7 +9,7 @@ int Gt2_RunReceiveFilter(Gt2Connection *connection, int index, void *message, in
     Gt2Filter *filter;
 
     if (connection == 0) {
-        Assert_Fail(data_021014f4, gGt2CallbackFileName, 0, 0x12d);
+        Assert_Fail(gGt2CallbackConnectionAssertText, gGt2CallbackFileName, 0, 0x12d);
     }
     if (connection == 0) {
         return 1;

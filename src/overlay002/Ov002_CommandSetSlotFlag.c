@@ -2,7 +2,7 @@
 
 extern void Ov002_WriteSlotFlag(int player, int slot, int bit, int enabled);
 
-extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
+#include "game/ov002_screen_command.h"
 
 void Ov002_CommandSetSlotFlag(void) {
     int player = COMMAND_PLAYER;

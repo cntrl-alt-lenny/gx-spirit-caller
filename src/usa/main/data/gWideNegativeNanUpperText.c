@@ -1,0 +1,3 @@
+unsigned short gWideNegativeNanUpperText[6] = {
+    0x002d, 0x004e, 0x0041, 0x004e, 0x0000, 0x0000,
+};

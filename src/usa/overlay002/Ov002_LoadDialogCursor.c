@@ -17,7 +17,7 @@ extern char gOv002_PositionPromptCursorPath[];      /* "/duel2d/btn_cur2.LZ5bg" 
 extern char gOv002_DialogCursorPath[];      /* "/duel2d/cursor.LZ5bg" */
 
 extern void *File_Load(void *path, int alignment, int group);
-extern void Task_Invoke(void *block);
+extern void Memory_Free(void *block);
 
 /* Only the icon path is stored here. The other four paths have their own labels. */
 void Ov002_LoadDialogCursor(Cursor *cursor) {
@@ -38,7 +38,7 @@ void Ov002_LoadDialogCursor(Cursor *cursor) {
         icon.tileOffset = 0xc980;
         icon.paletteOffset = -1;
         GraphicsLoad_Run(&icon);
-        Task_Invoke(icon.file);
+        Memory_Free(icon.file);
         path = gOv002_ButtonCursorPath;
         break;
     case PROMPT_POSITION:
@@ -59,7 +59,7 @@ void Ov002_LoadDialogCursor(Cursor *cursor) {
         pointer.tileOffset = -1;
         pointer.paletteOffset = 0x160;
         GraphicsLoad_Run(&pointer);
-        Task_Invoke(pointer.file);
+        Memory_Free(pointer.file);
     }
     if (path == 0) {
         return;
@@ -70,6 +70,6 @@ void Ov002_LoadDialogCursor(Cursor *cursor) {
     picture.tileOffset = 0xb980;
     picture.paletteOffset = 0x140;
     GraphicsLoad_Run(&picture);
-    Task_Invoke(picture.file);
+    Memory_Free(picture.file);
     MIi_CpuCopyFast((void *)0x05000740, cursor->palette, sizeof(cursor->palette));
 }

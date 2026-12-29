@@ -6,7 +6,7 @@
 
 extern char gGpiPeerHeaderEndKey[];    /* \msg\ */
 extern char gGpiPeerMessageTypeKey[];
-extern char data_021000b0[];
+extern char gGpiPeerReadLengthKey[];
 
 int Gpi_ReadPeerFrame(GpConnection **connection, GpBuffer *buffer, char **out, int *type,
                       int *length) {
@@ -21,7 +21,7 @@ int Gpi_ReadPeerFrame(GpConnection **connection, GpBuffer *buffer, char **out, i
         *end = 0;
         if (Gpi_CopyCommandValue(buffer->buffer, gGpiPeerMessageTypeKey, tmp, 16) == 0) return 3;
         *type = atol(tmp);
-        if (Gpi_CopyCommandValue(buffer->buffer, data_021000b0, tmp, 16) == 0) return 3;
+        if (Gpi_CopyCommandValue(buffer->buffer, gGpiPeerReadLengthKey, tmp, 16) == 0) return 3;
         n = atol(tmp);
         if (buffer->len > n + 1 + (end - buffer->buffer)) {
             if (end[n + 1] != 0) return 3;

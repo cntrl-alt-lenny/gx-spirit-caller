@@ -7,13 +7,13 @@
 #include "game/ov018_core.h"
 #include "game/sprite_paths.h"
 
-extern char data_ov018_021ad700[];
+extern char gOv018_PathStartObj01Ncgr[];
 extern char gOv018_PathStartObj01Nclr[];
 extern char gOv018_SpriteFile7[];
 extern char gOv018_PathMenuNcer[];
 extern char gOv018_PathWhirlNcgrJ[];
-extern char data_ov018_021ad398[];
-extern char data_ov018_021ad3e8[];
+extern char gOv018_PathWhirlNclrJ[];
+extern char gOv018_PathWhirlNanrJ[];
 extern char gOv018_SpriteNcerFilesEntry4[];
 extern char gOv018_PathWhirlNcgrE[];
 extern char gOv018_PathWhirlNclrE[];
@@ -42,13 +42,13 @@ struct {
     u32 padc0[2];
 } gOv018_SpriteFiles = { {
     {
-        { data_ov018_021ad700, gOv018_PathStartObj01Nclr,
+        { gOv018_PathStartObj01Ncgr, gOv018_PathStartObj01Nclr,
           gOv018_SpriteFile7, gOv018_PathMenuNcer },
-        { gOv018_PathWhirlNcgrJ, data_ov018_021ad398,
-          data_ov018_021ad3e8, gOv018_SpriteNcerFilesEntry4 },
+        { gOv018_PathWhirlNcgrJ, gOv018_PathWhirlNclrJ,
+          gOv018_PathWhirlNanrJ, gOv018_SpriteNcerFilesEntry4 },
     },
     {
-        { data_ov018_021ad700, gOv018_PathStartObj01Nclr,
+        { gOv018_PathStartObj01Ncgr, gOv018_PathStartObj01Nclr,
           gOv018_SpriteFile7, gOv018_PathMenuNcer },
         { gOv018_PathWhirlNcgrE, gOv018_PathWhirlNclrE,
           gOv018_SpriteFile11, gOv018_PathUzuENcer },
@@ -207,7 +207,7 @@ void Ov018_VBlank(void) {
     REG_DB_BG3OFS = SCROLL_VALUE(SCROLL_DB_BG3);
     if (gOv018_Title.bgWaiting == 1) {
         GraphicsLoad_Run(&title->bgLoad);
-        Task_Invoke(title->bgFile);
+        Memory_Free(title->bgFile);
         title->bgFile = 0;
         title->bgWaiting = 0;
     }
@@ -220,7 +220,7 @@ void Ov018_LoadBackground(int file, int layer, int useSlot2, int now) {
     GraphicsLoadRequest *load = &gOv018_Title.bgLoad;
 
     if (gOv018_Title.bgFile != 0) {
-        Task_Invoke(title->bgFile);
+        Memory_Free(title->bgFile);
         title->bgFile = 0;
     }
     title->bgFile = File_Load(gOv018_BgFiles[gSharedState.version][file], 4, 0);
@@ -248,7 +248,7 @@ void Ov018_LoadBackground(int file, int layer, int useSlot2, int now) {
     load->useExtendedPalette = 1;
     if (now == 1 && title->bgFile != 0) {
         GraphicsLoad_Run(load);
-        Task_Invoke(title->bgFile);
+        Memory_Free(title->bgFile);
         title->bgFile = 0;
         title->bgWaiting = 0;
     } else {
@@ -266,7 +266,7 @@ void Ov018_LoadBackground16(int file, int layer, int unused) {
     load.file = data;
     load.useExtendedPalette = 0;
     GraphicsLoad_Run(&load);
-    Task_Invoke(data);
+    Memory_Free(data);
 }
 
 /* The language of a sprite set. The whirl only differs between Japanese and the rest, so the
@@ -297,11 +297,11 @@ void Ov018_LoadSpriteGraphics(int set, int vram, int pictureOffset, int coloursO
     pictureFile = SpriteFile_LoadPicture(&picture,
         gOv018_SpriteFiles.files[language][set].ncgr);
     NNS_G2dLoadImage1DMapping(picture, pictureOffset, vram, gOv018_ImageProxy);
-    Task_Invoke(pictureFile);
+    Memory_Free(pictureFile);
     coloursFile = SpriteFile_LoadPalette(&colours,
         gOv018_SpriteFiles.files[language][set].nclr);
     NNS_G2dLoadPalette(colours, coloursOffset, vram, gOv018_PaletteProxy);
-    Task_Invoke(coloursFile);
+    Memory_Free(coloursFile);
 }
 
 /* Loads the animations and the cells of a sprite set. The files have to stay in memory. */
@@ -317,11 +317,11 @@ void Ov018_LoadSpriteBanks(int set, void **animationFile, void **cellFile,
 
 void Ov018_FreeSpriteBanks(void **animationFile, void **cellFile) {
     if (*animationFile != 0) {
-        Task_Invoke(*animationFile);
+        Memory_Free(*animationFile);
         *animationFile = 0;
     }
     if (*cellFile != 0) {
-        Task_Invoke(*cellFile);
+        Memory_Free(*cellFile);
         *cellFile = 0;
     }
 }
@@ -441,7 +441,8 @@ int Ov018_AddWhirlSprites(SpriteManager *manager, Sprite **out, int x) {
     NNS_G2dTickCellAnimation(&gOv018_Title.whirl, ONE_FRAME);
     position[0] = FX(x + SCREEN_CENTRE);
     position[1] = FX(96);
-    count = NNS_G2dMakeCellToOams(*out, (u16)free, gOv018_Title.whirl.cell, 0, position, 0, 0);
+    count = NNS_G2dMakeCellToOams(*out, (u16)free, gOv018_Title.whirl.currentCell, 0,
+            position, 0, 0);
     *out += count;
     return count;
 }

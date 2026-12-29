@@ -25,7 +25,7 @@ void Ov002_DrawReplyFrame(Ov002Dialog *self, int lines) {
     load.paletteOffset = 0x600;
     load.useExtendedPalette = 1;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
     GraphicsLoad_Init(&load);
     load.file = File_Load(gOv002_ReplyFrameSpritesPath, 4, 0);
     load.layer = LAYER_DB_OBJ;
@@ -33,7 +33,7 @@ void Ov002_DrawReplyFrame(Ov002Dialog *self, int lines) {
     load.tileOffset = offset;
     load.paletteOffset = -1;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
     top = self->row + 2;
     MIi_CpuCopyFast(self->frameRows[0], (char *)G2S_GetBG3ScrPtr() + top * LINE_BYTES, LINE_BYTES);
     for (i = 0; i < lines; i++) {

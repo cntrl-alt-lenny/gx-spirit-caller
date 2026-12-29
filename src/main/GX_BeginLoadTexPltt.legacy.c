@@ -1,4 +1,4 @@
-extern unsigned short gGxTexPlttStartAddrs[];
+#include "game/gx_tex_pltt.h"
 extern int gGxTexPlttLoadBank;
 extern int gGxTexPlttLoadAddress;
 extern int Vram_ResetTexturePaletteBanks(void);

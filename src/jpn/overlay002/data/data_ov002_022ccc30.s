@@ -7,14 +7,14 @@
         .section .data
 
         .extern gOv002_AttackSoundTicksAtStart
-        .extern data_ov002_022ccaec
-        .extern data_ov002_022ccb0c
-        .extern data_ov002_022ccb14
-        .extern data_ov002_022ccaf8
-        .extern data_ov002_022ccb04
-        .extern data_ov002_022ccb1e
-        .extern data_ov002_022ccaf2
-        .extern data_ov002_022ccafe
+        .extern gOv002_AttackSoundTicksAt0And9
+        .extern gOv002_AttackSoundTicksAt0And9And17
+        .extern gOv002_AttackSoundTicksAt0And7And16And24
+        .extern gOv002_AttackSoundTicksAt0And16
+        .extern gOv002_AttackSoundTicksAt0And16And32
+        .extern gOv002_AttackSoundTicksAt0And13And26And39
+        .extern gOv002_AttackSoundTicksAt0And6
+        .extern gOv002_AttackSoundTicksAt0And10
 
         .global gOv002_DuelPlaceEffectSets
 gOv002_DuelPlaceEffectSets:
@@ -66,9 +66,9 @@ gOv002_AttackAnimations:
         .word gOv002_AttackSoundTicksAtStart
         .byte 0x02, 0x00, 0x20, 0x00, 0x67, 0x00, 0x66, 0x00
         .byte 0x65, 0x00, 0x00, 0x00
-        .word data_ov002_022ccaec
-        .word data_ov002_022ccb0c
-        .word data_ov002_022ccb14
+        .word gOv002_AttackSoundTicksAt0And9
+        .word gOv002_AttackSoundTicksAt0And9And17
+        .word gOv002_AttackSoundTicksAt0And7And16And24
         .byte 0x03, 0x00, 0x21, 0x00, 0x68, 0x00, 0x68, 0x00
         .byte 0x68, 0x00, 0x00, 0x00
         .word gOv002_AttackSoundTicksAtStart
@@ -96,9 +96,9 @@ gOv002_AttackAnimations:
         .word gOv002_AttackSoundTicksAtStart
         .byte 0x08, 0x00, 0x26, 0x00, 0x6f, 0x00, 0x6e, 0x00
         .byte 0x6d, 0x00, 0x00, 0x00
-        .word data_ov002_022ccaf8
-        .word data_ov002_022ccb04
-        .word data_ov002_022ccb1e
+        .word gOv002_AttackSoundTicksAt0And16
+        .word gOv002_AttackSoundTicksAt0And16And32
+        .word gOv002_AttackSoundTicksAt0And13And26And39
         .byte 0x09, 0x00, 0x27, 0x00, 0x72, 0x00, 0x71, 0x00
         .byte 0x70, 0x00, 0x00, 0x00
         .word gOv002_AttackSoundTicksAtStart
@@ -142,5 +142,5 @@ gOv002_AttackAnimations:
         .byte 0x11, 0x00, 0x2f, 0x00, 0x82, 0x00, 0x82, 0x00
         .byte 0x82, 0x00, 0x00, 0x00
         .word gOv002_AttackSoundTicksAtStart
-        .word data_ov002_022ccaf2
-        .word data_ov002_022ccafe
+        .word gOv002_AttackSoundTicksAt0And6
+        .word gOv002_AttackSoundTicksAt0And10

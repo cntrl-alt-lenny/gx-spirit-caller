@@ -18,7 +18,7 @@ int Script_SetSpritePaletteTransition(ScriptSprite *sprite, int amount, int dura
     sprite->paletteFading = 0;
     if (duration < 0) {
         if (sprite->paletteBuffer != 0) {
-            Task_InvokeLocked(sprite->paletteBuffer);
+            Memory_FreeBlock(sprite->paletteBuffer);
             sprite->paletteBuffer = 0;
         }
     } else {
@@ -28,7 +28,7 @@ int Script_SetSpritePaletteTransition(ScriptSprite *sprite, int amount, int dura
 
             if (sprite->isStill) {
                 size = (sprite->still.data.colourMode == 1 ? 0x100 : 0x10) * 2;
-                sprite->paletteBuffer = Task_PostLocked(size, 4, 0);
+                sprite->paletteBuffer = Memory_AllocForGroup(size, 4, 0);
                 Fill32(0, sprite->paletteBuffer, size);
                 if (String_Find(sprite->still.data.file, gScriptCardPictureDir) >= 0) {
                     handle = Card_LoadSmallPicture((sprite->still.data.file[11] - '0') + ((sprite->still.data.file[10] - '0') *
@@ -42,14 +42,14 @@ int Script_SetSpritePaletteTransition(ScriptSprite *sprite, int amount, int dura
 
                     Copy32(src, dst, size);
                 }
-                Task_InvokeLocked(handle);
+                Memory_FreeBlock(handle);
             } else {
                 size = (sprite->animated.data.colourMode == 1 ? 0x100 : 0x10) * 2;
-                sprite->paletteBuffer = Task_PostLocked(size, 4, 0);
+                sprite->paletteBuffer = Memory_AllocForGroup(size, 4, 0);
                 Fill32(0, sprite->paletteBuffer, size);
                 handle = SpriteFile_LoadPalette((void **)&pal, sprite->animated.data.nclr);
                 Copy32(pal->data, sprite->paletteBuffer, size);
-                Task_InvokeLocked(handle);
+                Memory_FreeBlock(handle);
             }
         }
         sprite->fadeAmount = amount;

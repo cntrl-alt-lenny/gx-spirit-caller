@@ -626,7 +626,7 @@ src/overlay005/data/gOv005_PathBwTextJ.c:
     complete
     .data start:0x021b1ca0 end:0x021b1d40
 
-src/overlay005/bss/data_ov005_bss.s:
+src/overlay005/gOv005_ScrollBarDestructor.c:
     complete
     .bss start:0x021b1d40 end:0x021b1d4c
 
@@ -634,9 +634,13 @@ src/overlay005/gOv005_ScrollBar.c:
     complete
     .bss start:0x021b1d4c end:0x021b1da8
 
-src/overlay005/bss/data_ov005_bss_3.s:
+src/overlay005/gOv005_TreeDestructor.c:
     complete
-    .bss start:0x021b1da8 end:0x021b1ddc
+    .bss start:0x021b1da8 end:0x021b1dd0
+
+src/overlay005/gOv005_TreeListDestructor.c:
+    complete
+    .bss start:0x021b1dd0 end:0x021b1ddc
 
 src/overlay005/gOv005_TreeList.c:
     complete
@@ -646,6 +650,10 @@ src/overlay005/gOv005_KeyboardState.c:
     complete
     .bss start:0x021b1e4c end:0x021b1e60
 
-src/overlay005/bss/data_ov005_bss_2.s:
+src/overlay005/gOv005_KeyboardDestructor.c:
     complete
-    .bss start:0x021b1e60 end:0x021b2280
+    .bss start:0x021b1e60 end:0x021b2240
+
+src/overlay005/gOv005_DialogDestructor.c:
+    complete
+    .bss start:0x021b2240 end:0x021b2280

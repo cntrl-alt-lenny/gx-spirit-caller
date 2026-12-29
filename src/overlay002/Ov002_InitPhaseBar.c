@@ -16,5 +16,5 @@ void Ov002_InitPhaseBar(Ov002PhaseBar *bar) {
     load.useExtendedPalette = 1;
     load.paletteOffset = 0x200;
     GraphicsLoad_Run(&load);
-    Task_Invoke(file);
+    Memory_Free(file);
 }

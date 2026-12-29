@@ -6,7 +6,7 @@ enum { SUB_SPRITES = 9 };           /* LAYER_DB_OBJ of scene2d.h */
 
 extern char gOv002_ChainLinkGraphicsPath[];
 extern void *File_Load(const char *path, int alignment, int group);
-extern void Task_Invoke(void *block);
+extern void Memory_Free(void *block);
 struct SoundEntry;
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 
@@ -27,6 +27,6 @@ void Ov002_StartResolvingLinkDisplay(Ov002BoardMarkers *self, int linkNumber) {
     load.tileOffset = 0xb980;
     load.paletteOffset = -1;                /* no palette */
     GraphicsLoad_Run(&load);
-    Task_Invoke(file);
+    Memory_Free(file);
     Sound_PlayEffect(0x36, -1, 0, 1);
 }

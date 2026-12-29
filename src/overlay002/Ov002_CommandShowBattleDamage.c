@@ -2,7 +2,7 @@
 
 extern void Ov002_RefreshBattleStats(int apply);
 extern void Ov002_CalculateLiveBattleDamage(int apply);
-extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
+#include "game/ov002_screen_command.h"
 extern int Ov002_IsScreenCommandBusy(int screen);
 
 void Ov002_CommandShowBattleDamage(void) {

@@ -2,7 +2,7 @@
 #include "game/script_commands.h"
 
 u32 data_020fd98c[45] = {
-    SC_LOAD_MODEL(OPERAND_VALUE, 47, data_020fa2c0.entries),
+    SC_LOAD_MODEL(OPERAND_VALUE, 47, gSharedCardModels.entries),
     SC_SET_POSITION(OPERAND_NUMBER, 26, 0, 168),
     SC_SCALE(OPERAND_NUMBER, SC_BLOCK, 0, 192, 192, 192),
     SC_SHOW_MODEL(OPERAND_NUMBER, 0),

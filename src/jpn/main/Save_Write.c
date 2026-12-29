@@ -3,7 +3,7 @@
 #include <nitro/os_lock.h>
 
 extern void Scene_RecordCurrent(void);
-extern u32 Compression_PackLz(void *src, u32 size, u8 *dst); /* compress, zero on failure */
+extern u32 Compression_PackLz(u8 *src, u32 size, u8 *dst); /* compress, zero on failure */
 extern void ErrorScreen_HaltOnWrite(void);
 
 /* The checksum covers the bytes as stored, including compression when it succeeds. */
@@ -16,11 +16,11 @@ int Save_Write(void) {
     void *data;
 
     Scene_RecordCurrent();
-    buffer = Task_PostLocked(SAVE_BYTES, 4, 0);
+    buffer = Memory_AllocForGroup(SAVE_BYTES, 4, 0);
     header.magic = SAVE_MAGIC;
     header.sequence = ++SAVE_SEQUENCE;
     data = buffer;
-    header.length = Compression_PackLz(&gSave, SAVE_BYTES, buffer);
+    header.length = Compression_PackLz((u8 *)&gSave, SAVE_BYTES, buffer);
     if (header.length == 0) {
         header.length = SAVE_BYTES;
         data = &gSave;
@@ -50,7 +50,7 @@ int Save_Write(void) {
             OS_ReleaseLockID((u16)lock);
         }
     }
-    Task_InvokeLocked(buffer);
+    Memory_FreeBlock(buffer);
     if (Save_HasError()) {
         ErrorScreen_HaltOnWrite();
     }

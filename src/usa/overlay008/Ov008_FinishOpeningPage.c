@@ -31,7 +31,7 @@ void Ov008_FinishOpeningPage(void) {
         Card_Give(gOv008_OpeningPage.cards[i], 1);
         Card_SetPackMark(gOv008_OpeningPage.cards[i], 1);
     }
-    Task_InvokeLocked(gOv008_OpeningPage.cards);
+    Memory_FreeBlock(gOv008_OpeningPage.cards);
     gOv008_OpeningPage.cards = 0;
     Ov008_ShowCardInfo(0);
     Ov008_ShowPackInfo(0);

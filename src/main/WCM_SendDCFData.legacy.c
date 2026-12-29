@@ -11,7 +11,7 @@
 extern WcmCpsifWork gWcmCpsifWork;
 extern char gWCM_SendDcfThreadQueue[];
 extern void WcmCpsifWmCallback(union WmEvent *e);
-extern void func_02094688(const void *src, void *dst, unsigned int size);
+extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
 extern int WM_SetDCFData(WmCallback callback, const void *mac, void *data, unsigned int size);
 
 /* Only WM_ERRCODE_OPERATING keeps the mutex locked while waiting for the callback. */
@@ -36,7 +36,7 @@ int WCM_SendDCFData(const void *address, const void *src, int size) {
         OS_RestoreIrq(irq);
         return -4;
     }
-    func_02094688(src, work->sendBuffer, size);
+    MI_CpuCopyBytes(src, work->sendBuffer, size);
     switch (WM_SetDCFData(WcmCpsifWmCallback, address, work->sendBuffer,
         (unsigned short)size)) {
     case WM_ERRCODE_SUCCESS:

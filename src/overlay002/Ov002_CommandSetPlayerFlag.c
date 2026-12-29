@@ -2,7 +2,7 @@
 
 extern char gOv002_Duel_PlayerFlags[];
 
-extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
+#include "game/ov002_screen_command.h"
 
 void Ov002_CommandSetPlayerFlag(void) {
     int player = COMMAND_PLAYER;

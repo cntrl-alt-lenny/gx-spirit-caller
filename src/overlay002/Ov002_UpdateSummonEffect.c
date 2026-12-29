@@ -5,8 +5,7 @@
 #include "game/script_player.h"
 #include <runtime/stdio.h>
 
-/* What Ov002_GetSummonView returns, as far as it is used here. */
-typedef struct { char pad[0x14]; short values[6]; } SummonView;
+#include "game/ov002_summon_view.h"
 #include "game/card_monster.h"
 
 /* Ov002Animation.argument */
@@ -80,7 +79,7 @@ int Ov002_UpdateSummonEffect(Ov002Animation *effects) {
         break;
     }
     case 1: {
-        Ov002SpriteEffect *sprite = gOv002_SpriteEffects;
+        Ov002SpriteEffect *sprite = gOv002_SpriteEffects.slots;
         int enabled, effectId;
         if (effects->timer < 15) {
             break;
@@ -200,7 +199,7 @@ int Ov002_UpdateSummonEffect(Ov002Animation *effects) {
                 break;
             }
             if (effectId >= 0) {
-                Ov002_StartSpriteEffect(gOv002_SpriteEffects, effectId, 0, &effects->position, 0);
+                Ov002_StartSpriteEffect(gOv002_SpriteEffects.slots, effectId, 0, &effects->position, 0);
             }
             effects->showPopup = 1;
             effects->popupActive = 1;
@@ -244,7 +243,7 @@ int Ov002_UpdateSummonEffect(Ov002Animation *effects) {
         break;
     }
     case 5: {
-        Ov002SpriteEffect *sprite = gOv002_SpriteEffects;
+        Ov002SpriteEffect *sprite = gOv002_SpriteEffects.slots;
         int i, running;
         if (effects->timer == 16) {
             effects->focusSummon = 1;

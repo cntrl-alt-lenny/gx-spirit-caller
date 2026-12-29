@@ -1,6 +1,6 @@
 #include "../game/object3d.h"
 
-extern void Task_InvokeLocked(void *block);
+extern void Memory_FreeBlock(void *block);
 
 int Object3d_FreeTextureTracks(TextureTracks *list) {
     int i;
@@ -12,11 +12,11 @@ int Object3d_FreeTextureTracks(TextureTracks *list) {
             void *block = list->tracks[i];
 
             if (block != 0) {
-                Task_InvokeLocked(block);
+                Memory_FreeBlock(block);
             }
         }
-        Task_InvokeLocked(list->tracks);
-        Task_InvokeLocked(list);
+        Memory_FreeBlock(list->tracks);
+        Memory_FreeBlock(list);
         return 1;
     }
     return 0;

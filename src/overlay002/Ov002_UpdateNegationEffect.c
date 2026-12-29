@@ -7,7 +7,7 @@ struct SoundEntry;
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 
 static inline int contains(int i) {
-    Ov002SpriteEffect *p = gOv002_SpriteEffects;
+    Ov002SpriteEffect *p = gOv002_SpriteEffects.slots;
 
     for (; i < SPRITE_EFFECT_SLOTS; i++, p++) {
         if (p->script && p->effectId == 0x35) {
@@ -20,7 +20,7 @@ static inline int contains(int i) {
 int Ov002_UpdateNegationEffect(Ov002Animation *self) {
     switch (self->step) {
     case 0: {
-        Ov002SpriteEffect *array = gOv002_SpriteEffects;
+        Ov002SpriteEffect *array = gOv002_SpriteEffects.slots;
         Ov002BoardLocation selection = self->selected;
         Ov002BoardCard *entry = Ov002_FetchBoardCardEntry(&gOv002_BoardView.entries, selection.player,
                 selection.area, selection.index);

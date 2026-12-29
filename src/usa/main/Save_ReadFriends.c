@@ -47,8 +47,8 @@ int Save_ReadFriends(Friend *friends) {
 
     for (i = 0; i < MAX_FRIENDS; i++, friends++) {
         if (friends->isUsed) {
-            if (friends->lastMet > data_020c3f48[0].lastMet) {
-                data_020c3f48[0].lastMet = friends->lastMet;
+            if (friends->lastMet > gSaveGlobals[0].lastMet) {
+                gSaveGlobals[0].lastMet = friends->lastMet;
             }
         }
     }

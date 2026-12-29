@@ -23,7 +23,7 @@ int Ov017_InitMenu(ClosetMenu *menu) {
     load.paletteOffset = 0;
     load.extendedSlot = 3;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
     GraphicsLoad_Init(&load);
     load.file = File_Load(gOv017_PathClosetSitabg, 4, 0);
     load.layer = LAYER_DB_BG3;
@@ -32,7 +32,7 @@ int Ov017_InitMenu(ClosetMenu *menu) {
     load.paletteOffset = 0;
     load.extendedSlot = 3;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
     /* Only the tiles; Ov017_OpenList shows them. */
     GraphicsLoad_Init(&load);
     load.file = File_Load(gOv017_PathMenuBar, 4, 0);
@@ -41,7 +41,7 @@ int Ov017_InitMenu(ClosetMenu *menu) {
     load.extendedSlot = 7;
     load.map = -1;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
 
     files = gOv017_PdaSpriteFiles;
     Sprite_DoNothing();
@@ -66,7 +66,7 @@ int Ov017_InitMenu(ClosetMenu *menu) {
     load.tileOffset = TIME_ICON_TILE << 7;
     load.paletteOffset = 6 * PALETTE_SIZE;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.file);
+    Memory_Free(load.file);
 
     planes = (REG_DISPCNT & PLANES_MASK) >> 8;
     REG_DISPCNT = (REG_DISPCNT & ~PLANES_MASK) | PLANES(planes | PLANE_BG3 | PLANE_OBJ);

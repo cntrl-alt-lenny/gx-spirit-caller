@@ -1,3 +1,4 @@
+#include "game/ov002_oam.h"
 #include <nitro/gx.h>
 #include <nitro/mi.h>
 #include <nnsys/g2d.h>
@@ -8,7 +9,8 @@ extern void G2x_SetPlaneBrightness(volatile u16 *, int, int);
 extern void Screen_Reset(void);
 extern int GX_DisableBankForLCDC(void);
 extern void Layer_SetSpriteMapping(int layer, int mapping);
-extern int NNS_G2dGetNewOamManagerInstance(void *manager, u16 first, u16 count, u16 firstMatrix,
+extern int NNS_G2dGetNewOamManagerInstance(OamManager *manager, u16 first, u16 count,
+        u16 firstMatrix,
         u16 matrixCount,
         int engine);
 extern void Text_LoadHalfWidthFonts(int mask);
@@ -28,7 +30,6 @@ extern int TextureVram_Init(u16 textureBanks, u16 paletteBanks, u32 compressedEn
 extern void VBlank_SetCallback(void (*callback)(void));
 extern void Card_ClearNewMarks(void);
 extern void Ov002_ApplyDuelTransformsOnVBlank(void);
-extern char gOv002_DuelSpriteOamManager[], gOv002_BoardOamManager[];
 extern struct CardFiles gOv002_CardDataWork;
 extern struct MonsterPictures gOv002_MonsterPictureWork;
 extern struct { u32 unused; u32 language : 3; } gSave;
@@ -62,8 +63,8 @@ int Ov002_InitDuelGraphics(void) {
     Layer_SetSpriteMapping(9, 2);
     *(volatile u32 *)0x04001000 |= 0x10000;
     NNS_G2dInitOamManagerModule();
-    NNS_G2dGetNewOamManagerInstance(gOv002_DuelSpriteOamManager, 0, 0x80, 0, 0x20, 0);
-    NNS_G2dGetNewOamManagerInstance(gOv002_BoardOamManager, 0, 0x80, 0, 0x20, 1);
+    NNS_G2dGetNewOamManagerInstance(&gOv002_DuelSpriteOamManager, 0, 0x80, 0, 0x20, 0);
+    NNS_G2dGetNewOamManagerInstance(&gOv002_BoardOamManager, 0, 0x80, 0, 0x20, 1);
     Text_LoadHalfWidthFonts(0x24);
     Text_SetLanguage(gSave.language);
     CardData_SetWork(&gOv002_CardDataWork);

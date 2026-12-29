@@ -1,8 +1,8 @@
 #include "../game/background_load.h"
 extern void *File_Load(const char *path, int alignment, int group);
-extern void Task_Invoke(void *block);
-extern char data_ov002_022cc324[], gOv002_CardInfoNumberFont0Path[], data_ov002_022cc358[],
-        gOv002_NumFont2Path[], data_ov002_022cc388[];
+extern void Memory_Free(void *block);
+extern char gOv002_TextColourPath[], gOv002_CardInfoNumberFont0Path[], gOv002_CardInfoNumberFont1Path[],
+        gOv002_NumFont2Path[], gOv002_InfoIconsPath[];
 
 void Ov002_InitCardInfoGraphics(void *unused0) {
     GraphicsLoadRequest first, second, third, fourth, fifth;
@@ -12,7 +12,7 @@ void Ov002_InitCardInfoGraphics(void *unused0) {
     *(volatile unsigned short *)0x04001008 = (*(volatile unsigned short *)0x04001008 & ~3) | 3;
     *(volatile unsigned short *)0x04001008 = (*(volatile unsigned short *)0x04001008 & 0x43) |
             0x1c80;
-    task = File_Load(data_ov002_022cc324, 4, 0);
+    task = File_Load(gOv002_TextColourPath, 4, 0);
     GraphicsLoad_Init(&first);
     first.file = task;
     first.map = -1;
@@ -22,7 +22,7 @@ void Ov002_InitCardInfoGraphics(void *unused0) {
     first.placement &= ~0x1c000;
     first.paletteOffset = 0;
     GraphicsLoad_Run(&first);
-    Task_Invoke(task);
+    Memory_Free(task);
     task = File_Load(gOv002_CardInfoNumberFont0Path, 4, 0);
     GraphicsLoad_Init(&second);
     second.flags = (second.flags & ~15) | 5;
@@ -33,8 +33,8 @@ void Ov002_InitCardInfoGraphics(void *unused0) {
     second.placement &= ~0x1c000;
     second.paletteOffset = 0x200;
     GraphicsLoad_Run(&second);
-    Task_Invoke(task);
-    task = File_Load(data_ov002_022cc358, 4, 0);
+    Memory_Free(task);
+    task = File_Load(gOv002_CardInfoNumberFont1Path, 4, 0);
     GraphicsLoad_Init(&third);
     third.file = task;
     third.map = -1;
@@ -44,7 +44,7 @@ void Ov002_InitCardInfoGraphics(void *unused0) {
     third.placement &= ~0x1c000;
     third.paletteOffset = 0x400;
     GraphicsLoad_Run(&third);
-    Task_Invoke(task);
+    Memory_Free(task);
     task = File_Load(gOv002_NumFont2Path, 4, 0);
     GraphicsLoad_Init(&fourth);
     fourth.flags = (fourth.flags & ~15) | 5;
@@ -55,8 +55,8 @@ void Ov002_InitCardInfoGraphics(void *unused0) {
     fourth.paletteOffset = 0x600;
     fourth.file = task;
     GraphicsLoad_Run(&fourth);
-    Task_Invoke(task);
-    task = File_Load(data_ov002_022cc388, 4, 0);
+    Memory_Free(task);
+    task = File_Load(gOv002_InfoIconsPath, 4, 0);
     GraphicsLoad_Init(&fifth);
     fifth.flags = (fifth.flags & ~15) | 5;
     fifth.file = task;
@@ -66,5 +66,5 @@ void Ov002_InitCardInfoGraphics(void *unused0) {
     fifth.placement &= ~0x1c000;
     fifth.paletteOffset = 0x800;
     GraphicsLoad_Run(&fifth);
-    Task_Invoke(task);
+    Memory_Free(task);
 }

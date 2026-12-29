@@ -1,0 +1,5 @@
+#include "../../game/gx_tex_pltt.h"
+
+const unsigned short gGxTexPlttStartAddrs[] = {
+    0x0000, 0x6880, 0x6890, 0x6880, 0x6894, 0x0000, 0x6890, 0x6880,
+};

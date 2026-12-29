@@ -1,9 +1,6 @@
 #include "../game/script_objects.h"
 
-typedef struct {
-    unsigned int id[4];
-} LightIds;
-extern LightIds gScriptLightIds;
+#include "../game/script_lights.h"
 
 int Script_ApplyLights(ScriptLightSet *lights) {
     LightIds ids = gScriptLightIds;

@@ -1,4 +1,4 @@
-; .bss from 0x022cd220 to 0x022d10dc: objects that no C file defines yet.
+; .bss from 0x022cd220 to 0x022d0f2c: objects that no C file defines yet.
 
         .bss
 
@@ -56,8 +56,8 @@ gOv002_BattleDestroyed:
         .global gOv002_BattleSides_SelfDestroy
 gOv002_BattleSides_SelfDestroy:
         .space 0x4
-        .global data_ov002_022cd374
-data_ov002_022cd374:
+        .global gOv002_BattleSides_EffectSuppression
+gOv002_BattleSides_EffectSuppression:
         .space 0x3c
         .global gOv002_BattleDamage
 gOv002_BattleDamage:
@@ -77,8 +77,8 @@ gOv002_BattleDamage_TargetSlot:
         .global gOv002_SavedBattleSlots
 gOv002_SavedBattleSlots:
         .space 0xa
-        .global data_ov002_022cd3e2
-data_ov002_022cd3e2:
+        .global gOv002_SavedBattleSlots_Chain
+gOv002_SavedBattleSlots_Chain:
         .space 0xa
         .global gOv002_SavedTargetSlot
 gOv002_SavedTargetSlot:
@@ -113,8 +113,8 @@ gOv002_AiCachedDefences:
         .global gOv002_AiState_AttackScores
 gOv002_AiState_AttackScores:
         .space 0x14
-        .global data_ov002_022cd63c
-data_ov002_022cd63c:
+        .global gOv002_AiState_AttackPrediction
+gOv002_AiState_AttackPrediction:
         .space 0x20
         .global gOv002_DuelInfo
 gOv002_DuelInfo:
@@ -179,8 +179,8 @@ gOv002_ExtraTargets:
         .global gOv002_Chain_EventsOneBased
 gOv002_Chain_EventsOneBased:
         .space 0x1d
-        .global data_ov002_022ce7a0
-data_ov002_022ce7a0:
+        .global gOv002_Chain_EventDetailsOneBased
+gOv002_Chain_EventDetailsOneBased:
         .space 0x4
         .global gOv002_Chain_EventDetails
 gOv002_Chain_EventDetails:
@@ -305,8 +305,8 @@ data_ov002_022d008c:
         .global gOv002_DuelCardRecords
 gOv002_DuelCardRecords:
         .space 0x2
-        .global data_ov002_022d0172
-data_ov002_022d0172:
+        .global gOv002_DuelCardRecords_Chain
+gOv002_DuelCardRecords_Chain:
         .space 0x2
         .global gOv002_Duel_CardRecordsFrom1
 gOv002_Duel_CardRecordsFrom1:
@@ -365,15 +365,6 @@ gOv002_MainBg3Transform:
         .global gOv002_SubBg2Transform
 gOv002_SubBg2Transform:
         .space 0x10
-        .global data_ov002_022d0f04
-data_ov002_022d0f04:
+        .global gOv002_SubBg3Transform
+gOv002_SubBg3Transform:
         .space 0x28
-        .global gOv002_CardRotationAffines
-gOv002_CardRotationAffines:
-        .space 0x8
-        .global gOv002_SmallCardCache
-gOv002_SmallCardCache:
-        .space 0xa6
-        .global data_ov002_022d0fda
-data_ov002_022d0fda:
-        .space 0x102

@@ -25,7 +25,12 @@ SCRIPT_LIST(10);
 SCRIPT_LIST(12);
 SCRIPT_LIST(20);
 SCRIPT_LIST(25);
+SCRIPT_LIST(34);
+SCRIPT_LIST(35);
+SCRIPT_LIST(36);
 SCRIPT_LIST(67);
+SCRIPT_LIST(108);
+SCRIPT_LIST(126);
 #undef SCRIPT_LIST
 
 extern ScriptList1 gAttackReflectionScript;
@@ -39,6 +44,10 @@ extern ScriptList4 gKeypadSceneScript;
 extern ScriptList8 gModelViewScript;
 extern ScriptList6 gMonsterViewScript;
 extern ScriptList3 gOv006_CardInfoScript;
+extern ScriptList108 gListPageScript;
+extern ScriptList36 gPopupScript;
+extern ScriptList35 gRecipeListScript;
+extern ScriptList126 gRecipeListCardsScript;
 extern ScriptList2 gOv006_DialogScript;
 extern ScriptList3 gPackInfoScript;
 extern ScriptList2 gPackOpeningScript;
@@ -49,6 +58,7 @@ extern ScriptList4 gShopInfoBackgroundScript;
 extern ScriptList3 gShopPackPictureScript;
 extern ScriptList25 gStaffRollPairGameScript;
 
+extern u32 gDuelEffectsMainLightSetCommands[];
 extern u32 gKeypadSceneCameraCommands[];
 extern u32 gKeypadSceneEffectCommands0[];
 extern u32 gKeypadSceneEffectCommands1[];

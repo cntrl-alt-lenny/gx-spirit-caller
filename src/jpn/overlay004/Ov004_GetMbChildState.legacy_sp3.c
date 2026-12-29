@@ -11,7 +11,7 @@ int Ov004_GetMbChildState(int idx) {
         OS_RestoreIrq(irq);
         return 0;
     }
-    func_02094688(s, &local, sizeof(local));
+    MI_CpuCopyBytes(s, &local, sizeof(local));
     OS_RestoreIrq(irq);
     if (local.requesting & mask) {
         return 2;

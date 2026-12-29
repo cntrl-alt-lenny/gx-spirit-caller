@@ -27,11 +27,11 @@ void Sound_InitStreaming(int priority) {
     FsFileId fileId;
     FsFile file;
 
-    NNS_FndInitList(gSoundStreamPendingRequests, 0);
-    NNS_FndInitList(gSoundFreeStreamRequests, 0);
+    NNS_FndInitList(&gSoundStreamPendingRequests, 0);
+    NNS_FndInitList(&gSoundFreeStreamRequests, 0);
     node = (char *)gSoundStreamNodes;
     for (i = 0; i < STREAM_NODE_COUNT; i++, node += sizeof(SoundStreamNode)) {
-        NNS_FndAppendListObject(gSoundFreeStreamRequests, node);
+        NNS_FndAppendListObject(&gSoundFreeStreamRequests, node);
     }
     /* the sound archive is opened to see where it starts */
     NNS_SndArcGetFileID(&fileId);
