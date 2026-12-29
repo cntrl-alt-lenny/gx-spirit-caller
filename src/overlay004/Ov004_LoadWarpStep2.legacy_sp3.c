@@ -1,6 +1,5 @@
+#include "game/ov004_strings.h"
 #include "ov004_wifi.h"
-
-extern char gOv004_PathXb4MultiNsc3[];
 
 void Ov004_LoadWarpStep2(void) {
     Ov004_LoadGraphics(gOv004_PathXb4MultiNsc3, GX_LoadBG2Scr);

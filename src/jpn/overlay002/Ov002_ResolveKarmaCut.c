@@ -36,7 +36,7 @@ int Ov002_ResolveKarmaCut(Ov002Effect *effect) {
         return 0x7e;
     }
     case 0x7e: {
-        int index = Ov002_FindLastInGraveById(1 - effect->player, effect->targets[2]);
+        int index = Ov002_FindLastInGraveByName(1 - effect->player, effect->targets[2]);
         int other;
 
         if (index < 0) {

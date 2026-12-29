@@ -1,3 +1,4 @@
+#include "../game/ov002_effect.h"
 #include "../game/ov002_chain_state.h"
 #include "../game/ov002_duel.h"
 #include "../game/ov002_ai_targets.h"
@@ -8,15 +9,13 @@
 #include "../game/ov002_prompt.h"
 #include "../game/ov002_queue_moves.h"
 
-struct Self { u16 id; u16 side:1; u16 rest:15; };
-
-int Ov002_ResolveMagicalMallet(struct Self *self) {
- int player = self->side;
+int Ov002_ResolveMagicalMallet(Ov002Effect *self) {
+ int player = self->player;
  switch (gOv002_Chain.resolveResult) {
  case 0x80:
   gOv002_Chain.resolveValue = 0;
   gOv002_Chain.resolveValue2 = 0;
-  player = self->side;
+  player = self->player;
   if (!gOv002_Duel.players[player & 1].handCount) return 0;
   Ov002_ShowPrompt(player,0x1f);
   return 0x7f;
@@ -29,10 +28,10 @@ int Ov002_ResolveMagicalMallet(struct Self *self) {
  case 0x7e:
   if (Ov002_IsTargetPicked()) {
    int index = gOv002_Duel.selectedIndex;
-   if (player != gOv002_Duel.players[self->side & 1].hand[index].player)
+   if (player != gOv002_Duel.players[self->player & 1].hand[index].player)
     gOv002_Chain.resolveValue2 = 1;
    gOv002_Chain.resolveValue++;
-   Ov002_QueueMoveCopyHandToDeck(self->side,index,1);
+   Ov002_QueueMoveCopyHandToDeck(self->player,index,1);
    return 0x7f;
   }
   return gOv002_Chain.resolveValue ? 0x7d : 0x80;
@@ -41,7 +40,7 @@ int Ov002_ResolveMagicalMallet(struct Self *self) {
   if (gOv002_Chain.resolveValue2) Ov002_QueueDeckShuffle(1-player);
   return 0x7c;
  case 0x7c:
-  Ov002_DrawCards(player,gOv002_Chain.resolveValue);
+  Ov002_QueueEffectDraw(player,gOv002_Chain.resolveValue);
   return 0;
  }
  return 0;

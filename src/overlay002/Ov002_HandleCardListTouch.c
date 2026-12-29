@@ -1,13 +1,13 @@
+#include "game/ov002_position.h"
 #include "game/ov002_list_view.h"
 #include "game/scene2d.h"
 #include "game/ov002_list_actions.h"
 
-typedef struct { int x, y; } Point;
 extern int Touch_IsPressedTwice(void);
 extern int Ov002_GetDialogTop(Ov002Dialog *dialog);
-/* Defined with the result as a first parameter, Point *out; the original's stack use here needs it
+/* Defined with the result as a first parameter, Ov002Point *out; the original's stack use here needs it
  * returned instead. */
-extern Point Ov002_GetDialogChoicePosition(Ov002Dialog *dialog, int index);
+extern Ov002Point Ov002_GetDialogChoicePosition(Ov002Dialog *dialog, int index);
 
 /* scrollHoldFrames ticks down on the left and up on the right.
  * A repeat reloads it to -8 on the left or 8 on the right. */
@@ -36,7 +36,7 @@ void Ov002_HandleCardListTouch(Ov002Dialog *dialog) {
             return;
         }
     }
-    Point first = Ov002_GetDialogChoicePosition(dialog, 0);
+    Ov002Point first = Ov002_GetDialogChoicePosition(dialog, 0);
     if (y >= first.y - 16 && y < first.y + 16) {
         if (x < first.x - 16) {
             if (dialog->scroll > 0) {

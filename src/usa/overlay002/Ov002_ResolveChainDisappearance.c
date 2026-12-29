@@ -38,7 +38,7 @@ int Ov002_ResolveChainDisappearance(Ov002Effect *effect) {
                                 other != effect->player ? 1 : 0);
                     }
                 }
-                Ov002_QueueRemoveFromPlayByDeckId(other, id, 1, other != effect->player ? 1 : 0);
+                Ov002_QueueRemoveFromPlayByNameInDecks(other, id, 1, other != effect->player ? 1 : 0);
                 if (Card_IsToken(id) == 0) {
                     if (Card_IsFusion(id) == 0) {
                         shuffle = 1;

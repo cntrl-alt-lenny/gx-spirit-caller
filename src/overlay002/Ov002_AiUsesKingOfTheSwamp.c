@@ -5,7 +5,7 @@
 #include "game/ov002_field_counts.h"
 
 int Ov002_AiUsesKingOfTheSwamp(Ov002Effect *effect) {
-    if (Ov002_FindInDeckById(effect->player, POLYMERIZATION) < 0) {
+    if (Ov002_FindInDeckByName(effect->player, POLYMERIZATION) < 0) {
         return 0;
     }
     if (Ov002_AiHasCardInHandOrField(effect->player, POLYMERIZATION) != 0) {

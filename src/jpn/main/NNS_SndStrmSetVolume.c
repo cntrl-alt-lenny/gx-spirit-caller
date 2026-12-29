@@ -2,8 +2,6 @@
 #include "../game/sound_commands.h"
 #include "../game/library_objects.h"
 
-extern SndStreamChannel gNNS_SndStrmChannels[16];
-
 typedef unsigned char u8;
 
 /* volume is in tenths of a decibel. */

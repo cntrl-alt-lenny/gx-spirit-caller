@@ -15,7 +15,7 @@ int Ov002_CanActivateFusionFromList(Ov002Effect *effect, Ov002Effect *previous) 
     }
     if ((int)player == DUEL_INFO.localPlayer) {
         /* Set the local reason code before testing the list, even if the test succeeds. */
-        TURN.unkd80 = 14;
+        TURN.actionBlockReason = 14;
     }
     if (Ov002_CountListableCards(player, effect->id, 0) == 0) {
         return 0;

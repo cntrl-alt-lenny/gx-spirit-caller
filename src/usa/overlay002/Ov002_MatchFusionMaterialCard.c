@@ -1,8 +1,8 @@
+#include "../game/ov002_duel_labels.h"
 #include "../game/ov002_fusion_effect.h"
 
 enum { TYPE_MACHINE = 7, LAST_MONSTER_TYPE = 0x14 };
 
-extern int gOv002_FusionMaterials[]; /* FUSION.materialCodes */
 extern int Card_IsFusionSubstitute(int card);
 
 /* With use set, consume a unique match or count an ambiguous one.

@@ -1,3 +1,3 @@
-/* 4-byte scalar in .data. */
+#include "../../game/script_commands.h"
 
-int gListPageSpriteHide = 0x88000000;
+u32 gListPageSpriteHide[] = { SC_SHOW_SPRITE(OPERAND_NUMBER, 0) };

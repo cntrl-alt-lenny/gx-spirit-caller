@@ -1,12 +1,11 @@
 /* DWCi_BACKUPlWriteAll: write the four pages of the Wi-Fi settings to the backup memory, each until
  * it reads back right. Return 1 if DwcBackup_FinishWrite agrees at the end. */
+#include "game/dwc_backup_data.h"
 #include "game/dwc_backup.h"
 #include "game/pxi_callbacks.h"
 #include "game/dwc_session.h"
 #include "game/types.h"
 #include <nitro/math_crc.h>
-
-extern u32 gDwcBackupWifiAddress;       /* address of the first page in the backup memory */
 
 extern int verify(void *expected, u32 source, u32 length, void *scratch);
 

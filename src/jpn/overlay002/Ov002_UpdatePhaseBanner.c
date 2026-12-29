@@ -1,3 +1,5 @@
+#include "../game/ov002_backgrounds.h"
+#include "game/ov002_transform.h"
 #include "../game/save.h"
 #include "../game/ov002_view.h"
 #include "../game/ov002_banner.h"
@@ -6,12 +8,10 @@
 
 typedef unsigned int u32;
 typedef unsigned short u16;
-struct Mtx22 { int _[4]; };
+
 extern void MTX_SetScale22_(int *matrix, int a, int b);
 extern void G2x_SetBGyAffine_(u32, const struct Mtx22 *, int, int, int, int);
 extern void Ov002_PhaseDisplayStub(void *unused0, int unused1);
-extern char gOv002_SubBg3Transform[];
-extern Ov002BoardView gOv002_BoardView;
 
 void Ov002_UpdatePhaseBanner(Ov002Banner *banner) {
     struct Mtx22 m;

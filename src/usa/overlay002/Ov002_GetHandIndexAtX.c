@@ -1,12 +1,12 @@
+#include "game/ov002_position.h"
 #include "../game/ov002_duel_info.h"
 #include "../game/ov002_field.h"
 #include "../game/ov002_view.h"
 
-struct Point { int x, y; };
-extern void Ov002_GetHandCardPosition(struct Point *out, Ov002HandView *hand, int index);
+extern void Ov002_GetHandCardPosition(Ov002Point *out, Ov002HandView *hand, int index);
 
 int Ov002_GetHandIndexAtX(Ov002HandView *hand, int x) {
-    struct Point firstPosition, p;
+    Ov002Point firstPosition, p;
     int first = hand->first;
     int offset, index;
 

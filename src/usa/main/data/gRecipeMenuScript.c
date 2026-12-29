@@ -1,10 +1,8 @@
 /* gRecipeMenuScript: the script that Ov006_OpenRecipeMenu opens. */
+#include "../../game/list_scripts.h"
 #include "../../game/script_lists.h"
 #include "../../game/script_jumps.h"
 #include "../../game/script_objects.h"
-
-extern u32 gRecipeMenuBackgroundCommands[];
-extern u32 gRecipeMenuSharedSpriteCommands[];
 
 ScriptList10 gRecipeMenuScript = {
     {

@@ -1,3 +1,4 @@
+#include "../game/vram_callbacks.h"
 #include "../game/model_resources.h"
 #include "../game/library_objects.h"
 
@@ -8,13 +9,6 @@
 #define G3D_SIGNATURE_BTA0 0x30415442
 #define G3D_SIGNATURE_BVA0 0x30415642
 #define G3D_SIGNATURE_BTP0 0x30505442
-
-struct ModelSet;
-extern int NNS_G3dBindMdlSet(struct ModelSet *modelSet, G3dTex *tex);
-extern unsigned int (*gNNS_GfdTexVramAllocFunc)(unsigned int size, unsigned int mode, int unused);
-extern int (*gGfdFreeTexVramFunc)(unsigned int key);
-extern unsigned int (*gGfdPlttVramAlloc)(unsigned int size, int flag, int direction);
-extern int (*gGfdFreePlttVram)(unsigned int key);
 
 /* Sets up a loaded resource file: gives its textures and palettes VRAM, loads them and binds the
  * models to them. Returns 0 if there is no VRAM left or the file is of an unknown kind. */

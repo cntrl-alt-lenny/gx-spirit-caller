@@ -1,3 +1,5 @@
+#include "../game/ov002_status_pictures.h"
+#include "../game/ov002_strings.h"
 #include "../game/scene2d.h"
 #include "../game/background_load.h"
 #include "../game/ov002_status.h"
@@ -6,10 +8,6 @@
 
 enum { MAIN_SPRITES = 4, LINK_WIFI = 2 };       /* MAIN_SPRITES is LAYER_OBJ of scene2d.h */
 
-typedef struct { const char *name; int offset; } Entry;
-
-extern Entry gOv002_DuelStatusPictures[];
-extern char gOv002_DuelStatusSpriteSheetPath[];              /* path of a file with 0x100 bytes per picture */
 struct GraphicsFile;
 extern char *GraphicsFile_GetSpriteTiles(struct GraphicsFile *file);
 
@@ -27,7 +25,7 @@ void Ov002_LoadDuelStatusSprites(Ov002StatusPanel *unused) {
         count--;
     }
     for (i = 0; i < count; i++) {
-        file = File_Load(gOv002_DuelStatusPictures[i].name, 4, 0);
+        file = File_Load(gOv002_DuelStatusPictures[i].path, 4, 0);
         GraphicsLoad_Init(&load);
         load.flags = (load.flags & ~0xf) | MAIN_SPRITES;
         load.tileOffset = gOv002_DuelStatusPictures[i].offset;

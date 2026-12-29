@@ -14,7 +14,7 @@ int Ov002_ResolveSearchDeckForMoreCopies(Ov002Effect *effect) {
         }
         return 0x7f;
     case 0x7f: {
-        int idx = Ov002_FindInDeckById(effect->player, effect->id);
+        int idx = Ov002_FindInDeckByName(effect->player, effect->id);
         if (idx >= 0) {
             int player = effect->player;
             if (Ov002_AddDeckCardToHand(player, &DUEL.players[player & 1].deck[idx])) {

@@ -1,3 +1,4 @@
+#include "../game/sound_players.h"
 #include "../game/sequence_player.h"
 #include <nnsys/fnd.h>
 
@@ -6,9 +7,6 @@
 /* Byte offsets of the two links in SndSeqPlayer. */
 #define GROUP_LINK_OFFSET 0x0c
 #define PRIORITY_LINK_OFFSET 0x14
-
-extern SndSeqPlayer gSndSeqPlayers[];
-extern SndPlayerGroup gNNSi_SndPlayers[];
 
 void NNSi_SndPlayerInit(void) {
     int i;

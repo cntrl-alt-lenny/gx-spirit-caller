@@ -1,3 +1,4 @@
+#include "game/profile_text.h"
 #include "game/buddy_profiles.h"
 #include "game/runtime_math.h"
 #include <runtime/stdio.h>
@@ -6,7 +7,6 @@
 #include "game/buddy_service.h"
 
 extern float _d2f(double);
-extern char gGpiProfileOutOfMemoryText[],gGpiProfileIdKey[],gGpiBirthdayKey[],gGpiNickKey[],gGpiProfileUniqueNickKey[],gGpiEmailKey[],gGpFirstNameKey[],gGpiLastNameKey[],gGpiHomepageKey[],gGpiZipCodeKey[],gGpiCountryCodeKey[],gGpi_SexKey[],gGpIcqUinKey[],gGpiAimKey[],gGpiPicKey[],gGpiOccKey[],gGpiIndKey[],gGpiIncKey[],gGpiMarKey[],gGpiChcKey[],gGpiI1Key[],gGpiProfileReplyTag[],gGpiProfileUnexpectedDataError[],gGpiAssertProfileIdPositive[],gGpiInfoFileName[],gGpiLongitudeKey[],gGpiLatitudeKey[],gGpiProfileLocationKey[],gGpiPmaskKey[],gGpiO1Key[],gGpiInfoConnKey[],gGpiProfileSignatureKey[];
 
 /* The answer to OPERATION_GET_PROFILE: reads the profile, stores it if profiles are kept, and gives
  * it to the game. A peer that waits for the profile can go on. */
@@ -18,7 +18,6 @@ int Gpi_HandleProfileReply(GpConnection **connection, GpOperation *operation, ch
     char value[0x40];
     char nick[GP_NICK_SIZE], uniqueNick[GP_UNIQUE_NICK_SIZE], email[GP_EMAIL_SIZE];
     char firstName[GP_FIRST_NAME_SIZE], lastName[GP_LAST_NAME_SIZE], aim[GP_AIM_SIZE];
-
 
     GpPeer *peer;
     int keepSignature;

@@ -11,7 +11,7 @@
 #define GAME_SOUND_STATE_H_
 
 #include "../game/sound_fade.h"
-#include "game/sound_handle.h"
+#include "sound_handle.h"
 
 /* ---- Identifiers ---- */
 
@@ -51,7 +51,7 @@ typedef struct {
     unsigned char priority;                 /* bits 0-6 */
     unsigned char kind;                     /* low half: SOUND_KIND_...; high half: ducking */
     unsigned short number;                  /* in the sound archive */
-    unsigned char unk04[2];
+    unsigned short bankNo;
     unsigned char param;                    /* 0x06: index in a sequence archive, among others */
     unsigned char flags;                    /* 0x07: SOUND_DEF_...; low half: hold frames / 2 */
     unsigned char limit;                    /* 0x08: low half: copies at once, less 1 */
@@ -114,16 +114,17 @@ typedef struct {
     unsigned short unk16;
     char *loadStack;                        /* 0x18: the start of the caller's memory */
     SoundArchiveHeader *header;             /* 0x1c */
-    int unk20, unk24;
+    void (*loadThreadSleepCallback)(void *);
+    int unk24;
     unsigned int vowTableSize;              /* 0x28 */
-    int unk2c;
+    void *loadThreadSleepArg;
     void *soundHeap;                        /* 0x30: from NNS_SndHeapCreate */
     SoundDef *defs;                         /* 0x34 */
     int romDmaChannel;                       /* 0x38 */
     char *table;                            /* 0x3c: between the header and the definitions */
     unsigned int heapSize;                  /* 0x40: of `heap` */
     unsigned int memorySize;                /* 0x44: of the caller's memory */
-    int unk48;
+    int loaderMutexWanted;
     char *vowTable;                         /* 0x4c: ds_data_vow.sdat, or null */
     void *heap;                             /* 0x50: from NNS_FndCreateExpHeapEx */
     int frameCount;                         /* 0x54 */
@@ -187,7 +188,9 @@ extern int Sound_InitArchiveAndHeap(char *path, char *memory, int size, int prio
 extern void Sound_Shutdown(void);
 extern int Sound_SetVolume(int id, int volume, unsigned short frames);
 extern void Sound_SetEntryVolume(SoundEntry *entry, int volume, unsigned short frames);
-extern void Sound_StopLinkedEntries(SoundEntry *entry, int frames);     /* and its link */
+/* Stops the entry and, when present, its linked entry. Negative frames stop only the entry,
+ * immediately. */
+extern void Sound_StopLinkedEntries(SoundEntry *entry, int frames);
 extern void Sound_UpdateSpatialSound(SoundEntry *entry);
 
 /* The playing sound of an identifier, or the entry at an address, playing or not; else null. */
@@ -212,5 +215,16 @@ extern int Sound_UnloadData(int id, int force);
 extern void Sound_StopReverb(int frames);              /* ends the reverb */
 extern int Sound_SetCaptureEffect(int effect);               /* starts a capture effect */
 extern SoundEntry *Sound_GetCurrentMusicEntry(void);             /* of the current music, or null */
+
+/* The original reaches the listener flags from the start of gSound. */
+typedef struct {
+    SoundState sound;
+    char pad64[0xd4 - sizeof(SoundState)];
+    SoundListener listener;
+} PlaybackState;
+
+/* gSoundEntries from entry 4: effects and streams */
+extern SoundEntry gSoundEntries_NonMusic[];
+extern SoundListener gSoundListener;
 
 #endif /* GAME_SOUND_STATE_H_ */

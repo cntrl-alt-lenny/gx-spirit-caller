@@ -1,3 +1,4 @@
+#include "../game/ov002_strings.h"
 #include "../game/ov002_dialog.h"
 
 #include <nitro/g2.h>
@@ -44,19 +45,6 @@ void Ov002_DrawDialogButton(Ov002DialogButton *button) {
     }
 }
 
-extern char gOv002_DialogButtonNameOk[];    /* "_ok" */
-extern char gOv002_DialogButtonNameNo[];    /* "#_no" */
-extern char gOv002_DialogButtonYesName[];    /* "#_yes" */
-extern char gOv002_ButtonNameOk2[];    /* "_ok_2" */
-extern char gOv002_DialogButtonNameLeft[];    /* "_left" */
-extern char gOv002_DialogButtonBackName[];    /* "_back" */
-extern char gOv002_DialogButtonNameRight[];    /* "_right" */
-extern char gOv002_DialogButtonName_Space[];    /* "_space" */
-extern char gOv002_DialogButtonName8[];    /* "_result" */
-extern char gOv002_DialogButtonNameDecide[];    /* "_decide" */
-extern char gOv002_ButtonNameCoin0[];    /* "#_coin0" */
-extern char gOv002_DialogButtonNameCoin1[];    /* "#_coin1" */
-
 /* The file name and the palette use the same label index. */
 const Ov002ButtonKind gOv002_DialogButtonStyles[] = {
     { gOv002_DialogButtonNameOk, 3 },
@@ -68,7 +56,7 @@ const Ov002ButtonKind gOv002_DialogButtonStyles[] = {
     { gOv002_DialogButtonName_Space, 3 },
     { gOv002_ButtonNameCoin0, 3 },
     { gOv002_DialogButtonNameCoin1, 3 },
-    { gOv002_DialogButtonName8, 5 },
+    { gOv002_DialogButtonNameResult, 5 },
     { gOv002_DialogButtonNameOk, 3 },
     { gOv002_ButtonNameOk2, 3 },
     { gOv002_DialogButtonBackName, 3 },

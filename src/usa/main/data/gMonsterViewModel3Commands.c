@@ -1,6 +1,5 @@
+#include "../../game/script_assets.h"
 #include "../../game/script_commands.h"
-
-extern ScriptModelData gDuelModelData[];
 
 u32 gMonsterViewModel3Commands[8] = {
     SC_LOAD_MODEL(OPERAND_NUMBER, 5, gDuelModelData),

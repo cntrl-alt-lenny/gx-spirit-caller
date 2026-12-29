@@ -1,6 +1,5 @@
+#include "game/ov004_setup_state.h"
 #include "ov004_wifi.h"
-
-extern u8 gOv004_WarpStep2Result;
 
 void Ov004_OpenWarpStep2(void) {
     gOv004_WarpStep2Result = 0;

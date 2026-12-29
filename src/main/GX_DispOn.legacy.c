@@ -1,8 +1,8 @@
+#include "game/display_mode.h"
 #include "game/display_flag.h"
 
 typedef unsigned short u16;
 typedef unsigned int u32;
-extern u16 gGxDisplayMode;
 #define REG_DISPCNT (*(volatile u32 *)0x04000000)
 
 void GX_DispOn(void) {

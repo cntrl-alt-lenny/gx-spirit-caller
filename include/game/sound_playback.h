@@ -10,16 +10,16 @@ extern int Sound_ApplyPlayLimit(SoundEntry *self, int idArg);
 extern void Sound_ClearListenerFlags(void);
 extern int Sound_ComputeEntryVolume(SoundEntry *entry);
 extern void Sound_CountVBlank(void);
-extern int Sound_FadeChannelVolume(int id, unsigned int trackMask, int volume,
+extern int Sound_FadeTrackVolume(int id, unsigned int trackMask, int volume,
     unsigned short frames);
-extern void Sound_FadeGlobalVolume(int index, int target, unsigned short frames);
+extern void Sound_FadeCategoryVolume(int category, int target, unsigned short frames);
 extern void Sound_FadeOutEntryCallback(void *entry, int frames);
 extern int Sound_GetCurrentMusic(void);
 extern int Sound_GetMusicLink(int music, int link);
 extern int Sound_GetPendingWork(void);
 extern unsigned int Sound_GetRandomBelow(int n);
 extern unsigned int Sound_GetRandomValue(void);
-extern int Sound_GetTableValueOrAccumulatedOffset(int id, int wantSize);
+extern int Sound_GetVowSizeOrOffset(int id, int wantSize);
 extern int Sound_Init(char *name, char *base, int size, int priority, int arg);
 extern void Sound_InitEntry(SoundEntry *entry, int id, int index);
 extern int Sound_IsOtherEntryActive(SoundEntry *self);
@@ -28,6 +28,8 @@ extern int Sound_RequestPauseOrResume(int id, int mode, int pauseFrames, int unk
 extern void Sound_ResetState(void);
 extern void Sound_ResetTrackVolumes(unsigned int idx);
 extern void Sound_ResumeWaitingMusic(void);
+extern int Sound_SetEntryPause(SoundEntry *entry, int mode, int pauseFrames, int unk30,
+    int resumeFrames);
 extern void Sound_SetFaderValue(SoundRamp *ramp, int value);
 extern int Sound_SetPan(int id, int pan, unsigned short frames);
 extern void Sound_SetPauseState(SoundEntry *p, unsigned char b, unsigned char c);

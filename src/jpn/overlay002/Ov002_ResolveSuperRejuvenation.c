@@ -10,7 +10,7 @@ int Ov002_ResolveSuperRejuvenation(Ov002Effect *effect) {
         if (EFFECTS.targetIndex == 0) {
             return 0;
         }
-        Ov002_DrawCards(effect->player, 1);
+        Ov002_QueueEffectDraw(effect->player, 1);
         EFFECTS.targetIndex -= 1;
         return 0x7f;
     default:

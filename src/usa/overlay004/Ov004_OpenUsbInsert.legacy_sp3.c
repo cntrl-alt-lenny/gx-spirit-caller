@@ -1,6 +1,5 @@
+#include "../game/ov004_setup_state.h"
 #include "ov004_wifi.h"
-
-extern u8 gOv004_UsbInsertAnswer;
 
 void Ov004_OpenUsbInsert(void) {
     gOv004_UsbInsertAnswer = 0;

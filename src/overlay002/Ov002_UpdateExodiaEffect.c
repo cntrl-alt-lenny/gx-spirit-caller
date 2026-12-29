@@ -1,10 +1,10 @@
+#include "game/ov002_strings.h"
+#include "game/ov002_values.h"
 #include "game/ov002_animation.h"
 #include <runtime/stdio.h>
 #include "game/scene2d.h"
 #include "game/sound_state.h"
 
-extern int gOv002_ExodiaCardIds[];
-extern char gOv002_CardPictureNameFormat[];
 struct SoundEntry;
 
 static inline int IsFirstEffectRunning(int i, Ov002SpriteEffect *effect) {

@@ -40,7 +40,7 @@ int Ov002_ResolveShuffleHandAndRedraw(Ov002Effect *effect) {
         }
         return 0x7d;
     case 0x7d:
-        Ov002_DrawCards(side, EFFECTS.targetIndex);
+        Ov002_QueueEffectDraw(side, EFFECTS.targetIndex);
         return 0x7c;
     }
     return 0;

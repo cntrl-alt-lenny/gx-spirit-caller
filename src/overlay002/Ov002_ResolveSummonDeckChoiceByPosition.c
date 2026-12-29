@@ -21,7 +21,7 @@ int Ov002_ResolveSummonDeckChoiceByPosition(Ov002Effect *effect) {
             return 0;
         }
         if (effect->id == APPRENTICE_MAGICIAN) {
-            if (Ov002_LacksPlayerEffect1A1B(player) == 0) {
+            if (Ov002_LacksSetBlockingPlayerEffect(player) == 0) {
                 return 0;
             }
         }

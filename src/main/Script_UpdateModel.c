@@ -204,7 +204,7 @@ int Script_UpdateModel(ScriptModel *model) {
                 break;
             }
             case NAME_FROM_PATHS:
-                model->mesh.texture = Script_GetSharedHandle(FIRST());
+                model->mesh.texture = Script_GetPath(FIRST());
                 model->state.pc++;
                 break;
             }
@@ -233,11 +233,11 @@ int Script_UpdateModel(ScriptModel *model) {
             model->state.pc++;
             break;
         case MODEL_SET_FLAG5:
-            model->unkFlag5 = (u16)OPERAND(OPERAND_MODE(word), word);
+            model->whiteDiffuse = (u16)OPERAND(OPERAND_MODE(word), word);
             model->state.pc++;
             break;
         case MODEL_SET_FLAG6:
-            model->unkFlag6 = (u16)OPERAND(OPERAND_MODE(word), word);
+            model->useAmbientInLists = (u16)OPERAND(OPERAND_MODE(word), word);
             model->state.pc++;
             break;
         case MODEL_SET_DEPTH_UPDATE:
@@ -258,7 +258,7 @@ int Script_UpdateModel(ScriptModel *model) {
             break;
         }
         case MODEL_SET_FLAG9:
-            model->unkFlag9 = (u16)OPERAND(OPERAND_MODE(word), word);
+            model->useNodeMask = (u16)OPERAND(OPERAND_MODE(word), word);
             model->state.pc++;
             break;
         case MODEL_SHOW_NODES: {

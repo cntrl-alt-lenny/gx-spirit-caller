@@ -354,7 +354,7 @@ typedef struct {
     unsigned short childRequests[MB_CHILD_COUNT]; /* 0x1754: MB_REQUEST_... */
     MbPlayer askedPlayer;       /* 0x1772: result of Mb_GetChildUserInfo */
     MbGame games[MB_GAME_COUNT]; /* 0x1788 */
-    int unk74c8;                /* 0x74c8: PXI_IsCallbackReady(15, 1) */
+    int pxiTag15Ready;
     unsigned char unk74cc[0x14];
     unsigned char worker[MB_WORKER_SIZE]; /* 0x74e0 */
     MbTask task;                /* 0x7ce0 */
@@ -391,11 +391,10 @@ typedef struct {
     unsigned short isEnding;    /* 0x526 */
     unsigned short packetsStarted; /* 0x528 */
     unsigned short connectedAids; /* 0x52a: on a child 1 when it is connected */
-    unsigned short unk52c;      /* 0x52c: 0: frequency 1 for WM_StartMPEx, else 0 */
+    unsigned short useZeroFrequency;
     unsigned short unk52e;
-    unsigned short unk530[20];  /* 0x530: Mb_InitWork writes the owner's name, up to 10 characters,
-                                 * then from 0x538 on the list gMbInitListCursor, up to 16 numbers;
-                                 * Mb_StartWireless clears 0x548 */
+    /* From index 4, up to 16 nonzero list entries replace any overlapping name characters. */
+    unsigned short ownerNameAndList[20];
     unsigned char unk558[0x88];
     unsigned short parentCount; /* 0x5e0: used records */
     unsigned short ownAid;      /* 0x5e2 */
@@ -569,10 +568,12 @@ void MBi_OnReset(MbTask *task);
 int Mb_GetGameGroupId(void);        /* WmParentParameter.gameGroup */
 unsigned short Mb_GetTemporaryGroupId(void);
 unsigned char Mb_GetGameInfoFlags(void);
-void MBi_SetScanParamAt6(unsigned int time); /* sets gMbScanParam.time */
+void MBi_SetScanTime(unsigned int time); /* sets gMbScanParam.time */
 unsigned int Mb_GetBeaconIntervalOffset(void); /* a number from 0 to 19 for the beacon interval */
 
 extern void OS_HaltForever(void);        /* stops the program */
 extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
+
+extern MbWorker *gMbTaskWorker;
 
 #endif /* GAME_DOWNLOAD_PLAY_H_ */

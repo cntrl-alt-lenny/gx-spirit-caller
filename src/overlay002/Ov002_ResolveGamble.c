@@ -24,10 +24,10 @@ int Ov002_ResolveGamble(Ov002Effect *effect) {
             u32 handCount = DUEL.players[player & 1].handCount;
 
             if (handCount < 5) {
-                Ov002_DrawCards(player, 5 - handCount);
+                Ov002_QueueEffectDraw(player, 5 - handCount);
             }
         } else {
-            Ov002_AddPlayerEffect(effect->player, effect->id, 0x21, 0);
+            Ov002_QueueAddPlayerEffect(effect->player, effect->id, 0x21, 0);
         }
         return 0xa;
     default:

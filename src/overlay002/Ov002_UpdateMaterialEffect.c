@@ -1,5 +1,6 @@
 struct Ov002EffectPoint;
 struct Ov002BoardEntries;
+#include "game/ov002_view.h"
 #include "game/ov002_ai_cards.h"
 #include "game/ov002_animation.h"
 #include "game/scene2d.h"
@@ -8,7 +9,6 @@ enum { TRIBUTE_SPRITE_EFFECT = 0x3a, FUSION_SPRITE_EFFECT = 0x36 };
 #define MATERIAL_SPRITE_EFFECT(argument) \
     ((argument) == 0 ? TRIBUTE_SPRITE_EFFECT : FUSION_SPRITE_EFFECT)
 
-extern Ov002BoardView gOv002_BoardView;
 struct SoundEntry;
 
 static inline int contains(Ov002SpriteEffect *p, int id) {

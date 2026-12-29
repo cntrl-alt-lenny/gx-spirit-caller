@@ -1,3 +1,4 @@
+#include "../game/ov002_player_fields.h"
 #include "game/ov002_decision_cards.h"
 #include "game/ov002_effect_cards.h"
 #include "game/ov002_areas.h"
@@ -6,8 +7,6 @@
 #include "../game/ov002_summon_rules.h"
 
 #include "../game/ov002_chain.h"
-
-extern char gOv002_Duel_PlayerFlags[];
 
 /* Whether nothing forbids `player` to Special Summon.
  * The first five card tests are left out for the card `sourceId` itself. The later ones are not. */

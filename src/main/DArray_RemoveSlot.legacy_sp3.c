@@ -1,9 +1,7 @@
+#include "game/array_checks.h"
 #include "game/buddy_profiles.h"
 #include <runtime/string.h>
 #include "game/buddy_service.h"
-
-extern char gDArrayFileName[];
-extern char gDArrayIndexAssertText[];
 
 /* Takes the slot out of the array, moving the later items down. The item is not disposed of. */
 void DArray_RemoveSlot(DArray *array, int index) {

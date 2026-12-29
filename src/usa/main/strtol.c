@@ -1,6 +1,5 @@
+#include "../game/runtime_data.h"
 #include "../game/string_source.h"
-
-extern int gErrno;
 
 /* A signed number from a text; one that does not fit gives the nearest limit and sets gErrno. */
 int strtol(const char *str, char **endptr, int base) {

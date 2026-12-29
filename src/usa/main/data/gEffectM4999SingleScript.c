@@ -1,11 +1,11 @@
+#include "../../game/effect_scripts.h"
+#include "../../game/script_assets.h"
 #include "../../game/sprite_scripts.h"
 #include "../../game/script_commands.h"
 
-extern int gEffectM4999SingleModelStop;
 #include "../../game/script_fragments.h"
-extern ScriptModelData gEffectModelData[];
 
-SpriteScript_020d6330 gEffectM4999SingleScript = {
+SpriteScript_M4999Single gEffectM4999SingleScript = {
     SCRIPT_BEGIN,
     {
         { gEffectM4999SingleScript.commands0, OBJECT_3D },

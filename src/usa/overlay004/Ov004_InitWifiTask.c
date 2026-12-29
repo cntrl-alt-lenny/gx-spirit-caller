@@ -1,7 +1,7 @@
+#include "../game/ov004_setup_state.h"
 #include "ov004_wifi_task.h"
 
-extern int Ov004_Return123(void);
-extern int gWifiUserInfoStatus;                   /* was the Wi-Fi memory of the console correct? */
+extern int Ov004_GetWifiCallbackValue(void);
 #define USER_INFO_ERASED 3
 
 int Ov004_InitWifiTask(WifiTask *task) {
@@ -26,7 +26,7 @@ int Ov004_InitWifiTask(WifiTask *task) {
         gWifiUserInfoStatus = 0;
     }
     Wifi_SetLoginCallback(Wifi_GetSession(), Ov004_OnLogin);
-    Wifi_SetValueCallback(Wifi_GetSession(), Ov004_Return123);
+    Wifi_SetValueCallback(Wifi_GetSession(), Ov004_GetWifiCallbackValue);
     Wifi_SetRatingCallback(Wifi_GetSession(), Ov004_RateOpponent);
     return 0;
 }

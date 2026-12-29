@@ -27,7 +27,7 @@ int SOC_Startup(DwcApSocketSettings *settings) {
     gSocAlloc = settings->alloc;
     gSocFree = settings->free;
     gSocStartupConfig.commandPacketCount = 64;
-    gSocStartupConfig.unk30 = settings->unk24[2];
+    gSocStartupConfig.mtu = settings->unk24[2];
     gSocStartupConfig.streamRecvBufferSize = settings->unk24[3];
     return SOCL_Startup(&gSocStartupConfig);
 }

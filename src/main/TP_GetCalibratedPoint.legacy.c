@@ -1,7 +1,4 @@
-#include "game/touch_panel.h"
-
-extern TpWork gTpWork;
-extern TpCalibration gTpCalibration; /* at 0x18 in gTpWork, under its own address */
+#include "game/touch_driver.h"
 
 /* A reading in pixels, kept on the screen. Without a calibration the reading stays as it is. */
 void TP_GetCalibratedPoint(TouchSample *result, const TouchSample *raw) {

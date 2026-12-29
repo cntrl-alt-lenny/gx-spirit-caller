@@ -1,6 +1,5 @@
+#include "game/ov004_setup_state.h"
 #include "ov004_wifi.h"
-
-extern u8 gOv004_WarpStep2Result;
 
 /* React to the connection state: either schedule the next screen, or show the error message and
  * schedule its handler. */

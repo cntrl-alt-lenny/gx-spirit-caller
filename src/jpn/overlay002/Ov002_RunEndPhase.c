@@ -89,7 +89,7 @@ int Ov002_RunEndPhase(void) {
                             if (DUEL.dialogResult) {
                                 Ov002_RequestDiscard(player, 1, 0, 0);
                             } else {
-                                Ov002_DestroySlotByCardId(player, slot, 0, 0);
+                                Ov002_DestroySlotBySourceId(player, slot, 0, 0);
                             }
                             DUEL.phaseSubstep = 0;
                             DUEL.scanIndex++;
@@ -132,7 +132,7 @@ int Ov002_RunEndPhase(void) {
                     if (!skipTurn) {
                         int counter = Ov002_GetSlotCounterBelowLimit((1 - player), slot);
                         if (counter + 1 == Card_GetSlotCounterLimit(id)) {
-                            Ov002_DestroySlotByCardId((1 - player), slot, 0, 0);
+                            Ov002_DestroySlotBySourceId((1 - player), slot, 0, 0);
                         }
                     }
                     DUEL.scanIndex++;
@@ -163,12 +163,12 @@ int Ov002_RunEndPhase(void) {
                             SLOT(other, slot).card.id = 0;
                             if (Ov002_CanOpposingCardDestroySlot(
                                         targetPlayer, targetSlot, EKIBYO_DRAKMORD, slot, 1)) {
-                                result = Ov002_DestroySlotByCardId(targetPlayer, targetSlot,
+                                result = Ov002_DestroySlotBySourceId(targetPlayer, targetSlot,
                                         other != targetPlayer, EKIBYO_DRAKMORD);
                             }
                             SLOT(other, slot).card.id = EKIBYO_DRAKMORD;
                             if (result) {
-                                Ov002_ReturnSlotToHandByCardId(other, slot, 0, 0);
+                                Ov002_ReturnSlotToHandBySourceCardId(other, slot, 0, 0);
                             }
                         }
                     }
@@ -188,7 +188,7 @@ int Ov002_RunEndPhase(void) {
                             (player ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_SET_STEEL_SCORPION_COUNT,
                             slot, counter - 1, 0);
                     if (!skipTurn && counter - 1 == 0) {
-                        Ov002_DestroySlotByCardId(player, slot, 1, 0);
+                        Ov002_DestroySlotBySourceId(player, slot, 1, 0);
                         DUEL.scanIndex++;
                         return 0;
                     }

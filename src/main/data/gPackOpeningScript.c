@@ -1,9 +1,7 @@
 /* gPackOpeningScript: the script of a pack that opens and its cards (Ov008_StartOpeningScript). */
+#include "game/picture_scripts.h"
 #include "game/script_lists.h"
 #include "game/script_objects.h"
-
-extern u32 gPackOpeningModelCommands0[];
-extern u32 gPackOpeningModelCommands1[];
 
 ScriptList2 gPackOpeningScript = {
     {

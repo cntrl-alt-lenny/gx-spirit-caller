@@ -1,10 +1,7 @@
 /* gPackInfoScript: the script that Ov006_ShowPackInfo opens. */
+#include "game/picture_scripts.h"
 #include "game/script_lists.h"
 #include "game/script_objects.h"
-
-extern u32 gPackInfoModel0Commands[];
-extern u32 gPackInfoModel1Commands[];
-extern u32 gPackInfoModel2Commands[];
 
 ScriptList3 gPackInfoScript = {
     {

@@ -1,11 +1,8 @@
+#include "../game/gs_service_data.h"
 #include "../game/gs_sockets.h"
 #include <runtime/stdio.h>
 #include <runtime/string.h>
 #include "../game/datagrams.h"
-
-extern char gGsGameName[];
-extern signed char gGsAvailabilityHostOverride[];
-extern char gGsAvailabilityHostFormat[];
 
 void Gs_StartAvailabilityCheck(char *name) {
     char hostName[0x40];

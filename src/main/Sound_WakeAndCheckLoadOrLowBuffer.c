@@ -1,13 +1,12 @@
+#include "game/sound_threads.h"
 #include "game/sound_load.h"
 #include "game/sound_playback.h"
 #include <nitro/os_sync.h>
 
-extern struct OSThread gSoundLoaderThread;
-
-int Sound_WakeAndCheckLoadOrLowBuffer(int lock) {
+int Sound_WakeAndCheckLoadOrLowBuffer(int wakeLoader) {
     int r;
 
-    if (lock != 0) {
+    if (wakeLoader != 0) {
         OS_WakeupThreadDirect(&gSoundLoaderThread);
     }
     r = Sound_GetPendingWork();

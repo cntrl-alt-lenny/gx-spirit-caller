@@ -24,7 +24,7 @@ int Ov002_ResolveSetSpellFromDeck(Ov002Effect *effect) {
     case 126: {
         Ov002CardWord *key;
         if (Card_GetIcon(Ov002_GetChosenListCard()->id) == 2) {
-            Ov002_DestroySlotByCardId(effect->player, FIELD_SLOT, 0, 0);
+            Ov002_DestroySlotBySourceId(effect->player, FIELD_SLOT, 0, 0);
             EFFECTS.targetIndex = 10;
         } else {
             EFFECTS.targetIndex = Ov002_FindFreeSpellZone(effect->player);

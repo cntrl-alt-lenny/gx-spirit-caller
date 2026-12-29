@@ -1,7 +1,5 @@
+#include "../game/gt2_data.h"
 #include "../game/datagrams.h"
-
-extern char gGt2SocketAssertText[];
-extern char gGt2CallbackFileName[];
 
 /* Offers the game a datagram from an address without a connection. Returns 0 if the socket was
  * freed. */

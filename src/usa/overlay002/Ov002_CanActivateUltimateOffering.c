@@ -2,12 +2,6 @@
 #include "../game/ov002_activation.h"
 #include "../game/ov002_summon_rules.h"
 
-/* This label starts at the copy flags of the first link. */
-extern struct {
-    u16 : 6, copy : 9, : 1;
-    char rest[sizeof(Ov002Effect) - sizeof(u16)];
-} gOv002_ChainLinks_CopyFlags[];
-
 /* Subtract consecutive uses of this copy from the number of playable monsters in hand. */
 int Ov002_CanActivateUltimateOffering(Ov002Effect *effect) {
     int allowedPhase;

@@ -1,5 +1,3 @@
-#include "nitro/vec.h"
-
 /* game/library_objects.h: objects of the Wi-Fi, list and heap, 2D, 3D and sound libraries in main.
  *
  * From our own matched code. Plain C types only, because our files define u32 in two ways.
@@ -7,6 +5,8 @@
 #ifndef GAME_LIBRARY_OBJECTS_H_
 #define GAME_LIBRARY_OBJECTS_H_
 
+#include "game/joint_scale_cache.h"
+#include <nitro/vec.h>
 #include <nitro/fs.h>
 
 /* ---- Lists and heaps ---------------------------------------------------------------------- */
@@ -40,10 +40,15 @@ extern SndStreamChannel gNNS_SndStrmChannels[16];
 /* The start of every heap. */
 typedef struct FndHeapHead {
     unsigned int signature; /* 'EXPH', 'FRMH' */
-    unsigned char unk04[0x14];
+    FndLink link;
+    FndList children;
     void *start;            /* 0x18: of the memory the heap hands out */
     void *end;              /* 0x1c */
-    unsigned int flags;     /* 0x20: the low byte is the caller's option */
+    union {
+        unsigned int flags; /* 0x20 */
+        volatile unsigned int optionWord;
+        struct { volatile unsigned int option : 8; unsigned int : 24; };
+    };
 } FndHeapHead;              /* 0x24 bytes */
 
 #define FND_EXPHEAP_SIGNATURE 0x45585048u /* 'EXPH' */
@@ -409,15 +414,21 @@ typedef void (*G3dSbcCallback)(G3dRenderState *state);
 #define G3D_JOINT_SCALE_ONE 0x01
 #define G3D_JOINT_ROT_ZERO 0x02
 #define G3D_JOINT_TRANS_ZERO 0x04
-#define G3D_JOINT_UNK10_ONE 0x08 /* the three values of unk10 are all 1.0 */
-#define G3D_JOINT_UNK1C_ONE 0x10
+#define G3D_JOINT_SCALE_FACTOR_ONE 0x08
+#define G3D_JOINT_INVERSE_PARENT_SCALE_ONE 0x10
 
 /* The transform of one joint (node), as its animations leave it. */
 typedef struct {
     int flags;          /* G3D_JOINT_... */
     int scale[3];       /* 0x04 */
-    int unk10[3];       /* 0x10 */
-    int unk1c[3];       /* 0x1c */
+    union {
+        struct {
+            int scaleFactor[3]; /* Si3d uses the parent scale, Maya its reciprocal. */
+            int inverseParentScale[3];
+        };
+        ScalePair parent; /* 0x10, copied from the parent cache by GetJointScaleSi3d */
+        Vec3 parentInverse; /* GetJointScaleMaya copies only the inverse here */
+    };
     union { int rotation[9]; Vec3 axes[3]; };    /* 0x28: three axes */
     int translation[3]; /* 0x4c */
 } G3dJointResult;       /* 0x58 bytes */
@@ -518,14 +529,34 @@ struct G3dRenderState {
     unsigned int tmpVisibilityResult;
 }; /* 0x188 bytes */
 
-/* The part of gG3dGlobal that these files use. */
+/* GlbInit writes the last word at 0x260. Some matrices also have their own labels. */
 typedef struct {
-    unsigned char unk00[0x94];
-    unsigned int diffAmb;     /* 0x94: taken where a material does not give its own */
-    unsigned int specEmi;     /* 0x98 */
-    unsigned int polygonAttr; /* 0x9c */
-    unsigned char unka0[0x5c];
-    unsigned int flags; /* 0xfc: bits 0 and 1 say how the camera is split between the matrices */
+    union {
+        unsigned int words[0x100 / 4];
+        struct {
+            unsigned int matrixCommands;
+            unsigned int projectionMode;
+            int projectionMatrix[16]; /* 0x08 */
+            unsigned int cameraMode;
+            int cameraMatrix[12];     /* 0x4c */
+            unsigned int lightVectorCommands;
+            unsigned int lightVectors[4];
+            unsigned int materialCommands;
+            unsigned int diffAmb;     /* 0x94: taken where a material does not give its own */
+            unsigned int specEmi;     /* 0x98 */
+            unsigned int polygonAttr; /* 0x9c */
+            unsigned int viewport;
+            unsigned int lightColourCommands;
+            unsigned int lightColours[4];
+            unsigned int modelCommands;
+            int modelRotation[9];     /* 0xbc */
+            Vec3 basePosition;
+            union { Vec3 baseScale; struct { int scaleX, scaleY, scaleZ; }; };
+            unsigned int texImageParam;
+            unsigned int flags; /* 0xfc: bits 0 and 1 say how the camera is split between the matrices */
+        };
+    };
+    unsigned int tail[]; /* 0x100 */
 } G3dGlobal;
 
 /* A texture resource as the binding functions use it. */
@@ -606,7 +637,7 @@ typedef struct SndSeqPlayer {
     SndFader fader;        /* 0x1c: volume, 8 fraction bits */
     unsigned char status;  /* 0x2c: SND_SEQPLAYER_... */
     unsigned char started; /* 0x2d: the command tag was processed */
-    unsigned char unk2e;
+    unsigned char paused;
     unsigned char startPending; /* 0x2f */
     unsigned int commandTag;    /* 0x30 */
     unsigned short seqType;     /* 0x34: 1 sequence, 2 sequence archive */
@@ -702,7 +733,10 @@ struct SndArcStrmPlayer {
     } flags;          /* 0x110 */
     int unk114;       /* the player is stopped when this is 0 */
     int prepared;     /* 0x118: a requested start waits for this (guess) */
-    unsigned char unk11c[0x34];
+    unsigned char unk11c[4];
+    int channelRefs;    /* 0x120: FreeChannel frees the channels on the last release */
+    unsigned char unk124[0x28];
+    int *unk14c;        /* FreePlayer clears the word it points to */
     int unk150;       /* cleared when a fade out begins */
     int initialVolume;  /* 0x154: 0 to 127, an index into gSndVolumeTenthDb */
     int decibel;        /* 0x158: the volume last set, in tenths of a decibel */

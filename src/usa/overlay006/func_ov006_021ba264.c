@@ -673,7 +673,7 @@ checkTime:
     if (newRows) {
         Ov006_UpdateListCards(page);
         Ov006_DrawListRows(page);
-        gSharedState.unk01c = 1;
+        gSharedState.finishLoads = 1;
     }
     if (newCounts) {
         Ov006_DrawKindCounts(page);

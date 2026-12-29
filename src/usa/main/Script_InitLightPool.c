@@ -7,14 +7,14 @@
 typedef struct {
     ScriptLightSet *entries;
     int count;
-} Pool;
+} ScriptLightPool;
 
-Pool gScriptLightPool = { 0 };
+ScriptLightPool gScriptLightPool = { 0 };
 
 int Script_InitLightPool(int count) {
-    Pool *pool = &gScriptLightPool;
+    ScriptLightPool *pool = &gScriptLightPool;
 
-    Fill32(0, pool, sizeof(Pool));
+    Fill32(0, pool, sizeof(ScriptLightPool));
     pool->count = count;
     if (pool->entries == 0) {
         int size = pool->count * sizeof(ScriptLightSet);
@@ -26,7 +26,7 @@ int Script_InitLightPool(int count) {
 }
 
 int Script_FreeLightPool(void) {
-    Pool *pool = &gScriptLightPool;
+    ScriptLightPool *pool = &gScriptLightPool;
 
     if (pool->entries != 0) {
         Memory_FreeBlock(pool->entries);
@@ -36,7 +36,7 @@ int Script_FreeLightPool(void) {
 }
 
 ScriptLightSet *Script_CreateLightSet(const void *value) {
-    Pool *pool = &gScriptLightPool;
+    ScriptLightPool *pool = &gScriptLightPool;
     ScriptLightSet *slot;
     int i;
 

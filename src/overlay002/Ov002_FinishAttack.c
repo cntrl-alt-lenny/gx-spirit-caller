@@ -1,3 +1,4 @@
+#include "game/ov002_player_fields.h"
 #include "game/ov002_battle.h"
 #include "game/ov002_chain.h"
 #include "game/ov002_attack.h"
@@ -8,10 +9,8 @@
 #include "game/ov002_slot_effects.h"
 #include "game/ov002_slot_stats.h"
 
-extern char gOv002_Duel_BattlePosition[]; /* Position. */
-extern char gOv002_Duel_SlotCounter[]; /* Counter. */
-#define POSITION(row, slot) (*(u16 *)(gOv002_Duel_BattlePosition + (row) + SLOT_OFFSET(slot)))
-#define COUNTER(row, slot) (*(int *)(gOv002_Duel_SlotCounter + (row) + SLOT_OFFSET(slot)))
+#define POSITION(row, slot) (*(u16 *)((char *)gOv002_Duel_BattlePosition + (row) + SLOT_OFFSET(slot)))
+#define COUNTER(row, slot) (*(int *)((char *)gOv002_Duel_SlotCounter + (row) + SLOT_OFFSET(slot)))
 #define CARD_AT(row, slot) (((Ov002Player *)((char *)&DUEL + (row)))->slots[slot].card)
 #define ENABLED(row, slot) EFFECT_ACTIVE(ACTIVE(row, slot), FLAGS(row, slot))
 
@@ -66,10 +65,10 @@ int Ov002_FinishAttack(int player) {
             }
         }
         if (Ov002_SlotHasEffectKind(otherPlayer, BATTLE.otherSlot, 0x18cd, 4)) {
-            Ov002_DestroySlotByCardId(otherPlayer, BATTLE.otherSlot, 1, 0x18cd);
+            Ov002_DestroySlotBySourceId(otherPlayer, BATTLE.otherSlot, 1, 0x18cd);
         }
         if (Ov002_SlotHasEffectKind(player, BATTLE.slot, 0x18cd, 4)) {
-            Ov002_DestroySlotByCardId(player, BATTLE.slot, 1, 0x18cd);
+            Ov002_DestroySlotBySourceId(player, BATTLE.slot, 1, 0x18cd);
         }
         switch (attacker->id) {
         case 0x1441:
@@ -95,7 +94,7 @@ int Ov002_FinishAttack(int player) {
                     Ov002_TryTriggerEffect(SLOT_TRIGGER(player, BATTLE.slot, attacker->id),
                             (u16)attacker->packed, 0);
                 } else {
-                    Ov002_DestroySlotByCardId(player, BATTLE.slot, 0, 0);
+                    Ov002_DestroySlotBySourceId(player, BATTLE.slot, 0, 0);
                 }
             }
             break;
@@ -199,7 +198,7 @@ int Ov002_FinishAttack(int player) {
                         Ov002_TryTriggerEffect(SLOT_TRIGGER(otherPlayer, BATTLE.otherSlot, target->id),
                                 (u16)target->packed, 0);
                     } else {
-                        Ov002_DestroySlotByCardId(otherPlayer, BATTLE.otherSlot, 0, 0);
+                        Ov002_DestroySlotBySourceId(otherPlayer, BATTLE.otherSlot, 0, 0);
                     }
                 }
                 break;

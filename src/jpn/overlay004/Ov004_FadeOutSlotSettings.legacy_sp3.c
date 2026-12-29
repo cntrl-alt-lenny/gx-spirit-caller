@@ -1,7 +1,7 @@
 #include "ov004_wifi.h"
 
 void Ov004_FadeOutSlotSettings(void) {
-    if (Ov004_IsFading(UI_TOP)) {
+    if (Ov004_IsFadeOrDelayRunning(UI_TOP)) {
         return;
     }
     Ov004_StartFade(UI_FADE_TO_WHITE, UI_TOP, UI_BG0, 8);

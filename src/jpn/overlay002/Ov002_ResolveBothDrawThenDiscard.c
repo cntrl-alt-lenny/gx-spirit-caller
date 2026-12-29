@@ -1,17 +1,16 @@
+#include "../game/ov002_effect.h"
 #include "../game/ov002_chain_state.h"
 #include "../game/ov002_duel.h"
 #include "../game/ov002_events.h"
 #include "../game/ov002_piles.h"
 #include "../game/ov002_request.h"
 
-struct Obj { u16 pad; u16 player:1; u16 :15; };
-
-int Ov002_ResolveBothDrawThenDiscard(struct Obj *self) {
+int Ov002_ResolveBothDrawThenDiscard(Ov002Effect *self) {
     int player = gOv002_Duel.turnPlayer ^ gOv002_Chain.resolveValue;
     switch (gOv002_Chain.resolveResult) {
     case 0x80:
-        Ov002_DrawCards(self->player, 1);
-        Ov002_DrawCards(1 - self->player, 1);
+        Ov002_QueueEffectDraw(self->player, 1);
+        Ov002_QueueEffectDraw(1 - self->player, 1);
         return 0x7f;
     case 0x7f:
         gOv002_Chain.resolveValue = 0;

@@ -7,14 +7,14 @@
 typedef struct {
     ScriptEffect *entries;
     int count;
-} Pool;
+} ScriptEffectPool;
 
-Pool gScriptEffectPool = { 0 };
+ScriptEffectPool gScriptEffectPool = { 0 };
 
 int Script_InitEffectPool(int count) {
-    Pool *pool = &gScriptEffectPool;
+    ScriptEffectPool *pool = &gScriptEffectPool;
 
-    Fill32(0, pool, sizeof(Pool));
+    Fill32(0, pool, sizeof(ScriptEffectPool));
     pool->count = count;
     if (pool->entries == 0) {
         int size = pool->count * sizeof(ScriptEffect);
@@ -27,7 +27,7 @@ int Script_InitEffectPool(int count) {
 }
 
 int Script_FreeEffectPool(void) {
-    Pool *pool = &gScriptEffectPool;
+    ScriptEffectPool *pool = &gScriptEffectPool;
 
     if (pool->entries != 0) {
         Memory_FreeBlock(pool->entries);
@@ -38,7 +38,7 @@ int Script_FreeEffectPool(void) {
 }
 
 ScriptEffect *Script_CreateEffect(const void *value) {
-    Pool *pool = &gScriptEffectPool;
+    ScriptEffectPool *pool = &gScriptEffectPool;
     ScriptEffect *slot;
     int i;
 

@@ -1,6 +1,5 @@
+#include "../game/peer_text.h"
 #include "../game/buddy_service.h"
-
-extern char gGpiPeerLogNamePr[];
 
 /* Sends the waiting messages of a peer in turn, while nothing else is being sent to it. */
 int Gpi_FlushPeerQueue(GpConnection **connection, GpPeer *peer) {

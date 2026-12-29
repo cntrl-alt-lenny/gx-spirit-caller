@@ -37,7 +37,7 @@ void Ov004_StepMove(void) {
         Ov004_StepMoveExchange();
         break;
     case 11:
-        Ov004_SetMoveSent();
+        Ov004_SetMoveDone();
         break;
     case 16:
         gOv004_MoveWork->timer = 0;

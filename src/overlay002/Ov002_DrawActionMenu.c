@@ -1,10 +1,11 @@
+#include "game/ov002_board_selection.h"
+#include "game/ov002_position.h"
+#include "game/ov002_view.h"
 #include "game/ov002_oam.h"
 #include "game/scene2d.h"
 #include "game/ov002_buttons.h"
 #include "game/card_text.h"
 #include "game/ov002_field_selection.h"
-
-typedef struct { int x, y; } Point;
 
 #define ATTR01_POSITION_MASK (ATTR01_X(-1) | ATTR01_Y(-1))
 #define ATTR01_SHAPE_MASK 0xc000c000
@@ -25,11 +26,8 @@ enum {
 };
 enum { ICON_WIDTH = 12, BUTTON_WIDTH = 25, SCREEN_WIDTH = 256 };
 
-extern Ov002BoardView gOv002_BoardView;
-/* A label 0x500 bytes into gOv002_BoardView; the original reads the board's cursor through it. */
-extern struct { char pad0[0x90]; Ov002Selection cursor; } data_ov002_022d1910;
 extern void MTX_SetScale22_(int *matrix, int a, int b);
-extern void Ov002_GetBoardPosition(Point *out, Ov002BoardEntries *board, int player, int area, int index);
+extern void Ov002_GetBoardPosition(Ov002Point *out, Ov002BoardEntries *board, int player, int area, int index);
 
 static inline void SetPosition(Sprite *sprite, int x, int y) {
     sprite->attr01 = (sprite->attr01 & ~ATTR01_POSITION_MASK) | ATTR01_Y(y) | ATTR01_X(x);
@@ -48,7 +46,7 @@ void Ov002_DrawActionMenu(Ov002ButtonPanel *menu) {
     int edgeX, edgeY;
     Ov002BoardLocation location;
     Sprite sprite;
-    Point card, position;
+    Ov002Point card, position;
     int matrix[4];
 
     for (i = 0; i < ACTION_BUTTONS; i++) {

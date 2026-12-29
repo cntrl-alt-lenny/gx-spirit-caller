@@ -1,3 +1,4 @@
+#include "game/ov002_card_word.h"
 #include "game/ov002_command.h"
 #include "game/ov002_prompt.h"
 #include "game/ov002_turn.h"
@@ -9,7 +10,6 @@
 #include "game/ov002_records.h"
 #include "game/ov002_slot_stats.h"
 
-extern Ov002CardWord gOv002_MovingCard;
 extern unsigned int Card_GetLevel(int id);
 extern int Card_IsToken(int id);
 
@@ -66,7 +66,7 @@ void Ov002_CommandMoveCardFromSlot(void) {
             Ov002_AddToActiveCardCounters(0, SKULL_INVITATION, 1 << (card->player << 3));
             Ov002_AddToActiveCardCounters(1, SKULL_INVITATION, 1 << (card->player << 3));
             if (Card_IsMonster(card->id)) {
-                Ov002_SetActiveCardFlag5(1 - card->player, COFFIN_SELLER);
+                Ov002_MarkActiveRowCardsForTrigger(1 - card->player, COFFIN_SELLER);
             }
         }
         switch (targetArea) {

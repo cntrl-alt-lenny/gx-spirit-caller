@@ -1,3 +1,4 @@
+#include "game/gx_banks.h"
 #include "game/system_start.h"
 #include "game/vram_banks.h"
 
@@ -15,8 +16,6 @@ typedef unsigned int u32;
 #define REG_VRAMCNT_G (*(u8 *)0x04000246)
 #define REG_VRAMCNT_H (*(u8 *)0x04000248)
 #define REG_VRAMCNT_I (*(u8 *)0x04000249)
-
-extern u16 gGxVramLockId;
 
 /* Turns off the banks of one use (`held`, bit 0 for bank A up to bit 8 for bank I), unlocks them
  * and returns which they were. */

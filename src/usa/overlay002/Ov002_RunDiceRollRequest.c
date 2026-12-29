@@ -51,7 +51,7 @@ int Ov002_RunDiceRollRequest(void) {
             return 1;
         }
         Ov002_QueueShowCardEffect(player, DICE_RE_ROLL);
-        Ov002_AddPlayerEffect(player, DICE_RE_ROLL, 2, 0);
+        Ov002_QueueAddPlayerEffect(player, DICE_RE_ROLL, 2, 0);
         DUEL.requestState = 0;
         return 0;
     }

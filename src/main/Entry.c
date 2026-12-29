@@ -1,6 +1,7 @@
 /* Entry sets up separate stacks for supervisor, IRQ and system modes.
  * It hands control to main with lr set to 0xffff0000. */
 
+#include "game/irq_callback.h"
 #include "game/runtime_state.h"
 #include "game/prototypes.h"
 
@@ -9,9 +10,6 @@ extern void INITi_CpuClear32(int value, void *dst, int size);
 extern void MIi_UncompressBackward(int count);
 extern void do_autoload(void);
 extern void OS_IrqHandler(void);
-
-extern char gDtcmStart[];
-extern char BuildInfo[];
 
 asm void Entry(void) {
     nofralloc

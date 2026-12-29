@@ -1,6 +1,5 @@
+#include "game/script_assets.h"
 #include "game/script_commands.h"
-
-extern ScriptModelData gEffectModelData[];
 
 u32 gBattleCutInCardSetupCommands[] = {
     SC_WAIT_UNTIL(OPERAND_NUMBER, SC_EQ, 3, 2),

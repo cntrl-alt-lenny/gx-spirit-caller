@@ -78,7 +78,7 @@ extern CardFunction Ov002_CanActivateRemoveFromGraveOrField;
 extern CardFunction Ov002_CanActivateTributeSelf;
 extern CardFunction Ov002_CanActivateOwnBattleWithHandCost;
 extern CardFunction Ov002_CanActivateMainPhaseOneDiscardOnce;
-extern CardFunction Ov002_CanActivateSummonFromListIfFlagClear;
+extern CardFunction Ov002_CanListSummonIfNoSpecialSummonMark;
 extern CardFunction Ov002_CanActivateSelfTributeWithTwoCounters;
 extern CardFunction Ov002_CanActivateSetSelfFaceDown;
 extern CardFunction Ov002_CanActivateCallOfTheMummy;
@@ -119,7 +119,7 @@ extern CardFunction Ov002_CanActivateSendSelfForThreeInGrave;
 extern CardFunction Ov002_CanActivateDiscardSpellWithFreeZone;
 extern CardFunction Ov002_CanActivateDiscardOncePerTurn;
 extern CardFunction Ov002_CanActivateShiftingShadows;
-extern CardFunction Ov002_CanActivateSendUmiWithHandOption;
+extern CardFunction Ov002_CanSendUmiWithHandCardsOrFieldTargets;
 extern CardFunction Ov002_CanActivateRemoveByStoredCount;
 extern CardFunction Ov002_CanActivateSummonWithDeckAndSpellCost;
 extern CardFunction Ov002_CanActivateWingedKuribohLV10;
@@ -127,7 +127,7 @@ extern CardFunction Ov002_CanActivateListSummonWithSpellDiscard;
 extern CardFunction Ov002_CanActivateReplyToTargetWithHandCost;
 extern CardFunction Ov002_CanActivateOnceWithSlotCounter;
 extern CardFunction Ov002_CanActivateTributeEquippedForSummon;
-extern CardFunction Ov002_CanActivateOnceInAttackWithFlag19Clear;
+extern CardFunction Ov002_CanUseOnceInAttackWithoutDamageMark;
 extern CardFunction Ov002_CanActivateOnceWithDeck;
 extern CardFunction Ov002_CanActivateWithThreeHarpiesOnce;
 extern CardFunction Ov002_CanActivateMausoleumOfTheEmperor;
@@ -148,7 +148,7 @@ extern CardFunction Ov002_ResolveDestroyOnTwoOfThreeHeads;
 extern CardFunction Ov002_ResolveUltimateOffering;
 extern CardFunction Ov002_ResolveDestroyAgainByGraveIncrease;
 extern CardFunction Ov002_ResolveCathedralOfNobles;
-extern CardFunction Ov002_ResolveApplySelfEffectPer300;
+extern CardFunction Ov002_ResolveGain300AttackPerRemovedCard;
 extern CardFunction Ov002_ResolveApplyKindFiveToFittingSlots;
 extern CardFunction Ov002_ResolveNegateFromActiveSource;
 extern CardFunction Ov002_ResolveReturnSelfAndSummonFirstChoice;
@@ -177,7 +177,7 @@ extern CardFunction Ov002_ResolveSummonStoredFusion;
 extern CardFunction Ov002_ResolveSummonTwoDeckChoices;
 extern CardFunction Ov002_ResolveTossThenSelectDestruction;
 extern CardFunction Ov002_ResolveShiftingShadows;
-extern CardFunction Ov002_ResolveSendFittingSlotsAndHandToGrave;
+extern CardFunction Ov002_ResolveSendSlotsAndBothHandsToGrave;
 extern CardFunction Ov002_ResolveClearCountersAfterDestruction;
 extern CardFunction Ov002_ResolveWingedKuribohLV10;
 extern CardFunction Ov002_ResolveSparkBlaster;
@@ -235,7 +235,7 @@ const CardEffect gOv002_PlayerStartedEffects[224] = {
     { 0x146f, Ov002_ResolveCathedralOfNobles, Ov002_FitsSlotSendSpecifiedOwnMonster, Ov002_CanActivateCathedralOfNobles, Ov002_StartCathedralOfNobles, 0 },
     { 0x1476, Ov002_ResolveSpecialSummonFromHand, 0, Ov002_CanActivateSummonFromHandList, 0, 0 },
     { 0x147f, Ov002_ResolveDestroyFittingSlots, Ov002_FitsSlotSpecialSummonedMonster, Ov002_CanActivateJowgenTheSpiritualist, Ov002_StartJowgenTheSpiritualist, 0 },
-    { 0x1482, Ov002_ResolveApplySelfEffectPer300, 0, Ov002_CanActivateRemoveFromGraveOrField, Ov002_StartRemoveFromFieldOrGrave, 0 },
+    { 0x1482, Ov002_ResolveGain300AttackPerRemovedCard, 0, Ov002_CanActivateRemoveFromGraveOrField, Ov002_StartRemoveFromFieldOrGrave, 0 },
     { 0x148c, Ov002_ResolveNegateAndDestroyEffect, 0, Ov002_CanActivateSpellTrapResponse, Ov002_StartTributeSelf, 0 },
     { 0x1490, Ov002_ResolveSkullLair, Ov002_FitsSlotSkullLair, Ov002_CanActivateRemoveMonstersByLevel, Ov002_StartSkullLair, 0 },
     { 0x149c, Ov002_ResolveFusionSummon, 0, Ov002_CanActivateFusionFromList, 0, 0 },
@@ -249,8 +249,8 @@ const CardEffect gOv002_PlayerStartedEffects[224] = {
     { 0x14d7, Ov002_ResolveApplyEffectToSelf, 0, Ov002_CanActivateOwnBattleWithHandCost, Ov002_StartChooseAndDiscardHandCard, 0 },
     { 0x14dc, Ov002_ResolveApplyEffectToSelf, 0, Ov002_CanActivateMainPhaseOneDiscardOnce, Ov002_StartMarkUseAndPayDiscardCost, 0 },
     { 0x14de, Ov002_ResolveTheDragonsBead, 0, Ov002_CanActivateTheDragonsBead, Ov002_StartOfferEffectAndApplyCost, 0 },
-    { 0x1507, Ov002_ResolveReturnSelfAndSummonFirstChoice, 0, Ov002_CanActivateSummonFromListIfFlagClear, 0, 0 },
-    { 0x1508, Ov002_ResolveReturnSelfAndSummonFirstChoice, 0, Ov002_CanActivateSummonFromListIfFlagClear, 0, 0 },
+    { 0x1507, Ov002_ResolveReturnSelfAndSummonFirstChoice, 0, Ov002_CanListSummonIfNoSpecialSummonMark, 0, 0 },
+    { 0x1508, Ov002_ResolveReturnSelfAndSummonFirstChoice, 0, Ov002_CanListSummonIfNoSpecialSummonMark, 0, 0 },
     { 0x1517, Ov002_ResolveRoyalOppression, 0, Ov002_CanActivateRoyalOppression, Ov002_StartOfferEffectAndApplyCost, 0 },
     { 0x1527, Ov002_ResolveSetSelfFaceDownDefence, 0, Ov002_CanActivateSetSelfFaceDown, Ov002_StartMarkSelfSetThisTurn, 0 },
     { 0x1528, Ov002_ResolveSetSelfAndShuffleMonsters, 0, Ov002_CanActivateSetSelfFaceDown, Ov002_StartMarkSelfSetThisTurn, 0 },
@@ -367,7 +367,7 @@ const CardEffect gOv002_PlayerStartedEffects[224] = {
     { 0x18c6, Ov002_ResolveChangeTargetControl, Ov002_FitsSlotTakeControlTarget, Ov002_CanActivateDiscardSpellWithFreeZone, Ov002_StartMarkUseAndDiscardSpell, Ov002_ChooseFieldTarget },
     { 0x18c9, Ov002_ResolveDestroyTarget, Ov002_FitsSlotFaceUpTargetByCardRule, Ov002_CanActivateDiscardOncePerTurn, Ov002_StartMarkUseAndPayDiscardCost, Ov002_ChooseFieldTarget },
     { 0x18d2, Ov002_ResolveShiftingShadows, Ov002_FitsSlotShiftingShadows, Ov002_CanActivateShiftingShadows, Ov002_StartPayLifePointsAndMarkUse, 0 },
-    { 0x18e8, Ov002_ResolveSendFittingSlotsAndHandToGrave, Ov002_FitsSlotDestroyExceptOwnFieldAndSource, Ov002_CanActivateSendUmiWithHandOption, Ov002_StartSendFieldSpell, 0 },
+    { 0x18e8, Ov002_ResolveSendSlotsAndBothHandsToGrave, Ov002_FitsSlotDestroyExceptOwnFieldAndSource, Ov002_CanSendUmiWithHandCardsOrFieldTargets, Ov002_StartSendFieldSpell, 0 },
     { 0x18f0, Ov002_ResolveRevealTargetBriefly, Ov002_FitsSlotTargetOpposingSetCard, Ov002_CanActivateOncePerTurn, Ov002_StartMarkOncePerTurn, Ov002_ChooseFieldTarget },
     { 0x18f8, Ov002_ResolveClearCountersAfterDestruction, Ov002_FitsSlotDestroyOtherSpellTrap, Ov002_CanActivateRemoveByStoredCount, Ov002_StartRemoveChosenGraveCards, Ov002_ChooseDistinctFieldTargets },
     { 0x1900, Ov002_ResolveSummonDeckChoiceByPosition, 0, Ov002_CanActivateSummonWithDeckAndSpellCost, Ov002_StartMarkUseAndDiscardSpell, 0 },
@@ -395,7 +395,7 @@ const CardEffect gOv002_PlayerStartedEffects[224] = {
     { 0x19d8, Ov002_ResolveSummonNamedListChoice, 0, Ov002_CanActivateTributeEquippedForSummon, Ov002_StartTributeEquipAndMonster, 0 },
     { 0x19f1, Ov002_ResolveSetSelfFaceDownDefence, 0, Ov002_CanActivateSetSelfFaceDown, Ov002_StartMarkSelfSetThisTurn, 0 },
     { 0x19f3, Ov002_ResolveDestroyTarget, Ov002_FitsSlotDestroyOtherSpellTrap, Ov002_CanActivateWithDiscardCost, Ov002_StartDiscardCost, Ov002_ChooseFieldTarget },
-    { 0x1a02, Ov002_ResolveRemoveTargetKeepingEffects, Ov002_FitsSlotOpposingMonsterTarget, Ov002_CanActivateOnceInAttackWithFlag19Clear, Ov002_StartMarkOncePerTurn, Ov002_ChooseFieldTarget },
+    { 0x1a02, Ov002_ResolveRemoveTargetKeepingEffects, Ov002_FitsSlotOpposingMonsterTarget, Ov002_CanUseOnceInAttackWithoutDamageMark, Ov002_StartMarkOncePerTurn, Ov002_ChooseFieldTarget },
     { 0x1a04, Ov002_ResolveDestinyHeroDiamondDude, 0, Ov002_CanActivateOnceWithDeck, Ov002_StartMarkOncePerTurn, 0 },
     { 0x1a06, Ov002_ResolveApplyPlayerEffect, 0, 0, Ov002_StartTributeSelf, 0 },
     { 0x1a09, Ov002_ResolveDestroyTarget, Ov002_FitsSlotDestroyOpposingAttackTarget, Ov002_CanActivateDiscardOncePerTurn, Ov002_StartMarkUseAndPayDiscardCost, Ov002_ChooseFieldTarget },

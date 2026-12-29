@@ -33,7 +33,7 @@ extern void Ov000_StartCameraMove(int x, int y, int z);
 extern void Ov000_StepCameraMove(void);
 
 /* The path, ov000_core.h */
-extern void Ov000_ReservePathPoints(CurvePath *path, int capacity);
+extern void Ov000_ResetAndAllocatePathPoints(CurvePath *path, int capacity);
 extern void Ov000_AppendPathPoint(CurvePath *path, const Vec3 *point, int duration);
 extern void Ov000_FindPathTangents(CurvePath *path);
 extern void Ov000_SmoothPathTangents(CurvePath *path);
@@ -332,8 +332,8 @@ typedef struct {
     int unk1f64[2];
     int unk1f6c;                    /* a script starts with 0; nothing uses it that is known */
     int loopSound;                  /* 0x1f70: it goes on until it is stopped */
-    u32 ambienceTime : 10;          /* 0x1f74: frames to the next one */
-    u32 ambience : 8;               /* BIRDS_... */
+    u32 birdCallDelay : 10;         /* 0x1f74: frames to the next one */
+    u32 birdAmbience : 8;           /* BIRDS_... */
     u32 fromFile : 1;               /* loaded by Ov000_RunScriptFile */
     u32 isDone : 1, isPaused : 1;
     u32 speaker : 2;                /* a bit for each portrait that talks */
@@ -459,8 +459,8 @@ extern void Ov012_LoadBackground(int view);
 /* Sounds of a place: some at random intervals, or one that goes on and on. */
 /* The birds are guesses from the places on the map: the harbour by day, the forest at night. */
 enum { BIRDS_NONE, BIRDS_SEAGULLS, BIRDS_OWLS };        /* sounds 0xc1 and 0xc4 and the next */
-extern void Ov000_SetAmbience(u32 ambience);
-extern void Ov000_UpdateAmbience(void);
+extern void Ov000_SetBirdAmbience(u32 birdAmbience);
+extern void Ov000_UpdateBirdAmbience(void);
 extern void Ov000_PlayLoopSound(int sound);
 extern void Ov000_StopLoopSound(void);
 
@@ -503,7 +503,7 @@ extern void SysWork_SetTimeSlot(int slot);            /* sets it */
 extern void SysWork_StartDayAtTimeZero(void);
 extern int Scene_GetDefaultBgVariant(int place, int area);  /* the variant of a picture: always 1 */
 extern void OS_Halt(void);
-extern int Ov011_GetPlayerPicture(int *area, int *spot);    /* the picture for the player's place */
+extern int Ov011_GetMapLocationPicture(int *area, int *spot);    /* map location picture */
 extern void Ov011_ShowPicture(int atOnce);
 extern void Ov011_PlacePeople(void);
 extern void Ov011_EnterAreaAt(int area, int x, int y);
@@ -729,7 +729,7 @@ extern u32 Ov000_GetWindowStyle(void);
 extern u32 Ov000_GetTimeBarHeight(void);
 extern u32 Ov000_IsWindowOpen(void);
 extern u32 Ov000_IsTextRunning(void);
-extern int Ov000_IsTextDone(void);
+extern int Ov000_IsTextWaitOver(void);
 extern int Ov000_HasTextLeft(void);
 extern void Ov000_StartWindowWave(int width, int frames);
 extern void Ov000_SetMenuLoader(void (*load)(int size));

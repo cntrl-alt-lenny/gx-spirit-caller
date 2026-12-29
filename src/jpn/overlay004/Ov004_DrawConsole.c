@@ -1,7 +1,5 @@
+#include "../game/ov004_strings.h"
 #include "../game/ov004_core.h"
-
-extern char gOv004_PathChrNTj[], gOv004_PathChrNTe[], gOv004_PathChrHaisin[];
-extern char gOv004_PathEditN[], gOv004_PathEdit000n[];
 
 /* One row of the list. Its picture and texts are loaded only when it has changed. */
 void Ov004_DrawConsole(int index) {
@@ -18,24 +16,24 @@ void Ov004_DrawConsole(int index) {
     if (kind) {
         if (memcmp(&scene->drawn[slot], row, sizeof(ListRow)) != 0) {
             if (kind >= ROW_FIRST_CARD) {
-                Text_SetLanguage(row->language);
+                Text_SetWidthModeForLanguage(row->language);
                 Ov004_LoadConsolesText(slot + 1, (char *)row->name.text, 128);
                 scene->isRowOldGame[slot] = 0;
             } else if (kind == ROW_OLD_GAME) {
-                Text_SetLanguage(row->oldGame.language);
+                Text_SetWidthModeForLanguage(row->oldGame.language);
                 Ov004_LoadConsolesText(slot + 1, (char *)row->oldGame.name, 128);
                 scene->isRowOldGame[slot] = 1;
             } else if (kind == ROW_BUSY) {
                 if (scene->isRowOldGame[slot]) {
-                    Text_SetLanguage(row->oldGame.language);
+                    Text_SetWidthModeForLanguage(row->oldGame.language);
                     Ov004_LoadConsolesText(slot + 1, (char *)row->oldGame.name, 128);
                 } else {
-                    Text_SetLanguage(row->language);
+                    Text_SetWidthModeForLanguage(row->language);
                     Ov004_LoadConsolesText(slot + 1, (char *)row->name.text, 128);
                     scene->isRowOldGame[slot] = 0;
                 }
             } else {
-                Text_SetLanguage(row->language);
+                Text_SetWidthModeForLanguage(row->language);
                 Ov004_LoadConsolesText(slot + 1, (char *)row->name.text, 128);
                 scene->isRowOldGame[slot] = 0;
             }
@@ -74,7 +72,7 @@ void Ov004_DrawConsole(int index) {
             GraphicsLoad_Run(&portrait);
             Memory_Free(file);
         }
-        Text_SetLanguage(gSave.language);
+        Text_SetWidthModeForLanguage(gSave.language);
         top = index * ROW_HEIGHT;
         y = top + 36;
         sprite.attr01 = ATTR01_Y(y - scene->scroll) | ATTR01_PORTRAIT | ATTR01_X(scene->slide + 9);

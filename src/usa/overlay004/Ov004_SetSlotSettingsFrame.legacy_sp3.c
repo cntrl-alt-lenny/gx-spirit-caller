@@ -1,6 +1,5 @@
+#include "../game/ov004_values.h"
 #include "ov004_wifi.h"
-
-extern const u8 gOv004_SlotSettingsFrameCells[][3];
 
 void Ov004_SetSlotSettingsFrame(int a, int b, int c) {
     u16 xs[5] = { gOv004_SlotSettingsItemArea.x, gOv004_SlotSettingsYesArea.x,

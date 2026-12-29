@@ -2,14 +2,12 @@
  * server. If it bears no user name yet, write ours to it and read it back until it is there; then
  * the login ID is ours for good and the login starts again with it. If the profile already bears a
  * name, the login ID belongs to somebody else: try another one. */
+#include "../game/dwc_login_state.h"
 #include "../game/buddy_profiles.h"
 #include "../game/dwc_account.h"
 #include "../game/dwc_login.h"
 #include "../game/dwc_session.h"
 #include <runtime/string_compare.h>
-
-extern int gDwcLoginCallbackArg;                   /* argument of gDwcLoginAuthCallback */
-extern DwcAuthCallback gDwcLoginAuthCallback;       /* goes on after the authentication */
 
 void DwcLogin_HandleProfileReply(GpConnection **gp, GpProfileReply *profile, void *arg) {
     char newName[DWC_USER_NAME_SIZE];

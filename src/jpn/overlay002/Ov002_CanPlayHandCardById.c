@@ -3,7 +3,7 @@
 #include "../game/ov002_effect.h"
 #include "../game/ov002_selection.h"
 
-int Ov002_CanPlayHandCardById(int side, int slot, int id) {
+int Ov002_CanPlayHandCardById(int side, int handIndex, int id) {
     Ov002Effect card = {0};
     Ov002CardWord *flags;
     u16 index;
@@ -11,7 +11,7 @@ int Ov002_CanPlayHandCardById(int side, int slot, int id) {
     card.id = id;
     card.player = (u16)side;
     card.slot = HAND;
-    flags = &player->hand[slot];
+    flags = &player->hand[handIndex];
     index = flags->index * 2 + flags->player;
     card.copy = index;
     card.event = 0;

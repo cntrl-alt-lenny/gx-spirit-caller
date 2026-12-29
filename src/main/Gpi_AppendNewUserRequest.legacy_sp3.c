@@ -1,18 +1,8 @@
+#include "game/profile_text.h"
+#include "game/gs_service_data.h"
+#include "game/profile_login_text.h"
 #include "game/gs_encoding.h"
 #include "game/buddy_service.h"
-
-extern char gGpiNewUserTag[];    /* \newuser\ */
-extern char gGpiNewUserEmailKey[];    /* \email\ */
-extern char gGpiNewUserNickKey[];    /* \nick\ */
-extern char gGpiPasswordEncKey[];    /* \passwordenc\ */
-extern char gGpiProductIdKey[];    /* \productid\ */
-extern char gGpiGameNameKey[];    /* \gamename\ */
-extern char gGsGameName[];    /* the name of the game for the service */
-extern char gGpiNamespaceIdKey[];    /* \namespaceid\ */
-extern char gGpiLoginUniqueNickKey[];    /* \uniquenick\ */
-extern char gGpiCdKeyEncKey[];    /* \cdkeyenc\ */
-extern char gGpiRequestIdOneField[];    /* \id\1 */
-extern char gGpiRequestFinalTag[];    /* \final\ */
 
 #define SCRAMBLE_SEED 0x79707367
 

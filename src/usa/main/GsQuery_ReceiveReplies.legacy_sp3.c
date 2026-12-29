@@ -32,7 +32,7 @@ void GsQuery_ReceiveReplies(GsQuery *query, int fromReplySocket) {
         buffer.binary[len] = 0;
         for (server = query->active.head; server != 0; server = server->next) {
             if ((fromReplySocket && (server->listFlags & GS_ENTRY_UNK10) &&
-                 server->unk10 == from.address) ||
+                 server->replyAddress == from.address) ||
                 (server->address == from.address && (server->port == from.port || fromReplySocket)) ||
                 (server->address == query->publicAddress &&
                  (server->listFlags & GS_ENTRY_PRIVATE_ADDRESS) &&

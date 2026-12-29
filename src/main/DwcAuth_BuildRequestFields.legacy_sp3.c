@@ -1,11 +1,8 @@
+#include "game/dwc_net_check_data.h"
+#include "game/dwc_auth_text.h"
 #include "game/buddy_service.h"
 #include "game/runtime_string.h"
 #include "game/dwc_http.h"
-
-extern int gDwcNetCheck_IsRedirected;
-extern int gDwcAuthSendIsWfc;
-extern char gDwcAuthAcctCreateAction[], gDwcAuthActionKey[], gDwcAuthLoginAction[], gDwcAuthGsbrcdKey[];
-extern char gDwcAuthIsWfcValue[], gDwcAuthIsWfcKey[], gDwcAuthIngameNameKey[];
 
 /* Adds the form fields of a login request: "acctcreate" without a user id, else "login" with the
  * game's code. Returns 0, or a status of the login. */

@@ -5,8 +5,8 @@
 
 extern int Card_GetSlotCounterLimit(int id);
 
-/* Queues an increment or a reset. The reset is left out only if Ov002_GetSlotCounterBelowLimit
- * gives 0; it is queued when that gives -1, for example at the limit. */
+/* A zero counter limit skips both operations. Skip a requested reset only when
+ * Ov002_GetSlotCounterBelowLimit returns 0. */
 void Ov002_QueueIncrementOrResetSlotCounter(int player, int slot, int increment) {
     int limit = Card_GetSlotCounterLimit(Ov002_GetSlotCardId(player, slot));
 

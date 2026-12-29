@@ -174,7 +174,7 @@ void Ov002_DispatchCommand(void) {
         Ov002_CommandUpdateEffectNode();
         return;
     case DUEL_CMD_CLEAR_SLOT_FLAG_ONE:
-        Ov002_CommandClearSlotFlagOne();
+        Ov002_CommandClearPendingActivation();
         return;
     case DUEL_CMD_SET_SLOT_COUNTER:
         Ov002_CommandSetSlotCounter();

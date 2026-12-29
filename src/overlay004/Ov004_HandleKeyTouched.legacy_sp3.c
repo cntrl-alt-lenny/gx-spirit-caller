@@ -1,6 +1,5 @@
+#include "game/ov004_values.h"
 #include "ov004_wifi.h"
-
-extern int gOv004_FunctionKeySounds[];
 
 /* Stylus press on the on-screen keyboard. Remembers which key was touched first, or -1; keys that
  * are switched off only make the error sound. */

@@ -1,6 +1,5 @@
+#include "../game/cps_data.h"
 #include "../game/cps.h"
-
-extern u16 gCpsLastLocalPort;
 
 u16 CPS_SocGetEport(void) {
     int found;

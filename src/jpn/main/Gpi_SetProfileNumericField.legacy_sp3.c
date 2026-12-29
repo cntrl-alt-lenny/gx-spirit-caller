@@ -1,34 +1,10 @@
+#include "../game/profile_text.h"
 #include <runtime/stdio.h>
 
 struct GpConnection;
 extern int Gpi_AppendUserUpdateField(struct GpConnection **connection, char *key, char *value);
 extern int Gpi_AppendProfileUpdateField(struct GpConnection **connection, char *key, char *value);
 extern void Gpi_SetErrorString(void *context, char *message);
-extern char gGpiProfileNumberFormat[];
-extern char gGpiInvalidInfoError[];
-extern char gGpiZipCodeKey[];
-extern char gGpi_SexMaleValue[];
-extern char gGpiSexFemale[];
-extern char gGpiSexUnknownValue[];
-extern char gGpi_SexKey[];
-extern char gGpIcqUinKey[];
-extern char gGpiPicKey[];
-extern char gGpiOccKey[];
-extern char gGpiIndKey[];
-extern char gGpiIncKey[];
-extern char gGpiMarKey[];
-extern char gGpiChcKey[];
-extern char gGpiI1Key[];
-extern char gGpiInvalidZipCodeError[];
-extern char gGpiInvalidSexError[];
-extern char gGpiCpuBrandIdKey[];
-extern char gGpiCpuSpeedKey[];
-extern char gGpiMemoryKey[];
-extern char gGpiVideoCard1RamKey[];
-extern char gGpiVideoCard2RamKey[];
-extern char gGpiConnectionIdKey[];
-extern char gGpiConnectionSpeedKey[];
-extern char gGpiHasNetworkKey[];
 int Gpi_SetProfileNumericField(struct GpConnection **self, int key, int value) {
     char buf[16];
     int result;

@@ -1,9 +1,8 @@
+#include "../game/sound_memory.h"
 #include "../game/file_io.h"
 #include <nnsys/snd_arc_info.h>
 #include "../game/library_objects.h"
 #include "../game/sound.h"
-
-extern int gSoundArchiveRomOffset;
 
 int Sound_ReadArchiveFile(int *romBase, unsigned int id, char *dst, int size, int offset,
         int fileOffset) {

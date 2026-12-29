@@ -1,4 +1,4 @@
-extern char gGsHashFileName[], gGsHashTableAssertText[], gGsHashFnAssertText[], gGsHashCompFnAssertText[], gGsHashElemSizeAssertText[], gGsHashBucketCountAssertText[], gGsHashBucketsAssertText[];
+#include "../game/hash_table_text.h"
 #include "../game/buddy_service.h"
 
 HashTable *GsHash_CreateTable(int elemSize, int count, int capacity, HashFunction hash,

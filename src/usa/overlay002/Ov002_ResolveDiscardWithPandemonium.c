@@ -1,7 +1,6 @@
+#include "../game/ov002_duel_labels.h"
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_request.h"
-
-extern char gOv002_Duel_FieldZoneFaceUp[]; /* faceUp of the first player's field zone */
 
 /* If this card's player has a face-up Pandemonium, the other player discards three cards at
  * random. */

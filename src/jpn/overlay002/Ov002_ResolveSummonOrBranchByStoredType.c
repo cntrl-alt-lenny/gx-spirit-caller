@@ -18,7 +18,7 @@ int Ov002_ResolveSummonOrBranchByStoredType(Ov002Effect *effect, Ov002Effect *pr
     int handIndex;
 
     if (effect->category == OFF_FIELD_TRIGGER) {
-        handIndex = Ov002_FindInHandById(effect->player, effect->id);
+        handIndex = Ov002_FindInHandByName(effect->player, effect->id);
         if (handIndex < 0) {
             return 0;
         }
@@ -30,7 +30,7 @@ int Ov002_ResolveSummonOrBranchByStoredType(Ov002Effect *effect, Ov002Effect *pr
         }
         Ov002_StartSpecialSummonAskPosition(effect->player, &DUEL.players[effect->player & 1].hand[handIndex], 1,
                 effect->id << 16);
-        Ov002_AddPlayerEffect(effect->player, effect->id, 1, (unsigned short)effect->value);
+        Ov002_QueueAddPlayerEffect(effect->player, effect->id, 1, (unsigned short)effect->value);
         return 0;
     }
     if (Card_GetType(effect->value) == CARD_TYPE_SPELL) {

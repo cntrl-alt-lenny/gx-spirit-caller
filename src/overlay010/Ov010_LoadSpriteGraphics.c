@@ -1,8 +1,7 @@
+#include "game/ov010_palette.h"
+#include "game/ov010_values.h"
 #include "game/sprite_palette.h"
 #include "game/ov010_core.h"
-
-extern int gOv010_ImageProxy[9];
-extern SpritePaletteLocation gOv010_PaletteProxy;
 
 /* Loads the pictures and colours of the sprites; engine is VRAM_2D_MAIN or VRAM_2D_SUB. */
 void Ov010_LoadSpriteGraphics(int engine, int pictureOffset, int paletteOffset) {

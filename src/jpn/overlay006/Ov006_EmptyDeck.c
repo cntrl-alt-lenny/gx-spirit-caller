@@ -4,7 +4,7 @@
 int Ov006_EmptyDeck(CardStore *store) {
     int i;
 
-    Ov006_FillTrunk(store);
+    Ov006_ResetListsAndFillTrunk(store);
     for (i = 0; i < LISTS; i++) {
         Ov006_RebuildList(store, i);
     }

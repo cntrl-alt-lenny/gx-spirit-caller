@@ -5,9 +5,6 @@ enum {
     STEP_INIT, STEP_FINISH, STEP_OPEN_CARDS, STEP_CLOSE_CARDS, STEP_CARDS, STEP_END
 };
 
-extern CardScene gOv006_LimitListScene;
-extern SceneStep gOv006_LimitListSteps[];
-
 int Ov006_RunLimitListScene(void) {
     SceneStep step = gOv006_LimitListSteps[gOv006_LimitListScene.step];
 
@@ -26,7 +23,7 @@ int Ov006_InitLimitList(void) {
     GameText_Load(gSave.language);
     Text_LoadFonts(FONTS);
     Text_LoadFontsTo(FONT_IN_MEMORY, gOv006_FontMemory, FONT_MEMORY_SIZE);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     Ov006_InitStoreForLimitList(&gOv006_CardStore);
     Sound_PlayMusic(MUSIC, 1, 0, -1);
     gOv006_LimitListScene.step = STEP_OPEN_CARDS;

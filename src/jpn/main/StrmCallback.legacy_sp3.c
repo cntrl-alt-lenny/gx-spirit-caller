@@ -1,9 +1,7 @@
+#include "../game/sound_player_data.h"
 #include "../game/sound_capture.h"
 #include "../game/library_objects.h"
 
-extern SndStreamChannel gNNS_SndStrmChannels[16];
-
-extern void *gSndStrmBufferPointers[];
 extern int _u32_div_f(int a, int b);
 
 void StrmCallback(SndStrm *strm, int status) {

@@ -1,27 +1,8 @@
+#include "../game/touch_driver.h"
 #include "../game/pxi_callbacks.h"
 #include <nitro/pxi.h>
 
-#include "../game/touch_panel.h"
-
 #define TOUCH_TAG 6
-
-typedef struct {
-    void (*callback)(int, int, int);
-    TouchSample sample;
-    unsigned short index;
-    unsigned short frequency;
-    TouchSample *samples;
-    unsigned short count;
-    unsigned short pad16;
-    TpCalibration calibration;
-    unsigned short calibrated;
-    unsigned short status;
-    unsigned short errors;
-    unsigned short pendingRequests;
-} TouchInput;
-
-extern unsigned short gTpInitialized;
-extern TouchInput gTpWork;
 
 /* Wait until the other processor can handle touch requests before installing our callback. */
 void TP_Init(void) {
@@ -30,7 +11,7 @@ void TP_Init(void) {
     }
     gTpInitialized = 1;
     PXI_Init();
-    gTpWork.status = 0;
+    gTpWork.samplingStatus = 0;
     gTpWork.pendingRequests = 0;
     gTpWork.index = 0;
     gTpWork.callback = 0;

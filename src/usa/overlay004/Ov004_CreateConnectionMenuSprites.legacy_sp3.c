@@ -1,7 +1,6 @@
+#include "../game/ov004_setup_geometry.h"
+#include "../game/ov004_values.h"
 #include "ov004_wifi.h"
-
-extern const UiPoint gOv004_ConnectionSpritePositions[];
-extern const u8 gOv004_ConnectionStatusCells[];
 
 void Ov004_CreateConnectionMenuSprites(void) {
     int type;

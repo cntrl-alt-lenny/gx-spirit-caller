@@ -16,8 +16,8 @@ char *SOCLi_InitSocket(Socket *socket, SocketSettings *settings) {
                                        &settings->recv);
         cursor = SOCLi_InitSocketBuffer(cursor, &socket->cps.recvBuffer,
             settings->recvBufferSize);
-        cursor = SOCLi_InitSocketBuffer(cursor, &socket->cps.unk50,
-            settings->unk08);
+        cursor = SOCLi_InitSocketBuffer(cursor, &socket->cps.extraRecvBuffer,
+            settings->extraRecvBufferSize);
         recvPipe->datagramBytesLimit = settings->datagramBytesLimit;
         recvPipe->readers.head = recvPipe->readers.tail = 0;
     }

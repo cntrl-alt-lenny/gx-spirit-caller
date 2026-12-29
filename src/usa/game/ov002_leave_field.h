@@ -10,7 +10,7 @@ int Ov002_CanRemoveSlotFromPlay(int player, int slot, int unusedCardId);
 /* Tokens cannot go to the Graveyard. */
 int Ov002_CanSlotGoToGrave(int player, int index);
 int Ov002_Destroy1914Without1784(void);
-int Ov002_DestroyBackRowWithout173C(void);
+int Ov002_DestroyBackRow1760Or1765Without173C(void);
 int Ov002_DestroyEndPhaseMonsters(u32 turnPlayer, int effectId);
 void Ov002_DestroyLinkedSlotsByKind(int player, int slot, int kind);
 void Ov002_DestroyMatchingEquips(unsigned player, int slot, int cardId, int destroyNext);
@@ -18,10 +18,10 @@ void Ov002_DestroyMatchingEquips(unsigned player, int slot, int cardId, int dest
 int Ov002_DestroyNegatedSlot(Ov002Effect *effect, int player, int slot);
 int Ov002_DestroyNewerDuplicateMonster(int id);
 int Ov002_DestroySlot(Ov002Effect *effect, int player, int slot);
-int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
+int Ov002_DestroySlotBySourceId(int player, int slot, int opposing, int sourceCardId);
 int Ov002_DestroySlotToDeckOrExtra(Ov002Effect *effect, int player, int slot);
 int Ov002_DestroySlots(Ov002Effect *effect, int mask);
-unsigned int Ov002_DestroySlotsByCardId(int player, int cardId, int mask);
+unsigned int Ov002_DestroySlotsBySourceCardId(int player, int sourceCardId, int mask);
 int Ov002_DestroyValidTargetSlots(Ov002Effect *effect);
 /* Only disable the slot if it still holds this copy. */
 void Ov002_DisableSlotCopyAndShowNegation(int player, int area, int copy);
@@ -38,14 +38,15 @@ int Ov002_RemoveSlotsFromPlay(Ov002Effect *effect, int mask, int flags);
 int Ov002_ReturnSlotToDeck(Ov002Effect *effect, int player, int slot);
 /* Fusion Monsters return to the Extra Deck. */
 int Ov002_ReturnSlotToDeckBottom(Ov002Effect *effect, int player, int slot);
-int Ov002_ReturnSlotToDeckByCardId(int player, int slot, int opposingEffect, u16 cardId);
+int Ov002_ReturnSlotToDeckBySourceId(int player, int slot, int opposingEffect, u16 sourceCardId);
 int Ov002_ReturnSlotToHand(Ov002Effect *effect, int player, int slot);
-int Ov002_ReturnSlotToHandByCardId(int player, int slot, int opposingEffect, u16 cardId);
+int Ov002_ReturnSlotToHandBySourceCardId(int player, int slot, int opposingEffect, u16 sourceCardId);
 int Ov002_ReturnSlotToOpposingDeck(Ov002Effect *effect, int player, int slot);
 int Ov002_ReturnSlotsToDeck(Ov002Effect *effect, int mask);
 int Ov002_ReturnSlotsToHand(Ov002Effect *effect, int mask);
 int Ov002_SendSlotToGrave(Ov002Effect *effect, int player, int slot);
-int Ov002_SendSlotToGraveByCardId(int player, int slot, int opposingEffect, unsigned short cardId);
+int Ov002_SendSlotToGraveBySourceCardId(int player, int slot, int opposingEffect,
+    unsigned short sourceCardId);
 int Ov002_SendSlotWithoutSourceId(Ov002Effect *effect, int player, int slot);
 int Ov002_SendSlotsToGrave(Ov002Effect *effect, int mask);
 void Ov002_SendSlotsWithoutSourceId(Ov002Effect *effect, int mask);

@@ -1,12 +1,12 @@
 /* FS_LoadOverlayInfo: read the entry of overlay `id` from the overlay table of the ARM9 (processor
  * 0) or the ARM7, and look up where its file lies. The table comes from memory if gFsArm9OverlayTable or
  * gFsArm7OverlayTable has its place there, otherwise from the card. Returns 0 on failure. */
+#include "../game/file_archives.h"
 #include <nitro/fs.h>
 #include "../game/file_system.h"
 
 #define CARD_OVERLAYS_ARM9 ((const RomRegion *)0x027ffe50)     /* in the copy of the ROM header */
 #define CARD_OVERLAYS_ARM7 ((const RomRegion *)0x027ffe58)
-extern FSArchive gFsRomArchive; /* the archive of the game card */
 extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
 
 int FS_LoadOverlayInfo(FsOverlayInfo *info, int processor, unsigned int id) {

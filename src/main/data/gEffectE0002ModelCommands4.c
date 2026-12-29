@@ -1,8 +1,6 @@
+#include "game/effect_scripts.h"
 #include "game/script_assets.h"
 #include "game/script_commands.h"
-
-extern u32 gEffectE0002MotionCommands[];
-extern u32 gEffectE0002MeshTextureSelectCommands[];
 
 u32 gEffectE0002ModelCommands4[] = {
     SC_JUMP_IF(OPERAND_NUMBER, SC_NE, 45, 0, 0, gEffectE0002ModelCommands4[12]),

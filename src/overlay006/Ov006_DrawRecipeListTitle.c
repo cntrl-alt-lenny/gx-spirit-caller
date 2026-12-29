@@ -5,7 +5,7 @@ int Ov006_DrawRecipeListTitle(RecipePage *page) {
     char *title;
 
     Text_InitArea(&page->text, MAP_COLUMNS, 3);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     Text_SetSpaceWidth(&page->text, 5);
     title = GameText_Get(gOv006_RecipePageKinds[page->purpose].title);
     Text_Draw(&page->text, title, tiles + RECIPE_TITLE_TILE * TILE_SIZE,

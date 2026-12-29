@@ -18,7 +18,7 @@ void Sound_FillStreamBuffers(int arg) {
   if (p != 0) {
    SoundStreamCursor *info = p->cursors;
    if (p->isReady == 0) {
-    if (Sound_IsStreamLoaded(p) != 0) p->isReady = 1;
+    if (Sound_IsStreamHeaderLoaded(p) != 0) p->isReady = 1;
    }
    if ((p->flags & 0x8000) && !(p->flags & 0x2010)) {
     int diff = info->blockCount - info[1].blockCount;

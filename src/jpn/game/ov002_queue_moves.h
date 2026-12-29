@@ -55,7 +55,7 @@ void Ov002_QueueMoveCopyToSlotWithEffects(
 void Ov002_QueueMoveSlot(u16 source, u16 destination);
 int Ov002_QueuePlaceSpellOrTrap(int player, int idx, int flag);
 void Ov002_QueueRemoveFromPlayByDeckCopy(int player, int copy, int flags);
-void Ov002_QueueRemoveFromPlayByDeckId(int player, int cardId, int all, int opposing);
+void Ov002_QueueRemoveFromPlayByNameInDecks(int player, int cardId, int all, int opposing);
 void Ov002_QueueRemoveFromPlayByGraveCopy(int player, void *card, int opposing);
 void Ov002_QueueRemoveFromPlayByGraveCopyWithFlags(int player, void *card, int flags);
 void Ov002_QueueRemoveFromPlayByHandCopy(int player, Ov002CardWord *card, int flags);

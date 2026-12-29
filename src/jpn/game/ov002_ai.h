@@ -2,6 +2,7 @@
 #define GAME_OV002_AI_H_
 
 #include "ov002_ai_state.h"
+#include "ov002_core.h"
 #include "ov002_chain.h"
 
 /* Each half of a target mask covers one player's field. */
@@ -78,5 +79,7 @@ int Ov002_AiUsesCathedralOfNobles(Ov002Effect *effect, Ov002Effect *previous);
 int Ov002_AiUsesControlEquip(Ov002Effect *effect, Ov002Effect *unusedPrevious);
 int Ov002_AiUsesMagicalBlast(Ov002Effect *effect, int unused);
 int Ov002_AiUsesMassSummonFromRemoved(Ov002Effect *effect, Ov002Effect *unusedPrevious);
+
+extern Ov002CardStats gOv002_AiState_BattleStats[2][MONSTER_SLOTS];
 
 #endif /* GAME_OV002_AI_H_ */

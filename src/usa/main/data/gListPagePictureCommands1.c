@@ -1,7 +1,6 @@
+#include "../../game/list_scripts.h"
+#include "../../game/script_assets.h"
 #include "../../game/script_commands.h"
-
-extern u32 gListPagePictureInit[];
-extern ScriptSpriteData gTrunkSprites[];
 
 #define LIST_PICTURE(start, n) { \
         SC_WAIT_UNTIL(OPERAND_NUMBER, SC_BITS_SET, 32, 0x1), \

@@ -30,7 +30,7 @@ int Ov002_ResolveSummonCopiesAfterLifeChange(Ov002Effect *effect) {
             return 0;
         }
         if (effect->id == NIMBLE_MOMONGA || effect->id == 0x136a) {
-            if (Ov002_LacksPlayerEffect1A1B(effect->player) == 0) {
+            if (Ov002_LacksSetBlockingPlayerEffect(effect->player) == 0) {
                 return 0;
             }
         }
@@ -69,7 +69,7 @@ int Ov002_ResolveSummonCopiesAfterLifeChange(Ov002Effect *effect) {
         switch (effect->id) {
         case GIANT_GERM: {
             int side = effect->player;
-            int index = Ov002_FindInDeckById(side, effect->id);
+            int index = Ov002_FindInDeckByName(side, effect->id);
             Ov002_StartSpecialSummon(side, &DUEL.players[side & 1].deck[index], 1, SUMMON_ATTACK,
                     0);
             break;
@@ -77,7 +77,7 @@ int Ov002_ResolveSummonCopiesAfterLifeChange(Ov002Effect *effect) {
         case NIMBLE_MOMONGA:
         case 0x136a: {
             int side = effect->player;
-            int index = Ov002_FindInDeckById(side, effect->id);
+            int index = Ov002_FindInDeckByName(side, effect->id);
             Ov002_StartSpecialSummon(side, &DUEL.players[side & 1].deck[index], 0, SUMMON_DEFENCE,
                     0);
             break;

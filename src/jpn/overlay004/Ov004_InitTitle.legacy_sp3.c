@@ -1,6 +1,5 @@
+#include "../game/ov004_strings.h"
 #include "ov004_wifi.h"
-
-extern char gOv004_PathJbBgHlNcg[];
 
 void Ov004_InitTitle(void) {
     gOv004_Title = Ov004_AllocMemory(TITLE_SIZE, 4);

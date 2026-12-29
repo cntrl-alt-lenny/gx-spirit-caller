@@ -1,10 +1,9 @@
+#include "../game/gx_dma.h"
 #include <nitro/g2.h>
 #include <nitro/mi.h>
 
 typedef unsigned char u8;
 typedef unsigned int u32;
-
-extern int gGxDmaChannel;
 
 void GX_LoadBG3Scr(void *src, int offset, u32 size) {
     u8 *p = (u8 *)G2_GetBG3ScrPtr();

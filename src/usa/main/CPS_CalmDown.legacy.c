@@ -1,9 +1,8 @@
+#include "../game/cps_data.h"
 #include "../game/cps.h"
 #include "../game/cps_threads.h"
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
-
-extern int gCPS_StopMaintenance;
 
 int CPS_CalmDown(void) {
     int saved = OS_DisableIrq();

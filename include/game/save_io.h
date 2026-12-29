@@ -15,7 +15,7 @@ enum { SAVE_SLOTS = 8, SAVE_RECIPES = 50 };
 #define SAVE_ADDRESS(slot) (0x20000 + (slot) * 0x4000)
 
 /* Save_Read and Save_Write reach the save count through the preceding lastMet word. */
-#define SAVE_SEQUENCE SAVE_GLOBALS.puzzle.saveCount
+#define SAVE_SEQUENCE SAVE_GLOBALS.file.saveSequence
 
 extern int Save_GetConsoleLanguage(void);
 extern int Save_Exists(void);
@@ -55,7 +55,7 @@ extern void Save_FindRecipes(void);
 extern void Save_Init(void);
 extern int Save_Read(void);
 extern int Save_ReadRecipe(int slot, NamedDeck *recipe);
-extern void Save_ResetFlags(void);
+extern void Save_ResetLooks(void);
 extern void Save_SetOwnerName(void);
 extern void Save_SetStarterDeck(void);
 extern int Save_Write(void);

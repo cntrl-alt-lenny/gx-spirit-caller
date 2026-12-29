@@ -10,7 +10,7 @@ const char *SOCLi_ReadCPSBuffer(Socket *socket, int *size, u16 *localPort, u16 *
     RecvPipe *recvPipe = socket->recvPipe;
     CpsSocket *cps = recvPipe->pipe.thread.socket;
     int consumed = recvPipe->consumed;
-    int unread = cps->recvLength - consumed;
+    int unread = cps->receiveLength - consumed;
 
     if (unread >= 0) {
         *localPort = cps->localPort;

@@ -1,8 +1,5 @@
+#include "game/http_key_data.h"
 #include "game/cps.h"
-
-extern char gDwcHttpRootKey_VeriSignClass3G2Name[];
-extern int gDwcHttpRootKey_VeriSignClass3G2Exponent;
-extern u8 gDwcHttpRootKey_VeriSignClass3G2Modulus[128];
 
 CpsSslPublicKey gDwcHttpRootKey_VeriSignClass3G2 = {
     gDwcHttpRootKey_VeriSignClass3G2Name, sizeof(gDwcHttpRootKey_VeriSignClass3G2Modulus), gDwcHttpRootKey_VeriSignClass3G2Modulus, 3, (u8 *)&gDwcHttpRootKey_VeriSignClass3G2Exponent,

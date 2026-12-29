@@ -1,10 +1,9 @@
+#include "game/wcm_state.h"
 #include "game/wireless_scan.h"
 #include <nitro/os_irq.h>
 #include <nitro/wcm.h>
 
 #include "game/library_objects.h"
-
-extern WcmWork *gWcmWork;
 
 int WCM_EndSearchAsync(void) {
     int mask = OS_DisableIrq();

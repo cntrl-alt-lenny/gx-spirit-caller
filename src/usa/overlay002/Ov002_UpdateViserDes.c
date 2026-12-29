@@ -16,13 +16,13 @@ void Ov002_UpdateViserDes(int player, int slot, int skip) {
             targetSlot = (u8)((u16)target >> 8);
             Ov002_QueueIncrementOrResetSlotCounter(player, slot, 1);
             if (Ov002_GetSlotCounterBelowLimit(player, slot) + 1 >= 3) {
-                Ov002_QueueRemoveSlotEffectByPair(
+                Ov002_QueueRemoveSlotLinkBySource(
                         targetPlayer, targetSlot, (u16)((u8)player | ((u8)slot << 8)), 1);
                 if (skip == 0) {
                     if (((SLOT(player, slot).flags >> 6) & 1) == 0) {
                         Ov002_QueueCardActivation(player, slot,
                                 SLOT(player, slot).card.index * 2 + SLOT(player, slot).card.player);
-                        Ov002_DestroySlotByCardId(targetPlayer, targetSlot, targetPlayer != player,
+                        Ov002_DestroySlotBySourceId(targetPlayer, targetSlot, targetPlayer != player,
                                 Ov002_GetSlotCardId(player, slot));
                     }
                 }

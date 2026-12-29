@@ -9,7 +9,7 @@ int Ov002_ResolveRoyalWritOfTaxation(Ov002Effect *effect) {
         if (DUEL.players[(1 - effect->player) & 1].handCount == 0) {
             return 0;
         }
-        Ov002_RequestRandomHandChoice(1 - effect->player, 0);
+        Ov002_RequestRandomHandIndexOrRemoval(1 - effect->player, 0);
         return 0x7f;
     case 0x7f: {
         u16 handIndex = DUEL.replyValues[0];
@@ -18,7 +18,7 @@ int Ov002_ResolveRoyalWritOfTaxation(Ov002Effect *effect) {
         int id = card->id;
 
         Ov002_QueueShowHandCard(1 - effect->player, copy);
-        Ov002_AddPlayerEffect(effect->player, effect->id, 0x11, (u16)id);
+        Ov002_QueueAddPlayerEffect(effect->player, effect->id, 0x11, (u16)id);
         return 0;
     }
     }

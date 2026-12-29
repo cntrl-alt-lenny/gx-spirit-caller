@@ -1,7 +1,6 @@
 /* gCardTextViewScript: the script that Ov002_SetCardTextVisible opens. */
+#include "../../game/picture_scripts.h"
 #include "../../game/script_player.h"
-
-extern unsigned int gCardTextViewModelCommands[];
 
 CardTextViewScript gCardTextViewScript = {{
     SCRIPT_BEGIN,

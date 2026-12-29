@@ -22,7 +22,7 @@ int Ov013_UpdateAcademy(void) {
     RoomMenus roomMenus;
     int a, b, c;                        /* each one has several uses; the code only matches so */
     int i;
-    Ov000Task *task;
+    Ov000Button *task;
     char *path;
 
     gOv000_DefaultCamera.flags |= 0x40;
@@ -304,7 +304,7 @@ int Ov013_UpdateAcademy(void) {
         break;
     case STEP_ROOM_MENU:
         if (work->timer >= 30) {
-            roomMenus = gOv013_RoomMenus;
+            roomMenus = gOv013_RoomMenus.entries;
             a = work->roomObject - 1;
             c = roomMenus.menus[a].size;
             if (c == -1) {

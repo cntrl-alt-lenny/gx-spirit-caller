@@ -1,4 +1,5 @@
 struct Ov002ListView;
+#include "../game/ov002_strings.h"
 #include "../game/ov002_dialog.h"
 #include "../game/scene2d.h"
 #include "../game/card_text.h"
@@ -12,10 +13,6 @@ struct Ov002ListView;
 
 typedef unsigned short u16;
 
-extern char gOv002_HandPromptIndexFormat[];
-extern char gOv002_TypeChoiceFormat[];
-extern char gOv002_AttributeChoiceTextFormat[];
-extern char gOv002_DisabledChoiceFormat[];
 extern int Ov002_GetDisplayedListCardId(Ov002Dialog *dialog, int index);
 extern int Ov002_GetDisplayedListSelectionOrder(Ov002Dialog *dialog, int index);
 

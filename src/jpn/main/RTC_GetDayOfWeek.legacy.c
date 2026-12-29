@@ -1,10 +1,6 @@
-typedef struct {
-    int year;
-    int month;
-    int day;
-} Date;
+#include "game/rtc_date.h"
 
-int RTC_GetDayOfWeek(Date *date) {
+int RTC_GetDayOfWeek(RtcDate *date) {
     int y = date->year + 2000;
     int m = date->month - 2;
     int day = date->day;

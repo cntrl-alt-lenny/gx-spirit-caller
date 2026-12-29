@@ -1,6 +1,6 @@
+#include "game/ov004_strings.h"
 #include "game/ov004_core.h"
 
-extern char gOv004_PathEditN[];
 #define REQUEST_PORTRAIT 1                  /* it uses the picture of the second row */
 
 /* The window that says who asks for a connection, with two buttons. */
@@ -19,7 +19,7 @@ void Ov004_DrawRequest(void) {
         if (scene->requestFrames == 0) {
             MIi_CpuCopyFast(scene->windowMap, (char *)G2S_GetBG2ScrPtr() + REQUEST_MAP,
                             REQUEST_MAP_SIZE);
-            Text_SetLanguage(gSharedState.nameLanguages[1]);
+            Text_SetWidthModeForLanguage(gSharedState.nameLanguages[1]);
             Ov004_LoadConsolesText(2, gSharedState_Player1Name, 128);
             OS_SPrintf(path, gOv004_PathEditN, PORTRAIT((int)gSharedState.opponentLooks));
             file = File_Load(path, 4, 0);
@@ -31,7 +31,7 @@ void Ov004_DrawRequest(void) {
             portrait.paletteOffset = -1;
             GraphicsLoad_Run(&portrait);
             Memory_Free(file);
-            Text_SetLanguage(gSave.language);
+            Text_SetWidthModeForLanguage(gSave.language);
             for (i = 0; i < 2; i++) {
                 Ov004_LoadConsolesText(i + 3, GameText_Get(i + TEXT_REQUEST_BUTTONS), 128);
             }

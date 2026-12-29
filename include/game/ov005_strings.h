@@ -1,0 +1,74 @@
+/* Overlay 5 strings. */
+#ifndef GAME_OV005_STRINGS_H_
+#define GAME_OV005_STRINGS_H_
+
+extern char gOv005_PathBottanNcer[20];
+extern char gOv005_PathBottanNanr[20];
+extern char gOv005_PathBottanNcgr[20];
+extern char gOv005_PathBottanNclr[20];
+extern char gOv005_KanaA[12];
+extern char gOv005_KanaI[12];
+extern char gOv005_KanaU[12];
+extern char gOv005_KanaE[12];
+extern char gOv005_KanaO[12];
+extern char gOv005_KanaKa[12];
+extern char gOv005_KanaKi[12];
+extern char gOv005_KanaKu[12];
+extern char gOv005_KanaKe[12];
+extern char gOv005_KanaKo[12];
+extern char gOv005_KanaSa[12];
+extern char gOv005_KanaShi[12];
+extern char gOv005_KanaSu[12];
+extern char gOv005_KanaSe[12];
+extern char gOv005_KanaSo[12];
+extern char gOv005_KanaTa[12];
+extern char gOv005_KanaChi[12];
+extern char gOv005_KanaTsu[16];
+extern char gOv005_KanaTe[12];
+extern char gOv005_KanaTo[12];
+extern char gOv005_KanaNa[8];
+extern char gOv005_KanaNi[8];
+extern char gOv005_KanaNu[8];
+extern char gOv005_KanaNe[8];
+extern char gOv005_KanaNo[8];
+extern char gOv005_KanaHa[16];
+extern char gOv005_KanaHi[16];
+extern char gOv005_KanaFu[16];
+extern char gOv005_KanaHe[16];
+extern char gOv005_KanaHo[16];
+extern char gOv005_KanaMa[8];
+extern char gOv005_KanaMi[8];
+extern char gOv005_KanaMu[8];
+extern char gOv005_KanaMe[8];
+extern char gOv005_KanaMo[8];
+extern char gOv005_KanaYa[12];
+extern char gOv005_KanaNone[4];
+extern char gOv005_KanaYu[12];
+extern char gOv005_KanaYo[12];
+extern char gOv005_KanaRa[8];
+extern char gOv005_KanaRi[8];
+extern char gOv005_KanaRu[8];
+extern char gOv005_KanaRe[8];
+extern char gOv005_KanaRo[8];
+extern char gOv005_KanaWa[8];
+extern char gOv005_KanaWo[8];
+extern char gOv005_KanaN[8];
+extern char gOv005_PathBwTextJ[20];
+extern char gOv005_PathBwIndxJ[20];
+extern char gOv005_PathBwTextE[20];
+extern char gOv005_PathBwIndxE[20];
+extern char gOv005_PathBgUe[20];
+extern char gOv005_PathWfIcons[28];
+extern char gOv005_PathWlIcons[28];
+extern char gOv005_PathBg[16];
+extern char gOv005_PathDialogUnite02[32];
+extern char gOv005_PathCursor01[24];
+extern char gOv005_PathCursor02[24];
+extern char gOv005_PathCursor03[24];
+extern char gOv005_PathTestEditCursor[32];
+extern char gOv005_PathEditCursorE[28];
+extern char gOv005_TextBack[8];
+extern char gOv005_DialogBaseFormat[32];
+extern char gOv005_DialogUniteFormat[48];
+
+#endif

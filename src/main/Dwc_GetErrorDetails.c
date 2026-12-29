@@ -1,7 +1,5 @@
+#include "game/dwc_service_data.h"
 #include "game/dwc_status.h"
-
-extern int gDwcErrorKind;
-extern int gDwcErrorCode;
 
 int Dwc_GetErrorDetails(int *out0, int *out1) {
     if (out0 != 0) {

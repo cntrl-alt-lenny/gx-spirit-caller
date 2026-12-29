@@ -12,7 +12,7 @@ int Ov002_ReturnEndPhaseMonsters(u32 turnPlayer, u16 effectId) {
         player = turnPlayer ^ (scan / MONSTER_SLOTS);
         slot = DUEL.scanIndex % MONSTER_SLOTS;
         if (SLOT(player, slot).card.id != 0 && Ov002_SlotHasEffect(player, slot, effectId) != 0) {
-            if (Ov002_ReturnSlotToHandByCardId(player, slot, 0, effectId) == 0) {
+            if (Ov002_ReturnSlotToHandBySourceCardId(player, slot, 0, effectId) == 0) {
                 Ov002_QueueRemoveSlotEffect(player, slot, effectId, 1);
             }
             DUEL.scanIndex++;

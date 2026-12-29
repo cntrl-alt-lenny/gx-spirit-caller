@@ -1,7 +1,5 @@
+#include "game/ov004_setup_state.h"
 #include "ov004_wifi.h"
-
-extern u8 gOv004_AossFound;
-extern UiTask *gOv004_AossSearchTask;
 
 void Ov004_RunAossSearch(void) {
     Ov004_ReadAossSearchInput();

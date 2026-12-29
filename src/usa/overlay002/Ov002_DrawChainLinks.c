@@ -1,3 +1,4 @@
+#include "game/ov002_position.h"
 #include "../game/ov002_oam.h"
 #include "../game/scene2d.h"
 #include "../game/ov002_markers.h"
@@ -12,15 +13,11 @@
 enum { DIGIT_PICTURES = 0xa480, LINK_PICTURES = 0xb980, LINK_BACK = 0x141 };
 enum { DIGIT_BYTES = 256, LINK_FRAME_BYTES = 1024 };
 
-typedef struct {
-    int x, y;
-} Point;
+extern void Ov002_GetBoardPosition(Ov002Point *out, Ov002BoardEntries *board, int player, int area, int index);
 
-extern void Ov002_GetBoardPosition(Point *out, Ov002BoardEntries *board, int player, int area, int index);
-
-static inline void getPoint(Point *result, Ov002BoardMarkers *self, int player, int area,
+static inline void getPoint(Ov002Point *result, Ov002BoardMarkers *self, int player, int area,
         int index) {
-    Point point;
+    Ov002Point point;
 
     Ov002_GetBoardPosition(&point, &self->entries, player, area, index);
     *result = point;
@@ -33,7 +30,7 @@ static inline u32 placeSprite(int x, int y, u32 shape) {
 /* Draw a number over each card in the chain, once per place. While linkTimer runs, the link just
  * added or taken away has an animation instead; a leaving link plays it mirrored. */
 void Ov002_DrawChainLinks(Ov002BoardMarkers *self) {
-    Point start;
+    Ov002Point start;
     Sprite animation;
     int i = self->linkCount - 1 - (self->linkTimer > 0);
     int frame;
@@ -57,7 +54,7 @@ void Ov002_DrawChainLinks(Ov002BoardMarkers *self) {
     }
     {
         u32 drawnAreas[2] = { 0, 0 };
-        Point position;
+        Ov002Point position;
         Sprite sprite;
 
         for (; i >= 0; i--) {

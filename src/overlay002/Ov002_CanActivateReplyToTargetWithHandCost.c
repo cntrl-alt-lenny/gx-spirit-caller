@@ -7,7 +7,7 @@
 /* Ov002_HasHandCostByCategory accepts only Spell Cards for this kind. */
 enum { HAND_COST_SPELL = 7 };
 
-extern int IsValue12D3Or147E(int card);
+extern int Card_IsNegationException12D3Or147E(int card);
 
 /* Answers an effect that targets this card. The frame of the answered card decides which hand cards
  * can pay the cost; a monster in the back row or the field slot counts as a Spell. */
@@ -18,7 +18,7 @@ int Ov002_CanActivateReplyToTargetWithHandCost(Ov002Effect *effect, Ov002Effect 
     if (previous == 0) {
         return 0;
     }
-    if (IsValue12D3Or147E(previous->id) != 0) {
+    if (Card_IsNegationException12D3Or147E(previous->id) != 0) {
         return 0;
     }
     if (Ov002_CanActivateOncePerTurn(effect, previous) == 0) {

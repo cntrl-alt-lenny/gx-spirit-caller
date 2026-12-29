@@ -1,8 +1,7 @@
+#include "../game/gx_dma.h"
 #include <nitro/mi.h>
 
 typedef unsigned int u32;
-
-extern int gGxDmaChannel;
 
 #define DMA_COPY(src, dst, len) \
     if (gGxDmaChannel != -1 && (len) > 0x30) { \

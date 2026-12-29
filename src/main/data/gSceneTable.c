@@ -1,3 +1,4 @@
+#include "game/scene_labels.h"
 #include "game/scene_names.h"
 #include "game/scene.h"
 
@@ -38,85 +39,49 @@ extern int Scene_RunGetAllCards(void);
 extern int Scene_RunCardFlags(void);
 extern int Scene_RunLanguageSwitch(void);
 
-extern char data_020c3fb8[];
-extern char data_020c4158[];
-extern char data_020c41c8[];
-extern char data_020c3fe4[];
-extern char data_020c4050[];
-extern char data_020c4068[];
-extern char data_020c40d8[];
-extern char data_020c4074[];
-extern char data_020c40f8[];
-extern char data_020c3fa8[];
-extern char data_020c3fd0[];
-extern char data_020c3ffc[];
-extern char data_020c4044[];
-extern char data_020c4080[];
-extern char data_020c408c[];
-extern char data_020c4098[];
-extern char data_020c3fb0[];
-extern char data_020c4020[];
-extern char data_020c402c[];
-extern char data_020c3fd8[];
-extern char data_020c4038[];
-extern char data_020c4168[];
-extern char data_020c41dc[];
-extern char data_020c405c[];
-extern char data_020c3ff0[];
-extern char data_020c41f0[];
-extern char data_020c4108[];
-extern char data_020c41b8[];
-extern char data_020c4014[];
-extern char data_020c4008[];
-extern char data_020c40a8[];
-extern char data_020c40c8[];
-extern char data_020c3fc8[];
-extern char data_020c3fc0[];
-extern char data_020c40b8[];
-
 SceneEntry gSceneTable[] = {
-    { Scene_Run, -1, -1, data_020c3fb8 },
-    { Scene_RunGameReset, -1, -1, data_020c4158 },
+    { Scene_Run, -1, -1, gSceneNameGame },
+    { Scene_RunGameReset, -1, -1, gSceneNameGameReset },
     { Ov004_RunWirelessScene, 4, 1, gSceneNameWireless },
-    { Duel_RunSelectScene, -1, -1, data_020c41c8 },
-    { Duel_RunScene, -1, -1, data_020c3fe4 },
-    { Ov006_RunDeckEditScene, 5, 6, data_020c4050 },
-    { Ov006_RunSideExchangeScene, 5, 6, data_020c4068 },
-    { Ov006_RunTradeListScene, 5, 6, data_020c40d8 },
+    { Duel_RunSelectScene, -1, -1, gSceneNameDuelSelect },
+    { Duel_RunScene, -1, -1, gSceneNameDuel },
+    { Ov006_RunDeckEditScene, 5, 6, gSceneNameDeckEdit },
+    { Ov006_RunSideExchangeScene, 5, 6, gSceneNameSideExchange },
+    { Ov006_RunTradeListScene, 5, 6, gSceneNameTradeList },
     { Ov006_RunDeckTuneScene, 5, 6, gSceneNameDeckTune },
     { Ov006_RunRecipeViewScene, 5, 6, gSceneNameRecipeView },
-    { Ov006_RunLimitListScene, 5, 6, data_020c4074 },
-    { Ov006_RunCardListScene, 5, 6, data_020c40f8 },
-    { Ov001_RunLogoScene, 0, 1, data_020c3fa8 },
+    { Ov006_RunLimitListScene, 5, 6, gSceneNameLimitList },
+    { Ov006_RunCardListScene, 5, 6, gSceneNameCardList },
+    { Ov001_RunLogoScene, 0, 1, gSceneNameLogo },
     { Scene_RunSoundTest, -1, -1, gSceneNameSoundTest },
-    { Ov011_RunMapScene, 11, 1, data_020c3fd0 },
-    { Ov012_RunRoomScene, 12, 1, data_020c3ffc },
-    { Ov013_RunAcademyScene, 13, 1, data_020c4044 },
-    { Ov011_RunScriptScene, 11, 1, data_020c4080 },
-    { Ov008_RunPackShopScene, 8, -1, data_020c408c },
+    { Ov011_RunMapScene, 11, 1, gSceneNameMap },
+    { Ov012_RunRoomScene, 12, 1, gSceneNameRoom },
+    { Ov013_RunAcademyScene, 13, 1, gSceneNameAcademy },
+    { Ov011_RunScriptScene, 11, 1, gSceneNameScript },
+    { Ov008_RunPackShopScene, 8, -1, gSceneNamePackShop },
     { Ov010_RunTutorialScene, 5, 10, gSceneNameTutorial },
-    { Ov010_RunPuzzleScene, 5, 10, data_020c4098 },
-    { Ov015_RunMailScene, 5, 15, data_020c3fb0 },
-    { Ov015_RunSendMailScene, 5, 15, data_020c4020 },
-    { Ov009_RunPasswordScene, 9, -1, data_020c402c },
-    { Ov018_RunTitleScene, 18, -1, data_020c3fd8 },
-    { Ov021_RunCreditsScene, 21, -1, data_020c4038 },
-    { Ov022_RunGameOverScene, 22, -1, data_020c4168 },
-    { Ov019_RunDuelistListScene, 5, 19, data_020c41dc },
-    { Ov014_RunCharaMakeScene, 5, 14, data_020c405c },
-    { Ov020_RunQuizScene, 20, -1, data_020c3ff0 },
-    { Ov020_RunQuizCheckScene, 20, -1, data_020c41f0 },
-    { Ov016_RunFriendMenuScene, 5, 16, data_020c4108 },
+    { Ov010_RunPuzzleScene, 5, 10, gSceneNamePuzzle },
+    { Ov015_RunMailScene, 5, 15, gSceneNameMail },
+    { Ov015_RunSendMailScene, 5, 15, gSceneNameSendMail },
+    { Ov009_RunPasswordScene, 9, -1, gSceneNamePassword },
+    { Ov018_RunTitleScene, 18, -1, gSceneNameTitle },
+    { Ov021_RunCreditsScene, 21, -1, gSceneNameCredits },
+    { Ov022_RunGameOverScene, 22, -1, gSceneNameGameOver },
+    { Ov019_RunDuelistListScene, 5, 19, gSceneNameDuelistList },
+    { Ov014_RunCharaMakeScene, 5, 14, gSceneNameCharaMake },
+    { Ov020_RunQuizScene, 20, -1, gSceneNameQuiz },
+    { Ov020_RunQuizCheckScene, 20, -1, gSceneNameQuizCheck },
+    { Ov016_RunFriendMenuScene, 5, 16, gSceneNameFriendMenu },
     { Ov017_RunClosetScene, 5, 17, gSceneNameCloset },
-    { Ov007_RunEffectViewerScene, 5, 7, data_020c41b8 },
-    { Ov004_RunWifiScene, 4, 1, data_020c4014 },
-    { Ov004_RunWifiSettingsScene, 4, 1, data_020c4008 },
-    { Scene_RunFriendFill, -1, -1, data_020c40a8 },
+    { Ov007_RunEffectViewerScene, 5, 7, gSceneNameEffectViewer },
+    { Ov004_RunWifiScene, 4, 1, gSceneNameWifi },
+    { Ov004_RunWifiSettingsScene, 4, 1, gSceneNameWifiSettings },
+    { Scene_RunFriendFill, -1, -1, gSceneNameFriendFill },
     { Ov006_RunClearSaveScene, 5, 6, gSceneNameSaveOnClear },
-    { Scene_RunSaveReset, -1, -1, data_020c40c8 },
-    { Scene_RunSave, -1, -1, data_020c3fc8 },
-    { Scene_RunLoad, -1, -1, data_020c3fc0 },
+    { Scene_RunSaveReset, -1, -1, gSceneNameSaveReset },
+    { Scene_RunSave, -1, -1, gSceneNameSave },
+    { Scene_RunLoad, -1, -1, gSceneNameLoad },
     { Scene_RunGetAllCards, -1, -1, gSceneNameGetAllCards },
     { Scene_RunCardFlags, -1, -1, gSceneNameCardFlags },
-    { Scene_RunLanguageSwitch, -1, -1, data_020c40b8 },
+    { Scene_RunLanguageSwitch, -1, -1, gSceneNameLanguageSwitch },
 };

@@ -17,13 +17,13 @@ int Ov002_CanActivateValkyrionTheMagnaWarrior(Ov002Effect *effect) {
     if (Ov002_CanSpecialSummon(actingPlayer) == 0) {
         return 0;
     }
-    if (Ov002_CountInGrave(actingPlayer, ALPHA_THE_MAGNET_WARRIOR) == 0) {
+    if (Ov002_CountInGraveByExactId(actingPlayer, ALPHA_THE_MAGNET_WARRIOR) == 0) {
         return 0;
     }
-    if (Ov002_CountInGrave(actingPlayer, BETA_THE_MAGNET_WARRIOR) == 0) {
+    if (Ov002_CountInGraveByExactId(actingPlayer, BETA_THE_MAGNET_WARRIOR) == 0) {
         return 0;
     }
-    if (Ov002_CountInGrave(actingPlayer, GAMMA_THE_MAGNET_WARRIOR) == 0) {
+    if (Ov002_CountInGraveByExactId(actingPlayer, GAMMA_THE_MAGNET_WARRIOR) == 0) {
         return 0;
     }
     return 2;

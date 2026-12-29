@@ -1,14 +1,6 @@
 /* Cell animations for the trunk and list menus. */
+#include "../../game/script_asset_files.h"
 #include "../../game/script_assets.h"
-
-extern char gPath_trunk_bottan2_LZncer[];
-extern char gPath_trunk_bottan2_LZnanr[];
-extern char gPath_trunk_bottan2_LZncgr[];
-extern char gPath_trunk_bottan2_LZnclr[];
-extern char gPath_trunk_list_bottan_LZncer[];
-extern char gPath_trunk_list_bottan_LZnanr[];
-extern char gPath_trunk_list_bottan_LZncgr[];
-extern char gPath_trunk_list_bottan_LZnclr[];
 
 /* Packed strings. The descriptors below select the files for each asset. */
 struct {

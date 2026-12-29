@@ -28,7 +28,7 @@ int Gpi_DispatchCallbacks(GpConnection **connection, int operationId) {
                 if (last == item) {
                     last = previous;
                 }
-                Gpi_InvokeCallback(connection, item);
+                Gpi_InvokeAndFreeQueuedCallback(connection, item);
             } else {
                 previous = item;
             }
@@ -48,7 +48,7 @@ int Gpi_DispatchCallbacks(GpConnection **connection, int operationId) {
         c->lastCallback = 0;
         while (item != 0) {
             next = item->next;
-            Gpi_InvokeCallback(connection, item);
+            Gpi_InvokeAndFreeQueuedCallback(connection, item);
             item = next;
         }
     }

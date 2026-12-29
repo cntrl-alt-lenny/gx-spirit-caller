@@ -1,12 +1,10 @@
 struct Ov002BoardView;
+#include "game/ov002_strings.h"
 #include "game/scene2d.h"
 #include "game/ov002_view.h"
 #include "game/ov002_field_selection.h"
 
 enum { MARKER_PICTURE = 0xb980 };           /* as in Ov002_DrawBoardCursor.c */
-
-extern char gOv002_DrawIconPath[];
-extern char gOv002_SelectionCursorPath[];
 
 /* Loads the picture that marks what can be picked: the draw icon when a card has to be drawn, or
  * the cursor for cards and zones. Only the cursor brings its palette. */
@@ -15,7 +13,7 @@ void Ov002_LoadSelectionCursor(struct Ov002BoardView *unused0) {
     void *file;
 
     GraphicsLoad_Init(&load);
-    if (Ov002_IsKind1SelectionActive(&gOv002_ActionMenu.active) != 0) {
+    if (Ov002_IsDrawSelectionActive(&gOv002_ActionMenu.active) != 0) {
         file = File_Load(gOv002_DrawIconPath, 4, 0);
         load.paletteOffset = -1;
     } else {

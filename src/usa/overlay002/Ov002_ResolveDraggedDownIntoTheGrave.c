@@ -30,8 +30,8 @@ int Ov002_ResolveDraggedDownIntoTheGrave(Ov002Effect *effect) {
         return 0x7c;
     case 0x7c:
         Ov002_BeginEventGroup();
-        Ov002_DrawCards(effect->player, 1);
-        Ov002_DrawCards(1 - effect->player, 1);
+        Ov002_QueueEffectDraw(effect->player, 1);
+        Ov002_QueueEffectDraw(1 - effect->player, 1);
         Ov002_EndEventGroup();
         return 0;
     default:

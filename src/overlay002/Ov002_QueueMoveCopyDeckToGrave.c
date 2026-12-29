@@ -1,3 +1,4 @@
+#include "game/ov002_effect.h"
 #include "game/ov002_field.h"
 #include "game/ov002_command_ids.h"
 #include "game/ov002_decision_cards.h"
@@ -14,18 +15,6 @@
 
 #define TYPE_DINOSAUR 9             /* Inferred: Miracle Jurassic Egg asks for it. */
 
-typedef union {
-    u32 packed;
-    struct {
-        u32 copy : 9;
-        u32 player : 1;
-        u32 bit10 : 1;
-        u32 sourcePlayer : 1;
-        u32 area : 4;
-        u32 pad16 : 16;
-    } bits;
-} SentEvent;
-
 extern u32 Card_GetType(int id);
 extern int Card_IsFusion(int id);
 
@@ -35,16 +24,16 @@ void Ov002_QueueMoveCopyDeckToGrave(int player, int copy, int opposingEffect) {
     int owner;
     int id;
     int area;
-    SentEvent event;
+    Ov002PileDeparture event;
 
     id = DUEL.records[copy].id;
     owner = copy & 1;
     area = Card_IsFusion(id) ? EXTRA_DECK : DECK;
-    event.bits.sourcePlayer = player ^ opposingEffect;
-    event.bits.player = player;
-    event.bits.area = GRAVE;
-    event.bits.copy = copy;
-    event.bits.bit10 = 0;
+    event.sourcePlayer = player ^ opposingEffect;
+    event.player = player;
+    event.destination = GRAVE;
+    event.copy = copy;
+    event.bit10 = 0;
 
     /* 0x5c is the grave as the target area, with index 1. Ov002_PlaceCardAt ignores the index for
      * the grave: the card goes to its end. */
@@ -56,7 +45,7 @@ void Ov002_QueueMoveCopyDeckToGrave(int player, int copy, int opposingEffect) {
         Ov002_QueueCardActivation(owner, GRAVE, copy);
         /* fall through */
     case MANTICORE_OF_DARKNESS:
-        Ov002_AddPlayerEffect(owner, (u16)id, 1, (u16)copy);
+        Ov002_QueueAddPlayerEffect(owner, (u16)id, 1, (u16)copy);
         break;
     case PENGUIN_KNIGHT:
     case DESPAIR_FROM_THE_DARK:
@@ -75,7 +64,7 @@ void Ov002_QueueMoveCopyDeckToGrave(int player, int copy, int opposingEffect) {
     case DANDYLION:
         Ov002_TryTriggerEffect(
                 ((owner << 31) & 0x80000000) | SENT_FROM_DECK_TRIGGER | (u16)id,
-                (u16)copy, event.packed);
+                (u16)copy, event.raw);
         break;
     }
     if (Card_GetType(id) == TYPE_DINOSAUR) {
@@ -87,5 +76,5 @@ void Ov002_QueueMoveCopyDeckToGrave(int player, int copy, int opposingEffect) {
             }
         }
     }
-    Ov002_RecordEvent(EVENT_SENT_FROM_DECK, event.packed);
+    Ov002_RecordEvent(EVENT_SENT_FROM_DECK, event.raw);
 }

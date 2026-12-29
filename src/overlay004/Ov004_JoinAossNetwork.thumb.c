@@ -1,10 +1,9 @@
 #pragma thumb on
+#include "game/ov004_aoss_key.h"
+#include "game/ov004_network.h"
+#include "game/ov004_setup_state.h"
 #include "game/wireless_scan.h"
 #include "ov004_aoss.h"
-
-extern AossWepHeader gOv004_AossWepKey;
-extern u8 gOv004_AossWepKeyBytes[];
-extern ClientNetwork gOv004_AossFoundNetwork;
 
 /* Joins a network: looks for its name, then connects to what was found. */
 int Ov004_JoinAossNetwork(AossJoin *join, AossScanList *out) {

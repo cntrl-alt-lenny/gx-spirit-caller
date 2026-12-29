@@ -1,9 +1,8 @@
+#include "game/ov002_duel_labels.h"
 #include "game/ov002_chain.h"
 #include "game/ov002_battle.h"
 #include "game/ov002_card_search.h"
 #include "game/ov002_leave_field.h"
-
-extern char gOv002_BattleSides_CardCopy[]; /* packed of the first battle card */
 
 /* Event 22 names the copy of one battle card. Requests destruction of the other battle card, if
  * Ov002_FindCard finds it in a monster slot. */

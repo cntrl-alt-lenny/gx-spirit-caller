@@ -1,3 +1,4 @@
+#include "../game/ov002_duel_labels.h"
 #include "../game/ov002_effects.h"
 #include "../game/ov002_turn.h"
 #include "../game/card_text.h"
@@ -5,8 +6,6 @@
 #include "../game/ov002_slot_stats.h"
 
 extern unsigned int Card_GetIcon(int id);
-extern char gOv002_Duel_FieldZoneFaceUp[];
-extern char gOv002_Duel_FieldZoneFlags[];     /* flags of the first player's Field Spell Zone */
 
 /* Counts the player's face-up, not negated cards of an id in the zones where it belongs. Cards
  * leaving the field do not count, nor does the slot `except`, which is not tested for a Field

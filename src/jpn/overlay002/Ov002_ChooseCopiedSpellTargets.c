@@ -1,4 +1,6 @@
-/* Ov002_ChooseCopiedSpellTargets: sub-shape 3 sibling. */
+/* Ov002_ChooseCopiedSpellTargets: sub-shape 3 sibling.
+ *
+ * Same shape + same recipe as Ov002_ResolveSerialSpell but different helper. */
 #include "game/card_ids.h"
 #include "../game/ov002_effect.h"
 #include "../game/ov002_chain.h"

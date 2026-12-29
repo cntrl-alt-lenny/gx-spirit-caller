@@ -3,7 +3,7 @@
 #define ROW_AT(y) (((y) - FRIEND_MENU_TOP) / FRIEND_MENU_ROW_HEIGHT)
 #define MENU_BOTTOM (FRIEND_MENU_TOP + FRIEND_MENU_ROWS * FRIEND_MENU_ROW_HEIGHT)
 
-/* After a decision, another row or the B Button takes it back. */
+/* B or another row cancels a decision only while the choices do not match. */
 void Ov004_ReadFriendMenu(void) {
     ConnectScene *scene = &gOv004_Scene;
 

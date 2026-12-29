@@ -14,7 +14,7 @@
 #include "../game/link_packets.h"
 #include "../game/deck.h"
 #include "../game/cell_animation.h"
-#include "game/card_files.h"
+#include "../game/card_files.h"
 #include "scene2d.h"
 #include <nitro/os_time.h>
 
@@ -23,13 +23,7 @@
 enum { SIDE_PLAYER, SIDE_OPPONENT, SIDES };
 #define SIDE_INDEX(side) (gSharedState.player ^ (side))
 #define SIDE_ENGINE(side) ((side) != SIDE_PLAYER ? ENGINE_MAIN : ENGINE_SUB)
-extern int gSharedState_DuelistIds[SIDES];            /* the duelist; 0 for a human player */
-extern int gDuelPlayerControls[SIDES];            /* CONTROL_... */
-extern int gSharedState_DuelWinsInMatch[SIDES];            /* duels won in this match */
-extern s8 gSharedState_NameLanguages[SIDES];             /* the language of the next */
-extern char gSharedState_PlayerNames[SIDES][26];       /* names */
-extern s8 gSharedState_DeckLanguages[SIDES];
-extern char gSharedState_DeckNames[SIDES][26];       /* decks */
+#include "duel_results.h"
 enum { CONTROL_PLAYER, CONTROL_COMPUTER, CONTROL_REMOTE };
 
 /* Duelists with something special, named as in ov019_core.h. */
@@ -270,9 +264,9 @@ enum { SOUND_COIN = 0x37, SOUND_TIME_HURRY = 0x8e, SOUND_ZONE2 = 0x90 };
 typedef struct {
     char *texts[6];                 /* 0 to 5 black stars, white ones up to five */
 } StrengthTexts;
-typedef struct {
-    int y[8];
-} FloatOffsets;
+extern const StrengthTexts gOv003_StrengthTexts;
+#include "game/portrait_offsets.h"
+typedef PortraitOffsets FloatOffsets;
 extern const FloatOffsets gOv003_FloatOffsets;      /* pixels: a spirit goes up and down */
 extern char gOv003_NcerFormat[], gOv003_NanrFormat[], gOv003_NcgrFormat[], gOv003_NclrFormat[];
 extern char gOv003_HairNcerFormat[], gOv003_HairNanrFormat[], gOv003_HairNcgrFormat[],
@@ -285,7 +279,6 @@ extern char gOv003_DiskNcerFormat[], gOv003_DiskNanrFormat[], gOv003_DiskNcgrFor
     gOv003_DiskNclrFormat[];
 extern char gOv003_BustupNcerFormat[], gOv003_BustupNanrFormat[], gOv003_BustupNcgrFormat[],
     gOv003_BustupNclrFormat[];
-/* The same with "_j" and "_e" at the end: Don Zaloog has a Japanese picture and another one. */
 extern char gOv003_BustupJNcerFormat[], gOv003_BustupJNanrFormat[], gOv003_BustupJNcgrFormat[],
     gOv003_BustupJNclrFormat[];
 extern char gOv003_BustupENcerFormat[], gOv003_BustupENanrFormat[], gOv003_BustupENcgrFormat[],

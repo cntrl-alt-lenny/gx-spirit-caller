@@ -13,7 +13,7 @@ int Ov002_AiRepliesWithBattleScarred(Ov002Effect *effect) {
     if (TURN.phase != DRAW_PHASE) {
         return 0;
     }
-    if (Ov002_IsFieldSpell(PANDEMONIUM) != 0) {
+    if (Ov002_IsCurrentFieldSpell(PANDEMONIUM) != 0) {
         return 0;
     }
     mask = Ov002_GetFittingSlotsInCurrentMode(effect);

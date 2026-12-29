@@ -11,7 +11,7 @@ int Ov006_DrawInfoPackText(PackInfo *info, int nextPage) {
         return 1;
     }
     Text_InitArea(&info->text, INFO_TEXT_WIDTH, INFO_TEXT_HEIGHT);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     if (!(nextPage && (string = info->moreText) && *string)) {
         string = PackText_GetText(info->pack);
     }

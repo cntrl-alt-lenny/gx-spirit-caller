@@ -1,6 +1,5 @@
+#include "game/ov006_strings.h"
 #include "game/ov006_core.h"
-
-extern char gOv006_PathPopupColours[];          /* /trunk/popup */
 
 enum { COLOUR_OUTLINE = 1, COLOUR_UNABLE = 3, COLOUR_TEXT = 15 };
 #define TEXT_ROWS 25

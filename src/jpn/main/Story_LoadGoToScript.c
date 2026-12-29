@@ -1,14 +1,9 @@
+#include "../game/story_paths.h"
+#include "../game/picture_files.h"
 #include "../game/story_events.h"
 #include "../game/system_work.h"
 
 extern void *Ov000_LoadScriptByName(const char *name);
-extern char gStoryGoToSchoolScriptName[];
-extern char gGoToSchoolR1ScriptName[];
-extern char gStoryGoSchoolR0ScriptName[];
-extern char gGoToTestPart2ScriptName[];
-extern char gGoToTest0ScriptName[];
-extern char gGoToTestRPart2ScriptName[];
-extern char gStoryGoToTestRFirstScriptName[];
 
 int Story_LoadGoToScript(int flags, int secondPart) {
     SavedSystem *system;

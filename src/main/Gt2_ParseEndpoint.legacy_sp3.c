@@ -1,3 +1,4 @@
+#include "game/gt2_data.h"
 #include "game/datagrams.h"
 #include <runtime/stdio.h>
 #include "game/character_tables.h"
@@ -8,7 +9,6 @@
 #include <runtime/string_size.h>
 
 #include "game/host_entry.h"
-extern char gGt2UtilityFileName[];
 
 int Gt2_ParseEndpoint(char *name, int *addr_out, unsigned short *port_out) {
     char buf[256];

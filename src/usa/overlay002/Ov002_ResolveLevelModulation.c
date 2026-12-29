@@ -14,7 +14,7 @@ int Ov002_ResolveLevelModulation(Ov002Effect *effect) {
     int graveIndex;
     Ov002CardWord *card;
 
-    Ov002_DrawCards(1 - effect->player, 2);
+    Ov002_QueueEffectDraw(1 - effect->player, 2);
     if (!Ov002_CountFreeMonsterZones(player)) {
         return 0;
     }

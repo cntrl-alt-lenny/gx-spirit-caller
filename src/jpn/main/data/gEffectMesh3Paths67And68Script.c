@@ -4,7 +4,7 @@
 
 #include "../../game/script_fragments.h"
 
-SpriteScript_020e0980 gEffectMesh3Paths67And68Script = {
+SpriteScript_Mesh3Paths67And68 gEffectMesh3Paths67And68Script = {
     SCRIPT_BEGIN,
     {
         { gEffectMesh3Paths67And68Script.commands0, OBJECT_3D },

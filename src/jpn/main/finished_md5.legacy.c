@@ -1,10 +1,8 @@
 /* The second hash includes the first hash, which it then replaces in b. */
 
+#include "../game/ssl_data.h"
 #include <nitro/cps_hash.h>
 #include <nitro/mi.h>
-
-extern char gSslServerFinishedLabel[];
-extern char gSslClientSenderTag[];
 
 void finished_md5(char *a, char *b, int c) {
     char *sub = a + 0x3a4;

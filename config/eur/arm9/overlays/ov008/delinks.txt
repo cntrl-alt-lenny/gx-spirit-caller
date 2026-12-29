@@ -28,7 +28,7 @@ src/overlay008/Ov008_FindPacksOnSale.c:
     complete
     .text start:0x021aa5d8 end:0x021aa5f0
 
-src/overlay008/Ov008_CountCollected.c:
+src/overlay008/Ov008_UpdatePackCollectionRates.c:
     complete
     .text start:0x021aa5f0 end:0x021aa6a4
 

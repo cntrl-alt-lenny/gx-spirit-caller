@@ -2,6 +2,11 @@
 #ifndef GAME_OV002_EVENTS_H_
 #define GAME_OV002_EVENTS_H_
 
+typedef union {
+    unsigned int packed;
+    struct { unsigned int amount : 16, side : 1, : 15; } bits;
+} Ov002LifePointEvent;
+
 #include "ov002_effect.h"
 
 int Ov002_AllowsDuplicateTrigger(int id);
@@ -36,7 +41,7 @@ int Ov002_ScanPlayerBackRowEffects(int player, int cardId);
 int Ov002_ScanPlayerMonsterEffects(int player, int cardId);
 int Ov002_ScanStandbyMonsterEffects(int player, int cardId);
 int Ov002_ScanStandbySpellTrapEffects(int player, int cardId);
-int Ov002_Trigger17C9ForPairedEvents(void);
+int Ov002_Trigger17C9AfterPairedDestruction(void);
 int Ov002_TriggerAfterDamageEffects(int player);
 int Ov002_TriggerAreaEffectById(int player, u32 cardId);
 int Ov002_TriggerCardOfSafeReturn(void);

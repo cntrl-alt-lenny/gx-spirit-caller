@@ -365,15 +365,7 @@ src/usa/overlay016/data/gOv016_PathFcUeNanr.c:
 
 src/usa/overlay016/data/gOv016_CodeButtons.c:
     complete
-    .data start:0x021b9024 end:0x021b9038
-
-src/usa/overlay016/data/gOv016_RightButton.c:
-    complete
-    .data start:0x021b9038 end:0x021b904c
-
-src/usa/overlay016/gOv016_EraseAllButton.c:
-    complete
-    .data start:0x021b904c end:0x021b90bc
+    .data start:0x021b9024 end:0x021b90bc
 
 src/usa/overlay016/data/gOv016_PathBgMycode.c:
     complete

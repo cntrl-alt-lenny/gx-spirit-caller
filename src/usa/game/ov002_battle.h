@@ -58,8 +58,8 @@ typedef struct {
     int mode;                       /* 0x08: not 0 when the card defends */
     int packed;                     /* 0x0c: the copy of the card, index * 2 + player */
     int id;
-    int unk14;
-    int unk18;
+    int baseAttack;
+    int baseDefense;
     int atk;                        /* 0x1c */
     int def;                        /* 0x20 */
     int type;                       /* 0x24 */
@@ -128,7 +128,6 @@ extern Ov002Battle gOv002_Battle;
 /* These interior labels keep the original indexed loads and address literals. */
 extern Ov002BattleCard gOv002_BattleSides[];
 extern AttackSnapshot gOv002_AttackSnapshot;
-extern char gOv002_Duel_SlotActive[]; /* First slot's active halfword. */
 extern char gOv002_SlotEffectChains[]; /* Chain head. */
 
 #define PLAYER_OFFSET(p) (((p) & 1) * (int)sizeof(Ov002Player))
@@ -137,7 +136,7 @@ extern char gOv002_SlotEffectChains[]; /* Chain head. */
 #define CHAIN(row, slot) (*(u16 *)(gOv002_SlotEffectChains + (row) + SLOT_OFFSET(slot)))
 #define FLAGS(row, slot) (*(u32 *)(gOv002_Duel_SlotFlags + (row) + SLOT_OFFSET(slot)))
 
-extern int gOv002_PlayerTypes[];
+#include "ov002_player_types.h"
 
 void Ov002_SaveAttackChoices(AttackSnapshot *snapshot);
 
@@ -170,5 +169,7 @@ int Ov002_RunLastTurn(void);
 void Ov002_SendBattleDestroyedMonster(Ov002Slot *saved, u32 event);
 int Ov002_StartBattlePhase(int player);
 int Ov002_StartDamageStep(int player);
+
+extern Ov002BattleDamage gOv002_BattleDamage[];
 
 #endif /* GAME_OV002_BATTLE_H_ */

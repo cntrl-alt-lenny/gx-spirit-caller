@@ -1,3 +1,3 @@
-/* 4-byte scalar in .data. */
+#include "../../game/script_commands.h"
 
-int gEffectE1102CardReturn = 0x11000000;
+u32 gEffectE1102CardReturn[] = { SC_RETURN };

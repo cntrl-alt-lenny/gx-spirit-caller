@@ -19,11 +19,11 @@ int Ov002_ResolveAttachOrDestroyEquippedMonster(Ov002Effect *effect, Ov002Effect
         player = (u8)pair;
         idx = (u8)((u16)pair >> 8);
         if (effect->id == BLAST_SPHERE) {
-            Ov002_DestroySlotByCardId(effect->player, effect->slot, 0, 0);
+            Ov002_DestroySlotBySourceId(effect->player, effect->slot, 0, 0);
         }
         if (Ov002_CanOpposingCardDestroySlot(player, idx, effect->id, effect->slot, 1)) {
             if (!Ov002_IsUnaffectedBySpell(player, idx, player != effect->player)) {
-                Ov002_DestroySlotByCardId(player, idx, player != effect->player, effect->id);
+                Ov002_DestroySlotBySourceId(player, idx, player != effect->player, effect->id);
             }
         }
         if (effect->id == BLAST_SPHERE) {

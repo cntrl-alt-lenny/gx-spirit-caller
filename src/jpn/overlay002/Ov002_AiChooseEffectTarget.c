@@ -76,7 +76,7 @@ int Ov002_AiChooseEffectTarget(Ov002Effect *effect, Ov002Effect *previous, int p
             }
             break;
         case CHTHONIAN_ALLIANCE:
-            slot = Ov002_AiPickSlotByScore(side, mask, Ov002_CountOtherFaceUpMonstersWithSameId);
+            slot = Ov002_AiPickSlotByScore(side, mask, Ov002_CountOtherFaceUpMonstersWithSameName);
             if (slot >= 0) {
                 Ov002_AddTarget(effect, side, slot);
                 return 1;

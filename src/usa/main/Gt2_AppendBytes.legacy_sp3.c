@@ -1,9 +1,7 @@
+#include "../game/gt2_data.h"
 #include <runtime/string.h>
 
 #include "../game/datagrams.h"
-
-extern char gGt2BufferFileName[];
-extern char gGt2BufferSpaceAssertText[];
 
 void Gt2_AppendBytes(Gt2Buffer *b, void *src, int n) {
     if (src == 0) {

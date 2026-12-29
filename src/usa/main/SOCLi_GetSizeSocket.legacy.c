@@ -9,7 +9,7 @@ int SOCLi_GetSizeSocket(SocketSettings *settings) {
     if (size != 0) {
         total += sizeof(RecvPipe);
         total += SOCLi_RoundUp4(size);
-        size = settings->unk08;
+        size = settings->extraRecvBufferSize;
         total += SOCLi_RoundUp4(size);
         total += SOCLi_GetSizeCommandPipe(&settings->recv);
     }

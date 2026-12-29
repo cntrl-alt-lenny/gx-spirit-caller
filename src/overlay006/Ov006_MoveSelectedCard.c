@@ -97,9 +97,9 @@ int Ov006_MoveSelectedCard(ListPage *page, int to, int from) {
         return 0;
     }
     if (from == LIST_TRUNK && mode != PAGE_TRADE_LIST) {
-        a = Ov006_CountSameCards(store, LIST_FUSION, card, 0);
-        b = Ov006_CountSameCards(store, LIST_DECK, card, 0);
-        if (a + (b + Ov006_CountSameCards(store, LIST_SIDE, card, 0)) >= MAX_COPIES) {
+        a = Ov006_CountCardsWithSameName(store, LIST_FUSION, card, 0);
+        b = Ov006_CountCardsWithSameName(store, LIST_DECK, card, 0);
+        if (a + (b + Ov006_CountCardsWithSameName(store, LIST_SIDE, card, 0)) >= MAX_COPIES) {
             page->request.kind = LIST_REQUEST_DIALOG;
             page->request.a = DIALOG_THREE_COPIES;
             page->request.b = card;

@@ -8,7 +8,7 @@ int Ov021_DrawStaffRollLine(StaffRoll *roll, int row, int line) {
     char *tiles = G2S_GetBG3CharPtr() + 2 * TILE_SIZE;
 
     Text_InitArea(&roll->text, 30, 32);
-    Text_SetLanguage(LANGUAGE_JAPANESE);
+    Text_SetWidthModeForLanguage(LANGUAGE_JAPANESE);
     MIi_CpuClearFast(0, tiles + place * ROW_SIZE, ROW_SIZE);
     if (line < 0) {
         return 1;

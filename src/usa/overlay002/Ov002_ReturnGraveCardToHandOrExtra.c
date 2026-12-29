@@ -1,3 +1,4 @@
+#include "../game/ov002_effect.h"
 #include "../game/ov002_battle.h"
 #include "../game/ov002_chain.h"
 #include "../game/ov002_card_search.h"
@@ -6,9 +7,6 @@
 #include "../game/ov002_piles.h"
 #include "../game/ov002_queue.h"
 #include "../game/ov002_slot_stats.h"
-
-/* The card as the "returned from the Grave" event and its triggers receive it. */
-struct ReturnedCard { u32 copy:9; u32 player:1; u32 bit10:1; u32 :21; };
 
 enum { EVENT_RETURNED_FROM_GRAVE = 0x1a };
 
@@ -25,7 +23,7 @@ int Ov002_ReturnGraveCardToHandOrExtra(Ov002Effect *effect, u32 player, Ov002Car
     u32 offset;
     u32 opposingEffect;
     u32 area;
-    struct ReturnedCard returned;
+    Ov002EventDetail returned;
     int i;
     if (Ov002_GetGravePositionByWord(player, card) >= 0) {
         cardId = card->id;

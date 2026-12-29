@@ -25,11 +25,11 @@ int Ov002_RecheckSlotControl(int player, int slot) {
                 }
             }
             if (freeSlot == -1) {
-                Ov002_DestroySlotByCardId(player, slot, 1, 0);
+                Ov002_DestroySlotBySourceId(player, slot, 1, 0);
             } else {
                 if ((u32)++TURN.recheckCount >= 10) {
                     TURN.recheckCount = 0;
-                    Ov002_DestroySlotByCardId(player, slot, 0, 0);
+                    Ov002_DestroySlotBySourceId(player, slot, 0, 0);
                 } else {
                     Ov002_QueueMoveSlot((u16)((u8)player | ((u8)slot << 8)),
                             (u16)((u8)controller | ((u8)freeSlot << 8)));

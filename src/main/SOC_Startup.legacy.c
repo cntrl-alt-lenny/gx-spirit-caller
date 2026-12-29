@@ -1,11 +1,10 @@
+#include "game/socket_config.h"
 #include "game/socket_service.h"
 #include "game/sockets.h"
 
 #include "game/dwc_session.h"
 
 #include "game/socket_callbacks.h"
-
-extern SoclConfig gSocStartupConfig;
 
 /* Convert the network addresses to host byte order before starting the socket layer. */
 int SOC_Startup(DwcApSocketSettings *settings) {
@@ -27,7 +26,7 @@ int SOC_Startup(DwcApSocketSettings *settings) {
     gSocAlloc = settings->alloc;
     gSocFree = settings->free;
     gSocStartupConfig.commandPacketCount = 64;
-    gSocStartupConfig.unk30 = settings->unk24[2];
-    gSocStartupConfig.streamRecvBufferSize = settings->unk24[3];
+    gSocStartupConfig.mtu = settings->mtu;
+    gSocStartupConfig.streamRecvBufferSize = settings->streamRecvBufferSize;
     return SOCL_Startup(&gSocStartupConfig);
 }

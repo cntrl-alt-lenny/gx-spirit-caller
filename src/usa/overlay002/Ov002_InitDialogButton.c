@@ -1,10 +1,9 @@
+#include "../game/ov002_strings.h"
 #include "../game/background_load.h"
 #include "../game/ov002_dialog.h"
 #include "../game/scene2d.h"
 
 #include <nitro/os_format.h>
-
-extern char gOv002_DialogButtonPathFormat[];
 
 void Ov002_InitDialogButton(Ov002DialogButton *button, int x, int y, int label, int tiles,
         int value) {

@@ -1,7 +1,6 @@
+#include "game/os_state.h"
 #include "game/system_start.h"
 
-extern unsigned int gOsPreviousExceptionHandler;
-extern unsigned int gOsiExceptionUserHandler;
 extern void OSi_ExceptionHandler(void);
 struct HandlerArea {
     unsigned char padding[0xfdc];

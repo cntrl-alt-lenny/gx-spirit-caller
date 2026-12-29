@@ -1,13 +1,12 @@
+#include "../game/ov004_setup_state.h"
 #include "ov004_wifi.h"
 
-extern u8 gOv004_EraseQuestionAnswer;
-
 void Ov004_LeaveEraseQuestion(void) {
-    if (Ov004_IsFading(UI_BOTTOM)) {
+    if (Ov004_IsFadeOrDelayRunning(UI_BOTTOM)) {
         return;
     }
     if (gOv004_EraseQuestionAnswer == 0) {
-        if (Ov004_IsFading(UI_TOP)) {
+        if (Ov004_IsFadeOrDelayRunning(UI_TOP)) {
             return;
         }
     }

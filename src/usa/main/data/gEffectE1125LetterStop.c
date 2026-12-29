@@ -1,3 +1,3 @@
-/* 4-byte scalar in .data. */
+#include "../../game/script_commands.h"
 
-int gEffectE1125LetterStop = 0xf0000000;
+u32 gEffectE1125LetterStop[] = { SC_STOP };

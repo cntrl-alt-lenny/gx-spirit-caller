@@ -1,11 +1,10 @@
+#include "game/mb_player.h"
 #include "game/download_play.h"
 #include <nitro/mi.h>
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-
-extern MbPlayer gMbRosterPlayers[];
 
 /* Each roster beacon carries up to four child records. A version change restarts the roster. */
 void Mb_SendGameInfoUpdate(int gameGroup, unsigned short groupId, unsigned char flags) {

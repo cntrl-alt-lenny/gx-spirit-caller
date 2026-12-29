@@ -3,7 +3,8 @@
 
 #include "game/gs_registration.h"
 
-typedef struct { unsigned char bytes[20]; } SmallPacket;
+/* A direct GsNatPacket copy folds three instructions from the unaligned byte copy. */
+typedef struct { unsigned char bytes[sizeof(GsNatPacket)]; } SmallPacket;
 
 void GsNat_DispatchPacket(unsigned char *p, int len, int arg) {
     union {

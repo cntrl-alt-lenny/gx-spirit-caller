@@ -1,8 +1,4 @@
-typedef struct TextSink {
-    unsigned int room;
-    char *cursor;
-    char *start;
-} TextSink;
+#include "game/format_text.h"
 
 void string_put_string(TextSink *p, const char *source, int count) {
     unsigned int i;

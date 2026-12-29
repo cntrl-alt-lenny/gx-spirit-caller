@@ -1,9 +1,13 @@
+#include "game/ov002_duel_info.h"
+#include "game/ov002_duel_labels.h"
+#include "game/ov002_values.h"
 #include "game/ov002_turn.h"
 #include "game/ov002_extra_cards.h"
 #include "game/card_data.h"
 #include "game/ov002_records.h"
 #include "game/ov002_rewards.h"
 
+/* A DeckCards pointer moves the base of the loads and changes the loop. */
 /* These two lists describe the starting cards. Each player occupies 0x108 bytes.
  * The count labels address the first player directly. */
 typedef struct {
@@ -26,13 +30,9 @@ extern int Card_HasSameName(int first, int second);
 extern int Card_IsMonster(int id);
 extern int Card_IsEffectMonster(int id);
 #include "game/scene2d.h"
-extern char gOv002_Duel_FailedDraw[];
-extern char gOv002_DuelInfo_ExtraDeckCount[];
-extern char gOv002_DuelInfo_StartingDecks[];
-extern u16 gOv002_DuelBonusCardIds[];
 
 #define DECK_AT(offset) ((BonusDeck *)((char *)&DUEL_INFO + (offset)))
-#define COUNT(sym) (*(u32 *)((sym) + offset))
+#define COUNT(sym) (*(u32 *)((char *)(sym) + offset))
 
 int Ov002_GetDuelBonusCount(int bonus) {
     u32 cardCount, offset;

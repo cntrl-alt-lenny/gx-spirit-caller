@@ -1,3 +1,4 @@
+#include "game/dwc_match_data.h"
 #include "game/dwc_friends.h"
 #include "game/dwc_status.h"
 #include "game/status_text.h"
@@ -11,7 +12,6 @@ extern void MI_CpuCopyBytes(const void *source, void *destination, int size); /*
 extern int DwcMatch_CheckBrowserResult(int result);
 extern void DwcMatch_HandleBrowserEvent(struct GsBrowser *browser, int event,
                                         struct GsServer *newServer, void *unused);
-extern char gDwcMatchFilterJoinText[]; /* " and ()" */
 
 /* Looks for strangers to play with: up to `maxMembers` others. `filter`, if not null, narrows
  * the search; `evaluate` rates the servers found. */

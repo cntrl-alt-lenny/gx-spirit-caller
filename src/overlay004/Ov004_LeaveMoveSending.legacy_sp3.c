@@ -1,9 +1,8 @@
+#include "game/ov004_setup_state.h"
 #include "ov004_wifi.h"
 
-extern u8 gOv004_MoveSendingResult;
-
 void Ov004_LeaveMoveSending(void) {
-    if (Ov004_IsFading(UI_BOTTOM)) {
+    if (Ov004_IsFadeOrDelayRunning(UI_BOTTOM)) {
         return;
     }
     if (Ov004_IsMoveEnded() == 0) {

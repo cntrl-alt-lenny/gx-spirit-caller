@@ -15,7 +15,7 @@ int SOCLi_GetReadBufferOccpiedSize(Socket *socket) {
                 size = datagram->size;
             }
         } else if (type == SOCKET_STREAM || type == SOCKET_STREAM_DIRECT) {
-            size = socket->cps.recvLength - recvPipe->consumed;
+            size = socket->cps.receiveLength - recvPipe->consumed;
         }
     }
     return size;

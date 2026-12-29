@@ -1,7 +1,6 @@
+#include "game/profile_text.h"
 #include <runtime/stdio.h>
 #include "game/buddy_service.h"
-
-extern char gGpiAppendIntFormat[];    /* %d */
 
 /* Gpi_AppendString for a number. */
 int Gpi_AppendInt(GpConnection **connection, GpBuffer *buffer, int value) {

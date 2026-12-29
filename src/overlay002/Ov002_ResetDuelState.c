@@ -1,3 +1,4 @@
+#include "game/ov002_list.h"
 #include "game/ov002_records.h"
 #include "game/ov002_chain.h"
 #include "game/ov002_turn.h"
@@ -5,11 +6,9 @@
 #include "game/ov002_selection.h"
 #include "game/ov002_battle.h"
 
-extern char gOv002_CardList[];
-
 void Ov002_ResetDuelState(void) {
     Ov002_ClearDuelBytes(&DUEL.players[0], sizeof(DUEL));
-    Ov002_ClearDuelBytes(gOv002_CardList, 0x610);
+    Ov002_ClearDuelBytes(&gOv002_CardList, sizeof(gOv002_CardList));
     Ov002_ClearDuelBytes(&COMMAND_QUEUE, sizeof(COMMAND_QUEUE));
     Ov002_ClearDuelBytes(&gOv002_Selection, sizeof(gOv002_Selection));
     Ov002_ClearDuelBytes(&EFFECTS, sizeof(EFFECTS));

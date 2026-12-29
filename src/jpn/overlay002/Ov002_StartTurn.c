@@ -1,9 +1,8 @@
+#include "../game/ov002_ai_state.h"
 #include "../game/ov002_turn.h"
 #include "game/card_ids.h"
 #include "../game/ov002_queue.h"
 #include "../game/ov002_slot_effects.h"
-
-extern int gOv002_AiState;
 
 int Ov002_StartTurn(void) {
     int side = DUEL.turnPlayer;
@@ -13,7 +12,7 @@ int Ov002_StartTurn(void) {
         Ov002_QueueCommand(
                 (side != 0 ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_WAIT_FOR_TURN_DISPLAY, 0, 0, 0);
         if (PLAYER_TYPE[side] == COMPUTER_PLAYER) {
-            Ov002_ClearDuelBytes(&gOv002_AiState, 0x218);
+            Ov002_ClearDuelBytes(&gOv002_AiState, sizeof(gOv002_AiState));
         }
         DUEL.stepState++;
         return 0;

@@ -29,7 +29,7 @@ int Ov002_ResolveAttackDeclaration(int player) {
         /* Fall through. */
     case 1:
         if (Ov002_CountActiveCards(THE_DARK_DOOR)) {
-            Ov002_AddPlayerEffect(player, THE_DARK_DOOR, 1,
+            Ov002_QueueAddPlayerEffect(player, THE_DARK_DOOR, 1,
                     (u16)COPY(SLOT(player, BATTLE.slot).card));
         }
         DUEL.battleStepState++;
@@ -117,7 +117,7 @@ int Ov002_ResolveAttackDeclaration(int player) {
 
                     Ov002_QueueCardActivation(player, BATTLE.slot, COPY(attacker->card));
                     attacker = &field->slots[BATTLE.slot];
-                    Ov002_AddPlayerEffect(1 - player, EFFECT_KEY_ANCIENT_GEAR, 4,
+                    Ov002_QueueAddPlayerEffect(1 - player, EFFECT_KEY_ANCIENT_GEAR, 4,
                                         (u16)COPY(attacker->card));
                     break;
                 }

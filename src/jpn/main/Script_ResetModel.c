@@ -27,7 +27,7 @@ int Script_ResetModel(ScriptModel *model, const ScriptMeshData *mesh) {
     model->visible = 1;
     model->isMesh = 1;
     model->active = 1;
-    model->unkFlag5 = 0;
+    model->whiteDiffuse = 0;
     model->lightMask = 15;
     for (i = 0; i < SCRIPT_MODEL_MOTIONS; i++) {
         model->motions[i].slot = -1;

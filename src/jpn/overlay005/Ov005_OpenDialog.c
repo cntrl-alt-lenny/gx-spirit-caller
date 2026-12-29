@@ -1,6 +1,5 @@
+#include "../game/ov005_strings.h"
 #include "../game/ov005_local.h"
-
-extern char gOv005_DialogBaseFormat[], gOv005_DialogUniteFormat[];
 
 /* Tiles: the frame has nine, and the text its own area. */
 #define FRAME_TILE 0x228
@@ -22,7 +21,7 @@ int Ov005_OpenDialog(Dialog *dialog, int flags, char *text) {
     MIi_CpuClearFast(0, &gOv005_Dialog, sizeof(Dialog));
     MIi_CpuClearFast(0, G2S_GetBG0ScrPtr(), 0x400);
     MIi_CpuClearFast(0, G2S_GetBG1ScrPtr(), 0x400);
-    tiles = (int)Vram_GetBankBaseCD() + 0x640;
+    tiles = (int)Vram_GetSubBg0TileBase() + 0x640;
     MIi_CpuClearFast(0, TEXT_TILES, TEXT_COLUMNS * TEXT_ROWS * TILE_SIZE);
     Text_InitArea(&gTextState, TEXT_COLUMNS, TEXT_ROWS);
     Text_DrawWithOutline(&gTextState, text, TEXT_TILES, 2, 2, 12);

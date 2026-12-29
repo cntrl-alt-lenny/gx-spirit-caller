@@ -1,7 +1,5 @@
+#include "game/array_checks.h"
 #include "game/buddy_service.h"
-
-extern char gDArrayAssertArray[];
-extern char gDArrayFileName[];
 
 void DArray_FreeArray(DArray *array) {
     int i;

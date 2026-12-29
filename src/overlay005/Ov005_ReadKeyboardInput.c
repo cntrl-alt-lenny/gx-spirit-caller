@@ -11,11 +11,13 @@ static inline void leaveKanjiPage(Keyboard *keyboard) {
     PLAY_SOUND(SOUND_TAB);
 }
 
-/* The data has only 20 bytes; the order in which key is copied depends on the size given here. */
+/* KeyboardKeyStyle is 20 bytes. Only bytes 8 to 17 are read here.
+ * This 26-byte view keeps the original halfword load order. The extra
+ * padding is never accessed. */
 extern const struct {
-    u16 colours[4];
+    KeyboardColours cursor;
     Button key;                     /* the area of a key; its place is not used */
-    u16 unk12[4];
+    u16 pad12[4];
 } gOv005_KeyboardColours;
 
 /* After keyboard->page has changed. */

@@ -1,12 +1,8 @@
 /* Turn the offsets in the loaded cell bank into pointers. */
+#include "../game/sprite_cell.h"
 #include "../game/cell_animation.h"
 #include <nnsys/g2d.h>
 #include "../game/library_objects.h"
-
-typedef struct {
-    int f0;
-    int f4;
-} Item;
 
 extern void UnPackExtendedData_(void *p);
 
@@ -17,9 +13,9 @@ void NNS_G2dUnpackNCE(G2dCellBank *h) {
     h->cells += (int)h;
     base = GetPtrOamArrayHead_(h);
     for (i = 0; i < h->cellCount; i++) {
-        Item *it = NNS_G2dGetCellDataByIdx(h, i);
+        SpriteCell *it = NNS_G2dGetCellDataByIdx(h, i);
 
-        it->f4 = it->f4 + base;
+        it->parts = (CellPart *)((int)it->parts + base);
     }
     if (h->transfer != 0) {
         G2dCellTransferData *transfer;

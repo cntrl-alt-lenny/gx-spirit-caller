@@ -16,13 +16,13 @@ int Ov002_ResolveEquipFromDeck(Ov002Effect *self) {
  case 128:
   if (!Ov002_HasSpellZoneForCard(self->player,0x13ea) || !Ov002_IsTargetStillThere(self,0,0) || !Ov002_MeetsEquipRules(self,(u8)pair,(u8)((u16)pair >> 8))) {
   if (Ov002_CountInDeck(self->player,0x13ea)) {
-   Ov002_SendDeckCardsToGraveOrRemoveById(self->player,0x13ea,0,0); return 1;
+   Ov002_SendDeckCardsToGraveOrRemoveByName(self->player,0x13ea,0,0); return 1;
   } else { Ov002_ShowPrompt(self->player,MSG_NO_DECK_TARGET); return 120; }
  } else { return 127; }
  case 127: {
   int slot=Ov002_FindFreeSpellZone(self->player);
   gOv002_Chain.resolveValue=slot;
-  Ov002_PlaceDeckCardById(self->player,0x13ea,slot);
+  Ov002_PlaceDeckCardByName(self->player,0x13ea,slot);
   return 126;
  }
  case 126:

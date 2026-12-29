@@ -1,8 +1,8 @@
 struct Ov002BoardEntries;
+#include "game/ov002_view.h"
 #include "game/ov002_animation.h"
 #include "game/scene2d.h"
 
-extern Ov002BoardView gOv002_BoardView;
 struct SoundEntry;
 
 static inline int pack(int high, int low) {

@@ -1,8 +1,5 @@
+#include "game/ov005_core.h"
 #include "game/ov016_core.h"
-
-typedef struct {
-    ScrollBarArea areas[SCROLL_AREAS];
-} ScrollBarAreas;
 
 /* Gives the scroll bar of overlay 5 its place and its value, if the list needs one. */
 int Ov016_SetScrollBar(Roster *roster) {
@@ -11,7 +8,7 @@ int Ov016_SetScrollBar(Roster *roster) {
     int i;
 
     if (roster->count > ROWS) {
-        Ov005_ClearScrollBar(scrollBar);
+        Ov005_ClearGlobalScrollBar(scrollBar);
         scrollBar->horizontal = 0;
         for (i = 0; i < SCROLL_AREAS; i++) {
             scrollBar->areas[i].left = layout.areas[i].left;

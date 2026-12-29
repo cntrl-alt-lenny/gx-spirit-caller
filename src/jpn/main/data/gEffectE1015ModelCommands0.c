@@ -1,8 +1,7 @@
+#include "../../game/script_assets.h"
 #include "../../game/script_commands.h"
 #include "../../game/texture_matrices.h"
 #include "../../game/script_fragments.h"
-
-extern ScriptModelData gEffectModelData[];
 
 u32 gEffectE1015ModelCommands0[] = {
     SC_CALL(gEffectE1015ModelCommands0[28]),

@@ -1,12 +1,11 @@
 struct Ov002ButtonPanel;
+#include "game/ov002_strings.h"
 #include "game/background_load.h"
 #include <nitro/os_format.h>
 #include "game/ov002_view.h"
 #include "game/scene2d.h"
 
 typedef int s32;
-extern char *const gOv002_ActionButtonNames[];
-extern char gOv002_ActionButtonPathFormat[];
 
 void Ov002_LoadActionButtonTiles(struct Ov002ButtonPanel *unused, int slot, int action) {
     char path[0x20];

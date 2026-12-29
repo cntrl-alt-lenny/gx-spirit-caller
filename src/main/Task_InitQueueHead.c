@@ -6,23 +6,23 @@
 
 #include "game/task_node.h"
 
-typedef struct Queue {
+typedef struct TaskQueue {
     TaskNode head;
     TaskNode pending;
     unsigned int mask;
-} Queue;
+} TaskQueue;
 #define QUEUES 12
 typedef struct {
     TaskNode *cursor;
     unsigned int counter;
     unsigned int mask;
-    void *(*fnptr_c)(int arg);
-    void (*default_remove)(TaskNode *);
-    Queue queues[QUEUES];
+    void *(*allocate)(int arg);
+    void (*defaultRemove)(TaskNode *);
+    TaskQueue queues[QUEUES];
     TaskNode idle;
-} State;
+} TaskSystem;
 
-State gTaskSystem = {0};
+TaskSystem gTaskSystem = {0};
 
 extern void OS_HaltForever(void);
 void Task_NotifyChildren(TaskNode *h, int id, int a, int b);
@@ -36,9 +36,9 @@ void Task_InitQueueHead(TaskNode *p) {
 
 void Task_InitQueues(void) {
     int i;
-    Queue *q = gTaskSystem.queues;
+    TaskQueue *q = gTaskSystem.queues;
     const unsigned char *mask;
-    Task_ClearMemory(&gTaskSystem, sizeof(State));
+    Task_ClearMemory(&gTaskSystem, sizeof(TaskSystem));
     mask = gTaskQueueMasks;
     for (i = 0; i < QUEUES; i++) {
         Task_InitQueueHead(&q->head);
@@ -51,11 +51,11 @@ void Task_InitQueues(void) {
 }
 
 void Task_SetAllocator(void *(*fn)(int arg)) {
-    gTaskSystem.fnptr_c = fn;
+    gTaskSystem.allocate = fn;
 }
 
 void Task_SetRemovalCallback(void (*fn)(void *node)) {
-    gTaskSystem.default_remove = (void (*)(TaskNode *))fn;
+    gTaskSystem.defaultRemove = (void (*)(TaskNode *))fn;
 }
 
 unsigned long long Task_MakeNodeId(unsigned int x) {
@@ -133,7 +133,7 @@ void Task_UnlinkNode(TaskNode *node) {
     node->prev = 0;
 }
 
-void Task_QueuePendingNode(Queue *q, TaskNode *node) {
+void Task_QueuePendingNode(TaskQueue *q, TaskNode *node) {
     node->id = Task_MakeNodeId((unsigned int)node);
     q->pending.prev->next = node;
     node->next = &q->pending;
@@ -154,7 +154,7 @@ TaskNode *Task_ProcessIdleNode(TaskNode *n) {
     unsigned int flags;
     int r;
 
-    n->on_run = gTaskSystem.default_remove;
+    n->on_run = gTaskSystem.defaultRemove;
     r = 0;
     next = n->next;
     prev = n->prev;
@@ -242,13 +242,13 @@ void Task_EndNode(TaskNode *node) {
 }
 
 void *Task_AllocMemory(int size, int unused1, int unused2) {
-    return gTaskSystem.fnptr_c(size);
+    return gTaskSystem.allocate(size);
 }
 
 /* Runs the nodes of all queues. */
 void Task_RunQueues(void) {
-    Queue *runQueue;
-    Queue *pendingQueue;
+    TaskQueue *runQueue;
+    TaskQueue *pendingQueue;
     TaskNode *node;
     TaskNode *next;
     int i;

@@ -1,8 +1,6 @@
 /* The day of the week, the buttons, and the ways between the areas. */
+#include "game/ov011_strings.h"
 #include "game/ov011_core.h"
-
-extern char gOv011_PathYoubiNcer[], gOv011_PathYoubiNanr[];
-extern char gOv011_PathYoubiNcgr[], gOv011_PathYoubiNclr[];
 
 const SpriteFiles gOv011_WeekdayFiles = {
     gOv011_PathYoubiNcer, gOv011_PathYoubiNanr, gOv011_PathYoubiNcgr, gOv011_PathYoubiNclr,

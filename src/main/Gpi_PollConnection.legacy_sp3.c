@@ -1,10 +1,6 @@
+#include "game/profile_text.h"
 #include "game/gs_sockets.h"
 #include "game/buddy_service.h"
-
-extern char gGpiConnectErrorDebugText[];
-extern char gGpiConnectCheckErrorText[];
-extern char gGpiConnectionRejectedText[];
-extern char gGpiConnectionAcceptedLog[];
 
 int Gpi_PollConnection(GpConnection **connection, int socket, int *state) {
     int a = 0;

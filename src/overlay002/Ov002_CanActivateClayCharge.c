@@ -6,7 +6,7 @@
 /* An attack must target the player's own Elemental Hero Clayman. */
 int Ov002_CanActivateClayCharge(Ov002Effect *effect) {
     if (effect->event == EVENT_ATTACK && BATTLE.direct == 0 && BATTLE.other == effect->player) {
-        if (Ov002_SlotMatchesCardId(BATTLE.other, BATTLE.otherSlot, ELEMENTAL_HERO_CLAYMAN) != 0) {
+        if (Ov002_SlotMatchesCardName(BATTLE.other, BATTLE.otherSlot, ELEMENTAL_HERO_CLAYMAN) != 0) {
             return 1;
         }
     }

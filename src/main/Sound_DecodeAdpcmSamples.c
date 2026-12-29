@@ -2,25 +2,17 @@
 #include <nitro/mi.h>
 
 typedef unsigned int u32;
-typedef unsigned short u16;
-#include "game/sound.h"
 
 #define ADPCM_BLOCK_SAMPLES 1016
 #define BUFFER_SAMPLES 256
 
-typedef struct { short sample; unsigned char index; } adpcm_0203b2f4_t;
-typedef struct { short value; unsigned char extra, sub; } out_0203aeec_t;
-typedef SoundStreamPlayer obj_0203aeec_t;
-extern int Sound_GetSavedAdpcmState(obj_0203aeec_t *o, out_0203aeec_t *out, int key, int sub);
-extern void Sound_SkipAdpcmSamples(adpcm_0203b2f4_t *state, const unsigned char *in, int count);
-
 static inline void save_state(SoundStreamPlayer *self, SoundStreamChannel *state, int next) {
     SoundStreamData *data = self->data;
     int j;
-    int sub = state->sub;
+    int channel = state->adpcm.channel;
     SoundAdpcmSlot *slot = data->slots;
     for (j = 0; j < 16; j++, slot++) {
-        if (slot->key == next && slot->sub == sub) {
+        if (slot->key == next && slot->adpcm.channel == channel) {
             return;
         }
     }
@@ -29,7 +21,8 @@ static inline void save_state(SoundStreamPlayer *self, SoundStreamChannel *state
         SoundAdpcmSlot *slots = data->slots;
         SoundAdpcmSlot *dest = &slots[cursor];
         dest->key = next;
-        *(int *)&dest->value = *(int *)state;
+        /* The cache takes one aligned word. A record copy reads two halfwords. */
+        dest->adpcmWord = state->adpcmWord;
         self->nextAdpcmSlot = cursor + 1;
     }
 }
@@ -80,16 +73,15 @@ int Sound_DecodeAdpcmSamples(SoundStreamPlayer *self, void **buffers, int index)
         unsigned char *in = self->adpcm[i][index] + ((u32)offset >> 1);
         SoundStreamChannel *state = &stream->channels[i];
         if (offset == 0) {
-            typedef struct { u16 sample, extra; } Header;
-            *(Header *)state = *(Header *)in;
+            state->adpcm = *(const AdpcmState *)in;
         } else {
-            if (index != 0 || state->sub == 0xff) {
-                if (Sound_GetSavedAdpcmState(self, (out_0203aeec_t *)state, pos, i) == 0) {
-                    Sound_SkipAdpcmSamples((adpcm_0203b2f4_t *)state, self->adpcm[i][index], offset);
+            if (index != 0 || state->adpcm.channel == 0xff) {
+                if (Sound_GetSavedAdpcmState(self, &state->adpcm, pos, i) == 0) {
+                    Sound_SkipAdpcmSamples(&state->adpcm, self->adpcm[i][index], offset);
                 }
             }
         }
-        state->sub = i;
+        state->adpcm.channel = i;
         Sound_DecodeAdpcm(in + 4, (short *)buffers[i] + stream->filled, count, offset, state);
         save_state(self, state, pos + count);
         i++;

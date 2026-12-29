@@ -2,7 +2,7 @@
 #include "../game/card_text.h"
 #include "../game/ov002_activation.h"
 
-extern int IsValue12D3Or147E(int card);
+extern int Card_IsNegationException12D3Or147E(int card);
 extern int Card_IsEffectMonster(int id);
 
 /* Answers an effect from a monster slot, or that of an Effect Monster anywhere but in the Deck, if
@@ -11,7 +11,7 @@ int Ov002_CanActivateDivineWrath(Ov002Effect *effect, Ov002Effect *previous) {
     if (previous == 0) {
         return 0;
     }
-    if (IsValue12D3Or147E(previous->id) != 0) {
+    if (Card_IsNegationException12D3Or147E(previous->id) != 0) {
         return 0;
     }
     if (previous->slot >= MONSTER_SLOTS) {

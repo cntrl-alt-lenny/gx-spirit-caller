@@ -15,6 +15,6 @@ int Ov002_ResolveSendActiveSelfToGrave(Ov002Effect *effect, Ov002Effect *unusedP
     if (ACTIVE(PLAYER_OFFSET(effect->player), effect->slot) == 0) {
         return 0;
     }
-    Ov002_SendSlotToGraveByCardId(effect->player, effect->slot, 0, 0);
+    Ov002_SendSlotToGraveBySourceCardId(effect->player, effect->slot, 0, 0);
     return 0;
 }

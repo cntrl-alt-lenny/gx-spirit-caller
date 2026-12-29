@@ -1,20 +1,14 @@
-#include "game/sound.h"
+#include "game/sound_stream.h"
 
-typedef struct {
-    short         value;
-    unsigned char extra;
-    unsigned char sub;
-} SavedAdpcmState;
-
-int Sound_GetSavedAdpcmState(SoundStreamPlayer *player, SavedAdpcmState *out, int key, int sub) {
+int Sound_GetSavedAdpcmState(SoundStreamPlayer *player, AdpcmState *out, int key, int channel) {
     int i;
     SoundAdpcmSlot *slot = player->data->slots;
 
     for (i = 0; i < 16; i++, slot++) {
-        if (slot->key == key && slot->sub == sub) {
-            out->value = slot->value;
-            out->extra = slot->extra;
-            out->sub = sub;
+        if (slot->key == key && slot->adpcm.channel == channel) {
+            out->sample = slot->adpcm.sample;
+            out->index = slot->adpcm.index;
+            out->channel = channel;
             return 1;
         }
     }

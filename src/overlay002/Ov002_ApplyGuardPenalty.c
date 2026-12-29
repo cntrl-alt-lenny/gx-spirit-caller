@@ -14,7 +14,7 @@ int Ov002_ApplyGuardPenalty(void) {
         int player = TURN.turnPlayer ^ pass;
         if (Ov002_CountSlotEffects(player, PLAYER_EFFECTS, GUARD_PENALTY)) {
             Ov002_QueueShowCardEffect(player, GUARD_PENALTY);
-            Ov002_DrawCards(player, 1);
+            Ov002_QueueEffectDraw(player, 1);
             Ov002_QueueRemoveSlotEffect(player, PLAYER_EFFECTS, GUARD_PENALTY, 0);
             return 1;
         }

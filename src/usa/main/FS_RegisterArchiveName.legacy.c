@@ -1,12 +1,9 @@
 /* FS_RegisterArchiveName: adds the archive at the end of gFsArchiveList unless the name is taken.
  * The first archive also becomes the current directory. */
 
+#include "../game/file_archives.h"
 #include <nitro/os_irq.h>
 #include "../game/file_system.h"
-
-extern FsDirPosition gFsCurrentDir;
-
-extern FSArchive *gFsArchiveList;
 
 int FS_RegisterArchiveName(FSArchive *archive, const char *name, int length) {
     int result = 0;

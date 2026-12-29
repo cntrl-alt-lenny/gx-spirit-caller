@@ -11,5 +11,5 @@ int Ov002_GetDisplayedListCardArea(Ov002Dialog *dialog, int index) {
     case DIALOG_DECLARE_MONSTER:
         return 0;
     }
-    return Ov002_GetListCardArea(dialog->entries[index]);
+    return Ov002_GetListCardArea(dialog->list.entries[index].word);
 }

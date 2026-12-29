@@ -1,12 +1,9 @@
+#include "../game/ov002_command.h"
+#include "../game/ov002_request_values.h"
 #include "../game/ov002_turn.h"
 #include "../game/ov002_duel_link.h"
 #include "../game/ov002_request.h"
 
-extern struct {
-    char pad[0x808];
-    u32 count;
-} gOv002_CommandQueue;
-extern char gOv002_RequestValues[], gOv002_RequestReplyValues[];
 extern void Ov002_CopyDuelBytes(void *destination, const void *source, int size);
 
 int Ov002_RunPlayerRequest(void) {

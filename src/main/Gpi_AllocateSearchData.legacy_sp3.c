@@ -1,7 +1,6 @@
+#include "game/profile_text.h"
 #include <runtime/string.h>
 #include "game/buddy_service.h"
-
-extern char gGpiOutOfMemoryText[];
 
 int Gpi_AllocateSearchData(GpConnection **connection, GpSearch **out, int type) {
     GpSearch *search = (GpSearch *)GsMem_Alloc(sizeof(GpSearch));

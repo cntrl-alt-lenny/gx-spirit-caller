@@ -77,4 +77,6 @@ extern void Snd_LockMutex(void);
 extern void Snd_ResetInstrumentCursor(SndInstCursor *cursor, SndBank *bank);
 extern void Snd_UnlockMutex(void);
 
+extern SndCommand *gSndFlushedCommands[];
+
 #endif

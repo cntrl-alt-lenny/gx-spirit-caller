@@ -1,3 +1,4 @@
+#include "../game/dwc_http_data.h"
 #include "../game/buddy_service.h"
 #include "../game/network_text.h"
 
@@ -6,11 +7,6 @@
 #include <nitro/os_format.h>
 #include <runtime/string_compare.h>
 #include "../game/dwc_http.h"
-
-extern char gDwcHttpConnectionHeader[]; /* "Connection" */
-extern char gDwcHttpConnectionCloseValue[]; /* "close" */
-extern char gDwcHttpContentLengthFormat[]; /* "%d" */
-extern char gDwcHttpContentLengthName[]; /* "Content-Length" */
 
 /* Adds "Connection: close" and, when there is a body, its length. Returns 0, or 1 on failure. */
 int DwcHttp_FinishHeaders(DwcHttp *http) {

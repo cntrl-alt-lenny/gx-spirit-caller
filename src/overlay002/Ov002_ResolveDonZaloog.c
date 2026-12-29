@@ -1,20 +1,16 @@
+#include "game/ov002_effect.h"
 #include "game/ov002_piles.h"
 #include "game/ov002_request.h"
 
 typedef unsigned short u16;
 
-struct F02223fe4_Self {
-    u16 f0; u16 bit0 : 1; u16 rest : 15;
-    u16 _4; u16 _6; u16 _8; u16 _a; u16 fc;
-};
-
-int Ov002_ResolveDonZaloog(struct F02223fe4_Self *self) {
-    switch (self->fc) {
+int Ov002_ResolveDonZaloog(Ov002Effect *self) {
+    switch (self->targets[2]) {
     case 1:
-        Ov002_RequestRandomDiscard(1 - self->bit0, 1, 1);
+        Ov002_RequestRandomDiscard(1 - self->player, 1, 1);
         break;
     case 2:
-        Ov002_SendDeckTopToGrave(1 - self->bit0, 2, 1);
+        Ov002_SendDeckTopToGrave(1 - self->player, 2, 1);
         break;
     }
     return 0;

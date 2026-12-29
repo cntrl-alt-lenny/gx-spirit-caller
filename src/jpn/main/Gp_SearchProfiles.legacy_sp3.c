@@ -1,6 +1,5 @@
+#include "../game/profile_text.h"
 #include "../game/buddy_service.h"
-
-extern char gGpNoCallbackError[];
 
 /* Looks for profiles with all the given values; null or 0 for a value that does not matter. At
  * least one value must be given. */

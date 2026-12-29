@@ -1,15 +1,14 @@
+#include "../game/ov002_card_tables.h"
 #include "../game/ov002_ai.h"
 #include "../game/card_text.h"
 #include "../game/ov002_ai_event.h"
-
-extern const Ov002AiRule gOv002_AiChainReplyRules[93];
 
 int Ov002_AiChooseChainReply(int player, Ov002Effect *link) {
     unsigned int i;
     const Ov002AiRule *entry;
 
     AI_STATE.player = player;
-    entry = gOv002_AiChainReplyRules;
+    entry = (const Ov002AiRule *)gOv002_AiChainReplyRules;
     for (i = 0; i < 93; i++, entry++) {
         if (Ov002_AiTryReplyCard(player, entry, link) != 0) {
             return 1;

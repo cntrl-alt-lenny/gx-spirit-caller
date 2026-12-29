@@ -33,7 +33,7 @@ int Ov002_FitsSlotOwnFaceUpMonsterByRule(Ov002Effect *effect, int player, int sl
         if (Ov002_CanSlotGoToGrave(player, slot) == 0) {
             return 0;
         }
-        return Ov002_SlotMatchesCardId(player, slot, THE_TRICKY);
+        return Ov002_SlotMatchesCardName(player, slot, THE_TRICKY);
     case 0x1938:
         if (Ov002_GetSlotType(player, slot) != 15) {
             return 0;

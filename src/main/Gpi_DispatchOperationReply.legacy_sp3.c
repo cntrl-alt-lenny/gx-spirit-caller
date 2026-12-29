@@ -1,6 +1,5 @@
+#include "game/profile_text.h"
 #include "game/buddy_service.h"
-
-extern char gGpiInvalidOperationTypeLog[], gGpiInvalidOperationTypeAssertText[], gGpiOperationFileName[];
 
 /* Gives an answer of the server to the function for the type of the operation. */
 int Gpi_DispatchOperationReply(GpConnection **connection, GpOperation *operation, char *line) {

@@ -59,7 +59,7 @@ int Ov002_ChooseAttackTarget(int player) {
         }
         if (Ov002_IsLastTurnBattle() != 0) {
             lastTurnTarget = Ov002_FindLastTurnDefender(other);
-            Ov002_AddPlayerEffect(player, LAST_TURN, 4, 0);
+            Ov002_QueueAddPlayerEffect(player, LAST_TURN, 4, 0);
             if (lastTurnTarget >= 0) {
                 BATTLE.otherSlot = lastTurnTarget;
                 DUEL.battleStepState = DECLARE_ATTACK;
@@ -224,7 +224,7 @@ int Ov002_ChooseAttackTarget(int player) {
             if ((cardId == 0x1a41 || cardId == CYBERDARK_EDGE) && Ov002_CanAttackDirectlyWithoutBlockers(player,
                     BATTLE.slot) == 0 && Ov002_GetDirectAttackEffectMode(player, BATTLE.slot, 1) != 0 &&
                     Ov002_GetDirectAttackEffectMode(player, BATTLE.slot, 0) == 0) {
-                Ov002_AddPlayerEffect(player, (u16)Ov002_GetSlotCardId(player, BATTLE.slot), 4, 0);
+                Ov002_QueueAddPlayerEffect(player, (u16)Ov002_GetSlotCardId(player, BATTLE.slot), 4, 0);
             }
             return 1;
         }

@@ -1,6 +1,6 @@
+#include "game/gs_report_data.h"
 #include "game/datagrams.h"
 
-extern unsigned char gGsReportReceiveBuffer[];
 extern int Gs_ReceiveDatagram(int sock, void *buffer, int size, int flags, SocketAddress *from,
                               int *fromLen);
 extern int Gs_IsSocketReadable(int sock);

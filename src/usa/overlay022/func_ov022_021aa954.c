@@ -1,4 +1,5 @@
 #include "../game/ov022_core.h"
+#include "../game/ov022_message_table.h"
 
 #define MUSIC_GAME_OVER 0x2e        /* JG_GAMEOVER1, a stream of sound_data.sdat */
 
@@ -25,7 +26,7 @@ int Ov022_LoadGameOverGraphics(void) {
     gOv022_Allocator.gameOver.cellFile =
         SpriteFile_LoadCells(&gOv022_GameOver.cellBank, gOv022_GameOverFilePaths[FILE_NCER]);
     for (i = 0; i < MESSAGE_LETTERS; i++) {
-        int letter = gOv022_Messages[gSave.language].letters[i];
+        int letter = MESSAGE_LETTERS_AT(gSave.language)[i];
         if (letter != SPACE) {
             game->cells[i] = NNS_G2dGetCellDataByIdx(game->cellBank, (u16)letter);
         }

@@ -1,9 +1,9 @@
+#include "game/ov002_player_fields.h"
 #include "game/ov002_battle.h"
 #include "game/card_data.h"
 
 #define FRAME_FUSION 3
 
-extern char gOv002_HandCounts[];      /* handCount of the first player */
 extern int Card_IsToken(int id);
 
 /* Adds a card to the end of the hand and returns the new count. An empty word gives 0, a token the
@@ -13,7 +13,7 @@ int Ov002_AddToHand(int player, const Ov002CardWord *card) {
     /* One offset for both addresses keeps the original order of the loads. */
     int offset = PLAYER_OFFSET(player);
     Ov002Player *owner = (Ov002Player *)((char *)&DUEL + offset);
-    u32 *handCount = (u32 *)(gOv002_HandCounts + offset);
+    u32 *handCount = (u32 *)((char *)gOv002_HandCounts + offset);
     Ov002CardWord *end = owner->hand + *handCount;
     u32 id = card->id;
 

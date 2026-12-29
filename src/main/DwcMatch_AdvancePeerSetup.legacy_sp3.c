@@ -102,7 +102,7 @@ void DwcMatch_AdvancePeerSetup(unsigned int action) {
             DWC_MATCH->isReserved = 1;
             DWC_MATCH->reservedProfileId = DWC_MATCH->ownProfileId;
         }
-        DwcMatch_ResetResendTimer();
+        DwcMatch_ResetHostPingTimer();
         if (DWC_MATCH->peerCount > 1) {
             if (DwcMatch_CheckCommandResult(DwcMatch_SendMatchCommand(
                     DWC_CMD_PEER_ENTRY_ACK, DWC_MATCH->profileIds[0],
@@ -114,7 +114,7 @@ void DwcMatch_AdvancePeerSetup(unsigned int action) {
         break;
     case 3:
         DwcMatch_SetState(DWC_STATE_WAIT_HOST);
-        DwcMatch_ResetResendTimer();
+        DwcMatch_ResetHostPingTimer();
         DWC_MATCH->subjectProfileId = 0;
         clearServers = 1;
         break;

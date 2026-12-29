@@ -1,7 +1,6 @@
+#include "game/ov004_setup_state.h"
+#include "game/ov004_values.h"
 #include "ov004_wifi.h"
-
-extern const u8 gOv004_SlotSettingsFrameCells[][3];
-extern u8 gOv004_SlotSettingsOrigin;
 
 /* Open the manual connection settings screen. Allocates its work area, loads the graphics, shows
  * the title, the scroll bar and the text canvas, creates the sprites (with a logo when the

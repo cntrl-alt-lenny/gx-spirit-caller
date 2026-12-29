@@ -1,12 +1,11 @@
 /* Dwc_EndMatch: leave the match. Return 1 if nobody was connected and it is over, 0 if the
  * connections were closed (Dwc_HandlePeerDisconnect does the rest), or -1 if there is no match
  * or an error is pending. */
+#include "game/dwc_service_data.h"
 #include "game/dwc_connections.h"
 #include "game/dwc_friends.h"
 #include "game/nat_session.h"
 #include "game/dwc_session.h"
-
-extern char gDwcOnlineEmptyStatusText[];        /* an empty text */
 
 struct Gt2Socket;
 

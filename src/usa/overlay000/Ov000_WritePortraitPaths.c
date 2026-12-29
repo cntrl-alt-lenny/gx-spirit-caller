@@ -1,4 +1,4 @@
-/* Writes the paths of the four files of a person. Person 0x37 has files for Japanese and others. */
+/* Writes the paths of the four files of a person. */
 #include <nitro/os_format.h>
 
 #include "../game/ov000_story.h"

@@ -10,7 +10,7 @@ int Ov006_DrawPackNames(PackPage *page) {
     place = &page->places[page->place];
     MIi_CpuClearFast(0, tiles + PACK_NAMES_TILE * TILE_SIZE, MAP_COLUMNS * 18 * TILE_SIZE);
     Text_InitArea(&page->text, MAP_COLUMNS, 18);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     for (i = 0, y = 12; i < PACK_ROWS; i++, y += PACK_ROW_HEIGHT) {
         int row = place->first + i;
         char *name;

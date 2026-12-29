@@ -1,7 +1,6 @@
+#include "../game/ov002_slot_flags.h"
 #include "../game/ov002_ai.h"
 #include "../game/ov002_ai_targets.h"
-
-extern unsigned char gOv002_Duel_SlotFlags[];
 
 int Ov002_AiScoreSlotWithoutFlag8(int player, int slotIndex) {
     /* Keep the slot flags label for the indexed load from this player. */

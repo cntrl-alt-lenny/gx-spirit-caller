@@ -1,10 +1,8 @@
+#include "game/story_paths.h"
 #include "game/shop_stock.h"
 #include <nitro/os_format.h>
 
 #include "game/script_names.h"
-
-extern char gStoreCommonScriptPathFormat[];
-extern char gStoreScriptPathFormat[];
 
 void Store_GetScriptPath(int script, char *path) {
     struct {

@@ -1,11 +1,7 @@
+#include "../game/gs_report_data.h"
 #include "../game/ipv4.h"
 #include <runtime/stdio.h>
 #include "../game/datagrams.h"
-
-extern int gGsReportLocalIpCount;
-extern char gGsReportLocalIpKeyFormat[], gGsReportLocalPortKey[], gGsReportNatNegKey[];
-extern char gGsReportNatNegOnValue[], gGsReportNatNegOffText[], gGsReportStateChangedKey[];
-extern char gGsReportGameNameKey[], gGsReportPublicIpKey[], gGsReportPublicPortKey[];
 
 /* Tells the list server about this console. */
 void GsReport_SendServerReport(GsReport *report, int reason) {

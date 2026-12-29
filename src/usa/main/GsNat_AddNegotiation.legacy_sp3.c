@@ -1,11 +1,11 @@
 /* Adds an empty record of 0x40 bytes to the list of negotiations and returns it. The list is made on
  * first use; GsNat_CloseEntrySocket is called for each record that leaves it. */
 
+#include "../game/nat_data.h"
 #include "../game/nat_session.h"
 #include "game/types.h"
 
 struct DArray;
-extern struct DArray *gGsNatNegotiations;
 
 struct GsNatNegotiation *GsNat_AddNegotiation(void)
 {

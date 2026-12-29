@@ -1,10 +1,9 @@
+#include "../game/wcm_state.h"
 #include "../game/wireless_scan.h"
 #include <nitro/os_cache.h>
 #include <nitro/wcm.h>
 #include "../game/library_objects.h"
 #include "../game/wireless_library.h"
-
-extern WcmWork *gWcmWork;
 
 /* The callback of WM_StartDCF: the transfer has begun, which completes the connection, or a frame
  * has arrived. The high byte at 0x0e of a frame is an encoded signal sample; WCMi_ShelterRssi

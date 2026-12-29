@@ -1,3 +1,4 @@
+#include "game/ov002_strings.h"
 #include "game/display_tables.h"
 #include "game/scene2d.h"
 
@@ -6,8 +7,6 @@
 #include "game/ov002_buttons.h"
 #include <nitro/mi.h>
 #include <nitro/os_format.h>
-
-extern char gOv002_ActionMenuCursorPath[], gOv002_CommandIconSmallPath[], gOv002_ActionButtonPathFormat[];
 
 void Ov002_InitActionMenu(Ov002ButtonPanel *self) {
     int i;

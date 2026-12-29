@@ -1,3 +1,4 @@
+#include "../game/wcm_state.h"
 #include "../game/wireless_scan.h"
 #include "../game/wm_operations.h"
 #include <nitro/wcm.h>
@@ -15,8 +16,6 @@
  * signed number here. */
 #define FAILED_BSS_DESC \
     (*(short *)&gWcmWork->notifyId == WCM_NOTICE_CONNECT ? (int)gWcmWork->bssDesc : 0)
-
-extern WcmWork *gWcmWork;
 
 /* One step of a request has ended; starts the next. Startup: enable, power on. Cleanup and
  * termination: power off, disable. Connection: life time, beacon indication, WEP key, connect. */

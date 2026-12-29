@@ -1,3 +1,5 @@
+#include "game/dwc_auth_text.h"
+#include "game/owner_info.h"
 #include <nitro/mi.h>
 #include <nitro/os_cache.h>
 #include <nitro/os_format.h>
@@ -9,25 +11,8 @@
 #define ROM_GAME_CODE ((u8 *)0x027ffe0c)
 #define ROM_MAKER_CODE ((u8 *)0x027ffe10)
 
-/* Only the first 24 bytes of the owner settings are used here. */
-typedef struct OwnerInfo {
-    u8 language; /* 0x00 */
-    u8 unk01;
-    u8 birth[2];      /* 0x02 */
-    u16 nickname[10]; /* 0x04 */
-    u8 unusedOwnerData[0x3c];
-} OwnerInfo; /* 0x54 */
-
-extern char gDwcAuthUserIdFormat[]; /* "%013llu" */
-extern char gDwcAuthPasswordFormat[]; /* "%03u" */
-extern char gDwcAuthLanguageFormat[]; /* "%02x" */
-extern char gDwcAuthBirthdayFormat[]; /* "%02x%02x" */
-extern char gDwcAuthDeviceTimeFormat[]; /* "%02d" six times: year to second */
-extern char gDwcAuthApInfoFormat[]; /* "%02d:0000000-00" */
-
 extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
 extern void OS_GetMacAddress(u8 *out);
-extern void OS_GetOwnerInfo(OwnerInfo *out);
 extern void OS_HaltForever(void); /* stops for good */
 extern u8 *WCM_GetApMacAddress(void);
 extern u8 *WCM_GetApEssid(u16 *length);
@@ -69,7 +54,7 @@ int DwcAuth_FormatDeviceFields(DwcAuthDeviceFields *out, DwcWifiInfo *info) {
     src = mac;
     dst = out->macadr;
     for (i = 0; i < 6; i++) {
-        OS_SPrintf(dst, gDwcAuthLanguageFormat, *src);
+        OS_SPrintf(dst, gDwcAuthHexByteFormat, *src);
         src++;
         dst += 2;
     }
@@ -77,9 +62,10 @@ int DwcAuth_FormatDeviceFields(DwcAuthDeviceFields *out, DwcWifiInfo *info) {
     if (owner.language > 6) {
         owner.language = 1;
     }
-    OS_SNPrintf(out->lang, sizeof(out->lang), gDwcAuthLanguageFormat, owner.language);
+    OS_SNPrintf(out->lang, sizeof(out->lang), gDwcAuthHexByteFormat, owner.language);
     MI_CpuCopyBytes(owner.nickname, out->devname, sizeof(owner.nickname));
-    OS_SNPrintf(out->birth, sizeof(out->birth), gDwcAuthBirthdayFormat, owner.birth[0], owner.birth[1]);
+    OS_SNPrintf(out->birth, sizeof(out->birth), gDwcAuthBirthdayFormat,
+                owner.birthday[0], owner.birthday[1]);
     if (RTC_GetDate(date) != 0 || RTC_GetTime(time) != 0) {
         return 0;
     }
@@ -94,7 +80,7 @@ int DwcAuth_FormatDeviceFields(DwcAuthDeviceFields *out, DwcWifiInfo *info) {
     }
     dst = out->bssid;
     for (i = 0; i < 6; i++) {
-        OS_SPrintf(dst, gDwcAuthLanguageFormat, bssid[i]);
+        OS_SPrintf(dst, gDwcAuthHexByteFormat, bssid[i]);
         dst += 2;
     }
     OS_SNPrintf(out->apinfo, sizeof(out->apinfo), gDwcAuthApInfoFormat, DwcAp_GetSelectedKind());

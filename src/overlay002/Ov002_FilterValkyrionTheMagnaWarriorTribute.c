@@ -1,11 +1,10 @@
+#include "game/ov002_values.h"
 #include "game/ov002_battle.h"
 #include "game/ov002_summon.h"
 #include "game/ov002_field_counts.h"
 #include "game/ov002_slot_stats.h"
 #include "game/ov002_summon_materials.h"
 #include "game/ov002_summon_rules.h"
-
-extern const int gOv002_ValkyrionTributeFilterIds[];
 
 /* A hand tribute is possible only if another choice leaves a usable monster zone. */
 int Ov002_FilterValkyrionTheMagnaWarriorTribute(int player, int area, int index) {

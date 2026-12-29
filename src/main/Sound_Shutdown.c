@@ -1,3 +1,4 @@
+#include "game/sound_threads.h"
 #include "game/heap_ops.h"
 #include "game/sequence_player.h"
 #include "game/sound_capture.h"
@@ -10,9 +11,6 @@
 #include <nitro/os_sync.h>
 #include <nitro/os_thread.h>
 #include "game/sound_state.h"
-
-extern OSThread gSoundLoaderThread;
-extern OSThread gSoundStreamThread;
 
 struct SndHeap;
 

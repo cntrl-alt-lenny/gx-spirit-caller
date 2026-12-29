@@ -1,12 +1,11 @@
+#include "../../game/effect_scripts.h"
+#include "../../game/script_assets.h"
 #include "../../game/sprite_scripts.h"
 #include "../../game/script_commands.h"
 
-extern int gEffectM5000ModelStop;
-extern u32 gEffectM5000FlaCommands[];
 #include "../../game/script_fragments.h"
-extern ScriptModelData gEffectModelData[];
 
-SpriteScript_020d5f00 gEffectM5000Script = {
+SpriteScript_M4998 gEffectM5000Script = {
     SCRIPT_BEGIN,
     {
         { gEffectM5000Script.commands0, OBJECT_3D },

@@ -139,7 +139,7 @@ void Mb_HandleChildWirelessEvent(WmEvent *event) {
             Mb_ReportWirelessError(WM_COMMAND_START_MP,
                 WM_StartMPEx(Mb_HandleChildWirelessEvent, link->receiveBuffer,
                     link->receiveBufferSize, link->sendBuffer, link->sendBufferSize,
-                    link->unk52c == 0 ? 1 : 0, 0, 0, 0, 1, 1));
+                    link->useZeroFrequency == 0 ? 1 : 0, 0, 0, 0, 1, 1));
             break;
         case WM_STATECODE_DISCONNECTED:
             link->eventCallback(MB_EVENT_DISCONNECTED, event);

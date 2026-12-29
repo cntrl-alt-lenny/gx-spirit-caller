@@ -1,7 +1,7 @@
+#include "../game/ov002_slot_flags.h"
 #include "../game/ov002_battle.h"
 #include "../game/ov002_slot_stats.h"
 #include "../game/ov002_duel.h"
-extern char gOv002_Duel_SlotFlags[];
 
 /* Bit 10 of the slot's flags. */
 int Ov002_IsTrapMonster(int player, int slot) {

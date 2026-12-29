@@ -1,9 +1,6 @@
+#include "game/duel_scripts.h"
 #include "game/script_commands.h"
 #include "game/script_jumps.h"
-
-extern u32 gDuelEffectsMainModel57To60_State2[];
-extern u32 gDuelEffectsMainModel57To60_State20[];
-extern u32 gDuelEffectsMainScaleAndShow[];
 
 u32 gDuelEffectsMainModel57To60_Scale[] = {
     SC_SET(50, 11),

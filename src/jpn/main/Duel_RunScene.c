@@ -1,16 +1,16 @@
 /* Prepare the two decks, decide who starts, then run the duel.
  * A match can return through the side deck screen for another game. */
+#include "../game/duel_players.h"
 #include "../game/card_text.h"
 #include "../game/deck.h"
 #include "../game/duelist.h"
 #include "../game/scene.h"
 #include "../game/story_events.h"
 #include "../game/wifi_link.h"
-#include "game/card_files.h"
+#include "../game/card_files.h"
 #include "../game/scene2d.h"
 
 /*
- * gDuelDecks  decks
  * Runtime_GetStringLength  length in bytes
  */
 
@@ -33,14 +33,7 @@ enum { LINK_NONE, LINK_WIRELESS };      /* Link_GetKind; anything else is Wi-Fi 
 #define TEXT_RANDOM_DECK 0x8cb          /* the name of a deck that is made at random */
 #define TEXT_DUELISTS 0x578             /* the names of the duelists */
 
-/* These are parts of gSharedState, as the original addresses them. */
-extern char gSharedState_DeckNames[][NAME_SIZE]; /* deckNames */
-extern char gSharedState_PlayerNames[][NAME_SIZE]; /* names */
-extern int gDuelPlayerControls[];             /* controls */
-extern int gSharedState_DuelistIds[];             /* duelists */
-
 extern int Ov003_RunJankenScene(void), Ov002_RunDuelScene(void);
-typedef int (*SceneStep)(void);
 struct NamedDeck;
 extern void Duel_SetDeck(int player, const struct NamedDeck *source);
 

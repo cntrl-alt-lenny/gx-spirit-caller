@@ -12,13 +12,13 @@ int Ov002_ResolveRepeatLifeChangePerGraveCopy(Ov002Effect *effect) {
     switch (effect->id) {
     case NUMINOUS_HEALER:
         Ov002_QueueGainLifePoints(effect->player, 1000);
-        for (i = 0; i < Ov002_CountInGrave(effect->player, effect->id); i++) {
+        for (i = 0; i < Ov002_CountInGraveByExactId(effect->player, effect->id); i++) {
             Ov002_QueueGainLifePoints(effect->player, 500);
         }
         break;
     case ATTACK_AND_RECEIVE:
         Ov002_DealEffectDamage(effect, 1 - effect->player, 700);
-        for (i = 0; i < Ov002_CountInGrave(effect->player, effect->id); i++) {
+        for (i = 0; i < Ov002_CountInGraveByExactId(effect->player, effect->id); i++) {
             Ov002_DealEffectDamage(effect, 1 - effect->player, 300);
         }
         break;

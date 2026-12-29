@@ -15,7 +15,7 @@ int Ov002_CanActivateDesFrog(Ov002Effect *effect, Ov002Effect *context) {
             return 0;
         }
     }
-    if (Ov002_CountInGrave(effect->player, T_A_D_P_O_L_E) == 0) {
+    if (Ov002_CountInGraveByExactId(effect->player, T_A_D_P_O_L_E) == 0) {
         return 0;
     }
     return 1;

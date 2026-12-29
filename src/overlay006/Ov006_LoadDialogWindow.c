@@ -1,6 +1,5 @@
+#include "game/ov006_strings.h"
 #include "game/ov006_core.h"
-
-extern char gOv006_PathDialog[];                /* /Common/dialog_base01 */
 
 int Ov006_LoadDialogWindow(Dialog *dialog) {
     GraphicsLoadRequest load;

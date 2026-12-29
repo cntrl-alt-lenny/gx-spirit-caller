@@ -5,7 +5,7 @@
 int Ov002_ResolveCursedSealOfTheForbiddenSpell(Ov002Effect *effect, Ov002Effect *previous) {
     switch (EFFECTS.resolveResult) {
     case 0x80:
-        Ov002_AddPlayerEffect(1 - effect->player, effect->id, 5, previous->id);
+        Ov002_QueueAddPlayerEffect(1 - effect->player, effect->id, 5, previous->id);
         return 0x7f;
     case 0x7f:
         Ov002_ResolveNegateAndDestroyEffect(effect, previous);

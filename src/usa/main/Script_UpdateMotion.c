@@ -1,20 +1,17 @@
+#include "../game/script_motion.h"
 #include "../game/script_layers.h"
 #include "../game/motion_functions.h"
 
 #include "../game/script_objects.h"
-
-typedef struct ScriptMotionCommand { u32 a, b, c; } Entry;
-struct ScriptMotionCommand;
-extern struct ScriptMotionCommand **Script_GetMotionData(int index, int *startFrame);
 
 int Script_UpdateMotion(ScriptObjectState *object, ScriptMotion *motion, ScriptVec *value) {
     int now;
     int start;
     ScriptVec target;
     ScriptVec result;
-    Entry **slot;
+    ScriptMotionCommand **slot;
     int duration;
-    Entry *entry;
+    ScriptMotionCommand *entry;
 
     now = (int)Script_GetFrame();
     slot = Script_GetMotionData(motion->slot, &start);
@@ -22,11 +19,11 @@ int Script_UpdateMotion(ScriptObjectState *object, ScriptMotion *motion, ScriptV
         return 0;
     }
     entry = *slot;
-    duration = (short)entry->a;
-    target.x = (short)ScriptObject_ReadOperand(object, ((entry->a >> 20) & 15), (u16)entry->b) << 4;
-    target.y = (short)ScriptObject_ReadOperand(object, ((entry->a >> 20) & 15),
-        (u16)(entry->b >> 16)) << 4;
-    target.z = (short)ScriptObject_ReadOperand(object, ((entry->a >> 20) & 15), (u16)entry->c) << 4;
+    duration = (short)entry->durationAndMode;
+    target.x = (short)ScriptObject_ReadOperand(object, ((entry->durationAndMode >> 20) & 15), (u16)entry->xy) << 4;
+    target.y = (short)ScriptObject_ReadOperand(object, ((entry->durationAndMode >> 20) & 15),
+        (u16)(entry->xy >> 16)) << 4;
+    target.z = (short)ScriptObject_ReadOperand(object, ((entry->durationAndMode >> 20) & 15), (u16)entry->z) << 4;
     if (duration >= 0) {
         if (now - start >= duration) {
             if (motion->kind == MOTION_SHAKE) {

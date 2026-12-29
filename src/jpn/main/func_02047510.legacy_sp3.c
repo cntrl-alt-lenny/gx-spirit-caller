@@ -1,4 +1,4 @@
-/* func_02047510: set up everything the online part needs, in the caller's memory: the session and
+/* Dwc_InitSession: set up everything the online part needs, in the caller's memory: the session and
  * its parts for login, friends, match and transfers. The game name and its secret key are copied,
  * 255 characters at most. */
 #include "../game/dwc_session.h"
@@ -6,8 +6,8 @@
 
 enum { DEFAULT_BUFFER_SIZE = 0x2000, TEXT_SIZE = 0x100 };
 
-extern char data_0219e448[];        /* the game name */
-extern char data_0219e548[];        /* the secret key */
+extern char gDwcGameName[];        /* the game name */
+extern char gDwcSecretKey[];        /* the secret key */
 
 extern void Dwc_ClearError(void);
 extern void Dwc_HandlePing(struct Gt2Connection *connection, int latency);
@@ -28,7 +28,7 @@ extern void DwcData_InitTransfers(void *transfers);
 extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int n);
 extern int Runtime_GetStringLength(const char *s);
 
-void func_02047510(DwcSession *session, DwcUserData *userData, int productId,
+void Dwc_InitSession(DwcSession *session, DwcUserData *userData, int productId,
                    const char *gameName, const char *secretKey, int sendBufferSize,
                    int receiveBufferSize, DwcRecord *friends, int friendCount) {
     unsigned int length;
@@ -49,8 +49,8 @@ void func_02047510(DwcSession *session, DwcUserData *userData, int productId,
     gDwcControl->playerId = 0;
     gDwcControl->isClosing = 0;
     gDwcControl->profileId = 0;
-    gDwcControl->gameName = data_0219e448;
-    gDwcControl->secretKey = data_0219e548;
+    gDwcControl->gameName = gDwcGameName;
+    gDwcControl->secretKey = gDwcSecretKey;
     gDwcControl->loginCallback = 0;
     gDwcControl->loginArg = 0;
     gDwcControl->updateCallback = 0;
@@ -68,16 +68,16 @@ void func_02047510(DwcSession *session, DwcUserData *userData, int productId,
     DwcFriends_InitWork(&gDwcControl->friends, &gDwcControl->gp, gDwcControl->playerName, friends,
                   friendCount);
     DwcMatch_InitWork(&gDwcControl->match, &gDwcControl->gp, &gDwcControl->socket,
-                      &gDwcControl->callbacks, data_0219e448, data_0219e548,
+                      &gDwcControl->callbacks, gDwcGameName, gDwcSecretKey,
                       friends, friendCount);
     DwcData_InitTransfers(gDwcControl->transfers);
 
     length = (unsigned int)Runtime_GetStringLength(gameName) >= TEXT_SIZE ? TEXT_SIZE - 1
                                                                 : Runtime_GetStringLength(gameName);
-    MI_CpuCopyBytes(gameName, data_0219e448, length);
-    data_0219e448[length] = 0;
+    MI_CpuCopyBytes(gameName, gDwcGameName, length);
+    gDwcGameName[length] = 0;
     length = (unsigned int)Runtime_GetStringLength(secretKey) >= TEXT_SIZE ? TEXT_SIZE - 1
                                                                  : Runtime_GetStringLength(secretKey);
-    MI_CpuCopyBytes(secretKey, data_0219e548, length);
-    data_0219e548[length] = 0;
+    MI_CpuCopyBytes(secretKey, gDwcSecretKey, length);
+    gDwcSecretKey[length] = 0;
 }

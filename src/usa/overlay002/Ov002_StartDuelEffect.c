@@ -1,12 +1,6 @@
+#include "../game/ov002_board_selection.h"
 #include "../game/ov002_animation.h"
 #include "../game/script_player.h"
-
-/* Interior label, 0x500 into the board: its cursor and the selection last asked for. */
-extern struct {
-    char pad0[0x90];
-    Ov002BoardLocation cursor;
-    Ov002BoardLocation requested;
-} data_ov002_022d1830;
 
 #define RAW(selection) (*(u16 *)&(selection))
 #define SAME_ZONE(a, b) ((a).player == (b).player && (a).area == (b).area)
@@ -34,7 +28,7 @@ int Ov002_StartDuelEffect(Ov002Animation *effects, int mode, int argument) {
     case DUEL_EFFECT_MONSTER_SHUFFLE: {
         Ov002Selection selection;
 
-        selection.raw = RAW(data_ov002_022d1830.cursor);
+        selection.raw = RAW(data_ov002_022d1830.cursor.location);
         RAW(effects->selected) = selection.raw;
         Ov002_GetDuelEffectPosition(effects, selection.location.player, selection.location.area,
                 selection.location.index, &effects->position);
@@ -45,7 +39,7 @@ int Ov002_StartDuelEffect(Ov002Animation *effects, int mode, int argument) {
     case DUEL_EFFECT_TURN_COUNTER: {
         Ov002Selection selection;
 
-        selection.raw = RAW(data_ov002_022d1830.requested);
+        selection.raw = RAW(data_ov002_022d1830.requested.location);
         RAW(effects->selected) = selection.raw;
         Ov002_GetDuelEffectPosition(effects, selection.location.player, selection.location.area,
                 selection.location.index, &effects->position);

@@ -1,3 +1,4 @@
+#include "../game/sound_threads.h"
 #include "../game/sequence_player.h"
 #include "../game/sound_playback.h"
 #include "../game/sound_mutexes.h"
@@ -7,15 +8,13 @@
 
 #include "../game/sound_state.h"
 
-extern OSMutex gSoundMutex0, gSoundMutex3;
-
 void Sound_ResetState(void) {
     int i;
     CategoryVolume *category;
     SoundEntry *entry;
 
     gSound.duckCount = 0;
-    gSound.unk48 = 0;
+    gSound.loaderMutexWanted = 0;
     gSound.currentMusic = -1;
     for (i = 0; i < SOUND_MUSIC_ENTRIES; i++) {
         gSound_MusicEntries[i] = 0;

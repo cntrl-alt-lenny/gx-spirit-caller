@@ -2,11 +2,12 @@
  * the script runs, the window comes back. */
 #include "game/ov011_core.h"
 
-void Ov011_StartScript(void) {
+/* Request a script for the map update to start. */
+void Ov011_RequestMapScript(void) {
     gOv011_MapScene.work.scriptStep = SCRIPT_STEP_START;
 }
 
-int Ov011_IsScriptOver(void) {
+int Ov011_IsMapScriptIdle(void) {
     return gOv011_MapScene.work.scriptStep == SCRIPT_STEP_NONE;
 }
 
@@ -17,8 +18,8 @@ void Ov011_SetDuel(int opponent, int kind, int field) {
     SCRIPT_WORK()->duelPlace = field;
 }
 
-/* Runs the script that main has chosen; returns the field for a duel at the spot of the player. */
-int Ov011_RunStoryScript(void) {
+/* Start the chosen story script and return the duel field for the current spot. */
+int Ov011_StartStoryAndGetSpotField(void) {
     u32 time;
 
     StoryEvent_PreviewScript(&gOv011_Script);
@@ -53,19 +54,19 @@ void Ov011_MeetPerson(void) {
     if (Ov011_GetSlotKind(gOv011_MapScene.work.targetSlot) == SLOT_PLACE) {
         place = Ov011_GetSlotPlace(map->targetSlot);
         number = place + PLACE_NUMBER;
-        duelist = Ov011_GetDuelistInPlace(place);
+        duelist = Ov011_FindDuelistToTalkToInPlace(place);
         SysWork_SetPlace(number);
         SCRIPT_WORK()->place = number;
         number = Ov011_GetPlaceField(number, SysWork_GetTime());
         if (duelist) {
             SysWork_SetDuelist(duelist);
-            Ov011_SetDuelistMet(duelist, 1);
-            Ov011_RunStoryScript();
+            Ov011_SetDuelistTalkedHere(duelist, 1);
+            Ov011_StartStoryAndGetSpotField();
         } else {
             SysWork_SetDuelist(0);
             StoryEvent_SetTrigger(STORY_TRIGGER_MAP);
             if (Story_GetEventState() || StoryEvent_HasPendingEvent()) {
-                Ov011_RunStoryScript();
+                Ov011_StartStoryAndGetSpotField();
             } else if (Ov011_IsPlaceWithScene(map->targetSlot)) {
                 Ov011_LeaveMap();
                 map->scriptStep = SCRIPT_STEP_HIDE;
@@ -91,14 +92,14 @@ void Ov011_MeetPerson(void) {
                     *bits = ((colour << 28) >> 15) | (*bits & ~0x1e000);
                 }
                 SysWork_SetDuelist(duelist);
-                Ov011_SetDuelistMet(duelist, 1);
+                Ov011_SetDuelistTalkedHere(duelist, 1);
             } else {
                 StoryEvent_SetTrigger(STORY_TRIGGER_MAP);
             }
         } else {
             StoryEvent_SetTrigger(STORY_TRIGGER_MAP);
         }
-        number = Ov011_RunStoryScript();
+        number = Ov011_StartStoryAndGetSpotField();
     }
     /* number is the field now. */
     if ((SCRIPT_WORK()->flags & SCRIPT_FLAG_100) || (SCRIPT_WORK()->flags & SCRIPT_FLAG_200)) {

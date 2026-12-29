@@ -1,10 +1,8 @@
+#include "game/card_file_data.h"
 #include "game/card_properties.h"
 #include "game/wifi_link.h"
 #include "game/card_text.h"
 #include <runtime/stdio.h>
-
-extern TextState gCardTextTextState;
-extern char gCardUnknownTypeName[], gCardTextTypeLineFormat[];
 
 /* The background holds the scrolling name and the link indicator. The foreground
  * adds the card details, with one more line of description drawn each frame. */
@@ -25,35 +23,35 @@ int CardText_Draw(void) {
         map[63] = tile + 3;
     }
     if (gCardText.hasCard == 0) {
-        if (Layer_IsOnSubEngine(gCardText.background) != 0) {
+        if (Layer_IsSubBackground(gCardText.background) != 0) {
             u32 old = REG_DB_DISPCNT & 0x1f00;
-            int planes = Layer_GetPlaneBit(gCardText.background);
-            int details = Layer_GetPlaneBit(gCardText.foreground);
+            int planes = Layer_GetBackgroundPlaneBit(gCardText.background);
+            int details = Layer_GetBackgroundPlaneBit(gCardText.foreground);
 
             planes |= ~details & (old >> 8);
             REG_DB_DISPCNT = (REG_DB_DISPCNT & ~0x1f00) | (planes << 8);
         } else {
             u32 old = REG_DISPCNT & 0x1f00;
-            int planes = Layer_GetPlaneBit(gCardText.background);
-            int details = Layer_GetPlaneBit(gCardText.foreground);
+            int planes = Layer_GetBackgroundPlaneBit(gCardText.background);
+            int details = Layer_GetBackgroundPlaneBit(gCardText.foreground);
 
             planes |= ~details & (old >> 8);
             REG_DISPCNT = (REG_DISPCNT & ~0x1f00) | (planes << 8);
         }
         return 0;
     }
-    if (Layer_IsOnSubEngine(gCardText.background) != 0) {
+    if (Layer_IsSubBackground(gCardText.background) != 0) {
         u32 old = REG_DB_DISPCNT & 0x1f00;
-        int planes = Layer_GetPlaneBit(gCardText.background);
-        int details = Layer_GetPlaneBit(gCardText.foreground);
+        int planes = Layer_GetBackgroundPlaneBit(gCardText.background);
+        int details = Layer_GetBackgroundPlaneBit(gCardText.foreground);
 
         planes = planes | details;
         planes |= old >> 8;
         REG_DB_DISPCNT = (REG_DB_DISPCNT & ~0x1f00) | (planes << 8);
     } else {
         u32 old = REG_DISPCNT & 0x1f00;
-        int planes = Layer_GetPlaneBit(gCardText.background);
-        int details = Layer_GetPlaneBit(gCardText.foreground);
+        int planes = Layer_GetBackgroundPlaneBit(gCardText.background);
+        int details = Layer_GetBackgroundPlaneBit(gCardText.foreground);
 
         planes = planes | details;
         planes |= old >> 8;

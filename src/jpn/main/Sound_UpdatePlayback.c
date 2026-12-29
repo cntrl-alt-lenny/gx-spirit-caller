@@ -1,5 +1,7 @@
 /* Step each category ramp once. Elapsed counters advance by one to four frames.
  * When commands pile up, defer individual entries before streams. */
+#include "../game/sound_threads.h"
+#include "../game/track_ramps.h"
 #include "../game/sequence_player.h"
 #include "../game/sound_capture.h"
 #include "../game/sound_commands.h"
@@ -11,21 +13,8 @@
 
 #include "../game/sound_ramp.h"
 #include "../game/sound_state.h"
-typedef struct {
-    u16 activeMask, unused;
-    SoundShortRamp track[16];
-} TrackFades;
 struct SoundStreamPlayer;
 struct SndHandle;                   /* game/library_objects.h: the handle of an entry */
-struct Obj;
-/* The original reaches the listener flags from the start of gSound. */
-typedef struct {
-    SoundState sound;
-    char pad64[0xd4 - sizeof(SoundState)];
-    SoundListener listener;
-} PlaybackState;
-extern TrackFades gSoundTrackFades[];
-extern struct OSThread gSoundLoaderThread;
 extern void Sound_StopAndRestore(struct SoundEntry *entry, int frames);
 /* The definition takes unsigned short frames; declared so, the ramp's count is loaded unsigned here
  * and the bytes differ. */
@@ -33,7 +22,6 @@ extern int Sound_SetPitch(int id, int target, int frames, int relative);
 extern int Sound_StartStream(struct SoundStreamPlayer *player);
 extern int Sound_IsStreamReady(struct SoundStreamPlayer *player);
 extern int Sound_IsStreamMissingOrEnded(struct SoundStreamPlayer *player);
-extern int NNS_SndWaveOutIsPlaying(struct Obj *output);
 
 /* The original loads the index twice in a row. The compiler does that when only one of the two goes
  * through a pointer to const, and merges them otherwise. */
@@ -122,12 +110,12 @@ void Sound_UpdatePlayback(void) {
                                 continue;
                             }
                             if (entry->number < SOUND_MUSIC_ENTRIES) {
-                                TrackFades *group = &gSoundTrackFades[entry->number];
+                                SoundTrackRamps *group = &gSoundTrackFades[entry->number];
                                 int trackIndex;
                                 for (trackIndex = 0; trackIndex < 16; trackIndex++) {
                                     int value = group->track[trackIndex].current >> 8;
                                     if (value != 127) {
-                                        Sound_FadeChannelVolume((int)entry, trackIndex, value, 0);
+                                        Sound_FadeTrackVolume((int)entry, trackIndex, value, 0);
                                     }
                                 }
                             }
@@ -170,7 +158,7 @@ applyVolumeAndPan:
                         if (definition->kind >> 4) {
                             int value = (15 - (definition->kind >> 4)) * 127 >> 4;
                             gSound.duckCount++;
-                            Sound_FadeGlobalVolume(0, value, 8);
+                            Sound_FadeCategoryVolume(0, value, 8);
                         }
                         continue;
                     }

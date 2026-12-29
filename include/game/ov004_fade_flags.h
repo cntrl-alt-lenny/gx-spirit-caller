@@ -5,4 +5,6 @@ typedef struct {
     unsigned char flags[4];
 } UiFadeFlags;
 
+extern const UiFadeFlags gOv004_FadeFlags;
+
 #endif

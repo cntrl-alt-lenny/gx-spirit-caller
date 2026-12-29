@@ -1,5 +1,5 @@
 #include "game/sound_playback.h"
-#include "game/sound.h"
+#include "game/sound_state.h"
 
 /* Sound_SetEntryPause for the entry that Sound_FindEntry finds; when it finds none, for a group of
  * entries (SOUND_ALL_...). Negative fade lengths stand for 8 frames. A group returns 1 whatever its
@@ -8,7 +8,7 @@ int Sound_RequestPauseOrResume(int id, int mode, int pauseFrames, int unk30, int
     SoundEntry *entry;
     int i;
 
-    if (!(gSound.flags & SOUND_SYSTEM_ENABLED)) {
+    if (!(gSound.flags & SOUND_STATE_ENABLED)) {
         return 0;
     }
     if (pauseFrames < 0) {
@@ -24,39 +24,39 @@ int Sound_RequestPauseOrResume(int id, int mode, int pauseFrames, int unk30, int
     if (entry == 0) {
         entry = gSoundEntries;
         switch (id) {
-        case SOUND_ALL_BUT_EFFECTS:
-            for (i = 0; i < SOUND_ENTRY_COUNT; i++, entry++) {
+        case SOUND_ALL_MUSIC:
+            for (i = 0; i < SOUND_ENTRIES; i++, entry++) {
                 if (entry->number >= 0 && !(entry->id & SOUND_ID_EFFECT)) {
                     Sound_SetEntryPause(entry, mode, pauseFrames, unk30, resumeFrames);
                 }
             }
             break;
         case SOUND_ALL_UNMARKED_EFFECTS:
-            for (i = 0; i < SOUND_ENTRY_COUNT; i++, entry++) {
+            for (i = 0; i < SOUND_ENTRIES; i++, entry++) {
                 if (entry->number >= 0 &&
-                    (entry->id & (SOUND_ID_EFFECT | SOUND_ID_EFFECT_MARKED)) == SOUND_ID_EFFECT) {
+                    (entry->id & (SOUND_ID_EFFECT | SOUND_ID_MARKED)) == SOUND_ID_EFFECT) {
                     Sound_SetEntryPause(entry, mode, pauseFrames, unk30, resumeFrames);
                 }
             }
             break;
         case SOUND_ALL_MARKED_EFFECTS:
-            for (i = 0; i < SOUND_ENTRY_COUNT; i++, entry++) {
+            for (i = 0; i < SOUND_ENTRIES; i++, entry++) {
                 if (entry->number >= 0 &&
-                    (entry->id & (SOUND_ID_EFFECT | SOUND_ID_EFFECT_MARKED)) ==
-                        (SOUND_ID_EFFECT | SOUND_ID_EFFECT_MARKED)) {
+                    (entry->id & (SOUND_ID_EFFECT | SOUND_ID_MARKED)) ==
+                        (SOUND_ID_EFFECT | SOUND_ID_MARKED)) {
                     Sound_SetEntryPause(entry, mode, pauseFrames, unk30, resumeFrames);
                 }
             }
             break;
         case SOUND_ALL_EFFECTS:
-            for (i = 0; i < SOUND_ENTRY_COUNT; i++, entry++) {
+            for (i = 0; i < SOUND_ENTRIES; i++, entry++) {
                 if (entry->number >= 0 && (entry->id & SOUND_ID_EFFECT)) {
                     Sound_SetEntryPause(entry, mode, pauseFrames, unk30, resumeFrames);
                 }
             }
             break;
         case SOUND_ALL:
-            for (i = 0; i < SOUND_ENTRY_COUNT; i++, entry++) {
+            for (i = 0; i < SOUND_ENTRIES; i++, entry++) {
                 if (entry->number >= 0) {
                     Sound_SetEntryPause(entry, mode, pauseFrames, unk30, resumeFrames);
                 }

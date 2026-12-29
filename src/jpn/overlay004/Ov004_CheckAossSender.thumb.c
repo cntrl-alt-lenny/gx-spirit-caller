@@ -2,7 +2,7 @@
 #include "ov004_aoss.h"
 
 /* Checks who an answer comes from: 0 when it is the access point already
- * answering, or the first answer to the first request; 1 for a stranger; 2 for
+ * answering, or command 0x1000 when the peer is unknown; 1 for a stranger; 2 for
  * an answer that comes too early. */
 int Ov004_CheckAossSender(int command, AossId *id) {
     int result = 0;

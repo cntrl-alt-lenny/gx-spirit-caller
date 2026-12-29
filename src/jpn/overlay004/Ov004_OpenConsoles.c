@@ -1,10 +1,6 @@
+#include "../game/ov004_strings.h"
 #include "../game/ov004_core.h"
 
-extern char gOv004_PathBgIta1[], gOv004_PathBgIta[], gOv004_PathBgIta5[];
-extern char gOv004_PathBgSita1a[];
-extern char gOv004_PathEdit001n[];
-extern char gOv004_PathCursor[];
-extern char gOv004_PathCommSita[];
 #define PANEL_COLOURS 4
 
 void Ov004_OpenConsoles(void) {
@@ -23,7 +19,7 @@ void Ov004_OpenConsoles(void) {
     scene = &gOv004_Scene;
     scene->isOldGame = 0;
     Ov004_OpenUpperScreen();
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     REG_DB_BG2CNT = (REG_DB_BG2CNT & ~BGCNT_PRIORITY) | 3;
     REG_DB_BG2OFS = 0;
     REG_DB_BG2CNT = (REG_DB_BG2CNT & BGCNT_KEEP) | BG_WIDTH_512 | BG_TILES(4) | BG_MAP(4);

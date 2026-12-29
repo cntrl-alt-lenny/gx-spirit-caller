@@ -23,7 +23,7 @@ int Ov002_RecheckReaperDestruction(void) {
                 if (CURSOR_SLOT(cursor).faceUp & ~((flags >> 6) & 1) &
                         ~(((flags >> 1) | (flags >> 2)) & 1)) {
                     if (Ov002_FindSlotNodeWhere(player, slot, Ov002_IsReaperTargetingNode, 0)) {
-                        Ov002_DestroySlotByCardId(player, slot, 0, 0);
+                        Ov002_DestroySlotBySourceId(player, slot, 0, 0);
                         return 1;
                     }
                 }

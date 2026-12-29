@@ -65,7 +65,7 @@ static inline int back(u32 size, u32 *address) {
     return 0;
 }
 
-u32 NNS_GfdAllocFrmTexVram(u32 size, u32 mode) {
+u32 NNS_GfdAllocFrmTexVram(u32 size, u32 mode, int unused) {
     u32 address;
     u32 aligned;
     int found;

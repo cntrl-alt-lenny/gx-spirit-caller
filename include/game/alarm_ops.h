@@ -13,4 +13,6 @@ extern void OSi_ArrangeTimer(void);
 extern void OSi_CountUpTick(void *unused);
 extern void Os_CancelAlarm(Alarm *a);
 
+extern unsigned short gOsAlarmAvailable;
+
 #endif /* GAME_ALARM_OPS_H_ */

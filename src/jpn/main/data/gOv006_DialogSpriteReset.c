@@ -1,3 +1,3 @@
-/* 4-byte scalar in .data. */
+#include "../../game/script_commands.h"
 
-int gOv006_DialogSpriteReset = 0xf5210000;
+u32 gOv006_DialogSpriteReset[] = { SC_SET(33, 0) };

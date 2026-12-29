@@ -1,8 +1,6 @@
+#include "game/dwc_http_data.h"
 #include <nitro/mi.h>
 #include "game/dwc_http.h"
-
-extern char gDwcHttp_FreeLowRecvBufTag[]; /* "FREE http->lowrecvbuf" */
-extern char gDwcHttpFreeLowSendBufTag[]; /* "FREE http->lowsendbuf" */
 
 /* Frees everything the request allocated and clears the block, which stays the caller's. */
 void DwcHttp_CleanupRequest(DwcHttp *http) {

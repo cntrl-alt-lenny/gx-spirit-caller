@@ -48,7 +48,7 @@ int Ov002_ResolveFiberJar(Ov002Effect *effect) {
         return 0x7b;
     case 0x7b:
         for (i = 0; i < 2; i++) {
-            Ov002_DrawCards(DUEL.turnPlayer ^ i, 5);
+            Ov002_QueueEffectDraw(DUEL.turnPlayer ^ i, 5);
         }
         return 0;
     default:

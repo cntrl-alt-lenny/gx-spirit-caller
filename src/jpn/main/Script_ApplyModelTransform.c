@@ -81,15 +81,15 @@ int Script_ApplyModelTransform(ScriptModel *model) {
         model->paletteBrightness = brightness;
     }
     model->drawnFrame = frame;
-    if (model->unkFlag5) {
+    if (model->whiteDiffuse) {
         model->resources.object->ownColours[0] = 0x7fff;
         model->resources.object->ownDiffuse = 1;
     } else {
         model->resources.object->ownDiffuse = 0;
     }
-    model->resources.object->useAmbientInLists = model->unkFlag6;
-    model->resources.object->unk60_8 = model->depthUpdate || model->unscaled;
-    model->resources.object->useNodeMask = model->unkFlag9;
+    model->resources.object->useAmbientInLists = model->useAmbientInLists;
+    model->resources.object->depthUpdate = model->depthUpdate || model->unscaled;
+    model->resources.object->useNodeMask = model->useNodeMask;
     model->resources.object->lightMask = model->lightMask;
     model->resources.object->useLightMask = 1;
     model->resources.object->view = model->unscaled ? VIEW_FLAT : VIEW_CAMERA;

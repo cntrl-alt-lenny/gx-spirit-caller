@@ -27,7 +27,7 @@ extern void Wifi_ForwardReceivedData(int playerId, void *data, int size);
 extern void Wifi_ForwardSecondFriendCallback(int a, int b, int c, int d, void *session);
 extern void Wifi_Free(void *p);
 extern void Wifi_FreeFriendList(WifiSession *session);
-extern void Wifi_FreeSessionMemory(int kind, void *block);
+extern void Wifi_FreeSessionMemory(int kind, void *block, int size);
 extern LinkTask *Wifi_GetLinkTask(void);
 extern void Wifi_HandleDisconnect(int error, int isLocal, int isHost, int playerId,
     int friendIndex);
@@ -47,12 +47,12 @@ extern void Wifi_OnFriendSyncDone(int error, int isChanged, int arg);
 extern void Wifi_OnNewPlayer(int friendIndex, void *arg);
 extern void Wifi_OnSearchDone(int error, int isCancelled, int arg);
 /* Discard unsent messages marked as discardable, newest first. */
-extern void Wifi_ProcessFlaggedNodesAtPositionZero(LinkSendList *list);
+extern void SendQueue_DropUnstartedDiscardableMessages(LinkSendList *list);
 extern void Wifi_QueueReceivedPackets(int ctx, unsigned char *buf, unsigned int size);
 extern void Wifi_SetSession(WifiSession *session);
 extern void Wifi_SetUpReceiveBuffers(WifiSession *session);
-extern void Wifi_StoreLinkIndexPlusOne(int p, int idx);
+extern void Wifi_RecordDuplicateFriend(int friendIndex, int duplicateIndex);
 extern void Wifi_UpdateLinkTask(TaskNode *node);
-extern void Wifi_UpdateLinkTaskBit(int idx, int set, char *location);
+extern void Wifi_UpdateFriendOnlineFlag(int idx, int status, char *location);
 
 #endif /* GAME_WIFI_LINK_H_ */

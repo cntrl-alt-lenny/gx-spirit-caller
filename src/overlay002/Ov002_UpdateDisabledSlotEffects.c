@@ -14,7 +14,7 @@ extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetIcon(int id);
 extern int Card_IsEffectMonster(int id);
 extern int Card_GetFlipKind(int id);
-extern int IsValue12D3Or147E(int card);
+extern int Card_IsNegationException12D3Or147E(int card);
 
 /* Both byte pointers start at a player and advance by one slot per iteration. */
 #define CURRENT_SLOT(cursor) (((Ov002Player *)(cursor))->slots[0])
@@ -41,7 +41,7 @@ int Ov002_UpdateDisabledSlotEffects(void) {
             cardId = card->id;
             if (cardId && CURRENT_SLOT(row).faceUp &&
                     !(((CURRENT_SLOT(row).flags >> 1) | (CURRENT_SLOT(row).flags >> 2)) & 1) &&
-                    !IsValue12D3Or147E(cardId)) {
+                    !Card_IsNegationException12D3Or147E(cardId)) {
                 if (slot <= LAST_MONSTER_SLOT && Card_IsEffectMonster(cardId) &&
                         !Ov002_SlotHasEffect(player, slot, VEHICROID_CONNECTION_ZONE)) {
                     int ownId = Ov002_GetSlotCardId(player, slot);

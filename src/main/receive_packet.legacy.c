@@ -1,10 +1,9 @@
+#include "game/thread_state.h"
 #include "game/cps_receive.h"
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 
 #include <nitro/os_thread.h>
-
-extern OSThreadInfo gOsThreadInfo;
 
 void *receive_packet(int *out) {
     int state = OS_DisableIrq();

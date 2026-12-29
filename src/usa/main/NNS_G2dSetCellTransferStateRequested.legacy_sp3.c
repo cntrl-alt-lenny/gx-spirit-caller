@@ -1,11 +1,5 @@
+#include "../game/cell_transfer.h"
 #include "../game/cell_animation.h"
-
-typedef struct CellTransferState {
-    int unk00[9];
-    int requested;
-    int source; /* Cell bank src value, copied without rebasing. */
-    int size;
-} CellTransferState;
 
 extern CellTransferState *NNSi_G2dGetCellTransferState(int handle);
 

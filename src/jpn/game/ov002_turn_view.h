@@ -3,6 +3,8 @@
 
 #include "game/types.h"
 
+struct Ov002Effect;
+
 /* Some functions address the duel through a label 0x1000 bytes into it.
  * The offsets here are relative to that label, not the start of Ov002Duel. */
 typedef struct {
@@ -52,7 +54,12 @@ typedef struct {
     int selectedIndex;
     char padd7c[4];
     union { int unkd80, actionBlockReason; };
-    char padd84[8];
+    union {
+        int (*filter)(int player, int area, int index); /* kinds 7 and 9 */
+        int (*slotTest)(struct Ov002Effect *, int player, int slot); /* kinds 8 and 10 */
+        int selectionFilter;
+    };
+    char padd88[4];
     int requestRemote;              /* 0xd8c */
     int requestActive;
     int requestPlayer;

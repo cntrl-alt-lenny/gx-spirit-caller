@@ -11,6 +11,7 @@ typedef union {
     double value;
 } DoubleConstant;
 extern FloatConstant gFloatNanBits;
+extern FloatConstant gFloatInfinity;
 extern DoubleConstant gDoubleInfinity;
 
 #endif

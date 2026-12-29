@@ -1,3 +1,3 @@
-#include "game/card_files.h"
+#include "../game/card_files.h"
 
 CardFiles gDuelSelectCardDataWork;

@@ -1,3 +1,6 @@
+#include "game/ov002_card_copies.h"
+#include "game/ov002_player_fields.h"
+#include "game/ov002_slot_rows.h"
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_chain.h"
 #include "game/ov002_turn.h"
@@ -15,20 +18,6 @@
 #include "game/ov002_request.h"
 #include "game/ov002_slot_effects.h"
 
-extern struct {
-    struct {
-        u16 battlePosition;
-        char pad2[sizeof(Ov002Slot) - sizeof(u16)];
-    } slots[107];
-    char pad85c[12];
-} gOv002_Duel_BattlePosition[];
-extern u16 gOv002_DuelCardRecords[];
-
-typedef struct {
-    u16 faceUp;
-    char pad2[sizeof(Ov002Slot) - 2];
-} SlotFace;
-
 #define FIELD(p, s) (&DUEL.players[(p) & 1].slots[s])
 #define PLAYER_BYTES(p) ((char *)&DUEL + ((p) & 1) * (int)sizeof(Ov002Player))
 #define LIVE_CARD(p, s) (&((Ov002Slot *)(PLAYER_BYTES(p) + 0x30))[s].card)
@@ -41,7 +30,7 @@ typedef struct {
 extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetIcon(int id);
 extern int Card_IsArchfiend(int id);
-extern int Card_GetMaxCounters(int card);
+extern int Card_GetSpellCounterLimit(int card);
 extern void Ov002_QueueAddSlotEffect(
         int player, int slot, unsigned short effectKey, int kindAndParameter, unsigned short value);
 
@@ -148,7 +137,7 @@ int Ov002_ResolveChain(void) {
                                     (u8)pair, (u8)slot, COPY_AT(CARD((u8)pair, (u8)slot)));
                             NEGATE(link);
                             if (link->slot <= FIELD_SLOT) {
-                                Ov002_DestroySlotByCardId(link->player, link->slot,
+                                Ov002_DestroySlotBySourceId(link->player, link->slot,
                                         link->player != side, ROD_OF_SILENCE_KAY_EST);
                             }
                             EFFECTS.resolveState++;
@@ -161,7 +150,7 @@ int Ov002_ResolveChain(void) {
                             Ov002_QueueShowActiveCardEffects(side, 0x14ca);
                             NEGATE(link);
                             if (link->slot <= FIELD_SLOT) {
-                                Ov002_DestroySlotByCardId(link->player, link->slot,
+                                Ov002_DestroySlotBySourceId(link->player, link->slot,
                                         link->player != side, ROD_OF_SILENCE_KAY_EST);
                             }
                             EFFECTS.resolveState++;
@@ -224,7 +213,7 @@ int Ov002_ResolveChain(void) {
                                 Ov002_QueueCardActivation(side, index, COPY_AT(CARD(side, index)));
                                 NEGATE(link);
                                 if (link->slot <= FIELD_SLOT) {
-                                    Ov002_DestroySlotByCardId(link->player, link->slot,
+                                    Ov002_DestroySlotBySourceId(link->player, link->slot,
                                             link->player != side, ROD_OF_SILENCE_KAY_EST);
                                 }
                                 EFFECTS.resolveState++;
@@ -239,7 +228,7 @@ int Ov002_ResolveChain(void) {
                                 Ov002_QueueCardActivation(side, index, COPY_AT(CARD(side, index)));
                                 NEGATE(link);
                                 if (link->slot <= FIELD_SLOT) {
-                                    Ov002_DestroySlotByCardId(link->player, link->slot,
+                                    Ov002_DestroySlotBySourceId(link->player, link->slot,
                                             link->player != side, ROD_OF_SILENCE_KAY_EST);
                                 }
                                 EFFECTS.resolveState++;
@@ -324,7 +313,7 @@ int Ov002_ResolveChain(void) {
                                             id, REQUEST.reply[0])) {
                                     NEGATE(link);
                                     if (link->slot <= FIELD_SLOT) {
-                                        Ov002_DestroySlotByCardId(
+                                        Ov002_DestroySlotBySourceId(
                                                 link->player, link->slot, link->player != side, id);
                                     }
                                     EFFECTS.resolveState++;
@@ -351,7 +340,7 @@ int Ov002_ResolveChain(void) {
                                         0x168e, REQUEST.reply[0])) {
                                 NEGATE(link);
                                 if (link->slot <= FIELD_SLOT) {
-                                    Ov002_DestroySlotByCardId(
+                                    Ov002_DestroySlotBySourceId(
                                             link->player, link->slot, link->player != side, id);
                                 }
                                 EFFECTS.resolveState++;
@@ -383,7 +372,7 @@ int Ov002_ResolveChain(void) {
             if (!link->activationNegated) {
                 if (!Card_IsMonster(link->id) &&
                         DUEL_INFO.localPlayer == (link->player ^ link->swapPlayer)) {
-                    gOv002_DuelCardRecords[link->copy * 2] |= 0x8000;
+                    gOv002_DuelCardRecords[link->copy].idFlags |= 0x8000;
                 }
                 Ov002_RecordSpellTrapActivation(link, EFFECTS.count - 1);
             }
@@ -408,7 +397,7 @@ int Ov002_ResolveChain(void) {
         int n;
         if (link->slot <= FIELD_SLOT &&
                 COPY_AT(LIVE_CARD(link->player, link->slot)) == link->copy &&
-                ((SlotFace *)(gOv002_Duel_SlotActive + PLAYER_OFFSET(link->player)))[link->slot]
+                ((Ov002SlotFace *)(gOv002_Duel_SlotActive + PLAYER_OFFSET(link->player)))[link->slot]
                         .faceUp &&
                 Ov002_ShouldSendToGraveAfterChain(link)) {
             Ov002_QueueSetSlotFlag(link->player, link->slot, 3, 1);
@@ -475,7 +464,7 @@ int Ov002_ResolveChain(void) {
                         break;
                     default:
                         n = Ov002_GetSlotSpellCounterCount(player, i);
-                        if (n < Card_GetMaxCounters(id)) {
+                        if (n < Card_GetSpellCounterLimit(id)) {
                             Ov002_QueueChangeCappedCounters(player, i, 1);
                             if (Ov002_GetSlotCardId(player, i) == TOWER_OF_BABEL &&
                                     Ov002_GetSlotSpellCounterCount(player, i) + 1 == 4) {
@@ -512,14 +501,14 @@ int Ov002_ResolveChain(void) {
                 Ov002_CountInHand(link->player, 0x190a)) {
             Ov002_TryTriggerEffect((((u32)link->player << 31) & 0x80000000) | (0x500000 | 0x190a),
                     (u16)COPY_AT(
-                            HAND_CARD(link->player, Ov002_FindInHandById(link->player, 0x190a))),
+                            HAND_CARD(link->player, Ov002_FindInHandByName(link->player, 0x190a))),
                     previous->id);
         }
         if (Card_GetIcon(link->id) == 1 && !link->activationNegated && !(TURN.flags & 1) &&
                 Ov002_CountInHand(link->player, 0x1a28)) {
             Ov002_TryTriggerEffect((((u32)link->player << 31) & 0x80000000) | (0x500000 | 0x1a28),
                     (u16)COPY_AT(
-                            HAND_CARD(link->player, Ov002_FindInHandById(link->player, 0x1a28))),
+                            HAND_CARD(link->player, Ov002_FindInHandByName(link->player, 0x1a28))),
                     0);
         }
         if (link->activationNegated) {
@@ -566,7 +555,7 @@ int Ov002_ResolveChain(void) {
                 if (FIELD(link->player, link->slot)->card.id &&
                         FIELD(link->player, link->slot)->faceUp &&
                         ((FIELD(link->player, link->slot)->flags >> 3) & 1)) {
-                    Ov002_SendSlotToGraveByCardId(link->player, link->slot, 0, 0);
+                    Ov002_SendSlotToGraveBySourceCardId(link->player, link->slot, 0, 0);
                 }
             }
         }

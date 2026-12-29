@@ -1,11 +1,7 @@
+#include "game/gs_service_data.h"
 #include "game/gs_sockets.h"
 #include "game/sockets.h"
 #include "game/gs_local_host.h"
-
-extern unsigned int *gGsLocalHostAddressList[2];
-extern unsigned int gGsLocalHostAddress;
-extern char *gGsLocalHostAliases[1];
-extern char gGsLocalHostName[];
 
 HostEntry *Gs_GetLocalHost(void) {
     gGsLocalHost.name = gGsLocalHostName;

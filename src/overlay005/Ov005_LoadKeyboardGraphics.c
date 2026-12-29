@@ -1,10 +1,5 @@
+#include "game/ov005_strings.h"
 #include "game/ov005_local.h"
-
-extern const SpriteFiles gOv005_ButtonFiles;
-extern char gOv005_PathBgUe[], gOv005_PathWfIcons[], gOv005_PathWlIcons[], gOv005_PathBg[],
-    gOv005_PathDialogUnite02[], gOv005_PathCursor01[], gOv005_PathCursor02[],
-    gOv005_PathCursor03[], gOv005_PathTestEditCursor[], gOv005_PathEditCursorE[];
-extern char gOv005_TextBack[];
 
 #define LOAD(path) load.file = File_Load(path, 4, 0)
 #define DO_LOAD() \

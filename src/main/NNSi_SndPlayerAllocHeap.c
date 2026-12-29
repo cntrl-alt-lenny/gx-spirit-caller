@@ -1,9 +1,8 @@
+#include "game/sound_players.h"
 #include "game/sequence_player.h"
 #include <nnsys/fnd.h>
 
 #include "game/library_objects.h"
-
-extern SndPlayerGroup gNNSi_SndPlayers[];
 
 SndHeap *NNSi_SndPlayerAllocHeap(int idx, SndSeqPlayer *o) {
     SndPlayerGroup *e = &gNNSi_SndPlayers[idx];

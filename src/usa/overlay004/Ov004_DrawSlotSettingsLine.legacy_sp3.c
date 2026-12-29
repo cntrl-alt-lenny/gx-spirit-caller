@@ -3,10 +3,10 @@
 
 /* Draw one line of the manual connection settings: the network name, the WEP key as asterisks, or
  * one of the addresses. Addresses that are obtained automatically are left blank. */
-void Ov004_DrawSlotSettingsLine(int item, int row) {
+void Ov004_DrawSlotSettingsLine(int line, int row) {
     WifiProfile *settings = Ov004_GetProfile();
 
-    switch (item) {
+    switch (line) {
     case 0:
         Ov004_DrawSlotSettingsName(settings->data.ssid, row);
         break;

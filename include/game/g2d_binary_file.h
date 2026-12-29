@@ -10,4 +10,9 @@ typedef struct G2dBinaryFile {
     unsigned short blockCount;
 } G2dBinaryFile;
 
+typedef struct {
+    unsigned int tag;
+    unsigned int size; /* bytes to the next block, including this header */
+} G2dBlockHeader;
+
 #endif

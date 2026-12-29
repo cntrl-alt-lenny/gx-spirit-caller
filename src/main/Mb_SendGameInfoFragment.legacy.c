@@ -1,10 +1,9 @@
 /* Mb_SendGameInfoFragment: the next beacon carries the next part of the game's information. */
+#include "game/download_state.h"
 #include "game/download_play.h"
 #include <nitro/mi.h>
 
 typedef unsigned char u8;
-
-extern u8 gMbGameInfoBeacon_FragmentData[];
 
 void Mb_SendGameInfoFragment(int gameGroup, unsigned short groupId, unsigned char flags) {
     u8 *end = &gMbGameInfoSendStatus.current->playerCount;

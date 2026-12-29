@@ -1,3 +1,4 @@
+#include "game/ov002_saved_slots.h"
 #include "game/ov002_chain.h"
 #include "game/ov002_turn.h"
 #include "game/ov002_battle.h"
@@ -9,7 +10,6 @@
 #include "game/ov002_slot_effects.h"
 #include "game/ov002_slot_stats.h"
 
-extern Ov002Slot gOv002_SavedBattleSlots[], gOv002_SavedTargetSlot;
 extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetIcon(int id);
 extern int Card_TracksSpellActivation(int x);

@@ -1,13 +1,13 @@
+#include "game/ov002_status.h"
 #include "game/save.h"
 #include "game/ov002_oam.h"
 #include "game/ov002_markers.h"
 #include <nnsys/g2d.h>
 
 typedef unsigned int u32;
-typedef struct { u32 attr; unsigned short tile, pad; } Sprite;
 
 void Ov002_DrawOpponentWaitIcon(Ov002BoardMarkers *self) {
-    Sprite sprite;
+    Ov002StatusSprite sprite;
     int frame, y, x, tile, mode;
 
     frame = self->opponentWait;

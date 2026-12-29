@@ -7,7 +7,7 @@ int Ov006_DrawRecipeMenuHelp(RecipePage *page) {
 
     MIi_CpuClearFast(0, tiles + DECK_MENU_HELP_TILE * TILE_SIZE, MAP_COLUMNS * 3 * TILE_SIZE);
     Text_InitArea(&page->text, MAP_COLUMNS, 3);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     Text_SetSpaceWidth(&page->text, 5);
     string = GameText_Get(gOv006_RecipeMenuTexts[DECK_MENU_BUTTON(page->column, page->row)]);
     Text_Draw(&page->text, string, tiles + DECK_MENU_HELP_TILE * TILE_SIZE,

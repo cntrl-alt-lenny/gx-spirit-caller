@@ -1,6 +1,5 @@
+#include "../game/ov004_move_options.h"
 #include "ov004_wifi.h"
-
-extern MoveOptions gOv004_MoveParams;
 
 void Ov004_StartSettingsMove(void (*callback)(int event)) {
     gOv004_SettingsMove = Ov004_AllocMemory(sizeof(SettingsMove), 0x20);

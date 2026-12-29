@@ -12,7 +12,7 @@
 extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetIcon(int id);
 extern int Card_IsResponseTargetFor12DA(int x);
-extern int IsValue12D3Or147E(int card);
+extern int Card_IsNegationException12D3Or147E(int card);
 
 /* The previous link must come from the Spell/Trap table on the field. */
 int Ov002_CanActivateSpellTrapResponse(Ov002Effect *effect, Ov002Effect *previous) {
@@ -25,7 +25,7 @@ int Ov002_CanActivateSpellTrapResponse(Ov002Effect *effect, Ov002Effect *previou
     if (previous->category != 0) {
         return 0;
     }
-    if (IsValue12D3Or147E(previous->id) != 0) {
+    if (Card_IsNegationException12D3Or147E(previous->id) != 0) {
         return 0;
     }
     switch (effect->id) {

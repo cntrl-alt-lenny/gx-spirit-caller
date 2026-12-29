@@ -1,16 +1,8 @@
+#include "game/profile_text.h"
 #include "game/buddy_profiles.h"
 #include <nitro/types.h>
 #include <runtime/string_compare.h>
 #include "game/buddy_service.h"
-
-extern char gGpiDisconnectedError[];
-extern char gGpi_SessKeyKey[];    /* \sesskey\ */
-extern char gGpFinalTag[];    /* \final\ */
-extern char gGpInvalidStatusStringError[];
-extern char gGpInvalidLocationError[];
-extern char gGpiStatusKey[];    /* \status\ */
-extern char gGpStatStringKey[];    /* \statstring\ */
-extern char gGpLocationStringKey[];    /* \locstring\ */
 
 /* Tells the server what the buddies see. Backslashes in the texts become slashes, because a
  * backslash begins a key in the protocol. Nothing is sent when nothing has changed. */

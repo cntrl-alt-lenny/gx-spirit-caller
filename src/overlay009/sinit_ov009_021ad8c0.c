@@ -1,8 +1,7 @@
+#include "game/ov009_destructors.h"
 #include "game/destructor.h"
 #include <runtime/sinit.h>
 #include "game/ov009_core.h"
-
-extern DestructorNode gOv009_KeypadDestructor;      /* the entry in the list of objects to destroy */
 
 #pragma define_section INIT ".init" abs32 RX
 #pragma section INIT begin

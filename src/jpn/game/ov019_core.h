@@ -16,7 +16,7 @@
 #include "../game/story_events.h"
 #include "../game/duelist.h"
 #include "../game/deck.h"
-#include "game/card_files.h"
+#include "../game/card_files.h"
 #include "pda_screen.h"
 
 /* Some duelists. They get another number when the story changes them. */
@@ -92,7 +92,7 @@ extern DuelistList gOv019_List;
 #define NAMES_TILE 0x348
 #define NAME_TILES 12               /* of one row */
 #define NUMBERS_TILE 0x3a8          /* three for each row: won, lost, drawn */
-#define FIRST_PLACE_INSIDE 16       /* ListEntry.place */
+#define FIRST_PLACE_INSIDE 16       /* recorded area */
 
 /* The number of rows that show an entry. */
 #define SHOWN_ROWS(list) ((list)->count > ROWS ? ROWS : (list)->count)
@@ -137,8 +137,6 @@ typedef struct {
 } Strengths;
 extern const Strengths gOv019_Strengths;            /* no star to five stars */
 
-/* Paths: /MyRoom/PDA/..., /Common/dialog_..., and the portraits, /Bustup/bu%03d, with a
- * Japanese (J) and another (E) version for one duelist. */
 extern char gOv019_PathSensekiUe[];         /* upper background */
 extern char gOv019_PathSensekiSita[];       /* lower background */
 extern char gOv019_PathSensekiIta[];        /* the plate of a row */
@@ -205,7 +203,7 @@ extern int Ov019_AddDialogSprites(Dialog *dialog);
 extern int Duelist_GetRecord(int duelist, int result);
 extern int Duelist_GetPerson(int duelist);      /* the same number for all numbers of one person */
 /* Duelist_IsPlaceVisible  ListEntry.showPlace */
-extern int Duelist_GetMapPlace(int duelist);      /* ListEntry.place */
+extern int Duelist_GetRecordedArea(int duelist);      /* recorded area */
 /* Story_GetPhase  one of eight parts, from 1 */
 extern int Deck_ChooseForPerson(int person, int phase, int chapter, int part, int firstOnly);
 extern char *Deck_GetName(int index);       /* its name */

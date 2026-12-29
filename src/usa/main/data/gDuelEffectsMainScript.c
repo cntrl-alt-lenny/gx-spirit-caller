@@ -1,73 +1,8 @@
 /* gDuelEffectsMainScript: the first script that Ov002_InitDuelEffects opens. */
+#include "../../game/duel_scripts.h"
 #include "../../game/script_lists.h"
 #include "../../game/script_jumps.h"
 #include "../../game/script_objects.h"
-
-extern unsigned int gDuelEffectsMainCameraCommands[];
-extern unsigned int gDuelEffectsMainModel51Commands[];
-extern unsigned int gDuelEffectsMainModel52Commands[];
-extern unsigned int gDuelEffectsMainModel54Commands[];
-extern unsigned int gDuelEffectsMainModel55Commands[];
-extern unsigned int gDuelEffectsMainModel56Commands[];
-extern unsigned int gDuelEffectsMainModel49Commands[];
-extern unsigned int gDuelEffectsMainModel50Commands[];
-extern unsigned int gDuelEffectsMainModel57Commands[];
-extern unsigned int gDuelEffectsMainModel58Commands[];
-extern unsigned int gDuelEffectsMainModel59Commands[];
-extern unsigned int gDuelEffectsMainModel60Commands[];
-extern unsigned int gDuelEffectsMainModel61Commands[];
-extern unsigned int gDuelEffectsMainModel62Commands[];
-extern unsigned int gDuelEffectsMainModel63Commands[];
-extern unsigned int gDuelEffectsMainModel64Commands[];
-extern unsigned int gDuelEffectsMainModelCommands46[];
-extern unsigned int gDuelEffectsMainModelCommands47[];
-extern unsigned int gDuelEffectsMainModelCommands48[];
-extern unsigned int gDuelEffectsMainModelCommands0[];
-extern unsigned int gDuelEffectsMainModelCommands1[];
-extern unsigned int gDuelEffectsMainModelCommands2[];
-extern unsigned int gDuelEffectsMainModelCommands3[];
-extern unsigned int gDuelEffectsMainModelCommands4[];
-extern unsigned int gDuelEffectsMainModelCommands5[];
-extern unsigned int gDuelEffectsMainModelCommands6[];
-extern unsigned int gDuelEffectsMainModelCommands7[];
-extern unsigned int gDuelEffectsMainModelCommands8[];
-extern unsigned int gDuelEffectsMainModelCommands9[];
-extern unsigned int gDuelEffectsMainModelCommands10[];
-extern unsigned int gDuelEffectsMainModelCommands11[];
-extern unsigned int gDuelEffectsMainModelCommands12[];
-extern unsigned int gDuelEffectsMainModelCommands13[];
-extern unsigned int gDuelEffectsMainModelCommands14[];
-extern unsigned int gDuelEffectsMainModel15Commands[];
-extern unsigned int gDuelEffectsMainModel16Commands[];
-extern unsigned int gDuelEffectsMainModel17Commands[];
-extern unsigned int gDuelEffectsMainModel18Commands[];
-extern unsigned int gDuelEffectsMainModel19Commands[];
-extern unsigned int gDuelEffectsMainModel20Commands[];
-extern unsigned int gDuelEffectsMainModel21Commands[];
-extern unsigned int gDuelEffectsMainModel22Commands[];
-extern unsigned int gDuelEffectsMainModel23Commands[];
-extern unsigned int gDuelEffectsMainModel24Commands[];
-extern unsigned int gDuelEffectsMainModel25Commands[];
-extern unsigned int gDuelEffectsMainModel26Commands[];
-extern unsigned int gDuelEffectsMainModel27Commands[];
-extern unsigned int gDuelEffectsMainModel28Commands[];
-extern unsigned int gDuelEffectsMainModel29Commands[];
-extern unsigned int gDuelEffectsMainModel30Commands[];
-extern unsigned int gDuelEffectsMainModel31Commands[];
-extern unsigned int gDuelEffectsMainModel32Commands[];
-extern unsigned int gDuelEffectsMainModel33Commands[];
-extern unsigned int gDuelEffectsMainModel34Commands[];
-extern unsigned int gDuelEffectsMainModelCommands35[];
-extern unsigned int gDuelEffectsMainModelCommands36[];
-extern unsigned int gDuelEffectsMainModelCommands37[];
-extern unsigned int gDuelEffectsMainModelCommands38[];
-extern unsigned int gDuelEffectsMainModelCommands39[];
-extern unsigned int gDuelEffectsMainModelCommands40[];
-extern unsigned int gDuelEffectsMainModelCommands41[];
-extern unsigned int gDuelEffectsMainModelCommands42[];
-extern unsigned int gDuelEffectsMainModelCommands43[];
-extern unsigned int gDuelEffectsMainModelCommands44[];
-extern unsigned int gDuelEffectsMainModelCommands45[];
 
 ScriptList67 gDuelEffectsMainScript = {
     {

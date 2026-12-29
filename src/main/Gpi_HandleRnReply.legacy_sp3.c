@@ -1,9 +1,6 @@
+#include "game/profile_text.h"
 #include <runtime/string_compare.h>
 #include "game/buddy_service.h"
-
-extern char gGpiRnReplyKey[];            /* \rn\ */
-extern char gGpiRnUnexpectedDataError[];
-extern char gGpiRnReplyMemoryErrorText[];
 
 /* Handles the server's answer to OPERATION_4. The game only gets the result. */
 int Gpi_HandleRnReply(GpConnection **connection, GpOperation *operation, char *line) {

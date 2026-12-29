@@ -1,8 +1,7 @@
+#include "game/ov004_strings.h"
 #include "ov004_wifi.h"
 
 typedef void (*LoadFunc)(void);
-
-extern char gOv004_PathYbObjMainNcl3[];
 
 void Ov004_LeaveAddressEntry(void) {
     int status;

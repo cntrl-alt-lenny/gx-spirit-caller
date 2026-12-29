@@ -1,13 +1,9 @@
+#include "game/ov002_battle.h"
+#include "game/ov002_battle_fields.h"
 #include "game/ov002_duel_info.h"
 #include "game/ov002_oam.h"
 #include "game/ov002_status.h"
 #include <nnsys/g2d.h>
-
-extern struct { int player, other, direct; } gOv002_Battle;
-typedef struct { int value; int rest[13]; } PlayerField;
-extern PlayerField gOv002_BattleSides_Defending[];
-extern PlayerField gOv002_BattleSides_BaseAttack[], gOv002_BattleStats_BaseDefense[];
-extern PlayerField gOv002_BattleStats_Attack[], gOv002_BattleStats_Defense[];
 
 void Ov002_DrawBattleValues(Ov002StatusPanel *status, int side) {
     Ov002StatusSprite sprite;

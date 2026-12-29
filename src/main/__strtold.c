@@ -1,3 +1,5 @@
+#include "game/float_formats.h"
+#include "game/base_ten.h"
 #include "game/runtime_math.h"
 #include "game/float_constants.h"
 
@@ -8,20 +10,8 @@
 #include "game/string_source.h"
 
 typedef unsigned char u8;
-typedef struct {
-    signed char negative;
-    char unk01;
-    short power10;
-    struct {
-        u8 used;
-        u8 digitBytes[32];
-        u8 unk25;
-    } mantissa;
-} BaseTen;
-
 #include "game/float_text.h"
 
-extern int gFloatInfinity; /* the bits of +infinity as a float */
 extern double __dec2num(const BaseTen *decimal);
 extern double _f2d(float);
 extern float _fsub(float, float);
@@ -30,11 +20,11 @@ extern float _fsub(float, float);
 #define NEXT() (count++, read(ctx,0,0))
 
 typedef struct {
-    u8 b[8];
-} Bytes8;
+    u8 bytes[8];
+} HexBytes;
 
 double __strtold(int max, CharSource read, void *ctx, int *consumed, int *overflow) {
-    Bytes8 hex;
+    HexBytes hex;
     int c;
     int hexstate = 0;
     int count = 0;
@@ -92,8 +82,8 @@ double __strtold(int max, CharSource read, void *ctx, int *consumed, int *overfl
                     c = NEXT();
                 }
                 if (i == 3 || i == 8) {
-                    value = negative ? _f2d(_fsub(0.0f, *(float *)&gFloatInfinity))
-                                     : _f2d(*(float *)&gFloatInfinity);
+                    value = negative ? _f2d(_fsub(0.0f, gFloatInfinity.value))
+                                     : _f2d(gFloatInfinity.value);
                     *consumed = spaces + i + signcount;
                     return value;
                 }
@@ -165,8 +155,8 @@ double __strtold(int max, CharSource read, void *ctx, int *consumed, int *overfl
                     state = 0x40;
                 }
             } else {
-                if (decimal.mantissa.used < 20) {
-                    decimal.mantissa.digitBytes[decimal.mantissa.used++] = c;
+                if (decimal.used < 20) {
+                    decimal.digitBytes[decimal.used++] = c;
                 } else {
                     excess++;
                 }
@@ -184,9 +174,9 @@ double __strtold(int max, CharSource read, void *ctx, int *consumed, int *overfl
             if (!CLASS(c, 8)) {
                 state = 0x40;
             } else {
-                if (decimal.mantissa.used < 20) {
-                    if (c != '0' || decimal.mantissa.used != 0) {
-                        decimal.mantissa.digitBytes[decimal.mantissa.used++] = c;
+                if (decimal.used < 20) {
+                    if (c != '0' || decimal.used != 0) {
+                        decimal.digitBytes[decimal.used++] = c;
                     }
                     excess--;
                 }
@@ -396,14 +386,14 @@ double __strtold(int max, CharSource read, void *ctx, int *consumed, int *overfl
         if (expnegative) {
             exponent = -exponent;
         }
-        n = decimal.mantissa.used;
-        p = decimal.mantissa.digitBytes + n;
+        n = decimal.used;
+        p = decimal.digitBytes + n;
         while (n-- != 0 && *--p == '0') {
             excess++;
         }
-        decimal.mantissa.used = n + 1;
-        if (decimal.mantissa.used == 0) {
-            decimal.mantissa.digitBytes[decimal.mantissa.used++] = '0';
+        decimal.used = n + 1;
+        if (decimal.used == 0) {
+            decimal.digitBytes[decimal.used++] = '0';
         }
         exponent += excess;
         if (exponent < -32768 || exponent > 32767) {
@@ -444,14 +434,14 @@ double __strtold(int max, CharSource read, void *ctx, int *consumed, int *overfl
         }
         hexexponent += hexdigits << 2;
         k = 0;
-        while (k < 4 && !(hex.b[0] & (0x80 >> k))) {
+        while (k < 4 && !(hex.bytes[0] & (0x80 >> k))) {
             k++;
             hexexponent--;
         }
         shift = k + 1;
         if (shift != 0) {
             carry = 0;
-            for (hexptr = &hex.b[7]; hexptr >= (u8 *)&hex; hexptr--) {
+            for (hexptr = &hex.bytes[7]; hexptr >= (u8 *)&hex; hexptr--) {
                 u8 b = *hexptr;
 
                 *hexptr = carry | (b << shift);
@@ -467,7 +457,7 @@ double __strtold(int max, CharSource read, void *ctx, int *consumed, int *overfl
         bytes[6] = 0;
         bytes[7] = 0;
         for (i = 0, j = 12, k = 1; i < 52; j += 8, i += 8) {
-            u8 b = hex.b[i / 8];
+            u8 b = hex.bytes[i / 8];
 
             if (i + 8 > 52) {
                 b &= 0xff << (52 - i);

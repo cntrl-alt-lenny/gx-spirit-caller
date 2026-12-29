@@ -1,3 +1,5 @@
+#include "../game/sound_memory.h"
+#include "../game/sound_threads.h"
 #include "../game/sound_capture.h"
 #include "../game/sound_files.h"
 #include "../game/sound_load.h"
@@ -11,11 +13,6 @@
 
 #define STREAM_NODE_COUNT 24
 #define STREAM_STACK_SIZE 0x600
-
-extern SoundStreamNode gSoundStreamNodes[STREAM_NODE_COUNT];
-/* stack is gSoundStreamStack, the memory of the stream thread's stack */
-extern struct { int unk0; char *stack; } data_0219cf88;
-extern OSThread gSoundStreamThread;
 
 /* Sets up the stream players, their free nodes and the stream thread. */
 void Sound_InitStreaming(int priority) {

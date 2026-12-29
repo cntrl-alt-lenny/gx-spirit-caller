@@ -8,8 +8,6 @@ enum {
 };
 
 /* option: the cards count. They do not when the link is lost. */
-extern CardScene gOv006_TradeList;
-extern SceneStep gOv006_TradeListSteps[];
 
 int Ov006_RunTradeListScene(void) {
     SceneStep step = gOv006_TradeListSteps[gOv006_TradeList.step];
@@ -34,7 +32,7 @@ int Ov006_InitTradeList(void) {
         Text_LoadSingleByteFonts(FONTS_NOT_JAPANESE);
     }
     Text_LoadFontsTo(FONT_IN_MEMORY, gOv006_FontMemory, FONT_MEMORY_SIZE);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     Ov006_InitStoreForTradeList(&gOv006_CardStore);
     Sound_PlayMusic(MUSIC, 1, 0, -1);
     gOv006_TradeList.step = STEP_OPEN_CARDS;

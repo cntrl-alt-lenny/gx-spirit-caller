@@ -4,7 +4,7 @@
 int Ov006_ShowPackCards(CardStore *store, int pack) {
     int i;
 
-    Ov006_FillTrunkFromPack(store, pack);
+    Ov006_ResetListsAndFillTrunkFromPack(store, pack);
     store->onlySeen = (pack != 0);
     for (i = 0; i < LISTS; i++) {
         if (i != LIST_TRUNK) {

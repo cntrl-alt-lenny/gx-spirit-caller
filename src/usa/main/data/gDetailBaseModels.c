@@ -1,8 +1,6 @@
 /* Two detail base models shared by the picture scripts. */
+#include "../../game/script_asset_files.h"
 #include "../../game/script_assets.h"
-
-extern char gPath_effect_detail_base_narc[];
-extern char gFile_detail_base_mdl_bin[];
 
 /* Packed strings. The descriptors below select the files for each asset. */
 struct {

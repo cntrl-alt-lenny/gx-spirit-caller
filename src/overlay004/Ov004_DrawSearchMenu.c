@@ -59,7 +59,7 @@ void Ov004_DrawSearchMenu(void) {
             Ov004_DrawSearchText(x + textX, y + 17, i, 2, 192);
         }
         /* blinks when a friend waits */
-        if (i == 1 && Wifi_HasWaitingFriend() != 0 && (gSharedState.frame & 32)) {
+        if (i == 1 && Wifi_HasOnlineFriend() != 0 && (gSharedState.frame & 32)) {
             Ov004_DrawSprite(&scene->sprites, ENGINE_SUB, x + 2, y + 2, 2, 28);
         }
     }

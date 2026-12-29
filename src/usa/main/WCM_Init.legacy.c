@@ -1,3 +1,4 @@
+#include "../game/wcm_state.h"
 #include "../game/alarm_ops.h"
 #include "../game/system_start.h"
 #include "../game/wireless_scan.h"
@@ -7,7 +8,6 @@
 
 extern void WCMi_InitCpsif(void);
 struct Alarm;
-extern WcmWork *gWcmWork;
 
 /* Takes over the work area. 0 on success, 6 for a small buffer, 1 when already initialised or the
  * buffer is NULL or not 32-byte aligned. */

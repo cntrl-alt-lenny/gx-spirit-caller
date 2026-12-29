@@ -1,9 +1,7 @@
+#include "../game/ov002_battle.h"
+#include "../game/ov002_saved_slots.h"
 #include "../game/ov002_duel.h"
 #include "game/ov002_areas.h"
-
-extern int gOv002_Battle[];
-extern char gOv002_SavedBattleSlots[];
-extern char gOv002_SavedTargetSlot[];
 
 void *Ov002_GetCardWord(int player, int area, int index) {
     int sum;
@@ -21,10 +19,10 @@ void *Ov002_GetCardWord(int player, int area, int index) {
     }
     sum = area + index;
     if (sum > FIELD_SLOT) {
-        if (player == gOv002_Battle[0] && area == gOv002_Battle[7])
-            return gOv002_SavedBattleSlots;
+        if (player == gOv002_Battle.player && area == gOv002_Battle.slot)
+            return (char *)gOv002_SavedBattleSlots;
         else
-            return gOv002_SavedTargetSlot;
+            return (char *)&gOv002_SavedTargetSlot;
     }
     return (char *)&gOv002_Duel + (player & 1) * 0x868 + 0x30 + sum * 0x14;
 }

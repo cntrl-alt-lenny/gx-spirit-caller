@@ -58,7 +58,7 @@ int Ov002_RecheckSlotLinks(int player, int slot) {
                             Ov002_DisableSlotCopyAndShowNegation(sourcePlayer, sourceSlot,
                                     SLOT_COPY(sourcePlayer, sourceSlot));
                             Ov002_QueueSetSlotFlag(sourcePlayer, sourceSlot, 7, 1);
-                            Ov002_DestroySlotByCardId(sourcePlayer, sourceSlot,
+                            Ov002_DestroySlotBySourceId(sourcePlayer, sourceSlot,
                                     (rod & 0xff) != sourcePlayer, ROD_OF_SILENCE_KAY_EST);
                             return 1;
                         }
@@ -66,7 +66,7 @@ int Ov002_RecheckSlotLinks(int player, int slot) {
                             Ov002_DisableSlotCopyAndShowNegation(sourcePlayer, sourceSlot,
                                     SLOT_COPY(sourcePlayer, sourceSlot));
                             Ov002_QueueSetSlotFlag(sourcePlayer, sourceSlot, 7, 1);
-                            Ov002_DestroySlotByCardId(
+                            Ov002_DestroySlotBySourceId(
                                     sourcePlayer, sourceSlot, player != sourcePlayer, 0x14ca);
                             return 1;
                         }
@@ -94,7 +94,7 @@ int Ov002_RecheckSlotLinks(int player, int slot) {
                                             sourceSlot, SLOT_COPY(sourcePlayer, sourceSlot));
                                     Ov002_QueueSetSlotFlag(sourcePlayer, sourceSlot, 7, 1);
                                     opposing = player != sourcePlayer;
-                                    Ov002_DestroySlotByCardId(sourcePlayer, sourceSlot, opposing,
+                                    Ov002_DestroySlotBySourceId(sourcePlayer, sourceSlot, opposing,
                                             Ov002_GetSlotCardId(player, slot));
                                     return 1;
                                 }
@@ -108,7 +108,7 @@ int Ov002_RecheckSlotLinks(int player, int slot) {
                                     Ov002_DisableSlotCopyAndShowNegation(sourcePlayer,
                                             sourceSlot, SLOT_COPY(sourcePlayer, sourceSlot));
                                     Ov002_QueueSetSlotFlag(sourcePlayer, sourceSlot, 7, 1);
-                                    Ov002_DestroySlotByCardId(sourcePlayer, sourceSlot,
+                                    Ov002_DestroySlotBySourceId(sourcePlayer, sourceSlot,
                                             player != sourcePlayer, FIEND_SKULL_DRAGON);
                                     return 1;
                                 }
@@ -126,7 +126,7 @@ int Ov002_RecheckSlotLinks(int player, int slot) {
                         equip.copy = (u16)SLOT_COPY(sourcePlayer, sourceSlot);
                         equip.id = sourceId;
                         if (Ov002_MeetsEquipRules(&equip, player, slot) == 0) {
-                            Ov002_DestroySlotByCardId(sourcePlayer, sourceSlot, 0, 0);
+                            Ov002_DestroySlotBySourceId(sourcePlayer, sourceSlot, 0, 0);
                             return 1;
                         }
                         break;
@@ -136,20 +136,20 @@ int Ov002_RecheckSlotLinks(int player, int slot) {
                         case GRADIUS_OPTION:
                         case 0x19ed:
                             if (Ov002_GetSlotCardId(player, slot) == 0x1a74) {
-                                Ov002_DestroySlotByCardId(sourcePlayer, sourceSlot, 0, 0);
+                                Ov002_DestroySlotBySourceId(sourcePlayer, sourceSlot, 0, 0);
                                 return 1;
                             }
                         }
                         break;
                     case 13:
                         if (Ov002_GetSlotCardId(player, slot) == 0x1a74) {
-                            Ov002_DestroySlotByCardId(sourcePlayer, sourceSlot, 0, 0);
+                            Ov002_DestroySlotBySourceId(sourcePlayer, sourceSlot, 0, 0);
                             return 1;
                         }
                         break;
                     case 7:
                         if (sourceId == RARE_METALMORPH && stats.kind != 7) {
-                            Ov002_QueueRemoveSlotEffectByPair(player, slot, source, 1);
+                            Ov002_QueueRemoveSlotLinkBySource(player, slot, source, 1);
                             return 1;
                         }
                         break;

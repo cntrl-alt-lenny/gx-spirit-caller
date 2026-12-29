@@ -1,3 +1,3 @@
-int Ov004_Return123(void) {
+int Ov004_GetWifiCallbackValue(void) {
     return 0x7b;
 }

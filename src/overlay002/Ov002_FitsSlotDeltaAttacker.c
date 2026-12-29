@@ -31,7 +31,7 @@ int Ov002_FitsSlotDeltaAttacker(Ov002Effect *effect, int player, int slot) {
     count = 0;
     for (i = 0; i <= LAST_MONSTER_SLOT; i++) {
         if (SLOT(player, i).faceUp != 0) {
-            if (Ov002_SlotMatchesCardId(player, i, currentId) != 0) {
+            if (Ov002_SlotMatchesCardName(player, i, currentId) != 0) {
                 count++;
             }
         }

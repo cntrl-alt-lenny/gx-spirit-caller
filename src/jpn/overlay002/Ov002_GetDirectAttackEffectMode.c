@@ -1,3 +1,4 @@
+#include "../game/ov002_player_fields.h"
 #include "game/ov002_decision_cards.h"
 #include "game/ov002_effect_cards.h"
 #include "../game/ov002_effects.h"
@@ -5,8 +6,6 @@
 #include "../game/ov002_field_counts.h"
 #include "../game/ov002_slot_effects.h"
 #include "../game/ov002_slot_stats.h"
-
-extern char gOv002_Duel_SlotCounter[];
 
 /* Returns 0 for no direct attack by an effect, 1 if the monster may attack directly and 2 if it
  * attacks directly without choosing. With includeOwn 0 most of the card's own rules are skipped. */
@@ -32,7 +31,7 @@ int Ov002_GetDirectAttackEffectMode(int player, int slot, int includeOwn) {
         u32 flags = FLAGS(row, slot);
         u32 faceUp = ACTIVE(row, slot);
         if (EFFECT_ACTIVE(faceUp, flags)) {
-            if (*(int *)(gOv002_Duel_SlotCounter + row + offset) != 0) return 0;
+            if (*(int *)((char *)gOv002_Duel_SlotCounter + row + offset) != 0) return 0;
         }
     }
     if (Ov002_SlotHasEffect(player, PLAYER_EFFECTS, DIFFUSION_WAVE_MOTION) != 0) return 0;
@@ -115,7 +114,7 @@ int Ov002_GetDirectAttackEffectMode(int player, int slot, int includeOwn) {
                 break;
             }
             case 0x1705:
-                if (Ov002_IsFieldSpell(UMI) != 0) return 1;
+                if (Ov002_IsCurrentFieldSpell(UMI) != 0) return 1;
                 break;
             case 0x1701:
             case 0x1747: {

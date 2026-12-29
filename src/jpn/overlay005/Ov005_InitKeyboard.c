@@ -55,7 +55,7 @@ int Ov005_InitKeyboard(void) {
 
     SpriteList_Create(ENGINE_MAIN | ENGINE_SUB);
     Touch_Init();
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     if (gSave.language == LANGUAGE_JAPANESE) {
         if (gOv005_KeyboardState.fontMemory) {
             Text_LoadFontsTo(4, gOv005_KeyboardState.fontMemory, gOv005_KeyboardState.fontMemorySize);

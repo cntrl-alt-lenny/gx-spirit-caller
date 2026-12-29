@@ -1,7 +1,5 @@
+#include "game/ov006_strings.h"
 #include "game/ov006_core.h"
-
-extern char gOv006_PathPulldown[];              /* /trunk/pulldown */
-extern char gOv006_PathPulldownJump[];          /* /trunk/pulldown_jump */
 
 /* The tiles and colours of the window, and its map, which Ov006_DrawPopupWindow takes apart. */
 int Ov006_LoadPopupWindow(Popup *popup) {

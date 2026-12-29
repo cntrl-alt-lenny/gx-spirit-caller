@@ -1,8 +1,10 @@
 #ifndef GAME_DIGEST_TABLES_H_
 #define GAME_DIGEST_TABLES_H_
 
+#include "digest_callbacks.h"
+
 extern unsigned char gCpsMd5WordOrder[4][16];
-extern unsigned int gDgtHash2HmacTemplate[6];
+extern DigestTemplate gDgtHash2HmacTemplate[1];
 
 extern int MATH_CalcCRC8(unsigned char *table, const void *data, int size);
 extern void MATHi_CRC8InitTable(unsigned char *table, int poly);

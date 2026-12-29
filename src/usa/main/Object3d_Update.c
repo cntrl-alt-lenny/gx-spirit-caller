@@ -1,49 +1,13 @@
+#include "../game/object_tracks.h"
 #include "../game/object_animation.h"
 #include "../game/object_model.h"
 #include "../game/object3d.h"
 
-typedef struct {
-    signed int on : 1, forward : 1, backward : 1, stepForward : 1, stepBackward : 1,
-        loop : 1, done : 1, rest : 25;
-} Flags;
-
-typedef struct {
-    signed int on : 1, forward : 1, backward : 1, stepForward : 1, stepBackward : 1,
-        loop : 1, value : 16, done : 1, rest : 9;
-} AnimFlags;
-
+/* Direct Object3d field access changes the node loop from 768 words to 773. */
 typedef struct {
     signed int on : 1, forward : 1, backward : 1, stepForward : 1, stepBackward : 1,
         loop : 1, frame : 16, rest : 10;
 } NodeFlags;
-
-typedef struct {
-    signed int index : 10, frame : 10, rest : 12;
-} ColourPosition;
-
-typedef struct {
-    Flags flags;
-    ColourPosition values[COLOUR_CURVES];
-} ColourState;
-
-typedef struct {
-    short tick, index;
-} MatrixPosition;
-
-typedef struct {
-    AnimFlags flags;
-    MatrixPosition values[MATRIX_CURVES];
-} MatrixState;
-
-typedef struct {
-    signed int index : 10, previous : 10, tick : 10, rest : 2;
-} TrackValue;
-
-typedef struct {
-    signed int on : 1, forward : 1, backward : 1, stepForward : 1, stepBackward : 1,
-        loop : 1, done : 1, rest : 25;
-    TrackValue pos;
-} TrackEntry;
 
 extern void Object3d_ProcessRemoval(Object3d *object);
 
@@ -207,11 +171,11 @@ void Object3d_Update(void) {
         if (object->textureTracks) {
             for (i = 0; i < object->textureTracks->count; i++) {
                 TextureTrack *track = object->textureTracks->tracks[i];
-                TrackEntry *state = &((TrackEntry *)object->textureStates)[i];
+                FrameState *state = &((FrameState *)object->textureStates)[i];
 
                 if (state->on && !state->done) {
                     if (track) {
-                        TrackValue *pos = &state->pos;
+                        TrackPosition *pos = &state->pos;
 
                         if (state->forward || state->stepForward) {
                             int limit;
@@ -276,11 +240,11 @@ void Object3d_Update(void) {
 
             for (i = 0; i < object->visibilityTracks->count; i++) {
                 track = object->visibilityTracks->tracks[i];
-                TrackEntry *state = &((TrackEntry *)object->visibilityStates)[i];
+                FrameState *state = &((FrameState *)object->visibilityStates)[i];
 
                 if (state->on && !state->done) {
                     if (track) {
-                        TrackValue *pos = &state->pos;
+                        TrackPosition *pos = &state->pos;
 
                         if (state->forward || state->stepForward) {
                             int limit;

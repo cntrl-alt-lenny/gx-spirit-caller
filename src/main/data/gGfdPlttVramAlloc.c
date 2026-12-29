@@ -1,5 +1,3 @@
-/* Pointer slot. */
+#include "game/vram_callbacks.h"
 
-extern char Vram_RejectPaletteAllocation;
-
-void *gGfdPlttVramAlloc = &Vram_RejectPaletteAllocation;
+PaletteAllocate gGfdPlttVramAlloc = Vram_RejectPaletteAllocation;

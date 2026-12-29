@@ -1,10 +1,10 @@
+#include "game/ov002_strings.h"
 #include "game/ov002_card_info.h"
 #include "game/scene2d.h"
 
 struct GraphicsFile;
 extern char *GraphicsFile_GetBackgroundTiles(struct GraphicsFile *file);
 extern void Vram_LoadSubBg0Tiles(void *a, int b, unsigned int c);
-extern char gOv002_CardTypeIconPath[];
 
 void Ov002_LoadCardTypeIcon(Ov002CardInfo *info, int kind) {
     void *task;

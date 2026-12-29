@@ -1,10 +1,9 @@
+#include "game/ov002_values.h"
 #include "game/ov002_chain.h"
 #include "game/ov002_turn.h"
 #include "game/ov002_battle.h"
 #include "game/ov002_dialog_text.h"
 #include "game/ov002_prompt.h"
-
-extern unsigned char gOv002_DialogLineBreak[];
 
 /* The first event supplies the text for the entire group. */
 void Ov002_FormatEventReplyPrompt(char *prompt) {
@@ -144,7 +143,7 @@ void Ov002_FormatEventReplyPrompt(char *prompt) {
             break;
         }
         if (*(unsigned short *)prompt != 0) {
-            Ov002_AppendDialogText(prompt, (unsigned int)gOv002_DialogLineBreak);
+            Ov002_AppendDialogText(prompt, (unsigned int)&gOv002_DialogLineBreak);
         }
     }
     Ov002_AppendDialogText(prompt, 0x10d);

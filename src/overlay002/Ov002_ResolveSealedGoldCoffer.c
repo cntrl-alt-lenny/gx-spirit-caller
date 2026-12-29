@@ -22,7 +22,7 @@ int Ov002_ResolveSealedGoldCoffer(Ov002Effect *self) {
         card = Ov002_GetChosenListCard();
         copy = (Ov002_GetChosenListCard())->index * 2 + card->player;
         Ov002_QueueRemoveFromPlayByDeckCopy(self->player, copy, 0);
-        Ov002_AddPlayerEffect(self->player, self->id, 0x41, (unsigned short)copy);
+        Ov002_QueueAddPlayerEffect(self->player, self->id, 0x41, (unsigned short)copy);
         Ov002_QueueDeckShuffle(self->player);
         return 0;
     default:

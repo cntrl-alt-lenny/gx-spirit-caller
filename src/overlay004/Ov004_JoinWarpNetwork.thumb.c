@@ -1,7 +1,8 @@
 #pragma thumb on
 #include "ov004_warp.h"
 
-/* Joins the network found and starts the sockets. Returns 1, or the error below 0. */
+/* Joins the network found and starts the sockets. Returns 1 on success or a negative error. The
+ * null-description guard returns 0. */
 int Ov004_JoinWarpNetwork(void) {
     int running = 1;
     int result = -2;

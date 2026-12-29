@@ -223,7 +223,7 @@ src/jpn/overlay004/Ov004_ReadNextPage.c:
     complete
     .text start:0x021d0214 end:0x021d030c
 
-src/jpn/overlay004/Ov004_DrawCardPicture.c:
+src/jpn/overlay004/Ov004_DrawCardTextAndPicture.c:
     complete
     .text start:0x021d030c end:0x021d0450
 src/jpn/overlay004/Ov004_ShowTradeText.c:
@@ -400,7 +400,7 @@ src/jpn/overlay004/Ov004_SayUserInfoSaved.c:
 src/jpn/overlay004/Ov004_WaitThenLeave.c:
     complete
     .text start:0x021d4790 end:0x021d47dc
-src/jpn/overlay004/Ov004_WaitEightFramesThenLeave.c:
+src/jpn/overlay004/Ov004_WaitForLeaveDelay.c:
     complete
     .text start:0x021d47dc end:0x021d4834
 src/jpn/overlay004/Ov004_StartLogin.c:
@@ -462,7 +462,7 @@ src/jpn/overlay004/Ov004_ExchangeWithOpponent.c:
 src/jpn/overlay004/Ov004_ExchangeForNextDuel.c:
     complete
     .text start:0x021d544c end:0x021d54f8
-src/jpn/overlay004/Ov004_LeaveForDuel.c:
+src/jpn/overlay004/Ov004_LeaveForDuelOrDeck.c:
     complete
     .text start:0x021d54f8 end:0x021d5558
 src/jpn/overlay004/Ov004_Disconnect.c:
@@ -720,7 +720,7 @@ src/jpn/overlay004/Ov004_AossSendTo.thumb.c:
     complete
     .text start:0x021dbbc8 end:0x021dbbe0
 
-src/jpn/overlay004/Ov004_AossSelect.thumb.c:
+src/jpn/overlay004/Ov004_PollAossReadSocket.thumb.c:
     complete
     .text start:0x021dbbe0 end:0x021dbc2c
 
@@ -744,7 +744,7 @@ src/jpn/overlay004/Ov004_SwapAossHalves.thumb.c:
     complete
     .text start:0x021dbd58 end:0x021dbd92
 
-src/jpn/overlay004/Ov004_AddAossPad.thumb.c:
+src/jpn/overlay004/Ov004_XorAossPad.thumb.c:
     complete
     .text start:0x021dbd94 end:0x021dbdbe
 
@@ -904,7 +904,7 @@ src/jpn/overlay004/Ov004_CopyAossScan.thumb.c:
     complete
     .text start:0x021dea84 end:0x021deace
 
-src/jpn/overlay004/Ov004_FinishAossWcmStep.thumb.c:
+src/jpn/overlay004/Ov004_StartAossWcmTransition.thumb.c:
     complete
     .text start:0x021dead0 end:0x021deb54
 
@@ -1168,7 +1168,7 @@ src/jpn/overlay004/Ov004_CopyWarpScan.thumb.c:
     complete
     .text start:0x021e2830 end:0x021e287a
 
-src/jpn/overlay004/Ov004_FinishWarpWcmStep.thumb.c:
+src/jpn/overlay004/Ov004_StartWarpWcmTransition.thumb.c:
     complete
     .text start:0x021e287c end:0x021e2900
 
@@ -1532,7 +1532,7 @@ src/jpn/overlay004/Ov004_EnableNumberPadDelete.legacy_sp3.c:
     complete
     .text start:0x021e7088 end:0x021e709c
 
-src/jpn/overlay004/Ov004_GetTypedDigit.legacy_sp3.c:
+src/jpn/overlay004/Ov004_GetNumberPadResult.legacy_sp3.c:
     complete
     .text start:0x021e709c end:0x021e70b0
 
@@ -1978,7 +1978,7 @@ src/jpn/overlay004/Ov004_FadeInMoveDone.legacy_sp3.c:
     complete
     .text start:0x021ea6b4 end:0x021ea6f0
 
-src/jpn/overlay004/Ov004_LoadMoveDone.legacy_sp3.c:
+src/jpn/overlay004/Ov004_SetMoveDoneLayerPriorities.legacy_sp3.c:
     complete
     .text start:0x021ea6f0 end:0x021ea76c
 
@@ -2026,7 +2026,7 @@ src/jpn/overlay004/Ov004_FadeInMoveAbout.legacy_sp3.c:
     complete
     .text start:0x021ea964 end:0x021ea9a0
 
-src/jpn/overlay004/Ov004_LoadMoveAbout.legacy_sp3.c:
+src/jpn/overlay004/Ov004_SetMoveAboutLayerPriorities.legacy_sp3.c:
     complete
     .text start:0x021ea9a0 end:0x021eaa1c
 
@@ -2619,7 +2619,7 @@ src/jpn/overlay004/Ov004_UpdateAddressEntry.legacy_sp3.c:
     complete
     .text start:0x021ef08c end:0x021ef090
 
-src/jpn/overlay004/Ov004_IsAddressGroupAtLeast.legacy_sp3.c:
+src/jpn/overlay004/Ov004_IsAddressGroupFullOrAtLeast.legacy_sp3.c:
     complete
     .text start:0x021ef090 end:0x021ef12c
 
@@ -3704,7 +3704,7 @@ src/jpn/overlay004/Ov004_ParseAddress.legacy_sp3.c:
     complete
     .text start:0x021f7d44 end:0x021f7dd4
 
-src/jpn/overlay004/Ov004_WriteSettingsPage.legacy_sp3.c:
+src/jpn/overlay004/Ov004_WriteSettingsPageAndSlotFlags.legacy_sp3.c:
     complete
     .text start:0x021f7dd4 end:0x021f7f44
 
@@ -3916,7 +3916,7 @@ src/jpn/overlay004/Ov004_ReportUsbConnectors.legacy_sp3.c:
     complete
     .text start:0x021f9614 end:0x021f9760
 
-src/jpn/overlay004/Ov004_FindNewUsbConnector.legacy_sp3.c:
+src/jpn/overlay004/Ov004_DetectUsbRegistration.legacy_sp3.c:
     complete
     .text start:0x021f9760 end:0x021f9898
 
@@ -4057,7 +4057,7 @@ src/jpn/overlay004/Ov004_GetWhSharedData.legacy_sp3.c:
     complete
     .text start:0x021fb91c end:0x021fb948
 
-src/jpn/overlay004/Ov004_SetWhAcceptChild.legacy_sp3.c:
+src/jpn/overlay004/Ov004_SetWhChildAdmissionCallback.legacy_sp3.c:
     complete
     .text start:0x021fb948 end:0x021fb95c
 
@@ -4085,7 +4085,7 @@ src/jpn/overlay004/Ov004_PickWhChannel.legacy_sp3.c:
     complete
     .text start:0x021fbc4c end:0x021fbd44
 
-src/jpn/overlay004/Ov004_GetWhQuietChannel.legacy_sp3.c:
+src/jpn/overlay004/Ov004_ChooseWhQuietChannel.legacy_sp3.c:
     complete
     .text start:0x021fbd44 end:0x021fbdcc
 
@@ -4225,7 +4225,7 @@ src/jpn/overlay004/Ov004_HandleMovePackets.legacy_sp3.c:
     complete
     .text start:0x021fcaac end:0x021fcb9c
 
-src/jpn/overlay004/Ov004_SendMovePacket.legacy_sp3.c:
+src/jpn/overlay004/Ov004_ExchangeMovePackets.legacy_sp3.c:
     complete
     .text start:0x021fcb9c end:0x021fccf8
 
@@ -4241,7 +4241,7 @@ src/jpn/overlay004/Ov004_EndMoveWireless.legacy_sp3.c:
     complete
     .text start:0x021fcd80 end:0x021fcdbc
 
-src/jpn/overlay004/Ov004_SetMoveSent.legacy_sp3.c:
+src/jpn/overlay004/Ov004_SetMoveDone.legacy_sp3.c:
     complete
     .text start:0x021fcdbc end:0x021fcdd4
 
@@ -4269,7 +4269,7 @@ src/jpn/overlay004/Ov004_GetMoveChildInfo.legacy_sp3.c:
     complete
     .text start:0x021fd2c4 end:0x021fd2d4
 
-src/jpn/overlay004/Ov004_GetMoveState.legacy_sp3.c:
+src/jpn/overlay004/Ov004_PollMoveStateChange.legacy_sp3.c:
     complete
     .text start:0x021fd2d4 end:0x021fd31c
 
@@ -4433,7 +4433,7 @@ src/jpn/overlay004/Ov004_StartFade.legacy_sp3.c:
     complete
     .text start:0x021fe9e4 end:0x021feac4
 
-src/jpn/overlay004/Ov004_IsFading.legacy_sp3.c:
+src/jpn/overlay004/Ov004_IsFadeOrDelayRunning.legacy_sp3.c:
     complete
     .text start:0x021feac4 end:0x021feae8
 
@@ -4622,7 +4622,7 @@ src/jpn/overlay004/Ov004_HandleVBlank.legacy_sp3.c:
     complete
     .text start:0x021ffeac end:0x021ffedc
 
-src/jpn/overlay004/Ov004_RestoreInterrupts.legacy_sp3.c:
+src/jpn/overlay004/Ov004_RestoreIrqMaskAndVBlankHandler.legacy_sp3.c:
     complete
     .text start:0x021ffedc end:0x021fff24
 
@@ -4830,7 +4830,7 @@ src/jpn/overlay004/gOv004_AossWpaAes.c:
     complete
     .bss start:0x02291da8 end:0x02292170
 
-src/jpn/overlay004/Ov004_DrawUpperScreen.c:
+src/jpn/overlay004/Ov004_DrawSignalAndLinkAnimations.c:
     complete
     .text start:0x021ca0b8 end:0x021cb438
     .bss start:0x0220b2a0 end:0x0221133c
@@ -5451,7 +5451,7 @@ src/jpn/overlay004/data/gOv004_PathJbBgHlNcg.c:
     complete
     .data start:0x0220a3e0 end:0x0220a3f4
 
-src/jpn/overlay004/data/gOv004_NewCardScale.c:
+src/jpn/overlay004/data/gOv004_NewCardBasePosition.c:
     complete
     .rodata start:0x02200b88 end:0x02200b94
 
@@ -5959,7 +5959,7 @@ src/jpn/overlay004/data/gOv004_WarpKinds.c:
     complete
     .data start:0x0220a0f8 end:0x0220a100
 
-src/jpn/overlay004/data/data_ov004_0220a100.c:
+src/jpn/overlay004/data/gOv004_WarpSocketText.c:
     complete
     .data start:0x0220a100 end:0x0220a10c
 
@@ -6155,11 +6155,11 @@ src/jpn/overlay004/data/gOv004_SpriteFileEndings.c:
     complete
     .rodata start:0x02200b5c end:0x02200b88
 
-src/jpn/overlay004/data/gOv004_OldGameCardScale.c:
+src/jpn/overlay004/data/gOv004_OldGameCardBasePosition.c:
     complete
     .rodata start:0x02200b94 end:0x02200ba0
 
-src/jpn/overlay004/data/gOv004_OldGameCardPosition.c:
+src/jpn/overlay004/data/gOv004_OldGameCardBaseScale.c:
     complete
     .rodata start:0x02200ba0 end:0x02200c44
 

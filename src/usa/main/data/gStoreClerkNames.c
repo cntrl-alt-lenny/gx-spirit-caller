@@ -1,25 +1,23 @@
+#include "../../game/shop_labels.h"
 #include "game/ov002_decision_cards.h"
 #include "game/ov002_effect_cards.h"
 #include "../../game/script_names.h"
 #include "../../game/spirit_tables.h"
 #include "game/card_ids.h"
 
-extern char data_020c5958[];
-extern char data_020c59d0[];
+const ClerkTable gStoreClerkNames = { { gStoreClerkNameTome, gStoreClerkNameSeiko, gStoreClerkNameSeiko } };
 
-const ClerkTable gStoreClerkNames = { { data_020c5958, data_020c59d0, data_020c59d0 } };
-
-const SpiritEffects gSpirit4EffectByLevel = { { 5, 10, 20 } };
-const SpiritEffects gSpirit11Effects = { { 3, 8, 15 } };
+const SpiritEffects gSpiritDuelChances = { { 5, 10, 20 } };
+const SpiritEffects gSpiritPlaceRevealBonuses = { { 3, 8, 15 } };
 const SpiritEffects gSpiritClosetItemChances = { { 1, 2, 3 } };
-const SpiritEffects gSpirit10EffectByLevel = { { 5, 10, 20 } };
+const SpiritEffects gSpiritCardGiftBonuses = { { 5, 10, 20 } };
 const SpiritEffects gSpiritRecipeChances = { { 3, 6, 10 } };
-const SpiritEffects gSpiritDuelistChanceFactors = { { 4505, 4915, 6144 } };
+const SpiritChanceFactors gSpiritDuelistChanceFactors = { { 4505, 4915, 6144 } };
 
 const SpiritTitleIds gPlayerTitleRequiredSpirits = { {
     76, 78, 79, 80, 81, 82, 83, 85, 86, 88, 89, 90, 91,
 }, 0 };
-const unsigned short gSpiritCardIds[] = {
+const unsigned short gSpiritCardIds[18] = {
     DRAGON_PIPER, OSCILLO_HERO_2, STAR_BOY,
     SKELENGEL, HANE_HANE, ACROBAT_MONKEY,
     WHITE_MAGICIAN_PIKERU, SOITSU, JERRY_BEANS_MAN,

@@ -1,10 +1,9 @@
+#include "../game/sound_player_data.h"
 #include "../game/sequence_player.h"
 #include "../game/sound_commands.h"
 #include <nnsys/fnd.h>
 #include <nnsys/snd.h>
 #include "../game/library_objects.h"
-
-extern const short gSndVolumeTenthDb[128]; /* tenths of a decibel for a volume of 0 to 127 */
 
 /* Once a frame: frees the players whose sequence ended, fades and sends the volumes, and starts
  * the prepared sequences. */

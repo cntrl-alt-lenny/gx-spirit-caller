@@ -1,7 +1,7 @@
 #include "ov004_wifi.h"
 
 /* Which arrow the stylus is on. The argument is not used. */
-int Ov004_GetHeldScrollArrow(int part) {
+int Ov004_GetHeldScrollArrow(int unusedPart) {
     UiRect rect;
     int i;
 

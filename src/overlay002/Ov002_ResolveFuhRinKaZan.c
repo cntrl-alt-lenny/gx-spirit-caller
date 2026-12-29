@@ -46,7 +46,7 @@ int Ov002_ResolveFuhRinKaZan(Ov002Effect *self) {
   case 0: Ov002_DestroySlots(self,Ov002_GetSlotMaskWhere(self,Ov002_FitsSlotDestroyOpposingMonsters)); break;
   case 1: Ov002_DestroySlots(self,Ov002_GetSlotMaskWhere(self,Ov002_FitsSlotDestroyOpposingSpellTraps)); break;
   case 2: Ov002_RequestRandomDiscard(1-self->player,1,2); break;
-  case 3: Ov002_DrawCards(self->player,2); break;
+  case 3: Ov002_QueueEffectDraw(self->player,2); break;
   }
   return 0;
  }

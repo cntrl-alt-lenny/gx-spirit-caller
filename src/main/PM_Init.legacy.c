@@ -1,3 +1,4 @@
+#include "game/power_state.h"
 #include "game/pxi_callbacks.h"
 #include <nitro/os_sync.h>
 #include <nitro/pxi.h>
@@ -5,9 +6,6 @@
 #include <nitro/os_thread.h>
 #include "game/power.h"
 
-extern unsigned short gPmInitialised;
-extern OSMutex gPmiMutex;
-extern int gPmLcdOffFrame;
 extern void PMi_CommonCallback(int unused, unsigned int word, int error);
 
 void PM_Init(void) {

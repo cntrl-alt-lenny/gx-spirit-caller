@@ -136,103 +136,11 @@ enum {
 #define ONE_FRAME FX(1)
 #define FRAMES(n) FX(n)
 
-/* A step of a scene runs once a frame and returns 1 when it is finished. */
-typedef int (*SceneStep)(void);
+#include "../game/shared_scene.h"
 typedef struct {
     int step;
     int unk4;                       /* 0 at the start of each step */
 } SceneState;
-
-/* gKeys is the same storage as gSharedState.keys, at offset 0xb00. */
-typedef struct {
-    char pad00[0x50];
-    u16 previous, held, pressed, repeated;
-    u16 repeatedFast;
-    u16 repeatFrames, fastFrames;
-    u8 fastDelay, fastInterval;
-} Keys;
-extern Keys gKeys;
-
-/* The state that all scenes share; Main_Init clears it in one call. */
-typedef struct {
-    SceneStep scene;
-    void (*vblank)(void);
-    void (*wirelessCallback)(void);
-    void (*soundCallback)(void);
-    int (*poll)(void);
-    u32 interruptFlags;
-    int resetEnabled;
-    union { int unk01c, finishLoads; };       /* drain the queues before the next frame */
-    union { int unk020, vramMovesPending; };  /* textures or palettes */
-    int creditsByPassword;          /* the password scene started the credits, they return to it */
-    int searchPlace;                /* 0x28: where Array_FindSorted stopped, or what it found */
-    union {
-        int vblanks;                /* 0x2c: since the main loop last woke */
-        int unk2c;
-    };
-    int extraFrames;                /* 0x30: to catch up after a slow frame */
-    int version;                    /* of the game; 0 is the Japanese one */
-    int frame;                      /* 0x38: counts all the time */
-    int result;                     /* of a scene: what the next one has to know */
-    int choice;                     /* 0x40: more of the same */
-    int unk044;                     /* saved with result and choice by Scene_Push */
-    int goalDuelist;                /* 0x48: the map takes the player there */
-    char pad04c[0xab4];
-    Keys keys;                      /* 0xb00 */
-    char padb60[4];
-    int mode;                       /* 0xb64: index in the scene table */
-    int unkb68;
-    int step;                       /* 0xb6c: of the scene that runs */
-    int part;                       /* of a step that takes more than one frame */
-    int unkb74, unkb78;             /* cleared when the scene changes */
-    int music, lastMusic;           /* 0xb7c */
-    union {
-        u32 unkb84;
-        u32 fieldBackground;        /* Ov002_LoadDuelField takes this modulo 49 */
-    };
-    int duelType;                   /* 0xb88: 0 a single duel, 1 a match */
-    int puzzle;                     /* 0xb8c: the duel puzzle that was started last */
-    u32 gameNumber;                 /* 0xb90: in a match, from 0 */
-    int gamesWon[2];                /* 0xb94: in a match, by place in tables of two */
-    int duelResult;                 /* 0xb9c: 0 before a duel ends; with 1 a puzzle is solved */
-    int duelStep;                   /* 0xba0: of main's duel scene, Duel_RunScene */
-    int opponentLevel;              /* 0xba4 */
-    u32 opponentLooks;              /* 0xba8: LOOKS_... */
-    int opponentFriend;             /* 0xbac: the record of a Wi-Fi friend, or -1 */
-    int timedDuel;                  /* 0xbb0: the duel has a clock */
-    int timeLimit;                  /* 0xbb4: of the duel, in frames; -1: none */
-    /* 0xbb8: cleared when a duel starts; Ov002_StartScreenCommand sets it for the opponent's
-     * Uria, Hamon or Raviel */
-    union { int unkbb8, opponentSummonedUriaHamonOrRaviel; };
-    union {
-        int duelists[2];
-        int unkbbc[2];              /* same pair in the wireless scenes */
-    };
-    union {
-        int deckIds[2];
-        int unkbc4[2];
-    };
-    s8 nameLanguages[2];            /* 0xbcc: the two players, for a duel */
-    char names[2][26];
-    s8 deckNameLanguages[2];        /* 0xc02 */
-    char deckNames[2][26];
-    u32 random;                     /* 0xc38: the same on both consoles */
-    int player;                     /* 0xc3c: 0 or 1, the place of this player in tables of two */
-    int controls[2];                /* 0xc40: 0 this player, 1 the computer, 2 another console */
-    int firstPlayer;                /* 0xc48: who begins the duel; from 2 on overlay 3 finds out */
-    union {
-        DeckCards decks[2];         /* 0xc4c: one per player in a duel */
-        struct {
-            char padc4c[0x108];
-            int newCards;           /* 0xd54: copies received in a trade */
-        };
-    };
-    int gameResult;             /* 0xe5c: of one game: 1 won, 2 lost, 3 drawn */
-    char pade60[8];
-    u16 wifiExperience, experience, points;     /* 0xe68: before a duel, they come back after it */
-    u16 pade6e;
-} SharedState;                      /* 0xe70 bytes */
-extern SharedState gSharedState;
 
 extern void Keys_SetFastRepeat(int delay, int interval);         /* frames, for repeatedFast */
 enum {
@@ -338,11 +246,7 @@ typedef struct {
 extern int G2d_ReserveSpriteSlots(SpriteManager *manager, u16 first, u16 count, int screen); /* sets up */
 
 /* The bank and sequence members below are the prefixes used by the game. */
-#include "game/animation_data.h"
-typedef struct AnimationBank {
-    u16 count, unk2;
-    G2dAnimSequence *sequences;
-} AnimationBank;
+#include "game/animation_bank.h"
 typedef G2dAnimSequence SpriteSequence;
 typedef struct G2dCellBank CellBank;
 
@@ -365,14 +269,12 @@ typedef struct CellAnimation {
         SpriteCell *currentCell;
     };
     CellBank *cellBank;
-    union {
-        int unk34;
-        int transferHandle;         /* -1 when there is no cell transfer */
-    };
+    int transferHandle;         /* -1 when there is no cell transfer */
     int transform;
-    int unk3c, unk40;
+    int scaleX, scaleY;
     short x, y;                     /* 0x44 */
-    int unk48[3];
+    unsigned short rotZ, transformFlags;
+    int unk4c[2];
 } CellAnimation;                    /* 0x54 bytes */
 #define CELL_SIZE 8
 
@@ -444,13 +346,13 @@ struct TextState {
     TextDraw draw;                  /* 0x30 */
 };                                  /* 0x34 bytes */
 #define TEXT_ONE_LINE 0x800000              /* each call draws one line of the text */
-extern TextState gTextState;
+#include "../game/text_area.h"
 extern void Text_LoadHalfWidthFonts(int mask);           /* loads fonts, one bit for each */
 extern void Text_FreeFonts(void);                /* frees them */
 extern void Palette_MakeGradient(u16 *palette, u16 to, u16 from);  /* 16 steps between two colours */
 extern void Text_SetColours(u32 colour, u32 shadow);
 extern void Text_InitArea(TextState *text, int width, int height);  /* starts an area of tiles */
-extern void Text_SetLanguage(int language);        /* 0 for Japanese letters */
+extern void Text_SetWidthModeForLanguage(int language);        /* select half width for Western languages */
 extern void Text_GetEndPoint(TextState *text, int *x, int *y);         /* where the text ended */
 extern int Text_IsFinished(TextState *text);      /* nothing is left to draw */
 /* Writes the map for a text: its tiles in order, from the given one. */
@@ -474,7 +376,7 @@ extern void Text_SetSpacing(TextState *text, int advance, int lineHeight);
 
 struct CardFiles;
 extern int CardData_SetWork(struct CardFiles *files);        /* gives the texts of the game a place to live */
-extern void GameText_Load(int language);        /* loads the texts of the game */
+extern void GameText_Load(int unusedLanguage);        /* loads the texts of the game */
 extern void GameText_Free(void);                /* frees them */
 extern char *GameText_Get(int id);             /* a text of the game */
 extern void CardData_Load(int language);        /* loads the names of the cards and more */

@@ -1,36 +1,44 @@
+enum {
+    DWC_AP_USB = 6,
+    DWC_AP_SHAP,
+    DWC_AP_FREE_SPOT,
+    DWC_AP_WAYPORT,
+    DWC_AP_WFC
+};
+
+#include "../game/dwc_ap.h"
+#include "../game/dwc_ap_scan.h"
+#include "../game/network_tables.h"
+#include "../game/network_text.h"
+
 typedef unsigned char u8;
 #include "../game/dwc_session.h"
 
-extern unsigned char DwcAp_CollectSavedNetworks(DwcApWork *g);
-extern u8 gDwcApUsbNetworkName[];
-extern u8 gDwcApWayportNetworkName[];
-extern u8 gDwcApWfcNetworkName[];
-int DwcAp_BuildNetworkNameList(DwcApWork *g) {
-    int n;
-    DwcApCandidate *out = g->candidates;
-    n = DwcAp_CollectSavedNetworks(g);
-    out += n;
-    if (g->unkA == 0 || g->unkA == 4) {
+int DwcAp_BuildNetworkNameList(DwcApWork *work) {
+    int count;
+    DwcApCandidate *out = work->candidates;
+    count = DwcAp_CollectSavedNetworks(work);
+    out += count;
+    if (work->unkA == 0 || work->unkA == 4) {
         MI_CpuCopyBytes(gDwcApUsbNetworkName, out->ssid, 8);
         out->ssidLength = 8;
-        out->kind = 6;
-        n = (u8)(n + 1);
+        out->kind = DWC_AP_USB;
+        count = (u8)(count + 1);
         out++;
     }
-    if (g->unkA == 0 || g->unkA == 7) {
+    if (work->unkA == 0 || work->unkA == 7) {
         MI_CpuCopyBytes(gDwcApWayportNetworkName, out->ssid, 8);
         out->ssidLength = 8;
-        out->kind = 9;
-        n = (u8)(n + 1);
+        out->kind = DWC_AP_WAYPORT;
+        count = (u8)(count + 1);
         out++;
     }
-    if (g->unkA == 0 || g->unkA == 8) {
-        MI_CpuCopyBytes(gDwcApWfcNetworkName, out->ssid, 0xb);
-        out->ssidLength = 0xb;
-        out->kind = 0xa;
-        n = (u8)(n + 1);
+    if (work->unkA == 0 || work->unkA == 8) {
+        MI_CpuCopyBytes(gDwcApWfcNetworkName, out->ssid, 11);
+        out->ssidLength = 11;
+        out->kind = DWC_AP_WFC;
+        count = (u8)(count + 1);
     }
-    return n;
+    return count;
 }
-
 

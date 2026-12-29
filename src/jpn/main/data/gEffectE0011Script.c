@@ -1,11 +1,11 @@
+#include "../../game/effect_scripts.h"
+#include "../../game/script_assets.h"
 #include "../../game/sprite_scripts.h"
 #include "../../game/script_commands.h"
 
 #include "../../game/script_fragments.h"
-extern u32 gEffectE0011ModelCommands1[];
-extern ScriptModelData gEffectModelData[];
 
-SpriteScript_020cfa90 gEffectE0011Script = {
+SpriteScript_E0011 gEffectE0011Script = {
     SCRIPT_BEGIN,
     {
         { gEffectE0011Script.commands0, OBJECT_3D },

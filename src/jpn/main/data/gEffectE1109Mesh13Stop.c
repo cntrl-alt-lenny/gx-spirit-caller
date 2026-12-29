@@ -1,3 +1,3 @@
-/* 4-byte scalar in .data. */
+#include "../../game/script_commands.h"
 
-int gEffectE1109Mesh13Stop = 0xf0000000;
+u32 gEffectE1109Mesh13Stop[] = { SC_STOP };

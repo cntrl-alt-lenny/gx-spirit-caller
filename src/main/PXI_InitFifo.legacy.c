@@ -1,12 +1,7 @@
+#include "game/os_state.h"
+#include "game/shared_work.h"
 #include "game/pxi_callbacks.h"
 #include <nitro/os_irq.h>
-
-extern unsigned short gPxiFifoInitialised;
-
-typedef struct {
-    char pad[0x388];
-    int flags;
-} Kernel;
 
 void PXI_InitFifo(void) {
     int irq = OS_DisableIrq();
@@ -14,9 +9,8 @@ void PXI_InitFifo(void) {
 
     if (gPxiFifoInitialised == 0) {
         gPxiFifoInitialised = 1;
-        int *block = (int *)0x027ffc00;
-
-        block[226] = 0;
+        SharedWork *work = (SharedWork *)0x027ffc00;
+        work->ready[0] = 0;
         for (i = 0; i < 32; i++) {
             gPxiFifoCallbacks[i] = 0;
         }

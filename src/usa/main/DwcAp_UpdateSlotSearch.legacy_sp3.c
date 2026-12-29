@@ -1,3 +1,4 @@
+#include "../game/dwc_ap_scan.h"
 #include "../game/network_tables.h"
 #include <nitro/os_time.h>
 
@@ -6,9 +7,6 @@ typedef unsigned long long u64;
 #include "../game/library_objects.h"
 
 extern u64 _ll_udiv(u64, u64);
-extern int DwcAp_AdvanceSearch(DwcApWork *g, int state);
-extern signed char DwcAp_GetNthSeenChannelIndex(int k);
-extern void DwcAp_StartSearch(const void *bssid, const void *ssid, int channel, int options);
 
 /* Move on after a match or 150 ms. Try all candidates before changing channel. */
 int DwcAp_UpdateSlotSearch(DwcApWork *work) {

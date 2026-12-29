@@ -47,7 +47,7 @@ int Script_FreeModelPool(void) {
 }
 
 int Script_ResetModelDrawCounter(void) {
-    ((ScriptModelState *)gScriptModelPool)->drawCounter = 0;
+    ((ScriptModelState *)gScriptModelPool)->ranges.drawCounter = 0;
     return 1;
 }
 

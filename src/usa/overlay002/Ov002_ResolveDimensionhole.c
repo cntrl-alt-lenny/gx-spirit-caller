@@ -30,7 +30,7 @@ int Ov002_ResolveDimensionhole(Ov002Effect *effect) {
                     return 0;
                 }
                 if (!Card_IsToken(slots[area].card.id)) {
-                    Ov002_AddPlayerEffect(effect->player, effect->id, 0x21,
+                    Ov002_QueueAddPlayerEffect(effect->player, effect->id, 0x21,
                             (u16)(Ov002_GetSlotController(player, area, 1) * 4 + removed * 8));
                 }
             }
@@ -68,7 +68,7 @@ int Ov002_ResolveDimensionhole(Ov002Effect *effect) {
             return 0;
         case 0x7f:
             if (!Card_IsMonster(DUEL.records[copy].id)) {
-                Ov002_DestroySlotByCardId(player, area, 0, 0);
+                Ov002_DestroySlotBySourceId(player, area, 0, 0);
                 return 0;
             }
             if (player != side) {

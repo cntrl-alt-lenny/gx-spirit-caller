@@ -19,7 +19,7 @@ void Ov002_ChangeEquipTarget(u16 equip, u16 target) {
         int oldSlot = (oldTarget >> 8) & 0xff;
 
         kind = Ov002_GetSlotLinkKind(oldPlayer, oldSlot, player, slot);
-        Ov002_QueueRemoveSlotEffectByPair(oldPlayer, oldSlot, equip, 1);
+        Ov002_QueueRemoveSlotLinkBySource(oldPlayer, oldSlot, equip, 1);
     }
     Ov002_QueueLinkSlots(player, equip, target, kind);
 }

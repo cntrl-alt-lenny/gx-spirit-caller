@@ -1,15 +1,11 @@
+#include "../game/ov002_card_tables.h"
 #include "../game/ov002_chain.h"
 
-extern Ov002EffectRecord gOv002_Category0Effects[];
-extern Ov002EffectRecord gOv002_Category1EffectRecords[];
-extern Ov002EffectRecord gOv002_Category2EffectRecords[];
-extern Ov002EffectRecord gOv002_PlayerStartedEffects[];
-
 /* Category 2 uses the first table for event 35. Each table is sorted by card ID. */
-Ov002EffectRecord *Ov002_FindEffectRecord(Ov002Effect *effect) {
+const CardEffect *Ov002_FindEffectRecord(Ov002Effect *effect) {
     int low = 0;
     int high;
-    Ov002EffectRecord *table;
+    const CardEffect *table;
     u32 id = effect->id;
 
     switch (effect->category) {
@@ -37,13 +33,13 @@ Ov002EffectRecord *Ov002_FindEffectRecord(Ov002Effect *effect) {
     }
     while (low < high) {
         int mid = (low + high) / 2;
-        if (table[mid].id < id) {
+        if (table[mid].card < id) {
             low = mid + 1;
         } else {
             high = mid;
         }
     }
-    if (table[low].id == id) {
+    if (table[low].card == id) {
         return &table[low];
     }
     return 0;

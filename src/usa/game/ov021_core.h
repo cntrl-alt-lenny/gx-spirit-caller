@@ -9,7 +9,7 @@
 #ifndef GAME_OV021_CORE_H_
 #define GAME_OV021_CORE_H_
 
-#include "game/card_files.h"
+#include "../game/card_files.h"
 #include "scene2d.h"
 #include "script_player.h"
 #include <nitro/gx_load.h>

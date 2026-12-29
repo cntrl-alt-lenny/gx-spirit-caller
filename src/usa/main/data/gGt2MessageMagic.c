@@ -1,3 +1,3 @@
-/* 4-byte scalar in .data. */
+#include "../../game/datagrams.h"
 
-int gGt2MessageMagic = 0xfefe;
+__declspec(align(4)) unsigned char gGt2MessageMagic[4] = { 0xfe, 0xfe };

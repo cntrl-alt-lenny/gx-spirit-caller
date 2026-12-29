@@ -1,19 +1,10 @@
 struct Ov002ActionMenu;
+#include "game/ov002_view.h"
+#include "game/scene2d.h"
 #include "game/ov002_dialog.h"
 #include "game/ov002_list_actions.h"
 #include "game/ov002_list_view.h"
 
-typedef struct { char pad[0x52]; unsigned short held, pressed, repeat; } Input;
-typedef struct {
-    char pad[0xe64];
-    unsigned int low:1;
-    unsigned int flag:1;
-    unsigned int rest:30;
-} Flags;
-extern Input gKeys;
-extern Flags gSharedState;
-extern struct Ov002ActionMenu gOv002_ActionMenu;
-extern struct { char pad[0xd0]; int state; } gOv002_DuelScene;
 struct SoundEntry;
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern void Ov002_ToggleCardText(struct Ov002ActionMenu *menu);
@@ -27,7 +18,7 @@ void Ov002_HandleDialogKeys(Ov002Dialog *dialog) {
     }
     oldIndex = dialog->index;
     oldSelection = dialog->selection;
-    if ((gKeys.pressed & 1) || gSharedState.flag) {
+    if ((gKeys.pressed & 1) || gSharedState.aging) {
         if (oldSelection < 0) {
             return;
         }
@@ -54,10 +45,10 @@ void Ov002_HandleDialogKeys(Ov002Dialog *dialog) {
     }
     if (gKeys.pressed & 0x400) {
         Ov002_ToggleCardText(&gOv002_ActionMenu);
-        gOv002_DuelScene.state = 2;
+        gOv002_DuelScene.inputState = 2;
         return;
     }
-    if (gKeys.repeat & 0x20) {
+    if (gKeys.repeated & 0x20) {
         if (dialog->mode < 0) {
             switch (dialog->cursor) {
             case 0:
@@ -83,7 +74,7 @@ void Ov002_HandleDialogKeys(Ov002Dialog *dialog) {
                 dialog->selection = (oldSelection + dialog->options - 1) % dialog->options;
             }
         }
-    } else if (gKeys.repeat & 0x10) {
+    } else if (gKeys.repeated & 0x10) {
         if (dialog->mode < 0) {
             switch (dialog->cursor) {
             case 0:
@@ -110,7 +101,7 @@ void Ov002_HandleDialogKeys(Ov002Dialog *dialog) {
             }
         }
     } else if (dialog->mode == PROMPT_TYPE) {
-        if (gKeys.repeat & 0xc0) {
+        if (gKeys.repeated & 0xc0) {
             dialog->index = (oldIndex + dialog->count / 2) % dialog->count;
             Ov002_DrawDialogChoice(dialog, dialog->index);
         }

@@ -1,7 +1,5 @@
-/* CPS_SetScavengerCallback: write u32 at gCpsScavengerCallback+0x0. */
-
-extern char gCpsScavengerCallback[];
+#include "../game/cps_link.h"
 
 void CPS_SetScavengerCallback(void *p) {
-    *(void **)gCpsScavengerCallback = p;
+    gCpsScavengerCallback = (void (*)(void))p;
 }

@@ -1,9 +1,7 @@
+#include "../game/irq_callback.h"
 #include <nitro/os_sync.h>
 #include "../game/main_loop.h"
 
-extern u8 gDtcmStart[];              /* the start of the fast data memory (DTCM) */
-
-#define IRQ_CHECK_FLAGS (*(unsigned int *)((unsigned int)gDtcmStart + 0x3ff8))
 #define IRQ_VBLANK 1
 
 /* Records the interrupt, runs the callbacks and wakes the main thread. */

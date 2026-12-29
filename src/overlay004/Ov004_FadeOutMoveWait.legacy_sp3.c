@@ -1,9 +1,8 @@
+#include "game/ov004_setup_state.h"
 #include "ov004_wifi.h"
 
-extern u8 gOv004_MoveWaitResult;
-
 void Ov004_FadeOutMoveWait(void) {
-    if (Ov004_IsFading(UI_TOP)) {
+    if (Ov004_IsFadeOrDelayRunning(UI_TOP)) {
         return;
     }
     if (gOv004_MoveWaitResult == 0) {

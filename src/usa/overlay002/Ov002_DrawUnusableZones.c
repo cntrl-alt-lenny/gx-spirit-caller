@@ -1,16 +1,17 @@
+#include "game/ov002_position.h"
 #include "../game/ov002_oam.h"
 #include "../game/ov002_slot_stats.h"
 
 struct Ov002BoardEntries;
-typedef struct { int x, y; } Point;
+
 #include "../game/ov002_markers.h"
 
 #include <nnsys/g2d.h>
 
-extern void Ov002_GetBoardPosition(Point *out, struct Ov002BoardEntries *board, int player, int area, int index);
+extern void Ov002_GetBoardPosition(Ov002Point *out, struct Ov002BoardEntries *board, int player, int area, int index);
 
 struct ZoneMarker {
-    Point out;
+    Ov002Point out;
     int outX2;
     int outY2;
     int packed;

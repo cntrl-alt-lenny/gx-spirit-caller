@@ -1,9 +1,8 @@
+#include "game/ov002_values.h"
 #include "game/ov002_duel.h"
 #include "game/ov002_effect.h"
 #include "ov002_core.h"
 #include "game/ov002_card_search.h"
-
-extern const int gOv002_HEROFlashGraveCardIds[];
 
 int Ov002_StartHEROFlash(Ov002Effect *self) {
     unsigned int i;
@@ -14,7 +13,7 @@ int Ov002_StartHEROFlash(Ov002Effect *self) {
     Ov002_BeginEventGroup();
 
     for (i = 0; i < 4; i++) {
-        int idx = Ov002_FindLastInGraveById(self->player, gOv002_HEROFlashGraveCardIds[i]);
+        int idx = Ov002_FindLastInGraveByName(self->player, gOv002_HEROFlashGraveCardIds[i]);
         if (idx < 0)
             continue;
         {

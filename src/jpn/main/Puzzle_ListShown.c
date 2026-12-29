@@ -22,7 +22,7 @@ void Puzzle_ListShown(u32 *shown) {
     int bit;
     int word;
 
-    tree = File_Load(SAVE_GLOBALS.puzzle.path, 4, 0);
+    tree = File_Load(SAVE_GLOBALS.file.puzzlePath, 4, 0);
     Copy32(gSave.puzzlesShown, shown, sizeof(gSave.puzzlesShown));
     item = &tree->root + 1;
     for (i = 1; i <= (u32)tree->count; i++) {

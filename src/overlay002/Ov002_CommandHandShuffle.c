@@ -1,10 +1,9 @@
+#include "game/ov002_player_fields.h"
 #include "game/ov002_areas.h"
 #include "game/ov002_command.h"
 #include "game/ov002_piles.h"
 #include "game/ov002_queue_moves.h"
 #include "game/ov002_screen.h"
-
-extern char gOv002_Duel_PlayerFlags[];
 
 #include "game/ov002_screen_command.h"
 

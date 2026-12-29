@@ -1,4 +1,4 @@
-; .bss from 0x0219d99c to 0x0219d9e0: objects that no C file defines yet.
+; .bss from 0x0219d99c to 0x0219d9c0: objects that no C file defines yet.
 
         .bss
 
@@ -17,7 +17,3 @@ gDwcBackupWifiInfo_PackedPassword:
         .global gDwcBackupWifiInfo_TempUserIdSeed
 gDwcBackupWifiInfo_TempUserIdSeed:
         .space 0x18
-        .global data_0219d9c0
-data_0219d9c0:
-        .space 0x20
-

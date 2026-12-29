@@ -1,8 +1,7 @@
+#include "game/nat_data.h"
+#include "game/gs_service_data.h"
 #include "game/format_text.h"
 #include "game/datagrams.h"
-
-extern char gGsNatHostNameFormat[];        /* "%s.%s" */
-extern char gGsGameName[];        /* the name of the game for the service */
 
 unsigned int GsNat_ResolvePrefixedHost(char *host, char *domain) {
     char text[0x80];

@@ -9,7 +9,7 @@ int Ov006_SetUpListScrollBar(ListPage *page) {
         ScrollBarAreas relatedAreas = gOv006_RelatedScrollBarAreas;
         int i;
 
-        Ov005_ClearScrollBar(&gOv005_ScrollBar);
+        Ov005_ClearGlobalScrollBar(&gOv005_ScrollBar);
         gOv005_ScrollBar.horizontal = 0;
         if (page->list == LIST_RELATED) {
             for (i = 0; i < SCROLL_AREAS; i++) {

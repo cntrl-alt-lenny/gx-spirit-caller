@@ -1,3 +1,4 @@
+#include "game/ov002_strings.h"
 #include "game/ov002_dialog.h"
 #include "game/scene2d.h"
 
@@ -5,8 +6,6 @@ enum { TYPE_COUNT = 20, TYPES_PER_ROW = 10, TILES_PER_TYPE = 4 };
 
 /* Tiles between the pictures of the two files. */
 enum { SECOND_PICTURES = 92 };
-
-extern char gOv002_TypeChoiceIconsPath[], gOv002_TypeChoicesPath[]; /* paths of the pictures */
 
 /* Load the tiles of a file, without its map and palette. */
 static inline void loadTiles(GraphicsLoadRequest *load, char *path, int tile) {

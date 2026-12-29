@@ -14,7 +14,7 @@
 
 #include "../game/system_calls.h"
 #include "../game/graphics_file.h"
-#include "game/card_files.h"
+#include "../game/card_files.h"
 #include "ov000_core.h"
 #include <nitro/g3.h>
 #include <nnsys/g3d_glb.h>
@@ -115,7 +115,7 @@ typedef struct {
     void *hitMap;                   /* the file */
     void *highlight;                /* 0x184: a picture for the next vertical blank */
     char pad188[8];
-    char unk190[0xc8];              /* for Ov000_ResetOwnerAndFreePath */
+    char pathOwner[0xc8];       /* PathOwner used by overlay 0 */
     Camera camera;                  /* 0x258 */
     Camera camera2;                 /* 0x3a0 */
     CurvePath *cameraPath;         /* 0x4e8 */
@@ -249,9 +249,6 @@ extern int Mail_HasUnread(void);                 /* mail that was not read */
 struct GraphicsFile;
 /* GraphicsFile_GetBackgroundTiles  the tiles of a background file */
 
-/* Random numbers */
-extern struct {
-    unsigned long long state, multiplier, increment;
-} gRandom;
+#include "scene.h"
 
 #endif /* GAME_OV012_CORE_H_ */

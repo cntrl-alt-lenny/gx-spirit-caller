@@ -1,3 +1,4 @@
+#include "game/ov002_card_word.h"
 #include "game/ov002_turn_view.h"
 #include "game/ov002_chain_state.h"
 #include "game/ov002_choice_ids.h"
@@ -13,11 +14,11 @@
 #include "game/ov002_slot_stats.h"
 
 /* targets[0] keeps the chosen card's id, targets[1] its copy. */
-typedef struct { unsigned int id:13; unsigned int flag:1; unsigned int rest:8; unsigned int count:8; unsigned int top:2; } Entry;
+
 struct Ov002CardWord;
 int Ov002_ResolveEquipListChoiceToSelectedSlot(Ov002Effect *self, Ov002Effect *q) {
     char text[256];
-    Entry *entry;
+    Ov002CardWord *entry;
     int a, total, slot, result;
     switch(gOv002_Chain.resolveResult) {
     case 0x80:
@@ -33,9 +34,9 @@ int Ov002_ResolveEquipListChoiceToSelectedSlot(Ov002Effect *self, Ov002Effect *q
         Ov002_OpenCardList(self->player,LIST_CHOOSE_ONE,self->id,0);
         return 0x7d;
     case 0x7d:
-        self->targets[0] = ((Entry *)Ov002_GetChosenListCard())->id;
-        entry = (Entry *)Ov002_GetChosenListCard();
-        self->targets[1] = ((Entry *)Ov002_GetChosenListCard())->count * 2 + entry->flag;
+        self->targets[0] = ((Ov002CardWord *)Ov002_GetChosenListCard())->id;
+        entry = (Ov002CardWord *)Ov002_GetChosenListCard();
+        self->targets[1] = ((Ov002CardWord *)Ov002_GetChosenListCard())->index * 2 + entry->player;
         Ov002_QueueShowTargetCopy(self->player,GRAVE,self->targets[1]);
         return 0x7c;
     case 0x7c:

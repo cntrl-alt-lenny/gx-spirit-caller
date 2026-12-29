@@ -1,3 +1,4 @@
+#include "game/ov005_destructors.h"
 #include "game/ov005_widgets.h"
 #include "game/ov005_local.h"
 #include "game/destructor.h"
@@ -5,8 +6,6 @@
  * sinit_ov005_021b16e4.c explains the pattern. */
 
 #include <runtime/sinit.h>
-
-extern DestructorNode gOv005_DialogDestructor;
 
 #pragma define_section INIT ".init" abs32 RX
 #pragma section INIT begin

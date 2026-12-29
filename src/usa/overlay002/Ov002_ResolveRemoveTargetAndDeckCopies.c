@@ -50,10 +50,10 @@ int Ov002_ResolveRemoveTargetAndDeckCopies(Ov002Effect *effect) {
         }
         return 0;
     case 0x7f:
-        Ov002_QueueRemoveFromPlayByDeckId(effect->player, effect->targets[1], 1, 0);
+        Ov002_QueueRemoveFromPlayByNameInDecks(effect->player, effect->targets[1], 1, 0);
         return 0x7e;
     case 0x7e:
-        Ov002_QueueRemoveFromPlayByDeckId(1 - effect->player, effect->targets[1], 1, 1);
+        Ov002_QueueRemoveFromPlayByNameInDecks(1 - effect->player, effect->targets[1], 1, 1);
         return 0x7d;
     case 0x7d:
         Ov002_RequestShowOtherDeck(effect->player);

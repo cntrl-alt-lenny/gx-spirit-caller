@@ -1,6 +1,6 @@
 #include "../game/download_play.h"
 #include "ov004_wifi.h"
-#include "game/mb_player.h"
+#include "../game/mb_player.h"
 
 extern void OS_GetOwnerInfo(struct OwnerInfo *out);
 

@@ -225,7 +225,7 @@ extern int Ov006_GetShownAmount(CardStore *store, int list, int index, int copie
 extern int Ov006_FindShownCard(CardStore *store, int list, int card, int copies);
 extern short Ov006_GetSectionStart(CardStore *store, int list, int section, int copies);
 extern int Ov006_GetCardAmount(CardStore *store, int list, int card);
-extern int Ov006_CountSameCards(CardStore *store, int list, int card, int *found);
+extern int Ov006_CountCardsWithSameName(CardStore *store, int list, int card, int *found);
 extern int Ov006_FindCardOverLimit(CardStore *store);
 extern int Ov006_MoveCards(CardStore *store, int to, int from, int card, int amount);
 extern int Ov006_MoveAndShowCards(CardStore *store, int to, int from, int card, int amount);
@@ -239,8 +239,8 @@ extern int Ov006_SetSortOrder(CardStore *store, int list, int sort);
 extern int Ov006_GetSortOrder(CardStore *store, int list);
 extern int Ov006_SetFilter(CardStore *store, int list, int filter, int value);
 extern int Ov006_GetFilter(CardStore *store, int list, int filter);
-extern int Ov006_FillTrunk(CardStore *store);
-extern int Ov006_FillTrunkFromPack(CardStore *store, int pack);
+extern int Ov006_ResetListsAndFillTrunk(CardStore *store);
+extern int Ov006_ResetListsAndFillTrunkFromPack(CardStore *store, int pack);
 extern int Ov006_TakeDeckFromTrunk(CardStore *store);
 extern int Ov006_AddDeckToTrunk(CardStore *store);
 extern int Ov006_PackDeck(CardStore *store);
@@ -1080,7 +1080,7 @@ extern int Ov006_ShowPackInfo(PackInfo *info, int show);
 extern int Ov006_SetInfoPack(PackInfo *info, int pack, int again);
 extern int Ov006_HasMorePackText(PackInfo *info);
 extern int Ov006_TurnPackTextPage(PackInfo *info);
-extern int Ov006_SetInfoPercent(PackInfo *info, int perMille);
+extern int Ov006_SetInfoPerMille(PackInfo *info, int perMille);
 extern int Ov006_SetInfoOwned(PackInfo *info, int owned);
 extern int Ov006_SetInfoAllCards(PackInfo *info, int isAllCards);
 extern int Ov006_ShowPackInfoText(PackInfo *info, int show);
@@ -1249,7 +1249,7 @@ extern int Text_GetWidthWithAdvance(char *string, int size, int advance);
 /* width using Text_SetSpaceWidth */
 extern int Text_GetWidthWithSpaces(char *string, int size, int spaceWidth);
 
-extern int gDepthBufferW, gManualSort;        /* the buffer mode and the order of the 3D engine */
+#include "display_sort.h"
 #define REG_SWAP_BUFFERS (*(volatile u32 *)0x04000540)
 #define OBJECT_SPRITE 5                         /* of the script player */
 /* Object3d_Update  3D objects: one frame */
@@ -1266,5 +1266,15 @@ extern void Scene_SetFunction(SceneStep scene);
 /* The memory for the fonts, of all scenes. */
 #define FONT_MEMORY_SIZE 0x80000
 extern char gOv006_FontMemory[FONT_MEMORY_SIZE];
+
+/* gOv006_Filters[0][FILTER_FRAME] and so on: the original has these addresses by themselves. */
+extern short gOv006_Filters_Frame[][FILTERS];
+extern short gOv006_Filters_Level[][FILTERS];
+extern short gOv006_Filters_Attribute[][FILTERS];
+extern short gOv006_Filters_Type[][FILTERS];
+extern short gOv006_Filters_Icon[][FILTERS];
+extern short gOv006_Filters_Genre[][FILTERS];
+/* gOv006_RecipePagePlace.places: the original also has this address by itself. */
+extern ListPlace gOv006_RecipePagePlace_Places[2];
 
 #endif /* GAME_OV006_CORE_H_ */

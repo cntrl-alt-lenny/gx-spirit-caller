@@ -39,17 +39,16 @@ enum {
 #define PALETTE_KEYS 2
 #define PALETTE_BUTTON 3
 
-typedef struct {
-    u16 colours[4];
-} FourColours;
-extern const FourColours gOv005_KeyboardColours;
+/* Only the first 8 bytes of the 20-byte KeyboardKeyStyle are copied here.
+ * Using .cursor on the full object changes the load and store order. */
+extern const KeyboardColours gOv005_KeyboardColours;
 
 /* Adds all sprites for one frame. The places of the cursor follow the pen. */
 int Ov005_AddKeyboardSprites(Keyboard *keyboard) {
     ScrollBar *bar = &gOv005_ScrollBar;
     Sprite sprite;
     int position[2];
-    FourColours colours;
+    KeyboardColours colours;
     Button key;
     Button *button;
     int cell, isDeleteTouched, isOkTouched;

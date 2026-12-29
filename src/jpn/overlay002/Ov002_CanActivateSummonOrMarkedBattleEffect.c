@@ -1,9 +1,8 @@
+#include "../game/ov002_player_fields.h"
 #include "../game/ov002_duel.h"
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_battle.h"
 #include "../game/ov002_activation.h"
-
-extern char gOv002_Duel_SlotCounter[];
 
 /* Event 6 is always allowed. The damage and destruction events each need their own bit in the
  * source slot's counter. */

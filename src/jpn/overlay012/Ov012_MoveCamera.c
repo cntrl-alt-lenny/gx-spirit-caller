@@ -3,7 +3,7 @@
  * The original reaches the members of gOv012_Room through gOv012_GameText, the variable before it.
  * mwccarm does that only in the file that defines both, so these functions belong together. For the
  * same reason some lines use gOv012_Room and others a pointer to it: both are in the original. */
-#include "game/card_files.h"
+#include "../game/card_files.h"
 #include "../game/ov012_core.h"
 
 CardFiles gOv012_GameText = {0};
@@ -822,10 +822,10 @@ int Ov012_UpdateRoom(void) {
                     } else {
                         if (SYSTEM_WORK()->staysUp) {
                             /* one of four, by chance */
-                            gRandom.state = gRandom.multiplier * gRandom.state
+                            gRandom.seed = gRandom.multiplier * gRandom.seed
                                 + gRandom.increment;
                             OS_SPrintf(path, gOv012_PathNoSleepFormat,
-                                (u32)(((unsigned long long)(u32)(gRandom.state >> 32) * 4)
+                                (u32)(((unsigned long long)(u32)(gRandom.seed >> 32) * 4)
                                     >> 32) + 1);
                         } else {
                             OS_SPrintf(path, gOv012_PathNoSleepYet);
@@ -907,7 +907,7 @@ void Ov012_FreeRoom(void) {
     Ov012_FreeHitMap();
     Ov000_FreePath(gOv012_Room.room.unusedPath);
     Ov000_FreePath(gOv012_Room.room.cameraPath);
-    Ov000_ResetOwnerAndFreePath(gOv012_Room.room.unk190);
+    Ov000_ResetOwnerAndFreePath(gOv012_Room.room.pathOwner);
     SpriteSet_Free(gOv012_Room.room.animations[0], gOv012_Room.room.sprites, gOv012_Room.room.loaded);
     SpriteSet_Free(gOv012_Room.room.animations[1], gOv012_Room.room.personSprites, gOv012_Room.room.personLoaded);
     SpriteSet_Free(gOv012_Room.room.animations[2], gOv012_Room.room.mapButtonSprites,

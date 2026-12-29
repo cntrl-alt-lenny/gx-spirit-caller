@@ -113,7 +113,7 @@ void Ov002_ComputeBattleDamage(int apply, int cached) {
         if (damage->source != damage->target) {
             if (Ov002_IsCardActiveAt(damage->source, damage->slot, 0x1589)) {
                 if (apply) {
-                    Ov002_AddPlayerEffect(damage->source, 0x1589, 4,
+                    Ov002_QueueAddPlayerEffect(damage->source, 0x1589, 4,
                             (u16)(damage->amount > MAX_DAMAGE ? MAX_DAMAGE : damage->amount));
                 }
                 if (!cached) {
@@ -130,7 +130,7 @@ void Ov002_ComputeBattleDamage(int apply, int cached) {
                 continue;
             }
         }
-        if (damage->source == attackingPlayer && Ov002_IsFieldSpell(UMI) &&
+        if (damage->source == attackingPlayer && Ov002_IsCurrentFieldSpell(UMI) &&
                 Ov002_CountActiveCardsOf(damage->target, TORNADO_WALL, -1)) {
             damage->amount = 0;
             continue;
@@ -179,7 +179,7 @@ void Ov002_ComputeBattleDamage(int apply, int cached) {
                 continue;
             }
         }
-        if (Ov002_CountActiveMonstersWithFlag18Of(damage->target, DESTINY_HERO_DREADMASTER)) {
+        if (Ov002_CountActiveSpecialSummonsThisTurnById(damage->target, DESTINY_HERO_DREADMASTER)) {
             if (damage->target == attackingPlayer && Card_IsDestinyHero(attacker->id)) {
                 damage->amount = 0;
                 continue;
@@ -441,13 +441,13 @@ void Ov002_ComputeBattleDamage(int apply, int cached) {
         case 0x17d6:
             if (apply && attacker->destroy &&
                     Ov002_SlotHasEffect(attackingPlayer, BATTLE.slot, 0x17d5)) {
-                Ov002_AddPlayerEffect(
+                Ov002_QueueAddPlayerEffect(
                         attacker->packed & 1, (u16)attacker->id, 4, (u16)attacker->packed);
             }
             break;
         case OXYGEDDON:
             if (apply && attacker->destroy && defender->type == 4) {
-                Ov002_AddPlayerEffect(
+                Ov002_QueueAddPlayerEffect(
                         attacker->packed & 1, (u16)attacker->id, 4, (u16)attacker->packed);
             }
             break;
@@ -503,7 +503,7 @@ void Ov002_ComputeBattleDamage(int apply, int cached) {
             attacker->destroy = 0;
         }
         if (Card_IsDestinyHero(attacker->id) &&
-                Ov002_CountActiveMonstersWithFlag18Of(attackingPlayer, DESTINY_HERO_DREADMASTER)) {
+                Ov002_CountActiveSpecialSummonsThisTurnById(attackingPlayer, DESTINY_HERO_DREADMASTER)) {
             attacker->destroy = 0;
         }
 
@@ -548,7 +548,7 @@ void Ov002_ComputeBattleDamage(int apply, int cached) {
             if (Ov002_SlotHasEffectValue(attackingPlayer, BATTLE.slot, DIFFUSION_WAVE_MOTION, 1)) {
                 defender->effectSuppression = 1;
                 if (apply) {
-                    Ov002_AddPlayerEffect(
+                    Ov002_QueueAddPlayerEffect(
                             attackingPlayer, DIFFUSION_WAVE_MOTION, 4, (u16)defender->packed);
                 }
             }
@@ -758,13 +758,13 @@ void Ov002_ComputeBattleDamage(int apply, int cached) {
         case 0x17d6:
             if (apply && defender->destroy &&
                     Ov002_SlotHasEffect(defendingPlayer, BATTLE.otherSlot, 0x17d5)) {
-                Ov002_AddPlayerEffect(
+                Ov002_QueueAddPlayerEffect(
                         defender->packed & 1, (u16)defender->id, 4, (u16)defender->packed);
             }
             break;
         case OXYGEDDON:
             if (apply && defender->destroy && attacker->type == 4) {
-                Ov002_AddPlayerEffect(
+                Ov002_QueueAddPlayerEffect(
                         defender->packed & 1, (u16)defender->id, 4, (u16)defender->packed);
             }
             break;
@@ -816,7 +816,7 @@ void Ov002_ComputeBattleDamage(int apply, int cached) {
             defender->destroy = 0;
         }
         if (Card_IsDestinyHero(defender->id) &&
-                Ov002_CountActiveMonstersWithFlag18Of(defendingPlayer, DESTINY_HERO_DREADMASTER)) {
+                Ov002_CountActiveSpecialSummonsThisTurnById(defendingPlayer, DESTINY_HERO_DREADMASTER)) {
             defender->destroy = 0;
         }
         if (Ov002_SlotHasEffect(defendingPlayer, BATTLE.otherSlot, 0x1aac)) {

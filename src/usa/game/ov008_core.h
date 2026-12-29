@@ -19,7 +19,7 @@
 #include "../game/deck.h"
 #include "../game/card_text.h"
 #include "../game/card_stats.h"
-#include "game/card_files.h"
+#include "../game/card_files.h"
 #include "../game/script_lists.h"
 #include "scene2d.h"
 #include "card_data.h"
@@ -285,7 +285,7 @@ extern int Ov008_UpdatePackShop(void);
 extern int Ov008_FinishPackShop(void);
 extern void Ov008_FindPacksOnSale(void);
 extern void Ov008_LoadPacks(void);
-extern void Ov008_CountCollected(void);
+extern void Ov008_UpdatePackCollectionRates(void);
 extern void Ov008_RemoveBoughtCopies(void);
 extern int Ov008_GetOrderedCount(int row);
 extern int Ov008_GetTotalPrice(void);
@@ -394,16 +394,23 @@ extern void Ov008_UpdateCardText(int nextPage);
 extern void Ov008_DrawCardText(void);
 extern int Ov008_HasMoreCardText(void);
 
+/* DrawFrame and DrawNextPageSign copy a whole table before drawing. */
+typedef struct {
+    u16 colours[4];
+} Ov008CursorColours;
+typedef struct {
+    int pictures[20];
+} Ov008NextPageFrames;
+extern const Ov008CursorColours gOv008_CursorColours;
+extern const Ov008NextPageFrames gOv008_NextPageFrames;
+
 /* Files */
-extern const u16 gOv008_CursorColours[4];
-extern const int gOv008_NextPageFrames[20];
 extern const SpriteFiles gOv008_ButtonFiles, gOv008_RarityFiles;
 extern char gOv008_PathBgUe[], gOv008_PathBgFrameOutExt[], gOv008_PathBgFrameOutAlt[];
 extern char gOv008_PathBgBackground[], gOv008_PathPack01[], gOv008_PathObjStockNumeric[];
 extern char gOv008_PathObjNumUe[], gOv008_PathObjStockCursor[], gOv008_PathObjSpackCursor[];
 extern char gOv008_PathObjScardCursor[], gOv008_PathObjNumDp[], gOv008_PathTanka[];
 extern char gOv008_PathObjAnime[], gOv008_PathPageLr[], gOv008_PathNoCard[];
-/* With a number, and once more for the Japanese version of the game. */
 extern char gOv008_PathPack[], gOv008_PathPackJapanese[];               /* a pack */
 extern char gOv008_PathSmallPack[], gOv008_PathSmallPackJapanese[];
 extern char gOv008_PathPackTexture[], gOv008_PathPackTextureJapanese[];

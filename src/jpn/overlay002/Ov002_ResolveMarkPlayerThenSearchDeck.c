@@ -17,7 +17,7 @@ int Ov002_ResolveMarkPlayerThenSearchDeck(Ov002Effect *effect, Ov002Effect *prev
         if (Ov002_SlotHasEffect(side, PLAYER_EFFECTS, 0x14c4) != 0) {
             return 0;
         }
-        Ov002_AddPlayerEffect(effect->player, 0x14c4, 1, 0);
+        Ov002_QueueAddPlayerEffect(effect->player, 0x14c4, 1, 0);
     }
     return Ov002_ResolveAddDeckChoiceToHand(effect, previous);
 }

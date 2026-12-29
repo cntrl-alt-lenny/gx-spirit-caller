@@ -1,7 +1,7 @@
+#include "game/ov002_strings.h"
 #include "game/ov002_card_info.h"
 #include "game/scene2d.h"
 
-extern char gOv002_SpellTrapIconsPath[];
 struct GraphicsFile;
 extern char *GraphicsFile_GetBackgroundTiles(struct GraphicsFile *file);
 extern void Vram_LoadSubBg0Tiles(void *a, int b, unsigned int c);

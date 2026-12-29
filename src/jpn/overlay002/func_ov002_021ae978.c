@@ -1,7 +1,7 @@
 #include "../game/ov002_list.h"
 
-/* Initialise a kind 1 duel with the time limit set to turn zero. */
-int Ov002_InitKind1Duel(void) {
+/* Apply time-up rules from the start of the duel. */
+int Ov002_InitDuelWithTimeAlreadyUp(void) {
     Ov002_InitDuel();
     DUEL.timeUpTurn = 0;
     DUEL.duelKind = 1;

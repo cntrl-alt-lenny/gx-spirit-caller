@@ -1,35 +1,11 @@
+#include "game/ov002_strings.h"
+#include "game/ov002_values.h"
 #include "game/ov002_list.h"
 #include "game/ov002_effects.h"
 
 #include <runtime/string_compare.h>
 
 extern int sscanf(const char *src, const char *format, ...);
-extern unsigned char gOv002_PuzzleEndMark[]; /* "[END]" */
-extern unsigned char gOv002_PuzzleKeyTurnPlayer[]; /* "TurnPlayer" */
-extern unsigned char gOv002_PuzzlePlayerLpKey[]; /* "PlayerLP" */
-extern char gOv002_PuzzleNumberFormat[];          /* "%d" */
-extern unsigned char gOv002_PuzzlePhaseKey[]; /* "Phase" */
-extern unsigned char gOv002_PuzzleCardKey[]; /* "CardIn" */
-extern unsigned char gOv002_PuzzleEqualsSign[]; /* "=" */
-extern unsigned char gOv002_PuzzleFaceKey[]; /* "_Face" */
-extern unsigned char gOv002_PuzzleKeyTurnSuffix[]; /* "_Turn" */
-extern unsigned char gOv002_PuzzleParamKey[]; /* "_Param" */
-extern unsigned char gOv002_PuzzleEquipActKey[]; /* "EquipAct" */
-extern unsigned char gOv002_PuzzleSrcPlayerKey[]; /* "SrcPlayer" */
-extern unsigned char gOv002_PuzzleSourceLocationKey[]; /* "SrcLocate" */
-extern unsigned char gOv002_PuzzleSrcCardIdKey[]; /* "SrcCardID" */
-extern unsigned char gOv002_PuzzleDstPlayerKey[]; /* "DstPlayer" */
-extern unsigned char gOv002_PuzzleKeyDstLocate[]; /* "DstLocate" */
-extern unsigned char gOv002_PuzzleEffectTypeKey[]; /* "Type" */
-extern unsigned char gOv002_PuzzleOnlyInTurnType[]; /* "ONLYINTURN" */
-extern unsigned char gOv002_PuzzleOnlyFaceTurnKey[]; /* "ONLYFACETURN" */
-extern unsigned char gOv002_PuzzleTypeOnlyFace[]; /* "ONLYFACE" */
-extern unsigned char gOv002_PuzzleTypeForever[]; /* "FOREVER" */
-extern unsigned char gOv002_PuzzlePermanentValue[]; /* "PERMANENT" */
-extern unsigned char gOv002_PuzzleDuringFaceKey[]; /* "DURINGFACE" */
-extern unsigned char gOv002_PuzzleEquipmentTypeName[]; /* "EQUIPMENT" */
-extern unsigned char gOv002_PuzzleUnionType[]; /* "UNION" */
-extern unsigned char gOv002_PuzzleTypeCaptured[]; /* "CAPTURED" */
 
 /* Return one at [END]. Other lines update the starting position and staged effects. */
 int Ov002_ParsePuzzleLine(char *line) {

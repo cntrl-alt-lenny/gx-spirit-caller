@@ -1,7 +1,6 @@
+#include "game/dwc_http_data.h"
 #include "game/dwc_http.h"
 
-extern char gDwcHttpAllocNewBufferTag[];                                     /* "ALLOC newptr" */
-extern char gDwcHttp_FreeBufferTag[];                                     /* "FREE buf->buffer" */
 extern void MI_CpuCopyBytes(const void *src, void *dst, int size); /* copies bytes */
 
 /* Moves the buffer into a block that is extra bytes larger. Returns 0 on failure. */

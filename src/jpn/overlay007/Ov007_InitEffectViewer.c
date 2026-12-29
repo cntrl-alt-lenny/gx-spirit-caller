@@ -1,13 +1,7 @@
+#include "game/display_control.h"
 #include "../game/ov007_core.h"
 
 /* DISPCNT, with the bits this function sets; with masks, as elsewhere, the code does not match. */
-typedef struct {
-    unsigned : 8;
-    unsigned planes : 5;
-    unsigned : 3;
-    unsigned isOn : 1;
-    unsigned : 15;
-} DisplayControl;
 
 int Ov007_InitEffectViewer(void) {
     volatile DisplayControl *subDisplay = (volatile DisplayControl *)&REG_DB_DISPCNT;
@@ -39,7 +33,7 @@ int Ov007_InitEffectViewer(void) {
     *first = 1;
     *second = 0;
     Text_LoadFontsTo(4, gOv007_FontBuffer, 0x80000);
-    Text_SetLanguage(LANGUAGE_JAPANESE);
+    Text_SetWidthModeForLanguage(LANGUAGE_JAPANESE);
     CardData_SetWork(&gOv007_GameText);
     CardData_Load(LANGUAGE_JAPANESE);
     GameText_Load(LANGUAGE_JAPANESE);

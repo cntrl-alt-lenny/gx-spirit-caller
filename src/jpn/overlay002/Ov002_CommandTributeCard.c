@@ -1,3 +1,4 @@
+#include "../game/ov002_card_word.h"
 #include "../game/ov002_command.h"
 #include "../game/ov002_prompt.h"
 #include "../game/ov002_records.h"
@@ -18,7 +19,6 @@ enum { RECORD_TRIBUTES = 30 };
 /* The high halfword of the first screen argument says how the card moves. 8 has no animation. */
 #define MOVE_TRIBUTE (8 << 16)
 
-extern Ov002CardWord gOv002_MovingCard;
 extern u32 Card_GetLevel(int id);
 extern int Card_IsToken(int id);
 
@@ -73,7 +73,7 @@ void Ov002_CommandTributeCard(void) {
             Ov002_AddToActiveCardCounters(0, SKULL_INVITATION, 1 << (card->player << 3));
             Ov002_AddToActiveCardCounters(1, SKULL_INVITATION, 1 << (card->player << 3));
             if (Card_IsMonster(card->id) != 0) {
-                Ov002_SetActiveCardFlag5(1 - card->player, COFFIN_SELLER);
+                Ov002_MarkActiveRowCardsForTrigger(1 - card->player, COFFIN_SELLER);
             }
         }
         if (destination == REMOVED && Card_IsToken(card->id) == 0) {

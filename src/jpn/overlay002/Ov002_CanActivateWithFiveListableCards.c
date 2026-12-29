@@ -1,6 +1,7 @@
 /* Ov002_CanActivateWithFiveListableCards: helper(bit0, self->f0, 0); bool tail.
  *
- * Variant V5, size 0x2c.
+ * Variant V5, size 0x2c. Bool-from-helper
+ * recipe + arg variant.
  */
 
 #include "../game/ov002_effect.h"

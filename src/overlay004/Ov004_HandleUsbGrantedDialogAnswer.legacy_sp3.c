@@ -1,6 +1,5 @@
+#include "game/ov004_setup_state.h"
 #include "ov004_wifi.h"
-
-extern u8 gOv004_UsbGrantResult;
 
 void Ov004_HandleUsbGrantedDialogAnswer(void) {
     switch (Ov004_GetSetupDialogAnswer()) {

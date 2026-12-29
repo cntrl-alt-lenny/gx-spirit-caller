@@ -11,5 +11,5 @@ int Ov002_CanActivateSetTwoCardsDuringEnemyBattle(Ov002Effect *self, Ov002Effect
     if (Ov002_CountFreeMonsterZonesFor(self,self->player) < 2) return 0;
     if (gOv002_Duel.players[self->player & 1].deckCount < 2) return 0;
     if (Ov002_CanSpecialSummon(self->player) == 0) return 0;
-    return Ov002_LacksPlayerEffect1A1B(self->player) != 0;
+    return Ov002_LacksSetBlockingPlayerEffect(self->player) != 0;
 }

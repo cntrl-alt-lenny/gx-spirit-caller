@@ -1,10 +1,16 @@
 /* DwcLogin_StartAuthentication: ask the authentication server to let this player in; callback goes
  * on from there. A player without a login ID of the server gets a temporary one. If there is a
  * valid one from an earlier call, it gets another random player ID. */
+#include "../game/dwc_login_state.h"
+#include "../game/dwc_account.h"
 #include "../game/dwc_session.h"
 #include <nitro/mi.h>
 #include <nitro/os_time.h>
 #include <runtime/string.h>
+
+extern void DwcLogin_StartAuthentication(DwcAuthCallback callback, int arg);
+extern int Dwc_CountWideChars(unsigned short *arr);
+extern void *Dwc_AllocMemory(int allocationKind, int size, int alignment);
 
 enum { AUTH_WORK_SIZE = 0x1c10 };
 
@@ -12,17 +18,6 @@ enum { AUTH_WORK_SIZE = 0x1c10 };
 #define RANDOM_FACTOR 0x5d588b656c078965ULL
 #define RANDOM_ADDEND 0x269ec3ULL
 
-extern int gDwcLoginCallbackArg;                   /* argument of gDwcLoginAuthCallback */
-extern DwcAuthCallback gDwcLoginAuthCallback;       /* goes on after the authentication */
-
-extern int DWCi_Acc_IsAuthentic(const void *userData);
-extern int DWCi_Acc_IsValidLoginId(const DwcRecord *loginId);
-extern int DWCi_Acc_CheckConsoleUserId(DwcRecord *loginId);
-extern void DWCi_Acc_CreateTempLoginId(void *loginId);
-extern void DWCi_Acc_LoginIdToUserName(void *loginId, unsigned int gameCode, char *userName);
-extern void DWCi_Acc_SetPlayerId(void *loginId, int playerId);
-extern int Dwc_CountWideChars(unsigned short *text);
-extern void *Dwc_AllocMemory(int allocationKind, int size, int alignment);
 extern int DwcAuth_StartRequest(DwcAuthConfig *config, struct DwcHttp *http);
 
 void DwcLogin_StartAuthentication(DwcAuthCallback callback, int arg) {

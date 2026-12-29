@@ -1,10 +1,9 @@
+#include "../game/cps_alloc.h"
 #include "../game/base_ten.h"
 #include "../game/cps_numbers.h"
 #include <nitro/cps_big.h>
 #include <nitro/mi.h>
 #include "../game/socket_callbacks.h"
-
-extern void *(*gCpsAlloc)(int);
 
 void CPSi_big_montpower(unsigned short *out, unsigned short *base, unsigned short *exponent, int n,
     unsigned short *modulus) {

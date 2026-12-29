@@ -59,7 +59,7 @@ int Ov009_LayOutDialog(Dialog *dialog, int type, int text) {
         break;
     }
 
-    tiles = Vram_GetBankBaseCD();
+    tiles = Vram_GetSubBg0TileBase();
     MIi_CpuClearFast(0, TEXT_TILES(tiles), DIALOG_COLUMNS * DIALOG_ROWS * TILE_SIZE);
     Text_InitArea(&gTextState, DIALOG_COLUMNS, DIALOG_ROWS);
     Text_DrawWithOutline(&gTextState, string, TEXT_TILES(tiles), 2, 2, 12);

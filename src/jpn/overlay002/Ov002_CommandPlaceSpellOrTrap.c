@@ -1,3 +1,5 @@
+#include "../game/ov002_card_word.h"
+#include "../game/ov002_player_fields.h"
 #include "../game/ov002_duel_info.h"
 #include "../game/ov002_command.h"
 #include "game/card_ids.h"
@@ -7,9 +9,6 @@
 #include "../game/ov002_records.h"
 #include "../game/ov002_screen.h"
 #include "../game/ov002_slot_stats.h"
-
-extern Ov002CardWord gOv002_MovingCard;
-extern char gOv002_Duel_PlayerFlags[];
 
 extern unsigned int Card_GetType(int id);
 #include "../game/ov002_screen_command.h"

@@ -1,6 +1,5 @@
+#include "game/duel_scripts.h"
 #include "game/script_commands.h"
-
-extern int gDuelEffectsMainMeshScale_Return;
 
 u32 gDuelEffectsMainMeshScale[] = {
     SC_JUMP_IF(OPERAND_NUMBER, SC_BITS_SET, 32, 4, 0, gDuelEffectsMainMeshScale[8]),

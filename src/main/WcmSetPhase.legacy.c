@@ -1,3 +1,4 @@
+#include "game/wcm_state.h"
 #include "game/alarm_ops.h"
 #include "game/wireless_scan.h"
 #include <nitro/os_irq.h>
@@ -6,8 +7,6 @@
 
 extern void OS_SetAlarm(Alarm *alarm, unsigned long long delay, void (*handler)(void *),
     void *arg);
-
-extern WcmWork *gWcmWork;
 
 /* Changes the phase, unless a fatal error has happened. The keep-alive alarm runs while
  * connected. */

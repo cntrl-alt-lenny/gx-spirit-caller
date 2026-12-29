@@ -1,3 +1,4 @@
+#include "game/ov002_status.h"
 #include "game/ov002_oam.h"
 #include "game/ov002_duel_tables.h"
 #include "game/card_text.h"
@@ -9,11 +10,8 @@ struct Ov002Banner;
 #include "game/scene2d.h"
 #include "game/ov002_view.h"
 
-extern struct Ov002Banner gOv002_DuelBanner;
 extern unsigned int Player_GetNextLevelExp(int level);
 extern void Card_Give(int id, int count);
-
-typedef struct { u32 attr; u16 tile; } ResultSprite;
 
 /* The first real thresholds are indexed by spirit number 1. */
 Ov002PhaseAndLevels gOv002_PhaseBarTouchedPath = {
@@ -209,7 +207,7 @@ void Ov002_UpdateDuelResults(Ov002Rewards *p) {
 }
 
 void Ov002_DrawResultLabel(int x, int y, int tileOffset, int palette) {
-    ResultSprite sprite;
+    Ov002StatusSprite sprite;
     int i;
     int init = 0x80004000;
 
@@ -228,18 +226,18 @@ void Ov002_DrawResultLabel(int x, int y, int tileOffset, int palette) {
 #define SPIRIT ((gSave.looks & 0x1f00000) >> 20)
 #define DRAW NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, &sprite, 1)
 
-static inline void setPos(ResultSprite *p, int x, int y) {
+static inline void setPos(Ov002StatusSprite *p, int x, int y) {
     p->attr = (p->attr & 0xfe00ff00) | (y & 0xff) | ((x & 0x1ff) << 16);
 }
 
-static inline void setTile(ResultSprite *p, int offset) {
+static inline void setTile(Ov002StatusSprite *p, int offset) {
     p->tile = (p->tile & ~0x3ff) | (offset / 128);
 }
 
 /* Draws the sprites over the duel results: levels, the points missing for the next one, the
  * player's points, the scroll bar and the labels. Numbers are drawn from the last digit on. */
 void Ov002_DrawDuelResults(Ov002Rewards *self) {
-    ResultSprite sprite;
+    Ov002StatusSprite sprite;
     u16 *level;
     u32 *experience;
     u16 index;

@@ -1,25 +1,16 @@
+#include "../game/wireless_library.h"
 #include "../game/wm_operations.h"
 #include <nitro/os_cache.h>
 #include <nitro/wm.h>
 
-typedef struct {
-    int pad[4];
-    int state;
-} Shared;
-
-typedef struct {
-    int pad;
-    Shared *shared;
-} Context;
-
 int WM_StartDCF(int callback, void *buffer, unsigned int size) {
-    Context *ctx = WMi_GetSystemWork();
+    WmWork *ctx = WMi_GetSystemWork();
     int result = WMi_CheckStateEx(1, 8);
     if (result != 0) {
         return result;
     }
-    DC_InvalidateRange(&ctx->shared->state, 4);
-    if (ctx->shared->state == 1) {
+    DC_InvalidateRange(&ctx->status->dcfStarted, 4);
+    if (ctx->status->dcfStarted == 1) {
         return 3;
     }
     if (size < 0x10) {

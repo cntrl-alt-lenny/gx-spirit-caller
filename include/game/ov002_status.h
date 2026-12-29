@@ -48,7 +48,7 @@ void Ov002_LoadDuelStatusSprites(Ov002StatusPanel *unused);
 void Ov002_LoadDuelistPortrait(Ov002StatusPanel *self, int side, int expression);
 void Ov002_LoadResultBanner(Ov002StatusPanel *self, int result, int unused2);
 void Ov002_LoadStatusPhase(Ov002StatusPanel *self, int phase);
-void Ov002_SetDisplayedLifePoints(Ov002StatusPanel *self, int side, int lifePoints);
+void Ov002_StartDisplayedLifePointCount(Ov002StatusPanel *self, int side, int target);
 void Ov002_SetDuelistExpression(Ov002StatusPanel *self, int side, int expression);
 void Ov002_StartLifePointChange(Ov002StatusPanel *self, signed long side, int delta, int mode);
 void Ov002_StartResultBanner(Ov002StatusPanel *self);

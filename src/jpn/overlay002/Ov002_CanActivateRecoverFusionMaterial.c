@@ -5,7 +5,7 @@
 #include "../game/ov002_card_search.h"
 
 int Ov002_CanActivateRecoverFusionMaterial(Ov002Effect *effect, Ov002Effect *previous) {
-    if (Ov002_FindLastInGraveById(effect->player, POLYMERIZATION) < 0) {
+    if (Ov002_FindLastInGraveByName(effect->player, POLYMERIZATION) < 0) {
         return 0;
     }
     return Ov002_CanActivateWithListableCard(effect, previous);

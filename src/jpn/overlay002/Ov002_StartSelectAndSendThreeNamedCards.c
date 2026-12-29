@@ -1,9 +1,8 @@
+#include "../game/ov002_values.h"
 #include "../game/ov002_effect_steps.h"
 #include "../game/card_data.h"
 #include "../game/ov002_dialog_text.h"
 #include "../game/ov002_leave_field.h"
-
-extern const int gOv002_ThreeNamedCardIds[]; /* the three card ids, in the order they are asked for */
 
 /* Each pick adds a slot to the mask in targets[0]. A missed pick starts the list over. */
 int Ov002_StartSelectAndSendThreeNamedCards(Ov002Effect *effect) {

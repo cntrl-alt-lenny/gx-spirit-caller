@@ -12,7 +12,7 @@ int Ov002_ResolveCard7(Ov002Effect *effect, Ov002Effect *previous) {
         return 0;
     }
     if (Ov002_CountFaceUpCardsOfExcept(effect->player, effect->id, effect->slot) >= 2) {
-        Ov002_DrawCards(effect->player, 3);
+        Ov002_QueueEffectDraw(effect->player, 3);
         Ov002_DestroySlots(effect, Ov002_GetFittingSlots(effect));
     }
     return 0;

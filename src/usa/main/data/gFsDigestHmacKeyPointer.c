@@ -1,5 +1,5 @@
 /* Pointer slot. */
 
-extern char gFsDigestHmacKey;
+#include "../../game/archive_data.h"
 
 void *gFsDigestHmacKeyPointer = &gFsDigestHmacKey;

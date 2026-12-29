@@ -1,3 +1,4 @@
+#include "../game/wifi_link.h"
 #include "../game/wifi_session.h"
 
 /* The library's receive callback: passes it on. */

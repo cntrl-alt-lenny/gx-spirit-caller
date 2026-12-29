@@ -1,7 +1,10 @@
 /* The double nearest to a decimal of digit characters ('I', 'N' and '0' included): read groups of
  * eight digits, scale by a power of five and the binary exponent, then step one ulp at a time until
  * two neighbouring doubles bracket the decimal and pick the nearer one. */
+#include "game/float_formats.h"
+#include "game/decimal_digits.h"
 #include "game/runtime_math.h"
+#include "game/float_constants.h"
 #include "game/base_ten.h"
 
 typedef unsigned int u32;
@@ -11,10 +14,6 @@ typedef unsigned long long u64;
 #define DOUBLE_INFINITY_BITS 0x7ff0000000000000ULL
 #define DOUBLE_QUIET_NAN_BIT 0x0008000000000000ULL
 #define DOUBLE_MAX_BITS 0x7fefffffffffffffULL
-
-extern int gFloatInfinity; /* the bits of +infinity as a float */
-extern double gDec2NumPowersOfTen[]; /* 1e1..1e8 */
-extern char gDec2NumOverflowLimitDigits[];
 
 static inline void DivideBy(double *x, double by) {
     *x = *x / by;
@@ -32,7 +31,7 @@ double __dec2num(const BaseTen *decimal) {
     case '0':
         return Runtime_CopyDoubleSign(0.0, decimal->negative == 0 ? 1.0 : -1.0);
     case 'I':
-        return Runtime_CopyDoubleSign(*(float *)&gFloatInfinity,
+        return Runtime_CopyDoubleSign(gFloatInfinity.value,
                                       decimal->negative == 0 ? 1.0 : -1.0);
         case 'N': {
             double result;
@@ -64,7 +63,7 @@ double __dec2num(const BaseTen *decimal) {
 
             __str2dec(&largest, gDec2NumOverflowLimitDigits, 308);
             if (__less_dec(&largest, &digits)) {
-                return Runtime_CopyDoubleSign(*(float *)&gFloatInfinity,
+                return Runtime_CopyDoubleSign(gFloatInfinity.value,
                                               decimal->negative == 0 ? 1.0 : -1.0);
             }
         }

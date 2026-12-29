@@ -1,7 +1,5 @@
+#include "game/hash_table_text.h"
 #include "game/buddy_service.h"
-
-extern char gGsHashTableAssertText[];
-extern char gGsHashFileName[];
 
 /* Returns 1 if the item was in the table. */
 int GsHash_DeleteItem(HashTable *table, void *key) {

@@ -11,7 +11,10 @@ typedef struct {
 /* The callback receives this layout. The linker names the history separately at +0x18. */
 typedef struct {
     SndCaptureEffect effect;
-    CaptureSamplePair history[24];
+    union {
+        CaptureSamplePair history[24];
+        int difference[2]; /* the two previous left minus right samples */
+    };
 } CaptureEffectState;
 
 extern CaptureSamplePair gSndCaptureEffectHistory[24];

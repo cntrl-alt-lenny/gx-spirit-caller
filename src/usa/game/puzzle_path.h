@@ -4,10 +4,10 @@
 #include "game/types.h"
 
 typedef struct {
-    const char *path;
-    unsigned int saveCount;
-} PuzzleTreePath;
-extern PuzzleTreePath gPuzzleTreeFile;
+    const char *puzzlePath;
+    u32 saveSequence;  /* Independently updated by Save_Read and Save_Write. */
+} PuzzlePathAndSequence;
+extern PuzzlePathAndSequence gPuzzleTreeFile;
 
 extern int Puzzle_GetFile(int puzzle);
 extern void Puzzle_ListShown(u32 *shown);

@@ -1,8 +1,8 @@
 /* Branch on local value 2. Each case resets the current sprite from descriptor 1.
  * The tile offset increases by 1 KiB per case. All cases jump to the same return. */
+#include "game/script_assets.h"
 #include "game/script_commands.h"
 
-extern ScriptSpriteData gRecipeListSprites[];
 #include "game/script_fragments.h"
 
 enum { BRANCH_COUNT = 125 };

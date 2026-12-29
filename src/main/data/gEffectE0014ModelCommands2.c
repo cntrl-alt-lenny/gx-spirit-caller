@@ -1,8 +1,8 @@
+#include "game/effect_scripts.h"
 #include "game/script_assets.h"
 #include "game/script_commands.h"
 
 #include "game/script_fragments.h"
-extern u32 gEffectE0014ValueSelectCommands[];
 
 u32 gEffectE0014ModelCommands2[] = {
     SC_SET(48, 0),

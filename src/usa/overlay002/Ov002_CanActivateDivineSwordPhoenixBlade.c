@@ -11,7 +11,7 @@ int Ov002_CanActivateDivineSwordPhoenixBlade(Ov002Effect *effect, Ov002Effect *p
     if (DUEL.phase != MAIN_PHASE_1 && DUEL.phase != MAIN_PHASE_2) {
         return 0;
     }
-    if (Ov002_FindLastInGraveById(effect->player, effect->id) < 0) {
+    if (Ov002_FindLastInGraveByName(effect->player, effect->id) < 0) {
         return 0;
     }
     if (Ov002_CanRemoveFromGrave(effect->player, effect->player) == 0) {

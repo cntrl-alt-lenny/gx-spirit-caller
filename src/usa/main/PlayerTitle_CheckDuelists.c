@@ -6,7 +6,7 @@ struct SavedSystem;
 
 #include "../game/spirit_tables.h"
 
-void PlayerTitle_CheckDuelists(int id) {
+void PlayerTitle_CheckDuelists(int unusedDuelist) {
     IdList people;
     unsigned int i;
 

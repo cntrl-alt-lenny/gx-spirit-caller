@@ -1,3 +1,5 @@
+#include "game/ov002_position.h"
+#include "game/scene2d.h"
 #include "game/ov002_oam.h"
 struct Ov002BoardEntries;
 #include "game/ov002_markers.h"
@@ -5,18 +7,18 @@ struct Ov002BoardEntries;
 
 typedef unsigned short u16;
 typedef unsigned int u32;
-typedef struct { int x, y; } Point;
-typedef struct { u32 attr; u16 tile; u16 pad; Point pos; } Sprite;
-extern struct { char pad[0x38]; u32 flags; } gSharedState;
+
+typedef struct { u32 attr; u16 tile; u16 pad; Ov002Point pos; } SlotRelationSprite;
+
 extern void Ov002_BuildSlotRelations(int player, int slot, u16 *out);
-extern void Ov002_GetBoardPosition(Point *out, struct Ov002BoardEntries *board, int player, int area, int index);
+extern void Ov002_GetBoardPosition(Ov002Point *out, struct Ov002BoardEntries *board, int player, int area, int index);
 
 void Ov002_DrawSlotRelations(Ov002BoardMarkers *self) {
     int player, slot;
     int relation;
     char *row;
-    Point pos;
-    Sprite sprite;
+    Ov002Point pos;
+    SlotRelationSprite sprite;
 
     if (self->cursor.area > FIELD_SLOT) {
         return;
@@ -30,7 +32,7 @@ void Ov002_DrawSlotRelations(Ov002BoardMarkers *self) {
         for (slot = 0; slot <= FIELD_SLOT; slot++) {
             relation = ((Ov002BoardMarkers *)row)->relations[0][slot];
             if ((relation & 0x100) > 0) {
-                if (gSharedState.flags & 8) {
+                if (gSharedState.frame & 8) {
                     relation = 6;
                 } else {
                     relation &= 0xff;

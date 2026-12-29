@@ -47,7 +47,7 @@ void Ov002_ConfirmDialogChoice(Ov002Dialog *dialog) {
     }
     if (listKind > 6 && listKind < 0x49) {
         if (Ov002_GetListSelectionLimit() == 1) {
-            int index = dialog->entries[dialog->index];
+            int index = dialog->list.entries[dialog->index].word;
             dialog->total++;
             Ov002_SetListSelectionOrder(index, dialog->total);
         }
@@ -56,7 +56,7 @@ void Ov002_ConfirmDialogChoice(Ov002Dialog *dialog) {
         return;
     }
     if (listKind >= 6) {
-        entry = dialog->entries[dialog->index];
+        entry = dialog->list.entries[dialog->index].word;
         TURN.dialogResult = 1;
         Ov002_SetChosenListIndex(entry);
         Ov002_SetListSelectionOrder(entry, ++dialog->total);

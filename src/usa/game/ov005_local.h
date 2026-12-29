@@ -32,9 +32,8 @@ extern SceneStep gOv005_KeyboardSteps[];
 #define KEY_WIDTH 21
 #define KEY_HEIGHT 19
 
-/* The keyboard has three pages, one for each tab. With the Japanese one, the first page has the
- * kana, each column of five a row of the kana table; such a key opens the page of its kanji. */
-enum { PAGE_KANA, PAGE_LATIN, PAGE_SYMBOLS, PAGE_KANJI };       /* Japanese */
+/* The keyboard has three pages, one for each tab. */
+enum { PAGE_KANA, PAGE_LATIN, PAGE_SYMBOLS, PAGE_KANJI };
 enum { PAGE_LETTERS, PAGE_ACCENTS };        /* the other languages; PAGE_SYMBOLS is the same */
 #define PAGES 3
 #define KANA_KEYS 50                /* the first five rows of PAGE_KANA */
@@ -64,8 +63,8 @@ typedef struct Keyboard {
     CellAnimation *sprite;
     void *files[2];                 /* 0x3c: the ncer and the nanr */
     char *source;                   /* 0x44: the text of the caller */
-    char text[TEXT_SIZE];           /* 0x48: two bytes for each letter in Japanese */
-    u8 widths[TEXT_SIZE];           /* 0x68: pixels; not in Japanese */
+    char text[TEXT_SIZE];
+    u8 widths[TEXT_SIZE];
     int isDone;                     /* 0x88: the caller gets the text */
     char kanjiPage[KANJI_PAGE_KEYS * 2];    /* 0x8c */
     int page;                       /* 0x3cc: PAGE_... */
@@ -87,10 +86,9 @@ static inline int getMaxLetters(Keyboard *keyboard) {
     }
     return isName ? 10 : 12;
 }
-#define LETTER_WIDTH 12             /* pixels, in Japanese; the most for the others */
+#define LETTER_WIDTH 12
 #define SPACE_WIDTH 6
 
-/* A Japanese letter: two bytes, the high one first. */
 #define LETTER_AT(string) ((((const u8 *)(string))[0] << 8) + ((const u8 *)(string))[1])
 
 /* Where a button is, and how its sprite is sorted: the same type as in pda_screen.h. */
@@ -99,6 +97,14 @@ typedef struct {
     u8 width, height;
     u16 priority, order;
 } Button;                           /* 10 bytes */
+
+/* The two users read different parts of this 20-byte definition. */
+typedef struct { u16 colours[4]; } KeyboardColours;
+typedef struct {
+    KeyboardColours cursor;
+    Button key;                     /* key area, without its position */
+    u16 pad12;
+} KeyboardKeyStyle;
 
 /* Places in gOv005_KeyboardButtons. */
 enum {
@@ -133,9 +139,6 @@ extern int Ov005_PressKey(Keyboard *keyboard, int key);
 extern int Ov005_PulseColours(Keyboard *keyboard, u16 *dest, const u16 *colours, int count,
     int unused);
 
-typedef struct {
-    ScrollBarArea areas[SCROLL_AREAS];
-} ScrollBarAreas;
 extern const ScrollBarAreas gOv005_KeyScrollBarAreas;
 
 extern const char gOv005_JapaneseLetters[][2];
@@ -191,5 +194,7 @@ enum {
 /* Runtime_GetStringLength  length in bytes */
 extern int Link_GetKind(void);             /* which kind of link: 0 none, 1 wireless, 2 Wi-Fi */
 /* Link_GetSignalStrength  the strength of the signal */
+
+extern const SpriteFiles gOv005_ButtonFiles;
 
 #endif /* GAME_OV005_LOCAL_H_ */

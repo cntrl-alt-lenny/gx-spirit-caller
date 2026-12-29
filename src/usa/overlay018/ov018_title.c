@@ -943,7 +943,7 @@ int Ov018_RunTitle(void) {
             Fill32(0, (void *)n, 0x8000);
             REG_BG0CNT = (REG_BG0CNT & BGCNT_KEEP) | BG_MAP(28);
             Text_InitArea(&gTextState, 30, 24);
-            Text_SetLanguage(getLanguage());
+            Text_SetWidthModeForLanguage(getLanguage());
             Text_SetColours(15, 1);
             text = (int)GameText_Get(TEXT_WARNING);
             Text_DrawWithOutline(&gTextState, (char *)text, (char *)n + TILE_SIZE,
@@ -1006,7 +1006,7 @@ int Ov018_RunTitle(void) {
             Fill32(0, entry, MAP_SIZE);
             Fill32(0, tiles, 0x8000);
             Text_InitArea(&gTextState, 30, 24);
-            Text_SetLanguage(getLanguage());
+            Text_SetWidthModeForLanguage(getLanguage());
             Text_SetColours(14, 1);
             text = (int)GameText_Get(TEXT_INITIALISING);
             Text_Draw(&gTextState, (char *)text, tiles + TILE_SIZE,

@@ -1,7 +1,5 @@
+#include "game/gs_service_data.h"
 #include "game/server_browser.h"
-
-extern char gGsServerPtrAssertText[];    /* "server" */
-extern char gGsServerFileName[];    /* "sb_server.c" */
 
 /* The value of a key, or `fallback` if the server has no such key. A null server is an
  * assertion failure. */

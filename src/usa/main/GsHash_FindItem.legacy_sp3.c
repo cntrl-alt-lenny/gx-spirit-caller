@@ -1,7 +1,5 @@
+#include "../game/hash_table_text.h"
 #include "../game/buddy_service.h"
-
-extern char gGsHashTableAssertText[];
-extern char gGsHashFileName[];
 
 /* `key` is an item of which only the members count that the hash and compare functions read. */
 void *GsHash_FindItem(HashTable *table, void *key) {

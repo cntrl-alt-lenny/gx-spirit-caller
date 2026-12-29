@@ -26,7 +26,15 @@ typedef struct {
 
 /* A scroll bar with values from min to max. Its base counts pixels: base.value is how far the
  * thumb is down. */
+typedef struct {
+    u16 priority : 2, charBase : 4, mosaic : 1, colours256 : 1, screenBase : 5, highSlot : 1,
+        size : 2;
+} Ov010BgControl;
+
 enum { BAR_CELL_BACK, BAR_CELL_ON = 2, BAR_CELL_THUMB = 4, BAR_CELLS = 6 };  /* plain, touched */
+
+typedef struct { u16 cells[2]; } Ov010ButtonCells;
+typedef struct { u16 cells[BAR_CELLS]; } Ov010BarCells;
 typedef struct RangeScrollBar {
     ScrollBar base;
     int max, min;                   /* 0x5c */
@@ -43,7 +51,7 @@ extern RangeScrollBar gOv010_ScrollBar;
 
 extern RangeScrollBar *Ov010_ConstructScrollBar(RangeScrollBar *bar);
 extern RangeScrollBar *Ov010_DestructScrollBar(RangeScrollBar *bar);
-extern void Ov010_ClearScrollBar(RangeScrollBar *bar);
+extern void Ov010_ClearGlobalScrollBars(RangeScrollBar *bar);
 extern int Ov010_GetScrollValue(RangeScrollBar *bar);
 extern void Ov010_SetScrollValue(RangeScrollBar *bar, int value);
 extern void Ov010_SetScrollRange(RangeScrollBar *bar, int min, int max);

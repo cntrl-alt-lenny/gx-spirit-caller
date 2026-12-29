@@ -1,12 +1,9 @@
+#include "game/peer_text.h"
 #include <runtime/stdio.h>
 #include <runtime/string_compare.h>
 #include <runtime/string_size.h>
 
 #include "game/buddy_service.h"
-
-extern char gGpiPeerHeaderEndKey[];    /* \msg\ */
-extern char gGpiPeerMessageTypeKey[];
-extern char gGpiPeerReadLengthKey[];
 
 int Gpi_ReadPeerFrame(GpConnection **connection, GpBuffer *buffer, char **out, int *type,
                       int *length) {

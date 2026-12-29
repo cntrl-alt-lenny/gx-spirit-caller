@@ -1,7 +1,7 @@
 #ifndef GAME_SAVE_H_
 #define GAME_SAVE_H_
 
-#include "game/named_deck.h"
+#include "named_deck.h"
 #include "game/saved_user.h"
 #include "system_work.h"
 
@@ -91,7 +91,7 @@ typedef union {
         SavedSpirit spiritStates[16];   /* 0xa80: spirit 1 is the first one */
         NamedDeck namedDeck;        /* 0xb00 */
         DwcUserData dwcUserData;    /* 0xc24 */
-        u32 recipes[2][2];          
+        u32 recipes[2][2];          /* 0xc64: one bit per recipe */
         u8 cardCounts[0x2f8];       /* 0xc74: two counts per byte, low half first */
         u8 cardMarks[0x5f0];        /* 0xf6c: one byte per card index */
         u32 duelBonusSeenBits[4];       /* 0x155c */

@@ -13,8 +13,7 @@ FndHeapHead *FindContainHeap(FndList *node, void *key) {
     heap = NNS_FndGetNextListObject(node, 0);
     while (heap != 0) {
         if ((unsigned int)heap->start <= (unsigned int)address && (unsigned int)address < (unsigned int)heap->end) {
-            /* The child list lies inside FndHeapHead.unk04 at heap offset 0xc. */
-            FndHeapHead *child = FindContainHeap((FndList *)((char *)heap + 0xc), address);
+            FndHeapHead *child = FindContainHeap(&heap->children, address);
 
             if (child == 0) {
                 child = heap;

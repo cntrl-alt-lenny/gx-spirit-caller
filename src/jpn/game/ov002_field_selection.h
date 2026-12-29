@@ -12,7 +12,7 @@ int Ov002_GetActiveSelectionKind(void);
 int Ov002_GetFirstSelectionSide(void);
 int Ov002_GetPhaseChoiceMask(void);
 int Ov002_GetSelectionActionMask(int player, int area, u32 index);
-int Ov002_IsKind1SelectionActive(unsigned short *active);
+int Ov002_IsDrawSelectionActive(unsigned short *active);
 void Ov002_RecordSelectedAction(int player, int area, int index, int action);
 int Ov002_RejectRevealSelection(int player, int area, int index);
 int Ov002_RunFieldSelectionScreen(void);

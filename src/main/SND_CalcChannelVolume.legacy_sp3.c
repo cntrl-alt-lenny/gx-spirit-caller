@@ -1,6 +1,5 @@
+#include "game/sound_player_data.h"
 #include "game/sound_commands.h"
-
-extern const unsigned char gSndTenthDbVolumeTable[];
 
 unsigned short SND_CalcChannelVolume(int v) {
     int level;

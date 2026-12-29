@@ -1,8 +1,6 @@
+#include "game/ov002_strings.h"
 #include "game/ov002_banner.h"
 #include "game/scene2d.h"
-
-extern char gOv002_DuelBannerBgPath[];
-extern char gOv002_DuelBannerSpritesPath[];
 
 /* The halfword of layer and useExtendedPalette. */
 #define LAYER_BITS(load) (*(&(load).spriteCount + 1))

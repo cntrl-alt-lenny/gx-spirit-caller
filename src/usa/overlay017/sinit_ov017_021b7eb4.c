@@ -1,14 +1,13 @@
+#include "../game/ov017_destructors.h"
 #include "../game/ov017_core.h"
 #include "../game/destructor.h"
 /* Constructs gOv017_Player when the overlay is loaded and registers its destructor.
- * src/overlay005/sinit_ov005_021b15dc.c explains the pattern. */
+ * src/usa/overlay005/sinit_ov005_021b15dc.c explains the pattern. */
 
 #include <runtime/sinit.h>
 
 extern void Ov017_ConstructPlayer(void *obj);
 extern void Ov017_DestructPlayer(void *obj);
-
-extern DestructorNode gOv017_PlayerDestructor;
 
 #pragma define_section INIT ".init" abs32 RX
 #pragma section INIT begin

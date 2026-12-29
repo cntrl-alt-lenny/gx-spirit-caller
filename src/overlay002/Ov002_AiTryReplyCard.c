@@ -87,7 +87,7 @@ int Ov002_AiTryReplyCard(int side, const Ov002AiRule *rule, Ov002Effect *previou
             }
         }
     }
-    index = Ov002_FindInHandById(side, rule->cardId);
+    index = Ov002_FindInHandByName(side, rule->cardId);
     if (index >= 0 && Ov002_AiShouldUseHandCard(side)) {
         Ov002CardWord *handCard = &DUEL.players[side & 1].hand[index];
         Ov002Effect card = { 0 };

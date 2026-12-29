@@ -1,7 +1,7 @@
+#include "../game/dwc_backup_data.h"
 #include "../game/dwc_backup.h"
 #include "../game/pxi_callbacks.h"
 #include "game/types.h"
-extern u32 gDwcBackupWifiAddress;
 extern int verify(void *expected, u32 source, u32 length, void *scratch);
 
 int DWCi_BACKUPlWritePage(char *dst, int *flags, void *arg) {

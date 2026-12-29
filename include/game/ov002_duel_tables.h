@@ -13,9 +13,9 @@ typedef struct {
     int ids[SUMMON_MATERIAL_COUNT];
 } Ov002SummonMaterials;
 
-typedef struct {
-    int x, y;
-} Ov002PilePoint;
+#include "ov002_position.h"
+
+typedef Ov002Point Ov002PilePoint;
 
 typedef struct {
     int v[2];

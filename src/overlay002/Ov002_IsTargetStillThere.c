@@ -1,7 +1,6 @@
+#include "game/ov002_card_copies.h"
 #include "game/ov002_effects.h"
 #include "game/ov002_effect.h"
-
-extern Ov002CardRecord gOv002_DuelCardRecords[];
 
 /* Write the packed location if requested and return whether the target is still there. */
 int Ov002_IsTargetStillThere(Ov002Effect *effect, int index, int *location) {

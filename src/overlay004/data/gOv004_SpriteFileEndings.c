@@ -1,7 +1,5 @@
+#include "game/ov004_strings.h"
 #include "game/ov004_core.h"
-
-extern char gOv004_CellFileEnding[], gOv004_AnimationFileEnding[];
-extern char gOv004_CharacterFileEnding[], gOv004_PaletteFileEnding[];
 
 const SpriteEndingTable gOv004_SpriteFileEndings = {
     {

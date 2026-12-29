@@ -1,22 +1,14 @@
+#include "../game/exit_callbacks.h"
 #include "../game/runtime_state.h"
 
-typedef void (*fn_020a6b54_t)(void);
-typedef struct {
-    int             _f0;
-    fn_020a6b54_t   fn;          /* +0x4 */
-    int             _f8;
-    int             flag;        /* +0xc */
-} ctx_020a6b54_t;
-
-extern ctx_020a6b54_t gExitState;
 extern void __exit(int p);
 
 void exit(int arg) {
-    if (gExitState.flag == 0) {
+    if (gExitState[0].isAborting == 0) {
         __destroy_global_chain();
-        if (gExitState.fn != 0) {
-            gExitState.fn();
-            gExitState.fn = 0;
+        if (gExitState[0].beforeExit != 0) {
+            gExitState[0].beforeExit();
+            gExitState[0].beforeExit = 0;
         }
     }
     __exit(arg);

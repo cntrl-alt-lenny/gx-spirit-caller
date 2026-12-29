@@ -1,11 +1,10 @@
+#include "../game/ov002_battle.h"
 #include "../game/ov002_chain.h"
 #include "../game/ov002_card_search.h"
 #include "../game/ov002_leave_field.h"
 #include "../game/ov002_piles.h"
 #include "../game/ov002_queue_moves.h"
 #include "../game/ov002_resolve_moves.h"
-
-extern int gOv002_Battle[];
 
 /* Negates the previous link and requests the destruction of its card where that card is now: on
  * the field, in the hand or in the Deck. */
@@ -23,7 +22,7 @@ int Ov002_ResolveNegateAndDestroyAcrossAreas(Ov002Effect *effect, Ov002Effect *p
     if ((unsigned int)kind <= FIELD_SLOT) {
         if ((u16)(packed >> 16)) {
             Ov002_QueueDestroyCardInBattleBuffer(effect,
-                    gOv002_Battle[1] == previous->player && gOv002_Battle[8] == previous->slot);
+                    gOv002_Battle.other == previous->player && gOv002_Battle.otherSlot == previous->slot);
         } else {
             Ov002_DestroySlot(effect, previous->player, previous->slot);
         }

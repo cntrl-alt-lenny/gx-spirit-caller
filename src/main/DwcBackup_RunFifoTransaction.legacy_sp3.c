@@ -1,3 +1,4 @@
+#include "game/dwc_backup_data.h"
 #include "game/cartridge_slot.h"
 #include "game/glyph_tiles.h"
 #include <nitro/os_cache.h>
@@ -7,9 +8,6 @@
 typedef unsigned int u32;
 typedef unsigned long long u64;
 extern u64 _ll_udiv(u64, u64);
-extern unsigned short gDwcBackupFifoResult;
-extern int gDwcBackupNvramDone;
-extern unsigned char gDwcBackupStatusBuffer[];
 static inline int send1(u32 a, u32 b, u32 c) {
     if (PXI_SendWordByFifo(4, ((a >> 16) & 0xff) | 0x02002300, 0) < 0) return 0;
     if (PXI_SendWordByFifo(4, (a & 0xffff) | 0x10000, 0) < 0) return 0;

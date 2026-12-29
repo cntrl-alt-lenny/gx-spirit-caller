@@ -1,6 +1,5 @@
+#include "../game/ov004_setup_geometry.h"
 #include "ov004_wifi.h"
-
-extern const UiRect gOv004_SlotSettingsButtons[3];     /* the buttons around the list */
 
 /* The item touched with the stylus. */
 int Ov004_GetTouchedSlotSettingsItem(void) {

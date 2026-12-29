@@ -1,3 +1,8 @@
+#include "../game/duel_rewards.h"
+#include "../game/ov002_card_copies.h"
+#include "../game/ov002_duel_labels.h"
+#include "../game/ov002_strings.h"
+#include "../game/scene2d.h"
 #include "../game/save.h"
 #include "../game/ov002_turn.h"
 #include "../game/ov002_view.h"
@@ -8,12 +13,6 @@
 #include <nitro/g2.h>
 #include <nitro/gx.h>
 #include <nitro/mi.h>
-
-extern Ov002CardRecord gOv002_DuelCardRecords[];
-extern int gOv002_Duel_Phase;
-extern char gOv002_HandPromptPicturePath[];
-extern struct { char pad[0xe64]; u32 bit0:1, flag:1, rest:30; } gSharedState;
-extern struct { char pad[0x68]; u16 wifiExperience, experience, points; } data_02104dcc;
 
 extern void *File_Load(const char *path, int alignment, int group);
 extern void Memory_Free(void *block);
@@ -220,7 +219,7 @@ void Ov002_OpenDialog(Ov002Dialog *self, int mode, u32 text, u32 bits) {
             self->active = 0;
             return;
         }
-        if (PLAYER_TYPE[DUEL_INFO.localPlayer] == COMPUTER_PLAYER && !gSharedState.flag) {
+        if (PLAYER_TYPE[DUEL_INFO.localPlayer] == COMPUTER_PLAYER && !gSharedState.aging) {
             self->active = 0;
             return;
         }

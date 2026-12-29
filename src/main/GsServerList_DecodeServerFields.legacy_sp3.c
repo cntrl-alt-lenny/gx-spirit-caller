@@ -37,7 +37,7 @@ int GsServerList_DecodeServerFields(GsServerList *list, GsServer *server, unsign
     } else {
         port = list->defaultPort;
     }
-    GsServer_SetPrivateAddress(server, address, port);
+    GsServer_SetPrivateEndpoint(server, address, port);
     if (flags & GS_ENTRY_UNK10) {
         __memcpy(&address, data, 4);
         data += 4;

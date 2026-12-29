@@ -1,7 +1,6 @@
 #include "game/digest_state.h"
 
 extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
-extern void (*gDgtHash2BlockFunc)(Sha1Ctx *, const unsigned char *, unsigned int);
 
 void DGT_Hash2SetSource(Sha1Ctx *ctx, const unsigned char *data, unsigned int len) {
     unsigned int lo;

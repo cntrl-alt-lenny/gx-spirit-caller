@@ -7,7 +7,7 @@
 int Ov002_ResolveSummonStoredFusion(Ov002Effect *effect) {
     int extraIndex;
 
-    extraIndex = Ov002_FindInExtraDeckById(effect->player, effect->targets[0]);
+    extraIndex = Ov002_FindInExtraDeckByName(effect->player, effect->targets[0]);
 
     if (((int (*)(int, int))Ov002_CanSpecialSummon)(effect->player,
             effect->locationFlags) == 0) {

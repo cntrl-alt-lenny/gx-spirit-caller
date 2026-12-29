@@ -1,11 +1,5 @@
+#include "game/ov004_setup_geometry.h"
 #include "ov004_wifi.h"
-
-extern const UiPoint gOv004_NumberPadKeySize;
-extern const UiPoint gOv004_NumberPadSmallKeySize;
-extern const UiPoint gOv004_NumberPadButtonSize;
-extern const UiPoint gOv004_NumberPadSmallKeyCorners[];
-extern const UiPoint gOv004_NumberPadButtonCorners[];
-extern const UiPoint gOv004_NumberPadKeyCorners[];
 
 void Ov004_HandleNumberPadTouched(void) {
     UiRect rect;

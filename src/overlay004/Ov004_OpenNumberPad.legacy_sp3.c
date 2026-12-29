@@ -1,8 +1,6 @@
+#include "game/ov004_setup_geometry.h"
 #include "ov004_wifi.h"
 #include "ov004_setup_tables.h"
-
-extern const UiPoint gOv004_NumberPadKeySize;
-extern const UiPoint gOv004_NumberPadRowSize;
 
 void Ov004_OpenNumberPad(void) {
     int i;
@@ -14,7 +12,7 @@ void Ov004_OpenNumberPad(void) {
 
     rect.size = gOv004_NumberPadKeySize;
     gOv004_NumberPad = Ov004_AllocCleared(sizeof(NumberPad), 4);
-    gOv004_NumberPad->typed = 0x1f;
+    gOv004_NumberPad->result = 0x1f;
     gOv004_NumberPad->cursor = 0;
     gOv004_NumberPad->canDelete = 1;
     gOv004_NumberPad->canType = 1;

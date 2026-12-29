@@ -19,8 +19,8 @@ int Wifi_InitLinkTask(LinkTask *task) {
     SendQueue_Create(SendQueue_GetCurrent(), Wifi_AllocQueueMemory, Link_FreeMemory);
     Wifi_SetReceiveCallback(Wifi_GetSession(), Wifi_QueueReceivedPackets);
     Wifi_SetDisconnectCallback(Wifi_GetSession(), Wifi_HandleDisconnect);
-    Wifi_SetFriendStatusCallback(Wifi_GetSession(), Wifi_UpdateLinkTaskBit);
-    Wifi_SetFriendRemovedCallback(Wifi_GetSession(), Wifi_StoreLinkIndexPlusOne);
+    Wifi_SetFriendStatusCallback(Wifi_GetSession(), Wifi_UpdateFriendOnlineFlag);
+    Wifi_SetFriendRemovedCallback(Wifi_GetSession(), Wifi_RecordDuplicateFriend);
     Task_ClearMemory(task->sendBuffer, LINK_BUFFER_SIZE);
     return 0;
 }

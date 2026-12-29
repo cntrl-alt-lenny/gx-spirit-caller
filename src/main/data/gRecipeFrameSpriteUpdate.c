@@ -1,0 +1,19 @@
+#include "game/list_scripts.h"
+#include "game/script_commands.h"
+
+#include "game/script_fragments.h"
+
+u32 gRecipeFrameSpriteUpdate[24] = {
+    SC_JUMP_IF(OPERAND_NUMBER, SC_BITS_CLEAR, 32, 0x1, 0, gRecipeFrameSpriteReturn),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_BITS_CLEAR, 32, 0x800, 0, gRecipeFrameSpriteUpdate[10]),
+    SC_CALL(gRecipeFrameSpriteFrame),
+    SC_CALCULATE(OPERAND_NUMBER, SC_AND, 32, 0xf7ff),
+
+    SC_JUMP_IF(OPERAND_NUMBER, SC_BITS_CLEAR, 32, 0x80, 0, gRecipeFrameSpriteUpdate[17]),
+    SC_CALL(gRecipeFrameSpriteOrder),
+    SC_CALCULATE(OPERAND_NUMBER, SC_AND, 32, 0xff7f),
+
+    SC_JUMP_IF(OPERAND_NUMBER, SC_BITS_CLEAR, 32, 0x40, 0, gRecipeFrameSpriteWait),
+    SC_CALL(gRecipeFrameSpritePosition),
+    SC_CALCULATE(OPERAND_NUMBER, SC_AND, 32, 0xffbf),
+};

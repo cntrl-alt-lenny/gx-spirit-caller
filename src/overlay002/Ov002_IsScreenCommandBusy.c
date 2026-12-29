@@ -2,9 +2,6 @@
 #include "game/ov002_view.h"
 #include "game/ov002_dialog.h"
 
-extern Ov002BoardView gOv002_BoardView;
-extern Ov002Dialog gOv002_Dialog;
-
 /* Whether the part of the screen that the command uses is still busy. A number without a case here
  * asks about the board, also if no command has that number. */
 int Ov002_IsScreenCommandBusy(int screen) {
@@ -13,9 +10,9 @@ int Ov002_IsScreenCommandBusy(int screen) {
     case SCREEN_REVEAL_HAND:
     case SCREEN_FLIP_DECK_TOP:
     case SCREEN_SWAP_CARDS:
-        return Ov002_AreBoardCardsMoving(&gOv002_BoardView.entries);
+        return Ov002_AreBoardCardsAnimating(&gOv002_BoardView.entries);
     case SCREEN_SHUFFLE_HAND:
-        return Ov002_AreBoardCardsMoving(&gOv002_BoardView.entries) ||
+        return Ov002_AreBoardCardsAnimating(&gOv002_BoardView.entries) ||
                 gOv002_DuelEffects.mode == DUEL_EFFECT_HAND_SHUFFLE;
     case SCREEN_SELECT_CARDS:
         return gOv002_ActionMenu.active;
@@ -51,10 +48,10 @@ int Ov002_IsScreenCommandBusy(int screen) {
     case SCREEN_REMOVAL:
         return gOv002_DuelEffects.mode == DUEL_EFFECT_REMOVAL;
     case SCREEN_CHANGE_POSITION:
-        return Ov002_AreBoardCardsMoving(&gOv002_BoardView.entries) ||
+        return Ov002_AreBoardCardsAnimating(&gOv002_BoardView.entries) ||
                 gOv002_DuelEffects.mode == DUEL_EFFECT_REVEAL;
     case SCREEN_MOVE_CARD:
-        return Ov002_AreBoardCardsMoving(&gOv002_BoardView.entries) ||
+        return Ov002_AreBoardCardsAnimating(&gOv002_BoardView.entries) ||
                 gOv002_DuelEffects.mode == DUEL_EFFECT_CARD_MOVE;
     case SCREEN_TURN_COUNTER:
         return gOv002_DuelEffects.mode == DUEL_EFFECT_TURN_COUNTER;

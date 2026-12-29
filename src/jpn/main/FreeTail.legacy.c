@@ -1,19 +1,19 @@
 #include "../game/heap_ops.h"
 
-typedef struct Node {
+typedef struct FrameHeapState {
     char pad[8];
-    void *value;
-    struct Node *next;
-} Node;
+    void *tailAlloc;
+    struct FrameHeapState *next;
+} FrameHeapState;
 
 #include "../game/library_objects.h"
 
 void FreeTail(FndHeapHead *heap) {
-    Node *node;
+    FrameHeapState *node;
     FndFrmHeapBody *body = (FndFrmHeapBody *)(heap + 1);
     node = body->states;
     while (node != 0) {
-        node->value = heap->end;
+        node->tailAlloc = heap->end;
         node = node->next;
     }
     body->tailAlloc = heap->end;

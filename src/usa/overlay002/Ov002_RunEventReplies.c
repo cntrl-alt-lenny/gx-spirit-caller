@@ -1,3 +1,4 @@
+#include "../game/ov002_values.h"
 #include "../game/ov002_chain.h"
 #include "../game/ov002_turn.h"
 #include "../game/card_text.h"
@@ -9,7 +10,6 @@
 #include "../game/ov002_prompt.h"
 #include "../game/ov002_summon.h"
 
-extern char gOv002_DialogLineBreak[];
 extern void Ov002_ActivateSelectedFieldCard(Ov002Effect *previous);
 extern void Ov002_ActivateSelectedHandMonster(Ov002Effect *previous);
 
@@ -49,7 +49,7 @@ int Ov002_RunEventReplies(void) {
         } else {
             if (Ov002_HasEventReply(player, 0) == 0) {
                 Ov002_CopyDialogText(prompt, 0xcc);
-                Ov002_AppendDialogText(prompt, (unsigned int)gOv002_DialogLineBreak);
+                Ov002_AppendDialogText(prompt, (unsigned int)&gOv002_DialogLineBreak);
                 Ov002_AppendDialogText(prompt, 0xce);
                 promptMode = 0;
             } else {

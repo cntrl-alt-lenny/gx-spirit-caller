@@ -1,7 +1,5 @@
+#include "../game/ov011_strings.h"
 #include "../game/ov011_core.h"
-
-extern char gOv011_PathSatelliteNsbmd[], gOv011_PathSatelliteNsbca[], gOv011_PathSatelliteNsbma[];
-extern char gOv011_PathEmpty[];
 
 /* The picture for each place of an area on the upper screen; see PLACE_PICTURE. The tables
  * behind it have no names of their own. */

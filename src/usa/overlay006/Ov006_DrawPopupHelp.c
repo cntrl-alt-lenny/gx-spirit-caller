@@ -1,7 +1,5 @@
+#include "../game/ov006_strings.h"
 #include "../game/ov006_core.h"
-
-extern char gOv006_FormatText[];          /* %s */
-extern const char gOv006_NewLineText[];         /* a new line */
 
 #define TEXT_MENU_FIRST 0x3ea                   /* "Detail", and more for the menus about a card */
 enum {

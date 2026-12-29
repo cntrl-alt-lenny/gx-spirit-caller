@@ -1,8 +1,7 @@
+#include "../game/ov002_player_fields.h"
 #include "../game/ov002_duel.h"
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_battle.h"
-
-extern char gOv002_Duel_SlotCounter[]; /* The first slot's counter. */
 
 /* Before damage calculation the defender must have an attribute in the mask that is kept in the
  * source slot's counter. Every other event passes. */

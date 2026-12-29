@@ -1,6 +1,5 @@
+#include "game/ov004_strings.h"
 #include "game/ov004_core.h"
-
-extern char gOv004_SpritePathFormat[];
 
 /* Loads the four files with this path, one for each ending. */
 void Ov004_LoadSprites(SpriteSheet *sheet, const char *path, int engine, int pictureOffset,

@@ -5,7 +5,7 @@ const UiPoint gOv004_BarButtonCorners[] = {
     { 132, 172 },
 };
 
-/* Looks for a button of the bar touched with the stylus. The answer stands for one frame. */
+/* Find the touched button. An unlocked bar keeps the result until cleared. */
 void Ov004_ReadBarButtons(UiTask *task, void *arg) {
     UiRect rect;
     int count = gOv004_BarButtonCounts.values[gOv004_ButtonBar->layout];

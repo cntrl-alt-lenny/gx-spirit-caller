@@ -1,3 +1,4 @@
+#include "../game/card_file_data.h"
 #include "../game/card_properties.h"
 #include "../game/memory.h"
 #include "../game/card_data.h"
@@ -5,7 +6,6 @@
 #include <nitro/fs.h>
 #include <nitro/os_cache.h>
 
-extern char gCardTexture128Path[];
 /* An open file of game/file_system.h, which cannot be included here. */
 #include "../game/fs_file.h"
 

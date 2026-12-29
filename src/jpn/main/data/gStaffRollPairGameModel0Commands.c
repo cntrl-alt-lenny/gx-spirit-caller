@@ -1,6 +1,5 @@
+#include "../../game/script_assets.h"
 #include "../../game/script_commands.h"
-
-extern ScriptModelData gDuelModelData[];
 
 u32 gStaffRollPairGameModel0Commands[] = {
     SC_ID_RANGES(OPERAND_NUMBER, 56, 0, 8),

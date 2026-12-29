@@ -23,7 +23,7 @@ int Ov002_ResolveBurstStreamOfDestruction(Ov002Effect *effect, Ov002Effect *prev
                 Ov002_QueueAddSlotEffect(effect->player, i, effect->id, 1, 0);
             }
         }
-        Ov002_AddPlayerEffect(effect->player, effect->id, 1, 0);
+        Ov002_QueueAddPlayerEffect(effect->player, effect->id, 1, 0);
     }
     return Ov002_ResolveDestroyFittingSlots(effect, previous);
 }

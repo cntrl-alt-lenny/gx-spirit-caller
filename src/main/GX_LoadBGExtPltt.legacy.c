@@ -1,10 +1,8 @@
+#include "game/gx_dma.h"
+#include "game/gx_banks.h"
 #include "game/display_load.h"
 #include <nitro/mi.h>
 #include <nitro/mi_dma.h>
-
-extern int gGxDmaChannel;
-extern int gGxBgExtPlttStartOffset;
-extern int gGxBgExtPlttLoadAddress;
 
 void GX_LoadBGExtPltt(void *src, int offset, int size) {
     int base0 = gGxBgExtPlttLoadAddress;

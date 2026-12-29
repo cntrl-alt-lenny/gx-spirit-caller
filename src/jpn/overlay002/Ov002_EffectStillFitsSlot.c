@@ -2,7 +2,7 @@
 #include "../game/ov002_battle.h"
 
 int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot) {
-    Ov002EffectRecord *record = Ov002_FindEffectRecord(effect);
+    const CardEffect *record = Ov002_FindEffectRecord(effect);
     int fits = 1;
 
     if (record != 0 && record->fitsSlot != 0) {

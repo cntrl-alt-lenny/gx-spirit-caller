@@ -1,6 +1,5 @@
+#include "../game/ov006_strings.h"
 #include "../game/ov006_core.h"
-
-extern char gOv006_FormatTwoTexts[];      /* "%s %s" */
 
 /* In the list of all cards: the pack that the chosen one is from. */
 int Ov006_DrawCardPack(ListPage *page) {
@@ -32,7 +31,7 @@ int Ov006_DrawCardPack(ListPage *page) {
         return 1;
     }
     pack = Card_GetPack(card);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     Text_SetSpaceWidth(&page->text, 5);
     if (pack != 0 && (Save_TestPackFlag(pack - 1) != 0 || Card_HasPackMark(card) != 0)) {
         label = GameText_Get(TEXT_FOUND_IN);

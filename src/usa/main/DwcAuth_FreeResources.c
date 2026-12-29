@@ -1,6 +1,5 @@
+#include "../game/dwc_auth_text.h"
 #include "../game/dwc_http.h"
-
-extern char gDwcAuthFreeWorkTag[]; /* "FREE DWCauth" */
 
 void DwcAuth_FreeResources(void) {
     if (gDwcAuthWork == 0) {

@@ -1,10 +1,10 @@
+#include "../game/profile_text.h"
 #include "../game/runtime_state.h"
 #include "../game/server_browser.h"
 #include <runtime/string.h>
 #include "../game/buddy_service.h"
 
 extern void Gs_DoNothing(void);
-extern char gGpiInitializeDebugText[];
 
 /* Creates the object; Gpi_StartConnection connects it. `out` stays null if this fails. */
 int Gpi_InitConnection(GpConnection **out, int productId, int namespaceId) {

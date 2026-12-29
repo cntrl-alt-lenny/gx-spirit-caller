@@ -1,8 +1,7 @@
+#include "game/ov002_player_fields.h"
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_leave_field.h"
 #include "game/ov002_summon.h"
-
-extern char gOv002_Duel_BattlePosition[];
 
 int Ov002_ResolveReturnOrTurnMarkedSlot(Ov002Effect *effect) {
     int location = (int)effect->value;

@@ -22,7 +22,7 @@ void Ov004_HandleUsbScan(union WmEvent *event) {
     switch (arg->state) {
     case 5:
         if (gOv004_UsbSearch->closed != 0) {
-            Ov004_FindNewUsbConnector(result);
+            Ov004_DetectUsbRegistration(result);
         } else {
             Ov004_CollectUsbConnectors(result);
         }

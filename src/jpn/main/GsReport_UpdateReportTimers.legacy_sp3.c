@@ -1,7 +1,5 @@
+#include "../game/gs_report_data.h"
 #include "../game/datagrams.h"
-
-/* "No challenge value was received from the master server." */
-extern char gGsReportNoChallengeError[];
 
 /* Sends the report that is due: again while the server has not reacted, for a change that waits, or
  * the periodic one. After too many without a reaction the game is told once. Sends a keep-alive

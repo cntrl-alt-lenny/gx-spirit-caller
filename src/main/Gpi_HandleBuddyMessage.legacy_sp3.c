@@ -1,48 +1,18 @@
+#include "game/buddy_text.h"
+#include "game/profile_text.h"
+#include "game/buddy_events.h"
+#include "game/profile_replies.h"
 #include <runtime/stdio.h>
 #include <runtime/string.h>
 #include <runtime/string_compare.h>
 #include "game/buddy_service.h"
 #include "game/types.h"
 
-/* The answers for the callbacks. All begin with the sender. */
-typedef struct {
-    int profileId;
-    int date;
-    char *text;
-} TextReply;
-
-typedef struct {
-    int profileId;
-    int date;
-    int index;              /* for Gp_GetBuddyStatus */
-} StatusReply;
-
-typedef struct {
-    int profileId;
-    int date;
-    char reason[0x404];     /* GP_REASON_SIZE and the padding */
-} RequestReply;
-
 typedef struct {
     int profileId;
     int number;             /* |p| */
     char text[0x100];       /* |l| */
-} Reply101;
-
-extern char gGpiBuddyMessageKey[];    /* \bm\ */
-extern char gGpiMessageKey[];    /* \msg\ */
-extern char gGpiBuddyUnexpectedDataError[];
-extern char gGpiBuddyMessageFromKey[];    /* \f\ */
-extern char gGpiDateKey[];    /* \date\ */
-extern char gGpiBuddyOutOfMemoryText[];
-extern char gGpiSignedMarker[];    /* |signed| */
-extern char gGpiStatusCodeTag[];    /* |s| */
-extern char gGpiStatusStringKey[];    /* |ss| */
-extern char gGpiLocationStringKey[];    /* |ls| */
-extern char gGpiIpKey[];    /* |ip| */
-extern char gGpiBuddyPTag[];    /* |p| */
-extern char gGpiMessage101TextTag[];    /* |l| */
-extern char gGpiPongMessageText[];    /* 1 */
+} BuddyReply101;
 
 #define RETURN_UNEXPECTED_DATA { \
     Gpi_SetError(connection, GP_ERROR_UNEXPECTED_DATA, gGpiBuddyUnexpectedDataError); \
@@ -83,13 +53,13 @@ int Gpi_HandleBuddyMessage(GpConnection **connection, char *line) {
     }
     switch (type) {
     case BUDDY_MESSAGE_TEXT: {
-        TextReply *reply;
+        GpTextReply *reply;
 
         onText = c->callbacks[GP_CALLBACK_BUDDY_MESSAGE];
         if (!onText.function) {
             break;
         }
-        reply = (TextReply *)GsMem_Alloc(sizeof(TextReply));
+        reply = (GpTextReply *)GsMem_Alloc(sizeof(GpTextReply));
         if (!reply) {
             RETURN_OUT_OF_MEMORY
         }
@@ -112,7 +82,7 @@ int Gpi_HandleBuddyMessage(GpConnection **connection, char *line) {
     case BUDDY_MESSAGE_REQUEST: {
         profile = Gpi_GetOrCreateProfile(connection, profileId);
         char *signature;
-        RequestReply *reply;
+        GpRequestReply *reply;
 
         if (!profile) {
             RETURN_OUT_OF_MEMORY
@@ -137,7 +107,7 @@ int Gpi_HandleBuddyMessage(GpConnection **connection, char *line) {
         if (!onRequest.function) {
             break;
         }
-        reply = (RequestReply *)GsMem_Alloc(sizeof(RequestReply));
+        reply = (GpRequestReply *)GsMem_Alloc(sizeof(GpRequestReply));
         if (!reply) {
             RETURN_OUT_OF_MEMORY
         }
@@ -152,7 +122,7 @@ int Gpi_HandleBuddyMessage(GpConnection **connection, char *line) {
     }
     case BUDDY_MESSAGE_STATUS: {
         profile = Gpi_GetOrCreateProfile(connection, profileId);
-        StatusReply *reply;
+        GpStatusReply *reply;
 
         if (!profile) {
             RETURN_OUT_OF_MEMORY
@@ -215,7 +185,7 @@ int Gpi_HandleBuddyMessage(GpConnection **connection, char *line) {
         if (!onStatus.function) {
             break;
         }
-        reply = (StatusReply *)GsMem_Alloc(sizeof(StatusReply));
+        reply = (GpStatusReply *)GsMem_Alloc(sizeof(GpStatusReply));
         if (!reply) {
             RETURN_OUT_OF_MEMORY
         }
@@ -231,7 +201,7 @@ int Gpi_HandleBuddyMessage(GpConnection **connection, char *line) {
     case BUDDY_MESSAGE_101: {
         char *p;
         int value;
-        Reply101 *reply;
+        BuddyReply101 *reply;
 
         if (!Gpi_CopyCommandValue(line, gGpiMessageKey, message, sizeof(message))) {
             RETURN_UNEXPECTED_DATA
@@ -254,7 +224,7 @@ int Gpi_HandleBuddyMessage(GpConnection **connection, char *line) {
         if (!on101.function) {
             break;
         }
-        reply = (Reply101 *)GsMem_Alloc(sizeof(Reply101));
+        reply = (BuddyReply101 *)GsMem_Alloc(sizeof(BuddyReply101));
         if (!reply) {
             RETURN_OUT_OF_MEMORY
         }

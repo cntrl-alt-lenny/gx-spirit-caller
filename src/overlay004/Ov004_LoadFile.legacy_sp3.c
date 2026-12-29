@@ -1,8 +1,7 @@
+#include "game/ov004_strings.h"
 #include "ov004_wifi.h"
 #include <nitro/fs.h>
 #include <nitro/mi.h>
-
-extern char gOv004_PackedSuffix[];
 
 /* Reads a file from the card. One whose name ends with ".l" is packed: it is read to the end of the
  * heap and unpacked. The caller frees it with Ov004_FreeFile. */

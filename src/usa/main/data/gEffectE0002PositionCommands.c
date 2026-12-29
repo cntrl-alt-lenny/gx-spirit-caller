@@ -1,6 +1,5 @@
+#include "../../game/effect_scripts.h"
 #include "../../game/script_commands.h"
-
-extern int gEffectE0002PositionReturnCommands;
 
 u32 gEffectE0002PositionCommands[] = {
     SC_JUMP_IF(OPERAND_NUMBER, SC_NE, 2, 8, 0, gEffectE0002PositionReturnCommands),

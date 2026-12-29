@@ -1,6 +1,5 @@
+#include "game/ov004_fade_levels.h"
 #include "ov004_wifi.h"
-
-extern const UiFadeLevels gOv004_FadeStartLevels;
 
 /* Starts to fade layers of a display. */
 BOOL Ov004_StartFade(int kind, int display, int layers, int frames) {

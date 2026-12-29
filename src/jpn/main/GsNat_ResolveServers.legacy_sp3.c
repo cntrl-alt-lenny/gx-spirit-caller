@@ -1,11 +1,5 @@
+#include "../game/nat_data.h"
 #include "../game/datagrams.h"
-
-extern char *gGsNatSecondServerHostName;         /* replaces the host name of the second server if not null */
-extern char *gGsNatFirstServerHostOverride;         /* the same for the first server */
-extern unsigned int gGsNatServer2Address;  /* the address of the second server, 0 if not known */
-extern unsigned int gGsNatServer1Address;  /* the address of the first server, 0 if not known */
-extern char gGsNatFirstServerHost[];        /* "natneg1.gs.nintendowifi.net" */
-extern char gGsNatSecondServerHost[];        /* "natneg2.gs.nintendowifi.net" */
 
 /* Looks up the two servers for NAT negotiation, as far as they are not known yet. Returns 1 if
  * both are known. */

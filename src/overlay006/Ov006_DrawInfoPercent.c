@@ -6,7 +6,7 @@ int Ov006_DrawInfoPercent(PackInfo *info) {
 
     MIi_CpuClearFast(0, tiles + INFO_PERCENT_TILE * TILE_SIZE, MAP_COLUMNS * 2 * TILE_SIZE);
     Text_InitArea(&info->text, MAP_COLUMNS, 2);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     Text_SetSpaceWidth(&info->text, 5);
     if (info->isAllCards) {
         int percent;

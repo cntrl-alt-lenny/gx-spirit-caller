@@ -4,7 +4,7 @@
 
 int Ov002_StartChooseTwoRandomHandCards(Ov002Effect *p) {
     if (Ov002_CountHandExceptSource(p, p->player) >= 2) {
-        Ov002_RequestRandomHandChoice(p->player, 2);
+        Ov002_RequestRandomHandIndexOrRemoval(p->player, 2);
         p->targets[2] = 1;
     }
     return 1;

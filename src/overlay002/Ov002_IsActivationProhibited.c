@@ -18,7 +18,7 @@ enum { OWN_SIDE_DRAWS = 1, OTHER_SIDE_DRAWS = 2 };
 extern u32 Card_GetType(int id);
 extern u32 Card_GetIcon(int id);
 extern int Card_GetFlipKind(int id);
-extern int IsValue12D3Or147E(int card);
+extern int Card_IsNegationException12D3Or147E(int card);
 
 /* Player 0 also holds effects that restrict both players.
  * The empty branches preserve the order of the checks. */
@@ -49,7 +49,7 @@ int Ov002_IsActivationProhibited(Ov002Effect *effect) {
             goto reject;
         }
     }
-    if (IsValue12D3Or147E(effect->id)) {
+    if (Card_IsNegationException12D3Or147E(effect->id)) {
         return 0;
     }
     if (effect->slot <= LAST_MONSTER_SLOT) {

@@ -1,16 +1,10 @@
+#include "game/geometry_state.h"
 #include "game/model_resources.h"
 #include <nnsys/g3d_ge.h>
 #include <nitro/mi.h>
 
-struct Buf {
-    int count;
-    int data[1];
-};
-extern struct Buf *gG3dGeBuffer;
-extern int gNNS_G3dGeIsSendingDL;
-
 void NNS_G3dGeFlushBuffer(void) {
-    struct Buf *b;
+    GeometryBuffer *b;
     int n;
 
     if (gNNS_G3dGeIsSendingDL != 0) {

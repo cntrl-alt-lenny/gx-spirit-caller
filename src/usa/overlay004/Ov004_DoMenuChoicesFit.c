@@ -1,5 +1,6 @@
 #include "../game/ov004_core.h"
 
+/* Have both chosen the same, or one to send and the other to receive a recipe? */
 int Ov004_DoMenuChoicesFit(void) {
     ConnectScene *scene = &gOv004_Scene;
     int choice;

@@ -3,13 +3,6 @@
 
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef struct SndArcPlayerInfo {
-    u8 maxPlayableSequences;
-    u8 pad1;
-    u16 channelMask;
-    int heapSize;
-} SndArcPlayerInfo;
-
 extern SndArcPlayerInfo *NNS_SndArcGetPlayerInfo(int idx);
 struct SndHeap;
 

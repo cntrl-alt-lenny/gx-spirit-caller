@@ -38,7 +38,7 @@ void Ov002_AppendCopyEffect(int copy, int kindAndParameter, int pair, int value)
 void Ov002_AppendSlotEffect(int player, int slot, int kindAndParameter, int pair, int value);
 void Ov002_ClearCopyKindThreeEffects(int copy);
 void Ov002_ClearFaceDownEffects(int player, int slot);
-void Ov002_ClearMoveEffectsExcept164F(Ov002Slot *slot);
+void Ov002_ClearMoveEffectsExceptRevival(Ov002Slot *slot);
 int Ov002_ClearSlotEffectChain(Ov002Slot *slot);
 Ov002Node *Ov002_FindNodeWhereFromSlot(
         Ov002Slot *slot, int (*test)(Ov002Node *, void *), void *context);
@@ -50,9 +50,9 @@ void Ov002_HandleSlotDepartureEffects(
 int Ov002_IsReaperTargetingNode(Ov002Node *node, void *unusedContext);
 int Ov002_KeepLowestSteelScorpionValue(Ov002Node *node, void *context);
 void Ov002_QueueDependentDepartures(Ov002Slot *self, int player, int slot, int flags);
-int Ov002_QueueHalfLifeGainFrom14C0Node(Ov002Node *node, void *context);
+int Ov002_QueueHalfLifePointCostRefund(Ov002Node *node, void *context);
 void Ov002_RemoveEffectsByKindAndPair(int index, int pair, int kind, int removeAll);
-void Ov002_RemoveLinksToSlot(int lo, int hi);
+void Ov002_QueueRemoveFieldLinksFromSlot(int lo, int hi);
 /* Queue the effect unless the slot is unaffected. */
 int Ov002_TryAddSlotEffect(
         Ov002Effect *effect, int player, int slot, u16 keyOrSource, u16 kindAndParameter,

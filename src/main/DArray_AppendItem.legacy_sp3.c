@@ -1,8 +1,6 @@
+#include "game/array_checks.h"
 #include "game/buddy_profiles.h"
 #include "game/buddy_service.h"
-
-extern char gDArrayFileName[];
-extern char gDArrayAssertArray[];
 
 void DArray_AppendItem(DArray *array, void *item) {
     if (array == 0) {

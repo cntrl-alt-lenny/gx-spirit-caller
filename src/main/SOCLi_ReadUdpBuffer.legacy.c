@@ -1,43 +1,9 @@
+#include "game/socket_types.h"
 #include "game/socket_config.h"
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 
-/* The full socket header declares SOCL_SocketIsInvalid with an integer argument. */
-enum {
-    SOCKET_FLAG_OPEN = 1,
-    SOCL_ERROR_WOULD_BLOCK = -6,
-    SOCL_ERROR_NOT_CONNECTED = -56
-};
-
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef struct ReceivedDatagram {
-    struct ReceivedDatagram *next;
-    u16 size;
-    u16 remotePort;
-    u32 remoteAddress;
-} ReceivedDatagram; /* the data follows */
-
-/* The receive callback can change either end of the datagram queue. */
-typedef struct {
-    char pad0[0xfe];
-    signed char peek;
-    char padff;
-    ReceivedDatagram *volatile lastDatagram;
-    ReceivedDatagram *volatile firstDatagram;
-    u16 datagramBytes;
-    u16 datagramBytesLimit;
-    u32 readers[2];
-} RecvPipe;
-
-typedef struct {
-    char pad0[0x64];
-    RecvPipe *recvPipe;
-    char pad68[8];
-    short flags; /* bit 0 means open */
-} Socket;
-
-/* This caller needs the pointer declaration. Passing an integer changes the wait loop. */
+/* Passing an integer as declared in sockets.h changes the wait loop. */
 extern int SOCL_SocketIsInvalid(Socket *socket);
 extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
 
@@ -52,7 +18,7 @@ static inline int is_open(const Socket *socket) {
 
 /* Return the full datagram size even if the copy was shorter. A peek leaves it queued. */
 int SOCLi_ReadUdpBuffer(Socket *socket, void *buffer, int size, u16 *remotePort,
-                        u32 *remoteAddress, int wait) {
+                        unsigned int *remoteAddress, int wait) {
     RecvPipe *recvPipe = socket->recvPipe;
     ReceivedDatagram *packet = recvPipe->firstDatagram;
     int irq = OS_DisableIrq();
@@ -64,7 +30,7 @@ int SOCLi_ReadUdpBuffer(Socket *socket, void *buffer, int size, u16 *remotePort,
             result = SOCL_ERROR_WOULD_BLOCK;
             break;
         }
-        OS_SleepThread(recvPipe->readers);
+        OS_SleepThread(&recvPipe->readers);
         if (SOCL_SocketIsInvalid(socket) != 0 || !is_open(socket)) {
             result = SOCL_ERROR_NOT_CONNECTED;
             break;

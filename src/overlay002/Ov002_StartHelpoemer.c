@@ -3,6 +3,6 @@
 
 /* Mark the player with this copy until the end of the turn. */
 int Ov002_StartHelpoemer(Ov002Effect *effect) {
-    Ov002_AddPlayerEffect(effect->player, effect->id, 1, effect->copy);
+    Ov002_QueueAddPlayerEffect(effect->player, effect->id, 1, effect->copy);
     return 1;
 }

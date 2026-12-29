@@ -1,7 +1,5 @@
+#include "game/gx_banks.h"
 #include "game/vram_reset.h"
-
-extern int gObjExtPlttAddress;
-extern int gGxObjExtPlttBank;
 
 void GX_BeginLoadOBJExtPltt(void) {
     int r = Vram_ResetObjExtPaletteBanks();

@@ -101,10 +101,10 @@ int Ov002_StartChooseEffectAndPayCost(Ov002Effect *effect, Ov002Effect *previous
             }
             break;
         case JUDGMENT_OF_PHARAOH:
-            if (Ov002_CountInGrave(effect->player, YU_JO_FRIENDSHIP)) {
+            if (Ov002_CountInGraveByExactId(effect->player, YU_JO_FRIENDSHIP)) {
                 flags |= 1;
             }
-            if (Ov002_CountInGrave(effect->player, UNITY)) {
+            if (Ov002_CountInGraveByExactId(effect->player, UNITY)) {
                 flags |= 2;
             }
             break;

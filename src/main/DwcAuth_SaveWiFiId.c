@@ -1,8 +1,5 @@
+#include "game/dwc_backup_wifi.h"
 #include "game/dwc_http.h"
-
-struct DwcConsoleId;
-struct DwcBackupPage;
-extern int DWCi_BM_SetWiFiInfo(struct DwcConsoleId *info, struct DwcBackupPage *page);
 
 /* Makes the temporary user ID of `info` the user ID and writes it to the console, with the
  * temporary ID that the console has now. */

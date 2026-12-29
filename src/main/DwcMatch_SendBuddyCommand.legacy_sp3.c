@@ -1,15 +1,13 @@
 /* DwcMatch_SendBuddyCommand: send a match command to a player as a buddy message: the fixed start
  * ("GPCM3vMAT"), the command as one byte, then `message` if there is one. */
 
+#include "game/dwc_match_data.h"
 #include "game/buddy_profiles.h"
 #include "game/dwc_peers.h"
 #include <nitro/os_format.h>
 
 extern void MI_CpuCopyBytes(const void *src, void *dst, int n);
 struct GpConnection;
-extern char gDwcMatchCommandHeaderFormat[];
-extern char gDwcMatchGpcmTag[];
-extern char gDwcMatchMatTag[];
 
 int DwcMatch_SendBuddyCommand(void *gpConnection, int command, int profileId, char *message) {
     char buf[0x200];

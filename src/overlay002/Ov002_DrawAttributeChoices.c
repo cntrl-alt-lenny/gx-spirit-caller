@@ -1,11 +1,10 @@
+#include "game/ov002_strings.h"
 #include "game/ov002_dialog.h"
 #include "game/scene2d.h"
 #include <nitro/mi.h>
 #include <nitro/g2.h>
 
 enum { ATTRIBUTE_CHOICES = 6, DISABLED_TILES = 36 };
-
-extern char gOv002_AttributeIconsPath1[], gOv002_AttributeChoicesPath[];
 
 /* Draw the attribute icons, 2 x 2 tiles each. Bit n + 1 of the upper half of bits enables
  * choice n; a disabled one uses the second set of tiles. */

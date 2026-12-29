@@ -17,7 +17,7 @@ int Ov006_DrawSideDifference(ListPage *page) {
     tiles = G2S_GetBG3CharPtr();
     difference = store->amounts[LIST_DECK] - store->firstAmounts[LIST_DECK];
     MIi_CpuClearFast(0, tiles + TEXT_TILES(0, 0), MAP_AT(0, 4) * TILE_SIZE);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     if (gSave.language == LANGUAGE_JAPANESE) {
         Text_SetSpacing(&page->text, 9, 0);
     } else {

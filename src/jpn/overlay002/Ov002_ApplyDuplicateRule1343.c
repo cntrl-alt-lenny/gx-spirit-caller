@@ -33,7 +33,7 @@ int Ov002_ApplyDuplicateRule1343(void) {
                                         1) &&
                                 !Ov002_CountEnabledSlotLinksById(
                                         targetPlayer, targetSlot, 0x1343)) {
-                            if (Ov002_CountOtherFaceUpMonstersWithSameId(
+                            if (Ov002_CountOtherFaceUpMonstersWithSameName(
                                         targetPlayer, targetSlot)) {
                                 duplicates |= 1 << (targetSlot + targetPlayer * 16);
                             } else {
@@ -46,7 +46,7 @@ int Ov002_ApplyDuplicateRule1343(void) {
                     int side = DUEL.turnPlayer ^
                                (Ov002_CountActiveCardsOf(DUEL.turnPlayer, 0x1343, -1) == 0);
                     Ov002_QueueShowActiveCardEffects(-1, 0x1343);
-                    Ov002_DestroySlotsByCardId(side, 0x1343, duplicates);
+                    Ov002_DestroySlotsBySourceCardId(side, 0x1343, duplicates);
                     return 1;
                 }
                 return 0;

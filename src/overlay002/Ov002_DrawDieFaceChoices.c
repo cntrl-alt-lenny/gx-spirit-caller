@@ -1,10 +1,8 @@
+#include "game/ov002_strings.h"
 #include "game/scene2d.h"
 #include "game/ov002_dialog.h"
 
 enum { FACES = 6, TILES_PER_FACE = 4 };
-
-/* The pictures of the faces that can be chosen, and of those that cannot. */
-extern char gOv002_DiceIconsPath[], gOv002_DiceIconsPath2[];
 
 /* Draw the six die faces below the text. Bits 17 to 22 of self->bits tell which can be chosen. */
 void Ov002_DrawDieFaceChoices(Ov002Dialog *self) {

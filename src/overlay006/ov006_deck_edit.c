@@ -27,7 +27,6 @@ typedef struct {
 } DeckEdit;                         /* 0x18 bytes */
 char gOv006_TypedName[TYPED_NAME_SIZE];
 DeckEdit gOv006_DeckEdit;
-extern SceneStep gOv006_DeckEditSteps[];
 
 /* From the main menu: returns 1 at the end. */
 int Ov006_RunDeckEditScene(void) {
@@ -62,7 +61,7 @@ int Ov006_InitDeckEdit(void) {
     GameText_Load(gSave.language);
     Text_LoadFonts(FONTS);
     Text_LoadFontsTo(FONT_IN_MEMORY, gOv006_FontMemory, FONT_MEMORY_SIZE);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     Ov006_InitStoreForDeckEdit(&gOv006_CardStore);
     Sound_PlayMusic(MUSIC, 1, 0, -1);
     gOv006_DeckEdit.scene.step = STEP_OPEN_CARDS;
@@ -227,7 +226,7 @@ int Ov006_CloseDeckNameEntry(void) {
     }
     Text_LoadFonts(FONTS);
     Text_LoadFontsTo(FONT_IN_MEMORY, gOv006_FontMemory, FONT_MEMORY_SIZE);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     gOv006_DeckEdit.scene.step = STEP_OPEN_RECIPES;
     return 1;
 }
@@ -270,7 +269,7 @@ int Ov006_CloseRecipeNameEntry(void) {
     }
     Text_LoadFonts(FONTS);
     Text_LoadFontsTo(FONT_IN_MEMORY, gOv006_FontMemory, FONT_MEMORY_SIZE);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     gOv006_DeckEdit.scene.step = STEP_OPEN_RECIPES;
     return 1;
 }

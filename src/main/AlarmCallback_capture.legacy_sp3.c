@@ -1,3 +1,4 @@
+#include "game/sound_player_data.h"
 #include "game/sound_capture.h"
 #include "game/sound_resources.h"
 #include "game/message_queues.h"
@@ -6,8 +7,6 @@
 #include <nitro/os_sync.h>
 
 #include "game/capture_messages.h"
-
-extern int gSndCaptureMessageIndex;
 
 /* Queue the completed stereo block, or deliver it here without a capture thread. */
 void AlarmCallback_capture(void *arg) {

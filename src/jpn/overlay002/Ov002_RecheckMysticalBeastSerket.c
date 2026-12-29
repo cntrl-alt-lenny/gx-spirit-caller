@@ -15,7 +15,7 @@ s32 Ov002_RecheckMysticalBeastSerket(void) {
         for (slot = 0; slot <= LAST_MONSTER_SLOT; slot++) {
             if (Ov002_IsCardActiveAt(player, slot, MYSTICAL_BEAST_SERKET) != 0 &&
                     Ov002_CountFaceUpCardsOf(player, CATHEDRAL_OF_NOBLES) == 0) {
-                Ov002_DestroySlotByCardId(player, slot, 0, 0);
+                Ov002_DestroySlotBySourceId(player, slot, 0, 0);
                 return 1;
             }
         }

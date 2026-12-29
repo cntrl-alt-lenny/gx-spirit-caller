@@ -1,7 +1,6 @@
+#include "../game/download_state.h"
 #include "../game/download_play.h"
 #include <nitro/os_irq.h>
-
-extern unsigned char gMbNextGameInfoId;     /* the next MbGameInfo.id */
 
 /* Keep the program and image pointers for as long as the game is registered. */
 int Mb_RegisterGame(const MbProgram *program, MbImage *image) {

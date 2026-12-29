@@ -1,6 +1,5 @@
+#include "game/script_assets.h"
 #include "game/script_commands.h"
-
-extern ScriptBackgroundData gTrunkBackgrounds[];
 
 u32 gPackPageListBackgroundLoop[17] = {
     SC_JUMP_IF(OPERAND_NUMBER, SC_BITS_CLEAR, 32, 0x800, 0, gPackPageListBackgroundLoop[7]),

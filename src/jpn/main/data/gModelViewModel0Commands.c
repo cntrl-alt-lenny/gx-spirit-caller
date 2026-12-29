@@ -1,9 +1,6 @@
+#include "../../game/script_assets.h"
+#include "../../game/picture_scripts.h"
 #include "../../game/script_commands.h"
-
-extern ScriptModelData gMonplaneModels[];
-extern int gModelViewModel0Return;
-extern u32 gModelViewModel0Position[];
-extern u32 gModelViewModel0AnimationUpdate[];
 
 u32 gModelViewModel0Commands[87] = {
     SC_WAIT_UNTIL(OPERAND_NUMBER, SC_BITS_SET, 32, 0x1),

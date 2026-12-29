@@ -1,6 +1,5 @@
+#include "game/ov006_strings.h"
 #include "game/ov006_core.h"
-
-extern char gOv006_PathRecipeCard[];      /* a picture; %d is the card */
 
 enum { DECK_COLUMNS = 10 };                     /* at least */
 

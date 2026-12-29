@@ -3,7 +3,7 @@ typedef unsigned short u16;
 typedef signed short s16;
 typedef struct {
     int x, y;
-} Vec;
+} CellPosition;
 
 #include "game/sprite_cell.h"
 #include "game/sprite_dimensions.h"
@@ -35,7 +35,7 @@ static inline u32 effect(const Sprite *p) {
     return v | (p->attr01 & 0x30000000);
 }
 
-static inline void addHalfSize(const Sprite *p, Vec *pos) {
+static inline void addHalfSize(const Sprite *p, CellPosition *pos) {
     int v = p->attr01 & 0xc000c000;
     int shape = (v & 0xc000) >> 14;
     u32 sz = (v & 0xc0000000) >> 30;
@@ -44,7 +44,7 @@ static inline void addHalfSize(const Sprite *p, Vec *pos) {
     pos->y += gObjShapeHeights[shape][sz] << 11;
 }
 
-static inline void correct(const Sprite *p, Vec *pos, const SpriteMatrix *m, int dbl) {
+static inline void correct(const Sprite *p, CellPosition *pos, const SpriteMatrix *m, int dbl) {
     int v = p->attr01 & 0xc000c000;
     int shape = (v & 0xc000) >> 14;
     u32 sz = (v & 0xc0000000) >> 30;
@@ -59,9 +59,9 @@ static inline void correct(const Sprite *p, Vec *pos, const SpriteMatrix *m, int
     }
 }
 
-static inline void transform(const Vec *v, const SpriteMatrix *m, Vec *out) {
-    Vec temp;
-    Vec *p = out;
+static inline void transform(const CellPosition *v, const SpriteMatrix *m, CellPosition *out) {
+    CellPosition temp;
+    CellPosition *p = out;
 
     if (v == out) {
         p = &temp;
@@ -100,7 +100,7 @@ u32 NNS_G2dMakeCellToOams(Sprite *out, u32 count, const SpriteCell *cell,
 
         copyOam(p, &cell->parts[i]);
         if (m || offset) {
-            Vec pos;
+            CellPosition pos;
 
             pos.x = getX(p) << 12;
             pos.y = getY(p) << 12;

@@ -1,8 +1,8 @@
+#include "../game/story_paths.h"
 #include "../game/story_events.h"
 #include "../game/system_work.h"
 
 extern void *Ov000_LoadScriptByName(const char *name);
-extern char gStoryGoHomeScriptName[];
 
 int Story_LoadGoHomeScript(void) {
     SavedSystem *system = SAVED_SYSTEM();

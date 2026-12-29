@@ -1,16 +1,10 @@
+#include "../../game/effect_scripts.h"
+#include "../../game/script_assets.h"
 #include "../../game/sprite_scripts.h"
 #include "../../game/script_commands.h"
 #include "../../game/script_fragments.h"
 
-extern u32 gEffectE1109E02Commands[];
-extern u32 gEffectE1109Mesh8Commands[];
-extern u32 gEffectE1109Mesh9Commands[];
-extern u32 gEffectE1109Mesh11Commands[];
-extern u32 gEffectE1109Mesh12Commands[];
-extern u32 gEffectE1109Mesh13Commands[];
-extern ScriptModelData gEffectModelData[];
-
-SpriteScript_020d39c0 gEffectE1109Script = {
+SpriteScript_E1109 gEffectE1109Script = {
     SCRIPT_BEGIN,
     {
         { gEffectE1109Script.commands0, OBJECT_3D },

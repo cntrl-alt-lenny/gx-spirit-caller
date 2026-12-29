@@ -1,6 +1,5 @@
+#include "game/dwc_session.h"
 #include "game/dwc_status.h"
-
-extern void *gDwcControl;      /* tested for NULL only */
 
 int Dwc_GetPlayerMask(void) {
     unsigned char *out;

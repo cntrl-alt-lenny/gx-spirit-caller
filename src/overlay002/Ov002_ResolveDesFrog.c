@@ -19,7 +19,7 @@ int Ov002_ResolveDesFrog(Ov002Effect *self, Ov002Effect *arg) {
     switch (gOv002_Chain.resolveResult) {
     case 0x80:
         if (Ov002_CanActivateSpecialSummonWithFreeZone(self, arg) == 0) return 0;
-        n = Ov002_CountInGrave(side, T_A_D_P_O_L_E);
+        n = Ov002_CountInGraveByExactId(side, T_A_D_P_O_L_E);
         gOv002_Chain.resolveValue = n;
         if (n >= Ov002_CountFreeMonsterZonesFor(self, side))
             n = Ov002_CountFreeMonsterZonesFor(self, side);

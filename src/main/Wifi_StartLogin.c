@@ -7,7 +7,7 @@
  * Wifi_ForwardReceivedData  data was received
  * Wifi_HandlePlayerTimeout  a player timed out
  * Wifi_OnDataSent  data was sent
- * Dwc_SetClosedCallback  when a connection is closed
+ * Dwc_SetClosedCallback  register the connection closure callback during login
  */
 
 /* Starts the library's session and the login, with the functions that pass its events on. */

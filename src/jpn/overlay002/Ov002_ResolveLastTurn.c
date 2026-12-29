@@ -45,7 +45,7 @@ int Ov002_ResolveLastTurn(Ov002Effect *self) {
             return 0x7b;
         }
         case 0x7b:
-            Ov002_AddPlayerEffect((1-self->player),self->id,1,0);
+            Ov002_QueueAddPlayerEffect((1-self->player),self->id,1,0);
             return 0;
         }
     }

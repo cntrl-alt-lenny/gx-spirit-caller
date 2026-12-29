@@ -1,7 +1,5 @@
+#include "game/effect_scripts.h"
 #include "game/script_commands.h"
-
-extern u32 gEffectE0025LetterSetupCommands[];
-extern int gEffectE0025LetterStopCommands;
 
 u32 gEffectE0025ModelCommands14[] = {
     SC_SET(34, 4),

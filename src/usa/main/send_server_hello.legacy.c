@@ -1,10 +1,9 @@
 /* Sends ServerHello and, for a new session, Certificate (if we have one) and ServerHelloDone, all
  * in one record. Returns ssl->resumed; 1 also without memory. */
+#include "../game/cps_data.h"
 #include "../game/clock_read.h"
 #include "../game/network_packets.h"
 #include "../game/cps.h"
-
-extern u32 gCpsSslSessionIdCounter; /* counts the session IDs we have made */
 
 int send_server_hello(CpsSocket *socket) {
     CpsSsl *ssl = socket->ssl;

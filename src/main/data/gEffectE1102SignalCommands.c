@@ -1,6 +1,5 @@
+#include "game/effect_scripts.h"
 #include "game/script_commands.h"
-
-extern int gEffectE1102SignalStop;
 
 u32 gEffectE1102SignalCommands[] = {
     SC_JUMP_IF(OPERAND_NUMBER, SC_NE, 45, 0, 0, gEffectE1102SignalCommands[9]),

@@ -1,9 +1,9 @@
+#include "game/ov002_player_fields.h"
 #include "game/ov002_duel.h"
 #include "game/ov002_battle.h"
 #include "game/ov002_counters.h"
 #include "game/ov002_slot_stats.h"
 
-extern char gOv002_Duel_SlotCounter[];
 extern int Card_GetSlotCounterLimit(int id);
 
 /* Whether Ov002_GetSlotCounterBelowLimit accepts the card in the slot (the link, effect or row it may

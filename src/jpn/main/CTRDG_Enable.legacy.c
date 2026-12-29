@@ -1,9 +1,9 @@
+#include "../game/cartridge_state.h"
 #include "../game/cartridge_slot.h"
 #include <nitro/os_irq.h>
 
 extern int CTRDG_IsOptionCartridge(void);
 extern void OS_SetDPermissionsForProtectionRegion(unsigned int clearMask, unsigned int setMask);
-extern int gCtrdgEnabled;
 
 void CTRDG_Enable(int enabled) {
     int irqState = OS_DisableIrq();

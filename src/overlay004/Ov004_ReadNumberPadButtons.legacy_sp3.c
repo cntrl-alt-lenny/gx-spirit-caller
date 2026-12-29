@@ -1,8 +1,8 @@
 #include "game/ov004_cursor_moves.h"
 #include "ov004_wifi.h"
 
-/* Button input for the on-screen number pad. The D-pad moves the cursor, A presses the key under it
- * (keys that are switched off only make the error sound) and B deletes the last character. */
+/* The D-pad moves the cursor and A presses the key. Disabled keys make the error sound.
+ * B requests deletion of an address group. */
 void Ov004_ReadNumberPadButtons(void) {
     if (Ov004_IsKeyRepeated(UI_KEY_LEFT)) {
         Ov004_MoveNumberPadCursor(UI_MOVE_LEFT);
@@ -22,7 +22,7 @@ void Ov004_ReadNumberPadButtons(void) {
 
         if (key < 10) {
             if (gOv004_NumberPad->canType) {
-                gOv004_NumberPad->typed = gOv004_NumberPadCodes.values[key];
+                gOv004_NumberPad->result = gOv004_NumberPadCodes.values[key];
                 return;
             }
             Ov004_PlaySound(UI_SOUND_REFUSED);
@@ -34,10 +34,10 @@ void Ov004_ReadNumberPadButtons(void) {
                 Ov004_PlaySound(UI_SOUND_REFUSED);
                 return;
             }
-            gOv004_NumberPad->typed = gOv004_NumberPadSmallKeyCodes.values[key - 10];
+            gOv004_NumberPad->result = gOv004_NumberPadSmallKeyCodes.values[key - 10];
             return;
         }
-        gOv004_NumberPad->typed = gOv004_NumberPadButtonCodes.values[key - 12];
+        gOv004_NumberPad->result = gOv004_NumberPadButtonCodes.values[key - 12];
     }
 
     if (Ov004_IsKeyRepeated(UI_KEY_B)) {
@@ -49,7 +49,7 @@ void Ov004_ReadNumberPadButtons(void) {
             gOv004_NumberPad->deleteHeld = 1;
             return;
         }
-        gOv004_NumberPad->typed = 0x10;
+        gOv004_NumberPad->result = 0x10;
         return;
     }
     if (Ov004_IsKeyReleased(UI_KEY_B)) {

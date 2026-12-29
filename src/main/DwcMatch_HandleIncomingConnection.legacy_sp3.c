@@ -1,3 +1,4 @@
+#include "game/dwc_match_data.h"
 #include "game/peer_socket.h"
 #include "game/string_source.h"
 #include "game/dwc_match.h"
@@ -6,9 +7,6 @@
 extern int Dwc_FindFreeConnectionSlot(void);                    /* a free connection slot, or -1 */
 extern struct Gt2Connection **Dwc_GetConnectionSlot(int slot);             /* the slot's connection */
 extern DwcConnectionInfo *Dwc_GetConnectionInfo(int slot); /* the slot's connection data */
-extern char gDwcMatchInitStateRejectText[]; /* "Init state" */
-extern char gDwcMatchServerFullReason[]; /* "Server full" */
-extern char gDwcMatchUnknownAttemptText[]; /* "Unknown connect attempt" */
 
 /* A peer asks for a GT2 connection. It is accepted from the expected address, or from another one
  * if the message holds the expected profile id. */

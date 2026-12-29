@@ -53,7 +53,7 @@ int Ov016_InitFriendMenu(void) {
     CardData_Load(gSave.language);
     GameText_Load(gSave.language);
     Text_LoadHalfWidthFonts(6);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     Ov016_InitMenu(&gOv016_Menu);
 
     REG_BG3CNT = (REG_BG3CNT & ~BGCNT_PRIORITY) | 3;

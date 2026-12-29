@@ -2,7 +2,7 @@
 #include "game/ov002_leave_field.h"
 #include "game/ov002_request.h"
 
-extern int IsValue12D3Or147E(int card);
+extern int Card_IsNegationException12D3Or147E(int card);
 
 int Ov002_ResolveVanitysCall(Ov002Effect *effect) {
     int i = EFFECTS.current - 1;
@@ -11,7 +11,7 @@ int Ov002_ResolveVanitysCall(Ov002Effect *effect) {
     if (i >= 0) {
         link = &LINKS[i];
         do {
-            if (IsValue12D3Or147E(link->id) == 0) {
+            if (Card_IsNegationException12D3Or147E(link->id) == 0) {
                 link->activationNegated = 1;
                 link->effectNegated = link->activationNegated;
                 link->sendToGrave = link->effectNegated;

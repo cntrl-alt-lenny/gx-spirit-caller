@@ -1,3 +1,4 @@
+#include "../game/scene2d.h"
 #include "../game/ov002_duel_info.h"
 #include "../game/ov002_request.h"
 
@@ -5,7 +6,6 @@ struct Ov002DuelStatus;
 #include "../game/ov002_status.h"
 
 extern unsigned int Touch_IsHeld(void);
-extern unsigned short gKeys[];
 
 void Ov002_UpdateDuelStatus(Ov002StatusPanel *self) {
     int i;
@@ -30,7 +30,7 @@ void Ov002_UpdateDuelStatus(Ov002StatusPanel *self) {
     }
     if (Ov002_IsWaitingForPlayer(gOv002_DuelInfo.localPlayer) == 0) {
         self->promptHidden = 0;
-    } else if (Touch_IsHeld() != 0 || gKeys[0x29] != 0) {
+    } else if (Touch_IsHeld() != 0 || gKeys.held != 0) {
         self->promptHidden = 1;
     }
     if (self->pause != 0) {

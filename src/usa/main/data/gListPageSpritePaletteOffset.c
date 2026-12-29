@@ -1,7 +1,7 @@
+#include "../../game/list_scripts.h"
 #include "../../game/script_commands.h"
 
 #include "../../game/script_fragments.h"
-extern u32 gListPageSpriteAltPaletteOffset[];
 
 u32 gListPageSpritePaletteOffset[10] = {
     SC_JUMP_IF(OPERAND_NUMBER, SC_BITS_SET, 32, 0x10, 0, gListPageSpriteAltPaletteOffset),

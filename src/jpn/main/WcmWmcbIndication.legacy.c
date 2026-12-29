@@ -1,9 +1,8 @@
+#include "../game/wcm_state.h"
 #include "../game/wireless_scan.h"
 #include <nitro/wcm.h>
 #include "../game/library_objects.h"
 #include "../game/wireless_library.h"
-
-extern WcmWork *gWcmWork;
 
 /* The callback for WM_EVENT_INDICATION. Only one counts, a FIFO error with the number 37 (its
  * meaning is not known): a connection is reset, and one that is starting or ending is marked as

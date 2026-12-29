@@ -12,7 +12,7 @@
 #include "../game/ov002_slot_stats.h"
 
 extern u32 Card_GetType(int id);
-extern int Card_GetMaxCounters(int card);
+extern int Card_GetSpellCounterLimit(int card);
 
 /* The position that the computer wants for a monster because of what the card does;
  * AI_UNDECIDED when that does not settle it. */
@@ -118,7 +118,7 @@ int Ov002_AiGetCardPositionPreference(int player, int id, int faceUp, int specia
     case THE_LEGENDARY_FISHERMAN:
     case TORPEDO_FISH:
     case CANNONBALL_SPEAR_SHELLFISH:
-        if (faceUp == 0 && Ov002_IsFieldSpell(UMI) != 0) {
+        if (faceUp == 0 && Ov002_IsCurrentFieldSpell(UMI) != 0) {
             return AI_ATTACK_POSITION;
         }
         break;
@@ -149,7 +149,7 @@ int Ov002_AiGetCardPositionPreference(int player, int id, int faceUp, int specia
         break;
     case APPRENTICE_MAGICIAN:
         for (i = 0; i < FIELD_SLOT; i++) {
-            int limit = Card_GetMaxCounters(Ov002_GetSlotCardId(player, i));
+            int limit = Card_GetSpellCounterLimit(Ov002_GetSlotCardId(player, i));
 
             if (limit != 0 && Ov002_GetSlotSpellCounterCount(player, i) < limit) {
                 return AI_ATTACK_POSITION;

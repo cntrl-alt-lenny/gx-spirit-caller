@@ -4,7 +4,7 @@
 #define MS_TO_TICKS(ms) ((u64)(33514 * (ms) / 64))
 
 
-/* Ends the search three seconds after it began and reports what was heard:
+/* Ends the initial count after three seconds and reports what was heard:
  * 0 no connector, 1 only registered ones, 2 registered and new ones. If only
  * new ones were heard, nothing is reported. */
 void Ov004_ReportUsbConnectors(UiTask *task, void *arg) {

@@ -1,16 +1,12 @@
+#include "../game/dwc_session.h"
 #include "../game/dwc_ap.h"
 #include "../game/dwc_ap_scan.h"
 
-typedef struct {
-    char           _0[0xd16];
-    unsigned short mask;
-} game_0203eaa8_t;
-
 signed char DwcAp_GetNthSeenChannelIndex(int k) {
-    game_0203eaa8_t *g = DwcAp_GetWorkBlock(0x10);
+    DwcApWork *g = DwcAp_GetWorkBlock(0x10);
     unsigned char i;
     unsigned char n;
-    unsigned int mask = g->mask;
+    unsigned int mask = g->channelMask;
 
     if (mask == 0) {
         return -1;

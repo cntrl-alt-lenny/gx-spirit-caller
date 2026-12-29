@@ -1,8 +1,7 @@
+#include "game/model_globals.h"
 #include <nnsys/g3d_ge.h>
 
 #include "game/library_objects.h"
-
-extern G3dGlobal gG3dGlobal;
 
 void NNS_G3dGlbFlushP(void) {
     int *p = (int *)&gG3dGlobal;

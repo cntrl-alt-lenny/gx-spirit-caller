@@ -8,8 +8,8 @@ extern int DwcFriends_SetCallbackPair(void (*unk54)(int, int, void *, int),
                          void (*unk58)(int, int, int, int, void *));
 
 extern void Wifi_HandleFriendConfirmed(int friendIndex, WifiSession *session);
-extern void func_02032bc0(int a, int b, void *session, int unused);
-extern void func_020329c4(int a, int b, int c, int d, void *session);
+extern void Wifi_ForwardFirstFriendCallback(int a, int b, void *session, int unused);
+extern void Wifi_ForwardSecondFriendCallback(int a, int b, int c, int d, void *session);
 
 /* The end of the login: keeps the profile ID and the friend code, then brings the friends up to
  * date and tells the game. `arg` is the session. */
@@ -34,7 +34,7 @@ void Wifi_HandleLoginResult(int error, int profileId, int arg) {
     }
     DwcFriends_SetCallbackAndContext((int)Wifi_HandleFriendConfirmed, (int)session);
     Wifi_StartFriendSync(session);
-    DwcFriends_SetCallbackPair(func_02032bc0, func_020329c4);
+    DwcFriends_SetCallbackPair(Wifi_ForwardFirstFriendCallback, Wifi_ForwardSecondFriendCallback);
     if (session->loginCallback != 0) {
         session->loginCallback(profileId);
     }

@@ -1,6 +1,6 @@
+#include "game/peer_text.h"
+#include "game/profile_buffer_text.h"
 #include "game/buddy_service.h"
-
-extern char gGpiPeerOutputBufferAssertText[], gGpiBufferFileName[], gGpiPeerLogNamePt[];
 
 /* Sends at once if nothing else is waiting for this peer. Without a send error, what the socket
  * does not take goes to the output buffer. */

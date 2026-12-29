@@ -1,6 +1,5 @@
+#include "game/cartridge_state.h"
 #include "game/save_io.h"
-
-extern int gCardEnabled;
 
 int CARD_IsEnabled(void) {
     return gCardEnabled;

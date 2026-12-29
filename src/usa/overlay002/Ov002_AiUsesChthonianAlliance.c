@@ -3,9 +3,9 @@
 
 int Ov002_AiUsesChthonianAlliance(Ov002Effect *effect) {
     int target = Ov002_AiPickSlotByScore(effect->player, Ov002_GetFittingSlotsInCurrentMode(effect),
-            (void *)Ov002_CountOtherFaceUpMonstersWithSameId);
+            (void *)Ov002_CountOtherFaceUpMonstersWithSameName);
     if (target >= 0) {
-        if (Ov002_CountOtherFaceUpMonstersWithSameId(effect->player, target) != 0) {
+        if (Ov002_CountOtherFaceUpMonstersWithSameName(effect->player, target) != 0) {
             return 1;
         }
     }

@@ -14,7 +14,7 @@ int Ov002_ResolveTwinHeadedBehemoth(Ov002Effect *effect, Ov002Effect *context) {
     if (Ov002_CanActivateReviveUnmarkedSelf(effect, context) == 0) {
         return 0;
     }
-    Ov002_QueueAddSlotEffectForCopy(effect->copy, effect->id, 5, 0);
+    Ov002_QueueAddCopyEffect(effect->copy, effect->id, 5, 0);
     graveIndex = Ov002_FindInGrave(effect->player, effect->copy);
     if (graveIndex < 0) {
         goto done;

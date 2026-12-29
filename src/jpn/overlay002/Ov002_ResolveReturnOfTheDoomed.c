@@ -9,7 +9,7 @@ int Ov002_ResolveReturnOfTheDoomed(Ov002Effect *effect) {
         if (effect->effectNegated) {
             return 0;
         }
-        Ov002_AddPlayerEffect(effect->player, effect->id, 1, 0);
+        Ov002_QueueAddPlayerEffect(effect->player, effect->id, 1, 0);
         return 0;
     }
     switch (EFFECTS.resolveResult) {

@@ -1,4 +1,6 @@
-/* Deck building. */
+/* Deck building. Three pages take turns: the lists of cards, the recipes of the player, and the
+ * cards of a recipe. The keyboard of overlay 5 comes in between, for the name of the deck or a
+ * recipe. */
 #include "../game/scene.h"
 #include "../game/ov006_scene.h"
 
@@ -25,7 +27,6 @@ typedef struct {
 } DeckEdit;                         /* 0x18 bytes */
 char gOv006_TypedName[TYPED_NAME_SIZE];
 DeckEdit gOv006_DeckEdit;
-extern SceneStep gOv006_DeckEditSteps[];
 
 /* From the main menu: returns 1 at the end. */
 int Ov006_RunDeckEditScene(void) {
@@ -60,7 +61,7 @@ int Ov006_InitDeckEdit(void) {
     GameText_Load(gSave.language);
     Text_LoadFonts(FONTS);
     Text_LoadFontsTo(FONT_IN_MEMORY, gOv006_FontMemory, FONT_MEMORY_SIZE);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     Ov006_InitStoreForDeckEdit(&gOv006_CardStore);
     Sound_PlayMusic(MUSIC, 1, 0, -1);
     gOv006_DeckEdit.scene.step = STEP_OPEN_CARDS;
@@ -195,8 +196,6 @@ int Ov006_UpdateDeckEditRecipes(void) {
     return done;
 }
 
-/* The keyboard shows the old name, unless that has Japanese letters and the game has not, or the
- * other way round. */
 int Ov006_OpenDeckNameEntry(void) {
     Deck *deck;
 
@@ -225,7 +224,7 @@ int Ov006_CloseDeckNameEntry(void) {
     }
     Text_LoadFonts(FONTS);
     Text_LoadFontsTo(FONT_IN_MEMORY, gOv006_FontMemory, FONT_MEMORY_SIZE);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     gOv006_DeckEdit.scene.step = STEP_OPEN_RECIPES;
     return 1;
 }
@@ -268,7 +267,7 @@ int Ov006_CloseRecipeNameEntry(void) {
     }
     Text_LoadFonts(FONTS);
     Text_LoadFontsTo(FONT_IN_MEMORY, gOv006_FontMemory, FONT_MEMORY_SIZE);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     gOv006_DeckEdit.scene.step = STEP_OPEN_RECIPES;
     return 1;
 }
@@ -282,6 +281,7 @@ int Ov006_UpdateRecipeNameEntry(void) {
     return done;
 }
 
+/* The cards of a recipe, on the same page as the deck, which is kept for that time. */
 int Ov006_OpenDeckEditRecipePage(void) {
     Ov006_InitDeckEditScreens(1);
     Ov006_KeepDeck(&gOv006_CardStore);

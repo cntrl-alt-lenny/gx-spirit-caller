@@ -1,10 +1,6 @@
+#include "game/buddy_text.h"
+#include "game/profile_text.h"
 #include "game/buddy_service.h"
-
-extern char gGpiBuddyMessageKey[];
-extern char gGpiSessionKeyTag[];
-extern char gGpiRecipientKey[];
-extern char gGpiMessageKey[];
-extern char gGpiBuddyFinalKey[];
 
 int Gpi_AppendBuddyMessage(GpConnection **connection, int profileId, int type, char *text) {
     char copy[0xdb4];

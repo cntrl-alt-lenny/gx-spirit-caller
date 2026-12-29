@@ -1,3 +1,4 @@
+#include "../game/owner_info.h"
 #include "../game/save_words.h"
 #include "../game/story_tables.h"
 
@@ -7,14 +8,6 @@
 #include <runtime/string.h>
 #include "../game/save_io.h"
 
-/* OS_GetOwnerInfo's record, as far as this file reads it: the nickname and its length. */
-struct OwnerInfo {
-    unsigned int header;
-    unsigned short text[10];
-    unsigned short count;
-    unsigned char rest[0x36];
-};
-extern void OS_GetOwnerInfo(struct OwnerInfo *out);
 extern void *__memcpy(void *dst, const void *src, unsigned long n);
 
 void Save_SetOwnerName(void) {
@@ -25,8 +18,8 @@ void Save_SetOwnerName(void) {
 
     OS_GetOwnerInfo(&info);
     if (SAVE_STATE.data.language == LANGUAGE_JAPANESE) {
-        for (i = 0; i < info.count; i++) {
-            int code = info.text[i];
+        for (i = 0; i < info.nicknameLength; i++) {
+            int code = info.nickname[i];
 
             if (code >= (unsigned int)'0' && code <= (unsigned int)'9') {
                 int encoded = code - '0';
@@ -285,8 +278,8 @@ void Save_SetOwnerName(void) {
             }
         }
     } else {
-        for (i = 0; i < info.count; i++) {
-            int code = info.text[i];
+        for (i = 0; i < info.nicknameLength; i++) {
+            int code = info.nickname[i];
             int encoded;
 
             if (code >= (unsigned int)' ' && code <= (unsigned int)'~') {

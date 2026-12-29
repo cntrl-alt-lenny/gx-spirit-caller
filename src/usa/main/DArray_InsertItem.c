@@ -1,9 +1,7 @@
+#include "../game/array_checks.h"
 #include "../game/buddy_profiles.h"
 #include <runtime/string.h>
 #include "../game/buddy_service.h"
-
-extern char gDArrayFileName[];
-extern char gDArrayInsertIndexAssertText[];
 
 /* The bytes need the count read again at each use. */
 #define COUNT (*(volatile int *)&array->count)

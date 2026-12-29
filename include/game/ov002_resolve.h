@@ -26,7 +26,7 @@ int Ov002_ResolveDifferentDimensionGate(Ov002Effect *effect);
 int Ov002_ResolveDimensionhole(Ov002Effect *effect);
 int Ov002_ResolveFairyBox(Ov002Effect *effect);
 int Ov002_ResolveFieldSpellAndLifeChanges(Ov002Effect *effect, Ov002Effect *previous);
-int Ov002_ResolveGain3000OrLose5000(Ov002Effect *effect);
+int Ov002_ResolveGain3000OrLose5000OrBoth(Ov002Effect *effect);
 int Ov002_ResolveGrantSelfExtraAttack(Ov002Effect *effect);
 int Ov002_ResolveLastWill(Ov002Effect *effect, Ov002Effect *previous);
 int Ov002_ResolveLifePointChanges(Ov002Effect *effect, Ov002Effect *unusedPrevious);

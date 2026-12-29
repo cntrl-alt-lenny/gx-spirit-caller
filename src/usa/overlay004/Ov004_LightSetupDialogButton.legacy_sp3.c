@@ -1,3 +1,5 @@
+#include "../game/ov004_setup_geometry.h"
+#include "../game/ov004_values.h"
 #include "ov004_wifi.h"
 #include "ov004_setup_tables.h"
 
@@ -21,9 +23,6 @@ enum {
 #define BUTTON_ROW(table, i) \
     table[gOv004_SetupDialog->layout][gOv004_SetupDialogButtonSlots[gOv004_SetupDialog->layout][i]]
 
-extern const UiPoint gOv004_SetupDialogTextOffset;
-extern const u8 gOv004_SetupDialogButtonSlots[][2];
-extern const UiRect gOv004_SetupDialogSecondWindow;
 extern void Ov004_SetWindowPlanes(int display, u32 window, int planes, BOOL effect);
 
 const s8 gOv004_SetupDialogKeyButtons[][2] = {

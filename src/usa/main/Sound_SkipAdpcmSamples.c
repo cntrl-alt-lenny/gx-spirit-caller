@@ -1,12 +1,8 @@
-typedef struct {
-    short         sample;
-    unsigned char index;
-} adpcm_0203b2f4_t;
+#include "../game/irq_callback.h"
+#include "../game/sound_memory.h"
+#include "game/adpcm_state.h"
 
-extern char gDtcmStart[];
-extern unsigned short gSoundAdpcmDiffTable[8][89];
-
-void Sound_SkipAdpcmSamples(adpcm_0203b2f4_t *state, const unsigned char *in, int count) {
+void Sound_SkipAdpcmSamples(AdpcmState *state, const unsigned char *in, int count) {
     int sample;
     int index;
     int word;
@@ -36,7 +32,7 @@ void Sound_SkipAdpcmSamples(adpcm_0203b2f4_t *state, const unsigned char *in, in
                 sample = 0x7fff;
             }
         }
-        index += gDtcmStart[word & 0xf];
+        index += (signed char)gDtcmStart[word & 0xf];
         if (index < 0) {
             index = 0;
         } else if (index >= 89) {

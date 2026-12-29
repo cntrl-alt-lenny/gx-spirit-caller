@@ -1,6 +1,6 @@
 #include "ov004_wifi_task.h"
 
-extern const char gOv004_FriendCodeFormat[];
+extern char gOv004_FriendCodeFormat[64];
 
 void Ov004_FormatFriendCode(WifiTask *task) {
     u32 parts[3];

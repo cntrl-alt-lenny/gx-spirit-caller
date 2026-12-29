@@ -1,7 +1,8 @@
+#include "game/ov002_backgrounds.h"
+#include "game/ov002_strings.h"
+#include "game/ov002_transform.h"
 #include "game/scene2d.h"
 #include "game/ov002_view.h"
-
-struct Mtx22 { s32 m[4]; };                 /* <nitro/fx_mtx.h> has another u32 */
 
 #define BG_AFFINE_256 0x4000                /* of BGCNT: 256 by 256 pixels for a turned layer */
 #define PLANES_AND_BACKDROP 0x3f
@@ -12,11 +13,6 @@ extern void MTX_SetScale22_(int *matrix, int a, int b);
 /* long, as s32 is in <nitro/types.h>: int gives other registers here. */
 extern void G2x_SetBGyAffine_(unsigned long regAddress, const struct Mtx22 *mtx, long centerX,
         long centerY, long x, long y);
-extern char gOv002_SurrenderNoticePath[];
-extern char gOv002_TimeNotice0Path[];
-extern char gOv002_ExtraNoticePath[];
-extern char gOv002_SuddenNoticePath[];
-extern char gOv002_MainBg2Transform[], gOv002_SubBg2Transform[];
 
 /* One frame of a notice about giving up or about the time: it shrinks to its normal size while it
  * fades in, stays for 100 frames and fades out. Two of the notices are on both screens. */

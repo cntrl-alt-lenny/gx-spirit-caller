@@ -24,7 +24,7 @@ void Ov000_DrawText(char *text, int waits) {
             Text_InitArea(&window->textState, 32, 6);
             break;
         }
-        Text_SetLanguage(gSave.language);
+        Text_SetWidthModeForLanguage(gSave.language);
         Text_SetSpacing(&window->textState, 0, 14);
         Text_SetDelay(&window->textState, delay);
         Ov000_ClearText();

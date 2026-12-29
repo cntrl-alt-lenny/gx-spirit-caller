@@ -1,4 +1,10 @@
+#include "../game/sprite_cell.h"
 #include "../game/ov022_core.h"
+
+/* The first label holds 13 shorts. The rest follows at gOv022_MessageLengths.
+ * Only this reader needs the contiguous view to keep the first letter load
+ * ahead of the width load. See ov022_message_table.h for the split. */
+extern const Message gOv022_Messages[LANGUAGES];
 
 #define LETTER_Y 96
 #define GROW_TIME FRAMES(30)
@@ -14,10 +20,6 @@
 
 #define ATTR01_AFFINE_MASK 0x3e000300
 #define ATTR01_AFFINE_DOUBLE 0x300          /* bits 25 to 29: the number of the matrix */
-
-typedef struct {
-    int xx, xy, yx, yy;
-} Matrix;
 
 static inline void setSpriteLists(Sprite **out, GameOver *game) {
     Sprite *lower = game->screens[LOWER].sprites;
@@ -41,7 +43,7 @@ int Ov022_AnimateGameOver(void) {
     int done = 0;
     Sprite *out[2];
     int counts[2] = {0, 0};
-    Matrix matrix;
+    SpriteMatrix matrix;
     u16 flashColours[16];
     GameOver *game = &gOv022_GameOver;
     int i, timeLeft, advance, x;
@@ -85,17 +87,17 @@ int Ov022_AnimateGameOver(void) {
             /* The matrix goes from the screen to the picture, so a large value makes the letter
              * small: it grows from nothing to its width, and shrinks from twice its height. */
             if (timeLeft < 0) {
-                matrix.xx = FX(1);
-                matrix.xy = 0;
-                matrix.yx = 0;
-                matrix.yy = FX(1);
+                matrix.a = FX(1);
+                matrix.b = 0;
+                matrix.c = 0;
+                matrix.d = FX(1);
             } else {
-                matrix.xx = (GROW_TIME << 12) / (GROW_TIME - timeLeft);
-                matrix.xy = 0;
-                matrix.yx = 0;
-                matrix.yy = FX(1) - (timeLeft << 11) / *growLength;
-                matrix.xx = matrix.xx < -0x80000 ? -0x80000 : matrix.xx;
-                matrix.xx = matrix.xx >= 0x7ffff ? 0x7ffff : matrix.xx;
+                matrix.a = (GROW_TIME << 12) / (GROW_TIME - timeLeft);
+                matrix.b = 0;
+                matrix.c = 0;
+                matrix.d = FX(1) - (timeLeft << 11) / *growLength;
+                matrix.a = matrix.a < -0x80000 ? -0x80000 : matrix.a;
+                matrix.a = matrix.a >= 0x7ffff ? 0x7ffff : matrix.a;
             }
             affine = NNS_G2dEntryOamManagerAffine(&game->screens[UPPER].manager, (int *)&matrix);
             count = Ov022_AddCellSprites(&game->screens[UPPER].manager, out, game->cells[i],

@@ -1,3 +1,4 @@
-/* 4-byte scalar in .data. */
+#include "game/ov002_dialog_text.h"
 
-int gOv002_PromptLineBreak = 0xa;
+/* Null-terminated newline appended to the duel prompt. */
+__declspec(align(4)) char gOv002_PromptLineBreak[4] = "\n";

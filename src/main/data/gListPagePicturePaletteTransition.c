@@ -1,6 +1,5 @@
+#include "game/list_scripts.h"
 #include "game/script_commands.h"
-
-extern int gListPagePicturePaletteReturn;
 
 u32 gListPagePicturePaletteTransition[21] = {
     SC_JUMP_IF(OPERAND_NUMBER, SC_BITS_CLEAR, 32, 0x20, 0, gListPagePicturePaletteTransition[12]),

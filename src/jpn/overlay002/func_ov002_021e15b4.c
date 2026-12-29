@@ -7,7 +7,7 @@
 #include "../game/ov002_queue_moves.h"
 
 extern int Card_HasSameName(int first,int second);
-void Ov002_SendDeckCardsToGraveOrRemoveById(int player,int id,int all,int flag) {
+void Ov002_SendDeckCardsToGraveOrRemoveByName(int player,int id,int all,int flag) {
     Ov002CardWord *q;
     int sum;
     int count=0;
@@ -15,7 +15,7 @@ void Ov002_SendDeckCardsToGraveOrRemoveById(int player,int id,int all,int flag) 
     Ov002CardWord *p;
     Ov002Player *s;
     if (!Ov002_GoesToGraveByOwnerAndKind(player,Card_IsMonster(id))) {
-        Ov002_QueueRemoveFromPlayByDeckId(player,id,all,flag);
+        Ov002_QueueRemoveFromPlayByNameInDecks(player,id,all,flag);
         return;
     }
     sum=Ov002_CountInDeck(player,(u16)id);

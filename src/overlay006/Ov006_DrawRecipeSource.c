@@ -1,3 +1,4 @@
+#include "game/ov006_strings.h"
 #include "game/deck.h"
 #include "game/system_calls.h"
 #include "game/ov006_core.h"
@@ -7,7 +8,6 @@
  * Duelist_GetPerson  one number for all the looks of a duelist
  */
 
-extern char gOv006_FormatRecipeSource[];
 #define DUELISTS 96
 
 /* The duelist who has given the player the sample recipe at the cursor. */
@@ -51,7 +51,7 @@ int Ov006_DrawRecipeSource(RecipePage *page) {
         }
     }
     if (found) {
-        Text_SetLanguage(recipe->language);
+        Text_SetWidthModeForLanguage(recipe->language);
         Text_SetSpaceWidth(&page->text, 5);
         label = GameText_Get(TEXT_RECEIVED_FROM);
         if (duelist == 0) {

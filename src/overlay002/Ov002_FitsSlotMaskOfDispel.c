@@ -1,11 +1,6 @@
 #include "game/ov002_effect_rows.h"
 #include "game/ov002_card_word.h"
 
-typedef struct {
-    char pad[FIRST_SLOT_OFFSET];
-    Ov002CardWord card;
-} SlotCursor;
-
 extern unsigned int Card_GetType(int id);
 
 int Ov002_FitsSlotMaskOfDispel(Ov002Effect *effect, int player, int slot) {
@@ -22,7 +17,7 @@ int Ov002_FitsSlotMaskOfDispel(Ov002Effect *effect, int player, int slot) {
     col = slot;
     cursor = (unsigned int)(gOv002_Duel + row);
     cursor += col;
-    id = ((SlotCursor *)cursor)->card.id;
+    id = ((Ov002CardWord *)(cursor + FIRST_SLOT_OFFSET))->id;
     if (id == 0) {
         return 0;
     }

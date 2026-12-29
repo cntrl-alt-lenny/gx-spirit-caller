@@ -1,6 +1,5 @@
+#include "game/gs_service_data.h"
 #include "game/gs_encoding.h"
-
-extern int gGsRandomSeed;
 
 void Gs_SetRandomSeed(int seed) {
     int maskedSeed;

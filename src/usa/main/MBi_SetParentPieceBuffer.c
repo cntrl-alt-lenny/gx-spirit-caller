@@ -1,7 +1,6 @@
 /* MBi_SetParentPieceBuffer: remembers the buffer and clears it. */
+#include "../game/download_play.h"
 #include <nitro/mi.h>
-
-extern void *gMbParentPieceBuffer;
 
 void MBi_SetParentPieceBuffer(void *buffer) {
     gMbParentPieceBuffer = buffer;

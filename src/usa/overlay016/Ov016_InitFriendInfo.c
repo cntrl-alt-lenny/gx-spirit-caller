@@ -1,7 +1,6 @@
 #include "../game/ov016_core.h"
 
 #define TEXT_LABELS (TEXT_NAME - 10)    /* the code counts from 10 */
-/* The labels of the two levels are longer outside Japan. */
 #define LABEL_COLUMNS_JAPANESE 7
 #define LABEL_COLUMNS 13
 

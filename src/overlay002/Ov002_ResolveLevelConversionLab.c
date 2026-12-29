@@ -42,8 +42,8 @@ int Ov002_ResolveLevelConversionLab(Ov002Effect *effect, Ov002Effect *previous) 
         } else {
             card = &DUEL.players[effect->player & 1].hand[EFFECTS.targetIndex];
             copy = COPY_AT(card);
-            Ov002_QueueRemoveSlotEffectForCopy(copy, effect->id, 1);
-            Ov002_QueueAddSlotEffectForCopy(copy, effect->id, 1, (u16)roll);
+            Ov002_QueueRemoveCopyEffect(copy, effect->id, 1);
+            Ov002_QueueAddCopyEffect(copy, effect->id, 1, (u16)roll);
         }
         return 0;
     }

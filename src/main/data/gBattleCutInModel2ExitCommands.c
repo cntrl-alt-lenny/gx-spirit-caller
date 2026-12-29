@@ -1,6 +1,5 @@
+#include "game/duel_scripts.h"
 #include "game/script_commands.h"
-
-extern int gBattleCutInModel2StopCommands;
 
 u32 gBattleCutInModel2ExitCommands[] = {
     SC_WAIT_UNTIL(OPERAND_NUMBER, SC_EQ, 3, 4),

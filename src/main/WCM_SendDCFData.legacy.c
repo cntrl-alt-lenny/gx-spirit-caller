@@ -1,3 +1,4 @@
+#include "game/wcm_state.h"
 #include "game/wireless_mutex.h"
 
 #include <nitro/os_irq.h>
@@ -8,8 +9,6 @@
 
 #include "game/library_objects.h"
 
-extern WcmCpsifWork gWcmCpsifWork;
-extern char gWCM_SendDcfThreadQueue[];
 extern void WcmCpsifWmCallback(union WmEvent *e);
 extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
 

@@ -7,7 +7,7 @@ int Ov002_AiRepliesWithAquaChorus(Ov002Effect *effect) {
 
     for (slot = 0; slot < MONSTER_SLOTS; slot++) {
         if (SLOT(effect->player, slot).card.id != 0 && SLOT(effect->player, slot).faceUp != 0) {
-            if (Ov002_CountOtherFaceUpMonstersWithSameId(effect->player, slot) > 0) {
+            if (Ov002_CountOtherFaceUpMonstersWithSameName(effect->player, slot) > 0) {
                 return 1;
             }
         }

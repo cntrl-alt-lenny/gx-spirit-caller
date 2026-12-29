@@ -12,7 +12,7 @@ void Ov002_QueueSetFieldSpell(int cardId) {
     int player, slot, i;
 
     Ov002_QueueCommand(DUEL_CMD_SET_FIELD_SPELL, cardId, 1, 0);
-    if (Ov002_IsFieldSpell(UMI) == 0) {
+    if (Ov002_IsCurrentFieldSpell(UMI) == 0) {
         return;
     }
     if (Card_HasSameName(cardId, UMI) != 0) {
@@ -23,7 +23,7 @@ void Ov002_QueueSetFieldSpell(int cardId) {
         for (slot = FIRST_BACK_ROW; slot <= FIELD_SLOT; slot++) {
             if (SLOT(player, slot).card.id == TORNADO_WALL && SLOT(player, slot).active != 0 &&
                     !((SLOT(player, slot).flags >> 6) & 1)) {
-                Ov002_DestroySlotByCardId(player, slot, 0, 0);
+                Ov002_DestroySlotBySourceId(player, slot, 0, 0);
             }
         }
     }

@@ -1,7 +1,6 @@
+#include "game/script_assets.h"
+#include "game/list_scripts.h"
 #include "game/script_commands.h"
-
-extern ScriptSpriteData gTrunkSprites[];
-extern u32 gOv006_DialogSpriteVisibilityLoop[];
 
 u32 gOv006_DialogSpriteCommands0[7] = {
     SC_SCREEN(OPERAND_NUMBER, 1),

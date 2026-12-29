@@ -17,7 +17,7 @@
 #include "../game/shop_stock.h"
 #include "../game/text.h"
 #include "../game/duelist.h"
-#include "game/card_files.h"
+#include "../game/card_files.h"
 #include "scene2d.h"
 #include <nitro/g3.h>
 #include <nnsys/g3d_glb.h>
@@ -73,22 +73,17 @@ enum {
     STEP_ROOM_SCRIPT
 };
 
-/* Something that overlay 0 calls once a frame, if it is active. */
-typedef struct Ov000Button {
-    u32 flags;
-    int unk04, unk08, unk0c;
-    void (*callback)(struct Ov000Button *task);
-} Ov000Task;                        /* 0x14 bytes */
+#include "ov000_core.h"
 
 typedef struct {
     char pad000[0x70];
     Allocator allocator;            /* 0x070: also gOv013_Allocator */
     char pad080[0xa4];
-    Ov000Task tasks[1];             /* 0x124 */
+    Ov000Button tasks[1];             /* 0x124 */
     char pad138[4];
     int scrollX, scrollY;           /* 0x13c: of BG1 of both screens */
     char pad144[0xc];
-    int unk150;                     /* how to load newBackground */
+    int backgroundLoadMode;     /* 1 loads 64 x 64 with the normal palette, else extended */
     u32 roomObject : 4, : 28;       /* 0x154: from the room: bed, closet, ... from 1 */
     u32 timer : 8, waitTimer : 8, storyShown : 1, : 15;     /* 0x158 */
     u32 : 16, step : 8, : 8;        /* 0x15c */
@@ -102,7 +97,7 @@ typedef struct {
     u32 cameBack : 1, : 31;         /* 0x17c: from a scene that began here, like the shop */
     char pad180[4];
     char menuText[0x84];            /* 0x184: also gOv013_MenuText; the size is not certain */
-    void *unk208;                   /* freed at the end; not set here */
+    void *optionalBlock;
     void *newBackground;            /* 0x20c: for the next vertical blank; not set here */
     char pad210[0x388];
 } AcademyWork;                      /* 0x598 bytes */
@@ -134,23 +129,17 @@ typedef struct {
     char *paths[2];
 } BackgroundPaths;
 typedef struct {
-    int unk00[8];
+    unsigned int unk00, unk04, unk08, unk0c, unk10;
+    unsigned char unk14[6];
+    unsigned char outlines[6];
     BackgroundPaths backgrounds;    /* 0x20 */
-    int unk28[15];
+    unsigned int unk28[3];
+    const char *roomFiles[12];
 } AcademyFiles;
 extern const AcademyFiles gOv013_AcademyFiles;
 
 /* The menus of the objects in the player's room. */
-typedef struct {
-    signed int size : 8;            /* as for Ov000_OpenMenu; -1: no menu */
-    signed int heading : 8;         /* TEXT_ROOM_HEADINGS + this */
-    signed int choices : 8;         /* TEXT_ROOM_CHOICES + this */
-    signed int : 8;
-} RoomMenu;
-typedef struct {
-    RoomMenu menus[6];
-} RoomMenus;
-extern RoomMenus gOv013_RoomMenus;
+#include "ov013_room_menus.h"
 
 /* The steps, in order. */
 extern int Ov013_InitAcademy(void);
@@ -160,7 +149,7 @@ extern int Ov013_FinishAcademy(void);
 extern void Ov013_FreeAcademy(void);
 
 extern void Ov013_OnVBlank(void);
-extern void Ov013_FreeOptionalWorkBlock(void);          /* frees AcademyWork.unk208 */
+extern void Ov013_FreeOptionalWorkBlock(void);          /* frees AcademyWork.optionalBlock */
 extern void Ov013_LoadNewBackground(void);
 extern void Ov013_LoadBackgrounds(int unused);
 extern void Ov013_ScrollBackgrounds(void);
@@ -215,12 +204,6 @@ extern char *STD_ConcatenateString(char *dst, const char *src); /* adds to a str
 #define REG_SWAP_BUFFERS (*(volatile u32 *)0x04000540)
 #define REG_VIEWPORT (*(volatile u32 *)0x04000580)
 
-/* Overlay 0; 0x40 of these flags is not known. */
-extern struct {
-    char pad000[0x140];
-    u32 flags;
-} gOv000_DefaultCamera;
-
 /* Screens are 0 (main engine, here the lower one) and 1. */
 extern void Ov000_InitScreens(void);          /* starts what is below, up to Ov000_UpdateScreens */
 extern void Ov000_ShowPlanes(int screen, int planes);    /* shows layers */
@@ -265,7 +248,7 @@ extern int Ov000_IsScriptDone(void);           /* no script runs */
 extern void Ov000_UpdateStory(void);          /* one frame of the script and the window */
 extern char *Ov000_FillInNames(char *text);   /* a copy with the names filled in */
 extern void Ov000_SetScriptMenuBack(u32 back);
-extern void Ov000_SendPortraits(void);
+extern void Ov000_SendPortraitPalettes(void);
 extern void Ov000_SetPlace(u32 place);
 extern void Ov000_PlayPlaceMusic(void);          /* the music for the part of the day */
 

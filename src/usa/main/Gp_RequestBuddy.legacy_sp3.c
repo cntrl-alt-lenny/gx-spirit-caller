@@ -1,13 +1,6 @@
+#include "../game/profile_text.h"
 #include "../game/buddy_profiles.h"
 #include "../game/buddy_service.h"
-
-extern char gGpiDisconnectedError[];
-extern char gGpi_SessKeyKey[];    /* \sesskey\ */
-extern char gGpFinalTag[];    /* \final\ */
-extern char gGpInvalidReasonError[];
-extern char gGpAddBuddyCommand[];    /* \addbuddy\ */
-extern char gGpNewProfileIdKey[];    /* \newprofileid\ */
-extern char gGpiReasonKey[];    /* \reason\ */
 
 /* Asks the player with this profile to become a buddy. `reason` is a text for them; its
  * backslashes become slashes. */

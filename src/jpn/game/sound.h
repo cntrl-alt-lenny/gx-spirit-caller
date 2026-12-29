@@ -13,7 +13,6 @@
 
 /* A built sound number: the index in SoundDef, the kind in bits 20 to 23, and these bits. */
 #define SOUND_ID_EFFECT       0x1000000
-#define SOUND_ID_EFFECT_MARKED 0x2000000    /* an effect whose SoundDef has attr bit 0x80 */
 #define SOUND_ID_BUILT        0x8000000
 #define SOUND_ID_KIND(id)     (((id) >> 20) & 0xf)
 enum {
@@ -25,42 +24,26 @@ enum {
     SOUND_KIND_GROUP = 10
 };
 
-/* Numbers that mean several entries at once (Sound_RequestPauseOrResume). */
-enum {
-    SOUND_ALL_BUT_EFFECTS = 0x8f00000,
-    SOUND_ALL_UNMARKED_EFFECTS = 0x8f00001,
-    SOUND_ALL_MARKED_EFFECTS = 0x8f00002,
-    SOUND_ALL_EFFECTS = 0x8f00003,
-    SOUND_ALL = 0x8f00004
-};
-
 /* One sound of the game's own table (gSoundDefs). */
 typedef struct {
-    unsigned char unk0;
+    unsigned char priority;
     unsigned char kind;             /* 0x1: low 4 bits SOUND_KIND_... */
     unsigned short arcNo;           /* 0x2: number in the archive, by kind */
     unsigned short bankNo;          /* 0x4 */
     unsigned char param;
     unsigned char attr;             /* 0x7 */
-    unsigned char unk8[4];
+    unsigned char limit, variations, group, unk0b;
 } SoundDef;                         /* 0xc bytes */
 
 /* ---- Ramps: values that move to a target, one step each update ---- */
 
 #include "sound_ramp.h"
 
-/* The track volumes of one of the first four entries (gSoundTrackFades). */
-typedef struct {
-    unsigned short activeMask;      /* one bit per track that is ramping */
-    unsigned short unk2;
-    SoundShortRamp track[16];
-} SoundTrackRamps;                  /* 0x84 bytes */
+#include "../game/track_ramps.h"
 
 /* ---- The playing sounds (gSoundEntries) ---- */
 
 #include "sound_entry.h"
-
-#define SOUND_ENTRY_COUNT 28
 
 enum {
     SOUND_ENTRY_PAUSED = 0x1,
@@ -72,16 +55,6 @@ enum {
 };
 
 #define SOUND_PAUSE 0x1             /* mode of Sound_SetEntryPause: without it, resume */
-
-/* The start of gSound; only what the files with this header use. */
-typedef struct {
-    unsigned char unk00[0x12];
-    unsigned short flags;           /* 0x12: SOUND_SYSTEM_... */
-    unsigned char unk14[0x38];
-    int *sizeTable;                 /* 0x4c: see Sound_GetTableValueOrAccumulatedOffset */
-} SoundSystem;
-
-#define SOUND_SYSTEM_ENABLED 0x4000 /* (guess) requests are accepted */
 
 /* ---- The archive's information records ---- */
 
@@ -106,7 +79,7 @@ typedef struct {
 
 typedef struct {
     unsigned int fileId;
-    unsigned char unk4;
+    unsigned char volume;
 } SoundStrmInfo;
 
 typedef struct {
@@ -192,7 +165,6 @@ typedef struct SoundReadSlot {
 
 /* ---- Loading a sound ---- */
 
-
 #define SOUND_LOAD_REQUEST_COUNT 32
 
 enum {
@@ -231,7 +203,7 @@ typedef struct {
 typedef struct {
     unsigned char unk00[0x18];
     unsigned char waveType;         /* 0x18 */
-    union { unsigned char unk19, loop; };
+    unsigned char loop;
     unsigned char channelCount;     /* 0x1a */
     unsigned char unk1b;
     unsigned short sampleRate;      /* 0x1c */
@@ -248,14 +220,15 @@ typedef struct {
 
 #define SOUND_STREAM_HEADER_SIZE 0x40
 
-/* A place in a stream. A player's state memory starts with two of them. */
+#include "game/adpcm_state.h"
+
 typedef struct SoundStreamChannel {
-    short sample;
-    unsigned char index, sub;
+    union { AdpcmState adpcm; unsigned int adpcmWord; };
     unsigned int offset;
     unsigned short filled, block;
 } SoundStreamChannel;
 
+/* A place in a stream. A player's state memory starts with two of them. */
 typedef struct SoundStreamCursor {
     union { unsigned int pos; int samplePosition; };
     short blockCount;              /* 0x4 */
@@ -263,13 +236,15 @@ typedef struct SoundStreamCursor {
     union {
         SoundStreamChannel channels[2];
         struct {
-            unsigned char unk08[3];
-            unsigned char unk0b;
+            short sample0;
+            unsigned char index0;
+            unsigned char sub0;
             unsigned int pos0;              /* 0x0c: per channel */
             unsigned short filled0;         /* 0x10: PCM samples, per channel */
             unsigned short block0;          /* 0x12: 0xffff: none (guess) */
-            unsigned char unk14[3];
-            unsigned char unk17;
+            short sample1;
+            unsigned char index1;
+            unsigned char sub1;
             unsigned int pos1;              /* 0x18 */
             unsigned short filled1;         /* 0x1c */
             unsigned short block1;          /* 0x1e */
@@ -279,8 +254,7 @@ typedef struct SoundStreamCursor {
 
 typedef struct SoundAdpcmSlot {
     int key;
-    short value;
-    unsigned char extra, sub;
+    union { AdpcmState adpcm; unsigned int adpcmWord; };
 } SoundAdpcmSlot;
 
 typedef struct SoundStreamData {
@@ -291,10 +265,7 @@ typedef struct SoundStreamData {
 typedef struct SoundStreamPlayer {
     struct SoundStreamPlayer **owner;   /* 0x00: the variable that holds this player */
     unsigned char strm[0x5c];       /* 0x04: the library's stream */
-    union {
-        struct { int unk60, unk64; };
-        int romBase[2];
-    };
+    int romBase[2];
     unsigned int pos;               /* 0x68: start in ms, then the archive offset of the file */
     int channelOffset;              /* 0x6c: from the first channel's data to the second's */
     unsigned int end;               /* 0x70: in samples */
@@ -317,14 +288,14 @@ typedef struct SoundStreamPlayer {
     unsigned char hwChannel[2];     /* 0xae: 0xff: none */
     unsigned short flags;           /* 0xb0: SOUND_STREAM_... */
     unsigned short blockSamples;    /* 0xb2 */
-    union { unsigned short unkb4, nextAdpcmSlot; };  /* low four bits index SoundStreamData.slots */
+    unsigned short nextAdpcmSlot;  /* low four bits index SoundStreamData.slots */
     unsigned short blockStep;       /* 0xb6: how far one block moves the position */
     unsigned short channelCount;    /* 0xb8 */
     short queuedCount;              /* 0xba: nodes waiting in gSoundStreamPendingRequests */
     unsigned char playerNo;         /* 0xbc */
-    union { unsigned char unkbd, archiveVolume; };
+    unsigned char archiveVolume;
     unsigned char sampleBytes;      /* 0xbe: Sound_ReadStreamPcm */
-    union { unsigned char unkbf, decodeAdpcm; };
+    unsigned char decodeAdpcm;
     signed char endCountdown;       /* 0xc0 */
     unsigned char isReady;          /* 0xc1 */
     unsigned char unkc2;
@@ -360,9 +331,6 @@ typedef struct SoundStreamNode {
 
 /* ---- Data ---- */
 
-extern SoundEntry gSoundEntries[SOUND_ENTRY_COUNT];
-extern SoundSystem gSound;
-extern SoundTrackRamps gSoundTrackFades[];
 extern SoundWaveArcEntry *gSoundWaveArcEntries;
 extern SoundDef *gSoundDefs;
 extern unsigned short *gSoundBankFreeSizesIn32ByteUnits;       /* per bank: room for its waves, in 32 bytes */
@@ -381,7 +349,6 @@ extern SoundReadSlot gSoundReadSlots[6];
 /* ---- Functions ---- */
 
 SoundEntry *Sound_FindEntry(int id);
-int Sound_SetEntryPause(SoundEntry *entry, int mode, int pauseFrames, int unk30, int resumeFrames);
 
 SoundArcBlock *Sound_FindArchiveBlock(int id);
 void *Sound_AllocateArchiveBlock(void *heap, int size, int alignment);
@@ -393,7 +360,7 @@ void *Sound_LoadArchiveFile(int fileId, int type, int flags);
 int Sound_LoadStreamHeader(SoundStreamPlayer *player, int soundNo, int flags);
 void Sound_AddBlockReference(SoundArcBlock *block);
 void Sound_ReleaseArchiveBlock(SoundArcBlock *block);
-void Sound_ReleaseArchiveRef(SoundLoadRequest *request);
+void Sound_ReleaseBankWorkReference(SoundLoadRequest *request);
 void Sound_ReleaseArchiveBlocks(SoundLoadRequest *request);
 void Sound_SelectBlockSlot(SoundLoadRequest *request, int index, int soundId);
 SoundLoadRequest *Sound_AcquireDataSlot(int soundId, int unused);
@@ -410,5 +377,7 @@ int Sound_FillStreamBuffer(SoundStreamPlayer *player, void **dest, int index);
 
 extern int Sound_AssignWaveArchive(SoundBankInfo *a, SoundWaveArcInfo *b);
 extern SoundReadSlot *Sound_FindFreeLoadSlot(SoundArcBlock *block);
+
+extern SoundStreamNode gSoundStreamNodes[24];
 
 #endif /* GAME_SOUND_H_ */

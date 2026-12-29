@@ -7,14 +7,14 @@
 typedef struct {
     ScriptBackground *entries;
     int count;
-} Pool;
+} ScriptBackgroundPool;
 
-Pool gScriptBackgroundPool = { 0 };
+ScriptBackgroundPool gScriptBackgroundPool = { 0 };
 
 int Script_InitBackgroundPool(int count) {
-    Pool *pool = &gScriptBackgroundPool;
+    ScriptBackgroundPool *pool = &gScriptBackgroundPool;
 
-    Fill32(0, pool, sizeof(Pool));
+    Fill32(0, pool, sizeof(ScriptBackgroundPool));
     pool->count = count;
     if (pool->entries == 0) {
         int size = pool->count * sizeof(ScriptBackground);
@@ -26,7 +26,7 @@ int Script_InitBackgroundPool(int count) {
 }
 
 int Script_FreeBackgroundPool(void) {
-    Pool *pool = &gScriptBackgroundPool;
+    ScriptBackgroundPool *pool = &gScriptBackgroundPool;
     int i;
 
     for (i = 0; i < pool->count; i++) {
@@ -44,7 +44,7 @@ int Script_FreeBackgroundPool(void) {
 }
 
 ScriptBackground *Script_CreateBackground(const void *value) {
-    Pool *pool = &gScriptBackgroundPool;
+    ScriptBackgroundPool *pool = &gScriptBackgroundPool;
     ScriptBackground *slot;
     int i;
 

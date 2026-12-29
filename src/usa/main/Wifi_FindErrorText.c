@@ -1,4 +1,4 @@
-/* Match the absolute error code and return the first matching index, or -1. */
+/* Match the type and absolute code. Index 12 accepts all remaining errors. */
 
 #include "../game/wifi_error.h"
 

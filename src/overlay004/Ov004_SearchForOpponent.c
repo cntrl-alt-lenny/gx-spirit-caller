@@ -1,12 +1,6 @@
+#include "game/ov004_strings.h"
 #include "ov004_wifi_task.h"
 
-/* The names of the keys, */
-extern char gOv004_KeyGameLevel[];
-extern char gOv004_KeyGameType[], gOv004_KeyWorldType[];
-extern char gOv004_KeyLimitOff[], gOv004_KeyAllWorld[];
-/* and the parts of the filter: "game_type = '%d'" and what follows it. */
-extern char gOv004_FilterGameType[], gOv004_FilterWorldType[], gOv004_FilterMyWorld[];
-extern char gOv004_FilterAllWorld[], gOv004_FilterLimitOff[];
 #define FIRST_DUEL_TYPE 1000
 
 static inline int GetLevelKey(int isAnyLevel, int level) {

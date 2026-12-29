@@ -1,88 +1,89 @@
-/* The functions of the Wi-Fi connection, by state. */
-extern char Ov004_SayUserInfoErased;
-extern char Ov004_ShowEsrbNotice;
-extern char Ov004_AskToSaveUserInfo;
-extern char Ov004_CheckConsole;
-extern char Ov004_SayUserInfoDiffers;
-extern char Ov004_AskToUpdate;
-extern char Ov004_SayFriendCodeChanges;
-extern char Ov004_AskAgainToUpdate;
-extern char Ov004_AskToConnect;
-extern char Ov004_ConnectToWifi;
-extern char Ov004_ConnectFirstTime;
-extern char Ov004_SaveUserInfo;
-extern char Ov004_SayUserInfoSaved;
-extern char Ov004_WaitThenLeave;
-extern char Ov004_WaitEightFramesThenLeave;
-extern char Ov004_StartLogin;
-extern char Ov004_WaitForLogin;
-extern char Ov004_SayNameRefused;
-extern char Ov004_FormatFriendCode;
-extern char Ov004_WifiUnused19;
-extern char Ov004_WifiUnused20;
-extern char Ov004_WifiUnused21;
-extern char Ov004_WifiUnused22;
-extern char Ov004_UpdateFriends;
-extern char Ov004_WaitForSearchMenu;
-extern char Ov004_SayNoFriends;
-extern char Ov004_WifiUnused26;
-extern char Ov004_SearchForOpponent;
-extern char Ov004_WaitForFriend;
-extern char Ov004_WaitForFriendChoice;
-extern char Ov004_ConnectToFriend;
-extern char Ov004_SayCancelled;
-extern char Ov004_ExchangeWithOpponent;
-extern char Ov004_ExchangeForNextDuel;
-extern char Ov004_Disconnect;
-extern char Ov004_Wait;
-extern char Ov004_AskToDisconnect;
-extern char Ov004_LeaveForDuel;
-extern char Ov004_WaitThenGoToMenu;
-extern char Ov004_HandleError;
-extern char Ov004_HandleFatalError;
-extern char Ov004_LeaveWifi;
+#include "../ov004_wifi_task.h"
 
-void *gOv004_WifiStates[42] = {
-    &Ov004_SayUserInfoErased,
-    &Ov004_ShowEsrbNotice,
-    &Ov004_AskToSaveUserInfo,
-    &Ov004_CheckConsole,
-    &Ov004_SayUserInfoDiffers,
-    &Ov004_AskToUpdate,
-    &Ov004_SayFriendCodeChanges,
-    &Ov004_AskAgainToUpdate,
-    &Ov004_AskToConnect,
-    &Ov004_ConnectToWifi,
-    &Ov004_ConnectFirstTime,
-    &Ov004_SaveUserInfo,
-    &Ov004_SayUserInfoSaved,
-    &Ov004_WaitThenLeave,
-    &Ov004_WaitEightFramesThenLeave,
-    &Ov004_StartLogin,
-    &Ov004_WaitForLogin,
-    &Ov004_SayNameRefused,
-    &Ov004_FormatFriendCode,
-    &Ov004_WifiUnused19,
-    &Ov004_WifiUnused20,
-    &Ov004_WifiUnused21,
-    &Ov004_WifiUnused22,
-    &Ov004_UpdateFriends,
-    &Ov004_WaitForSearchMenu,
-    &Ov004_SayNoFriends,
-    &Ov004_WifiUnused26,
-    &Ov004_SearchForOpponent,
-    &Ov004_WaitForFriend,
-    &Ov004_WaitForFriendChoice,
-    &Ov004_ConnectToFriend,
-    &Ov004_SayCancelled,
-    &Ov004_ExchangeWithOpponent,
-    &Ov004_ExchangeForNextDuel,
-    &Ov004_Disconnect,
-    &Ov004_Wait,
-    &Ov004_AskToDisconnect,
-    &Ov004_LeaveForDuel,
-    &Ov004_WaitThenGoToMenu,
-    &Ov004_HandleError,
-    &Ov004_HandleFatalError,
-    &Ov004_LeaveWifi,
+extern int Ov004_SayUserInfoErased(WifiTask *task);
+extern int Ov004_ShowEsrbNotice(WifiTask *task);
+extern int Ov004_AskToSaveUserInfo(WifiTask *task);
+extern void Ov004_CheckConsole(WifiTask *task);
+extern int Ov004_SayUserInfoDiffers(WifiTask *task);
+extern int Ov004_AskToUpdate(WifiTask *task);
+extern int Ov004_SayFriendCodeChanges(WifiTask *task);
+extern int Ov004_AskAgainToUpdate(WifiTask *task);
+extern int Ov004_AskToConnect(WifiTask *task);
+extern int Ov004_ConnectToWifi(WifiTask *task);
+extern void Ov004_ConnectFirstTime(WifiTask *task);
+extern void Ov004_SaveUserInfo(WifiTask *task);
+extern void Ov004_SayUserInfoSaved(WifiTask *task);
+extern void Ov004_WaitThenLeave(WifiTask *task);
+extern void Ov004_WaitForLeaveDelay(WifiTask *task);
+extern void Ov004_StartLogin(WifiTask *task);
+extern void Ov004_WaitForLogin(WifiTask *task);
+extern void Ov004_SayNameRefused(WifiTask *task);
+extern void Ov004_FormatFriendCode(WifiTask *task);
+extern void Ov004_WifiUnused19(void);
+extern void Ov004_WifiUnused20(void);
+extern void Ov004_WifiUnused21(void);
+extern void Ov004_WifiUnused22(void);
+extern void Ov004_UpdateFriends(WifiTask *task);
+extern void Ov004_WaitForSearchMenu(WifiTask *task);
+extern int Ov004_SayNoFriends(WifiTask *task);
+extern void Ov004_WifiUnused26(void);
+extern void Ov004_SearchForOpponent(WifiTask *task);
+extern void Ov004_WaitForFriend(WifiTask *task);
+extern void Ov004_WaitForFriendChoice(WifiTask *task);
+extern void Ov004_ConnectToFriend(WifiTask *task);
+extern void Ov004_SayCancelled(WifiTask *task);
+extern void Ov004_ExchangeWithOpponent(WifiTask *task);
+extern void Ov004_ExchangeForNextDuel(WifiTask *task);
+extern void Ov004_Disconnect(WifiTask *task);
+extern void Ov004_Wait(WifiTask *task);
+extern void Ov004_AskToDisconnect(WifiTask *task);
+extern void Ov004_LeaveForDuelOrDeck(WifiTask *task);
+extern void Ov004_WaitThenGoToMenu(WifiTask *task);
+extern void Ov004_HandleError(WifiTask *task);
+extern void Ov004_HandleFatalError(WifiTask *task);
+extern void Ov004_LeaveWifi(WifiTask *task);
+
+WifiStateHandler gOv004_WifiStates[42] = {
+    { .poll = Ov004_SayUserInfoErased },
+    { .poll = Ov004_ShowEsrbNotice },
+    { .poll = Ov004_AskToSaveUserInfo },
+    { .run = Ov004_CheckConsole },
+    { .poll = Ov004_SayUserInfoDiffers },
+    { .poll = Ov004_AskToUpdate },
+    { .poll = Ov004_SayFriendCodeChanges },
+    { .poll = Ov004_AskAgainToUpdate },
+    { .poll = Ov004_AskToConnect },
+    { .poll = Ov004_ConnectToWifi },
+    { .run = Ov004_ConnectFirstTime },
+    { .run = Ov004_SaveUserInfo },
+    { .run = Ov004_SayUserInfoSaved },
+    { .run = Ov004_WaitThenLeave },
+    { .run = Ov004_WaitForLeaveDelay },
+    { .run = Ov004_StartLogin },
+    { .run = Ov004_WaitForLogin },
+    { .run = Ov004_SayNameRefused },
+    { .run = Ov004_FormatFriendCode },
+    { .unused = Ov004_WifiUnused19 },
+    { .unused = Ov004_WifiUnused20 },
+    { .unused = Ov004_WifiUnused21 },
+    { .unused = Ov004_WifiUnused22 },
+    { .run = Ov004_UpdateFriends },
+    { .run = Ov004_WaitForSearchMenu },
+    { .poll = Ov004_SayNoFriends },
+    { .unused = Ov004_WifiUnused26 },
+    { .run = Ov004_SearchForOpponent },
+    { .run = Ov004_WaitForFriend },
+    { .run = Ov004_WaitForFriendChoice },
+    { .run = Ov004_ConnectToFriend },
+    { .run = Ov004_SayCancelled },
+    { .run = Ov004_ExchangeWithOpponent },
+    { .run = Ov004_ExchangeForNextDuel },
+    { .run = Ov004_Disconnect },
+    { .run = Ov004_Wait },
+    { .run = Ov004_AskToDisconnect },
+    { .run = Ov004_LeaveForDuelOrDeck },
+    { .run = Ov004_WaitThenGoToMenu },
+    { .run = Ov004_HandleError },
+    { .run = Ov004_HandleFatalError },
+    { .run = Ov004_LeaveWifi },
 };

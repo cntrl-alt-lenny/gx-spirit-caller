@@ -1,7 +1,5 @@
+#include "game/ov004_strings.h"
 #include "game/ov004_core.h"
-
-extern char gOv004_PathBgSita1bw[];
-extern char gOv004_PathCommSita_3[];
 
 void Ov004_OpenFriendMenu(void) {
     u16 palette[16];

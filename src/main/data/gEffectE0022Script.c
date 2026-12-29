@@ -3,7 +3,6 @@
 #include "game/script_commands.h"
 
 #include "game/script_fragments.h"
-extern ScriptModelData gEffectModelData[];
 
 SpriteScript_020d0fc0 gEffectE0022Script = {
     SCRIPT_BEGIN,

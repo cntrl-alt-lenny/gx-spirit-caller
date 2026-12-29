@@ -18,7 +18,7 @@ extern int Story_GetPart(void);
 extern int Duelist_IsSpirit(int id);
 extern void SysWork_SetDuelist(int value);
 extern int Spirit_GetEffect(int a);
-extern void SysWork_Clear8E4HighByte(void);
+extern void SysWork_ResetRareDuelistPoints(void);
 extern void *Story_LoadDuelistScript(int a, int b);
 extern void Duelist_GiveCard(Object *obj, int kind);
 extern int Ov000_HasScript(int a, int b, int id, int kind);
@@ -40,7 +40,7 @@ void StoryEvent_HandleMeeting(void) {
     if (W(0x820) & 0x10) {
         Duelist_GiveCard((Object *)(s + 0x810), id);
         Duelist_SetMet(id, 1);
-        SysWork_Clear8E4HighByte();
+        SysWork_ResetRareDuelistPoints();
     } else {
         if (W(0x820) & 0x80) {
             kind = 0;

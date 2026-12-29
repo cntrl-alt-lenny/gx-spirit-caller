@@ -1,26 +1,17 @@
+#include "game/ov002_battle.h"
+#include "game/ov002_effect.h"
 #include "game/ov002_field_counts.h"
 
 typedef unsigned short u16;
-extern char gOv002_Battle[];
 
-struct Self02005ac {
-    u16 f_0;
-    u16 bit0 : 1;
-    u16 : 5;
-    u16 kind : 6;
-    u16 : 4;
-    char _pad[0x14 - 4];
-    int f_14;
-};
-
-int Ov002_CanActivateMagicalArmShield(struct Self02005ac *self) {
-    if (self->kind != 0x12)
+int Ov002_CanActivateMagicalArmShield(Ov002Effect *self) {
+    if (self->event != 0x12)
         return 0;
-    if (self->f_14 == 0)
+    if (self->value == 0)
         return 0;
-    if (*(int *)gOv002_Battle == self->bit0)
+    if (gOv002_Battle.player == self->player)
         return 0;
-    if (Ov002_CountMonsters(self->bit0) == 0)
+    if (Ov002_CountMonsters(self->player) == 0)
         return 0;
-    return Ov002_CountFreeMonsterZonesFor(self, self->bit0) != 0;
+    return Ov002_CountFreeMonsterZonesFor(self, self->player) != 0;
 }

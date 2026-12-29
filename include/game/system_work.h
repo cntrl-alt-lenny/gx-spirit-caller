@@ -54,7 +54,6 @@ typedef struct SavedSystem {
     };
     union {
         u32 flags8d8;
-        struct { u32 unk8d8 : 1, : 31; };
         struct {
             u32 chapterEnabled : 1, : 31;
         };
@@ -76,18 +75,18 @@ typedef struct SavedSystem {
     char pad8ec[8];
     u32 openPlaces;                 /* 0x8f4: bit zero is map place 1 */
     u32 duelistsPlaced : 8;         /* 0x8f8: how many Area_PlaceDuelists put on the map */
-    u32 unk8f8_8 : 1;               /* set by Story_SetEarlyLighthouseDuelist4Flag */
+    u32 metDuelist4AtLighthouseEarly : 1;
     u32 firstShipMailSent : 1, secondShipMailSent : 1;
     u32 secondShipEnabled : 1, northOpen : 1, : 2, gameCleared : 1, : 3;
     u32 backgroundVariant : 3, : 10;
     int mapMarks;                   /* 0x8fc: bit zero marks place 1 */
     u32 places : 8;                 /* 0x900 */
-    u32 unk900_8 : 1;               /* set by a duel against a spirit */
+    u32 duelledSpirit : 1;
     u32 keepMusic : 2, noFade : 1, noWindow : 1, : 6;
     u32 unk900_19 : 2, unk900_21 : 1, : 2;      /* cleared by StoryEvent_ClearNextSceneAndPlace */
     u32 staysUp : 1, : 3;           /* a guess: the story keeps the player up. No sleep, not sent
                                      * home; the pack shop gets new stock when it is sold out */
-    u32 unk900_28 : 1, : 3;         /* set by Story_DispatchChapter */
+    u32 chapterScriptReady : 1, : 3;
     u32 preLists;
     fx32 playerX, playerY;          /* 0x908 */
     fx32 pointX, pointY;
@@ -98,7 +97,7 @@ typedef struct SavedSystem {
      * number. Story_StartChapterScript calls Story_Advance as it loads a script: that takes one
      * off, or from 2 or 1 sets 1 and advances unless holdPart is set. */
     u32 partStep;
-    union { int unk928, holdPart; };
+    int holdPart;
 } SavedSystem;                      /* 0x92c bytes, at gSave + 0xc */
 
 enum { SHIP_POINTS_DUE = 15 };
@@ -186,7 +185,7 @@ enum {
     CHAR_SECOND_SHIP = 4
 };
 
-extern int MapPlace_GetBit(int place);
+extern int MapPlace_GetBitForPlace(int place);
 extern SavedSystem *GetSystemWork(void);
 #define SAVED_SYSTEM() GetSystemWork()
 #define FIRST_ACADEMY_PLACE 0x75

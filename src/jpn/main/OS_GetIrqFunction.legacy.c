@@ -1,11 +1,10 @@
 /* OS_GetIrqFunction: the callback for the lowest interrupt in `mask`, or 0. */
+#include "../game/irq_control.h"
 #include "../game/irq_callback.h"
-
-extern IrqCallback OSi_IrqCallbackTable[];
 
 IrqCallback OS_GetIrqFunction(unsigned int mask) {
     int index = 0;
-    IrqCallback *entry = OSi_IrqCallbackTable;
+    DtcmIrqHandler *entry = OSi_IrqCallbackTable;
 
     do {
         if (mask & 1) {
@@ -20,6 +19,6 @@ IrqCallback OS_GetIrqFunction(unsigned int mask) {
         index++;
         mask >>= 1;
         entry++;
-    } while (index < 22);
+    } while (index < IRQ_HANDLER_COUNT);
     return 0;
 }

@@ -1,26 +1,7 @@
+#include "game/ov002_slot_rows.h"
 #include "game/ov002_chain.h"
 #include "game/ov002_battle.h"
 #include "game/ov002_counters.h"
-
-typedef struct {
-    u32 val : 13;
-    u32 rest : 19;
-    u32 pad[4];
-} Slot;
-
-typedef struct {
-    u32 hdr[12];
-    Slot slot[1];
-} SideA;
-
-typedef struct {
-    u16 v;
-    u16 pad[9];
-} SlotB;
-
-typedef struct {
-    SlotB slot[1];
-} SideB;
 
 int Ov002_IsOwnSpellCounterSource(Ov002Effect *effect, int side, int idx) {
     char *a;
@@ -30,11 +11,11 @@ int Ov002_IsOwnSpellCounterSource(Ov002Effect *effect, int side, int idx) {
         return 0;
     }
     a = (char *)&gOv002_Duel + (side & 1) * 0x868;
-    if (((SideA *)a)->slot[idx].val == 0) {
+    if (((Ov002Player *)a)->slots[idx].card.id == 0) {
         return 0;
     }
     b = gOv002_Duel_SlotActive + (side & 1) * 0x868;
-    if (((SideB *)b)->slot[idx].v == 0) {
+    if (((Ov002SlotFace *)b)[idx].faceUp == 0) {
         return 0;
     }
     return Ov002_GetSlotSpellCounterCount(side, idx) != 0;

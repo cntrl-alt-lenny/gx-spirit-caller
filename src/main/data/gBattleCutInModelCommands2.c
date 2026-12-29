@@ -1,11 +1,8 @@
+#include "game/duel_scripts.h"
 #include "game/script_assets.h"
 #include "game/script_commands.h"
 
 #include "game/script_fragments.h"
-extern u32 gBattleCutInModel2ExitCommands[];
-extern int gBattleCutInModel2StopCommands;
-extern ScriptModelData gMonplaneModels[];
-extern ScriptModelData gMonplaneGuardModels[];
 
 u32 gBattleCutInModelCommands2[] = {
     SC_WAIT_UNTIL(OPERAND_NUMBER, SC_EQ, 2, 2),

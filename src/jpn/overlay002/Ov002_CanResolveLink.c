@@ -10,7 +10,7 @@ int Ov002_CanResolveLink(Ov002Effect *card) {
     if (card->activationNegated) {
         return 0;
     }
-    if (card->unk5) {
+    if (card->modifiedByReply) {
         return 1;
     }
     if (!Ov002_HasResolveEffectHandler(card)) {

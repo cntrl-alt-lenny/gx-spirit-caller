@@ -1,5 +1,6 @@
 #include "../game/ov006_core.h"
 
+/* Saves the deck as a recipe. */
 int Ov006_SaveRecipe(CardStore *store, int number) {
     Ov006_PackDeck(store);
     Copy32(&store->packed, &store->ownRecipes[number], sizeof(Deck));

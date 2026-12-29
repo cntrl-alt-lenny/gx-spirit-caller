@@ -1,13 +1,9 @@
+#include "game/gt2_data.h"
 #include "game/peer_socket.h"
 #include "game/ipv4.h"
 #include "game/network_text.h"
 
 #include <runtime/stdio.h>
-
-extern char gGt2EndpointFormat[];
-extern char gGt2AddressOnlyFormat[];
-extern int gGt2EndpointBufferIndex;
-extern char gGt2EndpointTextBuffers[2][0x16];
 
 char *Gt2_FormatEndpoint(unsigned int addr, int port, char *buf) {
     InAddr in;

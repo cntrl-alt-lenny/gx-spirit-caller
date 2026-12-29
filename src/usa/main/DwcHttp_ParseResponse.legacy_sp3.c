@@ -1,3 +1,5 @@
+#include "../game/http_data.h"
+#include "../game/dwc_http_data.h"
 #include "../game/buddy_service.h"
 #include "../game/network_text.h"
 
@@ -6,12 +8,6 @@
 #include <nitro/mi.h>
 #include <runtime/string_compare.h>
 #include "../game/dwc_http.h"
-
-extern char gHttpStatusSeparator[]; /* " " */
-extern char gDwcHttpResultKey[]; /* "httpresult" */
-extern char gHttpHeaderSeparator[]; /* ": " */
-extern char gHttpKeyValueSeparator[]; /* "=" */
-extern char gHttpFormFieldSeparator[]; /* "&" */
 
 /* strstr for plain text. */
 #define FIND(s, n) ((char *)strstr((u8 *)(s), (const u8 *)(n)))

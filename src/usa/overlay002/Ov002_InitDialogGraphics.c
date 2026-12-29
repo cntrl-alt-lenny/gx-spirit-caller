@@ -1,8 +1,7 @@
+#include "../game/ov002_strings.h"
 #include "../game/ov002_tables.h"
 #include "../game/ov002_dialog.h"
 #include "../game/scene2d.h"
-
-extern char gOv002_DialogSpritesPath[], gOv002_DialogTextColoursPath[];
 
 /* Closes the dialogue and loads its graphics. Of the files in the table only the palettes
  * are loaded, for both layers. */
@@ -13,8 +12,8 @@ void Ov002_InitDialogGraphics(Ov002Dialog *dialog) {
     void *file;
 
     dialog->active = 0;
-    dialog->entries = 0;
-    dialog->cardIds = 0;
+    dialog->list.entries = 0;
+    dialog->list.cardIds = 0;
     dialog->options = 0;
     for (j = 0; j < 3; j++) {
         dialog->buttons[j].active = 0;

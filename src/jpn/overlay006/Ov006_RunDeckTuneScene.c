@@ -6,9 +6,6 @@ enum {
     STEP_INIT, STEP_FINISH, STEP_OPEN_CARDS, STEP_CLOSE_CARDS, STEP_CARDS, STEP_END
 };
 
-extern CardScene gOv006_DeckTune;
-extern SceneStep gOv006_DeckTuneSteps[];
-
 int Ov006_RunDeckTuneScene(void) {
     SceneStep step = gOv006_DeckTuneSteps[gOv006_DeckTune.step];
 
@@ -27,7 +24,7 @@ int Ov006_InitDeckTune(void) {
     GameText_Load(gSave.language);
     Text_LoadFonts(FONTS);
     Text_LoadFontsTo(FONT_IN_MEMORY, gOv006_FontMemory, FONT_MEMORY_SIZE);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     Ov006_InitStoreForDeckTune(&gOv006_CardStore);
     Sound_PlayMusic(MUSIC, 1, 0, -1);
     gOv006_DeckTune.step = STEP_OPEN_CARDS;

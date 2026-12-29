@@ -7,7 +7,7 @@ int Ov002_ResolveMagicalBlast(Ov002Effect *effect, Ov002Effect *previous) {
         if (Ov002_SlotHasEffect(effect->player, PLAYER_EFFECTS, 0x14c4) != 0) {
             return 0;
         }
-        Ov002_AddPlayerEffect(effect->player, 0x14c4, 1, 0);
+        Ov002_QueueAddPlayerEffect(effect->player, 0x14c4, 1, 0);
     }
     return Ov002_ResolveRecoverSelfFromGrave(effect, previous);
 }

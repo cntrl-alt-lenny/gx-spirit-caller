@@ -57,24 +57,8 @@
   },
   {
     "module": "main",
-    "name": "gDwcApSocketSettings",
-    "addr": "0x0219d9c0",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "main",
     "name": "gSoclPollSleepTime",
     "addr": "0x0219ecdc",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "main",
-    "name": "gCPS_StopMaintenance",
-    "addr": "0x0219ef10",
     "eur_kind": "bss",
     "usa_kind": "bss",
     "jpn_kind": "bss"
@@ -188,22 +172,6 @@
     "name": "gOv013_PathShopTome",
     "addr": "0x021cbb20",
     "eur_kind": "data",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov017",
-    "name": "gOv017_NcerPath",
-    "addr": "0x021b8794",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov017",
-    "name": "gOv017_Player",
-    "addr": "0x021b8894",
-    "eur_kind": "bss",
     "usa_kind": "bss",
     "jpn_kind": "bss"
   },

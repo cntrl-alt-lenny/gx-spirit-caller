@@ -11,5 +11,5 @@ int Ov002_GetDisplayedListCardFlags(Ov002Dialog *dialog, int index) {
     case DIALOG_DECLARE_MONSTER:
         return 0;
     }
-    return Ov002_GetListCardDisplayFlags(dialog->entries[index]);
+    return Ov002_GetListCardDisplayFlags(dialog->list.entries[index].word);
 }

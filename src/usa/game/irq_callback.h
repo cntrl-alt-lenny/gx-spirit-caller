@@ -11,6 +11,7 @@ typedef void (*IrqCallback)(void *arg);
 /* The initial handlers take no argument. OS_SetIrqFunction also accepts callbacks. */
 typedef void (*DtcmIrqHandler)();
 enum { IRQ_HANDLER_COUNT = 22 };
+extern DtcmIrqHandler OSi_IrqCallbackTable[IRQ_HANDLER_COUNT];
 
 typedef struct {
     IrqCallback callback;
@@ -21,9 +22,10 @@ typedef struct {
 extern IrqCallbackInfo gOsiDmaTimerCallbacks[8];
 extern unsigned short gOsiDmaTimerIrqBits[8];
 
-/* The interrupts that have come, one bit each, for OS_WaitIrq. Near the end of the fast data memory
- * (DTCM), which starts at gDtcmStart. */
+/* The first 16 bytes of DTCM hold signed step index changes for the ADPCM decoder. */
 extern unsigned char gDtcmStart[];
+
+/* Pending interrupts for OS_WaitIrq, one bit each, near the end of DTCM. */
 #define IRQ_CHECK_FLAGS (*(unsigned int *)((unsigned int)gDtcmStart + 0x3ff8))
 
 extern void OSi_EnterTimerCallback(unsigned long timer, IrqCallback callback, void *arg);

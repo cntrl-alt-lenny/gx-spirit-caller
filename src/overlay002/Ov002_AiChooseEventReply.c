@@ -1,10 +1,8 @@
+#include "game/ov002_card_tables.h"
+#include "game/ov002_values.h"
 #include "game/ov002_ai.h"
 #include "game/ov002_ai_event.h"
 #include "game/ov002_prediction.h"
-
-extern const unsigned short gOv002_AiAttackReplyCardIds[];
-extern const unsigned short gOv002_AiDamageStepReplyCards[];
-extern const Ov002AiRule gOv002_AiEventReplyCards[];
 
 int Ov002_AiChooseEventReply(int player, Ov002Effect *previous) {
     Ov002AiRule rule;
@@ -35,7 +33,7 @@ int Ov002_AiChooseEventReply(int player, Ov002Effect *previous) {
             break;
         }
     }
-    entry = gOv002_AiEventReplyCards;
+    entry = (const Ov002AiRule *)gOv002_AiEventReplyCards;
     for (i = 0; i < 202; i++, entry++) {
         if (Ov002_AiTryReplyCard(player, entry, previous)) {
             return 1;

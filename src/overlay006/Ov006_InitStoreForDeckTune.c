@@ -1,6 +1,6 @@
+#include "game/ov006_strings.h"
 #include "game/ov006_core.h"
 
-extern char gOv006_PathDeckSS9801[], gOv006_PathDeckSS9802[];
 enum { TEXT_DECK_NAME = 1158 };
 
 /* The first of the two decks is the deck, the second one is the trunk. */

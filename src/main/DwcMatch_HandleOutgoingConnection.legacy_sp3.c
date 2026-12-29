@@ -1,3 +1,4 @@
+#include "game/dwc_match_data.h"
 #include "game/dwc_peers.h"
 #include "game/peer_socket.h"
 #include <nitro/os_format.h>
@@ -8,7 +9,6 @@
 extern int Dwc_FindFreeConnectionSlot(void);                   /* a free connection slot, or -1 */
 extern struct Gt2Connection **Dwc_GetConnectionSlot(int slot);            /* the slot's connection */
 extern DwcConnectionInfo *Dwc_GetConnectionInfo(int slot); /* the slot's connection data */
-extern char gDwcMatchNumberFormat[]; /* "%u" */
 
 /* Retry a timeout up to five times. Ignore duplicate addresses and register successful peers. */
 void DwcMatch_HandleOutgoingConnection(Gt2Connection *connection, int result, void *message,

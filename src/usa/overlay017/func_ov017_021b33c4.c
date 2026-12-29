@@ -11,13 +11,6 @@
 #define TOP_ROWS 7
 #define BOTTOM_ROWS 9
 
-typedef struct {
-    int cards[SPIRITS + 1];
-} SpiritCards;
-
-extern char gOv017_PathClosetSitaAlpha[];
-extern const SpiritCards gOv017_StatusSpiritCards;
-
 /* Draws the status: points, spirit, and the two levels with what is missing to the next one. When
  * there is a new title, opens a dialog instead. */
 void Ov017_ShowStatus(ClosetMenu *unused0) {
@@ -70,7 +63,7 @@ void Ov017_ShowStatus(ClosetMenu *unused0) {
 
         map = G2S_GetBG1ScrPtr() + MAP_AT(3, 1);
         tile = TOP_LABELS_TILE;
-        MIi_CpuClearFast(0, Vram_GetBankBaseE() + TOP_LABELS_TILE * TILE_SIZE,
+        MIi_CpuClearFast(0, Vram_GetSubBg1TileBase() + TOP_LABELS_TILE * TILE_SIZE,
             LABEL_COLUMNS * TOP_ROWS * TILE_SIZE);
         Text_InitArea(&gTextState, LABEL_COLUMNS, TOP_ROWS);
         for (row = 0; row < TOP_ROWS; row++) {
@@ -82,9 +75,9 @@ void Ov017_ShowStatus(ClosetMenu *unused0) {
         }
     }
     Text_DrawWithOutline(&gTextState, GameText_Get(TEXT_YOUR_DP),
-        Vram_GetBankBaseE() + TOP_LABELS_TILE * TILE_SIZE, 2, 2, 12);
+        Vram_GetSubBg1TileBase() + TOP_LABELS_TILE * TILE_SIZE, 2, 2, 12);
     Text_DrawWithOutline(&gTextState, GameText_Get(TEXT_SPIRIT),
-        Vram_GetBankBaseE() + TOP_LABELS_TILE * TILE_SIZE, 2, 26, 12);
+        Vram_GetSubBg1TileBase() + TOP_LABELS_TILE * TILE_SIZE, 2, 26, 12);
     {
         u16 *map;
         int row, tile, column;
@@ -92,7 +85,7 @@ void Ov017_ShowStatus(ClosetMenu *unused0) {
         map = G2S_GetBG1ScrPtr() + MAP_AT(3, 8);
         tile = BOTTOM_LABELS_TILE;
         /* Twice as much as the labels need. */
-        MIi_CpuClearFast(0, Vram_GetBankBaseE() + BOTTOM_LABELS_TILE * TILE_SIZE, 0x1200);
+        MIi_CpuClearFast(0, Vram_GetSubBg1TileBase() + BOTTOM_LABELS_TILE * TILE_SIZE, 0x1200);
         Text_InitArea(&gTextState, LABEL_COLUMNS, BOTTOM_ROWS);
         for (row = 0; row < BOTTOM_ROWS; row++) {
             for (column = 0; column < LABEL_COLUMNS; column++) {
@@ -103,13 +96,13 @@ void Ov017_ShowStatus(ClosetMenu *unused0) {
         }
     }
     Text_DrawWithOutline(&gTextState, GameText_Get(TEXT_SCHOOL_LEVEL),
-        Vram_GetBankBaseE() + BOTTOM_LABELS_TILE * TILE_SIZE, 2, 2, 12);
+        Vram_GetSubBg1TileBase() + BOTTOM_LABELS_TILE * TILE_SIZE, 2, 2, 12);
     Text_DrawWithOutline(&gTextState, GameText_Get(TEXT_NEXT_LEVEL),
-        Vram_GetBankBaseE() + BOTTOM_LABELS_TILE * TILE_SIZE, 2, 18, 12);
+        Vram_GetSubBg1TileBase() + BOTTOM_LABELS_TILE * TILE_SIZE, 2, 18, 12);
     Text_DrawWithOutline(&gTextState, GameText_Get(TEXT_WIFI_LEVEL),
-        Vram_GetBankBaseE() + BOTTOM_LABELS_TILE * TILE_SIZE, 2, 42, 12);
+        Vram_GetSubBg1TileBase() + BOTTOM_LABELS_TILE * TILE_SIZE, 2, 42, 12);
     Text_DrawWithOutline(&gTextState, GameText_Get(TEXT_NEXT_LEVEL),
-        Vram_GetBankBaseE() + BOTTOM_LABELS_TILE * TILE_SIZE, 2, 58, 12);
+        Vram_GetSubBg1TileBase() + BOTTOM_LABELS_TILE * TILE_SIZE, 2, 58, 12);
 
     /* The points and the name of the spirit. */
     {
@@ -118,7 +111,7 @@ void Ov017_ShowStatus(ClosetMenu *unused0) {
 
         map = G2S_GetBG1ScrPtr() + MAP_AT(13, 1);
         tile = TOP_VALUES_TILE;
-        MIi_CpuClearFast(0, Vram_GetBankBaseE() + TOP_VALUES_TILE * TILE_SIZE,
+        MIi_CpuClearFast(0, Vram_GetSubBg1TileBase() + TOP_VALUES_TILE * TILE_SIZE,
             16 * TOP_ROWS * TILE_SIZE);
         Text_InitArea(&gTextState, TOP_VALUE_COLUMNS, TOP_ROWS);
         for (row = 0; row < TOP_ROWS; row++) {
@@ -130,7 +123,7 @@ void Ov017_ShowStatus(ClosetMenu *unused0) {
         }
     }
     {
-        SpiritCards spirits = gOv017_StatusSpiritCards;
+        SpiritCards spirits = *(const SpiritCards *)gOv017_StatusSpiritCards;
         int spirit;
         int spaceSeen;
         char *s;
@@ -161,15 +154,15 @@ void Ov017_ShowStatus(ClosetMenu *unused0) {
             text = Card_GetName(spirits.cards[spirit]);
         }
     }
-    tiles = Vram_GetBankBaseE();
+    tiles = Vram_GetSubBg1TileBase();
     Text_DrawWithOutline(&gTextState, text, tiles + TOP_VALUES_TILE * TILE_SIZE, 1, 26, 12);
     OS_SPrintf(buffer, GameText_Get(TEXT_DP), gSave.points);
-    tiles = Vram_GetBankBaseE();
+    tiles = Vram_GetSubBg1TileBase();
     Text_DrawWithOutline(&gTextState, buffer, tiles + TOP_VALUES_TILE * TILE_SIZE, 2, 2, 12);
 
     /* The levels. */
     tile = BOTTOM_VALUES_TILE;
-    MIi_CpuClearFast(0, Vram_GetBankBaseE() + BOTTOM_VALUES_TILE * TILE_SIZE,
+    MIi_CpuClearFast(0, Vram_GetSubBg1TileBase() + BOTTOM_VALUES_TILE * TILE_SIZE,
         BOTTOM_VALUE_COLUMNS * BOTTOM_ROWS * TILE_SIZE);
     map = G2S_GetBG1ScrPtr() + MAP_AT(13, 8);
     Text_InitArea(&gTextState, BOTTOM_VALUE_COLUMNS, BOTTOM_ROWS);
@@ -181,7 +174,7 @@ void Ov017_ShowStatus(ClosetMenu *unused0) {
         map += MAP_COLUMNS;
     }
     OS_SPrintf(buffer, GameText_Get(TEXT_LEVEL), gSave.level);
-    tiles = Vram_GetBankBaseE();
+    tiles = Vram_GetSubBg1TileBase();
     Text_DrawWithOutline(&gTextState, buffer, tiles + BOTTOM_VALUES_TILE * TILE_SIZE, 2, 2, 12);
     if (gSave.level >= HIGHEST_LEVEL) {
         value = 0;
@@ -189,10 +182,10 @@ void Ov017_ShowStatus(ClosetMenu *unused0) {
         value = Player_GetNextLevelExp(gSave.level) - gSave.experience;
     }
     OS_SPrintf(buffer, GameText_Get(TEXT_EXPERIENCE), value);
-    tiles = Vram_GetBankBaseE();
+    tiles = Vram_GetSubBg1TileBase();
     Text_DrawWithOutline(&gTextState, buffer, tiles + BOTTOM_VALUES_TILE * TILE_SIZE, 2, 18, 12);
     OS_SPrintf(buffer, GameText_Get(TEXT_LEVEL), gSave.wifiLevel);
-    tiles = Vram_GetBankBaseE();
+    tiles = Vram_GetSubBg1TileBase();
     Text_DrawWithOutline(&gTextState, buffer, tiles + BOTTOM_VALUES_TILE * TILE_SIZE, 2, 42, 12);
     if (gSave.wifiLevel >= HIGHEST_LEVEL) {
         value = 0;
@@ -200,7 +193,7 @@ void Ov017_ShowStatus(ClosetMenu *unused0) {
         value = Player_GetNextLevelExp(gSave.wifiLevel) - gSave.wifiExperience;
     }
     OS_SPrintf(buffer, GameText_Get(TEXT_EXPERIENCE), value);
-    tiles = Vram_GetBankBaseE();
+    tiles = Vram_GetSubBg1TileBase();
     Text_DrawWithOutline(&gTextState, buffer, tiles + BOTTOM_VALUES_TILE * TILE_SIZE, 2, 58, 12);
 
     MIi_CpuCopyFast(gTextPalette, DB_BG_PALETTE(1), PALETTE_SIZE);

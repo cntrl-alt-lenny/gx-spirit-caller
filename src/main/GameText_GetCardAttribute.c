@@ -1,6 +1,5 @@
+#include "game/runtime_data.h"
 #include "game/card_text.h"
-
-extern char gEmptyText[];
 
 char *GameText_GetCardAttribute(int id) {
     if (id == 0) {

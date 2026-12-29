@@ -1,6 +1,6 @@
+#include "game/ov004_setup_state.h"
 #include "ov004_wifi.h"
 
-extern u8 gOv004_AccessPointCursor;
 const UiRect gOv004_AccessPointCursorRects[] = {
     { 4, 46, 219, 63 },
     { 4, 74, 219, 91 },

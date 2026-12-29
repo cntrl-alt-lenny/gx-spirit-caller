@@ -1,3 +1,4 @@
+#include "../game/ov002_values.h"
 #include "../game/ov002_turn.h"
 #include "../game/scene2d.h"
 #include "../game/background_load.h"
@@ -5,9 +6,6 @@
 #include <nitro/os_format.h>
 
 extern int File_Exists(const char *path);
-extern int gOv002_PortraitExpressionLetters[];
-extern s8 gOv002_LooksPortraitPathFormat[], gOv002_DuelistPortraitPathFormat[],
-        gOv002_FallbackPortraitPath[];
 
 /* Subtract one from bits 5-9, multiply by ten and add bits 0-4 for the picture number. */
 #define LOOKS_PICTURE(looks) ((((looks & 0x3e0) >> 5) - 1) * 10 + (looks & 0x1f))

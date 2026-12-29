@@ -55,6 +55,6 @@ extern int Card_MatchesDarkMagician(int card);
 extern int Card_MatchesHarpieLady(int card);
 extern int Card_MatchesPolymerization(int card);
 extern int Card_MatchesUmi(int card);
-extern int IsValue12D3Or147E(int card);
+extern int Card_IsNegationException12D3Or147E(int card);
 
 #endif

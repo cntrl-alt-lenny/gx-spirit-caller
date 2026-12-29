@@ -1,3 +1,4 @@
+#include "game/wifi_data.h"
 #include "game/wifi_link.h"
 #include <nitro/mi.h>
 
@@ -5,9 +6,8 @@
 
 #define MAX_FRIEND_RECORDS 64
 
-extern int gWifiUserInfoStatus;             /* below 0: the saved settings are not read yet */
 #include "game/wifi_settings.h"
-extern void Dwc_SetMemoryCallbacks(int alloc, int free);
+#include "game/dwc_memory.h"
 
 /* Makes the session, unless one is given, and reads the saved Wi-Fi settings. Returns below 0 when
  * memory is short or the settings cannot be read. */
@@ -38,6 +38,6 @@ int Wifi_InitSession(WifiSession *session, int friendCount, void *(*alloc)(int s
     if (result < 0) {
         result = Wifi_InitSavedSettings(alloc, free, 0);
     }
-    Dwc_SetMemoryCallbacks((int)Wifi_AllocateSessionMemory, (int)Wifi_FreeSessionMemory);
+    Dwc_SetMemoryCallbacks(Wifi_AllocateSessionMemory, Wifi_FreeSessionMemory);
     return result;
 }

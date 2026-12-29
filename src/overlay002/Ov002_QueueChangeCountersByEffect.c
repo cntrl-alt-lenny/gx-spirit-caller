@@ -27,7 +27,7 @@ void Ov002_QueueChangeCountersByEffect(int player, int slot, int amount, int eff
                 u32 flags = DUEL.players[sourcePlayer & 1].slots[sourceSlot].flags;
                 u16 face = DUEL.players[sourcePlayer & 1].slots[sourceSlot].active;
                 if (EFFECT_ACTIVE(face, flags)) {
-                    Ov002_DestroySlotByCardId(sourcePlayer, sourceSlot, 0, 0);
+                    Ov002_DestroySlotBySourceId(sourcePlayer, sourceSlot, 0, 0);
                 }
             }
         }

@@ -1,3 +1,4 @@
+#include "../game/ov002_card_word.h"
 #include "../game/ov002_command.h"
 #include "../game/ov002_screen.h"
 #include "../game/ov002_turn.h"
@@ -9,8 +10,6 @@
 #include "../game/ov002_queue_moves.h"
 #include "../game/ov002_records.h"
 #include "../game/ov002_slot_stats.h"
-
-extern Ov002CardWord gOv002_MovingCard;
 
 extern u32 Card_GetLevel(int id);
 extern int Card_IsToken(int id);
@@ -102,7 +101,7 @@ void Ov002_CommandDestroyCard(void) {
                     Ov002_AddToActiveCardCounters(0, FATAL_ABACUS, 1 << (card->player << 3));
                     Ov002_AddToActiveCardCounters(1, FATAL_ABACUS, 1 << (card->player << 3));
                     if (Ov002_CardHasAttribute(card->id, 4)) {
-                        Ov002_SetActiveCardFlag5(player, BACKFIRE);
+                        Ov002_MarkActiveRowCardsForTrigger(player, BACKFIRE);
                     }
                     if (Card_IsInSet1837_1913_1962_19BF(card->id)) {
                         int i = FIRST_BACK_ROW;
@@ -117,7 +116,7 @@ void Ov002_CommandDestroyCard(void) {
                 Ov002_AddToActiveCardCounters(0, SKULL_INVITATION, 1 << (card->player << 3));
                 Ov002_AddToActiveCardCounters(1, SKULL_INVITATION, 1 << (card->player << 3));
                 if (Card_IsMonster(card->id)) {
-                    Ov002_SetActiveCardFlag5(1 - card->player, COFFIN_SELLER);
+                    Ov002_MarkActiveRowCardsForTrigger(1 - card->player, COFFIN_SELLER);
                 }
             }
             if (removeFromPlay && !Card_IsToken(card->id)) {

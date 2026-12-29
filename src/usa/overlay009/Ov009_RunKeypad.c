@@ -39,7 +39,7 @@ static inline void typeDigit(Keypad *keypad) {
             Sound_PlayEffect(SOUND_DECIDE, -1, 0, 1); \
             typeDigit(keypad); \
         } else { \
-            return Ov009_CheckPassword(keypad); \
+            return Ov009_SubmitPassword(keypad); \
         } \
         break; \
     case 0: \
@@ -61,7 +61,7 @@ static inline void typeDigit(Keypad *keypad) {
             } \
             break; \
         case 0: \
-            return Ov009_CheckPassword(keypad); \
+            return Ov009_SubmitPassword(keypad); \
         } \
         break; \
     }

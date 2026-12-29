@@ -38,8 +38,8 @@ typedef struct Ov002Animation {
     char names[10][32];
     int ids[3], pending[3];
     int shownId, pendingId, detailFlags;
-    union { int unkC40, closeUpTicks; };
-    union { int unkC44, faceUpView; };
+    int closeUpTicks;
+    int faceUpView;
     int fadeOtherStatsOnDetailSide;
     int fieldSoundCard, soundDelay;
     int mode;                    /* 0xc54 */
@@ -56,20 +56,21 @@ typedef struct Ov002Animation {
     int recovery, hideTicks, hideCardTicks, moveDelay, cursorDelay;
     int shuffleProgress, shufflePlayer, monsterMask, monsterPlayer, hideMonsters;
     int outsideBoard;
-    union { int unkCF4, hideDetail; };
+    int hideDetail;
     int sameZone, cycleMaterials;
     int visible[3], counterKind, unkD10, popupId, popupActive, showPopup, hasPopup;
     int showDetail;
-    union { int unkD28, signalSummon; };   /* Consumed as script bit 14. */
-    union { int unkD2C, focusSummon; };
+    int signalSummon;   /* Consumed as script bit 14. */
+    int focusSummon;
     int created;
-    union { int unkD34, signalMaterial; }; /* Consumed as script bit 15. */
+    int signalMaterial; /* Consumed as script bit 15. */
     int revealed;
     int battleActive, returnHit, waiting, hit[2];
     struct Script *tasks[2];              /* 0xd50 */
     int taskIndex, effect[2], strength[2], sound[2];
 } Ov002Animation;
 
+extern Ov002Animation gOv002_DuelEffects;
 extern Ov002AttackAnimation gOv002_AttackAnimations[];
 
 int Ov002_DoesPictureBlockCardText(Ov002Animation *effects);

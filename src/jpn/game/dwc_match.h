@@ -184,7 +184,7 @@ typedef struct {
     int state;                  /* 0x198: DWC_STATE_... */
     unsigned char introducedCount; /* 0x19c: peer entries the new peer has answered */
     unsigned char friendCursor; /* 0x19d: in listedFriends */
-    unsigned char unk1a6;       /* 0x19e (the name keeps its EUR place): only cleared here; changes the friend checks if set */
+    unsigned char relaxFriendChecks;       /* 0x19e: only cleared here; changes the friend checks if set */
     unsigned char waitCount;    /* 0x19f: times told to wait */
     unsigned char closeState;   /* 0x1a0: not 0 while closing: 1 to move, 2 to drop, 3 after a
                                  * connection closed */
@@ -367,7 +367,7 @@ int DwcMatch_InitServerReporting(int profileId);       /* start reporting to the
 int DwcMatch_QueryServers(int profileId);
 int DwcMatch_PublishHostCapacity(void);
 int DwcMatch_HasListedFriend(int profileId);
-int DwcMatch_PassesFriendFilter(int *profileIds, unsigned int count); /* are they friends? see there for unk1a6 */
+int DwcMatch_PassesFriendFilter(int *profileIds, unsigned int count); /* are they friends? see there for relaxFriendChecks */
 int DwcMatch_RequestNextFriendMatch(int a, int b, int profileId);
 int DwcMatch_RetrySearch(void *arg);
 int DwcMatch_RequestMatch(int profileId, int sendLater); /* send the reservation */
@@ -401,7 +401,7 @@ int DwcMatch_HandleConnectedCommands(int profileId, int command, int value); /* 
 int DwcMatch_CheckSyncTimeouts(void);                /* time-outs of the sync states */
 int DwcMatch_CheckPeerCommandTimeouts(void);
 void DwcMatch_PollPeerTimers(void);               /* option 0: poll the peers when the time is up */
-void DwcMatch_ResetResendTimer(void);               /* the host was heard from */
+void DwcMatch_ResetHostPingTimer(void);               /* clear the retry count, restart the timer */
 int DwcMatch_ClosePlayerConnection(int profileId);       /* drop one player */
 int DwcMatch_RetryMatch(void);                /* go to moveProfileId, or start over */
 int DwcMatch_CancelPendingPlayer(void);                /* send DWC_CMD_ABORT to whoever reserved */

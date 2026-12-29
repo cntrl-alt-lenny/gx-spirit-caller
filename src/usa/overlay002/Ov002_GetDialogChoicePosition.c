@@ -1,10 +1,9 @@
+#include "game/ov002_position.h"
 #include "../game/ov002_dialog.h"
 #include "../game/ov002_list_actions.h"
 
-typedef struct { int x, y; } Point;
-
-void Ov002_GetDialogChoicePosition(Point *out, Ov002Dialog *dialog, int index) {
-    Point point;
+void Ov002_GetDialogChoicePosition(Ov002Point *out, Ov002Dialog *dialog, int index) {
+    Ov002Point point;
 
     switch (dialog->mode) {
     case PROMPT_TYPE:

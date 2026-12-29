@@ -1,9 +1,6 @@
+#include "game/duel_scripts.h"
 #include "game/script_assets.h"
 #include "game/script_commands.h"
-
-extern int gDuelEffectSubDetailAnimation_Return;
-extern ScriptModelData gMonplaneModels[];
-extern ScriptModelData gMonplaneGuardModels[];
 
 u32 gDuelEffectSubDetailAnimation[66] = {
     SC_JUMP_IF(OPERAND_NUMBER, SC_BITS_CLEAR, 32, 0x10, 0, gDuelEffectSubDetailAnimation[38]),

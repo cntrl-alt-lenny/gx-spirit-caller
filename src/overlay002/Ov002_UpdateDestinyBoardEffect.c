@@ -1,7 +1,7 @@
+#include "game/scene2d.h"
 #include "game/ov002_animation.h"
 #include "game/script_player.h"
 
-extern int gSharedState[];
 struct SoundEntry;
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 
@@ -29,7 +29,7 @@ int Ov002_UpdateDestinyBoardEffect(Ov002Animation *self) {
         void *obj;
         void *value;
         int id;
-        if (gSharedState[13] == 0) {
+        if (gSharedState.version == 0) {
             id = 0x3d;
         } else {
             id = 0x18;
@@ -54,7 +54,7 @@ int Ov002_UpdateDestinyBoardEffect(Ov002Animation *self) {
         } else if (self->timer == 24) {
             Sound_PlayEffect(0x60, -1, 0, 1);
         }
-        if (contains(0, p, gSharedState[13] == 0 ? 0x3d : 0x18)) {
+        if (contains(0, p, gSharedState.version == 0 ? 0x3d : 0x18)) {
             break;
         }
         self->step = 3;

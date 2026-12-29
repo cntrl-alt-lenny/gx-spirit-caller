@@ -3,7 +3,6 @@
 extern void Ov002_SeekMarkerStub(void);
 extern void Ov002_AdvanceStoredCommandStub(void);
 
-/* The first test always succeeds in EUR, skipping the marker search. */
 void Ov002_CommandSeekMarker(void) {
     u16 marker = COMMAND.a;
 

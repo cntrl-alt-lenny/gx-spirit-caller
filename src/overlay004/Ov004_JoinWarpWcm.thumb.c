@@ -12,7 +12,7 @@ int Ov004_JoinWarpWcm(ClientNetwork *desc, void *wepKey, u32 mode) {
         MI_CpuFill8(gOv004_WarpJoinKey, 0, 0x60);
     }
     Copy32(desc, gOv004_WarpJoinDesc, sizeof(*desc));
-    if (Ov004_FinishWarpWcmStep() == 1) {
+    if (Ov004_StartWarpWcmTransition() == 1) {
         gOv004_WarpDriverState = 8;
         OS_RestoreIrq(irq);
         return 1;

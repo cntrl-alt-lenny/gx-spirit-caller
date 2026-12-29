@@ -1,41 +1,20 @@
+#include "game/ov002_effect.h"
 #include "game/ov002_duel.h"
 #include "game/card_text.h"
 
-struct F2498_H {
-    u16 b0 : 1;
-    u16 f1 : 5;
-    u16 f6 : 6;
-    u16 f12 : 2;
-    u16 rest : 2;
-};
+extern int Card_IsNegationException12D3Or147E(int card);
 
-struct F2498_W {
-    unsigned int lo : 9;
-    unsigned int player : 1;
-    unsigned int idx : 4;
-    unsigned int rest : 18;
-};
-
-struct F2498_Self {
-    u16 f0;
-    struct F2498_H h;
-    char pad[16];
-    struct F2498_W w;
-};
-
-extern int IsValue12D3Or147E(int card);
-
-int Ov002_CanActivateSolemnJudgment(struct F2498_Self *self, struct F2498_Self *p) {
+int Ov002_CanActivateSolemnJudgment(Ov002Effect *self, Ov002Effect *p) {
     unsigned int k;
     if (p != 0) {
-        if (Card_IsMonster(p->f0) != 0) return 0;
-        if (p->h.f1 > 10) return 0;
-        if (p->h.f12 != 0) return 0;
-        return IsValue12D3Or147E(p->f0) == 0;
+        if (Card_IsMonster(p->id) != 0) return 0;
+        if (p->slot > 10) return 0;
+        if (p->category != 0) return 0;
+        return Card_IsNegationException12D3Or147E(p->id) == 0;
     }
-    k = self->h.f6;
+    k = self->event;
     if (k != 0x1f && k != 0x20 && k != 0x21) goto end;
-    if (gOv002_Duel.players[self->w.player & 1].slots[self->w.idx].card.id != 0) return 1;
+    if (gOv002_Duel.players[self->eventPlayer & 1].slots[self->eventSlot].card.id != 0) return 1;
 end:
     return 0;
 }

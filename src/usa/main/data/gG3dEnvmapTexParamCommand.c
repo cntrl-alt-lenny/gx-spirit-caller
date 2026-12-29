@@ -1,5 +1,5 @@
 #include "../../game/geometry_commands.h"
 
-/* 4-byte scalar in .data. */
+/* Texture image parameter command word. The next symbol holds its writable argument. */
 
-int gG3dEnvmapTexParamCommand[1] = { 0x2a };
+unsigned int gG3dEnvmapTexParamCommand[] = { TEX_IMAGE_PARAM };

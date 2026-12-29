@@ -1,6 +1,7 @@
 /* DwcLogin_StartAuthentication: ask the authentication server to let this player in; callback goes
  * on from there. A player without a login ID of the server gets a temporary one. If there is a
  * valid one from an earlier call, it gets another random player ID. */
+#include "game/dwc_login_state.h"
 #include "game/dwc_account.h"
 #include "game/dwc_session.h"
 #include <nitro/mi.h>
@@ -12,9 +13,6 @@ enum { AUTH_WORK_SIZE = 0x1c10 };
 /* One step of a random number generator, with the time as its start. */
 #define RANDOM_FACTOR 0x5d588b656c078965ULL
 #define RANDOM_ADDEND 0x269ec3ULL
-
-extern int gDwcLoginCallbackArg;                   /* argument of gDwcLoginAuthCallback */
-extern DwcAuthCallback gDwcLoginAuthCallback;       /* goes on after the authentication */
 
 extern int DwcAuth_StartRequest(DwcAuthConfig *config, struct DwcHttp *http);
 

@@ -1,14 +1,11 @@
+#include "game/ov002_card_word.h"
 #include "game/ov002_duel.h"
 #include "game/ov002_command_ids.h"
 #include "game/ov002_queue.h"
 
-struct slot {
-    unsigned int id : 13;
-};
-
 void Ov002_QueueFlipCardDisplay(int player, int slot, int faceUp) {
     char *base = (char *)&gOv002_Duel + (player & 1) * 0x868;
-    if (((struct slot *)(base + slot * 20 + 48))->id == 0) {
+    if (((Ov002CardWord *)(base + slot * 20 + 48))->id == 0) {
         return;
     }
     Ov002_QueueCommand((unsigned short)((player ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_FLIP_CARD),

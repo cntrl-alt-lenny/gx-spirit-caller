@@ -1,8 +1,7 @@
+#include "game/gt2_data.h"
 #include "game/peer_socket.h"
 #include "game/runtime_math.h"
 #include "game/runtime_state.h"
-
-extern char gGt2AuthKey[];
 
 char *Gt2_BuildAuthReply(char *dst, char *src) {
     int i;

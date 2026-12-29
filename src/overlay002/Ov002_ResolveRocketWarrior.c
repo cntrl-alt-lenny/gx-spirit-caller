@@ -1,7 +1,7 @@
+#include "game/ov002_duel_labels.h"
 #include "game/ov002_battle.h"
 #include "game/ov002_chain.h"
 
-extern char gOv002_BattleSides_CardCopy[];
 extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effectKey,
         int kindAndParameter, unsigned short value);
 

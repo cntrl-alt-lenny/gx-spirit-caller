@@ -5,10 +5,17 @@
 #include "ov002_status.h"
 #include "ov002_banner.h"
 
+typedef struct {
+    unsigned int w0, w1, w2, w3;
+} Ov002Transform;
+
 /* The status panel and the card text take turns using the main display. */
 typedef struct {
-    char pad0[0xc8];
-    int cardText, unkCC, inputState, inputDelay, music, clock;
+    int index;
+    union { int stepFrame; unsigned int fadeStep; };
+    char pad8[0x80];
+    Ov002Transform mainBg2, mainBg3, subBg2, subBg3; /* 0x88 */
+    int cardText, usedSpiritCard, inputState, inputDelay, music, clock;
 } Ov002Scene;
 
 typedef struct Ov002CardText {
@@ -20,14 +27,15 @@ typedef struct Ov002DuelStatus {
     union {
         Ov002StatusPanel panel;
         struct {
-            int enabled, visible, unk8, turnPlayer;
-            int phase, previousPhase, unk18, playerScale, phaseScale;
-            int unk24, unk28;
+            int enabled, visible, slide, turnPlayer;
+            int phase, previousPhase, tick, playerScale, phaseScale;
+            int lifePoints[2];
             char pad2C[8];
             int expressions[2];
-            int unk3C, unk40, unk44, unk48, unk4C, unk50, unk54, unk58;
+            int expressionTicks[2], remaining[2], change[2];
+            int changeTimer, changeMode;
             char pad5C[4];
-            int unk60, promptHidden, resultBanner;
+            int showBattleValues, promptHidden, resultBanner;
         };
     };
 } Ov002DuelStatus;              /* 0x6c */
@@ -53,16 +61,26 @@ typedef struct Ov002BoardView {
             char pad596[2];
             int pressedAgain;
             char pad59C[0x24];
-            int timer5C0;
+            int markFade;
             char pad5C4[0x24];
-            int timer5E8;
+            int linkTimer;
             char pad5EC[0x2c];
-            int unk618, attackerMask;
+            int unusable, attackerMask;
             int arrowState, arrowProgress;
             int attacker, attackerSlot, target, targetSlot;
         };
     };
 } Ov002BoardView;
+
+/* The label 0x500 bytes into the board, used for selections and slot relations. */
+typedef struct {
+    char pad0[0x90];
+    Ov002Selection cursor, requested;
+    char pad94[0x58];
+    u16 relations[2][11];
+} Ov002BoardSelection;
+
+extern Ov002BoardView gOv002_BoardView;
 
 enum { ACTION_BUTTONS = 3, NO_ACTION_AREA = 31 };
 
@@ -85,7 +103,7 @@ typedef struct Ov002ActionMenu {
             Ov002Selection selection;
             char pad4[0x18];
             int actions[ACTION_BUTTONS]; /* 0x1c, negative for an empty button */
-            int unk28, current, changed, unk34, hover, count, pressed, timer;
+            int opening, current, changed, labelWidth, hover, count, pressed, timer;
         };
     };
 } Ov002ActionMenu;              /* 0x48 */

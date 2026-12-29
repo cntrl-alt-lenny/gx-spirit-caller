@@ -1,5 +1,6 @@
 #include "../game/ov006_tables.h"
 
+/* The texts: the title, the names, one or two tabs, and at the bottom where a recipe is from. */
 int Ov006_InitRecipeListText(RecipePage *page) {
     REG_DB_BG3CNT = (REG_DB_BG3CNT & ~BGCNT_PRIORITY) | 2;
     REG_DB_BG3CNT = (REG_DB_BG3CNT & BGCNT_KEEP) | BG_TILES(6) | BG_MAP(6);

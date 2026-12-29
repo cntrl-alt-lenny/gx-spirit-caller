@@ -1,9 +1,6 @@
+#include "../game/gx_banks.h"
 #include "../game/display_load.h"
 #include "../game/vram_reset.h"
-
-extern int gGX_LoadBgExtPlttBank;
-extern int gGxBgExtPlttLoadAddress;
-extern int gGxBgExtPlttStartOffset;
 
 void GX_BeginLoadBGExtPltt(void) {
     int r = Vram_ResetBgExtPaletteBanks();

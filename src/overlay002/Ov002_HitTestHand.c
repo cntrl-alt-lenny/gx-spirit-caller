@@ -1,12 +1,11 @@
+#include "game/ov002_position.h"
+#include "game/ov002_values.h"
 #include "game/ov002_field.h"
 #include "game/ov002_turn.h"
 #include "game/ov002_view.h"
 #include "game/scene2d.h"
 
-struct Point { int x, y; };
-extern int gOv002_HandCardY[];
-extern const int gOv002_HandArrowX[];       /* x of the two scroll arrows */
-extern void Ov002_GetHandCardPosition(struct Point *out, Ov002HandView *hand, int index);
+extern void Ov002_GetHandCardPosition(Ov002Point *out, Ov002HandView *hand, int index);
 
 static inline int canLeft(Ov002HandView *hand) {
     if (hand->first > 0) {
@@ -27,7 +26,7 @@ static inline int canRight(Ov002HandView *hand) {
 /* Return the touched hand index or -1. Arrow presses pick the next card outside the
  * window immediately. Holds repeat below -16 on the left or above 16 on the right. */
 int Ov002_HitTestHand(Ov002HandView *hand, int x, int y) {
-    struct Point point, firstPosition;
+    Ov002Point point, firstPosition;
     int first, distance, hold;
 
     if (gSave.duelLayout & 2) {

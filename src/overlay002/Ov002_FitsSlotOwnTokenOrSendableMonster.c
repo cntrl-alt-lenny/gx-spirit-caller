@@ -4,6 +4,7 @@
 
 extern int Card_IsToken(int id);
 
+/* Accept an occupied own monster slot if it holds a Token or its card can go to the Graveyard. */
 int Ov002_FitsSlotOwnTokenOrSendableMonster(Ov002Effect *effect, int player, int slot) {
     int id;
 

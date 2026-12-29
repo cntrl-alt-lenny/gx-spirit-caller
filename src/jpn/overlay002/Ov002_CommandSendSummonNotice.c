@@ -4,7 +4,7 @@
 
 #include "../game/ov002_screen_command.h"
 
-/* Screen 0x40 falls through in EUR. Screen 8 still runs. */
+/* Screen 8 still runs. */
 void Ov002_CommandSendSummonNotice(void) {
     int player = COMMAND_PLAYER;
     int state = COMMAND_QUEUE.step;

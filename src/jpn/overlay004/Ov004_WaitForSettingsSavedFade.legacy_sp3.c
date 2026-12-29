@@ -5,10 +5,10 @@ void Ov004_WaitForSettingsSavedFade(void) {
     UiSavedMessages table = gOv004_SettingsSavedMessages;
     int choice;
 
-    if (Ov004_IsFading(UI_TOP)) {
+    if (Ov004_IsFadeOrDelayRunning(UI_TOP)) {
         return;
     }
-    if (Ov004_IsFading(UI_BOTTOM)) {
+    if (Ov004_IsFadeOrDelayRunning(UI_BOTTOM)) {
         return;
     }
     Ov004_GetScreenArgs(0, &choice);

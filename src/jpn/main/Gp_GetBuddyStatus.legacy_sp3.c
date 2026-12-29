@@ -1,16 +1,7 @@
+#include "../game/profile_text.h"
+#include "game/buddy_status.h"
 #include <runtime/string.h>
 #include "../game/buddy_service.h"
-
-typedef struct {
-    int profileId;
-    int status;
-    char statusString[GP_STATUS_SIZE];
-    char locationString[GP_STATUS_SIZE];
-    unsigned int address;
-    int port;
-} GpBuddyStatus;    /* 0x210 bytes */
-
-extern char gGpInvalidStatusError[], gGpInvalidIndexError[], gGpBuddyStatusAssertText[], gGpFileName[];
 
 int Gp_GetBuddyStatus(GpConnection **connection, int index, GpBuddyStatus *out) {
     GpConnection *c;
@@ -49,12 +40,12 @@ int Gp_GetBuddyStatus(GpConnection **connection, int index, GpBuddyStatus *out) 
     if (buddy->statusString == 0) {
         *buddy->statusString = 0;
     } else {
-        Gpi_CopyString(out->statusString, buddy->statusString, GP_STATUS_SIZE);
+        Gpi_CopyString(out->statusText, buddy->statusString, GP_STATUS_SIZE);
     }
     if (buddy->locationString == 0) {
         *buddy->locationString = 0;
     } else {
-        Gpi_CopyString(out->locationString, buddy->locationString, GP_STATUS_SIZE);
+        Gpi_CopyString(out->location, buddy->locationString, GP_STATUS_SIZE);
     }
     out->address = buddy->address;
     out->port = buddy->port;

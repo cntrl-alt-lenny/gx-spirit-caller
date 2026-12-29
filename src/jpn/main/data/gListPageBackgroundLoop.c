@@ -1,6 +1,5 @@
+#include "../../game/list_scripts.h"
 #include "../../game/script_commands.h"
-
-extern u32 gListPageSelectBackground[];
 
 u32 gListPageBackgroundLoop[11] = {
     SC_JUMP_IF(OPERAND_NUMBER, SC_BITS_CLEAR, 32, 0x800, 0, gListPageBackgroundLoop[7]),

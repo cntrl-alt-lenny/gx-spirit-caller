@@ -1,11 +1,9 @@
+#include "../../game/effect_scripts.h"
+#include "../../game/script_assets.h"
 #include "../../game/sprite_scripts.h"
 #include "../../game/script_commands.h"
 
-extern int gEffectE0001CardStop;
-extern u32 gEffectE0001CardMesh8Commands[];
-extern ScriptModelData gEffectModelData[];
-
-SpriteScript_020d6690 gEffectE0001CardScript = {
+SpriteScript_E0001Card gEffectE0001CardScript = {
     SCRIPT_BEGIN,
     {
         { gEffectE0001CardScript.commands0, OBJECT_3D },

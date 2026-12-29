@@ -1,4 +1,5 @@
 /* The first eligible reward gets the roll. A failed roll does not try a later reward. */
+#include "../game/scene_random.h"
 #include "../game/duelist.h"
 #include "../game/spirit_tables.h"
 #include "../game/story_chapters.h"
@@ -7,16 +8,12 @@
 #include "../game/system_work.h"
 
 typedef unsigned long long u64;
-struct Rng {
-    u64 state, mult, add;
-};
-extern struct Rng gRandom;
 extern int SysWork_GetPointDistance(void);
-extern int Ov000_HasDuelScript(int chapter, int part, int duelist, int);
+extern int Ov000_HasPreDuelScript(int chapter, int part, int duelist, int);
 
-#define RANDOM() (gRandom.state = \
-    gRandom.mult * gRandom.state + gRandom.add, \
-    (unsigned int)(((u64)(unsigned int)(gRandom.state >> 32) * 101) >> 32))
+#define RANDOM() (gRandom.seed = \
+    gRandom.multiplier * gRandom.seed + gRandom.increment, \
+    (unsigned int)(((u64)(unsigned int)(gRandom.seed >> 32) * 101) >> 32))
 
 int StoryEvent_CheckDuelist(StoryRequest *event) {
     int duelist;
@@ -39,7 +36,7 @@ int StoryEvent_CheckDuelist(StoryRequest *event) {
             break;
         }
         chapter = Story_GetChapter();
-        if (Ov000_HasDuelScript(chapter, Story_GetPart(), duelist, 1)) {
+        if (Ov000_HasPreDuelScript(chapter, Story_GetPart(), duelist, 1)) {
             if (gDuelistParams[duelist].kind == 2) {
                 event->flags |= 0x200;
             } else {
@@ -59,7 +56,7 @@ int StoryEvent_CheckDuelist(StoryRequest *event) {
             if (roll < Spirit_GetObtainChance(duelist)) {
                 event->flags |= 0x20;
             }
-        } else if (Duelist_GetMissingItems(duelist)) {
+        } else if (Duelist_GetUngivenClosetItemMask(duelist)) {
             roll = RANDOM();
             if (roll < Duelist_GetClosetItemChance(duelist)) {
                 event->flags |= 2;

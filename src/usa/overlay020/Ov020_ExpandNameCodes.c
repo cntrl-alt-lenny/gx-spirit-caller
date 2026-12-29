@@ -30,7 +30,6 @@ int Ov020_ExpandNameCodes(char *dest, signed char *src) {
     if (c != 0) {
         do {
             if (gSave.language == LANGUAGE_JAPANESE && (c & 0x80)) {
-                /* Two bytes for one Japanese character. */
                 if (out != 0) {
                     out[0] = c;
                     out[1] = in[1];

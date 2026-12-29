@@ -25,7 +25,7 @@ void Ov004_StepMoveExchange(void) {
     case 4:
     case 5:
     case 6:
-        Ov004_SendMovePacket(0, gOv004_MoveWork->sequence,
+        Ov004_ExchangeMovePackets(0, gOv004_MoveWork->sequence,
                              &gOv004_MoveWork->packets[gOv004_MoveWork->sequence % LINK_PACKETS]);
         Ov004_HandleMovePackets();
         if (gOv004_MoveWork->state == LINK_FAIL) {

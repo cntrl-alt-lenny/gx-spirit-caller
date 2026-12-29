@@ -3,11 +3,11 @@
 #include "../game/ov002_activation.h"
 #include "../game/ov002_summon_rules.h"
 
-extern int IsValue12D3Or147E(int card);
+extern int Card_IsNegationException12D3Or147E(int card);
 
 int Ov002_CanActivateRoyalOppression(Ov002Effect *a, Ov002Effect *b) {
     if (b) {
-        if (!IsValue12D3Or147E(b->id) && Ov002_IsSpecialSummonEffect(b)) {
+        if (!Card_IsNegationException12D3Or147E(b->id) && Ov002_IsSpecialSummonEffect(b)) {
             if (gOv002_Duel.players[(a->player ^ a->swapPlayer) & 1].lifePoints > 800)
                 return 2;
         }

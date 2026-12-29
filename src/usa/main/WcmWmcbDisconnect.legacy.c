@@ -1,9 +1,8 @@
+#include "../game/wcm_state.h"
 #include "../game/wireless_scan.h"
 #include <nitro/wcm.h>
 #include "../game/library_objects.h"
 #include "../game/wireless_library.h"
-
-extern WcmWork *gWcmWork;
 
 /* The callback of WM_Disconnect. A reset ends the connection instead after FAILED or ILLEGAL_STATE,
  * and also after success in the error phase; other errors are fatal. */

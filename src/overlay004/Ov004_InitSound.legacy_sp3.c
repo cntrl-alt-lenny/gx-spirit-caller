@@ -1,8 +1,7 @@
+#include "game/ov004_strings.h"
 #include "game/sequence_player.h"
 #include "game/sound_files.h"
 #include "ov004_wifi.h"
-
-extern char gOv004_PathSoundDataSdat[];
 
 struct SndHeap;
 extern int NNS_SndArcPlayerSetup(struct SndHeap *heap);

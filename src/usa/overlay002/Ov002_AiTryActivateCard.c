@@ -8,8 +8,7 @@
 
 extern int Card_IsUsableByEitherPlayer(int x);
 
-/* Try the card of the rule on the own field, then on the other field, then in the hand.
- * Returns 1 after recording the first use that is legal and passes the rule's test. */
+/* Try both fields and then the hand. A nonzero return means the AI recorded an activation. */
 int Ov002_AiTryActivateCard(int player, const Ov002AiRule *rule) {
     int id = rule->cardId;
     int pass;
@@ -66,7 +65,7 @@ int Ov002_AiTryActivateCard(int player, const Ov002AiRule *rule) {
         }
     }
     {
-        int handIndex = Ov002_FindInHandById(player, rule->cardId);
+        int handIndex = Ov002_FindInHandByName(player, rule->cardId);
 
         if (handIndex >= 0 && Ov002_AiShouldUseHandCard(player)) {
             Ov002Effect effect = { 0 };

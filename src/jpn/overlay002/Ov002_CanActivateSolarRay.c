@@ -3,7 +3,8 @@
 
 /* Ov002_CanActivateSolarRay: helper(bit0, 1); bool tail.
  *
- * Variant V3, size 0x28.
+ * Variant V3, size 0x28. Bool-from-helper
+ * recipe + arg variant.
  */
 
 int Ov002_CanActivateSolarRay(Ov002Effect *self) {

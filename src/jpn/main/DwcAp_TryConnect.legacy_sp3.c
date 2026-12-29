@@ -1,12 +1,11 @@
+#include "../game/dwc_ap.h"
+#include "../game/dwc_ap_scan.h"
+#include "../game/wireless_scan.h"
 #include <nitro/os_time.h>
 #include <nitro/wcm.h>
 
 #include "../game/dwc_session.h"
 #include "../game/library_objects.h"
-
-extern int DwcAp_GetConnectFlags(DwcApWork *work);
-extern int DwcAp_SelectModeFlags(DwcApWork *work);
-extern int WCM_ConnectAsync(WcmBssDesc *bssDesc, WepOptions *wep, unsigned int flags);
 
 /* Try up to three times. On connection, start the timer for the next step. */
 int DwcAp_TryConnect(DwcApWork *work) {

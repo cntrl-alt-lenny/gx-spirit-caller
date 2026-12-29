@@ -1,14 +1,7 @@
+#include "game/card_file_data.h"
+#include "game/text_formats.h"
 #include "game/card_data.h"
 #include "game/scene2d.h"
-
-extern char gCardPropertyPath[];
-extern char gCardIntIdPath[];
-extern char gCardTextureOffsetsPath[];
-extern char gCardTextOffsetsPath[];
-extern char gCardNamePath[];
-extern char gCardSortPath[];
-extern char gDialogIndexPath[];
-extern char gDialogTextPath[];
 
 /* A negative language loads only the tables common to all languages. */
 void CardData_Load(int language) {

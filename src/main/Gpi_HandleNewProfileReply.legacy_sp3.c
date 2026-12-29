@@ -1,9 +1,8 @@
+#include "game/profile_text.h"
 #include <runtime/stdio.h>
 #include <runtime/string_compare.h>
 
 #include "game/buddy_service.h"
-
-extern char gGpiNewProfileReplyKey[], gGpiUnexpectedDataText[], gGpiNewProfileReplyIdKey[], gGpiNewProfileMemoryErrorText[];
 
 /* The answer to OPERATION_NEW_PROFILE: gives the game the number of the profile. */
 int Gpi_HandleNewProfileReply(GpConnection **connection, GpOperation *operation, char *line) {

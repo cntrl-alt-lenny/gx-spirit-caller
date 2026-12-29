@@ -1,3 +1,4 @@
+#include "../game/wcm_state.h"
 #include "../game/wireless_scan.h"
 #include "../game/wm_operations.h"
 #include <nitro/os_irq.h>
@@ -5,8 +6,6 @@
 #include <nitro/wm_state.h>
 #include "../game/library_objects.h"
 #include "../game/wireless_library.h"
-
-extern WcmWork *gWcmWork;
 
 /* Starts the wireless library for the manager; WcmWmcbCommon does the steps after the first.
  * `notify` gets every notice, `config` may be NULL. Returns a WCM_RESULT_. */

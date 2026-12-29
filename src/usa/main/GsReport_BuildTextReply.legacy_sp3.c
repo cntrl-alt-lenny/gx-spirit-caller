@@ -1,6 +1,5 @@
+#include "../game/gs_report_data.h"
 #include "../game/datagrams.h"
-
-extern char gGsReportFinalQueryIdText[];        /* "final\\\\queryid\\1.1" */
 
 /* Writes the keys and values of this console as one text, \key\value\..., without a final zero in
  * the length. What does not fit the buffer is cut off. */

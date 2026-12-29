@@ -29,7 +29,7 @@ int Ov002_ResolveTemporarilyRemoveMonster(Ov002Effect *effect) {
                 if (!Card_IsToken(slots[slot].card.id)) {
                     u16 position = SLOT(player, slot).battlePosition;
 
-                    Ov002_AddPlayerEffect(effect->player, effect->id, 1,
+                    Ov002_QueueAddPlayerEffect(effect->player, effect->id, 1,
                             (u16)(Ov002_GetSlotController(player, slot, 1) * 4 + removed * 8 +
                             position * 2 + 1));
                 }
@@ -65,7 +65,7 @@ int Ov002_ResolveTemporarilyRemoveMonster(Ov002Effect *effect) {
         }
         case 0x7f:
             if (!Card_IsMonster(id)) {
-                Ov002_DestroySlotByCardId(player, EFFECTS.targetIndex, 0, effect->id);
+                Ov002_DestroySlotBySourceId(player, EFFECTS.targetIndex, 0, effect->id);
             } else if (player != controller) {
                 Ov002_QueueSetSlotFlag(player, EFFECTS.targetIndex, 0,
                         !(SLOT(player, EFFECTS.targetIndex).flags & 1));

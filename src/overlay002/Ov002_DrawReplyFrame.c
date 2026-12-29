@@ -1,10 +1,8 @@
+#include "game/ov002_strings.h"
 #include "game/ov002_dialog.h"
 #include "game/scene2d.h"
 
 enum { FRAME_TILES = 0xc440, LINE_BYTES = 32 * 2 };
-
-extern char gOv002_ReplyFramePath[];
-extern char gOv002_ReplyFrameSpritesPath[];
 
 /* Loads the tiles and the rows of the frame, and a second file for the sprites. Then draws the
  * frame from self->row + 2: a top line, the given number of middle lines and a bottom line. */

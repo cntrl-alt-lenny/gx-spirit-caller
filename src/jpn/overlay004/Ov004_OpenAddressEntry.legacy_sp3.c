@@ -1,7 +1,6 @@
+#include "../game/ov004_values.h"
 #include "ov004_wifi.h"
 #include "ov004_setup_tables.h"
-
-extern u8 gOv004_EmptyAddressGroup[];          /* "  0" */
 
 /* Sets up the screen on which an address is typed. */
 void Ov004_OpenAddressEntry(void) {

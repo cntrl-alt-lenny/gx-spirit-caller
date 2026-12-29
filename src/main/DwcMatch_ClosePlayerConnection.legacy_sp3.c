@@ -21,6 +21,6 @@ int DwcMatch_ClosePlayerConnection(int profileId) {
         return 1;
     }
     count = DWC_MATCH->peerCount + 1;
-    DwcMatch_RemovePeerById(profileId, count);
+    DwcMatch_RemovePeerByProfileId(profileId, count);
     return 0;
 }

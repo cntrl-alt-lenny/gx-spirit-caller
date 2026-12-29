@@ -23,7 +23,7 @@ void Story_HandleChapter31(StoryRequest *event) {
             return;
         }
         event->chapterScript = CHAPTER_SCRIPT(31, 1, 0);
-        SysWork_OpenPlace(ACADEMY_CHANCELLORS_OFFICE);
+        Academy_OpenPlace(ACADEMY_CHANCELLORS_OFFICE);
         system->staysUp = 1;
         return;
     case 2:
@@ -124,7 +124,7 @@ void Story_HandleChapter31(StoryRequest *event) {
                 return;
             }
             event->chapterScript = CHAPTER_SCRIPT(31, 7, 0);
-            SysWork_OpenPlace(ACADEMY_CHANCELLORS_OFFICE);
+            Academy_OpenPlace(ACADEMY_CHANCELLORS_OFFICE);
             system->staysUp = 1;
             return;
         case 2:

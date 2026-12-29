@@ -1,6 +1,5 @@
+#include "game/ov004_strings.h"
 #include "ov004_wifi.h"
-
-extern char gOv004_PathYbObjMainNcl2[];
 
 void Ov004_LeaveTextEntry(void) {
     int a;

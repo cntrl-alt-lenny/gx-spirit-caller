@@ -58,7 +58,7 @@ int Ov002_RunDrawPhase(void) {
         int side, handIndex, pass;
         if (DUEL.players[player & 1].handCount == 0 &&
                 Ov002_CountActiveCardsOf(player, 0x1911, -1)) {
-            Ov002_AddPlayerEffect(player, 0x1911, 1, 0);
+            Ov002_QueueAddPlayerEffect(player, 0x1911, 1, 0);
         }
         for (pass = 0; pass < 2; pass++) {
             side = player ^ (pass == 0 ? 1 : 0);

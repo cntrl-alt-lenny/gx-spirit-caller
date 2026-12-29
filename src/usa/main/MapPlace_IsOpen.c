@@ -5,7 +5,7 @@
 
 u32 MapPlace_IsOpen(int number) {
     SavedSystem *system = SAVED_SYSTEM();
-    int bit = MapPlace_GetBitMask(number);
+    int bit = MapPlace_GetBitForNumber(number);
 
     return system->openPlaces & bit;
 }

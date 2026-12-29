@@ -1,8 +1,8 @@
+#include "game/effect_scripts.h"
+#include "game/script_assets.h"
 #include "game/script_commands.h"
 
 #include "game/script_fragments.h"
-extern u32 gEffectE0025GroupLayoutCommands[];
-extern ScriptModelData gEffectModelData[];
 
 u32 gEffectE0025LetterSetupCommands[] = {
     SC_JUMP_IF(OPERAND_NUMBER, SC_NE, 45, 5, 0, gEffectE0025LetterSetupCommands[7]),

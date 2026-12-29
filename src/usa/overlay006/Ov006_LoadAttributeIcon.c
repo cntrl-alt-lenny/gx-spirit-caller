@@ -1,6 +1,5 @@
+#include "../game/ov006_strings.h"
 #include "../game/ov006_tables.h"
-
-extern char gOv006_PathAttributeIcon[];   /* /duel2d/attr16_%s */
 
 /* For one of the rows; attribute 0 clears it. */
 int Ov006_LoadAttributeIcon(ListPage *page, int attribute, int row) {

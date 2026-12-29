@@ -1,11 +1,5 @@
+#include "game/list_scripts.h"
 #include "game/script_commands.h"
-
-extern u32 gListPageBackgroundBase0[];
-extern u32 gListPageBackgroundBase8[];
-extern u32 gListPageBackgroundBase12[];
-extern u32 gListPageBackgroundBase14[];
-extern u32 gListPageBackgroundBase18[];
-extern u32 gListPageBackgroundBase22[];
 
 u32 gListPageSelectBackground[24] = {
     SC_UNLOAD_BACKGROUND,

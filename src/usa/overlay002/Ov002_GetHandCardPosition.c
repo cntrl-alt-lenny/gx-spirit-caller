@@ -1,13 +1,11 @@
+#include "game/ov002_position.h"
+#include "../game/ov002_values.h"
 #include "../game/ov002_duel_info.h"
 #include "../game/save.h"
 #include "../game/ov002_board.h"
 
-struct Point { int x, y; };
-extern const int gOv002_HandScrolledBaseX[];
-extern int gOv002_HandCardY[];
-
-void Ov002_GetHandCardPosition(struct Point *out, Ov002HandView *hand, int index) {
-    struct Point p;
+void Ov002_GetHandCardPosition(Ov002Point *out, Ov002HandView *hand, int index) {
+    Ov002Point p;
     int spacing, count, localPlayer, player, opponent;
 
     localPlayer = gOv002_DuelInfo.localPlayer;

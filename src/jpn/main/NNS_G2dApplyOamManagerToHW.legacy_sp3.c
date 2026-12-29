@@ -1,3 +1,4 @@
+#include "../game/oam_buffers.h"
 #include "../game/display_load.h"
 #include "../game/copy_sprites.h"
 
@@ -6,9 +7,6 @@
 typedef unsigned short u16;
 typedef unsigned int u32;
 #include "game/oam_manager.h"
-
-typedef unsigned char Bank[0x540];
-extern Bank gNNS_G2dOamManagerBuffers[];
 
 static inline int valid_range(OamManager *manager) {
     int valid = 0;
@@ -25,7 +23,8 @@ static inline int valid_range(OamManager *manager) {
 void NNS_G2dApplyOamManagerToHW(OamManager *manager) {
     if (manager->copyWholeRange) {
         int engine = manager->index;
-        unsigned char *ptr = gNNS_G2dOamManagerBuffers[engine] + 0x100 + manager->sprites.from * 8;
+        unsigned char *ptr = (unsigned char *)gNNS_G2dOamManagerBuffers[engine].sprites
+            + manager->sprites.from * 8;
         u16 size = (manager->sprites.to - manager->sprites.from + 1) * 8;
         u16 offset = manager->sprites.from << 3;
 
@@ -39,7 +38,7 @@ void NNS_G2dApplyOamManagerToHW(OamManager *manager) {
             break;
         }
     } else {
-        unsigned char *base = gNNS_G2dOamManagerBuffers[manager->index] + 0x100;
+        unsigned char *base = (unsigned char *)gNNS_G2dOamManagerBuffers[manager->index].sprites;
         unsigned char *ptr = (unsigned char *)(base + manager->sprites.from * 8);
         u16 count = manager->sprites.to - manager->sprites.from + 1;
         u16 offset = manager->sprites.from << 3;
@@ -54,7 +53,7 @@ void NNS_G2dApplyOamManagerToHW(OamManager *manager) {
         if (valid_range(manager)) {
             u32 base = manager->index;
 
-            base *= sizeof(Bank);
+            base *= sizeof(OamBuffers);
             base += (u32)gNNS_G2dOamManagerBuffers;
             base += 0x100;
             unsigned char *ptr = (unsigned char *)(base + manager->matrices.from * 32);

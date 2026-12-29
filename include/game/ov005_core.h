@@ -26,6 +26,10 @@ enum {
     SCROLL_AREAS
 };
 
+/* Roster and player screens copy these tables before drawing. */
+#include "portrait_offsets.h"
+typedef struct { ScrollBarArea areas[SCROLL_AREAS]; } ScrollBarAreas;
+
 typedef struct ScrollBar {
     int horizontal;
     int value;                      /* the first row on the screen */
@@ -48,7 +52,7 @@ typedef struct ScrollBar {
 extern ScrollBar gOv005_ScrollBar;
 
 /* Always clears gOv005_ScrollBar, even when overlays 10 and 15 pass their own bar. */
-extern int Ov005_ClearScrollBar(ScrollBar *);
+extern int Ov005_ClearGlobalScrollBar(ScrollBar *);
 extern int Ov005_UpdateScrollBar(ScrollBar *bar);
 extern int Ov005_GetScrollThumbPosition(ScrollBar *scrollBar);   /* in pixels, along the bar */
 
@@ -156,7 +160,7 @@ typedef struct TreeList {
 extern Tree gOv005_Tree;
 extern TreeList gOv005_TreeList;
 
-extern void Ov005_ClearTree(Tree *tree);
+extern void Ov005_ClearGlobalTreeAndResetFields(Tree *tree);
 extern void Ov005_FreeTree(Tree *tree);
 extern void Ov005_LoadTree(Tree *tree, const char *path);
 extern void Ov005_SetTreeFile(Tree *tree, TreeFile *file);      /* a tree that is in memory */
@@ -174,7 +178,7 @@ extern void Ov005_ClearItemState(Tree *tree, int id, int state);        /* takes
 extern u16 Ov005_GetItemState(Tree *tree, int id, u32 state);           /* tests it */
 extern int Ov005_GetItemValue(Tree *tree, int id);
 extern int Ov005_GetItemGroup(Tree *tree, int id);
-extern void Ov005_SetItemValue(Tree *tree, int id, int value, int group);
+extern void Ov005_SetItemValueAndGroup(Tree *tree, int id, int value, int group);
 
 extern void Ov005_InitTreeList(TreeList *list, Tree *tree, const ScrollBarArea *window,
     int background, int palette, char *(*getRow)(int id, int *icon1, int *icon2));

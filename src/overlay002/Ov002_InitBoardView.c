@@ -1,14 +1,10 @@
+#include "game/ov002_strings.h"
 #include "game/ov002_markers.h"
 #include "game/ov002_turn.h"
 #include "game/scene2d.h"
 
 enum { STANDARD_PALETTE = 0, EXTENDED_PALETTE = 1 };
 enum { NO_PALETTE = -1, NO_TILES = -1 };
-
-/* The paths of the files. */
-extern char gOv002_CursorPath[], gOv002_AttackIconPath[], gOv002_ChainCirclePath[],
-        gOv002_ChainNumberPath[], gOv002_AffectIconPath[], gOv002_BoardSpritePath3400[], gOv002_TimeNumberPath0[],
-        gOv002_TimeNumber1Path[];
 
 static inline void loadSprites(char *path, int paletteKind, int tileOffset, int paletteOffset) {
     GraphicsLoadRequest load;

@@ -1,7 +1,7 @@
+#include "../game/dwc_backup_data.h"
 #include "../game/dwc_backup.h"
 #include "../game/pxi_callbacks.h"
 #include "game/types.h"
-extern u32 gDwcBackupWifiAddress;
 
 int DWCi_BACKUPlInit(unsigned short *p) {
     if (DwcBackup_ReadBytes(0x20, 0x20, p) == 0) {

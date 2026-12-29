@@ -9,7 +9,7 @@
 extern void Sound_FillStreamBuffers(int arg);
 extern SoundLoadRequest *Sound_FindDataSlot(int soundId);
 extern void Sound_FlushCommandsAndWait(void);
-extern SoundLoadRequest *Sound_GetNextLoadedData(SoundLoadRequest *prev);
+extern SoundLoadRequest *Sound_GetNextLoadRequest(SoundLoadRequest *prev);
 extern void *Sound_GetStream(int idx);
 extern int Sound_GetStreamShortageLevel(void);
 /* Set up the block list, read slots and load requests. */
@@ -34,7 +34,7 @@ extern void Sound_SetThreadWakeup(int flag);
 extern OSThread *Sound_StartLoaderThread(char *stack, int size, int priority);
 extern int Sound_UnlockForWaitingLoad(void);
 extern void Sound_UpdateStreams(void);
-extern int Sound_WakeAndCheckLoadOrLowBuffer(int lock);
+extern int Sound_WakeAndCheckLoadOrLowBuffer(int wakeLoader);
 extern int Sound_WakeAndCheckLoadOrLowBufferThunk(int p);
 
 #endif /* GAME_SOUND_LOAD_H_ */

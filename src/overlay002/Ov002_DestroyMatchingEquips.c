@@ -20,7 +20,7 @@ void Ov002_DestroyMatchingEquips(unsigned player, int slot, int cardId, int dest
             sourceSlot = (node->source >> 8) & 0xff;
             if (Ov002_IsCardActiveAt(sourcePlayer, sourceSlot, cardId) != 0) {
                 if (destroyNext != 0) {
-                    Ov002_DestroySlotByCardId(sourcePlayer, sourceSlot, 0, 0);
+                    Ov002_DestroySlotBySourceId(sourcePlayer, sourceSlot, 0, 0);
                 } else {
                     destroyNext = 1;
                 }

@@ -1,10 +1,9 @@
+#include "game/ov002_effect.h"
 #include "game/ov002_duel.h"
 #include "game/ov002_slot_stats.h"
 #include "game/ov002_summon_rules.h"
 
-struct Self { u16 id; u16 player:1; u16 rest:15; };
-
-int Ov002_CanActivateElementalBurst(struct Self *self) {
+int Ov002_CanActivateElementalBurst(Ov002Effect *self) {
     int player;
     int slot;
     int mask = 0;

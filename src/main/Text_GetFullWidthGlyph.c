@@ -1,3 +1,4 @@
+#include "game/glyph_data.h"
 #include "game/font_paths.h"
 
 /* A glyph of a full-width font. When the font is not in memory it is read from its file, and
@@ -14,12 +15,6 @@
 
 /* An open file of game/file_system.h, which cannot be included here. */
 #include "game/fs_file.h"
-
-/* Members of gTextSettings which the original addresses by their own symbols. */
-extern u16 gTextCachedGlyphCodes[];             /* glyphCode */
-extern char *gTextFullWidthFontSheets[][2];        /* [font][0] is fonts[font][1], the full width */
-extern u8 gTextSettings_Glyphs[][0x80];        /* glyphs */
-extern u8 gTextCachedGlyphSizes[];              /* glyphSize */
 
 /* size: 8, 10, 12, 14 or 16 pixels. The game has no font file of 16 pixels to read glyphs from. */
 u8 *Text_GetFullWidthGlyph(int code, int size) {

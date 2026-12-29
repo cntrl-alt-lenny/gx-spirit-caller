@@ -1,8 +1,5 @@
+#include "../game/ov004_strings.h"
 #include "ov004_wifi.h"
-
-extern const char *gOv004_WhStateNames[];
-extern char gOv004_WhOldStateFormat[];
-extern char gOv004_WhNewStateFormat[];
 
 void Ov004_SetWhState(int state) {
     if (gOv004_WhTrace != 0) {

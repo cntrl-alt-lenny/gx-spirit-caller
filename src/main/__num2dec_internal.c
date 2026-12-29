@@ -1,21 +1,17 @@
 /* A double in decimal, as at most 32 digits 0 to 9, rounded when it needs more: its mantissa
  * without the trailing zero bits, times a power of two. A first digit 'N' or 'I' marks NaN or
  * infinity. */
+#include "game/double_bits.h"
 #include "game/runtime_math.h"
 #include "game/base_ten.h"
 
 typedef unsigned long long u64;
 
-typedef union {
-    double d;
-    u64 bits;
-} Double;
-
 extern unsigned char __msl_generic_count_bits64(u64 value);
 
 void __num2dec_internal(BaseTen *out, double value) {
     int exponent;
-    Double fraction;
+    DoubleBits fraction;
     double normalized;
     BaseTen digits, power;
     signed char sign = __signbitd(value) != 0;
@@ -40,7 +36,7 @@ void __num2dec_internal(BaseTen *out, double value) {
         value = 0.0 - value;
     }
     normalized = Runtime_SplitDoubleExponent(value, &exponent);
-    fraction.d = normalized;
+    fraction.value = normalized;
     mantissa = fraction.bits | 0x10000000000000ULL;
     /* 53 less the number of trailing zero bits. */
     significantBits = 53 - __msl_generic_count_bits64((mantissa & -mantissa) - 1);

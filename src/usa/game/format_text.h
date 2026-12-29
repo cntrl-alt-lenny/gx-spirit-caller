@@ -44,4 +44,17 @@ extern int vsscanf(const char *src, const char *format, char *args);
 extern int vswprintf(unsigned short *data, unsigned int size, const unsigned short *format,
     void *args);
 
+/* Where the text goes. `cursor` also moves on when there is no `room` left. */
+typedef struct TextSink {
+    unsigned int room;
+    char *cursor;
+    char *start;
+} TextSink;
+
+typedef struct {
+    unsigned char *data;
+    unsigned int limit;
+    int cursor;
+} PrintBuffer;
+
 #endif

@@ -16,7 +16,7 @@ int Ov006_DrawRecipeNames(RecipePage *page) {
         if (Ov006_HasRecipe(&gOv006_CardStore, kind, first + i, 0)) {
             Deck *recipe = Ov006_GetRecipe(&gOv006_CardStore, kind, first + i);
 
-            Text_SetLanguage(recipe->language);
+            Text_SetWidthModeForLanguage(recipe->language);
             Text_SetSpaceWidth(&page->text, 5);
             Text_Draw(&page->text, recipe->name, tiles + RECIPE_NAMES_TILE * TILE_SIZE, 22, y,
                 12);

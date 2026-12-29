@@ -1,0 +1,16 @@
+#ifndef GAME_CARTRIDGE_STATE_H_
+#define GAME_CARTRIDGE_STATE_H_
+
+/* added to every ROM address in CARDi_ReadRom */
+extern int gCartridgeRomOffset;    /* the end of gCartridgeState, so of the thread's stack */
+extern int gCartridgePulledOut;
+extern int (*gCardPulledOutCallback)(void);
+extern int gCardEnabled;
+extern int data_021a9940;
+extern int gCtrdgPulledOut;
+extern int (*gCtrdgPulledOutCallback)(int);
+extern int gCtrdgEnabled;
+extern int gCtrdgInitialized;
+extern unsigned char gCtrdgTaskThreadMemory[];
+
+#endif /* GAME_CARTRIDGE_STATE_H_ */

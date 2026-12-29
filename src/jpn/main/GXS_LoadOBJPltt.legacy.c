@@ -1,9 +1,8 @@
+#include "../game/gx_dma.h"
 #include <nitro/gx_load.h>
 #include <nitro/mi.h>
 
 #define PLTT_DB_OBJ 0x05000600 /* the sub engine's sprite palette */
-
-extern int gGxDmaChannel;
 
 void GXS_LoadOBJPltt(const void *src, unsigned int offset, unsigned int size) {
     int channel = gGxDmaChannel;

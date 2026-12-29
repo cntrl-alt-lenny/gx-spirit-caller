@@ -1,3 +1,4 @@
+#include "game/ov002_effect.h"
 #include "game/ov002_decision_cards.h"
 #include "game/ov002_effect_cards.h"
 #include "game/ov002_battle.h"
@@ -16,18 +17,6 @@ enum { EVENT_LEFT_FOR_PILE = 30 };      /* the destination is the graveyard or t
 /* A trigger word: 0x200000 is for a card on the field, 0x400000 for one that is not. */
 #define PILE_TRIGGER (EVENT_LEFT_FOR_PILE << 25)
 #define PLAYER_BIT(player) (((player) << 31) & 0x80000000)
-
-typedef union {
-    u32 value;
-    struct {
-        u32 copy : 9;
-        u32 player : 1;
-        u32 alwaysSet : 1;
-        u32 causingPlayer : 1;
-        u32 destination : 4;
-        u32 : 16;
-    } bits;
-} PileEvent;
 
 extern u32 Card_GetType(int id);
 extern int Card_IsFusion(int id);
@@ -48,16 +37,16 @@ void Ov002_QueueDestroyCardOutsideField(int player, int area, int unused,
     if (!skipGrave) {
         nonTokenToGrave = Card_IsToken(id) == 0;
     }
-    PileEvent event = {0};
+    Ov002PileDeparture event = {0};
     pending = 0;
-    event.bits.copy = COPY_AT(card);
-    event.bits.player = player;
-    event.bits.alwaysSet = 1;
-    event.bits.causingPlayer = player ^ opposing;
-    event.bits.destination = skipGrave ? REMOVED : GRAVE;
+    event.copy = COPY_AT(card);
+    event.player = player;
+    event.bit10 = 1;
+    event.sourcePlayer = player ^ opposing;
+    event.destination = skipGrave ? REMOVED : GRAVE;
 
     Ov002_QueueCommand((u16)((player ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_DESTROY_CARD), (u16)area,
-            (u16)((u8)event.bits.destination | ((u8)(opposing & 15) << 8)), (u16)event.bits.copy);
+            (u16)((u8)event.destination | ((u8)(opposing & 15) << 8)), (u16)event.copy);
     switch (id) {
     case PENGUIN_KNIGHT:
         if (!skipGrave && opposing && area == DECK) {
@@ -104,14 +93,14 @@ void Ov002_QueueDestroyCardOutsideField(int player, int area, int unused,
         if (!skipGrave) {
             u8 turns = (owner == DUEL.turnPlayer) + 1;
 
-            Ov002_AddPlayerEffect(owner, (u16)id, (u16)(1 | (turns << 4)),
+            Ov002_QueueAddPlayerEffect(owner, (u16)id, (u16)(1 | (turns << 4)),
                     (u16)(COPY_AT(card)));
         }
         break;
     }
-    if (id == WINGED_KURIBOH && Ov002_FindInDeckById(player, 0x1445) >= 0) {
+    if (id == WINGED_KURIBOH && Ov002_FindInDeckByName(player, 0x1445) >= 0) {
         Ov002_TryTriggerEffect(PLAYER_BIT(player) |
-                (PILE_TRIGGER | 0x400000 | (NO_EFFECT_SLOT << 16) | 0x1445), 0, event.value);
+                (PILE_TRIGGER | 0x400000 | (NO_EFFECT_SLOT << 16) | 0x1445), 0, event.raw);
     }
     if (nonTokenToGrave && Card_IsMonster(id) && Card_IsArchfiend(id)) {
         int i;
@@ -122,7 +111,7 @@ void Ov002_QueueDestroyCardOutsideField(int player, int area, int unused,
                         (((owner != i) << 24) & 0x1000000) |
                         (0x200000 | (FIELD_SLOT << 16) | PANDEMONIUM),
                         (u16)(DUEL.players[i & 1].slots[FIELD_SLOT].card.player +
-                        (DUEL.players[i & 1].slots[FIELD_SLOT].card.index << 1)), event.value);
+                        (DUEL.players[i & 1].slots[FIELD_SLOT].card.index << 1)), event.raw);
             }
         }
     }
@@ -135,7 +124,7 @@ void Ov002_QueueDestroyCardOutsideField(int player, int area, int unused,
                         (((owner != i) << 24) & 0x1000000) |
                         (0x200000 | (FIELD_SLOT << 16) | CENTRIFUGAL_FIELD),
                         (u16)(DUEL.players[i & 1].slots[FIELD_SLOT].card.player +
-                        (DUEL.players[i & 1].slots[FIELD_SLOT].card.index << 1)), event.value);
+                        (DUEL.players[i & 1].slots[FIELD_SLOT].card.index << 1)), event.raw);
             }
         }
     }
@@ -155,17 +144,17 @@ void Ov002_QueueDestroyCardOutsideField(int player, int area, int unused,
         case MAKYURA_THE_DESTRUCTOR:
             if (allowed && nonTokenToGrave) {
                 Ov002_QueueCardActivation(owner, GRAVE, COPY_AT(card));
-                Ov002_AddPlayerEffect(owner, (u16)id, 1, (u16)(COPY_AT(card)));
+                Ov002_QueueAddPlayerEffect(owner, (u16)id, 1, (u16)(COPY_AT(card)));
             }
             break;
         case MANTICORE_OF_DARKNESS:
             if (allowed && nonTokenToGrave) {
-                Ov002_AddPlayerEffect(owner, (u16)id, 1, (u16)(COPY_AT(card)));
+                Ov002_QueueAddPlayerEffect(owner, (u16)id, 1, (u16)(COPY_AT(card)));
             }
             break;
         case DARK_NECROFEAR:
             if (player == owner && nonTokenToGrave && opposing) {
-                Ov002_AddPlayerEffect(player, (u16)card->id, 1,
+                Ov002_QueueAddPlayerEffect(player, (u16)card->id, 1,
                         (u16)(COPY_AT(card)));
             }
             break;
@@ -178,7 +167,7 @@ void Ov002_QueueDestroyCardOutsideField(int player, int area, int unused,
                 } else {
                     turns = 1;
                 }
-                Ov002_AddPlayerEffect(owner, (u16)id, (u16)(1 | ((u8)(turns & 15) << 4)),
+                Ov002_QueueAddPlayerEffect(owner, (u16)id, (u16)(1 | ((u8)(turns & 15) << 4)),
                         (u16)(COPY_AT(card)));
             }
             break;
@@ -191,7 +180,7 @@ void Ov002_QueueDestroyCardOutsideField(int player, int area, int unused,
                 } else {
                     turns = 1;
                 }
-                Ov002_AddPlayerEffect(owner, (u16)id, (u16)(1 | ((u8)(turns & 15) << 4)),
+                Ov002_QueueAddPlayerEffect(owner, (u16)id, (u16)(1 | ((u8)(turns & 15) << 4)),
                         (u16)(COPY_AT(card)));
             }
             break;
@@ -199,7 +188,7 @@ void Ov002_QueueDestroyCardOutsideField(int player, int area, int unused,
     }
     if (pending) {
         Ov002_TryTriggerEffect(PLAYER_BIT(owner) | (PILE_TRIGGER | 0x400000 | (GRAVE << 16)) |
-                (u16)id, (u16)(COPY_AT(card)), event.value);
+                (u16)id, (u16)(COPY_AT(card)), event.raw);
     }
-    Ov002_RecordEvent(EVENT_LEFT_FOR_PILE, event.value);
+    Ov002_RecordEvent(EVENT_LEFT_FOR_PILE, event.raw);
 }

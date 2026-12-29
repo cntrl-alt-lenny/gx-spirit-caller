@@ -1,3 +1,4 @@
+#include "game/runtime_data.h"
 #include "game/runtime_math.h"
 #include "game/pow_tables.h"
 #include "game/float_constants.h"
@@ -23,7 +24,6 @@ extern double _dmul(double, double);
 extern double _ddiv(double, double);
 extern double _dsqrt(double);
 extern double _f2d(float);
-extern int gErrno;
 #define A(a,b) _dadd((a),(b))
 #define S(a,b) _dsub((a),(b))
 #define M(a,b) _dmul((a),(b))

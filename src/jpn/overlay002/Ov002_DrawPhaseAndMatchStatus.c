@@ -1,11 +1,10 @@
+#include "../game/scene2d.h"
 #include "../game/ov002_duel_info.h"
 #include "../game/ov002_oam.h"
 #include "../game/ov002_status.h"
 #include <nnsys/g2d.h>
 #include "../game/ov002_battle.h"
 #include "../game/ov002_request.h"
-
-extern int gSharedState[];
 
 void Ov002_DrawPhaseAndMatchStatus(Ov002StatusPanel *status) {
     Ov002StatusSprite sprite;
@@ -54,7 +53,7 @@ void Ov002_DrawPhaseAndMatchStatus(Ov002StatusPanel *status) {
         NNS_G2dEntryOamManagerOam(&gOv002_DuelSpriteOamManager, &sprite, 1);
     }
     kind = 1;
-    if (gSharedState[0xb88 / 4] != 1 && gSharedState[0xb88 / 4] != 2) {
+    if (gSharedState.duelType != 1 && gSharedState.duelType != 2) {
         kind = 0;
     }
     if (kind) {
@@ -62,7 +61,7 @@ void Ov002_DrawPhaseAndMatchStatus(Ov002StatusPanel *status) {
         y += 16;
         for (int i = 0; i < 2; i++) {
             x = i == (gOv002_DuelInfo.localPlayer ^ 1) ? 189 : 52;
-            int j = gSharedState[0xb94 / 4 + i];
+            int j = gSharedState.gamesWon[i];
             sprite.attr = (sprite.attr & 0xfe00ff00) | (y & 255) | ((x & 511) << 16);
             sprite.tile = (sprite.tile & ~1023) | ((0x3280 + (i * 2 + (j > i)) * 64) / 32);
             NNS_G2dEntryOamManagerOam(&gOv002_DuelSpriteOamManager, &sprite, 1);

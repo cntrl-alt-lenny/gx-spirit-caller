@@ -14,7 +14,7 @@ int Ov006_DrawRecipeTabNames(RecipePage *page) {
         int size = 12;
 
         Text_InitArea(&page->text, MAP_COLUMNS / 2, 3);
-        Text_SetLanguage(gSave.language);
+        Text_SetWidthModeForLanguage(gSave.language);
         Text_SetSpaceWidth(&page->text, 5);
         for (i = 0; i < RECIPE_KINDS; i++) {
             int width;
@@ -31,7 +31,7 @@ int Ov006_DrawRecipeTabNames(RecipePage *page) {
         Text_SetSpaceWidth(&page->text, -1);
     } else {
         Text_InitArea(&page->text, MAP_COLUMNS, 3);
-        Text_SetLanguage(gSave.language);
+        Text_SetWidthModeForLanguage(gSave.language);
         Text_SetSpaceWidth(&page->text, 5);
         string = GameText_Get(TEXT_MY_RECIPE);
         Text_Draw(&page->text, string, tiles, 128 - Text_GetWidthWithSpaces(string, 12, 5) / 2, 5, 12);

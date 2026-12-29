@@ -1,13 +1,11 @@
 /* The original supplies two arguments despite the C wrapper's void prototype. */
+#include "../game/gs_request_data.h"
+#include "../game/gs_requests.h"
 #include "../game/datagrams.h"
 #include "../game/gs_data.h"
 #include <runtime/stdio.h>
 
 struct DArray;
-extern char gGsDataPauthrKey[];
-extern char gGsDataLidKey[];
-extern char gGsDataErrorMessageKey[];
-extern struct DArray *gGsDataRequests;
 
 void GsData_HandleAuthReply(void *arg, int unused1) {
     int value;

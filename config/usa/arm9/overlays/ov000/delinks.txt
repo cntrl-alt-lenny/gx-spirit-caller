@@ -611,11 +611,11 @@ src/usa/overlay000/Ov000_PlayLoopSound.c:
     complete
     .text start:0x021b17dc end:0x021b1824
 
-src/usa/overlay000/Ov000_SetAmbience.c:
+src/usa/overlay000/Ov000_SetBirdAmbience.c:
     complete
     .text start:0x021b1824 end:0x021b1844
 
-src/usa/overlay000/Ov000_UpdateAmbience.c:
+src/usa/overlay000/Ov000_UpdateBirdAmbience.c:
     complete
     .text start:0x021b1844 end:0x021b19c8
 
@@ -776,7 +776,7 @@ src/usa/overlay000/Ov000_UpdatePortraits.c:
     complete
     .text start:0x021b22c4 end:0x021b2334
 
-src/usa/overlay000/Ov000_SendPortraits.c:
+src/usa/overlay000/Ov000_SendPortraitPalettes.c:
     complete
     .text start:0x021b2334 end:0x021b2360
 
@@ -916,7 +916,7 @@ src/usa/overlay000/Ov000_HasScript.c:
     complete
     .text start:0x021b30a0 end:0x021b30d4
 
-src/usa/overlay000/Ov000_HasDuelScript.c:
+src/usa/overlay000/Ov000_HasPreDuelScript.c:
     complete
     .text start:0x021b30d4 end:0x021b3108
 
@@ -998,7 +998,7 @@ src/usa/overlay000/Ov000_FindCurvePoint.c:
     .text start:0x021b374c end:0x021b3834
     .rodata start:0x021b62c8 end:0x021b6308
 
-src/usa/overlay000/Ov000_ReservePathPoints.c:
+src/usa/overlay000/Ov000_ResetAndAllocatePathPoints.c:
     complete
     .text start:0x021b3834 end:0x021b3890
 

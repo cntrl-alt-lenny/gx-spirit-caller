@@ -14,7 +14,7 @@ int Ov002_IsSlotProhibited(int player, int slot) {
      u32 f = p->slots[j].flags;
      u32 w = p->slots[j].active;
      if ((w & ~((f >> 6)&1)) & ~(((f >> 1)|(f >> 2))&1)) {
-      if (Ov002_SlotMatchesCardId(player,slot,p->slots[j].counter)) {
+      if (Ov002_SlotMatchesCardName(player,slot,p->slots[j].counter)) {
        Ov002CardWord *c = &gOv002_Duel.players[player & 1].slots[slot].card;
        if (Ov002_SlotHasEffectValue(i,j,PROHIBITION,c->player+c->index*2) == 0) return 1;
       }

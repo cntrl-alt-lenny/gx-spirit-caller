@@ -39,14 +39,14 @@ int Ov002_ResolveReviveForBothPlayers(Ov002Effect *effect, Ov002Effect *unusedPr
                         if (Ov002_CountSlotEffects(player, PLAYER_EFFECTS, effect->id) >= 10) {
                             break;
                         }
-                        Ov002_AddPlayerEffect(player, effect->id, 1, 0);
+                        Ov002_QueueAddPlayerEffect(player, effect->id, 1, 0);
                     }
                     Ov002_StartSpecialSummonAskPosition(player, card,
                             Card_IsSpecialSummonOnly(card->id) != 0,
                             effect->id << 16);
                     break;
                 case THE_SHALLOW_GRAVE:
-                    if (Ov002_LacksPlayerEffect1A1B(player) != 0) {
+                    if (Ov002_LacksSetBlockingPlayerEffect(player) != 0) {
                         Ov002_StartSpecialSummon(player, card, 0, SUMMON_DEFENCE, effect->id << 16);
                     }
                     break;

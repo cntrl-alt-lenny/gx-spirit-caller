@@ -1,19 +1,8 @@
+#include "../game/peer_text.h"
 #include <runtime/stdio.h>
 #include <runtime/string_compare.h>
 #include "../game/buddy_service.h"
 #include "game/types.h"
-
-extern char gGpiPeerFileName[];
-extern char gGpiPeerLogNamePr[];
-extern char gGpiPeerWaitingAssertText[];
-extern char gGpiPeerFinalTag[];    /* \final\ */
-extern char gGpiPeerAuthTag[];    /* \auth\ */
-extern char gGpiPeerProfileIdKey[];    /* \pid\ */
-extern char gGpiPeerNickKey[];    /* \nick\ */
-extern char gGpiPeerSignatureKey[];    /* \sig\ */
-extern char gGpiPeerAuthHashFormat[];    /* %s%d%d */
-extern char gGpiPeerAnackTag[];    /* \anack\ */
-extern char gGpiPeerAuthAckCommand[];    /* \aack\ */
 
 #define REFUSE { \
     peer->state = PEER_CLOSED; \

@@ -1,3 +1,4 @@
+#include "game/scene_random.h"
 #include "game/duelist.h"
 #include "game/player_rewards.h"
 #include "game/story_chapters.h"
@@ -8,16 +9,6 @@
 
 typedef unsigned long long u64;
 typedef unsigned int u32;
-typedef struct AreaDuelistCandidate {
-    u32 id : 16;
-    u32 rest : 16;
-} AreaDuelistCandidate;
-
-typedef struct {
-    u64 state, multiplier, increment;
-} Random;
-
-extern Random gRandom;
 
 struct SavedSystem;
 
@@ -25,12 +16,12 @@ static inline const Schedule *schedule(int chapter, int id, int mode) {
     return &gDuelistSchedules[Story_GetPhase(chapter) - 1][id][!Weekday_IsMondayToFriday(mode)];
 }
 
-static inline u32 MATH_Rand32(Random *context, u32 max) {
-    context->state = context->multiplier * context->state + context->increment;
+static inline u32 MATH_Rand32(SceneRandom *context, u32 max) {
+    context->seed = context->multiplier * context->seed + context->increment;
     if (max == 0) {
-        return (u32)(context->state >> 32);
+        return (u32)(context->seed >> 32);
     } else {
-        return (u32)(((context->state >> 32) * max) >> 32);
+        return (u32)(((context->seed >> 32) * max) >> 32);
     }
 }
 

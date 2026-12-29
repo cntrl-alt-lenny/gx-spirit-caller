@@ -1,8 +1,7 @@
+#include "game/profile_text.h"
+#include "game/buddy_text.h"
 #include "game/buddy_profiles.h"
 #include "game/buddy_service.h"
-
-extern char gGpiInvalidProfileError[], gGpiDeleteBuddyTag[], gGpiSessionKeyTag[], gGpiDeleteProfileIdKey[];
-extern char gGpiBuddyFinalKey[], gGpiBuddyIndexAssertText[], gGpiBuddyFileName[], gGpiNumBuddiesAssertText[];
 
 /* Sends the request that deletes a buddy and forgets what is stored about them as one. */
 int Gpi_DeleteBuddy(GpConnection **connection, int profileId) {

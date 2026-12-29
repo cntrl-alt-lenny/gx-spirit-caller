@@ -1,3 +1,4 @@
+#include "../game/ov002_card_word.h"
 #include "../game/ov002_command.h"
 #include "../game/ov002_records.h"
 #include "../game/ov002_prompt.h"
@@ -10,8 +11,6 @@
 #include "../game/ov002_piles.h"
 #include "../game/ov002_queue_moves.h"
 #include "../game/ov002_slot_stats.h"
-
-extern Ov002CardWord gOv002_MovingCard;
 
 /* COMMAND.a holds the area, and for one on the field above it the index; with 0xff there
  * Ov002_GetCardWord gives the card saved for the battle.

@@ -1,15 +1,13 @@
 /* Dwc_InitSession: set up everything the online part needs, in the caller's memory: the session and
  * its parts for login, friends, match and transfers. The game name and its secret key are copied,
  * 255 characters at most. */
+#include "game/dwc_service_data.h"
 #include "game/dwc_connections.h"
 #include "game/dwc_data.h"
 #include "game/dwc_session.h"
 #include "game/friend.h"
 
 enum { DEFAULT_BUFFER_SIZE = 0x2000, TEXT_SIZE = 0x100 };
-
-extern char gDwcGameName[];        /* the game name */
-extern char gDwcSecretKey[];        /* the secret key */
 
 extern void Dwc_HandlePing(struct Gt2Connection *connection, int latency);
 extern void Dwc_HandlePeerDisconnect(struct Gt2Connection *connection, int reason);

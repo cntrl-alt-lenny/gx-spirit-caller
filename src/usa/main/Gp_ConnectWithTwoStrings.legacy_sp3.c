@@ -1,3 +1,4 @@
+#include "../game/profile_text.h"
 #include "../game/network_text.h"
 
 #include "../game/buddy_service.h"
@@ -7,7 +8,6 @@ typedef union {
     int words[8];
     GpLoginReply reply;
 } IdleReply;
-extern char gGpNoCallbackError[];
 int Gp_ConnectWithTwoStrings(GpConnection **connection, char *authToken, char *tokenPassword,
                              int firewall, int wait, GpLoginCallback callback, void *user) {
     GpConnection *c;

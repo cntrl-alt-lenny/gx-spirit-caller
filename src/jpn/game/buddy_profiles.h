@@ -35,7 +35,7 @@ extern int Gpi_AuthoriseBuddy(GpConnection **connection, int profileId);
 /* Clear the buddy, both signatures and the request count. */
 extern int Gpi_ClearProfileFields(GpConnection **connection, GpProfile *profile, void *unused);
 extern int Gpi_DeleteBuddy(GpConnection **connection, int profileId);
-extern void Gpi_EnlargeSocketBuffers(int p);
+extern void Gpi_RequestLargerSocketBuffers(int socket);
 extern void Gpi_FreePeerMessage(void *item);
 extern int Gpi_IsValidDate(int day, int month, int year);
 extern void Gpi_MakeAlphanumericString(char *out, int n);

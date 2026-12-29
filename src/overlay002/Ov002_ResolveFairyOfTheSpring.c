@@ -15,7 +15,7 @@ int Ov002_ResolveFairyOfTheSpring(Ov002Effect *effect) {
     }
     case 0x7f: {
         u32 copy = Ov002_GetTargetCopy(effect, 0);
-        Ov002_AddPlayerEffect(effect->player, effect->id, 1, (u16)copy);
+        Ov002_QueueAddPlayerEffect(effect->player, effect->id, 1, (u16)copy);
         return 0;
     }
     }

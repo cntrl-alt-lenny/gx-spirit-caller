@@ -1,15 +1,9 @@
 #include "game/sound_commands.h"
 #include "game/sound_handle.h"
 
-struct Obj {
-    WaveChannel wave;
-    int commandFinished;
-    unsigned int commandTag;
-};
-
 /* Keep an active channel marked as playing while its command is pending. */
-int NNS_SndWaveOutIsPlaying(struct Obj *output) {
-    if (output->wave.active == 0) {
+int NNS_SndWaveOutIsPlaying(WaveChannel *output) {
+    if (output->active == 0) {
         return 0;
     }
     if (output->commandFinished == 0) {
@@ -18,9 +12,9 @@ int NNS_SndWaveOutIsPlaying(struct Obj *output) {
         }
         output->commandFinished = 1;
     }
-    if ((1 << output->wave.channel) & SND_GetChannelStatus()) {
+    if ((1 << output->channel) & SND_GetChannelStatus()) {
         return 1;
     }
-    output->wave.active = 0;
+    output->active = 0;
     return 0;
 }

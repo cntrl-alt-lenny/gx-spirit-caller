@@ -45,7 +45,7 @@ int Ov002_StartDamageStep(int player) {
             int opponent = 1 - player;
 
             if (Ov002_GetSlotEffectValue(opponent, PLAYER_EFFECTS, DIFFUSION_WAVE_MOTION) == -1) {
-                Ov002_AddPlayerEffect(opponent, DIFFUSION_WAVE_MOTION, 1, (u16)(BATTLE.direct == 0));
+                Ov002_QueueAddPlayerEffect(opponent, DIFFUSION_WAVE_MOTION, 1, (u16)(BATTLE.direct == 0));
             }
             if (BATTLE.direct == 0) {
                 Ov002_QueueAddSlotEffect(other, BATTLE.otherSlot, DIFFUSION_WAVE_MOTION, 1, 0);

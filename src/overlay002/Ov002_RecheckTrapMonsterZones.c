@@ -48,7 +48,7 @@ int Ov002_RecheckTrapMonsterZones(void) {
                         if (Card_GetIcon(id) == 4) {
                             Ov002_MoveSlotByEffect(&effect, player, slot, player, backSlot);
                         } else {
-                            Ov002_SendSlotToGraveByCardId(player, slot, 0, 0);
+                            Ov002_SendSlotToGraveBySourceCardId(player, slot, 0, 0);
                         }
                         return 1;
                     }

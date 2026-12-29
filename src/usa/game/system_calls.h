@@ -17,7 +17,7 @@ extern int SysWork_GetTimeSlot(void);
 extern int Time_GetPartOfDay(int time);
 extern int Time_GetSlot(int time);
 extern int SysWork_HasMapMark(int place);
-extern void SysWork_OpenPlace(int place);
+extern void Academy_OpenPlace(int place);
 extern u32 SysWork_IsGameCleared(void);
 extern void Story_AddChapters(int count);
 
@@ -37,7 +37,7 @@ extern void SysWork_RemoveMapMark(int place);
 extern void SysWork_SetBackgroundVariant(unsigned int value);
 extern void SysWork_SetSecondShipEnabled(unsigned int value);
 extern int SysWork_CheckFirstShip(void);
-extern void Academy_ClosePlace(int place);          /* SysWork_OpenPlace opens one */
+extern void Academy_ClosePlace(int place);          /* Academy_OpenPlace opens one */
 extern void MapPlace_Open(int place);
 extern void MapPlace_Close(int place);
 extern u32 *MapPlace_GetBits(void);
@@ -46,13 +46,13 @@ extern u32 StoryEvent_GetTrigger(StoryRequest *event);
 extern void Mail_SendSpecial(int index);
 extern u32 Save_GetSchoolLevel(void);
 
-extern int MapPlace_GetBitMask(int number);
+extern int MapPlace_GetBitForNumber(int number);
 extern void SysWork_AddDays(u32 days);
 extern void SysWork_AddShipAndRarePoints(int result);
 extern void SysWork_AddTime(int ticks);
 extern int SysWork_CheckSecondShip(void);
-extern void SysWork_Clear8E4HighByte(void);
-extern void SysWork_ClearField0x810(void);
+extern void SysWork_ResetRareDuelistPoints(void);
+extern void SysWork_ClearStoryEvent(void);
 extern u32 SysWork_GetBackgroundVariant(void);
 extern int SysWork_GetDuelistThunk(void);
 extern void SysWork_Init(void);

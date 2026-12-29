@@ -8,7 +8,7 @@ int Ov002_ResolveStaunchDefender(Ov002Effect *effect) {
 
         if (Ov002_EffectStillFitsSlot(effect, player, slot)) {
             Ov002_QueueAddSlotEffect(player, slot, effect->id, 2, 0);
-            Ov002_AddPlayerEffect(1 - effect->player, effect->id, 1, 0);
+            Ov002_QueueAddPlayerEffect(1 - effect->player, effect->id, 1, 0);
         }
     }
     return 0;

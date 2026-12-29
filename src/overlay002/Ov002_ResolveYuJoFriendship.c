@@ -22,7 +22,7 @@ int Ov002_ResolveYuJoFriendship(Ov002Effect *effect) {
                 0, 0, 0);
         return 0x7e;
     case 0x7e:
-        if (Ov002_FindInHandById(effect->player, UNITY) >= 0) {
+        if (Ov002_FindInHandByName(effect->player, UNITY) >= 0) {
             if (PLAYER_TYPE[effect->player] == COMPUTER_PLAYER) {
                 DUEL.dialogResult = 1;
             } else {
@@ -37,7 +37,7 @@ int Ov002_ResolveYuJoFriendship(Ov002Effect *effect) {
         if (DUEL.dialogResult == 0) {
             return 0;
         }
-        handIndex = Ov002_FindInHandById(effect->player, UNITY);
+        handIndex = Ov002_FindInHandByName(effect->player, UNITY);
         Ov002_QueueShowHandCard(effect->player,
                 COPY(DUEL.players[effect->player & 1].hand[handIndex]));
         return 0x78;

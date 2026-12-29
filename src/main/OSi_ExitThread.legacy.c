@@ -1,9 +1,8 @@
+#include "game/thread_state.h"
 #include "game/thread_ops.h"
 #include <nitro/os_irq.h>
 
 #include <nitro/os_thread.h>
-
-extern OSThread **gOsCurrentThreadPtr;
 
 void OSi_ExitThread(int value) {
     OSThread *thread = *gOsCurrentThreadPtr;

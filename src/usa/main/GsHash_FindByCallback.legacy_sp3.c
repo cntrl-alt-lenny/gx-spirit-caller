@@ -1,8 +1,6 @@
+#include "../game/hash_table_text.h"
 #include "../game/buddy_profiles.h"
 #include "../game/buddy_service.h"
-
-extern char gGsHashAssertFn[];
-extern char gGsHashFileName[];
 
 /* DArray_FindByCallback over every bucket. */
 void *GsHash_FindByCallback(HashTable *table, int (*fn)(void *, void *), void *arg) {

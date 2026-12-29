@@ -1,6 +1,5 @@
+#include "game/gs_service_data.h"
 #include "game/server_list.h"
-
-extern signed char *gGsServerTokenPosition;
 
 signed char *GsServer_NextToken(signed char *s, int delim) {
     signed char *start;

@@ -15,6 +15,8 @@ typedef struct Sha1Ctx {
     unsigned char buf[64];
 } Sha1Ctx;
 
+typedef void (*Hash2BlockFunction)(Sha1Ctx *, const unsigned char *, unsigned int);
+extern Hash2BlockFunction gDgtHash2BlockFunc;
 extern unsigned int gMd5SineTable[64];
 
 extern void DGT_Hash1GetDigest_R(unsigned char *out, Md5Context *ctx);

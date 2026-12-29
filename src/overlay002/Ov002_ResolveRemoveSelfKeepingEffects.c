@@ -19,7 +19,7 @@ int Ov002_ResolveRemoveSelfKeepingEffects(Ov002Effect *effect) {
             int controller = Ov002_GetSlotController(effect->player, effect->slot, 1);
             u16 value = (effect->copy << 3) + (controller << 2) + 1;
 
-            Ov002_AddPlayerEffect(effect->player, effect->id, 0x21, value);
+            Ov002_QueueAddPlayerEffect(effect->player, effect->id, 0x21, value);
         }
     }
     return 0;

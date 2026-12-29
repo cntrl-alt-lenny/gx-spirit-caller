@@ -1,7 +1,7 @@
+#include "../../game/effect_scripts.h"
 #include "../../game/script_assets.h"
 #include "../../game/script_commands.h"
 
-extern int gEffectE1109Mesh9Stop;
 #include "../../game/script_fragments.h"
 
 u32 gEffectE1109Mesh9Commands[] = {

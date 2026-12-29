@@ -1,9 +1,6 @@
+#include "../../game/picture_scripts.h"
 #include "../../game/script_assets.h"
 #include "../../game/script_commands.h"
-
-extern ScriptModelData gMonplaneModels[];
-extern ScriptModelData gMonplaneGuardModels[];
-extern int gModelViewModel0AnimationReturn;
 
 u32 gModelViewModel0AnimationUpdate[66] = {
     SC_JUMP_IF(OPERAND_NUMBER, SC_BITS_CLEAR, 32, 0x4, 0, gModelViewModel0AnimationUpdate[38]),

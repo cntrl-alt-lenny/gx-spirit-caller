@@ -1,7 +1,6 @@
+#include "game/ov004_setup_state.h"
 #include "ov004_wifi.h"
 #include <runtime/string.h>
-
-extern char gOv004_LanguagePath[];
 
 #define LANGUAGE_LETTER 5
 

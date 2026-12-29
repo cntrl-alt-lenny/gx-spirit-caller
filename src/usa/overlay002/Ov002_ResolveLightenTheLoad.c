@@ -50,7 +50,7 @@ int Ov002_ResolveLightenTheLoad(Ov002Effect *effect) {
     }
     case 0x7c:
         Ov002_QueueSetPlayerFlag(player, 2, 0);
-        Ov002_DrawCards(player, 1);
+        Ov002_QueueEffectDraw(player, 1);
         return 0;
     }
     return 0;

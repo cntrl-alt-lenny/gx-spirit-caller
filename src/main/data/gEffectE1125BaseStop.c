@@ -1,3 +1,3 @@
-/* 4-byte scalar in .data. */
+#include "game/script_commands.h"
 
-int gEffectE1125BaseStop = 0xf0000000;
+u32 gEffectE1125BaseStop[] = { SC_STOP };

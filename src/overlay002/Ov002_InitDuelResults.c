@@ -1,17 +1,12 @@
+#include "game/ov002_result_digit.h"
+#include "game/ov002_strings.h"
+#include "game/ov002_zero_digits.h"
 #include "game/scene2d.h"
 #include "game/ov002_rewards.h"
 #include "game/card_text.h"
 
 enum { LINK_WIFI = 2 };
 enum { TEXT_HEADING = 0x835 };
-
-/* A full-width digit in Shift-JIS, two bytes and the end of the text. */
-typedef struct {
-    u8 lead, trail, end;
-} Digit;
-
-extern char gOv002_ResultFontPath[], gOv002_ResultScrollPath[];
-extern Digit gOv002_ResultZeroDigits[];
 
 /* Load the pictures and colours of the result list, and draw its digits and labels as sprites. */
 void Ov002_InitDuelResults(Ov002Rewards *rewards) {
@@ -53,23 +48,23 @@ void Ov002_InitDuelResults(Ov002Rewards *rewards) {
     tiles = (char *)SUB_OBJ_TILES;
     digitTiles = tiles + 0x10900;
     MIi_CpuClearFast(0, digitTiles, 0x500);
-    Text_SetLanguage(LANGUAGE_JAPANESE);
+    Text_SetWidthModeForLanguage(LANGUAGE_JAPANESE);
     {
-        Digit digit;
-        Digit zero;
+        Ov002ResultDigit digit;
+        Ov002ResultDigit zero;
 
         i = 0;
-        zero = gOv002_ResultZeroDigits[1];
+        zero = ((const Ov002ResultDigit *)gOv002_ResultZeroDigits)[1];
         for (; i < 10; i++) {
             digit = zero;
-            digit.trail += i;
+            digit.codes[1] += i;
             Text_InitArea(&gTextState, 2, 2);
             Text_DrawWithOutline(&gTextState, (char *)&digit, digitTiles + i * 0x80, 1, 2, 12);
         }
     }
 
     Text_LoadHalfWidthFonts(0x26);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     Ov002_DrawResultLabelTiles(GameText_Get(TEXT_HEADING), 0x10500, 12);
     rewards->headingWidth = Text_GetWidth(GameText_Get(TEXT_HEADING), 12);
     if (Link_GetKind() == LINK_WIFI && gSharedState.opponentFriend < 0) {

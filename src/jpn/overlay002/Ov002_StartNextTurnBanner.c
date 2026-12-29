@@ -1,3 +1,6 @@
+#include "../game/ov002_backgrounds.h"
+#include "../game/ov002_strings.h"
+#include "game/ov002_transform.h"
 #include "../game/save.h"
 #include "../game/background_load.h"
 #include "../game/ov002_banner.h"
@@ -14,14 +17,10 @@ typedef unsigned short u16;
 #define REG_DB_BG2CNT (*(volatile u16 *)0x0400100c)
 #define REG_DB_BG3CNT (*(volatile u16 *)0x0400100e)
 
-struct Mtx22 { int _[4]; };
 struct SoundEntry;
 extern void MTX_SetScale22_(int *matrix, int a, int b);
 extern void G2x_SetBGyAffine_(u32 regAddress, const struct Mtx22 *mtx, int centerX, int centerY,
         int scrollX, int scrollY);
-extern char gOv002_TurnBannerPathFormat[];
-extern char gOv002_SubBg2Transform[];
-extern char gOv002_SubBg3Transform[];      /* the sub engine's BG3 transform */
 
 /* Sets up the next turn banner on the sub screen: its own picture on BG2 and the other index's on
  * BG3, placed by the duel layout. */

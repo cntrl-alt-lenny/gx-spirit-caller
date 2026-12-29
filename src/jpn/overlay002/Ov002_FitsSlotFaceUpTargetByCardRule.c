@@ -88,7 +88,7 @@ int Ov002_FitsSlotFaceUpTargetByCardRule(Ov002Effect *effect, int player, int ta
     case 0x190e:
         return Ov002_GetSlotAttack(player, targetSlot) != 2000;
     case OJAMUSCLE:
-        return Ov002_SlotMatchesCardId(player, targetSlot, OJAMA_KING);
+        return Ov002_SlotMatchesCardName(player, targetSlot, OJAMA_KING);
     case CYBER_LASER_DRAGON: {
         int slot = effect->slot;
         int side = effect->player;

@@ -1,3 +1,4 @@
+#include "../game/wcm_state.h"
 #include "../game/wireless_scan.h"
 #include "../game/wm_operations.h"
 #include <nitro/wcm.h>
@@ -10,8 +11,6 @@
 
 #define UNK10000 (WCM_OPTION_SET_UNK10000 | WCM_OPTION_UNK10000)
 #define UNK40000 (WCM_OPTION_SET_UNK40000 | WCM_OPTION_UNK40000)
-
-extern WcmWork *gWcmWork;
 
 /* WM_Reset has ended. Reports the end of what ran before it and goes back to the idle phase, or on
  * with WCM_TerminateAsync. A connection refused for its rates is tried once more with more of

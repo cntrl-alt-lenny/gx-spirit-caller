@@ -18,7 +18,7 @@ int Ov004_ScrambleAossId(void *data, int size, const char *key, int keyLength) {
     }
     for (round = 0; round < 2; round++) {
         Ov004_MakeAossPad(round, pad, size, (const s8 *)key, keyLength);
-        Ov004_AddAossPad(pad, data, size);
+        Ov004_XorAossPad(pad, data, size);
         Ov004_SwapAossHalves(data, size, buffer);
     }
     Ov004_AossFree(pad);

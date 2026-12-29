@@ -26,15 +26,15 @@ int Spirit_GetEffect(int id) {
 
     switch (id) {
     case 4: {
-        SpiritEffects table = gSpirit4EffectByLevel;
+        SpiritEffects duelChances = gSpiritDuelChances;
 
-        return table.values[level];
+        return duelChances.values[level];
     }
     case 5:
     case 6: {
-        SpiritEffects table = gSpiritDuelistChanceFactors;
+        SpiritChanceFactors factors = gSpiritDuelistChanceFactors;
 
-        return table.values[level];
+        return factors.byLevel[level];
     }
     case 8: {
         SpiritEffects table = gSpiritRecipeChances;
@@ -42,9 +42,9 @@ int Spirit_GetEffect(int id) {
         return table.values[level];
     }
     case 10: {
-        SpiritEffects table = gSpirit10EffectByLevel;
+        SpiritEffects cardGiftBonuses = gSpiritCardGiftBonuses;
 
-        return table.values[level];
+        return cardGiftBonuses.values[level];
     }
     case 14:
     case 15: {
@@ -53,9 +53,9 @@ int Spirit_GetEffect(int id) {
         return table.values[level];
     }
     case 11: {
-        SpiritEffects table = gSpirit11Effects;
+        SpiritEffects placeRevealBonuses = gSpiritPlaceRevealBonuses;
 
-        return table.values[level];
+        return placeRevealBonuses.values[level];
     }
     }
     return 0;

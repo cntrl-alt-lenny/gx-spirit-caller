@@ -23,7 +23,7 @@ int Ov006_ShowRecipe(CardStore *store, int kind, int number) {
         break;
     }
     store->anyCard = 1;
-    Ov006_FillTrunk(store);
+    Ov006_ResetListsAndFillTrunk(store);
     Ov006_TakeDeckFromTrunk(store);
     store->anyCard = 0;
     for (i = 0; i < LISTS; i++) {

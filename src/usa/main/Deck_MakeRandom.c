@@ -6,7 +6,7 @@
 #include "../game/card_tables.h"
 
 /* Build the main and side decks from owned cards. Fusion cards have a separate draw. */
-#include "game/deck_cards.h"
+#include "../game/deck_cards.h"
 
 void Deck_MakeRandom(DeckCards *deck, u32 seed) {
     int slot, k;

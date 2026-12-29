@@ -1,17 +1,8 @@
 /* Gpi_ExchangePeerMessages: serve one open connection to a buddy: send what is waiting, read what has come,
  * then handle every complete message in the buffer. */
+#include "../game/peer_text.h"
+#include "../game/profile_replies.h"
 #include "../game/buddy_service.h"
-
-/* The answer for GP_CALLBACK_BUDDY_MESSAGE. */
-typedef struct {
-    int profile;
-    int date;
-    char *text;
-} Message;
-
-extern char gGpiPeerLogNamePr[];
-extern char gGpiPeerOutOfMemoryText[];
-extern char gGpiPeerPongText[];
 
 #define CHECK(call) { int error = (call); if (error != 0) return error; }
 
@@ -50,12 +41,12 @@ int Gpi_ExchangePeerMessages(GpConnection **connection, GpPeer *peer) {
             case BUDDY_MESSAGE_TEXT:
                 callback = c->callbacks[GP_CALLBACK_BUDDY_MESSAGE];
                 if (callback.function != 0) {
-                    Message *message = GsMem_Alloc(sizeof(Message));
+                    GpTextReply *message = GsMem_Alloc(sizeof(GpTextReply));
                     if (message == 0) {
                         Gpi_SetErrorString(connection, gGpiPeerOutOfMemoryText);
                         return GP_OUT_OF_MEMORY;
                     }
-                    message->profile = peer->profileId;
+                    message->profileId = peer->profileId;
                     message->text = Gs_DuplicateString(text);
                     message->date = Gs_GetSeconds(0);
                     CHECK(Gpi_QueueCallback(connection, callback, message, 0,

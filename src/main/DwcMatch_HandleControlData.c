@@ -1,7 +1,7 @@
 #include "game/dwc_match.h"
 
-/* The control data that ends a match. SYNC carries: is the receiver the newest one, its index and
- * its player id. SYNC_ACK carries the client's latency. */
+/* Complete peer synchronisation. SYNC gives the receiver's index, player ID and whether it
+ * joined last. SYNC_ACK gives the client's latency. */
 void DwcMatch_HandleControlData(int playerId, int kind, unsigned char *data) {
     int index;
     int latency;

@@ -34,7 +34,8 @@ int Ov002_CanMoveSlotByEffect(Ov002Effect *effect, int player, int slot, int des
             return 0;
         }
     }
-    if (effect->unk4 && destroys != 0 && player == 1 - (effect->player ^ effect->swapPlayer) &&
+    if (effect->trapsProtected && destroys != 0 &&
+            player == 1 - (effect->player ^ effect->swapPlayer) &&
             slot >= FIRST_BACK_ROW && Card_GetType(id) == CARD_TYPE_TRAP) {
         if (id != 0x1258 || !((SLOT(player, slot).flags >> 3) & 1)) {
             return 0;

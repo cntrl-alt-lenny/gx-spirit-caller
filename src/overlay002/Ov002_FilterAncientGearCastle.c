@@ -1,12 +1,10 @@
+#include "game/ov002_player_fields.h"
 #include "game/ov002_effect_cards.h"
 #include "game/ov002_battle.h"
 #include "game/ov002_summon.h"
 #include "game/ov002_card_search.h"
 #include "game/ov002_field_counts.h"
 #include "game/ov002_slot_stats.h"
-
-/* Interior label at the first slot's counter. */
-extern char gOv002_Duel_SlotCounter[];
 
 int Ov002_FilterAncientGearCastle(int player, int area, int index) {
     int slot = area + index;

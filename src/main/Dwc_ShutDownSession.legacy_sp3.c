@@ -22,7 +22,7 @@ void Dwc_ShutDownSession(void) {
         gDwcControl->match.report = 0;
     }
 
-    gDwcControl->match.isReportOver = 0;
+    gDwcControl->match.stopReportingRequested = 0;
     if (gDwcControl->match.browser != 0) {
         GsBrowser_FreeBrowser(gDwcControl->match.browser);
         gDwcControl->match.browser = 0;

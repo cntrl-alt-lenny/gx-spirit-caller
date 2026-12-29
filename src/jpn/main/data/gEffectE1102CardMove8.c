@@ -1,6 +1,5 @@
+#include "../../game/effect_scripts.h"
 #include "../../game/script_commands.h"
-
-extern int gEffectE1102CardMoveReturn;
 
 u32 gEffectE1102CardMove8[] = {
     SC_JUMP_IF(OPERAND_NUMBER, SC_NE, 2, 8, 0, gEffectE1102CardMoveReturn),

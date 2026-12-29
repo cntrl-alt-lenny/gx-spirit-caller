@@ -1,7 +1,6 @@
+#include "game/ov004_strings.h"
 #include "game/ov004_core.h"
 
-extern char gOv004_PathBgSita2a[], gOv004_PathBgSita2b[], gOv004_PathBgSita1b[];
-extern char gOv004_PathCommSita_2[];
 #define TITLE_OLD_GAME 43
 #define OLD_GAME_CLOTHES 0x800              /* Save.clothesAndDisks */
 #define OLD_GAME_DISK 0x800000

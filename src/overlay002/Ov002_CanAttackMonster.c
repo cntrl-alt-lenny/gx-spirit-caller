@@ -1,3 +1,4 @@
+#include "game/ov002_player_fields.h"
 #include "game/ov002_decision_cards.h"
 #include "game/card_ids.h"
 #include "game/ov002_battle.h"
@@ -9,7 +10,6 @@
 #include "game/ov002_slot_effects.h"
 #include "game/ov002_slot_stats.h"
 
-extern char gOv002_Duel_BattlePosition[], gOv002_Duel_SlotCounter[];
 extern unsigned int Card_GetType(int id);
 extern int Card_IsToon(int id), Card_IsArchfiend(int id), Card_IsAmazoness(int id),
         Card_IsThreePartMonsterGroup(int card), Card_IsHarpie(int id), Card_IsInSet1AD6_1AD7_1AD8(int card);
@@ -61,7 +61,7 @@ int Ov002_CanAttackMonster(
                 return 0;
             break;
         case ULTIMATE_TYRANNO:
-            if (WORD(gOv002_Duel_SlotCounter + offset + slotOffset)) {
+            if (WORD((char *)gOv002_Duel_SlotCounter + offset + slotOffset)) {
                 if (!Ov002_GetSlotEffectValue(player, slot, ASURA_PRIEST))
                     return 0;
                 if (Ov002_GetSlotLinkKind(targetPlayer, targetSlot, player, slot))
@@ -194,7 +194,7 @@ int Ov002_CanAttackMonster(
                     return 0;
                 break;
             case THE_LEGENDARY_FISHERMAN:
-                if (Ov002_IsFieldSpell(UMI))
+                if (Ov002_IsCurrentFieldSpell(UMI))
                     return 0;
                 break;
             case 0x164e:
@@ -236,7 +236,7 @@ int Ov002_CanAttackMonster(
         }
         if (Ov002_CountActiveCardsOf(targetPlayer, 0x18b1, -1) &&
                 !HALF(targetFaces + targetSlotOffset) &&
-                HALF(gOv002_Duel_BattlePosition + targetOffset + targetSlotOffset))
+                HALF((char *)gOv002_Duel_BattlePosition + targetOffset + targetSlotOffset))
             return 0;
         {
             for (l = 0; l < MONSTER_SLOTS; l++) {

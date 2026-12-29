@@ -20,7 +20,7 @@ int Ov002_ResolveOminousFortunetelling(Ov002Effect *self, Ov002Effect *previous)
         if (Ov002_RunCanActivateTest(self, previous) == 0) {
             return 0;
         }
-        Ov002_RequestRandomHandChoice(1 - self->player, 0);
+        Ov002_RequestRandomHandIndexOrRemoval(1 - self->player, 0);
         return 0x7f;
     case 0x7f:
         EFFECTS.targetIndex = gOv002_Duel.replyValues[0];

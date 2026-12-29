@@ -1,15 +1,11 @@
+#include "game/dwc_record.h"
 #include "../game/dwc_account.h"
 #include "../game/system_values.h"
 #include <nitro/dwc_friend.h>
 
 #include "../game/console_ids.h"
 
-typedef struct {
-    int flags;
-    int idLow;
-} Node;
-
-extern void DWCi_Acc_SetUserId(Node *node, unsigned long long id);
+extern void DWCi_Acc_SetUserId(DwcRecord *node, unsigned long long id);
 
 void DWCi_Acc_CreateTempLoginId(void *self) {
     ConsoleIds ids;

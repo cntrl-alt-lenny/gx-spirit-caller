@@ -1,6 +1,5 @@
+#include "../game/ov004_values.h"
 #include "ov004_wifi.h"
-
-extern u16 gOv004_SlotSettingsAddressFormat[];
 
 void Ov004_DrawSlotSettingsAddress(u8 *addr, int row) {
     u16 text[0x10];

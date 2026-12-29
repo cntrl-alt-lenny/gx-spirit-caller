@@ -42,9 +42,9 @@ int Ov006_DrawDialogTexts(Dialog *dialog) {
     }
     if (text) {
         if (layout->argument == DIALOG_WITH_RECIPE) {
-            Text_SetLanguage(((Deck *)dialog->argument)->language);
+            Text_SetWidthModeForLanguage(((Deck *)dialog->argument)->language);
         } else {
-            Text_SetLanguage(gSave.language);
+            Text_SetWidthModeForLanguage(gSave.language);
         }
         Text_SetSpaceWidth(&dialog->text, 5);
         Text_DrawWithOutline(&dialog->text, text, tiles, layout->x, layout->y, 12);
@@ -55,7 +55,7 @@ int Ov006_DrawDialogTexts(Dialog *dialog) {
         text = GameText_Get(layout->secondText);
     }
     if (text) {
-        Text_SetLanguage(gSave.language);
+        Text_SetWidthModeForLanguage(gSave.language);
         Text_SetSpaceWidth(&dialog->text, 5);
         Text_DrawWithOutline(&dialog->text, text, tiles, layout->x, layout->y, 12);
         Text_SetSpaceWidth(&dialog->text, -1);

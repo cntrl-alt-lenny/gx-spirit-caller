@@ -8,44 +8,18 @@
 #include "ov002_card_word.h"
 #include "deck_cards.h"
 
-/* The older field names remain aliases for files that still use them. */
-typedef struct Ov002Slot {
-    Ov002CardWord card;
-    u16 serial;                     /* 0x04: counts up with every card placed */
-    union { u16 battlePosition; u16 value; }; /* 0x06 */
-    union { u16 faceUp; u16 active; }; /* 0x08 */
-    u16 chain;                      /* 0x0a: first entry in Ov002Duel.nodes */
-    u32 counter;                    /* 0x0c */
-    u32 flags;                      /* 0x10 */
-} Ov002Slot;                        /* 0x14 bytes */
-
-typedef struct {
-    int lifePoints;
-    int nextIndex;                  /* 0x004: number for the next new copy */
-    int lastIndex;                  /* 0x008: the last number of the starting cards */
-    u32 handCount;                  /* 0x00c */
-    u32 deckCount;                  /* 0x010 */
-    u32 graveCount;                 /* 0x014 */
-    u32 extraCount;                 /* 0x018 */
-    u32 removedCount;               /* 0x01c */
-    int failedDraw;                 /* 0x020: tried to draw from an empty deck */
-    char pad24[4];
-    int matchWinCard;               /* 0x028: lethal direct attack, checked for result 8 */
-    int result;                     /* 0x02c: how the player won */
-    Ov002Slot slots[12];            /* 0x030 */
-    Ov002CardWord hand[80];         /* 0x120 */
-    Ov002CardWord deck[80];         /* 0x260 */
-    Ov002CardWord extra[30];        /* 0x3a0 */
-    Ov002CardWord grave[110];       /* 0x418 */
-    Ov002CardWord removed[110];     /* 0x5d0 */
-    u16 removedValues[112];         /* 0x788: one for each removed card */
-} Ov002Player;                      /* 0x868 bytes */
+#include "ov002_player.h"
 
 /* What the duel remembers about one copy of a card. */
 typedef struct {
-    u16 id : 13;
-    u16 count : 2;
-    u16 known : 1;
+    union {
+        struct {
+            u16 id : 13;
+            u16 count : 2;
+            u16 known : 1;
+        };
+        u16 idFlags;
+    };
     union { u16 chain; u16 unk2; };
 } Ov002CardRecord;
 
@@ -55,22 +29,18 @@ typedef struct Ov002Node {
     union {
         u16 pair;
         u16 effectId;
-        u16 source;                 /* player in the low byte, slot in the high byte */
+        u16 source;
+        u16 sourceBits : 16;                 /* player in the low byte, slot in the high byte */
     };
     union {
         struct {
             u16 kind : 4;
-            u16 unk2 : 4;
+            u16 parameter : 4;         /* Countdown for kinds 1 and 2, options on links. */
             u16 unk3 : 8;
         };
         struct {
-            u16 : 4;
-            u16 parameter : 4;       /* countdown for kinds 1 and 2, options on links */
-            u16 : 8;
-        };
-        struct {
             u16 : 5;
-            u16 unk2High : 3;       /* the upper three bits of unk2: read alone for two cards */
+            u16 remainingTurnPairs : 3;
             u16 : 8;
         };
     };
@@ -106,7 +76,7 @@ typedef struct {
     int duelStep;                   /* 0x1d18: index into the steps of a duel */
     int turnStep;                   /* 0x1d1c: index into the steps of a turn */
     u32 stepState;                  /* 0x1d20: state of the running duel or turn step */
-    union { u32 phaseSubstep; u32 unk1d24; };
+    u32 phaseSubstep;
     u32 scanIndex;                  /* 0x1d28: place in a list that a turn step works through */
     u32 battleStep;                 /* 0x1d2c: index into the steps of the battle phase */
     u32 battleStepState;            /* 0x1d30: state of the running battle step */
@@ -129,7 +99,7 @@ typedef struct {
     u32 selectedArea;               /* 0x1d74: under 11 a slot; 11 hand, 12 extra, 13 deck, 14 grave, 15 removed */
     int selectedIndex;              /* 0x1d78: place in the area; slot = selectedArea + selectedIndex */
     int actionSlot;                 /* 0x1d7c: slot that the picked card goes to */
-    union { int unk1d80, actionBlockReason; };
+    int actionBlockReason;
     int selectionFilter;            /* 0x1d84: function that says whether a card may be picked */
     int commandState;               /* 0x1d88: state of the running command */
     int requestRemote;              /* 0x1d8c: 2: ask the other console, 1: asked, or answering its request */
@@ -149,7 +119,7 @@ int Ov002_DecideDuelWinner(void);
 void Ov002_EndDuelWithPlayerLoss(int loser);
 unsigned short Ov002_GetSpiritCardId(int spiritIndex);
 int Ov002_InitDuel(void);
-int Ov002_InitKind1Duel(void);
+int Ov002_InitDuelWithTimeAlreadyUp(void);
 void Ov002_InitPlayerDecks(int player, DeckCards *lists);
 int Ov002_InitPuzzleDuel(char *script);
 /* Keep the full card ID here to avoid an extra narrowing step in the screen command. */
@@ -161,7 +131,7 @@ int Ov002_ParsePuzzleLine(char *line);
 unsigned int Ov002_Random(unsigned int upperBound);
 int Ov002_ReadPuzzleLine(char *line, int capacity, char **script);
 void Ov002_ResetDuelState(void);
-void Ov002_SetActiveCardFlag5(int player, int cardId);
+void Ov002_MarkActiveRowCardsForTrigger(int player, int cardId);
 void Ov002_SetDuelFlag(int bit, int set);
 void Ov002_SetPlayerFlag(int player, int bit, int enabled);
 int Ov002_SkipInitialDuelStep(void);

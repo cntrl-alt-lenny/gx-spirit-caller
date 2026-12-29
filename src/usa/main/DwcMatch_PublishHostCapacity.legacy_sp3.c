@@ -1,3 +1,4 @@
+#include "../game/dwc_match_data.h"
 #include "../game/dwc_friends.h"
 #include "../game/status_text.h"
 #include <nitro/os_format.h>
@@ -6,10 +7,6 @@
 
 extern void Dwc_FormatDelimitedPair(const char *key, const char *value, char *out, int sep);
 extern int Dwc_AppendDelimitedPair(const char *key, const char *value, char *out, int sep);
-
-extern char gDwcMatchNumberFormat[]; /* "%u" */
-extern char gDwcMatchHostCapacityKey[]; /* "SCM" */
-extern char gDwcMatchHostPlayerCountKey[]; /* "SCN" */
 
 /* A host puts into its online status how many players it takes and has (itself included). */
 int DwcMatch_PublishHostCapacity(void) {

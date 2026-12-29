@@ -22,10 +22,10 @@ int Ov002_ResolveFeatherShot(Ov002Effect *self) {
             if (Ov002_SlotHasEffect(p, PLAYER_EFFECTS, FEATHER_SHOT)) {
                 if (v != Ov002_GetSlotEffectValue(p, PLAYER_EFFECTS, FEATHER_SHOT)) {
                     Ov002_QueueRemoveSlotEffect(p, PLAYER_EFFECTS, self->id, 1);
-                    Ov002_AddPlayerEffect(p, self->id, 1, 0);
+                    Ov002_QueueAddPlayerEffect(p, self->id, 1, 0);
                 }
             } else {
-                Ov002_AddPlayerEffect(p, self->id, 1, (unsigned short)v);
+                Ov002_QueueAddPlayerEffect(p, self->id, 1, (unsigned short)v);
             }
         }
     }

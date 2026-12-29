@@ -1,14 +1,14 @@
+#include "../game/ov002_backgrounds.h"
+#include "game/ov002_transform.h"
 #include "../game/save.h"
 #include "../game/ov002_banner.h"
 #include <nitro/g2.h>
 
 typedef unsigned int u32;
 typedef unsigned short u16;
-struct Mtx22 { int _[4]; };
+
 extern void MTX_SetScale22_(int *matrix, int a, int b);
 extern void G2x_SetBGyAffine_(u32, const struct Mtx22 *, int, int, int, int);
-extern char gOv002_SubBg2Transform[];
-extern char gOv002_SubBg3Transform[];
 
 void Ov002_UpdateNextTurnBanner(Ov002Banner *banner) {
     struct Mtx22 bg2Matrix, bg3Matrix;

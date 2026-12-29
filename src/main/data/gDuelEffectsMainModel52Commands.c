@@ -1,6 +1,5 @@
+#include "game/script_assets.h"
 #include "game/script_commands.h"
-
-extern ScriptModelData gFMagicModelData[];
 
 u32 gDuelEffectsMainModel52Commands[] = {
     SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 2, 2, 0, gDuelEffectsMainModel52Commands[9]),

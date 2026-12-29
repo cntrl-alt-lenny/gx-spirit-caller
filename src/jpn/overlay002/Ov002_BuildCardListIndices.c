@@ -18,25 +18,25 @@ void Ov002_BuildCardListIndices(Ov002Dialog *dialog) {
     unsigned int cardId;
     int i;
 
-    if (dialog->entries != 0) {
-        Memory_FreeBlock(dialog->entries);
-        dialog->entries = 0;
+    if (dialog->list.entries != 0) {
+        Memory_FreeBlock(dialog->list.entries);
+        dialog->list.entries = 0;
     }
-    if (dialog->cardIds != 0) {
-        Memory_FreeBlock(dialog->cardIds);
-        dialog->cardIds = 0;
+    if (dialog->list.cardIds != 0) {
+        Memory_FreeBlock(dialog->list.cardIds);
+        dialog->list.cardIds = 0;
     }
     switch (-dialog->mode) {
     case LIST_DECLARE:
     case DIALOG_DECLARE_NON_FUSION:
     case DIALOG_DECLARE_MONSTER:
         count = gCardTableLength;
-        dialog->cardIds = Memory_AllocForGroup((count * 4), 4, 0);
+        dialog->list.cardIds = Memory_AllocForGroup((count * 4), 4, 0);
         break;
     default:
-        dialog->entries = Memory_AllocForGroup((Ov002_GetCardListCount() * 4), 4, 0);
+        dialog->list.entries = Memory_AllocForGroup((Ov002_GetCardListCount() * 4), 4, 0);
         for (j = 0; j < Ov002_GetCardListCount(); j++) {
-            dialog->entries[j] = j;
+            dialog->list.entries[j].word = j;
         }
         return;
     }
@@ -49,7 +49,7 @@ void Ov002_BuildCardListIndices(Ov002Dialog *dialog) {
             cardId = Card_GetId(i);
             if (Card_IsToken(cardId) == 0 && (Card_WasObtained(cardId) != 0 ||
                     Card_HasMark1(cardId) != 0)) {
-                dialog->cardIds[written++] = cardId;
+                dialog->list.cardIds[written++].word = cardId;
             }
         }
         break;
@@ -61,7 +61,7 @@ void Ov002_BuildCardListIndices(Ov002Dialog *dialog) {
             cardId = Card_GetId(i);
             if (Card_IsToken(cardId) == 0 && Card_IsFusion(cardId) == 0 &&
                     (Card_WasObtained(cardId) != 0 || Card_HasMark1(cardId) != 0)) {
-                dialog->cardIds[written++] = cardId;
+                dialog->list.cardIds[written++].word = cardId;
             }
         }
         break;
@@ -74,7 +74,7 @@ void Ov002_BuildCardListIndices(Ov002Dialog *dialog) {
             if (Card_IsMonster(cardId) != 0 && Card_IsToken(cardId) == 0 &&
                     Card_IsFusion(cardId) == 0 && (Card_WasObtained(cardId) != 0 ||
                     Card_HasMark1(cardId) != 0)) {
-                dialog->cardIds[written++] = cardId;
+                dialog->list.cardIds[written++].word = cardId;
             }
         }
         break;

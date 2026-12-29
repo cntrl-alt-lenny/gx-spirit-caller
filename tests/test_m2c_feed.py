@@ -394,14 +394,15 @@ class TestBuildContext(unittest.TestCase):
         self.assertIsNotNone(ctx_path)
         self.assertTrue(ctx_path.is_file())
         text = ctx_path.read_text()
-        # A type and an extern of ov002_core.h itself, and an extern of a header
-        # that it always includes: its OWN content made it through m2ctx's
-        # include-only-extraction trick, not just its includes.
-        self.assertIn("struct Ov002022ce950 {", text)
+        # The include guard of the EUR ov002_core.h, a line that m2ctx keeps, and two
+        # externs of headers that it always includes: the header itself made it through
+        # m2ctx's include-only-extraction trick, not just its includes.
+        self.assertIn("#define OV002_CORE_H", text)
         self.assertIn("gOv002_PlayerTypes", text)
         self.assertIn("Ov002_StartScreenCommand", text)
         # The shared records that the header reaches only in this build.
         self.assertIn("extern Ov002Duel gOv002_Duel;", text)
+        self.assertIn("extern Ov002CommandQueue gOv002_CommandQueue;", text)
         self.assertIn("extern Ov002Chain gOv002_Chain;", text)
         self.assertIn("extern Ov002TurnView data_ov002_022d016c;", text)
 
@@ -422,8 +423,8 @@ class TestRunM2C(unittest.TestCase):
     )
     def test_context_yields_named_field_not_raw_cast(self):
         # The brief-555 demo function: Ov002_ShowPrompt reads
-        # gOv002_PlayerTypes[a] and calls Ov002_StartScreenCommand, both
-        # declared in ov002_core.h.
+        # gOv002_PlayerTypes[player] and calls Ov002_StartScreenCommand, both
+        # declared in headers that ov002_core.h includes.
         s_text = render([
             "00000000 <Ov002_ShowPrompt>:",
             "   0:\te92d4008 \tpush\t{r3, lr}",
@@ -448,7 +449,7 @@ class TestRunM2C(unittest.TestCase):
 
         ctx_path = build_context("eur", "ov002")
         with_ctx = run_m2c("Ov002_ShowPrompt", s_text, ctx_path)
-        self.assertIn("gOv002_PlayerTypes[a]", with_ctx)  # named field, not *(&sym + …)
+        self.assertIn("gOv002_PlayerTypes[player]", with_ctx)  # named array, not *(&sym + …)
         self.assertNotIn("?", with_ctx)
 
     @unittest.skipUnless(

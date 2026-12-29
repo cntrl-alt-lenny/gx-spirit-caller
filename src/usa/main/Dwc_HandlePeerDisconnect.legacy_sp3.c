@@ -16,7 +16,7 @@ extern int DwcFriends_FindFriendIndex(int profileId);
 extern int DwcMatch_IsWorkMissing(int connection);
 extern int DwcMatch_PublishHostCapacity(void);
 extern int DwcMatch_RemovePeerAt(int index, int count);
-extern int func_0204fc28(int profileId);
+extern int DwcMatch_RecoverPeerUnlessClosing(int profileId);
 extern int DwcMatch_HandleDisconnectDuringMatch(int error, int detail, int profileId);
 extern void DwcMatch_ResetReportedCounts(void);
 extern void DwcData_ResetPlayerSlot(int playerId);
@@ -81,7 +81,7 @@ void Dwc_HandlePeerDisconnect(struct Gt2Connection *connection, int reason) {
             return;
         }
         DwcMatch_PublishHostCapacity();
-        func_0204fc28(profileId);
+        DwcMatch_RecoverPeerUnlessClosing(profileId);
         return;
     }
     if (DwcMatch_HandleDisconnectDuringMatch(error, detail, profileId)) {

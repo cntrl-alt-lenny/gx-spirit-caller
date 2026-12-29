@@ -1,7 +1,5 @@
+#include "../game/gt2_data.h"
 #include "../game/datagrams.h"
-
-extern char gGt2CallbackFileName[];        /* "gt2Callback.c" */
-extern char gGt2CallbackConnectionAssertText[];        /* "connection" */
 
 /* Gives a message to be sent to send filter `index`, if there is one. Returns 0 if the socket was
  * freed afterwards, else 1. */

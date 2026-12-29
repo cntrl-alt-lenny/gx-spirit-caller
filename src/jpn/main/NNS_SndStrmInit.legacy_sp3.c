@@ -1,11 +1,8 @@
+#include "../game/sound_player_data.h"
 #include "../game/sound_capture.h"
 #include <nnsys/fnd.h>
 
 #include "../game/library_objects.h"
-
-extern FndList gSndStrmList;
-
-extern int gSndStrmInitialized;
 
 void NNS_SndStrmInit(SndStrm *strm) {
     if (gSndStrmInitialized == 0) {

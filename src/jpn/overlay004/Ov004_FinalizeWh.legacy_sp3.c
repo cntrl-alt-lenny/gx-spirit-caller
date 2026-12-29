@@ -1,7 +1,5 @@
+#include "../game/ov004_strings.h"
 #include "ov004_wifi.h"
-
-extern char gOv004_WhAlreadyIdleText[];
-extern char gOv004_WhFinalizeText[];
 
 void Ov004_FinalizeWh(void) {
     if (gOv004_WhWork->phase == 1) {

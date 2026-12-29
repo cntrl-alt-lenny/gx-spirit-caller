@@ -1,15 +1,14 @@
 #include "ov004_wifi.h"
 
-/* Draws the frame of one item of the list; a choice between yes and no has
- * two. */
-void Ov004_DrawSlotSettingsFrames(int item, int row) {
+/* Draws the frames for a settings line. A yes-or-no line has two items. */
+void Ov004_DrawSlotSettingsFrames(int line, int row) {
     WifiProfile *profile = Ov004_GetProfile();
     int kind;
     int look;
     int otherKind;
     int otherLook;
 
-    switch (item) {
+    switch (line) {
     case 0:
     case 1:
         kind = 0;

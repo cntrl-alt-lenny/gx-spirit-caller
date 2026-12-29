@@ -1,7 +1,6 @@
+#include "../game/ov004_core.h"
 #include "../game/scene.h"
 #include "ov004_wifi_task.h"
-
-extern SceneStep gOv004_WifiSceneSteps[];
 
 int Ov004_RunWifiScene(void) {
     SceneStep step;

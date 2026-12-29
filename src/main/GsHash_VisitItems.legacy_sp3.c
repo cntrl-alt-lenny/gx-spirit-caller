@@ -1,8 +1,6 @@
+#include "game/hash_table_text.h"
 #include "game/buddy_profiles.h"
 #include "game/buddy_service.h"
-
-extern char gGsHashAssertFn[];
-extern char gGsHashFileName[];
 
 /* Calls `fn` with every item of the table. */
 void GsHash_VisitItems(HashTable *table, void (*fn)(void *, void *), void *arg) {

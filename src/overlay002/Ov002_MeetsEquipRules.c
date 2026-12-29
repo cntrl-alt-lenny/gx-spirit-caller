@@ -128,7 +128,7 @@ int Ov002_MeetsEquipRules(Ov002Effect *self, int player, int slot) {
         }
         return 0;
     case BUBBLE_BLASTER:
-        return Ov002_SlotMatchesCardId(player, slot, ELEMENTAL_HERO_BUBBLEMAN);
+        return Ov002_SlotMatchesCardName(player, slot, ELEMENTAL_HERO_BUBBLEMAN);
     case CYCLONE_BOOMERANG:
         return cardId == ELEMENTAL_HERO_WILDHEART;
     case 0x19d8:

@@ -1,9 +1,8 @@
+#include "game/card_file_data.h"
 #include "game/card_tables.h"
 
 #include "game/card_text.h"
 #include <nitro/os_format.h>
-
-extern char gEffectPicturePathFormat[];
 
 void CardText_LoadEffectPicture(int slot, int genre) {
     char path[32];

@@ -1,6 +1,5 @@
+#include "../game/ov004_values.h"
 #include "ov004_wifi.h"
-
-extern const u16 gOv004_SlotSettingsMapOffsets[];
 
 void Ov004_DrawSlotSettings(void) {
     int first = FX_DivS32(gOv004_SlotSettingsScroll, 0x1d);

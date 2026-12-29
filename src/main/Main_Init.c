@@ -1,3 +1,6 @@
+#include "game/gx_dma.h"
+#include "game/main_core.h"
+#include "game/geometry_state.h"
 #include "game/alarm_ops.h"
 #include "game/cartridge_slot.h"
 #include "game/display_load.h"
@@ -27,13 +30,11 @@ extern void Memory_Init(void);
 extern void *Memory_AllocIrqOff(int size);
 extern void Memory_FreeBlockIrqOff(void *block);
 extern int ErrorScreen_ShowDamagedSave(void);
-extern int gGxDmaChannel;
+/* The thread header defines u32 as long, incompatible with the game headers here. */
 extern struct {
     int unk00;
-    void *thread;
+    void *current;
 } gOsThreadInfo;
-extern int data_02186afc;
-extern int gG3dCommandBuffer;               /* the command buffer of the 3D library */
 
 /* Starts the hardware, the libraries and the game's own parts, up to the first scene. */
 void Main_Init(void) {
@@ -48,7 +49,7 @@ void Main_Init(void) {
     RTC_Init();
     REG_POWCNT1 &= ~LCD_SWAP;
     Touch_Init();
-    gMainThread->thread = gOsThreadInfo.thread;
+    gMainThread->thread = gOsThreadInfo.current;
     VBlank_StartInterrupt();
     FS_Init(2);
     OS_GetArenaLo(4);

@@ -1,28 +1,10 @@
+#include "../game/dwc_auth_text.h"
 #include "../game/buddy_service.h"
 #include "../game/runtime_string.h"
 #include <nitro/os_format.h>
 #include "../game/dwc_http.h"
 
 /* Runtime_GetStringLength  the length of a text */
-
-extern char gDwcAuthSdkVersionFormat[]; /* "%03d%03d" */
-extern char gDwcAuthSdkVersionKey[]; /* "sdkver" */
-extern char gDwcAuthUserIdKey[]; /* "userid" */
-extern char gDwcAuthPasswdKey[]; /* "passwd" */
-extern char gDwcAuthBssidKey[]; /* "bssid" */
-extern char gDwcAuthApInfoKey[]; /* "apinfo" */
-extern char gDwcAuthGameCodeKey[]; /* "gamecd" */
-extern char gDwcAuthMakerCodeKey[]; /* "makercd" */
-extern char gDwcAuthUnitCodeKey[]; /* "unitcd" */
-extern char gDwcAuthMacAddressFieldName[]; /* "macadr" */
-extern char gDwcAuthLangKey[]; /* "lang" */
-extern char gDwcAuthBirthKey[]; /* "birth" */
-extern char gDwcAuthDevTimeKey[]; /* "devtime" */
-extern char gDwcAuthDevNameKey[]; /* "devname" */
-extern char gDwcAuthSsidFieldName[]; /* "ssid" */
-extern char gDwcAuthUserAgentFormat[]; /* "Nitro WiFi SDK/%d.%d" */
-extern char gDwcAuthUserAgentHeader[]; /* "User-Agent" */
-extern char gDwcAuthGameCodeHeader[]; /* "HTTP_X_GAMECD" */
 
 /* Adds the device's form fields and two headers to the request. Returns 1, or 0 on failure. */
 int DwcAuth_AppendRequestFields(DwcHttp *http, const DwcAuthDeviceFields *fields, int withSsid) {

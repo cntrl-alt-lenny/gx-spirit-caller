@@ -168,7 +168,7 @@ typedef struct {
     unsigned char matchType;    /* 0x015: DWC_MATCH_... */
     unsigned char maxMembers;   /* 0x016: peers wanted ("maxplayers") */
     unsigned char isReserved;   /* 0x017: the next place is taken by reservedProfileId */
-    unsigned char unk18;        /* 0x018: 1 after DwcMatch_StopSearch */
+    unsigned char stopReportingRequested;
     unsigned char unk19;
     unsigned short publicPort;  /* 0x01a */
     unsigned int publicAddress; /* 0x01c */
@@ -277,13 +277,7 @@ typedef struct {
     int profileId;              /* 0x10: the sender */
 } DwcServerCommandHeader;       /* 0x14 bytes */
 
-/* The user data a connection carries (Gt2_SetConnectionData). */
-typedef struct DwcConnectionInfo {
-    unsigned char slot;         /* in the table of connections */
-    unsigned char playerId;
-    unsigned short unk2;
-    int unk4;
-} DwcConnectionInfo;            /* 8 bytes */
+#include "dwc_connection_info.h"
 
 /* DwcDataPlayer.receiveState. */
 enum {
@@ -335,7 +329,7 @@ typedef struct DwcUserData {
 } DwcUserData;                  /* 0x40 bytes */
 
 extern DwcMatchTimeout *gDwcMatchTimer; /* option 0, 0 until it is first set */
-extern DwcMatchOnce gDwcMatchOnce;     /* option 1 */
+extern DwcMatchOnce gDwcMatchOnce;     /* option 1, ReleaseWork clears the first two bytes */
 extern char *gDwcMatchExtraFilter;            /* the game's own search filter, or 0 */
 extern DwcDataWork *gDwcDataWork;
 
@@ -393,7 +387,7 @@ int DwcMatch_HandleConnectedCommands(int profileId, int command, int value); /* 
 int DwcMatch_CheckSyncTimeouts(void);                /* time-outs of the sync states */
 int DwcMatch_CheckPeerCommandTimeouts(void);
 void DwcMatch_PollPeerTimers(void);               /* option 0: poll the peers when the time is up */
-void DwcMatch_ResetResendTimer(void);               /* the host was heard from */
+void DwcMatch_ResetHostPingTimer(void);               /* clear the retry count, restart the timer */
 int DwcMatch_ClosePlayerConnection(int profileId);       /* drop one player */
 int DwcMatch_RetryMatch(void);                /* go to moveProfileId, or start over */
 int DwcMatch_CancelPendingPlayer(void);                /* send DWC_CMD_ABORT to whoever reserved */
@@ -411,8 +405,11 @@ unsigned char DwcData_GetSendState(int playerId);
 int DwcData_GetSendSpace(int playerId);
 int DwcData_CanSendMessage(int playerId, int type);
 void DwcData_WriteMessageHeader(char *header, int type, int size);
-void DwcData_SendToPlayer(int playerId, void *data, int size, int reliable); /* (guess) */
+void DwcData_SendToPlayer(int recipientId, void *data, int size, int reliable); /* (guess) */
 void DwcData_ProcessReceivedChunk(int playerId, void *data, int size); /* a piece of a message body */
 void DwcData_ReceiveControlData(int playerId, unsigned char *data, int size);
+
+extern unsigned char gDwcMatchAidList[DWC_MATCH_MAX_PLAYERS];    /* the list of player IDs returned to the caller */
+extern DwcMatchWork *gDwcMatchWork;
 
 #endif /* GAME_DWC_MATCH_H_ */

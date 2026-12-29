@@ -3,21 +3,21 @@
 
 typedef struct {
     unsigned short tag;
-    unsigned short _2;
-    unsigned short len;
-} chunk_020341b0_t;
+    unsigned short unk02;
+    unsigned short length;
+} WifiReceivedChunk;
 
 void Wifi_QueueReceivedPackets(int ctx, unsigned char *buf, unsigned int size) {
     unsigned int off;
-    chunk_020341b0_t *c;
+    WifiReceivedChunk *c;
     unsigned short id;
 
-    for (off = 0; off + 8 < size; off += ((c->len + 3) & ~3) + 8) {
-        c = (chunk_020341b0_t *)(buf + off);
+    for (off = 0; off + 8 < size; off += ((c->length + 3) & ~3) + 8) {
+        c = (WifiReceivedChunk *)(buf + off);
         id = c->tag & 0x7ff;
         if (id != 0) {
             PacketQueue_Add(PacketQueue_GetCurrent(), ctx, c,
-                    (unsigned short)(((c->len + 3) & ~3) + 8));
+                    (unsigned short)(((c->length + 3) & ~3) + 8));
         }
     }
 }

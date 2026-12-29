@@ -1,7 +1,5 @@
+#include "game/ov002_duel_labels.h"
 #include "game/ov002_battle.h"
-
-extern u32 gOv002_SavedTargetCopies[]; /* Saved target copies. */
-extern u32 gOv002_SavedTargetCounts[]; /* Saved record counts. */
 
 /* Once damage starts, changes to unselected targets no longer matter. */
 int Ov002_HaveBattleParticipantsChanged(void) {

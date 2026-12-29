@@ -1,6 +1,5 @@
+#include "../game/ov004_strings.h"
 #include "ov004_wifi.h"
-
-extern char gOv004_WhBusyRatioText[];
 
 void Ov004_HandleWhChannelMeasured(ChannelReading *r) {
     u16 channel;

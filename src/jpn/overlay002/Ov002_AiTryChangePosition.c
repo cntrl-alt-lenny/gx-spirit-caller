@@ -1,3 +1,4 @@
+#include "../game/ov002_duel_labels.h"
 #include "../game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
 #include "../game/ov002_field_counts.h"
@@ -6,9 +7,6 @@
 #include "../game/ov002_slot_stats.h"
 #include "../game/ov002_summon.h"
 #include "../game/ov002_summon_rules.h"
-
-/* AI_STATE.attackScores, reached through its own label. */
-extern int gOv002_AiState_AttackScores[];
 
 /* Flip Summon or change the monster's position. Unless ignoreAttackScores is set, a slot with an
  * attack score wants Attack Position. Returns 1 when something was done. */

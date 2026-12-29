@@ -10,7 +10,7 @@ int Ov002_AiHasCardInDeckHandGraveOrField(int player, int cardId) {
     if (Ov002_CountInHand(player, cardId & 0xffff)) {
         return 1;
     }
-    if (Ov002_CountInGrave(player, cardId)) {
+    if (Ov002_CountInGraveByExactId(player, cardId)) {
         return 1;
     }
     return Ov002_CountSlotMatches(player, cardId) != 0;

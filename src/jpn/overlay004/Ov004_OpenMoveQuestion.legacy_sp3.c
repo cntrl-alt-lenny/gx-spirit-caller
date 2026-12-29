@@ -1,8 +1,6 @@
+#include "../game/ov004_setup_geometry.h"
+#include "../game/ov004_setup_state.h"
 #include "ov004_wifi.h"
-
-extern const UiRect gOv004_MoveConsoleNameBox;
-extern u8 gOv004_MoveQuestionBroken;
-extern u8 gOv004_MoveQuestionAnswer;
 
 void Ov004_OpenMoveQuestion(void) {
     u16 name[11];

@@ -1,9 +1,8 @@
+#include "game/ov002_player_fields.h"
 #include "game/ov002_duel.h"
 
-extern char gOv002_Duel_DeckCount[]; /* deckCount of player 0 */
-
 /* Using the deck row for deckCount folds two address calculations together. */
-#define DECK_COUNT(offset) (*(u32 *)(gOv002_Duel_DeckCount + (offset)))
+#define DECK_COUNT(offset) (*(u32 *)((char *)gOv002_Duel_DeckCount + (offset)))
 #define DECK_CARDS(offset) (((Ov002Player *)((char *)&gOv002_Duel + (offset)))->deck)
 
 /* The count is read again after the call: that is needed to match. */

@@ -191,7 +191,7 @@ src/overlay006/Ov006_GetCardAmount.c:
     complete
     .text start:0x021b6f50 end:0x021b7010
 
-src/overlay006/Ov006_CountSameCards.c:
+src/overlay006/Ov006_CountCardsWithSameName.c:
     complete
     .text start:0x021b7010 end:0x021b70fc
 
@@ -291,11 +291,11 @@ src/overlay006/Ov006_GetFilter.c:
 
 
 
-src/overlay006/Ov006_FillTrunk.c:
+src/overlay006/Ov006_ResetListsAndFillTrunk.c:
     complete
     .text start:0x021b7cfc end:0x021b7db0
 
-src/overlay006/Ov006_FillTrunkFromPack.c:
+src/overlay006/Ov006_ResetListsAndFillTrunkFromPack.c:
     complete
     .text start:0x021b7db0 end:0x021b7e80
 
@@ -1312,7 +1312,7 @@ src/overlay006/Ov006_TurnPackTextPage.c:
     complete
     .text start:0x021c6f40 end:0x021c6f7c
 
-src/overlay006/Ov006_SetInfoPercent.c:
+src/overlay006/Ov006_SetInfoPerMille.c:
     complete
     .text start:0x021c6f7c end:0x021c6f88
 

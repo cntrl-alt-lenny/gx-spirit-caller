@@ -1,3 +1,4 @@
-/* 4-byte scalar in .data. */
+#include "../../game/ov002_dialog_text.h"
 
-int gOv002_DialogLineBreak = 0xa;
+/* Null-terminated newline appended to reply prompts. */
+__declspec(align(4)) char gOv002_DialogLineBreak[4] = "\n";

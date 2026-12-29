@@ -1,9 +1,6 @@
+#include "../game/profile_text.h"
 #include "../game/buddy_profiles.h"
 #include "../game/buddy_service.h"
-
-extern char gGpiValidDateAssertText[];
-extern char gGpiInfoFileName[];
-extern char gGpiInvalidDateErrorText[];
 
 /* The service sends a date as one number: day, month (one byte each) and year. */
 int Gpi_UnpackDate(GpConnection **connection, int date, int *dayOut, int *monthOut,

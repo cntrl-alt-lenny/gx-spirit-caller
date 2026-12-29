@@ -1,10 +1,10 @@
+#include "../game/sound_players.h"
 #include "../game/sound_capture.h"
 #include "../game/sound_buffers.h"
 #include "../game/library_objects.h"
 
 extern void RemoveCommandByPlayer(void *list, SndArcStrmPlayer *target);
 extern void FreePlayer(SndArcStrmPlayer *self);
-extern FndList gSndStreamCommandList;
 
 void Snd_ReleaseStreamPlayer(SndArcStrmPlayer *o) {
     if (o->flags.active == 0) {

@@ -1,3 +1,4 @@
+#include "../game/http_keys.h"
 #include "../game/buddy_service.h"
 #include "../game/sockets.h"
 #include <nitro/cps_soc.h>
@@ -13,7 +14,6 @@
 #define DWC_HTTP_ROOT_CA_COUNT 11
 
 struct CpsSslPublicKey; /* game/cps.h */
-extern struct CpsSslPublicKey *gDwcHttpRootKeys[]; /* public keys of the root authorities of https */
 extern void Cps_FlushSocketWrite(void);
 extern void CPS_SetSsl(int enabled);
 extern void CPS_SetRootCa(struct CpsSslPublicKey **rootCas, int count);

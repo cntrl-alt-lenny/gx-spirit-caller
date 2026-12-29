@@ -1,3 +1,3 @@
-/* 4-byte scalar in .data. */
+#include "game/script_commands.h"
 
-int gDuelEffectsMainModel51_Stop = 0xf0000000;
+u32 gDuelEffectsMainModel51_Stop[] = { SC_STOP };

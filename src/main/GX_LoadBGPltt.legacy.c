@@ -1,6 +1,5 @@
+#include "game/gx_dma.h"
 #include <nitro/mi.h>
-
-extern int gGxDmaChannel;
 
 void GX_LoadBGPltt(void *src, int offset, unsigned int size) {
     if (gGxDmaChannel != -1 && size > 0x1c) {

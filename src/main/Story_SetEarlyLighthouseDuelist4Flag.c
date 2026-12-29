@@ -1,8 +1,7 @@
 #include "game/story_events.h"
 #include "game/system_calls.h"
 
-/* Up to chapter 2, sets a bit when duelist 4 is met at the light house. What the bit means is not
- * known. */
+/* Record meeting duelist 4 at the lighthouse in chapter 2 or earlier. */
 void Story_SetEarlyLighthouseDuelist4Flag(void) {
     SavedSystem *system = SAVED_SYSTEM();
 
@@ -15,5 +14,5 @@ void Story_SetEarlyLighthouseDuelist4Flag(void) {
     if (SysWork_GetDuelist() != 4) {
         return;
     }
-    system->unk8f8_8 = 1;
+    system->metDuelist4AtLighthouseEarly = 1;
 }

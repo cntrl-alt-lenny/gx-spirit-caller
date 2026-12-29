@@ -2,6 +2,6 @@
 #include "game/ov002_start_effect.h"
 
 int Ov002_StartMarkUseAndPayLifePoints(Ov002Effect *effect, Ov002Effect *previous) {
-    Ov002_AddPlayerEffect(effect->player, effect->id, 1, 0);
+    Ov002_QueueAddPlayerEffect(effect->player, effect->id, 1, 0);
     return Ov002_StartPayLifePoints(effect, previous);
 }

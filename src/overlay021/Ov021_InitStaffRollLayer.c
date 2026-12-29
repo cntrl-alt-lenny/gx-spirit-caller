@@ -11,7 +11,7 @@ int Ov021_InitStaffRollLayer(StaffRoll *roll) {
     MIi_CpuClearFast(0, G2S_GetBG3ScrPtr(), MAP_SIZE);
     GXS_LoadBGPltt(gTextPalette, 1 * PALETTE_SIZE, PALETTE_SIZE);
     Text_InitArea(&roll->text, 30, 32);
-    Text_SetLanguage(LANGUAGE_JAPANESE);
+    Text_SetWidthModeForLanguage(LANGUAGE_JAPANESE);
     Text_WriteMap(&roll->text, G2S_GetBG3ScrPtr(), 2, 1);
     return 1;
 }

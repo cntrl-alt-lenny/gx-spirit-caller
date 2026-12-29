@@ -1,3 +1,5 @@
+#include "game/sound_memory.h"
+#include "game/sound_player_data.h"
 #include "game/sound_capture.h"
 #include "game/sound_load.h"
 #include "game/sound_playback.h"
@@ -5,17 +7,14 @@
 
 #include "game/sound.h"
 
-extern int data_0219d068;
-extern const short gSndVolumeTenthDb[128];
-
 void Sound_UpdateStreams(void) {
     int i;
     SoundStreamPlayer *player = gSoundStreamPlayers;
     int changed;
     int value;
 
-    if (data_0219d068 != 0) {
-        data_0219d068 = 0;
+    if (data_0219d068.unk0 != 0) {
+        data_0219d068.unk0 = 0;
     }
     for (i = 0; i < SOUND_STREAM_PLAYER_COUNT; i++, player++) {
         if (!(player->flags & SOUND_STREAM_IN_USE) || (player->flags & SOUND_STREAM_STOPPED) ||

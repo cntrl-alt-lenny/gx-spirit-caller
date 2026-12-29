@@ -6,15 +6,14 @@
 
 typedef unsigned int u32;
 typedef unsigned short u16;
-typedef struct { u32 id:13; u32 bit:1; u32 pad:8; u32 value:8; u32 top:2; } Card;
-struct Player { char pad[0x260]; Card cards[128]; char tail[0x408]; };
+
 int Ov002_GetDeckFusionMaterialAction(int player, int area, int index)
 {
     int value; int id; int i; u32 start; u32 count;
     if (area == DECK) {
-        u32 base = (u32)&gOv002_Duel + (player & 1) * 0x868;
-        Card *card = (Card *)(base + 0x260); card += index; id = card->id;
-        value = card->value * 2 + card->bit;
+        Ov002CardWord *card = &gOv002_Duel.players[player & 1].deck[index];
+        id = card->id;
+        value = card->index * 2 + card->player;
         if (Ov002_IsCardProhibited(id, value) != 0) return 0;
         if (Ov002_MatchFusionMaterialCard(id, 0) == 0) return 0;
     } else {

@@ -1,9 +1,5 @@
+#include "../game/dwc_net_check_data.h"
 #include "../game/dwc_http.h"
-
-extern char gDwcNetCheckFreeHttpTag[]; /* "FREE DWChttp" */
-extern char gDwcNetCheckFreeBody302Tag[]; /* "FREE DWCnetcheck->body_302" */
-extern char gDwcNetCheckFreeBodyWayportLabel[]; /* "FREE DWCnetcheck->body_wayport" */
-extern char gDwcNetCheckFreeWorkTag[]; /* "FREE DWCnetcheck" */
 
 void DwcNetCheck_FreeResources(void) {
     DwcHttpFreeFunc freeFunc = gDwcNetCheckWork->config.free;

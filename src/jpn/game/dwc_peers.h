@@ -17,7 +17,7 @@ extern int DwcMatch_HandleMatchCommand(int command, int profileId, int address, 
 extern int DwcMatch_IsWorkMissing(int x);
 extern void DwcMatch_ReleaseWork(void);
 extern int DwcMatch_RemovePeerAt(int index, int count);
-extern int DwcMatch_RemovePeerById(int key, int count);
+extern int DwcMatch_RemovePeerByProfileId(int profileId, int count);
 extern int DwcMatch_RequestCancellation(void);
 extern int DwcMatch_SendBuddyCommand(void *gpConnection, int command, int profileId, char *message);
 extern int DwcMatch_SetMatchOption(int option, void *value, int unused);

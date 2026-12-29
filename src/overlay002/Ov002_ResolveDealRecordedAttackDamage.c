@@ -1,9 +1,8 @@
+#include "game/ov002_duel_labels.h"
 #include "game/ov002_battle.h"
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_card_search.h"
 #include "game/ov002_costs.h"
-
-extern char gOv002_BattleSides_CardCopy[]; /* sides[0].packed of the battle */
 
 extern int Card_GetAttack(int id);
 

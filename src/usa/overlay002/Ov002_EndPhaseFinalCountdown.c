@@ -17,7 +17,7 @@ int Ov002_EndPhaseFinalCountdown(int side) {
             Ov002_QueueCommand((side != 0 ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_UPDATE_COUNTER,
                     FINAL_COUNTDOWN, 1, elapsed);
             if (elapsed >= 20) {
-                Ov002_AddPlayerEffect(side, FINAL_COUNTDOWN, 1, 1);
+                Ov002_QueueAddPlayerEffect(side, FINAL_COUNTDOWN, 1, 1);
             }
         }
         side ^= 1;

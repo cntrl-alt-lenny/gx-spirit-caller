@@ -1,7 +1,7 @@
+#include "game/ov004_strings.h"
 #include "ov004_card.h"
 
 extern void *Ov000_LoadModel(const char *path);     /* loads a model */
-extern char gOv004_PathDetailBase[];
 #define ONE_THIRD_ROOT 0x93d                /* a vector of three of them has the length 1 */
 #define MODEL_CULL 3                        /* nothing: both sides are drawn */
 #define MODEL_LIGHTS 3
@@ -61,7 +61,8 @@ void Ov004_OpenCardView(void) {
     NNS_GfdInitFrmPlttVramManager(0x4000, 1);
     OS_InitTick();
     NNS_G3dGlbInit();
-    G3i_OrthoW_(0, FX(192), 0, FX(256), -FX(1024), FX(1024), FX(1024), 0, gG3dGlobal_ProjectionMatrix);
+    G3i_OrthoW_(0, FX(192), 0, FX(256), -FX(1024), FX(1024), FX(1024), 0,
+        (int *)&gG3dGlobal_ProjectionMatrix);
     gG3dGlobal.flags &= ~GLB_PROJECTION_FLAGS;
     NNS_G3dGlbMaterialColorDiffAmb(0x7fff, 0x7fff, 1);
     NNS_G3dGlbMaterialColorSpecEmi(0x4210, 0, 0);
@@ -71,7 +72,7 @@ void Ov004_OpenCardView(void) {
     NNS_G3dGlbLightColor(1, 0x318c);
     NNS_G3dGlbLightVector(2, -ONE_THIRD_ROOT, -ONE_THIRD_ROOT, -ONE_THIRD_ROOT);
     NNS_G3dGlbLightColor(2, 0x318c);
-    SetPackedField9C(7, 0, 2, 0, 31, POLYGON_NO_DEPTH_TEST);
+    G3d_SetDefaultPolygonAttributes(7, 0, 2, 0, 31, POLYGON_NO_DEPTH_TEST);
     NNS_G3dGlbFlushP();
     NNS_G3dGeFlushBuffer();
 

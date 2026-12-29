@@ -1,10 +1,7 @@
 /* gOv006_CardInfoScript: the script that Ov006_ShowCardInfo opens. */
+#include "../../game/list_scripts.h"
 #include "../../game/script_lists.h"
 #include "../../game/script_objects.h"
-
-extern u32 gOv006_CardInfoModelCommands0[];
-extern u32 gOv006_CardInfoModelCommands1[];
-extern u32 gOv006_CardInfoModelCommands2[];
 
 ScriptList3 gOv006_CardInfoScript = {
     {

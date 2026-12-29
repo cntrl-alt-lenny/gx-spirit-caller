@@ -1,7 +1,6 @@
+#include "../game/ov004_strings.h"
 #include "../game/ov004_profile.h"
 #include "ov004_wifi.h"
-
-extern char gOv004_AddressDigitsFormat[];
 
 void Ov004_FormatGateway(char *dst) {
     u8 *ip = gOv004_Settings->current.data.gateway;

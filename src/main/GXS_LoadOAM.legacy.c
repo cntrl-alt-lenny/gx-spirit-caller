@@ -1,9 +1,8 @@
+#include "game/gx_dma.h"
 #include "game/display_load.h"
 #include <nitro/mi.h>
 
 #define OAM_DB 0x07000400 /* the sub engine's sprites */
-
-extern int gGxDmaChannel;
 
 /* `offset` counts bytes from the start of the sprite memory. */
 void GXS_LoadOAM(const void *src, unsigned int offset, unsigned int size) {

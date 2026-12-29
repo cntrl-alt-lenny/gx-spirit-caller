@@ -249,7 +249,7 @@ extern unsigned short Link_ReadStoredPlayerId(LinkWireless *wireless);
 
 extern void Wifi_UpdateFriendWatch(FriendWatch *watch, DwcRecord *friends, int friendCount,
                                    int stateMask);
-extern int Wifi_FindEntryIndexByByteKey(FriendWatch *watch, int friendIndex);  /* its status entry, or -1 */
+extern int Wifi_FindFriendStatusIndex(FriendWatch *watch, int friendIndex);  /* its status entry, or -1 */
 extern int Wifi_ReadFriendStatus(FriendWatch *watch, FriendStatus *status, FriendDetails *details,
                          DwcRecord *friendRecord, int stateMask);
 extern void Wifi_RefreshFriendStatus(FriendWatch *watch, DwcRecord *friends, int friendCount,

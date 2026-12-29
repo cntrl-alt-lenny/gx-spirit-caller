@@ -1,3 +1,4 @@
+#include "game/sound_entry.h"
 #include "game/sound_playback.h"
 #include "game/angle_tables.h"
 
@@ -5,9 +6,6 @@
 
 #include "game/sound_state.h"
 
-typedef struct { int x, y; } Position;
-
-extern SoundListener gSoundListener;
 extern int Div(int numerator, int denominator);
 extern unsigned int Sqrt(unsigned int x);
 extern unsigned short FX_Atan2Idx(int y, int x);
@@ -21,13 +19,16 @@ void Sound_UpdateSpatialSound(SoundEntry *entry) {
     int nx, ny;
     SoundListener *listener;
     int placed;
-    Position *source;
+    SoundPosition *source;
     int pan;
     int spread;
     flags = entry->spatial;
-    source = (Position *)&entry->x;
+    source = &entry->position;
     listener = &gSoundListener;
-    if (flags & SOUND_SPATIAL_POINTER) source = *(Position **)source;
+    if (flags & SOUND_SPATIAL_POINTER) {
+        /* Reading entry->source directly changes the load from the position address. */
+        source = *(SoundPosition **)source;
+    }
     placed = flags & SOUND_SPATIAL_PLACED;
     if (!placed) entry->spatial = flags | SOUND_SPATIAL_PLACED;
     x = source->x;

@@ -1,10 +1,10 @@
+#include "../../game/script_assets.h"
 #include "../../game/sprite_scripts.h"
 #include "../../game/script_commands.h"
 
 #include "../../game/script_fragments.h"
-extern ScriptModelData gEffectModelData[];
 
-SpriteScript_020cfb90 gEffectE0015Script = {
+SpriteScript_E0012 gEffectE0015Script = {
     SCRIPT_BEGIN,
     {
         { gEffectE0015Script.commands0, OBJECT_3D },

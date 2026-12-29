@@ -1,36 +1,25 @@
+#include "game/console_settings.h"
 #include "../game/touch_panel.h"
 #include "../game/touch_calibration.h"
 
-typedef struct {
-    char pad[0x58];
-    unsigned short a;
-    unsigned short b;
-    unsigned char c;
-    unsigned char d;
-    unsigned short e;
-    unsigned short f;
-    unsigned char g;
-    unsigned char h;
-} Hdr;
-
 int TP_GetUserInfo(TouchCalibration *out) {
-    Hdr *hdr = (Hdr *)0x027ffc80;
-    unsigned short a = hdr->a;
-    unsigned short b = hdr->b;
-    unsigned char c = hdr->c;
-    unsigned short e;
-    unsigned short f;
-    unsigned char d;
-    unsigned char g;
-    unsigned char h;
+    ConsoleSettings *hdr = (ConsoleSettings *)0x027ffc80;
+    unsigned short rawX1 = hdr->rawX1;
+    unsigned short rawY1 = hdr->rawY1;
+    unsigned char screenX1 = hdr->screenX1;
+    unsigned short rawX2;
+    unsigned short rawY2;
+    unsigned char screenY1;
+    unsigned char screenX2;
+    unsigned char screenY2;
 
-    d = hdr->d;
-    e = hdr->e;
-    f = hdr->f;
-    g = hdr->g;
-    h = hdr->h;
-    if ((a == 0 && e == 0 && b == 0 && f == 0) || TP_CalcCalibrateParam(out, a, b, c, d, e, f, g,
-        h) != 0) {
+    screenY1 = hdr->screenY1;
+    rawX2 = hdr->rawX2;
+    rawY2 = hdr->rawY2;
+    screenX2 = hdr->screenX2;
+    screenY2 = hdr->screenY2;
+    if ((rawX1 == 0 && rawX2 == 0 && rawY1 == 0 && rawY2 == 0) || TP_CalcCalibrateParam(out, rawX1, rawY1, screenX1, screenY1, rawX2, rawY2, screenX2,
+        screenY2) != 0) {
         out->x = 0;
         out->y = 0;
         out->dx = 0;

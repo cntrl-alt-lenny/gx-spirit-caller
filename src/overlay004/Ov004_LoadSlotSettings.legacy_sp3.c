@@ -1,3 +1,4 @@
+#include "game/ov004_strings.h"
 #include "game/display_load.h"
 #include "ov004_wifi.h"
 #include "ov004_setup_tables.h"
@@ -6,11 +7,6 @@
 #define BGCNT_SCREEN_SHIFT 8
 
 #define SET_PRIORITY(reg, priority) ((reg) = (reg) & ~BGCNT_PRIORITY | (priority))
-
-extern char gOv004_PathYbObjKbNcl3[];            /* "char/ybObjKb.ncl.l" */
-extern char gOv004_PathJbBgStep2Ncg[];            /* "char/jbBgStep2.ncg.l" */
-extern char gOv004_PathJbBgStep21Ncg[];            /* "char/jbBgStep21.ncg.l" */
-extern char gOv004_PathJb3ListNsc[];            /* "char/jb3List.nsc.l" */
 
 static inline void *LoadFile(const char *path) {
     const char *name = Ov004_GetLanguagePath(path);

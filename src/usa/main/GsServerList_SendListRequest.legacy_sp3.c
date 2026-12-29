@@ -1,10 +1,9 @@
+#include "../game/gs_service_data.h"
 #include "runtime/intrinsics.h"
 
 #include "../game/server_browser.h"
 
 #define MAX_TEXT_LENGTH 256
-
-extern char gGsServerListStateAssertText[];    /* "slist->state == sl_disconnected" */
 
 /* Connects to the list server and asks for the servers that pass `filter`, with the values of the
  * keys in `keys`. With GS_OPTION_NO_SERVERS it is for the connection only. */

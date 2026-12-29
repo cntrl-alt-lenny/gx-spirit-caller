@@ -8,7 +8,7 @@ int Ov002_ResolveChooseGraveRecoveryOrReturn(Ov002Effect *effect) {
     Ov002CardWord *row;
     if (effect->category != OFF_FIELD_TRIGGER) {
         player = effect->player ^ effect->swapPlayer;
-        Ov002_AddPlayerEffect(player, effect->id, 1, 0);
+        Ov002_QueueAddPlayerEffect(player, effect->id, 1, 0);
         Ov002_ShowPrompt(player, MSG_ACTIVATE_FROM_GRAVE);
         return 0;
     }

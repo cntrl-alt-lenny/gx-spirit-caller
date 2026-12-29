@@ -51,7 +51,7 @@ void Ov002_QueueHandCardDeparture(int player, Ov002CardWord *card, int flags, in
             Ov002_QueueCardActivation(card->player, GRAVE, card->player + card->index * 2);
             /* fall through */
         case MANTICORE_OF_DARKNESS:
-            Ov002_AddPlayerEffect(card->player, (u16)card->id, 1, (u16)(card->player +
+            Ov002_QueueAddPlayerEffect(card->player, (u16)card->id, 1, (u16)(card->player +
                     card->index * 2));
             break;
         case 0x1175:
@@ -118,7 +118,7 @@ void Ov002_QueueHandCardDeparture(int player, Ov002CardWord *card, int flags, in
         Ov002_TriggerForcedRequisition(player);
         if (reason != HAND_LIMIT) {
             if (Card_GetType(card->id) == 1) {
-                Ov002_AddPlayerEffect(player, SUPER_REJUVENATION, 2, 0);
+                Ov002_QueueAddPlayerEffect(player, SUPER_REJUVENATION, 2, 0);
             }
         }
     }

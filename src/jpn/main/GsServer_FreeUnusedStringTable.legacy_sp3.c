@@ -1,8 +1,8 @@
+#include "../game/gs_service_data.h"
 #include "../game/buddy_profiles.h"
 #include "../game/server_list.h"
 
 struct HashTable;
-extern struct HashTable *gGsServer_StringTable;
 
 void GsServer_FreeUnusedStringTable(int unused0) {
     if (gGsServer_StringTable == 0) {

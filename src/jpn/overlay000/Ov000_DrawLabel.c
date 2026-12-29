@@ -11,7 +11,7 @@ void Ov000_DrawLabel(Label *label) {
     Ov000_GetLabelSize(label, &width, &height);
     label->changed = 0;
     Text_InitArea(&gTextState, width, height);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     Text_SetColours(label->colour, label->shadow);
     MIi_CpuClearFast(0, tiles, width * height * TILE_SIZE);
     label->draw(&gTextState, label->text, tiles, 1, 1, label->size);

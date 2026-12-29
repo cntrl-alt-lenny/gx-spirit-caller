@@ -1,6 +1,5 @@
+#include "../game/ov004_strings.h"
 #include "ov004_wifi.h"
-
-extern char gOv004_PathYb5MultiNsc7[];
 
 void Ov004_LoadMoveWait(void) {
     Ov004_LoadGraphics(gOv004_PathYb5MultiNsc7, GX_LoadBG2Scr);

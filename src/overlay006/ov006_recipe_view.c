@@ -1,6 +1,7 @@
 /* The recipes: a page with their names, and one with the cards of the chosen recipe. The same steps
  * also run from the wireless scene of overlay 4, to choose a recipe to send and to look at one that
  * was received. */
+#include "game/ov006_core.h"
 #include "game/scene.h"
 #include "game/ov006_scene.h"
 
@@ -13,10 +14,6 @@ enum {
 
 /* RecipeView.use */
 enum { USE_VIEW, USE_SEND, USE_RECEIVED };
-extern SceneStep gOv006_RecipeViewSteps[];
-
-/* gOv006_RecipePagePlace.places: the original also has this address by itself. */
-extern ListPlace gOv006_RecipePagePlace_Places[2];
 
 /* From the main menu. */
 int Ov006_RunRecipeViewScene(void) {
@@ -93,7 +90,7 @@ int Ov006_InitRecipeView(void) {
     GameText_Load(gSave.language);
     Text_LoadFonts(FONTS);
     Text_LoadFontsTo(FONT_IN_MEMORY, gOv006_FontMemory, FONT_MEMORY_SIZE);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     Ov006_InitStoreForRecipes(&gOv006_CardStore);
 
     if (gOv006_RecipeView.use == USE_RECEIVED) {

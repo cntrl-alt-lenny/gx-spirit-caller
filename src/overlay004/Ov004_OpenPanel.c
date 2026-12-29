@@ -1,8 +1,5 @@
+#include "game/ov004_strings.h"
 #include "game/ov004_core.h"
-
-extern char gOv004_LevelFormat[];
-extern char gOv004_PathEditN_2[], gOv004_PathEdit000n_2[];
-extern char gOv004_PathChrNTj_2[], gOv004_PathChrNTe_2[];
 
 void Ov004_OpenPanel(int player) {
     u16 palette[16];
@@ -21,13 +18,13 @@ void Ov004_OpenPanel(int player) {
         return;
     }
     if (player == PLAYER_SELF) {
-        Text_SetLanguage(gSave.nameLanguage);
+        Text_SetWidthModeForLanguage(gSave.nameLanguage);
         Ov004_LoadPanelText(0, gSave.name);
     } else {
-        Text_SetLanguage(gSharedState_NameLanguages[Link_IsHost()]);
+        Text_SetWidthModeForLanguage(gSharedState_NameLanguages[Link_IsHost()]);
         Ov004_LoadPanelText(1, gSharedState_PlayerNames[Link_IsHost()]);
     }
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     if (scene->isWifi != 0 && scene->screen == SCREEN_MENU) {
         if (player != PLAYER_SELF) {
             level = gSharedState.opponentLevel;

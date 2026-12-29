@@ -60,7 +60,7 @@ int Ov014_InitCharaMake(void) {
         gOv014_Scene.nameFirst = 1;
     }
     Text_LoadFontsTo(4, gOv014_FontMemory, FONT_MEMORY_SIZE);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     Palette_MakeGradient(palette, 0x7fff, 0x810);
     MIi_CpuCopyFast(palette, DB_BG_PALETTE(0), PALETTE_SIZE);
     GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, -16);

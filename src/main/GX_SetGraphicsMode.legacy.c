@@ -1,8 +1,8 @@
+#include "game/display_mode.h"
 #include "game/display_flag.h"
 
 typedef unsigned short u16;
 typedef unsigned int u32;
-extern u16 gGxDisplayMode;
 
 void GX_SetGraphicsMode(u32 displayMode, u32 bgMode, u32 bg0Is3d) {
     u16 flag = gGX_IsDispOn[0];

@@ -34,7 +34,7 @@ int Ov004_StartAossWcmScan(const u8 *bssid, const u8 *name, int nameLength, u32 
             OS_RestoreIrq(irq);
             return 1;
         }
-    } else if (Ov004_FinishAossWcmStep() == 1) {
+    } else if (Ov004_StartAossWcmTransition() == 1) {
         gOv004_AossDriverState = 6;
         OS_RestoreIrq(irq);
         return 1;

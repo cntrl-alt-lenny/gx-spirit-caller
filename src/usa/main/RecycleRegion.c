@@ -1,12 +1,9 @@
 /* RecycleRegion: return a free range to the heap list: merge it with the
  * block that ends where it starts and the block that starts where it ends,
  * then re-create a block header for the merged span (0 when under 0x10). */
+#include "game/heap_region.h"
 #include "../game/heap_ops.h"
 #include "../game/library_objects.h"
-
-typedef struct HeapRegion {
-    unsigned int start, end;
-} HeapRegion;
 
 int RecycleRegion(FndMBlockList *h, HeapRegion *r) {
     HeapRegion t;

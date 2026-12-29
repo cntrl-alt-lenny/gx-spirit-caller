@@ -2,15 +2,13 @@
  * "0x1.<hex digits>p<exponent>", without the point for precision 0 unless '#' is given; zero,
  * infinity and NaN are fixed texts. Returns the first character, or 0 for a precision over
  * PRINTF_CONVERSION_MAX. */
+#include "../game/float_formats.h"
 #include "../game/format_text.h"
 #include "../game/runtime_math.h"
 #include <runtime/intrinsics.h>
 
 #include "../game/base_ten.h"
 
-extern char gHexFloatZeroText[];
-extern char gNegativeInfinityUpper[], gMinusInfLowerText[], gUpperNegativeNanText[],
-    gMinusNanLowerText[], gInfText[], gInfinityText[], gNanUpperString[], gNanStringLower[];
 extern char *long2str(unsigned int value, char *end, PrintfFormat format);
 
 char *double2hex(double value, char *end, PrintfFormat format) {

@@ -1,4 +1,4 @@
-/* Ov002_ChooseDefendingSlot: sibling of 022446ec (different helper). */
+/* Add the defending slot as the target. */
 #include "../game/ov002_effect.h"
 
 #include "../game/ov002_battle.h"

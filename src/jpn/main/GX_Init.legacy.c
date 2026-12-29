@@ -1,3 +1,5 @@
+#include "../game/gx_banks.h"
+#include "../game/gx_dma.h"
 #include "../game/display_load.h"
 #include "../game/dma.h"
 #include <nitro/mi.h>
@@ -5,8 +7,6 @@
 
 typedef unsigned short u16;
 extern void OS_HaltForever(void);
-extern u16 gGxVramLockId;
-extern int gGxDmaChannel;
 
 void GX_Init(void) {
     int result;

@@ -1,6 +1,6 @@
 #include "../game/ov003_core.h"
 
-extern const StrengthTexts data_ov003_021cefa0;
+extern const StrengthTexts gOv003_StrengthTexts;
 extern char gOv003_PathJankenUeBg[];
 extern char gOv003_PathNameBar[];
 extern char gOv003_PathTuyosaBar[];
@@ -128,14 +128,14 @@ extern char gOv003_PathWlIcons[];
         if (stars > 5) { \
             stars = 5; \
         } \
-        Text_SetLanguage(LANGUAGE_JAPANESE); \
+        Text_SetWidthModeForLanguage(LANGUAGE_JAPANESE); \
         text = strengthTexts.texts[stars]; \
         map = (u16 *)(screen) + MAP_AT(21, TITLE_Y); \
         Text_InitArea(&gTextState, 10, 3); \
         width = Text_GetWidth(text, 12); \
         Text_DrawWithOutline(&gTextState, text, TILES_AT(tiles, 0x182), (80 - width) / 2, 9, 12); \
         Ov003_WriteMap(janken, map, 0x182, 10, 3, 0); \
-        Text_SetLanguage(gSave.language); \
+        Text_SetWidthModeForLanguage(gSave.language); \
     }
 
 /* The bars behind the texts: two or three equal ones, and a longer one for the strength. */
@@ -243,7 +243,7 @@ int Ov003_LoadGraphics(Janken *janken) {
     char *text;
     int tile;
 
-    strengthTexts = data_ov003_021cefa0;
+    strengthTexts = gOv003_StrengthTexts;
     MIi_CpuCopyFast(gTextPalette, BG_PALETTE(0), PALETTE_SIZE);
     Palette_MakeGradient(palette, 0x3ff, 0);
     MIi_CpuCopyFast(palette, BG_PALETTE(1), PALETTE_SIZE);
@@ -278,27 +278,27 @@ int Ov003_LoadGraphics(Janken *janken) {
     MIi_CpuCopyFast(gTextPalette, DB_BG_PALETTE(0), PALETTE_SIZE);
     Palette_MakeGradient(palette, 0x3ff, 0);
     MIi_CpuCopyFast(palette, DB_BG_PALETTE(1), PALETTE_SIZE);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     LOAD_BACKGROUND(gOv003_PathJankenSitaBg, LAYER_DB_BG3)
     {
         index = gSharedState.player;
         LOAD_BARS(LAYER_DB_BG2, gOv003_PathNameBarBlue)
         x = 2;
-        DRAW_LABEL(G2S_GetBG1ScrPtr(), Vram_GetBankBaseE(), NAME_Y, TEXT_NAME, 0xd4)
-        DRAW_LABEL(G2S_GetBG1ScrPtr(), Vram_GetBankBaseE(), DECK_Y, TEXT_DECK, 0xe0)
+        DRAW_LABEL(G2S_GetBG1ScrPtr(), Vram_GetSubBg1TileBase(), NAME_Y, TEXT_NAME, 0xd4)
+        DRAW_LABEL(G2S_GetBG1ScrPtr(), Vram_GetSubBg1TileBase(), DECK_Y, TEXT_DECK, 0xe0)
         if (gSharedState_DuelistIds[index] == 0) {
-            DRAW_LABEL(G2S_GetBG1ScrPtr(), Vram_GetBankBaseE(), TITLE_Y, TEXT_TITLE, 0xec)
+            DRAW_LABEL(G2S_GetBG1ScrPtr(), Vram_GetSubBg1TileBase(), TITLE_Y, TEXT_TITLE, 0xec)
         } else {
-            DRAW_STRENGTH_LABEL(G2S_GetBG1ScrPtr(), Vram_GetBankBaseE())
+            DRAW_STRENGTH_LABEL(G2S_GetBG1ScrPtr(), Vram_GetSubBg1TileBase())
         }
         /* x keeps the 2 of the labels here, so the name is 2 pixels further right. */
-        DRAW_NAME(G2S_GetBG1ScrPtr(), Vram_GetBankBaseE(), SIDE_PLAYER, shortPlayerName,
+        DRAW_NAME(G2S_GetBG1ScrPtr(), Vram_GetSubBg1TileBase(), SIDE_PLAYER, shortPlayerName,
             playerLetter)
-        DRAW_DECK(G2S_GetBG1ScrPtr(), Vram_GetBankBaseE(), SIDE_PLAYER)
+        DRAW_DECK(G2S_GetBG1ScrPtr(), Vram_GetSubBg1TileBase(), SIDE_PLAYER)
         if (gSharedState_DuelistIds[index] == 0) {
-            DRAW_TITLE(G2S_GetBG1ScrPtr(), Vram_GetBankBaseE(), SIDE_PLAYER)
+            DRAW_TITLE(G2S_GetBG1ScrPtr(), Vram_GetSubBg1TileBase(), SIDE_PLAYER)
         } else {
-            DRAW_STARS(G2S_GetBG1ScrPtr(), Vram_GetBankBaseE(), Duelist_GetStars(gSharedState_DuelistIds[index]))
+            DRAW_STARS(G2S_GetBG1ScrPtr(), Vram_GetSubBg1TileBase(), Duelist_GetStars(gSharedState_DuelistIds[index]))
         }
     }
     LOAD_BLINDS(LAYER_DB_BG0, G2S_GetBG0ScrPtr())

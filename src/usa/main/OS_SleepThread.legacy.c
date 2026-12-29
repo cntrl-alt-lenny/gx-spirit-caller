@@ -1,9 +1,9 @@
+#include "../game/thread_state.h"
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 
 #include <nitro/os_thread.h>
 
-extern void **gOsCurrentThreadPtr;
 extern void OSi_InsertLinkToQueue(OSThreadQueue *queue, OSThread *item);
 
 void OS_SleepThread(void *q) {

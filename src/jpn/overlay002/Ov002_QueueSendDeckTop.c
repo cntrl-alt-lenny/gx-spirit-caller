@@ -1,3 +1,4 @@
+#include "../game/ov002_effect.h"
 #include "../game/ov002_field.h"
 #include "game/ov002_command_ids.h"
 #include "game/ov002_decision_cards.h"
@@ -14,15 +15,6 @@
 
 #define TYPE_DINOSAUR 9             /* Inferred: Miracle Jurassic Egg asks for it. */
 
-typedef struct {
-    u32 copy : 9;
-    u32 player : 1;
-    u32 bit10 : 1;
-    u32 sourcePlayer : 1;
-    u32 area : 4;
-    u32 pad16 : 16;
-} SentEvent;
-
 extern unsigned int Card_GetType(int id);
 
 /* Record a departure for each card, including those removed instead of reaching the Graveyard. */
@@ -30,7 +22,7 @@ void Ov002_QueueSendDeckTop(int player, int count, int opposingEffect, int flags
     int i;
     int slot;
     Ov002CardWord *card;
-    SentEvent event;
+    Ov002PileDeparture event;
 
     if ((u32)count >= DUEL.players[player & 1].deckCount) {
         count = DUEL.players[player & 1].deckCount;
@@ -52,7 +44,7 @@ void Ov002_QueueSendDeckTop(int player, int count, int opposingEffect, int flags
             }
             event.sourcePlayer = player ^ opposingEffect;
             event.player = player;
-            event.area = area;
+            event.destination = area;
             event.copy = (card->player + (card->index << 1));
             event.bit10 = 0;
             if (area == GRAVE) {
@@ -62,7 +54,7 @@ void Ov002_QueueSendDeckTop(int player, int count, int opposingEffect, int flags
                             (card->index << 1)));
                     /* fall through */
                 case MANTICORE_OF_DARKNESS:
-                    Ov002_AddPlayerEffect(card->player, (u16)card->id, 1, (u16)(card->player +
+                    Ov002_QueueAddPlayerEffect(card->player, (u16)card->id, 1, (u16)(card->player +
                             (card->index << 1)));
                     break;
                 case PENGUIN_KNIGHT:

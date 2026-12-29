@@ -5,33 +5,33 @@
 #include "game/text_canvas.h"
 
 typedef struct {
-    int a;
-    int b;
-} Pair;
+    int unk00;
+    int unk04;
+} IteratorWords;
 typedef struct {
-    const char *p;
-    Pair size;
-} Iter;
+    const char *cursor;
+    IteratorWords size;
+} TextIterator;
 
 int NNSi_G2dFontGetTextHeight(G2dFont *c, int spacing, const char *str) {
-    Iter it;
+    TextIterator it;
     int ch;
-    Pair *q;
+    IteratorWords *q;
     int lines;
     unsigned short (*next)(const char **st);
 
-    it.p = str;
+    it.cursor = str;
     q = &it.size;
-    q->a = 0;
-    q->b = 0;
+    q->unk00 = 0;
+    q->unk04 = 0;
     next = c->next;
     lines = 1;
-    ch = next(&it.p);
+    ch = next(&it.cursor);
     while (ch != 0) {
         if (ch == 10) {
             lines++;
         }
-        ch = next(&it.p);
+        ch = next(&it.cursor);
     }
     return lines * (spacing + c->info->lineFeed) - spacing;
 }

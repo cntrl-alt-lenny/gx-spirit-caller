@@ -2,7 +2,7 @@
 #include "../game/dwc_data.h"
 #include "../game/wifi_session.h"
 
-/* DwcData_CanSendMessageType1  can a message to the player be sent? */
+/* DwcData_CanSendReliableGameMessage  can a message to the player be sent? */
 
 /* Sends the data to the other players of the mask once all of them can take it. Returns the mask
  * without those it did not go to, or 0 while a connected one is still busy. This player's own bit
@@ -17,7 +17,7 @@ int Wifi_TrySendReliable(WifiSession *session, unsigned int mask, void *data, in
         if (!(mask & (1 << i))) {
             continue;
         }
-        if (DwcData_CanSendMessageType1((unsigned char)i) != 0) {
+        if (DwcData_CanSendReliableGameMessage((unsigned char)i) != 0) {
             continue;
         }
         if (Dwc_IsPlayerConnected(i & 0xff) == 0) {

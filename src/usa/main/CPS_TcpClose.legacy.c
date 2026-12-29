@@ -1,11 +1,11 @@
 /* Waits up to 39 ticks (OS_GetTick() >> 16), while the link is up, for the connection to close,
  * then marks it closed. */
+#include "../game/cps_link.h"
 #include "../game/secure_session.h"
 #include <nitro/os_time.h>
 
 #include "../game/cps.h"
 
-extern int (*gCpsLinkIsOnFunc)(void); /* is the link up */
 extern void Cps_YieldOrSleep(void);
 
 void CPS_TcpClose(void) {

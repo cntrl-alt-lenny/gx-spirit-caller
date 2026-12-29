@@ -1,3 +1,4 @@
+#include "game/wcm_state.h"
 #include "game/wireless_scan.h"
 #include "game/library_objects.h"
 
@@ -10,8 +11,6 @@ typedef struct {
     unsigned char pad24[8];
     unsigned char data[1];
 } DcfFrame;
-
-extern WcmCpsifWork gWcmCpsifWork;
 
 void WCMi_CpsifRecvCallback(char *payload) {
     DcfFrame *frame = (DcfFrame *)payload;

@@ -1,3 +1,4 @@
+#include "../game/ov002_board_selection.h"
 #include "../game/ov002_card_info.h"
 #include "../game/ov002_request.h"
 #include "../game/scene2d.h"
@@ -8,8 +9,6 @@ struct Ov002ButtonPanel;
 #include "../game/ov002_turn.h"
 #include "../game/ov002_dialog.h"
 
-extern Ov002Dialog gOv002_Dialog;
-extern struct { char pad[0xec]; u16 id; } data_ov002_022d1830;
 extern int Touch_IsPressedTwice(void);
 struct SoundEntry;
 
@@ -53,7 +52,7 @@ void Ov002_UpdateBoard(Ov002BoardView *board) {
                                     previous.location.area != board->cursor.location.area ||
                                     previous.location.index != board->cursor.location.index) {
                         gOv002_CardInfo.dirty = 1;
-                        data_ov002_022d1830.id = 0xffff;
+                        data_ov002_022d1830.relations[0][0] = 0xffff;
                         if (Touch_IsPressed()) {
                             Sound_PlayEffect(0x38, -1, 0, 3);
                         }
@@ -119,14 +118,14 @@ void Ov002_UpdateBoard(Ov002BoardView *board) {
         }
     }
     board->tick++;
-    if (board->timer5C0) {
-        board->timer5C0--;
+    if (board->markFade) {
+        board->markFade--;
     }
-    if (board->timer5E8 > 0) {
-        board->timer5E8--;
+    if (board->linkTimer > 0) {
+        board->linkTimer--;
     }
-    if (board->timer5E8 < 0) {
-        board->timer5E8++;
+    if (board->linkTimer < 0) {
+        board->linkTimer++;
     }
     if (board->arrowState == ARROW_AIM && board->arrowProgress < ARROW_TURN_END) {
         board->arrowProgress += 0x10;

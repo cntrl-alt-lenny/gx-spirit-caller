@@ -1,8 +1,6 @@
+#include "game/dwc_http_data.h"
 #include <nitro/mi.h>
 #include "game/dwc_http.h"
-
-extern char gDwcHttpAllocLowRecvBufTag[]; /* "ALLOC http->lowrecvbuf" */
-extern char gDwcHttpAllocLowSendBufTag[]; /* "ALLOC http->lowsendbuf" */
 
 /* Clears the block, takes a copy of params, allocates the buffers and writes the first lines of the
  * request. Returns http->result: DWC_HTTP_OK or DWC_HTTP_ERROR_INIT. */

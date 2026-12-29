@@ -1,7 +1,6 @@
+#include "../game/ov002_battle.h"
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_target_slot.h"
-
-extern int gOv002_Battle[];
 
 int Ov002_FitsSlotOwnFaceUpTargetByTypeOrId(Ov002Effect *effect, int player, int slot) {
     int id = SLOT(player, slot).card.id;
@@ -35,7 +34,7 @@ int Ov002_FitsSlotOwnFaceUpTargetByTypeOrId(Ov002Effect *effect, int player, int
         if (status & ~((flags >> 6) & 1) & ~(((flags >> 1) | (flags >> 2)) & 1)) {
             switch (Ov002_GetSlotCardId(player, slot)) {
             case THE_LEGENDARY_FISHERMAN:
-                if (Ov002_IsFieldSpell(UMI) != 0) {
+                if (Ov002_IsCurrentFieldSpell(UMI) != 0) {
                     return 0;
                 }
                 break;
@@ -49,7 +48,7 @@ int Ov002_FitsSlotOwnFaceUpTargetByTypeOrId(Ov002Effect *effect, int player, int
         if (SLOT(player, slot).value != 0) {
             return 0;
         }
-        return Ov002_SlotMatchesCardId(player, slot, ELEMENTAL_HERO_BUBBLEMAN);
+        return Ov002_SlotMatchesCardName(player, slot, ELEMENTAL_HERO_BUBBLEMAN);
     case THE_LEAGUE_OF_UNIFORM_NOMENCLATURE:
         if (Ov002_IsNormalMonsterInSlot(player, slot) != 0) {
             return Ov002_GetSlotLevel(player, slot) <= 2;
@@ -59,7 +58,7 @@ int Ov002_FitsSlotOwnFaceUpTargetByTypeOrId(Ov002Effect *effect, int player, int
         if (Ov002_GetSlotCardId(player, slot) != REVIVAL_JAM) {
             return 0;
         }
-        if (gOv002_Battle[1] == player && gOv002_Battle[8] == slot) {
+        if (gOv002_Battle.other == player && gOv002_Battle.otherSlot == slot) {
             return 0;
         }
         return 1;
@@ -67,7 +66,7 @@ int Ov002_FitsSlotOwnFaceUpTargetByTypeOrId(Ov002Effect *effect, int player, int
         if (Ov002_GetSlotCardId(player, slot) != 0x1439) {
             return 0;
         }
-        if (gOv002_Battle[1] == player && gOv002_Battle[8] == slot) {
+        if (gOv002_Battle.other == player && gOv002_Battle.otherSlot == slot) {
             return 0;
         }
         return 1;

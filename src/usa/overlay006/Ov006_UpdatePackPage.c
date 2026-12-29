@@ -21,7 +21,7 @@ int Ov006_UpdatePackPage(PackPage *page) {
             PackRow *row = &page->rows[CHOSEN_PACK(page)];
 
             Ov006_ShowPackInfo(&gOv006_PackInfo, 1);
-            Ov006_SetInfoPercent(&gOv006_PackInfo, row->perMille);
+            Ov006_SetInfoPerMille(&gOv006_PackInfo, row->perMille);
             Ov006_SetInfoOwned(&gOv006_PackInfo, row->owned);
             Ov006_SetInfoAllCards(&gOv006_PackInfo, row->id == 0 ? 1 : 0);
             Ov006_SetInfoPack(&gOv006_PackInfo, row->id, 0);

@@ -3,13 +3,13 @@
 typedef struct {
     unsigned int offset;
     unsigned short firstFile, parent;
-} DirectoryEntry;
+} DirectoryTableEntry;
 
 int Fs_SeekDirectory(void *file) {
     FsFile *self = file;
     FSArchive *archive = self->archive;
     FsDirPosition *src = &self->arg.seekDir;
-    DirectoryEntry entry;
+    DirectoryTableEntry entry;
     FsTableCursor cursor;
     int result;
 

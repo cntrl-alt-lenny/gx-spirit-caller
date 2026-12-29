@@ -12,13 +12,13 @@ typedef struct {
     int active;
     unsigned short keyCount, frameCount;
     int textureOffset, paletteOffset, frameOffset, unk14;
-} FileTrack;
+} TextureFileTrack;
 
 TextureTracks *Object3d_CreateTextureTracks(TextureTrackFile *base) {
     TextureTracks *animation;
     int count;
     int trackIndex;
-    FileTrack *src;
+    TextureFileTrack *src;
 
     animation = Memory_AllocForGroup(sizeof(*animation), 4, 0);
     if (animation) {
@@ -36,7 +36,7 @@ TextureTracks *Object3d_CreateTextureTracks(TextureTrackFile *base) {
             }
             Fill32(0, animation->tracks[trackIndex], sizeof(TextureTrack));
         }
-        src = (FileTrack *)((char *)base + base->trackOffset);
+        src = (TextureFileTrack *)((char *)base + base->trackOffset);
         for (trackIndex = 0; trackIndex < count; trackIndex++, src++) {
             animation->tracks[trackIndex]->active = src->active;
             if (src->active) {

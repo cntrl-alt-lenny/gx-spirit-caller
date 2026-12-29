@@ -1,7 +1,7 @@
+#include "game/os_state.h"
 #include "game/thread_ops.h"
 #include <nitro/os_thread.h>
 
-extern int gOsExitThreadStack;
 extern void OS_InitContext(unsigned int *, unsigned int, unsigned int);
 extern void OS_LoadContext(OSThread *);
 

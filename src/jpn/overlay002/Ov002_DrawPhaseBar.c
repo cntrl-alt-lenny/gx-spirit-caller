@@ -1,13 +1,12 @@
+#include "../game/ov002_status.h"
+#include "../game/ov002_values.h"
 #include "../game/save.h"
 #include "../game/ov002_oam.h"
 #include "../game/ov002_buttons.h"
 #include <nnsys/g2d.h>
 
-extern const int gOv002_PhaseBarHeights[];
-typedef struct { unsigned int attr; unsigned short tile; unsigned short pad; } Sprite;
-
 void Ov002_DrawPhaseBar(Ov002PhaseBar *bar) {
-    Sprite sprite;
+    Ov002StatusSprite sprite;
     int field;
     int x;
     int y;

@@ -6,7 +6,7 @@
 int Ov002_ResolveTowerOfBabel(Ov002Effect *effect) {
     int side = Ov002_GetSlotEffectValue(effect->player, effect->slot, effect->id);
 
-    Ov002_DestroySlotByCardId(effect->player, effect->slot, 0, 0);
+    Ov002_DestroySlotBySourceId(effect->player, effect->slot, 0, 0);
     if (side >= 0) {
         Ov002_DealEffectDamage(effect, side, 3000);
     }

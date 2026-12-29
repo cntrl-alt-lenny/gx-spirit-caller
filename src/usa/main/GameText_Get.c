@@ -2,18 +2,16 @@
  * in memory it is found through their offset table; otherwise its two offsets
  * and then the text itself are read from the card into gTextReadBuffer. */
 
+#include "../game/text_formats.h"
+#include "../game/file_io.h"
+#include "../game/scene2d.h"
 #include <nitro/fs.h>
 #include <nitro/os_cache.h>
 
 #include "../game/card_data.h"
 
-extern int gTextReadBuffer[];
-extern char gGameTextIndexPath[]; /* "bin/GAME_Indx_#.bin" */
-extern char gGameTextPath[]; /* "bin/GAME_Text_#.bin" */
 /* An open file of game/file_system.h, which cannot be included here. */
-#include "game/fs_file.h"
-extern int LocalizedFile_Open(void *file, const char *path);
-extern int File_Read(FsFile *file, void *dst, int length);
+#include "../game/fs_file.h"
 
 char *GameText_Get(int id) {
     FsFile file;

@@ -1,3 +1,4 @@
+#include "../game/ov002_battle_fields.h"
 #include "../game/ov002_battle.h"
 #include "game/card_ids.h"
 #include "../game/ov002_effects.h"
@@ -15,11 +16,6 @@ typedef union {
     u32 packed;
 } BattleStats;
 
-/* Separate labels keep the original loads for the two sides' stats. */
-extern int gOv002_BattleSides_Defending[]; /* mode */
-extern int gOv002_BattleStats_Attack[]; /* atk */
-extern int gOv002_BattleStats_Defense[]; /* def */
-extern int gOv002_BattleDestroyed[]; /* destroy */
 /* Separate addresses for mode, atk, def and destroy keep the original indexed loads. */
 #define SIDE_FIELD(label, offset) (*(int *)((char *)(label) + (offset)))
 #define DESTROYED(side) SIDE_FIELD(gOv002_BattleDestroyed, (side) * (int)sizeof(Ov002BattleCard))
@@ -69,7 +65,7 @@ int Ov002_ResolveDamageCalculation(int player) {
             }
             break;
         case 0x19c7:
-            Ov002_AddPlayerEffect(player, (u16)attacker->id, 4, (u16)attacker->packed);
+            Ov002_QueueAddPlayerEffect(player, (u16)attacker->id, 4, (u16)attacker->packed);
             break;
         }
         if (Ov002_SlotHasEffect(player, PLAYER_EFFECTS, AFTER_THE_STRUGGLE)) {
@@ -109,7 +105,7 @@ int Ov002_ResolveDamageCalculation(int player) {
                 }
                 break;
             case 0x19c7:
-                Ov002_AddPlayerEffect(other, (u16)target->id, 4, (u16)target->packed);
+                Ov002_QueueAddPlayerEffect(other, (u16)target->id, 4, (u16)target->packed);
                 break;
             }
             if (Ov002_SlotHasEffect(player, PLAYER_EFFECTS, AFTER_THE_STRUGGLE)) {

@@ -19,7 +19,7 @@ int Ov021_DrawCardName(PairGame *game) {
     }
     name = Card_GetName(card);
     Text_InitArea(&game->text, 32, 2);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     Text_Draw(&game->text, name, tiles + 5 * TILE_SIZE, 2, 3, 12);
     return 1;
 }

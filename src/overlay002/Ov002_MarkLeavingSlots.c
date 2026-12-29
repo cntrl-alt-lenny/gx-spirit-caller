@@ -13,9 +13,8 @@
 extern unsigned int Card_GetType(int id);
 extern int Card_IsToon(int id);
 extern int Card_IsSpirit(int id);
-/* The classifier reads only the source and kind at the head of this node. */
-typedef struct { u16 source : 16, kind : 4, : 12; } DepartureLink;
-extern int Ov002_ClassifyDependentDeparture(DepartureLink *node, int enabled, int modeBit24);
+
+extern int Ov002_ClassifyDependentDeparture(Ov002Node *node, int enabled, int modeBit24);
 
 #define FACE_UP(p, s) ACTIVE(PLAYER_OFFSET(p), s)
 #define CARD(p, s) (&SLOT(p, s).card)
@@ -239,7 +238,7 @@ void Ov002_MarkLeavingSlots(int player, int slot, int flags, int sourceId, int o
     }
     do {
         link = &gOv002_Duel_EffectNodes[next];
-        int result = Ov002_ClassifyDependentDeparture((DepartureLink *)link, destroying, 0);
+        int result = Ov002_ClassifyDependentDeparture((Ov002Node *)link, destroying, 0);
         next = link->next;
         if (result != 0) {
             int pair = link->source;

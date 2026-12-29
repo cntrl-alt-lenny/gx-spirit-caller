@@ -22,7 +22,7 @@ int DwcMatch_SendMatchCommand(unsigned char command, int profileId, int address,
     DwcMatchWork *work;
 
     if (DWC_MATCH->matchType == DWC_MATCH_ANYBODY ||
-        ((DWC_MATCH->matchType == DWC_MATCH_JOIN || DWC_MATCH->unk1a6 != 0) &&
+        ((DWC_MATCH->matchType == DWC_MATCH_JOIN || DWC_MATCH->relaxFriendChecks != 0) &&
          command == DWC_CMD_CONNECT_DIRECT)) {
         result = DwcMatch_SendServerCommand(command, address, port, values, count);
     } else {

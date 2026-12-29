@@ -1,6 +1,6 @@
+#include "game/os_state.h"
 #include "game/irq_control.h"
 
-extern volatile unsigned short gOsiResetReady;    /* OSi_DoResetSystem waits for it */
 extern void OS_HaltForever(void);
 
 void OSi_CommonCallback(int a, unsigned int b) {

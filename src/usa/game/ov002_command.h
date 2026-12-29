@@ -70,7 +70,7 @@ void Ov002_CommandCardActivation(void);
 void Ov002_CommandChangeCounters(void);
 void Ov002_CommandChangePosition(void);
 void Ov002_CommandChangeTurn(void);
-void Ov002_CommandClearSlotFlagOne(void);
+void Ov002_CommandClearPendingActivation(void);
 void Ov002_CommandClearTurnFlags(void);
 void Ov002_CommandCycleHandHighlight(void);
 void Ov002_CommandEndBattleCalculation(void);
@@ -116,5 +116,7 @@ void Ov002_QueueStoredCommands(int allCommands);
 void Ov002_ReceiveCommand(u16 command, u16 a, u16 b, u16 c);
 int Ov002_RunCommandQueue(void);
 int Ov002_RunReceivedCommand(void);
+
+extern Ov002Command gOv002_CommandQueue_Entries[DUEL_QUEUE_CAPACITY];
 
 #endif /* GAME_OV002_COMMAND_H_ */

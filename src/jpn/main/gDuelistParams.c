@@ -1,6 +1,7 @@
 #include "../game/system_work.h"
 
-/* The values of the game's file BSC/CharParam.inc; a comment gives the duelist number. */
+/* The values of the game's file BSC/CharParam.inc; a comment gives the duelist number.
+ * Columns: kind, unk1, then the chances: spirit, place, recipe, card, closet item. */
 const CharParam gDuelistParams[96] = {
     { CHAR_UNUSED },
     { 0, 0, 0, 25, 10, 5, 0 },	// 1

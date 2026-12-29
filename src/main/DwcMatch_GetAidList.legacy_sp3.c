@@ -3,8 +3,6 @@
 
 #include "game/dwc_match.h"
 
-extern unsigned char gDwcMatchAidList[DWC_MATCH_MAX_PLAYERS]; /* the list given out here */
-
 /* Gives the player ids up to the first one that is not in playerMask, and returns how many players
  * the mask holds. */
 int DwcMatch_GetAidList(unsigned char **playerIds) {

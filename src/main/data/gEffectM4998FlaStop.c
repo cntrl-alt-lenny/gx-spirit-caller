@@ -1,3 +1,3 @@
-/* 4-byte scalar in .data. */
+#include "game/script_commands.h"
 
-int gEffectM4998FlaStop = 0xf0000000;
+u32 gEffectM4998FlaStop[] = { SC_STOP };

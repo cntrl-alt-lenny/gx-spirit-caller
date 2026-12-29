@@ -1,5 +1,3 @@
-/* Pointer slot. */
+#include "game/vram_callbacks.h"
 
-extern char Vram_RejectTextureFree;
-
-void *gGfdFreeTexVramFunc = &Vram_RejectTextureFree;
+TextureRelease gGfdFreeTexVramFunc = Vram_RejectTextureFree;

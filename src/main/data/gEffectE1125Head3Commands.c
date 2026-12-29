@@ -1,7 +1,5 @@
+#include "game/effect_scripts.h"
 #include "game/script_commands.h"
-
-extern u32 gEffectE1125HeadCommonCommands[];
-extern int gEffectE1125HeadStop;
 
 u32 gEffectE1125Head3Commands[] = {
     SC_SET(34, 3),

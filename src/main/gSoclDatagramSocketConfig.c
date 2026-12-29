@@ -7,7 +7,7 @@ SocketSettings gSoclDatagramSocketConfig = {
     0x5c0,             /* recvBufferSize */
     1,                 /* consumeLimit */
     0,                 /* sendBufferSize */
-    0,                 /* unk08 */
+    0,                 /* extraRecvBufferSize */
     0,                 /* writeBufferSize */
     0,                 /* ringSize */
     0x800,             /* datagramBytesLimit */

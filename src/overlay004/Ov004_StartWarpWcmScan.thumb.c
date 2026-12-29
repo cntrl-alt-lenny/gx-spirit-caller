@@ -37,7 +37,7 @@ int Ov004_StartWarpWcmScan(const u8 *bssid, const u8 *name, int nameLength, u32 
             OS_RestoreIrq(irq);
             return 1;
         }
-    } else if (Ov004_FinishWarpWcmStep() == 1) {
+    } else if (Ov004_StartWarpWcmTransition() == 1) {
         gOv004_WarpDriverState = 6;
         OS_RestoreIrq(irq);
         return 1;

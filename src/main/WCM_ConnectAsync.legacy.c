@@ -1,3 +1,4 @@
+#include "game/wcm_state.h"
 #include "game/wireless_scan.h"
 #include <nitro/mi.h>
 #include <nitro/os_irq.h>
@@ -8,7 +9,6 @@
 #define WEP_KEY_SIZE 0x50
 #define RATES_1_AND_2_MBIT 3    /* (guess) bits 0 and 1 of the rates */
 
-extern WcmWork *gWcmWork;
 extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
 
 /* Begins to join an access point; WcmWmcbCommon does the steps after the first. Without wep no key

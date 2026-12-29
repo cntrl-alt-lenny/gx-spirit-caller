@@ -1,28 +1,10 @@
+#include "game/profile_text.h"
+#include "game/profile_login_text.h"
 #include <runtime/stdio.h>
 #include <runtime/string.h>
 #include <runtime/string_compare.h>
 #include "game/buddy_service.h"
 #include "game/types.h"
-
-extern char gGpiErrorProfileIdKey[];    /* \pid\ */
-extern char gGpiFatalKey[];    /* \fatal\ */
-extern char gGpiLoginChallengeHeader[];    /* \lc\1 */
-extern char gGpiLoginUnexpectedDataError[];
-extern char gGpiChallengeKey[];    /* \challenge\ */
-extern char gGpiLoginNewUserReplyKey[];    /* \nur\ */
-extern char gGpiUserIdKey[];    /* \userid\ */
-extern char gGpiLoginUnexpectedDataText[];
-extern char gGpiLoginProfileIdKey[];    /* \profileid\ */
-extern char gGpiLoginReplyTag[];    /* \lc\2 */
-extern char gGpiLoginSessionKeyKey[];    /* \sesskey\ */
-extern char gGpiLoginUniqueNickKey[];    /* \uniquenick\ */
-extern char gGpiLoginLtKey[];    /* \lt\ */
-extern char gGpiLoginUserFormat[];    /* %s@%s */
-extern char gGpiLoginProofFormat[];    /* %s%s%s%s%s%s */
-extern char gGpiLoginProofSpaces[];    /* 48 spaces */
-extern char gGpiProofKey[];    /* \proof\ */
-extern char gGpiServerNotAuthenticError[];
-extern char gGpOutOfMemoryMessage[];
 
 #define RETURN_ERROR(code, message) { \
     Gpi_SetError(connection, code, message); \

@@ -5,7 +5,7 @@
 
 extern int DwcData_BeginReliableSend(int type, int playerId, void *data, int size);
 extern void DwcData_CallPingCallback(void *connection, int latency);
-extern int DwcData_CanSendMessageType1(int a);
+extern int DwcData_CanSendReliableGameMessage(int playerId);
 extern void DwcData_ClearWorkPointer(void);
 extern int DwcData_GetMessageType(void *message);
 extern int DwcData_GetRequiredSendSpace(int kind);

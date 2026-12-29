@@ -1,7 +1,6 @@
+#include "../game/cartridge_state.h"
 #include "../game/cartridge_slot.h"
 
-extern int gCtrdgPulledOut;
-extern int (*gCtrdgPulledOutCallback)(int);
 extern void OS_HaltForever(void);
 
 void CTRDGi_PulledOutCallback(int unused, int value) {

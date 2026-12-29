@@ -1,7 +1,5 @@
 #include "game/sound_state.h"
 
-extern SoundEntry gSoundEntries_NonMusic[];          /* gSoundEntries from entry 4: effects and streams */
-
 enum { OTHER_ENTRIES = SOUND_ENTRIES - SOUND_MUSIC_ENTRIES };
 
 /* For a sound of kind 3 or 4: stops an effect of those kinds whose priority value is not above its

@@ -31,10 +31,10 @@ typedef struct Ov002HandView {
     int player;                 /* 0xa0 */
     int count;
     int first;
-    union { int unkAC, arrowHold; };  /* Negative for the previous card. */
-    union { int unkB0, previousHold; };
+    int arrowHold;  /* Negative for the previous card. */
+    int previousHold;
     int shuffleTicks;
-    union { int unkB8, highlightedArrow; };
+    int highlightedArrow;
     u32 revealed[4];            /* 0xbc, indexed by absolute hand index */
 } Ov002HandView;                /* 0xcc */
 
@@ -77,7 +77,7 @@ typedef struct Ov002SmallCardCache {
 void Ov002_AddCardToHandView(Ov002HandView *hand, Ov002BoardCard *src);
 void Ov002_AddCardToPileView(Ov002PileView *pile, Ov002BoardCard *src, int onTop);
 void Ov002_AgeSmallCardPictures(Ov002SmallCardCache *cache);
-int Ov002_AreBoardCardsMoving(Ov002BoardEntries *board);
+int Ov002_AreBoardCardsAnimating(Ov002BoardEntries *board);
 void Ov002_ChangeBoardCardPosition(void *board, Ov002BoardLocation *location);
 void Ov002_ClearSpriteEffectSlot(Ov002SpriteEffect *slot);
 void Ov002_DrawAllBoardCards(Ov002BoardEntries *entries);
@@ -87,7 +87,7 @@ void Ov002_DrawPile(Ov002PileView *pile);
 Ov002BoardCard *Ov002_FetchBoardCardEntry(
         Ov002BoardEntries *board, int player, int area, int index);
 void Ov002_FinishCardMove(Ov002BoardCard *card);
-int Ov002_GetCardAnimationDelay(Ov002BoardCard *card);
+int Ov002_GetCardAnimationBusyValue(Ov002BoardCard *card);
 int Ov002_GetHandIndexAtX(Ov002HandView *hand, int x);
 int Ov002_HitTestHand(Ov002HandView *hand, int x, int y);
 void Ov002_InitBoardCard(Ov002BoardCard *card, int cardId, Ov002BoardLocation *location);
@@ -116,5 +116,9 @@ void Ov002_UpdateBoardCard(Ov002BoardCard *card);
 void Ov002_UpdateHandView(Ov002HandView *hand);
 void Ov002_UpdatePileView(Ov002PileView *pile);
 void Ov002_UpdateSpriteEffects(Ov002SpriteEffect *slot);
+
+extern Ov002SmallCardCache gOv002_SmallCardCache;
+extern Ov002HandView gOv002_HandViews[2];
+extern Ov002PileView gOv002_PileViews[2][4];
 
 #endif /* GAME_OV002_BOARD_H_ */

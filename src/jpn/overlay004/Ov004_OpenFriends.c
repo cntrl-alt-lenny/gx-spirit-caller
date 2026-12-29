@@ -1,13 +1,6 @@
+#include "../game/ov004_strings.h"
+#include "../game/ov004_values.h"
 #include "../game/ov004_core.h"
-
-extern char gOv004_PathBgIta1_2[];
-extern char gOv004_PathBgIta_2[];
-extern char gOv004_PathBgIta5_2[];
-extern char gOv004_PathBgSita1aw[];
-extern char gOv004_PathEdit001n_2[];
-extern char gOv004_PathCursor_4[];
-extern char gOv004_PathCommSita_4[];
-extern const int gOv004_FriendsTexts[4];        /* from TEXT_LIST: what the states of a row say */
 
 void Ov004_OpenFriends(void) {
     ConnectScene *scene = &gOv004_Scene;
@@ -21,7 +14,7 @@ void Ov004_OpenFriends(void) {
     int i;
     int none;
 
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     REG_DB_BG2CNT = (REG_DB_BG2CNT & ~BGCNT_PRIORITY) | 3;
     REG_DB_BG2OFS = 0;
     REG_DB_BG2CNT = (REG_DB_BG2CNT & BGCNT_KEEP) | BG_WIDTH_512 | BG_TILES(2) | BG_MAP(4);

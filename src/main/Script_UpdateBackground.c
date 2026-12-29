@@ -111,7 +111,7 @@ int Script_UpdateBackground(ScriptBackground *background) {
                 break;
             case 2:
                 idx = ScriptObject_ReadOperand(&background->state, FIRST_MODE(cmd), (u16)cmd);
-                background->data.file = Script_GetSharedHandle(idx);
+                background->data.file = Script_GetPath(idx);
                 background->state.pc++;
                 break;
             }

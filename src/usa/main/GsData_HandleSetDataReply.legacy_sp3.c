@@ -1,8 +1,7 @@
+#include "../game/gs_request_data.h"
 #include "../game/datagrams.h"
 #include "../game/gs_data.h"
 #include <runtime/stdio.h>
-
-extern char gGsDataSetPdrKey[], gGsDataPidKey[], gGsDataLidKey[], gGsDataModKey[];
 
 void GsData_HandleSetDataReply(char *s, int unused1) {
     int a, b, c, d, index;

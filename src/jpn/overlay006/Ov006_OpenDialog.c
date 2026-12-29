@@ -2,6 +2,7 @@
 #include "../game/script_lists.h"
 
 
+/* argument is the card or the recipe that the text needs. */
 int Ov006_OpenDialog(Dialog *dialog, int number, int argument) {
     DialogLayout *layout;
 

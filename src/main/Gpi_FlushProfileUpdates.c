@@ -1,8 +1,5 @@
+#include "game/profile_text.h"
 #include "game/buddy_service.h"
-
-extern char gGpiUpdateProfileCommand[];
-extern char gGpiUpdateUiCommandHeader[];
-extern char gGpiProfileFinalKey[];
 
 /* Writes the collected fields into `buffer` as \updatepro\ and \updateui\ requests. */
 int Gpi_FlushProfileUpdates(GpConnection **connection, GpBuffer *buffer) {

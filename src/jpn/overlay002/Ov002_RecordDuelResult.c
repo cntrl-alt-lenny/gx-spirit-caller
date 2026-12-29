@@ -1,3 +1,4 @@
+#include "../game/duel_results.h"
 #include "../game/scene2d.h"
 #include "../game/ov002_turn.h"
 #include "game/ov002_result.h"
@@ -5,8 +6,6 @@
 
 /* These choices leave the next scene to decide who goes first. */
 enum { PICK_WINNER = 2, PICK_PLAYER_SAYS, PICK_OPPONENT_SAYS };
-
-extern u32 gSharedState_DuelWinsInMatch[];
 
 /* A single duel only records its result. A match ends with two wins or RESULT_MATCH_WIN. After its
  * third game, or when no time is left, more wins decide; a tie is a draw only without a time limit.
@@ -24,7 +23,7 @@ void Ov002_RecordDuelResult(int result, int reason) {
     }
     switch (result) {
     case WIN_LOCAL:
-        if (++gSharedState_DuelWinsInMatch[DUEL_INFO.localPlayer] >= 2 ||
+        if (++gSharedState_DuelWinsInMatch[DUEL_INFO.localPlayer] >= 2u ||
                 reason == RESULT_MATCH_WIN) {
             gSharedState.duelResult = WIN_LOCAL;
             return;
@@ -32,7 +31,7 @@ void Ov002_RecordDuelResult(int result, int reason) {
         DUEL_INFO.startingPlayer = PICK_OPPONENT_SAYS;
         break;
     case WIN_OTHER:
-        if (++gSharedState_DuelWinsInMatch[DUEL_INFO.localPlayer ^ 1] >= 2 ||
+        if (++gSharedState_DuelWinsInMatch[DUEL_INFO.localPlayer ^ 1] >= 2u ||
                 reason == RESULT_MATCH_WIN) {
             gSharedState.duelResult = WIN_OTHER;
             return;

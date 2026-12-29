@@ -1,3 +1,4 @@
+#include "game/ov002_player_fields.h"
 #include "game/ov002_summon.h"
 #include "game/ov002_battle.h"
 #include "game/ov002_chain.h"
@@ -9,7 +10,6 @@
 #include "game/ov002_slot_effects.h"
 #include "game/ov002_slot_stats.h"
 
-extern char gOv002_Duel_BattlePosition[];
 #define SUMMON_COPY(entry) ((entry).card.player + (entry).card.index * 2)
 static inline u32 SummonTrigger(u32 player, u32 slot, u32 event, u16 id) {
     return ((player << 31) & 0x80000000) | ((event << 25) & 0x7e000000) | TRIGGER_BITS(0) |
@@ -132,7 +132,7 @@ int Ov002_RunSummon(void) {
                         }
                     }
                     if (!Ov002_IsUnaffectedBySpell(summon->player, summon->slot, 0) &&
-                            !*(u16 *)(gOv002_Duel_BattlePosition + PLAYER_OFFSET(summon->player) +
+                            !*(u16 *)((char *)gOv002_Duel_BattlePosition + PLAYER_OFFSET(summon->player) +
                                       SLOT_OFFSET(summon->slot))) {
                         int player, i, pass;
                         for (pass = 0; pass < 2; pass++) {
@@ -242,7 +242,7 @@ int Ov002_RunSummon(void) {
                     if (id == 0x133d || id == NUVIA_THE_WICKED) {
                         Ov002_QueueCardActivation(summon->player, summon->slot, summon->copy);
                         Ov002_BeginEventGroupKeepingEvents();
-                        Ov002_DestroySlotByCardId(summon->player, summon->slot, 0, 0);
+                        Ov002_DestroySlotBySourceId(summon->player, summon->slot, 0, 0);
                         Ov002_EndEventGroup();
                     }
                 }

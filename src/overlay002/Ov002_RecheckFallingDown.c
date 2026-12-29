@@ -44,7 +44,7 @@ int Ov002_RecheckFallingDown(void) {
                 }
             }
             if (archfiends == 0) {
-                Ov002_DestroySlotByCardId(side, slot, 0, 0);
+                Ov002_DestroySlotBySourceId(side, slot, 0, 0);
                 return 1;
             }
         }

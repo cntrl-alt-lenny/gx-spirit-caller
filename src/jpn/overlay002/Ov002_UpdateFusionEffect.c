@@ -1,10 +1,10 @@
+#include "../game/ov002_strings.h"
 #include "../game/ov002_duel.h"
 #include "../game/ov002_animation.h"
 #include <runtime/stdio.h>
 #include "../game/ov002_list_actions.h"
 #include "../game/scene2d.h"
 
-extern char gOv002_CardPictureNameFormat[];
 struct SoundEntry;
 
 static inline int contains(int i, Ov002SpriteEffect *p) {

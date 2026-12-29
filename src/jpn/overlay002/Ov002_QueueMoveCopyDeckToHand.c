@@ -1,19 +1,10 @@
+#include "../game/ov002_effect.h"
 #include "game/card_ids.h"
 #include "../game/ov002_battle.h"
 #include "../game/ov002_display_commands.h"
 #include "../game/ov002_events.h"
 #include "../game/ov002_queue.h"
 #include "../game/ov002_queue_moves.h"
-
-typedef union {
-    u32 packed;
-    struct {
-        u32 copy : 9;
-        u32 player : 1;
-        u32 bit10 : 1;
-        u32 : 21;
-    } bits;
-} AddToHandEvent;
 
 /* A place of the move command: the player in bit 0, the area from bit 1, the value from bit 6. */
 #define COPY_PLACE(side, area, value) \
@@ -31,12 +22,12 @@ int Ov002_QueueMoveCopyDeckToHand(int player, Ov002CardWord *card, int show) {
 
         do {
             if (copy == COPY_AT(entry)) {
-                AddToHandEvent event;
+                Ov002EventDetail event;
                 u32 handCount = DUEL.players[side].handCount;
 
-                event.bits.player = player;
-                event.bits.bit10 = 1;
-                event.bits.copy = copy;
+                event.player = player;
+                event.bit10 = 1;
+                event.copy = copy;
                 Ov002_QueueCommand(DUEL_CMD_MOVE_COPY, COPY_PLACE(side, DECK, copy),
                         COPY_PLACE(side, HAND, handCount), 0);
                 if (show != 0) {
@@ -52,7 +43,7 @@ int Ov002_QueueMoveCopyDeckToHand(int player, Ov002CardWord *card, int show) {
                         break;
                     }
                 }
-                Ov002_RecordEvent(26, event.packed);
+                Ov002_RecordEvent(26, event.raw);
                 return 1;
             }
             i++;

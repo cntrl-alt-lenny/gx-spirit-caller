@@ -24,7 +24,7 @@ int Ov002_ResolveDrawThenDiscard(Ov002Effect *effect) {
     switch (EFFECTS.resolveResult) {
     case RESOLVE_BEGIN:
         EFFECTS.targetIndex = DUEL.players[side & 1].handCount;
-        Ov002_DrawCards(side, drawCount);
+        Ov002_QueueEffectDraw(side, drawCount);
         return 0x7f;
     case 0x7f: {
         u32 count = DUEL.players[side & 1].handCount;

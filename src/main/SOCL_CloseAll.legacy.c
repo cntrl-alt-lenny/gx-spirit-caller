@@ -1,3 +1,4 @@
+#include "game/socket_lists.h"
 #include "game/socket_config.h"
 #include "game/socket_service.h"
 #include <nitro/os_irq.h>
@@ -5,9 +6,6 @@
 /* gSoclStartupSocket was opened at startup and stays open here. */
 
 #include "game/sockets.h"
-
-extern Socket *gSoclSocketList; /* list head   */
-extern Socket *gSoclTrashSockets;
 
 int SOCL_CloseAll(void) {
     Socket *socket;

@@ -1,1 +1,3 @@
-char gNNS_G2dOamManagerBuffers_Oam2[1024];
+#include "../../game/oam_buffers.h"
+
+Sprite gNNS_G2dOamManagerBuffers_Oam2[128];

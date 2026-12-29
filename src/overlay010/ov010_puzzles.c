@@ -13,6 +13,8 @@
  * The three variables belong to this file: the functions reach the members of gOv010_Puzzles by
  * their distance from the first variable, which mwccarm only does for variables that the file
  * defines. */
+#include "game/ov010_puzzles.h"
+#include "game/ov010_destructors.h"
 #include "game/story_events.h"
 #include "game/system_calls.h"
 #include "game/card_files.h"
@@ -31,8 +33,6 @@ enum {
     PAGE_LIST_OPENS = 1, PAGE_LIST, PAGE_LIST_CLOSES, PAGE_PUZZLE_OPENS, PAGE_PUZZLE,
     PAGE_PUZZLE_CLOSES, PAGE_LEFT
 };
-/* Icons of a row: numbers in Puzzles.iconCells. */
-enum { ICON_OPEN, ICON_CLOSED, ICON_SOLVED, ICON_UNSOLVED, ICON_NEW, ICONS };
 
 /* One more state of an item: the puzzle, or one below the difficulty, was never played. */
 #define ITEM_UNPLAYED 8
@@ -40,52 +40,11 @@ enum { ICON_OPEN, ICON_CLOSED, ICON_SOLVED, ICON_UNSOLVED, ICON_NEW, ICONS };
 /* Texts of the game. The names of the puzzles are among the first ones. */
 enum { TEXT_OK = 0x1f, TEXT_BEGINNER = 0x291, TEXT_INTERMEDIATE, TEXT_ADVANCED };
 #define FIRST_TEXT 0x7e4
-#define TEXTS 77
+
 #define TEXT_TRY 68                 /* "I will try this puzzle." */
-#define DIFFICULTIES 3
+
 #define NO_PUZZLE (-1)
 
-typedef struct Puzzles {
-    int page;
-    int chosen;                     /* the item where the cursor goes when the list is drawn */
-    int fadeLength, fade;
-    int puzzle;                     /* 0x10: to start, or NO_PUZZLE */
-    int level;                      /* for Duel_SetUpPuzzle; the name is a guess */
-    SpriteManager sprites;          /* 0x18 */
-    RangeScrollBar *bar;
-    int unk38;
-    TouchButton returnButton;       /* 0x3c */
-    TouchButton startButton;        /* 0x60 */
-    Tree *tree;
-    TreeList *list;
-    Cursor cursor;                  /* 0x8c */
-    int unk104[22];
-    void *animationFile, *cellFile; /* 0x15c */
-    AnimationBank *animationBank;
-    CellBank *cellBank;
-    void *iconCells[ICONS];
-    CellAnimation newIcon;          /* 0x180: "NEW" flashes */
-    CardFiles gameText;               /* 0x1d4: the first word is the language */
-    int textOffsets[TEXTS];
-    char *texts;
-    int difficultyOffsets[DIFFICULTIES];
-    char *difficulties;             /* their names */
-    struct {
-        u32 redraw : 1;
-        u32 findCursor : 1;         /* puts the cursor on the chosen item */
-        u32 back : 1;               /* the button or B */
-        u32 start : 1;              /* the other button */
-        u32 confirm : 1;            /* A or a touch */
-        u32 : 27;
-    } flags;                        /* 0x358 */
-} Puzzles;                          /* 0x35c bytes */
-
-typedef struct {
-    u16 priority : 2, : 14;
-} BgPriority;
-
-typedef struct { u16 cells[2]; } ButtonCells;
-typedef struct { u16 cells[BAR_CELLS]; } BarCells;
 typedef struct { u32 ids[DIFFICULTIES]; } TextIds;
 
 #define WINDOW_MIDDLE 111           /* half way between LIST_TOP and LIST_BOTTOM */
@@ -101,12 +60,12 @@ typedef struct { u32 ids[DIFFICULTIES]; } TextIds;
 
 static const TileArea titleArea = { 0, 1, 28, 2 };
 static const TextIds difficultyIds = { { TEXT_BEGINNER, TEXT_INTERMEDIATE, TEXT_ADVANCED } };
-static const BarCells barCells = { {
+static const Ov010BarCells barCells = { {
     CELL_BAR_BACK, CELL_BAR_BACK_TOUCHED, CELL_BAR_ON, CELL_BAR_ON_TOUCHED, CELL_BAR_THUMB,
     CELL_BAR_THUMB_TOUCHED,
 } };
-static const ButtonCells startButtonCells = { { CELL_START, CELL_START_TOUCHED } };
-static const ButtonCells returnButtonCells = { { CELL_RETURN, CELL_RETURN_TOUCHED } };
+static const Ov010ButtonCells startButtonCells = { { CELL_START, CELL_START_TOUCHED } };
+static const Ov010ButtonCells returnButtonCells = { { CELL_RETURN, CELL_RETURN_TOUCHED } };
 static const Area listArea = { LIST_LEFT, LIST_TOP, 220, LIST_BOTTOM };
 static const Area cursorArea = { 7, LIST_TOP, 224, LIST_BOTTOM };
 /* In the order of ICON_...; the last one is an animation. */
@@ -121,7 +80,7 @@ static const u16 listIcons[LANGUAGES][ICONS] = {
     LIST_ICONS(ANIMATION_NEW_SPANISH),
 };
 
-int gOv010_PuzzlesDestructor[3] = {0};      /* the entry in the list of destructors */
+DestructorNode gOv010_PuzzlesDestructor = {0};
 Puzzles gOv010_Puzzles = {0};
 /* The final 20 bytes run to the end of the overlay's .bss. Their purpose is unexplained. */
 struct {
@@ -512,7 +471,7 @@ int Ov010_InitPuzzles(void) {
     REG_DB_MOSAIC_OBJ = 0;
 
     gOv010_Puzzles.bar = &gOv010_ScrollBar;
-    Ov010_ClearScrollBar(&gOv010_ScrollBar);
+    Ov010_ClearGlobalScrollBars(&gOv010_ScrollBar);
     Ov010_ClearButton(&gOv010_Puzzles.returnButton);
     gOv010_Puzzles.tree = &gOv005_Tree;
     gOv010_Puzzles.list = &gOv005_TreeList;
@@ -520,8 +479,8 @@ int Ov010_InitPuzzles(void) {
         Area area = listArea;
         TextIds ids;
 
-        Ov005_ClearTree(&gOv005_Tree);
-        Ov005_LoadTree(gOv010_Puzzles.tree, gPuzzleTreeFile.path);
+        Ov005_ClearGlobalTreeAndResetFields(&gOv005_Tree);
+        Ov005_LoadTree(gOv010_Puzzles.tree, gPuzzleTreeFile.puzzlePath);
         Puzzle_ListShown(shown);
         Copy32(shown, gSave.puzzlesShown, sizeof(shown));
         for (i = 1; i <= Ov005_GetTreeItemCount(puzzles->tree); i++) {
@@ -666,7 +625,7 @@ int Ov010_LoadPuzzleGraphics(void) {
     Ov005_SetTreeListIcons(puzzles->list, ICONS_PER_ROW, puzzles->iconCells, puzzles->animationBank,
         puzzles->cellBank);
     {
-        BarCells cells = barCells;
+        Ov010BarCells cells = barCells;
 
         Ov010_PlaceScrollBarPart(puzzles->bar, BAR_PART_BACK, BAR_X, 35);
         Ov010_PlaceScrollBarPart(puzzles->bar, BAR_PART_ON, BAR_X, 164);
@@ -676,7 +635,7 @@ int Ov010_LoadPuzzleGraphics(void) {
         Ov010_SetScrollBarCells(puzzles->bar, puzzles->cellBank, cells.cells);
     }
     {
-        ButtonCells cells = returnButtonCells;
+        Ov010ButtonCells cells = returnButtonCells;
 
         Ov010_SetButtonCells(&puzzles->returnButton, puzzles->cellBank, cells.cells);
         Ov010_SetButtonArea(&puzzles->returnButton, BAR_X, 4, 24, 24);
@@ -684,7 +643,7 @@ int Ov010_LoadPuzzleGraphics(void) {
         Ov010_SetButtonKind(&puzzles->returnButton, BUTTON_PUSH);
     }
     {
-        ButtonCells cells = startButtonCells;
+        Ov010ButtonCells cells = startButtonCells;
 
         Ov010_SetButtonCells(&puzzles->startButton, puzzles->cellBank, cells.cells);
         Ov010_SetButtonArea(&puzzles->startButton, 7, 144, 218, 16);
@@ -730,10 +689,10 @@ int Ov010_FadePuzzlesIn(void) {
     int brightness = GXx_GetMasterBrightness_(REG_MASTER_BRIGHT);
 
     REG_DB_DISPCNT = (REG_DB_DISPCNT & ~PLANES_MASK) | PLANES(ALL_PLANES);
-    ((volatile BgPriority *)&REG_DB_BG0CNT)->priority = 2;
-    ((volatile BgPriority *)&REG_DB_BG1CNT)->priority = 0;
-    ((volatile BgPriority *)&REG_DB_BG2CNT)->priority = 1;
-    ((volatile BgPriority *)&REG_DB_BG3CNT)->priority = 3;
+    ((volatile Ov010BgControl *)&REG_DB_BG0CNT)->priority = 2;
+    ((volatile Ov010BgControl *)&REG_DB_BG1CNT)->priority = 0;
+    ((volatile Ov010BgControl *)&REG_DB_BG2CNT)->priority = 1;
+    ((volatile Ov010BgControl *)&REG_DB_BG3CNT)->priority = 3;
     REG_DB_BG0OFS = SCROLL_Y(-LIST_TOP);
     REG_DB_BG1OFS = 0;
     REG_DB_BG2OFS = 0;
@@ -789,12 +748,12 @@ int Ov010_UpdatePuzzles(void) {
             Ov005_GetItemGroup(puzzles->tree, id);
             Ov005_GetItemGroup(gOv010_Puzzles.tree, id);
             text = puzzles->texts + puzzles->textOffsets[name - FIRST_TEXT];
-            vram = Vram_GetBankBaseCD();
+            vram = Vram_GetSubBg0TileBase();
             Text_GetWidth(text, 14);
             Ov010_ClearTiles(SUB_BG0, 0, 0x400);
             Ov010_ClearMap(SUB_BG0);
             Text_InitArea(&gTextState, PAGE_WIDTH, PAGE_HEIGHT);
-            Text_SetLanguage(gSave.language);
+            Text_SetWidthModeForLanguage(gSave.language);
             gTextState.flags &= ~TEXT_ONE_LINE;
             Text_SetDelay(&gTextState, 4);
             Text_StartTyping(&gTextState, text, vram + TILE_SIZE, 4, 20, 14, Text_DrawWithOutline);
@@ -818,12 +777,12 @@ int Ov010_UpdatePuzzles(void) {
         while (Ov010_OpenPuzzleWindow(ONE_FRAME) == 0) {
         }
         if (Text_UpdateTyping(&gTextState) == 1) {
-            char *vram = Vram_GetBankBaseCD();
+            char *vram = Vram_GetSubBg0TileBase();
             char *text;
             int x;
 
             Text_InitArea(&gTextState, PAGE_WIDTH, PAGE_HEIGHT);
-            Text_SetLanguage(gSave.language);
+            Text_SetWidthModeForLanguage(gSave.language);
             gTextState.flags &= ~TEXT_ONE_LINE;
             text = puzzles->texts + puzzles->textOffsets[TEXT_TRY];
             Text_Draw(&gTextState, text, vram + TILE_SIZE, 4, 60, 12);

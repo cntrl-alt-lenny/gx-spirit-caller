@@ -8,19 +8,19 @@ int Ov002_CanActivateContractWithExodia(Ov002Effect *effect, Ov002Effect *unused
         return 0;
     }
     if (effect->event != EVENT_USE_SPELL_TRAP_TABLE) {
-        if (Ov002_CountInGrave(effect->player, RIGHT_LEG_OF_THE_FORBIDDEN_ONE) == 0) {
+        if (Ov002_CountInGraveByExactId(effect->player, RIGHT_LEG_OF_THE_FORBIDDEN_ONE) == 0) {
             return 0;
         }
-        if (Ov002_CountInGrave(effect->player, LEFT_LEG_OF_THE_FORBIDDEN_ONE) == 0) {
+        if (Ov002_CountInGraveByExactId(effect->player, LEFT_LEG_OF_THE_FORBIDDEN_ONE) == 0) {
             return 0;
         }
-        if (Ov002_CountInGrave(effect->player, RIGHT_ARM_OF_THE_FORBIDDEN_ONE) == 0) {
+        if (Ov002_CountInGraveByExactId(effect->player, RIGHT_ARM_OF_THE_FORBIDDEN_ONE) == 0) {
             return 0;
         }
-        if (Ov002_CountInGrave(effect->player, LEFT_ARM_OF_THE_FORBIDDEN_ONE) == 0) {
+        if (Ov002_CountInGraveByExactId(effect->player, LEFT_ARM_OF_THE_FORBIDDEN_ONE) == 0) {
             return 0;
         }
-        if (Ov002_CountInGrave(effect->player, EXODIA_THE_FORBIDDEN_ONE) == 0) {
+        if (Ov002_CountInGraveByExactId(effect->player, EXODIA_THE_FORBIDDEN_ONE) == 0) {
             return 0;
         }
     }

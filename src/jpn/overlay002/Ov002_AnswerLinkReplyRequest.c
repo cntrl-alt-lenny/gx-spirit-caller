@@ -1,3 +1,4 @@
+#include "../game/ov002_values.h"
 #include "../game/ov002_chain.h"
 #include "../game/ov002_turn.h"
 #include "../game/card_data.h"
@@ -7,8 +8,6 @@
 #include "../game/ov002_duel_link.h"
 #include "../game/ov002_field_selection.h"
 #include "../game/ov002_prompt.h"
-
-extern char gOv002_DialogLineBreak[];
 
 int Ov002_AnswerLinkReplyRequest(void) {
     char prompt[0x100];
@@ -45,7 +44,7 @@ int Ov002_AnswerLinkReplyRequest(void) {
         if (EFFECTS.replyingToChain != 0) {
             if (Ov002_HasChainReply(card, player, 0) == 0) {
                 Ov002_CopyDialogText(prompt, 0xcd);
-                Ov002_AppendDialogText(prompt, (unsigned int)gOv002_DialogLineBreak);
+                Ov002_AppendDialogText(prompt, (unsigned int)&gOv002_DialogLineBreak);
                 Ov002_AppendDialogText(prompt, 0xce);
                 promptMode = 0;
             } else {
@@ -60,7 +59,7 @@ int Ov002_AnswerLinkReplyRequest(void) {
         } else {
             if (Ov002_HasEventReply(player, 0) == 0) {
                 Ov002_CopyDialogText(prompt, 0xcc);
-                Ov002_AppendDialogText(prompt, (unsigned int)gOv002_DialogLineBreak);
+                Ov002_AppendDialogText(prompt, (unsigned int)&gOv002_DialogLineBreak);
                 Ov002_AppendDialogText(prompt, 0xce);
                 promptMode = 0;
             } else {

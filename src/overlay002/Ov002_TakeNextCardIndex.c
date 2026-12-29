@@ -1,7 +1,7 @@
 #include "game/ov002_field.h"
 
-/* Returns the player's next card number and counts on. Before OV002_COPY_COUNT / 2 it goes back
- * to lastIndex + 2, above the starting cards, without checking that the number is unused. */
+/* Return the next card number. When the incremented number reaches OV002_COPY_COUNT / 2, restart
+ * at lastIndex + 2 without checking whether the number is unused. */
 int Ov002_TakeNextCardIndex(int player) {
     int index = DUEL.players[player & 1].nextIndex;
     unsigned int next = index + 1;

@@ -9,7 +9,7 @@ static inline int isName(Keyboard *keyboard) {
     return result;
 }
 
-/* Text_Draw skips leading spaces. Reserve their width for all keyboards in non-Japanese languages. */
+/* Text_Draw skips leading spaces. */
 void Ov005_DrawKeyboardText(Keyboard *keyboard) {
     char *tiles = (char *)G2S_GetBG2CharPtr() + 2 * TILE_SIZE;
     u16 x = isName(keyboard) ? LETTER_WIDTH : 0;

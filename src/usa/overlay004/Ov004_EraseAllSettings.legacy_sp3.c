@@ -19,6 +19,6 @@ void Ov004_EraseAllSettings(void) {
         MI_CpuCopyBytes(id, gOv004_Settings->pages[i].owner, 0xe);
     }
     for (k = 0; k < 4; k++) {
-        Ov004_WriteSettingsPage(k);
+        Ov004_WriteSettingsPageAndSlotFlags(k);
     }
 }

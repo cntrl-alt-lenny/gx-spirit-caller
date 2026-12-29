@@ -25,7 +25,7 @@ void Ov004_UpdateSettingsMove(UiTask *task, void *arg) {
         }
         return;
     }
-    Ov004_GetMoveState(&state, &changed);
+    Ov004_PollMoveStateChange(&state, &changed);
     switch (state) {
     case LINK_START:
     case LINK_START + 1:

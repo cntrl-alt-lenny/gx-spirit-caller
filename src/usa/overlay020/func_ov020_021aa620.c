@@ -362,7 +362,7 @@ extern void Text_LoadHalfWidthFonts(int mask);           /* loads fonts, one bit
 extern void Palette_MakeGradient(u16 *palette, u16 to, u16 from);  /* 16 steps between two colours */
 extern void Text_SetColours(u32 colour, u32 shadow);
 extern void Text_InitArea(TextState *text, int width, int height);  /* starts an area of tiles */
-extern void Text_SetLanguage(int language);        /* 0 for Japanese letters */
+extern void Text_SetWidthModeForLanguage(int language);        /* 0 for Japanese letters */
 extern void Text_GetEndPoint(TextState *text, int *x, int *y);         /* where the text ended */
 extern int Text_IsFinished(TextState *text);      /* did all of it fit? */
 extern int Text_GetWidth(char *string, int size);                   /* the width in pixels */
@@ -616,7 +616,7 @@ void Ov020_LoadAnswerBg3(int answers) {
 void Ov020_DrawTitle(void) {
     char title[0x40];
     Quiz *q = &gOv020_Quiz;
-    char *tiles = Vram_GetBankBaseCD();
+    char *tiles = Vram_GetSubBg0TileBase();
     int width;
 
     Fill32(0, title, 0x40);
@@ -626,7 +626,7 @@ void Ov020_DrawTitle(void) {
         STD_CopyString(title, GameText_Get(TEXT_RESULT));
     }
     Text_InitArea(&gTextState, TITLE_COLUMNS, TITLE_ROWS);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     gTextState.unk20_23 = 0;
     width = Text_GetWidth(title, 14);
     Text_SetColours(15, 1);
@@ -645,7 +645,7 @@ void Ov020_HideTitle(void) {
 }
 
 void Ov020_ClearTitle(void) {
-    Fill32(0, Vram_GetBankBaseCD() + TITLE_TILE * 0x20, TITLE_COLUMNS * TITLE_ROWS * 0x20);
+    Fill32(0, Vram_GetSubBg0TileBase() + TITLE_TILE * 0x20, TITLE_COLUMNS * TITLE_ROWS * 0x20);
 }
 
 void Ov020_ShowTitle(void) {
@@ -675,7 +675,7 @@ void Ov020_DrawQuestion(int question) {
     char *tiles;
     int endX, endY;
 
-    tiles = Vram_GetBankBaseCD();
+    tiles = Vram_GetSubBg0TileBase();
     size = (Ov020_ReadQuizText(question, PART_QUESTION, 0) + 4) & ~3;
     Fill32(0, rawText = Memory_AllocForGroup(size, 4, 0), size);
     Ov020_ReadQuizText(question, PART_QUESTION, rawText);
@@ -686,7 +686,7 @@ void Ov020_DrawQuestion(int question) {
 
     /* Measure how many rows of tiles it takes. */
     Text_InitArea(&gTextState, QUESTION_COLUMNS, 0x100);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     gTextState.unk20_23 = 0;
     gTextState.unk24_8 = 1;
     gTextState.unk24_12 = 1;
@@ -698,7 +698,7 @@ void Ov020_DrawQuestion(int question) {
     q->questionRows = (endY + 7) >> 3;
 
     Text_InitArea(&gTextState, QUESTION_COLUMNS, q->questionRows);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     Text_SetColours(15, 1);
     gTextState.unk24_8 = 0;
     gTextState.unk24_12 = 0;
@@ -718,7 +718,7 @@ void Ov020_HideQuestion(void) {
 }
 
 void Ov020_ClearQuestion(void) {
-    char *tiles = Vram_GetBankBaseCD();
+    char *tiles = Vram_GetSubBg0TileBase();
 
     MIi_CpuClear16(0, tiles + QUESTION_TILE * 0x20,
         gOv020_Quiz.questionRows * (QUESTION_COLUMNS * 0x20));
@@ -778,7 +778,7 @@ void Ov020_DrawAnswer(int place, int question, int answer) {
     Fill32(0, text, size);
     Ov020_ExpandNameCodes(text, (signed char *)rawText);
 
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     gTextState.unk20_23 = 0;
     if (Text_GetWidth(text, 14) + 2 <= ANSWER_COLUMNS * 8) {
         y = 9;
@@ -786,7 +786,7 @@ void Ov020_DrawAnswer(int place, int question, int answer) {
         y = 1;
     }
     Text_InitArea(&gTextState, ANSWER_COLUMNS, ANSWER_ROWS);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     Text_SetColours(15, 1);
     textSize = 14;
     Text_Measure(&gTextState, text, 2, y, textSize);
@@ -853,12 +853,12 @@ void Ov020_ShowAnswerDimmed(int count, int place) {
 /* Draws the number of a round, from 0, on the page with the results: two columns of five. With -1
  * it prepares that page. */
 void Ov020_DrawResultNumber(int round) {
-    char *tiles = Vram_GetBankBaseCD();
+    char *tiles = Vram_GetSubBg0TileBase();
     char text[12];
 
     gOv020_Quiz.questionRows = PAGE_ROWS;
     Text_InitArea(&gTextState, QUESTION_COLUMNS, PAGE_ROWS);
-    Text_SetLanguage(0);
+    Text_SetWidthModeForLanguage(0);
     Text_SetColours(15, 1);
     if (round < 0) {
         NNS_G2dInitImageProxy(gOv020_ImageProxy);

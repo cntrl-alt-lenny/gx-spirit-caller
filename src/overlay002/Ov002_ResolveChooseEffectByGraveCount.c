@@ -11,7 +11,7 @@
 
 int Ov002_ResolveChooseEffectByGraveCount(Ov002Effect *self, Ov002Effect *unused) {
     if (self->event == 6) {
-        int count=Ov002_CountInGrave(self->player,self->id);
+        int count=Ov002_CountInGraveByExactId(self->player,self->id);
         switch(gOv002_Chain.resolveResult) {
         case 128: {
             int player=self->player;

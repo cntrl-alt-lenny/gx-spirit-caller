@@ -1,10 +1,10 @@
 struct Ov002BoardEntries;
+#include "game/ov002_strings.h"
+#include "game/ov002_view.h"
 #include "game/ov002_animation.h"
 #include <runtime/stdio.h>
 #include "game/scene2d.h"
 
-extern Ov002BoardView gOv002_BoardView;
-extern char gOv002_CardPictureNameFormat[];
 struct SoundEntry;
 
 static inline int contains(Ov002SpriteEffect *p, int i) {

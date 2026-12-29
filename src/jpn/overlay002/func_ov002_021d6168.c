@@ -18,7 +18,7 @@ void Ov002_ProcessFaceDownSlotLinks(int player, int slot) {
             int sourcePlayer = node->pair & 0xff;
             int sourceSlot = (node->pair >> 8) & 0xff;
             if (SLOT(sourcePlayer, sourceSlot).card.id == 0x19ed) {
-                Ov002_SendSlotToGraveByCardId(sourcePlayer, sourceSlot, 0, 0);
+                Ov002_SendSlotToGraveBySourceCardId(sourcePlayer, sourceSlot, 0, 0);
             }
             break;
         }
@@ -27,8 +27,8 @@ void Ov002_ProcessFaceDownSlotLinks(int player, int slot) {
         case 12:
         case CAPTURE_LINK: {
             int source = node->pair;
-            Ov002_QueueRemoveSlotEffectByPair(player, slot, source, 0);
-            Ov002_DestroySlotByCardId(source & 0xff, (source >> 8) & 0xff, 0, 0);
+            Ov002_QueueRemoveSlotLinkBySource(player, slot, source, 0);
+            Ov002_DestroySlotBySourceId(source & 0xff, (source >> 8) & 0xff, 0, 0);
             break;
         }
         }

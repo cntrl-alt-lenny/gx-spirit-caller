@@ -44,7 +44,7 @@ int Ov002_RunCoinTossRequest(void) {
     case 2:
         if (DUEL.dialogResult) {
             Ov002_QueueShowActiveCardEffects(player, SECOND_COIN_TOSS);
-            Ov002_AddPlayerEffect(player, SECOND_COIN_TOSS, 1, 0);
+            Ov002_QueueAddPlayerEffect(player, SECOND_COIN_TOSS, 1, 0);
             DUEL.requestState = 0;
             return 0;
         }

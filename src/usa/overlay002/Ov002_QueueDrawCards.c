@@ -1,3 +1,4 @@
+#include "../game/ov002_player_fields.h"
 #include "../game/ov002_chain.h"
 #include "game/ov002_effect_cards.h"
 #include "../game/ov002_event_detail.h"
@@ -17,8 +18,6 @@
 #include "../game/ov002_slot_effects.h"
 #include "../game/ov002_slot_stats.h"
 
-extern char gOv002_Duel_DeckCount[];
-extern char gOv002_Duel_GraveCount[];
 extern unsigned int Card_GetType(int id);
 extern int Card_GetAttack(int id);
 extern int Card_GetAttackOrUnknown(int id);
@@ -42,7 +41,7 @@ int Ov002_QueueDrawCards(int player, int count, int reason) {
     anyWatcher = offset | (devastationVirus | (special | crushVirus));
     offset = PLAYER_OFFSET(player);
     /* Separate deckCount and graveCount bases preserve the indexed loads. */
-    overflow = (u32)count > *(u32 *)(gOv002_Duel_DeckCount + offset) ? 1 : 0;
+    overflow = (u32)count > *(u32 *)((char *)gOv002_Duel_DeckCount + offset) ? 1 : 0;
     if (count <= 0) {
         return 0;
     }
@@ -77,17 +76,17 @@ int Ov002_QueueDrawCards(int player, int count, int reason) {
                     Ov002_QueueSendCardId(player, cardId);
                     Ov002_QueueShowHandCard(player, COPY_AT(card));
                     if (crushVirus && Card_IsMonster(cardId) && Card_GetAttack(cardId) >= 1500)
-                        Ov002_AddPlayerEffect(
+                        Ov002_QueueAddPlayerEffect(
                                 player, CRUSH_CARD_VIRUS, 2, (u16)COPY_AT(card));
                     if (devastationVirus && Card_IsMonster(cardId) &&
                             Card_GetAttackOrUnknown(cardId) <= 1500) {
                         if (!Ov002_SlotHasEffectValue(
                                     player, PLAYER_EFFECTS, PARASITE_PARACIDE, COPY_AT(card)))
-                            Ov002_AddPlayerEffect(
+                            Ov002_QueueAddPlayerEffect(
                                     player, DECK_DEVASTATION_VIRUS, 2, (u16)COPY_AT(card));
                     }
                     if (special && Card_GetType(cardId) == CARD_TYPE_SPELL)
-                        Ov002_AddPlayerEffect(player, HIRO_S_SHADOW_SCOUT, 2, (u16)COPY_AT(card));
+                        Ov002_QueueAddPlayerEffect(player, HIRO_S_SHADOW_SCOUT, 2, (u16)COPY_AT(card));
                 }
                 switch (card->id) {
                 case PARASITE_PARACIDE:
@@ -204,7 +203,7 @@ int Ov002_QueueDrawCards(int player, int count, int reason) {
             Ov002CardWord *entry;
             u32 trigger;
             player = 0;
-            if ((u32)player < *(u32 *)(gOv002_Duel_GraveCount + offset)) {
+            if ((u32)player < *(u32 *)((char *)gOv002_Duel_GraveCount + offset)) {
                 entry = ((Ov002Player *)base)->grave;
                 trigger = anyWatcher | 0x4e1a61;    /* Dasher's trigger, from the Grave */
                 do {

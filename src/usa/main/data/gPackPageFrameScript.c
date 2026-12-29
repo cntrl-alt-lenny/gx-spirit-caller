@@ -1,7 +1,6 @@
+#include "../../game/picture_scripts.h"
 #include "../../game/script_lists.h"
 #include "../../game/script_objects.h"
-
-extern u32 gPackPageFrameModelCommands[];
 
 ScriptList5 gPackPageFrameScript = {
     {

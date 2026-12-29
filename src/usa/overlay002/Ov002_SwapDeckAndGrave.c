@@ -1,8 +1,6 @@
+#include "../game/ov002_player_fields.h"
 #include "../game/ov002_duel.h"
 #include "../game/ov002_piles.h"
-
-extern int gOv002_Duel_DeckCount[];
-extern int gOv002_Duel_GraveCount[];
 
 /* Exchanges the player's deck and grave, with their counts. */
 void Ov002_SwapDeckAndGrave(int player) {

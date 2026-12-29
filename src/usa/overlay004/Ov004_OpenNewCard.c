@@ -1,6 +1,5 @@
+#include "../game/ov004_strings.h"
 #include "ov004_card.h"
-
-extern char gOv004_PathBgUeMusen_2[], gOv004_PathBgSita1a_2[];
 
 static inline void ShowPlanes(volatile u32 *dispcnt, u32 mask) {
     u32 planes = (*dispcnt & PLANES_MASK) >> 8;

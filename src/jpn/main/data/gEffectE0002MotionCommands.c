@@ -1,7 +1,6 @@
+#include "../../game/effect_scripts.h"
 #include "../../game/script_commands.h"
 
-extern int gEffectE0002UnloadReturnCommands;
-extern u32 gEffectE0002PositionCommands[];
 #include "../../game/script_fragments.h"
 
 u32 gEffectE0002MotionCommands[] = {

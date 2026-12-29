@@ -1,11 +1,7 @@
+#include "game/effect_scripts.h"
+#include "game/script_assets.h"
 #include "game/sprite_scripts.h"
 #include "game/script_commands.h"
-
-extern int gEffectE1102Return;
-extern u32 gEffectE1102SignalCommands[];
-extern u32 gEffectE1102CardCommands[];
-extern u32 gEffectE1102MeshCommands[];
-extern ScriptModelData gEffectModelData[];
 
 SpriteScript_020d3200 gEffectE1102Script = {
     SCRIPT_BEGIN,

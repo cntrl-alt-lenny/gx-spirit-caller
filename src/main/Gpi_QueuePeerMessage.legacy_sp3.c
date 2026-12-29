@@ -1,7 +1,5 @@
+#include "game/peer_text.h"
 #include "game/buddy_service.h"
-
-extern char gGpiPeerAssertText[], gGpiPeerFileName[], gGpiPeerMessageAssertText[];
-extern char gGpiPeerMessageKey[], gGpiPeerWriteLengthKey[], gGpiPeerMessageTextKey[];  /* \m\, \len\ and \msg\ */
 
 /* Builds a message for a peer and adds it to the list of those that are sent when connected. */
 int Gpi_QueuePeerMessage(GpConnection **connection, GpPeer *peer, int type, const char *text) {

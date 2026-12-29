@@ -1,8 +1,8 @@
+#include "../../game/effect_scripts.h"
 #include "../../game/script_assets.h"
 #include "../../game/script_commands.h"
 
 #include "../../game/script_fragments.h"
-extern u32 gEffectE1138ValueCommands[];
 
 u32 gEffectE1138Units2Commands[] = {
     SC_WAIT(OPERAND_NUMBER, 6),

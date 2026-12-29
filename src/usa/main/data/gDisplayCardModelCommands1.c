@@ -1,8 +1,6 @@
 #include "../../game/script_assets.h"
 #include "../../game/script_commands.h"
 
-extern ScriptModelData gEffectModelData[];
-
 u32 gDisplayCardModelCommands1[16] = {
     SC_LOAD_MODEL(OPERAND_NUMBER, 2, gEffectModelData),
     SC_UNSCALED(OPERAND_NUMBER, 1),

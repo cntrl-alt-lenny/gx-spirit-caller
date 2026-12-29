@@ -1,7 +1,7 @@
+#include "game/gs_availability.h"
 #include "game/nat_session.h"
 #include "game/datagrams.h"
 
-extern int gGsServiceStatus;
 extern GsNatNegotiation *GsNat_AddNegotiation(void);
 
 int GsNat_StartNegotiation(int gameSocket, int cookie, int clientIndex, int progress,

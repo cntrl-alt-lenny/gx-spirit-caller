@@ -1,6 +1,5 @@
+#include "game/list_scripts.h"
 #include "game/script_commands.h"
-
-extern int gRecipeListAnimatedSpritePlaybackReturn;
 
 u32 gRecipeListAnimatedSpritePlayback[29] = {
     SC_JUMP_IF(OPERAND_NUMBER, SC_NE, 44, 0, 0, gRecipeListAnimatedSpritePlayback[12]),

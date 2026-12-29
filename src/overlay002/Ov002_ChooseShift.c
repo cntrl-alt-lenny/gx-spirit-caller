@@ -1,3 +1,4 @@
+#include "game/ov002_battle.h"
 #include "game/ov002_turn_view.h"
 #include "game/ov002_chain_state.h"
 #include "game/ov002_activation.h"
@@ -5,8 +6,6 @@
 #include "game/ov002_prompt.h"
 #include "game/ov002_turn.h"
 
-struct Battle { int player; int other; };
-extern struct Battle gOv002_Battle;
 /* targets[1] of the effect keeps which of the two choices was made. */
 int Ov002_ChooseShift(Ov002Effect *self, Ov002Effect *other) {
  int a, b;

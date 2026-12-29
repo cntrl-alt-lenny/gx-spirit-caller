@@ -22,7 +22,7 @@ typedef struct ScriptObjectState {
 typedef struct {
     int id;
     union {
-        int unk04[3];
+        int motionData[3];
         struct ScriptMotionCommand *command;
     };
 } ScriptItemState;

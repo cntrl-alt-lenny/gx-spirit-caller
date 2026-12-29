@@ -5,12 +5,12 @@
 /* The line between the two rows of cards. */
 void Ov004_ShowTradeText(int text) {
     Text_InitArea(&gTextState, 32, 2);
-    Text_SetLanguage(gSave.language);
-    MIi_CpuClearFast(0, (char *)Vram_GetBankBaseE() + TRADE_TEXT_TILE * TILE_SIZE,
+    Text_SetWidthModeForLanguage(gSave.language);
+    MIi_CpuClearFast(0, (char *)Vram_GetSubBg1TileBase() + TRADE_TEXT_TILE * TILE_SIZE,
                      64 * TILE_SIZE);
     if (text != 0) {
         char *string = GameText_Get(text);
-        char *tiles = Vram_GetBankBaseE();
+        char *tiles = Vram_GetSubBg1TileBase();
         int width = Text_GetWidth(string, 12);
 
         Text_Draw(&gTextState, string, tiles + TRADE_TEXT_TILE * TILE_SIZE, 128 - width / 2, 2,

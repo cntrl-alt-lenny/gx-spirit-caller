@@ -1,7 +1,7 @@
 #include "../game/ov008_core.h"
 
-/* Finds out how many percent of the cards of each pack the player has. */
-void Ov008_CountCollected(void) {
+/* Update the percentage of each pack the player has obtained. */
+void Ov008_UpdatePackCollectionRates(void) {
     int cards[MAX_PACK_CARDS];
     int i, j, count;
 

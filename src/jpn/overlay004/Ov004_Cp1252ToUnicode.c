@@ -1,6 +1,5 @@
+#include "../game/ov004_values.h"
 #include "../game/ov004_core.h"
-
-extern const u16 gOv004_Cp1252Letters[0x20];    /* from 0x80 on */
 
 int Ov004_Cp1252ToUnicode(const char *src, u16 *dst) {
     int i;

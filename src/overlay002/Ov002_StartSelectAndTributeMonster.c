@@ -110,7 +110,7 @@ int Ov002_StartSelectAndTributeMonster(Ov002Effect *effect, Ov002Effect *previou
 
                 effect->targets[0] = (Card_GetAttack(selected->card.id) + 1) >> 1;
                 if (effect->event != EVENT_USE_SPELL_TRAP_TABLE) {
-                    Ov002_AddPlayerEffect(effect->player, effect->id, 1, effect->copy);
+                    Ov002_QueueAddPlayerEffect(effect->player, effect->id, 1, effect->copy);
                 }
                 break;
             }

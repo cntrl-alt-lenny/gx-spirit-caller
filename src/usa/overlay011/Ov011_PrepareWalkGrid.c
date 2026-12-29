@@ -19,7 +19,7 @@ void Ov011_PrepareWalkGrid(void) {
         if (map->area == AREA_SOUTH) {
             blocked ^= 1 << 2;                  /* there colour 2 is free */
         }
-        Ov011_SetWalkGridColours(blocked);
+        Ov011_SetWalkGridBlockedColours(blocked);
     }
 }
 

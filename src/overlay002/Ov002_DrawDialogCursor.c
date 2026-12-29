@@ -1,13 +1,13 @@
+#include "game/ov002_position.h"
 #include "game/ov002_oam.h"
 #include "game/ov002_dialog.h"
 #include "game/ov002_turn.h"
 #include "game/ov002_view.h"
 #include "game/scene2d.h"
 
-typedef struct { int x, y; } Point;
 extern int Ov002_GetDialogTop(Ov002Dialog *dialog);
-extern void Ov002_GetDialogButtonCentre(Point *out, Ov002DialogButton *button);
-extern void Ov002_GetDialogChoicePosition(Point *out, Ov002Dialog *dialog, int index);
+extern void Ov002_GetDialogButtonCentre(Ov002Point *out, Ov002DialogButton *button);
+extern void Ov002_GetDialogChoicePosition(Ov002Point *out, Ov002Dialog *dialog, int index);
 extern void Ov002_LoadDialogCursor(Ov002Dialog *cursor);
 
 /* Where Ov002_LoadDialogCursor puts the pictures, in bytes. A sprite counts tiles in steps of 128. */
@@ -25,13 +25,13 @@ static inline int isPressed(Ov002DialogButton *button) {
     return 0;
 }
 
-typedef struct { Point choice, button; Sprite sprite; } CursorParts;
+typedef struct { Ov002Point choice, button; Sprite sprite; } CursorParts;
 
 /* Draws the cursor of an open dialogue. The phase prompt also marks the current phase; the type,
  * attribute and die prompts mark the chosen icon and, with total set, the one in mask. */
 void Ov002_DrawDialogCursor(Ov002Dialog *dialog) {
     CursorParts parts;
-    Point centre;
+    Ov002Point centre;
     int frameOrWidth, height;
 
     if (dialog->fade < DIALOG_TEXT_FADE) {
@@ -66,7 +66,7 @@ void Ov002_DrawDialogCursor(Ov002Dialog *dialog) {
             }
         }
         {
-            Point position;
+            Ov002Point position;
 
             Ov002_GetDialogButtonCentre(&position, &dialog->buttons[dialog->selection]);
             parts.button = position;
@@ -89,7 +89,7 @@ void Ov002_DrawDialogCursor(Ov002Dialog *dialog) {
             break;
         }
         {
-            Point position;
+            Ov002Point position;
 
             Ov002_GetDialogChoicePosition(&position, dialog, dialog->index);
             parts.choice = position;
@@ -110,7 +110,7 @@ void Ov002_DrawDialogCursor(Ov002Dialog *dialog) {
                 }
             }
             {
-                Point position;
+                Ov002Point position;
 
                 Ov002_GetDialogChoicePosition(&position, dialog, i);
                 parts.choice = position;
@@ -140,7 +140,7 @@ void Ov002_DrawDialogCursor(Ov002Dialog *dialog) {
     frameOrWidth = dialog->mode == PROMPT_POSITION ? 48 : 32;
     height = dialog->mode == PROMPT_POSITION || dialog->mode == PROMPT_PHASE ? 32 : 24;
     {
-        Point position;
+        Ov002Point position;
 
         Ov002_GetDialogButtonCentre(&position, &dialog->buttons[dialog->selection]);
         centre = position;

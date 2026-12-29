@@ -9,11 +9,11 @@ int Ov002_ResolvePenaltyGame(Ov002Effect *effect) {
         u32 player = effect->player;
         u32 turnPlayer = TURN.turnPlayer;
         u8 turns = (player != turnPlayer) + 1;
-        Ov002_AddPlayerEffect(1 - player, effect->id, (u16)((turns << 4) | 1), 0);
+        Ov002_QueueAddPlayerEffect(1 - player, effect->id, (u16)((turns << 4) | 1), 0);
         break;
     }
     case 2:
-        Ov002_AddPlayerEffect(1 - effect->player, effect->id, 1, 1);
+        Ov002_QueueAddPlayerEffect(1 - effect->player, effect->id, 1, 1);
         break;
     }
     return 0;

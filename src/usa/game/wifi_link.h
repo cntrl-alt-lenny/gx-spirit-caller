@@ -20,20 +20,29 @@ extern void Wifi_ClearLinkReady(int error, int errorCode, int errorType);
 extern void Wifi_CloseConnection(void *p);
 extern int Wifi_ClosePlayerConnection(int unused, int b);
 extern int Wifi_EnsureUserData(void);
+extern void Wifi_ForwardFirstFriendCallback(int a, int b, void *session, int unused);
+extern void Wifi_ForwardReceivedData(int playerId, void *data, int size);
+extern void Wifi_ForwardSecondFriendCallback(int a, int b, int c, int d, void *session);
 extern void Wifi_Free(void *p);
 extern void Wifi_FreeFriendList(WifiSession *session);
-extern void Wifi_FreeSessionMemory(int kind, void *block);
+extern void Wifi_FreeSessionMemory(int kind, void *block, int size);
 extern LinkTask *Wifi_GetLinkTask(void);
 extern void Wifi_HandleDisconnect(int error, int isLocal, int isHost, int playerId,
     int friendIndex);
+extern void Wifi_HandleFriendConfirmed(int friendIndex, WifiSession *session);
+extern void Wifi_HandlePingResult(int latency, int playerId);
+extern void Wifi_HandlePlayerTimeout(int playerId);
 extern int Wifi_InitLinkTask(LinkTask *task);
 extern int Wifi_InitSavedSettingsWithCallbacks(void);
+extern void Wifi_OnConnectionClosed(int error, int isLocal, int isHost, int playerId,
+    int friendIndex, int arg);
+extern void Wifi_OnDataSent(int size, int playerId);
 /* Discard unsent messages marked as discardable, newest first. */
-extern void Wifi_ProcessFlaggedNodesAtPositionZero(LinkSendList *list);
+extern void SendQueue_DropUnstartedDiscardableMessages(LinkSendList *list);
 extern void Wifi_QueueReceivedPackets(int ctx, unsigned char *buf, unsigned int size);
 extern void Wifi_SetSession(WifiSession *session);
-extern void Wifi_StoreLinkIndexPlusOne(int p, int idx);
+extern void Wifi_RecordDuplicateFriend(int friendIndex, int duplicateIndex);
 extern void Wifi_UpdateLinkTask(TaskNode *node);
-extern void Wifi_UpdateLinkTaskBit(int idx, int set, char *location);
+extern void Wifi_UpdateFriendOnlineFlag(int idx, int status, char *location);
 
 #endif /* GAME_WIFI_LINK_H_ */

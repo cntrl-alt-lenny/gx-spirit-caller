@@ -56,9 +56,6 @@ extern char gOv006_IconGod[];         /* an attribute and a type */
 
 /* ---- The scroll bars ---- */
 
-typedef struct {
-    ScrollBarArea areas[SCROLL_AREAS];
-} ScrollBarAreas;
 extern const ScrollBarAreas gOv006_ListScrollBarAreas, gOv006_RelatedScrollBarAreas;
 extern const ScrollBarAreas gOv006_RecipeScrollBarAreas, gOv006_PackScrollBarAreas;
 

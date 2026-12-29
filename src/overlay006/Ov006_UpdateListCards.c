@@ -1,6 +1,5 @@
+#include "game/ov006_strings.h"
 #include "game/ov006_core.h"
-
-extern char gOv006_PathSmallCard[];        /* /card24/%04d */
 
 /* The pictures of the cards, one sprite for each. They lie in a ring of rows, so that after a step
  * up or down only one row has to be loaded. */

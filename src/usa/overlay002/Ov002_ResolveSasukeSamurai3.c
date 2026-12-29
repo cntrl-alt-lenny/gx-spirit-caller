@@ -5,6 +5,6 @@
 typedef unsigned short u16;
 int Ov002_ResolveSasukeSamurai3(Ov002Effect *self) {
     unsigned int v = gOv002_Duel.players[(1 - self->player) & 1].handCount;
-    Ov002_DrawCards(1 - self->player, 7 - (int)v);
+    Ov002_QueueEffectDraw(1 - self->player, 7 - (int)v);
     return 0;
 }

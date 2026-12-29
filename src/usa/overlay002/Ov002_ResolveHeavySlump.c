@@ -28,7 +28,7 @@ int Ov002_ResolveHeavySlump(Ov002Effect *effect) {
         }
         return 0x7d;
     case 0x7d:
-        Ov002_DrawCards(opponent, 2);
+        Ov002_QueueEffectDraw(opponent, 2);
         return 0;
     default:
         return 0;

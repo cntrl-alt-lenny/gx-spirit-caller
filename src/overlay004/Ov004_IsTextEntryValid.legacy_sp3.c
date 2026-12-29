@@ -1,7 +1,7 @@
 #include "ov004_wifi.h"
 
 /* Check the name or key length and any required hex digits.
- * Step 1 always opens the key prompt, even when the entry is valid. */
+ * Step 1 requests the key prompt. An existing top message stays in place. */
 BOOL Ov004_IsTextEntryValid(void) {
     int purpose;
     int step;

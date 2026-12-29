@@ -1,4 +1,4 @@
-; Ov004_DrawDialog — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
+; Ov004_DrawDialogButtons — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
 ; the original disassembly emitted verbatim as a byte-exact mwasm TU.
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
@@ -7,9 +7,9 @@
         .extern Touch_GetPoint
         .extern Touch_IsHeldRaw
         .extern MIi_CpuCopy16
-        .global Ov004_DrawDialog
+        .global Ov004_DrawDialogButtons
         .arm
-Ov004_DrawDialog:
+Ov004_DrawDialogButtons:
     stmdb sp!, {r3, r4, r5, r6, r7, r8, r9, sl, fp, lr}
     sub sp, sp, #0x10
     ldr r1, [r0, #0xc]

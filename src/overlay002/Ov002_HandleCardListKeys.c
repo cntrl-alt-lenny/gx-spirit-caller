@@ -1,11 +1,10 @@
 struct Ov002ActionMenu;
 struct Ov002ListView;
+#include "game/ov002_view.h"
+#include "game/scene2d.h"
 #include "game/ov002_list_view.h"
 #include "game/ov002_list_actions.h"
 
-extern struct { char pad[0x54]; unsigned short pressed, repeat; } gKeys;
-extern struct Ov002ActionMenu gOv002_ActionMenu;
-extern struct { char pad[0xd0]; int state; } gOv002_DuelScene;
 struct SoundEntry;
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern int Ov002_GetDisplayedListSelectionOrder(Ov002Dialog *dialog, int index);
@@ -49,11 +48,11 @@ void Ov002_HandleCardListKeys(Ov002Dialog *dialog) {
         }
     } else if (gKeys.pressed & 0x400) {
         Ov002_ToggleCardText(&gOv002_ActionMenu);
-        gOv002_DuelScene.state = 2;
+        gOv002_DuelScene.inputState = 2;
     } else if (gKeys.pressed & 4) {
         Ov002_SortCardList(dialog, (dialog->sort + 1) % SORT_COUNT);
         Sound_PlayEffect(0x3a, -1, 0, 1);
-    } else if (gKeys.repeat & 0x20) {
+    } else if (gKeys.repeated & 0x20) {
         switch (dialog->cursor) {
         case 0:
             if (--dialog->index < 0) {
@@ -80,7 +79,7 @@ void Ov002_HandleCardListKeys(Ov002Dialog *dialog) {
             Sound_PlayEffect(0x38, -1, 0, 3);
             break;
         }
-    } else if (gKeys.repeat & 0x10) {
+    } else if (gKeys.repeated & 0x10) {
         switch (dialog->cursor) {
         case 0: {
             int count = Ov002_GetCardListCount();
@@ -109,7 +108,7 @@ void Ov002_HandleCardListKeys(Ov002Dialog *dialog) {
             Sound_PlayEffect(0x38, -1, 0, 3);
             break;
         }
-    } else if (gKeys.repeat & 0x40) {
+    } else if (gKeys.repeated & 0x40) {
         switch (dialog->cursor) {
         case 0:
             dialog->cursor = 2;
@@ -120,7 +119,7 @@ void Ov002_HandleCardListKeys(Ov002Dialog *dialog) {
             Sound_PlayEffect(0x38, -1, 0, 3);
             break;
         }
-    } else if (gKeys.repeat & 0x80) {
+    } else if (gKeys.repeated & 0x80) {
         switch (dialog->cursor) {
         case 0:
             dialog->cursor = 1;

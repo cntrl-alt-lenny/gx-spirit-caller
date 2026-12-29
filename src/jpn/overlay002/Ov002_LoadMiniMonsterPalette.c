@@ -1,8 +1,8 @@
+#include "../game/ov002_strings.h"
 #include "../game/ov002_animation.h"
 #include "ov002_core.h"
 #include "../game/scene2d.h"
 
-extern char gOv002_MiniMonsterPalettePath[];
 struct GraphicsFile;                /* game/graphics_file.h */
 extern int Texture_Load(struct GraphicsFile *file, int texture, int palette);
 

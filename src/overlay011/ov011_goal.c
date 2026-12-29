@@ -33,7 +33,7 @@ void Ov011_GetPlaceCentre(int place, int *x, int *y) {
     *y = FX(PLACE_Y(area, index));
 }
 
-/* Starts the walk inside the area. Only Ov011_UpdateRadar finds the slot that belongs to it. */
+/* Duelist and place goals set a slot first. UpdateRadar can replace it. */
 void Ov011_WalkToGoal(int goal) {
     MapWork *map = &gOv011_Map;
     int position[2];
@@ -82,7 +82,7 @@ void Ov011_WalkToGoal(int goal) {
 }
 
 /* Ends the walk when the player has arrived, and returns 0 then. */
-int Ov011_IsStillWalking(void) {
+int Ov011_FinishWalkIfArrived(void) {
     if (Ov011_HasArrived() == 0) {
         return 1;
     }
@@ -102,7 +102,7 @@ void Ov011_GoToGoal(int goal) {
     } else if (goal >= GOAL_PLACES) {
         area = gOv011_PlaceList[goal - GOAL_PLACES].area;
     } else {
-        area = Duelist_GetMapPlace(goal);
+        area = Duelist_GetRecordedArea(goal);
     }
     map->goal = goal;
     switch (map->view) {
@@ -201,7 +201,7 @@ void Ov011_UpdateGoal(void) {
         }
         break;
     case GOAL_WALK:
-        if (Ov011_IsStillWalking() == 0) {
+        if (Ov011_FinishWalkIfArrived() == 0) {
             Ov011_ScrollToTarget();
             map->freeScroll = 0;
             map->goalStep = GOAL_NONE;

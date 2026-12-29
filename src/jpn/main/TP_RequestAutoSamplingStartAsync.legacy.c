@@ -1,26 +1,8 @@
+#include "../game/touch_driver.h"
 #include <nitro/os_irq.h>
 #include <nitro/pxi.h>
 
-#include "../game/touch_panel.h"
-
 #define TOUCH_TAG 6
-
-typedef struct {
-    void (*callback)(int, int, int);
-    TouchSample sample;
-    unsigned short index;
-    unsigned short frequency;
-    TouchSample *samples;
-    unsigned short count;
-    unsigned short pad16;
-    TpCalibration calibration;
-    unsigned short calibrated;
-    unsigned short status;
-    unsigned short errors;
-    unsigned short pendingRequests;
-} TouchInput;
-
-extern TouchInput gTpWork;
 
 /* Clear the touch markers in the ring before sending the two sampling parameters. */
 void TP_RequestAutoSamplingStartAsync(unsigned int line, unsigned int frequency, void *entries,
@@ -30,7 +12,7 @@ void TP_RequestAutoSamplingStartAsync(unsigned int line, unsigned int frequency,
     unsigned int i;
 
     {
-        TouchInput *work = &gTpWork;
+        TpWork *work = &gTpWork;
 
         work->samples = entries;
         work->index = 0;
@@ -57,6 +39,6 @@ void TP_RequestAutoSamplingStartAsync(unsigned int line, unsigned int frequency,
         return;
     }
     gTpWork.pendingRequests |= 2;
-    ((TpWork *)&gTpWork)->errors &= ~2;
+    gTpWork.errors &= ~2;
     OS_RestoreIrq(irq);
 }

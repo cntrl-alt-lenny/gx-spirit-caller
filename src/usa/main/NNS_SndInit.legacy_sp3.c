@@ -1,14 +1,9 @@
+#include "../game/sound_player_data.h"
+#include "../game/sound_players.h"
 #include "../game/sequence_player.h"
 #include "../game/sound_commands.h"
 #include "../game/library_objects.h"
 #include "../game/prototypes.h"
-
-extern int gSndInitialized;
-
-extern PmCallback gSndBeginSleepCallback;
-extern PmCallback gSndWakeCallbackInfo;
-extern signed char data_021a474c;
-extern int data_021a4750;
 
 void NNS_SndInit(void) {
     if (gSndInitialized != 0) {

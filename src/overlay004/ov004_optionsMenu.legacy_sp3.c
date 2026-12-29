@@ -1,3 +1,6 @@
+#include "game/ov004_setup_geometry.h"
+#include "game/ov004_setup_state.h"
+#include "game/ov004_strings.h"
 #include "ov004_wifi.h"
 #include "ov004_setup_tables.h"
 
@@ -5,15 +8,8 @@ typedef struct {
     u16 colours[16];
 } Palette;
 
-extern u8 gOv004_OptionsMenuChoice;
-extern u8 gOv004_OptionsMenuChosen;
-extern void *gOv004_OptionsMenuLitPalettes;
-extern UiOam *gOv004_OptionsMenuPicture;
 struct DwcConsoleId;
 extern void DWCi_BM_GetWiFiInfo(struct DwcConsoleId *rec);
-extern const UiRect gOv004_OptionsMenuButtons[];
-extern char gOv004_PathJbBgOptionNcg[];
-extern char gOv004_PathJb5OptMenuNsc[];
 
 const UiRect gOv004_OptionsMenuCursorRects[] = {
     { 6, 34, 234, 54 },
@@ -80,10 +76,10 @@ void Ov004_FadeInOptionsMenu(void) {
 }
 
 void Ov004_WaitForOptionsMenuFade(void) {
-    if (Ov004_IsFading(UI_TOP)) {
+    if (Ov004_IsFadeOrDelayRunning(UI_TOP)) {
         return;
     }
-    if (Ov004_IsFading(UI_BOTTOM)) {
+    if (Ov004_IsFadeOrDelayRunning(UI_BOTTOM)) {
         return;
     }
     Ov004_EnterButtonBar(UI_BAR_BACK_OK);
@@ -163,7 +159,7 @@ void Ov004_CloseOptionsMenu(void) {
 }
 
 void Ov004_FadeOutOptionsMenu(void) {
-    if (Ov004_IsFading(UI_TOP)) {
+    if (Ov004_IsFadeOrDelayRunning(UI_TOP)) {
         return;
     }
     if (gOv004_OptionsMenuChosen != 0) {
@@ -175,10 +171,10 @@ void Ov004_FadeOutOptionsMenu(void) {
 }
 
 void Ov004_LeaveOptionsMenu(void) {
-    if (Ov004_IsFading(UI_TOP)) {
+    if (Ov004_IsFadeOrDelayRunning(UI_TOP)) {
         return;
     }
-    if (Ov004_IsFading(UI_BOTTOM)) {
+    if (Ov004_IsFadeOrDelayRunning(UI_BOTTOM)) {
         return;
     }
     if (Ov004_IsButtonBarNotClosing() == 0) {

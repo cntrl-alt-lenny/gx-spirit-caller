@@ -61,7 +61,7 @@ int Ov002_ResolveCalculateTargetStatEffect(Ov002Effect *effect) {
                 value = (Ov002_GetSlotAttack(player, slot) + 1) >> 1;
                 break;
             case 0x19b4:
-                value = Ov002_CountInGrave(effect->player, 0x19a7) * 400;
+                value = Ov002_CountInGraveByExactId(effect->player, 0x19a7) * 400;
                 break;
             }
             Ov002_TryAddSlotEffect(effect, player, slot, effect->id, 2, (u16)value);

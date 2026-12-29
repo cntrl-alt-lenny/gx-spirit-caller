@@ -3,9 +3,9 @@
 
 /* volatile because OSi_CommonCallback sets it while the loop below waits: OS_InitReset registers that
  * callback for messages of the other processor, which arrive by interrupt. */
+#include "game/os_state.h"
 #include "game/system_start.h"
 
-extern volatile unsigned short gOsiResetReady;
 extern void OSi_DoBoot(void);
 
 void OSi_DoResetSystem(void) {

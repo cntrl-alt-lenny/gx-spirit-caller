@@ -3,9 +3,8 @@
 #include "../../game/script_commands.h"
 
 #include "../../game/script_fragments.h"
-extern ScriptModelData gEffectModelData[];
 
-SpriteScript_020cf690 gEffectE0009Script = {
+SpriteScript_E0009 gEffectE0009Script = {
     SCRIPT_BEGIN,
     {
         { gEffectE0009Script.commands0, OBJECT_3D },

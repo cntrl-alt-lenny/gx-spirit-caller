@@ -13,7 +13,7 @@ void Ov002_DestroyLinkedSlotsByKind(int player, int slot, int kind) {
         if (kind == node->kind) {
             int sourcePlayer = node->source & 0xff;
             int sourceSlot = (node->source >> 8) & 0xff;
-            Ov002_DestroySlotByCardId(sourcePlayer, sourceSlot, 0, 0);
+            Ov002_DestroySlotBySourceId(sourcePlayer, sourceSlot, 0, 0);
         }
     } while (nodeIndex != 0);
 }

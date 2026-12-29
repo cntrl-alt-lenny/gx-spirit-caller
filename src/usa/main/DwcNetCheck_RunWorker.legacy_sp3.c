@@ -1,3 +1,5 @@
+#include "../game/dwc_net_check_data.h"
+#include "../game/runtime_data.h"
 #include "../game/buddy_service.h"
 #include "../game/cps.h"
 #include "../game/thread_ops.h"
@@ -21,34 +23,6 @@
 #include "../game/dwc_http.h"
 
 #define MAX_WAIT_MS 180000
-
-extern int gDwcNetCheck_AcceptsFailures; /* 1 lets several failures count as connected */
-extern int gDwcNetCheck_IsRedirected; /* 1 after a 302: the login request then carries the SSID */
-extern int gErrno; /* 0x22 after atol when the number does not fit */
-extern DwcHttpParams gDwcNetCheckHttpParam;
-extern DwcAuthConfig gDwcNetCheckAuthConfig;
-
-extern char gDwcNetCheckAllocBody302Tag[]; /* "ALLOC DWCnetcheck->body_302" */
-extern char gDwcNetCheckFreeBody302Tag[]; /* "FREE DWCnetcheck->body_302" */
-extern char gDwcNetCheckAllocUrlTag[]; /* "ALLOC url" */
-extern char gDwcNetCheckAllocDataLenTag[]; /* "ALLOC data_len" */
-extern char gDwcNetCheckAllocWaitTag[]; /* "ALLOC wait_len" */
-extern char gDwcNetCheckAllocBodyWayportLabel[]; /* "ALLOC DWCnetcheck->body_wayport" */
-extern char gDwcNetCheckHttpResultKey[]; /* "httpresult" */
-extern char gDwcNetCheckDefaultAuthUrl[]; /* "https://nas.nintendowifi.net/ac" */
-extern char gDwcNetCheckActionKey[]; /* "action" */
-extern char gDwcNetCheckMessageValue[]; /* "message" */
-extern char gDwcNetCheckHotSpotResponseKey[]; /* "HotSpotResponse" */
-extern char gDwcNetCheckFreeBodyWayportLabel[]; /* "FREE DWCnetcheck->body_wayport" */
-extern char gDwcNetCheckParseAction[]; /* "parse" */
-extern char gDwcNetCheckHtmlFieldName[]; /* "HTML" */
-extern char gDwcNetCheckReturnCodeKey[]; /* "returncd" */
-extern char gDwcNetCheckUrlKey[]; /* "url" */
-extern char gDwcNetCheckDataKey[]; /* "data" */
-extern char gDwcNetCheckWaitKey[]; /* "wait" */
-extern char gDwcNetCheckFreeUrlTag[]; /* "FREE url" */
-extern char gDwcNetCheckFreeDataTag[]; /* "FREE data" */
-extern char gDwcNetCheckFreeWaitTag[]; /* "FREE wait" */
 
 /* Ends the thread with a status; CLOSE first releases what the request holds
  * (DwcHttp_CleanupRequest). */

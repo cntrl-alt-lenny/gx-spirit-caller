@@ -73,7 +73,7 @@ int Ov002_FitsSlotTributeByStats(Ov002Effect *effect, int player, int slot) {
                 if (SLOT(player, slot).faceUp == 0) {
                     return 0;
                 }
-                return Ov002_SlotMatchesCardId(player, slot, id);
+                return Ov002_SlotMatchesCardName(player, slot, id);
             case 0x1835:
                 if (SLOT(player, slot).card.index * 2 + SLOT(player,
                         slot).card.player == effect->copy) {
@@ -113,9 +113,9 @@ int Ov002_FitsSlotTributeByStats(Ov002Effect *effect, int player, int slot) {
                 return buf[1] == 10;
             case BONDING_H2O:
                 if (effect->targets[2] < 2) {
-                    return Ov002_SlotMatchesCardId(player, slot, HYDROGEDDON);
+                    return Ov002_SlotMatchesCardName(player, slot, HYDROGEDDON);
                 }
-                return Ov002_SlotMatchesCardId(player, slot, OXYGEDDON);
+                return Ov002_SlotMatchesCardName(player, slot, OXYGEDDON);
             case ICARUS_ATTACK:
                 if (buf[1] == 16) {
                     return Ov002_CountSlotsWhereExcept(effect, Ov002_FitsSlotDestroyOtherCardTarget,
@@ -126,7 +126,7 @@ int Ov002_FitsSlotTributeByStats(Ov002Effect *effect, int player, int slot) {
             case BIG_EVOLUTION_PILL:
                 return buf[1] == 9;
             case EDGE_HAMMER:
-                if (Ov002_SlotMatchesCardId(player, slot, ELEMENTAL_HERO_BLADEDGE)) {
+                if (Ov002_SlotMatchesCardName(player, slot, ELEMENTAL_HERO_BLADEDGE)) {
                     return Ov002_CountSlotsWhereExcept(effect,
                             Ov002_FitsSlotDestroyOpposingMonsterTarget,
                             (unsigned short)((unsigned char)player | ((unsigned char)slot <<
@@ -134,7 +134,7 @@ int Ov002_FitsSlotTributeByStats(Ov002Effect *effect, int player, int slot) {
                 }
                 break;
             case 0x1b1f:
-                return Ov002_SlotMatchesCardId(player, slot, 0x19a7);
+                return Ov002_SlotMatchesCardName(player, slot, 0x19a7);
             }
         }
     }

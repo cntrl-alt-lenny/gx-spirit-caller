@@ -1,6 +1,5 @@
+#include "../game/ov004_setup_state.h"
 #include "ov004_wifi.h"
-
-extern u8 gOv004_MoveFailedAnswer;
 
 void Ov004_HandleMoveFailedAnswer(void) {
     switch (Ov004_GetBarResult()) {

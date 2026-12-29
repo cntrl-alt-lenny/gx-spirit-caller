@@ -1,3 +1,5 @@
+#include "game/ov002_animation.h"
+#include "game/ov002_destructors.h"
 #include "game/destructor.h"
 struct Ov002Animation;
 /* __sinit_ov002_022ca808: sibling of src/overlay005/sinit_ov005_021b16e4.c.
@@ -7,9 +9,6 @@ struct Ov002Animation;
 
 extern void Ov002_ConstructDuelEffectsStub(struct Ov002Animation *unused0);
 extern void Ov002_DestroyDuelEffectsStub(void *obj);
-
-extern DestructorNode gOv002_DuelEffectsDestructor;
-extern struct Ov002Animation gOv002_DuelEffects;
 
 #pragma define_section INIT ".init" abs32 RX
 #pragma section INIT begin

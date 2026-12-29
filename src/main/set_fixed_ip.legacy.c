@@ -1,3 +1,4 @@
+#include "game/cps_data.h"
 #include "game/sockets.h"
 #include "game/thread_ops.h"
 #include "game/cps_addresses.h"
@@ -6,7 +7,6 @@
  * while the callback at gCpsLinkIsOnFunc stays non-zero. */
 #include <nitro/os_time.h>
 
-extern unsigned char gCpsIpConflict;
 extern void send_arprequest(unsigned int ip);
 extern void reset_network_vars(int networkState);
 

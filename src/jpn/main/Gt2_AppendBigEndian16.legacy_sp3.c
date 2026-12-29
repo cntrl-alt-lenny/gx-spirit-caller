@@ -1,21 +1,14 @@
 /* Gt2_AppendBigEndian16: bounds-checked 2-byte big-endian append to a growable
  * buffer. Asserts if writing 2 more bytes would exceed capacity. */
 
+#include "../game/gt2_data.h"
+#include "../game/datagrams.h"
 #include "../game/buddy_service.h"
 
-extern char gGt2BufferShortSpaceAssertText[];
-extern char gGt2BufferFileName[];
-
-typedef struct {
-    char *buf;   /* +0x0 */
-    int   cap;   /* +0x4 */
-    int   count; /* +0x8 */
-} Obj02061464;
-
-void Gt2_AppendBigEndian16(Obj02061464 *self, int val) {
-    if (self->count + 2 > self->cap) {
+void Gt2_AppendBigEndian16(Gt2Buffer *self, int val) {
+    if (self->len + 2 > self->size) {
         Assert_Fail(gGt2BufferShortSpaceAssertText, gGt2BufferFileName, 0, 0x2e);
     }
-    self->buf[self->count++] = (char)(val >> 8);
-    self->buf[self->count++] = (char)val;
+    self->data[self->len++] = (char)(val >> 8);
+    self->data[self->len++] = (char)val;
 }

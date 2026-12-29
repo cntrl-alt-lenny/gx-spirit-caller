@@ -4,7 +4,7 @@
 #include "../game/ov002_summon.h"
 #include "../game/ov002_summon_rules.h"
 
-/* Summons the target if there is exactly one and it is still in a graveyard. Returns 1 then. */
+/* Returns 1 when it starts a legal Special Summon of the single target still in a graveyard. */
 int Ov002_TrySummonSingleGraveTarget(Ov002Effect *effect) {
     int player = effect->player ^ effect->swapPlayer;
 

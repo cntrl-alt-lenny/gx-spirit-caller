@@ -1,7 +1,7 @@
 #include "game/ov006_core.h"
 
-/* CardStore.kindCounts and .sections for one list, seen from the store plus list * size:
- * only so the offset goes into each access, as in the original. */
+/* Each view addresses one list from the store base plus its row displacement.
+ * Direct indexing moves the field offsets out of the loop and loses two words. */
 #define OFFSET(member) ((u32)((CardStore *)0)->member)
 typedef struct {
     char pad0000[OFFSET(kindCounts)];

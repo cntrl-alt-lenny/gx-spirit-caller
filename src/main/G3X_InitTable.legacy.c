@@ -3,11 +3,11 @@
  * MI_DmaFill32 helpers when gGxDmaChannel is initialized (!=-1), or
  * via plain Fill32 otherwise. Then pulses 0x040004d0 with 32 zero
  * writes (volatile: the target keeps all 32, not just the last). */
+#include "game/gx_dma.h"
 #include "game/display_load.h"
 #include "game/dma.h"
 #include <nitro/mi.h>
 
-extern int gGxDmaChannel;
 #include "game/irq_callback.h"
 
 void G3X_InitTable(void) {

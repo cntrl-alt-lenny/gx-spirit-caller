@@ -12,7 +12,7 @@ int Ov002_ResolveDestroySelfOrDraw(Ov002Effect *effect, Ov002Effect *previous) {
         if (effect->copy != COPY(slots[effect->slot].card)) {
             return 0;
         }
-        Ov002_DestroySlotByCardId(effect->player, effect->slot, 0, 0);
+        Ov002_DestroySlotBySourceId(effect->player, effect->slot, 0, 0);
         return 0;
     }
     return Ov002_ResolveDrawCards(effect, previous);

@@ -1,8 +1,8 @@
+#include "game/effect_scripts.h"
+#include "game/script_assets.h"
 #include "game/script_commands.h"
 
-extern int gEffectE1109E02Stop;
 #include "game/script_fragments.h"
-extern ScriptModelData gEffectModelData[];
 
 u32 gEffectE1109E02Commands[] = {
     SC_CALL(gEffectE1109SplitFlags),

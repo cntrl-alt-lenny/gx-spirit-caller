@@ -1,11 +1,10 @@
+#include "game/gx_dma.h"
 #include "game/texture_load.h"
 #include <nitro/mi.h>
 #include <nitro/mi_dma.h>
 
 typedef unsigned int u32;
 typedef unsigned char u8;
-
-extern int gGxDmaChannel;
 
 static inline void copySync(int handle, const void *src, void *dst, u32 size) {
     if (handle != -1 && size > 0x30) {

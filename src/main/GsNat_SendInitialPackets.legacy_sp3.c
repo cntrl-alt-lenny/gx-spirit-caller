@@ -1,3 +1,6 @@
+#include "game/gs_service_data.h"
+#include "game/nat_data.h"
+#include "game/gs_registration.h"
 #include "game/nat_session.h"
 #include "game/network_text.h"
 
@@ -8,21 +11,18 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-typedef struct { u8 header[6]; u8 type, command; u32 id; u8 kind, value, flag; u8 addr[4]; u8 port[2]; char name[64]; } Packet;
-extern char gGsGameName[];
-extern u32 gGsNatServer1Address, gGsNatServer2Address;
 void GsNat_SendInitialPackets(GsNatNegotiation *negotiation) {
     u8 buffer[88];
     int len, sock;
     u32 addr, a, c, d, e;
     u16 port;
-    Packet *b = (Packet *)buffer;
-    __memcpy(b->header, gGsNatPacketMarker, 6);
-    b->type = 2;
+    GsNatRequest *b = (GsNatRequest *)buffer;
+    __memcpy(b->marker, gGsNatPacketMarker, 6);
+    b->version = 2;
     b->command = 0;
-    b->value = negotiation->clientIndex;
-    b->id = ((negotiation->cookie >> 24) & 0xff) | ((negotiation->cookie >> 8) & 0xff00) | ((negotiation->cookie << 8) & 0xff0000) | ((negotiation->cookie << 24) & 0xff000000);
-    b->flag = negotiation->gameSocket != -1;
+    b->clientIndex = negotiation->clientIndex;
+    b->cookie = ((negotiation->cookie >> 24) & 0xff) | ((negotiation->cookie >> 8) & 0xff00) | ((negotiation->cookie << 8) & 0xff0000) | ((negotiation->cookie << 24) & 0xff000000);
+    b->usesGameSocket = negotiation->gameSocket != -1;
     a = GsNat_ChooseLocalAddress();
     c = GsNat_ChooseLocalAddress();
     d = GsNat_ChooseLocalAddress();
@@ -36,20 +36,20 @@ void GsNat_SendInitialPackets(GsNatNegotiation *negotiation) {
     buffer[20] = 0;
     strcpy((char *)&buffer[21], gGsGameName);
     len = Runtime_GetStringLength(gGsGameName) + 22;
-    if (b->flag && negotiation->isRegistered[0] == 0) {
-        b->kind = 0;
+    if (b->usesGameSocket && negotiation->isRegistered[0] == 0) {
+        b->index = 0;
         GsNat_SendDatagram(negotiation->gameSocket, gGsNatServer1Address, 0x6cfd, b, len);
     }
     if (negotiation->isRegistered[1] == 0) {
-        b->kind = 1;
+        b->index = 1;
         GsNat_SendDatagram(negotiation->socket, gGsNatServer1Address, 0x6cfd, b, len);
     }
-    sock = b->flag ? negotiation->gameSocket : negotiation->socket;
-    port = ((GsNat_GetLocalNetworkPort(b->flag ? negotiation->gameSocket : negotiation->socket) >> 8) & 0xff) | ((GsNat_GetLocalNetworkPort(sock) << 8) & 0xff00);
+    sock = b->usesGameSocket ? negotiation->gameSocket : negotiation->socket;
+    port = ((GsNat_GetLocalNetworkPort(b->usesGameSocket ? negotiation->gameSocket : negotiation->socket) >> 8) & 0xff) | ((GsNat_GetLocalNetworkPort(sock) << 8) & 0xff00);
     buffer[19] = port >> 8;
     buffer[20] = port;
     if (negotiation->isRegistered[2] == 0) {
-        b->kind = 2;
+        b->index = 2;
         GsNat_SendDatagram(negotiation->socket, gGsNatServer2Address, 0x6cfd, b, len);
     }
     negotiation->deadline = Gs_GetMilliseconds() + 0x1f4;

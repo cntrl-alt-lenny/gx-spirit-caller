@@ -1,6 +1,5 @@
+#include "../game/ov004_setup_state.h"
 #include "ov004_wifi.h"
-
-extern u8 gOv004_AossFound;
 
 void Ov004_CancelAossSearch(void) {
     Ov004_StopSound();

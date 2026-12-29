@@ -1,3 +1,4 @@
+#include "game/ov002_effect.h"
 #include "game/ov002_ai_cards.h"
 #include "game/ov002_command_ids.h"
 #include "game/ov002_events.h"
@@ -8,17 +9,7 @@
 
 #include "game/ov002_duel.h"
 
-struct Payload {
-    u32 copy : 9;
-    u32 player : 1;
-    u32 index : 4;
-    u32 wasInAttackPosition : 1;
-    u32 faceUp : 1;
-    u32 other : 1;
-    u32 zero : 1;
-    u32 rest : 14;
-};
-union PayloadWord { struct Payload b; u32 bits; };
+union PayloadWord { Ov002SummonEvent b; u32 bits; };
 
 extern int Card_GetFlipKind(int id);
 extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effectKey,
@@ -37,13 +28,13 @@ int Ov002_QueueChangePosition(int player, int idx, int toggleFace, int minFlipKi
         wasFaceUp = gOv002_Duel.players[player & 1].slots[idx].faceUp;
         wasInAttackPosition = battlePosition == 0;
         payload.b.player = player;
-        payload.b.index = idx;
-        payload.b.wasInAttackPosition = wasInAttackPosition;
+        payload.b.slot = idx;
+        payload.b.position = wasInAttackPosition;
         payload.b.faceUp = wasFaceUp ^ toggleFace;
         payload.b.copy = gOv002_Duel.players[player & 1].slots[idx].card.index * 2 +
                 gOv002_Duel.players[player & 1].slots[idx].card.player;
-        payload.b.other = other;
-        payload.b.zero = 0;
+        payload.b.opposingSide = other;
+        payload.b.flag17 = 0;
         if (minFlipKind != 0) minFlipKind = minFlipKind <= Card_GetFlipKind(id);
         Ov002_QueueCommand((player ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_CHANGE_POSITION, idx,
                 toggleFace, sourceId == 0);
@@ -79,7 +70,7 @@ int Ov002_QueueChangePosition(int player, int idx, int toggleFace, int minFlipKi
                     Ov002Node *node = &gOv002_Duel.nodes[current];
                     current = node->next;
                     if (node->kind < 6 && node->pair == GUARD_PENALTY)
-                        Ov002_AddPlayerEffect(node->value, GUARD_PENALTY, 1, 0);
+                        Ov002_QueueAddPlayerEffect(node->value, GUARD_PENALTY, 1, 0);
                 } while (current != 0);
             }
             Ov002_QueueRemoveSlotEffect(player, idx, GUARD_PENALTY, 1);

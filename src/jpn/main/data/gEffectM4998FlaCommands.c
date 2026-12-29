@@ -1,7 +1,6 @@
+#include "../../game/effect_scripts.h"
+#include "../../game/script_assets.h"
 #include "../../game/script_commands.h"
-
-extern int gEffectM4998FlaStop;
-extern ScriptModelData gEffectModelData[];
 
 u32 gEffectM4998FlaCommands[] = {
     SC_WAIT(OPERAND_NUMBER, 40),

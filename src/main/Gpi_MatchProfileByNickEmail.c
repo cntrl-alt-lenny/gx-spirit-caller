@@ -1,19 +1,13 @@
+#include "game/profile_replies.h"
 #include "game/buddy_profiles.h"
 #include <runtime/string_compare.h>
 #include "game/buddy_service.h"
 #include "game/types.h"
 
-typedef struct {
-    char *nick;
-    char *email;
-    GpProfile **out;
-    int isFound;
-} NickSearch;
-
 /* A GpProfileVisitor: returns 0, which ends the visit, for the profile with the nick and e-mail
- * address of the NickSearch. */
+ * address of the GpNickSearch. */
 int Gpi_MatchProfileByNickEmail(GpConnection **connection, GpProfile *profile, void *arg) {
-    NickSearch *search = arg;
+    GpNickSearch *search = arg;
     GpProfileInfo *info = profile->info;
 
     if (info != 0 && strcmp((u8 *)search->nick, (u8 *)info->nick) == 0

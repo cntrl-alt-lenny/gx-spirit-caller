@@ -1,23 +1,12 @@
 #include <nitro/fs_inner.h>
 #include "game/file_system.h"
 
-typedef struct {
-    FsQueueLink link;
-    FSArchive *archive;
-    int pad0c[9];
-    FsDirPosition start;
-    const unsigned char *name;
-    int isDirectory;
-    void *result;
-} PathRequest;
-
 static inline int has_flag(FSArchive *archive) {
     return (archive->flags & FS_ARCHIVE_LOADED) ? 1 : 0;
 }
 
 /* A leading slash selects the root. A short name followed by a colon selects an archive. */
 int FSi_FindPath(FsFile *file, const unsigned char *name, void *fileId, FsDirPosition *dir) {
-    PathRequest *request = (PathRequest *)file;
     FsDirPosition path;
     int i;
     FSArchive *archive;
@@ -54,15 +43,15 @@ int FSi_FindPath(FsFile *file, const unsigned char *name, void *fileId, FsDirPos
             }
         }
     }
-    request->archive = path.archive;
-    request->name = name;
-    request->start = path;
+    file->archive = path.archive;
+    file->arg.find.path = name;
+    file->arg.find.start = path;
     if (dir != 0) {
-        request->isDirectory = 1;
-        request->result = dir;
+        file->arg.find.directory = 1;
+        file->arg.find.out = dir;
     } else {
-        request->isDirectory = 0;
-        request->result = fileId;
+        file->arg.find.directory = 0;
+        file->arg.find.out = fileId;
     }
     return FSi_SendCommand(file, FS_COMMAND_FIND_PATH);
 }

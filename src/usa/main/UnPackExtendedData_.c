@@ -1,4 +1,5 @@
-struct G2dCellAttributes;
+#include "game/cell_attributes.h"
+
 extern void NNSi_G2dUnpackUserExCellAttrBank(struct G2dCellAttributes *p);
 
 void UnPackExtendedData_(void *p) {

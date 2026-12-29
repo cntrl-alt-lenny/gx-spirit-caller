@@ -1,3 +1,5 @@
+#include "game/ov002_list_entries.h"
+#include "game/ov002_turn.h"
 #include "game/ov002_turn_view.h"
 #include "game/ov002_chain_state.h"
 #include "game/ov002_duel.h"
@@ -20,8 +22,6 @@ struct Ov002CardWord;
 
 /* Here target 1 of the effect holds a card id, 2 and 3 one card id for each side, 4 a count. */
 typedef unsigned char u8;
-extern struct { char pad[0xb0]; u16 value; } gOv002_DuelRequestAndReply;
-extern Ov002CardWord gOv002_CardListCards[];
 extern int Card_GetDeckLimit(int id);
 extern int Card_IsSpecialSummonOnly(int card);
 extern int Card_CanSpecialSummonByEffect(int a);
@@ -46,8 +46,8 @@ int Ov002_ResolveInfernoRecklessSummon(Ov002Effect *self) {
   }
   return 0x7e;
  case 0x7f:
-  Ov002_QueueShowTargetSlot((u8)gOv002_DuelRequestAndReply.value,(u8)(gOv002_DuelRequestAndReply.value>>8));
-  self->targets[3] = Ov002_GetSlotCardId((u8)gOv002_DuelRequestAndReply.value,(u8)(gOv002_DuelRequestAndReply.value>>8));
+  Ov002_QueueShowTargetSlot((u8)gOv002_DuelRequestAndReply.reply[0],(u8)(gOv002_DuelRequestAndReply.reply[0]>>8));
+  self->targets[3] = Ov002_GetSlotCardId((u8)gOv002_DuelRequestAndReply.reply[0],(u8)(gOv002_DuelRequestAndReply.reply[0]>>8));
   return 0x7e;
  case 0x7e:
   if (Ov002_CanSpecialSummon(self->player) && Ov002_CountFreeMonsterZones(self->player) && Ov002_IsTargetStillThere(self,0,0)) {
@@ -92,7 +92,7 @@ int Ov002_ResolveInfernoRecklessSummon(Ov002Effect *self) {
    gOv002_Chain.resolveValue2++;
    return 0x7a;
   }
-  Ov002_SendDeckCardsToGraveOrRemoveById(player,self->targets[1],1,player!=self->player?1:0);
+  Ov002_SendDeckCardsToGraveOrRemoveByName(player,self->targets[1],1,player!=self->player?1:0);
   return 0x78;
  case 0x78:
   {

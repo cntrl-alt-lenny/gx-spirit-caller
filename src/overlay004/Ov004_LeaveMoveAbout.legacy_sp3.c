@@ -1,7 +1,7 @@
 #include "ov004_wifi.h"
 
 void Ov004_LeaveMoveAbout(void) {
-    if (Ov004_IsFading(UI_BOTTOM)) {
+    if (Ov004_IsFadeOrDelayRunning(UI_BOTTOM)) {
         return;
     }
     if (Ov004_IsButtonBarNotClosing() == 0) {

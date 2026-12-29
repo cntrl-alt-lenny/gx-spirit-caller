@@ -1,3 +1,6 @@
+#include "../game/ov002_board.h"
+#include "../game/ov002_duel_labels.h"
+#include "../game/ov002_strings.h"
 #include "../game/ov002_effect_areas.h"
 #include "../game/ov002_turn.h"
 #include "../game/ov002_view.h"
@@ -19,23 +22,12 @@ typedef unsigned short u16;
 #include "../game/ov002_animation.h"
 typedef Ov002EffectPoint Vec;
 typedef struct Obj Obj;
-typedef struct { Ov002PileView piles[4]; } Player;
 
 #include "../game/card_monster.h"
 #include "../game/script_objects.h"
-/* How a card is drawn in the detail view, and in the pop-up over the field. */
-typedef struct {
-    short id, kind, sub, x, y, z, tx, ty, tz, scale, pad20;
-    char pad22;
-    unsigned char frame;
-} Detail;
+
 #include "../game/ov002_summon_view.h"
 
-extern char gOv002_CardPictureNameFormat[], gOv002_SharedCardEffectPath[];
-extern char gOv002_SmallCardPictureNameFormat[]; /* Format for the numbered picture paths below. */
-extern int gOv002_Duel_DuelKind;
-extern Ov002Dialog gOv002_Dialog;
-extern Ov002BoardView gOv002_BoardView;
 extern int Script_GetCameraVectors(ScriptCamera *src, ScriptVec *, ScriptVec *,
         ScriptVec *);
 struct ScriptModel;
@@ -458,7 +450,7 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
         self->closeUpTicks = 0;
     }
     int blend, target;
-    target = Ov002_IsCursorOnOpponentCard(board);
+    target = Ov002_ShouldTreatCursorAsOpposing(board);
     blend = Ov002_GetBoardCursorAlpha(board);
     for (int n = 0; n < 2; n++) {
         int scaled = (blend * 24) >> 8;
@@ -927,7 +919,7 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
         }
     }
     {
-        Detail *detail;
+        CardMonster *detail;
         int detailId;
         void *handle;
         int flags, previousFlags;
@@ -954,7 +946,7 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
             SET(handle, 0, 0);
         } else if (face) {
             j = card->cardId;
-            detail = (Detail *)Ov002_GetCardViewInfo(self, j, 1, selected.player, selected.area);
+            detail = Ov002_GetCardViewInfo(self, j, 1, selected.player, selected.area);
             detailId = detail->id;
             flags |= 1;
             j = Card_IsToon(detailId);
@@ -980,18 +972,18 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
                 self->pendingId = detailId;
                 flags |= 256;
             } else if (ready && self->shownId == self->pendingId &&
-                    detail->kind != Script_GetSharedValue(21)) {
+                    detail->index != Script_GetSharedValue(21)) {
                 self->pendingId = detailId;
                 flags |= 256;
             }
             if (!self->cursorDelay) {
-                SET(handle, 14, detail->kind);
-                SET(handle, 15, detail->sub);
-                SET(handle, 13, detail->frame);
+                SET(handle, 14, detail->index);
+                SET(handle, 15, detail->palette);
+                SET(handle, 13, detail->tail.bytes.sub);
                 j = flags & 16;
-                SET(handle, 3, pos.x + (j ? detail->tx : detail->x));
-                SET(handle, 4, pos.y + (j ? detail->ty : detail->y));
-                SET(handle, 5, pos.z + ((j ? detail->tz : detail->z) - 6));
+                SET(handle, 3, pos.x + (j ? detail->secondX : detail->x));
+                SET(handle, 4, pos.y + (j ? detail->secondY : detail->y));
+                SET(handle, 5, pos.z + ((j ? detail->secondZ : detail->z) - 6));
                 SET(handle, 10, detail->scale);
                 self->detail = selected;
                 flags |= 512;
@@ -1046,24 +1038,24 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
     Script_SetSharedValue(2, self->mode);
     Script_SetSharedValue(3, self->step);
     /* The script receives pile counts capped at forty. */
-    Player *counts = (Player *)board->entries.piles;
+    Ov002PileView (*counts)[4] = board->entries.piles;
     for (int i = 0; i < 2; counts++, i++) {
-        j = counts->piles[1].count;
+        j = (*counts)[1].count;
         if (j > 40) {
             j = 40;
         }
         Script_SetSharedValue(i == DUEL_INFO.localPlayer ? 10 : 11, j);
-        j = counts->piles[0].count;
+        j = (*counts)[0].count;
         if (j > 40) {
             j = 40;
         }
         Script_SetSharedValue(i == DUEL_INFO.localPlayer ? 12 : 13, j);
-        j = counts->piles[2].count;
+        j = (*counts)[2].count;
         if (j > 40) {
             j = 40;
         }
         Script_SetSharedValue(i == DUEL_INFO.localPlayer ? 14 : 15, j);
-        j = counts->piles[3].count;
+        j = (*counts)[3].count;
         if (j > 40) {
             j = 40;
         }

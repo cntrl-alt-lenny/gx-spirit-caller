@@ -23,7 +23,7 @@ int Ov002_FilterRequiredSummonMonster(int player, int area, int index) {
     }
     switch (SUMMON.card) {
     case VAMPIRE_GENESIS:
-        if (Ov002_SlotMatchesCardId(player, slot, VAMPIRE_LORD)) {
+        if (Ov002_SlotMatchesCardName(player, slot, VAMPIRE_LORD)) {
             return PICK_TARGET_MASK;
         }
         break;
@@ -31,7 +31,7 @@ int Ov002_FilterRequiredSummonMonster(int player, int area, int index) {
         if (Ov002_CanSlotGoToGrave(player, slot) == 0) {
             return 0;
         }
-        if (Ov002_SlotMatchesCardId(player, slot, ELEMENTAL_HERO_BUBBLEMAN)) {
+        if (Ov002_SlotMatchesCardName(player, slot, ELEMENTAL_HERO_BUBBLEMAN)) {
             return PICK_TARGET_MASK;
         }
         break;

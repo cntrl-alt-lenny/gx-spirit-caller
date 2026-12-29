@@ -1,0 +1,1 @@
+char gGsKeyNameGameVariant[] = "gamevariant";

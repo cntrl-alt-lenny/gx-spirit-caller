@@ -6,7 +6,7 @@ int Ov006_DrawListPackName(ListPage *page) {
     int width;
 
     MIi_CpuClearFast(0, tiles + TEXT_TILES(0, 0), MAP_AT(0, 4) * TILE_SIZE);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     Text_SetSpaceWidth(&page->text, 5);
     if (gOv006_CardStore.shownNumber == 0) {
         name = GameText_Get(TEXT_ALL_CARDS);

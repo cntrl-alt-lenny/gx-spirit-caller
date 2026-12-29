@@ -1,16 +1,13 @@
+#include "../game/card_file_data.h"
+#include "../game/card_text.h"
+#include "../game/file_io.h"
 #include "../game/card_data.h"
 
 #include <nitro/fs.h>
 #include <nitro/os_cache.h>
 
-extern char gCardDescPath[];
-extern char gTextReadBuffer[];
-
 /* An open file of game/file_system.h, which cannot be included here. */
-#include "game/fs_file.h"
-
-extern int LocalizedFile_Open(void *file, const char *path);
-extern int File_Read(FsFile *file, void *dst, int length);
+#include "../game/fs_file.h"
 
 void *Card_ReadText(int card) {
     FsFile file;
@@ -26,5 +23,5 @@ void *Card_ReadText(int card) {
     File_Read(&file, gTextReadBuffer, length);
     FS_CloseFile(&file);
 
-    return gTextReadBuffer;
+    return (char *)gTextReadBuffer;
 }

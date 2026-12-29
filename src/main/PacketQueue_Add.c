@@ -1,15 +1,11 @@
 /* When the tail runs out of space, mark the gap and try the start of the buffer. */
+#include "game/packet_queue_header.h"
 #include <nitro/os_irq.h>
 
 /* Copy the payload after the header. */
 extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
 
 #include "game/packet_queue.h"
-
-typedef struct {
-    unsigned char type, wrap;
-    unsigned short length;
-} PacketHeader;
 
 int PacketQueue_Add(PacketQueue *queue, int type, const void *src, unsigned int length) {
     int irq, result;

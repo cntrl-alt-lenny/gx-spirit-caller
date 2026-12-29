@@ -1,10 +1,10 @@
 /* The second byte of the connection data identifies the player. */
 
+#include "game/dwc_session.h"
+#include "game/dwc_slots.h"
 #include "game/datagrams.h"
 
 struct Gt2Connection;
-extern void *gDwcControl;      /* global pointer; only tested for NULL */
-extern struct Gt2Connection *gDwcConnectionSlots[32];
 
 struct Gt2Connection *Dwc_FindPlayerConnection(int key) {
     int i;

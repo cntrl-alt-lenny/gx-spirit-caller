@@ -1,4 +1,5 @@
 #include "../game/ov022_core.h"
+#include "../game/ov022_message_table.h"
 
 /* Third step: from black to the pictures. Then measures the message, a space being 8 pixels. */
 int Ov022_FadeInGameOver(void) {
@@ -35,10 +36,10 @@ int Ov022_FadeInGameOver(void) {
         gOv022_Allocator.gameOver.fadeLength = 0;
         gOv022_Allocator.gameOver.timer = 0;
         REG_DISPCNT = (REG_DISPCNT & ~PLANES_MASK) | PLANES(PLANE_BG0 | PLANE_OBJ);
-        length = gOv022_MessageLengths[gSave.language].length;
+        length = MESSAGE_LENGTH_AT(gSave.language);
         game->messageWidth = 0;
         for (i = 0; i < length; i++) {
-            letter = gOv022_Messages[gSave.language].letters[i];
+            letter = MESSAGE_LETTERS_AT(gSave.language)[i];
             if (letter == SPACE) {
                 game->messageWidth += 8;
             } else {

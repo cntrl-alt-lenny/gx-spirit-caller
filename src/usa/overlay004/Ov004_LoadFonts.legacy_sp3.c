@@ -1,7 +1,6 @@
+#include "../game/ov004_strings.h"
 #include "../game/font_drawing.h"
 #include "ov004_wifi.h"
-
-extern char *gOv004_FontPaths[];
 
 void Ov004_LoadFonts(void) {
     TextWork *work;

@@ -9,4 +9,6 @@ typedef struct DeckCards {
     u16 cards[80], side[15], fusion[31];
 } DeckCards;                        /* 0x108 bytes */
 
+extern DeckCards gDuelDecks[2];    /* gSharedState.decks */
+
 #endif /* GAME_DECK_CARDS_H_ */

@@ -1,5 +1,6 @@
 /* The player on the upper screen of the closet: five sprite sets on top of each other, and beside
  * them the texts. */
+#include "../game/ov005_core.h"
 #include "../game/ov017_core.h"
 
 SpriteFiles gOv017_PathBuffers = {
@@ -18,10 +19,6 @@ SpriteFiles gOv017_PathBuffers = {
 #define DECK_COLUMNS 20
 
 #define TEXT_LABELS (TEXT_NAME - 10)    /* the code counts from 10 */
-
-typedef struct {
-    int y[8];
-} FloatOffsets;
 
 /* Draws the upper screen and loads the sprites of the player, from what is saved. */
 int Ov017_InitPlayer(ClosetPlayer *player) {
@@ -112,7 +109,7 @@ int Ov017_InitPlayer(ClosetPlayer *player) {
     MIi_CpuCopyFast(colours, BG_PALETTE(1), PALETTE_SIZE);
 
     line = G2_GetBG1ScrPtr() + MAP_AT(16, 5);
-    Text_SetLanguage(gSave.nameLanguage);
+    Text_SetWidthModeForLanguage(gSave.nameLanguage);
     Text_InitArea(&gTextState, NAME_COLUMNS, 2);
     Text_DrawWithOutline(&gTextState, gSave.name, G2_GetBG1CharPtr() + NAME_TILE * TILE_SIZE, 2,
         1, 12);
@@ -126,7 +123,7 @@ int Ov017_InitPlayer(ClosetPlayer *player) {
 
     margin = 0;
     line = G2_GetBG1ScrPtr() + MAP_AT(13, 10);
-    Text_SetLanguage(gSave.namedDeck.language);
+    Text_SetWidthModeForLanguage(gSave.namedDeck.language);
     Text_InitArea(&gTextState, DECK_COLUMNS, 2);
     k = 144 - Text_GetWidth(gSave.namedDeck.name, 12);
     if (k >= 20) {
@@ -168,7 +165,7 @@ int Ov017_InitPlayer(ClosetPlayer *player) {
     player->spirit = (value & LOOKS_SPIRIT) >> LOOKS_SPIRIT_SHIFT;
 
     line = G2_GetBG1ScrPtr() + MAP_AT(13, 15);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     Ov017_DrawTitle(player);
     tile = TITLE_TILE;
     for (i = 0; i < 2; i++) {
@@ -213,7 +210,7 @@ int Ov017_InitPlayer(ClosetPlayer *player) {
 }
 
 /* Saves what the player wears now and frees the sprites. */
-int Ov017_SavePlayer(ClosetPlayer *player) {
+int Ov017_SaveLooksAndFreePlayerGraphics(ClosetPlayer *player) {
     u32 looks;
     FigureSprites *part;
     int i;
@@ -291,7 +288,7 @@ int Ov017_AddPlayerSprites(ClosetPlayer *player) {
     y = player->spiritY;
     {
         int phase = (gSharedState.frame >> 3) & 7;
-        FloatOffsets offsets = *(const FloatOffsets *)gOv017_FloatOffsets;
+        PortraitOffsets offsets = *(const PortraitOffsets *)gOv017_FloatOffsets;
 
         y += offsets.y[phase];
         position[0] = FX(x);

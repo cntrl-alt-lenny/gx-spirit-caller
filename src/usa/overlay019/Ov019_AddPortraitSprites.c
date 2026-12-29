@@ -1,8 +1,5 @@
+#include "../game/ov005_core.h"
 #include "../game/ov019_core.h"
-
-typedef struct {
-    int y[8];
-} FloatOffsets;
 
 /* Adds the portrait, which has three layers, and a spirit that floats up and down beside it. */
 int Ov019_AddPortraitSprites(DuelistInfo *info) {
@@ -18,7 +15,7 @@ int Ov019_AddPortraitSprites(DuelistInfo *info) {
         SpriteList_AddCell(ENGINE_MAIN, info->portrait.sprites[2]->cell, position, 0, 0, 0, 4, 3,
             PORTRAIT_PICTURE_OFFSET, EXTENDED_PALETTE_SIZE, 0, 0);
         if (Ov019_HasSpirit(info, Ov019_GetPortrait(info))) {
-            FloatOffsets offsets = *(const FloatOffsets *)gOv019_FloatOffsets;
+            PortraitOffsets offsets = *(const PortraitOffsets *)gOv019_FloatOffsets;
             int lower = 0;
 
             if (Ov019_GetPortrait(info) == DUELIST_CHAZZ_2) {

@@ -1,3 +1,4 @@
+#include "../game/cartridge_state.h"
 #include "../game/pxi_callbacks.h"
 #include "../game/card_service.h"
 #include <nitro/mi.h>
@@ -9,7 +10,6 @@
 #define BOOT_WITHOUT_CARD 2
 #define CARD_FIFO_TAG 11
 
-extern char gCartridgeRomOffset[];    /* the end of gCartridgeState, so of the thread's stack */
 extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
 
 static inline void FillMem(void *dst, unsigned int value, unsigned int size) {
@@ -36,7 +36,7 @@ void CARDi_InitCommon(void) {
     InitQueue(&service->lockQueue);
     InitQueue(&service->busyQueue);
     service->taskPriority = 4;
-    OS_CreateThread(&service->taskThread, CARDi_TaskThread, 0, gCartridgeRomOffset,
+    OS_CreateThread(&service->taskThread, CARDi_TaskThread, 0, &gCartridgeRomOffset,
         sizeof(service->taskStack), service->taskPriority);
     OS_WakeupThreadDirect(&service->taskThread);
     PXI_SetFifoRecvCallback(CARD_FIFO_TAG, (void (*)(int, unsigned int, int))CARDi_OnFifoRecv);

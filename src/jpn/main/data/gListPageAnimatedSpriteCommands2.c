@@ -1,7 +1,6 @@
+#include "../../game/list_scripts.h"
 #include "../../game/script_assets.h"
 #include "../../game/script_commands.h"
-
-extern int gListPageAnimatedSpriteReset;
 
 u32 gListPageAnimatedSpriteCommands2[26] = {
     SC_WAIT_UNTIL(OPERAND_NUMBER, SC_BITS_SET, 32, 0x1),

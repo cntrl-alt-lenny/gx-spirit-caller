@@ -1,7 +1,6 @@
+#include "../../game/duel_scripts.h"
 #include "../../game/script_assets.h"
 #include "../../game/script_commands.h"
-
-extern u32 gDuelEffectsMainBillboardMeshCommands[];
 
 u32 gDuelEffectsMainModelCommands1[] = {
     SC_SET(32, 0),

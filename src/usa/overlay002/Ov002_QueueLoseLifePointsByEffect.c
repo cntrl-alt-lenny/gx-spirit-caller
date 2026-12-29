@@ -7,13 +7,9 @@
 #include "../game/ov002_slot_effects.h"
 
 typedef unsigned short u16;
-typedef union {
-    unsigned int packed;
-    struct { unsigned int amount:16; unsigned int side:1; unsigned int unused:15; } bits;
-} Event;
 int Ov002_QueueLoseLifePointsByEffect(int side, int amount, int check, int card) {
     int playerBit;
-    Event event;
+    Ov002LifePointEvent event;
     if (amount == 0) return 0;
     if (check != 0) {
         if (Ov002_SlotHasEffect(side, PLAYER_EFFECTS, HALLOWED_LIFE_BARRIER) != 0) return 0;

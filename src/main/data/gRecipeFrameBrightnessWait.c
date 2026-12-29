@@ -1,6 +1,6 @@
+#include "game/list_scripts.h"
 #include "game/script_commands.h"
 
-extern u32 gRecipeFrameBrightnessLoop[];
 #include "game/script_fragments.h"
 
 u32 gRecipeFrameBrightnessWait[15] = {

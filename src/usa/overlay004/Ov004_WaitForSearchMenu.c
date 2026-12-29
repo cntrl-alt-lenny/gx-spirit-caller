@@ -39,7 +39,7 @@ void Ov004_WaitForSearchMenu(WifiTask *task) {
             SetState(task, WIFI_NO_FRIENDS);
         }
     } else if (scene->chosen == SEARCH_MENU_DECK) {
-        SetState(task, WIFI_LEAVE_FOR_DUEL);
+        SetState(task, WIFI_LEAVE_FOR_DUEL_OR_DECK);
     }
     if (scene->chosen < 0) {
         SetState(task, WIFI_ASK_TO_DISCONNECT);

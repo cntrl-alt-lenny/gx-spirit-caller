@@ -78,15 +78,15 @@ typedef struct WifiSession {
     WifiBuddyCallback buddyCallback;        /* 0xec8: a friend has accepted too */
     WifiClosedCallback closedCallback;      /* 0xecc: a connection was closed */
     WifiFriendRemovedCallback friendRemovedCallback;    /* 0xed0 */
-    int (*unkEd4)(void);                    /* 0xed4: overlay 4 sets one; no caller known */
+    int (*valueCallback)(void);
     WifiRatingCallback ratingCallback;      /* 0xed8: how well a candidate fits */
     WifiFriendStatusCallback friendStatusCallback;      /* 0xedc */
-    int (*unkEe0)(int, int, int, int);      /* 0xee0 */
+    int (*secondFriendCallback)(int, int, int, int);
     WifiLoginCallback loginCallback;        /* 0xee4 */
     WifiMatchCallback matchCallback;        /* 0xee8: a search for strangers has ended */
     WifiFriendMatchCallback friendMatchCallback;        /* 0xeec: hosting or joining */
     WifiNewPlayerCallback newPlayerCallback;            /* 0xef0 */
-    void (*unkEf4)(int, int);               /* 0xef4 */
+    void (*firstFriendCallback)(int, int);
     int unkEf8;
     void (*matchClosedCallback)(void);      /* 0xefc: the host takes no new players now */
     WifiFriendUpdateCallback friendUpdateCallback;      /* 0xf00 */
@@ -232,7 +232,7 @@ extern unsigned int Wifi_PackSendQueue(LinkSendList *list, unsigned char *dst, u
 typedef struct LinkTask {
     TaskNode node;
     int isStopRequested;                    /* 0x30 */
-    int unk34;                              /* 1: the last step ran in a match */
+    int wasMatchConnected;
     int sendSize;                           /* 0x38: bytes in sendBuffer */
     int pendingMask;                        /* 0x3c: players that have not been sent it */
     unsigned char sendBuffer[LINK_BUFFER_SIZE];     /* 0x40 */
@@ -263,10 +263,13 @@ extern unsigned short Link_ReadStoredPlayerId(LinkWireless *wireless);
 
 extern void Wifi_UpdateFriendWatch(FriendWatch *watch, DwcRecord *friends, int friendCount,
                                    int stateMask);
-extern int Wifi_FindEntryIndexByByteKey(FriendWatch *watch, int friendIndex);  /* its status entry, or -1 */
+extern int Wifi_FindFriendStatusIndex(FriendWatch *watch, int friendIndex);  /* its status entry, or -1 */
 extern int Wifi_ReadFriendStatus(FriendWatch *watch, FriendStatus *status, FriendDetails *details,
                          DwcRecord *friendRecord, int stateMask);
 extern void Wifi_RefreshFriendStatus(FriendWatch *watch, DwcRecord *friends, int friendCount,
                           int friendIndex, int stateMask);
+
+extern LinkTask *gWifiLinkTask;
+extern WifiSession *gWifiSession;
 
 #endif /* GAME_WIFI_SESSION_H_ */

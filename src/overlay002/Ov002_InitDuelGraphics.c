@@ -1,3 +1,4 @@
+#include "game/ov002_card_work.h"
 #include "game/save.h"
 #include "game/ov002_oam.h"
 #include <nitro/gx.h>
@@ -21,8 +22,6 @@ extern void Object3d_Init(int count);
 extern int TextureVram_Init(u16 textureBanks, u16 paletteBanks, u32 compressedEnd,
         u32 compressedStart, u32 paletteStart);
 extern void Card_ClearNewMarks(void);
-extern struct CardFiles gOv002_CardDataWork;
-extern struct MonsterPictures gOv002_MonsterPictureWork;
 
 int Ov002_InitDuelGraphics(void) {
     *(volatile u16 *)0x04000304 |= 0x8000;
@@ -56,7 +55,7 @@ int Ov002_InitDuelGraphics(void) {
     NNS_G2dGetNewOamManagerInstance(&gOv002_DuelSpriteOamManager, 0, 0x80, 0, 0x20, 0);
     NNS_G2dGetNewOamManagerInstance(&gOv002_BoardOamManager, 0, 0x80, 0, 0x20, 1);
     Text_LoadHalfWidthFonts(0x24);
-    Text_SetLanguage(gSave.language);
+    Text_SetWidthModeForLanguage(gSave.language);
     CardData_SetWork(&gOv002_CardDataWork);
     CardData_Load(gSave.language);
     MonsterPicture_SetWork(&gOv002_MonsterPictureWork);

@@ -5,12 +5,12 @@
 #include "ov002_effect.h"
 
 int Ov002_ResolveDelayedFusionFromDeck(Ov002Effect *effect, Ov002Effect *previous);
-int Ov002_ResolveEquipGraveMonsterWithLink13(Ov002Effect *effect);
+int Ov002_ResolveEquipGraveMonsterWithCaptureLink(Ov002Effect *effect);
 int Ov002_ResolveEquipSelfOrChangeLifePoints(Ov002Effect *effect, Ov002Effect *previous);
 int Ov002_ResolveEquipTarget(Ov002Effect *effect, Ov002Effect *unusedContext);
 int Ov002_ResolveFusionSummon(Ov002Effect *effect, Ov002Effect *previous);
 int Ov002_ResolveNegateAndDestroySummon(Ov002Effect *effect);
-int Ov002_ResolveReviveBothOnKindTwo(Ov002Effect *effect, Ov002Effect *previous);
+int Ov002_ResolveReviveBothOnOffFieldTrigger(Ov002Effect *effect, Ov002Effect *previous);
 int Ov002_ResolveReviveCompleteMaterialGroup(Ov002Effect *effect);
 int Ov002_ResolveReviveEligibleGroupMembers(Ov002Effect *effect, Ov002Effect *context);
 int Ov002_ResolveReviveForBothPlayers(Ov002Effect *effect, Ov002Effect *unusedPrevious);

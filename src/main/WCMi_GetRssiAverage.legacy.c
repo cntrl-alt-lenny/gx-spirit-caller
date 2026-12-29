@@ -1,7 +1,5 @@
+#include "game/wcm_state.h"
 #include "game/wireless_scan.h"
-
-extern unsigned char gWcmRssiRingIndex;
-extern unsigned char gWcmRssiHistory[];
 
 int WCMi_GetRssiAverage(void) {
     int sum = 0;

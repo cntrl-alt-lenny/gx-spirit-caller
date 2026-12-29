@@ -1,8 +1,5 @@
+#include "../../game/text_formats.h"
 #include "../../game/time_formats.h"
-
-extern char gTimeEmptyText[], gTime24HourFormat[], gTimeAmPmNames[];
-extern char gTimeDateFormat[], gTime12HourFormat[], gTimeDateTimeFormat[];
-extern char gTimeWeekdayNames[], gTimeMonthNames[];
 
 /* Printable ASCII in code order, starting at space. Punctuation precedes digits,
  * then each upper-case letter precedes its lower-case form. The grave accent has weight 0. */

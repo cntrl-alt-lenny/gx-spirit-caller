@@ -14,7 +14,7 @@ void Ov000_DrawName(char *name) {
         }
         memory = (int)Layer_GetTiles(LAYER_DB_BG3);
         Text_InitArea(&window->nameState, 12, 3);
-        Text_SetLanguage(gSave.language);
+        Text_SetWidthModeForLanguage(gSave.language);
         Ov000_ClearName();
         Text_SetOwnColours(&window->nameState, window->nameColour, 8);
         Text_DrawOwnWithOutline(&window->nameState, name, (char *)(tiles + memory), 2, 4, 12);

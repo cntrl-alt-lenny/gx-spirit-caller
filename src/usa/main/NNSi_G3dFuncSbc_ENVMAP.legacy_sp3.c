@@ -1,3 +1,4 @@
+#include "../game/model_globals.h"
 #include "../game/model_commands.h"
 #include "../game/model_resources.h"
 #include "../game/geometry_commands.h"
@@ -6,8 +7,6 @@
 #include <nitro/fx_mtx.h>
 #include <nnsys/g3d_ge.h>
 #include "../game/library_objects.h"
-
-extern G3dGlobal gG3dGlobal;
 
 /* Environment mapping: texture coordinates from the normals, as if the model mirrored the
  * texture. */
@@ -22,9 +21,9 @@ void NNSi_G3dFuncSbc_ENVMAP(G3dRenderState *state) {
         if ((state->matResult->texImageParam & 0xc0000000) != 0x80000000) {
             state->matResult->texImageParam &= ~0xc0000000;
             state->matResult->texImageParam |= 0x80000000;
-            /* Element 1 is gG3dEnvMapTexImageParam, the next object: the original stores through the command. */
-            gG3dEnvmapTexParamCommand[1] = state->matResult->texImageParam;
-            NNS_G3dGeBufferOP_N(gG3dEnvmapTexParamCommand[0], gG3dEnvMapTexImageParam, 1);
+            /* The original addresses gG3dEnvMapTexImageParam from the preceding command. */
+            *TexImageArgument(gG3dEnvmapTexParamCommand) = state->matResult->texImageParam;
+            NNS_G3dGeBufferOP_N(gG3dEnvmapTexParamCommand[TEX_COMMAND], gG3dEnvMapTexImageParam, 1);
         }
         textureMode = 3;
         NNS_G3dGeBufferOP_N(0x10, &textureMode, 1);

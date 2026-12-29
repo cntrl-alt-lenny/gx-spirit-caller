@@ -170,7 +170,7 @@ enum {
     GP_CALLBACK_COUNT
 };
 
-/* GpQueuedCallback.kind: 2, 3, 4, 7, 8 and 9 tell Gpi_InvokeCallback which blocks to free with
+/* GpQueuedCallback.kind: 2, 3, 4, 7, 8 and 9 tell Gpi_InvokeAndFreeQueuedCallback which blocks to free with
  * the answer; kind 1 is also called while another operation is waited for. */
 enum {
     CALLBACK_PLAIN = 0,
@@ -215,13 +215,7 @@ typedef struct {
     void *user;
 } GpCallback;
 
-/* Bytes to send, or received. `buffer` has one byte more than `capacity`, for a final zero. */
-typedef struct GpBuffer {
-    char *buffer;
-    int capacity;
-    int len;
-    int pos;                            /* bytes of it already sent or handled */
-} GpBuffer;                             /* 0x10 bytes */
+#include "game/profile_buffer.h"
 
 typedef struct GpOperation GpOperation;
 struct GpOperation {
@@ -534,7 +528,7 @@ int Gpi_HandleServerError(GpConnection **connection, char *line, int queueError)
 int Gpi_QueueCallback(GpConnection **connection, GpCallback callback, void *reply,
                       GpOperation *operation, int kind);
 /* Calls the function of an item, then frees the answer and the item. */
-void Gpi_InvokeCallback(GpConnection **connection, GpQueuedCallback *item);
+void Gpi_InvokeAndFreeQueuedCallback(GpConnection **connection, GpQueuedCallback *item);
 
 int Gpi_AppendString(GpConnection **connection, GpBuffer *buffer, char *text);
 int Gpi_AppendInt(GpConnection **connection, GpBuffer *buffer, int value);

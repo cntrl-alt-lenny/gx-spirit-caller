@@ -6,9 +6,9 @@ void NNSi_SndPlayerPause(SndSeqPlayer *player, int paused) {
     if (player == 0) {
         return;
     }
-    if (paused == player->unk2e) {
+    if (paused == player->paused) {
         return;
     }
     SND_PauseSeq(player->playerNo, paused);
-    player->unk2e = paused;
+    player->paused = paused;
 }

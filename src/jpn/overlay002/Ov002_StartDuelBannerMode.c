@@ -1,9 +1,7 @@
+#include "../game/ov002_strings.h"
 #include "../game/ov002_tables.h"
 #include "../game/ov002_view.h"
 #include "../game/scene2d.h"
-
-extern char gOv002_BannerPicturePathFormat[];      /* path format that takes such a name */
-extern char gOv002_LevelUpBannerPath[];      /* path of the level-up graphics */
 
 /* Starts a banner from its first step. index is the picture for BANNER_PICTURE, the phase for
  * BANNER_PHASE and the player for BANNER_NEXT_TURN. */

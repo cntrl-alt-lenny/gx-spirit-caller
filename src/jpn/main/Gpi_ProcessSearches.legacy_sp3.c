@@ -1,7 +1,7 @@
+#include "../game/profile_text.h"
+#include "../game/profile_search_text.h"
 #include "../game/buddy_profiles.h"
 #include "../game/buddy_service.h"
-
-extern char gGpiOutOfMemoryText[], gGpiSearchIndexAssertText[], gGpiSearchFileName[];
 
 /* One step of each search that is neither done nor being processed already. */
 int Gpi_ProcessSearches(GpConnection **connection) {

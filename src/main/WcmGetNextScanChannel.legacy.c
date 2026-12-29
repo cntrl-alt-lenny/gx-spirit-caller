@@ -1,7 +1,6 @@
+#include "game/wcm_state.h"
 #include "game/wireless_scan.h"
 #include "game/library_objects.h"
-
-extern WcmWork *gWcmWork;
 
 /* Search channels 1 to 13 after the previous channel. With no bit set, wrap to the
  * first channel tried. */

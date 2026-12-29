@@ -1,3 +1,4 @@
+#include "game/ov002_card_word.h"
 #include "game/ov002_decision_cards.h"
 #include "game/ov002_effect_cards.h"
 #include "game/ov002_effect.h"
@@ -12,7 +13,7 @@
 #include "game/ov002_slot_stats.h"
 
 typedef unsigned short u16;
-struct Card { unsigned int pad:21; unsigned int flag:1; unsigned int rest:10; };
+
 extern unsigned int Card_GetType(int id);
 extern int Card_IsEffectMonster(int id);
 extern int Card_GetFlipKind(int id);
@@ -60,13 +61,13 @@ int Ov002_IsCardEffectNegated(Ov002Effect *self) {
                     return 1;
         }
         if (loc != 0x1000) {
-            if (((struct Card *)Ov002_GetCardWord((unsigned char)loc,(unsigned char)((u16)loc >> 8),(u16)(loc >> 16)))->flag) return 1;
+            if (((Ov002CardWord *)Ov002_GetCardWord((unsigned char)loc,(unsigned char)((u16)loc >> 8),(u16)(loc >> 16)))->used) return 1;
         }
     } else {
         if (Card_GetType(self->id) == 0x17) {
             unsigned int other = Ov002_FindCard(self->copy);
             if (other != 0x1000) {
-                if (((struct Card *)Ov002_GetCardWord((unsigned char)other,(unsigned char)((u16)other >> 8),(u16)(other >> 16)))->flag) return 1;
+                if (((Ov002CardWord *)Ov002_GetCardWord((unsigned char)other,(unsigned char)((u16)other >> 8),(u16)(other >> 16)))->used) return 1;
             }
         }
     }
@@ -95,6 +96,4 @@ int Ov002_IsCardEffectNegated(Ov002Effect *self) {
     }
     return 0;
 }
-
-
 

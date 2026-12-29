@@ -1,15 +1,9 @@
+#include "game/effect_scripts.h"
+#include "game/script_assets.h"
 #include "game/sprite_scripts.h"
 #include "game/script_commands.h"
 
 #include "game/script_fragments.h"
-extern u32 gEffectE0013ModelCommands1[];
-extern u32 gEffectE0013ModelCommands2[];
-extern u32 gEffectE0013ModelCommands3[];
-extern u32 gEffectE0013ModelCommands4[];
-extern u32 gEffectE0013ModelCommands5[];
-extern u32 gEffectE0013ModelCommands6[];
-extern u32 gEffectE0013ValueSplitCommands[];
-extern ScriptModelData gEffectModelData[];
 
 SpriteScript_020cfd10 gEffectE0013Script = {
     SCRIPT_BEGIN,

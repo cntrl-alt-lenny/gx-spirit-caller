@@ -8,6 +8,6 @@
  */
 
 int Ov002_ResolveHieroglyphLithograph(Ov002Effect *self) {
-    Ov002_AddPlayerEffect(self->player, self->id, 5, 0);
+    Ov002_QueueAddPlayerEffect(self->player, self->id, 5, 0);
     return 0;
 }

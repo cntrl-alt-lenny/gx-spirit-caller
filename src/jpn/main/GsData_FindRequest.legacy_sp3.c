@@ -1,7 +1,7 @@
+#include "../game/gs_requests.h"
 #include "../game/datagrams.h"
 
 struct DArray;
-extern struct DArray *gGsDataRequests;
 
 int GsData_FindRequest(int a, int b, int c) {
     int *e;

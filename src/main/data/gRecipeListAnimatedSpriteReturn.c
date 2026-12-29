@@ -1,3 +1,3 @@
-/* 4-byte scalar in .data. */
+#include "game/script_commands.h"
 
-int gRecipeListAnimatedSpriteReturn = 0x11000000;
+u32 gRecipeListAnimatedSpriteReturn[] = { SC_RETURN };

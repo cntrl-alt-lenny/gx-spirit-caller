@@ -1,7 +1,4 @@
-typedef struct ListNode {
-    struct ListNode *prev;
-    struct ListNode *next;
-} ListNode;
+#include "game/list_node.h"
 
 int List_Unlink(ListNode *node) {
     ListNode *next = node->next;

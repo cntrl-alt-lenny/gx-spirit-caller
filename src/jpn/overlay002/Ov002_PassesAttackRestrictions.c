@@ -1,6 +1,9 @@
+#include "../game/ov002_duel_bytes.h"
+#include "../game/ov002_duel_labels.h"
+#include "../game/ov002_player_fields.h"
 #include "game/ov002_decision_cards.h"
 #include "game/ov002_effect_cards.h"
-#include "../game/ov002_duel_bytes.h"
+
 #include "../game/ov002_turn_view.h"
 #include "../game/ov002_duel_info.h"
 #include "../game/ov002_core.h"
@@ -14,21 +17,14 @@
 
 #include "../game/ov002_card_word.h"
 
-/* Use byte labels here to keep the original order of the player and slot loads. */
-typedef struct { Ov002CardWord card; char rest[16]; } AttackSlot;
 #define LOCAL_PLAYER gOv002_DuelInfo.localPlayer
 #define ACTION_BLOCK_REASON data_ov002_022d008c.actionBlockReason
 #define PLAYER_OFFSET(p) (((p) & 1) * 0x868)
-#define SLOT_OFFSET(s) ((s) * (int)sizeof(AttackSlot))
+#define SLOT_OFFSET(s) ((s) * (int)sizeof(Ov002Slot))
 #define COPY(word) ((word).index * 2 + (word).player)
 
 /* Shown as the reason the card cannot attack. */
 enum { MESSAGE_ATTACK_PROHIBITED = 0x10, MESSAGE_CANNOT_ATTACK = 0x13 };
-
-extern char gOv002_HandCounts[];
-extern char gOv002_Duel_DeckCount[];
-extern char gOv002_Duel_SlotCounter[];
-extern char gOv002_Duel_FieldZoneCounter[];      /* the counter of the first player's field spell zone */
 
 /* The flags and counter loads need the player and slot offsets in this order. */
 #define SLOT_FLAGS (*(u32 *)(flags + slotOffset))
@@ -55,10 +51,10 @@ int Ov002_PassesAttackRestrictions(int player, int slot, int declaring) {
         return 0;
     }
     if (Ov002_CountActiveCardsOf(player, ULTIMATE_TYRANNO, -1)) {
-        if (id != ULTIMATE_TYRANNO || *(int *)(gOv002_Duel_SlotCounter + row + slotOffset) == 0) {
+        if (id != ULTIMATE_TYRANNO || *(int *)((char *)gOv002_Duel_SlotCounter + row + slotOffset) == 0) {
             int i;
             char *p = gOv002_Duel + row;
-            for (i = 0; i <= LAST_MONSTER_SLOT; i++, p += sizeof(AttackSlot)) {
+            for (i = 0; i <= LAST_MONSTER_SLOT; i++, p += sizeof(Ov002Slot)) {
                 if (i != slot && Ov002_GetSlotCardId(player, i) == ULTIMATE_TYRANNO &&
                         *(int *)(p + 0x3c) != 0) FAIL;
             }
@@ -92,7 +88,7 @@ int Ov002_PassesAttackRestrictions(int player, int slot, int declaring) {
     if (Ov002_CountActiveCards(THE_DARK_DOOR)) {
         int copy = Ov002_GetSlotEffectValue(player, PLAYER_EFFECTS, THE_DARK_DOOR);
         if (copy >= 0 &&
-                copy != COPY(((AttackSlot *)(gOv002_Duel + row +
+                copy != COPY(((Ov002Slot *)(gOv002_Duel + row +
                         0x30 + slotOffset))->card)) FAIL;
     }
     if (Ov002_CountEnabledSlotLinksById(player, slot, 0x1280)) FAIL;
@@ -115,8 +111,8 @@ int Ov002_PassesAttackRestrictions(int player, int slot, int declaring) {
     if (Ov002_SlotHasEffect(player, PLAYER_EFFECTS, DIFFUSION_WAVE_MOTION) &&
             !Ov002_SlotHasEffect(player, slot, DIFFUSION_WAVE_MOTION)) FAIL;
     if (Ov002_SlotHasEffect(player, PLAYER_EFFECTS, FEATHER_SHOT)) {
-        AttackSlot *slots = (AttackSlot *)(gOv002_Duel + row + 0x30);
-        if (COPY(((AttackSlot *)((char *)slots + slotOffset))->card) !=
+        Ov002Slot *slots = (Ov002Slot *)(gOv002_Duel + row + 0x30);
+        if (COPY(((Ov002Slot *)((char *)slots + slotOffset))->card) !=
                 Ov002_GetSlotEffectValue(player, PLAYER_EFFECTS, FEATHER_SHOT)) FAIL;
     }
     if (Ov002_SlotHasEffectKind(player, PLAYER_EFFECTS, 0x1a02, 2)) FAIL;
@@ -148,7 +144,7 @@ int Ov002_PassesAttackRestrictions(int player, int slot, int declaring) {
     case 0x1622:
         if (effectsOn) {
             if (Ov002_CountFieldCardsIncludingBattle(player) > 1) FAIL;
-            if (*(int *)(gOv002_HandCounts + row) == 0) {
+            if (*(int *)((char *)gOv002_HandCounts + row) == 0) {
                 break;
             }
             FAIL;
@@ -156,7 +152,7 @@ int Ov002_PassesAttackRestrictions(int player, int slot, int declaring) {
         break;
     case METAL_REFLECT_SLIME:
     case METAL_FIEND_TOKEN:
-        if (id == ((AttackSlot *)(gOv002_Duel + row + 0x30 + slotOffset))->card.id) FAIL;
+        if (id == ((Ov002Slot *)(gOv002_Duel + row + 0x30 + slotOffset))->card.id) FAIL;
         break;
     case CHAOS_SORCERER:
     case BLACK_LUSTER_SOLDIER_ENVOY_OF_THE_BEGINNING:
@@ -251,7 +247,7 @@ int Ov002_PassesAttackRestrictions(int player, int slot, int declaring) {
         }
         if (otherSpellImmune <= 0) {
             int cards = Ov002_CountActiveCardsOf(opponent, GRAVEKEEPERS_SERVANT, -1);
-            if (*(u32 *)(gOv002_Duel_DeckCount + row) < cards) FAIL;
+            if (*(u32 *)((char *)gOv002_Duel_DeckCount + row) < cards) FAIL;
         }
         {
             int tolls = Ov002_CountActiveCardsExceptSides(TOLL, player, spellImmunity);

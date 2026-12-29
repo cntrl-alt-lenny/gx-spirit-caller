@@ -1,13 +1,7 @@
+#include "game/script_assets.h"
+#include "game/duel_scripts.h"
 #include "game/script_commands.h"
 #include "game/script_jumps.h"
-
-extern ScriptModelData gDuelModelData[];
-extern u32 gDuelEffectsMainModel53_Row103[];
-extern u32 gDuelEffectsMainModel53_Row105[];
-extern u32 gDuelEffectsMainModel53_Rows18_21_24[];
-extern u32 gDuelEffectsMainModel53_Row98[];
-extern u32 gDuelEffectsMainModel53_Rows39And70[];
-extern int gDuelEffectsMainModel53_Stop;
 
 u32 gDuelEffectsMainModel53Commands[] = {
     SC_CALL(gDuelEffectsMainModel53_Select),

@@ -1,11 +1,5 @@
 #include "../game/ov016_core.h"
 
-/* The original reaches friendsChanged from a label 0x1000 after gOv016_SceneState. */
-extern struct {
-    char pad00[0x3f4];
-    int friendsChanged;
-} data_ov016_021ba5e0;
-
 /* Erases the chosen friend: the ones behind move up. Then the rows are drawn again; without
  * friends the roster closes. */
 void Ov016_EraseFriend(Roster *roster) {

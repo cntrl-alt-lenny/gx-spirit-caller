@@ -60,7 +60,7 @@ int Ov002_RunSelectedSpecialSummon(void) {
         u16 amount;
 
         if (summon->savedCard == LAVA_GOLEM || summon->savedCard == 0x1a92) {
-            Ov002_AddPlayerEffect(summon->player, (u16)summon->card, 1, 0);
+            Ov002_QueueAddPlayerEffect(summon->player, (u16)summon->card, 1, 0);
             /* Tributes have been paid. The monster goes on the other side. */
             summon->player ^= 1;
         }

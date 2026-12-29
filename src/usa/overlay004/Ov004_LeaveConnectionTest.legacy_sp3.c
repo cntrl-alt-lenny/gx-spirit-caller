@@ -1,8 +1,7 @@
+#include "../game/ov004_setup_state.h"
 #include "../game/dwc_ap.h"
 #include "../game/dwc_backup.h"
 #include "ov004_wifi.h"
-
-extern u8 gOv004_TestSucceeded;
 
 void Ov004_LeaveConnectionTest(void) {
     WirelessSettings *settings = Ov004_GetSettings();

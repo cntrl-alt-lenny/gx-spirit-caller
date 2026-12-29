@@ -1,11 +1,10 @@
+#include "game/picture_files.h"
 #include "game/file_names.h"
 
 #include "game/card_data.h"
 #include "game/scene2d.h"
 
 #include <nitro/os_format.h>
-
-extern char gPackIndexPathFormat[], gPackNamesPathFormat[];
 
 void PackText_LoadNames(int language) {
     char paths[0x40];

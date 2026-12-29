@@ -1,3 +1,6 @@
+#include "game/ov002_duel_labels.h"
+#include "game/ov002_view.h"
+#include "game/scene2d.h"
 #include "game/ov002_duel_info.h"
 #include "game/save.h"
 #include "game/ov002_duel.h"
@@ -8,13 +11,6 @@
 #include "game/ov002_screen.h"
 #include "game/script_player.h"
 #include "game/sound_state.h"
-
-typedef struct { int index; u32 fadeStep; } State;
-typedef struct { char pad[0xb88]; int mode; u32 entry; char gap[0xc]; int result; } Duel;
-extern State gOv002_DuelScene;
-extern Duel gSharedState;
-
-extern char gSharedState_DuelInfo[];
 
 extern void VBlank_SetCallback(void (*callback)(void));
 extern void Object3d_Finish(void);
@@ -62,10 +58,10 @@ int Ov002_FinishDuelScene(void) {
     G2x_SetPlaneBrightness((volatile u16 *)0x04001050, 0x3f, -16);
     GXx_SetMasterBrightness_((u16 *)0x0400006c, 0);
     GXx_SetMasterBrightness_((u16 *)0x0400106c, 0);
-    if (gSharedState.mode == 3) {
-        u32 entry = gSharedState.entry;
+    if (gSharedState.duelType == 3) {
+        u32 entry = gSharedState.puzzle;
         gSave.puzzlesPlayed[entry >> 5] |= 1u << (entry & 31);
-        if (gSharedState.result == 1) {
+        if (gSharedState.duelResult == 1) {
             gSave.puzzlesSolved[entry >> 5] |= 1u << (entry & 31);
         }
     }

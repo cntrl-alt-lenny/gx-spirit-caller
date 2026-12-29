@@ -61,7 +61,7 @@ int Ov002_CanEffectDestroySlot(Ov002Effect *card, int side, int slot, int check)
             }
         }
         if (Card_IsDestinyHero(id) != 0) {
-            if (Ov002_CountActiveMonstersWithFlag18Of(side, DESTINY_HERO_DREADMASTER) != 0) {
+            if (Ov002_CountActiveSpecialSummonsThisTurnById(side, DESTINY_HERO_DREADMASTER) != 0) {
                 return 0;
             }
         }

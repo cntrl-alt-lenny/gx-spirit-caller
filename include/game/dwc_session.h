@@ -100,7 +100,7 @@ typedef struct DwcApContext {
     unsigned char allocated;        /* 0x08: one bit for each block */
     unsigned char currentState;     /* what DwcAp_GetState returns */
     unsigned char state;            /* 0x0a: DwcAp_GetState() when the error came (guess) */
-    unsigned char unk0b;
+    unsigned char foundAccessPoint;
     int error;                      /* 0x0c: from DwcAp_RecordError */
     int checkError;                 /* 0x10: (guess) set after the connection check */
     unsigned char networkResult;    /* result at the furthest state reached */
@@ -120,13 +120,8 @@ enum {
 
 /* A network to try: 9 of them in DwcApWork. */
 typedef struct {
-    union {
-        unsigned char unk0;
-        struct {
-            unsigned char searchState : 4; /* 1 when the search by name has found it */
-            unsigned char matchState : 4;
-        };
-    };
+    unsigned char searchState : 4; /* 1 when the search by name has found it */
+    unsigned char matchState : 4;
     unsigned char kind;             /* 0x01 */
     unsigned char unk2;
     unsigned char ssidLength;       /* 0x03 */
@@ -166,7 +161,7 @@ typedef struct DwcApWork {
     unsigned char skipNetworkCheck : 2; /* DwcLinkSettings.skipNetworkCheck */
     unsigned char hasMoreMatches : 2;
     unsigned char networkKind;      /* 0xd0d: below 6: a saved connection is in use (guess) */
-    unsigned char unkd0e;
+    unsigned char searchStateAtSelection;
     unsigned char candidate;        /* 0xd0f: the one being searched for, in candidates or,
                                      * in state 4, in found */
     unsigned char candidateCount;   /* 0xd10 */
@@ -189,7 +184,10 @@ typedef struct DwcApSocketSettings {
     int gateway;
     int dns1;
     int dns2;                       /* 0x20 */
-    int unk24[9];                   /* 0x24: gDwcApSocketSettingsDefaults has 0x1000 in the first two */
+    int unk24[2];                   /* 0x1000 each by default */
+    int mtu;
+    int streamRecvBufferSize;
+    int unk34[5];
     const char *unk48;              /* 0x48: "NINTENDO-DS" in gDwcApSocketSettingsDefaults */
     int unk4c;                      /* 0x4c: 4 in gDwcApSocketSettingsDefaults */
     int unk50[2];
@@ -227,14 +225,7 @@ enum {
     DWC_PRESENCE_HOSTING
 };
 
-typedef struct GpBuddyStatus {
-    int profileId;
-    int status;                     /* 0x004: DWC_PRESENCE_... */
-    char statusText[0x100];         /* 0x008: a host's "/SCM/4/SCN/2/VER/3" */
-    char location[0x100];           /* 0x108: the game's own text */
-    unsigned int address;
-    int port;
-} GpBuddyStatus;                    /* 0x210 bytes */
+#include "game/buddy_status.h"
 
 /* The answers to a login, to Gp_RequestProfile and to a search are in buddy_service.h. The last name
  * of a profile is the user name of the player here. */
@@ -340,8 +331,8 @@ typedef struct {
     int unk4c;
     int unk50;
     /* The game sets these to two of its functions; no call of them is known. */
-    void (*unk54)(int, int, void *, int);
-    void (*unk58)(int, int, int, int, void *);
+    void (*firstFriendCallback)(int, int, void *, int);
+    void (*secondFriendCallback)(int, int, int, int, void *);
 } DwcFriendsWork;                   /* 0x5c bytes */
 enum { DWC_FRIENDS_IDLE, DWC_FRIENDS_UPDATING, DWC_FRIENDS_UPDATED };
 
@@ -361,13 +352,8 @@ enum {
 
 /* ---- Match (gDwcMatchWork) ---- */
 
-/* One of 32 (gDwcConnectionInfos); Gt2_GetConnectionData returns it for a connection. */
-typedef struct {
-    unsigned char slot;             /* index in gDwcConnectionSlots, the table of the connections */
-    unsigned char playerId;
-    unsigned short unk2;
-    int unk4;
-} DwcPeerData;
+#include "dwc_connection_info.h"
+typedef DwcConnectionInfo DwcPeerData;
 
 /* A try to get through the routers to another player. The tag is that of the same record in
  * dwc_match.h, which cannot be included beside this header. */
@@ -406,7 +392,7 @@ typedef struct {
                                      * again for each test, so it is volatile */
     unsigned char maxPlayers;       /* 0x016: "maxplayers", without this one */
     unsigned char isReserved;       /* 0x017: a place is kept for reservedId */
-    unsigned char isReportOver;     /* 0x018: Dwc_UpdateSession is to stop the report */
+    unsigned char stopReportingRequested;
     unsigned char unk19;
     unsigned short publicPort;      /* 0x01a: of this console, as the server list sees it */
     unsigned int publicAddress;     /* 0x01c */
@@ -436,8 +422,8 @@ typedef struct {
     int profileId;                  /* 0x200: "dwc_pid", of this player */
     int requestedId;                /* 0x204: profile ID of the player asked for a match, or looked
                                      * for in the server list */
-    int unk208;
-    int unk20c;
+    int moveProfileId;          /* the host to move to */
+    int subjectProfileId;       /* whom the next result concerns, 0 for this console */
     unsigned int connectAddresses[DWC_MAX_PLAYERS]; /* 0x210: for the connections */
     unsigned short connectPorts[DWC_MAX_PLAYERS];   /* 0x290 */
     unsigned char playerIds[DWC_MAX_PLAYERS];       /* 0x2d0: each player's number in the match */
@@ -553,6 +539,7 @@ enum {
 };
 
 extern DwcLink *gDwcLink;
+/* Dwc_FindPlayerConnection and Dwc_GetPlayerMask only check that the session exists. */
 extern DwcSession *gDwcControl;
 extern DwcLoginWork *gDwcLogin;
 extern DwcFriendsWork *gDwcFriends;

@@ -13,7 +13,7 @@ int Ov002_ClearFairyBoxLinks(void) {
         backRow = &DUEL.players[player & 1].slots[FIRST_BACK_ROW];
         do {
             if (backRow->card.id == FAIRY_BOX) {
-                Ov002_ClearMonsterLinksToSlot(player, slot);
+                Ov002_QueueRemoveLinksFromSlotToMonsters(player, slot);
             }
             slot++;
             backRow++;

@@ -1,3 +1,5 @@
+#include "../game/ov002_card_word.h"
+#include "../game/ov002_player_fields.h"
 #include "../game/ov002_command.h"
 #include "../game/ov002_prompt.h"
 #include "../game/ov002_records.h"
@@ -9,9 +11,6 @@
 
 /* Keep the byte address of the first deck card for the original indexed loads. */
 #define DECK_TOP(row) (((Ov002Player *)((char *)&DUEL + (row)))->deck)
-
-extern Ov002CardWord gOv002_MovingCard;
-extern u32 gOv002_Duel_DeckCount[];
 
 enum { REMOVE_ALL = 1, REMOVE_MONSTERS = 2, REMOVE_OWNER_ZERO = 4, REMOVE_OWNER_ONE = 8 };
 
@@ -86,7 +85,7 @@ void Ov002_CommandSendDeckTop(void) {
             Ov002_AddToActiveCardCounters(0, SKULL_INVITATION, 1 << (card->player * 8));
             Ov002_AddToActiveCardCounters(1, SKULL_INVITATION, 1 << (card->player * 8));
             if (Card_IsMonster(card->id)) {
-                Ov002_SetActiveCardFlag5(1 - card->player, COFFIN_SELLER);
+                Ov002_MarkActiveRowCardsForTrigger(1 - card->player, COFFIN_SELLER);
             }
         }
         if (removeFromPlay) {

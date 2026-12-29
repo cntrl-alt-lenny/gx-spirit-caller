@@ -1,8 +1,7 @@
 /* gBattleSupportsScript: the script that Ov002_UpdateBattleDamageEffect keeps as `supports`. */
+#include "game/duel_scripts.h"
 #include "game/script_lists.h"
 #include "game/script_objects.h"
-
-extern unsigned int gBattleSupportsModelCommands[];
 
 ScriptList20 gBattleSupportsScript = {
     {

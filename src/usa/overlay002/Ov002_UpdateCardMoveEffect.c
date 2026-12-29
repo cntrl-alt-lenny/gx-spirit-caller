@@ -1,8 +1,6 @@
+#include "../game/ov002_strings.h"
 #include "../game/ov002_animation.h"
 #include <runtime/stdio.h>
-
-extern char gOv002_SmallCardPictureNameFormat[];
-extern char gOv002_CardMoveSecondPicturePath[];
 
 int Ov002_UpdateCardMoveEffect(Ov002Animation *self) {
     switch (self->step) {

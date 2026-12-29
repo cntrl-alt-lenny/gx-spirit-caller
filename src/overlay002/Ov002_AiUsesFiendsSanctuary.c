@@ -1,11 +1,10 @@
+#include "game/ov002_player_fields.h"
 #include "game/ov002_areas.h"
 #include "game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
 #include "game/ov002_card_search.h"
 #include "game/ov002_field_counts.h"
 #include "game/ov002_prediction.h"
-
-extern char gOv002_Duel_PlayerFlags[];
 
 int Ov002_AiUsesFiendsSanctuary(Ov002Effect *effect) {
     if (Ov002_CountMonsters(effect->player) >= 2) {

@@ -14,7 +14,7 @@ typedef struct {
     unsigned int unused2 : 15;
 } State;
 extern State gOv011_MapScene;
-int Ov011_RunStoryScript(void) {
+int Ov011_StartStoryAndGetSpotField(void) {
     unsigned int value;
     StoryEvent_PreviewScript(gOv011_Script);
     Story_PrepareScript();

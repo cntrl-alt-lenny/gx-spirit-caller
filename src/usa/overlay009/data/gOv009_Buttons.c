@@ -1,7 +1,7 @@
 #include "../../game/ov009_core.h"
 
 /* Keys 0 to 9, before the separately addressed arrows. */
-Button gOv009_Buttons[10] = {
+Button gOv009_Buttons[] = {
     {36, 126, 39, 28, 2, 0},
     {36, 24, 39, 28, 2, 0},
     {81, 24, 39, 28, 2, 0},

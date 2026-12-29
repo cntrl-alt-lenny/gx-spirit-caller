@@ -60,7 +60,7 @@ int Ov002_ResolveVirusDestruction(Ov002Effect *effect) {
         int player;
         Ov002_EndEventGroup();
         player = effect->player;
-        Ov002_AddPlayerEffect(1 - player, effect->id, (u16)(((u8)((DUEL.turnPlayer == player) +
+        Ov002_QueueAddPlayerEffect(1 - player, effect->id, (u16)(((u8)((DUEL.turnPlayer == player) +
                 4) << 4) | 1), 0);
         return 0x7c;
     }

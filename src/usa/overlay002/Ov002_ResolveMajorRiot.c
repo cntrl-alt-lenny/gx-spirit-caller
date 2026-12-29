@@ -1,3 +1,4 @@
+#include "../game/ov002_player_fields.h"
 #include "../game/ov002_battle.h"
 #include "../game/ov002_effect_steps.h"
 #include "../game/card_text.h"
@@ -10,9 +11,8 @@
 #include "../game/ov002_summon.h"
 #include "../game/ov002_summon_rules.h"
 
-extern char gOv002_HandCounts[]; /* handCount of player 0 */
 /* Keep the byte offsets for handCount to match the indexed loads. */
-#define HAND_COUNT(player) (*(u32 *)(gOv002_HandCounts + PLAYER_OFFSET(player)))
+#define HAND_COUNT(player) (*(u32 *)((char *)gOv002_HandCounts + PLAYER_OFFSET(player)))
 
 extern int Card_IsFusion(int id);
 extern int Card_IsToken(int id);
@@ -53,8 +53,8 @@ int Ov002_ResolveMajorRiot(Ov002Effect *effect) {
         return 0x7f;
     case 0x7f:
         EFFECTS.targetIndex = 0;
-        EFFECTS.dieAttempt = Ov002_CanSpecialSummon(0) | Ov002_LacksPlayerEffect1A1B(0);
-        EFFECTS.dieAttempt |= (Ov002_CanSpecialSummon(1) | Ov002_LacksPlayerEffect1A1B(1)) << 1;
+        EFFECTS.dieAttempt = Ov002_CanSpecialSummon(0) | Ov002_LacksSetBlockingPlayerEffect(0);
+        EFFECTS.dieAttempt |= (Ov002_CanSpecialSummon(1) | Ov002_LacksSetBlockingPlayerEffect(1)) << 1;
         Ov002_BeginEventGroup();
         return 0x7e;
     case 0x7e:

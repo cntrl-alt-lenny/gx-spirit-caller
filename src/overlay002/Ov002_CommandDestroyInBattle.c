@@ -1,3 +1,4 @@
+#include "game/ov002_card_word.h"
 #include "game/ov002_duel_info.h"
 #include "game/ov002_command.h"
 #include "game/ov002_battle.h"
@@ -13,7 +14,6 @@
 
 #define NO_SCREEN 0x4a                  /* no screen has this number: it waits for the board */
 
-extern Ov002CardWord gOv002_MovingCard;
 extern unsigned int Card_GetLevel(int id);
 extern int Card_IsToken(int id);
 extern int Card_IsElementalHero(int id);
@@ -65,7 +65,7 @@ void Ov002_CommandDestroyInBattle(void) {
                 Ov002_AddToActiveCardCounters(0, FATAL_ABACUS, 1 << (saved->card.player << 3));
                 Ov002_AddToActiveCardCounters(1, FATAL_ABACUS, 1 << (saved->card.player << 3));
                 if (Ov002_CardHasAttribute(saved->card.id, 4)) {
-                    Ov002_SetActiveCardFlag5(player, BACKFIRE);
+                    Ov002_MarkActiveRowCardsForTrigger(player, BACKFIRE);
                 }
                 if (Card_IsInSet1837_1913_1962_19BF(saved->card.id)) {
                     for (i = FIRST_BACK_ROW; i < FIELD_SLOT; i++) {
@@ -81,7 +81,7 @@ void Ov002_CommandDestroyInBattle(void) {
             Ov002_AddToActiveCardCounters(0, SKULL_INVITATION, 1 << (saved->card.player << 3));
             Ov002_AddToActiveCardCounters(1, SKULL_INVITATION, 1 << (saved->card.player << 3));
             if (Card_IsMonster(saved->card.id)) {
-                Ov002_SetActiveCardFlag5(1 - saved->card.player, COFFIN_SELLER);
+                Ov002_MarkActiveRowCardsForTrigger(1 - saved->card.player, COFFIN_SELLER);
             }
         }
         if (destination == REMOVED && Card_IsToken(saved->card.id) == 0) {

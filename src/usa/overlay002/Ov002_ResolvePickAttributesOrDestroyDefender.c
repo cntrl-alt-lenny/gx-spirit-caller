@@ -21,7 +21,7 @@ int Ov002_ResolvePickAttributesOrDestroyDefender(Ov002Effect *self, Ov002Effect 
             if (gOv002_Duel.players[player & 1].slots[slot].faceUp == 0) {
                 return 0;
             }
-            self->targets[0] = Ov002_CountInGrave(player, self->id);
+            self->targets[0] = Ov002_CountInGraveByExactId(player, self->id);
             if (self->targets[0] == 0) {
                 return 0;
             }

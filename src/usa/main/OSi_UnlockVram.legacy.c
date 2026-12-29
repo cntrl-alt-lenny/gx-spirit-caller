@@ -1,10 +1,9 @@
+#include "../game/vram_owners.h"
 #include "../game/system_start.h"
 #include <nitro/types.h>
 #include <nitro/os_irq.h>
 
 extern u32 Os_CountLeadingZeros(u32);
-extern unsigned int gOsVramLockedBanks;
-extern unsigned short gOsiVramBankOwners[];
 
 void OSi_UnlockVram(unsigned int mask, unsigned int owner) {
     unsigned int active;

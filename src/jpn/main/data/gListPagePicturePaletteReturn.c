@@ -1,3 +1,3 @@
-/* 4-byte scalar in .data. */
+#include "../../game/script_commands.h"
 
-int gListPagePicturePaletteReturn = 0x11000000;
+u32 gListPagePicturePaletteReturn[] = { SC_RETURN };

@@ -1,8 +1,8 @@
+#include "../game/profile_buffer_text.h"
+#include "../game/profile_text.h"
 #include "../game/network_text.h"
 
 #include "../game/buddy_service.h"
-
-extern char gGpiBufferNotNullAssert[], gGpiKeyNotNullAssert[], gGpiAssertValueNotNull[], gGpiParseError[];
 
 int Gpi_ReadNextField(GpConnection **connection, char *text, int *offset, char *key, char *value) {
     int c;

@@ -1,18 +1,10 @@
+#include "../game/dwc_search.h"
+#include "../game/peer_socket.h"
 #include "../game/dwc_match.h"
 #include "../game/datagrams.h"
 
-extern int Gt2_GetSocketHandle(void *socket);
-extern unsigned short Gt2_GetLocalPort(void *socket);
-extern int DwcMatch_CheckReportingResult(int result);
-extern void DwcMatch_HandleServerCommands(unsigned char *data, int size, void *user);
-extern void DwcMatch_HandleNatId(unsigned int cookie, void *user);
-extern void DwcMatch_SetPublicAddress(unsigned int address, unsigned short port, void *user);
-extern void DwcMatch_OnReportError(int error, char *message, void *user);
-extern int DwcMatch_CountReportEntries(int kind, void *user);
-extern void DwcMatch_ListReportKeys(int kind, GsReportKeyList *keys, void *user);
 extern void DwcMatch_SkipGroup2KeyReport(int key, int index, GsReportBuffer *report, void *user);
 extern void DwcMatch_SkipPlayerValueReport(int key, int index, GsReportBuffer *report, void *user);
-extern void DwcMatch_WriteReportValue(int key, GsReportBuffer *report, void *user);
 
 /* Starts reporting this console to the server list under `profileId`; it stands there only some
  * time later. Returns 0 on success, and also if it reports already: then `profileId` is unused. */

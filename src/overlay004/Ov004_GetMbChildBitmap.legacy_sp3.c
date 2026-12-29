@@ -1,6 +1,5 @@
+#include "game/ov004_setup_state.h"
 #include "ov004_wifi.h"
-
-extern u16 *gOv004_MbBitmaps[];
 
 u16 Ov004_GetMbChildBitmap(int index) {
     u16 *base = (u16 *)gOv004_MbWork;

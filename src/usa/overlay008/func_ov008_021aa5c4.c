@@ -74,7 +74,7 @@ void Ov008_LoadPacks(void) {
         }
     }
     gOv008_Shop.packCount = count;
-    Ov008_CountCollected();
+    Ov008_UpdatePackCollectionRates();
     gSave.shopDay = day;
     gSave.shopTime = time;
 }

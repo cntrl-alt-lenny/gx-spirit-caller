@@ -33,6 +33,19 @@ typedef struct FsTableCursor {
     unsigned int offset; /* archive offset, including the table base */
 } FsTableCursor;
 
+typedef struct {
+    FsDirPosition start;
+    const unsigned char *path;
+    int directory;
+    void *out;
+} FsFindRequest;
+
+typedef struct {
+    char *buffer;
+    unsigned long capacity;
+    unsigned short size, dirId;
+} FsPathOutput;
+
 typedef struct FsFile {
     union {
         FsQueueLink link;
@@ -75,6 +88,8 @@ typedef struct FsFile {
             FsDirEntry *entry;
             int skipName;        /* 0x34 */
         } readDir;
+        FsFindRequest find;
+        FsPathOutput build;
         int unk30[6];
     } arg;                  /* 0x30 */
 } FsFile;                   /* 0x48 bytes */

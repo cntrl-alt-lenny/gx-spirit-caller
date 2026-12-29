@@ -1,8 +1,7 @@
+#include "game/wcm_state.h"
 #include "game/wireless_scan.h"
 #include <nitro/os_irq.h>
 #include "game/library_objects.h"
-
-extern WcmWork *gWcmWork;
 
 /* Gives up the work area of WCM_Init. Returns WCM_RESULT_FAILED while the manager is started. */
 int WCM_Finish(void) {

@@ -1,10 +1,7 @@
+#include "game/staff_roll_scripts.h"
 #include "game/script_commands.h"
 
-extern int gStaffRollPairGameExitReturnCommands;
-extern u32 gStaffRollPairGamePositionCommands[];
-extern u32 gStaffRollPairGameRotationCommands[];
 #include "game/script_fragments.h"
-extern u32 gStaffRollPairGameExitCommands[];
 
 u32 gStaffRollPairGameUpdateLoopCommands[] = {
     SC_JUMP_IF(OPERAND_NUMBER, SC_BITS_CLEAR, 32, 8, 0, gStaffRollPairGameUpdateLoopCommands[9]),

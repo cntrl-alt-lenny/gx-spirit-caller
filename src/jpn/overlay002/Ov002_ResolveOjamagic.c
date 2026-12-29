@@ -13,9 +13,9 @@ int Ov002_ResolveOjamagic(Ov002Effect *effect) {
 
     switch (state) {
     case RESOLVE_BEGIN:
-        firstIndex = Ov002_FindInDeckById(effect->player, OJAMA_GREEN);
-        secondIndex = Ov002_FindInDeckById(effect->player, OJAMA_YELLOW);
-        thirdIndex = Ov002_FindInDeckById(effect->player, OJAMA_BLACK);
+        firstIndex = Ov002_FindInDeckByName(effect->player, OJAMA_GREEN);
+        secondIndex = Ov002_FindInDeckByName(effect->player, OJAMA_YELLOW);
+        thirdIndex = Ov002_FindInDeckByName(effect->player, OJAMA_BLACK);
 
         if (firstIndex >= 0 && secondIndex >= 0 && thirdIndex >= 0) {
             Ov002_BeginEventGroup();

@@ -1,16 +1,7 @@
+#include "game/oam_buffers.h"
 #include "game/scene2d.h"
 
 #define SLOT_FREE 0xffff
-
-/* For each screen: who holds each sprite and each affine matrix, and the sprites themselves. */
-typedef struct {
-    u16 spriteOwner[0x80];
-    u16 oam[0x200];
-    u16 affineOwner[0x20];
-} OamBuffers;
-
-extern OamBuffers gNNS_G2dOamManagerBuffers[];
-extern u16 gOamManagerNextId;
 
 static inline int IsRangeFree(u16 *owners, u16 first, u16 last) {
     u16 *p = (u16 *)((char *)owners + first * sizeof(*owners));

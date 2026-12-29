@@ -1,10 +1,8 @@
+#include "../game/cartridge_state.h"
 #include "../game/cartridge_slot.h"
 #include "../game/pxi_callbacks.h"
 #include <nitro/pxi.h>
 
-extern int gCtrdgInitialized, gCtrdgPulledOut;
-extern int (*gCtrdgPulledOutCallback)(int);
-extern unsigned char gCtrdgTaskThreadMemory[];
 extern void CTRDGi_CallbackForInitModuleInfo(int, int);
 extern void CTRDGi_InitTaskThread(void *self);
 

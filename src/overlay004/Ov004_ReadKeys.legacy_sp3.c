@@ -1,11 +1,10 @@
+#include "game/ov004_setup_state.h"
 #include "ov004_wifi.h"
 
 #define KEY_MASK 0x2fff
 #define KEYS 14
 #define REPEAT_START 40
 #define REPEAT_NEXT 47
-
-extern u8 gOv004_KeyFrames[KEYS];    /* frames each key has been held */
 
 /* A key that is held repeats after 40 frames, then every 7. */
 void Ov004_ReadKeys(void) {

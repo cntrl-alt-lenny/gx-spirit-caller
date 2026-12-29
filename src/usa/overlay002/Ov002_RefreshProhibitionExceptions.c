@@ -25,7 +25,7 @@ void Ov002_RefreshProhibitionExceptions(int player, int slot) {
     for (side = 0; side < 2; side++) {
         entry = DUEL.players[side & 1].slots;
         for (otherSlot = 0; otherSlot <= FIELD_SLOT; otherSlot++) {
-            if (Ov002_SlotMatchesCardId(side, otherSlot, declaredId) != 0) {
+            if (Ov002_SlotMatchesCardName(side, otherSlot, declaredId) != 0) {
                 Ov002_QueueAddSlotEffect(player, slot, PROHIBITION, 3, (u16)(COPY(entry->card)));
             }
             entry++;

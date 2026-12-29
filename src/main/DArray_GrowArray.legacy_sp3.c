@@ -1,8 +1,6 @@
+#include "game/array_checks.h"
 #include "game/buddy_profiles.h"
 #include "game/buddy_service.h"
-
-extern char gDArrayAssertList[];
-extern char gDArrayFileName[];
 
 void DArray_GrowArray(DArray *array) {
     array->capacity = array->capacity + array->growBy;

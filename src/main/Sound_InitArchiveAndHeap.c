@@ -1,3 +1,5 @@
+#include "game/sound_archive.h"
+#include "game/sound_memory.h"
 #include "game/buddy_service.h"
 #include "game/heap_ops.h"
 #include "game/sequence_player.h"
@@ -21,8 +23,6 @@ typedef unsigned int u32;
 #define CAPTURE_SIZE 0x3000
 #define HEADER_MAGIC 0x130
 
-extern SndArc gSoundArchive;
-extern char *gSoundStreamStack;                 /* the stack of the stream thread */
 struct OSThread;
 extern void func_0208c840(void); /* does nothing */
 extern int Fs_OpenDirectoryByPath(void *file, const char *path);

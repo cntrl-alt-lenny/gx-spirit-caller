@@ -5,7 +5,7 @@
 /* If the next link is Dark Deal, replace this effect with a random discard unless negated. */
 int Ov002_ResolveEffect(Ov002Effect *effect, Ov002Effect *previous) {
     Ov002EffectHandler handler;
-    Ov002EffectRecord *record;
+    const CardEffect *record;
 
     if (effect->modifiedByReply && effect[1].id == DARK_DEAL) {
         if (!effect->effectNegated) {

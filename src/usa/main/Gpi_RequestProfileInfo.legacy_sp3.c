@@ -1,6 +1,5 @@
+#include "../game/profile_text.h"
 #include "../game/buddy_service.h"
-
-extern char gGpiProfileOutOfMemoryText[];
 
 /* Asks for a profile; the callback gets a GpProfileReply. With `useStored` 1, keepProfiles set and
  * a callback, the answer for a profile whose info is stored is queued without asking the server. */

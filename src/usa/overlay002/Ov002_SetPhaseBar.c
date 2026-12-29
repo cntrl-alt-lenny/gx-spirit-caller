@@ -1,3 +1,4 @@
+#include "../game/ov002_strings.h"
 #include "../game/ov002_turn.h"
 #include "../game/ov002_buttons.h"
 #include <nitro/gx_load.h>
@@ -7,8 +8,6 @@ enum { PHASE_TILE_BYTES = 0x400, PHASE_TILE_OFFSET = 0x2c00 };
 
 struct GraphicsFile;
 extern char *GraphicsFile_GetSpriteTiles(struct GraphicsFile *file);
-extern char gOv002_PlayerPhaseBarPath[];
-extern char gOv002_OpponentPhaseBarPath[];
 
 void Ov002_SetPhaseBar(Ov002PhaseBar *bar, int player, int phase) {
     if (bar->player != player) {

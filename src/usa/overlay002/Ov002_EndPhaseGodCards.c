@@ -30,7 +30,7 @@ int Ov002_EndPhaseGodCards(int turnPlayer) {
                 {
                     Ov002CardWord *word = &base->slots[slot].card;
                     Ov002_QueueCardActivation(player, slot, COPY_AT(word));
-                    Ov002_SendSlotToGraveByCardId(player, slot, 0, 0);
+                    Ov002_SendSlotToGraveBySourceCardId(player, slot, 0, 0);
                     return 0;
                 }
             }

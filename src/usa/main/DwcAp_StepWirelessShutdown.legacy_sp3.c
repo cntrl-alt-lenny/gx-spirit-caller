@@ -1,3 +1,4 @@
+/* Style B epilogue with a pure-padding sub sp,#4 (no r3 spill, no real local) => legacy_sp3 routing. */
 #include "../game/dwc_ap.h"
 #include "../game/wireless_scan.h"
 #include <nitro/wcm.h>

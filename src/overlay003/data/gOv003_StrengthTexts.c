@@ -1,11 +1,5 @@
+#include "game/ov003_strings.h"
 #include "game/ov003_core.h"
-
-extern char gOv003_TextNoStars[];
-extern char gOv003_TextOneStar[];
-extern char gOv003_TextTwoStars[];
-extern char gOv003_TextThreeStars[];
-extern char gOv003_TextFourStars[];
-extern char gOv003_TextFiveStars[];
 
 const StrengthTexts gOv003_StrengthTexts =  {{
     gOv003_TextNoStars,

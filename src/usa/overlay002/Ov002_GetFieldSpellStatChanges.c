@@ -1,9 +1,9 @@
+#include "../game/ov002_values.h"
 #include "game/ov002_ai_cards.h"
 #include "../game/ov002_duel.h"
 #include "../game/ov002_core.h"
 #include "../game/ov002_slot_stats.h"
 
-extern short gOv002_FieldSpellTypeModifiers[][24];
 extern int Card_IsGravekeeper(int id);
 extern int Card_IsInNeosGroup(int card);
 u32 Ov002_GetFieldSpellStatChanges(Ov002CardStats *card, int side, int index, int other, int slot) {

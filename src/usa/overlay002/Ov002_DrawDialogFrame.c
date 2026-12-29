@@ -1,13 +1,9 @@
+#include "../game/ov002_strings.h"
 #include "../game/ov002_dialog.h"
 #include "../game/scene2d.h"
 
 #include <nitro/mi.h>
 #include <nitro/g2.h>
-
-extern char gOv002_RemainingLevelFramePath[];
-extern char gOv002_ResultDialogBasePath[];
-extern char gOv002_NegativeModeDialogFramePath[];
-extern char gOv002_DialogFramePath[];
 
 /* Load the frame picture for the dialog's mode. The frames that are built from rows get the given
  * height: one top row, rows - 2 middle rows and one bottom row. */

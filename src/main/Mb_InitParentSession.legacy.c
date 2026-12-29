@@ -35,6 +35,6 @@ int Mb_InitParentSession(int channel) {
     MB_InitSendGameInfoStatus();
     result = Mb_StartWireless();
     OS_RestoreIrq(irq);
-    gMbWork->unk74c8 = PXI_IsCallbackReady(15, 1);
+    gMbWork->pxiTag15Ready = PXI_IsCallbackReady(15, 1);
     return result;
 }

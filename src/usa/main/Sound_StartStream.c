@@ -16,8 +16,8 @@ typedef struct {
 
 extern int Mod(int, int);
 
-/* Starts a prepared player, from player->pos milliseconds on. Needs the block of the stream's
- * header; returns 0 without it or when the stream cannot be set up. */
+/* Start at the requested time rounded down to a multiple of 1016 samples. Return 0 if the
+ * header block is missing or setup fails. */
 int Sound_StartStream(SoundStreamPlayer *player) {
     SoundStrmInfo *info;
     int result = 0;
@@ -62,12 +62,12 @@ int Sound_StartStream(SoundStreamPlayer *player) {
             player->pan.frames = 0;
             for (i = 0; i < 16; i++) {
                 player->data->slots[i].key = 0;
-                player->data->slots[i].sub = 0xff;
+                player->data->slots[i].adpcm.channel = 0xff;
             }
             player->endCountdown = 0;
             player->nextAdpcmSlot = 0;
             player->pos = NNS_SndArcGetFileOffset(info->fileId);
-            player->archiveVolume = info->unk4;
+            player->archiveVolume = info->volume;
             player->channelCount = player->header->channelCount;
             player->queuedCount = 0;
             player->decodeAdpcm = player->unkc2 = 0;

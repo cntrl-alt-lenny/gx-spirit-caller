@@ -87,7 +87,7 @@ void Ov011_UpdateRadar(void) {
         if (SysWork_GetNextScene() != 0) {
             return;
         }
-        if (Ov011_IsScriptOver() == 0) {
+        if (Ov011_IsMapScriptIdle() == 0) {
             return;
         }
         if (Sound_GetStatus(SOUND_SEARCH) != 0) {

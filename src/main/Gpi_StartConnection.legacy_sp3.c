@@ -1,7 +1,6 @@
+#include "game/profile_text.h"
 #include <runtime/string.h>
 #include "game/buddy_service.h"
-
-extern char gGpiInvalidConnectionError[], gGpiInvalidFirewallErrorText[], gGpOutOfMemoryMessage[];
 
 /* Connects to the server and logs in; the answer goes to `callback`. The user is known by nick,
  * e-mail and password, by the unique nick and password, or by the token and its password.

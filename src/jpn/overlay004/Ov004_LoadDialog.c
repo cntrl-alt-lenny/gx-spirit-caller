@@ -1,7 +1,5 @@
+#include "../game/ov004_strings.h"
 #include "../game/ov004_core.h"
-
-extern char gOv004_PathDialogBase01[];
-extern char gOv004_PathDialogUnite01[];
 
 /* Loads the frame and the buttons. The dialog stays closed. */
 int Ov004_LoadDialog(Dialog *dialog) {

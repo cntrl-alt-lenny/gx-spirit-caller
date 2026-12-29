@@ -1,18 +1,8 @@
 #include "game/pxi_callbacks.h"
 #include <nitro/os_irq.h>
 
-typedef union {
-    unsigned int raw;
-    struct {
-        unsigned int tag : 5;
-        unsigned int error : 1;
-        unsigned int data : 26;
-    } bits;
-} Word;
-
-
 void PXIi_HandlerRecvFifoNotEmpty(void) {
-    Word word;
+    PxiWord word;
     int status;
 
     for (;;) {

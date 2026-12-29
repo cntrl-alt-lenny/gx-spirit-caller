@@ -10,7 +10,7 @@ extern char gOv000_Story_Window[];
 extern ModeState gSave;
 extern void Text_SetOwnColours(obj_t *p, unsigned int a, unsigned int b);
 extern void Text_InitArea(state_t *p, int a, int b);
-extern void Text_SetLanguage(int arg);
+extern void Text_SetWidthModeForLanguage(int arg);
 extern void Text_SetSpacing(void *p, int b, int c);
 extern void Text_SetDelay(state_1c_t *p, unsigned int v);
 extern void Text_StartTyping(Obj02001ddc *p, unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5, unsigned int a6);
@@ -32,7 +32,7 @@ void Ov000_DrawText(char *arg, int flag) {
         color = flag ? 5 : 0;
         vram = Layer_GetTiles(8);
         Text_InitArea((state_t *)(m + 0x1ac),28,6);
-        Text_SetLanguage(gSave.mode);
+        Text_SetWidthModeForLanguage(gSave.mode);
         Text_SetSpacing(m + 0x1ac,0,14);
         Text_SetDelay((state_1c_t *)(m + 0x1ac),color);
         Ov000_ClearText();

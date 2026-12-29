@@ -72,4 +72,8 @@ extern void Cartridge_InitLock(void);
 extern void Cartridge_InitSharedInfo(void);
 extern void OSi_ReadCardRom32(u32 source, void *destination, int size);
 
+extern int gCtrdgSharedInfoInitDone;    /* Cartridge_InitSharedInfo has run */
+extern CartridgeHeader gCtrdgHeaderBuffer;
+extern unsigned char gCartridgeHeader_Logo[];    /* gCtrdgHeaderBuffer from byte 4 */
+
 #endif /* GAME_CARTRIDGE_SLOT_H_ */

@@ -1,7 +1,6 @@
+#include "game/wireless_data.h"
 #include "game/wireless_library.h"
 #include <nitro/rtc.h>
-
-extern int gWmTgid;
 
 unsigned short WM_GetNextTgid(void) {
     int time[3];

@@ -2,13 +2,6 @@
 #include <nitro/fs_inner.h>
 #include "game/file_system.h"
 
-typedef struct {
-    FsDirPosition start;
-    const unsigned char *path;
-    int directory;
-    void *out;
-} FindRequest;
-
 static inline int isNameChar(int c) {
     int result = 0;
 
@@ -21,8 +14,8 @@ static inline int isNameChar(int c) {
 int Fs_FindPathComponents(void *file) {
     FsFile *self = file;
     FsDirEntry entry;
-    const unsigned char *path = ((FindRequest *)&self->arg)->path;
-    int directory = ((FindRequest *)&self->arg)->directory;
+    const unsigned char *path = self->arg.find.path;
+    int directory = self->arg.find.directory;
     int needDirectory;
     int length;
 
@@ -76,7 +69,7 @@ int Fs_FindPathComponents(void *file) {
             if (directory != 0) {
                 return FS_RESULT_FAILED;
             }
-            *(FsFileId *)((FindRequest *)&self->arg)->out = *(FsFileId *)&entry.id.file;
+            *(FsFileId *)self->arg.find.out = *(FsFileId *)&entry.id.file;
             return FS_RESULT_OK;
         }
     }
@@ -86,7 +79,7 @@ int Fs_FindPathComponents(void *file) {
         if (directory == 0) {
             result = FS_RESULT_FAILED;
         } else {
-            *(FsDirPosition *)((FindRequest *)&self->arg)->out = self->open.directory.next;
+            *(FsDirPosition *)self->arg.find.out = self->open.directory.next;
             result = FS_RESULT_OK;
         }
         return result;

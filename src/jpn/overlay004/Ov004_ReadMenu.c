@@ -4,7 +4,7 @@
 #define MENU_ROW_HEIGHT 26
 #define MENU_LAST_ROW 3                 /* one of the two for recipes */
 
-/* The four rows. After a decision, the B Button or another row takes it back. */
+/* B or another row cancels a decision only while the choices do not match. */
 void Ov004_ReadMenu(void) {
     ConnectScene *scene = &gOv004_Scene;
 

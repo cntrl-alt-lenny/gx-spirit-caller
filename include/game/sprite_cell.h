@@ -6,7 +6,7 @@ typedef struct Sprite {
         unsigned int attr01;
         struct { unsigned short attr0, attr1; };
         struct {
-            unsigned int y : 8, affineMode : 2, mode : 2, mosaic : 1, : 3;
+            unsigned int y : 8, affineMode : 2, mode : 2, mosaic : 1, colours256 : 1, : 2;
             unsigned int x : 9, : 7;
         };
     };

@@ -42,7 +42,7 @@ src/overlay011/Ov011_ShowChoiceText.c:
     .text start:0x021ca9e8 end:0x021caafc
     .rodata start:0x021d33bc end:0x021d3594
 
-src/overlay011/Ov011_GetPlayerPicture.c:
+src/overlay011/Ov011_GetMapLocationPicture.c:
     complete
     .text start:0x021caafc end:0x021cabbc
 

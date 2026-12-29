@@ -1,11 +1,12 @@
 struct Ov002Dialog;
+#include "game/scene2d.h"
 #include "game/ov002_view.h"
 #include "game/ov002_dialog.h"
 #include "game/ov002_field_selection.h"
 
-extern const struct { char pad[0x90]; Ov002Selection selection; } data_ov002_022d1910;
-extern struct { char pad[0x52]; unsigned short keys, down, repeat; } gKeys;
-extern struct Ov002Dialog gOv002_Dialog;
+/* Declared const here only. A writable declaration changes which selection bits
+ * are reloaded after the menu update. Ov002_StartScreenCommand writes this record. */
+extern const Ov002BoardSelection data_ov002_022d1910;
 extern void Touch_GetPoint(int *, int *);
 extern void Touch_GetStartPoint(int *, int *);
 extern unsigned int Touch_IsReleased(void);
@@ -20,14 +21,14 @@ static inline int busy(void) {
 
 void Ov002_UpdateActionMenu(Ov002ActionMenu *menu) {
     if (menu->active != 0) {
-        Ov002Selection selection = data_ov002_022d1910.selection;
-        if (menu->selection.raw != data_ov002_022d1910.selection.raw) {
+        Ov002Selection selection = data_ov002_022d1910.cursor;
+        if (menu->selection.raw != data_ov002_022d1910.cursor.raw) {
             menu->selection = selection;
             menu->current = -1;
             Ov002_BuildActionMenu(menu,
-                    Ov002_GetSelectionActionMask(data_ov002_022d1910.selection.location.player,
-                    data_ov002_022d1910.selection.location.area,
-                    data_ov002_022d1910.selection.location.index));
+                    Ov002_GetSelectionActionMask(data_ov002_022d1910.cursor.location.player,
+                    data_ov002_022d1910.cursor.location.area,
+                    data_ov002_022d1910.cursor.location.index));
             {
                 int delay = gOv002_DuelScene.inputDelay;
                 if (delay < 1) {
@@ -51,11 +52,11 @@ void Ov002_UpdateActionMenu(Ov002ActionMenu *menu) {
             menu->hover = Ov002_HitTestBoardButtons(menu, x, y);
             return;
         }
-        if (gKeys.keys & 2) {
+        if (gKeys.held & 2) {
             menu->hover = 3;
             return;
         }
-        if (gKeys.keys & 1) {
+        if (gKeys.held & 1) {
             menu->hover = 2;
         }
         return;
@@ -142,7 +143,7 @@ void Ov002_UpdateActionMenu(Ov002ActionMenu *menu) {
                     gOv002_DuelScene.inputState = 0;
                 }
             }
-        } else if (gKeys.repeat & 0x60) {
+        } else if (gKeys.repeated & 0x60) {
             int i;
             for (i = 0; i < 3; i++) {
                 menu->current = (menu->current + 2) % ACTION_BUTTONS;
@@ -150,7 +151,7 @@ void Ov002_UpdateActionMenu(Ov002ActionMenu *menu) {
                     break;
                 }
             }
-        } else if (gKeys.repeat & 0x90) {
+        } else if (gKeys.repeated & 0x90) {
             int i;
             if (menu->current < 0) {
                 menu->current = 0;
@@ -161,12 +162,12 @@ void Ov002_UpdateActionMenu(Ov002ActionMenu *menu) {
                     break;
                 }
             }
-        } else if (gKeys.down & 1) {
+        } else if (gKeys.pressed & 1) {
             if (menu->current < 0) {
                 menu->current = 0;
             }
             Ov002_PressActionButton(menu, menu->current);
-        } else if (gKeys.down & 2) {
+        } else if (gKeys.pressed & 2) {
             int delay;
             gOv002_DuelScene.inputState = 0;
             delay = gOv002_DuelScene.inputDelay;

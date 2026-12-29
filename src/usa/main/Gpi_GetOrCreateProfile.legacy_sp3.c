@@ -1,7 +1,5 @@
+#include "../game/profile_text.h"
 #include "../game/buddy_service.h"
-
-extern char gGpiProfileIdAssertText[];
-extern char gGpiProfileFileName[];
 
 /* Returns the stored GpProfile, adding one first if there is none. An id of 0 or less fails an
  * assertion. */

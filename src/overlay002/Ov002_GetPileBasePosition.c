@@ -1,12 +1,9 @@
+#include "game/ov002_values.h"
 #include "game/ov002_duel_info.h"
 #include "game/save.h"
 #include "game/ov002_duel_tables.h"
 #include "game/ov002_field.h"
 #include "game/ov002_view.h"
-
-extern const int gOv002_PileColumnX[];
-extern const int gOv002_PileBaseY[];
-extern const int gOv002_PileFieldAndGraveOffsetY[];
 
 void Ov002_GetPileBasePosition(Ov002PilePoint *out, int player, int area) {
     Ov002PilePoint p;

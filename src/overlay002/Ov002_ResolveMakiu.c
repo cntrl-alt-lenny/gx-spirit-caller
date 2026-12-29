@@ -12,7 +12,7 @@ int Ov002_ResolveMakiu(Ov002Effect *effect) {
     int bit, other;
 
     if (effect->event != EVENT_USE_SPELL_TRAP_TABLE) {
-        Ov002_AddPlayerEffect(effect->player, effect->id, 1, 0);
+        Ov002_QueueAddPlayerEffect(effect->player, effect->id, 1, 0);
     }
     if (Ov002_IsTargetStillThere(effect, 0, &target)) {
         player = (u8)target;

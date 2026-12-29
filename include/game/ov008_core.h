@@ -285,7 +285,7 @@ extern int Ov008_UpdatePackShop(void);
 extern int Ov008_FinishPackShop(void);
 extern void Ov008_FindPacksOnSale(void);
 extern void Ov008_LoadPacks(void);
-extern void Ov008_CountCollected(void);
+extern void Ov008_UpdatePackCollectionRates(void);
 extern void Ov008_RemoveBoughtCopies(void);
 extern int Ov008_GetOrderedCount(int row);
 extern int Ov008_GetTotalPrice(void);
@@ -394,9 +394,17 @@ extern void Ov008_UpdateCardText(int nextPage);
 extern void Ov008_DrawCardText(void);
 extern int Ov008_HasMoreCardText(void);
 
+/* DrawFrame and DrawNextPageSign copy a whole table before drawing. */
+typedef struct {
+    u16 colours[4];
+} Ov008CursorColours;
+typedef struct {
+    int pictures[20];
+} Ov008NextPageFrames;
+extern const Ov008CursorColours gOv008_CursorColours;
+extern const Ov008NextPageFrames gOv008_NextPageFrames;
+
 /* Files */
-extern const u16 gOv008_CursorColours[4];
-extern const int gOv008_NextPageFrames[20];
 extern const SpriteFiles gOv008_ButtonFiles, gOv008_RarityFiles;
 extern char gOv008_PathBgUe[], gOv008_PathBgFrameOutExt[], gOv008_PathBgFrameOutAlt[];
 extern char gOv008_PathBgBackground[], gOv008_PathPack01[], gOv008_PathObjStockNumeric[];

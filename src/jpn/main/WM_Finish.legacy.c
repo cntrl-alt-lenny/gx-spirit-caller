@@ -1,10 +1,9 @@
+#include "../game/wireless_library.h"
 #include "../game/pxi_callbacks.h"
 #include <nitro/os_irq.h>
 #include <nitro/wm.h>
 
 extern void WmClearFifoRecvFlag(void);
-extern int gWmSystemWork;
-extern unsigned short gWmInitialized;
 
 int WM_Finish(void) {
     int saved = OS_DisableIrq();

@@ -39,7 +39,7 @@ int DwcMatch_HandleMatchCommand(int command, int profileId, int address, int por
     }
     if (Dwc_GetSessionState() == DWC_SESSION_MATCHING && DWC_MATCH->state == DWC_STATE_WAIT_HOST &&
         profileId == DWC_MATCH->profileIds[0]) {
-        DwcMatch_ResetResendTimer();
+        DwcMatch_ResetHostPingTimer();
     }
     switch (command) {
     case DWC_CMD_RESERVE:

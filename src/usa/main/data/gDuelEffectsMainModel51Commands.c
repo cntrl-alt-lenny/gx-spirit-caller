@@ -1,9 +1,6 @@
+#include "../../game/duel_scripts.h"
 #include "../../game/script_assets.h"
 #include "../../game/script_commands.h"
-
-extern int gDuelEffectsMainModel51_Stop;
-extern u32 gDuelEffectsMainModel51_Unload[];
-extern u32 gDuelEffectsMainModel51_Select[];
 
 u32 gDuelEffectsMainModel51Commands[] = {
     SC_ID_RANGES(OPERAND_NUMBER, 56, 0, 8),

@@ -1,9 +1,8 @@
 /* Builds the IPv4 header and sends the payload, in fragments when it is over 0x5c8 bytes. The
  * payload is `length` bytes at `header` followed by `size` bytes at `data`. */
+#include "../game/cps_data.h"
 #include "../game/network_packets.h"
 #include "../game/cps.h"
-
-extern u16 gCpsIpPacketId; /* the last IP packet identifier */
 
 void send_ip(void *header, u32 length, void *data, u32 size, u32 address, u8 protocol) {
     u8 *p = header;

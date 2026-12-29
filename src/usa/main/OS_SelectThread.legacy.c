@@ -1,6 +1,5 @@
+#include "../game/thread_state.h"
 #include <nitro/os_thread.h>
-
-extern OSThreadInfo gOsThreadInfo;
 
 OSThread *OS_SelectThread(void) {
     OSThread *thread = gOsThreadInfo.list;

@@ -2,7 +2,7 @@
 #include "../game/ov002_command.h"
 #include "../game/ov002_queue.h"
 
-extern void Ov002_StoreCommandStub(Ov002Command *entry); /* Empty in EUR. */
+extern void Ov002_StoreCommandStub(Ov002Command *entry);
 
 void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c) {
     if (gOv002_DuelInfo.playerType[0] == 3) {

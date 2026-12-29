@@ -77,7 +77,7 @@ void Ov011_ReadInput(void) {
     if (Ov011_GetGoalStep()) {
         return;
     }
-    if (!Ov011_IsScriptOver()) {
+    if (!Ov011_IsMapScriptIdle()) {
         return;
     }
     if (map->storyFollows) {

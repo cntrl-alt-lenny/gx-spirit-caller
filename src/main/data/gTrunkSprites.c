@@ -1,22 +1,7 @@
 /* Card, cursor and filter sprites for the trunk. */
+#include "game/picture_scripts.h"
+#include "game/script_asset_files.h"
 #include "game/script_objects.h"
-
-extern char gTrunkAndRecipeListCardPicturePath[];
-extern char gPath_trunk_card2_LZ5bg[];
-extern char gPath_trunk_cursor_LZ5bg[];
-extern char gPath_trunk_cursor2_LZ5bg[];
-extern char gPath_trunk_sort_LZ5bg[];
-extern char gPath_trunk_filter_frame_LZ5bg[];
-extern char gPath_trunk_filter_level_LZ5bg[];
-extern char gPath_trunk_filter_attr_LZ5bg[];
-extern char gPath_trunk_filter_type_LZ5bg[];
-extern char gPath_trunk_filter_icon2_LZ5bg[];
-extern char gPath_trunk_filter_effect_LZ5bg[];
-extern char gPath_trunk_filter_favor_LZ5bg[];
-extern char gPath_trunk_menu_LZ5bg[];
-extern char gPath_trunk_jump_limit_LZ5bg[];
-extern char gPath_common_dialog_unite01_LZ5bg[];
-extern char gPath_trunk_dmenu_cursor_LZ5bg[];
 
 ScriptSpriteData gTrunkSprites[] = {
     { gTrunkAndRecipeListCardPicturePath, 1, 2, 0, 47872, 0, { 0, 0, 0 }, 0x5 },

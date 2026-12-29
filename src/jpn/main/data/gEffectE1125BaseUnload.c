@@ -1,3 +1,3 @@
-/* 4-byte scalar in .data. */
+#include "../../game/script_commands.h"
 
-int gEffectE1125BaseUnload = 0x44000000;
+u32 gEffectE1125BaseUnload[] = { SC_UNLOAD_MODEL };

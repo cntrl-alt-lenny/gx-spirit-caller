@@ -1,7 +1,7 @@
 #include "../game/ov002_chain.h"
 
 int Ov002_GetFittingSlots(void *effect) {
-    Ov002EffectRecord *record = Ov002_FindEffectRecord(effect);
+    const CardEffect *record = Ov002_FindEffectRecord(effect);
     int result;
 
     if (record == 0 || record->fitsSlot == 0) {

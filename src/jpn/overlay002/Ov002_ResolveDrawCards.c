@@ -11,7 +11,7 @@ int Ov002_ResolveDrawCards(Ov002Effect *effect, Ov002Effect *unusedPrevious) {
         player = 1 - effect->player;
     }
     if (count > 0) {
-        Ov002_DrawCards(player, count);
+        Ov002_QueueEffectDraw(player, count);
     }
     return 0;
 }

@@ -27,7 +27,7 @@ int Ov002_GetHandCardLevel(int side, int copy) {
                     ~((slot->slots[FIELD_SLOT].flags >> 6) & 1) &
                     ~(((slot->slots[FIELD_SLOT].flags >> 1) | (slot->slots[FIELD_SLOT].flags >>
                     2)) & 1)) != 0) {
-                if (Ov002_IsFieldSpell(slot->slots[FIELD_SLOT].card.id) != 0) {
+                if (Ov002_IsCurrentFieldSpell(slot->slots[FIELD_SLOT].card.id) != 0) {
                     value--;
                     if (value < 1) value = 1;
                 }

@@ -1,7 +1,7 @@
+#include "game/cps_data.h"
 #include "game/digest_tables.h"
 
 typedef unsigned int u32;
-extern u32 gCpsMd5StepConstants[];
 extern void Cps_CopyMd5BlockBytes(void *dst, const void *src, int size);
 #define ROT(x,n) (((x) << (n)) | ((x) >> (32-(n))))
 #define F(b,c,d) ((d) ^ ((b) & ((c) ^ (d))))

@@ -101,6 +101,14 @@ typedef struct {
     u16 priority, order;
 } Button;                           /* 10 bytes */
 
+/* The two users read different parts of this 20-byte definition. */
+typedef struct { u16 colours[4]; } KeyboardColours;
+typedef struct {
+    KeyboardColours cursor;
+    Button key;                     /* key area, without its position */
+    u16 pad12;
+} KeyboardKeyStyle;
+
 /* Places in gOv005_KeyboardButtons. */
 enum {
     BUTTON_TABS,                    /* the pages */
@@ -134,9 +142,6 @@ extern int Ov005_PressKey(Keyboard *keyboard, int key);
 extern int Ov005_PulseColours(Keyboard *keyboard, u16 *dest, const u16 *colours, int count,
     int unused);
 
-typedef struct {
-    ScrollBarArea areas[SCROLL_AREAS];
-} ScrollBarAreas;
 extern const ScrollBarAreas gOv005_KeyScrollBarAreas;
 
 extern const char gOv005_JapaneseLetters[][2];
@@ -192,5 +197,7 @@ enum {
 /* Runtime_GetStringLength  length in bytes */
 extern int Link_GetKind(void);             /* which kind of link: 0 none, 1 wireless, 2 Wi-Fi */
 /* Link_GetSignalStrength  the strength of the signal */
+
+extern const SpriteFiles gOv005_ButtonFiles;
 
 #endif /* GAME_OV005_LOCAL_H_ */

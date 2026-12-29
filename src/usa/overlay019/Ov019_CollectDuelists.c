@@ -48,7 +48,7 @@ void Ov019_CollectDuelists(DuelistList *list) {
         if (Ov019_CanListDuelist(list, duelist, count + 1) && met) {
             entry->duelist = duelist;
             entry->showPlace = Duelist_IsPlaceVisible(duelist);
-            entry->place = Duelist_GetMapPlace(i);
+            entry->place = Duelist_GetRecordedArea(i);
             entry++;
             count++;
         }

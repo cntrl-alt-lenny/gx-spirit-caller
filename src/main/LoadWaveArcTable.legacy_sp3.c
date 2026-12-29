@@ -1,3 +1,4 @@
+#include "game/sound_players.h"
 #include "game/sequence_player.h"
 #include "game/sound_files.h"
 #include <nitro/mi.h>
@@ -7,7 +8,6 @@
 #include "game/library_objects.h"
 
 extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size); /* copies bytes */
-extern unsigned char gSndArcWaveArcHeader[SND_WAVE_ARC_HEADER_SIZE]; /* for reading a header */
 
 /* Loads only the header and tables of a wave archive, for loading its waves one by one. The
  * offsets of the file move to a second table and the addresses are cleared. */

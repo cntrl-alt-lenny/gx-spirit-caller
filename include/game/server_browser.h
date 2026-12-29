@@ -66,7 +66,7 @@ enum { GS_KEY_STRING = 0, GS_KEY_BYTE = 1, GS_KEY_SHORT = 2 };
 /* The first byte of a server's entry in the list, kept in GsServer.listFlags. */
 #define GS_ENTRY_QUERYABLE 0x01         /* without it the server is not queried (guess) */
 #define GS_ENTRY_PRIVATE_ADDRESS 0x02
-#define GS_ENTRY_UNK10 0x08             /* GsServer.unk10 follows */
+#define GS_ENTRY_UNK10 0x08             /* GsServer.replyAddress follows */
 #define GS_ENTRY_PORT 0x10              /* without it the default port */
 #define GS_ENTRY_PRIVATE_PORT 0x20
 #define GS_ENTRY_KEYS 0x40              /* the values of the list's keys follow */
@@ -204,8 +204,7 @@ struct GsBrowser {
 /* ---- Data ---- */
 
 extern char gGsServerListFileName[];            /* "sb_serverlist.c" */
-extern char gGsServerEmptyString[];            /* "" */
-extern int gGsServiceStatus;               /* 1: the online services are available */
+#include "game/gs_availability.h"
 extern GsServer *gGsNoServer;         /* never written: no server */
 extern GsServerList *gGsServerListBeingSorted;     /* the list being sorted */
 
@@ -307,7 +306,7 @@ int GsServer_IsNull(GsServer *server);    /* 1: it is gGsNoServer */
 unsigned char GsServer_GetDataFlags(GsServer *server);                     /* GsServer.state */
 void GsServer_SetDataFlags(GsServer *server, unsigned char state);
 void GsServer_SetReplyAddress(GsServer *server, int replyAddress);
-void GsServer_SetPrivateAddress(GsServer *server, int privateAddress, unsigned short privatePort);
+void GsServer_SetPrivateEndpoint(GsServer *server, int privateAddress, unsigned short privatePort);
 void GsServer_SetListFlags(GsServer *server, unsigned char listFlags);
 int GsServer_GetAddress(GsServer *server);
 unsigned short GsServer_GetNetworkPort(GsServer *server);

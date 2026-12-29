@@ -3,7 +3,7 @@
 
 int Ov002_StartAddPlayerEffectForCopy(Ov002Effect *effect) {
     if (effect->event != EVENT_USE_SPELL_TRAP_TABLE) {
-        Ov002_AddPlayerEffect(effect->player, effect->id, 1, effect->copy);
+        Ov002_QueueAddPlayerEffect(effect->player, effect->id, 1, effect->copy);
     }
     return 1;
 }

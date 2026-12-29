@@ -28,7 +28,7 @@ void StoryEvent_HandleDuelEnd(StoryRequest *event) {
         }
     } else if (events & 2) {
         unsigned char items[2];
-        unsigned int mask = Duelist_GetMissingItems(duelist);
+        unsigned int mask = Duelist_GetUngivenClosetItemMask(duelist);
         int choice, mode;
 
         Duelist_ListClosetItems(duelist, items);

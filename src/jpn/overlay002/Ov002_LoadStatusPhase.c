@@ -1,3 +1,4 @@
+#include "../game/ov002_values.h"
 #include "../game/ov002_turn.h"
 #include "../game/background_load.h"
 #include "../game/ov002_status.h"
@@ -11,7 +12,6 @@ enum { TILE_ROW = 128 };            /* bytes of the four tiles that are copied t
 
 struct GraphicsFile;
 extern char *GraphicsFile_GetSpriteTiles(struct GraphicsFile *file);
-extern s8 gOv002_StatusPhasePathFormat[], gOv002_SmallPhasePathFormat[];
 
 /* Loads the picture of a phase, which depends on whose turn it is, and its small label. */
 void Ov002_LoadStatusPhase(Ov002StatusPanel *self, int phase) {

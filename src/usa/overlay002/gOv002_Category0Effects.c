@@ -159,7 +159,7 @@ extern CardFunction Ov002_CanActivateGraverobber;
 extern CardFunction Ov002_CanActivateEarthshaker;
 extern CardFunction Ov002_CanActivateDarkSpiritOfTheSilent;
 extern CardFunction Ov002_CanActivateSebeksBlessing;
-extern CardFunction Ov002_CanActivateOutsideTag35;
+extern CardFunction Ov002_CanActivateExceptSpellTrapTableEvent;
 extern CardFunction Ov002_CanActivateInMainPhaseOne;
 extern CardFunction Ov002_CanActivateMaskOfWeakness;
 extern CardFunction Ov002_CanActivateReturnOfTheDoomed;
@@ -443,7 +443,7 @@ extern CardFunction Ov002_ResolveCreatureSwap;
 extern CardFunction Ov002_ResolveMysticBox;
 extern CardFunction Ov002_ResolveEquipAndSumBorrowedAttack;
 extern CardFunction Ov002_ResolveDestroyThenSummonFromList;
-extern CardFunction Ov002_ResolveReviveAndCountGraveTypes;
+extern CardFunction Ov002_ResolveReviveAndWeakenByGraveTypes;
 extern CardFunction Ov002_ResolveOfferingsToTheDoomed;
 extern CardFunction Ov002_ResolveExchange;
 extern CardFunction Ov002_ResolveDarkSpiritOfTheSilent;
@@ -582,7 +582,7 @@ extern CardFunction Ov002_ResolveChthonianBlast;
 extern CardFunction Ov002_ResolveHeroBarrier;
 extern CardFunction Ov002_ResolvePotOfAvarice;
 extern CardFunction Ov002_ResolveDarkWorldLightning;
-extern CardFunction Ov002_ResolveReviveUnlessPlayerFlagSet;
+extern CardFunction Ov002_ResolveReviveUnlessPlayerHasSummonMark;
 extern CardFunction Ov002_ResolveChangeAnsweredEffect;
 extern CardFunction Ov002_ResolveSimultaneousLoss;
 extern CardFunction Ov002_ResolveRollOut;
@@ -831,7 +831,7 @@ const CardEffect gOv002_Category0Effects[812] = {
     { 0x1321, Ov002_ResolveDestroyFittingSlots, Ov002_FitsSlotOtherAffectedCard, Ov002_CanActivateFinalDestiny, Ov002_StartDiscardCost, 0 },
     { 0x1322, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, Ov002_CanActivateWithFreeMonsterZone, 0, Ov002_ChooseEquipTarget },
     { 0x1323, Ov002_ResolveReplaceFieldSpell, 0, 0, 0, 0 },
-    { 0x1324, Ov002_ResolveDiscardChosenOpponentCard, 0, Ov002_CanActivateWithCardsInOpposingHand, Ov002_StartPayLifePoints, Ov002_ChooseOpponent },
+    { 0x1324, Ov002_ResolveDiscardFromChosenHand, 0, Ov002_CanActivateWithCardsInOpposingHand, Ov002_StartPayLifePoints, Ov002_ChooseOpponent },
     { 0x1325, Ov002_ResolveDelinquentDuo, 0, Ov002_CanActivateWithCardsInOpposingHand, Ov002_StartPayLifePoints, Ov002_ChooseOpponent },
     { 0x1326, Ov002_ResolveDarknessApproaches, Ov002_FitsSlotTurnMonsterFaceDown, Ov002_CanActivateDarknessApproaches, Ov002_StartDiscardCost, Ov002_ChooseFieldTarget },
     { 0x1327, Ov002_ResolveRedirectEffectTarget, 0, Ov002_CanActivateFairysHandMirror, 0, Ov002_ChooseReplacementEffectTarget },
@@ -935,7 +935,7 @@ const CardEffect gOv002_Category0Effects[812] = {
     { 0x1442, Ov002_ResolveRitualSummon, 0, Ov002_CanActivateRitualSummon, 0, 0 },
     { 0x1443, Ov002_ResolveReplaceFieldSpell, 0, 0, 0, 0 },
     { 0x1445, Ov002_ResolveSearchOrScaleAttackByCopyCount, Ov002_FitsSlotOwnFaceUpMonsterTarget, Ov002_CanActivateByCopyEffectCount, Ov002_StartPayLifePoints, Ov002_ChooseFieldTargetAfterThreeEffects },
-    { 0x1446, Ov002_ResolveReviveAndCountGraveTypes, 0, Ov002_CanActivateSummonFromListWithDiscard, Ov002_StartDiscardHandUnlessCostSkipped, Ov002_ChooseListTarget },
+    { 0x1446, Ov002_ResolveReviveAndWeakenByGraveTypes, 0, Ov002_CanActivateSummonFromListWithDiscard, Ov002_StartDiscardHandUnlessCostSkipped, Ov002_ChooseListTarget },
     { 0x145a, Ov002_ResolveDrawCards, 0, Ov002_CanActivateWithEnoughCardsToDraw, 0, Ov002_ChooseOwnPlayer },
     { 0x145b, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseScrollOfBewitchment },
     { 0x145c, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
@@ -991,7 +991,7 @@ const CardEffect gOv002_Category0Effects[812] = {
     { 0x14e1, Ov002_ResolveStampingDestruction, Ov002_FitsSlotDestroyOtherSpellTrap, Ov002_CanActivateWithFaceUpDragon, 0, Ov002_ChooseFieldTarget },
     { 0x14e2, Ov002_ResolveApplyPlayerEffect, 0, 0, 0, 0 },
     { 0x14e4, Ov002_ResolveDestroyFittingSlots, Ov002_FitsSlotBurstBreath, 0, Ov002_StartSelectAndTributeMonster, 0 },
-    { 0x14e6, Ov002_ResolveLifePointChanges, Ov002_FitsSlotEmergencyProvisions, Ov002_CanActivateOutsideTag35, Ov002_StartEmergencyProvisions, 0 },
+    { 0x14e6, Ov002_ResolveLifePointChanges, Ov002_FitsSlotEmergencyProvisions, Ov002_CanActivateExceptSpellTrapTableEvent, Ov002_StartEmergencyProvisions, 0 },
     { 0x14e8, Ov002_ResolveDraggedDownIntoTheGrave, 0, Ov002_CanActivateDraggedDownIntoTheGrave, 0, 0 },
     { 0x14ea, Ov002_ResolveRecoverGraveTargets, 0, Ov002_CanActivateSpellReproduction, Ov002_StartSpellReproduction, Ov002_ChooseListTarget },
     { 0x14eb, Ov002_ResolveApplyKindTwoToTarget, Ov002_FitsSlotFaceUpMonsterTarget, 0, 0, Ov002_ChooseFieldTarget },
@@ -1131,7 +1131,7 @@ const CardEffect gOv002_Category0Effects[812] = {
     { 0x169c, Ov002_ResolveFinalCountdown, 0, 0, Ov002_StartPayLifePoints, 0 },
     { 0x169e, Ov002_ResolveSummonDistinctDarkScorpions, 0, Ov002_CanActivateSummonWithNamedAlly, 0, 0 },
     { 0x169f, Ov002_ResolveReplaceFieldSpell, 0, 0, 0, 0 },
-    { 0x16a0, Ov002_ResolveLifePointChanges, Ov002_FitsSlotOwnTokenOrSendableMonster, Ov002_CanActivateOutsideTag35, Ov002_StartSelectAndSendSlot, 0 },
+    { 0x16a0, Ov002_ResolveLifePointChanges, Ov002_FitsSlotOwnTokenOrSendableMonster, Ov002_CanActivateExceptSpellTrapTableEvent, Ov002_StartSelectAndSendSlot, 0 },
     { 0x16a1, Ov002_ResolveFrozenSoul, 0, Ov002_CanActivateFrozenSoul, 0, 0 },
     { 0x16a2, Ov002_ResolveLinkTargetToSource, Ov002_FitsSlotOwnFaceUpTargetByCardRule, 0, 0, Ov002_ChooseFieldTarget },
     { 0x16a3, Ov002_ResolveApplyKindTwoToFittingSlots, Ov002_FitsSlotOwnFaceUpGroupEffect, Ov002_CanActivateWithAllFiveDarkScorpions, 0, 0 },
@@ -1279,7 +1279,7 @@ const CardEffect gOv002_Category0Effects[812] = {
     { 0x188e, Ov002_ResolveApplyPlayerZeroEffect, 0, Ov002_CanActivateWithDiscardCost, Ov002_StartDiscardCost, 0 },
     { 0x1890, Ov002_ResolveCalculateTargetStatEffect, Ov002_FitsSlotOwnFaceUpTargetByCardRule, Ov002_CanActivateInMainPhaseOne, 0, Ov002_ChooseFieldTarget },
     { 0x1893, Ov002_ResolveApplyKindTwoToTarget, Ov002_FitsSlotOwnFaceUpTargetByCardRule, Ov002_CanActivateOverpoweringEye, 0, Ov002_ChooseFieldTarget },
-    { 0x18ca, Ov002_ResolveCalculateTargetStatEffect, Ov002_FitsSlotGiftOfTheMartyr, Ov002_CanActivateOutsideTag35, Ov002_StartSelectAndSendSlot, Ov002_ChooseFieldTarget },
+    { 0x18ca, Ov002_ResolveCalculateTargetStatEffect, Ov002_FitsSlotGiftOfTheMartyr, Ov002_CanActivateExceptSpellTrapTableEvent, Ov002_StartSelectAndSendSlot, Ov002_ChooseFieldTarget },
     { 0x18cb, Ov002_ResolveApplyKindTwoToTarget, Ov002_FitsSlotOwnFaceUpTargetByCardRule, Ov002_CanActivateDoubleAttack, Ov002_StartChooseAndDiscardHandCard, Ov002_ChooseFieldTarget },
     { 0x18cc, Ov002_ResolveReviveGraveTarget, 0, Ov002_CanActivateSpecialSummonFromList, Ov002_StartPayLifePoints, Ov002_ChooseListTarget },
     { 0x18cd, Ov002_ResolveApplyKindTwoToFittingSlots, Ov002_FitsSlotOwnFaceUpGroupEffect, 0, 0, 0 },
@@ -1338,7 +1338,7 @@ const CardEffect gOv002_Category0Effects[812] = {
     { 0x196f, Ov002_ResolvePotOfAvarice, 0, Ov002_CanActivateWithFiveMonstersInGrave, 0, Ov002_ChooseMultipleListTargets },
     { 0x1970, Ov002_ResolveDarkWorldLightning, Ov002_FitsSlotDestroyOtherSetCard, Ov002_CanActivateWithOtherHandCard, 0, Ov002_ChooseFieldTarget },
     { 0x1972, 0, 0, Ov002_CanActivatePlayOrSummonWithSlotMark, 0, 0 },
-    { 0x1973, Ov002_ResolveReviveUnlessPlayerFlagSet, 0, Ov002_CanActivateListSummonWithFlag16Clear, Ov002_StartAddPlayerEffectForCopy, Ov002_ChooseListTarget },
+    { 0x1973, Ov002_ResolveReviveUnlessPlayerHasSummonMark, 0, Ov002_CanActivateListSummonWithFlag16Clear, Ov002_StartAddPlayerEffectForCopy, Ov002_ChooseListTarget },
     { 0x1974, Ov002_ResolveRecoverGraveTargets, 0, Ov002_CanActivateWithTwoListableCards, 0, Ov002_ChooseMultipleListTargets },
     { 0x1975, Ov002_ResolveChangeAnsweredEffect, 0, Ov002_CanActivateDarkDeal, Ov002_StartPayLifePoints, 0 },
     { 0x1976, Ov002_ResolveSimultaneousLoss, 0, Ov002_CanActivateWithBothDecksNonempty, 0, 0 },

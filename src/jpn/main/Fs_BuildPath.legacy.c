@@ -1,17 +1,11 @@
+#include "../game/archive_data.h"
 #include <nitro/types.h>
 #include <nitro/fs_inner.h>
 #include "../game/file_system.h"
 
 #define NO_PATH_ID 0x10000
 
-typedef struct {
-    char *buffer;
-    u32 capacity;
-    u16 size, dirId;
-} PathOutput;
-
 extern void MI_CpuCopyBytes(const void *source, void *destination, u32 size);
-extern char gFsDriveSeparator[];
 
 static inline int isDirectory(FsFile *file) {
     if (file->flags & FS_FILE_IS_DIR) {
@@ -27,7 +21,7 @@ int Fs_BuildPath(void *file) {
     FsDirEntry entry;
     FsFile ctx;
     FSArchive *archive;
-    PathOutput *out;
+    FsPathOutput *out;
     u32 dirId;
     u32 fileId;
     char *buffer;
@@ -35,7 +29,7 @@ int Fs_BuildPath(void *file) {
     u32 parent, length, pos, len;
 
     archive = input->archive;
-    out = (PathOutput *)&input->arg;
+    out = &input->arg.build;
     FS_InitFile(&ctx);
     ctx.archive = input->archive;
     if (isDirectory(input) != 0U) {
