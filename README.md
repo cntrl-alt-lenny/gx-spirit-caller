@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="assets/github-banner.png" alt="Yu-Gi-Oh! GX Spirit Caller logo over a duel field and binary code" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.png">
+    <img src="assets/logo-light.png" alt="Yu-Gi-Oh! GX Spirit Caller logo" width="560">
+  </picture>
 </p>
 
 <h1 align="center">GX Spirit Caller Decomp</h1>
