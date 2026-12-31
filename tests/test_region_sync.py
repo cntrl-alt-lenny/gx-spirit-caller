@@ -652,37 +652,23 @@ class TestText(unittest.TestCase):
     def text(self, source: str, **kw) -> tuple[str, list[str]]:
         return rs.translate(source, self.names, "main", {"game/scene.h"}, **kw)
 
-    def test_comments_are_translated_and_stale_sentences_left_out(self):
+    def test_comments_are_translated_and_stay_whole(self):
         self.assertEqual(self.text("/* Like func_02100000 at 0x02100000. */\nint a;\n")[0],
                          "/* Like func_02100010 at 0x02100010. */\nint a;\n")
         self.assertEqual(self.text("/* Adds one. See func_02100008 for the rest. Then stops. */\nint a;\n")[0],
-                         "/* Adds one. Then stops. */\nint a;\n")
-        self.assertEqual(self.text("/* Brief 123 wave 2. */\nint a; // campaign note\nint b;\n")[0],
-                         "int a;\nint b;\n")
-        for note in ("Lever cm-sm64ds-lever-apply.", "Since PR\n * #126.", "Shifts (see #218 intel).",
-                     "From build/eur/asm/x.s."):
-            self.assertEqual(self.text(f"/* Adds one. {note} */\nint a;\n")[0], "/* Adds one. */\nint a;\n")
+                         "/* Adds one. See func_02100008 (in EUR) for the rest. Then stops. */\nint a;\n")
+        for note in ("Brief 123 wave 2.", "Since PR\n * #126.", "From build/eur/asm/x.s."):
+            source = f"/* Adds one. {note} */\nint a; // {note.split()[0]}\nint b;\n"
+            self.assertEqual(self.text(source)[0], source)
 
-    def test_game_words_survive_and_region_notes_go_as_whole_sentences(self):
-        good = "/* A brief recipe: Swarm of Scarabs and the wave 2 reward. */\n"
-        self.assertEqual(self.text(good)[0], good)
+    def test_sentences_that_name_a_region_stay(self):
         for start, end in (("/* ", " */"), ("// ", "")):
-            for bad in ("No EUR link uses it.", "The European version checks it.", "Only in USA.",
-                        "The JPN build skips this.", "Clears 02100008."):
-                source = f"int a;  {start}A recipe. {bad} Then stops.{end}\n"
-                self.assertEqual(self.text(source)[0], f"int a;  {start}A recipe. Then stops.{end}\n")
-                self.assertEqual(self.text(f"int a;  {start}{bad}{end}\n")[0], "int a;\n")
-        self.assertEqual(self.text("  /* Only in EUR. */\nint/* EUR */ x;\n")[0], "int x;\n")
-        self.assertEqual(self.text("int/* EUR */x;\n")[0], "int x;\n")
+            for note in ("No EUR link uses it.", "The European version checks it.", "Only in USA.",
+                         "The JPN build skips this."):
+                source = f"int a;  {start}A recipe. {note} Then stops.{end}\nint/* EUR */x;\n"
+                self.assertEqual(self.text(source)[0], source)
 
-    def test_region_sentences_go_even_beside_a_version_check(self):
-        note = "/* The European version swaps the console codes for French and German. */\n"
-        branch = ("if (gSharedState.version == 2) {\n    switch (owner.language) {\n"
-                  "    case 2: return LANGUAGE_FRENCH;\n    case 3: return LANGUAGE_GERMAN;\n    }\n}\n")
-        plain = "/* Reads the console language. */\n"
-        self.assertEqual(self.text(plain + note + branch)[0], plain + branch)
-
-    def test_short_addresses_are_translated_or_left_out(self):
+    def test_short_addresses_are_translated_or_said_to_be_european(self):
         for eur, usa in (("0x2100000", "0x2100010"), ("2100000", "2100010"), ("0x4000000", "0x4000000")):
             self.assertEqual(self.text(f"/* Reads {eur}. */\n")[0], f"/* Reads {usa}. */\n")
         self.names.eur.symbol_at |= {("main", 0x021CF17C): "data_021cf17c", ("main", 0x021CE950): "data_021ce950"}
@@ -690,7 +676,7 @@ class TestText(unittest.TestCase):
                               self.names.map | {("main", 0x021CF17C): ("main", 0x021CF09C)})
         self.assertEqual(self.text("/* Clears cf17c.unk4, f2270 and 0xcf17c, 45288 times. */\n")[0],
                          "/* Clears cf09c.unk4, f2270 and 0xcf17c, 45288 times. */\n")
-        self.assertEqual(self.text("/* Adds one. Clears ce950. */\n")[0], "/* Adds one. */\n")
+        self.assertEqual(self.text("/* Adds one. Clears ce950. */\n")[0], "/* Adds one. Clears ce950 (in EUR). */\n")
 
     def test_an_unmapped_name_is_reported_unless_only_declared(self):
         used = "extern int func_02100008(void);\nint f(void) { return func_02100008(); }\n"
