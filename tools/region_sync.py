@@ -104,6 +104,8 @@ declarations lost from their old headers. The tool checks compiled section
 images of staying regional C and C++ files in scope. If it suppresses a new declaration to
 avoid a local conflict, it gives the declaration to proposed sources that need it
 and also checks consumers it finds outside the selected modules.
+A run for some modules also checks the files of the others that name, also through a
+header, something that a new C file covers without defining it.
 After refusals, restore regional prototypes for definitions that stay with other
 types and check the affected ports again. A private header can supply older field
 spellings if its record layout agrees, without changing that header.
@@ -152,7 +154,7 @@ from collections.abc import Callable, Iterable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field, replace
 from difflib import SequenceMatcher
-from functools import lru_cache
+from functools import cache, lru_cache
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -2538,31 +2540,6 @@ def make_plan(root: Path, region: str, modules: set[str], jobs: int, pending: Pa
                 raise proven_objects.ProvenObjectsError("the object list changed during planning")
             check_replacements(root, other, good, renamed_objects(deferred, renames))
 
-        # Files of the region that stay as they are must still compile to the same with the new headers.
-        stays = []
-        for u, (m, r) in other.units.items():
-            if not u.startswith(f"src/{region}/") or u in gone or not u.endswith((".c", ".cpp")):
-                continue
-            selected = not modules or m in modules
-            if not selected and not changed:
-                continue
-            text = on_disk(u)
-            seen = set()
-            mine = reach_own(text, own, names, u.count("/") - 2) if selected else text
-            new = reached_headers(u, mine, updated, seen)
-            if not selected and changed.isdisjoint(seen):
-                continue
-            # A module left out gets the renames, also of types, and nothing else. Check exactly that text.
-            old = substitute(reached_headers(u, text, on_disk), renames)
-            final = follow_types(substitute(mine, renames), old, new, names, m)
-            if selected:
-                final = keep_declarations(final, old, new)
-            stays.append(Port(u, m, 0, u, r, final))
-        for path in (root / "src" / region).rglob("*.h"):
-            copy = shadow / "before" / path.relative_to(root)
-            copy.parent.mkdir(parents=True, exist_ok=True)
-            copy.write_bytes(path.read_bytes())
-
         # A header can bring in a name that the text does not have. None may lie in a new C file without being defined.
         covered = defaultdict(list)
         for p in good:
@@ -2575,6 +2552,36 @@ def make_plan(root: Path, region: str, modules: set[str], jobs: int, pending: Pa
             i = bisect_left(covered[module], at + 1, key=lambda row: row[0]) - 1
             if i >= 0 and at < covered[module][i][1] and name not in covered[module][i][2]:
                 lost.add(name)
+
+        @cache
+        def names_lost(header: str) -> bool:
+            return not lost.isdisjoint(WORD.findall(updated(header) or ""))
+
+        # Files of the region that stay as they are must still compile to the same with the new headers.
+        stays = []
+        for u, (m, r) in other.units.items():
+            if not u.startswith(f"src/{region}/") or u in gone or not u.endswith((".c", ".cpp")):
+                continue
+            selected = not modules or m in modules
+            if not selected and not changed and not lost:
+                continue
+            text = on_disk(u)
+            seen = set()
+            mine = reach_own(text, own, names, u.count("/") - 2) if selected else text
+            new = reached_headers(u, mine, updated, seen)
+            if not selected and changed.isdisjoint(seen) and lost.isdisjoint(WORD.findall(mine)) and not any(
+                    map(names_lost, seen)):
+                continue
+            # A module left out gets the renames, also of types, and nothing else. Check exactly that text.
+            old = substitute(reached_headers(u, text, on_disk), renames)
+            final = follow_types(substitute(mine, renames), old, new, names, m)
+            if selected:
+                final = keep_declarations(final, old, new)
+            stays.append(Port(u, m, 0, u, r, final))
+        for path in (root / "src" / region).rglob("*.h"):
+            copy = shadow / "before" / path.relative_to(root)
+            copy.parent.mkdir(parents=True, exist_ok=True)
+            copy.write_bytes(path.read_bytes())
 
         def aims(built: Path, new: dict[str, str]) -> dict[tuple[str, int], tuple]:
             """Where the references lead: a header can turn a label into a base and an offset. `new` are the names

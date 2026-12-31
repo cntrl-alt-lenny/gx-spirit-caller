@@ -870,14 +870,14 @@ class TestPlan(unittest.TestCase):
                 self.assertEqual(plan["headers"][header], "" if reject else line)
                 self.assertEqual(bool(plan["good"]), not reject)
 
-    def plan(self, root, eur, usa, compile_unit, objects=(), eur_objects=()):
+    def plan(self, root, eur, usa, compile_unit, objects=(), eur_objects=(), modules=()):
         (root / "tools").mkdir(exist_ok=True)
         for name in ("reference", "fake_match"):
             (root / f"tools/{name}_baseline.txt").write_text("", encoding="utf-8")
         with mock.patch.object(rs, "load_region", side_effect=[eur, usa]), \
                 mock.patch.object(rs.proven_objects, "load", side_effect=[objects, eur_objects]), \
                 mock.patch.object(rs, "compile_unit", compile_unit):
-            return rs.make_plan(root, "usa", set(), 1)
+            return rs.make_plan(root, "usa", set(modules), 1)
 
     def test_a_private_group_cannot_define_the_path_of_its_first_member(self):
         unit = "src/main/paths.c"
@@ -933,20 +933,24 @@ class TestPlan(unittest.TestCase):
                                  ([f"nobody would define second inside {new}"], 0) if kept else ([], 1))
 
     def test_a_label_that_a_staying_file_gets_from_a_header_is_missed(self):
-        unit, reader, old = "src/main/whole.c", "src/usa/main/read.c", "src/usa/main/old.s"
+        unit, reader, old, cell = "src/main/whole.c", "src/usa/main/read.c", "src/usa/main/old.s", "src/usa/main/cell.h"
         for needs, before, problem in ((("second", 0), ("second", 0), ["nobody would define second"]),
                                        (("whole", 4), ("second", 0), []), (("whole", 4), ("whole", 4), []),
                                        (("whole", 0), ("whole", 4), ["other references than before"]),
                                        # A header that all versions share still says the region's old name.
                                        (("data_02100014", 0), ("data_02100014", 0), ["other references than before"]),
                                        # The base of the proven object can lie inside the new file.
-                                       (("data_02100014", 4), ("data_02100014", 4), ["nobody would define data_02100014"])):
-            inner = needs == ("data_02100014", 4)
-            third = "third" if inner else "data_02100018"
+                                       (("data_02100014", 4), ("data_02100014", 4), ["nobody would define data_02100014"]),
+                                       # A reader in a module left out can reach another variable from the lost name.
+                                       (("data_02100014", -4), ("data_02100014", -4), ["nobody would define data_02100014"])):
+            other = needs[1] < 0
+            inner = needs[0] == "data_02100014" and needs[1] != 0
+            third = "third" if inner and not other else "data_02100018"
             label = "second" if needs[0] != "data_02100014" else needs[0]
             with self.subTest(needs=needs, before=before), tempfile.TemporaryDirectory() as d:
                 root = Path(d)
-                for path, text in ((unit, "int whole[3] = {1, 2, 3};\n"), (reader, "int *f(void) { return CELL; }\n"),
+                for path, text in ((unit, "int whole[3] = {1, 2, 3};\n"), (cell, f"#define CELL {needs[0]}\n"),
+                                   (reader, '#include "cell.h"\nint *f(void) { return CELL; }\n'),
                                    (old, f"whole:\n    .word 1\n{label}:\n    .word 2\n{third}:\n    .word 3\n")):
                     (root / path).parent.mkdir(parents=True, exist_ok=True)
                     (root / path).write_text(text, encoding="utf-8")
@@ -959,21 +963,20 @@ class TestPlan(unittest.TestCase):
                     return built
 
                 eur, usa = [region(name, [("f", 0, code(1)), ("g", 0, code(5))],
-                                   [(BASE + 4, "load", BASE + 20 + 4 * inner), (BASE + 12, "load", BASE + 16)],
+                                   [(BASE + 4, "load", BASE + 20 + needs[1] if inner else BASE + 20), (BASE + 12, "load", BASE + 16)],
                                    [("whole", BASE + 16), (third, BASE + 24)]
                                    + ([("second" if name == "eur" else label, BASE + 20)] if name == "usa" or not inner else []),
                                    {file: ("main", {".data": (BASE + 16, BASE + 28)})})
                             for name, file in (("eur", unit), ("usa", old))]
-                usa.units[reader] = ("main", {".text": (BASE, BASE + 8)})
+                usa.units[reader] = ("ov001" if other else "main", {".text": (BASE, BASE + 8)})
                 for item in (eur, usa):
                     item.images["main"] = (BASE, code(1) + code(5) + struct.pack("<3I", 1, 2, 3))
                     item.sections["main"][".data"] = (BASE + 16, BASE + 28)
                 base, start, labels = (label, BASE + 20, {}) if inner else ("whole", BASE + 16, {label: BASE + 20})
                 proven = rs.proven_objects.ProvenObject("main", base, start, BASE + 28, "f", labels | {third: BASE + 24})
-                plan = self.plan(root, eur, usa, compile_use, [proven])
+                plan = self.plan(root, eur, usa, compile_use, [proven], modules=["main"] if other else [])
                 self.assertEqual(len(plan["good"]), 1, [p.problems for p in plan["ports"]])
-                self.assertEqual([p.problems for p in plan["stays"]],
-                                 [problem])
+                self.assertEqual([p.problems for p in plan["stays"]], [problem])
 
     def test_plan_needs_both_the_restored_declaration_and_the_renamed_object(self):
         unit = "src/main/read.c"
