@@ -18,9 +18,10 @@ extern void DwcMatch_SetState(int state);
 extern void DwcMatch_IgnoreBrowserEvent0(void *unused0);
 extern int GsBrowser_GetServerCount(struct GsBrowser *browser);
 extern struct GsServer *GsBrowser_GetServer(struct GsBrowser *browser, int index);
-extern void GsBrowser_RemoveServer(struct GsBrowser *browser, struct GsServer *server);
-extern int GsServer_GetAddress(void *server);
+extern int GsServer_GetAddress(struct GsServer *server);
 extern unsigned short GsServer_GetPort(struct GsServer *server);
+extern int GsServer_GetIntField(struct GsServer *server, const unsigned char *name, int fallback);
+extern void GsBrowser_RemoveServer(struct GsBrowser *browser, struct GsServer *server);
 extern int DwcMatch_FilterServers(int sortServers);
 extern int DwcMatch_RequestMatch(int profileId, int sendLater);
 extern int DwcMatch_CheckCommandResult(int result);
@@ -29,7 +30,6 @@ extern int DwcMatch_CancelPeerRequest(int profileId);
 extern int DwcMatch_RequestNextFriendMatch(int sendLater, int stayOnCurrent, int lastProfileId);
 extern int DwcMatch_StartPeerConnection(int clientIndex, unsigned int cookie, void *server);
 extern int DwcMatch_QueryServers(int profileId);
-extern int GsServer_GetIntField(struct GsServer *server, const unsigned char *name, int fallback);
 
 void DwcMatch_HandleBrowserEvent(struct GsBrowser *browser, int event,
                                  struct GsServer *newServer, void *unused) {

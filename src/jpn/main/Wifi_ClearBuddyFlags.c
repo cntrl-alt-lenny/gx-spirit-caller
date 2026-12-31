@@ -1,8 +1,7 @@
+#include "../game/dwc_account.h"
 #include <nitro/dwc_friend.h>
 
 #include "../game/wifi_session.h"
-
-extern void Dwc_ClearBuddyFlag(void *friendData);
 
 void Wifi_ClearBuddyFlags(WifiSession *session) {
     int i;

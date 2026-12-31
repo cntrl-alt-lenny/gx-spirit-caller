@@ -1,10 +1,9 @@
+#include "../game/dwc_connections.h"
 #include "../game/wifi_session.h"
 
 extern void Wifi_HandleMatchResult(int error, int isCancelled, int isSelf, int isHost,
                                    int friendIndex, int arg);
 extern void Wifi_OnNewPlayer(int friendIndex, void *arg);          /* a new player has come */
-extern int Dwc_JoinFriend(int friendIndex, DwcFriendMatchCallback callback, int arg,
-                          DwcNewPeerCallback newPlayerCallback, void *newPlayerArg);
 
 /* Joins the match a friend hosts. Returns 0 if that cannot start now. */
 int Wifi_JoinFriend(WifiSession *session, int friendIndex) {

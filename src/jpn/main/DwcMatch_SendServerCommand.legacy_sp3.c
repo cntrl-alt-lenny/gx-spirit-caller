@@ -1,10 +1,11 @@
+#include "../game/peer_socket.h"
+#include "../game/network_text.h"
+
 #include <nitro/mi.h>
 
 #include "../game/dwc_match.h"
 #include "runtime/intrinsics.h"
 
-extern char gDwcMatchServerCommandMagic[]; /* "SBCM" */
-extern char *Gt2_FormatEndpoint(unsigned int address, int port, char *buffer);
 extern int GsBrowser_SendServerMessage(struct GsBrowser *browser, char *host, int port,
                                        void *data, int size);
 

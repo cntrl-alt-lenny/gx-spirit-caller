@@ -1,4 +1,5 @@
 /* The same code as in Europe; only the record of the match is 8 bytes shorter here. */
+#include "../game/datagrams.h"
 #include "../game/dwc_friends.h"
 #include "../game/dwc_peers.h"
 #include "../game/nat_session.h"
@@ -7,7 +8,6 @@
 
 #include "../game/dwc_match.h"
 
-extern void GsReport_ReportStateChange(struct GsReport *report);
 extern void GsBrowser_ClearServers(struct GsBrowser *browser);
 extern void GsBrowser_FreeBrowser(struct GsBrowser *browser);
 

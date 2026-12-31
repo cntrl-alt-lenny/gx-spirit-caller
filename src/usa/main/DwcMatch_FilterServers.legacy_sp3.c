@@ -2,15 +2,9 @@
 #include "../game/network_text.h"
 
 #include "../game/dwc_match.h"
+#include "../game/server_browser.h"
 
-struct GsServer;
-extern int GsBrowser_GetServerCount(struct GsBrowser *browser);
-extern struct GsServer *GsBrowser_GetServer(struct GsBrowser *browser, int index);
-extern int GsServer_GetIntField(struct GsServer *server, const unsigned char *name, int fallback);
 extern void GsBrowser_RemoveServer(struct GsBrowser *browser, struct GsServer *server);
-extern void GsServer_SetIntField(void *server, void *name, int value);
-extern void GsBrowser_SortServers(struct GsBrowser *browser, int ascending, char *sortKey,
-                                  int mode);
 extern u32 Dwc_GetRandomValue(u32 limit);
 
 #define MAX_RATING 0x7fffff

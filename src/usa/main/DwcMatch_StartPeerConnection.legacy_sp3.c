@@ -4,12 +4,13 @@
 #include "../game/dwc_match.h"
 
 extern unsigned int Dwc_GetRandomValue(unsigned int limit);
+/* Not from server_browser.h: it declares Gs_SendDatagram in another way than gs_sockets.h. */
 struct GsServer;
 extern unsigned short GsServer_GetPrivatePort(struct GsServer *server); /* private port */
 extern int GsServer_GetPrivateAddress(struct GsServer *server);         /* private address */
 extern int GsServer_HasPrivateAddress(struct GsServer *server);         /* has it one? */
 extern unsigned short GsServer_GetPort(struct GsServer *server);
-extern int GsServer_GetAddress(void *server);
+extern int GsServer_GetAddress(struct GsServer *server);
 extern int GsBrowser_GetAddressForComparison(struct GsBrowser *browser); /* our public address */
 
 /* Connects to the next peer. With `clientIndex` 0 this console chooses between a direct connection

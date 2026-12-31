@@ -1,6 +1,5 @@
+#include "../game/dwc_search.h"
 #include "../game/dwc_match.h"
-
-extern int DwcMatch_CheckBrowserResult(int result);
 
 /* Goes to the host moveProfileId, or starts over without one. Returns 0, or the error. */
 int DwcMatch_RetryMatch(void) {

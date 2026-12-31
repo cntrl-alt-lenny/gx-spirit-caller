@@ -1,6 +1,10 @@
 /* DwcMatch_HandleNatResult: the try to get through the routers to another console has ended. If it
  * worked, one side connects to the address that was found and the other waits for that. If not, try
  * once more or give up on this player. */
+#include "../game/dwc_match_data.h"
+#include "../game/dwc_peers.h"
+#include "../game/dwc_search.h"
+#include "../game/peer_socket.h"
 #include "../game/dwc_session.h"
 #include "../game/datagrams.h"
 #include <nitro/os_format.h>
@@ -14,17 +18,11 @@ enum { NAT_FAILED = 1, NAT_FAILED_TRY_AGAIN = 2 };
 /* The port comes in network order. */
 #define SWAP_BYTES(value) ((((value) >> 8) & 0xff) | (((value) << 8) & 0xff00))
 
-extern char gDwcMatchNumberFormat[];        /* "%u" */
-
 extern void DwcMatch_SetState(int state);
 extern int DwcMatch_HandleNatFailure(int isNoMatter);
-extern int DwcMatch_CheckConnectResult(int result);
-extern int DwcMatch_CheckNatFailureCode(int result);
-extern int DwcMatch_CheckNatResult(int result);
 extern int DwcMatch_RestartOrFail(int unused);
 extern int DwcMatch_RecoverPeerFailure(int profileId);
 extern int DwcMatch_StartNatNegotiation(struct DwcMatchNat *nat); /* a DwcNatPeer */
-extern char *Gt2_FormatEndpoint(unsigned int address, int port, char *text);
 
 void DwcMatch_HandleNatResult(int result, int unused, DwcNatAddress *found, DwcNatPeer *nat) {
     int index;

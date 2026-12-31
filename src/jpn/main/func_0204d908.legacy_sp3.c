@@ -1,17 +1,14 @@
 /* The same code as in Europe; only the record of the match is 8 bytes shorter here. */
+#include "../game/datagrams.h"
 #include "../game/dwc_friends.h"
 #include "../game/dwc_search.h"
+#include "../game/dwc_status.h"
 #include "../game/peer_socket.h"
 #include <nitro/os_time.h>
 
 #include "../game/dwc_match.h"
 
-extern int Dwc_GetSessionState(void);
 extern int Dwc_ClosePlayerConnection(int playerId);
-struct Gt2Socket;
-extern void Gt2_CloseAllConnections(struct Gt2Socket *socket);
-extern void GsNat_CancelNegotiation(int cookie);
-extern void GsReport_ReportStateChange(struct GsReport *report);
 struct GsServer;
 extern struct GsServer *GsBrowser_GetServer(struct GsBrowser *browser, int index);
 

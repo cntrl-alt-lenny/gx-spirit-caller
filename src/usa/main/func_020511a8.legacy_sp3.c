@@ -1,12 +1,12 @@
+#include "../game/dwc_friends.h"
+#include "../game/dwc_peers.h"
+#include "../game/status_text.h"
 #include "../game/dwc_match.h"
 #include "../game/server_browser.h"
 
 extern int DwcMatch_CheckBrowserResult(int result);
-extern int DwcFriends_SetPresence(int status, char *statusString, char *locationString);
-extern int DwcMatch_CheckGpResult(int result);
 extern void DwcMatch_HandleBrowserEvent(struct GsBrowser *browser, int event,
                                         struct GsServer *newServer, void *unused);
-extern unsigned int gDwcEmptyStatusText[1]; /* a zero word: an empty text */
 
 /* Joins the friend `profileId`, who is hosting. */
 void DwcMatch_StartFriendJoin(int profileId, DwcMatchedCallback callback, void *arg,
@@ -26,7 +26,7 @@ void DwcMatch_StartFriendJoin(int profileId, DwcMatchedCallback callback, void *
     if (DWC_MATCH->browser == 0) {
         if (DwcMatch_CheckBrowserResult(5) != 0) return;
     }
-    if (DwcMatch_CheckGpResult(DwcFriends_SetPresence(5, (char *)gDwcEmptyStatusText, 0)) != 0) return;
+    if (DwcMatch_CheckGpResult(DwcFriends_SetPresence(5, gDwcEmptyStatusText, 0)) != 0) return;
     if (DWC_MATCH->report == 0) {
         if (DwcMatch_InitServerReporting(DWC_MATCH->ownProfileId) != 0) return;
     }
