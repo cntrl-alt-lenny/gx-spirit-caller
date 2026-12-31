@@ -527,7 +527,7 @@ ScriptModelData gMonplaneModels[] = {
     { gPath_monplane_m6314_anm_narc, gFile_m6314_anm_mdl_bin, 0, 0, gFile_m6314_anm_texanm_bin, 0, 0, { 0, 0, 0 }, 1 },
     { gPath_monplane_m6315_anm_narc, gFile_m6315_anm_mdl_bin, 0, 0, gFile_m6315_anm_texanm_bin, 0, 0, { 0, 0, 0 }, 1 },
     { gPath_monplane_m6317_anm_narc, gFile_m6317_anm_mdl_bin, 0, 0, gFile_m6317_anm_texanm_bin, 0, 0, { 0, 0, 0 }, 1 },
-    { data_020ef010, gFile_m6341_anm_mdl_bin, 0, 0, gFile_m6341_anm_texanm_bin, 0, 0, { 0, 0, 0 }, 1 },
+    { gPath_monplane_m6341_anm_narc, gFile_m6341_anm_mdl_bin, 0, 0, gFile_m6341_anm_texanm_bin, 0, 0, { 0, 0, 0 }, 1 },
     { gPath_monplane_m6343_anm_narc, gFile_m6343_anm_mdl_bin, 0, 0, gFile_m6343_anm_texanm_bin, 0, 0, { 0, 0, 0 }, 1 },
     { gPath_monplane_m6344_anm_narc, gFile_m6344_anm_mdl_bin, 0, 0, gFile_m6344_anm_texanm_bin, 0, 0, { 0, 0, 0 }, 1 },
     { gPath_monplane_m6345_anm_narc, gFile_m6345_anm_mdl_bin, 0, 0, gFile_m6345_anm_texanm_bin, 0, 0, { 0, 0, 0 }, 1 },

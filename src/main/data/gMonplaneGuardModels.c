@@ -13,7 +13,7 @@ ScriptModelData gMonplaneGuardModels[] = {
     { gPath_monplane_m4880_g_anm_narc, gFile_m4880_g_anm_mdl_bin, 0, 0, gFile_m4880_g_anm_texanm_bin, 0, 0, { 0, 0, 0 }, 1 },
     { gPath_monplane_m4927_g_anm_narc, gFile_m4927_g_anm_mdl_bin, gFile_m4927_g_anm_mdlanm_bin, 0, gFile_m4927_g_anm_texanm_bin, 0, 0, { 0, 0, 0 }, 1 },
     { gPath_monplane_m5140_g_anm_narc, gFile_m5140_g_anm_mdl_bin, gFile_m5140_g_anm_mdlanm_bin, 0, 0, 0, 0, { 0, 0, 0 }, 1 },
-    { gPath_monplane_m5553_g_anm_narc, gFile_m5553_g_anm_mdl_bin, data_020f0bf6, 0, gFile_m5553_g_anm_texanm_bin, 0, 0, { 0, 0, 0 }, 1 },
+    { gPath_monplane_m5553_g_anm_narc, gFile_m5553_g_anm_mdl_bin, gFile_m5553_g_anm_mdlanm_bin, 0, gFile_m5553_g_anm_texanm_bin, 0, 0, { 0, 0, 0 }, 1 },
     { gPath_monplane_m5697_g_anm_narc, gFile_m5697_g_anm_mdl_bin, gFile_m5697_g_anm_mdlanm_bin, 0, gFile_m5697_g_anm_texanm_bin, 0, 0, { 0, 0, 0 }, 1 },
     { gPath_monplane_m6181_g_anm_narc, gFile_m6181_g_anm_mdl_bin, gFile_m6181_g_anm_mdlanm_bin, 0, 0, 0, 0, { 0, 0, 0 }, 1 },
     { gPath_monplane_m6293_g_anm_narc, gFile_m6293_g_anm_mdl_bin, gFile_m6293_g_anm_mdlanm_bin, 0, gFile_m6293_g_anm_texanm_bin, 0, 0, { 0, 0, 0 }, 1 },

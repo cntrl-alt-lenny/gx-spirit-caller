@@ -20726,36 +20726,36 @@ src/main/data/gDuelistSpots.c:
     complete
     .data start:0x020c59ec end:0x020c5a30
 
-src/main/data/data_020c5a30.c:
+src/main/data/gDuelistSpotTimeNoon3.c:
     complete
     .data start:0x020c5a30 end:0x020c5a38
 src/main/data/gStoreClerkNameTome.c:
     complete
     .data start:0x020c5a38 end:0x020c5a40
-src/main/data/data_020c5a40.c:
+src/main/data/gDuelistSpotTimeEvening3.c:
     complete
     .data start:0x020c5a40 end:0x020c5a48
 src/main/data/gStoreScriptTokenSHIP.c:
     complete
     .data start:0x020c5a48 end:0x020c5a50
-src/main/data/data_020c5a50.c:
+src/main/data/gDuelistSpotTimeNight4.c:
     complete
     .data start:0x020c5a50 end:0x020c5a80
 
-src/main/data/data_020c5a80.c:
+src/main/data/gDuelistSpotTimeNight3.c:
     complete
     .data start:0x020c5a80 end:0x020c5a90
 
 src/main/data/gReferenceRoomScriptTokenTUTO.c:
     complete
     .data start:0x020c5a90 end:0x020c5a98
-src/main/data/data_020c5a98.c:
+src/main/data/gDuelistSpotTimeNoon2.c:
     complete
     .data start:0x020c5a98 end:0x020c5aa0
 src/main/data/gReferenceRoomScriptTokenTUME.c:
     complete
     .data start:0x020c5aa0 end:0x020c5aa8
-src/main/data/data_020c5aa8.c:
+src/main/data/gDuelistSpotTimeNight2.c:
     complete
     .data start:0x020c5aa8 end:0x020c5ab0
 src/main/data/gStoreClerkNameSeiko.c:
@@ -20807,7 +20807,7 @@ src/main/data/gSpiritDuelistNameHaneHane.c:
 src/main/data/gStoreScriptTokenPRELIST.c:
     complete
     .data start:0x020c5b48 end:0x020c5b54
-src/main/data/data_020c5b54.c:
+src/main/data/gDuelistSpotTimeAfterSchool4.c:
     complete
     .data start:0x020c5b54 end:0x020c5b60
 src/main/data/gStoreScriptTokenPRECARD.c:
