@@ -197,51 +197,11 @@ extern SpritePaths gOv020_SpriteFiles[2];
 
 #include "../game/memory.h"
 
-/* Memory and files. */
-extern void Memory_Free(void *block);
-extern void *File_Load(const char *path, int alignment, int group);
-
-/* Texts */
-extern int CardData_SetWork(CardFiles *files);
-extern void CardData_Load(int language);        /* loads them */
-extern char *GameText_Get(int id);             /* a text of the game */
-extern void Text_LoadHalfWidthFonts(int mask);           /* loads fonts, one bit for each */
-extern void Palette_MakeGradient(u16 *palette, u16 to, u16 from);  /* 16 steps between two colours */
-extern void Text_SetColours(u32 colour, u32 shadow);
-extern void Text_InitArea(TextState *text, int width, int height);  /* starts an area of tiles */
-extern void Text_SetWidthModeForLanguage(int language);        /* 0 for Japanese letters */
-extern void Text_GetEndPoint(TextState *text, int *x, int *y);         /* where the text ended */
-extern int Text_IsFinished(TextState *text);      /* did all of it fit? */
-extern int Text_GetWidth(const char *string, int size);                   /* the width in pixels */
-/* Declaring this void changes the loads in Ov020_DrawQuestion. */
+/* These two are in "../game/text.h", but there Text_Measure is void, which changes the loads in
+ * Ov020_DrawQuestion. */
 extern int Text_Measure(TextState *text, char *string, int x, int y, int size);
 extern void Text_DrawWithDropShadow(TextState *text, char *string, char *tiles, int x, int y,
         int size);
-extern void Text_DrawWithOutline(TextState *text, char *string, char *tiles, int x, int y,
-        int size);
-
-/* Touch screen */
-extern void Touch_GetPoint(int *x, int *y);      /* the touched point */
-extern u32 Touch_IsPressed(void);                 /* touched since the last frame */
-extern int Touch_IsHeldRaw(void);                 /* touched now */
-extern u32 Touch_IsReleased(void);                 /* let go since the last frame */
-
-/* Sound */
-struct SoundEntry;
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);   /* plays a sound effect */
-extern struct SoundEntry *Sound_PlayMusic(int music, int flags, int value, int fade);   /* starts music */
-
-/* Backgrounds and sprites */
-extern void *SpriteFile_LoadPicture(void **picture, char *path);
-extern void *SpriteFile_LoadPalette(void **colours, char *path);
-extern void *SpriteFile_LoadAnimations(AnimationBank **bank, char *path);
-extern void *SpriteFile_LoadCells(CellBank **bank, char *path);
-/* Screens and video memory */
-extern void Screen_Reset(void);                /* resets the video memory and the scrolling */
-extern void SpriteList_Create(int engines);
-extern int GX_DisableBankForLCDC(void);                 /* and no longer */
-
-extern void PlayerTitle_Unlock(int title);
 
 void Ov020_LoadSpriteGraphics(int set, int vram, int pictureOffset, int coloursOffset);
 

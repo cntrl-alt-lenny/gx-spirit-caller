@@ -4,14 +4,13 @@
 #include "../game/ov002_strings.h"
 #include "../game/ov002_rewards.h"
 #include "../game/scene2d.h"
+#include "../game/story_events.h"
 #include <nitro/mi.h>
 #include <runtime/stdio.h>
 #include <nitro/g2.h>
 
-/* Only the first character is copied. An array view changes the loads. */
+/* Only the first character is copied. The array of "../game/ov002_zero_digits.h" changes the loads. */
 extern const Ov002ResultDigit gOv002_ResultZeroDigits;
-
-extern unsigned int Duel_GetBaseResultAmount(int i);
 
 #define SPIRIT ((gSave.looks & LOOKS_SPIRIT) >> 20)
 

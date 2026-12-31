@@ -1,3 +1,5 @@
+/* Before the points and the spirit's name are drawn, 16 * 7 of their 17 * 7 tiles are cleared. The
+ * last 7 tiles of the bottom row keep what they had. The European version clears them all. */
 #include "../game/ov017_core.h"
 
 /* The four texts of the status, on BG1: rows of tiles that follow each other. */
