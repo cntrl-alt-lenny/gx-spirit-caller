@@ -6,9 +6,9 @@ void MIi_DmaSetParams_noInt(int channel, int source, int destination, int contro
     /* Two ways of addressing, as in MIi_DmaSetParams: one way for all three, the bytes differ. */
     *(volatile int *)(REG_BASE + channel * 12 + 0xb0) = source;
     {
-        volatile int *first = (volatile int *)REG_DMA0SAD;
+        volatile int *registers = (volatile int *)(REG_DMA0SAD + channel * 12);
 
-        *(volatile int *)((char *)first + channel * 12 + 4) = destination;
-        *(volatile int *)((char *)first + channel * 12 + 8) = control;
+        registers[1] = destination;
+        registers[2] = control;
     }
 }

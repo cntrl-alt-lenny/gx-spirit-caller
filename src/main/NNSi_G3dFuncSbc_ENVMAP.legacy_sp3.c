@@ -72,15 +72,16 @@ void NNSi_G3dFuncSbc_ENVMAP(G3dRenderState *state) {
         if (skip == 0) {
             /* The material's own effect matrix. */
             unsigned char *materials = state->materials;
-            unsigned char *dict = materials + 4;
-            unsigned char *entries =
-                dict + ((G3dMaterialSet *)materials)->materials.entriesOffset;
-            unsigned char *data = materials + *(unsigned int *)(entries +
-                *(unsigned short *)entries * state->pc[1] + 4);
-            int flags = ((G3dMaterial *)data)->flags;
+            unsigned int offset = ((G3dMaterialSet *)materials)->materials.entriesOffset;
+            unsigned char *dict = (unsigned char *)&((G3dMaterialSet *)materials)->materials;
+            G3dDictEntries *entries = (G3dDictEntries *)(dict + offset);
+            unsigned char *entry = entries->data + entries->entrySize * state->pc[1];
+            G3dMaterial *material = (G3dMaterial *)(materials + *(unsigned int *)entry);
+            unsigned short flags = material->flags;
 
             if (flags & G3D_MAT_EFFECT_MTX) {
-                data += sizeof(G3dMaterial);
+                unsigned char *data = (unsigned char *)(material + 1);
+
                 if (!(flags & G3D_MAT_TEXMTX_SCALE_ONE)) {
                     data += 8;
                 }

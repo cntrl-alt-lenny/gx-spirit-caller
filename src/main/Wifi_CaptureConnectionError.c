@@ -6,15 +6,15 @@ struct WifiSession;
 int Wifi_CaptureConnectionError(struct WifiSession *session) {
     int kind = Dwc_UpdateConnectionStatus();
 
-    if (kind == 4) {
-        goto noError;
+    switch (kind) {
+    case 4:
+        break;
+    case 7:
+    case 8:
+        if (Wifi_CaptureError(session) != 0) {
+            return -1;
+        }
+        break;
     }
-    if (kind != 7 && kind != 8) {
-        goto noError;
-    }
-    if (Wifi_CaptureError(session) != 0) {
-        return -1;
-    }
-noError:
     return 0;
 }
