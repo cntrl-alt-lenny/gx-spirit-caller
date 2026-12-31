@@ -11,6 +11,7 @@
 #include "game/wifi_link.h"
 #include <nitro/gx.h>
 #include <nitro/mi.h>
+#include <nitro/os_thread_info.h>
 #include <nitro/os_time.h>
 #include <nitro/rtc.h>
 #include <nitro/pxi.h>
@@ -30,11 +31,6 @@ extern void Memory_Init(void);
 extern void *Memory_AllocIrqOff(int size);
 extern void Memory_FreeBlockIrqOff(void *block);
 extern int ErrorScreen_ShowDamagedSave(void);
-/* The thread header defines u32 as long, incompatible with the game headers here. */
-extern struct {
-    unsigned short switchPending, switchBlocked;
-    void *current;
-} gOsThreadInfo;
 
 /* Starts the hardware, the libraries and the game's own parts, up to the first scene. */
 void Main_Init(void) {

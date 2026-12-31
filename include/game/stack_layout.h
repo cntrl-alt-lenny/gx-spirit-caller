@@ -4,7 +4,8 @@
 #include "game/irq_callback.h"
 
 /* The stacks at the end of the 16 kB of DTCM, as Entry sets them up. From the top: the last 0x40
- * bytes, the supervisor stack (0x40 bytes), the interrupt stack and the stack of the main thread. */
+ * bytes, the supervisor stack (0x40 bytes), the interrupt stack and the stack of the main
+ * thread. */
 
 /* The addresses of these two are the sizes in bytes: tools/patch_lcf_arm9_align.py gives them their
  * values, 0 and 0x400, in the link script. The names are ours. Use them only through the macros. */

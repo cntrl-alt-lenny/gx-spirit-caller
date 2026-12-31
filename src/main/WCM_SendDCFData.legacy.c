@@ -52,7 +52,7 @@ int WCM_SendDCFData(const void *address, const void *src, int size) {
     case WM_ERRCODE_OPERATING:
         break;
     }
-    OS_SleepThread(gWCM_SendDcfThreadQueue);
+    OS_SleepThread(&gWCM_SendDcfThreadQueue);
     switch (gWcmCpsifWork.sendResult) {
     case WM_ERRCODE_SUCCESS:
         break;

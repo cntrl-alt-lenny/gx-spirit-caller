@@ -17,7 +17,7 @@
 
 #include "game/dwc_status.h"
 #include "game/dwc_match_keys.h"
-#include "game/socket_address.h"
+#include "game/dwc_nat.h"
 #include "friend.h"
 
 #define DWC_MATCH_MAX_PLAYERS 32
@@ -119,18 +119,6 @@ enum {
 
 struct GsBrowser;               /* game/server_browser.h */
 struct GsReport;                /* game/datagrams.h */
-
-/* The NAT negotiation in progress. */
-typedef struct DwcMatchNat {
-    unsigned char clientIndex;  /* 0x0: 1: this console opens the connection, 0: it waits */
-    unsigned char retries;      /* 0x1 */
-    unsigned short port;        /* 0x2: of the peer's server entry */
-    unsigned int address;       /* 0x4 */
-    unsigned int cookie;        /* 0x8: 0 when none is running */
-} DwcMatchNat;
-
-/* Where to reach a peer, as DwcMatch_HandleNatResult gets it. */
-typedef SocketAddress DwcNatAddress; /* 8 bytes */
 
 /* The players of the group to move to (DWC_CMD_MOVE), sent to the peers this console had. */
 typedef struct {
@@ -371,8 +359,6 @@ void DwcMatch_HandleControlData(int playerId, int kind, unsigned char *data);
 
 /* Connecting. */
 int DwcMatch_StartPeerConnection(int clientIndex, unsigned int cookie, void *server);
-int DwcMatch_StartNatNegotiation(DwcMatchNat *nat);
-void DwcMatch_HandleNatResult(int result, int unused, DwcNatAddress *found, DwcMatchNat *nat);
 int DwcMatch_FindPlayerId(int profileId, int includeIndexZero);
 int DwcMatch_FindFreePlayerId(void);
 int DwcMatch_GetPeerMask(int fromPlayerMask);

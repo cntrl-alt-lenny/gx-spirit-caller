@@ -7,6 +7,7 @@
 
 #include <nitro/types.h>
 
+#include <nitro/os_thread_info.h>
 #include <nitro/os_thread_queue.h>
 
 typedef struct OSMutex OSMutex;
@@ -17,8 +18,8 @@ typedef struct OSMutexQueue {
     OSMutex *tail;
 } OSMutexQueue;
 
-/* 0x18 bytes: gSoundStreamMutex ends where gSoundLoaderMutex starts. Evidence: OS_LockMutex locks and
- * OS_UnlockMutex unlocks. */
+/* 0x18 bytes: gSoundStreamMutex ends where gSoundLoaderMutex starts. Evidence: OS_LockMutex locks
+ * and OS_UnlockMutex unlocks. */
 struct OSMutex {
     OSThreadQueue waiting; /* 0x00 */
     OSThread *thread;      /* 0x08: the owner, NULL when free */
@@ -27,7 +28,8 @@ struct OSMutex {
     OSMutex *prev;         /* 0x14 */
 };
 
-/* 0xc0 bytes: gSoundLoaderThread ends where gSoundTrackFades starts. Evidence: OS_CreateThread fills one. */
+/* 0xc0 bytes: gSoundLoaderThread ends where gSoundTrackFades starts. Evidence: OS_CreateThread
+ * fills one. */
 struct OSThread {
     u32 cpsr;             /* 0x00: from here the saved registers, set up by OS_InitContext */
     u32 r[15];            /* 0x04: r0 to r14, OS_LoadContext */
@@ -57,14 +59,5 @@ struct OSThread {
 #define OS_THREAD_WAITING 0
 #define OS_THREAD_READY 1
 #define OS_THREAD_ENDED 2
-
-/* The scheduler's state, gOsThreadInfo. Evidence: OSi_RescheduleThread. */
-typedef struct OSThreadInfo {
-    u16 switchPending;
-    u16 switchBlocked;
-    OSThread *current; /* 0x04 */
-    OSThread *list;    /* 0x08: the first that can run is next, OS_SelectThread */
-    void (*onSwitch)(OSThread *from, OSThread *to);
-} OSThreadInfo;
 
 #endif

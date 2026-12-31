@@ -316,7 +316,7 @@ typedef struct {
 typedef struct {
     unsigned short entrySize;
     unsigned short namesOffset; /* to the G3dResNames, from here */
-    unsigned char data[4];      /* the entries, entrySize bytes each */
+    unsigned char data[];       /* the entries, entrySize bytes each */
 } G3dDictEntries;
 
 /* The header of a resource file. */
