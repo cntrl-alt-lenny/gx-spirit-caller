@@ -69,9 +69,9 @@ difference that is not listed and on a listed one that is gone, so fixing one
 reference and breaking another in the same unit fails twice. A baseline can only
 shrink: `--prune-baseline` deletes stale lines and adds nothing, and
 `tools/check_baseline_growth.py` fails CI on any added line. Neither baseline
-command runs while a proven object or block is unused or a block has another reader than
-tables. It needs a built tree: run it after `ninja` (the gate builds every region) for each
-region you built.
+command runs while a proven object or block is unused, a block has another reader than
+tables or a start-up name is wrong. It needs a built tree: run it after `ninja` (the gate
+builds every region) for each region you built.
 
 Usage:
     python tools/check_references.py --version eur [--version usa ...]
@@ -556,6 +556,7 @@ def main(argv: list[str] | None = None) -> int:
     unused += [f"[{r}] {block} in {file_name_blocks.FILE_NAME}"
                for r in regions for block in names[r].blocks if (r, block) not in needed]
     unfit += [f"  UNUSED: {line} - no reference needs it, delete the line" for line in unused]
+    unfit += [f"  START-UP: {line}" for line in start_up]
     if unfit and (args.write_baseline or args.prune_baseline):
         print("\n".join(unfit))
         print("check_references: FAIL - the baseline is unchanged")
@@ -598,9 +599,7 @@ def main(argv: list[str] | None = None) -> int:
               f"{len(named)} references from tables accepted as block + offset")
     for line in unfit:
         print(line)
-    for line in start_up:
-        print(f"  START-UP: {line}")
-    if new or stale or unfit or start_up:
+    if new or stale or unfit:
         print("check_references: FAIL")
         return 1
     print("check_references: OK")

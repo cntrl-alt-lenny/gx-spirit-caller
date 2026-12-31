@@ -569,9 +569,12 @@ class TestNames(unittest.TestCase):
         self.assertFalse(updated.accepts("part", 0, "old", 4))
         self.assertTrue(obj.accepts("part", 0, "old", 4))
 
-    def take(self, eur_name: str, usa_name: str, *extra: tuple[str, int], baseline: str = "", usa_code: bytes = code(1)):
+    def take(self, eur_name: str, usa_name: str, *extra: tuple[str, int], baseline: str = "", usa_code: bytes = code(1),
+             overlay: str = ""):
         eur = region("eur", [(eur_name, 0, code(1))])
         usa = region("usa", [("func_02100000", 0, code(0x70)), (usa_name, 0, usa_code)], extra=extra)
+        if overlay:
+            usa.symbol_at["ov001", 0x021A0000] = overlay
         with tempfile.TemporaryDirectory() as d:
             (Path(d) / "tools").mkdir()
             (Path(d) / "tools/reference_baseline.txt").write_text(baseline, encoding="utf-8")
@@ -591,9 +594,16 @@ class TestNames(unittest.TestCase):
         self.assertEqual(renames, {"func_02100008": "Text_02100008"})
 
     def test_a_name_with_the_address_of_something_else_is_not_taken(self):
-        for name in ("Text_02100000_02100004", "Text_02100000Data02100004"):
-            (renames, _), _usa = self.take(name, "func_02100008")
-            self.assertEqual(renames, {}, name)
+        for name in ("Text_02100000_02100004", "Text_02100000Data02100004",
+                     "Text_02100000_02100008", "Text_02100008"):        # also if it is the address in the region
+            with self.subTest(name):
+                self.assertEqual(self.take(name, "func_02100008")[0][0], {})
+
+    def test_a_local_name_that_another_overlay_has_too_is_refused(self):
+        (renames, refused), _usa = self.take("Draw", "Paint", overlay="Paint")
+        self.assertEqual((renames, len(refused)), ({}, 1))
+        self.assertIn("another symbol", refused[0])
+        self.assertEqual(self.take("Draw", "Paint", overlay="Other")[0], ({"Paint": "Draw"}, []))
 
     def test_unk_with_an_address_is_a_placeholder(self):
         (renames, _), _usa = self.take("Text_Draw", "func_02100008_unk")
@@ -1828,6 +1838,18 @@ class TestWrite(unittest.TestCase):
                 (folder / name).write_text(text, encoding="utf-8", newline="\n")
             rs.write_plan(Path(d), "usa", set(), plan)
             self.assertEqual({name: (folder / name).read_text(encoding="utf-8") for name in old}, new)
+
+    def test_a_character_constant_keeps_its_value_also_outside_the_selected_modules(self):
+        plan = {"good": [], "stays": [], "headers": {}, "renames": {"HUD": "Draw"}, "names": None, "dropped": []}
+        with tempfile.TemporaryDirectory() as d:
+            for module in ("main", "overlay001"):
+                file = Path(d) / f"src/usa/{module}/menu.cpp"
+                file.parent.mkdir(parents=True)
+                file.write_text("int id = 'HUD'; int at = HUD;\n", encoding="utf-8")
+            rs.write_plan(Path(d), "usa", {"main"}, plan)
+            for module in ("main", "overlay001"):       # who uses the symbol follows its name, wherever it is
+                self.assertEqual((Path(d) / f"src/usa/{module}/menu.cpp").read_text(encoding="utf-8"),
+                                 "int id = 'HUD'; int at = Draw;\n")
 
 
 class TestEntries(unittest.TestCase):
