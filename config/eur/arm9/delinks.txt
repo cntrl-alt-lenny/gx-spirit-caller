@@ -29391,7 +29391,7 @@ src/main/gCtrdgTaskInfo.c:
     complete
     .bss start:0x021a9b0c end:0x021a9b30
 
-src/main/bss/gCtrdgTaskInfo.s:
+src/main/bss/gCtrdgTaskStack.s:
     complete
     .bss start:0x021a9b30 end:0x021a9f30
 
@@ -29407,7 +29407,7 @@ src/main/gRuntimeExitMutex.c:
     complete
     .bss start:0x021aa088 end:0x021aa0a0
 
-src/main/bss/gRuntimeExitMutex.s:
+src/main/bss/data_021aa0a0.s:
     complete
     .bss start:0x021aa0a0 end:0x021aa0d0
 
@@ -29439,6 +29439,6 @@ src/main/gGlobalDestructorChain.c:
     complete
     .bss start:0x021aa480 end:0x021aa484
 
-src/main/bss/gSignalHandlers.s:
+src/main/bss/data_021aa484.s:
     complete
     .bss start:0x021aa484 end:0x021aa4a0
