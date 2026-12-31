@@ -328,7 +328,7 @@ typedef struct DwcUserData {
 } DwcUserData;                  /* 0x40 bytes */
 
 extern DwcMatchTimeout *gDwcMatchTimer; /* option 0, 0 until it is first set */
-extern DwcMatchOnce gDwcMatchOnce;     /* option 1, ReleaseWork clears the first two bytes */
+extern DwcMatchOnce gDwcMatchOnce;     /* option 1, DwcMatch_ReleaseWork clears the first two bytes */
 extern char *gDwcMatchExtraFilter;            /* the game's own search filter, or 0 */
 extern DwcDataWork *gDwcDataWork;
 
@@ -354,7 +354,7 @@ int DwcMatch_QueryServers(int profileId);
 int DwcMatch_PublishHostCapacity(void);
 int DwcMatch_HasListedFriend(int profileId);
 int DwcMatch_PassesFriendFilter(int *profileIds, unsigned int count); /* are they friends? see there for relaxFriendChecks */
-int DwcMatch_RequestNextFriendMatch(int sendLater, int stayOnCurrent, int profileId);
+int DwcMatch_RequestNextFriendMatch(int sendLater, int stayOnCurrent, int lastProfileId);
 int DwcMatch_RetrySearch(void *arg);
 int DwcMatch_RequestMatch(int profileId, int sendLater); /* send the reservation */
 int DwcMatch_StartAddingClient(int profileId, int address, int port); /* grant one */

@@ -1,6 +1,7 @@
 #include "../game/gs_key_names.h"
-/* The DwcMatchKey array of DWC_KEY_COUNT entries: each member has its own symbol, indexed by the
- * same byte offset. (An array of structs compiles the same but refers to the first symbol only.) */
+/* gDwcMatchKeys has DWC_KEY_COUNT entries. The first test reads `id` through the array of records.
+ * The other members have their own symbols and are reached by byte offset; the new `id` is written
+ * with the same offset, because the array gives other code there. */
 #include <runtime/string.h>
 #include <runtime/string_compare.h>
 

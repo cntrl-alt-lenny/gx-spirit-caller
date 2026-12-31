@@ -1184,7 +1184,7 @@ extern int func_0204828c(void);
 extern void DwcFriends_FinishUpdate(void);
 extern void DwcFriends_ResetUpdate(void);
 extern void DwcFriends_DetachWork(void);
-extern int DwcFriends_SetCallbackPair(void (*unk54)(int, int, void *, int), void (*unk58)(int, int, int, int, void *));
+extern int DwcFriends_SetCallbackPair(void (*firstFriendCallback)(int, int, void *, int), void (*secondFriendCallback)(int, int, int, int, void *));
 extern int DwcFriends_SetCallbackAndContext(void (*)(int, struct WifiSession *), struct WifiSession *);
 extern int DwcFriends_GetFriendStatusAndLocation(struct DwcRecord *friendRecord, char *location);
 extern void DwcMatch_SetState(int state);

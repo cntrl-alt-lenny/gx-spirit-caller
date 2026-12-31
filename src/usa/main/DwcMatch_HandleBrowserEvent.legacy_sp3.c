@@ -27,7 +27,7 @@ extern int DwcMatch_RequestMatch(int profileId, int sendLater);
 extern int DwcMatch_CheckCommandResult(int result);
 extern int DwcMatch_SendHostChangeAndDisconnect(void);
 extern int DwcMatch_CancelPeerRequest(int profileId);
-extern int DwcMatch_RequestNextFriendMatch(int sendLater, int stayOnCurrent, int profileId);
+extern int DwcMatch_RequestNextFriendMatch(int sendLater, int stayOnCurrent, int lastProfileId);
 extern int DwcMatch_StartPeerConnection(int side, unsigned int cookie, void *server);
 extern int DwcMatch_CheckNatResult(int result);
 extern int DwcMatch_CheckBrowserResult(int result);
