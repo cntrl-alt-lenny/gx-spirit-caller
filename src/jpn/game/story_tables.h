@@ -4,7 +4,6 @@
 extern const unsigned char gStoryChapterPartLimits[64];
 extern const short gDeckByPersonPhase[87][8];
 extern const unsigned short gRecipeDeckNumbers[33];
-extern const unsigned short gDeckPersonLists[92];
 extern const unsigned short gRecipeNumberByPerson[87];
 extern char gDefaultOwnerNameJapanese[4];
 
