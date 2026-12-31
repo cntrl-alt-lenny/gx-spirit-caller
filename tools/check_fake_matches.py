@@ -195,8 +195,9 @@ _DEFINE_RE = re.compile(r"^[ \t]*#[ \t]*define[ \t]+([A-Za-z_]\w*)(\([^)]*\))?[ 
 _TYPEDEF_RE = re.compile(r"\btypedef\b([^;{}]*);")
 _IDENT_RE = re.compile(r"[A-Za-z_]\w*")
 _QUALIFIERS = frozenset("const volatile static register auto inline constexpr".split())
-_TAG_WORDS = frozenset("struct union enum class".split())
 _TYPE_WORDS = frozenset("void bool char short int long float double signed unsigned wchar_t".split())
+# `x(value)` at the end of a declarator. What follows `(*x)` in `T (*x)[4]` shows that it is none.
+_VALUE_IN_BRACKETS_RE = re.compile(r"\b(\w+)\s*\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)(?=\s*(?:[,;]|\Z))")
 _CONDITIONAL_RE = re.compile(r"^[ \t]*#[ \t]*(?:if|el|endif)", re.MULTILINE)
 _INCLUDE_GUARD_RE = re.compile(r"\A\s*#ifndef (\w+)\s+#define \1\n(.*)#endif\s*\Z", re.DOTALL)
 _INLINE_ASM_RE = re.compile(r"\b(?:__asm__|__asm|asm)\b(?:\s*\{[^{}]*\})?")
@@ -448,17 +449,25 @@ def _snippet(source: str, line: int) -> str:
 
 def _volatile_names(statement: str, names: set[str]) -> list[str]:
     """The names of the volatile objects that `statement` declares, first in it or not:
-    `volatile T x`, `T volatile x`, `T * volatile p`, `volatile T *p, x`, `volatile T (x)`.
-    `names` are the words for volatile. After `typedef`, the names of volatile types."""
+    `volatile T x`, `T volatile x`, `T * volatile p`, `volatile T *p, x`, `volatile T (x)`, `volatile T x(*p)`.
+    `names` are the words for volatile. After `typedef`, the names of volatile types.
+
+    Without the types, `T x(*p)` can be a value in brackets or not. Both readings count, so the second
+    never hides what the first finds; an odd spelling such as `V T (*p);` can be reported for nothing."""
     if not _uses(statement, names):
         return []
+    plain = _VALUE_IN_BRACKETS_RE.sub(
+        lambda m: m[0] if m[1] in _QUALIFIERS or m[1] in _TYPE_WORDS else m[1], statement)
+    return list(dict.fromkeys(_declared_volatile(statement, names) + _declared_volatile(plain, names)))
+
+
+def _declared_volatile(statement: str, names: set[str]) -> list[str]:
+    """One reading of the statement for _volatile_names()."""
     head = re.match(r"[\w\s]*", statement).group()
     words, rest = head.split(), statement[len(head):]
     if not words or words[0] in ("extern", "typedef"):
         return []
-    kind = [w for w in words if w not in _QUALIFIERS]
-    named = rest[:1] == "(" and len(kind) > 1 and kind[-1] not in _TYPE_WORDS and kind[-2] not in _TAG_WORDS
-    if named or rest[:1] not in ("*", "("):  # the last word is the first name, not a part of the type
+    if rest[:1] not in ("*", "("):  # the last word is the first name, not a part of the type
         rest = words.pop() + rest
     declarators, depth = [""], 0
     for c in rest:
@@ -468,9 +477,6 @@ def _volatile_names(statement: str, names: set[str]) -> list[str]:
             declarators.append("")
     found: list[str] = []
     for declarator in declarators:
-        value = re.match(r"([\s*\w]*\b(\w+))\s*\(", declarator)
-        if value and value[2] not in _QUALIFIERS and value[2] not in names:
-            declarator = value[1]  # `x(*p)` of C++: what the brackets hold is the value
         # Without its value, array sizes, parameters of a function pointer, or the block of an `if`.
         _, star, after = re.split(r"[=\[;]|\)\s*[({]", declarator)[0].rpartition("*")
         if _uses(after, names) if star else not names.isdisjoint(words):
