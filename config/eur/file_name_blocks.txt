@@ -1,0 +1,11 @@
+# Blocks of file names that the original stores one after another, without padding, and that only tables reach.
+# Only there does tools/check_references.py accept "block + offset" from a table for the label of a name.
+# Fields, separated by one tab: start, end (first address after the last name), both in the main module.
+# tools/file_name_blocks.py has the rule and reads the rest from the original. Every added line loosens a check, so review it like code.
+
+# effect_file_names.h: gEffectModelData, gFMagicModelData, gDuelModelData, gDuelResultModelData
+0x020d6a60	0x020dcfb6
+# monster_file_names.h: gMonplaneModels, gMonplaneGuardModels, gMonplaneFloatAnimation
+0x020e65b0	0x020f0dd6
+# trunk_file_names.h: gTrunkBackgrounds, gTrunkSprites, gRecipeListSprites
+0x020fa450	0x020fa8d2

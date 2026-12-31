@@ -559,6 +559,14 @@ class TestConfigIsReadStrictly(ConfigCase):
                 self.assertEqual(self._run(self.root, V2)[0], 2)
                 file.unlink()
         self.assertEqual(self._run(self.root, V2)[0], 0)
+        lists = ("proven_objects.txt", "file_name_blocks.txt")  # known, but only at the top of a region
+        for name, code in (*((name, 0) for name in lists), *((f"arm9/{name}", 2) for name in lists),
+                           ("file_name_blocks.txt.bak", 2)):
+            with self.subTest(name=name):
+                file = self.root / "config/eur" / name
+                file.write_text("")
+                self.assertEqual(self._run(self.root, V2)[0], code)
+                file.unlink()
         for name in ("config.yaml", "itcm/symbols.txt", "overlays/ov001/delinks.txt"):
             with self.subTest(name=name):
                 file = self.root / "config/eur/arm9" / name

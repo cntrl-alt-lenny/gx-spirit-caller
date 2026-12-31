@@ -33,10 +33,14 @@ loads, so it splits one large object into a base symbol and inner labels, while
 C with a struct says `base + offset`. For the objects listed with evidence in
 `config/<region>/proven_objects.txt` (`tools/proven_objects.py` has the format and
 its checks), a built `base + offset` equals the original's inner label at that
-same address. Every other wrong-target is unchanged, a listed object that no
-reference needs is a failure, and `--list` prints each reference accepted so.
+same address. The same spelling is accepted from a table to the first letter of a
+file name in the blocks of packed file names that
+`config/<region>/file_name_blocks.txt` lists (`tools/file_name_blocks.py` has the
+rule, which reads the original's own bytes). Every other wrong-target is unchanged,
+a listed object or block that no reference needs is a failure, and `--list` prints
+each reference accepted so.
 
-The owner allowed one exception. Three functions load the sizes of two stacks from
+The owner allowed another exception. Three functions load the sizes of two stacks from
 their pool and calculate with them at run time, which the compiler never does with a
 number it knows. Their C takes the address of a constant that the link script defines
 (`LINK_CONSTANTS` in `tools/patch_lcf_arm9_align.py`). Such an extra-reloc is accepted
@@ -52,7 +56,8 @@ the detail naming the section offset and both relocations. The check fails on a
 difference that is not listed and on a listed one that is gone, so fixing one
 reference and breaking another in the same unit fails twice. A baseline can only
 shrink: `--prune-baseline` deletes stale lines and adds nothing, and
-`tools/check_baseline_growth.py` fails CI on any added line. It needs a built tree: run it after `ninja` (the gate
+`tools/check_baseline_growth.py` fails CI on any added line. Neither baseline
+command runs while a proven object or block is unused. It needs a built tree: run it after `ninja` (the gate
 builds every region) for each region you built.
 
 Usage:
@@ -61,8 +66,8 @@ Usage:
     python tools/check_references.py --version eur --prune-baseline
 
 Exit codes: 0 clean against the baseline, 1 new or stale differences or an
-unused proven object, 2 missing inputs (no build for the region, or a delinked
-object missing) or an invalid proven-objects list.
+unused proven object or block, 2 missing inputs (no build for the region, or a
+delinked object missing) or an invalid list of proven objects or blocks.
 """
 from __future__ import annotations
 
@@ -76,6 +81,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import baseline_file  # noqa: E402
+import file_name_blocks  # noqa: E402
 import proven_objects  # noqa: E402
 from patch_lcf_arm9_align import LINK_CONSTANTS  # noqa: E402
 from progress import parse_delinks_file  # noqa: E402
@@ -102,7 +108,8 @@ LINK_CONSTANT_SITES = frozenset({
 })
 
 SHT_PROGBITS, SHT_SYMTAB, SHT_RELA, SHT_REL = 1, 2, 4, 9
-SHF_ALLOC = 0x2
+SHF_ALLOC, SHF_EXECINSTR = 0x2, 0x4
+STT_FUNC, STB_GLOBAL = 2, 1
 SHN_UNDEF, SHN_ABS = 0, 0xFFF1
 R_ARM_ABS32 = 2
 RELOC_NAMES = {1: "PC24", 2: "ABS32", 10: "THM_CALL", 28: "CALL", 29: "JUMP24", 30: "THM_JUMP24"}
@@ -135,6 +142,7 @@ class Difference:
     function: str
     original: Reloc | None
     built: Reloc | None
+    in_code: bool                   # the section has code in one of the two objects
     link_constant: bool = False  # the owner's exception covers it
 
     def key(self) -> tuple[str, ...]:
@@ -156,6 +164,9 @@ class ObjectRelocs:
     relocs: dict[str, dict[int, Reloc]]         # section name -> offset -> reloc
     functions: dict[str, list[tuple[int, int, str]]]  # section name -> (start, end, name)
     contents: dict[str, list[tuple[int, bytes]]]      # section name -> (start, bytes)
+    code: set[str]                              # sections that are executable or hold a function
+    defined: dict[str, tuple[str, int]]         # global symbol -> section name, offset
+    extent: dict[str, tuple[int, int]]          # section name -> length, alignment
 
 
 def read_object(path: Path) -> ObjectRelocs:
@@ -184,13 +195,14 @@ def read_object(path: Path) -> ObjectRelocs:
     # same-named sections end to end, as the linker does, so that an offset
     # means the same place in both.
     placed: list[int] = []
-    ends: dict[str, int] = {}
     contents: dict[str, list[tuple[int, bytes]]] = {}
+    extent: dict[str, tuple[int, int]] = {}
     for name, s in zip(names, sections, strict=True):
         align = max(s[8], 1)
-        start = (ends.get(name, 0) + align - 1) // align * align
+        end, widest = extent.get(name, (0, 1))
+        start = (end + align - 1) // align * align
         placed.append(start)
-        ends[name] = start + s[5]
+        extent[name] = (start + s[5], max(widest, align))
         if s[1] == SHT_PROGBITS and s[2] & SHF_ALLOC:
             contents.setdefault(name, []).append((start, buf[s[4]:s[4] + s[5]]))
 
@@ -205,10 +217,18 @@ def read_object(path: Path) -> ObjectRelocs:
             break
 
     functions: dict[str, list[tuple[int, int, str]]] = {}
+    code = {name for name, s in zip(names, sections, strict=True) if s[2] & SHF_EXECINSTR}
+    defined: dict[str, tuple[str, int]] = {}
     for name, value, size, info, shndx in symbols:
-        if info & 0xF == 2 and 0 < shndx < len(sections) and size:  # STT_FUNC
-            start = placed[shndx] + value
-            functions.setdefault(names[shndx], []).append((start, start + size, name))
+        if not 0 < shndx < len(sections):
+            continue
+        start = placed[shndx] + value
+        if info >> 4 == STB_GLOBAL:
+            defined[name] = (names[shndx], start)
+        if info & 0xF == STT_FUNC:
+            code.add(names[shndx])
+            if size:
+                functions.setdefault(names[shndx], []).append((start, start + size, name))
 
     relocs: dict[str, dict[int, Reloc]] = {}
     sites: dict[int, list[int]] = {}  # section index -> offsets
@@ -246,7 +266,7 @@ def read_object(path: Path) -> ObjectRelocs:
     for index, offsets in sites.items():
         if any(b - a < 4 for a, b in pairwise([*sorted(offsets), sections[index][5]])):
             raise ElfError(f"{path}: relocations in {names[index]} overlap or leave the section")
-    return ObjectRelocs(relocs, functions, contents)
+    return ObjectRelocs(relocs, functions, contents, code, defined, extent)
 
 
 def _function_at(obj: ObjectRelocs, section: str, offset: int) -> str:
@@ -288,6 +308,7 @@ def compare_objects(region: str, unit: str, original: ObjectRelocs,
             kind = "missing-reloc" if b is None else "extra-reloc" if a is None else "wrong-target"
             diffs.append(Difference(region, unit, kind, section, offset,
                                     _function_at(original, section, offset), a, b,
+                                    section in original.code | built.code,
                                     a is None and is_link_constant(original, built, section, offset)))
     return diffs
 
@@ -304,6 +325,28 @@ def accepted_by(diff: Difference, objects: list[proven_objects.ProvenObject],
         if obj.accepts(a.target, a.addend, b.target, b.addend):
             return obj
     return None
+
+
+def block_symbols(build: Path, block: file_name_blocks.Block) -> set[str]:
+    """What the built C file of a block calls its first byte.
+
+    Nothing if there is code beside the names, or if the built data is too short or cannot start there."""
+    unit = Path(block.owner).with_suffix(".o")
+    original, built = read_object(build / "delinks" / unit), read_object(build / unit)
+    length, alignment = built.extent.get(".data", (0, 1))
+    if ".data" in original.code | built.code or length < block.end - block.start or block.start % alignment:
+        return set()
+    return {name for name, place in built.defined.items() if place == (".data", 0)}
+
+
+def block_of(diff: Difference, names: file_name_blocks.FileNameBlocks,
+             symbols: dict[file_name_blocks.Block, set[str]]) -> file_name_blocks.Block | None:
+    """The block of file names in which both sides of `diff` are one name, or None."""
+    a, b = diff.original, diff.built
+    if diff.in_code or a is None or b is None or a.type != R_ARM_ABS32 or b.type != R_ARM_ABS32:
+        return None
+    block = names.accepting(diff.unit, diff.section, diff.offset, (a.target, a.addend), (b.target, b.addend))
+    return block if b.target in symbols.get(block, ()) else None
 
 
 def built_units(root: Path, region: str) -> list[str]:
@@ -365,14 +408,17 @@ def main(argv: list[str] | None = None) -> int:
     regions = tuple(dict.fromkeys(args.version))
     baseline_path = args.baseline or root / BASELINE
     objects: dict[str, list[proven_objects.ProvenObject]] = {}
+    names: dict[str, file_name_blocks.FileNameBlocks] = {}
     try:
         for region in regions:
             objects[region] = proven_objects.load(root, region)
-    except proven_objects.ProvenObjectsError as exc:
+            names[region] = file_name_blocks.load(root, region)
+    except (proven_objects.ProvenObjectsError, file_name_blocks.FileNameBlocksError) as exc:
         print(f"check_references: {exc}", file=sys.stderr)
         return 2
     accepted: list[tuple[Difference, proven_objects.ProvenObject]] = []
     constants: list[Difference] = []
+    named: list[tuple[Difference, file_name_blocks.Block]] = []
     diffs: list[Difference] = []
     problems: list[str] = []
     for region in regions:
@@ -380,16 +426,18 @@ def main(argv: list[str] | None = None) -> int:
             problems.append(f"[{region}] no build/{region}/delinks: build the region first")
             continue
         region_diffs, region_problems = check_region(root, region)
+        problems += region_problems
+        blocks = [] if region_problems else names[region].blocks  # an object may be missing: no verdict anyway
+        symbols = {block: block_symbols(root / "build" / region, block) for block in blocks}
         for d in region_diffs:
             if d.link_constant:
                 constants.append(d)
-                continue
-            obj = accepted_by(d, objects[region])
-            if obj is None:
-                diffs.append(d)
-            else:
+            elif obj := accepted_by(d, objects[region]):
                 accepted.append((d, obj))
-        problems += region_problems
+            elif block := block_of(d, names[region], symbols):
+                named.append((d, block))
+            else:
+                diffs.append(d)
 
     if args.list:
         for d in diffs:
@@ -398,11 +446,25 @@ def main(argv: list[str] | None = None) -> int:
             print(f"ACCEPTED inside {obj.base}: {d.describe()}")
         for d in constants:
             print(f"ACCEPTED link constant {LINK_CONSTANTS[d.built.target]:#x}: {d.describe()}")
+        for d, block in named:
+            print(f"ACCEPTED file name in {block}: {d.describe()}")
     for p in problems:
         print(f"  INPUT: {p}")
     if problems:
         print("check_references: INPUT ERROR - no verdict")
         return 2
+
+    used = {(d.region, obj.base) for d, obj in accepted}
+    needed = {(d.region, block) for d, block in named}
+    unused = [f"[{r}] {obj.base} in {proven_objects.FILE_NAME}"
+              for r in regions for obj in objects[r] if (r, obj.base) not in used]
+    unused += [f"[{r}] {block} in {file_name_blocks.FILE_NAME}"
+               for r in regions for block in names[r].blocks if (r, block) not in needed]
+    unused = [f"  UNUSED: {line} - no reference needs it, delete the line" for line in unused]
+    if unused and (args.write_baseline or args.prune_baseline):
+        print("\n".join(unused))
+        print("check_references: FAIL - the baseline is unchanged")
+        return 1
 
     found = {d.key() for d in diffs}
     if args.write_baseline:
@@ -431,15 +493,16 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  NEW: {described[key].describe()}")
     for r, u, k, detail in stale:
         print(f"  STALE: [{r}] {u}: {k} at {detail} - delete the line, or run --prune-baseline")
-    used = Counter((d.region, obj.base) for d, obj in accepted)
-    unused = [(r, obj.base) for r in regions for obj in objects[r] if not used[(r, obj.base)]]
     if any(objects.values()):
         print(f"  proven objects: {sum(map(len, objects.values()))} listed, "
               f"{len(accepted)} references accepted as base + offset")
     if constants:
         print(f"  link constants: {len(constants)} references accepted")
-    for r, base in unused:
-        print(f"  UNUSED: [{r}] {base} in {proven_objects.FILE_NAME} - no reference needs it, delete the line")
+    if any(n.blocks for n in names.values()):
+        print(f"  file name blocks: {sum(len(n.blocks) for n in names.values())} listed, "
+              f"{len(named)} references from tables accepted as block + offset")
+    for line in unused:
+        print(line)
     if new or stale or unused:
         print("check_references: FAIL")
         return 1

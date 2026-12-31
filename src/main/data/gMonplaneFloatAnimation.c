@@ -1,7 +1,10 @@
 /* The basic float animation used by the detail and battle scripts. */
-#include "game/monplane_files.h"
 #include "game/script_assets.h"
+#include "game/monster_file_names.h"
+
+#define FILES gPath_monplane_m4007_anm_narc.floating
 
 struct FloatAnimation gMonplaneFloatAnimation = {
-    { gPath_monplane_basic_float_narc, gFile_basic_float_mdl_bin, gFile_basic_float_mdlanm_bin, 0, 0, 0, 0, { 0, 0, 0 }, 1 },
+    { FILES.basicFloatArchive, FILES.basicFloatModel, FILES.basicFloatNodes, 0, 0, 0, 0,
+      { 0, 0, 0 }, 1 },
 };
