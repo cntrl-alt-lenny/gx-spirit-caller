@@ -1346,9 +1346,9 @@ class TestHeaders(unittest.TestCase):
         usa = region("usa", [], extra=[("items", BASE)], units={unit: ("main", {})})
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
-            for name, code in ((path, ""), (outer, ""), (unit, '#include "../game/b.h"\nextern char items[];\n')):
+            for name, text in ((path, ""), (outer, ""), (unit, '#include "../game/b.h"\nextern char items[];\n')):
                 (root / name).parent.mkdir(parents=True, exist_ok=True)
-                (root / name).write_text(code, encoding="utf-8")
+                (root / name).write_text(text, encoding="utf-8")
             for includes in (True, False):
                 headers = {path: "/* Size in words. */\nextern int items[8];\n", outer: '#include "a.h"\n' if includes else ""}
                 rs.protect_declarations(root, usa, headers, {})
