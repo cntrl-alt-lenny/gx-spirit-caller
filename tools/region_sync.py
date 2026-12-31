@@ -2563,10 +2563,18 @@ def make_plan(root: Path, region: str, modules: set[str], jobs: int, pending: Pa
             copy.parent.mkdir(parents=True, exist_ok=True)
             copy.write_bytes(path.read_bytes())
 
-        # A header can bring in a label that the text does not name.
-        lost = {n for o in objects for n in o.labels if (at := other.address_of.get(n)) and any(
-            p.module == at[0] and not p.source.endswith(".s") and n not in p.defines
-            and any(a <= at[1] < b for a, b in p.ranges.values()) for p in good)}
+        # A header can bring in a name that the text does not have. None may lie in a new C file without being defined.
+        covered = defaultdict(list)
+        for p in good:
+            if not p.source.endswith(".s"):
+                covered[p.module] += [(a, b, p.defines) for a, b in p.ranges.values()]
+        for rows in covered.values():
+            rows.sort(key=lambda row: row[:2])
+        lost = set()
+        for name, (module, at) in other.address_of.items():
+            i = bisect_left(covered[module], at + 1, key=lambda row: row[0]) - 1
+            if i >= 0 and at < covered[module][i][1] and name not in covered[module][i][2]:
+                lost.add(name)
 
         def aims(built: Path, new: dict[str, str]) -> dict[tuple[str, int], tuple]:
             """Where the references lead: a header can turn a label into a base and an offset. `new` are the names

@@ -938,12 +938,16 @@ class TestPlan(unittest.TestCase):
                                        (("whole", 4), ("second", 0), []), (("whole", 4), ("whole", 4), []),
                                        (("whole", 0), ("whole", 4), ["other references than before"]),
                                        # A header that all versions share still says the region's old name.
-                                       (("data_02100014", 0), ("data_02100014", 0), ["other references than before"])):
+                                       (("data_02100014", 0), ("data_02100014", 0), ["other references than before"]),
+                                       # The base of the proven object can lie inside the new file.
+                                       (("data_02100014", 4), ("data_02100014", 4), ["nobody would define data_02100014"])):
+            inner = needs == ("data_02100014", 4)
+            third = "third" if inner else "data_02100018"
             label = "second" if needs[0] != "data_02100014" else needs[0]
             with self.subTest(needs=needs, before=before), tempfile.TemporaryDirectory() as d:
                 root = Path(d)
-                for path, text in ((unit, "int whole[2] = {1, 2};\n"), (reader, "int *f(void) { return CELL; }\n"),
-                                   (old, f"whole:\n    .word 1\n{label}:\n    .word 2\n")):
+                for path, text in ((unit, "int whole[3] = {1, 2, 3};\n"), (reader, "int *f(void) { return CELL; }\n"),
+                                   (old, f"whole:\n    .word 1\n{label}:\n    .word 2\n{third}:\n    .word 3\n")):
                     (root / path).parent.mkdir(parents=True, exist_ok=True)
                     (root / path).write_text(text, encoding="utf-8")
 
@@ -951,19 +955,21 @@ class TestPlan(unittest.TestCase):
                     built = shadow / (path.replace("/", "_") + ".o")
                     shadow.mkdir(exist_ok=True)
                     built.write_bytes(small_elf(code(1), "f", before if shadow.name == "before" else needs) if path == reader else
-                                      small_elf(struct.pack("<2I", 1, 2), "whole", None, ".data"))
+                                      small_elf(struct.pack("<3I", 1, 2, 3), "whole", None, ".data"))
                     return built
 
                 eur, usa = [region(name, [("f", 0, code(1)), ("g", 0, code(5))],
-                                   [(BASE + 4, "load", BASE + 20), (BASE + 12, "load", BASE + 16)],
-                                   [("whole", BASE + 16), ("second" if name == "eur" else label, BASE + 20)],
-                                   {file: ("main", {".data": (BASE + 16, BASE + 24)})})
+                                   [(BASE + 4, "load", BASE + 20 + 4 * inner), (BASE + 12, "load", BASE + 16)],
+                                   [("whole", BASE + 16), (third, BASE + 24)]
+                                   + ([("second" if name == "eur" else label, BASE + 20)] if name == "usa" or not inner else []),
+                                   {file: ("main", {".data": (BASE + 16, BASE + 28)})})
                             for name, file in (("eur", unit), ("usa", old))]
                 usa.units[reader] = ("main", {".text": (BASE, BASE + 8)})
                 for item in (eur, usa):
-                    item.images["main"] = (BASE, code(1) + code(5) + struct.pack("<2I", 1, 2))
-                    item.sections["main"][".data"] = (BASE + 16, BASE + 24)
-                proven = rs.proven_objects.ProvenObject("main", "whole", BASE + 16, BASE + 24, "f", {label: BASE + 20})
+                    item.images["main"] = (BASE, code(1) + code(5) + struct.pack("<3I", 1, 2, 3))
+                    item.sections["main"][".data"] = (BASE + 16, BASE + 28)
+                base, start, labels = (label, BASE + 20, {}) if inner else ("whole", BASE + 16, {label: BASE + 20})
+                proven = rs.proven_objects.ProvenObject("main", base, start, BASE + 28, "f", labels | {third: BASE + 24})
                 plan = self.plan(root, eur, usa, compile_use, [proven])
                 self.assertEqual(len(plan["good"]), 1, [p.problems for p in plan["ports"]])
                 self.assertEqual([p.problems for p in plan["stays"]],
