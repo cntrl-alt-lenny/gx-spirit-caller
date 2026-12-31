@@ -17558,7 +17558,7 @@ src/main/PMi_SetLCDPower.legacy.c:
     complete
     .text start:0x0209aa84 end:0x0209ab74
 
-src/main/PM_GoSleepMode.s:
+src/main/PM_GoSleepMode.legacy.c:
     complete
     .text start:0x0209ab74 end:0x0209adb4
 
