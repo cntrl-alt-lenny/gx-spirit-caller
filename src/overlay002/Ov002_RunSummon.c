@@ -1,4 +1,3 @@
-#include "game/ov002_player_fields.h"
 #include "game/ov002_summon.h"
 #include "game/ov002_battle.h"
 #include "game/ov002_chain.h"
@@ -132,8 +131,7 @@ int Ov002_RunSummon(void) {
                         }
                     }
                     if (!Ov002_IsUnaffectedBySpell(summon->player, summon->slot, 0) &&
-                            !*(u16 *)((char *)gOv002_Duel_BattlePosition + PLAYER_OFFSET(summon->player) +
-                                      SLOT_OFFSET(summon->slot))) {
+                            !SLOT(summon->player, summon->slot).battlePosition) {
                         int player, i, pass;
                         for (pass = 0; pass < 2; pass++) {
                             player = TURN.turnPlayer ^ pass;

@@ -4,12 +4,8 @@
 int Ov002_CanActivateNecklaceOfCommand(Ov002Effect *effect) {
     unsigned int player = effect->player;
 
-    if (DUEL.players[player & 1].deckCount != 0) {
-        goto yes;
-    }
-    if (DUEL.players[(1 - player) & 1].handCount == 0) {
+    if (DUEL.players[player & 1].deckCount == 0 && DUEL.players[(1 - player) & 1].handCount == 0) {
         return 0;
     }
-yes:
     return 1;
 }

@@ -1,5 +1,3 @@
-#include "game/ov002_duel_labels.h"
-#include "game/ov002_player_fields.h"
 #include "game/ov002_tables.h"
 #include "game/ov002_turn.h"
 #include "game/ov002_effects.h"
@@ -23,15 +21,14 @@
 #include "game/ov002_slot_effects.h"
 #include "game/ov002_slot_stats.h"
 
-#define TURN_SIDE (*(Ov002Player *)((char *)&DUEL + (player & 1) * (int)sizeof(Ov002Player)))
+#define TURN_SIDE DUEL.players[player & 1]
 
 int Ov002_RunStandbyPhase(void) {
     int id, destroy;
     int slot;
     int player = TURN.turnPlayer;
     unsigned skip = 1;
-    /* Keep the byte offsets for flags and chain to match the indexed loads. */
-    int skipTurn = (*(u32 *)((char *)gOv002_Duel_PlayerFlags + PLAYER_OFFSET(player)) >> 24) & 1;
+    int skipTurn = (SLOT(player, PLAYER_EFFECTS).flags >> 24) & 1;
     u32 handler;
     char costPrompt[0x100], costText[0x100], tributePrompt[0x100], counterPrompt[0x100];
 
@@ -424,7 +421,7 @@ int Ov002_RunStandbyPhase(void) {
                 }
             }
             if (Ov002_SlotHasEffect(player, PLAYER_EFFECTS, LIGHTFORCE_SWORD)) {
-                int next = *(u16 *)(gOv002_Duel_PlayerEffectHead + PLAYER_OFFSET(player));
+                int next = SLOT(player, PLAYER_EFFECTS).chain;
                 if (next) {
                     do {
                         Ov002Node *node = gOv002_Duel_EffectNodes + next;
@@ -452,7 +449,7 @@ int Ov002_RunStandbyPhase(void) {
                 }
             }
             if (Ov002_SlotHasEffect(player, PLAYER_EFFECTS, SEALED_GOLD_COFFER)) {
-                int next = *(u16 *)(gOv002_Duel_PlayerEffectHead + PLAYER_OFFSET(player));
+                int next = SLOT(player, PLAYER_EFFECTS).chain;
                 if (next) {
                     do {
                         Ov002Node *node = gOv002_Duel_EffectNodes + next;

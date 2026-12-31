@@ -14,8 +14,6 @@
 
 enum { ICON_RITUAL = 6 };
 
-/* A slot row changes the byte offset calculation used by the following two loads. */
-extern unsigned char gOv002_Duel_BattlePosition[];
 extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetIcon(int id);
 extern int Card_IsToken(int id);
@@ -26,13 +24,9 @@ extern int Card_IsToken(int id);
  * to the other side. Returns 1 if the card leaves. */
 int Ov002_QueueSlotDeparture(int side, int slot, int kind, int flags, int cause) {
     int id, copy, mask;
-    int player = side & 1;
-    int row = player * (int)sizeof(Ov002Player);
-    int offset = SLOT_OFFSET(slot);
-    char *slots = (char *)&DUEL + row + 0x30;
     int opposing, check, destroyed, toGrave;
 
-    id = ((Ov002Slot *)(slots + offset))->card.id;
+    id = SLOT(side, slot).card.id;
     if (!(flags & 0x10000)) {
         if (Card_GetType(cause) == CARD_TYPE_SPELL) {
             if (Ov002_IsUnaffectedBySpell(side, slot, (flags & 1) > 0)) {
@@ -59,7 +53,7 @@ int Ov002_QueueSlotDeparture(int side, int slot, int kind, int flags, int cause)
         }
     }
     if (kind != GRAVE && kind != REMOVED) {
-        if ((FLAGS(row, slot) >> 3) & 1) {
+        if ((SLOT(side, slot).flags >> 3) & 1) {
             if (cause != FIBER_JAR && cause != GOBLIN_OUT_OF_THE_FRYING_PAN) {
                 return 0;
             }
@@ -68,12 +62,8 @@ int Ov002_QueueSlotDeparture(int side, int slot, int kind, int flags, int cause)
     if (id != 0) {
         mask = 1 << (slot + (side << 4));
         if (!(DUEL.leavingSlots & mask)) {
-            u32 cardRow = (u32)player * sizeof(Ov002Player);
-            u32 cardOffset = (u32)slot * sizeof(Ov002Slot);
-
             opposing = (flags & 1) != 0;
-            copy = ((Ov002CardWord *)((char *)&DUEL + cardRow + 0x30 + cardOffset))->player +
-                    (((Ov002CardWord *)((char *)&DUEL + cardRow + 0x30 + cardOffset))->index << 1);
+            copy = SLOT(side, slot).card.player + (SLOT(side, slot).card.index << 1);
             check = !(flags & 8);
             toGrave = kind == GRAVE && !Card_IsToken(id);
             destroyed = (flags & 2) != 0;
@@ -112,9 +102,8 @@ int Ov002_QueueSlotDeparture(int side, int slot, int kind, int flags, int cause)
             event.copy = copy;
             event.controller = side;
             event.slot = slot;
-            /* The battlePosition and faceUp loads use the same byte offsets as the copy above. */
-            event.battlePosition = *(u16 *)(gOv002_Duel_BattlePosition + cardRow + cardOffset);
-            event.faceUp = *(u16 *)(gOv002_Duel_SlotActive + cardRow + cardOffset);
+            event.battlePosition = SLOT(side, slot).battlePosition;
+            event.faceUp = SLOT(side, slot).faceUp;
             event.sourcePlayer = side ^ opposing;
             event.countsAsDestroyed = destroyed;
             event.skipCheck = check == 0;
@@ -148,8 +137,7 @@ int Ov002_QueueSlotDeparture(int side, int slot, int kind, int flags, int cause)
                 Ov002_QueueCommand((side ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_REMOVE_FROM_PLAY,
                         slot & 255, flags, event.copy);
             } else {
-                int owner = ((flags & 0x40000) > 0) ^
-                        ((Ov002Slot *)(slots + offset))->card.player;
+                int owner = ((flags & 0x40000) > 0) ^ SLOT(side, slot).card.player;
                 int index = 0;
 
                 /* 1 puts the card after the last one of the pile, 0 before the first. */
@@ -169,17 +157,17 @@ int Ov002_QueueSlotDeparture(int side, int slot, int kind, int flags, int cause)
                     index = 1;
                     break;
                 }
-                Ov002_QueueCommand(DUEL_CMD_MOVE_CARD_FROM_SLOT, player | ((slot & 31) << 1),
+                Ov002_QueueCommand(DUEL_CMD_MOVE_CARD_FROM_SLOT, (side & 1) | ((slot & 31) << 1),
                         (owner & 1) | ((kind & 31) << 1) | ((index & 1023) << 6), flags);
             }
             if (kind > FIELD_SLOT) {
-                Ov002_HandleSlotDepartureEffects(event, (Ov002Slot *)(slots + offset), cause,
+                Ov002_HandleSlotDepartureEffects(event, &SLOT(side, slot), cause,
                         flags | (cause ? 0x80000 : 0));
                 if (!Card_IsToken(id)) {
                     Ov002_RecordEvent(27, event.raw);
                 }
             }
-            Ov002_QueueDependentDepartures((Ov002Slot *)(slots + offset), side, slot,
+            Ov002_QueueDependentDepartures(&SLOT(side, slot), side, slot,
                     flags | (toGrave ? 0x1400000 : 0));
             return 1;
         }

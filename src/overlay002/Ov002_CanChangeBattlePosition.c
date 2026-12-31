@@ -9,15 +9,12 @@
 
 enum { TYPE_DRAGON = 1 };
 
-/* Precompute both offsets so flags and faceUp share the slot stride. */
-#define SLOT_FLAGS (*(u32 *)(gOv002_Duel_SlotFlags + row + entry))
-#define SLOT_ACTIVE (*(u16 *)(gOv002_Duel_SlotActive + row + entry))
+#define SLOT_FLAGS SLOT(player, slot).flags
+#define SLOT_ACTIVE SLOT(player, slot).faceUp
 
 /* For an occupied slot, a refusal also records the reason for the local player. */
 int Ov002_CanChangeBattlePosition(int player, int slot) {
     int spellImmunity, trapImmunity;
-    u32 entry = SLOT_OFFSET(slot);
-    int row = PLAYER_OFFSET(player);
 
     if (SLOT(player, slot).card.id == 0) {
         return 0;

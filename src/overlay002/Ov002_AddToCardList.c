@@ -1,4 +1,3 @@
-#include "game/ov002_duel_labels.h"
 #include "game/ov002_list_entries.h"
 #include "game/ov002_field.h"
 #include "game/ov002_list_actions.h"
@@ -16,43 +15,37 @@ void Ov002_AddToCardList(int player, int area, int sourceIndex) {
 
     switch (area) {
     case EXTRA_DECK:
-        card = ((Ov002CardWord *)(gOv002_Duel_ExtraDeck +
-                             (player & 1) * (int)sizeof(Ov002Player)))[sourceIndex];
+        card = DUEL.players[player & 1].extra[sourceIndex];
         entry = LIST_COUNT;
         LIST_CARDS[entry] = card;
         LIST_AREAS[LIST_COUNT] = EXTRA_DECK;
         break;
     case DECK:
-        card = ((Ov002CardWord *)(gOv002_Duel_Deck +
-                             (player & 1) * (int)sizeof(Ov002Player)))[sourceIndex];
+        card = DUEL.players[player & 1].deck[sourceIndex];
         entry = LIST_COUNT;
         LIST_CARDS[entry] = card;
         LIST_AREAS[LIST_COUNT] = DECK;
         break;
     case GRAVE:
-        card = ((Ov002CardWord *)(gOv002_Duel_Grave +
-                             (player & 1) * (int)sizeof(Ov002Player)))[sourceIndex];
+        card = DUEL.players[player & 1].grave[sourceIndex];
         entry = LIST_COUNT;
         LIST_CARDS[entry] = card;
         LIST_AREAS[LIST_COUNT] = GRAVE;
         break;
     case REMOVED:
-        card = ((Ov002CardWord *)(gOv002_Duel_RemovedCards +
-                             (player & 1) * (int)sizeof(Ov002Player)))[sourceIndex];
+        card = DUEL.players[player & 1].removed[sourceIndex];
         entry = LIST_COUNT;
         LIST_CARDS[entry] = card;
         LIST_AREAS[LIST_COUNT] = REMOVED;
         break;
     case HAND:
-        card = ((Ov002CardWord *)(gOv002_Duel_Hand +
-                             (player & 1) * (int)sizeof(Ov002Player)))[sourceIndex];
+        card = DUEL.players[player & 1].hand[sourceIndex];
         entry = LIST_COUNT;
         LIST_CARDS[entry] = card;
         LIST_AREAS[LIST_COUNT] = HAND;
         break;
     default:
-        card = *(Ov002CardWord *)(gOv002_Duel_Slots + (player & 1) * (int)sizeof(Ov002Player) +
-                             area * (int)sizeof(Ov002Slot));
+        card = SLOT(player, area).card;
         entry = LIST_COUNT;
         LIST_CARDS[entry] = card;
         LIST_AREAS[LIST_COUNT] = area;

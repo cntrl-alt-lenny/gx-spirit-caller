@@ -8,10 +8,7 @@ void Ov002_CommandSeekMarker(void) {
     u16 marker = COMMAND.a;
 
     Ov002_SeekMarkerStub();
-    if (Ov002_IsAtEndOfStoredCommandsStub() != 0) {
-        goto shared;
-    }
-    for (;;) {
+    while (Ov002_IsAtEndOfStoredCommandsStub() == 0) {
         Ov002Command *entry;
         Ov002_AdvanceStoredCommandStub();
         entry = Ov002_GetStoredCommandStub();
@@ -22,11 +19,7 @@ void Ov002_CommandSeekMarker(void) {
                 return;
             }
         }
-        if (Ov002_IsAtEndOfStoredCommandsStub() != 0) {
-            break;
-        }
     }
-shared:
     Ov002_SeekMarkerStub();
     COMMAND_QUEUE.active = 0;
 }

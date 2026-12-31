@@ -79,7 +79,7 @@ int Ov002_GetDuelBonusCount(int bonus) {
     case 11:
         return DUEL_INFO.result == 4;
     case 12:
-        return *(int *)(gOv002_Duel_FailedDraw + ((DUEL_INFO.localPlayer ^ 1) & 1) * (int)sizeof(Ov002Player));
+        return DUEL.players[(DUEL_INFO.localPlayer ^ 1) & 1].failedDraw;
     case 13:
         return DUEL_INFO.result == 7;
     case 14:
