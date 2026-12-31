@@ -3,11 +3,10 @@
 /* Starts the script of the place where the player is now, with its menu if it has one. Returns 0
  * if there is none: the store has no clerk. */
 int Ov013_StartPlaceScript(void) {
-    AcademyScene *scene = &gOv013_Scene;    /* two pointers only to match */
     AcademyWork *work = &gOv013_Work;
     char *path = 0;
 
-    switch (scene->work.place) {
+    switch (gOv013_Scene.work.place) {
     case PLACE_STORE:
         switch (Store_GetClerk()) {
         case CLERK_TOME:

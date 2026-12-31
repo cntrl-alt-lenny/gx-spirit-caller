@@ -71,19 +71,22 @@ int Ov002_QueueDrawCards(int player, int count, int reason) {
                 cardId = DRAWN_CARD.id;
                 Ov002_QueueSendCardId(player, cardId);
                 Ov002_QueueShowHandCard(player, COPY(DRAWN_CARD));
-                if (crushVirus && Card_IsMonster(cardId) && Card_GetAttack(cardId) >= 1500)
+                if (crushVirus && Card_IsMonster(cardId) && Card_GetAttack(cardId) >= 1500) {
                     Ov002_QueueAddPlayerEffect(
                             player, CRUSH_CARD_VIRUS, 2, (u16)COPY(DRAWN_CARD));
+                }
                 if (devastationVirus && Card_IsMonster(cardId) &&
                         Card_GetAttackOrUnknown(cardId) <= 1500) {
                     if (!Ov002_SlotHasEffectValue(
-                                player, PLAYER_EFFECTS, PARASITE_PARACIDE, COPY(DRAWN_CARD)))
+                                player, PLAYER_EFFECTS, PARASITE_PARACIDE, COPY(DRAWN_CARD))) {
                         Ov002_QueueAddPlayerEffect(
                                 player, DECK_DEVASTATION_VIRUS, 2, (u16)COPY(DRAWN_CARD));
+                    }
                 }
-                if (special && Card_GetType(cardId) == CARD_TYPE_SPELL)
+                if (special && Card_GetType(cardId) == CARD_TYPE_SPELL) {
                     Ov002_QueueAddPlayerEffect(
                             player, HIRO_S_SHADOW_SCOUT, 2, (u16)COPY(DRAWN_CARD));
+                }
             }
             switch (DRAWN_CARD.id) {
             case PARASITE_PARACIDE:
@@ -92,16 +95,18 @@ int Ov002_QueueDrawCards(int player, int count, int reason) {
                     if (!Ov002_TryTriggerEffect(
                                 (((u32)player << 31) & 0x80000000) | 0x2500000 | 0x30000000 |
                                         (u16)DRAWN_CARD.id,
-                                (u16)COPY(DRAWN_CARD), *(u32 *)&drawn))
+                                (u16)COPY(DRAWN_CARD), *(u32 *)&drawn)) {
                         Ov002_QueueUpdateEffectNodeToClear(
                                 player, PLAYER_EFFECTS, PARASITE_PARACIDE, COPY(DRAWN_CARD));
+                    }
                 }
                 break;
             case WATAPON:
-                if (reason)
+                if (reason) {
                     Ov002_TryTriggerEffect(
                             (((u32)player << 31) & 0x80000000) | 0x500000 | (u16)DRAWN_CARD.id,
                             (u16)COPY(DRAWN_CARD), 0);
+                }
                 break;
             }
         }
@@ -130,17 +135,19 @@ int Ov002_QueueDrawCards(int player, int count, int reason) {
         for (i = 0; i < 2; i++) {
             for (slot = FIRST_BACK_ROW; slot < FIELD_SLOT; slot++) {
                 if (SLOT(i, slot).card.id == GREED && SLOT(i, slot).faceUp != 0 &&
-                        !((SLOT(i, slot).flags >> 1 | SLOT(i, slot).flags >> 2) & 1))
+                        !((SLOT(i, slot).flags >> 1 | SLOT(i, slot).flags >> 2) & 1)) {
                     Ov002_QueueAddSlotEffect(i, slot, GREED, 1, (u16)amount);
+                }
             }
         }
     }
     if (!reason && Ov002_SlotHasEffect(player, PLAYER_EFFECTS, 0x1911)) {
         for (i = 0; i <= LAST_MONSTER_SLOT; i++) {
-            if (Ov002_IsCardActiveAt(player, i, 0x1911))
+            if (Ov002_IsCardActiveAt(player, i, 0x1911)) {
                 Ov002_TryTriggerEffect(
                         CARD_TRIGGER(TRIGGER_BITS(EVENT_CARD_DRAWN), player, i, 0x1911),
                         (u16)COPY(SLOT(player, i).card), 0);
+            }
         }
     }
     if (TURN.phase == 0 && TURN.turnPlayer == player) {
@@ -148,8 +155,9 @@ int Ov002_QueueDrawCards(int player, int count, int reason) {
             if (Ov002_IsCardActiveAt(player, i, HEART_OF_THE_UNDERDOG) &&
                     !((SLOT(player, i).flags >> 5) & 1)) {
                 if (Ov002_TryTriggerEffect(SLOT_TRIGGER(player, i, HEART_OF_THE_UNDERDOG),
-                            (u16)COPY(SLOT(player, i).card), 0))
+                            (u16)COPY(SLOT(player, i).card), 0)) {
                     Ov002_QueueSetSlotFlag(player, i, 5, 1);
+                }
             }
         }
         /* Each unused Destiny Hero - Dasher in the Grave. */
@@ -158,15 +166,17 @@ int Ov002_QueueDrawCards(int player, int count, int reason) {
             int copy = COPY_AT(entry);
 
             if (entry->id == DESTINY_HERO_DASHER && !entry->used &&
-                    !Ov002_HasPendingEffectForCopy(copy))
+                    !Ov002_HasPendingEffectForCopy(copy)) {
                 /* Dasher's trigger, from the Grave */
                 Ov002_TryTriggerEffect(
                         (((u32)player << 31) & 0x80000000) | 0x4e1a61, (u16)copy, 0);
+            }
         }
     }
     for (i = 0; i <= LAST_MONSTER_SLOT; i++) {
-        if (Ov002_IsCardActiveAt(other, i, SILENT_MAGICIAN_LV4))
+        if (Ov002_IsCardActiveAt(other, i, SILENT_MAGICIAN_LV4)) {
             Ov002_QueueAddSlotEffect(other, i, SILENT_MAGICIAN_LV4, 3, 0);
+        }
     }
     return 1;
 }

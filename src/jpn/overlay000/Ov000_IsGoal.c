@@ -1,7 +1,8 @@
 #include "../game/ov000_route.h"
 
 int Ov000_IsGoal(void *unused, const RouteTile *tile, RoutePosition goal) {
-    /* By halves, as the original copies them. */
+    /* The union only makes the compiler copy the tile as two halfwords and keep both copies. Plain
+     * copies, whole or by member, directly or in a helper, give other bytes. */
     union {
         RouteTile tile;
         u16 halves[2];

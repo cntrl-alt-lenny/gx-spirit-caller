@@ -14,6 +14,7 @@ extern void ClearChar(unsigned char *base, int off, int idx, int w, int n, unsig
 extern void ClearContinuous(TileSurface *img, u32 v);
 extern void DrawGlyph1D(TileSurface *canvas, G2dFont *font, int x, int y, int color, Glyph *glyph);
 extern void DrawGlyphLine(TileSurface *img, G2dFont *font, int x, int y, int n, Glyph *src);
+extern int GetCharIndex1D(int x, int y, int width, int height, int xShift, int yShift);
 extern void InitCharCanvas(TileSurface *dst, void *pixels, int width, int height, int bpp,
     CanvasDraw draw, CanvasFill clear, CanvasClearArea clearArea, int layout);
 extern void LetterChar(GlyphTile *a);

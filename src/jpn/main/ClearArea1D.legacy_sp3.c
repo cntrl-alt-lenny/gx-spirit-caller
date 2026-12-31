@@ -1,8 +1,6 @@
 #include "../game/font_drawing.h"
 #include "game/tile_surface.h"
 
-extern int GetCharIndex1D(int x, int y, int w, int h, int sx, int sy);
-
 void ClearArea1D(TileSurface *s, unsigned int color, int x, int y, int w, int h) {
     int top, dh, right, bottom, endy;
     unsigned char *pixels;

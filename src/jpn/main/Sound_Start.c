@@ -6,7 +6,7 @@
 /* Sound_CountVBlank  runs on each vertical blank */
 
 void Sound_Start(void) {
-    if (Sound_Init(gSoundDirectory, gSoundWorkMemory, 0x80000, 10, 24)) {
+    if (Sound_Init(gSoundDirectory, gSoundWorkMemory, sizeof(gSoundWorkMemory), 10, 24)) {
         VBlank_SetSoundCallback(Sound_CountVBlank);
     }
     Sound_SetCaptureEffect(1);

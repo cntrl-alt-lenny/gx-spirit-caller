@@ -92,8 +92,8 @@ void Ov011_DrawPlaces(void) {
     } else if (map->step == STEP_READY
             && (gKeys.held & (KEY_RIGHT | KEY_LEFT | KEY_UP | KEY_DOWN))
             && Ov011_GetTouchedButton() == 0) {
-        x = map->targetX >> 12;
-        y = map->targetY >> 12;
+        x = map->target.x >> 12;
+        y = map->target.y >> 12;
         touched = Ov011_GetHitMapColour(x, y);
     } else {
         touched = map->touchedPlace;

@@ -1,7 +1,6 @@
 #include "../game/os_state.h"
 #include "../game/system_start.h"
 
-extern unsigned int Os_GetInitialArenaHigh(unsigned int area);
 extern void OS_SetProtectionRegion1(unsigned int val);
 extern void OS_SetProtectionRegion2(unsigned int val);
 

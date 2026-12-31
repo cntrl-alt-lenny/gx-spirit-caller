@@ -6,14 +6,6 @@
 #include "../game/sound.h"
 #include "../game/library_objects.h"
 
-/* The loop steps from SoundStreamCursor.pos to each channel offset in 12-byte steps.
- * Starting at channels instead changes the generated loop. */
-typedef struct {
-    int pos;
-    unsigned short count, block;
-    unsigned int adpcmWord;         /* of the next channel, if there is one */
-} CursorPart;
-
 extern int Mod(int, int);
 
 /* Start at the requested time rounded down to a multiple of 1016 samples. Return 0 if the
@@ -22,10 +14,10 @@ int Sound_StartStream(SoundStreamPlayer *player) {
     SoundStrmInfo *info;
     int result = 0;
     SoundArcBlock *block;
-    unsigned char *p;
+    SoundStreamCursor *cursor;
     unsigned int sample;
     int i, j;
-    CursorPart *part;
+    unsigned char *row;
     int start;
     SoundStreamHeader *header;
     int format;
@@ -37,19 +29,21 @@ int Sound_StartStream(SoundStreamPlayer *player) {
         if (block != 0) {
             player->header = (SoundStreamHeader *)SOUND_BLOCK_DATA(block);
             sample = (player->header->sampleRate * player->pos) / 1000;
-            p = (unsigned char *)player->cursors;
+            cursor = player->cursors;
             start = sample - Mod(sample, 0x3f8);
-            for (i = 0; i < 2; i++, p += sizeof(SoundStreamCursor)) {
-                ((CursorPart *)p)->pos = start;
-                ((CursorPart *)p)->count = 0;
-                j = 0;
-                part = (CursorPart *)p;
-                ((CursorPart *)p)->block = 0;
-                for (; j < 2; j++) {
-                    part[1].pos = start;
-                    part[1].count = 0;
-                    part[1].block = 0xffff;
-                    part++;
+            for (i = 0; i < 2; i++, cursor++) {
+                cursor->pos = start;
+                cursor->blockCount = 0;
+                cursor->filled = 0;
+                /* row advances one channel, as in Sound_ReadStreamPcm. Plain channels[j] is the
+                 * same code with two registers exchanged. */
+                for (j = 0, row = (unsigned char *)cursor; j < 2; j++) {
+                    SoundStreamChannel *channel = &((SoundStreamCursor *)row)->channels[0];
+
+                    channel->offset = start;
+                    channel->filled = 0;
+                    channel->block = 0xffff;
+                    row += sizeof(*channel);
                 }
             }
             player->cursors->blockCount = 3;

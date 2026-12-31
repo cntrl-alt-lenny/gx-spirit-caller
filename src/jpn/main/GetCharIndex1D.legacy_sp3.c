@@ -1,7 +1,6 @@
 #include "../game/display_tables.h"
+#include "../game/font_drawing.h"
 #include "game/object_size.h"
-
-typedef unsigned int u32;
 
 /* The index of the character at (x, y) in a canvas that is built from the largest objects that fit:
  * skip whole areas of objects until (x, y) lies inside one, then count inside that object.

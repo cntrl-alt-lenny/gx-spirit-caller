@@ -10,7 +10,7 @@
 void Snd_StopStreamPlayer(SndArcStrmPlayer *player) {
     OS_LockMutex(&gSndStreamPlayerMutex);
     if (gSndStreamExtraCommandWork != 0) {
-        OS_LockMutex((char *)gSndStreamExtraCommandWork + 0x4c8);
+        OS_LockMutex((struct OSMutex *)(gSndStreamExtraCommandWork + 0x4c8));
     }
 
     if (player->flags.playing) {
@@ -24,6 +24,6 @@ void Snd_StopStreamPlayer(SndArcStrmPlayer *player) {
 
     OS_UnlockMutex(&gSndStreamPlayerMutex);
     if (gSndStreamExtraCommandWork != 0) {
-        OS_UnlockMutex((char *)gSndStreamExtraCommandWork + 0x4c8);
+        OS_UnlockMutex((struct OSMutex *)(gSndStreamExtraCommandWork + 0x4c8));
     }
 }

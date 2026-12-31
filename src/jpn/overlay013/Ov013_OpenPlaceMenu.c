@@ -3,7 +3,7 @@
 /* Opens the menu "Where will you go?" with the open places of a page. If there are more, or this is
  * not the first page, the last choice is "Go to a different location". */
 void Ov013_OpenPlaceMenu(int page) {
-    unsigned long text = (unsigned long)gOv013_MenuText;    /* a number only to match */
+    char *text = gOv013_Work.menuText;
     AcademyWork *work = &gOv013_Work;
     int places = (int)Academy_GetOpenPlaces();
     int count = 0;
@@ -13,7 +13,7 @@ void Ov013_OpenPlaceMenu(int page) {
     int size;
     char *heading;
 
-    *(char *)text = 0;
+    *text = 0;
     places >>= place;
     while (places != 0 && count < MENU_CHOICES) {
         if (places & 1) {
@@ -26,8 +26,8 @@ void Ov013_OpenPlaceMenu(int page) {
                 message = TEXT_PLACES + i + first;
                 work->choices[count] = place;
             }
-            STD_ConcatenateString((char *)text, GameText_Get(message));
-            STD_ConcatenateString((char *)text, gOv013_LineBreak);
+            STD_ConcatenateString(text, GameText_Get(message));
+            STD_ConcatenateString(text, gOv013_LineBreak);
             count++;
         }
         places >>= 1;
@@ -35,8 +35,8 @@ void Ov013_OpenPlaceMenu(int page) {
         i++;
     }
     if (page != 0 && count < MENU_CHOICES) {
-        STD_ConcatenateString((char *)text, GameText_Get(TEXT_ANOTHER_PLACE));
-        STD_ConcatenateString((char *)text, gOv013_LineBreak);
+        STD_ConcatenateString(text, GameText_Get(TEXT_ANOTHER_PLACE));
+        STD_ConcatenateString(text, gOv013_LineBreak);
         work->choices[count] = CHOICE_NEXT_PAGE;
         count++;
     }
@@ -52,5 +52,5 @@ void Ov013_OpenPlaceMenu(int page) {
         break;
     }
     heading = Ov000_FillInNames(GameText_Get(TEXT_WHERE_WILL_YOU_GO));
-    Ov000_OpenMenu(size, heading, Ov000_FillInNames((char *)text), 1);
+    Ov000_OpenMenu(size, heading, Ov000_FillInNames(text), 1);
 }

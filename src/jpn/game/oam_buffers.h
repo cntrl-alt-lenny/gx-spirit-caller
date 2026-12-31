@@ -13,13 +13,5 @@ typedef struct {
 extern unsigned short gOamManagerNextId;
 
 extern OamBuffers gNNS_G2dOamManagerBuffers[3];
-extern unsigned short gNNS_G2dOamManagerBuffer1[128];
-extern unsigned short gNNS_G2dOamManagerBuffer2[128];
-extern Sprite gNNS_G2dOamManagerBuffers_Oam0[128];
-extern unsigned short gNNS_G2dOamManagerBuffers_AffineOwners0[32];
-extern Sprite gNNS_G2dOamManagerBuffers_Oam1[128];
-extern unsigned short gNNS_G2dOamManagerBuffers_AffineOwners1[32];
-extern Sprite gNNS_G2dOamManagerBuffers_Oam2[128];
-extern unsigned short gNNS_G2dOamManagerBuffers_AffineOwners2[32];
 
 #endif

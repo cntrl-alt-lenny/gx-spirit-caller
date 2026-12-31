@@ -35,7 +35,7 @@ int Ov004_HandleAossAnswer2(int state, AossPacket *packet, int *failures, AossId
         }
         return -1;
     }
-    Ov004_AossMemset(gOv004_AossNetworks, 0, 2 * sizeof(AossNetworks));
+    Ov004_AossMemset(gOv004_AossNetworks, 0, sizeof(gOv004_AossNetworks));
     if (Ov004_ReadAossNetworks(0, (u8 *)block, Ov004_AossNtohs(message->size), gOv004_AossNetworks,
                                gOv004_AossTexts) < 0) {
         (*failures)++;

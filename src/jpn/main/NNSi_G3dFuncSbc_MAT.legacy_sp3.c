@@ -15,9 +15,8 @@ void NNSi_G3dFuncSbc_MAT(G3dRenderState *state, int options) {
             u8 *base = (u8 *)&((G3dMaterialSet *)materials)->materials;
             u32 offset = ((G3dMaterialSet *)materials)->materials.entriesOffset;
             G3dDictEntries *entries = (G3dDictEntries *)(base + offset);
-            u32 stride = entries->entrySize;
-            u32 target = *(u32 *)((u8 *)entries + stride * materialIndex + 4);
-            G3dMaterial *material = (G3dMaterial *)(materials + target);
+            u8 *entry = entries->data + entries->entrySize * materialIndex;
+            G3dMaterial *material = (G3dMaterial *)(materials + *(u32 *)entry);
 
             gG3dMaterialFuncs[material->kind](state, options, material, materialIndex);
         }

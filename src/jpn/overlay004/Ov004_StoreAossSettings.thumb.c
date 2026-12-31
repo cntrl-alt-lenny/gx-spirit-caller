@@ -11,10 +11,10 @@ int Ov004_StoreAossSettings(AossParams *params) {
     AossSession *session;
 
     out = &params->settings;
-    wep64 = &gOv004_AossWep64;
-    wep128 = &gOv004_AossWep128;
-    tkip = &gOv004_AossWpaTkip;
-    aes = &gOv004_AossWpaAes.aes;
+    wep64 = &gOv004_AossNetworks[0].wep64;
+    wep128 = &gOv004_AossNetworks[0].wep128;
+    tkip = &gOv004_AossNetworks[0].wpaTkip;
+    aes = &gOv004_AossNetworks[0].wpaAes;
 
     if (out == 0) {
         return -1;

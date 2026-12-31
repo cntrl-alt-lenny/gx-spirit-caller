@@ -19,5 +19,5 @@ int Sound_ComputeEntryVolume(SoundEntry *entry) {
     }
     volume = Div(entry->volume * entry->volumeScale, 127);
     volume = Div(volume * (gSoundCategoryVolumes[category].ramp.current >> 8), 127);
-    return Div(volume * gSoundCategoryVolumes_Scale[category].value, 127);
+    return Div(volume * gSoundCategoryVolumes[category].scale, 127);
 }

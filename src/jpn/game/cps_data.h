@@ -10,7 +10,7 @@ extern unsigned char gCpsMaintenanceReceiveBuffer[0x180];
 extern int gCpsComputePriority;
 extern int gCPS_ThreadPriority;
 extern unsigned short gCpsLastLocalPort;
-extern unsigned char gCpsSslRandomSeed[];
+extern unsigned char gCpsSslRandomSeed[20];    /* the size of a SHA-1 result */
 extern int gCpsPollSleepTime;
 /* the largest segment: told to the peer, and a limit for our own */
 extern unsigned short gCpsMss;
@@ -22,6 +22,4 @@ extern unsigned short gCpsPingSequence;    /* the next echo sequence number */
 extern unsigned long gCpsSslSessionIdCounter;    /* counts the session IDs we have made */
 /* where the receive thread builds the TCP header */
 extern unsigned char gCpsTcpipThreadTcpHeader[];
-extern unsigned char gCpsSslRandomSeed_LastByte[];
-
 #endif /* GAME_CPS_DATA_H_ */

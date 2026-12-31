@@ -3,7 +3,8 @@
 
 extern unsigned int gSoclUdpDropCounts[2];
 extern int gSoclErrorBusy;    /* holds SOCL_ERROR_BUSY */
-extern char gSocHostEntryName[];
+#define SOC_HOST_NAME_SIZE 0x101    /* with the zero at the end */
+extern char gSocHostEntryName[SOC_HOST_NAME_SIZE];
 extern unsigned int *gSocHostAddressList[2];
 extern unsigned int gSocHostAddress;
 extern char gSocInetNtoaBuffer[16];

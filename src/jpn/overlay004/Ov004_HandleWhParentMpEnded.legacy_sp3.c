@@ -1,9 +1,9 @@
 #include "../game/ov004_strings.h"
 #include "ov004_wifi.h"
 
-void Ov004_HandleWhParentMpEnded(WirelessReply *result) {
-    if (result->error != 0) {
-        Ov004_SetWhError(result->error);
+void Ov004_HandleWhParentMpEnded(WmEvent *event) {
+    if (event->head.error != 0) {
+        Ov004_SetWhError(event->head.error);
         Ov004_ResetWh();
         return;
     }

@@ -1,8 +1,9 @@
 #include "../game/ov006_core.h"
 
-/* With entries[index].id the code of the original does not come out. */
-static inline int GetId(CardEntry *entries, int index) {
-    return *(u16 *)&entries[index];
+/* Takes any pointer, as Ov006_CompareEntries does: with a CardEntry pointer, or with
+ * entries[index].id in the loops, the compiler makes other code. */
+static inline int GetId(const void *entry) {
+    return ((const CardEntry *)entry)->id;
 }
 
 /* Moves copies of a card between two lists, which stay sorted by card number. From NO_LIST the
@@ -100,7 +101,7 @@ addCopies:
         } else {
             index = gSharedState.searchPlace;
             if (entries[index].id < card) {
-                while (index < count - 1 && GetId(entries, index + 1) < card) {
+                while (index < count - 1 && GetId(&entries[index + 1]) < card) {
                     index++;
                 }
                 for (i = count - 1; i >= index + 1; i--) {
@@ -108,7 +109,7 @@ addCopies:
                 }
                 index++;
             } else {
-                while (index > 0 && GetId(entries, index - 1) > card) {
+                while (index > 0 && GetId(&entries[index - 1]) > card) {
                     index--;
                 }
                 for (i = count - 1; i >= index; i--) {
