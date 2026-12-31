@@ -9,7 +9,7 @@ void Ov016_EraseFriend(Roster *roster) {
 
     i = roster->top + roster->cursor;
     friend = &gOv016_Friends[i];
-    data_ov016_021ba740.friendsChanged = 1;
+    gOv016_SceneState.friendsChanged = 1;
     for (; i < roster->count; i++, friend++) {
         if (i == roster->count - 1) {
             MI_CpuFill8(friend, 0, sizeof(Friend));

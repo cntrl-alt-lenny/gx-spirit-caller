@@ -245,16 +245,12 @@ src/overlay011/gOv011_PathFaceIcon.c:
 
 src/overlay011/bss/data_ov011_bss.s:
     complete
-    .bss start:0x021d4000 end:0x021d41a0
+    .bss start:0x021d4000 end:0x021d403c
 
-src/overlay011/gOv011_Buttons.c:
+src/overlay011/gOv011_Map.c:
     complete
-    .bss start:0x021d41a0 end:0x021d4218
+    .bss start:0x021d403c end:0x021d4660
 
-src/overlay011/bss/data_ov011_bss_3.s:
+src/overlay011/gOv011_People.c:
     complete
-    .bss start:0x021d4218 end:0x021d4674
-
-src/overlay011/gOv011_PeopleIconPalettes.c:
-    complete
-    .bss start:0x021d4674 end:0x021d4800
+    .bss start:0x021d4660 end:0x021d4800

@@ -1,4 +1,3 @@
-#include "game/sound_memory.h"
 #include "game/sound_state.h"
 
 /* Accept an entry address or search the active entries by identifier. */
@@ -9,7 +8,7 @@ SoundEntry *Sound_FindEntry(int id) {
 
     if ((unsigned int)id > 0xffff && !(id & SOUND_ID_FULL)) {
         if ((unsigned int)id < (unsigned int)gSoundEntries ||
-            (unsigned int)id > (unsigned int)gSoundEntries_Last) {
+            (unsigned int)id > (unsigned int)&gSoundEntries[SOUND_ENTRIES - 1]) {
             return 0;
         }
         return (SoundEntry *)id;

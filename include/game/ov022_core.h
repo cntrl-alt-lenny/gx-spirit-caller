@@ -52,14 +52,6 @@ extern GameOver gOv022_GameOver;
 
 extern const u16 gOv022_LetterWidths[30];           /* pixels, by cell */
 
-/* A place in the middle of gOv022_GameOver, for the flag at the end. The original code loads this
- * address, 0x1000 from the first variable. */
-extern struct {
-    char pad000[0x198];
-    u32 coloursChanged : 1;
-    u32 : 31;
-} data_ov022_021acaa0;
-
 /* The files. */
 enum {
     FILE_UPPER_BG, FILE_LOWER_BG, FILE_NONE, FILE_NCGR, FILE_NCLR, FILE_NANR, FILE_NCER, FILES

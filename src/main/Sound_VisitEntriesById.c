@@ -1,4 +1,3 @@
-#include "game/sound_memory.h"
 #include "game/sound_playback.h"
 #include "game/sound_state.h"
 
@@ -11,7 +10,8 @@ int Sound_VisitEntriesById(unsigned int id, void (*callback)(void *, int), int f
     found = 0;
     if (id > 0xffff) {
         if ((id & SOUND_ID_FULL) == 0) {
-            if (id < (unsigned int)gSoundEntries || id > (unsigned int)gSoundEntries_Last) {
+            if (id < (unsigned int)gSoundEntries ||
+                id > (unsigned int)&gSoundEntries[SOUND_ENTRIES - 1]) {
                 return 0;
             }
             id = ((SoundEntry *)id)->id;

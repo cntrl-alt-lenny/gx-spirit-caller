@@ -1,11 +1,4 @@
         .bss
 
-        .global gWmPortEvent
-gWmPortEvent:
-        .space 0x14
-        .global gWmPortEvent_Mac
-gWmPortEvent_Mac:
-        .space 0x10
-        .global gWmPortEvent_Ssid
-gWmPortEvent_Ssid:
-        .space 0x24
+; Unknown bytes between gWmPortEvent and gWmCommandBuffers.
+        .space 0x4

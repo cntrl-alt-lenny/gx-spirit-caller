@@ -15,6 +15,3 @@ gOsiExceptionContext:
         .global gOsReservedTimers
 gOsReservedTimers:
         .space 0x4
-        .global gOSi_IsTickInitialised
-gOSi_IsTickInitialised:
-        .space 0x4

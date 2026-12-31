@@ -1267,14 +1267,4 @@ extern void Scene_SetFunction(SceneStep scene);
 #define FONT_MEMORY_SIZE 0x80000
 extern char gOv006_FontMemory[FONT_MEMORY_SIZE];
 
-/* gOv006_Filters[0][FILTER_FRAME] and so on: the original has these addresses by themselves. */
-extern short gOv006_Filters_Frame[][FILTERS];
-extern short gOv006_Filters_Level[][FILTERS];
-extern short gOv006_Filters_Attribute[][FILTERS];
-extern short gOv006_Filters_Type[][FILTERS];
-extern short gOv006_Filters_Icon[][FILTERS];
-extern short gOv006_Filters_Genre[][FILTERS];
-/* gOv006_RecipePagePlace.places: the original also has this address by itself. */
-extern ListPlace gOv006_RecipePagePlace_Places[2];
-
 #endif /* GAME_OV006_CORE_H_ */

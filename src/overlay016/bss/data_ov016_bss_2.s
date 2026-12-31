@@ -1,5 +1,5 @@
         .bss
 
-        .global data_ov016_021ba740
-data_ov016_021ba740:
-        .space 0x3f8
+; FriendMenuData.friendsChanged. The code only reaches it from gOv016_SceneState, so it has no name
+; of its own.
+        .space 0x4

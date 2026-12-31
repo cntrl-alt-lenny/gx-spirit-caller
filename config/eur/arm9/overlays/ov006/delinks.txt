@@ -2447,7 +2447,7 @@ src/overlay006/gOv006_TradeListTexts.c:
     complete
     .bss start:0x0224f20c end:0x0224f248
 
-src/overlay006/bss/data_ov006_bss_2_3.s:
+src/overlay006/gOv006_DeckTune.c:
     complete
     .bss start:0x0224f248 end:0x0224f254
 
@@ -2463,7 +2463,7 @@ src/overlay006/gOv006_RecipeViewTexts.c:
     complete
     .bss start:0x0224f2ac end:0x0224f2e8
 
-src/overlay006/bss/data_ov006_bss_2_6.s:
+src/overlay006/gOv006_LimitListScene.c:
     complete
     .bss start:0x0224f2e8 end:0x0224f2f4
 
@@ -2495,7 +2495,7 @@ src/overlay006/gOv006_Order.c:
     complete
     .bss start:0x0224f3e0 end:0x0224f400
 
-src/overlay006/bss/data_ov006_bss_2_7_filters.s:
+src/overlay006/gOv006_Filters.c:
     complete
     .bss start:0x0224f400 end:0x0224f448
 
@@ -2521,7 +2521,11 @@ src/overlay006/gOv006_ModelViewDestructor.c:
 
 src/overlay006/bss/data_ov006_bss_4.s:
     complete
-    .bss start:0x0225cb7c end:0x0225cbb8
+    .bss start:0x0225cb7c end:0x0225cb88
+
+src/overlay006/gOv006_RecipePagePlace.c:
+    complete
+    .bss start:0x0225cb88 end:0x0225cbb8
 
 src/overlay006/gOv006_RecipePage.c:
     complete
@@ -2529,7 +2533,11 @@ src/overlay006/gOv006_RecipePage.c:
 
 src/overlay006/bss/data_ov006_bss_5.s:
     complete
-    .bss start:0x0225dc14 end:0x0225de64
+    .bss start:0x0225dc14 end:0x0225dc20
+
+src/overlay006/gOv006_PackPage.c:
+    complete
+    .bss start:0x0225dc20 end:0x0225de64
 
 src/overlay006/gOv006_CardInfoDestructor.c:
     complete

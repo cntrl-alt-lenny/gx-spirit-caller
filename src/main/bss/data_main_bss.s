@@ -1,38 +1,5 @@
         .bss
 
-        .global gOwnGlyphSheets16
-gOwnGlyphSheets16:
-        .space 0x8
-        .global gTextSettings_Glyphs
-gTextSettings_Glyphs:
-        .space 0xd94
-        .global data_02103ae0
-data_02103ae0:
-        .space 0x18
-        .global data_02103af8
-data_02103af8:
-        .space 0x254
-        .global gTextCachedGlyphSizes
-gTextCachedGlyphSizes:
-        .space 0x20
-        .global gSpriteQueues
-gSpriteQueues:
-        .space 0x8
-        .global gTouchState
-gTouchState:
-        .space 0x2c
-        .global gManualSort
-gManualSort:
-        .space 0x4
-        .global gMainThread
-gMainThread:
-        .space 0x4
-        .global gG3dCommandBuffer
-gG3dCommandBuffer:
-        .space 0x25b
-        .global data_02104003
-data_02104003:
-        .space 0xa9
         .global gSharedState
 gSharedState:
         .space 0xaf8

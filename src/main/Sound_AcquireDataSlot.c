@@ -4,7 +4,7 @@
  * The new one's soundId is left for the caller to set. */
 SoundLoadRequest *Sound_AcquireDataSlot(int soundId, int unused) {
     int i;
-    SoundLoadRequest *request = gSoundLoadRequests_Last;
+    SoundLoadRequest *request = &gSoundLoadRequests[SOUND_LOAD_REQUEST_COUNT - 1];
     SoundLoadRequest *found = 0;
 
     for (i = SOUND_LOAD_REQUEST_COUNT - 1; i >= 0; request--, i--) {

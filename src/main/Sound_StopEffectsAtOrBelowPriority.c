@@ -21,7 +21,7 @@ int Sound_StopEffectsAtOrBelowPriority(unsigned int id, SoundEntry *exclude) {
     priority = gSound.defs[(unsigned short)id].priority & 0x7f;
     other = 0;
     best = 0;
-    entry = gSoundEntries_NonMusic;
+    entry = &gSoundEntries[SOUND_MUSIC_ENTRIES];
     limit = 0x8000;
     for (i=0; i<OTHER_ENTRIES; i++, entry++) {
         if (entry->number < 0 || entry == exclude) continue;
@@ -39,7 +39,7 @@ int Sound_StopEffectsAtOrBelowPriority(unsigned int id, SoundEntry *exclude) {
     if (best == 0) {
         if (other == 0) return 0;
         id=other->id;
-        entry=gSoundEntries_NonMusic;
+        entry=&gSoundEntries[SOUND_MUSIC_ENTRIES];
         for (i=0; i<OTHER_ENTRIES; i++,entry++) {
             if (entry->number >= 0 && entry != exclude && (entry->id & SOUND_ID_EFFECT)
                 && entry->id == id)

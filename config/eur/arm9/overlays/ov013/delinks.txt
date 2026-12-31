@@ -106,4 +106,8 @@ src/overlay013/data/gOv013_PathSave.c:
 
 src/overlay013/bss/data_ov013_bss.s:
     complete
-    .bss start:0x021cbc00 end:0x021cc1e0
+    .bss start:0x021cbc00 end:0x021cbc3c
+
+src/overlay013/gOv013_Work.c:
+    complete
+    .bss start:0x021cbc3c end:0x021cc1e0

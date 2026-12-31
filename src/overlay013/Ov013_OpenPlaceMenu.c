@@ -3,7 +3,7 @@
 /* Opens the menu "Where will you go?" with the open places of a page. If there are more, or this is
  * not the first page, the last choice is "Go to a different location". */
 void Ov013_OpenPlaceMenu(int page) {
-    unsigned long text = (unsigned long)gOv013_MenuText;    /* a number only to match */
+    unsigned long text = (unsigned long)gOv013_Work.menuText;   /* a number only to match */
     AcademyWork *work = &gOv013_Work;
     int places = (int)Academy_GetOpenPlaces();
     int count = 0;

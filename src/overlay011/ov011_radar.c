@@ -5,7 +5,7 @@
 /* mode: as for SpriteList_AddAnimation. matrix is not used. FRAME_RUNNING lets the animation run. */
 void Ov011_AddRadarSprites(int animation, int frame, int priority, int order, int *position,
         int mode, int *matrix) {
-    CellAnimation *sprite = gOv011_RadarSprites[animation];
+    CellAnimation *sprite = gOv011_Map.radarSprites[animation];
 
     if (frame != FRAME_RUNNING) {
         CellAnimation_SetFrame(sprite, frame);
@@ -40,7 +40,7 @@ void Ov011_UpdateRadar(void) {
     int distance;
     MapWork *map = &gOv011_Map;
 
-    distance = Ov011_FindNearestSlot(gOv011_Target, &slot);
+    distance = Ov011_FindNearestSlot(*(Point *)&gOv011_Map.targetX, &slot);
     if (slot != 0) {
         Ov011_GetSlotPosition(slot, &x, &y);
         map->targetAngle = FX_Atan2Idx(y - map->targetY, x - map->targetX);

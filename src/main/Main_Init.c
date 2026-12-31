@@ -72,7 +72,7 @@ void Main_Init(void) {
     GX_SetBankForLCDC(VRAM_ALL_BANKS);
     MIi_CpuClearFast(0, ALL_VRAM, ALL_VRAM_SIZE);
     GX_DisableBankForLCDC();
-    G3d_InstallCommandBuffer(&gG3dCommandBuffer);
+    G3d_InstallCommandBuffer(&gG3dCommandBuffer.count);
     GX_VBlankIntr(1);
     Os_WaitForVBlank();
     if (Save_WasDamaged()) {

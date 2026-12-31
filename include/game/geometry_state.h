@@ -7,7 +7,7 @@ typedef struct {
 } GeometryBuffer;
 
 extern GeometryBuffer *gG3dGeBuffer;
-extern int gG3dCommandBuffer;    /* the command buffer of the 3D library */
+extern GeometryBuffer gG3dCommandBuffer;    /* the one of the 3D library */
 extern volatile int gNNS_G3dGeIsSendingDL;
 extern int gNNS_G3dGeSendDLFast;
 extern unsigned int gG3dGlobal_LightColors[];

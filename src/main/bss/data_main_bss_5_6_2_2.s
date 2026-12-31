@@ -9,6 +9,3 @@ gTpWork:
         .global gTpCalibration
 gTpCalibration:
         .space 0x20
-        .global gPmInitialised
-gPmInitialised:
-        .space 0x4

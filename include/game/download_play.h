@@ -437,9 +437,7 @@ typedef struct {
 #define MB_ROSTER_PLAYERS 4     /* in one beacon */
 #define MB_BEACON_ROSTER 2      /* MbBeacon.kind; else MbGameInfo.hasNoPicture */
 
-/* gMbGameInfoBeacon: the part of a beacon that is ours. The checksum is over the bytes from 0x8 on;
- * gMbBeacon_Checksum (checksum), gMbGameInfoBeacon_FragmentData (fragment data) and gMbRosterPlayers (roster players) are
- * addresses in it. */
+/* gMbGameInfoBeacon: the part of a beacon that is ours. The checksum is over the bytes from 0x8 on. */
 typedef struct {
     unsigned int gameId;        /* 0x00 */
     unsigned char kind : 2;     /* 0x04 */
@@ -451,7 +449,11 @@ typedef struct {
     unsigned char index;        /* 0x0a: fragment; roster: number of players */
     unsigned char count;        /* 0x0b: fragments */
     union {
-        unsigned char fragmentSize; /* 0x0c */
+        struct {
+            unsigned char fragmentSize; /* 0x0c */
+            unsigned char unk0d;
+            unsigned char fragment[MB_BEACON_DATA_SIZE]; /* 0x0e */
+        };
         struct {
             unsigned short players; /* 0x0c */
             unsigned short changedPlayers; /* 0x0e */
@@ -467,7 +469,6 @@ extern MbWork *gMbWork;
 extern MbLink *gMbCommWork;
 extern MbInfoSender gMbGameInfoSendStatus;
 extern MbBeacon gMbGameInfoBeacon;
-extern unsigned short gMbBeacon_Checksum[];
 extern unsigned int gMbRequestedGameMask;      /* games of which a child asked for a block */
 extern int gMbGameInfoCallbackTiming;               /* 0: gMbGameInfoSendCallback is called before a roster, 1: after */
 extern void (*gMbGameInfoSendCallback)(unsigned int gameId);
