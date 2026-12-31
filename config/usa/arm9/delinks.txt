@@ -14350,10 +14350,6 @@ src/usa/main/data/gCpsFree.c:
     complete
     .bss start:0x0219ee2c end:0x0219ee30
 
-src/usa/main/data/gDnsServers.c:
-    complete
-    .bss start:0x0219ee54 end:0x0219ee5c
-
 src/usa/main/data/gSslSessionCache.c:
     complete
     .bss start:0x021a063c end:0x021a07ac
@@ -14361,26 +14357,6 @@ src/usa/main/data/gSslSessionCache.c:
 src/usa/main/data/gWcmCpsifMutex.c:
     complete
     .bss start:0x021a07bc end:0x021a07dc
-
-src/usa/main/data/gNNS_G2dOamManagerBuffers_Oam0.c:
-    complete
-    .bss start:0x021a0914 end:0x021a0d14
-
-src/usa/main/data/gNNS_G2dOamManagerBuffers_Oam1.c:
-    complete
-    .bss start:0x021a0e54 end:0x021a1254
-
-src/usa/main/data/gNNS_G2dOamManagerBuffers_AffineOwners1.c:
-    complete
-    .bss start:0x021a1254 end:0x021a1294
-
-src/usa/main/data/gNNS_G2dOamManagerBuffers_Oam2.c:
-    complete
-    .bss start:0x021a1394 end:0x021a1794
-
-src/usa/main/data/gNNS_G2dOamManagerBuffers_AffineOwners2.c:
-    complete
-    .bss start:0x021a1794 end:0x021a17d4
 
 src/usa/main/data/gG3dGlobal_ModelRotation.c:
     complete
@@ -14410,17 +14386,9 @@ src/usa/main/data/gOsTickOverflows.c:
     complete
     .bss start:0x021a65e8 end:0x021a65f0
 
-src/usa/main/data/gOSi_AlarmQueue.c:
-    complete
-    .bss start:0x021a65f4 end:0x021a65fc
-
 src/usa/main/data/gSndMutex.c:
     complete
     .bss start:0x021a6654 end:0x021a666c
-
-src/usa/main/data/gPxiFifoCallbacks.c:
-    complete
-    .bss start:0x021a81a8 end:0x021a8228
 
 src/usa/main/data/gFsRomArchive.c:
     complete
@@ -14447,9 +14415,37 @@ src/usa/main/Save_CheckBackup.c:
     .text start:0x02008008 end:0x0200852c
     .bss start:0x02104e5c end:0x02104e6c
 
+src/usa/main/gSceneCallback.c:
+    complete
+    .bss start:0x02102b80 end:0x02102b9c
+
+src/usa/main/gSpriteQueues.c:
+    complete
+    .bss start:0x02103c8c end:0x02103c94
+
+src/usa/main/gTouchState.c:
+    complete
+    .bss start:0x02103c94 end:0x02103cc0
+
+src/usa/main/gManualSort.c:
+    complete
+    .bss start:0x02103cc0 end:0x02103cc4
+
+src/usa/main/gG3dCommandBuffer.c:
+    complete
+    .bss start:0x02103cc8 end:0x02103fcc
+
 src/usa/main/bss/data_main_bss.s:
     complete
-    .bss start:0x02102b80 end:0x02104e3c
+    .bss start:0x02102b9c end:0x02103c8c
+
+src/usa/main/bss/data_main_bss_02103cc4.s:
+    complete
+    .bss start:0x02103cc4 end:0x02103cc8
+
+src/usa/main/bss/data_main_bss_02103fcc.s:
+    complete
+    .bss start:0x02103fcc end:0x02104e3c
 
 src/usa/main/bss/data_main_bss_02104e6c.s:
     complete
@@ -14468,9 +14464,13 @@ src/usa/main/Object3d_UpdateFade.c:
     .text start:0x0200ac44 end:0x0200acf0
     .bss start:0x02186978 end:0x02186988
 
+src/usa/main/gSoundWorkMemory.c:
+    complete
+    .bss start:0x02106978 end:0x02186978
+
 src/usa/main/bss/data_main_bss_02105e5c.s:
     complete
-    .bss start:0x02105e5c end:0x02186978
+    .bss start:0x02105e5c end:0x02106978
 
 src/usa/main/bss/data_main_bss_02105e5c_02186988.s:
     complete
@@ -14480,7 +14480,7 @@ src/usa/main/gObject3dSampledTransform.c:
     complete
     .bss start:0x02186a80 end:0x0218cae8
 
-src/usa/main/bss/data_main_bss_02186a80.s:
+src/usa/main/gTextureVram.c:
     complete
     .bss start:0x0218cae8 end:0x0218fc30
 
@@ -14515,7 +14515,7 @@ src/usa/main/gCardData.c:
     complete
     .bss start:0x0219a85c end:0x0219ac68
 
-src/usa/main/bss/data_main_bss_0219a85c.s:
+src/usa/main/gCardText.c:
     complete
     .bss start:0x0219ac68 end:0x0219acd8
 
@@ -14531,21 +14531,53 @@ src/usa/main/bss/data_main_bss_0219b1cc.s:
     complete
     .bss start:0x0219b1d8 end:0x0219b1f4
 
+src/usa/main/gWifiExchangeStarted.c:
+    complete
+    .bss start:0x0219b1fc end:0x0219b200
+
+src/usa/main/gSound_MusicEntries.c:
+    complete
+    .bss start:0x0219b264 end:0x0219b274
+
+src/usa/main/gSoundMutex0.c:
+    complete
+    .bss start:0x0219b274 end:0x0219b28c
+
 src/usa/main/bss/data_main_bss_0219b1cc_0219b1fc.s:
     complete
-    .bss start:0x0219b1fc end:0x0219b28c
+    .bss start:0x0219b200 end:0x0219b264
 
-src/usa/main/bss/data_main_bss_0219b2bc.s:
+src/usa/main/gSoundMutex3.c:
     complete
-    .bss start:0x0219b2bc end:0x0219b3b0
+    .bss start:0x0219b2bc end:0x0219b2d4
+
+src/usa/main/gSoundListener.c:
+    complete
+    .bss start:0x0219b2d4 end:0x0219b2f0
+
+src/usa/main/gSoundCategoryVolumes.c:
+    complete
+    .bss start:0x0219b2f0 end:0x0219b320
+
+src/usa/main/gSoundArchive.c:
+    complete
+    .bss start:0x0219b320 end:0x0219b3b0
 
 src/usa/main/gSoundArchiveBlocks.c:
     complete
     .bss start:0x0219c3b4 end:0x0219c3c0
 
+src/usa/main/gSoundTrackFades.c:
+    complete
+    .bss start:0x0219b470 end:0x0219b680
+
+src/usa/main/gSoundEntries.c:
+    complete
+    .bss start:0x0219b680 end:0x0219c3a0
+
 src/usa/main/bss/data_main_bss_0219b470.s:
     complete
-    .bss start:0x0219b470 end:0x0219c3b4
+    .bss start:0x0219c3a0 end:0x0219c3b4
 
 src/usa/main/gSoundStreamPendingRequests.c:
     complete
@@ -14559,9 +14591,13 @@ src/usa/main/gSoundStreamNodes.c:
     complete
     .bss start:0x0219d068 end:0x0219d2a8
 
+src/usa/main/gSoundLoadRequests.c:
+    complete
+    .bss start:0x0219c408 end:0x0219cf88
+
 src/usa/main/bss/data_main_bss_0219c408.s:
     complete
-    .bss start:0x0219c408 end:0x0219cf90
+    .bss start:0x0219cf88 end:0x0219cf90
 
 src/usa/main/gSoundStreamThread.c:
     complete
@@ -14611,17 +14647,13 @@ src/usa/main/gDwcApContext.c:
     complete
     .bss start:0x0219d8e8 end:0x0219d8ec
 
-src/usa/main/gDwcBackupNvramDone.c:
-    complete
-    .bss start:0x0219d994 end:0x0219d998
-
 src/usa/main/gDwcBackupWifiAddress.c:
     complete
     .bss start:0x0219d998 end:0x0219d99c
 
-src/usa/main/bss/data_main_bss_0219d8c8_0219d990.s:
+src/usa/main/gDwcBackupNvramDone.c:
     complete
-    .bss start:0x0219d990 end:0x0219d994
+    .bss start:0x0219d990 end:0x0219d998
 
 src/usa/main/gDwcBackupStatusBuffer.c:
     complete
@@ -14639,11 +14671,15 @@ src/usa/main/gDwcLastSocketError.c:
     complete
     .bss start:0x0219da10 end:0x0219da14
 
-src/usa/main/bss/data_main_bss_0219d8c8_0219d9e8.s:
+src/usa/main/gDwcAllocFunc.c:
     complete
-    .bss start:0x0219d9e8 end:0x0219d9f4
+    .bss start:0x0219d9e8 end:0x0219d9f0
 
-src/usa/main/bss/data_main_bss_0219d8c8_0219d9e8_0219da0c.s:
+src/usa/main/gDwcLink.c:
+    complete
+    .bss start:0x0219d9f0 end:0x0219d9f4
+
+src/usa/main/gDwcControl.c:
     complete
     .bss start:0x0219da0c end:0x0219da10
 
@@ -14683,15 +14719,23 @@ src/usa/main/gDwcMatchKeys.c:
     complete
     .bss start:0x0219dbd4 end:0x0219e30c
 
-src/usa/main/bss/data_main_bss_0219db94.s:
+src/usa/main/gDwcLogin.c:
     complete
-    .bss start:0x0219db94 end:0x0219dbb4
+    .bss start:0x0219db94 end:0x0219dba0
+
+src/usa/main/gDwcFriends.c:
+    complete
+    .bss start:0x0219dba0 end:0x0219dba4
+
+src/usa/main/gDwcMatchWork.c:
+    complete
+    .bss start:0x0219dba4 end:0x0219dbb4
 
 src/usa/main/gDwcMatchAidList.c:
     complete
     .bss start:0x0219dbb4 end:0x0219dbd4
 
-src/usa/main/bss/data_main_bss_0219db94_0219e30c.s:
+src/usa/main/gDwcDataWork.c:
     complete
     .bss start:0x0219e30c end:0x0219e310
 
@@ -14727,7 +14771,7 @@ src/usa/main/bss/data_main_bss_0219db94_0219e394.s:
     complete
     .bss start:0x0219e404 end:0x0219e430
 
-src/usa/main/bss/data_main_bss_0219db94_0219e394_0219e43c.s:
+src/usa/main/data_0219e43c.c:
     complete
     .bss start:0x0219e43c end:0x0219e440
 
@@ -14779,7 +14823,7 @@ src/usa/main/gSoclCommandPacketBuffer.c:
     complete
     .bss start:0x0219ec3c end:0x0219ec40
 
-src/usa/main/bss/data_main_bss_0219db94_0219ebe4.s:
+src/usa/main/gGsListServerHostOverride.c:
     complete
     .bss start:0x0219ebf0 end:0x0219ebf4
 
@@ -14859,15 +14903,19 @@ src/usa/main/gDhcpRetryDelay.c:
     complete
     .bss start:0x0219ee24 end:0x0219ee28
 
+src/usa/main/gSocHostEntryName.c:
+    complete
+    .bss start:0x0219ecdc end:0x0219ede0
+
 src/usa/main/bss/data_main_bss_0219ec7c.s:
     complete
-    .bss start:0x0219ecdc end:0x0219edf8
+    .bss start:0x0219ede0 end:0x0219edf8
 
-src/usa/main/bss/data_main_bss_0219ec7c_0219ee00.s:
+src/usa/main/gCpsAlloc.c:
     complete
     .bss start:0x0219ee00 end:0x0219ee04
 
-src/usa/main/bss/data_main_bss_0219ec7c_0219ee28.s:
+src/usa/main/gCpsScavengerCallback.c:
     complete
     .bss start:0x0219ee28 end:0x0219ee2c
 
@@ -14899,9 +14947,9 @@ src/usa/main/gCpsReceiveBufferSize.c:
     complete
     .bss start:0x0219ee48 end:0x0219ee4c
 
-src/usa/main/bss/data_main_bss_0219ee30.s:
+src/usa/main/data/gDnsServers.c:
     complete
-    .bss start:0x0219ee4c end:0x0219ee54
+    .bss start:0x0219ee4c end:0x0219ee5c
 
 src/usa/main/gArpCache.c:
     complete
@@ -14923,10 +14971,6 @@ src/usa/main/gCpsTcpipThreadStack.c:
     complete
     .bss start:0x0219fe20 end:0x021a0620
 
-src/usa/main/gCpsSslSessionIdCounter.c:
-    complete
-    .bss start:0x021a0624 end:0x021a0628
-
 src/usa/main/bss/data_main_bss_0219ee5c.s:
     complete
     .bss start:0x0219ee5c end:0x0219eeb0
@@ -14947,17 +14991,17 @@ src/usa/main/bss/data_main_bss_0219ee5c_0219f158_0219f458.s:
     complete
     .bss start:0x0219f458 end:0x0219fe20
 
-src/usa/main/bss/data_main_bss_0219ee5c_021a0620.s:
+src/usa/main/gCpsSslSessionIdCounter.c:
     complete
-    .bss start:0x021a0620 end:0x021a0624
+    .bss start:0x021a0620 end:0x021a063c
 
-src/usa/main/bss/data_main_bss_0219ee5c_021a0628.s:
+src/usa/main/gWcmWork.c:
     complete
-    .bss start:0x021a0628 end:0x021a063c
+    .bss start:0x021a07ac end:0x021a07b0
 
 src/usa/main/bss/data_main_bss_021a07ac.s:
     complete
-    .bss start:0x021a07ac end:0x021a07bc
+    .bss start:0x021a07b0 end:0x021a07bc
 
 src/usa/main/gWcmRssiHistory.c:
     complete
@@ -14975,17 +15019,13 @@ src/usa/main/bss/data_main_bss_021a07dc.s:
     complete
     .bss start:0x021a07dc end:0x021a07e0
 
-src/usa/main/bss/data_main_bss_021a07dc_021a0800.s:
+src/usa/main/gGfdFrmPlttVramState.c:
     complete
-    .bss start:0x021a0800 end:0x021a0914
+    .bss start:0x021a0800 end:0x021a0810
 
-src/usa/main/bss/data_main_bss_021a0d14.s:
+src/usa/main/gNNS_G2dOamManagerBuffers.c:
     complete
-    .bss start:0x021a0d14 end:0x021a0e54
-
-src/usa/main/bss/data_main_bss_021a1294.s:
-    complete
-    .bss start:0x021a1294 end:0x021a1394
+    .bss start:0x021a0810 end:0x021a17d4
 
 src/usa/main/gG2dCellTransferStates.c:
     complete
@@ -15087,9 +15127,13 @@ src/usa/main/bss/data_main_bss_021a1908.s:
     complete
     .bss start:0x021a1938 end:0x021a1a3c
 
-src/usa/main/bss/data_main_bss_021a1908_021a4740.s:
+src/usa/main/gG3dGeBuffer.c:
     complete
-    .bss start:0x021a4740 end:0x021a4754
+    .bss start:0x021a4740 end:0x021a474c
+
+src/usa/main/data_021a474c.c:
+    complete
+    .bss start:0x021a474c end:0x021a4754
 
 src/usa/main/gSndCaptureMessageSlots.c:
     complete
@@ -15215,33 +15259,41 @@ src/usa/main/gOsExtendedArenaEnabled.c:
     complete
     .bss start:0x021a654c end:0x021a6550
 
-src/usa/main/gOsTickResetPending.c:
-    complete
-    .bss start:0x021a65e4 end:0x021a65e8
-
 src/usa/main/bss/data_main_bss_021a5c50.s:
     complete
     .bss start:0x021a621c end:0x021a6240
 
-src/usa/main/bss/data_main_bss_021a5c50_021a62d8.s:
+src/usa/main/gOsExitThreadStack.c:
     complete
     .bss start:0x021a62d8 end:0x021a62dc
 
-src/usa/main/bss/data_main_bss_021a5c50_021a62e4.s:
+src/usa/main/gOsCurrentThreadPtr.c:
     complete
     .bss start:0x021a62e4 end:0x021a62ec
 
-src/usa/main/bss/data_main_bss_021a5c50_021a62f0.s:
+src/usa/main/gOsThreadInfo.c:
     complete
     .bss start:0x021a62f0 end:0x021a6300
 
+src/usa/main/gOsiExceptionUserHandler.c:
+    complete
+    .bss start:0x021a6550 end:0x021a655c
+
+src/usa/main/gOsReservedTimers.c:
+    complete
+    .bss start:0x021a65dc end:0x021a65e0
+
+src/usa/main/gOsTickResetPending.c:
+    complete
+    .bss start:0x021a65e0 end:0x021a65e8
+
 src/usa/main/bss/data_main_bss_021a5c50_021a6550.s:
     complete
-    .bss start:0x021a6550 end:0x021a65e4
+    .bss start:0x021a655c end:0x021a65dc
 
-src/usa/main/bss/data_main_bss_021a65f0.s:
+src/usa/main/data/gOSi_AlarmQueue.c:
     complete
-    .bss start:0x021a65f0 end:0x021a65f4
+    .bss start:0x021a65f0 end:0x021a65fc
 
 src/usa/main/gMiGxCommandState.c:
     complete
@@ -15251,9 +15303,17 @@ src/usa/main/gSndInitDone.c:
     complete
     .bss start:0x021a6650 end:0x021a6654
 
-src/usa/main/bss/data_main_bss_021a65fc.s:
+src/usa/main/gOsVAlarmAvailable.c:
     complete
-    .bss start:0x021a65fc end:0x021a6630
+    .bss start:0x021a65fc end:0x021a6610
+
+src/usa/main/gOsiResetInitDone.legacy.c:
+    complete
+    .bss start:0x021a6610 end:0x021a6614
+
+src/usa/main/gOsiResetReady.c:
+    complete
+    .bss start:0x021a6614 end:0x021a6630
 
 src/usa/main/gSndFreeCommands.c:
     complete
@@ -15311,9 +15371,9 @@ src/usa/main/bss/data_main_bss_021a666c.s:
     complete
     .bss start:0x021a6690 end:0x021a66c0
 
-src/usa/main/bss/data_main_bss_021a666c_021a81a4.s:
+src/usa/main/data/gPxiFifoCallbacks.c:
     complete
-    .bss start:0x021a81a4 end:0x021a81a8
+    .bss start:0x021a81a4 end:0x021a8228
 
 src/usa/main/gFsArchiveList.c:
     complete
@@ -15347,10 +15407,6 @@ src/usa/main/gCardEnabled.c:
     complete
     .bss start:0x021a837c end:0x021a8a00
 
-src/usa/main/gPMi_SleepStartReceived.c:
-    complete
-    .bss start:0x021a82f0 end:0x021a82f4
-
 src/usa/main/gPMi_Command62Received.c:
     complete
     .bss start:0x021a82f4 end:0x021a82f8
@@ -15379,11 +15435,15 @@ src/usa/main/gPMi_RegisterReadRequests.c:
     complete
     .bss start:0x021a832c end:0x021a8354
 
-src/usa/main/bss/data_main_bss_021a82b0.s:
+src/usa/main/gTpWork.c:
     complete
-    .bss start:0x021a82b0 end:0x021a82f0
+    .bss start:0x021a82b0 end:0x021a82ec
 
-src/usa/main/bss/data_main_bss_021a82b0_021a8354.s:
+src/usa/main/gPMi_SleepStartReceived.c:
+    complete
+    .bss start:0x021a82ec end:0x021a82f4
+
+src/usa/main/gRtcState.c:
     complete
     .bss start:0x021a8354 end:0x021a837c
 
@@ -15399,7 +15459,7 @@ src/usa/main/gCardPulledOutCallback.c:
     complete
     .bss start:0x021a8c44 end:0x021a8c48
 
-src/usa/main/bss/data_main_bss_021a8c40.s:
+src/usa/main/gWmSystemWork.c:
     complete
     .bss start:0x021a8c48 end:0x021a8c50
 
@@ -15410,10 +15470,6 @@ src/usa/main/gWmGameInfoBuffer.c:
 src/usa/main/gMbRequestedGameMask.c:
     complete
     .bss start:0x021a9760 end:0x021a9764
-
-src/usa/main/gMbWirelessBuffer.c:
-    complete
-    .bss start:0x021a9814 end:0x021a9818
 
 src/usa/main/gWmCommandBufferMessages.c:
     complete
@@ -15427,21 +15483,89 @@ src/usa/main/bss/data_main_bss_021a8c70.s:
     complete
     .bss start:0x021a8c98 end:0x021a8ce0
 
+src/usa/main/gMbGameInfoSendCallback.c:
+    complete
+    .bss start:0x021a9764 end:0x021a9770
+
+src/usa/main/gMbGameInfoBeacon.c:
+    complete
+    .bss start:0x021a97a0 end:0x021a9810
+
+src/usa/main/gMbWirelessBuffer.c:
+    complete
+    .bss start:0x021a9810 end:0x021a9818
+
 src/usa/main/bss/data_main_bss_021a8c70_021a9764.s:
     complete
-    .bss start:0x021a9764 end:0x021a9814
+    .bss start:0x021a9770 end:0x021a97a0
+
+src/usa/main/gMbWork.c:
+    complete
+    .bss start:0x021a9818 end:0x021a9820
+
+src/usa/main/gMbTaskWorker.c:
+    complete
+    .bss start:0x021a9840 end:0x021a9844
+
+src/usa/main/gMbParentPieceBuffer.c:
+    complete
+    .bss start:0x021a9844 end:0x021a9848
 
 src/usa/main/bss/data_main_bss_021a8c70_021a9818.s:
     complete
-    .bss start:0x021a9818 end:0x021a9848
+    .bss start:0x021a9820 end:0x021a9840
+
+src/usa/main/gCtrdgHeaderBuffer.c:
+    complete
+    .bss start:0x021a9880 end:0x021a9940
+
+src/usa/main/gCtrdgTaskThreadMemory.c:
+    complete
+    .bss start:0x021a9940 end:0x021a9a28
+
+src/usa/main/gCtrdgTaskThread.c:
+    complete
+    .bss start:0x021a9a28 end:0x021a9a2c
+
+src/usa/main/gExitState.c:
+    complete
+    .bss start:0x021a9e50 end:0x021a9f60
+
+src/usa/main/gRuntimeLockOwners.c:
+    complete
+    .bss start:0x021a9f60 end:0x021a9fa8
 
 src/usa/main/bss/data_main_bss_021a9854.s:
     complete
-    .bss start:0x021a9854 end:0x021a9ff0
+    .bss start:0x021a9854 end:0x021a9880
+
+src/usa/main/bss/data_main_bss_021a9854_021a9a2c.s:
+    complete
+    .bss start:0x021a9a2c end:0x021a9e50
+
+src/usa/main/bss/data_main_bss_021a9854_021a9fa8.s:
+    complete
+    .bss start:0x021a9fa8 end:0x021a9ff0
+
+src/usa/main/gStderrBuffer.c:
+    complete
+    .bss start:0x021aa080 end:0x021aa380
+
+src/usa/main/gErrno.c:
+    complete
+    .bss start:0x021aa380 end:0x021aa384
+
+src/usa/main/gSignalHandlers.c:
+    complete
+    .bss start:0x021aa384 end:0x021aa3a0
 
 src/usa/main/bss/data_main_bss_021aa050.s:
     complete
-    .bss start:0x021aa050 end:0x021aa3c0
+    .bss start:0x021aa050 end:0x021aa080
+
+src/usa/main/bss/data_main_bss_021aa050_021aa3a0.s:
+    complete
+    .bss start:0x021aa3a0 end:0x021aa3c0
 
 src/usa/main/Entry.c:
     complete

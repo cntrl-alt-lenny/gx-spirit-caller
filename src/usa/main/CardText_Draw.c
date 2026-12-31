@@ -86,12 +86,12 @@ int CardText_Draw(void) {
         char *rest;
 
         if (gCardText.hasMore != 0 && *(rest = gCardText.description.rest) != 0) {
-            Text_InitArea(&gCardTextTextState, 19, 19);
+            Text_InitArea(&gCardText.description, 19, 19);
             gCardText.description.y = 4;
             gCardText.description.flags |= TEXT_ONE_LINE;
             gCardText.description.rest = rest;
         } else {
-            Text_InitArea(&gCardTextTextState, 19, 19);
+            Text_InitArea(&gCardText.description, 19, 19);
             gCardText.description.y = 4;
             if (Card_IsMonster(gCardText.id) != 0) {
                 u32 type = Card_GetType(gCardText.id);
@@ -106,19 +106,20 @@ int CardText_Draw(void) {
                 prefix = DialogText_Get(525);
                 kindName = Card_GetKindName(kind);
                 sprintf(heading, gCardTextTypeLineFormat, prefix, typeName, kindName, DialogText_Get(526));
-                Text_DrawWithOutline(&gCardTextTextState, heading, tiles + 0x2000, 2, 4, 12);
+                Text_DrawWithOutline(&gCardText.description, heading, tiles + 0x2000, 2, 4, 12);
             }
             gCardText.description.flags |= TEXT_ONE_LINE;
             gCardText.description.rest = Card_ReadText(gCardText.id);
         }
-        Text_WriteMap(&gCardTextTextState, Layer_GetMap(gCardText.foreground) + 3 * 32 + 12, 0x127, 1);
+        Text_WriteMap(&gCardText.description, Layer_GetMap(gCardText.foreground) + 3 * 32 + 12,
+            0x127, 1);
         gCardText.phase++;
         break;
     }
     case PAGE_DRAW:
-        Text_DrawWithOutline(&gCardTextTextState, gCardText.description.rest, tiles + 0x2000,
+        Text_DrawWithOutline(&gCardText.description, gCardText.description.rest, tiles + 0x2000,
             2, gCardText.description.y, 12);
-        if (Text_IsFinished(&gCardTextTextState) != 0) {
+        if (Text_IsFinished(&gCardText.description) != 0) {
             gCardText.phase = PAGE_IDLE;
         } else if ((u32)gCardText.description.y > 140) {
             gCardText.hasMore = 1;

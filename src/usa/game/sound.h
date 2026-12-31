@@ -339,8 +339,7 @@ extern void *gSoundArchiveHeap;                 /* the heap of the blocks */
 extern SoundLoadState gSoundLoadState;
 extern struct FndList gSoundArchiveBlocks;       /* the list of blocks */
 extern short gSoundCurrentBlockSlot[2];              /* [0]: the block cursor's index in the request */
-extern SoundLoadRequest gSoundLoadRequests[];
-extern SoundLoadRequest gSoundLoadRequests_Last[];    /* the last request */
+extern SoundLoadRequest gSoundLoadRequests[SOUND_LOAD_REQUEST_COUNT];
 extern struct FndList gSoundStreamPendingRequests;             /* the list of queued stream nodes */
 extern struct FndList gSoundFreeStreamRequests;             /* the list of free ones */
 extern SoundStreamPlayer gSoundStreamPlayers[8];

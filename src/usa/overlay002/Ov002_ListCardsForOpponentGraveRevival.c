@@ -10,11 +10,10 @@ void Ov002_ListCardsForOpponentGraveRevival(int player, int unusedCard, int unus
     int other = 1 - player;
 
     i = 0;
-    /* Keep the byte offsets for graveCount to match the indexed loads. */
-    if (*(u32 *)((char *)gOv002_Duel_GraveCount + (other & 1) * (int)sizeof(Ov002Player)) <= i) {
+    if (gOv002_Duel_GraveCount[other & 1].value <= i) {
         return;
     }
-    row = (Ov002Player *)((char *)&DUEL + (other & 1) * (int)sizeof(Ov002Player));
+    row = &DUEL.players[other & 1];
     graveCard = row->grave;
     do {
         if (Card_IsMonster(graveCard->id) != 0 &&

@@ -2,7 +2,7 @@
 
 /* The button that is pressed or chosen, or 0. */
 Ov000Button *Ov011_GetTouchedButton(void) {
-    Ov000Button *button = gOv011_Buttons;
+    Ov000Button *button = gOv011_Map.buttons;
     int i;
 
     for (i = 0; i < BUTTONS; i++) {
@@ -18,7 +18,7 @@ Ov000Button *Ov011_GetTouchedButton(void) {
 /* No button is chosen any more. */
 void Ov011_ResetButtons(void) {
     MapWork *map = &gOv011_Map;
-    Ov000Button *button = gOv011_Buttons;
+    Ov000Button *button = gOv011_Map.buttons;
     int i;
 
     for (i = 0; i < BUTTONS; i++) {
@@ -32,7 +32,7 @@ void Ov011_ResetButtons(void) {
 /* mode: as for SpriteList_AddCell. FRAME_RUNNING lets the animation run. */
 void Ov011_AddButtonSprites(int animation, int frame, int priority, int order, int *position,
         int mode) {
-    CellAnimation *sprite = gOv011_ButtonSprites[animation];
+    CellAnimation *sprite = gOv011_Map.buttonSprites[animation];
 
     if (frame != FRAME_RUNNING) {
         CellAnimation_SetFrame(sprite, frame);

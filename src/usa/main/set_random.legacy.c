@@ -18,7 +18,7 @@ void set_random(unsigned char *dst, int len) {
     unsigned char *q;
     unsigned char *p;
 
-    if (gCpsSslRandomSeeded[0] == 0) {
+    if (gCpsSslRandomSeeded == 0) {
         gCpsRandom.state = gCpsRandom.multiplier * gCpsRandom.state + gCpsRandom.increment;
         value = gCpsRandom.state >> 32;
         CPS_SslAddRandomSeed(&value, 4);
@@ -30,7 +30,7 @@ void set_random(unsigned char *dst, int len) {
             CPSi_sha1_calc(&ctx, gCpsSslRandomSeed, 20);
             CPSi_sha1_result_prng(&ctx, bytes);
             carry = 1;
-            p = gCpsSslRandomSeed_LastByte;
+            p = gCpsSslRandomSeed + 19;
             j = 19;
             q = bytes + 19;
             for (; j >= 0; j--) {

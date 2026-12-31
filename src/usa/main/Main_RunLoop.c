@@ -43,14 +43,14 @@ void Main_RunLoop(void) {
         } else {
             PM_SetLCDPower(1);
         }
-        if (gMainThread->shared.scene) {
-            gMainThread->shared.scene();
+        if (gMainThread.shared.scene) {
+            gMainThread.shared.scene();
         }
         /* Soft reset: only without a link, and only after a frame in which not all of its keys were
          * held. */
         if (Link_GetKind() == 0) {
             if ((data_02104ac4.keys.held & RESET_KEYS) == RESET_KEYS) {
-                if (gMainThread->shared.resetEnabled &&
+                if (gMainThread.shared.resetEnabled &&
                     (OS_GetConsoleType() & 0xf0000000) == 0x80000000) {
                     Wireless_Shutdown();
                     Os_WaitForVBlank();
@@ -61,34 +61,34 @@ void Main_RunLoop(void) {
                     OS_ResetSystem(1);
                 }
             } else {
-                gMainThread->shared.resetEnabled = 1;
+                gMainThread.shared.resetEnabled = 1;
             }
         }
         Sound_UpdatePlaybackThunk();
         LoadQueue_Run(LOADS_READ);
         OS_SleepThread(0);
         playTime = gSave.playTime;
-        elapsed = gMainThread->shared.vblanks;
-        gMainThread->shared.interruptFlags = 0;
-        gMainThread->shared.extraFrames = elapsed - 1;
-        gMainThread->shared.vblanks = 0;
+        elapsed = gMainThread.shared.vblanks;
+        gMainThread.shared.interruptFlags = 0;
+        gMainThread.shared.extraFrames = elapsed - 1;
+        gMainThread.shared.vblanks = 0;
         playTime += elapsed;
-        gMainThread->shared.frame++;
-        pending = gMainThread->shared.vramMovesPending;
+        gMainThread.shared.frame++;
+        pending = gMainThread.shared.vramMovesPending;
         gSave.playTime = playTime;
         if (pending) {
             while (Object3d_MovePendingTexture() || Object3d_MovePendingPalette()) {}
-            gMainThread->shared.vramMovesPending = 0;
+            gMainThread.shared.vramMovesPending = 0;
         }
-        if (gMainThread->shared.finishLoads) {
+        if (gMainThread.shared.finishLoads) {
             /* Finish all uploads and loads before the next tick. */
             while (TextureVram_ProcessUpload() || Object3d_UploadAdjustedPalette() ||
                 LoadQueue_Run(LOADS_COPY) || LoadQueue_Run(LOADS_READ)) {}
-            gMainThread->shared.finishLoads = 0;
+            gMainThread.shared.finishLoads = 0;
         } else {
             /* Upload while the screens are not being drawn. */
             while ((int)REG_SCANLINE >= 191 && (int)REG_SCANLINE < 208) {
-                if (gMainThread->shared.poll && gMainThread->shared.poll()) {
+                if (gMainThread.shared.poll && gMainThread.shared.poll()) {
                     break;
                 }
                 if (!TextureVram_ProcessUpload() && !Object3d_UploadAdjustedPalette() &&

@@ -15,8 +15,8 @@ int Sound_CreateStream(SoundStreamPlayer **owner, int index, int id, int positio
     int size;
 
     gSoundLoaderMutexWanted = 1;
-    OS_LockMutex((char *)&gSoundLoaderMutex);
-    OS_LockMutex((char *)&gSoundStreamMutex);
+    OS_LockMutex(&gSoundLoaderMutex);
+    OS_LockMutex(&gSoundStreamMutex);
     player = &gSoundStreamPlayers[index];
     player->header = 0;
     player->cursors = 0;

@@ -7,11 +7,10 @@ int Ov002_FitsSlotAcidTrapHole(Ov002Effect *effect, int player, int slot) {
     if (slot >= MONSTER_SLOTS) {
         return 0;
     }
-    if (ACTIVE(PLAYER_OFFSET(player), slot) != 0) {
+    if (SLOT(player, slot).active != 0) {
         return 0;
     }
-    /* Keep the byte offsets for battlePosition to match the indexed loads. */
-    if (*(u16 *)((char *)gOv002_Duel_BattlePosition + PLAYER_OFFSET(player) + SLOT_OFFSET(slot)) == 0) {
+    if (SLOT(player, slot).battlePosition == 0) {
         return 0;
     }
     return Ov002_CanTargetSlot(effect, player, slot) != 0;

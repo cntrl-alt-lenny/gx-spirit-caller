@@ -36,8 +36,9 @@ typedef struct {
     u32 : 31;
 } GameOver;                         /* 0x1154 bytes: Ov022_InitGameOver clears it in one call */
 
-/* The variables of the overlay, in order. The compiler reaches some members of gOv022_GameOver
- * through the first variable; the code says gOv022_Allocator.gameOver there. */
+/* Four separate variables: gOv022_Allocator, which is only the allocator, gOv022_PaletteProxy,
+ * gOv022_ImageProxy and gOv022_GameOver. The original reaches some members of gOv022_GameOver from
+ * the first one; the code says gOv022_Allocator.gameOver there. */
 typedef struct {
     Allocator allocator;
     int paletteProxy[5];

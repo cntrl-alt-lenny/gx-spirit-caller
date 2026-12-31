@@ -5,8 +5,6 @@ typedef unsigned int u32;
 
 #include "game/tile_surface.h"
 
-extern int GetCharIndex1D(int x, int y, int w, int h, int sx, int sy);
-
 /* Draws a glyph at (x, y) on a canvas of sprite tiles. Pixel value 1 takes `color`. */
 void DrawGlyph1D(TileSurface *canvas, G2dFont *font, int x, int y, int color, Glyph *glyph) {
     GlyphTile tile;

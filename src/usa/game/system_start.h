@@ -37,6 +37,7 @@ extern void OSi_InitVramExclusive(void);
 extern void OSi_ReloadRomData(void);
 extern void OSi_SendToPxi(int a);
 extern void OSi_UnlockVram(unsigned int mask, unsigned int owner);
+extern unsigned int Os_GetInitialArenaHigh(unsigned int area);
 extern void *Os_GetInitialArenaLow(unsigned int area);
 extern void Os_InitLocks(void);
 extern unsigned int Os_IsTickInitialised(void);

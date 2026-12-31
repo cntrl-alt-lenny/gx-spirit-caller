@@ -21,7 +21,7 @@ void CTRDG_Init(void) {
     PXI_SetFifoRecvCallback(13, 0);
     PXI_SetFifoRecvCallback(13, (void (*)(int, unsigned int, int))CTRDGi_PulledOutCallback);
     gCtrdgPulledOutCallback = 0;
-    CTRDGi_InitTaskThread(gCtrdgTaskThreadMemory);
+    CTRDGi_InitTaskThread(&gCtrdgTaskThreadMemory);
     PXI_SetFifoRecvCallback(17, (void (*)(int, unsigned int, int))CTRDGi_CallbackForSetPhi);
     CTRDG_Enable(0);
 }

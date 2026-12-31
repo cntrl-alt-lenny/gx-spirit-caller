@@ -1,4 +1,3 @@
-#include "../game/mb_player.h"
 #include "../game/download_play.h"
 #include <nitro/mi.h>
 
@@ -33,9 +32,10 @@ void Mb_SendGameInfoUpdate(int gameGroup, unsigned short groupId, unsigned char 
     for (i = 0; i < (int)sizeof(gMbGameInfoBeacon.body.roster.unk68); i++) {
         gMbGameInfoBeacon.body.roster.unk68[i] = gMbGameInfoSendStatus.current->unk4a8[i];
     }
-    MIi_CpuClear16(0, gMbRosterPlayers, MB_ROSTER_PLAYERS * sizeof(MbPlayer));
+    MIi_CpuClear16(0, gMbGameInfoBeacon.body.roster.members,
+        sizeof(gMbGameInfoBeacon.body.roster.members));
     count = 0;
-    member = gMbRosterPlayers;
+    member = gMbGameInfoBeacon.body.roster.members;
     unsentPlayers = (u16)(gMbGameInfoSendStatus.current->sentPlayers ^ gMbGameInfoSendStatus.current->players);
     for (i = 0, offset = 0; i < MB_CHILD_COUNT; i++, offset += sizeof(MbPlayer)) {
         playerBit = 2 << i;
@@ -50,10 +50,11 @@ void Mb_SendGameInfoUpdate(int gameGroup, unsigned short groupId, unsigned char 
         }
     }
     if (count < MB_ROSTER_PLAYERS) {
-        gMbRosterPlayers[count].number = 0;
+        gMbGameInfoBeacon.body.roster.members[count].number = 0;
     }
     gMbGameInfoBeacon.checksum = 0;
-    gMbGameInfoBeacon.checksum = Mb_ComputeGameInfoChecksum(gMbBeacon_Checksum, MB_CHECKSUM_SIZE);
+    gMbGameInfoBeacon.checksum = Mb_ComputeGameInfoChecksum(gMbGameInfoBeacon.checkedWords,
+        sizeof(gMbGameInfoBeacon.checkedWords));
     if (gMbGameInfoSendStatus.current->sentPlayers == gMbGameInfoSendStatus.current->players) {
         gMbGameInfoSendStatus.state = MB_INFO_IDLE;
     }

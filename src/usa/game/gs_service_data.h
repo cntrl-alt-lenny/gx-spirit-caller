@@ -8,7 +8,7 @@ extern char gGsBrowserKeyFormat[4];    /* "\%s" */
 extern char gGsQueryBasicInfoRequest[16];    /* "\basic\\info\" */
 extern char gGsQueryStatusRequest[12];    /* "\status\" */
 extern char gGsServerListZeroAssertText[4];
-extern const char *gGsListServerHostOverride;
+extern char *gGsListServerHostOverride;
 extern char gGsServerListHostFormat[28];
 extern char gGsServerListAssertText[16];    /* "slist != NULL" */
 extern char gGsServerListCallbackAssertText[20];    /* "callback != NULL" */

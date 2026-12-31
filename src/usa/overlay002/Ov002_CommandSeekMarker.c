@@ -3,7 +3,7 @@
 extern void Ov002_SeekMarkerStub(void);
 extern void Ov002_AdvanceStoredCommandStub(void);
 
-/* The first test always succeeds, skipping the marker search. */
+/* Ov002_IsAtEndOfStoredCommandsStub always returns 1, so the search for the marker never runs. */
 void Ov002_CommandSeekMarker(void) {
     u16 marker = COMMAND.a;
 

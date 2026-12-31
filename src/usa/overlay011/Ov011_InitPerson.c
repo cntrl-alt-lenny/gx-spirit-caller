@@ -139,13 +139,13 @@ u32 Ov011_GetPersonEvent(int slot) {
 }
 
 void Ov011_SetPersonIcon(int slot, int tiles, int palette) {
-    gOv011_PeopleIconTiles[slot * PERSON_WORDS] = tiles;
-    gOv011_PeopleIconPalettes[slot * PERSON_WORDS] = palette;
+    gOv011_People.people[slot].iconTiles = tiles;
+    gOv011_People.people[slot].iconPalette = palette;
 }
 
 void Ov011_SetPersonPosition(int slot, int x, int y) {
     gOv011_People.people[slot].x = x;
-    gOv011_PeopleY[slot * PERSON_WORDS] = y;
+    gOv011_People.people[slot].y = y;
 }
 
 void Ov011_SetPersonKind(int slot, u32 kind) {

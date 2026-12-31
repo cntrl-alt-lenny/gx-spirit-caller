@@ -42,7 +42,8 @@ extern Ov002PositionRow gOv002_Duel_BattlePosition[];
 extern Ov002SlotWordRow gOv002_Duel_SlotCounter[];
 /* Interior label for the flags of the player effect slot. */
 extern Ov002PlayerWord gOv002_Duel_PlayerFlags[];
-/* deckCount of player 0 */
+/* deckCount of player 0. As with the other counts here, the original loads this address by itself
+ * where it could count from the player; the plain member gives other code there. */
 extern Ov002PlayerWord gOv002_Duel_DeckCount[];
 
 #endif

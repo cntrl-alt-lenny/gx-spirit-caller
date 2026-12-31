@@ -291,9 +291,13 @@ src/usa/overlay016/gOv016_NcerPath.c:
     complete
     .bss start:0x021bb064 end:0x021bb360
 
+src/usa/overlay016/gOv016_FriendPalettes.c:
+    complete
+    .bss start:0x021bb050 end:0x021bb064
+
 src/usa/overlay016/bss/data_ov016_bss_021baacc.s:
     complete
-    .bss start:0x021bb044 end:0x021bb064
+    .bss start:0x021bb044 end:0x021bb050
 
 src/usa/overlay016/sinit_ov016_021b8d10.c:
     complete

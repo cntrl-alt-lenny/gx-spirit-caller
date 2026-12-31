@@ -9,7 +9,9 @@
 struct WmDataSharing;
 
 /* Once packets can travel, start the exchange selected by the host. */
-void Ov004_HandleWhMpEvent(WmPacketEvent *notice) {
+void Ov004_HandleWhMpEvent(WmEvent *event) {
+    WmPacketEvent *notice = &event->packet;
+
     if (notice->error != RADIO_OK) {
         Ov004_SetWhError(notice->error);
         Ov004_SetWhState(RADIO_FAILED);

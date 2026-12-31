@@ -206,21 +206,17 @@ src/usa/overlay011/ov011_grid.cpp:
     .ctor start:0x021d3564 end:0x021d3568
     .bss start:0x021d4720 end:0x021d4740
 
-src/usa/overlay011/gOv011_Buttons.c:
+src/usa/overlay011/gOv011_Map.c:
     complete
-    .bss start:0x021d40c0 end:0x021d4138
-
-src/usa/overlay011/gOv011_PeopleIconPalettes.c:
-    complete
-    .bss start:0x021d4594 end:0x021d4720
+    .bss start:0x021d3f5c end:0x021d4580
 
 src/usa/overlay011/bss/data_ov011_bss.s:
     complete
-    .bss start:0x021d3f20 end:0x021d40c0
+    .bss start:0x021d3f20 end:0x021d3f5c
 
-src/usa/overlay011/bss/data_ov011_bss_021d4138.s:
+src/usa/overlay011/gOv011_People.c:
     complete
-    .bss start:0x021d4138 end:0x021d4594
+    .bss start:0x021d4580 end:0x021d4720
 
 src/usa/overlay011/gOv011_ButtonLooks.c:
     complete
