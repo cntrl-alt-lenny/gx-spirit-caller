@@ -33,8 +33,12 @@ loads, so it splits one large object into a base symbol and inner labels, while
 C with a struct says `base + offset`. For the objects listed with evidence in
 `config/<region>/proven_objects.txt` (`tools/proven_objects.py` has the format and
 its checks), a built `base + offset` equals the original's inner label at that
-same address. Every other wrong-target is unchanged, a listed object that no
-reference needs is a failure, and `--list` prints each reference accepted so.
+same address. The same spelling is accepted from a table to the first letter of a
+file name in the blocks of packed file names that
+`config/<region>/file_name_blocks.txt` lists (`tools/file_name_blocks.py` has the
+rule, which reads the original's own bytes). Every other wrong-target is unchanged,
+a listed object or block that no reference needs is a failure, and `--list` prints
+each reference accepted so.
 
 Existing differences are listed in `tools/reference_baseline.txt`, ONE LINE PER
 DIFFERENCE (format 2, `tools/baseline_file.py`): `region<TAB>unit<TAB>kind<TAB>detail`,
@@ -51,8 +55,8 @@ Usage:
     python tools/check_references.py --version eur --prune-baseline
 
 Exit codes: 0 clean against the baseline, 1 new or stale differences or an
-unused proven object, 2 missing inputs (no build for the region, or a delinked
-object missing) or an invalid proven-objects list.
+unused proven object or block, 2 missing inputs (no build for the region, or a
+delinked object missing) or an invalid list of proven objects or blocks.
 """
 from __future__ import annotations
 
@@ -65,6 +69,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import baseline_file  # noqa: E402
+import file_name_blocks  # noqa: E402
 import proven_objects  # noqa: E402
 from progress import parse_delinks_file  # noqa: E402
 
@@ -251,6 +256,14 @@ def accepted_by(diff: Difference, objects: list[proven_objects.ProvenObject],
     return None
 
 
+def block_of(diff: Difference, names: file_name_blocks.FileNameBlocks) -> file_name_blocks.Block | None:
+    """The block of file names in which both sides of `diff` are one name, or None."""
+    a, b = diff.original, diff.built
+    if a is None or b is None or a.type != R_ARM_ABS32 or b.type != R_ARM_ABS32:
+        return None
+    return names.accepting(diff.unit, diff.section, diff.offset, (a.target, a.addend), (b.target, b.addend))
+
+
 def built_units(root: Path, region: str) -> list[str]:
     units: list[str] = []
     for delinks in sorted((root / "config" / region).rglob("delinks.txt")):
@@ -310,13 +323,16 @@ def main(argv: list[str] | None = None) -> int:
     regions = tuple(dict.fromkeys(args.version))
     baseline_path = args.baseline or root / BASELINE
     objects: dict[str, list[proven_objects.ProvenObject]] = {}
+    names: dict[str, file_name_blocks.FileNameBlocks] = {}
     try:
         for region in regions:
             objects[region] = proven_objects.load(root, region)
-    except proven_objects.ProvenObjectsError as exc:
+            names[region] = file_name_blocks.load(root, region)
+    except (proven_objects.ProvenObjectsError, file_name_blocks.FileNameBlocksError) as exc:
         print(f"check_references: {exc}", file=sys.stderr)
         return 2
     accepted: list[tuple[Difference, proven_objects.ProvenObject]] = []
+    named: list[tuple[Difference, file_name_blocks.Block]] = []
     diffs: list[Difference] = []
     problems: list[str] = []
     for region in regions:
@@ -325,11 +341,12 @@ def main(argv: list[str] | None = None) -> int:
             continue
         region_diffs, region_problems = check_region(root, region)
         for d in region_diffs:
-            obj = accepted_by(d, objects[region])
-            if obj is None:
-                diffs.append(d)
-            else:
+            if obj := accepted_by(d, objects[region]):
                 accepted.append((d, obj))
+            elif block := block_of(d, names[region]):
+                named.append((d, block))
+            else:
+                diffs.append(d)
         problems += region_problems
 
     if args.list:
@@ -337,6 +354,8 @@ def main(argv: list[str] | None = None) -> int:
             print(d.describe())
         for d, obj in accepted:
             print(f"ACCEPTED inside {obj.base}: {d.describe()}")
+        for d, block in named:
+            print(f"ACCEPTED file name in {block}: {d.describe()}")
     for p in problems:
         print(f"  INPUT: {p}")
     if problems:
@@ -375,9 +394,16 @@ def main(argv: list[str] | None = None) -> int:
     if any(objects.values()):
         print(f"  proven objects: {sum(map(len, objects.values()))} listed, "
               f"{len(accepted)} references accepted as base + offset")
+    needed = {(d.region, block) for d, block in named}
+    idle = [(r, block) for r in regions for block in names[r].blocks if (r, block) not in needed]
+    if any(n.blocks for n in names.values()):
+        print(f"  file name blocks: {sum(len(n.blocks) for n in names.values())} listed, "
+              f"{len(named)} references from tables accepted as block + offset")
     for r, base in unused:
         print(f"  UNUSED: [{r}] {base} in {proven_objects.FILE_NAME} - no reference needs it, delete the line")
-    if new or stale or unused:
+    for r, block in idle:
+        print(f"  UNUSED: [{r}] {block} in {file_name_blocks.FILE_NAME} - no reference needs it, delete the line")
+    if new or stale or unused or idle:
         print("check_references: FAIL")
         return 1
     print("check_references: OK")

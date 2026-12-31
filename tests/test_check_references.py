@@ -460,5 +460,159 @@ class TestProvenObjects(_TreeCase):
                 self.assertIn(why.strip(), out)
 
 
+# A function, a table whose last word points at a name, three names without padding, and the next object.
+NAMES = b"a.bin\0bb.bin\0c.bin\0".ljust(0x30, b"\0")
+NAME_SYMBOLS = """\
+Load kind:function(arm,size=0x20) addr:0x02000000
+table kind:data(any) addr:0x02000020
+first kind:data(any) addr:0x02000030
+middle kind:data(any) addr:0x02000032
+second kind:data(any) addr:0x02000036
+third kind:data(any) addr:0x0200003d
+padding kind:data(any) addr:0x02000044
+next kind:data(any) addr:0x02000060
+"""
+NAME_ADDRESSES = {line.split()[0]: int(line[-10:], 16) for line in NAME_SYMBOLS.splitlines()}
+NAME_DELINKS = """\
+    .text start:0x02000000 end:0x02000020 kind:code align:32
+    .data start:0x02000020 end:0x02000070 kind:data align:32
+
+src/main/Load.c:
+    complete
+    .text start:0x02000000 end:0x02000020
+src/main/data/table.c:
+    complete
+    .data start:0x02000020 end:0x02000030
+src/main/data/names.c:
+    complete
+    .data start:0x02000030 end:0x02000060
+src/main/data/next.c:
+    complete
+    .data start:0x02000060 end:0x02000070
+"""
+NAME_BLOCK = "0x02000030\t0x02000043"
+
+
+class TestFileNameBlocks(_TreeCase):
+    """`block + offset` from a table is the label of a name in a listed block, and nothing else is."""
+
+    def _run(self, label="second", offset=6, *, blocks=(NAME_BLOCK,), base="first", taker="table", word=None,
+             names=NAMES, symbols=NAME_SYMBOLS, delinks=NAME_DELINKS):
+        """Check one reference: the original names `label`, the build says `base + offset`."""
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name)
+        place = 0x1c if taker == "Load" else 0xc
+        image = bytearray(0x30) + names + b"next.bin".ljust(0x10, b"\0")
+        at = {"Load": 0, "table": 0x20}[taker] + place
+        struct.pack_into("<I", image, at, NAME_ADDRESSES[label] if word is None else word)
+
+        def elf(unit, relocs):
+            if unit == "Load":
+                return make_elf(relocs, functions=(("Load", 0, 32),))
+            return make_elf(relocs, functions=()).replace(b".text", b".data")
+
+        def write(path, content):
+            (root / path).parent.mkdir(parents=True, exist_ok=True)
+            (root / path).write_bytes(content if isinstance(content, bytes) else content.encode())
+
+        for unit, path in (("Load", "Load"), ("table", "data/table"), ("names", "data/names"), ("next", "data/next")):
+            here = unit == taker
+            write(f"build/eur/delinks/src/main/{path}.o", elf(unit, [(place, ABS32, label)] if here else []))
+            write(f"build/eur/src/main/{path}.o", elf(unit, [(place, ABS32, (base, offset))] if here else []))
+        write("config/eur/arm9/symbols.txt", symbols)
+        write("config/eur/arm9/delinks.txt", delinks)
+        write("extract/eur/arm9/arm9.yaml", "base_address: 33554432\n")
+        write("extract/eur/arm9/arm9.bin", bytes(image))
+        if blocks:
+            write("config/eur/file_name_blocks.txt", "# comment\n" + "\n".join(blocks) + "\n")
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            code, out = self._main("--version", "eur", "--root", str(root), "--list")
+        return code, out + err.getvalue()
+
+    def _refused(self, *args, **kwargs):
+        code, out = self._run(*args, **kwargs)
+        self.assertEqual(code, 1, out)
+        self.assertIn("NEW: [eur] src/main/", out)
+        self.assertNotIn("ACCEPTED", out)
+
+    def _no_verdict(self, why, **kwargs):
+        code, out = self._run(**kwargs)
+        self.assertEqual(code, 2, out)
+        self.assertIn(why, out)
+
+    def test_a_table_reaches_a_name_through_the_block(self):
+        for label, offset in (("second", 6), ("third", 0xd)):
+            with self.subTest(label=label):
+                code, out = self._run(label, offset)
+                self.assertEqual(code, 0, out)
+                self.assertIn("ACCEPTED file name in 0x02000030-0x02000043:", out)
+                self.assertIn("1 listed, 1 references from tables accepted", out)
+
+    def test_a_block_that_is_not_listed_fails(self):
+        self._refused(blocks=())
+
+    def test_the_middle_of_a_text_fails(self):
+        self._refused("middle", 2)
+
+    def test_the_zeroes_after_the_names_are_no_text(self):
+        self._refused("padding", 0x14, blocks=("0x02000030\t0x02000050",))
+
+    def test_a_neighbouring_text_fails(self):
+        for offset in (0, 5, 7, 0xd):
+            with self.subTest(offset=offset):
+                self._refused("second", offset)
+
+    def test_a_text_past_the_end_fails(self):
+        self._refused("third", 0xd, blocks=("0x02000030\t0x0200003d",))
+        self._refused("next", 0x30)
+
+    def test_another_base_fails_even_at_the_right_address(self):
+        self._refused("second", 6, base="table")
+        self._refused("second", 0x16, base="table")
+        self._refused("second", -7, base="third")
+
+    def test_a_reference_from_a_function_fails(self):
+        self._refused(taker="Load")
+        # A word of .text is code even where no function is recorded, and a function among the data is one too.
+        self._refused(taker="Load", symbols=NAME_SYMBOLS.split("\n", 1)[1])
+        self._refused(symbols=NAME_SYMBOLS + "InData kind:function(arm,size=0x8) addr:0x02000028\n")
+
+    def test_the_original_must_have_the_address_there(self):
+        self._refused(word=NAME_ADDRESSES["third"])
+
+    def test_a_block_nothing_needs_fails(self):
+        code, out = self._run("next", 0, base="next")
+        self.assertEqual(code, 1, out)
+        self.assertIn("UNUSED: [eur] 0x02000030-0x02000043 in file_name_blocks.txt", out)
+
+    def test_a_byte_that_is_no_text_gives_no_verdict(self):
+        for byte in (b"\x01", b"\n", b"\x7f", b"\x83"):
+            with self.subTest(byte=byte):
+                self._no_verdict("at 0x0200003e, which is no text", names=NAMES.replace(b"c.b", b"c" + byte + b"b"))
+
+    def test_a_false_range_gives_no_verdict(self):
+        one_file = NAME_DELINKS.replace("end:0x02000060", "end:0x02000070")
+        cases = {
+            "expected start and end": ("0x02000030",),
+            "expected start and end ": ("0x02000030\t0x2000043",),
+            "ends at or before its start": ("0x02000030\t0x02000030",),
+            "overlaps 0x02000030-0x02000043": (NAME_BLOCK, "0x0200003d\t0x02000043"),
+            "leaves the .data section": ("0x02000030\t0x02000080",),
+            "leaves the .data section ": ("0x02000010\t0x02000043",),
+            "does not lie in the .data of one C file": ("0x02000030\t0x02000064",),
+            "does not start with a text": ("0x02000032\t0x02000043",),
+            "does not start with a text ": ("0x02000044\t0x02000048",),
+            "ends in the middle of a text": ("0x02000030\t0x02000041",),
+        }
+        for why, blocks in cases.items():
+            with self.subTest(why=why, blocks=blocks):
+                self._no_verdict(why.strip(), blocks=blocks)
+        self._no_verdict("leaves the .data section", blocks=("0x02000030\t0x02000080",), delinks=one_file)
+        self._no_verdict("does not lie in the .data of one C file",
+                         delinks=NAME_DELINKS.replace("names.c", "names.s"))
+
+
 if __name__ == "__main__":
     unittest.main()
