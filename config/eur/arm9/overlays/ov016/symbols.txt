@@ -168,7 +168,6 @@ gOv016_SceneState kind:bss addr:0x021b9740
 gOv016_GameText kind:bss addr:0x021b9748
 gOv016_Friends kind:bss addr:0x021b9784
 data_ov016_021ba740 kind:bss addr:0x021ba740
-gOv016_SceneState_FriendsChanged kind:bss addr:0x021bab34
 gOv016_MenuDestructor kind:bss addr:0x021bab38
 gOv016_Menu kind:bss addr:0x021bab44
 gOv016_CodeInputDestructor kind:bss addr:0x021babe0

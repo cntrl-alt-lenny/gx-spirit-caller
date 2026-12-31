@@ -1,5 +1,5 @@
-; The first variables of overlay 22. The code also reaches gOv022_GameOver, which follows, from the
-; first one; see GameOverMemory in include/game/ov022_core.h.
+; The variables of overlay 22. The labels after gOv022_GameOver are places inside it; see
+; GameOver in include/game/ov022_core.h.
 
         .bss
 
@@ -12,3 +12,42 @@ gOv022_PaletteProxy:
         .global gOv022_ImageProxy
 gOv022_ImageProxy:
         .space 0x24
+        .global gOv022_GameOver
+gOv022_GameOver:
+        .space 0x10
+        .global gOv022_UpperSprites
+gOv022_UpperSprites:
+        .space 0x41c
+        .global gOv022_LowerSprites
+gOv022_LowerSprites:
+        .space 0x41c
+        .global gOv022_UnusedControl
+gOv022_UnusedControl:
+        .space 0x34
+        .global gOv022_AnimationBank
+gOv022_AnimationBank:
+        .space 0x4
+        .global gOv022_CellBank
+gOv022_CellBank:
+        .space 0x4
+        .global gOv022_UpperColours
+gOv022_UpperColours:
+        .space 0x200
+        .global gOv022_LowerColours
+gOv022_LowerColours:
+        .space 0x200
+        .global gOv022_ShownUpperColours
+gOv022_ShownUpperColours:
+        .space 0x88
+        .global data_ov022_021ac7f4
+data_ov022_021ac7f4:
+        .space 0x178
+        .global gOv022_ShownLowerColours
+gOv022_ShownLowerColours:
+        .space 0x134
+        .global data_ov022_021acaa0
+data_ov022_021acaa0:
+        .space 0x168
+        .global gOv022_LetterColours
+gOv022_LetterColours:
+        .space 0x38

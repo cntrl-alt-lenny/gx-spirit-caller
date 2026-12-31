@@ -2335,6 +2335,10 @@ src/overlay006/gOv006_MarkIcons.c:
     complete
     .data start:0x021ce274 end:0x021ce280
 
+src/overlay006/gOv006_AttributeTexts.c:
+    complete
+    .data start:0x021ce280 end:0x021ce29c
+
 src/overlay006/gOv006_LevelIcons.c:
     complete
     .data start:0x021ce29c end:0x021ce2ac
@@ -2521,11 +2525,7 @@ src/overlay006/gOv006_ModelViewDestructor.c:
 
 src/overlay006/bss/data_ov006_bss_4.s:
     complete
-    .bss start:0x0225cb7c end:0x0225cb88
-
-src/overlay006/gOv006_RecipePagePlace.c:
-    complete
-    .bss start:0x0225cb88 end:0x0225cbb8
+    .bss start:0x0225cb7c end:0x0225cbb8
 
 src/overlay006/gOv006_RecipePage.c:
     complete

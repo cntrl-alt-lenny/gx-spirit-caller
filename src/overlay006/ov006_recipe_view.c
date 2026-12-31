@@ -65,7 +65,6 @@ int Ov006_RunReceiveRecipeScene(void) {
 /* Both lists of recipes start at the top. */
 static inline void ResetPlace(void) {
     long i;
-    ListPlace *places = gOv006_RecipePagePlace.places;
 
     gOv006_RecipePagePlace.purpose = RECIPES_TO_VIEW;
     gOv006_RecipePagePlace.column = 0;
@@ -80,7 +79,7 @@ static inline void ResetPlace(void) {
         } else {
             gOv006_RecipePagePlace.places[i].count = OWN_RECIPES;
         }
-        places[i].scrolls =
+        gOv006_RecipePagePlace_Places[i].scrolls =
             (gOv006_RecipePagePlace.places[i].count > RECIPE_ROWS) ? 1 : 0;
     }
 }

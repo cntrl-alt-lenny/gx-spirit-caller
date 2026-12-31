@@ -1,6 +1,5 @@
         .bss
 
-; FriendMenuData.friendsChanged. The code only reaches it from gOv016_SceneState.
-        .global gOv016_SceneState_FriendsChanged
-gOv016_SceneState_FriendsChanged:
-        .space 0x4
+        .global data_ov016_021ba740
+data_ov016_021ba740:
+        .space 0x3f8

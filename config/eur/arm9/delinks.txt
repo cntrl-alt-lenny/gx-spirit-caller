@@ -28163,7 +28163,7 @@ src/main/bss/data_main_bss.s:
     complete
     .bss start:0x021040ac end:0x02104f1c
 
-src/main/gSave.c:
+src/main/bss/gSave.s:
     complete
     .bss start:0x02104f4c end:0x02106a58
 

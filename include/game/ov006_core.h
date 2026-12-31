@@ -1267,4 +1267,7 @@ extern void Scene_SetFunction(SceneStep scene);
 #define FONT_MEMORY_SIZE 0x80000
 extern char gOv006_FontMemory[FONT_MEMORY_SIZE];
 
+/* gOv006_RecipePagePlace.places: the original also has this address by itself. */
+extern ListPlace gOv006_RecipePagePlace_Places[2];
+
 #endif /* GAME_OV006_CORE_H_ */

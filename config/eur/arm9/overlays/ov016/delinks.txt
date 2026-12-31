@@ -511,11 +511,11 @@ src/overlay016/gOv016_GameText.c:
 
 src/overlay016/gOv016_Friends.c:
     complete
-    .bss start:0x021b9784 end:0x021bab34
+    .bss start:0x021b9784 end:0x021ba740
 
 src/overlay016/bss/data_ov016_bss_2.s:
     complete
-    .bss start:0x021bab34 end:0x021bab38
+    .bss start:0x021ba740 end:0x021bab38
 
 src/overlay016/gOv016_MenuDestructor.c:
     complete

@@ -366,4 +366,10 @@ extern int Save_WriteFriends(Friend *friends);  /* saves them */
 extern int Save_NextLastMetNumber(void);             /* the next number for Friend.lastMet */
 extern void MI_CpuCopyBytes(const void *src, void *dst, int size);    /* copies bytes */
 
+/* The original reaches friendsChanged from a label 0x1000 after gOv016_SceneState. */
+extern struct {
+    char pad00[0x3f4];
+    int friendsChanged;
+} data_ov016_021ba740;
+
 #endif /* GAME_OV016_CORE_H_ */
