@@ -11363,6 +11363,7 @@ gWirelessLinkWork kind:bss addr:0x0219b2ac
 gCurrentSendQueue kind:bss addr:0x0219b2b0
 gCurrentPacketQueue kind:bss addr:0x0219b2b4
 gLinkKind kind:bss addr:0x0219b2b8
+data_0219b2bc kind:bss addr:0x0219b2bc
 gWifiSession kind:bss addr:0x0219b2d4
 gWifiLinkTask kind:bss addr:0x0219b2d8
 gWifiExchangeStarted kind:bss addr:0x0219b2dc
@@ -11469,7 +11470,9 @@ gGsLocalHostAliases kind:bss addr:0x0219e4cc
 gGsLastSocketError kind:bss addr:0x0219e4d0
 gGsLocalHost kind:bss addr:0x0219e4d4
 gGsLocalHostAddress kind:bss addr:0x0219e4e4
+data_0219e4e8 kind:bss addr:0x0219e4e8
 gGsLocalHostAddressList kind:bss addr:0x0219e4f8
+data_0219e500 kind:bss addr:0x0219e500
 gGsDataReceivedLength kind:bss addr:0x0219e510
 gGsDataReceiveBuffer kind:bss addr:0x0219e514
 gGsDataRequests kind:bss addr:0x0219e518
@@ -11545,6 +11548,7 @@ gCpsReceiveBufferSize kind:bss addr:0x0219ef28
 gOwnMacAddress kind:bss addr:0x0219ef2c
 gDnsServers kind:bss addr:0x0219ef34
 gCpsRandom kind:bss addr:0x0219ef3c
+data_0219ef54 kind:bss addr:0x0219ef54
 gCpsTcpipThreadTcpHeader kind:bss addr:0x0219ef76
 gArpCache kind:bss addr:0x0219ef90
 gArpCache_Tick kind:bss addr:0x0219ef9a
@@ -11556,6 +11560,8 @@ gCpsMaintenanceSendBuffer kind:bss addr:0x0219f238
 gDhcpSendBuffer kind:bss addr:0x0219f262
 gCpsMaintenanceReceiveBuffer kind:bss addr:0x0219f3b8
 gIpFragments kind:bss addr:0x0219f538
+data_0219f6f8 kind:bss addr:0x0219f6f8
+gCpsMaintenanceStack kind:bss addr:0x0219f700
 gCpsTcpipThreadStack kind:bss addr:0x0219ff00
 gCpsSslRandomSeeded kind:bss addr:0x021a0700
 gCpsSslSessionIdCounter kind:bss addr:0x021a0704
@@ -11718,6 +11724,7 @@ gSndSentListWriteIndex kind:bss addr:0x021a6764
 gSndWaitingCommandListCount kind:bss addr:0x021a6768
 gSndCurrentCommandTag kind:bss addr:0x021a676c
 gSndFlushedCommands kind:bss addr:0x021a6770
+data_021a6794 kind:bss addr:0x021a6794
 gSndSharedWorkBuffer kind:bss addr:0x021a67a0
 gSndCommandPool kind:bss addr:0x021a6a20
 data_021a7a20 kind:bss addr:0x021a7a20
@@ -11753,6 +11760,7 @@ gCardEnabled kind:bss addr:0x021a845c
 gCardRequest kind:bss addr:0x021a8460
 gCartridgeState kind:bss addr:0x021a84c0
 gCartridgeRomOffset kind:bss addr:0x021a8ae0
+data_021a8ae4 kind:bss addr:0x021a8ae4
 gCardRomReader kind:bss addr:0x021a8b00
 gCartridgePulledOut kind:bss addr:0x021a8d20
 gCardPulledOutCallback kind:bss addr:0x021a8d24
@@ -11763,6 +11771,7 @@ gWmCommandBufferMessages kind:bss addr:0x021a8d50
 gWmPortEvent kind:bss addr:0x021a8d78
 gWmPortEvent_Mac kind:bss addr:0x021a8d8c
 gWmPortEvent_Ssid kind:bss addr:0x021a8d9c
+data_021a8dbc kind:bss addr:0x021a8dbc
 gWmCommandBuffers kind:bss addr:0x021a8dc0
 gWmGameInfoBuffer kind:bss addr:0x021a97c0
 gMbRequestedGameMask kind:bss addr:0x021a9840
@@ -11770,6 +11779,7 @@ gMbNextGameInfoId kind:bss addr:0x021a9844
 gMbGameInfoCallbackTiming kind:bss addr:0x021a9848
 gMbGameInfoSendCallback kind:bss addr:0x021a984c
 gMbGameInfoSendStatus kind:bss addr:0x021a9850
+data_021a9864 kind:bss addr:0x021a9864
 gMbGameInfoBeacon kind:bss addr:0x021a9880
 gMbBeacon_Checksum kind:bss addr:0x021a9888
 gMbGameInfoBeacon_FragmentData kind:bss addr:0x021a988e
@@ -11779,6 +11789,7 @@ gMbWirelessBuffer kind:bss addr:0x021a98f4
 gMbCommWork kind:bss addr:0x021a98f8
 gMbWork kind:bss addr:0x021a98fc
 gMbScanParam kind:bss addr:0x021a9900
+data_021a9910 kind:bss addr:0x021a9910
 gMbTaskWorker kind:bss addr:0x021a9920
 gMbParentPieceBuffer kind:bss addr:0x021a9924
 gMbPieceSizes kind:bss addr:0x021a9928
@@ -11789,21 +11800,26 @@ data_021a9940 kind:bss addr:0x021a9940
 gCtrdgInitialized kind:bss addr:0x021a9944
 gCtrdgPulledOut kind:bss addr:0x021a9948
 gCtrdgPulledOutCallback kind:bss addr:0x021a994c
+data_021a9950 kind:bss addr:0x021a9950
 gCtrdgHeaderBuffer kind:bss addr:0x021a9960
 gCartridgeHeader_Logo kind:bss addr:0x021a9964
 gCtrdgTaskThreadMemory kind:bss addr:0x021a9a20
 gCtrdgTaskThread kind:bss addr:0x021a9b08
 gCtrdgTaskInfo kind:bss addr:0x021a9b0c
+gCtrdgTaskStack kind:bss addr:0x021a9b30
 gExitState kind:bss addr:0x021a9f30
 gExitFunctions kind:bss addr:0x021a9f40
 gRuntimeLockOwners kind:bss addr:0x021aa040
 gCriticalRegionNestCounts kind:bss addr:0x021aa064
 gRuntimeExitMutex kind:bss addr:0x021aa088
+data_021aa0a0 kind:bss addr:0x021aa0a0
 gRuntimeStdoutMutex kind:bss addr:0x021aa0d0
 gRuntimeSignalMutex kind:bss addr:0x021aa130
+data_021aa148 kind:bss addr:0x021aa148
 gStderrBuffer kind:bss addr:0x021aa160
 gStdoutBuffer kind:bss addr:0x021aa260
 gStdinBuffer kind:bss addr:0x021aa360
 gErrno kind:bss addr:0x021aa460
 gSignalHandlers kind:bss addr:0x021aa464
 gGlobalDestructorChain kind:bss addr:0x021aa480
+data_021aa484 kind:bss addr:0x021aa484

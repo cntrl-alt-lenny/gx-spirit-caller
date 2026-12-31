@@ -3603,9 +3603,6 @@ from:0x021cbaa8 kind:load to:0x021cbab8 module:overlay(6)
 from:0x021cbaac kind:load to:0x021cbad0 module:overlay(6)
 from:0x021cbab0 kind:load to:0x021cbc34 module:overlay(6)
 from:0x021cbab4 kind:load to:0x021cb338 module:overlay(6)
-from:0x021ce160 kind:load to:0x02130408 module:main
-from:0x021ce164 kind:load to:0x02170214 module:main
-from:0x021ce168 kind:load to:0x02160215 module:main
 from:0x021ce53c kind:load to:0x021ce102 module:overlay(6)
 from:0x021ce540 kind:load to:0x021ce10e module:overlay(6)
 from:0x021ce550 kind:load to:0x021ce0f0 module:overlay(6)

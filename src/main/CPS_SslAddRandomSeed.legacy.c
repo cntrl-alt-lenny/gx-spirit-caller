@@ -18,5 +18,5 @@ void CPS_SslAddRandomSeed(void *data, int size) {
 
     OS_RestoreIrq(irq);
 
-    gCpsSslRandomSeeded[0] = 1;
+    gCpsSslRandomSeeded = 1;
 }

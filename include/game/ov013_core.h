@@ -77,7 +77,7 @@ enum {
 
 typedef struct {
     char pad000[0x70];
-    Allocator allocator;            /* 0x070: also gOv013_Allocator */
+    Allocator allocator;            /* 0x070 */
     char pad080[0xa4];
     Ov000Button tasks[1];             /* 0x124 */
     char pad138[4];
@@ -96,11 +96,11 @@ typedef struct {
     int script;                     /* 0x178: the next one */
     u32 cameBack : 1, : 31;         /* 0x17c: from a scene that began here, like the shop */
     char pad180[4];
-    char menuText[0x84];            /* 0x184: also gOv013_MenuText; the size is not certain */
+    char menuText[0x84];            /* 0x184; the size is not certain */
     void *optionalBlock;
     void *newBackground;            /* 0x20c: for the next vertical blank; not set here */
     char pad210[0x388];
-} AcademyWork;                      /* 0x598 bytes */
+} AcademyWork;                      /* 0x598 bytes: Ov013_InitAcademy clears it in one call */
 
 /* gOv013_Work is the second member of gOv013_Scene. The code uses both addresses, and they have to
  * stay as they are to match. A script can also change the place: Ov000_SetAcademyBackground of
@@ -111,8 +111,6 @@ typedef struct {
 } AcademyScene;
 extern AcademyScene gOv013_Scene;
 extern AcademyWork gOv013_Work;
-extern Allocator gOv013_Allocator;
-extern char gOv013_MenuText[];
 
 extern SceneStep gOv013_AcademySteps[];
 extern char gOv013_LineBreak[];

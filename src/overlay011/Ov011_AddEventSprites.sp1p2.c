@@ -4,7 +4,7 @@
  * animation. */
 void Ov011_AddEventSprites(int animation, int frame, int priority, int order, int *position,
         int mode, int affine, void *matrix) {
-    CellAnimation *sprite = gOv011_EventSprites[animation];
+    CellAnimation *sprite = gOv011_Map.eventSprites[animation];
 
     if (frame != FRAME_RUNNING) {
         CellAnimation_SetFrame(sprite, frame);

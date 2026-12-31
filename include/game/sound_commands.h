@@ -77,6 +77,8 @@ extern void Snd_LockMutex(void);
 extern void Snd_ResetInstrumentCursor(SndInstCursor *cursor, SndBank *bank);
 extern void Snd_UnlockMutex(void);
 
-extern SndCommand *gSndFlushedCommands[];
+/* The lists that were sent. The indices for writing and reading go back to 0 after the last one. */
+#define SND_FLUSHED_LISTS 9
+extern SndCommand *gSndFlushedCommands[SND_FLUSHED_LISTS];
 
 #endif

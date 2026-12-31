@@ -1,8 +1,6 @@
         .bss
 
-        .global gOv004_AossWepKey
-gOv004_AossWepKey:
-        .space 0x2
-        .global gOv004_AossWepKeyBytes
-gOv004_AossWepKeyBytes:
-        .space 0x6e
+; Unknown bytes between gOv004_AossWepKey and gOv004_AossFoundNetwork.
+        .global data_ov004_02292470
+data_ov004_02292470:
+        .space 0x10

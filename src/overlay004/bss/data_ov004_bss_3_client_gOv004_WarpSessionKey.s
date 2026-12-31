@@ -1,8 +1,6 @@
         .bss
 
-        .global gOv004_WarpSessionKey
-gOv004_WarpSessionKey:
+; Unknown bytes between gOv004_WarpDigest and gOv004_WarpScanNameBuffer.
+        .global data_ov004_0229267c
+data_ov004_0229267c:
         .space 0x8
-        .global gOv004_WarpDigest
-gOv004_WarpDigest:
-        .space 0x18

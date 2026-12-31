@@ -176,6 +176,35 @@ class TestPatchLcfText(unittest.TestCase):
 _CONSTANTS = "    GAME_MAIN_STACK_SIZE = 0x0;\n    GAME_IRQ_STACK_SIZE = 0x400;\n"
 
 
+class TestVariables(unittest.TestCase):
+    TEXT = """SECTIONS {
+    .arm9 : {
+        ALIGNALL(4);
+        a.o(.text)
+        ARM9_BSS_START = .;
+        a.o(.bss)
+        ARM9_BSS_END = .;
+    } > ARM9
+    .ov011 : {
+        ALIGNALL(4);
+        OV011_BSS_START = .;
+        b.o(.bss)
+    } > OV011
+}
+"""
+
+    def test_only_code_gets_the_smaller_border(self):
+        out, changed = patch_lcf_text(self.TEXT)
+        self.assertEqual(changed, [".arm9"])
+        self.assertIn("ALIGNALL(2);\n        a.o(.text)", out)
+        self.assertIn("ARM9_BSS_START = .;\n        ALIGNALL(4);\n        a.o(.bss)", out)
+        self.assertIn("OV011_BSS_START = .;\n        b.o(.bss)", out)
+
+    def test_a_second_run_changes_nothing(self):
+        out, _ = patch_lcf_text(self.TEXT)
+        self.assertEqual(patch_lcf_text(out), (out, []))
+
+
 class TestLinkConstants(unittest.TestCase):
     def test_both_are_defined_first_in_sections(self):
         text, changed = define_link_constants(_CANONICAL_LCF)

@@ -181,7 +181,7 @@ extern SoundState gSound;
 #endif
 extern SoundCaptureSettings gSoundCaptureSettings;
 extern SoundEntry gSoundEntries[SOUND_ENTRIES];
-extern SoundEntry *gSound_MusicEntries[];        /* the music of each of the SOUND_MUSIC_ENTRIES */
+extern SoundEntry *gSound_MusicEntries[SOUND_MUSIC_ENTRIES];
 
 extern int Sound_InitArchiveAndHeap(char *path, char *memory, int size, int priority,
                                     int loadPriority);
@@ -223,8 +223,6 @@ typedef struct {
     SoundListener listener;
 } PlaybackState;
 
-/* gSoundEntries from entry 4: effects and streams */
-extern SoundEntry gSoundEntries_NonMusic[];
 extern SoundListener gSoundListener;
 
 #endif /* GAME_SOUND_STATE_H_ */

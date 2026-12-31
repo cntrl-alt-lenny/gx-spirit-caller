@@ -15,6 +15,13 @@ typedef struct {
     int option;                     /* see the scene */
 } CardScene;
 
+/* The same for a scene that has no option. */
+typedef struct {
+    int step;
+    int unk4;
+    int uses3d;
+} PlainCardScene;                   /* 0xc bytes */
+
 /* scene.option: the recipes start with their list, not with their menu. */
 typedef struct {
     CardScene scene;
@@ -171,9 +178,9 @@ extern SceneStep gOv006_CardListSteps[9];
 extern struct PackFiles gOv006_CardListPackTexts;
 extern SceneStep gOv006_ClearSaveSteps[6];
 extern SceneStep gOv006_DeckEditSteps[18];
-extern CardScene gOv006_DeckTune;
+extern PlainCardScene gOv006_DeckTune;
 extern SceneStep gOv006_DeckTuneSteps[6];
-extern CardScene gOv006_LimitListScene;
+extern PlainCardScene gOv006_LimitListScene;
 extern SceneStep gOv006_LimitListSteps[6];
 extern SceneStep gOv006_RecipeViewSteps[9];
 extern CardScene gOv006_SideExchange;

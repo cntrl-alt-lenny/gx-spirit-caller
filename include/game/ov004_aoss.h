@@ -168,21 +168,13 @@ extern int gOv004_AossError;                     /* the last error */
 extern AossPacket *gOv004_AossPacket;
 extern AossId gOv004_AossPeerId;                  /* the access point's */
 extern AossSession gOv004_AossSession;
-/* Separate labels in the first of the two records cleared by Ov004_HandleAossAnswer2. */
-extern AossWepNetwork gOv004_AossWep64;
-extern AossWepNetwork gOv004_AossWep128;
-extern AossWpaNetwork gOv004_AossWpaTkip;
-typedef struct {
-    AossWpaNetwork aes;
-    u8 unk70[8];                    /* unk348 of the first record */
-    AossNetworks second;
-} AossNetworksTail;
-extern AossNetworksTail gOv004_AossWpaAes;
 
 extern u8 gOv004_AossCipherKey[2];
 extern u8 gOv004_AossCipherSharedKey[98];
 extern u8 gOv004_AossTexts[5][0x80]; /* texts: an AossStation, then a name for each sort */
-extern AossNetworks gOv004_AossNetworks[];
+/* Ov004_HandleAossAnswer2 clears both, Ov004_StoreAossSettings reads the first. */
+#define AOSS_NETWORK_SETS 2
+extern AossNetworks gOv004_AossNetworks[AOSS_NETWORK_SETS];
 extern int gOv004_AossSocket;                     /* the socket, -1 for none */
 extern AossAttempts gOv004_AossScanAttempts;            /* {-1, -1} */
 extern char gOv004_AossMaker[8];            /* "MELCO" */

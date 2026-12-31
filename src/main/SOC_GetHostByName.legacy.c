@@ -12,8 +12,8 @@ HostEntry *SOC_GetHostByName(char *name) {
     if (addr == 0) {
         return 0;
     }
-    MI_CpuFill8(gSocHostEntryName, 0, 0x101);
-    STD_CopyLString(gSocHostEntryName, name, 0x101);
+    MI_CpuFill8(gSocHostEntryName, 0, SOC_HOST_NAME_SIZE);
+    STD_CopyLString(gSocHostEntryName, name, SOC_HOST_NAME_SIZE);
     net = ((addr >> 24) & 0xff) | ((addr >> 8) & 0xff00) | ((addr << 8) & 0xff0000) | ((addr <<
         24) & 0xff000000);
     gSocHostEntry.name = gSocHostEntryName;

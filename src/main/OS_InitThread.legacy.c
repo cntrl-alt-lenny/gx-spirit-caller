@@ -12,7 +12,6 @@
 #define THREAD_INFO_POINTER (*(OSThreadInfo **)0x027fffa0)
 
 extern OSThread gOsMainThread;
-extern OSThread *gOsThreadInfo_CurrentThread; /* gOsThreadInfo.current */
 extern int OS_SetSwitchThreadCallback(int callback);
 extern void OSi_IdleThreadProc(void);
 
@@ -28,7 +27,7 @@ void OS_InitThread(void) {
 
     gOsThreadAvailable = 1;
 
-    gOsCurrentThreadPtr = &gOsThreadInfo_CurrentThread;
+    gOsCurrentThreadPtr = &gOsThreadInfo.current;
     gOsMainThread.priority = MAIN_THREAD_PRIORITY;
     gOsMainThread.id = 0;
     gOsMainThread.state = OS_THREAD_READY;

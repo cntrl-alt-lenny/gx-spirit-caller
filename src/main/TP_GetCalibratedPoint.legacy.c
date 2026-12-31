@@ -7,7 +7,7 @@ void TP_GetCalibratedPoint(TouchSample *result, const TouchSample *raw) {
         return;
     }
     {
-        TpCalibration *calibration = &gTpCalibration;
+        TpCalibration *calibration = &gTpWork.calibration;
 
         result->touch = raw->touch;
         result->validity = raw->validity;

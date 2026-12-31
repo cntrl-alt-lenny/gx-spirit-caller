@@ -117,11 +117,11 @@ void WmReceiveFifo(int tag, WmEvent *event, int flag) {
                 gWmPortEvent.connectedAids = work->connectedAids;
                 gWmPortEvent.sequence = WM_NO_SEQUENCE;
                 gWmPortEvent.unk3c = reason;
-                MI_CpuCopyBytes(mac, gWmPortEvent_Mac, 6);
+                MI_CpuCopyBytes(mac, gWmPortEvent.mac, 6);
                 if (ssid) {
-                    MIi_CpuCopy16(ssid, gWmPortEvent_Ssid, sizeof(gWmPortEvent.ssid));
+                    MIi_CpuCopy16(ssid, gWmPortEvent.ssid, sizeof(gWmPortEvent.ssid));
                 } else {
-                    MIi_CpuClear16(0, gWmPortEvent_Ssid, sizeof(gWmPortEvent.ssid));
+                    MIi_CpuClear16(0, gWmPortEvent.ssid, sizeof(gWmPortEvent.ssid));
                 }
                 gWmPortEvent.unk40 = ownAid == 0 ? first : second;
                 if (ownAid != 0) {

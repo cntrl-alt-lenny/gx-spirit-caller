@@ -45,12 +45,12 @@ void Ov011_FreeMap(void) {
     Ov000_FreeBlockList();
     Ov011_FreeHitMap();
     Ov000_FreePath(gOv011_MapScene.work.path);
-    SpriteSet_Free(gOv011_MapScene.work.personAnimations, gOv011_PersonSprites,
-        gOv011_PersonLoaded);
-    SpriteSet_Free(gOv011_MapScene.work.buttonAnimations, gOv011_ButtonSprites,
-        gOv011_ButtonLoaded);
-    SpriteSet_Free(gOv011_MapScene.work.weekdayAnimations, gOv011_WeekdaySprites,
-        gOv011_WeekdayLoaded);
+    SpriteSet_Free(gOv011_MapScene.work.personAnimations, gOv011_Map.personSprites,
+        gOv011_Map.personLoaded);
+    SpriteSet_Free(gOv011_MapScene.work.buttonAnimations, gOv011_Map.buttonSprites,
+        gOv011_Map.buttonLoaded);
+    SpriteSet_Free(gOv011_MapScene.work.weekdayAnimations, gOv011_Map.weekdaySprites,
+        gOv011_Map.weekdayLoaded);
     Ov000_FreeWindow();
     Ov011_FreeWalkGrid();
     GameText_Free();

@@ -18,6 +18,10 @@ target additional overlay segments (e.g. `.ov004`) via the
 cascade where dsd-carved gap objects expose 2-aligned Thumb function
 boundaries.
 
+The variables without contents (.bss) of these segments go back to `ALIGNALL(4)`.
+Only the code needs 2: in all three regions each file's `.bss` starts at a multiple
+of 4, also after a variable of one or two bytes.
+
 It also defines the two constants in `LINK_CONSTANTS` at the start of
 `SECTIONS`, for every region. A script where that is not possible is an
 error (exit 1), and the file stays as it was.
@@ -79,6 +83,7 @@ _ARM9_BLOCK_START_RE = re.compile(
     re.MULTILINE,
 )
 _ALIGNALL_RE = re.compile(r"\bALIGNALL\s*\(\s*\d+\s*\)\s*;")
+_BSS_START_RE = re.compile(r"^([ \t]*)(\w+_BSS_START = \.;)[ \t]*\n(?![ \t]*ALIGNALL)", re.MULTILINE)
 _SECTIONS_START_RE = re.compile(r"^SECTIONS\s*\{[ \t]*\n", re.MULTILINE)
 
 # The sizes of the main thread's stack (0: all that is left) and of the interrupt
@@ -116,7 +121,8 @@ def patch_lcf_text(
 
     For each segment name in `segments`, find the `<segment> {` block
     in `text`, locate the first ALIGNALL inside it, and rewrite the
-    value to `target_alignall`. Returns `(text, [])` unchanged for
+    value to `target_alignall`; a line behind the start of `.bss` sets
+    it back to 4. Returns `(text, [])` unchanged for
     any segment whose block or ALIGNALL isn't found, or whose value
     is already at the target.
 
@@ -154,6 +160,8 @@ def patch_lcf_text(
         new_block, n = _ALIGNALL_RE.subn(
             f"ALIGNALL({target_alignall});", block, count=1,
         )
+        if n:
+            new_block = _BSS_START_RE.sub(r"\1\2\n\1ALIGNALL(4);\n", new_block, count=1)
         if n == 0 or new_block == block:
             continue
         text = text[:open_brace] + new_block + text[block_end + 1:]

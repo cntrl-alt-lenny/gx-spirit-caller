@@ -11,13 +11,13 @@ typedef struct CartridgeTask {
     char unk22, pad23;
 } CartridgeTask;     /* InitTaskInfo clears 0x24 bytes */
 
-typedef struct {
+typedef struct CartridgeTaskThread {
     OSThread thread;
     CartridgeTask *volatile task; /* 0xc0 */
     CartridgeTask lastTask;
 } CartridgeTaskThread;
 
-extern CartridgeTaskThread *gCtrdgTaskThread;    /* 0 until the thread exists */
+extern CartridgeTaskThread *gCtrdgTaskThread;   /* 0 until the thread exists */
 extern CartridgeTask gCtrdgTaskInfo;    /* a task; the thread's stack comes after it */
 
 #endif /* GAME_CARTRIDGE_TASKS_H_ */

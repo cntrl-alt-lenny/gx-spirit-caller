@@ -21,21 +21,25 @@ int Ov011_StartMap(void) {
 
     files = gOv011_MapFiles;
     Sprite_DoNothing();
-    SpriteSet_Load(&gOv011_PersonAnimations, &gOv011_PersonCells, gOv011_PersonSprites, 0, 0,
-        ENGINE_MAIN, &files.files[FILES_PERSON], 0, 2 * PALETTE_SIZE, gOv011_PersonLoaded);
+    SpriteSet_Load(&gOv011_Map.personAnimations, &gOv011_Map.personCells, gOv011_Map.personSprites, 0, 0,
+        ENGINE_MAIN, &files.files[FILES_PERSON], 0, 2 * PALETTE_SIZE, gOv011_Map.personLoaded);
     Sprite_DoNothing();
-    SpriteSet_Load(&gOv011_ButtonAnimations, &gOv011_ButtonCells, gOv011_ButtonSprites, 0x2000, 0x40,
-        ENGINE_MAIN, &files.files[FILES_BUTTON], 0, PALETTE_SIZE, gOv011_ButtonLoaded);
+    SpriteSet_Load(&gOv011_Map.buttonAnimations, &gOv011_Map.buttonCells, gOv011_Map.buttonSprites,
+        0x2000, 0x40, ENGINE_MAIN, &files.files[FILES_BUTTON], 0, PALETTE_SIZE,
+        gOv011_Map.buttonLoaded);
     Sprite_DoNothing();
-    SpriteSet_Load(&gOv011_RadarAnimations, &gOv011_RadarCells, gOv011_RadarSprites, 0x4000, 0x60,
-        ENGINE_MAIN, &files.files[FILES_RADAR], 0, 3 * PALETTE_SIZE, gOv011_RadarLoaded);
+    SpriteSet_Load(&gOv011_Map.radarAnimations, &gOv011_Map.radarCells, gOv011_Map.radarSprites,
+        0x4000, 0x60, ENGINE_MAIN, &files.files[FILES_RADAR], 0, 3 * PALETTE_SIZE,
+        gOv011_Map.radarLoaded);
     Sprite_DoNothing();
-    SpriteSet_Load(&gOv011_EventAnimations, &gOv011_EventCells, gOv011_EventSprites, 0xdd80, 0x160,
-        ENGINE_MAIN, &files.files[FILES_EVENT], 0, 2 * PALETTE_SIZE, gOv011_EventLoaded);
+    SpriteSet_Load(&gOv011_Map.eventAnimations, &gOv011_Map.eventCells, gOv011_Map.eventSprites,
+        0xdd80, 0x160, ENGINE_MAIN, &files.files[FILES_EVENT], 0, 2 * PALETTE_SIZE,
+        gOv011_Map.eventLoaded);
     weekday = gOv011_WeekdayFiles;
     Sprite_DoNothing();
-    SpriteSet_Load(&gOv011_WeekdayAnimations, &gOv011_WeekdayCells, gOv011_WeekdaySprites, 0x1d680,
-        0x40, ENGINE_SUB, &weekday, 0, PALETTE_SIZE, gOv011_WeekdayLoaded);
+    SpriteSet_Load(&gOv011_Map.weekdayAnimations, &gOv011_Map.weekdayCells,
+        gOv011_Map.weekdaySprites, 0x1d680, 0x40, ENGINE_SUB, &weekday, 0, PALETTE_SIZE,
+        gOv011_Map.weekdayLoaded);
 
     Ov000_ChangeBackground(0, PICTURE_ISLAND, SysWork_GetPartOfDay());
     Ov000_InitWindow();
@@ -48,7 +52,7 @@ int Ov011_StartMap(void) {
     GameText_Load(gSave.language);
 
     for (i = 0; i < (u32)BUTTONS; i++) {        /* unsigned to match */
-        button = &gOv011_Buttons[i];
+        button = &gOv011_Map.buttons[i];
         Ov000_InitButton(button, gOv011_ButtonPositions[i].x, gOv011_ButtonPositions[i].y,
             gOv011_ButtonSizes[i].x, gOv011_ButtonSizes[i].y);
         Ov000_SetButtonDraw(button, Ov011_DrawButton);

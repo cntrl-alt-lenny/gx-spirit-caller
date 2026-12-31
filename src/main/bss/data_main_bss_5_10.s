@@ -1,8 +1,6 @@
         .bss
 
-        .global gSocHostEntryName
-gSocHostEntryName:
-        .space 0x104
+; Single bytes and halfwords, 4 bytes apart. Small variables in C lie closer together here.
         .global gCpsSendFailed
 gCpsSendFailed:
         .space 0x4
