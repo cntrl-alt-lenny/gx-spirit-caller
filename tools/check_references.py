@@ -46,10 +46,15 @@ number it knows. Their C takes the address of a constant that the link script de
 (`LINK_CONSTANTS` in `tools/patch_lcf_arm9_align.py`). Such an extra-reloc is accepted
 only at the five pool words in `LINK_CONSTANT_SITES`, for the undefined symbol listed
 there, only where the original's word is its value, and only when the region's link
-script (`build/<region>/arm9.lcf`) gives the names those values. `--list` prints each one.
+script (`build/<region>/arm9.lcf`) gives the names those values. Each place counts once per
+region, and only in a unit of the main module. `--list` prints each one.
 
 An object whose relocations overlap, share an offset or leave their section is
 unreadable: no compiler makes one, and a second relocation would hide the first.
+Input is missing, too, when a region registers no unit, when a module has a
+`symbols.txt` but no `delinks.txt`, or when a unit's source is gone, although old objects
+of it may still be there. Not checked: whether an object is older than its source. The
+gate builds first.
 
 Existing differences are listed in `tools/reference_baseline.txt`, ONE LINE PER
 DIFFERENCE (format 2, `tools/baseline_file.py`): `region<TAB>unit<TAB>kind<TAB>detail`,
@@ -58,18 +63,19 @@ difference that is not listed and on a listed one that is gone, so fixing one
 reference and breaking another in the same unit fails twice. A baseline can only
 shrink: `--prune-baseline` deletes stale lines and adds nothing, and
 `tools/check_baseline_growth.py` fails CI on any added line. Neither baseline
-command runs while a proven object or block is unused. It needs a built tree: run it after `ninja` (the gate
-builds every region) for each region you built.
+command runs while a proven object or block is unused or a block has another reader than
+tables. It needs a built tree: run it after `ninja` (the gate builds every region) for each
+region you built.
 
 Usage:
     python tools/check_references.py --version eur [--version usa ...]
     python tools/check_references.py --version eur --list
     python tools/check_references.py --version eur --prune-baseline
 
-Exit codes: 0 clean against the baseline, 1 new or stale differences or an
-unused proven object or block, 2 missing inputs (no build for the region, a
-delinked object missing, or no link script where a link constant needs it) or an
-invalid list of proven objects or blocks.
+Exit codes: 0 clean against the baseline, 1 new or stale differences, an unused
+proven object or block, or a block that not only tables reach, 2 missing inputs (no
+build for the region, no full list of units, a source or an object missing, or no link
+script where a link constant needs it) or an invalid list of proven objects or blocks.
 """
 from __future__ import annotations
 
@@ -168,7 +174,7 @@ class ObjectRelocs:
     functions: dict[str, list[tuple[int, int, str]]]  # section name -> (start, end, name)
     contents: dict[str, list[tuple[int, bytes]]]      # section name -> (start, bytes)
     code: set[str]                              # sections that are executable or hold a function
-    defined: dict[str, tuple[str, int]]         # global symbol -> section name, offset
+    defined: dict[str, tuple[str, int, int]]    # global symbol -> section name, offset, size
     extent: dict[str, tuple[int, int]]          # section name -> length, alignment
     executable: set[str]                        # names of which every section is executable
 
@@ -222,13 +228,13 @@ def read_object(path: Path) -> ObjectRelocs:
 
     functions: dict[str, list[tuple[int, int, str]]] = {}
     code = {name for name, s in zip(names, sections, strict=True) if s[2] & SHF_EXECINSTR}
-    defined: dict[str, tuple[str, int]] = {}
+    defined: dict[str, tuple[str, int, int]] = {}
     for name, value, size, info, shndx in symbols:
         if not 0 < shndx < len(sections):
             continue
         start = placed[shndx] + value
         if info >> 4 == STB_GLOBAL:
-            defined[name] = (names[shndx], start)
+            defined[name] = (names[shndx], start, size)
         if info & 0xF == STT_FUNC:
             code.add(names[shndx])
             if size:
@@ -348,16 +354,22 @@ def accepted_by(diff: Difference, objects: list[proven_objects.ProvenObject],
     return None
 
 
-def block_symbols(build: Path, block: file_name_blocks.Block) -> set[str]:
-    """What the built C file of a block calls its first byte.
+def names_of_block(built: ObjectRelocs, block: file_name_blocks.Block) -> set[str]:
+    """The global symbols of a built C file that are the whole block: each starts the .data and is as long
+    as the block or longer, in one section of loaded bytes that has no code and can start there."""
+    length, (_, alignment) = block.end - block.start, built.extent.get(".data", (0, 1))
+    loaded = any(start == 0 and len(data) >= length for start, data in built.contents.get(".data", ()))
+    if ".data" in built.code or not loaded or block.start % alignment:
+        return set()
+    return {name for name, (section, start, size) in built.defined.items()
+            if (section, start) == (".data", 0) and size >= length}
 
-    Nothing if there is code beside the names, or if the built data is too short or cannot start there."""
+
+def block_symbols(build: Path, block: file_name_blocks.Block) -> set[str]:
+    """names_of_block() for the built C file of a block; nothing if the original has code there."""
     unit = Path(block.owner).with_suffix(".o")
     original, built = read_object(build / "delinks" / unit), read_object(build / unit)
-    length, alignment = built.extent.get(".data", (0, 1))
-    if ".data" in original.code | built.code or length < block.end - block.start or block.start % alignment:
-        return set()
-    return {name for name, place in built.defined.items() if place == (".data", 0)}
+    return set() if ".data" in original.code else names_of_block(built, block)
 
 
 def block_of(diff: Difference, names: file_name_blocks.FileNameBlocks,
@@ -366,6 +378,8 @@ def block_of(diff: Difference, names: file_name_blocks.FileNameBlocks,
     a, b = diff.original, diff.built
     if diff.in_code or a is None or b is None or a.type != R_ARM_ABS32 or b.type != R_ARM_ABS32:
         return None
+    if not (a.external and b.external):
+        return None  # a section with the name of the block
     block = names.accepting(diff.unit, diff.section, diff.offset, (a.target, a.addend), (b.target, b.addend))
     return block if b.target in symbols.get(block, ()) else None
 
@@ -378,12 +392,36 @@ def built_units(root: Path, region: str) -> list[str]:
     return sorted(set(units))
 
 
-def check_region(root: Path, region: str) -> tuple[list[Difference], list[str]]:
-    """Return the differences and the input problems for one built region."""
+def unit_problems(root: Path, region: str, units: list[str]) -> list[str]:
+    """What is missing of the region's list of units, or of the sources that it names."""
+    folder = root / "config" / region
+    problems = [] if units else [f"[{region}] config/{region} registers no unit"]
+    problems += [f"[{region}] {path.parent.relative_to(root).as_posix()} has no delinks.txt"
+                 for path in sorted(folder.rglob("symbols.txt")) if not path.with_name("delinks.txt").is_file()]
+    return problems + [f"[{region}] {unit}: no such source" for unit in units if not (root / unit).is_file()]
+
+
+def outside_tables(unit: str, original: ObjectRelocs, names: file_name_blocks.FileNameBlocks) -> list[str]:
+    """Where the original reaches a listed block from anything but a table, whatever the build does there."""
+    found = []
+    for section, table in original.relocs.items() if names.blocks else ():
+        for offset, ref in table.items():
+            address = names.labels.get(ref.target, 0) + ref.addend if ref.external else 0
+            block = next((b for b in names.blocks if b.start <= address < b.end), None)
+            if block and (section in original.code or names.table_word(unit, section, offset) is None):
+                found.append(f"{block} in {file_name_blocks.FILE_NAME}: {unit} {section}+0x{offset:x}")
+    return found
+
+
+def check_region(root: Path, region: str, names: file_name_blocks.FileNameBlocks,
+                 ) -> tuple[list[Difference], list[str], list[str]]:
+    """Return the differences, the input problems and outside_tables() for one built region."""
     build = root / "build" / region
     diffs: list[Difference] = []
-    problems: list[str] = []
-    for unit in built_units(root, region):
+    units = built_units(root, region)
+    problems = unit_problems(root, region, units)
+    others: list[str] = []
+    for unit in units:
         rel = Path(unit).with_suffix(".o")
         original_path, built_path = build / "delinks" / rel, build / rel
         if not original_path.is_file() or not built_path.is_file():
@@ -391,10 +429,12 @@ def check_region(root: Path, region: str) -> tuple[list[Difference], list[str]]:
             problems.append(f"[{region}] {unit}: missing {', '.join(missing)}")
             continue
         try:
-            diffs += compare_objects(region, unit, read_object(original_path), read_object(built_path))
+            original = read_object(original_path)
+            diffs += compare_objects(region, unit, original, read_object(built_path))
+            others += outside_tables(unit, original, names)
         except (ElfError, struct.error, IndexError) as exc:
             problems.append(f"[{region}] {unit}: unreadable object ({exc})")
-    return diffs, problems
+    return diffs, problems, others
 
 
 def load_baseline(path: Path, regions: tuple[str, ...]) -> set[tuple[str, ...]]:
@@ -442,12 +482,16 @@ def main(argv: list[str] | None = None) -> int:
     named: list[tuple[Difference, file_name_blocks.Block]] = []
     diffs: list[Difference] = []
     problems: list[str] = []
+    unfit: list[str] = []
     for region in regions:
         if not (root / "build" / region / "delinks").is_dir():
             problems.append(f"[{region}] no build/{region}/delinks: build the region first")
             continue
-        region_diffs, region_problems = check_region(root, region)
+        region_diffs, region_problems, others = check_region(root, region, names[region])
         problems += region_problems
+        unfit += [f"  NOT ONLY TABLES: [{region}] {place} reaches it - it may not be listed" for place in others]
+        main_module = {tu["source"] for tu in parse_delinks_file(root / "config" / region / "arm9/delinks.txt")[1]}
+        claimed: set[tuple[str, str]] = set()  # function and name: that is one of LINK_CONSTANT_SITES
         try:
             defined = any(d.link_constant for d in region_diffs) and script_defines_constants(root, region)
         except (OSError, UnicodeDecodeError) as exc:
@@ -456,7 +500,9 @@ def main(argv: list[str] | None = None) -> int:
         blocks = [] if region_problems else names[region].blocks  # an object may be missing: no verdict anyway
         symbols = {block: block_symbols(root / "build" / region, block) for block in blocks}
         for d in region_diffs:
-            if d.link_constant and defined:
+            if (d.link_constant and defined and d.unit in main_module
+                    and (d.function, d.built.target) not in claimed):
+                claimed.add((d.function, d.built.target))
                 constants.append(d)
             elif obj := accepted_by(d, objects[region]):
                 accepted.append((d, obj))
@@ -486,9 +532,9 @@ def main(argv: list[str] | None = None) -> int:
               for r in regions for obj in objects[r] if (r, obj.base) not in used]
     unused += [f"[{r}] {block} in {file_name_blocks.FILE_NAME}"
                for r in regions for block in names[r].blocks if (r, block) not in needed]
-    unused = [f"  UNUSED: {line} - no reference needs it, delete the line" for line in unused]
-    if unused and (args.write_baseline or args.prune_baseline):
-        print("\n".join(unused))
+    unfit += [f"  UNUSED: {line} - no reference needs it, delete the line" for line in unused]
+    if unfit and (args.write_baseline or args.prune_baseline):
+        print("\n".join(unfit))
         print("check_references: FAIL - the baseline is unchanged")
         return 1
 
@@ -527,9 +573,9 @@ def main(argv: list[str] | None = None) -> int:
     if any(n.blocks for n in names.values()):
         print(f"  file name blocks: {sum(len(n.blocks) for n in names.values())} listed, "
               f"{len(named)} references from tables accepted as block + offset")
-    for line in unused:
+    for line in unfit:
         print(line)
-    if new or stale or unused:
+    if new or stale or unfit:
         print("check_references: FAIL")
         return 1
     print("check_references: OK")

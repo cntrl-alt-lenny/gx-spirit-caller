@@ -6,8 +6,9 @@ other than real C.
 The three-ROM SHA-1 proves the bytes; it cannot prove the bytes came from code.
 A "fake match" is source that makes the build byte-identical without being a
 decompilation of the function. This lint names the patterns that mean that in
-this project, each for a reason (rounds 004 and 005). Seven are lexical (they
-read the source) and one reads the built objects:
+this project, each for a reason (rounds 004 and 005). Eight are lexical (they
+read every source and every header, so inline functions too) and one reads the
+built objects:
 
   raw-data-directive
       A data directive in an `asm` body: mwcc's assembler accepts only `dcd`
@@ -50,19 +51,27 @@ read the source) and one reads the built objects:
   volatile-local
       A `volatile` scalar local, or a volatile local pointer: forces a stack
       slot and ordering that the original program had no reason for. Reached
-      as `volatile T x`, `T volatile x`, `T * volatile p`, through a
-      `typedef volatile ...` name or a `#define VOL volatile`. A pointer TO
-      volatile (`volatile T *p`, hardware registers) is not flagged, but a scalar
-      beside it (`volatile T *p, x`) or in brackets (`volatile T (x)`) is.
+      as `volatile T x`, `T volatile x`, `T * volatile p`, in the head of a `for`,
+      after the body of a struct, or through any name of a `typedef` or a macro
+      for such a type. A pointer TO volatile (`volatile T *p`, hardware
+      registers) is not flagged, but a scalar beside it (`volatile T *p, x`) or
+      in brackets (`volatile T (x)`) is. Nor is a struct with a volatile member.
       The owner allowed one exception: three functions whose original code writes
       a local to the stack and reads it back at every use. `ALLOWED_VOLATILE_LOCALS`
       names the file, the function and the whole declaration of each. An entry
       accepts one declaration, and one more in the USA and in the JPN copy of the
       file, if there is one. Everything else is a finding as before, and an entry
       that the EUR file does not need is a failure. Nothing is accepted where a
-      directive of the file could change the declaration or its function
-      (`_may_be_rewritten`; macros of its headers are not looked at).
-      `--list` prints each one that was accepted.
+      directive of the file or a macro of any header could change the declaration
+      or its function (`_may_be_rewritten`). `--list` prints each one that was
+      accepted. What the value reads is not checked: other code gives other bytes.
+  inline-asm
+      `asm` inside the body of a C function, or in a macro: an instruction chosen
+      by hand among compiled ones. The owner allowed one, the `clz` helper in
+      `ALLOWED_INLINE_ASM`, in that one header, on the same terms.
+
+A source that a `delinks.txt` names and that is not there is an input error, and
+so is a region with `--version` that registers no unit.
 
 Not flagged here, by design:
 
@@ -72,7 +81,8 @@ Not flagged here, by design:
     the original referenced, which only the relocation tables know; that is
     `tools/check_references.py`'s job.
 
-Known limits: a lexical rule cannot see every macro trick, and the object check
+Known limits: a lexical rule cannot see every macro trick, such as a macro with
+a whole block in it or an `#include` within a function, and the object check
 trusts a pc-relative load to make a word honest, so a `dcd` word that a real
 `ldr` in the same section also happens to load passes. A `$d` word the
 original also has as data would need the reference check to catch.
@@ -86,7 +96,7 @@ nothing, and `tools/check_baseline_growth.py` fails CI on any added line.
 `--write-baseline` exists to fill a baseline the first time.
 
 Usage:
-    python tools/check_fake_matches.py                 # lint src/ and libs/
+    python tools/check_fake_matches.py                 # lint include/, src/ and libs/
     python tools/check_fake_matches.py --version eur --version usa --version jpn
                                                        # ...and the built objects
     python tools/check_fake_matches.py --list          # print every finding
@@ -94,11 +104,13 @@ Usage:
     python tools/check_fake_matches.py --root DIR      # lint another tree
 
 Exit codes: 0 clean against the baseline, 1 new or stale findings,
-2 missing inputs (no src/ or libs/, or a version that was not built).
+2 missing inputs (no src/ or libs/, a registered source that is gone, or a version
+that was not built or registers nothing).
 """
 from __future__ import annotations
 
 import argparse
+import functools
 import re
 import struct
 import sys
@@ -108,7 +120,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import baseline_file  # noqa: E402
-from check_references import built_units  # noqa: E402
+from check_references import built_units, unit_problems  # noqa: E402
 from progress import _strip_c_comments_and_literals, parse_delinks_file  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -133,6 +145,7 @@ RULES = (
     "register-pin",
     "do-while-zero",
     "volatile-local",
+    "inline-asm",
 )
 
 # The owner's exception, see volatile-local above: file, function, whole declaration (one
@@ -144,6 +157,10 @@ ALLOWED_VOLATILE_LOCALS = frozenset({
     ("src/main/OS_GetTick.legacy.c", "OS_GetTick", "volatile u16 low;"),
     ("src/main/OS_GetTick.legacy.c", "OS_GetTick", "volatile u64 overflows;"),
     ("src/main/PM_GoSleepMode.legacy.c", "PM_GoSleepMode", "volatile u32 frame;"),
+})
+# The same for inline-asm: file, function, the whole block.
+ALLOWED_INLINE_ASM = frozenset({
+    ("include/game/object_size.h", "CountLeadingZeros", "asm { clz x, x }"),
 })
 
 _DIRECTIVE_WORDS = (
@@ -178,7 +195,11 @@ _DEFINE_RE = re.compile(r"^[ \t]*#[ \t]*define[ \t]+([A-Za-z_]\w*)(\([^)]*\))?[ 
 _TYPEDEF_RE = re.compile(r"\btypedef\b([^;{}]*);")
 _IDENT_RE = re.compile(r"[A-Za-z_]\w*")
 _CONDITIONAL_RE = re.compile(r"^[ \t]*#[ \t]*(?:if|el|endif)", re.MULTILINE)
-_VOLATILE_BODY_RE = re.compile(r"[\w\s]*\bvolatile\b[\w\s]*\Z")
+_INCLUDE_GUARD_RE = re.compile(r"\A\s*#ifndef (\w+)\s+#define \1\n(.*)#endif\s*\Z", re.DOTALL)
+_INLINE_ASM_RE = re.compile(r"\b(?:__asm__|__asm|asm)\b(?:\s*\{[^{}]*\})?")
+_AGGREGATE_RE = re.compile(r"(\b(?:struct|union|enum)\b[\w\s]*)(\{[^{}]*\})")
+# Where a declaration may start: a statement, the head of a `for`, after a label or a condition.
+_STATEMENT_RE = re.compile(r"(?:^|[;{}:)]|\bfor\s*\()\s*(?=([A-Za-z_][\w\s]*[;=,\[*(][^;]*))")
 
 
 @dataclass(frozen=True)
@@ -187,8 +208,8 @@ class Finding:
     path: str
     line: int
     text: str
-    function: str = ""     # volatile-local only: the function it is in
-    declaration: str = ""  # volatile-local only: up to the `;`, or "" if it may be rewritten
+    function: str = ""     # volatile-local and inline-asm only: the function it is in
+    declaration: str = ""  # the same: up to the `;` or the `}`, or "" if it may be rewritten
 
 
 @dataclass
@@ -202,14 +223,31 @@ class Aliases:
     declspec: set[str] = field(default_factory=set)    # wrappers such as ATTR(x)
     pin: set[str] = field(default_factory=set)         # expands to a whole register pin
     asm_suffix: set[str] = field(default_factory=set)  # expands to `asm("r4")`
-    volatile: set[str] = field(default_factory=set)    # macro or typedef for a volatile type
+    volatile: set[str] = field(default_factory=lambda: {"volatile"})  # and each macro or typedef for such a type
     zero: set[str] = field(default_factory=set)        # macro for a zero constant
+    header_macros: set[str] = field(default_factory=set)  # every macro that a header defines
 
 
 def _splice(source: str) -> str:
     """Join backslash-continued lines, as the preprocessor does before lexing:
     a directive split over two lines is still `dcd` (mwcc compiles it)."""
     return re.sub(r"\\[ \t]*\r?\n", "", source)
+
+
+@functools.cache  # a whole tree needs each text up to three times
+def _clean(source: str) -> str:
+    """The spliced source with blanks for comments and literals."""
+    return _strip_c_comments_and_literals(_splice(source))
+
+
+def _fold_aggregates(code: str) -> str:
+    """Blank the body of every struct, union and enum, so that a declaration with one is a plain
+    statement and a member is none. Offsets are unchanged."""
+    while True:
+        folded = _AGGREGATE_RE.sub(lambda m: m[1] + re.sub(r"[^\n]", " ", m[2]), code)
+        if folded == code:
+            return code
+        code = folded
 
 
 def _blank_preprocessor(clean: str) -> str:
@@ -276,7 +314,7 @@ def collect_aliases(sources: list[str]) -> Aliases:
     typedefs: list[str] = []
     aliases = Aliases()
     for source in sources:
-        clean = _strip_c_comments_and_literals(_splice(source))
+        clean = _clean(source)
         if "define_section" in clean:
             aliases.section_names.update(_DEFINE_SECTION_RE.findall(clean))
         if "__declspec" in clean:
@@ -285,8 +323,8 @@ def collect_aliases(sources: list[str]) -> Aliases:
                 if m and m[2] and "".join(m[3].split()) == "__declspec" + "".join(m[2].split()):
                     aliases.declspec.add(m[1])
         macros.extend(_macro_definitions(clean))
-        for m in _TYPEDEF_RE.finditer(_blank_preprocessor(clean)):
-            typedefs.append(m.group(1))
+        if "typedef" in clean:
+            typedefs += _TYPEDEF_RE.findall(_fold_aggregates(_blank_preprocessor(clean)))
     # Expand the pragma name first, then aliases used within attribute lists.
     links = [(name, body) for name, body in macros if _IDENT_RE.fullmatch(body)]
     while True:
@@ -318,21 +356,14 @@ def collect_aliases(sources: list[str]) -> Aliases:
                 aliases.pin.add(name)
             elif _ASM_SUFFIX_RE.match(body) or _uses(body, aliases.asm_suffix):
                 aliases.asm_suffix.add(name)
-            if body and _VOLATILE_BODY_RE.match(body) or (
-                    body and re.fullmatch(r"[\w\s]+", body) and _uses(body, aliases.volatile)):
+            if _volatile_names(body + " x", aliases.volatile):
                 aliases.volatile.add(name)
             if _ZERO_BODY_RE.match(body) or (
                     body and re.fullmatch(r"\(*\s*[A-Za-z_]\w*\s*\)*", body)
                     and _uses(body, aliases.zero)):
                 aliases.zero.add(name)
         for decl in typedefs:
-            for declarator in decl.split(","):
-                if "*" in declarator or "[" in declarator or "(" in declarator:
-                    continue
-                words = _IDENT_RE.findall(declarator)
-                if len(words) >= 2 and (
-                        "volatile" in words[:-1] or any(w in aliases.volatile for w in words[:-1])):
-                    aliases.volatile.add(words[-1])
+            aliases.volatile.update(_volatile_names(decl, aliases.volatile))
         if sum(len(getattr(aliases, f)) for f in aliases.__dataclass_fields__) == before:
             break
     aliases.zero.discard("")
@@ -412,16 +443,16 @@ def _snippet(source: str, line: int) -> str:
     return re.sub(r"\s+", " ", lines[line - 1]).strip()[:100] if 0 < line <= len(lines) else ""
 
 
-def _volatile_declaration(statement: str, aliases: Aliases) -> bool:
-    """True when `statement` declares a volatile object, first in it or not:
-    `volatile T x`, `T volatile x`, `T * volatile p`, `volatile T *p, x`, `volatile T (x)`."""
-    names = {"volatile"} | aliases.volatile
+def _volatile_names(statement: str, names: set[str]) -> list[str]:
+    """The names of the volatile objects that `statement` declares, first in it or not:
+    `volatile T x`, `T volatile x`, `T * volatile p`, `volatile T *p, x`, `volatile T (x)`.
+    `names` are the words for volatile. After `typedef`, the names of volatile types."""
     if not _uses(statement, names):
-        return False
+        return []
     head = re.match(r"[\w\s]*", statement).group()
     words, rest = head.split(), statement[len(head):]
     if not words or words[0] in ("extern", "typedef"):
-        return False
+        return []
     if rest[:1] not in ("*", "("):  # the last word is the first name, not a part of the type
         rest = words.pop() + rest
     declarators, depth = [""], 0
@@ -430,20 +461,26 @@ def _volatile_declaration(statement: str, aliases: Aliases) -> bool:
         declarators[-1] += c
         if c == "," and not depth:
             declarators.append("")
+    found: list[str] = []
     for declarator in declarators:
         # Without its value, array sizes, parameters of a function pointer, or the block of an `if`.
         _, star, after = re.split(r"[=\[;]|\)\s*[({]", declarator)[0].rpartition("*")
         if _uses(after, names) if star else not names.isdisjoint(words):
-            return True
-    return False
+            found += _IDENT_RE.findall(after)[-1:]
+    return found
 
 
-def _may_be_rewritten(clean: str, function: str, declaration: str) -> bool:
-    """True with a conditional directive, or a macro named like the function or a word of the
-    declaration. Its value may use one (`CARD_ID_SELECTOR`), so none may hold what ends a value."""
+def _may_be_rewritten(clean: str, function: str, declaration: str, header_macros: set[str]) -> bool:
+    """True with a conditional directive other than an include guard, or a macro named like the
+    function or a word of the declaration. Its value may use a macro of the file (`CARD_ID_SELECTOR`),
+    so none may hold what ends a value. No macro of a header may stand in any of that."""
+    guard = _INCLUDE_GUARD_RE.match(clean)
+    clean = guard[2] if guard else clean
+    macros = _macro_definitions(clean)
     fixed = {function, *_IDENT_RE.findall(declaration.partition("=")[0])}
-    return _CONDITIONAL_RE.search(clean) is not None or any(
-        name in fixed or re.search(r"[,;{}]", body) for name, body in _macro_definitions(clean))
+    words = {function, *_IDENT_RE.findall(" ".join([declaration, *(body for _, body in macros)]))}
+    return _CONDITIONAL_RE.search(clean) is not None or not words.isdisjoint(header_macros) or any(
+        name in fixed or re.search(r"[,;{}]", body) for name, body in macros)
 
 
 def scan_source(rel: str, source: str, aliases: Aliases | None = None) -> list[Finding]:
@@ -452,16 +489,19 @@ def scan_source(rel: str, source: str, aliases: Aliases | None = None) -> list[F
     `aliases` are the tree-wide macro and typedef names (`collect_aliases`);
     without them only this file's own definitions are known.
     """
+    clean = _clean(source)
     source = _splice(source)
-    clean = _strip_c_comments_and_literals(source)
     code = _blank_preprocessor(clean)
     if aliases is None:
         aliases = collect_aliases([source])
     findings: list[Finding] = []
 
-    def add(rule: str, offset: int) -> None:
+    def add(rule: str, offset: int, declaration: str = "") -> None:
         line = _line_of(clean, offset)
-        findings.append(Finding(rule, rel, line, _snippet(source, line)))
+        function = _function_around(code, offset, bodies) if declaration else ""
+        if declaration and _may_be_rewritten(clean, function, declaration, aliases.header_macros):
+            declaration = ""
+        findings.append(Finding(rule, rel, line, _snippet(source, line), function, declaration))
 
     for m in _DIRECTIVE_RE.finditer(code):
         add("raw-data-directive", m.end() - 1)
@@ -495,17 +535,14 @@ def scan_source(rel: str, source: str, aliases: Aliases | None = None) -> list[F
     for m in re.finditer(r"[};]\s*(while\s*\(\s*(?:" + zero + r")\s*\)\s*;)", code):
         if in_body(m.start()):
             add("do-while-zero", m.start(1))
-    for m in re.finditer(r"(?:^|[;{}])\s*(?=([A-Za-z_][\w\s]*[;=,\[*(][^;]*))", code):
-        offset = m.start(1)
-        if in_body(offset) and _volatile_declaration(m.group(1), aliases) \
-                and not _in_aggregate(code, offset, bodies):
-            line = _line_of(clean, offset)
-            function = _function_around(code, offset, bodies)
-            declaration = " ".join(code[offset:code.find(";", offset) + 1].split())
-            if _may_be_rewritten(clean, function, declaration):
-                declaration = ""
-            findings.append(Finding("volatile-local", rel, line, _snippet(source, line),
-                                    function, declaration))
+    if bodies and _name_regex(aliases.volatile).search(code):
+        for m in _STATEMENT_RE.finditer(_fold_aggregates(code)):
+            offset = m.start(1)
+            if in_body(offset) and _volatile_names(m.group(1), aliases.volatile):
+                add("volatile-local", offset, " ".join(code[offset:code.find(";", offset) + 1].split()))
+    for m in _INLINE_ASM_RE.finditer(clean):
+        if in_body(m.start()) or code[m.start()] == " ":  # blank: it is in a directive
+            add("inline-asm", m.start(), " ".join(m.group().split()))
 
     # Data defined inside `#pragma section X begin ... end`.
     open_at: int | None = None
@@ -533,26 +570,8 @@ def _mask_spans(code: str, spans: list[tuple[int, int]]) -> str:
     return "".join(chars)
 
 
-def _in_aggregate(code: str, offset: int, bodies: list[tuple[int, int]]) -> bool:
-    """True when `offset` sits inside a struct/union/enum body in a function."""
-    body_start = max((a for a, b in bodies if a < offset < b), default=None)
-    if body_start is None:
-        return False
-    depth = 0
-    for i in range(offset - 1, body_start, -1):
-        if code[i] == "}":
-            depth += 1
-        elif code[i] == "{":
-            if depth == 0:
-                head = code[max(body_start, i - 80):i]
-                return re.search(r"\b(?:struct|union|enum)\b[\w\s]*$", head) is not None
-            depth -= 1
-    return False
-
-
 def defines_function(source: str) -> bool:
-    code = _blank_preprocessor(_strip_c_comments_and_literals(source))
-    return bool(_function_body_spans(code))
+    return bool(_function_body_spans(_blank_preprocessor(_clean(source))))
 
 
 def text_units(root: Path) -> dict[str, list[str]]:
@@ -573,30 +592,26 @@ def _read(path: Path) -> str:
     return path.read_text(encoding="utf-8", errors="replace")
 
 
-def tree_aliases(root: Path) -> Aliases:
-    """Collect macro and typedef aliases from every header and source in the tree."""
-    sources = []
-    for top in MACRO_DIRS:
-        base = root / top
-        if base.is_dir():
-            sources += [_read(p) for p in sorted(base.rglob("*"))
-                        if p.suffix in MACRO_SUFFIXES and p.is_file()]
-    return collect_aliases(sources)
+def tree_aliases(texts: dict[str, str]) -> Aliases:
+    """Collect macro and typedef aliases from every header and source: path -> text."""
+    aliases = collect_aliases(list(texts.values()))
+    for path, text in texts.items():
+        if not path.endswith(SUFFIXES):
+            aliases.header_macros.update(name for name, _body in _macro_definitions(_clean(text)))
+    return aliases
 
 
 def scan_tree(root: Path) -> list[Finding]:
-    aliases = tree_aliases(root)
+    """Every lexical finding of the tree, headers included. main() has looked for missing sources."""
+    texts = {path.relative_to(root).as_posix(): _read(path)
+             for top in MACRO_DIRS for path in sorted((root / top).rglob("*"))
+             if path.suffix in MACRO_SUFFIXES and path.is_file()}
+    aliases = tree_aliases(texts)
     findings: list[Finding] = []
-    for top in SOURCE_DIRS:
-        base = root / top
-        if not base.is_dir():
-            continue
-        for path in sorted(p for p in base.rglob("*") if p.suffix in SUFFIXES and p.is_file()):
-            rel = path.relative_to(root).as_posix()
-            findings.extend(scan_source(rel, _read(path), aliases))
+    for rel, text in texts.items():
+        findings.extend(scan_source(rel, text, aliases))
     for source, _where in sorted(text_units(root).items()):
-        path = root / source
-        if path.is_file() and not defines_function(_read(path)):
+        if not defines_function(texts.get(source) or _read(root / source)):
             findings.append(Finding("text-unit-without-function", source, 1,
                                     "delinks.txt gives this unit .text; it defines no function"))
     return findings
@@ -719,26 +734,27 @@ def scan_objects(root: Path, regions: tuple[str, ...]) -> tuple[list[Finding], l
     return findings, problems
 
 
-# --- the owner's exception -------------------------------------------------
+# --- the owner's exceptions ------------------------------------------------
 
 def split_allowed(findings: list[Finding]) -> tuple[list[Finding], list[Finding],
-                                                    list[tuple[str, str, str]]]:
-    """Return (accepted, the rest, unused entries) for `ALLOWED_VOLATILE_LOCALS`.
+                                                    list[tuple[str, ...]]]:
+    """Return (accepted, the rest, unused entries) for the two ALLOWED_ lists.
 
-    The USA and JPN copy of a file may have the same declarations; such a copy may be missing."""
-    left = set(ALLOWED_VOLATILE_LOCALS)
-    for region in ("usa", "jpn"):
-        left |= {(path.replace("src/", f"src/{region}/", 1), *what) for path, *what in ALLOWED_VOLATILE_LOCALS}
+    The USA and JPN copy of a source may have the same volatile locals; such a copy may be missing."""
+    volatile = {("volatile-local", *entry) for entry in ALLOWED_VOLATILE_LOCALS}
+    allowed = volatile | {("inline-asm", *entry) for entry in ALLOWED_INLINE_ASM}
+    left = allowed | {(rule, path.replace("src/", f"src/{region}/", 1), *what)
+                      for region in ("usa", "jpn") for rule, path, *what in volatile}
     accepted: list[Finding] = []
     rest: list[Finding] = []
     for f in findings:
-        entry = (f.path, f.function, f.declaration)
-        if f.rule == "volatile-local" and entry in left:
+        entry = (f.rule, f.path, f.function, f.declaration)
+        if entry in left:
             left.remove(entry)  # a second one like it is a finding
             accepted.append(f)
         else:
             rest.append(f)
-    return accepted, rest, sorted(left & ALLOWED_VOLATILE_LOCALS)
+    return accepted, rest, sorted(left & allowed)
 
 
 # --- the baseline ----------------------------------------------------------
@@ -782,15 +798,17 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     baseline_path = args.baseline or root / BASELINE
     regions = tuple(dict.fromkeys(args.version or ()))
+    problems = [p for region in REGIONS if region in regions or (root / "config" / region).is_dir()
+                for p in unit_problems(root, region, built_units(root, region))]
+    object_findings, object_problems = scan_objects(root, regions)
+    problems += object_problems
+    for p in problems:
+        print(f"  INPUT: {p}")
+    if problems:
+        print("check_fake_matches: INPUT ERROR - no verdict")
+        return 2
     accepted, findings, unused = split_allowed(scan_tree(root))
-    if regions:
-        object_findings, problems = scan_objects(root, regions)
-        for p in problems:
-            print(f"  INPUT: {p}")
-        if problems:
-            print("check_fake_matches: INPUT ERROR - no verdict")
-            return 2
-        findings += object_findings
+    findings += object_findings
     rules = set(RULES) if regions else set(RULES) - {"data-in-text"}
     found = entries_of(findings)
 
@@ -799,9 +817,9 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{f.path}:{f.line}: {f.rule}: {f.text}")
         for f in accepted:
             print(f"ACCEPTED {f.path}:{f.line}: {f.rule} in {f.function}: {f.declaration}")
-    for path, function, declaration in unused:
+    for rule, path, function, declaration in unused:
         print(f"  UNUSED: {path}: {function}: {declaration} - nothing needs it, "
-              "delete it from ALLOWED_VOLATILE_LOCALS")
+              f"delete it from the list for {rule}")
     if args.write_baseline and unused:
         print("check_fake_matches: FAIL - the baseline is unchanged")
         return 1
@@ -832,8 +850,9 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  NEW: {e[0]} {e[1]}: {e[3]}")
     for e in stale:
         print(f"  STALE: {e[0]} {e[1]}: {e[3]} - delete the line, or run --prune-baseline")
-    if accepted:
-        print(f"  allowed volatile locals: {len(accepted)} accepted")
+    for rule, what in (("volatile-local", "volatile locals"), ("inline-asm", "inline assembly")):
+        if count := sum(f.rule == rule for f in accepted):
+            print(f"  allowed {what}: {count} accepted")
     if new or stale or unused:
         print("check_fake_matches: FAIL")
         return 1

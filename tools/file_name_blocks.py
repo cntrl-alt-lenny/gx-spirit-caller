@@ -36,13 +36,17 @@ A reference is accepted when all of this holds, and in no other case:
   * the taker is data: the whole word lies in the .data or .rodata of its file
     and of the main module, no code and no other file touches it, and the
     original has the address of the label there;
-  * in the built object of the C file, the symbol is global and stands at the
-    start of .data. That .data is as long as the block or longer, and its
-    alignment lets it start there. No object of that file or of the taker's,
-    original or built, has code in the section (`check_references.py` reads the
-    objects).
+  * in the built object of the C file, the symbol is global, stands at the
+    start of .data and is as long as the block or longer. That .data has all
+    those bytes in the file, is loaded, and its alignment lets it start there.
+    No object of that file or of the taker's, original or built, has code in the
+    section (`check_references.py` reads the objects);
+  * both names are symbols that another file defines, not sections.
 
-`check_references.py` also fails on a block that no reference needs.
+`check_references.py` also fails on a block that no reference needs, and on one
+that anything but data of the main module reaches in the original, also where the
+build says the same. It knows a reference by the label's one address in
+`symbols.txt`, so it does not see one through a label that stands there twice.
 
 Plain Python 3.9+, stdlib only.
 """
@@ -112,15 +116,19 @@ class FileNameBlocks:
                 return block
         return None
 
-    def _pointer_in_data(self, unit: str, section: str, offset: int) -> int | None:
-        """The word the original has at this place, if the place is data of the main module."""
+    def table_word(self, unit: str, section: str, offset: int) -> int | None:
+        """The address of this word, if it is data of the main module and no code touches it."""
         if section not in self.data or (unit, section) not in self.sections:
             return None
         word = self.sections[unit, section][0] + offset
         inside = all(start <= word and word + 4 <= end
                      for start, end in (self.data[section], self.sections[unit, section]))
-        claimed = _touching((word, word + 4), [there for *_, there in self.claims])
-        if not inside or len(claimed) != 1 or _touching((word, word + 4), self.code):
+        return word if inside and not _touching((word, word + 4), self.code) else None
+
+    def _pointer_in_data(self, unit: str, section: str, offset: int) -> int | None:
+        """What the original has at a table_word() that no other file claims."""
+        word = self.table_word(unit, section, offset)
+        if word is None or len(_touching((word, word + 4), [there for *_, there in self.claims])) != 1:
             return None
         return int.from_bytes(self.read(word, word + 4), "little")
 

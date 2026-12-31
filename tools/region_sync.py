@@ -138,7 +138,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import file_name_blocks  # noqa: E402
 import proven_objects  # noqa: E402
-from check_references import R_ARM_ABS32, ObjectRelocs, is_link_constant, read_object  # noqa: E402
+from check_references import R_ARM_ABS32, ObjectRelocs, is_link_constant, names_of_block, read_object  # noqa: E402
 from parsers import parse_delinks_file  # noqa: E402
 from routing_suffixes import split_routing_suffix  # noqa: E402
 
@@ -1255,8 +1255,8 @@ def list_names(root: Path, names: Names, good: list[Port], renames: dict[str, st
     """The region's list of blocks for the ports that need one, or None; a port that may not use its block falls out.
 
     file_name_blocks.py itself reads the list, the new names and the planned entries in a tree of their
-    own, and judges each reference. Beyond that, the C file of a block must define its first byte, as
-    block_symbols() in check_references.py wants it.
+    own, and judges each reference. Beyond that, the C file of a block must define it as one object, as
+    names_of_block() in check_references.py wants it.
     """
     region = names.other.name
     users = [p for p in good if p.name_uses]
@@ -1307,13 +1307,9 @@ def block_owner_problem(block: file_name_blocks.Block, good: list[Port], shadow:
     owner = next((p for p in good if p.target == block.owner), None)
     if owner is None or not (shadow / (owner.target + ".o")).is_file():
         return f"{block.owner} is no port of this run"
-    built = read_object(shadow / (owner.target + ".o"))
-    length, alignment = built.extent.get(".data", (0, 1))
-    if ".data" in built.code or length < block.end - block.start or block.start % alignment:
-        return f"{block.owner} has other data"
-    names = {name for name, place in built.defined.items() if place == (".data", 0)}
+    names = names_of_block(read_object(shadow / (owner.target + ".o")), block)
     if any(use[3][0] not in names for p in good for use, there in p.name_uses if there == (block.start, block.end)):
-        return f"{block.owner} does not define the start"
+        return f"{block.owner} does not define all of it as one object"
     return ""
 
 
