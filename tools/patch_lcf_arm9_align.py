@@ -123,8 +123,9 @@ def patch_lcf_text(
     For each segment name in `segments`, find the `<segment> {` block
     in `text`, locate the first ALIGNALL inside it, and rewrite the
     value to `target_alignall`; each file's `.bss` gets an ALIGN(4)
-    before it if it has none. A segment without a block or an ALIGNALL
-    stays as it is, and so does one that already has both.
+    before it unless the line above ends in exactly `ALIGN(4);`, as this
+    tool writes it. A segment without a block or an ALIGNALL stays as it
+    is. A second run on the result changes nothing.
 
     `segments` defaults to `(".arm9",)` to preserve the original
     single-segment behaviour. Brief 131 added `--also-segments` to

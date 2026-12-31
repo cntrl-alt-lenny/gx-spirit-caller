@@ -231,7 +231,8 @@ class TestOtherSpellings(unittest.TestCase):
     def test_volatile_in_a_loop_after_a_label_or_with_its_struct(self):
         for text in ("for (volatile int i = 0; i < 3; ++i) {}", "for(vint i = 0; i < 3; ++i) {}",
                      "for (int * volatile p = 0; p; ) {}", "volatile struct { int x; } y;",
-                     "volatile int y(0);", "volatile int y(c);", "volatile int y = (0);",
+                     "volatile int y(0);", "volatile int y(c);", "volatile int y(*p);", "volatile int y(c * 3);",
+                     "volatile Item y(*p);", "volatile int a, y(*p);", "volatile unsigned int (y);", "volatile int y = (0);",
                      "volatile struct T { int x; struct { int z; } u; } y;", "struct { int x; } volatile y;",
                      "volatile union { int x; } y, *z;", "volatile enum { A, B } y;",
                      "switch (c) { case 1: volatile int y; }", "while (c) volatile int y = c;",

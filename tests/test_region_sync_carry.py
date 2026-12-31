@@ -425,6 +425,24 @@ class TestAddresses(SmallTree):
         source = "int f(T *p) { return p->count; }\nint g(U *const p) { return p->count; }\n"
         self.assertEqual(rs.follow_members(source, old, old.replace("count; } T", "size; } T")), source)
 
+    def test_a_field_behind_the_second_name_of_a_declaration_is_left_alone(self):
+        old = "typedef struct { int count; } T;\ntypedef struct { int count, size; } U;\n"
+        new = old.replace("count; } T", "size; } T")
+        for first in ("U *a = q, *p = a;", "U *a = h(q, 1), *p = a;"):
+            source = f"int f(T *const p) {{ return p->count; }}\nint g(U *q) {{ {first} return p->count; }}\n"
+            self.assertEqual(rs.follow_members(source, old, new), source)
+        source = "int f(U *q, T *p) { return p->count + q->count; }\n"      # a parameter has a type of its own
+        self.assertEqual(rs.follow_members(source, old, new), source.replace("p->count", "p->size"))
+
+    def test_the_path_of_an_include_keeps_its_name(self):
+        for line in ("#include <game/HUD.h>", "#  include\t<game//HUD.h>", "#\tinclude<game/HUD.h>"):
+            self.assertEqual(rs.substitute(line + "\nHUD(); // HUD\n", {"HUD": "Draw"}), line + "\nDraw(); // Draw\n")
+            self.assertEqual(rs.european_includes({"a.c": line + "\n"}, {"game/HUD.h"}), ["a.c: game/HUD.h"])
+
+    def test_a_character_of_four_parts_keeps_its_bytes(self):
+        for tag in (r"'ID \0'", r"'ID \x00'", r"'ID \000'", r"'ID\t\n'"):
+            self.assertEqual(rs.substitute(f"int tag = {tag}; ID();", {"ID": "Draw"}), f"int tag = {tag}; Draw();")
+
     def test_a_place_inside_the_file_counts_from_its_start(self):
         near = [(BASE + 0x100, BASE + 0x140, BASE + 0x200)]
         self.assertEqual(self.text("int data_02100108[2] = { 1 };\n", near), ("int data_02100208[2] = { 1 };\n", []))

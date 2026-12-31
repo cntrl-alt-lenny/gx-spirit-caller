@@ -194,6 +194,9 @@ _LINKAGE_BLOCK_RE = re.compile(r"\bextern\s*\{|\bnamespace\b(?:\s+[A-Za-z_]\w*)?
 _DEFINE_RE = re.compile(r"^[ \t]*#[ \t]*define[ \t]+([A-Za-z_]\w*)(\([^)]*\))?[ \t]*(.*)$")
 _TYPEDEF_RE = re.compile(r"\btypedef\b([^;{}]*);")
 _IDENT_RE = re.compile(r"[A-Za-z_]\w*")
+_QUALIFIERS = frozenset("const volatile static register auto inline constexpr".split())
+_TAG_WORDS = frozenset("struct union enum class".split())
+_TYPE_WORDS = frozenset("void bool char short int long float double signed unsigned wchar_t".split())
 _CONDITIONAL_RE = re.compile(r"^[ \t]*#[ \t]*(?:if|el|endif)", re.MULTILINE)
 _INCLUDE_GUARD_RE = re.compile(r"\A\s*#ifndef (\w+)\s+#define \1\n(.*)#endif\s*\Z", re.DOTALL)
 _INLINE_ASM_RE = re.compile(r"\b(?:__asm__|__asm|asm)\b(?:\s*\{[^{}]*\})?")
@@ -453,7 +456,9 @@ def _volatile_names(statement: str, names: set[str]) -> list[str]:
     words, rest = head.split(), statement[len(head):]
     if not words or words[0] in ("extern", "typedef"):
         return []
-    if rest[:1] not in ("*", "("):  # the last word is the first name, not a part of the type
+    kind = [w for w in words if w not in _QUALIFIERS and w not in names]
+    named = rest[:1] == "(" and len(kind) > 1 and kind[-1] not in _TYPE_WORDS and kind[-2] not in _TAG_WORDS
+    if named or rest[:1] not in ("*", "("):  # the last word is the first name, not a part of the type
         rest = words.pop() + rest
     declarators, depth = [""], 0
     for c in rest:
@@ -463,6 +468,8 @@ def _volatile_names(statement: str, names: set[str]) -> list[str]:
             declarators.append("")
     found: list[str] = []
     for declarator in declarators:
+        if value := re.match(r"([\s*\w]*\w)\s*\(", declarator):  # `x(*p)` of C++: what the brackets hold is the value
+            declarator = value[1]
         # Without its value, array sizes, parameters of a function pointer, or the block of an `if`.
         _, star, after = re.split(r"[=\[;]|\)\s*[({]", declarator)[0].rpartition("*")
         if _uses(after, names) if star else not names.isdisjoint(words):

@@ -806,8 +806,8 @@ class Names:
 # --------------------------------------------------------------------------- the text
 
 # Comments, strings and characters, and <game//x.h> after an include, where the slashes begin no comment.
-# Such a path has no space, and include<T> without # is a template of C++.
-PIECES = re.compile(r"""(/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|(?:(?<=#include)|(?<=# include))[ \t]*<[^>\s]*>)""", re.S)
+# Such a path has no space, and include<T> without # is a template of C++. The directive is a piece with its path.
+PIECES = re.compile(r"""(/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|#[ \t]*include[ \t]*<[^>\s]*>)""", re.S)
 REGION_NOTE = re.compile(r"\b(?:EUR|Europe|European|USA|American|JPN|Japan|Japanese)\b", re.I)
 SOURCE_PATH = re.compile(r"\bsrc/(?:(?:usa|jpn)/)?(?:main|overlay\d{3})/(?:\w+/)*\w+(?:\.\w+)*\.(?:cpp|c|s|h)\b")
 EXTERN = re.compile(r"^[ \t]*extern\b[^;{}]*;[ \t]*(?:(?:/\*[^\n]*?\*/|//[^\n]*)[ \t]*)?\n", re.M)
@@ -1015,7 +1015,8 @@ def follow_members(text: str, old: str, new: str) -> str:
     """A file that stays takes over the new names of fields, if nothing else changed in their record.
 
     `old` and `new` are the headers it includes, before and after. The caller compares the bytes. If a variable
-    of the same name has another record with a field of the old name, its uses stay as they are.
+    of the same name has another record with a field of the old name, its uses stay as they are. Every name after
+    a comma counts for the record its declaration begins with (`U *a = q, *p = a;`), at worst for one too many.
     """
     records = {m[2]: re.findall(r"\w+|\S", m[1]) for m in RECORD.finditer(uncommented(new))}
     pieces = PIECES.split(text)
@@ -1023,6 +1024,10 @@ def follow_members(text: str, old: str, new: str) -> str:
     every, typed = {m[2]: set(WORD.findall(m[1])) for m in RECORD.finditer(code)}, defaultdict(set)
     for m in re.finditer(r"\b(\w+)(?=[\s*]+(\w+)\b)", code):
         typed[m[2]].add(m[1])
+    for m in re.finditer(r"\b(\w+)(?=[\s*]+\w+\b([^;{]*))", code):
+        if m[1] in every:
+            for name in re.findall(r",[\s*]*(\w+)\b(?![\s*]+\w)", m[2]):
+                typed[name].add(m[1])
     moved = {}
     for m in RECORD.finditer(uncommented(old)):
         before, after = re.findall(r"\w+|\S", m[1]), records.get(m[2], [])
@@ -2634,6 +2639,10 @@ def keep_declarations(text: str, old: str, new: str) -> str:
     return text[:at] + "\n" + "\n".join(dict.fromkeys(lost)) + "\n" + text[at:]
 
 
+# A character, also of four parts as in 'ID \\x00', or a word without a space.
+CHARACTER = re.compile(r"'(?:\S*|(?:\\(?:x[0-9a-fA-F]+|[0-7]{1,3}|.)|[^\\]){0,4})'")
+
+
 def new_words(text: str, renames: dict[str, str]) -> str:
     return WORD.sub(lambda m: renames.get(m[0], m[0]), text)
 
@@ -2643,7 +2652,7 @@ def substitute(text: str, renames: dict[str, str]) -> str:
 
     What stands between two apostrophes of an assembly comment (isn't x, it's y) is text, not a character.
     """
-    return "".join(p if i % 2 and (p.lstrip()[0] in '"<' or re.fullmatch(r"'(?:\S*|(?:\\.|[^\\]){0,4})'", p))
+    return "".join(p if i % 2 and (p[0] in '"#' or CHARACTER.fullmatch(p))
                    else new_words(p, renames) for i, p in enumerate(PIECES.split(text)))
 
 

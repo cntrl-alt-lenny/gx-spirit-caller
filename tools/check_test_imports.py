@@ -77,6 +77,7 @@ def _first_party_module_names(root: Path) -> set[str]:
             if relative.parts:
                 names.add(relative.parts[0])
     # Helpers that several test files share; `discover -s tests` finds them. A test file is none.
+    # scan_tests() reads the helpers too, so none can bring in a third-party package.
     names |= {path.stem for path in (root / "tests").glob("*.py") if not path.stem.startswith(("test_", "__"))}
     return names
 
@@ -147,7 +148,7 @@ def check_source(source: str, path: Path, *, root: Path = ROOT) -> list[ImportVi
 
 
 def scan_tests(root: Path = ROOT) -> tuple[int, list[ImportViolation]]:
-    paths = sorted((root / "tests").glob("test_*.py"))
+    paths = sorted((root / "tests").glob("*.py"))
     violations: list[ImportViolation] = []
     for path in paths:
         violations.extend(check_source(path.read_text(encoding="utf-8"), path, root=root))
