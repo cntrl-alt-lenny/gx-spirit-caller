@@ -82,6 +82,7 @@ int Ov002_GetDirectAttackEffectMode(int player, int slot, int includeOwn) {
                 int i;
                 int empty = 1;
                 Ov002Slot *cell = &DUEL.players[(u32)(1 - player) % 2].slots[FIRST_BACK_ROW];
+
                 for (i = FIRST_BACK_ROW; i <= FIELD_SLOT; i++, cell++) {
                     if (cell->card.id != 0) {
                         empty = 0;
@@ -119,6 +120,7 @@ int Ov002_GetDirectAttackEffectMode(int player, int slot, int includeOwn) {
                 int i;
                 int empty = 1;
                 Ov002Slot *cell = &DUEL.players[(u32)(1 - player) % 2].slots[FIRST_BACK_ROW];
+
                 for (i = FIRST_BACK_ROW; i <= FIELD_SLOT; i++, cell++) {
                     if (cell->card.id != 0) {
                         empty = 0;
@@ -162,6 +164,7 @@ int Ov002_GetDirectAttackEffectMode(int player, int slot, int includeOwn) {
                 int i;
                 int empty = 1;
                 Ov002Slot *cell = &DUEL.players[(u32)(1 - player) % 2].slots[FIRST_BACK_ROW];
+
                 for (i = FIRST_BACK_ROW; i < FIELD_SLOT; i++, cell++) {
                     if (cell->card.id != 0) {
                         empty = 0;

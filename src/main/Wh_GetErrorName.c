@@ -240,6 +240,7 @@ BOOL Wh_SetParentParameters(void) {
 
 void Wh_OnParentParametersSet(union WmEvent *event) {
     WmEventHeader *arg = &event->head;
+
     if (arg->error != WM_ERRCODE_SUCCESS) {
         Wh_SetError(arg->error);
         Wh_SetState(WH_SYSSTATE_ERROR);
@@ -267,6 +268,7 @@ BOOL Wh_SetParentKey(void) {
 
 void Wh_OnParentKeySet(union WmEvent *event) {
     WmEventHeader *arg = &event->head;
+
     if (arg->error != WM_ERRCODE_SUCCESS) {
         Wh_SetError(arg->error);
         Wh_SetState(WH_SYSSTATE_ERROR);
@@ -423,6 +425,7 @@ BOOL WH_StateInEndParentMP(void) {
 
 void Wh_OnParentPacketsEnded(union WmEvent *event) {
     WmEventHeader *arg = &event->head;
+
     if (arg->error != WM_ERRCODE_SUCCESS) {
         Wh_SetError(arg->error);
         Wh_Reset();
@@ -443,6 +446,7 @@ BOOL WH_StateInEndParent(void) {
 
 void Wh_OnParentEnded(union WmEvent *event) {
     WmEventHeader *arg = &event->head;
+
     if (arg->error != WM_ERRCODE_SUCCESS) {
         Wh_SetError(arg->error);
         return;
@@ -561,6 +565,7 @@ BOOL Wh_EndScan(void) {
 
 void WH_StateOutEndScan(union WmEvent *event) {
     WmEventHeader *arg = &event->head;
+
     if (arg->error != WM_ERRCODE_SUCCESS) {
         Wh_SetError(arg->error);
         return;
@@ -590,6 +595,7 @@ BOOL Wh_SetChildKey(void) {
 
 void WH_StateOutSetChildWEPKey(union WmEvent *event) {
     WmEventHeader *arg = &event->head;
+
     if (arg->error != WM_ERRCODE_SUCCESS) {
         Wh_SetError(arg->error);
         Wh_SetState(WH_SYSSTATE_ERROR);
@@ -744,6 +750,7 @@ BOOL Wh_EndChildPackets(void) {
 
 void Wh_OnChildPacketsEnded(union WmEvent *event) {
     WmEventHeader *arg = &event->head;
+
     if (arg->error != WM_ERRCODE_SUCCESS) {
         Wh_SetError(arg->error);
         WH_Finalize();
@@ -783,6 +790,7 @@ BOOL Wh_StartReset(void) {
 
 void Wh_OnReset(union WmEvent *event) {
     WmEventHeader *arg = &event->head;
+
     if (arg->error != WM_ERRCODE_SUCCESS) {
         Wh_SetState(WH_SYSSTATE_ERROR);
         Wh_SetError(arg->error);
@@ -829,6 +837,7 @@ void Wh_OnPortEvent(union WmEvent *event) {
 
 void Wh_OnEnded(union WmEvent *event) {
     WmEventHeader *arg = &event->head;
+
     if (arg->error != WM_ERRCODE_SUCCESS) {
         Wh_SetState(WH_SYSSTATE_FATAL);
         return;
@@ -985,6 +994,7 @@ BOOL Wh_Init(void) {
 
 void Wh_OnIndication(union WmEvent *event) {
     WmEventHeader *arg = &event->head;
+
     if (arg->error == WM_ERRCODE_FIFO_ERROR) {
         Wh_SetState(WH_SYSSTATE_ERROR);
         OS_HaltForever();
@@ -1127,6 +1137,7 @@ BOOL Wh_End(void) {
 
 void Wh_OnGameInfoSet(union WmEvent *event) {
     WmEventHeader *arg = &event->head;
+
     if (arg->error != WM_ERRCODE_SUCCESS) {
         Wh_SetError(arg->error);
         Wh_SetState(WH_SYSSTATE_ERROR);

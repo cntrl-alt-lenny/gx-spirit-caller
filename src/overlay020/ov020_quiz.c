@@ -317,6 +317,7 @@ int Ov020_GetTouchedAnswer(void) {
  * priority or palette when that argument is negative. */
 u32 Ov020_AddCellSprites(SpriteManager *manager, Sprite **out, const void *cell, int *position,
     int priority, int palette) {
+    /* An int, narrowed below: passing the result on directly gives other code. */
     int free = NNS_G2dGetOamManagerOamCapacity(&manager->oam);
     u32 count = NNS_G2dMakeCellToOams(*out, (u16)free, cell, 0, position, 0, 0);
 

@@ -49,8 +49,10 @@ void Ov002_ListCardsForVampireGenesis(int player, int unusedCard, int handIndex)
         }
     } else {
         unsigned int i;
+
         for (i = 0; i < DUEL.players[player & 1].graveCount; i++) {
             int id = DUEL.players[player & 1].grave[i].id;
+
             if (Card_IsMonster(id) != 0 && Card_GetType(id) == 2 &&
                     (int)Card_GetLevel(id) < level &&
                     Ov002_CanSpecialSummonFromGrave(player, player, i) != 0) {

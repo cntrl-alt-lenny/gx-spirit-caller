@@ -1,4 +1,4 @@
-.bss
+        .bss
 
 ; Eight unknown bytes after gIpFragments.
         .global data_0219f6f8
