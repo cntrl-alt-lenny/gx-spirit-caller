@@ -17,13 +17,15 @@ void Ov002_ListCardsForArmedChanger(int player, int unusedEffectId, int filter) 
         for (i = 0; i < DUEL.players[player & 1].graveCount; i++) {
             int id = DUEL.players[player & 1].grave[i].id;
             if (Card_IsMonster(id) != 0 &&
-                    (unsigned int)Card_GetAttackOrUnknown(id) <= (value & 0x0fffffff))
+                    (unsigned int)Card_GetAttackOrUnknown(id) <= (value & 0x0fffffff)) {
                 Ov002_AddToCardList(player, GRAVE, i);
+            }
         }
     } else {
         if (Card_GetIcon(DUEL.players[player & 1].hand[value].id) == 3) {
-            if (Ov002_GoesToGrave(COPY(DUEL.players[player & 1].hand[value])) != 0)
+            if (Ov002_GoesToGrave(COPY(DUEL.players[player & 1].hand[value])) != 0) {
                 Ov002_AddToCardList(player, HAND, value);
+            }
         }
     }
 }

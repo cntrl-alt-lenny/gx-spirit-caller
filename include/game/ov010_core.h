@@ -7,8 +7,8 @@
  *
  * The trees, texts and sprites are in /DataRoom. The table of scenes in main (gSceneTable) calls
  * the two scenes "tutorial" and "duel puzzle". Which rows can be seen comes from main:
- * Tutorial_ListShown goes by the chapter of the story, and for a text about a card by whether the player
- * has that card; Puzzle_ListShown goes by the player's level.
+ * Tutorial_ListShown goes by the chapter of the story, and for a text about a card by whether the
+ * player has that card; Puzzle_ListShown goes by the player's level.
  *
  * The parts for scroll bar, button, cursor, layers and title are also in overlay 15, the mail. The
  * overlay runs together with overlay 5, which has the tree and the list. */
@@ -240,6 +240,7 @@ extern int Ov010_FadePuzzlesOut(void);
 extern int Ov010_FinishPuzzles(void);
 
 /* Main */
+extern int GXx_GetMasterBrightness_(volatile u16 *value);
 /* CardText_SetVisible  shows or hides the card page */
 /* CardText_HasMore  is there more text? */
 /* CardText_TurnPage  turns the page */

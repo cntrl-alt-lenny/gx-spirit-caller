@@ -1,11 +1,11 @@
 #include "game/wireless_library.h"
 #include "ov004_wifi.h"
 
-void Ov004_HandleWhInitialized(WirelessReply *result) {
+void Ov004_HandleWhInitialized(WmEvent *event) {
     int error;
 
-    if (result->error != 0) {
-        Ov004_SetWhError(result->error);
+    if (event->head.error != 0) {
+        Ov004_SetWhError(event->head.error);
         Ov004_SetWhState(0xa);
         return;
     }

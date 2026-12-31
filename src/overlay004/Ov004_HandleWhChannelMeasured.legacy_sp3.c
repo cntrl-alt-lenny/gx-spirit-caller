@@ -1,24 +1,25 @@
 #include "game/ov004_strings.h"
 #include "ov004_wifi.h"
 
-void Ov004_HandleWhChannelMeasured(MeasureCallback *r) {
+void Ov004_HandleWhChannelMeasured(WmEvent *event) {
+    WmMeasureEvent *reading = &event->measure;
     u16 channel;
     int ret;
 
-    if (r->error != 0) {
-        Ov004_SetWhError(r->error);
+    if (reading->error != 0) {
+        Ov004_SetWhError(reading->error);
         Ov004_SetWhState(9);
         return;
     }
     if (gOv004_WhTrace != 0) {
-        gOv004_WhTrace(RADIO_LOG_BIT, gOv004_WhBusyRatioText, r->channel, r->load);
+        gOv004_WhTrace(RADIO_LOG_BIT, gOv004_WhBusyRatioText, reading->channel, reading->load);
     }
-    channel = r->channel;
-    if (gOv004_WhWork->lowestLoad > r->load) {
-        gOv004_WhWork->lowestLoad = r->load;
+    channel = reading->channel;
+    if (gOv004_WhWork->lowestLoad > reading->load) {
+        gOv004_WhWork->lowestLoad = reading->load;
         gOv004_WhWork->bestChannelMask = 1 << (channel - 1);
     } else {
-        if (gOv004_WhWork->lowestLoad == r->load) {
+        if (gOv004_WhWork->lowestLoad == reading->load) {
             gOv004_WhWork->bestChannelMask |= 1 << (channel - 1);
         }
     }
