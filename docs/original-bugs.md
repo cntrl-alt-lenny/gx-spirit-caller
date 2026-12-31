@@ -1641,6 +1641,34 @@ shows an extra load and one message, with no visible delay established.
 already requested it in the same frame. The sound is limited to one copy, so a queued first request uses the
 same slot as the second. No audible difference is known.
 
+**455. Long decimal constants always round up.** [`__str2dec`](../src/main/__str2dec.c) compares the 33rd
+character with the number 5, so even the character '0' makes it add one to the last digit kept.
+The [digits of two to the power minus 64](../src/main/data/gTwoPowMinus64Digits.c) have '0' there,
+and [those for minus 53](../src/main/data/gTwoExpMinus53Digits.c) have '2'.
+[`__two_exp`](../src/main/__two_exp.c) uses both strings. No wrong number on screen was found.
+
+**456. Decimal subtraction rounds the wrong way and takes one from the wrong place.**
+[`__dec2num`](../src/main/__dec2num.c) compares the distances from the input to two nearby numbers.
+When part of the smaller number falls beyond digit 32, [`__minus_dec`](../src/main/__minus_dec.c)
+subtracts an extra one for less than half a unit and none for more than half.
+For 0.1 the lower neighbour starts one place later, so the extra one comes off digit 2 instead of 32.
+No input from play was found that changes the final choice.
+
+**457. Two monsters credit Fiend Skull Dragon with destroying a linked Trap.**
+When [the field is checked again](../src/overlay002/Ov002_RecheckFieldEffects.c),
+[`Ov002_RecheckSlotLinks`](../src/overlay002/Ov002_RecheckSlotLinks.c) gives Fiend Skull Dragon's number
+even for Tyrant Dragon and Ancient Gear Engineer. This is a separate call from case 219.
+All three count as monsters in [the destruction check](../src/overlay002/Ov002_MarkLeavingSlots.c).
+No duel was found where the wrong number changes the outcome.
+
+**459. Sleep and power off use unset light settings after a failed read.**
+If [another request is busy](../src/main/PMi_ReadRegisterAsync.legacy.c),
+[`PM_GetBackLight`](../src/main/PM_GetBackLight.legacy.c) returns without setting either value.
+[Closing the lid](../src/main/Main_RunLoop.c) can lead to
+[`PM_GoSleepMode`](../src/main/PM_GoSleepMode.legacy.c), which puts both values into the sleep request.
+With the screens off, [the power-off routine](../src/main/PM_ForceToPowerOffAsync.legacy.c)
+also tests them to decide which lights to turn off. No failed read or wrong light state in play was proved.
+
 ## Only in USA and JPN
 
 **48. R in the pack shop makes the wrong pack free.** The shop keeps the ordered copies of each pack, and a
@@ -1769,6 +1797,14 @@ sound 58 (`SOUND_DECIDE`) again in the same frame. Pressing A leaves the sound t
 [EUR](../src/overlay003/Ov003_ChooseHand.c) omits the request in `Ov003_ChooseHand`. Because
 [`Sound_PreparePlaybackEntry`](../src/main/Sound_PreparePlaybackEntry.c) can suppress or replace a same-frame
 repeat, no audible effect is proved.
+
+**458. The status screen leaves seven tiles uncleared (USA and JPN).**
+[The status screen](../src/usa/overlay017/func_ov017_021b33c4.c) draws the points and spirit name
+in seven rows of 17 tiles but clears only 112, leaving the last seven tiles of the bottom row untouched
+by that clear. [Opening the closet](../src/usa/overlay017/Ov017_InitCloset.c) clears all video memory.
+[Closing a list](../src/usa/overlay017/Ov017_ReadMenuInput.c) redraws the status. Whether old lettering remains
+in those seven tiles is unknown.
+[EUR](../src/overlay017/Ov017_ShowStatus.c) clears all 119.
 
 ## Likely faults
 

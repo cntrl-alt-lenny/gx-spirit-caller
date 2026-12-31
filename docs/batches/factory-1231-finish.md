@@ -19,7 +19,7 @@ three-version gate passes and all GitHub checks are green.
   headers. Each says in one sentence where it differs from Europe.
 - **A difference between the versions** that was not known: four duel bonuses pay other amounts
   (`region-differences.md`).
-- **Faults of the original game:** 261 more cases in `docs/original-bugs.md` and `docs/original-card-bugs.md`.
+- **Faults of the original game:** 266 more cases in `docs/original-bugs.md` and `docs/original-card-bugs.md`.
 - **Dead files are gone:** ten sources that no build used, and headers that no file included.
 
 | | Before (`0ded9065aa`) | After |
