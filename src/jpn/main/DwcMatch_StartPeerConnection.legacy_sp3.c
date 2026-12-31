@@ -4,7 +4,7 @@
 #include "../game/dwc_match.h"
 
 extern unsigned int Dwc_GetRandomValue(unsigned int limit);
-/* Not from server_browser.h: it declares Gs_SendDatagram in another way than gs_sockets.h. */
+/* Not from server_browser.h: it declares Gs_SendDatagram in another way than datagrams.h. */
 struct GsServer;
 extern unsigned short GsServer_GetPrivatePort(struct GsServer *server); /* private port */
 extern int GsServer_GetPrivateAddress(struct GsServer *server);         /* private address */
