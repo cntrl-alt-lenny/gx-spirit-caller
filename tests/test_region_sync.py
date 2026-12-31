@@ -913,6 +913,7 @@ class TestPlan(unittest.TestCase):
         old, new = "src/usa/main/old.s", "src/usa/main/whole.c"
         member, inner = "int f(void) { return whole.next; } /* second */", frozenset({"second"})
         for reader, text, proven, kept in (("read.c", member, inner, False), ("read.c", member, frozenset(), True),
+                                           ("skipped.c", member, inner, True),
                                            ("read.c", "int f(void) { return second; }", inner, True),
                                            ("read.s", "f:\n    .word whole + 4\n", inner, True), (None, "", inner, True)):
             with self.subTest(reader=reader, text=text, proven=proven), tempfile.TemporaryDirectory() as d:
@@ -927,24 +928,26 @@ class TestPlan(unittest.TestCase):
                     (root / f"src/usa/main/{reader}").write_text(text, encoding="utf-8")
                 port = rs.Port("src/main/whole.c", "main", 0, new, {".data": (BASE + 8, BASE + 16)},
                                "Whole whole;\n", defines={"whole"})
-                good = rs.settle(root, [port], usa, {}, proven)
+                good = rs.settle(root, [port], usa, {}, proven, frozenset({"src/usa/main/read.c"}))
                 self.assertEqual((port.problems, len(good)),
                                  ([f"nobody would define second inside {new}"], 0) if kept else ([], 1))
 
     def test_a_label_that_a_staying_file_gets_from_a_header_is_missed(self):
         unit, reader, old = "src/main/whole.c", "src/usa/main/read.c", "src/usa/main/old.s"
-        for needs in (("second", 0), ("whole", 4)):
-            with self.subTest(needs=needs), tempfile.TemporaryDirectory() as d:
+        for needs, before, problem in ((("second", 0), ("second", 0), ["nobody would define second"]),
+                                       (("whole", 4), ("second", 0), []), (("whole", 4), ("whole", 4), []),
+                                       (("whole", 0), ("whole", 4), ["other references than before"])):
+            with self.subTest(needs=needs, before=before), tempfile.TemporaryDirectory() as d:
                 root = Path(d)
                 for path, text in ((unit, "int whole[2] = {1, 2};\n"), (reader, "int *f(void) { return CELL; }\n"),
                                    (old, "whole:\n    .word 1\nsecond:\n    .word 2\n")):
                     (root / path).parent.mkdir(parents=True, exist_ok=True)
                     (root / path).write_text(text, encoding="utf-8")
 
-                def compile_use(root, shadow, region, path, text, needs=needs):
+                def compile_use(root, shadow, region, path, text, needs=needs, before=before):
                     built = shadow / (path.replace("/", "_") + ".o")
                     shadow.mkdir(exist_ok=True)
-                    built.write_bytes(small_elf(code(1), "f", needs) if path == reader else
+                    built.write_bytes(small_elf(code(1), "f", before if shadow.name == "before" else needs) if path == reader else
                                       small_elf(struct.pack("<2I", 1, 2), "whole", None, ".data"))
                     return built
 
@@ -961,7 +964,7 @@ class TestPlan(unittest.TestCase):
                 plan = self.plan(root, eur, usa, compile_use, [proven])
                 self.assertEqual(len(plan["good"]), 1, [p.problems for p in plan["ports"]])
                 self.assertEqual([p.problems for p in plan["stays"]],
-                                 [["nobody would define second"] if needs[0] == "second" else []])
+                                 [problem])
 
     def test_plan_needs_both_the_restored_declaration_and_the_renamed_object(self):
         unit = "src/main/read.c"
