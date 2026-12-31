@@ -49,8 +49,11 @@ def member_of(text: str) -> str:
 def faults(source: str) -> list[str]:
     """What is wrong with one list, given as the text of its file."""
     code = re.sub(r"/\*.*?\*/", "", source, flags=re.DOTALL)
+    lines = [line for line in code.splitlines() if line.strip()]
+    if not lines:
+        return ["no file name"]
     found, seen = [], set()
-    for line in filter(None, code.splitlines()):
+    for line in lines:
         match = LINE.fullmatch(line)
         if not match:
             found.append(f"not one file name: {line}")
@@ -66,14 +69,18 @@ def faults(source: str) -> list[str]:
 
 class TestFileNameLists(unittest.TestCase):
     def test_every_list_keeps_the_rule(self):
+        checked = set()
         for block, lists in BLOCKS.items():
+            header = (LISTS / f"{block}_file_names.h").read_text(encoding="utf-8")
             for name in lists:
                 path = LISTS / f"{block}_{name}_names.inc"
                 with self.subTest(path=path.name):
                     source = path.read_text(encoding="utf-8")
                     self.assertTrue(source.startswith("/* "), "no comment says what the list is")
-                    self.assertIn("FILE_NAME(", source)
                     self.assertEqual(faults(source), [])
+                    self.assertIn(f'#include "game/{path.name}"', header)
+                checked.add(path)
+        self.assertEqual(checked, set(LISTS.glob("*_names.inc")))
 
     def test_a_wrong_line_is_found(self):
         for bad in (
@@ -82,6 +89,8 @@ class TestFileNameLists(unittest.TestCase):
             'FILE_NAME(e000301Model, "e0003_01_mdl.bin")',
             'FILE_NAME(a, "a.LZ5bg") FILE_NAME(b, "b.LZ5bg")',
             'FILE_NAME(a, "a.LZ5bg")\nFILE_NAME(a, "/other/a.LZ5bg")',
+            '',
+            '/* A list. */\n/* FILE_NAME(a, "a.LZ5bg") */\n',
         ):
             with self.subTest(bad=bad):
                 self.assertEqual(len(faults(bad)), 1)

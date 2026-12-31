@@ -2,8 +2,8 @@
  * padding. Used by gMonplaneModels, gMonplaneGuardModels and gMonplaneFloatAnimation.
  *
  * Each .inc file lists the names of one table. A member has the length of its text, so the lists
- * give both the type and the data. One struct holds them all: the compiler would pad and reorder
- * separate arrays. The symbol is that of the first name.
+ * give both the type and the data. One struct holds them all, which fixes their order and leaves
+ * no gaps. The symbol is that of the first name.
  *
  * A member is called after its file, with the ending turned into the ScriptModelData field that
  * takes it: .narc.LZ Archive, _mdl Model, _mdlanm Nodes, _matanm Colour, _texanm Matrix,

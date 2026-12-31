@@ -2,8 +2,11 @@
  * without padding. Used by gTrunkBackgrounds, gTrunkSprites and gRecipeListSprites.
  *
  * Each .inc file lists the names of one table. A member has the length of its text, so the lists
- * give both the type and the data. One struct holds them all: the compiler would pad and reorder
- * separate arrays. A member is called after its file. The symbol is that of the first name. */
+ * give both the type and the data. One struct holds them all, which fixes their order and leaves
+ * no gaps. The symbol is that of the first name.
+ *
+ * A member is called after its file, except cardPicture: its file is called "0000", so it has the
+ * name of its use, the card picture of the trunk and the recipe list. */
 #ifndef GAME_TRUNK_FILE_NAMES_H_
 #define GAME_TRUNK_FILE_NAMES_H_
 

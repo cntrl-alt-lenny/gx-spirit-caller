@@ -39,7 +39,7 @@ from pathlib import Path, PurePosixPath
 REGIONS = ("eur", "usa", "jpn")
 _MODULE = r"arm9(?:/[id]tcm|/overlays/ov\d{3})?"
 _CONFIG_RE = re.compile(rf"config/(eur|usa|jpn)/(?:({_MODULE})/(symbols|delinks|relocs)\.txt"
-                        r"|arm9/config\.yaml|proven_objects\.txt)", re.ASCII)
+                        r"|arm9/config\.yaml|(?:proven_objects|file_name_blocks)\.txt)", re.ASCII)
 _HEX = r"(0x[0-9a-f]{7,8})"  # 14 lines leave out the leading zero
 _SYMBOL_RE = re.compile(
     r"([\w.]+) kind:(?:(function)\((?:arm|thumb),size=0x[0-9a-f]+(?:,unknown)?\)|(label)\((?:arm|thumb)\)"
