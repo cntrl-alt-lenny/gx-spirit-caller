@@ -1124,9 +1124,10 @@ def differences(region: Region, objects: list, module: str, ranges: Ranges, buil
         wanted = {r[0] - start: r for r in region.relocs_in(module, start, end)}
         have = relocs.get(section, {})
         # What is_link_constant() reads of the original object: its functions and its bytes.
-        code = ObjectRelocs({}, {section: [(a - start, a - start + size, region.symbol_at.get((module, a), ""))
-                                           for a, size in region.functions.get(module, ()) if start <= a < end]},
-                            {section: [(0, bytes(original))]}, set(), {}, {})
+        inside = [(a - start, a - start + size, region.symbol_at.get((module, a), ""))
+                  for a, size in region.functions.get(module, ()) if start <= a < end]
+        code = ObjectRelocs({}, {section: inside}, {section: [(0, bytes(original))]}, set(), {}, {},
+                            executable={section} if inside else set())
         for at in sorted(set(wanted) | set(have)):
             if at not in wanted and is_link_constant(code, compiled, section, at):
                 for data in (image, original):
