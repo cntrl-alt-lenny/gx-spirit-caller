@@ -9,9 +9,8 @@ early, move everything behind them, and the ROM is still right. This check reads
 linker's own map from before those steps.
 
 For each symbol of `build/<region>/arm9.o.xMAP` that a `symbols.txt` of the region names,
-the linker's address must be one that `symbols.txt` gives that name. Symbols that only one
-of the two knows are not judged: the map has no labels of the assembler files, and
-`symbols.txt` has no names of the compiler. Where two overlays use one name, either
+the linker's address must be one that `symbols.txt` gives that name. A name that only one of
+the two has is not judged, such as a label within a C object or a local name of the compiler. Where two overlays use one name, either
 address counts. A map from an older link is not noticed; the gate builds first.
 
 Usage:

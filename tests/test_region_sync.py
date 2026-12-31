@@ -1845,11 +1845,11 @@ class TestWrite(unittest.TestCase):
             for module in ("main", "overlay001"):
                 file = Path(d) / f"src/usa/{module}/menu.cpp"
                 file.parent.mkdir(parents=True)
-                file.write_text("int id = 'HUD'; int at = HUD;\n", encoding="utf-8")
+                file.write_text("int id = 'HUD'; int tag = 'HUD\\0'; int gap = 'HUD '; int at = HUD;\n", encoding="utf-8")
             rs.write_plan(Path(d), "usa", {"main"}, plan)
             for module in ("main", "overlay001"):       # who uses the symbol follows its name, wherever it is
                 self.assertEqual((Path(d) / f"src/usa/{module}/menu.cpp").read_text(encoding="utf-8"),
-                                 "int id = 'HUD'; int at = Draw;\n")
+                                 "int id = 'HUD'; int tag = 'HUD\\0'; int gap = 'HUD '; int at = Draw;\n")
 
 
 class TestEntries(unittest.TestCase):

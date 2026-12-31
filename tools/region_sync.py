@@ -91,8 +91,8 @@ takes the place of include/game/x.h.
 A word that is no symbol but carries an EUR address (a type, a static name, a file name) gets
 the region's address, from the map or from the start of the file. That holds for each address in
 it. Overlays share addresses: a word that names an overlay (ov002_) means that one, and else the
-file's own module comes first; if several others have the address, they must agree. Without a
-place the file is refused. Comments stay whole. A name or address in them without a place here
+file's own module comes first; if several others have the address, they must agree. A short address
+(21a0004) in a comment always goes by the file's own module. Without a place the file is refused. Comments stay whole. A name or address in them without a place here
 is marked as EUR's, and a path leads to the region's file. The run lists each new comment that
 names a region or a path that is not there: a person has to read these.
 
@@ -806,8 +806,8 @@ class Names:
 # --------------------------------------------------------------------------- the text
 
 # Comments, strings and characters, and <game//x.h> after an include, where the slashes begin no comment.
-# Such a path has no space: `include < a && b > c` is a comparison.
-PIECES = re.compile(r"""(/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|(?<=include)[ \t]*<[^>\s]*>)""", re.S)
+# Such a path has no space, and include<T> without # is a template of C++.
+PIECES = re.compile(r"""(/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|(?:(?<=#include)|(?<=# include))[ \t]*<[^>\s]*>)""", re.S)
 REGION_NOTE = re.compile(r"\b(?:EUR|Europe|European|USA|American|JPN|Japan|Japanese)\b", re.I)
 SOURCE_PATH = re.compile(r"\bsrc/(?:(?:usa|jpn)/)?(?:main|overlay\d{3})/(?:\w+/)*\w+(?:\.\w+)*\.(?:cpp|c|s|h)\b")
 EXTERN = re.compile(r"^[ \t]*extern\b[^;{}]*;[ \t]*(?:(?:/\*[^\n]*?\*/|//[^\n]*)[ \t]*)?\n", re.M)
@@ -1019,7 +1019,7 @@ def follow_members(text: str, old: str, new: str) -> str:
     """
     records = {m[2]: re.findall(r"\w+|\S", m[1]) for m in RECORD.finditer(uncommented(new))}
     pieces = PIECES.split(text)
-    code = "\n".join([*pieces[::2], uncommented(new)])
+    code = re.sub(r"\b(?:const|volatile)\b", " ", "\n".join([*pieces[::2], uncommented(new)]))
     every, typed = {m[2]: set(WORD.findall(m[1])) for m in RECORD.finditer(code)}, defaultdict(set)
     for m in re.finditer(r"\b(\w+)(?=[\s*]+(\w+)\b)", code):
         typed[m[2]].add(m[1])
@@ -2643,7 +2643,7 @@ def substitute(text: str, renames: dict[str, str]) -> str:
 
     What stands between two apostrophes of an assembly comment (isn't x, it's y) is text, not a character.
     """
-    return "".join(p if i % 2 and (p.lstrip()[0] in '"<' or re.fullmatch(r"'(?:\S*|.{0,4})'", p))
+    return "".join(p if i % 2 and (p.lstrip()[0] in '"<' or re.fullmatch(r"'(?:\S*|(?:\\.|[^\\]){0,4})'", p))
                    else new_words(p, renames) for i, p in enumerate(PIECES.split(text)))
 
 

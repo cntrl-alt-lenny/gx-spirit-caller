@@ -418,6 +418,12 @@ class TestAddresses(SmallTree):
 
     def test_a_comparison_is_no_include(self):
         self.assertEqual(self.text("int f(void) { return to_include < Lost() && end > 0; }\n")[1], ["Lost"])
+        self.assertEqual(self.text("int f() { return include<Lost>(); }\n")[1], ["Lost"])
+
+    def test_a_field_behind_a_constant_pointer_is_that_of_its_record(self):
+        old = "typedef struct { int count; } T;\ntypedef struct { int count, size; } U;\n"
+        source = "int f(T *p) { return p->count; }\nint g(U *const p) { return p->count; }\n"
+        self.assertEqual(rs.follow_members(source, old, old.replace("count; } T", "size; } T")), source)
 
     def test_a_place_inside_the_file_counts_from_its_start(self):
         near = [(BASE + 0x100, BASE + 0x140, BASE + 0x200)]

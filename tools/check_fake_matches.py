@@ -466,7 +466,7 @@ def _volatile_names(statement: str, names: set[str]) -> list[str]:
         # Without its value, array sizes, parameters of a function pointer, or the block of an `if`.
         _, star, after = re.split(r"[=\[;]|\)\s*[({]", declarator)[0].rpartition("*")
         if _uses(after, names) if star else not names.isdisjoint(words):
-            found += _IDENT_RE.findall(after)[-1:]
+            found += _IDENT_RE.findall(after)[-1:] or words[-1:]  # the last word in `volatile int x(0)`
     return found
 
 
