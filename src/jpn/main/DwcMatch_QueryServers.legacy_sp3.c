@@ -1,15 +1,16 @@
+/* The same code as in Europe; only the record of the match is 8 bytes shorter here. */
+#include "../game/dwc_match_data.h"
+#include "../game/dwc_search.h"
+#include "../game/network_text.h"
+
 #include <nitro/os_format.h>
 
 #include "../game/dwc_match.h"
 
-extern int DwcMatch_FormatSearchFilter(char *buffer, int profileId, int players, int type);
 extern void GsBrowser_ClearServers(struct GsBrowser *browser);
 extern int GsBrowser_RequestServerListWithFlag80(struct GsBrowser *browser, int async,
                                                  int disconnectOnComplete, unsigned char *keys,
                                                  int numKeys, const char *filter, int maxServers);
-extern char gDwcMatchPidKey[]; /* "dwc_pid" */
-extern char gDwcMatchFilterFormat[]; /* "%s and (%s)" */
-extern char gDwcMatchPidFilterFormat[]; /* "%s = %u" */
 extern DwcMatchKey gDwcMatchKeys[];
 
 /* The standard keys asked for. */

@@ -1,6 +1,6 @@
 #include "ov004_wifi_task.h"
+#include "../game/wifi_data.h"
 
-extern int gWifiExchangeStarted;
 #define WIFI_TIME 144000                    /* 40 minutes, in frames */
 /* The values that ov003_core.h names */
 #define CONTROL_PLAYER 0                    /* gDuelPlayerControls: this console */

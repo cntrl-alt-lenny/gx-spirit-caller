@@ -1,3 +1,5 @@
+/* Differs from Europe: when a key scrolls the list by one row, that row is always marked to be
+ * loaded. In Europe it is not marked if the rows are already new for another reason. */
 #include "../game/ov006_core.h"
 
 #define HURRY_SECONDS 20                    /* from then on the clock makes a sound */

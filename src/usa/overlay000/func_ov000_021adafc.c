@@ -1,3 +1,4 @@
+/* Differs from Europe: the text of the window has 28 columns, in Europe 32. */
 #include <nitro/mi.h>
 
 #include "../game/ov000_story.h"

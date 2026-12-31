@@ -1,8 +1,11 @@
-extern int Link_GetKind(void);
-extern int Story_IsShadowDuel(void);
+/* Differs from Europe: the European game also returns 0 when gSharedState.duelType is 3. */
+#include "../game/card_text.h"
+#include "../game/story_events.h"
+#include "../game/scene2d.h"
 
-/* EUR also returns 0 here when the word at 0xb88 of the main state is 3. */
 int Duel_IsShadowDuel(void) {
-    if (Link_GetKind()) return 0;
+    if (Link_GetKind()) {
+        return 0;
+    }
     return Story_IsShadowDuel();
 }

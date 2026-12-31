@@ -1,6 +1,7 @@
+/* Differs from Europe: after the key left the scroll bar and the shown friend stay as they were, and
+ * there is no sound; Europe updates all three. The key right leaves the first row out while the
+ * cursor is at the top; Europe draws a row for each place. */
 #include "../game/ov016_core.h"
-
-extern char gOv016_PathRosterSitaBg[];
 
 /* Functions, not macros: the compiler orders the code differently otherwise. */
 static inline int getPlanes(void) {

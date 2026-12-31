@@ -1,8 +1,9 @@
+/* The same code as in Europe; only the record of the match is 8 bytes shorter here. */
+#include "../game/gs_sockets.h"
+#include "../game/peer_socket.h"
 #include "../game/dwc_match.h"
 
 extern unsigned int Dwc_GetRandomValue(unsigned int limit);
-extern int Gt2_GetSocketHandle(void *socket);
-extern unsigned short Gt2_GetLocalPort(void *socket);
 struct GsServer;
 extern unsigned short GsServer_GetPrivatePort(struct GsServer *server); /* private port */
 extern int GsServer_GetPrivateAddress(struct GsServer *server);         /* private address */
@@ -10,7 +11,6 @@ extern int GsServer_HasPrivateAddress(struct GsServer *server);         /* has i
 extern unsigned short GsServer_GetPort(struct GsServer *server);
 extern int GsServer_GetAddress(void *server);
 extern int GsBrowser_GetAddressForComparison(struct GsBrowser *browser); /* our public address */
-extern unsigned int SOC_GetHostID(void);
 
 /* Connects to the next peer. With `clientIndex` 0 this console chooses between a direct connection
  * and NAT negotiation with a new cookie. A server with a private address is reached directly if it
