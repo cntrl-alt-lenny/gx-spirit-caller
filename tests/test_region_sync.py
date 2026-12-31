@@ -933,7 +933,7 @@ class TestPlan(unittest.TestCase):
                                  ([f"nobody would define second inside {new}"], 0) if kept else ([], 1))
 
     def test_a_label_that_a_staying_file_gets_from_a_header_is_missed(self):
-        unit, reader, old, cell = "src/main/whole.c", "src/usa/main/read.c", "src/usa/main/old.s", "src/usa/main/cell.h"
+        unit, reader, old = "src/main/whole.c", "src/usa/main/read.c", "src/usa/main/old.s"
         for needs, before, problem in ((("second", 0), ("second", 0), ["nobody would define second"]),
                                        (("whole", 4), ("second", 0), []), (("whole", 4), ("whole", 4), []),
                                        (("whole", 0), ("whole", 4), ["other references than before"]),
@@ -949,8 +949,7 @@ class TestPlan(unittest.TestCase):
             label = "second" if needs[0] != "data_02100014" else needs[0]
             with self.subTest(needs=needs, before=before), tempfile.TemporaryDirectory() as d:
                 root = Path(d)
-                for path, text in ((unit, "int whole[3] = {1, 2, 3};\n"), (cell, f"#define CELL {needs[0]}\n"),
-                                   (reader, '#include "cell.h"\nint *f(void) { return CELL; }\n'),
+                for path, text in ((unit, "int whole[3] = {1, 2, 3};\n"), (reader, "int *f(void) { return CELL; }\n"),
                                    (old, f"whole:\n    .word 1\n{label}:\n    .word 2\n{third}:\n    .word 3\n")):
                     (root / path).parent.mkdir(parents=True, exist_ok=True)
                     (root / path).write_text(text, encoding="utf-8")

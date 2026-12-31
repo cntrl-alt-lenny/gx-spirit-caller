@@ -104,8 +104,8 @@ declarations lost from their old headers. The tool checks compiled section
 images of staying regional C and C++ files in scope. If it suppresses a new declaration to
 avoid a local conflict, it gives the declaration to proposed sources that need it
 and also checks consumers it finds outside the selected modules.
-A run for some modules also checks the files of the others that name, also through a
-header, something that a new C file covers without defining it.
+If a new C file covers a name without defining it, a run for some modules compiles the
+staying files of all of them, which takes as long as a run without --module.
 After refusals, restore regional prototypes for definitions that stay with other
 types and check the affected ports again. A private header can supply older field
 spellings if its record layout agrees, without changing that header.
@@ -154,7 +154,7 @@ from collections.abc import Callable, Iterable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field, replace
 from difflib import SequenceMatcher
-from functools import cache, lru_cache
+from functools import lru_cache
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -2553,10 +2553,6 @@ def make_plan(root: Path, region: str, modules: set[str], jobs: int, pending: Pa
             if i >= 0 and at < covered[module][i][1] and name not in covered[module][i][2]:
                 lost.add(name)
 
-        @cache
-        def names_lost(header: str) -> bool:
-            return not lost.isdisjoint(WORD.findall(updated(header) or ""))
-
         # Files of the region that stay as they are must still compile to the same with the new headers.
         stays = []
         for u, (m, r) in other.units.items():
@@ -2569,8 +2565,7 @@ def make_plan(root: Path, region: str, modules: set[str], jobs: int, pending: Pa
             seen = set()
             mine = reach_own(text, own, names, u.count("/") - 2) if selected else text
             new = reached_headers(u, mine, updated, seen)
-            if not selected and changed.isdisjoint(seen) and lost.isdisjoint(WORD.findall(mine)) and not any(
-                    map(names_lost, seen)):
+            if not selected and not lost and changed.isdisjoint(seen):      # only the compiler knows who uses a lost name
                 continue
             # A module left out gets the renames, also of types, and nothing else. Check exactly that text.
             old = substitute(reached_headers(u, text, on_disk), renames)
