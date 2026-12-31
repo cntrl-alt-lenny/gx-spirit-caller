@@ -1,3 +1,4 @@
+/* Choosing a coin with the touch screen plays a sound. It does not in the European version. */
 #include "../game/ov003_core.h"
 
 #define WIFI_TIME (10 * 60)         /* frames */

@@ -1,28 +1,35 @@
-/* Ov002_CommandLoseDuel: handle the command that ends the duel because one player has lost. */
-#include "../game/ov002_duel.h"
+/* Unlike the European version, this one does not copy the result to DUEL_INFO.result here. */
+#include "../game/ov002_command.h"
+#include "../game/ov002_screen.h"
+#include "../game/ov002_turn.h"
 
-struct State { u16 flags, code; char pad[0x808]; int active, state; };
-struct Battle { int field0, side; };
-extern struct State gOv002_CommandQueue;
-extern struct Battle gOv002_DuelInfo;
-extern int Ov002_StartScreenCommand(int a, int b, int c, int d);
-extern int Ov002_IsScreenCommandBusy(int arg);
+/* The result that Ov002_EndDuelWithPlayerLoss sends. */
+enum { RESULT_PLAYER_LOSS = 11 };
+
+#include "../game/ov002_screen_command.h"
+
+/* COMMAND.a is the reason, RESULT_... It is stored as the result of the other player, who wins. */
 void Ov002_CommandLoseDuel(void) {
-    int player = (gOv002_CommandQueue.flags & 0x8000) ? 1 : 0;
-    int code = gOv002_CommandQueue.code;
-    switch (gOv002_CommandQueue.state) {
+    int loser = COMMAND_PLAYER;
+    int result = COMMAND.a;
+
+    switch (COMMAND_QUEUE.step) {
     case 0:
-        if (code != 0xb) Ov002_StartScreenCommand(0x30, player, code, 0);
-        Ov002_StartScreenCommand(0xd, player, 0, 0);
-        gOv002_CommandQueue.state++;
+        if (result != RESULT_PLAYER_LOSS) {
+            Ov002_StartScreenCommand(SCREEN_SURRENDER, loser, result, 0);
+        }
+        Ov002_StartScreenCommand(SCREEN_SET_LIFE, loser, 0, 0);
+        COMMAND_QUEUE.step++;
         break;
     case 1:
-        if (code != 0xb && Ov002_IsScreenCommandBusy(0x30) != 0) return;
-        gOv002_Duel.players[player & 1].lifePoints = 0;
-        gOv002_Duel.players[(1 - player) & 1].result = code;
-        gOv002_Duel.over = 1;
-        gOv002_Duel.winner = player == gOv002_DuelInfo.side ? 2 : 1;
-        gOv002_CommandQueue.active = 0;
+        if (result != RESULT_PLAYER_LOSS && Ov002_IsScreenCommandBusy(SCREEN_SURRENDER) != 0) {
+            return;
+        }
+        DUEL.players[loser & 1].lifePoints = 0;
+        DUEL.players[(1 - loser) & 1].result = result;
+        DUEL.over = 1;
+        DUEL.winner = loser == DUEL_INFO.localPlayer ? WIN_OTHER : WIN_LOCAL;
+        COMMAND_QUEUE.active = 0;
         break;
     }
 }

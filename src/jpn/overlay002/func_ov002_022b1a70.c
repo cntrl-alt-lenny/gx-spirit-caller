@@ -1,18 +1,17 @@
-#include "game/ov002_rewards.h"
-#include "../game/save.h"
+/* For the second row of a line, the row before it is compared with what is shown. The European
+ * version compares the second row itself. */
+#include "game/ov002_result_digit.h"
+#include "../game/ov002_strings.h"
+#include "../game/ov002_rewards.h"
 #include "../game/scene2d.h"
 #include <nitro/mi.h>
 #include <runtime/stdio.h>
 #include <nitro/g2.h>
 
-typedef struct { char bytes[3]; } Digit;    /* one two-byte character */
-
-extern const char gOv002_ResultRateFormat[];
-extern const Digit gOv002_ResultZeroDigits;
+/* Only the first character is copied. An array view changes the loads. */
+extern const Ov002ResultDigit gOv002_ResultZeroDigits;
 
 extern unsigned int Duel_GetBaseResultAmount(int i);
-extern int Ov002_IsNewDuelBonus(int bonus);
-extern int Ov002_GetResultAmount(Ov002Rewards *p, int kind);
 
 #define SPIRIT ((gSave.looks & LOOKS_SPIRIT) >> 20)
 
@@ -23,7 +22,7 @@ int Ov002_DrawResultRow(Ov002Rewards *rewards, int row, int line) {
     int used = 1;
     int palette;
     char *dst;
-    Digit digit;
+    Ov002ResultDigit digit;
     char rateText[256];
     char amountText[256];
 

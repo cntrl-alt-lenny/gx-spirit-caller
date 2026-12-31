@@ -1,56 +1,50 @@
-#include "../game/ov002_duel.h"
+/* Unlike the European version, this one does not copy a win on time (result 9) to
+ * DUEL_INFO.result here. */
+#include "../game/ov002_turn.h"
+#include "game/card_ids.h"
+#include "../game/ov002_queue.h"
+#include "../game/ov002_slot_stats.h"
 
-struct Ctx {
-    int f0;
-    int f4;
-};
+extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effectKey,
+        int kindAndParameter,
+        unsigned short value);
 
-extern struct Ctx gOv002_DuelInfo;
-
-extern void Ov002_EndDuelWithPlayerLoss(int arg0);
-extern int Ov002_GetSlotCardId(int player, int idx);
-extern void Ov002_QueueCommand(u16 a0, u16 a1, u16 a2, u16 a3);
-extern int Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
-
-static inline void Sweep(int player)
-{
+static inline void Sweep(int player) {
     int i;
-    if (gOv002_Duel.players[player & 1].handCount == 0) {
-        for (i = 0; i <= 4; i++) {
-            if (gOv002_Duel.players[player & 1].slots[i].active != 0 &&
-                Ov002_GetSlotCardId(player, i) == 0x1740) {
+    if (DUEL.players[player & 1].handCount == 0) {
+        for (i = 0; i <= LAST_MONSTER_SLOT; i++) {
+            if (SLOT(player, i).faceUp != 0 && Ov002_GetSlotCardId(player, i) == 0x1740) {
                 Ov002_QueueAddSlotEffect(player, i, 0x1740, 1, 0);
             }
         }
     }
 }
 
-int Ov002_FinishTurn(void)
-{
-    int side = gOv002_Duel.turnPlayer;
+int Ov002_FinishTurn(void) {
+    int side = DUEL.turnPlayer;
     int winner;
 
-    switch (gOv002_Duel.stepState) {
+    switch (DUEL.stepState) {
     case 0:
-        Ov002_QueueCommand((side ? 0x8000 : 0) | 3, 0, 0, 0);
-        gOv002_Duel.stepState++;
+        Ov002_QueueCommand((side ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_CLEAR_TURN_FLAGS, 0, 0, 0);
+        DUEL.stepState++;
         return 0;
     case 1:
         Sweep(1 - side);
-        gOv002_Duel.stepState++;
+        DUEL.stepState++;
     case 2:
-        if (gOv002_Duel.duelKind == 3) {
+        if (DUEL.duelKind == PUZZLE_DUEL) {
             Ov002_EndDuelWithPlayerLoss(side);
-        } else if (gOv002_Duel.turnCount == gOv002_Duel.timeUpTurn + 3 &&
-                   gOv002_Duel.players[side & 1].lifePoints != gOv002_Duel.players[(1 - side) & 1].lifePoints) {
-            winner = gOv002_Duel.players[1].lifePoints > gOv002_Duel.players[0].lifePoints ? 1 : 0;
-            gOv002_Duel.winner = winner == gOv002_DuelInfo.f4 ? 1 : 2;
-            gOv002_Duel.players[winner & 1].result = 9;
-            gOv002_Duel.over = 1;
+        } else if (DUEL.turnCount == DUEL.timeUpTurn + 3 &&
+                   DUEL.players[side & 1].lifePoints != DUEL.players[(1 - side) & 1].lifePoints) {
+            winner = DUEL.players[1].lifePoints > DUEL.players[0].lifePoints ? 1 : 0;
+            DUEL.winner = winner == DUEL_INFO.localPlayer ? 1 : 2;
+            DUEL.players[winner & 1].result = 9;
+            DUEL.over = 1;
         } else {
-            Ov002_QueueCommand((side ? 0x8000 : 0) | 4, 0, 0, 0);
+            Ov002_QueueCommand((side ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_CHANGE_TURN, 0, 0, 0);
         }
-        gOv002_Duel.stepState++;
+        DUEL.stepState++;
         return 0;
     }
     return 0;

@@ -1,12 +1,14 @@
+/* Draws the same as the European version. Here the tile is also set for the turn plate, where it is
+ * replaced before use. */
+#include "../game/ov002_oam.h"
 #include "../game/scene2d.h"
-#include "game/ov002_status.h"
+#include "../game/ov002_status.h"
 #include "../game/ov002_turn.h"
 
 #define SHAPE_MASK 0xfe00ff00               /* everything but the position */
 #define TILE_MASK 0x3ff
 #define SIZE_MASK 0xc000c000
 
-extern char gOv002_DuelSpriteOamManager[];
 extern int rand(void);
 
 /* Draw both portraits, which shake at the start of some changes of the life points, then the turn
@@ -34,7 +36,7 @@ void Ov002_DrawPortraitsAndTurn(Ov002StatusPanel *status) {
             if (hasMark) {
                 extra.attr = ATTR01_16X16 | ATTR01_256_COLOURS | ATTR01_Y(1) | ATTR01_X(x);
                 extra.tile = 0x19c;
-                NNS_G2dEntryOamManagerOam(gOv002_DuelSpriteOamManager, &extra, 1);
+                NNS_G2dEntryOamManagerOam(&gOv002_DuelSpriteOamManager, &extra, 1);
             }
         }
         if (status->changeTimer > LIFE_COUNT_START && status->change[i] != 0 &&
@@ -42,7 +44,7 @@ void Ov002_DrawPortraitsAndTurn(Ov002StatusPanel *status) {
             x += rand() % 5 - 2;
         }
         sprite.attr = ATTR01_X(x) | ((sprite.attr & SHAPE_MASK) | ATTR01_Y(1));
-        NNS_G2dEntryOamManagerOam(gOv002_DuelSpriteOamManager, &sprite, 1);
+        NNS_G2dEntryOamManagerOam(&gOv002_DuelSpriteOamManager, &sprite, 1);
     }
     if (status->turnPlayer < 0) {
         return;
@@ -80,7 +82,7 @@ void Ov002_DrawPortraitsAndTurn(Ov002StatusPanel *status) {
     sprite.tile = ATTR2_PRIORITY(1);
     digitX -= 15;
     if (turn != 0) {
-        manager = gOv002_DuelSpriteOamManager;
+        manager = &gOv002_DuelSpriteOamManager;
         do {
             int offset = 0x2400 + (turn % 10) * 64;
 
@@ -98,9 +100,9 @@ void Ov002_DrawPortraitsAndTurn(Ov002StatusPanel *status) {
     sprite.attr &= ~ATTR01_256_COLOURS;
     sprite.tile &= ~TILE_MASK;
     sprite.attr = (sprite.attr & SHAPE_MASK) | ATTR01_Y(18) | ATTR01_X(plateX);
-    NNS_G2dEntryOamManagerOam(gOv002_DuelSpriteOamManager, &sprite, 1);
+    NNS_G2dEntryOamManagerOam(&gOv002_DuelSpriteOamManager, &sprite, 1);
     sprite.attr = (sprite.attr & SHAPE_MASK) | ATTR01_X(plateX);
-    NNS_G2dEntryOamManagerOam(gOv002_DuelSpriteOamManager, &sprite, 1);
+    NNS_G2dEntryOamManagerOam(&gOv002_DuelSpriteOamManager, &sprite, 1);
     if ((status->playerScale > 128) ^ (status->turnPlayer == DUEL_INFO.localPlayer)) {
         OBJ_PALETTE(15)[15] = 0x7a6e;
         OBJ_PALETTE(15)[14] = 0x69c9;
