@@ -838,7 +838,7 @@ extern void Ov004_HandleWhParentMpEnded(WirelessReply *result);
 extern int Ov004_EndWhParentMp(void);
 extern int Ov004_EndWhParentKeySharing(void);
 extern int Ov004_StartWhKeySharing(void);
-extern void Ov004_HandleWhMpEvent(WmEventHeader *notice);
+extern void Ov004_HandleWhMpEvent(WmPacketEvent *notice);
 extern int Ov004_StartWhMp(void);
 extern void Ov004_HandleWhParentEvent(union WmEvent *event);
 extern int Ov004_StartWhParent(void);
