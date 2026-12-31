@@ -46,12 +46,11 @@ int Ov009_GetKeyCode(Keypad *keypad) {
             case 3:
                 return KEY_CODE_RIGHT;
             }
-            goto noKey;
+            break;
         }
         }
     }
 
-noKey:
     keypad->besideKeys = 1;
     return KEY_CODE_NONE;
 }

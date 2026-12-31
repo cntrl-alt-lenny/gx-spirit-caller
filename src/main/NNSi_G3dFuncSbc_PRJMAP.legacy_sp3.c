@@ -68,10 +68,11 @@ void NNSi_G3dFuncSbc_PRJMAP(G3dRenderState *state) {
         if (!skip) {
             /* The material's own effect matrix. */
             unsigned char *materials = state->materials;
-            unsigned char *entries =
-                materials + 4 + ((G3dMaterialSet *)materials)->materials.entriesOffset;
-            G3dMaterial *material = (G3dMaterial *)(materials + *(unsigned int *)(entries +
-                ((G3dDictEntries *)entries)->entrySize * state->pc[1] + 4));
+            unsigned int offset = ((G3dMaterialSet *)materials)->materials.entriesOffset;
+            unsigned char *dict = (unsigned char *)&((G3dMaterialSet *)materials)->materials;
+            G3dDictEntries *entries = (G3dDictEntries *)(dict + offset);
+            unsigned char *entry = entries->data + entries->entrySize * state->pc[1];
+            G3dMaterial *material = (G3dMaterial *)(materials + *(unsigned int *)entry);
             unsigned short flags = material->flags;
 
             if (flags & G3D_MAT_EFFECT_MTX) {

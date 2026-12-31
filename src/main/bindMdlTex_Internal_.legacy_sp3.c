@@ -20,10 +20,9 @@ void bindMdlTex_Internal_(G3dMaterialSet *materials, G3dBindList *list, G3dTex *
     for (i = 0; i < list->count; i++) {
         unsigned short offset = materials->materials.entriesOffset;
         G3dDictEntries *entries = (G3dDictEntries *)((char *)&materials->materials + offset);
-        char *entry = (char *)entries + entries->entrySize * numbers[i];
+        unsigned char *entry = entries->data + entries->entrySize * numbers[i];
         unsigned int width, height;
-        G3dMaterial *material =
-            (G3dMaterial *)((char *)materials + *(unsigned int *)(entry + 4));
+        G3dMaterial *material = (G3dMaterial *)((char *)materials + *(unsigned int *)entry);
 
         material->texImageParam |= data->texImageParam + address;
         width = data->size & 0x7ff;
