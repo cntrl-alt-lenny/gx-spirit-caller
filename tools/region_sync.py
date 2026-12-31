@@ -1628,11 +1628,13 @@ def check_paths(ports: list[Port]) -> None:
             port.problems.append("another port has the same path")
 
 
-def settle(root: Path, ports: list[Port], region: Region, renames: dict[str, str]) -> list[Port]:
+def settle(root: Path, ports: list[Port], region: Region, renames: dict[str, str],
+           inner: frozenset[str] = frozenset()) -> list[Port]:
     """Keep ports that replace whole entries and define every name still needed.
 
     A name inside the entry of a file is defined only if that file says so; dsd defines the rest itself.
     So a port may not take a name that its holder lacks, nor hold a name that it lacks and others take.
+    `inner` are the labels inside proven objects.
     """
     known_words: dict[tuple[str, bool], set[str]] = {}
     check_paths(ports)
@@ -1720,15 +1722,18 @@ def settle(root: Path, ports: list[Port], region: Region, renames: dict[str, str
             return sorted(out)
 
         bad = 0
-        # A gap or a staying reader still needs the original name. A replacement
+        # A gap or a staying listing still needs the original name. A replacement
         # has passed differences(), so its actual relocations tell us what it needs.
+        # A staying C file may reach a label inside a proven object from its base, as check_references.py
+        # accepts. Then only its text tells whether it needs the name.
         # Repeat after every rejection: an old reader can come back.
         used = {name for p in good for name in p.refers}
         for unit in stays:
             used.update(words(unit, False))
         for port in good:
             for name in interior.get(port.target, ()):
-                if name in used or any(holder(site) not in ported for site in readers[name]):
+                if name in used or any(unit not in ported and not (
+                        name in inner and unit and unit.endswith((".c", ".cpp"))) for unit in map(holder, readers[name])):
                     port.problems.append(f"nobody would define {name} inside {port.target}")
                     bad += 1
                     break
@@ -2482,7 +2487,7 @@ def make_plan(root: Path, region: str, modules: set[str], jobs: int, pending: Pa
         def settled() -> tuple[list[Port], str | None]:
             """Repeat while a gap or a block of file names, which need all the planned entries, refuses a file."""
             while True:
-                good = settle(root, ports, other, renames)
+                good = settle(root, ports, other, renames, frozenset(n for o in objects for n in o.labels))
                 check_gaps(good)
                 listed = None if any(p.problems for p in good) else list_names(root, names, good, renames, shadow)
                 if not any(p.problems for p in good):
