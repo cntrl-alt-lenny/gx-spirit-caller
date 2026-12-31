@@ -105,7 +105,8 @@ images of staying regional C and C++ files in scope. If it suppresses a new decl
 avoid a local conflict, it gives the declaration to proposed sources that need it
 and also checks consumers it finds outside the selected modules.
 If a new C file covers a name without defining it, a run for some modules compiles the
-staying files of all of them, which takes as long as a run without --module.
+staying files of all of them, which takes as long as a run without --module. The files
+that all versions share (libs/) are compiled then too, but never changed.
 After refusals, restore regional prototypes for definitions that stay with other
 types and check the affected ports again. A private header can supply older field
 spellings if its record layout agrees, without changing that header.
@@ -1084,6 +1085,8 @@ def compile_unit(root: Path, shadow: Path, region: str, path: str, text: str) ->
     built.unlink(missing_ok=True)
     version, language = next(v for suffix, v in tiers.items() if path.endswith(suffix))
     includes = [root / "include", *(p for p in sorted((root / "libs").glob("*/include")))]
+    if path.startswith("libs/"):
+        includes.append((root / path).parent)       # the shadow tree has no headers beside a library file
     command = [*shlex.split(os.environ.get("WINE", "")), str(root / "tools/mwccarm" / version / "mwccarm.exe"),
                *flags, *(x for i in includes for x in ("-i", str(i))), language, "-d", region,
                "-c", str(source), "-o", str(built)]
@@ -2604,10 +2607,26 @@ def make_plan(root: Path, region: str, modules: set[str], jobs: int, pending: Pa
                 port.problems.append("other bytes than before")
             elif aims(both[0], {}) != aims(both[1], renames):
                 port.problems.append("other references than before")
-            elif needs := sorted(lost & {r.target for rows in read_object(both[0]).relocs.values() for r in rows.values()}):
+            else:
+                needs_no_lost_name(port, both[0])
+
+        def needs_no_lost_name(port: Port, built: Path) -> None:
+            if needs := sorted(lost & {r.target for rows in read_object(built).relocs.values() for r in rows.values()}):
                 port.problems.append(f"nobody would define {needs[0]}")
 
+        def shared_reader(port: Port) -> None:
+            built = compile_unit(root, shadow, region, port.source, port.text)
+            if isinstance(built, str):
+                port.problems.append(built)
+            else:
+                needs_no_lost_name(port, built)
+
+        # The files that all versions share stay as they are, but they too can need a lost name.
+        shared_files = [Port(u, m, 0, u, r, on_disk(u)) for u, (m, r) in other.units.items() if lost and u not in gone
+                        and not u.startswith(f"src/{region}/") and u.endswith((".c", ".cpp"))]
         list(pool.map(unchanged, stays))
+        list(pool.map(shared_reader, shared_files))
+        stays += [p for p in shared_files if p.problems]
     left = other.units.keys() - gone
     written = headers.keys() | {p.target for p in good}
     moved = {p.source: p.target for p in good}

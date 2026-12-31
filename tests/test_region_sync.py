@@ -933,7 +933,7 @@ class TestPlan(unittest.TestCase):
                                  ([f"nobody would define second inside {new}"], 0) if kept else ([], 1))
 
     def test_a_label_that_a_staying_file_gets_from_a_header_is_missed(self):
-        unit, reader, old = "src/main/whole.c", "src/usa/main/read.c", "src/usa/main/old.s"
+        unit, old = "src/main/whole.c", "src/usa/main/old.s"
         for needs, before, problem in ((("second", 0), ("second", 0), ["nobody would define second"]),
                                        (("whole", 4), ("second", 0), []), (("whole", 4), ("whole", 4), []),
                                        (("whole", 0), ("whole", 4), ["other references than before"]),
@@ -942,8 +942,11 @@ class TestPlan(unittest.TestCase):
                                        # The base of the proven object can lie inside the new file.
                                        (("data_02100014", 4), ("data_02100014", 4), ["nobody would define data_02100014"]),
                                        # A reader in a module left out can reach another variable from the lost name.
-                                       (("data_02100014", -4), ("data_02100014", -4), ["nobody would define data_02100014"])):
+                                       (("data_02100014", -4), ("data_02100014", -4), ["nobody would define data_02100014"]),
+                                       # So can a file that all versions share.
+                                       (("data_02100014", -4), None, ["nobody would define data_02100014"])):
             other = needs[1] < 0
+            reader = "src/usa/main/read.c" if before else "libs/nitro/read.c"
             inner = needs[0] == "data_02100014" and needs[1] != 0
             third = "third" if inner and not other else "data_02100018"
             label = "second" if needs[0] != "data_02100014" else needs[0]
@@ -957,7 +960,7 @@ class TestPlan(unittest.TestCase):
                 def compile_use(root, shadow, region, path, text, needs=needs, before=before):
                     built = shadow / (path.replace("/", "_") + ".o")
                     shadow.mkdir(exist_ok=True)
-                    built.write_bytes(small_elf(code(1), "f", before if shadow.name == "before" else needs) if path == reader else
+                    built.write_bytes(small_elf(code(1), "f", before if shadow.name == "before" else needs) if path.endswith("read.c") else
                                       small_elf(struct.pack("<3I", 1, 2, 3), "whole", None, ".data"))
                     return built
 
