@@ -31,7 +31,9 @@ int Ov002_GetDirectAttackEffectMode(int player, int slot, int includeOwn) {
         u32 flags = FLAGS(row, slot);
         u32 faceUp = ACTIVE(row, slot);
         if (EFFECT_ACTIVE(faceUp, flags)) {
-            if (*(int *)((char *)gOv002_Duel_SlotCounter + row + offset) != 0) return 0;
+            if (*(int *)((char *)gOv002_Duel_SlotCounter + row + offset) != 0) {
+                return 0;
+            }
         }
     }
     if (Ov002_SlotHasEffect(player, PLAYER_EFFECTS, DIFFUSION_WAVE_MOTION) != 0) return 0;
