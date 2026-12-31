@@ -50,7 +50,9 @@ How it finds counterparts:
      proven object. Unclaimed .rodata can be ignored if unused. Check known global definitions
      in claimed sections against their addresses, ignoring the low bit for code. A data-only
      file must define its recorded names except for unused inner data placeholders or
-     ambiguous labels, and inner names whose original readers all port without using them.
+     ambiguous labels, and inner names whose original readers all port without using them. Inside
+     a proven object a C reader of the chosen modules may also stay, if neither its text nor its
+     object has the name.
      An unused label inside a relocated pointer also needs no definition. If a
      private object needs a global label, compile and check the new definition too.
      Check again after refusals. Keep names at the start and aliases. EUR assembly can
@@ -1016,12 +1018,13 @@ def follow_members(text: str, old: str, new: str) -> str:
 
     `old` and `new` are the headers it includes, before and after. A variable whose name also stands in a
     declaration with another record that has the old field stays as it is. That search goes by a pattern and can
-    miss a declaration. The caller's comparison is the safeguard: a field taken for one of another record is
-    unknown to the compiler or lies elsewhere, so the bytes differ and the file is refused.
+    miss a declaration. The caller's comparison of the bytes and of what they refer to is the safeguard: a field
+    taken for one of another record is mostly unknown to the compiler or lies elsewhere. It does not see a wrong
+    name that leaves the code as it is, as in `sizeof p->count`.
     """
     records = {m[2]: re.findall(r"\w+|\S", m[1]) for m in RECORD.finditer(uncommented(new))}
     pieces = PIECES.split(text)
-    code = re.sub(r"\b(?:const|volatile)\b", " ", "\n".join([*pieces[::2], uncommented(new)]))
+    code = re.sub(r"\b(?:const|volatile|restrict)\b", " ", "\n".join([*pieces[::2], uncommented(new)]))
     every, typed = {m[2]: set(WORD.findall(m[1])) for m in RECORD.finditer(code)}, defaultdict(set)
     for m in re.finditer(r"\b(\w+)(?=[\s*]+(\w+)\b)", code):
         typed[m[2]].add(m[1])
@@ -1629,12 +1632,12 @@ def check_paths(ports: list[Port]) -> None:
 
 
 def settle(root: Path, ports: list[Port], region: Region, renames: dict[str, str],
-           inner: frozenset[str] = frozenset()) -> list[Port]:
+           inner: frozenset[str] = frozenset(), checked: frozenset[str] = frozenset()) -> list[Port]:
     """Keep ports that replace whole entries and define every name still needed.
 
     A name inside the entry of a file is defined only if that file says so; dsd defines the rest itself.
     So a port may not take a name that its holder lacks, nor hold a name that it lacks and others take.
-    `inner` are the labels inside proven objects.
+    `inner` are the labels inside proven objects, `checked` the C files that the caller compiles if they stay.
     """
     known_words: dict[tuple[str, bool], set[str]] = {}
     check_paths(ports)
@@ -1732,8 +1735,8 @@ def settle(root: Path, ports: list[Port], region: Region, renames: dict[str, str
             used.update(words(unit, False))
         for port in good:
             for name in interior.get(port.target, ()):
-                if name in used or any(unit not in ported and not (
-                        name in inner and unit and unit.endswith((".c", ".cpp"))) for unit in map(holder, readers[name])):
+                if name in used or any(unit not in ported and not (name in inner and unit in checked)
+                                       for unit in map(holder, readers[name])):
                     port.problems.append(f"nobody would define {name} inside {port.target}")
                     bad += 1
                     break
@@ -2487,7 +2490,9 @@ def make_plan(root: Path, region: str, modules: set[str], jobs: int, pending: Pa
         def settled() -> tuple[list[Port], str | None]:
             """Repeat while a gap or a block of file names, which need all the planned entries, refuses a file."""
             while True:
-                good = settle(root, ports, other, renames, frozenset(n for o in objects for n in o.labels))
+                good = settle(root, ports, other, renames, frozenset(n for o in objects for n in o.labels),
+                              frozenset(u for u, (m, _) in other.units.items() if u.startswith(f"src/{region}/")
+                                        and u.endswith((".c", ".cpp")) and (not modules or m in modules)))
                 check_gaps(good)
                 listed = None if any(p.problems for p in good) else list_names(root, names, good, renames, shadow)
                 if not any(p.problems for p in good):
@@ -2555,6 +2560,20 @@ def make_plan(root: Path, region: str, modules: set[str], jobs: int, pending: Pa
             copy.parent.mkdir(parents=True, exist_ok=True)
             copy.write_bytes(path.read_bytes())
 
+        # A header can bring in a label that the text does not name.
+        lost = {n for o in objects for n in o.labels if (at := other.address_of.get(n)) and any(
+            p.module == at[0] and not p.source.endswith(".s") and n not in p.defines
+            and any(a <= at[1] < b for a, b in p.ranges.values()) for p in good)}
+
+        def aims(built: Path) -> dict[tuple[str, int], tuple]:
+            """Where the references lead: a header can turn a label into a base and an offset."""
+            out = {}
+            for section, rows in read_object(built).relocs.items():
+                for at, ref in rows.items():
+                    module, start = other.address_of.get(renames.get(ref.target, ref.target), (ref.target, 0))
+                    out[section, at] = ref.type, module, start + ref.addend
+            return out
+
         def unchanged(port: Port) -> None:
             text = (root / port.source).read_text(encoding="utf-8")
             both = [compile_unit(root, shadow, region, port.source, port.text),
@@ -2569,6 +2588,10 @@ def make_plan(root: Path, region: str, modules: set[str], jobs: int, pending: Pa
                 port.problems.append(both[0])
             elif isinstance(both[1], str) or read_built(both[0]).images != read_built(both[1]).images:
                 port.problems.append("other bytes than before")
+            elif aims(both[0]) != aims(both[1]):
+                port.problems.append("other references than before")
+            elif needs := sorted(lost & {r.target for rows in read_object(both[0]).relocs.values() for r in rows.values()}):
+                port.problems.append(f"nobody would define {needs[0]}")
 
         list(pool.map(unchanged, stays))
     left = other.units.keys() - gone
