@@ -7,7 +7,6 @@
 int Ov002_ResolveShadowOfEyes(Ov002Effect *effect) {
     int target;
     int player, slot;
-    int row;
 
     if (effect->effectNegated) {
         return 0;
@@ -18,13 +17,10 @@ int Ov002_ResolveShadowOfEyes(Ov002Effect *effect) {
         player = target & 0xff;
         slot = ((u16)target >> 8) & 0xff;
 
-        row = PLAYER_OFFSET(player);
-
-        /* Keep the byte offset for battlePosition to match the indexed load. */
-        if (*(u16 *)((char *)gOv002_Duel_BattlePosition + row + SLOT_OFFSET(slot)) == 0) {
+        if (SLOT(player, slot).battlePosition == 0) {
             return 0;
         }
-        if (ACTIVE(row, slot) != 0) {
+        if (SLOT(player, slot).active != 0) {
             return 0;
         }
 

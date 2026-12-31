@@ -6,15 +6,13 @@
 void Ov002_CommandCancelBattleDamage(void) {
     int player = COMMAND_PLAYER;
     int i;
-    char *cursor = (char *)&BATTLE;
 
-    for (i = 0; i < 2; i++, cursor += sizeof(Ov002BattleDamage)) {
-        if (player == ((Ov002Battle *)cursor)->damage[0].target) {
+    for (i = 0; i < 2; i++) {
+        if (player == BATTLE.damage[i].target) {
             gOv002_BattleDamage[i].amount = 0;
-            goto done;
+            break;
         }
     }
-done:
     Ov002_StartScreenCommand(15, 0, 0, 0);
     COMMAND_QUEUE.active = 0;
 }

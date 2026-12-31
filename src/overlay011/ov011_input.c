@@ -191,30 +191,30 @@ void Ov011_ReadInput(void) {
                 }
                 keys = gKeys.held;
                 if (keys & KEY_UP) {
-                    map->targetY -= KEY_SPEED;
+                    map->target.y -= KEY_SPEED;
                     map->keyScrollY = -KEY_SPEED;
                     timerY = KEY_FRAMES;
                 } else if (keys & KEY_DOWN) {
-                    map->targetY += KEY_SPEED;
+                    map->target.y += KEY_SPEED;
                     map->keyScrollY = KEY_SPEED;
                     timerY = KEY_FRAMES;
                 } else {
-                    map->targetY += map->keyScrollY * timerY / KEY_FRAMES;
+                    map->target.y += map->keyScrollY * timerY / KEY_FRAMES;
                     if (timerY == 0) {
                         map->keyScrollY = 0;
                     }
                 }
                 keys = gKeys.held;
                 if (keys & KEY_RIGHT) {
-                    map->targetX += KEY_SPEED;
+                    map->target.x += KEY_SPEED;
                     map->keyScrollX = KEY_SPEED;
                     timerX = KEY_FRAMES;
                 } else if (keys & KEY_LEFT) {
-                    map->targetX -= KEY_SPEED;
+                    map->target.x -= KEY_SPEED;
                     map->keyScrollX = -KEY_SPEED;
                     timerX = KEY_FRAMES;
                 } else {
-                    map->targetX += map->keyScrollX * timerX / KEY_FRAMES;
+                    map->target.x += map->keyScrollX * timerX / KEY_FRAMES;
                     if (timerX == 0) {
                         map->keyScrollX = 0;
                     }
@@ -248,15 +248,15 @@ void Ov011_ReadInput(void) {
                         }
                         break;
                     }
-                    if (map->targetX < minX) {
-                        map->targetX = minX;
-                    } else if (map->targetX > width - FX(1)) {
-                        map->targetX = width - FX(1);
+                    if (map->target.x < minX) {
+                        map->target.x = minX;
+                    } else if (map->target.x > width - FX(1)) {
+                        map->target.x = width - FX(1);
                     }
-                    if (map->targetY < minY) {
-                        map->targetY = minY;
-                    } else if (map->targetY > height - FX(1)) {
-                        map->targetY = height - FX(1);
+                    if (map->target.y < minY) {
+                        map->target.y = minY;
+                    } else if (map->target.y > height - FX(1)) {
+                        map->target.y = height - FX(1);
                     }
                     map->freeScroll = 0;
                 }

@@ -15,12 +15,12 @@ int DwcAp_UpdateSlotSearch(DwcApWork *work) {
         work->candidates[work->candidate].searchState = 0;
         work->candidate++;
         if (work->candidateCount <= work->candidate) {
-            work->unkd14[1]++;
+            work->attemptIndex++;
             work->candidate = 0;
-            work->channel = DwcAp_GetNthSeenChannelIndex(work->unkd14[1]);
+            work->channel = DwcAp_GetNthSeenChannelIndex(work->attemptIndex);
         }
         if (work->channel < 0) {
-            work->unkd14[1] = 0;
+            work->attemptIndex = 0;
             return DwcAp_AdvanceSearch(work, 5);
         }
         work->tick = OS_GetTick();

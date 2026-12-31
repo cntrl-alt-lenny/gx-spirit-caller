@@ -1,11 +1,11 @@
+#include "../game/dwc_peers.h"
+#include "../game/dwc_search.h"
 #include <nitro/mi.h>
 
 #include "../game/dwc_match.h"
 
-extern void DwcMatch_SetWork(void *work); /* sets what DwcMatch_GetWork returns */
-extern void DwcMatch_ClearSearchKeys(void);
-
-/* Sets up the matchmaking work area (sizeof(DwcMatchWork) bytes at `memory`). */
+/* Sets up the matchmaking work area (sizeof(DwcMatchWork) bytes at `memory`), which
+ * DwcMatch_GetWork returns from then on. */
 void DwcMatch_InitWork(void *memory, void *gpConnection, void **socket,
                        void *connectionCallbacks, const char *gameName, const char *secretKey,
                        const DwcRecord *friendList, int friendCount) {

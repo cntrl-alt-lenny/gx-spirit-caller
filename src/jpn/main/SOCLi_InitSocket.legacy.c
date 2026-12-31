@@ -1,4 +1,4 @@
-#include <game/sockets.h>
+#include "../game/sockets.h"
 
 /* Lay out private pipes in the socket allocation. A socket without send space shares a pipe. */
 char *SOCLi_InitSocket(Socket *socket, SocketSettings *settings) {

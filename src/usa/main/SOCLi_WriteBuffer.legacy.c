@@ -1,4 +1,4 @@
-#include <game/sockets.h>
+#include "../game/sockets.h"
 
 /* Queues data for sending and returns how much. With bit 0 of wait it goes on until all is queued.
  * Otherwise it queues once what fits, or gives SOCL_ERROR_WOULD_BLOCK when there is room for less

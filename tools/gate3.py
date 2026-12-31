@@ -29,7 +29,8 @@ Per-region sequence (the canonical CLAUDE.md re-verify command):
     [--clean: clean generated outputs; preserve downloaded tools]
     ninja sha1
 
-Then once: `tools/check_references.py` for the regions just built,
+Then once: `tools/check_references.py` and `tools/check_link_layout.py` for the
+regions just built,
 `tools/check_fake_matches.py` and `tools/check_call_mismatches.py --check`,
 all hard gates (round 005: the factory acts on one verdict, so a separate
 evidence step it could skip is not a check); then `pytest -q tests` (a hard
@@ -340,9 +341,9 @@ def run_tests(invariants: bool) -> bool:
 
 
 def run_checkers(regions: list[str], *, source_lint: bool) -> dict[str, int]:
-    """Run the reference, fake-match and call checks; return name -> exit code.
+    """Run the reference, layout, fake-match and call checks; return name -> exit code.
 
-    The reference check needs the built regions. The lint always reads the
+    The first two need the built regions. The lint always reads the
     source and, with built regions, the built objects too. Exit 0 is a pass,
     1 a finding, anything else (2: missing inputs) is an infrastructure error.
     """
@@ -353,6 +354,11 @@ def run_checkers(regions: list[str], *, source_lint: bool) -> dict[str, int]:
             cmd += ["--version", ver]
         codes["references"] = run(cmd).returncode
         print(f"[references] exit {codes['references']}", flush=True)
+        cmd = [PY, "tools/check_link_layout.py"]
+        for ver in regions:
+            cmd += ["--version", ver]
+        codes["link-layout"] = run(cmd).returncode
+        print(f"[link-layout] exit {codes['link-layout']}", flush=True)
     if source_lint:
         cmd = [PY, "tools/check_fake_matches.py"]
         for ver in regions:

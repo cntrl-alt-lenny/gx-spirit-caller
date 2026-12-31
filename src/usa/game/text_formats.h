@@ -6,7 +6,7 @@ extern char gDialogTextPath[20];
 extern char gGameTextIndexPath[20];    /* "bin/GAME_Indx_#.bin" */
 extern char gGameTextPath[20];    /* "bin/GAME_Text_#.bin" */
 extern char gLanguageSuffixGerman[4];    /* "GER" */
-extern char gLanguageSuffix_Jpn[4];
+extern char gLanguageSuffix_Jpn[4];    /* "JPN" */
 extern char gLanguageSuffixEnglish[4];    /* "ENG" */
 extern char gLanguageSuffixSpa[4];    /* "SPA" */
 extern char gLanguageSuffixItalian[4];    /* "ITA" */

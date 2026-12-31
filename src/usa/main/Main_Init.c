@@ -11,6 +11,7 @@
 #include "../game/wifi_link.h"
 #include <nitro/gx.h>
 #include <nitro/mi.h>
+#include <nitro/os_thread_info.h>
 #include <nitro/os_time.h>
 #include <nitro/rtc.h>
 #include <nitro/pxi.h>
@@ -30,11 +31,6 @@ extern void Memory_Init(void);
 extern void *Memory_AllocIrqOff(int size);
 extern void Memory_FreeBlockIrqOff(void *block);
 extern int ErrorScreen_ShowDamagedSave(void);
-/* The thread header defines u32 as long, incompatible with the game headers here. */
-extern struct {
-    int unk00;
-    void *current;
-} gOsThreadInfo;
 
 /* Starts the hardware, the libraries and the game's own parts, up to the first scene. */
 void Main_Init(void) {
@@ -49,7 +45,7 @@ void Main_Init(void) {
     RTC_Init();
     REG_POWCNT1 &= ~LCD_SWAP;
     Touch_Init();
-    gMainThread->thread = gOsThreadInfo.current;
+    gMainThread.thread = gOsThreadInfo.current;
     VBlank_StartInterrupt();
     FS_Init(2);
     OS_GetArenaLo(4);
@@ -63,16 +59,16 @@ void Main_Init(void) {
     Task_SetRemovalCallback(Memory_FreeBlockIrqOff);
     Scene_SetFunction(Scene_Run);
     switch (((unsigned char *)Cartridge_GetHeaderCopy())[HEADER_REGION]) {
-    case 'J': gMainThread->shared.version = GAME_JAPANESE; break;
-    case 'E': gMainThread->shared.version = GAME_USA; break;
-    case 'P': gMainThread->shared.version = GAME_EUROPEAN; break;
+    case 'J': gMainThread.shared.version = GAME_JAPANESE; break;
+    case 'E': gMainThread.shared.version = GAME_USA; break;
+    case 'P': gMainThread.shared.version = GAME_EUROPEAN; break;
     }
     Save_Init();
     REG_POWCNT1 = (REG_POWCNT1 & ~POWER_GRAPHICS) | POWER_GRAPHICS;
     GX_SetBankForLCDC(VRAM_ALL_BANKS);
     MIi_CpuClearFast(0, ALL_VRAM, ALL_VRAM_SIZE);
     GX_DisableBankForLCDC();
-    G3d_InstallCommandBuffer(&gG3dCommandBuffer);
+    G3d_InstallCommandBuffer(&gG3dCommandBuffer.count);
     GX_VBlankIntr(1);
     Os_WaitForVBlank();
     if (Save_WasDamaged()) {

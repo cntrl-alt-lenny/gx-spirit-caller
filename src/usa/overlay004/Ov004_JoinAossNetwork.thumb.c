@@ -23,7 +23,7 @@ int Ov004_JoinAossNetwork(AossJoin *join, AossScanList *out) {
     } else if (join->security == 1) {
         mode = 0xc0000;
     }
-    MI_CpuFill8(&gOv004_AossWepKey, 0, 0x60);
+    MI_CpuFill8(&gOv004_AossWepKey, 0, sizeof(gOv004_AossWepKey));
     if (join->keyLength == 5) {
         gOv004_AossWepKey.size = 1;
     } else if (join->keyLength == 13) {
@@ -34,7 +34,7 @@ int Ov004_JoinAossNetwork(AossJoin *join, AossScanList *out) {
         return -1;
     }
     gOv004_AossWepKey.index = 0;
-    MI_CpuCopyBytes(join->key, gOv004_AossWepKeyBytes, join->keyLength);
+    MI_CpuCopyBytes(join->key, gOv004_AossWepKey.key, join->keyLength);
     WCM_ClearApList();
     if (Ov004_StartAossWcmScan(0, join->name, join->nameLength, 0x30bffe) != 0) {
         tries = 0;

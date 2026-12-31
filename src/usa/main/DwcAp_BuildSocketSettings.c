@@ -2,8 +2,6 @@
 #include "../game/dwc_ap_scan.h"
 #include "../game/dwc_session.h"
 
-extern const DwcApSocketSettings gDwcApSocketSettingsDefaults;
-
 
 /* Fills the socket settings: the template, the caller's memory functions and, for a saved
  * connection, its addresses. */

@@ -10,8 +10,8 @@
  * on. Then the map goes on, or the next scene starts. The scene runs on top of overlay 0, which
  * has the window, the menus, the scripts and the fades.
  *
- * The files are in /map.
- */
+ * The files are in /map. The table of scenes in main (gSceneTable) has it twice: as "map" (in
+ * Japanese) and as "script", which opens the map only for a script. */
 #ifndef GAME_OV011_CORE_H_
 #define GAME_OV011_CORE_H_
 
@@ -195,6 +195,19 @@ typedef struct WalkGrid {
     u32 blocked : 16;               /* a bit for each colour */
     u32 width : 16;
     u32 height : 16, : 16;
+#ifdef __cplusplus
+    WalkGrid() : tiles(0) {}
+    ~WalkGrid() {                   /* twice, as the original does */
+        freeTiles();
+        freeTiles();
+    }
+    void freeTiles() {
+        if (tiles) {
+            Memory_FreeBlock(tiles);
+            tiles = 0;
+        }
+    }
+#endif
 } WalkGrid;                         /* 0x14 bytes */
 extern WalkGrid gOv011_WalkGrid;
 
@@ -228,10 +241,6 @@ typedef struct {
     u32 paletteLoaded : 1, : 23;    /* of the icons */
 } People;                           /* 0x1a0 bytes */
 extern People gOv011_People;
-/* Members of the first person that have addresses of their own; the next is PERSON_WORDS on. */
-#define PERSON_WORDS (sizeof(MapPerson) / 4)
-extern int gOv011_PeopleY[];
-extern u32 gOv011_PeopleIconTiles[], gOv011_PeopleIconPalettes[];
 
 /* ScriptWork.flags */
 #define SCRIPT_FLAGS_NO_WINDOW 0x3e000      /* with one of these the window stays closed */
@@ -273,7 +282,7 @@ typedef struct {
     int playerX, playerY;
     int scrollDistanceX, scrollDistanceY;   /* 0x224: while the screen follows by itself */
     int pathLength;
-    int targetX, targetY;           /* 0x230: what the player looks at or searches */
+    Point target;                   /* 0x230: what the player looks at or searches */
     int keyScrollX, keyScrollY;     /* 0x238: the speed of the target while a key is held */
     u32 signal : 3;                 /* 0x240: SIGNAL_ */
     u32 shownSignal : 3;
@@ -337,31 +346,18 @@ typedef struct {
     u32 hitMapEntrySize : 3, : 29;  /* bytes */
     RouteFinder *pathFinder;        /* 0x2a0 */
     char pad2a4[0x380];
-} MapWork;                          /* 0x624 bytes */
+} MapWork;                          /* 0x624 bytes: Ov011_InitMap clears it in one call */
 enum { WALK_NOT, WALK_NOW, WALK_ARRIVED };  /* MapWork.walking */
 #define PATH_END 0x1000             /* MapWork.pathTime */
 
-/* One object with two addresses: the code uses that of the whole and that of its second member, and
- * for some more members their own. They have to stay as they are to match. */
+/* Two separate variables: gOv011_MapScene, which is only the texts, and gOv011_Map. The original
+ * reaches gOv011_Map from the texts in many places; the code says gOv011_MapScene.work there. */
 typedef struct {
     CardFiles gameText;               /* the loaded texts of the game */
     MapWork work;                   /* 0x3c */
 } MapScene;
 extern MapScene gOv011_MapScene;
 extern MapWork gOv011_Map;
-extern Allocator gOv011_Allocator;
-extern AnimationBank *gOv011_WeekdayAnimations, *gOv011_PersonAnimations;
-extern AnimationBank *gOv011_ButtonAnimations, *gOv011_RadarAnimations, *gOv011_EventAnimations;
-extern CellBank *gOv011_WeekdayCells, *gOv011_PersonCells;
-extern CellBank *gOv011_ButtonCells, *gOv011_RadarCells, *gOv011_EventCells;
-extern CellAnimation *gOv011_WeekdaySprites[7], *gOv011_PersonSprites[4];
-extern CellAnimation *gOv011_ButtonSprites[8], *gOv011_RadarSprites[5];
-extern CellAnimation *gOv011_PlaceSprites[8], *gOv011_EventSprites[1];
-extern void *gOv011_WeekdayLoaded[2], *gOv011_PersonLoaded[2];
-extern void *gOv011_ButtonLoaded[2], *gOv011_RadarLoaded[2], *gOv011_EventLoaded[2];
-extern Ov000Button gOv011_Buttons[];
-extern ScriptWork gOv011_Script;
-extern Point gOv011_Target;
 
 /* The places of an area. */
 typedef struct {
@@ -385,10 +381,13 @@ extern const u8 gOv011_PlaceColours[];
     (((const u16 (*)[sizeof(MapArea) / 2])gOv011_PlaceY)[area][(index) * 2])
 #define PLACE_COLOUR(area, index) \
     (((const u8 (*)[sizeof(MapArea)])gOv011_PlaceColours)[area][index])
+/* Not one object but three: the last four entries of gOv011_Areas and two tables of their own. They
+ * share a struct only because the compiler sorts the constants of a file by size and would put the
+ * two small tables first. */
 typedef struct {
     MapArea areas[AREAS - 1];       /* West, South, East and North */
-    u8 spotTexts[8];
-    u8 placeTexts[8];
+    u8 spotTexts[8];                /* where the names of the spots start in the texts, by area */
+    u8 placeTexts[8];               /* what the names of the places add to spotTexts, by area */
 } MapAreaTail;
 extern const MapAreaTail gOv011_MapAreaTail;
 

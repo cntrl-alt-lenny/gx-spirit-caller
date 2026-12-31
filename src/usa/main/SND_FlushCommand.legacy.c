@@ -42,7 +42,7 @@ int SND_FlushCommand(int flags) {
     }
     gSndFlushedCommands[gSndSentListWriteIndex] = gSndPendingCommandHead;
     gSndSentListWriteIndex++;
-    if (gSndSentListWriteIndex > 8) {
+    if (gSndSentListWriteIndex > SND_FLUSHED_LISTS - 1) {
         gSndSentListWriteIndex = 0;
     }
     gSndPendingCommandHead = 0;

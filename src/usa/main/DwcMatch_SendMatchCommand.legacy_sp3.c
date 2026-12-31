@@ -1,14 +1,12 @@
+#include "../game/dwc_match_data.h"
+#include "../game/dwc_peers.h"
 #include <nitro/mi.h>
 #include <nitro/os_format.h>
 #include <nitro/os_time.h>
 
 #include "../game/dwc_match.h"
 
-extern int DwcMatch_SendBuddyCommand(void *gpConnection, int command, int profileId,
-                                     char *message);
-extern void MI_CpuCopyBytes(const void *source, void *destination, int size); /* copies bytes */
-extern char gDwcMatchNumberFormat[]; /* "%u" */
-extern char gDwcMatchNextNumberFormat[]; /* "/%u" */
+extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size); /* copies bytes */
 
 /* Sends a match command through the server list or as a buddy message, and keeps the ones that
  * may have to be sent again. */
@@ -34,7 +32,7 @@ int DwcMatch_SendMatchCommand(unsigned char command, int profileId, int address,
                 length += added;
             }
         }
-        message[length] = 0;
+        message[length] = '\0';
         result = DwcMatch_SendBuddyCommand(DWC_MATCH->gpConnection, command, profileId, message);
     }
     if (command == DWC_CMD_RESERVE_OK || command == DWC_CMD_CONNECT_DIRECT ||

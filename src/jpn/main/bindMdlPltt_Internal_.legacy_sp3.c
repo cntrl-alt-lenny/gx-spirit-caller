@@ -18,9 +18,8 @@ void bindMdlPltt_Internal_(G3dMaterialSet *materials, G3dBindList *list, G3dTex 
         unsigned short entriesOffset = materials->materials.entriesOffset;
         G3dDictEntries *entries =
             (G3dDictEntries *)((char *)&materials->materials + entriesOffset);
-        char *entry = (char *)entries + entries->entrySize * number;
-        G3dMaterial *material =
-            (G3dMaterial *)((char *)materials + *(unsigned int *)(entry + 4));
+        unsigned char *entry = entries->data + entries->entrySize * number;
+        G3dMaterial *material = (G3dMaterial *)((char *)materials + *(unsigned int *)entry);
 
         material->plttBase = offset + key;
     }

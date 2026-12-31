@@ -258,11 +258,11 @@ src/usa/overlay005/Ov005_UpdateDialog.c:
 src/usa/overlay005/Ov005_AddDialogSprites.c:
     complete
     .text start:0x021b1280 end:0x021b1460
-src/usa/overlay005/data/data_ov005_021b16e0.c:
+src/usa/overlay005/data/gOv005_JapaneseEllipsis.c:
     complete
     .data start:0x021b16e0 end:0x021b16e4
 
-src/usa/overlay005/data/data_ov005_021b16e4.c:
+src/usa/overlay005/data/gOv005_Ellipsis.c:
     complete
     .data start:0x021b16e4 end:0x021b16e8
 

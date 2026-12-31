@@ -15,7 +15,9 @@ static inline int compareWithWord(u8 *text, u8 *words, int offset) {
     return strncmp(text, words + offset, Runtime_GetStringLength((char *)words + offset));
 }
 
-/* Looks for bad words. In those a bad word has to be at the start of a word. */
+/* Looks for bad words. In Japanese they may be anywhere; a word of Latin letters, which have two
+ * bytes there, is also compared with the list of the other languages. In those a bad word has to be
+ * at the start of a word. */
 int Ov005_IsTextAllowed(Keyboard *keyboard, const char *text) {
     int length, i, k, isLatin, count;
     u8 *words;

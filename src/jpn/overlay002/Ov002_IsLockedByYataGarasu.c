@@ -19,10 +19,9 @@ int Ov002_IsLockedByYataGarasu(int a) {
         return 0;
 
     other = 1 - a;
-    if (Ov002_CountInHand(other, YATA_GARASU) != 0)
-        goto success;
-    if (Ov002_CountActiveCardsOf(other, YATA_GARASU, -1) == 0)
+    if (Ov002_CountInHand(other, YATA_GARASU) == 0 &&
+            Ov002_CountActiveCardsOf(other, YATA_GARASU, -1) == 0) {
         return 0;
-success:
+    }
     return 1;
 }

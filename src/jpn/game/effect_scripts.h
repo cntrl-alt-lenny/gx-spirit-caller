@@ -140,9 +140,5 @@ extern u32 gEffectM5000FlaStop[];
 extern u32 gEffectM5000ModelStop[];
 extern u32 gEffectM5000FlaCommands[];
 extern u32 gEffectM5000SingleModelStop[];
-extern char gEffectE0002AMaterialAnimationFile[];
-extern char gEffectE0002BMaterialAnimationFile[];
-extern char gEffectE0016CardModelFile[];
-extern char gEffectE1016MaterialAnimationFile[];
 
 #endif /* GAME_EFFECT_SCRIPTS_H_ */

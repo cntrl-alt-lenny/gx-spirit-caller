@@ -14,7 +14,6 @@ int Ov002_AiChooseWorthwhileRevival(Ov002Effect *effect) {
     int id;
     int score;
     int opposingAttack, opposingDefence;
-    int bestOpposingStat;
 
     if (Ov002_AiChooseOneListCard(effect->player, effect->id, 0) >= 0 &&
             Ov002_AiShouldAvoidListCard(effect->id, CARD_LIST.chosen) == 0) {
@@ -40,24 +39,11 @@ int Ov002_AiChooseWorthwhileRevival(Ov002Effect *effect) {
             break;
         }
         Ov002_AiGetHighestAttackAndDefense(1 - effect->player, &opposingAttack, &opposingDefence, 0);
-        if (score > 1700) {
-            {
-                int defence = opposingDefence;
-                bestOpposingStat = opposingAttack;
-                if (opposingAttack <= defence) {
-                    bestOpposingStat = defence;
-                }
-            }
-            if (score >= bestOpposingStat - 500) {
-                goto revive;
-            }
+        if ((score > 1700 && score >= (opposingAttack > opposingDefence ? opposingAttack
+                                                                        : opposingDefence) - 500) ||
+                (score > 1000 && Card_GetFrame(id) != 0 && Card_GetFlipKind(id) == 0)) {
+            return 1;
         }
-        if (score <= 1000 || Card_GetFrame(id) == 0 || Card_GetFlipKind(id) != 0) {
-            goto reject;
-        }
-    revive:
-        return 1;
     }
-reject:
     return 0;
 }

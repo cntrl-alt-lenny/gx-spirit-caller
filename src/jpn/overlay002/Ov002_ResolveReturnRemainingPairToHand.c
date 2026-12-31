@@ -9,20 +9,18 @@ int Ov002_ResolveReturnRemainingPairToHand(Ov002Effect *effect) {
     if (effect->effectNegated) {
         return 0;
     }
-    if (effect->choiceCount != 2) {
-        goto done;
-    }
-    mask = 0;
-    for (i = 0; i < effect->choiceCount; i++) {
-        int target = Ov002_GetTargetSlot(effect, i);
-        int player = target & 0xff;
-        int slot = ((u16)target >> 8) & 0xff;
+    if (effect->choiceCount == 2) {
+        mask = 0;
+        for (i = 0; i < effect->choiceCount; i++) {
+            int target = Ov002_GetTargetSlot(effect, i);
+            int player = target & 0xff;
+            int slot = ((u16)target >> 8) & 0xff;
 
-        if (Ov002_IsTargetStillThere(effect, i, 0) != 0) {
-            mask |= 1 << (slot + (player << 4));
+            if (Ov002_IsTargetStillThere(effect, i, 0) != 0) {
+                mask |= 1 << (slot + (player << 4));
+            }
         }
+        Ov002_ReturnSlotsToHand(effect, mask);
     }
-    Ov002_ReturnSlotsToHand(effect, mask);
-done:
     return 0;
 }

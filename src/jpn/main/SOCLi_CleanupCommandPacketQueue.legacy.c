@@ -1,5 +1,5 @@
 #include "../game/socket_service.h"
-#include <game/sockets.h>
+#include "../game/sockets.h"
 
 /* Frees the command packets. Returns -1 while some of them are still in use. */
 int SOCLi_CleanupCommandPacketQueue(void) {

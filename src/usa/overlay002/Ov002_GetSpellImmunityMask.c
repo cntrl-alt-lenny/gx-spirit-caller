@@ -15,9 +15,7 @@ enum { OWN_SPELLS = 1, OPPOSING_SPELLS = 2, ALL_SPELLS = OWN_SPELLS | OPPOSING_S
 int Ov002_GetSpellImmunityMask(int player, int slot) {
     int id = Ov002_GetSlotCardId(player, slot);
     int result = 0;
-    int row;
-    int slotOffset;
-    char *rowFlags;
+
     if (id == 0) {
         return 0;
     }
@@ -27,22 +25,18 @@ int Ov002_GetSpellImmunityMask(int player, int slot) {
     if (EFFECTS.ignoreSpellTrapImmunity != 0) {
         return 0;
     }
-    row = (player & 1) * (int)sizeof(Ov002Player);
-    slotOffset = slot * (int)sizeof(Ov002Slot);
-    if (gOv002_Duel.players[player & 1].slots[slot].faceUp == 0) {
+    if (SLOT(player, slot).faceUp == 0) {
         return 0;
     }
-    rowFlags = gOv002_Duel_SlotFlags + row;
-    if (((*(u32 *)(rowFlags + slotOffset) >> 6) & 1) == 0) {
-        u32 flags = *(u32 *)(slotOffset + (u32)rowFlags);
-        if ((((flags >> 1) | (flags >> 2)) & 1) == 0) {
+    if (((SLOT(player, slot).flags >> 6) & 1) == 0) {
+        if ((((SLOT(player, slot).flags >> 1) | (SLOT(player, slot).flags >> 2)) & 1) == 0) {
             switch (id) {
             case 0x12a8:
             case THE_LEGENDARY_FISHERMAN:
             case TORPEDO_FISH:
             case CANNONBALL_SPEAR_SHELLFISH:
                 if (Ov002_IsCurrentFieldSpell(UMI) != 0) {
-                    if (((*(u32 *)(rowFlags + slotOffset) >> 6) & 1) == 0) {
+                    if (((SLOT(player, slot).flags >> 6) & 1) == 0) {
                         return ALL_SPELLS;
                     }
                 }

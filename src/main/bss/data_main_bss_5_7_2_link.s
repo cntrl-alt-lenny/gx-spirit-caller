@@ -1,17 +1,6 @@
         .bss
 
-        .global gMbCommWork
-gMbCommWork:
-        .space 0x4
-        .global gMbWork
-gMbWork:
-        .space 0x4
-        .global gMbScanParam
-gMbScanParam:
-        .space 0x20
-        .global gMbTaskWorker
-gMbTaskWorker:
-        .space 0x4
-        .global gMbParentPieceBuffer
-gMbParentPieceBuffer:
-        .space 0x4
+; Unknown bytes between gMbScanParam and gMbTaskWorker.
+        .global data_021a9910
+data_021a9910:
+        .space 0x10

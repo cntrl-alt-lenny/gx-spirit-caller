@@ -1,4 +1,4 @@
-#include <game/sockets.h>
+#include "../game/sockets.h"
 
 #define NAME_SERVER_COUNT 2
 

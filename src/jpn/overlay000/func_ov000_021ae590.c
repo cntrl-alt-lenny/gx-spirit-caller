@@ -1,87 +1,77 @@
-typedef struct { unsigned low:12, value:4, middle:8, high:8; } Selection;
-typedef union {
- unsigned raw;
- struct { unsigned low:9, mode:2, bit11:1, confirm:1, mid:8, index:2, high:9; } bits;
-} Flags;
-typedef struct { char pad[0x2a4]; Flags flags; Selection selection; } Initial;
-typedef struct { unsigned int f_0; char _pad_4[4]; unsigned int f_8; } state_2bit_t;
-typedef struct { char pad[0x154]; state_2bit_t sub; char pad2[0x10c]; Flags flags; Selection selection; } State;
-typedef struct { short x,y,w,h; } Entry;
-typedef struct { Entry header; Entry entries[4]; } Table;
-extern Initial gOv000_Story;
-extern State gOv000_Story_Window;
-extern Table gOv000_MenuLayouts[];
-extern unsigned short gKeys[];
-extern unsigned int Touch_IsReleased(void);
-extern unsigned int Touch_IsPressed(void);
-extern void Touch_GetPoint(int *,int *);
-extern void Ov000_MoveMenuCursor(void);
-extern void Ov000_PlayCursorSound(void);
-extern unsigned int Ov000_IsButtonChosen(void *p);
-extern void Ov000_ClearButtonChosen(state_2bit_t *p);
-struct SoundEntry;
-extern struct SoundEntry *Sound_PlayEffect(int,int,int,int);
+/* Input for the menu: pen, back button and keys.
+ * Differs from Europe: a choice confirmed with the pen asks for the decide sound twice, here and at
+ * the end. In Europe it is asked for once. */
+#include "../game/ov000_story.h"
+
 void Ov000_ReadMenuInput(void) {
- State *s;
- int mode = gOv000_Story.flags.bits.index;
- Entry *entries = gOv000_MenuLayouts[mode].entries;
- int selection = gOv000_Story.selection.value;
- int count = mode + 2;
- s = &gOv000_Story_Window;
- int x,y,i;
- if (Touch_IsReleased() || Touch_IsPressed()) {
-  Touch_GetPoint(&x,&y);
-  for(i=0;i<count;i++) {
-   if(y >= entries[i].y && y < entries[i].y+entries[i].h && x >= entries[i].x && x < entries[i].x+entries[i].w) {
-    selection=i+1;
-    s->flags.raw |= 0x800;
-    Ov000_MoveMenuCursor();
-    if(Touch_IsReleased() && s->selection.value == (unsigned char)selection) {
-     s->flags.raw |= 0x1000;
-     Sound_PlayEffect(0x3a,-1,0,1);
+    StoryWindow *window;
+    int size = gOv000_Story.window.size;
+    const MenuLine *lines = gOv000_MenuLayouts[size].choices;
+    int choice = gOv000_Story.window.choice;
+    int count = size + 2;
+    int x, y, i;
+
+    window = &gOv000_Story_Window;
+    if (Touch_IsReleased() || Touch_IsPressed()) {
+        Touch_GetPoint(&x, &y);
+        for (i = 0; i < count; i++) {
+            if (y >= lines[i].y && y < lines[i].y + lines[i].height
+                && x >= lines[i].x && x < lines[i].x + lines[i].width) {
+                choice = i + 1;
+                window->labelStale = 1;
+                Ov000_MoveMenuCursor();
+                if (Touch_IsReleased() && window->choice == (u8)choice) {
+                    window->confirmed = 1;
+                    PLAY_SOUND(SOUND_DECIDE);
+                } else {
+                    window->choice = (u8)choice;
+                }
+            }
+        }
+        if (Ov000_IsButtonChosen(window->backButton)) {
+            window->choice = 0;
+            window->menuTime = 255;
+            window->menuPhase = MENU_PHASE_CLOSES;
+            Ov000_ClearButtonChosen(window->backButton);
+            PLAY_SOUND(SOUND_UNABLE);
+        }
     } else {
-     s->selection.value=(unsigned char)selection;
+        u32 keys = gKeys.pressed;
+        if (keys & KEY_UP) {
+            if (choice-- == 1) {
+                choice = count;
+            }
+            window->labelStale = 1;
+            Ov000_MoveMenuCursor();
+            Ov000_PlayCursorSound();
+        } else if (keys & KEY_DOWN) {
+            choice++;
+            if (choice == count + 1) {
+                choice = 1;
+            }
+            window->labelStale = 1;
+            Ov000_MoveMenuCursor();
+            Ov000_PlayCursorSound();
+        } else if (keys & KEY_A) {
+            window->confirmed = 1;
+        } else if (keys & KEY_B) {
+            /* A menu with two choices and no way back takes B as the second one. */
+            if (window->size == 0 || window->back != BACK_NONE) {
+                PLAY_SOUND(SOUND_UNABLE);
+                window->menuPhase = MENU_PHASE_CLOSES;
+                window->menuTime = 255;
+                if (window->back != BACK_NONE) {
+                    choice = 0;
+                } else {
+                    choice = 2;
+                }
+            }
+        }
+        window->choice = (u8)choice;
     }
-   }
-  }
-  if(Ov000_IsButtonChosen(&s->sub)) {
-   s->selection.value=0;
-   s->selection.middle=255;
-   s->selection.high=6;
-   Ov000_ClearButtonChosen(&s->sub);
-   Sound_PlayEffect(0x43,-1,0,1);
-  }
- } else {
-  unsigned keys=gKeys[0x2a];
-  if(keys & 0x40) {
-   if(selection--==1) selection=count;
-   s->flags.raw |= 0x800;
-   Ov000_MoveMenuCursor();
-   Ov000_PlayCursorSound();
-  } else if(keys & 0x80) {
-   selection++;
-   if(selection==count+1) selection=1;
-   s->flags.raw |= 0x800;
-   Ov000_MoveMenuCursor();
-   Ov000_PlayCursorSound();
-  } else if(keys & 1) {
-   s->flags.raw |= 0x1000;
-  } else if(keys & 2) {
-   if(s->flags.bits.index==0 || s->flags.bits.mode!=0) {
-    Sound_PlayEffect(0x43,-1,0,1);
-    s->selection.high=6;
-    s->selection.middle=255;
-    if(s->flags.bits.mode!=0) selection=0; else selection=2;
-   }
-  }
-  s->selection.value=(unsigned char)selection;
- }
- if(s->flags.bits.confirm) {
-  Sound_PlayEffect(0x3a,-1,0,1);
-  s->selection.middle=255;
-  s->selection.high++;
- }
+    if (window->confirmed) {
+        PLAY_SOUND(SOUND_DECIDE);
+        window->menuTime = 255;
+        window->menuPhase++;
+    }
 }
-
-
-

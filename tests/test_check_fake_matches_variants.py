@@ -11,11 +11,25 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 _TOOLS = Path(__file__).resolve().parent.parent / "tools"
 sys.path.insert(0, str(_TOOLS))
 
 import check_fake_matches as cfm  # noqa: E402
+
+
+# The trees here have none of the files the owner's exceptions name, and an entry that
+# nothing needs is a failure.
+_NO_EXCEPTIONS = mock.patch.multiple(cfm, ALLOWED_VOLATILE_LOCALS=frozenset(), ALLOWED_INLINE_ASM=frozenset())
+
+
+def setUpModule():
+    _NO_EXCEPTIONS.start()
+
+
+def tearDownModule():
+    _NO_EXCEPTIONS.stop()
 
 
 def rules_of(source: str, aliases=None) -> set[str]:
@@ -163,6 +177,28 @@ class TestOtherSpellings(unittest.TestCase):
                 self.assertIn("volatile-local", rules_of(
                     f"struct S {{ int a; }};\nvoid f(int *q) {{\n    {decl}\n    *q = 1;\n}}\n"))
 
+    def test_volatile_beside_a_pointer_or_in_brackets(self):
+        for decl in ("volatile int *p, x;", "volatile int *p = &g, x;", "volatile int *p = h(1, 2), x;",
+                     "volatile int *a[2] = { &g, &g }, x;", "volatile int (*r)[2], x;", "int *p, *volatile q;",
+                     "volatile int (x);", "volatile int ((x)) = 1;", "volatile int (x[2]);", "vint *p, (x);",
+                     "volatile int (*fp)(int, int), x;", "void (*volatile fp)(int);", "int volatile *p, x;"):
+            with self.subTest(decl=decl):
+                self.assertEqual(rules_of(
+                    f"typedef volatile int vint;\nvoid f(int c) {{\n    {decl}\n}}\n"), {"volatile-local"})
+                [finding] = [f for f in cfm.scan_source(
+                    "x.c", f"typedef volatile int vint;\nvoid f(int c) {{\n    if (c * 2) {{\n    {decl}\n    }}\n}}\n")]
+                self.assertEqual(finding.line, 4)
+
+    def test_only_pointers_to_volatile_are_clean(self):
+        for decl in ("volatile int *p, *q;", "volatile int *p = h(1, 2), *q = &g;", "volatile int (*p);",
+                     "volatile int *(p), **q;", "volatile int *a[2] = { &g, &g };", "volatile int (*fp)(int, int);",
+                     "void (*fp)(volatile int);", "h((volatile int)c, c);", "if (c * 2) { volatile int *p, *q; }",
+                     "if (*(volatile int *)c) { c = 1; }", "extern volatile int *p, x;",
+                     "int vint = 1;"):
+            with self.subTest(decl=decl):
+                self.assertEqual(rules_of(
+                    f"typedef volatile int vint;\nvoid f(int c) {{\n    {decl}\n}}\n"), set())
+
     def test_volatile_through_a_typedef_or_macro(self):
         self.assertIn("volatile-local", rules_of(
             "typedef volatile int vint;\nvoid f(void) {\n    vint x;\n    x = 1;\n}\n"))
@@ -172,6 +208,57 @@ class TestOtherSpellings(unittest.TestCase):
             "#define VOL volatile\nvoid f(void) {\n    VOL int x;\n    x = 1;\n}\n"))
         aliases = cfm.collect_aliases(["typedef volatile unsigned short vu16;\n"])
         self.assertIn("volatile-local", rules_of("void f(void) {\n    vu16 x;\n}\n", aliases))
+
+    def test_every_name_of_a_typedef_and_a_pointer_macro_count(self):
+        for alias, use in (("typedef int * volatile Ptr;", "Ptr y;"), ("typedef volatile int X, Y;", "Y y;"),
+                           ("typedef volatile int X, Y;", "X y;"), ("typedef int X, * volatile Y;", "Y y;"),
+                           ("typedef volatile int A[4];", "A y;"), ("typedef volatile int *P, V;", "V y;"),
+                           ("typedef int (*volatile F)(int);", "F y;"), ("typedef volatile int (X);", "X y;"),
+                           ("typedef volatile struct T { int x; } S;", "S y;"),
+                           ("typedef struct { int x[2]; union { int a; } u; } volatile S;", "S y;"),
+                           ("typedef volatile int X, Y;\ntypedef Y Z;", "Z y;"),
+                           ("#define P int * volatile", "P y;"), ("#define D(t, n) volatile t n", "D(int, y);")):
+            with self.subTest(alias=alias, use=use):
+                self.assertEqual(rules_of(f"{alias}\nvoid f(void) {{\n    {use}\n}}\n"), {"volatile-local"})
+        for alias, use in (("typedef volatile int *P, V;", "P y;"), ("typedef int * volatile Ptr;", "Ptr *y;"),
+                           ("typedef int X, * volatile Y;", "X y;"), ("#define P volatile int *", "P y;"),
+                           ("typedef struct { volatile int x; } S;", "S y;"),
+                           ("typedef struct { volatile int x; } S, *T;", "T y;"),
+                           ("#define REG (*(volatile int *)0x04000000)", "REG = 1;")):
+            with self.subTest(alias=alias, use=use):
+                self.assertEqual(rules_of(f"{alias}\nvoid f(void) {{\n    {use}\n}}\n"), set())
+
+    def test_volatile_in_a_loop_after_a_label_or_with_its_struct(self):
+        for text in ("for (volatile int i = 0; i < 3; ++i) {}", "for(vint i = 0; i < 3; ++i) {}",
+                     "for (int * volatile p = 0; p; ) {}", "volatile struct { int x; } y;",
+                     "volatile int y(0);", "volatile int y(c);", "volatile int y(*p);", "volatile int y(c * 3);",
+                     "volatile Item y(*p);", "vint y(*p);", "int *const (*volatile y)[4] = p;",
+                     "int * volatile (*volatile y)[4] = p;",
+                     "int VOL (y) = c;", "int *volatile vint(*p);", "VOL int y(h(c, (3)));", "volatile int a, y(*p);", "volatile unsigned int (y);", "volatile int y = (0);",
+                     "volatile struct T { int x; struct { int z; } u; } y;", "struct { int x; } volatile y;",
+                     "volatile union { int x; } y, *z;", "volatile enum { A, B } y;",
+                     "switch (c) { case 1: volatile int y; }", "while (c) volatile int y = c;",
+                     "if (c) {} else volatile int y = c;"):
+            with self.subTest(text=text):
+                self.assertEqual(rules_of(
+                    f"#define VOL volatile\ntypedef volatile int vint;\nvoid f(int c) {{\n    {text}\n}}\n"), {"volatile-local"})
+        for text in ("for (volatile int *p = &g; c; ++p) {}", "for (vint *p = &g, *q = p; c; ++p) {}",
+                     "volatile struct { int x; } *y;", "vint (*y)[4] = p;", "const vint (*y)[4] = p;",
+                     "volatile unsigned int (*y)[4] = p;", "volatile Item (*y)[4] = p;", "VOL Item (*y)[4] = p;", "struct { volatile int x; } y;",
+                     "struct T { struct { volatile int x; } u; volatile int z; } y;",
+                     "for (; c; ) { *(vint *)c = 1; }", "switch (c) { case 1: c = *(vint *)c; }"):
+            with self.subTest(text=text):
+                self.assertEqual(rules_of(
+                    f"#define VOL volatile\ntypedef volatile int vint;\nvoid f(int c) {{\n    {text}\n}}\n"), set())
+
+    def test_inline_assembly_spellings(self):
+        for text in ("asm { nop }", "asm\n    {\n nop\n }", '__asm("nop");', '__asm__ volatile ("nop");', "asm nop"):
+            with self.subTest(text=text):
+                self.assertIn("inline-asm", rules_of(f"void f(int c) {{\n    {text}\n}}\n"))
+        self.assertEqual(rules_of("#define CLZ(x) asm { \\\n clz x, x }\nvoid f(int c) {\n    CLZ(c)\n}\n"),
+                         {"inline-asm"})
+        self.assertEqual(rules_of('/* asm { nop } */\nasm void f(void) {\n    nop\n}\n'
+                                  'void g(void) {\n    h("asm { nop }", s.asm_flags);\n}\n'), set())
 
     def test_pointer_to_volatile_and_hardware_access_are_clean(self):
         aliases = cfm.collect_aliases(["typedef volatile unsigned short vu16;\n"])

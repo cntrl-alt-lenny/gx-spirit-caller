@@ -42,8 +42,8 @@ void Ov011_ChooseSpot(int atTarget) {
             break;
         }
     } else if (atTarget) {
-        x = map->targetX >> 12;
-        y = map->targetY >> 12;
+        x = map->target.x >> 12;
+        y = map->target.y >> 12;
         spot = Ov011_GetHitMapColour(x, y) & 0xf;
         switch (map->view) {
         case VIEW_ISLAND:

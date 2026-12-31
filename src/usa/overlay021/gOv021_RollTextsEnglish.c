@@ -1,6 +1,8 @@
 #include "../game/ov021_strings.h"
 #include "../game/ov021_core.h"
 
+/* The texts of the credits outside Japan: 0 to 19 are headings, the others names. The Japanese
+ * table has the same order. */
 char *gOv021_RollTextsEnglish[ROLL_TEXTS] = {
     gOv021_RollTextE00, gOv021_RollTextE01, gOv021_RollTextE02, gOv021_RollTextE03,
     gOv021_RollTextE04, gOv021_RollTextE05, gOv021_RollTextE06, gOv021_RollTextE07,

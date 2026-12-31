@@ -1094,6 +1094,14 @@ src/jpn/overlay000/gOv000_BackButtonDrawsOnBg0.c:
     complete
     .rodata start:0x021b54f4 end:0x021b54f8
 
+src/jpn/overlay000/ov000_menuPaths.c:
+    complete
+    .data start:0x021b6320 end:0x021b6504
+
+src/jpn/overlay000/gOv000_BackButtonPlacesOnBg0.c:
+    complete
+    .rodata start:0x021b54f8 end:0x021b5500
+
 src/jpn/overlay000/gOv000_BackButtonSizesOnBg0.c:
     complete
     .rodata start:0x021b551c end:0x021b5520

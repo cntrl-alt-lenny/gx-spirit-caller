@@ -4,7 +4,7 @@
  * duelists and of the shadow run for all of them at once, in Ov011_AnimatePeople. */
 void Ov011_AddPersonSprites(int animation, int frame, int priority, int order, int *position,
         int mode, int affine, void *matrix) {
-    CellAnimation *sprite = gOv011_PersonSprites[animation];
+    CellAnimation *sprite = gOv011_Map.personSprites[animation];
 
     if (frame != FRAME_RUNNING) {
         CellAnimation_SetFrame(sprite, frame);

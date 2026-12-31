@@ -46,7 +46,7 @@ int Ov019_ReadListInput(DuelistList *list) {
             } else if (gKeys.repeated & KEY_DOWN) {
                 if (list->cursor < SHOWN_ROWS(list) - 1) {
                     list->cursor++;
-                    list->unk43c = list->cursor;
+                    list->cursorCopy = list->cursor;
                     PLAY_SOUND(SOUND_CURSOR);
                     Ov019_DoListAction(list, LIST_SHOW_INFO);
                 } else if (list->top + ROWS < list->count) {
@@ -60,7 +60,7 @@ int Ov019_ReadListInput(DuelistList *list) {
             } else if (gKeys.repeated & KEY_UP) {
                 if (list->cursor > 0) {
                     list->cursor--;
-                    list->unk43c = list->cursor;
+                    list->cursorCopy = list->cursor;
                     PLAY_SOUND(SOUND_CURSOR);
                     Ov019_DoListAction(list, LIST_SHOW_INFO);
                 } else if (list->top > 0) {

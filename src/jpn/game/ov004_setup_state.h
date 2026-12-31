@@ -34,7 +34,6 @@ extern char gOv004_LanguagePath[];
 extern u16 *gOv004_MbBitmaps[];
 extern u8 gOv004_AccessPointCursor;
 extern u8 gOv004_MoveSendingResult;
-extern u8 gOv004_AossWepKeyBytes[];
 extern u8 gOv004_SlotSettingsOrigin;
 extern u8 gOv004_OptionsMenuChoice;
 extern void *gOv004_OptionsMenuLitPalettes;

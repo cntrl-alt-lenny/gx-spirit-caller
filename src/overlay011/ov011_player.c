@@ -19,8 +19,8 @@ void Ov011_PlacePlayer(void) {
     map->playerY = y;
     map->pathTime = PATH_END;
     map->hasPath = 0;
-    map->targetX = x;
-    map->targetY = y;
+    map->target.x = x;
+    map->target.y = y;
 }
 
 /* Opens an area with the player at a point of it, in pixels. */
@@ -34,8 +34,8 @@ void Ov011_EnterAreaAt(int area, int x, int y) {
     gOv011_MapScene.work.playerY = y;
     gOv011_MapScene.work.pathTime = PATH_END;
     gOv011_MapScene.work.hasPath = 0;
-    gOv011_MapScene.work.targetX = x;
-    gOv011_MapScene.work.targetY = y;
+    gOv011_MapScene.work.target.x = x;
+    gOv011_MapScene.work.target.y = y;
     Ov011_CentreOnTarget();
 }
 
@@ -48,8 +48,8 @@ void Ov011_PutPlayerAtRedDorm(void) {
     gOv011_MapScene.work.playerY = y;
     gOv011_MapScene.work.pathTime = PATH_END;
     gOv011_MapScene.work.hasPath = 0;
-    gOv011_MapScene.work.targetX = x;
-    gOv011_MapScene.work.targetY = y;
+    gOv011_MapScene.work.target.x = x;
+    gOv011_MapScene.work.target.y = y;
 }
 
 void Ov011_StartWalking(void) {

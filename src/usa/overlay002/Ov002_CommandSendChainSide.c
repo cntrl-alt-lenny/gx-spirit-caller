@@ -4,6 +4,7 @@
 
 #include "../game/ov002_screen_command.h"
 
+/* Screen 0x42 receives the side comparison but has no handler. */
 void Ov002_CommandSendChainSide(void) {
     int player = COMMAND_PLAYER;
     int sideFlag = COMMAND.a;

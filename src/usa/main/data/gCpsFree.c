@@ -1,3 +1,3 @@
 #include "../../game/socket_callbacks.h"
 
-fn_02074720_t gCpsFree;
+fn_02074638_t gCpsFree;

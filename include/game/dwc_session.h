@@ -11,6 +11,7 @@
 #define GAME_DWC_SESSION_H_
 
 #include "game/socket_start.h"
+#include "game/dwc_nat.h"
 #include "game/runtime_length.h"
 #include "game/friend_key.h"
 #include "game/dwc_status.h"
@@ -355,24 +356,6 @@ enum {
 #include "dwc_connection_info.h"
 typedef DwcConnectionInfo DwcPeerData;
 
-/* A try to get through the routers to another player. The tag is that of the same record in
- * dwc_match.h, which cannot be included beside this header. */
-typedef struct DwcMatchNat {
-    unsigned char side;             /* 1: this console connects, 0: it waits for the other one */
-    unsigned char retries;
-    unsigned short port;
-    unsigned int address;
-    int cookie;                     /* 0x8: the number both sides give the server; 0: none */
-} DwcNatPeer;
-
-/* Where to reach a peer, as DwcMatch_HandleNatResult gets it. */
-typedef struct {
-    unsigned char unk0;
-    unsigned char unk1;
-    unsigned short port;            /* in network order */
-    unsigned int address;
-} DwcNatAddress;                    /* 8 bytes */
-
 enum { DWC_MAX_PLAYERS = 32 };
 
 struct GsBrowser;                   /* game/server_browser.h */
@@ -412,7 +395,7 @@ typedef struct {
     unsigned int natCookie;         /* 0x180: the last one that came */
     unsigned long long natTick;     /* 0x184: since when a new one is awaited; 0: is not */
     unsigned long long connectTick; /* 0x18c: since when the other console should connect */
-    DwcNatPeer nat;                 /* 0x194 */
+    DwcMatchNat nat;                /* 0x194 */
     int state;                      /* 0x1a0: DWC_MATCH_STATE_... */
     unsigned char pad1a4[0x10];
     unsigned short wantedPort;      /* 0x1b4: the server looked up in DWC_MATCH_STATE_LOOK_UP */

@@ -14,5 +14,5 @@ void WcmCpsifWmCallback(union WmEvent *event) {
     if (event->head.error == 0) {
         WCMi_ResetKeepAliveAlarm();
     }
-    OS_WakeupThread(gWCM_SendDcfThreadQueue);
+    OS_WakeupThread(&gWCM_SendDcfThreadQueue);
 }

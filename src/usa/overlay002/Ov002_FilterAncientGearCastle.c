@@ -21,10 +21,7 @@ int Ov002_FilterAncientGearCastle(int player, int area, int index) {
     if (Ov002_CountActiveCards(MASK_OF_RESTRICT) != 0) {
         return 0;
     }
-    if (Ov002_IsCardActiveAt(player, slot, ANCIENT_GEAR_CASTLE) == 0) {
-        goto ret0;
-    }
-    {
+    if (Ov002_IsCardActiveAt(player, slot, ANCIENT_GEAR_CASTLE) != 0) {
         int level = Ov002_GetHandCardLevel(SUMMON.player, SUMMON.copy);
         int required = (level >= 7 ? 1 : 0) + 1;
         int counters = (int)gOv002_Duel.players[SUMMON.player & 1].slots[slot].counter;
@@ -32,6 +29,5 @@ int Ov002_FilterAncientGearCastle(int player, int area, int index) {
             return PICK_TARGET_MASK;
         }
     }
-ret0:
     return 0;
 }

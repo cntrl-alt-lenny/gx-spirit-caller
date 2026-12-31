@@ -1,11 +1,3 @@
-enum {
-    DWC_AP_USB = 6,
-    DWC_AP_SHAP,
-    DWC_AP_FREE_SPOT,
-    DWC_AP_WAYPORT,
-    DWC_AP_WFC
-};
-
 #include "../game/dwc_ap.h"
 #include "../game/dwc_ap_scan.h"
 #include "../game/dwc_session.h"

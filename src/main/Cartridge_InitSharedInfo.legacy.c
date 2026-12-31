@@ -57,7 +57,7 @@ void Cartridge_InitSharedInfo(void) {
         CARTRIDGE_IS_IN = Cartridge_CheckIdentity() != 0;
         INFO_IS_SET = 1;
     }
-    Copy32((const void *)0xffff0020, gCartridgeHeader_Logo, 0x9c);
+    Copy32((const void *)0xffff0020, gCtrdgHeaderBuffer.logo, sizeof(gCtrdgHeaderBuffer.logo));
     DC_FlushAll();
     Cartridge_SendFifoWord((((unsigned int)&gCtrdgHeaderBuffer - 0x02000000) >> 5 << 6) | 1);
     while (gCtrdgInitState.infoIsReady != 1) {

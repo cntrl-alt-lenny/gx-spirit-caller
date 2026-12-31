@@ -279,6 +279,7 @@ extern char gOv003_DiskNcerFormat[], gOv003_DiskNanrFormat[], gOv003_DiskNcgrFor
     gOv003_DiskNclrFormat[];
 extern char gOv003_BustupNcerFormat[], gOv003_BustupNanrFormat[], gOv003_BustupNcgrFormat[],
     gOv003_BustupNclrFormat[];
+/* The same with "_j" and "_e" at the end: Don Zaloog has a Japanese picture and another one. */
 extern char gOv003_BustupJNcerFormat[], gOv003_BustupJNanrFormat[], gOv003_BustupJNcgrFormat[],
     gOv003_BustupJNclrFormat[];
 extern char gOv003_BustupENcerFormat[], gOv003_BustupENanrFormat[], gOv003_BustupENcgrFormat[],

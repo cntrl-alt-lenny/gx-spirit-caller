@@ -3,6 +3,7 @@
 
 struct Gt2Socket;
 
+/* closeState is 2 meanwhile: DwcMatch_HandleDisconnectDuringMatch then does not start a recovery. */
 void DwcMatch_CloseAllPeers(void) {
     DWC_MATCH->closeState = 2;
     Gt2_CloseAllConnections(*DWC_MATCH->socket);

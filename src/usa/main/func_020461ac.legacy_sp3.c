@@ -1,8 +1,8 @@
+#include "../game/dwc_connections.h"
+#include "../game/dwc_search.h"
 #include "../game/dwc_session.h"
 
-extern int Dwc_MakePlayerMask(unsigned char *playerIds, int count);
 extern void DwcMatch_RecountPeers(void);
-extern void DwcMatch_ResetReportedCounts(void);
 
 /* The result of the matching (DwcMatchedCallback): brings the session's state and this player's
  * number up to date and passes the result on. */

@@ -1,32 +1,25 @@
+/* The same code as in Europe; only the record of the match is 8 bytes shorter here. */
+#include "../game/dwc_match_data.h"
+#include "../game/dwc_service_data.h"
+#include "game/buddy_status.h"
+#include "../game/buddy_profiles.h"
+#include "../game/dwc_login.h"
+#include "../game/string_source.h"
+#include "../game/status_text.h"
 #include <nitro/os_time.h>
 
 #include "../game/dwc_match.h"
+#include "../game/status_text.h"
 
-/* A buddy's status, GpBuddyStatus of dwc_session.h; that header cannot stand beside dwc_match.h. */
-typedef struct {
-    int profileId;
-    int status;
-    char statusText[0x100];
-    char location[0x100];
-    unsigned int address;
-    int port;
-} BuddyStatus;
 #define PRESENCE_SEARCHING_FRIENDS 4
 
-extern void *DwcLogin_GetUserData(void);
-struct DwcRecord; /* game/dwc_session.h; the same record as FriendKey */
+struct DwcRecord; /* game/dwc_record.h */
 extern int DWC_GetGsProfileId(DwcUserData *userData, struct DwcRecord *friendRecord);
 extern int Dwc_CheckFriendRecord(const void *friendData);
 struct GpConnection;
-extern int Gp_GetBuddyIndex(struct GpConnection **connection, int profileId, int *index);
-struct GpConnection;
-extern int Gp_GetBuddyStatus(struct GpConnection **connection, int index, BuddyStatus *out);
+extern int Gp_GetBuddyStatus(struct GpConnection **connection, int index, GpBuddyStatus *out);
 extern int Dwc_ReadDelimitedValue(char *key, char *value, char *text, int separator);
-extern unsigned int strtoul(const char *text, char **end, int base);
 extern int DwcMatch_RequestMatch(int profileId, int sendLater);
-extern unsigned int gDwcStatusVersionKey[1]; /* one word with the text "VER" */
-extern char gDwcMatchMaxMembersKey[]; /* "FME": must equal maxMembers */
-extern char gDwcStatusMdfKey[]; /* "MDF": only has to be there */
 
 /* Asks the next listed friend who searches too, with the same version and number of players, for a
  * match. `stayOnCurrent`: begins with the friend at friendCursor, not with the one after. A request
@@ -43,7 +36,7 @@ int DwcMatch_RequestNextFriendMatch(int sendLater, int stayOnCurrent, int lastPr
     char fme[6];
     int buddyIndex;
     char version[12];
-    BuddyStatus status;
+    GpBuddyStatus status;
     DwcMatchWork *work;
     DwcMatchWork *listWork;
     DwcMatchWork *indexWork;
@@ -106,7 +99,7 @@ int DwcMatch_RequestNextFriendMatch(int sendLater, int stayOnCurrent, int lastPr
         if (status.status != PRESENCE_SEARCHING_FRIENDS) {
             continue;
         }
-        i = Dwc_ReadDelimitedValue((char *)gDwcStatusVersionKey, version, status.statusText, '/');
+        i = Dwc_ReadDelimitedValue(gDwcStatusVersionKey, version, status.statusText, '/');
         result = Dwc_ReadDelimitedValue(gDwcMatchMaxMembersKey, fme, status.statusText, '/');
         mdfLength = Dwc_ReadDelimitedValue(gDwcStatusMdfKey, mdf, status.statusText, '/');
         if (i <= 0 || result <= 0 || mdfLength <= 0) {

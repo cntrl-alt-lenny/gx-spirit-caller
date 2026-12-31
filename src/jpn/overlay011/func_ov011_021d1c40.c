@@ -1,84 +1,66 @@
-typedef unsigned int u32;
-typedef struct {
-    char pad0[0x268];
-    u32 lo268:5;
-    u32 value268:4;
-    u32 hi268:23;
-    u32 unused26c;
-    u32 flags270;
-    u32 lo274:9;
-    u32 mode274:4;
-    u32 value274:8;
-    u32 hi274:11;
-    u32 unused278, unused27c;
-    u32 flags280;
-    signed int state:8;
-    u32 value284:4;
-    u32 idx284:8;
-    u32 end284:8;
-    u32 hi284:4;
-} State;
-extern State gOv011_Map;
-extern unsigned Ov011_HasNewHighlight(void);
-extern void Ov011_UpdateChoice(void);
-extern int Ov011_SpendPathTime(void);
-extern void Ov011_ScrollToTarget(void);
-extern void Ov011_ScrollToPlayer(void);
-extern void Ov011_ClearPath(void);
-extern void Ov011_GoToArea(void);
-extern void Ov011_StartWalking(void);
-extern void Ov011_EndWalking(void);
-extern int Ov011_HasArrived(void);
+/* The walk to a goal by itself: to a duelist, a place or a point, also in another area. A
+ * script asks for it (Ov000_CmdMoveToStructure), or another scene with SharedState.goalDuelist. */
+#include "../game/ov011_core.h"
+
 extern int Ov011_FinishWalkIfArrived(void);
-extern void Ov011_GoToGoal(int idx);
+extern void Ov011_GoToGoal(int goal);
+
+/* The change of the view is over, in one phase or the other. */
+#define IS_VIEW_READY(map) \
+    (((map)->phase == PHASE_ARRIVAL && (map)->step == STEP_SCRIPT) \
+        || ((map)->phase == PHASE_CHOOSING && (map)->step == STEP_READY))
+
 void Ov011_UpdateGoal(void) {
-    State *s = &gOv011_Map;
-    switch (s->state) {
-    case 1:
-        if (Ov011_HasNewHighlight() == 0) s->state = 0;
-        break;
-    case 2:
-        if (Ov011_HasArrived() != 0) s->state = 0;
-        break;
-    case 3:
-        if ((s->mode274 == 0 && s->value274 == 20) ||
-            (s->mode274 == 1 && s->value274 == 0)) {
-            Ov011_EndWalking();
-            s->value268 = s->value284;
-            s->state = 4;
+    MapWork *map = &gOv011_Map;
+
+    switch (map->goalStep) {
+    case GOAL_LEAVE_AREA:
+        if (Ov011_HasNewHighlight() == 0) {
+            map->goalStep = GOAL_NONE;
         }
         break;
-    case 4:
+    case GOAL_WALK_TO_AREA:
+        if (Ov011_HasArrived() != 0) {
+            map->goalStep = GOAL_NONE;
+        }
+        break;
+    case GOAL_WAIT_FOR_ISLAND:
+        if (IS_VIEW_READY(map)) {
+            Ov011_EndWalking();
+            map->area = map->goalArea;
+            map->goalStep = GOAL_CHOOSE_AREA;
+        }
+        break;
+    case GOAL_CHOOSE_AREA:
         if (Ov011_HasNewHighlight() == 0) {
-            s->flags280 |= 0x200;
+            map->updateChoice = 1;
             Ov011_UpdateChoice();
             Ov011_StartWalking();
-            s->state = 5;
+            map->goalStep = GOAL_CROSS_ISLAND;
         }
         break;
-    case 5:
+    case GOAL_CROSS_ISLAND:
         if (Ov011_HasArrived() != 0) {
             Ov011_EndWalking();
             Ov011_SpendPathTime();
             Ov011_ClearPath();
             Ov011_GoToArea();
             Ov011_ScrollToPlayer();
-            s->state = 6;
+            map->goalStep = GOAL_WAIT_FOR_AREA;
         }
         break;
-    case 6:
-        if ((s->mode274 == 0 && s->value274 == 20) ||
-            (s->mode274 == 1 && s->value274 == 0)) {
-            Ov011_GoToGoal(s->idx284);
-            s->state = 7;
+    case GOAL_WAIT_FOR_AREA:
+        if (IS_VIEW_READY(map)) {
+            Ov011_GoToGoal(map->goal);
+            map->goalStep = GOAL_WALK;
         }
         break;
-    case 7:
+    case GOAL_WALK:
         if (Ov011_FinishWalkIfArrived() == 0) {
             Ov011_ScrollToTarget();
-            s->flags270 &= ~0x10000000;
-            s->state = 0;
-            s->end284 = 0;
+            map->freeScroll = 0;
+            map->goalStep = GOAL_NONE;
+            map->goalDuelist = 0;
         }
         break;
     }

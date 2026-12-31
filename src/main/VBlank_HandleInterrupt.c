@@ -6,17 +6,17 @@
 
 /* Records the interrupt, runs the callbacks and wakes the main thread. */
 void VBlank_HandleInterrupt(void) {
-    gMainThread->shared.interruptFlags |= IRQ_VBLANK;
-    gMainThread->shared.vblanks++;
+    gMainThread.shared.interruptFlags |= IRQ_VBLANK;
+    gMainThread.shared.vblanks++;
     IRQ_CHECK_FLAGS |= IRQ_VBLANK;
-    if (gMainThread->shared.soundCallback != 0) {
-        gMainThread->shared.soundCallback();
+    if (gMainThread.shared.soundCallback != 0) {
+        gMainThread.shared.soundCallback();
     }
-    if (gMainThread->shared.wirelessCallback != 0) {
-        gMainThread->shared.wirelessCallback();
+    if (gMainThread.shared.wirelessCallback != 0) {
+        gMainThread.shared.wirelessCallback();
     }
-    if (gMainThread->shared.vblank != 0) {
-        gMainThread->shared.vblank();
+    if (gMainThread.shared.vblank != 0) {
+        gMainThread.shared.vblank();
     }
-    OS_WakeupThreadDirect(gMainThread->thread);
+    OS_WakeupThreadDirect(gMainThread.thread);
 }

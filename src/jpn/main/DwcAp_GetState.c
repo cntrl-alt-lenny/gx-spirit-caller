@@ -2,5 +2,5 @@
 #include "../game/dwc_ap_blocks.h"
 
 unsigned int DwcAp_GetState(void) {
-    return gDwcApContext->unk09;
+    return gDwcApContext->currentState;
 }

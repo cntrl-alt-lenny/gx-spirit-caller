@@ -1,5 +1,5 @@
 #include "../game/cps_send_buffer.h"
-#include <game/sockets.h>
+#include "../game/sockets.h"
 
 /* Gives the address back to the DHCP server; there is no answer to wait for. */
 void dhcp_release_server(void) {

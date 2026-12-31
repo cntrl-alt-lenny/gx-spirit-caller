@@ -9,7 +9,11 @@
  * that come into view are copied to video memory.
  *
  * C++ like the original: __sinit_ov015_021b5a28 constructs gOv015_MailScreen and registers its
- * destructor. */
+ * destructor.
+ *
+ * Differs from Europe: in every language a byte with the top bit set counts as the first of two when
+ * the player's name is put into a text. In Europe only Japanese text has such pairs. */
+#include "../game/destructor.h"
 #include <nitro/fs.h>
 #include <nitro/os_cache.h>
 #include <nitro/std.h>
@@ -17,8 +21,10 @@
 #include <runtime/string_size.h>
 
 extern "C" {
-#include "game/card_files.h"
+#include "../game/card_files.h"
+#include "../game/gx_dma.h"
 #include "../game/ov015_core.h"
+#include "../game/ov015_strings.h"
 }
 
 /* A message in the saved game. */
@@ -92,12 +98,7 @@ struct MailScreen {
 
 /* The entry of the screen in the list of destructors. It comes first, and mwccarm reaches the
  * screen through it. */
-struct DestructorRecord {
-    void *next;
-    void (*destructor)(void *);
-    void *object;
-};
-DestructorRecord gOv015_MailScreenDestructor;
+DestructorNode gOv015_MailScreenDestructor;
 Allocator gOv015_Allocator;
 MailScreen gOv015_MailScreen;
 
@@ -118,20 +119,12 @@ enum { TEXT_NO_MAIL = 0x6ff };
 #define SET_PLANES(reg, planes) (reg) = ((reg) & ~PLANES_MASK) | PLANES(planes)
 
 extern "C" {
-extern struct {
-    char pad00[0xa4];
-    u16 count;
-} data_0210686c;                    /* a part of the saved game: how many messages there are */
-extern char gSave_Name[];        /* another one, Save.name */
-extern int gGxDmaChannel;           /* the DMA channel for video memory; -1: copy without DMA */
-extern const char gOv015_LanguageMark[];                    /* "#" */
+#include "../game/display_sort.h"
 
 void *Memory_AllocForGroup(int size, int alignment, int group);      /* allocates */
 char *STD_SearchString(char *text, const char *pattern);
 /* An open file of game/file_system.h, which cannot be included here. */
-struct FsFile {
-    char unk00[0x48];
-};
+#include "../game/fs_file.h"
 int File_Read(FsFile *file, void *dst, int length);      /* reads from a file */
 Mail *Mail_Get(int index);                             /* message 0 is the newest one */
 char *Duelist_GetShortName(int duelist);                           /* the first name */
@@ -325,10 +318,10 @@ int Ov015_InsertPlayerName(char *dest, char *src) {
             length += 2;
         } else if (c == '^') {
             if (src[1] == 'p') {
-                int nameLength = Strlen(gSave_Name);
+                int nameLength = Strlen(gSave.name);
 
                 if (dest != 0) {
-                    STD_CopyString(dest, gSave_Name);
+                    STD_CopyString(dest, gSave.name);
                     dest += nameLength;
                 }
                 length += nameLength;
@@ -797,7 +790,7 @@ int Ov015_FadeLayerOut(int time) {
     {
         int weight = screen->fade * FULL_WEIGHT / screen->fadeLength;
 
-        G2x_SetBlendAlpha_((u16 *)&REG_DB_BLDCNT, PLANE_BG0 | PLANE_OBJ, PLANE_BG3, weight,
+        G2x_SetBlendAlpha_(&REG_DB_BLDCNT, PLANE_BG0 | PLANE_OBJ, PLANE_BG3, weight,
             FULL_WEIGHT - weight);
     }
     if (screen->fade == 0) {
@@ -819,7 +812,7 @@ int Ov015_FadeLayerIn(int time) {
     {
         int weight = screen->fade * FULL_WEIGHT / screen->fadeLength;
 
-        G2x_SetBlendAlpha_((u16 *)&REG_DB_BLDCNT, PLANE_BG0 | PLANE_OBJ, PLANE_BG3,
+        G2x_SetBlendAlpha_(&REG_DB_BLDCNT, PLANE_BG0 | PLANE_OBJ, PLANE_BG3,
             FULL_WEIGHT - weight, weight);
     }
     if (screen->fade != 0) {
@@ -882,7 +875,7 @@ int Ov015_StartMail(void) {
     gOv015_MailScreen.tree = &gOv005_Tree;
     gOv015_MailScreen.list = &gOv005_TreeList;
     Ov005_ClearGlobalTreeAndResetFields(&gOv005_Tree);
-    count = data_0210686c.count;
+    count = gSave.mailCount;
     if (count > 0) {
         screen->file = Ov005_MakeFlatTree(screen->tree, count);
         for (i = 1; i <= count; i++) {
@@ -1295,7 +1288,8 @@ int Ov015_RunSendMailScene(void) {
     return 0;
 }
 
-/* Destroys the two members that have a destructor. */
+/* Destroys the two members that have a destructor. The original returns the screen, which nobody
+ * reads; that is why its registration below needs a cast. */
 MailScreen *Ov015_DestructMailScreen(MailScreen *screen) {
     Ov015_DestructCursor(&screen->cursor);
     Ov015_DestructButton(&screen->button);

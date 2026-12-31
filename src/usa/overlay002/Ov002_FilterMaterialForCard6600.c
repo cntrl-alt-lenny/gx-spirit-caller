@@ -21,16 +21,10 @@ int Ov002_FilterMaterialForCard6600(int player, int area, int index) {
         return 0;
     }
 
-    if (slot < FIRST_BACK_ROW) {
-        if (Ov002_IsTrapMonster(player, slot) == 0) {
-            goto fail;
-        }
-    }
-
-    if (Ov002_CanSlotGoToGrave(player, slot) != 0) {
+    if ((slot >= FIRST_BACK_ROW || Ov002_IsTrapMonster(player, slot) != 0) &&
+            Ov002_CanSlotGoToGrave(player, slot) != 0) {
         return PICK_TARGET_MASK;
     }
 
-fail:
     return 0;
 }

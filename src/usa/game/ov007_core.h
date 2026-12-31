@@ -1,9 +1,10 @@
 /* game/ov007_core.h: overlay 7, the viewer for attack effects.
  *
- * The upper screen shows the card of a monster in 3D, and the A button plays an attack on it. The
- * player of scripts (script_player.h) draws both; the menu chooses the kind of attack, its size and
- * position, whether it is reflected, and the monster.
- */
+ * A tool of the developers: the table of scenes in main (gSceneTable) calls it "attack effect",
+ * and its Japanese menu on the lower screen "effect view". The upper screen shows the card of a
+ * monster in 3D, and the A button plays an attack on it. The player of scripts (script_player.h)
+ * draws both; the menu chooses the kind of attack, its size and position, whether it is
+ * reflected, and the monster. */
 #ifndef GAME_OV007_CORE_H_
 #define GAME_OV007_CORE_H_
 
@@ -51,7 +52,7 @@ extern EffectView gOv007_View;
 #define POSITIONS 3
 typedef struct {
     const u32 *script;
-    const char *name;
+    const char *name;               /* "E1001" and so on, and the Japanese name */
     int sounds[SIZES];
     const short *soundFrames[SIZES];    /* when to play it; -1 ends the list */
 } Attack;                           /* 0x20 bytes */
@@ -71,6 +72,7 @@ extern SceneStep gOv007_EffectViewerSteps[];
 extern CardFiles gOv007_GameText;
 extern char gOv007_FontBuffer[];    /* 0x80000 bytes */
 
+/* Texts of the menu, in Japanese. */
 extern char gOv007_MenuFormat[];
 extern char gOv007_TextSmall[], gOv007_TextMiddle[], gOv007_TextLarge[];
 extern char gOv007_TextLeft[], gOv007_TextRight[];

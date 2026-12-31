@@ -1,24 +1,12 @@
-extern int StoryEvent_PreviewScript(char *a);
-extern char *Story_PrepareScript(void);
-extern char *SysWork_GetStoryEvent(void);
-extern void Ov000_StartScript(int a);
-extern unsigned int SysWork_GetTime(void);
-extern int Ov011_GetSpotField(int a0, int a1, int a2);
-extern char gOv011_Script[];
-typedef struct {
-    char pad[0x2a4];
-    unsigned int unused0 : 5;
-    unsigned int a : 4;
-    unsigned int unused1 : 4;
-    unsigned int b : 4;
-    unsigned int unused2 : 15;
-} State;
-extern State gOv011_MapScene;
+#include "../game/ov011_core.h"
+
+/* Start the chosen story script and return the duel field for the current spot. */
 int Ov011_StartStoryAndGetSpotField(void) {
-    unsigned int value;
-    StoryEvent_PreviewScript(gOv011_Script);
+    u32 time;
+
+    StoryEvent_PreviewScript(&gOv011_Map.script);
     Story_PrepareScript();
-    Ov000_StartScript(*(int *)SysWork_GetStoryEvent());
-    value = SysWork_GetTime();
-    return Ov011_GetSpotField(gOv011_MapScene.a, gOv011_MapScene.b, value);
+    Ov000_StartScript(SCRIPT_WORK()->script);
+    time = SysWork_GetTime();
+    return Ov011_GetSpotField(gOv011_MapScene.work.area, gOv011_MapScene.work.spot, time);
 }

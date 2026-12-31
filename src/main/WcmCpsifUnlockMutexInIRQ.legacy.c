@@ -14,5 +14,5 @@ void WcmCpsifUnlockMutexInIRQ(OSMutex *mutex) {
         return;
     }
     mutex->thread = 0;
-    OS_WakeupThread(mutex);
+    OS_WakeupThread(&mutex->waiting);
 }

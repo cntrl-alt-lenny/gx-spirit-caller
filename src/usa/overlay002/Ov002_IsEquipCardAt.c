@@ -7,24 +7,32 @@
 
 extern unsigned int Card_GetIcon(int id);
 int Ov002_IsEquipCardAt(int player, int slot, int cardId) {
-    if (cardId == 0) return 0;
+    if (cardId == 0) {
+        return 0;
+    }
     if (slot >= 5 && slot < FIELD_SLOT) {
-        if (Card_IsMonster(cardId)) return 1;
+        if (Card_IsMonster(cardId)) {
+            return 1;
+        }
     }
     if (Card_GetIcon(cardId) == 3) {
-        if (slot <= 4) return 0;
-        if (slot > FIELD_SLOT) return 1;
-        return gOv002_Duel.players[player & 1].slots[slot].active != 0;
+        if (slot <= 4) {
+            return 0;
+        }
+        if (slot > FIELD_SLOT) {
+            return 1;
+        }
+        return gOv002_Duel.players[player & 1].slots[slot].faceUp != 0;
     }
     switch (cardId) {
     case KUNAI_WITH_CHAIN: case METALMORPH: case 0x13ea: case BLAST_WITH_CHAIN:
     case HERO_RING: case D_SHIELD: case D_CHAIN:
         if (slot >= 5 && slot < FIELD_SLOT) {
-            int pos = slot * 20;
-            if (gOv002_Duel.players[player & 1].slots[slot].active) {
-                /* Keep the byte offset for flags to match the indexed load. */
-                u32 flags = *(u32 *)(gOv002_Duel_SlotFlags + (player & 1) * 0x868 + pos);
-                if (!(((flags >> 1) | (flags >> 2)) & 1)) return 1;
+            if (gOv002_Duel.players[player & 1].slots[slot].faceUp) {
+                if (!(((gOv002_Duel.players[player & 1].slots[slot].flags >> 1) |
+                        (gOv002_Duel.players[player & 1].slots[slot].flags >> 2)) & 1)) {
+                    return 1;
+                }
             }
         }
         break;

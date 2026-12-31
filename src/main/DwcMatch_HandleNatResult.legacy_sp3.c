@@ -21,9 +21,8 @@ enum { NAT_FAILED = 1, NAT_FAILED_TRY_AGAIN = 2 };
 extern void DwcMatch_SetState(int state);
 extern int DwcMatch_RestartOrFail(int unused);
 extern int DwcMatch_RecoverPeerFailure(int profileId);
-extern int DwcMatch_StartNatNegotiation(struct DwcMatchNat *nat); /* a DwcNatPeer */
 
-void DwcMatch_HandleNatResult(int result, int unused, DwcNatAddress *found, DwcNatPeer *nat) {
+void DwcMatch_HandleNatResult(int result, int unused, DwcNatAddress *found, DwcMatchNat *nat) {
     int index;
     char profileText[12];
     DwcMatchWork *work;
@@ -39,7 +38,7 @@ void DwcMatch_HandleNatResult(int result, int unused, DwcNatAddress *found, DwcN
         nat->cookie = 0;
         DWC_MATCH->numPlayers++;
         index = DWC_MATCH->numPlayers;
-        if (nat->side != 0) {
+        if (nat->clientIndex != 0) {
             unsigned short port;
             DwcMatchWork *peers;
             char *endpoint;
@@ -99,7 +98,7 @@ void DwcMatch_HandleNatResult(int result, int unused, DwcNatAddress *found, DwcN
         if (failure != NAT_FAILED_TRY_AGAIN && failure != NAT_FAILED) {
             return;
         }
-        if (nat->side == 0) {
+        if (nat->clientIndex == 0) {
             if (failure == NAT_FAILED
                 || (failure == NAT_FAILED_TRY_AGAIN && nat->retries >= 1)) {
                 nat->cookie = 0;

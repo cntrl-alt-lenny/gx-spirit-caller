@@ -6095,25 +6095,9 @@ src/overlay004/gOv004_AossCrcTable.c:
     complete
     .bss start:0x02291930 end:0x02291d30
 
-src/overlay004/bss/data_ov004_bss_2.s:
+src/overlay004/gOv004_AossNetworks.c:
     complete
-    .bss start:0x02291d30 end:0x02291d38
-
-src/overlay004/gOv004_AossWep64.c:
-    complete
-    .bss start:0x02291d38 end:0x02291e68
-
-src/overlay004/gOv004_AossWep128.c:
-    complete
-    .bss start:0x02291e68 end:0x02291f98
-
-src/overlay004/gOv004_AossWpaTkip.c:
-    complete
-    .bss start:0x02291f98 end:0x02292008
-
-src/overlay004/gOv004_AossWpaAes.c:
-    complete
-    .bss start:0x02292008 end:0x022923d0
+    .bss start:0x02291d30 end:0x022923d0
 
 src/overlay004/gOv004_AossMallocFunc.c:
     complete
@@ -6139,9 +6123,13 @@ src/overlay004/gOv004_AossMessageQueue.c:
     complete
     .bss start:0x022923f0 end:0x02292410
 
+src/overlay004/gOv004_AossWepKey.c:
+    complete
+    .bss start:0x02292410 end:0x02292470
+
 src/overlay004/bss/data_ov004_bss_3.s:
     complete
-    .bss start:0x02292410 end:0x02292480
+    .bss start:0x02292470 end:0x02292480
 
 src/overlay004/gOv004_AossFoundNetwork.c:
     complete
@@ -6163,7 +6151,7 @@ src/overlay004/gOv004_AossJoinMode.c:
     complete
     .bss start:0x0229254c end:0x02292550
 
-src/overlay004/bss/data_ov004_bss_3_client.s:
+src/overlay004/gOv004_AossScanName.legacy.c:
     complete
     .bss start:0x02292550 end:0x02292558
 
@@ -6183,7 +6171,7 @@ src/overlay004/gOv004_AossJoinKey.c:
     complete
     .bss start:0x02292564 end:0x02292568
 
-src/overlay004/bss/data_ov004_bss_3_client_gOv004_AossScanBssidBuffer.s:
+src/overlay004/gOv004_AossScanBssidBuffer.c:
     complete
     .bss start:0x02292568 end:0x02292570
 
@@ -6191,7 +6179,7 @@ src/overlay004/gOv004_AossScanNameBuffer.c:
     complete
     .bss start:0x02292570 end:0x02292590
 
-src/overlay004/bss/data_ov004_bss_3_client_gOv004_AossScanBssidBuffer_gOv004_WarpHasName.s:
+src/overlay004/gOv004_WarpHasName.c:
     complete
     .bss start:0x02292590 end:0x02292594
 
@@ -6259,7 +6247,7 @@ src/overlay004/gOv004_WarpDriverPart.c:
     complete
     .bss start:0x022925d0 end:0x022925d4
 
-src/overlay004/bss/data_ov004_bss_3_client_gOv004_WarpScanBssid.s:
+src/overlay004/gOv004_WarpScanName.legacy.c:
     complete
     .bss start:0x022925d4 end:0x022925dc
 
@@ -6319,9 +6307,17 @@ src/overlay004/gOv004_WarpWcmHandler.c:
     complete
     .bss start:0x02292610 end:0x02292614
 
-src/overlay004/bss/data_ov004_bss_3_client_gOv004_WarpOwnMac.s:
+src/overlay004/gOv004_WarpOwnMac.c:
     complete
-    .bss start:0x02292614 end:0x0229262c
+    .bss start:0x02292614 end:0x0229261c
+
+src/overlay004/gOv004_WarpPeerMac.c:
+    complete
+    .bss start:0x0229261c end:0x02292624
+
+src/overlay004/gOv004_WarpScanBssidBuffer.c:
+    complete
+    .bss start:0x02292624 end:0x0229262c
 
 src/overlay004/gOv004_WarpMessages.c:
     complete
@@ -6335,9 +6331,13 @@ src/overlay004/gOv004_WarpSocketMutex.c:
     complete
     .bss start:0x0229264c end:0x02292664
 
+src/overlay004/gOv004_WarpSessionKey.c:
+    complete
+    .bss start:0x02292664 end:0x0229267c
+
 src/overlay004/bss/data_ov004_bss_3_client_gOv004_WarpSessionKey.s:
     complete
-    .bss start:0x02292664 end:0x02292684
+    .bss start:0x0229267c end:0x02292684
 
 src/overlay004/gOv004_WarpScanNameBuffer.c:
     complete
@@ -6367,6 +6367,318 @@ src/overlay004/gOv004_WarpPacket.c:
     complete
     .bss start:0x022932c4 end:0x02293ac4
 
-src/overlay004/bss/data_ov004_bss_3_client_gOv004_WaitIcon.s:
+src/overlay004/gOv004_WaitIcon.c:
     complete
-    .bss start:0x02293ac4 end:0x02293d00
+    .bss start:0x02293ac4 end:0x02293ac8
+
+src/overlay004/gOv004_ButtonBar.c:
+    complete
+    .bss start:0x02293ac8 end:0x02293acc
+
+src/overlay004/gOv004_TopMessageOpen.c:
+    complete
+    .bss start:0x02293acc end:0x02293ad0
+
+src/overlay004/gOv004_LanguagePath.c:
+    complete
+    .bss start:0x02293ad0 end:0x02293b10
+
+src/overlay004/gOv004_Cursor.c:
+    complete
+    .bss start:0x02293b10 end:0x02293b14
+
+src/overlay004/gOv004_Title.c:
+    complete
+    .bss start:0x02293b14 end:0x02293b18
+
+src/overlay004/gOv004_SignalIcon.c:
+    complete
+    .bss start:0x02293b18 end:0x02293b1c
+
+src/overlay004/gOv004_Keyboard.c:
+    complete
+    .bss start:0x02293b1c end:0x02293b20
+
+src/overlay004/gOv004_NumberPad.c:
+    complete
+    .bss start:0x02293b20 end:0x02293b24
+
+src/overlay004/gOv004_Aoss.legacy_sp3.c:
+    complete
+    .bss start:0x02293b24 end:0x02293b2c
+
+src/overlay004/gOv004_Language.c:
+    complete
+    .bss start:0x02293b2c end:0x02293b30
+
+src/overlay004/gOv004_Screen.c:
+    complete
+    .bss start:0x02293b30 end:0x02293b50
+
+src/overlay004/gOv004_MessageFiles.c:
+    complete
+    .bss start:0x02293b50 end:0x02293b54
+
+src/overlay004/gOv004_SettingsMove.c:
+    complete
+    .bss start:0x02293b54 end:0x02293b58
+
+src/overlay004/gOv004_WarpStatus.c:
+    complete
+    .bss start:0x02293b58 end:0x02293b5c
+
+src/overlay004/gOv004_Messages.c:
+    complete
+    .bss start:0x02293b5c end:0x02293b60
+
+src/overlay004/gOv004_TopMenuChoice.legacy_sp3.c:
+    complete
+    .bss start:0x02293b60 end:0x02293b68
+
+src/overlay004/gOv004_EraseQuestionAnswer.c:
+    complete
+    .bss start:0x02293b68 end:0x02293b6c
+
+src/overlay004/gOv004_OptionsMenuChoice.c:
+    complete
+    .bss start:0x02293b6c end:0x02293b70
+
+src/overlay004/gOv004_OptionsMenuChosen.c:
+    complete
+    .bss start:0x02293b70 end:0x02293b7c
+
+src/overlay004/gOv004_MoveSendingResult.c:
+    complete
+    .bss start:0x02293b7c end:0x02293b80
+
+src/overlay004/gOv004_MoveWarningAnswer.c:
+    complete
+    .bss start:0x02293b80 end:0x02293b84
+
+src/overlay004/gOv004_MoveRefusedFrames.c:
+    complete
+    .bss start:0x02293b84 end:0x02293b88
+
+src/overlay004/gOv004_MoveFailedNewTopMessage.c:
+    complete
+    .bss start:0x02293b88 end:0x02293b8c
+
+src/overlay004/gOv004_MoveFailedAnswer.c:
+    complete
+    .bss start:0x02293b8c end:0x02293b90
+
+src/overlay004/gOv004_MoveQuestionBroken.c:
+    complete
+    .bss start:0x02293b90 end:0x02293b94
+
+src/overlay004/gOv004_MoveQuestionAnswer.c:
+    complete
+    .bss start:0x02293b94 end:0x02293b98
+
+src/overlay004/gOv004_MoveWaitResult.c:
+    complete
+    .bss start:0x02293b98 end:0x02293b9c
+
+src/overlay004/gOv004_AossFound.c:
+    complete
+    .bss start:0x02293b9c end:0x02293ba0
+
+src/overlay004/gOv004_AossSearchTask.c:
+    complete
+    .bss start:0x02293ba0 end:0x02293ba8
+
+src/overlay004/gOv004_AossDoneFrames.c:
+    complete
+    .bss start:0x02293ba8 end:0x02293bac
+
+src/overlay004/gOv004_AccessPointCursor.c:
+    complete
+    .bss start:0x02293bac end:0x02293bb0
+
+src/overlay004/gOv004_AccessPoints.c:
+    complete
+    .bss start:0x02293bb0 end:0x02293bb8
+
+src/overlay004/gOv004_TextEntry.c:
+    complete
+    .bss start:0x02293bb8 end:0x02293bbc
+
+src/overlay004/gOv004_AddressEntry.c:
+    complete
+    .bss start:0x02293bbc end:0x02293bc0
+
+src/overlay004/gOv004_TestError.c:
+    complete
+    .bss start:0x02293bc0 end:0x02293bc4
+
+src/overlay004/gOv004_SlotSettingsItem.c:
+    complete
+    .bss start:0x02293bc4 end:0x02293bc8
+
+src/overlay004/gOv004_SlotSettingsOrigin.c:
+    complete
+    .bss start:0x02293bc8 end:0x02293bcc
+
+src/overlay004/gOv004_SlotSettingsRow.c:
+    complete
+    .bss start:0x02293bcc end:0x02293bd0
+
+src/overlay004/gOv004_SlotSettings.c:
+    complete
+    .bss start:0x02293bd0 end:0x02293bd8
+
+src/overlay004/gOv004_WarpStep2Result.c:
+    complete
+    .bss start:0x02293bd8 end:0x02293bdc
+
+src/overlay004/gOv004_WarpStep3Result.c:
+    complete
+    .bss start:0x02293bdc end:0x02293be0
+
+src/overlay004/gOv004_WarpDoneFrames.c:
+    complete
+    .bss start:0x02293be0 end:0x02293be4
+
+src/overlay004/gOv004_WarpStep1Result.c:
+    complete
+    .bss start:0x02293be4 end:0x02293be8
+
+src/overlay004/gOv004_AccessPointSearchResult.c:
+    complete
+    .bss start:0x02293be8 end:0x02293bec
+
+src/overlay004/gOv004_AccessPointSearchFrames.c:
+    complete
+    .bss start:0x02293bec end:0x02293bf0
+
+src/overlay004/gOv004_ConnectionMenu.c:
+    complete
+    .bss start:0x02293bf0 end:0x02293bf8
+
+src/overlay004/gOv004_SlotMenuLastItem.c:
+    complete
+    .bss start:0x02293bf8 end:0x02293bfc
+
+src/overlay004/gOv004_SlotMenuItem.c:
+    complete
+    .bss start:0x02293bfc end:0x02293c00
+
+src/overlay004/gOv004_SlotMenuChosen.c:
+    complete
+    .bss start:0x02293c00 end:0x02293c08
+
+src/overlay004/gOv004_TestSucceeded.c:
+    complete
+    .bss start:0x02293c08 end:0x02293c0c
+
+src/overlay004/gOv004_TestDoneFrames.c:
+    complete
+    .bss start:0x02293c0c end:0x02293c10
+
+src/overlay004/gOv004_UsbDoneFrames.c:
+    complete
+    .bss start:0x02293c10 end:0x02293c14
+
+src/overlay004/gOv004_UsbInsertAnswer.c:
+    complete
+    .bss start:0x02293c14 end:0x02293c18
+
+src/overlay004/gOv004_UsbGrantResult.c:
+    complete
+    .bss start:0x02293c18 end:0x02293c1c
+
+src/overlay004/gOv004_Map.c:
+    complete
+    .bss start:0x02293c1c end:0x02293c28
+
+src/overlay004/gOv004_ScrollBar.c:
+    complete
+    .bss start:0x02293c28 end:0x02293c2c
+
+src/overlay004/gOv004_NetworkSearch.c:
+    complete
+    .bss start:0x02293c2c end:0x02293c30
+
+src/overlay004/gOv004_Settings.c:
+    complete
+    .bss start:0x02293c30 end:0x02293c34
+
+src/overlay004/gOv004_Sound.c:
+    complete
+    .bss start:0x02293c34 end:0x02293c38
+
+src/overlay004/gOv004_TopPicture.c:
+    complete
+    .bss start:0x02293c38 end:0x02293c3c
+
+src/overlay004/gOv004_StepBar.c:
+    complete
+    .bss start:0x02293c3c end:0x02293c40
+
+src/overlay004/gOv004_UsbSearch.c:
+    complete
+    .bss start:0x02293c40 end:0x02293c44
+
+src/overlay004/gOv004_SetupDialog.c:
+    complete
+    .bss start:0x02293c44 end:0x02293c48
+
+src/overlay004/gOv004_MbWork.c:
+    complete
+    .bss start:0x02293c48 end:0x02293c64
+
+src/overlay004/gOv004_WhWork.c:
+    complete
+    .bss start:0x02293c64 end:0x02293c6c
+
+src/overlay004/gOv004_MoveWork.c:
+    complete
+    .bss start:0x02293c6c end:0x02293c70
+
+src/overlay004/gOv004_Files.c:
+    complete
+    .bss start:0x02293c70 end:0x02293c74
+
+src/overlay004/gOv004_Sprites.c:
+    complete
+    .bss start:0x02293c74 end:0x02293c80
+
+src/overlay004/gOv004_Fades.c:
+    complete
+    .bss start:0x02293c80 end:0x02293c84
+
+src/overlay004/gOv004_Text.c:
+    complete
+    .bss start:0x02293c84 end:0x02293c88
+
+src/overlay004/gOv004_Heap.c:
+    complete
+    .bss start:0x02293c88 end:0x02293c8c
+
+src/overlay004/gOv004_ScreensOff.c:
+    complete
+    .bss start:0x02293c8c end:0x02293c90
+
+src/overlay004/gOv004_Input.c:
+    complete
+    .bss start:0x02293c90 end:0x02293ca8
+
+src/overlay004/gOv004_OldVBlankHandler.c:
+    complete
+    .bss start:0x02293ca8 end:0x02293cb0
+
+src/overlay004/gOv004_Oam.c:
+    complete
+    .bss start:0x02293cb0 end:0x02293cb4
+
+src/overlay004/gOv004_Tiles.c:
+    complete
+    .bss start:0x02293cb4 end:0x02293cb8
+
+src/overlay004/gOv004_OldVideoBanks.c:
+    complete
+    .bss start:0x02293cb8 end:0x02293cec
+
+src/overlay004/gOv004_TaskLists.c:
+    complete
+    .bss start:0x02293cec end:0x02293d00

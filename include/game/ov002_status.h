@@ -19,14 +19,6 @@ typedef struct {
     unsigned short tile, pad6;
 } Ov002StatusSprite;
 
-typedef struct {
-    void *file;
-    int unk4, unk8, offset;
-    short unk10, unk12;
-    unsigned short flags;
-    char pad16[0x12];
-} Ov002StatusLoad;
-
 enum { LIFE_BATTLE = 4, LIFE_SET_TOTAL = 5, LIFE_COUNT_START = 128 };
 enum { EXPRESSION_TICKS = 60, STATUS_SLIDE_END = 4 };
 

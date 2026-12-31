@@ -5,15 +5,20 @@
  * joins one friend who hosts. The consoles talk in "match commands" (over the server list or as buddy
  * messages), find each other with NAT negotiation and open a GT2 connection. All of the matching's
  * state is in one work area, DwcMatchWork; the transfer state, DwcDataWork, is separate.
+ * Dwc_InitSession sets both up.
  *
  * A profile id is the server's number for a player. A player id (0..31) is the number the consoles
  * of one match know each other by. "Peers" are the other consoles, but the arrays of peers have a
  * place for this console too. Which console stands at index 0 (the host, or this one) depends on
  * the match type and on the part this console plays.
- * region_sync: this region's own header (EUR's match record has 8 more bytes at 0x174). */
+ * region_sync: this region's own header (EUR's match record has 8 more bytes at 0x174).
+ * Members of that record without a known use keep their EUR names: unk1af lies at 0x1a7 here. */
 #ifndef GAME_DWC_MATCH_H_
 #define GAME_DWC_MATCH_H_
 
+#include "../game/dwc_status.h"
+#include "dwc_match_keys.h"
+#include "dwc_nat.h"
 #include "game/friend.h"
 
 #define DWC_MATCH_MAX_PLAYERS 32
@@ -90,6 +95,8 @@ enum {
     DWC_CMD_NONE = 0xff         /* no answer */
 };
 
+/* Message types between connected consoles: the game's data, and the control data of the matching
+ * (DwcMatch_SendControlData). */
 enum {
     DWC_MESSAGE_GAME = 1,
     DWC_CONTROL_SYNC = 2,       /* host: the match is complete (who is newest, index, player id) */
@@ -113,23 +120,6 @@ enum {
 
 struct GsBrowser;               /* game/server_browser.h */
 struct GsReport;                /* game/datagrams.h */
-
-/* The NAT negotiation in progress. */
-typedef struct DwcMatchNat {
-    unsigned char clientIndex;  /* 0x0: 1: this console opens the connection, 0: it waits */
-    unsigned char retries;      /* 0x1 */
-    unsigned short port;        /* 0x2: of the peer's server entry */
-    unsigned int address;       /* 0x4 */
-    unsigned int cookie;        /* 0x8: 0 when none is running */
-} DwcMatchNat;
-
-/* Where to reach a peer, as DwcMatch_HandleNatResult gets it. */
-typedef struct {
-    unsigned char unk0;
-    unsigned char unk1;
-    unsigned short port;        /* 0x2: in network order */
-    unsigned int address;       /* 0x4 */
-} DwcNatAddress;                /* 8 bytes */
 
 /* The players of the group to move to (DWC_CMD_MOVE), sent to the peers this console had. */
 typedef struct {
@@ -163,7 +153,7 @@ typedef struct {
     unsigned char matchType;    /* 0x015: DWC_MATCH_... */
     unsigned char maxMembers;   /* 0x016: peers wanted ("maxplayers") */
     unsigned char isReserved;   /* 0x017: the next place is taken by reservedProfileId */
-    unsigned char unk18;        /* 0x018: 1 after DwcMatch_StopSearch */
+    unsigned char stopReportingRequested;   /* 0x018: 1 after DwcMatch_StopSearch */
     unsigned char unk19;
     unsigned short publicPort;  /* 0x01a */
     unsigned int publicAddress; /* 0x01c */
@@ -260,19 +250,6 @@ typedef struct {
     unsigned short unk2;
 } DwcMatchOnce;
 
-/* The server keys the game adds: ids DWC_KEY_FIRST and up. DwcMatch_RegisterIntKey and
- * DwcMatch_RegisterTextKey reach the members through one symbol each. */
-#define DWC_KEY_FIRST 100
-#define DWC_KEY_COUNT 154
-
-typedef struct {
-    unsigned char id;           /* 0 for a free entry */
-    unsigned char isText;
-    unsigned short unk2;
-    char *name;
-    const void *value;          /* the text, or a pointer to the int */
-} DwcMatchKey;                  /* 12 bytes */
-
 /* The header of a match command sent through the server list; the values follow. */
 typedef struct {
     unsigned char magic[4];     /* 0x00: "SBCM" */
@@ -284,13 +261,7 @@ typedef struct {
     int profileId;              /* 0x10: the sender */
 } DwcServerCommandHeader;       /* 0x14 bytes */
 
-/* The user data a connection carries (Gt2_SetConnectionData). */
-typedef struct DwcConnectionInfo {
-    unsigned char slot;         /* in the table of connections */
-    unsigned char playerId;
-    unsigned short unk2;
-    int unk4;
-} DwcConnectionInfo;            /* 8 bytes */
+#include "dwc_connection_info.h"
 
 /* DwcDataPlayer.receiveState. */
 enum {
@@ -342,7 +313,7 @@ typedef struct DwcUserData {
 } DwcUserData;                  /* 0x40 bytes */
 
 extern DwcMatchTimeout *gDwcMatchTimer; /* option 0, 0 until it is first set */
-extern DwcMatchOnce gDwcMatchOnce;     /* option 1 */
+extern DwcMatchOnce gDwcMatchOnce;     /* option 1, DwcMatch_ReleaseWork clears the first two bytes */
 extern char *gDwcMatchExtraFilter;            /* the game's own search filter, or 0 */
 extern DwcDataWork *gDwcDataWork;
 
@@ -355,7 +326,6 @@ void DwcMatch_ConfigureMatch(int matchType, int maxMembers, DwcMatchedCallback c
                              void *arg);
 void DwcMatch_ResetMatch(int mode);
 void DwcMatch_StopSearch(void);
-void DwcMatch_Fail(int kind, int detail);
 void DwcMatch_CancelMatch(void);
 void DwcMatch_FinishCancellation(void);
 void DwcMatch_CancelOrRestartMatch(int action);
@@ -368,7 +338,7 @@ int DwcMatch_QueryServers(int profileId);
 int DwcMatch_PublishHostCapacity(void);
 int DwcMatch_HasListedFriend(int profileId);
 int DwcMatch_PassesFriendFilter(int *profileIds, unsigned int count); /* are they friends? see there for relaxFriendChecks */
-int DwcMatch_RequestNextFriendMatch(int a, int b, int profileId);
+int DwcMatch_RequestNextFriendMatch(int sendLater, int stayOnCurrent, int lastProfileId);
 int DwcMatch_RetrySearch(void *arg);
 int DwcMatch_RequestMatch(int profileId, int sendLater); /* send the reservation */
 int DwcMatch_StartAddingClient(int profileId, int address, int port); /* grant one */
@@ -389,7 +359,6 @@ void DwcMatch_HandleControlData(int playerId, int kind, unsigned char *data);
 
 /* Connecting. */
 int DwcMatch_StartPeerConnection(int clientIndex, unsigned int cookie, void *server);
-int DwcMatch_StartNatNegotiation(DwcMatchNat *nat);
 void DwcMatch_HandleNatResult(int result, int unused, DwcNatAddress *found, DwcMatchNat *nat);
 int DwcMatch_FindPlayerId(int profileId, int includeIndexZero);
 int DwcMatch_FindFreePlayerId(void);
@@ -419,8 +388,12 @@ unsigned char DwcData_GetSendState(int playerId);
 int DwcData_GetSendSpace(int playerId);
 int DwcData_CanSendMessage(int playerId, int type);
 void DwcData_WriteMessageHeader(char *header, int type, int size);
-void DwcData_SendToPlayer(int playerId, void *data, int size, int reliable); /* (guess) */
+void DwcData_SendToPlayer(int recipientId, void *data, int size, int reliable); /* (guess) */
 void DwcData_ProcessReceivedChunk(int playerId, void *data, int size); /* a piece of a message body */
 void DwcData_ReceiveControlData(int playerId, unsigned char *data, int size);
+
+/* The list of player IDs returned to the caller */
+extern unsigned char gDwcMatchAidList[DWC_MATCH_MAX_PLAYERS];
+extern DwcMatchWork *gDwcMatchWork;
 
 #endif /* GAME_DWC_MATCH_H_ */

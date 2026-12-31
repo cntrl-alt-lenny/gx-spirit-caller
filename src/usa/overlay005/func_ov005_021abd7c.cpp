@@ -5,7 +5,10 @@
  * drawn until its lines are needed for another one, so a scroll draws only the new rows.
  *
  * C++ like the original: __sinit_ov005_021b1634 constructs gOv005_TreeList and registers its
- * destructor. */
+ * destructor.
+ *
+ * Differs from Europe: a long text is measured from one pixel further right. Europe measures it from
+ * its own place and keeps one pixel free at the right and below, so the cut can fall elsewhere. */
 #include <nitro/mi.h>
 #include <nitro/std.h>
 #include <runtime/string_size.h>
@@ -13,8 +16,8 @@
 extern "C" {
 #include "../game/ov005_local.h"
 
-extern char data_ov005_021b16e0[];
-extern char data_ov005_021b16e4[];
+extern char gOv005_JapaneseEllipsis[];  /* the ellipsis for Japanese */
+extern char gOv005_Ellipsis[];  /* and for the other languages */
 }
 
 #define TEXT_HEIGHT 14
@@ -111,8 +114,8 @@ void Ov005_DrawTreeList(TreeList *list) {
     area = list->rowAreas;
     row = list->rows;
     icon = list->icons;
-    ellipsis = gSave.language == LANGUAGE_JAPANESE ? data_ov005_021b16e0
-                                                           : data_ov005_021b16e4;
+    ellipsis = gSave.language == LANGUAGE_JAPANESE ? gOv005_JapaneseEllipsis
+                                                           : gOv005_Ellipsis;
     ellipsisWidth = Text_GetWidth(ellipsis, TEXT_HEIGHT);
     if (list->levels < 1) {
         return;

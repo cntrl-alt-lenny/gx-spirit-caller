@@ -27,7 +27,7 @@ typedef struct {
     unsigned short index, frequency;
     TouchSample *samples;
     unsigned short count, pad16;
-    TpCalibration calibration;  /* 0x18: gTpCalibration */
+    TpCalibration calibration;  /* 0x18 */
     unsigned short calibrated;  /* 0x30 */
     volatile unsigned short samplingStatus;
     volatile unsigned short errors;      /* 0x34: a bit for each kind of request that failed */

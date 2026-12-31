@@ -1,5 +1,3 @@
-#include "game/ov002_duel_labels.h"
-#include "game/ov002_player_fields.h"
 #include "game/ov002_tables.h"
 #include "game/ov002_turn.h"
 #include "game/ov002_effects.h"
@@ -23,15 +21,14 @@
 #include "game/ov002_slot_effects.h"
 #include "game/ov002_slot_stats.h"
 
-#define TURN_SIDE (*(Ov002Player *)((char *)&DUEL + (player & 1) * (int)sizeof(Ov002Player)))
+#define TURN_SIDE DUEL.players[player & 1]
 
 int Ov002_RunStandbyPhase(void) {
     int id, destroy;
     int slot;
     int player = TURN.turnPlayer;
     unsigned skip = 1;
-    /* Keep the byte offsets for flags and chain to match the indexed loads. */
-    int skipTurn = (*(u32 *)((char *)gOv002_Duel_PlayerFlags + PLAYER_OFFSET(player)) >> 24) & 1;
+    int skipTurn = (SLOT(player, PLAYER_EFFECTS).flags >> 24) & 1;
     u32 handler;
     char costPrompt[0x100], costText[0x100], tributePrompt[0x100], counterPrompt[0x100];
 
@@ -252,9 +249,9 @@ int Ov002_RunStandbyPhase(void) {
                 break;
             }
             {
-                u32 flags = FLAGS(PLAYER_OFFSET(player), TURN.scanIndex);
-                int active = ACTIVE(PLAYER_OFFSET(player), TURN.scanIndex);
-                if (!(active & ~((flags >> 6) & 1) & ~(((flags >> 1) | (flags >> 2)) & 1))) {
+                u32 flags = SLOT(player, TURN.scanIndex).flags;
+                int faceUp = SLOT(player, TURN.scanIndex).faceUp;
+                if (!EFFECT_ACTIVE(faceUp, flags)) {
                     TURN.dialogResult = 0;
                 }
             }
@@ -424,60 +421,54 @@ int Ov002_RunStandbyPhase(void) {
                 }
             }
             if (Ov002_SlotHasEffect(player, PLAYER_EFFECTS, LIGHTFORCE_SWORD)) {
-                int next = *(u16 *)(gOv002_Duel_PlayerEffectHead + PLAYER_OFFSET(player));
-                if (next) {
-                    do {
-                        Ov002Node *node = gOv002_Duel_EffectNodes + next;
-                        next = node->next;
-                        if (node->kind == 1 && node->effectId == LIGHTFORCE_SWORD) {
-                            int turns = 4 - node->remainingTurnPairs;
-                            Ov002_QueueCommand((u16)((player ? DUEL_CMD_PLAYER_BIT : 0) |
-                                                       DUEL_CMD_UPDATE_COUNTER),
-                                    LIGHTFORCE_SWORD, 1, turns);
-                            if (!skip && node->parameter == 0) {
-                                u32 value = node->value;
-                                u32 location = Ov002_FindCard(value);
-                                if (((u8)((u16)location >> 8)) == REMOVED) {
-                                    Ov002_QueueShowCardEffect(player, LIGHTFORCE_SWORD);
-                                    Ov002_QueueCommand(DUEL_CMD_MOVE_COPY,
-                                            (u16)(((u8)location & 1) | 0x1e |
-                                                    ((value & 0x3ff) << 6)),
-                                            (u16)((player & 1) | 0x16 |
-                                                    ((TURN_SIDE.handCount & 0x3ff) << 6)),
-                                            0);
-                                }
+                int next = SLOT(player, PLAYER_EFFECTS).chain;
+                while (next) {
+                    Ov002Node *node = gOv002_Duel_EffectNodes + next;
+                    next = node->next;
+                    if (node->kind == 1 && node->effectId == LIGHTFORCE_SWORD) {
+                        int turns = 4 - node->remainingTurnPairs;
+                        Ov002_QueueCommand((u16)((player ? DUEL_CMD_PLAYER_BIT : 0) |
+                                                   DUEL_CMD_UPDATE_COUNTER),
+                                LIGHTFORCE_SWORD, 1, turns);
+                        if (!skip && node->parameter == 0) {
+                            u32 value = node->value;
+                            u32 location = Ov002_FindCard(value);
+                            if (((u8)((u16)location >> 8)) == REMOVED) {
+                                Ov002_QueueShowCardEffect(player, LIGHTFORCE_SWORD);
+                                Ov002_QueueCommand(DUEL_CMD_MOVE_COPY,
+                                        (u16)(((u8)location & 1) | 0x1e | ((value & 0x3ff) << 6)),
+                                        (u16)((player & 1) | 0x16 |
+                                                ((TURN_SIDE.handCount & 0x3ff) << 6)),
+                                        0);
                             }
                         }
-                    } while (next);
+                    }
                 }
             }
             if (Ov002_SlotHasEffect(player, PLAYER_EFFECTS, SEALED_GOLD_COFFER)) {
-                int next = *(u16 *)(gOv002_Duel_PlayerEffectHead + PLAYER_OFFSET(player));
-                if (next) {
-                    do {
-                        Ov002Node *node = gOv002_Duel_EffectNodes + next;
-                        next = node->next;
-                        if (node->kind == 1 && node->effectId == SEALED_GOLD_COFFER) {
-                            int turns = 2 - node->remainingTurnPairs;
-                            Ov002_QueueCommand((u16)((player ? DUEL_CMD_PLAYER_BIT : 0) |
-                                                       DUEL_CMD_UPDATE_COUNTER),
-                                    SEALED_GOLD_COFFER, 1, turns);
-                            if (!skip && node->parameter == 0) {
-                                u32 value = node->value;
-                                u32 location = Ov002_FindCard(value);
-                                if (((u8)((u16)location >> 8)) == REMOVED) {
-                                    Ov002_QueueShowCardEffect(player, SEALED_GOLD_COFFER);
-                                    Ov002_QueueCommand(DUEL_CMD_MOVE_COPY,
-                                            (u16)(((u8)location & 1) | 0x1e |
-                                                    ((value & 0x3ff) << 6)),
-                                            (u16)((player & 1) | 0x16 |
-                                                    ((TURN_SIDE.handCount & 0x3ff) << 6)),
-                                            0);
-                                    Ov002_QueueHandShuffle(player);
-                                }
+                int next = SLOT(player, PLAYER_EFFECTS).chain;
+                while (next) {
+                    Ov002Node *node = gOv002_Duel_EffectNodes + next;
+                    next = node->next;
+                    if (node->kind == 1 && node->effectId == SEALED_GOLD_COFFER) {
+                        int turns = 2 - node->remainingTurnPairs;
+                        Ov002_QueueCommand((u16)((player ? DUEL_CMD_PLAYER_BIT : 0) |
+                                                   DUEL_CMD_UPDATE_COUNTER),
+                                SEALED_GOLD_COFFER, 1, turns);
+                        if (!skip && node->parameter == 0) {
+                            u32 value = node->value;
+                            u32 location = Ov002_FindCard(value);
+                            if (((u8)((u16)location >> 8)) == REMOVED) {
+                                Ov002_QueueShowCardEffect(player, SEALED_GOLD_COFFER);
+                                Ov002_QueueCommand(DUEL_CMD_MOVE_COPY,
+                                        (u16)(((u8)location & 1) | 0x1e | ((value & 0x3ff) << 6)),
+                                        (u16)((player & 1) | 0x16 |
+                                                ((TURN_SIDE.handCount & 0x3ff) << 6)),
+                                        0);
+                                Ov002_QueueHandShuffle(player);
                             }
                         }
-                    } while (next);
+                    }
                 }
             }
             TURN.stepState++;

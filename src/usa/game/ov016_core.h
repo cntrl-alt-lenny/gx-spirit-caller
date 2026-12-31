@@ -156,7 +156,7 @@ typedef struct Roster {
     int shown;                      /* the friend on the upper screen before the scroll bar moved */
     int unk18, unk1c;
     int scrolling;                  /* 0x20: SCROLL_..., while the scroll bar is touched */
-    int unk24;                      /* a copy of cursor, never read */
+    int cursorCopy;                 /* 0x24: not updated by a touch; never read */
 } Roster;                           /* 0x28 bytes */
 extern Roster gOv016_Roster;
 extern Button gOv016_RosterBackButton;

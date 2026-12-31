@@ -115,7 +115,7 @@ typedef struct {
     unsigned short result;      /* 0x2: WM_ERRCODE_... */
 } MbFailedCall;
 
-#include "../game/mb_player.h"
+#include "game/mb_player.h"
 
 /* What the caller of Mb_RegisterGame describes. */
 #include "game/mb_program.h"
@@ -437,9 +437,8 @@ typedef struct {
 #define MB_ROSTER_PLAYERS 4     /* in one beacon */
 #define MB_BEACON_ROSTER 2      /* MbBeacon.kind; else MbGameInfo.hasNoPicture */
 
-/* gMbGameInfoBeacon: the part of a beacon that is ours. The checksum is over the bytes from 0x8 on;
- * gMbBeacon_Checksum (checksum), gMbGameInfoBeacon_FragmentData (fragment data) and gMbRosterPlayers (roster players) are
- * addresses in it. */
+/* gMbGameInfoBeacon: the part of a beacon that is ours. The checksum is over all from 0x8 on, with
+ * 0 in its own place. */
 typedef struct {
     unsigned int gameId;        /* 0x00 */
     unsigned char kind : 2;     /* 0x04 */
@@ -447,27 +446,33 @@ typedef struct {
     unsigned char id;           /* 0x05 */
     unsigned char version;      /* 0x06 */
     unsigned char serial;       /* 0x07 */
-    unsigned short checksum;    /* 0x08 */
-    unsigned char index;        /* 0x0a: fragment; roster: number of players */
-    unsigned char count;        /* 0x0b: fragments */
     union {
-        unsigned char fragmentSize; /* 0x0c */
+        unsigned short checkedWords[0x68 / 2]; /* 0x08: what the checksum is over */
         struct {
-            unsigned short players; /* 0x0c */
-            unsigned short changedPlayers; /* 0x0e */
-            MbPlayer members[MB_ROSTER_PLAYERS]; /* 0x10: number 0 ends the list */
-            unsigned char unk68[8]; /* 0x68: MbGameInfo.unk4a8 */
-        } roster;
-    } body;
+            unsigned short checksum; /* 0x08 */
+            unsigned char index;     /* 0x0a: fragment; roster: number of players */
+            unsigned char count;     /* 0x0b: fragments */
+            union {
+                struct {
+                    unsigned char fragmentSize; /* 0x0c */
+                    unsigned char unk0d;
+                    unsigned char fragment[MB_BEACON_DATA_SIZE]; /* 0x0e */
+                };
+                struct {
+                    unsigned short players; /* 0x0c */
+                    unsigned short changedPlayers; /* 0x0e */
+                    MbPlayer members[MB_ROSTER_PLAYERS]; /* 0x10: number 0 ends the list */
+                    unsigned char unk68[8]; /* 0x68: MbGameInfo.unk4a8 */
+                } roster;
+            } body;
+        };
+    };
 } MbBeacon;                     /* MB_BEACON_SIZE bytes */
-
-#define MB_CHECKSUM_SIZE 0x68
 
 extern MbWork *gMbWork;
 extern MbLink *gMbCommWork;
 extern MbInfoSender gMbGameInfoSendStatus;
 extern MbBeacon gMbGameInfoBeacon;
-extern unsigned short gMbBeacon_Checksum[];
 extern unsigned int gMbRequestedGameMask;      /* games of which a child asked for a block */
 extern int gMbGameInfoCallbackTiming;               /* 0: gMbGameInfoSendCallback is called before a roster, 1: after */
 extern void (*gMbGameInfoSendCallback)(unsigned int gameId);

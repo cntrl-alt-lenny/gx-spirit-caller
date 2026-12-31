@@ -18,6 +18,15 @@ target additional overlay segments (e.g. `.ov004`) via the
 cascade where dsd-carved gap objects expose 2-aligned Thumb function
 boundaries.
 
+In these segments each file's variables without contents (.bss) get an `ALIGN(4)`
+before them, as in all three regions each file's `.bss` starts at a multiple of 4,
+also after a variable of one or two bytes. A second `ALIGNALL(4)` would be wrong: it
+also moves the variables within a file (gOv004_AossCipherSharedKey).
+
+It also defines the two constants in `LINK_CONSTANTS` at the start of
+`SECTIONS`, for every region. A script where that is not possible is an
+error (exit 1), and the file stays as it was.
+
 Invocation is appended to the `dsd lcf` ninja rule so the LCF is
 always patched before mwldarm reads it. Idempotent — running on an
 already-patched LCF is a no-op.
@@ -75,6 +84,20 @@ _ARM9_BLOCK_START_RE = re.compile(
     re.MULTILINE,
 )
 _ALIGNALL_RE = re.compile(r"\bALIGNALL\s*\(\s*\d+\s*\)\s*;")
+_BSS_FILE_RE = re.compile(r"(?<!ALIGN\(4\);\n)^([ \t]*)(\S+\(\.bss\))", re.MULTILINE)
+_SECTIONS_START_RE = re.compile(r"^SECTIONS\s*\{[ \t]*\n", re.MULTILINE)
+
+# The sizes of the main thread's stack (0: all that is left) and of the interrupt
+# stack. OS_InitThread, Os_GetInitialArenaHigh and OS_SetIrqStackChecker load the
+# second from their pool and subtract it at run time; the first two also load the
+# first, compare it with zero and subtract it. The compiler never does that with a
+# number it knows. So C takes the address of these names
+# (include/game/stack_layout.h). The names are ours; tools/check_references.py
+# accepts them, with these values, at those five pool words only.
+LINK_CONSTANTS = {
+    "GAME_MAIN_STACK_SIZE": 0,
+    "GAME_IRQ_STACK_SIZE": 0x400,
+}
 
 
 def _block_start_re_for(segment: str) -> re.Pattern[str]:
@@ -99,9 +122,10 @@ def patch_lcf_text(
 
     For each segment name in `segments`, find the `<segment> {` block
     in `text`, locate the first ALIGNALL inside it, and rewrite the
-    value to `target_alignall`. Returns `(text, [])` unchanged for
-    any segment whose block or ALIGNALL isn't found, or whose value
-    is already at the target.
+    value to `target_alignall`; each file's `.bss` gets an ALIGN(4)
+    before it unless the line above ends in exactly `ALIGN(4);`, as this
+    tool writes it. A segment without a block or an ALIGNALL stays as it
+    is. A second run on the result changes nothing.
 
     `segments` defaults to `(".arm9",)` to preserve the original
     single-segment behaviour. Brief 131 added `--also-segments` to
@@ -137,11 +161,37 @@ def patch_lcf_text(
         new_block, n = _ALIGNALL_RE.subn(
             f"ALIGNALL({target_alignall});", block, count=1,
         )
+        if n:
+            new_block = _BSS_FILE_RE.sub(r"\1. = ALIGN(4);\n\1\2", new_block)
         if n == 0 or new_block == block:
             continue
         text = text[:open_brace] + new_block + text[block_end + 1:]
         changed.append(segment)
     return text, changed
+
+
+class LinkScriptError(ValueError):
+    pass
+
+
+def define_link_constants(text: str) -> tuple[str, bool]:
+    """Return (text with LINK_CONSTANTS defined first in SECTIONS, whether it changed).
+
+    Raises LinkScriptError unless the text is what dsd writes, with or without the
+    lines of an earlier run: one `SECTIONS {` line, no other use of the names, and no
+    comment, which could hold those lines. Whether the braces close is for the linker.
+    """
+    lines = "".join(f"    {name} = {value:#x};\n" for name, value in LINK_CONSTANTS.items())
+    bare = text.replace(lines, "", 1)
+    header = _SECTIONS_START_RE.search(bare)
+    if header is None or len(re.findall(r"\bSECTIONS\s*\{", bare)) != 1:
+        raise LinkScriptError("expected exactly one line `SECTIONS {`")
+    if used := [name for name in LINK_CONSTANTS if name in bare]:
+        raise LinkScriptError(f"{', '.join(used)} already used in another way")
+    if re.search(r"/\*|//|#", bare):
+        raise LinkScriptError("has a comment, which dsd never writes")
+    new_text = bare[:header.end()] + lines + bare[header.end():]
+    return new_text, new_text != text
 
 
 def patch_file(
@@ -160,12 +210,14 @@ def patch_file(
         target_alignall=target_alignall,
         segments=segments,
     )
-    if not changed_segments:
-        # Not an error — either the requested segment(s) aren't present
-        # in this LCF (e.g. a dev-only delink), the ALIGNALL is already
-        # at target, or the file doesn't match the expected dsd
-        # template. Silent success; the wider build will fail loudly
-        # if the LCF is actually malformed.
+    try:
+        new_text, constants_changed = define_link_constants(new_text)
+    except LinkScriptError as e:
+        print(f"error: unexpected link script {path}: {e}", file=sys.stderr)
+        return 1
+    if not changed_segments and not constants_changed:
+        # Not an error — everything is already patched, and a requested
+        # segment may be absent from this LCF (e.g. a dev-only delink).
         return 0
 
     try:
@@ -173,12 +225,12 @@ def patch_file(
     except OSError as e:
         print(f"error: could not write {path}: {e}", file=sys.stderr)
         return 1
-    print(
-        f"patched {path}: "
-        f"ALIGNALL set to {target_alignall} in "
-        f"{', '.join(changed_segments)}",
-        file=sys.stderr,
-    )
+    done = []
+    if changed_segments:
+        done.append(f"ALIGNALL set to {target_alignall} in {', '.join(changed_segments)}")
+    if constants_changed:
+        done.append(f"{', '.join(LINK_CONSTANTS)} defined")
+    print(f"patched {path}: {'; '.join(done)}", file=sys.stderr)
     return 0
 
 

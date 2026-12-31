@@ -98,8 +98,8 @@ __sinit_ov005_021b168c kind:function(arm,size=0x2c) addr:0x021b168c
 .p__sinit_ov005_021b1634 kind:data(word) addr:0x021b16c0
 .p__sinit_ov005_021b1660 kind:data(word) addr:0x021b16c4
 .p__sinit_ov005_021b168c kind:data(word) addr:0x021b16c8
-data_ov005_021b16e0 kind:data(any) addr:0x021b16e0
-data_ov005_021b16e4 kind:data(any) addr:0x021b16e4
+gOv005_JapaneseEllipsis kind:data(any) addr:0x021b16e0
+gOv005_Ellipsis kind:data(any) addr:0x021b16e4
 gOv005_KeyboardSteps kind:data(any) addr:0x021b16e8
 gOv005_KanaNone kind:data(any) addr:0x021b16f8
 gOv005_KanaNu kind:data(any) addr:0x021b16fc

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -33,6 +34,16 @@ class TestUnittestImportParity(unittest.TestCase):
         self.assertEqual(violations[0].line, 1)
         self.assertEqual(violations[0].module, "pytest")
         self.assertIn("ModuleNotFoundError", violations[0].message())
+
+    def test_a_shared_helper_with_a_third_party_import_fails_too(self):
+        with tempfile.TemporaryDirectory() as folder:
+            tests = Path(folder) / "tests"
+            tests.mkdir()
+            (tests / "test_a.py").write_text("from samples import sample\n", encoding="utf-8")
+            (tests / "samples.py").write_text("sample = 1\n", encoding="utf-8")
+            self.assertEqual(scan_tests(Path(folder))[1], [])
+            (tests / "samples.py").write_text("import pytest\nsample = 1\n", encoding="utf-8")
+            self.assertEqual([v.module for v in scan_tests(Path(folder))[1]], ["pytest"])
 
     def test_importerror_fallback_is_graceful(self):
         source = """

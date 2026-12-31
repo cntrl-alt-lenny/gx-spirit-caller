@@ -2,18 +2,16 @@
 #include "ov004_wifi.h"
 #include "game/mb_player.h"
 
-extern void OS_GetOwnerInfo(struct OwnerInfo *out);
-
 /* Prepares the host that sends the program, under this console owner's name. Ov004_StartMb starts
  * it later. */
 void Ov004_InitMb(u32 gameGroup, u32 groupId) {
     MbPlayer label;
-    ConsoleOwner owner;
+    OwnerInfo owner;
 
     OS_GetOwnerInfo(&owner);
     label.colour = owner.colour;
-    label.nameLength = owner.nameChars;
-    MI_CpuCopyBytes(owner.displayName, label.name, owner.nameChars << 1);
+    label.nameLength = owner.nicknameLength;
+    MI_CpuCopyBytes(owner.nickname, label.name, owner.nicknameLength << 1);
     label.number = 0;
     {
         DownloadProgress status = {0};

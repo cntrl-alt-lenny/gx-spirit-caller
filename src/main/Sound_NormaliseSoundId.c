@@ -1,4 +1,3 @@
-#include "game/sound_memory.h"
 #include "game/sound_state.h"
 
 unsigned int Sound_NormaliseSoundId(unsigned int id) {
@@ -8,7 +7,8 @@ unsigned int Sound_NormaliseSoundId(unsigned int id) {
         return id;
     }
     if (id > 0xffff) {
-        if (id < (unsigned int)gSoundEntries || id > (unsigned int)gSoundEntries_Last) {
+        if (id < (unsigned int)gSoundEntries ||
+            id > (unsigned int)&gSoundEntries[SOUND_ENTRIES - 1]) {
             return 0;
         }
         return ((SoundEntry *)id)->id;

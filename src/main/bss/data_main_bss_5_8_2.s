@@ -1,23 +1,6 @@
         .bss
 
-        .global gRuntimeSignalMutex
-gRuntimeSignalMutex:
-        .space 0x30
-        .global gStderrBuffer
-gStderrBuffer:
-        .space 0x100
-        .global gStdoutBuffer
-gStdoutBuffer:
-        .space 0x100
-        .global gStdinBuffer
-gStdinBuffer:
-        .space 0x100
-        .global gErrno
-gErrno:
-        .space 0x4
-        .global gSignalHandlers
-gSignalHandlers:
-        .space 0x1c
-        .global gGlobalDestructorChain
-gGlobalDestructorChain:
-        .space 0x20
+; Unknown bytes after gRuntimeSignalMutex.
+        .global data_021aa148
+data_021aa148:
+        .space 0x18

@@ -1,4 +1,4 @@
-#include <game/sockets.h>
+#include "../game/sockets.h"
 #include <nitro/os_sync.h>
 
 /* Sets up a pipe and starts its thread. `buffer` holds the queue's slots, then the thread's stack.

@@ -5,15 +5,14 @@
 
 extern int gLayerSpriteMappings[2];
 extern int gScriptDefaultLimits[7];    /* default limits by object type */
-extern u32 gObject3dState_TextureSkipMask;    /* textures to skip in the next model */
-extern short gObject3dState_FirstRangeCount;
+/* Two members of gObject3dState: the original also has their addresses by themselves. */
+extern u32 gObject3dState_TextureSkipMask;    /* textureSkipMask */
+extern u16 gObject3dState_FirstRangeCount;    /* polygonIdCount */
 extern char gScriptCardPictureDir[12];
 extern u32 gDuelEffectSubDetailUpdateLoop[43];
 extern u32 gListPageApplyBackground[6];
 extern u32 gListPagePictureUpdate[43];
 extern u32 gModelViewModel1Pulse[45];
-extern char data_020f0b16[];
-extern char data_020eef30[];
 extern u32 gPackInfoModel0SelectMaterials[17];
 extern u32 gPackPageListSpriteUpdate[29];
 extern u32 gPopupLoadHiddenSprite[4];

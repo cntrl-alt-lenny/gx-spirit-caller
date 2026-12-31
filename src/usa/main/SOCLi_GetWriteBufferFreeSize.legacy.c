@@ -1,4 +1,4 @@
-#include <game/sockets.h>
+#include "../game/sockets.h"
 
 /* One byte of the ring always stays free, so that equal offsets mean empty. */
 int SOCLi_GetWriteBufferFreeSize(Socket *socket) {

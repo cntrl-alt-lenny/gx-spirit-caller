@@ -54,7 +54,7 @@ void Ov002_InitDuelResults(Ov002Rewards *rewards) {
         Ov002ResultDigit zero;
 
         i = 0;
-        zero = ((const Ov002ResultDigit *)gOv002_ResultZeroDigits)[1];
+        zero = gOv002_ResultZeroDigits.sprite;
         for (; i < 10; i++) {
             digit = zero;
             digit.codes[1] += i;

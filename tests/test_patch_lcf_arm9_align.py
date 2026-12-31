@@ -21,6 +21,8 @@ Regressions here would re-trigger PR #115's fire. Pinning:
 
 from __future__ import annotations
 
+import contextlib
+import io
 import sys
 import tempfile
 import unittest
@@ -30,6 +32,7 @@ _TOOLS = Path(__file__).resolve().parent.parent / "tools"
 sys.path.insert(0, str(_TOOLS))
 
 from patch_lcf_arm9_align import (  # noqa: E402
+    define_link_constants,
     patch_file,
     patch_lcf_text,
 )
@@ -170,6 +173,91 @@ class TestPatchLcfText(unittest.TestCase):
         self.assertEqual(patched.count("ALIGNALL(2);"), 1)
 
 
+_CONSTANTS = "    GAME_MAIN_STACK_SIZE = 0x0;\n    GAME_IRQ_STACK_SIZE = 0x400;\n"
+
+
+class TestVariables(unittest.TestCase):
+    TEXT = """SECTIONS {
+    .arm9 : {
+        ALIGNALL(4);
+        a.o(.text)
+        ARM9_BSS_START = .;
+        a.o(.bss)
+        c.o(.bss)
+        ARM9_BSS_END = .;
+    } > ARM9
+    .ov011 : {
+        ALIGNALL(4);
+        OV011_BSS_START = .;
+        b.o(.bss)
+    } > OV011
+}
+"""
+
+    def test_each_file_starts_at_a_multiple_of_4(self):
+        out, changed = patch_lcf_text(self.TEXT)
+        self.assertEqual(changed, [".arm9"])
+        self.assertIn("ALIGNALL(2);\n        a.o(.text)", out)
+        self.assertIn("ARM9_BSS_START = .;\n        . = ALIGN(4);\n        a.o(.bss)\n"
+                      "        . = ALIGN(4);\n        c.o(.bss)\n        ARM9_BSS_END", out)
+        self.assertIn("OV011_BSS_START = .;\n        b.o(.bss)", out)
+
+    def test_a_second_run_changes_nothing(self):
+        out, _ = patch_lcf_text(self.TEXT)
+        self.assertEqual(patch_lcf_text(out), (out, []))
+
+
+class TestLinkConstants(unittest.TestCase):
+    def test_both_are_defined_first_in_sections(self):
+        text, changed = define_link_constants(_CANONICAL_LCF)
+        self.assertTrue(changed)
+        self.assertEqual(text, _CANONICAL_LCF.replace("SECTIONS {\n", "SECTIONS {\n" + _CONSTANTS, 1))
+
+    def test_a_second_run_changes_nothing(self):
+        once, _ = define_link_constants(_CANONICAL_LCF)
+        self.assertEqual(define_link_constants(once), (once, False))
+
+    def test_an_object_may_have_the_word_in_its_name(self):
+        text, changed = define_link_constants(_CANONICAL_LCF.replace("*(.text)", "SECTIONS.legacy.o(.text)", 1))
+        self.assertTrue(changed)
+        self.assertIn("SECTIONS {\n" + _CONSTANTS, text)
+
+    def test_an_unexpected_script_is_an_error_and_stays_as_it_was(self):
+        once, _ = define_link_constants(_CANONICAL_LCF)
+        header = "expected exactly one line `SECTIONS {`"
+        used = "already used in another way"
+        cases = {
+            "no SECTIONS": ("MEMORY {\n}\n", header),
+            "no SECTIONS, but the lines": ("MEMORY {\n" + _CONSTANTS + "}\n", header),
+            "indented SECTIONS": (" " + once.replace("= 0x400;", "= 0x800;"), header),
+            "two SECTIONS": (_CANONICAL_LCF * 2, header),
+            "a second, indented SECTIONS": (once + " " + _CANONICAL_LCF, header),
+            "another value": (once.replace("= 0x400;", "= 0x800;"), used),
+            "a comment after it": (once.replace("= 0x400;", "= 0x800; /* old */"), used),
+            "a second value at the end": (once + "GAME_IRQ_STACK_SIZE = 0x800;\n", used),
+            "the lines twice": (once.replace(_CONSTANTS, _CONSTANTS * 2), used),
+            "all of it in a comment": ("/*\n" + once + "*/\n", "has a comment"),
+            "a comment at the end": (once + "// old\n", "has a comment"),
+            "a comment in the first line": ("# old\n" + _CANONICAL_LCF, "has a comment"),
+        }
+        for why, (text, message) in cases.items():
+            with self.subTest(why=why), tempfile.TemporaryDirectory() as td:
+                p = Path(td) / "arm9.lcf"
+                p.write_text(text)
+                err = io.StringIO()
+                with contextlib.redirect_stderr(err):
+                    self.assertEqual(patch_file(p), 1)
+                self.assertIn(message, err.getvalue())
+                self.assertEqual(p.read_text(), text)
+
+    def test_patch_file_writes_them_when_nothing_else_changes(self):
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "arm9.lcf"
+            p.write_text(_CANONICAL_LCF.replace("ALIGNALL(4)", "ALIGNALL(2)"))
+            self.assertEqual(patch_file(p), 0)
+            self.assertIn("SECTIONS {\n" + _CONSTANTS, p.read_text())
+
+
 class TestPatchFile(unittest.TestCase):
     def test_end_to_end_rewrite(self):
         with tempfile.TemporaryDirectory() as td:
@@ -188,7 +276,7 @@ class TestPatchFile(unittest.TestCase):
                 ".arm9 : {\n        ALIGNALL(4);",
                 ".arm9 : {\n        ALIGNALL(2);",
                 1,
-            )
+            ).replace("SECTIONS {\n", "SECTIONS {\n" + _CONSTANTS, 1)
             p.write_text(already)
             rc = patch_file(p)
             self.assertEqual(rc, 0)

@@ -12,7 +12,7 @@ unsigned char DwcAp_NextMatchingNetworkKind(DwcApWork *work) {
     DwcApFound *network = &work->found[work->joinIndex];
     int result = 0;
     int i, matches;
-    if (work->unkd0c == 0) {
+    if (work->hasMoreMatches == 0) {
         matches = 0;
         if (network->ssidLength == sizeof(network->ssid)) {
             result = DwcAp_GetUsbOrShapKind(network);
@@ -36,7 +36,7 @@ unsigned char DwcAp_NextMatchingNetworkKind(DwcApWork *work) {
                     result = work->candidates[i].kind;
                 } else {
                     work->candidates[i].matchState = 1;
-                    work->unkd0c = 1;
+                    work->hasMoreMatches = 1;
                 }
                 matches++;
             }
@@ -54,7 +54,7 @@ unsigned char DwcAp_NextMatchingNetworkKind(DwcApWork *work) {
             }
         }
         if (matches == 1) {
-            work->unkd0c = 0;
+            work->hasMoreMatches = 0;
         }
     }
     return result;

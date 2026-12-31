@@ -543,7 +543,11 @@ src/overlay016/gOv016_NameBuffer.c:
 
 src/overlay016/bss/data_ov016_bss_2_2.s:
     complete
-    .bss start:0x021bb1a4 end:0x021bb1c4
+    .bss start:0x021bb1a4 end:0x021bb1b0
+
+src/overlay016/gOv016_FriendPalettes.c:
+    complete
+    .bss start:0x021bb1b0 end:0x021bb1c4
 
 src/overlay016/gOv016_NcerPath.c:
     complete

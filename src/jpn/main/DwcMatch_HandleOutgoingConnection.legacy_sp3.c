@@ -1,14 +1,15 @@
+/* The same code as in Europe; only the record of the match is 8 bytes shorter here. */
+#include "../game/dwc_match_data.h"
+#include "../game/dwc_peers.h"
+#include "../game/peer_socket.h"
 #include <nitro/os_format.h>
 
 #include "../game/dwc_match.h"
 #include "../game/datagrams.h"
 
 extern int Dwc_FindFreeConnectionSlot(void);                   /* a free connection slot, or -1 */
-extern void **Dwc_GetConnectionSlot(int slot);            /* the slot's connection */
+extern struct Gt2Connection **Dwc_GetConnectionSlot(int slot); /* the slot's connection */
 extern DwcConnectionInfo *Dwc_GetConnectionInfo(int slot); /* the slot's connection data */
-extern int DwcMatch_CheckConnectResult(int result);
-extern char *Gt2_FormatEndpoint(unsigned int address, int port, char *buffer);
-extern char gDwcMatchNumberFormat[]; /* "%u" */
 
 /* Acts on the result of this console's connection to a peer. After a time-out it tries again, up to
  * five times; a duplicate address is ignored; any other failure gives the peer up. */
@@ -19,7 +20,7 @@ void DwcMatch_HandleOutgoingConnection(Gt2Connection *connection, int result, vo
     int error;
     int slot;
     DwcConnectionInfo *info;
-    void **held;
+    Gt2Connection **connectionSlot;
     DwcMatchWork *work;
     DwcMatchWork *addressWork;
     DwcMatchWork *addressIndex;
@@ -73,9 +74,9 @@ void DwcMatch_HandleOutgoingConnection(Gt2Connection *connection, int result, vo
             DwcMatch_Fail(6, -87100);
             return;
         }
-        held = Dwc_GetConnectionSlot(slot);
+        connectionSlot = Dwc_GetConnectionSlot(slot);
         info = Dwc_GetConnectionInfo(slot);
-        *held = connection;
+        *connectionSlot = connection;
         work = DWC_MATCH;
         work->peerCount++;
         info->slot = slot;

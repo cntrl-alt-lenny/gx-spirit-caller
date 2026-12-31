@@ -1,7 +1,9 @@
-/* If set, retries PM_ForceToPowerOff() via OS_SpinWait(0xa3a47) while it keeps returning 4; if the
- * final result is 0, skip the "ok" path. When ok, calls Cartridge_SendPxiWord(1,1). Always finishes
- * with OS_HaltForever().
- */
+/* CARD_TerminateForPulledOut: checks bit 15 of the halfword at a fixed system
+ * RAM address (0x027fffa8, top-of-RAM reset-parameter mirror). If
+ * set, retries PM_ForceToPowerOff() via OS_SpinWait(0xa3a47) while it
+ * keeps returning 4; if the final result is 0, skip the "ok" path.
+ * When ok, calls Cartridge_SendPxiWord(1,1). Always finishes with
+ * OS_HaltForever(). */
 
 #include "../game/card_service.h"
 #include "../game/power.h"

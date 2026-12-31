@@ -13,7 +13,7 @@ typedef struct CardTextState {
     int phase, hasMore;
     int attribute, icon;
     int hasCard, mode, redraw;
-    TextState description;                  /* 0x30, also addressed as gCardTextTextState */
+    TextState description;                  /* 0x30 */
     int frame;
     int background, foreground;
 } CardTextState;                            /* 0x70 bytes */
@@ -53,7 +53,5 @@ extern char *Card_GetTypeName(int type);
 extern void *Card_ReadText(int card);
 extern char *GameText_GetCardAttribute(int id);
 extern char *GameText_GetCardType(int id);
-
-extern TextState gCardTextTextState;
 
 #endif /* GAME_CARD_TEXT_H_ */

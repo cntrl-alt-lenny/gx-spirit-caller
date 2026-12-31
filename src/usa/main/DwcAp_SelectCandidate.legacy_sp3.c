@@ -40,7 +40,7 @@ int DwcAp_SelectCandidate(DwcApWork *work, int state) {
     }
     work->joinIndex = i;
     if (WCM_EndSearchAsync() != WCM_RESULT_FAILED) {
-        work->unkd0e = state;
+        work->searchStateAtSelection = state;
         state = 7;
     }
     return state;

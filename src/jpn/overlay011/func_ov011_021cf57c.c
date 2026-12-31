@@ -1,128 +1,133 @@
-typedef unsigned int u32;
-struct View { char pad[0x220]; int f220; char pad224[0x8c]; unsigned low:21; unsigned state:8; unsigned hi:3; };
-struct Config { char pad[0x1e4]; int f1e4; int f1e8; u32 f1ec; char pad1f0[0x70]; u32 f260; int f264; u32 f268; u32 f26c; u32 f270; unsigned low:21; unsigned state:8; unsigned hi:3; unsigned mode:4; unsigned flag:1; unsigned rest:27; };
-extern struct View gOv011_MapScene;
-extern struct Config gOv011_Map;
-extern char *GetSystemWork(void);
-extern int SysWork_GetNextScene(void);
-extern char *SysWork_GetStoryEvent(void);
-extern int Story_GetEventState(void);
-extern int StoryEvent_PreviewScript(char *);
-extern int StoryEvent_HasPendingEvent(void);
-extern void StoryEvent_SetTrigger(int);
-extern void Story_PrepareScript(void);
-extern void Ov000_SetWindowStyle(unsigned int);
-extern unsigned Ov000_GetWindowStyle(void);
-extern void Ov000_HideTimeBar(unsigned int);
-extern void Ov000_LoadWindowFrame(int);
-extern unsigned Ov000_IsWindowOpen(void);
-extern void Ov000_SetNameColour(unsigned int);
-extern void Ov000_ShowFinger(unsigned int);
-extern int Ov000_IsWindowMoving(void);
-extern void Ov011_HideWindow(void);
-extern void Ov011_UpdateAmbience(int);
-extern void Ov011_StartHighlight(void);
-extern void Ov011_EndHighlight(void);
-extern unsigned Ov011_GetHighlightPhase(void);
-extern void Ov011_ShowChoiceText(void);
-extern void Ov011_UpdateChoice(void);
-extern void Ov011_PlacePeople(void);
+/* The script that runs when the player has arrived, or when the story goes on: the window closes,
+ * the script runs, the window comes back. */
+#include "../game/ov011_core.h"
+
 extern void Ov011_MeetPerson(void);
-/* Original calls supply no argument although the C definition takes void *. */
-extern void Ov011_ShowWindow();
-extern void Ov000_StartScript(int);
-extern void Ov000_PauseScript(int);
-extern int Ov000_IsScriptDone(void);
-void Ov011_UpdateScript(void) {
- struct Config *p = &gOv011_Map;
- switch (gOv011_MapScene.state) {
- case 0: break;
- case 1:
-  if (Ov000_GetWindowStyle() && Ov000_IsWindowOpen()) Ov011_HideWindow();
-  p->state++;
-  break;
- case 2:
-  if (Ov000_IsWindowMoving() == 0) {
-   p->f1e4 = 0; p->f1ec = 0;
-   if (p->mode == 1) {
-    StoryEvent_PreviewScript((char *)p + 0x1dc);
-    Story_PrepareScript();
-    Ov000_StartScript(*(int *)SysWork_GetStoryEvent());
-    *(u32 *)((char *)p + 0x278) &= ~0x10;
-    Ov011_UpdateAmbience(0);
-   } else Ov011_MeetPerson();
-   Ov000_PauseScript(1);
-   Ov000_HideTimeBar(1);
-   Ov000_SetWindowStyle(0);
-   {
-    struct Config *q = &gOv011_Map;
-    int ok;
-    if (gOv011_MapScene.f220) ok=0;
-    else if ((*(u32 *)(GetSystemWork()+0x8e8)<<11)>>31) ok=0;
-    else if ((*(u32 *)(GetSystemWork()+0x8e8)<<12)>>31) ok=1;
-    else if ((*(u32 *)((char *)q+0x274)<<23)>>31) ok=0;
-    else if (q->f1ec & 0x3e000) ok=0;
-    else ok=1;
-    if (ok && Ov000_IsWindowOpen()==0) {
-     *(u32 *)(GetSystemWork()+0x8e8) &= ~0x80000;
-     Ov011_ShowWindow();
+
+/* Whether the script starts with the window open. */
+static inline int isWindowWanted(void) {
+    MapWork *map = &gOv011_Map;
+
+    if (gOv011_MapScene.work.script.chapterScript) {
+        return 0;
     }
-   }
-   *(u32 *)(GetSystemWork()+0x8e8) &= ~0x100000;
-   Ov000_LoadWindowFrame(0);
-   Ov000_SetNameColour(9);
-   Ov011_EndHighlight();
-   p->state++;
-  }
-  Ov011_UpdateChoice();
-  break;
- case 3:
-  if (Ov000_IsWindowMoving()==0 && Ov011_GetHighlightPhase()==0) {
-   if (p->f264==1) {
-    *(unsigned short *)0x0400000c=(*(unsigned short *)0x0400000c & ~3)|1;
-    *(unsigned short *)0x0400000e=(*(unsigned short *)0x0400000e & ~3)|1;
-   }
-   Ov000_ShowFinger(0);
-   Ov000_PauseScript(0);
-   p->state++;
-  }
-  Ov011_UpdateChoice();
-  break;
- case 4:
-  if (Ov000_IsScriptDone()==0) return;
-  *(unsigned short *)0x0400000e=(*(unsigned short *)0x0400000e & ~3)|2;
-  Ov000_ShowFinger(1);
-  if (SysWork_GetNextScene()==0) {
-   unsigned v, w;
-   StoryEvent_SetTrigger(5);
-   v=StoryEvent_HasPendingEvent();
-   w = Story_GetEventState();
-   p->flag = w | v;
-   if ((*(u32 *)((char *)p+0x278)<<27)>>31 == 0) Ov011_PlacePeople();
-   if (p->f264 && ((*(u32 *)((char *)p+0x278)<<27)>>31)==0 && ((*(u32 *)((char *)p+0x274)<<23)>>31)==0) Ov011_HideWindow();
-   *(u32 *)((char *)p+0x274)&=~0x100;
-   p->f260 &= ~0x100000;
-  }
-  p->state++;
-  break;
- case 5:
-  if (Ov000_IsWindowMoving()) return;
-  if (Ov000_IsWindowOpen()==0) {
-   if(p->f264==0) Ov000_SetWindowStyle(0); else Ov000_SetWindowStyle(1);
-   Ov000_HideTimeBar(0); Ov000_LoadWindowFrame(0); Ov011_ShowWindow();
-  }
-  p->state++;
-  break;
- case 6:
-  if(Ov000_IsWindowMoving()) return;
-  Ov011_StartHighlight();
-  if(SysWork_GetNextScene()==0 && ((*(u32 *)((char *)p+0x278)<<27)>>31)==0) Ov011_ShowChoiceText();
-  p->state=0;
-  break;
- }
+    if (SYSTEM_WORK()->hideWindow) {
+        return 0;
+    }
+    if (SYSTEM_WORK()->showWindow) {
+        return 1;
+    }
+    if (map->enterPlace) {
+        return 0;
+    }
+    if (map->script.flags & SCRIPT_FLAGS_NO_WINDOW) {
+        return 0;
+    }
+    return 1;
 }
 
+/* One frame of the script, if there is one. */
+void Ov011_UpdateScript(void) {
+    MapWork *map = &gOv011_Map;
 
+    switch (gOv011_MapScene.work.scriptStep) {
+    case SCRIPT_STEP_NONE:
+        break;
+    case SCRIPT_STEP_START:
+        if (Ov000_GetWindowStyle() && Ov000_IsWindowOpen()) {
+            Ov011_HideWindow();
+        }
+        map->scriptStep++;
+        break;
+    case SCRIPT_STEP_RUN:
+        if (Ov000_IsWindowMoving() == 0) {
+            map->script.chapterScript = 0;
+            map->script.flags = 0;
+            if (map->scriptKind == SCRIPT_STORY) {
+                StoryEvent_PreviewScript(&map->script);
+                Story_PrepareScript();
+                Ov000_StartScript(SCRIPT_WORK()->script);
+                map->storyFollows = 0;
+                Ov011_UpdateAmbience(VIEW_ISLAND);
+            } else {
+                Ov011_MeetPerson();
+            }
+            Ov000_PauseScript(1);
+            Ov000_HideTimeBar(1);
+            Ov000_SetWindowStyle(0);
+            if (isWindowWanted() && Ov000_IsWindowOpen() == 0) {
+                SYSTEM_WORK()->showWindow = 0;
+                Ov011_ShowWindow();
+            }
+            SYSTEM_WORK()->hideWindow = 0;
+            Ov000_LoadWindowFrame(0);
+            Ov000_SetNameColour(9);
+            Ov011_EndHighlight();
+            map->scriptStep++;
+        }
+        Ov011_UpdateChoice();
+        break;
+    case SCRIPT_STEP_HIDE:
+        if (Ov000_IsWindowMoving() == 0 && Ov011_GetHighlightPhase() == HIGHLIGHT_OFF) {
+            if (map->view == VIEW_AREA) {
+                REG_BG2CNT = (REG_BG2CNT & ~BGCNT_PRIORITY) | 1;
+                REG_BG3CNT = (REG_BG3CNT & ~BGCNT_PRIORITY) | 1;
+            }
+            Ov000_ShowFinger(0);
+            Ov000_PauseScript(0);
+            map->scriptStep++;
+        }
+        Ov011_UpdateChoice();
+        break;
+    case SCRIPT_STEP_WAIT:
+        if (Ov000_IsScriptDone() == 0) {
+            return;
+        }
+        REG_BG3CNT = (REG_BG3CNT & ~BGCNT_PRIORITY) | 2;
+        Ov000_ShowFinger(1);
+        if (SysWork_GetNextScene() == 0) {
+            u32 second, first;
 
-
-
+            StoryEvent_SetTrigger(STORY_TRIGGER_MAP);
+            second = StoryEvent_HasPendingEvent();
+            first = Story_GetEventState();
+            map->storyFollows = first | second;
+            if (map->storyFollows == 0) {
+                Ov011_PlacePeople();
+            }
+            if (map->view && map->storyFollows == 0 && map->enterPlace == 0) {
+                Ov011_HideWindow();
+            }
+            map->enterPlace = 0;
+            map->confirmed = 0;
+        }
+        map->scriptStep++;
+        break;
+    case SCRIPT_STEP_SHOW:
+        if (Ov000_IsWindowMoving()) {
+            return;
+        }
+        if (Ov000_IsWindowOpen() == 0) {
+            if (map->view == VIEW_ISLAND) {
+                Ov000_SetWindowStyle(0);
+            } else {
+                Ov000_SetWindowStyle(1);
+            }
+            Ov000_HideTimeBar(0);
+            Ov000_LoadWindowFrame(0);
+            Ov011_ShowWindow();
+        }
+        map->scriptStep++;
+        break;
+    case SCRIPT_STEP_END:
+        if (Ov000_IsWindowMoving()) {
+            return;
+        }
+        Ov011_StartHighlight();
+        if (SysWork_GetNextScene() == 0 && map->storyFollows == 0) {
+            Ov011_ShowChoiceText();
+        }
+        map->scriptStep = SCRIPT_STEP_NONE;
+        break;
+    }
+}

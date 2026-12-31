@@ -60,6 +60,7 @@ extern void Text_DrawWithRuby(signed char *string, char *tiles, int x, int y, in
 /* Fetch a glyph from the sheet or the file cache. */
 extern u8 *Text_GetFullWidthGlyph(int code, int size);
 extern int Text_IsForbiddenLineStart(const unsigned char *text);
+/* Keep both bytes of a Japanese character on the same line. */
 extern void Text_LayoutMixedWidth(TextState *ctx, const char *text, char *tiles, int baseX, int y,
     int size, DrawGlyph draw);
 extern void Text_LayoutSingleByte(TextState *ctx, const char *text, char *tiles, int x, int y,

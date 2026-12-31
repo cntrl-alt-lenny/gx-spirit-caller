@@ -1,8 +1,7 @@
+/* The same code as in Europe; only the record of the match is 8 bytes shorter here. */
+#include "../game/buddy_profiles.h"
 #include "../game/dwc_match.h"
 #include "../game/datagrams.h"
-
-struct GpConnection;
-extern int Gp_IsBuddy(struct GpConnection **connection, int profileId);
 
 /* Judges a reservation from `profileId` and returns the command to answer with. In a match of type
  * JOIN the result is never set. */

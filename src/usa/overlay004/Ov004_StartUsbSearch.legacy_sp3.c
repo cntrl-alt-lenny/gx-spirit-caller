@@ -2,14 +2,11 @@
 #include <nitro/os_time.h>
 #include <nitro/wm_state.h>
 
-
-extern void OS_GetOwnerInfo(struct OwnerInfo *out);
-
 /* Start the wireless search. Allocates the work area, starts the wireless library, waits until it
  * is idle, fills in the scan settings (with the owner's nickname in the network name) and begins
  * scanning. Returns 1 when the scan has started; frees the work area and returns 0 otherwise. */
 int Ov004_StartUsbSearch(UsbApCallback callback) {
-    ConsoleOwner owner;
+    OwnerInfo owner;
 
     gOv004_UsbSearch = Ov004_AllocCleared(sizeof(UsbApSearch), 0x20);
     gOv004_UsbSearch->callback = callback;
@@ -26,8 +23,8 @@ int Ov004_StartUsbSearch(UsbApCallback callback) {
         OS_GetOwnerInfo(&owner);
         MI_CpuCopyBytes(gOv004_UsbConnectorName.values, gOv004_UsbSearch->scan.name.id, 8);
         gOv004_UsbSearch->scan.name.searching = 1;
-        MI_CpuCopyBytes(owner.displayName, gOv004_UsbSearch->scan.name.displayName,
-                      owner.nameChars * 2);
+        MI_CpuCopyBytes(owner.nickname, gOv004_UsbSearch->scan.name.displayName,
+                      owner.nicknameLength * 2);
 
         if (Ov004_ScanUsbConnectors()) {
             gOv004_UsbSearch->task = Ov004_AddTask(UI_TASKS_FRAME, Ov004_ReportUsbConnectors, 0,

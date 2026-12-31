@@ -13,18 +13,11 @@ int Ov002_GetListSelectionLimit(void) {
         return CARD_LIST.count;
     }
 
-    if (mode > LIST_CHOOSE_ONE) {
-        if (mode < LIST_FIXED_ALL) {
-            limit = mode - LIST_CHOOSE_ONE;
-            goto tail;
-        }
+    if (mode > LIST_CHOOSE_ONE && mode < LIST_FIXED_ALL) {
+        limit = mode - LIST_CHOOSE_ONE;
+    } else if (mode > LIST_ADJUSTED_BASE && mode < LIST_ADJUSTED_ALL) {
+        limit = mode - LIST_ADJUSTED_BASE;
     }
-    if (mode > LIST_ADJUSTED_BASE) {
-        if (mode < LIST_ADJUSTED_ALL) {
-            limit = mode - LIST_ADJUSTED_BASE;
-        }
-    }
-tail:
     available = CARD_LIST.count;
     if ((unsigned)limit >= (unsigned)available) {
         limit = available;

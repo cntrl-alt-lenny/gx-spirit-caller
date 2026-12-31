@@ -11,7 +11,7 @@ typedef struct WcmConfig {
 
 /* What a scan tells about a network: WcmWork.bssDesc and WcmApEntry.bssDesc. */
 typedef struct WcmBssDesc {
-    unsigned short length;            /* 0x00: of the whole, in halfwords (WM_StartConnectEx) */
+    unsigned short lengthInHalfwords; /* 0x00: of the whole (WM_StartConnectEx) */
     unsigned short info;
     union { unsigned char bssid[6], address[6]; };           /* 0x04 */
     union { unsigned short ssidLength, nameBytes; };        /* 0x0a */

@@ -1,4 +1,4 @@
-#include <game/sockets.h>
+#include "../game/sockets.h"
 
 /* Has the receive thread bind or connect the socket with the ports and address it holds. */
 int SOCLi_ExecBindCommand(Socket *socket) {

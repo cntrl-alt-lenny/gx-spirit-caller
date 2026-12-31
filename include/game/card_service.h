@@ -45,8 +45,12 @@ enum {
     CARD_MODE_DIRECT            /* the addresses go to the other processor as they are */
 };
 
+/* pageSize and addressBytes are guesses from the values for each kind of chip (kind 3 has its whole
+ * capacity as pageSize). In this program only Cartridge_SetBackupParameters reads one of them: it
+ * copies pageSize to sectorSize for kind 1. */
 typedef struct {
-    u32 capacity, sectorSize, unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c, unk40, unk44;
+    u32 capacity, sectorSize, pageSize, addressBytes;
+    u32 unk28, unk2c, unk30, unk34, unk38, unk3c, unk40, unk44;
     unsigned char unk48;
     char pad49[3];
     u32 flags;
@@ -131,6 +135,7 @@ extern void CARD_LockRom(unsigned short lockId);
 extern void CARD_TerminateForPulledOut(void);
 extern void CARD_UnlockRom(unsigned short lockId);
 extern void CARD_WaitRomAsync(void *p);
+extern void CARDi_CheckPulledOutCore(unsigned int value);
 extern void CARDi_OnReadCard(void);
 extern void CARDi_PulledOutCallback(int tag, unsigned int data, int flag);
 extern void CARDi_ReadCard(CardRomReader *req);

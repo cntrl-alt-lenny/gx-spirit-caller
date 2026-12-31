@@ -1,4 +1,3 @@
-#include "../game/ov002_duel_labels.h"
 #include "../game/ov002_effects.h"
 #include "../game/ov002_turn.h"
 #include "../game/card_text.h"
@@ -19,8 +18,9 @@ int Ov002_CountActiveCardsOf(int player, int id, int except) {
             if (Ov002_GetSlotCardId(player, i) == id && i != except) {
                 u32 flags = CURSOR_SLOT(row).flags;
                 if (EFFECT_ACTIVE(CURSOR_SLOT(row).faceUp, flags) &&
-                    !(TURN.leavingSlots & (1 << ((player << 4) + i))))
+                        !(TURN.leavingSlots & (1 << ((player << 4) + i)))) {
                     count++;
+                }
             }
         }
     } else if (Card_GetIcon(id) != 2) { /* icon 2: Field Spell */
@@ -29,18 +29,17 @@ int Ov002_CountActiveCardsOf(int player, int id, int except) {
             if (Ov002_GetSlotCardId(player, i) == id && i != except) {
                 u32 flags = CURSOR_SLOT(row).flags;
                 if (EFFECT_ACTIVE(CURSOR_SLOT(row).faceUp, flags) &&
-                    !(TURN.leavingSlots & (1 << ((player << 4) + i))))
+                        !(TURN.leavingSlots & (1 << ((player << 4) + i)))) {
                     count++;
+                }
             }
         }
     } else {
         if (Ov002_GetSlotCardId(player, FIELD_SLOT) == id) {
-            int row = PLAYER_OFFSET(player);
-            /* Keep the byte offset for flags and faceUp to match the indexed load. */
-            u32 flags = *(u32 *)(gOv002_Duel_FieldZoneFlags + row);
-            if (EFFECT_ACTIVE(*(u16 *)(gOv002_Duel_FieldZoneFaceUp + row), flags) &&
-                !(TURN.leavingSlots & (1 << ((player << 4) + FIELD_SLOT))))
+            if (EFFECT_ACTIVE(SLOT(player, FIELD_SLOT).faceUp, SLOT(player, FIELD_SLOT).flags) &&
+                    !(TURN.leavingSlots & (1 << ((player << 4) + FIELD_SLOT)))) {
                 count++;
+            }
         }
     }
     return count;

@@ -1,4 +1,4 @@
-#include <game/sockets.h>
+#include "../game/sockets.h"
 
 #define DNS_PORT 53
 #define DNS_TYPE_ADDRESS 1

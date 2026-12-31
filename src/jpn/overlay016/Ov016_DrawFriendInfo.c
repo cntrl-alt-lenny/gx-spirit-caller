@@ -2,6 +2,7 @@
 
 #define TEXT_AREA_WIDTH 144
 
+/* A digit as a wide Japanese letter in Shift JIS, whose two bytes are 0x82 and 0x4f + the digit. */
 #define WIDE_DIGIT(digit) ((((digit) - '0' + 0x4f) << 8) | 0x82)
 
 /* Draws the name of the friend, the deck, the title and the two levels. A long text begins further

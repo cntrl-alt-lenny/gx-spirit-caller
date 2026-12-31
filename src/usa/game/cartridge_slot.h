@@ -38,7 +38,9 @@ typedef struct {
 
 /* The start of a cartridge. The codes and the fixed value are public knowledge. */
 typedef struct {
-    unsigned char unk00[0xac];
+    unsigned char unk00[4];
+    unsigned char logo[0x9c];   /* 0x04 */
+    unsigned char unka0[0xc];
     unsigned int gameCode;      /* 0xac */
     unsigned short makerCode;   /* 0xb0 */
     unsigned char fixedValue;   /* 0xb2: CARTRIDGE_FIXED_VALUE in every game */
@@ -74,6 +76,5 @@ extern void OSi_ReadCardRom32(u32 source, void *destination, int size);
 
 extern int gCtrdgSharedInfoInitDone;    /* Cartridge_InitSharedInfo has run */
 extern CartridgeHeader gCtrdgHeaderBuffer;
-extern unsigned char gCartridgeHeader_Logo[];    /* gCtrdgHeaderBuffer from byte 4 */
 
 #endif /* GAME_CARTRIDGE_SLOT_H_ */

@@ -3,11 +3,12 @@
 #include "../game/ov002_selection.h"
 
 void Ov002_ChangeSelectedBattlePosition(int action) {
-    if (action != 8 && action != 9) {
-        goto skip;
+    switch (action) {
+    case 8:
+    case 9:
+        Ov002_QueueChangePosition(
+                TURN.selectedPlayer, TURN.selectedArea + TURN.selectedIndex, 0, 0, 0, 0);
+        break;
     }
-    Ov002_QueueChangePosition(
-            TURN.selectedPlayer, TURN.selectedArea + TURN.selectedIndex, 0, 0, 0, 0);
-skip:
     TURN.selectionDone = 0;
 }

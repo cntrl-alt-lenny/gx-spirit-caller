@@ -4,6 +4,6 @@
 
 /* Preparing a key sets this flag. A connection retry can clear it. */
 int DwcAp_GetConnectFlags(DwcApWork *work) {
-    return work->unkd0b == 1 ? (WCM_OPTION_SET_UNK40000 | WCM_OPTION_UNK40000)
+    return work->useConnectOption40000 == 1 ? (WCM_OPTION_SET_UNK40000 | WCM_OPTION_UNK40000)
                              : WCM_OPTION_SET_UNK40000;
 }

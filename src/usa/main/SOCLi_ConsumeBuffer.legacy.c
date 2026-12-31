@@ -1,4 +1,4 @@
-#include <game/sockets.h>
+#include "../game/sockets.h"
 
 /* Has the receive thread remove the bytes already read, once there are enough of them. */
 int SOCLi_ConsumeBuffer(Socket *socket) {

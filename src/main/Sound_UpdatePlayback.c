@@ -58,7 +58,7 @@ void Sound_UpdatePlayback(void) {
                     if (entry->number < 0) {
                         continue;
                     }
-                    if ((((PlaybackState *)&gSound)->listener.flags & 0x80) &&
+                    if ((PLAYBACK_STATE->listener.flags & 0x80) &&
                         (entry->spatial & 0x80)) {
                         Sound_UpdateSpatialSound(entry);
                     }

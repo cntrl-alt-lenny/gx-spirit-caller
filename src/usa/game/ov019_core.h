@@ -81,7 +81,7 @@ typedef struct DuelistList {
     ListEntry entries[LIST_ENTRIES];
     int button;                     /* 0x434 */
     int scrolling;                  /* SCROLL_..., while the scroll bar is touched */
-    int unk43c;                     /* a copy of cursor, never read */
+    int cursorCopy;                 /* 0x43c: not updated by a touch; never read */
     PdaSprites sprites;             /* 0x440 */
 } DuelistList;                      /* 0x4c4 bytes */
 extern DuelistList gOv019_List;
@@ -137,6 +137,8 @@ typedef struct {
 } Strengths;
 extern const Strengths gOv019_Strengths;            /* no star to five stars */
 
+/* Paths: /MyRoom/PDA/..., /Common/dialog_..., and the portraits, /Bustup/bu%03d, with a
+ * Japanese (J) and another (E) version for one duelist. */
 extern char gOv019_PathSensekiUe[];         /* upper background */
 extern char gOv019_PathSensekiSita[];       /* lower background */
 extern char gOv019_PathSensekiIta[];        /* the plate of a row */

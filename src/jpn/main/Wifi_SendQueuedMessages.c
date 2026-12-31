@@ -6,7 +6,7 @@
 void Wifi_SendQueuedMessages(LinkTask *task, int capacity) {
     int size;
 
-    task->unk34 = 0;
+    task->wasMatchConnected = 0;
     if (Wifi_IsMatchConnected(Wifi_GetSession()) == 0) {
         return;
     }
@@ -32,5 +32,5 @@ void Wifi_SendQueuedMessages(LinkTask *task, int capacity) {
         task->pendingMask = task->pendingMask & ~sent;
     }
 
-    task->unk34 = 1;
+    task->wasMatchConnected = 1;
 }

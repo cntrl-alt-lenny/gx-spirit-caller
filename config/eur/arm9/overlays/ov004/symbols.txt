@@ -1889,6 +1889,7 @@ gOv004_AossMessages kind:bss addr:0x022923e0
 gOv004_AossMessageQueue kind:bss addr:0x022923f0
 gOv004_AossWepKey kind:bss addr:0x02292410
 gOv004_AossWepKeyBytes kind:bss addr:0x02292412
+data_ov004_02292470 kind:bss addr:0x02292470
 gOv004_AossFoundNetwork kind:bss addr:0x02292480
 gOv004_AossWcmWork kind:bss addr:0x02292540
 gOv004_AossScanMode kind:bss addr:0x02292544
@@ -1943,6 +1944,7 @@ gOv004_WarpFirstKey kind:bss addr:0x0229263c
 gOv004_WarpSocketMutex kind:bss addr:0x0229264c
 gOv004_WarpSessionKey kind:bss addr:0x02292664
 gOv004_WarpDigest kind:bss addr:0x0229266c
+data_ov004_0229267c kind:bss addr:0x0229267c
 gOv004_WarpScanNameBuffer kind:bss addr:0x02292684
 gOv004_WarpPeerName kind:bss addr:0x022926a4
 gOv004_WarpThread kind:bss addr:0x022926c8

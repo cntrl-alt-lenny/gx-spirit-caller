@@ -1,4 +1,4 @@
-#include <game/sockets.h>
+#include "../game/sockets.h"
 #include <nitro/mi.h>
 
 #define RESOLVE_RECV_SIZE 0xb68

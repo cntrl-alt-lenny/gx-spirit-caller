@@ -37,7 +37,7 @@ typedef struct StandardFile {
     int (*read)(void *self, char *text, unsigned int *count);  /* 0x3c */
     int (*writeBuffer)(int handle, char *buffer, unsigned int *count, int arg); /* 0x40 */
     int (*close)();      /* 0x44 */
-    int unk48;
+    int writeArg;        /* 0x48: the last argument of writeBuffer */
 } StandardFile;          /* 0x4c */
 
 /* The flush loop walks the three adjacent stream labels from standard input. */
@@ -49,9 +49,9 @@ extern StandardFile gStandardInput;
 typedef struct {
     OSMutex mutex;
     char pad_18[0x48];
-} Data021aa0d0; /* 0x60 */
+} Data021a9ff0; /* 0x60 */
 
-extern Data021aa0d0 gRuntimeStdoutMutex;
+extern Data021a9ff0 gRuntimeStdoutMutex;
 
 int Runtime_SetStreamOrientation(StandardFile *standard, int value);
 

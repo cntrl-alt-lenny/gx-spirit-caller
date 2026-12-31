@@ -1,6 +1,6 @@
 #include <nitro/os_sync.h>
 
-#include <game/sockets.h>
+#include "../game/sockets.h"
 
 /* Puts the packet into the pipe. A waiting caller gets the result of its `callback`, through a
  * queue of one message; others get what sending returns. */

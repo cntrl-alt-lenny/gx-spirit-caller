@@ -60,9 +60,13 @@ src/jpn/overlay013/data/data_ov013_021cba3c.c:
     complete
     .data start:0x021cba3c end:0x021cba40
 
+src/jpn/overlay013/gOv013_Work.c:
+    complete
+    .bss start:0x021cbb5c end:0x021cc100
+
 src/jpn/overlay013/bss/data_ov013_bss.s:
     complete
-    .bss start:0x021cbb20 end:0x021cc100
+    .bss start:0x021cbb20 end:0x021cbb5c
 
 src/jpn/overlay013/Ov013_OnVBlank.c:
     complete

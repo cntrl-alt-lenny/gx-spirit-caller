@@ -1,9 +1,7 @@
 #ifndef GAME_THREAD_STATE_H_
 #define GAME_THREAD_STATE_H_
 
-#include <nitro/os_thread.h>
-
-extern OSThreadInfo gOsThreadInfo;
+#include <nitro/os_thread.h>     /* also declares gOsThreadInfo */
 
 extern OSThread **gOsCurrentThreadPtr;
 extern void (*gOsSwitchThreadCallback)(OSThread *, OSThread *);

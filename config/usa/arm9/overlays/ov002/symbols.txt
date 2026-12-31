@@ -4197,7 +4197,7 @@ gOv002_AiState_AttackPrediction kind:bss addr:0x022cd63c
 gOv002_DuelInfo kind:bss addr:0x022cd65c
 gOv002_PlayerTypes kind:bss addr:0x022cd664
 gOv002_DuelInfo_StartingDecks kind:bss addr:0x022cd670
-data_ov002_022cd678 kind:bss addr:0x022cd678
+gOv002_DuelInfo_ExtraDeckCount kind:bss addr:0x022cd678
 gOv002_DuelInfo_Player1StartingDeck kind:bss addr:0x022cd778
 gOv002_LinkBuffer kind:bss addr:0x022cd888
 gOv002_LinkBuffer_Args kind:bss addr:0x022cd88a

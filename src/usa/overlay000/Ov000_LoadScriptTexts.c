@@ -13,7 +13,7 @@ void Ov000_LoadScriptTexts(int language) {
     char textsPath[32];
 
     Ov000_FreeScriptTexts();
-    name = gLanguageSuffixes[language];
+    name = gLanguageSuffixes[language]; /* "JPN", "ENG", ... for the paths */
     OS_SPrintf(offsetsPath, "BSC/SCR_Indx%s.bin\0", name);
     gOv000_ScriptTexts.offsets = File_Load(offsetsPath, 4, 0);
     if (File_Exists("BSC/SCR_Text%s.LZ.bin\0\0")) {

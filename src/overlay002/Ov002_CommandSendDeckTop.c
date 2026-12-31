@@ -9,8 +9,7 @@
 #include "game/ov002_counters.h"
 #include "game/ov002_queue_moves.h"
 
-/* Keep the byte address of the first deck card for the original indexed loads. */
-#define DECK_TOP(row) (((Ov002Player *)((char *)&DUEL + (row)))->deck)
+#define DECK_TOP(player) DUEL.players[(player) & 1].deck[0]
 
 enum { REMOVE_ALL = 1, REMOVE_MONSTERS = 2, REMOVE_OWNER_ZERO = 4, REMOVE_OWNER_ONE = 8 };
 
@@ -22,17 +21,16 @@ enum { RECORD_REMOVED = 38, RECORD_REMOVED_MONSTERS = 39, RECORD_SENT_FROM_DECK 
 void Ov002_CommandSendDeckTop(void) {
     int removalMask;
     u16 opposing;
-    int copy, removeFromPlay, playerOffset, player, cardId;
+    int copy, removeFromPlay, player, cardId;
     u16 count;
     Ov002CardWord *card;
     Ov002CardLocation from, to;
 
     player = (COMMAND.p & DUEL_CMD_PLAYER_BIT) ? 1 : 0;
     removeFromPlay = 0;
-    playerOffset = (player & 1) * (int)sizeof(Ov002Player);
     removalMask = COMMAND.b;
-    cardId = DECK_TOP(playerOffset)->id;
-    copy = COPY_AT(DECK_TOP(playerOffset));
+    cardId = DECK_TOP(player).id;
+    copy = COPY(DECK_TOP(player));
     count = COMMAND.a;
     opposing = COMMAND.c;
     if (removalMask & REMOVE_ALL) {
@@ -63,14 +61,12 @@ void Ov002_CommandSendDeckTop(void) {
         }
         break;
     case 1:
-        /* Ov002Player.deckCount needs its own base here to preserve the indexed load. */
-        if (*(u32 *)((char *)gOv002_Duel_DeckCount + playerOffset) == 0) {
+        if (gOv002_Duel_DeckCount[player & 1].value == 0) {
             COMMAND_QUEUE.active = 0;
             return;
         }
         if (removeFromPlay) {
-            card = DECK_TOP((player & 1) * (int)sizeof(Ov002Player));
-            Ov002_StartScreenCommand(SCREEN_REMOVAL, player, DECK, COPY_AT(card));
+            Ov002_StartScreenCommand(SCREEN_REMOVAL, player, DECK, COPY(DECK_TOP(player)));
         }
         COMMAND_QUEUE.step++;
         break;

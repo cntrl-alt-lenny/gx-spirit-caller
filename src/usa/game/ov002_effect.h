@@ -128,13 +128,18 @@ typedef struct Ov002Effect {
         struct { u16 : 8, testStage : 8; };
     };
     union {
-        Ov002PackedTarget packedTargets[5];
-        u16 targets[5];             /* Further targets use the shared ring at 022ce640. */
-        struct { u16 index, tributeCount, ownerMask; } ritual;
-        struct { u16 slotMasks[2], removedCount; } removal;
-        u16 discardChoice;
+        struct {
+            union {
+                Ov002PackedTarget packedTargets[5];
+                u16 targets[5];     /* Further targets use the shared ring at 022ce640. */
+                struct { u16 index, tributeCount, ownerMask; } ritual;
+                struct { u16 slotMasks[2], removedCount; } removal;
+                u16 discardChoice;
+            };
+            u16 targetBase;         /* where the further targets start in the ring */
+        };
+        u16 targetsAndBase[6];      /* the five targets; the last entry is targetBase */
     };
-    u16 targetBase;
     union {                         /* 0x14: event details or effect-specific data */
         u32 value;
         SlotDepartureEvent departure;

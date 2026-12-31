@@ -1,4 +1,4 @@
-/* DwcData_HandleReceived -> src/main/DwcData_HandleReceived.legacy_sp3.c (mwcc 1.2/sp4) */
+/* DwcData_HandleReceived -> src/usa/main/DwcData_HandleReceived.legacy_sp3.c (mwcc 1.2/sp4) */
 #include "../game/dwc_match.h"
 #include "../game/dwc_data.h"
 

@@ -5,17 +5,10 @@ enum { TYPE_INSECT = 10 };
 
 /* When a monster is destroyed in battle: the value holds its copy, which tells its side of the battle. */
 int Ov002_CanActivateOnInsectBattleLoss(Ov002Effect *effect) {
-    int side;
+    if (effect->event == EVENT_DESTROYED) {
+        int side = BATTLE.sides[1].packed == effect->departure.copy ? 1 : 0;
 
-    if (effect->event != EVENT_DESTROYED) {
-        goto no;
+        return BATTLE.sides[side].type == TYPE_INSECT;
     }
-    if (BATTLE.sides[1].packed == effect->departure.copy) {
-        side = 1;
-    } else {
-        side = 0;
-    }
-    return BATTLE.sides[side].type == TYPE_INSECT;
-no:
     return 0;
 }

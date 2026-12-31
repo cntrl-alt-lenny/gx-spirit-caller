@@ -13,10 +13,10 @@ void DwcAp_HandleWcmNotify(void *event) {
     if (p->type == 5) {
         if (p->result == 0) return;
         switch (p->detail) {
-        case 0xd:  work->unkd14[0] = 1; break;
-        case 0xf:  work->unkd14[0] = 2; break;
-        case 0x11: work->unkd14[0] = 3; break;
-        default:   work->unkd14[0] = 4; break;
+        case 0xd:  work->connectFailure = 1; break;
+        case 0xf:  work->connectFailure = 2; break;
+        case 0x11: work->connectFailure = 3; break;
+        default:   work->connectFailure = 4; break;
         }
     } else if (p->type == 7) {
         DwcAp_HandleFoundAccessPoint(p->accessPoint);

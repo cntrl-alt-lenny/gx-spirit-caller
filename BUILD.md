@@ -102,6 +102,7 @@ the ledger. The ones you run yourself:
 | `configure.py <ver>` | Before building a region, and whenever `.c` files are added |
 | `gate3.py --scope all --log <log>` | The three-region check for any build-path change |
 | `check_references.py --version <ver>` | Run by the gate; by hand to list differences (`--list`) |
+| `check_link_layout.py --version <ver>` | Whether the linker put each symbol where `symbols.txt` has it. The SHA-1 cannot show that, as two build steps write the addresses of `relocs.txt` into the linked files. Run by the gate |
 | `check_fake_matches.py [--version <ver>]` | After changing `src/` or `libs/`; the gate and CI run it |
 | `check_baseline_growth.py --base <ref>` | Whether a baseline gained a line since the merge base, renames followed; CI runs it |
 | `protected_paths.py --check <path>` | Whether agent settings protect a path |
@@ -122,11 +123,13 @@ the ledger. The ones you run yourself:
 
 ## The checker
 
-The byte-identical ROM is necessary, not sufficient. Two checks sit on top of
-it, and since round 005 `gate3.py --scope all` runs both, so `GATE PASS` /
-`gate3: GATE EXIT 0` means the ROMs, the references and the lint all passed.
-Each has a baseline of what `main` already has, one line per finding, which may
-shrink and never grow:
+The byte-identical ROM is necessary, not sufficient. Four checks sit on top of
+it, and `gate3.py --scope all` runs them all, so `GATE PASS` /
+`gate3: GATE EXIT 0` means the ROMs, the references, the linker's layout, the
+calls and the lint all passed. `check_link_layout.py` and
+`check_call_mismatches.py` are in the table above. The other two each have a
+baseline of what `main` already has, one line per finding, which may shrink and
+never grow:
 
 - **The gate's own status.** `gate3.py --log <log>` writes the transcript
   itself, so it never needs a pipe (a pipe through `tee` reports `tee`'s

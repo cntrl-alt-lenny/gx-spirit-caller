@@ -17,8 +17,8 @@ int DwcAp_InitConnection(DwcLinkSettings *settings) {
     context = gDwcApContext;
     context->alloc = settings->alloc;
     context->free = settings->free;
-    context->unk09 = 1;
-    context->unk16 = 1;
+    context->currentState = 1;
+    context->highestState = 1;
     context->allocated = 1;
 
     gDwcApSearch = DwcAp_AllocateWorkBlock(0x10, sizeof(DwcApWork));
@@ -37,8 +37,8 @@ int DwcAp_InitConnection(DwcLinkSettings *settings) {
     checkConfig->alloc = (DwcHttpAllocFunc)settings->alloc;
     checkConfig->free = (DwcHttpFreeFunc)settings->free;
     checkConfig->unk8 = 0;
-    work->unkA = settings->unk0a;
-    work->unkB = settings->unk0b;
+    work->networkFilter = settings->networkFilter;
+    work->skipNetworkCheck = settings->skipNetworkCheck;
     DWCi_BM_GetApInfo(work);
 
     result = WCM_Init(gDwcAp_WorkBlock2, WCM_WORK_MIN_SIZE);

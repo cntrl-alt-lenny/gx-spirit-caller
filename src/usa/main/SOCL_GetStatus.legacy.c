@@ -1,5 +1,5 @@
 #include "../game/socket_service.h"
-#include <game/sockets.h>
+#include "../game/sockets.h"
 #include <nitro/os_irq.h>
 
 /* Returns SOCL_STATUS_... bits. A stream whose connection is over loses its connected flag here,

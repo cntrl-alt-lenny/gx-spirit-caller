@@ -7,7 +7,7 @@ Part of [`region-differences.md`](region-differences.md). Names, addresses and o
 - **Wi-Fi matchmaking (DWC):** EUR has a different version. Its match record (`func_020498f0`, `0204987c`) has 8 more bytes
   behind the 32 words at 0xf4, so members from 0x17c (0x174) on lie 8 bytes higher. In the object at `data_0219daec`
   (`data_0219da0c`) the record lies at 0x354, so everything from 0x4d0 (0x4c8) on moves; our code first uses 0x4f4 (0x4ec).
-  In the session object it is 0xdfc (0xdf4). `game/match_record.h` has the record with USA and JPN numbers.
+  In the session object it is 0xdfc (0xdf4). `src/usa/game/dwc_match.h` has the record with USA and JPN numbers.
 - **SDK wait loop:** `PMi_WaitBusy` (`0209b3b0`) polls when interrupts are off in EUR, when the processor is in interrupt
   mode elsewhere.
 - **Failed read in a wireless transfer:** `func_020a0e9c` (`020a0da8`) fills a block of the cache. After a failed read EUR

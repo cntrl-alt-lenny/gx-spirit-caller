@@ -1,5 +1,6 @@
         .bss
 
-        .global gLinkKind
-gLinkKind:
-        .space 0x1c
+; Unknown bytes after gLinkKind.
+        .global data_0219b2bc
+data_0219b2bc:
+        .space 0x18

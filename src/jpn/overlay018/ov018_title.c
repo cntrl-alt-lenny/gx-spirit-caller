@@ -3,7 +3,7 @@
  * Ov018_RunTitle does most of the work. It goes through the phases below, and in each it moves
  * layers and sprites by phaseTimer, which counts down in frames with 12 fraction bits. The main
  * engine has the upper screen. */
-#include "game/card_files.h"
+#include "../game/card_files.h"
 #include "../game/ov018_core.h"
 
 /* One table {ncgr, nclr, nanr, ncer}[language][set] of paths, reached through a label for each
@@ -279,7 +279,7 @@ void Ov018_BlinkColours(u16 *dest) {
 /* Appends the sprites of one cell to a list and returns their number. */
 int Ov018_AddCellSprites(SpriteManager *manager, Sprite **out, const void *cell, int x, int y) {
     int position[2];
-    int free = NNS_G2dGetOamManagerOamCapacity(manager);
+    int free = NNS_G2dGetOamManagerOamCapacity(&manager->oam);
     int count;
 
     position[0] = FX(x);
@@ -363,7 +363,7 @@ int Ov018_AddContinueSprites(SpriteManager *manager, Sprite **out) {
 /* The whirl behind the large subtitle, x pixels from its place; also plays it. */
 int Ov018_AddWhirlSprites(SpriteManager *manager, Sprite **out, int x) {
     int position[2];
-    int free = NNS_G2dGetOamManagerOamCapacity(manager);
+    int free = NNS_G2dGetOamManagerOamCapacity(&manager->oam);
     int count;
 
     NNS_G2dTickCellAnimation(&gOv018_Title.whirl, ONE_FRAME);

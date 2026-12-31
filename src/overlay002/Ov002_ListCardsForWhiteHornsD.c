@@ -10,11 +10,9 @@ void Ov002_ListCardsForWhiteHornsD(int player, int unusedEffectId, int unusedFil
     Ov002CardWord *card;
     Ov002Player *record;
     int opponent = 1 - player;
-    int offset = (opponent & 1) * (int)sizeof(Ov002Player);
 
-    /* A separate graveCount base keeps the first load outside the grave walk. */
-    if (*(u32 *)((char *)gOv002_Duel_GraveCount + offset) > i) {
-        record = (Ov002Player *)((char *)&DUEL + offset);
+    if (gOv002_Duel_GraveCount[opponent & 1].value > i) {
+        record = &DUEL.players[opponent & 1];
         card = record->grave;
         do {
             if (Card_GetType(card->id) == CARD_TYPE_SPELL) {

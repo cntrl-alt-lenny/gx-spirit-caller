@@ -1,11 +1,7 @@
-#include "../game/dwc_match.h"
+#include "../game/gs_key_names.h"
+#include "../game/network_text.h"
 
-extern void GsReport_RegisterKeyName(int id, int name);
-extern char gDwcMatchEvalKeyName[]; /* "dwc_eval" */
-extern char gDwcMatchPidKey[]; /* "dwc_pid" */
-extern char gDwcMatchTypeKey[]; /* "dwc_mtype" */
-extern char gDwcMatchReservationKey[]; /* "dwc_mresv" */
-extern char gDwcMatchVersionKey[]; /* "dwc_mver" */
+#include "../game/dwc_match.h"
 
 /* Starts a match of the given kind afresh and names the server keys matching uses. */
 void DwcMatch_ConfigureMatch(int matchType, int maxMembers, DwcMatchedCallback callback,
@@ -17,9 +13,9 @@ void DwcMatch_ConfigureMatch(int matchType, int maxMembers, DwcMatchedCallback c
     DWC_MATCH->matchedArg = arg;
     DWC_MATCH->natFailures = 0;
     DWC_MATCH->playerIds[0] = 0;
-    GsReport_RegisterKeyName(DWC_KEY_PID, (int)gDwcMatchPidKey);
-    GsReport_RegisterKeyName(DWC_KEY_MTYPE, (int)gDwcMatchTypeKey);
-    GsReport_RegisterKeyName(DWC_KEY_MRESV, (int)gDwcMatchReservationKey);
-    GsReport_RegisterKeyName(DWC_KEY_MVER, (int)gDwcMatchVersionKey);
-    GsReport_RegisterKeyName(DWC_KEY_EVAL, (int)gDwcMatchEvalKeyName);
+    GsReport_RegisterKeyName(DWC_KEY_PID, gDwcMatchPidKey);
+    GsReport_RegisterKeyName(DWC_KEY_MTYPE, gDwcMatchTypeKey);
+    GsReport_RegisterKeyName(DWC_KEY_MRESV, gDwcMatchReservationKey);
+    GsReport_RegisterKeyName(DWC_KEY_MVER, gDwcMatchVersionKey);
+    GsReport_RegisterKeyName(DWC_KEY_EVAL, gDwcMatchEvalKeyName);
 }

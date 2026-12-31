@@ -58,6 +58,7 @@ void Ov019_DrawInfo(DuelistInfo *info) {
         if (stars > MOST_STARS) {
             stars = MOST_STARS;
         }
+        /* The stars are Japanese letters. */
         Text_SetWidthModeForLanguage(LANGUAGE_JAPANESE);
         MIi_CpuClearFast(0, G2_GetBG1CharPtr() + INFO_STARS_TILE * TILE_SIZE,
             INFO_STARS_COLUMNS * 3 * TILE_SIZE);

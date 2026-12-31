@@ -37,7 +37,7 @@ typedef struct StandardFile {
     int (*read)(void *self, char *text, unsigned int *count);  /* 0x3c */
     int (*writeBuffer)(int handle, char *buffer, unsigned int *count, int arg); /* 0x40 */
     int (*close)();      /* 0x44 */
-    int unk48;
+    int writeArg;        /* 0x48: the last argument of writeBuffer */
 } StandardFile;          /* 0x4c */
 
 /* The flush loop walks the three adjacent stream labels from standard input. */

@@ -1,6 +1,6 @@
-/* CPSi_SslListen: connection thread. Reset the receive state, wait for a connection, serve it, then
- * start again with the original port and address.
- */
+/* CPSi_SslListen: connection thread. Reset the receive state, wait for a
+ * connection, serve it, then start again with the original port and address.
+ * The epilogue after the endless loop (0x02074d64) is unreachable. */
 #include "../game/network_packets.h"
 #include "../game/secure_session.h"
 #include <nitro/cps_hash.h>

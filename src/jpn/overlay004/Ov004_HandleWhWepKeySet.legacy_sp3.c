@@ -1,8 +1,8 @@
 #include "ov004_wifi.h"
 
-void Ov004_HandleWhWepKeySet(WirelessReply *result) {
-    if (result->error != 0) {
-        Ov004_SetWhError(result->error);
+void Ov004_HandleWhWepKeySet(WmEvent *event) {
+    if (event->head.error != 0) {
+        Ov004_SetWhError(event->head.error);
         Ov004_SetWhState(9);
         return;
     }

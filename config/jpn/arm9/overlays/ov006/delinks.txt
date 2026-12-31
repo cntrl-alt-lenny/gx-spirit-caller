@@ -1101,7 +1101,7 @@ src/jpn/overlay006/gOv006_TradeList.c:
     complete
     .bss start:0x0224f0dc end:0x0224f0ec
 
-src/jpn/overlay006/bss/data_ov006_bss_0224f128.s:
+src/jpn/overlay006/gOv006_DeckTune.c:
     complete
     .bss start:0x0224f128 end:0x0224f134
 
@@ -1109,7 +1109,7 @@ src/jpn/overlay006/gOv006_RecipeView.c:
     complete
     .bss start:0x0224f170 end:0x0224f18c
 
-src/jpn/overlay006/bss/data_ov006_bss_0224f1c8.s:
+src/jpn/overlay006/gOv006_LimitListScene.c:
     complete
     .bss start:0x0224f1c8 end:0x0224f1d4
 
@@ -1137,7 +1137,7 @@ src/jpn/overlay006/gOv006_ClearSave.c:
     complete
     .bss start:0x0224f26c end:0x0224f284
 
-src/jpn/overlay006/bss/data_ov006_bss_0224f260_0224f2e0.s:
+src/jpn/overlay006/gOv006_Filters.c:
     complete
     .bss start:0x0224f2e0 end:0x0224f328
 
@@ -1165,9 +1165,13 @@ src/jpn/overlay006/gOv006_PackInfoDestructor.c:
     complete
     .bss start:0x0225dd88 end:0x0225dd94
 
+src/jpn/overlay006/gOv006_PackPage.c:
+    complete
+    .bss start:0x0225db00 end:0x0225dd44
+
 src/jpn/overlay006/bss/data_ov006_bss_0225daf4.s:
     complete
-    .bss start:0x0225daf4 end:0x0225dd44
+    .bss start:0x0225daf4 end:0x0225db00
 
 src/jpn/overlay006/gOv006_TradeCardItems.c:
     complete
@@ -1576,3 +1580,7 @@ src/jpn/overlay006/data/gOv006_WideDigits.c:
 src/jpn/overlay006/gOv006_CopyMarksSideExchange.c:
     complete
     .data start:0x021cbf30 end:0x021cbf44
+
+src/jpn/overlay006/gOv006_AttributeTexts.c:
+    complete
+    .data start:0x021ce160 end:0x021ce17c

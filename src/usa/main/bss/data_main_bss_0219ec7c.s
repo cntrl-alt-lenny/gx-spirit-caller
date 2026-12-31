@@ -1,10 +1,7 @@
-; .bss from 0x0219ecdc to 0x0219edf8: objects that no C file defines yet.
+; .bss from 0x0219ede0 to 0x0219edf8: objects that no C file defines yet.
 
         .bss
 
-        .global gSocHostEntryName
-gSocHostEntryName:
-        .space 0x104
         .global gCpsSendFailed
 gCpsSendFailed:
         .space 0x4
@@ -23,3 +20,4 @@ gCpsIpPacketId:
         .global gCpsLastLocalPort
 gCpsLastLocalPort:
         .space 0x4
+

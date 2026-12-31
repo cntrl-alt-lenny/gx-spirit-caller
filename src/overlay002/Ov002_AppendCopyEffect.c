@@ -14,17 +14,9 @@ void Ov002_AppendCopyEffect(int copy, int kindAndParameter, int pair, int value)
     tail = &DUEL.records[copy].chain;
     node = &DUEL.nodes[newIndex];
 
-    if (head == 0) {
-        goto write;
-    }
-
-    index = head;
-    do {
+    for (index = head; index != 0; index = *tail) {
         tail = &DUEL.nodes[index].next;
-        index = *tail;
-    } while (index != 0);
-
-write:
+    }
     *tail = (u16)newIndex;
 
     kind = kindAndParameter & 0xf;

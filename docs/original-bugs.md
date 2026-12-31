@@ -7,7 +7,8 @@ from the code and not tried. Where a case says that players report something, th
 blog or wiki, and the link to the code is our reading.
 Confirmed means the code performs a specific wrong operation. Whether a player can reach it
 and see a difference is a separate question. See [how a duel runs](duel.md)
-for the turn, chain and command order.
+for the turn, chain and command order. Cases 322 to 454, cards that
+differ from their text, have [a page of their own](original-card-bugs.md).
 
 ## Confirmed in the code
 
@@ -68,7 +69,7 @@ retain its own unaffected layers. Main-screen sprites might flash briefly
 before the graphics reload.
 
 **12. Route cost mixes tiles and pixels.** [`Ov000_SearchRoute`](../src/overlay000/Ov000_SearchRoute.c) converts the
-goal for its initial estimate, then passes the pixel goal to [`Ov011_GetStepCost`](../src/overlay011/ov011_walk_grid.c),
+goal for its initial estimate, then passes the pixel goal to [`Ov011_GetStepCost`](../src/overlay011/ov011_grid.cpp),
 which compares it with tile positions. Pixel 160 is near tile 10. The search
 may visit tiles in a different order. A longer walk does not follow from this alone.
 
@@ -383,7 +384,7 @@ is not told when the stylus is lifted while a button is held, so the next touch 
 ([`Ov005_UpdateScrollBar`](../src/overlay005/Ov005_UpdateScrollBar.c)). After the cards of a recipe have been
 shown, "Change Deck Name" ends in the list of recipes instead of the menu (`Ov006_CloseDeckEditRecipePage` in
 [`ov006_deck_edit.c`](../src/overlay006/ov006_deck_edit.c)). In the tutorials, a tap on the return button while
-the pictures fade repeats its sound in every frame ([`ov010_tutorial.c`](../src/overlay010/ov010_tutorial.c)).
+the pictures fade repeats its sound in every frame ([`ov010_tutorial_scene.cpp`](../src/overlay010/ov010_tutorial_scene.cpp)).
 
 **112. Two interrupted saves can block all later ones.** The game has eight places and writes each save twice,
 with a number that goes up. [`Save_CheckBackup`](../src/main/Save_CheckBackup.c) takes the last place with the
@@ -798,13 +799,13 @@ counts. Nothing in this step reads a button, so only switching the console off h
 a second.
 
 **182. The puzzle list opens the wrong row.** A tap is read again when the list has closed
-([`Ov010_OnPuzzleTouched`](../src/overlay010/ov010_puzzles.c)). If the player scrolls up from the top row and
+([`Ov010_OnPuzzleTouched`](../src/overlay010/ov010_puzzle_scene.cpp)). If the player scrolls up from the top row and
 taps that row within the eight frames of the movement, the puzzle above it opens. If that row is the heading of
 a difficulty, the page looks for a text far in front of its table and gets an address outside the memory. A
 garbled page or a freeze is likely, but was not proved.
 
 **183. A puzzle that starts by itself.** Leaving a puzzle and touching OK within the next quarter of a second
-sets `flags.start` in [`Ov010_UpdateStartButton`](../src/overlay010/ov010_puzzles.c). Only a new visit to the
+sets `flags.start` in [`Ov010_UpdateStartButton`](../src/overlay010/ov010_puzzle_scene.cpp). Only a new visit to the
 list clears it. The next puzzle that is opened starts at once.
 
 **184. The Walk button refuses for no reason.** While the D-pad moves the ring on the map, a counter keeps the
@@ -827,6 +828,846 @@ monster of Level 4. Some questions in a duel are wrong as well. In German, messa
 monster that will be absorbed, and messages 115 and 117 of the opponent's hand instead of the owner's. In
 French, message 233 asks for a Tribute Summon instead of a Tribute. In Italian and Spanish, message 110 says
 "your hand".
+
+**194. The computer ignores DNA Surgery for The Regulation of Tribe.**
+[`Ov002_AiChooseMonsterType`](../src/overlay002/Ov002_AiChooseMonsterType.c) declares the printed type of the
+opponent's strongest monster via [`Card_GetType`](../src/main/Card_GetType.c), and
+[`Ov002_ChooseMonsterType`](../src/overlay002/Ov002_ChooseMonsterType.c) stores that value as is.
+[`Ov002_PassesAttackRestrictions`](../src/overlay002/Ov002_PassesAttackRestrictions.c) tests the monster's
+current type from [`Ov002_ComputeCardStats`](../src/overlay002/Ov002_ComputeCardStats.c), which includes DNA
+Surgery. With only a Dragon changed to Insect, the computer names Dragon and the Insect can still attack. For
+Tribe-Infecting Virus the same function uses [`Ov002_GetSlotType`](../src/overlay002/Ov002_GetSlotType.c).
+
+**195. The computer misses a threatened trap when it is the second target.**
+[`Ov002_AiIsFirstTargetOrBroadThreat`](../src/overlay002/Ov002_AiIsFirstTargetOrBroadThreat.c) loops over the
+targets of the previous chain link, but always reads target 0 and returns at once.
+[`Ov002_ChooseOptionalDistinctTargets`](../src/overlay002/Ov002_ChooseOptionalDistinctTargets.c) records both
+picks of Mobius the Frost Monarch in order, and
+[`gOv002_AiChainReplyRules`](../src/overlay002/gOv002_AiChainReplyRules.c) uses this test for Waboku and
+several other chainable cards. In Main Phase 1, with no other reply, the computer chains a usable Waboku when
+picked first but lets it be destroyed when picked second.
+
+**196. Cyber-Stein's rule for choosing Cyber End Dragon against a defender is unreachable.** Without Limiter
+Removal, [`Ov002_AiPickListIndex`](../src/overlay002/Ov002_AiPickListIndex.c) checks
+[`Ov002_CountMonsters`](../src/overlay002/Ov002_CountMonsters.c) for any opposing monster and looks for Cyber
+Twin Dragon first. Its next branch uses
+[`Ov002_CountMonstersByPosition`](../src/overlay002/Ov002_CountMonstersByPosition.c) to look for a defender
+only when there are no opposing monsters.
+[`Ov002_AiUsesCyberStein`](../src/overlay002/Ov002_AiUsesCyberStein.c) permits one ordinary opposing defender,
+so with both Dragons available the computer picks Cyber Twin Dragon. Cyber End Dragon can still win the
+general selection. With Limiter Removal in hand or on the field, the computer explicitly looks for Cyber End
+Dragon if it cannot find Cyber Twin Dragon.
+
+**197. Level Up! reads before its array for two LV monsters.**
+[`Ov002_AiFindLevelUpCard`](../src/overlay002/Ov002_AiFindLevelUpCard.c) subtracts one from
+[`Card_ListNamedSummonTargets`](../src/main/Card_ListNamedSummonTargets.c) without checking for zero and
+indexes `levels[last]`. Mystic Swordsman LV6 and Winged Kuriboh LV10 pass
+[`Card_IsLvMonster`](../src/main/Card_IsLvMonster.c) but have zero targets, so `last` is −1 and an unrelated
+stack word is compared with the card ID. [`Ov002_AiUsesLevelUp`](../src/overlay002/Ov002_AiUsesLevelUp.c)
+checks each occupied zone in order without
+[`Ov002_FitsSlotLevelUp`](../src/overlay002/Ov002_FitsSlotLevelUp.c)'s zero check, so placing either monster
+before a legal LV monster reaches this read. No visible effect is proved.
+
+**198. The computer can waste Earthshaker after an Attribute change.**
+[`Ov002_AiRepliesWithEarthshaker`](../src/overlay002/Ov002_AiRepliesWithEarthshaker.c) and
+[`Ov002_AiChooseAttributes`](../src/overlay002/Ov002_AiChooseAttributes.c) use printed Attributes. Suppose the
+only monsters are your face-up LIGHT and DARK monsters and DNA Transplant makes both WATER. The computer can
+activate Earthshaker and offer LIGHT and DARK.
+[`Ov002_ResolveEarthshaker`](../src/overlay002/Ov002_ResolveEarthshaker.c) uses
+[`Ov002_SlotHasAttribute`](../src/overlay002/Ov002_SlotHasAttribute.c), which accounts for DNA Transplant and
+Scroll of Bewitchment. Either answer destroys nothing.
+
+**199. Empty opposing monster zones count as face-down monsters.**
+[`Ov002_AiEstimateCardStats`](../src/overlay002/Ov002_AiEstimateCardStats.c) treats any slot with `faceUp`
+clear and flag 8 unset as a hidden monster, giving even an empty zone at least 1,200 ATK and 1,000 DEF.
+[`Ov002_AiSumMonsterAttack`](../src/overlay002/Ov002_AiSumMonsterAttack.c) and
+[`Ov002_AiPickListIndex`](../src/overlay002/Ov002_AiPickListIndex.c) call it on all five opposing zones
+without skipping empty ones. With no monsters or set cards of its own, the computer can give the player Lava
+Golem for two weak monsters because three empty zones alone pass the 3,000 ATK test in
+[`Ov002_AiTrySpecialSummon`](../src/overlay002/Ov002_AiTrySpecialSummon.c). The inflated opposing sum also
+raises the bar for Giant Trunade in
+[`Ov002_AiUsesGiantTrunade`](../src/overlay002/Ov002_AiUsesGiantTrunade.c).
+
+**200. Dark Spirit of the Silent can force a stronger attacker.**
+[`Ov002_AiTestAttackDeclarationReply`](../src/overlay002/Ov002_AiTestAttackDeclarationReply.c) approves the
+trap when an opposing monster attacks a monster, its ATK at least matches the defender's battle stat and
+another face-up opposing monster has lower ATK than that stat.
+[`Ov002_AiChooseEffectTarget`](../src/overlay002/Ov002_AiChooseEffectTarget.c) passes -1 and +1 to
+[`Ov002_AiPickFittingMonsterExcept`](../src/overlay002/Ov002_AiPickFittingMonsterExcept.c).
+[`Ov002_AiPickMaskedMonsterByStats`](../src/overlay002/Ov002_AiPickMaskedMonsterByStats.c) shuffles the legal
+targets, scores each by the higher of ATK and DEF and replaces the pick for either a lower or a higher score.
+With two legal targets of different scores the second after the shuffle wins. Against 1,500 DEF, the trap can
+stop a 1,600 ATK attacker and force a 2,000 ATK monster to attack instead of a 1,000 ATK one.
+
+**201. Mustering of the Dark Scorpions checks for the wrong failure value.**
+[`Ov002_AiUsesMusteringOfTheDarkScorpions`](../src/overlay002/Ov002_AiUsesMusteringOfTheDarkScorpions.c)
+refuses the card when [`Ov002_FindFreeSpellZone`](../src/overlay002/Ov002_FindFreeSpellZone.c) returns zero.
+That function returns −1 on failure and 5 to 9 for a free zone, so the test never triggers.
+[`Ov002_AiTryActivateCard`](../src/overlay002/Ov002_AiTryActivateCard.c) already tests card legality first,
+including zone space in [`Ov002_CanPlayHandOrSetCard`](../src/overlay002/Ov002_CanPlayHandOrSetCard.c) and
+[`Ov002_CanActivateSummonWithNamedAlly`](../src/overlay002/Ov002_CanActivateSummonWithNamedAlly.c). No visible
+effect is known.
+
+**202. The computer reads before the slot array for Megamorph.** When the computer has fewer life points and
+[`Ov002_AiPickEquipTarget`](../src/overlay002/Ov002_AiPickEquipTarget.c) finds no suitable monster of its own,
+it returns −1. [`Ov002_AiUsesMegamorph`](../src/overlay002/Ov002_AiUsesMegamorph.c) passes −1 to
+[`Ov002_CountSlotLinksById`](../src/overlay002/Ov002_CountSlotLinksById.c) before checking `targetSlot >= 0`,
+reading two unused bytes before `slots[0]` at offset `0x26` of `Ov002Player`. Those bytes are normally zero
+and the later `targetSlot >= 0` check still rejects the card, so no visible effect is known.
+
+**203. Two direct-attack rules test a Spell & Trap Zone as a defender.** For a direct attack
+[`Ov002_AiEvaluateAttackTargets`](../src/overlay002/Ov002_AiEvaluateAttackTargets.c) passes target 5, which is
+the first Spell & Trap Zone. Unlike Goblin Attack Force,
+[`Ov002_AiShouldAttemptAttack`](../src/overlay002/Ov002_AiShouldAttemptAttack.c) skips the `!direct` check for
+Injection Fairy Lily and card `0x14d7` and reads `slots[5].battlePosition`.
+[`Ov002_InitSpellOrTrapSlot`](../src/overlay002/Ov002_InitSpellOrTrapSlot.legacy_sp3.c) and
+[`Ov002_CommandMoveSlot`](../src/overlay002/Ov002_CommandMoveSlot.c) keep that field at zero for back-row
+zones, and `0x14d7` has no entry in the EUR card index. No visible effect is known.
+
+**204. Card of Sanctity depends on the order of monsters on the field.**
+[`Ov002_CanActivateCardOfSanctity`](../src/overlay002/Ov002_CanActivateCardOfSanctity.c) stops at the first
+other card on the field and returns
+[`Ov002_CanRemoveSlotFromPlay`](../src/overlay002/Ov002_CanRemoveSlotFromPlay.c) for that slot alone. Only a
+face-up, active Miracle Jurassic Egg fails that test. With the Egg in an earlier zone than another monster,
+Card of Sanctity is refused; with the other monster in an earlier zone, it is allowed.
+[`Ov002_StartCardOfSanctity`](../src/overlay002/Ov002_StartCardOfSanctity.c) then removes the other cards,
+[`Ov002_FilterMovableSlots`](../src/overlay002/Ov002_FilterMovableSlots.c) leaves the Egg on the field, and
+[`Ov002_ResolveDrawCards`](../src/overlay002/Ov002_ResolveDrawCards.c) draws to two cards.
+
+**205. Miracle Jurassic Egg refuses a full field.**
+[`Ov002_CanActivateMiracleJurassicEgg`](../src/overlay002/Ov002_CanActivateMiracleJurassicEgg.c) calls
+[`Ov002_CanActivateSpecialSummonWithFreeZone`](../src/overlay002/Ov002_CanActivateSpecialSummonWithFreeZone.c),
+which demands an already empty Monster Zone from
+[`Ov002_CountFreeMonsterZones`](../src/overlay002/Ov002_CountFreeMonsterZones.c). Yet
+[`Ov002_StartMiracleJurassicEgg`](../src/overlay002/Ov002_StartMiracleJurassicEgg.c) tributes the Egg before
+[`Ov002_ResolveSummonFilteredDeckChoice`](../src/overlay002/Ov002_ResolveSummonFilteredDeckChoice.c) checks
+for space, and
+[`Ov002_CanActivateTributeSelfToSpecialSummon`](../src/overlay002/Ov002_CanActivateTributeSelfToSpecialSummon.c)
+counts a usable zone freed that way. With five monsters on the field, the Egg's effect cannot be used even
+though tributing it would free a zone. Neither the English nor the Japanese card text requires a free zone
+beforehand.
+
+**206. King Tiger Wanghu can destroy a different monster in the summoned card's zone.**
+[`Ov002_RunSummon`](../src/overlay002/Ov002_RunSummon.c) records the summoned copy, side and slot.
+[`Ov002_ResolveDestroyOnActivationRecheck`](../src/overlay002/Ov002_ResolveDestroyOnActivationRecheck.c)
+checks Wanghu itself, then runs
+[`Ov002_CanActivateKingTigerWanghu`](../src/overlay002/Ov002_CanActivateKingTigerWanghu.c) again and destroys
+the monster in the recorded slot. The test accepts any face-up monster there with 1,400 ATK or less. It
+ignores the saved copy, unlike
+[`Ov002_CanActivateInfernoRecklessSummon`](../src/overlay002/Ov002_CanActivateInfernoRecklessSummon.c). With
+all five Monster Zones occupied after the summon, chain Enemy Controller to tribute the summoned monster and
+take an opposing face-up monster with 1,400 ATK or less. The borrowed monster takes the only free Monster Zone
+and Wanghu destroys it even though it was never summoned. Chaining Beast Soul Swap to replace a summoned Beast
+with another Beast of the same Level and 1,400 ATK or less in that zone also lets the first link destroy the
+replacement. [`Ov002_CanActivateSliferTheSkyDragon`](../src/overlay002/Ov002_CanActivateSliferTheSkyDragon.c)
+omits the same copy check.
+
+**207. The Shallow Grave and The Grave of Enkindling ignore the opponent's summon lock.**
+[`Ov002_CanActivateSummonFromBothGraves`](../src/overlay002/Ov002_CanActivateSummonFromBothGraves.c) (also
+called by
+[`Ov002_CanActivateTheGraveOfEnkindling`](../src/overlay002/Ov002_CanActivateTheGraveOfEnkindling.c)) checks
+[`Ov002_CanSpecialSummon`](../src/overlay002/Ov002_CanSpecialSummon.c) only for the activating player, while
+checking free zones and Graveyard targets for both sides. If the opponent has a free zone and a revivable
+monster in the Graveyard but cannot Special Summon (for example under Jam Breeding Machine), the card still
+activates.
+[`Ov002_ChooseGraveTargetsForBothPlayers`](../src/overlay002/Ov002_ChooseGraveTargetsForBothPlayers.c) then
+skips the opponent and
+[`Ov002_ResolveReviveForBothPlayers`](../src/overlay002/Ov002_ResolveReviveForBothPlayers.c) revives only the
+user's monster, face-down for The Shallow Grave and face-up for The Grave of Enkindling, though both the
+English and Japanese texts require both players to summon.
+
+**208. Leaving the pack opening page before opening the packs.** Leaving the copies page by touching Back
+keeps `backTouched` set ([`ov008_copies_page.c`](../src/overlay008/ov008_copies_page.c)). Buying with X skips
+[`Ov008_TouchPackList`](../src/overlay008/Ov008_TouchPackList.c), and
+[`Ov008_TouchOpeningPage`](../src/overlay008/Ov008_TouchOpeningPage.c) clears `backTouched` only after every
+pack is open. Tapping Open All then exits in
+[`Ov008_UpdateOpeningPage`](../src/overlay008/Ov008_UpdateOpeningPage.c) before dealing any cards, because
+Back is tested first. Points are spent, stock is reduced, and
+[`Ov008_FinishOpeningPage`](../src/overlay008/Ov008_FinishOpeningPage.c) calls
+[`Card_Give`](../src/main/Card_Give.c) on uninitialized memory; the exact cards or writes that result were not
+tested. USA and JPN have the same code.
+
+**209. A one-frame tap on All or None opens the pack's copies page (EUR).** On the first frame of a touch,
+[`Ov008_TouchPackList`](../src/overlay008/Ov008_TouchPackList.c) clears `selected` and then calls
+[`Ov008_OrderAll`](../src/overlay008/Ov008_OrderAll.c) or
+[`Ov008_OrderNone`](../src/overlay008/Ov008_OrderNone.c), which set `selected` back to the current pack. If
+the stylus lifts on the next frame, [`Ov008_UpdatePackList`](../src/overlay008/Ov008_UpdatePackList.c) reads
+that as a tap on the pack and opens its copies page. Holding for a second frame clears `selected` again and
+stays on the list. USA and JPN are unaffected because their order functions do not set `selected`.
+
+**210. Opening short mail reads past its tile buffer.** [`Ov015_OpenMail`](../src/overlay015/ov015_mail.cpp)
+allocates 1,664 bytes per measured tile row for the message picture, but copies 53,248 bytes (32 rows) into
+video memory regardless of height. For a short message such as English mail 1, this reads past the allocated
+buffer. Only the tile map clamps to the smaller height, so the extra rows are never shown. No visible effect
+is known; USA and JPN do the same.
+
+**211. The limit list reads one card past the property table.**
+[`Ov006_InitStoreForLimitList`](../src/overlay006/Ov006_InitStoreForLimitList.c) loops up to and including
+`gCardTableLength` (1,460), while `CARD_Prop.bin` holds 1,460 eight-byte records (indices 0 to 1,459) in all
+three regions. [`Card_GetId`](../src/main/Card_GetId.c) therefore reads one record past the end of the table,
+where [`Ov006_ResetListsAndFillTrunk`](../src/overlay006/Ov006_ResetListsAndFillTrunk.c) and
+[`Ov006_LoadCardLimits`](../src/overlay006/Ov006_LoadCardLimits.c) stop at 1,459. An extra entry would only be
+added if the stray 13-bit ID matched one of the 98 cards in
+[`Card_GetDeckLimit`](../src/main/Card_GetDeckLimit.c). No visible effect is known.
+
+**212. A recipe preview misses a shortage split across main and side deck.**
+[`Ov006_UpdateRecipeCards`](../src/overlay006/Ov006_UpdateRecipeCards.c) counts copies of a card only while
+consecutive slots hold the same ID across the main, side and fusion lists. Empty slots up to 80 (or any other
+card in between) reset `lastCard`, so a card with one copy in the main deck and one in the side deck is tested
+as the first copy twice. If only one copy is owned,
+[`Deck_RemoveMissingCards`](../src/main/Deck_RemoveMissingCards.c) counts both together and lowers the
+recipe's percentage, but neither preview picture gets the missing flag (`OBJECT_OFF`). The exact on-screen
+look was not checked; USA and JPN have the same code.
+
+**213. Captain Tenacious forgets a borrowed Destiny Hero.** When a Destiny Hero is destroyed by battle and
+sent to the Graveyard,
+[`Ov002_HandleSlotDepartureEffects`](../src/overlay002/Ov002_HandleSlotDepartureEffects.c) sets the mark on
+the controller's Destiny Hero - Captain Tenacious according to whose turn it is and who owns the destroyed
+card. If you take an opposing Destiny Hero with Brain Control and lose it in battle on your turn, the count
+starts at 1 instead of 2. [`Ov002_ExpireTurnEffects`](../src/overlay002/Ov002_ExpireTurnEffects.c) reduces it
+to zero at the end of your turn and deletes it at the end of the opponent's turn. At your next Standby Phase,
+[`Ov002_ListCardsForDestinyHeroCaptainTenacious`](../src/overlay002/Ov002_ListCardsForDestinyHeroCaptainTenacious.c)
+misses that card even though it accepts either Graveyard and the card text in every language requires only
+control. If you control an opposing Destiny Hero during the opponent's turn and lose it in battle then, the
+count starts at 2 instead of 1. If unused, the mark lasts one extra turn and expires before your second
+Standby Phase.
+
+**214. Life Absorbing Machine splits the gain into one per payment.**
+[`Ov002_ChangeLifePoints`](../src/overlay002/Ov002_ChangeLifePoints.c) stores each life point cost paid during
+a player's turn in its own effect node. On the next Standby Phase,
+[`Ov002_QueueHalfLifePointCostRefund`](../src/overlay002/Ov002_QueueHalfLifePointCostRefund.c) calls
+[`Ov002_QueueGainLifePoints`](../src/overlay002/Ov002_QueueGainLifePoints.c) separately for every node with
+half of that payment, instead of once for half the total as the card texts state (English, German, Italian,
+Spanish, French and Japanese). Two 500-point payments from two copies of Chain Energy give two separate gains
+of 250 instead of one gain of 500, and each call adds a counter to Fire Princess so
+[`Ov002_ApplyFirePrincess`](../src/overlay002/Ov002_ApplyFirePrincess.c) deals 1,000 damage instead of 500.
+Two odd payments also lose one point to separate halving.
+
+**215. Manticore of Darkness takes a hand card on a full field.** Neither
+[`Ov002_CanActivateManticoreOfDarkness`](../src/overlay002/Ov002_CanActivateManticoreOfDarkness.c) nor
+[`Ov002_FilterManticoreOfDarknessCost`](../src/overlay002/Ov002_FilterManticoreOfDarknessCost.c) checks for a
+free Monster Zone before accepting a Beast, Beast-Warrior or Winged Beast from the hand.
+[`Ov002_StartManticoreOfDarkness`](../src/overlay002/Ov002_StartManticoreOfDarkness.c) sends the chosen hand
+card to the Graveyard as the cost, which frees no zone.
+[`Ov002_ResolveReviveSelf`](../src/overlay002/Ov002_ResolveReviveSelf.c) then checks for a free zone and
+stops, so the hand card is lost and Manticore of Darkness stays in the Graveyard. Sending a monster from the
+field frees a zone and still revives it.
+
+**216. A defending Timeater activates twice.** When a weaker attacker is destroyed by an opposing Timeater in
+Attack Position, battle step 8 ([`Ov002_ResolveBattleDamage`](../src/overlay002/Ov002_ResolveBattleDamage.c))
+queues Timeater's effect, and [`Ov002_RunDuelPlayStep`](../src/overlay002/Ov002_RunDuelPlayStep.c) resolves
+that chain before battle step 9 begins. Battle step 9
+([`Ov002_TriggerAfterDamageEffects`](../src/overlay002/Ov002_TriggerAfterDamageEffects.c)) runs the same test
+for a defending Timeater and queues it a second time, because its effect record has no activation guard and
+battle destruction only runs in step 10. Timeater visibly triggers twice for one destroyed monster and
+[`Ov002_ResolveApplyOpposingPlayerEffectByTurn`](../src/overlay002/Ov002_ResolveApplyOpposingPlayerEffectByTurn.c) adds two identical marks, though both expire
+together so only one Main Phase 1 is skipped.
+
+**217. Chthonian Polymer reads past the field slots.**
+[`Ov002_ResolveChthonianPolymer`](../src/overlay002/Ov002_ResolveChthonianPolymer.c) looks up the opponent's
+Fusion Monster with [`Ov002_FindCard`](../src/overlay002/Ov002_FindCard.c) and uses the returned area directly
+as an index into the 12-element `slots` array. If a chained trap such as Ring of Destruction or Bottomless
+Trap Hole moves the monster to the Graveyard (`14`) or removes it from play (`15`),
+[`Ov002_CanResolveLink`](../src/overlay002/Ov002_CanResolveLink.c) still runs the effect and it reads into the
+opponent's hand array (`hand[10]` or `hand[15]`). Because a Fusion Monster's copy number never appears in the
+hand, the copy check fails and no visible effect is known.
+
+**218. Damage Polylizer reads past the field slots.** When Giant Germ triggers in the Graveyard after battle,
+[`Ov002_HandleSlotDepartureEffects`](../src/overlay002/Ov002_HandleSlotDepartureEffects.c) packs area 14 (`GRAVE`) as its slot, and
+Damage Polylizer can chain to it when both Decks have cards.
+[`Ov002_ResolveDamagePolylizer`](../src/overlay002/Ov002_ResolveDamagePolylizer.c) reads `slots[14].card` past
+the twelve-entry field array (landing on `hand[10]`) to match the copy before calling
+[`Ov002_DisableSlotCopyAndShowNegation`](../src/overlay002/Ov002_DisableSlotCopyAndShowNegation.c), even
+though that callee already checks `area <= FIELD_SLOT`. Because the Graveyard copy does not match `hand[10]`,
+the negation animation (`SCREEN_NEGATION`) is skipped, while the negation flags are still set and both players
+still draw a card.
+
+**219. Three monsters credit Rod of Silence - Kay'est with destroying a Trap.** When a Trap Card targets
+Tyrant Dragon, Fiend Skull Dragon or Ancient Gear Engineer,
+[`Ov002_ResolveChain`](../src/overlay002/Ov002_ResolveChain.c) shows the monster activating but passes the
+Equip Spell's ID to [`Ov002_DestroySlotBySourceId`](../src/overlay002/Ov002_DestroySlotBySourceId.c) instead of
+the monster's ID. [`Ov002_CanMoveSlotByEffect`](../src/overlay002/Ov002_CanMoveSlotByEffect.c) and
+[`Ov002_MarkLeavingSlots`](../src/overlay002/Ov002_MarkLeavingSlots.c) then treat the destruction as a Spell
+effect rather than a monster effect, whereas the Archfiend branches pass the monster's own ID. Because
+[`Ov002_GetSpellImmunityMask`](../src/overlay002/Ov002_GetSpellImmunityMask.c) returns zero for back-row zones
+and no Trap in [`Ov002_HandleSlotDepartureEffects`](../src/overlay002/Ov002_HandleSlotDepartureEffects.c) distinguishes that ID while
+face-up, no visible effect is known.
+
+**220. Enchanting Fitting Room can show the same card more than once.** Activation needs at least four cards
+in the Deck
+([`Ov002_CanActivateEnchantingFittingRoom`](../src/overlay002/Ov002_CanActivateEnchantingFittingRoom.c)), but
+a chained draw such as Reckless Greed can leave fewer at resolution.
+[`Ov002_ResolveEnchantingFittingRoom`](../src/overlay002/Ov002_ResolveEnchantingFittingRoom.c) saves only the
+remaining copies and leaves the later target words at zero, which never matches any card in
+[`Ov002_CommandReorderDeckCard`](../src/overlay002/Ov002_CommandReorderDeckCard.c), yet still runs all four
+passes as long as the Deck is not empty. With two Spells left, the top card is flipped and queued for display
+again on the third and fourth passes. The live on-screen display was not tested.
+
+**221. Enchanting Fitting Room ignores Barrier Statues.**
+[`Ov002_ResolveEnchantingFittingRoom`](../src/overlay002/Ov002_ResolveEnchantingFittingRoom.c) checks only
+[`Ov002_CanSpecialSummon`](../src/overlay002/Ov002_CanSpecialSummon.c) and free zones before calling
+[`Ov002_StartSpecialSummonAskPosition`](../src/overlay002/Ov002_StartSpecialSummonAskPosition.c), unlike
+[`Ov002_ResolveMonsterGate`](../src/overlay002/Ov002_ResolveMonsterGate.c), which also checks
+[`Ov002_CanSpecialSummonCard`](../src/overlay002/Ov002_CanSpecialSummonCard.c). Neither
+[`Ov002_CanActivateEnchantingFittingRoom`](../src/overlay002/Ov002_CanActivateEnchantingFittingRoom.c) nor
+[`Ov002_StartSpecialSummon`](../src/overlay002/Ov002_StartSpecialSummon.c) reaches
+[`Ov002_IsSummonAttributeValueAllowed`](../src/overlay002/Ov002_IsSummonAttributeValueAllowed.c). A picked-up
+Level 3 or lower Normal Monster of a forbidden Attribute is therefore Special Summoned despite an active
+Barrier Statue.
+
+**222. Parasite Paracide ignores Barrier Statues.** When a player draws a marked Parasite Paracide (EARTH),
+[`Ov002_ResolveParasiteParacide`](../src/overlay002/Ov002_ResolveParasiteParacide.c) destroys it in hand only
+if no Monster Zone is free or [`Ov002_CanSpecialSummon`](../src/overlay002/Ov002_CanSpecialSummon.c) forbids
+summons in general. It never calls
+[`Ov002_IsSummonAttributeValueAllowed`](../src/overlay002/Ov002_IsSummonAttributeValueAllowed.c), and neither
+[`Ov002_StartSpecialSummon`](../src/overlay002/Ov002_StartSpecialSummon.c) nor
+[`Ov002_RunSpecialSummonPlacement`](../src/overlay002/Ov002_RunSpecialSummonPlacement.c) makes that test
+either. With any of the five non-EARTH Barrier Statues active, Parasite Paracide is still Special Summoned in
+face-up Defense Position and deals 1,000 damage, contrary to the English texts of the Statues.
+
+**223. The First Sarcophagus can overwrite five cards in its own Deck.**
+[`Ov002_ResolveTheFirstSarcophagus`](../src/overlay002/Ov002_ResolveTheFirstSarcophagus.c) does not check
+whether [`Ov002_FindFreeSpellZone`](../src/overlay002/Ov002_FindFreeSpellZone.c) returned −1 before queuing
+the move. If both players have at most five cards on the field, the Sarcophagus controller has five with an
+empty Spell & Trap Zone, and Spatial Collapse is chained to the End Phase effect, no usable zone remains at
+resolution. [`Ov002_QueueMoveCopyToSlot`](../src/overlay002/Ov002_QueueMoveCopyToSlot.c) packs −1 as area 31,
+and [`Ov002_InitSpellOrTrapSlot`](../src/overlay002/Ov002_InitSpellOrTrapSlot.legacy_sp3.c) clears and writes
+20 bytes at offset `0x29c` of [`Ov002Player`](../include/game/ov002_duel.h), overwriting `deck[15]` to
+`deck[19]`. The chosen Sarcophagus leaves the hand or Deck without appearing on the field, the Deck is
+shuffled with the overwritten entries, and the counter still advances; the move animation for area 31 was not
+tested.
+
+**224. Unequipping a Union onto a full field can write through slot 255.** If Call of the Haunted fills the
+last Monster Zone in response, [`Ov002_FindFreeMonsterZone`](../src/overlay002/Ov002_FindFreeMonsterZone.c)
+returns −1. With Special Summons still allowed,
+[`Ov002_ResolveUnionEquipOrSummon`](../src/overlay002/Ov002_ResolveUnionEquipOrSummon.c) destroys the Union
+but advances to step `0x7f`. It counts the action in duel record `0x31` only for the local player.
+[`Ov002_QueueAddSlotEffect`](../src/overlay002/Ov002_QueueAddSlotEffect.c) packs −1 as 255.
+[`Ov002_AppendSlotEffect`](../src/overlay002/Ov002_AppendSlotEffect.c) reads `slots[255].chain` at
+`DUEL.records[208].chain` on side 0 or the second halfword of `DUEL.nodes[245]` on side 1. If zero, it writes
+the new index there. Otherwise it follows the links and writes to the last node’s `next` field if it reaches
+the end. No visible consequence is proved.
+
+**225. Equipped Union monsters ignore Barrier Statues.**
+[`Ov002_CanActivateUnionEquipOrSummon`](../src/overlay002/Ov002_CanActivateUnionEquipOrSummon.c) checks the
+once-per-turn limit. [`Ov002_ResolveUnionEquipOrSummon`](../src/overlay002/Ov002_ResolveUnionEquipOrSummon.c)
+checks that the same card is still in its zone. Both require a free Monster Zone and permission from
+[`Ov002_CanSpecialSummon`](../src/overlay002/Ov002_CanSpecialSummon.c) to Special Summon from the Spell and
+Trap Zone. Neither checks the monster's Attribute, and
+[`Ov002_StartSpecialSummon`](../src/overlay002/Ov002_StartSpecialSummon.c) skips that check too. On a later
+turn, a LIGHT Y-Dragon Head equipped to X-Head Cannon can Special Summon itself in Attack Position even with
+Barrier Statue of the Abyss active.
+
+**226. Self-flipping monsters can turn a replacement monster face down.**
+[`Ov002_ResolveSetSelfFaceDownDefence`](../src/overlay002/Ov002_ResolveSetSelfFaceDownDefence.c) passes the
+activating slot straight to [`Ov002_TrySetFaceDownDefence`](../src/overlay002/Ov002_TrySetFaceDownDefence.c)
+without checking whether the original copy is still there, unlike
+[`Ov002_ResolveTurnSelfToDefence`](../src/overlay002/Ov002_ResolveTurnSelfToDefence.c), and
+[`Ov002_CanResolveLink`](../src/overlay002/Ov002_CanResolveLink.c) does not require the same copy for
+monsters. With five monsters on the field, activating Guardian Sphinx and chaining Spiritual Earth Art -
+Kurogane to Tribute the Sphinx and revive an EARTH monster such as Gemini Elf puts the new monster in the
+Sphinx's old zone, where the Sphinx's effect turns it face down. Swarm of Scarabs, Swarm of Locusts, Stealth
+Bird and Moai Interceptor Cannons share this function.
+
+**227. Spell Vanishing misses A Legendary Ocean in the hand when negating Umi, and vice versa.** All six EUR
+card texts (English, Japanese, French, German, Italian and Spanish) state that A Legendary Ocean's name is
+treated as Umi and that Spell Vanishing sends all Spell Cards of the same name from the opponent's hand and
+Deck to the Graveyard. [`Ov002_ResolveSpellVanishing`](../src/overlay002/Ov002_ResolveSpellVanishing.c)
+compares exact card IDs in its hand loop, whereas
+[`Ov002_SendDeckCardsToGraveOrRemoveByName`](../src/overlay002/Ov002_SendDeckCardsToGraveOrRemoveByName.c) uses
+[`Card_HasSameName`](../src/main/Card_HasSameName.c), which groups Umi and A Legendary Ocean. Negating one
+sends copies of the other from the Deck to the Graveyard but leaves copies in the hand untouched.
+
+**228. Royal Command marks itself negated when chained to a Flip Effect.** When chained to a Flip Effect
+monster, [`Ov002_ResolveRoyalCommand`](../src/overlay002/Ov002_ResolveRoyalCommand.c) sets `activationNegated`
+and `effectNegated` on Royal Command itself (`p`) instead of the previous link (`q`).
+[`Ov002_IsCardEffectNegated`](../src/overlay002/Ov002_IsCardEffectNegated.c) still checks for an active Royal Command and
+negates the Flip Effect, because the Continuous Trap stays on the field. In
+[`Ov002_ResolveChain`](../src/overlay002/Ov002_ResolveChain.c), however, the `activationNegated` flag skips
+post-resolution activation triggers, so an active Chain Burst does not deal its 1,000 damage to Royal
+Command's user.
+
+**229. The Hex-Sealed Fusion monsters ignore a chained Barrier Statue.**
+[`Ov002_ListCardsForSameAttributeTributeFusion`](../src/overlay002/Ov002_ListCardsForSameAttributeTributeFusion.c)
+checks [`Ov002_IsSummonTypeAndAttributeAllowed`](../src/overlay002/Ov002_IsSummonTypeAndAttributeAllowed.c) on
+activation, but [`Ov002_ResolveSummonStoredFusion`](../src/overlay002/Ov002_ResolveSummonStoredFusion.c)
+rechecks only [`Ov002_CanSpecialSummon`](../src/overlay002/Ov002_CanSpecialSummon.c) and free zones before
+calling [`Ov002_StartSpecialSummonAskPosition`](../src/overlay002/Ov002_StartSpecialSummonAskPosition.c). If a player tributes Thunder Dragon
+and The Light - Hex-Sealed Fusion for Twin-Headed Thunder Dragon and the opponent chains Call of the Haunted
+to revive Barrier Statue of the Abyss, the LIGHT Fusion Monster is still Special Summoned. The same applies to
+the Dark and Earth Hex-Sealed Fusion monsters.
+
+**230. Return Soul can shuffle a Deck even when its target left the Graveyard.**
+[`Ov002_ResolveShuffleGraveTargetsIntoDeck`](../src/overlay002/Ov002_ResolveShuffleGraveTargetsIntoDeck.c)
+takes an unsigned halfword from [`Ov002_FindCard`](../src/overlay002/Ov002_FindCard.c), so `index >= 0` always
+passes. It ignores a zero return from
+[`Ov002_QueueMoveCopyGraveToDeck`](../src/overlay002/Ov002_QueueMoveCopyGraveToDeck.c) and marks the player
+found for each non-Fusion target. It calls
+[`Ov002_QueueDeckShuffle`](../src/overlay002/Ov002_QueueDeckShuffle.c) once per marked player. If Return Soul
+targets one non-Fusion monster destroyed this turn and Call of the Haunted revives it in response, that
+player’s Deck still shuffles if it contains at least two cards. This can change a known top card. Hidden Book
+of Spell, Ray of Hope and The Graveyard in the Fourth Dimension share the function.
+
+**231. Success Probability 0% reads a stale Fusion Monster when the Fusion Deck is emptied first.**
+[`Ov002_CanActivateSuccessProbability0`](../src/overlay002/Ov002_CanActivateSuccessProbability0.c) checks for
+at least two Fusion Monsters only at activation, and
+[`Ov002_ResolveSuccessProbability0`](../src/overlay002/Ov002_ResolveSuccessProbability0.c) never checks
+whether any remain at resolution. If two copies are chained against two Fusion Monsters, the later one empties
+the Fusion Deck and [`Ov002_RemoveExtraDeckCardByWord`](../src/overlay002/Ov002_RemoveExtraDeckCardByWord.c)
+leaves the old entry in `extra[0]`. The earlier copy then calls
+[`Ov002_Random`](../src/overlay002/Ov002_Random.c) with zero twice, advancing `randomSeed` and returning zero
+each time, and passes the stale `extra[0].id` to
+[`Ov002_SendDeckCardsToGraveOrRemoveByName`](../src/overlay002/Ov002_SendDeckCardsToGraveOrRemoveByName.c). No
+extra card is sent because the Fusion Deck count is zero, so no direct on-screen fault is known beyond the two
+extra random draws shifting later randomness.
+
+**232. Dust Tornado can Set a Field Spell as a sixth card under Spatial Collapse.** All six EUR texts of
+Spatial Collapse limit each player to five cards on the field, and
+[`Ov002_HasSpellZoneForCard`](../src/overlay002/Ov002_HasSpellZoneForCard.c) blocks a Field Spell when the
+Field Zone is empty at five cards.
+[`Ov002_ListCardsForDustTornado`](../src/overlay002/Ov002_ListCardsForDustTornado.c) instead checks
+[`Ov002_FindFreeSpellZone`](../src/overlay002/Ov002_FindFreeSpellZone.c) and exempts `ICON_FIELD`
+unconditionally. With five cards including Dust Tornado and an empty Field Zone,
+[`Ov002_ResolveDustTornado`](../src/overlay002/Ov002_ResolveDustTornado.c) and
+[`Ov002_FilterRequestedHandCard`](../src/overlay002/Ov002_FilterRequestedHandCard.c) offer a Field Spell from
+hand and [`Ov002_QueuePlaceSpellOrTrap`](../src/overlay002/Ov002_QueuePlaceSpellOrTrap.c) places it in slot
+10, leaving six cards on the field until Dust Tornado goes to the Graveyard at the end of the chain.
+
+**233. Ancient Gear Drill can Set a Field Spell past Spatial Collapse.**
+[`Ov002_ListCardsForAncientGearDrill`](../src/overlay002/Ov002_ListCardsForAncientGearDrill.c) lists any Field
+Spell (`icon == 2`) even when [`Ov002_FindFreeSpellZone`](../src/overlay002/Ov002_FindFreeSpellZone.c) refuses
+at five cards under Spatial Collapse, instead of calling
+[`Ov002_HasSpellZoneForCard`](../src/overlay002/Ov002_HasSpellZoneForCard.c), which requires an existing Field
+Spell to replace. With Ancient Gear Drill itself as the fifth card on the field and an empty Field Zone, it
+still offers Field Spells while refusing all other Spells, and
+[`Ov002_ResolveSetSpellFromDeck`](../src/overlay002/Ov002_ResolveSetSpellFromDeck.c) Sets the choice into slot
+10 as a sixth card during resolution before Drill leaves at the end of the chain.
+
+**234. A turn skipped by Gamble can leave the duel stuck in the End Phase.**
+[`Ov002_BuildChain`](../src/overlay002/Ov002_BuildChain.c) stores `EFFECTS.chainLength`, while
+[`Ov002_ResolveChain`](../src/overlay002/Ov002_ResolveChain.c) decrements only `EFFECTS.count`, so an End
+Phase trigger after step 2 (such as
+[`Ov002_EndPhaseSpiritMonsters`](../src/overlay002/Ov002_EndPhaseSpiritMonsters.c) returning Asura Priest)
+leaves `chainLength` nonzero when the turn ends. On the next turn, if a lost Gamble causes
+[`Ov002_StartTurn`](../src/overlay002/Ov002_StartTurn.c) to set the skip-turn flag,
+[`Ov002_RunDrawPhase`](../src/overlay002/Ov002_RunDrawPhase.c) and
+[`Ov002_RunStandbyPhase`](../src/overlay002/Ov002_RunStandbyPhase.c) exit before their `chainLength` resets.
+[`Ov002_RunEndPhase`](../src/overlay002/Ov002_RunEndPhase.c) step 1 then skips its reset because `skipTurn` is
+set, and step 2 sees `chainLength != 0` and steps back to step 1 without end. The skipped turn never finishes.
+
+**235. Removing an earlier pile card clears the next card's lasting effects.** For both the Graveyard and
+removed cards, [`Ov002_RemoveCardAt`](../src/overlay002/Ov002_RemoveCardAt.c) takes a pointer `p` into the
+pile, deletes the card there via [`Ov002_RemoveGraveCardAt`](../src/overlay002/Ov002_RemoveGraveCardAt.c) or
+[`Ov002_DeleteRemovedCardAt`](../src/overlay002/Ov002_DeleteRemovedCardAt.c) (shifting the next card into
+`*p`) and only then calls
+[`Ov002_ClearEffectsReferringToCopy`](../src/overlay002/Ov002_ClearEffectsReferringToCopy.c) on `p`. When
+Dimension Fusion summons an earlier removed monster in place through
+[`Ov002_CommandMoveCopyAndSetSummonFlags`](../src/overlay002/Ov002_CommandMoveCopyAndSetSummonFlags.c), a card
+hidden right behind it by Different Dimension Capsule slides into `*p` and loses its link. On the second
+Standby Phase [`Ov002_RunStandbyPhase`](../src/overlay002/Ov002_RunStandbyPhase.c) reads −1 (packed as copy
+1023), destroys Capsule, and [`Ov002_CommandMoveCopy`](../src/overlay002/Ov002_CommandMoveCopy.c) leaves the
+card removed from play. The Graveyard path has the same fault for Graveyard-copy effects.
+
+**236. A wrong-Level Normal Summon uses up Dora of Fate.** In
+[`Ov002_RunSummon`](../src/overlay002/Ov002_RunSummon.c),
+[`Ov002_QueueRemoveSlotEffect`](../src/overlay002/Ov002_QueueRemoveSlotEffect.c) removes all `DORA_OF_FATE`
+effects from the player after every face-up Normal Summon on their turn, even when the summoned Level does not
+match and `count` is zero. All six European texts of Dora of Fate (English, French, German, Italian, Spanish
+and Japanese) inflict damage when a monster one Level lower is Normal Summoned during the next turn, with no
+limit to the first Normal Summon. If a player targets a Level 4 monster, Normal Summons a Level 4 next turn,
+and then Normal Summons a Level 3 with Ultimate Offering, the opponent takes no damage instead of 2,000.
+
+**237. A removed card can appear face down because the second removed card is hidden.** When a card is sent to
+the removed pile, [`Ov002_CommandDestroyCard`](../src/overlay002/Ov002_CommandDestroyCard.c),
+[`Ov002_CommandDestroyInBattle`](../src/overlay002/Ov002_CommandDestroyInBattle.c) and
+[`Ov002_CommandTributeCard`](../src/overlay002/Ov002_CommandTributeCard.c) set `to.index` to 1 instead of the
+new top index, unlike [`Ov002_CommandRemoveFromPlay`](../src/overlay002/Ov002_CommandRemoveFromPlay.c). After
+[`Ov002_AddToRemoved`](../src/overlay002/Ov002_AddToRemoved.c) appends the card face up,
+[`Ov002_IsCardVisible`](../src/overlay002/Ov002_IsCardVisible.c) therefore checks `removedValues[1]` (the
+second removed card). If one card is already removed, a second is removed face down by Different Dimension
+Capsule (`0x80`), and a third is then destroyed or Tributed under Macro Cosmos,
+[`Ov002_MoveBoardCardImmediately`](../src/overlay002/Ov002_MoveBoardCardImmediately.c) shows the third card
+face down on top of the pile even though it counts as face up in the rules.
+
+**238. Closing duel results writes into sound memory.**
+[`Ov002_DrawResultRow`](../src/overlay002/Ov002_DrawResultRow.c) always uses two rows for player EXP, so
+[`Ov002_UpdateDuelResults`](../src/overlay002/ov002_duelResults.c) stores `0x8001` as the continuation
+entry in `rows[1]` (and similar `0x8000`-flagged values for spirit EXP or wrapped bonus names). When the
+results close, [`Ov002_UpdateDialog`](../src/overlay002/Ov002_UpdateDialog.c) calls
+[`Ov002_MarkDuelBonusSeen`](../src/overlay002/Ov002_MarkDuelBonusSeen.c) with `ids[i] - 4` for every row, and
+unlike [`Ov002_IsNewDuelBonus`](../src/overlay002/Ov002_IsNewDuelBonus.c) it has no upper limit. For `0x8001`,
+bonus 32,765 sets bit 29 of word 1,023 past the four-word table `gSave_DuelBonusSeenBits`, landing at
+`gSoundWorkMemory + 0xa4c` (`0x021074a4` in EUR, `0x021073c4` in USA and JPN). No audible or visible effect is
+known.
+
+**239. Removing a hand card drops reveal marks at positions 33 and 65.**
+[`Ov002_UpdateHandView`](../src/overlay002/Ov002_UpdateHandView.c) stores one reveal bit per hand card across
+four 32-bit words in `hand->revealed`. When a card leaves the hand,
+[`Ov002_RemoveCardFromHandView`](../src/overlay002/Ov002_RemoveCardFromHandView.c) shifts each word on its own
+without carrying bit 0 of word `i` into bit 31 of word `i - 1`, then calls
+[`Ov002_RefreshHandView`](../src/overlay002/Ov002_RefreshHandView.c). Removing an earlier card clears the
+reveal mark of the 33rd or 65th card in a closed opposing hand before any shuffle, though no 33-card sequence
+showing this in play was traced.
+
+**240. Title 9 comes one duel late.** In [`Story_PrepareScript`](../src/main/Story_PrepareScript.c),
+[`PlayerTitle_CheckRecipes`](../src/main/PlayerTitle_CheckRecipes.c) runs before
+[`StoryEvent_HandleDuelEnd`](../src/main/StoryEvent_HandleDuelEnd.c) grants the duelist's recipe through
+[`Recipe_UnlockOfDuelist`](../src/main/Recipe_UnlockOfDuelist.c), which sets the bit without rechecking. All
+30 required recipes (1 to 22 and 25 to 32) are unlocked this way, and nothing else calls
+`PlayerTitle_CheckRecipes`. After winning the last required recipe, title 9 stays locked until another
+ordinary duel ends. USA and JPN have the same code.
+
+**241. Both daily pack-shop sales repeat the same counts when they run together.**
+[`PackShop_SellSome`](../src/main/PackShop_SellSome.c) restarts the random generator from
+`gSharedState.frame`, which advances once per frame in [`Main_RunLoop`](../src/main/Main_RunLoop.c), and
+leaves every pack's state unchanged. On a first shop visit from time slot 11
+([`Ov008_LoadPacks`](../src/overlay008/Ov008_LoadPacks.c)), or at day's end when neither sale has run yet
+([`SysWork_StartNewDay`](../src/main/SysWork_StartNewDay.c)), both sales execute in the same frame and draw
+the exact same quantities. Without purchases or restocking, a pack in state 1 starting at 50 always ends at
+50, 48, 46 or 44 rather than an odd stock. This is the same re-seeding pattern as case 138.
+
+**242. After day 65,535 every new day is Monday and day-based waits stop.**
+[`SysWork_AddDays`](../src/main/SysWork_AddDays.c) clamps the 16-bit `day` at 65,535, while
+[`SysWork_StartDayAtTimeZero`](../src/main/SysWork_StartDayAtTimeZero.c) still resets the clock. Because
+65,535 modulo 7 is 1, [`SysWork_GetWeekday`](../src/main/SysWork_GetWeekday.c) stays on Monday:
+[`SysWork_StartNewDay`](../src/main/SysWork_StartNewDay.c) keeps running
+[`PackShop_PlanDelivery`](../src/main/PackShop_PlanDelivery.c) and never reaches Tuesday's
+[`PackShop_TakeDelivery`](../src/main/PackShop_TakeDelivery.c) or the weekend ship schedule. Any story wait
+comparing `SysWork_GetDay()` with `system->storyDay + N` (such as
+[`Story_HandleChapter5`](../src/main/Story_HandleChapter5.c) waiting three days after
+[`Story_HandleChapter4`](../src/main/Story_HandleChapter4.c) marks the day) also cannot trigger once
+`storyDay` is 65,535. Reaching day 65,535 from day 1 takes 65,534 day changes and was not tested in play.
+
+**243. The building check in duelist placement is always zero.**
+[`Ov011_PlacePeople`](../src/overlay011/ov011_place_people.c) masks the colour returned by
+[`Ov011_GetHitMapColour`](../src/overlay011/ov011_hit_map.c) to its low four bits (`& 0xf`) and then tests
+`(colour & 0xf0) != 0` to reject building tiles, so that test never fires. Checking all five area walk grids
+against the hit maps in EUR (which match USA and JPN) shows that
+[`Ov011_GetRandomFreeTile`](../src/overlay011/ov011_grid.cpp) already excludes every tile whose centre has
+a nonzero high nibble (0 of 135 pass). No visible effect is known.
+
+**244. Island hit-map reads include the next pixel at even x.** In
+[`Ov011_GetHitMapColour`](../src/overlay011/ov011_hit_map.c), the `VIEW_ISLAND` branch masks `entry` with
+`0x3ff` and then `0xf000`, making the palette always zero, and shifts the 4-bit tile byte without `& 0xf`. At
+even `x` the whole byte is returned, putting the adjacent odd pixel in the high four bits: at `(120, 100)` the
+EUR island hit map returns `85` instead of `5`, while `(121, 100)` returns `5`. Because every caller on the
+island view ([`Ov011_ChooseSpot`](../src/overlay011/ov011_choice.c) and `Ov011_GetTouchedSpot`) keeps only the
+low four bits and the island map uses palette zero throughout, no visible effect is known.
+
+**245. Blend-weight updates never take their fast path.** When only the alpha weights change,
+[`Ov000_UpdateScreens`](../src/overlay000/Ov000_UpdateScreens.c) masks `REG_BLDCNT` and `REG_DB_BLDCNT` with
+`~BLDCNT_BLEND` (`~0x40`) and then tests `effect != BLDCNT_BLEND`. Because bit `0x40` was just cleared, the
+test always succeeds and the `else` branch that writes only `REG_BLDALPHA` or `REG_DB_BLDALPHA` can never run.
+Every weight-only update, such as [`Ov000_UpdateMenu`](../src/overlay000/Ov000_UpdateMenu.c) opening a menu,
+instead calls [`G2x_SetBlendAlpha_`](../src/main/G2x_SetBlendAlpha_.c) to rewrite both registers with the
+stored planes and weights. No visible effect is known.
+
+**246. The story loader checks for an unformatted packed text filename.**
+[`Ov000_LoadScriptTexts`](../src/overlay000/Ov000_LoadScriptTexts.c) calls
+[`File_Exists`](../src/main/Memory_Init.c) on `gOv000_PackedTextsFormat` (`"BSC/SCR_Text%s.LZ.bin"`) before
+inserting the language suffix with `OS_SPrintf` inside the `if` branch. Because `File_Exists` opens the path
+unchanged, it checks for a literal `%s` filename and cannot detect a language-specific packed file. All three
+regions ship only unpacked `BSC/SCR_Text*.bin` files, so the fallback loads them normally and no visible
+effect is known.
+
+**247. A long wait can stop spirits appearing.**
+[`Area_GetSpecialDuelistChance`](../src/main/Area_GetSpecialDuelistChance.c) multiplies the wait in 32 bits
+before dividing. At school level 10 with no intervening duels and the usual spirit factor, the score falls
+from 10,485 to zero at 10,483 days. Every map roll that day skips spirits. The long wait was checked in the
+code only.
+
+**248. Wi-Fi setup accepts a broadcast address.**
+[`DWC_BACKUPlCheckIp`](../src/main/DWC_BACKUPlCheckIp.legacy_sp3.c) accepts 192.168.1.255 with a 255.255.255.0
+mask. Both the settings menu and the saved-record check use it. The menu can save the subnet's broadcast
+address as the console's own address. No connection was tried.
+
+**249. The code entry screen can add a confirmed friend again.**
+[`DWC_GetFriendKey`](../src/main/DWC_GetFriendKey.c) returns zero once the code has been replaced by a profile
+ID. [`Ov016_PressCodeKey`](../src/overlay016/Ov016_PressCodeKey.sp1p2.c) uses that return value to check for
+duplicates. If a slot is free, the menu says the code was recorded and adds another entry. How long the
+duplicate stays depends on the next sync.
+
+**250. A puzzle can inherit the Wi-Fi turn clock.** [`Duel_SetUpPuzzle`](../src/main/Duel_SetUpPuzzle.c) leaves the
+timer switch set by a duel with a stranger. The puzzle's start command loads 10,800 ticks. The countdown can
+appear and waiting too long at a choice can cost the puzzle. The sequence was traced in the code.
+
+**251. Automatic IP ignores a lone secondary DNS server.** The settings menu accepts and saves a secondary server
+on its own. [`DwcAp_ApplyDnsServers`](../src/main/DwcAp_ApplyDnsServers.legacy_sp3.c) returns if the primary
+address is zero. The saved secondary server is never applied on the automatic IP path. No name lookup failure
+was verified.
+
+**252. Merging duplicates can wipe the next friend's key.**
+[`DwcFriends_DeleteEntry`](../src/main/DwcFriends_DeleteEntry.legacy_sp3.c) clears the removed key in place.
+When the second of two copies is removed, [`Ov004_MergeFriends`](../src/overlay004/Ov004_MergeFriends.c) skips
+that roster row and reads the cleared key into the next one. The next friend can keep their name and lose
+their Wi-Fi link.
+
+**253. An existing buddy can stop a new confirmation being saved.**
+[`DwcFriends_HandleAuthorisedProfile`](../src/main/DwcFriends_HandleAuthorisedProfile.legacy_sp3.c) suppresses
+the notification if it finds any confirmed friend. After the initial sync, the skipped callback leaves the
+game's save flag unset unless another change sets it. Disconnecting can leave the new confirmation out of the
+save. A later sync can confirm the friend again.
+
+**254. A failed friend lookup can leave the update waiting.**
+[`DwcFriends_ReconcileBuddyList`](../src/main/DwcFriends_ReconcileBuddyList.legacy_sp3.c) goes into its
+waiting phase even if it runs out of memory before a lookup starts. No result can come back to move it on. The
+updating message can stay on screen with no buttons. Memory exhaustion was not reproduced in play.
+
+**255. Retrying a failed server lookup loses memory.**
+[`DwcMatch_InitServerReporting`](../src/main/DwcMatch_InitServerReporting.legacy_sp3.c) retries a failed
+lookup by starting a new report over the old pointer. One call can lose up to four allocated blocks. No
+visible effect is known.
+
+**256. Matchmaking mistakes 16 for 10 in the local address.** When a peer's listing has no private address,
+[`DwcMatch_StartPeerConnection`](../src/main/DwcMatch_StartPeerConnection.legacy_sp3.c) chooses address
+negotiation for 16.x.x.x. It skips negotiation for 10.x.x.x and sends that local address to the other player.
+This can stop a connection if the other console cannot reach the local address. No match was tried.
+
+**257. A closed server list can leave the opponent search waiting.**
+[`DwcMatch_UpdateMatch`](../src/main/DwcMatch_UpdateMatch.legacy_sp3.c) drops the error when the server list
+connection closes. If it closes before the first result and the other services keep working, the search can
+sit without a retry. The 30-second option needs a peer before it can help. Cancel is still available.
+
+**258. Wi-Fi matchmaking reports the old local address after reconnecting.**
+[`GsReport_InitReporting`](../src/main/GsReport_InitReporting.legacy_sp3.c) reads the local address only while
+its global count is zero. It keeps sending the saved address after a reconnect changes it. Whether that
+prevents two consoles on the same network from connecting is unproved.
+
+**259. A failed sound read counts as complete.** [`Sound_ReadArchiveFile`](../src/main/Sound_ReadArchiveFile.c)
+reports the byte count even if the ROM read fails for lack of a free lock ID. The load queue can then mark
+unread data as ready. Lock exhaustion during play is unproved, and no audible effect is known.
+
+**261. Unsent deck fragments can carry over to the next local wireless connection.**
+[`Wireless_SendNext`](../src/main/Wireless_OnSent.c) keeps unsent packets when the consoles disconnect. On
+reconnect it sends the old fragments first. The next console could get stuck waiting for a channel 2 message
+behind an old channel 3 deck message.
+
+**262. A rejected local wireless send stops the send queue.** [`Wireless_SendNext`](../src/main/Wireless_OnSent.c)
+discards the packet and leaves the sender busy even if the send never starts. The callback never arrives, so
+later packets wait until wireless is reinitialised. A duel or trade could stall, but how often the send fails
+is unknown.
+
+**263. Mirror Wall halves Skyscraper's bonus on Wildheart.**
+[`Ov002_ComputeBattleStats`](../src/overlay002/Ov002_ComputeBattleStats.c) counts Mirror Wall when it halves
+the bonus on Elemental Hero Wildheart, who is immune to Traps. Against Cyber Dragon in Attack Position,
+Wildheart gets 2,000 ATK instead of 2,500. Wildheart loses the battle by 100 instead of winning by 400.
+
+**264. Metalmorph takes ATK from an attacker facing a 0 ATK monster.**
+[`Ov002_ComputeBattleStats`](../src/overlay002/Ov002_ComputeBattleStats.c) uses Kinetic Soldier's raw −650 ATK
+under Reverse Trap before setting the value to zero. Metalmorph then subtracts 325 ATK from Celtic Guardian.
+Against Kinetic Soldier in Attack Position, that leaves 775 damage instead of 1,100.
+
+**265. A direct-attack prediction reads past a row of monster stats.**
+[`Ov002_ComputeBattleStats`](../src/overlay002/Ov002_ComputeBattleStats.c) copies the defender's cached stats
+for slot 5, beyond the five monster slots. Direct damage uses the attacker's ATK and the predictor restores
+the battle state. No visible effect is known.
+
+**266. Prohibition in hand can show another card's name.**
+[`Ov002_DrawCardInfo`](../src/overlay002/Ov002_DrawCardInfo.c) checks for a declared name even when
+Prohibition is in the hand. For the second card in player 0's opening hand, that lookup reads the fourth card.
+The panel can alternate between the two names while the cursor stays on Prohibition.
+
+**267. End of the World can refuse a valid pair of Tributes.**
+[`Ov002_CanChooseRitualTribute`](../src/overlay002/Ov002_RitualSpellMatchesMonster.c) fills its 42 places from
+the hand first. With Infinite Cards active, 42 Level 5 or 6 monsters beside Demise, King of Armageddon can
+crowd out the other Level 4 field monster. The spell cannot be activated even though the two Level 4 monsters
+make the required total of 8.
+
+**268. The transfer sender can wait after the download.**
+[`Ov004_BootMbChildren`](../src/overlay004/Ov004_BootMbChildren.legacy_sp3.c) moves the sender to multiboot
+state 4 as soon as it queues a start request. If the only receiving console leaves before its next finished
+packet, the sender removes it and stays in state 4. The sending screen has no timeout or Cancel input for this
+case.
+
+**269. A search setting can skip the friend duel menu.**
+[`Ov004_CloseSearch`](../src/overlay004/Ov004_CloseSearch.c) carries Match into Friends, where opening the
+list only clears the menu setting. On a fresh start the random handshake can treat the first connection as a
+match in progress. One console can go on towards the match while the other is still choosing.
+
+**270. A full access point list can keep old icons.**
+[`Ov004_CollectNetworks`](../src/overlay004/Ov004_CollectNetworks.legacy_sp3.c) stops reading the whole report
+when an unfamiliar address cannot fit in the 20 slots. A later entry for an already listed network can miss
+its update. The list can show the old signal or security icon if another scan does not replace it first.
+
+**271. WARP can mistake a longer name for its setup network.**
+[`Ov004_CompareWarpScans`](../src/overlay004/Ov004_CompareWarpScans.thumb.c) checks for the exact name
+`******` in the new scan, but accepts any name starting with it in the old scan. A longer open name can make
+the newly opened `******` look as if it was already there. Setup could time out if the other search path finds
+no match.
+
+**272. The access point list reads a name past the end.** At the bottom of a full list,
+[`Ov004_DrawAccessPointName`](../src/overlay004/Ov004_DrawAccessPointName.legacy_sp3.c) looks for a name in
+slot 20 before checking that there are only 20 slots. The bytes come from the scan request that follows the
+list. No visible effect is known because the function leaves before drawing that row.
+
+**273. Receive Recipe never uses its pressed picture.** [`Ov004_DrawMenu`](../src/overlay004/Ov004_DrawMenu.c)
+compares the four row numbers with the choice number to draw a pressed button. Receive Recipe is choice 4 on
+row 3, so holding the stylus on it leaves the button picture unchanged. The arrow still points to the right
+row.
+
+**274. Closing a top message clears tiles for the bottom screen.**
+[`Ov004_FreeCanvas`](../src/overlay004/Ov004_FreeCanvas.legacy_sp3.c) clears the main engine's tiles even when
+freeing the top message, whose tiles were sent to the sub engine. This clears tiles in the bottom screen's
+background instead. No visible effect is known.
+
+**275. AOSS ignores Cancel during its final wait (EUR).** After the search succeeds,
+[`Ov004_HandleAossSearchAnswer`](../src/overlay004/Ov004_HandleAossSearchAnswer.legacy_sp3.c) ignores Cancel
+because the search task has been cleared. The game still reads input during a wait of 1,080 frames. Pressing
+B, tapping Cancel or closing the lid during that wait cannot prevent the save.
+
+**276. A transfer can count the same reply twice.**
+[`Ov004_HandleMovePackets`](../src/overlay004/Ov004_HandleMovePackets.legacy_sp3.c) counts the last NEXT again
+when the wireless share has no new set. If the count was odd, the sender moves to the next block without a
+fresh reply. No visible transfer failure is known.
+
+**277. Finding a console can override Cancel.**
+[`Ov004_HandleMoveWaitAnswer`](../src/overlay004/Ov004_HandleMoveWaitAnswer.legacy_sp3.c) requests the Back
+sound and schedules the close while the transfer task can still report a console. If it finds one on that
+frame, the result sends the player to the transfer question anyway.
+
+**278. WARP can carry on after Cancel.**
+[`Ov004_HandleWarpStep1Answer`](../src/overlay004/Ov004_HandleWarpStep1Answer.legacy_sp3.c) plays Back but
+keeps the success result if the first scan finished on that frame. The game opens step 2 anyway. The same
+timing can carry the player from step 2 to step 3.
+
+**279. A failed wireless reset loses its error number.**
+[`Ov004_HandleWhReset`](../src/overlay004/Ov004_HandleWhReset.legacy_sp3.c) changes to phase 9 before trying
+to store the error. The error setter ignores writes in phase 9, so the old value stays. No visible effect is
+known.
+
+**280. The fourth Wi-Fi friend opens the deck editor.**
+[`Ov004_LeaveForDuelOrDeck`](../src/overlay004/Ov004_LeaveForDuelOrDeck.c) reads the selected friend row as a menu choice.
+When the joining player picks the fourth row and both players agree to duel, that row's number sends the
+joining console to the deck editor. The waiting console takes the duel path.
+
+**281. A failed AOSS search can show success.**
+[`Ov004_OpenAossSearch`](../src/overlay004/Ov004_OpenAossSearch.legacy_sp3.c) starts another search without
+clearing the previous success flag. If the next search finds several AOSS networks, dismissing the error leads
+to the success message and sound. The game saves the current profile and discards the failed search's
+settings.
+
+**282. A scroll arrow can select a wireless opponent.**
+[`Ov004_ReadConsoles`](../src/overlay004/Ov004_ReadConsoles.c) and
+[`Ov004_ReadFriends`](../src/overlay004/Ov004_ReadFriends.c) treat the left eight pixels of the scroll bar as
+part of the list too. At the top of a four-entry list, tapping the down arrow there can start a connection to
+a free fourth entry.
+
+**283. The bottom of the console list reads past its timers.**
+[`Ov004_ReadConsoles`](../src/overlay004/Ov004_ReadConsoles.c) asks for five rows at the bottom of a 32-row
+list. The fifth lookup reads the first word of the send queue as a timer. No visible effect is known.
+
+**284. The Wi-Fi friend cursor can disappear.** [`Ov004_ReadFriends`](../src/overlay004/Ov004_ReadFriends.c) leaves
+the cursor hidden after a touch in the last two pixels of a row or after entry through the search settings
+shortcut. The direction buttons still move the selection without a visible cursor.
+
+**285. The Wi-Fi list can miss a waiting friend.** [`Ov004_ReadFriends`](../src/overlay004/Ov004_ReadFriends.c)
+counts the first 32 watch entries in a session that can hold 60 friends. Offline friends keep their slots, so
+the list can keep showing its searching status when the only waiting friend is in slot 32 or later.
+
+**286. One press of B cancels a choice and drops the link.** In the local wireless menu,
+[`Ov004_ReadMenuReturn`](../src/overlay004/Ov004_ReadMenuReturn.c) sees B again after it has taken back a
+choice. In the older game's purchase prompt,
+[`Ov004_ReadOldGameTradeReturn`](../src/overlay004/Ov004_ReadOldGameTradeReturn.c) sees B again after the
+prompt has chosen No. Both return handlers request a link reset and send the player to the console list.
+
+**287. The Search button changes a text width.**
+[`Ov004_ReadSearchSettings`](../src/overlay004/Ov004_ReadSearchSettings.c) treats Left or Right on Search as a
+change to a fifth setting. This flips the low bit of the first stored text width, plays the cursor sound and
+flashes the button. No change to the drawn text was established.
+
+**288. Refusing a trade can leave the cursor on a missing button.**
+[`Ov004_ReadTrade`](../src/overlay004/Ov004_ReadTrade.c) selects No when the player presses B or taps No. The
+game removes the Yes and No buttons and keeps the old row selected. The cursor disappears and A does nothing
+until the player moves to a valid row.
+
+**289. The right edge of the tenth trade slot ignores taps.**
+[`Ov004_ReadTrade`](../src/overlay004/Ov004_ReadTrade.c) stops accepting card touches at x = 239. The tenth
+slot's cursor area runs from x = 222 to 241 in both rows. A tap on its last three pixels leaves the selection
+where it was.
+
+**290. Cancel can lose to the last frame of an access point search.**
+[`Ov004_RunAccessPointSearch`](../src/overlay004/Ov004_RunAccessPointSearch.legacy_sp3.c) checks the results
+after accepting Cancel. On frame 300 of the search, it can still open the access point list or show an error.
+
+**291. Settings Saved requests the same sound twice.**
+[`Ov004_RunSettingsSaved`](../src/overlay004/Ov004_RunSettingsSaved.legacy_sp3.c) sends two confirmation sound
+requests on one OK, in the same frame. Whether they produce an audible difference is unknown.
+
+**292. Cancelling WARP can leave the error box open.**
+[`Ov004_RunWarpStep1`](../src/overlay004/Ov004_RunWarpStep1.legacy_sp3.c) opens the error box before it checks
+B and the lid. Either can still answer the locked bar and send the game back to the slot menu without closing
+the box. The menu takes input behind it. Steps 2 and 3 do the same.
+
+**293. The game tries to join a friend without a new choice.**
+[`Ov004_ShowFriendError`](../src/overlay004/Ov004_ShowFriendError.c) leaves the old row selected after a
+failed join. If the friend has gone offline and a waiting friend takes that row in the rebuilt list, the game
+tries to join the new friend. When Friends first opens,
+[`Ov004_WaitForFriendChoice`](../src/overlay004/Ov004_WaitForFriendChoice.c) can also read the menu's choice
+of 2 as the third row before the fade clears it. Both attempts require a waiting friend with room in the first
+group checked.
+
+**294. The Friends list can keep the search menu instruction.**
+[`Ov004_ShowFriendsStatus`](../src/overlay004/Ov004_ShowFriendsStatus.c) redraws only when its saved status
+changes. The search menu replaces the instruction, and opening Friends again keeps the saved status. If the
+list still has the same status, the search menu instruction stays until the status changes.
+
+**295. Cancelling a settings transfer can still open the transfer question.**
+[`Ov004_StepMove`](../src/overlay004/Ov004_StepMove.legacy_sp3.c) can find a console in the frame that queues
+the cancellation. The game records the console before the cancel task runs. It begins to close the link and
+still asks whether to transfer the settings.
+
+**296. A successful settings transfer frees work the radio still uses.**
+[`Ov004_StopMove`](../src/overlay004/Ov004_StopMove.legacy_sp3.c) marks the transfer closed without ending the
+wireless link. The next update frees the driver's work area while the radio still has a pointer to it. A later
+reply could use that memory. No visible effect is known.
+
+**297. Leading spaces can hide a deck name while it is being typed.** In English, enter four spaces and twelve Ws
+in an empty deck name. [`Ov005_DrawKeyboardText`](../src/overlay005/Ov005_DrawKeyboardText.c) puts the whole
+word past the right edge, so the twelfth W makes all the letters disappear. Deleting it brings back eleven Ws.
+OK trims the spaces.
+
+**298. Opening a pack starts the script through the wrong address.**
+[`Ov008_StartOpeningScript`](../src/overlay008/Ov008_StartOpeningScript.c) passes the command list to
+Script_Start. It clears a bit that is already zero in the first command word, and the live script is already
+ready to run. No visible effect is known.
+
+**299. An empty classroom visit loads its script twice.**
+[`Ov013_UpdateAcademy`](../src/overlay013/Ov013_UpdateAcademy.c) loads the no-event script and then asks
+Ov013_StartPlaceScript to load the same file. The second copy replaces the first before it runs. The code
+shows an extra load and one message, with no visible delay established.
+
+**300. Leaving the closet requests the return sound twice.**
+[`Ov017_UpdateMenu`](../src/overlay017/Ov017_UpdateMenu.c) requests the return sound after B or Back has
+already requested it in the same frame. The sound is limited to one copy, so a queued first request uses the
+same slot as the second. No audible difference is known.
+
+**455. Long decimal constants always round up.** [`__str2dec`](../src/main/__str2dec.c) compares the 33rd
+character with the number 5, so even the character '0' makes it add one to the last digit kept.
+The [digits of two to the power minus 64](../src/main/data/gTwoPowMinus64Digits.c) have '0' there,
+and [those for minus 53](../src/main/data/gTwoExpMinus53Digits.c) have '2'.
+[`__two_exp`](../src/main/__two_exp.c) uses both strings. No wrong number on screen was found.
+
+**456. Decimal subtraction rounds the wrong way and takes one from the wrong place.**
+[`__dec2num`](../src/main/__dec2num.c) compares the distances from the input to two nearby numbers.
+When part of the smaller number falls beyond digit 32, [`__minus_dec`](../src/main/__minus_dec.c)
+subtracts an extra one for less than half a unit and none for more than half.
+For 0.1 the lower neighbour starts one place later, so the extra one comes off digit 2 instead of 32.
+No input from play was found that changes the final choice.
+
+**457. Two monsters credit Fiend Skull Dragon with destroying a linked Trap.**
+When [the field is checked again](../src/overlay002/Ov002_RecheckFieldEffects.c),
+[`Ov002_RecheckSlotLinks`](../src/overlay002/Ov002_RecheckSlotLinks.c) gives Fiend Skull Dragon's number
+even for Tyrant Dragon and Ancient Gear Engineer. This is a separate call from case 219.
+All three count as monsters in [the destruction check](../src/overlay002/Ov002_MarkLeavingSlots.c).
+No duel was found where the wrong number changes the outcome.
+
+**459. Sleep and power off use unset light settings after a failed read.**
+If [another request is busy](../src/main/PMi_ReadRegisterAsync.legacy.c),
+[`PM_GetBackLight`](../src/main/PM_GetBackLight.legacy.c) returns without setting either value.
+[Closing the lid](../src/main/Main_RunLoop.c) can lead to
+[`PM_GoSleepMode`](../src/main/PM_GoSleepMode.legacy.c), which puts both values into the sleep request.
+With the screens off, [the power-off routine](../src/main/PM_ForceToPowerOffAsync.legacy.c)
+also tests them to decide which lights to turn off. No failed read or wrong light state in play was proved.
 
 ## Only in USA and JPN
 
@@ -922,6 +1763,49 @@ English text has the words typed in, where other texts have the mark that
 [`Ov000_FillInNames`](../src/overlay000/Ov000_FillInNames.c) replaces. In JPN it shows when the console is not
 set to Japanese. EUR has the mark. A player reported this.
 
+**301. Two scripted map walks select the wrong spot (USA and JPN).** For goals 126 and 127,
+[`Ov011_WalkToGoal`](../src/usa/overlay011/func_ov011_021d1858.c) copies spot numbers 4 (forest) and 7 (rocks)
+from `gOv011_GoalPoints` into the map state before calling `Ov011_UpdateChoice`. The hit maps at those
+coordinates give spot 2 (path) and spot 6 (harbour), which EUR reads with
+[`Ov011_GetHitMapColour`](../src/overlay011/ov011_goal.c). Story script `CH03_1_1` uses goal 126, and
+`CH10_6_4`, `CH23_3_0`, `CH23_6_0` and `CH34_4_0` use goal 127, so the highlight and spot picture can be wrong
+while the walking path still goes to the right point. Whether an active highlight fade hides the update in
+each scene was not tested.
+
+**302. Cancelling an AOSS search can still save settings (USA and JPN).** Pressing B, tapping Cancel or
+closing the lid during an AOSS search makes `Ov004_HandleAossSearchAnswer` lock the button bar and choose
+`Ov004_CancelAossSearch`. When `Ov004_RunAoss` then returns success,
+[`Ov004_RunAossSearch`](../src/usa/overlay004/func_ov004_021ec0dc.legacy_sp3.c) does not check for
+cancellation, sets `gOv004_AossFound = 1` and replaces cancel with `Ov004_FinishAossSearch`. The locked bar
+clears its answer on the frame task, so unless cancelled again, `Ov004_LeaveAossSearch` saves the profile and
+shows the success screen; a failure return similarly replaces cancel with the error dialog. EUR checks
+`gOv004_AossSearchTask == 0` first; live timing was not tested.
+
+**303. Confirming a story choice by touch requests the sound twice (USA and JPN).** When a player confirms a
+story choice by releasing the stylus on it,
+[`Ov000_ReadMenuInput`](../src/usa/overlay000/func_ov000_021ae590.c) sets `flags.bits.confirm` and requests
+sound 58 (`0x3a`). At the end of the same call it tests `flags.bits.confirm` and requests sound 58 again.
+Pressing A sets the flag without the first request, and [EUR](../src/overlay000/Ov000_ReadMenuInput.c) omits
+the first request for touch as well. [`Sound_PreparePlaybackEntry`](../src/main/Sound_PreparePlaybackEntry.c)
+can suppress or replace a same-frame repeat depending on the sound's table entry, so no audible effect is
+proved.
+
+**304. Choosing a coin hand by touch requests the sound twice (USA and JPN).** On a touch release in one of
+the three hand buttons, [`Ov003_ChooseHand`](../src/usa/overlay003/func_ov003_021cc768.c) requests sound 58
+and returns 1. Its caller [`Ov003_PlayJanken`](../src/usa/overlay003/Ov003_PlayJanken.c) immediately requests
+sound 58 (`SOUND_DECIDE`) again in the same frame. Pressing A leaves the sound to the caller, and
+[EUR](../src/overlay003/Ov003_ChooseHand.c) omits the request in `Ov003_ChooseHand`. Because
+[`Sound_PreparePlaybackEntry`](../src/main/Sound_PreparePlaybackEntry.c) can suppress or replace a same-frame
+repeat, no audible effect is proved.
+
+**458. The status screen leaves seven tiles uncleared (USA and JPN).**
+[The status screen](../src/usa/overlay017/func_ov017_021b33c4.c) draws the points and spirit name
+in seven rows of 17 tiles but clears only 112, leaving the last seven tiles of the bottom row untouched
+by that clear. [Opening the closet](../src/usa/overlay017/Ov017_InitCloset.c) clears all video memory.
+[Closing a list](../src/usa/overlay017/Ov017_ReadMenuInput.c) redraws the status. Whether old lettering remains
+in those seven tiles is unknown.
+[EUR](../src/overlay017/Ov017_ShowStatus.c) clears all 119.
+
 ## Likely faults
 
 **16. Abyss Soldier and Fusion Sword Murasame Blade.** [`Ov002_FitsSlotDestructibleCardTarget`](../src/overlay002/Ov002_FitsSlotDestructibleCardTarget.c) calls
@@ -1001,6 +1885,132 @@ monster are each destroyed instead of the monster. If it has both,
 [`Ov002_ComputeBattleDamage`](../src/overlay002/Ov002_ComputeBattleDamage.c) marks both, and
 [`Ov002_ResolveBattleDestruction`](../src/overlay002/Ov002_ResolveBattleDestruction.c) destroys both, where one
 would have been enough.
+
+**305. The computer treats Sasuke Samurai #4 as certain to destroy a face-down defender.**
+[`Ov002_AiPredictRemovalByEffect`](../src/overlay002/Ov002_AiPredictRemovalByEffect.c) groups Sasuke
+Samurai #4 with Sasuke Samurai and the Mystic Swordsman LV monsters for face-down Defense Position targets.
+[`Ov002_AiPredictAttack`](../src/overlay002/Ov002_AiPredictAttack.c) then returns an acceptable attack with
+zero damage taken before checking whether the computer survives. In battle,
+[`Ov002_StartDamageStep`](../src/overlay002/Ov002_StartDamageStep.c) triggers
+[`Ov002_ResolveSasukeSamurai4`](../src/overlay002/Ov002_ResolveSasukeSamurai4.c), which destroys only on a
+correct coin call, so a missed toss against high DEF can cost the computer its last life points. Whether
+taking this gamble against set defenders was a mix-up with Sasuke Samurai or intended is not settled by the
+code.
+
+**306. Treasure Map can be played with fewer than two cards in the Deck.**
+[`Ov002_CanActivateTreasureMap`](../src/overlay002/Ov002_CanActivateTreasureMap.c) needs a previous effect
+that qualifies and a non-zero serial on Treasure Map. Unlike
+[`Ov002_CanActivateSupercharge`](../src/overlay002/Ov002_CanActivateSupercharge.c) and
+[`Ov002_CanActivateWithEnoughCardsToDraw`](../src/overlay002/Ov002_CanActivateWithEnoughCardsToDraw.c), it
+never checks the Deck size. With one card left, chain Treasure Map to Giant Trunade.
+[`Ov002_ResolveDrawThenDiscard`](../src/overlay002/Ov002_ResolveDrawThenDiscard.c) requests two draws.
+[`Ov002_CommandDrawCards`](../src/overlay002/Ov002_CommandDrawCards.c) marks the second as failed.
+[`Ov002_EvaluatePlayerWinResult`](../src/overlay002/Ov002_EvaluatePlayerWinResult.c) gives the opponent the
+win. Neither the English nor the Japanese text sets a two-card minimum. Reckless Greed also lacks this check,
+so this may be intended.
+
+**307. Super Rejuvenation credits the controller of a tributed Dragon.** When a Dragon-Type monster on the
+field is Tributed, [`Ov002_QueueSlotDeparture`](../src/overlay002/Ov002_QueueSlotDeparture.c) records both the
+controller and the tributing player, but [`Ov002_HandleSlotDepartureEffects`](../src/overlay002/Ov002_HandleSlotDepartureEffects.c)
+gives the Super Rejuvenation count to the controller. If a player uses Soul Exchange to Tribute an opposing
+Dragon, [`Ov002_EndPhaseSuperRejuvenation`](../src/overlay002/Ov002_EndPhaseSuperRejuvenation.c) counts it for
+the opponent instead, and the tributing player draws nothing for it. The game's Japanese and Spanish texts
+count Dragons that the player Tributed, while the German and Italian texts say "your" Dragons and English and
+French leave it implicit. Because
+[`Ov002_QueueHandCardDeparture`](../src/overlay002/Ov002_QueueHandCardDeparture.c) likewise credits the hand's
+owner on discards, it is not settled whether crediting the controller was unintended.
+
+**308. De-Spell Germ Weapon does not require tributing every monster.**
+[`Ov002_StartDeSpellGermWeapon`](../src/overlay002/Ov002_StartDeSpellGermWeapon.c) caps the number of Tributes
+at the opponent's Deck size and also lets the player stop after picking at least one monster, then Tributes
+only the chosen ones. With two non-Token monsters and one card left in the opponent's Deck, only one monster
+is Tributed and the other stays on the field. All five European card texts in the game (English in EUR and
+USA, French, German, Italian and Spanish) say to Tribute every non-Token monster on the field. The Japanese
+text in JPN and EUR leaves the number open, so the code may follow it while the European translations are
+wrong, though the Deck-size cap is not stated in Japanese either.
+
+**309. Chthonian Blast deals damage for a monster that stays.**
+[`Ov002_ResolveChthonianBlast`](../src/overlay002/Ov002_ResolveChthonianBlast.c) uses
+[`Ov002_ResolveDestroyByExtremeStat`](../src/overlay002/Ov002_ResolveDestroyByExtremeStat.c) and
+[`Ov002_FitsSlotFaceUpMonsterByStoredAttack`](../src/overlay002/Ov002_FitsSlotFaceUpMonsterByStoredAttack.c)
+to pick a face-up monster with the lowest ATK, then ignores the result of
+[`Ov002_DestroySlots`](../src/overlay002/Ov002_DestroySlots.c) and deals half of that ATK to both players. An
+active Elemental Hero Wildheart survives because
+[`Ov002_GetTrapImmunityMask`](../src/overlay002/Ov002_GetTrapImmunityMask.c) stops destruction in
+[`Ov002_CanMoveSlotByEffect`](../src/overlay002/Ov002_CanMoveSlotByEffect.c), yet both players still lose 750
+life points, unlike Ring of Destruction in
+[`Ov002_ResolveDestroyAndDamageBoth`](../src/overlay002/Ov002_ResolveDestroyAndDamageBoth.c). In the EUR texts
+only German ties the damage to the destroyed monster, while English, Japanese, French, Italian and Spanish
+leave it open, so this may be intended.
+
+**310. A weak saved network could use slot 1 settings.**
+[`DwcAp_BuildScanList`](../src/main/DwcAp_BuildScanList.legacy_sp3.c) can leave zero names to match when no
+rescan is due. If the final scan selects a weak result with an ordinary name,
+[`DwcAp_NextMatchingNetworkKind`](../src/main/DwcAp_NextMatchingNetworkKind.legacy_sp3.c) falls back to slot
+1. A network saved in slot 2 or 3 could fail to connect. The signal conditions were not tested.
+
+**311. A friend search could save the wrong profile.**
+[`DwcFriends_HandleSearchResults`](../src/main/DwcFriends_HandleSearchResults.legacy_sp3.c) checks each result
+for an existing buddy. If the first buddy is further down the list, it saves the first profile anyway. The
+parser accepts multiple results, but no reply with distinct profiles for one login name was established.
+
+**312. A failed allocation can block later Wi-Fi checks.**
+[`DwcNetCheck_StartCheck`](../src/main/DwcNetCheck_StartCheck.legacy_sp3.c) keeps the first work block when it
+cannot allocate the HTTP request. Cleanup skips the block, and a later check rejects the leftover pointer.
+Running out of memory at this point during play is unproved.
+
+**313. A Wi-Fi receive queue can look empty when full.** [`PacketQueue_Add`](../src/main/PacketQueue_Add.c) lets
+the write position meet the read position after an exact fill. The reader treats the two positions being equal
+as empty and would miss the queued packets. An exact fill during play is unproved.
+
+**314. Reading one local wireless message can spoil the next.** [`Wireless_Receive`](../src/main/Wireless_OnSent.c)
+moves an unfinished message using a byte count that leaves out its two-byte header space. The last two bytes
+already received stay behind, and later fragments leave the gap in place. The code shows the lost bytes, but
+the timing and its effect in a duel are unproved.
+
+**315. Skyscraper lets Burstinatrix attack with 1,000 ATK under Water Dragon.**
+[`Ov002_ComputeBattleStats`](../src/overlay002/Ov002_ComputeBattleStats.c) adds Skyscraper's bonus after Water
+Dragon has set the FIRE monster's ATK to zero. Against Kuriboh in Attack Position, Burstinatrix wins by 700.
+Whether Water Dragon should still take priority during damage calculation is unclear.
+
+**317. Leaving a failed access point search can hang.**
+[`Ov004_LeaveAccessPointSearch`](../src/overlay004/Ov004_LeaveAccessPointSearch.legacy_sp3.c) retries stopping
+the scan until it works, even if the radio never started. When the radio callback is unavailable during
+initialisation, reset keeps returning an error and Back can leave the screen stuck. Whether this start failure
+happens on a console is unknown.
+
+**318. A USB search that fails to start can leave the game waiting.**
+[`Ov004_OpenUsbGrant`](../src/overlay004/Ov004_OpenUsbGrant.legacy_sp3.c) shows the waiting screen even if the
+first scan is refused. The timeout task is missing, and pressing Back then makes the game write through a null
+pointer. Whether the radio refuses the scan in normal use and what the console does after the write are
+unproved.
+
+**319. A refused wireless host command can stall the sending screen.**
+[`Ov004_SetWhParentParam`](../src/overlay004/Ov004_SetWhParentParam.legacy_sp3.c) puts the radio into phase 9
+if the command fails. The transfer loop checks the retry limit in phases 4, 5 and 6. It does nothing in phase
+9, and the sending screen has no cancel action. A refusal during this transfer was not established.
+
+**320. A failed download can leave the sending screen waiting.**
+[`Ov004_StepMoveDownload`](../src/overlay004/Ov004_StepMoveDownload.legacy_sp3.c) cancels a failed download
+and returns the transfer to its idle state. The sending screen gets no failure event and reads no cancel
+input. Whether the radio reports this error during a normal transfer attempt is unproved.
+
+**321. Leaving USB setup can wait for a reply that already arrived.**
+[`Ov004_StopUsbSearch`](../src/overlay004/Ov004_StopUsbSearch.legacy_sp3.c) waits until the shutdown callback
+marks the search stopped. The callback discards an error reply, so a reply with an error would leave the
+screen waiting. Whether the radio can give that reply during this exit is unproved.
+
+**260. A Japanese card name can sit too far right.**
+[`Text_DrawWithRuby`](../src/jpn/main/Text_DrawWithRuby.c) leaves the cursor at the end of the small reading
+if the name ends with one. When the reading is narrower than the text below,
+[`CardText_DrawName`](../src/jpn/main/CardText_DrawName.c) can underestimate the width and start the name too
+far right. The two-tile shift for Jowls of Dark Demise on the 256-pixel panel is unproved.
+
+**316. Refusing a transfer might leave the sender waiting.** If the radio accepts the request to close the
+parent link but later reports an error to
+[`Ov004_HandleWhParentEnded`](../src/overlay004/Ov004_HandleWhParentEnded.legacy_sp3.c), the sender stays in
+phase 3. [`Ov004_StepMove`](../src/overlay004/Ov004_StepMove.legacy_sp3.c) waits for phase 1 without retrying.
+It is unclear whether the radio can send that reply.
 
 ## Open questions
 
@@ -1104,7 +2114,7 @@ monsters in the Graveyard before the discard, although discarded ones count late
 - **23. Drillroid.** [`Ov002_StartDamageStep`](../src/overlay002/Ov002_StartDamageStep.c) flips the defender before testing Drillroid's effect.
 - **24. Shop sprites.** [`Ov008_FinishPackShop`](../src/overlay008/Ov008_FinishPackShop.c) frees allocation groups, including the set skipped by [`Ov008_FreeSprites`](../src/overlay008/Ov008_FreeSprites.c).
 - **25. Credits.** [`Ov021_FreeTexts`](../src/overlay021/Ov021_FreeTexts.c) reclaims the group containing the list from [`Ov021_InitPairGame`](../src/overlay021/Ov021_InitPairGame.c).
-- **26. Walking grid.** [`Ov011_InitGrid`](../src/overlay011/ov011_walk_grid.c) clears the pointer on the first release, making the second harmless.
+- **26. Walking grid.** [`Ov011_InitGrid`](../src/overlay011/ov011_grid.cpp) clears the pointer on the first release, making the second harmless.
 - **27. Shop cursor.** [`Ov008_UpdatePackList`](../src/overlay008/Ov008_UpdatePackList.c) adds `0xffff` to a nonzero column. The eight-bit field drops the carry, moving left one place.
 - **28. Named ally.** All three table IDs using [`Ov002_CanActivateSummonWithNamedAlly`](../src/overlay002/Ov002_CanActivateSummonWithNamedAlly.c) supply the required value when read.
 - **29. Weaker summon.** [`Ov002_AiPickMonsterToSummonOrSet`](../src/overlay002/Ov002_AiPickMonsterToSummonOrSet.c) allows a later qualifying card to win. It need not maximise power.

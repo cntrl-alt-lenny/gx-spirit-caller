@@ -1,5 +1,5 @@
 #include "../game/system_start.h"
-#include <game/sockets.h>
+#include "../game/sockets.h"
 #include <nitro/os_sync.h>
 
 #define PROC_MODE_IRQ 0x12 /* the CPU runs an interrupt handler, which cannot wait */

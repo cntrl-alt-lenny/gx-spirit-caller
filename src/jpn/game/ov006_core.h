@@ -141,7 +141,7 @@ typedef struct CardStore {
     short copySections[LISTS][MAX_SECTIONS];  /* 0xc87e: the same among the copies */
     u16 padca86;
     int (*readingIndex)[2];         /* 0xca88: where the reading of a card is in the next file */
-    char *readings;
+    char *readings;                 /* 0xca8c: how the Japanese names are read */
     u16 *related;                   /* 0xca90 */
     int relatedCount;               /* 0xca94 */
 } CardStore;                        /* 0xca98 bytes */
@@ -630,8 +630,8 @@ typedef struct {
 } RecipePagePlace;                  /* 0x30 bytes */
 extern RecipePagePlace gOv006_RecipePagePlace;
 
-/* The memory of the page, as its static variables lie one after the other. In two functions the
- * original counts from the first one. */
+/* Three separate variables: gOv006_RecipePageDestructor, gOv006_RecipePagePlace and
+ * gOv006_RecipePage. In two functions the original reaches the others from the first one. */
 typedef struct {
     DestructorNode destructor;
     RecipePagePlace place;
@@ -717,7 +717,8 @@ extern PackPagePlace gOv006_PackPagePlace;
 
 enum { PACK_TITLE_TILE = 2, PACK_NAMES_TILE = 98 };         /* the areas for texts */
 
-/* As RecipePageMemory. */
+/* Three separate variables: gOv006_PackPageDestructor, gOv006_PackPagePlace and gOv006_PackPage. In
+ * two functions the original reaches the others from the first one. */
 typedef struct {
     DestructorNode destructor;
     PackPagePlace place;
@@ -1241,7 +1242,8 @@ struct GraphicsFile;
 /* Card_LoadSmallPicture  loads its small picture; 0: the colours */
 /* Runtime_GetStringLength  the length */
 extern void MI_CpuCopyBytes(const void *from, void *to, u32 size);        /* copies bytes */
-/* For other languages it uses 5 here, 4 for wide text and -1 to reset. */
+/* For Japanese text the overlay sets the advance with Text_SetSpacing. For other languages
+ * it uses 5 here, 4 for wide text and -1 to reset. */
 extern void Text_SetSpaceWidth(TextState *text, int width);
 /* width using Text_SetSpacing */
 extern int Text_GetWidthWithAdvance(char *string, int size, int advance);
@@ -1266,13 +1268,6 @@ extern void Scene_SetFunction(SceneStep scene);
 #define FONT_MEMORY_SIZE 0x80000
 extern char gOv006_FontMemory[FONT_MEMORY_SIZE];
 
-/* gOv006_Filters[0][FILTER_FRAME] and so on: the original has these addresses by themselves. */
-extern short gOv006_Filters_Frame[][FILTERS];
-extern short gOv006_Filters_Level[][FILTERS];
-extern short gOv006_Filters_Attribute[][FILTERS];
-extern short gOv006_Filters_Type[][FILTERS];
-extern short gOv006_Filters_Icon[][FILTERS];
-extern short gOv006_Filters_Genre[][FILTERS];
 /* gOv006_RecipePagePlace.places: the original also has this address by itself. */
 extern ListPlace gOv006_RecipePagePlace_Places[2];
 

@@ -16,39 +16,10 @@ from pathlib import Path
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import region_sync as rs  # noqa: E402
-
-BASE = 0x02100000
-
-
-def region(name: str, functions: list[tuple[str, int, bytes]], relocs=(), extra=(), units=None) -> rs.Region:
-    """A one-module region. `functions` lie one after the other from BASE; relocs are (from, kind, to)."""
-    out = rs.Region(name)
-    at, image = BASE, b""
-    rows = []
-    for symbol, gap, code in functions:
-        image += bytes(gap) + code
-        at += gap
-        out.symbol_at[("main", at)] = symbol
-        rows.append((at, len(code)))
-        at += len(code)
-    out.symbol_at.update({("main", address): symbol for symbol, address in extra})
-    out.address_of = {symbol: key for key, symbol in out.symbol_at.items()}
-    out.functions = {"main": rows}
-    out.relocs = {"main": sorted((f, kind, to, 0, "main") for f, kind, to in relocs)}
-    out.images = {"main": (BASE, image)}
-    out.sections = {"main": {".text": (BASE, at), ".data": (at, 0x02400000)}}
-    out.units = units or {}
-    return out
-
-
-def code(seed: int, words: int = 2) -> bytes:
-    return struct.pack(f"<{words}I", *(seed + i for i in range(words)))
-
-
-def mapped(eur: rs.Region, other: rs.Region) -> rs.Names:
-    return rs.Names(eur, other, rs.map_addresses(eur, other)[0])
+from region_sync_objects import BASE, code, mapped, region, small_elf  # noqa: E402
 
 
 class TestMap(unittest.TestCase):
@@ -569,9 +540,12 @@ class TestNames(unittest.TestCase):
         self.assertFalse(updated.accepts("part", 0, "old", 4))
         self.assertTrue(obj.accepts("part", 0, "old", 4))
 
-    def take(self, eur_name: str, usa_name: str, *extra: tuple[str, int], baseline: str = "", usa_code: bytes = code(1)):
+    def take(self, eur_name: str, usa_name: str, *extra: tuple[str, int], baseline: str = "", usa_code: bytes = code(1),
+             overlay: str = ""):
         eur = region("eur", [(eur_name, 0, code(1))])
         usa = region("usa", [("func_02100000", 0, code(0x70)), (usa_name, 0, usa_code)], extra=extra)
+        if overlay:
+            usa.symbol_at["ov001", 0x021A0000] = overlay
         with tempfile.TemporaryDirectory() as d:
             (Path(d) / "tools").mkdir()
             (Path(d) / "tools/reference_baseline.txt").write_text(baseline, encoding="utf-8")
@@ -589,6 +563,18 @@ class TestNames(unittest.TestCase):
     def test_a_partial_name_gets_the_address_of_the_region(self):
         (renames, _), _usa = self.take("Text_02100000", "func_02100008")
         self.assertEqual(renames, {"func_02100008": "Text_02100008"})
+
+    def test_a_name_with_the_address_of_something_else_is_not_taken(self):
+        for name in ("Text_02100000_02100004", "Text_02100000Data02100004",
+                     "Text_02100000_02100008", "Text_02100008"):        # also if it is the address in the region
+            with self.subTest(name):
+                self.assertEqual(self.take(name, "func_02100008")[0][0], {})
+
+    def test_a_local_name_that_another_overlay_has_too_is_refused(self):
+        (renames, refused), _usa = self.take("Draw", "Paint", overlay="Paint")
+        self.assertEqual((renames, len(refused)), ({}, 1))
+        self.assertIn("another symbol", refused[0])
+        self.assertEqual(self.take("Draw", "Paint", overlay="Other")[0], ({"Paint": "Draw"}, []))
 
     def test_unk_with_an_address_is_a_placeholder(self):
         (renames, _), _usa = self.take("Text_Draw", "func_02100008_unk")
@@ -652,37 +638,23 @@ class TestText(unittest.TestCase):
     def text(self, source: str, **kw) -> tuple[str, list[str]]:
         return rs.translate(source, self.names, "main", {"game/scene.h"}, **kw)
 
-    def test_comments_are_translated_and_stale_sentences_left_out(self):
+    def test_comments_are_translated_and_stay_whole(self):
         self.assertEqual(self.text("/* Like func_02100000 at 0x02100000. */\nint a;\n")[0],
                          "/* Like func_02100010 at 0x02100010. */\nint a;\n")
         self.assertEqual(self.text("/* Adds one. See func_02100008 for the rest. Then stops. */\nint a;\n")[0],
-                         "/* Adds one. Then stops. */\nint a;\n")
-        self.assertEqual(self.text("/* Brief 123 wave 2. */\nint a; // campaign note\nint b;\n")[0],
-                         "int a;\nint b;\n")
-        for note in ("Lever cm-sm64ds-lever-apply.", "Since PR\n * #126.", "Shifts (see #218 intel).",
-                     "From build/eur/asm/x.s."):
-            self.assertEqual(self.text(f"/* Adds one. {note} */\nint a;\n")[0], "/* Adds one. */\nint a;\n")
+                         "/* Adds one. See func_02100008 (in EUR) for the rest. Then stops. */\nint a;\n")
+        for note in ("Brief 123 wave 2.", "Since PR\n * #126.", "From build/eur/asm/x.s."):
+            source = f"/* Adds one. {note} */\nint a; // {note.split()[0]}\nint b;\n"
+            self.assertEqual(self.text(source)[0], source)
 
-    def test_game_words_survive_and_region_notes_go_as_whole_sentences(self):
-        good = "/* A brief recipe: Swarm of Scarabs and the wave 2 reward. */\n"
-        self.assertEqual(self.text(good)[0], good)
+    def test_sentences_that_name_a_region_stay(self):
         for start, end in (("/* ", " */"), ("// ", "")):
-            for bad in ("No EUR link uses it.", "The European version checks it.", "Only in USA.",
-                        "The JPN build skips this.", "Clears 02100008."):
-                source = f"int a;  {start}A recipe. {bad} Then stops.{end}\n"
-                self.assertEqual(self.text(source)[0], f"int a;  {start}A recipe. Then stops.{end}\n")
-                self.assertEqual(self.text(f"int a;  {start}{bad}{end}\n")[0], "int a;\n")
-        self.assertEqual(self.text("  /* Only in EUR. */\nint/* EUR */ x;\n")[0], "int x;\n")
-        self.assertEqual(self.text("int/* EUR */x;\n")[0], "int x;\n")
+            for note in ("No EUR link uses it.", "The European version checks it.", "Only in USA.",
+                         "The JPN build skips this."):
+                source = f"int a;  {start}A recipe. {note} Then stops.{end}\nint/* EUR */x;\n"
+                self.assertEqual(self.text(source)[0], source)
 
-    def test_region_sentences_go_even_beside_a_version_check(self):
-        note = "/* The European version swaps the console codes for French and German. */\n"
-        branch = ("if (gSharedState.version == 2) {\n    switch (owner.language) {\n"
-                  "    case 2: return LANGUAGE_FRENCH;\n    case 3: return LANGUAGE_GERMAN;\n    }\n}\n")
-        plain = "/* Reads the console language. */\n"
-        self.assertEqual(self.text(plain + note + branch)[0], plain + branch)
-
-    def test_short_addresses_are_translated_or_left_out(self):
+    def test_short_addresses_are_translated_or_said_to_be_european(self):
         for eur, usa in (("0x2100000", "0x2100010"), ("2100000", "2100010"), ("0x4000000", "0x4000000")):
             self.assertEqual(self.text(f"/* Reads {eur}. */\n")[0], f"/* Reads {usa}. */\n")
         self.names.eur.symbol_at |= {("main", 0x021CF17C): "data_021cf17c", ("main", 0x021CE950): "data_021ce950"}
@@ -690,7 +662,7 @@ class TestText(unittest.TestCase):
                               self.names.map | {("main", 0x021CF17C): ("main", 0x021CF09C)})
         self.assertEqual(self.text("/* Clears cf17c.unk4, f2270 and 0xcf17c, 45288 times. */\n")[0],
                          "/* Clears cf09c.unk4, f2270 and 0xcf17c, 45288 times. */\n")
-        self.assertEqual(self.text("/* Adds one. Clears ce950. */\n")[0], "/* Adds one. */\n")
+        self.assertEqual(self.text("/* Adds one. Clears ce950. */\n")[0], "/* Adds one. Clears ce950 (in EUR). */\n")
 
     def test_an_unmapped_name_is_reported_unless_only_declared(self):
         used = "extern int func_02100008(void);\nint f(void) { return func_02100008(); }\n"
@@ -720,36 +692,6 @@ class TestText(unittest.TestCase):
     def test_strings_stay_and_own_headers_are_found(self):
         self.assertEqual(self.text('#include "game/scene.h"\n#include "game/types.h"\nchar *s = "func_02100000";\n')[0],
                          '#include "../game/scene.h"\n#include "game/types.h"\nchar *s = "func_02100000";\n')
-
-
-def small_elf(text: bytes, name: str, target: str | tuple[str, int] | None, section: str = ".text",
-              second: tuple[str, int] | None = None, private=False) -> bytes:
-    """A made-up ARM object with one or two definitions and an optional R_ARM_ABS32 at +4."""
-    other, addend = (target or "", 0) if not isinstance(target, tuple) else target
-    names = f"\0{name}\0{other}\0".encode()
-    function = section == ".text"
-    size = second[1] if second else len(text)
-    info = 0x12 if function else 0x01 if private else 0x11
-    symbols = bytes(16) + struct.pack("<IIIBBH", 1, 0, size, info, 0, 1)
-    symbols += struct.pack("<IIIBBH", len(name) + 2, 0, 0, 0x10, 0, 0)
-    if second:
-        symbols += struct.pack("<IIIBBH", len(names), size, len(text) - size, 0x11, 0, 1)
-        names += second[0].encode() + b"\0"
-    relocs = struct.pack("<IIi", 4, 2 << 8 | 2, addend) if target else b""
-    titles = f"\0{section}\0.symtab\0.strtab\0.rela{section}\0".encode()
-    symtab = len(section) + 2
-    # name, type, flags, content, link, info, align, entry size
-    rows = [(1, 1, 6 if function else 2, text, 0, 0, 4, 0), (symtab, 2, 0, symbols, 3, 1, 4, 16),
-            (symtab + 8, 3, 0, names, 0, 0, 1, 0), (symtab + 16, 4, 0, relocs, 2, 1, 4, 12),
-            (symtab + 8, 3, 0, titles, 0, 0, 1, 0)]
-    body, headers = b"", bytes(40)
-    for title, kind, flags, content, link, info, align, entry in rows:
-        body += bytes(-len(body) % 4)
-        headers += struct.pack("<10I", title, kind, flags, 0, 52 + len(body), len(content), link, info, align, entry)
-        body += content
-    body += bytes(-len(body) % 4)
-    return (b"\x7fELF\1\1\1" + bytes(9) + struct.pack("<HHIIIIIHHHHHH", 1, 40, 1, 0, 0, 52 + len(body), 0, 52, 0, 0,
-                                                       40, len(rows) + 1, len(rows)) + body + headers)
 
 
 class TestProof(unittest.TestCase):
@@ -928,14 +870,14 @@ class TestPlan(unittest.TestCase):
                 self.assertEqual(plan["headers"][header], "" if reject else line)
                 self.assertEqual(bool(plan["good"]), not reject)
 
-    def plan(self, root, eur, usa, compile_unit, objects=(), eur_objects=()):
+    def plan(self, root, eur, usa, compile_unit, objects=(), eur_objects=(), modules=()):
         (root / "tools").mkdir(exist_ok=True)
         for name in ("reference", "fake_match"):
             (root / f"tools/{name}_baseline.txt").write_text("", encoding="utf-8")
         with mock.patch.object(rs, "load_region", side_effect=[eur, usa]), \
                 mock.patch.object(rs.proven_objects, "load", side_effect=[objects, eur_objects]), \
                 mock.patch.object(rs, "compile_unit", compile_unit):
-            return rs.make_plan(root, "usa", set(), 1)
+            return rs.make_plan(root, "usa", set(modules), 1)
 
     def test_a_private_group_cannot_define_the_path_of_its_first_member(self):
         unit = "src/main/paths.c"
@@ -965,6 +907,104 @@ class TestPlan(unittest.TestCase):
                     self.assertIn("nobody would define first", plan["ports"][0].problems[0])
                 else:
                     self.assertEqual(len(plan["good"]), 1)
+
+    def test_a_staying_file_keeps_a_label_only_if_its_text_names_it(self):
+        """The original reads `second`, 4 bytes into the object that EUR now has in one file."""
+        old, new = "src/usa/main/old.s", "src/usa/main/whole.c"
+        member, inner = "int f(void) { return whole.next; } /* second */", frozenset({"second"})
+        for reader, text, proven, kept in (("read.c", member, inner, False), ("read.c", member, frozenset(), True),
+                                           ("skipped.c", member, inner, True),
+                                           ("read.c", "int f(void) { return second; }", inner, True),
+                                           ("read.s", "f:\n    .word whole + 4\n", inner, True), (None, "", inner, True)):
+            with self.subTest(reader=reader, text=text, proven=proven), tempfile.TemporaryDirectory() as d:
+                root = Path(d)
+                usa = region("usa", [("f", 0, code(1))], [(BASE + 4, "load", BASE + 12)],
+                             [("whole", BASE + 8), ("second", BASE + 12)])
+                usa.units[old] = ("main", {".data": (BASE + 8, BASE + 16)})
+                (root / old).parent.mkdir(parents=True)
+                (root / old).write_text("whole:\n    .word 0\nsecond:\n    .word 0\n", encoding="utf-8")
+                if reader:
+                    usa.units[f"src/usa/main/{reader}"] = ("main", {".text": (BASE, BASE + 8)})
+                    (root / f"src/usa/main/{reader}").write_text(text, encoding="utf-8")
+                port = rs.Port("src/main/whole.c", "main", 0, new, {".data": (BASE + 8, BASE + 16)},
+                               "Whole whole;\n", defines={"whole"})
+                good = rs.settle(root, [port], usa, {}, proven, frozenset({"src/usa/main/read.c"}))
+                self.assertEqual((port.problems, len(good)),
+                                 ([f"nobody would define second inside {new}"], 0) if kept else ([], 1))
+
+    def test_a_label_that_a_staying_file_gets_from_a_header_is_missed(self):
+        unit, old = "src/main/whole.c", "src/usa/main/old.s"
+        for needs, before, problem in ((("second", 0), ("second", 0), ["nobody would define second"]),
+                                       (("whole", 4), ("second", 0), []), (("whole", 4), ("whole", 4), []),
+                                       (("whole", 0), ("whole", 4), ["other references than before"]),
+                                       # A header that all versions share still says the region's old name.
+                                       (("data_02100014", 0), ("data_02100014", 0), ["other references than before"]),
+                                       # The base of the proven object can lie inside the new file.
+                                       (("data_02100014", 4), ("data_02100014", 4), ["nobody would define data_02100014"]),
+                                       # A reader in a module left out can reach another variable from the lost name.
+                                       (("data_02100014", -4), ("data_02100014", -4), ["nobody would define data_02100014"]),
+                                       # So can a file that all versions share.
+                                       (("data_02100014", -4), None, ["nobody would define data_02100014"]),
+                                       # The same, but the name also changes in this run.
+                                       (("data_02100014", -4), (), ["nobody would define data_02100014"])):
+            other = needs[1] < 0
+            reader = "src/usa/main/read.c" if before else "libs/nitro/read.c"
+            renamed = before == ()
+            inner = needs[0] == "data_02100014" and needs[1] != 0 and not renamed
+            third = "third" if inner and not other else "data_02100018"
+            label = "second" if needs[0] != "data_02100014" else needs[0]
+            with self.subTest(needs=needs, before=before), tempfile.TemporaryDirectory() as d:
+                root = Path(d)
+                for path, text in ((unit, "int whole[3] = {1, 2, 3};\n"), (reader, "int *f(void) { return CELL; }\n"),
+                                   (old, f"whole:\n    .word 1\n{label}:\n    .word 2\n{third}:\n    .word 3\n")):
+                    (root / path).parent.mkdir(parents=True, exist_ok=True)
+                    (root / path).write_text(text, encoding="utf-8")
+
+                def compile_use(root, shadow, region, path, text, needs=needs, before=before):
+                    built = shadow / (path.replace("/", "_") + ".o")
+                    shadow.mkdir(exist_ok=True)
+                    built.write_bytes(small_elf(code(1), "f", before if shadow.name == "before" else needs) if path.endswith("read.c") else
+                                      small_elf(struct.pack("<3I", 1, 2, 3), "whole", None, ".data"))
+                    return built
+
+                eur, usa = [region(name, [("f", 0, code(1)), ("g", 0, code(5))],
+                                   [(BASE + 4, "load", BASE + 20 + needs[1] if inner or renamed else BASE + 20), (BASE + 12, "load", BASE + 16)],
+                                   [("whole", BASE + 16), (third, BASE + 24)]
+                                   + ([("second" if name == "eur" else label, BASE + 20)] if name == "usa" or not inner else []),
+                                   {file: ("main", {".data": (BASE + 16, BASE + 28)})})
+                            for name, file in (("eur", unit), ("usa", old))]
+                usa.ambiguous |= {("main", BASE + 20)} if renamed else set()
+                usa.units[reader] = ("ov001" if other else "main", {".text": (BASE, BASE + 8)})
+                for item in (eur, usa):
+                    item.images["main"] = (BASE, code(1) + code(5) + struct.pack("<3I", 1, 2, 3))
+                    item.sections["main"][".data"] = (BASE + 16, BASE + 28)
+                base, start, labels = (label, BASE + 20, {}) if inner else ("whole", BASE + 16, {label: BASE + 20})
+                proven = rs.proven_objects.ProvenObject("main", base, start, BASE + 28, "f", labels | {third: BASE + 24})
+                def take(root, eur, usa, *args, old=label):
+                    key = usa.address_of.pop(old)
+                    usa.address_of["second"], usa.symbol_at[key] = key, "second"
+                    return {old: "second"}, []
+
+                with mock.patch.object(rs, "take_names", take if renamed else rs.take_names):
+                    plan = self.plan(root, eur, usa, compile_use, [proven], modules=["main"] if other else [])
+                self.assertEqual(len(plan["good"]), 1, [p.problems for p in plan["ports"]])
+                self.assertEqual([p.problems for p in plan["stays"]], [problem])
+
+    def test_a_shared_file_is_compiled_where_it_lies(self):
+        unit = "libs/nitro/read.c"
+        with tempfile.TemporaryDirectory() as d, \
+                mock.patch.dict(rs.SETUP, {Path(d): ([], {".c": ("2.0", "-lang=c99")})}), \
+                mock.patch.object(rs.subprocess, "run") as run:
+            root = Path(d)
+            (root / "libs/nitro").mkdir(parents=True)
+            (root / unit).write_text("int a;\n", encoding="utf-8")
+            for text, folder in ((None, root), ("int b;\n", root / "shadow")):
+                run.return_value = mock.Mock(stdout="", stderr="")
+                self.assertEqual(rs.compile_unit(root, root / "shadow", "usa", unit, text), "no output")
+                command = run.call_args[0][0]
+                self.assertEqual(command[command.index("-c") + 1], str(folder / unit))
+                self.assertEqual(command[command.index("-o") + 1], str(root / "shadow" / f"{unit}.o"))
+            self.assertEqual((root / unit).read_text(encoding="utf-8"), "int a;\n")
 
     def test_plan_needs_both_the_restored_declaration_and_the_renamed_object(self):
         unit = "src/main/read.c"
@@ -1306,9 +1346,9 @@ class TestHeaders(unittest.TestCase):
         usa = region("usa", [], extra=[("items", BASE)], units={unit: ("main", {})})
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
-            for name, code in ((path, ""), (outer, ""), (unit, '#include "../game/b.h"\nextern char items[];\n')):
+            for name, text in ((path, ""), (outer, ""), (unit, '#include "../game/b.h"\nextern char items[];\n')):
                 (root / name).parent.mkdir(parents=True, exist_ok=True)
-                (root / name).write_text(code, encoding="utf-8")
+                (root / name).write_text(text, encoding="utf-8")
             for includes in (True, False):
                 headers = {path: "/* Size in words. */\nextern int items[8];\n", outer: '#include "a.h"\n' if includes else ""}
                 rs.protect_declarations(root, usa, headers, {})
@@ -1798,6 +1838,35 @@ class TestWrite(unittest.TestCase):
             rs.write_plan(Path(d), "usa", set(), plan)
             self.assertEqual({path: (Path(d) / path).read_text(encoding="utf-8") for path in files},
                              {path: new for path, (_old, new) in files.items()})
+
+    def test_a_new_name_never_changes_the_bytes_of_a_string(self):
+        old = {"text.s": 'func_02100008:\n        .asciz "func_02100008"    ; isn\'t func_02100008, it\'s a text\n',
+               "a.c": 'char *s = "a \\" func_02100008"; /* func_02100008 */\nint c = \'"\' + func_02100008;\n',
+               "a.h": '#include "func_02100008.h"\nextern int func_02100008;\n'}
+        new = {"text.s": 'Text_Draw:\n        .asciz "func_02100008"    ; isn\'t Text_Draw, it\'s a text\n',
+               "a.c": 'char *s = "a \\" func_02100008"; /* Text_Draw */\nint c = \'"\' + Text_Draw;\n',
+               "a.h": '#include "func_02100008.h"\nextern int Text_Draw;\n'}
+        plan = {"good": [], "stays": [], "headers": {}, "renames": {"func_02100008": "Text_Draw"}, "names": None,
+                "dropped": []}
+        with tempfile.TemporaryDirectory() as d:
+            folder = Path(d) / "src/usa/main"
+            folder.mkdir(parents=True)
+            for name, text in old.items():
+                (folder / name).write_text(text, encoding="utf-8", newline="\n")
+            rs.write_plan(Path(d), "usa", set(), plan)
+            self.assertEqual({name: (folder / name).read_text(encoding="utf-8") for name in old}, new)
+
+    def test_a_character_constant_keeps_its_value_also_outside_the_selected_modules(self):
+        plan = {"good": [], "stays": [], "headers": {}, "renames": {"HUD": "Draw"}, "names": None, "dropped": []}
+        with tempfile.TemporaryDirectory() as d:
+            for module in ("main", "overlay001"):
+                file = Path(d) / f"src/usa/{module}/menu.cpp"
+                file.parent.mkdir(parents=True)
+                file.write_text("int id = 'HUD'; int tag = 'HUD\\0'; int gap = 'HUD '; int at = HUD;\n", encoding="utf-8")
+            rs.write_plan(Path(d), "usa", {"main"}, plan)
+            for module in ("main", "overlay001"):       # who uses the symbol follows its name, wherever it is
+                self.assertEqual((Path(d) / f"src/usa/{module}/menu.cpp").read_text(encoding="utf-8"),
+                                 "int id = 'HUD'; int tag = 'HUD\\0'; int gap = 'HUD '; int at = Draw;\n")
 
 
 class TestEntries(unittest.TestCase):

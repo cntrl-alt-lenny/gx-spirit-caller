@@ -37,13 +37,6 @@ enum {
 #define RADIO_OK 0
 #define RADIO_ACCEPTED 2
 
-/* WM_StartMP reports its event at +4 instead of +8. */
-typedef struct {
-    u16 unk00;
-    u16 failure;
-    u16 event;
-} ExchangeNotice;
-
 #include "game/wm_sharing.h"
 
 typedef WmSharedSet PacketRound;

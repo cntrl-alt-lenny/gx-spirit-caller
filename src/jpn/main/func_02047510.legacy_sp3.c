@@ -1,36 +1,27 @@
 /* Dwc_InitSession: set up everything the online part needs, in the caller's memory: the session and
  * its parts for login, friends, match and transfers. The game name and its secret key are copied,
  * 255 characters at most. */
+#include "../game/dwc_service_data.h"
+#include "../game/dwc_connections.h"
+#include "../game/dwc_data.h"
 #include "../game/dwc_session.h"
 #include "game/friend.h"
 
 enum { DEFAULT_BUFFER_SIZE = 0x2000, TEXT_SIZE = 0x100 };
 
-extern char gDwcGameName[];        /* the game name */
-extern char gDwcSecretKey[];        /* the secret key */
-
-extern void Dwc_ClearError(void);
 extern void Dwc_HandlePing(struct Gt2Connection *connection, int latency);
-extern void Dwc_HandlePeerDisconnect(struct Gt2Connection *connection, int reason);       /* a connection has closed */
-extern void Dwc_HandleReceived(struct Gt2Connection *connection, void *data, int size, int isReliable);
-extern void Dwc_OnLoginDone(int error, int profileId, int unused);
-extern void Dwc_ClearConnections(void);
-extern void DwcLogin_InitLogin(DwcLoginWork *login, DwcUserData *userData, GpConnection **gp,
-                               int productId, unsigned int gameCode, unsigned short *playerName,
-                               DwcLoginCallback callback, int arg);
-extern void DwcFriends_InitWork(DwcFriendsWork *work, GpConnection **gp, unsigned short *playerName,
-                          DwcRecord *friends, int friendCount);
-extern void DwcMatch_HandleOutgoingConnection(struct Gt2Connection *connection, int result, void *message, int size);
+extern void Dwc_HandlePeerDisconnect(struct Gt2Connection *connection, int reason);
+extern void Dwc_HandleReceived(struct Gt2Connection *connection, void *data, int size,
+                               int isReliable);
+extern void DwcMatch_HandleOutgoingConnection(struct Gt2Connection *connection, int result,
+                                              void *message, int size);
 extern void DwcMatch_InitWork(void *memory, void *gpConnection, void **socket,
                               void *connectionCallbacks, const char *gameName,
                               const char *secretKey, const DwcRecord *friendList, int friendCount);
-extern void DwcData_InitTransfers(void *transfers);
-extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int n);
-extern int Runtime_GetStringLength(const char *s);
 
 void Dwc_InitSession(DwcSession *session, DwcUserData *userData, int productId,
-                   const char *gameName, const char *secretKey, int sendBufferSize,
-                   int receiveBufferSize, DwcRecord *friends, int friendCount) {
+                     const char *gameName, const char *secretKey, int sendBufferSize,
+                     int receiveBufferSize, DwcRecord *friends, int friendCount) {
     unsigned int length;
 
     gDwcControl = session;

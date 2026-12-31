@@ -34,10 +34,9 @@ void Ov011_StartHighlight(void) {
 
 /* The chosen spot blinks to its end and then no more. */
 void Ov011_EndHighlight(void) {
-    MapWork *work = &gOv011_MapScene.work;
     MapWork *map = &gOv011_Map;
 
-    if (work->spot) {
+    if (gOv011_MapScene.work.spot) {
         map->highlightPhase = HIGHLIGHT_END;
     }
 }

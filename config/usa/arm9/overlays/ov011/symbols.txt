@@ -190,7 +190,7 @@ Ov011_LoadWalkGrid kind:function(arm,size=0x34) addr:0x021d2c7c
 Ov011_SetWalkGridBlockedColours kind:function(arm,size=0x18) addr:0x021d2cb0
 Ov011_FreeWalkGrid kind:function(arm,size=0x2c) addr:0x021d2cc8
 Ov011_GetRandomFreeTile kind:function(arm,size=0x16c) addr:0x021d2cf4
-Ov011_DestructGrid kind:function(arm,size=0x40) addr:0x021d2e60
+_ZN8WalkGridD1Ev kind:function(arm,size=0x40) addr:0x021d2e60
 gOv011_ButtonLooks kind:data(any) addr:0x021d2ec4
 gOv011_ZoomCentres kind:data(any) addr:0x021d2ece
 gOv011_AreaWidths kind:data(any) addr:0x021d2ed8
@@ -225,8 +225,8 @@ gOv011_PlaceList kind:data(any) addr:0x021d34bc
 gOv011_FirstPlaces kind:data(any) addr:0x021d34d8
 gOv011_PlaceFields kind:data(any) addr:0x021d34e0
 gOv011_SpotFields kind:data(any) addr:0x021d34fc
-__sinit_ov011_021d3530 kind:function(arm,size=0x34) addr:0x021d3530
-.p__sinit_ov011_021d3530 kind:data(word) addr:0x021d3564
+__sinit_ov011_grid.cpp kind:function(arm,size=0x34) addr:0x021d3530 local
+.p__sinit_ov011_grid.cpp kind:data(word) addr:0x021d3564 local
 gOv011_PathEmpty kind:data(any) addr:0x021d3580
 gOv011_PathHMori kind:data(any) addr:0x021d3584
 gOv011_PathKMori kind:data(any) addr:0x021d3598

@@ -4,9 +4,12 @@
 DuelistSpots gDuelistSpots = {
     { 10, 6, 45, 1 },
     {
-        data_020c5a78, data_020c5a98, data_020c5a30, data_020c5a68,
-        data_020c5a88, data_020c5b78, data_020c5b3c, data_020c5b30,
-        data_020c5b54, data_020c5a58, data_020c5a70, data_020c5a40,
-        data_020c5a60, data_020c5aa8, data_020c5a80, data_020c5a50,
+        gDuelistSpotTimeNoon1, gDuelistSpotTimeNoon2, gDuelistSpotTimeNoon3, gDuelistSpotTimeNoon4,
+        gDuelistSpotTimeNoon5,
+        gDuelistSpotTimeAfterSchool1, gDuelistSpotTimeAfterSchool2,
+        gDuelistSpotTimeAfterSchool3, gDuelistSpotTimeAfterSchool4,
+        gDuelistSpotTimeEvening1, gDuelistSpotTimeEvening2, gDuelistSpotTimeEvening3,
+        gDuelistSpotTimeNight1, gDuelistSpotTimeNight2,
+        gDuelistSpotTimeNight3, gDuelistSpotTimeNight4,
     }
 };

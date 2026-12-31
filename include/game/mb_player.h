@@ -8,6 +8,4 @@ typedef struct MbPlayer {
     unsigned short name[10];    /* 0x02 */
 } MbPlayer;                     /* 0x16 bytes */
 
-extern MbPlayer gMbRosterPlayers[];
-
 #endif

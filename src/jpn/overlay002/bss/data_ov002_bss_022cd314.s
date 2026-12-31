@@ -107,8 +107,8 @@ gOv002_PlayerTypes:
         .global gOv002_DuelInfo_StartingDecks
 gOv002_DuelInfo_StartingDecks:
         .space 0x8
-        .global data_ov002_022cd678
-data_ov002_022cd678:
+        .global gOv002_DuelInfo_ExtraDeckCount
+gOv002_DuelInfo_ExtraDeckCount:
         .space 0x100
         .global gOv002_DuelInfo_Player1StartingDeck
 gOv002_DuelInfo_Player1StartingDeck:

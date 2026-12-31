@@ -1,4 +1,5 @@
 /* The slot includes a four-byte header and the payload rounded up to a word. */
+#include "game/packet_queue_header.h"
 #include <nitro/os_irq.h>
 
 #include "../game/packet_queue.h"
@@ -15,7 +16,7 @@ void PacketQueue_Drop(PacketQueue *queue) {
     if (queue->head != queue->tail) {
         unsigned int slotSize;
 
-        length = *(unsigned short *)(queue->buffer + queue->head + 2);
+        length = ((PacketHeader *)(queue->buffer + queue->head))->length;
         slotSize = ((length + 3) & ~3u) + 4;
         nextHead = queue->head + slotSize;
         if (nextHead == queue->size) {

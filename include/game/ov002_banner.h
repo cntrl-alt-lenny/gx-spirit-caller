@@ -13,17 +13,6 @@ typedef struct Ov002Banner {
     int timer;
 } Ov002Banner;
 
-typedef struct {
-    void *task;
-    int unk4, unk8, offset;
-    short unk10, unk12;
-    unsigned short bg : 4, enable : 1, unused : 11;
-    unsigned short unk16;
-    unsigned int low : 14, bank : 3, high : 15;
-    unsigned int a : 8, b : 8;
-    char pad20[8];
-} Ov002BannerLoad;
-
 void Ov002_AnimateOpeningBanner(Ov002Banner *banner);
 void Ov002_AnimateRoundBanner(Ov002Banner *banner);
 void Ov002_DrawDuelBanner(Ov002Banner *banner);

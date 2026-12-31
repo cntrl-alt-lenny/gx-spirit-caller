@@ -111,7 +111,7 @@ void Ov011_UpdateTimeBar(void) {
 }
 
 void Ov011_DrawWeekday(void) {
-    CellAnimation *sprite = gOv011_WeekdaySprites[SysWork_GetWeekday()];
+    CellAnimation *sprite = gOv011_Map.weekdaySprites[SysWork_GetWeekday()];
     int position[2];
 
     position[0] = 0;

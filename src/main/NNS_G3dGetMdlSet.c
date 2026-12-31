@@ -3,8 +3,7 @@
 
 /* The model block: the first block, whose offset follows the header. */
 void *NNS_G3dGetMdlSet(G3dResFile *file) {
-    unsigned short headerSize = file->headerSize;
-    int blockOffset = *(int *)((char *)file + headerSize);
+    int *blockOffsets = (int *)((char *)file + file->headerSize);
 
-    return (char *)file + blockOffset;
+    return (char *)file + blockOffsets[0];
 }

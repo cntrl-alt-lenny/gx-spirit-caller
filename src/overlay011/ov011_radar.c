@@ -5,7 +5,7 @@
 /* mode: as for SpriteList_AddAnimation. matrix is not used. FRAME_RUNNING lets the animation run. */
 void Ov011_AddRadarSprites(int animation, int frame, int priority, int order, int *position,
         int mode, int *matrix) {
-    CellAnimation *sprite = gOv011_RadarSprites[animation];
+    CellAnimation *sprite = gOv011_Map.radarSprites[animation];
 
     if (frame != FRAME_RUNNING) {
         CellAnimation_SetFrame(sprite, frame);
@@ -19,8 +19,8 @@ void Ov011_AddRadarSprites(int animation, int frame, int priority, int order, in
 }
 
 void Ov011_SetTarget(int x, int y) {
-    gOv011_MapScene.work.targetX = x;
-    gOv011_MapScene.work.targetY = y;
+    gOv011_MapScene.work.target.x = x;
+    gOv011_MapScene.work.target.y = y;
 }
 
 static inline void stopSearchSound(void) {
@@ -40,10 +40,10 @@ void Ov011_UpdateRadar(void) {
     int distance;
     MapWork *map = &gOv011_Map;
 
-    distance = Ov011_FindNearestSlot(gOv011_Target, &slot);
+    distance = Ov011_FindNearestSlot(map->target, &slot);
     if (slot != 0) {
         Ov011_GetSlotPosition(slot, &x, &y);
-        map->targetAngle = FX_Atan2Idx(y - map->targetY, x - map->targetX);
+        map->targetAngle = FX_Atan2Idx(y - map->target.y, x - map->target.x);
         map->targetDistance = distance >> 12;
         map->targetSlot = slot;
         if (Ov011_GetSlotKind(slot) == SLOT_PLACE) {
@@ -116,7 +116,7 @@ void Ov011_DrawRadar(void) {
     MapWork *map = &gOv011_Map;
     int matrix[4];
     int difference, speed;
-    Point position = *(Point *)&gOv011_MapScene.work.targetX;
+    Point position = gOv011_MapScene.work.target;
     u32 signal = gOv011_MapScene.work.signal;
 
     position.x -= gOv011_MapScene.work.scroll.x;

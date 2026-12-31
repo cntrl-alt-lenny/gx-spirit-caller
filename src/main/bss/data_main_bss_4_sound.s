@@ -1,8 +1,5 @@
         .bss
 
-        .global gWifiExchangeStarted
-gWifiExchangeStarted:
-        .space 0x4
         .global gSound
 gSound:
         .space 0x12
@@ -33,9 +30,3 @@ gSoundLoaderMutexWanted:
         .global gSoundArchiveHeap
 gSoundArchiveHeap:
         .space 0x14
-        .global gSound_MusicEntries
-gSound_MusicEntries:
-        .space 0x10
-        .global gSoundMutex0
-gSoundMutex0:
-        .space 0x18

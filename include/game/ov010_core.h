@@ -7,8 +7,8 @@
  *
  * The trees, texts and sprites are in /DataRoom. The table of scenes in main (gSceneTable) calls
  * the two scenes "tutorial" and "duel puzzle". Which rows can be seen comes from main:
- * Tutorial_ListShown goes by the chapter of the story, and for a text about a card by whether the player
- * has that card; Puzzle_ListShown goes by the player's level.
+ * Tutorial_ListShown goes by the chapter of the story, and for a text about a card by whether the
+ * player has that card; Puzzle_ListShown goes by the player's level.
  *
  * The parts for scroll bar, button, cursor, layers and title are also in overlay 15, the mail. The
  * overlay runs together with overlay 5, which has the tree and the list. */
@@ -73,7 +73,7 @@ enum { BUTTON_PUSH, BUTTON_SWITCH };
 enum { PUSH_UP, PUSH_DOWN, PUSH_LET_GO };                           /* states of the first */
 enum { SWITCH_OFF, SWITCH_ON, SWITCH_TURNS_OFF, SWITCH_TURNS_ON };  /* and the second kind */
 enum { CALL_NEVER, CALL_ON_RELEASE, CALL_ON_TOUCH };
-typedef struct {
+typedef struct TouchButton {
     void *cells[2];                   /* plain, pressed */
     int kind;
     int state;
@@ -82,9 +82,16 @@ typedef struct {
     int callWhen;
     short x, y;
     u16 width, height;
+#ifdef __cplusplus
+    TouchButton();                  /* both are empty */
+    ~TouchButton();
+#endif
 } TouchButton;                      /* 0x24 bytes */
-extern void Ov010_ConstructButton(TouchButton *button);
-extern void Ov010_DestructButton(TouchButton *button);
+#ifndef __cplusplus
+/* The same two by the names that the C++ compiler gives them. */
+extern void _ZN11TouchButtonC1Ev(TouchButton *button);
+extern void _ZN11TouchButtonD1Ev(TouchButton *button);
+#endif
 extern void Ov010_ClearButton(TouchButton *button);
 extern void Ov010_SetButtonCallback(TouchButton *button, void (*callback)(int state), int callWhen);
 extern void Ov010_SetButtonKind(TouchButton *button, int kind);
@@ -97,7 +104,7 @@ extern int Ov010_IsButtonDown(TouchButton *button);
 /* The blue bar over the chosen row of the list. */
 #define CURSOR_FRAMES 5             /* for a move by one row */
 enum { CURSOR_STILL = 1, CURSOR_GOES_UP, CURSOR_GOES_DOWN, CURSOR_TOUCHED };
-typedef struct {
+typedef struct Cursor {
     CellAnimation animation;
     Area area;                      /* 0x54: of all rows */
     int row, min, max;
@@ -105,9 +112,15 @@ typedef struct {
     short rowHeight;
     int timer;                      /* 0x70 */
     u32 disabled : 1, : 31;         /* it does not follow the touch */
+#ifdef __cplusplus
+    Cursor();                       /* both are empty */
+    ~Cursor();
+#endif
 } Cursor;                           /* 0x78 bytes */
-extern void Ov010_ConstructCursor(Cursor *cursor);
-extern void Ov010_DestructCursor(Cursor *cursor);
+#ifndef __cplusplus
+extern void _ZN6CursorC1Ev(Cursor *cursor);
+extern void _ZN6CursorD1Ev(Cursor *cursor);
+#endif
 extern void Ov010_InitCursor(Cursor *cursor, AnimationBank *animationBank, CellBank *cellBank);
 extern void Ov010_SetCursorArea(Cursor *cursor, const Area *area);
 extern void Ov010_SetCursorRange(Cursor *cursor, int min, int max);
@@ -227,6 +240,7 @@ extern int Ov010_FadePuzzlesOut(void);
 extern int Ov010_FinishPuzzles(void);
 
 /* Main */
+extern int GXx_GetMasterBrightness_(volatile u16 *value);
 /* CardText_SetVisible  shows or hides the card page */
 /* CardText_HasMore  is there more text? */
 /* CardText_TurnPage  turns the page */

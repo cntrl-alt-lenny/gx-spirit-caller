@@ -9,13 +9,8 @@
 #include "game/ov002_slot_effects.h"
 
 int Ov002_EndPhaseSuperRejuvenation(int turnPlayer) {
-    int i = TURN.scanIndex;
-
-    if ((unsigned)i >= 2) {
-        goto done;
-    }
-    do {
-        int player = turnPlayer ^ i;
+    for (; TURN.scanIndex < 2; TURN.scanIndex++) {
+        int player = turnPlayer ^ TURN.scanIndex;
         int copy = Ov002_GetSlotEffectValueByKind(player, PLAYER_EFFECTS, SUPER_REJUVENATION, 1);
         if (copy > 0) {
             if (Ov002_CountActiveCardsOf(1 - player, PROTECTOR_OF_THE_SANCTUARY, -1) == 0) {
@@ -35,9 +30,6 @@ int Ov002_EndPhaseSuperRejuvenation(int turnPlayer) {
                 }
             }
         }
-        i = TURN.scanIndex + 1;
-        TURN.scanIndex = i;
-    } while ((unsigned)i < 2);
-done:
+    }
     return 1;
 }

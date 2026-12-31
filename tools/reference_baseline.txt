@@ -2,19 +2,9 @@
 # region<TAB>unit<TAB>kind<TAB>detail. It may only shrink: `--prune-baseline` removes stale
 # lines, and tools/check_baseline_growth.py fails CI on any added line.
 # format: 2
-eur	src/main/G2d_ArrangeSpriteTiles.s	missing-reloc	.text+0x1fc original PC24 .text-0x8 built none
-eur	src/main/G2d_ArrangeSpriteTiles.s	missing-reloc	.text+0x274 original PC24 .text-0x8 built none
-eur	src/main/G2d_ArrangeSpriteTiles.s	missing-reloc	.text+0x304 original PC24 .text-0x8 built none
 eur	src/overlay004/data/gOv004_AossSocketConfig.c	missing-reloc	.data+0x4 original ABS32 Ov004_AllocAossSocketMemory+0x0 built none
 eur	src/overlay004/data/gOv004_AossSocketConfig.c	missing-reloc	.data+0x8 original ABS32 Ov004_AossSocketFree+0x0 built none
 eur	src/overlay004/data/gOv004_WirelessSceneSteps.c	missing-reloc	.data+0x0 original ABS32 Ov004_InitWirelessScene+0x0 built none
 eur	src/overlay004/data/gOv004_WirelessSceneSteps.c	missing-reloc	.data+0x4 original ABS32 Ov004_ChooseFirstScreen+0x0 built none
 eur	src/overlay004/data/gOv004_WirelessSceneSteps.c	missing-reloc	.data+0x8 original ABS32 Ov004_RunWirelessScreens+0x0 built none
 eur	src/overlay004/data/gOv004_WirelessSceneSteps.c	missing-reloc	.data+0xc original ABS32 Ov004_EndWirelessScene+0x0 built none
-eur	src/overlay011/sinit_ov011_021d3620.c	missing-reloc	.init+0x30 original ABS32 gOv011_WalkGridDestructor+0x0 built none
-jpn	src/jpn/main/func_02080198.s	missing-reloc	.text+0x1fc original PC24 .text-0x8 built none
-jpn	src/jpn/main/func_02080198.s	missing-reloc	.text+0x274 original PC24 .text-0x8 built none
-jpn	src/jpn/main/func_02080198.s	missing-reloc	.text+0x304 original PC24 .text-0x8 built none
-usa	src/usa/main/func_02080198.s	missing-reloc	.text+0x1fc original PC24 .text-0x8 built none
-usa	src/usa/main/func_02080198.s	missing-reloc	.text+0x274 original PC24 .text-0x8 built none
-usa	src/usa/main/func_02080198.s	missing-reloc	.text+0x304 original PC24 .text-0x8 built none

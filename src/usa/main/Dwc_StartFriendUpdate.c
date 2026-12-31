@@ -2,14 +2,6 @@
  * if this console is not logged in or does so already. */
 #include "../game/dwc_session.h"
 
-extern void DwcFriends_BeginUpdate(char *unused0, char *unused1, DwcUpdateCallback callback,
-    int arg, DwcStatusCallback statusCallback, int statusArg, DwcRemovedCallback removedCallback,
-    int removedArg);
-extern void Dwc_HandleFriendUpdateDone(int error, int isChanged, int unused);
-extern int Dwc_StartFriendUpdate(int unused, DwcUpdateCallback callback, int arg,
-    DwcStatusCallback statusCallback, int statusArg, DwcRemovedCallback removedCallback,
-    int removedArg);
-
 int Dwc_StartFriendUpdate(int unused, DwcUpdateCallback callback, int arg,
                           DwcStatusCallback statusCallback, int statusArg,
                           DwcRemovedCallback removedCallback, int removedArg) {

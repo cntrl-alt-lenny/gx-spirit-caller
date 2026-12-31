@@ -15,7 +15,7 @@
 
 /* Types and data for the Wi-Fi settings program, the ARM code of overlay 4
  * from 0x021e2ce8 to 0x02200b5c. Its functions are declared in
- * src/overlay004/ov004_wifi_functions.h. */
+ * src/jpn/overlay004/ov004_wifi_functions.h. */
 
 #include "ov004_setup_ui.h"
 #include "ov004_setup_address.h"
@@ -392,16 +392,7 @@ typedef struct {
 
 /* ---- Wireless ---- */
 
-/* The answer to measuring how busy a channel is. */
-typedef struct {
-    u16 unk00;
-    u16 error;
-    u16 unk04;
-    u16 unk06;
-    u16 channel;
-    u16 load;
-} ChannelReading;
-
+#include "../game/owner_info.h"
 #include "game/wm_scan.h"
 
 /* Searching for access points. */
@@ -421,16 +412,6 @@ typedef struct {
     WifiProfile current;
     u16 crcTable[0x100];
 } WirelessSettings;
-
-/* What the console's settings say about its owner: OwnerInfo of OS_GetOwnerInfo. */
-typedef struct OwnerInfo {
-    u8 unk00;
-    u8 colour;
-    u8 unk02[2];
-    u16 displayName[10];
-    u16 nameChars;
-    u16 unk1a[27];
-} ConsoleOwner;
 
 /* Sending the program to other consoles (the parent's side). */
 

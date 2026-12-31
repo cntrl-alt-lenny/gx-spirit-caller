@@ -3,7 +3,7 @@
 
 typedef struct {
     char s[0x100];
-} key_02060cbc_t;
-extern const key_02060cbc_t gGsDataReplyKeyStart;
+} key_02060c48_t;
+extern const key_02060c48_t gGsDataReplyKeyStart;
 
 #endif

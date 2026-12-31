@@ -1,4 +1,3 @@
-#include "game/ov002_duel_labels.h"
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_request.h"
 
@@ -6,14 +5,11 @@
  * random. */
 int Ov002_ResolveDiscardWithPandemonium(Ov002Effect *effect) {
     int player = effect->player;
-    int offset = (player & 1) * (int)sizeof(Ov002Player);
-    /* Keep the byte offset for faceUp to match the indexed load. */
-    u16 faceUp = *(u16 *)(gOv002_Duel_FieldZoneFaceUp + offset);
 
-    if (faceUp == 0) {
+    if (SLOT(player, FIELD_SLOT).faceUp == 0) {
         return 0;
     }
-    if (((Ov002Player *)((char *)&DUEL + offset))->slots[FIELD_SLOT].card.id != PANDEMONIUM) {
+    if (SLOT(player, FIELD_SLOT).card.id != PANDEMONIUM) {
         return 0;
     }
     Ov002_RequestRandomDiscard(1 - player, 1, 3);

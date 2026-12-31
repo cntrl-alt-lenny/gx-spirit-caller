@@ -1,23 +1,10 @@
-typedef struct {
-    char pad[0x268];
-    unsigned int a : 5;
-    unsigned int value268 : 4;
-    unsigned int b : 23;
-    char pad26c[0x14];
-    unsigned int flags;
-    unsigned int state : 8;
-    unsigned int value284 : 4;
-    unsigned int c : 20;
-} State;
-extern State gOv011_Map;
-extern void Ov011_UpdateChoice(void);
-extern void Ov011_StartWalking(void);
+#include "../game/ov011_core.h"
 
-void Ov011_GoToGoalArea(int v) {
-    gOv011_Map.value284 = v;
-    gOv011_Map.value268 = gOv011_Map.value284;
-    gOv011_Map.flags |= 0x200;
+void Ov011_GoToGoalArea(int area) {
+    gOv011_Map.goalArea = area;
+    gOv011_Map.area = gOv011_Map.goalArea;
+    gOv011_Map.updateChoice = 1;
     Ov011_UpdateChoice();
     Ov011_StartWalking();
-    gOv011_Map.state = 2;
+    gOv011_Map.goalStep = GOAL_WALK_TO_AREA;
 }

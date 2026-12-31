@@ -196,6 +196,8 @@ int Ov006_UpdateDeckEditRecipes(void) {
     return done;
 }
 
+/* The keyboard shows the old name, unless that has Japanese letters and the game has not, or the
+ * other way round. */
 int Ov006_OpenDeckNameEntry(void) {
     Deck *deck;
 

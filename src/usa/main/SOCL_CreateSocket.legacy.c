@@ -1,4 +1,4 @@
-#include <game/sockets.h>
+#include "../game/sockets.h"
 
 /* Returns the socket as a number, or SOCL_ERROR_NO_MEMORY. */
 int SOCL_CreateSocket(SocketSettings *settings) {

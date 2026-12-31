@@ -3,15 +3,12 @@
 extern void Ov002_SeekMarkerStub(void);
 extern void Ov002_AdvanceStoredCommandStub(void);
 
-/* The first test always succeeds in EUR, skipping the marker search. */
+/* Ov002_IsAtEndOfStoredCommandsStub always returns 1, so the search for the marker never runs. */
 void Ov002_CommandSeekMarker(void) {
     u16 marker = COMMAND.a;
 
     Ov002_SeekMarkerStub();
-    if (Ov002_IsAtEndOfStoredCommandsStub() != 0) {
-        goto shared;
-    }
-    for (;;) {
+    while (Ov002_IsAtEndOfStoredCommandsStub() == 0) {
         Ov002Command *entry;
         Ov002_AdvanceStoredCommandStub();
         entry = Ov002_GetStoredCommandStub();
@@ -22,11 +19,7 @@ void Ov002_CommandSeekMarker(void) {
                 return;
             }
         }
-        if (Ov002_IsAtEndOfStoredCommandsStub() != 0) {
-            break;
-        }
     }
-shared:
     Ov002_SeekMarkerStub();
     COMMAND_QUEUE.active = 0;
 }

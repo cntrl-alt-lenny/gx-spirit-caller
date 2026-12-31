@@ -4,7 +4,7 @@
 
 /* Moves the thumb with the touch, unless the bar is disabled, and adds arrows and thumb. */
 int Ov015_UpdateScrollBar(RangeScrollBar *bar, SpriteManager *manager, Sprite **out) {
-    int room = NNS_G2dGetOamManagerOamCapacity(manager);
+    int room = NNS_G2dGetOamManagerOamCapacity(&manager->oam);
     int x, y;
     int count = 0;
     int i;

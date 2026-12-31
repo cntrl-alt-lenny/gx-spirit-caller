@@ -22,7 +22,7 @@ int Ov006_PrintWideNumber(void *unused, u8 *out, int number) {
         do {
             int digit = digits[count - 1 - i];
 
-            *(u16 *)(out + (i + sign) * 2) = letters[digit];
+            *(u16 *)&out[(i + sign) * 2] = letters[digit];
             i++;
         } while (i < count);
     }

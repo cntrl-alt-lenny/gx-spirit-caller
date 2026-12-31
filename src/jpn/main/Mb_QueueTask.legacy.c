@@ -15,7 +15,7 @@ void Mb_QueueTask(MbTask *node, int (*run)(MbTask *task), void (*done)(MbTask *t
     if (!Mb_HasTaskWorker()) OS_HaltForever();
     if (node->isQueued) OS_HaltForever();
     if (priority > 31) {
-        current = OS_GetThreadPriority(ctx);
+        current = OS_GetThreadPriority((struct OSThread *)ctx->thread);
         if (priority == 32) priority = current ? current - 1 : 0;
         else if (priority == 33) priority = current < 31 ? current + 1 : 31;
         else if (priority == 34) priority = current;

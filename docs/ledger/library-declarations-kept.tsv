@@ -176,13 +176,3 @@ src/overlay004/Ov004_InitDisplays.legacy_sp3.c	nitro/gx.h	GXx_SetMasterBrightnes
 src/overlay004/Ov004_FreeMemory.legacy_sp3.c	nnsys/fnd_heap.h	NNS_FndFreeToExpHeap	extern void NNS_FndFreeToExpHeap(char*o,int p)	cause	mixes numbers and addresses, or signed and unsigned text
 src/overlay004/Ov004_FreeAndClear.legacy_sp3.c	nnsys/fnd_heap.h	NNS_FndFreeToExpHeap	extern void NNS_FndFreeToExpHeap(char*o,int p)	cause	mixes numbers and addresses, or signed and unsigned text
 src/overlay004/ov004_setup_ui.h	runtime/string.h	memcmp	memcmp(const void*a,const void*b,u32 size)	not tried	another form of declaration
-src/overlay020/ov020_quiz.c	nnsys/g2d.h	NNS_G2dApplyOamManagerToHW	extern void NNS_G2dApplyOamManagerToHW(SpriteManager*manager)	follows	another function of the same header is the cause
-src/overlay020/ov020_quiz.c	nnsys/g2d.h	NNS_G2dEntryOamManagerOam	extern int NNS_G2dEntryOamManagerOam(SpriteManager*manager,Sprite*sprites,u16 count)	follows	another function of the same header is the cause
-src/overlay020/ov020_quiz.c	nnsys/g2d.h	NNS_G2dGetAnimSequenceByIdx	extern int NNS_G2dGetAnimSequenceByIdx(AnimationBank*bank,u32 index)	follows	another function of the same header is the cause
-src/overlay020/ov020_quiz.c	nnsys/g2d.h	NNS_G2dGetCellDataByIdx	extern int NNS_G2dGetCellDataByIdx(CellBank*bank,u32 index)	follows	another function of the same header is the cause
-src/overlay020/ov020_quiz.c	nnsys/g2d.h	NNS_G2dGetOamManagerOamCapacity	extern int NNS_G2dGetOamManagerOamCapacity(SpriteManager*manager)	cause	code changes with the shared declaration
-src/overlay020/ov020_quiz.c	nnsys/g2d.h	NNS_G2dInitCellAnimation	extern void NNS_G2dInitCellAnimation(CellAnimation*animation,int sequence,CellBank*bank)	follows	another function of the same header is the cause
-src/overlay020/ov020_quiz.c	nnsys/g2d.h	NNS_G2dInitOamManagerModule	extern void NNS_G2dInitOamManagerModule(void)	follows	another function of the same header is the cause
-src/overlay020/ov020_quiz.c	nnsys/g2d.h	NNS_G2dResetOamManagerBuffer	extern void NNS_G2dResetOamManagerBuffer(SpriteManager*manager)	follows	another function of the same header is the cause
-src/overlay020/ov020_quiz.c	nnsys/g2d.h	NNS_G2dSetCellAnimationSpeed	extern void NNS_G2dSetCellAnimationSpeed(CellAnimation*animation,int speed)	follows	another function of the same header is the cause
-src/overlay020/ov020_quiz.c	nnsys/g2d.h	NNS_G2dTickCellAnimation	extern int NNS_G2dTickCellAnimation(CellAnimation*animation,int frames)	follows	another function of the same header is the cause

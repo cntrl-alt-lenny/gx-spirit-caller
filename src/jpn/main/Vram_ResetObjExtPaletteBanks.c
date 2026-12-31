@@ -1,3 +1,4 @@
+/* Vram_ResetObjExtPaletteBanks: C-41 MMIO bit-clear + tail-call. */
 #include "../game/gx_banks.h"
 #include "../game/vram_reset.h"
 

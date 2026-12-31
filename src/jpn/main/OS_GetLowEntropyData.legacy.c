@@ -25,7 +25,7 @@ void OS_GetLowEntropyData(u32 *out) {
 
     out[0] = Os_ReadTimerZero() | ((u32)line << 16);
     /* The timer interrupt counts up gOsTickOverflows. */
-    out[1] = ((u32)*(u16 *)(macAddress + 4) << 16) ^ (u32)gOsTickOverflows;
+    out[1] = ((u32)((u16 *)macAddress)[2] << 16) ^ (u32)gOsTickOverflows;
     out[2] = work->frameCount ^ ((u32)(gOsTickOverflows >> 32) ^ *(u32 *)macAddress);
     out[2] ^= REG_GXSTAT;
     out[3] = work->rtcReply[0];

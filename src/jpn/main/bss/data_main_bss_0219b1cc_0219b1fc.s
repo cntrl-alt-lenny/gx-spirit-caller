@@ -1,10 +1,7 @@
-; .bss from 0x0219b1fc to 0x0219b28c: objects that no C file defines yet.
+; .bss from 0x0219b200 to 0x0219b264: objects that no C file defines yet.
 
         .bss
 
-        .global gWifiExchangeStarted
-gWifiExchangeStarted:
-        .space 0x4
         .global gSound
 gSound:
         .space 0x12
@@ -35,10 +32,3 @@ gSoundLoaderMutexWanted:
         .global gSoundArchiveHeap
 gSoundArchiveHeap:
         .space 0x14
-        .global gSound_MusicEntries
-gSound_MusicEntries:
-        .space 0x10
-        .global gSoundMutex0
-gSoundMutex0:
-        .space 0x18
-
