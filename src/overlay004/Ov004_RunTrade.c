@@ -24,7 +24,7 @@ int Ov004_RunTrade(void) {
     u32 price;
 
     scene = &gOv004_Scene;
-    scene->unk3c88 = -1;
+    scene->isCardPressed = -1;
     scene->pressed = scene->isReturnPressed = -1;
     scene->pressedPart = 0;
     if (Wireless_IsConnected() == 0) {

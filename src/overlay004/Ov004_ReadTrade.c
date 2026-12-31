@@ -37,7 +37,7 @@ void Ov004_ReadTrade(void) {
                             if (scene->cursorRow ==
                                     (i == PLAYER_SELF ? TRADE_ROW_OWN : TRADE_ROW_THEIRS) &&
                                 scene->cursorColumn == column && column < scene->cardCount[i]) {
-                                scene->unk3c88 = 1;
+                                scene->isCardPressed = 1;
                                 Ov004_ChooseTradeCard();
                             }
                         }
@@ -76,7 +76,7 @@ void Ov004_ReadTrade(void) {
                 case TRADE_ROW_THEIRS:
                     if (keys & KEY_A) {
                         if (scene->cursorColumn < scene->cardCount[PLAYER_OPPONENT]) {
-                            scene->unk3c88 = 1;
+                            scene->isCardPressed = 1;
                             Ov004_ChooseTradeCard();
                         }
                     } else if (keys & KEY_RIGHT) {

@@ -12,7 +12,7 @@
  * The count labels address the first player directly. */
 typedef struct {
     char pad0[0x14];
-    u32 mainCount, unk18, extraCount;
+    u32 mainCount, sideCount, extraCount;
     u16 mainCards[95], extraCards[21];
 } BonusDeck;
 

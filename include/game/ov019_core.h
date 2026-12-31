@@ -81,7 +81,7 @@ typedef struct DuelistList {
     ListEntry entries[LIST_ENTRIES];
     int button;                     /* 0x434 */
     int scrolling;                  /* SCROLL_..., while the scroll bar is touched */
-    int unk43c;                     /* a copy of cursor, never read */
+    int cursorCopy;                 /* 0x43c: never read */
     PdaSprites sprites;             /* 0x440 */
 } DuelistList;                      /* 0x4c4 bytes */
 extern DuelistList gOv019_List;

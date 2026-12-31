@@ -9,13 +9,13 @@
 struct WmDataSharing;
 
 /* Once packets can travel, start the exchange selected by the host. */
-void Ov004_HandleWhMpEvent(ExchangeNotice *notice) {
-    if (notice->failure != RADIO_OK) {
-        Ov004_SetWhError(notice->failure);
+void Ov004_HandleWhMpEvent(WmEventHeader *notice) {
+    if (notice->error != RADIO_OK) {
+        Ov004_SetWhError(notice->error);
         Ov004_SetWhState(RADIO_FAILED);
         return;
     }
-    switch (notice->event) {
+    switch (notice->state) {
     case EXCHANGE_READY:
         if (gOv004_WhWork->linkMode == HOST_WITH_KEYS) {
             if (gOv004_WhWork->phase == RADIO_LINKED) {
@@ -50,7 +50,7 @@ void Ov004_HandleWhMpEvent(ExchangeNotice *notice) {
     case EXCHANGE_UNKNOWN_13:
     default:
         if (gOv004_WhTrace) {
-            gOv004_WhTrace(RADIO_LOG_BIT, gOv004_WhUnknownIndicateText, notice->event);
+            gOv004_WhTrace(RADIO_LOG_BIT, gOv004_WhUnknownIndicateText, notice->state);
         }
         break;
     }
