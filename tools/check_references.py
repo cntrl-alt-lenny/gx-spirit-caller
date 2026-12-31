@@ -48,6 +48,12 @@ only at the five pool words in `LINK_CONSTANT_SITES`, for the undefined symbol l
 there, only where the original's word is its value, and only when the region's link
 script (`build/<region>/arm9.lcf`) gives the names those values. `--list` prints each one.
 
+The compiler calls the start-up function of a C++ file and its pointer after the file:
+`__sinit_x.cpp` and `.p__sinit_x.cpp`. If symbols.txt has such a name inside a unit, the built
+object must have it as a local symbol of the same kind at the same place. Otherwise the check
+fails (`START-UP`), and no baseline can hold that. A placeholder such as `__sinit_ov002_022ca800`
+names no file and is not checked, nor is a name that lies in no unit.
+
 An object whose relocations overlap, share an offset or leave their section is
 unreadable: no compiler makes one, and a second relocation would hide the first.
 
@@ -66,18 +72,19 @@ Usage:
     python tools/check_references.py --version eur --list
     python tools/check_references.py --version eur --prune-baseline
 
-Exit codes: 0 clean against the baseline, 1 new or stale differences or an
-unused proven object or block, 2 missing inputs (no build for the region, a
+Exit codes: 0 clean against the baseline, 1 new or stale differences, a wrong
+start-up name or an unused proven object or block, 2 missing inputs (no build for the region, a
 delinked object missing, or no link script where a link constant needs it) or an
 invalid list of proven objects or blocks.
 """
 from __future__ import annotations
 
 import argparse
+import re
 import struct
 import sys
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from itertools import pairwise
 from pathlib import Path
 
@@ -111,10 +118,11 @@ LINK_CONSTANT_SITES = frozenset({
 
 SHT_PROGBITS, SHT_SYMTAB, SHT_RELA, SHT_REL = 1, 2, 4, 9
 SHF_ALLOC, SHF_EXECINSTR = 0x2, 0x4
-STT_FUNC, STB_GLOBAL = 2, 1
+STT_OBJECT, STT_FUNC, STB_GLOBAL = 1, 2, 1
 SHN_UNDEF, SHN_ABS = 0, 0xFFF1
 R_ARM_ABS32 = 2
-RELOC_WIDTHS = {5: 2, 8: 1}  # ABS16 and ABS8; every other type counts as four bytes
+START_UP_NAME = re.compile(r"(?:\.p)?__sinit_.+\.\w+")  # after a file, see above; a placeholder has no extension
+RELOC_WIDTHS = {5: 2, 8: 1} # ABS16 and ABS8; every other type counts as four bytes
 RELOC_NAMES = {1: "PC24", 2: "ABS32", 10: "THM_CALL", 28: "CALL", 29: "JUMP24", 30: "THM_JUMP24"}
 
 
@@ -171,6 +179,7 @@ class ObjectRelocs:
     defined: dict[str, tuple[str, int]]         # global symbol -> section name, offset
     extent: dict[str, tuple[int, int]]          # section name -> length, alignment
     executable: set[str]                        # names of which every section is executable
+    start_up: dict[str, tuple[str, int, int]] = field(default_factory=dict)  # name -> section, offset, kind and binding
 
 
 def read_object(path: Path) -> ObjectRelocs:
@@ -223,10 +232,13 @@ def read_object(path: Path) -> ObjectRelocs:
     functions: dict[str, list[tuple[int, int, str]]] = {}
     code = {name for name, s in zip(names, sections, strict=True) if s[2] & SHF_EXECINSTR}
     defined: dict[str, tuple[str, int]] = {}
+    start_up: dict[str, tuple[str, int, int]] = {}
     for name, value, size, info, shndx in symbols:
         if not 0 < shndx < len(sections):
             continue
         start = placed[shndx] + value
+        if START_UP_NAME.fullmatch(name):
+            start_up[name] = (names[shndx], start, info)
         if info >> 4 == STB_GLOBAL:
             defined[name] = (names[shndx], start)
         if info & 0xF == STT_FUNC:
@@ -271,7 +283,14 @@ def read_object(path: Path) -> ObjectRelocs:
         if any(end > start for (_, end), (start, _) in pairwise([*sorted(spans), (sections[index][5], 0)])):
             raise ElfError(f"{path}: relocations in {names[index]} overlap or leave the section")
     executable = code - {name for name, s in zip(names, sections, strict=True) if not s[2] & SHF_EXECINSTR}
-    return ObjectRelocs(relocs, functions, contents, code, defined, extent, executable)
+    return ObjectRelocs(relocs, functions, contents, code, defined, extent, executable, start_up)
+
+
+def wrong_start_up_names(claimed: dict[str, tuple[str, int, int]], built: ObjectRelocs) -> list[str]:
+    """The names after a C++ file that the compiler did not give there: as a local symbol, of that kind, at that place."""
+    return [f"the compiler gives no start-up name {name} at {section}+0x{at:x}"
+            for name, (section, at, info) in sorted(claimed.items())
+            if info >> 4 or built.start_up.get(name) != (section, at, info)]
 
 
 def _function_at(obj: ObjectRelocs, section: str, offset: int) -> str:
@@ -378,10 +397,11 @@ def built_units(root: Path, region: str) -> list[str]:
     return sorted(set(units))
 
 
-def check_region(root: Path, region: str) -> tuple[list[Difference], list[str]]:
-    """Return the differences and the input problems for one built region."""
+def check_region(root: Path, region: str) -> tuple[list[Difference], list[str], list[str]]:
+    """Return the differences, the input problems and the wrong start-up names for one built region."""
     build = root / "build" / region
     diffs: list[Difference] = []
+    start_up: list[str] = []
     problems: list[str] = []
     for unit in built_units(root, region):
         rel = Path(unit).with_suffix(".o")
@@ -391,10 +411,12 @@ def check_region(root: Path, region: str) -> tuple[list[Difference], list[str]]:
             problems.append(f"[{region}] {unit}: missing {', '.join(missing)}")
             continue
         try:
-            diffs += compare_objects(region, unit, read_object(original_path), read_object(built_path))
+            original, built = read_object(original_path), read_object(built_path)
+            diffs += compare_objects(region, unit, original, built)
+            start_up += [f"[{region}] {unit}: {why}" for why in wrong_start_up_names(original.start_up, built)]
         except (ElfError, struct.error, IndexError) as exc:
             problems.append(f"[{region}] {unit}: unreadable object ({exc})")
-    return diffs, problems
+    return diffs, problems, start_up
 
 
 def load_baseline(path: Path, regions: tuple[str, ...]) -> set[tuple[str, ...]]:
@@ -442,12 +464,14 @@ def main(argv: list[str] | None = None) -> int:
     named: list[tuple[Difference, file_name_blocks.Block]] = []
     diffs: list[Difference] = []
     problems: list[str] = []
+    start_up: list[str] = []
     for region in regions:
         if not (root / "build" / region / "delinks").is_dir():
             problems.append(f"[{region}] no build/{region}/delinks: build the region first")
             continue
-        region_diffs, region_problems = check_region(root, region)
+        region_diffs, region_problems, region_start_up = check_region(root, region)
         problems += region_problems
+        start_up += region_start_up
         try:
             defined = any(d.link_constant for d in region_diffs) and script_defines_constants(root, region)
         except (OSError, UnicodeDecodeError) as exc:
@@ -529,7 +553,9 @@ def main(argv: list[str] | None = None) -> int:
               f"{len(named)} references from tables accepted as block + offset")
     for line in unused:
         print(line)
-    if new or stale or unused:
+    for line in start_up:
+        print(f"  START-UP: {line}")
+    if new or stale or unused or start_up:
         print("check_references: FAIL")
         return 1
     print("check_references: OK")

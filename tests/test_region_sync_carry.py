@@ -18,7 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check_references  # noqa: E402
 import file_name_blocks  # noqa: E402
 import region_sync as rs  # noqa: E402
-from test_region_sync import BASE, code, region, small_elf  # noqa: E402
+from test_region_sync import BASE, code, region, small_elf, start_up_elf  # noqa: E402
 
 
 class SmallTree(unittest.TestCase):
@@ -251,17 +251,72 @@ class TestStartUpFunction(SmallTree):
         (self.root / f"extract/{name}/arm9/arm9.bin").write_bytes(
             code(1, shift // 4) + code(40) + code(50) + struct.pack("<I", init))
 
-    def test_the_region_calls_it_after_its_file_as_the_compiler_does(self):
+    def plan(self, **elf) -> dict:
         self.region("eur", 0, "grid.cpp", "src/main/grid.cpp")
         self.region("usa", 16, "02100018", "src/usa/main/Draw.c")
 
         def compile_unit(root, shadow, version, path, text):
             built = shadow / "a.o"
-            built.write_bytes(small_elf(code(40), "Draw", None))
+            shadow.mkdir(exist_ok=True)
+            built.write_bytes(start_up_elf(**({"file": "grid.cpp", "draw": code(40), "init": code(50)} | elf)))
             return built
 
-        with mock.patch.object(rs, "compile_unit", compile_unit), mock.patch.object(rs, "differences", return_value=[]):
-            plan = rs.make_plan(self.root, "usa", set(), 1)
+        with mock.patch.object(rs, "compile_unit", compile_unit):
+            return rs.make_plan(self.root, "usa", set(), 1)
+
+    def test_a_file_without_the_names_of_the_compiler_is_refused(self):
+        for elf in ({"file": "wrong.cpp"}, {"pointer": "wrong.cpp"}, {"info": (1, 1)}, {"info": (2, 2)},
+                    {"info": (0x12, 1)}, {"at": 4}):
+            with self.subTest(elf):
+                plan = self.plan(**elf)
+                self.assertEqual((plan["good"], plan["started"]), ([], {}))
+                self.assertRegex(plan["ports"][0].problems[0], "no start-up name|defines __sinit_grid.cpp")
+
+    def two_modules(self) -> tuple[dict, str, str]:
+        """main and ov001 each have a start-up function with the same local name; only main's file is ported."""
+        usa = region("usa", [("__sinit_old.cpp", 0, code(1))], extra=[(".p__sinit_old.cpp", BASE + 8)])
+        usa.symbol_at |= {("ov001", 0x021A0000): "__sinit_old.cpp", ("ov001", 0x021A0008): ".p__sinit_old.cpp"}
+        text = ("__sinit_old.cpp kind:function(arm,size=0x8) addr:0x{:08x} local\n"
+                ".p__sinit_old.cpp kind:data(word) addr:0x{:08x} local\n")
+        main, other = text.format(BASE, BASE + 8), text.format(0x021A0000, 0x021A0008)
+        self.write("config/usa/arm9/symbols.txt", main)
+        self.write("config/usa/arm9/overlays/ov001/symbols.txt", other)
+        ranges = {".init": (BASE, BASE + 8), ".ctor": (BASE + 8, BASE + 12)}
+        started = rs.start_up_names([rs.Port("a", "main", 8, "src/usa/main/new.cpp", ranges)], usa)
+        return ({"good": [], "stays": [], "headers": {}, "renames": {}, "names": None, "dropped": [], "started": started},
+                main, other)
+
+    def test_a_name_changes_only_in_the_module_of_its_file(self):
+        plan, main, other = self.two_modules()
+        rs.write_plan(self.root, "usa", {"main"}, plan)
+        self.assertEqual(self.read("config/usa/arm9/symbols.txt"), main.replace("old", "new"))
+        self.assertEqual(self.read("config/usa/arm9/overlays/ov001/symbols.txt"), other)
+
+    def test_a_name_that_is_not_where_it_should_be_stops_the_run(self):
+        plan, main, _other = self.two_modules()
+        self.write("config/usa/arm9/symbols.txt", main.replace(f"{BASE:08x}", f"{BASE + 4:08x}"))
+        before = self.read("config/usa/arm9/symbols.txt")
+        with self.assertRaisesRegex(ValueError, "__sinit_old.cpp"):
+            rs.write_plan(self.root, "usa", set(), plan)
+        self.assertEqual(self.read("config/usa/arm9/symbols.txt"), before)
+
+    def test_the_evidence_follows_the_whole_name_of_its_module(self):
+        objects = "config/usa/proven_objects.txt"
+        text = ("# {} registers one.\nmain\tgrid\t0x1\t0x2\tthe pointer .p{} leads to {}.\n"
+                "overlay(1)\tlist\t0x1\t0x2\t{} registers it\n")
+        old, new = "__sinit_old.cpp", "__sinit_new.cpp"
+        plan, _main, _other = self.two_modules()
+        self.write(objects, text.format(old, old, old, old))
+        rs.write_plan(self.root, "usa", set(), plan)
+        self.assertEqual(self.read(objects), text.format(old, new, new, old))       # the first could mean either
+        plan, _main, other = self.two_modules()
+        self.write("config/usa/arm9/overlays/ov001/symbols.txt", other.replace("old", "own"))
+        self.write(objects, text.format(old, old, old, old))
+        rs.write_plan(self.root, "usa", set(), plan)
+        self.assertEqual(self.read(objects), text.format(new, new, new, new))
+
+    def test_the_region_calls_it_after_its_file_as_the_compiler_does(self):
+        plan = self.plan()
         self.assertEqual([p.problems for p in plan["ports"]], [[]])
         self.assertEqual([p.target for p in plan["good"]], ["src/usa/main/grid.cpp"])
         self.write("config/usa/proven_objects.txt", "main\tgrid\t0x1\t0x2\t__sinit_02100018 registers it\n")
@@ -301,6 +356,32 @@ class TestAddresses(SmallTree):
                 line = f"typedef int {word}; extern {word} a;\n"
                 self.assertEqual(self.text(line.format("02100000", "02100000"), header=header),
                                  (line.format("02100010", "02100010"), []))
+
+    def test_every_address_in_a_name_needs_a_place(self):
+        self.assertEqual(self.text("static int Data02100000_02100000;\n"), ("static int Data02100010_02100010;\n", []))
+        for word in ("Data02100000_02100008", "Data02100008_02100000"):
+            self.assertEqual(self.text(f"static int {word};\n")[1], [word])
+        self.assertEqual(rs.translate_comment("/* See Data02100000_02100008. */", two_regions(), "main"),
+                         "/* See Data02100000_02100008 (in EUR). */")
+
+    def test_an_overlay_in_a_name_is_the_only_place_to_look(self):
+        """Overlays share addresses: here ov002, ov003 and ov004 all lie at 021a0000."""
+        names = rs.Names(region("eur", []), region("usa", []), {("ov002", 0x021A0004): ("ov002", 0x021A4004)})
+        names.eur.sections = {"main": {}} | {f"ov00{i}": {".data": (0x021A0000, 0x021A0010)} for i in (2, 3, 4)}
+        names.other.symbol_at |= {("ov002", 0x021A4004): "gRight", ("ov003", 0x021A4004): "gWrong"}
+        near = [(0x021A0000, 0x021A0010, 0x021A1000)]
+        for word, module, ranges, new in (
+                ("field_ov002_021a0004", "ov003", near, "field_ov002_021a4004"),
+                ("field_ov002_021a0004", "ov003", (), "field_ov002_021a4004"),
+                ("field_ov003_021a0004", "ov003", near, "field_ov003_021a1004"),
+                ("field_021a0004", "ov003", near, "field_021a1004"),
+                ("data_ov002_021a0004", "ov003", near, "gRight"),
+                ("field_ov004_021a0004", "ov003", near, None), ("field_ov003_021a0004", "ov003", (), None),
+                ("field_021a0004", "ov003", (), None),              # its own overlay has no twin for it
+                ("field_021a0004", "main", (), None)):              # any of the three
+            with self.subTest(word, module=module, near=bool(ranges)):
+                text, unknown = rs.translate(f"static int {word};\n", names, module, set(), near=ranges)
+                self.assertEqual((text, unknown) if new else unknown, (f"static int {new};\n", []) if new else [word])
 
     def test_a_place_inside_the_file_counts_from_its_start(self):
         near = [(BASE + 0x100, BASE + 0x140, BASE + 0x200)]
@@ -360,6 +441,18 @@ class TestRenamedFields(unittest.TestCase):
                     self.OLD.replace("List", "Other").replace("unk4", "last")):
             self.assertEqual(rs.follow_members(text, self.OLD, new), text)
 
+    def test_a_variable_that_has_two_types_is_left_alone(self):
+        old = "typedef struct {\n    int count;\n} T;\ntypedef struct {\n    int size, %s;\n} U;\n"
+        text = "int f(T a) { return a.count; }\nint g(U a) { return a.%s; }\n"
+        for field, renamed in (("count", False), ("other", True)):
+            before = text % field
+            self.assertEqual(rs.follow_members(before, old % field, (old % field).replace("int count;\n} T", "int size;\n} T")),
+                             before.replace("a.count", "a.size") if renamed else before)
+        # Also if the file itself has the other record.
+        first, second = (old % "count").split("typedef")[1:]
+        source = "typedef" + second + text % "count"
+        self.assertEqual(rs.follow_members(source, "typedef" + first, "typedef" + first.replace("count", "size")), source)
+
 
 class TestOwnHeaders(SmallTree):
     MARK = "/* region_sync: this region's own header */\n"
@@ -413,6 +506,33 @@ class TestOwnHeaders(SmallTree):
         self.assertEqual(rs.european_includes(files, {"game/user.h"}),
                          ["src/usa/main/a.c: game/user.h", "src/usa/main/d.c: game/user.h"])
 
+    SPELLINGS = ("<game/./user.h>", '"game//user.h"', '"./game/user.h"', '"game/../game/user.h"', '"game\\user.h"',
+                 '"Game/User.h"', '"../../../include/game/user.h"', '"../game/../../../include/game/user.h"')
+
+    def test_another_spelling_of_the_path_is_the_same_header(self):
+        for name in self.SPELLINGS:
+            with self.subTest(name):
+                text = f"#include {name}\nint a;\n"
+                self.assertEqual(len(rs.european_includes({"src/usa/main/a.c": text}, {"game/user.h"})), 1)
+                self.assertEqual(rs.reach_own(text, {"game/user.h"}, self.names, 1), '#include "../game/user.h"\nint a;\n')
+        for name in ('"../game/user.h"', '"../../usa/game/user.h"', '"game/user.hpp"', '"user.h"'):
+            text = f"#include {name}\n"
+            self.assertEqual(rs.european_includes({"src/usa/main/a.c": text}, {"game/user.h"}), [])
+            self.assertEqual(rs.reach_own(text, {"game/user.h"}, self.names, 1), text)
+
+    def test_an_include_through_a_macro_is_refused(self):
+        for text, count in (("#define USER <game/user.h>\n#include USER\n", 1), ("/*\n#include USER\n*/\n", 0),
+                            ('#include /* own */ "../game/user.h"\n#include \\\n"../game/user.h"\n', 0)):
+            self.assertEqual(len(rs.european_includes({"src/usa/main/a.c": text}, {"game/user.h"})), count, text)
+
+    def test_a_header_that_includes_an_own_one_in_another_spelling_is_own_too(self):
+        self.write("include/game/user.h", "struct User { int id; };\n")
+        self.write("src/usa/game/user.h", "struct User;\n")
+        names = ('"./user.h"', '"../game/user.h"', '"game/./user.h"', "<game//user.h>")
+        for i, name in enumerate(names):
+            self.write(f"include/game/save{i}.h", f"#include {name}\n")
+        self.assertEqual(self.headers()[0], {"game/user.h", *(f"game/save{i}.h" for i in range(len(names)))})
+
 
 class TestHeadersOfAWholeRun(SmallTree):
     """EUR and the region have one function each. The region keeps its own source and an own header."""
@@ -456,6 +576,32 @@ class TestHeadersOfAWholeRun(SmallTree):
         self.assertEqual(self.read("src/usa/game/session.h"),
                          TestOwnHeaders.MARK + '#include "../game/user.h"\n#include "game/types.h"\n')
         self.assertEqual(self.read("src/usa/game/user.h"), "struct User { int id; };\n")
+
+    def refused(self) -> str:
+        """The run with --write writes nothing and returns 1; what it prints."""
+        plan = self.plan()
+        with mock.patch.object(rs, "make_plan", return_value=plan), mock.patch.object(rs, "write_plan") as write:
+            with contextlib.redirect_stdout(io.StringIO()) as output:
+                self.assertEqual(rs.main(["--version", "usa", "--write"]), 1)
+        write.assert_not_called()
+        return output.getvalue()
+
+    def test_another_spelling_is_mended_too(self):
+        self.write("src/usa/main/Keep.c", "#include <game/./user.h>\nint Keep;\n")
+        plan = self.plan()
+        self.assertEqual(plan["european"], [])
+        rs.write_plan(self.root, "usa", set(), plan)
+        self.assertEqual(self.read("src/usa/main/Keep.c"), '#include "../game/user.h"\nint Keep;\n')
+
+    def test_a_header_of_the_region_that_cannot_be_mended_stops_the_run(self):
+        self.write("src/usa/game/session.h", TestOwnHeaders.MARK + '#include \\\n"game/user.h"\n')
+        self.assertIn("src/usa/game/session.h: game/user.h still reaches the European header", self.refused())
+
+    def test_an_unknown_name_in_a_header_stops_the_run(self):
+        self.write("include/game/user.h", "struct User { int id; };\ntypedef int Handler_02100004;\n")
+        output = self.refused()
+        self.assertIn("unknown name in src/usa/game/user.h: Handler_02100004", output)
+        self.assertIn("nothing written", output)
 
     def test_one_that_cannot_be_mended_stops_the_run(self):
         self.write("src/usa/main/Keep.c", '#include \\\n"game/user.h"\nint Keep;\n')

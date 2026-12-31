@@ -61,11 +61,13 @@ New files can contain data alone. The tool updates delinks.txt and can rename fi
 can hold back a rename. A mapped EUR name can replace a placeholder (including an address
 ending in _unk), or a real function name for an equal pair. Even with --module, symbol
 renames apply throughout the region. File replacements are limited to the selected modules.
+A rename changes code and comments, never a string: assembly files are not compared afterwards.
 
 An entry can be up to 31 bytes longer than its data if these are zero, have no label, and the
 file that follows starts on a border that leads exactly there. A start-up function and its
-pointer get the name the compiler gives them after the C++ file. A link constant counts only
-where is_link_constant() in check_references.py accepts it.
+pointer get the name the compiler gives them after the C++ file, in the module of that file only.
+The compiled object must have both names, or the file is refused; check_references.py looks again.
+A link constant counts only where is_link_constant() in check_references.py accepts it.
 
 Tables can point into one C file of packed file names (config/eur/file_name_blocks.txt). The
 region's block runs from the proven place of the first name to the end of the last text in its
@@ -77,17 +79,22 @@ The tool copies module headers and game headers that name EUR symbols or include
 through recognised includes, and those of which the region has its own. A byte pointer macro
 into a proven EUR array can use an
 independently mapped inner label when the base is unknown. This does not place the base.
-It adjusts quoted "game/..." includes of regional copies relative
+It adjusts "game/..." includes of regional copies relative
 to the source directory, including nested directories and comments before the path, also in
-files that stay. An include that still reaches the European header of which the region has its
-own stops the run. The path of an include that is continued over two lines may stay as it is:
-write it on one. An own header in the folder of a module takes the place of include/game/x.h.
+files that stay, however the path is written ("game/./x.h"). An include that still reaches the
+European header of which the region has its own stops the run, also in a header that only the
+region has. So do an include through a macro and a header that needs a name without a proven
+place. The path of an include that is continued over two lines may stay as it is: write it on
+one. The includes of assembly files are not checked. An own header in the folder of a module
+takes the place of include/game/x.h.
 
 A word that is no symbol but carries an EUR address (a type, a static name, a file name) gets
-the region's address, from the map or from the start of the file. Without one the file is
-refused. Comments stay whole. A name or address in them without a place here is marked as
-EUR's, and a path leads to the region's file. The run lists each new comment that names a
-region or a path that is not there: a person has to read these.
+the region's address, from the map or from the start of the file. That holds for each address in
+it. Overlays share addresses: a word that names an overlay (ov002_) means that one, and else the
+file's own module comes first; if several others have the address, they must agree. Without a
+place the file is refused. Comments stay whole. A name or address in them without a place here
+is marked as EUR's, and a path leads to the region's file. The run lists each new comment that
+names a region or a path that is not there: a person has to read these.
 
 Only accepted ports replace regional implementations. Files that stay can still get
 new names, also of types and of fields in records that are otherwise the same, and
@@ -120,6 +127,7 @@ import argparse
 import ast
 import json
 import os
+import posixpath
 import re
 import shlex
 import struct
@@ -138,7 +146,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import file_name_blocks  # noqa: E402
 import proven_objects  # noqa: E402
-from check_references import R_ARM_ABS32, ObjectRelocs, is_link_constant, read_object  # noqa: E402
+from check_references import (  # noqa: E402
+    R_ARM_ABS32, STT_FUNC, STT_OBJECT, ObjectRelocs, is_link_constant, read_object, wrong_start_up_names)
 from parsers import parse_delinks_file  # noqa: E402
 from routing_suffixes import split_routing_suffix  # noqa: E402
 
@@ -703,20 +712,23 @@ def map_addresses(eur: Region, other: Region, by_order: set[Key] | None = None
 Near = Iterable[tuple[int, int, int]]       # EUR start and end of a file's sections, and the start in the region
 
 
+def overlay_in(word: str) -> str:
+    """The overlay that a name gives, such as ov002 in data_ov002_021a0004 or gOv002_Table: the last one, or nothing."""
+    named = re.findall(r"(?:(?<![A-Za-z])o|O)v(\d{3})(?!\d)", word)
+    return f"ov{named[-1]}" if named else ""
+
+
 @dataclass
 class Names:
     """Translation of names and addresses from EUR to one region."""
     eur: Region
     other: Region
     map: dict[Key, Key]
-    places: dict[int, set[int]] = field(default_factory=lambda: defaultdict(set))
     tails: dict[tuple[str, str], set[int]] = field(default_factory=lambda: defaultdict(set))
     types: dict[str, str] = field(default_factory=dict)
     elsewhere: dict[str, str] = field(default_factory=dict)     # see own_headers_elsewhere()
 
     def __post_init__(self) -> None:
-        for (_module, address), (_there, place) in self.map.items():
-            self.places[address].add(place)
         for module, address in self.eur.symbol_at:
             for digits in (5, 6):
                 self.tails[(module, f"{address:08x}"[-digits:])].add(address)
@@ -727,30 +739,43 @@ class Names:
         name = self.other.symbol_at.get(there, "") if there else ""
         return name if re.fullmatch(r"[A-Za-z_]\w*", name) else None       # not a label such as .L_02020fb4
 
-    def address(self, address: int, module: str) -> int | None:
-        for m in (module, "main"):
-            if (m, address) in self.map:
-                return self.map[(m, address)][1]
-        found = self.places.get(address, set())
-        return next(iter(found)) if len(found) == 1 else None
+    def holders(self, address: int) -> list[str]:
+        return [m for m, rows in self.eur.sections.items() if any(a <= address < b for a, b in rows.values())]
+
+    def address(self, address: int, module: str, named: bool = False) -> int | None:
+        """The region's address for an EUR one in a file of `module`, or in a word that names this module.
+
+        Overlays share addresses. So a named module is the only one that counts, and so is the file's own if it
+        has the address. Otherwise all modules that have it must agree.
+        """
+        holders = self.holders(address)
+        found = {self.map.get((m, address), ("", None))[1]
+                 for m in ([module] if named or module in holders else holders)}
+        return found.pop() if len(found) == 1 else None
 
     def placed(self, word: str, module: str, near: Near = ()) -> str | None:
-        """A word that is no symbol, with the region's address for the EUR one in it; None if that is unknown.
+        """A word that is no symbol, with the region's address for each EUR one in it; None if one is unknown.
 
-        `near` are the ranges of the file it stands in: an address in there counts from their start. A
-        number that lies in no section of EUR is no address, and the word stays as it is.
+        `near` are the ranges of the file it stands in: an address in there counts from their start, unless the
+        word names another overlay. A number that lies in no section of EUR is no address and stays as it is.
         """
         if word in self.types:
             return self.types[word]
-        at = NAME_ADDRESS.search(word)
-        address = int(at[0], 16) if at else 0
-        if not at or not any(a <= address < b for rows in self.eur.sections.values() for a, b in rows.values()):
-            return word
-        there = next((start + address - a for a, b, start in near if a <= address < b), None)
-        if there is None:
-            where = re.search(r"ov(\d{3})_", word)
-            there = self.address(address, f"ov{where[1]}" if where else module)
-        return None if there is None else word[:at.start()] + f"{there:08x}" + word[at.end():]
+        found: list[int | None] = []
+
+        def place(m: re.Match) -> str:
+            address = int(m[0], 16)
+            if not self.holders(address):
+                return m[0]
+            named = overlay_in(word[:m.start()]) or overlay_in(word)
+            there = next((start + address - a for a, b, start in near if a <= address < b), None)
+            if there is None or named not in ("", module):
+                there = self.address(address, named or module, bool(named))
+            found.append(there)
+            return m[0] if there is None else f"{there:08x}"
+
+        new = NAME_ADDRESS.sub(place, word)
+        return None if None in found else new
 
     def short(self, m: re.Match, module: str) -> str | None:
         """The region's form of an address written without its first digits; as it is if it is no EUR address."""
@@ -770,7 +795,8 @@ class Names:
 
 # --------------------------------------------------------------------------- the text
 
-PIECES = re.compile(r"""(/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')""", re.S)
+# Comments, strings and characters, and <game//x.h> after an include, where the slashes begin no comment.
+PIECES = re.compile(r"""(/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|(?<=include)[ \t]*<[^>\n]*>)""", re.S)
 REGION_NOTE = re.compile(r"\b(?:EUR|Europe|European|USA|American|JPN|Japan|Japanese)\b", re.I)
 SOURCE_PATH = re.compile(r"\bsrc/(?:(?:usa|jpn)/)?(?:main|overlay\d{3})/(?:\w+/)*\w+(?:\.\w+)*\.(?:cpp|c|s|h)\b")
 EXTERN = re.compile(r"^[ \t]*extern\b[^;{}]*;[ \t]*(?:(?:/\*[^\n]*?\*/|//[^\n]*)[ \t]*)?\n", re.M)
@@ -901,7 +927,7 @@ def translate(text: str, names: Names, module: str, own_headers: set[str],
             return names.name(w)
         new = names.placed(w, module, near)
         if new and new != w and PLACEHOLDER.match(w):       # the region may have a real name there
-            label = names.other.symbol_at.get((module, int(NAME_ADDRESS.search(new)[0], 16)), "")
+            label = names.other.symbol_at.get((overlay_in(w) or module, int(NAME_ADDRESS.search(new)[0], 16)), "")
             return label if WORD.fullmatch(label) else new
         return new
 
@@ -927,18 +953,30 @@ def reach_own(text: str, own_headers: set[str], names: Names, depth: int) -> str
 
     <game/x.h> becomes "../game/x.h": the compiler looks for a name in angle brackets only in include/.
     """
-    if '"game/' in text or "<game/" in text:
+    if "include" in text:
         for m in reversed(list(INCLUDE.finditer(uncommented(text)))):
-            if m[1] in own_headers:
-                text = (text[:m.start(1) - 1] + '"' + "../" * depth + names.elsewhere.get(m[1], m[1]) + '"'
+            if own := own_include(m[1], own_headers):
+                text = (text[:m.start(1) - 1] + '"' + "../" * depth + names.elsewhere.get(own, own) + '"'
                         + text[m.end(1) + 1:])
     return text
 
 
+def own_include(name: str, own_headers: set[str]) -> str:
+    """The one of `own_headers` in include/ that this include reaches, as "game/x.h", or nothing.
+
+    However the path is written: with a dot, two slashes, backslashes, capitals, or up and down again.
+    """
+    plain = re.sub(r"^(?:\.\./)+include/", "", posixpath.normpath(name.replace("\\", "/")).lower())
+    return plain if plain in own_headers else ""
+
+
 def european_includes(files: dict[str, str], own_headers: set[str]) -> list[str]:
-    """The files of the region that still reach a header of EUR of which the region has its own."""
-    return [f"{path}: {name}" for path, text in sorted(files.items())
-            for name in includes(text) if name in own_headers]
+    """The files of the region that still reach a header of EUR of which the region has its own, or that hide it."""
+    macro = re.compile(r"^[ \t]*#[ \t]*include\b(?![ \t]*[\"<])", re.M)
+    return [f"{path}: {own}" for path, text in sorted(files.items())
+            for name in includes(text) if (own := own_include(name, own_headers))] + [
+        f"{path}: an include through a macro, which perhaps" for path, text in sorted(files.items())
+        if macro.search(text) and macro.search(uncommented(text.replace("\\\n", "")))]
 
 
 def follow_types(text: str, old: str, new: str, names: Names, module: str) -> str:
@@ -964,18 +1002,23 @@ RECORD = re.compile(r"typedef\s+struct(?:\s+\w+)?\s*\{([^{}]+)\}\s*(\w+)\s*;")
 def follow_members(text: str, old: str, new: str) -> str:
     """A file that stays takes over the new names of fields, if nothing else changed in their record.
 
-    `old` and `new` are the headers it includes, before and after. The caller compares the bytes.
+    `old` and `new` are the headers it includes, before and after. The caller compares the bytes. If a variable
+    of the same name has another record with a field of the old name, its uses stay as they are.
     """
     records = {m[2]: re.findall(r"\w+|\S", m[1]) for m in RECORD.finditer(uncommented(new))}
     pieces = PIECES.split(text)
     code = "\n".join([*pieces[::2], uncommented(new)])
+    every, typed = {m[2]: set(WORD.findall(m[1])) for m in RECORD.finditer(code)}, defaultdict(set)
+    for m in re.finditer(r"\b(\w+)(?=[\s*]+(\w+)\b)", code):
+        typed[m[2]].add(m[1])
     moved = {}
     for m in RECORD.finditer(uncommented(old)):
         before, after = re.findall(r"\w+|\S", m[1]), records.get(m[2], [])
         fields = {a: b for a, b in zip(before, after, strict=False) if a != b}
         if len(before) == len(after) and all(WORD.fullmatch(w) for pair in fields.items() for w in pair):
             for pointer, name in re.findall(rf"\b{m[2]}\s+(\*?)\s*(\w+)\b", code):
-                moved |= {(name, "->" if pointer else ".", a): b for a, b in fields.items()}
+                moved |= {(name, "->" if pointer else ".", a): b for a, b in fields.items()
+                          if not any(a in every.get(other, ()) for other in typed[name] - {m[2]})}
     pieces[::2] = [re.sub(r"\b(\w+)(->|\.)(\w+)\b", lambda m: m[1] + m[2] + moved.get(m.groups(), m[3]), p)
                    for p in pieces[::2]]
     return "".join(pieces)
@@ -1812,7 +1855,8 @@ def own_game_headers(root: Path, eur: Region, region: str = "") -> set[str]:
     if region:
         elsewhere = own_headers_elsewhere(root, region)
         own |= {n for n in text if n in elsewhere or (root / "src" / region / n).is_file()}
-    while more := {n for n, inc in includes.items() if n not in own and any(i in own or f"game/{i}" in own for i in inc)}:
+    while more := {n for n, inc in includes.items() if n not in own
+                   and any(own_include(i, own) or own_include(f"game/{i}", own) for i in inc)}:
         own |= more
     return own
 
@@ -2020,7 +2064,8 @@ def take_names(root: Path, eur: Region, other: Region, mapping: dict[Key, Key],
         if not re.fullmatch(r"[A-Za-z_]\w*", name) or PLACEHOLDER.match(name) or old is None:
             continue
         new = name.replace(f"{key[1]:08x}", f"{mapping[key][1]:08x}")
-        stray = HAS_ADDRESS.search(new.replace(f"{mapping[key][1]:08x}", ""))
+        rest = new.replace(f"{mapping[key][1]:08x}", "")
+        stray = HAS_ADDRESS.search(rest) or NAME_ADDRESS.search(rest)
         if new == old or stray:     # a name that carries the address of something else says nothing here
             continue
         proven = PLACEHOLDER.match(old) or key in functions and equal.get(key) == mapping[key]
@@ -2409,6 +2454,7 @@ def make_plan(root: Path, region: str, modules: set[str], jobs: int, pending: Pa
                         if size and start + offset + size <= end:
                             port.data_objects[name] = (start + offset, start + offset + size)
                 final = read_object(built)
+                port.problems += wrong_start_up_names(start_up_claims(port), final)
                 port.refers = {ref.target for rows in final.relocs.values() for ref in rows.values()}
                 port.name_uses = list(name_uses(other, port.module, port.ranges, final, blocks).values())
 
@@ -2521,7 +2567,8 @@ def make_plan(root: Path, region: str, modules: set[str], jobs: int, pending: Pa
     return {"planned_delinks": planned, "name_blocks": listed, "started": start_up_names(good, other),
             "dropped": dropped, "unclear": unclear, "ports": ports, "good": good,
             "stays": stays, "headers": headers, "mended": mended, "unknown": unknown,
-            "european": european_includes(headers | mended | selected, own), "notes": notes,
+            "european": european_includes({p: t for p, t in after.items() if in_modules(p, modules) and p not in dropped}
+                                          | selected, own), "notes": notes,
             "orphans": sorted(path for p in (root / "src" / region).rglob("*.c*") if p.suffix in (".c", ".cpp")
                               and (path := p.relative_to(root).as_posix()) not in other.units and path not in written),
             "copies": sorted(f"src/{region}/{n}" for n in own - own_game_headers(root, eur)
@@ -2570,31 +2617,69 @@ def keep_declarations(text: str, old: str, new: str) -> str:
     return text[:at] + "\n" + "\n".join(dict.fromkeys(lost)) + "\n" + text[at:]
 
 
-def substitute(text: str, renames: dict[str, str]) -> str:
+def new_words(text: str, renames: dict[str, str]) -> str:
     return WORD.sub(lambda m: renames.get(m[0], m[0]), text)
 
 
-def renamed_symbols(text: str, renames: dict[str, str], started: dict[str, str] | None = None) -> str:
-    """A symbols.txt with the new names: only the first word of a line is one. Those in `started` become local."""
+def substitute(text: str, renames: dict[str, str]) -> str:
+    """New names in code and comments. A string keeps its bytes: nobody compares an assembly file afterwards."""
+    return "".join(p if i % 2 and p.lstrip()[0] in '"<' else new_words(p, renames)
+                   for i, p in enumerate(PIECES.split(text)))
+
+
+def renamed_symbols(text: str, renames: dict[str, str], started: dict[tuple[int, str], str] | None = None) -> str:
+    """A symbols.txt with the new names: only the first word of a line is one.
+
+    `started` has the address and the name of start-up symbols in this module. Each must be there, and becomes local.
+    """
     text = re.sub(r"^\S+", lambda m: renames.get(m[0], m[0]), text, flags=re.M)
-    for old, new in (started or {}).items():
-        text = re.sub(rf"^{re.escape(old)}( kind:.*? addr:0x[0-9a-f]+).*$", lambda m, new=new: f"{new}{m[1]} local",
-                      text, flags=re.M)
+    for (at, old), new in (started or {}).items():
+        text, count = re.subn(rf"^{re.escape(old)}( kind:.*? addr:0x{at:08x})\b.*$",
+                              lambda m, new=new: f"{new}{m[1]} local", text, flags=re.M)
+        if count != 1:
+            raise ValueError(f"symbols.txt has {count} lines for {old} at 0x{at:08x}")
     return text
 
 
-def start_up_names(ports: list[Port], region: Region) -> dict[str, str]:
-    """The compiler calls the start-up function of a C++ file, and its pointer, after the file.
+def renamed_evidence(text: str, renames: dict[str, str], started: dict[tuple[str, int, str], str],
+                     symbols: dict[str, str]) -> str:
+    """A proven_objects.txt with the new names; `symbols` are the old texts of symbols.txt.
 
-    These are no words of C, so the map never carries them; symbols.txt has to follow the file."""
+    A start-up name is local, so it means the one in the module of its line. In a comment or a line of another
+    module it changes only if a single module has it. Otherwise it stays for a person to read.
+    """
+    held = Counter(line.split(" ", 1)[0] for rows in symbols.values() for line in rows.splitlines())
+    lines = []
+    for line in text.splitlines(keepends=True):
+        module = re.sub(r"^overlay\((\d+)\)$", lambda m: f"ov{int(m[1]):03d}", line.split("\t")[0])
+        names = {old: new for (m, _at, old), new in started.items() if m == module or held[old] == 1}
+        lines.append(re.sub(r"(?<![\w.])(?:\.p)?__sinit_\w+(?:\.\w+)*", lambda m, names=names: names.get(m[0], m[0]),
+                            new_words(line, renames)))
+    return "".join(lines)
+
+
+def start_up_claims(port: Port) -> dict[str, tuple[str, int, int]]:
+    """The names that the compiler gives the start-up function of a C++ file and its pointer: after the file.
+
+    With the place and the kind, as in ObjectRelocs.start_up. prove() looks whether the object really has them.
+    """
+    if not port.target.endswith(".cpp") or not {".init", ".ctor"} <= port.ranges.keys():
+        return {}
+    file = os.path.basename(port.target)
+    return {f"__sinit_{file}": (".init", 0, STT_FUNC), f".p__sinit_{file}": (".ctor", 0, STT_OBJECT)}
+
+
+def start_up_names(ports: list[Port], region: Region) -> dict[tuple[str, int, str], str]:
+    """Module, address and old name of each start-up symbol that has to follow its file -> its new name.
+
+    These are no words of C, so the map never carries them. They are local: another module can have the same."""
     names = {}
     for port in ports:
-        if port.target.endswith(".cpp") and {".init", ".ctor"} <= port.ranges.keys():
-            for section, prefix in ((".init", "__sinit_"), (".ctor", ".p__sinit_")):
-                old = region.symbol_at.get((port.module, port.ranges[section][0]), "")
-                new = prefix + os.path.basename(port.target)
-                if old.startswith(prefix) and old != new:
-                    names[old] = new
+        for new, (section, _at, _kind) in start_up_claims(port).items():
+            at = port.ranges[section][0]
+            old = region.symbol_at.get((port.module, at), "")
+            if old.startswith(new[:new.index("__sinit_") + len("__sinit_")]) and old != new:
+                names[port.module, at, old] = new
     return names
 
 
@@ -2681,17 +2766,18 @@ def write_plan(root: Path, region: str, modules: set[str], plan: dict) -> Counte
             raise proven_objects.ProvenObjectsError(f"cannot rename approved names: {', '.join(sorted(conflicts))}")
     done: Counter = Counter()
     good: list[Port] = plan["good"]
+    renames, started = plan["renames"], plan.get("started", {})
+    dirs = module_dirs(root, region)
+    symbols = {m: (d / "symbols.txt").read_text(encoding="utf-8") for m, d in dirs.items()} if renames or started else {}
+    named = {m: renamed_symbols(text, renames, {(at, old): new for (module, at, old), new in started.items() if module == m})
+             for m, text in symbols.items()}        # an error here comes before the first change
     kept = {p.target for p in good}
     for unit in {u for p in good for u in p.replaces} - kept:
         (root / unit).unlink(missing_ok=True)
         done["removed"] += 1
-    renames, started = plan["renames"], plan.get("started", {})
-    dirs = module_dirs(root, region)
     if renames or started:
-        for directory in dirs.values():
-            path = directory / "symbols.txt"
-            text = path.read_text(encoding="utf-8")
-            write_text(path, renamed_symbols(text, renames, started))
+        for module, text in named.items():
+            write_text(dirs[module] / "symbols.txt", text)
         for path in (root / "src" / region).rglob("*"):
             if path.suffix in (".c", ".cpp", ".s", ".h"):
                 text = path.read_text(encoding="utf-8")
@@ -2699,7 +2785,7 @@ def write_plan(root: Path, region: str, modules: set[str], plan: dict) -> Counte
                     done["renamed in"] += write_text(path, new)
         objects = root / "config" / region / "proven_objects.txt"
         if planned is None and objects.is_file():
-            write_text(objects, substitute(objects.read_text(encoding="utf-8"), renames | started))
+            write_text(objects, renamed_evidence(objects.read_text(encoding="utf-8"), renames, started, symbols))
     for path, text in (plan["headers"] | plan.get("mended", {})).items():
         if in_modules(path, modules):
             done["headers"] += write_text(root / path, text)
@@ -2831,6 +2917,9 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     if european:
         print("  nothing written: each include above has to reach the region's own header")
+        return 1
+    if plan["unknown"]:
+        print("  nothing written: a header above needs a name that has no proven place in the region")
         return 1
     if args.write:
         print("  written:", dict(write_plan(ROOT, args.version, modules, plan)))
