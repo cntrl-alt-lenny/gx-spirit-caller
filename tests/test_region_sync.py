@@ -908,6 +908,29 @@ class TestPlan(unittest.TestCase):
                 else:
                     self.assertEqual(len(plan["good"]), 1)
 
+    def test_a_staying_file_keeps_a_label_only_if_its_text_names_it(self):
+        """The original reads `second`, 4 bytes into the object that EUR now has in one file."""
+        old, new = "src/usa/main/old.s", "src/usa/main/whole.c"
+        member, inner = "int f(void) { return whole.next; } /* second */", frozenset({"second"})
+        for reader, text, proven, kept in (("read.c", member, inner, False), ("read.c", member, frozenset(), True),
+                                           ("read.c", "int f(void) { return second; }", inner, True),
+                                           ("read.s", "f:\n    .word whole + 4\n", inner, True), (None, "", inner, True)):
+            with self.subTest(reader=reader, text=text, proven=proven), tempfile.TemporaryDirectory() as d:
+                root = Path(d)
+                usa = region("usa", [("f", 0, code(1))], [(BASE + 4, "load", BASE + 12)],
+                             [("whole", BASE + 8), ("second", BASE + 12)])
+                usa.units[old] = ("main", {".data": (BASE + 8, BASE + 16)})
+                (root / old).parent.mkdir(parents=True)
+                (root / old).write_text("whole:\n    .word 0\nsecond:\n    .word 0\n", encoding="utf-8")
+                if reader:
+                    usa.units[f"src/usa/main/{reader}"] = ("main", {".text": (BASE, BASE + 8)})
+                    (root / f"src/usa/main/{reader}").write_text(text, encoding="utf-8")
+                port = rs.Port("src/main/whole.c", "main", 0, new, {".data": (BASE + 8, BASE + 16)},
+                               "Whole whole;\n", defines={"whole"})
+                good = rs.settle(root, [port], usa, {}, proven)
+                self.assertEqual((port.problems, len(good)),
+                                 ([f"nobody would define second inside {new}"], 0) if kept else ([], 1))
+
     def test_plan_needs_both_the_restored_declaration_and_the_renamed_object(self):
         unit = "src/main/read.c"
         line = "extern int cards[2];\n"
