@@ -10,23 +10,20 @@
  * ends and main's duel scene follows; it comes back here, and the list has the difficulty of that
  * puzzle open, with the cursor at the top.
  *
- * The three variables belong to this file: the functions reach the members of gOv010_Puzzles by
- * their distance from the first variable, which mwccarm only does for variables that the file
- * defines. */
-#include "game/ov010_puzzles.h"
-#include "game/ov010_destructors.h"
-#include "game/story_events.h"
-#include "game/system_calls.h"
-#include "game/card_files.h"
+ * C++ like the original: the compiler writes the function that constructs gOv010_Puzzles, that is
+ * its two buttons and the cursor, when the overlay is loaded, and the destructor at the end of the
+ * file. The entry in the list of destructors comes first in memory, and mwccarm reaches the members
+ * of gOv010_Puzzles by their distance from it. */
 #include <nitro/std.h>
 #include <runtime/string_size.h>
 
-/*
- * Duel_RunScene  the duel scene
- * SysWork_GetPartOfDay  the part of the day: 0 to 2
- */
-
-#include "game/ov010_core.h"
+extern "C" {
+#include "game/ov010_puzzles.h"
+#include "game/story_events.h"
+#include "game/system_calls.h"
+#include "game/card_files.h"
+#include "game/puzzle_path.h"
+}
 
 /* The pages, and how one becomes the other. */
 enum {
@@ -56,8 +53,6 @@ typedef struct { u32 ids[DIFFICULTIES]; } TextIds;
 /* SEQ_MA1_1 in sound_data.sdat, then _2 and _3; the number counts the sequences in use. */
 #define MUSIC_MA1 15
 
-#include "game/puzzle_path.h"
-
 static const TileArea titleArea = { 0, 1, 28, 2 };
 static const TextIds difficultyIds = { { TEXT_BEGINNER, TEXT_INTERMEDIATE, TEXT_ADVANCED } };
 static const Ov010BarCells barCells = { {
@@ -69,8 +64,8 @@ static const Ov010ButtonCells returnButtonCells = { { CELL_RETURN, CELL_RETURN_T
 static const Area listArea = { LIST_LEFT, LIST_TOP, 220, LIST_BOTTOM };
 static const Area cursorArea = { 7, LIST_TOP, 224, LIST_BOTTOM };
 /* In the order of ICON_...; the last one is an animation. */
-#define LIST_ICONS(new) \
-    { CELL_BRANCH_OPEN, CELL_BRANCH_CLOSED, CELL_SOLVED, CELL_UNSOLVED, new }
+#define LIST_ICONS(newAnimation) \
+    { CELL_BRANCH_OPEN, CELL_BRANCH_CLOSED, CELL_SOLVED, CELL_UNSOLVED, newAnimation }
 static const u16 listIcons[LANGUAGES][ICONS] = {
     LIST_ICONS(ANIMATION_NEW),
     LIST_ICONS(ANIMATION_NEW),
@@ -80,13 +75,34 @@ static const u16 listIcons[LANGUAGES][ICONS] = {
     LIST_ICONS(ANIMATION_NEW_SPANISH),
 };
 
-DestructorNode gOv010_PuzzlesDestructor = {0};
-Puzzles gOv010_Puzzles = {0};
+Puzzles gOv010_Puzzles;
 /* The final 20 bytes run to the end of the overlay's .bss. Their purpose is unexplained. */
 struct {
     Sprite entries[128];
     unsigned char unexplained[20];
-} gOv010_PuzzleSprites = {0};
+} gOv010_PuzzleSprites;
+
+extern "C" {
+struct SoundEntry;
+
+int GXx_GetMasterBrightness_(volatile u16 *value);
+
+int Ov010_GetPuzzleScrollMax(void);
+int Ov010_TogglePuzzleBranch(int row, int id);
+int Ov010_CountShownPuzzles(Tree *tree, int last);
+int Ov010_GetPuzzleDifficulty(int id);
+char *Ov010_GetPuzzleRow(int id, int *newIcon, int *stateIcon);
+void Ov010_OnPuzzleTouched(int id, ScrollBarArea *row);
+struct SoundEntry *Ov010_OnPuzzleScrolled(void);
+void Ov010_OnPuzzleReturn(int state);
+void Ov010_OnPuzzleStart(int state);
+int Ov010_UpdatePuzzleList(Sprite **out);
+int Ov010_ReadPuzzleListKeys(void);
+int Ov010_UpdateStartButton(Sprite **out);
+int Ov010_ReadPuzzlePageKeys(void);
+int Ov010_ClosePuzzleWindow(int time);
+int Ov010_OpenPuzzleWindow(int time);
+}
 
 /* How far the list scrolls: the part that does not fit, rounded up to whole rows. */
 int Ov010_GetPuzzleScrollMax(void) {
@@ -232,7 +248,6 @@ void Ov010_OnPuzzleTouched(int id, ScrollBarArea *row) {
     PLAY_SOUND(SOUND_CURSOR);
 }
 
-struct SoundEntry;
 struct SoundEntry *Ov010_OnPuzzleScrolled(void) {
     return PLAY_SOUND(SOUND_CURSOR);
 }
@@ -546,7 +561,7 @@ int Ov010_InitPuzzles(void) {
             puzzles->textOffsets[i] = size;
             size = (size + Strlen(GameText_Get(i + FIRST_TEXT)) + 4) & ~3;
         }
-        puzzles->texts = Memory_AllocForGroup(size, 4, 0);
+        puzzles->texts = (char *)Memory_AllocForGroup(size, 4, 0);
         Fill32(0, puzzles->texts, size);
         ids = difficultyIds;
         size = 0;
@@ -554,7 +569,7 @@ int Ov010_InitPuzzles(void) {
             puzzles->difficultyOffsets[i] = size;
             size = (size + Strlen(GameText_Get(ids.ids[i])) + 4) & ~3;
         }
-        puzzles->difficulties = Memory_AllocForGroup(size, 4, 0);
+        puzzles->difficulties = (char *)Memory_AllocForGroup(size, 4, 0);
         Fill32(0, puzzles->difficulties, size);
         for (i = 0; i < TEXTS; i++) {
             STD_CopyString(puzzles->texts + puzzles->textOffsets[i],
@@ -748,7 +763,7 @@ int Ov010_UpdatePuzzles(void) {
             Ov005_GetItemGroup(puzzles->tree, id);
             Ov005_GetItemGroup(gOv010_Puzzles.tree, id);
             text = puzzles->texts + puzzles->textOffsets[name - FIRST_TEXT];
-            vram = Vram_GetSubBg0TileBase();
+            vram = (char *)Vram_GetSubBg0TileBase();
             Text_GetWidth(text, 14);
             Ov010_ClearTiles(SUB_BG0, 0, 0x400);
             Ov010_ClearMap(SUB_BG0);
@@ -777,7 +792,7 @@ int Ov010_UpdatePuzzles(void) {
         while (Ov010_OpenPuzzleWindow(ONE_FRAME) == 0) {
         }
         if (Text_UpdateTyping(&gTextState) == 1) {
-            char *vram = Vram_GetSubBg0TileBase();
+            char *vram = (char *)Vram_GetSubBg0TileBase();
             char *text;
             int x;
 
@@ -987,12 +1002,4 @@ int Ov010_FinishPuzzles(void) {
     Memory_FreeBlock(puzzles->texts);
     Memory_FreeBlock(puzzles->difficulties);
     return 1;
-}
-
-/* Does nothing, as the three destructors are empty. */
-Puzzles *Ov010_DestructPuzzles(Puzzles *puzzles) {
-    Ov010_DestructCursor(&puzzles->cursor);
-    Ov010_DestructButton(&puzzles->startButton);
-    Ov010_DestructButton(&puzzles->returnButton);
-    return puzzles;
 }

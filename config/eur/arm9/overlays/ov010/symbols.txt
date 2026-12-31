@@ -13,8 +13,8 @@ Ov010_PlaceScrollBarPart kind:function(arm,size=0xe4) addr:0x021b2514
 Ov010_SetScrollBarCells kind:function(arm,size=0x38) addr:0x021b25f8
 Ov010_UpdateScrollBar kind:function(arm,size=0x1a8) addr:0x021b2630
 Ov010_AddButtonSprite kind:function(arm,size=0x84) addr:0x021b27d8
-Ov010_ConstructButton kind:function(arm,size=0x4) addr:0x021b285c
-Ov010_DestructButton kind:function(arm,size=0x4) addr:0x021b2860
+_ZN11TouchButtonC1Ev kind:function(arm,size=0x4) addr:0x021b285c
+_ZN11TouchButtonD1Ev kind:function(arm,size=0x4) addr:0x021b2860
 Ov010_ClearButton kind:function(arm,size=0x18) addr:0x021b2864
 Ov010_SetButtonCallback kind:function(arm,size=0xc) addr:0x021b287c
 Ov010_SetButtonKind kind:function(arm,size=0x8) addr:0x021b2888
@@ -36,8 +36,8 @@ Ov010_LoadSpriteGraphics kind:function(arm,size=0x88) addr:0x021b34dc
 Ov010_LoadSpriteBanks kind:function(arm,size=0x40) addr:0x021b3564
 Ov010_FreeSpriteBanks kind:function(arm,size=0x40) addr:0x021b35a4
 Ov010_WriteMap kind:function(arm,size=0x78) addr:0x021b35e4
-Ov010_ConstructCursor kind:function(arm,size=0x4) addr:0x021b365c
-Ov010_DestructCursor kind:function(arm,size=0x4) addr:0x021b3660
+_ZN6CursorC1Ev kind:function(arm,size=0x4) addr:0x021b365c
+_ZN6CursorD1Ev kind:function(arm,size=0x4) addr:0x021b3660
 Ov010_InitCursor kind:function(arm,size=0x80) addr:0x021b3664
 Ov010_SetCursorArea kind:function(arm,size=0x50) addr:0x021b36e4
 Ov010_SetCursorRange kind:function(arm,size=0x40) addr:0x021b3734
@@ -79,7 +79,7 @@ Ov010_FadeTutorialIn kind:function(arm,size=0x14c) addr:0x021b5c3c
 Ov010_UpdateTutorial kind:function(arm,size=0x78c) addr:0x021b5d88
 Ov010_FadeTutorialOut kind:function(arm,size=0xd0) addr:0x021b6514
 Ov010_FinishTutorial kind:function(arm,size=0x208) addr:0x021b65e4
-Ov010_DestructTutorial kind:function(arm,size=0x28) addr:0x021b67ec
+_ZN8TutorialD1Ev kind:function(arm,size=0x28) addr:0x021b67ec
 Ov010_GetPuzzleScrollMax kind:function(arm,size=0x54) addr:0x021b6814
 Ov010_TogglePuzzleBranch kind:function(arm,size=0xb4) addr:0x021b6868
 Ov010_CountShownPuzzles kind:function(arm,size=0x98) addr:0x021b691c
@@ -101,7 +101,7 @@ Ov010_FadePuzzlesIn kind:function(arm,size=0x14c) addr:0x021b7d60
 Ov010_UpdatePuzzles kind:function(arm,size=0x668) addr:0x021b7eac
 Ov010_FadePuzzlesOut kind:function(arm,size=0xf4) addr:0x021b8514
 Ov010_FinishPuzzles kind:function(arm,size=0x240) addr:0x021b8608
-Ov010_DestructPuzzles kind:function(arm,size=0x28) addr:0x021b8848
+_ZN7PuzzlesD1Ev kind:function(arm,size=0x28) addr:0x021b8848
 data_ov010_021b8870 kind:data(any) addr:0x021b8870
 data_ov010_021b889c kind:data(any) addr:0x021b889c
 data_ov010_021b88c0 kind:data(any) addr:0x021b88c0
@@ -110,11 +110,11 @@ data_ov010_021b8908 kind:data(any) addr:0x021b8908
 data_ov010_021b8928 kind:data(any) addr:0x021b8928
 data_ov010_021b8940 kind:data(any) addr:0x021b8940
 __sinit_ov010_021b897c kind:function(arm,size=0x2c) addr:0x021b897c
-__sinit_ov010_021b89a8 kind:function(arm,size=0x48) addr:0x021b89a8
-__sinit_ov010_021b89f0 kind:function(arm,size=0x48) addr:0x021b89f0
+__sinit_ov010_tutorial_scene.cpp kind:function(arm,size=0x48) addr:0x021b89a8 local
+__sinit_ov010_puzzle_scene.cpp kind:function(arm,size=0x48) addr:0x021b89f0 local
 .p__sinit_ov010_021b897c kind:data(word) addr:0x021b8a38
-.p__sinit_ov010_021b89a8 kind:data(word) addr:0x021b8a3c
-.p__sinit_ov010_021b89f0 kind:data(word) addr:0x021b8a40
+.p__sinit_ov010_tutorial_scene.cpp kind:data(word) addr:0x021b8a3c local
+.p__sinit_ov010_puzzle_scene.cpp kind:data(word) addr:0x021b8a40 local
 gOv010_SpriteFiles kind:data(any) addr:0x021b8a60
 gOv010_BackgroundFiles kind:data(any) addr:0x021b8a70
 gOv010_PathMailUe kind:data(any) addr:0x021b8a88

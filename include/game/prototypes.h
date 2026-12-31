@@ -3840,8 +3840,6 @@ extern int Ov010_GetScrollMin(struct RangeScrollBar *bar);
 extern int Ov010_GetScrollMax(struct RangeScrollBar *bar);
 extern int Ov010_CanScroll(struct RangeScrollBar *bar);
 extern void Ov010_SetScrollBarCells(struct RangeScrollBar *bar, CellBank *cellBank, u16 *cells);
-extern void Ov010_ConstructButton(struct TouchButton *button);
-extern void Ov010_DestructButton(struct TouchButton *button);
 extern void Ov010_ClearButton(struct TouchButton *button);
 extern void Ov010_SetButtonCallback(struct TouchButton *button, void (*callback)(int state),
         int callWhen);
@@ -3861,8 +3859,6 @@ extern void Ov010_LoadSpriteBanks(void **animationFile, void **cellFile,
         struct AnimationBank **animationBank, CellBank **cellBank);
 extern void Ov010_FreeSpriteBanks(void **animationFile, void **cellFile,
         struct AnimationBank **animationBank, CellBank **cellBank);
-extern void Ov010_ConstructCursor(struct Cursor *cursor);
-extern void Ov010_DestructCursor(struct Cursor *cursor);
 extern void Ov010_InitCursor(struct Cursor *cursor, struct AnimationBank *animationBank,
         CellBank *cellBank);
 typedef struct ScrollBarArea Area;
@@ -3883,8 +3879,6 @@ extern void Ov010_MakeTutorialPath(char *path, int file);
 extern void Ov010_OnTutorialReturn(int state);
 extern void Ov010_OnTutorialCardPage(int state);
 extern struct SoundEntry *Ov010_OnTutorialScrolled(void);
-struct Tutorial;
-extern struct Tutorial *Ov010_DestructTutorial(struct Tutorial *tutorial);
 extern int Ov010_GetPuzzleScrollMax(void);
 extern int Ov010_TogglePuzzleBranch(int row, int id);
 extern int Ov010_CountShownPuzzles(struct Tree *tree, int last);
@@ -3893,8 +3887,6 @@ extern struct SoundEntry *Ov010_OnPuzzleScrolled(void);
 extern void Ov010_OnPuzzleReturn(int state);
 extern void Ov010_OnPuzzleStart(int state);
 extern int Ov010_UpdateStartButton(struct Sprite **out);
-struct Puzzles;
-extern struct Puzzles *Ov010_DestructPuzzles(struct Puzzles *puzzles);
 extern void Ov011_ShowWindow(void);
 extern void Ov011_HideWindow(void);
 extern void Ov011_ResetWindow(void);
@@ -4006,7 +3998,6 @@ extern void Ov011_GetPathTile(struct RouteFinder *finder, int index, int *x, int
 extern void Ov011_LoadWalkGrid(int width, int height, char *path);
 extern void Ov011_SetWalkGridBlockedColours(int blocked);
 extern void Ov011_FreeWalkGrid(void);
-extern struct WalkGrid *Ov011_DestructGrid(struct WalkGrid *grid);
 extern void Ov012_FadeOut(int white);
 extern void Ov012_LoadHitMap(void);
 extern void Ov012_FreeHitMap(void);

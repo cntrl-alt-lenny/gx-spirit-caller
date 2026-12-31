@@ -1,16 +1,21 @@
 /* The grid of the ground on which the player walks, and the search for a path over it. The search
  * itself is in overlay 0, Ov000_SearchRoute; it calls the functions from Ov011_GetSearch to
- * Ov011_IsSearchStopped. */
-#include "game/ov011_core.h"
-#include "game/destructor.h"
+ * Ov011_IsSearchStopped.
+ *
+ * C++ like the original: the compiler writes the function that constructs gOv011_WalkGrid when the
+ * overlay is loaded and registers its destructor. */
 #include <nitro/mi.h>
 
-static inline void freeTiles(WalkGrid *grid) {
-    if (grid->tiles) {
-        Memory_FreeBlock(grid->tiles);
-        grid->tiles = 0;
-    }
+extern "C" {
+#include "game/ov011_core.h"
+
+void Ov011_InitGrid(WalkGrid *grid, u32 width, u32 height);
+void Ov011_SetBlockedColours(WalkGrid *grid, u32 blocked);
+void Ov011_AddGridTiles(WalkGrid *grid, char *path);
+int Ov011_GetDistance(RoutePosition a, RoutePosition b);
 }
+
+WalkGrid gOv011_WalkGrid;
 
 static inline void clearTiles(WalkGrid *grid) {
     if (grid->tiles) {
@@ -23,10 +28,10 @@ static inline void clearTiles(WalkGrid *grid) {
 void Ov011_InitGrid(WalkGrid *grid, u32 width, u32 height) {
     u32 capacity;
 
-    freeTiles(grid);
-    freeTiles(grid);
+    grid->freeTiles();
+    grid->freeTiles();
     capacity = width * height;
-    grid->tiles = Memory_AllocForGroup(capacity * sizeof(GridTile), 4, 0);
+    grid->tiles = (GridTile *)Memory_AllocForGroup(capacity * sizeof(GridTile), 4, 0);
     grid->capacity = capacity;
     grid->count = 0;
     clearTiles(grid);
@@ -53,13 +58,13 @@ void Ov011_SetBlockedColours(WalkGrid *grid, u32 blocked) {
 
 /* Reads the tiles out of the map of a background file: the number of each tile is its colour. */
 void Ov011_AddGridTiles(WalkGrid *grid, char *path) {
-    void *file;
+    GraphicsFile *file;
     u32 i;
     u16 *next;
     GridTile tile;
 
-    file = File_Load(path, 4, 0);
-    next = GraphicsFile_GetMap(file);
+    file = (GraphicsFile *)File_Load(path, 4, 0);
+    next = (u16 *)GraphicsFile_GetMap(file);
     for (i = 0; i < grid->width * grid->height; i++) {
         tile.colour = *next & 0x3ff;
         if (grid->count >= grid->capacity) {
@@ -68,7 +73,7 @@ void Ov011_AddGridTiles(WalkGrid *grid, char *path) {
             int size = capacity * sizeof(GridTile);
 
             old = grid->tiles;
-            grid->tiles = Memory_AllocForGroup(size, 4, 0);
+            grid->tiles = (GridTile *)Memory_AllocForGroup(size, 4, 0);
             Fill32(0, grid->tiles, size);
             Copy32(old, grid->tiles, grid->capacity * sizeof(GridTile));
             Memory_FreeBlock(old);
@@ -89,13 +94,23 @@ RouteSearch *Ov011_GetSearch(RouteFinder *finder, RoutePosition goal) {
     return &finder->search;
 }
 
+static inline void setTile(RouteTile *dest, RouteTile tile) {
+    dest->x = tile.x;
+    dest->y = tile.y;
+}
+
 /* The tile of a point. */
 void Ov011_GetTile(RouteTile *tile, RoutePosition point) {
-    RouteTile result;
+    /* By halves, as the original copies it; see Ov000_IsGoal. */
+    union {
+        RouteTile tile;
+        u16 halves[2];
+    } result;
 
-    result.x = point.x >> 16;
-    result.y = point.y >> 16;
-    *tile = result;
+    result.tile.x = point.x >> 16;
+    result.tile.y = point.y >> 16;
+    tile->x = result.halves[0];
+    tile->y = result.halves[1];
 }
 
 int Ov011_GetDistance(RoutePosition a, RoutePosition b) {
@@ -139,7 +154,6 @@ int Ov011_GetStepCost(RouteTile *to, RouteTile *from, RoutePosition goal) {
 
 static inline void addNeighbour(RouteNeighbours *list, const RouteNeighbour *neighbour) {
     RouteNeighbour *next;
-    RouteTile tile;
 
     if (list->count >= list->capacity) {
         int size;
@@ -148,16 +162,14 @@ static inline void addNeighbour(RouteNeighbours *list, const RouteNeighbour *nei
 
         size = capacity * sizeof(RouteNeighbour);
         old = list->neighbours;
-        list->neighbours = Memory_AllocForGroup(size, 4, 0);
+        list->neighbours = (RouteNeighbour *)Memory_AllocForGroup(size, 4, 0);
         Fill32(0, list->neighbours, size);
         Copy32(old, list->neighbours, list->capacity * sizeof(RouteNeighbour));
         Memory_FreeBlock(old);
         list->capacity = capacity;
     }
     next = &list->neighbours[list->count];
-    tile = neighbour->tile;
-    next->tile.x = tile.x;
-    next->tile.y = tile.y;
+    setTile(&next->tile, neighbour->tile);
     next->unk4 = neighbour->unk4;
     next->unk8 = neighbour->unk8;
     list->count++;
@@ -183,7 +195,7 @@ int Ov011_GetFreeNeighbours(RouteFinder *finder, RouteTile *tile, RouteNeighbour
         Memory_FreeBlock(list->neighbours);
         list->neighbours = 0;
     }
-    list->neighbours = Memory_AllocForGroup(8 * sizeof(RouteNeighbour), 4, 0);
+    list->neighbours = (RouteNeighbour *)Memory_AllocForGroup(8 * sizeof(RouteNeighbour), 4, 0);
     list->capacity = 8;
     list->count = 0;
     if (list->neighbours) {
@@ -227,7 +239,7 @@ int Ov011_IsSearchStopped(void) {
 }
 
 void Ov011_CreatePathFinder(RouteFinder **finder) {
-    RouteFinder *created = Memory_AllocForGroup(sizeof(RouteFinder), 4, 0);
+    RouteFinder *created = (RouteFinder *)Memory_AllocForGroup(sizeof(RouteFinder), 4, 0);
 
     Ov000_InitRouteFinder(created);
     *finder = created;
@@ -296,21 +308,14 @@ void Ov011_SetWalkGridBlockedColours(int blocked) {
     Ov011_SetBlockedColours(&gOv011_WalkGrid, blocked);
 }
 
-/* The object that removes gOv011_WalkGrid at the end, and the grid behind it. The original uses the
- * address of the first one here. */
-extern struct {
-    DestructorNode chain;
-    WalkGrid grid;
-} gOv011_WalkGridDestructor;
-
 void Ov011_FreeWalkGrid(void) {
-    GridTile *tiles = gOv011_WalkGridDestructor.grid.tiles;
+    GridTile *tiles = gOv011_WalkGrid.tiles;
 
     if (tiles == 0) {
         return;
     }
     Memory_FreeBlock(tiles);
-    gOv011_WalkGridDestructor.grid.tiles = 0;
+    gOv011_WalkGrid.tiles = 0;
 }
 
 /* The random number generator of the OS library. max: 0 for all numbers. */
@@ -348,11 +353,4 @@ void Ov011_GetRandomFreeTile(int *x, int *y) {
     }
     *x = tileX + 2;
     *y = tileY + 2;
-}
-
-/* The destructor of the grid. */
-WalkGrid *Ov011_DestructGrid(WalkGrid *grid) {
-    freeTiles(grid);
-    freeTiles(grid);
-    return grid;
 }

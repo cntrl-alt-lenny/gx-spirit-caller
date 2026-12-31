@@ -1,18 +1,3 @@
-#include "game/display_sort.h"
-#include "game/ov010_tutorial.h"
-#include "game/ov010_destructors.h"
-#include "game/text_place.h"
-#include "game/puzzle_path.h"
-#include "game/runtime_string.h"
-#include "game/vram_banks.h"
-#include "game/data_strings.h"
-
-/*
- * File_Read  reads from a file
- * Vram_BeginSubBgPaletteLoad  call before GXS_LoadBGExtPltt
- * Vram_EndSubBgPaletteLoad  call afterwards
- */
-
 /* The tutorial: the list of its texts, the chosen text, and the way between them.
  *
  * /DataRoom/tutotree.bin has the items of the list. The group of an item holds two numbers. The
@@ -27,15 +12,25 @@
  * come into view are copied to video memory. The list and the text fade into each other, with a
  * mosaic that gets coarser and finer again.
  *
- * The four variables belong to this file: the functions reach the members of gOv010_Tutorial by
- * their distance from the first variable, which mwccarm only does for variables that the file
- * defines. */
+ * C++ like the original: the compiler writes the function that constructs gOv010_Tutorial, that is
+ * its two buttons and the cursor, when the overlay is loaded, and the destructor at the end of the
+ * file. The entry in the list of destructors comes first in memory, and mwccarm reaches the members
+ * of gOv010_Tutorial by their distance from it. */
 #include <nitro/fs.h>
 #include <nitro/os_cache.h>
 #include <nitro/std.h>
 #include <runtime/string_size.h>
 
-#include "game/ov010_core.h"
+extern "C" {
+#include "game/display_sort.h"
+#include "game/ov010_tutorial.h"
+#include "game/text_place.h"
+#include "game/puzzle_path.h"
+#include "game/runtime_string.h"
+#include "game/vram_banks.h"
+#include "game/data_strings.h"
+#include "game/fs_file.h"
+}
 
 /* The open text as a picture with 256 colours. */
 #define TEXT_WIDTH 26               /* tiles */
@@ -46,19 +41,14 @@ enum {
     PAGE_LIST_COMES = 1, PAGE_LIST, PAGE_LIST_GOES, PAGE_TEXT_COMES, PAGE_TEXT, PAGE_TEXT_GOES
 };
 
-                        /* what BGCNT holds */
-
 typedef struct {
     u16 pairs[32];                  /* the last and the first colour of a palette for texts */
 } TextColours;
-
-/* What the beginning of a text's buffer holds before the text itself: a part of its index row. */
 
 /* The index file: 16 bytes for each text, the place of its name and the place of itself. */
 #define INDEX_ROW 16
 enum { KIND_NAME, KIND_TEXT };
 
-#include "game/fs_file.h"
 typedef FsFile File;
 
 /* Texts of the game that are headings. */
@@ -70,15 +60,15 @@ typedef FsFile File;
 #define BLEND_TOTAL 16              /* the weight of a layer and the one behind it together */
 #define MAX_MOSAIC 15
 
-static const TileArea titleArea = { 0, 1, 28, 2 };
+static const Area listArea = { LIST_LEFT, LIST_TOP, 220, LIST_BOTTOM };
 static const Ov010BarCells barCells = { {
     CELL_BAR_BACK, CELL_BAR_BACK_TOUCHED, CELL_BAR_ON, CELL_BAR_ON_TOUCHED, CELL_BAR_THUMB,
     CELL_BAR_THUMB_TOUCHED,
 } };
 static const Ov010ButtonCells cardButtonCells = { { CELL_CARD_PAGE, CELL_CARD_PAGE_TOUCHED } };
 static const Ov010ButtonCells returnButtonCells = { { CELL_RETURN, CELL_RETURN_TOUCHED } };
-static const Area listArea = { LIST_LEFT, LIST_TOP, 220, LIST_BOTTOM };
 static const Area cursorArea = { 7, LIST_TOP, 224, LIST_BOTTOM };
+static const TileArea titleArea = { 0, 1, 28, 2 };
 /* In the order of ICON_...; the last one is an animation. */
 static const u16 listIcons[LANGUAGES][ICONS] = {
     { CELL_BRANCH_OPEN, CELL_BRANCH_CLOSED, ANIMATION_NEW },
@@ -95,12 +85,33 @@ static const TextColours textColours = { {
     0x7c1f, 0x1084, 0x319f, 0x210a, 0x7e10, 0x2000, 0x7fff, 0x1084,
 } };
 
-DestructorNode gOv010_TutorialDestructor = {0};
-int gOv010_HeadingOffsets[HEADINGS] = {0};
-Tutorial gOv010_Tutorial = {0};
-Sprite gOv010_TutorialSprites[128] = {0};
+int gOv010_HeadingOffsets[HEADINGS];
+Tutorial gOv010_Tutorial;
+Sprite gOv010_TutorialSprites[128];
 
-extern char *Ov010_GetTutorialRow(int itemIndex, int *newIcon, int *branchIcon);
+extern "C" {
+struct SoundEntry;
+
+int GXx_GetMasterBrightness_(volatile u16 *value);
+
+int Ov010_GetTutorialScrollMax(void);
+int Ov010_ToggleTutorialBranch(int row, int itemIndex);
+void Ov010_MakeTutorialPath(char *path, int file);
+int Ov010_GetTutorialTextSize(int kind, int row);
+int Ov010_ReadTutorialText(int kind, TextPlace *dest, int row);
+void Ov010_OpenTutorialPage(int itemIndex, char **tiles);
+void Ov010_OnTutorialReturn(int state);
+void Ov010_OnTutorialCardPage(int state);
+void Ov010_OnTutorialTouched(int itemIndex, ScrollBarArea *row);
+struct SoundEntry *Ov010_OnTutorialScrolled(void);
+char *Ov010_GetTutorialRow(int itemIndex, int *newIcon, int *branchIcon);
+int Ov010_UpdateTutorialList(Sprite **out);
+int Ov010_ReadTutorialListKeys(void);
+int Ov010_UpdateTutorialPage(Sprite **out);
+int Ov010_ReadTutorialPageKeys(void);
+int Ov010_BlendTutorialOut(int time);
+int Ov010_BlendTutorialIn(int time);
+}
 
 /* How far the list scrolls: the part that does not fit, rounded up to whole rows. */
 int Ov010_GetTutorialScrollMax(void) {
@@ -226,9 +237,9 @@ void Ov010_OpenTutorialPage(int itemIndex, char **tiles) {
     u16 count, tile;
 
     row = (u16)(Ov005_GetItemGroup(gOv010_Tutorial.tree, itemIndex) >> 16);
-    vram = Vram_GetSubBg0TileBase();
+    vram = (char *)Vram_GetSubBg0TileBase();
     name = Ov010_GetTutorialRow(itemIndex, 0, 0);
-    text = Memory_AllocForGroup(Ov010_GetTutorialTextSize(KIND_TEXT, row), 4, 0);
+    text = (char *)Memory_AllocForGroup(Ov010_GetTutorialTextSize(KIND_TEXT, row), 4, 0);
     picture->width = TEXT_WIDTH;
     Ov010_ReadTutorialText(KIND_TEXT, (TextPlace *)text, row);
 
@@ -242,7 +253,7 @@ void Ov010_OpenTutorialPage(int itemIndex, char **tiles) {
     picture->height = (y + 19) >> 3;
     freePicture(picture);
     size = picture->width * picture->height * TILE_SIZE_256;
-    *tiles = Memory_AllocForGroup(size, 4, 0);
+    *tiles = (char *)Memory_AllocForGroup(size, 4, 0);
     Fill32(0, *tiles, size);
 
     Text_InitArea(&gTextState, picture->width, picture->height);
@@ -322,7 +333,6 @@ void Ov010_OnTutorialTouched(int itemIndex, ScrollBarArea *row) {
     PLAY_SOUND(SOUND_CURSOR);
 }
 
-struct SoundEntry;
 struct SoundEntry *Ov010_OnTutorialScrolled(void) {
     return PLAY_SOUND(SOUND_CURSOR);
 }
@@ -525,7 +535,7 @@ int Ov010_UpdateTutorialPage(Sprite **out) {
             slot = (u32)ROW & 31;
             if (ROW != picture->rows[slot]) {
                 tiles = picture->tiles;
-                vram = Vram_GetSubBg0TileBase();
+                vram = (char *)Vram_GetSubBg0TileBase();
                 Copy32(tiles + (picture->width * ROW << 6),
                     vram + ((picture->width * (ROW & 31) << 6) + TILE_SIZE_256),
                     picture->width << 6);
@@ -710,7 +720,6 @@ int Ov010_InitTutorial(void) {
     u16 palette[16];
     TextColours colours;
     u32 shown[8], read[8];
-    Area area;
     int oldChannel;
     Tutorial *tutorial = &gOv010_Tutorial;
     Save *save = &gSave;
@@ -756,7 +765,7 @@ int Ov010_InitTutorial(void) {
     Ov010_ClearButton(&tutorial->cardButton);
     tutorial->list = &gOv005_TreeList;
     tutorial->tree = &gOv005_Tree;
-    area = listArea;
+    Area area = listArea;
     Ov005_ClearGlobalTreeAndResetFields(tutorial->tree);
     Ov005_LoadTree(tutorial->tree, gTutorialTreePath); /* "/DataRoom/tutotree.bin" */
     Tutorial_ListShown(shown, read);
@@ -782,16 +791,16 @@ int Ov010_InitTutorial(void) {
         gOv010_HeadingOffsets[i] = headingsSize;
         headingsSize = (headingsSize + Strlen(GameText_Get(i + FIRST_HEADING)) + 4) & ~3;
     }
-    tutorial->nameOffsets = Memory_AllocForGroup((last + 1) * 4, 4, 0);
+    tutorial->nameOffsets = (int *)Memory_AllocForGroup((last + 1) * 4, 4, 0);
     Fill32(0, tutorial->nameOffsets, last * 4);
     namesSize = 0;
     for (i = 0; i <= last; i++) {
         tutorial->nameOffsets[i] = namesSize;
         namesSize = (namesSize + Ov010_GetTutorialTextSize(KIND_NAME, i) + 4) & ~3;
     }
-    tutorial->headings = Memory_AllocForGroup(headingsSize, 4, 0);
+    tutorial->headings = (char *)Memory_AllocForGroup(headingsSize, 4, 0);
     Fill32(0, tutorial->headings, headingsSize);
-    tutorial->names = Memory_AllocForGroup(namesSize, 4, 0);
+    tutorial->names = (char *)Memory_AllocForGroup(namesSize, 4, 0);
     Fill32(0, tutorial->names, namesSize);
     for (i = 0; i < HEADINGS; i++) {
         STD_CopyString(tutorial->headings + gOv010_HeadingOffsets[i],
@@ -937,7 +946,7 @@ static inline void startFade(int length) {
     gOv010_Tutorial.fade = gOv010_Tutorial.fadeLength = length;
 }
 
-static inline volatile Ov010BgControl getSubBg0Control(void) {
+static inline Ov010BgControl getSubBg0Control(void) {
     return *(volatile Ov010BgControl *)&REG_DB_BG0CNT;
 }
 
@@ -1226,12 +1235,4 @@ int Ov010_FinishTutorial(void) {
     Memory_FreeBlock(tutorial->names);
     Memory_FreeBlock(tutorial->nameOffsets);
     return 1;
-}
-
-/* Does nothing, as the three destructors are empty. */
-Tutorial *Ov010_DestructTutorial(Tutorial *tutorial) {
-    Ov010_DestructCursor(&tutorial->cursor);
-    Ov010_DestructButton(&tutorial->cardButton);
-    Ov010_DestructButton(&tutorial->returnButton);
-    return tutorial;
 }
