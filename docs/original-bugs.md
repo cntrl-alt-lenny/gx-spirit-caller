@@ -68,7 +68,7 @@ retain its own unaffected layers. Main-screen sprites might flash briefly
 before the graphics reload.
 
 **12. Route cost mixes tiles and pixels.** [`Ov000_SearchRoute`](../src/overlay000/Ov000_SearchRoute.c) converts the
-goal for its initial estimate, then passes the pixel goal to [`Ov011_GetStepCost`](../src/overlay011/ov011_walk_grid.c),
+goal for its initial estimate, then passes the pixel goal to [`Ov011_GetStepCost`](../src/overlay011/ov011_grid.cpp),
 which compares it with tile positions. Pixel 160 is near tile 10. The search
 may visit tiles in a different order. A longer walk does not follow from this alone.
 
@@ -383,7 +383,7 @@ is not told when the stylus is lifted while a button is held, so the next touch 
 ([`Ov005_UpdateScrollBar`](../src/overlay005/Ov005_UpdateScrollBar.c)). After the cards of a recipe have been
 shown, "Change Deck Name" ends in the list of recipes instead of the menu (`Ov006_CloseDeckEditRecipePage` in
 [`ov006_deck_edit.c`](../src/overlay006/ov006_deck_edit.c)). In the tutorials, a tap on the return button while
-the pictures fade repeats its sound in every frame ([`ov010_tutorial.c`](../src/overlay010/ov010_tutorial.c)).
+the pictures fade repeats its sound in every frame ([`ov010_tutorial_scene.cpp`](../src/overlay010/ov010_tutorial_scene.cpp)).
 
 **112. Two interrupted saves can block all later ones.** The game has eight places and writes each save twice,
 with a number that goes up. [`Save_CheckBackup`](../src/main/Save_CheckBackup.c) takes the last place with the
@@ -798,13 +798,13 @@ counts. Nothing in this step reads a button, so only switching the console off h
 a second.
 
 **182. The puzzle list opens the wrong row.** A tap is read again when the list has closed
-([`Ov010_OnPuzzleTouched`](../src/overlay010/ov010_puzzles.c)). If the player scrolls up from the top row and
+([`Ov010_OnPuzzleTouched`](../src/overlay010/ov010_puzzle_scene.cpp)). If the player scrolls up from the top row and
 taps that row within the eight frames of the movement, the puzzle above it opens. If that row is the heading of
 a difficulty, the page looks for a text far in front of its table and gets an address outside the memory. A
 garbled page or a freeze is likely, but was not proved.
 
 **183. A puzzle that starts by itself.** Leaving a puzzle and touching OK within the next quarter of a second
-sets `flags.start` in [`Ov010_UpdateStartButton`](../src/overlay010/ov010_puzzles.c). Only a new visit to the
+sets `flags.start` in [`Ov010_UpdateStartButton`](../src/overlay010/ov010_puzzle_scene.cpp). Only a new visit to the
 list clears it. The next puzzle that is opened starts at once.
 
 **184. The Walk button refuses for no reason.** While the D-pad moves the ring on the map, a counter keeps the
@@ -1104,7 +1104,7 @@ monsters in the Graveyard before the discard, although discarded ones count late
 - **23. Drillroid.** [`Ov002_StartDamageStep`](../src/overlay002/Ov002_StartDamageStep.c) flips the defender before testing Drillroid's effect.
 - **24. Shop sprites.** [`Ov008_FinishPackShop`](../src/overlay008/Ov008_FinishPackShop.c) frees allocation groups, including the set skipped by [`Ov008_FreeSprites`](../src/overlay008/Ov008_FreeSprites.c).
 - **25. Credits.** [`Ov021_FreeTexts`](../src/overlay021/Ov021_FreeTexts.c) reclaims the group containing the list from [`Ov021_InitPairGame`](../src/overlay021/Ov021_InitPairGame.c).
-- **26. Walking grid.** [`Ov011_InitGrid`](../src/overlay011/ov011_walk_grid.c) clears the pointer on the first release, making the second harmless.
+- **26. Walking grid.** [`Ov011_InitGrid`](../src/overlay011/ov011_grid.cpp) clears the pointer on the first release, making the second harmless.
 - **27. Shop cursor.** [`Ov008_UpdatePackList`](../src/overlay008/Ov008_UpdatePackList.c) adds `0xffff` to a nonzero column. The eight-bit field drops the carry, moving left one place.
 - **28. Named ally.** All three table IDs using [`Ov002_CanActivateSummonWithNamedAlly`](../src/overlay002/Ov002_CanActivateSummonWithNamedAlly.c) supply the required value when read.
 - **29. Weaker summon.** [`Ov002_AiPickMonsterToSummonOrSet`](../src/overlay002/Ov002_AiPickMonsterToSummonOrSet.c) allows a later qualifying card to win. It need not maximise power.

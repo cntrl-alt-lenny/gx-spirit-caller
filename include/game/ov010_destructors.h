@@ -5,7 +5,5 @@
 #include "destructor.h"
 
 extern DestructorNode gOv010_ScrollBarDestructor;
-extern DestructorNode gOv010_TutorialDestructor;
-extern DestructorNode gOv010_PuzzlesDestructor;
 
 #endif
