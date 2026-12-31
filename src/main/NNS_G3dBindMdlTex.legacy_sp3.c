@@ -11,13 +11,13 @@ int NNS_G3dBindMdlTex(G3dModel *model, G3dTex *tex) {
 
     for (i = 0; i < dict->entryCount; i++) {
         G3dDictEntries *entries = (G3dDictEntries *)((char *)dict + dict->entriesOffset);
-        void *data = NNS_G3dGetResDataByName(&tex->texDict,
-            (G3dResName *)((char *)entries + entries->namesOffset + i * sizeof(G3dResName)));
+        G3dResName *names = (G3dResName *)((char *)entries + entries->namesOffset);
+        void *data = NNS_G3dGetResDataByName(&tex->texDict, &names[i]);
 
         if (data != 0) {
             unsigned short offset = dict->entriesOffset;
-            unsigned short entrySize = *(unsigned short *)((char *)dict + offset);
-            G3dBindList *list = (G3dBindList *)((char *)dict + offset + 4 + entrySize * i);
+            G3dDictEntries *lists = (G3dDictEntries *)((char *)dict + offset);
+            G3dBindList *list = (G3dBindList *)(lists->data + lists->entrySize * i);
 
             if (!(list->flags & 1)) {
                 bindMdlTex_Internal_(materials, list, tex, data);

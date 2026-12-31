@@ -65,18 +65,13 @@ void Ov002_CommandSwapSlots(void) {
         from.player = (u16)firstPlayer;
         from.area = (u16)firstSlot;
         from.index = 0;
-        /* Both cards lose the restriction on position changes when they swap slots. */
-        from.battlePosition =
-                *(u16 *)((char *)gOv002_Duel_BattlePosition + (firstPlayer & 1) * (int)sizeof(Ov002Player) +
-                         firstSlot * (int)sizeof(Ov002Slot));
-        from.faceUp = ACTIVE(PLAYER_OFFSET(firstPlayer), firstSlot);
+        from.battlePosition = SLOT(firstPlayer, firstSlot).battlePosition;
+        from.faceUp = SLOT(firstPlayer, firstSlot).active;
         to.player = (u16)secondPlayer;
         to.area = (u16)secondSlot;
         to.index = 0;
-        to.battlePosition =
-                *(u16 *)((char *)gOv002_Duel_BattlePosition + (secondPlayer & 1) * (int)sizeof(Ov002Player) +
-                         secondSlot * (int)sizeof(Ov002Slot));
-        to.faceUp = ACTIVE(PLAYER_OFFSET(secondPlayer), secondSlot);
+        to.battlePosition = SLOT(secondPlayer, secondSlot).battlePosition;
+        to.faceUp = SLOT(secondPlayer, secondSlot).active;
         Ov002_StartScreenCommand(SCREEN_SWAP_CARDS, 0, *(u16 *)&from, *(u16 *)&to);
         COMMAND_QUEUE.step++;
         return;

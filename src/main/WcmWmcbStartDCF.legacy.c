@@ -22,8 +22,7 @@ void WcmWmcbStartDCF(WmEvent *event) {
             }
             return;
         case WM_STATECODE_DCF_IND:
-            WCMi_ShelterRssi((*(unsigned short *)((char *)event->packet.received + 0xe) >> 8) &
-                0xff);
+            WCMi_ShelterRssi((((unsigned short *)event->packet.received)[7] >> 8) & 0xff);
             DC_InvalidateRange(event->packet.received, sizeof(gWcmWork->recvBuffer));
             WCMi_CpsifRecvCallback(event->packet.received);
             return;

@@ -11,14 +11,15 @@ int NNS_G3dBindMdlPltt(G3dModel *model, G3dTex *tex) {
 
     for (i = 0; i < dict->entryCount; i++) {
         G3dDictEntries *entries = (G3dDictEntries *)((char *)dict + dict->entriesOffset);
+        G3dResName *names = (G3dResName *)((char *)entries + entries->namesOffset);
         void *found = NNS_G3dGetResDataByName(
-            (G3dDictionary *)((char *)tex + tex->plttDictOffset),
-            (G3dResName *)((char *)entries + entries->namesOffset + i * sizeof(G3dResName)));
+            (G3dDictionary *)((char *)tex + tex->plttDictOffset), &names[i]);
 
         if (found != 0) {
-            unsigned short offset = dict->entriesOffset;
-            unsigned short entrySize = *(unsigned short *)((char *)dict + offset);
-            G3dBindList *list = (G3dBindList *)((char *)dict + offset + 4 + entrySize * i);
+            G3dBindList *list;
+
+            entries = (G3dDictEntries *)((char *)dict + dict->entriesOffset);
+            list = (G3dBindList *)&entries->data[entries->entrySize * i];
 
             if (!(list->flags & 1)) {
                 bindMdlPltt_Internal_(materials, list, tex, found);

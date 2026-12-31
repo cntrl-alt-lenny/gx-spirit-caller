@@ -147,24 +147,13 @@ void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter) {
         }
         break;
     case MAGICAL_MALLET: {
-        Ov002CardWord *card;
-        Ov002Player *state;
-        u32 offset = (player & 1) * sizeof(Ov002Player);
-        u32 i = 0;
-        /* Keep the byte offset for handCount to match the indexed load. */
-        if (i < *(u32 *)((char *)gOv002_HandCounts + offset)) {
-            state = &DUEL.players[player & 1];
-            card = state->hand;
-            do {
-                id = card->id;
-                if (Ov002_AiShouldKeepCard(player, 1, id & 0xffff) == 0 &&
-                        Card_GetDeckLimit(id) >= 3 && Ov002_AiIsPriorityCard(id, 0) == 0) {
-                    Ov002_RecordSelectedAction(player, HAND, i, AI_TARGET_ACTION);
-                    return;
-                }
-                i++;
-                card++;
-            } while (i < state->handCount);
+        for (slotOrIndex = 0; slotOrIndex < DUEL.players[player & 1].handCount; slotOrIndex++) {
+            id = DUEL.players[player & 1].hand[slotOrIndex].id;
+            if (Ov002_AiShouldKeepCard(player, 1, id & 0xffff) == 0 &&
+                    Card_GetDeckLimit(id) >= 3 && Ov002_AiIsPriorityCard(id, 0) == 0) {
+                Ov002_RecordSelectedAction(player, HAND, slotOrIndex, AI_TARGET_ACTION);
+                return;
+            }
         }
         Ov002_ClearSelectionAction();
         return;

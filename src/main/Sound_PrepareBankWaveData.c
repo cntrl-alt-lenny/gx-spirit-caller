@@ -81,7 +81,7 @@ void *Sound_PrepareBankWaveData(SoundLoadRequest *request, int bankNo, int waveA
         head->type = SOUND_BLOCK_TYPE_WAVEARC_HEAD;
         head->size = size;
         head->state = SOUND_BLOCK_QUEUED;
-        *(int *)((char *)head + allocSize + 0x1c) = 0;
+        *(int *)(SOUND_BLOCK_DATA(head) + allocSize - sizeof(int)) = 0;     /* the last word */
         if (flags & SOUND_LOAD_NOW) {
             if (Sound_ReadArchiveFile(0, fileId, SOUND_BLOCK_DATA(head), size, 0, 0) != size) {
                 return 0;

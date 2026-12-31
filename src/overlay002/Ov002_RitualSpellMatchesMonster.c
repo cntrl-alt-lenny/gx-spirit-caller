@@ -128,29 +128,18 @@ int Ov002_HasAllowedRitualMonsterInHand(int player, int ritualIndex) {
 
 int Ov002_SumRitualHandLevels(int player, int reservedId) {
     int sum = 0;
-    u32 handIndex = 0;
+    u32 handIndex;
     int id;
-    Ov002CardWord *card;
-    Ov002Player *row;
 
-    /* Use the hand count label to preserve the register order. */
-    /* Keep the signed byte stride for Ov002Player.handCount to match the loop setup. */
-    if (handIndex <
-            *(u32 *)((char *)gOv002_HandCounts + (player & 1) * (int)sizeof(Ov002Player))) {
-        row = DUEL.players + (player & 1);
-        card = row->hand;
-        do {
-            id = card->id;
-            if (Card_IsMonster(id) != 0) {
-                if (id == reservedId) {
-                    reservedId = -1;
-                } else {
-                    sum += Ov002_GetHandCardLevel(player, COPY_AT(card));
-                }
+    for (handIndex = 0; handIndex < ROW(player).handCount; handIndex++) {
+        id = ROW(player).hand[handIndex].id;
+        if (Card_IsMonster(id) != 0) {
+            if (id == reservedId) {
+                reservedId = -1;
+            } else {
+                sum += Ov002_GetHandCardLevel(player, COPY(ROW(player).hand[handIndex]));
             }
-            handIndex++;
-            card++;
-        } while (handIndex < row->handCount);
+        }
     }
     return sum;
 }

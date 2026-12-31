@@ -4,14 +4,10 @@
 
 /* Searches from the end of the graveyard. Returns 0 if no card has the same word. */
 int Ov002_RemoveLastGraveCardByWord(int player, Ov002CardWord *word) {
-    int offset = (player & 1) * (int)sizeof(Ov002Player);
-    /* Keep the byte offset for graveCount to match the indexed load. */
-    u32 count = *(u32 *)((char *)gOv002_Duel_GraveCount + offset);
-    int index = count - 1;
+    int index = gOv002_Duel_GraveCount[player & 1].value - 1;
 
     if (index >= 0) {
-        Ov002Player *row = (Ov002Player *)((char *)&DUEL + offset);
-        Ov002CardWord *grave = row->grave;
+        Ov002CardWord *grave = DUEL.players[player & 1].grave;
 
         do {
             if (Ov002_CardWordsEqual(&grave[index], word) != 0) {

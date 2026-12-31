@@ -126,8 +126,8 @@ const char *File_OpenForLanguage(File *file, const char *path, char *name) {
     FS_InitFile(file);
     result = FS_OpenFile(file, path);
     if (result == 0 && markerAt != -1) {
-        /* The original reaches the English letter from the preceding marker label. */
-        name[markerAt] = **(char **)((unsigned)gLanguagePathMarker + 2 * sizeof(char *));
+        /* The letters follow the marker: this is gLanguagePathLetters[1], the English one. */
+        name[markerAt] = *gLanguagePathMarker[2];
         result = FS_OpenFile(file, path);
     }
     if (result == 0) {

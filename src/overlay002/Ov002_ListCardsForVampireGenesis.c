@@ -48,22 +48,14 @@ void Ov002_ListCardsForVampireGenesis(int player, int unusedCard, int handIndex)
             } while (i < ((Ov002Player *)state)->graveCount);
         }
     } else {
-        int side = player & 1;
-        unsigned int i = 0;
-        if (DUEL.players[side].graveCount > i) {
-            Ov002CardWord *card;
-            Ov002Player *owner = (Ov002Player *)((char *)&DUEL + side * sizeof(Ov002Player));
-            card = owner->grave;
-            do {
-                int id = card->id;
-                if (Card_IsMonster(id) != 0 && Card_GetType(id) == 2 &&
-                        (int)Card_GetLevel(id) < level &&
-                        Ov002_CanSpecialSummonFromGrave(player, player, i) != 0) {
-                    Ov002_AddToCardList(player, GRAVE, i);
-                }
-                i++;
-                card++;
-            } while (i < owner->graveCount);
+        unsigned int i;
+        for (i = 0; i < DUEL.players[player & 1].graveCount; i++) {
+            int id = DUEL.players[player & 1].grave[i].id;
+            if (Card_IsMonster(id) != 0 && Card_GetType(id) == 2 &&
+                    (int)Card_GetLevel(id) < level &&
+                    Ov002_CanSpecialSummonFromGrave(player, player, i) != 0) {
+                Ov002_AddToCardList(player, GRAVE, i);
+            }
         }
     }
 }
