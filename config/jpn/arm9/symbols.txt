@@ -4182,7 +4182,7 @@ gFixedPointShift kind:data(any) addr:0x020b4914
 gDeckChapterTierThresholds kind:data(any) addr:0x020b4918
 gRecipeDeckNumbers kind:data(any) addr:0x020b4938
 gRecipeNumberByPerson kind:data(any) addr:0x020b497a
-data_020b4a28 kind:data(any) addr:0x020b4a28
+gDeckPersonLists kind:data(any) addr:0x020b4a28
 gPlayerLevelTable kind:data(any) addr:0x020b4ae0
 gDeckByPersonPhase kind:data(any) addr:0x020b4c6c
 gDeckRecords kind:data(any) addr:0x020b51dc

@@ -16,8 +16,8 @@
 extern "C" {
 #include "../game/ov005_local.h"
 
-extern char data_ov005_021b16e0[];  /* the ellipsis for Japanese */
-extern char data_ov005_021b16e4[];  /* and for the other languages */
+extern char gOv005_JapaneseEllipsis[];  /* the ellipsis for Japanese */
+extern char gOv005_Ellipsis[];  /* and for the other languages */
 }
 
 #define TEXT_HEIGHT 14
@@ -114,8 +114,8 @@ void Ov005_DrawTreeList(TreeList *list) {
     area = list->rowAreas;
     row = list->rows;
     icon = list->icons;
-    ellipsis = gSave.language == LANGUAGE_JAPANESE ? data_ov005_021b16e0
-                                                           : data_ov005_021b16e4;
+    ellipsis = gSave.language == LANGUAGE_JAPANESE ? gOv005_JapaneseEllipsis
+                                                           : gOv005_Ellipsis;
     ellipsisWidth = Text_GetWidth(ellipsis, TEXT_HEIGHT);
     if (list->levels < 1) {
         return;
