@@ -1,6 +1,6 @@
 #include "../game/download_play.h"
 #include "ov004_wifi.h"
-#include "../game/mb_player.h"
+#include "game/mb_player.h"
 
 /* Prepares the host that sends the program, under this console owner's name. Ov004_StartMb starts
  * it later. */

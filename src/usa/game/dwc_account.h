@@ -1,7 +1,7 @@
 #ifndef GAME_DWC_ACCOUNT_H_
 #define GAME_DWC_ACCOUNT_H_
 
-#include "../game/saved_user.h"
+#include "game/saved_user.h"
 
 /* Create user and login records and check friend identifiers. */
 

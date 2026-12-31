@@ -19,7 +19,7 @@
 #include "../game/dwc_status.h"
 #include "game/dwc_console_id.h"
 #include "buddy_service.h"
-#include "../game/saved_user.h"
+#include "game/saved_user.h"
 #include "wcm_records.h"
 
 struct DwcHttp;

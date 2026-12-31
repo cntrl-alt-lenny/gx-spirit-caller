@@ -115,7 +115,7 @@ typedef struct {
     unsigned short result;      /* 0x2: WM_ERRCODE_... */
 } MbFailedCall;
 
-#include "../game/mb_player.h"
+#include "game/mb_player.h"
 
 /* What the caller of Mb_RegisterGame describes. */
 #include "game/mb_program.h"
