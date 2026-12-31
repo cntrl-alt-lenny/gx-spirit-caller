@@ -1016,7 +1016,8 @@ def follow_members(text: str, old: str, new: str) -> str:
 
     `old` and `new` are the headers it includes, before and after. The caller compares the bytes. If a variable
     of the same name has another record with a field of the old name, its uses stay as they are. Every name after
-    a comma counts for the record its declaration begins with (`U *a = q, *p = a;`), at worst for one too many.
+    a comma counts for the record its declaration begins with (`U a = {1, 2}, *p = &a;`), at worst for one too many.
+    Values with braces more than two deep end that search.
     """
     records = {m[2]: re.findall(r"\w+|\S", m[1]) for m in RECORD.finditer(uncommented(new))}
     pieces = PIECES.split(text)
@@ -1024,7 +1025,7 @@ def follow_members(text: str, old: str, new: str) -> str:
     every, typed = {m[2]: set(WORD.findall(m[1])) for m in RECORD.finditer(code)}, defaultdict(set)
     for m in re.finditer(r"\b(\w+)(?=[\s*]+(\w+)\b)", code):
         typed[m[2]].add(m[1])
-    for m in re.finditer(r"\b(\w+)(?=[\s*]+\w+\b([^;{]*))", code):
+    for m in re.finditer(r"\b(\w+)(?=[\s*]+\w+\b((?:=\s*\{(?:[^{}]|\{[^{}]*\})*\}|[^;{])*))", code):
         if m[1] in every:
             for name in re.findall(r",[\s*]*(\w+)\b(?![\s*]+\w)", m[2]):
                 typed[name].add(m[1])

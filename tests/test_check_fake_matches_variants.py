@@ -232,7 +232,8 @@ class TestOtherSpellings(unittest.TestCase):
         for text in ("for (volatile int i = 0; i < 3; ++i) {}", "for(vint i = 0; i < 3; ++i) {}",
                      "for (int * volatile p = 0; p; ) {}", "volatile struct { int x; } y;",
                      "volatile int y(0);", "volatile int y(c);", "volatile int y(*p);", "volatile int y(c * 3);",
-                     "volatile Item y(*p);", "volatile int a, y(*p);", "volatile unsigned int (y);", "volatile int y = (0);",
+                     "volatile Item y(*p);", "vint y(*p);", "int *const (*volatile y)[4] = p;",
+                     "int * volatile (*volatile y)[4] = p;", "volatile int a, y(*p);", "volatile unsigned int (y);", "volatile int y = (0);",
                      "volatile struct T { int x; struct { int z; } u; } y;", "struct { int x; } volatile y;",
                      "volatile union { int x; } y, *z;", "volatile enum { A, B } y;",
                      "switch (c) { case 1: volatile int y; }", "while (c) volatile int y = c;",
@@ -241,7 +242,8 @@ class TestOtherSpellings(unittest.TestCase):
                 self.assertEqual(rules_of(
                     f"typedef volatile int vint;\nvoid f(int c) {{\n    {text}\n}}\n"), {"volatile-local"})
         for text in ("for (volatile int *p = &g; c; ++p) {}", "for (vint *p = &g, *q = p; c; ++p) {}",
-                     "volatile struct { int x; } *y;", "struct { volatile int x; } y;",
+                     "volatile struct { int x; } *y;", "vint (*y)[4] = p;", "const vint (*y)[4] = p;",
+                     "volatile unsigned int (*y)[4] = p;", "volatile Item (*y)[4] = p;", "struct { volatile int x; } y;",
                      "struct T { struct { volatile int x; } u; volatile int z; } y;",
                      "for (; c; ) { *(vint *)c = 1; }", "switch (c) { case 1: c = *(vint *)c; }"):
             with self.subTest(text=text):

@@ -456,7 +456,7 @@ def _volatile_names(statement: str, names: set[str]) -> list[str]:
     words, rest = head.split(), statement[len(head):]
     if not words or words[0] in ("extern", "typedef"):
         return []
-    kind = [w for w in words if w not in _QUALIFIERS and w not in names]
+    kind = [w for w in words if w not in _QUALIFIERS]
     named = rest[:1] == "(" and len(kind) > 1 and kind[-1] not in _TYPE_WORDS and kind[-2] not in _TAG_WORDS
     if named or rest[:1] not in ("*", "("):  # the last word is the first name, not a part of the type
         rest = words.pop() + rest
@@ -468,8 +468,9 @@ def _volatile_names(statement: str, names: set[str]) -> list[str]:
             declarators.append("")
     found: list[str] = []
     for declarator in declarators:
-        if value := re.match(r"([\s*\w]*\w)\s*\(", declarator):  # `x(*p)` of C++: what the brackets hold is the value
-            declarator = value[1]
+        value = re.match(r"([\s*\w]*\b(\w+))\s*\(", declarator)
+        if value and value[2] not in _QUALIFIERS and value[2] not in names:
+            declarator = value[1]  # `x(*p)` of C++: what the brackets hold is the value
         # Without its value, array sizes, parameters of a function pointer, or the block of an `if`.
         _, star, after = re.split(r"[=\[;]|\)\s*[({]", declarator)[0].rpartition("*")
         if _uses(after, names) if star else not names.isdisjoint(words):
