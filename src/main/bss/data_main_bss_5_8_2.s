@@ -1,5 +1,4 @@
         .bss
 
-        .global gRuntimeSignalMutex
-gRuntimeSignalMutex:
-        .space 0x30
+; Unknown bytes after gRuntimeSignalMutex.
+        .space 0x18

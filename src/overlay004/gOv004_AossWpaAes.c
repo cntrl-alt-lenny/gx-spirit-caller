@@ -1,3 +1,3 @@
 #include "ov004_aoss.h"
 
-AossNetworksTail gOv004_AossWpaAes;
+AossWpaNetwork gOv004_AossWpaAes;

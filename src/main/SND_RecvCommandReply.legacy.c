@@ -31,7 +31,7 @@ SndCommand *SND_RecvCommandReply(int arg) {
     idx = gSNDi_ReplyReadIndex;
     node = gSndFlushedCommands[idx];
     gSNDi_ReplyReadIndex = idx + 1;
-    if (idx + 1 > 8) {
+    if (idx + 1 > SND_FLUSHED_LISTS - 1) {
         gSNDi_ReplyReadIndex = 0;
     }
     tail = node;

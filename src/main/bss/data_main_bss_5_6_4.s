@@ -1,5 +1,4 @@
         .bss
 
-        .global gSndFlushedCommands
-gSndFlushedCommands:
-        .space 0x30
+; Unknown bytes between gSndFlushedCommands and gSndSharedWorkBuffer.
+        .space 0xc

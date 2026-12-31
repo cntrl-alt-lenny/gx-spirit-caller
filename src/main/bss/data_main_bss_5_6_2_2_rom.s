@@ -1,5 +1,4 @@
         .bss
 
-        .global gCartridgeRomOffset
-gCartridgeRomOffset:
-        .space 0x20
+; Unknown bytes between gCartridgeRomOffset and gCardRomReader.
+        .space 0x1c

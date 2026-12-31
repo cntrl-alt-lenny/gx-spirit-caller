@@ -9,6 +9,7 @@ extern int gOsExtendedArenaEnabled;
 extern int gOsArenaInitialized;
 extern unsigned int gOsPreviousExceptionHandler;
 extern unsigned int gOsiExceptionUserHandler;
+extern unsigned int gOsiExceptionUserHandlerArg;    /* OSi_DisplayExContext hands it to the handler */
 extern int gOsLocksInitDone;
 extern unsigned short gOsiResetInitDone;
 extern unsigned short gOsVAlarmAvailable;

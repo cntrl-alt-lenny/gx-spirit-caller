@@ -1,5 +1,4 @@
         .bss
 
-        .global gRuntimeExitMutex
-gRuntimeExitMutex:
-        .space 0x48
+; Unknown bytes after gRuntimeExitMutex.
+        .space 0x30

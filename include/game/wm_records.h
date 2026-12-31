@@ -15,8 +15,7 @@ extern WmCommandBuffer gWmCommandBuffers[WM_COMMAND_BUFFERS];
 extern void *gWmCommandBufferMessages[WM_COMMAND_BUFFERS];
 WmCommandBuffer *WmGetCommandBuffer4Arm7(void);
 
-/* WM_EVENT_PORT. gWmPortEvent_Mac and gWmPortEvent_Ssid are `mac` and `ssid` of one that WmReceiveFifo
- * builds itself. */
+/* WM_EVENT_PORT. gWmPortEvent is one that WmReceiveFifo builds itself. */
 typedef struct {
     unsigned short command;
     unsigned short error;

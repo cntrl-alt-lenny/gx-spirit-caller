@@ -1,8 +1,4 @@
         .bss
 
-        .global gGsLocalHostAddress
-gGsLocalHostAddress:
-        .space 0x14
-        .global gGsLocalHostAddressList
-gGsLocalHostAddressList:
-        .space 0x18
+; Unknown bytes after gGsLocalHostAddress.
+        .space 0x10

@@ -1,6 +1,4 @@
         .bss
 
-; A pointer, then unknown bytes up to the end of the variables.
-        .global gGlobalDestructorChain
-gGlobalDestructorChain:
-        .space 0x20
+; Unknown bytes between gGlobalDestructorChain and the end of the variables.
+        .space 0x1c
