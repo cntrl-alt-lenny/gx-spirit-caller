@@ -37,7 +37,8 @@ const MapAreaTail gOv011_MapAreaTail = {
     { 4, 7, 10, 4, 3 }
 };
 
-/* Area numbers begin at 1. The two base addresses are one byte before the text offsets. */
+/* The entry of an area, whose number begins at 1. The original has the address one byte before each
+ * table in its code; with [(area) - 1] the compiler subtracts 1 at run time instead. */
 #define AREA_TEXT(field, area) (*(&gOv011_MapAreaTail.field[area] - 1))
 
 /* Writes into the window what is chosen: the name of the place or the spot, or the description of

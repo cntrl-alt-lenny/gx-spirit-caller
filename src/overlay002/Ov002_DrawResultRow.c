@@ -1,13 +1,11 @@
 #include "game/ov002_result_digit.h"
 #include "game/ov002_strings.h"
 #include "game/ov002_rewards.h"
+#include "game/ov002_zero_digits.h"
 #include "game/scene2d.h"
 #include <nitro/mi.h>
 #include <runtime/stdio.h>
 #include <nitro/g2.h>
-
-/* Only the first character is copied. An array view changes the loads. */
-extern const Ov002ResultDigit gOv002_ResultZeroDigits;
 
 extern unsigned int Duel_GetBaseResultAmount(int i);
 
@@ -88,7 +86,7 @@ int Ov002_DrawResultRow(Ov002Rewards *rewards, int row, int line) {
             Text_SetWidthModeForLanguage(0);
             x = 194;
             do {
-                digit = gOv002_ResultZeroDigits;
+                digit = gOv002_ResultZeroDigits.row;
                 digit.bytes[1] += value % 10;
                 Text_DrawWithOutline(&gTextState, digit.bytes, dst, x, 2, 12);
                 value /= 10;

@@ -1,11 +1,8 @@
 #include "game/ov002_turn.h"
 #include "game/card_ids.h"
+#include "game/ov002_effect_steps.h"
 #include "game/ov002_queue.h"
 #include "game/ov002_slot_stats.h"
-
-extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effectKey,
-        int kindAndParameter,
-        unsigned short value);
 
 static inline void Sweep(int player) {
     int i;
