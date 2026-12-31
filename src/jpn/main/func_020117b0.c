@@ -1,10 +1,13 @@
-extern short gDeckByPersonPhase[][8];
-extern unsigned short data_020b4a28[];
-extern int rand(void);
+#include "../game/runtime_state.h"
+#include "../game/story_tables.h"
+#include "../game/deck.h"
+
+extern const unsigned short data_020b4a28[92];
+
 int Deck_ChooseForPerson(int a, int b, int c, int d, int e) {
     int value = gDeckByPersonPhase[a][b];
     unsigned short index;
-    unsigned short *p;
+    const unsigned short *p;
     int i;
     unsigned short count;
     if (value >= 0) return value;

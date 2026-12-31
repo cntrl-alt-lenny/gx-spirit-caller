@@ -316,8 +316,7 @@ typedef struct {
 extern Dialog gOv004_Dialog;
 #define DIALOG_STEPS 8
 #define DIALOG_FRAME_TILES 0x4020
-#define DIALOG_BUTTON_WIDTH 56
-#define DIALOG_WIDE_BUTTON_WIDTH 76             /* "Cancel" in the longer languages */
+#define DIALOG_BUTTON_WIDTH 48
 #define SCREEN_HEIGHT 192
 
 static inline u32 IsDialogOpen(void) {
@@ -469,7 +468,6 @@ extern void Scene_SetFunction(SceneStep scene);     /* goes to a scene */
 /* Overlay_Request  load the overlays before switching to the next scene */
 /* Scene_ReturnToPrevious  back to the scene before */
 /* Duel_RunScene  the duel */
-extern void MI_CpuCopy8(const void *src, void *dst, int size);
 
 /* Pixels per step of the scroll bar. */
 #define SCROLL_STEP 8

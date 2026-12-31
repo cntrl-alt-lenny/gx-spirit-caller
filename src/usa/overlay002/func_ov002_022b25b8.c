@@ -1,4 +1,4 @@
-#include "game/ov002_rewards.h"
+#include "../game/ov002_rewards.h"
 #include <nnsys/g2d.h>
 
 typedef unsigned int u32;

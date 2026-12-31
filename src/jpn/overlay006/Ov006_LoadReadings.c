@@ -1,6 +1,7 @@
 #include "../game/ov006_strings.h"
 #include "../game/ov006_core.h"
 
+/* How the Japanese names are read, for the order of the kana. */
 int Ov006_LoadReadings(CardStore *store) {
     if (store->readingIndex == 0) {
         store->readingIndex = File_Load(gOv006_PathReadingIndex, 4, 0);

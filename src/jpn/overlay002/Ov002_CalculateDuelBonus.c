@@ -1,5 +1,7 @@
 #include "../game/ov002_turn.h"
 
+/* The entries are Ov002DuelBonus of ov002_duel_tables.h. Their two members have their own symbols in
+ * the table, so each is read through its own here. */
 extern short gOv002_DuelBonuses[];
 extern short gOv002_DuelBonusTable_Factor[];
 extern int Ov002_GetDuelBonusCount(int bonus);

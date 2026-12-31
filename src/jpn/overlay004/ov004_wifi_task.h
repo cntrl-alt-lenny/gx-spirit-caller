@@ -1,4 +1,4 @@
-#include "game/task_node.h"
+#include "../game/task_node.h"
 /* ov004_wifi_task.h: the task that goes through a visit to Nintendo Wi-Fi Connection.
  *
  * It runs alongside Ov004_UpdateWifiScene. Each state indexes gOv004_WifiStates. */
@@ -99,6 +99,17 @@ typedef struct WifiTask {
     FriendDetails details[MAX_FRIENDS];     /* 0x448 */
 } WifiTask;                         /* 0x4138 bytes */
 extern WifiTask *gOv004_WifiTask;
+extern char gOv004_FriendCodeFormat[64];
+
+/* The dispatcher supplies the task and ignores the result. Some handlers return a
+ * status, while the unused slots are empty functions with no parameters. */
+typedef union {
+    void (*run)(WifiTask *);
+    int (*poll)(WifiTask *);
+    void (*unused)(void);
+} WifiStateHandler;
+
+extern WifiStateHandler gOv004_WifiStates[42];
 
 /* region_sync: this region's own header
  * The fields from friends to nameState are eight bytes earlier here than in EUR. */

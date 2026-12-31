@@ -1,9 +1,10 @@
-extern int gPmiWork;
+#include "../game/pxi_callbacks.h"
+#include "../game/power.h"
+
 extern int OS_GetProcMode(void);
-extern void PXIi_HandlerRecvFifoNotEmpty(void);
 
 void PMi_WaitBusy(void) {
-    while (gPmiWork != 0) {
+    while (gPmiWork.busy != 0) {
         if (OS_GetProcMode() == 0x12) {
             PXIi_HandlerRecvFifoNotEmpty();
         }

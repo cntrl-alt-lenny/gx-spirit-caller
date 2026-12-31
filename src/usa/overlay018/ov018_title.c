@@ -3,7 +3,7 @@
  * Ov018_RunTitle does most of the work. It goes through the phases below, and in each it moves
  * layers and sprites by phaseTimer, which counts down in frames with 12 fraction bits. The main
  * engine has the upper screen. */
-#include "game/card_files.h"
+#include "../game/card_files.h"
 #include "../game/ov018_core.h"
 
 /* One table {ncgr, nclr, nanr, ncer}[language][set] of paths, reached through a label for each

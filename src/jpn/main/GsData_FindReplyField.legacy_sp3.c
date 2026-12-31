@@ -8,7 +8,7 @@
 extern int Runtime_GetStringLength(char *s);
 
 char *GsData_FindReplyField(char *s, char *name) {
-    key_02060cbc_t key = gGsDataReplyKeyStart;
+    ReplyKey key = gGsDataReplyKeyStart;
     char *p;
     char *d;
     char *ret;

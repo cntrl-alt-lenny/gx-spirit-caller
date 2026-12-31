@@ -1,11 +1,5 @@
 #include "../game/ov002_duel.h"
-
-struct Ctx {
-    int f0;
-    int f4;
-};
-
-extern struct Ctx gOv002_DuelInfo;
+#include "../game/ov002_duel_info.h"
 
 extern void Ov002_EndDuelWithPlayerLoss(int arg0);
 extern int Ov002_GetSlotCardId(int player, int idx);
@@ -44,7 +38,7 @@ int Ov002_FinishTurn(void)
         } else if (gOv002_Duel.turnCount == gOv002_Duel.timeUpTurn + 3 &&
                    gOv002_Duel.players[side & 1].lifePoints != gOv002_Duel.players[(1 - side) & 1].lifePoints) {
             winner = gOv002_Duel.players[1].lifePoints > gOv002_Duel.players[0].lifePoints ? 1 : 0;
-            gOv002_Duel.winner = winner == gOv002_DuelInfo.f4 ? 1 : 2;
+            gOv002_Duel.winner = winner == gOv002_DuelInfo.localPlayer ? 1 : 2;
             gOv002_Duel.players[winner & 1].result = 9;
             gOv002_Duel.over = 1;
         } else {

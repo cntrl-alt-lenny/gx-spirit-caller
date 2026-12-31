@@ -1,6 +1,6 @@
 struct Ov002Banner;
-#include "game/ov002_rewards.h"
-#include "game/ov002_banner.h"
+#include "../game/ov002_rewards.h"
+#include "../game/ov002_banner.h"
 
 typedef unsigned long u32;
 typedef unsigned short u16;

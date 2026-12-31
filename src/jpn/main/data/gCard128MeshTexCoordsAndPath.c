@@ -23,7 +23,7 @@ struct {
     "/card128/0000.5tx",
 };
 
-struct PackPictureMesh data_020f7dd0 = {
+struct PackPictureMesh data_020f7cf0 = {
     {
         { MESH_QUADS, 1, gCard128MeshVertices.vertices, gCard128MeshTexCoordsAndPath.texCoords,
           gCard128MeshTexCoordsAndPath.texture, 5, 4, 4, 0, 0x17000, 0, { 0, 0, 0 }, 0 },

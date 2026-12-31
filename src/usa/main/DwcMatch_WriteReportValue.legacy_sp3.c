@@ -1,4 +1,5 @@
 /* DwcMatch_WriteReportValue: write the value of one key into the report for the server list. */
+#include "../game/dwc_match_keys.h"
 #include "../game/dwc_session.h"
 #include "../game/datagrams.h"
 
@@ -9,16 +10,13 @@ enum {
     KEY_MATCH_TYPE,         /* "dwc_mtype" */
     KEY_RESERVED_ID,        /* "dwc_mresv" */
     KEY_VERSION,            /* "dwc_mver" */
-    KEY_RATING,             /* "dwc_eval" */
-    FIRST_GAME_KEY = 100,   /* from here on the keys are the game's own */
-    GAME_KEY_COUNT = 154,
-    GAME_KEY_SIZE = 12
+    KEY_RATING              /* "dwc_eval" */
 };
 
-/* The table of the game's own keys: the three members used here, each under its own name. */
-extern unsigned char gDwcMatchKeys[];       /* the key, 0: not in use */
-extern unsigned char gDwcMatchKeys_IsText[];       /* 1: the value is a text */
-extern unsigned char gDwcMatchKeys_Value[];       /* where the value is */
+/* Two members of the entries of gDwcMatchKeys. They have their own symbols in this region and are
+ * reached by byte offset. */
+extern unsigned char gDwcMatchKeys_IsText[]; /* isText */
+extern unsigned char gDwcMatchKeys_Value[]; /* value */
 
 void DwcMatch_WriteReportValue(int key, GsReportBuffer *report, void *user) {
     int offset;
@@ -46,17 +44,17 @@ void DwcMatch_WriteReportValue(int key, GsReportBuffer *report, void *user) {
         GsReport_AppendInt(report, 1);
         return;
     }
-    offset = key - FIRST_GAME_KEY;
+    offset = key - DWC_KEY_FIRST;
     if (offset < 0) {
         return;
     }
-    if (offset >= GAME_KEY_COUNT) {
+    if (offset >= DWC_KEY_COUNT) {
         return;
     }
-    offset *= GAME_KEY_SIZE;
-    if (gDwcMatchKeys[offset] == 0) {
+    if (gDwcMatchKeys[offset].id == 0) {
         return;
     }
+    offset *= sizeof(DwcMatchKey);
     if (gDwcMatchKeys_IsText[offset] != 0) {
         GsReport_AppendString(report, *(char **)(gDwcMatchKeys_Value + offset));
     } else {

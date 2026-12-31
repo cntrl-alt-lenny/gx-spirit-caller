@@ -7,6 +7,7 @@
 /* An open file of game/file_system.h, which cannot be included here. */
 #include "../game/fs_file.h"
 
+/* Only Japanese has a separate file for names with readings. */
 char *Card_GetRubyName(int id) {
     FsFile file;
     int offset;

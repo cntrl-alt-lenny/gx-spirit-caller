@@ -1,4 +1,4 @@
-#include "game/ov002_rewards.h"
+#include "../game/ov002_rewards.h"
 #include "../game/save.h"
 #include "../game/scene2d.h"
 #include <nitro/mi.h>

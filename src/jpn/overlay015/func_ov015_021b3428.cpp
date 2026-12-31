@@ -17,8 +17,10 @@
 #include <runtime/string_size.h>
 
 extern "C" {
-#include "game/card_files.h"
+#include "../game/card_files.h"
+#include "../game/gx_dma.h"
 #include "../game/ov015_core.h"
+#include "../game/ov015_strings.h"
 }
 
 /* A message in the saved game. */
@@ -123,8 +125,6 @@ extern struct {
     u16 count;
 } data_0210686c;                    /* a part of the saved game: how many messages there are */
 extern char gSave_Name[];        /* another one, Save.name */
-extern int gGxDmaChannel;           /* the DMA channel for video memory; -1: copy without DMA */
-extern const char gOv015_LanguageMark[];                    /* "#" */
 
 void *Memory_AllocForGroup(int size, int alignment, int group);      /* allocates */
 char *STD_SearchString(char *text, const char *pattern);

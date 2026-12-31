@@ -1,3 +1,5 @@
+#include "../game/dwc_backup_data.h"
+
 typedef unsigned int u32;
 typedef unsigned long long u64;
 extern int PXI_SendWordByFifo(int a, int b, int c);
@@ -6,9 +8,6 @@ extern u64 OS_GetTick(void);
 extern u64 _ll_udiv(u64, u64);
 /* BIOS thunk's C definition omits the r0 delay argument used by callers. */
 extern void WaitByLoop();
-extern unsigned short gDwcBackupFifoResult;
-extern int gDwcBackupNvramDone;
-extern unsigned char gDwcBackupStatusBuffer[];
 static inline int send1(u32 a, u32 b, u32 c) {
     if (PXI_SendWordByFifo(4, ((a >> 16) & 0xff) | 0x02002300, 0) < 0) return 0;
     if (PXI_SendWordByFifo(4, (a & 0xffff) | 0x10000, 0) < 0) return 0;

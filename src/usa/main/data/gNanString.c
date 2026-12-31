@@ -7,7 +7,7 @@ const String9 gStrtoldInfinity = { "INFINITY" };
 const struct {
     unsigned short pad0;
     unsigned short lower[128];
-} data_020c388a = {
+} data_020c3796 = {
         0,
     {
         0, 1, 2, 3, 4, 5, 6, 7,

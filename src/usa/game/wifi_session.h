@@ -14,7 +14,7 @@
 #define GAME_WIFI_SESSION_H_
 
 #include "../game/dwc_session.h"
-#include "game/task_node.h"
+#include "../game/task_node.h"
 
 /* ---- The session ---- */
 

@@ -32,8 +32,9 @@ extern SceneStep gOv005_KeyboardSteps[];
 #define KEY_WIDTH 21
 #define KEY_HEIGHT 19
 
-/* The keyboard has three pages, one for each tab. */
-enum { PAGE_KANA, PAGE_LATIN, PAGE_SYMBOLS, PAGE_KANJI };
+/* The keyboard has three pages, one for each tab. With the Japanese one, the first page has the
+ * kana, each column of five a row of the kana table; such a key opens the page of its kanji. */
+enum { PAGE_KANA, PAGE_LATIN, PAGE_SYMBOLS, PAGE_KANJI };       /* Japanese */
 enum { PAGE_LETTERS, PAGE_ACCENTS };        /* the other languages; PAGE_SYMBOLS is the same */
 #define PAGES 3
 #define KANA_KEYS 50                /* the first five rows of PAGE_KANA */
@@ -63,8 +64,8 @@ typedef struct Keyboard {
     CellAnimation *sprite;
     void *files[2];                 /* 0x3c: the ncer and the nanr */
     char *source;                   /* 0x44: the text of the caller */
-    char text[TEXT_SIZE];
-    u8 widths[TEXT_SIZE];
+    char text[TEXT_SIZE];           /* 0x48: two bytes for each letter in Japanese */
+    u8 widths[TEXT_SIZE];           /* 0x68: pixels; not in Japanese */
     int isDone;                     /* 0x88: the caller gets the text */
     char kanjiPage[KANJI_PAGE_KEYS * 2];    /* 0x8c */
     int page;                       /* 0x3cc: PAGE_... */
@@ -86,9 +87,10 @@ static inline int getMaxLetters(Keyboard *keyboard) {
     }
     return isName ? 10 : 12;
 }
-#define LETTER_WIDTH 12
+#define LETTER_WIDTH 12             /* pixels, in Japanese; the most for the others */
 #define SPACE_WIDTH 6
 
+/* A Japanese letter: two bytes, the high one first. */
 #define LETTER_AT(string) ((((const u8 *)(string))[0] << 8) + ((const u8 *)(string))[1])
 
 /* Where a button is, and how its sprite is sorted: the same type as in pda_screen.h. */

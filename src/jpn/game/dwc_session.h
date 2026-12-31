@@ -205,7 +205,7 @@ enum {
 /* From Dwc_GetFriendDataType. */
 enum { DWC_RECORD_EMPTY, DWC_RECORD_LOGIN_ID, DWC_RECORD_FRIEND_KEY, DWC_RECORD_PROFILE_ID };
 
-#include "game/saved_user.h"
+#include "../game/saved_user.h"
 
 /* A text made of a user ID (9 characters), the game code (4) and a player ID (7). */
 enum { DWC_USER_NAME_SIZE = 21, DWC_USER_ID_LENGTH = 9 };

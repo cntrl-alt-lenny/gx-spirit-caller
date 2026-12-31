@@ -1,4 +1,4 @@
-#include "game/ov002_effect.h"
+#include "../game/ov002_effect.h"
 
 extern char *Card_GetName(int id);
 extern char *Card_GetTypeName(int type);

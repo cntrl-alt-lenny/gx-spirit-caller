@@ -3,12 +3,11 @@
  * not in it, ask again later. Three results are tested only to return either way, as in the
  * original. */
 #include "../game/dwc_session.h"
+#include "../game/network_text.h"
 #include <nitro/os_time.h>
 
 enum { EVENT_SERVER_FOUND = 0, EVENT_LIST_COMPLETE = 4, EVENT_ERROR = 5 };
 enum { ASK_AGAIN_LATER = 2 };
-
-extern unsigned char gDwcMatchPidKey[];       /* "dwc_pid" */
 
 struct GsServer;
 
@@ -105,7 +104,8 @@ void DwcMatch_HandleBrowserEvent(struct GsBrowser *browser, int event,
                 GsBrowser_RemoveServer(browser, server);
             }
             if (GsBrowser_GetServerCount(browser)) {
-                value = GsServer_GetIntField(GsBrowser_GetServer(browser, 0), gDwcMatchPidKey, 0);
+                value = GsServer_GetIntField(GsBrowser_GetServer(browser, 0),
+                                             (unsigned char *)gDwcMatchPidKey, 0);
                 if (DWC_MATCH->type == DWC_MATCH_FRIENDS
                     && value == DWC_MATCH->peerIds[0]) {
                     if (DwcMatch_FilterServers(0)) {

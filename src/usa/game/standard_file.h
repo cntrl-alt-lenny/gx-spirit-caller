@@ -49,9 +49,9 @@ extern StandardFile gStandardInput;
 typedef struct {
     OSMutex mutex;
     char pad_18[0x48];
-} Data021aa0d0; /* 0x60 */
+} StdoutMutexBlock; /* 0x60 */
 
-extern Data021aa0d0 gRuntimeStdoutMutex;
+extern StdoutMutexBlock gRuntimeStdoutMutex;
 
 int Runtime_SetStreamOrientation(StandardFile *standard, int value);
 

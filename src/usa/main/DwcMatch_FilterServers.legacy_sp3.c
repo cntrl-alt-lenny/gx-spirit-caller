@@ -1,4 +1,5 @@
 #include "../game/dwc_match.h"
+#include "../game/network_text.h"
 
 struct GsServer;
 extern int GsBrowser_GetServerCount(struct GsBrowser *browser);
@@ -9,8 +10,6 @@ extern void GsServer_SetIntField(void *server, void *name, int value);
 extern void GsBrowser_SortServers(struct GsBrowser *browser, int ascending, char *sortKey,
                                   int mode);
 extern u32 Dwc_GetRandomValue(u32 limit);
-extern char gDwcMatchEvalKeyName[]; /* "dwc_eval", the rating */
-extern unsigned char gDwcMatchPidKey[]; /* "dwc_pid" */
 
 #define MAX_RATING 0x7fffff
 
@@ -28,7 +27,7 @@ int DwcMatch_FilterServers(int isSorted) {
     for (; i < GsBrowser_GetServerCount(DWC_MATCH->browser); i++) {
         server = GsBrowser_GetServer(DWC_MATCH->browser, i);
         if (DWC_MATCH->matchType == DWC_MATCH_ANYBODY) {
-            profileId = GsServer_GetIntField(server, gDwcMatchPidKey, 0);
+            profileId = GsServer_GetIntField(server, (unsigned char *)gDwcMatchPidKey, 0);
             isPeer = 0;
             for (k = 1; k <= DWC_MATCH->peerCount; k++) {
                 if (profileId == DWC_MATCH->profileIds[k]) {

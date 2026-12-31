@@ -1,5 +1,5 @@
 #include "../game/scene2d.h"
-#include "game/ov002_status.h"
+#include "../game/ov002_status.h"
 #include "../game/ov002_turn.h"
 
 #define SHAPE_MASK 0xfe00ff00               /* everything but the position */

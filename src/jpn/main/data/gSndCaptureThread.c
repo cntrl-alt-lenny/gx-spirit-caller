@@ -5,4 +5,4 @@
 /* The thread of the sound capture, and its stack below gSndArcCurrent: Snd_StartCaptureThread passes
  * the address of that variable as the top and 0x400 as the size. */
 
-data_021a5340_t gSndCaptureThread;
+SoundCaptureThread gSndCaptureThread;
