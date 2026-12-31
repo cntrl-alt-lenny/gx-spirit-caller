@@ -18,8 +18,9 @@ int Ov002_CountActiveCardsOf(int player, int id, int except) {
             if (Ov002_GetSlotCardId(player, i) == id && i != except) {
                 u32 flags = CURSOR_SLOT(row).flags;
                 if (EFFECT_ACTIVE(CURSOR_SLOT(row).faceUp, flags) &&
-                    !(TURN.leavingSlots & (1 << ((player << 4) + i))))
+                        !(TURN.leavingSlots & (1 << ((player << 4) + i)))) {
                     count++;
+                }
             }
         }
     } else if (Card_GetIcon(id) != 2) { /* icon 2: Field Spell */
@@ -28,15 +29,17 @@ int Ov002_CountActiveCardsOf(int player, int id, int except) {
             if (Ov002_GetSlotCardId(player, i) == id && i != except) {
                 u32 flags = CURSOR_SLOT(row).flags;
                 if (EFFECT_ACTIVE(CURSOR_SLOT(row).faceUp, flags) &&
-                    !(TURN.leavingSlots & (1 << ((player << 4) + i))))
+                        !(TURN.leavingSlots & (1 << ((player << 4) + i)))) {
                     count++;
+                }
             }
         }
     } else {
         if (Ov002_GetSlotCardId(player, FIELD_SLOT) == id) {
             if (EFFECT_ACTIVE(SLOT(player, FIELD_SLOT).faceUp, SLOT(player, FIELD_SLOT).flags) &&
-                !(TURN.leavingSlots & (1 << ((player << 4) + FIELD_SLOT))))
+                    !(TURN.leavingSlots & (1 << ((player << 4) + FIELD_SLOT)))) {
                 count++;
+            }
         }
     }
     return count;

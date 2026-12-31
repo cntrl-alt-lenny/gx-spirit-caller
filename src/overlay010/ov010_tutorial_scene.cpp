@@ -4,8 +4,8 @@
  * upper half is the row of the item in the files TUTO_Indx, TUTO_Name and TUTO_Text: where its name
  * and its text are. The lower half is a card when it is 4000 or more; then the player must have
  * that card to see the text, and the upper screen shows it beside the text. (Small numbers are
- * other conditions, which Tutorial_ListShown looks at.) Headings have a value instead: a text of the
- * game.
+ * other conditions, which Tutorial_ListShown looks at.) Headings have a value instead: a text of
+ * the game.
  *
  * On the lower screen BG0 shows the list or a text and BG1 the title. A text is a picture as high
  * as it needs; the map repeats every 32 rows of tiles, and while the text scrolls, the rows that
@@ -91,8 +91,6 @@ Sprite gOv010_TutorialSprites[128];
 
 extern "C" {
 struct SoundEntry;
-
-int GXx_GetMasterBrightness_(volatile u16 *value);
 
 int Ov010_GetTutorialScrollMax(void);
 int Ov010_ToggleTutorialBranch(int row, int itemIndex);

@@ -2,8 +2,8 @@
  *
  * /DataRoom/puzzletree.bin has the items of the list: three difficulties with fifteen puzzles each.
  * The value of a puzzle is its name, a text of the game; the lower half of its group is its number
- * and the upper half is one less than the level that Puzzle_ListShown wants to see; with 0 the puzzle
- * is always there. A difficulty has no value, and its group is 0, 1 or 2.
+ * and the upper half is one less than the level that Puzzle_ListShown wants to see; with 0 the
+ * puzzle is always there. A difficulty has no value, and its group is 0, 1 or 2.
  *
  * On the lower screen BG0 shows the list or the page and BG1 the title. Between the two the window
  * of the list closes and opens like a pair of shutters. When the player starts a puzzle, the scene
@@ -84,8 +84,6 @@ struct {
 
 extern "C" {
 struct SoundEntry;
-
-int GXx_GetMasterBrightness_(volatile u16 *value);
 
 int Ov010_GetPuzzleScrollMax(void);
 int Ov010_TogglePuzzleBranch(int row, int id);

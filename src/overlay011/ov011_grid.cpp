@@ -101,7 +101,8 @@ static inline void setTile(RouteTile *dest, RouteTile tile) {
 
 /* The tile of a point. */
 void Ov011_GetTile(RouteTile *tile, RoutePosition point) {
-    /* By halves, as the original copies it; see Ov000_IsGoal. */
+    /* The union only makes the compiler store the tile as two halfwords, read them back and
+     * copy those. Plain copies, whole or by member, directly or in a helper, give other bytes. */
     union {
         RouteTile tile;
         u16 halves[2];

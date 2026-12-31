@@ -162,15 +162,15 @@ static inline BOOL hasGameInfo(WmScanEvent *arg) {
 #define LOG(args) if (sLog) sLog args
 
 void Wh_OnParentParametersSet(union WmEvent *event);
-void Wh_OnParentKeySet(WmEventHeader *arg);
+void Wh_OnParentKeySet(union WmEvent *event);
 BOOL Wh_SetParentKey(void);
 BOOL Wh_StartParent(void);
 void Wh_OnParentEvent(union WmEvent *event);
 BOOL Wh_StartParentPackets(void);
-void Wh_OnParentPackets(WmEventHeader *arg);
+void Wh_OnParentPackets(union WmEvent *event);
 BOOL WH_StateInStartParentKeyShare(void);
 BOOL WH_StateInEndParentMP(void);
-void Wh_OnParentPacketsEnded(WmEventHeader *arg);
+void Wh_OnParentPacketsEnded(union WmEvent *event);
 BOOL WH_StateInEndParent(void);
 void Wh_OnParentEnded(union WmEvent *event);
 BOOL Wh_ScanNextChannel(void);
@@ -182,24 +182,24 @@ void WH_StateOutSetChildWEPKey(union WmEvent *event);
 BOOL WH_StateInStartChild(void);
 void Wh_OnChildEvent(union WmEvent *event);
 BOOL WH_StateInStartChildMP(void);
-void WH_StateOutStartChildMP(WmEventHeader *arg);
+void WH_StateOutStartChildMP(union WmEvent *event);
 BOOL WH_StateInStartChildKeyShare(void);
 BOOL Wh_EndChildPackets(void);
-void Wh_OnChildPacketsEnded(WmEventHeader *arg);
+void Wh_OnChildPacketsEnded(union WmEvent *event);
 BOOL Wh_LeaveParent(void);
 void Wh_OnParentLeft(union WmEvent *arg);
 BOOL Wh_StartReset(void);
-void Wh_OnReset(WmEventHeader *arg);
+void Wh_OnReset(union WmEvent *event);
 void Wh_OnDataSent(union WmEvent *event);
 void Wh_OnPortEvent(union WmEvent *event);
 void Wh_OnEnded(union WmEvent *event);
 int Wh_MeasureNextChannel(int channel);
-void Wh_OnChannelMeasured(MeasureCallback *arg);
-int Wh_StartMeasuring(void (*callback)(MeasureCallback *), int channel);
+void Wh_OnChannelMeasured(union WmEvent *event);
+int Wh_StartMeasuring(WmCallback callback, int channel);
 short Wh_PickRandomChannel(u16 bitmap);
 void Wh_OnIndication(union WmEvent *event);
 BOOL Wh_StartManager(void);
-void Wh_OnManagerStarted(WmEventHeader *arg);
+void Wh_OnManagerStarted(union WmEvent *event);
 void Wh_Reset(void);
 void WH_Finalize(void);
 void Wh_OnGameInfoSet(union WmEvent *event);
@@ -258,14 +258,15 @@ BOOL Wh_SetParentKey(void) {
     u16 mode;
     Wh_SetState(WH_SYSSTATE_BUSY);
     mode = sMakeParentKey(gWhWepKey, &gWhParentParameters);
-    result = WM_SetWEPKey((WmCallback)Wh_OnParentKeySet, mode, gWhWepKey);
+    result = WM_SetWEPKey(Wh_OnParentKeySet, mode, gWhWepKey);
     if (result == WM_ERRCODE_OPERATING) return TRUE;
     Wh_SetError(result);
     Wh_SetState(WH_SYSSTATE_ERROR);
     return FALSE;
 }
 
-void Wh_OnParentKeySet(WmEventHeader *arg) {
+void Wh_OnParentKeySet(union WmEvent *event) {
+    WmEventHeader *arg = &event->head;
     if (arg->error != WM_ERRCODE_SUCCESS) {
         Wh_SetError(arg->error);
         Wh_SetState(WH_SYSSTATE_ERROR);
@@ -334,13 +335,15 @@ BOOL Wh_StartParentPackets(void) {
     if (sState == WH_SYSSTATE_CONNECTED || sState == WH_SYSSTATE_KEYSHARING || sState == WH_SYSSTATE_DATASHARING)
         return TRUE;
     Wh_SetState(WH_SYSSTATE_CONNECTED);
-    result = WM_StartMP((WmCallback)Wh_OnParentPackets, gWhReceiveBuffer, (u16)sReceiveBytes, gWhSendBuffer, sSendBytes, 1);
+    result = WM_StartMP(Wh_OnParentPackets, gWhReceiveBuffer, (u16)sReceiveBytes, gWhSendBuffer,
+        sSendBytes, 1);
     if (result == WM_ERRCODE_OPERATING) return TRUE;
     Wh_SetError(result);
     return FALSE;
 }
 
-void Wh_OnParentPackets(WmEventHeader *arg) {
+void Wh_OnParentPackets(union WmEvent *event) {
+    WmPacketEvent *arg = &event->packet;
     int result;
     if (arg->error != WM_ERRCODE_SUCCESS) {
         Wh_SetError(arg->error);
@@ -412,13 +415,14 @@ BOOL Wh_EndParentKeyShare(void) {
 BOOL WH_StateInEndParentMP(void) {
     int result;
     Wh_SetState(WH_SYSSTATE_BUSY);
-    result = WM_EndMP((WmCallback)Wh_OnParentPacketsEnded);
+    result = WM_EndMP(Wh_OnParentPacketsEnded);
     if (result == WM_ERRCODE_OPERATING) return TRUE;
     Wh_SetError(result);
     return FALSE;
 }
 
-void Wh_OnParentPacketsEnded(WmEventHeader *arg) {
+void Wh_OnParentPacketsEnded(union WmEvent *event) {
+    WmEventHeader *arg = &event->head;
     if (arg->error != WM_ERRCODE_SUCCESS) {
         Wh_SetError(arg->error);
         Wh_Reset();
@@ -651,13 +655,15 @@ void Wh_OnChildEvent(union WmEvent *event) {
 
 /* Starts the child's exchange of packets. */
 BOOL WH_StateInStartChildMP(void) {
-    int result = WM_StartMP((WmCallback)WH_StateOutStartChildMP, gWhReceiveBuffer, (u16)sReceiveBytes, gWhSendBuffer, sSendBytes, 1);
+    int result = WM_StartMP(WH_StateOutStartChildMP, gWhReceiveBuffer, (u16)sReceiveBytes,
+        gWhSendBuffer, sSendBytes, 1);
     if (result == WM_ERRCODE_OPERATING) return TRUE;
     Wh_SetError(result);
     return FALSE;
 }
 
-void WH_StateOutStartChildMP(WmEventHeader *arg) {
+void WH_StateOutStartChildMP(union WmEvent *event) {
+    WmPacketEvent *arg = &event->packet;
     int result;
     if (arg->error != WM_ERRCODE_SUCCESS) {
         if (arg->error == WM_ERRCODE_SEND_FAILED || arg->error == WM_ERRCODE_TIMEOUT
@@ -730,13 +736,14 @@ BOOL Wh_EndChildKeyShare(void) {
 BOOL Wh_EndChildPackets(void) {
     int result;
     Wh_SetState(WH_SYSSTATE_BUSY);
-    result = WM_EndMP((WmCallback)Wh_OnChildPacketsEnded);
+    result = WM_EndMP(Wh_OnChildPacketsEnded);
     if (result == WM_ERRCODE_OPERATING) return TRUE;
     Wh_SetError(result);
     return FALSE;
 }
 
-void Wh_OnChildPacketsEnded(WmEventHeader *arg) {
+void Wh_OnChildPacketsEnded(union WmEvent *event) {
+    WmEventHeader *arg = &event->head;
     if (arg->error != WM_ERRCODE_SUCCESS) {
         Wh_SetError(arg->error);
         WH_Finalize();
@@ -768,13 +775,14 @@ void Wh_OnParentLeft(union WmEvent *arg) {
 BOOL Wh_StartReset(void) {
     int result;
     Wh_SetState(WH_SYSSTATE_BUSY);
-    result = WM_Reset((WmCallback)Wh_OnReset);
+    result = WM_Reset(Wh_OnReset);
     if (result == WM_ERRCODE_OPERATING) return TRUE;
     Wh_SetError(result);
     return FALSE;
 }
 
-void Wh_OnReset(WmEventHeader *arg) {
+void Wh_OnReset(union WmEvent *event) {
+    WmEventHeader *arg = &event->head;
     if (arg->error != WM_ERRCODE_SUCCESS) {
         Wh_SetState(WH_SYSSTATE_ERROR);
         Wh_SetError(arg->error);
@@ -897,7 +905,8 @@ int Wh_MeasureNextChannel(int channel) {
     return (u16)Wh_StartMeasuring(Wh_OnChannelMeasured, channel);
 }
 
-void Wh_OnChannelMeasured(MeasureCallback *arg) {
+void Wh_OnChannelMeasured(union WmEvent *event) {
+    WmMeasureEvent *arg = &event->measure;
     int result;
     u16 load, channel;
     if (arg->error != WM_ERRCODE_SUCCESS) {
@@ -922,8 +931,8 @@ void Wh_OnChannelMeasured(MeasureCallback *arg) {
     if (result != WM_ERRCODE_OPERATING) Wh_SetState(WH_SYSSTATE_ERROR);
 }
 
-int Wh_StartMeasuring(void (*callback)(MeasureCallback *), int channel) {
-    return WM_MeasureChannel((WmCallback)callback, 3, 17, channel, 30);
+int Wh_StartMeasuring(WmCallback callback, int channel) {
+    return WM_MeasureChannel(callback, 3, 17, channel, 30);
 }
 
 /* The channel that was least busy. */
@@ -985,14 +994,15 @@ void Wh_OnIndication(union WmEvent *event) {
 BOOL Wh_StartManager(void) {
     int result;
     Wh_SetState(WH_SYSSTATE_BUSY);
-    result = WM_Initialize(gWhWmWork, (WmCallback)Wh_OnManagerStarted, 0);
+    result = WM_Initialize(gWhWmWork, Wh_OnManagerStarted, 0);
     if (result == WM_ERRCODE_OPERATING) return TRUE;
     Wh_SetError(result);
     Wh_SetState(WH_SYSSTATE_FATAL);
     return FALSE;
 }
 
-void Wh_OnManagerStarted(WmEventHeader *arg) {
+void Wh_OnManagerStarted(union WmEvent *event) {
+    WmEventHeader *arg = &event->head;
     int result;
     if (arg->error != WM_ERRCODE_SUCCESS) {
         Wh_SetError(arg->error);
