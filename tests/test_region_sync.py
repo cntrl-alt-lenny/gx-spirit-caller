@@ -590,6 +590,11 @@ class TestNames(unittest.TestCase):
         (renames, _), _usa = self.take("Text_02100000", "func_02100008")
         self.assertEqual(renames, {"func_02100008": "Text_02100008"})
 
+    def test_a_name_with_the_address_of_something_else_is_not_taken(self):
+        for name in ("Text_02100000_02100004", "Text_02100000Data02100004"):
+            (renames, _), _usa = self.take(name, "func_02100008")
+            self.assertEqual(renames, {}, name)
+
     def test_unk_with_an_address_is_a_placeholder(self):
         (renames, _), _usa = self.take("Text_Draw", "func_02100008_unk")
         self.assertEqual(renames, {"func_02100008_unk": "Text_Draw"})
@@ -728,6 +733,28 @@ def small_elf(text: bytes, name: str, target: str | tuple[str, int] | None, sect
     rows = [(1, 1, 6 if function else 2, text, 0, 0, 4, 0), (symtab, 2, 0, symbols, 3, 1, 4, 16),
             (symtab + 8, 3, 0, names, 0, 0, 1, 0), (symtab + 16, 4, 0, relocs, 2, 1, 4, 12),
             (symtab + 8, 3, 0, titles, 0, 0, 1, 0)]
+    return pack_elf(rows)
+
+
+def start_up_elf(file: str, pointer: str = "", info=(2, 1), at: int = 0, draw: bytes = bytes(8),
+                 init: bytes = bytes(8)) -> bytes:
+    """What the compiler makes of a C++ file: Draw, the start-up function and its pointer, both named after the file.
+
+    `pointer` gives the second another file, `info` holds the kinds and bindings, `at` shifts both within their sections."""
+    first, second = f"__sinit_{file}", f".p__sinit_{pointer or file}"
+    names, titles = f"\0Draw\0{first}\0{second}\0", "\0.text\0.init\0.ctor\0.rela.ctor\0.symtab\0.strtab\0"
+    symbols = bytes(16) + b"".join(
+        struct.pack("<IIIBBH", names.index(f"\0{name}\0") + 1, value, size, kind, 0, section)
+        for name, value, size, kind, section in ((first, at, 8, info[0], 2), (second, at, 4, info[1], 3), ("Draw", 0, 8, 0x12, 1)))
+    rows = [(".text", 1, 6, draw, 0, 0, 4, 0), (".init", 1, 6, init, 0, 0, 4, 0), (".ctor", 1, 2, bytes(4), 0, 0, 4, 0),
+            (".rela.ctor", 4, 0, struct.pack("<IIi", 0, 1 << 8 | 2, -at), 5, 3, 4, 12),
+            (".symtab", 2, 0, symbols, 6, 3, 4, 16), (".strtab", 3, 0, names.encode(), 0, 0, 1, 0),
+            (".strtab", 3, 0, titles.encode(), 0, 0, 1, 0)]
+    return pack_elf([(titles.index(f"\0{title}\0") + 1, *rest) for title, *rest in rows])
+
+
+def pack_elf(rows: list[tuple]) -> bytes:
+    """An ARM object with these sections; the last one holds their names."""
     body, headers = b"", bytes(40)
     for title, kind, flags, content, link, info, align, entry in rows:
         body += bytes(-len(body) % 4)
@@ -1784,6 +1811,23 @@ class TestWrite(unittest.TestCase):
             rs.write_plan(Path(d), "usa", set(), plan)
             self.assertEqual({path: (Path(d) / path).read_text(encoding="utf-8") for path in files},
                              {path: new for path, (_old, new) in files.items()})
+
+    def test_a_new_name_never_changes_the_bytes_of_a_string(self):
+        old = {"text.s": 'func_02100008:\n        .asciz "func_02100008"    ; isn\'t func_02100008, it\'s a text\n',
+               "a.c": 'char *s = "a \\" func_02100008"; /* func_02100008 */\nint c = \'"\' + func_02100008;\n',
+               "a.h": '#include "func_02100008.h"\nextern int func_02100008;\n'}
+        new = {"text.s": 'Text_Draw:\n        .asciz "func_02100008"    ; isn\'t Text_Draw, it\'s a text\n',
+               "a.c": 'char *s = "a \\" func_02100008"; /* Text_Draw */\nint c = \'"\' + Text_Draw;\n',
+               "a.h": '#include "func_02100008.h"\nextern int Text_Draw;\n'}
+        plan = {"good": [], "stays": [], "headers": {}, "renames": {"func_02100008": "Text_Draw"}, "names": None,
+                "dropped": []}
+        with tempfile.TemporaryDirectory() as d:
+            folder = Path(d) / "src/usa/main"
+            folder.mkdir(parents=True)
+            for name, text in old.items():
+                (folder / name).write_text(text, encoding="utf-8", newline="\n")
+            rs.write_plan(Path(d), "usa", set(), plan)
+            self.assertEqual({name: (folder / name).read_text(encoding="utf-8") for name in old}, new)
 
 
 class TestEntries(unittest.TestCase):

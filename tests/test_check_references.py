@@ -14,9 +14,11 @@ from unittest import mock
 
 _TOOLS = Path(__file__).resolve().parent.parent / "tools"
 sys.path.insert(0, str(_TOOLS))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import check_references as cr  # noqa: E402
 import patch_lcf_arm9_align  # noqa: E402
+from test_region_sync import start_up_elf  # noqa: E402
 
 ABS32, PC24 = 2, 1
 
@@ -267,6 +269,24 @@ class TestMain(_TreeCase):
         code, out = self._main("--version", "eur", "--root", str(root))
         self.assertEqual(code, 2)
         self.assertIn("missing build/eur/src/main/func_02000000.o", out)
+
+
+class TestStartUpNames(_TreeCase):
+    """symbols.txt may call a start-up function after a C++ file only as the compiler does."""
+
+    def test_only_the_name_kind_and_place_that_the_compiler_gives_pass(self):
+        right = start_up_elf("new.cpp")
+        for original, built, status in (
+                (right, right, 0), (right, start_up_elf("wrong.cpp"), 1), (right, start_up_elf("new.cpp", "wrong.cpp"), 1),
+                (right, start_up_elf("new.cpp", info=(1, 1)), 1), (right, start_up_elf("new.cpp", at=4), 1),
+                (start_up_elf("new.cpp", info=(0x12, 0x11)), right, 1),       # not marked as local
+                (start_up_elf("02100018", info=(0x12, 0x11)), right, 0)):     # a placeholder names no file
+            root = self._tree(original, built)
+            for _ in range(2):          # the second time with a baseline, which cannot hold such a name
+                code, out = self._main("--version", "eur", "--root", str(root))
+                self.assertEqual(code, status, out)
+                self.assertEqual("START-UP: [eur] src/main/func_02000000.c: " in out, bool(status), out)
+                self._main("--version", "eur", "--root", str(root), "--write-baseline")
 
 
 class TestLinkConstants(_TreeCase):
