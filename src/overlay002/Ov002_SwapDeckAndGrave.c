@@ -5,14 +5,13 @@
 /* Exchanges the player's deck and grave, with their counts. */
 void Ov002_SwapDeckAndGrave(int player) {
     int i;
-    int offset = (player & 1) * (int)sizeof(Ov002Player);
-    /* Separate bases for deckCount and graveCount preserve the original indexed loads. */
-    int deckCount = *(int *)((char *)gOv002_Duel_DeckCount + offset);
-    int graveCount = *(int *)((char *)gOv002_Duel_GraveCount + offset);
+    int side = player & 1;
+    int deckCount = gOv002_Duel_DeckCount[side].value;
+    int graveCount = gOv002_Duel_GraveCount[side].value;
 
     i = (deckCount > graveCount ? deckCount : graveCount) - 1;
     if (i >= 0) {
-        Ov002Player *record = (Ov002Player *)((char *)&gOv002_Duel + offset);
+        Ov002Player *record = &gOv002_Duel.players[side];
         Ov002CardWord *grave = record->grave + i;
         Ov002CardWord *deck = record->deck + i;
         do {
@@ -21,6 +20,6 @@ void Ov002_SwapDeckAndGrave(int player) {
             deck--;
         } while (--i >= 0);
     }
-    *(int *)((char *)gOv002_Duel_DeckCount + offset) = graveCount;
-    *(int *)((char *)gOv002_Duel_GraveCount + offset) = deckCount;
+    gOv002_Duel_DeckCount[side].value = graveCount;
+    gOv002_Duel_GraveCount[side].value = deckCount;
 }

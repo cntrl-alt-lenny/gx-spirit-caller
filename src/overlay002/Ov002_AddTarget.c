@@ -13,8 +13,8 @@ void Ov002_AddTarget(Ov002Effect *effect, int player, int slot) {
     if (count < STORED_TARGETS) {
         Ov002_StoreFieldTargetCopy(effect, player, slot);
     } else if (count == STORED_TARGETS) {
-        /* The original indexes from the first target to the adjacent targetBase. */
-        *(u16 *)((char *)&effect->targets + count * sizeof(u16)) = EFFECTS.nextExtraTarget;
+        /* One past the last target: this is targetBase. */
+        effect->targets[count] = EFFECTS.nextExtraTarget;
     }
     Ov002_QueueShowTarget(player, slot, COPY(SLOT(player, slot).card), effect->targetCount);
     effect->targetCount++;

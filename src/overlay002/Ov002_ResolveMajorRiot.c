@@ -11,9 +11,6 @@
 #include "game/ov002_summon.h"
 #include "game/ov002_summon_rules.h"
 
-/* Keep the byte offsets for handCount to match the indexed loads. */
-#define HAND_COUNT(player) (*(u32 *)((char *)gOv002_HandCounts + PLAYER_OFFSET(player)))
-
 extern int Card_IsFusion(int id);
 extern int Card_IsToken(int id);
 
@@ -26,7 +23,6 @@ int Ov002_ResolveMajorRiot(Ov002Effect *effect) {
     int player = DUEL.turnPlayer ^ EFFECTS.targetIndex;
     int i, j, mask, id, offset;
     Ov002Slot *slot;
-    Ov002Player *row;
 
     switch (EFFECTS.resolveResult) {
     case RESOLVE_BEGIN:
@@ -60,14 +56,10 @@ int Ov002_ResolveMajorRiot(Ov002Effect *effect) {
     case 0x7e:
         if (effect->targets[player] != 0 && Ov002_CountFreeMonsterZones(player) != 0 &&
                 ((EFFECTS.dieAttempt >> player) & 1)) {
-            j = 0;
-            if (j < HAND_COUNT(player)) {
-                row = &DUEL.players[player & 1];
-                do {
-                    if (Ov002_ListCards(player, effect->id, j)) {
-                        return 0x7d;
-                    }
-                } while (++j < row->handCount);
+            for (j = 0; j < DUEL.players[player & 1].handCount; j++) {
+                if (Ov002_ListCards(player, effect->id, j)) {
+                    return 0x7d;
+                }
             }
             Ov002_QueueSetHandOpen(player, 1);
             return 0x79;
@@ -77,15 +69,11 @@ int Ov002_ResolveMajorRiot(Ov002Effect *effect) {
         Ov002_RequestCardPrompt(player, effect->id);
         return 0x7c;
     case 0x7c:
-        j = 0;
-        if (j < HAND_COUNT(player)) {
-            row = &DUEL.players[player & 1];
-            do {
-                if (Ov002_ListCards(player, effect->id, j)) {
-                    Ov002_RequestChooseHandCard(player, effect->id);
-                    return 0x7b;
-                }
-            } while (++j < row->handCount);
+        for (j = 0; j < DUEL.players[player & 1].handCount; j++) {
+            if (Ov002_ListCards(player, effect->id, j)) {
+                Ov002_RequestChooseHandCard(player, effect->id);
+                return 0x7b;
+            }
         }
         Ov002_QueueSetHandOpen(player, 1);
         return 0x79;

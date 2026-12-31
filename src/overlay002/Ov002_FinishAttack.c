@@ -9,10 +9,7 @@
 #include "game/ov002_slot_effects.h"
 #include "game/ov002_slot_stats.h"
 
-#define POSITION(row, slot) (*(u16 *)((char *)gOv002_Duel_BattlePosition + (row) + SLOT_OFFSET(slot)))
-#define COUNTER(row, slot) (*(int *)((char *)gOv002_Duel_SlotCounter + (row) + SLOT_OFFSET(slot)))
-#define CARD_AT(row, slot) (((Ov002Player *)((char *)&DUEL + (row)))->slots[slot].card)
-#define ENABLED(row, slot) EFFECT_ACTIVE(ACTIVE(row, slot), FLAGS(row, slot))
+#define ENABLED(player, slot) EFFECT_ACTIVE(SLOT(player, slot).active, SLOT(player, slot).flags)
 
 #define EQUIP_LINK 10
 
@@ -23,23 +20,20 @@ extern void Ov002_QueueAddSlotEffect(int player, int slot, u16 effectKey, int ki
 /* Check surviving copies and their equipment before returning to attacker selection. */
 int Ov002_FinishAttack(int player) {
     Ov002BattleCard *attacker = &gOv002_BattleSides[player];
-    int attackerRow = PLAYER_OFFSET(player);
     Ov002BattleCard *target = &gOv002_BattleSides[1 - player];
     int attackerSlot = attacker->slot;
     int otherPlayer = BATTLE.other;
     int attackerPresent = 0;
     int targetPresent;
-    int targetRow;
 
-    if (attacker->packed == COPY(CARD_AT(attackerRow, attackerSlot))) {
-        if (ACTIVE(attackerRow, attacker->slot) != 0) {
+    if (attacker->packed == COPY(SLOT(player, attackerSlot).card)) {
+        if (SLOT(player, attacker->slot).active != 0) {
             attackerPresent = 1;
         }
     }
-    targetRow = PLAYER_OFFSET(otherPlayer);
     targetPresent = 0;
-    if (target->packed == COPY(CARD_AT(targetRow, target->slot))) {
-        if (ACTIVE(targetRow, target->slot) != 0) {
+    if (target->packed == COPY(SLOT(otherPlayer, target->slot).card)) {
+        if (SLOT(otherPlayer, target->slot).active != 0) {
             targetPresent = 1;
         }
     }
@@ -48,18 +42,18 @@ int Ov002_FinishAttack(int player) {
     case 0:
         Ov002_BeginEventGroup();
         if (attackerPresent) {
-            if (ENABLED(attackerRow, BATTLE.slot) && (attacker->id == SPEAR_DRAGON ||
+            if (ENABLED(player, BATTLE.slot) && (attacker->id == SPEAR_DRAGON ||
                     attacker->id == 0x1993) && Ov002_SlotHasEffect(player, BATTLE.slot,
-                    EFFECT_KEY_SWITCH_TO_DEFENCE) && POSITION(attackerRow, BATTLE.slot) == 0) {
+                    EFFECT_KEY_SWITCH_TO_DEFENCE) && SLOT(player, BATTLE.slot).battlePosition == 0) {
                 Ov002_QueueCardActivation(player, BATTLE.slot, attacker->packed);
                 Ov002_QueueChangePosition(player, BATTLE.slot, 0, 0, attacker->id, 0);
             }
         }
         if (BATTLE.direct == 0 && targetPresent) {
-            if (ENABLED(targetRow, BATTLE.otherSlot) && target->id == BIG_SHIELD_GARDNA &&
-                    ACTIVE(targetRow, BATTLE.otherSlot) != 0 && POSITION(targetRow,
-                    BATTLE.otherSlot) != 0 && Ov002_SlotHasEffect(otherPlayer, BATTLE.otherSlot,
-                    target->id)) {
+            if (ENABLED(otherPlayer, BATTLE.otherSlot) && target->id == BIG_SHIELD_GARDNA &&
+                    SLOT(otherPlayer, BATTLE.otherSlot).active != 0 &&
+                    SLOT(otherPlayer, BATTLE.otherSlot).battlePosition != 0 &&
+                    Ov002_SlotHasEffect(otherPlayer, BATTLE.otherSlot, target->id)) {
                 Ov002_QueueCardActivation(otherPlayer, BATTLE.otherSlot, target->packed);
                 Ov002_QueueChangePosition(otherPlayer, BATTLE.otherSlot, 0, 1, target->id, 0);
             }
@@ -88,9 +82,9 @@ int Ov002_FinishAttack(int player) {
         case 0x1913:
         case 0x1962:
         case 0x19bf:
-            if (attackerPresent && ENABLED(attackerRow, BATTLE.slot) && Ov002_SlotHasEffect(player,
+            if (attackerPresent && ENABLED(player, BATTLE.slot) && Ov002_SlotHasEffect(player,
                     BATTLE.slot, attacker->id)) {
-                if (COUNTER(attackerRow, BATTLE.slot) != 0) {
+                if (SLOT(player, BATTLE.slot).counter != 0) {
                     Ov002_TryTriggerEffect(SLOT_TRIGGER(player, BATTLE.slot, attacker->id),
                             (u16)attacker->packed, 0);
                 } else {
@@ -117,7 +111,7 @@ int Ov002_FinishAttack(int player) {
             break;
         }
         if (attackerPresent) {
-            int next = CHAIN(attackerRow, BATTLE.slot);
+            int next = SLOT(player, BATTLE.slot).chain;
 
             if (next) {
                 do {
@@ -165,12 +159,10 @@ int Ov002_FinishAttack(int player) {
 
             for (i = 0; i < 2; i++) {
                 if (Ov002_IsCardActiveAt(i, FIELD_SLOT, 0x143e)) {
-                    int row = PLAYER_OFFSET(i);
-
                     Ov002_TryTriggerEffect(((((u32)i << 31) & 0x80000000) |
                             (((u32)(i != DUEL.turnPlayer) << 24) & 0x1000000)) |
                             TRIGGER_BITS(0) | (FIELD_SLOT << 16) | 0x143e,
-                            (u16)COPY(CARD_AT(row, FIELD_SLOT)), 0);
+                            (u16)COPY(SLOT(i, FIELD_SLOT).card), 0);
                 }
             }
         }
@@ -192,9 +184,9 @@ int Ov002_FinishAttack(int player) {
             case 0x1913:
             case 0x1962:
             case 0x19bf:
-                if (targetPresent && ENABLED(targetRow, BATTLE.otherSlot) &&
+                if (targetPresent && ENABLED(otherPlayer, BATTLE.otherSlot) &&
                         Ov002_SlotHasEffect(otherPlayer, BATTLE.otherSlot, target->id)) {
-                    if (COUNTER(targetRow, BATTLE.otherSlot) != 0) {
+                    if (SLOT(otherPlayer, BATTLE.otherSlot).counter != 0) {
                         Ov002_TryTriggerEffect(SLOT_TRIGGER(otherPlayer, BATTLE.otherSlot, target->id),
                                 (u16)target->packed, 0);
                     } else {
@@ -219,7 +211,7 @@ int Ov002_FinishAttack(int player) {
                 break;
             }
             if (targetPresent) {
-                int next = CHAIN(targetRow, BATTLE.otherSlot);
+                int next = SLOT(otherPlayer, BATTLE.otherSlot).chain;
 
                 if (next) {
                     do {
@@ -262,8 +254,8 @@ int Ov002_FinishAttack(int player) {
         /* An immediate second attack keeps the monster and asks for a new target. */
         if (Ov002_SlotHasEffectKind(player, BATTLE.slot,
                 BLACK_LUSTER_SOLDIER_ENVOY_OF_THE_BEGINNING, 4) &&
-                !((FLAGS(attackerRow, BATTLE.slot) >> 23) & 1) && Ov002_PassesAttackRestrictions(player,
-                BATTLE.slot, 1)) {
+                !((SLOT(player, BATTLE.slot).flags >> 23) & 1) &&
+                Ov002_PassesAttackRestrictions(player, BATTLE.slot, 1)) {
             Ov002_QueueAddSlotEffect(player, BATTLE.slot,
                     BLACK_LUSTER_SOLDIER_ENVOY_OF_THE_BEGINNING, 4, 0);
             DUEL.battleStep = CHOOSE_TARGET;

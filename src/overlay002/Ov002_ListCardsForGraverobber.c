@@ -12,9 +12,8 @@ void Ov002_ListCardsForGraverobber(int player, int unusedEffectId, int unusedFil
     Ov002Player *row;
     int opponent = 1 - player;
     i = 0;
-    /* Keep the byte offsets for graveCount to match the indexed loads. */
-    if (*(unsigned int *)((char *)gOv002_Duel_GraveCount + PLAYER_OFFSET(opponent)) > i) {
-        row = (Ov002Player *)((char *)&DUEL + PLAYER_OFFSET(opponent));
+    if (DUEL.players[opponent & 1].graveCount > i) {
+        row = &DUEL.players[opponent & 1];
         card = row->grave;
         do {
             if (Card_GetType(card->id) == CARD_TYPE_SPELL) {
