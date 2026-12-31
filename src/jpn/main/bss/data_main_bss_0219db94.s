@@ -1,4 +1,4 @@
-; .bss from 0x0219db94 to 0x0219dbd4: objects that no C file defines yet.
+; .bss from 0x0219db94 to 0x0219dbb4: objects that no C file defines yet.
 
         .bss
 
@@ -26,6 +26,3 @@ gDwcMatchOnce:
         .global gDwcMatchExtraFilter
 gDwcMatchExtraFilter:
         .space 0x4
-        .global gDwcMatchAidList
-gDwcMatchAidList:
-        .space 0x20

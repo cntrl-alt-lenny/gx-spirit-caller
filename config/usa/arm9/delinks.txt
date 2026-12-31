@@ -12776,6 +12776,10 @@ src/usa/main/Runtime_ExitProcess.c:
     complete
     .text start:0x020b4220 end:0x020b422c
 
+src/usa/main/data/data_020b422c.c:
+    complete
+    .rodata start:0x020b422c end:0x020b425c
+
 src/usa/main/data/data_020b425c.s:
     complete
     .rodata start:0x020b425c end:0x020b458c
@@ -13059,6 +13063,10 @@ src/usa/main/data/gEffectE0025HeadUnloadCommands.c:
 src/usa/main/data/gEffectE0025HeadStopCommands.c:
     complete
     .data start:0x020d1794 end:0x020d1798
+
+src/usa/main/data/gEffectE0025LetterTransformCommands.c:
+    complete
+    .data start:0x020d18e4 end:0x020d1994
 
 src/usa/main/data/gEffectE0025LetterUnloadCommands.c:
     complete
@@ -14677,7 +14685,11 @@ src/usa/main/gDwcMatchKeys.c:
 
 src/usa/main/bss/data_main_bss_0219db94.s:
     complete
-    .bss start:0x0219db94 end:0x0219dbd4
+    .bss start:0x0219db94 end:0x0219dbb4
+
+src/usa/main/gDwcMatchAidList.c:
+    complete
+    .bss start:0x0219dbb4 end:0x0219dbd4
 
 src/usa/main/bss/data_main_bss_0219db94_0219e30c.s:
     complete
@@ -15519,6 +15531,10 @@ src/usa/main/gDeckChapterTierThresholds.c:
 src/usa/main/gRecipeDeckNumbers.c:
     complete
     .rodata start:0x020b4938 end:0x020b4a28
+
+src/usa/main/gDeckPersonLists.c:
+    complete
+    .rodata start:0x020b4a28 end:0x020b4ae0
 
 src/usa/main/gPlayerLevelTable.c:
     complete
@@ -23739,6 +23755,10 @@ src/usa/main/data/gDuelEffectsMainCamera_SelectClearColour.c:
 src/usa/main/data/gDuelEffectsMainLightSet_Setup.c:
     complete
     .data start:0x020e1778 end:0x020e1a70
+
+src/usa/main/data/gDuelEffectsMainLightSet_State19.c:
+    complete
+    .data start:0x020e1a70 end:0x020e1ae0
 
 src/usa/main/data/gDuelEffectsMainLightSet_State23.c:
     complete

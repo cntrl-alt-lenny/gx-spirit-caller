@@ -4,7 +4,7 @@
 
 #include "../game/ov002_screen_command.h"
 
-/* Screen 0x3e is unhandled in EUR. The meaning of its arguments is unknown. */
+/* Screen 0x3e has no handler. The meaning of its arguments is unknown. */
 void Ov002_CommandSendScreen3E(void) {
     int player = COMMAND_PLAYER;
 

@@ -4,7 +4,7 @@
 
 #include "../game/ov002_screen_command.h"
 
-/* Sent before a flip effect. Screen 0x45 has no handler in EUR. */
+/* Sent before a flip effect. Screen 0x45 has no handler. */
 void Ov002_CommandSendFlipNotice(void) {
     int player = COMMAND_PLAYER;
     int cardId = COMMAND.a;

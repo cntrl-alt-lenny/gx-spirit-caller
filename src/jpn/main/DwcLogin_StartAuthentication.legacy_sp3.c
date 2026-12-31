@@ -8,10 +8,6 @@
 #include <nitro/os_time.h>
 #include <runtime/string.h>
 
-extern void DwcLogin_StartAuthentication(DwcAuthCallback callback, int arg);
-extern int Dwc_CountWideChars(unsigned short *arr);
-extern void *Dwc_AllocMemory(int allocationKind, int size, int alignment);
-
 enum { AUTH_WORK_SIZE = 0x1c10 };
 
 /* One step of a random number generator, with the time as its start. */

@@ -12755,6 +12755,10 @@ src/jpn/main/Runtime_ExitProcess.c:
     complete
     .text start:0x020b4220 end:0x020b422c
 
+src/jpn/main/data/data_020b422c.c:
+    complete
+    .rodata start:0x020b422c end:0x020b425c
+
 src/jpn/main/data/gMailInitialOpenMask.c:
     complete
     .rodata start:0x020b4678 end:0x020b4814
@@ -13034,6 +13038,10 @@ src/jpn/main/data/gEffectE0025HeadUnloadCommands.c:
 src/jpn/main/data/gEffectE0025HeadStopCommands.c:
     complete
     .data start:0x020d1794 end:0x020d1798
+
+src/jpn/main/data/gEffectE0025LetterTransformCommands.c:
+    complete
+    .data start:0x020d18e4 end:0x020d1994
 
 src/jpn/main/data/gEffectE0025LetterUnloadCommands.c:
     complete
@@ -14651,7 +14659,11 @@ src/jpn/main/gDwcMatchKeys.c:
 
 src/jpn/main/bss/data_main_bss_0219db94.s:
     complete
-    .bss start:0x0219db94 end:0x0219dbd4
+    .bss start:0x0219db94 end:0x0219dbb4
+
+src/jpn/main/gDwcMatchAidList.c:
+    complete
+    .bss start:0x0219dbb4 end:0x0219dbd4
 
 src/jpn/main/bss/data_main_bss_0219db94_0219e30c.s:
     complete
@@ -15493,6 +15505,10 @@ src/jpn/main/gDeckChapterTierThresholds.c:
 src/jpn/main/gRecipeDeckNumbers.c:
     complete
     .rodata start:0x020b4938 end:0x020b4a28
+
+src/jpn/main/gDeckPersonLists.c:
+    complete
+    .rodata start:0x020b4a28 end:0x020b4ae0
 
 src/jpn/main/gPlayerLevelTable.c:
     complete
@@ -23713,6 +23729,10 @@ src/jpn/main/data/gDuelEffectsMainCamera_SelectClearColour.c:
 src/jpn/main/data/gDuelEffectsMainLightSet_Setup.c:
     complete
     .data start:0x020e1778 end:0x020e1a70
+
+src/jpn/main/data/gDuelEffectsMainLightSet_State19.c:
+    complete
+    .data start:0x020e1a70 end:0x020e1ae0
 
 src/jpn/main/data/gDuelEffectsMainLightSet_State23.c:
     complete
