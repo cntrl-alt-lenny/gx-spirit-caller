@@ -11,7 +11,7 @@
 typedef struct {
     int pos;
     unsigned short count, block;
-    unsigned int adpcmWord;         /* of the next channel */
+    unsigned int adpcmWord;         /* of the next channel, if there is one */
 } CursorPart;
 
 extern int Mod(int, int);

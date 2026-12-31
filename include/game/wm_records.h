@@ -130,7 +130,7 @@ typedef struct {
 } WmScanExEvent;                /* 0x70 bytes */
 
 typedef struct WirelessReply {
-    unsigned short operation;
+    unsigned short command;
     unsigned short error;
     unsigned short unk04;
     unsigned short unk06;
@@ -138,7 +138,7 @@ typedef struct WirelessReply {
 } WirelessReply;
 
 typedef struct ScanResults {
-    unsigned short operation;
+    unsigned short command;
     unsigned short error;
     unsigned short unk04;
     unsigned short unk06;
@@ -213,6 +213,7 @@ typedef struct WmScanParameter {
     };
 } WmScanParameter;
 
+/* The answer of WM_MeasureChannel: how busy a channel is. */
 typedef struct MeasureCallback {
     unsigned short command, error;
     unsigned char pad4[4];

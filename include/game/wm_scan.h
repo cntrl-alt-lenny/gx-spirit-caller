@@ -10,8 +10,8 @@ typedef struct ScannedNetwork {
     u16 networkNameBytes;
     u8 networkName[0x20];
     u16 flags;
-    u16 basicRates;         /* up to unk34 as in WcmBssDesc */
-    u16 supportedRates;
+    u16 basicRates;         /* (guess) up to unk34 as in WcmBssDesc */
+    u16 supportedRates;     /* (guess) */
     u16 beaconInterval;
     u16 unk34;
     u16 channel;

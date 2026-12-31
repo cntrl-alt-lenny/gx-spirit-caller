@@ -45,8 +45,9 @@ enum {
     CARD_MODE_DIRECT            /* the addresses go to the other processor as they are */
 };
 
-/* pageSize and addressBytes are named after their values for each kind of chip; only the other
- * processor reads them. */
+/* pageSize and addressBytes are guesses from the values for each kind of chip (kind 3 has its whole
+ * capacity as pageSize). In this program only Cartridge_SetBackupParameters reads one of them: it
+ * copies pageSize to sectorSize for kind 1. */
 typedef struct {
     u32 capacity, sectorSize, pageSize, addressBytes;
     u32 unk28, unk2c, unk30, unk34, unk38, unk3c, unk40, unk44;
