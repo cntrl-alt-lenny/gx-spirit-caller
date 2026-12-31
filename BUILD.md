@@ -102,6 +102,7 @@ the ledger. The ones you run yourself:
 | `configure.py <ver>` | Before building a region, and whenever `.c` files are added |
 | `gate3.py --scope all --log <log>` | The three-region check for any build-path change |
 | `check_references.py --version <ver>` | Run by the gate; by hand to list differences (`--list`) |
+| `check_link_layout.py --version <ver>` | Whether the linker put each symbol where `symbols.txt` has it. The SHA-1 cannot show that, as two build steps write the addresses of `relocs.txt` into the linked files. Run by the gate |
 | `check_fake_matches.py [--version <ver>]` | After changing `src/` or `libs/`; the gate and CI run it |
 | `check_baseline_growth.py --base <ref>` | Whether a baseline gained a line since the merge base, renames followed; CI runs it |
 | `protected_paths.py --check <path>` | Whether agent settings protect a path |

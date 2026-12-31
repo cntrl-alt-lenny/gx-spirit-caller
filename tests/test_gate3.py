@@ -356,6 +356,7 @@ class TestCheckersDecideTheVerdict(unittest.TestCase):
         every = ["--version", "eur", "--version", "usa", "--version", "jpn"]
         self.assertEqual(refs[0][2:], every)
         self.assertEqual(lint[0][2:], every)
+        self.assertIn([gate3.PY, "tools/check_link_layout.py", *every], calls)
         self.assertIn([gate3.PY, "tools/check_call_mismatches.py", "--check", *every], calls)
         self.assertIn("GATE PASS", output)
         self.assertEqual(output.splitlines()[-1], "gate3: GATE EXIT 0")
@@ -366,6 +367,11 @@ class TestCheckersDecideTheVerdict(unittest.TestCase):
         self.assertIn("GATE FAIL", output)
         self.assertIn("references check did not pass (exit 1)", output)
         self.assertEqual(output.splitlines()[-1], "gate3: GATE EXIT 1")
+
+    def test_a_symbol_in_the_wrong_place_fails_the_gate(self):
+        code, output, _ = self._gate({"link_layout": 1})
+        self.assertEqual(code, 1)
+        self.assertIn("link-layout check did not pass (exit 1)", output)
 
     def test_a_failing_lint_fails_the_gate(self):
         code, output, _ = self._gate({"fake_matches": 1})
