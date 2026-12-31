@@ -11,6 +11,7 @@
 #define GAME_DWC_SESSION_H_
 
 #include "game/socket_start.h"
+#include "game/socket_address.h"
 #include "game/runtime_length.h"
 #include "game/friend_key.h"
 #include "game/dwc_status.h"
@@ -366,12 +367,7 @@ typedef struct DwcMatchNat {
 } DwcNatPeer;
 
 /* Where to reach a peer, as DwcMatch_HandleNatResult gets it. */
-typedef struct {
-    unsigned char unk0;
-    unsigned char unk1;
-    unsigned short port;            /* in network order */
-    unsigned int address;
-} DwcNatAddress;                    /* 8 bytes */
+typedef SocketAddress DwcNatAddress;    /* 8 bytes */
 
 enum { DWC_MAX_PLAYERS = 32 };
 

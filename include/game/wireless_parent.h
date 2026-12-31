@@ -13,8 +13,9 @@ typedef struct {
 
 /* Wh_StartAsChild copies 0xc0 bytes from the scan list. */
 typedef struct ParentInfo {
-    int unk0;
-    unsigned char scanKey[12];                 /* compared by Wireless_AddParent */
+    unsigned short length;                     /* of the whole, in halfwords (WM_StartConnectEx) */
+    unsigned short info;
+    unsigned char scanKey[12];                /* compared by Wireless_AddParent */
     char pad10[0x2c];
     unsigned short gameInfoLength;   /* 0x3c */
     char pad3e[6];

@@ -394,7 +394,7 @@ typedef struct {
 
 /* The answer to measuring how busy a channel is. */
 typedef struct {
-    u16 unk00;
+    u16 command;
     u16 error;
     u16 unk04;
     u16 unk06;
@@ -424,12 +424,13 @@ typedef struct {
 
 /* What the console's settings say about its owner: OwnerInfo of OS_GetOwnerInfo. */
 typedef struct OwnerInfo {
-    u8 unk00;
+    u8 language;
     u8 colour;
-    u8 unk02[2];
+    u8 birthday[2];
     u16 displayName[10];
     u16 nameChars;
-    u16 unk1a[27];
+    u16 text[26];
+    u16 textLength;
 } ConsoleOwner;
 
 /* Sending the program to other consoles (the parent's side). */

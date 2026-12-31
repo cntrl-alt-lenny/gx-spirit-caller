@@ -32,7 +32,7 @@ extern void Memory_FreeBlockIrqOff(void *block);
 extern int ErrorScreen_ShowDamagedSave(void);
 /* The thread header defines u32 as long, incompatible with the game headers here. */
 extern struct {
-    int unk00;
+    unsigned short switchPending, switchBlocked;
     void *current;
 } gOsThreadInfo;
 

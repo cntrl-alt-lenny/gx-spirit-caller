@@ -45,8 +45,11 @@ enum {
     CARD_MODE_DIRECT            /* the addresses go to the other processor as they are */
 };
 
+/* pageSize and addressBytes are named after their values for each kind of chip; only the other
+ * processor reads them. */
 typedef struct {
-    u32 capacity, sectorSize, unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c, unk40, unk44;
+    u32 capacity, sectorSize, pageSize, addressBytes;
+    u32 unk28, unk2c, unk30, unk34, unk38, unk3c, unk40, unk44;
     unsigned char unk48;
     char pad49[3];
     u32 flags;

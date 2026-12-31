@@ -152,7 +152,7 @@ typedef struct ScanResults {
 
 /* WM_StartParent reports joins and departures. The console number selects a bit. */
 typedef struct {
-    unsigned short unk00;
+    unsigned short command;
     unsigned short failure;
     unsigned short unk04;
     unsigned short unk06;
