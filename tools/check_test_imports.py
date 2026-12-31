@@ -76,6 +76,8 @@ def _first_party_module_names(root: Path) -> set[str]:
                 relative = relative.parent
             if relative.parts:
                 names.add(relative.parts[0])
+    # Helpers that several test files share; `discover -s tests` finds them. A test file is none.
+    names |= {path.stem for path in (root / "tests").glob("*.py") if not path.stem.startswith(("test_", "__"))}
     return names
 
 

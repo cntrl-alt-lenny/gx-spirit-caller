@@ -18,7 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check_references  # noqa: E402
 import file_name_blocks  # noqa: E402
 import region_sync as rs  # noqa: E402
-from test_region_sync import BASE, code, region, small_elf, start_up_elf  # noqa: E402
+from region_sync_objects import BASE, code, region, small_elf, start_up_elf  # noqa: E402
 
 
 class SmallTree(unittest.TestCase):

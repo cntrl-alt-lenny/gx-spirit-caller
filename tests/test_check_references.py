@@ -18,7 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import check_references as cr  # noqa: E402
 import patch_lcf_arm9_align  # noqa: E402
-from test_region_sync import start_up_elf  # noqa: E402
+from region_sync_objects import start_up_elf  # noqa: E402
 
 ABS32, PC24 = 2, 1
 
