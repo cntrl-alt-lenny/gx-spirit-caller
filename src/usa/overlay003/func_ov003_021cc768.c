@@ -1,4 +1,5 @@
-/* Choosing a coin with the touch screen plays a sound. It does not in the European version. */
+/* Letting go of a coin on the touch screen asks for SOUND_DECIDE here, and Ov003_PlayJanken asks for
+ * it again. In the European version only Ov003_PlayJanken does. */
 #include "../game/ov003_core.h"
 
 #define WIFI_TIME (10 * 60)         /* frames */

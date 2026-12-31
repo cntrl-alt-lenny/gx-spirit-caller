@@ -38,7 +38,7 @@ int Ov002_FinishTurn(void) {
         } else if (DUEL.turnCount == DUEL.timeUpTurn + 3 &&
                    DUEL.players[side & 1].lifePoints != DUEL.players[(1 - side) & 1].lifePoints) {
             winner = DUEL.players[1].lifePoints > DUEL.players[0].lifePoints ? 1 : 0;
-            DUEL.winner = winner == DUEL_INFO.localPlayer ? 1 : 2;
+            DUEL.winner = winner == DUEL_INFO.localPlayer ? WIN_LOCAL : WIN_OTHER;
             DUEL.players[winner & 1].result = 9;
             DUEL.over = 1;
         } else {

@@ -3,10 +3,11 @@
 #include "../game/ov002_command.h"
 #include "../game/ov002_display_commands.h"
 #include "../game/ov002_screen.h"
+#include "../game/ov002_turn.h"
 
 #include "../game/ov002_screen_command.h"
 
-/* Winner codes 1 and 2 are relative to the console that sent the result. */
+/* WIN_LOCAL and WIN_OTHER are relative to the console that sent the result. */
 void Ov002_CommandShowDuelResult(void) {
     int sender = COMMAND_PLAYER;
     int winner = COMMAND.a;
@@ -18,11 +19,11 @@ void Ov002_CommandShowDuelResult(void) {
 
         if (sender == remotePlayer) {
             switch (winner) {
-            case 1:
-                winner = 2;
+            case WIN_LOCAL:
+                winner = WIN_OTHER;
                 break;
-            case 2:
-                winner = 1;
+            case WIN_OTHER:
+                winner = WIN_LOCAL;
                 break;
             }
             DUEL.winner = winner;
@@ -32,21 +33,21 @@ void Ov002_CommandShowDuelResult(void) {
 
         {
             int result;
-            if (winner == 2) {
+            if (winner == WIN_OTHER) {
                 resultPlayer = remotePlayer & 1;
                 result = DUEL.players[resultPlayer].result;
             } else {
                 resultPlayer = localPlayer & 1;
                 result = DUEL.players[resultPlayer].result;
             }
-            Ov002_StartScreenCommand(2, winner, result, 0);
+            Ov002_StartScreenCommand(SCREEN_RESULT, winner, result, 0);
         }
 
         COMMAND_QUEUE.step += 1;
         return;
     }
 
-    if (Ov002_IsScreenCommandBusy(2) == 0) {
+    if (Ov002_IsScreenCommandBusy(SCREEN_RESULT) == 0) {
         COMMAND_QUEUE.active = 0;
     }
 }

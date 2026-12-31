@@ -10,9 +10,9 @@
 #include "../game/ov002_records.h"
 #include "../game/ov002_rewards.h"
 
-/* A DeckCards pointer moves the base of the loads and changes the loop. */
-/* These two lists describe the starting cards. Each player occupies 0x108 bytes.
- * The count labels address the first player directly. */
+/* One player's starting deck in DUEL_INFO, 0x108 bytes per player, seen from the start of DUEL_INFO.
+ * DeckCards has the same lists, but a pointer to it moves the base of the loads and changes the
+ * loop. The count labels address the first player directly. */
 typedef struct {
     char pad0[0x14];
     u32 mainCount, unk18, extraCount;
@@ -43,9 +43,9 @@ int Ov002_GetDuelBonusCount(int bonus) {
 
     switch (bonus) {
     case 1:
-        return TURN.winner == 1 ? 0 : (int)TURN.turnCount + 1;
+        return TURN.winner == WIN_LOCAL ? 0 : (int)TURN.turnCount + 1;
     case 4:
-        if (Duel_IsShadowDuel() && TURN.linked == 0 && TURN.winner != 2) {
+        if (Duel_IsShadowDuel() && TURN.linked == 0 && TURN.winner != WIN_OTHER) {
             return 1;
         }
         return 0;
@@ -59,7 +59,7 @@ int Ov002_GetDuelBonusCount(int bonus) {
             ok = 0;
         }
         if (ok) {
-            if (gSharedState.duelResult == 1) {
+            if (gSharedState.duelResult == WIN_LOCAL) {
                 result = 1;
             }
         }

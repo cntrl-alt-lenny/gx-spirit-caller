@@ -9,13 +9,13 @@ int Ov002_CalculateDuelBonus(int bonus) {
     int factor;
 
     switch (TURN.winner) {
-    case 1:
-        if (TURN.duelKind == 3 && bonus > 0) {
+    case WIN_LOCAL:
+        if (TURN.duelKind == PUZZLE_DUEL && bonus > 0) {
             return 0;
         }
         break;
-    case 2:
-    case 3:
+    case WIN_OTHER:
+    case WIN_DRAW:
         if (bonus > 5) {
             return 0;
         }
