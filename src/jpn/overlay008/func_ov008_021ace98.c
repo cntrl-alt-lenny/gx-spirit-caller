@@ -1,3 +1,5 @@
+/* In the European version the pack also becomes the selected one (gOv008_PackList.selected). Here it
+ * does not. */
 #include "../game/ov008_core.h"
 
 /* Forgets the order for the pack under the cursor. */

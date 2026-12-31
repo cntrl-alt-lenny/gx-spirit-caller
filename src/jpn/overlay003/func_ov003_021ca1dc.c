@@ -1,20 +1,6 @@
+/* The name of a deck or a title is always drawn. The European version shows "?" for one that is wider
+ * than 144 pixels. */
 #include "../game/ov003_core.h"
-
-extern const StrengthTexts gOv003_StrengthTexts;
-extern char gOv003_PathJankenUeBg[];
-extern char gOv003_PathNameBar[];
-extern char gOv003_PathTuyosaBar[];
-extern char gOv003_PathChrfade[];
-extern char gOv003_PathJankenSitaBg[];
-extern char gOv003_PathNameBarBlue[];
-extern char gOv003_PathCoinObj[];
-extern char gOv003_PathCoinCursor[];
-extern char gOv003_PathCoinKati[];
-extern char gOv003_PathSenkouBar[];
-extern char gOv003_PathSenkouBarCursor[];
-extern char gOv003_PathTimeObj[];
-extern char gOv003_PathWfIcons[];
-extern char gOv003_PathWlIcons[];
 
 #define TEXT_BUFFER 32
 

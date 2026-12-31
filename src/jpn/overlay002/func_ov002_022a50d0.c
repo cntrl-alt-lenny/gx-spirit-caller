@@ -1,7 +1,10 @@
+/* The notice's tiles are loaded from the start of the layer's tile memory. The European version
+ * clears the first two tiles and loads the picture behind them. */
+#include "../game/ov002_backgrounds.h"
+#include "../game/ov002_strings.h"
+#include "game/ov002_transform.h"
 #include "../game/scene2d.h"
 #include "../game/ov002_view.h"
-
-struct Mtx22 { s32 m[4]; };                 /* <nitro/fx_mtx.h> has another u32 */
 
 #define BG_AFFINE_256 0x4000                /* of BGCNT: 256 by 256 pixels for a turned layer */
 #define PLANES_AND_BACKDROP 0x3f
@@ -12,12 +15,6 @@ extern void MTX_SetScale22_(int *matrix, int a, int b);
 /* long, as s32 is in <nitro/types.h>: int gives other registers here. */
 extern void G2x_SetBGyAffine_(unsigned long regAddress, const struct Mtx22 *mtx, long centerX,
         long centerY, long x, long y);
-extern void Ov002_SetDuelStatusVisible(Ov002DuelStatus *status, int visible);
-extern char gOv002_SurrenderNoticePath[];
-extern char gOv002_TimeNotice0Path[];
-extern char gOv002_ExtraNoticePath[];
-extern char gOv002_SuddenNoticePath[];
-extern char gOv002_MainBg2Transform[], gOv002_SubBg2Transform[];
 
 /* One frame of a notice about giving up or about the time: it shrinks to its normal size while it
  * fades in, stays for 100 frames and fades out. Two of the notices are on both screens. */
@@ -124,12 +121,12 @@ void Ov002_UpdateDuelNotice(Ov002Banner *banner) {
         half = height / 2;
         y = -(96 - half);
         G2x_SetBGyAffine_((u32)gOv002_MainBg2Transform, &matrix, 128, half, 0, y);
-        G2x_SetBlendAlpha_((void *)&REG_BLDCNT, PLANE_BG2, PLANES_AND_BACKDROP, alpha, remaining);
+        G2x_SetBlendAlpha_(&REG_BLDCNT, PLANE_BG2, PLANES_AND_BACKDROP, alpha, remaining);
         planes = (REG_DISPCNT & PLANES_MASK) >> 8;
         REG_DISPCNT = (REG_DISPCNT & ~PLANES_MASK) | PLANES(planes | PLANE_BG2);
         if (bothScreens) {
             G2x_SetBGyAffine_((u32)gOv002_SubBg2Transform, &matrix, 128, half, 0, y);
-            G2x_SetBlendAlpha_((void *)&REG_DB_BLDCNT, PLANE_BG2, PLANES_AND_BACKDROP, alpha,
+            G2x_SetBlendAlpha_(&REG_DB_BLDCNT, PLANE_BG2, PLANES_AND_BACKDROP, alpha,
                     remaining);
             planes = (REG_DB_DISPCNT & PLANES_MASK) >> 8;
             REG_DB_DISPCNT = (REG_DB_DISPCNT & ~PLANES_MASK) | PLANES(planes | PLANE_BG2);
@@ -151,9 +148,9 @@ void Ov002_UpdateDuelNotice(Ov002Banner *banner) {
         banner->timer++;
         alpha = 16 - banner->timer;
         remaining = 16 - alpha;
-        G2x_SetBlendAlpha_((void *)&REG_BLDCNT, PLANE_BG2, PLANES_AND_BACKDROP, alpha, remaining);
+        G2x_SetBlendAlpha_(&REG_BLDCNT, PLANE_BG2, PLANES_AND_BACKDROP, alpha, remaining);
         if (bothScreens) {
-            G2x_SetBlendAlpha_((void *)&REG_DB_BLDCNT, PLANE_BG2, PLANES_AND_BACKDROP, alpha,
+            G2x_SetBlendAlpha_(&REG_DB_BLDCNT, PLANE_BG2, PLANES_AND_BACKDROP, alpha,
                     remaining);
         }
         if (banner->timer < 16) {

@@ -1,67 +1,37 @@
-/* Ov011_GoToGoal: pick a signed-byte value from one of two lookup
- * tables (or a helper) by idx range, stash idx into the 284 bitfield's
- * idxbyte slot, then dispatch on the 264 mode word: mode 0 runs the settle
- * pass and writes state 4; mode 1 compares the picked value against a 268
- * sub-field and writes state 7 (match, via Ov011_WalkToGoal) or state 3 (mismatch,
- * via Ov011_LeaveAreaForGoal), both also stashing the value's low nibble.
- *
- *     stmdb sp!, {r4, r5, r6, lr}
- *     mov   r6, r0
- *     cmp   r6, #0x7d
- *     ldr   r4, .L_LIT0          ; gOv011_Map
- *     blt   .L_2c
- *     ...
- *     ldmia sp!, {r4, r5, r6, pc}
- */
+#include "../game/ov011_core.h"
 
-extern char gOv011_Map[];
-extern signed char gOv011_GoalPoints[];
-extern signed char gOv011_PlaceList[];
+extern void Ov011_WalkToGoal(int goal);
 
-extern int Duelist_GetRecordedArea(int a0);
-extern void Ov011_EndWalking(void);
-extern void Ov011_GoToGoalArea(int v);
-extern void Ov011_WalkToGoal(int idx);
-extern void Ov011_LeaveAreaForGoal(void);
+/* Starts the way to a goal; Ov011_UpdateGoal goes on with it. */
+void Ov011_GoToGoal(int goal) {
+    MapWork *map = &gOv011_Map;
+    int area;
 
-void Ov011_GoToGoal(int idx) {
-    char *b = gOv011_Map;
-    int v;
-    int mode;
-
-    if (idx >= 0x7d) {
-        v = *(signed char *)(gOv011_GoalPoints + (idx - 0x7d) * 6);
-        goto have_v;
+    if (goal >= GOAL_POINTS) {
+        area = gOv011_GoalPoints[goal - GOAL_POINTS].area;
+    } else if (goal >= GOAL_PLACES) {
+        area = gOv011_PlaceList[goal - GOAL_PLACES].area;
+    } else {
+        area = Duelist_GetRecordedArea(goal);
     }
-    if (idx >= 0x66) {
-        v = *(signed char *)(gOv011_PlaceList + (idx - 0x66) * 2);
-        goto have_v;
-    }
-    v = Duelist_GetRecordedArea(idx);
-have_v:;
-
-    *(int *)(b + 0x284) = (*(int *)(b + 0x284) & ~0xff000) | (((unsigned int)idx << 24) >> 12);
-
-    mode = *(int *)(b + 0x264);
-    switch (mode) {
-    case 0:
+    map->goal = goal;
+    switch (map->view) {
+    case VIEW_ISLAND:
         Ov011_EndWalking();
-        Ov011_GoToGoalArea(v);
-        *(int *)(b + 0x284) = (*(int *)(b + 0x284) & ~0xf00) | (((unsigned int)v << 28) >> 20);
-        *(int *)(b + 0x284) = (*(int *)(b + 0x284) & ~0xff) | 4;
+        Ov011_GoToGoalArea(area);
+        map->goalArea = area;
+        map->goalStep = GOAL_CHOOSE_AREA;
         break;
-    case 1: {
-        unsigned int f268 = *(unsigned int *)(b + 0x268);
-        if (v == (int)((f268 << 23) >> 28)) {
-            Ov011_WalkToGoal(idx);
-            *(int *)(b + 0x284) = (*(int *)(b + 0x284) & ~0xff) | 7;
-            *(int *)(b + 0x284) = (*(int *)(b + 0x284) & ~0xf00) | (((unsigned int)v << 28) >> 20);
+    case VIEW_AREA:
+        if (area == map->area) {
+            Ov011_WalkToGoal(goal);
+            map->goalStep = GOAL_WALK;
+            map->goalArea = area;
         } else {
             Ov011_LeaveAreaForGoal();
-            *(int *)(b + 0x284) = (*(int *)(b + 0x284) & ~0xff) | 3;
-            *(int *)(b + 0x284) = (*(int *)(b + 0x284) & ~0xf00) | (((unsigned int)v << 28) >> 20);
+            map->goalStep = GOAL_WAIT_FOR_ISLAND;
+            map->goalArea = area;
         }
         break;
-    }
     }
 }
