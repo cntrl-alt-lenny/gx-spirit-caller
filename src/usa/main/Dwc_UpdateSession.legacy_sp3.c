@@ -94,12 +94,12 @@ void Dwc_UpdateSession(void) {
         }
         break;
     }
-    if (gDwcControl->match.isReportOver != 1) {
+    if (gDwcControl->match.stopReportingRequested != 1) {
         return;
     }
     if (gDwcControl->match.report != 0) {
         GsReport_StopReporting(gDwcControl->match.report);
         gDwcControl->match.report = 0;
     }
-    gDwcControl->match.isReportOver = 0;
+    gDwcControl->match.stopReportingRequested = 0;
 }

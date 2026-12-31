@@ -4,11 +4,11 @@
 int DwcAp_GetConnectErrorCode(DwcApContext *p)
 {
     int result;
-    if (p->unk16 < 10) {
-        if (p->unk14 == 3) result = -51100 - p->networkKind;
-        else if (p->unk14 == 4) result = -51200 - p->networkKind;
+    if (p->highestState < 10) {
+        if (p->networkResult == 3) result = -51100 - p->networkKind;
+        else if (p->networkResult == 4) result = -51200 - p->networkKind;
         else result = -51300 - p->networkKind;
-    } else if (p->unk16 < 13) {
+    } else if (p->highestState < 13) {
         result = -52000 - p->networkKind;
     } else {
         result = p->checkError;

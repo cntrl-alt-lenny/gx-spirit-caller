@@ -157,20 +157,20 @@ extern void Wifi_CleanUpAndClearError(WifiSession *session);                /* c
 extern int Wifi_CountFriends(WifiSession *session);                 /* how many friends there are */
 extern int Wifi_IsUserRecordDirty(WifiSession *session);                 /* must the user data be saved? */
 extern void Wifi_MarkUserRecordSaved(WifiSession *session);                /* they are saved */
-extern int Wifi_SearchForOpponent(WifiSession *session, int players, const char *filter);    /* searches */
-extern int Wifi_WaitForFriend(WifiSession *session, int players);    /* lets friends come */
-extern int Wifi_JoinFriend(WifiSession *session, int friend);     /* connects to one */
+extern int Wifi_SearchForOpponent(WifiSession *session, int playerCount, const char *filter);    /* searches */
+extern int Wifi_WaitForFriend(WifiSession *session, int playerCount);    /* lets friends come */
+extern int Wifi_JoinFriend(WifiSession *session, int friendIndex);     /* connects to one */
 extern int Wifi_CancelMatch(WifiSession *session);                 /* cancels it */
 extern int Wifi_CloseMatchToNewPlayers(WifiSession *session, int isClosed);   /* nobody else may come */
 extern void Wifi_SetSearchOption(WifiSession *session, int minPlayers, int timeout);
 extern int Wifi_EndMatch(WifiSession *session);                 /* ends the match */
 extern int Wifi_ResetMatch(WifiSession *session);                 /* ready for the next match */
 extern int Wifi_GetFriendKey(WifiSession *session, int index, DwcRecord *key);       /* gives it */
-extern void Wifi_StartFriendWatch(FriendWatch *watch, int perFrame, int interval, int isOnce,
+extern void Wifi_StartFriendWatch(FriendWatch *watch, int perFrame, int interval, int flag,
                           FriendStatus *status, FriendDetails *details);
 extern void Wifi_UpdateFriendWatch(FriendWatch *watch, DwcRecord *friends, int count, int unused);
 extern void Wifi_StopFriendWatch(FriendWatch *watch);                  /* ends it */
-extern void Wifi_InitSearchKey(SearchKey *key, const char *name, int value);
+extern void Wifi_InitSearchKey(SearchKey *key, const char *src, int value);
 extern void Wifi_RegisterSearchKeys(SearchKey *keys, int count);          /* tells the library */
 extern int Wifi_FindErrorText(int type, int code);                   /* the text for an error */
 extern int Wifi_ShouldLogOutForError(u32 text);                             /* is it the end? */
@@ -184,7 +184,7 @@ extern void OS_HaltForever(void);                /* stops the console */
 
 /* Main's own task for the link, Wifi_StartLinkTask starts it. */
 extern u64 Wifi_StartLinkTask(void);
-extern int Wifi_HasOnlineFriend(void);                 /* is a friend waiting? */
+extern int Wifi_HasOnlineFriend(void);                 /* is a friend online? */
 extern u8 *Wifi_GetDuplicateFriendMap(void);                 /* which friends are the same as another one */
 extern void Wifi_ClearDuplicateFriendMap(void);                /* forgets that */
 

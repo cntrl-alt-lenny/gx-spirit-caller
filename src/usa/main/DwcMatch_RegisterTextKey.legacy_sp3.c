@@ -6,7 +6,6 @@
 
 #include "../game/dwc_match.h"
 
-extern unsigned char gDwcMatchKeys[]; /* id */
 extern unsigned char gDwcMatchKeys_IsText[]; /* isText */
 extern unsigned char data_0219dbd6[]; /* unk2 */
 extern unsigned char gDwcMatchKeys_Name[]; /* name */
@@ -22,8 +21,7 @@ int DwcMatch_RegisterTextKey(unsigned int id, const char *name, const char *valu
     int off;
 
     if (name == 0 || value == 0) return 0;
-    if (id >= DWC_KEY_FIRST &&
-        gDwcMatchKeys[(id - DWC_KEY_FIRST) * sizeof(DwcMatchKey)] != 0) {
+    if (id >= DWC_KEY_FIRST && gDwcMatchKeys[id - DWC_KEY_FIRST].id != 0) {
         if (*(char **)(gDwcMatchKeys_Name + (id - DWC_KEY_FIRST) * sizeof(DwcMatchKey)) != 0 &&
             strcmp(*(unsigned char **)(gDwcMatchKeys_Name +
                                        (id - DWC_KEY_FIRST) * sizeof(DwcMatchKey)),

@@ -1,16 +1,10 @@
-typedef struct {
-    char pad[0x44];
-    int f44;
-    int f48;
-} T_0204965c;
+#include "../game/dwc_session.h"
 
-extern T_0204965c *gDwcFriends;
-
-int DwcFriends_SetCallbackAndContext(int a0, int a1) {
+int DwcFriends_SetCallbackAndContext(DwcBuddyCallback callback, struct WifiSession *session) {
     if (gDwcFriends == 0) {
         return 0;
     }
-    gDwcFriends->f44 = a0;
-    gDwcFriends->f48 = a1;
+    gDwcFriends->buddyCallback = callback;
+    gDwcFriends->buddyArg = session;
     return 1;
 }

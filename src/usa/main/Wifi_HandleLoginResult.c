@@ -2,10 +2,8 @@
 
 extern int DwcAuth_GetSuccessKind(void);         /* the login server's verdict on the name */
 extern unsigned long long DWC_CreateFriendKey(DwcUserData *userData);
-/* The callback is for when a friend has accepted too. */
-extern int DwcFriends_SetCallbackAndContext(int callback, int arg);
-extern int DwcFriends_SetCallbackPair(void (*unk54)(int, int, void *, int),
-                         void (*unk58)(int, int, int, int, void *));
+extern int DwcFriends_SetCallbackPair(void (*firstFriendCallback)(int, int, void *, int),
+                         void (*secondFriendCallback)(int, int, int, int, void *));
 
 extern void Wifi_HandleFriendConfirmed(int friendIndex, WifiSession *session);
 extern void Wifi_ForwardFirstFriendCallback(int a, int b, void *session, int unused);
@@ -32,7 +30,7 @@ void Wifi_HandleLoginResult(int error, int profileId, int arg) {
     if ((unsigned int)(friendCode >> 32) == 0 && low == 0) {
         return;
     }
-    DwcFriends_SetCallbackAndContext((int)Wifi_HandleFriendConfirmed, (int)session);
+    DwcFriends_SetCallbackAndContext(Wifi_HandleFriendConfirmed, session);
     Wifi_StartFriendSync(session);
     DwcFriends_SetCallbackPair(Wifi_ForwardFirstFriendCallback, Wifi_ForwardSecondFriendCallback);
     if (session->loginCallback != 0) {

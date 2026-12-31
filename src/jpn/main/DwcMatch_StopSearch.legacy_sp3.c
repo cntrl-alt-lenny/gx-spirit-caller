@@ -28,5 +28,5 @@ void DwcMatch_StopSearch(void) {
     }
 
     DwcMatch_ClearSearchKeys();
-    DWC_MATCH->unk18 = 1;
+    DWC_MATCH->stopReportingRequested = 1;
 }

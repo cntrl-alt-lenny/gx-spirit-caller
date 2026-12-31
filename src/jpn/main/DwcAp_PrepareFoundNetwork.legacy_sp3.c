@@ -1,11 +1,3 @@
-enum {
-    DWC_AP_USB = 6,
-    DWC_AP_SHAP,
-    DWC_AP_FREE_SPOT,
-    DWC_AP_WAYPORT,
-    DWC_AP_WFC
-};
-
 #include "../game/dwc_ap_scan.h"
 #include <nitro/mi.h>
 
@@ -22,7 +14,7 @@ int DwcAp_PrepareFoundNetwork(DwcApWork *work) {
     work->networkKind = DwcAp_NextMatchingNetworkKind(work);
     MI_CpuFill8(&work->wep, 0, sizeof(work->wep));
     if (DwcAp_FillOptionsForNetworkKind(work, work->networkKind, &work->wep)) {
-        work->unkd0b = 1;
+        work->useConnectOption40000 = 1;
         if (flag(network) == 0) {
             work->foundState[work->joinIndex].result = 3;
             return 9;
@@ -32,14 +24,14 @@ int DwcAp_PrepareFoundNetwork(DwcApWork *work) {
             return 9;
         }
     } else {
-        work->unkd0b = 0;
+        work->useConnectOption40000 = 0;
         if (flag(network) == 1) {
             work->foundState[work->joinIndex].result = 3;
             return 9;
         }
     }
-    work->unkd14[1] = 0;
-    work->unkd14[0] = 0;
+    work->attemptIndex = 0;
+    work->connectFailure = 0;
     return 8;
 }
 

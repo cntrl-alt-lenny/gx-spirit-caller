@@ -8,7 +8,7 @@ extern void OS_HaltForever(void);
 int Wifi_InitLinkTask(LinkTask *task) {
     Wifi_SetLinkTask(task);
     task->isStopRequested = 0;
-    task->unk34 = 0;
+    task->wasMatchConnected = 0;
     task->pendingMask = 0;
     task->sendSize = 0;
     if (Wifi_SetUpGameSession(task) < 0) {

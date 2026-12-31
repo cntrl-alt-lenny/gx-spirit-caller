@@ -2,7 +2,6 @@
 #include <nitro/mi.h>
 
 extern struct Gt2Connection *gDwcConnectionSlots[32];
-extern char gDwcConnectionInfos[];
 
 void Dwc_ClearConnections(void) {
     Fill32(0, gDwcConnectionSlots, 0x80);

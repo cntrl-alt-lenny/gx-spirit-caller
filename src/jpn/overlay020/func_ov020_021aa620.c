@@ -320,7 +320,7 @@ int gOv020_PaletteProxy[5] = {0};
 int gOv020_ImageProxy[9] = {0};
 Quiz gOv020_Quiz = {0};
 
-extern void *gOv020_BgFiles[6];
+extern const char *gOv020_BgFiles[6];
 /* One table {ncgr, nclr, nanr, ncer}[2] of paths, reached through a label for each column. */
 extern struct {
     char *file;
@@ -351,7 +351,7 @@ extern TextState gTextState;
 extern void *Memory_AllocForGroup(int size, int alignment, int group);
 extern void Memory_Free(void *block);
 extern void Memory_FreeBlock(void *block);
-extern void *File_Load(void *path, int alignment, int group);   /* loads a file into new memory */
+extern void *File_Load(const char *path, int alignment, int group);   /* loads a file into new memory */
 extern int File_Read(File *file, void *dst, int length);         /* reads */
 
 /* Texts */
