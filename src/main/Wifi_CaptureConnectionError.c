@@ -7,10 +7,10 @@ int Wifi_CaptureConnectionError(struct WifiSession *session) {
     int kind = Dwc_UpdateConnectionStatus();
 
     switch (kind) {
-    case 4:
+    case DWC_LINK_CONNECTED:
         break;
-    case 7:
-    case 8:
+    case DWC_LINK_FAILED:
+    case DWC_LINK_BROKEN:
         if (Wifi_CaptureError(session) != 0) {
             return -1;
         }

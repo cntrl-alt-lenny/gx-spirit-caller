@@ -10,7 +10,7 @@
  * The ships are prepared here for the weekday that comes. */
 void SysWork_StartNewDay(void) {
     int i;
-    DuelistState *person = (DuelistState *)GetSystemWork(); /* SavedSystem.people comes first */
+    DuelistState *person = GetSystemWork()->people;
     unsigned char *base;
 
     /* The shop sells twice a day. The lower bits of shopFlags count what it has done already. */

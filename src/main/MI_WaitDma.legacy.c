@@ -16,7 +16,7 @@ void MI_WaitDma(int channel) {
         volatile unsigned int *registers =
             (volatile unsigned int *)(DMA_REGISTERS + channel * 12);
 
-        *(volatile unsigned int *)(0x04000000 + channel * 12 + 0xb0) = 0;
+        registers[0] = 0;
         registers[1] = 0;
         registers[2] = DMA_ENABLE | DMA_SOURCE_FIXED | DMA_DEST_FIXED | 1;
     }
