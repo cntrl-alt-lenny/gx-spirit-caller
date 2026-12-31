@@ -13,11 +13,6 @@ extern void Dwc_HandlePing(struct Gt2Connection *connection, int latency);
 extern void Dwc_HandlePeerDisconnect(struct Gt2Connection *connection, int reason);
 extern void Dwc_HandleReceived(struct Gt2Connection *connection, void *data, int size,
                                int isReliable);
-extern void DwcLogin_InitLogin(DwcLoginWork *login, DwcUserData *userData, GpConnection **gp,
-                               int productId, unsigned int gameCode, unsigned short *playerName,
-                               DwcLoginCallback callback, int arg);
-extern void DwcFriends_InitWork(DwcFriendsWork *work, GpConnection **gp,
-                                unsigned short *playerName, DwcRecord *friends, int friendCount);
 extern void DwcMatch_HandleOutgoingConnection(struct Gt2Connection *connection, int result,
                                               void *message, int size);
 extern void DwcMatch_InitWork(void *memory, void *gpConnection, void **socket,

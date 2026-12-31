@@ -9,10 +9,6 @@
 #include "../game/dwc_session.h"
 #include "../game/datagrams.h"
 
-extern void Dwc_HandleBuddyMessage(GpConnection **gp, void *reply, void *user);
-extern void Dwc_HandleGpError(GpConnection **gp, void *reply, void *user);
-extern void Dwc_UpdateSession(void);
-
 /* From Gs_PollAvailability; 0: no answer yet. SERVER_GO_ON also comes if there was no socket or no
  * answer in time. The last two come from two bits of the answer. */
 enum { SERVER_GO_ON = 1, SERVER_REFUSED_BIT_0, SERVER_REFUSED_BIT_1 };

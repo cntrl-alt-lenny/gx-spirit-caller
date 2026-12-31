@@ -1,9 +1,6 @@
 #include "../game/dwc_account.h"
 #include "../game/wifi_session.h"
 
-extern int DWC_CheckUserData(DwcUserData *userData);
-extern int DWC_CheckHasProfile(DwcUserData *userData);
-
 /* Returns 1 if the user data is good and has a profile. Bad user data is made anew, and the friend
  * list is cleared with it. */
 int Wifi_CheckOrResetUserProfile(WifiSession *session) {

@@ -5412,7 +5412,7 @@ data_020d1890 kind:data(any) addr:0x020d1890
 data_020d18c8 kind:data(any) addr:0x020d18c8
 gEffectE0025LetterTransformCommands kind:data(any) addr:0x020d18e4
 data_020d18f2 kind:data(any) addr:0x020d18f2
-data_020d1924 kind:data(any) addr:0x020d1924
+gEffectE0025LetterLoopCommands kind:data(any) addr:0x020d1924
 data_020d194c kind:data(any) addr:0x020d194c
 data_020d1984 kind:data(any) addr:0x020d1984
 gEffectE0025LetterUnloadCommands kind:data(any) addr:0x020d1994

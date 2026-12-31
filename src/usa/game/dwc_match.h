@@ -16,7 +16,9 @@
 #ifndef GAME_DWC_MATCH_H_
 #define GAME_DWC_MATCH_H_
 
+#include "../game/dwc_status.h"
 #include "dwc_match_keys.h"
+#include "game/socket_address.h"
 #include "game/friend.h"
 
 #define DWC_MATCH_MAX_PLAYERS 32
@@ -129,12 +131,7 @@ typedef struct DwcMatchNat {
 } DwcMatchNat;
 
 /* Where to reach a peer, as DwcMatch_HandleNatResult gets it. */
-typedef struct {
-    unsigned char unk0;
-    unsigned char unk1;
-    unsigned short port;        /* 0x2: in network order */
-    unsigned int address;       /* 0x4 */
-} DwcNatAddress;                /* 8 bytes */
+typedef SocketAddress DwcNatAddress; /* 8 bytes */
 
 /* The players of the group to move to (DWC_CMD_MOVE), sent to the peers this console had. */
 typedef struct {
@@ -341,7 +338,6 @@ void DwcMatch_ConfigureMatch(int matchType, int maxMembers, DwcMatchedCallback c
                              void *arg);
 void DwcMatch_ResetMatch(int mode);
 void DwcMatch_StopSearch(void);
-void DwcMatch_Fail(int kind, int detail);
 void DwcMatch_CancelMatch(void);
 void DwcMatch_FinishCancellation(void);
 void DwcMatch_CancelOrRestartMatch(int action);
@@ -408,5 +404,8 @@ void DwcData_WriteMessageHeader(char *header, int type, int size);
 void DwcData_SendToPlayer(int recipientId, void *data, int size, int reliable); /* (guess) */
 void DwcData_ProcessReceivedChunk(int playerId, void *data, int size); /* a piece of a message body */
 void DwcData_ReceiveControlData(int playerId, unsigned char *data, int size);
+
+extern unsigned char gDwcMatchAidList[DWC_MATCH_MAX_PLAYERS];    /* the list of player IDs returned to the caller */
+extern DwcMatchWork *gDwcMatchWork;
 
 #endif /* GAME_DWC_MATCH_H_ */

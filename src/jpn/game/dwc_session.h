@@ -12,9 +12,14 @@
 #ifndef GAME_DWC_SESSION_H_
 #define GAME_DWC_SESSION_H_
 
+#include "../game/socket_start.h"
+#include "game/socket_address.h"
+#include "../game/runtime_length.h"
+#include "../game/friend_key.h"
+#include "../game/dwc_status.h"
 #include "game/dwc_console_id.h"
 #include "buddy_service.h"
-#include "game/dwc_record.h"
+#include "../game/saved_user.h"
 #include "wcm_records.h"
 
 struct DwcHttp;
@@ -190,6 +195,7 @@ typedef struct DwcApSocketSettings {
     int unk4c;                      /* 0x4c: 4 in gDwcApSocketSettingsDefaults */
     int unk50[2];
 } DwcApSocketSettings;              /* 0x58 bytes */
+extern const DwcApSocketSettings gDwcApSocketSettingsDefaults;
 
 /* ---- Errors, for Dwc_SetError with a detail number ---- */
 enum {
@@ -204,8 +210,6 @@ enum {
 
 /* From Dwc_GetFriendDataType. */
 enum { DWC_RECORD_EMPTY, DWC_RECORD_LOGIN_ID, DWC_RECORD_FRIEND_KEY, DWC_RECORD_PROFILE_ID };
-
-#include "../game/saved_user.h"
 
 /* A text made of a user ID (9 characters), the game code (4) and a player ID (7). */
 enum { DWC_USER_NAME_SIZE = 21, DWC_USER_ID_LENGTH = 9 };
@@ -366,12 +370,7 @@ typedef struct DwcMatchNat {
 } DwcNatPeer;
 
 /* Where to reach a peer, as DwcMatch_HandleNatResult gets it. */
-typedef struct {
-    unsigned char unk0;
-    unsigned char unk1;
-    unsigned short port;            /* in network order */
-    unsigned int address;
-} DwcNatAddress;                    /* 8 bytes */
+typedef SocketAddress DwcNatAddress;    /* 8 bytes */
 
 enum { DWC_MAX_PLAYERS = 32 };
 
@@ -549,12 +548,41 @@ extern void *DwcMatch_GetWork(void);
 #define DWC_TICKS_TO_MS(ticks) (((ticks) << 6) / 33514)
 
 /* Used all over this part */
-extern int Dwc_HasError(void);
-extern void Dwc_SetError(int error, int detail);
 extern void Dwc_SetSessionState(int state);
-extern void *Dwc_AllocateMemory(int block, int size);
-extern void Dwc_FreeMemory(int block, void *p, int size);
 extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);   /* copies memory */
-extern int Runtime_GetStringLength(const char *text);                                 /* length of a text */
+
+extern int DWC_CheckHasProfile(DwcUserData *self);
+extern int DWC_CheckUserData(DwcUserData *p);
+extern int DWC_GetGsProfileId(DwcUserData *userData, DwcRecord *friendRecord);
+extern void DWC_LoginIdToUserName(DwcUserData *userData, DwcRecord *loginId, char *out);
+extern void DwcFriends_BeginUpdate(char *unused0, char *unused1, DwcUpdateCallback callback,
+    int arg, DwcStatusCallback statusCallback, int statusArg, DwcRemovedCallback removedCallback,
+    int removedArg);
+extern int DwcFriends_GetBuddyStatus(DwcRecord *friendRecord, GpBuddyStatus *status);
+extern int DwcFriends_HandleAuthorisationNotice(GpConnection **gp, GpMessage *message, void *user);
+extern void DwcFriends_InitWork(DwcFriendsWork *work, GpConnection **gp,
+    unsigned short *playerName, DwcRecord *friends, int friendCount);
+extern void DwcLogin_InitLogin(DwcLoginWork *login, DwcUserData *userData, GpConnection **gp,
+    int productId, unsigned int gameCode, unsigned short *playerName, DwcLoginCallback callback,
+    int arg);
+extern void DwcLogin_StartAuthentication(DwcAuthCallback callback, int arg);
+extern int Dwc_CountWideChars(unsigned short *arr);
+extern int Dwc_DecodeBase64Variant(const char *src, unsigned int len, char *dst, unsigned int size);
+extern void Dwc_FormatDelimitedPair(const char *key, const char *value, char *out, int sep);
+extern void Dwc_HandleBuddyMessage(GpConnection **gp, void *reply, void *user);
+extern void Dwc_HandleFriendUpdateDone(int error, int isChanged, int unused);
+extern void Dwc_HandleGpError(GpConnection **gp, void *reply, void *user);
+extern void Dwc_InitSession(DwcSession *session, DwcUserData *userData, int productId,
+    const char *gameName, const char *secretKey, int sendBufferSize, int receiveBufferSize,
+    DwcRecord *friends, int friendCount);
+extern int Dwc_ReadDelimitedValue(char *key, char *out, char *text, int sep);
+extern void Dwc_ShutDownSession(void);
+extern int Dwc_StartFriendUpdate(int unused, DwcUpdateCallback callback, int arg,
+    DwcStatusCallback statusCallback, int statusArg, DwcRemovedCallback removedCallback,
+    int removedArg);
+extern int Dwc_StartLogin(unsigned short *playerName, int unused, DwcLoginCallback callback,
+    int arg);
+extern int Dwc_StepDisconnect(void);
+extern void Dwc_UpdateSession(void);
 
 #endif /* GAME_DWC_SESSION_H_ */
