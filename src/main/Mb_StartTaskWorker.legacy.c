@@ -13,9 +13,9 @@ void Mb_StartTaskWorker(MbWorker *memory, int size) {
         Mb_ResetTask(&memory->lastTask);
         memory->head = 0;
         stackSize = (size - (int)sizeof(MbWorker)) & ~3;
-        OS_CreateThread(memory, Mb_RunTaskWorker, memory, (char *)(memory + 1) + stackSize,
-            stackSize, 0);
-        OS_WakeupThreadDirect(memory);
+        OS_CreateThread((struct OSThread *)memory->thread, Mb_RunTaskWorker, memory,
+            (char *)(memory + 1) + stackSize, stackSize, 0);
+        OS_WakeupThreadDirect(memory->thread);
     }
     OS_RestoreIrq(irq);
 }

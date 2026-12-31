@@ -12,7 +12,7 @@ int Runtime_RaiseSignal(int n) {
     } else if (gRuntimeLockOwners[7] == gOsThreadInfo.current->id) {
         gCriticalRegionNestCounts[7]++;
     } else {
-        OS_LockMutex((char *)&gRuntimeSignalMutex);
+        OS_LockMutex(&gRuntimeSignalMutex);
         gRuntimeLockOwners[7] = gOsThreadInfo.current->id;
         gCriticalRegionNestCounts[7] = 1;
     }

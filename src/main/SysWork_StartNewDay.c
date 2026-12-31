@@ -6,11 +6,15 @@
 
 #define PACK_AT(base) ((SavedPack *)((base) + (u32)&((Save *)0)->packs))
 
+/* DuelistState.duelsToday: the offset of its word in the record, and its bits there. */
+#define DUELS_TODAY_WORD 0x10
+#define DUELS_TODAY_MASK 0xff0
+
 /* Ends the day: the shop, the duelists, the ships, the spirits and the mail change to the next one.
  * The ships are prepared here for the weekday that comes. */
 void SysWork_StartNewDay(void) {
     int i;
-    DuelistState *person = GetSystemWork()->people;
+    unsigned char *record = (unsigned char *)GetSystemWork();
     unsigned char *base;
 
     /* The shop sells twice a day. The lower bits of shopFlags count what it has done already. */
@@ -18,10 +22,12 @@ void SysWork_StartNewDay(void) {
         PackShop_SellSome();
     }
     gSave.shopFlags = 0;
-    /* Resets duelsToday of the 86 people. The original makes nine steps more: they clear the same bits
-     * in event.flags, in the unknown space after it and, last, in the word with visitEventSeen. */
-    for (i = 0; i < 95; i++, person++) {
-        person->duelsToday = 0;
+    /* Resets duelsToday of the 86 people. The original makes nine steps more, past the end of
+     * people: they clear the same bits in event.flags, in seven words of the unknown space after it
+     * and, last, in the word at 0x8e0, where visitEventSeen is one of them. So this goes by offsets
+     * in the whole record. */
+    for (i = 0; i < 95; i++, record += sizeof(DuelistState)) {
+        *(u32 *)(record + DUELS_TODAY_WORD) &= ~DUELS_TODAY_MASK;
     }
     switch (SysWork_GetWeekday()) {
     case MONDAY:

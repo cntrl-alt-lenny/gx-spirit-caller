@@ -4,8 +4,6 @@
 
 #include "game/card_service.h"
 
-extern void CARDi_CheckPulledOutCore(unsigned int value);
-
 /* Each DMA interrupt completes one block. Wake waiters before calling back on the last one. */
 void CARDi_OnReadCard(void) {
     MI_StopDma(gCartridgeState.dma);
