@@ -5,7 +5,7 @@
 #include "../game/deck.h"
 
 /* The lists of decks per person, one after another: a count, then that many deck numbers. */
-extern const unsigned short data_020b4a28[];
+extern const unsigned short gDeckPersonLists[];
 
 /* A negative entry selects person list of decks. Some chapters override the random choice. */
 int Deck_ChooseForPerson(int person, int phase, int chapter, int part, int firstOnly) {
@@ -19,7 +19,7 @@ int Deck_ChooseForPerson(int person, int phase, int chapter, int part, int first
         return number;
     }
     listIndex = -number;
-    list = data_020b4a28;
+    list = gDeckPersonLists;
     for (i = 0; i < listIndex; i++) {
         number = *list;
         list = list + 1;
