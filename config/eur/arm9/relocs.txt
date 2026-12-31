@@ -7016,7 +7016,6 @@ from:0x02044188 kind:arm_call to:0x020930b0 module:main
 from:0x020441ac kind:arm_call to:0x020b3808 module:main
 from:0x020441c8 kind:arm_call_thumb to:0x02000400 module:main
 from:0x020441f8 kind:load to:0x0219daa0 module:main
-from:0x02044200 kind:load to:0x02002200 module:main
 from:0x02044210 kind:load to:0x0219da74 module:main
 from:0x02044220 kind:load to:0x0219da70 module:main
 from:0x02044264 kind:arm_call to:0x02044228 module:main

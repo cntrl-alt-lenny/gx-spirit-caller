@@ -26,7 +26,7 @@ static inline int send2(u32 a, u32 b, u32 c) {
     return 1;
 }
 static inline int send3(u32 a, u32 b, u32 c) {
-    if (PXI_SendWordByFifo(4, (u32)Text_BlitShadowMask | ((u32)gDwcBackupStatusBuffer >> 24),
+    if (PXI_SendWordByFifo(4, ((u32)gDwcBackupStatusBuffer >> 24) | 0x02002200,
             0) < 0) {
         return 0;
     }
