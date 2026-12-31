@@ -24,8 +24,6 @@ overlay(2)	gOv002_Chain	0x022ce1a8	0x022ce870	Ov002_ResetDuelState clears 0x6c8 
 overlay(2)	gOv002_Duel	0x022cf08c	0x022d0e4c	Ov002_ResetDuelState clears 0x1dc0 bytes from the base
 overlay(4)	gOv004_Scene	0x0220b2a0	0x0221133c	Ov004_RunWifiSettingsScene, Ov004_InitWirelessScene and Ov004_OpenWifiScene each clear 0x609c bytes from the base
 overlay(12)	gOv012_Room	0x021cc5fc	0x021ccb0c	Ov012_InitRoom clears 0x510 bytes from the base; only section padding follows
-overlay(10)	gOv010_Tutorial	0x021b9160	0x021b9384	Ov010_InitTutorial clears 0x224 bytes from the base; the overlay's start-up code registers one destructor, Ov010_DestructTutorial, for the whole object
-overlay(10)	gOv010_Puzzles	0x021b9790	0x021b9aec	Ov010_InitPuzzles clears 0x35c bytes from the base; the overlay's start-up code registers one destructor, Ov010_DestructPuzzles, for the whole object
 overlay(4)	gOv004_WarpSettings	0x02292528	0x02292610	Ov004_StartWarpClient clears 0xe8 bytes from the base with one pointer (0x021df0f2 to 0x021df104: 7 times 32 bytes, then 8); Ov004_GetWarpSettings copies the same 0xe8 bytes out with one memcpy (0x021def20); gOv004_WarpReceived follows, cleared on its own by Ov004_RunWarpSetup
 overlay(4)	gOv004_WarpReceived	0x02292610	0x02292864	Ov004_RunWarpSetup clears 0x254 bytes from the base with one pointer (0x021e1040 to 0x021e105e: 18 times 32 bytes, then 16 and 4); Ov004_ReadWarpSettings stores at +0x15c (0x021e1518) and +0x160 (0x021e153e) from the base, four entries of stride 0x28, past the labels at +0x100 and +0x164; gOv004_WarpMessage follows with its own user, Ov004_MakeWarpFirstAnswer
 overlay(2)	gOv002_CommandQueue	0x022ce870	0x022cf08c	Ov002_ResetDuelState clears 0x81c bytes from the base

@@ -79,7 +79,7 @@ Ov010_FadeTutorialIn kind:function(arm,size=0x14c) addr:0x021b5b3c
 Ov010_UpdateTutorial kind:function(arm,size=0x78c) addr:0x021b5c88
 Ov010_FadeTutorialOut kind:function(arm,size=0xd0) addr:0x021b6414
 Ov010_FinishTutorial kind:function(arm,size=0x208) addr:0x021b64e4
-Ov010_DestructTutorial kind:function(arm,size=0x28) addr:0x021b66ec
+_ZN8TutorialD1Ev kind:function(arm,size=0x28) addr:0x021b66ec
 Ov010_GetPuzzleScrollMax kind:function(arm,size=0x54) addr:0x021b6714
 Ov010_TogglePuzzleBranch kind:function(arm,size=0xb4) addr:0x021b6768
 Ov010_CountShownPuzzles kind:function(arm,size=0x98) addr:0x021b681c
@@ -101,7 +101,7 @@ Ov010_FadePuzzlesIn kind:function(arm,size=0x14c) addr:0x021b7c60
 Ov010_UpdatePuzzles kind:function(arm,size=0x668) addr:0x021b7dac
 Ov010_FadePuzzlesOut kind:function(arm,size=0xf4) addr:0x021b8414
 Ov010_FinishPuzzles kind:function(arm,size=0x240) addr:0x021b8508
-Ov010_DestructPuzzles kind:function(arm,size=0x28) addr:0x021b8748
+_ZN7PuzzlesD1Ev kind:function(arm,size=0x28) addr:0x021b8748
 data_ov010_021b8770 kind:data(any) addr:0x021b8770
 data_ov010_021b879c kind:data(any) addr:0x021b879c
 data_ov010_021b87c0 kind:data(any) addr:0x021b87c0

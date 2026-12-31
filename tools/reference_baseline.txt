@@ -8,6 +8,3 @@ eur	src/overlay004/data/gOv004_WirelessSceneSteps.c	missing-reloc	.data+0x0 orig
 eur	src/overlay004/data/gOv004_WirelessSceneSteps.c	missing-reloc	.data+0x4 original ABS32 Ov004_ChooseFirstScreen+0x0 built none
 eur	src/overlay004/data/gOv004_WirelessSceneSteps.c	missing-reloc	.data+0x8 original ABS32 Ov004_RunWirelessScreens+0x0 built none
 eur	src/overlay004/data/gOv004_WirelessSceneSteps.c	missing-reloc	.data+0xc original ABS32 Ov004_EndWirelessScene+0x0 built none
-jpn	src/jpn/main/func_02080198.s	missing-reloc	.text+0x1fc original PC24 .text-0x8 built none
-jpn	src/jpn/main/func_02080198.s	missing-reloc	.text+0x274 original PC24 .text-0x8 built none
-jpn	src/jpn/main/func_02080198.s	missing-reloc	.text+0x304 original PC24 .text-0x8 built none
