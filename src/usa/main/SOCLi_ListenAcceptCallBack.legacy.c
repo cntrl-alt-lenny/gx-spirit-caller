@@ -1,4 +1,4 @@
-#include <game/sockets.h>
+#include "../game/sockets.h"
 #include <nitro/os_sync.h>
 
 /* Waits for a connection on the local port and reports who has connected. */

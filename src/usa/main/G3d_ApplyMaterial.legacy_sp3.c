@@ -56,13 +56,13 @@ void G3d_ApplyMaterial(G3dRenderState *state, int mode, G3dMaterial *material, u
             result->flags = 0;
             {
                 unsigned char *materials = state->materials;
-                unsigned char *dict = materials + 4;
                 unsigned int offset = ((G3dMaterialSet *)materials)->materials.entriesOffset;
-                unsigned char *entries = dict + offset;
-                unsigned char *data = materials + *(unsigned int *)(entries +
-                    *(unsigned short *)entries * materialIndex + 4);
+                unsigned char *dict = (unsigned char *)&((G3dMaterialSet *)materials)->materials;
+                G3dDictEntries *entries = (G3dDictEntries *)(dict + offset);
+                unsigned char *entry = entries->data + entries->entrySize * materialIndex;
+                G3dMaterial *data = (G3dMaterial *)(materials + *(unsigned int *)entry);
 
-                if (((G3dMaterial *)data)->flags & G3D_MAT_WIREFRAME) {
+                if (data->flags & G3D_MAT_WIREFRAME) {
                     result->flags |= G3D_RESULT_WIREFRAME;
                 }
             }
@@ -79,25 +79,25 @@ void G3d_ApplyMaterial(G3dRenderState *state, int mode, G3dMaterial *material, u
             result->texImageParam = material->texImageParam;
             result->plttBase = material->plttBase;
             if (material->flags & G3D_MAT_TEXMTX_USE) {
-                unsigned char *data = (unsigned char *)(material + 1);
+                int *data = (int *)(material + 1);
 
                 if (!(material->flags & G3D_MAT_TEXMTX_SCALE_ONE)) {
-                    result->scaleS = *(int *)data;
-                    result->scaleT = *(int *)(data + 4);
-                    data += 8;
+                    result->scaleS = data[0];
+                    result->scaleT = data[1];
+                    data += 2;
                 } else {
                     result->flags |= G3D_RESULT_SCALE_ONE;
                 }
                 if (!(material->flags & G3D_MAT_TEXMTX_ROT_ZERO)) {
-                    result->rotSin = *(short *)data;
-                    result->rotCos = *(short *)(data + 2);
-                    data += 4;
+                    result->rotSin = ((short *)data)[0];
+                    result->rotCos = ((short *)data)[1];
+                    data++;
                 } else {
                     result->flags |= G3D_RESULT_ROT_ZERO;
                 }
                 if (!(material->flags & G3D_MAT_TEXMTX_TRANS_ZERO)) {
-                    result->transS = *(int *)data;
-                    result->transT = *(int *)(data + 4);
+                    result->transS = data[0];
+                    result->transT = data[1];
                 } else {
                     result->flags |= G3D_RESULT_TRANS_ZERO;
                 }

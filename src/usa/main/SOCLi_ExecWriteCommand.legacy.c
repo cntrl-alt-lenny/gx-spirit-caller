@@ -1,4 +1,4 @@
-#include <game/sockets.h>
+#include "../game/sockets.h"
 
 /* Copies data into the ring at `offset`, which has room for it, and has the send thread send it.
  * The command goes to the socket that owns the pipe, which need not be `socket`. Returns size, 0

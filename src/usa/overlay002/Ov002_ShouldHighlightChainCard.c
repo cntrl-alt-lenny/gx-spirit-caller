@@ -2,6 +2,10 @@
 #include "game/card_ids.h"
 #include "../game/ov002_start_effect.h"
 
+struct Ov002Self;
+struct F021f8670_Self;
+typedef struct S021ff2cc S021ff2cc;
+
 int Ov002_ShouldHighlightChainCard(Ov002Effect *effect) {
     const CardEffect *record;
 

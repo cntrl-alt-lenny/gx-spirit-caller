@@ -2,12 +2,9 @@
 #include "../game/ov002_field_counts.h"
 
 int Ov002_CanActivateWithDarkMagician(Ov002Effect *effect) {
-    if (effect->event == EVENT_USE_SPELL_TRAP_TABLE) {
-        goto ret1;
-    }
-    if (Ov002_CountFaceUpCardsOf(effect->player, DARK_MAGICIAN) == 0) {
+    if (effect->event != EVENT_USE_SPELL_TRAP_TABLE &&
+            Ov002_CountFaceUpCardsOf(effect->player, DARK_MAGICIAN) == 0) {
         return 0;
     }
-ret1:
     return 1;
 }

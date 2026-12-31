@@ -2,7 +2,7 @@
 #define GAME_SAVE_H_
 
 #include "named_deck.h"
-#include "../game/saved_user.h"
+#include "saved_user.h"
 #include "system_work.h"
 
 /* Scene_Push saves the caller. Scene_RecordCurrent saves the current scene at the next

@@ -72,7 +72,8 @@ void Ov002_LoadPuzzleDuel(char *script, ...) {
     DUEL.players[0].handCount = 0;
     DUEL.players[1].handCount = 0;
     if (DUEL.duelKind == PUZZLE_DUEL) {
-        /* The duel loop resets stepState, so turn step 3 normally starts Main 1. */
+        /* All 45 EUR puzzles specify MAIN1 (2), so this queues Standby (13).
+         * The duel loop resets stepState, so turn step 3 normally starts Main 1. */
         Ov002_QueueCommand(
                 (u16)((DUEL.phase + 11) | (DUEL_INFO.localPlayer ? DUEL_CMD_PLAYER_BIT : 0)), 0, 0,
                 0);

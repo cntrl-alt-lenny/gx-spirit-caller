@@ -16,14 +16,13 @@ int Ov002_ResolveTwinHeadedBehemoth(Ov002Effect *effect, Ov002Effect *context) {
     }
     Ov002_QueueAddCopyEffect(effect->copy, effect->id, 5, 0);
     graveIndex = Ov002_FindInGrave(effect->player, effect->copy);
-    if (graveIndex < 0) {
-        goto done;
-    }
-    player = effect->player;
-    if (Ov002_CanSpecialSummonFromGrave(player, player, graveIndex) != 0) {
+    if (graveIndex >= 0) {
         player = effect->player;
-        Ov002_StartSpecialSummonAskPosition(player, &DUEL.players[player & 1].grave[graveIndex], 1, 1);
+        if (Ov002_CanSpecialSummonFromGrave(player, player, graveIndex) != 0) {
+            player = effect->player;
+            Ov002_StartSpecialSummonAskPosition(
+                    player, &DUEL.players[player & 1].grave[graveIndex], 1, 1);
+        }
     }
-done:
     return 0;
 }

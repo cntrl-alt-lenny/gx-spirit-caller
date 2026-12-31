@@ -8,10 +8,7 @@
 #include "../game/ov002_tables.h"
 
 int Ov002_EndPhaseTwinHeadedBehemoth(int turnPlayer) {
-    if ((u32)TURN.scanIndex >= 2) {
-        goto done;
-    }
-    do {
+    for (; TURN.scanIndex < 2; TURN.scanIndex++) {
         int player = turnPlayer ^ TURN.scanIndex;
         int copy = Ov002_GetSlotEffectValue(player, PLAYER_EFFECTS, TWIN_HEADED_BEHEMOTH);
 
@@ -28,9 +25,7 @@ int Ov002_EndPhaseTwinHeadedBehemoth(int turnPlayer) {
             Ov002_QueueRemoveSlotEffect(player, PLAYER_EFFECTS, TWIN_HEADED_BEHEMOTH, 0);
             return 0;
         }
-        TURN.scanIndex = TURN.scanIndex + 1;
-    } while ((u32)TURN.scanIndex < 2);
+    }
 
-done:
     return 1;
 }

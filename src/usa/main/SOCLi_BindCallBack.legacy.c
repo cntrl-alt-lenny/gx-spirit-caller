@@ -1,4 +1,4 @@
-#include <game/sockets.h>
+#include "../game/sockets.h"
 #include <nitro/os_sync.h>
 
 /* Sets the socket's ports and address; a stream socket then connects. */

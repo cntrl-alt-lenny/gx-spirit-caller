@@ -5,10 +5,7 @@ int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value) {
     int player = side & 1;
     u16 index = DUEL.players[player].slots[slot].chain;
 
-    if (index == 0) {
-        goto not_found;
-    }
-    do {
+    while (index != 0) {
         Ov002Node *node = &DUEL.nodes[index];
         u16 kind = node->kind;
         u16 next = node->next;
@@ -18,7 +15,6 @@ int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value) {
             }
         }
         index = next;
-    } while (index != 0);
-not_found:
+    }
     return 0;
 }

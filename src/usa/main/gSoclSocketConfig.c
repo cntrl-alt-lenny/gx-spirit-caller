@@ -1,4 +1,4 @@
-#include <game/sockets.h>
+#include "../game/sockets.h"
 
 /* The settings of a stream socket. SOCLi_StartupCPS sets recvBufferSize and consumeLimit. */
 SocketSettings gSoclSocketConfig = {

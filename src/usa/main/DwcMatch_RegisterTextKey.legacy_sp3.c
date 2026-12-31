@@ -4,11 +4,11 @@
 #include <runtime/string.h>
 #include <runtime/string_compare.h>
 
+/* Runtime_GetStringLength  strlen */
+
 #include "../game/dwc_match.h"
 
-extern DwcMatchKey gDwcMatchKeys[DWC_KEY_COUNT];
 extern int DwcMatch_FindFreeKeyId(void);
-extern int Runtime_GetStringLength(const char *text); /* strlen */
 
 /* Adds a text of the game's to the server entry under `name`: `id` is the key's earlier id, or 0.
  * Returns the key id, or 0. */

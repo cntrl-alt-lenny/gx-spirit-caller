@@ -1,6 +1,7 @@
-/* SOCLi_CommandPacketHandler: worker thread. Peek a task, run it, then take it off the queue and
- * deliver its result with interrupts off. A null task ends the thread.
- */
+/* SOCLi_CommandPacketHandler: worker thread. Peek a task, run it, then take it off the queue
+ * and deliver its result with interrupts off. A null task ends the thread. The
+ * loop never exits at the bottom, so the epilogue after it (0x0206bda8) is
+ * unreachable. */
 #include "../game/thread_ops.h"
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>

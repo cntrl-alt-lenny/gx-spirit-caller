@@ -1,4 +1,4 @@
-#include <game/sockets.h>
+#include "../game/sockets.h"
 #include <nitro/os_irq.h>
 
 /* Removes the bytes already read from the receive buffer and returns how many. */

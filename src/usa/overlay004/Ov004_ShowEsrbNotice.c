@@ -3,6 +3,7 @@
 
 #define VERSION_US 1
 
+/* "ESRB Notice: Game Experience May Change During Online Play"; only in the American game. */
 int Ov004_ShowEsrbNotice(WifiTask *task) {
     int flag;
 

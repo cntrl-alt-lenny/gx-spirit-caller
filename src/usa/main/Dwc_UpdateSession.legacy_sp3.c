@@ -1,22 +1,22 @@
-/* The same code as in Europe; only the record of the match is 8 bytes shorter here. */
 #include "../game/buddy_profiles.h"
 #include "../game/dwc_connections.h"
 #include "../game/dwc_data.h"
 #include "../game/dwc_friends.h"
 #include "../game/dwc_login.h"
 #include "../game/dwc_peers.h"
-#include "../game/dwc_status.h"
 #include "../game/gs_sockets.h"
 #include "../game/peer_socket.h"
 #include "../game/dwc_session.h"
 #include "../game/datagrams.h"
 
+extern void Dwc_HandleBuddyMessage(GpConnection **gp, void *reply, void *user);
+extern void Dwc_HandleGpError(GpConnection **gp, void *reply, void *user);
+extern void Dwc_UpdateSession(void);
+
 /* From Gs_PollAvailability; 0: no answer yet. SERVER_GO_ON also comes if there was no socket or no
  * answer in time. The last two come from two bits of the answer. */
 enum { SERVER_GO_ON = 1, SERVER_REFUSED_BIT_0, SERVER_REFUSED_BIT_1 };
 
-extern void Dwc_HandleBuddyMessage(GpConnection **gp, void *reply, void *user);
-extern void Dwc_HandleGpError(GpConnection **gp, void *reply, void *user);
 extern void Dwc_OnLinkLossStub(void);
 
 void Dwc_UpdateSession(void) {

@@ -6,10 +6,7 @@
 #include "../game/ov002_slot_effects.h"
 #include "../game/ov002_slot_stats.h"
 
-/* Direct array indexing changes the loads when the target is revealed. */
-#define INDEXED_SLOT(p, s) \
-    (*(Ov002Slot *)((char *)&DUEL + PLAYER_OFFSET(p) + 0x30 + SLOT_OFFSET(s)))
-#define SLOT_COPY(p, s) COPY(INDEXED_SLOT(p, s).card)
+#define SLOT_COPY(p, s) COPY(SLOT(p, s).card)
 
 extern void Ov002_QueueAddSlotEffect(int player, int slot, u16 effectKey, int kindAndParameter,
         u16 value);
@@ -52,8 +49,8 @@ int Ov002_StartDamageStep(int player) {
             }
         }
         {
-            u32 flags = FLAGS(PLAYER_OFFSET(BATTLE.player), BATTLE.slot);
-            u32 faceUp = ACTIVE(PLAYER_OFFSET(BATTLE.player), BATTLE.slot);
+            u32 flags = SLOT(BATTLE.player, BATTLE.slot).flags;
+            u32 faceUp = SLOT(BATTLE.player, BATTLE.slot).faceUp;
 
             if (EFFECT_ACTIVE(faceUp, flags)) {
                 switch (attackerId) {
@@ -121,11 +118,10 @@ int Ov002_StartDamageStep(int player) {
             return 0;
         }
         if (BATTLE.direct == 0) {
-            if (ACTIVE(PLAYER_OFFSET(BATTLE.other), BATTLE.otherSlot) == 0) {
+            if (SLOT(BATTLE.other, BATTLE.otherSlot).faceUp == 0) {
                 Ov002_QueueFlipCard(BATTLE.other, BATTLE.otherSlot, 0, 0, 0);
-                Ov002_QueueSendCardId(BATTLE.other,
-                        INDEXED_SLOT(BATTLE.other, BATTLE.otherSlot).card.id);
-                BATTLE.revealedId = INDEXED_SLOT(BATTLE.other, BATTLE.otherSlot).card.id;
+                Ov002_QueueSendCardId(BATTLE.other, SLOT(BATTLE.other, BATTLE.otherSlot).card.id);
+                BATTLE.revealedId = SLOT(BATTLE.other, BATTLE.otherSlot).card.id;
             }
             if (targetId == BIG_SHIELD_GARDNA) {
                 Ov002_QueueAddSlotEffect(BATTLE.other, BATTLE.otherSlot, (u16)targetId, 4, 0);
@@ -137,11 +133,8 @@ int Ov002_StartDamageStep(int player) {
     case 3:
         Ov002_RefreshBattleStats(0);
         {
-            int offset = PLAYER_OFFSET(player);
-            int index = SLOT_OFFSET(BATTLE.slot);
-            /* Keep the byte offset for flags and faceUp to match the indexed load. */
-            u32 flags = *(u32 *)(gOv002_Duel_SlotFlags + offset + index);
-            u32 faceUp = *(u16 *)(gOv002_Duel_SlotActive + offset + index);
+            u32 flags = SLOT(player, BATTLE.slot).flags;
+            u32 faceUp = SLOT(player, BATTLE.slot).faceUp;
 
             if (EFFECT_ACTIVE(faceUp, flags)) {
                 int id = Ov002_GetSlotCardId(player, BATTLE.slot);
@@ -158,10 +151,8 @@ int Ov002_StartDamageStep(int player) {
             }
         }
         if (BATTLE.direct == 0) {
-            int offset = PLAYER_OFFSET(other);
-            int index = SLOT_OFFSET(BATTLE.otherSlot);
-            u32 flags = *(u32 *)(gOv002_Duel_SlotFlags + offset + index);
-            u32 faceUp = *(u16 *)(gOv002_Duel_SlotActive + offset + index);
+            u32 flags = SLOT(other, BATTLE.otherSlot).flags;
+            u32 faceUp = SLOT(other, BATTLE.otherSlot).faceUp;
 
             if (EFFECT_ACTIVE(faceUp, flags)) {
                 int id = Ov002_GetSlotCardId(other, BATTLE.otherSlot);

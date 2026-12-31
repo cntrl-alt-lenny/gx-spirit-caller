@@ -1,8 +1,7 @@
+#include "../../game/ov004_strings.h"
 #include "../../game/dwc_session.h"
 
 #include "../ov004_warp.h"
-
-extern char gOv004_WarpSocketText[];
 
 /* SOC_Startup uses the callbacks, wire-order addresses, MTU and receive buffer size.
  * The rest of the layout includes a string pointer, 4 and two zeros of unknown use. */

@@ -54,10 +54,10 @@ src/usa/overlay010/Ov010_UpdateScrollBar.c:
 src/usa/overlay010/Ov010_AddButtonSprite.c:
     complete
     .text start:0x021b26d8 end:0x021b275c
-src/usa/overlay010/Ov010_ConstructButton.c:
+src/usa/overlay010/_ZN11TouchButtonC1Ev.c:
     complete
     .text start:0x021b275c end:0x021b2760
-src/usa/overlay010/Ov010_DestructButton.c:
+src/usa/overlay010/_ZN11TouchButtonD1Ev.c:
     complete
     .text start:0x021b2760 end:0x021b2764
 src/usa/overlay010/ov010_021b2764.c:
@@ -133,10 +133,10 @@ src/usa/overlay010/Ov010_FreeSpriteBanks.c:
 src/usa/overlay010/Ov010_WriteMap.c:
     complete
     .text start:0x021b34e4 end:0x021b355c
-src/usa/overlay010/Ov010_ConstructCursor.c:
+src/usa/overlay010/_ZN6CursorC1Ev.c:
     complete
     .text start:0x021b355c end:0x021b3560
-src/usa/overlay010/Ov010_DestructCursor.c:
+src/usa/overlay010/_ZN6CursorD1Ev.c:
     complete
     .text start:0x021b3560 end:0x021b3564
 src/usa/overlay010/Ov010_InitCursor.c:
@@ -190,16 +190,20 @@ src/usa/overlay010/gOv010_PaletteProxy.c:
     complete
     .bss start:0x021b8bd0 end:0x021b8c08
 
-src/usa/overlay010/ov010_tutorial.c:
+src/usa/overlay010/ov010_tutorial_scene.cpp:
     complete
     .text start:0x021b3f3c end:0x021b6714
     .rodata start:0x021b8770 end:0x021b8800
+    .init start:0x021b88a8 end:0x021b88f0
+    .ctor start:0x021b893c end:0x021b8940
     .bss start:0x021b90b4 end:0x021b9784
 
-src/usa/overlay010/ov010_puzzles.c:
+src/usa/overlay010/ov010_puzzle_scene.cpp:
     complete
     .text start:0x021b6714 end:0x021b8770
     .rodata start:0x021b8808 end:0x021b887c
+    .init start:0x021b88f0 end:0x021b8938
+    .ctor start:0x021b8940 end:0x021b8944
     .bss start:0x021b9784 end:0x021b9f00
 
 src/usa/overlay010/gOv010_CardSprites.c:
@@ -213,14 +217,6 @@ src/usa/overlay010/Ov010_AddScrollBarSprite.c:
 src/usa/overlay010/sinit_ov010_021b887c.c:
     complete
     .init start:0x021b887c end:0x021b88a8
-
-src/usa/overlay010/sinit_ov010_021b88a8.c:
-    complete
-    .init start:0x021b88a8 end:0x021b88f0
-
-src/usa/overlay010/sinit_ov010_021b88f0.c:
-    complete
-    .init start:0x021b88f0 end:0x021b8938
 
 src/usa/overlay010/data/gOv010_LanguageLetters.c:
     complete

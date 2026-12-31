@@ -1,5 +1,5 @@
 #include "../game/gs_sockets.h"
-#include <game/sockets.h>
+#include "../game/sockets.h"
 
 /* Uses only the port of `address`. */
 int SOC_BindSocket(int socket, SocketAddress *address) {

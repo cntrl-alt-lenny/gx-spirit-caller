@@ -21,7 +21,6 @@
 enum { LOADS_READ = 1, LOADS_COPY = 2 };
 
 extern void Wireless_Update(void);
-extern void PM_GoSleepMode(int, int, int);
 extern void Wireless_Shutdown(void);
 extern void OS_Sleep(unsigned int delay);
 

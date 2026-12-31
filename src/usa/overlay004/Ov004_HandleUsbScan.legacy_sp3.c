@@ -9,13 +9,13 @@ void Ov004_HandleUsbScan(union WmEvent *event) {
     }
 
     if (gOv004_UsbSearch->state != 0) {
-        if (arg->operation == 2) {
+        if (arg->command == 2) {
             gOv004_UsbSearch->state = 2;
         }
         return;
     }
 
-    if (arg->operation != 0x26) {
+    if (arg->command != 0x26) {
         return;
     }
 
