@@ -15,8 +15,7 @@ extern unsigned int Card_GetType(int id);
 extern void Ov002_QueueAddSlotEffect(
         int player, int slot, unsigned short effectKey, int kindAndParameter, unsigned short value);
 
-#define SLOT_COPY(p, s) \
-    (DUEL.players[(p) & 1].slots[s].card.player + (DUEL.players[(p) & 1].slots[s].card.index << 1))
+#define SLOT_COPY(p, s) COPY(SLOT(p, s).card)
 
 /* Process face-down links separately. For face-up cards queue at most one
  * destruction, negation or link removal. */

@@ -14,13 +14,13 @@ int Ov002_IsEquipCardAt(int player, int slot, int cardId) {
     if (Card_GetIcon(cardId) == 3) {
         if (slot <= 4) return 0;
         if (slot > FIELD_SLOT) return 1;
-        return gOv002_Duel.players[player & 1].slots[slot].active != 0;
+        return gOv002_Duel.players[player & 1].slots[slot].faceUp != 0;
     }
     switch (cardId) {
     case KUNAI_WITH_CHAIN: case METALMORPH: case 0x13ea: case BLAST_WITH_CHAIN:
     case HERO_RING: case D_SHIELD: case D_CHAIN:
         if (slot >= 5 && slot < FIELD_SLOT) {
-            if (gOv002_Duel.players[player & 1].slots[slot].active) {
+            if (gOv002_Duel.players[player & 1].slots[slot].faceUp) {
                 if (!(((gOv002_Duel.players[player & 1].slots[slot].flags >> 1) |
                         (gOv002_Duel.players[player & 1].slots[slot].flags >> 2)) & 1)) return 1;
             }

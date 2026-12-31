@@ -9,7 +9,7 @@
 #include "game/ov002_slot_effects.h"
 #include "game/ov002_slot_stats.h"
 
-#define SUMMON_COPY(entry) ((entry).card.player + (entry).card.index * 2)
+#define SUMMON_COPY(entry) COPY((entry).card)
 static inline u32 SummonTrigger(u32 player, u32 slot, u32 event, u16 id) {
     return ((player << 31) & 0x80000000) | ((event << 25) & 0x7e000000) | TRIGGER_BITS(0) |
            ((slot << 16) & 0x1f0000) | id;

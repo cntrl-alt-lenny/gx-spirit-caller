@@ -63,7 +63,7 @@ int Ov002_QueueSlotDeparture(int side, int slot, int kind, int flags, int cause)
         mask = 1 << (slot + (side << 4));
         if (!(DUEL.leavingSlots & mask)) {
             opposing = (flags & 1) != 0;
-            copy = SLOT(side, slot).card.player + (SLOT(side, slot).card.index << 1);
+            copy = COPY(SLOT(side, slot).card);
             check = !(flags & 8);
             toGrave = kind == GRAVE && !Card_IsToken(id);
             destroyed = (flags & 2) != 0;

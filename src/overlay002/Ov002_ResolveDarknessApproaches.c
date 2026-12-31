@@ -17,7 +17,7 @@ int Ov002_ResolveDarknessApproaches(Ov002Effect *self) {
     if (Ov002_IsTargetStillThere(self, 0, &location) != 0) {
         targetPlayer = (unsigned char)location;
         slot = ((unsigned short)location >> 8) & 0xff;
-        if (ACTIVE(PLAYER_OFFSET(targetPlayer), slot) != 0) {
+        if (SLOT(targetPlayer, slot).faceUp != 0) {
             Ov002_FlipCardByEffect(self, targetPlayer, slot, 0);
         }
     }

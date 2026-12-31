@@ -9,9 +9,6 @@
 
 enum { TYPE_DRAGON = 1 };
 
-#define SLOT_FLAGS SLOT(player, slot).flags
-#define SLOT_ACTIVE SLOT(player, slot).faceUp
-
 /* For an occupied slot, a refusal also records the reason for the local player. */
 int Ov002_CanChangeBattlePosition(int player, int slot) {
     int spellImmunity, trapImmunity;
@@ -20,7 +17,7 @@ int Ov002_CanChangeBattlePosition(int player, int slot) {
         return 0;
     }
     /* Test SLOT_POSITION_CHANGE_BLOCKED by shifting the flag into bit zero. */
-    if ((SLOT_FLAGS >> 21) & 1) {
+    if ((SLOT(player, slot).flags >> 21) & 1) {
         if (player == DUEL_INFO.localPlayer) {
             TURN.actionBlockReason = 3;
         }
@@ -41,16 +38,17 @@ int Ov002_CanChangeBattlePosition(int player, int slot) {
             Ov002_CountActiveCards(THOUSAND_EYES_RESTRICT) -
                     (Ov002_GetSlotCardId(player, slot) == THOUSAND_EYES_RESTRICT) <= 0 &&
             !(Ov002_CountActiveCardsExceptSides(DRAGON_CAPTURE_JAR, player, trapImmunity) != 0 &&
-                    SLOT_ACTIVE != 0 && Ov002_GetSlotType(player, slot) == TYPE_DRAGON) &&
+                    SLOT(player, slot).faceUp != 0 &&
+                    Ov002_GetSlotType(player, slot) == TYPE_DRAGON) &&
             !(Ov002_CountActiveCardsExceptSides(FINAL_ATTACK_ORDERS, player, trapImmunity) != 0 &&
-                    SLOT_ACTIVE != 0)) {
+                    SLOT(player, slot).faceUp != 0)) {
         if (Ov002_IsSlotProhibited(player, slot) != 0) {
             if (player == DUEL_INFO.localPlayer) {
                 TURN.actionBlockReason = 0x10;
             }
             return 0;
         }
-        if (!EFFECT_ACTIVE(SLOT_ACTIVE, SLOT_FLAGS) ||
+        if (!EFFECT_ACTIVE(SLOT(player, slot).faceUp, SLOT(player, slot).flags) ||
                 !Ov002_SlotHasEffect(player, slot, EFFECT_KEY_POSITION_LOCK)) {
             if ((spellImmunity & 2) > 0 ||
                     (!Ov002_CountActiveCardsOf(1 - player, GRAVITY_AXE_GRARL, -1) &&

@@ -10,7 +10,7 @@ int Ov002_ResolveMucusYolk(Ov002Effect *self) {
     int side = self->player;
     int slot = self->slot;
 
-    if (self->copy != SLOT(side, slot).card.player + (SLOT(side, slot).card.index << 1)) {
+    if (self->copy != COPY(SLOT(side, slot).card)) {
         return 0;
     }
     if (SLOT(side, slot).faceUp != 0) {
