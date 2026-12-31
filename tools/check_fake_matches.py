@@ -52,12 +52,17 @@ read the source) and one reads the built objects:
       slot and ordering that the original program had no reason for. Reached
       as `volatile T x`, `T volatile x`, `T * volatile p`, through a
       `typedef volatile ...` name or a `#define VOL volatile`. A pointer TO
-      volatile (`volatile T *p`, hardware registers) is not flagged.
+      volatile (`volatile T *p`, hardware registers) is not flagged, but a scalar
+      beside it (`volatile T *p, x`) or in brackets (`volatile T (x)`) is.
       The owner allowed one exception: three functions whose original code writes
       a local to the stack and reads it back at every use. `ALLOWED_VOLATILE_LOCALS`
       names the file, the function and the whole declaration of each. An entry
-      accepts one declaration; everything else is a finding as before, and an entry
-      that nothing needs is a failure. `--list` prints each one that was accepted.
+      accepts one declaration, and one more in the USA and in the JPN copy of the
+      file, if there is one. Everything else is a finding as before, and an entry
+      that the EUR file does not need is a failure. Nothing is accepted where a
+      directive of the file could change the declaration or its function
+      (`_may_be_rewritten`; macros of its headers are not looked at).
+      `--list` prints each one that was accepted.
 
 Not flagged here, by design:
 
@@ -172,6 +177,7 @@ _LINKAGE_BLOCK_RE = re.compile(r"\bextern\s*\{|\bnamespace\b(?:\s+[A-Za-z_]\w*)?
 _DEFINE_RE = re.compile(r"^[ \t]*#[ \t]*define[ \t]+([A-Za-z_]\w*)(\([^)]*\))?[ \t]*(.*)$")
 _TYPEDEF_RE = re.compile(r"\btypedef\b([^;{}]*);")
 _IDENT_RE = re.compile(r"[A-Za-z_]\w*")
+_CONDITIONAL_RE = re.compile(r"^[ \t]*#[ \t]*(?:if|el|endif)", re.MULTILINE)
 _VOLATILE_BODY_RE = re.compile(r"[\w\s]*\bvolatile\b[\w\s]*\Z")
 
 
@@ -182,7 +188,7 @@ class Finding:
     line: int
     text: str
     function: str = ""     # volatile-local only: the function it is in
-    declaration: str = ""  # volatile-local only: all of it, up to the `;`
+    declaration: str = ""  # volatile-local only: up to the `;`, or "" if it may be rewritten
 
 
 @dataclass
@@ -406,21 +412,38 @@ def _snippet(source: str, line: int) -> str:
     return re.sub(r"\s+", " ", lines[line - 1]).strip()[:100] if 0 < line <= len(lines) else ""
 
 
-def _volatile_declaration(chunk: str, aliases: Aliases) -> bool:
-    """True when `chunk` (a declaration up to its terminator) declares a
-    volatile object: `volatile T x`, `T volatile x`, `T * volatile p`."""
-    tokens = re.findall(r"[A-Za-z_]\w*|\*", chunk)
-    if tokens and tokens[0] in ("extern", "typedef"):
+def _volatile_declaration(statement: str, aliases: Aliases) -> bool:
+    """True when `statement` declares a volatile object, first in it or not:
+    `volatile T x`, `T volatile x`, `T * volatile p`, `volatile T *p, x`, `volatile T (x)`."""
+    names = {"volatile"} | aliases.volatile
+    if not _uses(statement, names):
         return False
-    idents = [i for i, t in enumerate(tokens) if t != "*"]
-    if len(idents) < 2:
+    head = re.match(r"[\w\s]*", statement).group()
+    words, rest = head.split(), statement[len(head):]
+    if not words or words[0] in ("extern", "typedef"):
         return False
-    name = idents[-1]
-    for i in idents[:-1]:
-        if tokens[i] == "volatile" or tokens[i] in aliases.volatile:
-            if "*" not in tokens[i:name]:
-                return True
+    if rest[:1] not in ("*", "("):  # the last word is the first name, not a part of the type
+        rest = words.pop() + rest
+    declarators, depth = [""], 0
+    for c in rest:
+        depth += (c in "([{") - (c in ")]}")
+        declarators[-1] += c
+        if c == "," and not depth:
+            declarators.append("")
+    for declarator in declarators:
+        # Without its value, array sizes, parameters of a function pointer, or the block of an `if`.
+        _, star, after = re.split(r"[=\[;]|\)\s*[({]", declarator)[0].rpartition("*")
+        if _uses(after, names) if star else not names.isdisjoint(words):
+            return True
     return False
+
+
+def _may_be_rewritten(clean: str, function: str, declaration: str) -> bool:
+    """True with a conditional directive, or a macro named like the function or a word of the
+    declaration. Its value may use one (`CARD_ID_SELECTOR`), so none may hold what ends a value."""
+    fixed = {function, *_IDENT_RE.findall(declaration.partition("=")[0])}
+    return _CONDITIONAL_RE.search(clean) is not None or any(
+        name in fixed or re.search(r"[,;{}]", body) for name, body in _macro_definitions(clean))
 
 
 def scan_source(rel: str, source: str, aliases: Aliases | None = None) -> list[Finding]:
@@ -472,15 +495,17 @@ def scan_source(rel: str, source: str, aliases: Aliases | None = None) -> list[F
     for m in re.finditer(r"[};]\s*(while\s*\(\s*(?:" + zero + r")\s*\)\s*;)", code):
         if in_body(m.start()):
             add("do-while-zero", m.start(1))
-    for m in re.finditer(r"(?:^|[;{}])([^;={}\[\](),]*)(?=[;=,\[])", code):
-        offset = m.start(1) + len(m.group(1)) - len(m.group(1).lstrip())
+    for m in re.finditer(r"(?:^|[;{}])\s*(?=([A-Za-z_][\w\s]*[;=,\[*(][^;]*))", code):
+        offset = m.start(1)
         if in_body(offset) and _volatile_declaration(m.group(1), aliases) \
                 and not _in_aggregate(code, offset, bodies):
             line = _line_of(clean, offset)
-            # All of it: `volatile u32 a, b;` declares two, and only `a` is seen here.
+            function = _function_around(code, offset, bodies)
             declaration = " ".join(code[offset:code.find(";", offset) + 1].split())
+            if _may_be_rewritten(clean, function, declaration):
+                declaration = ""
             findings.append(Finding("volatile-local", rel, line, _snippet(source, line),
-                                    _function_around(code, offset, bodies), declaration))
+                                    function, declaration))
 
     # Data defined inside `#pragma section X begin ... end`.
     open_at: int | None = None
@@ -698,18 +723,22 @@ def scan_objects(root: Path, regions: tuple[str, ...]) -> tuple[list[Finding], l
 
 def split_allowed(findings: list[Finding]) -> tuple[list[Finding], list[Finding],
                                                     list[tuple[str, str, str]]]:
-    """Return (accepted, the rest, unused entries) for `ALLOWED_VOLATILE_LOCALS`."""
-    unused = set(ALLOWED_VOLATILE_LOCALS)
+    """Return (accepted, the rest, unused entries) for `ALLOWED_VOLATILE_LOCALS`.
+
+    The USA and JPN copy of a file may have the same declarations; such a copy may be missing."""
+    left = set(ALLOWED_VOLATILE_LOCALS)
+    for region in ("usa", "jpn"):
+        left |= {(path.replace("src/", f"src/{region}/", 1), *what) for path, *what in ALLOWED_VOLATILE_LOCALS}
     accepted: list[Finding] = []
     rest: list[Finding] = []
     for f in findings:
         entry = (f.path, f.function, f.declaration)
-        if f.rule == "volatile-local" and entry in unused:
-            unused.remove(entry)  # a second one like it is a finding
+        if f.rule == "volatile-local" and entry in left:
+            left.remove(entry)  # a second one like it is a finding
             accepted.append(f)
         else:
             rest.append(f)
-    return accepted, rest, sorted(unused)
+    return accepted, rest, sorted(left & ALLOWED_VOLATILE_LOCALS)
 
 
 # --- the baseline ----------------------------------------------------------
@@ -770,6 +799,12 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{f.path}:{f.line}: {f.rule}: {f.text}")
         for f in accepted:
             print(f"ACCEPTED {f.path}:{f.line}: {f.rule} in {f.function}: {f.declaration}")
+    for path, function, declaration in unused:
+        print(f"  UNUSED: {path}: {function}: {declaration} - nothing needs it, "
+              "delete it from ALLOWED_VOLATILE_LOCALS")
+    if args.write_baseline and unused:
+        print("check_fake_matches: FAIL - the baseline is unchanged")
+        return 1
     if args.write_baseline:
         try:
             kept = {e for e in baseline_file.load(baseline_path) if e[0] not in rules}
@@ -799,9 +834,6 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  STALE: {e[0]} {e[1]}: {e[3]} - delete the line, or run --prune-baseline")
     if accepted:
         print(f"  allowed volatile locals: {len(accepted)} accepted")
-    for path, function, declaration in unused:
-        print(f"  UNUSED: {path}: {function}: {declaration} - nothing needs it, "
-              "delete it from ALLOWED_VOLATILE_LOCALS")
     if new or stale or unused:
         print("check_fake_matches: FAIL")
         return 1

@@ -18,7 +18,7 @@ extern void OSi_IdleThreadProc(void);
 
 /* Makes the code that runs now the main thread, and starts the thread that runs when no other can.
  * Exception allowed by the owner: the two stack sizes are constants of the linker, because the
- * original loads them as addresses and tests and subtracts them at run time. */
+ * original loads them as addresses and subtracts them at run time; it also tests the main one. */
 void OS_InitThread(void) {
     u32 stackBottom;
 

@@ -174,7 +174,7 @@ def define_link_constants(text: str) -> tuple[str, bool]:
     lines = "".join(f"    {name} = {value:#x};\n" for name, value in LINK_CONSTANTS.items())
     bare = text.replace(lines, "", 1)
     header = _SECTIONS_START_RE.search(bare)
-    if header is None or bare.count("SECTIONS") != 1:
+    if header is None or len(re.findall(r"\bSECTIONS\s*\{", bare)) != 1:
         raise LinkScriptError("expected exactly one line `SECTIONS {`")
     if used := [name for name in LINK_CONSTANTS if name in bare]:
         raise LinkScriptError(f"{', '.join(used)} already used in another way")
