@@ -1632,7 +1632,7 @@ extern void NNS_G2dFontInitUTF16(struct G2dFont *font, void *data);
 extern void NNS_G2dCharCanvasInitForBG(TileSurface *, void *, int, int, int);
 extern void InitCharCanvas(TileSurface *dst, void *pixels, int width, int height, int bpp,
         CanvasDraw draw, CanvasFill clear, CanvasClearArea clearArea, int layout);
-extern int OBJSizeToShape(unsigned char *p);
+extern int OBJSizeToShape(const unsigned char *p);
 extern unsigned short NNSi_G2dSplitCharUTF16(const char **pp);
 extern void NNS_G3dPlttSetPlttKey(void *, int value);
 struct G3dTex;

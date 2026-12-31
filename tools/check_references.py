@@ -36,6 +36,16 @@ its checks), a built `base + offset` equals the original's inner label at that
 same address. Every other wrong-target is unchanged, a listed object that no
 reference needs is a failure, and `--list` prints each reference accepted so.
 
+The owner allowed one exception. Three functions load the sizes of two stacks from
+their pool and calculate with them at run time, which the compiler never does with a
+number it knows. Their C takes the address of a constant that the link script defines
+(`LINK_CONSTANTS` in `tools/patch_lcf_arm9_align.py`). Such an extra-reloc is accepted
+only at the five pool words in `LINK_CONSTANT_SITES`, for the undefined symbol listed
+there, and only where the original's word is its value. `--list` prints each one.
+
+An object whose relocations overlap, share an offset or leave their section is
+unreadable: no compiler makes one, and a second relocation would hide the first.
+
 Existing differences are listed in `tools/reference_baseline.txt`, ONE LINE PER
 DIFFERENCE (format 2, `tools/baseline_file.py`): `region<TAB>unit<TAB>kind<TAB>detail`,
 the detail naming the section offset and both relocations. The check fails on a
@@ -61,11 +71,13 @@ import struct
 import sys
 from collections import Counter
 from dataclasses import dataclass
+from itertools import pairwise
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import baseline_file  # noqa: E402
 import proven_objects  # noqa: E402
+from patch_lcf_arm9_align import LINK_CONSTANTS  # noqa: E402
 from progress import parse_delinks_file  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -79,7 +91,17 @@ HEADER = [
 KINDS = ("missing-reloc", "extra-reloc", "wrong-target")
 SOURCE_SUFFIXES = (".c", ".cpp", ".s")
 
-SHT_SYMTAB, SHT_RELA, SHT_REL = 2, 4, 9
+# The owner's exception, see above: function, offset of the pool word in it, name.
+# Nothing may be added without the owner's word.
+LINK_CONSTANT_SITES = frozenset({
+    ("OS_InitThread", 0x124, "GAME_MAIN_STACK_SIZE"),
+    ("OS_InitThread", 0x138, "GAME_IRQ_STACK_SIZE"),
+    ("Os_GetInitialArenaHigh", 0x11c, "GAME_MAIN_STACK_SIZE"),
+    ("Os_GetInitialArenaHigh", 0x120, "GAME_IRQ_STACK_SIZE"),
+    ("OS_SetIrqStackChecker", 0x30, "GAME_IRQ_STACK_SIZE"),
+})
+
+SHT_PROGBITS, SHT_SYMTAB, SHT_RELA, SHT_REL = 1, 2, 4, 9
 SHF_ALLOC = 0x2
 SHN_UNDEF, SHN_ABS = 0, 0xFFF1
 R_ARM_ABS32 = 2
@@ -95,6 +117,7 @@ class Reloc:
     type: int
     target: str
     addend: int
+    external: bool = False  # the target is an undefined symbol, not a section of this unit
 
     def describe(self) -> str:
         sign = "+" if self.addend >= 0 else "-"
@@ -112,6 +135,7 @@ class Difference:
     function: str
     original: Reloc | None
     built: Reloc | None
+    link_constant: bool = False  # the owner's exception covers it
 
     def key(self) -> tuple[str, ...]:
         """The baseline entry for this one difference (no function name: it is context)."""
@@ -131,6 +155,7 @@ class Difference:
 class ObjectRelocs:
     relocs: dict[str, dict[int, Reloc]]         # section name -> offset -> reloc
     functions: dict[str, list[tuple[int, int, str]]]  # section name -> (start, end, name)
+    contents: dict[str, list[tuple[int, bytes]]]      # section name -> (start, bytes)
 
 
 def read_object(path: Path) -> ObjectRelocs:
@@ -160,11 +185,14 @@ def read_object(path: Path) -> ObjectRelocs:
     # means the same place in both.
     placed: list[int] = []
     ends: dict[str, int] = {}
+    contents: dict[str, list[tuple[int, bytes]]] = {}
     for name, s in zip(names, sections, strict=True):
         align = max(s[8], 1)
         start = (ends.get(name, 0) + align - 1) // align * align
         placed.append(start)
         ends[name] = start + s[5]
+        if s[1] == SHT_PROGBITS and s[2] & SHF_ALLOC:
+            contents.setdefault(name, []).append((start, buf[s[4]:s[4] + s[5]]))
 
     symbols: list[tuple[str, int, int, int, int]] = []  # name, value, size, info, shndx
     for s in sections:
@@ -183,6 +211,7 @@ def read_object(path: Path) -> ObjectRelocs:
             functions.setdefault(names[shndx], []).append((start, start + size, name))
 
     relocs: dict[str, dict[int, Reloc]] = {}
+    sites: dict[int, list[int]] = {}  # section index -> offsets
     for s in sections:
         if s[1] not in (SHT_REL, SHT_RELA):
             continue
@@ -212,8 +241,12 @@ def read_object(path: Path) -> ObjectRelocs:
                 # local label, a section symbol and a named symbol may all
                 # denote it.
                 target, addend = names[shndx], placed[shndx] + value + r_addend
-            table[placed[target_index] + r_offset] = Reloc(r_type, target, addend)
-    return ObjectRelocs(relocs, functions)
+            table[placed[target_index] + r_offset] = Reloc(r_type, target, addend, shndx == SHN_UNDEF)
+            sites.setdefault(target_index, []).append(r_offset)
+    for index, offsets in sites.items():
+        if any(b - a < 4 for a, b in pairwise([*sorted(offsets), sections[index][5]])):
+            raise ElfError(f"{path}: relocations in {names[index]} overlap or leave the section")
+    return ObjectRelocs(relocs, functions, contents)
 
 
 def _function_at(obj: ObjectRelocs, section: str, offset: int) -> str:
@@ -221,6 +254,25 @@ def _function_at(obj: ObjectRelocs, section: str, offset: int) -> str:
         if start <= offset < end:
             return name
     return ""
+
+
+def _word_at(obj: ObjectRelocs, section: str, offset: int) -> int | None:
+    for start, data in obj.contents.get(section, ()):
+        if start <= offset and offset + 4 <= start + len(data):
+            return struct.unpack_from("<I", data, offset - start)[0]
+    return None
+
+
+def is_link_constant(original: ObjectRelocs, built: ObjectRelocs, section: str, offset: int) -> bool:
+    """Whether the build names a link constant at a listed place, where the original has its value."""
+    b = built.relocs[section][offset]
+    if section != ".text" or b.type != R_ARM_ABS32 or b.addend or not b.external:
+        return False
+    for obj in (original, built):  # the whole word lies in the listed function on both sides
+        if not any(start <= offset <= end - 4 and (name, offset - start, b.target) in LINK_CONSTANT_SITES
+                   for start, end, name in obj.functions.get(section, ())):
+            return False
+    return _word_at(original, section, offset) == LINK_CONSTANTS[b.target]
 
 
 def compare_objects(region: str, unit: str, original: ObjectRelocs,
@@ -235,7 +287,8 @@ def compare_objects(region: str, unit: str, original: ObjectRelocs,
                 continue
             kind = "missing-reloc" if b is None else "extra-reloc" if a is None else "wrong-target"
             diffs.append(Difference(region, unit, kind, section, offset,
-                                    _function_at(original, section, offset), a, b))
+                                    _function_at(original, section, offset), a, b,
+                                    a is None and is_link_constant(original, built, section, offset)))
     return diffs
 
 
@@ -245,6 +298,8 @@ def accepted_by(diff: Difference, objects: list[proven_objects.ProvenObject],
     a, b = diff.original, diff.built
     if a is None or b is None or a.type != R_ARM_ABS32 or b.type != R_ARM_ABS32:
         return None
+    if not (a.external and b.external):
+        return None  # a section with the name of a listed object
     for obj in objects:
         if obj.accepts(a.target, a.addend, b.target, b.addend):
             return obj
@@ -317,6 +372,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"check_references: {exc}", file=sys.stderr)
         return 2
     accepted: list[tuple[Difference, proven_objects.ProvenObject]] = []
+    constants: list[Difference] = []
     diffs: list[Difference] = []
     problems: list[str] = []
     for region in regions:
@@ -325,6 +381,9 @@ def main(argv: list[str] | None = None) -> int:
             continue
         region_diffs, region_problems = check_region(root, region)
         for d in region_diffs:
+            if d.link_constant:
+                constants.append(d)
+                continue
             obj = accepted_by(d, objects[region])
             if obj is None:
                 diffs.append(d)
@@ -337,6 +396,8 @@ def main(argv: list[str] | None = None) -> int:
             print(d.describe())
         for d, obj in accepted:
             print(f"ACCEPTED inside {obj.base}: {d.describe()}")
+        for d in constants:
+            print(f"ACCEPTED link constant {LINK_CONSTANTS[d.built.target]:#x}: {d.describe()}")
     for p in problems:
         print(f"  INPUT: {p}")
     if problems:
@@ -375,6 +436,8 @@ def main(argv: list[str] | None = None) -> int:
     if any(objects.values()):
         print(f"  proven objects: {sum(map(len, objects.values()))} listed, "
               f"{len(accepted)} references accepted as base + offset")
+    if constants:
+        print(f"  link constants: {len(constants)} references accepted")
     for r, base in unused:
         print(f"  UNUSED: [{r}] {base} in {proven_objects.FILE_NAME} - no reference needs it, delete the line")
     if new or stale or unused:

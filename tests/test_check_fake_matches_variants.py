@@ -11,11 +11,25 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 _TOOLS = Path(__file__).resolve().parent.parent / "tools"
 sys.path.insert(0, str(_TOOLS))
 
 import check_fake_matches as cfm  # noqa: E402
+
+
+# The trees here have none of the files the owner's exception names, and an entry that
+# nothing needs is a failure.
+_NO_EXCEPTIONS = mock.patch.object(cfm, "ALLOWED_VOLATILE_LOCALS", frozenset())
+
+
+def setUpModule():
+    _NO_EXCEPTIONS.start()
+
+
+def tearDownModule():
+    _NO_EXCEPTIONS.stop()
 
 
 def rules_of(source: str, aliases=None) -> set[str]:

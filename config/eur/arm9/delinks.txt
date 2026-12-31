@@ -13841,7 +13841,7 @@ src/main/GetGlyphIndex.legacy_sp3.c:
     complete
     .text start:0x020801ac end:0x02080280
 
-src/main/G2d_ArrangeSpriteTiles.s:
+src/main/G2d_ArrangeSpriteTiles.legacy_sp3.c:
     complete
     .text start:0x02080280 end:0x020805b0
 
@@ -13857,7 +13857,7 @@ src/main/NNS_G2dMapScrToCharText.legacy_sp3.c:
     complete
     .text start:0x02080670 end:0x02080728
 
-src/main/NNS_G2dCharCanvasInitForOBJ1D.c:
+src/main/NNS_G2dCharCanvasInitForOBJ1D.legacy_sp3.c:
     complete
     .text start:0x02080728 end:0x020807b8
 
@@ -13905,7 +13905,7 @@ src/main/OBJSizeToShape.c:
     complete
     .text start:0x0208147c end:0x02081498
 
-src/main/GetCharIndex1D.s:
+src/main/GetCharIndex1D.legacy_sp3.c:
     complete
     .text start:0x02081498 end:0x02081598
 
@@ -15826,7 +15826,7 @@ src/main/OSi_PostIrqEvent.legacy.c:
 libs/nitro/OS_DefaultIrqHandler.legacy.c:
     complete
     .text start:0x02090570 end:0x02090574
-src/main/OS_SetIrqStackChecker.s:
+src/main/OS_SetIrqStackChecker.legacy.c:
     complete
     .text start:0x02090574 end:0x020905a8
 
@@ -16115,7 +16115,7 @@ src/main/OS_CreateThread.legacy.c:
     complete
     .text start:0x02091d24 end:0x02091e2c
 
-src/main/OS_InitThread.s:
+src/main/OS_InitThread.legacy.c:
     complete
     .text start:0x02091e2c end:0x02091f88
 
@@ -16287,7 +16287,7 @@ src/main/Os_GetInitialArenaLow.legacy.c:
     complete
     .text start:0x02092a5c end:0x02092b48
 
-src/main/Os_GetInitialArenaHigh.s:
+src/main/Os_GetInitialArenaHigh.legacy.c:
     complete
     .text start:0x02092b48 end:0x02092c78
 
@@ -16360,7 +16360,7 @@ src/main/Os_ReadTimerZero.c:
 
 
 
-src/main/OS_GetTick.s:
+src/main/OS_GetTick.legacy.c:
     complete
     .text start:0x020930b0 end:0x02093160
 
@@ -17558,7 +17558,7 @@ src/main/PMi_SetLCDPower.legacy.c:
     complete
     .text start:0x0209aa84 end:0x0209ab74
 
-src/main/PM_GoSleepMode.s:
+src/main/PM_GoSleepMode.legacy.c:
     complete
     .text start:0x0209ab74 end:0x0209adb4
 
@@ -17876,7 +17876,7 @@ src/main/Cartridge_SendPxiWord.legacy.c:
     complete
     .text start:0x0209d488 end:0x0209d4ec
 
-src/main/CARDi_CheckPulledOutCore.s:
+src/main/CARDi_CheckPulledOutCore.legacy.c:
     complete
     .text start:0x0209d4ec end:0x0209d55c
 

@@ -53,6 +53,11 @@ read the source) and one reads the built objects:
       as `volatile T x`, `T volatile x`, `T * volatile p`, through a
       `typedef volatile ...` name or a `#define VOL volatile`. A pointer TO
       volatile (`volatile T *p`, hardware registers) is not flagged.
+      The owner allowed one exception: three functions whose original code writes
+      a local to the stack and reads it back at every use. `ALLOWED_VOLATILE_LOCALS`
+      names the file, the function and the whole declaration of each. An entry
+      accepts one declaration; everything else is a finding as before, and an entry
+      that nothing needs is a failure. `--list` prints each one that was accepted.
 
 Not flagged here, by design:
 
@@ -125,6 +130,17 @@ RULES = (
     "volatile-local",
 )
 
+# The owner's exception, see volatile-local above: file, function, whole declaration (one
+# space between words). Nothing may be added without the owner's word.
+ALLOWED_VOLATILE_LOCALS = frozenset({
+    ("src/main/CARDi_CheckPulledOutCore.legacy.c", "CARDi_CheckPulledOutCore",
+     "volatile unsigned int expected = "
+     "*(unsigned int *)(CARD_ID_SELECTOR == 0 ? 0x027ff800 : 0x027ffc00);"),
+    ("src/main/OS_GetTick.legacy.c", "OS_GetTick", "volatile u16 low;"),
+    ("src/main/OS_GetTick.legacy.c", "OS_GetTick", "volatile u64 overflows;"),
+    ("src/main/PM_GoSleepMode.legacy.c", "PM_GoSleepMode", "volatile u32 frame;"),
+})
+
 _DIRECTIVE_WORDS = (
     r"\.(?:word|byte|hword|short|long|4byte|2byte|incbin|space|fill|int)"
     r"|dcd|dcb|dcw|opword"
@@ -165,6 +181,8 @@ class Finding:
     path: str
     line: int
     text: str
+    function: str = ""     # volatile-local only: the function it is in
+    declaration: str = ""  # volatile-local only: all of it, up to the `;`
 
 
 @dataclass
@@ -371,6 +389,14 @@ def _body_spans(code: str) -> list[tuple[int, int]]:
     return spans
 
 
+def _function_around(code: str, offset: int, bodies: list[tuple[int, int]]) -> str:
+    """Return the name of the function whose body holds `offset`."""
+    for match in _FUNCTION_DEF_RE.finditer(code):
+        if any(a == match.end() - 1 and a < offset < b for a, b in bodies):
+            return _IDENT_RE.match(match.group(0)).group(0)
+    return ""
+
+
 def _line_of(text: str, offset: int) -> int:
     return text.count("\n", 0, offset) + 1
 
@@ -450,7 +476,11 @@ def scan_source(rel: str, source: str, aliases: Aliases | None = None) -> list[F
         offset = m.start(1) + len(m.group(1)) - len(m.group(1).lstrip())
         if in_body(offset) and _volatile_declaration(m.group(1), aliases) \
                 and not _in_aggregate(code, offset, bodies):
-            add("volatile-local", offset)
+            line = _line_of(clean, offset)
+            # All of it: `volatile u32 a, b;` declares two, and only `a` is seen here.
+            declaration = " ".join(code[offset:code.find(";", offset) + 1].split())
+            findings.append(Finding("volatile-local", rel, line, _snippet(source, line),
+                                    _function_around(code, offset, bodies), declaration))
 
     # Data defined inside `#pragma section X begin ... end`.
     open_at: int | None = None
@@ -664,6 +694,24 @@ def scan_objects(root: Path, regions: tuple[str, ...]) -> tuple[list[Finding], l
     return findings, problems
 
 
+# --- the owner's exception -------------------------------------------------
+
+def split_allowed(findings: list[Finding]) -> tuple[list[Finding], list[Finding],
+                                                    list[tuple[str, str, str]]]:
+    """Return (accepted, the rest, unused entries) for `ALLOWED_VOLATILE_LOCALS`."""
+    unused = set(ALLOWED_VOLATILE_LOCALS)
+    accepted: list[Finding] = []
+    rest: list[Finding] = []
+    for f in findings:
+        entry = (f.path, f.function, f.declaration)
+        if f.rule == "volatile-local" and entry in unused:
+            unused.remove(entry)  # a second one like it is a finding
+            accepted.append(f)
+        else:
+            rest.append(f)
+    return accepted, rest, sorted(unused)
+
+
 # --- the baseline ----------------------------------------------------------
 
 def entries_of(findings: list[Finding]) -> set[tuple[str, ...]]:
@@ -705,7 +753,7 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     baseline_path = args.baseline or root / BASELINE
     regions = tuple(dict.fromkeys(args.version or ()))
-    findings = scan_tree(root)
+    accepted, findings, unused = split_allowed(scan_tree(root))
     if regions:
         object_findings, problems = scan_objects(root, regions)
         for p in problems:
@@ -720,6 +768,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.list:
         for f in findings:
             print(f"{f.path}:{f.line}: {f.rule}: {f.text}")
+        for f in accepted:
+            print(f"ACCEPTED {f.path}:{f.line}: {f.rule} in {f.function}: {f.declaration}")
     if args.write_baseline:
         try:
             kept = {e for e in baseline_file.load(baseline_path) if e[0] not in rules}
@@ -739,7 +789,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.prune_baseline:
         baseline_file.write(baseline_path, HEADER, baseline - set(stale))
         print(f"check_fake_matches: pruned {len(stale)} stale baseline entries")
-        return 1 if new else 0
+        return 1 if new or unused else 0
     per_rule = Counter(f.rule for f in findings)
     print("check_fake_matches: " + ", ".join(f"{r} {per_rule.get(r, 0)}" for r in RULES if r in rules)
           + f" (baseline entries {len(baseline)})")
@@ -747,7 +797,12 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  NEW: {e[0]} {e[1]}: {e[3]}")
     for e in stale:
         print(f"  STALE: {e[0]} {e[1]}: {e[3]} - delete the line, or run --prune-baseline")
-    if new or stale:
+    if accepted:
+        print(f"  allowed volatile locals: {len(accepted)} accepted")
+    for path, function, declaration in unused:
+        print(f"  UNUSED: {path}: {function}: {declaration} - nothing needs it, "
+              "delete it from ALLOWED_VOLATILE_LOCALS")
+    if new or stale or unused:
         print("check_fake_matches: FAIL")
         return 1
     print("check_fake_matches: OK")

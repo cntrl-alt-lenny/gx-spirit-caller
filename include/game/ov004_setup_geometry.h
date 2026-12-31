@@ -47,6 +47,9 @@ typedef struct {
     u16 affine;
 } UiOam;
 
+extern int G2d_ArrangeSpriteTiles(UiOam *oam, int width, int height, int x, int y, int is256Color,
+                                  int tile, int boundary);
+
 extern const UiPoint gOv004_ConnectionSpritePositions[6];
 extern const UiPoint gOv004_AddressEntryCellSize;
 /* the buttons around the list */
