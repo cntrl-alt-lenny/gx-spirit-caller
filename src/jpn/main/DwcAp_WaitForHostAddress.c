@@ -9,7 +9,7 @@ extern unsigned long long _ll_udiv(unsigned long long a, unsigned long long b);
 int DwcAp_WaitForHostAddress(DwcApWork *work) {
     if (SOC_GetHostID()) {
         DwcAp_ApplyDnsServers(work);
-        return (work->unkB == 1) ? 15 : 13;
+        return (work->skipNetworkCheck == 1) ? 15 : 13;
     } else {
         unsigned long long elapsed = OS_GetTick() - work->tick;
         /* 33514000: ticks of 64 cycles to seconds */

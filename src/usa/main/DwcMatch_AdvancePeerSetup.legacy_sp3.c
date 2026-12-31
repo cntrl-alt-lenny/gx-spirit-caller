@@ -7,6 +7,7 @@
 #include <nitro/os_time.h>
 
 #include "../game/dwc_match.h"
+#include "../game/status_text.h"
 
 extern void GsBrowser_ClearServers(struct GsBrowser *browser);
 extern void GsBrowser_FreeBrowser(struct GsBrowser *browser);

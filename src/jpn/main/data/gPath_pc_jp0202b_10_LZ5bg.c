@@ -19,7 +19,7 @@ static struct {
     char cursor[sizeof("/duel2d/cursor.LZ5bg")];
 } paths = { "/card24/0000.5bg", "/duel2d/cursor.LZ5bg" };
 
-__declspec(align(16)) PictureData data_020f7f10[] = {
+__declspec(align(16)) PictureData data_020f7e30[] = {
     { gPath_pc_jp0202b_10_LZ5bg, 1, 0, 0, 0, 0, { 0, 0, 0 }, 1 },
     { paths.card, 1, 2, 0, 0, 0, { 0, 0, 0 }, 0 },
     { paths.cursor, 0, 2, 0, 0x11c00, 0, { 0, 0, 0 }, 0 },

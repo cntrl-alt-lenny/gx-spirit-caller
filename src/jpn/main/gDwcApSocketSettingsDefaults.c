@@ -9,7 +9,8 @@ const DwcApSocketSettings gDwcApSocketSettingsDefaults = {
     0, 0,               /* alloc, free */
     1,                  /* isAutoAddress */
     0, 0, 0, 0, 0,      /* the addresses */
-    { 0x1000, 0x1000 }, /* unk24 */
+    { 0x1000, 0x1000 },
+    0, 0, { 0 },
     gDwcApSocketSettingsDefaultText,
     4,
 };

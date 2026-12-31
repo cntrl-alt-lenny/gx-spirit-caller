@@ -15,30 +15,30 @@ int DwcAp_TryConnect(DwcApWork *work) {
 
     if (state == WCM_PHASE_IDLE) {
         flags = DwcAp_SelectModeFlags(work);
-        work->unkd14[1]++;
-        if (work->unkd14[1] > 3) {
-            work->unkd14[1] = 0;
+        work->attemptIndex++;
+        if (work->attemptIndex > 3) {
+            work->attemptIndex = 0;
             work->foundState[work->joinIndex].result = 1;
             return 9;
         }
-        if (work->unkd14[1] != 1) {
-            if (work->unkd14[0] == 1) {
-                work->unkd0b = 0;
-            } else if (work->unkd14[0] == 2) {
-                work->unkd14[1] = 0;
+        if (work->attemptIndex != 1) {
+            if (work->connectFailure == 1) {
+                work->useConnectOption40000 = 0;
+            } else if (work->connectFailure == 2) {
+                work->attemptIndex = 0;
                 work->foundState[work->joinIndex].result = 3;
                 return 9;
-            } else if (work->unkd14[0] == 3) {
-                work->unkd14[1] = 0;
+            } else if (work->connectFailure == 3) {
+                work->attemptIndex = 0;
                 work->foundState[work->joinIndex].result = 4;
                 return 9;
-            } else if (work->unkd14[1] == 3) {
-                work->unkd0b = 0;
+            } else if (work->attemptIndex == 3) {
+                work->useConnectOption40000 = 0;
             }
         }
         WCM_ConnectAsync(network, &work->wep, flags | DwcAp_GetConnectFlags(work));
     } else if (state == WCM_PHASE_CONNECTED) {
-        work->unkd14[1] = 0;
+        work->attemptIndex = 0;
         work->tick = OS_GetTick();
         return 10;
     }

@@ -2,6 +2,7 @@
 #include "../game/dwc_peers.h"
 #include "../game/status_text.h"
 #include "../game/dwc_match.h"
+#include "../game/status_text.h"
 
 /* Goes back online, ends the search and reports the matching as cancelled. */
 void DwcMatch_FinishCancellation(void) {

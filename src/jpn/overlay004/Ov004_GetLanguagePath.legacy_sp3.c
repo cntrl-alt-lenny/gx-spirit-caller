@@ -4,7 +4,8 @@
 
 #define LANGUAGE_LETTER 5
 
-/* The name of a file in this language: "char/jb..." becomes "char/eb...". */
+/* The name of a file in this language: "char/jb..." becomes "char/eb...". An 'x' there means the
+ * same file for all, a 'y' one for Japanese and the rest. */
 char *Ov004_GetLanguagePath(const char *path) {
     int language;
 

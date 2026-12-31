@@ -4,6 +4,7 @@
 #include "../game/status_text.h"
 #include "../game/dwc_match.h"
 #include "../game/server_browser.h"
+#include "../game/status_text.h"
 
 extern int DwcMatch_FormatSearchFilter(char *buffer, int profileId, int players, int type);
 extern int Runtime_GetStringLength(const char *text); /* strlen */

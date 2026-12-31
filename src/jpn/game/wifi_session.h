@@ -8,12 +8,13 @@
  *
  * Names come from what this game's code does with them; "(guess)" marks what is likely but not
  * shown.
- * region_sync: this region's own header (EUR's match record has 8 more bytes at 0x174). */
+ * region_sync: this region's own header (EUR's match record has 8 more bytes at 0x174).
+ * Members of WifiSession without a known use keep their EUR names: unkEf8 lies at 0xef0 here. */
 #ifndef GAME_WIFI_SESSION_H_
 #define GAME_WIFI_SESSION_H_
 
 #include "../game/dwc_session.h"
-#include "game/task_node.h"
+#include "../game/task_node.h"
 
 /* ---- The session ---- */
 
@@ -79,15 +80,15 @@ typedef struct WifiSession {
     WifiBuddyCallback buddyCallback;        /* 0xec0: a friend has accepted too */
     WifiClosedCallback closedCallback;      /* 0xec4: a connection was closed */
     WifiFriendRemovedCallback friendRemovedCallback;    /* 0xec8 */
-    int (*unkEd4)(void);                    /* 0xecc: overlay 4 sets one; no caller known */
+    int (*valueCallback)(void);             /* 0xecc: overlay 4 sets one; no caller known */
     WifiRatingCallback ratingCallback;      /* 0xed0: how well a candidate fits */
     WifiFriendStatusCallback friendStatusCallback;      /* 0xed4 */
-    int (*unkEe0)(int, int, int, int);      /* 0xed8 */
+    int (*secondFriendCallback)(int, int, int, int);    /* 0xed8 */
     WifiLoginCallback loginCallback;        /* 0xedc */
     WifiMatchCallback matchCallback;        /* 0xee0: a search for strangers has ended */
     WifiFriendMatchCallback friendMatchCallback;        /* 0xee4: hosting or joining */
     WifiNewPlayerCallback newPlayerCallback;            /* 0xee8 */
-    void (*unkEf4)(int, int);               /* 0xeec */
+    void (*firstFriendCallback)(int, int);  /* 0xeec */
     int unkEf8;
     void (*matchClosedCallback)(void);      /* 0xef4: the host takes no new players now */
     WifiFriendUpdateCallback friendUpdateCallback;      /* 0xef8 */
@@ -218,7 +219,7 @@ extern unsigned int Wifi_PackSendQueue(LinkSendList *list, unsigned char *dst, u
 typedef struct LinkTask {
     TaskNode node;
     int isStopRequested;                    /* 0x30 */
-    int unk34;                              /* 1: the last step ran in a match */
+    int wasMatchConnected;                  /* 1: the last step ran in a match */
     int sendSize;                           /* 0x38: bytes in sendBuffer */
     int pendingMask;                        /* 0x3c: players that have not been sent it */
     unsigned char sendBuffer[LINK_BUFFER_SIZE];     /* 0x40 */

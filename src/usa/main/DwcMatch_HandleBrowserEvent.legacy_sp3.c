@@ -7,6 +7,7 @@
 #include "../game/dwc_search.h"
 #include "../game/network_text.h"
 #include "../game/dwc_session.h"
+#include "../game/network_text.h"
 #include <nitro/os_time.h>
 
 enum { EVENT_SERVER_FOUND = 0, EVENT_LIST_COMPLETE = 4, EVENT_ERROR = 5 };

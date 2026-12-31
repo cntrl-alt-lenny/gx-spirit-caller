@@ -4,6 +4,6 @@
 void Wifi_SetValueCallback(WifiSession *session, int (*callback)(void)) {
     int irq = OS_DisableIrq();
 
-    session->unkEd4 = callback;
+    session->valueCallback = callback;
     OS_RestoreIrq(irq);
 }

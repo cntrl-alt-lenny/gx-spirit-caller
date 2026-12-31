@@ -15,7 +15,7 @@
 
 /* Types and data for the Wi-Fi settings program, the ARM code of overlay 4
  * from 0x021e2ce8 to 0x02200b5c. Its functions are declared in
- * src/overlay004/ov004_wifi_functions.h. */
+ * overlay004/ov004_wifi_functions.h. */
 
 #include "ov004_setup_ui.h"
 #include "ov004_setup_address.h"

@@ -6,7 +6,7 @@
 int DwcAp_ClassifyFreeSpot(DwcApFound *rec) {
     DwcApWork *g = DwcAp_GetWorkBlock(0x10);
 
-    if (g->unkA == 0 || g->unkA == 6) {
+    if (g->networkFilter == 0 || g->networkFilter == 6) {
         if (strncmp(rec->ssid, gDwcApFreeSpotName, 8) == 0) {
             return 8;
         }

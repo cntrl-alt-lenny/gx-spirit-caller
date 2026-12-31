@@ -137,6 +137,8 @@ typedef struct {
 } Strengths;
 extern const Strengths gOv019_Strengths;            /* no star to five stars */
 
+/* Paths: /MyRoom/PDA/..., /Common/dialog_..., and the portraits, /Bustup/bu%03d, with a
+ * Japanese (J) and another (E) version for one duelist. */
 extern char gOv019_PathSensekiUe[];         /* upper background */
 extern char gOv019_PathSensekiSita[];       /* lower background */
 extern char gOv019_PathSensekiIta[];        /* the plate of a row */

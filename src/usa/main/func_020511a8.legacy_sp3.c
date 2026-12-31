@@ -3,6 +3,7 @@
 #include "../game/status_text.h"
 #include "../game/dwc_match.h"
 #include "../game/server_browser.h"
+#include "../game/status_text.h"
 
 extern int DwcMatch_CheckBrowserResult(int result);
 extern void DwcMatch_HandleBrowserEvent(struct GsBrowser *browser, int event,

@@ -4,8 +4,6 @@
 #include "../game/wifi_session.h"
 
 extern int DwcAuth_GetSuccessKind(void);         /* the login server's verdict on the name */
-/* The callback is for when a friend has accepted too. */
-extern int DwcFriends_SetCallbackAndContext(void (*callback)(int friendIndex, int arg), int arg);
 
 /* The end of the login: keeps the profile ID and the friend code, then brings the friends up to
  * date and tells the game. `arg` is the session. */
@@ -28,7 +26,7 @@ void Wifi_HandleLoginResult(int error, int profileId, int arg) {
     if ((unsigned int)(friendCode >> 32) == 0 && low == 0) {
         return;
     }
-    DwcFriends_SetCallbackAndContext((void (*)(int, int))Wifi_HandleFriendConfirmed, (int)session);
+    DwcFriends_SetCallbackAndContext(Wifi_HandleFriendConfirmed, session);
     Wifi_StartFriendSync(session);
     DwcFriends_SetCallbackPair(Wifi_ForwardFirstFriendCallback, Wifi_ForwardSecondFriendCallback);
     if (session->loginCallback != 0) {

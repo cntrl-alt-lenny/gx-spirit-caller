@@ -9,6 +9,7 @@
 #include <nitro/os_time.h>
 
 #include "../game/dwc_match.h"
+#include "../game/status_text.h"
 
 #define PRESENCE_SEARCHING_FRIENDS 4
 

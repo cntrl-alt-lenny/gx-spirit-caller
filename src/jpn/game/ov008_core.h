@@ -411,6 +411,7 @@ extern char gOv008_PathBgBackground[], gOv008_PathPack01[], gOv008_PathObjStockN
 extern char gOv008_PathObjNumUe[], gOv008_PathObjStockCursor[], gOv008_PathObjSpackCursor[];
 extern char gOv008_PathObjScardCursor[], gOv008_PathObjNumDp[], gOv008_PathTanka[];
 extern char gOv008_PathObjAnime[], gOv008_PathPageLr[], gOv008_PathNoCard[];
+/* With a number, and once more for the Japanese version of the game. */
 extern char gOv008_PathPack[], gOv008_PathPackJapanese[];               /* a pack */
 extern char gOv008_PathSmallPack[], gOv008_PathSmallPackJapanese[];
 extern char gOv008_PathPackTexture[], gOv008_PathPackTextureJapanese[];

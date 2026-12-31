@@ -141,7 +141,7 @@ typedef struct CardStore {
     short copySections[LISTS][MAX_SECTIONS];  /* 0xc87e: the same among the copies */
     u16 padca86;
     int (*readingIndex)[2];         /* 0xca88: where the reading of a card is in the next file */
-    char *readings;
+    char *readings;                 /* 0xca8c: how the Japanese names are read */
     u16 *related;                   /* 0xca90 */
     int relatedCount;               /* 0xca94 */
 } CardStore;                        /* 0xca98 bytes */
@@ -1241,7 +1241,8 @@ struct GraphicsFile;
 /* Card_LoadSmallPicture  loads its small picture; 0: the colours */
 /* Runtime_GetStringLength  the length */
 extern void MI_CpuCopyBytes(const void *from, void *to, u32 size);        /* copies bytes */
-/* For other languages it uses 5 here, 4 for wide text and -1 to reset. */
+/* For Japanese text the overlay sets the advance with Text_SetSpacing. For other languages
+ * it uses 5 here, 4 for wide text and -1 to reset. */
 extern void Text_SetSpaceWidth(TextState *text, int width);
 /* width using Text_SetSpacing */
 extern int Text_GetWidthWithAdvance(char *string, int size, int advance);

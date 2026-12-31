@@ -13,6 +13,8 @@
 #include "../game/dwc_search.h"
 #include "../game/nat_session.h"
 #include "../game/dwc_session.h"
+#include "../game/dwc_service_data.h"
+#include "../game/dwc_slots.h"
 
 enum { CLOSED_HERE, CLOSED_THERE, CLOSED_BY_ERROR, CLOSED_BY_ERROR_3, CLOSED_OUT_OF_MEMORY };
 enum { DETAIL_CONNECTION = -7600, DETAIL_MEMORY = -7601 };

@@ -29,8 +29,8 @@ extern int DwcFriends_RemoveDuplicate(DwcRecord *friends, int friendIndex, int p
 extern int DwcFriends_RequestBuddy(int profileId);
 extern void DwcFriends_ResetCounterAndTick(void);
 extern void DwcFriends_ResetUpdate(void);
-extern int DwcFriends_SetCallbackPair(void (*unk54)(int, int, void *, int), void (*unk58)(int, int,
-    int, int, void *));
+extern int DwcFriends_SetCallbackPair(void (*firstFriendCallback)(int, int, void *, int),
+    void (*secondFriendCallback)(int, int, int, int, void *));
 extern int DwcFriends_SetPresence(int status, char *statusString, char *locationString);
 extern void DwcFriends_UpdateFriends(void);
 

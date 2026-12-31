@@ -10,8 +10,8 @@ int DwcAp_StepRadioCleanup(void) {
 
     switch (WCM_GetPhase()) {
     case 3:
-        r = g->unkd0e;
-        if (g->unkd0c == 1) {
+        r = g->searchStateAtSelection;
+        if (g->hasMoreMatches == 1) {
             g->foundState[g->joinIndex].result = 0;
             r = 7;
         } else if (r >= 3 && r <= 5) {

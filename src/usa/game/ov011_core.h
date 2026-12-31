@@ -10,8 +10,8 @@
  * on. Then the map goes on, or the next scene starts. The scene runs on top of overlay 0, which
  * has the window, the menus, the scripts and the fades.
  *
- * The files are in /map.
- */
+ * The files are in /map. The table of scenes in main (gSceneTable) has it twice: as "map" (in
+ * Japanese) and as "script", which opens the map only for a script. */
 #ifndef GAME_OV011_CORE_H_
 #define GAME_OV011_CORE_H_
 

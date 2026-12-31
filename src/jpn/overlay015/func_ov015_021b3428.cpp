@@ -21,8 +21,10 @@
 #include <runtime/string_size.h>
 
 extern "C" {
-#include "game/card_files.h"
+#include "../game/card_files.h"
+#include "../game/gx_dma.h"
 #include "../game/ov015_core.h"
+#include "../game/ov015_strings.h"
 }
 
 /* A message in the saved game. */
