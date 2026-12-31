@@ -102,9 +102,10 @@ typedef struct {
     char pad210[0x388];
 } AcademyWork;                      /* 0x598 bytes: Ov013_InitAcademy clears it in one call */
 
-/* gOv013_Work is the second member of gOv013_Scene. The code uses both addresses, and they have to
- * stay as they are to match. A script can also change the place: Ov000_SetAcademyBackground of
- * overlay 0 then sets place, fade and step here. */
+/* Two separate variables: gOv013_Scene, which is only the texts, and gOv013_Work. The original
+ * reaches gOv013_Work from the texts in some places; the code says gOv013_Scene.work there. A
+ * script can also change the place: Ov000_SetAcademyBackground of overlay 0 then sets place, fade
+ * and step here. */
 typedef struct {
     CardFiles gameText;
     AcademyWork work;               /* 0x3c */

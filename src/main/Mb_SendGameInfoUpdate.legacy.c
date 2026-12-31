@@ -53,7 +53,8 @@ void Mb_SendGameInfoUpdate(int gameGroup, unsigned short groupId, unsigned char 
         gMbGameInfoBeacon.body.roster.members[count].number = 0;
     }
     gMbGameInfoBeacon.checksum = 0;
-    gMbGameInfoBeacon.checksum = Mb_ComputeGameInfoChecksum(&gMbGameInfoBeacon.checksum, MB_CHECKSUM_SIZE);
+    gMbGameInfoBeacon.checksum = Mb_ComputeGameInfoChecksum(gMbGameInfoBeacon.checkedWords,
+        sizeof(gMbGameInfoBeacon.checkedWords));
     if (gMbGameInfoSendStatus.current->sentPlayers == gMbGameInfoSendStatus.current->players) {
         gMbGameInfoSendStatus.state = MB_INFO_IDLE;
     }

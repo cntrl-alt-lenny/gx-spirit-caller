@@ -24,10 +24,9 @@ void Ov011_LoadHitMap(void) {
 }
 
 void Ov011_FreeHitMap(void) {
-    MapWork *work = &gOv011_MapScene.work;
     MapWork *map = &gOv011_Map;
 
-    if (work->hitMapFile == 0) {
+    if (gOv011_MapScene.work.hitMapFile == 0) {
         return;
     }
     Memory_FreeBlock(map->hitMapFile);

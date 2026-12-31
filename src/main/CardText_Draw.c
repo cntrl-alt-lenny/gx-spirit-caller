@@ -111,7 +111,8 @@ int CardText_Draw(void) {
             gCardText.description.flags |= TEXT_ONE_LINE;
             gCardText.description.rest = Card_ReadText(gCardText.id);
         }
-        Text_WriteMap(&gCardText.description, Layer_GetMap(gCardText.foreground) + 3 * 32 + 12, 0x127, 1);
+        Text_WriteMap(&gCardText.description, Layer_GetMap(gCardText.foreground) + 3 * 32 + 12,
+            0x127, 1);
         gCardText.phase++;
         break;
     }
