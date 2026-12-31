@@ -1073,20 +1073,24 @@ def compiler_setup(root: Path) -> tuple[list[str], dict[str, tuple[str, str]]]:
     return shlex.split(" ".join(values["CC_FLAGS"])), tiers
 
 
-def compile_unit(root: Path, shadow: Path, region: str, path: str, text: str) -> Path | str:
-    """Compile `text` as `path` inside the shadow tree; returns the object or the compiler's message."""
+def compile_unit(root: Path, shadow: Path, region: str, path: str, text: str | None) -> Path | str:
+    """Compile `text` as `path` inside the shadow tree; returns the object or the compiler's message.
+
+    Without a text, compile the file where it lies, so that it finds its headers as in the build.
+    """
     if root not in SETUP:
         SETUP[root] = compiler_setup(root)
     flags, tiers = SETUP[root]
     source = shadow / path
     source.parent.mkdir(parents=True, exist_ok=True)
-    source.write_text(text, encoding="utf-8", newline="\n")
     built = source.with_name(source.name + ".o")
+    if text is None:
+        source = root / path
+    else:
+        source.write_text(text, encoding="utf-8", newline="\n")
     built.unlink(missing_ok=True)
     version, language = next(v for suffix, v in tiers.items() if path.endswith(suffix))
     includes = [root / "include", *(p for p in sorted((root / "libs").glob("*/include")))]
-    if path.startswith("libs/"):
-        includes.append((root / path).parent)       # the shadow tree has no headers beside a library file
     command = [*shlex.split(os.environ.get("WINE", "")), str(root / "tools/mwccarm" / version / "mwccarm.exe"),
                *flags, *(x for i in includes for x in ("-i", str(i))), language, "-d", region,
                "-c", str(source), "-o", str(built)]
@@ -2610,19 +2614,20 @@ def make_plan(root: Path, region: str, modules: set[str], jobs: int, pending: Pa
             else:
                 needs_no_lost_name(port, both[0])
 
-        def needs_no_lost_name(port: Port, built: Path) -> None:
+        def needs_no_lost_name(port: Port, built: Path, lost: set[str] = lost) -> None:
             if needs := sorted(lost & {r.target for rows in read_object(built).relocs.values() for r in rows.values()}):
                 port.problems.append(f"nobody would define {needs[0]}")
 
         def shared_reader(port: Port) -> None:
-            built = compile_unit(root, shadow, region, port.source, port.text)
+            built = compile_unit(root, shadow, region, port.source, None)
             if isinstance(built, str):
                 port.problems.append(built)
             else:
-                needs_no_lost_name(port, built)
+                needs_no_lost_name(port, built, no_more)
 
-        # The files that all versions share stay as they are, but they too can need a lost name.
-        shared_files = [Port(u, m, 0, u, r, on_disk(u)) for u, (m, r) in other.units.items() if lost and u not in gone
+        # The files that all versions share stay as they are, so they can need no lost name and no old one.
+        no_more = lost | {old for old in renames if old not in other.address_of}
+        shared_files = [Port(u, m, 0, u, r, on_disk(u)) for u, (m, r) in other.units.items() if no_more and u not in gone
                         and not u.startswith(f"src/{region}/") and u.endswith((".c", ".cpp"))]
         list(pool.map(unchanged, stays))
         list(pool.map(shared_reader, shared_files))

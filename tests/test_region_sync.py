@@ -944,10 +944,13 @@ class TestPlan(unittest.TestCase):
                                        # A reader in a module left out can reach another variable from the lost name.
                                        (("data_02100014", -4), ("data_02100014", -4), ["nobody would define data_02100014"]),
                                        # So can a file that all versions share.
-                                       (("data_02100014", -4), None, ["nobody would define data_02100014"])):
+                                       (("data_02100014", -4), None, ["nobody would define data_02100014"]),
+                                       # The same, but the name also changes in this run.
+                                       (("data_02100014", -4), (), ["nobody would define data_02100014"])):
             other = needs[1] < 0
             reader = "src/usa/main/read.c" if before else "libs/nitro/read.c"
-            inner = needs[0] == "data_02100014" and needs[1] != 0
+            renamed = before == ()
+            inner = needs[0] == "data_02100014" and needs[1] != 0 and not renamed
             third = "third" if inner and not other else "data_02100018"
             label = "second" if needs[0] != "data_02100014" else needs[0]
             with self.subTest(needs=needs, before=before), tempfile.TemporaryDirectory() as d:
@@ -965,20 +968,43 @@ class TestPlan(unittest.TestCase):
                     return built
 
                 eur, usa = [region(name, [("f", 0, code(1)), ("g", 0, code(5))],
-                                   [(BASE + 4, "load", BASE + 20 + needs[1] if inner else BASE + 20), (BASE + 12, "load", BASE + 16)],
+                                   [(BASE + 4, "load", BASE + 20 + needs[1] if inner or renamed else BASE + 20), (BASE + 12, "load", BASE + 16)],
                                    [("whole", BASE + 16), (third, BASE + 24)]
                                    + ([("second" if name == "eur" else label, BASE + 20)] if name == "usa" or not inner else []),
                                    {file: ("main", {".data": (BASE + 16, BASE + 28)})})
                             for name, file in (("eur", unit), ("usa", old))]
+                usa.ambiguous |= {("main", BASE + 20)} if renamed else set()
                 usa.units[reader] = ("ov001" if other else "main", {".text": (BASE, BASE + 8)})
                 for item in (eur, usa):
                     item.images["main"] = (BASE, code(1) + code(5) + struct.pack("<3I", 1, 2, 3))
                     item.sections["main"][".data"] = (BASE + 16, BASE + 28)
                 base, start, labels = (label, BASE + 20, {}) if inner else ("whole", BASE + 16, {label: BASE + 20})
                 proven = rs.proven_objects.ProvenObject("main", base, start, BASE + 28, "f", labels | {third: BASE + 24})
-                plan = self.plan(root, eur, usa, compile_use, [proven], modules=["main"] if other else [])
+                def take(root, eur, usa, *args, old=label):
+                    key = usa.address_of.pop(old)
+                    usa.address_of["second"], usa.symbol_at[key] = key, "second"
+                    return {old: "second"}, []
+
+                with mock.patch.object(rs, "take_names", take if renamed else rs.take_names):
+                    plan = self.plan(root, eur, usa, compile_use, [proven], modules=["main"] if other else [])
                 self.assertEqual(len(plan["good"]), 1, [p.problems for p in plan["ports"]])
                 self.assertEqual([p.problems for p in plan["stays"]], [problem])
+
+    def test_a_shared_file_is_compiled_where_it_lies(self):
+        unit = "libs/nitro/read.c"
+        with tempfile.TemporaryDirectory() as d, \
+                mock.patch.dict(rs.SETUP, {Path(d): ([], {".c": ("2.0", "-lang=c99")})}), \
+                mock.patch.object(rs.subprocess, "run") as run:
+            root = Path(d)
+            (root / "libs/nitro").mkdir(parents=True)
+            (root / unit).write_text("int a;\n", encoding="utf-8")
+            for text, folder in ((None, root), ("int b;\n", root / "shadow")):
+                run.return_value = mock.Mock(stdout="", stderr="")
+                self.assertEqual(rs.compile_unit(root, root / "shadow", "usa", unit, text), "no output")
+                command = run.call_args[0][0]
+                self.assertEqual(command[command.index("-c") + 1], str(folder / unit))
+                self.assertEqual(command[command.index("-o") + 1], str(root / "shadow" / f"{unit}.o"))
+            self.assertEqual((root / unit).read_text(encoding="utf-8"), "int a;\n")
 
     def test_plan_needs_both_the_restored_declaration_and_the_renamed_object(self):
         unit = "src/main/read.c"
