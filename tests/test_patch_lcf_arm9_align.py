@@ -21,6 +21,8 @@ Regressions here would re-trigger PR #115's fire. Pinning:
 
 from __future__ import annotations
 
+import contextlib
+import io
 import sys
 import tempfile
 import unittest
@@ -184,13 +186,30 @@ class TestLinkConstants(unittest.TestCase):
         once, _ = define_link_constants(_CANONICAL_LCF)
         self.assertEqual(define_link_constants(once), (once, False))
 
-    def test_another_value_is_replaced_not_doubled(self):
+    def test_an_unexpected_script_is_an_error_and_stays_as_it_was(self):
         once, _ = define_link_constants(_CANONICAL_LCF)
-        wrong = once.replace("= 0x400;", "= 0x800;")
-        self.assertEqual(define_link_constants(wrong), (once, True))
-
-    def test_text_without_sections_is_left_alone(self):
-        self.assertEqual(define_link_constants("MEMORY {\n}\n"), ("MEMORY {\n}\n", False))
+        header = "expected exactly one line `SECTIONS {`"
+        used = "already used in another way"
+        cases = {
+            "no SECTIONS": ("MEMORY {\n}\n", header),
+            "no SECTIONS, but the lines": ("MEMORY {\n" + _CONSTANTS + "}\n", header),
+            "indented SECTIONS": (" " + once.replace("= 0x400;", "= 0x800;"), header),
+            "two SECTIONS": (_CANONICAL_LCF * 2, header),
+            "a second, indented SECTIONS": (once + " " + _CANONICAL_LCF, header),
+            "another value": (once.replace("= 0x400;", "= 0x800;"), used),
+            "a comment after it": (once.replace("= 0x400;", "= 0x800; /* old */"), used),
+            "a second value at the end": (once + "GAME_IRQ_STACK_SIZE = 0x800;\n", used),
+            "the lines twice": (once.replace(_CONSTANTS, _CONSTANTS * 2), used),
+        }
+        for why, (text, message) in cases.items():
+            with self.subTest(why=why), tempfile.TemporaryDirectory() as td:
+                p = Path(td) / "arm9.lcf"
+                p.write_text(text)
+                err = io.StringIO()
+                with contextlib.redirect_stderr(err):
+                    self.assertEqual(patch_file(p), 1)
+                self.assertIn(message, err.getvalue())
+                self.assertEqual(p.read_text(), text)
 
     def test_patch_file_writes_them_when_nothing_else_changes(self):
         with tempfile.TemporaryDirectory() as td:

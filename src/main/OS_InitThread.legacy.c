@@ -8,8 +8,8 @@
 #define IDLE_THREAD_PRIORITY 31
 #define IDLE_STACK_SIZE 200
 
-/* Where the other processor's side of the system finds the scheduler's state. */
-#define SHARED_THREAD_INFO (*(OSThreadInfo **)0x027fffa0)
+/* OS_InitThread stores the address of the scheduler's state here. Who reads it is not known. */
+#define THREAD_INFO_POINTER (*(OSThreadInfo **)0x027fffa0)
 
 extern OSThread gOsMainThread;
 extern OSThread *gOsThreadInfo_CurrentThread; /* gOsThreadInfo.current */
@@ -53,7 +53,7 @@ void OS_InitThread(void) {
 
     gOsThreadInfo.switchPending = 0;
     gOsThreadInfo.switchBlocked = 0;
-    SHARED_THREAD_INFO = &gOsThreadInfo;
+    THREAD_INFO_POINTER = &gOsThreadInfo;
     OS_SetSwitchThreadCallback(0);
 
     /* The stack is gOsIdleStack. It ends where the next object, gOsArenaInitialized, begins. */

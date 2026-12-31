@@ -2,6 +2,8 @@
 #include "game/font_drawing.h"
 #include "game/object_size.h"
 
+/* Only the two bytes of `size` are set. The original too writes just these and passes the whole
+ * word, so its upper half is undefined; DrawGlyph1D and ClearArea1D read the two bytes only. */
 typedef union {
     struct {
         unsigned char xShift, yShift;

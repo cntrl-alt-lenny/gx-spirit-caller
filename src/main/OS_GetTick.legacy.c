@@ -8,7 +8,8 @@
 #define IRQ_TIMER0 8
 
 /* The time since OS_InitTick: the overflows of timer 0 above its 16-bit count. An overflow whose
- * interrupt has not run yet is added here.
+ * interrupt has not run yet is added here, but only when the count read is below 0x8000: a higher
+ * one can be from before the overflow.
  * Exception allowed by the owner: both locals are volatile, because the original writes them to the
  * stack and reads them back at every use. */
 OSTick OS_GetTick(void) {

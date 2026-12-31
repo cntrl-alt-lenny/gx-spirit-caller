@@ -1,23 +1,15 @@
 #include "game/display_tables.h"
 #include "game/object_size.h"
-
-typedef unsigned int u32;
-typedef unsigned short u16;
-
-/* One entry of object memory; the last half word belongs to the affine parameters. */
-typedef struct {
-    u32 attr01;
-    u16 attr2;
-    u16 affine;
-} ObjectEntry;
+#include "game/ov004_setup_geometry.h"
 
 extern int OBJSizeToShape(const unsigned char *p);
 
 /* Covers an area of width x height characters with objects of the largest size that fits, then the
  * strip on the right, the strip below and the corner with calls of itself. Returns the number of
- * objects written. `boundary` is the logarithm of the characters per step of the tile number.
+ * objects written. A character takes one unit of storage, or two with 256 colours; the tile number
+ * counts steps of 1 << boundary units.
  * The clz instruction comes from an inline helper, because the compiler never makes it from C. */
-int G2d_ArrangeSpriteTiles(ObjectEntry *oam, int width, int height, int x, int y, int is256Color,
+int G2d_ArrangeSpriteTiles(UiOam *oam, int width, int height, int x, int y, int is256Color,
                            int tile, int boundary) {
     int w = GetObjSizeIndex(width);
     int h = GetObjSizeIndex(height);

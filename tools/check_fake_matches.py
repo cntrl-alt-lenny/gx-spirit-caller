@@ -135,7 +135,7 @@ RULES = (
 ALLOWED_VOLATILE_LOCALS = frozenset({
     ("src/main/CARDi_CheckPulledOutCore.legacy.c", "CARDi_CheckPulledOutCore",
      "volatile unsigned int expected = "
-     "*(unsigned int *)(IDENTITY_IS_COPIED == 0 ? 0x027ff800 : 0x027ffc00);"),
+     "*(unsigned int *)(CARD_ID_SELECTOR == 0 ? 0x027ff800 : 0x027ffc00);"),
     ("src/main/OS_GetTick.legacy.c", "OS_GetTick", "volatile u16 low;"),
     ("src/main/OS_GetTick.legacy.c", "OS_GetTick", "volatile u64 overflows;"),
     ("src/main/PM_GoSleepMode.legacy.c", "PM_GoSleepMode", "volatile u32 frame;"),

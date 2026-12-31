@@ -10,7 +10,8 @@ static inline unsigned int CountLeadingZeros(unsigned int x) {
     return x;
 }
 
-/* The logarithm of a length of 1 to 7 characters; 3 (8 characters) for all longer ones. */
+/* The base 2 logarithm of a length in characters, rounded down and at most 3. The length is above
+ * zero. */
 static inline int GetObjSizeIndex(int length) {
     return length >= 8 ? 3 : 31 - (int)CountLeadingZeros(length);
 }

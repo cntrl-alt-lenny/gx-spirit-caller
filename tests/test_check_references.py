@@ -22,11 +22,12 @@ ABS32, PC24 = 2, 1
 
 
 def make_elf(relocs, *, text=b"\0" * 32, local_labels=(), functions=(("func_02000000", 0, 32),),
-             rel=False, before=0) -> bytes:
+             rel=False, before=0, named=None) -> bytes:
     """A minimal ARM ELF relocatable: .text, .symtab, .strtab, .rel(a).text, .shstrtab.
 
     `before` puts an earlier, separate `.text` of that many bytes in front, as
     mwcc does for each function; offsets stay relative to the main one.
+    `named` is (section, label): one more loaded section, with a local label at its start.
 
     `relocs` is a list of (offset, type, symbol) where symbol is an external
     name, ("local", value) for a label defined in .text, or (name, addend).
@@ -41,6 +42,10 @@ def make_elf(relocs, *, text=b"\0" * 32, local_labels=(), functions=(("func_0200
     syms = [struct.pack("<IIIBBH", 0, 0, 0, 0, 0, 0),
             struct.pack("<IIIBBH", 0, 0, 0, 3, 0, 1)]  # section symbol for .text
     index: dict[object, int] = {}
+    main = 2 if before else 1  # section index of the main .text
+    if named:
+        index[named[1]] = len(syms)
+        syms.append(struct.pack("<IIIBBH", s(named[1]), 0, 0, 1, 0, main + 5))
     for label, value in local_labels:
         index[label] = len(syms)
         syms.append(struct.pack("<IIIBBH", s(label), value, 0, 1, 0, 1))
@@ -64,7 +69,9 @@ def make_elf(relocs, *, text=b"\0" * 32, local_labels=(), functions=(("func_0200
             rel_entries += struct.pack("<IIi", off, (sym_index << 8) | rtype, addend)
     shstr = b"\0.text\0.symtab\0.strtab\0.rela.text\0.shstrtab\0"
     sh_name = {".text": 1, ".symtab": 7, ".strtab": 15, ".rela.text": 23, ".shstrtab": 34}
-    main = 2 if before else 1  # section index of the main .text
+    named_at = len(shstr)
+    if named:
+        shstr += named[0].encode() + b"\0"
     syms = [s[:14] + struct.pack("<H", main) if s[14:] == b"\1\0" else s for s in syms]
     body = bytearray(b"\0" * 52)
     offsets = {}
@@ -86,9 +93,11 @@ def make_elf(relocs, *, text=b"\0" * 32, local_labels=(), functions=(("func_0200
     headers.append(struct.pack("<IIIIIIIIII", sh_name[".rela.text"], 9 if rel else 4, 0, 0,
                                *offsets[".rela.text"], main + 1, main, 4, 8 if rel else 12))
     headers.append(struct.pack("<IIIIIIIIII", sh_name[".shstrtab"], 3, 0, 0, *offsets[".shstrtab"], 0, 0, 1, 0))
+    if named:
+        headers.append(struct.pack("<IIIIIIIIII", named_at, 1, 0x2, 0, 52, 4, 0, 0, 4, 0))
     body += b"".join(headers)
     ident = b"\x7fELF\x01\x01\x01" + b"\0" * 9
-    header = ident + struct.pack("<HHIIIIIHHHHHH", 1, 40, 1, 0, 0, shoff, 0, 52, 0, 0, 40, main + 5, main + 4)
+    header = ident + struct.pack("<HHIIIIIHHHHHH", 1, 40, 1, 0, 0, shoff, 0, 52, 0, 0, 40, len(headers), main + 4)
     body[:52] = header
     return bytes(body)
 
@@ -245,65 +254,124 @@ class TestMain(_TreeCase):
 
 
 class TestLinkConstants(_TreeCase):
-    """The owner's exception: two names, their two values, three functions, nothing else."""
+    """The owner's exception: five pool words, each with its name and value, nothing else."""
 
     MAIN, IRQ = "GAME_MAIN_STACK_SIZE", "GAME_IRQ_STACK_SIZE"
+    SITES = {
+        ("OS_InitThread", 0x124, MAIN): 0,
+        ("OS_InitThread", 0x138, IRQ): 0x400,
+        ("Os_GetInitialArenaHigh", 0x11c, MAIN): 0,
+        ("Os_GetInitialArenaHigh", 0x120, IRQ): 0x400,
+        ("OS_SetIrqStackChecker", 0x30, IRQ): 0x400,
+    }
+    SIZE = 0x15c
+    WHOLE = (("OS_InitThread", 0, SIZE),)
 
-    def _run(self, word, reloc, function="OS_InitThread"):
-        """The check on an original with `word` at 0x1c where the build has `reloc`."""
-        text = b"\0" * 0x1c + struct.pack("<I", word)
-        functions = ((function, 0, 32),)
-        root = self._tree(make_elf([], text=text, functions=functions),
-                          make_elf([(0x1c, *reloc)], functions=functions))
-        return self._main("--version", "eur", "--root", str(root), "--list")
+    def _run(self, original, built):
+        return self._main("--version", "eur", "--root", str(self._tree(original, built)), "--list")
 
-    def _refused(self, *args, **kwargs):
-        code, out = self._run(*args, **kwargs)
+    def _original(self, word=0, at=0x124, relocs=(), functions=WHOLE):
+        """The original object: `word` at `at`, every other byte 0xff."""
+        text = bytearray(b"\xff" * self.SIZE)
+        struct.pack_into("<I", text, at, word)
+        return make_elf(relocs, text=bytes(text), functions=functions)
+
+    def _built(self, name=MAIN, at=0x124, kind=ABS32, functions=WHOLE, **more):
+        more.setdefault("text", b"\0" * self.SIZE)
+        return make_elf([(at, kind, name)], functions=functions, **more)
+
+    def _refused(self, original, built, at=0x124):
+        code, out = self._run(original, built)
         self.assertEqual(code, 1, out)
-        self.assertIn("NEW: [eur] src/main/func_02000000.c: extra-reloc at .text+0x1c", out)
+        self.assertRegex(out, rf"NEW: \[eur\] src/main/func_02000000\.c: extra-reloc at \.\w+\+{at:#x}\b")
         self.assertNotIn("ACCEPTED", out)
 
-    def test_both_constants_are_accepted_in_the_three_functions(self):
-        for function in ("OS_InitThread", "Os_GetInitialArenaHigh", "OS_SetIrqStackChecker"):
-            for name, value in ((self.MAIN, 0), (self.IRQ, 0x400)):
-                with self.subTest(function=function, name=name):
-                    code, out = self._run(value, (ABS32, name), function)
-                    self.assertEqual(code, 0, out)
-                    self.assertIn(f"ACCEPTED link constant {value:#x}:", out)
-                    self.assertIn("link constants: 1 references accepted", out)
+    def test_the_five_places_are_accepted(self):
+        self.assertEqual(cr.LINK_CONSTANT_SITES, set(self.SITES))
+        for (function, at, name), value in self.SITES.items():
+            with self.subTest(function=function, name=name):
+                functions = ((function, 0, self.SIZE),)
+                code, out = self._run(self._original(value, at, functions=functions),
+                                      self._built(name, at, functions=functions))
+                self.assertEqual(code, 0, out)
+                self.assertIn(f"ACCEPTED link constant {value:#x}:", out)
+                self.assertIn("link constants: 1 references accepted", out)
 
     def test_a_wrong_value_is_refused(self):
-        for name, word in ((self.MAIN, 0x400), (self.IRQ, 0), (self.MAIN, 1), (self.IRQ, 0x401)):
-            with self.subTest(name=name, word=word):
-                self._refused(word, (ABS32, name))
+        for (function, at, name), value in self.SITES.items():
+            for word in (0x400 - value, value + 1):
+                with self.subTest(function=function, name=name, word=word):
+                    functions = ((function, 0, self.SIZE),)
+                    self._refused(self._original(word, at, functions=functions),
+                                  self._built(name, at, functions=functions), at)
 
-    def test_a_third_name_is_refused(self):
-        for name, word in (("GAME_OTHER_STACK_SIZE", 0), ("GAME_OTHER_STACK_SIZE", 0x400),
-                           ("data_02100000", 0)):
-            with self.subTest(name=name, word=word):
-                self._refused(word, (ABS32, name))
-
-    def test_an_unlisted_function_is_refused(self):
-        for name, word in ((self.MAIN, 0), (self.IRQ, 0x400)):
+    def test_another_name_at_a_listed_place_is_refused(self):
+        for name, word in ((self.IRQ, 0x400), ("GAME_OTHER_STACK_SIZE", 0), ("data_02100000", 0)):
             with self.subTest(name=name):
-                self._refused(word, (ABS32, name), function="func_02000000")
+                self._refused(self._original(word), self._built(name))
+
+    def test_another_place_is_refused(self):
+        for at in (0, 0x11c, 0x120, 0x125, 0x128):
+            with self.subTest(at=at):
+                self._refused(self._original(at=at), self._built(at=at), at)
+        # The main stack's size in the function that has only the other one.
+        functions = (("OS_SetIrqStackChecker", 0, self.SIZE),)
+        self._refused(self._original(at=0x30, functions=functions),
+                      self._built(at=0x30, functions=functions), 0x30)
+
+    def test_the_whole_word_must_lie_in_the_function_on_both_sides(self):
+        for functions in ((("func_02000000", 0, self.SIZE),),
+                          (("OS_InitThread", 4, self.SIZE - 4),),
+                          (("OS_InitThread", 0, 0x100), ("Other", 0x100, 0x5c)),
+                          (("OS_InitThread", 0, 0x126), ("Other", 0x126, 0x36)),
+                          (("OS_InitThread", 0, 0x100),)):
+            with self.subTest(functions=functions):
+                self._refused(self._original(functions=functions), self._built())
+                self._refused(self._original(), self._built(functions=functions))
 
     def test_an_offset_or_a_call_is_refused(self):
-        self._refused(0x400, (ABS32, (self.IRQ, 4)))
-        self._refused(0x400, (PC24, self.IRQ))
+        for addend in (4, -4, 1):
+            with self.subTest(addend=addend):
+                self._refused(self._original(), self._built((self.MAIN, addend)))
+        text = bytearray(self.SIZE)
+        struct.pack_into("<I", text, 0x124, 4)
+        self._refused(self._original(), self._built(rel=True, text=bytes(text)))
+        self._refused(self._original(), self._built(kind=PC24))
+
+    def test_a_section_with_the_name_is_refused(self):
+        self._refused(self._original(), self._built("label", named=(self.MAIN, "label")))
+
+    def test_a_data_section_is_refused(self):
+        self._refused(self._original().replace(b".text", b".data"),
+                      self._built().replace(b".text", b".data"))
+
+    def test_a_second_relocation_on_the_same_bytes_gives_no_verdict(self):
+        for first, at in (("data_02100000", 0x124), ((self.MAIN, 4), 0x124), ("data_02100000", 0x122),
+                          ("data_02100000", 0x126)):
+            original = [(at, ABS32, first)] if at != 0x124 else []
+            pair = [(at, ABS32, first), (0x124, ABS32, self.MAIN)]
+            for relocs in (pair, pair[::-1]):
+                with self.subTest(relocs=relocs):
+                    code, out = self._run(self._original(relocs=original),
+                                          make_elf(relocs, text=b"\0" * self.SIZE, functions=self.WHOLE))
+                    self.assertEqual(code, 2, out)
+                    self.assertIn("relocations in .text overlap or leave the section", out)
+
+    def test_a_relocation_past_the_section_gives_no_verdict(self):
+        for size in (0x124, 0x126):
+            with self.subTest(size=size):
+                code, out = self._run(self._original(), self._built(text=b"\0" * size))
+                self.assertEqual(code, 2, out)
+                self.assertIn("relocations in .text overlap or leave the section", out)
 
     def test_a_name_in_place_of_a_symbol_is_refused(self):
-        functions = (("OS_InitThread", 0, 32),)
-        root = self._tree(make_elf([(0x1c, ABS32, "data_02100000")], functions=functions),
-                          make_elf([(0x1c, ABS32, self.MAIN)], functions=functions))
-        code, out = self._main("--version", "eur", "--root", str(root))
+        code, out = self._run(self._original(relocs=[(0x124, ABS32, "data_02100000")]), self._built())
         self.assertEqual(code, 1, out)
-        self.assertIn("wrong-target at .text+0x1c", out)
+        self.assertIn("wrong-target at .text+0x124", out)
 
     def test_the_link_script_step_defines_the_same_names_and_values(self):
-        expected = {self.MAIN: 0, self.IRQ: 0x400}
-        self.assertEqual(cr.LINK_CONSTANTS, expected)
-        self.assertEqual(patch_lcf_arm9_align.LINK_CONSTANTS, expected)
+        self.assertEqual(patch_lcf_arm9_align.LINK_CONSTANTS, {self.MAIN: 0, self.IRQ: 0x400})
+        self.assertIs(cr.LINK_CONSTANTS, patch_lcf_arm9_align.LINK_CONSTANTS)
 
 
 # A 0x20-byte object with inner labels at +8 and +0x10, the next object, and a function.
@@ -329,8 +397,8 @@ INNER = [(0x1c, ABS32, "data_02100008")]
 class TestProvenObjects(_TreeCase):
     """`base + offset` equals an inner label inside a listed object, and nowhere else."""
 
-    def _run(self, original, built, *entries):
-        root = self._tree(make_elf(original), make_elf(built))
+    def _run(self, original, built, *entries, named=None):
+        root = self._tree(make_elf(original), make_elf(built, named=named))
         (root / "config/eur/arm9/symbols.txt").write_text(SYMBOLS, encoding="utf-8")
         (root / "config/eur/arm9/relocs.txt").write_text(RELOCS, encoding="utf-8")
         if entries:
@@ -352,6 +420,12 @@ class TestProvenObjects(_TreeCase):
         self.assertEqual(code, 0, out)
         self.assertIn("ACCEPTED inside data_02100000:", out)
         self.assertIn("1 listed, 1 references accepted", out)
+
+    def test_a_section_with_the_name_of_the_object_fails(self):
+        code, out = self._run(INNER, [(0x1c, ABS32, ("label", 8))], ENTRY, named=("data_02100000", "label"))
+        self.assertEqual(code, 1, out)
+        self.assertIn("wrong-target", out)
+        self.assertNotIn("ACCEPTED", out)
 
     def test_the_function_loads_the_address_with_the_offset(self):
         """The evidence names func_02000000: `to:X add:N` counts as X + N, inside the object or not."""

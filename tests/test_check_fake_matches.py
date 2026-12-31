@@ -168,7 +168,7 @@ class TestAllowedVolatileLocals(_TreeCase):
     TICK = "src/main/OS_GetTick.legacy.c"
     SLEEP = "src/main/PM_GoSleepMode.legacy.c"
     EXPECTED = ("volatile unsigned int expected =\n"
-                "        *(unsigned int *)(IDENTITY_IS_COPIED == 0 ? 0x027ff800 : 0x027ffc00);")
+                "        *(unsigned int *)(CARD_ID_SELECTOR == 0 ? 0x027ff800 : 0x027ffc00);")
     FILES = {
         CARD: "void CARDi_CheckPulledOutCore(unsigned int value) {\n    " + EXPECTED + "\n}\n",
         TICK: ("OSTick OS_GetTick(void) {\n    volatile u16 low;\n"
