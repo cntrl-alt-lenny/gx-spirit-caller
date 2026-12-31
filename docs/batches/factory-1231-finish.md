@@ -27,7 +27,7 @@ three-version gate passes and all GitHub checks are green.
 | EUR data with contents in C | 87.8% | 99.2% |
 | USA and JPN data with contents in C, each | 86.8% | 98.4% |
 | `goto` in EUR | 260 in 109 files | 199 in 54 files |
-| Lines in `tools/reference_baseline.txt` | 19 | 10 |
+| Differences in `tools/reference_baseline.txt` | 16 | 6 |
 
 ## Checked
 
