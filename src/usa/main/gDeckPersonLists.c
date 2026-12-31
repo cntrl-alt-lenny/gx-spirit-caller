@@ -1,7 +1,8 @@
 #include "../game/story_tables.h"
 
 /* The lists of decks per person, one after another: a count, then that many deck numbers.
- * List 10 is 49, 48; in the European version it is 48, 49. Deck_ChooseForPerson differs there too. */
+ * List 10 is 49, 48; in the European version it is 48, 49. Deck_ChooseForPerson differs there
+ * too. */
 const unsigned short gDeckPersonLists[92] = {
     0, 3, 5, 6, 7, 2, 10, 11, 2, 14, 15, 3, 18, 19,
     20, 3, 26, 27, 23, 7, 30, 31, 32, 33, 34, 35, 36, 3,

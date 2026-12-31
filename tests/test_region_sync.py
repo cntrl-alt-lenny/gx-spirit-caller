@@ -936,11 +936,14 @@ class TestPlan(unittest.TestCase):
         unit, reader, old = "src/main/whole.c", "src/usa/main/read.c", "src/usa/main/old.s"
         for needs, before, problem in ((("second", 0), ("second", 0), ["nobody would define second"]),
                                        (("whole", 4), ("second", 0), []), (("whole", 4), ("whole", 4), []),
-                                       (("whole", 0), ("whole", 4), ["other references than before"])):
+                                       (("whole", 0), ("whole", 4), ["other references than before"]),
+                                       # A header that all versions share still says the region's old name.
+                                       (("data_02100014", 0), ("data_02100014", 0), ["other references than before"])):
+            label = "second" if needs[0] != "data_02100014" else needs[0]
             with self.subTest(needs=needs, before=before), tempfile.TemporaryDirectory() as d:
                 root = Path(d)
                 for path, text in ((unit, "int whole[2] = {1, 2};\n"), (reader, "int *f(void) { return CELL; }\n"),
-                                   (old, "whole:\n    .word 1\nsecond:\n    .word 2\n")):
+                                   (old, f"whole:\n    .word 1\n{label}:\n    .word 2\n")):
                     (root / path).parent.mkdir(parents=True, exist_ok=True)
                     (root / path).write_text(text, encoding="utf-8")
 
@@ -951,16 +954,16 @@ class TestPlan(unittest.TestCase):
                                       small_elf(struct.pack("<2I", 1, 2), "whole", None, ".data"))
                     return built
 
-                labels = [("whole", BASE + 16), ("second", BASE + 20)]
                 eur, usa = [region(name, [("f", 0, code(1)), ("g", 0, code(5))],
-                                   [(BASE + 4, "load", BASE + 20), (BASE + 12, "load", BASE + 16)], labels,
+                                   [(BASE + 4, "load", BASE + 20), (BASE + 12, "load", BASE + 16)],
+                                   [("whole", BASE + 16), ("second" if name == "eur" else label, BASE + 20)],
                                    {file: ("main", {".data": (BASE + 16, BASE + 24)})})
                             for name, file in (("eur", unit), ("usa", old))]
                 usa.units[reader] = ("main", {".text": (BASE, BASE + 8)})
                 for item in (eur, usa):
                     item.images["main"] = (BASE, code(1) + code(5) + struct.pack("<2I", 1, 2))
                     item.sections["main"][".data"] = (BASE + 16, BASE + 24)
-                proven = rs.proven_objects.ProvenObject("main", "whole", BASE + 16, BASE + 24, "f", {"second": BASE + 20})
+                proven = rs.proven_objects.ProvenObject("main", "whole", BASE + 16, BASE + 24, "f", {label: BASE + 20})
                 plan = self.plan(root, eur, usa, compile_use, [proven])
                 self.assertEqual(len(plan["good"]), 1, [p.problems for p in plan["ports"]])
                 self.assertEqual([p.problems for p in plan["stays"]],

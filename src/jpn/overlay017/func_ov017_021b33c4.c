@@ -112,7 +112,7 @@ void Ov017_ShowStatus(ClosetMenu *unused0) {
         map = G2S_GetBG1ScrPtr() + MAP_AT(13, 1);
         tile = TOP_VALUES_TILE;
         MIi_CpuClearFast(0, Vram_GetSubBg1TileBase() + TOP_VALUES_TILE * TILE_SIZE,
-            16 * TOP_ROWS * TILE_SIZE);     /* one column less than there are; Europe clears all 17 */
+            16 * TOP_ROWS * TILE_SIZE);     /* Europe clears all 17 columns */
         Text_InitArea(&gTextState, TOP_VALUE_COLUMNS, TOP_ROWS);
         for (row = 0; row < TOP_ROWS; row++) {
             for (column = 0; column < TOP_VALUE_COLUMNS; column++) {

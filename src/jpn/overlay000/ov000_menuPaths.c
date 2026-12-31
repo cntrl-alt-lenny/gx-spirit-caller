@@ -1,5 +1,5 @@
-/* The menu and wipe tables share a block of paths, with the cursor files
- * interleaved with the wipes. The compiler reorders paths of equal size. */
+/* The menu and wipe tables share a block of paths, with the files of the map's
+ * button between the wipes. The compiler reorders paths of equal size. */
 #include "../game/ov000_story.h"
 
 char gOv000_MapObjNclr[24] = "map/MapObj_01.LZNCLR";

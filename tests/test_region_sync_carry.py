@@ -426,9 +426,9 @@ class TestAddresses(SmallTree):
         self.assertEqual(rs.follow_members(source, old, old.replace("count; } T", "size; } T")), source)
 
     def test_a_field_behind_the_second_name_of_a_declaration_is_left_alone(self):
-        old = "typedef struct { int count; } T;\ntypedef struct { int count, size; } U;\n"
+        old = "typedef struct { int count; } T;\ntypedef struct { int count, size; } U;\ntypedef U *UPtr;\n"
         new = old.replace("count; } T", "size; } T")
-        for first in ("U *a = q, *p = a;", "U *a = h(q, 1), *p = a;", "U a = {1, 2}, *p = &a;", "U a = (U){1, 2}, *p = &a;",
+        for first in ("U *a = q, *p = a;", "U *a = h(q, 1), *p = a;", "U a = {1, 2}, *p = &a;", "U a = (U){1, 2}, *p = &a;", "UPtr p = q;",
                       "U a[2] = {{1, 2}, {3, 4}}, *p = a;"):
             source = f"int f(T *const p) {{ return p->count; }}\nint g(U *q) {{ {first} return p->count; }}\n"
             self.assertEqual(rs.follow_members(source, old, new), source)

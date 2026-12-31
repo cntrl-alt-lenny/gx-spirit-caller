@@ -391,7 +391,8 @@ void DwcData_SendToPlayer(int recipientId, void *data, int size, int reliable); 
 void DwcData_ProcessReceivedChunk(int playerId, void *data, int size); /* a piece of a message body */
 void DwcData_ReceiveControlData(int playerId, unsigned char *data, int size);
 
-extern unsigned char gDwcMatchAidList[DWC_MATCH_MAX_PLAYERS];    /* the list of player IDs returned to the caller */
+/* The list of player IDs returned to the caller */
+extern unsigned char gDwcMatchAidList[DWC_MATCH_MAX_PLAYERS];
 extern DwcMatchWork *gDwcMatchWork;
 
 #endif /* GAME_DWC_MATCH_H_ */

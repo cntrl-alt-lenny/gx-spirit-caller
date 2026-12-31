@@ -4,9 +4,6 @@
 #include "../game/story_tables.h"
 #include "../game/deck.h"
 
-/* The lists of decks per person, one after another: a count, then that many deck numbers. */
-extern const unsigned short gDeckPersonLists[];
-
 /* A negative entry selects person list of decks. Some chapters override the random choice. */
 int Deck_ChooseForPerson(int person, int phase, int chapter, int part, int firstOnly) {
     int number = gDeckByPersonPhase[person][phase];

@@ -1026,6 +1026,9 @@ def follow_members(text: str, old: str, new: str) -> str:
     pieces = PIECES.split(text)
     code = re.sub(r"\b(?:const|volatile|restrict)\b", " ", "\n".join([*pieces[::2], uncommented(new)]))
     every, typed = {m[2]: set(WORD.findall(m[1])) for m in RECORD.finditer(code)}, defaultdict(set)
+    for record, other in re.findall(r"\btypedef\s+(\w+)[\s*]+(\w+)\s*;", code):     # typedef U *UPtr;
+        if record in every:
+            every[other] = every[record]
     for m in re.finditer(r"\b(\w+)(?=[\s*]+(\w+)\b)", code):
         typed[m[2]].add(m[1])
     for m in re.finditer(r"\b(\w+)(?=[\s*]+\w+\b((?:=\s*(?:\([^()]*\)\s*)?\{(?:[^{}]|\{[^{}]*\})*\}|[^;{])*))", code):
@@ -2565,12 +2568,13 @@ def make_plan(root: Path, region: str, modules: set[str], jobs: int, pending: Pa
             p.module == at[0] and not p.source.endswith(".s") and n not in p.defines
             and any(a <= at[1] < b for a, b in p.ranges.values()) for p in good)}
 
-        def aims(built: Path) -> dict[tuple[str, int], tuple]:
-            """Where the references lead: a header can turn a label into a base and an offset."""
+        def aims(built: Path, new: dict[str, str]) -> dict[tuple[str, int], tuple]:
+            """Where the references lead: a header can turn a label into a base and an offset. `new` are the names
+            for what the old headers say. After the port an old name leads nowhere."""
             out = {}
             for section, rows in read_object(built).relocs.items():
                 for at, ref in rows.items():
-                    module, start = other.address_of.get(renames.get(ref.target, ref.target), (ref.target, 0))
+                    module, start = other.address_of.get(new.get(ref.target, ref.target), (ref.target, 0))
                     out[section, at] = ref.type, module, start + ref.addend
             return out
 
@@ -2588,7 +2592,7 @@ def make_plan(root: Path, region: str, modules: set[str], jobs: int, pending: Pa
                 port.problems.append(both[0])
             elif isinstance(both[1], str) or read_built(both[0]).images != read_built(both[1]).images:
                 port.problems.append("other bytes than before")
-            elif aims(both[0]) != aims(both[1]):
+            elif aims(both[0], {}) != aims(both[1], renames):
                 port.problems.append("other references than before")
             elif needs := sorted(lost & {r.target for rows in read_object(both[0]).relocs.values() for r in rows.values()}):
                 port.problems.append(f"nobody would define {needs[0]}")

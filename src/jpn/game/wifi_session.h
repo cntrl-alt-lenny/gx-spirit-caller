@@ -120,7 +120,8 @@ extern void Wifi_FreeSessionBuffer(WifiSession *session);
 extern int Wifi_SetGameCode(WifiSession *session, int gameCode);
 extern void Wifi_SetServiceParameters(WifiSession *session, int productId, const char *gameName,
                                       const char *secretKey);
-extern void Wifi_SetSocketBufferSizes(WifiSession *session, int sendBufferSize, int receiveBufferSize);
+extern void Wifi_SetSocketBufferSizes(WifiSession *session, int sendBufferSize,
+                                      int receiveBufferSize);
 extern int Wifi_AllocReceiveBuffers(WifiSession *session, int maxPlayers, int playerBufferSize);
 
 /* Login and errors */
@@ -142,7 +143,7 @@ extern int Wifi_SetFriendKey(WifiSession *session, int index, const DwcRecord *k
 extern int Wifi_GetFriendKey(WifiSession *session, int index, DwcRecord *key);
 extern int Wifi_ClearFriendList(WifiSession *session);
 extern void Wifi_ClearBuddyFlags(WifiSession *session);
-extern int Wifi_StartFriendSync(WifiSession *session);             /* brings the friends up to date */
+extern int Wifi_StartFriendSync(WifiSession *session);      /* brings the friends up to date */
 
 /* Matching and the match */
 extern void Wifi_SetSearchOption(WifiSession *session, int minPlayers, int timeout);
