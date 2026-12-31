@@ -5,9 +5,10 @@
 
 typedef void (*SignalHandler)(int);
 
+/* From the distance of the two tables; the highest used is 7. */
+#define RUNTIME_LOCK_COUNT 9
 /* This code's own record, which can differ from the mutex: it takes the 0 of OS_TryLockMutex, which
  * says that another thread has the mutex, for success. */
-enum { RUNTIME_LOCK_COUNT = 9 };        /* from the distance of the two tables; the highest used is 7 */
 extern int gRuntimeLockOwners[RUNTIME_LOCK_COUNT];    /* the id of the thread recorded as owner */
 extern int gCriticalRegionNestCounts[RUNTIME_LOCK_COUNT];    /* how deep that thread's calls are */
 extern OSMutex gRuntimeSignalMutex;

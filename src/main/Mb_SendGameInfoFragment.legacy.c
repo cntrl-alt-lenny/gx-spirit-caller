@@ -25,7 +25,8 @@ void Mb_SendGameInfoFragment(int gameGroup, unsigned short groupId, unsigned cha
     gMbGameInfoBeacon.gameIndex = gMbGameInfoSendStatus.current->gameIndex;
     gMbGameInfoBeacon.serial = gMbGameInfoSendStatus.serial++;
     gMbGameInfoBeacon.checksum = 0;
-    gMbGameInfoBeacon.checksum = Mb_ComputeGameInfoChecksum(&gMbGameInfoBeacon.checksum, MB_CHECKSUM_SIZE);
+    gMbGameInfoBeacon.checksum = Mb_ComputeGameInfoChecksum(gMbGameInfoBeacon.checkedWords,
+        sizeof(gMbGameInfoBeacon.checkedWords));
     gMbGameInfoSendStatus.fragmentIndex++;
     if (gMbGameInfoSendStatus.fragmentIndex < gMbGameInfoSendStatus.fragmentCount) {
         gMbGameInfoSendStatus.cursor += MB_BEACON_DATA_SIZE;

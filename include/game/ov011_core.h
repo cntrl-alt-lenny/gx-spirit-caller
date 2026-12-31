@@ -282,7 +282,7 @@ typedef struct {
     int playerX, playerY;
     int scrollDistanceX, scrollDistanceY;   /* 0x224: while the screen follows by itself */
     int pathLength;
-    int targetX, targetY;           /* 0x230: what the player looks at or searches */
+    Point target;                   /* 0x230: what the player looks at or searches */
     int keyScrollX, keyScrollY;     /* 0x238: the speed of the target while a key is held */
     u32 signal : 3;                 /* 0x240: SIGNAL_ */
     u32 shownSignal : 3;
@@ -350,8 +350,8 @@ typedef struct {
 enum { WALK_NOT, WALK_NOW, WALK_ARRIVED };  /* MapWork.walking */
 #define PATH_END 0x1000             /* MapWork.pathTime */
 
-/* gOv011_Map lies behind the texts. The code uses both addresses, and they have to stay as they are
- * to match. */
+/* Two separate variables: gOv011_MapScene, which is only the texts, and gOv011_Map. The original
+ * reaches gOv011_Map from the texts in many places; the code says gOv011_MapScene.work there. */
 typedef struct {
     CardFiles gameText;               /* the loaded texts of the game */
     MapWork work;                   /* 0x3c */

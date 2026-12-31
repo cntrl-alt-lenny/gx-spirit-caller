@@ -21,8 +21,9 @@ int Ov011_StartMap(void) {
 
     files = gOv011_MapFiles;
     Sprite_DoNothing();
-    SpriteSet_Load(&gOv011_Map.personAnimations, &gOv011_Map.personCells, gOv011_Map.personSprites, 0, 0,
-        ENGINE_MAIN, &files.files[FILES_PERSON], 0, 2 * PALETTE_SIZE, gOv011_Map.personLoaded);
+    SpriteSet_Load(&gOv011_Map.personAnimations, &gOv011_Map.personCells, gOv011_Map.personSprites,
+        0, 0, ENGINE_MAIN, &files.files[FILES_PERSON], 0, 2 * PALETTE_SIZE,
+        gOv011_Map.personLoaded);
     Sprite_DoNothing();
     SpriteSet_Load(&gOv011_Map.buttonAnimations, &gOv011_Map.buttonCells, gOv011_Map.buttonSprites,
         0x2000, 0x40, ENGINE_MAIN, &files.files[FILES_BUTTON], 0, PALETTE_SIZE,

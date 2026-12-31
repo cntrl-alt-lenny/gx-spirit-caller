@@ -630,8 +630,8 @@ typedef struct {
 } RecipePagePlace;                  /* 0x30 bytes */
 extern RecipePagePlace gOv006_RecipePagePlace;
 
-/* The memory of the page, as its static variables lie one after the other. In two functions the
- * original counts from the first one. */
+/* Three separate variables: gOv006_RecipePageDestructor, gOv006_RecipePagePlace and
+ * gOv006_RecipePage. In two functions the original reaches the others from the first one. */
 typedef struct {
     DestructorNode destructor;
     RecipePagePlace place;
@@ -717,7 +717,8 @@ extern PackPagePlace gOv006_PackPagePlace;
 
 enum { PACK_TITLE_TILE = 2, PACK_NAMES_TILE = 98 };         /* the areas for texts */
 
-/* As RecipePageMemory. */
+/* Three separate variables: gOv006_PackPageDestructor, gOv006_PackPagePlace and gOv006_PackPage. In
+ * two functions the original reaches the others from the first one. */
 typedef struct {
     DestructorNode destructor;
     PackPagePlace place;

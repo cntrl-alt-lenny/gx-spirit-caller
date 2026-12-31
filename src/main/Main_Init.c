@@ -49,7 +49,7 @@ void Main_Init(void) {
     RTC_Init();
     REG_POWCNT1 &= ~LCD_SWAP;
     Touch_Init();
-    gMainThread->thread = gOsThreadInfo.current;
+    gMainThread.thread = gOsThreadInfo.current;
     VBlank_StartInterrupt();
     FS_Init(2);
     OS_GetArenaLo(4);
@@ -63,9 +63,9 @@ void Main_Init(void) {
     Task_SetRemovalCallback(Memory_FreeBlockIrqOff);
     Scene_SetFunction(Scene_Run);
     switch (((unsigned char *)Cartridge_GetHeaderCopy())[HEADER_REGION]) {
-    case 'J': gMainThread->shared.version = GAME_JAPANESE; break;
-    case 'E': gMainThread->shared.version = GAME_USA; break;
-    case 'P': gMainThread->shared.version = GAME_EUROPEAN; break;
+    case 'J': gMainThread.shared.version = GAME_JAPANESE; break;
+    case 'E': gMainThread.shared.version = GAME_USA; break;
+    case 'P': gMainThread.shared.version = GAME_EUROPEAN; break;
     }
     Save_Init();
     REG_POWCNT1 = (REG_POWCNT1 & ~POWER_GRAPHICS) | POWER_GRAPHICS;
