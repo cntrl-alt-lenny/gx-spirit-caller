@@ -15,7 +15,9 @@ extern int DwcMatch_FindFreeKeyId(void);
 int DwcMatch_RegisterIntKey(unsigned int id, const char *name, const int *value) {
     int index;
 
-    if (name == 0 || value == 0) return 0;
+    if (name == 0 || value == 0) {
+        return 0;
+    }
     if (id >= DWC_KEY_FIRST && gDwcMatchKeys[id - DWC_KEY_FIRST].id != 0) {
         if (gDwcMatchKeys[id - DWC_KEY_FIRST].name != 0 &&
             strcmp((unsigned char *)gDwcMatchKeys[id - DWC_KEY_FIRST].name,
@@ -24,7 +26,9 @@ int DwcMatch_RegisterIntKey(unsigned int id, const char *name, const int *value)
         }
     } else {
         id = DwcMatch_FindFreeKeyId();
-        if (id == 0) return 0;
+        if (id == 0) {
+            return 0;
+        }
     }
     index = id - DWC_KEY_FIRST;
     gDwcMatchKeys[index].id = id;

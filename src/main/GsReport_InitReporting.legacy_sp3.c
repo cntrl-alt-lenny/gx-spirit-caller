@@ -52,8 +52,12 @@ int GsReport_InitReporting(GsReport **out, int socket, int port, const char *gam
     report->publicPort = 0;
     report->addressFound = 0;
     report->isChangePending = 0;
-    for (i = 0; i < 4; i++) report->id[i] = rand() % 255;
-    for (i = 0; i < 10; i++) report->recentIds[i] = -1;
+    for (i = 0; i < 4; i++) {
+        report->id[i] = rand() % 255;
+    }
+    for (i = 0; i < 10; i++) {
+        report->recentIds[i] = -1;
+    }
     report->recentIndex = 0;
     if (gGsReportLocalIpCount == 0) {
         GsReport_CollectLocalAddresses();

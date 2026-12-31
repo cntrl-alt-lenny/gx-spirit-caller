@@ -14,12 +14,14 @@ int Ov002_ResolveDeSpellGermWeapon(Ov002Effect *effect) {
         Ov002_RequestCardListChoice(1 - effect->player, effect->id, amount);
         return 0x7f;
     case 0x7f:
-        for (i = 0; i < DUEL.replyValues[0]; i++)
+        for (i = 0; i < DUEL.replyValues[0]; i++) {
             Ov002_QueueRemoveFromPlayOrSendToGrave(1 - effect->player, DUEL.replyValues[i + 1], 1);
+        }
         return 0x7e;
     case 0x7e:
-        if (SHOW_DECK != 0)
+        if (SHOW_DECK != 0) {
             Ov002_RequestShowOtherDeck(effect->player);
+        }
         return 0x7d;
     case 0x7d:
         Ov002_QueueDeckShuffle(1 - effect->player);

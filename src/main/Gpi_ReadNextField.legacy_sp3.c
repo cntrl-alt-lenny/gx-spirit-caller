@@ -9,9 +9,15 @@ int Gpi_ReadNextField(GpConnection **connection, char *text, int *offset, char *
     char *start;
     int n;
     int count;
-    if (text == 0) Assert_Fail(gGpiBufferNotNullAssert, gGpiUtilityFileName, 0, 0x199);
-    if (key == 0) Assert_Fail(gGpiKeyNotNullAssert, gGpiUtilityFileName, 0, 0x19a);
-    if (value == 0) Assert_Fail(gGpiAssertValueNotNull, gGpiUtilityFileName, 0, 0x19b);
+    if (text == 0) {
+        Assert_Fail(gGpiBufferNotNullAssert, gGpiUtilityFileName, 0, 0x199);
+    }
+    if (key == 0) {
+        Assert_Fail(gGpiKeyNotNullAssert, gGpiUtilityFileName, 0, 0x19a);
+    }
+    if (value == 0) {
+        Assert_Fail(gGpiAssertValueNotNull, gGpiUtilityFileName, 0, 0x19b);
+    }
     start = text + *offset;
     if (*start != '\\') {
         Gpi_SetError(connection, GP_ERROR_UNEXPECTED_DATA, gGpiParseError);

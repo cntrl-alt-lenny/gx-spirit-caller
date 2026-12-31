@@ -8,14 +8,25 @@
 
 int Ov002_FitsSlotChainDisappearance(Ov002Effect *obj, int side, int state) {
     u32 i;
-    if (gOv002_Duel.players[side & 1].slots[state].card.id == 0) return 0;
-    if (state >= 5) return 0;
-    if (gOv002_Duel.players[side & 1].slots[state].active == 0) return 0;
-    if (Ov002_GetSlotAttack(side, state) > 1000) return 0;
+    if (gOv002_Duel.players[side & 1].slots[state].card.id == 0) {
+        return 0;
+    }
+    if (state >= 5) {
+        return 0;
+    }
+    if (gOv002_Duel.players[side & 1].slots[state].active == 0) {
+        return 0;
+    }
+    if (Ov002_GetSlotAttack(side, state) > 1000) {
+        return 0;
+    }
     if (obj->targets[0] == 0) {
         for (i = 0; i < gOv002_Chain.eventCount; i++) {
             switch (gOv002_Chain.events[i]) { case 6: case 7: case 8:
-                if (side == gOv002_Chain_EventDetails[i].player && state == gOv002_Chain_EventDetails[i].slot) return 1;
+                if (side == gOv002_Chain_EventDetails[i].player &&
+                    state == gOv002_Chain_EventDetails[i].slot) {
+                    return 1;
+                }
             }
         }
     } else {

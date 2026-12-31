@@ -2,6 +2,8 @@
 #include "game/ov002_start_effect.h"
 
 int Ov002_StartSilentMagicianLV4(Ov002Effect *self, Ov002Effect *arg) {
-    if (self->event != 2) return 1;
+    if (self->event != 2) {
+        return 1;
+    }
     return Ov002_StartOptionalLevelUp(self, arg);
 }

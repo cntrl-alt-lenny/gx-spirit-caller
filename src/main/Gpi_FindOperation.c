@@ -9,11 +9,15 @@ int Gpi_FindOperation(GpConnection **pp, GpOperation **out, int key) {
     GpOperation *n = (*pp)->operations;
     while (n != 0) {
         if (n->id == key) {
-            if (out != 0) *out = n;
+            if (out != 0) {
+                *out = n;
+            }
             return 1;
         }
         n = n->next;
     }
-    if (out != 0) *out = 0;
+    if (out != 0) {
+        *out = 0;
+    }
     return 0;
 }

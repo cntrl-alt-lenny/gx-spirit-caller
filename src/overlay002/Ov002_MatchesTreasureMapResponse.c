@@ -15,7 +15,9 @@ int Ov002_MatchesTreasureMapResponse(Ov002Effect *self, int value) {
     case 0x16ab:
     case ABYSS_SOLDIER:
         for (i = 0; i < self->targetCount; i++) {
-            if (value == Ov002_GetTargetCopy(self, i)) return 1;
+            if (value == Ov002_GetTargetCopy(self, i)) {
+                return 1;
+            }
         }
         break;
     case 0x1af0:

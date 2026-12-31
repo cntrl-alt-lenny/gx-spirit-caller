@@ -16,10 +16,16 @@ int Ov002_ResolveRollOut(Ov002Effect *self) {
     int copy = Ov002_GetTargetCopy(self, 0);
     switch (gOv002_Chain.resolveResult) {
     case 0x80:
-        if (Ov002_FindFreeSpellZone(self->player) < 0) return 0;
-        if (Ov002_FindInGrave(self->player, copy) < 0) return 0;
+        if (Ov002_FindFreeSpellZone(self->player) < 0) {
+            return 0;
+        }
+        if (Ov002_FindInGrave(self->player, copy) < 0) {
+            return 0;
+        }
         self->targets[1] = copy;
-        if (Ov002_CountFittingSlots(self) != 0) return 0x7f;
+        if (Ov002_CountFittingSlots(self) != 0) {
+            return 0x7f;
+        }
         return 0;
     case 0x7f:
         Ov002_FormatText(buf, 0x45, Card_GetName(gOv002_Duel.records[copy].id));
@@ -33,7 +39,9 @@ int Ov002_ResolveRollOut(Ov002Effect *self) {
             int slot = Ov002_FindFreeSpellZone(self->player);
             Ov002_QueueMoveCopyToSlot(self->player, GRAVE, copy, self->player, slot, 1, 0);
             Ov002_QueueLinkSlots(self->player, (u16)((u8)self->player | ((u8)slot << 8)), (u16)((u8)a | ((u8)sum << 8)), 0xb);
-            if (self->player == gOv002_DuelInfo.localPlayer) Ov002_AddToDuelRecord(0x30, 1);
+            if (self->player == gOv002_DuelInfo.localPlayer) {
+                Ov002_AddToDuelRecord(0x30, 1);
+            }
             return 0;
         }
         return 0x7f;

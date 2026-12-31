@@ -10,7 +10,9 @@ int Dwc_HasPlayerConnection(int key) {
     for (i = 0; i < 0x20; i++) {
         struct Gt2Connection *e = gDwcConnectionSlots[i];
         if (e != 0) {
-            if (key == (int)((unsigned char *)Gt2_GetConnectionData(e))[1]) return 1;
+            if (key == (int)((unsigned char *)Gt2_GetConnectionData(e))[1]) {
+                return 1;
+            }
         }
     }
     return 0;

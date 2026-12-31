@@ -14,8 +14,12 @@ unsigned int Gs_StepRandom(unsigned int seed) {
     unsigned int ph = hi * 16807;
     unsigned int x  = pl + ((ph & 0x7fff) << 16);
 
-    if (x > 0x7fffffffU) x = (x & 0x7fffffffU) + 1;
+    if (x > 0x7fffffffU) {
+        x = (x & 0x7fffffffU) + 1;
+    }
     x = x + (ph >> 15);
-    if (x > 0x7fffffffU) x = (x & 0x7fffffffU) + 1;
+    if (x > 0x7fffffffU) {
+        x = (x & 0x7fffffffU) + 1;
+    }
     return x;
 }

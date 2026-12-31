@@ -32,34 +32,43 @@ int Gt2_ParseEndpoint(char *name, int *addr_out, unsigned short *port_out) {
                 addr = 0;
             } else {
                 len = colon - name;
-                if (len >= 256)
+                if (len >= 256) {
                     Assert_Fail(gGt2HostNameLengthAssertText, gGt2UtilityFileName, 0, 0x81);
+                }
                 memcpy(buf, (signed char *)name, len);
                 name = buf;
                 name[len] = 0;
             }
             p = colon + 1;
             while (*p) {
-                if (!((*p < 0 || *p >= 128) ? 0 : gCharClasses[*p] & 8))
+                if (!((*p < 0 || *p >= 128) ? 0 : gCharClasses[*p] & 8)) {
                     return 0;
+                }
                 ++p;
             }
             value = atol(colon + 1);
-            if (value < 0 || value > 65535)
+            if (value < 0 || value > 65535) {
                 return 0;
+            }
             port = (unsigned short)value;
         }
         if (name) {
             addr = Gs_ParseIpv4Address(name);
             if (addr == -1) {
                 host = SOC_GetHostByName(name);
-                if (!host) return 0;
+                if (!host) {
+                    return 0;
+                }
                 addr = **host->addresses;
             }
         }
     }
-    if (addr_out) *addr_out = addr;
-    if (port_out) *port_out = port;
+    if (addr_out) {
+        *addr_out = addr;
+    }
+    if (port_out) {
+        *port_out = port;
+    }
     return 1;
 }
 

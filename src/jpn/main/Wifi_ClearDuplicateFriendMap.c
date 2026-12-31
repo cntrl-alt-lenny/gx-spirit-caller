@@ -6,6 +6,8 @@
 
 void Wifi_ClearDuplicateFriendMap(void) {
     LinkTask *p = Wifi_GetLinkTask();
-    if (p == 0) return;
+    if (p == 0) {
+        return;
+    }
     MI_CpuFill8(p->sameFriend, 0, sizeof(p->sameFriend));
 }

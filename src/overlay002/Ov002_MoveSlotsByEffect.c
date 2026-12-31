@@ -29,15 +29,18 @@ u32 Ov002_MoveSlotsByEffect(Ov002Effect *effect, u32 mask, int kind, int flags)
             base = side << 4;
             for (j = 0, bit = base; j <= 4; bit++, j++) {
                 if (selected & (1 << bit)) {
-                    if (Ov002_CountEnabledSlotLinksById(side, j, HEAVY_MECH_SUPPORT_PLATFORM) != 0)
+                    if (Ov002_CountEnabledSlotLinksById(side, j,
+                        HEAVY_MECH_SUPPORT_PLATFORM) != 0) {
                         excluded |= 1 << bit;
+                    }
                 }
             }
             if (effect->id != 0) {
                 for (bit = 5, j = base + 5; bit <= FIELD_SLOT; j++, bit++) {
                     if (selected & (1 << j)) {
-                        if (Ov002_SlotHasEffect(side, bit, MAGIC_REFLECTOR) != 0)
+                        if (Ov002_SlotHasEffect(side, bit, MAGIC_REFLECTOR) != 0) {
                             excluded |= 1 << j;
+                        }
                     }
                 }
             }
@@ -46,8 +49,9 @@ u32 Ov002_MoveSlotsByEffect(Ov002Effect *effect, u32 mask, int kind, int flags)
     for (i = 0; i < 2; i++) {
         j = gOv002_Duel.turnPlayer ^ i;
         for (bit = 0, side = j << 4; bit <= FIELD_SLOT; side++, bit++) {
-            if (selected & (1 << side))
+            if (selected & (1 << side)) {
                 Ov002_MarkLeavingSlots(j, bit, flags, effect->id, j != effect->player);
+            }
         }
     }
     if (gOv002_Duel.leavingSlots != 0) {
@@ -64,10 +68,11 @@ u32 Ov002_MoveSlotsByEffect(Ov002Effect *effect, u32 mask, int kind, int flags)
             for (index = 0; index <= FIELD_SLOT; position++, slot++, index++) {
                 if (selected & (1 << position)) {
                     int code;
-                    if (Card_IsFusion(slot->card.id) != 0 && (kind == HAND || kind == DECK))
+                    if (Card_IsFusion(slot->card.id) != 0 && (kind == HAND || kind == DECK)) {
                         code = EXTRA_DECK;
-                    else
+                    } else {
                         code = kind;
+                    }
                     gOv002_Duel.leavingSlots &= ~(1 << position);
                     Ov002_QueueSlotDeparture(player, index, code, flags + (player != (effect->player ^ effect->swapPlayer)) + 0x10000, effect->id);
                 }

@@ -12,7 +12,9 @@ void DwcMatch_HandleControlData(int playerId, int kind, unsigned char *data) {
     switch (kind) {
     case DWC_CONTROL_SYNC:
         if (DWC_MATCH->state == DWC_STATE_WAIT_HOST) {
-            if (data[0] == 1) DWC_MATCH->subjectProfileId = 0;
+            if (data[0] == 1) {
+                DWC_MATCH->subjectProfileId = 0;
+            }
             index = data[1];
             DWC_MATCH->playerIds[index] = data[2];
             work = DWC_MATCH;
@@ -31,9 +33,13 @@ void DwcMatch_HandleControlData(int playerId, int kind, unsigned char *data) {
         if (DWC_MATCH->state == DWC_STATE_SYNC) {
             DWC_MATCH->syncMask |= 1 << playerId;
             latency = data[0] | (data[1] << 8);
-            if (latency > DWC_MATCH->latency) DWC_MATCH->latency = latency;
+            if (latency > DWC_MATCH->latency) {
+                DWC_MATCH->latency = latency;
+            }
             mask = DwcMatch_GetPeerMask(0);
-            if (mask != DWC_MATCH->syncMask) return;
+            if (mask != DWC_MATCH->syncMask) {
+                return;
+            }
             for (i = 1; i <= DWC_MATCH->peerCount; i++) {
                 DwcMatch_SendControlData(DWC_MATCH->playerIds[i], DWC_CONTROL_SYNC_END);
             }
@@ -43,7 +49,9 @@ void DwcMatch_HandleControlData(int playerId, int kind, unsigned char *data) {
         }
         break;
     case DWC_CONTROL_SYNC_END:
-        if (DWC_MATCH->state != DWC_STATE_SYNC_ANSWERED) return;
+        if (DWC_MATCH->state != DWC_STATE_SYNC_ANSWERED) {
+            return;
+        }
         DwcMatch_AdvancePeerSetup(4);
         break;
     }

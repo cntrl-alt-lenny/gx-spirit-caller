@@ -9,7 +9,9 @@ int GsServerList_ReadNamedEndpoints(GsServerList *list, unsigned char *data, int
     int hasEndCall, count, i, size;
     unsigned char *name;
 
-    if (len < 2) return GS_LIST_DATA_ERROR;
+    if (len < 2) {
+        return GS_LIST_DATA_ERROR;
+    }
     hasEndCall = data[0];
     count = data[1];
     data += 2;
@@ -17,10 +19,14 @@ int GsServerList_ReadNamedEndpoints(GsServerList *list, unsigned char *data, int
     for (i = 0; i < count; i++) {
         name = data;
         size = GsServerList_CStringSize((signed char *)data, len);
-        if (size == -1) return GS_LIST_DATA_ERROR;
+        if (size == -1) {
+            return GS_LIST_DATA_ERROR;
+        }
         data += size;
         len -= size;
-        if (len < 11) return GS_LIST_DATA_ERROR;
+        if (len < 11) {
+            return GS_LIST_DATA_ERROR;
+        }
         __memcpy(&address, data, 4);
         __memcpy(&port, data + 4, 2);
         __memcpy(&value, data + 6, 4);
@@ -29,11 +35,15 @@ int GsServerList_ReadNamedEndpoints(GsServerList *list, unsigned char *data, int
         data += 10;
         len -= 10;
         size = GsServerList_CStringSize((signed char *)data, len);
-        if (size == -1) return GS_LIST_DATA_ERROR;
+        if (size == -1) {
+            return GS_LIST_DATA_ERROR;
+        }
         list->message6Callback(list, name, address, port, value, data, list->arg);
         data += size;
         len -= size;
     }
-    if (hasEndCall) list->message6Callback(list, 0, 0, 0, 0, 0, list->arg);
+    if (hasEndCall) {
+        list->message6Callback(list, 0, 0, 0, 0, 0, list->arg);
+    }
     return GS_LIST_OK;
 }

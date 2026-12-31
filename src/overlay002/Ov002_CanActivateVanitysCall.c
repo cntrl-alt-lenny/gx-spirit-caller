@@ -6,15 +6,17 @@
 int Ov002_CanActivateVanitysCall(int unused, Ov002Effect *ptr) {
     (void)unused;
 
-    if (gOv002_Chain.current + 1 < 4)
+    if (gOv002_Chain.current + 1 < 4) {
         return 0;
+    }
 
     if (ptr->slot >= 5 && ptr->slot <= 10) {
         return ptr->category == 0;
     }
 
-    if (ptr->slot < 5 || Card_IsMonster(ptr->id) != 0)
+    if (ptr->slot < 5 || Card_IsMonster(ptr->id) != 0) {
         return 1;
+    }
 
     return 0;
 }

@@ -10,7 +10,9 @@ void DwcAp_MoveFoundApUp(int idx, DwcApWork *g) {
     DwcApFoundState *players = g->foundState;
     DwcApFound *entries = g->found;
     for (prev = idx - 1; prev >= 0; prev--) {
-        if (players[idx].level < players[prev].level) break;
+        if (players[idx].level < players[prev].level) {
+            break;
+        }
         Copy32(&players[prev], &tempPlayer, sizeof(DwcApFoundState));
         Copy32(&players[idx], &players[prev], sizeof(DwcApFoundState));
         Copy32(&tempPlayer, &players[idx], sizeof(DwcApFoundState));

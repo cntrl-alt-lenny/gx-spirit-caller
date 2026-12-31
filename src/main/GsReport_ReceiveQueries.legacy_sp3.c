@@ -11,8 +11,12 @@ void GsReport_ReceiveQueries(GsReport *report) {
     int fromLength = 8;
     int size;
 
-    if (report->ownsSocket == 0) return;
-    if (Gs_IsSocketReadable(report->socket) == 0) return;
+    if (report->ownsSocket == 0) {
+        return;
+    }
+    if (Gs_IsSocketReadable(report->socket) == 0) {
+        return;
+    }
 
     do {
         size = Gs_ReceiveDatagram(report->socket, gGsReportReceiveBuffer, 0xff, 0, &from,

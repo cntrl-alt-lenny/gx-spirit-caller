@@ -10,6 +10,8 @@
  */
 
 int Ov002_CanActivateSpatialCollapse(Ov002Effect *self) {
-    if (Ov002_CountFieldCardsIncludingBattle(1 - self->player) > 5) return 0;
+    if (Ov002_CountFieldCardsIncludingBattle(1 - self->player) > 5) {
+        return 0;
+    }
     return Ov002_CountFieldCardsIncludingBattle(self->player) <= 5;
 }

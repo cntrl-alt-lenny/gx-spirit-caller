@@ -3,6 +3,8 @@
 
 int Ov002_CanActivateAbyssSoldier(Ov002Effect *self, Ov002Effect *arg) {
     int n = Ov002_CanActivateOncePerTurn(self, arg);
-    if (n == 0) return 0;
+    if (n == 0) {
+        return 0;
+    }
     return Ov002_CanActivateWithListableOtherHandCard(self, arg);
 }

@@ -16,6 +16,8 @@ int Sound_GetMusicLink(int music, int link) {
             result = def->param;
         }
     }
-    if (result == 0xff) result = -1;
+    if (result == 0xff) {
+        result = -1;
+    }
     return result;
 }

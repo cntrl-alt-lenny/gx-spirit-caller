@@ -1659,7 +1659,6 @@ extern void NNSi_G3dFuncSbc_RET(struct G3dRenderState *state);
 extern void NNSi_G3dFuncSbc_NOP(struct G3dRenderState *state);
 extern void simpleUnlock_(void *arg);
 extern void NNS_G3dGeWaitSendDL(void);
-extern void G3d_InstallCommandBuffer(int *p);
 extern void NNS_G3dInit(void);
 extern void G3d_SetAllCullModes(struct G3dModel *model, int cull);
 extern void G3d_SetAllLightMasks(struct G3dModel *model, int lights);

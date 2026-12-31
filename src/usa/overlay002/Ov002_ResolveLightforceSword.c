@@ -9,10 +9,14 @@
 int Ov002_ResolveLightforceSword(Ov002Effect *p) {
     Ov002CardWord *node;
     unsigned char kind;
-    if (p->effectNegated) return 0;
+    if (p->effectNegated) {
+        return 0;
+    }
     switch (gOv002_Chain.resolveResult) {
     case 0x80:
-        if (gOv002_Duel.players[(1 - p->player) & 1].handCount == 0) return 0;
+        if (gOv002_Duel.players[(1 - p->player) & 1].handCount == 0) {
+            return 0;
+        }
         Ov002_RequestRandomHandIndexOrRemoval(1 - p->player, 0);
         return 0x7f;
     case 0x7f:

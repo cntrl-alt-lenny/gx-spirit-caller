@@ -20,7 +20,9 @@ int Ov002_QueueMoveCardFromSlotToDeckInBattle(Ov002Effect *effect, int combatant
     int id = Ov002_GetBattleCardIdBeforeAliases(&BATTLE.savedSlots[combatant]);
     int copy = COPY(BATTLE.savedSlots[combatant].card);
 
-    if (Ov002_IsSlotUnaffectedByEffect(effect, player, slot) != 0) return 0;
+    if (Ov002_IsSlotUnaffectedByEffect(effect, player, slot) != 0) {
+        return 0;
+    }
     if (id != 0) {
         if (Card_IsToken(id) != 0) {
             /* 0x10 is none of the destination areas. */
@@ -30,7 +32,9 @@ int Ov002_QueueMoveCardFromSlotToDeckInBattle(Ov002Effect *effect, int combatant
             int effectPlayer = effect->player;
             int owner = BATTLE.savedSlots[combatant].card.player;
 
-            if (effectPlayer != player) flags |= 1;
+            if (effectPlayer != player) {
+                flags |= 1;
+            }
             Ov002_QueueCommand(DUEL_CMD_MOVE_CARD_FROM_SLOT,
                     (u16)MOVE_LOCATION(player, slot, 0x3ff), (u16)MOVE_LOCATION(owner, DECK, 1),
                     (u16)flags);

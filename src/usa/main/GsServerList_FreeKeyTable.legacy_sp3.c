@@ -4,7 +4,9 @@
 void GsServerList_FreeKeyTable(GsServerList *list) {
     int i;
 
-    if (list->keys == 0) return;
+    if (list->keys == 0) {
+        return;
+    }
     for (i = 0; i < DArray_GetCount(list->keys); i++) {
         GsListKey *key = DArray_GetItem(list->keys, i);
 

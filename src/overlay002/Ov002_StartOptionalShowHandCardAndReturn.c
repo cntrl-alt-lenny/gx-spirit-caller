@@ -14,16 +14,19 @@ int Ov002_StartOptionalShowHandCardAndReturn(Ov002Effect *self, Ov002Effect *arg
     switch (gOv002_Chain.startState) {
     default: {
         int result = Ov002_StartOptionalActivation(self, arg);
-        if (result != 1) return result;
+        if (result != 1) {
+            return result;
+        }
         gOv002_Chain.startState = 10;
         return 0;
     }
     case 10:
         Ov002_ShowPrompt(self->player, MSG_MONSTER_TO_DECK);
-        if (gOv002_PlayerTypes[self->player] == 1)
+        if (gOv002_PlayerTypes[self->player] == 1) {
             Ov002_AiPickTarget(self->player, 2, Ov002_GetOwnListableHandAction);
-        else
+        } else {
             Ov002_StartKind7LocalSelection(Ov002_GetOwnListableHandAction);
+        }
         gOv002_Chain.startState++;
         return 0;
     case 11:

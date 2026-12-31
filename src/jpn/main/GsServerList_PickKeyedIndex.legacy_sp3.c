@@ -7,10 +7,14 @@ unsigned char GsServerList_PickKeyedIndex(unsigned char *table, unsigned char li
     unsigned int count;
     unsigned int mask;
     unsigned int value;
-    if (limit == 0) return 0;
+    if (limit == 0) {
+        return 0;
+    }
     count = 0;
     mask = 1;
-    while (mask < limit) mask = (mask << 1) + 1;
+    while (mask < limit) {
+        mask = (mask << 1) + 1;
+    }
     do {
         count++;
         *state = table[*state] + key[(*index)++];
@@ -19,7 +23,9 @@ unsigned char GsServerList_PickKeyedIndex(unsigned char *table, unsigned char li
             *state += length;
         }
         value = mask & *state;
-        if (count > 11) value = _u32_div_f(value, limit) >> 32;
+        if (count > 11) {
+            value = _u32_div_f(value, limit) >> 32;
+        }
     } while (value > limit);
     return value;
 }

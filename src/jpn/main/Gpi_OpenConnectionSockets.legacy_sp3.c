@@ -7,30 +7,49 @@
 
 #include "../game/buddy_service.h"
 
-static inline void clear_addr(void *p) { int *dst = p; dst[0] = 0; dst[1] = 0; }
+static inline void clear_addr(void *p) {
+    int *dst = p;
+    dst[0] = 0;
+    dst[1] = 0;
+}
 #include "../game/host_entry.h"
 struct Socket;
 extern int Gs_SetSocketBlocking(struct Socket *self, int flag);
 extern int Gs_ConnectSocket(int sock, SocketAddress *addr, unsigned char len);
-#define FAIL(msg) { Gpi_SetError(connection, GP_ERROR_SOCKET, msg); \
-    Gpi_QueueError(connection, GP_CONNECTION_FAILED, GP_FATAL); return GP_CONNECTION_FAILED; }
+#define FAIL(msg) \
+    { \
+        Gpi_SetError(connection, GP_ERROR_SOCKET, msg); \
+        Gpi_QueueError(connection, GP_CONNECTION_FAILED, GP_FATAL); \
+        return GP_CONNECTION_FAILED; \
+    }
 int Gpi_OpenConnectionSockets(GpConnection **connection, GpOperation *operation) {
     GpConnection *c = *connection;
     SocketAddress addr;
     int size;
     HostEntry *host;
-    int error; int socket;
+    int error;
+    int socket;
     if (c->firewall == 0) {
         c->peerSocket = Gs_OpenSocket(2, 1, 0);
         socket = c->peerSocket;
-        if (socket == -1) FAIL(gGpiSocketCreateError)
-        if (Gs_SetSocketBlocking((struct Socket *)socket, 0) == 0) FAIL(gGpiSocketNonBlockingError)
+        if (socket == -1) {
+            FAIL(gGpiSocketCreateError)
+        }
+        if (Gs_SetSocketBlocking((struct Socket *)socket, 0) == 0) {
+            FAIL(gGpiSocketNonBlockingError)
+        }
         clear_addr(&addr);
         addr.family = 2;
-        if (Gs_BindSocket(c->peerSocket, &addr, 8) == -1) FAIL(gGpiSocketBindError)
-        if (Gs_ListenOnSocket(c->peerSocket, 5) == -1) FAIL(gGpiListenError)
+        if (Gs_BindSocket(c->peerSocket, &addr, 8) == -1) {
+            FAIL(gGpiSocketBindError)
+        }
+        if (Gs_ListenOnSocket(c->peerSocket, 5) == -1) {
+            FAIL(gGpiListenError)
+        }
         size = 8;
-        if (Gs_GetSocketAddress(c->peerSocket, &addr, &size) == -1) FAIL(gGpiSocketAddressError)
+        if (Gs_GetSocketAddress(c->peerSocket, &addr, &size) == -1) {
+            FAIL(gGpiSocketAddressError)
+        }
         c->peerPort = addr.port;
     } else {
         c->peerSocket = -1;
@@ -38,18 +57,28 @@ int Gpi_OpenConnectionSockets(GpConnection **connection, GpOperation *operation)
     }
     c->socket = Gs_OpenSocket(2, 1, 0);
     socket = c->socket;
-    if (socket == -1) FAIL(gGpiSocketCreateError)
-    if (Gs_SetSocketBlocking((struct Socket *)socket, 0) == 0) FAIL(gGpiSocketNonBlockingError)
+    if (socket == -1) {
+        FAIL(gGpiSocketCreateError)
+    }
+    if (Gs_SetSocketBlocking((struct Socket *)socket, 0) == 0) {
+        FAIL(gGpiSocketNonBlockingError)
+    }
     host = SOC_GetHostByName(gGpiConnectionServerHost);
-    if (host == 0) FAIL(gGpiConnectionHostError)
+    if (host == 0) {
+        FAIL(gGpiConnectionHostError)
+    }
     clear_addr(&addr);
     addr.family = 2;
     addr.address = **host->addresses;
-    if (addr.address == 0) Assert_Fail(gGpiAddressAssertText, gGpiConnectFileName, 0, 0x90);
+    if (addr.address == 0) {
+        Assert_Fail(gGpiAddressAssertText, gGpiConnectFileName, 0, 0x90);
+    }
     addr.port = 0xcc74;
     if (Gs_ConnectSocket(c->socket, &addr, 8) == -1) {
         error = Gs_GetSocketError(c->socket);
-        if (error != -6 && error != -26 && error != -76) FAIL(gGpiConnectSocketErrorText)
+        if (error != -6 && error != -26 && error != -76) {
+            FAIL(gGpiConnectSocketErrorText)
+        }
     }
     operation->state = LOGIN_WAIT_CHALLENGE;
     c->connectState = GPI_CONNECTING;

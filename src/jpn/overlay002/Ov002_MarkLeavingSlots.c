@@ -39,14 +39,14 @@ void Ov002_MarkLeavingSlots(int player, int slot, int flags, int sourceId, int o
         }
     }
     if (slot <= LAST_MONSTER_SLOT && destroying &&
-            Ov002_CountEnabledSlotLinksById(player, slot, HEAVY_MECH_SUPPORT_PLATFORM) != 0) {
+        Ov002_CountEnabledSlotLinksById(player, slot, HEAVY_MECH_SUPPORT_PLATFORM) != 0) {
         /* The attached Union leaves instead. */
         int pair = Ov002_FindAttachedUnion(player, slot, 1);
         Ov002_MarkLeavingSlots((u8)pair, (u8)((u16)pair >> 8), 2, 0, 0);
         return;
     }
     if (slot >= FIRST_BACK_ROW && destroying && sourceId != 0 &&
-            Ov002_SlotHasEffect(player, slot, MAGIC_REFLECTOR) != 0) {
+        Ov002_SlotHasEffect(player, slot, MAGIC_REFLECTOR) != 0) {
         /* A counter is used up instead. */
         Ov002_QueueChangeCountersByEffect(player, slot, -1, MAGIC_REFLECTOR);
         return;
@@ -68,8 +68,9 @@ void Ov002_MarkLeavingSlots(int player, int slot, int flags, int sourceId, int o
                     u32 slotFlags = CURSOR_SLOT(row).flags;
                     u16 face = CURSOR_SLOT(row).faceUp;
                     if (EFFECT_ACTIVE(face, slotFlags)) {
-                        if (Card_IsToon(Ov002_GetSlotCardId(i, j)) != 0)
+                        if (Card_IsToon(Ov002_GetSlotCardId(i, j)) != 0) {
                             Ov002_MarkLeavingSlots(i, j, 2, 0, i != player ? 1 : 0);
+                        }
                     }
                 }
             }
@@ -89,10 +90,11 @@ void Ov002_MarkLeavingSlots(int player, int slot, int flags, int sourceId, int o
             for (i = 0; i < 2; i++) {
                 Ov002CardWord *card = CARD(i, 0);
                 for (j = 0; j <= FIELD_SLOT;
-                        card = (Ov002CardWord *)((char *)card + sizeof(Ov002Slot)), j++) {
+                     card = (Ov002CardWord *)((char *)card + sizeof(Ov002Slot)), j++) {
                     if (Ov002_GetSlotLinkKind(i, j, player, slot) != 0 && card->id != 0 &&
-                            Ov002_CanOpposingCardDestroySlot(i, j, cardId, slot, 1) != 0)
+                        Ov002_CanOpposingCardDestroySlot(i, j, cardId, slot, 1) != 0) {
                         Ov002_MarkLeavingSlots(i, j, 2, cardId, i != player ? 1 : 0);
+                    }
                 }
             }
         }
@@ -114,16 +116,18 @@ void Ov002_MarkLeavingSlots(int player, int slot, int flags, int sourceId, int o
                 int linkedPlayer = (u8)pair, linkedSlot = (u8)(pair >> 8);
                 /* Add the slot offset last to preserve the load order. */
                 if (((Ov002CardWord *)((char *)&DUEL + PLAYER_OFFSET(linkedPlayer) + 0x30 +
-                                SLOT_OFFSET(linkedSlot)))->id != 0 &&
-                        FACE_UP(linkedPlayer, linkedSlot) != 0) {
+                                       SLOT_OFFSET(linkedSlot)))
+                                    ->id != 0 &&
+                    FACE_UP(linkedPlayer, linkedSlot) != 0) {
                     if (cardId == BIG_BANG_SHOT || cardId == FULFILLMENT_OF_THE_CONTRACT ||
-                            (u32)cardId == RE_FUSION)
+                        (u32)cardId == RE_FUSION) {
                         Ov002_MarkLeavingSlots(linkedPlayer, linkedSlot, 0, cardId,
-                                linkedPlayer != player ? 1 : 0);
-                    else if (Ov002_CanOpposingCardDestroySlot(linkedPlayer, linkedSlot, cardId,
-                            slot, 1) != 0)
+                                               linkedPlayer != player ? 1 : 0);
+                    } else if (Ov002_CanOpposingCardDestroySlot(linkedPlayer, linkedSlot, cardId,
+                                                                slot, 1) != 0) {
                         Ov002_MarkLeavingSlots(linkedPlayer, linkedSlot, 2, cardId,
-                                linkedPlayer != player ? 1 : 0);
+                                               linkedPlayer != player ? 1 : 0);
+                    }
                 }
             }
         }
@@ -134,13 +138,13 @@ void Ov002_MarkLeavingSlots(int player, int slot, int flags, int sourceId, int o
     case SPIRIT_MESSAGE_A:
     case SPIRIT_MESSAGE_L:
         if (slot >= FIRST_BACK_ROW && FACE_UP(player, slot) != 0 &&
-                Ov002_HasActiveBackRowCard(player, DESTINY_BOARD) != 0) {
+            Ov002_HasActiveBackRowCard(player, DESTINY_BOARD) != 0) {
             char *base = (char *)&DUEL + PLAYER_OFFSET(player);
             Ov002CardWord *card = &((Ov002Player *)base)->slots[FIRST_BACK_ROW].card;
             char *row = base + SLOT_OFFSET(FIRST_BACK_ROW);
             for (i = FIRST_BACK_ROW; i < FIELD_SLOT; i++,
-                    card = (Ov002CardWord *)((char *)card + sizeof(Ov002Slot)),
-                    row += sizeof(Ov002Slot)) {
+                card = (Ov002CardWord *)((char *)card + sizeof(Ov002Slot)),
+                row += sizeof(Ov002Slot)) {
                 if (i != slot && card->id != 0 && CURSOR_SLOT(row).faceUp != 0) {
                     switch (card->id) {
                     case DESTINY_BOARD:
@@ -159,18 +163,19 @@ void Ov002_MarkLeavingSlots(int player, int slot, int flags, int sourceId, int o
     case THE_SECOND_SARCOPHAGUS:
     case THE_FIRST_SARCOPHAGUS:
         if (slot >= FIRST_BACK_ROW && FACE_UP(player, slot) != 0 &&
-                Ov002_HasActiveBackRowCard(player, THE_FIRST_SARCOPHAGUS) != 0) {
+            Ov002_HasActiveBackRowCard(player, THE_FIRST_SARCOPHAGUS) != 0) {
             char *base = (char *)&DUEL + PLAYER_OFFSET(player);
             Ov002CardWord *card = &((Ov002Player *)base)->slots[FIRST_BACK_ROW].card;
             char *row = base + SLOT_OFFSET(FIRST_BACK_ROW);
             for (i = FIRST_BACK_ROW; i < FIELD_SLOT; i++,
-                    card = (Ov002CardWord *)((char *)card + sizeof(Ov002Slot)),
-                    row += sizeof(Ov002Slot)) {
+                card = (Ov002CardWord *)((char *)card + sizeof(Ov002Slot)),
+                row += sizeof(Ov002Slot)) {
                 if (i != slot && card->id != 0 && CURSOR_SLOT(row).faceUp != 0) {
                     if (card->id == THE_THIRD_SARCOPHAGUS ||
-                            (int)card->id == THE_SECOND_SARCOPHAGUS ||
-                            card->id == THE_FIRST_SARCOPHAGUS)
+                        (int)card->id == THE_SECOND_SARCOPHAGUS ||
+                        card->id == THE_FIRST_SARCOPHAGUS) {
                         Ov002_MarkLeavingSlots(player, i, 0, THE_FIRST_SARCOPHAGUS, 0);
+                    }
                 }
             }
         }
@@ -182,10 +187,11 @@ void Ov002_MarkLeavingSlots(int player, int slot, int flags, int sourceId, int o
                 char *row = (char *)&DUEL + PLAYER_OFFSET(i);
                 Ov002CardWord *card = (Ov002CardWord *)(row + 0x30);
                 for (j = 0; j < MONSTER_SLOTS; row += sizeof(Ov002Slot),
-                        card = (Ov002CardWord *)((char *)card + sizeof(Ov002Slot)), j++) {
-                    if (CURSOR_SLOT(row).faceUp != 0 && Card_IsSpirit(card->id) != 0)
+                    card = (Ov002CardWord *)((char *)card + sizeof(Ov002Slot)), j++) {
+                    if (CURSOR_SLOT(row).faceUp != 0 && Card_IsSpirit(card->id) != 0) {
                         Ov002_MarkLeavingSlots(i, j, 0, SPIRITUAL_ENERGY_SETTLE_MACHINE,
-                                i != player ? 1 : 0);
+                                               i != player ? 1 : 0);
+                    }
                 }
             }
         }
@@ -199,10 +205,11 @@ void Ov002_MarkLeavingSlots(int player, int slot, int flags, int sourceId, int o
             for (i = 0; i < 2; i++) {
                 Ov002CardWord *card = CARD(i, 0);
                 for (j = 0; j < MONSTER_SLOTS;
-                        card = (Ov002CardWord *)((char *)card + sizeof(Ov002Slot)), j++) {
+                     card = (Ov002CardWord *)((char *)card + sizeof(Ov002Slot)), j++) {
                     if (card->id != 0 && Ov002_SlotHasEffect(i, j, cardId) != 0 &&
-                            Ov002_CanOpposingCardDestroySlot(i, j, cardId, slot, 0) != 0)
+                        Ov002_CanOpposingCardDestroySlot(i, j, cardId, slot, 0) != 0) {
                         Ov002_MarkLeavingSlots(i, j, 2, cardId, i != player ? 1 : 0);
+                    }
                 }
             }
         }
@@ -213,8 +220,10 @@ void Ov002_MarkLeavingSlots(int player, int slot, int flags, int sourceId, int o
             for (i = 0; i < 2; i++) {
                 for (j = 0; j < MONSTER_SLOTS; j++) {
                     if (Ov002_SlotHasEffectValue(i, j, cardId,
-                                slots[slot].card.index * 2 + slots[slot].card.player) != 0)
+                                                 slots[slot].card.index * 2 +
+                                                         slots[slot].card.player) != 0) {
                         Ov002_MarkLeavingSlots(i, j, 0, cardId, i != player ? 1 : 0);
+                    }
                 }
             }
         }
@@ -223,10 +232,11 @@ void Ov002_MarkLeavingSlots(int player, int slot, int flags, int sourceId, int o
         for (i = 0; i < 2; i++) {
             Ov002CardWord *card = CARD(i, 0);
             for (j = 0; j <= FIELD_SLOT;
-                    card = (Ov002CardWord *)((char *)card + sizeof(Ov002Slot)), j++) {
+                 card = (Ov002CardWord *)((char *)card + sizeof(Ov002Slot)), j++) {
                 if (Ov002_GetSlotLinkKind(i, j, player, slot) != 0 && card->id != 0 &&
-                        Ov002_CanOpposingCardDestroySlot(i, j, cardId, slot, 0) != 0)
+                    Ov002_CanOpposingCardDestroySlot(i, j, cardId, slot, 0) != 0) {
                     Ov002_MarkLeavingSlots(i, j, 2, cardId, i != player ? 1 : 0);
+                }
             }
         }
         break;
@@ -245,7 +255,7 @@ void Ov002_MarkLeavingSlots(int player, int slot, int flags, int sourceId, int o
             int linkedPlayer = (u8)pair, linkedSlot = (u8)(pair >> 8);
             int linkFlags = result == 1 ? 2 : 0;
             Ov002_MarkLeavingSlots(linkedPlayer, linkedSlot, linkFlags, 0,
-                    linkedPlayer != player ? 1 : 0);
+                                   linkedPlayer != player ? 1 : 0);
         }
     } while (next != 0);
 }

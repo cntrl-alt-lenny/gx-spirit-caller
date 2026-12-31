@@ -5,7 +5,11 @@
 typedef unsigned short u16;
 
 int Ov002_CanActivateDarkNecrofear(Ov002Effect *self) {
-    if (self->category != 2) return 0;
-    if (Ov002_FindFreeSpellZone(self->player) < 0) return 0;
+    if (self->category != 2) {
+        return 0;
+    }
+    if (Ov002_FindFreeSpellZone(self->player) < 0) {
+        return 0;
+    }
     return Ov002_FindInGrave(self->player, self->copy) >= 0;
 }

@@ -5,6 +5,8 @@
 typedef unsigned short u16;
 int Ov002_CanActivateConscription(Ov002Effect *self) {
     unsigned int v = gOv002_Duel.players[(1 - self->player) & 1].deckCount;
-    if (v == 0) return 0;
+    if (v == 0) {
+        return 0;
+    }
     return Ov002_CanSpecialSummon(self->player) != 0;
 }

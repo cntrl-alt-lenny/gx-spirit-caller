@@ -29,13 +29,17 @@ int Ov002_ResolveTheFirstSarcophagus(Ov002Effect *effect, Ov002Effect *previous)
         cardId = 1;
         zone = Ov002_FindFreeSpellZone(player);
         if (effect->copy !=
-                DUEL.players[effect->player & 1].slots[effect->slot].card.index * 2 +
-                        DUEL.players[effect->player & 1].slots[effect->slot].card.player) {
+            DUEL.players[effect->player & 1].slots[effect->slot].card.index * 2 +
+                    DUEL.players[effect->player & 1].slots[effect->slot].card.player) {
             return 0;
         }
         switch (counter) {
-        case 0: cardId = THE_SECOND_SARCOPHAGUS; break;
-        case 1: cardId = THE_THIRD_SARCOPHAGUS; break;
+        case 0:
+            cardId = THE_SECOND_SARCOPHAGUS;
+            break;
+        case 1:
+            cardId = THE_THIRD_SARCOPHAGUS;
+            break;
         }
         switch (EFFECTS.resolveResult) {
         case RESOLVE_BEGIN:
@@ -75,11 +79,11 @@ int Ov002_ResolveTheFirstSarcophagus(Ov002Effect *effect, Ov002Effect *previous)
                 Ov002_QueueSetSlotCounter(player, slot, counter + 1);
             }
             if (Ov002_FindFaceUpSpellOrTrap(player, THE_SECOND_SARCOPHAGUS) >= 0 &&
-                    Ov002_FindFaceUpSpellOrTrap(player, THE_THIRD_SARCOPHAGUS) >= 0) {
+                Ov002_FindFaceUpSpellOrTrap(player, THE_THIRD_SARCOPHAGUS) >= 0) {
                 Ov002_TryTriggerEffect(SLOT_TRIGGER(player, slot, effect->id),
-                        (u16)(DUEL.players[player & 1].slots[slot].card.index * 2 +
-                                DUEL.players[player & 1].slots[slot].card.player),
-                        0);
+                                       (u16)(DUEL.players[player & 1].slots[slot].card.index * 2 +
+                                             DUEL.players[player & 1].slots[slot].card.player),
+                                       0);
             }
             return 0;
         case 0x6e:

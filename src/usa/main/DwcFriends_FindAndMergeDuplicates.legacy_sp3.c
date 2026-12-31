@@ -10,13 +10,18 @@ int DwcFriends_FindAndMergeDuplicates(DwcRecord *friends, int friendCount, int p
     for (i = 0; i < friendCount; i++) {
         value = DwcFriends_GetFriendProfileId(i);
         if (value != 0) {
-            if (value == profileId) result = i;
+            if (value == profileId) {
+                result = i;
+            }
             for (j = i + 1; j < friendCount; j++) {
                 if (value == DwcFriends_GetFriendProfileId(j)) {
-                    if (Dwc_GetFriendDataType((void *)((int)friends + i * 12)) == 2 && Dwc_GetFriendDataType(&friends[j]) == 3)
+                    if (Dwc_GetFriendDataType((void *)((int)friends + i * 12)) == 2 &&
+                        Dwc_GetFriendDataType(&friends[j]) == 3) {
                         DWC_SetGsProfileId(&friends[i], value);
-                    if (DWC_IsBuddyFriendData(&friends[j]) != 0)
+                    }
+                    if (DWC_IsBuddyFriendData(&friends[j]) != 0) {
                         DWCi_SetBuddyFriendData(&friends[i]);
+                    }
                     DwcFriends_DeleteEntry(friends, j, i);
                     gDwcFriends->isChanged = 1;
                 }

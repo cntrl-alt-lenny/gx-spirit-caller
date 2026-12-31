@@ -15,9 +15,9 @@ typedef unsigned char u8;
 extern double __dec2num(const BaseTen *decimal);
 extern double _f2d(float);
 extern float _fsub(float, float);
-#define CLASS(c,mask) (((c)<0 || (c)>=128) ? 0 : (gCharClasses[(c)] & (mask)))
-#define UPPER(c) (((c)<0 || (c)>=128) ? (c) : gUpperCaseTable[(c)])
-#define NEXT() (count++, read(ctx,0,0))
+#define CLASS(c, mask) (((c) < 0 || (c) >= 128) ? 0 : (gCharClasses[(c)] & (mask)))
+#define UPPER(c) (((c) < 0 || (c) >= 128) ? (c) : gUpperCaseTable[(c)])
+#define NEXT() (count++, read(ctx, 0, 0))
 
 typedef struct {
     u8 bytes[8];
@@ -30,7 +30,7 @@ double __strtold(int max, CharSource read, void *ctx, int *consumed, int *overfl
     int count = 0;
     int spaces = 0;
     int state = 1;
-    BaseTen decimal = { 0 };
+    BaseTen decimal = {0};
     int negative = 0;
     int expnegative = 0;
     int exponent = 0;
@@ -74,53 +74,53 @@ double __strtold(int max, CharSource read, void *ctx, int *consumed, int *overfl
                 }
             }
             break;
-            case 0x4000: {
-                int i = 1;
-                String9 infcopy = gStrtoldInfinity;
-                while (i < 8 && infcopy.text[i] == UPPER(c)) {
+        case 0x4000: {
+            int i = 1;
+            String9 infcopy = gStrtoldInfinity;
+            while (i < 8 && infcopy.text[i] == UPPER(c)) {
+                i++;
+                c = NEXT();
+            }
+            if (i == 3 || i == 8) {
+                value = negative ? _f2d(_fsub(0.0f, gFloatInfinity.value))
+                                 : _f2d(gFloatInfinity.value);
+                *consumed = spaces + i + signcount;
+                return value;
+            }
+            state = 0x1000;
+            break;
+        }
+        case 0x2000: {
+            int i = 1, n = 0;
+            String5 nancopy = gNanString;
+
+            {
+                char payload[32] = {0};
+                while (i < 4 && nancopy.text[i] == UPPER(c)) {
                     i++;
                     c = NEXT();
                 }
-                if (i == 3 || i == 8) {
-                    value = negative ? _f2d(_fsub(0.0f, gFloatInfinity.value))
-                                     : _f2d(gFloatInfinity.value);
-                    *consumed = spaces + i + signcount;
+                if (i == 3 || i == 4) {
+                    if (i == 4) {
+                        while (n < 32 && (CLASS(c, 8) || CLASS(c, 1) || c == '.')) {
+                            payload[n++] = c;
+                            c = NEXT();
+                        }
+                        if (c != ')') {
+                            state = 0x1000;
+                            break;
+                        }
+                        n++;
+                    }
+                    payload[n] = 0;
+                    value = negative ? 0.0 - nan(payload) : nan(payload);
+                    *consumed = spaces + i + n + signcount;
                     return value;
                 }
                 state = 0x1000;
                 break;
             }
-            case 0x2000: {
-                int i = 1, n = 0;
-                String5 nancopy = gNanString;
-
-                {
-                    char payload[32] = { 0 };
-                    while (i < 4 && nancopy.text[i] == UPPER(c)) {
-                        i++;
-                        c = NEXT();
-                    }
-                    if (i == 3 || i == 4) {
-                        if (i == 4) {
-                            while (n < 32 && (CLASS(c, 8) || CLASS(c, 1) || c == '.')) {
-                                payload[n++] = c;
-                                c = NEXT();
-                            }
-                            if (c != ')') {
-                                state = 0x1000;
-                                break;
-                            }
-                            n++;
-                        }
-                        payload[n] = 0;
-                        value = negative ? 0.0 - nan(payload) : nan(payload);
-                        *consumed = spaces + i + n + signcount;
-                        return value;
-                    }
-                    state = 0x1000;
-                    break;
-                }
-            }
+        }
         case 2:
             if (c == '.') {
                 state = 0x10;
@@ -230,23 +230,23 @@ double __strtold(int max, CharSource read, void *ctx, int *consumed, int *overfl
             break;
         case 0x8000:
             switch (hexstate) {
-                case 1: {
-                    hexptr = (u8 *)&hex;
-                    hexptr[0] = 0;
-                    hexptr[1] = 0;
-                    hexptr[2] = 0;
-                    hexptr[3] = 0;
-                    hexptr[4] = 0;
-                    hexptr[5] = 0;
-                    hexptr[6] = 0;
-                    hexptr[7] = 0;
-                    maxdigits = 14;
-                    hexdigits = 0;
-                    hexindex = 0;
-                    hexstate = 2;
-                    c = NEXT();
-                    break;
-                }
+            case 1: {
+                hexptr = (u8 *)&hex;
+                hexptr[0] = 0;
+                hexptr[1] = 0;
+                hexptr[2] = 0;
+                hexptr[3] = 0;
+                hexptr[4] = 0;
+                hexptr[5] = 0;
+                hexptr[6] = 0;
+                hexptr[7] = 0;
+                maxdigits = 14;
+                hexdigits = 0;
+                hexindex = 0;
+                hexstate = 2;
+                c = NEXT();
+                break;
+            }
             case 2:
                 if (c == '0') {
                     c = NEXT();
@@ -350,10 +350,9 @@ double __strtold(int max, CharSource read, void *ctx, int *consumed, int *overfl
             case 0x100:
                 if (!CLASS(c, 8)) {
                     state = 0x800;
-                }
-                /* The original tests exponent here, not hexexponent. */
-                else {
+                } else {
                     hexexponent = 10 * hexexponent + (c - '0');
+                    /* The original tests exponent here, not hexexponent. */
                     if (exponent > 32767) {
                         *overflow = 1;
                     }

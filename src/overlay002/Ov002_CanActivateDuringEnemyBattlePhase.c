@@ -5,7 +5,8 @@
 #include "game/ov002_duel.h"
 
 int Ov002_CanActivateDuringEnemyBattlePhase(Ov002Effect *self) {
-    if (self->player == gOv002_Duel.turnPlayer)
+    if (self->player == gOv002_Duel.turnPlayer) {
         return 0;
+    }
     return gOv002_Duel.phase == 3;
 }

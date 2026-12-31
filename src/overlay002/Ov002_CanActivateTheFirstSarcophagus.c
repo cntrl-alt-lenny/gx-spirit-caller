@@ -3,6 +3,8 @@
 
 typedef unsigned short u16;
 int Ov002_CanActivateTheFirstSarcophagus(Ov002Effect *self) {
-    if (self->event == 5) return Ov002_CountFreeSpellZones(self->player) > 0;
+    if (self->event == 5) {
+        return Ov002_CountFreeSpellZones(self->player) > 0;
+    }
     return 1;
 }

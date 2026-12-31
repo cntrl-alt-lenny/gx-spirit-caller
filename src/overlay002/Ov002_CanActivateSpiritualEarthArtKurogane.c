@@ -10,6 +10,8 @@
  */
 
 int Ov002_CanActivateSpiritualEarthArtKurogane(Ov002Effect *self) {
-    if (Ov002_CanSpecialSummon(self->player) == 0) return 0;
+    if (Ov002_CanSpecialSummon(self->player) == 0) {
+        return 0;
+    }
     return Ov002_CountListableCards(self->player, self->id, 0) != 0;
 }

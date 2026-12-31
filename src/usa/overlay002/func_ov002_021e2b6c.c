@@ -10,7 +10,9 @@
 
 void Ov002_EndEventGroup(void) {
     unsigned short local;
-    if (gOv002_Chain.suppressEvents != 0) return;
+    if (gOv002_Chain.suppressEvents != 0) {
+        return;
+    }
     if (gOv002_Duel.linked == 0 ||
         gOv002_PlayerTypes[gOv002_Duel.turnPlayer] != 2) {
         gOv002_Chain.eventDepth--;

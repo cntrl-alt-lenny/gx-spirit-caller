@@ -12,8 +12,9 @@ void Ov002_ListCardsForKuribohOrWingedKuriboh(int a, int unused1, int unused2) {
         base = &gOv002_Duel.players[(u32)player];
         p = base->deck;
         do {
-            if (p->id == KURIBOH || p->id == WINGED_KURIBOH)
+            if (p->id == KURIBOH || p->id == WINGED_KURIBOH) {
                 Ov002_AddToCardList(a, DECK, i);
+            }
             i++;
             p++;
         } while (i < base->deckCount);

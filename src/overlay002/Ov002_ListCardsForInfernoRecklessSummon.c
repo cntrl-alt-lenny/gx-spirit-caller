@@ -12,8 +12,10 @@ void Ov002_ListCardsForInfernoRecklessSummon(int player, int unused, int card) {
         Ov002CardWord *e = gOv002_Duel.players[player & 1].deck;
         Ov002Player *base = &gOv002_Duel.players[player & 1];
         do {
-            if (Card_HasSameName(e->id, card) != 0 && Ov002_CanSpecialSummonCard(player, card) != 0)
+            if (Card_HasSameName(e->id, card) != 0 &&
+                Ov002_CanSpecialSummonCard(player, card) != 0) {
                 Ov002_AddToCardList(player, DECK, i);
+            }
             i++;
             e++;
         } while (i < base->deckCount);
@@ -25,8 +27,10 @@ void Ov002_ListCardsForInfernoRecklessSummon(int player, int unused, int card) {
             Ov002CardWord *e = gOv002_Duel.players[player & 1].grave;
             Ov002Player *base = &gOv002_Duel.players[player & 1];
             do {
-                if (Card_HasSameName(e->id, card) != 0 && Ov002_CanSpecialSummonFromGrave(player, player, i) != 0)
+                if (Card_HasSameName(e->id, card) != 0 &&
+                    Ov002_CanSpecialSummonFromGrave(player, player, i) != 0) {
                     Ov002_AddToCardList(player, GRAVE, i);
+                }
                 i++;
                 e++;
             } while (i < base->graveCount);
@@ -37,8 +41,10 @@ void Ov002_ListCardsForInfernoRecklessSummon(int player, int unused, int card) {
         Ov002CardWord *e = gOv002_Duel.players[player & 1].hand;
         Ov002Player *base = &gOv002_Duel.players[player & 1];
         do {
-            if (Card_HasSameName(e->id, card) != 0 && Ov002_CanSpecialSummonCard(player, card) != 0)
+            if (Card_HasSameName(e->id, card) != 0 &&
+                Ov002_CanSpecialSummonCard(player, card) != 0) {
                 Ov002_AddToCardList(player, HAND, i);
+            }
             i++;
             e++;
         } while (i < base->handCount);

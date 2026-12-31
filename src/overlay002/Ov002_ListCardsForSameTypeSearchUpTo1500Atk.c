@@ -19,9 +19,9 @@ void Ov002_ListCardsForSameTypeSearchUpTo1500Atk(int a, int b, int unused2) {
             id = p->id;
             if (Card_GetType(id) == Card_GetType(b) && Card_GetAttackOrUnknown(id) <= 0x5dc) {
                 if (Ov002_SlotHasEffectValue(a, PLAYER_EFFECTS, PARASITE_PARACIDE,
-                        p->index * 2 + p->player)
-                        == 0)
+                                             p->index * 2 + p->player) == 0) {
                     Ov002_AddToCardList(a, DECK, i);
+                }
             }
             i++;
             p++;

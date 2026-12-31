@@ -14,8 +14,8 @@
 
 #define PARENT_MAX 32
 #define QUEUE_LENGTH 32
-#define PACKET_SIZE 16             /* two bytes of header, then the data */
-#define PARENT_TIMEOUT 150         /* frames until a parent is forgotten */
+#define PACKET_SIZE 16     /* two bytes of header, then the data */
+#define PARENT_TIMEOUT 150 /* frames until a parent is forgotten */
 #define REG_IME (*(volatile u16 *)0x04000208)
 
 /* The high byte of the header. Longer data has all its packets but the last on CHANNEL_PART. */
@@ -25,13 +25,13 @@
 enum { MODE_STOP, MODE_SHUTDOWN, MODE_RESET, MODE_SEARCH, MODE_PARENT, MODE_CHILD };
 
 /* sState: as in ov004_core.h. */
-enum {
-    WIRELESS_OFF, WIRELESS_IDLE, WIRELESS_LOOKING = 3, WIRELESS_WAITING, WIRELESS_JOINED
-};
+enum { WIRELESS_OFF, WIRELESS_IDLE, WIRELESS_LOOKING = 3, WIRELESS_WAITING, WIRELESS_JOINED };
 
 #include "game/wireless_parent.h"
 
-typedef struct { u16 data[PACKET_SIZE / 2]; } Packet;
+typedef struct {
+    u16 data[PACKET_SIZE / 2];
+} Packet;
 
 extern const u16 gWirelessBroadcastMac[];
 
@@ -60,25 +60,25 @@ extern u16 WM_GetNextTgid(void);
 extern int WM_GetLinkLevel(void);
 #include "../game/wireless_library.h"
 
-extern u8 gWirelessSendPacket[PACKET_SIZE] __attribute__((aligned(32)));  /* the packet being sent */
-extern int gWirelessSendIdle;          /* nothing is being sent */
+extern u8 gWirelessSendPacket[PACKET_SIZE] __attribute__((aligned(32))); /* the packet being sent */
+extern int gWirelessSendIdle;                                            /* nothing is being sent */
 
-ParentInfo gWirelessParents[PARENT_MAX] = { 0 };
-u16 gWirelessReceivedData[0x200] = { 0 };  /* received data */
-Packet gWirelessSendQueue[QUEUE_LENGTH] = { 0 };
-int gWirelessParentTimers[PARENT_MAX] = { 0 };  /* frames until each parent is forgotten */
-u16 gWirelessReceiveSizes[QUEUE_LENGTH] = { 0 };  /* sizes of the received entries */
-u16 gWirelessSendSizes[QUEUE_LENGTH] = { 0 };  /* sizes of the packets to send */
-OSMutex gWirelessReceiveMutex = { 0 };  /* of the queue of received data */
-OSMutex gWirelessSendQueueMutex = { 0 };  /* of the queue of packets to send */
+ParentInfo gWirelessParents[PARENT_MAX] = {0};
+u16 gWirelessReceivedData[0x200] = {0}; /* received data */
+Packet gWirelessSendQueue[QUEUE_LENGTH] = {0};
+int gWirelessParentTimers[PARENT_MAX] = {0};   /* frames until each parent is forgotten */
+u16 gWirelessReceiveSizes[QUEUE_LENGTH] = {0}; /* sizes of the received entries */
+u16 gWirelessSendSizes[QUEUE_LENGTH] = {0};    /* sizes of the packets to send */
+OSMutex gWirelessReceiveMutex = {0};           /* of the queue of received data */
+OSMutex gWirelessSendQueueMutex = {0};         /* of the queue of packets to send */
 static int sMode = 0;
 static u32 sSendHead = 0;
 static int sState = 0;
-static int sTimer = 0;             /* no timer: what the two consoles do, LINK_ in ov004_core.h */
+static int sTimer = 0; /* no timer: what the two consoles do, LINK_ in ov004_core.h */
 static int sParentIndex = 0;
 static u32 sSendCount = 0;
 static u32 sReceiveHead = 0;
-u32 gWirelessReceiveTail = 0;             /* end of the queue of received data */
+u32 gWirelessReceiveTail = 0; /* end of the queue of received data */
 
 static inline u16 DisableIme(void) {
     u16 previous = REG_IME;
@@ -101,8 +101,7 @@ void Wireless_OnSent(BOOL ok) {
     gWirelessSendIdle = 1;
 }
 
-void Wireless_OnIndication(union WmEvent *event) {
-}
+void Wireless_OnIndication(union WmEvent *event) {}
 
 void Wireless_AddParent(ParentInfo *parent) {
     int i;
@@ -110,14 +109,19 @@ void Wireless_AddParent(ParentInfo *parent) {
 
     for (i = 0; i < PARENT_MAX; i++) {
         if (gWirelessParentTimers[i] == 0) {
-            if (firstEmpty < 0) firstEmpty = i;
-        } else if (memcmp(gWirelessParents[i].scanKey, parent->scanKey, sizeof(parent->scanKey)) == 0) {
+            if (firstEmpty < 0) {
+                firstEmpty = i;
+            }
+        } else if (memcmp(gWirelessParents[i].scanKey, parent->scanKey, sizeof(parent->scanKey)) ==
+                   0) {
             gWirelessParents[i] = *parent;
             gWirelessParentTimers[i] = PARENT_TIMEOUT;
             return;
         }
     }
-    if (firstEmpty < 0) return;
+    if (firstEmpty < 0) {
+        return;
+    }
     Wh_ParentStub(parent);
     gWirelessParents[firstEmpty] = *parent;
     gWirelessParentTimers[firstEmpty] = PARENT_TIMEOUT;
@@ -167,7 +171,9 @@ int Wireless_Receive(int channel, u16 *out) {
     int count, i;
 
     if (gWirelessReceiveTail != sReceiveHead) {
-        if ((gWirelessReceivedData[0] >> 8) != channel) return 0;
+        if ((gWirelessReceivedData[0] >> 8) != channel) {
+            return 0;
+        }
         size = gWirelessReceiveSizes[sReceiveHead];
         MIi_CpuCopy16(gWirelessReceivedData, out, size);
         *out &= 0xff;
@@ -176,7 +182,8 @@ int Wireless_Receive(int channel, u16 *out) {
         gWirelessReceiveSizes[sReceiveHead] = 0;
         sReceiveHead = (sReceiveHead + 1) & (QUEUE_LENGTH - 1);
         total = 0;
-        for (pos = sReceiveHead; pos != gWirelessReceiveTail; pos = (pos + 1) & (QUEUE_LENGTH - 1)) {
+        for (pos = sReceiveHead; pos != gWirelessReceiveTail;
+             pos = (pos + 1) & (QUEUE_LENGTH - 1)) {
             total += gWirelessReceiveSizes[pos];
         }
         total += gWirelessReceiveSizes[gWirelessReceiveTail];
@@ -203,18 +210,22 @@ BOOL Wireless_Send(int channel, void *buffer, int size) {
 
     if (size > PACKET_SIZE) {
         header = data[0];
-        for (i = 2; i + 14 < size; ) {
+        for (i = 2; i + 14 < size;) {
             packet[0] = 0;
             MI_CpuCopyBytes((char *)data + i, packet + 1, 14);
             i += 14;
-            if (Wireless_Send(CHANNEL_PART, packet, PACKET_SIZE) == 0) return 0;
+            if (Wireless_Send(CHANNEL_PART, packet, PACKET_SIZE) == 0) {
+                return 0;
+            }
         }
         remaining = size - i;
         packet[0] = header;
         MI_CpuCopyBytes((char *)data + i, packet + 1, remaining);
         return Wireless_Send(channel, packet, remaining + 2);
     }
-    if (sSendCount >= QUEUE_LENGTH - 1) return 0;
+    if (sSendCount >= QUEUE_LENGTH - 1) {
+        return 0;
+    }
     data[0] |= channel << 8;
     irq = DisableIme();
     OS_LockMutex(&gWirelessSendQueueMutex);
@@ -231,7 +242,8 @@ BOOL Wireless_Send(int channel, void *buffer, int size) {
 void Wireless_SendNext(void) {
     if (Wireless_IsConnected() != 0 && sSendCount != 0 && gWirelessSendIdle != 0) {
         gWirelessSendIdle = 0;
-        MI_CpuCopyBytes(&gWirelessSendQueue[sSendHead], gWirelessSendPacket, gWirelessSendSizes[sSendHead]);
+        MI_CpuCopyBytes(&gWirelessSendQueue[sSendHead], gWirelessSendPacket,
+                        gWirelessSendSizes[sSendHead]);
         Wh_SendData(gWirelessSendPacket, gWirelessSendSizes[sSendHead], Wireless_OnSent);
         OS_LockMutex(&gWirelessSendQueueMutex);
         sSendHead = (sSendHead + 1) & (QUEUE_LENGTH - 1);
@@ -241,7 +253,9 @@ void Wireless_SendNext(void) {
 }
 
 void Wireless_OnReceive(u16 aid, void *data, u16 size) {
-    if (data == 0) return;
+    if (data == 0) {
+        return;
+    }
     Wireless_QueueReceived(data, size, (*(u16 *)data >> 8) == CHANNEL_PART ? TRUE : FALSE);
 }
 
@@ -251,7 +265,9 @@ BOOL Wireless_IsRunning(void) {
 
 BOOL Wireless_IsConnected(void) {
     if (Wh_GetState() == WH_SYSSTATE_CONNECTED) {
-        if (Wireless_IsParent() != 0) return Wireless_GetChildCount() >= 1;
+        if (Wireless_IsParent() != 0) {
+            return Wireless_GetChildCount() >= 1;
+        }
         return 1;
     }
     return 0;
@@ -264,12 +280,16 @@ BOOL Wireless_IsParent(void) {
 /* 0 or 1: only one child can join, and it has bit 1. */
 int Wireless_GetChildCount(void) {
     int count = 0;
-    if (Wh_GetPresentPlayers() & 2) count++;
+    if (Wh_GetPresentPlayers() & 2) {
+        count++;
+    }
     return count;
 }
 
 int Wireless_GetLinkLevel(void) {
-    if (!Wireless_IsRunning()) return 0;
+    if (!Wireless_IsRunning()) {
+        return 0;
+    }
     return WM_GetLinkLevel();
 }
 
@@ -292,11 +312,15 @@ BOOL Wireless_HasActivity(void) {
 void Wireless_StartSearch(void) {
     int i;
     sMode = MODE_SEARCH;
-    for (i = 0; i < PARENT_MAX; i++) gWirelessParentTimers[i] = 0;
+    for (i = 0; i < PARENT_MAX; i++) {
+        gWirelessParentTimers[i] = 0;
+    }
 }
 
 ParentInfo *Wireless_GetParent(int i) {
-    if (i < 0) return 0;
+    if (i < 0) {
+        return 0;
+    }
     if (gWirelessParentTimers[i] != 0) {
         return &gWirelessParents[i];
     } else {
@@ -308,7 +332,9 @@ int Wireless_CountParents(void) {
     int count = 0;
     int i;
     for (i = 0; i < PARENT_MAX; i++) {
-        if (gWirelessParentTimers[i] != 0) count++;
+        if (gWirelessParentTimers[i] != 0) {
+            count++;
+        }
     }
     return count;
 }
@@ -333,44 +359,76 @@ void Wireless_Update(void) {
     case WH_SYSSTATE_STOP:
         sState = WIRELESS_OFF;
         Wireless_ClearReceived();
-        if (sMode == MODE_SHUTDOWN) sState = WIRELESS_IDLE;
+        if (sMode == MODE_SHUTDOWN) {
+            sState = WIRELESS_IDLE;
+        }
         break;
     case WH_SYSSTATE_IDLE:
         Wireless_ClearReceived();
         switch (sMode) {
-        case MODE_STOP: case MODE_SHUTDOWN: Wh_End(); break;
-        case MODE_SEARCH: Wh_StartScan(Wireless_AddParent, gWirelessBroadcastMac, 0); break;
-        case MODE_PARENT: Wh_MeasureChannels(); break;
-        case MODE_CHILD: Wh_StartAsChild(ROLE_PACKET_CHILD, &gWirelessParents[sParentIndex]); break;
+        case MODE_STOP:
+        case MODE_SHUTDOWN:
+            Wh_End();
+            break;
+        case MODE_SEARCH:
+            Wh_StartScan(Wireless_AddParent, gWirelessBroadcastMac, 0);
+            break;
+        case MODE_PARENT:
+            Wh_MeasureChannels();
+            break;
+        case MODE_CHILD:
+            Wh_StartAsChild(ROLE_PACKET_CHILD, &gWirelessParents[sParentIndex]);
+            break;
         }
         break;
     case WH_SYSSTATE_SCANNING:
         sState = WIRELESS_LOOKING;
         for (i = 0; i < PARENT_MAX; i++) {
-            if (gWirelessParentTimers[i] > 0) gWirelessParentTimers[i]--;
+            if (gWirelessParentTimers[i] > 0) {
+                gWirelessParentTimers[i]--;
+            }
         }
         switch (sMode) {
-        case MODE_STOP: case MODE_SHUTDOWN: WH_Finalize(); break;
-        case MODE_PARENT: case MODE_CHILD: Wh_StopScan(); break;
+        case MODE_STOP:
+        case MODE_SHUTDOWN:
+            WH_Finalize();
+            break;
+        case MODE_PARENT:
+        case MODE_CHILD:
+            Wh_StopScan();
+            break;
         }
         break;
     case WH_SYSSTATE_CONNECTED:
         sState = Wireless_IsParent() ? WIRELESS_WAITING : WIRELESS_JOINED;
         switch (sMode) {
-        case MODE_RESET: case MODE_SEARCH: Wh_Reset(); break;
-        case MODE_STOP: case MODE_SHUTDOWN: WH_Finalize(); break;
+        case MODE_RESET:
+        case MODE_SEARCH:
+            Wh_Reset();
+            break;
+        case MODE_STOP:
+        case MODE_SHUTDOWN:
+            WH_Finalize();
+            break;
         }
         break;
     case WH_SYSSTATE_MEASURECHANNEL:
         channel = Wh_ChooseChannel();
         Wh_StartAsParent(ROLE_PACKET_PARENT, WM_GetNextTgid(), channel);
         break;
-    case WH_SYSSTATE_CONNECT_FAIL: case WH_SYSSTATE_ERROR: case WH_SYSSTATE_FATAL:
+    case WH_SYSSTATE_CONNECT_FAIL:
+    case WH_SYSSTATE_ERROR:
+    case WH_SYSSTATE_FATAL:
         sState = WIRELESS_IDLE;
         Wireless_ClearReceived();
         switch (sMode) {
-        case MODE_RESET: case MODE_SEARCH: Wh_Reset(); break;
-        case MODE_STOP: WH_Finalize(); break;
+        case MODE_RESET:
+        case MODE_SEARCH:
+            Wh_Reset();
+            break;
+        case MODE_STOP:
+            WH_Finalize();
+            break;
         }
         break;
     }
@@ -414,8 +472,12 @@ void Wireless_Close(void) {
 void Wireless_Shutdown(void) {
     Wh_SetLog(0);
     VBlank_SetWirelessCallback(0);
-    if (Wireless_IsRunning() == 0) return;
+    if (Wireless_IsRunning() == 0) {
+        return;
+    }
     sMode = MODE_SHUTDOWN;
     Wireless_Update();
-    while (Wh_GetState() == WH_SYSSTATE_BUSY) Os_WaitForVBlank();
+    while (Wh_GetState() == WH_SYSSTATE_BUSY) {
+        Os_WaitForVBlank();
+    }
 }

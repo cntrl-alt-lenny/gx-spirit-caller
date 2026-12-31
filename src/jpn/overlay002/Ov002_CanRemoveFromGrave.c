@@ -7,7 +7,8 @@ int Ov002_CanRemoveFromGrave(int player, int gravePlayer) {
         return 0;
     }
     if (Ov002_CountActiveCards(NECROVALLEY) != 0 &&
-            Ov002_CountActiveCardsOf(gravePlayer, 0x158B, -1) == 0)
+        Ov002_CountActiveCardsOf(gravePlayer, 0x158B, -1) == 0) {
         return 0;
+    }
     return 1;
 }

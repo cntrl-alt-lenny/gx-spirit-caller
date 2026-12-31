@@ -13,6 +13,8 @@ void GsData_XorWithKey(signed char *buf, int len) {
     for (i = 0; i < len; i++) {
         buf[i] ^= *key;
         key++;
-        if (*key == 0) key = gGsDataXorKey;
+        if (*key == 0) {
+            key = gGsDataXorKey;
+        }
     }
 }

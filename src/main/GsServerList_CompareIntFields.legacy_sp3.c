@@ -6,8 +6,9 @@ int GsServerList_CompareIntFields(void *a, void *b) {
     void *second = *(void **)b;
     result = GsServer_GetIntField(a, (unsigned char *)gGsServerListBeingSorted->sortKey, 0);
     result -= GsServer_GetIntField(second, (unsigned char *)gGsServerListBeingSorted->sortKey, 0);
-    if (gGsServerListBeingSorted->ascending == 0)
+    if (gGsServerListBeingSorted->ascending == 0) {
         result = -result;
+    }
     return result;
 }
 

@@ -6,7 +6,11 @@
 int Ov002_HasDiscardCostCards(int player, int count, int excludedCopy, int monstersOnly,
         int spellsOnly) {
     int v = 0;
-    if (monstersOnly) v = 1;
-    if (spellsOnly) v = 7;
+    if (monstersOnly) {
+        v = 1;
+    }
+    if (spellsOnly) {
+        v = 7;
+    }
     return Ov002_HasHandCostByCategory(player, count, excludedCopy, v);
 }

@@ -359,7 +359,6 @@ void DwcMatch_HandleControlData(int playerId, int kind, unsigned char *data);
 
 /* Connecting. */
 int DwcMatch_StartPeerConnection(int clientIndex, unsigned int cookie, void *server);
-void DwcMatch_HandleNatResult(int result, int unused, DwcNatAddress *found, DwcMatchNat *nat);
 int DwcMatch_FindPlayerId(int profileId, int includeIndexZero);
 int DwcMatch_FindFreePlayerId(void);
 int DwcMatch_GetPeerMask(int fromPlayerMask);

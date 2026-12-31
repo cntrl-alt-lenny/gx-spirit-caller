@@ -41,8 +41,9 @@ void OSi_ReadCardRom32(u32 source, void *destination, int size) {
                 status = CARD_CNT;
                 if (status & CARD_WORD_READY) {
                     u32 data = CARD_DATA;
-                    if (offset >= 0 && offset < size)
+                    if (offset >= 0 && offset < size) {
                         *(u32 *)((u32)destination + offset) = data;
+                    }
                     offset += 4;
                 }
             } while (status & CARD_BUSY);

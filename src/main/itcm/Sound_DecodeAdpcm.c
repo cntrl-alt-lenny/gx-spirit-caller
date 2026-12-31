@@ -22,23 +22,27 @@ void Sound_DecodeAdpcm(const unsigned char *in, short *out, int count, int start
         count += i;
     }
     for (; i < count; i++) {
-        if ((i & 7) == 0)
+        if ((i & 7) == 0) {
             word = *next++;
+        }
         int diff = gSoundAdpcmDiffTable[word & 7][index];
         if (word & 8) {
             sample -= diff;
-            if (sample < -0x8000)
+            if (sample < -0x8000) {
                 sample = -0x8000;
+            }
         } else {
             sample += diff;
-            if (sample > 0x7fff)
+            if (sample > 0x7fff) {
                 sample = 0x7fff;
+            }
         }
         index += (signed char)gDtcmStart[word & 0xf];
-        if (index < 0)
+        if (index < 0) {
             index = 0;
-        else if (index >= 89)
+        } else if (index >= 89) {
             index = 88;
+        }
         *out++ = sample;
         word >>= 4;
     }

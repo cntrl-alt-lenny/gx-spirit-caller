@@ -12,10 +12,14 @@ void GsServerList_ReleaseString(GsServerList *list, char *text) {
     if (shared == 0) {
         Assert_Fail(gGsServerListValAssertText, gGsServerListFileName, 0, 0xf4);
     }
-    if (shared == 0) return;
+    if (shared == 0) {
+        return;
+    }
 
     *(volatile int *)&shared->refCount -= 1;
-    if (*(volatile int *)&shared->refCount != 0) return;
+    if (*(volatile int *)&shared->refCount != 0) {
+        return;
+    }
 
     GsHash_DeleteItem(GsServer_GetStringTable(list), key);
 }

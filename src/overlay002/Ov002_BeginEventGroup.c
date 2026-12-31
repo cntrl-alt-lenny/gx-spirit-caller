@@ -10,12 +10,16 @@
 
 void Ov002_BeginEventGroup(void) {
     unsigned short local;
-    if (gOv002_Chain.suppressEvents != 0) return;
+    if (gOv002_Chain.suppressEvents != 0) {
+        return;
+    }
     if (gOv002_Duel.linked == 0 ||
         gOv002_PlayerTypes[gOv002_Duel.turnPlayer] != 2) {
         int old = gOv002_Chain.eventDepth;
         gOv002_Chain.eventDepth = old + 1;
-        if (old != 0) return;
+        if (old != 0) {
+            return;
+        }
         gOv002_Chain.eventCount = 0;
         gOv002_Chain.awaitingReply = 0;
         gOv002_Chain.eventGroup++;

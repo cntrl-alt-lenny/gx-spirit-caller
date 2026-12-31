@@ -10,11 +10,13 @@ int Ov002_ShuffleClosedHand(int player)
     Ov002CardWord *pick;
     int off;
     int index;
-    if (Ov002_IsHandOpen(player) != 0)
+    if (Ov002_IsHandOpen(player) != 0) {
         return 0;
+    }
     i = gOv002_Duel.players[player & 1].handCount;
-    if (i == 0)
+    if (i == 0) {
         return 0;
+    }
     i--;
     if (i > 0) {
         last = &gOv002_Duel.players[player & 1].hand[i];

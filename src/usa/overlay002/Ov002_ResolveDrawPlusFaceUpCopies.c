@@ -9,8 +9,9 @@ int Ov002_ResolveDrawPlusFaceUpCopies(Ov002Effect *self) {
         gOv002_Chain.resolveValue = Ov002_CountFaceUpSlotMatches(self->player, 0x181e);
         return 0x7f;
     case 0x7f:
-        if (gOv002_Chain.resolveValue == 0)
+        if (gOv002_Chain.resolveValue == 0) {
             return 0;
+        }
         Ov002_QueueEffectDraw(self->player, 1);
         gOv002_Chain.resolveValue--;
         return 0x7f;

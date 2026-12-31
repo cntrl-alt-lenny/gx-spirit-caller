@@ -5,7 +5,9 @@
 struct FSArchive;
 
 int Archive_Unmount(void *self) {
-    if (FS_UnloadArchive(self) == 0) return 0;
+    if (FS_UnloadArchive(self) == 0) {
+        return 0;
+    }
     FS_ReleaseArchiveName(self);
     return 1;
 }

@@ -20,8 +20,12 @@ void DwcAp_ApplyDnsServers(DwcApWork *work) {
     }
     sum = page->dns1[0] + page->dns1[1];
     sum = page->dns1[2] + sum + page->dns1[3];
-    if (page->address[0] != 0) return;
-    if (sum == 0) return;
+    if (page->address[0] != 0) {
+        return;
+    }
+    if (sum == 0) {
+        return;
+    }
     first = DwcAp_ReadIpv4Address(page->dns1);
     second = DwcAp_ReadIpv4Address(page->dns2);
     SOC_SetResolverAddresses(&first, &second);

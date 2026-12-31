@@ -19,8 +19,9 @@ int Ov002_ResolveDestinyMirage(Ov002Effect *effect) {
         if (limit == 0) {
             return 0;
         }
-        if (limit >= Ov002_CountFreeMonsterZones(effect->player))
+        if (limit >= Ov002_CountFreeMonsterZones(effect->player)) {
             limit = Ov002_CountFreeMonsterZones(effect->player);
+        }
         Ov002_ShowPrompt(effect->player, MSG_SUMMON_MONSTERS);
         SUMMON_COUNT = limit;
         SUMMON_INDEX = 0;

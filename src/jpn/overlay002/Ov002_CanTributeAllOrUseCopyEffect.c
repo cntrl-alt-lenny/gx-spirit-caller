@@ -15,10 +15,12 @@ int Ov002_CanTributeAllOrUseCopyEffect(Ov002Effect *self, Ov002Effect *unusedPre
     int last;
 
     if (self->category == 2) {
-        if (Ov002_CanSpecialSummon(self->player) == 0)
+        if (Ov002_CanSpecialSummon(self->player) == 0) {
             return 0;
-        if (Ov002_CountInHand(self->player, self->id) == 0)
+        }
+        if (Ov002_CountInHand(self->player, self->id) == 0) {
             return 0;
+        }
 
         last = Ov002_CountTributableMonstersExcept(self->player, -1);
         if (last != 0) {

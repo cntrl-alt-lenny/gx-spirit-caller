@@ -4,7 +4,9 @@ void GsReport_EncryptBytes(unsigned char *key, int keylen, unsigned char *data, 
     unsigned char s[256];
     short n;
     unsigned char k, j, i;
-    for (n = 0; n < 256; n++) s[n] = n;
+    for (n = 0; n < 256; n++) {
+        s[n] = n;
+    }
     k = 0;
     j = 0;
     for (n = 0; n < 256; n++) {

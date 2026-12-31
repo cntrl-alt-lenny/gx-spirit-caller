@@ -13,8 +13,12 @@ int Ov002_ResolveCopyTargetCardId(Ov002Effect *self) {
     int value;
     int side;
     int slot;
-    if (self->copy != gOv002_Duel.players[player & 1].slots[row].card.index * 2 + gOv002_Duel.players[player & 1].slots[row].card.player) return 0;
-    if (gOv002_Duel.players[player & 1].slots[row].active == 0) return 0;
+    if (self->copy != gOv002_Duel.players[player & 1].slots[row].card.index * 2 + gOv002_Duel.players[player & 1].slots[row].card.player) {
+        return 0;
+    }
+    if (gOv002_Duel.players[player & 1].slots[row].active == 0) {
+        return 0;
+    }
     if (Ov002_IsTargetStillThere(self, 0, 0) != 0) {
         value = Ov002_GetTargetSlot(self, 0);
         side = (unsigned char)value;
@@ -24,7 +28,9 @@ int Ov002_ResolveCopyTargetCardId(Ov002Effect *self) {
                 Ov002_QueueRemoveSlotEffect(self->player, self->slot, 0xfb6, 1);
                 Ov002_QueueSetSlotCounter(self->player, self->slot, 0);
                 value = gOv002_Duel.players[side & 1].slots[slot].card.id;
-                if (self->id == value) value = Ov002_GetSlotCardId(side, slot);
+                if (self->id == value) {
+                    value = Ov002_GetSlotCardId(side, slot);
+                }
                 Ov002_QueueAddSlotEffect(self->player, self->slot, self->id, 2, (u16)value);
             }
         }

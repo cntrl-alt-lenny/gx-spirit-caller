@@ -37,7 +37,7 @@ const char *Runtime_ParseScanFormat(const char *input, ScanFormat *out) {
         f.width_set = 1;
     }
     modifier = 1;
-    switch(c) {
+    switch (c) {
     case 'h':
         f.length = 2;
         if (format[1] == 'h') {
@@ -52,41 +52,81 @@ const char *Runtime_ParseScanFormat(const char *input, ScanFormat *out) {
             c = *++format;
         }
         break;
-    case 'L': f.length = 9; break;
-    case 'j': f.length = 4; break;
-    case 'z': f.length = 5; break;
-    case 't': f.length = 6; break;
-    default: modifier = 0; break;
-    }
-    if (modifier) c = *++format;
-    f.conversion = c;
-    switch(c) {
-    case 'd': case 'i': case 'o': case 'u': case 'x': case 'X':
-        if (f.length == 9) f.conversion = 255;
+    case 'L':
+        f.length = 9;
         break;
-    case 'a': case 'A': case 'e': case 'E': case 'f': case 'F': case 'g': case 'G':
-        if (f.length == 1 || f.length == 2 || (unsigned char)(f.length + 252) <= 3) f.conversion = 255;
-        else if (f.length == 3) f.length = 8;
+    case 'j':
+        f.length = 4;
+        break;
+    case 'z':
+        f.length = 5;
+        break;
+    case 't':
+        f.length = 6;
+        break;
+    default:
+        modifier = 0;
+        break;
+    }
+    if (modifier) {
+        c = *++format;
+    }
+    f.conversion = c;
+    switch (c) {
+    case 'd':
+    case 'i':
+    case 'o':
+    case 'u':
+    case 'x':
+    case 'X':
+        if (f.length == 9) {
+            f.conversion = 255;
+        }
+        break;
+    case 'a':
+    case 'A':
+    case 'e':
+    case 'E':
+    case 'f':
+    case 'F':
+    case 'g':
+    case 'G':
+        if (f.length == 1 || f.length == 2 || (unsigned char)(f.length + 252) <= 3) {
+            f.conversion = 255;
+        } else if (f.length == 3) {
+            f.length = 8;
+        }
         break;
     case 'p':
         f.length = 3;
         f.conversion = 'x';
         break;
     case 'c':
-        if (f.length == 3) f.length = 10;
-        else if (f.length != 0) f.conversion = 255;
+        if (f.length == 3) {
+            f.length = 10;
+        } else if (f.length != 0) {
+            f.conversion = 255;
+        }
         break;
     case 's':
-        if (f.length == 3) f.length = 10;
-        else if (f.length != 0) f.conversion = 255;
+        if (f.length == 3) {
+            f.length = 10;
+        } else if (f.length != 0) {
+            f.conversion = 255;
+        }
         p = f.set;
-        for (i = 32; i > 0; --i) *p++ = 255;
+        for (i = 32; i > 0; --i) {
+            *p++ = 255;
+        }
         f.set[1] = 193;
         f.set[4] = 254;
         break;
     case '[':
-        if (f.length == 3) f.length = 10;
-        else if (f.length != 0) f.conversion = 255;
+        if (f.length == 3) {
+            f.length = 10;
+        } else if (f.length != 0) {
+            f.conversion = 255;
+        }
         c = *++format;
         invert = 0;
         if (c == '^') {
@@ -100,31 +140,32 @@ const char *Runtime_ParseScanFormat(const char *input, ScanFormat *out) {
         while (c != 0 && c != ']') {
             f.set[(unsigned char)c >> 3] |= 1 << (c & 7);
             if (format[1] == '-' && (end = format[2]) != 0 && end != ']') {
-                for (++c; c <= end; ++c) f.set[(unsigned char)c >> 3] |= 1 << (c & 7);
+                for (++c; c <= end; ++c) {
+                    f.set[(unsigned char)c >> 3] |= 1 << (c & 7);
+                }
                 c = *(format += 3);
-            } else c = *++format;
+            } else {
+                c = *++format;
+            }
         }
-        if (c == 0) f.conversion = 255;
-        else if (invert) {
+        if (c == 0) {
+            f.conversion = 255;
+        } else if (invert) {
             unsigned char *q = f.set;
             int n = 32;
-            do { int value = *q; --n; *q++ = ~value; } while (n > 0);
+            do {
+                int value = *q;
+                --n;
+                *q++ = ~value;
+            } while (n > 0);
         }
         break;
-    case 'n': break;
-    default: f.conversion = 255; break;
+    case 'n':
+        break;
+    default:
+        f.conversion = 255;
+        break;
     }
     *out = f;
     return format + 1;
 }
-
-
-
-
-
-
-
-
-
-
-

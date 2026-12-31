@@ -33,7 +33,9 @@ int DwcMatch_RecoverPeerFailure(int profileId) {
     work->memberCount = DWC_MATCH->peerCount;
     DWC_MATCH->requestProfileId = 0;
     if (isHostSide == 0) {
-        if (DWC_MATCH->matchType != DWC_MATCH_JOIN) DwcMatch_RestartPeerMatch();
+        if (DWC_MATCH->matchType != DWC_MATCH_JOIN) {
+            DwcMatch_RestartPeerMatch();
+        }
     } else if (DWC_MATCH->matchType == DWC_MATCH_ANYBODY) {
         DwcMatch_SetState(DWC_STATE_SEARCH);
         DWC_MATCH->queryWait = 2;
@@ -52,7 +54,9 @@ int DwcMatch_RecoverPeerFailure(int profileId) {
                 return 0;
             }
         }
-        if (DWC_MATCH->peerCount == 0) DwcMatch_CancelOrRestartMatch(2);
+        if (DWC_MATCH->peerCount == 0) {
+            DwcMatch_CancelOrRestartMatch(2);
+        }
     }
     return 1;
 }

@@ -16,7 +16,9 @@ int Ov002_ChooseDarkSpiritOfTheSilent(Ov002Effect *self, Ov002Effect *previous) 
         EFFECTS.choiceState++;
         return 0;
     case 1:
-        if (Ov002_CountFittingSlots(self) == 0) return 1;
+        if (Ov002_CountFittingSlots(self) == 0) {
+            return 1;
+        }
         Ov002_ShowFieldTargetPrompt(self, previous);
         Ov002_StartSlotSelection(self->player, self->id, (int)Ov002_EffectFitsSlot);
         EFFECTS.choiceState++;

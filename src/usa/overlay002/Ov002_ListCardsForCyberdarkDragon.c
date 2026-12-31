@@ -6,8 +6,9 @@ extern unsigned int Card_GetType(int id);
 
 void Ov002_ListCardsForCyberdarkDragon(int player, int unused1, int unused2) {
     unsigned int i = 0;
-    if (gOv002_Duel.players[player & 1].graveCount <= i)
+    if (gOv002_Duel.players[player & 1].graveCount <= i) {
         return;
+    }
     do {
         if (Card_GetType(gOv002_Duel.players[player & 1].grave[i].id) == 1) {
             Ov002_AddToCardList(player, GRAVE, i);

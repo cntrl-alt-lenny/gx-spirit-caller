@@ -65,7 +65,9 @@ int DwcMatch_StartPeerConnection(int clientIndex, unsigned int cookie, void *ser
                                              GsServer_GetAddress(server),
                                              GsServer_GetPort(server), local, 2);
             DWC_MATCH->resend.retries = 0;
-            if (sent != 0) return 2;
+            if (sent != 0) {
+                return 2;
+            }
             DWC_MATCH->nat.cookie = 0;
         }
         DWC_MATCH->nat.clientIndex = 0;

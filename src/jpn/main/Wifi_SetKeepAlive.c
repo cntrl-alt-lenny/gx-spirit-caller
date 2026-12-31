@@ -6,7 +6,9 @@ void Wifi_SetKeepAlive(WifiSession *session, int size, void *data) {
     WifiKeepAlive *keepAlive;
     unsigned long long tick;
 
-    if (Wifi_IsMatchConnected(session) != 0) return;
+    if (Wifi_IsMatchConnected(session) != 0) {
+        return;
+    }
     keepAlive = &session->keepAlive;
     tick = OS_GetTick();
     /* Two words through two pointers, as the original stores them. */

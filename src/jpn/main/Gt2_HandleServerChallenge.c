@@ -12,7 +12,9 @@ int Gt2_HandleServerChallenge(Gt2Connection *connection, void *data, int size) {
     if (connection->state != GT2_STATE_SENT_CHALLENGE) {
         return Gt2_CloseOnProtocolError(connection) != 0;
     }
-    if (size < 2 * GT2_CHALLENGE_SIZE) return Gt2_CloseOnProtocolError(connection) != 0;
+    if (size < 2 * GT2_CHALLENGE_SIZE) {
+        return Gt2_CloseOnProtocolError(connection) != 0;
+    }
     if (Gt2_CheckAuthReply(data, (const unsigned char *)connection->expectedResponse) == 0) {
         return Gt2_CloseOnProtocolError(connection) != 0;
     }

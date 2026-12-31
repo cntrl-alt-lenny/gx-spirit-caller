@@ -12,16 +12,18 @@ void Os_CancelAlarm(Alarm *a) {
         return;
     }
     next = a->next;
-    if (next == 0)
+    if (next == 0) {
         gOSi_AlarmQueue.tail = a->prev;
-    else
+    } else {
         next->prev = a->prev;
-    if (a->prev != 0)
+    }
+    if (a->prev != 0) {
         a->prev->next = next;
-    else {
+    } else {
         gOSi_AlarmQueue.head = next;
-        if (next != 0)
+        if (next != 0) {
             OSi_SetTimer(next);
+        }
     }
     a->handler = 0;
     a->period = 0;

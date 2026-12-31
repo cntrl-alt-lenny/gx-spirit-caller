@@ -13,8 +13,12 @@ void Ov002_QueueChangeCountersByEffect(int player, int slot, int amount, int eff
     u16 next;
     Ov002_QueueCommand((player != 0 ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_CHANGE_COUNTERS, slot,
             (short)amount, effectId);
-    if (effectId != 0x1a90) return;
-    if (count + amount > 0) return;
+    if (effectId != 0x1a90) {
+        return;
+    }
+    if (count + amount > 0) {
+        return;
+    }
     next = DUEL.players[player & 1].slots[slot].chain;
     while (next != 0) {
         Ov002Node *node = &DUEL.nodes[next];

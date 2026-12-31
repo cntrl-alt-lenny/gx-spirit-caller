@@ -12,7 +12,9 @@ int Gpi_HandleNewProfileReply(GpConnection **connection, GpOperation *operation,
     GpNewProfileReply *reply;
     int result;
 
-    if (Gpi_HandleServerError(connection, line, 1) != 0) return GP_SERVER_ERROR;
+    if (Gpi_HandleServerError(connection, line, 1) != 0) {
+        return GP_SERVER_ERROR;
+    }
     if (strncmp((unsigned char *)line, (unsigned char *)gGpiNewProfileReplyKey, 5) != 0) {
         Gpi_SetError(connection, GP_ERROR_UNEXPECTED_DATA, gGpiUnexpectedDataText);
         Gpi_QueueError(connection, GP_CONNECTION_FAILED, GP_FATAL);
@@ -34,7 +36,9 @@ int Gpi_HandleNewProfileReply(GpConnection **connection, GpOperation *operation,
         reply->profileId = profileId;
         reply->result = GP_NO_ERROR;
         result = Gpi_QueueCallback(connection, callback, reply, operation, CALLBACK_PLAIN);
-        if (result != 0) return result;
+        if (result != 0) {
+            return result;
+        }
     }
     Gpi_RemoveOperation(connection, operation);
     return GP_NO_ERROR;

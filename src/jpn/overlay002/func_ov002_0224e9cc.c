@@ -9,12 +9,14 @@ void Ov002_ListCardsForGraveBeasts(int player, int unused1, int unused2) {
     Ov002CardWord *c;
 
     i = 0;
-    if (gOv002_Duel.players[player & 1].graveCount <= i)
+    if (gOv002_Duel.players[player & 1].graveCount <= i) {
         return;
+    }
     c = gOv002_Duel.players[player & 1].grave;
     do {
-        if (Card_GetType(c->id) == 0xb)
+        if (Card_GetType(c->id) == 0xb) {
             Ov002_AddToCardList(player, GRAVE, i);
+        }
         i++;
         c++;
     } while (i < gOv002_Duel.players[player & 1].graveCount);

@@ -1,6 +1,6 @@
 #include "game/text.h"
 
-#define CHAR_ELLIPSIS 0x85      /* in Windows-1252 (guess) */
+#define CHAR_ELLIPSIS 0x85 /* in Windows-1252 (guess) */
 
 static inline int charWidth(u8 *widths, int ch) {
     return (widths[ch >> 1] >> ((ch & 1) << 2)) & 15;
@@ -9,7 +9,7 @@ static inline int charWidth(u8 *widths, int ch) {
 /* Test the whole word before wrapping. A colour change inside it does not
  * introduce a break. The width table stores two four-bit advances per byte. */
 void Text_LayoutSingleByte(TextState *ctx, const char *text, char *tiles, int x, int y, int size,
-    DrawGlyph draw) {
+                           DrawGlyph draw) {
     u8 *widths;
     const char *next;
     const char *end;
@@ -42,11 +42,21 @@ void Text_LayoutSingleByte(TextState *ctx, const char *text, char *tiles, int x,
     right = ctx->marginRight;
     bottom = ctx->marginBottom;
     switch (size) {
-    case 8: widths = (u8 *)gTextSettings.fonts[0][0]; break;
-    case 10: widths = (u8 *)gTextSettings.fonts[1][0]; break;
-    case 12: widths = (u8 *)gTextSettings.fonts[2][0]; break;
-    case 14: widths = (u8 *)gTextSettings.fonts[3][0]; break;
-    case 16: widths = (u8 *)gTextSettings.fonts[4][0]; break;
+    case 8:
+        widths = (u8 *)gTextSettings.fonts[0][0];
+        break;
+    case 10:
+        widths = (u8 *)gTextSettings.fonts[1][0];
+        break;
+    case 12:
+        widths = (u8 *)gTextSettings.fonts[2][0];
+        break;
+    case 14:
+        widths = (u8 *)gTextSettings.fonts[3][0];
+        break;
+    case 16:
+        widths = (u8 *)gTextSettings.fonts[4][0];
+        break;
     }
     ctx->rest = 0;
     ctx->full = 0;
@@ -90,23 +100,47 @@ void Text_LayoutSingleByte(TextState *ctx, const char *text, char *tiles, int x,
             }
         }
         switch (c) {
-        case ',': case '-': case '.': case '/': case CHAR_ELLIPSIS: end = next; break;
+        case ',':
+        case '-':
+        case '.':
+        case '/':
+        case CHAR_ELLIPSIS:
+            end = next;
+            break;
         }
         if (end == 0) {
             do {
                 switch ((u8)*next) {
-                case ',': case '-': case '.': case '/': case CHAR_ELLIPSIS:
+                case ',':
+                case '-':
+                case '.':
+                case '/':
+                case CHAR_ELLIPSIS:
                     next++;
                     end = next;
                     break;
                 case ' ':
                     switch ((u8)next[1]) {
-                    case '!': case ':': case ';': case '?': next += 2; break;
-                    default: end = next; break;
+                    case '!':
+                    case ':':
+                    case ';':
+                    case '?':
+                        next += 2;
+                        break;
+                    default:
+                        end = next;
+                        break;
                     }
                     break;
-                case 0: case '\n': case '(': case '@': end = next; break;
-                default: next++; break;
+                case 0:
+                case '\n':
+                case '(':
+                case '@':
+                    end = next;
+                    break;
+                default:
+                    next++;
+                    break;
                 }
             } while (end == 0);
         }
@@ -132,23 +166,39 @@ void Text_LayoutSingleByte(TextState *ctx, const char *text, char *tiles, int x,
 
             while (scan != 0 && (c = (u8)*scan) != 0) {
                 switch (c) {
-                case ',': case '-': case '.': case '/': case CHAR_ELLIPSIS:
+                case ',':
+                case '-':
+                case '.':
+                case '/':
+                case CHAR_ELLIPSIS:
                     wordWidth += advance ? advance : charWidth(widths, c);
                     scan = 0;
                     break;
                 case ' ':
                     switch ((u8)scan[1]) {
-                    case '!': case ':': case ';': case '?':
-                        wordWidth += ctx->useSpaceWidth ? (u32)ctx->space :
-                            advance ? advance : size >> 1;
+                    case '!':
+                    case ':':
+                    case ';':
+                    case '?':
+                        wordWidth += ctx->useSpaceWidth ? (u32)ctx->space
+                                     : advance          ? advance
+                                                        : size >> 1;
                         wordWidth += advance ? advance : charWidth(widths, *(const u8 *)(scan + 1));
                         scan += 2;
                         break;
-                    default: scan = 0; break;
+                    default:
+                        scan = 0;
+                        break;
                     }
                     break;
-                case '@': scan += 2; break;
-                case 0: case '\n': case '(': scan = 0; break;
+                case '@':
+                    scan += 2;
+                    break;
+                case 0:
+                case '\n':
+                case '(':
+                    scan = 0;
+                    break;
                 default:
                     wordWidth += advance ? advance : charWidth(widths, c);
                     scan++;

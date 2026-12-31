@@ -5,7 +5,9 @@
 
 int DwcMatch_RequestCancellation(void){
     int r = DwcMatch_CanCancelMatch();
-    if (!r) return 0;
+    if (!r) {
+        return 0;
+    }
     DwcMatch_CancelMatch();
     return 1;
 }

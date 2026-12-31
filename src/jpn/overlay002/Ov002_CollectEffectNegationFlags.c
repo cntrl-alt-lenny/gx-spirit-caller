@@ -35,8 +35,12 @@ void Ov002_CollectEffectNegationFlags(struct NegationFlags *state) {
     state->defenceMonstersNegated = Ov002_SlotHasEffect(0, PLAYER_EFFECTS, GORGON_S_EYE);
     if (Ov002_CountActiveCards(SKILL_DRAIN)) {
         int serial = Ov002_GetLowestActiveSerial(SKILL_DRAIN);
-        if (!state->monsterEffectsNegated[0]) state->monsterEffectsNegated[0] = serial;
-        if (!state->monsterEffectsNegated[1]) state->monsterEffectsNegated[1] = serial;
+        if (!state->monsterEffectsNegated[0]) {
+            state->monsterEffectsNegated[0] = serial;
+        }
+        if (!state->monsterEffectsNegated[1]) {
+            state->monsterEffectsNegated[1] = serial;
+        }
     }
     minimum = 0;
     for (player = 0, offset = 0; player < 2; player++, offset += 16) {
@@ -70,7 +74,9 @@ void Ov002_CollectEffectNegationFlags(struct NegationFlags *state) {
         char *row2;
         int player2;
         for (player2 = 0, offset2 = 0; player2 < 2; player2++, offset2 += 16) {
-            if (state->monsterEffectsNegated[player2]) continue;
+            if (state->monsterEffectsNegated[player2]) {
+                continue;
+            }
             row2 = ROW_BYTES(player2);
             other = 1 - player2;
             for (slot = 0; slot <= LAST_MONSTER_SLOT; row2 += sizeof(Ov002Slot), slot++) {
@@ -118,11 +124,17 @@ void Ov002_CollectEffectNegationFlags(struct NegationFlags *state) {
             }
         }
     }
-    if (state->continuousTrapsNegated) return;
+    if (state->continuousTrapsNegated) {
+        return;
+    }
     for (player = 0; player < 2; player++) {
         if (!state->trapsNegated[player] && Ov002_CountFaceUpCardsOf(player, ROYAL_DECREE)) {
-            if (!state->trapsNegated[0]) state->trapsNegated[0] = 2;
-            if (!state->trapsNegated[1]) state->trapsNegated[1] = 2;
+            if (!state->trapsNegated[0]) {
+                state->trapsNegated[0] = 2;
+            }
+            if (!state->trapsNegated[1]) {
+                state->trapsNegated[1] = 2;
+            }
         }
     }
     for (player = 0; player < 2; player++) {
@@ -135,8 +147,12 @@ void Ov002_CollectEffectNegationFlags(struct NegationFlags *state) {
                 state->spellsNegated[1] = 1;
                 state->spellsNegated[0] = 1;
             }
-            if (Ov002_CountFaceUpCardsOf(player, THE_EMPEROR_S_HOLIDAY)) state->equipsNegated = 1;
-            if (Ov002_CountFaceUpCardsOf(player, ROYAL_COMMAND)) state->flipEffectsNegated = 1;
+            if (Ov002_CountFaceUpCardsOf(player, THE_EMPEROR_S_HOLIDAY)) {
+                state->equipsNegated = 1;
+            }
+            if (Ov002_CountFaceUpCardsOf(player, ROYAL_COMMAND)) {
+                state->flipEffectsNegated = 1;
+            }
         }
     }
 }

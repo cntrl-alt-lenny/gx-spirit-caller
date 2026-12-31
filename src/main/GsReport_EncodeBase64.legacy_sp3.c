@@ -7,8 +7,11 @@ void GsReport_EncodeBase64(unsigned char *src, int len, unsigned char *dst) {
     unsigned char out[4];
     while (i < len) {
         for (j = 0; j <= 2; j++) {
-            if (i < len) in[j] = *src++;
-            else in[j] = 0;
+            if (i < len) {
+                in[j] = *src++;
+            } else {
+                in[j] = 0;
+            }
             i++;
         }
         out[0] = in[0] >> 2;

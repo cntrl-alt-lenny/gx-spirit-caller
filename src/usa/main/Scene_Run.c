@@ -32,7 +32,9 @@ int Scene_Run(void) {
                 gSharedState.unk044 = 0;
                 gSharedState.goalDuelist = 0;
                 break;
-            case 6: Scene_LeaveMapOrRoom(); break;
+            case 6:
+                Scene_LeaveMapOrRoom();
+                break;
             case 4:
                 if (Scene_LeaveMapOrRoom() != 0) {
                     Scene_StartNext();
@@ -44,18 +46,42 @@ int Scene_Run(void) {
                     shared->mode = Scene_Pop() - 1;
                 }
                 break;
-            case 10: shared->mode = Scene_Pop() - 1; break;
-            case 12: shared->mode = Scene_Pop() - 1; break;
-            case 14: shared->mode = Scene_Pop() - 1; break;
-            case 16: shared->mode = Scene_Pop() - 1; break;
-            case 18: shared->mode = Scene_Pop() - 1; break;
-            case 20: shared->mode = Scene_Pop() - 1; break;
-            case 22: shared->mode = Scene_Pop() - 1; break;
-            case 24: shared->mode = Scene_Pop() - 1; break;
-            case 26: shared->mode = Scene_Pop() - 1; break;
-            case 28: shared->mode = Scene_Pop() - 1; break;
-            case 30: shared->mode = Scene_Pop() - 1; break;
-            case 32: shared->mode = Scene_Pop() - 1; break;
+            case 10:
+                shared->mode = Scene_Pop() - 1;
+                break;
+            case 12:
+                shared->mode = Scene_Pop() - 1;
+                break;
+            case 14:
+                shared->mode = Scene_Pop() - 1;
+                break;
+            case 16:
+                shared->mode = Scene_Pop() - 1;
+                break;
+            case 18:
+                shared->mode = Scene_Pop() - 1;
+                break;
+            case 20:
+                shared->mode = Scene_Pop() - 1;
+                break;
+            case 22:
+                shared->mode = Scene_Pop() - 1;
+                break;
+            case 24:
+                shared->mode = Scene_Pop() - 1;
+                break;
+            case 26:
+                shared->mode = Scene_Pop() - 1;
+                break;
+            case 28:
+                shared->mode = Scene_Pop() - 1;
+                break;
+            case 30:
+                shared->mode = Scene_Pop() - 1;
+                break;
+            case 32:
+                shared->mode = Scene_Pop() - 1;
+                break;
             case 34:
                 PlayerTitle_Unlock(0x21);
                 SysWork_SetGameCleared(1);
@@ -68,19 +94,37 @@ int Scene_Run(void) {
                 Scene_Push();
                 shared->mode = 37;
                 break;
-            case 38: Scene_Reset(); break;
-            case 36: Scene_Reset(); break;
-            case 42: shared->mode = Scene_Pop() - 1; break;
-            case 46: shared->mode = Scene_Pop() - 1; break;
+            case 38:
+                Scene_Reset();
+                break;
+            case 36:
+                Scene_Reset();
+                break;
+            case 42:
+                shared->mode = Scene_Pop() - 1;
+                break;
+            case 46:
+                shared->mode = Scene_Pop() - 1;
+                break;
             case 44:
                 SysWork_AddShipAndRarePoints(gSharedState.result);
                 shared->mode = Scene_Pop() - 1;
                 break;
-            case 48: shared->mode = Scene_Pop() - 1; break;
-            case 50: shared->mode = Scene_Pop() - 1; break;
-            case 52: shared->mode = Scene_Pop() - 1; break;
-            case 54: shared->mode = Scene_Pop() - 1; break;
-            case 56: shared->mode = Scene_Pop() - 1; break;
+            case 48:
+                shared->mode = Scene_Pop() - 1;
+                break;
+            case 50:
+                shared->mode = Scene_Pop() - 1;
+                break;
+            case 52:
+                shared->mode = Scene_Pop() - 1;
+                break;
+            case 54:
+                shared->mode = Scene_Pop() - 1;
+                break;
+            case 56:
+                shared->mode = Scene_Pop() - 1;
+                break;
             }
             Scene_StartNext();
         }

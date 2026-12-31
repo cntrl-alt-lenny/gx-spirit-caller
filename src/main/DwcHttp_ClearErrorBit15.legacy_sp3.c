@@ -3,6 +3,8 @@
 #include "game/dwc_http.h"
 
 unsigned int DwcHttp_ClearErrorBit15(unsigned int errors, void *context, int certIndex) {
-    if (errors & 0x8000) errors &= ~0x8000;
+    if (errors & 0x8000) {
+        errors &= ~0x8000;
+    }
     return errors;
 }

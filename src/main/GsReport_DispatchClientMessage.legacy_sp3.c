@@ -24,10 +24,14 @@ void GsReport_DispatchClientMessage(GsReport *report, unsigned char *data, int s
     }
     if (match) {
         __memcpy(&cookie, data + 6, 4);
-        if (report->natRequested == 0) return;
+        if (report->natRequested == 0) {
+            return;
+        }
         report->natRequested(SWAP_BYTES_32(cookie), report->user);
     } else {
-        if (report->received == 0) return;
+        if (report->received == 0) {
+            return;
+        }
         report->received(data, size, report->user);
     }
 }

@@ -11,8 +11,9 @@ int Ov002_FindInDeckByName(int player, int id) {
     for (i = 0; i < count; i++) {
         Ov002CardWord *deck = (Ov002CardWord *)((char *)&DUEL + offset + 0x260);
         Ov002Player *row = (Ov002Player *)((char *)&DUEL + offset);
-        if (Card_HasSameName(deck[i].id, id) != 0)
+        if (Card_HasSameName(deck[i].id, id) != 0) {
             return i;
+        }
         count = row->deckCount;
     }
     return -1;

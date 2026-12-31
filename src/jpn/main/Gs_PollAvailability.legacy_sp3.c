@@ -19,9 +19,13 @@ int Gs_PollAvailability(void) {
         int len = Gs_ReceiveDatagram(gGsAvailabilityCheck.socket, name, 0x40, 0, &hdr.address, &size);
         if (Gs_ParseAvailabilityReply(name, len, hdr.bytes, &flags) == 0) {
             Gs_CloseSocket(gGsAvailabilityCheck.socket);
-            if (flags & 1) gGsServiceStatus = 2;
-            else if (flags & 2) gGsServiceStatus = 3;
-            else gGsServiceStatus = 1;
+            if (flags & 1) {
+                gGsServiceStatus = 2;
+            } else if (flags & 2) {
+                gGsServiceStatus = 3;
+            } else {
+                gGsServiceStatus = 1;
+            }
             return gGsServiceStatus;
         }
     }

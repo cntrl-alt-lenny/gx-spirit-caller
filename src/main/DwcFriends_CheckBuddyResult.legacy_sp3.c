@@ -3,7 +3,9 @@
 int DwcFriends_CheckBuddyResult(int result) {
     int type;
     int code;
-    if (result == 0) return 0;
+    if (result == 0) {
+        return 0;
+    }
     switch (result) {
     case 1:
         type = 9;

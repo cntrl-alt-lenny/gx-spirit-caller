@@ -7,7 +7,9 @@ int Ov002_StartAxeOfDespair(Ov002Effect *self, Ov002Effect *arg) {
     switch (gOv002_Chain.startState) {
     default: {
         int result = Ov002_StartOptionalActivation(self, arg);
-        if (result != 1) return result;
+        if (result != 1) {
+            return result;
+        }
         gOv002_Chain.startState = 10;
         return 0;
     }

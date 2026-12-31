@@ -11,10 +11,18 @@ extern void Assert_Fail(const char *expr, const char *file, const char *func, in
 int Gpi_FillInputBuffer(int *ctx, int sock, GpBuffer *buf, int *out, int *done, char *name) {
     char *data;
     int used, size, count, total, ended;
-    if (sock == -1) Assert_Fail(gGpiSocketValidAssertText, gGpiBufferFileName, 0, 0x150);
-    if (!buf) Assert_Fail(gGpiInputBufferAssertText, gGpiBufferFileName, 0, 0x151);
-    if (!out) Assert_Fail(gGpiBytesReadAssertText, gGpiBufferFileName, 0, 0x152);
-    if (!done) Assert_Fail(gGpiConnClosedAssertText, gGpiBufferFileName, 0, 0x153);
+    if (sock == -1) {
+        Assert_Fail(gGpiSocketValidAssertText, gGpiBufferFileName, 0, 0x150);
+    }
+    if (!buf) {
+        Assert_Fail(gGpiInputBufferAssertText, gGpiBufferFileName, 0, 0x151);
+    }
+    if (!out) {
+        Assert_Fail(gGpiBytesReadAssertText, gGpiBufferFileName, 0, 0x152);
+    }
+    if (!done) {
+        Assert_Fail(gGpiConnClosedAssertText, gGpiBufferFileName, 0, 0x153);
+    }
     data = buf->buffer;
     used = buf->len;
     size = buf->capacity;
@@ -45,7 +53,9 @@ int Gpi_FillInputBuffer(int *ctx, int sock, GpBuffer *buf, int *out, int *done, 
         }
         data[used] = 0;
     } while (count != -1 && !ended && total < 0x20000);
-    if (total != 0) Gpi_IgnoreDebugMessage((int)ctx, (int)gGpiReceiveTotalLogFormat, name, total);
+    if (total != 0) {
+        Gpi_IgnoreDebugMessage((int)ctx, (int)gGpiReceiveTotalLogFormat, name, total);
+    }
     buf->buffer = data;
     buf->len = used;
     buf->capacity = size;

@@ -11,10 +11,18 @@ void DwcMatch_PollPeerTimers(void) {
     unsigned int pollCount;
     int i;
 
-    if (gDwcMatchTimer == 0) return;
-    if (gDwcMatchTimer->isEnabled == 0) return;
-    if (DWC_MATCH->matchType == DWC_MATCH_HOST) return;
-    if (DWC_MATCH->matchType == DWC_MATCH_JOIN) return;
+    if (gDwcMatchTimer == 0) {
+        return;
+    }
+    if (gDwcMatchTimer->isEnabled == 0) {
+        return;
+    }
+    if (DWC_MATCH->matchType == DWC_MATCH_HOST) {
+        return;
+    }
+    if (DWC_MATCH->matchType == DWC_MATCH_JOIN) {
+        return;
+    }
     if (DWC_MATCH->state == DWC_STATE_POLL_TIMEOUT) {
         mask = DwcMatch_GetPeerMask(0);
         timeout = gDwcMatchTimer;
@@ -64,19 +72,29 @@ void DwcMatch_PollPeerTimers(void) {
         gDwcMatchTimer->pollCount++;
         return;
     }
-    if (DWC_MATCH->state != DWC_STATE_RESERVE && DWC_MATCH->state != DWC_STATE_SEARCH) return;
+    if (DWC_MATCH->state != DWC_STATE_RESERVE && DWC_MATCH->state != DWC_STATE_SEARCH) {
+        return;
+    }
     timeout = gDwcMatchTimer;
-    if (DWC_MATCH->peerCount < timeout->minPlayers - 1) return;
+    if (DWC_MATCH->peerCount < timeout->minPlayers - 1) {
+        return;
+    }
     if (timeout->pollCount == 0 &&
         (timeout = *(DwcMatchTimeout **)&gDwcMatchTimer,
          DWC_TICKS_TO_MSEC(OS_GetTick() - timeout->startTick) >= timeout->timeout)) {
     } else {
-        if (timeout->pollCount == 0) return;
+        if (timeout->pollCount == 0) {
+            return;
+        }
         timeout = gDwcMatchTimer;
-        if (DWC_TICKS_TO_MSEC(OS_GetTick() - timeout->pollTick) < (timeout->timeout >> 2)) return;
+        if (DWC_TICKS_TO_MSEC(OS_GetTick() - timeout->pollTick) < (timeout->timeout >> 2)) {
+            return;
+        }
     }
     if (DWC_MATCH->requestProfileId != 0) {
-        if (DwcMatch_CheckCommandResult(DwcMatch_CancelPeerRequest(DWC_MATCH->requestProfileId))) return;
+        if (DwcMatch_CheckCommandResult(DwcMatch_CancelPeerRequest(DWC_MATCH->requestProfileId))) {
+            return;
+        }
     }
     DwcMatch_SetState(DWC_STATE_POLL_TIMEOUT);
     for (i = 1; i <= DWC_MATCH->peerCount; i++) {

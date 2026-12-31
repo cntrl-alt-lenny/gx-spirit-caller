@@ -1,10 +1,14 @@
 #include "game/server_browser.h"
 
 void GsServerList_Disconnect(GsServerList *list) {
-    if (list->inBuffer != 0) GsMem_Free(list->inBuffer);
+    if (list->inBuffer != 0) {
+        GsMem_Free(list->inBuffer);
+    }
     list->inBuffer = 0;
     list->inBufferLength = 0;
-    if (list->socket != -1) Gs_CloseSocket(list->socket);
+    if (list->socket != -1) {
+        Gs_CloseSocket(list->socket);
+    }
     list->socket = -1;
     list->state = GS_LIST_DISCONNECTED;
     GsServerList_FreeKeyTable(list);

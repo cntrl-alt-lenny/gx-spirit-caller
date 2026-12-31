@@ -12,7 +12,10 @@ typedef unsigned int u32;
 #include "game/ov002_areas.h"
 
 union MenuSprite {
-    struct { u32 attr; u16 tile, pad; };
+    struct {
+        u32 attr;
+        u16 tile, pad;
+    };
     u32 raw[2];
 };
 
@@ -38,7 +41,9 @@ Ov002Dialog gOv002_Dialog;
 static inline void setPosition(MenuSprite *s, int x, int y) {
     s->attr = (s->attr & 0xfe00ff00) | (y & 255) | ((u32)(x & 511) << 16);
 }
-static inline void setTile(MenuSprite *s, int offset) { s->tile = (s->tile & ~0x3ff) | (offset / 128); }
+static inline void setTile(MenuSprite *s, int offset) {
+    s->tile = (s->tile & ~0x3ff) | (offset / 128);
+}
 static inline void setAttr(MenuSprite *s, int x, int y, u32 attr) {
     s->attr = attr | (y & 255) | ((u32)(x & 511) << 16);
 }
@@ -46,8 +51,9 @@ static inline void setSprite(MenuSprite *s, int x, int y, u32 attr, int palette,
     s->attr = attr | (y & 255) | ((u32)(x & 511) << 16);
     s->tile = palette | (offset / 128);
 }
-static inline void drawSprite(MenuSprite *s) { NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, s,
-        1); }
+static inline void drawSprite(MenuSprite *s) {
+    NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, s, 1);
+}
 
 /* Draw the knob and the two arrows. */
 void Slider::draw() {
@@ -114,20 +120,20 @@ extern "C" void Ov002_DrawCardListStrip(Ov002Dialog *menu) {
     s.tile = 0;
     count = Ov002_GetCardListCount() > 6 ? 6 : Ov002_GetCardListCount();
     for (a = 0; a < count; a++) {
-        Ov002Point pos = Ov002_GetDialogChoicePosition(menu,a);
+        Ov002Point pos = Ov002_GetDialogChoicePosition(menu, a);
         int index, y, id, flags, special, area;
         index = menu->scroll + a;
         y = pos.y + Ov002_GetDialogTop(menu);
-        id = Ov002_GetDisplayedListCardId(menu,index);
-        flags = Ov002_GetDisplayedListCardFlags(menu,index);
+        id = Ov002_GetDisplayedListCardId(menu, index);
+        flags = Ov002_GetDisplayedListCardFlags(menu, index);
         special = (flags & 0x8000) != 0;
-        area = Ov002_GetDisplayedListCardArea(menu,index);
+        area = Ov002_GetDisplayedListCardArea(menu, index);
         /* selection order, digit by digit from the right */
         if ((Ov002_GetListSelectionLimit() > 1 || menu->mode == -72) &&
-                Ov002_GetDisplayedListSelectionOrder(menu,index)) {
+            Ov002_GetDisplayedListSelectionOrder(menu, index)) {
             MenuSprite n;
             int x = pos.x + 2;
-            int value = Ov002_GetDisplayedListSelectionOrder(menu,index) % 100;
+            int value = Ov002_GetDisplayedListSelectionOrder(menu, index) % 100;
             int ny = y + 5;
             setSprite(&n, pos.x + 2, ny, 0x400, 0x5000, 0x3600 + ((value % 10) << 7));
             drawSprite(&n);
@@ -150,11 +156,19 @@ extern "C" void Ov002_DrawCardListStrip(Ov002Dialog *menu) {
             h.tile = 0xb000;
             drawSprite(&h);
             if (special) {
-                colour[0] = 31; colour[1] = 24; colour[2] = 28;
-                colour[3] = 31; colour[4] = 3; colour[5] = 18;
+                colour[0] = 31;
+                colour[1] = 24;
+                colour[2] = 28;
+                colour[3] = 31;
+                colour[4] = 3;
+                colour[5] = 18;
             } else {
-                colour[0] = 0; colour[1] = 31; colour[2] = 30;
-                colour[3] = 0; colour[4] = 14; colour[5] = 31;
+                colour[0] = 0;
+                colour[1] = 31;
+                colour[2] = 30;
+                colour[3] = 0;
+                colour[4] = 14;
+                colour[5] = 31;
             }
             if (menu->cursor == 0) {
                 int delta = (gSharedState.frame & 31) - 8;
@@ -170,28 +184,32 @@ extern "C" void Ov002_DrawCardListStrip(Ov002Dialog *menu) {
             *(u16 *)0x0500077c = colour[3] | (colour[4] << 5) | (colour[5] << 10);
         }
         setPosition(&s, pos.x - 16, y - 16);
-        s.tile = (s.tile & ~0x3ff) | ((u32)Ov002_AcquireSmallCardTiles(&gOv002_SmallCardCache,
-                id) >>
-                7);
+        s.tile = (s.tile & ~0x3ff) |
+                 ((u32)Ov002_AcquireSmallCardTiles(&gOv002_SmallCardCache, id) >> 7);
         drawSprite(&s);
         /* the property the list is sorted by */
         {
             int by = y + 15;
             MenuSprite b;
             switch (menu->sort) {
-            case 0: case 1: case 5:
+            case 0:
+            case 1:
+            case 5:
                 b.attr = 0x80006400 | (by & 255) | ((u32)((pos.x - 16) & 511) << 16);
                 b.tile = 0x6000 | ((0xde80 + a * 512) / 128);
                 drawSprite(&b);
                 break;
-            case 2: case 3: case 4:
+            case 2:
+            case 3:
+            case 4:
                 if (Card_IsMonster(id)) {
                     b.attr = 0x80006400 | (by & 255) | ((u32)((pos.x - 16) & 511) << 16);
                     b.tile = 0x1000 | ((0xde80 + a * 512) / 128);
                     drawSprite(&b);
                 }
                 break;
-            case 6: case 7:
+            case 6:
+            case 7:
                 setSprite(&b, pos.x - 8, by, 0x40002400, 0x1000, 0);
                 if (menu->sort == 6) {
                     if (Card_GetAttribute(id)) {

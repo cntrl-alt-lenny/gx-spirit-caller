@@ -7,13 +7,17 @@ int Gt2_HandleIncomingAuth(Gt2Connection *connection, char *data, int size) {
     if (connection->state != GT2_STATE_WAIT_RESPONSE) {
         return Gt2_CloseOnProtocolError(connection) != 0;
     }
-    if (size < GT2_CHALLENGE_SIZE) return Gt2_CloseOnProtocolError(connection) != 0;
+    if (size < GT2_CHALLENGE_SIZE) {
+        return Gt2_CloseOnProtocolError(connection) != 0;
+    }
     if (Gt2_CheckAuthReply((const unsigned char *)data,
                            (const unsigned char *)connection->expectedResponse) == 0) {
         return Gt2_CloseOnProtocolError(connection) != 0;
     }
     if (connection->socket->connectAttempt == 0) {
-        if (Gt2_NotifyPeerOfDisconnect(connection) == 0) return 0;
+        if (Gt2_NotifyPeerOfDisconnect(connection) == 0) {
+            return 0;
+        }
         Gt2_MarkConnectionClosed(connection);
         return 1;
     }

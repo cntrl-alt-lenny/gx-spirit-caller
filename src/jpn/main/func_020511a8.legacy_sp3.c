@@ -24,11 +24,19 @@ void DwcMatch_StartFriendJoin(int profileId, DwcMatchedCallback callback, void *
             DwcMatch_HandleBrowserEvent, 0);
     }
     if (DWC_MATCH->browser == 0) {
-        if (DwcMatch_CheckBrowserResult(5) != 0) return;
+        if (DwcMatch_CheckBrowserResult(5) != 0) {
+            return;
+        }
     }
-    if (DwcMatch_CheckGpResult(DwcFriends_SetPresence(5, gDwcEmptyStatusText, 0)) != 0) return;
+    if (DwcMatch_CheckGpResult(DwcFriends_SetPresence(5, gDwcEmptyStatusText, 0)) != 0) {
+        return;
+    }
     if (DWC_MATCH->report == 0) {
-        if (DwcMatch_InitServerReporting(DWC_MATCH->ownProfileId) != 0) return;
+        if (DwcMatch_InitServerReporting(DWC_MATCH->ownProfileId) != 0) {
+            return;
+        }
     }
-    if (DwcMatch_CheckCommandResult(DwcMatch_RequestMatch(DWC_MATCH->profileIds[0], 0)) != 0) return;
+    if (DwcMatch_CheckCommandResult(DwcMatch_RequestMatch(DWC_MATCH->profileIds[0], 0)) != 0) {
+        return;
+    }
 }

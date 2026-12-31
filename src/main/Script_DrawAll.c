@@ -20,12 +20,24 @@ int Script_DrawAll(ScriptPlayer *player) {
                 entry = script->entries;
                 do {
                     switch (entry->type) {
-                    case 1: Script_ApplyCamera(entry->object); break;
-                    case 2: Script_ApplyLights(entry->object); break;
-                    case 3: Script_DrawModel(entry->object); break;
-                    case 4: Script_DrawBackground(entry->object); break;
-                    case 5: Script_DrawSprite(entry->object); break;
-                    case 6: Script_ApplyEffect(entry->object); break;
+                    case 1:
+                        Script_ApplyCamera(entry->object);
+                        break;
+                    case 2:
+                        Script_ApplyLights(entry->object);
+                        break;
+                    case 3:
+                        Script_DrawModel(entry->object);
+                        break;
+                    case 4:
+                        Script_DrawBackground(entry->object);
+                        break;
+                    case 5:
+                        Script_DrawSprite(entry->object);
+                        break;
+                    case 6:
+                        Script_ApplyEffect(entry->object);
+                        break;
                     }
                     i++;
                     entry++;

@@ -7,7 +7,11 @@
 #include "ov002_core.h"
 
 int Ov002_ChooseFlint(Ov002Effect *self, Ov002Effect *b) {
-    if (Ov002_FindFreeSpellZone(self->player) == -1) return -1;
-    if (Ov002_CountFittingSlots(self) == 0) return -1;
+    if (Ov002_FindFreeSpellZone(self->player) == -1) {
+        return -1;
+    }
+    if (Ov002_CountFittingSlots(self) == 0) {
+        return -1;
+    }
     return Ov002_ChooseFieldTarget(self, b);
 }

@@ -14,12 +14,14 @@ int Ov002_FitsSlotTributeDoll(Ov002Effect *obj, int side, int state)
 {
     int owner;
 
-    if (obj->event == EVENT_USE_SPELL_TRAP_TABLE)
+    if (obj->event == EVENT_USE_SPELL_TRAP_TABLE) {
         return 1;
+    }
 
     owner = obj->player;
-    if (Ov002_CanTribute(owner, side, state) == 0)
+    if (Ov002_CanTribute(owner, side, state) == 0) {
         return 0;
+    }
 
     if (Ov002_CountFreeMonsterZones(obj->player) == 0) {
         if (obj->player != side) {

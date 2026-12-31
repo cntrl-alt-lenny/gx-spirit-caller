@@ -19,8 +19,9 @@ int Ov002_GetFusionMaterialRequirement(int key, int idx)
         break;
     }
     e = Ov002_FindFusionRecipe(key);
-    if (e == 0)
+    if (e == 0) {
         return 0;
+    }
     switch (idx) {
     case 0: return e->materials[0];
     case 1: return e->materials[1];

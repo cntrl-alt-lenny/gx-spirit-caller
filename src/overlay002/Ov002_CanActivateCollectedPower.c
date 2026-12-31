@@ -9,7 +9,9 @@ int Ov002_CanActivateCollectedPower(void) {
         slot = 5;
         entry = &gOv002_Duel.players[side & 1].slots[5];
         do {
-            if (Ov002_IsEquipCardAt(side, slot, entry->card.id)) return 1;
+            if (Ov002_IsEquipCardAt(side, slot, entry->card.id)) {
+                return 1;
+            }
             slot++;
             entry++;
         } while (slot < FIELD_SLOT);

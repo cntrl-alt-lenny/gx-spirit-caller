@@ -11,6 +11,8 @@
 #include "game/sound_state.h"
 
 void Sound_SetPauseState(SoundEntry *p, unsigned char b, unsigned char c) {
-    if (p->nextPauseState != 0) p->nextPauseState = c;
+    if (p->nextPauseState != 0) {
+        p->nextPauseState = c;
+    }
     p->pauseState = b;
 }

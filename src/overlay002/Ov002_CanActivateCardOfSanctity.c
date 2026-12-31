@@ -10,7 +10,9 @@ int Ov002_CanActivateCardOfSanctity(Ov002Effect *effect) {
     Ov002Slot *slot;
     int offset;
     int player = effect->player;
-    if (DUEL.players[player & 1].deckCount < 2) return 0;
+    if (DUEL.players[player & 1].deckCount < 2) {
+        return 0;
+    }
     if (effect->event != EVENT_USE_SPELL_TRAP_TABLE) {
         slot = DUEL.players[player & 1].slots;
         for (i = 0, offset = 0, base = (u32)slot; i <= FIELD_SLOT;

@@ -6,8 +6,12 @@
  * categories: the source slot must hold a trap monster. */
 int Ov002_CanActivateEnemyMainPhaseTrapMonster(Ov002Effect *effect, Ov002Effect *context) {
     if (effect->category == 0) {
-        if (TURN.turnPlayer != 1 - effect->player) return 0;
-        if (TURN.phase != MAIN_PHASE_1 && TURN.phase != MAIN_PHASE_2) return 0;
+        if (TURN.turnPlayer != 1 - effect->player) {
+            return 0;
+        }
+        if (TURN.phase != MAIN_PHASE_1 && TURN.phase != MAIN_PHASE_2) {
+            return 0;
+        }
         return Ov002_CanActivateSummonTrapMonster(effect, context);
     }
     return Ov002_IsTrapMonster(effect->player, effect->slot) != 0;

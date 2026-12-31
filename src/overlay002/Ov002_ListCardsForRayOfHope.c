@@ -12,8 +12,9 @@ void Ov002_ListCardsForRayOfHope(int player, int unused1, int unused2) {
         p = gOv002_Duel.players[side].grave;
         do {
             int id = p->id;
-            if (Card_IsMonster(id) != 0 && Ov002_CardHasAttribute(id, 1) != 0)
+            if (Card_IsMonster(id) != 0 && Ov002_CardHasAttribute(id, 1) != 0) {
                 Ov002_AddToCardList(player, GRAVE, i);
+            }
             i++;
             p++;
         } while (i < gOv002_Duel.players[side].graveCount);

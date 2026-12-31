@@ -21,7 +21,9 @@ int Sound_StartLinearRamp(SoundRamp *obj, int target, int frames) {
     step = Div(delta, frames);
     if (step == 0) {
         step = 1;
-        if (delta < 0) step -= 2;
+        if (delta < 0) {
+            step -= 2;
+        }
     }
     obj->step = step;
     return 1;

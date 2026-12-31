@@ -7,15 +7,19 @@
 int Ov002_ShouldOpenHand(int player) {
     int other = 1 - player;
 
-    if (Ov002_CountActiveCardsOf(other, THE_EYE_OF_TRUTH, -1) != 0)
+    if (Ov002_CountActiveCardsOf(other, THE_EYE_OF_TRUTH, -1) != 0) {
         return 1;
-    if (Ov002_CountActiveCards(0x1340) != 0)
+    }
+    if (Ov002_CountActiveCards(0x1340) != 0) {
         return 1;
-    if (Ov002_CountActiveCardsOf(other, 0x17e7, -1) != 0)
+    }
+    if (Ov002_CountActiveCardsOf(other, 0x17e7, -1) != 0) {
         return 1;
+    }
     if (player == data_ov002_022d008c.turnPlayer) {
-        if (Ov002_CountActiveCards(RESPECT_PLAY) != 0)
+        if (Ov002_CountActiveCards(RESPECT_PLAY) != 0) {
             return 1;
+        }
     }
     return 0;
 }

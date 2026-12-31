@@ -10,8 +10,9 @@ void Gpi_RemovePeer(GpConnection **connection, GpPeer *peer) {
     GpPeer *cur;
     GpPeerMessage *message;
 
-    if (peer == 0)
+    if (peer == 0) {
         Assert_Fail(gGpiPeerAssertText, gGpiPeerFileName, 0, 0x213);
+    }
     prev = c->peers;
     if (prev == peer) {
         c->peers = peer->next;
@@ -30,9 +31,10 @@ void Gpi_RemovePeer(GpConnection **connection, GpPeer *peer) {
     }
     while (DArray_GetCount(peer->messages) != 0) {
         message = DArray_GetItem(peer->messages, 0);
-        if (message->type < BUDDY_MESSAGE_STATUS)
+        if (message->type < BUDDY_MESSAGE_STATUS) {
             Gpi_AppendBuddyMessage(connection, peer->profileId, message->type,
                                    message->buffer.buffer + message->textStart);
+        }
         DArray_DeleteItem(peer->messages, 0);
     }
     Gpi_FreePeer(connection, peer);

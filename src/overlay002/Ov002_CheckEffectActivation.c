@@ -21,16 +21,26 @@ int Ov002_CheckEffectActivation(Ov002Effect *effect, Ov002Effect *other) {
     int result = 0;
     int side = effect->player ^ effect->swapPlayer;
     int cost;
-    if (Ov002_IsActivationProhibited(effect)) return 0;
+    if (Ov002_IsActivationProhibited(effect)) {
+        return 0;
+    }
     if (other) {
         int rank = Card_GetSpellSpeed(effect->id);
-        if (rank < Card_GetSpellSpeed(other->id)) return 0;
-        if (other->id == URIA_LORD_OF_SEARING_FLAMES && !Card_IsMonster(effect->id)) return 0;
+        if (rank < Card_GetSpellSpeed(other->id)) {
+            return 0;
+        }
+        if (other->id == URIA_LORD_OF_SEARING_FLAMES && !Card_IsMonster(effect->id)) {
+            return 0;
+        }
     }
     cost = Ov002_GetLifePointCost(effect);
-    if (effect->slot == HAND) cost += Ov002_CountActiveCards(CHAIN_ENERGY) * 500;
+    if (effect->slot == HAND) {
+        cost += Ov002_CountActiveCards(CHAIN_ENERGY) * 500;
+    }
     if (gOv002_Duel.players[side & 1].lifePoints <= cost) {
-        if (side == gOv002_DuelInfo.localPlayer) data_ov002_022d016c.actionBlockReason = 23;
+        if (side == gOv002_DuelInfo.localPlayer) {
+            data_ov002_022d016c.actionBlockReason = 23;
+        }
         return 0;
     }
     switch (effect->event) {

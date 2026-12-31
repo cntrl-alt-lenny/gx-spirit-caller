@@ -18,12 +18,16 @@ int GsServerList_CheckIndexedFields(GsServerList *list, unsigned char *data, int
             break;
         case GS_KEY_STRING: {
             int c;
-            if (len < 1) return 0;
+            if (len < 1) {
+                return 0;
+            }
             c = *data++;
             len--;
             if (c == 0xff) {
                 int length = GsServerList_CStringSize((signed char *)data, len);
-                if (length == -1) return 0;
+                if (length == -1) {
+                    return 0;
+                }
                 data += length;
                 len -= length;
             }
@@ -33,7 +37,9 @@ int GsServerList_CheckIndexedFields(GsServerList *list, unsigned char *data, int
             Assert_Fail(gGsServerListZeroAssertText, gGsServerListFileName, 0, 0x317);
             return 0;
         }
-        if (len < 0) return 0;
+        if (len < 0) {
+            return 0;
+        }
     }
     return 1;
 }

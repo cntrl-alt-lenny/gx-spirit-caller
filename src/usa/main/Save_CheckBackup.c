@@ -16,20 +16,28 @@
 #include <runtime/string.h>
 #include <runtime/string_compare.h>
 
-typedef struct { u8 name[8]; u16 version; u16 pad; } BackupHeader;
-typedef struct { u32 magic, sequence, length, checksum; } BackupBlock;
-typedef struct { u32 type : 8; u32 size : 24; } PackedRecord;
+typedef struct {
+    u8 name[8];
+    u16 version;
+    u16 pad;
+} BackupHeader;
+typedef struct {
+    u32 magic, sequence, length, checksum;
+} BackupBlock;
+typedef struct {
+    u32 type : 8;
+    u32 size : 24;
+} PackedRecord;
 
 #define BLOCK_MAGIC 0x59474454 /* "TDGY" */
 #define BLOCK_BYTES sizeof(Save)
 #define BLOCK_ADDRESS(i) (0x20000 + (i) * 0x4000)
 
-/* The caller narrows the lock ID to 16 bits before both calls. */
 extern int CARD_IdentifyBackup(int type);
 
 static int sInvalid = 0;
 static int sError = 0;
-SaveState gSaveState[SAVE_LABEL_COUNT] = { { 0 } };
+SaveState gSaveState[SAVE_LABEL_COUNT] = {{0}};
 static int sSlot = 0;
 
 static inline int ReadBackup(u32 src, void *dst, u32 length) {
@@ -58,8 +66,8 @@ int Save_CheckBackup(void) {
             CARD_IdentifyBackup(0x1202);
             sError |= !ReadBackup(0, &header, sizeof(header));
             if (sError == 0) {
-                if (strncmp(header.name, gSaveHeaderMagic, 8) == 0
-                    && (u8)((header.version & 0xf0) >> 4) == 2) {
+                if (strncmp(header.name, gSaveHeaderMagic, 8) == 0 &&
+                    (u8)((header.version & 0xf0) >> 4) == 2) {
                     sInvalid = 1;
                     newest = 0;
                     for (i = 0, address = BLOCK_ADDRESS(0); i < 8 && sError == 0;

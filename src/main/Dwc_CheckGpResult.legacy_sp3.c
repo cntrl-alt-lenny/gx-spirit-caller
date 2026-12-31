@@ -10,10 +10,22 @@ int Dwc_CheckGpResult(int code) {
         return 0;
     }
     switch (code) {
-    case 1: kind = DWC_ERROR_FATAL; detail = -1; break;
-    case 2: kind = DWC_ERROR_FATAL; detail = -2; break;
-    case 3: kind = DWC_ERROR_NETWORK; detail = -10; break;
-    case 4: kind = DWC_ERROR_NETWORK; detail = -20; break;
+    case 1:
+        kind = DWC_ERROR_FATAL;
+        detail = -1;
+        break;
+    case 2:
+        kind = DWC_ERROR_FATAL;
+        detail = -2;
+        break;
+    case 3:
+        kind = DWC_ERROR_NETWORK;
+        detail = -10;
+        break;
+    case 4:
+        kind = DWC_ERROR_NETWORK;
+        detail = -20;
+        break;
     }
     switch (gDwcControl->state) {
     case DWC_SESSION_CHECKING_SERVER:
@@ -40,4 +52,3 @@ int Dwc_CheckGpResult(int code) {
     DwcFriends_FailUpdate(kind, detail);
     return code;
 }
-

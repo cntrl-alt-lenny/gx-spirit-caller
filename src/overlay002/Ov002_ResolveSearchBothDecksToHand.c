@@ -16,7 +16,9 @@ int Ov002_ResolveSearchBothDecksToHand(Ov002Effect *self) {
         self->targets[1] = 0;
         return 0x7f;
     case 0x7f:
-        if (Ov002_ListCards(side, self->id, 0) == 0) return 0x79;
+        if (Ov002_ListCards(side, self->id, 0) == 0) {
+            return 0x79;
+        }
         Ov002_RequestCardListChoice(side, self->id, 0);
         return 0x7e;
     case 0x7e:
@@ -26,7 +28,9 @@ int Ov002_ResolveSearchBothDecksToHand(Ov002Effect *self) {
         Ov002_RequestShowOtherDeck(1 - side);
         return 0x78;
     case 0x78:
-        if (++gOv002_Chain.resolveValue < 2) return 0x7f;
+        if (++gOv002_Chain.resolveValue < 2) {
+            return 0x7f;
+        }
         gOv002_Chain.resolveValue = 0;
         return 0x77;
     case 0x77:

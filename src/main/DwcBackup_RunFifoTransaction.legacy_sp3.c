@@ -8,25 +8,46 @@ typedef unsigned int u32;
 typedef unsigned long long u64;
 extern u64 _ll_udiv(u64, u64);
 static inline int send1(u32 a, u32 b, u32 c) {
-    if (PXI_SendWordByFifo(4, ((a >> 16) & 0xff) | 0x02002300, 0) < 0) return 0;
-    if (PXI_SendWordByFifo(4, (a & 0xffff) | 0x10000, 0) < 0) return 0;
-    if (PXI_SendWordByFifo(4, 0x20000, 0) < 0) return 0;
-    if (PXI_SendWordByFifo(4, (b & 0xffff) | 0x30000, 0) < 0) return 0;
-    if (PXI_SendWordByFifo(4, (c >> 16) | 0x40000, 0) < 0) return 0;
-    if (PXI_SendWordByFifo(4, (c & 0xffff) | 0x01050000, 0) < 0) return 0;
+    if (PXI_SendWordByFifo(4, ((a >> 16) & 0xff) | 0x02002300, 0) < 0) {
+        return 0;
+    }
+    if (PXI_SendWordByFifo(4, (a & 0xffff) | 0x10000, 0) < 0) {
+        return 0;
+    }
+    if (PXI_SendWordByFifo(4, 0x20000, 0) < 0) {
+        return 0;
+    }
+    if (PXI_SendWordByFifo(4, (b & 0xffff) | 0x30000, 0) < 0) {
+        return 0;
+    }
+    if (PXI_SendWordByFifo(4, (c >> 16) | 0x40000, 0) < 0) {
+        return 0;
+    }
+    if (PXI_SendWordByFifo(4, (c & 0xffff) | 0x01050000, 0) < 0) {
+        return 0;
+    }
     return 1;
 }
 static inline int send2(u32 a, u32 b, u32 c) {
-    if (PXI_SendWordByFifo(4, ((a >> 16) & 0xff) | 0x02002500, 0) < 0) return 0;
-    if (PXI_SendWordByFifo(4, (a & 0xffff) | 0x10000, 0) < 0) return 0;
-    if (PXI_SendWordByFifo(4, b | 0x20000, 0) < 0) return 0;
-    if (PXI_SendWordByFifo(4, (c >> 16) | 0x30000, 0) < 0) return 0;
-    if (PXI_SendWordByFifo(4, (c & 0xffff) | 0x01040000, 0) < 0) return 0;
+    if (PXI_SendWordByFifo(4, ((a >> 16) & 0xff) | 0x02002500, 0) < 0) {
+        return 0;
+    }
+    if (PXI_SendWordByFifo(4, (a & 0xffff) | 0x10000, 0) < 0) {
+        return 0;
+    }
+    if (PXI_SendWordByFifo(4, b | 0x20000, 0) < 0) {
+        return 0;
+    }
+    if (PXI_SendWordByFifo(4, (c >> 16) | 0x30000, 0) < 0) {
+        return 0;
+    }
+    if (PXI_SendWordByFifo(4, (c & 0xffff) | 0x01040000, 0) < 0) {
+        return 0;
+    }
     return 1;
 }
 static inline int send3(u32 a, u32 b, u32 c) {
-    if (PXI_SendWordByFifo(4, ((u32)gDwcBackupStatusBuffer >> 24) | 0x02002200,
-            0) < 0) {
+    if (PXI_SendWordByFifo(4, ((u32)gDwcBackupStatusBuffer >> 24) | 0x02002200, 0) < 0) {
         return 0;
     }
     if (PXI_SendWordByFifo(4, (((u32)gDwcBackupStatusBuffer >> 8) & 0xffff) | 0x10000, 0) < 0) {
@@ -72,9 +93,14 @@ int DwcBackup_RunFifoTransaction(u32 state, u32 address, u32 size, u32 buffer) {
             sent = 0;
             if (gDwcBackupFifoResult == 0) {
                 switch (state) {
-                case 1: return 1;
-                case 2: state = 4; break;
-                case 3: state = 5; break;
+                case 1:
+                    return 1;
+                case 2:
+                    state = 4;
+                    break;
+                case 3:
+                    state = 5;
+                    break;
                 case 4:
                 case 5:
                     DC_InvalidateRange(gDwcBackupStatusBuffer, 1);
@@ -89,15 +115,17 @@ int DwcBackup_RunFifoTransaction(u32 state, u32 address, u32 size, u32 buffer) {
                             return 1;
                         }
                         if ((gDwcBackupStatusBuffer[0] & 0x20) ||
-                                _ll_udiv((OS_GetTick() - start) << 6, 0x82ea) > 4000) {
+                            _ll_udiv((OS_GetTick() - start) << 6, 0x82ea) > 4000) {
                             state = 6;
                         } else {
                             WaitByLoop(0x4000);
                         }
                     }
                     break;
-                case 6: return 0;
-                case 7: return 1;
+                case 6:
+                    return 0;
+                case 7:
+                    return 1;
                 }
             } else {
                 return 0;

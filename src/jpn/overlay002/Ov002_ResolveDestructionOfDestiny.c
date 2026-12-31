@@ -15,7 +15,9 @@ int Ov002_ResolveDestructionOfDestiny(Ov002Effect *p) {
     for (i = 0; i < (gOv002_Duel.players[p->player & 1].deckCount >= 3 ? 3 : gOv002_Duel.players[p->player & 1].deckCount); i++) {
         if (Card_IsMonster(gOv002_Duel.players[p->player & 1].deck[i].id) == 0) {
             Ov002CardWord *e = &gOv002_Duel.players[p->player & 1].deck[i];
-            if (Ov002_GoesToGrave(e->index * 2 + e->player) != 0) n++;
+            if (Ov002_GoesToGrave(e->index * 2 + e->player) != 0) {
+                n++;
+            }
         }
     }
     Ov002_DealEffectDamage(p, p->player, n * 1000);

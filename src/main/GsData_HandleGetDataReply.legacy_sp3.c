@@ -13,7 +13,9 @@ void GsData_HandleGetDataReply(char *s, int unused1) {
     c = atol(GsData_GetReplyField(s, gGsDataPidKey));
     d = atol(GsData_GetReplyField(s, gGsDataModKey));
     index = GsData_FindRequest(1, b, c);
-    if (index == -1) return;
+    if (index == -1) {
+        return;
+    }
     n = atol(GsData_GetReplyField(s, gGsDataLengthKey));
     p = (char *)strstr((unsigned char *)s, (const unsigned char *)gGsDataReplyDataKey);
     if (p == 0) {

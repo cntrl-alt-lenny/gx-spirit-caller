@@ -16,10 +16,13 @@ int Ov002_QueueRemoveFromPlayInBattleBuffer(Ov002Effect *effect, int combatant, 
     int slot = combatant == 0 ? BATTLE.slot : BATTLE.otherSlot;
     int cardId = Ov002_GetBattleCardIdBeforeAliases(&gOv002_SavedBattleSlots[combatant]);
     int copy = COPY(gOv002_SavedBattleSlots[combatant].card);
-    if (Ov002_IsSlotUnaffectedByEffect(effect, player, slot) != 0) return 0;
+    if (Ov002_IsSlotUnaffectedByEffect(effect, player, slot) != 0) {
+        return 0;
+    }
     if (cardId == MIRACLE_JURASSIC_EGG) {
-        if (Ov002_IsBattleCardEffectEnabled(&gOv002_BattleSides[BATTLE.player ^ combatant]) != 0)
+        if (Ov002_IsBattleCardEffectEnabled(&gOv002_BattleSides[BATTLE.player ^ combatant]) != 0) {
             return 0;
+        }
     }
     if (cardId != 0) {
         if (Card_IsToken(cardId) != 0) {
@@ -27,7 +30,9 @@ int Ov002_QueueRemoveFromPlayInBattleBuffer(Ov002Effect *effect, int combatant, 
                     (u16)((player ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_DESTROY_CARD),
                     (u16)((slot & 0xff) | 0xff00), 0x10, (u16)copy);
         } else {
-            if (effect->player != player) flags |= 1;
+            if (effect->player != player) {
+                flags |= 1;
+            }
             Ov002_QueueCommand(
                     (u16)((player ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_REMOVE_FROM_PLAY),
                     (u16)((slot & 0xff) | 0xff00), (u16)flags, (u16)copy);

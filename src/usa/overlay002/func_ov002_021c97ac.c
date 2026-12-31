@@ -29,13 +29,18 @@ int Ov002_IsCardVisible(int player, int area, int index) {
         }
     }
     case HAND:
-        if (player == gOv002_DuelInfo.localPlayer || Ov002_IsHandOpen(player)) return 1;
+        if (player == gOv002_DuelInfo.localPlayer || Ov002_IsHandOpen(player)) {
+            return 1;
+        }
         return 0;
     }
     sum = area + index;
     if (sum > FIELD_SLOT) {
-        if (player == gOv002_Battle.player && area == gOv002_Battle.slot) p = (unsigned short *)gOv002_SavedBattleSlots;
-        else p = (unsigned short *)&gOv002_SavedTargetSlot;
+        if (player == gOv002_Battle.player && area == gOv002_Battle.slot) {
+            p = (unsigned short *)gOv002_SavedBattleSlots;
+        } else {
+            p = (unsigned short *)&gOv002_SavedTargetSlot;
+        }
         return p[4];
     }
     return gOv002_Duel.players[player & 1].slots[sum].active;

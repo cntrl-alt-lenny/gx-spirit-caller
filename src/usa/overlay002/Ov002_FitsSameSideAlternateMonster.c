@@ -6,7 +6,11 @@
 struct Ov002Effect;
 
 int Ov002_FitsSameSideAlternateMonster(Ov002Effect *effect, int b, int c) {
-    if (c >= 5) return 0;
-    if (b != (Ov002_GetTargetSlot(effect, 0) & 0xff)) return 0;
+    if (c >= 5) {
+        return 0;
+    }
+    if (b != (Ov002_GetTargetSlot(effect, 0) & 0xff)) {
+        return 0;
+    }
     return Ov002_IsAlternateEffectTarget(effect, b, c);
 }

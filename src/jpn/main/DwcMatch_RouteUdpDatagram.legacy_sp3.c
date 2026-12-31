@@ -15,7 +15,9 @@ int DwcMatch_RouteUdpDatagram(Gt2Socket *socket, int address, int port, void *da
     unsigned char first;
     unsigned char *bytes = data;
 
-    if (length == 0 || bytes == 0) return 0;
+    if (length == 0 || bytes == 0) {
+        return 0;
+    }
     Fill32(0, &from, sizeof(from));
     from.family = ADDRESS_FAMILY_IPV4;
     from.port = SWAP_BYTES_16(port);

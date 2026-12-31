@@ -33,7 +33,9 @@ int Ov002_ResolveBigBurn(Ov002Effect *self) {
     }
     case 0x78:
         gOv002_Chain.resolveValue = count + 1;
-        if (count + 1 < 2) return 0x7f;
+        if (count + 1 < 2) {
+            return 0x7f;
+        }
         Ov002_EndEventGroup();
         return 0;
     }

@@ -6,6 +6,8 @@ void Wifi_HandlePingResult(int latency, int playerId) {
     WifiSession *session = Wifi_GetSession();
 
     session->latency[playerId] = latency;
-    if (session->pingCallback == 0) return;
+    if (session->pingCallback == 0) {
+        return;
+    }
     session->pingCallback(latency, playerId);
 }

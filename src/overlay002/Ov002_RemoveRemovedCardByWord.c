@@ -9,8 +9,9 @@ int Ov002_RemoveRemovedCardByWord(int player, Ov002CardWord *card)
         Ov002CardWord *c;
         c = gOv002_Duel.players[player & 1].removed;
         do {
-            if (Ov002_CardWordsEqual(c, card))
+            if (Ov002_CardWordsEqual(c, card)) {
                 return Ov002_DeleteRemovedCardAt(player, i);
+            }
             i++;
             c++;
         } while (i < gOv002_Duel.players[player & 1].removedCount);

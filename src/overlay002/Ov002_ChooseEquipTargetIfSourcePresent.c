@@ -7,11 +7,13 @@
 int Ov002_ChooseEquipTargetIfSourcePresent(Ov002Effect *self, Ov002Effect *a) {
     Ov002CardWord *s;
 
-    if (self->event == 2)
+    if (self->event == 2) {
         return 1;
+    }
     s = (Ov002CardWord *)((char *)&gOv002_Duel + (self->player & 1) * 0x868 +
             0x30 + self->slot * 20);
-    if (self->copy != s->index * 2 + s->player)
+    if (self->copy != s->index * 2 + s->player) {
         return 1;
+    }
     return Ov002_ChooseEquipTarget(self, a);
 }

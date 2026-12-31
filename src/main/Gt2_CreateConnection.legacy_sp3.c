@@ -34,7 +34,9 @@ int Gt2_CreateConnection(Gt2Socket *socket, Gt2Connection **out, int address, un
                             if (connection->receiveFilters != 0) {
                                 GsHash_SetItem(socket->connections, &connection);
                                 *out = Gt2_FindConnection(socket, address, port);
-                                if (*out != 0) return GT2_SUCCESS;
+                                if (*out != 0) {
+                                    return GT2_SUCCESS;
+                                }
                             }
                         }
                     }
@@ -45,10 +47,18 @@ int Gt2_CreateConnection(Gt2Socket *socket, Gt2Connection **out, int address, un
     if (connection != 0) {
         GsMem_Free(connection->receiveBuffer.data);
         GsMem_Free(connection->sendBuffer.data);
-        if (connection->earlyMessages != 0) DArray_FreeArray(connection->earlyMessages);
-        if (connection->sentMessages != 0) DArray_FreeArray(connection->sentMessages);
-        if (connection->sendFilters != 0) DArray_FreeArray(connection->sendFilters);
-        if (connection->receiveFilters != 0) DArray_FreeArray(connection->receiveFilters);
+        if (connection->earlyMessages != 0) {
+            DArray_FreeArray(connection->earlyMessages);
+        }
+        if (connection->sentMessages != 0) {
+            DArray_FreeArray(connection->sentMessages);
+        }
+        if (connection->sendFilters != 0) {
+            DArray_FreeArray(connection->sendFilters);
+        }
+        if (connection->receiveFilters != 0) {
+            DArray_FreeArray(connection->receiveFilters);
+        }
         GsMem_Free(connection);
     }
     return GT2_OUT_OF_MEMORY;

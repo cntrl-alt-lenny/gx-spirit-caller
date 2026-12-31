@@ -25,14 +25,18 @@ unsigned int Compression_PackLz(unsigned char *src, unsigned int size, unsigned 
                 if (length != 0) {
                     flags |= 1;
                     count += 2;
-                    if (count >= limit) return 0;
+                    if (count >= limit) {
+                        return 0;
+                    }
                     *dst++ = ((length - 3) << 4) | ((offset - 1) >> 8);
                     *dst++ = offset - 1;
                     src += length;
                     size -= length;
                 } else {
                     count++;
-                    if (count >= limit) return 0;
+                    if (count >= limit) {
+                        return 0;
+                    }
                     *dst++ = *src++;
                     size--;
                 }

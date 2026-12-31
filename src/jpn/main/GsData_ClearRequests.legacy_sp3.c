@@ -14,7 +14,9 @@ void GsData_ClearRequests(void) {
     ClosedMessage buffer;
     ClosedMessage initial;
     int i;
-    if (gGsDataRequests == 0) return;
+    if (gGsDataRequests == 0) {
+        return;
+    }
     i = DArray_GetCount(gGsDataRequests) - 1;
     if (i >= 0) {
         initial = gGsDataClosedMessageEncoded;

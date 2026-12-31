@@ -12,6 +12,8 @@
  */
 
 int Ov002_CanActivateCathedralOfNobles(Ov002Effect *self) {
-    if (Ov002_CanSpecialSummon(self->player) == 0) return 0;
+    if (Ov002_CanSpecialSummon(self->player) == 0) {
+        return 0;
+    }
     return Ov002_CanSlotGoToGrave(self->player, self->slot) != 0;
 }

@@ -7,7 +7,9 @@ int Ov002_CanCompleteLevelSumFromSlots(int a, int b)
     for (i = a; i >= 0; i--) {
         int v = gOv002_Chain.extraTargets[(gOv002_Chain.nextExtraTarget + i) & 0x7f];
         if (v < b) {
-            if (i != 0 && Ov002_CanCompleteLevelSumFromSlots(i - 1, b - v)) return 1;
+            if (i != 0 && Ov002_CanCompleteLevelSumFromSlots(i - 1, b - v)) {
+                return 1;
+            }
         } else if (v == b) {
             return 1;
         }

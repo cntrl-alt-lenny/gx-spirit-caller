@@ -7,7 +7,9 @@
 extern int Os_UnlockWord(int id, struct OSLockWord *lock, void (*callback)(void));
 void Os_InitLocks(void) {
 
-    if (gOsLocksInitDone != 0) return;
+    if (gOsLocksInitDone != 0) {
+        return;
+    }
     gOsLocksInitDone = 1;
     *(unsigned int *)0x027ffff0 = 0;
     Os_LockWord(0x7e, 0x027ffff0, 0);

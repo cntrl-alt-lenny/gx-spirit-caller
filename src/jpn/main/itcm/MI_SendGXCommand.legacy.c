@@ -10,8 +10,9 @@ void MI_SendGXCommand(u32 dmaNo, void *src, u32 size) {
     vu32 *control;
     u32 from = (u32)src;
 
-    if (size == 0)
+    if (size == 0) {
         return;
+    }
     MIi_CheckDma0SourceAddress(dmaNo, from, size, 0);
     control = &((vu32 *)0x040000b0)[dmaNo * 3 + 2];
     while (*control & 0x80000000) {}

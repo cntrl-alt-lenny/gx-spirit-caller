@@ -7,8 +7,12 @@ void Ov002_AddToRemoved(const Ov002CardWord *card, int value)
     int player = card->player;
     int count = gOv002_Duel.players[player & 1].removedCount;
     Ov002CardWord *dst = &gOv002_Duel.players[player & 1].removed[count];
-    if (card->id == 0) return;
-    if (Card_IsToken(card->id) != 0) return;
+    if (card->id == 0) {
+        return;
+    }
+    if (Card_IsToken(card->id) != 0) {
+        return;
+    }
     Ov002_CopyCardWord(dst, card);
     gOv002_Duel.players[player & 1].removedValues[count] = value;
     gOv002_Duel.players[player & 1].removedCount++;

@@ -6,7 +6,9 @@
 int Pm_ReadLedPattern(int *value) {
     int out;
     int r = PM_GetLEDPatternAsync(value, PMi_DummyCallback, &out);
-    if (r != 0) return r;
+    if (r != 0) {
+        return r;
+    }
     PMi_WaitBusy();
     return out;
 }

@@ -36,10 +36,14 @@ void GsReport_SendServerReport(GsReport *report, int reason) {
     if (reason != REPORT_STOPPING) {
         GsReport_AppendFieldGroups(report, &buffer, 255, 0, 255, 0, 255, 0);
     } else {
-        if (REPORT_BUFFER_SIZE - buffer.len >= 1) buffer.data[buffer.len++] = 0;
+        if (REPORT_BUFFER_SIZE - buffer.len >= 1) {
+            buffer.data[buffer.len++] = 0;
+        }
     }
     Gs_SendDatagram(report->socket, &buffer, buffer.len, 0, &report->server, 8);
     report->lastReportTime = Gs_GetMilliseconds();
     report->lastSendTime = report->lastReportTime;
-    if (reason != REPORT_PERIODIC) report->isChangePending = 0;
+    if (reason != REPORT_PERIODIC) {
+        report->isChangePending = 0;
+    }
 }

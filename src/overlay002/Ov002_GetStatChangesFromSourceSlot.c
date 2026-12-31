@@ -20,28 +20,52 @@ u32 Ov002_GetStatChangesFromSourceSlot(Ov002CardStats *stats, int sourcePlayer, 
     if (sourceSlot <= LAST_MONSTER_SLOT) {
         switch (id) {
         case HOSHININGEN:
-            if (stats->flags & (1 << ATTR_LIGHT)) attack += 500;
-            if (stats->flags & (1 << ATTR_DARK)) attack -= 400;
+            if (stats->flags & (1 << ATTR_LIGHT)) {
+                attack += 500;
+            }
+            if (stats->flags & (1 << ATTR_DARK)) {
+                attack -= 400;
+            }
             break;
         case WITCH_S_APPRENTICE:
-            if (stats->flags & (1 << ATTR_DARK)) attack += 500;
-            if (stats->flags & (1 << ATTR_LIGHT)) attack -= 400;
+            if (stats->flags & (1 << ATTR_DARK)) {
+                attack += 500;
+            }
+            if (stats->flags & (1 << ATTR_LIGHT)) {
+                attack -= 400;
+            }
             break;
         case STAR_BOY:
-            if (stats->flags & (1 << 3)) attack += 500;
-            if (stats->flags & (1 << 4)) attack -= 400;
+            if (stats->flags & (1 << 3)) {
+                attack += 500;
+            }
+            if (stats->flags & (1 << 4)) {
+                attack -= 400;
+            }
             break;
         case LITTLE_CHIMERA:
-            if (stats->flags & (1 << 4)) attack += 500;
-            if (stats->flags & (1 << 3)) attack -= 400;
+            if (stats->flags & (1 << 4)) {
+                attack += 500;
+            }
+            if (stats->flags & (1 << 3)) {
+                attack -= 400;
+            }
             break;
         case MILUS_RADIANT:
-            if (stats->flags & (1 << 5)) attack += 500;
-            if (stats->flags & (1 << ATTR_WIND)) attack -= 400;
+            if (stats->flags & (1 << 5)) {
+                attack += 500;
+            }
+            if (stats->flags & (1 << ATTR_WIND)) {
+                attack -= 400;
+            }
             break;
         case BLADEFLY:
-            if (stats->flags & (1 << ATTR_WIND)) attack += 500;
-            if (stats->flags & (1 << 5)) attack -= 400;
+            if (stats->flags & (1 << ATTR_WIND)) {
+                attack += 500;
+            }
+            if (stats->flags & (1 << 5)) {
+                attack -= 400;
+            }
             break;
         case FAIRY_KING_TRUESDALE:
             if (stats->kind == 13 && player == sourcePlayer) {
@@ -52,7 +76,9 @@ u32 Ov002_GetStatChangesFromSourceSlot(Ov002CardStats *stats, int sourcePlayer, 
             }
             break;
         case COMMAND_KNIGHT:
-            if (stats->kind == 15 && player == sourcePlayer) attack += 400; /* Warrior */
+            if (stats->kind == 15 && player == sourcePlayer) {  /* Warrior */
+                attack += 400;
+            }
             break;
         case 0x1483:
             if (sourcePlayer != player && player == TURN.turnPlayer &&
@@ -61,7 +87,9 @@ u32 Ov002_GetStatChangesFromSourceSlot(Ov002CardStats *stats, int sourcePlayer, 
             }
             break;
         case 0x16ab:
-            if (sourcePlayer == player && (stats->flags & (1 << 3))) attack += 200;
+            if (sourcePlayer == player && (stats->flags & (1 << 3))) {
+                attack += 200;
+            }
             break;
         case 0x1822:
             if (sourcePlayer != player &&
@@ -70,7 +98,9 @@ u32 Ov002_GetStatChangesFromSourceSlot(Ov002CardStats *stats, int sourcePlayer, 
             }
             break;
         case HARPIE_LADY_1:
-            if (stats->flags & (1 << ATTR_WIND)) attack += 300;
+            if (stats->flags & (1 << ATTR_WIND)) {
+                attack += 300;
+            }
             break;
         case 0x185e:
             if (sourcePlayer != player &&
@@ -97,8 +127,12 @@ u32 Ov002_GetStatChangesFromSourceSlot(Ov002CardStats *stats, int sourcePlayer, 
                         counts[CURSOR_SLOT(row).battlePosition]++;
                     }
                 }
-                if (counts[1] == 0) attack += 500;
-                if (counts[0] == 0) defense += 500;
+                if (counts[1] == 0) {
+                    attack += 500;
+                }
+                if (counts[0] == 0) {
+                    defense += 500;
+                }
             }
             break;
         }
@@ -107,7 +141,9 @@ u32 Ov002_GetStatChangesFromSourceSlot(Ov002CardStats *stats, int sourcePlayer, 
             (stats->mask24 & ((player != sourcePlayer) + 1)) <= 0) {
         switch (id) {
         case LIGHTNING_BLADE:
-            if (stats->flags & (1 << 3)) attack -= 500;
+            if (stats->flags & (1 << 3)) {
+                attack -= 500;
+            }
             break;
         case THE_A_FORCES:
             if (stats->kind == 15 && player == sourcePlayer) {
@@ -116,7 +152,9 @@ u32 Ov002_GetStatChangesFromSourceSlot(Ov002CardStats *stats, int sourcePlayer, 
             }
             break;
         case YELLOW_LUSTER_SHIELD:
-            if (player == sourcePlayer) defense += 300;
+            if (player == sourcePlayer) {
+                defense += 300;
+            }
             break;
         case BANNER_OF_COURAGE:
             if (player == sourcePlayer && player == TURN.turnPlayer &&
@@ -125,7 +163,9 @@ u32 Ov002_GetStatChangesFromSourceSlot(Ov002CardStats *stats, int sourcePlayer, 
             }
             break;
         case ANCIENT_GEAR_CASTLE:
-            if (Card_IsAncientGear(Ov002_GetSlotCardId(player, slot)) != 0) attack += 300;
+            if (Card_IsAncientGear(Ov002_GetSlotCardId(player, slot)) != 0) {
+                attack += 300;
+            }
             break;
         }
     }

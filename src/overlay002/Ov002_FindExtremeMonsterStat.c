@@ -16,7 +16,9 @@ int Ov002_FindExtremeMonsterStat(Ov002Effect *p, unsigned short *out) {
                     value = Ov002_GetSlotAttack(j, i);
                     if (best < 0 || value > best) {
                         best = value;
-                        if (out) *out = (unsigned char)j | ((unsigned char)i << 8);
+                        if (out) {
+                            *out = (unsigned char)j | ((unsigned char)i << 8);
+                        }
                     }
                     break;
                 case FISSURE:
@@ -24,14 +26,18 @@ int Ov002_FindExtremeMonsterStat(Ov002Effect *p, unsigned short *out) {
                     value = Ov002_GetSlotAttack(j, i);
                     if (best < 0 || value < best) {
                         best = value;
-                        if (out) *out = (unsigned char)j | ((unsigned char)i << 8);
+                        if (out) {
+                            *out = (unsigned char)j | ((unsigned char)i << 8);
+                        }
                     }
                     break;
                 case SMASHING_GROUND:
                     value = Ov002_GetSlotDefense(j, i);
                     if (best < 0 || value > best) {
                         best = value;
-                        if (out) *out = (unsigned char)j | ((unsigned char)i << 8);
+                        if (out) {
+                            *out = (unsigned char)j | ((unsigned char)i << 8);
+                        }
                     }
                     break;
                 }

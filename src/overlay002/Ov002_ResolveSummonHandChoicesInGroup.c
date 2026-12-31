@@ -19,15 +19,20 @@ int Ov002_ResolveSummonHandChoicesInGroup(Ov002Effect *self, Ov002Effect *unused
         self->player = (u16)side;
         result = Ov002_CanActivateSummonFromHandList(self, unused1);
         self->player = (u16)saved;
-        if (result == 0) return 100;
-        if (gOv002_PlayerTypes[side] == 1)
+        if (result == 0) {
+            return 100;
+        }
+        if (gOv002_PlayerTypes[side] == 1) {
             gOv002_Duel.replyValues[0] = 1;
-        else
+        } else {
             Ov002_RequestCardPrompt(side, self->id);
+        }
         return 126;
     }
     case 126:
-        if (gOv002_Duel.replyValues[0] == 0) return 100;
+        if (gOv002_Duel.replyValues[0] == 0) {
+            return 100;
+        }
         Ov002_RequestChooseHandCard(side, self->id);
         return 125;
     case 125:
@@ -35,7 +40,9 @@ int Ov002_ResolveSummonHandChoicesInGroup(Ov002Effect *self, Ov002Effect *unused
         return 100;
     case 100: {
         int count = ++gOv002_Chain.resolveValue;
-        if (count < 2) return 127;
+        if (count < 2) {
+            return 127;
+        }
         Ov002_EndEventGroup();
         return 0;
     }

@@ -10,6 +10,8 @@ void GsData_HandleSetDataReply(char *s, int unused1) {
     c = atol(GsData_GetReplyField(s, gGsDataLidKey));
     d = atol(GsData_GetReplyField(s, gGsDataModKey));
     index = GsData_FindRequest(2, c, b);
-    if (index == -1) return;
+    if (index == -1) {
+        return;
+    }
     GsData_CompleteRequest(index, a, d, 0, 0);
 }

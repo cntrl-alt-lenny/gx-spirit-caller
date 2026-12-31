@@ -2,7 +2,9 @@
 
 int Gpi_StoreProfileInfo(GpConnection **connection, GpProfile *profile, GpProfileInfo *info) {
     GpProfileInfo *copy;
-    if ((*connection)->keepProfiles == 0) return 1;
+    if ((*connection)->keepProfiles == 0) {
+        return 1;
+    }
     Gpi_FreeProfileInfo(profile);
     profile->info = (GpProfileInfo *)GsMem_Alloc(sizeof(GpProfileInfo));
     copy = profile->info;

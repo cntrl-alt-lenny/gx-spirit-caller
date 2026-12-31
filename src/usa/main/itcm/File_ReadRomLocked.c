@@ -16,8 +16,9 @@ extern void CARDi_ReadRom(u32 dmaNo, int src, void *dest, int size, void (*callb
 int File_ReadRomLocked(int *pos, int offset, void *buf, int count) {
     int lockId = OS_GetLockID();
 
-    if (lockId < 0)
+    if (lockId < 0) {
         return 0;
+    }
     DC_FlushRange(buf, count);
     CARD_LockRom(lockId);
     CARDi_ReadRom(gFileReadDmaChannel, *pos + offset, buf, count, 0, 0, 0);

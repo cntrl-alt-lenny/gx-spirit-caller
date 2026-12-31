@@ -3,6 +3,8 @@
 #include "game/ov002_activation_summon.h"
 
 int Ov002_CanActivateLevelUpOrDraw(Ov002Effect *self, Ov002Effect *arg) {
-    if (self->event != 2) return 1;
+    if (self->event != 2) {
+        return 1;
+    }
     return Ov002_CanActivateSendSelfToLevelUp(self, arg);
 }

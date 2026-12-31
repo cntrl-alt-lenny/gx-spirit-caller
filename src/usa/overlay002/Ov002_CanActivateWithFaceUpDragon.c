@@ -4,6 +4,8 @@
 
 typedef unsigned short u16;
 int Ov002_CanActivateWithFaceUpDragon(Ov002Effect *self) {
-    if (self->event == EVENT_USE_SPELL_TRAP_TABLE) return 1;
+    if (self->event == EVENT_USE_SPELL_TRAP_TABLE) {
+        return 1;
+    }
     return Ov002_CountFaceUpMonstersOfType(self->player, 1) > 0;
 }

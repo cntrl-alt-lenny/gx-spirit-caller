@@ -21,7 +21,9 @@ int Sound_StartShortRamp(SoundShortRamp *ramp, int target, unsigned short frames
     step = Div(delta, frames);
     if (step == 0) {
         step = 1;
-        if (delta < 0) step -= 2;
+        if (delta < 0) {
+            step -= 2;
+        }
     }
     ramp->step = (short)step;
     return 1;

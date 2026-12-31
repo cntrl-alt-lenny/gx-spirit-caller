@@ -9,8 +9,9 @@ struct LinkTask;
  * are left. */
 void Wifi_HandleDisconnect(int error, int isLocal, int isHost, int playerId, int friendIndex)
 {
-    if (!Wifi_GetLinkTask())
+    if (!Wifi_GetLinkTask()) {
         return;
+    }
     if (Dwc_GetPlayerCount() > 1) {
         Wifi_EndMatch(Wifi_GetSession());
     }

@@ -14,8 +14,9 @@ void Ov002_ListCardsForDestinyHeroCaptainTenacious(int a, int b, int c) {
             if ((u8)((u16)v >> 8) == 14) {
                 u8 player = v;
                 u16 idx = v >> 16;
-                if (Ov002_CanSpecialSummonFromGrave(a, player, idx) != 0)
+                if (Ov002_CanSpecialSummonFromGrave(a, player, idx) != 0) {
                     Ov002_AddToCardList(player, GRAVE, idx);
+                }
             }
         }
     }

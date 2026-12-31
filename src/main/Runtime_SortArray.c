@@ -20,7 +20,9 @@ static inline void swap(char *a, char *b, u32 n) {
 void Runtime_SortArray(void *base, u32 count, u32 size, int (*compare)(const void *, const void *)) {
     u32 l, r, j;
     char *lp, *rp, *ip, *jp, *kp;
-    if (count < 2) return;
+    if (count < 2) {
+        return;
+    }
     r = count;
     l = (r >> 1) + 1;
     lp = ITEM(l);
@@ -31,7 +33,9 @@ void Runtime_SortArray(void *base, u32 count, u32 size, int (*compare)(const voi
             lp -= size;
         } else {
             swap(lp, rp, size);
-            if (--r == 1) return;
+            if (--r == 1) {
+                return;
+            }
             rp -= size;
         }
         j = l;

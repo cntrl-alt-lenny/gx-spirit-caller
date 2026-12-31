@@ -4,7 +4,9 @@
 
 int Card_CanSpecialSummonByEffect(int a) {
     int result;
-    if (Card_IsSpirit(a)) return 0;
+    if (Card_IsSpirit(a)) {
+        return 0;
+    }
     switch (a) {
     case MASTER_OF_DRAGON_SOLDIER:
     case 0x157e:

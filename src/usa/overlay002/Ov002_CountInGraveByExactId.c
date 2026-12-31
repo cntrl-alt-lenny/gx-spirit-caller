@@ -7,7 +7,9 @@ int Ov002_CountInGraveByExactId(int side, u32 id)
     int result = 0;
     u32 i;
     for (i = 0; i < gOv002_Duel.players[side & 1].graveCount; i++) {
-        if (gOv002_Duel.players[side & 1].grave[i].id == id) result++;
+        if (gOv002_Duel.players[side & 1].grave[i].id == id) {
+            result++;
+        }
     }
     return result;
 }

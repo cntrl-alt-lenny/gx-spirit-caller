@@ -5,12 +5,15 @@
 
 int Ov002_FitsSlotGuardianSphinx(Ov002Effect *effect, int player, int idx) {
     Ov002Slot *sr;
-    if (player == effect->player)
+    if (player == effect->player) {
         return 0;
-    if (idx >= 5)
+    }
+    if (idx >= 5) {
         return 0;
-    if (Ov002_IsSlotUnaffectedByEffect(effect, player, idx) != 0)
+    }
+    if (Ov002_IsSlotUnaffectedByEffect(effect, player, idx) != 0) {
         return 0;
+    }
     sr = &gOv002_Duel.players[player & 1].slots[idx];
     return sr->card.id != 0;
 }
