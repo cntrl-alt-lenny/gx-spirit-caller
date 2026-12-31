@@ -11,6 +11,3 @@ eur	src/overlay004/data/gOv004_WirelessSceneSteps.c	missing-reloc	.data+0xc orig
 jpn	src/jpn/main/func_02080198.s	missing-reloc	.text+0x1fc original PC24 .text-0x8 built none
 jpn	src/jpn/main/func_02080198.s	missing-reloc	.text+0x274 original PC24 .text-0x8 built none
 jpn	src/jpn/main/func_02080198.s	missing-reloc	.text+0x304 original PC24 .text-0x8 built none
-usa	src/usa/main/func_02080198.s	missing-reloc	.text+0x1fc original PC24 .text-0x8 built none
-usa	src/usa/main/func_02080198.s	missing-reloc	.text+0x274 original PC24 .text-0x8 built none
-usa	src/usa/main/func_02080198.s	missing-reloc	.text+0x304 original PC24 .text-0x8 built none
