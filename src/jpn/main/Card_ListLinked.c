@@ -10,7 +10,7 @@ int Card_ListLinked(int cardId, unsigned short *out) {
     CardLink *pairs;
     CardTest test;
     int count;
-    /* The original accepts 35 too. */
+    /* The original accepts 35 too. No EUR link uses that index. */
     int matches[36];
     int index;
     int link;

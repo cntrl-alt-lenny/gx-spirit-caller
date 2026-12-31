@@ -63,7 +63,6 @@ extern u32 gPopupSelectFilterIcon2Row21[];
 extern u32 gPopupSelectFilterEffectRow22[];
 extern u32 gPopupSelectJumpLimitRow25[];
 extern u32 gPopupSpriteShowLoop[8];
-extern char gTrunkAndRecipeListCardPicturePath[];
 extern u32 gShopPackPictureModel0Commands[17];
 extern u32 gShopPackPictureModel1Commands[16];
 extern u32 gShopPackPictureModel2Commands[13];

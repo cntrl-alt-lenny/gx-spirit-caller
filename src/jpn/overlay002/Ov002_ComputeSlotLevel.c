@@ -1,4 +1,4 @@
-﻿#include "../game/ov002_effects.h"
+﻿#include "game/ov002_effects.h"
 #include "../game/ov002_chain.h"
 #include "game/ov002_extra_cards.h"
 #include "../game/ov002_core.h"
@@ -14,11 +14,9 @@ extern u32 Card_GetLevel(int id);
  * (kind 5, and card 0x19ed, which takes the Level of the monster it is linked to). Else Level
  * Conversion Lab, Cost Down, Demotion and A Legendary Ocean change it, never below 1. */
 int Ov002_ComputeSlotLevel(int player, int slot, int baseOnly) {
-    int id, sourceId, slotOffset, nodeIndex, row, source, side, level, spellImmunity, trapImmunity;
+    int id, sourceId, nodeIndex, source, side, level, spellImmunity, trapImmunity;
 
-    row = PLAYER_OFFSET(player);
-    slotOffset = SLOT_OFFSET(slot);
-    id = ((Ov002CardWord *)((char *)&DUEL + row + 0x30 + slotOffset))->id;
+    id = SLOT(player, slot).card.id;
     spellImmunity = Ov002_GetSpellImmunityMask(player, slot);
     trapImmunity = Ov002_GetTrapImmunityMask(player, slot);
     if (id == 0) {
@@ -28,8 +26,7 @@ int Ov002_ComputeSlotLevel(int player, int slot, int baseOnly) {
     if (slot >= MONSTER_SLOTS) {
         return level;
     }
-    /* faceUp and chain share the precomputed slot offset in the original. */
-    if (*(u16 *)(gOv002_Duel_SlotActive + row + slotOffset) == 0) {
+    if (SLOT(player, slot).faceUp == 0) {
         return level;
     }
     if (id == 0x19ed) {
@@ -40,14 +37,14 @@ int Ov002_ComputeSlotLevel(int player, int slot, int baseOnly) {
         }
     }
     if (baseOnly == 0) {
-        Ov002CardWord *card = (Ov002CardWord *)((char *)((u32)&DUEL + row + 0x30) + slotOffset);
-        int copyLevel = Ov002_GetCopyEffectValue(COPY_AT(card), LEVEL_CONVERSION_LAB);
+        int copyLevel =
+                Ov002_GetCopyEffectValue(COPY(SLOT(player, slot).card), LEVEL_CONVERSION_LAB);
 
         if (copyLevel > 0) {
             level = copyLevel;
         }
     }
-    nodeIndex = *(u16 *)(gOv002_SlotEffectChains + row + slotOffset);
+    nodeIndex = SLOT(player, slot).chain;
     while (nodeIndex != 0) {
         Ov002Node *node = &gOv002_Duel_EffectNodes[nodeIndex];
         int kind = node->kind;
@@ -95,10 +92,8 @@ int Ov002_ComputeSlotLevel(int player, int slot, int baseOnly) {
             break;
         case FIRST_ATTACHMENT_KIND:
             if (baseOnly == 0) {
-                char *cursor = (char *)&DUEL + PLAYER_OFFSET(source) + SLOT_OFFSET(sourceSlot);
-
-                sourceId = CURSOR_SLOT(cursor).card.id;
-                if (sourceId != 0 && ((CURSOR_SLOT(cursor).flags >> 6) & 1) == 0) {
+                sourceId = SLOT(source, sourceSlot).card.id;
+                if (sourceId != 0 && ((SLOT(source, sourceSlot).flags >> 6) & 1) == 0) {
                     if (Card_GetType(sourceId) == CARD_TYPE_TRAP) {
                         if ((trapImmunity & ((player != source) + 1)) <= 0) {
                             /* The Trap works on this monster. */

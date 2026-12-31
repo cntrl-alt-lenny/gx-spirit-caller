@@ -14,7 +14,6 @@
 /* A change interrupts the pass. Clear the request only after every check has run. */
 int Ov002_RecheckFieldEffects(void) {
     int player, pass, slot;
-    char *entry, *cursor;
 
     if (TURN.recheckField == 0) {
         return 0;
@@ -69,12 +68,9 @@ int Ov002_RecheckFieldEffects(void) {
     }
     for (pass = 0; pass < 2; pass++) {
         player = TURN.turnPlayer ^ pass;
-        cursor = ROW_BYTES(player);
-        entry = (char *)&CURSOR_SLOT(cursor);
-        for (slot = 0; slot < MONSTER_SLOTS;
-                slot++, entry += sizeof(Ov002Slot), cursor += sizeof(Ov002Slot)) {
-            if (((Ov002CardWord *)entry)->id) {
-                if (CURSOR_SLOT(cursor).faceUp == 0) {
+        for (slot = 0; slot < MONSTER_SLOTS; slot++) {
+            if (SLOT(player, slot).card.id) {
+                if (SLOT(player, slot).faceUp == 0) {
                     Ov002_ConvertControlLinks(player, slot);
                 }
                 if (Ov002_RecheckSlotLinks(player, slot) || Ov002_RecheckSlotControl(player, slot)) {

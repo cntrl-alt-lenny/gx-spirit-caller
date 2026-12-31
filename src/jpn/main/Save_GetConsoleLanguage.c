@@ -1,6 +1,7 @@
 #include "../game/owner_info.h"
 #include "../game/scene2d.h"
 
+/* The European version swaps the console codes for French and German. */
 int Save_GetConsoleLanguage(void) {
     struct OwnerInfo owner;
 

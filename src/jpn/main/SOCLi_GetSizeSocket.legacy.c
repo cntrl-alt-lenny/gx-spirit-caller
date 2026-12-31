@@ -1,4 +1,4 @@
-#include <game/sockets.h>
+#include "../game/sockets.h"
 
 /* Mirror SOCLi_InitSocket. Each private pipe and its buffers share the socket allocation. */
 int SOCLi_GetSizeSocket(SocketSettings *settings) {

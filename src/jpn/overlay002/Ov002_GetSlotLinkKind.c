@@ -13,11 +13,7 @@ int Ov002_GetSlotLinkKind(int player, int slot, int sourcePlayer, int sourceSlot
     }
 
     index = DUEL.players[player & 1].slots[slot].chain;
-    if (index == 0) {
-        goto not_found;
-    }
-
-    do {
+    while (index != 0) {
         Ov002Node *node = &DUEL.nodes[index];
         u16 next;
 
@@ -32,8 +28,7 @@ int Ov002_GetSlotLinkKind(int player, int slot, int sourcePlayer, int sourceSlot
             }
         }
         index = next;
-    } while (index != 0);
+    }
 
-not_found:
     return 0;
 }

@@ -21,12 +21,13 @@ int Ov002_FitsSlotTributeDoll(Ov002Effect *obj, int side, int state)
     if (Ov002_CanTribute(owner, side, state) == 0)
         return 0;
 
-    if (Ov002_CountFreeMonsterZones(obj->player) != 0)
-        goto return_true;
-    if (obj->player != side)
-        return 0;
-    if (Ov002_IsZoneUsable(side, state) == 0)
-        return 0;
-return_true:
+    if (Ov002_CountFreeMonsterZones(obj->player) == 0) {
+        if (obj->player != side) {
+            return 0;
+        }
+        if (Ov002_IsZoneUsable(side, state) == 0) {
+            return 0;
+        }
+    }
     return 1;
 }

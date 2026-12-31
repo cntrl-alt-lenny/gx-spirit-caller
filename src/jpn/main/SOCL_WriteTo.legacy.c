@@ -1,4 +1,4 @@
-#include <game/sockets.h>
+#include "../game/sockets.h"
 #include <nitro/os_sync.h>
 
 /* Queues data for sending. Returns how many bytes were queued, or an error below 0. */

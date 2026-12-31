@@ -20,6 +20,7 @@ extern void Text_InitArea(TextState*text,int width,int height),Text_SetWidthMode
 extern char *GameText_Get(int id);
 extern char *Deck_GetName(int index);
 extern void Text_Draw(TextState *text, s8 *string, char *tiles, int x, int y, int size);
+/* Draw the menu labels using the Japanese layout. */
 extern void Text_DrawMixed4bpp(TextState *text, s8 *string, char *tiles, int x, int y, int size);
 extern void Duel_SetUpFixedOpponent(int unused0);
 extern void GameText_Free(void);

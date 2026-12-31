@@ -11,7 +11,8 @@ int __flush_buffer(StandardFile *stream, unsigned int *out) {
         if (stream->binary == 0) {
             __convert_from_newlines(stream->buffer, &stream->count);
         }
-        result = stream->writeBuffer(stream->handle, stream->buffer, &stream->writeCount, stream->unk48);
+        result = stream->writeBuffer(stream->handle, stream->buffer, &stream->writeCount,
+                                     stream->writeArg);
         if (out != 0) {
             *out = stream->count;
         }

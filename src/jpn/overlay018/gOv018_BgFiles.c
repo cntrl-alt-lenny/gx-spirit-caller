@@ -1,7 +1,7 @@
 #include "../game/ov018_strings.h"
 #include "../game/ov018_core.h"
 
-/* The backgrounds. */
+/* The backgrounds. The Japanese title is "Spirit Summoner", the others "Spirit Caller". */
 char *gOv018_BgFiles[VERSIONS][BG_FILES] = {
     {
         gOv018_PathGx1J, gOv018_PathSs1J, gOv018_PathGx2J, gOv018_PathSs2J,

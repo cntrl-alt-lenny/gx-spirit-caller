@@ -1,6 +1,5 @@
+#include "../game/dwc_service_data.h"
 #include "../game/dwc_session.h"
-
-extern char gDwcApSocketSettingsDefaultText[]; /* "NINTENDO-DS" */
 
 /* What DwcAp_BuildSocketSettings starts from. It adds the memory functions and, for a saved
  * connection, the addresses. */

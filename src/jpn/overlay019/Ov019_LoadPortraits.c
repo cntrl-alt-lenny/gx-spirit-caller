@@ -15,6 +15,7 @@ void Ov019_LoadPortraits(DuelistInfo *info) {
     int portrait = Ov019_GetPortrait(info);
 
     if (portrait == DUELIST_DON_ZALOOG) {
+        /* There is a Japanese picture and one for the other languages. */
         if (gSave.language == LANGUAGE_JAPANESE) {
             MAKE_PATHS(files, portrait, gOv019_PathBustupJNcer, gOv019_PathBustupJNanr,
                 gOv019_PathBustupJNcgr, gOv019_PathBustupJNclr);

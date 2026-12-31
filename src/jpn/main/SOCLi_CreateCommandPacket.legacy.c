@@ -1,4 +1,4 @@
-#include <game/sockets.h>
+#include "../game/sockets.h"
 
 /* Takes a free command packet and fills its head; 0 if there is none. `wait` also tells whether
  * to wait for a free one. */

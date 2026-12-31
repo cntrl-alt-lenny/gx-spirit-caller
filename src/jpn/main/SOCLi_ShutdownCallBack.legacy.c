@@ -1,4 +1,4 @@
-#include <game/sockets.h>
+#include "../game/sockets.h"
 
 int SOCLi_ShutdownCallBack(CommandPacket *packet) {
     if (Socket_IsStream(packet->socket)) {

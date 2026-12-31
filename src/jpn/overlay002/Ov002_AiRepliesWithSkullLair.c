@@ -10,26 +10,20 @@ int Ov002_AiRepliesWithSkullLair(Ov002Effect *effect) {
     int slotIndex;
 
     graveMonsters = Ov002_CountMonstersInGrave(effect->player);
-    if (graveMonsters == 0) {
-        goto none;
-    }
-    for (slotIndex = 0; slotIndex < MONSTER_SLOTS; slotIndex++) {
-        int opponent = 1 - effect->player;
-        char *row = ROW_BYTES(opponent) + SLOT_OFFSET(slotIndex);
-        int id = CURSOR_SLOT(row).card.id;
-        u16 faceUp = CURSOR_SLOT(row).faceUp;
-        int level;
-        if (faceUp == 0 || id == 0) {
-            continue;
-        }
-        level = Ov002_GetSlotLevel(opponent, slotIndex);
-        if (level == 0) {
-            continue;
-        }
-        if (level <= graveMonsters) {
-            return 1;
+    if (graveMonsters != 0) {
+        for (slotIndex = 0; slotIndex < MONSTER_SLOTS; slotIndex++) {
+            int opponent = 1 - effect->player;
+            int id = SLOT(opponent, slotIndex).card.id;
+            u16 faceUp = SLOT(opponent, slotIndex).faceUp;
+            int level;
+            if (faceUp == 0 || id == 0) {
+                continue;
+            }
+            level = Ov002_GetSlotLevel(opponent, slotIndex);
+            if (level != 0 && level <= graveMonsters) {
+                return 1;
+            }
         }
     }
-none:
     return 0;
 }

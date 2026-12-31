@@ -6,21 +6,18 @@ int Ov002_AiShouldChangeEquipState(Ov002Effect *effect) {
     int i;
 
     if (effect->slot >= 5) {
-        if ((Ov002_GetEquippedSlot(effect->player, effect->slot) & 0xff) != effect->player) {
-            goto retone;
-        }
-        return 0;
-    }
-    if (EFFECTS.eventCount != 0) {
-        return 0;
-    }
-    i = 0;
-    do {
-        if (Ov002_GetSlotLinkKind(effect->player, effect->slot, effect->player, i) != 0) {
+        if ((Ov002_GetEquippedSlot(effect->player, effect->slot) & 0xff) == effect->player) {
             return 0;
         }
-        i++;
-    } while (i <= 10);
-retone:
+    } else {
+        if (EFFECTS.eventCount != 0) {
+            return 0;
+        }
+        for (i = 0; i <= 10; i++) {
+            if (Ov002_GetSlotLinkKind(effect->player, effect->slot, effect->player, i) != 0) {
+                return 0;
+            }
+        }
+    }
     return 1;
 }

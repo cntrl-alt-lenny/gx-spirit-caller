@@ -48,5 +48,5 @@ void Ov016_EraseFriend(Roster *roster) {
         }
         SHOW_FRIEND(roster->top + roster->cursor);
     }
-    roster->unk24 = roster->cursor;
+    roster->cursorCopy = roster->cursor;
 }

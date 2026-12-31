@@ -9,7 +9,7 @@ void Ov004_HandleNetworkScan(union WmEvent *event) {
     if (gOv004_NetworkSearch->stopped != 0) {
         return;
     }
-    if (result->operation != 0x26) {
+    if (result->command != 0x26) {
         return;
     }
 

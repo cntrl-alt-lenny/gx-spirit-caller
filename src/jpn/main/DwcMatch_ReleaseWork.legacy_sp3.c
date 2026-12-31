@@ -1,3 +1,4 @@
+/* DwcMatch_ReleaseWork -> src/jpn/main/DwcMatch_ReleaseWork.legacy_sp3.c (mwcc 1.2/sp4: push{lr}+sub sp,#4+pop{pc}) */
 #include "../game/dwc_match.h"
 #include "../game/dwc_peers.h"
 #include "../game/dwc_search.h"

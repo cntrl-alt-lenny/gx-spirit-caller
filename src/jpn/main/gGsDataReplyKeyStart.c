@@ -1,3 +1,3 @@
 #include "../game/reply_key.h"
 
-const ReplyKey gGsDataReplyKeyStart = { "\\" };
+const key_02060c48_t gGsDataReplyKeyStart = { "\\" };

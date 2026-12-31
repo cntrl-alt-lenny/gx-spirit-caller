@@ -1,4 +1,4 @@
-#include <game/sockets.h>
+#include "../game/sockets.h"
 
 /* Asks for an address or for more time with it, up to four times until an answer comes. *delay gets
  * the seconds until the next request: half the lease time when the server has agreed, otherwise

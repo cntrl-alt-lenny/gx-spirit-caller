@@ -3,7 +3,7 @@
  */
 
 #include "../game/socket_service.h"
-#include <game/sockets.h>
+#include "../game/sockets.h"
 
 struct CommandPipe;
 struct Socket;
