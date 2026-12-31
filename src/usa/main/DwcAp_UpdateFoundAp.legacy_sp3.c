@@ -3,7 +3,7 @@
 
 #include "../game/dwc_session.h"
 
-static inline int GetLevel_0203cff8(int info) {
+static inline int GetLevel_0203cfa8(int info) {
     unsigned char level;
 
     if (info & 2) {
@@ -17,7 +17,7 @@ static inline int GetLevel_0203cff8(int info) {
 void DwcAp_UpdateFoundAp(int idx, DwcApFound *rec, int flag, DwcApWork *g) {
     DwcApFound *e = &g->found[idx];
     DwcApFoundState *p = &g->foundState[idx];
-    unsigned char level = GetLevel_0203cff8(rec->info);
+    unsigned char level = GetLevel_0203cfa8(rec->info);
 
     if (level > p->level) {
         p->level = level;

@@ -8,16 +8,13 @@ int Ov002_FitsSlotMispolymerization(Ov002Effect *effect, int player, int idx) {
     if (idx >= 5)
         return 0;
     {
-        Ov002CardWord *slot = (Ov002CardWord *)((char *)&gOv002_Duel +
-                (player & 1) * 0x868 + 0x30 + idx * 20);
-        unsigned int id = slot->id;
+        unsigned int id = gOv002_Duel.players[player & 1].slots[idx].card.id;
         if (id == 0)
             return 0;
         if (Card_IsFusion(id) == 0)
             return 0;
     }
-    /* Keep the byte offsets for faceUp to match the indexed loads. */
-    if (*(unsigned short *)(gOv002_Duel_SlotActive + (player & 1) * 0x868 + idx * 20) == 0)
+    if (gOv002_Duel.players[player & 1].slots[idx].faceUp == 0)
         return 0;
     return Ov002_IsSlotUnaffectedByEffect(effect, player, idx) == 0;
 }

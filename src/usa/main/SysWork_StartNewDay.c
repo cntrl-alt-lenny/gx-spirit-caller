@@ -4,14 +4,13 @@
 #include "../game/system_calls.h"
 #include "../game/scene2d.h"
 
-#define DUELS_TODAY 0xff0               /* DuelistState.duelsToday in the word at 0x10 */
 #define PACK_AT(base) ((SavedPack *)((base) + (u32)&((Save *)0)->packs))
 
 /* Ends the day: the shop, the duelists, the ships, the spirits and the mail change to the next one.
  * The ships are prepared here for the weekday that comes. */
 void SysWork_StartNewDay(void) {
     int i;
-    char *record = (char *)GetSystemWork();     /* starts with SavedSystem.people */
+    DuelistState *person = GetSystemWork()->people;
     unsigned char *base;
 
     /* The shop sells twice a day. The lower bits of shopFlags count what it has done already. */
@@ -21,8 +20,8 @@ void SysWork_StartNewDay(void) {
     gSave.shopFlags = 0;
     /* Resets duelsToday of the 86 people. The original makes nine steps more: they clear the same bits
      * in event.flags, in the unknown space after it and, last, in the word with visitEventSeen. */
-    for (i = 0; i < 95; i++, record += sizeof(DuelistState)) {
-        *(u32 *)(record + 0x10) &= ~DUELS_TODAY;
+    for (i = 0; i < 95; i++, person++) {
+        person->duelsToday = 0;
     }
     switch (SysWork_GetWeekday()) {
     case MONDAY:

@@ -8754,7 +8754,7 @@ src/usa/main/NNS_G2dFontInitUTF16.c:
 src/usa/main/GetGlyphIndex.legacy_sp3.c:
     complete
     .text start:0x020800c4 end:0x02080198
-src/usa/main/func_02080198.s:
+src/usa/main/G2d_ArrangeSpriteTiles.legacy_sp3.c:
     complete
     .text start:0x02080198 end:0x020804c8
 src/usa/main/NNSi_G2dCalcRequiredOBJ.legacy_sp3.c:
@@ -8766,7 +8766,7 @@ src/usa/main/NNS_G2dMapScrToChar256x16Pltt.legacy_sp3.c:
 src/usa/main/NNS_G2dMapScrToCharText.legacy_sp3.c:
     complete
     .text start:0x02080588 end:0x02080640
-src/usa/main/NNS_G2dCharCanvasInitForOBJ1D.c:
+src/usa/main/NNS_G2dCharCanvasInitForOBJ1D.legacy_sp3.c:
     complete
     .text start:0x02080640 end:0x020806d0
 src/usa/main/NNS_G2dCharCanvasInitForBG.c:
@@ -8802,7 +8802,7 @@ src/usa/main/ClearChar.legacy_sp3.c:
 src/usa/main/OBJSizeToShape.c:
     complete
     .text start:0x02081394 end:0x020813b0
-src/usa/main/func_020813b0.s:
+src/usa/main/GetCharIndex1D.legacy_sp3.c:
     complete
     .text start:0x020813b0 end:0x020814b0
 src/usa/main/NNSi_G2dTextCanvasDrawTextRect.legacy_sp3.c:
@@ -10252,7 +10252,7 @@ src/usa/main/OSi_PostIrqEvent.legacy.c:
 libs/nitro/OS_DefaultIrqHandler.legacy.c:
     complete
     .text start:0x02090488 end:0x0209048c
-src/usa/main/func_0209048c.s:
+src/usa/main/OS_SetIrqStackChecker.legacy.c:
     complete
     .text start:0x0209048c end:0x020904c0
 src/usa/main/OS_ResetRequestIrqMask.legacy.c:
@@ -10445,7 +10445,7 @@ src/usa/main/OS_ExitThread.legacy.c:
 src/usa/main/OS_CreateThread.legacy.c:
     complete
     .text start:0x02091c3c end:0x02091d44
-src/usa/main/func_02091d44.s:
+src/usa/main/OS_InitThread.legacy.c:
     complete
     .text start:0x02091d44 end:0x02091ea0
 src/usa/main/OSi_RescheduleThread.legacy.c:
@@ -10573,7 +10573,7 @@ src/usa/main/OS_SetArenaHi.c:
 src/usa/main/func_02092974.legacy.c:
     complete
     .text start:0x02092974 end:0x02092a60
-src/usa/main/func_02092a60.s:
+src/usa/main/Os_GetInitialArenaHigh.legacy.c:
     complete
     .text start:0x02092a60 end:0x02092b90
 src/usa/main/OS_GetArenaLo.c:
@@ -10636,7 +10636,7 @@ src/usa/main/Os_ReserveTimer.c:
 src/usa/main/Os_ReadTimerZero.c:
     complete
     .text start:0x02092fb8 end:0x02092fc8
-src/usa/main/func_02092fc8.s:
+src/usa/main/OS_GetTick.legacy.c:
     complete
     .text start:0x02092fc8 end:0x02093078
 src/usa/main/OSi_CountUpTick.legacy.c:
@@ -11459,7 +11459,7 @@ src/usa/main/PM_SetLCDPower.c:
 src/usa/main/PMi_SetLCDPower.legacy.c:
     complete
     .text start:0x0209a990 end:0x0209aa80
-src/usa/main/func_0209aa80.s:
+src/usa/main/PM_GoSleepMode.legacy.c:
     complete
     .text start:0x0209aa80 end:0x0209acc0
 src/usa/main/PMi_SendPxiData.legacy.c:
@@ -11689,7 +11689,7 @@ src/usa/main/CARDi_OnFifoRecv.legacy.c:
 src/usa/main/Cartridge_SendPxiWord.legacy.c:
     complete
     .text start:0x0209d394 end:0x0209d3f8
-src/usa/main/func_0209d3f8.s:
+src/usa/main/CARDi_CheckPulledOutCore.legacy.c:
     complete
     .text start:0x0209d3f8 end:0x0209d468
 src/usa/main/CARD_TerminateForPulledOut.legacy.c:
@@ -14671,9 +14671,17 @@ src/usa/main/gGsReportHostName.c:
     complete
     .bss start:0x0219eaa4 end:0x0219ebe4
 
+src/usa/main/gDwcMatchKeys.c:
+    complete
+    .bss start:0x0219dbd4 end:0x0219e30c
+
 src/usa/main/bss/data_main_bss_0219db94.s:
     complete
-    .bss start:0x0219db94 end:0x0219e310
+    .bss start:0x0219db94 end:0x0219dbd4
+
+src/usa/main/bss/data_main_bss_0219db94_0219e30c.s:
+    complete
+    .bss start:0x0219e30c end:0x0219e310
 
 src/usa/main/gGsAvailabilityCheck.c:
     complete
@@ -16876,7 +16884,7 @@ src/usa/main/data/gDuelistSpots.c:
     complete
     .data start:0x020c590c end:0x020c5950
 
-src/usa/main/data/data_020c5950.c:
+src/usa/main/data/gDuelistSpotTimeNoon3.c:
     complete
     .data start:0x020c5950 end:0x020c5958
 
@@ -16884,7 +16892,7 @@ src/usa/main/data/gStoreClerkNameTome.c:
     complete
     .data start:0x020c5958 end:0x020c5960
 
-src/usa/main/data/data_020c5960.c:
+src/usa/main/data/gDuelistSpotTimeEvening3.c:
     complete
     .data start:0x020c5960 end:0x020c5968
 
@@ -16892,11 +16900,11 @@ src/usa/main/data/gStoreScriptTokenSHIP.c:
     complete
     .data start:0x020c5968 end:0x020c5970
 
-src/usa/main/data/data_020c5970.c:
+src/usa/main/data/gDuelistSpotTimeNight4.c:
     complete
     .data start:0x020c5970 end:0x020c59a0
 
-src/usa/main/data/data_020c59a0.c:
+src/usa/main/data/gDuelistSpotTimeNight3.c:
     complete
     .data start:0x020c59a0 end:0x020c59b0
 
@@ -16904,7 +16912,7 @@ src/usa/main/data/gReferenceRoomScriptTokenTUTO.c:
     complete
     .data start:0x020c59b0 end:0x020c59b8
 
-src/usa/main/data/data_020c59b8.c:
+src/usa/main/data/gDuelistSpotTimeNoon2.c:
     complete
     .data start:0x020c59b8 end:0x020c59c0
 
@@ -16912,7 +16920,7 @@ src/usa/main/data/gReferenceRoomScriptTokenTUME.c:
     complete
     .data start:0x020c59c0 end:0x020c59c8
 
-src/usa/main/data/data_020c59c8.c:
+src/usa/main/data/gDuelistSpotTimeNight2.c:
     complete
     .data start:0x020c59c8 end:0x020c59d0
 
@@ -16980,7 +16988,7 @@ src/usa/main/data/gStoreScriptTokenPRELIST.c:
     complete
     .data start:0x020c5a68 end:0x020c5a74
 
-src/usa/main/data/data_020c5a74.c:
+src/usa/main/data/gDuelistSpotTimeAfterSchool4.c:
     complete
     .data start:0x020c5a74 end:0x020c5a80
 
@@ -18060,501 +18068,9 @@ src/usa/main/data/gEffectE1030Scale2.c:
     complete
     .data start:0x020d2eac end:0x020d2ec0
 
-src/usa/main/data/gPath_effect_e0002_b_narc.c:
+src/usa/main/data/effectFileNames.c:
     complete
-    .data start:0x020d6aac end:0x020d6ac4
-
-src/usa/main/data/gFile_e0002_b_mdl_bin.c:
-    complete
-    .data start:0x020d6ac4 end:0x020d6ad4
-
-src/usa/main/data/gFile_e0003_01_mdlanm_bin.c:
-    complete
-    .data start:0x020d6be0 end:0x020d6bf4
-
-src/usa/main/data/gFile_e0003_01_matanm_bin.c:
-    complete
-    .data start:0x020d6bf4 end:0x020d6c08
-
-src/usa/main/data/gFile_e0003_03_mdlanm_bin.c:
-    complete
-    .data start:0x020d6c84 end:0x020d6c98
-
-src/usa/main/data/gFile_e0003_03_matanm_bin.c:
-    complete
-    .data start:0x020d6c98 end:0x020d6cac
-
-src/usa/main/data/gFile_e0007_mawari_mdlanm_bin.c:
-    complete
-    .data start:0x020d7084 end:0x020d709c
-
-src/usa/main/data/gFile_e0007_mawari_matanm_bin.c:
-    complete
-    .data start:0x020d709c end:0x020d70b4
-
-src/usa/main/data/gFile_e0007_mawari_texanm_bin.c:
-    complete
-    .data start:0x020d70b4 end:0x020d70cc
-
-src/usa/main/data/gFile_e0009_back_matanm_bin.c:
-    complete
-    .data start:0x020d71d0 end:0x020d71fc
-
-src/usa/main/data/gFile_e0009_3_card_mdlanm_bin.c:
-    complete
-    .data start:0x020d7288 end:0x020d72a0
-
-src/usa/main/data/gFile_e0009_3_card_matanm_bin.c:
-    complete
-    .data start:0x020d72a0 end:0x020d72b8
-
-src/usa/main/data/gFile_e0014_t_tubo_mdlanm_bin.c:
-    complete
-    .data start:0x020d7440 end:0x020d7458
-
-src/usa/main/data/gFile_e0014_t_tubo_texanm_bin.c:
-    complete
-    .data start:0x020d7458 end:0x020d7470
-
-src/usa/main/data/gFile_e0014_h_tubo_mdlanm_bin.c:
-    complete
-    .data start:0x020d74ec end:0x020d7504
-
-src/usa/main/data/gFile_e0014_h_tubo_texanm_bin.c:
-    complete
-    .data start:0x020d7504 end:0x020d751c
-
-src/usa/main/data/gPath_effect_e0016_honoo_narc.c:
-    complete
-    .data start:0x020d75ac end:0x020d75c8
-
-src/usa/main/data/gFile_e0016_honoo_mdl_bin.c:
-    complete
-    .data start:0x020d75c8 end:0x020d75dc
-
-src/usa/main/data/gPath_effect_e0025_n_narc.c:
-    complete
-    .data start:0x020d7bd8 end:0x020d7bf0
-
-src/usa/main/data/gFile_e0025_n_mdl_bin.c:
-    complete
-    .data start:0x020d7bf0 end:0x020d7c00
-
-src/usa/main/data/gPath_effect_e1100_b_narc.c:
-    complete
-    .data start:0x020d8c38 end:0x020d8c50
-
-src/usa/main/data/gFile_e1100_b_mdl_bin.c:
-    complete
-    .data start:0x020d8c50 end:0x020d8c60
-
-src/usa/main/data/gPath_effect_e1100_d_narc.c:
-    complete
-    .data start:0x020d8cd4 end:0x020d8cec
-
-src/usa/main/data/gFile_e1100_d_mdl_bin.c:
-    complete
-    .data start:0x020d8cec end:0x020d8cfc
-
-src/usa/main/data/gFile_e1109_haikei_mdlanm_bin.c:
-    complete
-    .data start:0x020d8f68 end:0x020d8f80
-
-src/usa/main/data/gFile_e1109_haikei_texanm_bin.c:
-    complete
-    .data start:0x020d8f80 end:0x020d8f98
-
-src/usa/main/data/gPath_effect_e1109_a_narc.c:
-    complete
-    .data start:0x020d8f98 end:0x020d8fb0
-
-src/usa/main/data/gFile_e1109_a_mdl_bin.c:
-    complete
-    .data start:0x020d8fb0 end:0x020d8fc0
-
-src/usa/main/data/gPath_effect_e1109_c_narc.c:
-    complete
-    .data start:0x020d9034 end:0x020d904c
-
-src/usa/main/data/gFile_e1109_c_mdl_bin.c:
-    complete
-    .data start:0x020d904c end:0x020d905c
-
-src/usa/main/data/gPath_effect_e1109_e_narc.c:
-    complete
-    .data start:0x020d90d0 end:0x020d90e8
-
-src/usa/main/data/gFile_e1109_e_mdl_bin.c:
-    complete
-    .data start:0x020d90e8 end:0x020d90f8
-
-src/usa/main/data/gPath_effect_e1125_t_narc.c:
-    complete
-    .data start:0x020d9538 end:0x020d9550
-
-src/usa/main/data/gFile_e1125_t_mdl_bin.c:
-    complete
-    .data start:0x020d9550 end:0x020d9560
-
-src/usa/main/data/gFile_e1125_d_lt_mdlanm_bin.c:
-    complete
-    .data start:0x020d9628 end:0x020d9654
-
-src/usa/main/data/gFile_e1125_e_lt_mdlanm_bin.c:
-    complete
-    .data start:0x020d9698 end:0x020d96c4
-
-src/usa/main/data/gFile_e1125_a_lt_mdlanm_bin.c:
-    complete
-    .data start:0x020d9708 end:0x020d9734
-
-src/usa/main/data/gFile_e1125_t_lt_mdlanm_bin.c:
-    complete
-    .data start:0x020d9778 end:0x020d97a4
-
-src/usa/main/data/gFile_e1125_h_lt_mdlanm_bin.c:
-    complete
-    .data start:0x020d97e8 end:0x020d9814
-
-src/usa/main/data/gFile_e1125_h_lt_texptn_bin.c:
-    complete
-    .data start:0x020d9814 end:0x020d9840
-
-src/usa/main/data/gFile_e1138_t_01_mdlanm_bin.c:
-    complete
-    .data start:0x020d99b0 end:0x020d99dc
-
-src/usa/main/data/gPath_effect_e1138_t2_01_narc.c:
-    complete
-    .data start:0x020d99dc end:0x020d99f8
-
-src/usa/main/data/gFile_e1138_t2_01_mdl_bin.c:
-    complete
-    .data start:0x020d99f8 end:0x020d9a0c
-
-src/usa/main/data/gFile_e1138_t_02_mdlanm_bin.c:
-    complete
-    .data start:0x020d9a68 end:0x020d9a94
-
-src/usa/main/data/gFile_m4998eff_mdlanm_bin.c:
-    complete
-    .data start:0x020d9b10 end:0x020d9b24
-
-src/usa/main/data/gFile_m4998eff_matanm_bin.c:
-    complete
-    .data start:0x020d9b24 end:0x020d9b38
-
-src/usa/main/data/gFile_m4998eff_texanm_bin.c:
-    complete
-    .data start:0x020d9b38 end:0x020d9b4c
-
-src/usa/main/data/gFile_m4999eff_mdlanm_bin.c:
-    complete
-    .data start:0x020d9bc8 end:0x020d9bdc
-
-src/usa/main/data/gFile_m4999eff_matanm_bin.c:
-    complete
-    .data start:0x020d9bdc end:0x020d9bf0
-
-src/usa/main/data/gFile_m4999eff_texanm_bin.c:
-    complete
-    .data start:0x020d9bf0 end:0x020d9c04
-
-src/usa/main/data/gFile_m5000eff_mdlanm_bin.c:
-    complete
-    .data start:0x020d9c80 end:0x020d9c94
-
-src/usa/main/data/gFile_m5000eff_matanm_bin.c:
-    complete
-    .data start:0x020d9c94 end:0x020d9ca8
-
-src/usa/main/data/gFile_m5000eff_texanm_bin.c:
-    complete
-    .data start:0x020d9ca8 end:0x020d9cbc
-
-src/usa/main/data/gFile_m5451eff_mdlanm_bin.c:
-    complete
-    .data start:0x020d9d38 end:0x020d9d4c
-
-src/usa/main/data/gFile_m5451eff_texanm_bin.c:
-    complete
-    .data start:0x020d9d4c end:0x020d9d60
-
-src/usa/main/data/gFile_f_magic_4337_mdlanm_bin.c:
-    complete
-    .data start:0x020da1e8 end:0x020da200
-
-src/usa/main/data/gFile_f_magic_4337_matanm_bin.c:
-    complete
-    .data start:0x020da200 end:0x020da218
-
-src/usa/main/data/gFile_f_magic_4339_mdlanm_bin.c:
-    complete
-    .data start:0x020da2ac end:0x020da2c4
-
-src/usa/main/data/gFile_f_magic_4339_matanm_bin.c:
-    complete
-    .data start:0x020da2c4 end:0x020da2dc
-
-src/usa/main/data/gFile_f_magic_4341_mdlanm_bin.c:
-    complete
-    .data start:0x020da370 end:0x020da388
-
-src/usa/main/data/gFile_f_magic_4341_matanm_bin.c:
-    complete
-    .data start:0x020da388 end:0x020da3a0
-
-src/usa/main/data/gFile_f_magic_4932_mdlanm_bin.c:
-    complete
-    .data start:0x020da434 end:0x020da44c
-
-src/usa/main/data/gFile_f_magic_4932_matanm_bin.c:
-    complete
-    .data start:0x020da44c end:0x020da464
-
-src/usa/main/data/gFile_f_magic_4934_mdlanm_bin.c:
-    complete
-    .data start:0x020da4f8 end:0x020da510
-
-src/usa/main/data/gFile_f_magic_4934_matanm_bin.c:
-    complete
-    .data start:0x020da510 end:0x020da528
-
-src/usa/main/data/gFile_f_magic_4936_mdlanm_bin.c:
-    complete
-    .data start:0x020da5bc end:0x020da5d4
-
-src/usa/main/data/gFile_f_magic_4936_matanm_bin.c:
-    complete
-    .data start:0x020da5d4 end:0x020da5ec
-
-src/usa/main/data/gFile_f_magic_5276_mdlanm_bin.c:
-    complete
-    .data start:0x020da680 end:0x020da698
-
-src/usa/main/data/gFile_f_magic_5276_matanm_bin.c:
-    complete
-    .data start:0x020da698 end:0x020da6b0
-
-src/usa/main/data/gFile_f_magic_5387_mdlanm_bin.c:
-    complete
-    .data start:0x020da744 end:0x020da75c
-
-src/usa/main/data/gFile_f_magic_5387_matanm_bin.c:
-    complete
-    .data start:0x020da75c end:0x020da774
-
-src/usa/main/data/gFile_f_magic_5791_mdlanm_bin.c:
-    complete
-    .data start:0x020da808 end:0x020da820
-
-src/usa/main/data/gFile_f_magic_5791_matanm_bin.c:
-    complete
-    .data start:0x020da820 end:0x020da838
-
-src/usa/main/data/gFile_f_magic_6207_mdlanm_bin.c:
-    complete
-    .data start:0x020da8cc end:0x020da8e4
-
-src/usa/main/data/gFile_f_magic_6207_matanm_bin.c:
-    complete
-    .data start:0x020da8e4 end:0x020da8fc
-
-src/usa/main/data/gFile_f_magic_6399_mdlanm_bin.c:
-    complete
-    .data start:0x020da990 end:0x020da9a8
-
-src/usa/main/data/gFile_f_magic_6399_matanm_bin.c:
-    complete
-    .data start:0x020da9a8 end:0x020da9c0
-
-src/usa/main/data/gFile_f_magic_6668_mdlanm_bin.c:
-    complete
-    .data start:0x020daa54 end:0x020daa6c
-
-src/usa/main/data/gFile_f_magic_6668_matanm_bin.c:
-    complete
-    .data start:0x020daa6c end:0x020daa84
-
-src/usa/main/data/gFile_f_magic_6759_mdlanm_bin.c:
-    complete
-    .data start:0x020dab18 end:0x020dab30
-
-src/usa/main/data/gFile_f_magic_6759_matanm_bin.c:
-    complete
-    .data start:0x020dab30 end:0x020dab48
-
-src/usa/main/data/gFile_f_magic_6823_mdlanm_bin.c:
-    complete
-    .data start:0x020dabdc end:0x020dabf4
-
-src/usa/main/data/gFile_f_magic_6823_matanm_bin.c:
-    complete
-    .data start:0x020dabf4 end:0x020dac0c
-
-src/usa/main/data/gFile_due_bg02_mdlanm_bin.c:
-    complete
-    .data start:0x020dac80 end:0x020dac94
-
-src/usa/main/data/gFile_due_bg02_texanm_bin.c:
-    complete
-    .data start:0x020dac94 end:0x020daca8
-
-src/usa/main/data/gPath_effect_bg_yami_narc.c:
-    complete
-    .data start:0x020daca8 end:0x020dacc0
-
-src/usa/main/data/gFile_bg_yami_mdl_bin.c:
-    complete
-    .data start:0x020dacc0 end:0x020dacd0
-
-src/usa/main/data/gFile_bg_noa_mdlanm_bin.c:
-    complete
-    .data start:0x020dad1c end:0x020dad40
-
-src/usa/main/data/gFile_due_gogo_mdlanm_bin.c:
-    complete
-    .data start:0x020dae6c end:0x020dae80
-
-src/usa/main/data/gFile_due_gogo_texanm_bin.c:
-    complete
-    .data start:0x020dae80 end:0x020dae94
-
-src/usa/main/data/gFile_due_yoru_mdlanm_bin.c:
-    complete
-    .data start:0x020daf18 end:0x020daf2c
-
-src/usa/main/data/gFile_due_yoru_texanm_bin.c:
-    complete
-    .data start:0x020daf2c end:0x020daf40
-
-src/usa/main/data/gFile_bg_tsume_mdlanm_bin.c:
-    complete
-    .data start:0x020dafc0 end:0x020dafd4
-
-src/usa/main/data/gFile_bg_tsume_texanm_bin.c:
-    complete
-    .data start:0x020dafd4 end:0x020dafe8
-
-src/usa/main/data/gPath_effect_stg_01a_narc.c:
-    complete
-    .data start:0x020dafe8 end:0x020db000
-
-src/usa/main/data/gFile_stg_01a_mdl_bin.c:
-    complete
-    .data start:0x020db000 end:0x020db010
-
-src/usa/main/data/gPath_effect_stg_02a_magma_d_narc.c:
-    complete
-    .data start:0x020db19c end:0x020db1bc
-
-src/usa/main/data/gFile_stg_02a_magma_d_mdl_bin.c:
-    complete
-    .data start:0x020db1bc end:0x020db1d4
-
-src/usa/main/data/gPath_effect_stg_02c_magma_d_narc.c:
-    complete
-    .data start:0x020db370 end:0x020db390
-
-src/usa/main/data/gFile_stg_02c_magma_d_mdl_bin.c:
-    complete
-    .data start:0x020db390 end:0x020db3a8
-
-src/usa/main/data/gPath_effect_stg_04a_narc.c:
-    complete
-    .data start:0x020db54c end:0x020db564
-
-src/usa/main/data/gFile_stg_04a_mdl_bin.c:
-    complete
-    .data start:0x020db564 end:0x020db574
-
-src/usa/main/data/gPath_effect_stg_07a_narc.c:
-    complete
-    .data start:0x020db83c end:0x020db854
-
-src/usa/main/data/gFile_stg_07a_mdl_bin.c:
-    complete
-    .data start:0x020db854 end:0x020db864
-
-src/usa/main/data/gPath_effect_stg_08b_narc.c:
-    complete
-    .data start:0x020dba00 end:0x020dba18
-
-src/usa/main/data/gFile_stg_08b_mdl_bin.c:
-    complete
-    .data start:0x020dba18 end:0x020dba28
-
-src/usa/main/data/gPath_effect_stg_09c_narc.c:
-    complete
-    .data start:0x020dbbc4 end:0x020dbbdc
-
-src/usa/main/data/gFile_stg_09c_mdl_bin.c:
-    complete
-    .data start:0x020dbbdc end:0x020dbbec
-
-src/usa/main/data/gPath_effect_stg_11a_narc.c:
-    complete
-    .data start:0x020dbd88 end:0x020dbda0
-
-src/usa/main/data/gFile_stg_11a_mdl_bin.c:
-    complete
-    .data start:0x020dbda0 end:0x020dbdb0
-
-src/usa/main/data/gPath_effect_stg_12a_2_d_narc.c:
-    complete
-    .data start:0x020dbe04 end:0x020dbe20
-
-src/usa/main/data/gFile_stg_12a_2_d_mdl_bin.c:
-    complete
-    .data start:0x020dbe20 end:0x020dbe34
-
-src/usa/main/data/gPath_effect_stg_12c_2_d_narc.c:
-    complete
-    .data start:0x020dbf80 end:0x020dbf9c
-
-src/usa/main/data/gFile_stg_12c_2_d_mdl_bin.c:
-    complete
-    .data start:0x020dbf9c end:0x020dbfb0
-
-src/usa/main/data/gPath_effect_stg_14a_narc.c:
-    complete
-    .data start:0x020dc150 end:0x020dc168
-
-src/usa/main/data/gFile_stg_14a_mdl_bin.c:
-    complete
-    .data start:0x020dc168 end:0x020dc178
-
-src/usa/main/data/gPath_effect_stg_16a_narc.c:
-    complete
-    .data start:0x020dc468 end:0x020dc480
-
-src/usa/main/data/gFile_stg_16a_mdl_bin.c:
-    complete
-    .data start:0x020dc480 end:0x020dc490
-
-src/usa/main/data/gPath_effect_stg_19a_narc.c:
-    complete
-    .data start:0x020dc598 end:0x020dc5b0
-
-src/usa/main/data/gFile_stg_19a_mdl_bin.c:
-    complete
-    .data start:0x020dc5b0 end:0x020dc5c0
-
-src/usa/main/data/gPath_effect_stg_20a_narc.c:
-    complete
-    .data start:0x020dc61c end:0x020dc634
-
-src/usa/main/data/gFile_stg_20a_mdl_bin.c:
-    complete
-    .data start:0x020dc634 end:0x020dc644
-
-src/usa/main/data/gPath_effect_stg_21b_narc.c:
-    complete
-    .data start:0x020dc6c8 end:0x020dc6e0
-
-src/usa/main/data/gFile_stg_21b_mdl_bin.c:
-    complete
-    .data start:0x020dc6e0 end:0x020dc6f0
+    .data start:0x020d6980 end:0x020dcee0
 
 src/usa/main/data/gEffectModelData.c:
     complete
@@ -18632,17 +18148,9 @@ src/usa/main/data/gDuelEffectSubDetailMoveBack.c:
     complete
     .data start:0x020e63e4 end:0x020e6408
 
-src/usa/main/data/gPath_monplane_basic_guard_6_narc.c:
+src/usa/main/data/monsterFileNames.c:
     complete
-    .data start:0x020f085c end:0x020f087c
-
-src/usa/main/data/gFile_m4772_g_anm_mdl_bin.c:
-    complete
-    .data start:0x020f09b0 end:0x020f09c4
-
-src/usa/main/data/gFile_m4880_g_anm_mdl_bin.c:
-    complete
-    .data start:0x020f0a10 end:0x020f0a24
+    .data start:0x020e64d0 end:0x020f0d00
 
 src/usa/main/data/gMonplaneGuardModels.c:
     complete
@@ -18864,41 +18372,9 @@ src/usa/main/data/gPackInfoMesh.c:
     complete
     .data start:0x020fa000 end:0x020fa030
 
-src/usa/main/data/gPath_trunk_base01_LZ5bg.c:
+src/usa/main/data/trunkFileNames.c:
     complete
-    .data start:0x020fa370 end:0x020fa384
-
-src/usa/main/data/gPath_trunk_base02_LZ5bg.c:
-    complete
-    .data start:0x020fa384 end:0x020fa398
-
-src/usa/main/data/gPath_trunk_base03_LZ5bg.c:
-    complete
-    .data start:0x020fa398 end:0x020fa3ac
-
-src/usa/main/data/gPath_trunk_base04_LZ5bg.c:
-    complete
-    .data start:0x020fa3ac end:0x020fa3c0
-
-src/usa/main/data/gPath_trunk_trade_base01_LZ5bg.c:
-    complete
-    .data start:0x020fa490 end:0x020fa4c4
-
-src/usa/main/data/gPath_trunk_dmenu_base01_LZ5bg.c:
-    complete
-    .data start:0x020fa590 end:0x020fa5c4
-
-src/usa/main/data/gPath_trunk_dmenu_base03_LZ5bg.c:
-    complete
-    .data start:0x020fa5c4 end:0x020fa5f8
-
-src/usa/main/data/gPath_trunk_dfile_base02_LZ5bg.c:
-    complete
-    .data start:0x020fa5f8 end:0x020fa62c
-
-src/usa/main/data/gPath_trunk_filter_frame_LZ5bg.c:
-    complete
-    .data start:0x020fa6a4 end:0x020fa6d8
+    .data start:0x020fa370 end:0x020fa800
 
 src/usa/main/data/gTrunkBackgrounds.c:
     complete
@@ -22668,638 +22144,6 @@ src/usa/main/data/gDuelEffectSubPopupModelCommands.c:
     complete
     .data start:0x020e6408 end:0x020e64d0
 
-src/usa/main/data/gPath_monplane_m4007_anm_narc.c:
-    complete
-    .data start:0x020e64d0 end:0x020e64ec
-
-src/usa/main/data/gPath_monplane_m4008_anm_narc.c:
-    complete
-    .data start:0x020e6528 end:0x020e6544
-
-src/usa/main/data/gPath_monplane_m4012_anm_narc.c:
-    complete
-    .data start:0x020e6634 end:0x020e6650
-
-src/usa/main/data/gPath_monplane_m4017_anm_narc.c:
-    complete
-    .data start:0x020e6740 end:0x020e675c
-
-src/usa/main/data/gPath_monplane_m4021_anm_narc.c:
-    complete
-    .data start:0x020e684c end:0x020e6868
-
-src/usa/main/data/gPath_monplane_m4025_anm_narc.c:
-    complete
-    .data start:0x020e6958 end:0x020e6974
-
-src/usa/main/data/gPath_monplane_m4029_anm_narc.c:
-    complete
-    .data start:0x020e6a64 end:0x020e6a80
-
-src/usa/main/data/gPath_monplane_m4033_anm_narc.c:
-    complete
-    .data start:0x020e6b70 end:0x020e6b8c
-
-src/usa/main/data/gPath_monplane_m4038_anm_narc.c:
-    complete
-    .data start:0x020e6c7c end:0x020e6c98
-
-src/usa/main/data/gPath_monplane_m4042_anm_narc.c:
-    complete
-    .data start:0x020e6d88 end:0x020e6da4
-
-src/usa/main/data/gPath_monplane_m4046_anm_narc.c:
-    complete
-    .data start:0x020e6e94 end:0x020e6eb0
-
-src/usa/main/data/gPath_monplane_m4051_anm_narc.c:
-    complete
-    .data start:0x020e6fa0 end:0x020e6fbc
-
-src/usa/main/data/gPath_monplane_m4055_anm_narc.c:
-    complete
-    .data start:0x020e70ac end:0x020e70c8
-
-src/usa/main/data/gPath_monplane_m4059_anm_narc.c:
-    complete
-    .data start:0x020e71b8 end:0x020e71d4
-
-src/usa/main/data/gPath_monplane_m4063_anm_narc.c:
-    complete
-    .data start:0x020e72c4 end:0x020e72e0
-
-src/usa/main/data/gPath_monplane_m4067_anm_narc.c:
-    complete
-    .data start:0x020e73d0 end:0x020e73ec
-
-src/usa/main/data/gPath_monplane_m4071_anm_narc.c:
-    complete
-    .data start:0x020e74dc end:0x020e74f8
-
-src/usa/main/data/gPath_monplane_m4075_anm_narc.c:
-    complete
-    .data start:0x020e75e8 end:0x020e7604
-
-src/usa/main/data/gPath_monplane_m4079_anm_narc.c:
-    complete
-    .data start:0x020e76f4 end:0x020e7710
-
-src/usa/main/data/gPath_monplane_m4084_anm_narc.c:
-    complete
-    .data start:0x020e7800 end:0x020e781c
-
-src/usa/main/data/gPath_monplane_m4088_anm_narc.c:
-    complete
-    .data start:0x020e790c end:0x020e7928
-
-src/usa/main/data/gPath_monplane_m4089_anm_narc.c:
-    complete
-    .data start:0x020e7964 end:0x020e7980
-
-src/usa/main/data/gPath_monplane_m4094_anm_narc.c:
-    complete
-    .data start:0x020e7a70 end:0x020e7a8c
-
-src/usa/main/data/gPath_monplane_m4098_anm_narc.c:
-    complete
-    .data start:0x020e7b7c end:0x020e7b98
-
-src/usa/main/data/gPath_monplane_m4102_anm_narc.c:
-    complete
-    .data start:0x020e7c88 end:0x020e7ca4
-
-src/usa/main/data/gPath_monplane_m4106_anm_narc.c:
-    complete
-    .data start:0x020e7d94 end:0x020e7db0
-
-src/usa/main/data/gPath_monplane_m4126_anm_narc.c:
-    complete
-    .data start:0x020e7ea0 end:0x020e7ebc
-
-src/usa/main/data/gPath_monplane_m4205_anm_narc.c:
-    complete
-    .data start:0x020e7fac end:0x020e7fc8
-
-src/usa/main/data/gPath_monplane_m4230_anm_narc.c:
-    complete
-    .data start:0x020e80b8 end:0x020e80d4
-
-src/usa/main/data/gPath_monplane_m4264_anm_narc.c:
-    complete
-    .data start:0x020e81c4 end:0x020e81e0
-
-src/usa/main/data/gPath_monplane_m4284_anm_narc.c:
-    complete
-    .data start:0x020e82d0 end:0x020e82ec
-
-src/usa/main/data/gPath_monplane_m4366_anm_narc.c:
-    complete
-    .data start:0x020e83dc end:0x020e83f8
-
-src/usa/main/data/gPath_monplane_m4373_anm_narc.c:
-    complete
-    .data start:0x020e84e8 end:0x020e8504
-
-src/usa/main/data/gPath_monplane_m4377_anm_narc.c:
-    complete
-    .data start:0x020e85f4 end:0x020e8610
-
-src/usa/main/data/gPath_monplane_m4381_anm_narc.c:
-    complete
-    .data start:0x020e8700 end:0x020e871c
-
-src/usa/main/data/gPath_monplane_m4385_anm_narc.c:
-    complete
-    .data start:0x020e880c end:0x020e8828
-
-src/usa/main/data/gPath_monplane_m4390_anm_narc.c:
-    complete
-    .data start:0x020e8970 end:0x020e898c
-
-src/usa/main/data/gPath_monplane_m4396_anm_narc.c:
-    complete
-    .data start:0x020e8a7c end:0x020e8a98
-
-src/usa/main/data/gPath_monplane_m4413_anm_narc.c:
-    complete
-    .data start:0x020e8b88 end:0x020e8ba4
-
-src/usa/main/data/gPath_monplane_m4431_anm_narc.c:
-    complete
-    .data start:0x020e8c94 end:0x020e8cb0
-
-src/usa/main/data/gPath_monplane_m4453_anm_narc.c:
-    complete
-    .data start:0x020e8da0 end:0x020e8dbc
-
-src/usa/main/data/gPath_monplane_m4490_anm_narc.c:
-    complete
-    .data start:0x020e8eac end:0x020e8ec8
-
-src/usa/main/data/gPath_monplane_m4507_anm_narc.c:
-    complete
-    .data start:0x020e8fb8 end:0x020e8fd4
-
-src/usa/main/data/gPath_monplane_m4522_anm_narc.c:
-    complete
-    .data start:0x020e90c4 end:0x020e90e0
-
-src/usa/main/data/gPath_monplane_m4535_anm_narc.c:
-    complete
-    .data start:0x020e91d0 end:0x020e91ec
-
-src/usa/main/data/gPath_monplane_m4557_anm_narc.c:
-    complete
-    .data start:0x020e92dc end:0x020e92f8
-
-src/usa/main/data/gPath_monplane_m4589_anm_narc.c:
-    complete
-    .data start:0x020e93e8 end:0x020e9404
-
-src/usa/main/data/gPath_monplane_m4608_anm_narc.c:
-    complete
-    .data start:0x020e94f4 end:0x020e9510
-
-src/usa/main/data/gPath_monplane_m4634_anm_narc.c:
-    complete
-    .data start:0x020e9600 end:0x020e961c
-
-src/usa/main/data/gPath_monplane_m4711_anm_narc.c:
-    complete
-    .data start:0x020e970c end:0x020e9728
-
-src/usa/main/data/gPath_monplane_m4720_anm_narc.c:
-    complete
-    .data start:0x020e9818 end:0x020e9834
-
-src/usa/main/data/gPath_monplane_m4731_anm_narc.c:
-    complete
-    .data start:0x020e9924 end:0x020e9940
-
-src/usa/main/data/gPath_monplane_m4735_anm_narc.c:
-    complete
-    .data start:0x020e9a30 end:0x020e9a4c
-
-src/usa/main/data/gPath_monplane_m4740_anm_narc.c:
-    complete
-    .data start:0x020e9b3c end:0x020e9b58
-
-src/usa/main/data/gPath_monplane_m4746_anm_narc.c:
-    complete
-    .data start:0x020e9c48 end:0x020e9c64
-
-src/usa/main/data/gPath_monplane_m4749_anm_narc.c:
-    complete
-    .data start:0x020e9d50 end:0x020e9d6c
-
-src/usa/main/data/gPath_monplane_m4753_anm_narc.c:
-    complete
-    .data start:0x020e9e5c end:0x020e9e78
-
-src/usa/main/data/gPath_monplane_m4757_anm_narc.c:
-    complete
-    .data start:0x020e9f68 end:0x020e9f84
-
-src/usa/main/data/gPath_monplane_m4761_anm_narc.c:
-    complete
-    .data start:0x020ea074 end:0x020ea090
-
-src/usa/main/data/gPath_monplane_m4766_anm_narc.c:
-    complete
-    .data start:0x020ea180 end:0x020ea19c
-
-src/usa/main/data/gPath_monplane_m4772_anm_narc.c:
-    complete
-    .data start:0x020ea33c end:0x020ea358
-
-src/usa/main/data/gPath_monplane_m4773_anm_narc.c:
-    complete
-    .data start:0x020ea394 end:0x020ea3b0
-
-src/usa/main/data/gPath_monplane_m4792_anm_narc.c:
-    complete
-    .data start:0x020ea550 end:0x020ea56c
-
-src/usa/main/data/gPath_monplane_m4881_anm_narc.c:
-    complete
-    .data start:0x020ea65c end:0x020ea678
-
-src/usa/main/data/gPath_monplane_m4913_anm_narc.c:
-    complete
-    .data start:0x020ea768 end:0x020ea784
-
-src/usa/main/data/gPath_monplane_m4921_anm_narc.c:
-    complete
-    .data start:0x020ea874 end:0x020ea890
-
-src/usa/main/data/gPath_monplane_m4962_anm_narc.c:
-    complete
-    .data start:0x020eaa30 end:0x020eaa4c
-
-src/usa/main/data/gPath_monplane_m4998_anm_narc.c:
-    complete
-    .data start:0x020eaae4 end:0x020eab00
-
-src/usa/main/data/gPath_monplane_m5015_anm_narc.c:
-    complete
-    .data start:0x020eaca0 end:0x020eacbc
-
-src/usa/main/data/gPath_monplane_m5019_anm_narc.c:
-    complete
-    .data start:0x020eadac end:0x020eadc8
-
-src/usa/main/data/gPath_monplane_m5023_anm_narc.c:
-    complete
-    .data start:0x020eaeb8 end:0x020eaed4
-
-src/usa/main/data/gPath_monplane_m5027_anm_narc.c:
-    complete
-    .data start:0x020eafc4 end:0x020eafe0
-
-src/usa/main/data/gPath_monplane_m5031_anm_narc.c:
-    complete
-    .data start:0x020eb0d0 end:0x020eb0ec
-
-src/usa/main/data/gPath_monplane_m5032_anm_narc.c:
-    complete
-    .data start:0x020eb128 end:0x020eb144
-
-src/usa/main/data/gPath_monplane_m5037_anm_narc.c:
-    complete
-    .data start:0x020eb234 end:0x020eb250
-
-src/usa/main/data/gPath_monplane_m5043_anm_narc.c:
-    complete
-    .data start:0x020eb340 end:0x020eb35c
-
-src/usa/main/data/gPath_monplane_m5060_anm_narc.c:
-    complete
-    .data start:0x020eb44c end:0x020eb468
-
-src/usa/main/data/gPath_monplane_m5067_anm_narc.c:
-    complete
-    .data start:0x020eb5b0 end:0x020eb5cc
-
-src/usa/main/data/gPath_monplane_m5092_anm_narc.c:
-    complete
-    .data start:0x020eb6bc end:0x020eb6d8
-
-src/usa/main/data/gPath_monplane_m5115_anm_narc.c:
-    complete
-    .data start:0x020eb820 end:0x020eb83c
-
-src/usa/main/data/gPath_monplane_m5154_anm_narc.c:
-    complete
-    .data start:0x020eb92c end:0x020eb948
-
-src/usa/main/data/gPath_monplane_m5208_anm_narc.c:
-    complete
-    .data start:0x020ebae8 end:0x020ebb04
-
-src/usa/main/data/gPath_monplane_m5221_anm_narc.c:
-    complete
-    .data start:0x020ebbf4 end:0x020ebc10
-
-src/usa/main/data/gPath_monplane_m5234_anm_narc.c:
-    complete
-    .data start:0x020ebd00 end:0x020ebd1c
-
-src/usa/main/data/gPath_monplane_m5247_anm_narc.c:
-    complete
-    .data start:0x020ebe64 end:0x020ebe80
-
-src/usa/main/data/gPath_monplane_m5284_anm_narc.c:
-    complete
-    .data start:0x020ebf70 end:0x020ebf8c
-
-src/usa/main/data/gPath_monplane_m5334_anm_narc.c:
-    complete
-    .data start:0x020ec130 end:0x020ec14c
-
-src/usa/main/data/gPath_monplane_m5366_anm_narc.c:
-    complete
-    .data start:0x020ec23c end:0x020ec258
-
-src/usa/main/data/gPath_monplane_m5375_anm_narc.c:
-    complete
-    .data start:0x020ec3a0 end:0x020ec3bc
-
-src/usa/main/data/gPath_monplane_m5419_anm_narc.c:
-    complete
-    .data start:0x020ec504 end:0x020ec520
-
-src/usa/main/data/gPath_monplane_m5422_anm_narc.c:
-    complete
-    .data start:0x020ec55c end:0x020ec578
-
-src/usa/main/data/gPath_monplane_m5450_anm_narc.c:
-    complete
-    .data start:0x020ec668 end:0x020ec684
-
-src/usa/main/data/gPath_monplane_m5455_anm_narc.c:
-    complete
-    .data start:0x020ec774 end:0x020ec790
-
-src/usa/main/data/gPath_monplane_m5476_anm_narc.c:
-    complete
-    .data start:0x020ec880 end:0x020ec89c
-
-src/usa/main/data/gPath_monplane_m5489_anm_narc.c:
-    complete
-    .data start:0x020ec98c end:0x020ec9a8
-
-src/usa/main/data/gPath_monplane_m5501_anm_narc.c:
-    complete
-    .data start:0x020eca98 end:0x020ecab4
-
-src/usa/main/data/gPath_monplane_m5512_anm_narc.c:
-    complete
-    .data start:0x020ecb48 end:0x020ecb64
-
-src/usa/main/data/gPath_monplane_m5552_anm_narc.c:
-    complete
-    .data start:0x020ecc54 end:0x020ecc70
-
-src/usa/main/data/gPath_monplane_m5556_anm_narc.c:
-    complete
-    .data start:0x020ecd5c end:0x020ecd78
-
-src/usa/main/data/gPath_monplane_m5625_anm_narc.c:
-    complete
-    .data start:0x020ece68 end:0x020ece84
-
-src/usa/main/data/gPath_monplane_m5644_anm_narc.c:
-    complete
-    .data start:0x020ecf74 end:0x020ecf90
-
-src/usa/main/data/gPath_monplane_m5650_anm_narc.c:
-    complete
-    .data start:0x020ed080 end:0x020ed09c
-
-src/usa/main/data/gPath_monplane_m5660_anm_narc.c:
-    complete
-    .data start:0x020ed18c end:0x020ed1a8
-
-src/usa/main/data/gPath_monplane_m5686_anm_narc.c:
-    complete
-    .data start:0x020ed298 end:0x020ed2b4
-
-src/usa/main/data/gPath_monplane_m5697_anm_narc.c:
-    complete
-    .data start:0x020ed3a4 end:0x020ed3c0
-
-src/usa/main/data/gPath_monplane_m5701_anm_narc.c:
-    complete
-    .data start:0x020ed3fc end:0x020ed418
-
-src/usa/main/data/gPath_monplane_m5718_anm_narc.c:
-    complete
-    .data start:0x020ed508 end:0x020ed524
-
-src/usa/main/data/gPath_monplane_m5765_anm_narc.c:
-    complete
-    .data start:0x020ed614 end:0x020ed630
-
-src/usa/main/data/gPath_monplane_m5811_anm_narc.c:
-    complete
-    .data start:0x020ed720 end:0x020ed73c
-
-src/usa/main/data/gPath_monplane_m5816_anm_narc.c:
-    complete
-    .data start:0x020ed82c end:0x020ed848
-
-src/usa/main/data/gPath_monplane_m5829_anm_narc.c:
-    complete
-    .data start:0x020ed938 end:0x020ed954
-
-src/usa/main/data/gPath_monplane_m5868_anm_narc.c:
-    complete
-    .data start:0x020eda44 end:0x020eda60
-
-src/usa/main/data/gPath_monplane_m5894_anm_narc.c:
-    complete
-    .data start:0x020edb50 end:0x020edb6c
-
-src/usa/main/data/gPath_monplane_m5900_anm_narc.c:
-    complete
-    .data start:0x020edc5c end:0x020edc78
-
-src/usa/main/data/gPath_monplane_m5932_anm_narc.c:
-    complete
-    .data start:0x020edd68 end:0x020edd84
-
-src/usa/main/data/gPath_monplane_m5975_anm_narc.c:
-    complete
-    .data start:0x020ede74 end:0x020ede90
-
-src/usa/main/data/gPath_monplane_m6024_anm_narc.c:
-    complete
-    .data start:0x020edf80 end:0x020edf9c
-
-src/usa/main/data/gPath_monplane_m6044_anm_narc.c:
-    complete
-    .data start:0x020ee08c end:0x020ee0a8
-
-src/usa/main/data/gPath_monplane_m6099_anm_narc.c:
-    complete
-    .data start:0x020ee198 end:0x020ee1b4
-
-src/usa/main/data/gPath_monplane_m6100_anm_narc.c:
-    complete
-    .data start:0x020ee1f0 end:0x020ee20c
-
-src/usa/main/data/gPath_monplane_m6106_anm_narc.c:
-    complete
-    .data start:0x020ee2fc end:0x020ee318
-
-src/usa/main/data/gPath_monplane_m6114_anm_narc.c:
-    complete
-    .data start:0x020ee408 end:0x020ee424
-
-src/usa/main/data/gPath_monplane_m6127_anm_narc.c:
-    complete
-    .data start:0x020ee514 end:0x020ee530
-
-src/usa/main/data/gPath_monplane_m6155_anm_narc.c:
-    complete
-    .data start:0x020ee620 end:0x020ee63c
-
-src/usa/main/data/gPath_monplane_m6166_anm_narc.c:
-    complete
-    .data start:0x020ee72c end:0x020ee748
-
-src/usa/main/data/gPath_monplane_m6181_anm_narc.c:
-    complete
-    .data start:0x020ee838 end:0x020ee854
-
-src/usa/main/data/gPath_monplane_m6188_anm_narc.c:
-    complete
-    .data start:0x020ee944 end:0x020ee960
-
-src/usa/main/data/gPath_monplane_m6205_anm_narc.c:
-    complete
-    .data start:0x020eea50 end:0x020eea6c
-
-src/usa/main/data/gPath_monplane_m6256_anm_narc.c:
-    complete
-    .data start:0x020eebb4 end:0x020eebd0
-
-src/usa/main/data/gPath_monplane_m6293_anm_narc.c:
-    complete
-    .data start:0x020eecc0 end:0x020eecdc
-
-src/usa/main/data/gPath_monplane_m6298_anm_narc.c:
-    complete
-    .data start:0x020eed18 end:0x020eed34
-
-src/usa/main/data/gPath_monplane_m6313_anm_narc.c:
-    complete
-    .data start:0x020eee24 end:0x020eee40
-
-src/usa/main/data/gPath_monplane_m6380_anm_narc.c:
-    complete
-    .data start:0x020ef03c end:0x020ef058
-
-src/usa/main/data/gPath_monplane_m6388_anm_narc.c:
-    complete
-    .data start:0x020ef148 end:0x020ef164
-
-src/usa/main/data/gPath_monplane_m6394_anm_narc.c:
-    complete
-    .data start:0x020ef254 end:0x020ef270
-
-src/usa/main/data/gPath_monplane_m6411_anm_narc.c:
-    complete
-    .data start:0x020ef410 end:0x020ef42c
-
-src/usa/main/data/gPath_monplane_m6425_anm_narc.c:
-    complete
-    .data start:0x020ef51c end:0x020ef538
-
-src/usa/main/data/gPath_monplane_m6472_anm_narc.c:
-    complete
-    .data start:0x020ef628 end:0x020ef644
-
-src/usa/main/data/gPath_monplane_m6480_anm_narc.c:
-    complete
-    .data start:0x020ef734 end:0x020ef750
-
-src/usa/main/data/gPath_monplane_m6486_anm_narc.c:
-    complete
-    .data start:0x020ef840 end:0x020ef85c
-
-src/usa/main/data/gPath_monplane_m6529_anm_narc.c:
-    complete
-    .data start:0x020ef9a4 end:0x020ef9c0
-
-src/usa/main/data/gPath_monplane_m6563_anm_narc.c:
-    complete
-    .data start:0x020efab0 end:0x020efacc
-
-src/usa/main/data/gPath_monplane_m6564_anm_narc.c:
-    complete
-    .data start:0x020efb08 end:0x020efb24
-
-src/usa/main/data/gPath_monplane_m6565_anm_narc.c:
-    complete
-    .data start:0x020efb60 end:0x020efb7c
-
-src/usa/main/data/gPath_monplane_m6566_anm_narc.c:
-    complete
-    .data start:0x020efbb8 end:0x020efbd4
-
-src/usa/main/data/gPath_monplane_m6589_anm_narc.c:
-    complete
-    .data start:0x020efcc4 end:0x020efce0
-
-src/usa/main/data/gPath_monplane_m6613_anm_narc.c:
-    complete
-    .data start:0x020efdd0 end:0x020efdec
-
-src/usa/main/data/gPath_monplane_m6646_anm_narc.c:
-    complete
-    .data start:0x020efedc end:0x020efef8
-
-src/usa/main/data/gPath_monplane_m6654_anm_narc.c:
-    complete
-    .data start:0x020effe8 end:0x020f0004
-
-src/usa/main/data/gPath_monplane_m6664_anm_narc.c:
-    complete
-    .data start:0x020f00f4 end:0x020f0110
-
-src/usa/main/data/gPath_monplane_m6739_anm_narc.c:
-    complete
-    .data start:0x020f0200 end:0x020f021c
-
-src/usa/main/data/gPath_monplane_m6766_anm_narc.c:
-    complete
-    .data start:0x020f030c end:0x020f0328
-
-src/usa/main/data/gPath_monplane_m6784_anm_narc.c:
-    complete
-    .data start:0x020f0418 end:0x020f0434
-
-src/usa/main/data/gPath_monplane_m6830_anm_narc.c:
-    complete
-    .data start:0x020f0524 end:0x020f0540
-
-src/usa/main/data/gPath_monplane_m6841_anm_narc.c:
-    complete
-    .data start:0x020f0630 end:0x020f064c
-
-src/usa/main/data/gPath_monplane_m6883_anm_narc.c:
-    complete
-    .data start:0x020f06e4 end:0x020f0700
-
-src/usa/main/data/gPath_monplane_m6885_anm_narc.c:
-    complete
-    .data start:0x020f0740 end:0x020f075c
-
-src/usa/main/data/gPath_monplane_m6887_anm_narc.c:
-    complete
-    .data start:0x020f079c end:0x020f07b8
-
 src/usa/main/data/gMonplaneModels.c:
     complete
     .data start:0x020f0d00 end:0x020f7688
@@ -24296,66 +23140,6 @@ src/usa/main/data/gEffectNumberMeshes.c:
     complete
     .data start:0x020d6920 end:0x020d6980
 
-src/usa/main/data/gFile_duel_win_j_mdlanm_bin.c:
-    complete
-    .data start:0x020dc880 end:0x020dc8ac
-
-src/usa/main/data/gPath_effect_duel_lose_j_narc.c:
-    complete
-    .data start:0x020dc8ac end:0x020dc8c8
-
-src/usa/main/data/gFile_duel_lose_j_mdl_bin.c:
-    complete
-    .data start:0x020dc8c8 end:0x020dc8dc
-
-src/usa/main/data/gPath_effect_duel_draw_e_narc.c:
-    complete
-    .data start:0x020dca20 end:0x020dca3c
-
-src/usa/main/data/gFile_duel_draw_e_mdl_bin.c:
-    complete
-    .data start:0x020dca3c end:0x020dca50
-
-src/usa/main/data/gFile_duel_win_g_mdlanm_bin.c:
-    complete
-    .data start:0x020dcaac end:0x020dcad8
-
-src/usa/main/data/gPath_effect_duel_lose_g_narc.c:
-    complete
-    .data start:0x020dcad8 end:0x020dcaf4
-
-src/usa/main/data/gFile_duel_lose_g_mdl_bin.c:
-    complete
-    .data start:0x020dcaf4 end:0x020dcb08
-
-src/usa/main/data/gPath_effect_duel_draw_f_narc.c:
-    complete
-    .data start:0x020dcc4c end:0x020dcc68
-
-src/usa/main/data/gFile_duel_draw_f_mdl_bin.c:
-    complete
-    .data start:0x020dcc68 end:0x020dcc7c
-
-src/usa/main/data/gFile_duel_win_i_mdlanm_bin.c:
-    complete
-    .data start:0x020dccd8 end:0x020dcd04
-
-src/usa/main/data/gPath_effect_duel_lose_i_narc.c:
-    complete
-    .data start:0x020dcd04 end:0x020dcd20
-
-src/usa/main/data/gFile_duel_lose_i_mdl_bin.c:
-    complete
-    .data start:0x020dcd20 end:0x020dcd34
-
-src/usa/main/data/gPath_effect_duel_draw_s_narc.c:
-    complete
-    .data start:0x020dce78 end:0x020dce94
-
-src/usa/main/data/gFile_duel_draw_s_mdl_bin.c:
-    complete
-    .data start:0x020dce94 end:0x020dcea8
-
 src/usa/main/data/gDuelResultModelData.c:
     complete
     .data start:0x020e0588 end:0x020e08a0
@@ -24979,3 +23763,7 @@ src/usa/main/data/gSharedCardModels.c:
 src/usa/main/data_020b45c4.c:
     complete
     .rodata start:0x020b45c4 end:0x020b45ec
+
+src/usa/main/data/gEffectE0029HonooFinishCommands.c:
+    complete
+    .data start:0x020d1e60 end:0x020d1e8c

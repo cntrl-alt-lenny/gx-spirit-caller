@@ -4,8 +4,8 @@
 
 #include "game/types.h"
 
-/* What the caller hands over: as MbProgram of game/mb_program.h, with the number of this
- * console's language in place of the players. */
+/* What the caller hands over: the same, with the number of this console's
+ * language in place of the players. */
 typedef struct {
     const char *filePath;
     const u16 *title;

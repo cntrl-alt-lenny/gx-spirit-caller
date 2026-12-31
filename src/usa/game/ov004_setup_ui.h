@@ -196,7 +196,7 @@ enum {
 /* The program's options. They have to fit the language. */
 enum {
     OPTION_JAPANESE = 1,
-    OPTION_USA = 2
+    OPTION_USA = 2              /* the English texts of the USA */
 };
 
 enum {
@@ -227,7 +227,7 @@ enum {
     UI_BAR_OPEN
 };
 
-/* The buttons on the bar. */
+/* The buttons on the bar. In the European languages the last two look like others. */
 enum {
     UI_BAR_BACK_OK,
     UI_BAR_CANCEL,

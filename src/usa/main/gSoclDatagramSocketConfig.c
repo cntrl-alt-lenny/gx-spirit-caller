@@ -1,4 +1,4 @@
-#include <game/sockets.h>
+#include "../game/sockets.h"
 
 /* The settings of a datagram socket. It has no send pipe of its own. */
 SocketSettings gSoclDatagramSocketConfig = {

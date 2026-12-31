@@ -1,4 +1,4 @@
-#include <game/sockets.h>
+#include "../game/sockets.h"
 
 /* Waits until another machine connects to this socket. Only for a blocking stream socket that has
  * a local port and is not connected. */

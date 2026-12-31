@@ -2,7 +2,7 @@
 
 /* With entries[index].id the code of the original does not come out. */
 static inline int GetId(CardEntry *entries, int index) {
-    return *(u16 *)((char *)entries + index * sizeof(CardEntry));
+    return *(u16 *)&entries[index];
 }
 
 /* Moves copies of a card between two lists, which stay sorted by card number. From NO_LIST the

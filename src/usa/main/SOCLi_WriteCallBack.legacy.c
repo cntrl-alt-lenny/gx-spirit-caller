@@ -1,4 +1,4 @@
-#include <game/sockets.h>
+#include "../game/sockets.h"
 #include <nitro/os_sync.h>
 
 /* Sends the command's part of the ring, then frees it and wakes the writers that wait for room.

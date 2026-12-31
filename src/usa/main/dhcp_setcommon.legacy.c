@@ -1,5 +1,5 @@
 #include "../game/cps_data.h"
-#include <game/sockets.h>
+#include "../game/sockets.h"
 #include <nitro/mi.h>
 
 #define MAC_ADDRESS_SIZE 6

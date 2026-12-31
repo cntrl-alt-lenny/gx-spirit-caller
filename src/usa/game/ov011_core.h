@@ -195,6 +195,19 @@ typedef struct WalkGrid {
     u32 blocked : 16;               /* a bit for each colour */
     u32 width : 16;
     u32 height : 16, : 16;
+#ifdef __cplusplus
+    WalkGrid() : tiles(0) {}
+    ~WalkGrid() {                   /* twice, as the original does */
+        freeTiles();
+        freeTiles();
+    }
+    void freeTiles() {
+        if (tiles) {
+            Memory_FreeBlock(tiles);
+            tiles = 0;
+        }
+    }
+#endif
 } WalkGrid;                         /* 0x14 bytes */
 extern WalkGrid gOv011_WalkGrid;
 

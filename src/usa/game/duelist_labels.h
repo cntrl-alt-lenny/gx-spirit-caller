@@ -1,21 +1,21 @@
 #ifndef GAME_DUELIST_LABELS_H_
 #define GAME_DUELIST_LABELS_H_
 
-extern char data_020c5950[8];
-extern char data_020c5960[8];
-extern char data_020c5970[8];
-extern char data_020c5978[8];
-extern char data_020c5980[8];
-extern char data_020c5988[8];
-extern char data_020c5990[8];
-extern char data_020c5998[8];
-extern char data_020c59a0[8];
-extern char data_020c59a8[8];
-extern char data_020c59b8[8];
-extern char data_020c59c8[8];
-extern char data_020c5a50[12];
-extern char data_020c5a5c[12];
-extern char data_020c5a74[12];
-extern char data_020c5a98[12];
+extern char gDuelistSpotTimeNoon3[8];
+extern char gDuelistSpotTimeEvening3[8];
+extern char gDuelistSpotTimeNight4[8];
+extern char gDuelistSpotTimeEvening1[8];
+extern char gDuelistSpotTimeNight1[8];
+extern char gDuelistSpotTimeNoon4[8];
+extern char gDuelistSpotTimeEvening2[8];
+extern char gDuelistSpotTimeNoon1[8];
+extern char gDuelistSpotTimeNight3[8];
+extern char gDuelistSpotTimeNoon5[8];
+extern char gDuelistSpotTimeNoon2[8];
+extern char gDuelistSpotTimeNight2[8];
+extern char gDuelistSpotTimeAfterSchool3[12];
+extern char gDuelistSpotTimeAfterSchool2[12];
+extern char gDuelistSpotTimeAfterSchool4[12];
+extern char gDuelistSpotTimeAfterSchool1[12];
 
 #endif /* GAME_DUELIST_LABELS_H_ */

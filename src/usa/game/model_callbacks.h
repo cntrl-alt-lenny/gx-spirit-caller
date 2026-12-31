@@ -21,8 +21,8 @@ extern void NNSi_G3dGetJointScaleBasic(G3dJointResult *obj, const void *data, un
     int mask);
 typedef void (*MaterialHandler)(G3dRenderState *, int, struct G3dMaterial *, unsigned int);
 extern MaterialHandler gG3dMaterialFuncs[4];
-typedef void (*SbcCommandHandler)(G3dRenderState *, int);
-extern SbcCommandHandler gG3dSbcCommandFuncs[32];
+typedef void (*Handler_02084cd8)(G3dRenderState *, int);
+extern Handler_02084cd8 gG3dSbcCommandFuncs[32];
 typedef void (*SendJointSrt)(G3dJointResult *);
 extern SendJointSrt gG3dSendJointSrtFuncs[3];
 typedef void (*SendTexMtx)(G3dMatResult *);

@@ -1,7 +1,7 @@
-/* OS_SetArenaHi: write to NDS IPC region — `*(0x27ffdc4 + idx*4) = v`. */
+/* The upper ends of the arenas are a table in memory that both processors share. */
 
 #include "../game/system_start.h"
 
 void OS_SetArenaHi(unsigned int idx, unsigned int v) {
-    *(volatile unsigned int *)(0x027ffdc4 + idx * 4) = v;
+    ((volatile unsigned int *)0x027ffdc4)[idx] = v;
 }

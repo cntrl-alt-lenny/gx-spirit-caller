@@ -1,4 +1,4 @@
-#include <game/sockets.h>
+#include "../game/sockets.h"
 
 /* Runs in the new socket's own pipe. A stream's send thread gets the same CpsSocket. */
 int SOCLi_CreateSocketCallBack(CommandPacket *packet) {

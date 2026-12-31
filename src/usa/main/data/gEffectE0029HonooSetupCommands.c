@@ -4,7 +4,7 @@
 
 #include "../../game/script_fragments.h"
 
-/* The compiler puts the shorter part first in a shared file. */
+/* Continue at gEffectE0029HonooFinishCommands. The compiler puts the shorter part first in a shared file. */
 u32 gEffectE0029HonooSetupCommands[31] = {
     SC_COPY(44, 34),
     SC_CALCULATE(OPERAND_NUMBER, SC_MULTIPLY, 44, 9),

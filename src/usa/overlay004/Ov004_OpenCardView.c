@@ -1,3 +1,4 @@
+#include "../game/model_resources.h"
 #include "../game/ov004_strings.h"
 #include "ov004_card.h"
 
@@ -26,8 +27,11 @@ static inline void SetBg2Control(int size, int colours, int map, int tiles) {
 }
 
 /* The first model of a set: the word that its dictionary has for it is its place there. */
-static inline struct G3dModel *GetFirstModel(char *set) {
-    return (struct G3dModel *)(set + *(int *)(set + *(u16 *)(set + 0xe) + 0xc));
+static inline G3dModel *GetFirstModel(ModelSet *set) {
+    G3dDictEntries *entries =
+        (G3dDictEntries *)((char *)&set->models + set->models.entriesOffset);
+
+    return (G3dModel *)((char *)set + *(int *)entries->data);
 }
 
 /* Gives the upper screen to the 3D engine and the page with a card's text. */
@@ -80,7 +84,7 @@ void Ov004_OpenCardView(void) {
     file = &gOv004_Scene.cardModelFiles[0];
     *file = Ov000_LoadModel(gOv004_PathDetailBase);
     {
-        char *set = NNS_G3dGetMdlSet(*file);
+        ModelSet *set = NNS_G3dGetMdlSet(*file);
 
         model = &gOv004_Scene.cardModel;
         *model = GetFirstModel(set);

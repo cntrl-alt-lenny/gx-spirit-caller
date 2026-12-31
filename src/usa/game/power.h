@@ -47,6 +47,7 @@ extern int PM_ForceToPowerOffAsync(PowerCallback callback, int *out);
 extern int PM_GetBackLight(int *backlightBit3, int *backlightBit2);
 extern int PM_GetLCDPower(void);
 extern int PM_GetLEDPatternAsync(int *pattern, PowerCallback callback, int *out);
+extern void PM_GoSleepMode(unsigned int flags, unsigned int valueA, unsigned int valueB);
 extern void PM_Init(void);
 extern int PM_SendUtilityCommandAsync(unsigned int code, PowerCallback callback, int *out);
 extern int PM_SetBackLightAsync(int screen, int state, PowerCallback callback, int *arg);
@@ -59,6 +60,7 @@ extern int PMi_ReadRegisterAsync(int index, unsigned short *value, void (*callba
     int *out), int *out);
 extern int PMi_SendLEDPatternCommand(int pattern);
 extern int PMi_SendLEDPatternCommandAsync(int pattern, PowerCallback callback, int *out);
+extern int PMi_SendSleepStart(unsigned short flags, unsigned short value);
 extern int PMi_SetLCDPower(int mode, int a, int skip, int flag);
 extern int PMi_SetLEDAsync(int mode, PowerCallback callback, int *arg);
 /* Return zero after reading the light pattern. */

@@ -68,7 +68,7 @@ int Ov016_UpdateRoster(Roster *roster) {
             } else if (gKeys.repeated & KEY_UP) {
                 if (roster->cursor > 0) {
                     roster->cursor--;
-                    roster->unk24 = roster->cursor;
+                    roster->cursorCopy = roster->cursor;
                     Ov016_DoRosterAction(roster, ROSTER_SHOW_FRIEND);
                     PLAY_SOUND(SOUND_CURSOR);
                 } else if (roster->top > 0) {
@@ -84,7 +84,7 @@ int Ov016_UpdateRoster(Roster *roster) {
             } else if (gKeys.repeated & KEY_DOWN) {
                 if (roster->cursor < SHOWN_ROWS(roster) - 1) {
                     roster->cursor++;
-                    roster->unk24 = roster->cursor;
+                    roster->cursorCopy = roster->cursor;
                     Ov016_DoRosterAction(roster, ROSTER_SHOW_FRIEND);
                     PLAY_SOUND(SOUND_CURSOR);
                 } else if (roster->top + ROWS < roster->count) {

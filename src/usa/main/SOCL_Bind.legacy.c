@@ -1,4 +1,4 @@
-#include <game/sockets.h>
+#include "../game/sockets.h"
 
 /* Sets the local port. Only a datagram socket starts to use it at once. */
 int SOCL_Bind(Socket *socket, u16 port) {

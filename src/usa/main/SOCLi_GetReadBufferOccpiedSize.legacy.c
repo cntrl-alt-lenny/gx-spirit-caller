@@ -1,4 +1,4 @@
-#include <game/sockets.h>
+#include "../game/sockets.h"
 
 /* The bytes that a read would find: the first datagram, or the unread data of a stream. */
 int SOCLi_GetReadBufferOccpiedSize(Socket *socket) {

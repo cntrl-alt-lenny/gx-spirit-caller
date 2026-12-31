@@ -1,4 +1,5 @@
-/* Runtime_SortArray: the C library's qsort, a heap sort. */
+/* Runtime_SortArray: the C library's qsort, a heap sort. The epilogue after the
+ * endless loop (0x020a9820) is unreachable. */
 #include "../game/runtime_state.h"
 
 typedef unsigned int u32;

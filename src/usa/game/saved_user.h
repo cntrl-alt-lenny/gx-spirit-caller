@@ -15,6 +15,4 @@ typedef struct DwcUserData {
     int crc;                        /* 0x3c */
 } DwcUserData;                      /* 0x40 bytes */
 
-extern DwcUserData gSave_DwcUserData;
-
 #endif

@@ -81,17 +81,18 @@ void G3d_RunNodeTransformCommand(G3dRenderState *state, int mode) {
             if (state->renderObj->jntAnm == 0 ||
                 state->renderObj->jntAnmFunc(result, state->renderObj->jntAnm, node) == 0) {
                 unsigned char *nodes = state->nodeDictionary;
-                unsigned char *entries = nodes + ((G3dDictionary *)nodes)->entriesOffset;
+                G3dDictEntries *entries =
+                    (G3dDictEntries *)(nodes + ((G3dDictionary *)nodes)->entriesOffset);
+                unsigned char *entry = entries->data + entries->entrySize * node;
 
-                nodeData = (unsigned short *)(nodes + *(int *)(entries +
-                    *(unsigned short *)entries * node + 4));
+                nodeData = (unsigned short *)(nodes + *(int *)entry);
                 data = (short *)(nodeData + 2);
                 if (*nodeData & 1) {
                     result->flags |= 4;
                 } else {
-                    result->translation[0] = *(int *)data;
-                    result->translation[1] = *(int *)(data + 2);
-                    result->translation[2] = *(int *)(data + 4);
+                    result->translation[0] = ((int *)data)[0];
+                    result->translation[1] = ((int *)data)[1];
+                    result->translation[2] = ((int *)data)[2];
                     data += 6;
                 }
                 if (*nodeData & 2) {

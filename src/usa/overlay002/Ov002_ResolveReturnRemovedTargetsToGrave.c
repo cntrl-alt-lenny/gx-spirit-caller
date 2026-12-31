@@ -13,18 +13,15 @@ int Ov002_ResolveReturnRemovedTargetsToGrave(Ov002Effect *effect) {
     if (Ov002_GoesToGraveByOwnerAndKind(effect->player, 1) == 0) {
         return 0;
     }
-    if (effect->choiceCount == 0) {
-        goto none_left;
+    if (effect->choiceCount != 0) {
+        copy = Ov002_GetTargetCopy(effect, effect->choiceCount - 1);
+        location = Ov002_FindCard(copy);
+        area = ((u16)location >> 8) & 0xff;
+        if (area == REMOVED) {
+            Ov002_QueueMoveCopyRemovedToGrave(location & 0xff, copy);
+        }
+        effect->choiceCount--;
+        return RESOLVE_BEGIN;
     }
-    copy = Ov002_GetTargetCopy(effect, effect->choiceCount - 1);
-    location = Ov002_FindCard(copy);
-    area = ((u16)location >> 8) & 0xff;
-    if (area == REMOVED) {
-        Ov002_QueueMoveCopyRemovedToGrave(location & 0xff, copy);
-    }
-    effect->choiceCount--;
-    return RESOLVE_BEGIN;
-none_left:
-    /* A second return statement keeps the original block layout. */
     return 0;
 }

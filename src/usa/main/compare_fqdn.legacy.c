@@ -1,6 +1,7 @@
-/* compare_fqdn: compare a host name with a pattern in which '*' stands for the rest of one label
- * (chars_till_end gives the length up to the next '.'). Returns 0 on a match.
- */
+/* compare_fqdn: compare a host name with a pattern in which '*' stands for the
+ * rest of one label (chars_till_end gives the length up to the next '.').
+ * Returns 0 on a match. The epilogue after the endless loop (0x02076fa4) is
+ * unreachable. */
 #include "../game/secure_session.h"
 
 extern int chars_till_end(char *str);
