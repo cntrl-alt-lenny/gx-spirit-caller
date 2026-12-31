@@ -10,13 +10,10 @@ int Ov002_ResolveSoulExchange(Ov002Effect *effect) {
     if (effect->effectNegated) {
         return 0;
     }
-    if (Ov002_IsTargetStillThere(effect, 0, 0) == 0) {
-        goto done;
+    if (Ov002_IsTargetStillThere(effect, 0, 0) != 0) {
+        target = Ov002_GetTargetSlot(effect, 0);
+        Ov002_TryAddSlotEffect(effect, target & 0xff, ((u16)target >> 8) & 0xff, effect->id, 1,
+                effect->player);
     }
-    target = Ov002_GetTargetSlot(effect, 0);
-    Ov002_TryAddSlotEffect(effect, target & 0xff, ((u16)target >> 8) & 0xff, effect->id, 1,
-            effect->player);
-
-done:
     return 0;
 }

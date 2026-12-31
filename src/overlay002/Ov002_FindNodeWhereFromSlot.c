@@ -5,16 +5,12 @@ Ov002Node *Ov002_FindNodeWhereFromSlot(
     unsigned short index = slot->chain;
     Ov002Node *node;
 
-    if (index == 0) {
-        goto ret0;
-    }
-    do {
+    while (index != 0) {
         node = &DUEL.nodes[index];
         index = node->next;
         if (test(node, context)) {
             return node;
         }
-    } while (index != 0);
-ret0:
+    }
     return 0;
 }

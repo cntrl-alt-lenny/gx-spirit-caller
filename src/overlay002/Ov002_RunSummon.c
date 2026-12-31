@@ -1,4 +1,3 @@
-#include "game/ov002_player_fields.h"
 #include "game/ov002_summon.h"
 #include "game/ov002_battle.h"
 #include "game/ov002_chain.h"
@@ -10,7 +9,7 @@
 #include "game/ov002_slot_effects.h"
 #include "game/ov002_slot_stats.h"
 
-#define SUMMON_COPY(entry) ((entry).card.player + (entry).card.index * 2)
+#define SUMMON_COPY(entry) COPY((entry).card)
 static inline u32 SummonTrigger(u32 player, u32 slot, u32 event, u16 id) {
     return ((player << 31) & 0x80000000) | ((event << 25) & 0x7e000000) | TRIGGER_BITS(0) |
            ((slot << 16) & 0x1f0000) | id;
@@ -132,8 +131,7 @@ int Ov002_RunSummon(void) {
                         }
                     }
                     if (!Ov002_IsUnaffectedBySpell(summon->player, summon->slot, 0) &&
-                            !*(u16 *)((char *)gOv002_Duel_BattlePosition + PLAYER_OFFSET(summon->player) +
-                                      SLOT_OFFSET(summon->slot))) {
+                            !SLOT(summon->player, summon->slot).battlePosition) {
                         int player, i, pass;
                         for (pass = 0; pass < 2; pass++) {
                             player = TURN.turnPlayer ^ pass;

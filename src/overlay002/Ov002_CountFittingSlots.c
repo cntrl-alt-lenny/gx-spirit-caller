@@ -8,23 +8,18 @@ int Ov002_CountFittingSlots(Ov002Effect *effect) {
 
     EFFECTS.recheckingSlot = 0;
 
-    if (record == 0 || record->fitsSlot == 0) {
-        goto ret;
-    }
-
-    for (player = 0; player < 2; player++) {
-        int slot;
-        char *row = (char *)&DUEL.players[player & 1];
-        for (slot = 0; slot <= FIELD_SLOT; slot++, row += sizeof(Ov002Slot)) {
-            unsigned int flags = CURSOR_SLOT(row).flags;
-            if ((flags >> 2) & 1) {
-                continue;
-            }
-            if (record->fitsSlot(effect, player, slot) != 0) {
-                count++;
+    if (record != 0 && record->fitsSlot != 0) {
+        for (player = 0; player < 2; player++) {
+            int slot;
+            for (slot = 0; slot <= FIELD_SLOT; slot++) {
+                if ((SLOT(player, slot).flags >> 2) & 1) {
+                    continue;
+                }
+                if (record->fitsSlot(effect, player, slot) != 0) {
+                    count++;
+                }
             }
         }
     }
-ret:
     return count;
 }

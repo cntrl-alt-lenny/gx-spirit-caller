@@ -14,12 +14,9 @@ int Ov002_CanActivateInjectionFairyLily(Ov002Effect *effect) {
     if (Ov002_SlotHasEffectValue(player, slot, effect->id, 0) != 0) {
         return 0;
     }
-    if (BATTLE.player != effect->player || BATTLE.slot != effect->slot) {
-        if (BATTLE.other != effect->player || BATTLE.otherSlot != effect->slot) {
-            goto no;
-        }
+    if ((BATTLE.player == effect->player && BATTLE.slot == effect->slot) ||
+            (BATTLE.other == effect->player && BATTLE.otherSlot == effect->slot)) {
+        return 1;
     }
-    return 1;
-no:
     return 0;
 }
