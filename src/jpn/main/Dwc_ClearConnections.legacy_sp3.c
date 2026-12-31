@@ -4,6 +4,6 @@
 #include <nitro/mi.h>
 
 void Dwc_ClearConnections(void) {
-    Fill32(0, gDwcConnectionSlots, 0x80);
+    Fill32(0, gDwcConnectionSlots, sizeof(gDwcConnectionSlots));
     Fill32(0, gDwcConnectionInfos, sizeof(gDwcConnectionInfos));
 }
