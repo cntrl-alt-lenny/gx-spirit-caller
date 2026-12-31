@@ -1,7 +1,7 @@
 #include "game/ov004_strings.h"
 #include "ov004_wifi.h"
 
-void Ov004_HandleWhChannelMeasured(ChannelReading *r) {
+void Ov004_HandleWhChannelMeasured(MeasureCallback *r) {
     u16 channel;
     int ret;
 
