@@ -183,6 +183,7 @@ class TestVariables(unittest.TestCase):
         a.o(.text)
         ARM9_BSS_START = .;
         a.o(.bss)
+        c.o(.bss)
         ARM9_BSS_END = .;
     } > ARM9
     .ov011 : {
@@ -193,11 +194,12 @@ class TestVariables(unittest.TestCase):
 }
 """
 
-    def test_only_code_gets_the_smaller_border(self):
+    def test_each_file_starts_at_a_multiple_of_4(self):
         out, changed = patch_lcf_text(self.TEXT)
         self.assertEqual(changed, [".arm9"])
         self.assertIn("ALIGNALL(2);\n        a.o(.text)", out)
-        self.assertIn("ARM9_BSS_START = .;\n        ALIGNALL(4);\n        a.o(.bss)", out)
+        self.assertIn("ARM9_BSS_START = .;\n        . = ALIGN(4);\n        a.o(.bss)\n"
+                      "        . = ALIGN(4);\n        c.o(.bss)\n        ARM9_BSS_END", out)
         self.assertIn("OV011_BSS_START = .;\n        b.o(.bss)", out)
 
     def test_a_second_run_changes_nothing(self):

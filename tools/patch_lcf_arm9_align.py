@@ -18,9 +18,10 @@ target additional overlay segments (e.g. `.ov004`) via the
 cascade where dsd-carved gap objects expose 2-aligned Thumb function
 boundaries.
 
-The variables without contents (.bss) of these segments go back to `ALIGNALL(4)`.
-Only the code needs 2: in all three regions each file's `.bss` starts at a multiple
-of 4, also after a variable of one or two bytes.
+In these segments each file's variables without contents (.bss) get an `ALIGN(4)`
+before them, as in all three regions each file's `.bss` starts at a multiple of 4,
+also after a variable of one or two bytes. A second `ALIGNALL(4)` would be wrong: it
+also moves the variables within a file (gOv004_AossCipherSharedKey).
 
 It also defines the two constants in `LINK_CONSTANTS` at the start of
 `SECTIONS`, for every region. A script where that is not possible is an
@@ -83,7 +84,7 @@ _ARM9_BLOCK_START_RE = re.compile(
     re.MULTILINE,
 )
 _ALIGNALL_RE = re.compile(r"\bALIGNALL\s*\(\s*\d+\s*\)\s*;")
-_BSS_START_RE = re.compile(r"^([ \t]*)(\w+_BSS_START = \.;)[ \t]*\n(?![ \t]*ALIGNALL)", re.MULTILINE)
+_BSS_FILE_RE = re.compile(r"(?<!ALIGN\(4\);\n)^([ \t]*)(\S+\(\.bss\))", re.MULTILINE)
 _SECTIONS_START_RE = re.compile(r"^SECTIONS\s*\{[ \t]*\n", re.MULTILINE)
 
 # The sizes of the main thread's stack (0: all that is left) and of the interrupt
@@ -121,8 +122,8 @@ def patch_lcf_text(
 
     For each segment name in `segments`, find the `<segment> {` block
     in `text`, locate the first ALIGNALL inside it, and rewrite the
-    value to `target_alignall`; a line behind the start of `.bss` sets
-    it back to 4. Returns `(text, [])` unchanged for
+    value to `target_alignall`; each file's `.bss` gets an ALIGN(4)
+    before it. Returns `(text, [])` unchanged for
     any segment whose block or ALIGNALL isn't found, or whose value
     is already at the target.
 
@@ -161,7 +162,7 @@ def patch_lcf_text(
             f"ALIGNALL({target_alignall});", block, count=1,
         )
         if n:
-            new_block = _BSS_START_RE.sub(r"\1\2\n\1ALIGNALL(4);\n", new_block, count=1)
+            new_block = _BSS_FILE_RE.sub(r"\1. = ALIGN(4);\n\1\2", new_block)
         if n == 0 or new_block == block:
             continue
         text = text[:open_brace] + new_block + text[block_end + 1:]
