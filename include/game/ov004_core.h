@@ -257,7 +257,7 @@ typedef struct {
     int isOpponentInTrunk;          /* 0x3c7c */
     int cursorColumn;               /* 0x3c80 */
     int cursorRow;                  /* 0x3c84: TRADE_ROW_... */
-    int unk3c88;
+    int isCardChosen;               /* 0x3c88: 1 in the frame of the choice, else -1; never read */
     int pressedPart;                /* 0x3c8c: the sign for the next page; a button at the edge */
     int isWaiting;                  /* 0x3c90: the player lets friends come */
     int settings[SEARCH_SETTINGS];  /* 0x3c94 */

@@ -20,7 +20,7 @@ typedef struct {
         };
         u16 idFlags;
     };
-    union { u16 chain; u16 unk2; };
+    u16 chain;
 } Ov002CardRecord;
 
 /* A slot or a card copy owns a list of lasting effects. Index zero ends the list.
