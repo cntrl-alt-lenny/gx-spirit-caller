@@ -51,8 +51,8 @@ static inline void sendSleepStart(u16 flags, u16 value) {
     }
 }
 
-/* Puts the console to sleep. When it wakes up, the display registers get their old values back; if
- * the card's interrupt is pending by then, the console is switched off instead.
+/* Puts the console to sleep. When it wakes up, the display registers get their old values back; but
+ * if SLEEP_FLAG_CARD is still set and the card's interrupt is pending, the console is switched off.
  * Exception allowed by the owner: `frame` is volatile, because the original writes it to the stack
  * and reads it back on every pass of the three loops that wait for the next frame. */
 void PM_GoSleepMode(unsigned int flags, unsigned int valueA, unsigned int valueB) {
@@ -86,6 +86,7 @@ void PM_GoSleepMode(unsigned int flags, unsigned int valueA, unsigned int valueB
     dispcnt = REG_DISPCNT;
     dbDispcnt = REG_DB_DISPCNT;
     lcdPower = PM_GetLCDPower();
+    /* The original does not check the result: after a failed read both lights stay unset. */
     PM_GetBackLight(&light0, &light1);
     Pm_SetBacklight(BOTH_SCREENS, 0);
 

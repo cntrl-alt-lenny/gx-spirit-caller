@@ -177,6 +177,28 @@ class TestOtherSpellings(unittest.TestCase):
                 self.assertIn("volatile-local", rules_of(
                     f"struct S {{ int a; }};\nvoid f(int *q) {{\n    {decl}\n    *q = 1;\n}}\n"))
 
+    def test_volatile_beside_a_pointer_or_in_brackets(self):
+        for decl in ("volatile int *p, x;", "volatile int *p = &g, x;", "volatile int *p = h(1, 2), x;",
+                     "volatile int *a[2] = { &g, &g }, x;", "volatile int (*r)[2], x;", "int *p, *volatile q;",
+                     "volatile int (x);", "volatile int ((x)) = 1;", "volatile int (x[2]);", "vint *p, (x);",
+                     "volatile int (*fp)(int, int), x;", "void (*volatile fp)(int);", "int volatile *p, x;"):
+            with self.subTest(decl=decl):
+                self.assertEqual(rules_of(
+                    f"typedef volatile int vint;\nvoid f(int c) {{\n    {decl}\n}}\n"), {"volatile-local"})
+                [finding] = [f for f in cfm.scan_source(
+                    "x.c", f"typedef volatile int vint;\nvoid f(int c) {{\n    if (c * 2) {{\n    {decl}\n    }}\n}}\n")]
+                self.assertEqual(finding.line, 4)
+
+    def test_only_pointers_to_volatile_are_clean(self):
+        for decl in ("volatile int *p, *q;", "volatile int *p = h(1, 2), *q = &g;", "volatile int (*p);",
+                     "volatile int *(p), **q;", "volatile int *a[2] = { &g, &g };", "volatile int (*fp)(int, int);",
+                     "void (*fp)(volatile int);", "h((volatile int)c, c);", "if (c * 2) { volatile int *p, *q; }",
+                     "if (*(volatile int *)c) { c = 1; }", "extern volatile int *p, x;",
+                     "int vint = 1;"):
+            with self.subTest(decl=decl):
+                self.assertEqual(rules_of(
+                    f"typedef volatile int vint;\nvoid f(int c) {{\n    {decl}\n}}\n"), set())
+
     def test_volatile_through_a_typedef_or_macro(self):
         self.assertIn("volatile-local", rules_of(
             "typedef volatile int vint;\nvoid f(void) {\n    vint x;\n    x = 1;\n}\n"))

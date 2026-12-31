@@ -203,14 +203,58 @@ class TestAllowedVolatileLocals(_TreeCase):
 
     def test_a_fourth_file_is_refused(self):
         text = self.FILES[self.SLEEP]
-        for path in ("src/main/func_02000000.legacy.c", "src/usa/main/PM_GoSleepMode.legacy.c"):
+        for path in ("src/main/func_02000000.legacy.c", "src/usa/main/func_02000000.legacy.c",
+                     "src/usa/PM_GoSleepMode.legacy.c", "src/eur/main/PM_GoSleepMode.legacy.c"):
             for allowed in (text, None):  # next to the allowed file, and in place of it
                 with self.subTest(path=path, allowed=allowed):
                     self._refused({path: text, self.SLEEP: allowed}, path, "volatile u32 frame;")
 
+    def test_the_usa_and_jpn_copies_are_accepted_once_each(self):
+        copies = {path.replace("src/", f"src/{region}/"): text
+                  for region in ("usa", "jpn") for path, text in self.FILES.items()}
+        code, out = self._check(copies)
+        self.assertEqual(code, 0, out)
+        self.assertIn("allowed volatile locals: 12 accepted", out)
+        for region in ("usa", "jpn"):
+            path = f"src/{region}/main/PM_GoSleepMode.legacy.c"
+            with self.subTest(region=region):
+                twice = self.FILES[self.SLEEP].replace("frame = 1;", "{ volatile u32 frame; }")
+                self._refused({path: twice}, path, "{ volatile u32 frame; }")
+                # A copy does not stand in for the EUR file.
+                code, out = self._check({path: self.FILES[self.SLEEP], self.SLEEP: None})
+                self.assertEqual(code, 1, out)
+                self.assertIn(f"UNUSED: {self.SLEEP}", out)
+
+    def test_a_file_with_a_conditional_directive_is_refused(self):
+        text = self.FILES[self.SLEEP]
+        line = "    volatile u32 frame;\n"
+        for changed in (text.replace(line, f"#if 0\n{line}#else\n    u32 frame;\n#endif\n"),
+                        "#if 1\nvoid Other(void)\n#else\n" + text.replace(" {", "\n#endif\n{", 1),
+                        "  #  ifdef X\n#endif\n" + text, "/* */ #ifndef X\n#endif\n" + text, "#elif 1\n" + text):
+            with self.subTest(changed=changed):
+                self._refused({self.SLEEP: changed}, self.SLEEP, "volatile u32 frame;")
+
+    def test_a_file_with_a_macro_for_a_word_of_it_is_refused(self):
+        text = self.FILES[self.SLEEP]
+        for macro in ("PM_GoSleepMode Other", "frame frame, spare", "u32 unsigned short", "volatile",
+                      "frame(x) x", "\\\nframe other"):
+            with self.subTest(macro=macro):
+                self._refused({self.SLEEP: f"#define {macro}\n" + text}, self.SLEEP, "volatile u32 frame;")
+        code, out = self._check({self.SLEEP: "#define FRAME_COUNT 1\n#include <x.h>\n" + text})
+        self.assertEqual(code, 0, out)
+
+    def test_a_macro_in_the_value_may_not_end_it(self):
+        text = self.FILES[self.CARD]
+        code, out = self._check({self.CARD: "#define CARD_ID_SELECTOR (*(unsigned short *)0x027ffc10)\n" + text})
+        self.assertEqual(code, 0, out)
+        for body in ("0) ? 0 : 0), spare = (0", "0) ? 0 : 0); volatile int spare = (0", "MORE\n#define MORE 0), spare = (0"):
+            with self.subTest(body=body):
+                self._refused({self.CARD: f"#define CARD_ID_SELECTOR {body}\n" + text}, self.CARD,
+                              "volatile unsigned int expected =")
+
     def test_another_declaration_in_an_allowed_file_is_refused(self):
         for text in ("volatile u32 other;", "volatile u16 frame;", "volatile u32 frame, other;",
-                     "volatile u32 frame = 1;", "volatile u32 frame[2];"):
+                     "volatile u32 frame = 1;", "volatile u32 frame[2];", "volatile u32 *reg, frame;"):
             with self.subTest(text=text):
                 changed = self.FILES[self.SLEEP].replace("volatile u32 frame;", text)
                 self._refused({self.SLEEP: changed}, self.SLEEP, text)
@@ -237,6 +281,13 @@ class TestAllowedVolatileLocals(_TreeCase):
                 self.assertNotIn("NEW:", out)
                 self.assertIn(f"UNUSED: {self.SLEEP}: PM_GoSleepMode: volatile u32 frame;", out)
                 self.assertEqual(self._check({self.SLEEP: text}, "--prune-baseline")[0], 1)
+
+    def test_an_entry_that_nothing_needs_stops_the_first_fill(self):
+        root = self._tree({**self.FILES, self.SLEEP: "int x;\n"})
+        code, out = self._main("--root", str(root), "--write-baseline")
+        self.assertEqual(code, 1, out)
+        self.assertIn(f"UNUSED: {self.SLEEP}", out)
+        self.assertFalse((root / "tools/fake_match_baseline.txt").exists())
 
     def test_an_accepted_declaration_never_enters_the_baseline(self):
         root = self._tree(self.FILES)

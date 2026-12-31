@@ -186,6 +186,11 @@ class TestLinkConstants(unittest.TestCase):
         once, _ = define_link_constants(_CANONICAL_LCF)
         self.assertEqual(define_link_constants(once), (once, False))
 
+    def test_an_object_may_have_the_word_in_its_name(self):
+        text, changed = define_link_constants(_CANONICAL_LCF.replace("*(.text)", "SECTIONS.legacy.o(.text)", 1))
+        self.assertTrue(changed)
+        self.assertIn("SECTIONS {\n" + _CONSTANTS, text)
+
     def test_an_unexpected_script_is_an_error_and_stays_as_it_was(self):
         once, _ = define_link_constants(_CANONICAL_LCF)
         header = "expected exactly one line `SECTIONS {`"

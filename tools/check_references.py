@@ -45,7 +45,8 @@ their pool and calculate with them at run time, which the compiler never does wi
 number it knows. Their C takes the address of a constant that the link script defines
 (`LINK_CONSTANTS` in `tools/patch_lcf_arm9_align.py`). Such an extra-reloc is accepted
 only at the five pool words in `LINK_CONSTANT_SITES`, for the undefined symbol listed
-there, and only where the original's word is its value. `--list` prints each one.
+there, only where the original's word is its value, and only when the region's link
+script (`build/<region>/arm9.lcf`) gives the names those values. `--list` prints each one.
 
 An object whose relocations overlap, share an offset or leave their section is
 unreadable: no compiler makes one, and a second relocation would hide the first.
@@ -66,8 +67,9 @@ Usage:
     python tools/check_references.py --version eur --prune-baseline
 
 Exit codes: 0 clean against the baseline, 1 new or stale differences or an
-unused proven object or block, 2 missing inputs (no build for the region, or a
-delinked object missing) or an invalid list of proven objects or blocks.
+unused proven object or block, 2 missing inputs (no build for the region, a
+delinked object missing, or no link script where a link constant needs it) or an
+invalid list of proven objects or blocks.
 """
 from __future__ import annotations
 
@@ -83,7 +85,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import baseline_file  # noqa: E402
 import file_name_blocks  # noqa: E402
 import proven_objects  # noqa: E402
-from patch_lcf_arm9_align import LINK_CONSTANTS  # noqa: E402
+from patch_lcf_arm9_align import LINK_CONSTANTS, LinkScriptError, define_link_constants  # noqa: E402
 from progress import parse_delinks_file  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -112,6 +114,7 @@ SHF_ALLOC, SHF_EXECINSTR = 0x2, 0x4
 STT_FUNC, STB_GLOBAL = 2, 1
 SHN_UNDEF, SHN_ABS = 0, 0xFFF1
 R_ARM_ABS32 = 2
+RELOC_WIDTHS = {5: 2, 8: 1}  # ABS16 and ABS8; every other type counts as four bytes
 RELOC_NAMES = {1: "PC24", 2: "ABS32", 10: "THM_CALL", 28: "CALL", 29: "JUMP24", 30: "THM_JUMP24"}
 
 
@@ -167,6 +170,7 @@ class ObjectRelocs:
     code: set[str]                              # sections that are executable or hold a function
     defined: dict[str, tuple[str, int]]         # global symbol -> section name, offset
     extent: dict[str, tuple[int, int]]          # section name -> length, alignment
+    executable: set[str]                        # names of which every section is executable
 
 
 def read_object(path: Path) -> ObjectRelocs:
@@ -231,7 +235,7 @@ def read_object(path: Path) -> ObjectRelocs:
                 functions.setdefault(names[shndx], []).append((start, start + size, name))
 
     relocs: dict[str, dict[int, Reloc]] = {}
-    sites: dict[int, list[int]] = {}  # section index -> offsets
+    sites: dict[int, list[tuple[int, int]]] = {}  # section index -> (start, end)
     for s in sections:
         if s[1] not in (SHT_REL, SHT_RELA):
             continue
@@ -262,11 +266,12 @@ def read_object(path: Path) -> ObjectRelocs:
                 # denote it.
                 target, addend = names[shndx], placed[shndx] + value + r_addend
             table[placed[target_index] + r_offset] = Reloc(r_type, target, addend, shndx == SHN_UNDEF)
-            sites.setdefault(target_index, []).append(r_offset)
-    for index, offsets in sites.items():
-        if any(b - a < 4 for a, b in pairwise([*sorted(offsets), sections[index][5]])):
+            sites.setdefault(target_index, []).append((r_offset, r_offset + RELOC_WIDTHS.get(r_type, 4)))
+    for index, spans in sites.items():
+        if any(end > start for (_, end), (start, _) in pairwise([*sorted(spans), (sections[index][5], 0)])):
             raise ElfError(f"{path}: relocations in {names[index]} overlap or leave the section")
-    return ObjectRelocs(relocs, functions, contents, code, defined, extent)
+    executable = code - {name for name, s in zip(names, sections, strict=True) if not s[2] & SHF_EXECINSTR}
+    return ObjectRelocs(relocs, functions, contents, code, defined, extent, executable)
 
 
 def _function_at(obj: ObjectRelocs, section: str, offset: int) -> str:
@@ -288,11 +293,27 @@ def is_link_constant(original: ObjectRelocs, built: ObjectRelocs, section: str, 
     b = built.relocs[section][offset]
     if section != ".text" or b.type != R_ARM_ABS32 or b.addend or not b.external:
         return False
-    for obj in (original, built):  # the whole word lies in the listed function on both sides
-        if not any(start <= offset <= end - 4 and (name, offset - start, b.target) in LINK_CONSTANT_SITES
-                   for start, end, name in obj.functions.get(section, ())):
+    places = []
+    for obj in (original, built):
+        # The section's own alignment tells nothing: the build sets it to 2 for every .text.
+        if section not in obj.executable or offset % 4:
             return False
-    return _word_at(original, section, offset) == LINK_CONSTANTS[b.target]
+        # Each function with a byte of the word: its name, the word's place in it, if it has all four.
+        places.append({(name, offset - start, start <= offset <= end - 4)
+                       for start, end, name in obj.functions.get(section, ())
+                       if start < offset + 4 and offset < end})
+    listed = [{(name, place, True)} for name, place, target in LINK_CONSTANT_SITES if target == b.target]
+    return (places[0] == places[1] and places[0] in listed
+            and _word_at(original, section, offset) == LINK_CONSTANTS[b.target])
+
+
+def script_defines_constants(root: Path, region: str) -> bool:
+    """Whether the region's link script has the names as the build writes them: once, with those values."""
+    text = (root / "build" / region / "arm9.lcf").read_text(encoding="utf-8")
+    try:
+        return not define_link_constants(text)[1]
+    except LinkScriptError:
+        return False
 
 
 def compare_objects(region: str, unit: str, original: ObjectRelocs,
@@ -427,10 +448,15 @@ def main(argv: list[str] | None = None) -> int:
             continue
         region_diffs, region_problems = check_region(root, region)
         problems += region_problems
+        try:
+            defined = any(d.link_constant for d in region_diffs) and script_defines_constants(root, region)
+        except (OSError, UnicodeDecodeError) as exc:
+            defined = False
+            problems.append(f"[{region}] no readable build/{region}/arm9.lcf ({type(exc).__name__})")
         blocks = [] if region_problems else names[region].blocks  # an object may be missing: no verdict anyway
         symbols = {block: block_symbols(root / "build" / region, block) for block in blocks}
         for d in region_diffs:
-            if d.link_constant:
+            if d.link_constant and defined:
                 constants.append(d)
             elif obj := accepted_by(d, objects[region]):
                 accepted.append((d, obj))

@@ -5,7 +5,7 @@
 /* The end of a memory area at the start of the program; Os_GetInitialArenaLow has the other end.
  * Area 4 is DTCM, up to where the stack of the main thread begins.
  * Exception allowed by the owner: the two stack sizes are constants of the linker, because the
- * original loads them as addresses and tests and subtracts them at run time. */
+ * original loads them as addresses and subtracts them at run time; it also tests the main one. */
 unsigned int Os_GetInitialArenaHigh(unsigned int area) {
     switch (area) {
     case 0:

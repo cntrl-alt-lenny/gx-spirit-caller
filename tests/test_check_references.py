@@ -165,6 +165,15 @@ class TestCompare(unittest.TestCase):
         [d] = self._diff(a, b)
         self.assertEqual((d.kind, d.original.addend, d.built.addend), ("wrong-target", 4, 0))
 
+    def test_short_relocations_may_stand_side_by_side(self):
+        abs16, abs8 = 5, 8
+        for relocs in ([(28, abs16, "a"), (30, abs16, "b")], [(30, abs8, "a"), (31, abs8, "b")]):
+            with self.subTest(relocs=relocs):
+                self.assertEqual(self._diff(make_elf(relocs), make_elf(relocs)), [])
+        for relocs in ([(28, abs16, "a"), (29, abs16, "b")], [(31, abs16, "a")], [(28, ABS32, "a"), (30, abs16, "b")]):
+            with self.subTest(relocs=relocs), self.assertRaises(cr.ElfError):
+                self._diff(make_elf(relocs), make_elf(relocs))
+
 
 class _TreeCase(unittest.TestCase):
     def _tree(self, original: bytes, built: bytes) -> Path:
@@ -273,22 +282,29 @@ class TestLinkConstants(_TreeCase):
     }
     SIZE = 0x15c
     WHOLE = (("OS_InitThread", 0, SIZE),)
+    LINES = f"    {MAIN} = 0x0;\n    {IRQ} = 0x400;\n"
+    SCRIPT = "SECTIONS {\n" + LINES + "    .arm9 : {\n    }\n}\n"
 
-    def _run(self, original, built):
-        return self._main("--version", "eur", "--root", str(self._tree(original, built)), "--list")
+    def _run(self, original, built, script=SCRIPT, region="eur"):
+        """Check one unit; `script` is the link script of `region`, None for no script."""
+        root = self._tree(original, built)
+        if script is not None:
+            (root / "build" / region).mkdir(exist_ok=True)
+            (root / "build" / region / "arm9.lcf").write_text(script, encoding="utf-8")
+        return self._main("--version", "eur", "--root", str(root), "--list")
 
-    def _original(self, word=0, at=0x124, relocs=(), functions=WHOLE):
+    def _original(self, word=0, at=0x124, relocs=(), functions=WHOLE, **more):
         """The original object: `word` at `at`, every other byte 0xff."""
         text = bytearray(b"\xff" * self.SIZE)
         struct.pack_into("<I", text, at, word)
-        return make_elf(relocs, text=bytes(text), functions=functions)
+        return make_elf(relocs, text=bytes(text), functions=functions, **more)
 
     def _built(self, name=MAIN, at=0x124, kind=ABS32, functions=WHOLE, **more):
         more.setdefault("text", b"\0" * self.SIZE)
         return make_elf([(at, kind, name)], functions=functions, **more)
 
-    def _refused(self, original, built, at=0x124):
-        code, out = self._run(original, built)
+    def _refused(self, original, built, at=0x124, script=SCRIPT):
+        code, out = self._run(original, built, script)
         self.assertEqual(code, 1, out)
         self.assertRegex(out, rf"NEW: \[eur\] src/main/func_02000000\.c: extra-reloc at \.\w+\+{at:#x}\b")
         self.assertNotIn("ACCEPTED", out)
@@ -335,6 +351,50 @@ class TestLinkConstants(_TreeCase):
             with self.subTest(functions=functions):
                 self._refused(self._original(functions=functions), self._built())
                 self._refused(self._original(), self._built(functions=functions))
+        for size in (0x125, 0x127):  # the same part of the word on both sides
+            short = (("OS_InitThread", 0, size),)
+            self._refused(self._original(functions=short), self._built(functions=short))
+
+    def test_two_listed_functions_at_one_place_are_refused(self):
+        # .text+0x124 is OS_InitThread+0x124 on one side and Os_GetInitialArenaHigh+0x11c on the other.
+        other = (("Os_GetInitialArenaHigh", 8, 0x130),)
+        self._refused(self._original(), self._built(functions=other))
+        self._refused(self._original(functions=other), self._built())
+
+    def test_a_second_function_over_the_word_is_refused(self):
+        for second in (("Other", 0x120, 8), ("Other", 0x126, 8), ("Other", 0x120, 5)):
+            functions = (second, *self.WHOLE)
+            with self.subTest(second=second):
+                self._refused(self._original(), self._built(functions=functions))
+                self._refused(self._original(functions=functions), self._built(functions=functions))
+        beside = (("Other", 0x120, 4), ("Next", 0x128, 4), *self.WHOLE)
+        code, out = self._run(self._original(functions=beside), self._built(functions=beside))
+        self.assertEqual(code, 0, out)
+
+    def test_an_unaligned_word_is_refused(self):
+        functions = (("OS_InitThread", 1, self.SIZE - 1),)
+        self._refused(self._original(at=0x125, functions=functions),
+                      self._built(at=0x125, functions=functions), 0x125)
+
+    def test_a_section_that_is_not_executable_is_refused(self):
+        self._refused(self._original(), self._built(executable=False))
+        self._refused(self._original(executable=False), self._built())
+
+    def test_the_link_script_must_give_the_names_those_values(self):
+        for script in (self.SCRIPT.replace("0x400", "0x800"), self.SCRIPT.replace("= 0x0", "= 0x1"),
+                       self.SCRIPT.replace(self.LINES, ""), self.SCRIPT + f"{self.IRQ} = 0x800;\n",
+                       self.SCRIPT.replace(f"    {self.IRQ} = 0x400;\n", ""),
+                       self.SCRIPT.replace(self.LINES, "    /*\n" + self.LINES + "    */\n")):
+            with self.subTest(script=script):
+                self._refused(self._original(), self._built(), script=script)
+
+    def test_no_link_script_gives_no_verdict_where_one_is_needed(self):
+        for script, region in ((None, "eur"), (self.SCRIPT, "usa")):
+            with self.subTest(region=region):
+                code, out = self._run(self._original(), self._built(), script, region)
+                self.assertEqual(code, 2, out)
+                self.assertIn("INPUT: [eur] no readable build/eur/arm9.lcf", out)
+        self.assertEqual(self._run(self._original(), self._original(), None)[0], 0)
 
     def test_an_offset_or_a_call_is_refused(self):
         for addend in (4, -4, 1):
