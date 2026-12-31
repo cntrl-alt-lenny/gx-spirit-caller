@@ -57,7 +57,7 @@ int Ov004_UpdateDialog(Dialog *dialog) {
                 int buttonTop = dialog->buttonY + top + 5;
 
                 Touch_GetPoint(&x, &y);
-                if (x >= 104 && y >= buttonTop && x < 104 + TOUCH_WIDTH
+                if (x >= 128 - TOUCH_WIDTH / 2 && y >= buttonTop && x < 128 + TOUCH_WIDTH / 2
                     && y < buttonTop + TOUCH_HEIGHT) {
                     dialog->isTouched = 1;
                     dialog->choice = CHOICE_YES;

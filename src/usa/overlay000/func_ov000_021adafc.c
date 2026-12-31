@@ -1,4 +1,5 @@
-/* Differs from Europe: the text of the window has 28 columns, in Europe 32. */
+/* Differs from Europe: 28 columns of tiles are cleared. Europe clears 32, because a centred text is
+ * 32 columns wide there. */
 #include <nitro/mi.h>
 
 #include "../game/ov000_story.h"

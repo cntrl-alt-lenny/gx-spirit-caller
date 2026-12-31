@@ -2,9 +2,6 @@
  * and the usual deck the second. In Europe it is the other way round. */
 #include "../game/runtime_state.h"
 #include "../game/story_tables.h"
-
-/* rand  random choice within person list */
-
 #include "../game/deck.h"
 
 /* The lists of decks per person, one after another: a count, then that many deck numbers. */

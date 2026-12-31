@@ -9,8 +9,6 @@
 #include "../game/system_calls.h"
 #include "../game/scene2d.h"
 
-/* SysWork_ResetRareDuelistPoints  sets rareDuelistPoints to 0 */
-
 typedef unsigned long long u64;
 extern int Ov000_HasScript(int chapter, int part, int duelist, int kind);
 
