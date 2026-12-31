@@ -931,6 +931,38 @@ class TestPlan(unittest.TestCase):
                 self.assertEqual((port.problems, len(good)),
                                  ([f"nobody would define second inside {new}"], 0) if kept else ([], 1))
 
+    def test_a_label_that_a_staying_file_gets_from_a_header_is_missed(self):
+        unit, reader, old = "src/main/whole.c", "src/usa/main/read.c", "src/usa/main/old.s"
+        for needs in (("second", 0), ("whole", 4)):
+            with self.subTest(needs=needs), tempfile.TemporaryDirectory() as d:
+                root = Path(d)
+                for path, text in ((unit, "int whole[2] = {1, 2};\n"), (reader, "int *f(void) { return CELL; }\n"),
+                                   (old, "whole:\n    .word 1\nsecond:\n    .word 2\n")):
+                    (root / path).parent.mkdir(parents=True, exist_ok=True)
+                    (root / path).write_text(text, encoding="utf-8")
+
+                def compile_use(root, shadow, region, path, text, needs=needs):
+                    built = shadow / (path.replace("/", "_") + ".o")
+                    shadow.mkdir(exist_ok=True)
+                    built.write_bytes(small_elf(code(1), "f", needs) if path == reader else
+                                      small_elf(struct.pack("<2I", 1, 2), "whole", None, ".data"))
+                    return built
+
+                labels = [("whole", BASE + 16), ("second", BASE + 20)]
+                eur, usa = [region(name, [("f", 0, code(1)), ("g", 0, code(5))],
+                                   [(BASE + 4, "load", BASE + 20), (BASE + 12, "load", BASE + 16)], labels,
+                                   {file: ("main", {".data": (BASE + 16, BASE + 24)})})
+                            for name, file in (("eur", unit), ("usa", old))]
+                usa.units[reader] = ("main", {".text": (BASE, BASE + 8)})
+                for item in (eur, usa):
+                    item.images["main"] = (BASE, code(1) + code(5) + struct.pack("<2I", 1, 2))
+                    item.sections["main"][".data"] = (BASE + 16, BASE + 24)
+                proven = rs.proven_objects.ProvenObject("main", "whole", BASE + 16, BASE + 24, "f", {"second": BASE + 20})
+                plan = self.plan(root, eur, usa, compile_use, [proven])
+                self.assertEqual(len(plan["good"]), 1, [p.problems for p in plan["ports"]])
+                self.assertEqual([p.problems for p in plan["stays"]],
+                                 [["nobody would define second"] if needs[0] == "second" else []])
+
     def test_plan_needs_both_the_restored_declaration_and_the_renamed_object(self):
         unit = "src/main/read.c"
         line = "extern int cards[2];\n"

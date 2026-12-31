@@ -50,7 +50,8 @@ How it finds counterparts:
      proven object. Unclaimed .rodata can be ignored if unused. Check known global definitions
      in claimed sections against their addresses, ignoring the low bit for code. A data-only
      file must define its recorded names except for unused inner data placeholders or
-     ambiguous labels, and inner names whose original readers all port without using them.
+     ambiguous labels, and inner names whose original readers all port without using them. Inside
+     a proven object a C reader may also stay, if neither its text nor its object has the name.
      An unused label inside a relocated pointer also needs no definition. If a
      private object needs a global label, compile and check the new definition too.
      Check again after refusals. Keep names at the start and aliases. EUR assembly can
@@ -1017,11 +1018,12 @@ def follow_members(text: str, old: str, new: str) -> str:
     `old` and `new` are the headers it includes, before and after. A variable whose name also stands in a
     declaration with another record that has the old field stays as it is. That search goes by a pattern and can
     miss a declaration. The caller's comparison is the safeguard: a field taken for one of another record is
-    unknown to the compiler or lies elsewhere, so the bytes differ and the file is refused.
+    unknown to the compiler or lies elsewhere, so the bytes differ and the file is refused. Only where the code
+    asks for no more than its size (`sizeof p->count`) can a wrong name of an equally large field pass.
     """
     records = {m[2]: re.findall(r"\w+|\S", m[1]) for m in RECORD.finditer(uncommented(new))}
     pieces = PIECES.split(text)
-    code = re.sub(r"\b(?:const|volatile)\b", " ", "\n".join([*pieces[::2], uncommented(new)]))
+    code = re.sub(r"\b(?:const|volatile|restrict)\b", " ", "\n".join([*pieces[::2], uncommented(new)]))
     every, typed = {m[2]: set(WORD.findall(m[1])) for m in RECORD.finditer(code)}, defaultdict(set)
     for m in re.finditer(r"\b(\w+)(?=[\s*]+(\w+)\b)", code):
         typed[m[2]].add(m[1])
@@ -2555,6 +2557,11 @@ def make_plan(root: Path, region: str, modules: set[str], jobs: int, pending: Pa
             copy.parent.mkdir(parents=True, exist_ok=True)
             copy.write_bytes(path.read_bytes())
 
+        # A header can bring in a label that the text does not name.
+        lost = {n for o in objects for n in o.labels if (at := other.address_of.get(n)) and any(
+            p.module == at[0] and not p.source.endswith(".s") and n not in p.defines
+            and any(a <= at[1] < b for a, b in p.ranges.values()) for p in good)}
+
         def unchanged(port: Port) -> None:
             text = (root / port.source).read_text(encoding="utf-8")
             both = [compile_unit(root, shadow, region, port.source, port.text),
@@ -2569,6 +2576,8 @@ def make_plan(root: Path, region: str, modules: set[str], jobs: int, pending: Pa
                 port.problems.append(both[0])
             elif isinstance(both[1], str) or read_built(both[0]).images != read_built(both[1]).images:
                 port.problems.append("other bytes than before")
+            elif needs := sorted(lost & {r.target for rows in read_object(both[0]).relocs.values() for r in rows.values()}):
+                port.problems.append(f"nobody would define {needs[0]}")
 
         list(pool.map(unchanged, stays))
     left = other.units.keys() - gone
