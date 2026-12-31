@@ -11,7 +11,9 @@ void Ov002_ListCardsForAgido(int player, int unused, int kind) {
     int b0 = player & 1;
     int id;
     Ov002CardWord *row;
-    if (gOv002_Duel.players[b0].graveCount <= i) return;
+    if (gOv002_Duel.players[b0].graveCount <= i) {
+        return;
+    }
     row = gOv002_Duel.players[b0].grave;
     do {
         id = row->id;

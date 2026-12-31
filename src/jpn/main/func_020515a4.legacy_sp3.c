@@ -27,7 +27,9 @@ int DwcMatch_InitServerReporting(int profileId) {
                                         DwcMatch_WriteReportValue, DwcMatch_SkipPlayerValueReport,
                                         DwcMatch_SkipGroup2KeyReport, DwcMatch_ListReportKeys,
                                         DwcMatch_CountReportEntries, DwcMatch_OnReportError, 0);
-        if (result == 0) break;
+        if (result == 0) {
+            break;
+        }
         if (result != 3 || i == 4) {
             DwcMatch_CheckReportingResult(result);
             return result;

@@ -3,8 +3,11 @@
 
 static inline int clamp(int v)
 {
-    if (v < -32768) v = -32768;
-    else if (v > 32767) v = 32767;
+    if (v < -32768) {
+        v = -32768;
+    } else if (v > 32767) {
+        v = 32767;
+    }
     return v;
 }
 

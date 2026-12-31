@@ -12,8 +12,12 @@ extern void Sound_StopEntryStream(struct SoundStreamPlayer **p, int fadeFrames);
 void Sound_StopEntry(SoundEntry *p, int frames) {
     int kind;
 
-    if (p->number < 0) return;
-    if (p->state & 0x4003) frames = 0;
+    if (p->number < 0) {
+        return;
+    }
+    if (p->state & 0x4003) {
+        frames = 0;
+    }
     p->state &= ~0x101f;
     kind = (p->id >> 20) & 15;
     if (frames == 0) {

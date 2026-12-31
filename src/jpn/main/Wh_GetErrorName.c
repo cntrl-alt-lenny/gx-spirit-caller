@@ -94,7 +94,7 @@ extern int WM_SetPortCallback(int port, WmCallback callback, int arg);
 extern int WM_SetIndCallback(WmCallback callback);
 extern int WM_Disconnect(WmCallback callback, unsigned int aid);
 extern int WM_StartConnectEx(WmCallback callback, unsigned short *parent, void *unk08,
-    unsigned int unk20, unsigned short unk26);
+                             unsigned int unk20, unsigned short unk26);
 extern int WM_EndScan(WmCallback callback);
 extern int WM_StartScan(WmCallback callback, struct WmScanParameter *msg);
 extern int WM_EndParent(WmCallback callback);
@@ -105,24 +105,24 @@ extern int WM_Reset(WmCallback callback);
 extern int WM_Initialize(void *memory, WmCallback callback, int dma);
 extern int WM_EndMP(WmCallback callback);
 extern int WM_SetMPDataToPortEx(WmCallback callback, void *arg, void *data, unsigned int size,
-    unsigned short aids, unsigned short port, unsigned short priority);
+                                unsigned short aids, unsigned short port, unsigned short priority);
 /* The two calls narrow the receive size before passing it. */
 extern int WM_StartMP(WmCallback callback, void *receiveBuffer, int receiveSize, void *sendBuffer,
-    unsigned short sendSize, unsigned short frequency);
-extern int WM_StartDataSharing(struct WmDataSharing *sharing, unsigned int port,
-    unsigned int aids, int stride, int isDouble);
+                      unsigned short sendSize, unsigned short frequency);
+extern int WM_StartDataSharing(struct WmDataSharing *sharing, unsigned int port, unsigned int aids,
+                               int stride, int isDouble);
 extern int WM_EndKeySharing(struct WmDataSharing *p);
 extern int WM_StartKeySharing(struct WmDataSharing *sharing, int port);
-extern int WM_MeasureChannel(WmCallback callback, int how, int threshold,
-        int channel, unsigned short time);
+extern int WM_MeasureChannel(WmCallback callback, int how, int threshold, int channel,
+                             unsigned short time);
 extern int WM_SetGameInfo(WmCallback callback, void *data, unsigned int size, int d,
-    unsigned short e, unsigned char f);
+                          unsigned short e, unsigned char f);
 extern int WM_SetWEPKey(WmCallback callback, int mode, void *key);
 extern int Wm_IsPictochatBeacon(ParentInfo *beacon);
 
 static u16 sBestChannel = 0;
 static u16 sLowestLoad = 0;
-u16 gWhConnectToFirst = 0;             /* connect to the first parent found */
+u16 gWhConnectToFirst = 0; /* connect to the first parent found */
 static u16 sPresentAids = 0;
 static u16 sWantedChannel = 0;
 static u16 sQuietChannels = 0;
@@ -141,20 +141,22 @@ static BOOL sReportPictochat = 0;
 static KeyFunc sMakeChildKey = 0;
 static ReceiveFunc sOnReceive = 0;
 
-u16 gWhWepKey[10] ALIGNED(32) = { 0 };              /* the key of a connection */
-ScanParam gWhScanParam ALIGNED(32) = { 0 };
-WmParentParameter gWhParentParameters ALIGNED(32) = { 0 };
-WmParentBuffer gWhParentInfo ALIGNED(32) = { 0 };                /* the parent found */
-WmDataSharing gWhKeySharingInfo ALIGNED(32) = { 0 };               /* key sharing */
-WmDataSharing gWhDataSharing ALIGNED(32) = { 0 };               /* data sharing */
-u8 gWhSendBuffer[0x20] ALIGNED(32) = { 0 };             /* to send */
-u8 gWhGameInfo[0x40] ALIGNED(32) = { 0 };             /* the user's game information */
-u8 gWhReceiveBuffer[0xc0] ALIGNED(32) = { 0 };             /* received */
-u8 gWhWmWork[0xf00] ALIGNED(32) = { 0 };            /* the library's work area */
+u16 gWhWepKey[10] ALIGNED(32) = {0}; /* the key of a connection */
+ScanParam gWhScanParam ALIGNED(32) = {0};
+WmParentParameter gWhParentParameters ALIGNED(32) = {0};
+WmParentBuffer gWhParentInfo ALIGNED(32) = {0};    /* the parent found */
+WmDataSharing gWhKeySharingInfo ALIGNED(32) = {0}; /* key sharing */
+WmDataSharing gWhDataSharing ALIGNED(32) = {0};    /* data sharing */
+u8 gWhSendBuffer[0x20] ALIGNED(32) = {0};          /* to send */
+u8 gWhGameInfo[0x40] ALIGNED(32) = {0};            /* the user's game information */
+u8 gWhReceiveBuffer[0xc0] ALIGNED(32) = {0};       /* received */
+u8 gWhWmWork[0xf00] ALIGNED(32) = {0};             /* the library's work area */
 
 static inline BOOL hasGameInfo(WmScanEvent *arg) {
     BOOL valid = FALSE;
-    if (arg->infoSize >= 16) valid = arg->info.game.infoMark == 1;
+    if (arg->infoSize >= 16) {
+        valid = arg->info.game.infoMark == 1;
+    }
     return valid;
 }
 
@@ -205,12 +207,16 @@ void WH_Finalize(void);
 void Wh_OnGameInfoSet(union WmEvent *event);
 
 char *Wh_GetErrorName(int code) {
-    if (code >= 0 && (u32)code < ERROR_COUNT) return gWhErrorNames[code];
+    if (code >= 0 && (u32)code < ERROR_COUNT) {
+        return gWhErrorNames[code];
+    }
     return gWhUnknownName;
 }
 
 char *Wh_GetEventName(u32 state) {
-    if (state < EVENT_COUNT) return gWhEventNames[state];
+    if (state < EVENT_COUNT) {
+        return gWhEventNames[state];
+    }
     return gWhUnknownName;
 }
 
@@ -223,7 +229,9 @@ void Wh_SetState(int state) {
 
 /* Keeps the first error. */
 void Wh_SetError(int code) {
-    if (sState == WH_SYSSTATE_ERROR || sState == WH_SYSSTATE_FATAL) return;
+    if (sState == WH_SYSSTATE_ERROR || sState == WH_SYSSTATE_FATAL) {
+        return;
+    }
     sFirstError = code;
 }
 
@@ -232,7 +240,9 @@ BOOL Wh_SetParentParameters(void) {
     int result;
     Wh_SetState(WH_SYSSTATE_BUSY);
     result = WM_SetParentParameter(Wh_OnParentParametersSet, &gWhParentParameters);
-    if (result == WM_ERRCODE_OPERATING) return TRUE;
+    if (result == WM_ERRCODE_OPERATING) {
+        return TRUE;
+    }
     Wh_SetError(result);
     Wh_SetState(WH_SYSSTATE_ERROR);
     return FALSE;
@@ -247,9 +257,13 @@ void Wh_OnParentParametersSet(union WmEvent *event) {
         return;
     }
     if (sMakeParentKey != 0) {
-        if (!Wh_SetParentKey()) Wh_SetState(WH_SYSSTATE_ERROR);
+        if (!Wh_SetParentKey()) {
+            Wh_SetState(WH_SYSSTATE_ERROR);
+        }
     } else {
-        if (!Wh_StartParent()) Wh_SetState(WH_SYSSTATE_ERROR);
+        if (!Wh_StartParent()) {
+            Wh_SetState(WH_SYSSTATE_ERROR);
+        }
     }
 }
 
@@ -260,7 +274,9 @@ BOOL Wh_SetParentKey(void) {
     Wh_SetState(WH_SYSSTATE_BUSY);
     mode = sMakeParentKey(gWhWepKey, &gWhParentParameters);
     result = WM_SetWEPKey(Wh_OnParentKeySet, mode, gWhWepKey);
-    if (result == WM_ERRCODE_OPERATING) return TRUE;
+    if (result == WM_ERRCODE_OPERATING) {
+        return TRUE;
+    }
     Wh_SetError(result);
     Wh_SetState(WH_SYSSTATE_ERROR);
     return FALSE;
@@ -274,14 +290,18 @@ void Wh_OnParentKeySet(union WmEvent *event) {
         Wh_SetState(WH_SYSSTATE_ERROR);
         return;
     }
-    if (!Wh_StartParent()) Wh_SetState(WH_SYSSTATE_ERROR);
+    if (!Wh_StartParent()) {
+        Wh_SetState(WH_SYSSTATE_ERROR);
+    }
 }
 
 /* Starts the parent. */
 BOOL Wh_StartParent(void) {
     int result;
-    if (sState == WH_SYSSTATE_CONNECTED || sState == WH_SYSSTATE_KEYSHARING || sState == WH_SYSSTATE_DATASHARING)
+    if (sState == WH_SYSSTATE_CONNECTED || sState == WH_SYSSTATE_KEYSHARING ||
+        sState == WH_SYSSTATE_DATASHARING) {
         return TRUE;
+    }
     result = WM_StartParent(Wh_OnParentEvent);
     if (result != WM_ERRCODE_OPERATING) {
         Wh_SetError(result);
@@ -306,7 +326,9 @@ void Wh_OnParentEvent(union WmEvent *event) {
         LOG((gWh_NewChildLogFormat, arg->aid));
         if (sAcceptChild != 0 && !sAcceptChild(arg)) {
             result = WM_Disconnect(0, arg->aid);
-            if (result == WM_ERRCODE_OPERATING) return;
+            if (result == WM_ERRCODE_OPERATING) {
+                return;
+            }
             Wh_SetError(result);
             Wh_SetState(WH_SYSSTATE_ERROR);
             return;
@@ -321,7 +343,9 @@ void Wh_OnParentEvent(union WmEvent *event) {
         LOG((gWhChildDisconnectedBySelfLog, arg->aid));
         return;
     case WM_STATECODE_PARENT_START:
-        if (!Wh_StartParentPackets()) Wh_SetState(WH_SYSSTATE_ERROR);
+        if (!Wh_StartParentPackets()) {
+            Wh_SetState(WH_SYSSTATE_ERROR);
+        }
         return;
     case WM_STATECODE_BEACON_SENT:
         return;
@@ -334,12 +358,16 @@ void Wh_OnParentEvent(union WmEvent *event) {
 /* Starts the parent's exchange of packets. */
 BOOL Wh_StartParentPackets(void) {
     int result;
-    if (sState == WH_SYSSTATE_CONNECTED || sState == WH_SYSSTATE_KEYSHARING || sState == WH_SYSSTATE_DATASHARING)
+    if (sState == WH_SYSSTATE_CONNECTED || sState == WH_SYSSTATE_KEYSHARING ||
+        sState == WH_SYSSTATE_DATASHARING) {
         return TRUE;
+    }
     Wh_SetState(WH_SYSSTATE_CONNECTED);
     result = WM_StartMP(Wh_OnParentPackets, gWhReceiveBuffer, (u16)sReceiveBytes, gWhSendBuffer,
-        sSendBytes, 1);
-    if (result == WM_ERRCODE_OPERATING) return TRUE;
+                        sSendBytes, 1);
+    if (result == WM_ERRCODE_OPERATING) {
+        return TRUE;
+    }
     Wh_SetError(result);
     return FALSE;
 }
@@ -356,17 +384,19 @@ void Wh_OnParentPackets(union WmEvent *event) {
     case WM_STATECODE_MP_START:
         if (sRole == ROLE_KEY_PARENT) {
             if (sState == WH_SYSSTATE_CONNECTED) {
-                if (WH_StateInStartParentKeyShare()) return;
+                if (WH_StateInStartParentKeyShare()) {
+                    return;
+                }
                 LOG((gWhParentKeyShareFailedText));
                 Wh_SetState(WH_SYSSTATE_ERROR);
                 return;
             } else if (sState == WH_SYSSTATE_KEYSHARING) {
                 return;
             } else {
-                /* not connected yet: that comes first (without this empty branch the code differs) */
+                /* Not connected yet: that comes first. Without this branch the code differs. */
             }
         } else if (sRole == ROLE_DATA_PARENT) {
-            u16 aids = 3;      /* the parent and one child */
+            u16 aids = 3; /* the parent and one child */
             result = WM_StartDataSharing(&gWhDataSharing, SHARING_PORT, aids, 16, TRUE);
             if (result != WM_ERRCODE_SUCCESS) {
                 Wh_SetError(result);
@@ -393,7 +423,9 @@ BOOL WH_StateInStartParentKeyShare(void) {
     int result;
     Wh_SetState(WH_SYSSTATE_KEYSHARING);
     result = WM_StartKeySharing(&gWhKeySharingInfo, SHARING_PORT);
-    if (result == WM_ERRCODE_SUCCESS) return TRUE;
+    if (result == WM_ERRCODE_SUCCESS) {
+        return TRUE;
+    }
     Wh_SetError(result);
     return FALSE;
 }
@@ -418,7 +450,9 @@ BOOL WH_StateInEndParentMP(void) {
     int result;
     Wh_SetState(WH_SYSSTATE_BUSY);
     result = WM_EndMP(Wh_OnParentPacketsEnded);
-    if (result == WM_ERRCODE_OPERATING) return TRUE;
+    if (result == WM_ERRCODE_OPERATING) {
+        return TRUE;
+    }
     Wh_SetError(result);
     return FALSE;
 }
@@ -431,7 +465,9 @@ void Wh_OnParentPacketsEnded(union WmEvent *event) {
         Wh_Reset();
         return;
     }
-    if (WH_StateInEndParent()) return;
+    if (WH_StateInEndParent()) {
+        return;
+    }
     LOG((gWhEndParentFailedLog));
     Wh_Reset();
 }
@@ -439,7 +475,9 @@ void Wh_OnParentPacketsEnded(union WmEvent *event) {
 /* Ends the parent. */
 BOOL WH_StateInEndParent(void) {
     int result = WM_EndParent(Wh_OnParentEnded);
-    if (result == WM_ERRCODE_OPERATING) return TRUE;
+    if (result == WM_ERRCODE_OPERATING) {
+        return TRUE;
+    }
     Wh_SetError(result);
     return FALSE;
 }
@@ -489,8 +527,12 @@ BOOL Wh_ScanNextChannel(void) {
     if (sWantedChannel == 0) {
         while (TRUE) {
             gWhScanParam.request.channel++;
-            if (gWhScanParam.request.channel > 16) gWhScanParam.request.channel = 1;
-            if (channels & (1 << (gWhScanParam.request.channel - 1))) break;
+            if (gWhScanParam.request.channel > 16) {
+                gWhScanParam.request.channel = 1;
+            }
+            if (channels & (1 << (gWhScanParam.request.channel - 1))) {
+                break;
+            }
         }
     } else {
         gWhScanParam.request.channel = sWantedChannel;
@@ -513,7 +555,9 @@ void WH_StateOutStartScan(union WmEvent *event) {
         return;
     }
     if (sState != WH_SYSSTATE_SCANNING) {
-        if (!Wh_EndScan()) Wh_SetState(WH_SYSSTATE_ERROR);
+        if (!Wh_EndScan()) {
+            Wh_SetState(WH_SYSSTATE_ERROR);
+        }
         return;
     }
     switch (arg->state) {
@@ -522,15 +566,18 @@ void WH_StateOutStartScan(union WmEvent *event) {
     case WM_STATECODE_PARENT_NOT_FOUND:
         break;
     case WM_STATECODE_PARENT_FOUND:
-        LOG((gWh_StartScanMacLogFormat, arg->mac[0], arg->mac[1], arg->mac[2], arg->mac[3], arg->mac[4], arg->mac[5]));
+        LOG((gWh_StartScanMacLogFormat, arg->mac[0], arg->mac[1], arg->mac[2], arg->mac[3],
+             arg->mac[4], arg->mac[5]));
         DC_InvalidateRange(&gWhParentInfo.parent, 0xc0);
         if (sReportPictochat && Wm_IsPictochatBeacon(&gWhParentInfo.parent)) {
             LOG((gWhPictochatFoundMessage));
-            if (sOnParentFound) sOnParentFound(&gWhParentInfo.parent);
+            if (sOnParentFound) {
+                sOnParentFound(&gWhParentInfo.parent);
+            }
             break;
         }
-        if (!hasGameInfo(arg)
-            || (arg->info.game.gameGroup != gWhParentParameters.gameGroup && arg->info.game.gameGroup != OTHER_GAME_GROUP)) {
+        if (!hasGameInfo(arg) || (arg->info.game.gameGroup != gWhParentParameters.gameGroup &&
+                                  arg->info.game.gameGroup != OTHER_GAME_GROUP)) {
             LOG((gWhNotMyParentGgidText));
             break;
         }
@@ -539,18 +586,26 @@ void WH_StateOutStartScan(union WmEvent *event) {
             break;
         }
         LOG((gWhParentFoundLog));
-        if (sOnParentFound) sOnParentFound(&gWhParentInfo.parent);
+        if (sOnParentFound) {
+            sOnParentFound(&gWhParentInfo.parent);
+        }
         if (gWhConnectToFirst) {
-            if (!Wh_EndScan()) Wh_SetState(WH_SYSSTATE_ERROR);
+            if (!Wh_EndScan()) {
+                Wh_SetState(WH_SYSSTATE_ERROR);
+            }
             return;
         }
         break;
     }
-    if (!Wh_ScanNextChannel()) Wh_SetState(WH_SYSSTATE_ERROR);
+    if (!Wh_ScanNextChannel()) {
+        Wh_SetState(WH_SYSSTATE_ERROR);
+    }
 }
 
 BOOL Wh_StopScan(void) {
-    if (sState != WH_SYSSTATE_SCANNING) return FALSE;
+    if (sState != WH_SYSSTATE_SCANNING) {
+        return FALSE;
+    }
     Wh_SetState(WH_SYSSTATE_BUSY);
     return TRUE;
 }
@@ -558,7 +613,9 @@ BOOL Wh_StopScan(void) {
 /* Ends the scan. */
 BOOL Wh_EndScan(void) {
     int result = WM_EndScan(WH_StateOutEndScan);
-    if (result == WM_ERRCODE_OPERATING) return TRUE;
+    if (result == WM_ERRCODE_OPERATING) {
+        return TRUE;
+    }
     Wh_SetError(result);
     return FALSE;
 }
@@ -571,9 +628,13 @@ void WH_StateOutEndScan(union WmEvent *event) {
         return;
     }
     Wh_SetState(WH_SYSSTATE_IDLE);
-    if (!gWhConnectToFirst) return;
+    if (!gWhConnectToFirst) {
+        return;
+    }
     if (sMakeChildKey != 0) {
-        if (!Wh_SetChildKey()) Wh_SetState(WH_SYSSTATE_ERROR);
+        if (!Wh_SetChildKey()) {
+            Wh_SetState(WH_SYSSTATE_ERROR);
+        }
     } else if (!WH_StateInStartChild()) {
         LOG((gWhEndScanStartChildFailedMessage));
         Wh_SetState(WH_SYSSTATE_ERROR);
@@ -587,7 +648,9 @@ BOOL Wh_SetChildKey(void) {
     Wh_SetState(WH_SYSSTATE_BUSY);
     mode = sMakeChildKey(gWhWepKey, &gWhParentInfo.parent);
     result = WM_SetWEPKey(WH_StateOutSetChildWEPKey, mode, gWhWepKey);
-    if (result == WM_ERRCODE_OPERATING) return TRUE;
+    if (result == WM_ERRCODE_OPERATING) {
+        return TRUE;
+    }
     Wh_SetError(result);
     Wh_SetState(WH_SYSSTATE_ERROR);
     return FALSE;
@@ -601,7 +664,9 @@ void WH_StateOutSetChildWEPKey(union WmEvent *event) {
         Wh_SetState(WH_SYSSTATE_ERROR);
         return;
     }
-    if (WH_StateInStartChild()) return;
+    if (WH_StateInStartChild()) {
+        return;
+    }
     LOG((gWhWepKeyStartChildFailedLog));
     Wh_SetState(WH_SYSSTATE_ERROR);
 }
@@ -609,13 +674,17 @@ void WH_StateOutSetChildWEPKey(union WmEvent *event) {
 /* Connects to the parent found. */
 BOOL WH_StateInStartChild(void) {
     int result;
-    if (sState == WH_SYSSTATE_CONNECTED || sState == WH_SYSSTATE_KEYSHARING || sState == WH_SYSSTATE_DATASHARING) {
+    if (sState == WH_SYSSTATE_CONNECTED || sState == WH_SYSSTATE_KEYSHARING ||
+        sState == WH_SYSSTATE_DATASHARING) {
         LOG((gWhStartChildAlreadyConnectedLog));
         return TRUE;
     }
     Wh_SetState(WH_SYSSTATE_BUSY);
-    result = WM_StartConnectEx(Wh_OnChildEvent, gWhParentInfo.words, 0, TRUE, sMakeChildKey != 0 ? 1 : 0);
-    if (result == WM_ERRCODE_OPERATING) return TRUE;
+    result = WM_StartConnectEx(Wh_OnChildEvent, gWhParentInfo.words, 0, TRUE,
+                               sMakeChildKey != 0 ? 1 : 0);
+    if (result == WM_ERRCODE_OPERATING) {
+        return TRUE;
+    }
     Wh_SetError(result);
     return FALSE;
 }
@@ -635,7 +704,9 @@ void Wh_OnChildEvent(union WmEvent *event) {
         }
         return;
     }
-    if (arg->state == WM_STATECODE_BEACON_LOST) return;
+    if (arg->state == WM_STATECODE_BEACON_LOST) {
+        return;
+    }
     if (arg->state == WM_STATECODE_CONNECTED) {
         LOG((gWhConnectedMessage));
         Wh_SetState(WH_SYSSTATE_CONNECTED);
@@ -647,14 +718,18 @@ void Wh_OnChildEvent(union WmEvent *event) {
         }
         return;
     }
-    if (arg->state == WM_STATECODE_CONNECT_START) return;
+    if (arg->state == WM_STATECODE_CONNECT_START) {
+        return;
+    }
     if (arg->state == WM_STATECODE_DISCONNECTED) {
         LOG((gWhDisconnectedFromParentLog));
         Wh_SetError(WH_ERRCODE_DISCONNECTED);
         Wh_SetState(WH_SYSSTATE_ERROR);
         return;
     }
-    if (arg->state == WM_STATECODE_DISCONNECTED_FROM_MYSELF) return;
+    if (arg->state == WM_STATECODE_DISCONNECTED_FROM_MYSELF) {
+        return;
+    }
     LOG((gWhUnknownStateFormat, arg->state, Wh_GetEventName(arg->state)));
     Wh_SetState(WH_SYSSTATE_ERROR);
 }
@@ -662,8 +737,10 @@ void Wh_OnChildEvent(union WmEvent *event) {
 /* Starts the child's exchange of packets. */
 BOOL WH_StateInStartChildMP(void) {
     int result = WM_StartMP(WH_StateOutStartChildMP, gWhReceiveBuffer, (u16)sReceiveBytes,
-        gWhSendBuffer, sSendBytes, 1);
-    if (result == WM_ERRCODE_OPERATING) return TRUE;
+                            gWhSendBuffer, sSendBytes, 1);
+    if (result == WM_ERRCODE_OPERATING) {
+        return TRUE;
+    }
     Wh_SetError(result);
     return FALSE;
 }
@@ -672,8 +749,10 @@ void WH_StateOutStartChildMP(union WmEvent *event) {
     WmPacketEvent *arg = &event->packet;
     int result;
     if (arg->error != WM_ERRCODE_SUCCESS) {
-        if (arg->error == WM_ERRCODE_SEND_FAILED || arg->error == WM_ERRCODE_TIMEOUT
-            || arg->error == WM_ERRCODE_INVALID_POLLBITMAP) return;
+        if (arg->error == WM_ERRCODE_SEND_FAILED || arg->error == WM_ERRCODE_TIMEOUT ||
+            arg->error == WM_ERRCODE_INVALID_POLLBITMAP) {
+            return;
+        }
         Wh_SetError(arg->error);
         Wh_Reset();
         return;
@@ -681,15 +760,19 @@ void WH_StateOutStartChildMP(union WmEvent *event) {
     switch (arg->state) {
     case WM_STATECODE_MP_START:
         if (sRole == ROLE_KEY_CHILD) {
-            if (sState == WH_SYSSTATE_KEYSHARING) return;
+            if (sState == WH_SYSSTATE_KEYSHARING) {
+                return;
+            }
             if (sState == WH_SYSSTATE_CONNECTED) {
-                if (WH_StateInStartChildKeyShare()) return;
+                if (WH_StateInStartChildKeyShare()) {
+                    return;
+                }
                 LOG((gWhChildKeyShareFailedText));
                 WH_Finalize();
                 return;
             }
         } else if (sRole == ROLE_DATA_CHILD) {
-            u16 aids = 3;      /* the parent and one child */
+            u16 aids = 3; /* the parent and one child */
             result = WM_StartDataSharing(&gWhDataSharing, SHARING_PORT, aids, 16, TRUE);
             if (result != WM_ERRCODE_SUCCESS) {
                 Wh_SetError(result);
@@ -715,11 +798,17 @@ void WH_StateOutStartChildMP(union WmEvent *event) {
 /* Starts the child's key sharing. */
 BOOL WH_StateInStartChildKeyShare(void) {
     int result;
-    if (sState == WH_SYSSTATE_KEYSHARING) return TRUE;
-    if (sState != WH_SYSSTATE_CONNECTED) return FALSE;
+    if (sState == WH_SYSSTATE_KEYSHARING) {
+        return TRUE;
+    }
+    if (sState != WH_SYSSTATE_CONNECTED) {
+        return FALSE;
+    }
     Wh_SetState(WH_SYSSTATE_KEYSHARING);
     result = WM_StartKeySharing(&gWhKeySharingInfo, SHARING_PORT);
-    if (result == WM_ERRCODE_SUCCESS) return TRUE;
+    if (result == WM_ERRCODE_SUCCESS) {
+        return TRUE;
+    }
     Wh_SetError(result);
     return FALSE;
 }
@@ -727,14 +816,18 @@ BOOL WH_StateInStartChildKeyShare(void) {
 /* Ends the child's key sharing. */
 BOOL Wh_EndChildKeyShare(void) {
     int result;
-    if (sState != WH_SYSSTATE_KEYSHARING) return FALSE;
+    if (sState != WH_SYSSTATE_KEYSHARING) {
+        return FALSE;
+    }
     Wh_SetState(WH_SYSSTATE_BUSY);
     result = WM_EndKeySharing(&gWhKeySharingInfo);
     if (result != WM_ERRCODE_SUCCESS) {
         Wh_SetError(result);
         return FALSE;
     }
-    if (!Wh_EndChildPackets()) return FALSE;
+    if (!Wh_EndChildPackets()) {
+        return FALSE;
+    }
     return TRUE;
 }
 
@@ -743,7 +836,9 @@ BOOL Wh_EndChildPackets(void) {
     int result;
     Wh_SetState(WH_SYSSTATE_BUSY);
     result = WM_EndMP(Wh_OnChildPacketsEnded);
-    if (result == WM_ERRCODE_OPERATING) return TRUE;
+    if (result == WM_ERRCODE_OPERATING) {
+        return TRUE;
+    }
     Wh_SetError(result);
     return FALSE;
 }
@@ -756,7 +851,9 @@ void Wh_OnChildPacketsEnded(union WmEvent *event) {
         WH_Finalize();
         return;
     }
-    if (Wh_LeaveParent()) return;
+    if (Wh_LeaveParent()) {
+        return;
+    }
     Wh_SetState(WH_SYSSTATE_ERROR);
 }
 
@@ -765,7 +862,9 @@ BOOL Wh_LeaveParent(void) {
     int result;
     Wh_SetState(WH_SYSSTATE_BUSY);
     result = WM_Disconnect(Wh_OnParentLeft, 0);
-    if (result == WM_ERRCODE_OPERATING) return TRUE;
+    if (result == WM_ERRCODE_OPERATING) {
+        return TRUE;
+    }
     Wh_SetError(result);
     Wh_Reset();
     return FALSE;
@@ -783,7 +882,9 @@ BOOL Wh_StartReset(void) {
     int result;
     Wh_SetState(WH_SYSSTATE_BUSY);
     result = WM_Reset(Wh_OnReset);
-    if (result == WM_ERRCODE_OPERATING) return TRUE;
+    if (result == WM_ERRCODE_OPERATING) {
+        return TRUE;
+    }
     Wh_SetError(result);
     return FALSE;
 }
@@ -817,7 +918,9 @@ void Wh_OnDataSent(union WmEvent *event) {
         Wh_SetError(arg->error);
         return;
     }
-    if (arg->done != 0) arg->done(arg->error == WM_ERRCODE_SUCCESS ? TRUE : FALSE);
+    if (arg->done != 0) {
+        arg->done(arg->error == WM_ERRCODE_SUCCESS ? TRUE : FALSE);
+    }
 }
 
 void Wh_OnPortEvent(union WmEvent *event) {
@@ -867,8 +970,7 @@ int Wh_GetRole(void) {
     return sRole;
 }
 
-void Wh_ParentStub(struct ParentInfo *parent) {
-}
+void Wh_ParentStub(struct ParentInfo *parent) {}
 
 /* Measures how busy the channels are. */
 BOOL Wh_MeasureChannels(void) {
@@ -876,7 +978,7 @@ BOOL Wh_MeasureChannels(void) {
     int result;
     u32 seed;
     OS_GetMacAddress((u8 *)mac);
-    seed = *(u32 *)0x027ffc3c;     /* frames since the start */
+    seed = *(u32 *)0x027ffc3c; /* frames since the start */
     seed = mac[0] + seed + mac[1] + mac[2];
     sRandom = seed * 69069 + 12345;
     sBestChannel = 0;
@@ -888,7 +990,9 @@ BOOL Wh_MeasureChannels(void) {
         Wh_SetState(WH_SYSSTATE_ERROR);
         return FALSE;
     }
-    if (result == WM_ERRCODE_OPERATING) return TRUE;
+    if (result == WM_ERRCODE_OPERATING) {
+        return TRUE;
+    }
     Wh_SetError(result);
     Wh_SetState(WH_SYSSTATE_ERROR);
     return FALSE;
@@ -909,7 +1013,9 @@ int Wh_MeasureNextChannel(int channel) {
     }
     while (!(channels & (1 << (channel - 1)))) {
         channel = (u16)(channel + 1);
-        if ((u32)channel > 16) return NO_CHANNEL_LEFT;
+        if ((u32)channel > 16) {
+            return NO_CHANNEL_LEFT;
+        }
     }
     return (u16)Wh_StartMeasuring(Wh_OnChannelMeasured, channel);
 }
@@ -937,7 +1043,9 @@ void Wh_OnChannelMeasured(union WmEvent *event) {
         Wh_SetState(WH_SYSSTATE_MEASURECHANNEL);
         return;
     }
-    if (result != WM_ERRCODE_OPERATING) Wh_SetState(WH_SYSSTATE_ERROR);
+    if (result != WM_ERRCODE_OPERATING) {
+        Wh_SetState(WH_SYSSTATE_ERROR);
+    }
 }
 
 int Wh_StartMeasuring(WmCallback callback, int channel) {
@@ -965,12 +1073,16 @@ short Wh_PickRandomChannel(u16 bitmap) {
             count++;
         }
     }
-    if (count <= 1) return channel;
+    if (count <= 1) {
+        return channel;
+    }
     sRandom = sRandom * 69069 + 12345;
     pick = (count * (sRandom & 0xff)) >> 8;
     for (i = 0; i < 16; i++) {
         if (bitmap & 1) {
-            if (pick == 0) return i + 1;
+            if (pick == 0) {
+                return i + 1;
+            }
             pick--;
         }
         bitmap >>= 1;
@@ -988,7 +1100,9 @@ BOOL Wh_Init(void) {
     gWhParentParameters.beaconInfo = 0;
     gWhParentParameters.beaconInfoSize = 0;
     sAcceptChild = 0;
-    if (!Wh_StartManager()) return FALSE;
+    if (!Wh_StartManager()) {
+        return FALSE;
+    }
     return TRUE;
 }
 
@@ -1005,7 +1119,9 @@ BOOL Wh_StartManager(void) {
     int result;
     Wh_SetState(WH_SYSSTATE_BUSY);
     result = WM_Initialize(gWhWmWork, Wh_OnManagerStarted, 0);
-    if (result == WM_ERRCODE_OPERATING) return TRUE;
+    if (result == WM_ERRCODE_OPERATING) {
+        return TRUE;
+    }
     Wh_SetError(result);
     Wh_SetState(WH_SYSSTATE_FATAL);
     return FALSE;
@@ -1073,7 +1189,9 @@ BOOL Wh_StartAsChild(int mode, const struct ParentInfo *parent) {
         MI_CpuCopyBytes(parent, &gWhParentInfo.parent, 0xc0);
         DC_FlushRange(&gWhParentInfo.parent, 0xc0);
         DC_WaitWriteBufferEmpty();
-        if (sMakeChildKey != 0) return Wh_SetChildKey();
+        if (sMakeChildKey != 0) {
+            return Wh_SetChildKey();
+        }
         return WH_StateInStartChild();
     }
     LOG((gWhUnknownConnectModeFormat, mode));
@@ -1093,7 +1211,9 @@ BOOL Wh_SendData(const void *data, int size, void (*done)(BOOL ok)) {
 }
 
 void Wh_Reset(void) {
-    if (!Wh_StartReset()) Wh_SetState(WH_SYSSTATE_FATAL);
+    if (!Wh_StartReset()) {
+        Wh_SetState(WH_SYSSTATE_FATAL);
+    }
 }
 
 /* Ends whatever is going on. */
@@ -1103,7 +1223,8 @@ void WH_Finalize(void) {
         return;
     }
     LOG((gWh_FinalizeLogFormat, sState));
-    if (sState != WH_SYSSTATE_KEYSHARING && sState != WH_SYSSTATE_DATASHARING && sState != WH_SYSSTATE_CONNECTED) {
+    if (sState != WH_SYSSTATE_KEYSHARING && sState != WH_SYSSTATE_DATASHARING &&
+        sState != WH_SYSSTATE_CONNECTED) {
         Wh_SetState(WH_SYSSTATE_BUSY);
         Wh_Reset();
         return;
@@ -1111,18 +1232,26 @@ void WH_Finalize(void) {
     Wh_SetState(WH_SYSSTATE_BUSY);
     switch (sRole) {
     case ROLE_KEY_CHILD:
-        if (!Wh_EndChildKeyShare()) Wh_Reset();
+        if (!Wh_EndChildKeyShare()) {
+            Wh_Reset();
+        }
         break;
     case ROLE_PACKET_CHILD:
     case ROLE_DATA_CHILD:
-        if (!Wh_EndChildPackets()) Wh_Reset();
+        if (!Wh_EndChildPackets()) {
+            Wh_Reset();
+        }
         break;
     case ROLE_KEY_PARENT:
-        if (!Wh_EndParentKeyShare()) Wh_Reset();
+        if (!Wh_EndParentKeyShare()) {
+            Wh_Reset();
+        }
         break;
     case ROLE_PACKET_PARENT:
     case ROLE_DATA_PARENT:
-        if (!WH_StateInEndParentMP()) Wh_Reset();
+        if (!WH_StateInEndParentMP()) {
+            Wh_Reset();
+        }
         break;
     }
 }
@@ -1130,7 +1259,9 @@ void WH_Finalize(void) {
 BOOL Wh_End(void) {
     STOP_UNLESS(sState == WH_SYSSTATE_IDLE);
     Wh_SetState(WH_SYSSTATE_BUSY);
-    if (WM_End(Wh_OnEnded) == WM_ERRCODE_OPERATING) return TRUE;
+    if (WM_End(Wh_OnEnded) == WM_ERRCODE_OPERATING) {
+        return TRUE;
+    }
     Wh_SetState(WH_SYSSTATE_ERROR);
     return FALSE;
 }
@@ -1149,6 +1280,9 @@ void Wh_SetGameInfo(const void *info, BOOL open) {
     MIi_CpuCopy16(info, gWhGameInfo, 0x30);
     gWhParentParameters.beaconInfo = gWhGameInfo;
     gWhParentParameters.beaconInfoSize = 0x30;
-    if (sState != WH_SYSSTATE_CONNECTED) return;
-    WM_SetGameInfo(Wh_OnGameInfoSet, gWhGameInfo, 0x30, gWhParentParameters.gameGroup, gWhParentParameters.groupId, open != 0 ? 1 : 0);
+    if (sState != WH_SYSSTATE_CONNECTED) {
+        return;
+    }
+    WM_SetGameInfo(Wh_OnGameInfoSet, gWhGameInfo, 0x30, gWhParentParameters.gameGroup,
+                   gWhParentParameters.groupId, open != 0 ? 1 : 0);
 }

@@ -11,11 +11,15 @@ int Dwc_RemovePlayer(int code) {
     if (count > 0) {
         p = data;
         do {
-            if (code == *p) break;
+            if (code == *p) {
+                break;
+            }
             i++;
             p++;
         } while (i < count);
     }
-    if (i == count) return 0;
+    if (i == count) {
+        return 0;
+    }
     return DwcMatch_RemovePeerAt(i, count);
 }

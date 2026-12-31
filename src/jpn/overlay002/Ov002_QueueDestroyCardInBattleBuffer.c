@@ -48,7 +48,9 @@ int Ov002_QueueDestroyCardInBattleBuffer(Ov002Effect *effect, int battleSide) {
         event.countsAsDestroyed = 1;
         event.skipCheck = 0;
         event.destination = (toGrave != 0) ? GRAVE : REMOVED;
-        if (byOther) flags |= DEPART_BY_OTHER_PLAYER;
+        if (byOther) {
+            flags |= DEPART_BY_OTHER_PLAYER;
+        }
         Ov002_QueueCommand((u16)((player ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_DESTROY_CARD),
                 (u16)((slot & 0xff) | 0xff00),
                 (u16)((unsigned char)event.destination |
@@ -56,8 +58,12 @@ int Ov002_QueueDestroyCardInBattleBuffer(Ov002Effect *effect, int battleSide) {
                         ((unsigned char)(event.skipCheck & 0xf) << 4)) << 8)),
                 (u16)event.copy);
         Ov002_HandleSlotDepartureEffects(event, saved, 0, 0);
-        if (Card_IsToken(id) == 0) Ov002_RecordEvent(RECORDED_DESTRUCTION, event.raw);
-        if (toGrave) flags |= DEPART_TO_GRAVE;
+        if (Card_IsToken(id) == 0) {
+            Ov002_RecordEvent(RECORDED_DESTRUCTION, event.raw);
+        }
+        if (toGrave) {
+            flags |= DEPART_TO_GRAVE;
+        }
         Ov002_QueueDependentDepartures(saved, player, slot, flags);
         return 1;
     }

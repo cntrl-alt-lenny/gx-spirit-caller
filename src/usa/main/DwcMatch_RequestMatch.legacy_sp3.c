@@ -33,7 +33,9 @@ int DwcMatch_RequestMatch(int profileId, int sendLater) {
         work->requestProfileId = DWC_MATCH->profileIds[0];
         count = 1;
     } else {
-        if (DWC_MATCH->matchType == DWC_MATCH_FRIENDS) DWC_MATCH->profileIds[0] = profileId;
+        if (DWC_MATCH->matchType == DWC_MATCH_FRIENDS) {
+            DWC_MATCH->profileIds[0] = profileId;
+        }
         DWC_MATCH->requestProfileId = profileId;
         values[1] = DWC_MATCH->publicAddress;
         values[2] = DWC_MATCH->publicPort;

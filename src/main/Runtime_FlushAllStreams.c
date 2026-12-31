@@ -12,8 +12,9 @@ int Runtime_FlushAllStreams(void) {
     int i = 1;
     do {
         if (p->kind != 0) {
-            if (Runtime_FlushStream(p) != 0)
+            if (Runtime_FlushStream(p) != 0) {
                 result = -1;
+            }
         }
         p = next_entry(&i);
     } while (p != 0);

@@ -32,11 +32,17 @@ void Ov002_QueueFlipCard(int player,int index,int checkFlip,int card,int extra) 
     PositionEvent event;
     int send;
     if (Card_GetType(card) == 0x17) {
-        if (Ov002_IsUnaffectedByTrap(player,index,extra)) return;
+        if (Ov002_IsUnaffectedByTrap(player,index,extra)) {
+            return;
+        }
     } else if (Card_GetType(card) == 0x16) {
-        if (Ov002_IsUnaffectedBySpell(player,index,extra)) return;
+        if (Ov002_IsUnaffectedBySpell(player,index,extra)) {
+            return;
+        }
     }
-    if (id == 0) return;
+    if (id == 0) {
+        return;
+    }
     wasFaceDown = gOv002_Duel.players[player & 1].slots[index].faceUp == 0;
     event.b.player = player;
     event.b.index = index;
@@ -46,12 +52,18 @@ void Ov002_QueueFlipCard(int player,int index,int checkFlip,int card,int extra) 
             (gOv002_Duel.players[player & 1].slots[index].card.index << 1);
     event.b.extra = extra;
     event.b.zero = 0;
-    if (checkFlip) checkFlip = checkFlip <= Card_GetFlipKind(id);
+    if (checkFlip) {
+        checkFlip = checkFlip <= Card_GetFlipKind(id);
+    }
     send = 0;
-    if (noCard && index < 5 && wasFaceDown) send = 1;
+    if (noCard && index < 5 && wasFaceDown) {
+        send = 1;
+    }
     Ov002_QueueCommand((u16)((player ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_FLIP_CARD), (u16)index,
             (u16)(gOv002_Duel.players[player & 1].slots[index].faceUp == 0), (u16)send);
-    if (index >= 5) return;
+    if (index >= 5) {
+        return;
+    }
     if (wasFaceDown) {
         if ((id == 0x1174 || id == 0x133b) && (noCard || checkFlip) &&
                 !Ov002_CountActiveCards(ROYAL_COMMAND)) {

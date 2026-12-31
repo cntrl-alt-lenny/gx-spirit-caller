@@ -15,6 +15,8 @@ u32 Dwc_GetRandomValue(u32 limit) {
         gDwcRandomState.add = 0x269ec3;
     }
     gDwcRandomState.x = gDwcRandomState.mul * gDwcRandomState.x + gDwcRandomState.add;
-    if (limit == 0) return gDwcRandomState.x >> 32;
+    if (limit == 0) {
+        return gDwcRandomState.x >> 32;
+    }
     return ((gDwcRandomState.x >> 32) * limit) >> 32;
 }

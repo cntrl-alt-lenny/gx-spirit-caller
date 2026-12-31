@@ -11,14 +11,18 @@ void Ov002_QueueGainLifePoints(int side, int amount) {
     int other;
     int playerBit;
     Ov002LifePointEvent event;
-    if (amount == 0) return;
+    if (amount == 0) {
+        return;
+    }
     other = 1 - side;
     if (Ov002_CountActiveCardsOf(other, BAD_REACTION_TO_SIMOCHI, -1) != 0) {
         Ov002_QueueShowActiveCardEffects(other, BAD_REACTION_TO_SIMOCHI);
         Ov002_QueueLoseLifePointsByEffect(side, amount, 1, BAD_REACTION_TO_SIMOCHI);
         return;
     }
-    if (amount > 0xffff) amount = 0xffff;
+    if (amount > 0xffff) {
+        amount = 0xffff;
+    }
     playerBit = side != 0 ? DUEL_CMD_PLAYER_BIT : 0;
     Ov002_QueueCommand((u16)(playerBit | DUEL_CMD_GAIN_LIFE_POINTS), (u16)amount, 4, 0);
     event.bits.side = side;

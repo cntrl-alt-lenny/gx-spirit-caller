@@ -19,11 +19,17 @@ void GsNat_UpdateNegotiation(GsNatNegotiation *negotiation) {
     while (negotiation->socket != -1) {
         recv = &source;
         sizep = &size;
-        if (Gs_IsSocketReadable(negotiation->socket) == 0) break;
+        if (Gs_IsSocketReadable(negotiation->socket) == 0) {
+            break;
+        }
         len = Gs_ReceiveDatagram(negotiation->socket, gGsNatReceiveBuffer, 0x200, 0, recv, sizep);
-        if (len == -1) break;
+        if (len == -1) {
+            break;
+        }
         GsNat_DispatchPacket(gGsNatReceiveBuffer, len, (int)recv);
-        if (negotiation->state == NAT_STATE_FINISHED) break;
+        if (negotiation->state == NAT_STATE_FINISHED) {
+            break;
+        }
     }
     if (negotiation->state == NAT_STATE_REGISTERING || negotiation->state == NAT_STATE_PINGING) {
         if ((unsigned int)Gs_GetMilliseconds() > negotiation->deadline) {

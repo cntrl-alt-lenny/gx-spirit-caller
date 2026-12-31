@@ -14,8 +14,9 @@ extern void IC_InvalidateAll(void);
 void OSi_ReloadRomData(void) {
     u32 base = *(u32 *)0x027ffc2c;
 
-    if (base >= 0x8000)
+    if (base >= 0x8000) {
         OSi_ReadCardRom32(base, (void *)0x027ffe00, 0x160);
+    }
     {
         u32 arm9Src = *(u32 *)0x027ffe20;
         u32 arm9Dest = *(u32 *)0x027ffe28;

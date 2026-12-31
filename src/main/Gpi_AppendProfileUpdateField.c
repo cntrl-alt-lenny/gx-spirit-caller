@@ -5,8 +5,12 @@ int Gpi_AppendProfileUpdateField(GpConnection **connection, char *key, char *val
     GpConnection *c = *connection;
     int result = Gpi_AppendString(connection, &c->profileUpdates, key);
 
-    if (result != 0) return result;
+    if (result != 0) {
+        return result;
+    }
     result = Gpi_AppendString(connection, &c->profileUpdates, value);
-    if (result != 0) return result;
+    if (result != 0) {
+        return result;
+    }
     return GP_NO_ERROR;
 }

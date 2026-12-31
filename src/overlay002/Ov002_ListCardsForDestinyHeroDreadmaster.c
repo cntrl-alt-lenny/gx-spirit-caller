@@ -15,8 +15,10 @@ void Ov002_ListCardsForDestinyHeroDreadmaster(int a, int unused1, int unused2) {
         p = base->grave;
         do {
             u32 id = p->id;
-            if (Card_IsMonster(id) != 0 && Card_IsDestinyHero(id) != 0 && Ov002_CanSpecialSummonFromGrave(a, a, i) != 0)
+            if (Card_IsMonster(id) != 0 && Card_IsDestinyHero(id) != 0 &&
+                Ov002_CanSpecialSummonFromGrave(a, a, i) != 0) {
                 Ov002_AddToCardList(a, GRAVE, i);
+            }
             i++;
             p++;
         } while (i < base->graveCount);

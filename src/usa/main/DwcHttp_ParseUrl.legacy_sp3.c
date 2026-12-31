@@ -10,10 +10,14 @@ int DwcHttp_ParseUrl(DwcHttp *self, const char *text) {
     unsigned char *port = 0;
     unsigned char *p;
     int length;
-    if ((unsigned int)Runtime_GetStringLength(text) >= 0x100) return 0;
+    if ((unsigned int)Runtime_GetStringLength(text) >= 0x100) {
+        return 0;
+    }
     strncpy(self->url, text, 0x100);
     length = Runtime_GetStringLength(text);
-    if (length != Runtime_GetStringLength(self->url)) return 0;
+    if (length != Runtime_GetStringLength(self->url)) {
+        return 0;
+    }
     p = strstr((unsigned char *)self->url, (unsigned char *)gDwcHttpUrlScheme);
     if (p) {
         self->host = self->url + 7;
@@ -21,7 +25,9 @@ int DwcHttp_ParseUrl(DwcHttp *self, const char *text) {
         self->port = 0x50;
     } else {
         p = strstr((unsigned char *)self->url, (unsigned char *)gDwcHttpHttpsPrefix);
-        if (!p) return 0;
+        if (!p) {
+            return 0;
+        }
         self->host = (char *)p + 8;
         self->secure = 1;
         self->port = 0x1bb;
@@ -38,7 +44,9 @@ int DwcHttp_ParseUrl(DwcHttp *self, const char *text) {
         *p = 0;
         self->path = (char *)p + 1;
     }
-    if (port) self->port = atol((char *)port);
+    if (port) {
+        self->port = atol((char *)port);
+    }
     return 1;
 }
 

@@ -5,6 +5,8 @@
 void GsBrowser_RemoveServer(GsBrowser *browser, GsServer *server) {
     int index = GsServerList_FindServerIndex(&browser->list, server);
 
-    if (index == -1) return;
+    if (index == -1) {
+        return;
+    }
     GsServerList_RemoveServerAt(&browser->list, index);
 }

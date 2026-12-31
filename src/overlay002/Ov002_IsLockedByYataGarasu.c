@@ -9,14 +9,18 @@
 int Ov002_IsLockedByYataGarasu(int a) {
     int other;
 
-    if (Ov002_SlotHasEffect(a, PLAYER_EFFECTS, YATA_GARASU) == 0)
+    if (Ov002_SlotHasEffect(a, PLAYER_EFFECTS, YATA_GARASU) == 0) {
         return 0;
-    if ((int)gOv002_Duel.players[a & 1].handCount != 0)
+    }
+    if ((int)gOv002_Duel.players[a & 1].handCount != 0) {
         return 0;
-    if (Ov002_CountMonsters(a) != 0)
+    }
+    if (Ov002_CountMonsters(a) != 0) {
         return 0;
-    if (Ov002_CountSpellsAndTraps(a) != 0)
+    }
+    if (Ov002_CountSpellsAndTraps(a) != 0) {
         return 0;
+    }
 
     other = 1 - a;
     if (Ov002_CountInHand(other, YATA_GARASU) == 0 &&

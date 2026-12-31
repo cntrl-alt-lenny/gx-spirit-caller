@@ -10,8 +10,9 @@ int Sound_CanReplaceEntry(int id, int number) {
     int entryPriority;
 
     entry = &gSoundEntries[number];
-    if (entry->number < 0)
+    if (entry->number < 0) {
         return 1;
+    }
 
     playingIndex = (unsigned short)entry->id;
     defs = gSound.defs;

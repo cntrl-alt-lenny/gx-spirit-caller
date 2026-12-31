@@ -9,13 +9,23 @@ void Wifi_UpdateKeepAlive(WifiSession *session) {
     unsigned long long elapsed;
     int matched = (session->flags & SESSION_MATCH_FOUND) ? 1 : 0;
 
-    if (matched == 0) return;
-    if (Dwc_GetPlayerCount() <= 1) return;
-    if (session->timeout == 0) return;
-    if (keepAlive->size == 0 || keepAlive->data == 0) return;
+    if (matched == 0) {
+        return;
+    }
+    if (Dwc_GetPlayerCount() <= 1) {
+        return;
+    }
+    if (session->timeout == 0) {
+        return;
+    }
+    if (keepAlive->size == 0 || keepAlive->data == 0) {
+        return;
+    }
     elapsed = OS_GetTick() - keepAlive->lastTick;
     elapsed = _ll_udiv(elapsed << 6, 33514) << 2;   /* four times the milliseconds */
-    if (elapsed < session->timeout) return;
+    if (elapsed < session->timeout) {
+        return;
+    }
     Wifi_SendToPlayers(session, Wifi_GetPlayerMask(session), keepAlive->data, keepAlive->size);
     keepAlive->lastTick = OS_GetTick();
 }

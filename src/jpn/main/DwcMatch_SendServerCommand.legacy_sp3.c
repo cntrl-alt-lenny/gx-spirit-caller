@@ -36,8 +36,12 @@ int DwcMatch_SendServerCommand(int command, unsigned int address, int port, cons
         result = GsBrowser_SendServerMessage(
             work->browser, host, port, message,
             ((DwcServerCommandHeader *)message)->size + sizeof(DwcServerCommandHeader));
-        if (result == 0) return result;
-        if (result != 2) return result;
+        if (result == 0) {
+            return result;
+        }
+        if (result != 2) {
+            return result;
+        }
     }
     return result;
 }

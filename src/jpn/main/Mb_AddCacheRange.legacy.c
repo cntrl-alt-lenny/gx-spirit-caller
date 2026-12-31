@@ -11,7 +11,9 @@ void Mb_AddCacheRange(char *cache, int start, int size, unsigned char *data, int
     entry = (MbCacheBlock *)(cache + 0x30);
     end = (MbCacheBlock *)(cache + 0x70);
     for (;;) {
-        if (entry >= end) OS_HaltForever();
+        if (entry >= end) {
+            OS_HaltForever();
+        }
         if (entry->state == 0) {
             entry->start = start;
             entry->size = size;

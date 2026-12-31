@@ -16,5 +16,6 @@ typedef struct DwcMatchNat {
 typedef SocketAddress DwcNatAddress; /* 8 bytes */
 
 int DwcMatch_StartNatNegotiation(DwcMatchNat *nat);
+void DwcMatch_HandleNatResult(int result, int unused, DwcNatAddress *found, DwcMatchNat *nat);
 
 #endif /* GAME_DWC_NAT_H_ */

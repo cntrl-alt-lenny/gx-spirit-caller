@@ -7,15 +7,17 @@ int Ov002_ResolveCardShuffle(Ov002Effect *effect) {
     case 1: {
         u32 player = effect->player;
 
-        if (DUEL.players[player & 1].deckCount != 0)
+        if (DUEL.players[player & 1].deckCount != 0) {
             Ov002_QueueDeckShuffle(player);
+        }
         break;
     }
     case 2: {
         u32 player = 1 - effect->player;
 
-        if (DUEL.players[player & 1].deckCount != 0)
+        if (DUEL.players[player & 1].deckCount != 0) {
             Ov002_QueueDeckShuffle(player);
+        }
         break;
     }
     }

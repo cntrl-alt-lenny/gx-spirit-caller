@@ -79,7 +79,9 @@ void DwcMatch_AdvancePeerSetup(unsigned int action) {
                     }
                 }
             }
-            if (DWC_MATCH->matchType != DWC_MATCH_HOST) clearServers = 1;
+            if (DWC_MATCH->matchType != DWC_MATCH_HOST) {
+                clearServers = 1;
+            }
         }
         if (DWC_MATCH->state != DWC_STATE_SYNC) {
             if (DwcMatch_CheckCommandResult(DwcMatch_SendMatchCommand(
@@ -143,8 +145,12 @@ void DwcMatch_AdvancePeerSetup(unsigned int action) {
             }
             GsNat_FreeNegotiations();
             if (DWC_MATCH->matchType == DWC_MATCH_HOST) {
-                if (DwcMatch_CheckGpResult(DwcMatch_PublishHostCapacity()) != 0) return;
-                if (gDwcMatchOnce.isEnabled == 1) gDwcMatchOnce.isDone = 1;
+                if (DwcMatch_CheckGpResult(DwcMatch_PublishHostCapacity()) != 0) {
+                    return;
+                }
+                if (gDwcMatchOnce.isEnabled == 1) {
+                    gDwcMatchOnce.isDone = 1;
+                }
                 DwcMatch_SetState(DWC_STATE_HOSTING);
             } else {
                 DwcMatch_SetState(DWC_STATE_WAIT_HOST);

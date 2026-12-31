@@ -4,7 +4,8 @@
 #include "../game/ov002_target_monster.h"
 
 int Ov002_FitsSlotArmedDragonLV5(Ov002Effect *effect, int player, int idx) {
-    if (Ov002_CanTargetSlot(effect, player, idx) == 0)
+    if (Ov002_CanTargetSlot(effect, player, idx) == 0) {
         return 0;
+    }
     return Ov002_FitsSlotDestroyOpposingUpToAttack(effect, player, idx);
 }

@@ -7,7 +7,9 @@ int Ov002_CountMonstersByFace(int player, int faceUp) {
 
     for (i = 0; i < MONSTER_SLOTS; i++) {
         if (SLOT(player, i).card.id) {
-            if (faceUp == SLOT(player, i).faceUp) count++;
+            if (faceUp == SLOT(player, i).faceUp) {
+                count++;
+            }
         }
     }
     return count;

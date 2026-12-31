@@ -21,7 +21,9 @@ int Ov002_CanActivateRedirectAttackOrEffect(Ov002Effect *effect, Ov002Effect *pr
         if (slot <= LAST_MONSTER_SLOT) {
             for (i = 0; i < MONSTER_SLOTS; i++) {
                 if (Ov002_CanTargetSlot(effect, effect->player, i)) {
-                    if (Ov002_IsAlternateEffectTarget(previous, effect->player, i)) return 2;
+                    if (Ov002_IsAlternateEffectTarget(previous, effect->player, i)) {
+                        return 2;
+                    }
                 }
             }
         }

@@ -6,7 +6,8 @@
 #include "ov002_core.h"
 
 int Ov002_IsRemoteEffect(Ov002Effect *self) {
-    if (data_ov002_022d008c.linked == 0)
+    if (data_ov002_022d008c.linked == 0) {
         return 0;
+    }
     return gOv002_DuelInfo.localPlayer != (self->player ^ self->swapPlayer);
 }

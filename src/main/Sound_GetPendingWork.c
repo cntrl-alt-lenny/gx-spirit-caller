@@ -7,7 +7,11 @@
 
 int Sound_GetPendingWork(void) {
     int flags = 0;
-    if ((int)(gSoundLoadState.requestFlags | gSoundLoadState_IsBusy) > 0) flags = 1;
-    if (Sound_GetStreamShortageLevel() != 0) flags |= 2;
+    if ((int)(gSoundLoadState.requestFlags | gSoundLoadState_IsBusy) > 0) {
+        flags = 1;
+    }
+    if (Sound_GetStreamShortageLevel() != 0) {
+        flags |= 2;
+    }
     return flags;
 }

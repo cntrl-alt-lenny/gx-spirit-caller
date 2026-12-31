@@ -9,10 +9,12 @@ int Ov002_CanActivateDiffusionWaveMotion(Ov002Effect *self) {
     int result;
 
     result = Ov002_CountMonsters(1 - self->player);
-    if (result == 0)
+    if (result == 0) {
         return 0;
-    if (data_ov002_022d008c.phase != 2)
+    }
+    if (data_ov002_022d008c.phase != 2) {
         return 0;
+    }
     result = Ov002_CanStillEnterBattlePhase(self->player);
     return (result != 0) ? 1 : 0;
 }

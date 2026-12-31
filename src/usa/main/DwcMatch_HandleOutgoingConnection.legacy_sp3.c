@@ -27,7 +27,9 @@ void DwcMatch_HandleOutgoingConnection(Gt2Connection *connection, int result, vo
     DwcMatchWork *portWork;
     DwcMatchWork *portIndex;
 
-    if (!DWC_MATCH) return;
+    if (!DWC_MATCH) {
+        return;
+    }
     if (DWC_MATCH->state != DWC_STATE_CONNECT && DWC_MATCH->state != DWC_STATE_ACCEPT_CONNECT) {
         return;
     }
@@ -61,12 +63,18 @@ void DwcMatch_HandleOutgoingConnection(Gt2Connection *connection, int result, vo
                 DwcMatch_CheckConnectResult(error);
                 return;
             }
-            if (error == GT2_SUCCESS) return;
+            if (error == GT2_SUCCESS) {
+                return;
+            }
             work = DWC_MATCH;
-            if (DwcMatch_RecoverPeerFailure(work->profileIds[DWC_MATCH->memberCount]) == 0) return;
+            if (DwcMatch_RecoverPeerFailure(work->profileIds[DWC_MATCH->memberCount]) == 0) {
+                return;
+            }
         } else {
             work = DWC_MATCH;
-            if (DwcMatch_RecoverPeerFailure(work->profileIds[DWC_MATCH->peerCount + 1]) == 0) return;
+            if (DwcMatch_RecoverPeerFailure(work->profileIds[DWC_MATCH->peerCount + 1]) == 0) {
+                return;
+            }
         }
     } else {
         slot = Dwc_FindFreeConnectionSlot();

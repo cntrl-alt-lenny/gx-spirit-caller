@@ -4,7 +4,9 @@
 #include "game/datagrams.h"
 
 void Gt2_MarkConnectionClosed(Gt2Connection *connection) {
-    if (connection->state == GT2_STATE_CLOSED) return;
+    if (connection->state == GT2_STATE_CLOSED) {
+        return;
+    }
 
     connection->state = GT2_STATE_CLOSED;
     GsHash_DeleteItem(connection->socket->connections, &connection);

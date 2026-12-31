@@ -29,16 +29,18 @@ void Ov002_ListCardsForSymbolOfHeritage(int a, int unused1, int unused2) {
                     q = start;
                     do {
                         if (Card_IsMonster(id) != 0) {
-                            if (Card_HasSameName(id, q->id) != 0)
+                            if (Card_HasSameName(id, q->id) != 0) {
                                 count++;
+                            }
                         }
                         j++;
                         q++;
                     } while (j < base->graveCount);
                 }
                 if (count == 3) {
-                    if (Ov002_CanSpecialSummonFromGrave(a, a, i) != 0)
+                    if (Ov002_CanSpecialSummonFromGrave(a, a, i) != 0) {
                         Ov002_AddToCardList(a, GRAVE, i);
+                    }
                 }
             }
             i++;

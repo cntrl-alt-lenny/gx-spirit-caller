@@ -24,7 +24,9 @@ void DwcAp_HandleFoundAccessPoint(DwcApFound *rec) {
     case 4:
         flag = g->found[g->candidate].channel - 1;
         result = DwcAp_FindApType(rec,g);
-        if (result >= 0) g->foundState[g->candidate].isDone = 1;
+        if (result >= 0) {
+            g->foundState[g->candidate].isDone = 1;
+        }
         break;
     case 5:
         flag = g->channel;

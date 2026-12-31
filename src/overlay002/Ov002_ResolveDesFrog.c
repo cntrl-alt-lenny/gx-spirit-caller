@@ -18,13 +18,18 @@ int Ov002_ResolveDesFrog(Ov002Effect *self, Ov002Effect *arg) {
     int n;
     switch (gOv002_Chain.resolveResult) {
     case 0x80:
-        if (Ov002_CanActivateSpecialSummonWithFreeZone(self, arg) == 0) return 0;
+        if (Ov002_CanActivateSpecialSummonWithFreeZone(self, arg) == 0) {
+            return 0;
+        }
         n = Ov002_CountInGraveByExactId(side, T_A_D_P_O_L_E);
         gOv002_Chain.resolveValue = n;
-        if (n >= Ov002_CountFreeMonsterZonesFor(self, side))
+        if (n >= Ov002_CountFreeMonsterZonesFor(self, side)) {
             n = Ov002_CountFreeMonsterZonesFor(self, side);
+        }
         gOv002_Chain.resolveValue = n;
-        if (n == 0) return 0;
+        if (n == 0) {
+            return 0;
+        }
         if (Ov002_ListCards(side, self->id, Ov002_GetCardListArgument(self)) == 0) {
             Ov002_ShowPrompt(side, MSG_NO_SUMMON);
             return 0x78;
@@ -33,7 +38,9 @@ int Ov002_ResolveDesFrog(Ov002Effect *self, Ov002Effect *arg) {
         return 0x7f;
     case 0x7f:
         n = gOv002_Chain.resolveValue;
-        if (n >= 0x20) n = 0x20;
+        if (n >= 0x20) {
+            n = 0x20;
+        }
         Ov002_OpenCardList(side, n + LIST_ADJUSTED_BASE, self->id, Ov002_GetCardListArgument(self));
         return 0x7e;
     case 0x7e:

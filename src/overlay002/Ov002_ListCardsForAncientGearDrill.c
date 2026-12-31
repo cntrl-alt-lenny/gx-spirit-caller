@@ -18,8 +18,9 @@ void Ov002_ListCardsForAncientGearDrill(int player, int unusedCard, int unusedFi
         do {
             int id = card->id;
             if (Card_GetType(id) == CARD_TYPE_SPELL && Ov002_IsSpellTrapSetBlocked(id) == 0) {
-                if (Ov002_FindFreeSpellZone(player) >= 0 || Card_GetIcon(id) == ICON_FIELD)
+                if (Ov002_FindFreeSpellZone(player) >= 0 || Card_GetIcon(id) == ICON_FIELD) {
                     Ov002_AddToCardList(player, DECK, i);
+                }
             }
             i++;
             card++;

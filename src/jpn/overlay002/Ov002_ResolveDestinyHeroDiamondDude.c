@@ -19,11 +19,15 @@ int Ov002_ResolveDestinyHeroDiamondDude(Ov002Effect *p) {
         Ov002CardWord *v = gOv002_Duel.players[p->player & 1].deck;
         id = v->id;
         n = v->index * 2 + v->player;
-        if (Ov002_IsCardVisible(p->player, DECK, 0) == 0) Ov002_QueueFlipDeckTopDisplay(p->player);
+        if (Ov002_IsCardVisible(p->player, DECK, 0) == 0) {
+            Ov002_QueueFlipDeckTopDisplay(p->player);
+        }
         Ov002_QueueShowTargetAtDeckTop(p->player);
         if (Card_GetType(id) == 22 && Card_GetIcon(id) == 0) {
             Ov002_SendDeckTopToGrave(p->player, 1, 1);
-            if (Ov002_GoesToGrave(n)) Ov002_QueueAddPlayerEffect(p->player, p->id, 0x21, (u16)n);
+            if (Ov002_GoesToGrave(n)) {
+                Ov002_QueueAddPlayerEffect(p->player, p->id, 0x21, (u16)n);
+            }
         } else {
             Ov002_QueueCommand((u16)((p->player ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_REORDER_DECK_CARD),
                     DECK, (u16)n, 1);

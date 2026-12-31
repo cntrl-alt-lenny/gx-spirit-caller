@@ -8,8 +8,9 @@ void Ov002_ListCardsForDivineSwordPhoenixBlade(int player, int unused1, int unus
     unsigned int i = 0;
     if (gOv002_Duel.players[player & 1].graveCount > i) {
         do {
-            if (Card_GetType(gOv002_Duel.players[player & 1].grave[i].id) == 0xf)
+            if (Card_GetType(gOv002_Duel.players[player & 1].grave[i].id) == 0xf) {
                 Ov002_AddToCardList(player, GRAVE, i);
+            }
             i++;
         } while (i < gOv002_Duel.players[player & 1].graveCount);
     }

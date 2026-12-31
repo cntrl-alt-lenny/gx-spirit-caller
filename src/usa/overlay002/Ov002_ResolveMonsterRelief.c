@@ -24,7 +24,9 @@ int Ov002_ResolveMonsterRelief(Ov002Effect *effect, Ov002Effect *context) {
         {
             int result = Ov002_CanActivateSummonFromHandList(effect, context);
             effect->swapPlayer = 0;
-            if (!result) return 0;
+            if (!result) {
+                return 0;
+            }
         }
         Ov002_RequestChooseHandCard(EFFECTS.targetIndex, effect->id);
         return 0x7e;

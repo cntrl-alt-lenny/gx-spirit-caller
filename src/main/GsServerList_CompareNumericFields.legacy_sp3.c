@@ -8,7 +8,11 @@ int GsServerList_CompareNumericFields(GsServer **a, GsServer **b) {
     double r = GsServer_GetNumericField(right, gGsServerListBeingSorted->sortKey, 0.0);
     double diff = l - r;
 
-    if (!gGsServerListBeingSorted->ascending) diff = 0.0 - diff;
-    if ((float)diff > 0.0f) return 1;
+    if (!gGsServerListBeingSorted->ascending) {
+        diff = 0.0 - diff;
+    }
+    if ((float)diff > 0.0f) {
+        return 1;
+    }
     return (float)diff < 0.0f ? -1 : 0;
 }

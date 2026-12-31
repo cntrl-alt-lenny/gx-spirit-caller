@@ -6,8 +6,9 @@ struct WifiSession;                 /* game/wifi_session.h */
 
 void Wifi_Shutdown(struct WifiSession *session)
 {
-    if (session == 0)
+    if (session == 0) {
         return;
+    }
     Wifi_LogOut(session);
     Wifi_CloseConnection(session);
     Wifi_FreeFriendList(session);

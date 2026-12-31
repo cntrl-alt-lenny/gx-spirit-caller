@@ -20,8 +20,9 @@ double Runtime_SplitDoubleExponent(double x, int *eptr)
     ix = hx & 0x7fffffff;
     lx = ((int *)&x)[0];
     *eptr = 0;
-    if (ix >= 0x7ff00000 || ((ix | lx) == 0))
+    if (ix >= 0x7ff00000 || ((ix | lx) == 0)) {
         return x;
+    }
     if (ix < 0x100000) {
         x = _dmul(x, 18014398509481984.0);
         *eptr = -54;

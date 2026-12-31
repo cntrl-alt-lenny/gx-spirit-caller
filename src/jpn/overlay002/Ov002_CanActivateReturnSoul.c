@@ -4,6 +4,8 @@
 #include "../game/ov002_activation.h"
 
 int Ov002_CanActivateReturnSoul(Ov002Effect *self, Ov002Effect *arg) {
-    if (gOv002_Duel.phase != 5) return 0;
+    if (gOv002_Duel.phase != 5) {
+        return 0;
+    }
     return Ov002_CanActivateWithListableCard(self, arg);
 }

@@ -53,10 +53,14 @@ int Dwc_DecodeBase64Variant(const char *src, unsigned int len, char *dst, unsign
         src += 4;
         out[0] = (buf[0] << 2) | (buf[1] >> 4);
         n = out + 1 - dst;
-        if (n >= need) break;
+        if (n >= need) {
+            break;
+        }
         out[1] = (buf[1] << 4) | (buf[2] >> 2);
         n = out + 2 - dst;
-        if (n >= need) break;
+        if (n >= need) {
+            break;
+        }
         out[2] = (buf[2] << 6) | buf[3];
         out += 3;
         n = out - dst;

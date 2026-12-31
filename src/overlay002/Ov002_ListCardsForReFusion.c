@@ -8,7 +8,9 @@ extern int Card_IsFusion(int id);
 void Ov002_ListCardsForReFusion(int player, int unused1, int unused2) {
     int i;
     i = 0;
-    if (gOv002_Duel.players[player & 1].graveCount <= i) return;
+    if (gOv002_Duel.players[player & 1].graveCount <= i) {
+        return;
+    }
     do {
         if (Card_IsFusion(gOv002_Duel.players[player & 1].grave[i].id) != 0 &&
             Ov002_CanSpecialSummonFromGrave(player, player, i) != 0) {

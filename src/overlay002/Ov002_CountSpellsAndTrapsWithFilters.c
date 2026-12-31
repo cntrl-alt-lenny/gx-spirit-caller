@@ -21,10 +21,18 @@ int Ov002_CountSpellsAndTrapsWithFilters(int player, int countFaceUp, int countF
             if (card->id != 0) {
                 if (i >= FIRST_BACK_ROW || Ov002_IsTrapMonster(player, i) != 0) {
                     accept = 0;
-                    if (countFaceUp == 0 && countFaceDown == 0) accept = 1;
-                    if (countFaceUp != 0 && CURSOR_SLOT(row).faceUp != 0) accept = 1;
-                    if (countFaceDown != 0 && CURSOR_SLOT(row).faceUp == 0) accept = 1;
-                    if (accept != 0) count++;
+                    if (countFaceUp == 0 && countFaceDown == 0) {
+                        accept = 1;
+                    }
+                    if (countFaceUp != 0 && CURSOR_SLOT(row).faceUp != 0) {
+                        accept = 1;
+                    }
+                    if (countFaceDown != 0 && CURSOR_SLOT(row).faceUp == 0) {
+                        accept = 1;
+                    }
+                    if (accept != 0) {
+                        count++;
+                    }
                 }
             }
             i++;

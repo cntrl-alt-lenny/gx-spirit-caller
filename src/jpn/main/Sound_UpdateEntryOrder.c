@@ -11,7 +11,9 @@ void Sound_UpdateEntryOrder(SoundEntry *p, int clear) {
     int old2;
     int count2;
     SoundEntry *entry2;
-    if (p == 0) return;
+    if (p == 0) {
+        return;
+    }
     if (p->number >= SOUND_MUSIC_ENTRIES) {
         if (p->number >= SOUND_FIRST_STREAM_ENTRY) {
             i = SOUND_FIRST_STREAM_ENTRY;
@@ -27,11 +29,15 @@ void Sound_UpdateEntryOrder(SoundEntry *p, int clear) {
     entry = &gSoundEntries[i];
     old = p->rangeOrder;
     count = 0;
-    if (old < 0) old = 0xff;
+    if (old < 0) {
+        old = 0xff;
+    }
     do {
         if (entry->number >= 0 && !(entry->state & SOUND_WAITING)) {
             count++;
-            if (entry->rangeOrder >= old) --entry->rangeOrder;
+            if (entry->rangeOrder >= old) {
+                --entry->rangeOrder;
+            }
         }
         i++;
         entry++;
@@ -40,12 +46,16 @@ void Sound_UpdateEntryOrder(SoundEntry *p, int clear) {
     old2 = p->sameOrder;
     id = p->id;
     entry2 = gSoundEntries;
-    if (old2 < 0) old2 = 0xff;
+    if (old2 < 0) {
+        old2 = 0xff;
+    }
     j = count2 = 0;
     for (; j < SOUND_ENTRIES; j++, entry2++) {
         if (entry2->number >= 0 && entry2->id == id) {
             count2++;
-            if (entry2->sameOrder >= old2) --entry2->sameOrder;
+            if (entry2->sameOrder >= old2) {
+                --entry2->sameOrder;
+            }
         }
     }
     p->sameOrder = count2;

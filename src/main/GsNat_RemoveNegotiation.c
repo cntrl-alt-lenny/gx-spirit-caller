@@ -16,7 +16,9 @@ struct DArray;
 void GsNat_RemoveNegotiation(void *key) {
     int i = 0;
 
-    if (DArray_GetCount(gGsNatNegotiations) <= 0) return;
+    if (DArray_GetCount(gGsNatNegotiations) <= 0) {
+        return;
+    }
     do {
         if (key == DArray_GetItem(gGsNatNegotiations, i)) {
             DArray_RemoveSlot(gGsNatNegotiations, i);

@@ -19,10 +19,11 @@ void *Ov002_GetCardWord(int player, int area, int index) {
     }
     sum = area + index;
     if (sum > FIELD_SLOT) {
-        if (player == gOv002_Battle.player && area == gOv002_Battle.slot)
+        if (player == gOv002_Battle.player && area == gOv002_Battle.slot) {
             return (char *)gOv002_SavedBattleSlots;
-        else
+        } else {
             return (char *)&gOv002_SavedTargetSlot;
+        }
     }
     return (char *)&gOv002_Duel + (player & 1) * 0x868 + 0x30 + sum * 0x14;
 }

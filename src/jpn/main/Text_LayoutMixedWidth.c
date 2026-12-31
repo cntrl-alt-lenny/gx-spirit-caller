@@ -19,7 +19,7 @@
  * ends. '@' and a digit set the colour, '\t' indents the following lines to here, '\r' ends
  * the indent. */
 void Text_LayoutMixedWidth(TextState *ctx, const char *text, char *tiles, int baseX, int y,
-    int size, DrawGlyph draw) {
+                           int size, DrawGlyph draw) {
     int x;
     int lineHeight;
     int advance, oneGlyph;
@@ -36,11 +36,21 @@ void Text_LayoutMixedWidth(TextState *ctx, const char *text, char *tiles, int ba
     rightMargin = ctx->marginRight;
     bottomMargin = ctx->marginBottom;
     switch (size) {
-    case 8: widths = (u8 *)gTextSettings.fonts[0][0]; break;
-    case 10: widths = (u8 *)gTextSettings.fonts[1][0]; break;
-    case 12: widths = (u8 *)gTextSettings.fonts[2][0]; break;
-    case 14: widths = (u8 *)gTextSettings.fonts[3][0]; break;
-    case 16: widths = (u8 *)gTextSettings.fonts[4][0]; break;
+    case 8:
+        widths = (u8 *)gTextSettings.fonts[0][0];
+        break;
+    case 10:
+        widths = (u8 *)gTextSettings.fonts[1][0];
+        break;
+    case 12:
+        widths = (u8 *)gTextSettings.fonts[2][0];
+        break;
+    case 14:
+        widths = (u8 *)gTextSettings.fonts[3][0];
+        break;
+    case 16:
+        widths = (u8 *)gTextSettings.fonts[4][0];
+        break;
     }
     ctx->rest = 0;
     ctx->full = 0;
@@ -86,7 +96,8 @@ void Text_LayoutMixedWidth(TextState *ctx, const char *text, char *tiles, int ba
             ctx->margin = 0;
             text++;
             continue;
-        default: break;
+        default:
+            break;
         }
         if (ch >= 0) {
             code = (u8)ch;
@@ -149,7 +160,7 @@ void Text_LayoutMixedWidth(TextState *ctx, const char *text, char *tiles, int ba
                 }
             }
         }
-drawGlyph:
+    drawGlyph:
         if (y + lineHeight + bottomMargin > ctx->height * 8) {
             ctx->full = 1;
             break;

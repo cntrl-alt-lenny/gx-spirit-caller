@@ -11,8 +11,10 @@ void Ov002_ListCardsForWaterDragon(int player, int unused, int code) {
     if (gOv002_Duel.players[player & 1].graveCount > i) {
         e = gOv002_Duel.players[player & 1].grave;
         do {
-            if (Card_HasSameName(e->id, code) != 0 && Ov002_CanSpecialSummonFromGrave(player, player, i) != 0)
+            if (Card_HasSameName(e->id, code) != 0 &&
+                Ov002_CanSpecialSummonFromGrave(player, player, i) != 0) {
                 Ov002_AddToCardList(player, GRAVE, i);
+            }
             i++;
             e++;
         } while (i < gOv002_Duel.players[player & 1].graveCount);

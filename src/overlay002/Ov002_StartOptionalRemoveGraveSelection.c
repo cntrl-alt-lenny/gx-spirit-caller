@@ -16,7 +16,9 @@ int Ov002_StartOptionalRemoveGraveSelection(Ov002Effect *self, Ov002Effect *arg)
     switch (gOv002_Chain.startState) {
     case 0: case 1: case 2:
         result = Ov002_StartOptionalActivation(self, arg);
-        if (result != 1) return result;
+        if (result != 1) {
+            return result;
+        }
         gOv002_Chain.startState = 5;
         return 0;
     case 5:

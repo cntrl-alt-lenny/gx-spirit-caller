@@ -29,7 +29,11 @@ void DwcData_ProcessReceivedChunk(int playerId, void *data, int size) {
             callback(playerId, player->receiveBuffer, total);
         }
     }
-    if (gDwcDataWork->timeoutCallback == 0) return;
-    if (player->timeout == 0) return;
+    if (gDwcDataWork->timeoutCallback == 0) {
+        return;
+    }
+    if (player->timeout == 0) {
+        return;
+    }
     player->receiveTick = OS_GetTick();
 }

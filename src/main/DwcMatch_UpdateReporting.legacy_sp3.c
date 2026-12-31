@@ -5,9 +5,13 @@
 /* Runs the server entry and, in the states below, asks for it to be sent again unless a send is
  * already waiting. */
 void DwcMatch_UpdateReporting(GsReport *report) {
-    if (report == 0) return;
+    if (report == 0) {
+        return;
+    }
     GsReport_UpdateReporting(report);
-    if (report->isChangePending != 0) return;
+    if (report->isChangePending != 0) {
+        return;
+    }
     switch (DWC_MATCH->matchType) {
     case DWC_MATCH_ANYBODY:
     case DWC_MATCH_FRIENDS:

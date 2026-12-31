@@ -6,7 +6,11 @@
 typedef unsigned short u16;
 
 int Ov002_CanActivateFairyBox(Ov002Effect *self) {
-    if (self->event != 0x12) return 0;
-    if (self->value == 0) return 0;
+    if (self->event != 0x12) {
+        return 0;
+    }
+    if (self->value == 0) {
+        return 0;
+    }
     return gOv002_Battle.player != self->player;
 }

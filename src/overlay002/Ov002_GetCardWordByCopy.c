@@ -4,8 +4,9 @@ typedef unsigned short u16;
 
 void *Ov002_GetCardWordByCopy(int copy) {
     int v = Ov002_FindCard(copy);
-    if (v == 0x1000)
+    if (v == 0x1000) {
         return 0;
+    }
     {
         u16 lo = (u16)v;
         int b1 = ((int)lo >> 8) & 0xff;

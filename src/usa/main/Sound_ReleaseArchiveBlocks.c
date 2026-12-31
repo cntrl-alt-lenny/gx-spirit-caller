@@ -8,7 +8,9 @@ void Sound_ReleaseArchiveBlocks(SoundLoadRequest *request) {
     int i;
     SoundArcBlock *block;
 
-    if (!request) return;
+    if (!request) {
+        return;
+    }
     request->refCount--;
     if (request->refCount <= 0) {
         request->soundId = 0;
@@ -19,10 +21,14 @@ void Sound_ReleaseArchiveBlocks(SoundLoadRequest *request) {
     slot = request->blocks;
     id = request->fileIds;
     for (;;) {
-        if (*id == 0xffff) return;
+        if (*id == 0xffff) {
+            return;
+        }
         block = *slot;
         ++i;
-        if (!block && !(request->droppedMask & (1 << i))) block = Sound_FindArchiveBlock(*id);
+        if (!block && !(request->droppedMask & (1 << i))) {
+            block = Sound_FindArchiveBlock(*id);
+        }
         if (block && --block->refs == 0) {
             Sound_ReleaseArchiveBlock(block);
             *slot = 0;

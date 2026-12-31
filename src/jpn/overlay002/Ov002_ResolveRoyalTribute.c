@@ -17,8 +17,9 @@ int Ov002_ResolveRoyalTribute(Ov002Effect *effect) {
         int player = DUEL.turnPlayer ^ EFFECTS.targetIndex;
 
         for (i = 0; i < DUEL.players[player & 1].handCount; i++) {
-            if (Card_IsMonster(DUEL.players[player & 1].hand[i].id))
+            if (Card_IsMonster(DUEL.players[player & 1].hand[i].id)) {
                 Ov002_DiscardHandCard(player, i, player != effect->player ? 1 : 0);
+            }
         }
         ++EFFECTS.targetIndex;
         return EFFECTS.targetIndex < 2 ? 0x7f : 0x7e;

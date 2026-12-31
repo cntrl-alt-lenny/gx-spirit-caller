@@ -24,7 +24,9 @@ int Ov002_StartTypeZeroMagicCrusher(Ov002Effect *self, Ov002Effect *arg) {
         return 0;
     case 1:
         self->discardChoice = gOv002_Duel.dialogResult;
-        if (gOv002_Duel.dialogResult == 0) return 1;
+        if (gOv002_Duel.dialogResult == 0) {
+            return 1;
+        }
         Ov002_RequestDiscardAsCost(self->player, 1, 0, 1);
         return 1;
     }

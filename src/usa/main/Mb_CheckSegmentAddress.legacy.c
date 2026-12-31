@@ -10,12 +10,15 @@ int Mb_CheckSegmentAddress(int index, unsigned int address, unsigned int size)
     case 1:
         if (address >= 0x02000000 && address < 0x023fe800) {
             unsigned int end = address + size;
-            if (address < 0x02300000 && end > 0x02300000)
+            if (address < 0x02300000 && end > 0x02300000) {
                 return 0;
-            if (end <= 0x02300000)
+            }
+            if (end <= 0x02300000) {
                 return 1;
-            if (end < 0x023fe800 && size <= 0x40000)
+            }
+            if (end < 0x023fe800 && size <= 0x40000) {
                 return 1;
+            }
             return 0;
         }
         if (address >= 0x037f8000 && address < 0x0380f000) {

@@ -7,11 +7,16 @@
 void Sound_StopLinkedEntries(SoundEntry *entry, int frames) {
     SoundEntry *link;
 
-    if (!entry) return;
-    if (entry->number < 0) return;
+    if (!entry) {
+        return;
+    }
+    if (entry->number < 0) {
+        return;
+    }
     if (frames < 0) { frames = 0; entry->link = (SoundEntry *)frames; }
     link = entry->link;
-    if (link != 0)
+    if (link != 0) {
         Sound_StopEntry(link, frames);
+    }
     Sound_StopEntry(entry, frames);
 }

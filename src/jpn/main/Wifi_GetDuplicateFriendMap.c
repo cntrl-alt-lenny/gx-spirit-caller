@@ -4,6 +4,8 @@
 
 unsigned char *Wifi_GetDuplicateFriendMap(void) {
     LinkTask *r = Wifi_GetLinkTask();
-    if (r == 0) return 0;
+    if (r == 0) {
+        return 0;
+    }
     return r->sameFriend;
 }

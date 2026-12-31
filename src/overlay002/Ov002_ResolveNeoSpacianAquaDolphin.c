@@ -14,7 +14,9 @@ int Ov002_ResolveNeoSpacianAquaDolphin(Ov002Effect *p) {
     int i, slot, value;
     switch (gOv002_Chain.resolveResult) {
     case 0x80:
-        if (gOv002_Duel.players[(1-p->player)&1].handCount == 0) return 0;
+        if (gOv002_Duel.players[(1-p->player)&1].handCount == 0) {
+            return 0;
+        }
         if (Ov002_CountMonstersInHand(1-p->player) == 0) {
             Ov002_QueueSetHandOpen(1-p->player, 1);
             return 0x6e;

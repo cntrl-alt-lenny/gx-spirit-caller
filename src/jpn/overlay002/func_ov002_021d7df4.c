@@ -28,8 +28,9 @@ int Ov002_QueueMoveCopyRemovedToHandOrExtra(Ov002Effect *effect, u32 player, Ov0
         from = (u16)(((copy << 22) >> 16) | (side | (REMOVED << 1)));
         to = (u16)((side | ((area << 27) >> 26)) | ((handCount << 22) >> 16));
         Ov002_QueueCommand(DUEL_CMD_MOVE_COPY, from, to, opposingEffect);
-        if (Card_IsFusion(card->id) == 0)
+        if (Card_IsFusion(card->id) == 0) {
             Ov002_QueueShowHandCard(effect->player, card->player + (card->index << 1));
+        }
         return 1;
     }
     return 0;

@@ -20,21 +20,32 @@ int Ov002_ChooseKunaiWithChain(Ov002Effect *self) {
             if (gOv002_Duel.players[side & 1].slots[slot].card.id != 0 &&
                 gOv002_Duel.players[side & 1].slots[slot].value == 0 &&
                 Ov002_CanTargetSlot(self, side, slot) != 0) {
-                if (self->player != side) other = 1;
+                if (self->player != side) {
+                    other = 1;
+                }
             }
         }
         if (available && other) {
-            if (gOv002_PlayerTypes[self->player] == 1) gOv002_Duel.dialogResult = 2;
-            else Ov002_AskFromFourOptions(MSG_CHOOSE_EFFECT, 0x1a0, 0x1a1, 0x1a2, 0, 0xf);
-        } else if (other) gOv002_Duel.dialogResult = 0;
-        else if (available) gOv002_Duel.dialogResult = 1;
+            if (gOv002_PlayerTypes[self->player] == 1) {
+                gOv002_Duel.dialogResult = 2;
+            } else {
+                Ov002_AskFromFourOptions(MSG_CHOOSE_EFFECT, 0x1a0, 0x1a1, 0x1a2, 0, 0xf);
+            }
+        } else if (other) {
+            gOv002_Duel.dialogResult = 0;
+        } else if (available) {
+            gOv002_Duel.dialogResult = 1;
+        }
         gOv002_Chain.choiceState++;
         return 0;
     case 1:
         self->targets[2] = gOv002_Duel.dialogResult + 1;
-        if (gOv002_Duel.dialogResult != 1)
+        if (gOv002_Duel.dialogResult != 1) {
             Ov002_AddTarget(self, gOv002_Battle.player, gOv002_Battle.slot);
-        if (gOv002_Duel.dialogResult == 0) return 1;
+        }
+        if (gOv002_Duel.dialogResult == 0) {
+            return 1;
+        }
         gOv002_Chain.choiceState++;
         return 0;
     case 2:

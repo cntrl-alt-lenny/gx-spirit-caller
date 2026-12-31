@@ -5,6 +5,8 @@
 
 typedef unsigned short u16;
 int Ov002_CanActivateOnceInAttackPosition(Ov002Effect *self, Ov002Effect *arg) {
-    if (gOv002_Duel.players[self->player & 1].slots[self->slot].battlePosition != 0) return 0;
+    if (gOv002_Duel.players[self->player & 1].slots[self->slot].battlePosition != 0) {
+        return 0;
+    }
     return Ov002_CanActivateOncePerTurn(self, arg);
 }

@@ -7,6 +7,8 @@
 typedef unsigned short u16;
 
 int Ov002_ResolveTreebornFrog(Ov002Effect *self, Ov002Effect *arg) {
-    if (Ov002_CountSpellsAndTraps(self->player) != 0) return 0;
+    if (Ov002_CountSpellsAndTraps(self->player) != 0) {
+        return 0;
+    }
     return Ov002_ResolveReviveSelf(self, arg);
 }

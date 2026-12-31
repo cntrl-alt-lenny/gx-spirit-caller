@@ -13,9 +13,11 @@ int Ov002_GetFusionMaterialCount(int fusionId)
     case ELEMENTAL_HERO_ERIKSHIELER: return 4;
     }
     recipe = Ov002_FindFusionRecipe(fusionId);
-    if (recipe == 0)
+    if (recipe == 0) {
         return 0;
-    if (recipe->materials[2] != 0)
+    }
+    if (recipe->materials[2] != 0) {
         return 3;
+    }
     return 2;
 }

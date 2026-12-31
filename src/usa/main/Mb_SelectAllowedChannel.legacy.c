@@ -6,7 +6,9 @@ int Mb_SelectAllowedChannel(WmScanParameter *p) {
     unsigned short candidate;
     unsigned short i;
     unsigned short original;
-    if (mask == 0) return 0;
+    if (mask == 0) {
+        return 0;
+    }
     original = p->channel;
     i = 0;
     candidate = original;

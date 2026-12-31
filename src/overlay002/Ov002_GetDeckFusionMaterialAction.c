@@ -14,8 +14,12 @@ int Ov002_GetDeckFusionMaterialAction(int player, int area, int index)
         Ov002CardWord *card = &gOv002_Duel.players[player & 1].deck[index];
         id = card->id;
         value = card->index * 2 + card->player;
-        if (Ov002_IsCardProhibited(id, value) != 0) return 0;
-        if (Ov002_MatchFusionMaterialCard(id, 0) == 0) return 0;
+        if (Ov002_IsCardProhibited(id, value) != 0) {
+            return 0;
+        }
+        if (Ov002_MatchFusionMaterialCard(id, 0) == 0) {
+            return 0;
+        }
     } else {
         return 0;
     }

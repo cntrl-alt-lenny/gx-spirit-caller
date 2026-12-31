@@ -19,12 +19,20 @@ void *Heap_AllocateFromBlock(FndExpHeapBody *h, FndMBlock *n, unsigned int addr,
     left.end = base;
     right.start = size + addr;
     prev = RemoveMBlock(&h->freeList, n);
-    if (left.end - left.start < 0x10) left.end = left.start;
-    else prev = InsertMBlock(&h->freeList, InitMBlock((void **)&left, 0x4652), prev);
-    if (right.end - right.start < 0x10) right.start = right.end;
-    else InsertMBlock(&h->freeList, InitMBlock((void **)&right, 0x4652), prev);
+    if (left.end - left.start < 0x10) {
+        left.end = left.start;
+    } else {
+        prev = InsertMBlock(&h->freeList, InitMBlock((void **)&left, 0x4652), prev);
+    }
+    if (right.end - right.start < 0x10) {
+        right.start = right.end;
+    } else {
+        InsertMBlock(&h->freeList, InitMBlock((void **)&right, 0x4652), prev);
+    }
     count = right.start - left.end;
-    if ((unsigned short)((unsigned int)((FndHeapHead *)h)[-1].flags & 0xff) & 1) Fill32(0, (void *)left.end, count);
+    if ((unsigned short)((unsigned int)((FndHeapHead *)h)[-1].flags & 0xff) & 1) {
+        Fill32(0, (void *)left.end, count);
+    }
     used.start = base;
     used.end = right.start;
     b = InitMBlock((void **)&used, 0x5544);

@@ -12,7 +12,9 @@ int Ov002_ResolveSuccessProbability0(Ov002Effect *p) {
         gOv002_Chain.resolveValue = 0;
         return 0x7f;
     case 0x7f:
-        if (gOv002_Chain.resolveValue++ >= 2) return 0x7e;
+        if (gOv002_Chain.resolveValue++ >= 2) {
+            return 0x7e;
+        }
         r = Ov002_Random(gOv002_Duel.players[(1 - p->player) & 1].extraCount);
         {
             int i = 1 - p->player;

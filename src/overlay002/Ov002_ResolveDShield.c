@@ -11,8 +11,9 @@ int Ov002_ResolveDShield(Ov002Effect *effect, Ov002Effect *context) {
             int player = (u8)target;
             int slot = (u8)((u16)target >> 8);
 
-            if (SLOT(player, slot).faceUp != 0 && SLOT(player, slot).battlePosition == 0)
+            if (SLOT(player, slot).faceUp != 0 && SLOT(player, slot).battlePosition == 0) {
                 Ov002_TryChangePosition(effect, player, slot, 0, 1);
+            }
         }
         return 0x7f;
     case 0x7f:

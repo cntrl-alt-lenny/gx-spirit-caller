@@ -15,8 +15,9 @@ void Ov002_ListCardsForDTime(int a, int unused, int limitArg) {
         p = base->deck;
         do {
             u32 id = p->id;
-            if (Card_IsDestinyHero(id) != 0 && Card_GetLevel(id) <= limit)
+            if (Card_IsDestinyHero(id) != 0 && Card_GetLevel(id) <= limit) {
                 Ov002_AddToCardList(a, DECK, i);
+            }
             i++;
             p++;
         } while (i < base->deckCount);

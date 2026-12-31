@@ -13,4 +13,6 @@ extern int gNNS_G3dGeSendDLFast;
 extern unsigned int gG3dGlobal_LightColors[];
 extern unsigned int gG3dGlobal_LightVectors[];
 
+extern void G3d_InstallCommandBuffer(GeometryBuffer *buffer);
+
 #endif /* GAME_GEOMETRY_STATE_H_ */

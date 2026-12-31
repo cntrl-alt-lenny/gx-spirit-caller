@@ -10,8 +10,9 @@ void Ov002_ListCardsForMonsterGate(int player, int unused1, int unused2) {
     if (i < gOv002_Duel.players[player & 1].deckCount) {
         do {
             int id = gOv002_Duel.players[player & 1].deck[i].id;
-            if (Card_IsMonster(id) && !Card_IsSpecialSummonOnly(id))
+            if (Card_IsMonster(id) && !Card_IsSpecialSummonOnly(id)) {
                 Ov002_AddToCardList(player, DECK, i);
+            }
         } while (++i < gOv002_Duel.players[player & 1].deckCount);
     }
 }

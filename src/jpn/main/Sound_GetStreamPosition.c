@@ -9,9 +9,15 @@ extern int _u32_div_f(int a, int b);
 
 int Sound_GetStreamPosition(SoundStreamPlayer *ctx) {
     int r;
-    if (ctx == 0) return 0;
-    if ((ctx->flags & 0x4000) == 0) return 1;
+    if (ctx == 0) {
+        return 0;
+    }
+    if ((ctx->flags & 0x4000) == 0) {
+        return 1;
+    }
     r = _u32_div_f(ctx->cursors[1].pos * 1000, ctx->header->sampleRate);
-    if (r == 0) return 1;
+    if (r == 0) {
+        return 1;
+    }
     return r;
 }

@@ -9,6 +9,8 @@ typedef unsigned short u16;
 extern int Card_IsAmazoness(int id);
 
 int Ov002_CanActivateAmazonessArchers(Ov002Effect *self, Ov002Effect *arg) {
-    if (Ov002_CountFaceUpMonstersWhere(self->player, Card_IsAmazoness) == 0) return 0;
+    if (Ov002_CountFaceUpMonstersWhere(self->player, Card_IsAmazoness) == 0) {
+        return 0;
+    }
     return Ov002_CanActivateOnOpposingAttack(self, arg);
 }

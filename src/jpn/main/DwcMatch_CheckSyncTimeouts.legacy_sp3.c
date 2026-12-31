@@ -19,7 +19,9 @@ int DwcMatch_CheckSyncTimeouts(void) {
     case DWC_STATE_SYNC_ANSWERED:
         if (elapsed > 6000) {
             if (Dwc_GetSessionState() == DWC_SESSION_MATCHING && DWC_MATCH->pingRetries >= 5) {
-                if (DwcMatch_RestartOrFail(DWC_MATCH->profileIds[0]) == 0) return 0;
+                if (DwcMatch_RestartOrFail(DWC_MATCH->profileIds[0]) == 0) {
+                    return 0;
+                }
             } else {
                 DWC_MATCH->pingRetries++;
                 DwcMatch_SendControlData(DWC_MATCH->playerIds[0], DWC_CONTROL_SYNC_ACK);
@@ -35,7 +37,9 @@ int DwcMatch_CheckSyncTimeouts(void) {
                     DwcMatch_CloseAllPeers();
                     DwcMatch_CancelOrRestartMatch(1);
                 } else {
-                    if (DwcMatch_DropUnselectedPeers(DWC_MATCH->syncMask) == 0) return 0;
+                    if (DwcMatch_DropUnselectedPeers(DWC_MATCH->syncMask) == 0) {
+                        return 0;
+                    }
                     if (DWC_MATCH->peerCount != 0) {
                         DwcMatchWork *work;
 
@@ -43,7 +47,9 @@ int DwcMatch_CheckSyncTimeouts(void) {
                         work = DWC_MATCH;
                         work->controlTick = OS_GetTick();
                     } else {
-                        if (DwcMatch_RecoverPeerFailure(DWC_MATCH->subjectProfileId) == 0) return 0;
+                        if (DwcMatch_RecoverPeerFailure(DWC_MATCH->subjectProfileId) == 0) {
+                            return 0;
+                        }
                     }
                 }
             } else {
@@ -56,7 +62,9 @@ int DwcMatch_CheckSyncTimeouts(void) {
         }
         break;
     case DWC_STATE_SYNC_END:
-        if (elapsed > DWC_MATCH->latency) DwcMatch_AdvancePeerSetup(4);
+        if (elapsed > DWC_MATCH->latency) {
+            DwcMatch_AdvancePeerSetup(4);
+        }
         break;
     }
     return 1;

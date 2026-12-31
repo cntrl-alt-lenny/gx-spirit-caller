@@ -8,9 +8,13 @@ int Ov002_ResolveClayCharge(Ov002Effect *card) {
     unsigned int flags = gOv002_Duel.flags;
     int mask = 0;
     int result;
-    if (flags & 1) return 0;
+    if (flags & 1) {
+        return 0;
+    }
     flags >>= 1;
-    if (!(flags & 1)) return 0;
+    if (!(flags & 1)) {
+        return 0;
+    }
     Ov002_BeginEventGroup();
     mask |= 1 << (gOv002_Battle.slot + (gOv002_Battle.player << 4));
     mask |= 1 << (gOv002_Battle.otherSlot + (gOv002_Battle.other << 4));

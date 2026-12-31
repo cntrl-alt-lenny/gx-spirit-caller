@@ -13,17 +13,27 @@ int Ov002_ResolveDarkSpiritOfTheSilent(Ov002Effect *effect) {
 
     switch (EFFECTS.resolveResult) {
     case RESOLVE_BEGIN:
-        if (effect->effectNegated) return 0;
-        if (DUEL.flags & 1) return 0;           /* a battle is being worked out */
-        if (!((DUEL.flags >> 1) & 1)) return 0; /* no attack is declared */
+        if (effect->effectNegated) {
+            return 0;
+        }
+        if (DUEL.flags & 1) {  /* a battle is being worked out */
+            return 0;
+        }
+        if (!((DUEL.flags >> 1) & 1)) {  /* no attack is declared */
+            return 0;
+        }
         valid = 0;
         if (Ov002_IsTargetStillThere(effect, 1, 0)) {
             target = Ov002_GetTargetSlot(effect, 1);
             player = (u8)target;
             slot = (u8)((u16)target >> 8);
-            if (SLOT(player, slot).faceUp) valid = 1;
+            if (SLOT(player, slot).faceUp) {
+                valid = 1;
+            }
         }
-        if (!valid) return 0;
+        if (!valid) {
+            return 0;
+        }
         if (Ov002_IsTargetStillThere(effect, 0, 0)) {
             target = Ov002_GetTargetSlot(effect, 0);
             player = (u8)target;
@@ -52,8 +62,9 @@ int Ov002_ResolveDarkSpiritOfTheSilent(Ov002Effect *effect) {
             player = (u8)target;
             slot = (u8)((u16)target >> 8);
             if (SLOT(player, slot).faceUp && !Ov002_IsSlotUnaffectedByEffect(effect, player, slot)) {
-                if (SLOT(player, slot).battlePosition)
+                if (SLOT(player, slot).battlePosition) {
                     Ov002_TryChangePosition(effect, player, slot, 0, 0);
+                }
                 return 0x7e;
             }
         }
@@ -63,16 +74,21 @@ int Ov002_ResolveDarkSpiritOfTheSilent(Ov002Effect *effect) {
         target = Ov002_GetTargetSlot(effect, 1);
         player = (u8)target;
         slot = (u8)((u16)target >> 8);
-        if (!Ov002_PassesAttackRestrictions(player, slot, 0)) return 0;
+        if (!Ov002_PassesAttackRestrictions(player, slot, 0)) {
+            return 0;
+        }
         if (BATTLE.otherSlot >= MONSTER_SLOTS) {
-            if (!Ov002_CanAttackDirectlyWithoutBlockers(player, slot) && !Ov002_GetDirectAttackEffectMode(player, slot, 1))
+            if (!Ov002_CanAttackDirectlyWithoutBlockers(player, slot) &&
+                !Ov002_GetDirectAttackEffectMode(player, slot, 1)) {
                 return 0;
+            }
             Ov002_QueueCommand(
                     (u16)((player ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_ATTACK_DIRECTLY),
                     (u16)slot, 1, 0);
         } else {
-            if (!Ov002_CanAttackMonster(player, slot, BATTLE.other, BATTLE.otherSlot, 0))
+            if (!Ov002_CanAttackMonster(player, slot, BATTLE.other, BATTLE.otherSlot, 0)) {
                 return 0;
+            }
             Ov002_QueueCommand(
                     (u16)((player ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_ATTACK_MONSTER),
                     (u16)slot, (u16)BATTLE.otherSlot, (u16)BATTLE.other);

@@ -6,6 +6,8 @@
 typedef unsigned short u16;
 
 int Ov002_CanActivateWithOpposingZoneOrStandby(Ov002Effect *self) {
-    if (self->event == 2) return 1;
+    if (self->event == 2) {
+        return 1;
+    }
     return Ov002_CountFreeMonsterZonesFor(self, 1 - self->player) != 0;
 }

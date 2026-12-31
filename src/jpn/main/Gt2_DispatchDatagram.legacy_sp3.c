@@ -75,18 +75,26 @@ int Gt2_DispatchDatagram(Gt2Socket *socket, unsigned char *data, int size, int a
         }
     }
     if (hasMagic == 0) {
-        if (Gt2_DeliverUnreliableMessage(current, data, size) != 0) return 1;
+        if (Gt2_DeliverUnreliableMessage(current, data, size) != 0) {
+            return 1;
+        }
         return 0;
     }
     type = data[2];
     if (type < 0) {
-        if (Gt2_CloseOnProtocolError(current) != 0) return 1;
+        if (Gt2_CloseOnProtocolError(current) != 0) {
+            return 1;
+        }
         return 0;
     }
     if (type < 8) {
-        if (Gt2_HandleReliableMessage(current, type, data, size) != 0) return 1;
+        if (Gt2_HandleReliableMessage(current, type, data, size) != 0) {
+            return 1;
+        }
         return 0;
     }
-    if (Gt2_HandleControlMessage(current, type, data, size) != 0) return 1;
+    if (Gt2_HandleControlMessage(current, type, data, size) != 0) {
+        return 1;
+    }
     return 0;
 }

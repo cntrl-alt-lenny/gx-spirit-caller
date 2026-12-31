@@ -4,6 +4,8 @@
 #include "game/dwc_peers.h"
 
 int DwcMatch_GetMaskedPeerCount(void){
-    if (!DwcMatch_GetWork()) return 0;
+    if (!DwcMatch_GetWork()) {
+        return 0;
+    }
     return ((unsigned char *)DwcMatch_GetWork())[14];
 }

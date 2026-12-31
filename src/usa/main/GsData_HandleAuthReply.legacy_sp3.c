@@ -17,7 +17,9 @@ void GsData_HandleAuthReply(void *arg, int unused1) {
     key = atol(GsData_GetReplyField(arg, gGsDataLidKey));
     text = GsData_GetReplyField(arg, gGsDataErrorMessageKey);
     index = GsData_FindRequest(0, key, 0);
-    if (index == -1) return;
+    if (index == -1) {
+        return;
+    }
     entry = DArray_GetItem(gGsDataRequests, index);
     entry[2] = value;
     GsData_CompleteRequest(index, value > 0, 0, text, 0);

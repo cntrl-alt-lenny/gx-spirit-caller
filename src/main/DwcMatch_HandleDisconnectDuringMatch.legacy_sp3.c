@@ -11,8 +11,12 @@ struct Gt2Socket;
  * on purpose, they close the rest first. With no peer left a join fails, and a search goes to the
  * next host or starts over. */
 int DwcMatch_HandleDisconnectDuringMatch(int error, int detail, int unused) {
-    if (Dwc_GetSessionState() != DWC_SESSION_MATCHING) return 0;
-    if (DWC_MATCH->matchType == DWC_MATCH_HOST) return 1;
+    if (Dwc_GetSessionState() != DWC_SESSION_MATCHING) {
+        return 0;
+    }
+    if (DWC_MATCH->matchType == DWC_MATCH_HOST) {
+        return 1;
+    }
     if (error != 0) {
         DwcMatch_Fail(error, detail - 80000);
         return 1;

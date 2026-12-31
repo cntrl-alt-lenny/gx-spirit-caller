@@ -86,12 +86,16 @@ int Ov002_IsSpecialSummonEffect(Ov002Effect *p) {
         case HEAVY_MECH_SUPPORT_PLATFORM:
         case DOITSU:
         case 0x194b:
-            if (p->slot >= 5 && p->category == 3) return 1;
+            if (p->slot >= 5 && p->category == 3) {
+                return 1;
+            }
             return 0;
         case 0x15cf:
         case 0x15d3:
         case 0x1916:
-            if (p->slot >= 5 && p->targets[2] == 1) return 1;
+            if (p->slot >= 5 && p->targets[2] == 1) {
+                return 1;
+            }
             return 0;
         case FORMATION_UNION:
             return p->targets[2] == 2;

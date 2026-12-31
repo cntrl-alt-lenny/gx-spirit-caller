@@ -78,7 +78,9 @@ void Ov002_ComputeEffectLifePointChanges(Ov002Effect *self, int *out) {
         break;
     case 0x1370:
         v = Ov002_GetEquippedSlot(self->player, self->slot);
-        if (v == 0xffff) break;
+        if (v == 0xffff) {
+            break;
+        }
         out[side] = (Ov002_GetSlotAttack(v & 255, ((u16)v >> 8) & 255)+1)>>1;
         break;
     case 0x1877:
@@ -103,7 +105,9 @@ void Ov002_ComputeEffectLifePointChanges(Ov002Effect *self, int *out) {
         break;
         }break;
     case ALTAR_FOR_TRIBUTE:
-        if (!Card_IsToken(self->targets[1])&&Card_IsMonster(self->targets[1])) out[side] = Card_GetAttack(self->targets[1]);
+        if (!Card_IsToken(self->targets[1])&&Card_IsMonster(self->targets[1])) {
+            out[side] = Card_GetAttack(self->targets[1]);
+        }
         break;
     case CESTUS_OF_DAGLA:
     case 0x1506:
@@ -242,7 +246,9 @@ void Ov002_ComputeEffectLifePointChanges(Ov002Effect *self, int *out) {
         out[side] = gOv002_Duel.players[side & 1].handCount * -400;
         break;
     case TYPE_ZERO_MAGIC_CRUSHER:
-        if (self->targets[0]) out[1 - side] = -500;
+        if (self->targets[0]) {
+            out[1 - side] = -500;
+        }
         break;
     case DARK_ROOM_OF_NIGHTMARE:
         out[1 - side] = self->targets[0] * -300;
@@ -258,11 +264,15 @@ void Ov002_ComputeEffectLifePointChanges(Ov002Effect *self, int *out) {
         out[1 - side] = -Ov002_GetSlotAttack(BATTLE.player, BATTLE.slot);
         break;
     case 0x1190:
-        if (self->targets[2]) out[1 - side] = -1000;
+        if (self->targets[2]) {
+            out[1 - side] = -1000;
+        }
         break;
     case 0x144e:
     case 0x144f:
-        if (self->targets[2]) out[1 - side] = -800;
+        if (self->targets[2]) {
+            out[1 - side] = -800;
+        }
         break;
     case SHINATO_KING_OF_A_HIGHER_PLANE:
     case ELEMENTAL_HERO_FLAME_WINGMAN:
@@ -346,7 +356,9 @@ void Ov002_ComputeEffectLifePointChanges(Ov002Effect *self, int *out) {
         break;
     case 0x1869:
         out[1 - side] = -1000;
-        if (self->event == 22) out[side] = -1000;
+        if (self->event == 22) {
+            out[side] = -1000;
+        }
         break;
     case 0x1914:
         v = Card_GetAttack(self->id);
@@ -384,9 +396,13 @@ void Ov002_ComputeEffectLifePointChanges(Ov002Effect *self, int *out) {
         out[side] = gOv002_Duel.players[(1 - side) & 1].handCount * 500;
         break;
     case 0x1aad:
-        if (self->category == 2) out[1 - side] = -1000;
-        else if (self->event == 5) out[side] = -800;
-        else out[1 - side] = -300;
+        if (self->category == 2) {
+            out[1 - side] = -1000;
+        } else if (self->event == 5) {
+            out[side] = -800;
+        } else {
+            out[1 - side] = -300;
+        }
         break;
     case CHAIN_STRIKE:
         out[1 - side] = (EFFECTS.current + 1) * -400;
@@ -400,8 +416,11 @@ void Ov002_ComputeEffectLifePointChanges(Ov002Effect *self, int *out) {
         out[0] = -500;
         break;
     case 0x1b2d:
-        if (self->category == 2) out[1 - side] = -2000;
-        else out[1 - side] = -500;
+        if (self->category == 2) {
+            out[1 - side] = -2000;
+        } else {
+            out[1 - side] = -500;
+        }
         break;
     case 0x1b4f:
         out[1 - side] = Ov002_CountInGraveWhere(side, Card_IsNormalMonster) * -200;

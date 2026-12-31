@@ -10,9 +10,13 @@ int ScriptPlayer_Update(void) {
     ScriptPlayer *player = &gScriptPlayer;
 
     switch (player->state) {
-    case PLAYER_STOPPED: break;
-    case PLAYER_RUNNING: Script_UpdateAll(player); break;
-    case PLAYER_DRAW_ONLY: break;
+    case PLAYER_STOPPED:
+        break;
+    case PLAYER_RUNNING:
+        Script_UpdateAll(player);
+        break;
+    case PLAYER_DRAW_ONLY:
+        break;
     }
     return 1;
 }
@@ -21,9 +25,12 @@ int ScriptPlayer_Draw(void) {
     ScriptPlayer *player = &gScriptPlayer;
 
     switch (player->state) {
-    case PLAYER_STOPPED: break;
+    case PLAYER_STOPPED:
+        break;
     case PLAYER_RUNNING:
-    case PLAYER_DRAW_ONLY: Script_DrawAll(player); break;
+    case PLAYER_DRAW_ONLY:
+        Script_DrawAll(player);
+        break;
     }
     return 1;
 }
@@ -100,13 +107,27 @@ int Script_Close(Script *slot) {
     for (i = 0; i < slot->count; i++) {
         entry = &slot->entries[i];
         switch (entry->type) {
-        case 0: Script_ReleaseSharedObject(entry->object); break;
-        case 1: Script_ReleaseCamera(entry->object); break;
-        case 2: Script_ReleaseLightSet(entry->object); break;
-        case 3: Script_ReleaseModel(entry->object); break;
-        case 4: Script_ReleaseBackground(entry->object); break;
-        case 5: Script_ReleaseSprite(entry->object); break;
-        case 6: Script_ReleaseEffect(entry->object); break;
+        case 0:
+            Script_ReleaseSharedObject(entry->object);
+            break;
+        case 1:
+            Script_ReleaseCamera(entry->object);
+            break;
+        case 2:
+            Script_ReleaseLightSet(entry->object);
+            break;
+        case 3:
+            Script_ReleaseModel(entry->object);
+            break;
+        case 4:
+            Script_ReleaseBackground(entry->object);
+            break;
+        case 5:
+            Script_ReleaseSprite(entry->object);
+            break;
+        case 6:
+            Script_ReleaseEffect(entry->object);
+            break;
         }
     }
     if (slot->callback != 0) {

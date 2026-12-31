@@ -28,7 +28,9 @@ int DwcMatch_CheckPeerCommandTimeouts(void) {
         if (elapsed > 6000) {
             DWC_MATCH->dropRetries++;
             if (DWC_MATCH->dropRetries > 5) {
-                if (DwcMatch_DropUnselectedPeers(DWC_MATCH->dropMask) == 0) return 0;
+                if (DwcMatch_DropUnselectedPeers(DWC_MATCH->dropMask) == 0) {
+                    return 0;
+                }
                 if (DWC_MATCH->peerCount != 0) {
                     DWC_MATCH->dropRetries = 0;
                     {
@@ -53,7 +55,9 @@ int DwcMatch_CheckPeerCommandTimeouts(void) {
         }
         break;
     case DWC_STATE_DROP_DONE:
-        if (elapsed > DWC_MATCH->dropWait) DwcMatch_CancelOrRestartMatch(2);
+        if (elapsed > DWC_MATCH->dropWait) {
+            DwcMatch_CancelOrRestartMatch(2);
+        }
         break;
     }
     return 1;

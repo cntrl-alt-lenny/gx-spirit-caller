@@ -4,9 +4,11 @@
 
 int Ov002_IsOtherCardOutsideOwnFieldZone(Ov002Effect *self, int player, int idx)
 {
-    if (player == self->player && idx == 10)
+    if (player == self->player && idx == 10) {
         return 0;
-    if (gOv002_Duel.players[player & 1].slots[idx].card.id == 0)
+    }
+    if (gOv002_Duel.players[player & 1].slots[idx].card.id == 0) {
         return 0;
+    }
     return self->copy != gOv002_Duel.players[player & 1].slots[idx].card.player + (gOv002_Duel.players[player & 1].slots[idx].card.index << 1);
 }

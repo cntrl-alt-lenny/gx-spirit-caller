@@ -13,8 +13,11 @@ int Ov002_CanActivateElementalBurst(Ov002Effect *self) {
             if (Ov002_CanTribute(self->player, player, slot)) {
                 if (self->player == player || gOv002_Duel.players[player & 1].slots[slot].active != 0) {
                     int bits = Ov002_GetSlotAttributeMask(player, slot);
-                    if ((int)Ov002_CountSetBits(bits) > 1) count++;
-                    else mask |= bits;
+                    if ((int)Ov002_CountSetBits(bits) > 1) {
+                        count++;
+                    } else {
+                        mask |= bits;
+                    }
                 }
             }
         }

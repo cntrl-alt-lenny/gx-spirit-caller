@@ -3,9 +3,17 @@
 #include "game/ov002_effect_steps.h"
 
 int Ov002_FitsSlotEarthquake(Ov002Effect *effect, int player, int slot) {
-    if (slot >= 5) return 0;
-    if (gOv002_Duel.players[player & 1].slots[slot].card.id == 0) return 0;
-    if (gOv002_Duel.players[player & 1].slots[slot].active == 0) return 0;
-    if (gOv002_Duel.players[player & 1].slots[slot].value != 0) return 0;
+    if (slot >= 5) {
+        return 0;
+    }
+    if (gOv002_Duel.players[player & 1].slots[slot].card.id == 0) {
+        return 0;
+    }
+    if (gOv002_Duel.players[player & 1].slots[slot].active == 0) {
+        return 0;
+    }
+    if (gOv002_Duel.players[player & 1].slots[slot].value != 0) {
+        return 0;
+    }
     return Ov002_IsSlotUnaffectedByEffect(effect, player, slot) == 0;
 }

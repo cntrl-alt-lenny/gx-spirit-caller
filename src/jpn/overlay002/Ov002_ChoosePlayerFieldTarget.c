@@ -8,7 +8,9 @@
 int Ov002_ChoosePlayerFieldTarget(Ov002Effect *self, Ov002Effect *context) {
     switch (EFFECTS.choiceState) {
     case 0:
-        if (Ov002_CountFittingSlots(self) == 0) return 1;
+        if (Ov002_CountFittingSlots(self) == 0) {
+            return 1;
+        }
         Ov002_ShowFieldTargetPrompt(self, context);
         Ov002_StartSlotSelection(self->player, self->id, (int)Ov002_EffectFitsSlot);
         EFFECTS.choiceState++;

@@ -24,7 +24,9 @@ int Gpi_ExchangePeerMessages(GpConnection **connection, GpPeer *peer) {
     }
     if (peer->outputBuffer.len == 0) {
         CHECK(Gpi_FlushPeerQueue(connection, peer));
-        if (peer->state == PEER_CLOSED) return 0;
+        if (peer->state == PEER_CLOSED) {
+            return 0;
+        }
     }
     result = Gpi_FillInputBuffer(connection, peer->socket, &peer->inputBuffer, &read, &closed,
                                  gGpiPeerLogNamePr);
@@ -32,7 +34,9 @@ int Gpi_ExchangePeerMessages(GpConnection **connection, GpPeer *peer) {
         peer->state = PEER_CLOSED;
         return 0;
     }
-    if (read > 0) peer->timeout = Gs_GetSeconds(0) + PEER_TIMEOUT_SECONDS;
+    if (read > 0) {
+        peer->timeout = Gs_GetSeconds(0) + PEER_TIMEOUT_SECONDS;
+    }
 
     do {
         CHECK(Gpi_ReadPeerFrame(connection, &peer->inputBuffer, &text, &type, &length));
@@ -74,6 +78,8 @@ int Gpi_ExchangePeerMessages(GpConnection **connection, GpPeer *peer) {
         }
     } while (text != 0);
 
-    if (closed) peer->state = PEER_CLOSED;
+    if (closed) {
+        peer->state = PEER_CLOSED;
+    }
     return 0;
 }

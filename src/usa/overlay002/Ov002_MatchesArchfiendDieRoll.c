@@ -16,10 +16,12 @@ int Ov002_MatchesArchfiendDieRoll(int id, int roll) {
     case SKULL_ARCHFIEND_OF_LIGHTNING: {
         unsigned int b = roll - 1;
         int r = 0;
-        if (b > 5)
+        if (b > 5) {
             return r;
-        if ((1 << b) & 37)
+        }
+        if ((1 << b) & 37) {
             r = 1;
+        }
         return r;
     }
     default:

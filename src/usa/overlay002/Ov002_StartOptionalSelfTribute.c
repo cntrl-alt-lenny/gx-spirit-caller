@@ -5,6 +5,8 @@
 
 int Ov002_StartOptionalSelfTribute(Ov002Effect *effect, Ov002Effect *previous) {
     int n = Ov002_StartOptionalActivation(effect, previous);
-    if (n != 1) return n;
+    if (n != 1) {
+        return n;
+    }
     return Ov002_StartTributeSelf(effect, previous);
 }

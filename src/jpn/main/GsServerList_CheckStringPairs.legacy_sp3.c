@@ -9,12 +9,20 @@
 int GsServerList_CheckStringPairs(signed char *s, int n) {
     while (n > 0 && *s != 0) {
         int d = GsServerList_CStringSize(s, n);
-        if (d < 0) return 0;
-        n -= d; s += d;
+        if (d < 0) {
+            return 0;
+        }
+        n -= d;
+        s += d;
         d = GsServerList_CStringSize(s, n);
-        if (d < 0) return 0;
-        s += d; n -= d;
+        if (d < 0) {
+            return 0;
+        }
+        s += d;
+        n -= d;
     }
-    if (n == 0) return 0;
+    if (n == 0) {
+        return 0;
+    }
     return *s == 0 ? 1 : 0;
 }

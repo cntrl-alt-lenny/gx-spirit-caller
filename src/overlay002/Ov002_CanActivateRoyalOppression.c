@@ -8,8 +8,9 @@ extern int Card_IsNegationException12D3Or147E(int card);
 int Ov002_CanActivateRoyalOppression(Ov002Effect *a, Ov002Effect *b) {
     if (b) {
         if (!Card_IsNegationException12D3Or147E(b->id) && Ov002_IsSpecialSummonEffect(b)) {
-            if (gOv002_Duel.players[(a->player ^ a->swapPlayer) & 1].lifePoints > 800)
+            if (gOv002_Duel.players[(a->player ^ a->swapPlayer) & 1].lifePoints > 800) {
                 return 2;
+            }
         }
     } else {
         switch (a->event) {
@@ -21,8 +22,9 @@ int Ov002_CanActivateRoyalOppression(Ov002Effect *a, Ov002Effect *b) {
 
             unsigned int slot = a->eventSlot;
             if (gOv002_Duel.players[owner & 1].slots[slot].card.id) {
-                if (gOv002_Duel.players[(a->player ^ a->swapPlayer) & 1].lifePoints > 800)
+                if (gOv002_Duel.players[(a->player ^ a->swapPlayer) & 1].lifePoints > 800) {
                     return 2;
+                }
             }
             return 0;
         }

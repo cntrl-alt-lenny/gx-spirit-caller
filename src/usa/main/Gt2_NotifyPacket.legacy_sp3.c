@@ -9,18 +9,26 @@ int Gt2_NotifyPacket(Gt2Socket *socket, Gt2Connection *connection, int address, 
     if (socket == 0) {
         Assert_Fail(gGt2SocketAssertText, gGt2CallbackFileName, 0, 0x160);
     }
-    if (socket == 0) return 1;
+    if (socket == 0) {
+        return 1;
+    }
     callback = isSent ? socket->sentDatagram : socket->receivedDatagram;
-    if (callback == 0) return 1;
+    if (callback == 0) {
+        return 1;
+    }
     if (size == 0 || data == 0) {
         data = 0;
         size = 0;
     }
     socket->useCount++;
-    if (connection) connection->useCount++;
+    if (connection) {
+        connection->useCount++;
+    }
     callback(socket, connection, address, port, isReset, data, size);
     socket->useCount--;
-    if (connection) connection->useCount--;
+    if (connection) {
+        connection->useCount--;
+    }
     if (socket->isFreePending && socket->useCount == 0) {
         Gt2_FreeSocket(socket);
         return 0;

@@ -20,10 +20,11 @@ int Ov002_GetRawCardIdAt(int player, int area, int index) {
     }
     slot = area + index;
     if (slot > FIELD_SLOT) {
-        if (player == BATTLE.player && area == BATTLE.slot)
+        if (player == BATTLE.player && area == BATTLE.slot) {
             card = &gOv002_SavedBattleSlots[0].card;
-        else
+        } else {
             card = &gOv002_SavedTargetSlot.card;
+        }
         return card->id;
     }
     return DUEL.players[player & 1].slots[slot].card.id;

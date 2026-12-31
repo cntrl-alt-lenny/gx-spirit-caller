@@ -12,8 +12,9 @@ void Ov002_ListCardsForGravePolymerization(int player, int unused1, int unused2)
         Ov002CardWord *row;
         row = gOv002_Duel.players[side].grave;
         do {
-            if (Card_HasSameName(row->id, POLYMERIZATION))
+            if (Card_HasSameName(row->id, POLYMERIZATION)) {
                 Ov002_AddToCardList(player, GRAVE, i);
+            }
             i++;
             row++;
         } while (i < gOv002_Duel.players[side].graveCount);

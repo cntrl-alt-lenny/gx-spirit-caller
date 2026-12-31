@@ -14,10 +14,11 @@ void Ov002_ListCardsForActivatableGraveTraps(int player, int unusedCard, int unu
     Ov002CardWord *row;
     Ov002Player *base;
     count = 0;
-    if (EFFECTS.current != 0)
+    if (EFFECTS.current != 0) {
         previous = EFFECTS.effect - 1;
-    else
+    } else {
         previous = 0;
+    }
     i = 0;
     if (gOv002_Duel.players[player & 1].graveCount > i) {
         row = gOv002_Duel.players[player & 1].grave;

@@ -18,7 +18,9 @@ int Ov002_GetGraveEffectSides(Ov002Effect *effect)
         int pair = Ov002_GetTargetSlot(effect, i);
         u8 area = (u8)((u16)pair >> 8);
         u8 player = (u8)pair;
-        if (area == GRAVE) sides |= (effect->player != player) + 1;
+        if (area == GRAVE) {
+            sides |= (effect->player != player) + 1;
+        }
     }
     switch (effect->id) {
     case MONSTER_REBORN:
@@ -158,7 +160,9 @@ int Ov002_GetGraveEffectSides(Ov002Effect *effect)
         sides |= effect->targets[2] == 2;
         break;
     case 0x190a:
-        if (effect->category != 2 && Card_IsMonster(effect->value)) return OWN_GRAVE;
+        if (effect->category != 2 && Card_IsMonster(effect->value)) {
+            return OWN_GRAVE;
+        }
         break;
     }
     return sides;

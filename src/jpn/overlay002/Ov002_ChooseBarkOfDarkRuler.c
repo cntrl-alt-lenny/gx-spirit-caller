@@ -30,10 +30,16 @@ int Ov002_ChooseBarkOfDarkRuler(Ov002Effect *effect) {
         amount = stats.attack > stats.defense ? stats.attack : stats.defense;
         player = effect->player;
         limit = DUEL.players[player & 1].lifePoints - 1;
-        if (amount >= limit) amount = limit;
-        if (amount >= 0xffff) amount = 0xffff;
+        if (amount >= limit) {
+            amount = limit;
+        }
+        if (amount >= 0xffff) {
+            amount = 0xffff;
+        }
         hundreds = amount / 100;
-        if (hundreds >= 255) hundreds = 255;
+        if (hundreds >= 255) {
+            hundreds = 255;
+        }
         if (hundreds == 0) {
             effect->targets[2] = 0;
             return 1;

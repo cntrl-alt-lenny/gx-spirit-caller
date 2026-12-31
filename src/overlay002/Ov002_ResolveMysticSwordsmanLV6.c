@@ -8,7 +8,9 @@ int Ov002_ResolveMysticSwordsmanLV6(Ov002Effect *effect) {
     case 0x80: {
         Ov002Slot *slot = DUEL.players[BATTLE.other & 1].slots;
         slot += BATTLE.otherSlot;
-        if (slot->card.id == 0) return 0;
+        if (slot->card.id == 0) {
+            return 0;
+        }
         if (BATTLE.other != slot->card.player) {
             DUEL.dialogResult = 0;
         } else if (gOv002_PlayerTypes[effect->player] == 1) {

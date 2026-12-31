@@ -16,7 +16,9 @@ void DwcMatch_CancelMatch(void) {
         if (DWC_MATCH->peerCount != 0) {
             Gt2_CloseAllConnections(*DWC_MATCH->socket);
         } else {
-            if (DwcMatch_CheckCommandResult(DwcMatch_CancelPeerRequest(DWC_MATCH->profileIds[0])) != 0) return;
+            if (DwcMatch_CheckCommandResult(DwcMatch_CancelPeerRequest(DWC_MATCH->profileIds[0])) != 0) {
+                return;
+            }
         }
         DwcMatch_FinishCancellation();
         return;
@@ -26,9 +28,13 @@ void DwcMatch_CancelMatch(void) {
         DWC_MATCH->state == DWC_STATE_ACCEPT_NAT ||
         DWC_MATCH->state == DWC_STATE_ACCEPT_CONNECT) {
         if (DWC_MATCH->requestProfileId != 0) {
-            if (DwcMatch_CheckCommandResult(DwcMatch_CancelPeerRequest(DWC_MATCH->profileIds[0])) != 0) return;
+            if (DwcMatch_CheckCommandResult(DwcMatch_CancelPeerRequest(DWC_MATCH->profileIds[0])) != 0) {
+                return;
+            }
         }
-        if (DwcMatch_CheckCommandResult(DwcMatch_CancelPendingPlayer()) != 0) return;
+        if (DwcMatch_CheckCommandResult(DwcMatch_CancelPendingPlayer()) != 0) {
+            return;
+        }
     }
     if (DWC_MATCH->nat.cookie != 0) {
         GsNat_CancelNegotiation(DWC_MATCH->nat.cookie);

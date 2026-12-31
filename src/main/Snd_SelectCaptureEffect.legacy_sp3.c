@@ -16,8 +16,9 @@ void Snd_SelectCaptureEffect(int effect) {
     int irq;
 
     old = gSndCaptureEffect.effect;
-    if (effect == old)
+    if (effect == old) {
         return;
+    }
 
     if (old == SND_EFFECT_SURROUND) {
         SNDi_SetSurroundDecay(0);

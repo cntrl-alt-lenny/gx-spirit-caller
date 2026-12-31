@@ -5,7 +5,9 @@ int Ov002_CountFreeMonsterZonesUncapped(int player) {
     int i;
     int count = 0;
     for (i = 0; i < 5; i++) {
-        if (Ov002_IsZoneFreeIncludingBattle(player, i)) count++;
+        if (Ov002_IsZoneFreeIncludingBattle(player, i)) {
+            count++;
+        }
     }
     return count;
 }

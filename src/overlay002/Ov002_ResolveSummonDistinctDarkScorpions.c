@@ -39,7 +39,7 @@ int Ov002_ResolveSummonDistinctDarkScorpions(Ov002Effect *self) {
                     if (Ov002_GetUnusedDarkScorpionAction(self->player, HAND, i) != 0) {
                         if (gOv002_PlayerTypes[self->player] == 1) {
                             Ov002_AiPickTarget(self->player, self->id,
-                                    Ov002_GetUnusedDarkScorpionAction);
+                                               Ov002_GetUnusedDarkScorpionAction);
                         } else {
                             Ov002_StartKind7LocalSelection(Ov002_GetUnusedDarkScorpionAction);
                         }
@@ -59,14 +59,25 @@ int Ov002_ResolveSummonDistinctDarkScorpions(Ov002Effect *self) {
     case 0x7d: {
         Ov002Player *row = &gOv002_Duel.players[self->player & 1];
         switch (row->hand[EFFECTS.dieAttempt].id) {
-        case DARK_SCORPION_BURGLARS: self->targets[0] |= 1; break;
-        case CLIFF_THE_TRAP_REMOVER: self->targets[0] |= 2; break;
-        case DARK_SCORPION_CHICK_THE_YELLOW: self->targets[0] |= 4; break;
-        case DARK_SCORPION_GORG_THE_STRONG: self->targets[0] |= 8; break;
-        case DARK_SCORPION_MEANAE_THE_THORN: self->targets[0] |= 0x10; break;
+        case DARK_SCORPION_BURGLARS:
+            self->targets[0] |= 1;
+            break;
+        case CLIFF_THE_TRAP_REMOVER:
+            self->targets[0] |= 2;
+            break;
+        case DARK_SCORPION_CHICK_THE_YELLOW:
+            self->targets[0] |= 4;
+            break;
+        case DARK_SCORPION_GORG_THE_STRONG:
+            self->targets[0] |= 8;
+            break;
+        case DARK_SCORPION_MEANAE_THE_THORN:
+            self->targets[0] |= 0x10;
+            break;
         }
-        Ov002_StartSpecialSummonAskPosition(self->player, &gOv002_Duel.players[self->player &
-                1].hand[EFFECTS.dieAttempt], 1, 0);
+        Ov002_StartSpecialSummonAskPosition(
+                self->player, &gOv002_Duel.players[self->player & 1].hand[EFFECTS.dieAttempt], 1,
+                0);
         return 0x7f;
     }
     case 0x7c:

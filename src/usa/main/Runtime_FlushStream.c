@@ -1,11 +1,21 @@
 #include "../game/standard_file.h"
 
 int Runtime_FlushStream(StandardFile *p) {
-    if (p == 0) return Runtime_FlushAllStreams();
-    if (p->error != 0 || p->kind == 0) return -1;
-    if (p->access == 1) return 0;
-    if (p->action >= 3) p->action = 2;
-    if (p->action == 2) p->available = 0;
+    if (p == 0) {
+        return Runtime_FlushAllStreams();
+    }
+    if (p->error != 0 || p->kind == 0) {
+        return -1;
+    }
+    if (p->access == 1) {
+        return 0;
+    }
+    if (p->action >= 3) {
+        p->action = 2;
+    }
+    if (p->action == 2) {
+        p->available = 0;
+    }
     if (p->action != 1) {
         p->action = 0;
         return 0;

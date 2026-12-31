@@ -12,10 +12,16 @@ int Ov002_CanTargetSlot(Ov002Effect *effect, int player, int slot) {
     {
         char *base = (char *)&DUEL + row;
         char *cards = base + 0x30;
-        if (((Ov002CardWord *)(cards + offset))->id == 0) return 0;
+        if (((Ov002CardWord *)(cards + offset))->id == 0) {
+            return 0;
+        }
     }
-    if (ACTIVE(row, slot) == 0) return 1;
-    if (EFFECTS.recheckingSlot != 0) return 1;
+    if (ACTIVE(row, slot) == 0) {
+        return 1;
+    }
+    if (EFFECTS.recheckingSlot != 0) {
+        return 1;
+    }
     if (slot <= LAST_MONSTER_SLOT) {
         if (!((FLAGS(row, slot) >> 6) & 1)) {
             id = Ov002_GetSlotCardId(player, slot);
@@ -27,8 +33,12 @@ int Ov002_CanTargetSlot(Ov002Effect *effect, int player, int slot) {
             }
         }
         if (Ov002_GetSlotType(player, slot) == 1) { /* type 1: Dragon */
-            if (Ov002_CountActiveCards(LORD_OF_D) != 0) return 0;
-            if (Ov002_CountActiveCardsOf(1 - effect->player, 0x1879, -1) != 0) return 0;
+            if (Ov002_CountActiveCards(LORD_OF_D) != 0) {
+                return 0;
+            }
+            if (Ov002_CountActiveCardsOf(1 - effect->player, 0x1879, -1) != 0) {
+                return 0;
+            }
         }
         if (Ov002_CountActiveCardsOf(1 - effect->player, 0x17dc, -1) != 0) {
             id = Ov002_GetSlotCardId(player, slot);

@@ -15,22 +15,32 @@ int Ov002_PassesDirectAttackRestrictions(int player, int slot) {
         switch (Ov002_GetSlotCardId(player,slot)) {
         case ZOMBYRA_THE_DARK: return 0;
         case ASURA_PRIEST: case 0x1644: case ELEMENTAL_HERO_WILDEDGE: case CHIMERATECH_OVERDRAGON:
-            if ((gOv002_Duel.players[player & 1].slots[slot].flags >> 22) & 1) return 0;
-            if (Ov002_GetSlotEffectValue(player,slot,EFFECT_KEY_MULTI_ATTACK) != -1) return 0;
+            if ((gOv002_Duel.players[player & 1].slots[slot].flags >> 22) & 1) {
+                return 0;
+            }
+            if (Ov002_GetSlotEffectValue(player,slot,EFFECT_KEY_MULTI_ATTACK) != -1) {
+                return 0;
+            }
             break;
         case MANGA_RYU_RAN: case TOON_MERMAID: case TOON_SUMMONED_SKULL: case BLUE_EYES_TOON_DRAGON:
         case TOON_DARK_MAGICIAN_GIRL:
-            if (Ov002_HasFaceUpToon(1-player) != 0) return 0;
+            if (Ov002_HasFaceUpToon(1-player) != 0) {
+                return 0;
+            }
             break;
         case ULTIMATE_TYRANNO:
             if (gOv002_Duel.players[player & 1].slots[slot].counter != 0) {
-                if (Ov002_GetSlotEffectValue(player,slot,EFFECT_KEY_MULTI_ATTACK) == 1) return 0;
+                if (Ov002_GetSlotEffectValue(player,slot,EFFECT_KEY_MULTI_ATTACK) == 1) {
+                    return 0;
+                }
             }
             break;
         }
     }
     if (Ov002_SlotHasEffect(player,PLAYER_EFFECTS,DIFFUSION_WAVE_MOTION) != 0) {
-        if (Ov002_GetSlotEffectValue(1-player,PLAYER_EFFECTS,DIFFUSION_WAVE_MOTION) != -1) return 0;
+        if (Ov002_GetSlotEffectValue(1-player,PLAYER_EFFECTS,DIFFUSION_WAVE_MOTION) != -1) {
+            return 0;
+        }
     }
     if ((state & 2) <= 0) {
         int i;
@@ -39,12 +49,20 @@ int Ov002_PassesDirectAttackRestrictions(int player, int slot) {
         s = gOv002_Duel.players[other & 1].slots;
         for (i=0; i<=4; i++,s++) {
             if (s->card.id != 0) {
-                if (Ov002_SlotHasEffect(other,i,TAUNT) != 0) return 0;
+                if (Ov002_SlotHasEffect(other,i,TAUNT) != 0) {
+                    return 0;
+                }
             }
         }
     }
-    if (Ov002_SlotHasEffect(player,slot,MAGICAL_SCIENTIST) != 0) return 0;
-    if (Ov002_SlotHasEffect(player,slot,UNION_ATTACK) != 0) return 0;
-    if (Ov002_SlotHasEffect(player,PLAYER_EFFECTS,STAUNCH_DEFENDER) != 0) return 0;
+    if (Ov002_SlotHasEffect(player,slot,MAGICAL_SCIENTIST) != 0) {
+        return 0;
+    }
+    if (Ov002_SlotHasEffect(player,slot,UNION_ATTACK) != 0) {
+        return 0;
+    }
+    if (Ov002_SlotHasEffect(player,PLAYER_EFFECTS,STAUNCH_DEFENDER) != 0) {
+        return 0;
+    }
     return Ov002_SlotHasEffect(player,PLAYER_EFFECTS,FEATHER_SHOT) == 0;
 }

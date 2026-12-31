@@ -4,7 +4,9 @@
 #include "../game/buddy_service.h"
 int Gp_SetCallback(GpConnection **pp, int index, GpCallbackFunction callback, void *user) {
     GpConnection *p;
-    if (pp == 0 || (p = *pp) == 0) return 2;
+    if (pp == 0 || (p = *pp) == 0) {
+        return 2;
+    }
     if (index < 0 || index >= 6) {
         Gpi_SetErrorString(pp, gGpInvalidFunctionError);
         return 2;

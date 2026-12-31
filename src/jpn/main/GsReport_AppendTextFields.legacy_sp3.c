@@ -13,18 +13,25 @@ void GsReport_AppendTextFields(GsReport *report, GsReportBuffer *buffer, int kin
     char *name;
 
     list.count = 0;
-    if ((unsigned)(kind - 1) > 1) count = 1;
-    else count = report->getCount(kind, report->user);
+    if ((unsigned)(kind - 1) > 1) {
+        count = 1;
+    } else {
+        count = report->getCount(kind, report->user);
+    }
     report->listKeys(kind, &list, report->user);
     for (i = 0; i < list.count; i++) {
         name = gGsKeyNames[list.keys[i]];
-        if (!name) name = gGsReportUnknownName;
+        if (!name) {
+            name = gGsReportUnknownName;
+        }
         if (kind == REPORT_SERVER_KEYS) {
             GsReport_AppendString(buffer, name);
             buffer->data[buffer->len - 1] = '\\';
             old = buffer->len;
             report->writeServerValue(list.keys[i], buffer, report->user);
-            if (old == buffer->len) GsReport_AppendString(buffer, gGsReportEmptyValue);
+            if (old == buffer->len) {
+                GsReport_AppendString(buffer, gGsReportEmptyValue);
+            }
             buffer->data[buffer->len - 1] = '\\';
         } else {
             for (j = 0; j < count; j++) {
@@ -37,7 +44,9 @@ void GsReport_AppendTextFields(GsReport *report, GsReportBuffer *buffer, int kin
                 } else if (kind == REPORT_TEAM_KEYS) {
                     report->writeTeamValue(list.keys[i], j, buffer, report->user);
                 }
-                if (old == buffer->len) GsReport_AppendString(buffer, gGsReportEmptyValue);
+                if (old == buffer->len) {
+                    GsReport_AppendString(buffer, gGsReportEmptyValue);
+                }
                 buffer->data[buffer->len - 1] = '\\';
             }
         }

@@ -22,8 +22,8 @@
 
 /* SharedState.version, by the last letter of the game code. */
 enum { GAME_JAPANESE, GAME_USA, GAME_EUROPEAN };
-#define HEADER_REGION 0xf               /* offset of that letter in the cartridge header */
-#define POWER_GRAPHICS 0x20e            /* of POWCNT1: both 2D engines and the 3D engine */
+#define HEADER_REGION 0xf    /* offset of that letter in the cartridge header */
+#define POWER_GRAPHICS 0x20e /* of POWCNT1: both 2D engines and the 3D engine */
 
 extern void func_0208c840(void);
 extern void FS_Init(u32 dmaChannel);
@@ -59,16 +59,22 @@ void Main_Init(void) {
     Task_SetRemovalCallback(Memory_FreeBlockIrqOff);
     Scene_SetFunction(Scene_Run);
     switch (((unsigned char *)Cartridge_GetHeaderCopy())[HEADER_REGION]) {
-    case 'J': gMainThread.shared.version = GAME_JAPANESE; break;
-    case 'E': gMainThread.shared.version = GAME_USA; break;
-    case 'P': gMainThread.shared.version = GAME_EUROPEAN; break;
+    case 'J':
+        gMainThread.shared.version = GAME_JAPANESE;
+        break;
+    case 'E':
+        gMainThread.shared.version = GAME_USA;
+        break;
+    case 'P':
+        gMainThread.shared.version = GAME_EUROPEAN;
+        break;
     }
     Save_Init();
     REG_POWCNT1 = (REG_POWCNT1 & ~POWER_GRAPHICS) | POWER_GRAPHICS;
     GX_SetBankForLCDC(VRAM_ALL_BANKS);
     MIi_CpuClearFast(0, ALL_VRAM, ALL_VRAM_SIZE);
     GX_DisableBankForLCDC();
-    G3d_InstallCommandBuffer(&gG3dCommandBuffer.count);
+    G3d_InstallCommandBuffer(&gG3dCommandBuffer);
     GX_VBlankIntr(1);
     Os_WaitForVBlank();
     if (Save_WasDamaged()) {

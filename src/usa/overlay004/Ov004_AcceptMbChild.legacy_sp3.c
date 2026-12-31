@@ -5,7 +5,9 @@
 void Ov004_AcceptMbChild(u16 id) {
     u16 mask;
     int irq;
-    if (Mb_RequestChildAction(id, 1)) return;
+    if (Mb_RequestChildAction(id, 1)) {
+        return;
+    }
     mask = ~(1 << id);
     irq = OS_DisableIrq();
     gOv004_MbWork->status.connected &= mask;

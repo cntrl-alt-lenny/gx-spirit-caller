@@ -29,7 +29,9 @@ int DwcMatch_DropUnselectedPeers(int mask) {
     DWC_MATCH->closeState = 2;
     for (i = 0; i < otherCount; i++) {
         int playerId = DwcMatch_FindPlayerId(others[i], 0);
-        if (playerId != 0xff) Dwc_ClosePlayerConnection(playerId);
+        if (playerId != 0xff) {
+            Dwc_ClosePlayerConnection(playerId);
+        }
     }
     DWC_MATCH->closeState = 0;
     return 1;

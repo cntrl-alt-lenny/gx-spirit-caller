@@ -16,7 +16,9 @@ int Ov002_ResolveJudgmentOfAnubis(Ov002Effect *effect, Ov002Effect *previous, in
         Ov002_ResolveNegateAndDestroyEffect(effect, previous);
         return 0x7f;
     case 0x7f:
-        if (Ov002_CountSlotsWhere(effect, Ov002_FitsSlotOpposingFaceUpGroupEffect) == 0) return 0;
+        if (Ov002_CountSlotsWhere(effect, Ov002_FitsSlotOpposingFaceUpGroupEffect) == 0) {
+            return 0;
+        }
         if (gOv002_PlayerTypes[effect->player] == 1) {
             DUEL.dialogResult = 1;
         } else {
@@ -24,12 +26,16 @@ int Ov002_ResolveJudgmentOfAnubis(Ov002Effect *effect, Ov002Effect *previous, in
         }
         return 0x7e;
     case 0x7e:
-        if (DUEL.dialogResult == 0) return 0;
+        if (DUEL.dialogResult == 0) {
+            return 0;
+        }
         Ov002_StartKind10SlotSelection(effect->player, effect->id,
                 Ov002_FitsSlotOpposingFaceUpGroupEffect);
         return 0x7d;
     case 0x7d:
-        if (Ov002_IsTargetPicked() == 0) return 0x7f;
+        if (Ov002_IsTargetPicked() == 0) {
+            return 0x7f;
+        }
         player = DUEL.selectedPlayer;
         area = DUEL.selectedArea;
         index = DUEL.selectedIndex;

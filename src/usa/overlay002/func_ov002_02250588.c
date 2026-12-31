@@ -8,12 +8,14 @@ extern int Card_IsInSet1837_1913_1962_19BF(int card);
 void Ov002_ListCardsForCard6514(int player, int unused1, int unused2)
 {
     u32 i = 0;
-    if (gOv002_Duel.players[player & 1].deckCount <= i)
+    if (gOv002_Duel.players[player & 1].deckCount <= i) {
         return;
+    }
     do {
         int id = gOv002_Duel.players[player & 1].deck[i].id;
-        if (Card_IsInSet1837_1913_1962_19BF(id) && Ov002_CanSpecialSummonCard(player, id))
+        if (Card_IsInSet1837_1913_1962_19BF(id) && Ov002_CanSpecialSummonCard(player, id)) {
             Ov002_AddToCardList(player, DECK, i);
+        }
         i++;
     } while (i < gOv002_Duel.players[player & 1].deckCount);
 }

@@ -9,7 +9,9 @@ int Ov002_FindSlotByCopy(int copy) {
         Ov002Slot *slots = DUEL.players[player & 1].slots;
         int slot;
         for (slot = 0; slot <= FIELD_SLOT; slot++) {
-            if (slots[slot].card.id == 0) continue;
+            if (slots[slot].card.id == 0) {
+                continue;
+            }
             if (COPY(slots[slot].card) == copy) {
                 return (u16)((u8)player | ((u8)slot << 8));
             }

@@ -29,16 +29,22 @@ int Gt2_ConnectToPeer(Gt2Socket *socket, Gt2Connection **out, char *endpoint, ch
         return result;
     }
     if (!wait) {
-        if (out) *out = connection;
+        if (out) {
+            *out = connection;
+        }
         return GT2_SUCCESS;
     }
     connection->useCount++;
     do {
         Gt2_UpdateSocket(socket);
         isDone = connection->state >= GT2_STATE_CONNECTED;
-        if (!isDone) Gs_Sleep(1);
+        if (!isDone) {
+            Gs_Sleep(1);
+        }
     } while (!isDone);
     connection->useCount--;
-    if (connection->state == GT2_STATE_CONNECTED) *out = connection;
+    if (connection->state == GT2_STATE_CONNECTED) {
+        *out = connection;
+    }
     return connection->connectResult;
 }

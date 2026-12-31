@@ -8,14 +8,20 @@ void Sound_FadeStreamPan(SoundStreamPlayer *outer, int target, unsigned short fr
     int target_q24_8;
     int step;
 
-    if (outer == 0) return;
+    if (outer == 0) {
+        return;
+    }
 
     target_q24_8 = target << 8;
     outer->pan.target = target_q24_8;
     outer->pan.frames = frames;
-    if (frames == 0) return;
+    if (frames == 0) {
+        return;
+    }
 
     step = Div(target_q24_8 - outer->pan.current, frames);
-    if (step == 0) step = 1;
+    if (step == 0) {
+        step = 1;
+    }
     outer->pan.step = step;
 }

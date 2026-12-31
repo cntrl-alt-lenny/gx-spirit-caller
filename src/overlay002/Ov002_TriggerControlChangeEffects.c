@@ -19,10 +19,12 @@ void Ov002_TriggerControlChangeEffects(int from, int to) {
     int cardId;
     Ov002Slot *entry;
 
-    if (player == newPlayer)
+    if (player == newPlayer) {
         return;
-    if (DUEL.players[player & 1].slots[slot].active == 0)
+    }
+    if (DUEL.players[player & 1].slots[slot].active == 0) {
         return;
+    }
     link = DUEL.players[player & 1].slots[slot].chain;
     while (link != 0) {
         int source = gOv002_Duel_EffectNodes[link].sourceBits;
@@ -40,16 +42,20 @@ void Ov002_TriggerControlChangeEffects(int from, int to) {
         }
     }
     cardId = Ov002_GetSlotCardId(player, slot);
-    if (cardId != AMEBA && cardId != 0x11c9)
+    if (cardId != AMEBA && cardId != 0x11c9) {
         return;
-    if (newSlot >= MONSTER_SLOTS)
+    }
+    if (newSlot >= MONSTER_SLOTS) {
         return;
-    if (DUEL.players[player & 1].slots[slot].counter != 0)
+    }
+    if (DUEL.players[player & 1].slots[slot].counter != 0) {
         return;
+    }
     entry = &DUEL.players[player & 1].slots[slot];
     cardId = Ov002_GetSlotCardId(player, slot);
     if (Ov002_TryTriggerEffect(SLOT_TRIGGER(newPlayer, newSlot, cardId),
-                (u16)(entry->card.player + (entry->card.index << 1)), 0) == 0)
+                               (u16)(entry->card.player + (entry->card.index << 1)), 0) == 0) {
         return;
+    }
     Ov002_QueueSetSlotCounter(newPlayer, newSlot, 1);
 }

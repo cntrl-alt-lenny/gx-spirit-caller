@@ -5,6 +5,8 @@
 void Wifi_OnDataSent(int size, int playerId) {
     WifiSession *session = Wifi_GetSession();
 
-    if (session->sendCallback == 0) return;
+    if (session->sendCallback == 0) {
+        return;
+    }
     session->sendCallback(size, playerId);
 }

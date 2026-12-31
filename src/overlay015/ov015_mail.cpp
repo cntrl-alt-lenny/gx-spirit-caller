@@ -24,13 +24,13 @@ extern "C" {
 
 /* A message in the saved game. */
 struct Mail {
-    u16 message : 8;                /* its row in the files */
-    u16 group : 8;                  /* always 0 */
-    u16 unk2;                       /* likely the day it came, from SysWork_GetDay */
-    u16 isNew : 1;                  /* until Mail_ClearDayMarks clears it for all of them */
+    u16 message : 8; /* its row in the files */
+    u16 group : 8;   /* always 0 */
+    u16 unk2;        /* likely the day it came, from SysWork_GetDay */
+    u16 isNew : 1;   /* until Mail_ClearDayMarks clears it for all of them */
     u16 opened : 1;
     u16 listed : 1;
-    u16 sender : 7;                 /* a duelist, 0 for nobody */
+    u16 sender : 7; /* a duelist, 0 for nobody */
     u16 : 6;
 };
 
@@ -41,19 +41,23 @@ struct MailIndex {
 };
 
 /* The open message as a picture with 256 colours. */
-#define TEXT_WIDTH 26               /* tiles */
+#define TEXT_WIDTH 26 /* tiles */
 #define TILE_SIZE_256 64
 struct MessagePicture {
-    u16 width, height;              /* tiles */
-    short rows[MAP_COLUMNS];        /* which row of the picture each row of the map holds */
-    short y, oldY;                  /* how far it is scrolled, in pixels */
-    u16 speed, heldFrames;          /* of scrolling with the keys */
+    u16 width, height;       /* tiles */
+    short rows[MAP_COLUMNS]; /* which row of the picture each row of the map holds */
+    short y, oldY;           /* how far it is scrolled, in pixels */
+    u16 speed, heldFrames;   /* of scrolling with the keys */
     char *tiles;
 };
 
 /* The two pages come and go in turn. */
 enum {
-    PAGE_LIST_COMES = 1, PAGE_LIST, PAGE_LIST_GOES, PAGE_MESSAGE_COMES, PAGE_MESSAGE,
+    PAGE_LIST_COMES = 1,
+    PAGE_LIST,
+    PAGE_LIST_GOES,
+    PAGE_MESSAGE_COMES,
+    PAGE_MESSAGE,
     PAGE_MESSAGE_GOES
 };
 /* Icons of a row: numbers in MailScreen.iconCells. */
@@ -62,34 +66,34 @@ enum { ICON_NEW, ICON_OPENED, ICON_CLOSED, ICONS };
 
 struct MailScreen {
     int page;
-    int chosen;                     /* the message under the cursor; only written after a touch */
+    int chosen; /* the message under the cursor; only written after a touch */
     int fadeLength, fade;
-    SpriteList spriteLists[2];      /* 0x010: upper and lower screen */
-    RangeScrollBar *bar;            /* 0x848 */
-    int listScroll;                 /* while a message is open */
-    TouchButton button;             /* 0x850 */
+    SpriteList spriteLists[2]; /* 0x010: upper and lower screen */
+    RangeScrollBar *bar;       /* 0x848 */
+    int listScroll;            /* while a message is open */
+    TouchButton button;        /* 0x850 */
     Tree *tree;
     TreeList *list;
-    TreeFile *file;                 /* 0 when there are no messages */
-    Cursor cursor;                  /* 0x880 */
+    TreeFile *file; /* 0 when there are no messages */
+    Cursor cursor;  /* 0x880 */
     char unk8f8[0x58];
-    AnimationControl control;       /* 0x950: set up, but not used */
+    AnimationControl control; /* 0x950: set up, but not used */
     void *animationFile, *cellFile;
-    AnimationBank *animationBank;   /* 0x984 */
+    AnimationBank *animationBank; /* 0x984 */
     CellBank *cellBank;
     void *iconCells[ICONS];
-    CellAnimation newIcon;          /* 0x998: "NEW" flashes */
-    MessagePicture picture;         /* 0x9ec */
-    CardFiles gameText;               /* 0xa3c: the first word is the language */
-    MailIndex *index;               /* 0xa78 */
+    CellAnimation newIcon;  /* 0x998: "NEW" flashes */
+    MessagePicture picture; /* 0x9ec */
+    CardFiles gameText;     /* 0xa3c: the first word is the language */
+    MailIndex *index;       /* 0xa78 */
     char *subjects;
     int unka80;
     u32 redraw : 1;
-    u32 findCursor : 1;             /* puts the cursor on the chosen message; never set */
-    u32 back : 1;                   /* the button or B */
-    u32 next : 1;                   /* A or a touch, or the end of a fade */
+    u32 findCursor : 1; /* puts the cursor on the chosen message; never set */
+    u32 back : 1;       /* the button or B */
+    u32 next : 1;       /* A or a touch, or the end of a fade */
     u32 : 28;
-};                                  /* 0xa88 bytes */
+}; /* 0xa88 bytes */
 
 /* The entry of the screen in the list of destructors. It comes first, and mwccarm reaches the
  * screen through it. */
@@ -109,7 +113,7 @@ enum { TEXT_NO_MAIL = 0x6ff };
 
 #define SCREEN_FADE FRAMES(20)
 #define PAGE_FADE FRAMES(16)
-#define FULL_WEIGHT 31              /* of a layer that is mixed with others */
+#define FULL_WEIGHT 31 /* of a layer that is mixed with others */
 
 #define SET_PLANES(reg, planes) (reg) = ((reg) & ~PLANES_MASK) | PLANES(planes)
 
@@ -117,18 +121,18 @@ extern "C" {
 #include "game/display_sort.h"
 #include "game/ov015_strings.h"
 
-void *Memory_AllocForGroup(int size, int alignment, int group);      /* allocates */
+void *Memory_AllocForGroup(int size, int alignment, int group); /* allocates */
 char *STD_SearchString(char *text, const char *pattern);
 /* An open file of game/file_system.h, which cannot be included here. */
 #include "game/fs_file.h"
-int File_Read(FsFile *file, void *dst, int length);      /* reads from a file */
-Mail *Mail_Get(int index);                             /* message 0 is the newest one */
-char *Duelist_GetShortName(int duelist);                           /* the first name */
+int File_Read(FsFile *file, void *dst, int length); /* reads from a file */
+Mail *Mail_Get(int index);                          /* message 0 is the newest one */
+char *Duelist_GetShortName(int duelist);            /* the first name */
 /* The first only finds out where a text ends, for Text_GetEndPoint; the second draws it into tiles
  * with 256 colours. */
 void Text_Measure(TextState *text, char *string, int x, int y, int size);
 void Text_Draw8bpp(TextState *text, char *string, char *tiles, int x, int y, int size);
-void Vram_BeginSubBgPaletteLoad(void);           /* before and after GXS_LoadBGExtPltt */
+void Vram_BeginSubBgPaletteLoad(void); /* before and after GXS_LoadBGExtPltt */
 void Vram_EndSubBgPaletteLoad(void);
 
 void Ov015_GetMailPath(char *path, int file);
@@ -183,9 +187,9 @@ static inline BgControl getSubBg0Control(void) {
 }
 
 static inline void setSubBg0Control(ScreenSize size, ColorMode color, ScreenBase screen,
-    CharBase chars, ExtPalette ext) {
-    REG_DB_BG0CNT = (u16)((REG_DB_BG0CNT & BGCNT_KEEP) | (size << 14) | (color << 7)
-        | (screen << 8) | (chars << 2) | (ext << 13));
+                                    CharBase chars, ExtPalette ext) {
+    REG_DB_BG0CNT = (u16)((REG_DB_BG0CNT & BGCNT_KEEP) | (size << 14) | (color << 7) |
+                          (screen << 8) | (chars << 2) | (ext << 13));
 }
 
 static inline void setSubBg0Offset(int x, int y) {
@@ -201,27 +205,40 @@ static inline void setScreenOffset(int offset) {
     REG_DISPCNT = (REG_DISPCNT & ~0x38000000) | (offset << 27);
 }
 
-struct ButtonCells { u16 ids[2]; };
-struct LanguageValues { u16 values[LANGUAGES]; };
-struct BarCells { u16 ids[BAR_CELLS]; };
-struct TextColours { u16 colours[8]; char pad[16]; };
+struct ButtonCells {
+    u16 ids[2];
+};
+struct LanguageValues {
+    u16 values[LANGUAGES];
+};
+struct BarCells {
+    u16 ids[BAR_CELLS];
+};
+struct TextColours {
+    u16 colours[8];
+    char pad[16];
+};
 
 /* The constants of the file; mwccarm sorts them by size. The numbers of cells and animations are
  * those of /DataRoom/parts. */
-static const ButtonCells gOv015_ButtonCells = { { 0, 1 } };
-static const Area cursorArea = { 7, LIST_TOP, 224, LIST_BOTTOM };
-static const TileArea wholeScreen = { 0, 0, 32, 24 };
-static const TileArea titleArea = { 0, 1, 28, 2 };
-static const Area listArea = { LIST_LEFT, LIST_TOP, 220, LIST_BOTTOM };
-static const LanguageValues iconSpacing = { { 20, 20, 19, 20, 24, 24 } };
-static const BarCells barCells = { { 2, 3, 4, 5, 6, 7 } };
+static const ButtonCells gOv015_ButtonCells = {{0, 1}};
+static const Area cursorArea = {7, LIST_TOP, 224, LIST_BOTTOM};
+static const TileArea wholeScreen = {0, 0, 32, 24};
+static const TileArea titleArea = {0, 1, 28, 2};
+static const Area listArea = {LIST_LEFT, LIST_TOP, 220, LIST_BOTTOM};
+static const LanguageValues iconSpacing = {{20, 20, 19, 20, 24, 24}};
+static const BarCells barCells = {{2, 3, 4, 5, 6, 7}};
 /* Grey, blue, red, magenta, green, cyan, yellow and white. */
 static const TextColours gOv015_TextColours = {
-    { 0x4210, 0x7c00, 0x001f, 0x7c1f, 0x03e0, 0x7fe0, 0x03ff, 0x7fff }
-};
+        {0x4210, 0x7c00, 0x001f, 0x7c1f, 0x03e0, 0x7fe0, 0x03ff, 0x7fff}};
 /* The animation "NEW" in each language, and the cells of an open and a closed letter. */
 static const u16 gOv015_ListIcons[LANGUAGES][ICONS] = {
-    { 1, 50, 49 }, { 1, 50, 49 }, { 2, 50, 49 }, { 3, 50, 49 }, { 4, 50, 49 }, { 5, 50, 49 },
+        {1, 50, 49},
+        {1, 50, 49},
+        {2, 50, 49},
+        {3, 50, 49},
+        {4, 50, 49},
+        {5, 50, 49},
 };
 /* The letter of each language in the names of the files. */
 static const char gOv015_LanguageLetters[8] = "JEGFIS";
@@ -378,8 +395,8 @@ void Ov015_OpenMail(int id, char **tiles) {
         Ov015_ClearTiles(SUB_BG0, 0, 0x800);
         control.colorMode = COLOR_256;
         setSubBg0Control((ScreenSize)control.screenSize, (ColorMode)control.colorMode,
-            (ScreenBase)control.screenBase, (CharBase)control.charBase,
-            (ExtPalette)control.extPalette);
+                         (ScreenBase)control.screenBase, (CharBase)control.charBase,
+                         (ExtPalette)control.extPalette);
     }
     setSubBg0Offset(0, -LIST_TOP);
 
@@ -491,8 +508,8 @@ void Ov015_CloseMail(char **tiles) {
     }
     control.colorMode = COLOR_16;
     setSubBg0Control((ScreenSize)control.screenSize, (ColorMode)control.colorMode,
-        (ScreenBase)control.screenBase, (CharBase)control.charBase,
-        (ExtPalette)control.extPalette);
+                     (ScreenBase)control.screenBase, (CharBase)control.charBase,
+                     (ExtPalette)control.extPalette);
     screen->redraw = 1;
     Ov005_ReadTreeRows(screen->list);
 }
@@ -713,8 +730,8 @@ int Ov015_UpdateMessage(SpriteManager *manager, Sprite **out) {
                 tiles = screen->picture.tiles;
                 vram = (char *)Vram_GetSubBg0TileBase();
                 Copy32(tiles + (screen->picture.width * ROW << 6),
-                    vram + ((screen->picture.width * (ROW & 31) << 6) + TILE_SIZE_256),
-                    screen->picture.width << 6);
+                       vram + ((screen->picture.width * (ROW & 31) << 6) + TILE_SIZE_256),
+                       screen->picture.width << 6);
                 screen->picture.rows[slot] = ROW;
             }
             if (++i >= ROWS_ON_SCREEN) {
@@ -787,7 +804,7 @@ int Ov015_FadeLayerOut(int time) {
         int weight = screen->fade * FULL_WEIGHT / screen->fadeLength;
 
         G2x_SetBlendAlpha_(&REG_DB_BLDCNT, PLANE_BG0 | PLANE_OBJ, PLANE_BG3, weight,
-            FULL_WEIGHT - weight);
+                           FULL_WEIGHT - weight);
     }
     if (screen->fade == 0) {
         screen->fadeLength = 0;
@@ -808,8 +825,8 @@ int Ov015_FadeLayerIn(int time) {
     {
         int weight = screen->fade * FULL_WEIGHT / screen->fadeLength;
 
-        G2x_SetBlendAlpha_(&REG_DB_BLDCNT, PLANE_BG0 | PLANE_OBJ, PLANE_BG3,
-            FULL_WEIGHT - weight, weight);
+        G2x_SetBlendAlpha_(&REG_DB_BLDCNT, PLANE_BG0 | PLANE_OBJ, PLANE_BG3, FULL_WEIGHT - weight,
+                           weight);
     }
     if (screen->fade != 0) {
         return 0;
@@ -905,22 +922,23 @@ int Ov015_LoadMailGraphics(void) {
 
     Ov015_LoadSpriteGraphics(VRAM_2D_SUB, 0, 0);
     Ov015_LoadSpriteBanks(&gOv015_MailScreen.animationFile, &gOv015_MailScreen.cellFile,
-        &gOv015_MailScreen.animationBank, &gOv015_MailScreen.cellBank);
+                          &gOv015_MailScreen.animationBank, &gOv015_MailScreen.cellBank);
     if (gOv015_MailScreen.file != 0) {
         for (i = 0; i < ICONS; i++) {
             switch (i) {
             case ICON_NEW:
-                NNS_G2dInitCellAnimation(&screen->newIcon,
-                    NNS_G2dGetAnimSequenceByIdx(screen->animationBank,
-                        gOv015_ListIcons[gSave.language][i]),
-                    screen->cellBank);
+                NNS_G2dInitCellAnimation(
+                        &screen->newIcon,
+                        NNS_G2dGetAnimSequenceByIdx(screen->animationBank,
+                                                    gOv015_ListIcons[gSave.language][i]),
+                        screen->cellBank);
                 NNS_G2dSetCellAnimationSpeed(&screen->newIcon, FX(1));
                 screen->newIcon.control.active = 1;
                 screen->iconCells[i] = screen->newIcon.cell;
                 break;
             default:
                 screen->iconCells[i] = NNS_G2dGetCellDataByIdx(screen->cellBank,
-                    gOv015_ListIcons[gSave.language][i]);
+                                                               gOv015_ListIcons[gSave.language][i]);
                 break;
             }
         }
@@ -928,7 +946,7 @@ int Ov015_LoadMailGraphics(void) {
             LanguageValues spacing = iconSpacing;
 
             Ov005_SetTreeListIcons(screen->list, ICONS_PER_ROW, screen->iconCells,
-                screen->animationBank, screen->cellBank);
+                                   screen->animationBank, screen->cellBank);
             screen->list->iconSpacing = spacing.values[gSave.language];
         }
     }
@@ -974,10 +992,10 @@ int Ov015_LoadMailGraphics(void) {
     /* The same picture on two layers: BG2 covers what the list has outside its window. */
     Ov015_LoadBackground(SUB_BG2, 1, BG_FILE_NORMAL);
     Ov015_LoadBackground(SUB_BG3, 1, BG_FILE_NORMAL);
-    REG_DB_WININ = (REG_DB_WININ & ~0x3f)
-        | (PLANE_BG0 | PLANE_BG1 | PLANE_BG3 | PLANE_OBJ | WINDOW_EFFECTS);
-    REG_DB_WINOUT = (REG_DB_WINOUT & ~0x3f)
-        | (PLANE_BG0 | PLANE_BG1 | PLANE_BG2 | PLANE_BG3 | PLANE_OBJ);
+    REG_DB_WININ = (REG_DB_WININ & ~0x3f) |
+                   (PLANE_BG0 | PLANE_BG1 | PLANE_BG3 | PLANE_OBJ | WINDOW_EFFECTS);
+    REG_DB_WINOUT =
+            (REG_DB_WINOUT & ~0x3f) | (PLANE_BG0 | PLANE_BG1 | PLANE_BG2 | PLANE_BG3 | PLANE_OBJ);
     REG_DB_WIN0H = WINDOW_LIMITS(4, BAR_X);
     REG_DB_WIN0V = WINDOW_LIMITS(LIST_TOP, LIST_BOTTOM);
     REG_DB_DISPCNT = (REG_DB_DISPCNT & ~WINDOWS_MASK) | WINDOW_0_ON;
@@ -1015,7 +1033,7 @@ int Ov015_FadeMailIn(void) {
     MailScreen *screen = &gOv015_MailScreen;
     int done = 0;
     Sprite *out;
-    int counts[2] = { 0, 0 };
+    int counts[2] = {0, 0};
     int i;
     int brightness;
 
@@ -1023,14 +1041,14 @@ int Ov015_FadeMailIn(void) {
         NNS_G2dApplyOamManagerToHW(&gOv015_MailScreen.spriteLists[i].manager);
         NNS_G2dResetOamManagerBuffer(&gOv015_MailScreen.spriteLists[i].manager);
     }
-    out = screen->spriteLists[0].sprites;   /* no use, but the function needs it to match */
+    out = screen->spriteLists[0].sprites; /* no use, but the function needs it to match */
     out = screen->spriteLists[1].sprites;
     counts[1] += Ov015_UpdateList(&screen->spriteLists[1].manager, &out);
     counts[1] += Ov015_UpdateButton(&screen->button, &screen->spriteLists[1].manager, &out);
     for (i = 0; i < 2; i++) {
         if (counts[i] > 0) {
             NNS_G2dEntryOamManagerOam(&screen->spriteLists[i].manager,
-                screen->spriteLists[i].sprites, (u16)counts[i]);
+                                      screen->spriteLists[i].sprites, (u16)counts[i]);
         }
     }
     SET_PLANES(REG_DISPCNT, PLANE_BG3 | PLANE_OBJ);
@@ -1067,13 +1085,13 @@ int Ov015_UpdateMail(void) {
     int nextPage = gOv015_MailScreen.page;
     int i;
     Sprite *out;
-    int counts[2] = { 0, 0 };
+    int counts[2] = {0, 0};
 
     for (i = 0; i < 2; i++) {
         NNS_G2dApplyOamManagerToHW(&gOv015_MailScreen.spriteLists[i].manager);
         NNS_G2dResetOamManagerBuffer(&gOv015_MailScreen.spriteLists[i].manager);
     }
-    out = screen->spriteLists[0].sprites;   /* no use, but the function needs it to match */
+    out = screen->spriteLists[0].sprites; /* no use, but the function needs it to match */
     out = screen->spriteLists[1].sprites;
     switch (screen->page) {
     case PAGE_LIST:
@@ -1129,7 +1147,7 @@ int Ov015_UpdateMail(void) {
     for (i = 0; i < 2; i++) {
         if (counts[i] > 0) {
             NNS_G2dEntryOamManagerOam(&screen->spriteLists[i].manager,
-                screen->spriteLists[i].sprites, (u16)counts[i]);
+                                      screen->spriteLists[i].sprites, (u16)counts[i]);
         }
     }
 
@@ -1211,7 +1229,7 @@ int Ov015_FadeMailOut(void) {
     MailScreen *screen = &gOv015_MailScreen;
     int done = 0;
     Sprite *out;
-    int counts[2] = { 0, 0 };
+    int counts[2] = {0, 0};
     int i;
     int brightness;
 
@@ -1219,14 +1237,14 @@ int Ov015_FadeMailOut(void) {
         NNS_G2dApplyOamManagerToHW(&gOv015_MailScreen.spriteLists[i].manager);
         NNS_G2dResetOamManagerBuffer(&gOv015_MailScreen.spriteLists[i].manager);
     }
-    out = screen->spriteLists[0].sprites;   /* no use, but the function needs it to match */
+    out = screen->spriteLists[0].sprites; /* no use, but the function needs it to match */
     out = screen->spriteLists[1].sprites;
     counts[1] += Ov015_UpdateList(&screen->spriteLists[1].manager, &out);
     counts[1] += Ov015_UpdateButton(&screen->button, &screen->spriteLists[1].manager, &out);
     for (i = 0; i < 2; i++) {
         if (counts[i] > 0) {
             NNS_G2dEntryOamManagerOam(&screen->spriteLists[i].manager,
-                screen->spriteLists[i].sprites, (u16)counts[i]);
+                                      screen->spriteLists[i].sprites, (u16)counts[i]);
         }
     }
     screen->fade -= ONE_FRAME;
@@ -1300,7 +1318,7 @@ void __sinit_ov015_021b5b40(void) {
     Ov015_ConstructButton(&gOv015_MailScreen.button);
     Ov015_ConstructCursor(&gOv015_MailScreen.cursor);
     __register_global_object(&gOv015_MailScreen, (void (*)(void *))Ov015_DestructMailScreen,
-        &gOv015_MailScreenDestructor);
+                             &gOv015_MailScreenDestructor);
 }
 
 #pragma section INIT end

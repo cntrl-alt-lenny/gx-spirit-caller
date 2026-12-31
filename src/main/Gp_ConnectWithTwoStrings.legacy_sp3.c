@@ -11,9 +11,15 @@ typedef union {
 int Gp_ConnectWithTwoStrings(GpConnection **connection, char *authToken, char *tokenPassword,
                              int firewall, int wait, GpLoginCallback callback, void *user) {
     GpConnection *c;
-    if (connection == 0 || (c = *connection) == 0) return GP_INVALID_CALL;
-    if (authToken == 0 || *authToken == 0) return GP_INVALID_CALL;
-    if (tokenPassword == 0 || *tokenPassword == 0) return GP_INVALID_CALL;
+    if (connection == 0 || (c = *connection) == 0) {
+        return GP_INVALID_CALL;
+    }
+    if (authToken == 0 || *authToken == 0) {
+        return GP_INVALID_CALL;
+    }
+    if (tokenPassword == 0 || *tokenPassword == 0) {
+        return GP_INVALID_CALL;
+    }
     if (callback == 0) {
         Gpi_SetErrorString(connection, gGpNoCallbackError);
         return GP_INVALID_CALL;

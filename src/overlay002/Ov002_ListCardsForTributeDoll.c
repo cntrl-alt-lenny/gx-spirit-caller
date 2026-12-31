@@ -11,7 +11,11 @@ void Ov002_ListCardsForTributeDoll(int player, int unused, int index) {
     Ov002CardWord *card = &gOv002_Duel.players[player & 1].hand[index];
     int id = card->id;
 
-    if (Ov002_GetHandCardLevel(player, card->index * 2 + card->player) != 7) return;
-    if (Ov002_CanSpecialSummonCard(player, id) == 0) return;
+    if (Ov002_GetHandCardLevel(player, card->index * 2 + card->player) != 7) {
+        return;
+    }
+    if (Ov002_CanSpecialSummonCard(player, id) == 0) {
+        return;
+    }
     Ov002_AddToCardList(player, HAND, index);
 }

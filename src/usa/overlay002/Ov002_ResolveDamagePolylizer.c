@@ -11,11 +11,13 @@ int Ov002_ResolveDamagePolylizer(Ov002Effect *self, Ov002Effect *other) {
     other->effectNegated = other->activationNegated;
     other->sendToGrave = other->effectNegated;
     w = &gOv002_Duel.players[other->player & 1].slots[other->slot].card;
-    if (w->player + (w->index << 1) == other->copy)
+    if (w->player + (w->index << 1) == other->copy) {
         Ov002_DisableSlotCopyAndShowNegation(other->player, other->slot, other->copy);
+    }
     Ov002_BeginEventGroup();
-    for (n = 0; n < 2; n++)
+    for (n = 0; n < 2; n++) {
         Ov002_QueueEffectDraw(gOv002_Duel.turnPlayer ^ n, 1);
+    }
     Ov002_EndEventGroup();
     return 0;
 }

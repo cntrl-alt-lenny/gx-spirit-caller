@@ -102,8 +102,10 @@ int Sound_InitArchiveAndHeap(char *path, char *memory, int size, int priority, i
     if (!FS_OpenFileFast(&file, fileId)) {
         return 0;
     }
-    if (FS_ReadFile(&file, memory + HEADER_OFFSET, sizeof(SoundArchiveHeader))
-        != sizeof(SoundArchiveHeader)) return 0;
+    if (FS_ReadFile(&file, memory + HEADER_OFFSET, sizeof(SoundArchiveHeader)) !=
+        sizeof(SoundArchiveHeader)) {
+        return 0;
+    }
     if (((SoundArchiveHeader *)(memory + HEADER_OFFSET))->magic != HEADER_MAGIC) {
         return 0;
     }
@@ -113,8 +115,8 @@ int Sound_InitArchiveAndHeap(char *path, char *memory, int size, int priority, i
     gSound.effectCount = header->effectCount;
     gSound.effectEnd = gSound.musicCount + gSound.effectCount;
     gSound.table = (char *)header + ((SoundArchiveHeader *)(memory + HEADER_OFFSET))->tableOffset;
-    gSound.defs = (SoundDef *)(gSound.table
-        + ((SoundArchiveHeader *)(memory + HEADER_OFFSET))->tableSize);
+    gSound.defs = (SoundDef *)(gSound.table +
+                               ((SoundArchiveHeader *)(memory + HEADER_OFFSET))->tableSize);
     if ((u32)size < blockSize) {
         return 0;
     }

@@ -12,17 +12,27 @@
 int Ov002_GetDirectAttackEffectMode(int player, int slot, int includeOwn) {
     int immunity = Ov002_GetTrapImmunityMask(player, slot);
     int id;
-    if (Ov002_PassesDirectAttackRestrictions(player, slot) == 0) return 0;
-    if (Ov002_CountEffectiveSlotLinksById(player, slot, TOON_DEFENSE) != 0) return 2;
-    if (Ov002_CountEffectiveSlotLinksById(player, slot, ASTRAL_BARRIER) != 0) return 2;
+    if (Ov002_PassesDirectAttackRestrictions(player, slot) == 0) {
+        return 0;
+    }
+    if (Ov002_CountEffectiveSlotLinksById(player, slot, TOON_DEFENSE) != 0) {
+        return 2;
+    }
+    if (Ov002_CountEffectiveSlotLinksById(player, slot, ASTRAL_BARRIER) != 0) {
+        return 2;
+    }
     if ((immunity & 2) <= 0) {
-        if (Ov002_SlotHasEffect(player, PLAYER_EFFECTS, ABSOLUTE_END) != 0) return 2;
+        if (Ov002_SlotHasEffect(player, PLAYER_EFFECTS, ABSOLUTE_END) != 0) {
+            return 2;
+        }
     }
     id = Ov002_GetSlotCardId(player, slot);
     if (id == 0x14fe && includeOwn != 0) {
         u32 flags = SLOT(player, slot).flags;
         u32 faceUp = SLOT(player, slot).active;
-        if (EFFECT_ACTIVE(faceUp, flags)) return 2;
+        if (EFFECT_ACTIVE(faceUp, flags)) {
+            return 2;
+        }
     }
     if (id == ULTIMATE_TYRANNO) {
         u32 flags = SLOT(player, slot).flags;
@@ -33,7 +43,9 @@ int Ov002_GetDirectAttackEffectMode(int player, int slot, int includeOwn) {
             }
         }
     }
-    if (Ov002_SlotHasEffect(player, PLAYER_EFFECTS, DIFFUSION_WAVE_MOTION) != 0) return 0;
+    if (Ov002_SlotHasEffect(player, PLAYER_EFFECTS, DIFFUSION_WAVE_MOTION) != 0) {
+        return 0;
+    }
     if (includeOwn != 0) {
         u32 flags = SLOT(player, slot).flags;
         u32 faceUp = SLOT(player, slot).active;
@@ -59,21 +71,28 @@ int Ov002_GetDirectAttackEffectMode(int player, int slot, int includeOwn) {
             case TOON_GEMINI_ELF:
             case TOON_CANNON_SOLDIER:
             case TOON_GOBLIN_ATTACK_FORCE:
-                if (Ov002_HasFaceUpToonWorld(player) == 0) break;
+                if (Ov002_HasFaceUpToonWorld(player) == 0) {
+                    break;
+                }
                 /* fall through */
             case MANGA_RYU_RAN:
             case TOON_MERMAID:
             case TOON_SUMMONED_SKULL:
             case BLUE_EYES_TOON_DRAGON:
             case TOON_DARK_MAGICIAN_GIRL:
-                if (Ov002_HasFaceUpToon(1 - player) == 0) return 1;
+                if (Ov002_HasFaceUpToon(1 - player) == 0) {
+                    return 1;
+                }
                 break;
             case GEAR_GOLEM_THE_MOVING_FORTRESS:
-                if (Ov002_SlotHasEffect(player, slot,
-                        GEAR_GOLEM_THE_MOVING_FORTRESS) != 0) return 1;
+                if (Ov002_SlotHasEffect(player, slot, GEAR_GOLEM_THE_MOVING_FORTRESS) != 0) {
+                    return 1;
+                }
                 break;
             case ALLIGATORS_SWORD_DRAGON:
-                if (Ov002_HasNoLightDarkOrWindMonsterFaceUp(1 - player) != 0) return 1;
+                if (Ov002_HasNoLightDarkOrWindMonsterFaceUp(1 - player) != 0) {
+                    return 1;
+                }
                 break;
             case 0x15ba: {
                 /* The opponent has an empty back row and Field Spell Zone, and only face-up
@@ -97,22 +116,26 @@ int Ov002_GetDirectAttackEffectMode(int player, int slot, int includeOwn) {
                     monster = &CURSOR_SLOT(row).card;
                     ok = 1;
                     for (j = 0; j <= LAST_MONSTER_SLOT; j++,
-                            monster = (Ov002CardWord *)((char *)monster + sizeof(Ov002Slot)),
-                            row += sizeof(Ov002Slot)) {
+                        monster = (Ov002CardWord *)((char *)monster + sizeof(Ov002Slot)),
+                        row += sizeof(Ov002Slot)) {
                         if (monster->id != 0) {
                             if (CURSOR_SLOT(row).faceUp == 0 ||
-                                    Ov002_GetSlotAttack(other, j) < 1600) {
+                                Ov002_GetSlotAttack(other, j) < 1600) {
                                 ok = 0;
                                 break;
                             }
                         }
                     }
-                    if (ok != 0) return 1;
+                    if (ok != 0) {
+                        return 1;
+                    }
                 }
                 break;
             }
             case 0x1705:
-                if (Ov002_IsCurrentFieldSpell(UMI) != 0) return 1;
+                if (Ov002_IsCurrentFieldSpell(UMI) != 0) {
+                    return 1;
+                }
                 break;
             case 0x1701:
             case 0x1747: {
@@ -127,14 +150,20 @@ int Ov002_GetDirectAttackEffectMode(int player, int slot, int includeOwn) {
                         break;
                     }
                 }
-                if (empty == 0) break;
+                if (empty == 0) {
+                    break;
+                }
             }
-                /* fall through */
+            /* fall through */
             case 0x186d:
-                if (Ov002_CountMonstersWithFilters(1 - player, 0, 1) == 0) return 1;
+                if (Ov002_CountMonstersWithFilters(1 - player, 0, 1) == 0) {
+                    return 1;
+                }
                 break;
             case 0x1a01:
-                if (Ov002_CountSpellsAndTrapsWithFilters(player, 0, 1, 1) != 0) return 1;
+                if (Ov002_CountSpellsAndTrapsWithFilters(player, 0, 1, 1) != 0) {
+                    return 1;
+                }
                 break;
             case CYBER_TUTU: {
                 /* Every opposing monster is face-up and has more ATK. */
@@ -146,17 +175,19 @@ int Ov002_GetDirectAttackEffectMode(int player, int slot, int includeOwn) {
                 row = ROW_BYTES(other);
                 monster = &CURSOR_SLOT(row).card;
                 for (i = 0; i <= LAST_MONSTER_SLOT; i++,
-                        monster = (Ov002CardWord *)((char *)monster + sizeof(Ov002Slot)),
-                        row += sizeof(Ov002Slot)) {
+                    monster = (Ov002CardWord *)((char *)monster + sizeof(Ov002Slot)),
+                    row += sizeof(Ov002Slot)) {
                     if (monster->id != 0) {
-                        if (CURSOR_SLOT(row).faceUp == 0 || Ov002_GetSlotAttack(other, i) <=
-                                Ov002_GetSlotAttack(player, slot)) {
+                        if (CURSOR_SLOT(row).faceUp == 0 ||
+                            Ov002_GetSlotAttack(other, i) <= Ov002_GetSlotAttack(player, slot)) {
                             ok = 0;
                             break;
                         }
                     }
                 }
-                if (ok != 0) return 1;
+                if (ok != 0) {
+                    return 1;
+                }
                 break;
             }
             case 0x1a41: {
@@ -171,13 +202,15 @@ int Ov002_GetDirectAttackEffectMode(int player, int slot, int includeOwn) {
                         break;
                     }
                 }
-                if (empty != 0) return 1;
+                if (empty != 0) {
+                    return 1;
+                }
                 break;
             }
             case 0x1af1: {
                 /* Both opposing zones facing this slot are empty. */
                 if (SLOT(1 - player, LAST_MONSTER_SLOT - slot).card.id == 0 &&
-                        SLOT(1 - player, FIELD_SLOT - 1 - slot).card.id == 0) {
+                    SLOT(1 - player, FIELD_SLOT - 1 - slot).card.id == 0) {
                     return 1;
                 }
                 break;
@@ -185,14 +218,32 @@ int Ov002_GetDirectAttackEffectMode(int player, int slot, int includeOwn) {
             }
         }
     }
-    if (Ov002_SlotHasEffect(player, slot, JOWLS_OF_DARK_DEMISE) != 0) return 1;
-    if (Ov002_SlotHasEffect(player, slot, 0x15cf) != 0) return 1;
-    if (Ov002_SlotHasEffect(player, slot, 0x169b) != 0) return 1;
-    if (Ov002_SlotHasEffect(player, slot, DARK_SCORPION_COMBINATION) != 0) return 1;
-    if (Ov002_SlotHasEffect(player, slot, DELTA_ATTACKER) != 0) return 1;
-    if (Ov002_SlotHasEffect(player, slot, OVERPOWERING_EYE) != 0) return 1;
-    if (Ov002_SlotHasEffect(player, slot, HERO_FLASH) != 0) return 1;
-    if (Ov002_CountEffectiveSlotLinksById(player, slot, OPTI_CAMOUFLAGE_ARMOR) != 0) return 1;
-    if (Ov002_CountEffectiveSlotLinksById(player, slot, SHOOTING_STAR_BOW_CEAL) != 0) return 1;
+    if (Ov002_SlotHasEffect(player, slot, JOWLS_OF_DARK_DEMISE) != 0) {
+        return 1;
+    }
+    if (Ov002_SlotHasEffect(player, slot, 0x15cf) != 0) {
+        return 1;
+    }
+    if (Ov002_SlotHasEffect(player, slot, 0x169b) != 0) {
+        return 1;
+    }
+    if (Ov002_SlotHasEffect(player, slot, DARK_SCORPION_COMBINATION) != 0) {
+        return 1;
+    }
+    if (Ov002_SlotHasEffect(player, slot, DELTA_ATTACKER) != 0) {
+        return 1;
+    }
+    if (Ov002_SlotHasEffect(player, slot, OVERPOWERING_EYE) != 0) {
+        return 1;
+    }
+    if (Ov002_SlotHasEffect(player, slot, HERO_FLASH) != 0) {
+        return 1;
+    }
+    if (Ov002_CountEffectiveSlotLinksById(player, slot, OPTI_CAMOUFLAGE_ARMOR) != 0) {
+        return 1;
+    }
+    if (Ov002_CountEffectiveSlotLinksById(player, slot, SHOOTING_STAR_BOW_CEAL) != 0) {
+        return 1;
+    }
     return 0;
 }

@@ -4,7 +4,11 @@
 #include "../game/datagrams.h"
 
 void Gt2_UpdateSocket(Gt2Socket *socket) {
-    if (!Gt2_ReceiveDatagrams(socket)) return;
-    if (!Gt2_UpdateConnections(socket)) return;
+    if (!Gt2_ReceiveDatagrams(socket)) {
+        return;
+    }
+    if (!Gt2_UpdateConnections(socket)) {
+        return;
+    }
     Gt2_ProcessClosedConnections(socket);
 }

@@ -7,7 +7,8 @@
  * gate. */
 extern int Card_HasUncappedCounters(int a);
 int Ov002_GetUncappedSlotCounterCount(int player, int slot) {
-    if (Card_HasUncappedCounters(Ov002_GetSlotCardId(player, slot)) == 0)
+    if (Card_HasUncappedCounters(Ov002_GetSlotCardId(player, slot)) == 0) {
         return 0;
+    }
     return gOv002_Duel.players[player & 1].slots[slot].counter;
 }

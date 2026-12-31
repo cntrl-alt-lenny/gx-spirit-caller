@@ -4,17 +4,29 @@
 #include <nnsys/g3d_ge.h>
 
 typedef long long s64;
-struct TextureMatrixValues { int values[14]; };
-struct TextureMatrixCommand { int cmd; int mode; struct TextureMatrixValues m; int zero; int scale; int type; };
-void G3d_SendTextureMatrix2(G3dMatResult *result)
-{
+struct TextureMatrixValues {
+    int values[14];
+};
+struct TextureMatrixCommand {
+    int cmd;
+    int mode;
+    struct TextureMatrixValues m;
+    int zero;
+    int scale;
+    int type;
+};
+void G3d_SendTextureMatrix2(G3dMatResult *result) {
     struct TextureMatrixCommand c;
     int zero = 0;
-    if (result->flags & G3D_RESULT_TEXMTX) c.cmd = 0x101610;
-    else c.cmd = 0x101810;
+    if (result->flags & G3D_RESULT_TEXMTX) {
+        c.cmd = 0x101610;
+    } else {
+        c.cmd = 0x101810;
+    }
     c.mode = 3;
     c.type = 2;
-    c.m.values[2] = c.m.values[3] = c.m.values[6] = c.m.values[7] = c.m.values[8] = c.m.values[9] = c.m.values[10] = c.m.values[11] = c.zero = 0;
+    c.m.values[2] = c.m.values[3] = c.m.values[6] = c.m.values[7] = c.m.values[8] = c.m.values[9] =
+            c.m.values[10] = c.m.values[11] = c.zero = 0;
     c.scale = 0x1000;
     gG3dTextureMatrixFuncs2[result->flags & 7](c.m.values, result);
     if (result->magW != 0x1000) {

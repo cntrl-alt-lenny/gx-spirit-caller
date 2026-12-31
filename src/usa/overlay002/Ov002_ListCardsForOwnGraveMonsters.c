@@ -9,7 +9,9 @@ void Ov002_ListCardsForOwnGraveMonsters(int player, int unused1, int unused2) {
         Ov002CardWord *row = gOv002_Duel.players[player & 1].grave;
         Ov002Player *base = &gOv002_Duel.players[player & 1];
         do {
-            if (Card_IsMonster(row->id)) Ov002_AddToCardList(player, GRAVE, idx);
+            if (Card_IsMonster(row->id)) {
+                Ov002_AddToCardList(player, GRAVE, idx);
+            }
             idx++;
             row++;
         } while (idx < base->graveCount);

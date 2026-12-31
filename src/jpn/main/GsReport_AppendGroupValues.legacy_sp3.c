@@ -15,14 +15,20 @@ void GsReport_AppendGroupValues(GsReport *report, GsReportBuffer *buffer, int ki
     int i, j, k, old;
 
     list.count = 0;
-    if (len == 0) return;
+    if (len == 0) {
+        return;
+    }
     if ((unsigned int)(kind - 1) <= 1) {
-        if (sizeof(buffer->data) - buffer->len < sizeof(val)) return;
+        if (sizeof(buffer->data) - buffer->len < sizeof(val)) {
+            return;
+        }
         count = report->getCount(kind, report->user);
         val = (((unsigned short)count >> 8) & 0xff) | (((unsigned short)count << 8) & 0xff00);
         __memcpy(buffer->data + buffer->len, &val, 2);
         buffer->len += 2;
-    } else count = 1;
+    } else {
+        count = 1;
+    }
     if (len == 0xff) {
         report->listKeys(kind, &list, report->user);
         for (k = 0; k < list.count; k++) {
@@ -31,14 +37,20 @@ void GsReport_AppendGroupValues(GsReport *report, GsReportBuffer *buffer, int ki
             if (kind == REPORT_SERVER_KEYS) {
                 old = buffer->len;
                 report->writeServerValue(list.keys[k], buffer, report->user);
-                if (old == buffer->len) GsReport_AppendString(buffer, gGsReportEmptyValue);
+                if (old == buffer->len) {
+                    GsReport_AppendString(buffer, gGsReportEmptyValue);
+                }
             }
         }
-        if (REPORT_BUFFER_SIZE - buffer->len < 1) return;
+        if (REPORT_BUFFER_SIZE - buffer->len < 1) {
+            return;
+        }
         buffer->data[buffer->len++] = 0;
         len = list.count;
         keys = list.keys;
-        if (kind == REPORT_SERVER_KEYS) return;
+        if (kind == REPORT_SERVER_KEYS) {
+            return;
+        }
     }
     for (i = 0; i < count; i++) {
         for (j = 0; j < len; j++) {
@@ -50,7 +62,9 @@ void GsReport_AppendGroupValues(GsReport *report, GsReportBuffer *buffer, int ki
             } else if (kind == REPORT_TEAM_KEYS) {
                 report->writeTeamValue(keys[j], i, buffer, report->user);
             }
-            if (old == buffer->len) GsReport_AppendString(buffer, gGsReportEmptyValue);
+            if (old == buffer->len) {
+                GsReport_AppendString(buffer, gGsReportEmptyValue);
+            }
         }
     }
 }

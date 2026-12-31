@@ -21,10 +21,11 @@ int Ov002_ResolveDimensionFusion(Ov002Effect *effect) {
         if (effect->targets[side + 2] == 0) {
             return 0x78;
         }
-        if (Ov002_CountFreeMonsterZones(side) < Ov002_ListCards(side, effect->id, 0))
+        if (Ov002_CountFreeMonsterZones(side) < Ov002_ListCards(side, effect->id, 0)) {
             effect->targets[1] = Ov002_CountFreeMonsterZones(side);
-        else
+        } else {
             effect->targets[1] = Ov002_ListCards(side, effect->id, 0);
+        }
         if (effect->targets[1] == 0) {
             return 0x78;
         }

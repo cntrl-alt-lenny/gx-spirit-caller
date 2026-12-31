@@ -12,8 +12,9 @@ int Ov002_ResolveWingedKuribohLV10(Ov002Effect *effect) {
     mask = Ov002_DestroySlots(effect, Ov002_GetFittingSlots(effect));
     for (i = 0; i < 2; i++) {
         for (j = 0; j <= 4; j++) {
-            if (mask & (1 << (j + i * 16)))
+            if (mask & (1 << (j + i * 16))) {
                 total += Ov002_GetSlotBaseAttack(i, j);
+            }
         }
     }
     Ov002_DealEffectDamage(effect,1 - effect->player, total);

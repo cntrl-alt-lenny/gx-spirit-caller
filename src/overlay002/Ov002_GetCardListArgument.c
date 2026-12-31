@@ -30,11 +30,15 @@ int Ov002_GetCardListArgument(Ov002Effect *self) {
         return Ov002_GetSlotAttack((unsigned char)v, (unsigned char)((u16)v >> 8)) | 0x10000000;
     }
     case DAMAGE_CONDENSER:
-        if (self->event == 15) return (u16)self->value;
+        if (self->event == 15) {
+            return (u16)self->value;
+        }
         break;
     case 0x19d8: {
         int v;
-        if (self->targets[0] != 0) return self->targets[0];
+        if (self->targets[0] != 0) {
+            return self->targets[0];
+        }
         v = Ov002_GetEquippedSlot(self->player, self->slot);
         return Ov002_GetSlotCardId((unsigned char)v, (unsigned char)((u16)v >> 8));
     }
@@ -43,7 +47,9 @@ int Ov002_GetCardListArgument(Ov002Effect *self) {
     case 0x1a98:
         return self->targets[2];
     case OVER_DESTINY:
-        if (!self->choiceOK) return 0;
+        if (!self->choiceOK) {
+            return 0;
+        }
         return Card_GetLevel(gOv002_Duel.records[Ov002_GetTargetCopy(self, 0)].id);
     }
     return 0;

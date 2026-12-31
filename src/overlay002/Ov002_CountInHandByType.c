@@ -14,8 +14,9 @@ int Ov002_CountInHandByType(int player, int type) {
         Ov002Player *row = (Ov002Player *)((char *)&DUEL + offset);
         card = row->hand;
         do {
-            if (type == Card_GetType(card->id))
+            if (type == Card_GetType(card->id)) {
                 count++;
+            }
             i++;
             card++;
         } while (i < row->handCount);

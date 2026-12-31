@@ -19,8 +19,11 @@ char *Gt2_BuildAuthReply(char *dst, char *src) {
         if (valid == 0 || i == 0 || i == 13) {
             dst[i] = rand() % 93 + 33;
         } else {
-            if (i == 1 || i == 14) prev = src[i];
-            else prev = src[i - 1];
+            if (i == 1 || i == 14) {
+                prev = src[i];
+            } else {
+                prev = src[i - 1];
+            }
             cur = (unsigned char)src[i];
             at = (gGt2AuthKey[(i + cur) % len] + i * cur) % 32;
             dst[i] = Runtime_AbsoluteInt((unsigned char)src[at] ^ gGt2AuthKey[prev * step % len]) % 93 + 33;

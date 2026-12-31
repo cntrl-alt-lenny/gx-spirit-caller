@@ -6,7 +6,9 @@ unsigned char *Gt2_MakeChallenge(unsigned char *s) {
     int i;
     int state;
 
-    if (s == 0) Assert_Fail(gGt2BufferAssertText, gGt2AuthFileName, 0, 0x2b);
+    if (s == 0) {
+        Assert_Fail(gGt2BufferAssertText, gGt2AuthFileName, 0, 0x2b);
+    }
     /* The existing seed setter takes void * and stores that word unchanged. */
     Runtime_SetRandomSeed(Gs_GetMilliseconds());
     s[0] = rand() % 93 + 33;
@@ -16,7 +18,9 @@ unsigned char *Gt2_MakeChallenge(unsigned char *s) {
             ((unsigned int)s[0] < 0x4f ? 1 : 0) ^
             ((unsigned int)s[i - 1] < (unsigned int)s[0] ? 1 : 0);
         s[i] = rand() % 93 + 33;
-        if ((state != 0 && (s[i] & 1) == 0) || (state == 0 && (s[i] & 1) == 1)) s[i]++;
+        if ((state != 0 && (s[i] & 1) == 0) || (state == 0 && (s[i] & 1) == 1)) {
+            s[i]++;
+        }
     }
     return s;
 }

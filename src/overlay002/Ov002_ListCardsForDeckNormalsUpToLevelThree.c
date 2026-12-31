@@ -13,8 +13,9 @@ void Ov002_ListCardsForDeckNormalsUpToLevelThree(int side, int unused1, int unus
     if (i < gOv002_Duel.players[side & 1].deckCount) {
         do {
             int id = gOv002_Duel.players[side & 1].deck[i].id;
-            if (Card_IsMonster(id) != 0 && Card_GetFrame(id) == 0 && (int)Card_GetLevel(id) <= 3)
+            if (Card_IsMonster(id) != 0 && Card_GetFrame(id) == 0 && (int)Card_GetLevel(id) <= 3) {
                 Ov002_AddToCardList(side, DECK, i);
+            }
             i++;
         } while (i < gOv002_Duel.players[side & 1].deckCount);
     }

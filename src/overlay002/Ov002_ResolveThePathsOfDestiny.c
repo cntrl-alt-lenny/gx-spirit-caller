@@ -16,13 +16,16 @@ int Ov002_ResolveThePathsOfDestiny(Ov002Effect *card) {
         Ov002_RequestCoinToss(side, side == card->player ? card->slot : -1, 1, 1);
         return 0x7e;
     case 0x7e:
-        if (gOv002_Duel.replyValues[1] != 0)
+        if (gOv002_Duel.replyValues[1] != 0) {
             Ov002_QueueGainLifePoints(side, 2000);
-        else
+        } else {
             Ov002_DealEffectDamage(card, side, 2000);
+        }
         return 0x7d;
     case 0x7d:
-        if (++gOv002_Chain.resolveValue < 2) return 0x7f;
+        if (++gOv002_Chain.resolveValue < 2) {
+            return 0x7f;
+        }
         Ov002_EndEventGroup();
         return 0;
     }

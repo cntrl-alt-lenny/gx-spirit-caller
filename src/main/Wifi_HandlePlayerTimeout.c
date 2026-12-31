@@ -8,6 +8,8 @@ void Wifi_HandlePlayerTimeout(int playerId) {
     WifiSession *session = Wifi_GetSession();
 
     Wifi_ClosePlayerConnection((int)session, playerId);
-    if (session->timeoutCallback == 0) return;
+    if (session->timeoutCallback == 0) {
+        return;
+    }
     session->timeoutCallback(playerId);
 }

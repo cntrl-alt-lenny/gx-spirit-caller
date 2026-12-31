@@ -5,7 +5,9 @@
 #include <nitro/os_sync.h>
 
 int Sound_UnlockForWaitingLoad(void) {
-    if (gSoundLoaderMutexWanted == 0) return 0;
+    if (gSoundLoaderMutexWanted == 0) {
+        return 0;
+    }
     OS_UnlockMutex(&gSoundLoaderMutex);
     return 1;
 }

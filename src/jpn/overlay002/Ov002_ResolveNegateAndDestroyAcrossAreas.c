@@ -12,7 +12,9 @@ int Ov002_ResolveNegateAndDestroyAcrossAreas(Ov002Effect *effect, Ov002Effect *p
     unsigned int packed;
     int kind;
 
-    if (!previous) return 0;
+    if (!previous) {
+        return 0;
+    }
     previous->activationNegated = 1;
     previous->effectNegated = previous->activationNegated;
     previous->sendToGrave = previous->effectNegated;

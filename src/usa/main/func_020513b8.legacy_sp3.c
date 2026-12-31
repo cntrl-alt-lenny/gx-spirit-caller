@@ -47,10 +47,14 @@ void DwcMatch_StartOpponentSearch(int maxMembers, const char *filter,
             DwcMatch_HandleBrowserEvent, 0);
     }
     if (DWC_MATCH->browser == 0) {
-        if (DwcMatch_CheckBrowserResult(5) != 0) return;
+        if (DwcMatch_CheckBrowserResult(5) != 0) {
+            return;
+        }
     }
     DwcFriends_SetPresence(3, gDwcEmptyStatusText, 0);
-    if (DwcMatch_CheckBrowserResult(DwcMatch_QueryServers(DWC_MATCH->ownProfileId)) != 0) return;
+    if (DwcMatch_CheckBrowserResult(DwcMatch_QueryServers(DWC_MATCH->ownProfileId)) != 0) {
+        return;
+    }
     if (DWC_MATCH->report == 0) {
         DwcMatch_InitServerReporting(DWC_MATCH->ownProfileId);
     }

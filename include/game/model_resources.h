@@ -6,7 +6,6 @@
 
 /* Bind model resources and load textures and palettes. */
 
-extern void G3d_InstallCommandBuffer(int *p);
 extern void G3d_ResetMatrixStacks(void);
 extern int NNS_G3dBindMdlPltt(G3dModel *model, G3dTex *tex);
 extern int NNS_G3dBindMdlTex(G3dModel *model, G3dTex *tex);

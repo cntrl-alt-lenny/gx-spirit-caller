@@ -12,8 +12,9 @@ struct GsNatNegotiation *GsNat_AddNegotiation(void)
     u32 buf[0x10] = {0};
     int r;
 
-    if (gGsNatNegotiations == 0)
+    if (gGsNatNegotiations == 0) {
         gGsNatNegotiations = DArray_CreateArray(0x40, 4, GsNat_CloseEntrySocket);
+    }
 
     DArray_AppendItem(gGsNatNegotiations, buf);
     r = DArray_GetCount(gGsNatNegotiations);

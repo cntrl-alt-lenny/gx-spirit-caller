@@ -26,8 +26,9 @@ int Ov002_ResolveTheCheerfulCoffin(Ov002Effect *self, Ov002Effect *previous) {
             gOv002_Duel.dialogResult = 0;
             count = gOv002_Duel.players[player & 1].handCount;
             for (i=0; i < count; i++) {
-                if (Ov002_AiPrefersDiscard(gOv002_Duel.players[player & 1].hand[i].id, 0, 0))
+                if (Ov002_AiPrefersDiscard(gOv002_Duel.players[player & 1].hand[i].id, 0, 0)) {
                     gOv002_Duel.dialogResult = 1;
+                }
                 count = gOv002_Duel.players[player & 1].handCount;
             }
         } else {

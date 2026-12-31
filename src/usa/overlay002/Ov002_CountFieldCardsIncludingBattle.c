@@ -8,12 +8,17 @@ int Ov002_CountFieldCardsIncludingBattle(int player) {
     int i;
 
     for (i = 0; i <= FIELD_SLOT; i++) {
-        if (SLOT(player, i).card.id != 0)
+        if (SLOT(player, i).card.id != 0) {
             count++;
+        }
     }
     if (DUEL.flags & 1) {
-        if (player == BATTLE.player && BATTLE.savedSlots[0].card.id != 0) count += 1;
-        if (player == BATTLE.other && BATTLE.savedSlots[1].card.id != 0) count += 1;
+        if (player == BATTLE.player && BATTLE.savedSlots[0].card.id != 0) {
+            count += 1;
+        }
+        if (player == BATTLE.other && BATTLE.savedSlots[1].card.id != 0) {
+            count += 1;
+        }
     }
     return count;
 }

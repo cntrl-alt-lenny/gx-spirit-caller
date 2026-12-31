@@ -8,12 +8,18 @@
 void Gp_Disconnect(GpConnection **obj) {
     GpConnection *inner;
 
-    if (obj == 0) return;
+    if (obj == 0) {
+        return;
+    }
 
     inner = *obj;
-    if (inner == 0) return;
+    if (inner == 0) {
+        return;
+    }
 
-    if (inner->isIdle != 0) return;
+    if (inner->isIdle != 0) {
+        return;
+    }
 
     Gpi_Disconnect(obj, 1);
     Gpi_ResetConnection(obj);

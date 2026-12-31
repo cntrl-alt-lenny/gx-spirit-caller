@@ -6,7 +6,9 @@ int GsServerList_ReadListStream(GsServerList *list) {
     int size;
     int oldLength;
 
-    if (Gs_IsSocketReadable(list->socket) == 0) return GS_LIST_OK;
+    if (Gs_IsSocketReadable(list->socket) == 0) {
+        return GS_LIST_OK;
+    }
     oldLength = list->inBufferLength;
     size = Gs_ReceiveBuffer(list->socket, list->inBuffer + oldLength,
                             GS_IN_BUFFER_SIZE - oldLength, 0);
@@ -20,8 +22,12 @@ int GsServerList_ReadListStream(GsServerList *list) {
         GsServerList_DecryptBuffer(&list->cipher, list->inBuffer + oldLength,
                                    list->inBufferLength - oldLength);
     }
-    if (list->state == GS_LIST_RECEIVING) result = GsServerList_ParseInitialList(list);
-    if (result != GS_LIST_OK) return result;
+    if (list->state == GS_LIST_RECEIVING) {
+        result = GsServerList_ParseInitialList(list);
+    }
+    if (result != GS_LIST_OK) {
+        return result;
+    }
     if (list->state == GS_LIST_CONNECTED && list->inBufferLength > 0) {
         return GsServerList_ProcessListUpdates(list);
     }

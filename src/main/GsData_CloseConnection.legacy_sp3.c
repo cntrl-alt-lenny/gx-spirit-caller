@@ -15,8 +15,9 @@ void GsData_CloseConnection(void)
     gGsDataSocket = -1;
     GsData_ClearRequests();
 
-    if (gGsDataReceiveBuffer == 0)
+    if (gGsDataReceiveBuffer == 0) {
         return;
+    }
 
     GsMem_Free(gGsDataReceiveBuffer);
     gGsDataReceiveBuffer = 0;

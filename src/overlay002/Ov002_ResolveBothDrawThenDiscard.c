@@ -20,7 +20,9 @@ int Ov002_ResolveBothDrawThenDiscard(Ov002Effect *self) {
         Ov002_RequestDiscard(player, 1, 0, player != self->player);
         return 0x7d;
     case 0x7d:
-        if (++gOv002_Chain.resolveValue < 2) return 0x7e;
+        if (++gOv002_Chain.resolveValue < 2) {
+            return 0x7e;
+        }
         Ov002_EndEventGroup();
         return 0;
     }

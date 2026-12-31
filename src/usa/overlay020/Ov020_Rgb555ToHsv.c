@@ -26,7 +26,9 @@ void Ov020_Rgb555ToHsv(int rgb555, int *hue, int *saturation, int *value) {
             h = ((r - g) << 8) / range + 0x400;
         }
         h = (h * 60) >> 8;
-        if (h < 0) h += 360;
+        if (h < 0) {
+            h += 360;
+        }
     }
     *hue = h;
 }

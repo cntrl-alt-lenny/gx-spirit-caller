@@ -4,7 +4,9 @@
  * call that has reached the last one, the next `interval` calls only wait. */
 void Wifi_UpdateFriendWatch(FriendWatch *watch, DwcRecord *friends, int friendCount,
                             int stateMask) {
-    if (watch->mode == FRIEND_WATCH_OFF) return;
+    if (watch->mode == FRIEND_WATCH_OFF) {
+        return;
+    }
 
     if (watch->wait == 0) {
         signed char perFrame = watch->perFrame;

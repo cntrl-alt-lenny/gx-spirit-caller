@@ -10,10 +10,14 @@ static inline int pack(int high, int low) {
     unsigned short b = low;
 
     return (a << 16) | b;
-    } static inline int contains(Ov002SpriteEffect *p, int i,
-            int id) { for (; i < SPRITE_EFFECT_SLOTS; i++, p++) { if (p->script &&
-            p->effectId == id)return 1;
-    } return 0;
+}
+static inline int contains(Ov002SpriteEffect *p, int i, int id) {
+    for (; i < SPRITE_EFFECT_SLOTS; i++, p++) {
+        if (p->script && p->effectId == id) {
+            return 1;
+        }
+    }
+    return 0;
 }
 
 int Ov002_UpdateCounterEffect(Ov002Animation *self) {
@@ -39,8 +43,8 @@ int Ov002_UpdateCounterEffect(Ov002Animation *self) {
             magnitude = 0;
         }
         Ov002BoardLocation selection = self->selected;
-        entry = Ov002_FetchBoardCardEntry(&gOv002_BoardView.entries, selection.player, selection.area,
-                selection.index);
+        entry = Ov002_FetchBoardCardEntry(&gOv002_BoardView.entries, selection.player,
+                                          selection.area, selection.index);
         Ov002SpriteEffect *array = gOv002_SpriteEffects.slots;
         int rotationFlag = entry->location.battlePosition ? 0x200 : 0;
         int lowFlags = magnitude | (decrease ? 0x100 : 0);
@@ -48,7 +52,7 @@ int Ov002_UpdateCounterEffect(Ov002Animation *self) {
         flags = (lowFlags | rotationFlag) | modeFlag;
         upper = total;
         Ov002_StartSpriteEffect(array, self->counterKind == 0 ? 15 : 63, pack(upper, flags),
-                &self->position, 0);
+                                &self->position, 0);
         gOv002_DuelStatus.visible = 0;
         self->step = 1;
         self->timer = 0;

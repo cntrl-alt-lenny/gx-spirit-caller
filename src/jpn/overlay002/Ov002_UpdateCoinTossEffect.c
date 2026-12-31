@@ -12,7 +12,9 @@ static inline int highHalf(unsigned int packed) {
 /* Whether a coin sprite is still playing from the given entry on. */
 static inline int coinPlaying(Ov002SpriteEffect *effect, int i) {
     for (; i < SPRITE_EFFECT_SLOTS; i++, effect++) {
-        if (effect->script && effect->effectId == COIN_SPRITE) return 1;
+        if (effect->script && effect->effectId == COIN_SPRITE) {
+            return 1;
+        }
     }
     return 0;
 }

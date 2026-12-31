@@ -18,24 +18,35 @@ void Sound_ResumeWaitingMusic(void) {
             p = gSound_MusicEntries[i];
             if (p) {
                 if (p->state & (SOUND_PAUSED | SOUND_UNK_2 | SOUND_SUSPENDED | SOUND_WAITING)) {
-                    if (p->state & SOUND_WAITING) replace = p;
+                    if (p->state & SOUND_WAITING) {
+                        replace = p;
+                    }
                     if (p->state & SOUND_SUSPENDED) {
-                        if (!pending || p->rangeOrder > pending->rangeOrder) pending = p;
+                        if (!pending || p->rangeOrder > pending->rangeOrder) {
+                            pending = p;
+                        }
                     }
                 } else {
-                    if (!(p->state & SOUND_IS_LINK)) count++;
-                    else linked = p;
+                    if (!(p->state & SOUND_IS_LINK)) {
+                        count++;
+                    } else {
+                        linked = p;
+                    }
                 }
             }
         }
-        if (count > 0) return;
+        if (count > 0) {
+            return;
+        }
         if (replace) {
             SoundEntry *result;
             int slot = replace->channel;
             result = Sound_PreparePlaybackEntry(replace->id, slot | 0x8000, replace->fadeFrames,
                 replace->options & ~0x6000);
             if (result) {
-                if (replace != result) Sound_StopLinkedEntries(replace, 0);
+                if (replace != result) {
+                    Sound_StopLinkedEntries(replace, 0);
+                }
                 if (!linked) {
                     gSound.currentMusic = slot;
                     gSound_MusicEntries[slot] = result;
@@ -44,10 +55,14 @@ void Sound_ResumeWaitingMusic(void) {
                 Sound_DoNothing();
                 return;
             }
-            if (Sound_IsOtherEntryActive(0)) return;
+            if (Sound_IsOtherEntryActive(0)) {
+                return;
+            }
             Sound_StopLinkedEntries(replace, 0);
         } else {
-            if (!pending) return;
+            if (!pending) {
+                return;
+            }
             Sound_RequestPauseOrResume((int)pending, 0, pending->pauseFrames, pending->unk30[0],
                 pending->resumeFrames);
             pending->state &= ~SOUND_SUSPENDED;

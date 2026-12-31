@@ -24,17 +24,24 @@ int Ov002_ResolveTailSwipe(Ov002Effect *effect) {
         }
         return 0;
     case 0x7f:
-        if (Ov002_CountSlotsWhere(effect, Ov002_EffectFitsUnmarkedSlot) == 0) return 0x7c;
+        if (Ov002_CountSlotsWhere(effect, Ov002_EffectFitsUnmarkedSlot) == 0) {
+            return 0x7c;
+        }
         if (EFFECTS.targetIndex == 0) {
             Ov002_ShowPrompt(effect->player, 0x61);
             DUEL.dialogResult = 1;
         } else {
-            if (PLAYER_TYPE[effect->player] == COMPUTER_PLAYER) DUEL.dialogResult = 1;
-            else Ov002_AskYesNo(0x75);
+            if (PLAYER_TYPE[effect->player] == COMPUTER_PLAYER) {
+                DUEL.dialogResult = 1;
+            } else {
+                Ov002_AskYesNo(0x75);
+            }
         }
         return 0x7e;
     case 0x7e:
-        if (DUEL.dialogResult == 0) return 0x7c;
+        if (DUEL.dialogResult == 0) {
+            return 0x7c;
+        }
         Ov002_StartSlotSelection(effect->player, effect->id, (int)Ov002_EffectFitsUnmarkedSlot);
         return 0x7d;
     case 0x7d:

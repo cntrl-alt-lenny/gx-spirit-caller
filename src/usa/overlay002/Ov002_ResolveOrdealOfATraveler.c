@@ -13,7 +13,9 @@ extern unsigned int Card_GetType(int id);
 int Ov002_ResolveOrdealOfATraveler(Ov002Effect *effect) {
     switch (EFFECTS.resolveResult) {
     case 0x80:
-        if (DUEL.players[effect->player & 1].handCount == 0) return 0;
+        if (DUEL.players[effect->player & 1].handCount == 0) {
+            return 0;
+        }
         Ov002_RequestRandomHandIndexOrRemoval(effect->player, 0);
         return 0x7f;
     case 0x7f:
@@ -22,20 +24,28 @@ int Ov002_ResolveOrdealOfATraveler(Ov002Effect *effect) {
         return 0x7e;
     case 0x7e:
         Ov002_ShowOpponentSelection(effect->player,
-                Ov002_GetEffectOptionMessage(effect->id, DUEL.replyValues[0]));
+                                    Ov002_GetEffectOptionMessage(effect->id, DUEL.replyValues[0]));
         return 0x7d;
     case 0x7d: {
         int id, ok;
         Ov002_QueueShowHandCard(effect->player,
-                COPY(DUEL.players[effect->player & 1].hand[EFFECTS.targetIndex]));
+                                COPY(DUEL.players[effect->player & 1].hand[EFFECTS.targetIndex]));
         id = DUEL.players[effect->player & 1].hand[EFFECTS.targetIndex].id;
         ok = 0;
         switch (DUEL.replyValues[0]) {
-        case 0: ok = Card_IsMonster(id); break;
-        case 1: ok = Card_GetType(id) == CARD_TYPE_SPELL; break;
-        case 2: ok = Card_GetType(id) == CARD_TYPE_TRAP; break;
+        case 0:
+            ok = Card_IsMonster(id);
+            break;
+        case 1:
+            ok = Card_GetType(id) == CARD_TYPE_SPELL;
+            break;
+        case 2:
+            ok = Card_GetType(id) == CARD_TYPE_TRAP;
+            break;
         }
-        if (!ok) Ov002_ReturnSlotToHand(effect, BATTLE.player, BATTLE.slot);
+        if (!ok) {
+            Ov002_ReturnSlotToHand(effect, BATTLE.player, BATTLE.slot);
+        }
         return 0;
     }
     }

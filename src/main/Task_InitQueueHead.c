@@ -177,10 +177,11 @@ unsigned long long Task_ScheduleNode(TaskNode *node, unsigned long long flags,
     void (*on_run)(TaskNode *), int (*check)(TaskNode *)) {
     unsigned int index;
     index = flags >> 56;
-    if (index == 0)
+    if (index == 0) {
         index = 6;
-    else
+    } else {
         index--;
+    }
     node->flags = (unsigned int)flags;
     node->on_run = on_run;
     node->check = check;
@@ -199,8 +200,9 @@ void Task_DetachChild(TaskNode *node)
     TaskNode *prev;
 
     flags = node->flags;
-    if (!(flags & 0x4))
+    if (!(flags & 0x4)) {
         return;
+    }
     flags &= ~0x4u;
     node->flags = flags;
     if (flags & 0x2) {
@@ -219,8 +221,9 @@ void Task_DetachChild(TaskNode *node)
         prev->after = next;
         prev = node->before;
         next = prev->after;
-        if (next != 0)
+        if (next != 0) {
             node->after->before = prev;
+        }
     }
 }
 

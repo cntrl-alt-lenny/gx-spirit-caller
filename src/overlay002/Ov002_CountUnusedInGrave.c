@@ -7,7 +7,10 @@ int Ov002_CountUnusedInGrave(int side, u32 id)
     int result = 0;
     u32 i;
     for (i = 0; i < gOv002_Duel.players[side & 1].graveCount; i++) {
-        if (gOv002_Duel.players[side & 1].grave[i].id == id && !gOv002_Duel.players[side & 1].grave[i].used) result++;
+        if (gOv002_Duel.players[side & 1].grave[i].id == id &&
+            !gOv002_Duel.players[side & 1].grave[i].used) {
+            result++;
+        }
     }
     return result;
 }

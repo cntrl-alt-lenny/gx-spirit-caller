@@ -8,8 +8,9 @@ void Ov002_ListCardsForRockBombardment(int player, int unused1, int unused2) {
     unsigned int i;
 
     i = 0;
-    if (gOv002_Duel.players[player & 1].deckCount <= i)
+    if (gOv002_Duel.players[player & 1].deckCount <= i) {
         return;
+    }
     do {
         if (Card_GetType(gOv002_Duel.players[player & 1].deck[i].id) == 6) {
             Ov002_AddToCardList(player, DECK, i);

@@ -11,15 +11,19 @@ void Ov002_UnlinkViserDesOnControlChange(int from, int to) {
     int slot = (from >> 8) & 0xff;
     int newPlayer = to & 0xff;
     int equipped;
-    if (player == newPlayer)
+    if (player == newPlayer) {
         return;
-    if (ACTIVE(PLAYER_OFFSET(player), slot) == 0)
+    }
+    if (ACTIVE(PLAYER_OFFSET(player), slot) == 0) {
         return;
-    if (Ov002_GetSlotCardId(player, slot) != VISER_DES)
+    }
+    if (Ov002_GetSlotCardId(player, slot) != VISER_DES) {
         return;
+    }
     equipped = Ov002_GetEquippedSlot(player, slot);
-    if (equipped == 0xffff)
+    if (equipped == 0xffff) {
         return;
+    }
     Ov002_QueueRemoveSlotLinkBySource(equipped & 0xff, ((u16)equipped >> 8) & 0xff,
             (u16)((u8)player | ((u8)slot << 8)), 1);
 }

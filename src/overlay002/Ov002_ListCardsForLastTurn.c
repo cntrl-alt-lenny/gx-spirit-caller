@@ -13,7 +13,9 @@ void Ov002_ListCardsForLastTurn(int player, int unusedEffectId, int unusedFilter
 
     int id;
     Ov002CardWord *card;
-    if (gOv002_Duel.players[player & 1].deckCount <= i) return;
+    if (gOv002_Duel.players[player & 1].deckCount <= i) {
+        return;
+    }
     card = gOv002_Duel.players[player & 1].deck;
     do {
         id = card->id;

@@ -22,15 +22,25 @@ void DwcMatch_UpdateMatch(int runMatchLogic) {
     DwcMatchWork *d;
     DwcMatchWork *e;
 
-    if (!DWC_MATCH) return;
-    if (Dwc_HasError()) return;
+    if (!DWC_MATCH) {
+        return;
+    }
+    if (Dwc_HasError()) {
+        return;
+    }
     if (runMatchLogic == 0) {
-        if (DWC_MATCH->report) GsReport_UpdateReporting(DWC_MATCH->report);
-        if (!DWC_MATCH->socket) return;
+        if (DWC_MATCH->report) {
+            GsReport_UpdateReporting(DWC_MATCH->report);
+        }
+        if (!DWC_MATCH->socket) {
+            return;
+        }
         Gt2_UpdateSocket(*DWC_MATCH->socket);
         return;
     }
-    if (DWC_MATCH->state == DWC_STATE_NONE) return;
+    if (DWC_MATCH->state == DWC_STATE_NONE) {
+        return;
+    }
     switch (DWC_MATCH->state) {
     case DWC_STATE_RESERVE:
         if (DWC_MATCH->replyTimeout) {
@@ -50,7 +60,9 @@ void DwcMatch_UpdateMatch(int runMatchLogic) {
                         return;
                     }
                 } else {
-                    if (DwcMatch_RetrySearch(0) == 0) return;
+                    if (DwcMatch_RetrySearch(0) == 0) {
+                        return;
+                    }
                 }
             }
         }
@@ -92,7 +104,9 @@ void DwcMatch_UpdateMatch(int runMatchLogic) {
             now = OS_GetTick();
             if (DWC_TICKS_TO_MSEC(now - DWC_MATCH->connectWaitTick) > 25000) {
                 DWC_MATCH->connectWaitTick = 0;
-                if (DwcMatch_RestartOrFail(DWC_MATCH->profileIds[0]) == 0) return;
+                if (DwcMatch_RestartOrFail(DWC_MATCH->profileIds[0]) == 0) {
+                    return;
+                }
             }
         } else if (DWC_MATCH->resend.command == DWC_CMD_CONNECT_DIRECT) {
             now = OS_GetTick();
@@ -100,7 +114,9 @@ void DwcMatch_UpdateMatch(int runMatchLogic) {
                 DWC_MATCH->resend.retries++;
                 if (DWC_MATCH->resend.retries > 5) {
                     DwcMatch_ClearPendingCommand();
-                    if (DwcMatch_RestartOrFail(DWC_MATCH->profileIds[0]) == 0) return;
+                    if (DwcMatch_RestartOrFail(DWC_MATCH->profileIds[0]) == 0) {
+                        return;
+                    }
                 } else {
                     a = DWC_MATCH;
                     b = DWC_MATCH;
@@ -126,7 +142,9 @@ void DwcMatch_UpdateMatch(int runMatchLogic) {
                   DWC_TICKS_TO_MSEC(now - DWC_MATCH->resend.tick) > 19000))) {
                 DwcMatch_ClearPendingCommand();
                 a = DWC_MATCH;
-                if (DwcMatch_RecoverPeerFailure(a->profileIds[DWC_MATCH->peerCount + 1]) == 0) return;
+                if (DwcMatch_RecoverPeerFailure(a->profileIds[DWC_MATCH->peerCount + 1]) == 0) {
+                    return;
+                }
             }
         }
         break;
@@ -140,7 +158,9 @@ void DwcMatch_UpdateMatch(int runMatchLogic) {
                     DwcMatch_ClearPendingCommand();
                     if (DWC_MATCH->matchType == DWC_MATCH_HOST) {
                         a = DWC_MATCH;
-                        if (DwcMatch_RecoverPeerFailure(a->profileIds[DWC_MATCH->peerCount]) == 0) return;
+                        if (DwcMatch_RecoverPeerFailure(a->profileIds[DWC_MATCH->peerCount]) == 0) {
+                            return;
+                        }
                     } else {
                         DwcMatch_RestartPeerMatch();
                     }
@@ -164,7 +184,9 @@ void DwcMatch_UpdateMatch(int runMatchLogic) {
             now = OS_GetTick();
             if (DWC_TICKS_TO_MSEC(now - DWC_MATCH->hostSeenTick) > 30000) {
                 if (DWC_MATCH->pingRetries >= 5) {
-                    if (DwcMatch_RestartOrFail(DWC_MATCH->profileIds[0]) == 0) return;
+                    if (DwcMatch_RestartOrFail(DWC_MATCH->profileIds[0]) == 0) {
+                        return;
+                    }
                 } else {
                     a = DWC_MATCH;
                     b = DWC_MATCH;
@@ -190,26 +212,42 @@ void DwcMatch_UpdateMatch(int runMatchLogic) {
             }
         }
     }
-    if (DWC_MATCH->browser) GsBrowser_UpdateBrowser(DWC_MATCH->browser);
+    if (DWC_MATCH->browser) {
+        GsBrowser_UpdateBrowser(DWC_MATCH->browser);
+    }
     DwcMatch_UpdateReporting(DWC_MATCH->report);
     GsNat_UpdateNegotiations();
-    if (DWC_MATCH->socket) Gt2_UpdateSocket(*DWC_MATCH->socket);
+    if (DWC_MATCH->socket) {
+        Gt2_UpdateSocket(*DWC_MATCH->socket);
+    }
     if (DWC_MATCH->state == DWC_STATE_RESTART_WAIT) {
         now = OS_GetTick();
         if (DWC_TICKS_TO_MSEC(now - DWC_MATCH->restartTick) > 3000) {
-            if (DwcMatch_RetryMatch()) return;
+            if (DwcMatch_RetryMatch()) {
+                return;
+            }
         }
     }
-    if (!DwcMatch_CheckSyncTimeouts()) return;
-    if (!DwcMatch_CheckPeerCommandTimeouts()) return;
+    if (!DwcMatch_CheckSyncTimeouts()) {
+        return;
+    }
+    if (!DwcMatch_CheckPeerCommandTimeouts()) {
+        return;
+    }
     DwcMatch_PollPeerTimers();
-    if (!DWC_MATCH->closeRequested) return;
-    if (DWC_MATCH->state != DWC_STATE_HOSTING) return;
+    if (!DWC_MATCH->closeRequested) {
+        return;
+    }
+    if (DWC_MATCH->state != DWC_STATE_HOSTING) {
+        return;
+    }
     a = DWC_MATCH;
     a->maxMembers = DWC_MATCH->peerCount;
     DwcMatch_PublishHostCapacity();
     DWC_MATCH->closeRequested = 0;
-    if (!DWC_MATCH->closedCallback) return;
+    if (!DWC_MATCH->closedCallback) {
+        return;
+    }
     a = DWC_MATCH;
     a->closedCallback(DWC_MATCH->closedArg);
 }
