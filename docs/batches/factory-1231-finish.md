@@ -14,7 +14,7 @@ three-version gate passes and all GitHub checks are green.
   start-up functions of C++ files, `check_references.py` accepts the compiler's own names by their form.
 - **Packed file names are C.** Tables point into three blocks of names; `config/<region>/file_name_blocks.txt`
   lists them and `tools/file_name_blocks.py` has the rule.
-- **Working memory is C in EUR:** 550 KB more, 524,288 bytes of it one sound buffer.
+- **Working memory is C:** 550 KB more in each version, 524,288 bytes of it one sound buffer.
 - **A new gate check,** `tools/check_link_layout.py`: the linker must put each symbol where `symbols.txt` has
   it. Two build steps correct addresses after the link, so the SHA-1 could not show that.
 - **Thirteen relocations were no pointers** (message numbers, a request, a memory border).
@@ -44,6 +44,6 @@ The pull request sums up the reviews and gives the result of the full three-vers
 
 | Item | Detail |
 |---|---|
-| Working memory in assembly | 45 KB in EUR, where the code reaches several variables from one address; 607 KB each in USA and JPN, which can follow Europe |
+| Working memory in assembly | 45 KB in EUR and 55 KB each in USA and JPN, mostly where the code reaches several variables from one address |
 | Names without proof | 33 placeholder names that EUR code uses, 365 uses of `unk` members |
 | Files that USA and JPN keep for themselves | The original code differs, or no European twin was found |

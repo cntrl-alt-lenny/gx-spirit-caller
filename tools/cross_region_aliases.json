@@ -17,48 +17,8 @@
   },
   {
     "module": "main",
-    "name": "data_02181906",
-    "addr": "0x02181906",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "main",
-    "name": "gWifiSession",
-    "addr": "0x0219b2d4",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "main",
-    "name": "gSoundWaveArcEntries",
-    "addr": "0x0219b2fc",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "main",
-    "name": "gSoundEntries_Last",
-    "addr": "0x0219c408",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "main",
     "name": "gSoundStreamChannelsUsed",
     "addr": "0x0219d9a8",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "main",
-    "name": "gSoclPollSleepTime",
-    "addr": "0x0219ecdc",
     "eur_kind": "bss",
     "usa_kind": "bss",
     "jpn_kind": "bss"
@@ -73,16 +33,8 @@
   },
   {
     "module": "main",
-    "name": "gMbGameInfoBeacon",
-    "addr": "0x021a9880",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "main",
-    "name": "data_021a9940",
-    "addr": "0x021a9940",
+    "name": "data_021a9864",
+    "addr": "0x021a9864",
     "eur_kind": "bss",
     "usa_kind": "bss",
     "jpn_kind": "bss"
@@ -136,34 +88,10 @@
     "jpn_kind": "bss"
   },
   {
-    "module": "ov006",
-    "name": "gOv006_LimitListScene",
-    "addr": "0x0224f2e8",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
     "module": "ov011",
     "name": "gOv011_PathKitaArukiAtari",
     "addr": "0x021d3f20",
     "eur_kind": "data",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov011",
-    "name": "gOv011_PathFaceIcon",
-    "addr": "0x021d3fcc",
-    "eur_kind": "data",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov011",
-    "name": "gOv011_MapScene",
-    "addr": "0x021d4000",
-    "eur_kind": "bss",
     "usa_kind": "bss",
     "jpn_kind": "bss"
   },
