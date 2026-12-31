@@ -141,6 +141,7 @@ class ObjectRelocs:
     functions: dict[str, list[tuple[int, int, str]]]  # section name -> (start, end, name)
     code: set[str]                              # sections that are executable or hold a function
     defined: dict[str, tuple[str, int]]         # global symbol -> section name, offset
+    extent: dict[str, tuple[int, int]]          # section name -> length, alignment
 
 
 def read_object(path: Path) -> ObjectRelocs:
@@ -169,12 +170,13 @@ def read_object(path: Path) -> ObjectRelocs:
     # same-named sections end to end, as the linker does, so that an offset
     # means the same place in both.
     placed: list[int] = []
-    ends: dict[str, int] = {}
+    extent: dict[str, tuple[int, int]] = {}
     for name, s in zip(names, sections, strict=True):
         align = max(s[8], 1)
-        start = (ends.get(name, 0) + align - 1) // align * align
+        end, widest = extent.get(name, (0, 1))
+        start = (end + align - 1) // align * align
         placed.append(start)
-        ends[name] = start + s[5]
+        extent[name] = (start + s[5], max(widest, align))
 
     symbols: list[tuple[str, int, int, int, int]] = []  # name, value, size, info, shndx
     for s in sections:
@@ -231,7 +233,7 @@ def read_object(path: Path) -> ObjectRelocs:
                 # denote it.
                 target, addend = names[shndx], placed[shndx] + value + r_addend
             table[placed[target_index] + r_offset] = Reloc(r_type, target, addend)
-    return ObjectRelocs(relocs, functions, code, defined)
+    return ObjectRelocs(relocs, functions, code, defined, extent)
 
 
 def _function_at(obj: ObjectRelocs, section: str, offset: int) -> str:
@@ -271,10 +273,13 @@ def accepted_by(diff: Difference, objects: list[proven_objects.ProvenObject],
 
 
 def block_symbols(build: Path, block: file_name_blocks.Block) -> set[str]:
-    """What the built C file of a block calls its first byte; nothing if there is code beside the names."""
+    """What the built C file of a block calls its first byte.
+
+    Nothing if there is code beside the names, or if the built data is too short or cannot start there."""
     unit = Path(block.owner).with_suffix(".o")
     original, built = read_object(build / "delinks" / unit), read_object(build / unit)
-    if ".data" in original.code | built.code:
+    length, alignment = built.extent.get(".data", (0, 1))
+    if ".data" in original.code | built.code or length < block.end - block.start or block.start % alignment:
         return set()
     return {name for name, place in built.defined.items() if place == (".data", 0)}
 

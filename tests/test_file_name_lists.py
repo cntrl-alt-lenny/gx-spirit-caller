@@ -46,10 +46,15 @@ def member_of(text: str) -> str:
     raise ValueError(f"unknown ending: {text}")
 
 
+def code_lines(source: str) -> list[str]:
+    """The lines of a file that are not empty, without its comments."""
+    code = re.sub(r"/\*.*?\*/|//[^\n]*", "", source, flags=re.DOTALL)
+    return [line for line in code.splitlines() if line.strip()]
+
+
 def faults(source: str) -> list[str]:
     """What is wrong with one list, given as the text of its file."""
-    code = re.sub(r"/\*.*?\*/", "", source, flags=re.DOTALL)
-    lines = [line for line in code.splitlines() if line.strip()]
+    lines = code_lines(source)
     if not lines:
         return ["no file name"]
     found, seen = [], set()
@@ -78,9 +83,16 @@ class TestFileNameLists(unittest.TestCase):
                     source = path.read_text(encoding="utf-8")
                     self.assertTrue(source.startswith("/* "), "no comment says what the list is")
                     self.assertEqual(faults(source), [])
-                    self.assertIn(f'#include "game/{path.name}"', header)
+                    self.assertIn(f'#include "game/{path.name}"', code_lines(header))
                 checked.add(path)
         self.assertEqual(checked, set(LISTS.glob("*_names.inc")))
+
+    def test_an_include_in_a_comment_does_not_count(self):
+        line = '#include "game/a_names.inc"'
+        self.assertEqual(code_lines(f"/* A. */\n{line}\n"), [line])
+        for comment in (f"/* {line} */", f"/*\n{line}\n*/", f"// {line}"):
+            with self.subTest(comment=comment):
+                self.assertNotIn(line, code_lines(comment))
 
     def test_a_wrong_line_is_found(self):
         for bad in (

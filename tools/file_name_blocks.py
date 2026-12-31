@@ -24,6 +24,9 @@ error, and the check gives no verdict, when:
   * a text in it is no file name: letters, digits and underscores with an
     extension, after folders or not. So no two zeroes stand together;
   * it ends inside a text, or anything but zeroes follows it in the file.
+So is a line of the main module's `symbols.txt` or `delinks.txt` that the strict
+reader of `baseline_renames.py` does not know, because the parsers here would
+skip it, and a section that the module or one file has twice.
 
 A reference is accepted when all of this holds, and in no other case:
   * the original names a label without an addend, and the build names the symbol
@@ -31,11 +34,13 @@ A reference is accepted when all of this holds, and in no other case:
     not zero. Each of the two names has one address in `symbols.txt`;
   * a name of the block starts at the label;
   * the taker is data: the whole word lies in the .data or .rodata of its file
-    and of the main module, no code touches it, and the original has the address
-    of the label there;
+    and of the main module, no code and no other file touches it, and the
+    original has the address of the label there;
   * in the built object of the C file, the symbol is global and stands at the
-    start of .data. No object of that file or of the taker's, original or built,
-    has code in the section (`check_references.py` reads the objects).
+    start of .data. That .data is as long as the block or longer, and its
+    alignment lets it start there. No object of that file or of the taker's,
+    original or built, has code in the section (`check_references.py` reads the
+    objects).
 
 `check_references.py` also fails on a block that no reference needs.
 
@@ -49,8 +54,10 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 try:  # package import: ``from tools.file_name_blocks import ...``
+    from . import baseline_renames
     from .parsers import parse_delinks_file, parse_symbols_file
 except ImportError:  # direct script import
+    import baseline_renames
     from parsers import parse_delinks_file, parse_symbols_file
 
 FILE_NAME = "file_name_blocks.txt"
@@ -112,7 +119,8 @@ class FileNameBlocks:
         word = self.sections[unit, section][0] + offset
         inside = all(start <= word and word + 4 <= end
                      for start, end in (self.data[section], self.sections[unit, section]))
-        if not inside or _touching((word, word + 4), self.code):
+        claimed = _touching((word, word + 4), [there for *_, there in self.claims])
+        if not inside or len(claimed) != 1 or _touching((word, word + 4), self.code):
             return None
         return int.from_bytes(self.read(word, word + 4), "little")
 
@@ -162,23 +170,32 @@ def load(root: Path, region: str) -> FileNameBlocks:
         return FileNameBlocks()
 
     image = root / "extract" / region / "arm9" / "arm9.bin"
-    delinks = config / "arm9" / "delinks.txt"
+    names, delinks = config / "arm9" / "symbols.txt", config / "arm9" / "delinks.txt"
+    strict = baseline_renames.Region()
     try:
+        strict.add_symbols("arm9", names.read_text(encoding="utf-8"), names.relative_to(root).as_posix())
+        strict.add_units("arm9", delinks.read_text(encoding="utf-8"), delinks.relative_to(root).as_posix())
         base = re.search(r"^base_address: (\d+)", image.with_suffix(".yaml").read_text(encoding="utf-8"), re.M)
         content = image.read_bytes()
         module = [(name, (int(start, 16), int(end, 16)), kind) for name, start, end, kind
                   in _MODULE_SECTION.findall(delinks.read_text(encoding="utf-8"))]
     except OSError as exc:
         raise FileNameBlocksError(f"no original of {region}: {exc}") from exc
+    except ValueError as exc:  # a line in no known form, or no text at all
+        raise FileNameBlocksError(str(exc)) from exc
     if base is None:
         raise FileNameBlocksError(f"{image.with_suffix('.yaml').name} of {region} has no base_address")
-    symbols = parse_symbols_file(config / "arm9" / "symbols.txt", "main")
+    symbols = parse_symbols_file(names, "main")
     times = Counter(s.name for s in symbols)
     data = {name: there for name, there, kind in module if DATA_KINDS.get(name) == kind}
     code = [there for _name, there, kind in module if kind == "code"]
     code += [(s.addr, s.addr + max(s.size, 1)) for s in symbols if s.type in ("function", "label")]
     claims = [(u["source"], name, (start, end)) for u in parse_delinks_file(delinks)[1]
               for name, start, end in u["sections"]]
+    placed = Counter([("the module", name) for name, *_ in module] + [claim[:2] for claim in claims])
+    for (holder, section), count in placed.items():
+        if count > 1:
+            raise FileNameBlocksError(f"{delinks.relative_to(root).as_posix()}: {holder} has {section} twice")
     found = FileNameBlocks(
         base=int(base[1]), image=content, data=data, claims=claims,
         labels={s.name: s.addr for s in symbols if s.type == "data" and times[s.name] == 1},

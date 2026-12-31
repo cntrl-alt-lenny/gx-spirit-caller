@@ -21,7 +21,7 @@ ABS32, PC24 = 2, 1
 
 
 def make_elf(relocs, *, text=b"\0" * 32, local_labels=(), functions=(("func_02000000", 0, 32),),
-             rel=False, before=0, section=".text", executable=None, defined=()) -> bytes:
+             rel=False, before=0, section=".text", executable=None, defined=(), align=4) -> bytes:
     """A minimal ARM ELF relocatable: .text, .symtab, .strtab, .rel(a).text, .shstrtab.
 
     `before` puts an earlier, separate `.text` of that many bytes in front, as
@@ -86,7 +86,7 @@ def make_elf(relocs, *, text=b"\0" * 32, local_labels=(), functions=(("func_0200
     headers = [struct.pack("<IIIIIIIIII", *([0] * 10))]
     if before:
         headers.append(struct.pack("<IIIIIIIIII", sh_name[".text"], 1, 0x6, 0, 52, before, 0, 0, 4, 0))
-    headers.append(struct.pack("<IIIIIIIIII", sh_name[".text"], 1, flags, 0, *offsets[".text"], 0, 0, 4, 0))
+    headers.append(struct.pack("<IIIIIIIIII", sh_name[".text"], 1, flags, 0, *offsets[".text"], 0, 0, align, 0))
     headers.append(struct.pack("<IIIIIIIIII", sh_name[".symtab"], 2, 0, 0, *offsets[".symtab"], main + 2, 2, 4, 16))
     headers.append(struct.pack("<IIIIIIIIII", sh_name[".strtab"], 3, 0, 0, *offsets[".strtab"], 0, 0, 1, 0))
     headers.append(struct.pack("<IIIIIIIIII", sh_name[".rela.text"], 9 if rel else 4, 0, 0,
@@ -523,7 +523,7 @@ class TestFileNameBlocks(_TreeCase):
         place = 0x1c if taker == "Load" else 0xc
         image = bytearray(0x30) + names + b"next.bin".ljust(0x10, b"\0")
         at = {"Load": 0, "table": 0x20}[taker] + place
-        struct.pack_into("<I", image, at, NAME_ADDRESSES[label] if word is None else word)
+        struct.pack_into("<I", image, at, word or NAME_ADDRESSES[label])
 
         def elf(side, unit, relocs):
             how = {"functions": (("Load", 0, 32),)} if unit == "Load" else {"functions": (), "section": ".data"}
@@ -585,6 +585,9 @@ class TestFileNameBlocks(_TreeCase):
             with self.subTest(end=end):
                 self._no_verdict("b'' at 0x02000043, which is no file name", blocks=(f"0x02000030\t{end}",))
 
+    def test_the_first_address_after_the_names_is_no_name(self):
+        self._refused("after", 0x13, word=0x02000043, symbols=NAME_SYMBOLS + "after kind:data(any) addr:0x02000043\n")
+
     def test_a_neighbouring_text_fails(self):
         for offset in (0, 5, 7, 0xd):
             with self.subTest(offset=offset):
@@ -619,6 +622,15 @@ class TestFileNameBlocks(_TreeCase):
                 self._refused(objects={("built", "names"): how})
         # symbols.txt has to agree: there first + 4 would be the name, in the build it is not.
         self._refused(offset=4, symbols=NAME_SYMBOLS.replace("addr:0x02000030", "addr:0x02000032"))
+
+    def test_the_built_data_must_cover_the_block_at_its_address(self):
+        for how in ({"text": NAMES[:0x12]}, {"text": NAMES[:6]}, {"text": b""}, {"align": 32}):  # 0x02000030
+            with self.subTest(how=how):
+                self._refused(objects={("built", "names"): how})
+        for how in ({"text": NAMES[:0x13]}, {"align": 16}, {"align": 0}):
+            with self.subTest(how=how):
+                code, out = self._run(objects={("built", "names"): how})
+                self.assertEqual(code, 0, out)
 
     def test_an_addend_in_the_original_fails(self):
         self._refused(("second", 7), 6, word=NAME_ADDRESSES["second"])
@@ -657,6 +669,36 @@ class TestFileNameBlocks(_TreeCase):
     def test_a_word_outside_the_data_of_the_module_or_its_file_fails(self):
         self._refused(delinks=NAME_DELINKS.replace("0x02000020 end:0x02000070", "0x02000030 end:0x02000070"))
         self._refused(delinks=NAME_DELINKS.replace("0x02000020 end:0x02000030", "0x02000020 end:0x0200002c"))
+
+    def test_a_word_that_another_file_claims_too_fails(self):
+        for there in ("start:0x0200002c end:0x02000030", "start:0x02000028 end:0x0200002d"):
+            for section in (".text", ".data"):
+                with self.subTest(there=there, section=section):
+                    self._refused(delinks=NAME_DELINKS.replace(
+                        ".data start:0x02000060 end:0x02000070", f"{section} {there}"))
+
+    def test_a_line_of_the_map_that_no_reader_knows_gives_no_verdict(self):
+        code = "    .text start:0x02000000 end:0x02000020 kind:code"
+        for line in ("    .text start:0x02000000 end:0x0200002F kind:code", "    .text start:0x02000000 end:0x0200003F kind:code",
+                     "    .text start:0x02000000 end:0x02000030  kind:code", "\t.text start:0x02000000 end:0x02000030 kind:code"):
+            with self.subTest(line=line):
+                self._no_verdict("delinks.txt:1: not in the exact form", delinks=NAME_DELINKS.replace(code, line))
+        for line in (" Outer kind:function(arm,size=0x10) addr:0x02000020", " second kind:data(any) addr:0x0200003d",
+                     "second kind:data(any)"):
+            with self.subTest(line=line):
+                self._no_verdict("symbols.txt:9: not in the exact form", symbols=NAME_SYMBOLS + line + "\n")
+
+    def test_a_section_that_stands_twice_gives_no_verdict(self):
+        table = "src/main/data/table.c:\n    complete\n    .data start:0x02000020 end:0x02000030\n"
+        moved = NAME_DELINKS.replace(table, "").replace("next.c", "table.c") + table
+        for delinks, twice in ((moved, "src/main/data/table.c"), (NAME_DELINKS.replace("next.c", "names.c"), "src/main/data/names.c")):
+            with self.subTest(delinks=delinks):
+                self._no_verdict(f"{twice} has .data twice", delinks=delinks)
+        data = "    .data start:0x02000020 end:0x02000070"
+        self._no_verdict("the module has .data twice", delinks=NAME_DELINKS.replace(
+            data, f"    .data start:0x02000020 end:0x02000034 kind:data align:32\n{data}"))
+        # Twice under one file: the strict reader refuses the second line.
+        self._no_verdict("not in the exact form", delinks=NAME_DELINKS + "    .data start:0x0200003d end:0x02000043\n")
 
     def test_the_original_must_have_the_address_there(self):
         self._refused(word=NAME_ADDRESSES["third"])
