@@ -251,9 +251,9 @@ class TestStartUpFunction(SmallTree):
         (self.root / f"extract/{name}/arm9/arm9.bin").write_bytes(
             code(1, shift // 4) + code(40) + code(50) + struct.pack("<I", init))
 
-    def plan(self, **elf) -> dict:
+    def plan(self, sinit: str = "02100018", **elf) -> dict:
         self.region("eur", 0, "grid.cpp", "src/main/grid.cpp")
-        self.region("usa", 16, "02100018", "src/usa/main/Draw.c")
+        self.region("usa", 16, sinit, "src/usa/main/Draw.c")
 
         def compile_unit(root, shadow, version, path, text):
             built = shadow / "a.o"
@@ -315,6 +315,32 @@ class TestStartUpFunction(SmallTree):
         rs.write_plan(self.root, "usa", set(), plan)
         self.assertEqual(self.read(objects), text.format(new, new, new, new))
 
+    def test_a_right_name_becomes_local_too(self):
+        plan = self.plan(sinit="grid.cpp")
+        self.assertEqual(len(plan["good"]), 1)
+        rs.write_plan(self.root, "usa", set(), plan)
+        symbols = self.read("config/usa/arm9/symbols.txt")
+        self.assertIn("\n__sinit_grid.cpp kind:function(arm,size=0x8) addr:0x02100018 local\n", symbols)
+        self.assertIn("\n.p__sinit_grid.cpp kind:data(word) addr:0x02100020 local\n", symbols)
+
+    def test_a_module_without_its_symbols_stops_the_run(self):
+        plan, _main, _other = self.two_modules()
+        (self.root / "config/usa/arm9/symbols.txt").unlink()
+        with self.assertRaisesRegex(ValueError, "main"):
+            rs.write_plan(self.root, "usa", set(), plan)
+
+    def test_only_a_whole_name_with_one_meaning_changes_in_the_evidence(self):
+        def evidence(old: str, *new: str) -> str:
+            started = {("main", BASE + i, old): name for i, name in enumerate(new)}
+            return rs.renamed_evidence(f"main\t{old} runs legacy\n", {"legacy": "Draw"}, started,
+                                       {"main": f"{old} kind:x\n" * len(new)})
+
+        for old, new, right in (("__sinit_old.cpp", ("__sinit_new.cpp", "__sinit_list.cpp"), "__sinit_old.cpp"),
+                                ("__sinit_old.legacy.cpp", ("__sinit_new.cpp",), "__sinit_new.cpp"),
+                                ("__sinit_old-file.cpp", ("__sinit_new.cpp",), "__sinit_new.cpp")):
+            with self.subTest(old):
+                self.assertEqual(evidence(old, *new), f"main\t{right} runs Draw\n")
+
     def test_the_region_calls_it_after_its_file_as_the_compiler_does(self):
         plan = self.plan()
         self.assertEqual([p.problems for p in plan["ports"]], [[]])
@@ -359,8 +385,9 @@ class TestAddresses(SmallTree):
 
     def test_every_address_in_a_name_needs_a_place(self):
         self.assertEqual(self.text("static int Data02100000_02100000;\n"), ("static int Data02100010_02100010;\n", []))
-        for word in ("Data02100000_02100008", "Data02100008_02100000"):
-            self.assertEqual(self.text(f"static int {word};\n")[1], [word])
+        for word in ("Data02100000_02100008", "Data02100008_02100000", "Data02100008data_02100000", "Data_0210000C"):
+            with self.subTest(word):
+                self.assertEqual(self.text(f"static int {word};\n")[1], [word])
         self.assertEqual(rs.translate_comment("/* See Data02100000_02100008. */", two_regions(), "main"),
                          "/* See Data02100000_02100008 (in EUR). */")
 
@@ -372,6 +399,7 @@ class TestAddresses(SmallTree):
         near = [(0x021A0000, 0x021A0010, 0x021A1000)]
         for word, module, ranges, new in (
                 ("field_ov002_021a0004", "ov003", near, "field_ov002_021a4004"),
+                ("field_OV002_021a0004", "ov003", near, "field_OV002_021a4004"),
                 ("field_ov002_021a0004", "ov003", (), "field_ov002_021a4004"),
                 ("field_ov003_021a0004", "ov003", near, "field_ov003_021a1004"),
                 ("field_021a0004", "ov003", near, "field_021a1004"),
@@ -382,6 +410,9 @@ class TestAddresses(SmallTree):
             with self.subTest(word, module=module, near=bool(ranges)):
                 text, unknown = rs.translate(f"static int {word};\n", names, module, set(), near=ranges)
                 self.assertEqual((text, unknown) if new else unknown, (f"static int {new};\n", []) if new else [word])
+
+    def test_a_comparison_is_no_include(self):
+        self.assertEqual(self.text("int f(void) { return to_include < Lost() && end > 0; }\n")[1], ["Lost"])
 
     def test_a_place_inside_the_file_counts_from_its_start(self):
         near = [(BASE + 0x100, BASE + 0x140, BASE + 0x200)]
@@ -494,6 +525,24 @@ class TestOwnHeaders(SmallTree):
         self.assertEqual(rs.translate('#include "game/task.h"\nint a;\n', self.names, "main", own)[0],
                          '#include "../overlay004/task.h"\nint a;\n')
 
+    def test_a_path_from_the_same_folder_leads_to_the_other_folder_too(self):
+        self.write("include/game/user.h", "struct User { int id; };\n")
+        self.write("include/game/save.h", '#include "./user.h"\n')
+        self.write("src/usa/overlay004/user.h", self.MARK)
+        self.assertEqual(self.headers()[1]["src/usa/game/save.h"], '#include "../overlay004/user.h"\n')
+
+    def test_the_folder_says_whose_header_it_is(self):
+        self.names.map["ov002", 0x021A0004] = ("ov002", 0x021A4004)
+        self.names.map["ov003", 0x021A0004] = ("ov003", 0x021A1004)
+        self.names.eur.sections |= {f"ov00{i}": {".data": (0x021A0000, 0x021A0010)} for i in (2, 3)}
+        self.write("src/overlay002/item.h", "typedef int Data_021a0004;\n")
+        self.assertEqual(self.headers()[1]["src/usa/overlay002/item.h"], "typedef int Data_021a4004;\n")
+
+    def test_a_header_with_capitals_is_found(self):
+        own, text = {"game/Hud.h"}, '#include "game/Hud.h"\n'
+        self.assertEqual(rs.european_includes({"src/usa/main/a.c": text}, own), ["src/usa/main/a.c: game/Hud.h"])
+        self.assertEqual(rs.reach_own(text, own, self.names, 1), '#include "../game/Hud.h"\n')
+
     def test_only_the_marked_header_of_another_folder_counts(self):
         self.write("include/game/task.h", "extern int Read(void);\n")
         self.write("src/usa/overlay004/task.h", '#include "../game/task.h"\n')
@@ -522,6 +571,7 @@ class TestOwnHeaders(SmallTree):
 
     def test_an_include_through_a_macro_is_refused(self):
         for text, count in (("#define USER <game/user.h>\n#include USER\n", 1), ("/*\n#include USER\n*/\n", 0),
+                            ("#define USER <game/user.h>\n/* local */ #include USER\n", 1),
                             ('#include /* own */ "../game/user.h"\n#include \\\n"../game/user.h"\n', 0)):
             self.assertEqual(len(rs.european_includes({"src/usa/main/a.c": text}, {"game/user.h"})), count, text)
 
@@ -602,6 +652,14 @@ class TestHeadersOfAWholeRun(SmallTree):
         output = self.refused()
         self.assertIn("unknown name in src/usa/game/user.h: Handler_02100004", output)
         self.assertIn("nothing written", output)
+
+    def test_a_shared_header_is_looked_at_too(self):
+        for text, why in (('#include \\\n"game/user.h"\n', "src/usa/game/types.h: game/user.h still reaches"),
+                          ('#define USER "game/user.h"\n#include USER\n', "include/game/types.h: an include through a macro"),
+                          ("typedef int Handler_02100004;\n", "unknown name in src/usa/game/types.h: Handler_02100004")):
+            with self.subTest(text):
+                self.write("include/game/types.h", text)
+                self.assertIn(why, self.refused())
 
     def test_one_that_cannot_be_mended_stops_the_run(self):
         self.write("src/usa/main/Keep.c", '#include \\\n"game/user.h"\nint Keep;\n')

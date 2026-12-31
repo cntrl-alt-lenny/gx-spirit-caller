@@ -288,6 +288,17 @@ class TestStartUpNames(_TreeCase):
                 self.assertEqual("START-UP: [eur] src/main/func_02000000.c: " in out, bool(status), out)
                 self._main("--version", "eur", "--root", str(root), "--write-baseline")
 
+    def test_a_wrong_name_stops_the_baseline_commands(self):
+        root = self._tree(start_up_elf("a.cpp"), start_up_elf("b.cpp"))
+        baseline = root / "tools/reference_baseline.txt"
+        baseline.parent.mkdir()
+        baseline.write_text("# format 2\n", encoding="utf-8")
+        for mode in ("--write-baseline", "--prune-baseline"):
+            code, out = self._main("--version", "eur", "--root", str(root), mode)
+            self.assertEqual((code, out.count("START-UP: ")), (1, 2), out)
+            self.assertIn("the baseline is unchanged", out)
+            self.assertEqual(baseline.read_text(encoding="utf-8"), "# format 2\n")
+
 
 class TestLinkConstants(_TreeCase):
     """The owner's exception: five pool words, each with its name and value, nothing else."""
