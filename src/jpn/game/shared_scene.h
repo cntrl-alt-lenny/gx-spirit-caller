@@ -22,7 +22,7 @@ typedef struct {
     int searchPlace;                /* 0x28: where Array_FindSorted stopped, or what it found */
     int vblanks;                   /* 0x2c: since the main loop last woke */
     int extraFrames;                /* 0x30: to catch up after a slow frame */
-    int version;
+    int version;                    /* of the game; 0 is the Japanese one */
     int frame;                      /* 0x38: counts all the time */
     int result;                     /* of a scene: what the next one has to know */
     int choice;                     /* 0x40: more of the same */

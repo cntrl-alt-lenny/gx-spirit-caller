@@ -795,6 +795,9 @@ typedef struct {
     int afterArg;               /* 0x14 */
 } SndCaptureEffect;             /* 0x18 bytes */
 
+/* A wave archive in memory: the header, then for each wave its address, or its offset from the
+ * start of the archive (below 0x02000000 (in EUR)), then, when its waves are loaded one by one, one file
+ * offset per wave. */
 typedef struct SndWaveArc {
     unsigned char unk00[8];
     unsigned int fileSize; /* 0x08 */
@@ -841,7 +844,7 @@ typedef struct SndInstCursor {
     unsigned int subNo; /* within an instrument of type 16 or 17, which has several entries */
 } SndInstCursor;
 
-typedef FsFileId SndFileId;
+typedef FsFileId SndFileId; /* the name that src/usa and src/jpn use */
 
 /* The file table of a sound archive. */
 typedef struct {

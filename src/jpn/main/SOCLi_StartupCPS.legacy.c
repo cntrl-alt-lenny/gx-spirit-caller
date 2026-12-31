@@ -1,5 +1,5 @@
 #include "../game/socket_service.h"
-#include <game/sockets.h>
+#include "../game/sockets.h"
 #include <nitro/mi.h>
 
 extern void CPSi_RecvCallbackFunc(void *source, void *destination, unsigned char *packet,

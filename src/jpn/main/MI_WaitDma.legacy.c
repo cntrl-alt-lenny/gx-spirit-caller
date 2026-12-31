@@ -13,12 +13,12 @@ void MI_WaitDma(int channel) {
     }
     if (channel == 0) {
         /* channel 0 also copies one halfword from address 0 to address 0 */
-        volatile unsigned int *registers = (volatile unsigned int *)DMA_REGISTERS;
+        volatile unsigned int *registers =
+            (volatile unsigned int *)(DMA_REGISTERS + channel * 12);
 
-        *(volatile unsigned int *)(0x04000000 + channel * 12 + 0xb0) = 0;
-        *(volatile unsigned int *)((char *)registers + channel * 12 + 4) = 0;
-        *(volatile unsigned int *)((char *)registers + channel * 12 + 8) =
-            DMA_ENABLE | DMA_SOURCE_FIXED | DMA_DEST_FIXED | 1;
+        registers[0] = 0;
+        registers[1] = 0;
+        registers[2] = DMA_ENABLE | DMA_SOURCE_FIXED | DMA_DEST_FIXED | 1;
     }
     OS_RestoreIrq(irq);
 }

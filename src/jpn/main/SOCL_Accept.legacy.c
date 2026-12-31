@@ -1,4 +1,4 @@
-#include <game/sockets.h>
+#include "../game/sockets.h"
 
 /* Makes a new stream socket on the same local port and waits there for a connection. Returns the
  * new socket. */

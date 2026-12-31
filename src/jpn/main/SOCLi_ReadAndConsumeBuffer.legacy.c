@@ -1,4 +1,4 @@
-#include <game/sockets.h>
+#include "../game/sockets.h"
 
 int SOCLi_ReadAndConsumeBuffer(Socket *socket, int buffer, int size, u16 *remotePort,
                                unsigned int *remoteAddress, int wait, int flags) {

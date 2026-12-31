@@ -1,5 +1,5 @@
 #include "../game/gs_sockets.h"
-#include <game/sockets.h>
+#include "../game/sockets.h"
 
 /* The console's own address and the socket's local port; both 0 while there is no address. */
 int SOC_GetSockName(int handle, SocketAddress *out) {

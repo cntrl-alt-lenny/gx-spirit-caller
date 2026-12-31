@@ -10,16 +10,15 @@ int Ov002_ChooseEquipTarget(Ov002Effect *effect, Ov002Effect *previous) {
     if (PLAYER_TYPE[effect->player] == COMPUTER_PLAYER) {
         return Ov002_AiChooseEffectTarget(effect, previous, EFFECT_KEY_EQUIP_TARGET);
     }
-    if (EFFECTS.choiceState != 0) {
-        goto resumeChoice;
+    if (EFFECTS.choiceState == 0) {
+        if (Ov002_CountFittingSlots(effect) == 0) {
+            return 1;
+        }
+        Ov002_ShowPrompt(effect->player, MSG_EQUIP_TARGET);
+        Ov002_StartSlotSelection(
+                effect->player, EFFECT_KEY_EQUIP_TARGET, (int)Ov002_EffectFitsSlot);
+        EFFECTS.choiceState++;
+        return 0;
     }
-    if (Ov002_CountFittingSlots(effect) == 0) {
-        return 1;
-    }
-    Ov002_ShowPrompt(effect->player, MSG_EQUIP_TARGET);
-    Ov002_StartSlotSelection(effect->player, EFFECT_KEY_EQUIP_TARGET, (int)Ov002_EffectFitsSlot);
-    EFFECTS.choiceState++;
-    return 0;
-resumeChoice:
     return Ov002_ChoosePlayerFieldTarget(effect, previous);
 }

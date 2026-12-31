@@ -1,4 +1,4 @@
-#include <game/sockets.h>
+#include "../game/sockets.h"
 #include <nitro/os_time.h>
 
 #define DNS_HEADER_SIZE 12

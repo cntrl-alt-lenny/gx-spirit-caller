@@ -1,4 +1,4 @@
-#include <game/sockets.h>
+#include "../game/sockets.h"
 #include <nitro/mi.h>
 #include <nitro/os_irq.h>
 

@@ -16,14 +16,8 @@ extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect
 void Ov002_UpdateCastleOfDarkIllusions(int player, int slot, int skip) {
     u16 source;
     int side, targetSlot;
-    Ov002Slot *entry;
-    char *cursor;
-    int slotOffset = SLOT_OFFSET(slot);
-    int rowOffset = PLAYER_OFFSET(player);
-    /* The two slot flags tests share a base computed before the slot offset. */
-    u32 rowFlags = (u32)gOv002_Duel_SlotFlags + rowOffset;
 
-    if (((*(u32 *)(rowFlags + slotOffset) >> 5) & 1) == 0) {
+    if (((SLOT(player, slot).flags >> 5) & 1) == 0) {
         return;
     }
     if (Ov002_GetSlotCounterBelowLimit(player, slot) >= 4) {
@@ -33,26 +27,20 @@ void Ov002_UpdateCastleOfDarkIllusions(int player, int slot, int skip) {
     if (skip != 0) {
         return;
     }
-    if (((*(u32 *)(rowFlags + slotOffset) >> 6) & 1) != 0) {
+    if (((SLOT(player, slot).flags >> 6) & 1) != 0) {
         return;
     }
-    entry = &CURSOR_SLOT((char *)&DUEL + rowOffset);
-    Ov002_QueueCardActivation(player, slot,
-            COPY(((Ov002Slot *)((char *)entry + slotOffset))->card));
+    Ov002_QueueCardActivation(player, slot, COPY(SLOT(player, slot).card));
     source = (u8)player | ((u8)slot << 8);
     for (side = 0; side < 2; side++) {
-        cursor = ROW_BYTES(side);
-        entry = &CURSOR_SLOT(cursor);
         for (targetSlot = 0; targetSlot < MONSTER_SLOTS; targetSlot++) {
-            if (entry->card.id != 0 && CURSOR_SLOT(cursor).faceUp != 0 &&
-                    (((CURSOR_SLOT(cursor).flags >> 1) | (CURSOR_SLOT(cursor).flags >> 2)) & 1) ==
-                            0 &&
+            if (SLOT(side, targetSlot).card.id != 0 && SLOT(side, targetSlot).faceUp != 0 &&
+                    (((SLOT(side, targetSlot).flags >> 1) | (SLOT(side, targetSlot).flags >> 2)) &
+                            1) == 0 &&
                     Ov002_GetSlotType(side, targetSlot) == TYPE_ZOMBIE &&
                     Ov002_GetSlotLinkKind(side, targetSlot, player, slot) != 0) {
                 Ov002_QueueAddSlotEffect(side, targetSlot, source, 7, 0);
             }
-            entry++;
-            cursor = cursor + sizeof(Ov002Slot);
         }
     }
 }

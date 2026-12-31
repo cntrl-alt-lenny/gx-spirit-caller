@@ -5,8 +5,8 @@ typedef void *(*AllocFn)(int, int);
 typedef void (*FreeFn)(int block, void *p, int size);
 extern AllocFn gSocAlloc;
 extern FreeFn gSocFree;
-typedef void (*CpsFreeFn)(void *q);
-extern CpsFreeFn gCpsFree;
+typedef void (*fn_02074638_t)(void *q);
+extern fn_02074638_t gCpsFree;
 extern void (*gCpsNotify)(void);
 
 #endif

@@ -1,5 +1,5 @@
 #include "../game/socket_service.h"
-#include <game/sockets.h>
+#include "../game/sockets.h"
 
 /* Returns the new socket; `from` gets the port and address of the other side. */
 int SOC_Accept(Socket *socket, SocketAddress *from) {

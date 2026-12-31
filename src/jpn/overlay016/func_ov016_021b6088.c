@@ -9,7 +9,7 @@ int Ov016_OpenRoster(Roster *roster) {
 
     MIi_CpuClearFast(0, &gOv016_Roster, sizeof(gOv016_Roster));
     roster->cursor = 0;
-    roster->unk24 = 0;
+    roster->cursorCopy = 0;
     MIi_CpuClearFast(0, G2_GetBG0CharPtr() + 2 * TILE_SIZE, SCREEN_TITLE_COLUMNS * 2 * TILE_SIZE);
     Text_InitArea(&gTextState, SCREEN_TITLE_COLUMNS, 2);
     text = GameText_Get(TEXT_ROSTER);

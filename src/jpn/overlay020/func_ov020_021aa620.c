@@ -1,6 +1,6 @@
 /* Only the 12 and 14 pixel fonts are loaded here. The European version also loads the 10 pixel one. */
 #include "../game/ov020_strings.h"
-#include "game/ov020_values.h"
+#include "../game/ov020_values.h"
 #include "game/text_place.h"
 /* Only the capacity call needs a local prototype. With the shared u16 result
  * the compiler omits the narrowing in Ov020_AddCellSprites. */

@@ -1,4 +1,4 @@
-#include <game/sockets.h>
+#include "../game/sockets.h"
 
 /* SOCKET_STREAM_DIRECT always reads through the receive thread. Others read from the buffer; when
  * it is empty, bit 0 of wait makes the receive thread wait for data, else SOCL_ERROR_WOULD_BLOCK. */

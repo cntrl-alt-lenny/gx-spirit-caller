@@ -8,10 +8,9 @@ typedef unsigned int   u32;
 
 int Ov002_CanActivateMisfortune(Ov002Effect *self)
 {
-    if (self->event == EVENT_USE_SPELL_TRAP_TABLE)
-        goto ret1;
-    if ((gOv002_Duel.players[self->player & 1].slots[PLAYER_EFFECTS].flags >> 0x12) & 1)
+    if (self->event != EVENT_USE_SPELL_TRAP_TABLE &&
+            ((gOv002_Duel.players[self->player & 1].slots[PLAYER_EFFECTS].flags >> 0x12) & 1)) {
         return 0;
-ret1:
+    }
     return 1;
 }

@@ -3,7 +3,7 @@
 #include <nitro/types.h>
 
 #define BYTE_HIGH_BITS 0x80808080
-#define MINUS_ONE_PER_BYTE 0xfefefeff
+#define MINUS_ONE_PER_BYTE 0xfefefeff /* adding it is subtracting 0x01010101 */
 
 int strcmp(const u8 *left, const u8 *right) {
     u32 c, rightWord;

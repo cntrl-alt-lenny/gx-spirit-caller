@@ -1,6 +1,7 @@
 #include "../game/ov021_strings.h"
 #include "../game/ov021_core.h"
 
+/* The texts of the credits in the Japanese version, in the order of gOv021_RollTextsEnglish. */
 char *gOv021_RollTextsJapanese[ROLL_TEXTS] = {
     gOv021_RollTextJ00, gOv021_RollTextJ01, gOv021_RollTextJ02, gOv021_RollTextJ03,
     gOv021_RollTextJ04, gOv021_RollTextJ05, gOv021_RollTextJ06, gOv021_RollTextJ07,

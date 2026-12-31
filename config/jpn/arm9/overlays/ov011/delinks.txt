@@ -199,9 +199,12 @@ src/jpn/overlay011/Ov011_AddPartOfDay.c:
     .text start:0x021d1e14 end:0x021d1f18
     .rodata start:0x021d34e0 end:0x021d3530
 
-src/jpn/overlay011/Ov011_InitGrid.c:
+src/jpn/overlay011/ov011_grid.cpp:
     complete
     .text start:0x021d1f18 end:0x021d2ea0
+    .init start:0x021d3530 end:0x021d3564
+    .ctor start:0x021d3564 end:0x021d3568
+    .bss start:0x021d4720 end:0x021d4740
 
 src/jpn/overlay011/gOv011_Buttons.c:
     complete
@@ -218,10 +221,6 @@ src/jpn/overlay011/bss/data_ov011_bss.s:
 src/jpn/overlay011/bss/data_ov011_bss_021d4138.s:
     complete
     .bss start:0x021d4138 end:0x021d4594
-
-src/jpn/overlay011/gOv011_WalkGridDestructor.c:
-    complete
-    .bss start:0x021d4720 end:0x021d4740
 
 src/jpn/overlay011/gOv011_ButtonLooks.c:
     complete

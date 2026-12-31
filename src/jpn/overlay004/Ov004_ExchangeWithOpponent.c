@@ -1,5 +1,5 @@
+#include "../game/ov004_setup_state.h"
 #include "ov004_wifi_task.h"
-#include "../game/wifi_data.h"
 
 #define WIFI_TIME 144000                    /* 40 minutes, in frames */
 /* The values that ov003_core.h names */

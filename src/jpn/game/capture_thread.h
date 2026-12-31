@@ -6,7 +6,7 @@
 typedef struct {
     OSThread thread;
     u32 stack[0x400 / sizeof(u32)];    /* 0x0c0 */
-} SoundCaptureThread;
-extern SoundCaptureThread gSndCaptureThread;
+} data_021a5260_t;
+extern data_021a5260_t gSndCaptureThread;
 
 #endif

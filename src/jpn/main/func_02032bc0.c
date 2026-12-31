@@ -1,8 +1,7 @@
+#include "../game/wifi_link.h"
 #include "../game/wifi_session.h"
 
-/* Given to the friend library with Wifi_ForwardSecondFriendCallback: hands its first two values on to the game's
- * callback, if one is set.
- * It is kept as DwcFriendsWork.firstFriendCallback. */
+/* Forward the two values from the friend library if the session has a callback. */
 void Wifi_ForwardFirstFriendCallback(int a, int b, void *session, int unused) {
     void (*callback)(int, int) = ((WifiSession *)session)->firstFriendCallback;
 

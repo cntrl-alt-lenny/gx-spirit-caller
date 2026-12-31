@@ -17,11 +17,13 @@ u32 gDuelEffectsMainCameraCommands[] = {
     SC_WAIT_UNTIL(OPERAND_NUMBER, SC_EQ, 2, 0),
     SC_CALCULATE(OPERAND_NUMBER, SC_AND, 0, -2),
 
+    /* data_020e10f0 (in EUR) */
     SC_WAIT_UNTIL(OPERAND_NUMBER, SC_BITS_SET, 0, 1),
     SC_JUMP_IF(OPERAND_NUMBER, SC_NE, 2, 1, 0, gDuelEffectsMainCameraCommands[34]),
     SC_JUMP_IF(OPERAND_NUMBER, SC_NE, 3, 3, 0, gDuelEffectsMainCameraCommands[34]),
     SC_JUMP(gDuelEffectsMainCameraCommands[77]),
 
+    /* data_020e1118 (in EUR) */
     SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 2, 6, 0, gDuelEffectsMainCameraCommands[115]),
     SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 2, 15, 0, gDuelEffectsMainCameraCommands[139]),
     SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 2, 16, 0, gDuelEffectsMainCameraCommands[167]),
@@ -39,6 +41,7 @@ u32 gDuelEffectsMainCameraCommands[] = {
     SC_CALCULATE(OPERAND_NUMBER, SC_AND, 0, -2),
     SC_JUMP(gDuelEffectsMainCameraCommands[24]),
 
+    /* data_020e11c4 (in EUR) */
     SC_CALL(gDuelEffectsMainCamera_SelectClearColour),
     SC_WAIT_UNTIL(OPERAND_NUMBER, SC_BITS_SET, 0, 1),
     SC_SET(33, 96),
@@ -60,6 +63,7 @@ u32 gDuelEffectsMainCameraCommands[] = {
     SC_CALCULATE(OPERAND_NUMBER, SC_AND, 0, -2),
     SC_JUMP(gDuelEffectsMainCameraCommands[24]),
 
+    /* data_020e125c (in EUR) */
     SC_WAIT_UNTIL(OPERAND_NUMBER, SC_BITS_SET, 0, 1),
     SC_MOVE_TARGET(OPERAND_VALUE, SC_ASYNC, 8, 32, 33, 34),
     SC_MOVE_EYE(OPERAND_VALUE, SC_ASYNC, 8, 35, 36, 37),
@@ -72,6 +76,7 @@ u32 gDuelEffectsMainCameraCommands[] = {
     SC_CALCULATE(OPERAND_NUMBER, SC_AND, 0, -2),
     SC_JUMP(gDuelEffectsMainCameraCommands[24]),
 
+    /* data_020e12bc (in EUR) */
     SC_WAIT_UNTIL(OPERAND_NUMBER, SC_BITS_SET, 0, 1),
     SC_WAIT_UNTIL(OPERAND_NUMBER, SC_EQ, 3, 1),
     SC_MOVE_TARGET(OPERAND_NUMBER, SC_ASYNC, 30, 0, 0, 24),
@@ -86,6 +91,7 @@ u32 gDuelEffectsMainCameraCommands[] = {
     SC_CALCULATE(OPERAND_NUMBER, SC_AND, 0, -2),
     SC_JUMP(gDuelEffectsMainCameraCommands[24]),
 
+    /* data_020e132c (in EUR) */
     SC_WAIT_UNTIL(OPERAND_NUMBER, SC_BITS_SET, 0, 1),
     SC_WAIT_UNTIL(OPERAND_NUMBER, SC_EQ, 3, 1),
     SC_MOVE_TARGET(OPERAND_NUMBER, SC_ASYNC, 30, 0, 0, 32),
@@ -99,6 +105,7 @@ u32 gDuelEffectsMainCameraCommands[] = {
     SC_CALCULATE(OPERAND_NUMBER, SC_AND, 0, -2),
     SC_JUMP(gDuelEffectsMainCameraCommands[24]),
 
+    /* data_020e1394 (in EUR) */
     SC_WAIT_UNTIL(OPERAND_NUMBER, SC_BITS_SET, 0, 1),
     SC_WAIT_UNTIL(OPERAND_NUMBER, SC_EQ, 3, 1),
     SC_MOVE_TARGET(OPERAND_NUMBER, SC_ASYNC, 30, 0, 136, 0),
@@ -121,6 +128,7 @@ u32 gDuelEffectsMainCameraCommands[] = {
     SC_CALCULATE(OPERAND_NUMBER, SC_AND, 0, -2),
     SC_JUMP(gDuelEffectsMainCameraCommands[24]),
 
+    /* data_020e144c (in EUR) */
     SC_WAIT_UNTIL(OPERAND_NUMBER, SC_BITS_SET, 0, 1),
     SC_WAIT_UNTIL(OPERAND_NUMBER, SC_EQ, 3, 1),
     SC_MOVE_TARGET(OPERAND_NUMBER, SC_ASYNC, 30, 0, 136, 0),
@@ -134,6 +142,7 @@ u32 gDuelEffectsMainCameraCommands[] = {
     SC_CALCULATE(OPERAND_NUMBER, SC_AND, 0, -2),
     SC_JUMP(gDuelEffectsMainCameraCommands[24]),
 
+    /* data_020e14b4 (in EUR) */
     SC_WAIT_UNTIL(OPERAND_NUMBER, SC_BITS_SET, 0, 1),
     SC_WAIT_UNTIL(OPERAND_NUMBER, SC_EQ, 3, 1),
     SC_MOVE_TARGET(OPERAND_NUMBER, SC_ASYNC, 30, 0, 136, 0),
@@ -147,6 +156,7 @@ u32 gDuelEffectsMainCameraCommands[] = {
     SC_CALCULATE(OPERAND_NUMBER, SC_AND, 0, -2),
     SC_JUMP(gDuelEffectsMainCameraCommands[24]),
 
+    /* data_020e151c (in EUR) */
     SC_WAIT_UNTIL(OPERAND_NUMBER, SC_BITS_SET, 0, 1),
     SC_WAIT_UNTIL(OPERAND_NUMBER, SC_EQ, 3, 1),
     SC_MOVE_TARGET(OPERAND_NUMBER, SC_ASYNC, 8, 0, 0, 32),
@@ -160,6 +170,7 @@ u32 gDuelEffectsMainCameraCommands[] = {
     SC_CALCULATE(OPERAND_NUMBER, SC_AND, 0, -2),
     SC_JUMP(gDuelEffectsMainCameraCommands[24]),
 
+    /* data_020e1584 (in EUR) */
     SC_WAIT_UNTIL(OPERAND_NUMBER, SC_BITS_SET, 0, 1),
     SC_WAIT_UNTIL(OPERAND_NUMBER, SC_EQ, 3, 1),
     SC_MOVE_TARGET(OPERAND_NUMBER, SC_ASYNC, 8, 0, 0, 32),
@@ -173,6 +184,7 @@ u32 gDuelEffectsMainCameraCommands[] = {
     SC_CALCULATE(OPERAND_NUMBER, SC_AND, 0, -2),
     SC_JUMP(gDuelEffectsMainCameraCommands[24]),
 
+    /* data_020e15ec (in EUR) */
     SC_WAIT_UNTIL(OPERAND_NUMBER, SC_BITS_SET, 0, 1),
     SC_WAIT_UNTIL(OPERAND_NUMBER, SC_EQ, 3, 1),
     SC_MOVE_TARGET(OPERAND_NUMBER, SC_ASYNC, 8, 0, 0, 32),
