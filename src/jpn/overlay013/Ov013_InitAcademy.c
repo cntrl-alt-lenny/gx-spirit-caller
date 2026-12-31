@@ -28,7 +28,7 @@ int Ov013_InitAcademy(void) {
     REG_SWAP_BUFFERS = 2;                       /* the depth buffer has W values */
     G3X_SetClearColor(0, 31, 0x7fff, 63, 0);
     REG_VIEWPORT = 0xbfff0000;                  /* 256 x 192 */
-    NNS_FndInitAllocatorForExpHeap(&gOv013_Allocator, gMemoryState.heap, 4);
+    NNS_FndInitAllocatorForExpHeap(&gOv013_Work.allocator, gMemoryState.heap, 4);
     NNS_GfdInitFrmTexVramManager(2, 1);
     NNS_GfdInitFrmPlttVramManager(0x10000, 1);
 

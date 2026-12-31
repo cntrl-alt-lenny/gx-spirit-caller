@@ -15,8 +15,7 @@ extern WmCommandBuffer gWmCommandBuffers[WM_COMMAND_BUFFERS];
 extern void *gWmCommandBufferMessages[WM_COMMAND_BUFFERS];
 WmCommandBuffer *WmGetCommandBuffer4Arm7(void);
 
-/* WM_EVENT_PORT. gWmPortEvent_Mac and gWmPortEvent_Ssid are `mac` and `ssid` of one that WmReceiveFifo
- * builds itself. */
+/* WM_EVENT_PORT. gWmPortEvent is one that WmReceiveFifo builds itself. */
 typedef struct {
     unsigned short command;
     unsigned short error;
@@ -161,11 +160,20 @@ typedef struct {
     unsigned short consoleNumber;
 } HostNotice;
 
-typedef struct Callback {
-        unsigned short command;
-        unsigned short error;
-        unsigned short state;   /* 0x04: of the indications too */
+typedef struct {
+    unsigned short command;
+    unsigned short error;
+    unsigned short state;       /* 0x04: of the indications too */
 } WmEventHeader;
+
+/* WM_COMMAND_MEASURE_CHANNEL: how busy a channel is. */
+typedef struct {
+    unsigned short command;
+    unsigned short error;
+    unsigned short unk04[2];
+    unsigned short channel;     /* 0x08 */
+    unsigned short load;        /* 0x0a */
+} WmMeasureEvent;
 
 union WmEvent {
     WmEventHeader head;
@@ -180,6 +188,7 @@ union WmEvent {
     WmSentEvent sent;
     WmScanEvent scan;
     WmScanExEvent scanEx;
+    WmMeasureEvent measure;
 };
 
 /* What a parent is told to be: WM_SetParentParameter. */
@@ -212,13 +221,6 @@ typedef struct WmScanParameter {
         unsigned short macWords[3];
     };
 } WmScanParameter;
-
-/* The answer of WM_MeasureChannel: how busy a channel is. */
-typedef struct MeasureCallback {
-    unsigned short command, error;
-    unsigned char pad4[4];
-    unsigned short channel, load;
-} MeasureCallback;
 
 extern WmPortEvent gWmPortEvent;    /* the event for the ports */
 

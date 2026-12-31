@@ -16,19 +16,15 @@ typedef union {
     u32 packed;
 } BattleStats;
 
-/* Separate addresses for mode, atk, def and destroy keep the original indexed loads. */
-#define SIDE_FIELD(label, offset) (*(int *)((char *)(label) + (offset)))
-#define DESTROYED(side) SIDE_FIELD(gOv002_BattleDestroyed, (side) * (int)sizeof(Ov002BattleCard))
+#define DESTROYED(side) gOv002_BattleDestroyed[side].value
 extern int Card_GetFlipKind(int id);
 extern void Ov002_QueueAddSlotEffect(
         int player, int slot, unsigned short effectKey, int kindAndParameter, unsigned short value);
 
 /* Resolve damage in stages so effects can change the cards before the final comparison. */
 int Ov002_ResolveDamageCalculation(int player) {
-    int attackerOffset = player * (int)sizeof(Ov002BattleCard);
-    int targetOffset = (1 - player) * (int)sizeof(Ov002BattleCard);
-    Ov002BattleCard *attacker = (Ov002BattleCard *)((char *)gOv002_BattleSides + attackerOffset);
-    Ov002BattleCard *target = (Ov002BattleCard *)((char *)gOv002_BattleSides + targetOffset);
+    Ov002BattleCard *attacker = &gOv002_BattleSides[player];
+    Ov002BattleCard *target = &gOv002_BattleSides[1 - player];
     int other = BATTLE.other;
     BattleStats comparison;
     u16 amounts[2];
@@ -140,10 +136,10 @@ int Ov002_ResolveDamageCalculation(int player) {
                 (u16)BATTLE.sides[0].id, (u16)BATTLE.sides[1].id, 0);
         Ov002_RefreshBattleStats(2);
         if (BATTLE.shortRoute == 0) {
-            comparison.stats[0] = SIDE_FIELD(gOv002_BattleStats_Attack, attackerOffset);
-            comparison.stats[1] = SIDE_FIELD(gOv002_BattleSides_Defending, targetOffset)
-                                    ? SIDE_FIELD(gOv002_BattleStats_Defense, targetOffset)
-                                    : SIDE_FIELD(gOv002_BattleStats_Attack, targetOffset);
+            comparison.stats[0] = gOv002_BattleStats_Attack[player].value;
+            comparison.stats[1] = gOv002_BattleSides_Defending[1 - player].value
+                                    ? gOv002_BattleStats_Defense[1 - player].value
+                                    : gOv002_BattleStats_Attack[1 - player].value;
             if (BATTLE.direct == 0) {
                 if (attacker->id == KINETIC_SOLDIER || attacker->id == 0x14cc ||
                         attacker->id == 0x152d) {

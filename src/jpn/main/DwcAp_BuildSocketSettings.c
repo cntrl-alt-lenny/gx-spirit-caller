@@ -2,6 +2,7 @@
 #include "../game/dwc_ap_scan.h"
 #include "../game/dwc_session.h"
 
+
 /* Fills the socket settings: the template, the caller's memory functions and, for a saved
  * connection, its addresses. */
 void DwcAp_BuildSocketSettings(DwcApContext *context, DwcApWork *work,

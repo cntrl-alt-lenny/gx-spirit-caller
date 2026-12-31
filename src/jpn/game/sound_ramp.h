@@ -23,11 +23,4 @@ typedef struct {
 extern CategoryVolume gSoundCategoryVolumes[3];
 extern void Sound_InitTrackFade(SoundShortRamp *fade, int value);
 
-typedef struct {
-    unsigned short value;
-    char pad02[sizeof(CategoryVolume) - sizeof(unsigned short)];
-} CategoryScale;
-
-extern CategoryScale gSoundCategoryVolumes_Scale[];
-
 #endif

@@ -4,7 +4,7 @@
 int Ov011_StartStoryAndGetSpotField(void) {
     u32 time;
 
-    StoryEvent_PreviewScript(&gOv011_Script);
+    StoryEvent_PreviewScript(&gOv011_Map.script);
     Story_PrepareScript();
     Ov000_StartScript(SCRIPT_WORK()->script);
     time = SysWork_GetTime();

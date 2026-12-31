@@ -2,18 +2,16 @@
 #include <nnsys/g2d.h>
 #include <nitro/mi.h>
 
+#define CLEAR(value, table) MIi_CpuClear16(value, table, sizeof(table))
+
 void NNS_G2dInitOamManagerModule(void) {
-    MIi_CpuClear16(0xc0,   gNNS_G2dOamManagerBuffers_Oam0, sizeof(gNNS_G2dOamManagerBuffers_Oam0));
-    MIi_CpuClear16(0xc0,   gNNS_G2dOamManagerBuffers_Oam1, sizeof(gNNS_G2dOamManagerBuffers_Oam1));
-    MIi_CpuClear16(0xc0,   gNNS_G2dOamManagerBuffers_Oam2, sizeof(gNNS_G2dOamManagerBuffers_Oam2));
-    MIi_CpuClear16(0xffff, gNNS_G2dOamManagerBuffers[0].spriteOwner,
-        sizeof(gNNS_G2dOamManagerBuffers[0].spriteOwner));
-    MIi_CpuClear16(0xffff, gNNS_G2dOamManagerBuffer1, sizeof(gNNS_G2dOamManagerBuffer1));
-    MIi_CpuClear16(0xffff, gNNS_G2dOamManagerBuffer2, sizeof(gNNS_G2dOamManagerBuffer2));
-    MIi_CpuClear16(0xffff, gNNS_G2dOamManagerBuffers_AffineOwners0,
-        sizeof(gNNS_G2dOamManagerBuffers_AffineOwners0));
-    MIi_CpuClear16(0xffff, gNNS_G2dOamManagerBuffers_AffineOwners1,
-        sizeof(gNNS_G2dOamManagerBuffers_AffineOwners1));
-    MIi_CpuClear16(0xffff, gNNS_G2dOamManagerBuffers_AffineOwners2,
-        sizeof(gNNS_G2dOamManagerBuffers_AffineOwners2));
+    CLEAR(0xc0, gNNS_G2dOamManagerBuffers[0].sprites);
+    CLEAR(0xc0, gNNS_G2dOamManagerBuffers[1].sprites);
+    CLEAR(0xc0, gNNS_G2dOamManagerBuffers[2].sprites);
+    CLEAR(0xffff, gNNS_G2dOamManagerBuffers[0].spriteOwner);
+    CLEAR(0xffff, gNNS_G2dOamManagerBuffers[1].spriteOwner);
+    CLEAR(0xffff, gNNS_G2dOamManagerBuffers[2].spriteOwner);
+    CLEAR(0xffff, gNNS_G2dOamManagerBuffers[0].affineOwner);
+    CLEAR(0xffff, gNNS_G2dOamManagerBuffers[1].affineOwner);
+    CLEAR(0xffff, gNNS_G2dOamManagerBuffers[2].affineOwner);
 }

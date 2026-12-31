@@ -68,9 +68,9 @@ int Ov011_SnapTargetToSlot(void) {
 
     if (gOv011_MapScene.work.signal == SIGNAL_FOUND) {
         Ov011_GetSlotPosition(map->targetSlot, &x, &y);
-        if (map->targetX != x || map->targetY != y) {
-            map->targetX = x;
-            map->targetY = y;
+        if (map->target.x != x || map->target.y != y) {
+            map->target.x = x;
+            map->target.y = y;
             Ov011_ScrollToTarget();
             map->freeScroll = 0;
             return 1;
@@ -94,12 +94,12 @@ void Ov011_UpdateScroll(void) {
         }
         if (map->signal == SIGNAL_FOUND) {
             Ov011_GetSlotPosition(map->targetSlot, &slotX, &slotY);
-            map->targetX = slotX;
-            map->targetY = slotY;
+            map->target.x = slotX;
+            map->target.y = slotY;
         } else {
             Touch_GetPoint(&x, &y);
-            map->targetX = FX(x) + map->scroll.x;
-            map->targetY = FX(y) + map->scroll.y;
+            map->target.x = FX(x) + map->scroll.x;
+            map->target.y = FX(y) + map->scroll.y;
         }
         Ov011_ScrollToTarget();
         map->freeScroll = 0;
@@ -120,8 +120,8 @@ void Ov011_UpdateScroll(void) {
         if (map->view != VIEW_AREA) {
             return;
         }
-        map->targetX = FX(x) + map->scroll.x;
-        map->targetY = FX(y) + map->scroll.y;
+        map->target.x = FX(x) + map->scroll.x;
+        map->target.y = FX(y) + map->scroll.y;
     } else {
         if (map->playerScrollTimer != 0 || Ov011_IsNotWalking() == 0) {
             timer = map->playerScrollTimer - 4;
@@ -142,17 +142,17 @@ void Ov011_UpdateScroll(void) {
             }
             scale = ((255 - timer) << 14) / 255;
             scale = 0x1000 - SINE(scale);
-            map->scroll.x = map->targetX
+            map->scroll.x = map->target.x
                 + (int)(((long long)map->scrollDistanceX * scale + 0x800) >> 12) - HALF_WIDTH;
-            map->scroll.y = map->targetY
+            map->scroll.y = map->target.y
                 + (int)(((long long)map->scrollDistanceY * scale + 0x800) >> 12) - HALF_HEIGHT;
             map->targetScrollTimer = timer;
         } else {
             switch (map->freeScroll) {
             case 0:
                 if (map->view == VIEW_AREA) {
-                    map->scroll.x = map->targetX - HALF_WIDTH;
-                    map->scroll.y = map->targetY - HALF_HEIGHT;
+                    map->scroll.x = map->target.x - HALF_WIDTH;
+                    map->scroll.y = map->target.y - HALF_HEIGHT;
                 }
                 break;
             }
@@ -166,15 +166,15 @@ void Ov011_ScrollToTarget(void) {
     MapScene *scene = &gOv011_MapScene;
 
     scene->work.targetScrollTimer = 255;
-    scene->work.scrollDistanceX = scene->work.scroll.x - scene->work.targetX + HALF_WIDTH;
-    scene->work.scrollDistanceY = scene->work.scroll.y - scene->work.targetY + HALF_HEIGHT;
+    scene->work.scrollDistanceX = scene->work.scroll.x - scene->work.target.x + HALF_WIDTH;
+    scene->work.scrollDistanceY = scene->work.scroll.y - scene->work.target.y + HALF_HEIGHT;
     scene->work.playerScrollTimer = 0;
 }
 
 /* Puts the target into the middle of the screen at once. */
 void Ov011_CentreOnTarget(void) {
-    gOv011_MapScene.work.scroll.x = gOv011_MapScene.work.targetX - HALF_WIDTH;
-    gOv011_MapScene.work.scroll.y = gOv011_MapScene.work.targetY - HALF_HEIGHT;
+    gOv011_MapScene.work.scroll.x = gOv011_MapScene.work.target.x - HALF_WIDTH;
+    gOv011_MapScene.work.scroll.y = gOv011_MapScene.work.target.y - HALF_HEIGHT;
     Ov011_LimitScroll();
     Ov011_ScrollBackgrounds();
     gOv011_MapScene.work.playerScrollTimer = 0;

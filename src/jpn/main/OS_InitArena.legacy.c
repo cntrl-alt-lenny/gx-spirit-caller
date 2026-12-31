@@ -1,8 +1,6 @@
 #include "../game/os_state.h"
 #include "../game/system_start.h"
 
-extern unsigned int Os_GetInitialArenaHigh(unsigned int idx);
-
 void OS_InitArena(void) {
     unsigned int t;
 

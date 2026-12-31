@@ -18,8 +18,9 @@ void SysWork_StartNewDay(void) {
         PackShop_SellSome();
     }
     gSave.shopFlags = 0;
-    /* Resets duelsToday of the 86 people. The original makes nine steps more: they clear the same bits
-     * in event.flags, in the unknown space after it and, last, in the word with visitEventSeen. */
+    /* Resets duelsToday of the 86 people. The original makes nine steps more, past the end of the
+     * array: they clear the same bits in event.flags, in seven words of the unknown space after it
+     * and, last, in the word at 0x8e0, where visitEventSeen is one of them. */
     for (i = 0; i < 95; i++, person++) {
         person->duelsToday = 0;
     }

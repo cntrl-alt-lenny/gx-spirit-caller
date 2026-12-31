@@ -135,6 +135,7 @@ extern void CARD_LockRom(unsigned short lockId);
 extern void CARD_TerminateForPulledOut(void);
 extern void CARD_UnlockRom(unsigned short lockId);
 extern void CARD_WaitRomAsync(void *p);
+extern void CARDi_CheckPulledOutCore(unsigned int value);
 extern void CARDi_OnReadCard(void);
 extern void CARDi_PulledOutCallback(int tag, unsigned int data, int flag);
 extern void CARDi_ReadCard(CardRomReader *req);

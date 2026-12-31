@@ -1,5 +1,3 @@
-/* Same code as in Europe. Only the source differs: the command word 0x02002200 is a plain number
- * here, while in Europe it is also the address of a function and is written as that. */
 #include "../game/dwc_backup_data.h"
 #include "../game/cartridge_slot.h"
 #include <nitro/os_cache.h>
@@ -27,7 +25,8 @@ static inline int send2(u32 a, u32 b, u32 c) {
     return 1;
 }
 static inline int send3(u32 a, u32 b, u32 c) {
-    if (PXI_SendWordByFifo(4, 0x02002200 | ((u32)gDwcBackupStatusBuffer >> 24), 0) < 0) {
+    if (PXI_SendWordByFifo(4, ((u32)gDwcBackupStatusBuffer >> 24) | 0x02002200,
+            0) < 0) {
         return 0;
     }
     if (PXI_SendWordByFifo(4, (((u32)gDwcBackupStatusBuffer >> 8) & 0xffff) | 0x10000, 0) < 0) {

@@ -3,6 +3,13 @@
 #include "../game/wifi_link.h"
 #include "../game/wifi_session.h"
 
+/*
+ * Wifi_ForwardReceivedData  data was received
+ * Wifi_HandlePlayerTimeout  a player timed out
+ * Wifi_OnDataSent  data was sent
+ * Dwc_SetClosedCallback  register the connection closure callback during login
+ */
+
 /* Starts the library's session and the login, with the functions that pass its events on. */
 int Wifi_StartLogin(WifiSession *session) {
     WifiPlayer *player = &session->player;

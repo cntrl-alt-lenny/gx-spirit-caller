@@ -181,7 +181,7 @@ extern SoundState gSound;
 #endif
 extern SoundCaptureSettings gSoundCaptureSettings;
 extern SoundEntry gSoundEntries[SOUND_ENTRIES];
-extern SoundEntry *gSound_MusicEntries[];        /* the music of each of the SOUND_MUSIC_ENTRIES */
+extern SoundEntry *gSound_MusicEntries[SOUND_MUSIC_ENTRIES];
 
 extern int Sound_InitArchiveAndHeap(char *path, char *memory, int size, int priority,
                                     int loadPriority);
@@ -216,15 +216,15 @@ extern void Sound_StopReverb(int frames);              /* ends the reverb */
 extern int Sound_SetCaptureEffect(int effect);               /* starts a capture effect */
 extern SoundEntry *Sound_GetCurrentMusicEntry(void);             /* of the current music, or null */
 
-/* The original reaches the listener flags from the start of gSound. */
+extern SoundListener gSoundListener;
+
+/* Separate variables: gSound, gSound_MusicEntries, four mutexes and gSoundListener. Two functions
+ * of the original reach gSoundListener.flags from gSound. */
 typedef struct {
     SoundState sound;
-    char pad64[0xd4 - sizeof(SoundState)];
+    char pad64[0xd4 - sizeof(SoundState)];      /* gSound_MusicEntries and the mutexes */
     SoundListener listener;
 } PlaybackState;
-
-/* gSoundEntries from entry 4: effects and streams */
-extern SoundEntry gSoundEntries_NonMusic[];
-extern SoundListener gSoundListener;
+#define PLAYBACK_STATE ((PlaybackState *)&gSound)
 
 #endif /* GAME_SOUND_STATE_H_ */

@@ -20,26 +20,23 @@ int Ov002_GetDirectAttackEffectMode(int player, int slot, int includeOwn) {
     }
     id = Ov002_GetSlotCardId(player, slot);
     if (id == 0x14fe && includeOwn != 0) {
-        u32 flags = FLAGS(PLAYER_OFFSET(player), slot);
-        u32 faceUp = ACTIVE(PLAYER_OFFSET(player), slot);
+        u32 flags = SLOT(player, slot).flags;
+        u32 faceUp = SLOT(player, slot).active;
         if (EFFECT_ACTIVE(faceUp, flags)) return 2;
     }
     if (id == ULTIMATE_TYRANNO) {
-        int row = PLAYER_OFFSET(player);
-        int offset = SLOT_OFFSET(slot);
-        /* Keep the byte offset for counter to match the indexed load. */
-        u32 flags = FLAGS(row, slot);
-        u32 faceUp = ACTIVE(row, slot);
+        u32 flags = SLOT(player, slot).flags;
+        u32 faceUp = SLOT(player, slot).active;
         if (EFFECT_ACTIVE(faceUp, flags)) {
-            if (*(int *)((char *)gOv002_Duel_SlotCounter + row + offset) != 0) {
+            if (SLOT(player, slot).counter != 0) {
                 return 0;
             }
         }
     }
     if (Ov002_SlotHasEffect(player, PLAYER_EFFECTS, DIFFUSION_WAVE_MOTION) != 0) return 0;
     if (includeOwn != 0) {
-        u32 flags = FLAGS(PLAYER_OFFSET(player), slot);
-        u32 faceUp = ACTIVE(PLAYER_OFFSET(player), slot);
+        u32 flags = SLOT(player, slot).flags;
+        u32 faceUp = SLOT(player, slot).active;
         if (EFFECT_ACTIVE(faceUp, flags)) {
             switch (id) {
             case 0x14fe:
@@ -84,11 +81,10 @@ int Ov002_GetDirectAttackEffectMode(int player, int slot, int includeOwn) {
                 int other = 1 - player;
                 int i;
                 int empty = 1;
-                Ov002CardWord *card = (Ov002CardWord *)((char *)&DUEL +
-                        ((u32)(1 - player) % 2) * sizeof(Ov002Player) + 0x94);
-                for (i = FIRST_BACK_ROW; i <= FIELD_SLOT;
-                        i++, card = (Ov002CardWord *)((char *)card + sizeof(Ov002Slot))) {
-                    if (card->id != 0) {
+                Ov002Slot *cell = &DUEL.players[(u32)(1 - player) % 2].slots[FIRST_BACK_ROW];
+
+                for (i = FIRST_BACK_ROW; i <= FIELD_SLOT; i++, cell++) {
+                    if (cell->card.id != 0) {
                         empty = 0;
                         break;
                     }
@@ -123,11 +119,10 @@ int Ov002_GetDirectAttackEffectMode(int player, int slot, int includeOwn) {
                 /* These also need an empty opposing back row and Field Spell Zone. */
                 int i;
                 int empty = 1;
-                Ov002CardWord *card = (Ov002CardWord *)((char *)&DUEL +
-                        ((u32)(1 - player) % 2) * sizeof(Ov002Player) + 0x94);
-                for (i = FIRST_BACK_ROW; i <= FIELD_SLOT;
-                        i++, card = (Ov002CardWord *)((char *)card + sizeof(Ov002Slot))) {
-                    if (card->id != 0) {
+                Ov002Slot *cell = &DUEL.players[(u32)(1 - player) % 2].slots[FIRST_BACK_ROW];
+
+                for (i = FIRST_BACK_ROW; i <= FIELD_SLOT; i++, cell++) {
+                    if (cell->card.id != 0) {
                         empty = 0;
                         break;
                     }
@@ -168,11 +163,10 @@ int Ov002_GetDirectAttackEffectMode(int player, int slot, int includeOwn) {
                 /* An empty opposing back row. A Field Spell does not matter. */
                 int i;
                 int empty = 1;
-                Ov002CardWord *card = (Ov002CardWord *)((char *)&DUEL +
-                        ((u32)(1 - player) % 2) * sizeof(Ov002Player) + 0x94);
-                for (i = FIRST_BACK_ROW; i < FIELD_SLOT;
-                        i++, card = (Ov002CardWord *)((char *)card + sizeof(Ov002Slot))) {
-                    if (card->id != 0) {
+                Ov002Slot *cell = &DUEL.players[(u32)(1 - player) % 2].slots[FIRST_BACK_ROW];
+
+                for (i = FIRST_BACK_ROW; i < FIELD_SLOT; i++, cell++) {
+                    if (cell->card.id != 0) {
                         empty = 0;
                         break;
                     }
@@ -182,11 +176,8 @@ int Ov002_GetDirectAttackEffectMode(int player, int slot, int includeOwn) {
             }
             case 0x1af1: {
                 /* Both opposing zones facing this slot are empty. */
-                char *row = ROW_BYTES(1 - player);
-                if (((Ov002CardWord *)(row + SLOT_OFFSET(LAST_MONSTER_SLOT - slot) + 0x30))->id
-                        == 0 &&
-                        ((Ov002CardWord *)(row + SLOT_OFFSET(FIELD_SLOT - 1 - slot) + 0x30))->id
-                        == 0) {
+                if (SLOT(1 - player, LAST_MONSTER_SLOT - slot).card.id == 0 &&
+                        SLOT(1 - player, FIELD_SLOT - 1 - slot).card.id == 0) {
                     return 1;
                 }
                 break;
