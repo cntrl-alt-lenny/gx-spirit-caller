@@ -796,7 +796,7 @@ typedef struct {
 } SndCaptureEffect;             /* 0x18 bytes */
 
 /* A wave archive in memory: the header, then for each wave its address, or its offset from the
- * start of the archive (below 0x02000000), then, when its waves are loaded one by one, one file
+ * start of the archive (below the start of the main memory), then, when its waves are loaded one by one, one file
  * offset per wave. */
 typedef struct SndWaveArc {
     unsigned char unk00[8];
