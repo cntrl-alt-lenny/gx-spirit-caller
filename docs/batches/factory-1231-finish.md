@@ -7,10 +7,11 @@ three-version gate passes and all GitHub checks are green.
 
 ## Done
 
-- **The last library functions are C.** What needed an exception says so in its file: `volatile` locals in three
-  functions, two stack sizes as constants of the linker, one inline `clz` helper, and the names the
-  C++ compiler gives to start-up constructors and destructors. `tools/check_fake_matches.py` and
-  `tools/check_references.py` name each place; anything beyond them is a finding.
+- **The last library functions that came from C are C.** Assembly stays where the original was written in it
+  (`region-leftovers.md`) and for the BIOS calls. The three kinds of exception that the source needed say so in
+  their files: `volatile` locals in three functions, two stack sizes as constants of the linker, and one inline
+  `clz` helper. `tools/check_fake_matches.py` and `tools/check_references.py` list each place. For the fourth,
+  start-up functions of C++ files, `check_references.py` accepts the compiler's own names by their form.
 - **Packed file names are C.** Tables point into three blocks of names; `config/<region>/file_name_blocks.txt`
   lists them and `tools/file_name_blocks.py` has the rule.
 - **Working memory is C in EUR:** 550 KB more, 524,288 bytes of it one sound buffer.
@@ -21,7 +22,7 @@ three-version gate passes and all GitHub checks are green.
 - **Natural control flow** in 55 files that had a `goto`, plain members in place of sums of addresses, and more
   members and data with names that their readers prove.
 - **USA and JPN follow.** The files they keep for themselves read like the European ones and use their own
-  headers. Each says in one sentence where it differs from Europe.
+  headers.
 - **A difference between the versions** that was not known: four duel bonuses pay other amounts
   (`region-differences.md`).
 - **Faults of the original game:** 266 more cases in `docs/original-bugs.md` and `docs/original-card-bugs.md`.
