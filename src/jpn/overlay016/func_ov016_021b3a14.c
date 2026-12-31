@@ -1,11 +1,6 @@
+/* Differs from Europe: the title above the new code has 20 columns and one letter size. In Europe it
+ * has 27, and Italian and Spanish use smaller letters. */
 #include "../game/ov016_core.h"
-
-extern const SpriteFiles gOv016_FcUeFiles;
-extern char gOv016_PathBgMycode[];
-extern char gOv016_PathBgNewcode[];
-extern char gOv016_PathBgButtonframe[];
-extern char gOv016_PathCursor[];
-extern char gOv016_PathCursorSita[];
 
 /* The texts of the upper screen, in tiles. */
 #define SCREEN_TITLE_TILE 2         /* of BG0 */

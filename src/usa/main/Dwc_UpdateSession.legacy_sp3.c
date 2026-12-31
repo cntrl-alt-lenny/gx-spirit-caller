@@ -1,3 +1,13 @@
+/* The same code as in Europe; only the record of the match is 8 bytes shorter here. */
+#include "../game/buddy_profiles.h"
+#include "../game/dwc_connections.h"
+#include "../game/dwc_data.h"
+#include "../game/dwc_friends.h"
+#include "../game/dwc_login.h"
+#include "../game/dwc_peers.h"
+#include "../game/dwc_status.h"
+#include "../game/gs_sockets.h"
+#include "../game/peer_socket.h"
 #include "../game/dwc_session.h"
 #include "../game/datagrams.h"
 
@@ -5,23 +15,9 @@
  * answer in time. The last two come from two bits of the answer. */
 enum { SERVER_GO_ON = 1, SERVER_REFUSED_BIT_0, SERVER_REFUSED_BIT_1 };
 
-extern int Dwc_HandleLinkLoss(void);
 extern void Dwc_HandleBuddyMessage(GpConnection **gp, void *reply, void *user);
 extern void Dwc_HandleGpError(GpConnection **gp, void *reply, void *user);
-extern int Dwc_CheckGpResult(int code);
 extern void Dwc_OnLinkLossStub(void);
-extern void DwcLogin_FailLogin(int a0, int a1);
-extern void DwcLogin_UpdateLogin(void);
-extern void DwcLogin_StartLogin(void);
-extern void DwcFriends_NotifyBuddyStatus(GpConnection **gp, void *reply, void *user);
-extern void DwcFriends_HandleBuddyRequest(GpConnection **gp, void *reply, void *user);
-extern void DwcFriends_UpdateFriends(void);
-extern void DwcMatch_UpdateMatch(int runMatchLogic);
-extern void DwcData_UpdateTransfers(void);
-extern int Gs_PollAvailability(void);
-extern int Gp_SetCallback(GpConnection **pp, int index, GpCallbackFunction callback, void *user);
-extern int Gp_InitConnection(GpConnection **out, int productId, int namespaceId);
-extern void GsReport_StopReporting(GsReport *report);
 
 void Dwc_UpdateSession(void) {
     if (Dwc_HandleLinkLoss() != 0) {

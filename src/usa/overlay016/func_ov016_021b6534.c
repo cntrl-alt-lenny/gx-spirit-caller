@@ -1,6 +1,9 @@
+/* Differs from Europe: after the key left the scroll bar and the shown friend stay as they were, and
+ * there is no sound; Europe updates all three. After the key right each friend that is drawn gets
+ * its own tiles; Europe draws each one two places too far on, so wrong names show. While the cursor
+ * is at the top, the spare row above the window is not drawn here. In both games the last friend on
+ * the screen is not drawn again after the key right. */
 #include "../game/ov016_core.h"
-
-extern char gOv016_PathRosterSitaBg[];
 
 /* Functions, not macros: the compiler orders the code differently otherwise. */
 static inline int getPlanes(void) {

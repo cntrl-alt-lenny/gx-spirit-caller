@@ -1,14 +1,16 @@
 /* DwcMatch_HandleBrowserEvent: the server list, where consoles that look for a match stand, has
  * sent something. When a list is complete, go on with what it was asked for; if what was wanted is
  * not in it, ask again later. Three results are tested only to return either way, as in the
- * original. */
+ * original.
+ *
+ * The same code as in Europe; only the record of the match is 8 bytes shorter here. */
+#include "../game/dwc_search.h"
+#include "../game/network_text.h"
 #include "../game/dwc_session.h"
 #include <nitro/os_time.h>
 
 enum { EVENT_SERVER_FOUND = 0, EVENT_LIST_COMPLETE = 4, EVENT_ERROR = 5 };
 enum { ASK_AGAIN_LATER = 2 };
-
-extern unsigned char gDwcMatchPidKey[];       /* "dwc_pid" */
 
 struct GsServer;
 
@@ -16,23 +18,18 @@ extern void DwcMatch_SetState(int state);
 extern void DwcMatch_IgnoreBrowserEvent0(void *unused0);
 extern int GsBrowser_GetServerCount(struct GsBrowser *browser);
 extern struct GsServer *GsBrowser_GetServer(struct GsBrowser *browser, int index);
-extern void GsBrowser_RemoveServer(struct GsBrowser *browser, struct GsServer *server);
-extern int DwcMatch_CheckServerFields(void *server);
-extern int GsServer_GetAddress(void *server);
-struct GsServer;
+extern int GsServer_GetAddress(struct GsServer *server);
 extern unsigned short GsServer_GetPort(struct GsServer *server);
-extern int DwcMatch_FilterServers(int isSorting);
-extern void DwcMatch_PromoteWeightedServer(void);
+extern int GsServer_GetIntField(struct GsServer *server, const unsigned char *name, int fallback);
+extern void GsBrowser_RemoveServer(struct GsBrowser *browser, struct GsServer *server);
+extern int DwcMatch_FilterServers(int sortServers);
 extern int DwcMatch_RequestMatch(int profileId, int sendLater);
 extern int DwcMatch_CheckCommandResult(int result);
 extern int DwcMatch_SendHostChangeAndDisconnect(void);
 extern int DwcMatch_CancelPeerRequest(int profileId);
-extern int DwcMatch_RequestNextFriendMatch(int unk0, int unk1, int profileId);
-extern int DwcMatch_StartPeerConnection(int side, unsigned int cookie, void *server);
-extern int DwcMatch_CheckNatResult(int result);
-extern int DwcMatch_CheckBrowserResult(int result);
+extern int DwcMatch_RequestNextFriendMatch(int sendLater, int stayOnCurrent, int lastProfileId);
+extern int DwcMatch_StartPeerConnection(int clientIndex, unsigned int cookie, void *server);
 extern int DwcMatch_QueryServers(int profileId);
-extern int GsServer_GetIntField(struct GsServer *server, const unsigned char *name, int fallback);
 
 void DwcMatch_HandleBrowserEvent(struct GsBrowser *browser, int event,
                                  struct GsServer *newServer, void *unused) {
@@ -105,7 +102,7 @@ void DwcMatch_HandleBrowserEvent(struct GsBrowser *browser, int event,
                 GsBrowser_RemoveServer(browser, server);
             }
             if (GsBrowser_GetServerCount(browser)) {
-                value = GsServer_GetIntField(GsBrowser_GetServer(browser, 0), gDwcMatchPidKey, 0);
+                value = GsServer_GetIntField(GsBrowser_GetServer(browser, 0), (unsigned char *)gDwcMatchPidKey, 0);
                 if (DWC_MATCH->type == DWC_MATCH_FRIENDS
                     && value == DWC_MATCH->peerIds[0]) {
                     if (DwcMatch_FilterServers(0)) {
@@ -115,7 +112,7 @@ void DwcMatch_HandleBrowserEvent(struct GsBrowser *browser, int event,
                         }
                     } else {
                         if (DwcMatch_CheckCommandResult(
-                                (int)DwcMatch_CancelPeerRequest(DWC_MATCH->peerIds[0]))) {
+                                DwcMatch_CancelPeerRequest(DWC_MATCH->peerIds[0]))) {
                             return;
                         }
                         DwcMatch_SetState(DWC_MATCH_STATE_REQUEST);

@@ -1,8 +1,9 @@
+#include "../game/dwc_peers.h"
+#include "../game/dwc_status.h"
+#include "../game/wifi_link.h"
 #include "../game/wifi_session.h"
 
 extern int Wifi_CloseHostToNewPlayers(struct WifiSession *arg);          /* the host takes no new players any more */
-extern int Dwc_GetPlayerCount(void);
-extern int DwcMatch_GetMatchType(void);
 extern int DwcMatch_StartReporting(void);
 
 /* The library's callback for a closed connection (DwcClosedCallback); `arg` is the session. When

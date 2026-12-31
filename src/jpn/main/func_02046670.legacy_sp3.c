@@ -1,9 +1,9 @@
-extern void Dwc_StepConnection(void);
-extern int Dwc_IsLinkLost(void);
-extern void Dwc_SetError(int error, int code);
-extern void Dwc_CloseConnection(void);
+/* Differs from Europe: the error always has code 0. In Europe the code names the kind of network. */
+#include "../game/dwc_connections.h"
+#include "../game/dwc_session.h"
 
-/* EUR also builds an error code here; this version always reports error 8 with code 0. */
+/* Runs the connection to the internet one step. If it is lost, sets error 8, closes the connection
+ * and returns 1; else returns 0. */
 int Dwc_HandleLinkLoss(void) {
     Dwc_StepConnection();
     if (Dwc_IsLinkLost() == 0) {

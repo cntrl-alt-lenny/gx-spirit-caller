@@ -1,6 +1,5 @@
+#include "../game/datagrams.h"
 #include "../game/dwc_match.h"
-
-extern void GsReport_ReportStateChange(struct GsReport *report);
 
 /* Keeps the next place in the match for a player, notes the player behind the members, and tells
  * every member about the new one. Returns 0, or the error of a command. */

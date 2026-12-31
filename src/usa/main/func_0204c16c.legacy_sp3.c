@@ -1,8 +1,5 @@
+#include "../game/datagrams.h"
 #include "../game/dwc_match.h"
-
-struct Gt2Socket;
-extern void Gt2_CloseAllConnections(struct Gt2Socket *socket);
-extern void GsNat_CancelNegotiation(int cookie);
 
 /* Cancels the matching at the player's request. A join only closes its connections or, if it has
  * none, withdraws its reservation. The other types undo what the state calls for: reservations, the

@@ -1,15 +1,15 @@
+/* The same code as in Europe; only the record of the match is 8 bytes shorter here. */
+#include "../game/datagrams.h"
+#include "../game/dwc_friends.h"
+#include "../game/dwc_peers.h"
+#include "../game/nat_session.h"
+#include "../game/status_text.h"
 #include <nitro/os_time.h>
 
 #include "../game/dwc_match.h"
 
-extern int DwcFriends_SetPresence(int status, char *statusString, char *locationString);
-extern int DwcFriends_FindFriendIndex(int profileId);
-extern int DwcMatch_CheckGpResult(int result);
-extern void GsNat_FreeNegotiations(void);
-extern void GsReport_ReportStateChange(struct GsReport *report);
 extern void GsBrowser_ClearServers(struct GsBrowser *browser);
 extern void GsBrowser_FreeBrowser(struct GsBrowser *browser);
-extern unsigned int gDwcEmptyStatusText[1]; /* a zero word: an empty text */
 
 /* Goes on with a match. `action`: 0 tell the newest peer about the next of the others; after the
  * last one, start the sync (a host, or once maxMembers peers are in) or go on searching; 1 this
@@ -122,7 +122,7 @@ void DwcMatch_AdvancePeerSetup(unsigned int action) {
         break;
     case 4:
         if (DWC_MATCH->matchType != DWC_MATCH_HOST) {
-            DwcFriends_SetPresence(2, (char *)gDwcEmptyStatusText, 0);
+            DwcFriends_SetPresence(2, gDwcEmptyStatusText, 0);
         }
         {
             int self = DWC_MATCH->subjectProfileId == 0;

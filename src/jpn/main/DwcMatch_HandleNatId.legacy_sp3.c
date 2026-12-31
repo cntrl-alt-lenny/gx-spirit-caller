@@ -1,12 +1,12 @@
 /* DwcMatch_HandleNatId: another console wants to connect; the server list passed on its number for the way
  * through the routers. Start with that. */
+#include "../game/dwc_search.h"
 #include "../game/dwc_session.h"
 
 enum { NO_COMMAND = 0xff };
 
 extern void DwcMatch_SetState(int state);
 extern int DwcMatch_StartPeerConnection(int side, unsigned int cookie, void *server);
-extern int DwcMatch_CheckNatResult(int result);
 
 void DwcMatch_HandleNatId(unsigned int cookie, void *user) {
     if (DWC_MATCH->state == DWC_MATCH_STATE_JOINED) {

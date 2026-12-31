@@ -1,5 +1,7 @@
-extern int gOsExtendedArenaEnabled;
-extern unsigned int OS_GetConsoleType(void);
+/* Differs from Europe: area 0 starts at 0x022d28a0; in Europe it starts 0xe0 bytes later. */
+#include "../game/os_state.h"
+#include "../game/system_start.h"
+
 void *Os_GetInitialArenaLow(unsigned int area) {
     switch (area) {
     case 0: return (void *)0x022d28a0;

@@ -1,57 +1,86 @@
-extern short gDeckByPersonPhase[][8];
-extern unsigned short data_020b4a28[];
-extern int rand(void);
-int Deck_ChooseForPerson(int a, int b, int c, int d, int e) {
-    int value = gDeckByPersonPhase[a][b];
-    unsigned short index;
-    unsigned short *p;
+/* Differs from Europe: for list 10 the special deck of chapter 19, part 3 is the first of the list
+ * and the usual deck the second. In Europe it is the other way round. */
+#include "../game/runtime_state.h"
+#include "../game/story_tables.h"
+#include "../game/deck.h"
+
+/* The lists of decks per person, one after another: a count, then that many deck numbers. */
+extern const unsigned short data_020b4a28[];
+
+/* A negative entry selects person list of decks. Some chapters override the random choice. */
+int Deck_ChooseForPerson(int person, int phase, int chapter, int part, int firstOnly) {
+    int number = gDeckByPersonPhase[person][phase];
+    unsigned short listIndex;
+    const unsigned short *list;
     int i;
     unsigned short count;
-    if (value >= 0) return value;
-    index = -value;
-    p = data_020b4a28;
-    for (i = 0; i < index; i++) {
-        value = *p;
-        p = p + 1;
-        p = p + value;
+
+    if (number >= 0) {
+        return number;
     }
-    count = *p;
-    if (e == 1) return p[1];
-    switch (index) {
+    listIndex = -number;
+    list = data_020b4a28;
+    for (i = 0; i < listIndex; i++) {
+        number = *list;
+        list = list + 1;
+        list = list + number;
+    }
+    count = *list;
+    if (firstOnly == 1) {
+        return list[1];
+    }
+    switch (listIndex) {
     default:
-        return (p + rand() % count)[1];
+        return (list + rand() % count)[1];
     case 8:
     case 9:
-        if (c == 4 && d == 7) return p[2];
-        return p[1];
-    case 10:
-        if (c == 19 && d == 3) return p[1];
-        return p[2];
-    case 13:
-        if (c == 22 && d == 1) return p[2];
-        return p[1];
-    case 21:
-        if (c == 33) {
-            if (d == 2) return p[2];
-            if (d == 3) return p[1];
-            if (d == 4) return p[3];
-            return (p + rand() % count)[1];
+        if (chapter == 4 && part == 7) {
+            return list[2];
         }
-        return (p + rand() % count)[1];
+        return list[1];
+    case 10:
+        if (chapter == 19 && part == 3) {
+            return list[1];
+        }
+        return list[2];
+    case 13:
+        if (chapter == 22 && part == 1) {
+            return list[2];
+        }
+        return list[1];
+    case 21:
+        if (chapter == 33) {
+            if (part == 2) {
+                return list[2];
+            }
+            if (part == 3) {
+                return list[1];
+            }
+            if (part == 4) {
+                return list[3];
+            }
+            return (list + rand() % count)[1];
+        }
+        return (list + rand() % count)[1];
     case 24:
-        if (c == 23 && d >= 5) return p[2];
-        return p[1];
+        if (chapter == 23 && part >= 5) {
+            return list[2];
+        }
+        return list[1];
     case 25:
-        if (c > 32 || (c == 32 && d >= 3)) return p[2];
-        return p[1];
+        if (chapter > 32 || (chapter == 32 && part >= 3)) {
+            return list[2];
+        }
+        return list[1];
     case 26:
-        if (c > 8 || (c == 8 && d >= 3)) return p[2];
-        return p[1];
+        if (chapter > 8 || (chapter == 8 && part >= 3)) {
+            return list[2];
+        }
+        return list[1];
     case 27:
-        if (c >= 11) return p[2];
-        return p[1];
+        if (chapter >= 11) {
+            return list[2];
+        }
+        return list[1];
     }
 }
-
-
-

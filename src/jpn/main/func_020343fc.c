@@ -1,13 +1,9 @@
+#include "../game/link_packets.h"
+#include "../game/wifi_data.h"
+#include "../game/wifi_link.h"
 #include "../game/wifi_session.h"
 
 extern void OS_HaltForever(void);
-extern int Link_GetLocalPlayerId(void);
-extern void *Wifi_Alloc(int size, int align);
-extern void Wifi_Free(void *block);
-extern void Wifi_ClearLinkReady(int error, int errorCode, int errorType);
-
-extern char gWifiGameName[];            /* the game name */
-extern char gWifiGameSecretKey[];            /* the secret key */
 
 #define GAME_CODE 0x4159584a            /* "AYXJ" */
 

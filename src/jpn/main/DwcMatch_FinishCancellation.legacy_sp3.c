@@ -1,9 +1,7 @@
+#include "../game/dwc_friends.h"
+#include "../game/dwc_peers.h"
+#include "../game/status_text.h"
 #include "../game/dwc_match.h"
-
-extern int DwcFriends_SetPresence(int status, char *statusString, char *locationString);
-extern int DwcMatch_CheckGpResult(int result);
-extern int DwcFriends_FindFriendIndex(int profileId);
-extern unsigned int gDwcEmptyStatusText[1]; /* a zero word: an empty text */
 
 /* Goes back online, ends the search and reports the matching as cancelled. */
 void DwcMatch_FinishCancellation(void) {
@@ -12,7 +10,7 @@ void DwcMatch_FinishCancellation(void) {
     DwcMatchWork *work;
     int friendIndex;
 
-    if (DwcMatch_CheckGpResult(DwcFriends_SetPresence(1, (char *)gDwcEmptyStatusText, 0)) != 0) {
+    if (DwcMatch_CheckGpResult(DwcFriends_SetPresence(1, gDwcEmptyStatusText, 0)) != 0) {
         return;
     }
     DwcMatch_StopSearch();

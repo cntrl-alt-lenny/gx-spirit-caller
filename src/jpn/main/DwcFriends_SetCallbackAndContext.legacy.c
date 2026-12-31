@@ -1,16 +1,12 @@
-typedef struct {
-    char pad[0x44];
-    int f44;
-    int f48;
-} T_0204965c;
+/* The same code as in Europe; only the header gives the second value as a number, not as the
+ * session it stands for. */
+#include "../game/dwc_session.h"
 
-extern T_0204965c *gDwcFriends;
-
-int DwcFriends_SetCallbackAndContext(int a0, int a1) {
+int DwcFriends_SetCallbackAndContext(void (*callback)(int friendIndex, int arg), int arg) {
     if (gDwcFriends == 0) {
         return 0;
     }
-    gDwcFriends->f44 = a0;
-    gDwcFriends->f48 = a1;
+    gDwcFriends->buddyCallback = callback;
+    gDwcFriends->buddyArg = arg;
     return 1;
 }
