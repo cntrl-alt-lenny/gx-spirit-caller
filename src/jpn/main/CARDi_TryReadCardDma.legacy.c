@@ -8,9 +8,12 @@ extern void IC_InvalidateRange(unsigned int addr, unsigned int len);
 extern void DC_StoreRange(unsigned int addr, unsigned int len);
 extern void DC_InvalidateRange(unsigned int addr, unsigned int len);
 typedef void (*IrqCallback)(int);
-extern char File_ReadRomLocked[];
 
 #include "../game/card_service.h"
+
+/* The 32 kB of fast instruction memory, just below main memory. */
+#define ITCM_START 0x01ff8000
+#define ITCM_END 0x02000000
 
 int CARDi_TryReadCardDma(CardRomReader *out) {
     CardService *const d = &gCartridgeState;
@@ -30,7 +33,7 @@ int CARDi_TryReadCardDma(CardRomReader *out) {
         int overlaps = 1;
         unsigned int inITCM = 0;
         unsigned int end = addr + len;
-        if (end > (unsigned int)File_ReadRomLocked && addr < 0x2000000) {
+        if (end > ITCM_START && addr < ITCM_END) {
             inITCM = 1;
         }
         if (inITCM == 0 && (cur >= end || cur + 0x4000 <= addr)) {

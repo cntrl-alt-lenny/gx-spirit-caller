@@ -4,7 +4,7 @@
 int Ov022_AddCellSprites(SpriteManager *manager, Sprite **out, const void *cell, int x, int y,
     int affine) {
     int position[2];
-    int free = NNS_G2dGetOamManagerOamCapacity(manager);
+    int free = NNS_G2dGetOamManagerOamCapacity(&manager->oam);
     int count;
 
     position[0] = FX(x);

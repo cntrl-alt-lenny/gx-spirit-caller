@@ -17511,7 +17511,6 @@ from:0x0209cfe4 kind:arm_call to:0x02090624 module:main
 from:0x0209cfec kind:arm_call to:0x020937b8 module:main
 from:0x0209cff0 kind:arm_call to:0x0209d0f8 module:main
 from:0x0209d004 kind:load to:0x021a84c0 module:main
-from:0x0209d008 kind:load to:0x01ff8000 module:itcm
 from:0x0209d010 kind:load to:0x021026d8 module:main
 from:0x0209d014 kind:load to:0x0209d018 module:main
 from:0x0209d028 kind:arm_call to:0x02093d44 module:main

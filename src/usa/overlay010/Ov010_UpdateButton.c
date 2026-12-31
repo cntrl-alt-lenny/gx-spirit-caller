@@ -4,7 +4,7 @@
  * touched when the touch starts on it, and as long as it stays there. */
 int Ov010_UpdateButton(TouchButton *button, SpriteManager *manager, Sprite **out) {
     int x, y;
-    int room = NNS_G2dGetOamManagerOamCapacity(manager);
+    int room = NNS_G2dGetOamManagerOamCapacity(&manager->oam);
     int count = 0;
     int call = 0;
 

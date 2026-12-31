@@ -1288,7 +1288,8 @@ int Ov015_RunSendMailScene(void) {
     return 0;
 }
 
-/* Destroys the two members that have a destructor. */
+/* Destroys the two members that have a destructor. The original returns the screen, which nobody
+ * reads; that is why its registration below needs a cast. */
 MailScreen *Ov015_DestructMailScreen(MailScreen *screen) {
     Ov015_DestructCursor(&screen->cursor);
     Ov015_DestructButton(&screen->button);

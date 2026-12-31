@@ -20,8 +20,9 @@ void NNS_G2dTickCellAnimation(struct CellAnimation *animation, int step);
 int NNS_G2dEntryOamManagerOam(void *manager, const void *entries, int count);
 /* Returns the number of the matrix, or 0xfffe when there is no room. */
 int NNS_G2dEntryOamManagerAffine(void *manager, const void *matrix);
+struct OamManager;
 /* How many sprites are free. */
-unsigned short NNS_G2dGetOamManagerOamCapacity(void *manager);
+unsigned short NNS_G2dGetOamManagerOamCapacity(struct OamManager *manager);
 void NNS_G2dSetCellAnimationSpeed(struct CellAnimation *animation, int speed);
 void NNS_G2dInitCellAnimation(struct CellAnimation *animation, const void *sequence,
                               struct G2dCellBank *cellBank);

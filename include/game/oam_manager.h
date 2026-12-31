@@ -5,7 +5,7 @@ typedef struct {
     unsigned short from, to, current;
 } OamArea;
 
-typedef struct {
+typedef struct OamManager {
     int index;
     OamArea sprites, matrices;
     unsigned short id, pad12;

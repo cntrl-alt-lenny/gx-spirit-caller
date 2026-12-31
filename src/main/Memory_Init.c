@@ -126,8 +126,9 @@ const char *File_OpenForLanguage(File *file, const char *path, char *name) {
     FS_InitFile(file);
     result = FS_OpenFile(file, path);
     if (result == 0 && markerAt != -1) {
-        /* The letters follow the marker: this is gLanguagePathLetters[1], the English one. */
-        name[markerAt] = *gLanguagePathMarker[2];
+        /* The English letter, gLanguagePathLetters[1]. The original counts two pointers on from the
+         * marker, which stands just before the letters; the plain index loads another base. */
+        name[markerAt] = **(gLanguagePathMarker + 2);
         result = FS_OpenFile(file, path);
     }
     if (result == 0) {

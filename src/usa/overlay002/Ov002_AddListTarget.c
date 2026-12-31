@@ -9,9 +9,8 @@ void Ov002_AddListTarget(Ov002Effect *self, int player, int area, int copy) {
     if (self->targetCount < STORED_TARGETS) {
         Ov002_StoreListTargetCopy(self, player, area, copy);
     } else if (self->targetCount == STORED_TARGETS) {
-        /* The original indexes from the first target to the adjacent targetBase. */
-        *(u16 *)((char *)&self->targets + self->targetCount * sizeof(u16)) =
-                EFFECTS.nextExtraTarget;
+        /* The entry after the five targets is targetBase. */
+        self->targetsAndBase[self->targetCount] = EFFECTS.nextExtraTarget;
     }
     Ov002_QueueShowTarget(player, area, copy, self->targetCount);
     self->targetCount++;

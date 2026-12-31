@@ -1,6 +1,5 @@
 #include "game/dwc_backup_data.h"
 #include "game/cartridge_slot.h"
-#include "game/glyph_tiles.h"
 #include <nitro/os_cache.h>
 #include <nitro/os_time.h>
 #include <nitro/pxi.h>

@@ -44,7 +44,8 @@ int Ov002_FinishAttack(int player) {
         if (attackerPresent) {
             if (ENABLED(player, BATTLE.slot) && (attacker->id == SPEAR_DRAGON ||
                     attacker->id == 0x1993) && Ov002_SlotHasEffect(player, BATTLE.slot,
-                    EFFECT_KEY_SWITCH_TO_DEFENCE) && SLOT(player, BATTLE.slot).battlePosition == 0) {
+                    EFFECT_KEY_SWITCH_TO_DEFENCE) &&
+                    SLOT(player, BATTLE.slot).battlePosition == 0) {
                 Ov002_QueueCardActivation(player, BATTLE.slot, attacker->packed);
                 Ov002_QueueChangePosition(player, BATTLE.slot, 0, 0, attacker->id, 0);
             }

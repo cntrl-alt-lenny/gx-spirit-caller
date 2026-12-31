@@ -387,7 +387,7 @@ extern const u8 gOv011_PlaceColours[];
 typedef struct {
     MapArea areas[AREAS - 1];       /* West, South, East and North */
     u8 spotTexts[8];                /* where the names of the spots start in the texts, by area */
-    u8 placeTexts[8];               /* the same for the places */
+    u8 placeTexts[8];               /* what the names of the places add to spotTexts, by area */
 } MapAreaTail;
 extern const MapAreaTail gOv011_MapAreaTail;
 

@@ -2,7 +2,7 @@
 
 /* Moves the cursor on, or puts it on the row that is touched, and adds its sprite. */
 int Ov015_UpdateCursor(Cursor *cursor, int time, SpriteManager *manager, Sprite **out) {
-    int room = NNS_G2dGetOamManagerOamCapacity(manager);
+    int room = NNS_G2dGetOamManagerOamCapacity(&manager->oam);
     int offset;
     int oldRow = cursor->row;
     int position[2];

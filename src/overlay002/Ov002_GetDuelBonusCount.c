@@ -7,7 +7,7 @@
 #include "game/ov002_rewards.h"
 
 enum {
-    BONUS_NO_MAIN_DECK_MONSTERS = 102, BONUS_OPPONENT_FORBIDDEN_CARD, BONUS_UNLIMITED_CARDS,
+    BONUS_NO_MONSTERS = 102, BONUS_OPPONENT_FORBIDDEN_CARD, BONUS_UNLIMITED_CARDS,
     BONUS_NO_DUPLICATES, BONUS_ONE_TYPE, BONUS_ONE_ATTRIBUTE, BONUS_ALL_LEVELS,
     BONUS_LEVEL_ONE, BONUS_NO_EFFECT_MONSTERS
 };
@@ -209,7 +209,7 @@ int Ov002_GetDuelBonusCount(int bonus) {
         return Ov002_GetDuelRecord(0x3c);
     case 57:
         return Ov002_GetDuelRecord(0x3d);
-    case BONUS_NO_MAIN_DECK_MONSTERS: {
+    case BONUS_NO_MONSTERS: {
         u32 i;
 
         if (LOCAL_DECK.fusionCount != 0) {
