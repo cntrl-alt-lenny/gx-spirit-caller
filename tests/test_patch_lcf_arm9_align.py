@@ -30,6 +30,7 @@ _TOOLS = Path(__file__).resolve().parent.parent / "tools"
 sys.path.insert(0, str(_TOOLS))
 
 from patch_lcf_arm9_align import (  # noqa: E402
+    define_link_constants,
     patch_file,
     patch_lcf_text,
 )
@@ -170,6 +171,35 @@ class TestPatchLcfText(unittest.TestCase):
         self.assertEqual(patched.count("ALIGNALL(2);"), 1)
 
 
+_CONSTANTS = "    GAME_MAIN_STACK_SIZE = 0x0;\n    GAME_IRQ_STACK_SIZE = 0x400;\n"
+
+
+class TestLinkConstants(unittest.TestCase):
+    def test_both_are_defined_first_in_sections(self):
+        text, changed = define_link_constants(_CANONICAL_LCF)
+        self.assertTrue(changed)
+        self.assertEqual(text, _CANONICAL_LCF.replace("SECTIONS {\n", "SECTIONS {\n" + _CONSTANTS, 1))
+
+    def test_a_second_run_changes_nothing(self):
+        once, _ = define_link_constants(_CANONICAL_LCF)
+        self.assertEqual(define_link_constants(once), (once, False))
+
+    def test_another_value_is_replaced_not_doubled(self):
+        once, _ = define_link_constants(_CANONICAL_LCF)
+        wrong = once.replace("= 0x400;", "= 0x800;")
+        self.assertEqual(define_link_constants(wrong), (once, True))
+
+    def test_text_without_sections_is_left_alone(self):
+        self.assertEqual(define_link_constants("MEMORY {\n}\n"), ("MEMORY {\n}\n", False))
+
+    def test_patch_file_writes_them_when_nothing_else_changes(self):
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "arm9.lcf"
+            p.write_text(_CANONICAL_LCF.replace("ALIGNALL(4)", "ALIGNALL(2)"))
+            self.assertEqual(patch_file(p), 0)
+            self.assertIn("SECTIONS {\n" + _CONSTANTS, p.read_text())
+
+
 class TestPatchFile(unittest.TestCase):
     def test_end_to_end_rewrite(self):
         with tempfile.TemporaryDirectory() as td:
@@ -188,7 +218,7 @@ class TestPatchFile(unittest.TestCase):
                 ".arm9 : {\n        ALIGNALL(4);",
                 ".arm9 : {\n        ALIGNALL(2);",
                 1,
-            )
+            ).replace("SECTIONS {\n", "SECTIONS {\n" + _CONSTANTS, 1)
             p.write_text(already)
             rc = patch_file(p)
             self.assertEqual(rc, 0)

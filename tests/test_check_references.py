@@ -16,6 +16,7 @@ _TOOLS = Path(__file__).resolve().parent.parent / "tools"
 sys.path.insert(0, str(_TOOLS))
 
 import check_references as cr  # noqa: E402
+import patch_lcf_arm9_align  # noqa: E402
 
 ABS32, PC24 = 2, 1
 
@@ -241,6 +242,68 @@ class TestMain(_TreeCase):
         code, out = self._main("--version", "eur", "--root", str(root))
         self.assertEqual(code, 2)
         self.assertIn("missing build/eur/src/main/func_02000000.o", out)
+
+
+class TestLinkConstants(_TreeCase):
+    """The owner's exception: two names, their two values, three functions, nothing else."""
+
+    MAIN, IRQ = "GAME_MAIN_STACK_SIZE", "GAME_IRQ_STACK_SIZE"
+
+    def _run(self, word, reloc, function="OS_InitThread"):
+        """The check on an original with `word` at 0x1c where the build has `reloc`."""
+        text = b"\0" * 0x1c + struct.pack("<I", word)
+        functions = ((function, 0, 32),)
+        root = self._tree(make_elf([], text=text, functions=functions),
+                          make_elf([(0x1c, *reloc)], functions=functions))
+        return self._main("--version", "eur", "--root", str(root), "--list")
+
+    def _refused(self, *args, **kwargs):
+        code, out = self._run(*args, **kwargs)
+        self.assertEqual(code, 1, out)
+        self.assertIn("NEW: [eur] src/main/func_02000000.c: extra-reloc at .text+0x1c", out)
+        self.assertNotIn("ACCEPTED", out)
+
+    def test_both_constants_are_accepted_in_the_three_functions(self):
+        for function in ("OS_InitThread", "Os_GetInitialArenaHigh", "OS_SetIrqStackChecker"):
+            for name, value in ((self.MAIN, 0), (self.IRQ, 0x400)):
+                with self.subTest(function=function, name=name):
+                    code, out = self._run(value, (ABS32, name), function)
+                    self.assertEqual(code, 0, out)
+                    self.assertIn(f"ACCEPTED link constant {value:#x}:", out)
+                    self.assertIn("link constants: 1 references accepted", out)
+
+    def test_a_wrong_value_is_refused(self):
+        for name, word in ((self.MAIN, 0x400), (self.IRQ, 0), (self.MAIN, 1), (self.IRQ, 0x401)):
+            with self.subTest(name=name, word=word):
+                self._refused(word, (ABS32, name))
+
+    def test_a_third_name_is_refused(self):
+        for name, word in (("GAME_OTHER_STACK_SIZE", 0), ("GAME_OTHER_STACK_SIZE", 0x400),
+                           ("data_02100000", 0)):
+            with self.subTest(name=name, word=word):
+                self._refused(word, (ABS32, name))
+
+    def test_an_unlisted_function_is_refused(self):
+        for name, word in ((self.MAIN, 0), (self.IRQ, 0x400)):
+            with self.subTest(name=name):
+                self._refused(word, (ABS32, name), function="func_02000000")
+
+    def test_an_offset_or_a_call_is_refused(self):
+        self._refused(0x400, (ABS32, (self.IRQ, 4)))
+        self._refused(0x400, (PC24, self.IRQ))
+
+    def test_a_name_in_place_of_a_symbol_is_refused(self):
+        functions = (("OS_InitThread", 0, 32),)
+        root = self._tree(make_elf([(0x1c, ABS32, "data_02100000")], functions=functions),
+                          make_elf([(0x1c, ABS32, self.MAIN)], functions=functions))
+        code, out = self._main("--version", "eur", "--root", str(root))
+        self.assertEqual(code, 1, out)
+        self.assertIn("wrong-target at .text+0x1c", out)
+
+    def test_the_link_script_step_defines_the_same_names_and_values(self):
+        expected = {self.MAIN: 0, self.IRQ: 0x400}
+        self.assertEqual(cr.LINK_CONSTANTS, expected)
+        self.assertEqual(patch_lcf_arm9_align.LINK_CONSTANTS, expected)
 
 
 # A 0x20-byte object with inner labels at +8 and +0x10, the next object, and a function.
