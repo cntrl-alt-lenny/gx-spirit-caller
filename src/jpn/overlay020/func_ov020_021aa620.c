@@ -2,12 +2,7 @@
 #include "../game/ov020_strings.h"
 #include "../game/ov020_values.h"
 #include "game/text_place.h"
-/* Only the capacity call needs a local prototype. With the shared u16 result
- * the compiler omits the narrowing in Ov020_AddCellSprites. */
-#define NNS_G2dGetOamManagerOamCapacity SharedCapacityPrototype
 #include "../game/scene2d.h"
-#undef NNS_G2dGetOamManagerOamCapacity
-extern int NNS_G2dGetOamManagerOamCapacity(void *manager);
 #include "../game/runtime_state.h"
 #include "../game/sound_state.h"
 #include "../game/save.h"
@@ -185,11 +180,7 @@ typedef struct {
 Allocator gOv020_Allocator = {0};
 int gOv020_PaletteProxy[5] = {0};
 int gOv020_ImageProxy[9] = {0};
-/* The screen is followed by padding to the overlay's 32-byte boundary. */
-struct {
-    Quiz screen;
-    u8 padding[4];
-} gOv020_Quiz = {0};
+Quiz gOv020_Quiz = {0};
 
 extern const char *gOv020_BgFiles[6];
 /* Lower screen, then upper screen. */
@@ -202,8 +193,8 @@ SpritePaths gOv020_SpriteFiles[2] = {
 
 #include "../game/memory.h"
 
-/* These two are in "../game/text.h", but there Text_Measure is void, which changes the loads in
- * Ov020_DrawQuestion. */
+/* Text_Measure returns nothing, and "../game/text.h" says so. This declaration is wrong on purpose:
+ * with void the compiler swaps two instructions in Ov020_DrawQuestion. */
 extern int Text_Measure(TextState *text, char *string, int x, int y, int size);
 extern void Text_DrawWithDropShadow(TextState *text, char *string, char *tiles, int x, int y,
         int size);
@@ -219,7 +210,7 @@ int Ov020_ReadQuizText(int question, int part, char *dest) {
     int offset, size;
 
     /* The index has a row for each question, with an offset and a size for each of its parts. */
-    row = gOv020_Quiz.screen.textIndex + question * (QUESTION_PARTS * 2);
+    row = gOv020_Quiz.textIndex + question * (QUESTION_PARTS * 2);
     place = (TextPlace *)(row + part * 2);
     offset = place->offset;
     size = place->size;
@@ -255,7 +246,7 @@ int Ov020_IsTouchInRect(int left, int top, int width, int height) {
 
 /* The place of the answer that is touched, or -1. */
 int Ov020_GetTouchedAnswer(void) {
-    Quiz *q = &gOv020_Quiz.screen;
+    Quiz *q = &gOv020_Quiz;
 
     if (q->answerCounts[q->round - 1] == 4) {
         int i, y;
@@ -279,8 +270,8 @@ int Ov020_GetTouchedAnswer(void) {
  * priority or palette when that argument is negative. */
 u32 Ov020_AddCellSprites(SpriteManager *manager, Sprite **out, const void *cell, int *position,
     int priority, int palette) {
-    u32 count = NNS_G2dMakeCellToOams(*out,
-            (u16)NNS_G2dGetOamManagerOamCapacity(&manager->oam), cell, 0, position, 0, 0);
+    int free = NNS_G2dGetOamManagerOamCapacity(&manager->oam);
+    u32 count = NNS_G2dMakeCellToOams(*out, (u16)free, cell, 0, position, 0, 0);
 
     if (count != 0) {
         Sprite *sprite = *out;
@@ -316,15 +307,15 @@ void Ov020_LoadCursorBg(void) {
     load.flags = load.flags & ~EXTENDED_PALETTE;
     GraphicsLoad_Run(&load);
     Memory_Free(file);
-    MIi_CpuCopy16(BG_PALETTE(CURSOR_PALETTE), gOv020_Quiz.screen.cursorColours, 0x20);
+    MIi_CpuCopy16(BG_PALETTE(CURSOR_PALETTE), gOv020_Quiz.cursorColours, 0x20);
 }
 
 /* Puts the cursor on an answer, or on its way there. Its colours cycle when time is short. */
 void Ov020_UpdateCursor(int answer) {
-    Quiz *q = &gOv020_Quiz.screen;
+    Quiz *q = &gOv020_Quiz;
     int y = answer * ANSWER_SPACING + 24;
 
-    if (gOv020_Quiz.screen.moveLength > 0) {
+    if (gOv020_Quiz.moveLength > 0) {
         int distance = (q->previousCursor - answer) * ANSWER_SPACING;
         int left;
         q->moveTimer -= ONE_FRAME;
@@ -408,12 +399,12 @@ void Ov020_LoadAnswerBg3(int answers) {
 /* Draws "Question 1" and so on, or "Result" after the last round. */
 void Ov020_DrawTitle(void) {
     char title[0x40];
-    Quiz *q = &gOv020_Quiz.screen;
+    Quiz *q = &gOv020_Quiz;
     char *tiles = Vram_GetSubBg0TileBase();
     int width;
 
     Fill32(0, title, 0x40);
-    if (gOv020_Quiz.screen.round <= ROUNDS) {
+    if (gOv020_Quiz.round <= ROUNDS) {
         sprintf(title, GameText_Get(TEXT_QUESTION_NUMBER), q->round);
     } else {
         STD_CopyString(title, GameText_Get(TEXT_RESULT));
@@ -461,7 +452,7 @@ void Ov020_ShowTitle(void) {
 
 /* Draws the whole question, also what does not fit on the first page. */
 void Ov020_DrawQuestion(int question) {
-    Quiz *q = &gOv020_Quiz.screen;
+    Quiz *q = &gOv020_Quiz;
     int size;
     char *text;
     char *rawText;
@@ -514,16 +505,16 @@ void Ov020_ClearQuestion(void) {
     char *tiles = Vram_GetSubBg0TileBase();
 
     MIi_CpuClear16(0, tiles + QUESTION_TILE * 0x20,
-        gOv020_Quiz.screen.questionRows * (QUESTION_COLUMNS * 0x20));
+        gOv020_Quiz.questionRows * (QUESTION_COLUMNS * 0x20));
 }
 
 /* Shows a page of the question and returns its number: after the last page comes the first. The
  * last row of a page is the first of the next. */
 int Ov020_ShowQuestionPage(int page) {
-    Quiz *q = &gOv020_Quiz.screen;
+    Quiz *q = &gOv020_Quiz;
     char *entry = (char *)G2S_GetBG0ScrPtr() + MAP_OFFSET(3, 4);
     int tile = QUESTION_TILE;
-    int total = gOv020_Quiz.screen.questionRows;
+    int total = gOv020_Quiz.questionRows;
     int remainder = total % PAGE_STEP;
     int rows;
     int y, x;
@@ -649,7 +640,7 @@ void Ov020_DrawResultNumber(int round) {
     char *tiles = Vram_GetSubBg0TileBase();
     char text[12];
 
-    gOv020_Quiz.screen.questionRows = PAGE_ROWS;
+    gOv020_Quiz.questionRows = PAGE_ROWS;
     Text_InitArea(&gTextState, QUESTION_COLUMNS, PAGE_ROWS);
     Text_SetWidthModeForLanguage(0);
     Text_SetColours(15, 1);
@@ -672,7 +663,7 @@ void Ov020_DrawResultNumber(int round) {
 
 /* Adds a mark, right or wrong, for each round up to and including lastRound (from 0). */
 int Ov020_AddResultMarks(int lastRound, SpriteManager *manager, Sprite **out) {
-    Quiz *q = &gOv020_Quiz.screen;
+    Quiz *q = &gOv020_Quiz;
     int total = 0;
     int i;
     int position[2];
@@ -738,14 +729,14 @@ void Ov020_FreeSpriteBanks(void **animationFile, void **cellFile) {
 
 /* Covers the time bar from the right as the time runs out, in 16 pieces. */
 int Ov020_AddTimeBar(SpriteManager *manager, Sprite **out) {
-    Quiz *q = &gOv020_Quiz.screen;
+    Quiz *q = &gOv020_Quiz;
     int count;
     int i;
     int total;
     int position[2];
     int cell;
 
-    if (gOv020_Quiz.screen.timeLimit == 0) {
+    if (gOv020_Quiz.timeLimit == 0) {
         count = 16;
     } else {
         count = ((q->timeLimit - q->timeLeft) << 4) / q->timeLimit;
@@ -775,7 +766,7 @@ int Ov020_AddRightMark(int place, SpriteManager *manager, Sprite **out) {
     position[0] = FX(11);
     position[1] = FX(place * ANSWER_SPACING + 35);
     return Ov020_AddCellSprites(manager, out,
-        NNS_G2dGetCellDataByIdx(gOv020_Quiz.screen.cellBanks[SPRITES_LOWER], CELL_CIRCLE),
+        NNS_G2dGetCellDataByIdx(gOv020_Quiz.cellBanks[SPRITES_LOWER], CELL_CIRCLE),
         position, 0, -1);
 }
 
@@ -786,14 +777,14 @@ int Ov020_AddWrongMark(int place, SpriteManager *manager, Sprite **out) {
     position[0] = FX(12);
     position[1] = FX(place * ANSWER_SPACING + 36);
     return Ov020_AddCellSprites(manager, out,
-        NNS_G2dGetCellDataByIdx(gOv020_Quiz.screen.cellBanks[SPRITES_LOWER], CELL_CROSS), position, 0, -1);
+        NNS_G2dGetCellDataByIdx(gOv020_Quiz.cellBanks[SPRITES_LOWER], CELL_CROSS), position, 0, -1);
 }
 
 /* The button that turns the page of a long question. */
 int Ov020_AddPageButton(SpriteManager *manager, Sprite **out) {
     int position[2];
-    Quiz *q = &gOv020_Quiz.screen;
-    u16 cell = gOv020_Quiz.screen.pageButtonDown == 1 ? CELL_PAGE_BUTTON_DOWN : CELL_PAGE_BUTTON;
+    Quiz *q = &gOv020_Quiz;
+    u16 cell = gOv020_Quiz.pageButtonDown == 1 ? CELL_PAGE_BUTTON_DOWN : CELL_PAGE_BUTTON;
 
     position[0] = FX(216);
     position[1] = 0;
@@ -808,7 +799,7 @@ int Ov020_AddRightBar(int place, SpriteManager *manager, Sprite **out) {
     position[0] = FX(36);
     position[1] = FX(place * ANSWER_SPACING + 30);
     return Ov020_AddCellSprites(manager, out,
-        NNS_G2dGetCellDataByIdx(gOv020_Quiz.screen.cellBanks[SPRITES_LOWER], CELL_YELLOW_BAR),
+        NNS_G2dGetCellDataByIdx(gOv020_Quiz.cellBanks[SPRITES_LOWER], CELL_YELLOW_BAR),
         position, 3, -1);
 }
 
@@ -819,7 +810,7 @@ int Ov020_AddWrongBar(int place, SpriteManager *manager, Sprite **out) {
     position[0] = FX(36);
     position[1] = FX(place * ANSWER_SPACING + 30);
     return Ov020_AddCellSprites(manager, out,
-        NNS_G2dGetCellDataByIdx(gOv020_Quiz.screen.cellBanks[SPRITES_LOWER], CELL_BLUE_BAR),
+        NNS_G2dGetCellDataByIdx(gOv020_Quiz.cellBanks[SPRITES_LOWER], CELL_BLUE_BAR),
         position, 3, -1);
 }
 
@@ -830,14 +821,14 @@ int Ov020_AddSelectionFrame(int place, SpriteManager *manager, Sprite **out) {
     position[0] = FX(3);
     position[1] = FX(place * ANSWER_SPACING + 26);
     return Ov020_AddCellSprites(manager, out,
-        NNS_G2dGetCellDataByIdx(gOv020_Quiz.screen.cellBanks[SPRITES_LOWER], CELL_FRAME),
+        NNS_G2dGetCellDataByIdx(gOv020_Quiz.cellBanks[SPRITES_LOWER], CELL_FRAME),
         position, -1, -1);
 }
 
 /* The moving arrow below a question that has more pages. */
 int Ov020_AddMoreArrow(SpriteManager *manager, Sprite **out) {
     int position[2];
-    CellAnimation *arrow = &gOv020_Quiz.screen.animations[SPRITES_UPPER];
+    CellAnimation *arrow = &gOv020_Quiz.animations[SPRITES_UPPER];
     void *cell = arrow->cell;
 
     position[0] = FX(arrow->x + 119);
@@ -855,7 +846,7 @@ int Ov020_InitQuiz(void) {
     int k, j, i, easyRounds, a, b;
     u16 *list, *cur;
     u16 swap;
-    Quiz *q = &gOv020_Quiz.screen;
+    Quiz *q = &gOv020_Quiz;
 
     REG_DISPCNT = REG_DISPCNT & ~PLANES_MASK;
     REG_DB_DISPCNT = REG_DB_DISPCNT & ~PLANES_MASK;
@@ -869,7 +860,7 @@ int Ov020_InitQuiz(void) {
     GX_SetBankForLCDC(VRAM_ALL_BANKS);
     MIi_CpuClearFast(0, (void *)0x06800000, 0xa4000);
     GX_DisableBankForLCDC();
-    NNS_G2dInitAnimCtrl(&gOv020_Quiz.screen.unusedControl);
+    NNS_G2dInitAnimCtrl(&gOv020_Quiz.unusedControl);
     MIi_CpuClearFast(ATTR0_HIDDEN, (void *)0x07000000, 0x400);
     MIi_CpuClearFast(ATTR0_HIDDEN, (void *)0x07000400, 0x400);
     MIi_CpuClearFast(0, (void *)0x05000000, 0x400);
@@ -902,18 +893,18 @@ int Ov020_InitQuiz(void) {
     Palette_MakeGradient(BG_PALETTE(TEXT_PALETTE), 0x7fff, 0x421);
     Palette_MakeGradient(BG_PALETTE(DIMMED_PALETTE), 0x3def, 0x421);
     Palette_MakeGradient(DB_BG_PALETTE(TEXT_PALETTE), 0x7fff, 0x421);
-    CardData_SetWork(&gOv020_Quiz.screen.gameText);
-    gOv020_Quiz.screen.gameText.language = gSave.language;
-    CardData_Load(gOv020_Quiz.screen.gameText.language);
+    CardData_SetWork(&gOv020_Quiz.gameText);
+    gOv020_Quiz.gameText.language = gSave.language;
+    CardData_Load(gOv020_Quiz.gameText.language);
     SpriteList_Create(1);
     SpriteList_Create(2);
 
     REG_DISPCNT = (REG_DISPCNT & ~SPRITE_MAPPING_MASK) | SPRITE_MAPPING_1D_128K;
     REG_DB_DISPCNT = (REG_DB_DISPCNT & ~SPRITE_MAPPING_MASK) | SPRITE_MAPPING_1D_128K;
     NNS_G2dInitOamManagerModule();
-    G2d_ReserveSpriteSlots(&gOv020_Quiz.screen.screens[0].manager, 0, 128, 0);
-    G2d_ReserveSpriteSlots(&gOv020_Quiz.screen.screens[1].manager, 0, 128, 1);
-    gOv020_Quiz.screen.phase = PHASE_FADE_IN;
+    G2d_ReserveSpriteSlots(&gOv020_Quiz.screens[0].manager, 0, 128, 0);
+    G2d_ReserveSpriteSlots(&gOv020_Quiz.screens[1].manager, 0, 128, 1);
+    gOv020_Quiz.phase = PHASE_FADE_IN;
 
     /* With the right spirit some rounds have three answers instead of four. */
     easyRounds = 0;
@@ -1038,17 +1029,17 @@ int Ov020_LoadQuizGraphics(void) {
     int i, j;
     CellAnimation *animation;
     int count;
-    Quiz *q = &gOv020_Quiz.screen;
+    Quiz *q = &gOv020_Quiz;
     CellBank **cellBank;
     AnimationBank **animationBank;
     void **cellFile, **animationFile;
 
     Ov020_LoadSpriteGraphics(SPRITES_LOWER, VRAM_2D_MAIN, 0, 0);
     Ov020_LoadSpriteGraphics(SPRITES_UPPER, VRAM_2D_SUB, 0, 0);
-    cellBank = gOv020_Quiz.screen.cellBanks;
-    animationBank = gOv020_Quiz.screen.animationBanks;
-    cellFile = gOv020_Quiz.screen.cellFiles;
-    animationFile = gOv020_Quiz.screen.animationFiles;
+    cellBank = gOv020_Quiz.cellBanks;
+    animationBank = gOv020_Quiz.animationBanks;
+    cellFile = gOv020_Quiz.cellFiles;
+    animationFile = gOv020_Quiz.animationFiles;
     for (i = 0; i < 2; i++, cellBank++, animationBank++, cellFile++, animationFile++) {
         Ov020_LoadSpriteBanks(i, animationFile, cellFile, animationBank, cellBank);
     }
@@ -1071,8 +1062,8 @@ int Ov020_LoadQuizGraphics(void) {
     Ov020_LoadAnswerBg0(4);
     Ov020_LoadAnswerBg3(4);
     Ov020_LoadUpperBg();
-    gOv020_Quiz.screen.phaseLength = FRAMES(30);
-    gOv020_Quiz.screen.phaseTimer = FRAMES(30);
+    gOv020_Quiz.phaseLength = FRAMES(30);
+    gOv020_Quiz.phaseTimer = FRAMES(30);
     GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, -16);
     GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, -16);
     return 1;
@@ -1081,9 +1072,9 @@ int Ov020_LoadQuizGraphics(void) {
 /* Third step: one frame of the fade from black. */
 int Ov020_FadeInQuiz(void) {
     int i;
-    Quiz *q = &gOv020_Quiz.screen;
+    Quiz *q = &gOv020_Quiz;
     int done = 0;
-    SpriteList *screen = gOv020_Quiz.screen.screens;
+    SpriteList *screen = gOv020_Quiz.screens;
     Sprite *out[2];
     int counts[2] = {0, 0};
     int brightness;
@@ -1142,20 +1133,20 @@ static inline void setPlanes(int planes) {
 }
 
 static inline void setPhaseLength(int time) {
-    gOv020_Quiz.screen.phaseLength = time;
-    gOv020_Quiz.screen.phaseTimer = time;
+    gOv020_Quiz.phaseLength = time;
+    gOv020_Quiz.phaseTimer = time;
 }
 
 /* Fourth step: one frame of the ten rounds and the result. First the input, then what the phase
  * does in every frame, the sprites, and last the change to the next phase. */
 int Ov020_RunQuizRounds(void) {
-    Quiz *q = &gOv020_Quiz.screen;
+    Quiz *q = &gOv020_Quiz;
     int touchHandled = 0;
     int done = 0;
     Sprite *out[2];
     int counts[2] = {0, 0};
     int i;
-    SpriteList *screen = gOv020_Quiz.screen.screens;
+    SpriteList *screen = gOv020_Quiz.screens;
 
     for (i = 0; i < 2; i++) {
         NNS_G2dApplyOamManagerToHW(&screen->manager.oam);
@@ -1535,8 +1526,8 @@ int Ov020_RunQuizRounds(void) {
                     extra = 360;
                 }
             }
-            gOv020_Quiz.screen.timeLimit = FRAMES(extra + 720);
-            gOv020_Quiz.screen.timeLeft = FRAMES(extra + 720);
+            gOv020_Quiz.timeLimit = FRAMES(extra + 720);
+            gOv020_Quiz.timeLeft = FRAMES(extra + 720);
             q->huePeriod = FRAMES(30);
             q->hueTimer = FRAMES(30);
             q->phase = PHASE_CHOOSE;
@@ -1579,12 +1570,12 @@ int Ov020_RunQuizRounds(void) {
 
 /* Fifth step: one frame of the fade to black. */
 int Ov020_FadeOutQuiz(void) {
-    Quiz *q = &gOv020_Quiz.screen;
+    Quiz *q = &gOv020_Quiz;
     int done = 0;
     Sprite *out[2];
     int counts[2] = {0, 0};
     int i;
-    SpriteList *screen = gOv020_Quiz.screen.screens;
+    SpriteList *screen = gOv020_Quiz.screens;
     int brightness;
 
     for (i = 0; i < 2; i++) {
@@ -1622,10 +1613,10 @@ int Ov020_FadeOutQuiz(void) {
 
 /* Last step: frees the files, counts the right answers and gives the titles that they earn. */
 int Ov020_FinishQuiz(void) {
-    Quiz *q = &gOv020_Quiz.screen;
+    Quiz *q = &gOv020_Quiz;
     int i;
-    void **cellFile = gOv020_Quiz.screen.cellFiles;
-    void **animationFile = gOv020_Quiz.screen.animationFiles;
+    void **cellFile = gOv020_Quiz.cellFiles;
+    void **animationFile = gOv020_Quiz.animationFiles;
 
     for (i = 0; i < 2; i++) {
         Ov020_FreeSpriteBanks(animationFile, cellFile);

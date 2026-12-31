@@ -398,10 +398,13 @@ extern const u8 gOv011_PlaceColours[];
     (((const u16 (*)[sizeof(MapArea) / 2])gOv011_PlaceY)[area][(index) * 2])
 #define PLACE_COLOUR(area, index) \
     (((const u8 (*)[sizeof(MapArea)])gOv011_PlaceColours)[area][index])
+/* Not one object but three: the last four entries of gOv011_Areas and two tables of their own. They
+ * share a struct only because the compiler sorts the constants of a file by size and would put the
+ * two small tables first. */
 typedef struct {
     MapArea areas[AREAS - 1];       /* West, South, East and North */
-    u8 spotTexts[8];
-    u8 placeTexts[8];
+    u8 spotTexts[8];                /* where the names of the spots start in the texts, by area */
+    u8 placeTexts[8];               /* the same for the places */
 } MapAreaTail;
 extern const MapAreaTail gOv011_MapAreaTail;
 

@@ -88,7 +88,7 @@ void Ov011_MeetPerson(void) {
                     u32 colour = Ov011_GetHitMapColour(map->playerX >> 12, map->playerY >> 12);
                     u32 *bits = (u32 *)&map->view + 1;      /* the word that has map->spot */
 
-                    /* map->spot = colour, but written out to match. */
+                    /* This is map->spot = colour. The plain assignment gives other registers. */
                     *bits = ((colour << 28) >> 15) | (*bits & ~0x1e000);
                 }
                 SysWork_SetDuelist(duelist);

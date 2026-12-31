@@ -27,9 +27,15 @@ static inline int send2(u32 a, u32 b, u32 c) {
     return 1;
 }
 static inline int send3(u32 a, u32 b, u32 c) {
-    if (PXI_SendWordByFifo(4, 0x02002200 | ((u32)gDwcBackupStatusBuffer >> 24), 0) < 0) return 0;
-    if (PXI_SendWordByFifo(4, (((u32)gDwcBackupStatusBuffer >> 8) & 0xffff) | 0x10000, 0) < 0) return 0;
-    if (PXI_SendWordByFifo(4, (((u32)gDwcBackupStatusBuffer << 8) & 0xff00) | 0x01020000, 0) < 0) return 0;
+    if (PXI_SendWordByFifo(4, 0x02002200 | ((u32)gDwcBackupStatusBuffer >> 24), 0) < 0) {
+        return 0;
+    }
+    if (PXI_SendWordByFifo(4, (((u32)gDwcBackupStatusBuffer >> 8) & 0xffff) | 0x10000, 0) < 0) {
+        return 0;
+    }
+    if (PXI_SendWordByFifo(4, (((u32)gDwcBackupStatusBuffer << 8) & 0xff00) | 0x01020000, 0) < 0) {
+        return 0;
+    }
     return 1;
 }
 /* Runs a transaction with the other CPU about the backup memory, from `state` on: 1 reads, 2
@@ -45,7 +51,9 @@ int DwcBackup_RunFifoTransaction(u32 state, u32 address, u32 size, u32 buffer) {
             case 1:
                 sent = send1(address, size, buffer);
                 break;
-            case 2: sent = PXI_SendWordByFifo(4, 0x03002000, 0) >= 0; break;
+            case 2:
+                sent = PXI_SendWordByFifo(4, 0x03002000, 0) >= 0;
+                break;
             case 3:
                 sent = send2(address, size, buffer);
                 start = OS_GetTick();
@@ -54,8 +62,12 @@ int DwcBackup_RunFifoTransaction(u32 state, u32 address, u32 size, u32 buffer) {
             case 5:
                 sent = send3(address, size, buffer);
                 break;
-            case 6: sent = PXI_SendWordByFifo(4, 0x03002d00, 0) >= 0; break;
-            case 7: sent = PXI_SendWordByFifo(4, 0x03002100, 0) >= 0; break;
+            case 6:
+                sent = PXI_SendWordByFifo(4, 0x03002d00, 0) >= 0;
+                break;
+            case 7:
+                sent = PXI_SendWordByFifo(4, 0x03002100, 0) >= 0;
+                break;
             }
         } else if (gDwcBackupNvramDone == 1) {
             sent = 0;
@@ -77,7 +89,8 @@ int DwcBackup_RunFifoTransaction(u32 state, u32 address, u32 size, u32 buffer) {
                         if (!(gDwcBackupStatusBuffer[0] & 1)) {
                             return 1;
                         }
-                        if ((gDwcBackupStatusBuffer[0] & 0x20) || _ll_udiv((OS_GetTick() - start) << 6, 0x82ea) > 4000) {
+                        if ((gDwcBackupStatusBuffer[0] & 0x20) ||
+                                _ll_udiv((OS_GetTick() - start) << 6, 0x82ea) > 4000) {
                             state = 6;
                         } else {
                             WaitByLoop(0x4000);

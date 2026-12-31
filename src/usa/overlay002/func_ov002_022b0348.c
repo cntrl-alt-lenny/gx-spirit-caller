@@ -10,37 +10,22 @@
 #include "../game/ov002_records.h"
 #include "../game/ov002_rewards.h"
 
-/* One player's starting deck in DUEL_INFO, 0x108 bytes per player, seen from the start of DUEL_INFO.
- * DeckCards has the same lists, but a pointer to it moves the base of the loads and changes the
- * loop. The count labels address the first player directly. */
-typedef struct {
-    char pad0[0x14];
-    u32 mainCount, unk18, extraCount;
-    u16 mainCards[95], extraCards[21];
-} BonusDeck;
-
 enum {
-    BONUS_NO_MAIN_DECK_MONSTERS = 102, BONUS_OPPONENT_FORBIDDEN_CARD, BONUS_UNLIMITED_CARDS,
+    BONUS_NO_MONSTERS = 102, BONUS_OPPONENT_FORBIDDEN_CARD, BONUS_UNLIMITED_CARDS,
     BONUS_NO_DUPLICATES, BONUS_ONE_TYPE, BONUS_ONE_ATTRIBUTE, BONUS_ALL_LEVELS,
     BONUS_LEVEL_ONE, BONUS_NO_EFFECT_MONSTERS
 };
 
 extern int Duel_IsShadowDuel(void);
-extern unsigned int Card_GetType(int id);
-extern unsigned int Card_GetLevel(int id);
-extern int Card_GetDeckLimit(int id);
-extern int Card_HasSameName(int first, int second);
-extern int Card_IsMonster(int id);
-extern int Card_IsEffectMonster(int id);
-extern char data_ov002_022cd678[];      /* extraCount of the first player's starting deck */
 #include "../game/scene2d.h"
+#include "../game/card_stats.h"
+#include "../game/card_tests.h"
+#include "../game/card_text.h"
 
-#define DECK_AT(offset) ((BonusDeck *)((char *)&DUEL_INFO + (offset)))
-#define COUNT(sym) (*(u32 *)((char *)(sym) + offset))
+#define LOCAL_DECK DUEL_INFO.startingDecks[DUEL_INFO.localPlayer]
+#define OPPONENT_DECK DUEL_INFO.startingDecks[DUEL_INFO.localPlayer ^ 1]
 
 int Ov002_GetDuelBonusCount(int bonus) {
-    u32 cardCount, offset;
-
     switch (bonus) {
     case 1:
         return TURN.winner == WIN_LOCAL ? 0 : (int)TURN.turnCount + 1;
@@ -225,58 +210,41 @@ int Ov002_GetDuelBonusCount(int bonus) {
         return Ov002_GetDuelRecord(0x3c);
     case 57:
         return Ov002_GetDuelRecord(0x3d);
-    case BONUS_NO_MAIN_DECK_MONSTERS: {
+    case BONUS_NO_MONSTERS: {
         u32 i;
-        offset = DUEL_INFO.localPlayer * (int)sizeof(BonusDeck);
-        if (COUNT(data_ov002_022cd678) != 0) {
+
+        if (LOCAL_DECK.fusionCount != 0) {
             return 0;
         }
-        cardCount = COUNT(gOv002_DuelInfo_StartingDecks);
-        for (i = 0; i < cardCount; i++) {
-            if (Card_IsMonster(DECK_AT(offset)->mainCards[i])) {
+        for (i = 0; i < LOCAL_DECK.count; i++) {
+            if (Card_IsMonster(LOCAL_DECK.cards[i])) {
                 return 0;
             }
-            offset = DUEL_INFO.localPlayer * (int)sizeof(BonusDeck);
-            cardCount = DECK_AT(offset)->mainCount;
         }
         return 1;
     }
     case BONUS_OPPONENT_FORBIDDEN_CARD: {
         u32 i;
-        u32 offset;
-        u32 cardCount;
-        int player = DUEL_INFO.localPlayer;
-        offset = player * (int)sizeof(BonusDeck);
-        cardCount = COUNT(gOv002_DuelInfo_StartingDecks);
-        for (i = 0; i < cardCount; i++) {
-            if (Card_GetDeckLimit(DECK_AT(offset)->mainCards[i]) == 0) {
+
+        for (i = 0; i < LOCAL_DECK.count; i++) {
+            if (Card_GetDeckLimit(LOCAL_DECK.cards[i]) == 0) {
                 return 0;
             }
-            player = DUEL_INFO.localPlayer;
-            offset = player * (int)sizeof(BonusDeck);
-            cardCount = DECK_AT(offset)->mainCount;
         }
-        offset = (player ^ 1) * (int)sizeof(BonusDeck);
-        cardCount = COUNT(gOv002_DuelInfo_StartingDecks);
-        for (i = 0; i < cardCount; i++) {
-            if (Card_GetDeckLimit(DECK_AT(offset)->mainCards[i]) == 0) {
+        for (i = 0; i < OPPONENT_DECK.count; i++) {
+            if (Card_GetDeckLimit(OPPONENT_DECK.cards[i]) == 0) {
                 return 1;
             }
-            offset = (DUEL_INFO.localPlayer ^ 1) * (int)sizeof(BonusDeck);
-            cardCount = DECK_AT(offset)->mainCount;
         }
         return 0;
     }
     case BONUS_UNLIMITED_CARDS: {
         u32 i;
-        offset = DUEL_INFO.localPlayer * (int)sizeof(BonusDeck);
-        cardCount = COUNT(gOv002_DuelInfo_StartingDecks);
-        for (i = 0; i < cardCount; i++) {
-            if (Card_GetDeckLimit(DECK_AT(offset)->mainCards[i]) != 3) {
+
+        for (i = 0; i < LOCAL_DECK.count; i++) {
+            if (Card_GetDeckLimit(LOCAL_DECK.cards[i]) != 3) {
                 return 0;
             }
-            offset = DUEL_INFO.localPlayer * (int)sizeof(BonusDeck);
-            cardCount = DECK_AT(offset)->mainCount;
         }
         return 1;
     }
@@ -284,32 +252,21 @@ int Ov002_GetDuelBonusCount(int bonus) {
         int i;
         int id;
         int j;
-        BonusDeck *deck;
-        u32 offset;
-        u32 cardCount;
-        offset = DUEL_INFO.localPlayer * (int)sizeof(BonusDeck);
-        cardCount = COUNT(data_ov002_022cd678);
-        for (i = 0; (u32)i < cardCount; i++) {
-            deck = DECK_AT(offset);
-            id = deck->extraCards[i];
-            for (j = i + 1; (u32)j < cardCount; j++) {
-                if (Card_HasSameName(id, deck->extraCards[j])) {
+
+        for (i = 0; i < LOCAL_DECK.fusionCount; i++) {
+            id = LOCAL_DECK.fusion[i];
+            for (j = i + 1; j < LOCAL_DECK.fusionCount; j++) {
+                if (Card_HasSameName(id, LOCAL_DECK.fusion[j])) {
                     return 0;
                 }
-                offset = DUEL_INFO.localPlayer * (int)sizeof(BonusDeck);
-                deck = DECK_AT(offset);
-                cardCount = deck->extraCount;
             }
         }
-        cardCount = COUNT(gOv002_DuelInfo_StartingDecks);
-        for (i = 0; (u32)i < cardCount; i++) {
-            id = DECK_AT(offset)->mainCards[i];
-            for (j = i + 1; (u32)j < cardCount; j++) {
-                if (Card_HasSameName(id, DECK_AT(offset)->mainCards[j])) {
+        for (i = 0; i < LOCAL_DECK.count; i++) {
+            id = LOCAL_DECK.cards[i];
+            for (j = i + 1; j < LOCAL_DECK.count; j++) {
+                if (Card_HasSameName(id, LOCAL_DECK.cards[j])) {
                     return 0;
                 }
-                offset = DUEL_INFO.localPlayer * (int)sizeof(BonusDeck);
-                cardCount = DECK_AT(offset)->mainCount;
             }
         }
         return 1;
@@ -319,10 +276,9 @@ int Ov002_GetDuelBonusCount(int bonus) {
         int count = 0;
         u32 i;
         u16 id;
-        offset = DUEL_INFO.localPlayer * (int)sizeof(BonusDeck);
-        cardCount = COUNT(data_ov002_022cd678);
-        for (i = 0; i < cardCount; i++) {
-            id = DECK_AT(offset)->extraCards[i];
+
+        for (i = 0; i < LOCAL_DECK.fusionCount; i++) {
+            id = LOCAL_DECK.fusion[i];
             if (Card_IsMonster(id)) {
                 if (type == 0) {
                     type = Card_GetType(id);
@@ -331,12 +287,9 @@ int Ov002_GetDuelBonusCount(int bonus) {
                 }
                 count++;
             }
-            offset = DUEL_INFO.localPlayer * (int)sizeof(BonusDeck);
-            cardCount = DECK_AT(offset)->extraCount;
         }
-        cardCount = COUNT(gOv002_DuelInfo_StartingDecks);
-        for (i = 0; i < cardCount; i++) {
-            id = DECK_AT(offset)->mainCards[i];
+        for (i = 0; i < LOCAL_DECK.count; i++) {
+            id = LOCAL_DECK.cards[i];
             if (Card_IsMonster(id)) {
                 if (type == 0) {
                     type = Card_GetType(id);
@@ -345,8 +298,6 @@ int Ov002_GetDuelBonusCount(int bonus) {
                 }
                 count++;
             }
-            offset = DUEL_INFO.localPlayer * (int)sizeof(BonusDeck);
-            cardCount = DECK_AT(offset)->mainCount;
         }
         return count >= 8;
     }
@@ -355,10 +306,9 @@ int Ov002_GetDuelBonusCount(int bonus) {
         int count = 0;
         u32 i;
         u16 id;
-        offset = DUEL_INFO.localPlayer * (int)sizeof(BonusDeck);
-        cardCount = COUNT(data_ov002_022cd678);
-        for (i = 0; i < cardCount; i++) {
-            id = DECK_AT(offset)->extraCards[i];
+
+        for (i = 0; i < LOCAL_DECK.fusionCount; i++) {
+            id = LOCAL_DECK.fusion[i];
             if (Card_IsMonster(id)) {
                 if (attribute == 0) {
                     attribute = Card_GetAttribute(id);
@@ -367,12 +317,9 @@ int Ov002_GetDuelBonusCount(int bonus) {
                 }
                 count++;
             }
-            offset = DUEL_INFO.localPlayer * (int)sizeof(BonusDeck);
-            cardCount = DECK_AT(offset)->extraCount;
         }
-        cardCount = COUNT(gOv002_DuelInfo_StartingDecks);
-        for (i = 0; i < cardCount; i++) {
-            id = DECK_AT(offset)->mainCards[i];
+        for (i = 0; i < LOCAL_DECK.count; i++) {
+            id = LOCAL_DECK.cards[i];
             if (Card_IsMonster(id)) {
                 if (attribute == 0) {
                     attribute = Card_GetAttribute(id);
@@ -381,26 +328,18 @@ int Ov002_GetDuelBonusCount(int bonus) {
                 }
                 count++;
             }
-            offset = DUEL_INFO.localPlayer * (int)sizeof(BonusDeck);
-            cardCount = DECK_AT(offset)->mainCount;
         }
         return count >= 8;
     }
     case BONUS_ALL_LEVELS: {
         int levels = 0;
         u32 i;
-        offset = DUEL_INFO.localPlayer * (int)sizeof(BonusDeck);
-        cardCount = COUNT(data_ov002_022cd678);
-        for (i = 0; i < cardCount; i++) {
-            levels |= 1 << Card_GetLevel(DECK_AT(offset)->extraCards[i]);
-            offset = DUEL_INFO.localPlayer * (int)sizeof(BonusDeck);
-            cardCount = DECK_AT(offset)->extraCount;
+
+        for (i = 0; i < LOCAL_DECK.fusionCount; i++) {
+            levels |= 1 << Card_GetLevel(LOCAL_DECK.fusion[i]);
         }
-        cardCount = COUNT(gOv002_DuelInfo_StartingDecks);
-        for (i = 0; i < cardCount; i++) {
-            levels |= 1 << Card_GetLevel(DECK_AT(offset)->mainCards[i]);
-            offset = DUEL_INFO.localPlayer * (int)sizeof(BonusDeck);
-            cardCount = DECK_AT(offset)->mainCount;
+        for (i = 0; i < LOCAL_DECK.count; i++) {
+            levels |= 1 << Card_GetLevel(LOCAL_DECK.cards[i]);
         }
         return (levels >> 1) == 0xfff;
     }
@@ -408,51 +347,39 @@ int Ov002_GetDuelBonusCount(int bonus) {
         int count = 0;
         u32 i;
         int level;
-        offset = DUEL_INFO.localPlayer * (int)sizeof(BonusDeck);
-        cardCount = COUNT(data_ov002_022cd678);
-        for (i = 0; i < cardCount; i++) {
-            level = Card_GetLevel(DECK_AT(offset)->extraCards[i]);
+
+        for (i = 0; i < LOCAL_DECK.fusionCount; i++) {
+            level = Card_GetLevel(LOCAL_DECK.fusion[i]);
             if (level > 1) {
                 return 0;
             }
             if (level == 1) {
                 count++;
             }
-            offset = DUEL_INFO.localPlayer * (int)sizeof(BonusDeck);
-            cardCount = DECK_AT(offset)->extraCount;
         }
-        cardCount = COUNT(gOv002_DuelInfo_StartingDecks);
-        for (i = 0; i < cardCount; i++) {
-            level = Card_GetLevel(DECK_AT(offset)->mainCards[i]);
+        for (i = 0; i < LOCAL_DECK.count; i++) {
+            level = Card_GetLevel(LOCAL_DECK.cards[i]);
             if (level > 1) {
                 return 0;
             }
             if (level == 1) {
                 count++;
             }
-            offset = DUEL_INFO.localPlayer * (int)sizeof(BonusDeck);
-            cardCount = DECK_AT(offset)->mainCount;
         }
         return count >= 8;
     }
     case BONUS_NO_EFFECT_MONSTERS: {
         u32 i;
-        offset = DUEL_INFO.localPlayer * (int)sizeof(BonusDeck);
-        cardCount = COUNT(data_ov002_022cd678);
-        for (i = 0; i < cardCount; i++) {
-            if (Card_IsEffectMonster(DECK_AT(offset)->extraCards[i])) {
+
+        for (i = 0; i < LOCAL_DECK.fusionCount; i++) {
+            if (Card_IsEffectMonster(LOCAL_DECK.fusion[i])) {
                 return 0;
             }
-            offset = DUEL_INFO.localPlayer * (int)sizeof(BonusDeck);
-            cardCount = DECK_AT(offset)->extraCount;
         }
-        cardCount = COUNT(gOv002_DuelInfo_StartingDecks);
-        for (i = 0; i < cardCount; i++) {
-            if (Card_IsEffectMonster(DECK_AT(offset)->mainCards[i])) {
+        for (i = 0; i < LOCAL_DECK.count; i++) {
+            if (Card_IsEffectMonster(LOCAL_DECK.cards[i])) {
                 return 0;
             }
-            offset = DUEL_INFO.localPlayer * (int)sizeof(BonusDeck);
-            cardCount = DECK_AT(offset)->mainCount;
         }
         return 1;
     }
