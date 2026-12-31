@@ -193,7 +193,12 @@ struct {
 
 extern const char *gOv020_BgFiles[6];
 /* Lower screen, then upper screen. */
-extern SpritePaths gOv020_SpriteFiles[2];
+SpritePaths gOv020_SpriteFiles[2] = {
+    { gOv020_PathQuizNcgr, gOv020_PathQuizNclr,
+      gOv020_PathQuizNanr, gOv020_PathQuizNcer },
+    { gOv020_PathQuizUeNcgr, gOv020_PathQuizUeNclr,
+      gOv020_PathQuizUeNanr, gOv020_PathQuizUeNcer },
+};
 
 #include "../game/memory.h"
 

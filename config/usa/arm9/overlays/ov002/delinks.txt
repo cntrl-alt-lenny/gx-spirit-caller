@@ -11890,6 +11890,7 @@ src/usa/overlay002/func_ov002_022b0348.c:
 src/usa/overlay002/Ov002_CalculateDuelBonus.c:
     complete
     .text start:0x022b12b0 end:0x022b1358
+    .rodata start:0x022ca48c end:0x022ca650
 src/usa/overlay002/Ov002_DrawResultLabelTiles.c:
     complete
     .text start:0x022b1358 end:0x022b1434
@@ -11902,15 +11903,10 @@ src/usa/overlay002/Ov002_GetResultAmount.c:
 src/usa/overlay002/func_ov002_022b1a70.c:
     complete
     .text start:0x022b1a70 end:0x022b1f04
-src/usa/overlay002/Ov002_UpdateDuelResults.c:
+src/usa/overlay002/ov002_duelResults.c:
     complete
-    .text start:0x022b1f04 end:0x022b251c
-src/usa/overlay002/Ov002_DrawResultLabel.c:
-    complete
-    .text start:0x022b251c end:0x022b25b8
-src/usa/overlay002/func_ov002_022b25b8.c:
-    complete
-    .text start:0x022b25b8 end:0x022b2e78
+    .text start:0x022b1f04 end:0x022b2e78
+    .data start:0x022cc710 end:0x022cc7b4
 src/usa/overlay002/Ov002_InitDuelStatus.c:
     complete
     .text start:0x022b2e78 end:0x022b2edc
