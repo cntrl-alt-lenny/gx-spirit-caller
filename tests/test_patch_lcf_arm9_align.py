@@ -205,6 +205,9 @@ class TestLinkConstants(unittest.TestCase):
             "a comment after it": (once.replace("= 0x400;", "= 0x800; /* old */"), used),
             "a second value at the end": (once + "GAME_IRQ_STACK_SIZE = 0x800;\n", used),
             "the lines twice": (once.replace(_CONSTANTS, _CONSTANTS * 2), used),
+            "all of it in a comment": ("/*\n" + once + "*/\n", "has a comment"),
+            "a comment at the end": (once + "// old\n", "has a comment"),
+            "a comment in the first line": ("# old\n" + _CANONICAL_LCF, "has a comment"),
         }
         for why, (text, message) in cases.items():
             with self.subTest(why=why), tempfile.TemporaryDirectory() as td:

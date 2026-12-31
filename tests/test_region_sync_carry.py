@@ -87,12 +87,12 @@ class TestNameBlocks(SmallTree):
         (self.root / f"extract/{name}/arm9/arm9.bin").write_bytes(
             code(1, shift // 4) + struct.pack("<2I", table, first) + names + struct.pack("<2I", 5, first + 7))
 
-    def plan(self, offset: int = 7, private: bool = False, **kw) -> dict:
+    def plan(self, offset: int = 7, private: bool = False, second: tuple | None = None, **kw) -> dict:
         def compile_unit(root, shadow, version, path, text):
             built = shadow / (path + ".o")
             built.parent.mkdir(parents=True, exist_ok=True)
             built.write_bytes(
-                small_elf(self.NAMES, "gPath_a", None, ".data", private=private) if "NAMES }" in text else
+                small_elf(self.NAMES, "gPath_a", None, ".data", second, private) if "NAMES }" in text else
                 small_elf(struct.pack("<2I", 5, 0), "gTable", ("gPath_a", offset), ".data") if "gPath_a.bc" in text
                 else small_elf(bytes(4), "old", None, ".data"))
             return built
@@ -151,6 +151,11 @@ class TestNameBlocks(SmallTree):
     def test_only_the_start_of_a_name_is_accepted(self):
         for offset in (6, 8, 0):
             self.assertIn("gTable.c", self.problems(self.plan(offset)), offset)
+
+    def test_two_objects_are_no_block(self):
+        plan = self.plan(second=("gPath_bc", 7))
+        self.assertIn("does not define all of it as one object", self.problems(plan)["gTable.c"])
+        self.assertIsNone(plan["name_blocks"])
 
     def test_a_private_struct_is_no_block(self):
         plan = self.plan(private=True)

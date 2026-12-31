@@ -24,14 +24,17 @@ ABS32, PC24 = 2, 1
 
 
 def make_elf(relocs, *, text=b"\0" * 32, local_labels=(), functions=(("func_02000000", 0, 32),),
-             rel=False, before=0, named=None, section=".text", executable=None, defined=(), align=4) -> bytes:
+             rel=False, before=0, named=None, section=".text", executable=None, defined=(), align=4,
+             kind=1, loaded=True) -> bytes:
     """A minimal ARM ELF relocatable: .text, .symtab, .strtab, .rel(a).text, .shstrtab.
 
     `before` puts an earlier, separate `.text` of that many bytes in front, as
     mwcc does for each function; offsets stay relative to the main one.
     `named` is (section, label): one more loaded section, with a local label at its start.
     `section=".data"` makes the main section data, writable and not executable
-    unless `executable` says otherwise. `defined` lists global data (name, offset).
+    unless `executable` says otherwise. `defined` lists global data (name, offset) or
+    (name, offset, size); without a size it goes on to the end. `kind` is the type of the main
+    section, and `loaded=False` takes its SHF_ALLOC away.
 
     `relocs` is a list of (offset, type, symbol) where symbol is an external
     name, ("local", value) for a label defined in .text, or (name, addend).
@@ -56,9 +59,9 @@ def make_elf(relocs, *, text=b"\0" * 32, local_labels=(), functions=(("func_0200
     for name, value, size in functions:
         index[name] = len(syms)
         syms.append(struct.pack("<IIIBBH", s(name), value, size, 0x12, 0, 1))
-    for name, value in defined:
+    for name, value, *size in defined:
         index[name] = len(syms)
-        syms.append(struct.pack("<IIIBBH", s(name), value, 0, 0x11, 0, 1))
+        syms.append(struct.pack("<IIIBBH", s(name), value, *(size or [max(len(text) - value, 0)]), 0x11, 0, 1))
     for _off, _type, sym in relocs:
         name = sym if isinstance(sym, str) else sym[0]
         if name != "local" and name not in index:
@@ -76,7 +79,7 @@ def make_elf(relocs, *, text=b"\0" * 32, local_labels=(), functions=(("func_0200
             rel_entries += struct.pack("<IIi", off, (sym_index << 8) | rtype, addend)
     assert len(section) == len(".text")  # the offsets below stay
     shstr = b"\0.text\0.symtab\0.strtab\0.rela.text\0.shstrtab\0".replace(b".text", section.encode())
-    flags = 0x6 if (section == ".text" if executable is None else executable) else 0x3
+    flags = (0x6 if (section == ".text" if executable is None else executable) else 0x3) & (-1 if loaded else ~2)
     sh_name = {".text": 1, ".symtab": 7, ".strtab": 15, ".rela.text": 23, ".shstrtab": 34}
     named_at = len(shstr)
     if named:
@@ -96,7 +99,7 @@ def make_elf(relocs, *, text=b"\0" * 32, local_labels=(), functions=(("func_0200
     headers = [struct.pack("<IIIIIIIIII", *([0] * 10))]
     if before:
         headers.append(struct.pack("<IIIIIIIIII", sh_name[".text"], 1, 0x6, 0, 52, before, 0, 0, 4, 0))
-    headers.append(struct.pack("<IIIIIIIIII", sh_name[".text"], 1, flags, 0, *offsets[".text"], 0, 0, align, 0))
+    headers.append(struct.pack("<IIIIIIIIII", sh_name[".text"], kind, flags, 0, *offsets[".text"], 0, 0, align, 0))
     headers.append(struct.pack("<IIIIIIIIII", sh_name[".symtab"], 2, 0, 0, *offsets[".symtab"], main + 2, 2, 4, 16))
     headers.append(struct.pack("<IIIIIIIIII", sh_name[".strtab"], 3, 0, 0, *offsets[".strtab"], 0, 0, 1, 0))
     headers.append(struct.pack("<IIIIIIIIII", sh_name[".rela.text"], 9 if rel else 4, 0, 0,
@@ -188,7 +191,7 @@ class _TreeCase(unittest.TestCase):
             "src/main/func_02000000.c:\n    complete\n"
             "    .text start:0x02000000 end:0x02000020\n", encoding="utf-8")
         for path, data in (("build/eur/delinks/src/main/func_02000000.o", original),
-                           ("build/eur/src/main/func_02000000.o", built)):
+                           ("build/eur/src/main/func_02000000.o", built), ("src/main/func_02000000.c", b"")):
             (root / path).parent.mkdir(parents=True, exist_ok=True)
             (root / path).write_bytes(data)
         return root
@@ -269,6 +272,27 @@ class TestMain(_TreeCase):
         code, out = self._main("--version", "eur", "--root", str(root))
         self.assertEqual(code, 2)
         self.assertIn("missing build/eur/src/main/func_02000000.o", out)
+
+    def test_a_missing_source_is_an_input_error_although_its_old_objects_are_there(self):
+        root = self._tree(make_elf([]), make_elf([]))
+        self.assertEqual(self._main("--version", "eur", "--root", str(root))[0], 0)
+        (root / "src/main/func_02000000.c").unlink()
+        code, out = self._main("--version", "eur", "--root", str(root))
+        self.assertEqual(code, 2, out)
+        self.assertIn("INPUT: [eur] src/main/func_02000000.c: no such source", out)
+
+    def test_a_region_without_a_full_list_of_units_is_an_input_error(self):
+        root = self._tree(make_elf([]), make_elf([]))
+        (root / "build/jpn/delinks").mkdir(parents=True)
+        code, out = self._main("--version", "jpn", "--root", str(root))
+        self.assertEqual(code, 2, out)
+        self.assertIn("INPUT: [jpn] config/jpn registers no unit", out)
+        overlay = root / "config/eur/arm9/overlays/ov001"
+        overlay.mkdir(parents=True)
+        (overlay / "symbols.txt").write_text("", encoding="utf-8")
+        code, out = self._main("--version", "eur", "--root", str(root))
+        self.assertEqual(code, 2, out)
+        self.assertIn("INPUT: [eur] config/eur/arm9/overlays/ov001 has no delinks.txt", out)
 
 
 class TestStartUpNames(_TreeCase):
@@ -404,9 +428,33 @@ class TestLinkConstants(_TreeCase):
         for script in (self.SCRIPT.replace("0x400", "0x800"), self.SCRIPT.replace("= 0x0", "= 0x1"),
                        self.SCRIPT.replace(self.LINES, ""), self.SCRIPT + f"{self.IRQ} = 0x800;\n",
                        self.SCRIPT.replace(f"    {self.IRQ} = 0x400;\n", ""),
-                       self.SCRIPT.replace(self.LINES, "    /*\n" + self.LINES + "    */\n")):
+                       self.SCRIPT.replace(self.LINES, "    /*\n" + self.LINES + "    */\n"),
+                       "/*\n" + self.SCRIPT + "*/\n", self.SCRIPT + "// old\n", "# old\n" + self.SCRIPT):
             with self.subTest(script=script):
                 self._refused(self._original(), self._built(), script=script)
+
+    def test_a_place_counts_once_and_only_in_the_main_module(self):
+        original, built = self._original(), self._built()
+        unit = "src/main/func_02000000.c:\n    complete\n    .text start:0x02000000 end:0x02000020\n"
+        for folder, name in (("arm9", "src/main/Other.c"), ("arm9/overlays/ov001", "src/overlay001/Other.c")):
+            for alone in (False, True):
+                with self.subTest(name=name, alone=alone):
+                    root = self._tree(original, built)
+                    (root / "build/eur/arm9.lcf").write_text(self.SCRIPT, encoding="utf-8")
+                    delinks = root / "config/eur/arm9/delinks.txt"
+                    if alone:
+                        delinks.write_text("", encoding="utf-8")
+                    for path, data in ((f"build/eur/delinks/{name[:-2]}.o", original), (name, b""),
+                                       (f"build/eur/{name[:-2]}.o", built)):
+                        (root / path).parent.mkdir(parents=True, exist_ok=True)
+                        (root / path).write_bytes(data)
+                    (root / "config/eur" / folder).mkdir(parents=True, exist_ok=True)
+                    with (root / "config/eur" / folder / "delinks.txt").open("a", encoding="utf-8") as f:
+                        f.write(unit.replace("src/main/func_02000000.c", name))
+                    code, out = self._main("--version", "eur", "--root", str(root), "--list")
+                    accepted = 1 if folder == "arm9" or not alone else 0
+                    self.assertEqual(out.count("ACCEPTED link constant"), accepted, out)
+                    self.assertEqual(code, 0 if folder == "arm9" and alone else 1, out)
 
     def test_no_link_script_gives_no_verdict_where_one_is_needed(self):
         for script, region in ((None, "eur"), (self.SCRIPT, "usa")):
@@ -730,10 +778,11 @@ class TestFileNameBlocks(_TreeCase):
     """`block + offset` from a table is the label of a name in a listed block, and nothing else is."""
 
     def _run(self, label="second", offset=6, *, blocks=(NAME_BLOCK,), base="first", taker="table", word=None,
-             names=NAMES, symbols=NAME_SYMBOLS, delinks=NAME_DELINKS, objects=None, flags=()):
+             names=NAMES, symbols=NAME_SYMBOLS, delinks=NAME_DELINKS, objects=None, flags=(), loads=None):
         """Check one reference: the original names `label`, the build says `base + offset`.
 
-        `objects` changes how make_elf writes one object: ("original" or "built", unit) -> arguments."""
+        `objects` changes how make_elf writes one object: ("original" or "built", unit) -> arguments.
+        `loads` is a label that the function Load names too, in the original and in the build."""
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         root = self.root = Path(tmp.name)
@@ -743,6 +792,8 @@ class TestFileNameBlocks(_TreeCase):
         struct.pack_into("<I", image, at, word or NAME_ADDRESSES[label])
 
         def elf(side, unit, relocs):
+            if unit == "Load" and loads:
+                relocs = [(0x1c, ABS32, loads)]
             how = {"functions": (("Load", 0, 32),)} if unit == "Load" else {"functions": (), "section": ".data"}
             if unit == "names":
                 how["defined"] = (("first", 0),)
@@ -754,6 +805,7 @@ class TestFileNameBlocks(_TreeCase):
 
         for unit, path in (("Load", "Load"), ("table", "data/table"), ("names", "data/names"), ("next", "data/next")):
             here = unit == taker
+            write(f"src/main/{path}.c", "")
             write(f"build/eur/delinks/src/main/{path}.o",
                   elf("original", unit, [(place, ABS32, label)] if here else []))
             write(f"build/eur/src/main/{path}.o",
@@ -848,6 +900,34 @@ class TestFileNameBlocks(_TreeCase):
             with self.subTest(how=how):
                 code, out = self._run(objects={("built", "names"): how})
                 self.assertEqual(code, 0, out)
+
+    def test_the_built_symbol_must_be_the_whole_block(self):
+        """An object that ends before the name is another one, however long the section is."""
+        for defined in ((("first", 0, 6), ("other", 6, 42)), (("first", 0, 0x12),), (("first", 0, 0),)):
+            with self.subTest(defined=defined):
+                self._refused(objects={("built", "names"): {"defined": defined}})
+        code, out = self._run(objects={("built", "names"): {"defined": (("first", 0, 0x13),)}})
+        self.assertEqual(code, 0, out)
+
+    def test_the_built_names_must_be_loaded_bytes(self):
+        for how in ({"kind": 8}, {"loaded": False}):  # SHT_NOBITS; no SHF_ALLOC
+            with self.subTest(how=how):
+                self._refused(objects={("built", "names"): how})
+
+    def test_a_section_with_the_name_of_the_block_fails(self):
+        self._refused(base="label", objects={("built", "table"): {"named": ("first", "label")}})
+
+    def test_a_block_that_code_reaches_fails(self):
+        """Only tables may point at the names, also where the original and the build agree."""
+        for label in ("second", "first", "middle"):
+            for flags in ((), ("--prune-baseline",)):
+                with self.subTest(label=label, flags=flags):
+                    code, out = self._run(loads=label, flags=flags)
+                    self.assertEqual(code, 1, out)
+                    self.assertIn("NOT ONLY TABLES: [eur] 0x02000030-0x02000043 in file_name_blocks.txt: "
+                                  "src/main/Load.c .text+0x1c", out)
+        code, out = self._run(loads="next")
+        self.assertEqual(code, 0, out)
 
     def test_an_addend_in_the_original_fails(self):
         self._refused(("second", 7), 6, word=NAME_ADDRESSES["second"])

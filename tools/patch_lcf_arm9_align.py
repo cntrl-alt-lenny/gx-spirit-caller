@@ -169,7 +169,8 @@ def define_link_constants(text: str) -> tuple[str, bool]:
     """Return (text with LINK_CONSTANTS defined first in SECTIONS, whether it changed).
 
     Raises LinkScriptError unless the text is what dsd writes, with or without the
-    lines of an earlier run: one `SECTIONS {` line, and no other use of the names.
+    lines of an earlier run: one `SECTIONS {` line, no other use of the names, and no
+    comment, which could hold those lines. Whether the braces close is for the linker.
     """
     lines = "".join(f"    {name} = {value:#x};\n" for name, value in LINK_CONSTANTS.items())
     bare = text.replace(lines, "", 1)
@@ -178,6 +179,8 @@ def define_link_constants(text: str) -> tuple[str, bool]:
         raise LinkScriptError("expected exactly one line `SECTIONS {`")
     if used := [name for name in LINK_CONSTANTS if name in bare]:
         raise LinkScriptError(f"{', '.join(used)} already used in another way")
+    if re.search(r"/\*|//|#", bare):
+        raise LinkScriptError("has a comment, which dsd never writes")
     new_text = bare[:header.end()] + lines + bare[header.end():]
     return new_text, new_text != text
 
