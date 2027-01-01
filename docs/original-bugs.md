@@ -1764,7 +1764,7 @@ English text has the words typed in, where other texts have the mark that
 set to Japanese. EUR has the mark. A player reported this.
 
 **301. Two scripted map walks select the wrong spot (USA and JPN).** For goals 126 and 127,
-[`Ov011_WalkToGoal`](../src/usa/overlay011/func_ov011_021d1858.c) copies spot numbers 4 (forest) and 7 (rocks)
+[`Ov011_WalkToGoal`](../src/usa/overlay011/ov011_goal.c) copies spot numbers 4 (forest) and 7 (rocks)
 from `gOv011_GoalPoints` into the map state before calling `Ov011_UpdateChoice`. The hit maps at those
 coordinates give spot 2 (path) and spot 6 (harbour), which EUR reads with
 [`Ov011_GetHitMapColour`](../src/overlay011/ov011_goal.c). Story script `CH03_1_1` uses goal 126, and
