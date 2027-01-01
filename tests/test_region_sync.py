@@ -938,7 +938,7 @@ class TestPlan(unittest.TestCase):
                                        (("whole", 4), ("second", 0), []), (("whole", 4), ("whole", 4), []),
                                        (("whole", 0), ("whole", 4), ["other references than before"]),
                                        # A header that all versions share still says the region's old name.
-                                       (("data_02100014", 0), ("data_02100014", 0), ["other references than before"]),
+                                       (("data_02100014", 0), ("data_02100014", 0), ["nobody would define data_02100014"]),
                                        # The base of the proven object can lie inside the new file.
                                        (("data_02100014", 4), ("data_02100014", 4), ["nobody would define data_02100014"]),
                                        # A reader in a module left out can reach another variable from the lost name.
@@ -1914,14 +1914,18 @@ class TestEntries(unittest.TestCase):
             rs.new_delinks(old.replace("a.s", "c.s"), good)
 
     def test_a_name_inside_the_data_of_a_file_must_be_defined_there(self):
+        mine, shared, special = "src/usa/main/bundle.c", "libs/nitro/bundle.s", "src/usa/main/bundle.S"
         with tempfile.TemporaryDirectory() as d:
-            data = Path(d) / "bundle.c"
-            for text, count in (("int data_02200000[2]; /* data_02200004 */\n", 0),
-                                ("int data_02200000, data_02200004;\n", 1),
-                                ("int data_02200000, old;\n", 1)):
-                data.write_text(text, encoding="utf-8")
+            for unit, text, count in ((mine, "int data_02200000[2]; /* data_02200004 */\n", 0),
+                                      (mine, "int data_02200000, data_02200004;\n", 1),
+                                      (mine, "int data_02200000, old;\n", 1),
+                                      # The run leaves these two as they are: they keep the old name.
+                                      (shared, "old:\n", 0), (special, "old:\n", 0),
+                                      (shared, "data_02200004:\n", 1), (special, "    .word data_02200004\n", 0)):
+                (Path(d) / unit).parent.mkdir(parents=True, exist_ok=True)
+                (Path(d) / unit).write_text(text, encoding="utf-8")
                 usa = region("usa", [], extra=[("data_02200004", 0x02200004)],
-                             units={"bundle.c": ("main", {".data": (0x02200000, 0x02200008)})})
+                             units={unit: ("main", {".data": (0x02200000, 0x02200008)})})
                 port = rs.Port("src/main/0.c", "main", 4, "src/usa/main/0.c", {".text": (BASE, BASE + 8)},
                                refers={"data_02200004"})
                 self.assertEqual(len(rs.settle(Path(d), [port], usa, {"old": "data_02200004"})), count)
@@ -2024,11 +2028,20 @@ class TestEntries(unittest.TestCase):
     def test_a_staying_reader_and_overlapping_overlay_addresses_still_count(self):
         name = "data_02100004"
         with tempfile.TemporaryDirectory() as d:
+            unit = "src/usa/main/old.s"      # the run gives a listing of the region the new names
+            (Path(d) / unit).parent.mkdir(parents=True)
             for use in (False, True):
-                (Path(d) / "old.s").write_text(".word old\n" if use else "; old\n", encoding="utf-8")
-                usa = region("usa", [], extra=[(name, BASE + 4)], units={"old.s": ("main", {})})
+                (Path(d) / unit).write_text(".word old\n" if use else "; old\n", encoding="utf-8")
+                usa = region("usa", [], extra=[(name, BASE + 4)], units={unit: ("main", {})})
                 port = rs.Port("a.c", "main", 0, "new.c", {".data": (BASE, BASE + 8)})
                 self.assertEqual(rs.settle(Path(d), [port], usa, {"old": name}), [] if use else [port])
+            # A listing can also branch to a label with a dot, in the middle of code.
+            for label in (".L_02100004", "other.label"):
+                (Path(d) / unit).write_text(f"    bne {label}\n", encoding="utf-8")
+                usa = region("usa", [], extra=[(label, BASE + 4)], units={unit: ("main", {})})
+                port = rs.Port("a.c", "main", 8, "new.c", {".text": (BASE, BASE + 8)}, defines={"first"})
+                self.assertEqual(rs.settle(Path(d), [port], usa, {}), [], label)
+                self.assertEqual(port.problems, [f"nobody would define {label} any more, which {unit} takes"])
         usa = region("usa", [], [(BASE + 8, "load", BASE + 4)], [(name, BASE + 4)])
         usa.relocs["ov001"] = [(BASE + 8, "load", BASE + 20, 0, "main")]
         port = rs.Port("a.c", "main", 0, "new.c", {".data": (BASE, BASE + 8)})
