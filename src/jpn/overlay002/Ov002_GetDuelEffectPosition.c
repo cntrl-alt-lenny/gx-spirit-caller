@@ -46,7 +46,7 @@ int Ov002_GetDuelEffectPosition(Ov002Animation *effects, int player, int area, i
         Ov002HandView *hand = &gOv002_HandViews[player];
         int count = hand->count;
 
-        cursor.raw = data_ov002_022d1830.cursor.raw;
+        cursor.raw = gOv002_BoardView_MarkersBase.cursor.raw;
         if (count >= HAND_WINDOW) {
             count = HAND_WINDOW;
         }

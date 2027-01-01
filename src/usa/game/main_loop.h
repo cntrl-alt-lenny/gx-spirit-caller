@@ -18,11 +18,11 @@ extern MainLoop gMainThread;
 #define REG_SCANLINE (*(volatile u16 *)0x04000006)
 #define RESET_KEYS (KEY_START | KEY_SELECT | KEY_L | KEY_R)
 
-/* This label is eight bytes before gKeys. The reset test reads held at 0x5a. */
+/* Eight bytes before gKeys. The reset test reads held at 0x5a. */
 typedef struct {
     char pad00[8];
     Keys keys;
 } MainLoopKeys;
-extern MainLoopKeys data_02104ac4;
+extern MainLoopKeys gSharedState_KeysBase;
 
 #endif /* GAME_MAIN_LOOP_H_ */

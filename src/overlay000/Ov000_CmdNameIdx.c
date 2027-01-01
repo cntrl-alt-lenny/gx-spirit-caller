@@ -3,6 +3,6 @@
 
 int Ov000_CmdNameIdx(int *args) {
     Ov000_DrawName(Ov000_GetScriptText(args[0]));
-    data_ov000_021c8c8c.state.speaker = args[1];
+    gOv000_Script_StateBase.state.speaker = args[1];
     return 1;
 }

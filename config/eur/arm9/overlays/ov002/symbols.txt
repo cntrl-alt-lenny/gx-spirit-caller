@@ -4285,7 +4285,7 @@ gOv002_DuelBanner kind:bss addr:0x022d1400
 gOv002_BoardView kind:bss addr:0x022d1410
 gOv002_PileViews kind:bss addr:0x022d1690
 gOv002_HandViews kind:bss addr:0x022d17f0
-data_ov002_022d1910 kind:bss addr:0x022d1910
+gOv002_BoardView_MarkersBase kind:bss addr:0x022d1910
 data_ov002_022d197f kind:bss addr:0x022d197f
 gOv002_CardInfo kind:bss addr:0x022d1a48
 gOv002_ActionMenu kind:bss addr:0x022d1a9c

@@ -2,7 +2,7 @@
 #include "game/ov000_story.h"
 
 int Ov000_CmdRetBg(int *args) {
-    Ov000_ChangeBackground(data_ov000_021c8c8c.state.firstVariant,
-        data_ov000_021c8c8c.state.firstPicture, data_ov000_021c8c8c.state.firstPartOfDay);
+    Ov000_ChangeBackground(gOv000_Script_StateBase.state.firstVariant,
+        gOv000_Script_StateBase.state.firstPicture, gOv000_Script_StateBase.state.firstPartOfDay);
     return 1;
 }

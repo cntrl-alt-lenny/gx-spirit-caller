@@ -12,7 +12,7 @@ int Ov002_DoesPictureBlockCardText(Ov002Animation *effects) {
     void *picture;
     Ov002BoardEntries *board = &gOv002_BoardView.entries;
 
-    cursor.raw = data_ov002_022d1830.cursor.raw;
+    cursor.raw = gOv002_BoardView_MarkersBase.cursor.raw;
     if (cursor.location.area == HAND) {
         pictureIndex = (cursor.location.index - board->hands[cursor.location.player].first) % 3;
     } else {

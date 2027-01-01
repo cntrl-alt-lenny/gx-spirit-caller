@@ -18,6 +18,6 @@ gObject3dState_TextureSkipMask:
         .global gModelPaletteSkipMask
 gModelPaletteSkipMask:
         .space 0x4
-        .global data_02186afc
-data_02186afc:
+        .global gObject3dState_Objects
+gObject3dState_Objects:
         .space 0x4

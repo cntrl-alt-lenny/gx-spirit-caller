@@ -7,7 +7,7 @@ typedef struct {
     char *stack;
 } SoundStreamWork;
 
-extern SoundStreamWork data_0219d068;
+extern SoundStreamWork gSoundStreamWork;
 extern unsigned short gSoundLoadState_IsBusy;
 extern char *gSoundStreamStack;    /* the stack of the stream thread */
 extern int gSoundArchiveRomOffset;

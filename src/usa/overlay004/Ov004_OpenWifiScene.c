@@ -82,12 +82,12 @@ int Ov004_OpenWifiScene(void) {
             }
         }
         if (Link_GetKind() == LINK_KIND_WIFI && gSharedState.opponentFriend < 0) {
-            gSave.wifiExperience += data_02104dcc.wifiExperience;
-            gSave.experience += data_02104dcc.experience;
-            gSave.points += data_02104dcc.points;
-            data_02104dcc.wifiExperience = 0;
-            data_02104dcc.experience = 0;
-            data_02104dcc.points = 0;
+            gSave.wifiExperience += gSharedState_DepositBase.wifiExperience;
+            gSave.experience += gSharedState_DepositBase.experience;
+            gSave.points += gSharedState_DepositBase.points;
+            gSharedState_DepositBase.wifiExperience = 0;
+            gSharedState_DepositBase.experience = 0;
+            gSharedState_DepositBase.points = 0;
         }
         Save_Write();
         Ov004_CloseDialog(&gOv004_Dialog);

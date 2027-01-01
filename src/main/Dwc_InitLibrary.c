@@ -1,13 +1,13 @@
 #include "game/dwc_backup.h"
 
-extern void func_02000b60(void *unused);
+extern void BuildInfo_IgnoreLibraryTag(void *unused);
 struct DwcSettingsWork;
 
 int Dwc_InitLibrary(void *self) {
     int flag = 0;
     int x;
 
-    func_02000b60((void *)0x02000b8c);
+    BuildInfo_IgnoreLibraryTag((void *)0x02000b8c);
 
     x = DWC_BM_Init(self);
     if (DWC_Auth_CheckWiFiIDNeedCreate() != 0) {

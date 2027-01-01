@@ -52,7 +52,7 @@ void Ov002_UpdateBoard(Ov002BoardView *board) {
                                     previous.location.area != board->cursor.location.area ||
                                     previous.location.index != board->cursor.location.index) {
                         gOv002_CardInfo.dirty = 1;
-                        data_ov002_022d1910.relations[0][0] = 0xffff;
+                        gOv002_BoardView_MarkersBase.relations[0][0] = 0xffff;
                         if (Touch_IsPressed()) {
                             Sound_PlayEffect(0x38, -1, 0, 3);
                         }

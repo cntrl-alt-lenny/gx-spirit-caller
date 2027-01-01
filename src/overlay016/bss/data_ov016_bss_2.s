@@ -1,5 +1,5 @@
         .bss
 
-        .global data_ov016_021ba740
-data_ov016_021ba740:
+        .global gOv016_FriendsChangedBase
+gOv016_FriendsChangedBase:
         .space 0x3f8

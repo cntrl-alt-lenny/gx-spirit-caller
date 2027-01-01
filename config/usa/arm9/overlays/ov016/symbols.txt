@@ -167,7 +167,7 @@ gOv016_PathBustupNclr kind:data(any) addr:0x021b95c0
 gOv016_SceneState kind:bss addr:0x021b95e0
 gOv016_GameText kind:bss addr:0x021b95e8
 gOv016_Friends kind:bss addr:0x021b9624
-data_ov016_021ba5e0 kind:bss addr:0x021ba5e0
+gOv016_FriendsChangedBase kind:bss addr:0x021ba5e0
 gOv016_MenuDestructor kind:bss addr:0x021ba9d8
 gOv016_Menu kind:bss addr:0x021ba9e4
 gOv016_CodeInputDestructor kind:bss addr:0x021baa80

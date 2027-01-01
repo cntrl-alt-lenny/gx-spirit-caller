@@ -12,7 +12,7 @@
 
 typedef void (*Callback)(void *);
 
-extern void func_02000b60(void *unused0);
+extern void BuildInfo_IgnoreLibraryTag(void *unused0);
 /* Empty fallback shared by the callback slots, defined without a prototype. */
 extern void empty_func();
 extern int default_link_is_on(void);
@@ -35,7 +35,7 @@ static inline unsigned int randomBelow(CpsRandom *r, unsigned int max) {
 }
 
 void CPS_Startup(CpsSettings *p) {
-    func_02000b60((void *)0x02000bec);
+    BuildInfo_IgnoreLibraryTag((void *)0x02000bec);
     if (p->seed) {
         initRandom(&gCpsRandom, p->seed);
     } else {

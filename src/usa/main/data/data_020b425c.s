@@ -25,7 +25,7 @@
         .extern double2hex
         .extern float2str
         .extern __pformatter
-        .extern data_020b422c
+        .extern gFunctionInfo_Pformatter
         .extern __FileWrite
         .extern __StringWrite
         .extern printf
@@ -34,12 +34,12 @@
         .extern sprintf
         .extern Runtime_SortArray
         .extern __sformatter
-        .extern data_020b4234
+        .extern gFunctionInfo_Sformatter
         .extern vsscanf
         .extern sscanf
         .extern Runtime_RaiseSignal
         .extern __strtold
-        .extern data_020b423c
+        .extern gFunctionInfo_Strtold
         .extern Runtime_ParseDouble
         .extern Runtime_ParseDoubleValue
         .extern __strtoul
@@ -52,14 +52,14 @@
         .extern longlong2str__wide
         .extern double2hex__wide
         .extern float2str__wide
-        .extern data_020b4244
+        .extern gFunctionInfo_Float2StrWide
         .extern __wpformatter
-        .extern data_020b424c
+        .extern gFunctionInfo_Wpformatter
         .extern __wStringWrite
         .extern swprintf
         .extern vswprintf
         .extern __ieee754_pow
-        .extern data_020b4254
+        .extern gFunctionInfo_Ieee754Pow
         .extern Runtime_SplitDoubleExponent
         .extern Runtime_ScaleDoubleByPowerOfTwo
         .extern Runtime_Power
@@ -119,7 +119,7 @@ data_020b425c:
         .byte 0x65, 0x07, 0x00, 0x00, 0x20, 0xff, 0xc0, 0x00
         .word __pformatter
         .byte 0x24, 0x08, 0x00, 0x00
-        .word data_020b422c
+        .word gFunctionInfo_Pformatter
         .word __FileWrite
         .byte 0x2d, 0x00, 0x00, 0x00, 0x00, 0x03, 0x20, 0x00
         .word __StringWrite
@@ -136,7 +136,7 @@ data_020b425c:
         .byte 0x65, 0x01, 0x00, 0x00, 0x00, 0xff, 0x70, 0x00
         .word __sformatter
         .byte 0x54, 0x0d, 0x00, 0x00
-        .word data_020b4234
+        .word gFunctionInfo_Sformatter
         .word vsscanf
         .byte 0x55, 0x00, 0x00, 0x00, 0x00, 0x00, 0x20, 0x00
         .word sscanf
@@ -145,7 +145,7 @@ data_020b425c:
         .byte 0x31, 0x01, 0x00, 0x00, 0x00, 0x03, 0x20, 0x00
         .word __strtold
         .byte 0x4c, 0x12, 0x00, 0x00
-        .word data_020b423c
+        .word gFunctionInfo_Strtold
         .word Runtime_ParseDouble
         .byte 0xe1, 0x00, 0x00, 0x00, 0x00, 0x0f, 0x50, 0x00
         .word Runtime_ParseDoubleValue
@@ -170,10 +170,10 @@ data_020b425c:
         .byte 0x99, 0x03, 0x00, 0x00, 0x20, 0x7f, 0xf0, 0x00
         .word float2str__wide
         .byte 0x4c, 0x06, 0x00, 0x00
-        .word data_020b4244
+        .word gFunctionInfo_Float2StrWide
         .word __wpformatter
         .byte 0xf0, 0x08, 0x00, 0x00
-        .word data_020b424c
+        .word gFunctionInfo_Wpformatter
         .word __wStringWrite
         .byte 0x41, 0x00, 0x00, 0x00, 0x00, 0x03, 0x20, 0x00
         .word swprintf
@@ -182,7 +182,7 @@ data_020b425c:
         .byte 0x71, 0x00, 0x00, 0x00, 0x00, 0x03, 0x30, 0x00
         .word __ieee754_pow
         .byte 0x88, 0x11, 0x00, 0x00
-        .word data_020b4254
+        .word gFunctionInfo_Ieee754Pow
         .word Runtime_SplitDoubleExponent
         .byte 0xbd, 0x00, 0x00, 0x00, 0x20, 0x01, 0x30, 0x00
         .word Runtime_ScaleDoubleByPowerOfTwo

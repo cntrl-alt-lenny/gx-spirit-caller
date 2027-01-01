@@ -2,8 +2,8 @@
 
         .bss
 
-        .global data_0219cf88
-data_0219cf88:
+        .global gSoundStreamWork
+gSoundStreamWork:
         .space 0x4
         .global gSoundStreamStack
 gSoundStreamStack:

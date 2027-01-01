@@ -55,7 +55,7 @@ void Ov002_DrawActionMenu(Ov002ButtonPanel *menu) {
     layout = BOARD_LAYOUT;
     edgeX = layout % 2 ? 231 : 0;
     if (menu->active) {
-        location = data_ov002_022d1830.cursor.location;
+        location = gOv002_BoardView_MarkersBase.cursor.location;
         Ov002_GetBoardPosition(&position, &gOv002_BoardView.entries, location.player, location.area,
                 location.index);
         card = position;

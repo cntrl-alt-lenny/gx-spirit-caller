@@ -362,7 +362,7 @@ extern Script gOv000_Script;
 extern int gOv000_LevelBases[];
 
 /* Probably the original has one structure for all that follows, of which gOv000_ScriptWork is the
- * start; the labels are places inside it. */
+ * start; the other names are places inside it. */
 extern struct {
     int unk00;
     PackFiles packNames;            /* 0x04: also gOv000_PackNamesWork */
@@ -374,11 +374,11 @@ extern CardFiles gOv000_CardDataWork;
 extern struct {
     char pad000[0xf8c];
     ScriptState state;
-} data_ov000_021c8c40;              /* 0x1000 behind gOv000_ScriptWork */
+} gOv000_Script_StateFromWorkBase;              /* 0x1000 behind gOv000_ScriptWork */
 extern struct {
     char pad000[0xf40];
     ScriptState state;
-} data_ov000_021c8c8c;              /* 0x1000 behind gOv000_Script */
+} gOv000_Script_StateBase;              /* 0x1000 behind gOv000_Script */
 
 /* A command returns 0 when it has to run again in the next frame, or its result. */
 #define COMMANDS 54

@@ -9,5 +9,5 @@ void Ov022_SetBackgroundSaturation(int saturation) {
         countAndChange);
     Ov022_AdjustSaturation(gOv022_GameOver.colours[LOWER], gOv022_GameOver.shownColours[LOWER],
         countAndChange);
-    data_ov022_021acaa0.coloursChanged = 1;
+    gOv022_GameOver_ColoursChangedBase.coloursChanged = 1;
 }

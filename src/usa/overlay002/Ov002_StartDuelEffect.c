@@ -28,7 +28,7 @@ int Ov002_StartDuelEffect(Ov002Animation *effects, int mode, int argument) {
     case DUEL_EFFECT_MONSTER_SHUFFLE: {
         Ov002Selection selection;
 
-        selection.raw = RAW(data_ov002_022d1830.cursor.location);
+        selection.raw = RAW(gOv002_BoardView_MarkersBase.cursor.location);
         RAW(effects->selected) = selection.raw;
         Ov002_GetDuelEffectPosition(effects, selection.location.player, selection.location.area,
                 selection.location.index, &effects->position);
@@ -39,7 +39,7 @@ int Ov002_StartDuelEffect(Ov002Animation *effects, int mode, int argument) {
     case DUEL_EFFECT_TURN_COUNTER: {
         Ov002Selection selection;
 
-        selection.raw = RAW(data_ov002_022d1830.requested.location);
+        selection.raw = RAW(gOv002_BoardView_MarkersBase.requested.location);
         RAW(effects->selected) = selection.raw;
         Ov002_GetDuelEffectPosition(effects, selection.location.player, selection.location.area,
                 selection.location.index, &effects->position);

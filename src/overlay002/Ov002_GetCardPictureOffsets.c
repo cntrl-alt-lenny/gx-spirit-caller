@@ -13,7 +13,7 @@ int Ov002_GetCardPictureOffsets(struct Ov002Animation *unusedEffects, u32 *pictu
     int column;
     Ov002BoardEntries *board = &gOv002_BoardView.entries;
 
-    selected.raw = data_ov002_022d1910.cursor.raw;
+    selected.raw = gOv002_BoardView_MarkersBase.cursor.raw;
     if (selected.location.area == HAND) {
         column = (selected.location.index - board->hands[selected.location.player].first) % 3;
     } else {

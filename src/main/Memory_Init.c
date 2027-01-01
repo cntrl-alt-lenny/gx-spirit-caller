@@ -33,7 +33,7 @@ extern unsigned Heap_GetLargestAlignedSpace(struct FndHeapHead *heap, int alignm
                                                                                   * free block */
 extern int Compression_UnpackLzChunk(Unpacker *unpacker, void *src, int length);
 extern void DC_StoreAll(void);
-extern void func_020067f8(void);
+extern void Memory_DoNothing(void);
 int String_GetLength(const char *s);
 int String_Find(const char *text, const char *pattern);
 
@@ -96,7 +96,7 @@ void Overlay_LoadRequested(void) {
     } else {
         memory->secondId = -1;
     }
-    func_020067f8();
+    Memory_DoNothing();
 }
 
 /* Whether the file exists. */

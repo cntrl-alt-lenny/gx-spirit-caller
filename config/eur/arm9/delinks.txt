@@ -380,7 +380,7 @@ src/main/init_cp15.s:
     complete
     .text start:0x02000a78 end:0x02000b60
 
-libs/nitro/func_02000b60.legacy.c:
+libs/nitro/BuildInfo_IgnoreLibraryTag.legacy.c:
     complete
     .text start:0x02000b60 end:0x02000b64
 libs/nitro/Runtime_BeforeStaticInitStub.legacy.c:
@@ -933,7 +933,7 @@ src/main/Main_RunLoop.c:
     complete
     .text start:0x020065a8 end:0x020067f8
 
-libs/nitro/func_020067f8.legacy.c:
+libs/nitro/Memory_DoNothing.legacy.c:
     complete
     .text start:0x020067f8 end:0x020067fc
 src/main/Memory_AllocForGroup.c:
@@ -19351,7 +19351,7 @@ src/main/Runtime_ExitProcess.c:
     complete
     .text start:0x020b4314 end:0x020b4320
 
-src/main/data/data_020b4320.c:
+src/main/data/gFunctionInfo_Pformatter.c:
     complete
     .rodata start:0x020b4320 end:0x020b4350
 
@@ -19359,11 +19359,11 @@ src/main/gTextNibblePixels.c:
     complete
     .rodata start:0x020b4680 end:0x020b46a0
 
-src/main/data_020b46a0.c:
+src/main/gNibbleBits.c:
     complete
     .rodata start:0x020b46a0 end:0x020b46b8
 
-src/main/data_020b46b8.c:
+src/main/gNibbleBits_From6.c:
     complete
     .rodata start:0x020b46b8 end:0x020b46e0
 

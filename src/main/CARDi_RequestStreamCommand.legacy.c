@@ -4,14 +4,14 @@
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 
-extern void func_02000b60(void *unused);
+extern void BuildInfo_IgnoreLibraryTag(void *unused);
 
 int CARDi_RequestStreamCommand(unsigned int src, unsigned int dst, unsigned int length,
     void (*callback)(void *), void *arg, int async, int type, int retry, int mode) {
     CardService *const service = &gCartridgeState;
     int irq;
 
-    func_02000b60((void *)0x02000c1c);
+    BuildInfo_IgnoreLibraryTag((void *)0x02000c1c);
     irq = OS_DisableIrq();
     if (service->flags & CARD_FLAG_BUSY) {
         do {

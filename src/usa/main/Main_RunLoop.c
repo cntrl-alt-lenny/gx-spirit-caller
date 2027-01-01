@@ -49,7 +49,7 @@ void Main_RunLoop(void) {
         /* Soft reset: only without a link, and only after a frame in which not all of its keys were
          * held. */
         if (Link_GetKind() == 0) {
-            if ((data_02104ac4.keys.held & RESET_KEYS) == RESET_KEYS) {
+            if ((gSharedState_KeysBase.keys.held & RESET_KEYS) == RESET_KEYS) {
                 if (gMainThread.shared.resetEnabled &&
                     (OS_GetConsoleType() & 0xf0000000) == 0x80000000) {
                     Wireless_Shutdown();

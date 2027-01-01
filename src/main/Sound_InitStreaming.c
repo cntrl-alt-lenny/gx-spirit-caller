@@ -51,8 +51,8 @@ void Sound_InitStreaming(int priority) {
         Sound_SetFaderValue(&player->pan, 64);
     }
     FS_CloseFile(&file);
-    data_0219d068.unk0 = 0;
+    gSoundStreamWork.unk0 = 0;
     OS_CreateThread(&gSoundStreamThread, Sound_RunStreamThread, 0,
-        data_0219d068.stack + STREAM_STACK_SIZE, STREAM_STACK_SIZE, priority);
+        gSoundStreamWork.stack + STREAM_STACK_SIZE, STREAM_STACK_SIZE, priority);
     OS_WakeupThreadDirect(&gSoundStreamThread);
 }

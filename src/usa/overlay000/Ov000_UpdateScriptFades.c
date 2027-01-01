@@ -9,7 +9,7 @@ int Ov000_UpdateScriptFades(void) {
     Script *script = &gOv000_Script;
     int left, value;
 
-    if (data_ov000_021c8bac.state.fadeLeft) {
+    if (gOv000_Script_StateBase.state.fadeLeft) {
         left = script->state.fadeLeft - script->state.fadeStep;
         if (left < 0) {
             left = 0;

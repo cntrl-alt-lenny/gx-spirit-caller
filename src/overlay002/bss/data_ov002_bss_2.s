@@ -9,8 +9,8 @@ gOv002_PileViews:
         .global gOv002_HandViews
 gOv002_HandViews:
         .space 0x120
-        .global data_ov002_022d1910
-data_ov002_022d1910:
+        .global gOv002_BoardView_MarkersBase
+gOv002_BoardView_MarkersBase:
         .space 0x6f
         .global data_ov002_022d197f
 data_ov002_022d197f:

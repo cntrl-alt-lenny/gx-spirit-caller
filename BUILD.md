@@ -1,38 +1,66 @@
 # Building GX Spirit Caller Decomp
 
 You supply your own clean dump — this repo never ships copyrighted binaries.
-Drop it at `orig/baserom_<region>.nds` (`eur` / `usa` / `jpn`); its SHA-1 is
+It goes to `orig/baserom_<region>.nds` (`eur` / `usa` / `jpn`); its SHA-1 is
 verified at configure time.
 
 ## Quick start
 
-```bash
-python -m venv .venv && source .venv/bin/activate    # Windows: .\.venv\Scripts\Activate.ps1
-pip install -r tools/requirements.txt
-cp ~/my-dump.nds orig/baserom_eur.nds                # your own clean dump
-python tools/configure.py eur                        # eur | usa | jpn
-ninja sha1                                           # round-trip build + verify byte-identical
+Install the [prerequisites](#per-os-prerequisites) for your system and open a
+new terminal. Go to a folder whose full path has no spaces. Get the project and
+make a Python environment.
+
+Windows (PowerShell):
+
+```powershell
+git clone https://github.com/cntrl-alt-lenny/gx-spirit-caller
+cd gx-spirit-caller
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 ```
 
-The region is a positional argument to `configure.py` and appears in `config/`
-and `build/` subpaths. All three may coexist; configure one per run.
+If PowerShell refuses to run the last line, open the Command Prompt in the
+project folder, run `.venv\Scripts\activate.bat` and go on in that window.
 
-A single `ninja` run pulls the toolchain, extracts the ROM, delinks every
-object, compiles `src/`, links, rebuilds the ROM, and compares its SHA-1 to
-the original. If the configure-time hash check fails, the error tells you
-exactly which hash to paste where — **don't bypass it**; a wrong dump
-silently wastes hours of analysis.
+Linux (on a Mac use `python3.13`):
+
+```bash
+git clone https://github.com/cntrl-alt-lenny/gx-spirit-caller
+cd gx-spirit-caller
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+Copy your dump to `orig/baserom_eur.nds`. Then, on every system:
+
+```text
+python -m pip install -r tools/requirements.txt
+python tools/configure.py eur
+ninja sha1
+```
+
+`ninja sha1` pulls the toolchain, extracts the ROM, delinks every object,
+compiles `src/`, links, rebuilds the ROM and compares its SHA-1 with the
+original. From an empty folder this took about ten minutes on Windows. For another
+region use `usa` or `jpn` in place of `eur`; all three may
+coexist, but you configure one per run. The commands on this page expect the
+environment to be active: activate it again in each new terminal.
+
+If `configure.py` reports a SHA-1 mismatch, first check that the region of the
+dump fits its file name. If it does, the file may be trimmed, patched, damaged or
+have a header added: make a fresh dump. **Don't bypass the check** or
+change the expected hash: a wrong dump silently wastes hours of analysis.
 
 ## Per-OS prerequisites
 
-Everything except `ninja`, Python, the Win32 runner, and the baserom is
-downloaded automatically the first time you run `ninja`.
+Everything except Git, `ninja`, Python 3.11+, the Mac's Win32 runner and the
+baserom is downloaded automatically the first time `ninja` needs it.
 
 | OS | Install | Win32 toolchain runner |
 |----|---------|------------------------|
-| **Windows** | `winget install Kitware.Ninja` + Python 3.11+ | `mwccarm` / `mwldarm` run natively — no runner. |
-| **Linux** | `apt install ninja-build python3-venv` (or equivalent) | `wibo` — auto-downloaded. |
-| **macOS** | `brew install ninja` + Python 3.11+ + Rosetta 2 | [Game Porting Toolkit](https://github.com/Gcenx/homebrew-wine): `brew install --cask Gcenx/wine/game-porting-toolkit` (`configure.py` auto-selects its `wine64` shim). |
+| **Windows** | Git, Python 3.11+ and `winget install Kitware.Ninja` | `mwccarm` / `mwldarm` run natively — no runner. |
+| **Linux** (x86-64) | `apt install git ninja-build python3-venv` (or equivalent); `python3 --version` must say 3.11 or later | `wibo` — auto-downloaded. |
+| **macOS** | Git, Python 3.13, Rosetta 2 and `brew install ninja` | [Game Porting Toolkit](https://github.com/Gcenx/homebrew-wine): `brew install --cask Gcenx/wine/game-porting-toolkit`. `configure.py` takes `wine` from `PATH`, else `wine64`; `-w` names another runner. |
 
 ## Matching workflow
 
@@ -50,36 +78,47 @@ edit src/foo.c
 
 Matching one function by hand:
 
-1. Pick an unmatched function from `config/<ver>/**/symbols.txt` and read its
-   assembly (`./dsd dis`, or the objdiff GUI on its `_dsd_gap@…` unit).
-2. Choose the compiler tier from the prologue and epilogue: `.c`
-   (or `.sp1p2.c`), `.legacy.c` or `.legacy_sp3.c` (see [Toolchain](#toolchain) and
-   [`docs/compiler-quirks.md`](docs/compiler-quirks.md), which also lists the
-   codegen traps worth checking before iterating).
+1. Pick a `.text` range that a `.s` file still covers in
+   `config/<ver>/**/delinks.txt`; `symbols.txt` beside it has the names. Read
+   the assembly there or in the objdiff GUI. Only a range that no file covers
+   has a `_dsd_gap@…` unit.
+2. Choose the compiler tier. ARM code: from the prologue and epilogue, `.c`
+   (or `.sp1p2.c`), `.legacy.c` or `.legacy_sp3.c`. Thumb code: `.thumb.c` with
+   `#pragma thumb on`, if it starts at a multiple of four. See
+   [Toolchain](#toolchain) and [`docs/compiler-quirks.md`](docs/compiler-quirks.md),
+   which also lists the codegen traps worth checking before iterating.
 3. Write the C in `src/<module>/`, or `libs/…` for SDK code, in the style of
-   [`docs/source-style.md`](docs/source-style.md), and give it its
-   own unit in the module's `delinks.txt` (`config/<ver>/arm9/delinks.txt`
-   for main, `config/<ver>/arm9/overlays/ov<NNN>/delinks.txt` for an overlay):
+   [`docs/source-style.md`](docs/source-style.md). In the module's `delinks.txt`
+   (`config/<ver>/arm9/delinks.txt` for main,
+   `config/<ver>/arm9/overlays/ov<NNN>/delinks.txt` for an overlay), put its
+   entry in place of the `.s` file's, and delete the `.s` file. If that file
+   covers more than your function, the rest stays assembly with entries of its
+   own.
 
    ```text
    src/main/Dwc_ClearConnections.legacy_sp3.c:
        complete
-       .text start:0x020467f4 end:0x02046828
+       .text start:0x020467f4 end:0x0204682c
    ```
 
-   Re-run `python3.13 tools/configure.py <ver>` so the new file is in the
+   Re-run `python tools/configure.py <ver>` so the new file is in the
    build graph.
-4. Iterate with `python3.13 tools/fastmatch.py <ver> src/…/file.c` (one unit,
-   relocations resolved) or `ninja objdiff`, until it is 100%.
-   `ninja build/<ver>/path/to/file.ctx.c` writes a preprocessed context to
-   paste into decomp.me next to the assembly.
-5. Rename it with `python3.13 tools/rename_symbol.py --cascade --version <ver>
+4. Iterate with `python tools/fastmatch.py <ver> src/…/file.c` until every
+   function and every piece of data in the file says `100.0%  OK` and the exit
+   code is 0. It compiles that one file, resolves its relocations and compares
+   it with the original. Exit code 3 means that it could check only a part: do
+   what it says under `NEXT STEP`. Read each `NOTE`: one may say that
+   `delinks.txt` still names the old file; the gate judges the references.
+   To see the differences side by side, run `ninja objdiff` once and open the
+   project in the objdiff GUI.
+5. Rename it with `python tools/rename_symbol.py --cascade --version <ver>
    func_<addr> Module_FunctionName` (convention below), one region at a time:
    the same address is a different function in another region.
-6. Run the three-region gate, `python3.13 tools/gate3.py --scope all --log
-   <log>`, and read its log as [`AGENTS.md`](AGENTS.md) § Evidence describes;
-   then run the reference check and the fake-match lint (below).
-   `python3.13 tools/progress.py --version <ver>` prints the per-region
+6. Run the three-region gate, `python tools/gate3.py --scope all --clean --log
+   <log>`, and read its log as [`AGENTS.md`](AGENTS.md) § Evidence describes.
+   With `--clean` it builds all three regions anew and skips none. It needs the
+   dumps of all three regions and `python -m pip install pytest`.
+   `python tools/progress.py --version <ver>` prints the per-region
    progress table.
 
 Hard functions that resist a clean C match can be shipped as byte-exact
@@ -87,7 +126,9 @@ assembly (`.s`) to keep the ROM round-tripping, then converted to C later.
 `tools/cmatch_loop.py` drafts, compiles and scores a list of candidates
 (steps 3 and 4), on 2.0/sp1p5 and, without a match, on 2.0/sp1p2; it never
 commits, and nothing it accepts counts until the
-three-region gate passes. Each attempt's outcome goes in the attempts ledger,
+three-region gate passes. To draft, it needs a built region,
+`arm-none-eabi-objdump` on `PATH` and m2c, which
+`python tools/m2c_bootstrap.py` installs. Each attempt's outcome goes in the attempts ledger,
 [`docs/ledger/attempts.tsv`](docs/ledger/attempts.tsv) (schema:
 [`docs/ledger/attempts-schema.md`](docs/ledger/attempts-schema.md)), through
 `park_one.py` or `record_shipped.py`.
@@ -100,16 +141,16 @@ the ledger. The ones you run yourself:
 | Tool | When |
 |---|---|
 | `configure.py <ver>` | Before building a region, and whenever `.c` files are added |
-| `gate3.py --scope all --log <log>` | The three-region check for any build-path change |
+| `gate3.py --scope all --clean --log <log>` | The three-region check for any build-path change |
 | `check_references.py --version <ver>` | Run by the gate; by hand to list differences (`--list`) |
-| `check_link_layout.py --version <ver>` | Whether the linker put each symbol where `symbols.txt` has it. The SHA-1 cannot show that, as two build steps write the addresses of `relocs.txt` into the linked files. Run by the gate |
+| `check_link_layout.py --version <ver>` | Whether the linker put each name that both its map and `symbols.txt` have at an address `symbols.txt` gives it (two overlays can share a name). The SHA-1 cannot show that, as two build steps write the addresses of `relocs.txt` into the linked files. Run by the gate |
 | `check_fake_matches.py [--version <ver>]` | After changing `src/` or `libs/`; the gate and CI run it |
 | `check_baseline_growth.py --base <ref>` | Whether a baseline gained a line since the merge base, renames followed; CI runs it |
 | `protected_paths.py --check <path>` | Whether agent settings protect a path |
 | `fastmatch.py`, `cmatch_loop.py` | Checking one unit fast; drafting and scoring a batch of candidates |
 | `progress.py --version <ver>` | The progress number any report quotes |
-| `rename_symbol.py --cascade` | Renaming a symbol in the config, `src/` and file names; a placeholder also needs `--version`. `--list <file>` renames many at once: one `<old><TAB><new>` a line, all or nothing; first with `--dry-run` |
-| `region_sync.py --version <usa or jpn> [--write]` | Carrying the EUR C, its clean-ups and names over to USA or JPN; run it for both after EUR changed. A rename: `rename_symbol.py --version eur --cascade` first, then this for both regions |
+| `rename_symbol.py --cascade` | Renaming a symbol in the config, `src/` and file names; a placeholder also needs `--version`. `--list <file> --version <ver>` renames many at once: one `<old><TAB><new>` a line, all or nothing; first with `--dry-run` |
+| `region_sync.py --version <usa or jpn> [--write]` | Carrying the EUR C, its clean-ups and names over to USA or JPN; run it for both after EUR changed. It reads `extract/`, so build EUR and the target once before. Without `--write` it only shows what it would change and what it refuses. A rename: `rename_symbol.py --version eur --cascade` first, then this for both regions |
 | `port_to_region.py` | Porting one EUR match to USA or JPN by fingerprint |
 | `check_delink_dupes.py` | After editing any `delinks.txt` |
 | `check_relocs_kept.py --base <ref>` | After editing any `relocs.txt`: a line that is gone hides a flaw, so it needs a reason in `tools/relocs_exceptions.txt`. Prints each line whose overlay was newly named, for the reviewer; CI runs it. A line may have an offset, `to:0x021d3188 add:-0x11`: the original means the sum. **Never run `dsd format` on a config with such a line:** it writes `add:0xffffffef`, which dsd itself cannot read |
@@ -139,10 +180,16 @@ never grow:
   a built region. It compares each unit's relocations in the object dsd
   delinked (`build/<ver>/delinks/<source>.o`) with the object built from the
   source (`build/<ver>/<source>.o`): a missing relocation (a raw number where
-  the original named a symbol, such as `0x027e0000` for `data_027e0000`), an
+  the original named a symbol, such as `0x027e0000` for `gDtcmStart`), an
   extra one, or one against a different symbol, offset or type all fail,
-  though the ROM is byte-identical. Baseline: `tools/reference_baseline.txt`;
-  `--list` prints every difference. It needs a build, so CI cannot run it.
+  though the ROM is byte-identical. Three things are accepted: `base + offset`
+  for an inner label of an object in `config/<ver>/proven_objects.txt`, the same
+  from a table to the start of a file name in the blocks of
+  `file_name_blocks.txt`, and five places that load a stack
+  size from the link script, which the owner allowed. Baseline:
+  `tools/reference_baseline.txt`; `--list` prints every difference and every
+  reference accepted in one of these three ways. It needs a build, so CI cannot
+  run it.
 - **The fake-match lint,** `tools/check_fake_matches.py`, in CI's `unittest`
   job (source only) and in the gate (with `--version`, source and built
   objects). It fails a data directive in an `asm` body however it is spelled,
@@ -155,13 +202,15 @@ never grow:
   (an object written without `=` is not seen). It also fails
   a `.text` unit whose source defines no function,
   GCC register pins, `do { ... } while (0)` in a function body (common zero
-  spellings; the rule is lexical, so `while ((int)0)` still passes), and
+  spellings; the rule is lexical, so `while ((int)0)` still passes),
   `volatile` locals (also a volatile pointer, or through a typedef or macro;
-  also lexical, with known misses). Macro and typedef aliases are collected tree-wide. The object check
+  also lexical, with known misses), and `asm` inside a C function or a macro.
+  The owner allowed four `volatile` locals in three functions and one `clz`
+  helper; the tool names each. Macro and typedef aliases are collected tree-wide. The object check
   (`data-in-text`) flags a data word in a code section that no pc-relative load
   or relocation reaches, which catches the directive whatever its spelling,
   token pasting included, unless a real pc-relative load also reads the word:
-  that is indistinguishable from an honest literal pool, and passes. The `asm` escape hatch with real mnemonics is honest
+  that is indistinguishable from an honest literal pool, and passes. A whole `asm` function with real mnemonics is honest
   asm-C and passes; hardcoded addresses are the reference check's job.
   Baseline: `tools/fake_match_baseline.txt`.
 - **Baselines only shrink.** A line is one finding (format 2,
@@ -195,7 +244,7 @@ project Codex trusts.
 ├── libs/                # SDK / third-party libraries
 ├── tools/               # configure.py, progress.py, generators, helpers
 ├── build/               # ninja output (gitignored)
-├── assets/              # committed progress visuals (badge / bars / heatmaps)
+├── assets/              # logos, map of the game, a progress chart (CI keeps the live ones on `progress-visuals`)
 ├── AGENTS.md            # the project's rules for every agent and contributor
 ├── CLAUDE.md            # pointer to AGENTS.md (adds no rules)
 └── README.md
@@ -278,8 +327,10 @@ named file against a known build copy before considering a hash update.
 - **Symbols:** rename in `config/<ver>/**/symbols.txt` (convention
   `ModuleName_FunctionName`, for example `Duel_DrawCard`); never hand-edit
   `arm9/config.yaml`.
-- **Scratches:** `ninja build/<ver>/path/to/file.ctx.c` (or `.ctx.cpp`) writes a
-  preprocessed context to paste into decomp.me next to the extracted assembly.
+- **Scratches:** `ninja build/<ver>/path/to/file.ctx.c` (or `.ctx.cpp`) writes the
+  file's headers, preprocessed, to paste into decomp.me next to the assembly. It
+  needs `gcc` on `PATH` and only finds headers in `include/`, so it fails for a
+  file that also includes library headers such as `<nitro/mi.h>`.
 - **Never committed:** ROMs (`*.nds`), BIOS dumps, `extract/`, `build/` and
   downloaded tool binaries; `.gitignore` covers them.
 
@@ -290,11 +341,11 @@ named file against a known build copy before considering a hash update.
   Rosetta 2 (see [`docs/machine-setup.md`](docs/machine-setup.md); the
   reasoning is `docs/research/wine-migration.md` at the tag
   `archive/pre-redesign-2026-09-23`).
-  `configure.py` picks `wine` from `PATH`, and defaults `WINEPREFIX` to
+  `configure.py` takes `wine` from `PATH`, else `wine64`, and defaults `WINEPREFIX` to
   `<checkout>/.wine-lane` (auto-created, gitignored) so each checkout has its
   own wineserver (set `WINEPREFIX` to override); the `mwld` link step stays
-  serialized machine-wide (`tools/wine_link_lock.py`). Use `python3.13`: macOS ships no plain `python`
-  and its `/usr/bin/python3` is 3.9.
+  serialized machine-wide (`tools/wine_link_lock.py`). Make the environment with `python3.13`:
+  macOS ships no plain `python` and its `/usr/bin/python3` is 3.9.
 - **Linux:** `wibo` runs the Win32 compilers. **Windows:** they run natively.
 
 ## Bootstrapping `config/<ver>/` (one-off, already done)
@@ -303,7 +354,7 @@ named file against a known build copy before considering a hash update.
 and its output is committed under `config/<ver>/`. On this game a stock run
 fails with `Local function call from 0x021aaed4 in overlay 0 to 0x021b3810
 leads to no function`, because overlays 0 and 2 share base address
-`0x021aaee0`. The hidden flag `--allow-unknown-function-calls` injects
+`0x021aa4a0`. The hidden flag `--allow-unknown-function-calls` injects
 placeholder symbols at the unresolved addresses (upstream:
 [ds-decomp#58](https://github.com/AetiasHax/ds-decomp/issues/58)):
 

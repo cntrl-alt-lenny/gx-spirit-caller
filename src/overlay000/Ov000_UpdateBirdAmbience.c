@@ -12,10 +12,10 @@ static inline u32 GetRandom(u32 limit) {
 
 void Ov000_UpdateBirdAmbience(void) {
     Script *script = &gOv000_Script;
-    int time = data_ov000_021c8c40.state.birdCallDelay;
+    int time = gOv000_Script_StateFromWorkBase.state.birdCallDelay;
     int other;
 
-    switch (data_ov000_021c8c40.state.birdAmbience) {
+    switch (gOv000_Script_StateFromWorkBase.state.birdAmbience) {
     case BIRDS_SEAGULLS:
         if (time == 0) {
             other = GetRandom(2);

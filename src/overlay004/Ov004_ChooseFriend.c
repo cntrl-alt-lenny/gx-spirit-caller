@@ -9,7 +9,7 @@ void Ov004_ChooseFriend(int index) {
     Ov004_GetFriend(index, &row);
     if (row.kind >= ROW_FIRST_CARD) {
         if (Card_GetOwnedCount(row.kind) < MAX_COPIES) {
-            data_02104dac.newCard = row.kind;
+            gSharedState_NewCardBase.newCard = row.kind;
             gSharedState.newCards = MAX_COPIES - Card_GetOwnedCount(row.kind);
             scene->nextScreen = SCREEN_NEW_CARD;
         } else {

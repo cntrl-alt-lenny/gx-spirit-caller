@@ -12,26 +12,26 @@ missing alignment when the other file concerned is not built yet.
 ## 1. Two pool words with the same address (C-34)
 
 **Rule.** Define the object in the same file, above the function, **with an
-initialiser**: `Pool data_X = {0};`. Field reads then go through the section
-(`.bss+0`) and `&data_X` goes through the symbol (`data_X+0`): two pool words.
+initialiser**: `Pool gPool = { 0 };`. Field reads then go through the section
+(`.bss+0`) and `&gPool` goes through the symbol (`gPool+0`): two pool words.
 
 ```c
-typedef struct { void *task; int count; } Pool;
-Pool data_0219a8e4 = {0};            /* not extern, not a plain `Pool x;` */
-extern void Memory_FreeBlock(void *p);
+/* Excerpt: the includes are in src/main/Script_InitLightPool.c. */
+typedef struct { ScriptLightSet *entries; int count; } ScriptLightPool;
+ScriptLightPool gScriptLightPool = { 0 };        /* not extern, not a plain `Pool x;` */
 
 int Script_FreeLightPool(void) {
-    Pool *pool = &data_0219a8e4;     /* pool word 2: data_0219a8e4 */
-    if (pool->task != 0) {           /* pool word 1: .bss          */
-        Memory_FreeBlock(pool->task);
-        pool->task = 0;
+    ScriptLightPool *pool = &gScriptLightPool;   /* pool word 2: gScriptLightPool */
+    if (pool->entries != 0) {                    /* pool word 1: .bss             */
+        Memory_FreeBlock(pool->entries);
+        pool->entries = 0;
     }
     return 1;
 }
 ```
 
 Proof: `Script_FreeLightPool` in `src/main/Script_InitLightPool.c`. The same form is used in
-`src/main/func_02006950.c`, `Script_InitCameraPool.c`, `Script_InitModelPool.c`, `Script_InitBackgroundPool.c`, `Script_InitSpritePool.c`,
+`src/main/Memory_Init.c`, `Script_InitCameraPool.c`, `Script_InitModelPool.c`, `Script_InitBackgroundPool.c`, `Script_InitSpritePool.c`,
 `Script_InitEffectPool.c` and `src/overlay008/ov008_copies_page.c`, `ov008_opening_page.c`.
 
 - `extern`, a plain `Pool x;`, `static Pool x;`, or a definition below the function never split.
@@ -45,8 +45,11 @@ Proof: `Script_FreeLightPool` in `src/main/Script_InitLightPool.c`. The same for
   only with evidence that the whole range is one object**: the code clears it with one constant
   size, reaches the same field through the base register, or indexes it with one stride. Write
   that evidence in the file. Without it, leave the data in its own units.
-- If a function in another file names an inner label, that label must stay a symbol of its own,
-  so the object stays split. Say so in the file (`src/main/Script_InitModelPool.c`).
+- If a function in another file names an inner label, that label stays a symbol of its own and the
+  object stays split. Say so in the file. The exception is an object that the original code proves
+  to be one: with a line in `config/<region>/proven_objects.txt`, `base + offset` counts as the
+  label. Propose the line with its evidence. A Verifier confirms it, and only Brain commits it
+  ([AGENTS.md](../AGENTS.md)).
 - Wiring: one delinks entry with `.text` and `.bss` (or `.data`) ranges; cut the object
   out of the `bss/*.s` file.
 
@@ -57,10 +60,10 @@ Once symbols.txt has the real name, write `/`, `%`, `<`, `==`.
 
 ```c
 do {
-    digit = value % base;            /* was: func_020b3a7c(value, base) */
+    digit = value % base;            /* not _u32_div_f(value, base)     */
     value /= base;                   /* one call gives both results     */
     if (digit < 10) digit += '0';
-    else digit += 0x37;
+    else digit += 0x37;              /* 'A' and up; the real loop adds 0x57 for %x */
     *--p = digit;
 } while (value != 0);
 ```
@@ -73,30 +76,33 @@ A `<` on doubles answers in the CPU flags (`bl _dls; bcs`), so no explicit call 
 | 020b1964 | `_dadd` | | 020b2ab4 | `_dls` |
 | 020b23a0 | `_dsub` | | 020b2b50 | `_deq` |
 | 020b2978 | `_dgr` | | 020b2bdc | `_dneq` |
-| 020b2a10 | `_dleq` | | 020b3a7c | `_u32_div_f` |
+| 020b2a10 | `_dleq` | | 020b3870 | `_s32_div_f` |
+| | | | 020b3a7c | `_u32_div_f` |
 
-Seen but not renamed: 020b3870 = `_s32_div_f` (one draft; 151 files use the old name).
-In the maths library itself (`__ieee754_pow`, `__dec2num`) keep explicit calls: operators
-change the register order there.
+In the maths library itself plain operators can change the register order. `__ieee754_pow` keeps
+explicit calls; `__dec2num` has `/` and `*` inside small inline functions.
 
 ## 3. Right bytes, "wrong symbol"
 
 **Rule.** If the ROM names a label inside or just after an object, try declaring that label itself.
 
 ```c
-extern u16 gWideEmptyString[];          /* fallback for a wide string */
-extern u16 gWideFormatNullString[];          /* fallback for a byte string, 4 bytes on */
+extern unsigned short gWideEmptyString[2];   /* fallback for a wide string */
+extern char gWideFormatNullString[4];        /* fallback for a byte string, 4 bytes on */
 ...
 if (!text)  text  = gWideEmptyString;
-if (!bytes) bytes = (char *)gWideFormatNullString;    /* not gWideEmptyString + 2 */
+if (!bytes) bytes = gWideFormatNullString;   /* not gWideEmptyString + 2 */
 ```
 
 Proof: `__wpformatter`, `__ieee754_pow`, `GsServerList_ConnectToListServer`. It does not always work: some labels
-fall inside a real array or struct and are not variables. Leave such a function in assembly.
+fall inside a real array or struct and are not variables. If the object is in another file, it then
+needs a proven line (section 1); without that evidence, leave the function in assembly. Packed file
+names that only tables reach have a list of their own, `file_name_blocks.txt`
+([BUILD.md](../BUILD.md#the-checker)).
 
-## 4. Try all four compiler tiers before calling a draft stuck
+## 4. Try all four ARM compiler tiers before calling a draft stuck
 
-Fourteen "stuck" drafts were exact on another tier: `GsServerList_ConnectToListServer` (`.legacy_sp3.c`),
+Thumb code has a tier of its own, `.thumb.c`. Fourteen "stuck" drafts were exact on another tier: `GsServerList_ConnectToListServer` (`.legacy_sp3.c`),
 `OS_GetLowEntropyData` (`.legacy.c`) and twelve on `.sp1p2.c`, such as `Text_DrawOwnGlyph`. See "One word
 too long on 2.0/sp1p5" in [compiler-quirks.md](compiler-quirks.md).
 
@@ -106,14 +112,13 @@ too long on 2.0/sp1p5" in [compiler-quirks.md](compiler-quirks.md).
 compiler move the next call's arguments above the write; the local stops that.
 
 ```c
-#define REG16(a) (*(volatile u16 *)(a))
-...
 {
-    u16 power = REG16(0x04000304);
-    power |= 0x8000;                 /* not REG16(0x04000304) |= 0x8000 */
-    REG16(0x04000304) = power;
+    u16 power = REG_POWCNT1;
+
+    power |= LCD_SWAP;               /* not REG_POWCNT1 |= LCD_SWAP */
+    REG_POWCNT1 = power;
 }
 GX_SetGraphicsMode(1, 0, 0);
 ```
 
-Proof: `Ov017_InitCloset`. No effect on the drafts of ov022_021aa758 or ov002_0229f9a4.
+Proof: `Ov017_InitCloset`. It had no effect on drafts of `Ov022_InitGameOver` and `Ov002_OpenDialog`.

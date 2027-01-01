@@ -13,7 +13,7 @@ void Ov002_ConfirmFieldSelection(Ov002ActionMenu *menu) {
     int isDraw = Ov002_IsDrawSelectionActive(&menu->active);
     Ov002Selection cursor;
 
-    cursor.raw = data_ov002_022d1830.cursor.raw;
+    cursor.raw = gOv002_BoardView_MarkersBase.cursor.raw;
     int action = isDraw ? PICK_DRAW : PICK_TARGET;
     Ov002_RecordSelectedAction(cursor.location.player, cursor.location.area, cursor.location.index,
             action);

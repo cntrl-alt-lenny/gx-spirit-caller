@@ -12,7 +12,7 @@ int Ov002_HitTestActionMenu(Ov002ActionMenu *menu, int x, int y) {
     int top, left, width, delta;
 
     if (menu->active != 0 && menu->count > 0) {
-        selection = data_ov002_022d1830.cursor;
+        selection = gOv002_BoardView_MarkersBase.cursor;
         Ov002_GetBoardPosition(&result, &gOv002_BoardView.entries, selection.location.player,
                 selection.location.area, selection.location.index);
         centre = result;

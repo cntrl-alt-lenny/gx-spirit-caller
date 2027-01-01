@@ -45,8 +45,8 @@ data_ov022_021ac7f4:
         .global gOv022_ShownLowerColours
 gOv022_ShownLowerColours:
         .space 0x134
-        .global data_ov022_021acaa0
-data_ov022_021acaa0:
+        .global gOv022_GameOver_ColoursChangedBase
+gOv022_GameOver_ColoursChangedBase:
         .space 0x168
         .global gOv022_LetterColours
 gOv022_LetterColours:

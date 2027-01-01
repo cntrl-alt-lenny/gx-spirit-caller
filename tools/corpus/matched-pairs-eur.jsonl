@@ -9,7 +9,7 @@
 {"name":"Sqrt","module":"main","addr":33556264,"size":4,"c_path":"src/main/Sqrt.c","mnemonics":"svc bx"}
 {"name":"Entry","module":"main","addr":33556480,"size":316,"c_path":"src/main/Entry.c","mnemonics":"mov str ldrh cmp bne bl mov msr ldr add mov mov msr ldr add sub sub tst subeq ldr sub mov msr sub mov ldr mov bl mov ldr mov bl mov ldr mov bl ldr ldr bl bl ldr ldr ldr mov mov cmp strcc bcc bic mcr mcr mcr add cmp blt ldr str ldr add add ldr str bl bl bl ldr ldr tst subne msr"}
 {"name":"AutoloadCallback","module":"main","addr":33557108,"size":4,"c_path":"src/main/AutoloadCallback.c","mnemonics":"msr"}
-{"name":"func_02000b60","module":"main","addr":33557344,"size":4,"c_path":"libs/nitro/func_02000b60.legacy.c","mnemonics":"msr"}
+{"name":"BuildInfo_IgnoreLibraryTag","module":"main","addr":33557344,"size":4,"c_path":"libs/nitro/BuildInfo_IgnoreLibraryTag.legacy.c","mnemonics":"msr"}
 {"name":"func_02000b64","module":"main","addr":33557348,"size":4,"c_path":"libs/nitro/func_02000b64.legacy.c","mnemonics":"msr"}
 {"name":"main","module":"main","addr":33557556,"size":16,"c_path":"src/main/main.c","mnemonics":"push bl bl pop"}
 {"name":"Scene_ReturnOne","module":"main","addr":33557572,"size":8,"c_path":"src/main/Scene_ReturnOne.c","mnemonics":"mov msr"}
@@ -63,7 +63,7 @@
 {"name":"Interrupts_DisableAll","module":"main","addr":33579796,"size":32,"c_path":"src/main/Interrupts_DisableAll.c","mnemonics":"ldr ldr ldrh mov strh msr"}
 {"name":"Memory_AllocIrqOff","module":"main","addr":33579828,"size":52,"c_path":"src/main/Memory_AllocIrqOff.c","mnemonics":"push mov bl mov mov mvn mov bl mov mov bl mov pop"}
 {"name":"Memory_FreeBlockIrqOff","module":"main","addr":33579880,"size":44,"c_path":"src/main/Memory_FreeBlockIrqOff.c","mnemonics":"push mov bl mov cmp beq mov bl mov bl pop"}
-{"name":"func_020067f8","module":"main","addr":33581048,"size":4,"c_path":"libs/nitro/func_020067f8.legacy.c","mnemonics":"msr"}
+{"name":"Memory_DoNothing","module":"main","addr":33581048,"size":4,"c_path":"libs/nitro/Memory_DoNothing.legacy.c","mnemonics":"msr"}
 {"name":"Memory_AllocForGroup","module":"main","addr":33581052,"size":116,"c_path":"src/main/Memory_AllocForGroup.c","mnemonics":"push mov mov mov bl lsl ldr mov ldr lsr bl ldr mov ldr mov bl mov mov bl ldr cmp ldr add str bne bl mov pop"}
 {"name":"Memory_FreeBlock","module":"main","addr":33581168,"size":68,"c_path":"src/main/Memory_FreeBlock.c","mnemonics":"push movs popeq ldr ldr sub str bl ldr mov ldr mov bl mov bl pop"}
 {"name":"Memory_FreeIfGroup","module":"main","addr":33581236,"size":64,"c_path":"src/main/Memory_FreeIfGroup.c","mnemonics":"push mov mov mov bl cmp popne ldr mov ldr mov sub str bl pop"}

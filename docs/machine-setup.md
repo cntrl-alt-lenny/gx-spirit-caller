@@ -13,26 +13,44 @@ cd gx-spirit-caller
 git fetch origin && git pull --ff-only
 ```
 
-Any seat can work in its own clone or linked `git worktree`; a second
-checkout needs its own baseroms (next step) and its own `build/`.
+Clone once per machine, into a folder whose full path has no spaces. Brain works
+in this primary checkout. Each Worker and each Verifier gets a linked worktree,
+made from it with `git worktree add` ([`AGENTS.md`](../AGENTS.md)), with its own
+baseroms (step 3) and its own `build/`. Only a cloud session may make a clone of
+its own.
 
-## 2. Place the baseroms
+## 2. Install Ninja and the Python dependencies
+
+Install Ninja and Python 3.11+ (3.13 on a Mac) and make the virtual environment as
+[`BUILD.md`](../BUILD.md#quick-start) shows for your system. In it, `python` works
+on every system. Outside it, use `python3` on Linux and `python3.13` on a Mac:
+macOS ships no plain `python`, and `/usr/bin/python3` is Apple's 3.9, which lacks
+`match` statements.
+
+```bash
+python -m pip install -r tools/requirements.txt
+python -m pip install pytest ruff                 # for the gate and the checks
+```
+
+## 3. Place the baseroms
+
+Put your own clean dumps into `orig/` of the primary checkout under the names
+below. One region is enough to build it; the full gate needs all three. They are
+never committed or redistributed.
 
 For a new linked worktree, link the primary checkout's ROMs into it:
 
 ```bash
-python3.13 tools/link_baseroms.py <path-to-the-linked-worktree>
+python tools/link_baseroms.py <path-to-the-linked-worktree>
 ```
 
-Run the command from the primary checkout. It finds the primary through Git's
-common directory (so it works for linked worktrees, not for an independent
-clone), verifies
-each available source against the SHA-1s pinned in `tools/configure.py`, and
+Run the command from the primary checkout, with the environment active. It finds
+the primary through Git's common directory (so it works for linked worktrees, not
+for an independent clone), verifies each available source against the SHA-1s pinned in `tools/configure.py`, and
 creates hard links. If an existing target is a byte-identical copy, add
 `--replace-copies`; a differing target is always refused. A missing source is
-reported and skipped. These files are never committed or redistributed — get
-a clean dump from someone who already has one. If the filesystems do not
-support hard links, the tool prints a loud warning and falls back to a copy.
+reported and skipped. If the filesystems do not support hard links, the tool
+prints a loud warning and falls back to a copy.
 The pinned hashes live in `tools/configure.py`; for reference:
 
 | Region | Path | SHA-1 |
@@ -41,19 +59,8 @@ The pinned hashes live in `tools/configure.py`; for reference:
 | USA | `orig/baserom_usa.nds` | `9e53dcc74d8a9db4de6b655d62a1da6f5e9c2a83` |
 | JPN | `orig/baserom_jpn.nds` | `761fbfc62f4fe74f867e973a5eda91b8e86424f6` |
 
-`orig/` is gitignored and not populated automatically by `git worktree`; use
+The `.nds` files are gitignored, so a new worktree has only `orig/README.md`; use
 the tool above for every linked worktree.
-
-## 3. Install Python dependencies
-
-Python 3.11+ is required (see [`BUILD.md`](../BUILD.md)). On a Mac, use
-`python3.13` for every project script: macOS ships no plain `python`, and
-`/usr/bin/python3` is Apple's 3.9, which lacks `match` statements.
-
-```bash
-python3.13 -m pip install -r tools/requirements.txt   # Mac
-python -m pip install -r tools/requirements.txt        # Windows
-```
 
 ## 4. Toolchain and Win32-runner setup
 
@@ -66,8 +73,8 @@ python -m pip install -r tools/requirements.txt        # Windows
   softwareupdate --install-rosetta --agree-to-license
   ```
 
-  `configure.py` auto-selects `wine` from `PATH` on Darwin, which resolves to
-  GPTK's `wine64` shim. The older `wine-stable` / `wine@staging` / `wine@devel`
+  On a Mac `configure.py` takes `wine` from `PATH`, else `wine64`; `-w` names
+  another runner. The older `wine-stable` / `wine@staging` / `wine@devel`
   casks are deprecated and disabled by Apple Gatekeeper as of 2026-09-01; if a
   machine is still on one of those, `brew uninstall --cask wine-stable` first
   to satisfy GPTK's conflicts-with check. Rationale and verified baseline:
@@ -79,22 +86,20 @@ python -m pip install -r tools/requirements.txt        # Windows
   regardless (`tools/wine_link_lock.py`).
 - **Windows, native.** `mwccarm.exe` / `mwldarm.exe` run natively on Windows;
   no Wine or other runner is needed ([`BUILD.md`](../BUILD.md) § Per-OS
-  prerequisites). The Windows 11 desktop is where the matching factory is
-  planned to run (see [`docs/state.md`](state.md)); a Windows setup is
-  otherwise unrecorded here.
-- **Linux:** `wibo` (`0.6.16`) is auto-downloaded and runs the Win32
+  prerequisites). Optional: [faster builds with Defender
+  exclusions](setup/windows-build-speed.md).
+- **Linux (x86-64):** `wibo` (`0.6.16`) is auto-downloaded and runs the Win32
   compiler; no manual step.
 
 ## 5. First build
 
 ```bash
-python3.13 tools/configure.py eur    # writes build.ninja, verifies baserom SHA-1
-ninja rom
+python tools/configure.py eur    # writes build.ninja, verifies baserom SHA-1
+ninja sha1                       # builds the ROM and compares it with yours
 ```
 
-First run auto-downloads the native `dsd`, `objdiff-cli`, and
-`mwccarm`/`mwldarm` (via `wibo` on Linux, `wine`/GPTK on macOS, natively on
-Windows) — takes a few minutes; subsequent builds are seconds. Repeat
+The first run downloads `dsd`, `mwccarm`/`mwldarm` and, on Linux, `wibo`, so it
+takes longer than later ones. `objdiff-cli` follows with the first `ninja report`. Repeat
 `configure.py` for `usa` and `jpn` as needed, and re-run it whenever new
 `.c` files land in `src/` from another checkout's work, or the linker errors with
 "`.o` not found".
@@ -102,14 +107,15 @@ Windows) — takes a few minutes; subsequent builds are seconds. Repeat
 ## 6. Confirm the 3-region baseline
 
 ```bash
-python3.13 tools/gate3.py --scope all --log ../gate.log
+python tools/gate3.py --scope all --clean --log ../gate.log
 ```
 
-This reconfigures and rebuilds all three regions from a clean tree, verifies
-each region's `ninja sha1` is byte-identical, and runs the full `pytest -q
-tests` suite. All three regions matching, and all 27 modules × 3 regions
-green (`dsd check modules`), is the correct current baseline — a diverging
-region is a real break, not an expected artifact. This is the same command
+This rebuilds all three regions, verifies that each `ninja sha1` is
+byte-identical, and runs the project's own checks and the full `pytest -q tests`
+suite. Without `--clean` it can reuse old objects, and if you changed nothing since,
+it skips a region that already passed at this commit. A diverging region is a real
+break, not an expected artifact. `dsd`'s module and symbol checks are separate: `ninja check` runs them
+for the configured region. The gate is the command
 `AGENTS.md` § Evidence names as the merge gate for any build-path change;
 see there for what evidence a given change actually needs. `--log` writes the
 transcript itself, so never pipe the gate; the log's last line,

@@ -10,7 +10,7 @@ SoundLoadRequest *Sound_GetNextLoadRequest(SoundLoadRequest *prev) {
         prev++;
     }
     for (;;) {
-        if (prev >= (SoundLoadRequest *)&data_0219cf88) {
+        if (prev >= (SoundLoadRequest *)&gSoundStreamWork) {
             break;
         }
         if (prev->soundId != 0) {

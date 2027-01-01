@@ -2,9 +2,10 @@
 
 What the toolchain does that a first attempt at matching a function in this game
 will not expect. Each entry says what you see, why, what to do, which compiler
-tier it concerns, and where the full write-up is. Every source path is at the
-git tag `archive/pre-redesign-2026-09-23`; read one with
-`git show archive/pre-redesign-2026-09-23:<path>`.
+tier it concerns, and where the full write-up is. Paths in `docs/research/` are
+at the git tag `archive/pre-redesign-2026-09-23`; read one with
+`git show archive/pre-redesign-2026-09-23:<path>`. Paths in `src/` and `tools/`
+are in this tree.
 
 The five tiers are chosen by file name ([`BUILD.md`](../BUILD.md)): `.c` is
 mwcc 2.0/sp1p5, `.sp1p2.c` is 2.0/sp1p2, `.legacy.c` is 1.2/sp2p3,
@@ -43,8 +44,8 @@ The suffix `.legacy_sp3` is historical: that tier used 1.2/sp3 until December
   registers. In `DwcAp_InitConnection` the target reads one configuration byte at a
   time and sp3 reads two before it stores the first.
 - **Cause:** the patch level. The tier used 1.2/sp3 until December 2026. 1.2/sp4
-  gives the same object, relocations included, for all 1,469 `.legacy_sp3.c`
-  files of the three regions, and it also matches `NNSi_G3dFuncSbc_NODEMIX`,
+  gave the same object, relocations included, for all 1,469 `.legacy_sp3.c`
+  files that the three regions had then, and it also matches `NNSi_G3dFuncSbc_NODEMIX`,
   `Dwc_InitSession` and `DwcAp_InitConnection`, which are not exact on sp3.
 - **Do:** compile a draft that was stuck on sp3 again before you change it.
 - **Tier:** 1.2/sp4.
@@ -57,16 +58,16 @@ The suffix `.legacy_sp3` is historical: that tier used 1.2/sp3 until December
   offsets around it move by two bytes.
 - **Cause:** the patch level. Of the 25 installed compilers only 1.2/base,
   1.2/sp2 and 1.2/b56 emit the `bx` form. 1.2/sp2 matches none of the six
-  functions that have it. 1.2/b56 matches all six but not `func_ov004_021dd040`
-  and `func_ov004_021dd150`. Only 1.2/base matches everything. The tier used 1.2/sp2p3 until December 2026;
-  1.2/base gives the same object, relocations included, for all 131 `.thumb.c`
-  files of the three regions.
+  functions that have it. 1.2/b56 matches all six but not `Ov004_HandleAossAnswer1`
+  and `Ov004_HandleAossPacket`. Only 1.2/base matches everything. The tier used 1.2/sp2p3 until December 2026;
+  1.2/base gave the same object, relocations included, for all 131 `.thumb.c`
+  files that the three regions had then.
 - **Do:** nothing, `.thumb.c` compiles with 1.2/base. The `.legacy.c` tier stays
   on 1.2/sp2p3: three of its files declare `__memcpy` with a `const` source,
   which 1.2/base refuses.
 - **Tier:** 1.2/base.
-- **Source:** `func_ov004_021dcbf0` and `THUMB_MWCC_VERSION` in
-  `tools/configure.py`.
+- **Source:** `src/overlay004/Ov004_ReadAossStation.thumb.c`, and
+  `THUMB_MWCC_VERSION` in `tools/configure.py`.
 
 ### Leaf function with a completely different shape
 
@@ -97,7 +98,7 @@ The suffix `.legacy_sp3` is historical: that tier used 1.2/sp3 until December
 - **Do:** compile the same C as `.sp1p2.c`. Do this before reshaping any draft
   that is stuck on the default tier; `cmatch_loop.py` does it by itself. Use
   the suffix only when the same source does not match on the default tier.
-- **Exception:** `func_ov002_02254d94` matches on sp1p5 only. The target has
+- **Exception:** `Ov002_ApplySkullInvitation` matches on sp1p5 only. The target has
   `mul r1, r8, r1` at +0x118 where sp1p2 gives `smulbb r1, r8, r1`, and no
   spelling tried so far changes that. It is why the default is still sp1p5.
 - **Tier:** 2.0/sp1p2. 2.0/sp1 gave the same code in every case compared (the
@@ -105,7 +106,7 @@ The suffix `.legacy_sp3` is historical: that tier used 1.2/sp3 until December
   the two apart; sp1p2 was taken as the one nearer the default.
 - **Source:** the `.sp1p2.c` files, for example
   `src/main/Text_DrawOwnGlyph.sp1p2.c` and
-  `src/overlay002/func_ov002_0229f9a4.sp1p2.c`.
+  `src/overlay002/Ov002_OpenDialog.sp1p2.c`.
 
 ## Reading objdiff
 
@@ -117,8 +118,9 @@ The suffix `.legacy_sp3` is historical: that tier used 1.2/sp3 until December
   different relocation records than `dsd delink`'s. `objdiff_resolve_relocs.py`
   applies relocations to a fixed base before the comparison, which fixed most
   of these. A hand-written `.s` with raw `.word` literals can still differ.
-- **Do:** trust the three-ROM SHA-1. Look at the resolved diff only for a real
-  byte difference.
+- **Do:** trust the three-ROM SHA-1 for the bytes and
+  `tools/check_references.py` for the relocations. Look at the resolved diff
+  only for a real byte difference.
 - **Tier:** all.
 - **Source:** `docs/research/objdiff-fuzzy-vs-complete-metric.md`.
 
@@ -153,8 +155,8 @@ The suffix `.legacy_sp3` is historical: that tier used 1.2/sp3 until December
 - **See:** a `func_<addr>` that is only `ldr; bx` plus a word; or ov004
   `.rodata`, `.data` and `.bss` shifted by about 1 KB.
 - **Cause:** mwldarm makes interwork veneers. ov004's come from its data
-  symbols sharing addresses with ov002 functions (the two overlays share a
-  base). `patch_ov004_veneers.py` and `ALIGNALL(2)` on ov004 undo them in the
+  symbols sharing addresses with ov002 functions (ov004 starts inside the
+  address range of ov002). `patch_ov004_veneers.py` and `ALIGNALL(2)` on ov004 undo them in the
   build.
 - **Do:** ship a shim as `.s` with an explicit `.thumb` or `.arm` directive.
   Never pass `-nointerworking`: it fixes ov004 and breaks ov002.
@@ -167,8 +169,11 @@ The suffix `.legacy_sp3` is historical: that tier used 1.2/sp3 until December
 - **See:** the link fails on a call into an address that several overlays
   share.
 - **Cause:** dsd cannot tell which overlay the call targets.
-- **Do:** name the target in the right module's `symbols.txt` if it is known.
-  Otherwise ship the function as `.s` with the call as a hand-encoded `.word`.
+- **Do:** if you can prove the target, name it in that overlay's `symbols.txt`,
+  make the line in `relocs.txt` say that overlay, and call it by name.
+  Otherwise record the attempt in the ledger and leave the function as it was. A
+  hand-encoded `.word` gives the right bytes, but fails the reference check
+  wherever the original has a relocation.
 - **Tier:** none (analysis).
 - **Source:** `docs/research/codegen-walls.md` C-32.
 
@@ -179,20 +184,20 @@ other compared public projects. The last column names a function that shows it.
 
 | You see | It means | Example |
 |---|---|---|
-| A global word stays in a register through a loop (2.0) | It is a variable of its own, not a member of a struct | `func_02008024` |
-| Several variables share one address word | The original file defines them; 2.0 then stores all but the last in reverse order, and the last one after them | `func_02008024` |
-| `rsb` reads a register that nothing sets | 2.0/sp1p2 loses a term of `(x << 12) * 255`. Write that expression and use `.sp1p2.c` | `func_ov000_021afb10` |
-| An address is held over a call, outside a loop | It is a string literal written in place. The address of anything else, the same text as an `extern` array included, is formed again | `func_ov002_0229f7e8` |
-| An address is loaded again inside a loop | It is a local pointer to the table that got no register | `func_0201eaa0` |
-| Constants stay inside a loop (1.2) | More than one block enters the loop, or it is not entered directly | `func_0205cbb8` |
-| Constants have left a loop that should keep them | A call in the loop passes an address as `int`. Declare the parameter as a pointer | `func_0205cbb8` |
+| A global word stays in a register through a loop (2.0) | It is a variable of its own, not a member of a struct | `Save_CheckBackup` |
+| Several variables share one address word | The original file defines them; 2.0 then stores all but the last in reverse order, and the last one after them | `Save_CheckBackup` |
+| `rsb` reads a register that nothing sets | 2.0/sp1p2 loses a term of `(x << 12) * 255`. Write that expression and use `.sp1p2.c` | `Ov000_TurnHue` |
+| An address is held over a call, outside a loop | It is a string literal written in place. The address of anything else, the same text as an `extern` array included, is formed again | `Ov002_LoadDialogCursor` |
+| An address is loaded again inside a loop | It is a local pointer to the table that got no register | `SpriteList_AddAnimation` |
+| Constants stay inside a loop (1.2) | More than one block enters the loop, or it is not entered directly | `Gpi_ExchangePeerMessages` |
+| Constants have left a loop that should keep them | A call in the loop passes an address as `int`. Declare the parameter as a pointer | `Gpi_ExchangePeerMessages` |
 | Two loads keep their source order against the scheduler | Both are `volatile` | `DwcMatch_QueryServers` |
 | An address is split into two parts | The parts show the real structure inside the structure | `Wifi_OnFriendRemoved` |
 | The right side of a sum comes first (1.2) | That is the compiler's order of evaluation | `GetCharIndex1D` |
-| Load, store, load, store before a call | The arguments are separate | `func_0205cbb8`, call of `func_0205fd94` |
-| Load, load, store, store before a call | A structure is copied or passed by value | `func_0205cbb8`, `callback` |
+| Load, store, load, store before a call | The arguments are separate | `Gpi_ExchangePeerMessages`, call of `Gpi_HandleTransferHeader` |
+| Load, load, store, store before a call | A structure is copied or passed by value | `Gpi_ExchangePeerMessages`, `callback` |
 | A test whose result is not used | An `if` whose body was compiled out | `Story_HandleChapter45`, `Ov002_UpdateTurnPlayerStub` |
-| One instruction that C cannot express, such as `clz` | A one-line inline helper in the original, not a function in assembly. Whether we write such helpers is not decided | `NNS_G2dCharCanvasInitForOBJ1D` |
+| One instruction that C cannot express, such as `clz` | A one-line inline helper in the original, not a function in assembly. The owner allowed one, `CountLeadingZeros`; the fake-match lint fails any other | `NNS_G2dCharCanvasInitForOBJ1D` |
 
 ## Source shape
 
@@ -202,8 +207,9 @@ other compared public projects. The last column names a function that shows it.
   two, or from two words where you get one.
 - **Cause:** mwcc deduplicates pool literals by symbol.
 - **Do:** to get one word, use one global, not two views of it, and try
-  `.legacy_sp3.c`. To get two, declare two distinct externs and alias the
-  second in `symbols.txt`.
+  `.legacy_sp3.c`. To get two, define the object with an initialiser in the
+  same file, above the functions, as [matching-recipes.md](matching-recipes.md)
+  section 1 shows. An alias symbol does not do it.
 - **Tier:** one word is `.legacy_sp3.c`; two words is 2.0.
 - **Source:** `docs/research/codegen-walls.md` C-24 and C-27.
 

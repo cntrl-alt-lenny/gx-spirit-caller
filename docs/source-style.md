@@ -15,16 +15,19 @@ can, so run `tools/fastmatch.py` after each step. A worked example is overlay 20
    agree. Look at the files the code loads. Record old name, new name and evidence in the batch
    file. Older names and comments can be wrong: check them too, and correct them or say so.
 3. **Not sure.** A wrong name is worse than a placeholder. Keep `func_…` or `data_…`. When only the
-   subject is known, subject plus address is allowed (`Text_02005088`) and counts as partial, not as
+   subject is known, subject plus address is allowed (`Text_<address>`) and counts as partial, not as
    named. Unknown members are `unk` plus hex offset, unread space is `pad` plus offset. For a
    placeholder you call, write what you know beside its declaration.
-4. **Renaming.** Use `tools/rename_symbol.py --cascade --version <region>`, one region at a time: a
+4. **Renaming.** Use `python tools/rename_symbol.py --cascade --version <region>`, one region at a time: a
    placeholder is an address, and the same address is another function in another region. The
    tool also spells the lines of the two baselines with the new name. If it warns that a fake-match
    line quotes the old name, leave the symbol alone or correct that source: such a line counts as growth.
    If a symbol has a second name at the same address (`X` and `X_alias`), rename only one of the two in a
    pull request.
-   After a EUR rename, `tools/region_sync.py --write` gives USA and JPN the name.
+   After a EUR rename, carry it over. Each region must have been built once. Run
+   `python tools/region_sync.py --version usa` to see what would change, then again with `--write`; then
+   do the same for `jpn`. It lists names it refused, but not names it found no counterpart for, so look
+   for the new name in the `symbols.txt` of both regions.
 5. **Types and headers.** What two files use goes to `include/game/`; what one file uses stays in it.
    One object, one type, with its size and the offsets that help. If a file only matches with its own
    view of a type, keep it and say why.

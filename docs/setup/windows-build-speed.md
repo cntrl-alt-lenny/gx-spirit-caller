@@ -22,13 +22,14 @@ Get-MpPreference | Select-Object -ExpandProperty ExclusionProcess
 
 ### Add the repository path exclusion
 
+Put the full path of your own checkout in place of the example:
+
 ```powershell
-Add-MpPreference -ExclusionPath 'C:\Users\leona\Dev\gx-spirit-caller'
+Add-MpPreference -ExclusionPath 'C:\path\to\gx-spirit-caller'
 ```
 
-This covers the repository and its build-tree descendants. If a narrower
-checkout or build directory is preferable, review the layout and substitute
-that path before running the command.
+This covers that folder and everything in it, and nothing beside it. To exclude
+less, give only the `build` folder. Note the path: you need it to undo this.
 
 ### Add compiler/process exclusions (optional)
 
@@ -73,7 +74,7 @@ the pre-change lists: removing an entry that was already present could undo a
 separate configuration choice.
 
 ```powershell
-Remove-MpPreference -ExclusionPath 'C:\Users\leona\Dev\gx-spirit-caller'
+Remove-MpPreference -ExclusionPath 'C:\path\to\gx-spirit-caller'   # the path you added
 
 Remove-MpPreference -ExclusionProcess 'mwccarm.exe'
 Remove-MpPreference -ExclusionProcess 'mwldarm.exe'

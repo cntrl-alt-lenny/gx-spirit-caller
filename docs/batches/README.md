@@ -1,6 +1,7 @@
 # Batches
 
-One file per batch of work, named after the batch (`NN-short-slug`):
+One summary per batch of work and, for Checked batches, a review beside it. A new
+batch is named `NN-short-slug`; older ones have other names.
 
 - `<batch>.md` — the Worker's summary: Done, Checked, Not checked, Failed or
   blocked.

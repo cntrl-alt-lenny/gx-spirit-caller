@@ -59,15 +59,15 @@ CommandName gOv000_CommandNames[COMMANDS] = {
 };
 
 void Ov000_StepScript(void) {
-    Instruction *code = data_ov000_021c8b60.state.code;
-    int sp = data_ov000_021c8b60.state.sp;
-    int pc = data_ov000_021c8b60.state.pc;
+    Instruction *code = gOv000_Script_StateFromWorkBase.state.code;
+    int sp = gOv000_Script_StateFromWorkBase.state.sp;
+    int pc = gOv000_Script_StateFromWorkBase.state.pc;
     Script *script = &gOv000_Script;
     int *stack = script->stack;
     int *bases = gOv000_LevelBases;
     Instruction instruction;
 
-    if (data_ov000_021c8b60.state.waitTime) {
+    if (gOv000_Script_StateFromWorkBase.state.waitTime) {
         script->state.waitTime--;
         return;
     }

@@ -3,8 +3,8 @@
         .global gSharedState
 gSharedState:
         .space 0xaf8
-        .global data_02104ba4
-data_02104ba4:
+        .global gSharedState_KeysBase
+gSharedState_KeysBase:
         .space 0x8
         .global gKeys
 gKeys:
@@ -42,9 +42,9 @@ gDuelPlayerControls:
         .global gDuelDecks
 gDuelDecks:
         .space 0xb4
-        .global data_02104dac
-data_02104dac:
+        .global gSharedState_NewCardBase
+gSharedState_NewCardBase:
         .space 0x100
-        .global data_02104eac
-data_02104eac:
+        .global gSharedState_DepositBase
+gSharedState_DepositBase:
         .space 0x70

@@ -73,11 +73,11 @@ gOv000_CardDataWork:
         .global gOv000_Script
 gOv000_Script:
         .space 0xfb4
-        .global data_ov000_021c8b60
-data_ov000_021c8b60:
+        .global gOv000_Script_StateFromWorkBase
+gOv000_Script_StateFromWorkBase:
         .space 0x4c
-        .global data_ov000_021c8bac
-data_ov000_021c8bac:
+        .global gOv000_Script_StateBase
+gOv000_Script_StateBase:
         .space 0xf40
         .global gOv000_LevelBases
 gOv000_LevelBases:

@@ -11,6 +11,6 @@ gOv002_PileViews:
         .global gOv002_HandViews
 gOv002_HandViews:
         .space 0x120
-        .global data_ov002_022d1830
-data_ov002_022d1830:
+        .global gOv002_BoardView_MarkersBase
+gOv002_BoardView_MarkersBase:
         .space 0x138

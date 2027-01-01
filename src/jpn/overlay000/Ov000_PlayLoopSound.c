@@ -3,7 +3,7 @@
 void Ov000_PlayLoopSound(int sound) {
     Script *script = &gOv000_Script;
 
-    if (data_ov000_021c8b60.state.loopSound == sound) {
+    if (gOv000_Script_StateFromWorkBase.state.loopSound == sound) {
         return;
     }
     Ov000_StopLoopSound();

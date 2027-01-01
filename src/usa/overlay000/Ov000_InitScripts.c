@@ -10,5 +10,5 @@ void Ov000_InitScripts(void) {
     Ov000_InitPortraits();
     CardData_SetWork(&gOv000_CardDataWork);
     PackText_SetWork(&gOv000_PackNamesWork);
-    data_ov000_021c8b60.state.isDone = 1;
+    gOv000_Script_StateFromWorkBase.state.isDone = 1;
 }
