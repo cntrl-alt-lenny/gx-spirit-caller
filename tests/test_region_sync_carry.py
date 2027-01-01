@@ -704,6 +704,79 @@ class TestHeadersOfAWholeRun(SmallTree):
         self.assertIn("src/usa/main/Keep.c: game/user.h still reaches the European header", output.getvalue())
 
 
+class TestWhoKeepsAnOldName(SmallTree):
+    """A run for main, which calls data_02100010 of the region cellBase as EUR does. Each file here is in ov001."""
+    OLD = "data_02100010"
+    C = '#include "cells.h"\nint *Get(void) { return &CELL; }\n'
+
+    def sync(self, unit: str, text: str, name: str = OLD) -> tuple[int, str, list[str]]:
+        """The run with --write: its status, what it prints and the files that it compiles."""
+        self.write("include/cells.h", f"#define CELL {name}\nextern int CELL;\n")
+        self.write(unit, text)
+        eur, usa = [region(version, [("Read", 0, code(1)), ("Get", 0, code(5))],
+                           [(BASE + 4, "load", BASE + 16), (BASE + 12, "load", BASE + 16)], [(cell, BASE + 16)])
+                    for version, cell in (("eur", "cellBase"), ("usa", name))]
+        usa.units = {unit: ("ov001", {".text": (BASE + 8, BASE + 16)})}
+        compiled = []
+
+        def compile_unit(root, shadow, version, path, text):
+            compiled.append(path)
+            text = self.read(path) if text is None else text
+            cell = name if "CELL" in text else "cellBase" if "cellBase" in text else self.OLD
+            built = shadow / "unit.o"
+            shadow.mkdir(exist_ok=True)
+            built.write_bytes(small_elf(code(5), "Get", cell) if "Get" in text else small_elf(bytes(4), cell, None, ".data"))
+            return built
+
+        with mock.patch.object(rs, "ROOT", self.root), mock.patch.object(rs, "load_region", side_effect=[eur, usa]), \
+                mock.patch.object(rs.proven_objects, "load", return_value=[]), \
+                mock.patch.object(rs, "compile_unit", compile_unit), contextlib.redirect_stdout(io.StringIO()) as output:
+            status = rs.main(["--version", "usa", "--module", "main", "--jobs", "1", "--write"])
+        return status, output.getvalue(), compiled
+
+    def refused(self, unit: str, text: str) -> None:
+        with self.subTest(unit, text=text):
+            status, output, _ = self.sync(unit, text)
+            self.assertEqual(status, 1, output)
+            self.assertIn(f"{unit} stays, but: nobody would define {self.OLD}\n", output)
+            self.assertIn("nothing written", output)
+            self.assertEqual(self.read(unit), text)
+
+    def test_a_file_of_another_module_that_gets_it_from_a_shared_header_stops_the_run(self):
+        for unit in ("src/usa/overlay001/GetCell.legacy.c", "src/usa/overlay001/GetCell.cpp"):
+            self.refused(unit, self.C)
+
+    def test_a_file_that_defines_it_through_a_shared_header_stops_the_run_too(self):
+        for unit in ("src/usa/overlay001/cell.c", "libs/nitro/cell.c"):
+            self.refused(unit, '#include "cells.h"\nint CELL;\n')
+
+    def test_a_listing_that_the_run_does_not_change_stops_it(self):
+        for unit in ("libs/nitro/GetCell.s", "src/usa/overlay001/GetCell.S"):
+            for text in ("Get:\n    .word {}\n", "{}:\n    .word 0\n", '    .ascii ";" \n    .word {} ; the cell\n'):
+                self.refused(unit, text.format(self.OLD))
+
+    def test_what_gets_the_new_name_or_only_speaks_of_the_old_one_does_not(self):
+        listing = "Get:\n    .word {}\n"
+        reader = "extern int {0};\nint *Get(void) {{ return &{0}; }}\n"
+        text = '    .asciz "{0}" ; isn\'t {0}\n    /* {0},\n     * {0} */\n'
+        for unit, old, new in (("src/usa/overlay001/GetCell.s", listing, "cellBase"),
+                               ("src/usa/overlay001/Get.c", reader, "cellBase"), ("libs/nitro/name.s", text, self.OLD)):
+            with self.subTest(unit):
+                status, output, _ = self.sync(unit, old.format(self.OLD))
+                self.assertEqual(status, 0, output)
+                self.assertEqual(self.read(unit), old.format(new))
+
+    def test_a_string_of_the_region_keeps_the_old_name_and_the_run_goes_on(self):
+        status, output, _ = self.sync("src/usa/overlay001/name.s", f'{self.OLD}:\n    .asciz "{self.OLD}"\n')
+        self.assertEqual(status, 0, output)
+        self.assertEqual(self.read("src/usa/overlay001/name.s"), f'cellBase:\n    .asciz "{self.OLD}"\n')
+
+    def test_without_a_new_name_nothing_more_is_compiled(self):
+        for unit in ("src/usa/overlay001/GetCell.c", "libs/nitro/GetCell.c"):
+            status, output, compiled = self.sync(unit, self.C, "cellBase")
+            self.assertEqual((status, compiled), (0, []), output)
+
+
 class TestWholeComments(SmallTree):
     def comment(self, text: str) -> str:
         return rs.translate_comment(text, two_regions(), "main")

@@ -104,9 +104,12 @@ declarations lost from their old headers. The tool checks compiled section
 images of staying regional C and C++ files in scope. If it suppresses a new declaration to
 avoid a local conflict, it gives the declaration to proposed sources that need it
 and also checks consumers it finds outside the selected modules.
-If a new C file covers a name without defining it, a run for some modules compiles the
-staying files of all of them, which takes as long as a run without --module. The files
-that all versions share (libs/) are compiled then too, but never changed.
+If a new C file covers a name without defining it, or a symbol gets another name, a run for
+some modules compiles the staying files of all of them, which can take longer than a run
+without --module. The C files that all versions share (libs/) are compiled then too, but never changed.
+Nothing is written if one of these files, through a header that all versions share, still uses
+or defines a name that is gone after the run. The same holds for a listing, by the words it will
+have: only .s files of the region get new names, no .S file and no listing that all versions share.
 After refusals, restore regional prototypes for definitions that stay with other
 types and check the affected ports again. A private header can supply older field
 spellings if its record layout agrees, without changing that header.
@@ -1696,12 +1699,11 @@ def settle(root: Path, ports: list[Port], region: Region, renames: dict[str, str
                 last, end = port, b
 
     def words(unit: str, labels: bool, text: str | None = None) -> set[str]:
-        """The names in the code of a file, or only the labels of a `.s`. A new text is never cached: it can change."""
+        """The names in the code of a file, or only the labels of a listing. A new text is never cached: it can change."""
         if text is None and (unit, labels) in known_words:
             return known_words[unit, labels]
-        code = substitute((root / unit).read_text(encoding="utf-8") if text is None else text, renames)
-        code = re.sub(r";.*", "", code) if unit.endswith(".s") else "".join(PIECES.split(code)[::2])
-        found = set(re.findall(r"^\s*([\w.]+):", code, re.M)) if labels and unit.endswith(".s") else set(WORD.findall(code))
+        code = code_of(unit, final_text(root, unit, region.name, renames) if text is None else text)
+        found = set(re.findall(r"^\s*([\w.]+):", code, re.M)) if labels and unit.endswith(LISTING) else words_of(unit, code)
         if text is None:
             known_words[unit, labels] = found
         return found
@@ -2561,18 +2563,20 @@ def make_plan(root: Path, region: str, modules: set[str], jobs: int, pending: Pa
                 lost.add(name)
 
         # Files of the region that stay as they are must still compile to the same with the new headers.
+        # None may need a lost name or an old one: a header that all versions share can still say it.
+        no_more = lost | {old for old in renames if old not in other.address_of}
         stays = []
         for u, (m, r) in other.units.items():
             if not u.startswith(f"src/{region}/") or u in gone or not u.endswith((".c", ".cpp")):
                 continue
             selected = not modules or m in modules
-            if not selected and not changed and not lost:
+            if not selected and not changed and not no_more:
                 continue
             text = on_disk(u)
             seen = set()
             mine = reach_own(text, own, names, u.count("/") - 2) if selected else text
             new = reached_headers(u, mine, updated, seen)
-            if not selected and not lost and changed.isdisjoint(seen):      # only the compiler knows who uses a lost name
+            if not selected and not no_more and changed.isdisjoint(seen):   # only the compiler knows who uses such a name
                 continue
             # A module left out gets the renames, also of types, and nothing else. Check exactly that text.
             old = substitute(reached_headers(u, text, on_disk), renames)
@@ -2609,29 +2613,38 @@ def make_plan(root: Path, region: str, modules: set[str], jobs: int, pending: Pa
                 port.problems.append(both[0])
             elif isinstance(both[1], str) or read_built(both[0]).images != read_built(both[1]).images:
                 port.problems.append("other bytes than before")
-            elif aims(both[0], {}) != aims(both[1], renames):
+            elif not has_no_more(port, names_in(both[0])) and aims(both[0], {}) != aims(both[1], renames):
                 port.problems.append("other references than before")
-            else:
-                needs_no_lost_name(port, both[0])
 
-        def needs_no_lost_name(port: Port, built: Path, lost: set[str] = lost) -> None:
-            if needs := sorted(lost & {r.target for rows in read_object(built).relocs.values() for r in rows.values()}):
-                port.problems.append(f"nobody would define {needs[0]}")
+        def names_in(built: Path) -> set[str]:
+            if not no_more:
+                return set()        # nobody will ask
+            return ({r.target for rows in read_object(built).relocs.values() for r in rows.values()}
+                    | {name for name, *_ in read_built(built).defines})
+
+        def has_no_more(port: Port, words: set[str]) -> bool:
+            """Refuse a file that uses or defines a name that is gone after the run."""
+            if found := sorted(no_more & words):
+                port.problems.append(f"nobody would define {found[0]}")
+            return bool(found)
 
         def shared_reader(port: Port) -> None:
             built = compile_unit(root, shadow, region, port.source, None)
             if isinstance(built, str):
                 port.problems.append(built)
             else:
-                needs_no_lost_name(port, built, no_more)
+                has_no_more(port, names_in(built))
 
-        # The files that all versions share stay as they are, so they can need no lost name and no old one.
-        no_more = lost | {old for old in renames if old not in other.address_of}
-        shared_files = [Port(u, m, 0, u, r, on_disk(u)) for u, (m, r) in other.units.items() if no_more and u not in gone
-                        and not u.startswith(f"src/{region}/") and u.endswith((".c", ".cpp"))]
+        # The C files that all versions share stay as they are. A listing has no compiler here: its final words decide.
+        others = [Port(u, m, 0, u, r, final_text(root, u, region, renames)) for u, (m, r) in other.units.items()
+                  if no_more and u not in gone
+                  and (u.endswith(LISTING) or not u.startswith(f"src/{region}/") and u.endswith((".c", ".cpp")))]
         list(pool.map(unchanged, stays))
-        list(pool.map(shared_reader, shared_files))
-        stays += [p for p in shared_files if p.problems]
+        list(pool.map(shared_reader, (p for p in others if not p.source.endswith(LISTING))))
+        for port in others:
+            if port.source.endswith(LISTING):
+                has_no_more(port, words_of(port.source, code_of(port.source, port.text)))
+        stays += [p for p in others if p.problems]
     left = other.units.keys() - gone
     written = headers.keys() | {p.target for p in good}
     moved = {p.source: p.target for p in good}
@@ -2721,6 +2734,27 @@ def substitute(text: str, renames: dict[str, str]) -> str:
     """
     return "".join(p if i % 2 and (p[0] in '"#' or CHARACTER.fullmatch(p))
                    else new_words(p, renames) for i, p in enumerate(PIECES.split(text)))
+
+
+LISTING = (".s", ".S")                      # configure.py builds both
+RENAMED = (".c", ".cpp", ".s", ".h")        # what write_plan gives the new names, only under src/<region>
+NO_LISTING_CODE = re.compile(r'"(?:\\[^\n]|[^"\\\n])*"|/\*.*?\*/|;[^\n]*', re.S)
+
+
+def final_text(root: Path, unit: str, region: str, renames: dict[str, str]) -> str:
+    """What a file that no port replaces says after the run."""
+    text = (root / unit).read_text(encoding="utf-8")
+    return substitute(text, renames) if unit.startswith(f"src/{region}/") and unit.endswith(RENAMED) else text
+
+
+def code_of(unit: str, text: str) -> str:
+    """A text without its comments and strings."""
+    return NO_LISTING_CODE.sub(" ", text) if unit.endswith(LISTING) else "".join(PIECES.split(text)[::2])
+
+
+def words_of(unit: str, code: str) -> set[str]:
+    """The names in code. In a listing a name can hold dots, as `.L_020b3990` does."""
+    return set(WORD.findall(code)) | (set(re.findall(r"[\w.]+", code)) if unit.endswith(LISTING) else set())
 
 
 def renamed_symbols(text: str, renames: dict[str, str], started: dict[tuple[int, str], str] | None = None) -> str:
@@ -2880,7 +2914,7 @@ def write_plan(root: Path, region: str, modules: set[str], plan: dict) -> Counte
         for module, text in named.items():
             write_text(dirs[module] / "symbols.txt", text)
         for path in (root / "src" / region).rglob("*"):
-            if path.suffix in (".c", ".cpp", ".s", ".h"):
+            if path.suffix in RENAMED:
                 text = path.read_text(encoding="utf-8")
                 if (new := substitute(text, renames)) != text:
                     done["renamed in"] += write_text(path, new)
