@@ -20,7 +20,7 @@ int Ov002_UpdateCard1810TurnCounter(void) {
     for (slot = 0; slot <= LAST_MONSTER_SLOT; slot++, cursor += sizeof(Ov002Slot)) {
         if (Ov002_GetSlotCardId(player, slot) == 0x1810 && CURSOR_SLOT(cursor).faceUp != 0) {
             flags = CURSOR_SLOT(cursor).flags;
-            if (!(((flags >> 1) | (flags >> 2)) & 1) &&
+            if (!SLOT_PENDING(flags) &&
                     (int)TURN.turnCount + 1 !=
                             (unsigned short)(CURSOR_SLOT(cursor).counter >> 16)) {
                 /* The low half of counter is reloaded from the slot counter base. */

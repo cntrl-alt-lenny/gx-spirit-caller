@@ -3,8 +3,6 @@
 #include <runtime/string.h>
 #include "game/dwc_http.h"
 
-/* Runtime_GetStringLength  the length of a text */
-
 /* Appends copies of label and value. Returns 0 on failure. A list that is exactly full is still
  * written to: the test is count > capacity. */
 int DwcHttp_AddResponseField(DwcHttp *http, DwcHttpResult *result, const char *label,

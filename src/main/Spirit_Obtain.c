@@ -5,7 +5,8 @@
 #include "game/spirit_tables.h"
 
 void Spirit_Obtain(int duelist) {
-    int index = Duelist_GetPerson(duelist) - 68;
+    int index = Duelist_GetPerson(duelist) - FIRST_SPIRIT_PERSON;
+
     gSave.anySpirit |= 1 << index;
     Card_GiveWithData(gSpiritCardIds[index], 1);
 }

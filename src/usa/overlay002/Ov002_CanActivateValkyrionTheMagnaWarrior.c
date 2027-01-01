@@ -1,5 +1,5 @@
 #include "../game/ov002_effect.h"
-#include "game/ov002_effect_cards.h"
+#include "game/card_ids.h"
 #include "../game/ov002_card_search.h"
 #include "../game/ov002_field_counts.h"
 #include "../game/ov002_summon_rules.h"

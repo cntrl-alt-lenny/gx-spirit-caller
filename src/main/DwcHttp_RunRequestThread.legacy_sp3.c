@@ -8,8 +8,6 @@
 #include "game/cps_addresses.h"
 #include "game/dwc_http.h"
 
-/* Runtime_GetStringLength  the length of a text */
-
 #define DWC_HTTP_DEFAULT_TIMEOUT 60000
 #define DWC_HTTP_ROOT_CA_COUNT 11
 

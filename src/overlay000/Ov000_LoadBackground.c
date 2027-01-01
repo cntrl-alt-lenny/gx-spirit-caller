@@ -86,7 +86,7 @@ void Ov000_LoadBackground(int variant, int picture, int partOfDay) {
         load.extendedSlot = 7;
         GraphicsLoad_Run(&load);
         background->backFile = load.file;
-        Ov000_ShowPlanes(1, PLANE_BG1);
+        Ov000_ShowPlanes(SCREEN_SUB, PLANE_BG1);
         background->backColoursWaiting = 1;
         REG_DB_BG1CNT = (REG_DB_BG1CNT & ~BGCNT_PRIORITY) | 3;
         colours = FILE_COLOURS(load.file);
@@ -95,7 +95,7 @@ void Ov000_LoadBackground(int variant, int picture, int partOfDay) {
         break;
     case EFFECT_NONE:
     default:
-        Ov000_HidePlanes(1, PLANE_BG1);
+        Ov000_HidePlanes(SCREEN_SUB, PLANE_BG1);
         background->backFile = 0;
         background->backColoursWaiting = 0;
         break;

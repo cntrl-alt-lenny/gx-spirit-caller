@@ -1,4 +1,3 @@
-/* The first eligible reward gets the roll. A failed roll does not try a later reward. */
 #include "game/scene_random.h"
 #include "game/duelist.h"
 #include "game/spirit_tables.h"
@@ -7,80 +6,79 @@
 #include "game/system_calls.h"
 #include "game/system_work.h"
 
-typedef unsigned long long u64;
 extern int SysWork_GetPointDistance(void);
 extern int Ov000_HasPreDuelScript(int chapter, int part, int duelist, int);
 
-#define RANDOM() (gRandom.seed = \
-    gRandom.multiplier * gRandom.seed + gRandom.increment, \
-    (unsigned int)(((u64)(unsigned int)(gRandom.seed >> 32) * 101) >> 32))
-
+/* Sets the flags of a meeting (talk, duel, shadow duel) or, after a won duel, of one reward.
+ * The first eligible reward gets the roll; a failed roll does not try a later reward. The
+ * original calls GetSystemWork, Duelist_GetPerson, Duelist_GetArea and SysWork_GetPointDistance
+ * and does not use the results. */
 int StoryEvent_CheckDuelist(StoryRequest *event) {
     int duelist;
-
-    GetSystemWork();
-    duelist = SysWork_GetDuelistThunk();
-    unsigned int trigger = StoryEvent_GetTrigger(event);
+    unsigned int trigger;
     unsigned int roll;
     int chapter;
 
+    GetSystemWork();
+    duelist = SysWork_GetDuelistThunk();
+    trigger = StoryEvent_GetTrigger(event);
     Duelist_GetPerson(duelist);
     switch (trigger) {
     case 2:
         Duelist_GetArea(0);
         SysWork_GetPointDistance();
         break;
-    case 6:
-        if (duelist == 0x2f) {
-            event->flags |= 0x10;
+    case STORY_TRIGGER_MEETING:
+        if (duelist == DUELIST_RARE) {
+            event->flags |= STORY_GIVE_CARD;
             break;
         }
         chapter = Story_GetChapter();
         if (Ov000_HasPreDuelScript(chapter, Story_GetPart(), duelist, 1)) {
-            if (gDuelistParams[duelist].kind == 2) {
-                event->flags |= 0x200;
+            if (gDuelistParams[duelist].kind == CHAR_SHADOW) {
+                event->flags |= STORY_SHADOW_DUEL;
             } else {
-                event->flags |= 0x100;
+                event->flags |= STORY_DUEL;
             }
         } else {
-            event->flags |= 0x80;
+            event->flags |= STORY_TALK_ONLY;
         }
         break;
-    case 7:
+    case STORY_TRIGGER_DUEL_END:
         duelist = event->duelist;
-        if (SysWork_GetDuelResult()) {
+        if (SysWork_GetDuelResult() != RESULT_WON) {
             break;
         }
         if (Duelist_IsSpirit(duelist)) {
-            roll = RANDOM();
+            roll = Random_Below(101);
             if (roll < Spirit_GetObtainChance(duelist)) {
-                event->flags |= 0x20;
+                event->flags |= STORY_GIVE_SPIRIT;
             }
         } else if (Duelist_GetUngivenClosetItemMask(duelist)) {
-            roll = RANDOM();
+            roll = Random_Below(101);
             if (roll < Duelist_GetClosetItemChance(duelist)) {
-                event->flags |= 2;
+                event->flags |= STORY_GIVE_CLOSET_ITEM;
             }
         } else if (!Duelist_IsPlaceVisible(duelist) && Duelist_CanRollPlaceReveal(duelist)) {
-            roll = RANDOM();
+            roll = Random_Below(101);
             if (roll < Duelist_GetPlaceRevealChance(duelist)) {
-                event->flags |= 4;
+                event->flags |= STORY_REVEAL_PLACE;
             }
         } else if (Duelist_IsPlaceVisible(duelist)) {
             if (Duelist_GetBaseRecipeChance(duelist) && !Duelist_HasReceivedRecipe(duelist)) {
-                roll = RANDOM();
+                roll = Random_Below(101);
                 if (roll < Duelist_GetRecipeRewardChance(duelist)) {
-                    event->flags |= 8;
+                    event->flags |= STORY_GIVE_RECIPE;
                 }
             } else {
-                roll = RANDOM();
+                roll = Random_Below(101);
                 if (roll < Duelist_GetCardGiftChance(duelist)) {
-                    event->flags |= 0x10;
+                    event->flags |= STORY_GIVE_CARD;
                 }
             }
         }
         break;
-    case 8:
+    case STORY_TRIGGER_SLEEP:
         break;
     }
     return 0;

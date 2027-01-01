@@ -80,13 +80,13 @@ int Ov001_InitLogos(void) {
     Ov000_InitScreens();
     REG_DISPCNT &= ~PLANES_MASK;
     REG_DB_DISPCNT &= ~PLANES_MASK;
-    Ov000_AddBrightPlanes(0, PLANE_BG0);
-    Ov000_AddBrightPlanes(1, PLANE_BG0);
-    Ov000_SetBrightness(0, -16);
-    Ov000_SetBrightness(1, -16);
+    Ov000_AddBrightPlanes(SCREEN_MAIN, PLANE_BG0);
+    Ov000_AddBrightPlanes(SCREEN_SUB, PLANE_BG0);
+    Ov000_SetBrightness(SCREEN_MAIN, -16);
+    Ov000_SetBrightness(SCREEN_SUB, -16);
     Ov000_UpdateScreens();
-    GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, 0);
-    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, 0);
+    GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, 0);
+    GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, 0);
     GX_SetBankForBG(VRAM_A);
     GX_SetBankForOBJ(VRAM_B);
     GX_SetGraphicsMode(1, 0, 0);
@@ -138,8 +138,8 @@ int Ov001_ShowFirstPictures(void) {
     REG_BG0CNT = (REG_BG0CNT & BGCNT_KEEP) | BG_256_COLOURS | BG_TILES(1);
     REG_DB_BG0CNT = (REG_DB_BG0CNT & BGCNT_KEEP) | BG_256_COLOURS | BG_TILES(1);
     Ov001_LoadPictures(gOv001_Logos.pair);
-    Ov000_ShowPlanes(0, PLANE_BG0);
-    Ov000_ShowPlanes(1, PLANE_BG0);
+    Ov000_ShowPlanes(SCREEN_MAIN, PLANE_BG0);
+    Ov000_ShowPlanes(SCREEN_SUB, PLANE_BG0);
     REG_DISPCNT = (REG_DISPCNT & ~SPRITE_MAPPING_MASK) | SPRITE_MAPPING_1D_128K;
     REG_DB_DISPCNT = (REG_DB_DISPCNT & ~SPRITE_MAPPING_MASK) | SPRITE_MAPPING_1D_128K;
     Layer_SetSpriteMapping(LAYER_OBJ, 2);
@@ -161,22 +161,22 @@ int Ov001_UpdateLogos(void) {
         if (timer <= FADE_IN_END) {
             int brightness;
 
-            Ov000_AddBrightPlanes(0, PLANE_BG0);
-            Ov000_AddBrightPlanes(1, PLANE_BG0);
+            Ov000_AddBrightPlanes(SCREEN_MAIN, PLANE_BG0);
+            Ov000_AddBrightPlanes(SCREEN_SUB, PLANE_BG0);
             brightness = timer * 16 / FADE_IN_END - 16;
-            Ov000_SetBrightness(0, brightness);
-            Ov000_SetBrightness(1, brightness);
+            Ov000_SetBrightness(SCREEN_MAIN, brightness);
+            Ov000_SetBrightness(SCREEN_SUB, brightness);
         } else if (timer < FADE_OUT_START) {
             /* The pictures stay. */
         } else if (timer <= FADE_OUT_END) {
             int brightness;
 
-            Ov000_AddBrightPlanes(0, PLANE_BG0);
-            Ov000_AddBrightPlanes(1, PLANE_BG0);
+            Ov000_AddBrightPlanes(SCREEN_MAIN, PLANE_BG0);
+            Ov000_AddBrightPlanes(SCREEN_SUB, PLANE_BG0);
             /* -64 to -80, of which Ov000_SetBrightness keeps six bits: 0 to -16. */
             brightness = -((timer + 60) * 16) / 60;
-            Ov000_SetBrightness(0, brightness);
-            Ov000_SetBrightness(1, brightness);
+            Ov000_SetBrightness(SCREEN_MAIN, brightness);
+            Ov000_SetBrightness(SCREEN_SUB, brightness);
         } else {
             int pair = logos->pair;
 

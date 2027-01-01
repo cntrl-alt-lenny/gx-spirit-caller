@@ -10,16 +10,21 @@
 #include "game/ov002_slot_effects.h"
 #include "game/ov002_slot_stats.h"
 
+/* Runs Main Phase 1, the Battle Phase and Main Phase 2, one step of DUEL.stepState per call.
+ * Returns 1 when the End Phase is next. 0-1: enter Main Phase 1. 2-3: the player's actions, one by
+ * one, or the computer's. 10-11: Main Phase 1 is skipped, ask for Battle or End.
+ * 20: read the chosen phase. 21-22: the Battle Phase, then Main Phase 2 in step 2. 30: leave. */
 int Ov002_RunMainAndBattlePhases(void) {
     int slot;
     int player = DUEL.turnPlayer;
-    int skipMainAndBattle = (DUEL.players[player & 1].slots[PLAYER_EFFECTS].flags >> 24) & 1;
+    int skipTurn =
+            (DUEL.players[player & 1].slots[PLAYER_EFFECTS].flags >> PLAYER_TURN_SKIPPED_BIT) & 1;
     int skipMainOne = Ov002_SlotHasEffect(player, PLAYER_EFFECTS, TIMEATER);
 
     switch (DUEL.stepState) {
     case 0:
         DUEL.endAfterBattle = 0;
-        if (skipMainAndBattle != 0) {
+        if (skipTurn != 0) {
             return 1;
         }
         if (skipMainOne) {

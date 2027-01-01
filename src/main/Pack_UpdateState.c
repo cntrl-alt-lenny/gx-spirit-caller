@@ -22,7 +22,7 @@ void Pack_UpdateState(int pack) {
     switch (gSave.packs[i].state) {
     case PACK_NOT_ON_SALE:
         gSave.packs[i].state = PACK_NEWEST;
-        gSave.packs[i].stock = 50;
+        gSave.packs[i].stock = PACK_FULL_STOCK;
         gSave.packs[i].firstDay = day;
         Pack_DrawRarities(i + 1);
         if (i >= 4) {

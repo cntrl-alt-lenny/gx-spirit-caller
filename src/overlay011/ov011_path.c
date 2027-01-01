@@ -89,13 +89,13 @@ void Ov011_FindPathToArea(int area) {
             position.x = FX(gOv011_RouteSections[index][point].x);
             position.y = FX(gOv011_RouteSections[index][point].y);
             position.z = 0;
-            Ov000_AddPathPoint(map->path, position, 0x1000);
+            Ov000_AddPathPoint(map->path, position, FX(1));
             point += step;
         }
         next++;
         done++;
     }
-    Ov000_FinishPath(map->path, 1);
+    Ov000_FinishPath(map->path, PATH_SMOOTH);
     map->pathLength = Ov011_MeasurePath();
 }
 
@@ -132,9 +132,9 @@ void Ov011_FindPathToPoint(int *point) {
         middle.z = 0;
         middle.x = (start.x + end.x) >> 1;
         middle.y = (start.y + end.y) >> 1;
-        Ov000_AddPathPoint(map->path, start, 0x1000);
-        Ov000_AddPathPoint(map->path, middle, 0x1000);
-        Ov000_AddPathPoint(map->path, end, 0x1000);
+        Ov000_AddPathPoint(map->path, start, FX(1));
+        Ov000_AddPathPoint(map->path, middle, FX(1));
+        Ov000_AddPathPoint(map->path, end, FX(1));
         break;
     default: {
         Vec3 position;
@@ -151,12 +151,12 @@ void Ov011_FindPathToPoint(int *point) {
                 position.y = FX(TILE_CENTRE(position.y));
             }
             position.z = 0;
-            Ov000_AddPathPoint(map->path, position, 0x1000);
+            Ov000_AddPathPoint(map->path, position, FX(1));
         }
         break;
     }
     }
-    Ov000_FinishPath(map->path, 1);
+    Ov000_FinishPath(map->path, PATH_SMOOTH);
     map->pathLength = Ov011_MeasurePath();
 }
 

@@ -23,7 +23,7 @@ int Ov002_IsActivationTimingAllowed(Ov002Effect *effect, Ov002Effect *previous) 
         if (effect->slot >= FIRST_BACK_ROW && effect->slot <= FIELD_SLOT) {
             u32 flags = SLOT(effect->player, effect->slot).flags;
 
-            if (((flags >> 1) | (flags >> 2)) & 1) {
+            if (SLOT_PENDING(flags)) {
                 return 0;
             }
         }

@@ -1,5 +1,5 @@
 #include "game/ov002_effects.h"
-#include "game/ov002_effect_cards.h"
+#include "game/card_ids.h"
 #include "game/ov002_field_counts.h"
 #include "game/ov002_slot_stats.h"
 #include "game/ov002_summon_rules.h"
@@ -28,7 +28,7 @@ int Ov002_CountTributableMonstersOfType(int tributingPlayer, int type) {
                 continue;
             }
             flags = CURSOR_SLOT(row).flags;
-            if (((flags >> 1) | (flags >> 2)) & 1) {
+            if (SLOT_PENDING(flags)) {
                 continue;
             }
             if (player != tributingPlayer && CURSOR_SLOT(row).faceUp == 0) {

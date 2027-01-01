@@ -1,8 +1,6 @@
 #include "game/card_data.h"
 #include "game/ov009_core.h"
 
-/* Card_GetName  its name */
-
 /* The text has tiles 0x168 and up in palette 7, the border tiles 0x15e to 0x166 in palette 8. */
 #define DIALOG_COLUMNS 28
 #define DIALOG_ROWS 8
@@ -23,8 +21,8 @@ int Ov009_LayOutDialog(Dialog *dialog, int type, int text) {
     u16 *map;
 
     MIi_CpuClearFast(0, &gOv009_Dialog, sizeof(Dialog));
-    MIi_CpuClearFast(0, G2S_GetBG0ScrPtr(), 0x400);
-    MIi_CpuClearFast(0, G2S_GetBG1ScrPtr(), 0x400);
+    MIi_CpuClearFast(0, G2S_GetBG0ScrPtr(), MAP_SIZE / 2);
+    MIi_CpuClearFast(0, G2S_GetBG1ScrPtr(), MAP_SIZE / 2);
     dialog->answer = 0;
     dialog->choice = CHOICE_YES;
     dialog->text = text;

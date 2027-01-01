@@ -2,8 +2,6 @@
 #include "game/dwc_search.h"
 #include <nitro/mi.h>
 
-/* DwcMatch_SetWork  sets what DwcMatch_GetWork returns */
-
 #include "game/dwc_match.h"
 
 void DwcMatch_InitWork(void *memory, void *gpConnection, void **socket,

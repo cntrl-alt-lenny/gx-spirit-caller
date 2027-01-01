@@ -12,15 +12,15 @@ int Ov013_StartAcademy(void) {
     REG_BG1CNT = (REG_BG1CNT & ~BGCNT_PRIORITY) | 3;
     REG_DB_BG1CNT = (REG_DB_BG1CNT & ~BGCNT_PRIORITY) | 3;
     Ov013_LoadBackgrounds(0);
-    Ov000_ShowPlanes(1, PLANE_BG1);
+    Ov000_ShowPlanes(SCREEN_SUB, PLANE_BG1);
     Ov000_InitWindow();
     Ov000_HideTimeBar(1);
     Ov000_ShowFinger(1);
     Ov000_SetWindowFlag13(1);
     Ov000_OpenWindow();
-    Ov000_SetNameColour(9);
+    Ov000_SetNameColour(NAME_COLOUR);
     Ov000_RunWindowFree();
-    Ov000_SetMenuPlanes(12);
+    Ov000_SetMenuPlanes(PLANE_BG2 | PLANE_BG3);
     Ov000_SetMenuTiles(0x120);
     Ov000_SetCursorSounds(1);
     REG_BG2CNT &= ~BGCNT_PRIORITY;
@@ -34,14 +34,14 @@ int Ov013_StartAcademy(void) {
     VBlank_SetCallback(Ov013_OnVBlank);
     GX_DispOn();
     REG_DB_DISPCNT |= DISPLAY_ON;
-    Ov000_SetPlace(2);
+    Ov000_SetPlace(STORY_PLACE_ACADEMY);
     if (Ov000_IsScriptDone()) {
-        if (SYSTEM_WORK()->keepMusic) {
-            SYSTEM_WORK()->keepMusic = 0;
+        if (GetSystemWork()->keepMusic) {
+            GetSystemWork()->keepMusic = 0;
         } else {
             Ov000_PlayPlaceMusic();
         }
     }
-    StoryEvent_SetTrigger(3);
+    StoryEvent_SetTrigger(STORY_TRIGGER_ACADEMY);
     return 1;
 }

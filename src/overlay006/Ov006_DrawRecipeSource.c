@@ -3,11 +3,6 @@
 #include "game/system_calls.h"
 #include "game/ov006_core.h"
 
-/*
- * Recipe_GetNumberOfPerson  the number of a recipe, from 1
- * Duelist_GetPerson  one number for all the looks of a duelist
- */
-
 #define DUELISTS 96
 
 /* The duelist who has given the player the sample recipe at the cursor. */
@@ -42,6 +37,7 @@ int Ov006_DrawRecipeSource(RecipePage *page) {
     found = 0;
     recipeNumber = Ov006_GetRecipeNumber(store, kind, first + row);
     for (i = 0; i < DUELISTS; i++) {
+        /* All the duelist numbers of one person share a recipe; its number counts from 1. */
         int number = Recipe_GetNumberOfPerson(Duelist_GetPerson(i)) - 1;
 
         if (number >= 0 && number == recipeNumber) {

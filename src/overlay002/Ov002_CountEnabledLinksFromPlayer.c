@@ -17,7 +17,7 @@ int Ov002_CountEnabledLinksFromPlayer(int player, int slot, int sourceId, int so
             int cardId = Ov002_GetSlotCardId(side, sourceSlot);
             if (sourcePlayer == side) {
                 u32 flags = SLOT(side, sourceSlot).flags;
-                if (((flags >> 6) & 1) == 0 && cardId == sourceId) {
+                if (((flags >> SLOT_EFFECTS_DISABLED_BIT) & 1) == 0 && cardId == sourceId) {
                     count++;
                 }
             }

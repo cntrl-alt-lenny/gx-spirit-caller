@@ -2,10 +2,6 @@
 #include "game/glyph_tiles.h"
 #include "game/display_tables.h"
 
-typedef unsigned int u32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-
 static inline u32 readword(u32 src) {
     u32 shift = (src & 3) * 8;
     const u32 *p = (const u32 *)(src & ~3);
@@ -20,6 +16,7 @@ static inline u32 expand(u8 v) {
     return gTextNibblePixels[high] | (gTextNibblePixels[low] << 16);
 }
 
+/* 0xf in every pixel of x that is 0, 0 in the others: what to keep of the tile. */
 static inline u32 mask(u32 x) {
     x |= (x & 0x77777777) + 0x77777777;
     x = (x & 0x88888888) >> 3;
@@ -27,7 +24,8 @@ static inline u32 mask(u32 x) {
 }
 
 /* Expand each font bit to a four-bit pixel in the selected colour. */
-void Text_BlitOwnGlyph(u32 src, int x, int y, int size, int tilesPerRow, GlyphTile4 *dst, int rowBytes) {
+void Text_BlitOwnGlyph(u32 src, int x, int y, int size, int tilesPerRow, GlyphTile4 *dst,
+                       int rowBytes) {
     int row;
     u32 colour = gTextSettings.drawingShadow ? gTextSettings.shadow : gTextSettings.colour;
     int offset = x & 7;

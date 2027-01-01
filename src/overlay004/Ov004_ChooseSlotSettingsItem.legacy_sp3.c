@@ -9,20 +9,20 @@ void Ov004_ChooseSlotSettingsItem(int selection) {
     }
 
     switch (selection) {
-    case 2:
-    case 3:
+    case SLOT_ITEM_AUTO_ADDRESS:
+    case SLOT_ITEM_AUTO_ADDRESS + 1:
         Ov004_PlaySound(UI_SOUND_DECIDE);
-        Ov004_ChangeAutoAddress(((selection - 2) ^ 1) != 0);
+        Ov004_ChangeAutoAddress(((selection - SLOT_ITEM_AUTO_ADDRESS) ^ 1) != 0);
         return;
-    case 7:
-    case 8:
+    case SLOT_ITEM_AUTO_DNS:
+    case SLOT_ITEM_AUTO_DNS + 1:
         Ov004_PlaySound(UI_SOUND_DECIDE);
-        Ov004_ChangeAutoDns(((selection - 7) ^ 1) != 0);
+        Ov004_ChangeAutoDns(((selection - SLOT_ITEM_AUTO_DNS) ^ 1) != 0);
         return;
     }
 
     gOv004_SlotSettings->outcome = selection;
-    if (selection == 11 || selection == 12) {
+    if (selection == SLOT_ITEM_TOP_BUTTON || selection == SLOT_ITEM_LEFT_BUTTON) {
         Ov004_LightSlotSettingsButton();
         if (!Ov004_AreSlotSettingsValid()) {
             Ov004_PlaySound(UI_SOUND_REFUSED);
@@ -30,12 +30,12 @@ void Ov004_ChooseSlotSettingsItem(int selection) {
             Ov004_SetScreen(Ov004_HandleSlotSettingsDialogAnswer);
             return;
         }
-        if (selection == 11) {
+        if (selection == SLOT_ITEM_TOP_BUTTON) {
             Ov004_PlaySound(UI_SOUND_DECIDE);
         } else {
             Ov004_PlaySound(UI_SOUND_CONFIRM);
         }
-    } else if (selection == 13) {
+    } else if (selection == SLOT_ITEM_RIGHT_BUTTON) {
         Ov004_LightSlotSettingsButton();
         Ov004_PlaySound(UI_SOUND_BACK);
     } else {

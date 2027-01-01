@@ -23,7 +23,10 @@ enum {
     READ_TARGET_REPLY
 };
 
-/* Choose a target or attack directly. Some effects give the choice to the opponent. */
+/* Chooses the target, or a direct attack, one step of DUEL.battleStepState per call; 1 when the
+ * attack is declared. 0: after a change on the field, ask whether to go on. 1: cases without a
+ * choice, then whether to attack directly. CHOOSE_MONSTER and READ_MONSTER_CHOICE: the target.
+ * Some effects give both choices to the opponent; the two READ_..._REPLY steps read the answers. */
 int Ov002_ChooseAttackTarget(int player) {
     int other = 1 - player;
     int state;

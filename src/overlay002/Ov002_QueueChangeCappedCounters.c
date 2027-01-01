@@ -1,5 +1,5 @@
 #include "game/ov002_battle.h"
-#include "game/ov002_effect_cards.h"
+#include "game/card_ids.h"
 #include "game/ov002_counters.h"
 #include "game/ov002_events.h"
 #include "game/ov002_queue.h"
@@ -20,7 +20,7 @@ void Ov002_QueueChangeCappedCounters(int player, int slot, int change) {
         return;
     }
     if (change > 0) {
-        if ((SLOT(player, slot).flags >> 6) & 1) {
+        if ((SLOT(player, slot).flags >> SLOT_EFFECTS_DISABLED_BIT) & 1) {
             return;
         }
         if (count < limit) {

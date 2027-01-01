@@ -1,4 +1,4 @@
-#include "game/ov002_ai_cards.h"
+#include "game/card_ids.h"
 #include "../game/ov002_field_counts.h"
 
 int Ov002_HasFaceUpToonWorld(int arg) {

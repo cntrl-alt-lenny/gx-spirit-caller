@@ -27,12 +27,12 @@ void Ov004_UpdateSettingsMove(UiTask *task, void *arg) {
     }
     Ov004_PollMoveStateChange(&state, &changed);
     switch (state) {
-    case LINK_START:
-    case LINK_START + 1:
-    case LINK_SEARCH:
-    case LINK_SEARCH + 1:
+    case MOVE_LINK_START:
+    case MOVE_LINK_CHANNEL:
+    case MOVE_LINK_OFFER:
+    case MOVE_LINK_SEARCH:
         break;
-    case LINK_FOUND:
+    case MOVE_LINK_FOUND:
         if (!changed) {
             return;
         }
@@ -44,7 +44,7 @@ void Ov004_UpdateSettingsMove(UiTask *task, void *arg) {
         }
         gOv004_SettingsMove->callback(MOVE_FOUND);
         break;
-    case LINK_LEFT:
+    case MOVE_LINK_LEFT:
         if (!changed) {
             return;
         }
@@ -54,8 +54,8 @@ void Ov004_UpdateSettingsMove(UiTask *task, void *arg) {
         }
         gOv004_SettingsMove->callback(MOVE_LEFT);
         break;
-    case LINK_STOPPED:
-    case LINK_BROKEN_OFF:
+    case MOVE_LINK_STOPPED:
+    case MOVE_LINK_BROKEN_OFF:
         if (!changed) {
             return;
         }
@@ -65,8 +65,8 @@ void Ov004_UpdateSettingsMove(UiTask *task, void *arg) {
         }
         gOv004_SettingsMove->callback(MOVE_BROKEN_OFF);
         break;
-    case LINK_ENDED:
-    case LINK_FAILED:
+    case MOVE_LINK_ENDED:
+    case MOVE_LINK_FAILED:
         if (!changed) {
             return;
         }
@@ -76,7 +76,7 @@ void Ov004_UpdateSettingsMove(UiTask *task, void *arg) {
         }
         gOv004_SettingsMove->callback(MOVE_FAILED);
         break;
-    case LINK_DONE:
+    case MOVE_LINK_DONE:
         if (!changed) {
             return;
         }
@@ -86,7 +86,7 @@ void Ov004_UpdateSettingsMove(UiTask *task, void *arg) {
         }
         gOv004_SettingsMove->callback(MOVE_DONE);
         break;
-    case LINK_CLOSED:
+    case MOVE_LINK_CLOSED:
         Ov004_RemoveTask(UI_TASKS_FRAME, task);
         Ov004_FreeAndClear(&gOv004_SettingsMove);
         break;

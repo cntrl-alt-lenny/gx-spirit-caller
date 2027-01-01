@@ -2,8 +2,6 @@
 #include <nitro/pxi.h>
 #include <nitro/swi.h>
 
-#define PXI_TAG_NVRAM 4
-
 extern int DwcBackup_RunFifoTransaction(unsigned int state, unsigned int address,
                                         unsigned int size, unsigned int buffer);
 

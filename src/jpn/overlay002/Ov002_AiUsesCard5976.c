@@ -1,5 +1,5 @@
 #include "../game/ov002_ai.h"
-#include "game/ov002_decision_cards.h"
+#include "game/card_ids.h"
 
 int Ov002_AiUsesCard5976(Ov002Effect *effect) {
     int player = effect->player & 1;

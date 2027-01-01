@@ -1,5 +1,4 @@
 #include "../game/ov002_field.h"
-#include "game/ov002_ai_cards.h"
 #include "game/card_ids.h"
 #include "../game/card_data.h"
 #include "../game/ov002_queue.h"

@@ -3,8 +3,6 @@
 #include "game/save_io.h"
 #include "game/ov000_story.h"
 
-/* Save_Write  writes; 1: without an error */
-
 /* The read error handler has no return value. */
 extern void Scene_SetFunction(void (*scene)(void));
 

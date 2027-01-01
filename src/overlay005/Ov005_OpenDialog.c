@@ -19,8 +19,8 @@ int Ov005_OpenDialog(Dialog *dialog, int flags, char *text) {
     u16 *map;
 
     MIi_CpuClearFast(0, &gOv005_Dialog, sizeof(Dialog));
-    MIi_CpuClearFast(0, G2S_GetBG0ScrPtr(), 0x400);
-    MIi_CpuClearFast(0, G2S_GetBG1ScrPtr(), 0x400);
+    MIi_CpuClearFast(0, G2S_GetBG0ScrPtr(), MAP_SIZE / 2);
+    MIi_CpuClearFast(0, G2S_GetBG1ScrPtr(), MAP_SIZE / 2);
     tiles = (int)Vram_GetSubBg0TileBase() + 0x640;
     MIi_CpuClearFast(0, TEXT_TILES, TEXT_COLUMNS * TEXT_ROWS * TILE_SIZE);
     Text_InitArea(&gTextState, TEXT_COLUMNS, TEXT_ROWS);

@@ -159,6 +159,9 @@ enum {
     GP_FIELD_I1 = 0x71e
 };
 
+/* The values of GP_FIELD_SEX. */
+enum { GP_SEX_MALE = 0x500, GP_SEX_FEMALE = 0x501, GP_SEX_UNKNOWN = 0x502 };
+
 /* GpConnection.callbacks */
 enum {
     GP_CALLBACK_ERROR,

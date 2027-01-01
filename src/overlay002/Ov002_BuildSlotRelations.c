@@ -24,7 +24,7 @@ void Ov002_BuildSlotRelations(int player, int slot, u16 out[2][FIELD_SLOT + 1]) 
     if (slot < FIRST_BACK_ROW && Ov002_IsSlotProhibited(player, slot) != 0) {
         out[player][slot] = 7;
     } else if (SLOT(player, slot).active != 0) {
-        if ((SLOT(player, slot).flags >> 6) & 1) {
+        if ((SLOT(player, slot).flags >> SLOT_EFFECTS_DISABLED_BIT) & 1) {
             out[player][slot] = 7;
         }
     } else if (player == DUEL_INFO.localPlayer && slot >= FIRST_BACK_ROW &&

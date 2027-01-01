@@ -22,7 +22,7 @@ char *GameText_Get(int id) {
         FS_InitFile(&file);
         LocalizedFile_Open(&file, gGameTextIndexPath);
         FS_SeekFile(&file, offset, 0);
-        DC_FlushRange(gTextReadBuffer, 0x400);
+        DC_FlushRange(gTextReadBuffer, sizeof(gTextReadBuffer));
         File_Read(&file, gTextReadBuffer, 2 * sizeof(int));
         FS_CloseFile(&file);
 
@@ -31,7 +31,7 @@ char *GameText_Get(int id) {
         FS_InitFile(&file);
         LocalizedFile_Open(&file, gGameTextPath);
         FS_SeekFile(&file, offset, 0);
-        DC_FlushRange(gTextReadBuffer, 0x400);
+        DC_FlushRange(gTextReadBuffer, sizeof(gTextReadBuffer));
         File_Read(&file, gTextReadBuffer, size);
         FS_CloseFile(&file);
         return (char *)gTextReadBuffer;

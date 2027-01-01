@@ -1,14 +1,9 @@
-#include "game/ov002_decision_cards.h"
-#include "game/ov002_effect_cards.h"
+#include "game/card_ids.h"
 #include "game/ov002_chain.h"
 #include "game/ov002_effects.h"
 #include "game/card_data.h"
 #include "game/ov002_field_counts.h"
 #include "game/ov002_slot_stats.h"
-
-enum {
-    OWNERS_SEAL = 0x1857
-};
 
 extern u32 Card_GetType(int id);
 extern int Card_GetFlipKind(int id);
@@ -17,6 +12,7 @@ extern int Card_GetFlipKind(int id);
  * unless an effect on the slot names a player; the last one counts.
  * With keptOnly, only effects of kind 5 count, not links to other cards nor effects of kind 1. */
 int Ov002_GetSlotController(int player, int slot, int keptOnly) {
+    /* Byte offsets, not indexes: the matching build needs them. */
     int playerOffset = PLAYER_OFFSET(player);
     int slotOffset = SLOT_OFFSET(slot);
     int controller = ((Ov002CardWord *)((char *)&DUEL + playerOffset + 0x30 + slotOffset))->player;
@@ -29,7 +25,6 @@ int Ov002_GetSlotController(int player, int slot, int keptOnly) {
     if (Ov002_CountActiveCardsExceptSides(0x1632, player, immunity)) {
         return controller;
     }
-    /* Keep the byte offset for flags and chain to match the indexed load. */
     controller ^= FLAGS(playerOffset, slot) & 1;
     index = CHAIN(playerOffset, slot);
     while (index) {
@@ -108,7 +103,7 @@ int Ov002_GetSlotController(int player, int slot, int keptOnly) {
             source = ROW_BYTES(sourcePlayer);
             if (((Ov002CardWord *)(source + 0x30 + slotOffset))->id &&
                     CURSOR_SLOT(source + slotOffset).faceUp &&
-                    !((CURSOR_SLOT(source + slotOffset).flags >> 6) & 1)) {
+                    !((CURSOR_SLOT(source + slotOffset).flags >> SLOT_EFFECTS_DISABLED_BIT) & 1)) {
                 if ((immunity & ((player != sourcePlayer) + 1)) > 0) {
                     if (Card_GetType(((Ov002CardWord *)(source + 0x30 + slotOffset))->id) !=
                             CARD_TYPE_TRAP) {
@@ -142,7 +137,7 @@ int Ov002_GetSlotController(int player, int slot, int keptOnly) {
             sourcePlayer = effectId & 0xff;
             sourceSlot = (u8)((u16)effectId >> 8);
             if (SLOT(sourcePlayer, sourceSlot).card.id && SLOT(sourcePlayer, sourceSlot).faceUp &&
-                    !((SLOT(sourcePlayer, sourceSlot).flags >> 6) & 1)) {
+                    !((SLOT(sourcePlayer, sourceSlot).flags >> SLOT_EFFECTS_DISABLED_BIT) & 1)) {
                 switch (Ov002_GetSlotCardId(sourcePlayer, sourceSlot)) {
                 case 0x18bf:
                 case 0x18c0:

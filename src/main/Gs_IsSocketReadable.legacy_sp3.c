@@ -1,5 +1,4 @@
-/* Gs_IsSocketReadable: out-param sibling of Gs_IsSocketWritable (out is the 2nd arg). legacy_sp3
- * tier (1.2/sp4). */
+/* 1 if the socket has data to read. */
 #include "game/gs_sockets.h"
 #include "game/server_browser.h"
 

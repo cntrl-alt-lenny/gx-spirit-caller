@@ -1,5 +1,4 @@
-/* DwcMatch_RequestCancellation: r = DwcMatch_CanCancelMatch(); if !r return 0; DwcMatch_CancelMatch(); return 1.
- * legacy_sp3 tier (1.2/sp4). */
+/* Cancels the matching if it can still be cancelled. 1 if so. */
 #include "game/dwc_match.h"
 #include "game/dwc_peers.h"
 

@@ -6,6 +6,13 @@
 
 /* Set up NAT negotiation and handle its replies. */
 
+/* Results for the `completed` callback of a negotiation. */
+enum {
+    NAT_RESULT_CONNECTED = 0,
+    NAT_RESULT_NO_PEER = 1,  /* the other player did not come in time */
+    NAT_RESULT_NO_ANSWER = 2 /* too many packets without an answer */
+};
+
 extern void GsNat_AcknowledgeResult(GsNatNegotiation *negotiation, SocketAddress *from);
 extern unsigned int GsNat_ChooseLocalAddress(void);
 extern void GsNat_CloseEntrySocket(void *item);

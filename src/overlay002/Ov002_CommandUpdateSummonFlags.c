@@ -62,7 +62,7 @@ void Ov002_CommandUpdateSummonFlags(void) {
             Ov002_AddToDuelRecord(0x18, 1);
         }
     }
-    Ov002_WriteSlotFlag(player, slot, 2, 0);
+    Ov002_WriteSlotFlag(player, slot, SLOT_SUMMON_PENDING_BIT, 0);
     Ov002_StartScreenCommand(0x24, 0, 0, 0);
     COMMAND_QUEUE.active = 0;
 }

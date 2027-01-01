@@ -1,4 +1,4 @@
-/* SOCLi_FreeCommandPacket: if a0, OS_SendMessage(&tbl, a0, 0). Legacy 1.2/sp2p3. */
+/* Gives a command packet back to the free ones. */
 #include <nitro/os_sync.h>
 
 #include "game/sockets.h"

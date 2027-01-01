@@ -2,13 +2,9 @@
 #include "game/ov002_display_commands.h"
 #include "game/ov002_queue.h"
 
-/* Ov002_ResolveTheEyeOfTruth: 2-helper sequence; return 0.
- *
- *   helper1(1-bit0, 1); helper2(60); return 0
- */
-
-int Ov002_ResolveTheEyeOfTruth(Ov002Effect *self) {
-    Ov002_QueueSetHandOpen(1 - self->player, 1);
+/* Opens the other player's hand and leaves 60 frames to look at it. */
+int Ov002_ResolveTheEyeOfTruth(Ov002Effect *effect) {
+    Ov002_QueueSetHandOpen(1 - effect->player, 1);
     Ov002_QueueWait(60);
     return 0;
 }

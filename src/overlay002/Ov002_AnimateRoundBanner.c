@@ -35,11 +35,10 @@ void Ov002_AnimateRoundBanner(Ov002Banner *banner) {
         }
         MTX_ScaleApply22(m.m, m.m, scale, scale);
         G2x_SetBGyAffine_((u32)gOv002_MainBg2Transform, &m, 128, 20, 0, -56);
-        G2x_SetBlendAlpha_((volatile unsigned short *)0x04000050, 4, 63, frame, left);
+        G2x_SetBlendAlpha_(&REG_BLDCNT, 4, 63, frame, left);
         {
-            u32 bits = (*(volatile u32 *)0x04000000 & 0x1f00) >> 8;
-            *(volatile u32 *)0x04000000 = (*(volatile u32 *)0x04000000 & ~0x1f00) | ((bits | 4) <<
-                    8);
+            u32 bits = (REG_DISPCNT & 0x1f00) >> 8;
+            REG_DISPCNT = (REG_DISPCNT & ~0x1f00) | ((bits | 4) << 8);
         }
         if (banner->timer > 16) {
             banner->step++;
@@ -48,7 +47,7 @@ void Ov002_AnimateRoundBanner(Ov002Banner *banner) {
         break;
     case 1:
         frame = banner->timer++;
-        G2x_SetPlaneBrightness((volatile u16 *)0x04000050, 4, 16 - (frame % 8) * 2);
+        G2x_SetPlaneBrightness(&REG_BLDCNT, 4, 16 - (frame % 8) * 2);
         if (banner->timer >= 16) {
             banner->step++;
             banner->timer = 0;
@@ -60,11 +59,10 @@ void Ov002_AnimateRoundBanner(Ov002Banner *banner) {
         scale = 0x1000 - left * 3072 / 16;
         MTX_SetScale22_((int *)&m, scale, scale);
         G2x_SetBGyAffine_((u32)gOv002_MainBg3Transform, &m, 128, 20, 0, -96);
-        G2x_SetBlendAlpha_((volatile unsigned short *)0x04000050, 8, 63, frame, left);
+        G2x_SetBlendAlpha_(&REG_BLDCNT, 8, 63, frame, left);
         {
-            u32 bits = (*(volatile u32 *)0x04000000 & 0x1f00) >> 8;
-            *(volatile u32 *)0x04000000 = (*(volatile u32 *)0x04000000 & ~0x1f00) | ((bits | 8) <<
-                    8);
+            u32 bits = (REG_DISPCNT & 0x1f00) >> 8;
+            REG_DISPCNT = (REG_DISPCNT & ~0x1f00) | ((bits | 8) << 8);
         }
         if (banner->timer >= 16) {
             banner->step++;
@@ -73,7 +71,7 @@ void Ov002_AnimateRoundBanner(Ov002Banner *banner) {
         break;
     case 3:
         frame = banner->timer++;
-        G2x_SetPlaneBrightness((volatile u16 *)0x04000050, 8, 16 - (frame % 8) * 2);
+        G2x_SetPlaneBrightness(&REG_BLDCNT, 8, 16 - (frame % 8) * 2);
         if (banner->timer >= 16) {
             banner->step++;
             banner->timer = 0;

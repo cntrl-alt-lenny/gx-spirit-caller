@@ -15,7 +15,7 @@ int Ov002_AiChooseEventReply(int player, Ov002Effect *previous) {
         case 18:
         case 19:
             rule.test = Ov002_AiTestAttackDeclarationReply;
-            for (i = 0; i < 61; i++) {
+            for (i = 0; i < AI_ATTACK_REPLY_CARDS; i++) {
                 rule.cardId = gOv002_AiAttackReplyCardIds[i];
                 if (Ov002_AiTryReplyCard(player, &rule, previous)) {
                     return 1;
@@ -24,7 +24,7 @@ int Ov002_AiChooseEventReply(int player, Ov002Effect *previous) {
             break;
         case 20:
             rule.test = Ov002_AiTestDamageStepReply;
-            for (i = 0; i < 23; i++) {
+            for (i = 0; i < AI_DAMAGE_STEP_REPLY_CARDS; i++) {
                 rule.cardId = gOv002_AiDamageStepReplyCards[i];
                 if (Ov002_AiTryReplyCard(player, &rule, previous)) {
                     return 1;
@@ -34,7 +34,7 @@ int Ov002_AiChooseEventReply(int player, Ov002Effect *previous) {
         }
     }
     entry = (const Ov002AiRule *)gOv002_AiEventReplyCards;
-    for (i = 0; i < 202; i++, entry++) {
+    for (i = 0; i < AI_EVENT_REPLY_CARDS; i++, entry++) {
         if (Ov002_AiTryReplyCard(player, entry, previous)) {
             return 1;
         }

@@ -11,8 +11,8 @@ void Sound_InitEntry(SoundEntry *entry, int id, int index) {
     entry->id = id;
     entry->requestedIndex = index;
     state = SOUND_STARTING;
-    if (entry->state & SOUND_WAITING) {
-        state |= entry->state & ~SOUND_WAITING;
+    if (entry->flags & SOUND_WAITING) {
+        state |= entry->flags & ~SOUND_WAITING;
     } else {
         entry->link = 0;
     }
@@ -22,16 +22,16 @@ void Sound_InitEntry(SoundEntry *entry, int id, int index) {
     entry->fadeFrames = 0;
     entry->pitch = 0;
     entry->speed = 0;
-    entry->pan = entry->appliedPan = 64;
+    entry->pan = entry->appliedPan = SOUND_PAN_CENTRE;
     Sound_SetFaderValue(&entry->pitchRamp, 0);
     entry->trackParam25 = 0;
     entry->trackParam26 = 0;
-    entry->volume = entry->volumeScale = entry->pauseVolume = 127;
+    entry->volume = entry->volumeScale = entry->pauseVolume = SOUND_VOLUME_MAX;
     entry->vowData = 0;
     entry->vowElapsed = 0;
     entry->vowValue = 0;
     entry->vowPos = 1;
     entry->holdFrames = 0;
     entry->isWatched = 0;
-    entry->state = state;
+    entry->flags = state;
 }

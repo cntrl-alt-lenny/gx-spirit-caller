@@ -1,11 +1,4 @@
-/* GsNat_RemoveNegotiation: linear search; for i in [0,count) compare key against
- * DArray_GetItem(g,i); on match tail-call DArray_RemoveSlot(g,i). count via
- * DArray_GetCount(g); guard count<=0.
- *
- *   n=DArray_GetCount(*g); if(n<=0) return;
- *   for(i=0;;){ if(key==DArray_GetItem(*g,i)) { DArray_RemoveSlot(*g,i); return; }
- *              if(++i>=DArray_GetCount(*g)) return; }
- */
+/* Takes a negotiation out of the list of those that run. `key` is its address. */
 
 #include "game/nat_data.h"
 #include "game/buddy_profiles.h"

@@ -1,5 +1,5 @@
 #include "../game/ov002_effect_steps.h"
-#include "game/ov002_extra_cards.h"
+#include "game/card_ids.h"
 #include "../game/ov002_counters.h"
 #include "../game/ov002_queue.h"
 

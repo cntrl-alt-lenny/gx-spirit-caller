@@ -6,7 +6,7 @@ int Ov002_AiTryBattleCards(int player, int willAttack) {
     unsigned int i;
     const Ov002AiRule *rule;
 
-    for (i = 0, rule = (const Ov002AiRule *)gOv002_AiBattleCards; i < 4; i++, rule++) {
+    for (i = 0, rule = (const Ov002AiRule *)gOv002_AiBattleCards; i < AI_BATTLE_CARDS; i++, rule++) {
         if (Ov002_AiTryActivateCard(player, rule)) {
             return 1;
         }
@@ -17,7 +17,8 @@ int Ov002_AiTryBattleCards(int player, int willAttack) {
     {
         const Ov002AiRule *secondRule;
         unsigned int j;
-        for (j = 0, secondRule = (const Ov002AiRule *)gOv002_AiNoAttackCardRules; j < 5; j++, secondRule++) {
+        for (j = 0, secondRule = (const Ov002AiRule *)gOv002_AiNoAttackCardRules;
+                j < AI_NO_ATTACK_CARD_RULES; j++, secondRule++) {
             if (Ov002_AiTryActivateCard(player, secondRule)) {
                 return 1;
             }

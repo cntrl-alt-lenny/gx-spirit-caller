@@ -13,7 +13,7 @@ int Save_Read(void) {
 
     if (Save_Exists() && CARD_IsEnabled()) {
         lock = OS_GetLockID();
-        if (lock != -3) {
+        if (lock != NO_LOCK_ID) {
             Cartridge_LockBackup((u16)lock);
             for (i = 0; i < SAVE_SLOTS && SAVE_STATE.error == 0; i++) {
                 slot = (SAVE_STATE.slot - i + SAVE_SLOTS) % SAVE_SLOTS;
@@ -34,6 +34,8 @@ int Save_Read(void) {
                                 MIi_CpuCopy16(buffer, &gSave, header.length);
                             }
                         } else {
+                            /* A compressed block: its first word holds the unpacked size above
+                             * the low byte. */
                             if ((*buffer >> 8) == SAVE_BYTES &&
                                 header.checksum == Save_GetChecksum(buffer, header.length)) {
                                 MI_UncompressLZ8(buffer, &gSave);

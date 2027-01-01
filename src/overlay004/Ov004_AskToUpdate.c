@@ -11,7 +11,7 @@ int Ov004_AskToUpdate(WifiTask *task) {
     if (flag) {
         return flag;
     }
-    if (CHOICE_NO - gOv004_Dialog.choice != 0) {
+    if (CHOICE_NO - gOv004_Dialog.choice) {     /* not CHOICE_NO; a comparison does not match */
         SetState(task, WIFI_FRIEND_CODE_CHANGES);
         return 0;
     }

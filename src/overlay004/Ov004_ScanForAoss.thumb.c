@@ -30,11 +30,12 @@ int Ov004_ScanForAoss(AossScanList **out) {
     buffer = desc;
     if (Ov004_StartAossWcmScan(0, 0, 0, 0x30bffe) != 0) {
         OS_CreateAlarm(&alarm);
-        OS_SetAlarm(&alarm, MS_TO_TICKS(8000), Ov004_PostAossAlarm, (void *)19);
+        OS_SetAlarm(&alarm, MS_TO_TICKS(8000), Ov004_PostAossAlarm,
+                    (void *)DRIVER_MESSAGE_SCAN_ALARM);
         do {
             OS_ReceiveMessage(&gOv004_AossMessageQueue, &message, 1);
             switch ((u32)message) {
-            case 19:
+            case DRIVER_MESSAGE_SCAN_ALARM:
                 if (!ending) {
                     if (tries != 0) {
                         count = Ov004_CopyAossScan(desc, 0x40);
@@ -45,7 +46,7 @@ int Ov004_ScanForAoss(AossScanList **out) {
                     ending = 1;
                 }
                 break;
-            case 5:
+            case DRIVER_MESSAGE_FOUND:
                 if (!ending) {
                     if (tries < 8) {
                         tries++;
@@ -58,16 +59,16 @@ int Ov004_ScanForAoss(AossScanList **out) {
                     }
                 }
                 break;
-            case 10:
+            case DRIVER_MESSAGE_SCAN_ENDED:
                 running = 0;
                 result = 0;
                 break;
-            case 4:
-            case 8:
-            case 18:
+            case DRIVER_MESSAGE_SCAN_ROUND:
+            case DRIVER_MESSAGE_SCAN_STARTED:
+            case DRIVER_MESSAGE_JOIN_ALARM:
                 break;
-            case 12:
-            case 13:
+            case DRIVER_MESSAGE_JOINED:
+            case DRIVER_MESSAGE_JOIN_FAILED:
             default:
                 goto cancelScanAlarm;
             }

@@ -1,15 +1,43 @@
 #include "game/ov002_duel_info.h"
 #include "game/ov002_values.h"
 #include "game/ov002_turn.h"
-#include "game/ov002_extra_cards.h"
+#include "game/card_ids.h"
 #include "game/card_data.h"
 #include "game/ov002_records.h"
+#include "game/ov002_result.h"
 #include "game/ov002_rewards.h"
 
+/* Numbers of bonuses. Those left out have no name that the code proves. */
 enum {
-    BONUS_NO_MONSTERS = 102, BONUS_OPPONENT_FORBIDDEN_CARD, BONUS_UNLIMITED_CARDS,
-    BONUS_NO_DUPLICATES, BONUS_ONE_TYPE, BONUS_ONE_ATTRIBUTE, BONUS_ALL_LEVELS,
-    BONUS_LEVEL_ONE, BONUS_NO_EFFECT_MONSTERS
+    BONUS_TURNS = 1,
+    BONUS_LINKED = 5,
+    BONUS_EGYPTIAN_GOD = 8,             /* TURN.lethalCard is one of the three */
+    BONUS_SACRED_BEAST,
+    BONUS_EXODIA,
+    BONUS_DESTINY_BOARD,
+    BONUS_FAILED_DRAW,
+    BONUS_FINAL_COUNTDOWN,
+    BONUS_LAST_TURN,
+    BONUS_SKULL_SERVANT = 16,
+    BONUS_MATCH_WIN,
+    BONUS_SPARKS,
+    BONUS_FEW_TURNS,
+    BONUS_LOW_LIFE_POINTS = 22,         /* 101 to 1000 */
+    BONUS_LOWEST_LIFE_POINTS,           /* 100 or less */
+    BONUS_573_LIFE_POINTS = 26,         /* 573 or 5730 */
+    BONUS_SMALL_DECK,                   /* 1 to 5 cards left */
+    BONUS_EMPTY_DECK,
+    FIRST_CARD_BONUS = 58,              /* one for each of gOv002_DuelBonusCardIds */
+    LAST_CARD_BONUS = 101,
+    BONUS_NO_MONSTERS,
+    BONUS_OPPONENT_FORBIDDEN_CARD,
+    BONUS_UNLIMITED_CARDS,
+    BONUS_NO_DUPLICATES,
+    BONUS_ONE_TYPE,
+    BONUS_ONE_ATTRIBUTE,
+    BONUS_ALL_LEVELS,
+    BONUS_LEVEL_ONE,
+    BONUS_NO_EFFECT_MONSTERS
 };
 
 extern int Duel_IsShadowDuel(void);
@@ -24,16 +52,18 @@ extern int Card_IsEffectMonster(int id);
 #define LOCAL_DECK DUEL_INFO.startingDecks[DUEL_INFO.localPlayer]
 #define OPPOSING_DECK DUEL_INFO.startingDecks[DUEL_INFO.localPlayer ^ 1]
 
+/* How often the local player earned a bonus in this duel; 0 or 1 for most. `bonus` is the index into
+ * gOv002_DuelBonuses, which holds the points for each. */
 int Ov002_GetDuelBonusCount(int bonus) {
     switch (bonus) {
-    case 1:
+    case BONUS_TURNS:
         return TURN.winner == 1 ? 0 : (int)TURN.turnCount + 1;
     case 4:
         if (Duel_IsShadowDuel() && TURN.linked == 0 && TURN.winner != 2) {
             return 1;
         }
         return 0;
-    case 5:
+    case BONUS_LINKED:
         return TURN.linked;
     case 3: {
         int result = 0;
@@ -49,40 +79,40 @@ int Ov002_GetDuelBonusCount(int bonus) {
         }
         return result;
     }
-    case 8:
+    case BONUS_EGYPTIAN_GOD:
         if (TURN.lethalCard != OBELISK_THE_TORMENTOR && TURN.lethalCard != SLIFER_THE_SKY_DRAGON &&
                 TURN.lethalCard != THE_WINGED_DRAGON_OF_RA) {
             break;
         }
         return 1;
-    case 9:
+    case BONUS_SACRED_BEAST:
         if (TURN.lethalCard != URIA_LORD_OF_SEARING_FLAMES &&
                 TURN.lethalCard != HAMON_LORD_OF_STRIKING_THUNDER &&
                 TURN.lethalCard != RAVIEL_LORD_OF_PHANTASMS) {
             break;
         }
         return 1;
-    case 10:
-        return DUEL_INFO.result == 3;
-    case 11:
-        return DUEL_INFO.result == 4;
-    case 12:
+    case BONUS_EXODIA:
+        return DUEL_INFO.result == RESULT_EXODIA;
+    case BONUS_DESTINY_BOARD:
+        return DUEL_INFO.result == RESULT_DESTINY_BOARD;
+    case BONUS_FAILED_DRAW:
         return DUEL.players[(DUEL_INFO.localPlayer ^ 1) & 1].failedDraw;
-    case 13:
-        return DUEL_INFO.result == 7;
-    case 14:
-        return DUEL_INFO.result == 6;
+    case BONUS_FINAL_COUNTDOWN:
+        return DUEL_INFO.result == RESULT_FINAL_COUNTDOWN;
+    case BONUS_LAST_TURN:
+        return DUEL_INFO.result == RESULT_LAST_TURN;
     case 15:
         return DUEL_INFO.result == 5;
-    case 16:
+    case BONUS_SKULL_SERVANT:
         return TURN.lethalCard == SKULL_SERVANT;
-    case 17:
-        return DUEL_INFO.result == 8;
-    case 18:
+    case BONUS_MATCH_WIN:
+        return DUEL_INFO.result == RESULT_MATCH_WIN;
+    case BONUS_SPARKS:
         return TURN.lethalCard == SPARKS;
-    case 19:
+    case BONUS_FEW_TURNS:
         return (u32)((int)TURN.turnCount + 1) <= 5;
-    case 22: {
+    case BONUS_LOW_LIFE_POINTS: {
         int lifePoints = DUEL.players[DUEL_INFO.localPlayer & 1].lifePoints;
         int r = 0;
         if (lifePoints > 1000) {
@@ -93,16 +123,16 @@ int Ov002_GetDuelBonusCount(int bonus) {
         }
         return r;
     }
-    case 23:
+    case BONUS_LOWEST_LIFE_POINTS:
         return DUEL.players[DUEL_INFO.localPlayer & 1].lifePoints <= 100;
     case 24:
-        if (DUEL_INFO.result >= 9) {
+        if (DUEL_INFO.result >= RESULT_TIME_UP) {
             return 0;
         }
         return !Ov002_GetDuelRecord(0x36);
     case 25:
         return Ov002_GetDuelRecord(0x13) >= 20000;
-    case 27: {
+    case BONUS_SMALL_DECK: {
         u32 deckCount = DUEL.players[DUEL_INFO.localPlayer & 1].deckCount;
         int r = 0;
         if (deckCount > 5) {
@@ -113,7 +143,7 @@ int Ov002_GetDuelBonusCount(int bonus) {
         }
         return r;
     }
-    case 28:
+    case BONUS_EMPTY_DECK:
         return DUEL.players[DUEL_INFO.localPlayer & 1].deckCount == 0;
     case 29:
         if (Ov002_GetDuelRecord(0x1f) >= 50) {
@@ -178,7 +208,7 @@ int Ov002_GetDuelBonusCount(int bonus) {
     case 54:
         return Ov002_GetDuelRecord(0x32);
     case 21:
-        if (DUEL_INFO.result >= 9) {
+        if (DUEL_INFO.result >= RESULT_TIME_UP) {
             return 0;
         }
         return TURN.turnPlayer != DUEL_INFO.localPlayer;
@@ -382,7 +412,7 @@ int Ov002_GetDuelBonusCount(int bonus) {
         }
         return 1;
     }
-    case 26: {
+    case BONUS_573_LIFE_POINTS: {
         int lifePoints = DUEL.players[DUEL_INFO.localPlayer & 1].lifePoints;
         int result = 1;
         if (lifePoints != 5730 && lifePoints != 573) {
@@ -393,8 +423,8 @@ int Ov002_GetDuelBonusCount(int bonus) {
     case 88:
         return Ov002_GetDuelRecord(0x3e);
     }
-    if (bonus >= 0x3a && bonus <= 0x65) {
-        return Ov002_IsDuelBonusCardKnown(gOv002_DuelBonusCardIds[bonus - 0x3a]);
+    if (bonus >= FIRST_CARD_BONUS && bonus <= LAST_CARD_BONUS) {
+        return Ov002_IsDuelBonusCardKnown(gOv002_DuelBonusCardIds[bonus - FIRST_CARD_BONUS]);
     }
     return 0;
 }

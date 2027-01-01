@@ -1,8 +1,6 @@
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_summon_rules.h"
 
-/* Ov002_CanSpecialSummonCard  Can the player Special Summon this card? */
-
 enum { TYPE_INSECT = 10 };
 
 extern unsigned int Card_GetType(int id);

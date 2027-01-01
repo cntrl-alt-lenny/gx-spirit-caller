@@ -1,11 +1,9 @@
 #include "game/ov002_effect.h"
 #include "game/ov002_counters.h"
 
-/* Ov002_CanActivateWithSpellCounters: int n = helper(bit0, fld5); self->targets[2] = n; return n >
- * 0. */
-
-int Ov002_CanActivateWithSpellCounters(Ov002Effect *self) {
-    int n = Ov002_GetSlotSpellCounterCount(self->player, self->slot);
-    self->targets[2] = (unsigned short)n;
-    return n > 0;
+/* Stores the number of Spell Counters on the card in targets[2]; needs at least one. */
+int Ov002_CanActivateWithSpellCounters(Ov002Effect *effect) {
+    int counters = Ov002_GetSlotSpellCounterCount(effect->player, effect->slot);
+    effect->targets[2] = (unsigned short)counters;
+    return counters > 0;
 }

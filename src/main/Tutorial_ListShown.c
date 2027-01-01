@@ -53,7 +53,7 @@ void Tutorial_ListShown(u32 *shown, u32 *read) {
         }
         if (item->children == 0) {
             if (condition >= FIRST_CARD) {
-                if (Card_HasMark(condition, 0) != 0) {
+                if (Card_HasMark(condition, CARD_MARK_OBTAINED) != 0) {
                     ready = 1;
                 }
             } else {

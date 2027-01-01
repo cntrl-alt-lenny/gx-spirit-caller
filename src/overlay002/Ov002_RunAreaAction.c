@@ -12,7 +12,7 @@ void Ov002_RunAreaAction(int player, int area, int cardId, int copy) {
         Ov002_TriggerDestinyHeroDiamondDudeEffect(player, cardId, copy);
         return;
     }
-    for (i = 0; i < 27; i++) {
+    for (i = 0; i < AREA_ACTIONS; i++) {
         if (cardId == gOv002_AreaActions[i].card) {
             if (gOv002_AreaActions[i].run(player, cardId, copy) != 0) {
                 return;

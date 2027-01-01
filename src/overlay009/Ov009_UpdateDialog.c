@@ -1,12 +1,9 @@
 #include "game/card_properties.h"
 #include "game/ov009_core.h"
 
-/*
- * Card_Give  adds cards to those of the player
- * Card_SetPasswordMark  sets bit 6 of the card in the saved game
- */
-
 enum { TITLE_CARDS_BOUGHT = 2, TITLE_MONEY_SPENT };
+#define CARDS_FOR_TITLE 10
+#define POINTS_FOR_TITLE 10000
 
 #define SLIDE_OFFSET(dialog, distance) \
     SCROLL_Y((dialog)->height - (distance) * (dialog)->slide / DIALOG_SLIDE_FRAMES)
@@ -18,12 +15,12 @@ static inline void buyCard(void) {
     Card_SetPasswordMark(Ov009_GetDisplayCard(&gOv009_Display), 1);
     u16 *bought = &gSave.passwordCardsBought;
     (*bought)++;
-    if (*bought >= 10) {
+    if (*bought >= CARDS_FOR_TITLE) {
         PlayerTitle_Unlock(TITLE_CARDS_BOUGHT);
     }
     u16 *spent = &gSave.passwordPointsSpent;
     *spent += gOv009_Keypad.price;
-    if (*spent >= 10000) {
+    if (*spent >= POINTS_FOR_TITLE) {
         PlayerTitle_Unlock(TITLE_MONEY_SPENT);
     }
 }
@@ -52,24 +49,24 @@ int Ov009_UpdateDialog(Dialog *dialog) {
                 if (keys & (KEY_A | KEY_B)) {
                     dialog->answer = 0;
                     dialog->phase = DIALOG_SLIDES_OUT;
-                    Sound_PlayEffect(SOUND_DECIDE, -1, 0, 1);
+                    PLAY_SOUND(SOUND_DECIDE);
                 }
                 break;
             case DIALOG_YES_NO:
                 if (keys & KEY_A) {
-                    Sound_PlayEffect(SOUND_DECIDE, -1, 0, 1);
-                    dialog->answer = 1 - dialog->choice;
+                    PLAY_SOUND(SOUND_DECIDE);
+                    dialog->answer = 1 - dialog->choice;    /* 1 for CHOICE_YES, 0 for CHOICE_NO */
                     dialog->phase = DIALOG_SLIDES_OUT;
                     if (dialog->answer != 0) {
                         buyCard();
                     }
                 } else if (keys & KEY_B) {
-                    Sound_PlayEffect(SOUND_UNABLE, -1, 0, 1);
+                    PLAY_SOUND(SOUND_UNABLE);
                     dialog->choice = CHOICE_NO;
                     dialog->answer = 1 - dialog->choice;
                     dialog->phase = DIALOG_SLIDES_OUT;
                 } else if (keys & (KEY_LEFT | KEY_RIGHT)) {
-                    Sound_PlayEffect(SOUND_CURSOR, -1, 0, 1);
+                    PLAY_SOUND(SOUND_CURSOR);
                     dialog->choice = 1 - dialog->choice;
                 }
                 break;
@@ -86,7 +83,7 @@ int Ov009_UpdateDialog(Dialog *dialog) {
                     dialog->touched = 0;
                 }
                 if (Touch_IsReleased() != 0 && dialog->touched != 0) {
-                    Sound_PlayEffect(SOUND_DECIDE, -1, 0, 1);
+                    PLAY_SOUND(SOUND_DECIDE);
                     dialog->answer = 0;
                     dialog->phase = DIALOG_SLIDES_OUT;
                 }
@@ -106,7 +103,7 @@ int Ov009_UpdateDialog(Dialog *dialog) {
                     dialog->touched = 0;
                 }
                 if (Touch_IsReleased() != 0 && dialog->touched != 0) {
-                    Sound_PlayEffect(SOUND_DECIDE, -1, 0, 1);
+                    PLAY_SOUND(SOUND_DECIDE);
                     dialog->answer = 1 - dialog->choice;
                     dialog->phase = DIALOG_SLIDES_OUT;
                     if (dialog->answer != 0) {

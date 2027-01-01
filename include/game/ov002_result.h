@@ -7,11 +7,13 @@ enum {
     RESULT_FAILED_DRAW,
     RESULT_EXODIA,
     RESULT_DESTINY_BOARD,
-    RESULT_LAST_TURN = 6,
+    RESULT_YATA_LOCK,               /* the computer gives up when Yata-Garasu locks it */
+    RESULT_LAST_TURN,
     RESULT_FINAL_COUNTDOWN,
     RESULT_MATCH_WIN,
     RESULT_TIME_UP,
-    RESULT_SURRENDER
+    RESULT_SURRENDER,
+    RESULT_PLAYER_LOSS              /* Ov002_EndDuelWithPlayerLoss; no surrender banner */
 };
 
 #endif /* GAME_OV002_RESULT_H_ */

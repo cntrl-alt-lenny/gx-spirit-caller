@@ -14,7 +14,7 @@ int Ov002_AiRepliesWithSolomonsLawbook(Ov002Effect *effect) {
         int id = SLOT(effect->player, slot).card.id;
 
         if (id != 0) {
-            if (((SLOT(effect->player, slot).flags >> 6) & 1) == 0) {
+            if (((SLOT(effect->player, slot).flags >> SLOT_EFFECTS_DISABLED_BIT) & 1) == 0) {
                 if (Ov002_GetStandbyLifePointCost(id) > 0) {
                     return 1;
                 }

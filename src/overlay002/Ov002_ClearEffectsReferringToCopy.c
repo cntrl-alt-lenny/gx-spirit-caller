@@ -15,8 +15,8 @@ void Ov002_ClearEffectsReferringToCopy(Ov002CardWord *card) {
                 switch (id) {
                 case PROHIBITION: {
                     u32 flags = SLOT(side, slot).flags;
-                    faceUp &= ~((flags >> 6) & 1);
-                    if (faceUp & ~(((flags >> 1) | (flags >> 2)) & 1)) {
+                    faceUp &= ~((flags >> SLOT_EFFECTS_DISABLED_BIT) & 1);
+                    if (faceUp & ~SLOT_PENDING(flags)) {
                         Ov002_RemoveEffectsByPairAndValue(SLOT(side, slot).chain, (u16)id, copy, 1);
                     }
                 } break;

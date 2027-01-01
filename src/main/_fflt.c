@@ -1,9 +1,5 @@
-/* _fflt: int-to-float software conversion (round-to-nearest-even),
- * using `clz` for mantissa normalization. mwcc 2.0 has no clz idiom
- * recognition (see WcmCountBits.c), so a plain C cast/loop won't
- * reproduce this; ships as inline asm, direct transliteration of the
- * target disassembly.
- */
+/* Turns an int into a float, rounded to the nearest and a half to the even one. In assembly because
+ * no C gives the original's code. */
 
 #include "game/runtime_math.h"
 

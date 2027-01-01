@@ -22,7 +22,7 @@ int Sound_LoadStreamHeader(SoundStreamPlayer *player, int soundNo, int flags) {
             priority = 1;
         }
     }
-    fileId = ((SoundStrmInfo *)NNS_SndArcGetStrmInfo(def->arcNo))->fileId;
+    fileId = ((SoundStrmInfo *)NNS_SndArcGetStrmInfo(def->number))->fileId;
     block = Sound_FindArchiveBlock(fileId);
     if (block != 0) {
         block->refs++;

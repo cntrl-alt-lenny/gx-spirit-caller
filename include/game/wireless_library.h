@@ -23,7 +23,12 @@ enum {
     WM_ERRCODE_NO_CHILD,
     WM_ERRCODE_FIFO_ERROR,
     WM_ERRCODE_TIMEOUT,
-    WM_ERRCODE_SEND_QUEUE_FULL
+    WM_ERRCODE_SEND_QUEUE_FULL,
+    /* These come from the wireless helper and in events; no WM_ function returns them. */
+    WM_ERRCODE_NO_ENTRY,
+    WM_ERRCODE_OVER_MAX_ENTRY,
+    WM_ERRCODE_INVALID_POLLBITMAP,
+    WM_ERRCODE_SEND_FAILED = 15
 };
 
 /* What an event reports. */
@@ -65,6 +70,7 @@ enum {
     WM_COMMAND_POWER_OFF = 6,
     WM_COMMAND_SET_PARENT_PARAMETER = 7,
     WM_COMMAND_START_PARENT = 8,
+    WM_COMMAND_END_PARENT = 9,
     WM_COMMAND_START_SCAN = 10,
     WM_COMMAND_END_SCAN = 11,
     WM_COMMAND_START_CONNECT = 12,
@@ -72,6 +78,7 @@ enum {
     WM_COMMAND_START_MP = 14,
     WM_COMMAND_SET_MP_DATA = 15,
     WM_COMMAND_END_MP = 16,
+    WM_COMMAND_START_DCF = 17,
     WM_COMMAND_SET_DCF_DATA = 18,
     WM_COMMAND_END_DCF = 19,
     WM_COMMAND_SET_WEP_KEY = 20,
@@ -93,6 +100,8 @@ enum {
     WM_STATE_INITIALIZED = 0,   /* WM_Enable, WM_Finish */
     WM_STATE_ENABLED = 1,       /* WM_PowerOn, WM_Disable */
     WM_STATE_IDLE = 2,          /* WM_StartScan, WMi_StartParentEx, WM_End */
+    WM_STATE_3 = 3,             /* a scan can start in it; meaning open */
+    WM_STATE_SCAN = 5,          /* WM_EndScan */
     WM_STATE_PARENT = 7,        /* WM_EndParent */
     WM_STATE_CHILD = 8,         /* WM_StartDCF */
     WM_STATE_PARENT_MP = 9,

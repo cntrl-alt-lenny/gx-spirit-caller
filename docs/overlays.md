@@ -2,15 +2,16 @@
 
 Addresses are EUR. **Certain** = the game's own scene name, or its code, agrees with the files or texts it uses. **Likely** = one kind of evidence only.
 
+- [A tour of the code](code-tour.md) explains scenes and overlays for a first reading.
 - [How a duel runs](duel.md) follows a turn, card effects, commands and computer choices in overlay 2.
 - [Faults in the original game](original-bugs.md) covers the reported faults and what the code proves about each.
 
 ## How a scene starts
 
-Main holds a table of 44 scenes at `0x020c4204`, listed at the end: {function, slot, second slot, Japanese name}. USA and JPN have the same table at `0x020c4124`, so the overlay numbers mean the same there.
+Main holds a table of 44 scenes, `gSceneTable` at `0x020c4204`, listed at the end: {function, slot, second slot, Japanese name}. USA and JPN have the same table at `0x020c4124`, so the overlay numbers mean the same there.
 
 - **Mode number.** The scene runner `Scene_Run` keeps the current mode in `gSharedState.mode`. Code usually requests a scene by writing the odd number before it; `Scene_StartNext` adds 1, and `Scene_RequestByMode` looks up the scene for that number in `gSceneModeTargets`.
-- **Slots are not overlay numbers.** The list at `0x020c3e84` turns them round: slot 0 is overlay 1 and slot 1 is overlay 0. All others are equal. So "Map" {11, 1} loads overlays 11 and 0.
+- **Slots are not overlay numbers.** The list `gOverlayTable_Id` at `0x020c3e84` turns them round: slot 0 is overlay 1 and slot 1 is overlay 0. All others are equal. So "Map" {11, 1} loads overlays 11 and 0.
 - **Loading.** `Overlay_Request` requests one or two overlays; `Overlay_LoadRequested` unloads the old ones and loads the new ones.
 
 Overlays share memory, so only one per address can be loaded:
@@ -23,36 +24,34 @@ Overlays share memory, so only one per address can be loaded:
 
 ## Overlays
 
-The entry is an address. `config/eur/arm9/overlays/ovNNN/symbols.txt` has the name of the function there: `0229ad88` in overlay 2 is `Ov002_RunDuelScene`.
+The entry is the address and name of the function that main or another overlay starts.
 
 | Ov | What it is | Entry | Evidence | Sure |
 |---|---|---|---|---|
 | 0 | Story base: event scripts, portraits, backgrounds, menus | none; called by main and 1, 4, 11, 12, 13 | 53 script commands (`DrawText`, `PlayBGM`, `SaveGame`); `/BSC/U%02d_S%04d_%s.bysc`; `bustup/` | certain |
-| 1 | Logo screens at start-up | `021ca2f8` | Scene "Logo"; `/logo/nintendo`, `konamilogo256` | certain |
-| 2 | The duel | `0229ad88` | Requested by scene "Duel" (`Duel_RunScene`); over 100 paths under `/duel2d/` or `/Duel2D/` | certain |
-| 3 | Decides who goes first, before a duel | `021ca1fc` | The duel scene requests it while the turn order is open, and it sets it; `/Janken/Coin_Obj` (janken = rock-paper-scissors), `SenkouBar` (first turn) | certain |
-| 4 | Wireless play and trading, Wi-Fi connection, Nintendo's Wi-Fi settings | `021cb518`, `021d6ed0`, `021dba08` | Scenes "Wireless communication", "Wi-Fi connection", "Wi-Fi settings"; `/WiFi/`, `dwc:/` | certain |
+| 1 | Logo screens at start-up | `021ca2f8` `Ov001_RunLogoScene` | Scene "Logo"; `/logo/nintendo`, `konamilogo256` | certain |
+| 2 | The duel | `0229ad88` `Ov002_RunDuelScene` | Requested by scene "Duel" (`Duel_RunScene`); over 100 paths under `/duel2d/` or `/Duel2D/` | certain |
+| 3 | Decides who goes first, before a duel | `021ca1fc` `Ov003_RunJankenScene` | The duel scene requests it while the turn order is open, and it sets it; `/Janken/Coin_Obj` (janken = rock-paper-scissors), `SenkouBar` (first turn) | certain |
+| 4 | Wireless play and trading, Wi-Fi connection, Nintendo's Wi-Fi settings | `021cb518` `Ov004_RunWirelessScene`, `021d6ed0` `Ov004_RunWifiScene`, `021dba08` `Ov004_RunWifiSettingsScene` | Scenes "Wireless communication", "Wi-Fi connection", "Wi-Fi settings"; `/WiFi/`, `dwc:/` | certain |
 | 5 | Shared screen parts: name keyboard, scrolling list, dialogs | none; called by eight overlays | Texts "Enter your name.", "Enter Deck name."; `/Name/`, `/Bin/BW_Text` (banned words) | certain |
-| 6 | Deck building, side deck, trade choice, recipes, card and limit lists; saving after the ending | `021b2280`, `021b2e58`, `021b343c`, `021b3a1c`, `021b3f88`, `021b49b4`, `021b4f20`, `021b5614`; from overlay 4: `021b22c8`, `021b3fd8`, `021b4048` | Eight scene names; texts "Deck Menu", "My Recipe"; `/trunk/` | certain |
-| 7 | Viewer for monster attack effects, apparently for testing | `021b2280` | Scene "Attack effect"; Japanese-only text "A attack! B end" | certain; "testing" likely |
-| 8 | Buying card packs | `021aafa4` | Scene "Pack purchase"; `/Getpack/`, `/Pack/` | certain |
-| 9 | Card passwords | `021ad7d4` | Scene "Password"; `/Password/` | certain |
-| 10 | Tutorial texts and duel puzzles | `021b4014`, `021b4028` | Scenes "Tutorial", "Duel puzzle"; `/DataRoom/TUTO_Text` | certain |
-| 11 | Island map | `021d0afc`, `021d0b4c` (scripts) | Scenes "Map", "Script"; five area maps, `map/Radar_Obj` | certain |
-| 12 | The player's room | `021cc01c` | Scene "ROOM"; "This is your room."; `MyRoom/` | certain |
-| 13 | Duel Academy: choice of place | `021cb700` | Scene "Academia"; "This is Duel Academy campus." | certain |
-| 14 | Character creation: name, face, hair | `021b26ec` | Scene "Character creation"; `/CharaMake/` | certain |
-| 15 | Mail | `021b5a14`; `021b5a64` only returns 0 | Scenes "Mail", "Send mail"; `/Mail/Mail_Text` | certain |
-| 16 | Friend menu: friend codes and roster | `021b2824` | Scene "Friend menu"; its texts; `/FriendMenu/` | certain |
-| 17 | Closet and player status | `021b2c8c` | Scene "Closet"; "Status", "School Lv."; `/Closet/` | certain |
-| 18 | Title screen; also deletes save data | `021ace14` | Scene "Title"; `/Title/`; "Are you sure you want to delete all saved data" | certain |
-| 19 | Duelist list | `021b26d0` | Scene "Duelist list"; "Duelist Info"; `Senseki` (record) pictures | certain |
-| 20 | Quiz, the promotion exam | `021ada1c`; `021ada6c` only returns 1 | Scene "Promotion exam"; `/Quiz/QUIZ_Exam`, `QUIZ_True`, `QUIZ_False` | certain |
-| 21 | Credits, with a game of matching pairs of cards beside them | `021aa4a0` | Scene "Credits"; "Producer:", staff names; "SCORE" counts the pairs found | certain |
-| 22 | Game over | `021ab460` | Scene "Game over"; `/Gameover/` | certain |
-| 23 | Asks the player for a new name when the Wi-Fi service refuses the old one, then returns to the Wi-Fi connection | `021b2314` | Overlay 4 requests it after such a refusal; its three functions clear the name, open overlay 5's keyboard and request overlay 4 | certain |
-
-Do not take names from the archived map (tag `archive/pre-redesign-2026-09-23`): it is wrong about most overlays.
+| 6 | Deck building, side deck, trade choice, recipes, card and limit lists; saving after the ending | eight scenes, in the scene table below; from overlay 4: `021b22c8` `Ov006_RunWifiDeckEditScene`, `021b3fd8` `Ov006_RunSendRecipeScene`, `021b4048` `Ov006_RunReceiveRecipeScene` | Eight scene names; texts "Deck Menu", "My Recipe"; `/trunk/` | certain |
+| 7 | Viewer for monster attack effects, apparently for testing | `021b2280` `Ov007_RunEffectViewerScene` | Scene "Attack effect"; Japanese-only text "A attack! B end" | certain; "testing" likely |
+| 8 | Buying card packs | `021aafa4` `Ov008_RunPackShopScene` | Scene "Pack purchase"; `/Getpack/`, `/Pack/` | certain |
+| 9 | Card passwords | `021ad7d4` `Ov009_RunPasswordScene` | Scene "Password"; `/Password/` | certain |
+| 10 | Tutorial texts and duel puzzles | `021b4014` `Ov010_RunTutorialScene`, `021b4028` `Ov010_RunPuzzleScene` | Scenes "Tutorial", "Duel puzzle"; `/DataRoom/TUTO_Text` | certain |
+| 11 | Island map | `021d0afc` `Ov011_RunMapScene`, `021d0b4c` `Ov011_RunScriptScene` | Scenes "Map", "Script"; five area maps, `map/Radar_Obj` | certain |
+| 12 | The player's room | `021cc01c` `Ov012_RunRoomScene` | Scene "ROOM"; "This is your room."; `MyRoom/` | certain |
+| 13 | Duel Academy: choice of place | `021cb700` `Ov013_RunAcademyScene` | Scene "Academia"; "This is Duel Academy campus." | certain |
+| 14 | Character creation: name, face, hair | `021b26ec` `Ov014_RunCharaMakeScene` | Scene "Character creation"; `/CharaMake/` | certain |
+| 15 | Mail | `021b5a14` `Ov015_RunMailScene`; `021b5a64` `Ov015_RunSendMailScene` only returns 0 | Scenes "Mail", "Send mail"; `/Mail/Mail_Text` | certain |
+| 16 | Friend menu: friend codes and roster | `021b2824` `Ov016_RunFriendMenuScene` | Scene "Friend menu"; its texts; `/FriendMenu/` | certain |
+| 17 | Closet and player status | `021b2c8c` `Ov017_RunClosetScene` | Scene "Closet"; "Status", "School Lv."; `/Closet/` | certain |
+| 18 | Title screen; also deletes save data | `021ace14` `Ov018_RunTitleScene` | Scene "Title"; `/Title/`; "Are you sure you want to delete all saved data" | certain |
+| 19 | Duelist list | `021b26d0` `Ov019_RunDuelistListScene` | Scene "Duelist list"; "Duelist Info"; `Senseki` (record) pictures | certain |
+| 20 | Quiz, the promotion exam | `021ada1c` `Ov020_RunQuizScene`; `021ada6c` `Ov020_RunQuizCheckScene` only returns 1 | Scene "Promotion exam"; `/Quiz/QUIZ_Exam`, `QUIZ_True`, `QUIZ_False` | certain |
+| 21 | Credits, with a game of matching pairs of cards beside them | `021aa4a0` `Ov021_RunCreditsScene` | Scene "Credits"; "Producer:", staff names; "SCORE" counts the pairs found | certain |
+| 22 | Game over | `021ab460` `Ov022_RunGameOverScene` | Scene "Game over"; `/Gameover/` | certain |
+| 23 | Asks the player for a new name when the Wi-Fi service refuses the old one, then returns to the Wi-Fi connection | `021b2314` `Ov023_RunNameEntryScene` | Overlay 4 requests it after such a refusal; its three functions clear the name, open overlay 5's keyboard and request overlay 4 | certain |
 
 ## Main
 
@@ -101,47 +100,47 @@ In the order of the table. "-" = no mode number.
 
 | Mode | Japanese | English | Function | Loads |
 |---|---|---|---|---|
-| - | ゲーム | Game | `02001540` | main |
-| - | ゲームリセット | Game reset | `0200ac2c` | main |
-| 22 | ワイヤレス通信 | Wireless communication | `021cb518` | 0 + 4 |
-| - | デュエル(Ｂ選択) | Duel (B selection) | `02012cc8` | main |
-| 52 | デュエル | Duel | `0201261c` | main |
-| 10 | デッキ編成 | Deck construction | `021b2280` | 5 + 6 |
-| - | サイド交換 | Side deck exchange | `021b2e58` | 5 + 6 |
-| 14 | トレード候補 | Trade candidates | `021b343c` | 5 + 6 |
-| 12 | デッキチューン | Deck tune | `021b3a1c` | 5 + 6 |
-| 16 | レシピビュー | Recipe view | `021b3f88` | 5 + 6 |
-| 18 | 制限リスト | Limit list (restricted cards) | `021b49b4` | 5 + 6 |
-| 20 | カードリスト | Card list | `021b4f20` | 5 + 6 |
-| 1 | ロゴ | Logo | `021ca2f8` | 0 + 1 |
-| - | サウンドテスト | Sound test (returns 1 only) | `0200aa00` | main |
-| 4 | マップ | Map | `021d0afc` | 0 + 11 |
-| 6 | ＲＯＯＭ | ROOM (the player's room) | `021cc01c` | 0 + 12 |
-| 8 | アカデミア | Academia | `021cb700` | 0 + 13 |
-| - | スクリプト | Script | `021d0b4c` | 0 + 11 |
-| 24 | パック購入 | Pack purchase | `021aafa4` | 8 |
-| 26 | チュートリアル | Tutorial | `021b4014` | 5 + 10 |
-| 28 | 詰めデュエル | Duel puzzle (tsume duel) | `021b4028` | 5 + 10 |
-| 30 | メール | Mail | `021b5a14` | 5 + 15 |
-| - | メール送信 | Send mail (returns 0 only) | `021b5a64` | 5 + 15 |
-| 32 | パスワード | Password | `021ad7d4` | 9 |
-| 2 | タイトル | Title | `021ace14` | 18 |
-| 34 | クレジット | Credits | `021aa4a0` | 21 |
-| 36 | ゲームオーバー | Game over | `021ab460` | 22 |
-| 50 | デュエリスト一覧 | Duelist list | `021b26d0` | 5 + 19 |
-| 42 | キャラ作成 | Character creation | `021b26ec` | 5 + 14 |
-| 44 | 進級試験 | Promotion exam (the quiz) | `021ada1c` | 20 |
-| - | 進級試験チェック | Promotion exam check (returns 1 only) | `021ada6c` | 20 |
-| 46 | 友達メニュー | Friend menu | `021b2824` | 5 + 16 |
-| 48 | クローゼット | Closet | `021b2c8c` | 5 + 17 |
-| 40 | 攻撃エフェクト | Attack effect | `021b2280` | 5 + 7 |
-| 54 | Wi-Fi接続 | Wi-Fi connection | `021d6ed0` | 0 + 4 |
-| 56 | Wi-Fi設定 | Wi-Fi settings | `021dba08` | 0 + 4 |
-| - | 友達情報埋め | Fill in friend data (returns 1 only) | `0200ac3c` | main |
-| 38 | クリア時セーブ | Save on clearing the game | `021b5614` | 5 + 6 |
-| - | セーブ初期化 | Save initialisation | `0200aae4` | main |
-| - | セーブ | Save | `0200ab6c` | main |
-| - | ロード | Load | `0200ab28` | main |
-| - | 全カードゲット | Get all cards | `0200abb0` | main |
-| - | カードフラグ | Card flags (returns 0 only) | `0200ac24` | main |
-| - | 言語切り替え | Language switch | `0200aa08` | main |
+| - | ゲーム | Game | `02001540` `Scene_Run` | main |
+| - | ゲームリセット | Game reset | `0200ac2c` `Scene_RunGameReset` | main |
+| 22 | ワイヤレス通信 | Wireless communication | `021cb518` `Ov004_RunWirelessScene` | 0 + 4 |
+| - | デュエル(Ｂ選択) | Duel (B selection) | `02012cc8` `Duel_RunSelectScene` | main |
+| 52 | デュエル | Duel | `0201261c` `Duel_RunScene` | main |
+| 10 | デッキ編成 | Deck construction | `021b2280` `Ov006_RunDeckEditScene` | 5 + 6 |
+| - | サイド交換 | Side deck exchange | `021b2e58` `Ov006_RunSideExchangeScene` | 5 + 6 |
+| 14 | トレード候補 | Trade candidates | `021b343c` `Ov006_RunTradeListScene` | 5 + 6 |
+| 12 | デッキチューン | Deck tune | `021b3a1c` `Ov006_RunDeckTuneScene` | 5 + 6 |
+| 16 | レシピビュー | Recipe view | `021b3f88` `Ov006_RunRecipeViewScene` | 5 + 6 |
+| 18 | 制限リスト | Limit list (restricted cards) | `021b49b4` `Ov006_RunLimitListScene` | 5 + 6 |
+| 20 | カードリスト | Card list | `021b4f20` `Ov006_RunCardListScene` | 5 + 6 |
+| 1 | ロゴ | Logo | `021ca2f8` `Ov001_RunLogoScene` | 0 + 1 |
+| - | サウンドテスト | Sound test (returns 1 only) | `0200aa00` `Scene_RunSoundTest` | main |
+| 4 | マップ | Map | `021d0afc` `Ov011_RunMapScene` | 0 + 11 |
+| 6 | ＲＯＯＭ | ROOM (the player's room) | `021cc01c` `Ov012_RunRoomScene` | 0 + 12 |
+| 8 | アカデミア | Academia | `021cb700` `Ov013_RunAcademyScene` | 0 + 13 |
+| - | スクリプト | Script | `021d0b4c` `Ov011_RunScriptScene` | 0 + 11 |
+| 24 | パック購入 | Pack purchase | `021aafa4` `Ov008_RunPackShopScene` | 8 |
+| 26 | チュートリアル | Tutorial | `021b4014` `Ov010_RunTutorialScene` | 5 + 10 |
+| 28 | 詰めデュエル | Duel puzzle (tsume duel) | `021b4028` `Ov010_RunPuzzleScene` | 5 + 10 |
+| 30 | メール | Mail | `021b5a14` `Ov015_RunMailScene` | 5 + 15 |
+| - | メール送信 | Send mail (returns 0 only) | `021b5a64` `Ov015_RunSendMailScene` | 5 + 15 |
+| 32 | パスワード | Password | `021ad7d4` `Ov009_RunPasswordScene` | 9 |
+| 2 | タイトル | Title | `021ace14` `Ov018_RunTitleScene` | 18 |
+| 34 | クレジット | Credits | `021aa4a0` `Ov021_RunCreditsScene` | 21 |
+| 36 | ゲームオーバー | Game over | `021ab460` `Ov022_RunGameOverScene` | 22 |
+| 50 | デュエリスト一覧 | Duelist list | `021b26d0` `Ov019_RunDuelistListScene` | 5 + 19 |
+| 42 | キャラ作成 | Character creation | `021b26ec` `Ov014_RunCharaMakeScene` | 5 + 14 |
+| 44 | 進級試験 | Promotion exam (the quiz) | `021ada1c` `Ov020_RunQuizScene` | 20 |
+| - | 進級試験チェック | Promotion exam check (returns 1 only) | `021ada6c` `Ov020_RunQuizCheckScene` | 20 |
+| 46 | 友達メニュー | Friend menu | `021b2824` `Ov016_RunFriendMenuScene` | 5 + 16 |
+| 48 | クローゼット | Closet | `021b2c8c` `Ov017_RunClosetScene` | 5 + 17 |
+| 40 | 攻撃エフェクト | Attack effect | `021b2280` `Ov007_RunEffectViewerScene` | 5 + 7 |
+| 54 | Wi-Fi接続 | Wi-Fi connection | `021d6ed0` `Ov004_RunWifiScene` | 0 + 4 |
+| 56 | Wi-Fi設定 | Wi-Fi settings | `021dba08` `Ov004_RunWifiSettingsScene` | 0 + 4 |
+| - | 友達情報埋め | Fill in friend data (returns 1 only) | `0200ac3c` `Scene_RunFriendFill` | main |
+| 38 | クリア時セーブ | Save on clearing the game | `021b5614` `Ov006_RunClearSaveScene` | 5 + 6 |
+| - | セーブ初期化 | Save initialisation | `0200aae4` `Scene_RunSaveReset` | main |
+| - | セーブ | Save | `0200ab6c` `Scene_RunSave` | main |
+| - | ロード | Load | `0200ab28` `Scene_RunLoad` | main |
+| - | 全カードゲット | Get all cards | `0200abb0` `Scene_RunGetAllCards` | main |
+| - | カードフラグ | Card flags (returns 0 only) | `0200ac24` `Scene_RunCardFlags` | main |
+| - | 言語切り替え | Language switch | `0200aa08` `Scene_RunLanguageSwitch` | main |

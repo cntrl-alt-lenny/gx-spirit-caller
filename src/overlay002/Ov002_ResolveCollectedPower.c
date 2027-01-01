@@ -34,7 +34,7 @@ int Ov002_ResolveCollectedPower(Ov002Effect *effect, Ov002Effect *previous) {
                         if (Ov002_CanRetargetEquip(player, slot, targetPlayer, targetSlot)) {
                             u32 flags = DUEL.players[player & 1].slots[slot].flags;
 
-                            if (((flags >> 1) | (flags >> 2)) & 1) {
+                            if (SLOT_PENDING(flags)) {
                                 if (player == previous->player && slot == previous->slot) {
                                     previous->targets[0] = effect->targets[0];
                                 }

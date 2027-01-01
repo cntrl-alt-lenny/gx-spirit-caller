@@ -15,7 +15,7 @@ int Ov002_TriggerHarpiesHuntingGround(void) {
             row = ROW_BYTES(player);
             if (((Ov002Player *)row)->slots[FIELD_SLOT].faceUp != 0) {
                 flags = ((Ov002Player *)row)->slots[FIELD_SLOT].flags;
-                if (!(((flags >> 1) | (flags >> 2)) & 1) &&
+                if (!SLOT_PENDING(flags) &&
                         ((Ov002Player *)row)->slots[FIELD_SLOT].counter != 0) {
                     for (pass = 0; pass < 2; pass++) {
                         flags = ((Ov002Player *)row)->slots[FIELD_SLOT].counter;

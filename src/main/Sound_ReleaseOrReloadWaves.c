@@ -27,7 +27,7 @@ int Sound_ReleaseOrReloadWaves(SoundLoadRequest *request, int flags, int release
     }
     id = request->soundId;
     def = &gSoundDefs[(unsigned short)id];
-    if (!NNS_SndArcGetSeqInfo(def->arcNo)) {
+    if (!NNS_SndArcGetSeqInfo(def->number)) {
         return 0;
     }
     bankNo = def->bankNo;

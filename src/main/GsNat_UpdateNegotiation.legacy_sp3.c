@@ -5,6 +5,9 @@
 extern int Gs_ReceiveDatagram(int sock, void *buffer, int size, int flags, SocketAddress *from,
                               int *fromLen);
 extern int Gs_IsSocketReadable(int a0);
+
+/* One step of a negotiation: reads what has come, and when the time of its state is over sends again,
+ * gives up, or hands the connected socket to the callback. */
 void GsNat_UpdateNegotiation(GsNatNegotiation *negotiation) {
     SocketAddress source;
     int size = 8;
@@ -34,7 +37,7 @@ void GsNat_UpdateNegotiation(GsNatNegotiation *negotiation) {
     if (negotiation->state == NAT_STATE_REGISTERING || negotiation->state == NAT_STATE_PINGING) {
         if ((unsigned int)Gs_GetMilliseconds() > negotiation->deadline) {
             if (negotiation->retries > negotiation->retryLimit) {
-                negotiation->completed(2, -1, 0, negotiation->user);
+                negotiation->completed(NAT_RESULT_NO_ANSWER, -1, 0, negotiation->user);
                 GsNat_CancelNegotiation(negotiation->cookie);
             } else {
                 negotiation->retries++;
@@ -53,7 +56,8 @@ void GsNat_UpdateNegotiation(GsNatNegotiation *negotiation) {
                 address.port = ((negotiation->peerPort >> 8) & 0xff)
                     | ((negotiation->peerPort << 8) & 0xff00);
                 address.address = negotiation->peerAddress;
-                negotiation->completed(0, negotiation->socket, &address, negotiation->user);
+                negotiation->completed(NAT_RESULT_CONNECTED, negotiation->socket, &address,
+                    negotiation->user);
                 negotiation->socket = -1;
             }
             GsNat_CancelNegotiation(negotiation->cookie);
@@ -61,7 +65,7 @@ void GsNat_UpdateNegotiation(GsNatNegotiation *negotiation) {
     }
     if (negotiation->state == NAT_STATE_WAIT_PEER) {
         if ((unsigned int)Gs_GetMilliseconds() > negotiation->deadline) {
-            negotiation->completed(1, -1, 0, negotiation->user);
+            negotiation->completed(NAT_RESULT_NO_PEER, -1, 0, negotiation->user);
             GsNat_CancelNegotiation(negotiation->cookie);
         }
     }

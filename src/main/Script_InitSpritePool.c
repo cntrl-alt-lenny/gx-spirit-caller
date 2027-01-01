@@ -1,4 +1,5 @@
 /* Keep the pool header initialised here. The code needs two references to its address. */
+#include "game/hw_registers.h"
 #include "game/script_layers.h"
 #include "game/script_views.h"
 #include <nitro/mi.h>
@@ -24,8 +25,8 @@ int Script_InitSpritePool(int count) {
         Fill32(0, pool->entries, size);
     }
     if (ScriptPlayer_GetOption(0) != 0) {
-        unsigned int *reg0 = (unsigned int *)0x4000000;
-        unsigned int *reg1 = (unsigned int *)0x4001000;
+        unsigned int *reg0 = (unsigned int *)REG_ADDR_DISPCNT;
+        unsigned int *reg1 = (unsigned int *)REG_ADDR_DB_DISPCNT;
         unsigned int mask = 0xffcfffef;
 
         *reg0 = (*reg0 & mask) | 0x10 | 0x200000;

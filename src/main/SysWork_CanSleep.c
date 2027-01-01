@@ -3,7 +3,8 @@
 
 int SysWork_CanSleep(void) {
     SavedSystem *system = GetSystemWork();
-    if (SysWork_GetPartOfDay() == 2 && system->staysUp == 0) {
+
+    if (SysWork_GetPartOfDay() == PART_OF_DAY_NIGHT && system->staysUp == 0) {
         return 1;
     }
     return 0;

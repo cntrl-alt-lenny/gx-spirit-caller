@@ -1,7 +1,7 @@
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_leave_field.h"
 
-/* i and location have to be declared before mask to match. */
+/* Destroys those of the two targets that are still there and still fit, together. */
 int Ov002_ResolveDestroyUpToTwoTargets(Ov002Effect *effect) {
     int i;
     int location;

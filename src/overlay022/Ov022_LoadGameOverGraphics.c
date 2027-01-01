@@ -34,8 +34,8 @@ int Ov022_LoadGameOverGraphics(void) {
 
     gOv022_Allocator.gameOver.fadeLength = FRAMES(20);
     gOv022_Allocator.gameOver.timer = FRAMES(20);
-    GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, -16);
-    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, -16);
+    GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, -16);
+    GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, -16);
     Sound_PlayMusic(MUSIC_GAME_OVER, 1, 0, -1);
     return 1;
 }

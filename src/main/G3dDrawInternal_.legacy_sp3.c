@@ -32,11 +32,11 @@ void G3dDrawInternal_(G3dRenderState *state, G3dRenderObj *obj) {
     if (obj->flags & G3D_OBJ_NO_GE_COMMANDS) {
         state->flags |= G3D_STATE_NO_GE_COMMANDS;
     }
-    if (obj->flags & 4) {
+    if (obj->flags & G3D_OBJ_SKIP_DRAWING) {
         state->flags |= G3D_STATE_SKIP_DRAWING;
     }
-    if (obj->flags & 8) {
-        state->flags |= 0x400;
+    if (obj->flags & G3D_OBJ_SKIP_TRANSFORM) {
+        state->flags |= G3D_STATE_SKIP_TRANSFORM;
     }
     if (obj->initCallback != 0) {
         obj->initCallback(state);

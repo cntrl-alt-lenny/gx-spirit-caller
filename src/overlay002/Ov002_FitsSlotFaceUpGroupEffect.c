@@ -1,8 +1,6 @@
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_target_slot.h"
 
-/* Ov002_IsEffectMonsterInSlot  Is it an Effect Monster? */
-
 extern int Card_IsElementalHero(int id);
 
 /* Face-up monsters that are not immune to the effect, then a rule for each card. */

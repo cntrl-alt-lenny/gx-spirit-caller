@@ -4,8 +4,6 @@
 #include "game/ov002_slot_stats.h"
 #include "game/ov002_summon_rules.h"
 
-/* Ov002_IsSummonTypeAndAttributeAllowed  whether the player may summon the card */
-
 /* The source can be Tributed, and the zones then open are at least as many as its counters.
  * Ov002_GetSlotCounterBelowLimit gives -1 for a full slot, and that passes the zone test. */
 int Ov002_CanActivateTributeForCounterBasedSummon(Ov002Effect *effect) {

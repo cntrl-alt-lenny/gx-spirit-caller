@@ -102,12 +102,12 @@ int Ov006_IndexSections(CardStore *store, int list) {
             section = Card_GetFrame(entry->id);
             break;
         case SORT_ATTACK:
-            if ((u32)(Card_GetFrame(entry->id) - FRAME_SPELL) > 1) {
+            if (!IS_SPELL_OR_TRAP(Card_GetFrame(entry->id))) {
                 section = Ov006_GetPointsSection(store, (short)Card_GetAttackOrUnknown(entry->id));
             }
             break;
         case SORT_DEFENCE:
-            if ((u32)(Card_GetFrame(entry->id) - FRAME_SPELL) > 1) {
+            if (!IS_SPELL_OR_TRAP(Card_GetFrame(entry->id))) {
                 section = Ov006_GetPointsSection(store, (short)Card_GetDefenceOrUnknown(entry->id));
             }
             break;

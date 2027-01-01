@@ -4,8 +4,6 @@
 #include "game/ov021_core.h"
 #include <nitro/gx.h>
 
-/* Object3d_Init  makes room for 3D objects */
-
 /* Clears the video memory, shares it out and starts the script player. The credits always use
  * 3D, for the cards. */
 int Ov021_InitScreens(int use3d) {
@@ -38,8 +36,8 @@ int Ov021_InitScreens(int use3d) {
         GX_SetGraphicsMode(1, 0, 0);
         GXS_SetGraphicsMode(0);
     }
-    *(u16 *)0x04000304 &= ~LCD_SWAP;            /* the main engine shows the lower screen */
-    *(u32 *)0x04000000 &= ~PLANES_MASK;
+    REG_POWCNT1 &= ~LCD_SWAP;                   /* the main engine shows the lower screen */
+    REG_DISPCNT &= ~PLANES_MASK;
     GX_DispOn();
     REG_DB_DISPCNT &= ~PLANES_MASK;
     REG_DB_DISPCNT |= DISPLAY_ON;

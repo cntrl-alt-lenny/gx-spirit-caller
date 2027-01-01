@@ -1,4 +1,5 @@
 #include "game/message_queues.h"
+#include "game/pxi_callbacks.h"
 
 #include <nitro/os_cache.h>
 #include <nitro/os_sync.h>
@@ -23,7 +24,7 @@ int WMi_SendCommand(int command, unsigned short count, ...) {
         buffer->arguments[i] = argument[-1];
     }
     DC_StoreRange(buffer, sizeof(*buffer));
-    result = PXI_SendWordByFifo(0xa, (int)buffer, 0);
+    result = PXI_SendWordByFifo(PXI_TAG_WIRELESS, (int)buffer, 0);
     OS_SendMessage(&gWmCommandBufferQueue, buffer, 1);
     return (result < 0) ? WM_ERRCODE_FIFO_ERROR : WM_ERRCODE_OPERATING;
 }

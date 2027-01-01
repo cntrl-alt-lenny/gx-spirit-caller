@@ -1,49 +1,11 @@
 #ifndef OV004_SETUP_REGS_H
 #define OV004_SETUP_REGS_H
 
-/* Hardware registers that the Wi-Fi settings program writes itself. REG_DB_ is the sub engine,
- * which has the top screen here. */
+/* What the Wi-Fi settings program writes to the hardware registers itself. REG_DB_ is the sub
+ * engine, which has the top screen here. */
 
 #include "game/types.h"
-
-#define REG_DISPCNT (*(volatile u32 *)0x04000000)
-#define REG_BG0CNT (*(volatile u16 *)0x04000008)
-#define REG_BG1CNT (*(volatile u16 *)0x0400000a)
-#define REG_BG2CNT (*(volatile u16 *)0x0400000c)
-#define REG_BG3CNT (*(volatile u16 *)0x0400000e)
-#define REG_BG0OFS (*(volatile u32 *)0x04000010)
-#define REG_BG1OFS (*(volatile u32 *)0x04000014)
-#define REG_BG2OFS (*(volatile u32 *)0x04000018)
-#define REG_BG3OFS (*(volatile u32 *)0x0400001c)
-#define REG_WIN0H (*(volatile u16 *)0x04000040)
-#define REG_WIN1H (*(volatile u16 *)0x04000042)
-#define REG_WIN0V (*(volatile u16 *)0x04000044)
-#define REG_WIN1V (*(volatile u16 *)0x04000046)
-#define REG_WININ (*(volatile u16 *)0x04000048)
-#define REG_WINOUT (*(volatile u16 *)0x0400004a)
-#define REG_BLDCNT (*(volatile u16 *)0x04000050)
-#define REG_MASTER_BRIGHT (*(volatile u16 *)0x0400006c)
-#define REG_KEYINPUT (*(volatile u16 *)0x04000130)
-#define REG_IME (*(volatile u16 *)0x04000208)
-#define REG_IE (*(volatile u32 *)0x04000210)
-#define REG_POWCNT1 (*(volatile u16 *)0x04000304)
-#define REG_DB_DISPCNT (*(volatile u32 *)0x04001000)
-#define REG_DB_BG0CNT (*(volatile u16 *)0x04001008)
-#define REG_DB_BG1CNT (*(volatile u16 *)0x0400100a)
-#define REG_DB_BG2CNT (*(volatile u16 *)0x0400100c)
-#define REG_DB_BG3CNT (*(volatile u16 *)0x0400100e)
-#define REG_DB_BG0OFS (*(volatile u32 *)0x04001010)
-#define REG_DB_BG1OFS (*(volatile u32 *)0x04001014)
-#define REG_DB_BG2OFS (*(volatile u32 *)0x04001018)
-#define REG_DB_BG3OFS (*(volatile u32 *)0x0400101c)
-#define REG_DB_WIN0H (*(volatile u16 *)0x04001040)
-#define REG_DB_WIN1H (*(volatile u16 *)0x04001042)
-#define REG_DB_WIN0V (*(volatile u16 *)0x04001044)
-#define REG_DB_WIN1V (*(volatile u16 *)0x04001046)
-#define REG_DB_WININ (*(volatile u16 *)0x04001048)
-#define REG_DB_WINOUT (*(volatile u16 *)0x0400104a)
-#define REG_DB_BLDCNT (*(volatile u16 *)0x04001050)
-#define REG_DB_MASTER_BRIGHT (*(volatile u16 *)0x0400106c)
+#include "game/hw_registers.h"
 
 /* X, Y and the lid, from the other processor. */
 #define SHARED_KEYS (*(u16 *)0x027fffa8)

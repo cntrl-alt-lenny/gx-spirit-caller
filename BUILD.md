@@ -62,81 +62,78 @@ baserom is downloaded automatically the first time `ninja` needs it.
 | **Linux** (x86-64) | `apt install git ninja-build python3-venv` (or equivalent); `python3 --version` must say 3.11 or later | `wibo` — auto-downloaded. |
 | **macOS** | Git, Python 3.13, Rosetta 2 and `brew install ninja` | [Game Porting Toolkit](https://github.com/Gcenx/homebrew-wine): `brew install --cask Gcenx/wine/game-porting-toolkit`. `configure.py` takes `wine` from `PATH`, else `wine64`; `-w` names another runner. |
 
-## Matching workflow
+## Changing the code
 
-```
-edit src/foo.c
-   │  ninja            compile + link + rebuild ROM
-   ▼  ninja objdiff    regenerate the per-unit diff database
-   │  ninja report     aggregate into build/<ver>/report.json
-   ▼  ninja sha1       final gate: byte-identical ROM
-```
+Every function matches, so a change is good only if it keeps the bytes. Names,
+comments and spacing never change them; types, declarations, the order of
+statements and macros can. [A tour of the code](docs/code-tour.md) shows where
+things are.
 
-`ninja check` runs dsd's module and symbol consistency checks. A function is
-"matched" when objdiff shows it identical to the original `.o` that
-`dsd delink` produced.
-
-Matching one function by hand:
-
-1. Pick a `.text` range that a `.s` file still covers in
-   `config/<ver>/**/delinks.txt`; `symbols.txt` beside it has the names. Read
-   the assembly there or in the objdiff GUI. Only a range that no file covers
-   has a `_dsd_gap@…` unit.
-2. Choose the compiler tier. ARM code: from the prologue and epilogue, `.c`
-   (or `.sp1p2.c`), `.legacy.c` or `.legacy_sp3.c`. Thumb code: `.thumb.c` with
-   `#pragma thumb on`, if it starts at a multiple of four. See
-   [Toolchain](#toolchain) and [`docs/compiler-quirks.md`](docs/compiler-quirks.md),
-   which also lists the codegen traps worth checking before iterating.
-3. Write the C in `src/<module>/`, or `libs/…` for SDK code, in the style of
-   [`docs/source-style.md`](docs/source-style.md). In the module's `delinks.txt`
-   (`config/<ver>/arm9/delinks.txt` for main,
-   `config/<ver>/arm9/overlays/ov<NNN>/delinks.txt` for an overlay), put its
-   entry in place of the `.s` file's, and delete the `.s` file. If that file
-   covers more than your function, the rest stays assembly with entries of its
-   own.
-
-   ```text
-   src/main/Dwc_ClearConnections.legacy_sp3.c:
-       complete
-       .text start:0x020467f4 end:0x0204682c
-   ```
-
-   Re-run `python tools/configure.py <ver>` so the new file is in the
-   build graph.
-4. Iterate with `python tools/fastmatch.py <ver> src/…/file.c` until every
-   function and every piece of data in the file says `100.0%  OK` and the exit
-   code is 0. It compiles that one file, resolves its relocations and compares
-   it with the original. Exit code 3 means that it could check only a part: do
-   what it says under `NEXT STEP`. Read each `NOTE`: one may say that
-   `delinks.txt` still names the old file; the gate judges the references.
-   To see the differences side by side, run `ninja objdiff` once and open the
-   project in the objdiff GUI.
-5. Rename it with `python tools/rename_symbol.py --cascade --version <ver>
-   func_<addr> Module_FunctionName` (convention below), one region at a time:
-   the same address is a different function in another region.
-6. Run the three-region gate, `python tools/gate3.py --scope all --clean --log
+1. Edit the EUR file in `src/<module>/`, `libs/` or `include/game/`, in the style
+   of [`docs/source-style.md`](docs/source-style.md). Do not edit `src/usa/` or
+   `src/jpn/`: step 4 does.
+2. Check it with `python tools/fastmatch.py eur src/…/file.c` (several files are
+   possible; after a change to a header, all that include it). Every function and
+   every piece of data must say `100.0%  OK`, and the exit code must be 0. The
+   tool compiles the file, resolves its relocations and compares it with the
+   original. Exit code 3 means that it could check only a part: do what it says
+   under `NEXT STEP`, and read each `NOTE`.
+3. Rename a function or variable with `python tools/rename_symbol.py --cascade
+   --version eur <old> <new>` (convention [below](#conventions)), never by hand:
+   it changes the config, the sources and the file names together.
+4. Carry the change over with `python tools/region_sync.py --version usa`, then
+   the same with `--write`, then both for `jpn`. Each region must have been built
+   once.
+5. Run the three-region gate, `python tools/gate3.py --scope all --clean --log
    <log>`, and read its log as [`AGENTS.md`](AGENTS.md) § Evidence describes.
    With `--clean` it builds all three regions anew and skips none. It needs the
    dumps of all three regions and `python -m pip install pytest`.
-   `python tools/progress.py --version <ver>` prints the per-region
-   progress table.
 
-Hard functions that resist a clean C match can be shipped as byte-exact
-assembly (`.s`) to keep the ROM round-tripping, then converted to C later.
-`tools/cmatch_loop.py` drafts, compiles and scores a list of candidates
-(steps 3 and 4), on 2.0/sp1p5 and, without a match, on 2.0/sp1p2; it never
-commits, and nothing it accepts counts until the
-three-region gate passes. To draft, it needs a built region,
-`arm-none-eabi-objdump` on `PATH` and m2c, which
-`python tools/m2c_bootstrap.py` installs. Each attempt's outcome goes in the attempts ledger,
+### When a function no longer matches
+
+Go back to the last form that matched and change one thing at a time. To see the
+difference side by side, run `ninja objdiff` once and open the project in the
+objdiff GUI. [`docs/compiler-quirks.md`](docs/compiler-quirks.md) explains what a
+difference means, and [`docs/matching-recipes.md`](docs/matching-recipes.md) the
+forms that are there to match.
+
+If you try to turn a `.s` function into C, the outcome goes in the attempts ledger,
 [`docs/ledger/attempts.tsv`](docs/ledger/attempts.tsv) (schema:
-[`docs/ledger/attempts-schema.md`](docs/ledger/attempts-schema.md)), through
-`park_one.py` or `record_shipped.py`.
+[`docs/ledger/attempts-schema.md`](docs/ledger/attempts-schema.md)).
+`tools/record_shipped.py` records a success. `tools/park_one.py` records a failure,
+and also **deletes the `.c` file** and puts the `.s` back, so never use it on a
+file that matched before.
+
+### When you add, split or join files
+
+Each source file has an entry in the `delinks.txt` of its module, with the
+addresses it covers: `config/<ver>/arm9/delinks.txt` for main,
+`config/<ver>/arm9/overlays/ov<NNN>/delinks.txt` for an overlay. `symbols.txt`
+beside it has the names. No two entries may overlap.
+
+```text
+src/main/Dwc_ClearConnections.legacy_sp3.c:
+    complete
+    .text start:0x020467f4 end:0x0204682c
+```
+
+The ending of the file chooses the compiler ([Toolchain](#toolchain)). Library
+code goes in `src/main/` like the rest. Then run
+`python tools/check_delink_dupes.py`, and `python tools/configure.py <ver>` so
+that the new file is in the build graph.
+
+### What the build commands do
+
+| Command | What it does |
+|---|---|
+| `ninja`, `ninja sha1` | Compiles, links, rebuilds the ROM of the configured region and compares it with the original |
+| `ninja check` | dsd's checks of modules and symbols |
+| `ninja objdiff` | Makes the data for the objdiff GUI |
+| `ninja report` | Writes `build/<ver>/report.json`, objdiff's count of what matches |
 
 ## Tools
 
-Everything in `tools/` is used by the build, the gate, the matching loop, CI or
-the ledger. The ones you run yourself:
+The ones you run yourself:
 
 | Tool | When |
 |---|---|
@@ -147,7 +144,8 @@ the ledger. The ones you run yourself:
 | `check_fake_matches.py [--version <ver>]` | After changing `src/` or `libs/`; the gate and CI run it |
 | `check_baseline_growth.py --base <ref>` | Whether a baseline gained a line since the merge base, renames followed; CI runs it |
 | `protected_paths.py --check <path>` | Whether agent settings protect a path |
-| `fastmatch.py`, `cmatch_loop.py` | Checking one unit fast; drafting and scoring a batch of candidates |
+| `fastmatch.py <ver> <files>` | Checking single files fast, without a full build |
+| `cmatch_loop.py` | Drafting and scoring C for functions that are not C. Drafting needs a built region, `arm-none-eabi-objdump` on `PATH` and m2c, which `m2c_bootstrap.py` installs |
 | `progress.py --version <ver>` | The progress number any report quotes |
 | `rename_symbol.py --cascade` | Renaming a symbol in the config, `src/` and file names; a placeholder also needs `--version`. `--list <file> --version <ver>` renames many at once: one `<old><TAB><new>` a line, all or nothing; first with `--dry-run` |
 | `region_sync.py --version <usa or jpn> [--write]` | Carrying the EUR C, its clean-ups and names over to USA or JPN; run it for both after EUR changed. It reads `extract/`, so build EUR and the target once before. Without `--write` it only shows what it would change and what it refuses. A rename: `rename_symbol.py --version eur --cascade` first, then this for both regions |
@@ -238,10 +236,16 @@ project Codex trusts.
 .
 ├── orig/                # user-supplied baseroms (gitignored)
 ├── extract/             # dsd rom extract output (gitignored)
-├── config/<ver>/        # dsd init output: delinks, relocs, symbols
-├── src/                 # decompiled game code (C/C++) + .s ships
-├── include/             # shared headers
-├── libs/                # SDK / third-party libraries
+├── config/<ver>/        # names, addresses and the file that covers each address
+├── src/
+│   ├── main/            # the part that is always in memory: game code and most library code
+│   │   ├── data/, bss/  # tables and texts; variables without a starting value
+│   │   └── itcm/        # code in fast memory
+│   ├── overlayNNN/      # one folder per overlay, EUR
+│   └── usa/, jpn/       # the same folders for USA and JPN, made by tools/region_sync.py
+├── include/game/        # the game's headers, one subject each
+├── libs/                # library headers (<nitro/…>, <nnsys/…>, <runtime/…>) and small functions
+├── docs/                # how the code and the project work
 ├── tools/               # configure.py, progress.py, generators, helpers
 ├── build/               # ninja output (gitignored)
 ├── assets/              # logos, map of the game, a progress chart (CI keeps the live ones on `progress-visuals`)
@@ -249,6 +253,9 @@ project Codex trusts.
 ├── CLAUDE.md            # pointer to AGENTS.md (adds no rules)
 └── README.md
 ```
+
+[A tour of the code](docs/code-tour.md#how-the-folders-fit-together) says more about
+`src/`, `include/`, `libs/` and `config/`.
 
 ## Toolchain
 
@@ -321,8 +328,9 @@ named file against a known build copy before considering a hash update.
 - **Source layout:** `src/<module>/` (for example `src/overlay004/`, `src/main/`)
   is the EUR baseline. `src/<region>/` (`src/usa/`, `src/jpn/`) holds the
   region-specific ports that `tools/region_sync.py` derives from it (edit the EUR
-  file and run it again, not the port), and `libs/` is region-neutral SDK code,
-  each library with an `include/` that `configure.py` adds to `-i` automatically.
+  file and run it again, not the port), and `libs/` is region-neutral code, most of
+  it the SDK's, each library with an `include/` that `configure.py` adds to `-i`
+  automatically.
   `configure.py` filters the source trees per region on its own.
 - **Symbols:** rename in `config/<ver>/**/symbols.txt` (convention
   `ModuleName_FunctionName`, for example `Duel_DrawCard`); never hand-edit
@@ -338,9 +346,7 @@ named file against a known build copy before considering a hash update.
 
 - **macOS (Apple Silicon):** install the
   [Game Porting Toolkit cask](https://github.com/Gcenx/homebrew-wine) and
-  Rosetta 2 (see [`docs/machine-setup.md`](docs/machine-setup.md); the
-  reasoning is `docs/research/wine-migration.md` at the tag
-  `archive/pre-redesign-2026-09-23`).
+  Rosetta 2 (see [`docs/machine-setup.md`](docs/machine-setup.md)).
   `configure.py` takes `wine` from `PATH`, else `wine64`, and defaults `WINEPREFIX` to
   `<checkout>/.wine-lane` (auto-created, gitignored) so each checkout has its
   own wineserver (set `WINEPREFIX` to override); the `mwld` link step stays
@@ -372,11 +378,9 @@ strips `.DS_Store` files before `dsd rom build` scans `extract/<ver>/files/`,
 `tools/patch_ov004_veneers.py` keeps overlay 4's table entry right, and
 `tools/patch_rom_header_crc.py` writes the two ROM-header CRCs.
 
-## Reference projects
+## Reference project
 
 [dqix](https://github.com/StanHash/dqix) is the template this repository
 follows (the same `dsd` workflow, `configure.py` shape and ninja rules); the
 differences are that the baserom lives at `orig/baserom_<version>.nds`, its
 SHA-1 is verified at configure time, and the default language is C.
-[SonicRushAdventure-Decomp](https://github.com/RushRE/SonicRushAdventure-Decomp)
-predates `dsd` and is a reference only; this project does not use its layout.

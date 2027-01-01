@@ -285,18 +285,13 @@ extern int Ov017_CloseDialog(Dialog *dialog);
 extern int Ov017_UpdateDialog(Dialog *dialog);
 extern int Ov017_AddDialogSprites(Dialog *dialog);
 
-/* Player_GetNextLevelExp  the experience for the level after this one */
 #define HIGHEST_LEVEL 99
 
 /* Cards. */
 extern u32 Card_GetId(int index);            /* the number of a card */
 extern char *Card_GetName(int id);           /* its name */
 extern int Card_GetFrame(int id);             /* its kind: 0 to 3 monster, 7 spell, 8 trap */
-/* Card_IsToken  it is a token */
 extern int Card_WasObtained(int id);             /* not 0: the player has obtained it */
-extern int Card_HasDuelUseMark(int card);             /* the player has used it; not certain */
-
-/* Runtime_SetRandomSeed  starts the random numbers */
-/* rand  a random number */
+extern int Card_HasDuelUseMark(int card);       /* a duel sets it for the cards that were used */
 
 #endif /* GAME_OV017_CORE_H_ */

@@ -2,64 +2,64 @@
 #include "game/object_animation.h"
 #include "game/object3d.h"
 
-int Object3d_SetColourAnimationMode(Object3d *o, unsigned int mode, int val, int flag) {
-    if (o != 0 && o->colourTracks != 0) {
+int Object3d_SetColourAnimationMode(Object3d *object, unsigned int mode, int frame, int loop) {
+    if (object != 0 && object->colourTracks != 0) {
         unsigned int i;
-        unsigned int count = o->colourTracks->count;
+        unsigned int trackCount = object->colourTracks->count;
 
-        for (i = 0; i < count; i++) {
-            ColourState *entries = o->colourStates;
+        for (i = 0; i < trackCount; i++) {
+            ColourState *entries = object->colourStates;
             int j;
-            ColourState *e = &entries[i];
+            ColourState *state = &entries[i];
 
-            e->flags.on = -1;
-            if (flag >= 0) {
-                e->flags.loop = flag;
+            state->flags.on = -1;
+            if (loop >= 0) {
+                state->flags.loop = loop;
             }
             switch (mode) {
-            case 0:
-                val = 0;
-                case 6: {
+            case ANIMATION_REWIND:
+                frame = 0;
+                case ANIMATION_SET_FRAME: {
                     for (j = 0; j < COLOUR_CURVES; j++) {
-                        ColourCurve *c = o->colourTracks->tracks[i]->curves[j];
-                        int height = c->duration;
-                        int width = c->count;
+                        ColourCurve *curve = object->colourTracks->tracks[i]->curves[j];
+                        int duration = curve->duration;
+                        int count = curve->count;
 
-                        if (height > 0 && val < height * width) {
-                            e->values[j].frame = val;
-                            e->values[j].index = val / height;
+                        if (duration > 0 && frame < duration * count) {
+                            state->values[j].frame = frame;
+                            state->values[j].index = frame / duration;
                         } else {
-                            e->values[j].frame = 0;
-                            e->values[j].index = 0;
+                            state->values[j].frame = 0;
+                            state->values[j].index = 0;
                         }
                     }
                 }
-            case 5:
-                e->flags.forward = 0;
-                e->flags.backward = 0;
-                e->flags.stepForward = 0;
-                e->flags.stepBackward = 0;
+            case ANIMATION_STOP:
+                state->flags.forward = 0;
+                state->flags.backward = 0;
+                state->flags.stepForward = 0;
+                state->flags.stepBackward = 0;
                 break;
-            case 7:
-                e->flags.done = 0;
+            case ANIMATION_NEW_FRAME:
+                state->flags.done = 0;
                 break;
-            case 1:
-                e->flags.forward = -1;
-                e->flags.backward = 0;
-                e->flags.stepBackward = 0;
+            case ANIMATION_PLAY:
+                state->flags.forward = -1;
+                state->flags.backward = 0;
+                state->flags.stepBackward = 0;
                 break;
-            case 2:
-                e->flags.backward = -1;
-                e->flags.forward = 0;
-                e->flags.stepForward = 0;
+            case ANIMATION_PLAY_BACKWARD:
+                state->flags.backward = -1;
+                state->flags.forward = 0;
+                state->flags.stepForward = 0;
                 break;
-            case 3:
-                e->flags.stepForward = -1;
-                e->flags.backward = 0;
+            case ANIMATION_STEP:
+                state->flags.stepForward = -1;
+                state->flags.backward = 0;
                 break;
-            case 4:
-                e->flags.stepBackward = -1;
-                e->flags.forward = 0;
+            case ANIMATION_STEP_BACKWARD:
+                state->flags.stepBackward = -1;
+                state->flags.forward = 0;
                 break;
             }
         }

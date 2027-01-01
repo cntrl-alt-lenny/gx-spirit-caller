@@ -4,7 +4,7 @@
 
 /* Advance the shared step when its callback finishes. Return 1 at the null sentinel. */
 int Ov020_RunQuizScene(void) {
-    Ov020Step step = gOv020_QuizSteps[gSharedState.step];
+    SceneStep step = gOv020_QuizSteps[gSharedState.step];
 
     if (step != 0) {
         if (step() != 0) {

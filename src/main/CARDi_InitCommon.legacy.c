@@ -1,14 +1,14 @@
 #include "game/cartridge_state.h"
 #include "game/pxi_callbacks.h"
 #include "game/card_service.h"
+#include "game/rom_header.h"
+#include "game/shared_work.h"
 #include <nitro/mi.h>
 #include <nitro/os_cache.h>
 #include <nitro/os_sync.h>
 
-/* 2 when the program did not start from the game card (guess: from download play). */
-#define BOOT_SOURCE (*(unsigned short *)0x027ffc40)
-#define BOOT_WITHOUT_CARD 2
-#define CARD_FIFO_TAG 11
+/* Cartridge_GetHeaderCopy gives it out. */
+#define ROM_HEADER_COPY ((void *)0x027ffa80)
 
 extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
 
@@ -30,8 +30,7 @@ void CARDi_InitCommon(void) {
     FillMem(&gCardRequest, 0, sizeof(gCardRequest));
     DC_FlushRange(&gCardRequest, sizeof(gCardRequest));
     if (BOOT_SOURCE != BOOT_WITHOUT_CARD) {
-        /* keep a copy of the ROM header */
-        MI_CpuCopyBytes((void *)0x027ffe00, (void *)0x027ffa80, 0x160);
+        MI_CpuCopyBytes(RUNNING_ROM_HEADER, ROM_HEADER_COPY, ROM_HEADER_SIZE);
     }
     InitQueue(&service->lockQueue);
     InitQueue(&service->busyQueue);
@@ -39,7 +38,7 @@ void CARDi_InitCommon(void) {
     OS_CreateThread(&service->taskThread, CARDi_TaskThread, 0, &gCartridgeRomOffset,
         sizeof(service->taskStack), service->taskPriority);
     OS_WakeupThreadDirect(&service->taskThread);
-    PXI_SetFifoRecvCallback(CARD_FIFO_TAG, (void (*)(int, unsigned int, int))CARDi_OnFifoRecv);
+    PXI_SetFifoRecvCallback(PXI_TAG_CARD, (void (*)(int, unsigned int, int))CARDi_OnFifoRecv);
     if (BOOT_SOURCE != BOOT_WITHOUT_CARD) {
         CARD_Enable(1);
     }

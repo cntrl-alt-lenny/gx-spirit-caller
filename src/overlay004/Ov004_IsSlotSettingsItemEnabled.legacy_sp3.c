@@ -1,32 +1,32 @@
 #include "ov004_wifi.h"
 
-/* Items: 0 and 1 the network's name and key; 2 and 3 address automatic yes or no, 4 to 6 the
- * address fields; 7 and 8 DNS automatic yes or no, 9 and 10 the DNS fields. */
+/* Fields that are filled in automatically cannot be chosen, nor the name and key of a network that
+ * AOSS or WARP has set up. An automatic DNS needs an automatic address. */
 int Ov004_IsSlotSettingsItemEnabled(int item) {
     WifiProfile *settings = Ov004_GetProfile();
     int result = 1;
 
     switch (item) {
-    case 7:
+    case SLOT_ITEM_AUTO_DNS:
         if (settings->autoAddress == 0) {
             result = 0;
         }
         break;
-    case 0:
-    case 1:
+    case SLOT_ITEM_NAME:
+    case SLOT_ITEM_KEY:
         if (settings->data.status == 1 || settings->data.status == 2) {    /* AOSS, WARP */
             result = 0;
         }
         break;
-    case 4:
-    case 5:
-    case 6:
+    case SLOT_ITEM_ADDRESS:
+    case SLOT_ITEM_SUBNET_MASK:
+    case SLOT_ITEM_GATEWAY:
         if (settings->autoAddress != 0) {
             result = 0;
         }
         break;
-    case 9:
-    case 10:
+    case SLOT_ITEM_DNS1:
+    case SLOT_ITEM_LAST:
         if (settings->autoDns != 0) {
             result = 0;
         }

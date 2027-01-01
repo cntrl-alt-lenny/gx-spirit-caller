@@ -16,5 +16,6 @@ int Ov004_MakeWarpFirstAnswer(WarpPacket *packet) {
     if (gOv004_WarpWantsMac != 0) {
         p = Ov004_AddWarpItem(p, 4, &gOv004_WarpOwnMac, sizeof(gOv004_WarpOwnMac));
     }
-    return Ov004_MakeWarpPacket(packet, 2, &gOv004_WarpMessage, p - (u8 *)gOv004_WarpMessageOut + 8, 0);
+    return Ov004_MakeWarpPacket(packet, WARP_PACKET_FIRST_ANSWER, &gOv004_WarpMessage,
+                                p - (u8 *)gOv004_WarpMessageOut + 8, 0);
 }

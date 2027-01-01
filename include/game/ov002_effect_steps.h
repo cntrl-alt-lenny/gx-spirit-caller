@@ -17,8 +17,6 @@ enum {
     EFFECT_KEY_SUMMON_TARGET = BOTTOMLESS_TRAP_HOLE
 };
 
-enum { OFF_FIELD_TRIGGER = 2 };
-
 void Ov002_QueueAddSlotEffect(int player, int slot, u16 effectKey, int kindAndParameter, u16 value);
 
 #endif /* GAME_OV002_EFFECT_STEPS_H_ */

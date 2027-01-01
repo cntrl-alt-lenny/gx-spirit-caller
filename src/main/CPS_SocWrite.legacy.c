@@ -1,5 +1,5 @@
-/* CPS_SocWrite: drain the pending-bytes buffer of the connection held by
- * gOsThreadInfo: send through CPSi_SocWrite2, then slide any unsent tail down. */
+/* Sends what is still pending and then `data`; keeps the unsent rest of the pending bytes. Returns
+ * how many bytes of `data` went out. */
 #include "game/cps.h"
 #include <runtime/string.h>
 

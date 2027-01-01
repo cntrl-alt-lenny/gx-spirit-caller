@@ -1,4 +1,4 @@
-#include "game/ov002_effect_cards.h"
+#include "game/card_ids.h"
 #include "../game/ov002_effect.h"
 #include "../game/ov002_card_search.h"
 

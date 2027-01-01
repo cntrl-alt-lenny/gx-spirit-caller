@@ -5,11 +5,11 @@
 #include "game/script_state.h"
 
 extern int String_Find(const char *text, const char *pattern);
-struct GraphicsFile;                /* game/graphics_file.h */
 extern void *Card_LoadTexture16(int card);
 extern void *MonsterPicture_Load(char *path);
 
-/* Mode 1 stops after reading. Mode 2 only processes data already in memory. */
+/* Handles the next load. LOADS_READ stops after reading a file; LOADS_COPY only handles one that is
+ * in memory already. */
 int LoadQueue_Run(int mode) {
     ScriptShared *shared = &gScriptShared;
     ScriptLoadRequest *entry;
@@ -19,9 +19,10 @@ int LoadQueue_Run(int mode) {
     }
     entry = &shared->loads[shared->loadStart];
     if (entry->data == 0) {
-        if (mode == 2) {
+        if (mode == LOADS_COPY) {
             return 0;
         }
+        /* The names of card pictures hold the four digits of the card number. */
         switch (entry->type) {
         case LOAD_TEXTURE:
             if (String_Find(entry->name, gCardTexture16PathMarker) >= 0) {
@@ -53,7 +54,7 @@ int LoadQueue_Run(int mode) {
             entry->out->file = entry->data;
             break;
         }
-        if (mode == 1) {
+        if (mode == LOADS_READ) {
             return 1;
         }
     }

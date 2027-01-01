@@ -1,3 +1,4 @@
+#include "game/hw_registers.h"
 #include "game/runtime_math.h"
 #include "game/object_fade.h"
 
@@ -29,5 +30,5 @@ void Object3d_UpdateFade(void) {
         start = fade->start;
         fade->value = start + _ffix(_fmul(ratio, _fflt(fade->end - start)));
     }
-    G2x_SetPlaneBrightness((volatile unsigned short *)0x4000050, 3, fade->value);
+    G2x_SetPlaneBrightness(&REG_BLDCNT, 3, fade->value);
 }

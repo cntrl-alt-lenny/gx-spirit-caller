@@ -1,5 +1,5 @@
-/* Chapter 33. Three duels at the Spirit Gates. A win only counts if the opponent has special summoned
- * Uria, Hamon or Raviel in it; if not, the duel comes again. */
+/* Chapter 33. Three duels at the Spirit Gates. A win only counts if the opponent has special
+ * summoned Uria, Hamon or Raviel in it; if not, the duel comes again. */
 #include "game/story_chapters.h"
 #include "game/story_events.h"
 #include "game/system_calls.h"
@@ -99,6 +99,7 @@ void Story_HandleChapter33(StoryRequest *event) {
                 return;
             }
         case 5:
+            /* part 2: so in the original */
             event->chapterScript = CHAPTER_SCRIPT(33, 2, 5);
             return;
         case 2:
@@ -143,6 +144,7 @@ void Story_HandleChapter33(StoryRequest *event) {
                 return;
             }
         case 5:
+            /* part 2: so in the original */
             event->chapterScript = CHAPTER_SCRIPT(33, 2, 5);
             return;
         case 2:

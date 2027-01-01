@@ -72,17 +72,17 @@ int Ov006_UpdateListInput(ListPage *page) {
                 case MENU_TRADE_CARD:
                     switch (choice) {
                     case ITEM_TO_TRUNK:
-                        i = 0;
+                        i = LIST_TRUNK;
                         goto moveCard;
                     case ITEM_TO_DECK:
                     case ITEM_TO_TRADE:
-                        i = 1;
+                        i = LIST_DECK;
                         goto moveCard;
                     case ITEM_TO_SIDE:
-                        i = 2;
+                        i = LIST_SIDE;
                         goto moveCard;
                     case ITEM_TO_FUSION:
-                        i = 3;
+                        i = LIST_FUSION;
                     moveCard:
                         page->request.kind = LIST_REQUEST_MOVE;
                         page->request.a = i;
@@ -230,6 +230,7 @@ int Ov006_UpdateListInput(ListPage *page) {
             Ov006_StopDrag(drag);
         }
     } else if (page->ready) {
+        /* The pen: the scroll bar, a button or a card, and a card that is picked up. */
         if (Touch_IsHeld() || Touch_IsReleased()) {
             Touch_GetPoint(&x, &y);
             view = &page->views[page->list];
@@ -261,15 +262,15 @@ int Ov006_UpdateListInput(ListPage *page) {
                             case PAGE_DECK_EDIT:
                             case PAGE_DECK_TUNE:
                                 place = gOv006_MenuItemsDeckEdit;
-                                buttonCount = 12;
+                                buttonCount = DECK_EDIT_PLACES;
                                 break;
                             case PAGE_TRADE_LIST:
                                 place = gOv006_MenuItemsTradeList;
-                                buttonCount = 11;
+                                buttonCount = TRADE_LIST_PLACES;
                                 break;
                             default:
                                 place = gOv006_MenuItemsOther;
-                                buttonCount = 3;
+                                buttonCount = OTHER_PLACES;
                                 break;
                             }
                             for (buttonIndex = 0; buttonIndex < buttonCount; place++, buttonIndex++) {
@@ -347,6 +348,8 @@ int Ov006_UpdateListInput(ListPage *page) {
                 }
             }
         } else if ((keys & KEY_A) && page->cursorOnList == 0) {
+            /* A on a button, and below on a card; B goes back, SELECT changes the view, X goes from
+             * the buttons to the list and back. */
             switch (page->mode) {
             case PAGE_DECK_EDIT:
             case PAGE_DECK_TUNE:
@@ -422,29 +425,30 @@ int Ov006_UpdateListInput(ListPage *page) {
             page->cursorOnList = page->cursorOnList == 0 ? 1 : 0;
         } else if ((keys & (KEY_L | KEY_R)) && page->mode != PAGE_CARD_LIST
                 && page->list != LIST_RELATED) {
+            /* L and R: the list before or after this one. */
             PLAY_SOUND(SOUND_TAB);
             switch (page->mode) {
             case PAGE_DECK_EDIT:
             case PAGE_DECK_TUNE:
             case PAGE_LIMIT_LIST:
-                low = 0;
-                high = 3;
+                low = LIST_TRUNK;
+                high = LIST_FUSION;
                 break;
             case PAGE_SIDE_EXCHANGE:
-                low = 1;
-                high = 2;
+                low = LIST_DECK;
+                high = LIST_SIDE;
                 break;
             case PAGE_TRADE_LIST:
-                low = 0;
-                high = 1;
+                low = LIST_TRUNK;
+                high = LIST_DECK;
                 break;
-            case PAGE_CARD_LIST:
-                low = 0;
+            case PAGE_CARD_LIST:            /* never here, see the condition above */
+                low = LIST_TRUNK;
                 high = low;
                 break;
             default:
-                low = 1;
-                high = 3;
+                low = LIST_DECK;
+                high = LIST_FUSION;
                 break;
             }
             if (keys & KEY_L) {
@@ -480,8 +484,10 @@ int Ov006_UpdateListInput(ListPage *page) {
             int low;
             int high;
 
+            /* The pad on the buttons. */
             PLAY_SOUND(SOUND_CURSOR);
             if (page->list == LIST_RELATED) {
+                /* Only the places of "view", "sort" and "jump". */
                 if (page->mode == PAGE_DECK_EDIT || page->mode == PAGE_DECK_TUNE) {
                     low = 1;
                     high = 3;
@@ -493,19 +499,19 @@ int Ov006_UpdateListInput(ListPage *page) {
                 switch (page->mode) {
                 case PAGE_DECK_EDIT:
                     low = 0;
-                    high = 11;
+                    high = DECK_EDIT_PLACES - 1;
                     break;
                 case PAGE_TRADE_LIST:
                     low = 0;
-                    high = 10;
+                    high = TRADE_LIST_PLACES - 1;
                     break;
                 case PAGE_DECK_TUNE:
                     low = 1;
-                    high = 11;
+                    high = DECK_EDIT_PLACES - 1;
                     break;
                 default:
                     low = 0;
-                    high = 2;
+                    high = OTHER_PLACES - 1;
                     break;
                 }
             }
@@ -527,6 +533,7 @@ int Ov006_UpdateListInput(ListPage *page) {
             ListView *view = &page->views[page->list];
             int rows;
 
+            /* The pad in the list. */
             old = *view;
             rows = page->list == LIST_RELATED ? RELATED_ROWS : LIST_ROWS;
             newRows = Ov006_BringRowIntoView(page, page->list);
@@ -635,10 +642,14 @@ checkTime:
             page->request.b = 0;
         }
     }
-    if ((u32)(page->mode - 1) <= 1 && Link_GetKind() && !Link_IsConnected()) {
+    /* The two pages that need the other player. */
+    if ((u32)(page->mode - PAGE_SIDE_EXCHANGE) <= PAGE_TRADE_LIST - PAGE_SIDE_EXCHANGE &&
+            Link_GetKind() && !Link_IsConnected()) {
         page->result = LIST_RESULT_LINK_LOST;
         return 1;
     }
+
+    /* Shows the chosen card, and draws again what has changed. */
     current = &page->views[page->list];
     rows = page->list == LIST_RELATED ? RELATED_ROWS : LIST_ROWS;
     if (current->scrolls) {

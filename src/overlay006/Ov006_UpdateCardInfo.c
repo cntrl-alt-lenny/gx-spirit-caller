@@ -1,7 +1,5 @@
 #include "game/ov006_core.h"
 
-#define SIGNAL_SECOND_VIEW 4        /* a bit of shared value 0 */
-
 int Ov006_UpdateCardInfo(CardInfo *info) {
     if (info->isShown) {
         int signals;
@@ -26,13 +24,13 @@ int Ov006_UpdateCardInfo(CardInfo *info) {
             }
         }
         CardText_Update();
-        signals = Script_GetSharedValue(0);
+        signals = Script_GetSharedValue(SHARED_FLAGS);
         if (info->isSecondView) {
             signals |= SIGNAL_SECOND_VIEW;
         } else {
             signals &= ~SIGNAL_SECOND_VIEW;
         }
-        Script_SetSharedValue(0, signals);
+        Script_SetSharedValue(SHARED_FLAGS, signals);
     }
     return 0;
 }

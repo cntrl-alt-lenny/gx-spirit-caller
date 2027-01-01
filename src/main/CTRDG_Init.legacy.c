@@ -14,14 +14,17 @@ void CTRDG_Init(void) {
     Cartridge_InitLock();
     gCtrdgPulledOut = 0;
     PXI_Init();
-    while (PXI_IsCallbackReady(13, 1) == 0) {
+    while (PXI_IsCallbackReady(PXI_TAG_CARTRIDGE, 1) == 0) {
     }
-    PXI_SetFifoRecvCallback(13, (void (*)(int, unsigned int, int))CTRDGi_CallbackForInitModuleInfo);
+    PXI_SetFifoRecvCallback(PXI_TAG_CARTRIDGE,
+        (void (*)(int, unsigned int, int))CTRDGi_CallbackForInitModuleInfo);
     Cartridge_InitSharedInfo();
-    PXI_SetFifoRecvCallback(13, 0);
-    PXI_SetFifoRecvCallback(13, (void (*)(int, unsigned int, int))CTRDGi_PulledOutCallback);
+    PXI_SetFifoRecvCallback(PXI_TAG_CARTRIDGE, 0);
+    PXI_SetFifoRecvCallback(PXI_TAG_CARTRIDGE,
+        (void (*)(int, unsigned int, int))CTRDGi_PulledOutCallback);
     gCtrdgPulledOutCallback = 0;
     CTRDGi_InitTaskThread(&gCtrdgTaskThreadMemory);
-    PXI_SetFifoRecvCallback(17, (void (*)(int, unsigned int, int))CTRDGi_CallbackForSetPhi);
+    PXI_SetFifoRecvCallback(PXI_TAG_CARTRIDGE_PHI,
+        (void (*)(int, unsigned int, int))CTRDGi_CallbackForSetPhi);
     CTRDG_Enable(0);
 }

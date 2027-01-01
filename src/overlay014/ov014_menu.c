@@ -169,8 +169,8 @@ int Ov014_UpdateMenu(CharaMakeMenu *menu) {
     switch (menu->state) {
     case MENU_FADE_IN:
         ++menu->timer;
-        GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, menu->timer - 16);
-        GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, menu->timer - 16);
+        GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, menu->timer - 16);
+        GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, menu->timer - 16);
         if (menu->timer >= 16) {
             menu->state = MENU_RUN;
             menu->timer = 0;
@@ -183,8 +183,8 @@ int Ov014_UpdateMenu(CharaMakeMenu *menu) {
         break;
     case MENU_FADE_OUT:
         ++menu->timer;
-        GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, -menu->timer);
-        GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, -menu->timer);
+        GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, -menu->timer);
+        GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, -menu->timer);
         if (menu->timer >= 16) {
             done = 1;
         }

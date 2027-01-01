@@ -1,3 +1,5 @@
+/* The scene that connects two consoles nearby: its upper screen, its steps in the order of
+ * gOv004_WirelessSceneSteps, and the way on to the next scene. */
 #include "game/ov004_strings.h"
 #include "game/scene.h"
 #include "game/ov004_core.h"
@@ -168,7 +170,7 @@ void Ov004_OpenUpperScreen(void) {
         load.map = (int)&scene->upperMap[0x400];
         load.extendedSlot = 2;
         load.useExtendedPalette = 1;
-        load.paletteOffset = 0x200;
+        load.paletteOffset = EXTENDED_PALETTE_SIZE;
         GraphicsLoad_Run(&load);
         Memory_Free(load.file);
         GraphicsLoad_Init(&load);
@@ -178,7 +180,7 @@ void Ov004_OpenUpperScreen(void) {
         load.map = (int)&scene->upperMap[0x480];
         load.extendedSlot = 2;
         load.useExtendedPalette = 1;
-        load.paletteOffset = 0x400;
+        load.paletteOffset = 2 * EXTENDED_PALETTE_SIZE;
         GraphicsLoad_Run(&load);
         Memory_Free(load.file);
     } else {
@@ -209,14 +211,14 @@ void Ov004_OpenUpperScreen(void) {
         load.map = (int)&scene->upperMap[0x200];
         load.extendedSlot = 2;
         load.useExtendedPalette = 1;
-        load.paletteOffset = 0x200;
+        load.paletteOffset = EXTENDED_PALETTE_SIZE;
         GraphicsLoad_Run(&load);
         Memory_Free(load.file);
     }
     REG_BG1CNT = (REG_BG1CNT & ~BGCNT_PRIORITY) | 3;
     REG_BG1OFS = 0;
     REG_BG1CNT = (REG_BG1CNT & BGCNT_KEEP) | BG_TILES(7) | BG_MAP(2);
-    MIi_CpuClearFast(0, G2_GetBG1CharPtr(), 0x20);
+    MIi_CpuClearFast(0, G2_GetBG1CharPtr(), TILE_SIZE);
     Palette_MakeGradient(palette, TITLE_COLOUR, 0x779b);
     MIi_CpuCopyFast(palette, BG_PALETTE(2), PALETTE_SIZE);
     MIi_CpuCopyFast(gTextPalette, BG_PALETTE(0), PALETTE_SIZE);
@@ -243,9 +245,9 @@ int Ov004_InitWirelessScene(void) {
     MI_CpuFill8(scene, 0, sizeof(ConnectScene));
     Link_SetKind(LINK_KIND_WIRELESS);
     gOv004_Scene.fade = 16;
-    GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, -gOv004_Scene.fade);
-    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, -gOv004_Scene.fade);
-    G2x_SetBlendAlpha_(&REG_BLDCNT, PLANE_BG0, WINDOW_0_MASK, 16, 0);
+    GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, -gOv004_Scene.fade);
+    GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, -gOv004_Scene.fade);
+    G2x_SetBlendAlpha_(&REG_BLDCNT, PLANE_BG0, PLANES_AND_BACKDROP, 16, 0);
     REG_DB_BLDCNT = 0;
     REG_POWCNT1 |= LCD_SWAP;
     Screen_Reset();
@@ -288,7 +290,7 @@ int Ov004_InitWirelessScene(void) {
     SpriteList_Create(ENGINE_SUB);
     Save_ReadFriends(gOv004_Scene.friends);
     G2x_SetPlaneBrightness(&REG_DB_BLDCNT, PLANE_BG2 | PLANE_BG3 | PLANE_OBJ, -16);
-    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, 0);
+    GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, 0);
     switch (Wireless_GetActivity()) {
     case LINK_DUEL:
     case LINK_MATCH:
@@ -315,7 +317,7 @@ int Ov004_InitWirelessScene(void) {
         Ov004_CloseDialog(&gOv004_Dialog);
         break;
     }
-    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, -scene->fade);
+    GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, -scene->fade);
     REG_DB_BLDCNT = 0;
     return 1;
 }
@@ -461,9 +463,9 @@ int Ov004_RunWirelessScreens(void) {
     SpriteList_Send(ENGINE_SUB);
     SpriteList_Clear(ENGINE_MAIN);
     SpriteList_Clear(ENGINE_SUB);
-    G2x_SetBlendAlpha_(&REG_BLDCNT, PLANE_BG0, WINDOW_0_MASK, 16, 0);
-    GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, -scene->fade);
-    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, -scene->fade);
+    G2x_SetBlendAlpha_(&REG_BLDCNT, PLANE_BG0, PLANES_AND_BACKDROP, 16, 0);
+    GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, -scene->fade);
+    GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, -scene->fade);
     return 0;
 }
 
@@ -479,10 +481,10 @@ int Ov004_EndWirelessScene(void) {
     u32 i;
     DeckCards *deck;
 
-    G2x_SetPlaneBrightness(&REG_BLDCNT, WINDOW_0_MASK, -16);
-    G2x_SetPlaneBrightness(&REG_DB_BLDCNT, WINDOW_0_MASK, -16);
-    GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, 0);
-    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, 0);
+    G2x_SetPlaneBrightness(&REG_BLDCNT, PLANES_AND_BACKDROP, -16);
+    G2x_SetPlaneBrightness(&REG_DB_BLDCNT, PLANES_AND_BACKDROP, -16);
+    GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, 0);
+    GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, 0);
     Ov004_FreeSprites(&gOv004_Scene.sprites);
     SpriteList_Free(ENGINE_MAIN);
     SpriteList_Free(ENGINE_SUB);
@@ -494,6 +496,7 @@ int Ov004_EndWirelessScene(void) {
     case SCREEN_DUEL:
         if (Wireless_HasActivity()) {
             gSharedState.fieldBackground = gSharedState.random % 18;
+            /* controls: 0 this console, 2 the other one. */
             if (Wireless_IsParent()) {
                 gSharedState.player = 0;
                 gSharedState.controls[0] = 0;
@@ -507,7 +510,7 @@ int Ov004_EndWirelessScene(void) {
             gSharedState.duelists[1] = 0;
             gSharedState.timedDuel = 0;
             gSharedState.timeLimit = -1;
-            gSharedState.firstPlayer = 2;
+            gSharedState.firstPlayer = 2;       /* not known yet: overlay 3 finds out */
             if (Wireless_GetActivity() == LINK_MATCH) {
                 gSharedState.duelType = 1;
             } else {

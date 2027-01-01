@@ -1,4 +1,4 @@
-/* DWC_SetGsProfileId: memset + 2 helpers (sub-sp + pop-pc -> .legacy_sp3.c). */
+/* Makes the record a friend of whom only the profile ID is known (kind 3). */
 #include "game/dwc_account.h"
 #include <nitro/dwc_friend.h>
 #include <nitro/mi.h>

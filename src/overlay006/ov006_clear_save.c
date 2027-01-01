@@ -4,8 +4,6 @@
 #include "game/ov006_clear_save.h"
 #include "game/ov006_scene.h"
 
-/* Save_Write  saves the game; returns 1 without an error */
-
 enum {
     STEP_INIT, STEP_FINISH, STEP_OPEN_DIALOG, STEP_CLOSE_DIALOG, STEP_DIALOG, STEP_END
 };

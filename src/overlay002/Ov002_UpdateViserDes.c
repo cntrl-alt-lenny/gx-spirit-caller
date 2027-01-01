@@ -19,7 +19,7 @@ void Ov002_UpdateViserDes(int player, int slot, int skip) {
                 Ov002_QueueRemoveSlotLinkBySource(
                         targetPlayer, targetSlot, (u16)((u8)player | ((u8)slot << 8)), 1);
                 if (skip == 0) {
-                    if (((SLOT(player, slot).flags >> 6) & 1) == 0) {
+                    if (((SLOT(player, slot).flags >> SLOT_EFFECTS_DISABLED_BIT) & 1) == 0) {
                         Ov002_QueueCardActivation(player, slot,
                                 SLOT(player, slot).card.index * 2 + SLOT(player, slot).card.player);
                         Ov002_DestroySlotBySourceId(targetPlayer, targetSlot, targetPlayer != player,

@@ -39,8 +39,13 @@ enum {
     EVENT_END_BATTLE = 23
 };
 
-/* Trigger words put the event in bits 25..30 and the player in bit 31. */
-#define TRIGGER_BITS(event) (((event) << 25) | 0x200000)
+/* A trigger word has the card id in bits 0..15, the slot in 16..20, the category in 21..23,
+ * swapPlayer in 24, the event in 25..30 and the player in bit 31. TRIGGER_BITS is for a card in
+ * a slot, OFF_FIELD_TRIGGER_BITS for one elsewhere: NO_EFFECT_SLOT or the area stands for the slot. */
+#define TRIGGER_CATEGORY(category) ((category) << 21)
+#define TRIGGER_BITS(event) (((event) << 25) | TRIGGER_CATEGORY(ON_FIELD_TRIGGER))
+#define OFF_FIELD_TRIGGER_BITS(event, area) \
+    (((event) << 25) | TRIGGER_CATEGORY(OFF_FIELD_TRIGGER) | ((area) << 16))
 #define ATTACK_TRIGGER TRIGGER_BITS(EVENT_ATTACK)
 #define AFTER_DAMAGE_TRIGGER TRIGGER_BITS(EVENT_AFTER_DAMAGE)
 #define DESTRUCTION_TRIGGER TRIGGER_BITS(EVENT_DESTROYED)

@@ -1,15 +1,16 @@
 /* One frame of the picture behind the portraits: a wipe over it, the change to another picture, and
  * its effect. */
+#include "game/hw_registers.h"
 #include "game/ov000_story.h"
 
 /* The registers without volatile, as the original has them. */
-#define BG_OFFSETS ((u32 *)0x04001010)
+#define BG_OFFSETS ((u32 *)REG_ADDR_DB_BG0OFS)
 
 /* The map of a wipe. Its picture has the tiles 0, not covered, to 8, all black. */
 #define ABOVE_0(n) ((n) > 0 ? (n) : 0)
 #define COVER_TILE(n) (ABOVE_0(n) < 8 ? ABOVE_0(n) : 8)
-#define WIPE_PALETTE 0x6000
-#define WIPE_FLIPPED 0x800
+#define WIPE_PALETTE MAP_PALETTE(6)
+#define WIPE_FLIPPED 0x800          /* upside down */
 
 /* From two corners to the middle, in two steps: half of the pixels, then all of them. */
 static inline void CoverDiagonally(u16 *map, int limit, int uncovers, int tile, int rows) {
@@ -52,7 +53,7 @@ void Ov000_UpdateBackground(void) {
             break;
         case 1:
             if (wipeTime == 0) {
-                Ov000_HidePlanes(1, PLANE_BG2);
+                Ov000_HidePlanes(SCREEN_SUB, PLANE_BG2);
             }
             break;
         }
@@ -137,18 +138,18 @@ void Ov000_UpdateBackground(void) {
         if (t < 32) {
             int sine = SINE((t << 14) / 32);
             BG_OFFSETS[1] = BG_OFFSETS[0] = (-32 * sine >> 12) & 511;
-            Ov000_RemoveBrightPlanes(1, ALL_PLANES);
-            Ov000_AddBrightPlanes(1, PLANE_BG0 | PLANE_BG1 | PLANE_BACKDROP);
-            Ov000_SetBrightness(1, -(16 * sine >> 12));
+            Ov000_RemoveBrightPlanes(SCREEN_SUB, ALL_PLANES);
+            Ov000_AddBrightPlanes(SCREEN_SUB, PLANE_BG0 | PLANE_BG1 | PLANE_BACKDROP);
+            Ov000_SetBrightness(SCREEN_SUB, -(16 * sine >> 12));
         } else if (t == 32) {
             Ov000_LoadChosenBackground();
-            Ov000_SetBrightness(1, -16);
+            Ov000_SetBrightness(SCREEN_SUB, -16);
         } else if (t <= 64) {
             short sine = SINE(0x4000 - ((t - 32) << 14) / 32);
             int scroll = (sine * 32 >> 12) & 511;
             BG_OFFSETS[0] = scroll;
             BG_OFFSETS[1] = scroll;
-            Ov000_SetBrightness(1, -(sine * 16 >> 12));
+            Ov000_SetBrightness(SCREEN_SUB, -(sine * 16 >> 12));
         } else {
             Ov000_SetBackgroundBlend();
             change = CHANGE_NONE;
@@ -165,6 +166,8 @@ void Ov000_UpdateBackground(void) {
             background->phase = 0;
         }
         if (time == 32) {
+            /* With these effects the picture in front has a file of its own: e or f in the place
+             * of the part of the day, a to c. */
             switch (background->effect) {
             case EFFECT_SCROLLING:
                 background->partOfDay = 4;
@@ -176,13 +179,13 @@ void Ov000_UpdateBackground(void) {
             Ov000_LoadChosenBackground();
         }
         if (time <= 32) {
-            Ov000_RemoveBrightPlanes(1, PLANES_AND_BACKDROP);
-            Ov000_AddBrightPlanes(1, PLANE_BG0 | PLANE_BG1 | PLANE_BACKDROP);
-            Ov000_SetBrightness(1, ((time << 12) / 32 * 16) >> 12);
+            Ov000_RemoveBrightPlanes(SCREEN_SUB, PLANES_AND_BACKDROP);
+            Ov000_AddBrightPlanes(SCREEN_SUB, PLANE_BG0 | PLANE_BG1 | PLANE_BACKDROP);
+            Ov000_SetBrightness(SCREEN_SUB, ((time << 12) / 32 * 16) >> 12);
         } else if (time <= 96) {
-            Ov000_RemoveBrightPlanes(1, PLANES_AND_BACKDROP);
-            Ov000_AddBrightPlanes(1, PLANE_BG0 | PLANE_BG1 | PLANE_BACKDROP);
-            Ov000_SetBrightness(1, (FX(1) - SINE(((time - 32) << 14) / 64)) * 16 >> 12);
+            Ov000_RemoveBrightPlanes(SCREEN_SUB, PLANES_AND_BACKDROP);
+            Ov000_AddBrightPlanes(SCREEN_SUB, PLANE_BG0 | PLANE_BG1 | PLANE_BACKDROP);
+            Ov000_SetBrightness(SCREEN_SUB, (FX(1) - SINE(((time - 32) << 14) / 64)) * 16 >> 12);
         } else {
             change = CHANGE_NONE;
         }

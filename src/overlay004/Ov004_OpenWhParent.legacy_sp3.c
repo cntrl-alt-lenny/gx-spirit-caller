@@ -3,7 +3,7 @@
 #include "ov004_wifi.h"
 
 int Ov004_OpenWhParent(int mode, u16 groupId, u16 channel) {
-    if (gOv004_WhWork->phase != 1) {
+    if (gOv004_WhWork->phase != RADIO_IDLE) {
         OS_HaltForever();
     }
 

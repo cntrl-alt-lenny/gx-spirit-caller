@@ -19,6 +19,9 @@ static inline int busy(void) {
     return gOv002_DuelScene.inputDelay > 0;
 }
 
+/* One step of the menu of actions for the card under the cursor. A new card under the cursor
+ * rebuilds it. While the menu is off, only the board buttons light up. A chosen action blinks until
+ * `timer` runs out and is then recorded. Otherwise it reads the board buttons, then touch or keys. */
 void Ov002_UpdateActionMenu(Ov002ActionMenu *menu) {
     if (menu->active != 0) {
         Ov002Selection selection = gOv002_BoardView_MarkersBase.cursor;
@@ -41,6 +44,7 @@ void Ov002_UpdateActionMenu(Ov002ActionMenu *menu) {
     menu->hover = -1;
     if (menu->active == 0) {
         int x, y;
+        /* A switch here and below, not an if: the build depends on it. */
         switch (busy()) {
         case 0:
             break;

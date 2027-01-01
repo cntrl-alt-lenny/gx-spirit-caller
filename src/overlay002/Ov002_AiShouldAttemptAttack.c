@@ -1,5 +1,5 @@
 #include "game/ov002_prediction.h"
-#include "game/ov002_decision_cards.h"
+#include "game/card_ids.h"
 #include "game/ov002_attack.h"
 #include "game/ov002_slot_stats.h"
 #include "game/ov002_summon.h"
@@ -9,7 +9,7 @@ int Ov002_AiShouldAttemptAttack(int player, int attacker, int target, int checkC
     int opponent = 1 - player;
     int minimumDamage;
 
-    if (!((DUEL.players[player & 1].slots[attacker].flags >> 6) & 1)) {
+    if (!((DUEL.players[player & 1].slots[attacker].flags >> SLOT_EFFECTS_DISABLED_BIT) & 1)) {
         switch (Ov002_GetSlotCardId(player, attacker)) {
         case JIRAI_GUMO:
             if (!Ov002_CanAttackDirectlyWithoutBlockers(player, attacker) || CACHED_ATTACK(player,

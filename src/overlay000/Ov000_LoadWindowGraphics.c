@@ -12,13 +12,13 @@ int Ov000_LoadWindowGraphics(void) {
     SpriteFiles cursorFiles;
     StoryWindow *window = &gOv000_Story_Window;
 
-    Ov000_HidePlanes(1, PLANE_BG2 | PLANE_BG3);
+    Ov000_HidePlanes(SCREEN_SUB, PLANE_BG2 | PLANE_BG3);
     Ov000_UpdateScreens();
     GXS_SetGraphicsMode(0);
     REG_DB_BG2CNT = (REG_DB_BG2CNT & BGCNT_KEEP) | (BG_MAP(1) | BG_256_COLOURS | BG_TILES(1));
     REG_DB_BG3CNT = (REG_DB_BG3CNT & BGCNT_KEEP) | (BG_MAP(3) | BG_TILES(4));
-    MIi_CpuClearFast(0, Layer_GetMap(LAYER_DB_BG2), 0x800);
-    MIi_CpuClearFast(0, Layer_GetMap(LAYER_DB_BG3), 0x800);
+    MIi_CpuClearFast(0, Layer_GetMap(LAYER_DB_BG2), MAP_SIZE);
+    MIi_CpuClearFast(0, Layer_GetMap(LAYER_DB_BG3), MAP_SIZE);
     /* The paths are padded to whole words. */
     gOv000_Story.window.frameFile = File_Load("/bustup/MojiWaku_2.LZ5bg\0\0\0", 4, 0);
     Ov000_LoadWindowFrame(1);
@@ -36,15 +36,15 @@ int Ov000_LoadWindowGraphics(void) {
         load.useArea = 1;
         load.map = -1;
         load.tileOffset = 0x2040;
-        load.paletteOffset = 0x800;
+        load.paletteOffset = 4 * EXTENDED_PALETTE_SIZE;
         load.useExtendedPalette = 1;
         load.extendedSlot = 7;
         GraphicsLoad_Run(&load);
         window->barFile = load.file;
         window->barColoursWaiting = 1;
     }
-    GX_LoadBGPltt(gStoryMenuWindowPalette, 0x1a0, 0x20);
-    GXS_LoadBGPltt(gStoryMenuWindowPalette, 0, 0x20);
+    GX_LoadBGPltt(gStoryMenuWindowPalette, MENU_PALETTE * PALETTE_SIZE, PALETTE_SIZE);
+    GXS_LoadBGPltt(gStoryMenuWindowPalette, 0, PALETTE_SIZE);
 
     if (!window->spritesLoaded) {
         window->spritesLoaded = 1;
@@ -54,7 +54,7 @@ int Ov000_LoadWindowGraphics(void) {
         iconFiles = gOv000_TextIconFiles;
         Sprite_DoNothing();
         SpriteSet_Load(&window->iconAnimations, &window->iconCells, window->icons, 0x1c000, 0x600,
-            ENGINE_SUB, &iconFiles, 1, 0x200, window->iconsLoaded);
+            ENGINE_SUB, &iconFiles, 1, EXTENDED_PALETTE_SIZE, window->iconsLoaded);
         if (window->cursorAnimations != 0) {
             SpriteSet_Free(window->cursorAnimations, window->cursors, window->cursorsLoaded);
         }
@@ -62,11 +62,11 @@ int Ov000_LoadWindowGraphics(void) {
         Sprite_DoNothing();
         /* The banks of the icons are overwritten here; the members for the cursor stay empty. */
         SpriteSet_Load(&window->iconAnimations, &window->iconCells, window->cursors, 0x1c400, 0x1a0,
-            ENGINE_MAIN, &cursorFiles, 0, 0x20, window->cursorsLoaded);
+            ENGINE_MAIN, &cursorFiles, 0, PALETTE_SIZE, window->cursorsLoaded);
     }
 
-    MIi_CpuClearFast(0, Layer_GetMap(LAYER_DB_BG3), 0x800);
-    MIi_CpuClearFast(0, Layer_GetTiles(LAYER_DB_BG3), 0x20);
+    MIi_CpuClearFast(0, Layer_GetMap(LAYER_DB_BG3), MAP_SIZE);
+    MIi_CpuClearFast(0, Layer_GetTiles(LAYER_DB_BG3), TILE_SIZE);
     if (!gOv000_Story.window.startsClosed) {
         Ov000_ShowWindow();
     } else {
@@ -77,6 +77,6 @@ int Ov000_LoadWindowGraphics(void) {
     REG_DB_BG1CNT = (REG_DB_BG1CNT & ~BGCNT_PRIORITY) | 2;
     REG_DB_BG2CNT = (REG_DB_BG2CNT & ~BGCNT_PRIORITY) | 1;
     REG_DB_BG3CNT = REG_DB_BG3CNT & ~BGCNT_PRIORITY;
-    Ov000_HidePlanes(1, PLANE_BG2);
+    Ov000_HidePlanes(SCREEN_SUB, PLANE_BG2);
     return 1;
 }

@@ -1,7 +1,4 @@
-/* SND_DestroyWaveArc: walks the linked list at obj->f_18, clearing each
- * node's first two fields and handing it to DC_StoreRange(node, 8)
- * before advancing (next is saved before the node is cleared).
- */
+/* Cuts the links between a wave archive and the banks that use it. */
 #include "game/sound_commands.h"
 #include <nitro/os_cache.h>
 

@@ -21,8 +21,8 @@ int Ov006_UpdateDrag(Drag *drag) {
         x = penX - drag->penX;
         y = penY - drag->penY;
         REG_DB_BG2OFS = SCROLL_X(-(drag->x + x)) | SCROLL_Y(-(drag->y + y));
-        Script_SetSharedValue(6, x);        /* for the scripts */
-        Script_SetSharedValue(7, y);
+        Script_SetSharedValue(SHARED_DRAG_X, x);
+        Script_SetSharedValue(SHARED_DRAG_Y, y);
     }
     if (drag->redraw) {
         Ov006_DrawDraggedCard(drag);

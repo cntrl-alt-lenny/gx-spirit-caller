@@ -4,7 +4,6 @@
 
 #define MAC_LENGTH 6
 #define BUSY_RATIO_MAX 100
-#define ALL_CHANNELS_MEASURED 24
 
 extern void OS_GetMacAddress(u8 *dst);
 

@@ -7,8 +7,6 @@
 #include <nitro/gx.h>
 #include <nitro/rtc.h>
 
-/* Os_IsTickInitialised  checks the tick timer */
-
 #define BACKUP_WORK_SIZE 0x700
 
 extern void func_0208c840(); /* does nothing */

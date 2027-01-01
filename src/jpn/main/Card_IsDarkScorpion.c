@@ -1,6 +1,5 @@
-#include "game/ov002_effect_cards.h"
-#include "../game/card_tests.h"
 #include "game/card_ids.h"
+#include "../game/card_tests.h"
 
 int Card_IsDarkScorpion(int id) {
     switch (id) {

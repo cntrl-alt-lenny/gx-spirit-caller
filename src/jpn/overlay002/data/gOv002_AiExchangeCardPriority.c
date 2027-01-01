@@ -1,4 +1,3 @@
-#include "game/ov002_decision_cards.h"
 #include "game/card_ids.h"
 
 unsigned short gOv002_AiExchangeCardPriority[26] = {

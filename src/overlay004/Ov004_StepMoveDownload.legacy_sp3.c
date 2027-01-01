@@ -4,48 +4,50 @@
  * which consoles are in each stage, and once the sender has stopped, moves on to the data share. */
 void Ov004_StepMoveDownload(void) {
     switch (Ov004_GetMbState()) {
-    case 1:
+    case DOWNLOAD_READY:
         Ov004_StartMb(&gOv004_MoveWork->game, gOv004_MoveWork->channel);
         break;
-    case 2:
-        if (Ov004_GetMbChildBitmap(2)) {
-            gOv004_MoveWork->state = 5;
-        } else if (Ov004_GetMbChildBitmap(3) || Ov004_GetMbChildBitmap(4)) {
-            gOv004_MoveWork->state = 6;
-        } else if (gOv004_MoveWork->state == 5) {
-            if (!Ov004_GetMbChildBitmap(2)) {
-                gOv004_MoveWork->state = 0xd;
+    case DOWNLOAD_OFFERED:
+        if (Ov004_GetMbChildBitmap(BITMAP_ACCEPTED)) {
+            gOv004_MoveWork->state = MOVE_LINK_FOUND;
+        } else if (Ov004_GetMbChildBitmap(BITMAP_DOWNLOADING) ||
+                   Ov004_GetMbChildBitmap(BITMAP_READY)) {
+            gOv004_MoveWork->state = MOVE_LINK_DOWNLOADING;
+        } else if (gOv004_MoveWork->state == MOVE_LINK_FOUND) {
+            if (!Ov004_GetMbChildBitmap(BITMAP_ACCEPTED)) {
+                gOv004_MoveWork->state = MOVE_LINK_LEFT;
             }
         }
         break;
-    case 3:
+    case DOWNLOAD_RUNNING:
         if (Ov004_AreMbChildrenBootable()) {
             Ov004_BootMbChildren();
-        } else if (gOv004_MoveWork->state == 6 || gOv004_MoveWork->state == 7) {
-            if (!Ov004_GetMbChildBitmap(3)) {
-                gOv004_MoveWork->state = 0x12;
+        } else if (gOv004_MoveWork->state == MOVE_LINK_DOWNLOADING ||
+                   gOv004_MoveWork->state == MOVE_LINK_DOWNLOADED) {
+            if (!Ov004_GetMbChildBitmap(BITMAP_DOWNLOADING)) {
+                gOv004_MoveWork->state = MOVE_LINK_DOWNLOAD_LOST;
             }
         }
         break;
-    case 5:
-        gOv004_MoveWork->state = 7;
+    case DOWNLOAD_DONE:
+        gOv004_MoveWork->state = MOVE_LINK_DOWNLOADED;
         break;
-    case 7:
+    case DOWNLOAD_FAILED:
         Ov004_CancelMb();
-        gOv004_MoveWork->state = 1;
+        gOv004_MoveWork->state = MOVE_LINK_START;
         break;
-    case 0:
+    case DOWNLOAD_OFF:
         switch (Ov004_GetWhState()) {
-        case 3:
+        case RADIO_WAITING:
             break;
-        case 1:
+        case RADIO_IDLE:
             Ov004_EndWh();
             break;
-        case 0:
-            gOv004_MoveWork->state = 0x1f;
+        case RADIO_STOPPED:
+            gOv004_MoveWork->state = MOVE_LINK_UNKNOWN;
             break;
         default:
-            gOv004_MoveWork->state = 0x1f;
+            gOv004_MoveWork->state = MOVE_LINK_UNKNOWN;
             break;
         }
         break;

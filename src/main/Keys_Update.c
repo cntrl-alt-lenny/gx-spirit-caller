@@ -1,25 +1,28 @@
 #include "game/touch.h"
+#include "game/hw_registers.h"
 #include "game/scene2d.h"
+#include "game/shared_work.h"
 
-#define REG_KEYS (*(volatile u16 *)0x04000130)
-#define EXTRA_KEYS (*(u16 *)0x027fffa8)
 #define KEY_MASK 0x2fff
 
+enum { REPEAT_DELAY = 20, REPEAT_INTERVAL = 6 };    /* frames */
+
 static inline u16 ReadKeys(void) {
-    return ((REG_KEYS | EXTRA_KEYS) ^ KEY_MASK) & KEY_MASK;
+    return ((REG_KEYINPUT | SHARED_KEYS) ^ KEY_MASK) & KEY_MASK;
 }
 
-static inline int DetectFold(void) {
-    return (EXTRA_KEYS & 0x8000) >> 15;
+static inline int isLidClosed(void) {
+    return (SHARED_KEYS & SHARED_KEYS_LID) >> 15;
 }
 
+/* gKeys is gSharedState.keys; the original uses both addresses. */
 void Keys_Update(void) {
     u16 current, previous;
     SharedState *state = &gSharedState;
 
     gKeys.previous = gKeys.held;
     gKeys.held = ReadKeys();
-    if (DetectFold()) {
+    if (isLidClosed()) {
         state->keys.held = 0;
     }
     current = state->keys.held;
@@ -33,8 +36,8 @@ void Keys_Update(void) {
         return;
     }
     state->keys.repeatFrames++;
-    if (state->keys.repeatFrames >= 20) {
-        state->keys.repeatFrames -= 6;
+    if (state->keys.repeatFrames >= REPEAT_DELAY) {
+        state->keys.repeatFrames -= REPEAT_INTERVAL;
         state->keys.repeated |= current;
     }
     state->keys.fastFrames++;

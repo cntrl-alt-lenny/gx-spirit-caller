@@ -68,7 +68,7 @@ int Ov004_StoreAossSettings(AossParams *params) {
         Ov004_AossMemcpy(out->aesName, aes->name, Ov004_AossStrlen(aes->name));
     }
 
-    params->result = 0;
+    params->result = AOSS_RESULT_OK;
     return 0;
 
 clearInvalidSettings:

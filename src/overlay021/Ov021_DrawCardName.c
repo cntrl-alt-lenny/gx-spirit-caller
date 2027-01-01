@@ -1,8 +1,6 @@
 #include "game/card_data.h"
 #include "game/ov021_core.h"
 
-/* Card_GetName  its name; nothing for card 0 */
-
 /* The name of the card under the cursor, when it is face up. */
 int Ov021_DrawCardName(PairGame *game) {
     char *tiles = G2_GetBG3CharPtr();
@@ -15,7 +13,7 @@ int Ov021_DrawCardName(PairGame *game) {
         && (Script_GetSharedValue(SHARED_ROLL_FLAGS) & ROLL_NO_MORE_LINES) == 0) {
         card = game->cards[game->tiles[tile]];
     } else {
-        card = 0;
+        card = 0;                   /* has no name */
     }
     name = Card_GetName(card);
     Text_InitArea(&game->text, 32, 2);

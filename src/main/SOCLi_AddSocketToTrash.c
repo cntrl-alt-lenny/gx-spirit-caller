@@ -1,11 +1,3 @@
-/* SOCLi_AddSocketToTrash: thunk — `SOCLi_AddSocketToList(gSoclTrashSockets, arg)`.
- *
- *     ldr ip, =
- *     mov r1, r0
- *     ldr r0, =gSoclTrashSockets
- *     bx ip
- */
-
 #include "game/socket_lists.h"
 #include "game/socket_service.h"
 

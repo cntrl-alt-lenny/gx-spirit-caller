@@ -10,13 +10,15 @@ int Save_WriteFriends(Friend *friends) {
 
     if (CARD_IsEnabled()) {
         lock = OS_GetLockID();
-        if (lock != -3) {
+        if (lock != NO_LOCK_ID) {
             header[0] = FRIEND_MAGIC;
             header[1] = Save_GetChecksum(friends, FRIEND_BYTES);
             Cartridge_LockBackup((u16)lock);
             if ((SAVE_STATE.error |= !readSaveData(0, &status, 4)) == 0) {
-                if ((SAVE_STATE.error |= !writeSaveData(FRIEND_ADDRESS, header, 8)) == 0) {
-                    SAVE_STATE.error |= !writeSaveData(FRIEND_ADDRESS + 8, friends, FRIEND_BYTES);
+                if ((SAVE_STATE.error |= !writeSaveData(FRIEND_ADDRESS, header,
+                    sizeof(header))) == 0) {
+                    SAVE_STATE.error |= !writeSaveData(FRIEND_ADDRESS + sizeof(header), friends,
+                        FRIEND_BYTES);
                 }
             }
             Cartridge_UnlockBackup(lock & 0xffff);

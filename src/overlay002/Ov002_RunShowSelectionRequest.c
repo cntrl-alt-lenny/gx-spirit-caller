@@ -1,4 +1,4 @@
-#include "game/ov002_effect_cards.h"
+#include "game/card_ids.h"
 #include "game/ov002_turn.h"
 #include "game/card_data.h"
 #include "game/ov002_dialog_text.h"

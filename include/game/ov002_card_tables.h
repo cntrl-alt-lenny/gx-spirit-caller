@@ -6,6 +6,25 @@
 #ifndef GAME_OV002_CARD_TABLES_H_
 #define GAME_OV002_CARD_TABLES_H_
 
+/* The lengths of the tables. */
+enum {
+    AREA_ACTIONS = 27,
+    CARD_LIST_HANDLERS = 391,
+    END_PHASE_PLAYER_EFFECTS = 5,
+    AI_CHAIN_REPLY_RULES = 93,
+    AI_EVENT_REPLY_CARDS = 202,
+    AI_CLOSING_PLAY_CARDS = 87,
+    AI_OPENING_PLAY_RULES = 67,
+    AI_BATTLE_CARDS = 4,
+    AI_NO_ATTACK_CARD_RULES = 5,
+    AI_CARD_RULES = 276,
+    AI_MAIN_PHASE_ONE_CARDS = 185,
+    CATEGORY_0_EFFECTS = 812,
+    CATEGORY_1_EFFECTS = 477,
+    CATEGORY_2_EFFECTS = 193,
+    PLAYER_STARTED_EFFECTS = 224
+};
+
 /* The places of one table take functions with different parameters, so none are given here. */
 typedef int CardFunction();
 
@@ -33,7 +52,7 @@ typedef struct {
     CardFunction *run;              /* called with player, card and copy; some ignore the copy */
 } AreaAction;                       /* 0x10 bytes */
 
-extern const AreaAction gOv002_AreaActions[27];
+extern const AreaAction gOv002_AreaActions[AREA_ACTIONS];
 
 /* Both list callers pass all three arguments and read the count from gOv002_CardList. */
 typedef void CardListFunction(int player, int card, int arg);
@@ -43,7 +62,7 @@ typedef struct {
     CardListFunction *function;
 } CardListEntry;                    /* 8 bytes */
 
-extern CardListEntry gOv002_CardListHandlers[391];
+extern CardListEntry gOv002_CardListHandlers[CARD_LIST_HANDLERS];
 int Ov002_FindCardListHandlerIndex(unsigned int key);
 
 typedef struct {
@@ -51,20 +70,20 @@ typedef struct {
     unsigned int askPlayer;
 } Ov002EndPhasePlayerEffect;
 
-extern const Ov002EndPhasePlayerEffect gOv002_EndPhasePlayerEffects[5];
+extern const Ov002EndPhasePlayerEffect gOv002_EndPhasePlayerEffects[END_PHASE_PLAYER_EFFECTS];
 extern const unsigned short gOv002_SpiritCardIds[16];
 
-extern const CardFunctionEntry gOv002_AiChainReplyRules[93];
-extern const CardFunctionEntry gOv002_AiEventReplyCards[202];
-extern const CardFunctionEntry gOv002_AiClosingPlayCards[87];
-extern const CardFunctionEntry gOv002_AiOpeningPlayRules[67];
-extern const CardFunctionEntry gOv002_AiBattleCards[4];
-extern const CardFunctionEntry gOv002_AiNoAttackCardRules[5];
-extern const CardFunctionEntry gOv002_AiCardRules[276];
-extern const CardFunctionEntry gOv002_AiMainPhaseOneCards[185];
-extern const CardEffect gOv002_Category0Effects[812];
-extern const CardEffect gOv002_Category1EffectRecords[477];
-extern const CardEffect gOv002_Category2EffectRecords[193];
-extern const CardEffect gOv002_PlayerStartedEffects[224];
+extern const CardFunctionEntry gOv002_AiChainReplyRules[AI_CHAIN_REPLY_RULES];
+extern const CardFunctionEntry gOv002_AiEventReplyCards[AI_EVENT_REPLY_CARDS];
+extern const CardFunctionEntry gOv002_AiClosingPlayCards[AI_CLOSING_PLAY_CARDS];
+extern const CardFunctionEntry gOv002_AiOpeningPlayRules[AI_OPENING_PLAY_RULES];
+extern const CardFunctionEntry gOv002_AiBattleCards[AI_BATTLE_CARDS];
+extern const CardFunctionEntry gOv002_AiNoAttackCardRules[AI_NO_ATTACK_CARD_RULES];
+extern const CardFunctionEntry gOv002_AiCardRules[AI_CARD_RULES];
+extern const CardFunctionEntry gOv002_AiMainPhaseOneCards[AI_MAIN_PHASE_ONE_CARDS];
+extern const CardEffect gOv002_Category0Effects[CATEGORY_0_EFFECTS];
+extern const CardEffect gOv002_Category1EffectRecords[CATEGORY_1_EFFECTS];
+extern const CardEffect gOv002_Category2EffectRecords[CATEGORY_2_EFFECTS];
+extern const CardEffect gOv002_PlayerStartedEffects[PLAYER_STARTED_EFFECTS];
 
 #endif /* GAME_OV002_CARD_TABLES_H_ */

@@ -2,7 +2,7 @@
 
 /* Before STEP_FADE_OUT, which ends the scene. */
 #define FADE_OUT() \
-    if (SYSTEM_WORK()->noFade == 0) { \
+    if (GetSystemWork()->noFade == 0) { \
         Ov000_FadeOut(0, 16); \
     }
 /* Back to the menu of places. */
@@ -71,9 +71,9 @@ int Ov013_UpdateAcademy(void) {
     case STEP_HIDE_WINDOW:
         if (Ov000_IsWindowMoving() == 0) {
             work->fade = 255;
-            Ov000_ShowPlanes(1, PLANE_BG0);
-            Ov000_AddBlendPlanes(1, PLANE_BG0, PLANE_BG1);
-            Ov000_SetBlendWeights(1, 0, 16);
+            Ov000_ShowPlanes(SCREEN_SUB, PLANE_BG0);
+            Ov000_AddBlendPlanes(SCREEN_SUB, PLANE_BG0, PLANE_BG1);
+            Ov000_SetBlendWeights(SCREEN_SUB, 0, 16);
             work->step++;
         }
         break;
@@ -83,21 +83,21 @@ int Ov013_UpdateAcademy(void) {
             a = 0;
         }
         b = 255 - a;
-        Ov000_SetBlendWeights(1, b * 16 / 255, 16 - b * 16 / 255);
+        Ov000_SetBlendWeights(SCREEN_SUB, b * 16 / 255, 16 - b * 16 / 255);
         work->fade = (u8)a;
         if (a == 0) {
             work->step++;
         }
         break;
     case STEP_ARRIVE:
-        Ov000_RemoveBlendPlanes(1, PLANE_BG0, 0);
-        StoryEvent_SetTrigger(3);
-        SysWork_SetPlace(work->place + ACADEMY_FIRST_PLACE);
+        Ov000_RemoveBlendPlanes(SCREEN_SUB, PLANE_BG0, 0);
+        StoryEvent_SetTrigger(STORY_TRIGGER_ACADEMY);
+        SysWork_SetPlace(work->place + FIRST_ACADEMY_PLACE);
         Ov000_ShowFinger(1);
         if (Story_GetEventState() != 0 || StoryEvent_HasPendingEvent() != 0) {
             Ov000_SetScriptMenuBack(0);
             Story_PrepareScript();
-            Ov000_StartScript(SCRIPT_WORK()->script);
+            Ov000_StartScript(SysWork_GetStoryEvent()->script);
             Ov000_ShowFinger(0);
             work->storyShown = 1;
             work->step++;
@@ -105,7 +105,7 @@ int Ov013_UpdateAcademy(void) {
         } else {
             path = 0;
             Ov000_SetScriptMenuBack(1);
-            Ov000_SetNameColour(9);
+            Ov000_SetNameColour(NAME_COLOUR);
             switch (work->place) {
             case PLACE_STORE:
                 if (work->cameBack) {
@@ -131,7 +131,7 @@ int Ov013_UpdateAcademy(void) {
             if (path) {
                 Ov000_RunScriptFile(path);
             }
-            Ov000_RemoveBlendPlanes(1, PLANE_BG0, 0);
+            Ov000_RemoveBlendPlanes(SCREEN_SUB, PLANE_BG0, 0);
             work->script = 0;
             if (work->scripts != 0) {
                 work->step = STEP_START_ARRIVAL;
@@ -192,13 +192,13 @@ int Ov013_UpdateAcademy(void) {
             case SCRIPT_PRE_LIST:
                 /* The same script again for each list. */
                 a = 0;
-                while (!(SYSTEM_WORK()->preLists & (1 << a))) {
+                while (!(GetSystemWork()->preLists & (1 << a))) {
                     a++;
                 }
                 /* The list number shares the pack byte at 0x1a. */
-                SCRIPT_WORK()->listNumber = a + 1;
-                SYSTEM_WORK()->preLists &= ~(1 << a);
-                if (SYSTEM_WORK()->preLists == 0) {
+                SysWork_GetStoryEvent()->listNumber = a + 1;
+                GetSystemWork()->preLists &= ~(1 << a);
+                if (GetSystemWork()->preLists == 0) {
                     work->scripts &= ~(1 << work->script);
                 }
                 Store_GetScriptPath(work->script, afterwardsPath);
@@ -277,8 +277,8 @@ int Ov013_UpdateAcademy(void) {
     case STEP_HIDE_WINDOW_2:
         if (Ov000_IsWindowMoving() == 0) {
             work->fade = 255;
-            Ov000_ShowPlanes(1, PLANE_BG0);
-            Ov000_AddBlendPlanes(1, PLANE_BG0, PLANE_BG1);
+            Ov000_ShowPlanes(SCREEN_SUB, PLANE_BG0);
+            Ov000_AddBlendPlanes(SCREEN_SUB, PLANE_BG0, PLANE_BG1);
             work->step++;
         }
         break;
@@ -287,11 +287,11 @@ int Ov013_UpdateAcademy(void) {
         if (a < 0) {
             a = 0;
         }
-        Ov000_SetBlendWeights(1, a * 16 / 255, 16 - a * 16 / 255);
+        Ov000_SetBlendWeights(SCREEN_SUB, a * 16 / 255, 16 - a * 16 / 255);
         work->fade = (u8)a;
         if (a == 0) {
             Ov000_ShowWindow();
-            Ov000_HidePlanes(1, PLANE_BG0);
+            Ov000_HidePlanes(SCREEN_SUB, PLANE_BG0);
             work->step++;
         }
         break;

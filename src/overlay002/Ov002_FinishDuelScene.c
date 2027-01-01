@@ -25,14 +25,14 @@ extern int Duel_RunScene(void);
 int Ov002_FinishDuelScene(void) {
     gOv002_DuelScene.fadeStep++;
     if (gOv002_DuelScene.fadeStep < 16) {
-        GXx_SetMasterBrightness_((u16 *)0x0400006c, -gOv002_DuelScene.fadeStep);
-        GXx_SetMasterBrightness_((u16 *)0x0400106c, -gOv002_DuelScene.fadeStep);
+        GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, -gOv002_DuelScene.fadeStep);
+        GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, -gOv002_DuelScene.fadeStep);
         return 0;
     }
-    *(volatile u32 *)0x04000000 &= ~0xe000;
-    *(volatile u32 *)0x04001000 &= ~0xe000;
-    *(volatile u32 *)0x04000000 &= ~0x1f00;
-    *(volatile u32 *)0x04001000 &= ~0x1f00;
+    REG_DISPCNT &= ~0xe000;
+    REG_DB_DISPCNT &= ~0xe000;
+    REG_DISPCNT &= ~0x1f00;
+    REG_DB_DISPCNT &= ~0x1f00;
     VBlank_SetCallback(0);
     MIi_CpuClearFast(0, (void *)0x05000000, 0x400);
     MIi_CpuClearFast(0, (void *)0x05000400, 0x400);
@@ -45,19 +45,19 @@ int Ov002_FinishDuelScene(void) {
     Copy32(&gOv002_DuelInfo, gSharedState_DuelInfo, sizeof(gOv002_DuelInfo));
     GX_SetGraphicsMode(1, 0, 1);
     GXS_SetGraphicsMode(0);
-    *(volatile u32 *)0x04000014 = 0;
-    *(volatile u32 *)0x04000018 = 0;
-    *(volatile u32 *)0x0400001c = 0;
-    *(volatile u32 *)0x04001010 = 0;
-    *(volatile u32 *)0x04001014 = 0;
-    *(volatile u32 *)0x04001018 = 0;
-    *(volatile u32 *)0x0400101c = 0;
+    REG_BG1OFS = 0;
+    REG_BG2OFS = 0;
+    REG_BG3OFS = 0;
+    REG_DB_BG0OFS = 0;
+    REG_DB_BG1OFS = 0;
+    REG_DB_BG2OFS = 0;
+    REG_DB_BG3OFS = 0;
     Sound_FadeOut(0x08f00001, 0);
     Sound_FadeOut(0x08f00000, 0);
-    G2x_SetPlaneBrightness((volatile u16 *)0x04000050, 0x3f, -16);
-    G2x_SetPlaneBrightness((volatile u16 *)0x04001050, 0x3f, -16);
-    GXx_SetMasterBrightness_((u16 *)0x0400006c, 0);
-    GXx_SetMasterBrightness_((u16 *)0x0400106c, 0);
+    G2x_SetPlaneBrightness(&REG_BLDCNT, 0x3f, -16);
+    G2x_SetPlaneBrightness(&REG_DB_BLDCNT, 0x3f, -16);
+    GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, 0);
+    GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, 0);
     if (gSharedState.duelType == 3) {
         u32 entry = gSharedState.puzzle;
         gSave.puzzlesPlayed[entry >> 5] |= 1u << (entry & 31);

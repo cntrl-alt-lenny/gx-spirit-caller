@@ -1,5 +1,5 @@
 #include "game/ov002_ai.h"
-#include "game/ov002_decision_cards.h"
+#include "game/card_ids.h"
 #include "game/card_data.h"
 #include "game/ov002_ai_targets.h"
 #include "game/ov002_prediction.h"
@@ -44,7 +44,7 @@ int Ov002_AiPickExpendableSlot(int player, u32 mask, int limitTo1400) {
     }
     for (candidate = 0; candidate < count; candidate++) {
         slot = candidates[candidate];
-        if (!((DUEL.players[player & 1].slots[slot].flags >> 6) & 1)) {
+        if (!((DUEL.players[player & 1].slots[slot].flags >> SLOT_EFFECTS_DISABLED_BIT) & 1)) {
             switch (Ov002_GetSlotCardId(player, slot)) {
             case 0x1521:
             case DOUBLE_COSTON:

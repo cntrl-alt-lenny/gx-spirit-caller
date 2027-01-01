@@ -7,7 +7,12 @@
 
 extern int sscanf(const char *src, const char *format, ...);
 
-/* Return one at [END]. Other lines update the starting position and staged effects. */
+/* Reads one line of a puzzle file (puzzle/x.ydq). Returns 1 at [END]. The fields stand at fixed columns:
+ *   Phase=MAIN1               PlayerLP0=8000
+ *   CardInHand0=4             a count, which is not used
+ *   CardInHand0_000=5906      also CardInFusion0_, CardInExclude0_ and CardInGrave0_
+ *   CardInGame0_002=4880      then CardInGame0_002_Face=1 and CardInGame0_002_Turn=1
+ *   EquipAct000_Type=EQUIPMENT    then EquipAct000_SrcPlayer=1, _SrcLocate=7, _DstPlayer=0 ... */
 int Ov002_ParsePuzzleLine(char *line) {
     switch (line[0]) {
     case '[':
@@ -183,21 +188,21 @@ int Ov002_ParsePuzzleLine(char *line) {
                     node->value = (node->value & 0xff) | ((u8)number << 8);
                 } else if (strncmp((u8 *)(line + 12), gOv002_PuzzleEffectTypeKey, 4) == 0) {
                     if (strncmp((u8 *)(line + 17), gOv002_PuzzleOnlyInTurnType, 10) == 0) {
-                        node->kind = 1;
+                        node->kind = EFFECT_ONLY_IN_TURN;
                     } else if (strncmp((u8 *)(line + 17), gOv002_PuzzleOnlyFaceTurnKey, 12) == 0) {
-                        node->kind = 2;
+                        node->kind = EFFECT_ONLY_FACE_TURN;
                     } else if (strncmp((u8 *)(line + 17), gOv002_PuzzleTypeOnlyFace, 8) == 0) {
-                        node->kind = 3;
+                        node->kind = EFFECT_ONLY_FACE;
                     } else if (strncmp((u8 *)(line + 17), gOv002_PuzzleTypeForever, 7) == 0) {
-                        node->kind = 5;
+                        node->kind = EFFECT_FOREVER;
                     } else if (strncmp((u8 *)(line + 17), gOv002_PuzzlePermanentValue, 9) == 0) {
-                        node->kind = 6;
+                        node->kind = PERMANENT_LINK;
                     } else if (strncmp((u8 *)(line + 17), gOv002_PuzzleDuringFaceKey, 10) == 0) {
-                        node->kind = 7;
+                        node->kind = DURING_FACE_LINK;
                     } else if (strncmp((u8 *)(line + 17), gOv002_PuzzleEquipmentTypeName, 9) == 0) {
-                        node->kind = 10;
+                        node->kind = EQUIPMENT_LINK;
                     } else if (strncmp((u8 *)(line + 17), gOv002_PuzzleUnionType, 5) == 0) {
-                        node->kind = 11;
+                        node->kind = UNION_LINK;
                     } else if (strncmp((u8 *)(line + 17), gOv002_PuzzleTypeCaptured, 8) == 0) {
                         node->kind = CAPTURE_LINK;
                     }

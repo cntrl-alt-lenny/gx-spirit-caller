@@ -1,11 +1,11 @@
 #ifndef OV004_AOSS_H
 #define OV004_AOSS_H
 
-#include "game/ov004_wifi_scene.h"
 /* Buffalo's AOSS client (one-button wireless set-up), the Thumb code of overlay
- * 004: joins the access point's "ESSID-AOSS" network, talks to it over UDP port
- * 0x5790 and collects the wireless settings it hands out. */
+ * 004: joins the access point's "ESSID-AOSS" network, talks to it over UDP and
+ * collects the wireless settings it hands out. */
 
+#include "game/ov004_wifi_scene.h"
 #include "ov004_sdk.h"
 
 /* One item of a message. `next` is the offset of the following item, 0 for the
@@ -34,6 +34,23 @@ typedef struct {
 } AossValueBlock;
 
 #include "ov004_aoss_params.h"
+
+#define AOSS_PORT 0x5790
+#define AOSS_OWN_ADDRESS 0xc0a80b65     /* 192.168.11.101: ours in the "ESSID-AOSS" network */
+#define AOSS_PEER_ADDRESS 0xc0a80b01    /* 192.168.11.1: the access point's */
+
+/* What Ov004_CheckAossScan returns. */
+enum { AOSS_SCAN_ONE, AOSS_SCAN_SEVERAL = 4, AOSS_SCAN_NONE };
+
+/* gOv004_AossError: those that decide the result. */
+enum {
+    AOSS_ERROR_NO_ANSWER_1 = 15,
+    AOSS_ERROR_NO_ANSWER_2,
+    AOSS_ERROR_NO_ANSWER_3,
+    AOSS_ERROR_REFUSED_2 = 20,  /* the access point sent the error -2 */
+    AOSS_ERROR_REFUSED_3,       /* -3 */
+    AOSS_ERROR_REFUSED = 24     /* any other */
+};
 
 /* How often to try something, and the pause in milliseconds. */
 typedef struct {
@@ -302,9 +319,7 @@ extern int Ov004_StartAossDriver(void *(*alloc)(int size), void (*release)(void 
 extern int Ov004_JoinAossNetwork(AossJoin *join, AossScanList *out);
 extern int Ov004_ScanForAoss(AossScanList **out);
 
-/* How far the driver has come: 1 initialised, 3 idle, 5 scanning, 7 joined; 2, 4,
- * 6 and 8 while an answer is awaited. */
-extern int gOv004_AossDriverState;
+extern int gOv004_AossDriverState;                  /* DRIVER_... */
 extern u8 *gOv004_AossWcmWork;                     /* the wireless manager's work */
 extern u32 gOv004_AossScanMode;                     /* what to scan for */
 extern WcmConfig *gOv004_AossWcmConfig;

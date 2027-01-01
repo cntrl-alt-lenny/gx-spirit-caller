@@ -1,5 +1,4 @@
-/* Pm_ReadRegister: StyleA dispatch -> r=helperA(.., cb, &out); if r return r;
- * tail PMi_WaitBusy(); return out. cb = PMi_DummyCallback. */
+/* Reads a register of the power chip and waits for the answer. 0 or an error number. */
 #include "game/power.h"
 #include <nitro/pm.h>
 

@@ -61,6 +61,7 @@ enum {
 enum {
     FS_RESULT_OK = 0,
     FS_RESULT_FAILED = 1,
+    FS_RESULT_WAITING = 2, /* FSi_SendCommand puts it there until the command is done */
     FS_RESULT_CANCELLED = 3,
     FS_RESULT_ASYNC = 6 /* started, FS_NotifyArchiveAsyncEnd follows */
 };
@@ -78,12 +79,14 @@ enum {
 
 /* FSArchive.flags */
 enum {
+    FS_ARCHIVE_REGISTERED = 1,           /* it has a name and is in the list of archives */
     FS_ARCHIVE_LOADED = 2,
     FS_ARCHIVE_TABLES_IN_MEMORY = 4,
     FS_ARCHIVE_SUSPENDED = 8,
     FS_ARCHIVE_RUNNING = 0x10,           /* between BEGIN and END */
     FS_ARCHIVE_CANCEL = 0x20,            /* a file of the queue has FS_FILE_CANCEL */
     FS_ARCHIVE_SUSPEND_REQUESTED = 0x40,
+    FS_ARCHIVE_UNLOADING = 0x80,         /* FS_UnloadArchive runs: no new commands */
     /* set from the dispatch of a command without FS_FILE_SYNC until it ends */
     FS_ARCHIVE_ASYNC_WAIT = 0x100,
     /* the same for one with it; also set by FSi_ReadTable until its read ends */
@@ -110,13 +113,16 @@ typedef struct FsOverlayInfo {
     void (**sinitEnd)(void);
     unsigned int fileId;          /* 0x18 */
     unsigned int packedSize : 24; /* 0x1c: of the compressed file */
-    unsigned int flags : 8;       /* bit 0: compressed */
+    unsigned int flags : 8;       /* FS_OVERLAY_... */
     int processor;                /* 0x20 */
     unsigned int fileTop;         /* 0x24 */
     unsigned int fileSize;        /* 0x28 */
 } FsOverlayInfo;
 
 #define FS_OVERLAY_ENTRY_SIZE 0x20 /* of the table on the card */
+
+#define FS_OVERLAY_PACKED 1
+#define FS_OVERLAY_HAS_DIGEST 2    /* checked when the program came without a card */
 
 int FS_LoadArchive(FSArchive *archive, unsigned int image, unsigned int fatOffset,
     unsigned int fatSize, unsigned int nameOffset, unsigned int nameSize, void *readFunc,

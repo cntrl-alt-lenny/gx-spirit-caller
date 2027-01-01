@@ -2,6 +2,7 @@
 #include "game/peer_socket.h"
 #include "game/string_source.h"
 #include "game/dwc_match.h"
+#include "game/dwc_errors.h"
 #include "game/datagrams.h"
 
 extern int Dwc_FindFreeConnectionSlot(void);                    /* a free connection slot, or -1 */
@@ -27,7 +28,7 @@ void DwcMatch_HandleIncomingConnection(Gt2Socket *socket, Gt2Connection *connect
     slot = Dwc_FindFreeConnectionSlot();
     if (slot == -1) {
         Gt2_RejectAttempt(connection, gDwcMatchServerFullReason, -1);
-        DwcMatch_Fail(6, -87100);
+        DwcMatch_Fail(DWC_ERROR_NETWORK, -87100);
         return;
     }
     work = DWC_MATCH;
@@ -48,7 +49,7 @@ void DwcMatch_HandleIncomingConnection(Gt2Socket *socket, Gt2Connection *connect
     work = DWC_MATCH;
     work->connectWaitTick = 0;
     if (!Gt2_AcceptAttempt(connection, DWC_MATCH->connectionCallbacks)) {
-        DwcMatch_Fail(6, -80410);
+        DwcMatch_Fail(DWC_ERROR_NETWORK, -80410);
         return;
     }
     DwcMatch_ClearPendingCommand();
@@ -70,5 +71,5 @@ void DwcMatch_HandleIncomingConnection(Gt2Socket *socket, Gt2Connection *connect
     info->unk2 = 0;
     info->unk4 = 0;
     Gt2_SetConnectionData(connection, info);
-    DwcMatch_AdvancePeerSetup(2);
+    DwcMatch_AdvancePeerSetup(DWC_SETUP_CONNECTED_IN);
 }

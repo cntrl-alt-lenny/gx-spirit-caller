@@ -9,9 +9,6 @@
 #include "game/object3d.h"
 
 typedef long long s64;
-#define REG_POLYGON_ATTR (*(volatile u32 *)0x040004a4)
-#define REG_DIF_AMB      (*(volatile u32 *)0x040004c0)
-#define REG_SPE_EMI      (*(volatile u32 *)0x040004c4)
 
 static inline u16 rgb5(int r, int g, int b) {
     return r | (g << 5) | (b << 10);
@@ -26,7 +23,7 @@ int Object3d_ApplyMaterial(Object3d *object, int materialIndex) {
     Object3d *parent = object->parent;
     int lights, alpha, cull, i;
     ModelMaterial *material;
-    u16 c0, c1, c2, c3; /* diffuse, ambient, specular, emission */
+    u16 diffuse, ambient, specular, emission;
     u32 attr = 0;
 
     if (object == 0) {
@@ -53,29 +50,29 @@ int Object3d_ApplyMaterial(Object3d *object, int materialIndex) {
     } else {
         lights = object->lightMask;
     }
-    c0 = rgb5(material->diffuse[0], material->diffuse[1], material->diffuse[2]);
-    c1 = rgb5(material->ambient[0], material->ambient[1], material->ambient[2]);
-    c2 = rgb5(material->specular[0], material->specular[1], material->specular[2]);
-    c3 = rgb5(material->emission[0], material->emission[1], material->emission[2]);
+    diffuse = rgb5(material->diffuse[0], material->diffuse[1], material->diffuse[2]);
+    ambient = rgb5(material->ambient[0], material->ambient[1], material->ambient[2]);
+    specular = rgb5(material->specular[0], material->specular[1], material->specular[2]);
+    emission = rgb5(material->emission[0], material->emission[1], material->emission[2]);
     if (material->texture >= 0 && lights == 0) {
-        c3 = 0x7fff;
+        emission = 0x7fff;
     }
     if (material->texture >= 0) {
         if (object->ownDiffuse) {
-            c0 = object->ownColours[0];
+            diffuse = object->ownColours[0];
         }
         if (object->ownAmbient) {
-            c1 = object->ownColours[1];
+            ambient = object->ownColours[1];
         }
         if (object->ownSpecular) {
-            c2 = object->ownColours[2];
+            specular = object->ownColours[2];
         }
         if (object->ownEmission) {
-            c3 = object->ownColours[3];
+            emission = object->ownColours[3];
         }
     }
     if (object->colourTracks) {
-        ColourState *time = &((ColourState *)object->colourStates)[materialIndex];
+        ColourState *state = &((ColourState *)object->colourStates)[materialIndex];
 
         if (materialIndex < (u32)object->colourTracks->count) {
             ColourTrack *track = object->colourTracks->tracks[materialIndex];
@@ -85,18 +82,18 @@ int Object3d_ApplyMaterial(Object3d *object, int materialIndex) {
 
                 for (i = 0; i < COLOUR_CURVES; i++) {
                     ColourCurve *curve = track->curves[i];
-                    ColourPosition *step = &time->values[i];
+                    ColourPosition *position = &state->values[i];
 
                     rgb[i] = 0;
-                    step->index = step->frame / curve->duration;
-                    if (step->index < curve->count) {
-                        rgb[i] = curve->values[step->index];
+                    position->index = position->frame / curve->duration;
+                    if (position->index < curve->count) {
+                        rgb[i] = curve->values[position->index];
                     }
                 }
-                c0 = rgb5(rgb[0], rgb[1], rgb[2]);
-                c1 = rgb5(rgb[3], rgb[4], rgb[5]);
-                c2 = rgb5(rgb[6], rgb[7], rgb[8]);
-                c3 = rgb5(rgb[9], rgb[10], rgb[11]);
+                diffuse = rgb5(rgb[0], rgb[1], rgb[2]);
+                ambient = rgb5(rgb[3], rgb[4], rgb[5]);
+                specular = rgb5(rgb[6], rgb[7], rgb[8]);
+                emission = rgb5(rgb[9], rgb[10], rgb[11]);
                 alpha = rgb[12];
             }
         }
@@ -108,13 +105,13 @@ int Object3d_ApplyMaterial(Object3d *object, int materialIndex) {
         !(object->zeroAlphaMask & (1 << materialIndex)) && alpha == 0) {
         return 0;
     }
-    REG_DIF_AMB = c0 | (c1 << 16) | 0x8000;
+    REG_DIF_AMB = diffuse | (ambient << 16) | 0x8000;
     if (object->ownSpecular || object->ownEmission) {
-        REG_SPE_EMI = c2 | (c3 << 16) | 0x8000;
+        REG_SPE_EMI = specular | (emission << 16) | 0x8000;
     } else {
-        REG_SPE_EMI = c2 | (c3 << 16);
+        REG_SPE_EMI = specular | (emission << 16);
     }
-    gObject3dState.ambientColour = c1;
+    gObject3dState.ambientColour = ambient;
     cull = object->ownCull ? object->cull : material->cull;
     if (object->depthUpdate) {
         attr |= 0x800;
@@ -126,7 +123,8 @@ int Object3d_ApplyMaterial(Object3d *object, int materialIndex) {
         attr |= 0x4000;
     }
     if (object->autoPolygonId) {
-        object->polygonId = (short)gObject3dState.firstPolygonId + (short)gObject3dState.usedPolygonIds;
+        object->polygonId =
+            (short)gObject3dState.firstPolygonId + (short)gObject3dState.usedPolygonIds;
         gObject3dState.usedPolygonIds = (short)gObject3dState.usedPolygonIds + 1;
         if ((short)gObject3dState.usedPolygonIds >= (short)gObject3dState.polygonIdCount) {
             gObject3dState.usedPolygonIds = 0;
@@ -144,16 +142,18 @@ int Object3d_ApplyMaterial(Object3d *object, int materialIndex) {
         int v[MATRIX_CURVES];
         int matrix[12];
         int a, b, c, d;
-        MatrixState *time = &((MatrixState *)object->matrixStates)[materialIndex];
+        MatrixState *state = &((MatrixState *)object->matrixStates)[materialIndex];
         MatrixCurve **curves = object->matrixTracks->tracks[materialIndex]->curves;
         ModelTexture *tex;
         u16 angle;
         int w, h, sinv, cosv;
 
+        /* v: translation S and T, scale S and T, rotation in degrees; a to d: the scales times
+         * sine and cosine. */
         for (i = 0; i < MATRIX_CURVES; i++) {
-            values[i] = curves[i]->values[time->values[i].index];
-            v[i] = (int)(values[i] > 0.0f ? 0.5f + 4096.0f * values[i] : 4096.0f * values[i] -
-                0.5f);
+            values[i] = curves[i]->values[state->values[i].index];
+            v[i] = (int)(values[i] > 0.0f ? 0.5f + 4096.0f * values[i]
+                                          : 4096.0f * values[i] - 0.5f);
         }
         if (!parent) {
             tex = &object->model.textures[material->texture];
@@ -183,8 +183,8 @@ int Object3d_ApplyMaterial(Object3d *object, int materialIndex) {
         matrix[7] = 0;
         matrix[8] = 0;
         matrix[9] = (-a - b + v[2]) * w * 8 - fxMul(v[2], v[0], gFixedPointShift - 4) * w;
-        matrix[10] = (c - d + v[3] + (2 << gFixedPointShift)) * h * 8 + fxMul(v[3], v[1],
-            gFixedPointShift - 4) * h;
+        matrix[10] = (c - d + v[3] + (2 << gFixedPointShift)) * h * 8 +
+                     fxMul(v[3], v[1], gFixedPointShift - 4) * h;
         matrix[11] = 0;
         DC_StoreRange(matrix, sizeof(matrix));
         G3_LoadMtx43(matrix);
@@ -239,13 +239,13 @@ int Object3d_ApplyMaterial(Object3d *object, int materialIndex) {
             }
         }
         if (object->textureTracksOn && object->textureTracks) {
-            FrameState *time = &((FrameState *)object->textureStates)[materialIndex];
+            FrameState *state = &((FrameState *)object->textureStates)[materialIndex];
 
-            if (time->on && object->textureTracksOn == 1) {
+            if (state->on && object->textureTracksOn == 1) {
                 TextureTrack *track = object->textureTracks->tracks[materialIndex];
 
                 if (track && track->active) {
-                    int ti = track->textures[time->pos.index];
+                    int ti = track->textures[state->pos.index];
                     int pi;
 
                     if (object->parent && ti >= 0) {
@@ -254,7 +254,7 @@ int Object3d_ApplyMaterial(Object3d *object, int materialIndex) {
                     } else {
                         texaddr = object->model.textures[ti].address;
                     }
-                    pi = track->palettes[time->pos.index];
+                    pi = track->palettes[state->pos.index];
                     if (object->parent && pi >= 0) {
                         paladdr = parent->model.palettes[pi].address;
                     } else {

@@ -5,8 +5,6 @@
 #include "game/ov002_slot_effects.h"
 #include "game/ov002_slot_stats.h"
 
-/* Ov002_HasAttackOption  Has a legal attack. */
-
 /* Whether to allow backing out when choosing a new attack target. */
 int Ov002_CanDeclineAttackReplay(int player, int slot) {
     int opponent;

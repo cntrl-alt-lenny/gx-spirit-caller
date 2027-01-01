@@ -70,7 +70,8 @@ static inline void ResetPlace(void) {
     gOv006_RecipePagePlace.column = 0;
     gOv006_RecipePagePlace.row = 0;
     gOv006_RecipePagePlace.kind = 0;
-    for (i = 0; i < 2; i++) {
+    /* (i ? 1 : 0) is i, and gOv006_RecipePagePlace_Places the same table: both only to match. */
+    for (i = 0; i < RECIPE_KINDS; i++) {
         gOv006_RecipePagePlace.places[i].row = 0;
         gOv006_RecipePagePlace.places[i].first = 0;
         if ((i ? 1 : 0) != RECIPE_OWN) {

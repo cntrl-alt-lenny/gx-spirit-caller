@@ -1,6 +1,6 @@
 /* gOv002_AiBattleCards: the computer's tests before it uses a card in its own turn
  * (Ov002_AiTryBattleCards, the first of two tables). */
-#include "game/ov002_decision_cards.h"
+#include "game/card_ids.h"
 #include "../game/ov002_card_tables.h"
 
 extern CardFunction Ov002_AiUsesWildNaturesRelease;

@@ -1,12 +1,14 @@
+#include "game/ov004_cursor_moves.h"
 #include "game/ov004_setup_state.h"
 #include "ov004_wifi.h"
 
+/* Moves the cursor up (UI_MOVE_UP) or down; the list scrolls at its ends. */
 void Ov004_MoveAccessPointCursor(int direction) {
     int moved = 1;
 
     switch (gOv004_AccessPointCursor) {
     case 0:
-        if (direction == 1) {
+        if (direction == UI_MOVE_UP) {
             if (gOv004_AccessPointScroll == 0) {
                 gOv004_AccessPointCursor = 4;
             } else {
@@ -23,7 +25,7 @@ void Ov004_MoveAccessPointCursor(int direction) {
         break;
     case 1:
     case 2:
-        if (direction == 1) {
+        if (direction == UI_MOVE_UP) {
             gOv004_AccessPointCursor--;
         } else if (gOv004_AccessPoints->visibleCount > gOv004_AccessPointCursor + 1) {
             gOv004_AccessPointCursor++;
@@ -32,7 +34,7 @@ void Ov004_MoveAccessPointCursor(int direction) {
         }
         break;
     case 3:
-        if (direction == 1) {
+        if (direction == UI_MOVE_UP) {
             gOv004_AccessPointCursor--;
         } else {
             Ov004_ScrollAccessPointsDown();
@@ -40,7 +42,7 @@ void Ov004_MoveAccessPointCursor(int direction) {
         }
         break;
     case 4:
-        if (direction == 1) {
+        if (direction == UI_MOVE_UP) {
             moved = 0;
         } else {
             gOv004_AccessPointScroll = 0;

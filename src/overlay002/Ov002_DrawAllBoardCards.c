@@ -18,7 +18,7 @@ void Ov002_DrawAllBoardCards(Ov002BoardEntries *entries) {
     }
     for (k = 0; k < 2; k++) {
         piles = entries->piles[DUEL_INFO.localPlayer ^ k];
-        for (j = 0; j < 4; j++) {
+        for (j = 0; j < PILE_VIEWS; j++) {
             Ov002_DrawPile(&piles[j]);
         }
     }

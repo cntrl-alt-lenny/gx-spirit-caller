@@ -63,7 +63,7 @@ int DwcMatch_CheckSyncTimeouts(void) {
         break;
     case DWC_STATE_SYNC_END:
         if (elapsed > DWC_MATCH->latency) {
-            DwcMatch_AdvancePeerSetup(4);
+            DwcMatch_AdvancePeerSetup(DWC_SETUP_ALL_READY);
         }
         break;
     }

@@ -1,5 +1,4 @@
 #include "game/ov002_field.h"
-#include "game/ov002_ai_cards.h"
 #include "game/card_ids.h"
 #include "game/card_data.h"
 #include "game/ov002_queue.h"
@@ -26,7 +25,9 @@ void Ov002_ConvertControlLinks(int player, int slot) {
         if (node->kind == 6 || node->kind == 7 || node->kind == 10) {
             if (DUEL.players[sourcePlayer & 1].slots[sourceSlot].card.id != 0 &&
                     DUEL.players[sourcePlayer & 1].slots[sourceSlot].faceUp != 0 &&
-                    !((DUEL.players[sourcePlayer & 1].slots[sourceSlot].flags >> 6) & 1)) {
+                    !((DUEL.players[sourcePlayer & 1].slots[sourceSlot].flags >>
+                              SLOT_EFFECTS_DISABLED_BIT) &
+                            1)) {
                 controller = -1;
                 switch (Ov002_GetSlotCardId(sourcePlayer, sourceSlot)) {
                 case SNATCH_STEAL:

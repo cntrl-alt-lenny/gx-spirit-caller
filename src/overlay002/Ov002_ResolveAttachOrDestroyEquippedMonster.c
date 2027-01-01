@@ -9,7 +9,7 @@ int Ov002_ResolveAttachOrDestroyEquippedMonster(Ov002Effect *effect, Ov002Effect
     int pair;
     Ov002Slot *slot;
 
-    if (effect->event == 2) {
+    if (effect->event == EVENT_STANDBY) {
         slot = DUEL.players[effect->player & 1].slots;
         if (effect->copy != COPY(slot[effect->slot].card)) {
             return 0;

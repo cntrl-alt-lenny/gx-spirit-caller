@@ -1,5 +1,5 @@
 #include "game/ov002_ai.h"
-#include "game/ov002_ai_cards.h"
+#include "game/card_ids.h"
 #include "game/ov002_ai_event.h"
 #include "game/ov002_card_search.h"
 #include "game/ov002_field_selection.h"

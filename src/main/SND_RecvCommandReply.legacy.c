@@ -3,49 +3,51 @@
 
 #include "game/sound_commands.h"
 
-SndCommand *SND_RecvCommandReply(int arg) {
+/* Takes the oldest list of commands back to the free ones once the sound processor has done it, and
+ * returns it. If none is done it waits with SND_COMMAND_WAIT, and else returns NULL. */
+SndCommand *SND_RecvCommandReply(int flags) {
     int saved;
-    unsigned int v;
-    SndCommand *node;
+    unsigned int finishedTag;
+    SndCommand *list;
     SndCommand *tail;
-    int idx;
+    int index;
 
     saved = OS_DisableIrq();
-    if (arg & 1) {
-        v = SNDi_GetFinishedCommandTag();
-        if (gSndFinishedCommandTag == v) {
+    if (flags & SND_COMMAND_WAIT) {
+        finishedTag = SNDi_GetFinishedCommandTag();
+        if (gSndFinishedCommandTag == finishedTag) {
             do {
                 OS_RestoreIrq(saved);
                 OS_SpinWait(100);
                 saved = OS_DisableIrq();
-                v = SNDi_GetFinishedCommandTag();
-            } while (gSndFinishedCommandTag == v);
+                finishedTag = SNDi_GetFinishedCommandTag();
+            } while (gSndFinishedCommandTag == finishedTag);
         }
     } else {
-        v = SNDi_GetFinishedCommandTag();
-        if (gSndFinishedCommandTag == v) {
+        finishedTag = SNDi_GetFinishedCommandTag();
+        if (gSndFinishedCommandTag == finishedTag) {
             OS_RestoreIrq(saved);
             return 0;
         }
     }
-    idx = gSNDi_ReplyReadIndex;
-    node = gSndFlushedCommands[idx];
-    gSNDi_ReplyReadIndex = idx + 1;
-    if (idx + 1 > SND_FLUSHED_LISTS - 1) {
+    index = gSNDi_ReplyReadIndex;
+    list = gSndFlushedCommands[index];
+    gSNDi_ReplyReadIndex = index + 1;
+    if (index + 1 > SND_FLUSHED_LISTS - 1) {
         gSNDi_ReplyReadIndex = 0;
     }
-    tail = node;
+    tail = list;
     while (tail->next != 0) {
         tail = tail->next;
     }
     if (gSndFreeCommandTail != 0) {
-        gSndFreeCommandTail->next = node;
+        gSndFreeCommandTail->next = list;
     } else {
-        gSndFreeCommands = node;
+        gSndFreeCommands = list;
     }
     gSndFreeCommandTail = tail;
     gSndWaitingCommandListCount -= 1;
     gSndFinishedCommandTag += 1;
     OS_RestoreIrq(saved);
-    return node;
+    return list;
 }

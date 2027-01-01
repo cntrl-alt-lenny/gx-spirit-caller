@@ -1,6 +1,6 @@
 #include "../game/ov002_player_fields.h"
 #include "../game/ov002_ai.h"
-#include "game/ov002_ai_cards.h"
+#include "game/card_ids.h"
 #include "../game/ov002_ai_targets.h"
 #include "../game/ov002_card_search.h"
 #include "../game/ov002_field_counts.h"

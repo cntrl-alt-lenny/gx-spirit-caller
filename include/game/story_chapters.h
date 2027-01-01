@@ -8,7 +8,7 @@
 extern void Story_Advance(u32 parts);
 extern void Story_DispatchChapter(StoryRequest *event);
 extern int Story_GetChapter(void);
-extern unsigned int Story_GetChapterPartLimit(int idx);
+extern unsigned int Story_GetChapterPartLimit(int chapter);     /* its last part */
 extern int Story_GetPart(void);
 extern void Story_HandleChapter1(StoryRequest *event);
 extern void Story_HandleChapter2(StoryRequest *event);

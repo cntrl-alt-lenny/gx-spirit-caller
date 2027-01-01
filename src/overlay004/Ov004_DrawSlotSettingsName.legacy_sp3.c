@@ -18,7 +18,7 @@ void Ov004_DrawSlotSettingsName(const u8 *name, int row) {
         }
     }
 
-    y = row * 29 + 2;
+    y = row * SLOT_ROW_HEIGHT + 2;
     if (length <= 16) {
         y += 5;
     }

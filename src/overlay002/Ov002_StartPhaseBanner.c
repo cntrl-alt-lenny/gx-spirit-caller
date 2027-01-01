@@ -6,8 +6,6 @@
 #include "game/ov002_field.h"
 
 #define BG_AFFINE_256 0x4000                /* of BGCNT: 256 by 256 pixels for a turned layer */
-#define PLANES_AND_BACKDROP 0x3f
-#define REG_DB_BG3AFFINE 0x04001030
 
 extern void MTX_SetScale22_(int *matrix, int a, int b);
 extern void G2x_SetBGyAffine_(u32 regAddress, const struct Mtx22 *mtx, s32 centerX, s32 centerY,
@@ -44,7 +42,7 @@ void Ov002_StartPhaseBanner(Ov002Banner *banner) {
     x = layout % 2 ? -12 : 12;
     y = layout / 2 ? 72 : 88;
     MTX_SetScale22_(matrix.m, 0xc00, 0xc00);
-    G2x_SetBGyAffine_(REG_DB_BG3AFFINE, &matrix, 128, 16, -x, -y);
+    G2x_SetBGyAffine_(REG_ADDR_DB_BG3PA, &matrix, 128, 16, -x, -y);
     G2x_SetBlendAlpha_(&REG_DB_BLDCNT, PLANE_BG3, PLANES_AND_BACKDROP, 0, 16);
     {
         u32 planes = (REG_DB_DISPCNT & PLANES_MASK) >> 8;

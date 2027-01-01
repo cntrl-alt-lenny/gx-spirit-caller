@@ -8,7 +8,7 @@ void Ov004_HandleWhChannelMeasured(WmEvent *event) {
 
     if (reading->error != 0) {
         Ov004_SetWhError(reading->error);
-        Ov004_SetWhState(9);
+        Ov004_SetWhState(RADIO_FAILED);
         return;
     }
     if (gOv004_WhTrace != 0) {
@@ -24,12 +24,12 @@ void Ov004_HandleWhChannelMeasured(WmEvent *event) {
         }
     }
     ret = Ov004_MeasureNextWhChannel(channel + 1);
-    if (ret == 0x18) {
-        Ov004_SetWhState(7);
+    if (ret == ALL_CHANNELS_MEASURED) {
+        Ov004_SetWhState(RADIO_MEASURED);
         return;
     }
-    if (ret == 2) {
+    if (ret == RADIO_ACCEPTED) {
         return;
     }
-    Ov004_SetWhState(9);
+    Ov004_SetWhState(RADIO_FAILED);
 }

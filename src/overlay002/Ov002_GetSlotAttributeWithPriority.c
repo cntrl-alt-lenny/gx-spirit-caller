@@ -1,6 +1,6 @@
 #include "game/ov002_effects.h"
 #include "game/ov002_chain.h"
-#include "game/ov002_extra_cards.h"
+#include "game/card_ids.h"
 #include "game/card_data.h"
 #include "game/ov002_slot_effects.h"
 #include "game/ov002_slot_stats.h"

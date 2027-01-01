@@ -6,8 +6,6 @@
 #include "game/thread_ops.h"
 #include "game/sound_mutexes.h"
 
-/* Sound_StopCaptureEffect  stops the capture effect */
-
 #include <nitro/os_sync.h>
 #include <nitro/os_thread.h>
 #include "game/sound_state.h"

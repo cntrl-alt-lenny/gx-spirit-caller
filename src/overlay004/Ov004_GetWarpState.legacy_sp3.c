@@ -7,15 +7,15 @@ int Ov004_GetWarpState(void) {
 
     switch (gOv004_WarpStatus->step) {
     case 0:
-    case 1:
-    case 3:
-    case 5:
+    case WARP_STEP_STARTED:
+    case WARP_STEP_FOUND:
+    case WARP_STEP_HAS_KEY:
         return 0;
-    case 2:
+    case WARP_STEP_SCANNED:
         return 1;
-    case 4:
+    case WARP_STEP_ANSWERED:
         return 2;
-    case 6:
+    case WARP_STEP_DONE:
         if (Ov004_GetWarpSettings(&settings) != 1) {
             OS_HaltForever();
         }
@@ -23,7 +23,7 @@ int Ov004_GetWarpState(void) {
             return 3;
         }
         return 5;
-    case 7:
+    case WARP_STEP_ENDED:
         return 4;
     }
 }

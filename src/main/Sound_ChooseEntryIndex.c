@@ -54,7 +54,7 @@ int Sound_ChooseEntryIndex(unsigned int id, int index, int slot, unsigned int li
                 if (entry->slot != slot) {
                     continue;
                 }
-                if (entry->state & (SOUND_PAUSED | SOUND_UNK_2 | SOUND_SUSPENDED | SOUND_WAITING)) {
+                if (entry->flags & (SOUND_PAUSED | SOUND_UNK_2 | SOUND_SUSPENDED | SOUND_WAITING)) {
                     continue;
                 }
                 count++;
@@ -93,7 +93,7 @@ int Sound_ChooseEntryIndex(unsigned int id, int index, int slot, unsigned int li
                 if (!sameGroup && other != id && entry->requestedIndex != index) {
                     continue;
                 }
-                if (entry->state & (SOUND_PAUSED | SOUND_UNK_2 | SOUND_SUSPENDED | SOUND_WAITING)) {
+                if (entry->flags & (SOUND_PAUSED | SOUND_UNK_2 | SOUND_SUSPENDED | SOUND_WAITING)) {
                     continue;
                 }
                 count++;

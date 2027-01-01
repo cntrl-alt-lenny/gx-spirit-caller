@@ -5,7 +5,7 @@
 unsigned int FSi_GetOverlayBinarySize(unsigned char *overlay) {
     FsOverlayInfo *info = (FsOverlayInfo *)overlay;
 
-    if (info->flags & 1) {
+    if (info->flags & FS_OVERLAY_PACKED) {
         return info->packedSize;
     }
     return info->ramSize;

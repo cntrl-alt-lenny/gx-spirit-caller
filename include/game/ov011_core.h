@@ -153,13 +153,10 @@ enum {
 };
 enum { DAY, EVENING, NIGHT };   /* the parts of the day of SysWork_GetPartOfDay */
 #define CURRENT_PART -1             /* for Ov011_ShowPictureAt */
-#define TIME_END_OF_DAY 255
 
 enum {
     SOUND_APPEAR = 0x47,            /* MAP_SEARCH in the sound data */
     SOUND_SEARCH = 0x86,
-    SOUND_BEACH_WAVES = 0xa0,
-    SOUND_WAVES = 0xb0,
     SOUND_FOREST = 0xcb,
     SOUND_VOLCANO = 0xcc
 };
@@ -242,7 +239,7 @@ typedef struct {
 } People;                           /* 0x1a0 bytes */
 extern People gOv011_People;
 
-/* ScriptWork.flags */
+/* StoryRequest.flags */
 #define SCRIPT_FLAGS_NO_WINDOW 0x3e000      /* with one of these the window stays closed */
 
 typedef struct {
@@ -274,7 +271,7 @@ typedef struct {
     void *placeLoaded[2];
     Ov000Button buttons[BUTTONS];   /* 0x164 */
     Ov000Button *buttonList[BUTTONS];
-    ScriptWork script;              /* 0x1dc: a copy */
+    StoryRequest script;            /* 0x1dc: a copy */
     Vec3 scroll;                    /* 0x1fc: the point at the top left of the screen */
     Vec3 islandScroll;              /* 0x208: kept while an area is shown */
     CurvePath *path;               /* 0x214: where the player walks */
@@ -394,7 +391,6 @@ extern const MapPoint gOv011_IslandPositions[AREAS];    /* pixels: of the areas 
 typedef struct {
     u8 next[AREAS][4];              /* AREA_ */
 } NextAreas;
-enum { NEXT_UP, NEXT_DOWN, NEXT_RIGHT, NEXT_LEFT };
 extern const NextAreas gOv011_NextAreas;
 extern const int gOv011_AreaDistances[AREAS][AREAS];        /* 12 fraction bits, pixels */
 #define ROUTE_SECTIONS 5
@@ -674,19 +670,15 @@ extern int SysWork_CheckFirstShip(void), SysWork_CheckSecondShip(void);        /
 extern int Duelist_GetRecordedArea(int duelist);          /* DuelistState.area */
 extern void Area_ClearAllDuelists(void);                /* clears areas and talk flags */
 extern void Area_PlaceAllDuelists(void);                /* deals the duelists out over the areas */
-/* SysWork_SetVisitEventSeen  the event of this visit was seen */
 extern u32 SysWork_IsVisitEventSeen(void);
 /* prepares the script of the story; a copy */
 struct StoryRequest;
 extern int StoryEvent_PreviewScript(struct StoryRequest *event);
-/* SysWork_GetTime  the time of the day, up to TIME_END_OF_DAY */
-extern int Time_GetPartOfDay(int time);             /* its part: 0 to 2 */
+extern int Time_GetPartOfDay(int time);             /* the part of the day: 0 to 2 */
 extern int SysWork_GetWeekday(void);                 /* the day of the week */
-/* Duelist_SetPosition  sets the position; 0: the player */
-extern void Duelist_GetPosition(int duelist, int *x, int *y);     /* gets it */
+/* Duelist 0 is the player, in Duelist_SetPosition and Duelist_GetArea too. */
+extern void Duelist_GetPosition(int duelist, int *x, int *y);
 #define NO_POSITION -1              /* on the island */
-/* SysWork_SetArea  sets the player's area */
-/* Duelist_GetArea  gets an area; 0: the player's */
 extern void SysWork_SetPlace(u32 place);          /* the place where the player is now */
 extern void SysWork_SetDuelist(int duelist);         /* the one whom the player meets */
 #define NUMBER_EVENT 0x65           /* for SysWork_SetPlace */
@@ -694,11 +686,9 @@ extern int Touch_IsDoubleTapped(void);                 /* touched twice */
 extern int Sound_GetStatus(int id);            /* it plays */
 extern int Sound_SetPitch(int id, int target, unsigned short frames, int relative);
 struct GraphicsFile;
-/* GraphicsFile_GetBackgroundTiles  the tiles of a background file */
-extern void *GraphicsFile_GetMap(struct GraphicsFile *file);         /* its map */
+extern void *GraphicsFile_GetMap(struct GraphicsFile *file);
 extern int GraphicsFile_GetMapEntrySize(struct GraphicsFile *file);           /* the size of an entry of the map */
 extern u32 CellAnimation_GetFrame(CellAnimation *sprite);            /* its frame */
-/* CellAnimation_GetFrameCount  the number of frames */
 extern void SpriteList_MakeMatrix(int scaleX, int scaleY, int angle, int *matrix);
 extern Sprite *SpriteList_SetAffine(int engine, int index, int scaleX, int scaleY, int angle,
         int *matrix);

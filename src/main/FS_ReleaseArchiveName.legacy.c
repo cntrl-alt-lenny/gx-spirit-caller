@@ -17,7 +17,7 @@ void FS_ReleaseArchiveName(FSArchive *archive) {
     archive->name = 0;
     archive->prev = 0;
     archive->next = archive->prev;
-    archive->flags = archive->flags & ~1;
+    archive->flags = archive->flags & ~FS_ARCHIVE_REGISTERED;
     if (gFsCurrentDir.archive == archive) {
         gFsCurrentDir.position = 0;
         gFsCurrentDir.fileId = 0;

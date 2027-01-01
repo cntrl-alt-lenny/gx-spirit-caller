@@ -5,9 +5,9 @@
 int Ov004_LeaveWarpWcm(void) {
     int irq = OS_DisableIrq();
 
-    if (gOv004_WarpDriverState == 7) {
-        if (WCM_DisconnectAsync() == 3) {
-            gOv004_WarpDriverState = 4;
+    if (gOv004_WarpDriverState == DRIVER_JOINED) {
+        if (WCM_DisconnectAsync() == WCM_RESULT_STARTED) {
+            gOv004_WarpDriverState = DRIVER_BECOMING_IDLE;
             OS_RestoreIrq(irq);
             return 1;
         }

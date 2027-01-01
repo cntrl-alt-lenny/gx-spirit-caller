@@ -1,6 +1,6 @@
 #include "../game/ov002_ai.h"
 #include "game/ov002_hero_index.h"
-#include "game/ov002_decision_cards.h"
+#include "game/card_ids.h"
 
 int Ov002_AiGetElementalHeroIndex(int cardId) {
     switch (cardId) {

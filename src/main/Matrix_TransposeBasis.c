@@ -1,10 +1,5 @@
-/* Matrix_TransposeBasis: transposes a 3x3 matrix into the top-left of a 4x3
- * output, zeroing the translation row. Ships as asm -- mwcc's
- * per-element load/store from array indexing (23 words) never
- * reaches the original's ldm/stm block-transfer form (11 words); no
- * standard C idiom requests register-block transfers on this
- * toolchain.
- */
+/* Transposes a 3x3 matrix into a 4x3 one, whose translation becomes 0. In assembly because no C
+ * gives the original's code. */
 
 asm void Matrix_TransposeBasis(int *in, int *out) {
     nofralloc

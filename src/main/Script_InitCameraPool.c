@@ -1,4 +1,5 @@
 /* Keep the pool header initialised here. The code needs two references to its address. */
+#include "game/hw_registers.h"
 #include "game/scene2d.h"
 #include "game/display_load.h"
 #include "game/model_resources.h"
@@ -35,29 +36,29 @@ int Script_InitCameraPool(int count) {
     }
     Object3d_InitView(0, 0);
     Object3d_InitView(1, 1);
-    *(volatile u32 *)0x04001000 = (*(volatile u32 *)0x04001000 & 0xffcfffef) | 0x200010;
+    REG_DB_DISPCNT = (REG_DB_DISPCNT & 0xffcfffef) | 0x200010;
     NNS_G3dInit();
     NNS_FndInitAllocatorForExpHeap(&object, gMemoryState.heap, 4);
     NNS_GfdInitFrmTexVramManager(2, 1);
     NNS_GfdInitFrmPlttVramManager(0x8000, 1);
     G3X_Init();
     G3X_InitMtxStack();
-    *(volatile u32 *)0x04000540 = 2;
+    REG_SWAP_BUFFERS = 2;
     GX_SetGraphicsMode(1, 0, 1);
     GXS_SetGraphicsMode(0);
-    flags = (*(volatile u32 *)0x04000000 & 0x1f00) >> 8;
-    *(volatile u32 *)0x04000000 = (*(volatile u32 *)0x04000000 & ~0x1f00) | ((flags | 1) << 8);
-    GXx_SetMasterBrightness_((u16 *)0x0400006c, 0);
-    *(volatile u16 *)0x04000008 = (*(volatile u16 *)0x04000008 & ~3) | 2;
-    *(volatile u16 *)0x04000060 &= 0xffffcffd;
-    *(volatile u16 *)0x04000060 &= 0xcffb;
-    *(volatile u16 *)0x04000060 = (*(volatile u16 *)0x04000060 & ~0x3000) | 8;
-    *(volatile u16 *)0x04000060 = (*(volatile u16 *)0x04000060 & ~0x3000) | 0x10;
-    *(volatile u16 *)0x04000060 &= 0xcfdf;
+    flags = (REG_DISPCNT & PLANES_MASK) >> 8;
+    REG_DISPCNT = (REG_DISPCNT & ~PLANES_MASK) | PLANES(flags | PLANE_BG0);
+    GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, 0);
+    REG_BG0CNT = (REG_BG0CNT & ~3) | 2;
+    REG_DISP3DCNT &= 0xffffcffd;
+    REG_DISP3DCNT &= 0xcffb;
+    REG_DISP3DCNT = (REG_DISP3DCNT & ~0x3000) | 8;
+    REG_DISP3DCNT = (REG_DISP3DCNT & ~0x3000) | 0x10;
+    REG_DISP3DCNT &= 0xcfdf;
     G3X_SetFog(0, 0, 0, 0);
     G3X_SetClearColor(0, 0x1f, 0x7fff, 0x3f, 0);
     G3X_SetOneDotDepth(0);
-    *(volatile u32 *)0x04000580 = 0xbfff0000;
+    REG_VIEWPORT = 0xbfff0000;
     return 1;
 }
 
@@ -69,8 +70,8 @@ int Script_FreeCameraPool(void) {
         Memory_FreeBlock(pool->entries);
         pool->entries = 0;
     }
-    mode = (*(volatile u32 *)0x04000000 & 0x1f00) >> 8;
-    *(volatile u32 *)0x04000000 = (*(volatile u32 *)0x04000000 & ~0x1f00) | ((mode & ~1) << 8);
+    mode = (REG_DISPCNT & PLANES_MASK) >> 8;
+    REG_DISPCNT = (REG_DISPCNT & ~PLANES_MASK) | PLANES(mode & ~PLANE_BG0);
     G3X_SetClearColor(0, 0x1f, 0x7fff, 0x3f, 0);
     return 1;
 }

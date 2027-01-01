@@ -1,5 +1,4 @@
-/* Dwc_FormatFriendKey: arg-shuffle forward — OS_SNPrintf(a2, 13, &table, a0, a1)
- * with a1 spilled as the 5th (stack) arg. legacy_sp3 tier (1.2/sp4). */
+/* Writes a friend key as 12 digits; `text` has room for 13 characters. */
 #include "game/dwc_service_data.h"
 #include "game/dwc_account.h"
 

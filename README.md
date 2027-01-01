@@ -26,9 +26,9 @@
   <a href="docs/overlays.md">Map of the game</a>
 </p>
 
-*Yu-Gi-Oh! GX Spirit Caller* shipped as machine code only. This project rewrites it in readable C,
-one function at a time. A function counts as matched when it compiles to exactly the same bytes as the original.
-AI models do most of the work, and a different model or a fresh session reviews it.
+*Yu-Gi-Oh! GX Spirit Caller* shipped as machine code only. This project is the game as C source that compiles to
+exactly the same bytes as the original. Every function matches, in all three versions.
+AI models did most of the work, and a different model or a fresh session reviews each change.
 
 ## Progress
 
@@ -47,7 +47,7 @@ AI models do most of the work, and a different model or a fresh session reviews 
 
 </div>
 
-<sub>1 January 2027. The rest is assembly or original bytes; most of that code appears to have been written in assembly in the original too.
+<sub>1 January 2027. The rest of the code is assembly because the original was written in assembly there; the rest of the data is original bytes.
 The chart above updates itself. A match proves the bytes, not the names: those are our best reading of the code.</sub>
 
 <p align="center">
@@ -90,6 +90,7 @@ More to explore:
 
 | Read this | To find out |
 |---|---|
+| 🧭 [A tour of the code](docs/code-tour.md) | How the program starts, where each subject lives, what to read first |
 | ⚔️ [How a duel runs](docs/duel.md) | How turns, card effects and the computer's choices work |
 | 🗺️ [What each part does](docs/overlays.md) | Where the island, the card shop and everything else live |
 | 🐛 [Bugs in the original](docs/original-bugs.md) | What the code proves about each reported fault |
@@ -109,9 +110,10 @@ ninja sha1                      # builds the ROM and compares it with yours
 
 ## Contribute
 
-Small pull requests are welcome: one matched function, or one name you can explain.
-Start with the [matching workflow](BUILD.md#matching-workflow), the [source style](docs/source-style.md)
-and the [review rules](AGENTS.md). For anything structural, open an issue first.
+What is left is to make the code easier to read: a better name you can explain, a comment that says what a
+function does, a structure in place of a raw offset. Small pull requests are welcome.
+Start with the [tour of the code](docs/code-tour.md), [how to change it](BUILD.md#changing-the-code),
+the [source style](docs/source-style.md) and the [review rules](AGENTS.md). For anything structural, open an issue first.
 
 ## Credits
 

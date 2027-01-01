@@ -13,7 +13,7 @@ void NNSi_G3dFuncSbc_NODE(G3dRenderState *state) {
 
         state->visibilityNode = state->pc[1];
         nodeIndex = state->visibilityNode;
-        state->flags |= 4;
+        state->flags |= G3D_STATE_VISIBILITY_SET;
         state->visibilityResult = &state->tmpVisibilityResult;
         if (state->callback[G3D_SBC_NODE] != 0) {
             timing = state->callbackTiming[G3D_SBC_NODE];

@@ -18,28 +18,28 @@ void Ov002_DrawResultBanner(Ov002StatusPanel *status) {
     sprite.tile = 0;
     if (status->resultBanner < 32) {
         offset = (32 - status->resultBanner) * 124 / 32;
-        *(volatile u16 *)0x04000040 = 511;
-        *(volatile u16 *)0x04000044 = 0x447c;
+        REG_WIN0H = 511;
+        REG_WIN0V = 0x447c;
     } else if (status->visible != 0) {
         if (status->resultBanner < 48) {
             int amount = (48 - status->resultBanner) * 2;
-            *(volatile u16 *)0x04000048 = (*(volatile u16 *)0x04000048 & ~63) | 63;
-            *(volatile u16 *)0x0400004a = (*(volatile u16 *)0x0400004a & ~63) | 31;
-            *(volatile u32 *)0x04000000 = (*(volatile u32 *)0x04000000 & ~0xe000) | 0x2000;
-            *(volatile u16 *)0x04000040 = 511;
-            *(volatile u16 *)0x04000044 = 0x447c;
-            G2x_SetPlaneBrightness((volatile u16 *)0x04000050, 16, amount % 16);
+            REG_WININ = (REG_WININ & ~63) | 63;
+            REG_WINOUT = (REG_WINOUT & ~63) | 31;
+            REG_DISPCNT = (REG_DISPCNT & ~0xe000) | 0x2000;
+            REG_WIN0H = 511;
+            REG_WIN0V = 0x447c;
+            G2x_SetPlaneBrightness(&REG_BLDCNT, 16, amount % 16);
         } else if (status->resultBanner < 64) {
             int a = ((status->resultBanner - 48) * 64 / 16) / 2;
-            *(volatile u16 *)0x04000040 = 511;
-            *(volatile u16 *)0x04000044 = (((96 - a) << 8) & 0xff00) | ((96 + a) & 255);
-            G2x_SetPlaneBrightness((volatile u16 *)0x04000050, 1, -12);
-            *(volatile u32 *)0x04000000 = (*(volatile u32 *)0x04000000 & ~0xe000) | 0x2000;
+            REG_WIN0H = 511;
+            REG_WIN0V = (((96 - a) << 8) & 0xff00) | ((96 + a) & 255);
+            G2x_SetPlaneBrightness(&REG_BLDCNT, 1, -12);
+            REG_DISPCNT = (REG_DISPCNT & ~0xe000) | 0x2000;
         } else {
-            *(volatile u16 *)0x04000040 = 511;
-            *(volatile u16 *)0x04000044 = 0x4080;
-            G2x_SetPlaneBrightness((volatile u16 *)0x04000050, 1, -12);
-            *(volatile u32 *)0x04000000 = (*(volatile u32 *)0x04000000 & ~0xe000) | 0x2000;
+            REG_WIN0H = 511;
+            REG_WIN0V = 0x4080;
+            G2x_SetPlaneBrightness(&REG_BLDCNT, 1, -12);
+            REG_DISPCNT = (REG_DISPCNT & ~0xe000) | 0x2000;
         }
     }
     for (row = 0, tile = 0x4780, x = 32; row < 12; row++, tile += 0x380, x += 16) {

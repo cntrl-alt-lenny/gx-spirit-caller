@@ -1,14 +1,15 @@
 #include "game/card_tests.h"
 #include "game/card_data.h"
+#include "game/card_kinds.h"
 
 int Card_IsEffectMonster(int id) {
     switch (Card_GetKind(id)) {
-    case 1:
-    case 3:
-    case 5:
-    case 7:
-    case 6:
-    case 8:
+    case CARD_KIND_EFFECT:
+    case CARD_KIND_FUSION_EFFECT:
+    case CARD_KIND_RITUAL_EFFECT:
+    case CARD_KIND_SPIRIT:
+    case CARD_KIND_TOON:
+    case CARD_KIND_UNION:
     case 10:
     case 12:
     case 11:

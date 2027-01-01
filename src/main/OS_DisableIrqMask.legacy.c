@@ -1,10 +1,12 @@
+#include "game/hw_registers.h"
+
 unsigned int OS_DisableIrqMask(unsigned int mask) {
-    unsigned short ime = *(volatile unsigned short *)0x04000208;
+    unsigned short ime = REG_IME;
     unsigned int old;
-    *(volatile unsigned short *)0x04000208 = 0;
-    old = *(volatile unsigned int *)0x04000210;
-    *(volatile unsigned int *)0x04000210 = old & ~mask;
-    *(volatile unsigned short *)0x04000208;
-    *(volatile unsigned short *)0x04000208 = ime;
+    REG_IME = 0;
+    old = REG_IE;
+    REG_IE = old & ~mask;
+    REG_IME;
+    REG_IME = ime;
     return old;
 }

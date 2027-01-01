@@ -1,4 +1,5 @@
 #include "game/file_system.h"
+#include "game/shared_work.h"
 
 #include <nitro/mi.h>
 #include <nitro/os_cache.h>
@@ -20,34 +21,37 @@ extern void MIi_UncompressBackward(void *p);
 
 typedef void (*Init)(void);
 
-void FS_StartOverlay(FsOverlayInfo *p) {
+/* Makes a loaded overlay ready: unpacks it and runs its constructors. If the program came without a
+ * card, the overlay must first match its digest; one without a digest, or with another one, is
+ * wiped and the program stops for good. */
+void FS_StartOverlay(FsOverlayInfo *overlay) {
     Init *cur;
     Init *end;
-    u32 size = FSi_GetOverlayBinarySize((u8 *)p);
+    u32 size = FSi_GetOverlayBinarySize((u8 *)overlay);
 
-    if (*(unsigned short *)0x027ffc40 == 2) {
+    if (BOOT_SOURCE == BOOT_WITHOUT_CARD) {
         int ok = 0;
 
-        if (p->flags & 2) {
+        if (overlay->flags & FS_OVERLAY_HAS_DIGEST) {
             extern OverlayDigest gFsOverlayDigestBoundary[];
             int span = (int)gFsOverlayDigestBoundary - (int)hashTable();
 
-            if (p->id < span / (int)sizeof(OverlayDigest)) {
-                ok = FSi_CompareDigest(hashTable()[p->id].digest, p->ramStart, size);
+            if (overlay->id < span / (int)sizeof(OverlayDigest)) {
+                ok = FSi_CompareDigest(hashTable()[overlay->id].digest, overlay->ramStart, size);
             }
         }
         if (!ok) {
-            MI_CpuFill8(p->ramStart, 0, size);
+            MI_CpuFill8(overlay->ramStart, 0, size);
             OS_HaltForever();
             return;
         }
     }
-    if (p->flags & 1) {
-        MIi_UncompressBackward(p->ramStart + size);
+    if (overlay->flags & FS_OVERLAY_PACKED) {
+        MIi_UncompressBackward(overlay->ramStart + size);
     }
-    DC_FlushRange(p->ramStart, p->ramSize);
-    cur = p->sinitStart;
-    end = p->sinitEnd;
+    DC_FlushRange(overlay->ramStart, overlay->ramSize);
+    cur = overlay->sinitStart;
+    end = overlay->sinitEnd;
     for (; cur < end; cur++) {
         if (*cur) {
             (*cur)();

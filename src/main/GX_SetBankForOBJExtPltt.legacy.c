@@ -1,7 +1,7 @@
 #include <nitro/gx.h>
+#include "game/hw_registers.h"
 #include "game/vram_banks.h"
 
-#define REG_DISPCNT (*(volatile u32 *)0x04000000)
 #define DISPCNT_OBJ_EXT_PLTT 0x80000000
 
 void GX_SetBankForOBJExtPltt(int banks) {

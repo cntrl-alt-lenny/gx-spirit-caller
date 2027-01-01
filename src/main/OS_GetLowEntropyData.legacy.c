@@ -1,5 +1,6 @@
 #include "game/shared_work.h"
 #include "game/console_settings.h"
+#include "game/hw_registers.h"
 #include "game/system_start.h"
 #include "game/system_values.h"
 #include "game/tick_count.h"
@@ -8,13 +9,6 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef unsigned long long u64;
-
-#define REG_VCOUNT (*(u16 *)0x04000006)
-#define REG_KEYINPUT (*(u16 *)0x04000130)
-#define REG_GXSTAT (*(u32 *)0x04000600)
-#define EXTRA_KEYS (*(u16 *)0x027fffa8) /* the keys that the other processor reads */
-
-#define SHARED_WORK ((SharedWork *)0x027ffc00)
 
 /* Collect and combine timer, display, console and input values into eight seed words. */
 void OS_GetLowEntropyData(u32 *out) {
@@ -32,5 +26,5 @@ void OS_GetLowEntropyData(u32 *out) {
     out[4] = work->rtcReply[1];
     out[5] = work->unk390 ^ ((u32)work->unk394 << 16);
     out[6] = ((u32)work->touch[0] << 16) | work->touch[1];
-    out[7] = REG_KEYINPUT | EXTRA_KEYS | ((u32)work->unk398 << 16);
+    out[7] = REG_KEYINPUT | SHARED_KEYS | ((u32)work->unk398 << 16);
 }

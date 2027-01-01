@@ -13,15 +13,15 @@ int Ov000_CmdSetBlend(int *args) {
     script->state.fadeScreens = 0;
     subPlanes = args[0] & 0xff;
     if (subPlanes) {
-        Ov000_RemoveBlendPlanes(1, PLANES_AND_BACKDROP, PLANES_AND_BACKDROP);
-        Ov000_AddBlendPlanes(1, subPlanes, PLANE_BG0 | PLANE_BACKDROP);
-        script->state.fadeScreens |= SCREEN_SUB;
+        Ov000_RemoveBlendPlanes(SCREEN_SUB, PLANES_AND_BACKDROP, PLANES_AND_BACKDROP);
+        Ov000_AddBlendPlanes(SCREEN_SUB, subPlanes, PLANE_BG0 | PLANE_BACKDROP);
+        script->state.fadeScreens |= ENGINE_SUB;
     }
     mainPlanes = args[0] >> 8;
     if (mainPlanes) {
-        Ov000_RemoveBlendPlanes(0, PLANES_AND_BACKDROP, PLANES_AND_BACKDROP);
-        Ov000_AddBlendPlanes(0, mainPlanes, PLANE_BG0 | PLANE_BACKDROP);
-        script->state.fadeScreens |= SCREEN_MAIN;
+        Ov000_RemoveBlendPlanes(SCREEN_MAIN, PLANES_AND_BACKDROP, PLANES_AND_BACKDROP);
+        Ov000_AddBlendPlanes(SCREEN_MAIN, mainPlanes, PLANE_BG0 | PLANE_BACKDROP);
+        script->state.fadeScreens |= ENGINE_MAIN;
     }
     script->state.fadeKind = SCRIPT_FADE_BLEND;
     return 1;

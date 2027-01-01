@@ -2,8 +2,6 @@
 #include "game/ov002_activation.h"
 #include "game/ov002_leave_field.h"
 
-/* Ov002_CanSlotGoToGrave  may the card go to the grave? */
-
 extern int Card_HasSameName(int first, int second);
 
 /* The player's Field Spell is face up, can be sent to the grave and counts as Umi. */

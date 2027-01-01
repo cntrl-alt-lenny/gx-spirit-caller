@@ -1,6 +1,6 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_turn.h"
-#include "game/ov002_decision_cards.h"
+#include "game/card_ids.h"
 #include "game/card_text.h"
 #include "game/ov002_costs.h"
 #include "game/ov002_field_counts.h"

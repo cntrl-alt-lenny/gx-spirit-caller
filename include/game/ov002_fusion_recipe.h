@@ -6,7 +6,8 @@ typedef struct FusionRecipe {
     unsigned short materials[3];
 } FusionRecipe;
 
-extern FusionRecipe gOv002_FusionRecipes[96];
+enum { FUSION_RECIPES = 96 };
+extern FusionRecipe gOv002_FusionRecipes[FUSION_RECIPES];
 FusionRecipe *Ov002_FindFusionRecipe(int key);
 
 int Ov002_GetFusionMaterialCount(int fusionId); /* number of materials */

@@ -1,8 +1,5 @@
-/* GsServerList_CheckStringPairs -> route as GsServerList_CheckStringPairs.legacy_sp3.c (mwcc 1.2/sp4).
- * Skip-token loop: while still bytes remaining and current byte nonzero,
- * advance past two sub-tokens via GsServerList_CStringSize (negative return = error).
- * VERIFIED byte-exact under sp3, incl. the asymmetric adjust order
- * (n-=d;s+=d then s+=d;n-=d) and the final (*s==0)?1:0. */
+/* 1 if all pairs of strings, and the empty string that ends them, are complete in the `n` bytes,
+ * else 0. */
 
 #include "game/server_browser.h"
 

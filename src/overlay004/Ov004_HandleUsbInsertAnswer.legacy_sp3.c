@@ -3,10 +3,10 @@
 
 void Ov004_HandleUsbInsertAnswer(void) {
     switch (Ov004_GetBarResult()) {
-    case 0:
+    case UI_BAR_LEFT:
         Ov004_PlaySound(UI_SOUND_BACK);
         break;
-    case 1:
+    case UI_BAR_RIGHT:
         Ov004_PlaySound(UI_SOUND_DECIDE);
         gOv004_UsbInsertAnswer = 1;
         break;

@@ -15,11 +15,10 @@
 
 /* ---- Identifiers ---- */
 
-/* The low 16 bits are the index in SoundState.defs. */
-#define SOUND_ID_EFFECT 0x1000000
-#define SOUND_ID_MARKED 0x2000000           /* an effect with SOUND_DEF_MARKED */
-#define SOUND_ID_FULL 0x8000000             /* made by Sound_NormaliseSoundId: the kind is in bits 20-23 */
-#define SOUND_ID_KIND(id) (((id) >> 20) & 15)
+#include "sound_entry.h"
+
+/* The block with the vow data of a sound; its index is added. */
+#define SOUND_ID_VOW 0x8c00000              /* SOUND_ID_FULL with the kind SOUND_KIND_VOW */
 
 /* Identifiers that stand for several sounds. */
 #define SOUND_ALL_MUSIC 0x8f00000
@@ -32,37 +31,29 @@
 #define SOUND_VOLUME_DEF_MARKED_EFFECTS 0x8f00005   /* Sound_SetVolume: with SOUND_DEF_MARKED */
 
 enum {
-    SOUND_KIND_SEQUENCE = 1,
-    SOUND_KIND_SEQUENCE_ARCHIVE = 2,
-    SOUND_KIND_SEQUENCE_ARCHIVE_3 = 3,      /* may displace others to get its data loaded */
-    SOUND_KIND_STREAM = 4,
-    SOUND_KIND_WAVE = 5
-};
-
-enum {
     SOUND_MUSIC_ENTRIES = 4,
     SOUND_FIRST_STREAM_ENTRY = 20,
     SOUND_ENTRIES = 28
 };
 
-/* ---- Definitions of sounds ---- */
+/* Added to the slot given to Sound_PreparePlaybackEntry for music, which is refused without it. */
+#define SOUND_MUSIC_SLOT 0x8000
 
-typedef struct {
-    unsigned char priority;                 /* bits 0-6 */
-    unsigned char kind;                     /* low half: SOUND_KIND_...; high half: ducking */
-    unsigned short number;                  /* in the sound archive */
-    unsigned short bankNo;
-    unsigned char param;                    /* 0x06: index in a sequence archive, among others */
-    unsigned char flags;                    /* 0x07: SOUND_DEF_...; low half: hold frames / 2 */
-    unsigned char limit;                    /* 0x08: low half: copies at once, less 1 */
-    unsigned char variations;               /* 0x09: top 3 bits: neighbours to pick from */
-    unsigned char group;                    /* 0x0a: low 5 bits: exclusive group, 0: none */
-    unsigned char unk0b;
-} SoundDef;                                 /* 0xc bytes */
+/* The options of a sound: the copies allowed in the low 5 bits, SOUND_LOAD_... and, for music: */
+#define SOUND_OPTION_KEEP_PLAYING 0x800     /* the music that plays is not faded out */
+#define SOUND_OPTION_LOAD_FIRST 0x2000      /* load if a channel is free, else only enter the music */
 
-#define SOUND_DEF_KEPT 0x10                 /* left alone by SOUND_ALL_UNKEPT_EFFECTS fades */
-#define SOUND_DEF_SEPARATE_PAN 0x40         /* Sound_SetPan pans two tracks apart */
-#define SOUND_DEF_MARKED 0x80
+/* For music that plays along with other music: one copy of it, loaded at once. */
+#define SOUND_LINKED_MUSIC_OPTIONS \
+    (SOUND_OPTION_LOAD_FIRST | SOUND_LOAD_PRIORITY | SOUND_LOAD_PRIORITY_LOW | 1)
+
+/* The mode of Sound_SelectOrCreateMusicEntry */
+enum {
+    SOUND_MODE_MAY_QUEUE = 0x1,             /* the music may be entered without loading it */
+    SOUND_MODE_NEW_CHANNEL = 0x20,          /* not the channel of waiting music; loads with priority */
+    SOUND_MODE_QUEUE = 0x40,                /* enter without loading if there is a channel */
+    SOUND_MODE_KEEP_PLAYING = 0x80          /* as SOUND_OPTION_KEEP_PLAYING */
+};
 
 /* Head of ds_data_hed.sdat. */
 typedef struct {
@@ -73,20 +64,6 @@ typedef struct {
     unsigned int tableOffset;               /* 0x0c */
     unsigned int tableSize;                 /* 0x10: the definitions follow the table */
 } SoundArchiveHeader;                       /* 0x14 bytes */
-
-/* ---- Loaded data and playing sounds ---- */
-
-#include "sound_entry.h"
-
-/* SoundEntry.state */
-#define SOUND_PAUSED 0x1
-#define SOUND_UNK_2 0x2
-#define SOUND_HAS_LINK 0x100
-#define SOUND_IS_LINK 0x200
-#define SOUND_STOPPING 0x400                /* stops when the fade ends */
-#define SOUND_SUSPENDED 0x1000              /* music set aside, to be resumed */
-#define SOUND_WAITING 0x2000                /* music entered but not loaded yet */
-#define SOUND_STARTING 0x4000               /* an update is still to start it */
 
 /* SoundEntry.spatial */
 #define SOUND_SPATIAL_FIXED_VOLUME 0x1
@@ -106,7 +83,7 @@ typedef struct {
     unsigned short pendingFrames;           /* 0x06: since the last update */
     short duckCount;                        /* 0x08: sounds that hold the music down */
     unsigned short musicCount;              /* 0x0a: the first effect index */
-    unsigned short playResult;              /* 0x0c: of Sound_SelectOrCreateMusicEntry: 1, 2, 0x80 or 0 */
+    unsigned short playResult;              /* 0x0c: SOUND_PLAY_..., or 0: nothing was started */
     short unk0e;
     short unk10;                            /* 0x10: not below 0: no capture effect (guess) */
     unsigned short flags;                   /* 0x12: SOUND_STATE_... */
@@ -132,6 +109,13 @@ typedef struct {
     volatile unsigned int seedLow;          /* 0x5c */
     volatile unsigned int seedHigh;
 } SoundState;                               /* 0x64 bytes */
+
+/* SoundState.playResult, of Sound_SelectOrCreateMusicEntry */
+enum {
+    SOUND_PLAY_LOADED = 1,
+    SOUND_PLAY_QUEUED = 2,                  /* entered as SOUND_WAITING */
+    SOUND_PLAY_ALREADY = 0x80               /* the same music was playing */
+};
 
 /* SoundState.flags */
 #define SOUND_STATE_LOAD_THREAD 0x2

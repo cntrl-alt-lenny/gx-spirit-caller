@@ -25,7 +25,7 @@ void Ov004_LeaveSlotSettings(void) {
     Ov004_FreeScrollBar();
     Ov004_FreeDisplayCanvas(UI_BOTTOM);
     Ov004_HideCursor();
-    if (gOv004_SlotSettings->outcome != 12) {
+    if (gOv004_SlotSettings->outcome != SLOT_ITEM_LEFT_BUTTON) {
         Ov004_CloseTopMessage();
     }
     Ov004_FreeMap();
@@ -42,19 +42,20 @@ void Ov004_LeaveSlotSettings(void) {
 
     selected = gOv004_SlotSettings->outcome;
     switch (selected) {
-    case 0:
-    case 1:
+    case SLOT_ITEM_NAME:
+    case SLOT_ITEM_KEY:
         Ov004_SetScreenArgs(selected, 0);
         Ov004_SetScreenEntry(UI_STEPS_CHANGE, UI_BAR_KEEP);
         Ov004_SetScreen(Ov004_OpenTextEntry);
         break;
-    case 4:
-    case 5:
-    case 6:
-    case 9:
-    case 10: {
-        int row = selected - 4;
-        if (selected >= 9) {
+    case SLOT_ITEM_ADDRESS:
+    case SLOT_ITEM_SUBNET_MASK:
+    case SLOT_ITEM_GATEWAY:
+    case SLOT_ITEM_DNS1:
+    case SLOT_ITEM_LAST: {
+        /* which of the five addresses: the two DNS servers follow the gateway */
+        int row = selected - SLOT_ITEM_ADDRESS;
+        if (selected >= SLOT_ITEM_DNS1) {
             row -= 2;
         }
         Ov004_SetScreenEntry(UI_STEPS_CHANGE, UI_BAR_KEEP);
@@ -62,7 +63,7 @@ void Ov004_LeaveSlotSettings(void) {
         Ov004_SetScreen(Ov004_OpenAddressEntry);
         break;
     }
-    case 11: {
+    case SLOT_ITEM_TOP_BUTTON: {
         WifiProfile *page = Ov004_GetProfile();
         page->data.subnetBits = DWCi_BACKUPlConvMaskCidr(page->subnetMask);
         if (page->autoAddress) {
@@ -79,11 +80,11 @@ void Ov004_LeaveSlotSettings(void) {
         Ov004_SetScreen(Ov004_OpenConnectionTest);
         break;
     }
-    case 12:
+    case SLOT_ITEM_LEFT_BUTTON:
         Ov004_SetScreenEntry(UI_STEPS_KEEP, UI_BAR_KEEP);
         Ov004_SetScreen(Ov004_OpenChangesSaved);
         break;
-    case 13:
+    case SLOT_ITEM_RIGHT_BUTTON:
         if (gOv004_SlotSettingsOrigin == 0) {
             Ov004_SetScreenEntry(UI_STEPS_CHANGE, UI_BAR_OPEN);
             Ov004_SetScreen(Ov004_OpenConnectionMenu);

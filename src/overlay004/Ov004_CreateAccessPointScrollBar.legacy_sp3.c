@@ -4,7 +4,7 @@ void Ov004_CreateAccessPointScrollBar(void) {
     int type;
     int position = 0;
 
-    gOv004_AccessPoints->maxScroll = (gOv004_AccessPoints->visibleCount - 4) * 0x1c;
+    gOv004_AccessPoints->maxScroll = (gOv004_AccessPoints->visibleCount - 4) * NETWORK_ROW_HEIGHT;
     if (gOv004_AccessPoints->visibleCount <= 4) {
         type = 0;
         gOv004_AccessPoints->count = 0;

@@ -1,6 +1,6 @@
 #include "../game/ov002_card_tables.h"
 #include "../game/ov002_ai.h"
-#include "game/ov002_decision_cards.h"
+#include "game/card_ids.h"
 #include "../game/ov002_card_search.h"
 #include "../game/ov002_selection.h"
 

@@ -15,14 +15,23 @@ extern char *gOv002_DialogBasePaths[6];
 extern char *gOv002_FieldFileNames[49];
 extern char *gOv002_PhaseBannerNames[6];
 
-/* The ARM callers supply only the player in r0. */
+/* The lengths of the step tables of the phases. */
+enum {
+    STANDBY_REPEATED_STEPS = 4,
+    STANDBY_STEPS = 67,
+    END_PHASE_STEPS = 42,
+    END_PHASE_REPEATED_HANDLERS = 35,
+    END_PHASE_STEP20_HANDLERS = 5
+};
+
+/* One step of a phase; it returns 0 to be called again. The callers pass only the player. */
 typedef int (*Ov002PlayerStep)(int player);
-extern const Ov002PlayerStep gOv002_StandbyPhaseRepeatedSteps[];
-extern const Ov002PlayerStep gOv002_StandbyPhaseSteps[];
+extern const Ov002PlayerStep gOv002_StandbyPhaseRepeatedSteps[STANDBY_REPEATED_STEPS];
+extern const Ov002PlayerStep gOv002_StandbyPhaseSteps[STANDBY_STEPS];
 extern Ov002PlayerStep gOv002_BattleSteps[];
-extern const Ov002PlayerStep gOv002_EndPhaseSteps[];
-extern const Ov002PlayerStep gOv002_EndPhaseRepeatedHandlers[];
-extern const Ov002PlayerStep gOv002_EndPhaseStep20Handlers[5];
+extern const Ov002PlayerStep gOv002_EndPhaseSteps[END_PHASE_STEPS];
+extern const Ov002PlayerStep gOv002_EndPhaseRepeatedHandlers[END_PHASE_REPEATED_HANDLERS];
+extern const Ov002PlayerStep gOv002_EndPhaseStep20Handlers[END_PHASE_STEP20_HANDLERS];
 
 /* Cards checked repeatedly during the Standby and End Phases. */
 int Ov002_EndPhaseArchfiendsRoar(int turnPlayer, int unused1, int unused2, int unused3);

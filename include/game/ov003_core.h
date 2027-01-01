@@ -233,19 +233,13 @@ enum { MESSAGE_HAND, MESSAGE_ORDER_CURSOR, MESSAGE_ORDER, MESSAGE_DONE };
 extern int Ov003_ReceiveMessage(void);              /* 0 when the connection is lost */
 extern int Ov003_SendOrder(Janken *janken, int order, int isFinal);
 extern int Link_GetKind(void);                     /* LINK_... */
-/* Link_GetSignalStrength  the strength of the signal */
-/* Link_IsConnected  is it still connected? */
 extern int Link_IsHost(void);                     /* is this console the first one? */
-/* Link_Send  sends */
-/* Link_Receive  receives */
 
 extern void G2d_RestartCellAnimation(CellAnimation *sprite);   /* starts its animation again */
-/* CellAnimation_IsPlaying  does it still play? */
 extern int Duelist_IsSpirit(int id);              /* is it a spirit? */
 extern int Duelist_GetStars(int duelist);              /* the number of stars, from 1 */
 extern int Deck_LevelToStars(int level);             /* the same for a strength */
 extern int Deck_FindByName(char *name);               /* the number of a deck */
-/* Deck_GetLevel  its strength */
 
 /* Texts of the game. */
 enum {

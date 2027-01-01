@@ -30,15 +30,15 @@ int Ov004_StartWarpWcmScan(const u8 *bssid, const u8 *name, int nameLength, u32 
         MI_CpuFill8(gOv004_WarpScanNameBuffer, 0xff, 0x20);
         gOv004_WarpScanName = gWcmAnyNetworkName;
     }
-    if (gOv004_WarpDriverState == 3) {
+    if (gOv004_WarpDriverState == DRIVER_IDLE) {
         if (WCM_SearchAsync(gOv004_WarpScanBssidBuffer, gOv004_WarpScanName,
-                            gOv004_WarpScanMode) == 3) {
-            gOv004_WarpDriverState = 6;
+                            gOv004_WarpScanMode) == WCM_RESULT_STARTED) {
+            gOv004_WarpDriverState = DRIVER_STARTING_SCAN;
             OS_RestoreIrq(irq);
             return 1;
         }
     } else if (Ov004_StartWarpWcmTransition() == 1) {
-        gOv004_WarpDriverState = 6;
+        gOv004_WarpDriverState = DRIVER_STARTING_SCAN;
         OS_RestoreIrq(irq);
         return 1;
     }

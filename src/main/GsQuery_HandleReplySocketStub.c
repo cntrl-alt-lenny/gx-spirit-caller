@@ -1,8 +1,4 @@
-/* GsQuery_HandleReplySocketStub: const-return — `return 1`.
- *
- *     mov r0, #0x1
- *     bx  lr
- */
+/* Does nothing with the reply; always 1. */
 
 #include "game/datagrams.h"
 

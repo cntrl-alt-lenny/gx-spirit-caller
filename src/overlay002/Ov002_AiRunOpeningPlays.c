@@ -10,7 +10,7 @@ int Ov002_AiRunOpeningPlays(void) {
     switch (AI_STATE.substep) {
     case 0:
         rule = (const Ov002AiRule *)gOv002_AiOpeningPlayRules;
-        for (i = 0; i < 67; i++) {
+        for (i = 0; i < AI_OPENING_PLAY_RULES; i++) {
             if (Ov002_AiTryActivateCard(player, rule) != 0) {
                 return 0;
             }

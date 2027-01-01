@@ -7,6 +7,7 @@
 #define GAME_VRAM_BANKS_H_
 
 #include "types.h"
+#include "hw_registers.h"
 
 enum {
     VRAM_BANK_A = 0x001,
@@ -38,18 +39,6 @@ enum {
 };
 
 extern u16 gVramBankState[];
-
-#define REG_VRAMCNT_ABCD (*(volatile u32 *)0x04000240) /* A to D at once */
-#define REG_VRAMCNT_A (*(volatile u8 *)0x04000240)
-#define REG_VRAMCNT_B (*(volatile u8 *)0x04000241)
-#define REG_VRAMCNT_C (*(volatile u8 *)0x04000242)
-#define REG_VRAMCNT_D (*(volatile u8 *)0x04000243)
-#define REG_VRAMCNT_E (*(volatile u8 *)0x04000244)
-#define REG_VRAMCNT_F (*(volatile u8 *)0x04000245)
-#define REG_VRAMCNT_G (*(volatile u8 *)0x04000246)
-#define REG_VRAMCNT_HI (*(volatile u16 *)0x04000248) /* H and I at once */
-#define REG_VRAMCNT_H (*(volatile u8 *)0x04000248)
-#define REG_VRAMCNT_I (*(volatile u8 *)0x04000249)
 
 extern void GX_SetBankForARM7(int banks);
 extern void GX_SetBankForClearImage(int banks);

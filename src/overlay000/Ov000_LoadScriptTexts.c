@@ -1,5 +1,5 @@
 /* Loads the texts of the scripts in a language. The packed file is asked for with "%s" still in its
- * name, so probably it is never found, and the other one is taken. */
+ * name, a mistake of the original: it is never found, and the other one is taken. */
 #include <nitro/os_format.h>
 
 #include "game/ov000_story.h"

@@ -191,13 +191,14 @@ typedef struct {
     void *dst;
 } PaletteCopy;
 
-#define MAP_SIZE 0x600          /* 32 by 24 tiles */
-#define MAP_ROW 0x40
+/* Bytes of a map as far as it is seen (32 by 24 tiles) and of a row of it. */
+#define SCREEN_MAP_SIZE 0x600
+#define SCREEN_MAP_ROW 0x40
 
 /* A screen's map in memory, sent to the screen when it was changed. */
 typedef struct {
     UiTask *task;
-    u8 map[MAP_SIZE];
+    u8 map[SCREEN_MAP_SIZE];
     u8 dirty;
 } MapCopy;
 
@@ -429,6 +430,39 @@ typedef struct {
     u16 consoleNumber;
 } DownloadPeer;
 
+/* DownloadProgress.state. */
+enum {
+    DOWNLOAD_OFF,
+    DOWNLOAD_READY,
+    DOWNLOAD_OFFERED,           /* consoles may join and ask for the program */
+    DOWNLOAD_RUNNING,
+    DOWNLOAD_BOOTING,           /* the consoles were told to start the program */
+    DOWNLOAD_DONE,
+    DOWNLOAD_CANCELLED,
+    DOWNLOAD_FAILED
+};
+
+/* What Ov004_GetMbChildState returns: the step that one console has reached. */
+enum {
+    RECEIVER_NONE,
+    RECEIVER_CONNECTED,
+    RECEIVER_REQUESTING,
+    RECEIVER_ACCEPTED,
+    RECEIVER_DOWNLOADING,
+    RECEIVER_READY,
+    RECEIVER_STARTED
+};
+
+/* For Ov004_GetMbChildBitmap: the bitmaps of DownloadProgress in their order. */
+enum {
+    BITMAP_CONNECTED,
+    BITMAP_REQUESTING,
+    BITMAP_ACCEPTED,
+    BITMAP_DOWNLOADING,
+    BITMAP_READY,
+    BITMAP_STARTED
+};
+
 /* How far the sending is, and which consoles have reached each step (one bit
  * per console). */
 typedef struct {
@@ -469,26 +503,46 @@ typedef struct {
 
 #include "game/ov004_move_options.h"
 
-/* States of the link to the other console. */
+/* ShareWork.state: the link to the other console. */
 enum {
-    LINK_START = 1,         /* nothing has begun */
-    LINK_SEARCH = 3,
-    LINK_FOUND = 5,         /* a console asks for the program */
-    LINK_JOINING = 8,       /* waiting for the program sent to answer */
-    LINK_JOINED = 9,
-    LINK_SENDING = 10,
-    LINK_SENT = 11,
-    LINK_DONE = 12,
-    LINK_LEFT = 13,         /* the console found is gone before the download */
-    LINK_STOPPED = 20,
-    LINK_BREAK_OFF = 21,
-    LINK_BROKEN_OFF = 23,   /* after LINK_BREAK_OFF, or a download that stopped */
-    LINK_END = 24,
-    LINK_ENDED = 26,        /* after LINK_END: the wireless is off again */
-    LINK_FAIL = 27,
-    LINK_FAILED = 29,       /* after LINK_FAIL: the wireless is off again */
-    LINK_UNKNOWN = 31,
-    LINK_CLOSED = 34
+    MOVE_LINK_START = 1,            /* nothing has begun */
+    MOVE_LINK_CHANNEL = 2,          /* looks for a quiet channel */
+    MOVE_LINK_OFFER = 3,            /* begins to offer the program */
+    MOVE_LINK_SEARCH = 4,           /* waits for a console */
+    MOVE_LINK_FOUND = 5,            /* a console asks for the program */
+    MOVE_LINK_DOWNLOADING = 6,
+    MOVE_LINK_DOWNLOADED = 7,
+    MOVE_LINK_JOINING = 8,          /* waiting for the program sent to answer */
+    MOVE_LINK_JOINED = 9,
+    MOVE_LINK_SENDING = 10,
+    MOVE_LINK_SENT = 11,
+    MOVE_LINK_DONE = 12,
+    MOVE_LINK_LEFT = 13,            /* the console found is gone before the download */
+    MOVE_LINK_CANCEL = 16,          /* stopped before the download; goes to MOVE_LINK_START */
+    MOVE_LINK_CANCELLING = 17,
+    MOVE_LINK_DOWNLOAD_LOST = 18,   /* the console is gone during the download */
+    MOVE_LINK_STOPPING = 19,
+    MOVE_LINK_STOPPED = 20,
+    MOVE_LINK_BREAK_OFF = 21,
+    MOVE_LINK_BREAKING_OFF = 22,
+    MOVE_LINK_BROKEN_OFF = 23,      /* after MOVE_LINK_BREAK_OFF, or a download that stopped */
+    MOVE_LINK_END = 24,
+    MOVE_LINK_ENDING = 25,
+    MOVE_LINK_ENDED = 26,           /* after MOVE_LINK_END: the wireless is off again */
+    MOVE_LINK_FAIL = 27,
+    MOVE_LINK_FAILING = 28,
+    MOVE_LINK_FAILED = 29,          /* after MOVE_LINK_FAIL: the wireless is off again */
+    MOVE_LINK_UNKNOWN = 31,
+    MOVE_LINK_CLOSE = 32,
+    MOVE_LINK_CLOSING = 33,
+    MOVE_LINK_CLOSED = 34
+};
+
+/* ShareWork.request: what happens when the link is back at MOVE_LINK_START. */
+enum {
+    MOVE_REQUEST_NONE,
+    MOVE_REQUEST_START,
+    MOVE_REQUEST_CLOSE
 };
 
 typedef struct {

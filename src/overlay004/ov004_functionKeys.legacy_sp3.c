@@ -3,9 +3,6 @@
 #include "ov004_wifi.h"
 #include "ov004_setup_tables.h"
 
-#define REPEAT_DELAY 40
-#define REPEAT_INTERVAL 7
-
 const UiPoint gOv004_FunctionKeyCorners[KEYBOARD_FUNCTION_KEYS] = {
     { 4, 103 }, { 4, 125 }, { 4, 147 }, { 220, 81 }
 };
@@ -14,7 +11,7 @@ const UiPoint gOv004_FunctionKeySizes[KEYBOARD_FUNCTION_KEYS] = {
     { 27, 18 }, { 32, 18 }, { 40, 18 }, { 32, 18 }
 };
 
-const UiPoint gOv004_KeyCorners[47] = {
+const UiPoint gOv004_KeyCorners[KEYBOARD_CHAR_KEYS] = {
     {4, 81}, {22, 81}, {40, 81}, {58, 81},
     {76, 81}, {94, 81}, {112, 81}, {130, 81},
     {148, 81}, {166, 81}, {184, 81}, {202, 81},
@@ -98,15 +95,15 @@ void Ov004_HandleKeyReleased(void) {
         return;
     }
 
-    for (i = 0; i < 47; i++) {
+    for (i = 0; i < KEYBOARD_CHAR_KEYS; i++) {
         Ov004_MakeRect(&gOv004_KeyCorners[i], &gOv004_KeySize, &rect);
         if (Ov004_IsRectReleased(&rect)) {
             if (gOv004_Keyboard->touchedKey != i) {
                 return;
             }
             gOv004_Keyboard->typed = gOv004_KeyboardCodes[gOv004_Keyboard->layout][i];
-            if (gOv004_Keyboard->layout == 1) {
-                Ov004_SetKeyboardLayout(0);
+            if (gOv004_Keyboard->layout == KEYBOARD_SHIFTED) {
+                Ov004_SetKeyboardLayout(KEYBOARD_PLAIN);
             }
             gOv004_Keyboard->selectedKey = i;
             Ov004_ShowKeyboardCursor();
@@ -117,30 +114,30 @@ void Ov004_HandleKeyReleased(void) {
     /* The first two of the four wide keys switch the page and come last. */
     size = &gOv004_FunctionKeySizes[KEY_SPACE - KEY_CAPS];
     pos = &gOv004_FunctionKeyCorners[KEY_SPACE - KEY_CAPS];
-    for (i = 2; i < 4; i++, size++, pos++) {
+    for (i = KEY_SPACE - KEY_CAPS; i < KEYBOARD_FUNCTION_KEYS; i++, size++, pos++) {
         Ov004_MakeRect(pos, size, &rect);
         if (Ov004_IsRectReleased(&rect)) {
-            if (gOv004_Keyboard->touchedKey != i + 47) {
+            if (gOv004_Keyboard->touchedKey != i + KEY_CAPS) {
                 return;
             }
             gOv004_Keyboard->typed = gOv004_FunctionKeyCodes[i];
-            if (gOv004_Keyboard->layout == 1) {
-                Ov004_SetKeyboardLayout(0);
+            if (gOv004_Keyboard->layout == KEYBOARD_SHIFTED) {
+                Ov004_SetKeyboardLayout(KEYBOARD_PLAIN);
             }
-            gOv004_Keyboard->selectedKey = i + 47;
+            gOv004_Keyboard->selectedKey = i + KEY_CAPS;
             Ov004_ShowKeyboardCursor();
             return;
         }
     }
 
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < KEYBOARD_BUTTONS; i++) {
         Ov004_MakeRect(&gOv004_KeyboardButtonCorners[i], &gOv004_KeyboardButtonSize, &rect);
         if (Ov004_IsRectReleased(&rect)) {
-            if (gOv004_Keyboard->touchedKey != i + 51) {
+            if (gOv004_Keyboard->touchedKey != i + KEY_BUTTONS) {
                 return;
             }
             gOv004_Keyboard->typed = gOv004_KeyboardButtonCodes.values[i];
-            gOv004_Keyboard->selectedKey = i + 51;
+            gOv004_Keyboard->selectedKey = i + KEY_BUTTONS;
             Ov004_ShowKeyboardCursor();
             return;
         }
@@ -148,11 +145,11 @@ void Ov004_HandleKeyReleased(void) {
 
     Ov004_MakeRect(&gOv004_FunctionKeyCorners[0], &gOv004_FunctionKeySizes[0], &rect);
     if (Ov004_IsRectReleased(&rect)) {
-        if (gOv004_Keyboard->touchedKey != 47) {
+        if (gOv004_Keyboard->touchedKey != KEY_CAPS) {
             return;
         }
         Ov004_ToggleCaps();
-        gOv004_Keyboard->selectedKey = 47;
+        gOv004_Keyboard->selectedKey = KEY_CAPS;
         Ov004_ShowKeyboardCursor();
         return;
     }
@@ -160,22 +157,24 @@ void Ov004_HandleKeyReleased(void) {
     Ov004_MakeRect(&gOv004_FunctionKeyCorners[KEY_SHIFT - KEY_CAPS],
                    &gOv004_FunctionKeySizes[KEY_SHIFT - KEY_CAPS], &rect);
     if (Ov004_IsRectReleased(&rect)) {
-        if (gOv004_Keyboard->touchedKey != 48) {
+        if (gOv004_Keyboard->touchedKey != KEY_SHIFT) {
             return;
         }
         Ov004_ToggleShift();
-        gOv004_Keyboard->selectedKey = 48;
+        gOv004_Keyboard->selectedKey = KEY_SHIFT;
         Ov004_ShowKeyboardCursor();
     }
 }
 
 void Ov004_ToggleCaps(void) {
-    Ov004_SetKeyboardLayout(gOv004_Keyboard->layout == 2 ? 0 : 2);
+    Ov004_SetKeyboardLayout(gOv004_Keyboard->layout == KEYBOARD_CAPS ? KEYBOARD_PLAIN
+                                                                     : KEYBOARD_CAPS);
     Ov004_PlaySound(UI_SOUND_TYPE);
 }
 
+/* The comparison is the new layout: KEYBOARD_PLAIN is 0, KEYBOARD_SHIFTED 1. */
 void Ov004_ToggleShift(void) {
-    Ov004_SetKeyboardLayout(gOv004_Keyboard->layout != 1);
+    Ov004_SetKeyboardLayout(gOv004_Keyboard->layout != KEYBOARD_SHIFTED);
     Ov004_PlaySound(UI_SOUND_TYPE);
 }
 
@@ -339,14 +338,15 @@ void Ov004_PlaceKeyboardRow(int page, int row, int y) {
     int marker;
     int i;
 
-    for (i = 0, index = row * 12; i < keys.count[row]; i++, index++) {
+    for (i = 0, index = row * KEYBOARD_COLUMNS; i < keys.count[row]; i++, index++) {
         UiOam_Show(gOv004_Keyboard->keys[index]);
         UiOam_SetPosition(gOv004_Keyboard->keys[index], gOv004_KeyCorners[index].x, y);
     }
 
-    if (row < 4) {
+    if (row < KEYBOARD_ROWS) {
         Ov004_ArrangeCanvasSprite(gOv004_Keyboard->canvases[page][row],
-                                  gOv004_KeyCorners[row * 12].x, y, gOv004_Keyboard->rows[row], 2);
+                                  gOv004_KeyCorners[row * KEYBOARD_COLUMNS].x, y,
+                                  gOv004_Keyboard->rows[row], 2);
     }
 
     marker = FX_ModS32(row + 3, 4);
@@ -372,16 +372,16 @@ void Ov004_SetKeyboardLayout(int mode) {
     second = 0;
 
     gOv004_Keyboard->layout = mode;
-    for (i = 0; i < 4; i++) {
-        Ov004_PlaceKeyboardRow(mode, i, gOv004_KeyCorners[i * 12].y);
+    for (i = 0; i < KEYBOARD_ROWS; i++) {
+        Ov004_PlaceKeyboardRow(mode, i, gOv004_KeyCorners[i * KEYBOARD_COLUMNS].y);
     }
-    if (mode == 2) {
+    if (mode == KEYBOARD_CAPS) {
         first = 1;
-    } else if (mode == 1) {
+    } else if (mode == KEYBOARD_SHIFTED) {
         second = 1;
     }
-    Ov004_SetKeyLit(0x2f, first);
-    Ov004_SetKeyLit(0x30, second);
+    Ov004_SetKeyLit(KEY_CAPS, first);
+    Ov004_SetKeyLit(KEY_SHIFT, second);
 }
 
 static inline void setPalette(UiOam *sprite, int palette) {
@@ -393,12 +393,13 @@ void Ov004_SetKeyLit(int index, int state) {
     if (index < 0) {
         return;
     }
-    if (index < 47) {
+    if (index < KEYBOARD_CHAR_KEYS) {
         setPalette(gOv004_Keyboard->keys[index], gOv004_KeyPalettes.values[state]);
-    } else if (index - 47 < 4) {
-        setPalette(gOv004_Keyboard->functionKeys[index - 47], gOv004_KeyPalettes.values[state]);
+    } else if (index - KEY_CAPS < KEYBOARD_FUNCTION_KEYS) {
+        setPalette(gOv004_Keyboard->functionKeys[index - KEY_CAPS],
+                   gOv004_KeyPalettes.values[state]);
     } else {
-        Ov004_SetSpritePalette(gOv004_Keyboard->buttons[index - 51], UI_WHOLE_SPRITE, 0,
+        Ov004_SetSpritePalette(gOv004_Keyboard->buttons[index - KEY_BUTTONS], UI_WHOLE_SPRITE, 0,
                                gOv004_KeyboardButtonPalettes.values[state]);
     }
 }
@@ -407,20 +408,20 @@ void Ov004_ShowKeyboardCursor(void) {
     int tile;
 
     switch (gOv004_Keyboard->selectedKey) {
-    case 0x2f:
+    case KEY_CAPS:
         tile = 0x42;
         break;
-    case 0x30:
+    case KEY_SHIFT:
         tile = 0x41;
         break;
-    case 0x31:
+    case KEY_SPACE:
         tile = 0x43;
         break;
-    case 0x32:
+    case KEY_DELETE:
         tile = 0x41;
         break;
-    case 0x33:
-    case 0x34:
+    case KEY_BUTTONS:
+    case KEY_BUTTONS + 1:
         tile = 0x45;
         break;
     default:

@@ -1,6 +1,7 @@
+#include "game/ov004_cursor_moves.h"
 #include "ov004_wifi.h"
 
-/* Moves the cursor of the menu of connections: 0 left, 1 up, 2 right, 3 down. */
+/* Moves the cursor of the menu of connections; `direction` is a UI_MOVE_ value. */
 void Ov004_MoveConnectionMenuCursor(int direction) {
     BOOL moved = TRUE;
     u8 column;
@@ -9,11 +10,11 @@ void Ov004_MoveConnectionMenuCursor(int direction) {
     switch (gOv004_ConnectionMenuItem) {
     case 0:
         gOv004_ConnectionMenu->column = 0;
-        if (direction == 0) {
+        if (direction == UI_MOVE_LEFT) {
             gOv004_ConnectionMenuItem = 2;
-        } else if (direction == 2) {
+        } else if (direction == UI_MOVE_RIGHT) {
             gOv004_ConnectionMenuItem = 1;
-        } else if (direction == 1) {
+        } else if (direction == UI_MOVE_UP) {
             gOv004_ConnectionMenuItem = SLOT_CURSOR_BOTTOM;
         } else {
             gOv004_ConnectionMenuItem = SLOT_CURSOR_ERASE;
@@ -21,11 +22,11 @@ void Ov004_MoveConnectionMenuCursor(int direction) {
         break;
     case 1:
         gOv004_ConnectionMenu->column = 1;
-        if (direction == 0) {
+        if (direction == UI_MOVE_LEFT) {
             gOv004_ConnectionMenuItem = 0;
-        } else if (direction == 2) {
+        } else if (direction == UI_MOVE_RIGHT) {
             gOv004_ConnectionMenuItem = 2;
-        } else if (direction == 1) {
+        } else if (direction == UI_MOVE_UP) {
             gOv004_ConnectionMenuItem = SLOT_CURSOR_BOTTOM;
         } else {
             gOv004_ConnectionMenuItem = SLOT_CURSOR_ERASE + 1;
@@ -33,11 +34,11 @@ void Ov004_MoveConnectionMenuCursor(int direction) {
         break;
     case 2:
         gOv004_ConnectionMenu->column = 2;
-        if (direction == 0) {
+        if (direction == UI_MOVE_LEFT) {
             gOv004_ConnectionMenuItem = 1;
-        } else if (direction == 2) {
+        } else if (direction == UI_MOVE_RIGHT) {
             gOv004_ConnectionMenuItem = 0;
-        } else if (direction == 1) {
+        } else if (direction == UI_MOVE_UP) {
             gOv004_ConnectionMenuItem = SLOT_CURSOR_BOTTOM;
         } else {
             gOv004_ConnectionMenuItem = SLOT_CURSOR_ERASE + 2;
@@ -46,9 +47,9 @@ void Ov004_MoveConnectionMenuCursor(int direction) {
     case SLOT_CURSOR_BOTTOM:
         column = gOv004_ConnectionMenu->column;
         below = column + SLOT_CURSOR_ERASE;
-        if (direction == 1) {
+        if (direction == UI_MOVE_UP) {
             gOv004_ConnectionMenuItem = below;
-        } else if (direction == 3) {
+        } else if (direction == UI_MOVE_DOWN) {
             gOv004_ConnectionMenuItem = column;
         } else {
             moved = FALSE;
@@ -56,11 +57,11 @@ void Ov004_MoveConnectionMenuCursor(int direction) {
         break;
     case SLOT_CURSOR_ERASE:
         gOv004_ConnectionMenu->column = 0;
-        if (direction == 0) {
+        if (direction == UI_MOVE_LEFT) {
             gOv004_ConnectionMenuItem = SLOT_CURSOR_ERASE + 2;
-        } else if (direction == 2) {
+        } else if (direction == UI_MOVE_RIGHT) {
             gOv004_ConnectionMenuItem = SLOT_CURSOR_ERASE + 1;
-        } else if (direction == 1) {
+        } else if (direction == UI_MOVE_UP) {
             gOv004_ConnectionMenuItem = 0;
         } else {
             gOv004_ConnectionMenuItem = SLOT_CURSOR_BOTTOM;
@@ -68,11 +69,11 @@ void Ov004_MoveConnectionMenuCursor(int direction) {
         break;
     case SLOT_CURSOR_ERASE + 1:
         gOv004_ConnectionMenu->column = 1;
-        if (direction == 0) {
+        if (direction == UI_MOVE_LEFT) {
             gOv004_ConnectionMenuItem = SLOT_CURSOR_ERASE;
-        } else if (direction == 2) {
+        } else if (direction == UI_MOVE_RIGHT) {
             gOv004_ConnectionMenuItem = SLOT_CURSOR_ERASE + 2;
-        } else if (direction == 1) {
+        } else if (direction == UI_MOVE_UP) {
             gOv004_ConnectionMenuItem = 1;
         } else {
             gOv004_ConnectionMenuItem = SLOT_CURSOR_BOTTOM;
@@ -80,11 +81,11 @@ void Ov004_MoveConnectionMenuCursor(int direction) {
         break;
     case SLOT_CURSOR_ERASE + 2:
         gOv004_ConnectionMenu->column = 2;
-        if (direction == 0) {
+        if (direction == UI_MOVE_LEFT) {
             gOv004_ConnectionMenuItem = SLOT_CURSOR_ERASE + 1;
-        } else if (direction == 2) {
+        } else if (direction == UI_MOVE_RIGHT) {
             gOv004_ConnectionMenuItem = SLOT_CURSOR_ERASE;
-        } else if (direction == 1) {
+        } else if (direction == UI_MOVE_UP) {
             gOv004_ConnectionMenuItem = 2;
         } else {
             gOv004_ConnectionMenuItem = SLOT_CURSOR_BOTTOM;

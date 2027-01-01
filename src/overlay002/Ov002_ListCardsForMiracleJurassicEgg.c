@@ -3,8 +3,6 @@
 #include "game/ov002_list_actions.h"
 #include "game/ov002_summon_rules.h"
 
-/* Ov002_CanSpecialSummonCard  may this card be Special Summoned? */
-
 extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetLevel(int id);
 

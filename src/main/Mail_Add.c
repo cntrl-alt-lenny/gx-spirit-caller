@@ -3,7 +3,7 @@
 #include "game/system_calls.h"
 #include "game/save_io.h"
 
-enum { MAIL_ALREADY_READ = 0x79, TITLE_ALL_MAIL = 10 };
+#define MAIL_ALREADY_READ 121
 
 /* Each mail ID can arrive once. A full mailbox replaces the oldest message. */
 void Mail_Add(int id, int value) {

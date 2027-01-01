@@ -20,7 +20,7 @@ void Ov000_UpdateBirdAmbience(void) {
         if (time == 0) {
             other = GetRandom(2);
             time = (60 << other) + GetRandom(196);
-            PLAY_SOUND(0xc1 + other);
+            PLAY_SOUND(SOUND_SEAGULL + other);
         } else {
             time--;
         }
@@ -29,7 +29,7 @@ void Ov000_UpdateBirdAmbience(void) {
         if (time == 0) {
             other = GetRandom(2);
             time = 128 + GetRandom(129);
-            PLAY_SOUND(0xc4 + other);
+            PLAY_SOUND(SOUND_OWL + other);
         } else {
             time--;
         }

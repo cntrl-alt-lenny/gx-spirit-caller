@@ -77,7 +77,7 @@ int Ov011_StartMap(void) {
     VBlank_SetCallback(Ov011_OnVBlank);
     GX_DispOn();
     REG_DB_DISPCNT |= DISPLAY_ON;
-    Ov000_SetPlace(0);
+    Ov000_SetPlace(STORY_PLACE_MAP);
     map->goalDuelist = gSharedState.goalDuelist;
     gSharedState.goalDuelist = 0;
 
@@ -104,12 +104,12 @@ int Ov011_StartMap(void) {
             map->playerX = x;
             map->playerY = y;
             map->touchedPlace = 0;
-            if (SCRIPT_WORK()->place) {
-                number = SCRIPT_WORK()->place;
+            if (SysWork_GetStoryEvent()->place) {
+                number = SysWork_GetStoryEvent()->place;
                 if (MapPlace_IsOpen(number)) {
                     map->touchedPlace = Ov011_GetPlaceTarget(number, &x, &y);
                 }
-                SCRIPT_WORK()->place = 0;
+                SysWork_GetStoryEvent()->place = 0;
             }
             Ov011_SetTarget(x, y);
             Ov011_ChangeView(VIEW_AREA, 1, 1);
@@ -119,7 +119,7 @@ int Ov011_StartMap(void) {
     Ov011_ResetWindow();
     Ov011_CentreOnPlayer();
     Ov011_ShowHelpText();
-    if (!SYSTEM_WORK()->noFade) {
+    if (!GetSystemWork()->noFade) {
         Ov000_FadeIn(0, 16);
     }
     return 1;

@@ -2,14 +2,8 @@
 #include "game/script_views.h"
 #include "game/script_state.h"
 
-/* Per-frame updates for object types 1 to 6. */
-struct ScriptCamera;
-struct ScriptLightSet;
-struct ScriptModel;
-struct ScriptBackground;
-struct ScriptSprite;
-struct ScriptEffect;
-
+/* One frame of every open script: for each object, first the events it waits for, then its
+ * commands by type; then what the script asked for (close, start, pause). */
 int Script_UpdateAll(ScriptPlayer *player) {
     ScriptObjectState *object;
     int j;
@@ -39,6 +33,8 @@ int Script_UpdateAll(ScriptPlayer *player) {
                                 if (ScriptObject_Compare(object, (word >> 8) & 0xff, word & 0xff,
                                                          value)) {
                                     object->pc = (unsigned int *)event[2];
+                                    /* Clears all events; j ends at SCRIPT_EVENTS, so the outer
+                                     * loop ends too. */
                                     for (j = 0; j < SCRIPT_EVENTS; j++) {
                                         object->events[j] = 0;
                                     }
@@ -48,9 +44,9 @@ int Script_UpdateAll(ScriptPlayer *player) {
                         }
                     }
                     switch (entry->type) {
-                    case 0:
+                    case OBJECT_SHARED:
                         previousPc = object->pc;
-                        while ((*object->pc >> 24) != 0xf0) {
+                        while ((*object->pc >> 24) != (SCRIPT_END >> 24)) {
                             if (ScriptObject_RunCommand(object)) {
                                 break;
                             }
@@ -61,22 +57,22 @@ int Script_UpdateAll(ScriptPlayer *player) {
                             ++object->timer;
                         }
                         break;
-                    case 1:
+                    case OBJECT_CAMERA:
                         Script_UpdateCamera(entry->object);
                         break;
-                    case 2:
+                    case OBJECT_LIGHTS:
                         Script_UpdateLights(entry->object);
                         break;
-                    case 3:
+                    case OBJECT_3D:
                         Script_UpdateModel(entry->object);
                         break;
-                    case 4:
+                    case OBJECT_BACKGROUND:
                         Script_UpdateBackground(entry->object);
                         break;
-                    case 5:
+                    case OBJECT_SPRITE:
                         Script_UpdateSprite(entry->object);
                         break;
-                    case 6:
+                    case OBJECT_EFFECT:
                         Script_UpdateEffect(entry->object);
                         break;
                     }

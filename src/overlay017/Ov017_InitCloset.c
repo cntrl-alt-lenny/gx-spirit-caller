@@ -75,8 +75,8 @@ int Ov017_InitCloset(void) {
     GameText_Load(gSave.language);
     Text_LoadHalfWidthFonts(6);
     Text_SetWidthModeForLanguage(gSave.language);
-    GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, -16);
-    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, -16);
+    GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, -16);
+    GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, -16);
     REG_BG3CNT = (REG_BG3CNT & ~BGCNT_PRIORITY) | 3;
     REG_BG2CNT = (REG_BG2CNT & ~BGCNT_PRIORITY) | 2;
     REG_BG1CNT = (REG_BG1CNT & ~BGCNT_PRIORITY) | 1;

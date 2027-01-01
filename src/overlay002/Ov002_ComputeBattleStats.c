@@ -1,5 +1,4 @@
-#include "game/ov002_decision_cards.h"
-#include "game/ov002_effect_cards.h"
+#include "game/card_ids.h"
 #include "game/ov002_battle.h"
 #include "game/ov002_turn.h"
 #include "game/ov002_core.h"
@@ -96,8 +95,8 @@ void Ov002_ComputeBattleStats(int apply, int cached) {
     }
     flags = SLOT(attackingPlayer, BATTLE.slot).flags;
     faceUp = SLOT(attackingPlayer, BATTLE.slot).faceUp;
-    faceUp &= ~((flags >> 6) & 1);
-    if (faceUp & ~(((flags >> 1) | (flags >> 2)) & 1)) {
+    faceUp &= ~((flags >> SLOT_EFFECTS_DISABLED_BIT) & 1);
+    if (faceUp & ~SLOT_PENDING(flags)) {
         switch (attacker->id) {
         case INJECTION_FAIRY_LILY:
             if (cached && DUEL.players[attackingPlayer & 1].lifePoints > 2000) {
@@ -231,8 +230,8 @@ void Ov002_ComputeBattleStats(int apply, int cached) {
         }
         flags = SLOT(defendingPlayer, BATTLE.otherSlot).flags;
         faceUp = SLOT(defendingPlayer, BATTLE.otherSlot).faceUp;
-        faceUp &= ~((flags >> 6) & 1);
-        if (faceUp & ~(((flags >> 1) | (flags >> 2)) & 1)) {
+        faceUp &= ~((flags >> SLOT_EFFECTS_DISABLED_BIT) & 1);
+        if (faceUp & ~SLOT_PENDING(flags)) {
             switch (defender->id) {
             case INJECTION_FAIRY_LILY:
                 if ((cached && DUEL.players[defendingPlayer & 1].lifePoints > 2000) ||

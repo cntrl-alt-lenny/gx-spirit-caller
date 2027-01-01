@@ -7,7 +7,6 @@ extern int Vram_ResetBgBanks(void);
 extern int Vram_ResetObjBanks(void);
 
 enum { STATUS_LAYERS = 0x1e, SPRITE_LAYER = 0x10 };
-#define REG_DISPCNT (*(volatile unsigned int *)0x04000000)
 
 void Ov002_SetDuelStatusVisible(Ov002DuelStatus *status, int visible) {
     unsigned int planes;
@@ -41,6 +40,6 @@ void Ov002_SetDuelStatusVisible(Ov002DuelStatus *status, int visible) {
         planes = (REG_DISPCNT & 0x1f00) >> 8;
         REG_DISPCNT = (REG_DISPCNT & ~0x1f00) | ((planes & ~STATUS_LAYERS) << 8);
         REG_DISPCNT &= ~0xe000;
-        *(volatile unsigned short *)0x04000050 = 0;
+        REG_BLDCNT = 0;
     }
 }

@@ -1,15 +1,14 @@
 # Recipes: what the default compiler (mwccarm 2.0/sp1p5) needs
 
-Every proof below was compared word for word with the EUR ROM and passes
-`tools/fastmatch.py eur <file>`.
+Forms of C that look odd in the finished files and are there to match. Know them before you tidy such
+a file, and use them when a function that you rewrote no longer matches.
 
-Exit code 3 of that tool ("PARTLY CHECKED") is not a match yet: do what its NEXT
-STEP line says. For an open overlay, show which one is meant and correct
-relocs.txt; for a short section, check the size of the last object. Then build
-the ROM: only its SHA-1 is proof. The tool cannot see a vanished name or a
-missing alignment when the other file concerned is not built yet.
+Check with `tools/fastmatch.py eur <file>`. Its exit code 3 ("PARTLY CHECKED") is not a match: do what
+its NEXT STEP line says. For an open overlay, show which one is meant and correct relocs.txt; for a
+short section, check the size of the last object. Then build the ROM: only its SHA-1 is proof. The tool
+cannot see a vanished name or a missing alignment when the other file concerned is not built yet.
 
-## 1. Two pool words with the same address (C-34)
+## 1. Two pool words with the same address
 
 **Rule.** Define the object in the same file, above the function, **with an
 initialiser**: `Pool gPool = { 0 };`. Field reads then go through the section
@@ -30,14 +29,14 @@ int Script_FreeLightPool(void) {
 }
 ```
 
-Proof: `Script_FreeLightPool` in `src/main/Script_InitLightPool.c`. The same form is used in
+Example: `Script_FreeLightPool` in `src/main/Script_InitLightPool.c`. The same form is used in
 `src/main/Memory_Init.c`, `Script_InitCameraPool.c`, `Script_InitModelPool.c`, `Script_InitBackgroundPool.c`, `Script_InitSpritePool.c`,
 `Script_InitEffectPool.c` and `src/overlay008/ov008_copies_page.c`, `ov008_opening_page.c`.
 
 - `extern`, a plain `Pool x;`, `static Pool x;`, or a definition below the function never split.
-- Non-zero data works the same through `.data` (`Ov006_FindTouchedInList`, `Ov016_AddMenuSprites`).
-- Use one local pointer. No casts, `restrict`, alias symbols or raw addresses: old
-  drafts carry these as workarounds and they are what stops the match.
+- Non-zero data works the same through `.data` (`gOv006_ListArea` in `Ov006_FindTouchedInList.c`,
+  `gOv016_MenuButtons` in `ov016_menu.c`).
+- Use one local pointer. No casts, `restrict`, alias symbols or raw addresses: they stop the match.
 - Prefer `table[i].id` to a walking pointer in search loops.
 - Every function that uses the object and sits next to it belongs in the same file. If
   the ROM pool names the object AND a label inside it, merging also makes the reference check
@@ -50,13 +49,13 @@ Proof: `Script_FreeLightPool` in `src/main/Script_InitLightPool.c`. The same for
   to be one: with a line in `config/<region>/proven_objects.txt`, `base + offset` counts as the
   label. Propose the line with its evidence. A Verifier confirms it, and only Brain commits it
   ([AGENTS.md](../AGENTS.md)).
-- Wiring: one delinks entry with `.text` and `.bss` (or `.data`) ranges; cut the object
-  out of the `bss/*.s` file.
+- In `delinks.txt` the file has one entry, with its `.text` and its `.bss` (or `.data`) range. If you
+  move an object into it, cut the object out of the `bss/*.s` file that had it.
 
 ## 2. Maths helpers: write the operator, not the call
 
 **Rule.** The compiler calls its own helpers by name (`_u32_div_f`, `_dls`, `_deq`).
-Once symbols.txt has the real name, write `/`, `%`, `<`, `==`.
+Write `/`, `%`, `<`, `==`.
 
 ```c
 do {
@@ -68,7 +67,7 @@ do {
 } while (value != 0);
 ```
 
-Proof: `long2str`, `long2str__wide` (`/ %`); `float2str`, `float2str__wide` (`<` on doubles).
+Example: `long2str`, `long2str__wide` (`/ %`); `float2str`, `float2str__wide` (`<` on doubles).
 A `<` on doubles answers in the CPU flags (`bl _dls; bcs`), so no explicit call can ever match it.
 
 | EUR address | Name | | EUR address | Name |
@@ -94,17 +93,16 @@ if (!text)  text  = gWideEmptyString;
 if (!bytes) bytes = gWideFormatNullString;   /* not gWideEmptyString + 2 */
 ```
 
-Proof: `__wpformatter`, `__ieee754_pow`, `GsServerList_ConnectToListServer`. It does not always work: some labels
-fall inside a real array or struct and are not variables. If the object is in another file, it then
-needs a proven line (section 1); without that evidence, leave the function in assembly. Packed file
-names that only tables reach have a list of their own, `file_name_blocks.txt`
-([BUILD.md](../BUILD.md#the-checker)).
+Example: `__wpformatter`, `__ieee754_pow`, `GsServerList_ConnectToListServer`. It does not always work: some
+labels fall inside a real array or struct and are not variables. If the object is in another file, it
+then needs a proven line (section 1). Packed file names that only tables reach have a list of their
+own, `file_name_blocks.txt` ([BUILD.md](../BUILD.md#the-checker)).
 
-## 4. Try all four ARM compiler tiers before calling a draft stuck
+## 4. Try the other compiler tiers before you reshape the C
 
-Thumb code has a tier of its own, `.thumb.c`. Fourteen "stuck" drafts were exact on another tier: `GsServerList_ConnectToListServer` (`.legacy_sp3.c`),
-`OS_GetLowEntropyData` (`.legacy.c`) and twelve on `.sp1p2.c`, such as `Text_DrawOwnGlyph`. See "One word
-too long on 2.0/sp1p5" in [compiler-quirks.md](compiler-quirks.md).
+The same C can be exact on another tier: `GsServerList_ConnectToListServer` (`.legacy_sp3.c`),
+`OS_GetLowEntropyData` (`.legacy.c`), `Text_DrawOwnGlyph` (`.sp1p2.c`). Thumb code has a tier of its
+own, `.thumb.c`. See "One word too long on 2.0/sp1p5" in [compiler-quirks.md](compiler-quirks.md).
 
 ## 5. Changing one bit of a 16-bit hardware register
 
@@ -121,4 +119,5 @@ compiler move the next call's arguments above the write; the local stops that.
 GX_SetGraphicsMode(1, 0, 0);
 ```
 
-Proof: `Ov017_InitCloset`. It had no effect on drafts of `Ov022_InitGameOver` and `Ov002_OpenDialog`.
+Example: `Ov017_InitCloset`. It is not needed everywhere: `Ov022_InitGameOver` matches with
+`REG_POWCNT1 |= LCD_SWAP`.

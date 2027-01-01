@@ -2,7 +2,7 @@
 #include "ov004_wifi.h"
 
 void Ov004_FinalizeWh(void) {
-    if (gOv004_WhWork->phase == 1) {
+    if (gOv004_WhWork->phase == RADIO_IDLE) {
         if (gOv004_WhTrace != 0) {
             gOv004_WhTrace(RADIO_LOG_BIT, gOv004_WhAlreadyIdleText);
         }
@@ -11,13 +11,14 @@ void Ov004_FinalizeWh(void) {
     if (gOv004_WhTrace != 0) {
         gOv004_WhTrace(RADIO_LOG_BIT, gOv004_WhFinalizeText, gOv004_WhWork->phase);
     }
-    if (gOv004_WhWork->phase != 6 && gOv004_WhWork->phase != 5 && gOv004_WhWork->phase != 4) {
-        Ov004_SetWhState(3);
+    if (gOv004_WhWork->phase != RADIO_KEYS && gOv004_WhWork->phase != RADIO_PACKETS &&
+        gOv004_WhWork->phase != RADIO_LINKED) {
+        Ov004_SetWhState(RADIO_WAITING);
         Ov004_ResetWh();
         return;
     }
 
-    Ov004_SetWhState(3);
+    Ov004_SetWhState(RADIO_WAITING);
     switch (gOv004_WhWork->linkMode) {
     case 3:
         if (Ov004_EndWhChildKeySharing() == 0) {
@@ -30,13 +31,13 @@ void Ov004_FinalizeWh(void) {
             Ov004_ResetWh();
         }
         break;
-    case 2:
+    case HOST_WITH_KEYS:
         if (Ov004_EndWhParentKeySharing() == 0) {
             Ov004_ResetWh();
         }
         break;
     case 0:
-    case 4:
+    case HOST_WITH_PACKETS:
         if (Ov004_EndWhParentMp() == 0) {
             Ov004_ResetWh();
         }

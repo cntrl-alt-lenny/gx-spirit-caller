@@ -1,26 +1,31 @@
 #include "game/card_file_data.h"
 #include "game/card_text.h"
+#include "game/link_kind.h"
 #include <nitro/gx_load.h>
 #include <nitro/mi.h>
 
+#define SCREEN_MAP_SIZE (24 * MAP_COLUMNS * 2)  /* the rows of a map that the screen shows */
+
 extern void Layer_SetScroll(u32 layer, u32 x, u32 y);
 
+/* Hides both layers of the card text; when it is shown, clears them, loads the palettes, the
+ * page icons and, with a link, the signal icons, and forgets the card. */
 void CardText_SetVisible(int active) {
     gCardText.visible = active;
     if (Layer_IsSubBackground(gCardText.background)) {
-        u32 enabled = REG_DB_DISPCNT & 0x1f00;
+        u32 enabled = REG_DB_DISPCNT & PLANES_MASK;
         int background = Layer_GetBackgroundPlaneBit(gCardText.background);
         int foreground = Layer_GetBackgroundPlaneBit(gCardText.foreground);
 
         enabled = (enabled >> 8) & ~(background | foreground);
-        REG_DB_DISPCNT = (REG_DB_DISPCNT & ~0x1f00) | (enabled << 8);
+        REG_DB_DISPCNT = (REG_DB_DISPCNT & ~PLANES_MASK) | PLANES(enabled);
     } else {
-        u32 enabled = REG_DISPCNT & 0x1f00;
+        u32 enabled = REG_DISPCNT & PLANES_MASK;
         int background = Layer_GetBackgroundPlaneBit(gCardText.background);
         int foreground = Layer_GetBackgroundPlaneBit(gCardText.foreground);
 
         enabled = (enabled >> 8) & ~(background | foreground);
-        REG_DISPCNT = (REG_DISPCNT & ~0x1f00) | (enabled << 8);
+        REG_DISPCNT = (REG_DISPCNT & ~PLANES_MASK) | PLANES(enabled);
     }
     if (!gCardText.visible) {
         return;
@@ -28,16 +33,16 @@ void CardText_SetVisible(int active) {
     gCardText.attribute = -1;
     gCardText.icon = -1;
     Layer_SetScroll(gCardText.background, 0, 0);
-    MIi_CpuClearFast(0, Layer_GetTiles(gCardText.background), 0x20);
-    MIi_CpuClearFast(0, Layer_GetMap(gCardText.background), 0x600);
+    MIi_CpuClearFast(0, Layer_GetTiles(gCardText.background), TILE_SIZE);
+    MIi_CpuClearFast(0, Layer_GetMap(gCardText.background), SCREEN_MAP_SIZE);
     Layer_SetScroll(gCardText.foreground, -4, 0);
-    MIi_CpuClearFast(0, Layer_GetMap(gCardText.foreground), 0x600);
+    MIi_CpuClearFast(0, Layer_GetMap(gCardText.foreground), SCREEN_MAP_SIZE);
     if (Layer_IsSubBackground(gCardText.background)) {
-        GXS_LoadBGPltt(gTextPalette, 0, 0x20);
-        GXS_LoadBGPltt(gTextPalette, 0x20, 0x20);
+        GXS_LoadBGPltt(gTextPalette, 0, PALETTE_SIZE);
+        GXS_LoadBGPltt(gTextPalette, PALETTE_SIZE, PALETTE_SIZE);
     } else {
-        GX_LoadBGPltt(gTextPalette, 0, 0x20);
-        GX_LoadBGPltt(gTextPalette, 0x20, 0x20);
+        GX_LoadBGPltt(gTextPalette, 0, PALETTE_SIZE);
+        GX_LoadBGPltt(gTextPalette, PALETTE_SIZE, PALETTE_SIZE);
     }
     {
         GraphicsLoadRequest load;
@@ -54,7 +59,8 @@ void CardText_SetVisible(int active) {
     }
     if (Link_GetKind()) {
         GraphicsLoadRequest load;
-        void *file = File_Load(Link_GetKind() == 2 ? gCardTextWifiIconsPath : gCardTextWirelessIconsPath, 4, 0);
+        void *file = File_Load(
+            Link_GetKind() == LINK_WIFI ? gCardTextWifiIconsPath : gCardTextWirelessIconsPath, 4, 0);
 
         GraphicsLoad_Init(&load);
         load.file = file;

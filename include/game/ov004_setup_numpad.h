@@ -14,4 +14,13 @@
 #define NUMPAD_BUTTON_ROW NUMPAD_ROWS
 #define NUMPAD_SLIDE_STEP 12        /* pixels a row moves per frame */
 
+/* The keys behind the digits, by their number on the pad. */
+enum {
+    NUMPAD_KEY_DELETE = NUMPAD_DIGITS,
+    NUMPAD_KEY_ADVANCE,
+    NUMPAD_KEY_BUTTONS              /* the first of the two buttons */
+};
+
+#define NUMPAD_TYPED_DELETE 0x10    /* what the delete key gives as the result */
+
 #endif

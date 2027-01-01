@@ -1,7 +1,10 @@
 #include "game/ov004_cursor_moves.h"
 #include "ov004_wifi.h"
 
-/* Moves the cursor to the key next to it: 0 left, 1 up, 2 right, 3 down. */
+/* Moves the cursor to the key next to it, UI_MOVE_...: 0 left, 1 up, 2 right, 3 down. The two wide
+ * buttons span several columns, so the table has KEY_ABOVE_... and KEY_BELOW_... there, and
+ * previousKey, the key that the cursor came from, gives the column. Keys 0 to 11 are the first row;
+ * KEY_SPACE and 0x24 to 0x2e are the last one. */
 void Ov004_MoveKeyboardCursor(int direction) {
     s8 last = gOv004_Keyboard->selectedKey;
 

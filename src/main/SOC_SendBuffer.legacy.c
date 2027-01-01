@@ -1,4 +1,4 @@
-/* SOC_SendBuffer: StyleA -> 6-arg helper(a0,a1,a2,0,0,a3). */
+/* Sends data over a connected socket. */
 #include "game/gs_sockets.h"
 
 typedef struct Socket Socket;

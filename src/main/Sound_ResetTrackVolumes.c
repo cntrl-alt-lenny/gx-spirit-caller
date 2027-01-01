@@ -9,6 +9,6 @@ void Sound_ResetTrackVolumes(unsigned int idx) {
     ramps->activeMask = 0;
     ramps->unk2 = 0;
     for (idx = 0; idx < 16; idx++) {
-        Sound_InitTrackFade(&ramps->track[idx], 0x7f);
+        Sound_InitTrackFade(&ramps->track[idx], SOUND_VOLUME_MAX);
     }
 }

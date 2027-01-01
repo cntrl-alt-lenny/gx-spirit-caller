@@ -1,4 +1,4 @@
-#include "game/ov002_ai_cards.h"
+#include "game/card_ids.h"
 
 const unsigned short gOv002_AiDamageStepReplyCards[23] = {
     GRACEFUL_DICE,

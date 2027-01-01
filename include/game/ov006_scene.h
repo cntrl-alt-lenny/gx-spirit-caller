@@ -42,8 +42,6 @@ extern CardList gOv006_CardList;
 enum { FONT_IN_MEMORY = 0x4, FONTS = 0xa0, FONTS_NOT_JAPANESE = 0xa2 };
 #define MUSIC 0x24                  /* that of all these scenes */
 
-/* Ov004_RunWirelessScene  the scene of the wireless link */
-
 /* The texts of the game, which each scene loads for itself (CardData_SetWork). */
 #define TEXTS_WORDS 15
 extern CardFiles gOv006_DeckEditTexts, gOv006_SideExchangeTexts;

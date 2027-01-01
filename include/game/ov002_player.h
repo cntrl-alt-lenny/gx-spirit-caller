@@ -15,6 +15,53 @@ typedef struct Ov002Slot {
     u32 flags;                      /* 0x10 */
 } Ov002Slot;                        /* 0x14 bytes */
 
+/* Bits of Ov002Slot.flags in a card slot, by the number that Ov002_WriteSlotFlag and
+ * Ov002_QueueSetSlotFlag take. Test one with (flags >> BIT) & 1. */
+enum {
+    SLOT_NOT_OWNER_BIT = 0,             /* the controller is not the owner of the card */
+    SLOT_ACTIVATION_PENDING_BIT = 1,    /* a Spell or Trap turned face up and has not resolved */
+    SLOT_SUMMON_PENDING_BIT = 2,        /* a monster placed or flipped, its summon not yet done */
+    SLOT_SEND_TO_GRAVE_AFTER_CHAIN_BIT = 3,
+    SLOT_EFFECT_MARK_BIT = 5,           /* a mark of the card's own effect; each card has its use */
+    SLOT_EFFECTS_DISABLED_BIT = 6,
+    SLOT_WAS_FACE_UP_BIT = 8,           /* the card has been face up in this slot */
+    SLOT_SET_THIS_TURN_BIT = 20,
+    SLOT_POSITION_CHANGE_BLOCKED_BIT = 21,
+    SLOT_ATTACK_USED_BIT = 22,
+    SLOT_SECOND_ATTACK_USED_BIT = 23
+};
+
+enum {
+    SLOT_SET_THIS_TURN = 1 << SLOT_SET_THIS_TURN_BIT,
+    SLOT_POSITION_CHANGE_BLOCKED = 1 << SLOT_POSITION_CHANGE_BLOCKED_BIT,
+    SLOT_ATTACK_USED = 1 << SLOT_ATTACK_USED_BIT,
+    SLOT_SECOND_ATTACK_USED = 1 << SLOT_SECOND_ATTACK_USED_BIT
+};
+
+/* Not zero while the card's activation or summon is still pending. */
+#define SLOT_PENDING(flags) \
+    ((((flags) >> SLOT_ACTIVATION_PENDING_BIT) | ((flags) >> SLOT_SUMMON_PENDING_BIT)) & 1)
+/* The card's effect applies: face up, not disabled, and nothing pending. */
+#define EFFECT_ACTIVE(face, flags) \
+    (((face) & ~(((flags) >> SLOT_EFFECTS_DISABLED_BIT) & 1)) & ~SLOT_PENDING(flags))
+
+/* Bits of slots[PLAYER_EFFECTS].flags, which belong to the player and not to a card, by the
+ * number that Ov002_SetPlayerFlag and Ov002_QueueSetPlayerFlag take. */
+enum {
+    PLAYER_SKIP_DRAW_BIT = 0,           /* the next Draw Phase is skipped */
+    PLAYER_HAND_OPEN_BIT = 1,           /* the hand is shown to the other side */
+    PLAYER_HAND_SHOWN_BIT = 2,          /* a hand card was seen: shuffle the hand */
+    PLAYER_SUMMON_USED_BIT = 17,        /* this turn's Normal Summon or Set is used */
+    PLAYER_TURN_SKIPPED_BIT = 24,       /* Gamble: the phases of this turn do nothing */
+    PLAYER_LOST_MONSTER_BIT = 25        /* a monster of the player went from the field to the
+                                           Graveyard; Last Will asks for it */
+};
+
+enum {
+    PLAYER_HAND_SHOWN = 1 << PLAYER_HAND_SHOWN_BIT,
+    PLAYER_LOST_MONSTER = 1 << PLAYER_LOST_MONSTER_BIT
+};
+
 typedef struct {
     int lifePoints;
     int nextIndex;                  /* 0x004: number for the next new copy */

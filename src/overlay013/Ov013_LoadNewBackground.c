@@ -31,7 +31,7 @@ void Ov013_LoadNewBackground(void) {
         GraphicsLoad_Run(&load);
         Memory_Free(load.file);
         work->newBackground = 0;
-        Ov000_ShowPlanes(0, PLANE_BG0);
+        Ov000_ShowPlanes(SCREEN_MAIN, PLANE_BG0);
         GX_SetGraphicsMode(1, 0, 0);
     }
 }

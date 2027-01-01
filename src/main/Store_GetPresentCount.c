@@ -1,9 +1,6 @@
 #include "game/shop_stock.h"
+#include "game/store_clerk.h"
 #include "game/scene2d.h"
-
-/* As in ov013_core.h. */
-enum { CLERK_NONE, CLERK_TOME, CLERK_SEIKO, CLERK_SEIKO_LATE };
-#define POINTS_PER_PRESENT 5000U
 
 /* How many presents the player can still claim from the clerk who is there now. Store_ChooseScripts
  * takes the points of a claimed one off. */

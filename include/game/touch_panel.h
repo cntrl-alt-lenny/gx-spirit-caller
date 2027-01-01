@@ -21,8 +21,19 @@ typedef struct {
     TpAxis x, y;
 } TpCalibration;
 
+/* Requests to the other processor. In `errors` and `pendingRequests` each has the bit 1 << request. */
+enum {
+    TP_REQUEST_SAMPLE = 0,
+    TP_REQUEST_AUTO_START = 1,
+    TP_REQUEST_AUTO_STOP = 2,
+    TP_AUTO_SAMPLE = 16         /* no request: one reading while automatic sampling runs */
+};
+
+/* Results for the callback. 1 to 3 are errors that the other processor reports. */
+enum { TP_RESULT_OK = 0, TP_RESULT_CHANNEL_FAILED = 4 };
+
 typedef struct {
-    void (*callback)(int, int, int);
+    void (*callback)(int request, int result, int index);
     TouchSample sample;
     unsigned short index, frequency;
     TouchSample *samples;

@@ -10,9 +10,11 @@ typedef struct {
     u32 magic, sequence, length, checksum;
 } SaveBlock;
 enum { SAVE_SLOTS = 8, SAVE_RECIPES = 50 };
-#define SAVE_MAGIC 0x59474454
+#define SAVE_MAGIC 0x59474454           /* "TDGY" */
 #define SAVE_BYTES sizeof(Save)
 #define SAVE_ADDRESS(slot) (0x20000 + (slot) * 0x4000)
+
+#define NO_LOCK_ID (-3)                 /* OS_GetLockID has no free one */
 
 /* Save_Read and Save_Write reach the save count through the preceding lastMet word. */
 #define SAVE_SEQUENCE SAVE_GLOBALS.file.saveSequence

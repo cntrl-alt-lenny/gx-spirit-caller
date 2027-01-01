@@ -34,10 +34,11 @@ enum {
 #define ADD_SPRITE() MIi_CpuCopy16(&sprite, SpriteList_Add(ENGINE_SUB, 0), SPRITE_SIZE)
 #define ATTR01(x, y, flags) (ATTR01_X(x) | (ATTR01_Y(y) | (flags)))
 
-/* Palettes 1 and 2 are for keys, 3 for a button and 4 for the touched one. */
+/* Palettes 1 and 2 are for keys, 3 for a button, 4 for the touched one and 5 for the cursors. */
 #define PALETTE_KANA 1              /* keys that open a page of kanji */
 #define PALETTE_KEYS 2
 #define PALETTE_BUTTON 3
+#define PALETTE_CURSOR 5
 
 /* Only the first 8 bytes of the 20-byte KeyboardKeyStyle are copied here.
  * Using .cursor on the full object changes the load and store order. */
@@ -71,14 +72,14 @@ int Ov005_AddKeyboardSprites(Keyboard *keyboard) {
         sprite.attr2 = (strength << 1) | ATTR2_PRIORITY(2);
         MIi_CpuCopy16(&sprite, SpriteList_Add(ENGINE_MAIN, 0), SPRITE_SIZE);
     }
-    Ov005_PulseColours(keyboard, DB_OBJ_PALETTE(5) + 12, colours.colours, 4, 0x600100);
+    Ov005_PulseColours(keyboard, DB_OBJ_PALETTE(PALETTE_CURSOR) + 12, colours.colours, 4, 0x600100);
 
     /* The cursor, or the picture of a touched button. */
     if (keyboard->input == INPUT_KEYS && Touch_IsHeldRaw() == 0) {
         if (keyboard->isOnButtons == 0) {
             sprite.attr01 = ATTR01(keyboard->column * KEY_WIDTH + KEYS_X - 5,
                 keyboard->row * KEY_HEIGHT + KEYS_Y - 5, ATTR01_32X32);
-            sprite.attr2 = TILE_CURSOR_KEY | ATTR2_PRIORITY(1) | ATTR2_PALETTE(5);
+            sprite.attr2 = TILE_CURSOR_KEY | ATTR2_PRIORITY(1) | ATTR2_PALETTE(PALETTE_CURSOR);
             ADD_SPRITE();
         } else {
             button = &gOv005_KeyboardButtons[keyboard->button + BUTTON_ACTIONS];
@@ -86,14 +87,15 @@ int Ov005_AddKeyboardSprites(Keyboard *keyboard) {
                 x = button->x - 5;
                 y = button->y - 5;
                 sprite.attr01 = ATTR01(x, y, ATTR01_64X32);
-                sprite.attr2 = TILE_CURSOR_BUTTON | ATTR2_PRIORITY(1) | ATTR2_PALETTE(5);
+                sprite.attr2 = TILE_CURSOR_BUTTON | ATTR2_PRIORITY(1) |
+                               ATTR2_PALETTE(PALETTE_CURSOR);
                 ADD_SPRITE();
             } else {
                 for (i = 0; i < 2; i++) {
                     x = button->x - 5 + i * 64;
                     sprite.attr01 = ATTR01(x, button->y - 5, ATTR01_64X32);
                     sprite.attr2 = (TILE_CURSOR_WIDE + i * 8)
-                        | (ATTR2_PRIORITY(1) | ATTR2_PALETTE(5));
+                        | (ATTR2_PRIORITY(1) | ATTR2_PALETTE(PALETTE_CURSOR));
                     ADD_SPRITE();
                 }
             }
@@ -268,14 +270,14 @@ int Ov005_AddKeyboardSprites(Keyboard *keyboard) {
             count = (keyboard->cursor >= MAX_LETTERS(keyboard)) ? MAX_LETTERS(keyboard) - 1
                                                                 : keyboard->cursor;
             sprite.attr01 = ATTR01(count * LETTER_WIDTH + (256 - width) / 2 - 1, 8, ATTR01_16X8);
-            sprite.attr2 = TILE_CURSOR_TEXT | ATTR2_PRIORITY(2) | ATTR2_PALETTE(5);
+            sprite.attr2 = TILE_CURSOR_TEXT | ATTR2_PRIORITY(2) | ATTR2_PALETTE(PALETTE_CURSOR);
             ADD_SPRITE();
         } else {
             count = (keyboard->cursor >= MAX_LETTERS(keyboard) * 2) ? MAX_LETTERS(keyboard) * 2 - 1
                                                                     : keyboard->cursor;
             x = Ov005_GetWidthBefore(keyboard, count);
             sprite.attr01 = ATTR01(x + (256 - width) / 2, 8, ATTR01_8X8);
-            sprite.attr2 = TILE_CURSOR_TEXT | ATTR2_PRIORITY(2) | ATTR2_PALETTE(5);
+            sprite.attr2 = TILE_CURSOR_TEXT | ATTR2_PRIORITY(2) | ATTR2_PALETTE(PALETTE_CURSOR);
             ADD_SPRITE();
         }
     }

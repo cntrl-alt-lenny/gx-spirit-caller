@@ -23,10 +23,10 @@ int Ov002_AiTryActivateCard(int player, const Ov002AiRule *rule) {
             if (id != Ov002_GetSlotCardId(side, slot)) {
                 continue;
             }
-            if ((CURSOR_SLOT(cursor).flags >> 6) & 1) {
+            if ((CURSOR_SLOT(cursor).flags >> SLOT_EFFECTS_DISABLED_BIT) & 1) {
                 continue;
             }
-            if (((CURSOR_SLOT(cursor).flags >> 1) | (CURSOR_SLOT(cursor).flags >> 2)) & 1) {
+            if (SLOT_PENDING(CURSOR_SLOT(cursor).flags)) {
                 continue;
             }
             if (side != player) {

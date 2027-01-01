@@ -7,7 +7,7 @@
 /* Wrap to the next line, then draw there or stop. A direct break
    compiles to the opposite branch order, so the jump to drawGlyph is needed. */
 #define NEW_LINE() \
-    x = ctx->margin; \
+    cursor = ctx->margin; \
     y += lineHeight; \
     if (!ctx->oneLine) { \
         goto drawGlyph; \
@@ -20,21 +20,22 @@
  * the indent. */
 void Text_LayoutMixedWidth(TextState *ctx, const char *text, char *tiles, int baseX, int y,
                            int size, DrawGlyph draw) {
-    int x;
+    int cursor;
     int lineHeight;
     int advance, oneGlyph;
     unsigned int rightMargin, bottomMargin;
     u8 *widths;
-    int ch, step, code;
-    int right;
+    int ch, glyphWidth, code;
+    int left;                   /* the left edge of the next letter */
     const char *next, *scan;
 
-    x = ctx->delay != TEXT_INSTANT ? ctx->cursor : 0;
+    cursor = ctx->delay != TEXT_INSTANT ? ctx->cursor : 0;
     oneGlyph = ctx->delay != TEXT_INSTANT;
     advance = ctx->advance != 0 ? ctx->advance : size;
     lineHeight = (u32)ctx->lineHeight != 0 ? (u32)ctx->lineHeight : size;
     rightMargin = ctx->marginRight;
     bottomMargin = ctx->marginBottom;
+    /* The width table of the font: sizes 8 to 16 in steps of 2. */
     switch (size) {
     case 8:
         widths = (u8 *)gTextSettings.fonts[0][0];
@@ -57,7 +58,7 @@ void Text_LayoutMixedWidth(TextState *ctx, const char *text, char *tiles, int ba
     while ((ch = *text) != 0) {
         switch (ch) {
         case '\n':
-            x = ctx->margin;
+            cursor = ctx->margin;
             y += lineHeight;
             text++;
             if (!ctx->oneLine) {
@@ -65,10 +66,11 @@ void Text_LayoutMixedWidth(TextState *ctx, const char *text, char *tiles, int ba
             }
             goto saveCursor;
         case ' ':
-            if (x > ctx->margin) {
-                x += ctx->useSpaceWidth ? ctx->space : (ctx->advance ? ctx->advance : size >> 1);
-                if (baseX + x + rightMargin > ctx->width * 8) {
-                    x = ctx->margin;
+            if (cursor > ctx->margin) {
+                cursor += ctx->useSpaceWidth ? ctx->space
+                                             : (ctx->advance ? ctx->advance : size >> 1);
+                if (baseX + cursor + rightMargin > ctx->width * 8) {
+                    cursor = ctx->margin;
                     y += lineHeight;
                     if (ctx->oneLine) {
                         goto saveCursor;
@@ -89,7 +91,7 @@ void Text_LayoutMixedWidth(TextState *ctx, const char *text, char *tiles, int ba
             }
             break;
         case '\t':
-            ctx->margin = x & 0xff;
+            ctx->margin = cursor & 0xff;
             text++;
             continue;
         case '\r':
@@ -102,22 +104,22 @@ void Text_LayoutMixedWidth(TextState *ctx, const char *text, char *tiles, int ba
         if (ch >= 0) {
             code = (u8)ch;
             if (ctx->fixed) {
-                step = advance >> 1;
+                glyphWidth = advance >> 1;
             } else {
-                step = (widths[code >> 1] >> ((code & 1) * 4)) & 15;
+                glyphWidth = (widths[code >> 1] >> ((code & 1) * 4)) & 15;
             }
             next = text + 1;
-            if (baseX + x + step + rightMargin > ctx->width * 8) {
+            if (baseX + cursor + glyphWidth + rightMargin > ctx->width * 8) {
                 NEW_LINE();
             }
         } else {
             code = ((u8)ch << 8) | (u8)text[1];
-            step = advance;
+            glyphWidth = advance;
             next = text + 2;
-            right = baseX + x;
-            if (size + right + rightMargin > ctx->width * 8) {
+            left = baseX + cursor;
+            if (size + left + rightMargin > ctx->width * 8) {
                 NEW_LINE();
-            } else if (x + size + size + baseX + rightMargin > ctx->width * 8) {
+            } else if (cursor + size + size + baseX + rightMargin > ctx->width * 8) {
                 scan = text;
                 SKIP_CHAR(scan);
                 if (Text_IsForbiddenLineStart((const u8 *)scan)) {
@@ -125,7 +127,7 @@ void Text_LayoutMixedWidth(TextState *ctx, const char *text, char *tiles, int ba
                 } else if (code == SJIS_OPEN_PARENTHESIS || code == SJIS_OPEN_CORNER_BRACKET) {
                     NEW_LINE();
                 }
-            } else if (right + size * 3 + rightMargin > ctx->width * 8) {
+            } else if (left + size * 3 + rightMargin > ctx->width * 8) {
                 scan = text;
                 if (code == SJIS_OPEN_PARENTHESIS || code == SJIS_OPEN_CORNER_BRACKET) {
                     SKIP_CHAR(scan);
@@ -144,7 +146,7 @@ void Text_LayoutMixedWidth(TextState *ctx, const char *text, char *tiles, int ba
                         }
                     }
                 }
-            } else if (right + size * 4 + rightMargin > ctx->width * 8) {
+            } else if (left + size * 4 + rightMargin > ctx->width * 8) {
                 scan = text;
                 if (code == SJIS_OPEN_PARENTHESIS || code == SJIS_OPEN_CORNER_BRACKET) {
                     SKIP_CHAR(scan);
@@ -165,8 +167,8 @@ void Text_LayoutMixedWidth(TextState *ctx, const char *text, char *tiles, int ba
             ctx->full = 1;
             break;
         }
-        draw(ctx, code, tiles, baseX + x, y, size);
-        x += step;
+        draw(ctx, code, tiles, baseX + cursor, y, size);
+        cursor += glyphWidth;
         text = next;
         if (oneGlyph) {
             break;
@@ -174,6 +176,6 @@ void Text_LayoutMixedWidth(TextState *ctx, const char *text, char *tiles, int ba
     }
 saveCursor:
     ctx->rest = text;
-    ctx->x = baseX + x;
+    ctx->x = baseX + cursor;
     ctx->y = y;
 }

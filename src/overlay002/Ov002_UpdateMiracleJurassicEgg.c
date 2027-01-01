@@ -16,11 +16,10 @@ int Ov002_UpdateMiracleJurassicEgg(void) {
         cursor = base;
         for (slot = 0; slot <= LAST_MONSTER_SLOT; slot++, cursor += sizeof(Ov002Slot)) {
             if (Ov002_GetSlotCardId(player, slot) == MIRACLE_JURASSIC_EGG &&
-                    ((CURSOR_SLOT(cursor).flags >> 5) & 1)) {
-                Ov002_QueueSetSlotFlag(player, slot, 5, 0);
+                    ((CURSOR_SLOT(cursor).flags >> SLOT_EFFECT_MARK_BIT) & 1)) {
+                Ov002_QueueSetSlotFlag(player, slot, SLOT_EFFECT_MARK_BIT, 0);
                 flags = CURSOR_SLOT(cursor).flags;
-                if (CURSOR_SLOT(cursor).faceUp & ~((flags >> 6) & 1) &
-                        ~(((flags >> 1) | (flags >> 2)) & 1)) {
+                if (EFFECT_ACTIVE(CURSOR_SLOT(cursor).faceUp, flags)) {
                     Ov002CardWord *card = (Ov002CardWord *)(base + 0x30 + slot * sizeof(Ov002Slot));
                     Ov002_QueueCardActivation(player, slot, COPY_AT(card));
                     Ov002_QueueChangeUncappedCounters(player, slot, 2);

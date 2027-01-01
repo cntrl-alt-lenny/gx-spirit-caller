@@ -1,5 +1,6 @@
+#include "game/hw_registers.h"
 #include "game/power.h"
 
 int PM_GetLCDPower(void) {
-    return (*(volatile unsigned short *)0x4000304 & 1) != 0;
+    return (REG_POWCNT1 & 1) != 0;
 }

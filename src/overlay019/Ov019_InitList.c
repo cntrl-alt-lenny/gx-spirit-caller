@@ -8,8 +8,8 @@ int Ov019_InitList(DuelistList *list) {
     int i, y;
 
     MIi_CpuClearFast(0, &gOv019_List, sizeof(gOv019_List));
-    GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, -16);
-    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, -16);
+    GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, -16);
+    GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, -16);
     Ov019_CollectDuelists(list);
 
     GraphicsLoad_Init(&load);

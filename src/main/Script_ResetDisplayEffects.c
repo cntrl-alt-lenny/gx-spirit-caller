@@ -1,5 +1,6 @@
 /* Reset brightness, window enables and blend control on both screens.
  * Leave the OBJ-window outside mask and blend coefficients in place. */
+#include "game/hw_registers.h"
 #include "game/script_views.h"
 #include <nitro/gx.h>
 
@@ -29,12 +30,12 @@ int Script_ResetDisplayEffects(void) {
     MainDisplay *main;
     SubWindows *sub;
 
-    GXx_SetMasterBrightness_((unsigned short *)0x0400006c, 0);
-    GXx_SetMasterBrightness_((unsigned short *)0x0400106c, 0);
-    main = (MainDisplay *)0x4000000;
+    GXx_SetMasterBrightness_((unsigned short *)&REG_MASTER_BRIGHT, 0);
+    GXx_SetMasterBrightness_((unsigned short *)&REG_DB_MASTER_BRIGHT, 0);
+    main = (MainDisplay *)REG_ADDR_DISPCNT;
     main->displayControl &= ~0xe000;
-    *(unsigned int *)0x4001000 &= ~0xe000;
-    sub = (SubWindows *)0x4001048;
+    REG_DB_DISPCNT &= ~0xe000;
+    sub = (SubWindows *)REG_ADDR_DB_WININ;
     main->inside.first = 0x20;
     main->inside.second = 0x20;
     main->outside.first = 0x20;

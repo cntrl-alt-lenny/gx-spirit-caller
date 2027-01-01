@@ -5,7 +5,6 @@
 #include "game/ov002_view.h"
 
 #define BG_AFFINE_256 0x4000                /* of BGCNT: 256 by 256 pixels for a turned layer */
-#define PLANES_AND_BACKDROP 0x3f
 
 extern int Vram_ResetBgBanks(void);
 extern int Vram_ResetObjBanks(void);

@@ -91,6 +91,7 @@ void *Sound_PrepareBankWaveData(SoundLoadRequest *request, int bankNo, int waveA
         }
         NNS_FndAppendListObject(&gSoundArchiveBlocks, head);
     }
+    /* SOUND_ID_FULL with SOUND_KIND_BANK_WORK; the meaning of 0xf0000 is not known. */
     id = gSoundLoadState.soundId | 0x86f0000;
     work = Sound_FindArchiveBlock(id);
     if (work) {

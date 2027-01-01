@@ -23,9 +23,6 @@ static inline int waiting(Ov002DialogButton *button) {
     return 0;
 }
 
-#define REG_DB_DISPCNT (*(volatile u32 *)0x04001000)
-#define REG_DB_WINOUT (*(volatile u16 *)0x0400104a)
-
 static inline int busy(void) {
     return gOv002_DuelScene.inputDelay > 0;
 }

@@ -1,10 +1,5 @@
 #include "ov004_card.h"
 
-#define CARDS_X 15
-#define CARD_STEP 23
-#define CARD_WIDTH_PIXELS 20
-#define ROW_TOP(row) ((row) != 0 ? 37 : 106)    /* 0: the player's own cards */
-
 /* First each player chooses one of the other's cards. When both have chosen, both have to agree. */
 void Ov004_ReadTrade(void) {
     ConnectScene *scene = &gOv004_Scene;
@@ -28,11 +23,11 @@ void Ov004_ReadTrade(void) {
                 }
             }
             for (i = 0; i < PLAYERS; i++) {
-                top = ROW_TOP(i);
-                if (y >= top && y < top + 26 && x >= CARDS_X && x < 239) {
-                    cardsX = x - CARDS_X;
-                    if (cardsX % CARD_STEP < CARD_WIDTH_PIXELS) {
-                        column = cardsX / CARD_STEP;
+                top = TRADE_ROW_TOP(i);
+                if (y >= top && y < top + TRADE_CARD_HEIGHT && x >= TRADE_CARDS_X && x < 239) {
+                    cardsX = x - TRADE_CARDS_X;
+                    if (cardsX % TRADE_CARD_STEP < TRADE_CARD_WIDTH) {
+                        column = cardsX / TRADE_CARD_STEP;
                         if (Touch_IsPressed() != 0 && i != PLAYER_SELF) {
                             if (scene->cursorRow ==
                                     (i == PLAYER_SELF ? TRADE_ROW_OWN : TRADE_ROW_THEIRS) &&
@@ -117,8 +112,9 @@ void Ov004_ReadTrade(void) {
         if (Touch_IsHeld() != 0 || Touch_IsReleased() != 0) {
             Touch_GetPoint(&agreeX, &agreeY);
             for (i = 0; i < PLAYERS; i++) {
-                top = ROW_TOP(i);
-                if (agreeY >= top && agreeY < top + 26 && agreeX >= 118 && agreeX < 138) {
+                top = TRADE_ROW_TOP(i);
+                if (agreeY >= top && agreeY < top + TRADE_CARD_HEIGHT &&
+                    agreeX >= TRADE_CHOSEN_X && agreeX < TRADE_CHOSEN_X + TRADE_CARD_WIDTH) {
                     scene->cursorRow = i == PLAYER_SELF ? TRADE_ROW_OWN : TRADE_ROW_THEIRS;
                 }
             }

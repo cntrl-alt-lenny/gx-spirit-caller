@@ -14,21 +14,20 @@ unsigned int TextureVram_FindPaletteSpace(ModelPalette *palette) {
     }
     start = vram->paletteRange.start;
     size = palette->size;
-    if (size <= node->address - start) {
-        goto alignAddress;
-    }
-    next = node->next;
-    while (next != 0) {
-        start = node->address + node->size;
-        if (size <= next->address - start) {
-            goto alignAddress;
+    if (size > node->address - start) {
+        next = node->next;
+        while (next != 0) {
+            start = node->address + node->size;
+            if (size <= next->address - start) {
+                goto alignAddress;
+            }
+            node = next;
+            next = next->next;
         }
-        node = next;
-        next = next->next;
-    }
-    start = node->address + node->size;
-    if (size > vram->paletteRange.end - start) {
-        return 0x80000;
+        start = node->address + node->size;
+        if (size > vram->paletteRange.end - start) {
+            return 0x80000;
+        }
     }
 alignAddress:
     if (start & 0xf) {

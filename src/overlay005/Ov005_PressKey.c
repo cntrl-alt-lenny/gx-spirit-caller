@@ -22,9 +22,9 @@ int Ov005_PressKey(Keyboard *keyboard, int key) {
         if (keyboard->page == PAGE_KANA && wideLetter != LETTER_AT(gOv005_LetterSpace)
             && key < KANA_KEYS) {
             Ov005_MakeKanjiPage(keyboard,
-                keyboard->column * 5 + (keyboard->scroll + keyboard->row));
+                keyboard->column * KANA_ROWS + (keyboard->scroll + keyboard->row));
             Ov005_DrawKeys(keyboard, PAGE_KANJI);
-            keyboard->kanaKey = keyboard->column * 5 + (keyboard->scroll + keyboard->row);
+            keyboard->kanaKey = keyboard->column * KANA_ROWS + (keyboard->scroll + keyboard->row);
             keyboard->scroll = 0;
             keyboard->column = 0;
             keyboard->row = 0;
@@ -52,8 +52,8 @@ int Ov005_PressKey(Keyboard *keyboard, int key) {
                 Ov005_DrawKeys(keyboard, PAGE_KANA);
                 keyboard->page = PAGE_KANA;
                 keyboard->scroll = 0;
-                keyboard->column = keyboard->kanaKey / 5;
-                keyboard->row = keyboard->kanaKey % 5;
+                keyboard->column = keyboard->kanaKey / KANA_ROWS;
+                keyboard->row = keyboard->kanaKey % KANA_ROWS;
                 keyboard->kanaKey = 0;
                 Ov005_SetUpKeyScrollBar(keyboard);
                 if (wideLetter == 0) {

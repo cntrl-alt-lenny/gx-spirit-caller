@@ -4,8 +4,6 @@
 #include "game/ov002_queue_moves.h"
 #include "game/ov002_request.h"
 
-/* Ov002_QueueEquipLink  kind 10 */
-
 /* Moves this card from the Graveyard to a back-row zone, links it to the opposing face-up target
  * and asks for control of that monster if nothing prevents it. */
 int Ov002_ResolveDarkNecrofear(Ov002Effect *effect) {

@@ -9,7 +9,7 @@ extern void Ov002_CopyDuelBytes(void *destination, const void *source, int size)
 /* Shift the pending entries down once. A linked command also waits for a reply. */
 int Ov002_RunCommandQueue(void) {
     u32 i;
-    if (Ov002_IsScreenCommandBusy(0)) {
+    if (Ov002_IsScreenCommandBusy(SCREEN_BOARD_MOVEMENT)) {
         return 1;
     }
     if (gOv002_Duel.linked && gOv002_LinkBuffer.commandReceived) {
@@ -29,7 +29,8 @@ int Ov002_RunCommandQueue(void) {
         gOv002_LinkBuffer.commandReady = 1;
         COMMAND_QUEUE.active = 1;
         if (gOv002_Duel.linked) {
-            Ov002_SendLinkMessage(7, -1, &COMMAND_QUEUE.current, sizeof(Ov002Command));
+            Ov002_SendLinkMessage(
+                    LINK_COMMAND, -1, &COMMAND_QUEUE.current, sizeof(Ov002Command));
             gOv002_LinkBuffer.commandReady = 0;
         }
         COMMAND_QUEUE.step = 0;
@@ -51,7 +52,7 @@ int Ov002_RunCommandQueue(void) {
         if (COMMAND_QUEUE.count) {
             return 1;
         }
-        if (gOv002_DuelInfo.playerType[0] == 3 && COMMAND_QUEUE.active == 0) {
+        if (gOv002_DuelInfo.playerType[0] == STORED_PLAYER && COMMAND_QUEUE.active == 0) {
             Ov002_QueueStoredCommands(0);
             return 1;
         }

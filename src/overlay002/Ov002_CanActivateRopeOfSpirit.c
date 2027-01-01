@@ -14,7 +14,7 @@ int Ov002_CanActivateRopeOfSpirit(Ov002Effect *effect, Ov002Effect *context) {
     if (DUEL.players[effect->player & 1].deckCount == 0) {
         return 0;
     }
-    if (effect->event == 27 && effect->player == details->controller &&
+    if (effect->event == EVENT_SLOT_DEPARTURE && effect->player == details->controller &&
             details->slot <= LAST_MONSTER_SLOT && details->skipCheck == 0 &&
             details->countsAsDestroyed != 0 && details->destination == GRAVE) {
         int id = DUEL.records[details->copy].id;

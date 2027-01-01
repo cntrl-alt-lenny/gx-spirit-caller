@@ -12,11 +12,11 @@ int Scene_LeaveAcademy(void) {
         switch (gSharedState.choice) {
         case 1:
             Scene_Push();
-            shared->mode = 0x17;
+            shared->mode = SCENE_MODE_PACK_SHOP - 1;
             break;
         case 2:
             Scene_Push();
-            shared->mode = 0x1f;
+            shared->mode = SCENE_MODE_PASSWORD - 1;
             break;
         }
         break;
@@ -24,21 +24,21 @@ int Scene_LeaveAcademy(void) {
         switch (gSharedState.choice) {
         case 1:
             Scene_Push();
-            shared->mode = 0x19;
+            shared->mode = SCENE_MODE_TUTORIAL - 1;
             break;
         case 2:
             Scene_Push();
-            shared->mode = 0x1b;
+            shared->mode = SCENE_MODE_PUZZLE - 1;
             break;
         }
         event = SysWork_GetStoryEvent();
         event->duelist = 0;
         event = SysWork_GetStoryEvent();
-        event->flags &= ~0x200;
+        event->flags &= ~STORY_SHADOW_DUEL;
         break;
     case 2:
         Scene_Push();
-        shared->mode = 0x2b;
+        shared->mode = SCENE_MODE_QUIZ - 1;
         break;
     case -1:
         return 1;

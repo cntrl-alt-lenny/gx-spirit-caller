@@ -10,7 +10,8 @@ static inline int findRange(TextureVram *vram, ModelTexture *texture) {
     int found = -1;
 
     for (i = 0; i < vram->rangeCount; i++) {
-        if (texture->address >= vram->ranges[i].start && texture->address + texture->pixelBytes <= vram->ranges[i].end) {
+        if (texture->address >= vram->ranges[i].start &&
+            texture->address + texture->pixelBytes <= vram->ranges[i].end) {
             found = i;
             break;
         }
@@ -34,6 +35,9 @@ static inline VramBlock *findSlot(VramBlock *pool) {
     return 0;
 }
 
+/* Counts one more user of a block of video memory. With `node` the item (a texture or a palette,
+ * by `kind`) takes that block's address; without, a new block is made for the item's address and
+ * put into its list by address. Returns 0 when no block is free or the kind is unknown. */
 int TextureVram_AcquireBlock(void *item, VramBlock *node, int kind, int locked, int notShared) {
     ModelTexture *texture = 0;
     TextureVram *vram = &gTextureVram;

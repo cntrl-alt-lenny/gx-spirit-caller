@@ -4,8 +4,6 @@
 #include "game/ov002_fusion_rules.h"
 #include "game/ov002_summon_rules.h"
 
-/* Ov002_IsSummonTypeAndAttributeAllowed  Do its type and attribute allow a Special Summon? */
-
 enum { TYPE_MACHINE = 7 };
 
 extern unsigned int Card_GetType(int id);

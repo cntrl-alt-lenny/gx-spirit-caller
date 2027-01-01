@@ -51,7 +51,7 @@ int Ov002_GetSlotRelationKind(Ov002CardStats *ctx, int side, int slot, int other
     if (slot < 5 && gOv002_Duel.players[side & 1].slots[slot].active) {
         u32 flags = gOv002_Duel.players[other & 1].slots[index].flags;
         u32 faceUp = gOv002_Duel.players[other & 1].slots[index].active;
-        if ((faceUp & ~((flags >> 6) & 1)) & ~(((flags >> 1) | (flags >> 2)) & 1)) {
+        if (EFFECT_ACTIVE(faceUp, flags)) {
             if (index == 10) {
                 if (Ov002_GetFieldSpellStatChanges(ctx, other, index, side, slot)) {
                     return 3;

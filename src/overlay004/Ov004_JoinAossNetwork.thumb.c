@@ -39,17 +39,18 @@ int Ov004_JoinAossNetwork(AossJoin *join, AossScanList *out) {
     if (Ov004_StartAossWcmScan(0, join->name, join->nameLength, 0x30bffe) != 0) {
         tries = 0;
         OS_CreateAlarm(&alarm);
-        OS_SetAlarm(&alarm, MS_TO_TICKS(8000), Ov004_PostAossAlarm, (void *)18);
+        OS_SetAlarm(&alarm, MS_TO_TICKS(8000), Ov004_PostAossAlarm,
+                    (void *)DRIVER_MESSAGE_JOIN_ALARM);
         mode |= 0x30000;
         do {
             OS_ReceiveMessage(&gOv004_AossMessageQueue, &message, 1);
             switch ((u32)message) {
-            case 18:
+            case DRIVER_MESSAGE_JOIN_ALARM:
                 if (!connected) {
                     running = 0;
                 }
                 break;
-            case 5:
+            case DRIVER_MESSAGE_FOUND:
                 if (!connected) {
                     Os_CancelAlarm(&alarm);
                     if (Ov004_CopyAossScan(&gOv004_AossFoundNetwork, 1) != 1) {
@@ -65,17 +66,17 @@ int Ov004_JoinAossNetwork(AossJoin *join, AossScanList *out) {
                     connected = 1;
                 }
                 break;
-            case 10:
+            case DRIVER_MESSAGE_SCAN_ENDED:
                 Ov004_SetAossNetworkName(join, &gOv004_AossFoundNetwork);
                 if (Ov004_JoinAossWcm(&gOv004_AossFoundNetwork, &gOv004_AossWepKey, mode) == 0) {
                     running = 0;
                 }
                 break;
-            case 12:
+            case DRIVER_MESSAGE_JOINED:
                 result = 0;
                 running = 0;
                 break;
-            case 13:
+            case DRIVER_MESSAGE_JOIN_FAILED:
                 tries++;
                 if (tries < 3) {
                     if (Ov004_JoinAossWcm(&gOv004_AossFoundNetwork, &gOv004_AossWepKey,
@@ -86,9 +87,9 @@ int Ov004_JoinAossNetwork(AossJoin *join, AossScanList *out) {
                     running = 0;
                 }
                 break;
-            case 4:
-            case 8:
-            case 19:
+            case DRIVER_MESSAGE_SCAN_ROUND:
+            case DRIVER_MESSAGE_SCAN_STARTED:
+            case DRIVER_MESSAGE_SCAN_ALARM:
                 break;
             default:
                 running = 0;

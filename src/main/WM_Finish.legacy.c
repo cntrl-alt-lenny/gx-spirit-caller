@@ -5,24 +5,25 @@
 
 extern void WmClearFifoRecvFlag(void);
 
+/* The opposite of WM_Init. In a wrong state the original returns with the interrupts still off. */
 int WM_Finish(void) {
     int saved = OS_DisableIrq();
 
     if (WMi_CheckInitialized() != 0) {
         OS_RestoreIrq(saved);
-        return 3;
+        return WM_ERRCODE_ILLEGAL_STATE;
     }
     {
-        int r = WMi_CheckStateEx(1, 0);
+        int result = WMi_CheckStateEx(1, WM_STATE_INITIALIZED);
 
-        if (r != 0) {
-            return r;
+        if (result != WM_ERRCODE_SUCCESS) {
+            return result;
         }
     }
     WmClearFifoRecvFlag();
-    PXI_SetFifoRecvCallback(0xa, 0);
+    PXI_SetFifoRecvCallback(PXI_TAG_WIRELESS, 0);
     gWmSystemWork = 0;
     gWmInitialized = 0;
     OS_RestoreIrq(saved);
-    return 0;
+    return WM_ERRCODE_SUCCESS;
 }

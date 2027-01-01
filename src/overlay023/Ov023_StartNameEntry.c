@@ -3,7 +3,7 @@
 #include "game/ov023_core.h"
 #include <nitro/mi.h>
 
-#define PLAYER_NAME_SIZE 0x14
+#define PLAYER_NAME_SIZE 0x14       /* one byte less than gSave.name has */
 
 /* First step: loads the texts, forgets the name and gives it to the keyboard. */
 int Ov023_StartNameEntry(void) {

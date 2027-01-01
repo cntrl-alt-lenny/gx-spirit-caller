@@ -5,16 +5,16 @@ int Ov000_CmdPlaySE(int *args) {
     int sound = args[0];
 
     switch (sound) {
-    case 0xc1:
-    case 0xc2:
+    case SOUND_SEAGULL:
+    case SOUND_SEAGULL_2:
         Ov000_SetBirdAmbience(BIRDS_SEAGULLS);
         break;
-    case 0xc4:
-    case 0xc5:
+    case SOUND_OWL:
+    case SOUND_OWL_2:
         Ov000_SetBirdAmbience(BIRDS_OWLS);
         break;
-    case 0xa0:
-    case 0xb0:
+    case SOUND_BEACH_WAVES:
+    case SOUND_WAVES:
         Ov000_PlayLoopSound(sound);
         break;
     default:

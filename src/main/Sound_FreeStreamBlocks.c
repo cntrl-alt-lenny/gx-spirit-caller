@@ -1,21 +1,21 @@
 #include "game/sound_stream.h"
 #include "game/sound.h"
 
-void Sound_FreeStreamBlocks(SoundStreamPlayer *p) {
-    if (p->cursors) {
-        Sound_FreeArchiveBlock(p->cursors, 0);
-        p->cursors = 0;
+void Sound_FreeStreamBlocks(SoundStreamPlayer *player) {
+    if (player->cursors) {
+        Sound_FreeArchiveBlock(player->cursors, 0);
+        player->cursors = 0;
     }
-    if (p->waveBuffer) {
-        Sound_FreeArchiveBlock(p->waveBuffer, 0);
-        p->waveBuffer = 0;
+    if (player->waveBuffer) {
+        Sound_FreeArchiveBlock(player->waveBuffer, 0);
+        player->waveBuffer = 0;
     }
-    if (p->ringBuffer) {
-        Sound_FreeArchiveBlock(p->ringBuffer, 0);
-        p->ringBuffer = 0;
+    if (player->ringBuffer) {
+        Sound_FreeArchiveBlock(player->ringBuffer, 0);
+        player->ringBuffer = 0;
     }
-    if (p->extraBuffer) {
-        Sound_FreeArchiveBlock(p->extraBuffer, 0);
-        p->extraBuffer = 0;
+    if (player->extraBuffer) {
+        Sound_FreeArchiveBlock(player->extraBuffer, 0);
+        player->extraBuffer = 0;
     }
 }

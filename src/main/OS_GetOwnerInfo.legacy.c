@@ -1,8 +1,7 @@
 #include "game/owner_info.h"
 #include "game/console_settings.h"
+#include "game/shared_work.h"
 #include <nitro/mi.h>
-
-#define CONSOLE_SETTINGS ((ConsoleSettings *)0x027ffc80)
 
 /* Both text buffers are copied in full, with their lengths stored separately. */
 void OS_GetOwnerInfo(OwnerInfo *out) {

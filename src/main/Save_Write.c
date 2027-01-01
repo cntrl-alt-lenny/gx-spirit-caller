@@ -2,11 +2,11 @@
 #include "game/scene.h"
 #include "game/save_io.h"
 
-/* Compression_PackLz  compress, zero on failure */
-
 #include <nitro/os_lock.h>
 
-/* The checksum covers the bytes as stored, including compression when it succeeds. */
+/* Packs the save (stores it plain if packing fails: Compression_PackLz then gives 0) and writes
+ * header and data into the next two of the SAVE_SLOTS slots, so the older copies stay. The
+ * checksum covers the bytes as stored. Returns 1 without error. */
 int Save_Write(void) {
     u8 *buffer;
     int copy;
@@ -28,8 +28,9 @@ int Save_Write(void) {
     header.checksum = Save_GetChecksum(data, header.length);
     if (CARD_IsEnabled() != 0) {
         lock = OS_GetLockID();
-        if (lock != -3) {
+        if (lock != NO_LOCK_ID) {
             Cartridge_LockBackup(lock & 0xffff);
+            /* A test read of four bytes into `copy`; only its success counts. */
             error = SAVE_STATE.error |= !CARDi_RequestStreamCommand(0, (u32)&copy,
                 sizeof(copy), 0, 0, 0, 6, 1, 0);
             for (copy = 0; copy < 2 && error == 0; copy++) {

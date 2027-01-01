@@ -1,11 +1,3 @@
-/* SOCLi_AddOpenSocket: thunk — `SOCLi_AddSocketToList(gSoclSocketList, arg)`.
- *
- *     ldr ip, =
- *     mov r1, r0
- *     ldr r0, =gSoclSocketList
- *     bx ip
- */
-
 #include "game/socket_lists.h"
 #include "game/socket_service.h"
 

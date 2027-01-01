@@ -1,7 +1,6 @@
 #include "game/ov002_chain.h"
-#include "game/ov002_effect_cards.h"
-#include "game/ov002_event_detail.h"
 #include "game/card_ids.h"
+#include "game/ov002_event_detail.h"
 #include "game/ov002_areas.h"
 #include "game/ov002_battle.h"
 #include "game/ov002_command_ids.h"
@@ -135,7 +134,7 @@ int Ov002_QueueDrawCards(int player, int count, int reason) {
         for (i = 0; i < 2; i++) {
             for (slot = FIRST_BACK_ROW; slot < FIELD_SLOT; slot++) {
                 if (SLOT(i, slot).card.id == GREED && SLOT(i, slot).faceUp != 0 &&
-                        !((SLOT(i, slot).flags >> 1 | SLOT(i, slot).flags >> 2) & 1)) {
+                        !SLOT_PENDING(SLOT(i, slot).flags)) {
                     Ov002_QueueAddSlotEffect(i, slot, GREED, 1, (u16)amount);
                 }
             }
@@ -153,10 +152,10 @@ int Ov002_QueueDrawCards(int player, int count, int reason) {
     if (TURN.phase == 0 && TURN.turnPlayer == player) {
         for (i = FIRST_BACK_ROW; i < FIELD_SLOT; i++) {
             if (Ov002_IsCardActiveAt(player, i, HEART_OF_THE_UNDERDOG) &&
-                    !((SLOT(player, i).flags >> 5) & 1)) {
+                    !((SLOT(player, i).flags >> SLOT_EFFECT_MARK_BIT) & 1)) {
                 if (Ov002_TryTriggerEffect(SLOT_TRIGGER(player, i, HEART_OF_THE_UNDERDOG),
                             (u16)COPY(SLOT(player, i).card), 0)) {
-                    Ov002_QueueSetSlotFlag(player, i, 5, 1);
+                    Ov002_QueueSetSlotFlag(player, i, SLOT_EFFECT_MARK_BIT, 1);
                 }
             }
         }

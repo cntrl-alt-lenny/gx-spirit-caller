@@ -147,7 +147,6 @@ int Ov004_RunMenu(void) {
 
                 scene->opponentChoice = isMatch;
                 scene->choice = isMatch;
-            }
                 scene->isChoicePressed = 1;
                 if (scene->isOpponentReady != 0) {
                     if (Wireless_IsParent() != 0) {
@@ -159,6 +158,7 @@ int Ov004_RunMenu(void) {
                     scene->step++;
                 }
                 break;
+            }
             case STEP_RECIPE_CHOSEN:
                 if (gSharedState.result >= 0) {
                     recipe.command = PACKET_RECIPE;

@@ -1,8 +1,6 @@
 #include "game/glyph_data.h"
 #include "game/font_paths.h"
 
-/* A glyph of a full-width font. When the font is not in memory it is read from its file, and
- * the last 32 glyphs read are kept by code and size. */
 #include <nitro/fs.h>
 #include <nitro/os_cache.h>
 
@@ -16,7 +14,9 @@
 /* An open file of game/file_system.h, which cannot be included here. */
 #include "game/fs_file.h"
 
-/* size: 8, 10, 12, 14 or 16 pixels. The game has no font file of 16 pixels to read glyphs from. */
+/* A glyph of a full-width font. When the font is not in memory it is read from its file, and
+ * the last 32 glyphs read are kept by code and size.
+ * size: 8, 10, 12, 14 or 16 pixels. The game has no font file of 16 pixels to read glyphs from. */
 u8 *Text_GetFullWidthGlyph(int code, int size) {
     int glyphBytes = size * size / 2;
     int index, offset, font;

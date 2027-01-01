@@ -9,8 +9,8 @@ void Ov000_PlayPlaceMusic(void) {
     Script *script = &gOv000_Script;
     int music = SysWork_GetPartOfDay() + MUSIC_DAY;
 
-    if (SYSTEM_WORK()->mapMusic && !script->state.place) {
-        music = SYSTEM_WORK()->mapMusic;
+    if (GetSystemWork()->mapMusic && !script->state.place) {
+        music = GetSystemWork()->mapMusic;
     } else if (SysWork_GetTimeSlot() == 15) {
         music = MUSIC_LATE;
     }

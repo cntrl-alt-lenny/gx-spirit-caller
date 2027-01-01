@@ -3,8 +3,6 @@
 #include "game/sound_playback.h"
 #include "game/sound_state.h"
 
-/* Sound_ComputeEntryVolume  the volume to give the player */
-
 struct SoundStreamPlayer;
 extern void Sound_SetStreamVolume(struct SoundStreamPlayer *player, int volume,
         unsigned short frames);
@@ -23,7 +21,7 @@ void Sound_SetEntryVolume(SoundEntry *entry, int volume, unsigned short frames) 
         NNS_SndWaveOutSetVolume(entry->handle, result);
         return;
     }
-    if (entry->state & (SOUND_WAITING | SOUND_STARTING)) {
+    if (entry->flags & (SOUND_WAITING | SOUND_STARTING)) {
         return;
     }
     if (kind == SOUND_KIND_STREAM) {

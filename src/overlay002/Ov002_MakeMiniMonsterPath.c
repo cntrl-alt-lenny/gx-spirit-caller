@@ -1,7 +1,7 @@
 #include "game/ov002_strings.h"
 #include "game/ov002_values.h"
 #include "game/ov002_animation.h"
-#include "game/ov002_display_cards.h"
+#include "game/card_ids.h"
 #include <runtime/stdio.h>
 #include <runtime/string.h>
 

@@ -3,7 +3,7 @@
 #include "game/ov002_card_search.h"
 
 int Ov002_CanActivateStandbySelfRevival(Ov002Effect *effect, Ov002Effect *context) {
-    if (effect->event == 2) {
+    if (effect->event == EVENT_STANDBY) {
         if (Ov002_CanActivateSpecialSummonWithFreeZone(effect, context) == 0) {
             return 0;
         }

@@ -28,13 +28,13 @@ int Ov004_HandleAossAnswer3(int state, AossPacket *packet, int *failures, AossId
         return 100;
     }
     if (Ov004_AossNtohl(block->value) == -2) {
-        Ov004_SetAossError(20);
+        Ov004_SetAossError(AOSS_ERROR_REFUSED_2);
         return -1;
     }
     if (Ov004_AossNtohl(block->value) == -3) {
-        Ov004_SetAossError(21);
+        Ov004_SetAossError(AOSS_ERROR_REFUSED_3);
         return -1;
     }
-    Ov004_SetAossError(24);
+    Ov004_SetAossError(AOSS_ERROR_REFUSED);
     return -1;
 }

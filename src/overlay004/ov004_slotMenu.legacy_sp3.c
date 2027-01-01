@@ -72,7 +72,7 @@ void Ov004_FadeInSlotMenu(void) {
     Ov004_StartFade(UI_FADE_FROM_WHITE, UI_TOP, UI_BG0, 8);
     Ov004_StartFade(UI_FADE_FROM_WHITE, UI_BOTTOM, UI_BG2 | UI_OBJ, 8);
     Ov004_ShowLayers(UI_TOP, UI_BG0);
-    Ov004_ShowLayers(UI_BOTTOM, 0x14);
+    Ov004_ShowLayers(UI_BOTTOM, UI_BG2 | UI_OBJ);
     Ov004_SetScreen(Ov004_WaitForSlotMenuFade);
 }
 
@@ -88,7 +88,7 @@ void Ov004_WaitForSlotMenuFade(void) {
 }
 
 void Ov004_WaitForSlotMenuBar(void) {
-    if (Ov004_GetBarResult() == -2) {
+    if (Ov004_GetBarResult() == UI_BAR_SLIDING) {
         return;
     }
     Ov004_UnlockButtonBar();
@@ -107,7 +107,7 @@ void Ov004_ReadSlotMenuInput(void) {
 
     for (i = 0; i < MENU_ENTRIES; i++) {
         if (Ov004_IsRectTouched(&gOv004_SlotMenuButtons[Ov004_HasOption(OPTION_JAPANESE)][i])) {
-            Ov004_AnswerButtonBar(1);
+            Ov004_AnswerButtonBar(UI_BAR_RIGHT);
             gOv004_SlotMenuItem = i;
             Ov004_ShowCursor(CURSOR_RECT.left,
                              CURSOR_RECT.right,
@@ -117,11 +117,11 @@ void Ov004_ReadSlotMenuInput(void) {
         }
     }
     if (Ov004_IsKeyPressed(UI_KEY_A)) {
-        Ov004_AnswerButtonBar(1);
+        Ov004_AnswerButtonBar(UI_BAR_RIGHT);
         return;
     }
     if (Ov004_IsKeyPressed(UI_KEY_B)) {
-        Ov004_AnswerButtonBar(0);
+        Ov004_AnswerButtonBar(UI_BAR_LEFT);
         return;
     }
     if (Ov004_IsKeyRepeated(UI_KEY_UP)) {
@@ -146,10 +146,10 @@ void Ov004_UpdateSlotMenu(void) {
 
 void Ov004_HandleSlotMenuAnswer(void) {
     switch (Ov004_GetBarResult()) {
-    case 0:
+    case UI_BAR_LEFT:
         Ov004_PlaySound(UI_SOUND_BACK);
         break;
-    case 1:
+    case UI_BAR_RIGHT:
         Ov004_PlaySound(UI_SOUND_DECIDE);
         Ov004_LightSlotMenuChoice();
         gOv004_SlotMenuChosen = 1;

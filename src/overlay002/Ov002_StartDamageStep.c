@@ -11,7 +11,10 @@
 extern void Ov002_QueueAddSlotEffect(int player, int slot, u16 effectKey, int kindAndParameter,
         u16 value);
 
-/* Enter the damage step. Check for effects before and after revealing the target. */
+/* Runs the start of the Damage Step, one step of DUEL.battleStepState per call; 1 when it is over.
+ * 0: the attack counts as used. 1: marks for later, and cards that act before the target is
+ * revealed. 2: reveal a face-down target. 3: effects that change the stats of the two monsters,
+ * then cards that act before the damage is calculated. */
 int Ov002_StartDamageStep(int player) {
     u32 locations;
     int attackerId, targetId, other;

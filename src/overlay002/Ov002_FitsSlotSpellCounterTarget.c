@@ -33,7 +33,7 @@ int Ov002_FitsSlotSpellCounterTarget(Ov002Effect *effect, int player, int slot) 
             return 0;
         }
     }
-    if ((SLOT(player, slot).flags >> 6) & 1) {
+    if ((SLOT(player, slot).flags >> SLOT_EFFECTS_DISABLED_BIT) & 1) {
         return 0;
     }
     counters = Ov002_GetSlotSpellCounterCount(player, slot);

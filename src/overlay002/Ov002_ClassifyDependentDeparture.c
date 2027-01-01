@@ -29,7 +29,7 @@ int Ov002_ClassifyDependentDeparture(Ov002Node *node, int enabled, int modeBit24
         case FUTURE_FUSION:
         case FOSSIL_EXCAVATION:
         case 0x1a9c:
-            if (!((SLOT(sourcePlayer, sourceSlot).flags >> 6) & 1)) {
+            if (!((SLOT(sourcePlayer, sourceSlot).flags >> SLOT_EFFECTS_DISABLED_BIT) & 1)) {
                 return enabled;
             }
             break;
@@ -45,7 +45,7 @@ int Ov002_ClassifyDependentDeparture(Ov002Node *node, int enabled, int modeBit24
         case RARE_METALMORPH:
         case IMPENETRABLE_FORMATION:
         case 0x1b65:
-            if (!((SLOT(sourcePlayer, sourceSlot).flags >> 6) & 1)) {
+            if (!((SLOT(sourcePlayer, sourceSlot).flags >> SLOT_EFFECTS_DISABLED_BIT) & 1)) {
                 return 1;
             }
             break;

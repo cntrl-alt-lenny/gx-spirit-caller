@@ -93,7 +93,7 @@ void Ov002_CommandDestroyCard(void) {
             if (destination == GRAVE && !Card_IsToken(card->id)) {
                 if (area < MONSTER_SLOTS && skipCheck == 0 && Card_IsMonster(card->id)) {
                     if (player == card->player) {
-                        SLOT(player, PLAYER_EFFECTS).flags |= 0x2000000;
+                        SLOT(player, PLAYER_EFFECTS).flags |= PLAYER_LOST_MONSTER;
                     }
                     if ((int)Card_GetLevel(card->id) >= 8) {
                         Ov002_AppendSlotEffect(player, PLAYER_EFFECTS, 1, 0x165a, 0);

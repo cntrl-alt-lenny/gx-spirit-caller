@@ -4,8 +4,6 @@
 #include "game/ov002_leave_field.h"
 #include "game/ov002_summon_rules.h"
 
-/* Ov002_CanSlotGoToGrave  may the card go to the grave? */
-
 /* The source can be sent to the grave, a zone is open then, and some card in the hand can be
  * listed for the effect. */
 int Ov002_CanActivateRedEyesBChick(Ov002Effect *effect) {

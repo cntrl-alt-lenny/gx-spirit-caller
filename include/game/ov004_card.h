@@ -13,6 +13,7 @@
 #include "game/model_globals.h"
 
 #include "game/angle_tables.h"
+#include "game/hw_registers.h"
 
 #include "game/ov004_core.h"
 #include <nitro/g3.h>
@@ -21,10 +22,7 @@
 #include <nnsys/g3d_glb.h>
 #include <nnsys/gfd.h>
 
-#define REG_DISP3DCNT (*(volatile u16 *)0x04000060)
-#define REG_SWAP_BUFFERS (*(volatile u32 *)0x04000540)
-#define REG_VIEWPORT (*(volatile u32 *)0x04000580)
-#define SWAP_W_BUFFER 2                     /* the depth of a point is its w */
+#define SWAP_W_BUFFER 2             /* of SWAP_BUFFERS: the depth of a point is its w */
 
 #include <nitro/vec.h>
 typedef struct { int m[9]; } Mtx33;
@@ -39,7 +37,6 @@ extern void G3d_SetDefaultPolygonAttributes(int lights, int polygonMode, int cul
         int miscFlags);
 extern void G3d_SetAllCullModes(struct G3dModel *model, int cull);       /* for all its materials */
 extern void G3d_SetAllLightMasks(struct G3dModel *model, int lights);
-/* G3d_ResetDrawingState  resets the geometry engine */
 extern void MTX_Identity33_(Mtx33 *matrix);
 extern void NNS_G3dDraw(struct G3dRenderObj *object);
 extern void NNS_G3dGlbLightColor(u32 light, u32 colour);
@@ -56,10 +53,8 @@ extern void NNS_G3dRenderObjInit(struct G3dRenderObj *object, struct G3dModel *m
 
 /* Main loads some files between two frames; the picture of the card is one of them. */
 #include "game/script_load_request.h"
-extern int Script_InitSingleSharedSlot(void);             /* starts that */
-/* Script_ClearSharedObjects  ends it */
+extern int Script_InitSingleSharedSlot(void);  /* starts that; Script_ClearSharedObjects ends it */
 extern int Script_CountFrame(void);             /* once a frame */
-/* Script_ReturnOneStub  does nothing */
 #define SOUND_GOT_IT 0x5f
 #define CARD_TEXTURE 0x10000
 #define CARD_PALETTE 0x1000
@@ -92,6 +87,16 @@ static inline void DrawSignal(void) {
     map[MAP_AT(30, 1)] = tile + 2;
     map[MAP_AT(31, 1)] = tile + 3;
 }
+
+/* The cards of the trade on the touch screen, in pixels: two rows, or the two chosen ones. */
+#define TRADE_CARDS_X 15
+#define TRADE_CARD_STEP 23
+#define TRADE_CARD_WIDTH 20
+#define TRADE_CARD_HEIGHT 26
+#define TRADE_CHOSEN_X 118
+#define TRADE_TOP_THEIRS 37
+#define TRADE_TOP_OWN 106
+#define TRADE_ROW_TOP(player) ((player) != PLAYER_SELF ? TRADE_TOP_THEIRS : TRADE_TOP_OWN)
 
 /* The waves beside the two consoles, on BG3: 4 by 4 tiles, three pictures and the map itself. */
 #define WAVES_LEFT MAP_AT(11, 3)

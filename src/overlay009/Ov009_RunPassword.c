@@ -1,13 +1,7 @@
 #include "game/display_sort.h"
+#include "game/hw_registers.h"
 #include "game/object_model.h"
 #include "game/ov009_core.h"
-
-/*
- * Object3d_Update  updates the 3D objects
- * Object3d_Draw  draws them
- */
-
-#define REG_SWAP_BUFFERS (*(int *)0x04000540)
 
 /* Second step: one frame of the scene. */
 int Ov009_RunPassword(void) {

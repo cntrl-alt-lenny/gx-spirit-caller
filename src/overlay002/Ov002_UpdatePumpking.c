@@ -25,13 +25,12 @@ void Ov002_UpdatePumpking(int standbyPlayer, int skip) {
         for (slot = 0; slot < MONSTER_SLOTS; slot++) {
             if (Ov002_GetSlotCardId(player, slot) == PUMPKING_THE_KING_OF_GHOSTS &&
                     CURSOR_SLOT(cursor).faceUp != 0 &&
-                    (((CURSOR_SLOT(cursor).flags >> 1) | (CURSOR_SLOT(cursor).flags >> 2)) & 1) ==
-                            0) {
+                    SLOT_PENDING(CURSOR_SLOT(cursor).flags) == 0) {
                 if (Ov002_CountFaceUpCards(CASTLE_OF_DARK_ILLUSIONS) != 0) {
-                    enabled = ((CURSOR_SLOT(cursor).flags >> 6) & 1) == 0;
-                    if (enabled && ((CURSOR_SLOT(cursor).flags >> 5) & 1) == 0) {
+                    enabled = ((CURSOR_SLOT(cursor).flags >> SLOT_EFFECTS_DISABLED_BIT) & 1) == 0;
+                    if (enabled && ((CURSOR_SLOT(cursor).flags >> SLOT_EFFECT_MARK_BIT) & 1) == 0) {
                         Ov002_QueueCardActivation(player, slot, COPY(entry->card));
-                        Ov002_QueueSetSlotFlag(player, slot, 5, 1);
+                        Ov002_QueueSetSlotFlag(player, slot, SLOT_EFFECT_MARK_BIT, 1);
                     }
                     if (player == standbyPlayer &&
                             Ov002_GetSlotCounterBelowLimit(player, slot) < 4) {
@@ -43,7 +42,7 @@ void Ov002_UpdatePumpking(int standbyPlayer, int skip) {
                         }
                     }
                 } else {
-                    Ov002_QueueSetSlotFlag(player, slot, 5, 0);
+                    Ov002_QueueSetSlotFlag(player, slot, SLOT_EFFECT_MARK_BIT, 0);
                     Ov002_QueueRemoveSlotEffect(player, slot, PUMPKING_THE_KING_OF_GHOSTS, 1);
                     Ov002_QueueIncrementOrResetSlotCounter(player, slot, 0);
                 }

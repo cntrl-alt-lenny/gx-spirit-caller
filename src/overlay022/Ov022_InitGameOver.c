@@ -50,7 +50,7 @@ int Ov022_InitGameOver(void) {
     REG_BG0CNT = (REG_BG0CNT & BGCNT_KEEP)
         | (BG_256_COLOURS | BG_MAP(30) | BG_TILES(0) | BG_SLOT_PLUS_2);
     REG_DISPCNT = (REG_DISPCNT & ~SPRITE_MAPPING_MASK) | SPRITE_MAPPING_1D_128K;
-    SpriteList_Create(1);
+    SpriteList_Create(ENGINE_MAIN);
     NNS_G2dInitOamManagerModule();
     G2d_ReserveSpriteSlots(&gOv022_GameOver.screens[UPPER].manager, 0, 128, 0);
 
@@ -63,7 +63,7 @@ int Ov022_InitGameOver(void) {
         | (BG_256_COLOURS | BG_MAP(30) | BG_TILES(0) | BG_SLOT_PLUS_2);
     REG_DB_BG1CNT = (REG_DB_BG1CNT & BGCNT_KEEP)
         | (BG_256_COLOURS | BG_MAP(31) | BG_TILES(4) | BG_SLOT_PLUS_2);
-    SpriteList_Create(2);
+    SpriteList_Create(ENGINE_SUB);
     REG_DB_DISPCNT = (REG_DB_DISPCNT & ~SPRITE_MAPPING_MASK) | SPRITE_MAPPING_1D_128K;
     NNS_G2dInitOamManagerModule();
     G2d_ReserveSpriteSlots(&gOv022_GameOver.screens[LOWER].manager, 0, 128, 1);

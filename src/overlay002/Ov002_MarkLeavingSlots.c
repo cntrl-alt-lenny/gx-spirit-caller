@@ -1,5 +1,4 @@
-#include "game/ov002_decision_cards.h"
-#include "game/ov002_effect_cards.h"
+#include "game/card_ids.h"
 #include "game/ov002_areas.h"
 #include "game/ov002_battle.h"
 #include "game/ov002_chain.h"
@@ -62,7 +61,6 @@ void Ov002_MarkLeavingSlots(int player, int slot, int flags, int sourceId, int o
     case TOON_WORLD:
         if (!(flags & 8) && destroying) {
             for (i = 0; i < 2; i++) {
-                /* row steps by one slot: +0x38 face up, +0x40 flags */
                 char *row = (char *)&DUEL + PLAYER_OFFSET(i);
                 for (j = 0; j < MONSTER_SLOTS; j++, row += sizeof(Ov002Slot)) {
                     u32 slotFlags = CURSOR_SLOT(row).flags;

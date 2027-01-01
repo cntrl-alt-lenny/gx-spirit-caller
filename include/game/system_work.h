@@ -102,14 +102,21 @@ typedef struct SavedSystem {
 
 enum { SHIP_POINTS_DUE = 15 };
 
-/* StoryRequest.flags. The paired travel scripts have separate _0 and _1 files. */
+/* StoryRequest.flags: what the duelist gives or tells after a duel, what a meeting is, and where the
+ * player is sent. The paired travel scripts have separate _0 and _1 files. */
 enum {
-    STORY_GIVE_CARD = 0x10,
+    STORY_GIVE_CLOSET_ITEM = 0x2, STORY_REVEAL_PLACE = 0x4, STORY_GIVE_RECIPE = 0x8,
+    STORY_GIVE_CARD = 0x10, STORY_GIVE_SPIRIT = 0x20,
     STORY_TALK_ONLY = 0x80,         /* a meeting without a duel */
-    STORY_SHADOW_DUEL = 0x200,
+    STORY_DUEL = 0x100, STORY_SHADOW_DUEL = 0x200,
     STORY_GO_HOME = 0x2000, STORY_GO_SCHOOL = 0x4000, STORY_GO_SCHOOL_R = 0x8000,
     STORY_GO_TEST = 0x10000, STORY_GO_TEST_R = 0x20000
 };
+/* StoryRequest.flags18, above the card or the pack. The unknown one is set by StoryEvent_Prepare
+ * when it finds neither a chapter script nor that the day is over; nothing reads it. */
+#define STORY_UNK_1000000 0x1000000
+#define STORY_CHAPTER_SCRIPT_STARTED 0x2000000
+/* SavedSystem.scriptStep */
 enum { STORY_READY, STORY_CHECK_DUEL, STORY_AFTER_DUEL, STORY_TEST_NEXT, STORY_TRAVEL_NEXT };
 
 /* Where the player is or what comes next, set by the scenes with StoryEvent_SetTrigger (the end of
@@ -144,7 +151,7 @@ enum {
 #define PLACE_BIT_SECOND_SHIP 0x4000
 /* SavedSystem.place: an event marked on the map, a building of the map, or below a room of the
  * Academy. */
-#define MAP_EVENT_PLACE 0x65
+#define MAP_EVENT_PLACE 101
 #define PLACE_ON_MAP(building) (MAP_EVENT_PLACE + (building))
 /* The rooms of the Academy that the story opens and closes; they follow FIRST_ACADEMY_PLACE. */
 enum {

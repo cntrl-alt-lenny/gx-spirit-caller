@@ -1,4 +1,5 @@
 #include "game/alarm_ops.h"
+#include "game/hw_registers.h"
 #include "game/system_start.h"
 #include "game/tick_count.h"
 
@@ -18,8 +19,7 @@ void OS_InitTick(void) {
         gOSi_IsTickInitialised = 1;
         Os_ReserveTimer(0);
         gOsTickOverflows = 0;
-        setup_timer((volatile unsigned short *)0x04000102,
-                    (volatile unsigned short *)0x04000100);
+        setup_timer(&REG_TM0CNT_H, &REG_TM0CNT_L);
         OS_SetIrqFunction(8, OSi_CountUpTick);
         OS_EnableIrqMask(8);
         gOsTickResetPending = 0;

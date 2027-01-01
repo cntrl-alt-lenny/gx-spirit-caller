@@ -31,7 +31,7 @@ void Ov002_CommandChangePosition(void) {
             return;
         }
         if (noSource != 0 && toggleFace != 0) {
-            Ov002_WriteSlotFlag(player, slot, 2, 1);
+            Ov002_WriteSlotFlag(player, slot, SLOT_SUMMON_PENDING_BIT, 1);
         }
         {
             int faceUp = toggleFace ^ entry->faceUp;
@@ -70,7 +70,7 @@ void Ov002_CommandChangePosition(void) {
         }
         if (toggleFace != 0) {
             Ov002_WriteSlotFlag(player, slot, 0x13, entry->faceUp);
-            SLOT(player, slot).flags |= 0x100;
+            SLOT(player, slot).flags |= 1 << SLOT_WAS_FACE_UP_BIT;
         }
         Ov002_StartScreenCommand(SCREEN_INVALIDATE_CARD_INFO, 0, 0, 0);
         COMMAND_QUEUE.active = 0;

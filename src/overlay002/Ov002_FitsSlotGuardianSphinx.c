@@ -1,19 +1,18 @@
-/* Ov002_FitsSlotGuardianSphinx: opponent + idx guards, reject if Ov002_IsSlotUnaffectedByEffect
- * holds, else report whether the slot's card.id is set. */
 #include "game/ov002_duel.h"
 #include "game/ov002_effect.h"
 
-int Ov002_FitsSlotGuardianSphinx(Ov002Effect *effect, int player, int idx) {
-    Ov002Slot *sr;
+/* An opposing monster that is not immune to the effect. */
+int Ov002_FitsSlotGuardianSphinx(Ov002Effect *effect, int player, int slot) {
+    Ov002Slot *target;
     if (player == effect->player) {
         return 0;
     }
-    if (idx >= 5) {
+    if (slot >= 5) {
         return 0;
     }
-    if (Ov002_IsSlotUnaffectedByEffect(effect, player, idx) != 0) {
+    if (Ov002_IsSlotUnaffectedByEffect(effect, player, slot) != 0) {
         return 0;
     }
-    sr = &gOv002_Duel.players[player & 1].slots[idx];
-    return sr->card.id != 0;
+    target = &gOv002_Duel.players[player & 1].slots[slot];
+    return target->card.id != 0;
 }

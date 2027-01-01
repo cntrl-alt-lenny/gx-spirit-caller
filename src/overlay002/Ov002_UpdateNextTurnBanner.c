@@ -1,3 +1,4 @@
+#include "game/hw_registers.h"
 #include "game/ov002_backgrounds.h"
 #include "game/ov002_transform.h"
 #include "game/save.h"
@@ -19,42 +20,42 @@ void Ov002_UpdateNextTurnBanner(Ov002Banner *banner) {
     x = mode % 2 ? -12 : 12;
     y = mode / 2 ? 72 : 88;
     ++banner->step;
-    bits = ((*(volatile u32 *)0x04001000 & 0x1f00) >> 8) & ~12;
+    bits = ((REG_DB_DISPCNT & 0x1f00) >> 8) & ~12;
     if (banner->step < 8) {
         int scale = ((8 - banner->step) << 12) / 8;
         MTX_SetScale22_((int *)&bg2Matrix, 0x1000, 0x1000);
         MTX_SetScale22_((int *)&bg3Matrix, 0x1000 + scale, 0x1000 + scale);
-        G2x_SetBlendAlpha_((volatile unsigned short *)0x04001050, 8, 63, banner->step * 2, 16 - banner->step * 2);
-        *(volatile u32 *)0x04001000 = (*(volatile u32 *)0x04001000 & ~0x1f00) | ((bits | 8) << 8);
+        G2x_SetBlendAlpha_(&REG_DB_BLDCNT, 8, 63, banner->step * 2, 16 - banner->step * 2);
+        REG_DB_DISPCNT = (REG_DB_DISPCNT & ~0x1f00) | ((bits | 8) << 8);
     } else if (banner->step < 16) {
         MTX_SetScale22_((int *)&bg2Matrix, 0x1000, 0x1000);
         MTX_SetScale22_((int *)&bg3Matrix, 0x1000, 0x1000);
-        *(volatile u16 *)0x04001050 = 0;
-        *(volatile u32 *)0x04001000 = (*(volatile u32 *)0x04001000 & ~0x1f00) | ((bits | 8) << 8);
+        REG_DB_BLDCNT = 0;
+        REG_DB_DISPCNT = (REG_DB_DISPCNT & ~0x1f00) | ((bits | 8) << 8);
     } else if (banner->step < 32) {
         int elapsed;
         MTX_SetScale22_((int *)&bg2Matrix, 0x1000, 0x1000);
         MTX_SetScale22_((int *)&bg3Matrix, 0x1000, 0x1000);
         elapsed = banner->step - 16;
-        G2x_SetBlendAlpha_((volatile unsigned short *)0x04001050, 4, 63, elapsed, 16 - elapsed);
-        *(volatile u32 *)0x04001000 = (*(volatile u32 *)0x04001000 & ~0x1f00) | ((bits | 12) << 8);
+        G2x_SetBlendAlpha_(&REG_DB_BLDCNT, 4, 63, elapsed, 16 - elapsed);
+        REG_DB_DISPCNT = (REG_DB_DISPCNT & ~0x1f00) | ((bits | 12) << 8);
     } else if (banner->step < 40) {
         MTX_SetScale22_((int *)&bg2Matrix, 0x1000, 0x1000);
         MTX_SetScale22_((int *)&bg3Matrix, 0x1000, 0x1000);
-        *(volatile u16 *)0x04001050 = 0;
-        *(volatile u32 *)0x04001000 = (*(volatile u32 *)0x04001000 & ~0x1f00) | ((bits | 4) << 8);
+        REG_DB_BLDCNT = 0;
+        REG_DB_DISPCNT = (REG_DB_DISPCNT & ~0x1f00) | ((bits | 4) << 8);
     } else if (banner->step < 48) {
         int scale = ((banner->step - 40) << 12) / 8;
         int left;
         MTX_SetScale22_((int *)&bg2Matrix, 0x1000 + scale, 0x1000 + scale);
         MTX_SetScale22_((int *)&bg3Matrix, 0x1000, 0x1000);
         left = 16 - (banner->step - 40) * 2;
-        G2x_SetBlendAlpha_((volatile unsigned short *)0x04001050, 4, 63, left, 16 - left);
-        *(volatile u32 *)0x04001000 = (*(volatile u32 *)0x04001000 & ~0x1f00) | ((bits | 4) << 8);
+        G2x_SetBlendAlpha_(&REG_DB_BLDCNT, 4, 63, left, 16 - left);
+        REG_DB_DISPCNT = (REG_DB_DISPCNT & ~0x1f00) | ((bits | 4) << 8);
     } else {
         MTX_SetScale22_((int *)&bg2Matrix, 0x1000, 0x1000);
         MTX_SetScale22_((int *)&bg3Matrix, 0x1000, 0x1000);
-        *(volatile u32 *)0x04001000 = (*(volatile u32 *)0x04001000 & ~0x1f00) | (bits << 8);
+        REG_DB_DISPCNT = (REG_DB_DISPCNT & ~0x1f00) | (bits << 8);
         banner->mode = BANNER_NONE;
     }
     G2x_SetBGyAffine_((u32)gOv002_SubBg2Transform, &bg2Matrix, 128, 16, -x, -y);

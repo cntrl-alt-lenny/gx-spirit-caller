@@ -28,8 +28,8 @@ void Ov002_InitDuelEffects(Ov002Animation *effects) {
     effects->cutIn = 0;
     effects->supports = 0;
     effects->tick = 0;
-    display = (*(volatile u32 *)0x04000000 & 0x1f00) >> 8;
-    *(volatile u32 *)0x04000000 = (*(volatile u32 *)0x04000000 & ~0x1f00) | ((display | 1) << 8);
+    display = (REG_DISPCNT & 0x1f00) >> 8;
+    REG_DISPCNT = (REG_DISPCNT & ~0x1f00) | ((display | 1) << 8);
     effects->main = Script_Open(gDuelEffectsMainScript.words);
     Script_Start(effects->main);
     effects->sub = Script_Open(gDuelEffectSubScript.words);

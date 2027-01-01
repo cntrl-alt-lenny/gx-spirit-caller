@@ -5,7 +5,7 @@
 typedef unsigned short u16;
 
 int Ov002_CanActivateMagicalArmShield(Ov002Effect *self) {
-    if (self->event != 0x12) {
+    if (self->event != EVENT_ATTACK) {
         return 0;
     }
     if (self->value == 0) {

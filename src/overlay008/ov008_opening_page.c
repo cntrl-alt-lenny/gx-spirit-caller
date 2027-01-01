@@ -6,6 +6,14 @@
 
 OpeningPage gOv008_OpeningPage = {0};
 
+/* Where the packs and their cards are, in pixels. */
+#define PACKS_TOP 21
+#define PACKS_HEIGHT 138            /* shared by up to three rows */
+#define PACK_X 38
+#define CARD_STEP 26
+
+#define NO_SIGN 4                   /* instead of an ANIMATION_... for the rarity */
+
 /* Deals the cards of a copy and loads their pictures: for the script, unless no script runs any
  * more, and for the page if its row is near the screen. */
 void Ov008_OpenPack(int number) {
@@ -62,7 +70,7 @@ void Ov008_UpdateInfoForCard(void) {
     gOv008_OpeningPage.nextPage = 0;
 }
 
-/* The cursor around a pack or a card. Up to three rows share 138 pixels. */
+/* The cursor around a pack or a card. */
 void Ov008_DrawOpeningCursor(int row) {
     u32 rows = gOv008_OpeningPage.count;
     int half;
@@ -72,14 +80,14 @@ void Ov008_DrawOpeningCursor(int row) {
     if (rows > OPENING_ROWS) {
         rows = OPENING_ROWS;
     }
-    half = 138 / (int)(rows * 2);
-    y = 21;
+    half = PACKS_HEIGHT / (int)(rows * 2);
+    y = PACKS_TOP;
     card = gOv008_OpeningPage.card;
     y += row * (half * 2);
     if (card == 0) {
-        Ov008_DrawSmallPackCursor(36, y + half - 22);
+        Ov008_DrawSmallPackCursor(PACK_X - 2, y + half - 22);
     } else {
-        Ov008_DrawCardCursor((card - 1) * 26 + 71, y + half - 14);
+        Ov008_DrawCardCursor((card - 1) * CARD_STEP + 71, y + half - 14);
     }
 }
 
@@ -105,7 +113,7 @@ void Ov008_DrawCards(int packX, int packY, int number) {
         sprite.attr01 = ATTR01_32X32 | ATTR01_256_COLOURS | (u8)y | ATTR01_X(x + 3);
         sprite.attr2 = ((slot << 3) + TILE_CARDS) | ATTR2_PRIORITY(1) | ATTR2_PALETTE(1);
         COPY_SPRITE(&sprite);
-        sign = Card_GetRarity(card);
+        sign = Card_GetRarity(card);        /* counts the other way than RARITY_... */
         if (sign > 0) {
             switch (sign) {
             case 4:
@@ -119,10 +127,10 @@ void Ov008_DrawCards(int packX, int packY, int number) {
                 sign = ANIMATION_ULTRA_RARE;
                 break;
             default:
-                sign = 4;
+                sign = NO_SIGN;
                 break;
             }
-            if (sign < 4) {
+            if (sign < NO_SIGN) {
                 Ov008_AddSprites(x + 9, y + 3, SPRITES_RARITY, sign, 0, RARITY_PICTURE,
                     RARITY_COLOURS, 1);
             }
@@ -140,7 +148,7 @@ void Ov008_DrawCards(int packX, int packY, int number) {
                 }
             }
         }
-        x += 26;
+        x += CARD_STEP;
         i++;
     } while (i < CARDS_IN_PACK);
 }
@@ -150,14 +158,14 @@ void Ov008_DrawCards(int packX, int packY, int number) {
 void Ov008_DrawBoughtPacks(void) {
     u32 rows = gOv008_OpeningPage.count;
     int i;
-    int top = 21;
+    int top = PACKS_TOP;
     int half;
     Sprite sprite;
 
     if (rows > OPENING_ROWS) {
         rows = OPENING_ROWS;
     }
-    half = 138 / (int)(rows * 2);
+    half = PACKS_HEIGHT / (int)(rows * 2);
     for (i = 0; i < (int)rows; i++) {
         int slot = gOv008_OpeningPage.first % OPENING_SLOTS + i;
         int picture;
@@ -169,15 +177,15 @@ void Ov008_DrawBoughtPacks(void) {
         }
         picture = slot * 12;
         packY = y - 20;
-        sprite.attr01 = ATTR01_32X32 | ATTR01_256_COLOURS | ATTR01_X(38) | (u8)packY;
+        sprite.attr01 = ATTR01_32X32 | ATTR01_256_COLOURS | ATTR01_X(PACK_X) | (u8)packY;
         sprite.attr2 = (picture + TILE_SMALL_PACKS) | ATTR2_PRIORITY(1);
         COPY_SPRITE(&sprite);
         sprite.attr2 = (picture + TILE_SMALL_PACKS + 8) | ATTR2_PRIORITY(1);
-        sprite.attr01 = ATTR01_32X16 | ATTR01_256_COLOURS | ATTR01_X(38) | (u8)(y + 12);
+        sprite.attr01 = ATTR01_32X16 | ATTR01_256_COLOURS | ATTR01_X(PACK_X) | (u8)(y + 12);
         COPY_SPRITE(&sprite);
         if (Touch_IsHeld() && gOv008_OpeningPage.timer == 0
                 && gOv008_OpeningPage.openingAll == 0) {
-            if (Ov008_IsTouched(38, packY, 58, y + 20)) {
+            if (Ov008_IsTouched(PACK_X, packY, PACK_X + 20, y + 20)) {
                 int oldRow = gOv008_OpeningPage.row;
                 int oldCard = gOv008_OpeningPage.card;
 
@@ -196,7 +204,7 @@ void Ov008_DrawBoughtPacks(void) {
             }
         }
         if (IS_OPENED(gOv008_OpeningPage.first + i)) {
-            Ov008_DrawCards(38, packY, gOv008_OpeningPage.first + i);
+            Ov008_DrawCards(PACK_X, packY, gOv008_OpeningPage.first + i);
         }
         top += half * 2;
     }

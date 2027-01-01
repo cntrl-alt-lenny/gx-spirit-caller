@@ -6,11 +6,6 @@
 #include "game/ov002_piles.h"
 #include "game/ov002_queue.h"
 
-/*
- * Ov002_GetSpellImmunityMask  Spell immunity mask.
- * Ov002_SendDeckTopToGrave  From the top of the deck.
- */
-
 #define IGNORE_OPPOSING_SPELLS 0x2
 #define TOLL_COST 500
 

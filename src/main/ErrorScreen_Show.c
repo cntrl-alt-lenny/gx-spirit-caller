@@ -51,8 +51,8 @@ void ErrorScreen_Show(int error) {
     REG_DB_BG1CNT = (REG_DB_BG1CNT & BGCNT_KEEP) | BG_TILES(1);
     REG_BLDCNT = 0;
     REG_DB_BLDCNT = 0;
-    GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, 0);
-    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, 0);
+    GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, 0);
+    GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, 0);
     GX_DispOn();
     REG_DB_DISPCNT |= DISPLAY_ON;
     Text_InitArea(&gTextState, 29, 24);

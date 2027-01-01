@@ -7,10 +7,10 @@ void Ov004_RunWarpThread(void *unused) {
 
     gOv004_WarpResult = result;
     Ov004_LeaveWarpNetwork();
-    if (result == 1) {
-        gOv004_WarpStep = 6;
+    if (result == WARP_OK) {
+        gOv004_WarpStep = WARP_STEP_DONE;
     } else {
-        gOv004_WarpStep = 7;
+        gOv004_WarpStep = WARP_STEP_ENDED;
     }
     gOv004_WarpDeadline = -1;
     Ov004_ReportWarpStatus();

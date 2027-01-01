@@ -35,7 +35,12 @@ typedef struct {
     short priority, order;
     int button;                     /* -1 for the small cards */
 } CardListIcon;                     /* 0xc bytes */
-#define LIST_ICONS 25
+enum {                              /* which sprite of the table */
+    LIST_ICON_SORT,                 /* then one for each filter */
+    LIST_ICON_FIRST_SHADOW = 8,     /* of the same icons */
+    LIST_ICON_FIRST_COPY = 16,      /* the small cards */
+    LIST_ICONS = 25
+};
 extern CardListIcon gOv006_ListIconsDeckEdit[LIST_ICONS], gOv006_ListIconsTradeList[LIST_ICONS];
 extern CardListIcon gOv006_ListIconsOther[LIST_ICONS];
 extern int gOv006_FramePictures[10];        /* the small card for each FRAME_... */
@@ -46,8 +51,10 @@ typedef struct {
     int menu;
     int button;
 } PopupPlace;                       /* 0xc bytes */
-extern PopupPlace gOv006_PopupPlacesDeckEdit[9], gOv006_PopupPlacesTradeList[9];
-extern PopupPlace gOv006_PopupPlacesOther[2];
+enum { MENU_PLACES = 9, MENU_PLACES_OTHER = 2 };
+extern PopupPlace gOv006_PopupPlacesDeckEdit[MENU_PLACES];
+extern PopupPlace gOv006_PopupPlacesTradeList[MENU_PLACES];
+extern PopupPlace gOv006_PopupPlacesOther[MENU_PLACES_OTHER];
 
 /* The file names of the icons, from attribute, type and icon 1. */
 extern const char *const gOv006_AttributeIconNames[], *const gOv006_TypeIconNames[];

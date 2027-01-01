@@ -1,6 +1,7 @@
 #include "ov004_wifi.h"
 #include <nitro/os_irq.h>
 
+/* RECEIVER_... of the console with this number. */
 int Ov004_GetMbChildState(int idx) {
     DownloadProgress local;
     int irq = OS_DisableIrq();
@@ -9,21 +10,21 @@ int Ov004_GetMbChildState(int idx) {
 
     if (!(s->connected & mask)) {
         OS_RestoreIrq(irq);
-        return 0;
+        return RECEIVER_NONE;
     }
     MI_CpuCopyBytes(s, &local, sizeof(local));
     OS_RestoreIrq(irq);
     if (local.requesting & mask) {
-        return 2;
+        return RECEIVER_REQUESTING;
     }
     if (local.accepted & mask) {
-        return 3;
+        return RECEIVER_ACCEPTED;
     }
     if (local.downloading & mask) {
-        return 4;
+        return RECEIVER_DOWNLOADING;
     }
     if (local.readyToStart & mask) {
-        return 5;
+        return RECEIVER_READY;
     }
-    return (local.started & mask) ? 6 : 1;
+    return (local.started & mask) ? RECEIVER_STARTED : RECEIVER_CONNECTED;
 }

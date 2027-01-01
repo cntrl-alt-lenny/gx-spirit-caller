@@ -12,7 +12,7 @@ int Ov006_UpdateListCursors(ListPage *page) {
     int x;
     int y;
 
-    cursor = Script_FindObject(page->script, OBJECT_SPRITE, 0);
+    cursor = Script_FindObject(page->script, OBJECT_SPRITE, LIST_SPRITE_BUTTON_CURSOR);
     flags = 0x8c9;
     if (!IsPopupOpen(popup) && !IsDialogOpen(dialog) && page->cursorOnList == 0) {
         flags |= 0x20;
@@ -35,7 +35,7 @@ int Ov006_UpdateListCursors(ListPage *page) {
     ScriptObject_SetValue(cursor, VALUE_ORDER, 0);
     ScriptObject_SetValue(cursor, VALUE_SPRITE, place->cursor);
     ScriptObject_SetValue(cursor, VALUE_FLAGS, flags);
-    cursor = Script_FindObject(page->script, OBJECT_SPRITE, 1);
+    cursor = Script_FindObject(page->script, OBJECT_SPRITE, LIST_SPRITE_CARD_CURSOR);
     rows = page->list == LIST_RELATED ? RELATED_ROWS : LIST_ROWS;
     y = view->row;
     if (y >= 0 && y < rows) {
@@ -47,11 +47,11 @@ int Ov006_UpdateListCursors(ListPage *page) {
         flags = 0;
     }
     if (page->list == LIST_RELATED) {
-        x = view->column * 23 + 14;
-        y = y * 32 + 86;
+        x = view->column * LIST_CARD_STEP + 14;
+        y = y * LIST_ROW_STEP + 86;
     } else {
-        x = view->column * 23 + 14;
-        y = y * 32 + 54;
+        x = view->column * LIST_CARD_STEP + 14;
+        y = y * LIST_ROW_STEP + 54;
     }
     ScriptObject_SetValue(cursor, VALUE_X, x);
     ScriptObject_SetValue(cursor, VALUE_Y, y);

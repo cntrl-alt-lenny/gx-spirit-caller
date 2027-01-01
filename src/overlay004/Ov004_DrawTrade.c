@@ -1,8 +1,6 @@
 #include "game/ov004_trade_transforms.h"
 #include "ov004_card.h"
 
-#define TOP_THEIRS 37
-#define TOP_OWN 106
 #define IS_BLINK_ON(frames) (((frames) & ~0x1b) != 0)
 
 /* Two rows of cards; when both have chosen, only the two cards, which change places. */
@@ -21,10 +19,12 @@ void Ov004_DrawTrade(void) {
         for (player = 0, first = 0; player < PLAYERS; player++, first += TRADE_CARDS) {
             int *count;
 
-            y = player ? TOP_THEIRS : TOP_OWN;
+            y = TRADE_ROW_TOP(player);
             count = (int *)scene + (u32)player + SCENE_WORD(cardCount);
             attr01 = (u8)(y - 3) | ATTR01_32X32 | ATTR01_256_COLOURS;
-            for (i = 0, x = 9, slotX = 15; i < TRADE_CARDS; x += 23, slotX += 23, i++) {
+            /* The picture is 20 pixels wide in the middle of a sprite of 32. */
+            for (i = 0, x = TRADE_CARDS_X - 6, slotX = TRADE_CARDS_X; i < TRADE_CARDS;
+                 x += TRADE_CARD_STEP, slotX += TRADE_CARD_STEP, i++) {
                 if (i < *count) {
                     card.attr01 = attr01 | ATTR01_X(x);
                     card.attr2 = (((i + first) * 0x400 + TRADE_CARD_PICTURES) / 128) |
@@ -37,7 +37,8 @@ void Ov004_DrawTrade(void) {
             if (*count != 0 && scene->hasSelected[1 - player] != 0 &&
                 IS_BLINK_ON(scene->hasSelected[1 - player])) {
                 Ov004_DrawSprite(&scene->sprites, ENGINE_SUB,
-                                 scene->selectedCard[player] * 23 + 15, y + 2, 0, 4);
+                                 scene->selectedCard[player] * TRADE_CARD_STEP + TRADE_CARDS_X,
+                                 y + 2, 0, 4);
             }
             if (scene->hasSelected[player] != 0) {
                 Ov004_DrawSprite(&scene->sprites, ENGINE_SUB, player ? 90 : 143,
@@ -47,7 +48,8 @@ void Ov004_DrawTrade(void) {
         if (scene->isCursorHidden == 0) {
             switch (scene->cursorRow) {
             case TRADE_ROW_THEIRS:
-                Ov004_DrawTradeCursor(scene->cursorColumn * 23 + 15, TOP_THEIRS, 20, 26);
+                Ov004_DrawTradeCursor(scene->cursorColumn * TRADE_CARD_STEP + TRADE_CARDS_X,
+                                      TRADE_TOP_THEIRS, TRADE_CARD_WIDTH, TRADE_CARD_HEIGHT);
                 if (scene->cursorColumn < scene->cardCount[PLAYER_OPPONENT]) {
                     Ov004_ShowCard(scene->cards[PLAYER_OPPONENT][scene->cursorColumn]);
                 } else {
@@ -55,7 +57,8 @@ void Ov004_DrawTrade(void) {
                 }
                 break;
             case TRADE_ROW_OWN:
-                Ov004_DrawTradeCursor(scene->cursorColumn * 23 + 15, TOP_OWN, 20, 26);
+                Ov004_DrawTradeCursor(scene->cursorColumn * TRADE_CARD_STEP + TRADE_CARDS_X,
+                                      TRADE_TOP_OWN, TRADE_CARD_WIDTH, TRADE_CARD_HEIGHT);
                 if (scene->cursorColumn < scene->cardCount[PLAYER_SELF]) {
                     Ov004_ShowCard(scene->cards[PLAYER_SELF][scene->cursorColumn]);
                 } else {
@@ -98,14 +101,15 @@ void Ov004_DrawTrade(void) {
             int down;
 
             down = player ? frames : TRADE_FRAMES - frames;
-            y = ((TRADE_FRAMES - down) * TOP_THEIRS + down * TOP_OWN) / TRADE_FRAMES;
+            y = ((TRADE_FRAMES - down) * TRADE_TOP_THEIRS + down * TRADE_TOP_OWN) / TRADE_FRAMES;
             selected = (int *)scene + (u32)player + SCENE_WORD(selectedCard);
             width = (first + scene->selectedCard[(u32)player]) * 0x400 + TRADE_CARD_PICTURES;
-            chosenCard.attr01 = (u8)(y - 3) | ATTR01_32X32 | ATTR01_256_COLOURS | ATTR01_X(112);
+            chosenCard.attr01 = (u8)(y - 3) | ATTR01_32X32 | ATTR01_256_COLOURS |
+                                ATTR01_X(TRADE_CHOSEN_X - 6);
             chosenCard.attr2 = width / 128 | ATTR2_PALETTE(2) | ATTR2_PRIORITY(2);
             MIi_CpuCopy16(&chosenCard, SpriteList_Add(ENGINE_SUB, 0), SPRITE_SIZE);
             if (scene->isCursorHidden == 0 && scene->cursorRow == (player == PLAYER_SELF)) {
-                Ov004_DrawTradeCursor(118, y, 20, 26);
+                Ov004_DrawTradeCursor(TRADE_CHOSEN_X, y, TRADE_CARD_WIDTH, TRADE_CARD_HEIGHT);
                 if (frames == 0) {
                     Ov004_ShowCard(((ConnectScene *)cards)->cards[0][*selected]);
                 }

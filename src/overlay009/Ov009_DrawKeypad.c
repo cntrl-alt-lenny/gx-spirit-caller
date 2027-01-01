@@ -17,7 +17,7 @@ enum {
 #define CURSOR_LARGE_RIGHT 0x101f
 
 static inline void drawCell(Keypad *keypad, int cell, int *place, int list, int priority) {
-    SpriteList_AddCell(2, CELL(keypad, cell), place, 0, 0, 0, list, priority, 0x2200, 0,
+    SpriteList_AddCell(ENGINE_SUB, CELL(keypad, cell), place, 0, 0, 0, list, priority, 0x2200, 0,
         0, 0);
 }
 
@@ -39,6 +39,8 @@ int Ov009_DrawKeypad(Keypad *keypad) {
     int buttonX, buttonY;
 
     if (keypad->step == STEP_TYPE && Touch_IsHeldRaw() == 0) {
+        /* Ov009_GetKeyCode gives no key while besideKeys is set, but the cursor stays on the last
+         * one. */
         if (keypad->besideKeys != 0) {
             keypad->besideKeys = 0;
             if ((Ov009_GetKeyCode(keypad) & 15) != (KEY_CODE_EMPTY & 15)) {
@@ -66,29 +68,29 @@ int Ov009_DrawKeypad(Keypad *keypad) {
         if (keypad->column > 0) {
             sprite.attr01 = ATTR01_X(buttonX - 4) | (ATTR01_Y(buttonY - 4) | ATTR01_64X64);
             sprite.attr2 = CURSOR_KEY;
-            MIi_CpuCopy16(&sprite, SpriteList_Add(2, 0), 6);
+            MIi_CpuCopy16(&sprite, SpriteList_Add(ENGINE_SUB, 0), SPRITE_SIZE);
         } else if (keypad->row <= 1) {
             /* The large button: its cursor has four parts. */
             sprite.attr01 = ATTR01_X(buttonX - 4)
                 | (ATTR01_Y(buttonY - 4) | ATTR01_64X32);
             sprite.attr2 = CURSOR_LARGE;
-            MIi_CpuCopy16(&sprite, SpriteList_Add(2, 0), 6);
+            MIi_CpuCopy16(&sprite, SpriteList_Add(ENGINE_SUB, 0), SPRITE_SIZE);
             sprite.attr01 = ATTR01_X(place[0]) | ATTR01_Y(place[1] + 30);
             sprite.attr2 = CURSOR_LARGE_LEFT;
-            MIi_CpuCopy16(&sprite, SpriteList_Add(2, 0), 6);
+            MIi_CpuCopy16(&sprite, SpriteList_Add(ENGINE_SUB, 0), SPRITE_SIZE);
             sprite.attr01 = ATTR01_X(place[0] + 32)
                 | (ATTR01_Y(place[1] + 30) | ATTR01_32X8);
             sprite.attr2 = CURSOR_LARGE_RIGHT;
-            MIi_CpuCopy16(&sprite, SpriteList_Add(2, 0), 6);
+            MIi_CpuCopy16(&sprite, SpriteList_Add(ENGINE_SUB, 0), SPRITE_SIZE);
             sprite.attr01 = ATTR01_X(place[0])
                 | (ATTR01_Y(place[1] + 38) | ATTR01_64X32);
             sprite.attr01 |= ATTR01_FLIP_Y;
             sprite.attr2 = CURSOR_LARGE;
-            MIi_CpuCopy16(&sprite, SpriteList_Add(2, 0), 6);
+            MIi_CpuCopy16(&sprite, SpriteList_Add(ENGINE_SUB, 0), SPRITE_SIZE);
         } else {
             sprite.attr01 = ATTR01_X(buttonX - 4) | (ATTR01_Y(buttonY - 4) | ATTR01_64X64);
             sprite.attr2 = CURSOR_LARGE;
-            MIi_CpuCopy16(&sprite, SpriteList_Add(2, 0), 6);
+            MIi_CpuCopy16(&sprite, SpriteList_Add(ENGINE_SUB, 0), SPRITE_SIZE);
         }
         Ov009_PulseColours(keypad, DB_OBJ_PALETTE(1) + 11, colours.colours, 5, 0x00600100);
     }
@@ -142,13 +144,13 @@ int Ov009_DrawKeypad(Keypad *keypad) {
     x = 228;
     sprite.attr01 = ATTR01_X(x) | (ATTR01_16X16 | ATTR01_Y(2));
     sprite.attr2 = TILE_DP;
-    MIi_CpuCopy16(&sprite, SpriteList_Add(2, 0), 6);
+    MIi_CpuCopy16(&sprite, SpriteList_Add(ENGINE_SUB, 0), SPRITE_SIZE);
     money = gSave.points;
     x -= 14;
     do {
         sprite.attr01 = ATTR01_X(x) | (ATTR01_16X16 | ATTR01_Y(2));
         sprite.attr2 = (money % 10) | TILE_NUMBER;
-        MIi_CpuCopy16(&sprite, SpriteList_Add(2, 0), 6);
+        MIi_CpuCopy16(&sprite, SpriteList_Add(ENGINE_SUB, 0), SPRITE_SIZE);
         money /= 10;
         x -= 11;
     } while (money > 0);

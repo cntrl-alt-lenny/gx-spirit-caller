@@ -1,20 +1,18 @@
 #include "game/dma.h"
+#include "game/hw_registers.h"
 #include <nitro/os_irq.h>
-
-/* Three words for each channel: source, destination, control. */
-#define DMA_REGISTERS 0x040000b0
 
 /* Waits until the channel has ended its copy. */
 void MI_WaitDma(int channel) {
     int irq = OS_DisableIrq();
-    volatile unsigned int *control = (volatile unsigned int *)DMA_REGISTERS + (channel * 3 + 2);
+    volatile unsigned int *control = (volatile unsigned int *)REG_ADDR_DMA0SAD + (channel * 3 + 2);
 
     while (*control & DMA_ENABLE) {
     }
     if (channel == 0) {
         /* channel 0 also copies one halfword from address 0 to address 0 */
         volatile unsigned int *registers =
-            (volatile unsigned int *)(DMA_REGISTERS + channel * 12);
+            (volatile unsigned int *)(REG_ADDR_DMA0SAD + channel * 12);
 
         registers[0] = 0;
         registers[1] = 0;

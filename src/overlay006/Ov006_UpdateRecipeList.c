@@ -1,5 +1,7 @@
 #include "game/ov006_core.h"
 
+#define CLOSING_FRAMES 50           /* for which the changed list stays */
+
 /* Returns 1 when the list ends: with leaves for the whole page, else the menu comes back. */
 int Ov006_UpdateRecipeList(RecipePage *page) {
     ScrollBar *scrollBar;
@@ -24,7 +26,7 @@ int Ov006_UpdateRecipeList(RecipePage *page) {
             }
         }
     } else if (page->isClosing) {
-        if (++page->closingFrame >= 50) {
+        if (++page->closingFrame >= CLOSING_FRAMES) {
             return 1;
         }
     } else if (IsDialogOpen(dialog)) {
@@ -168,6 +170,7 @@ int Ov006_UpdateRecipeList(RecipePage *page) {
                 place->row = touched.a;
                 break;
             }
+        /* The same with the keys: A chooses, B goes back, X shows, L and R change the tab. */
         } else if (keys & KEY_A) {
             if (Ov006_ChooseRecipe(page)) {
                 Ov006_RestoreDeck(store);

@@ -5,8 +5,6 @@
 #include "game/ov002_summon.h"
 #include "game/ov002_summon_rules.h"
 
-/* Ov002_PassesRevivalMarkCheck  0 if Special-Summon-only and not marked */
-
 /* The opponent draws two cards. Then the chosen monster is summoned from the Graveyard if it is
  * still there and the player can summon it. */
 int Ov002_ResolveLevelModulation(Ov002Effect *effect) {

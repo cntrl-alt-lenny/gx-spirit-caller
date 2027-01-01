@@ -6,8 +6,6 @@
 #include "game/ov002_slot_effects.h"
 #include "game/ov002_summon_rules.h"
 
-/* Ov002_CanSpecialSummonCard  whether the player may summon the card */
-
 extern int Card_GetAttackOrUnknown(int id);
 
 /* Monsters in the deck with at most maxAttack ATK that may be summoned and are not marked with the

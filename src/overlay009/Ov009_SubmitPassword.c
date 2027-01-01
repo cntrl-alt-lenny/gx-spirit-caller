@@ -1,8 +1,6 @@
 #include "game/card_properties.h"
 #include "game/ov009_core.h"
 
-/* Card_FindByPassword  the card in /bin/CARD_Pass.bin, or -1 */
-
 #define PASSWORD_CREDITS 44323104
 #define SOUND_PASSWORD 0x98             /* SEQARC_GX2_PASSWORD in sound_data.sdat */
 
@@ -20,14 +18,14 @@ int Ov009_SubmitPassword(Keypad *keypad) {
         int digit = digits & 15;
 
         if (digit == NO_DIGIT) {
-            Sound_PlayEffect(SOUND_UNABLE, -1, 0, 1);
+            PLAY_SOUND(SOUND_UNABLE);
             return 0;
         }
         password += digit * factor;
         factor *= 10;
         digits >>= 4;
     }
-    Sound_PlayEffect(SOUND_DECIDE, -1, 0, 1);
+    PLAY_SOUND(SOUND_DECIDE);
     if (password == PASSWORD_CREDITS && (u32)gSave.system.chapter >= 45) {
         Script_SetSharedValue(SHARED_FLAGS, Script_GetSharedValue(SHARED_FLAGS) | SHARED_FLAG_END);
         gSharedState.creditsByPassword = 1;
@@ -58,6 +56,6 @@ int Ov009_SubmitPassword(Keypad *keypad) {
     Ov009_OpenDialog(&gOv009_Dialog, DIALOG_CHECKING);
     gOv009_Display.state = DISPLAY_CHECKING;
     gOv009_Display.timer = 0;
-    Sound_PlayEffect(SOUND_PASSWORD, -1, 0, 1);
+    PLAY_SOUND(SOUND_PASSWORD);
     return 0;
 }

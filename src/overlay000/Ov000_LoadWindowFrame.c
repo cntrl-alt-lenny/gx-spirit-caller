@@ -35,13 +35,13 @@ void Ov000_LoadWindowFrame(int first) {
     load.useArea = 1;
     load.useExtendedPalette = 1;
     load.file = window->frameFile;
-    load.paletteOffset = 0x600;
+    load.paletteOffset = 3 * EXTENDED_PALETTE_SIZE;
     load.extendedSlot = 7;
     load.map = 0;
     load.layer = LAYER_DB_BG2;
     load.tileOffset = 0x40;
     if (first == 0) {
-        MIi_CpuClearFast(0, G2S_GetBG2ScrPtr(), 0x800);
+        MIi_CpuClearFast(0, G2S_GetBG2ScrPtr(), MAP_SIZE);
     }
     window->frameColoursWaiting = 1;
     GraphicsLoad_Run(&load);

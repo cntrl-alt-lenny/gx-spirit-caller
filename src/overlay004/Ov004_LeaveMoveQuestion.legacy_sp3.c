@@ -8,7 +8,7 @@ void Ov004_LeaveMoveQuestion(void) {
         }
     }
     Ov004_FreeDisplayCanvas(UI_BOTTOM);
-    Ov004_HideLayers(UI_BOTTOM, 0x15);
+    Ov004_HideLayers(UI_BOTTOM, UI_SCREEN_LAYERS);
     if (gOv004_MoveQuestionAnswer == 0) {
         Ov004_CloseTopMessage();
         Ov004_HideLayers(UI_TOP, UI_BG0);
@@ -19,7 +19,7 @@ void Ov004_LeaveMoveQuestion(void) {
         return;
     }
     if (gOv004_MoveQuestionAnswer == 0) {
-        Ov004_HideLayers(UI_TOP, 1);
+        Ov004_HideLayers(UI_TOP, UI_BG0);
         Ov004_SetScreen(Ov004_OpenOptionsMenu);
         return;
     }

@@ -1,13 +1,11 @@
 /* Cartridge_InitSharedInfo: once at start-up, reads the header of the cartridge in the slot, keeps what
  * identifies it, and lets the other processor look at the slot too. */
 #include "game/cartridge_slot.h"
+#include "game/hw_registers.h"
 #include <nitro/mi.h>
 #include <nitro/os_cache.h>
 #include <nitro/os_irq.h>
 
-#define REG_POSTFLG (*(volatile unsigned short *)0x04000300)
-#define REG_IME (*(volatile unsigned short *)0x04000208)
-#define REG_EXMEMCNT (*(volatile unsigned short *)0x04000204)
 #define MEMORY_PRIORITY 0x8000
 
 #define CARTRIDGE_HEADER_PART 0x80 /* what is read starts here */

@@ -1,6 +1,5 @@
-#include "game/ov002_effect_cards.h"
-#include "game/ov002_tables.h"
 #include "game/card_ids.h"
+#include "game/ov002_tables.h"
 
 const int gOv002_StrayLambsTokens[2] = {
     LAMB_TOKEN,

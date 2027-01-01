@@ -1,8 +1,12 @@
+#include "game/hw_registers.h"
 #include "game/touch_panel.h"
 #include <nitro/os_irq.h>
 
 #include "game/touch_calibration.h"
 
+/* Works out scale and origin of the touch screen from two points, each given as it reads and in
+ * pixels. The origin is in quarters of a unit, the scale in quarters of a unit per 64 pixels.
+ * Returns 1 if the points are of no use, else 0. The hardware divider does the two divisions. */
 int TP_CalcCalibrateParam(TouchCalibration *calibration, unsigned short rawX1, unsigned short rawY1,
     unsigned short screenX1, unsigned short screenY1, unsigned short rawX2, unsigned short rawY2,
     unsigned short screenX2, unsigned short screenY2) {
@@ -20,17 +24,17 @@ int TP_CalcCalibrateParam(TouchCalibration *calibration, unsigned short rawX1, u
     irq = OS_DisableIrq();
     scaledDeltaX = (rawX1 - rawX2) << 8;
     screenDeltaX = screenX1 - screenX2;
-    *(volatile unsigned short *)0x04000280 = 0;
-    *(volatile int *)0x04000290 = scaledDeltaX;
-    *(volatile unsigned long long *)0x04000298 = (unsigned int)screenDeltaX;
+    REG_DIVCNT = 0;
+    *(volatile int *)REG_ADDR_DIV_NUMER = scaledDeltaX;
+    REG_DIV_DENOM = (unsigned int)screenDeltaX;
     deltaY = rawY1 - rawY2;
     screenDeltaY = screenY1 - screenY2;
-    while (*(volatile unsigned short *)0x04000280 & 0x8000) {
+    while (REG_DIVCNT & DIVCNT_BUSY) {
     }
-    dx = *(volatile int *)0x040002a0;
-    *(volatile unsigned short *)0x04000280 = 0;
-    *(volatile int *)0x04000290 = deltaY << 8;
-    *(volatile unsigned long long *)0x04000298 = (unsigned int)screenDeltaY;
+    dx = *(volatile int *)REG_ADDR_DIV_RESULT;
+    REG_DIVCNT = 0;
+    *(volatile int *)REG_ADDR_DIV_NUMER = deltaY << 8;
+    REG_DIV_DENOM = (unsigned int)screenDeltaY;
     if (dx >= 0x8000 || dx < -0x8000) {
         OS_RestoreIrq(irq);
         return 1;
@@ -42,9 +46,9 @@ int TP_CalcCalibrateParam(TouchCalibration *calibration, unsigned short rawX1, u
         return 1;
     }
     calibration->x = offsetX;
-    while (*(volatile unsigned short *)0x04000280 & 0x8000) {
+    while (REG_DIVCNT & DIVCNT_BUSY) {
     }
-    dy = *(volatile int *)0x040002a0;
+    dy = *(volatile int *)REG_ADDR_DIV_RESULT;
     OS_RestoreIrq(irq);
     if (dy >= 0x8000 || dy < -0x8000) {
         return 1;

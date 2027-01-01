@@ -23,7 +23,7 @@ s32 Ov002_UpdateSilentMagicianLV4(void) {
             if ((Ov002_GetSlotCardId(player, slot) == SILENT_MAGICIAN_LV4) &&
                     ((CURSOR_SLOT(cursor).faceUp) != 0)) {
                 flags = (u32)(CURSOR_SLOT(cursor).flags);
-                if (!(((flags >> 1) | (flags >> 2)) & 1) &&
+                if (!SLOT_PENDING(flags) &&
                         (Ov002_CountSlotEffects(player, slot, SILENT_MAGICIAN_LV4) != 0)) {
                     if (!((FLAGS(rowOffset, slot) >> 6) & 1)) {
                         Ov002_QueueChangeCappedCounters(

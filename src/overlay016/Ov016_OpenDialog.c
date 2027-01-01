@@ -15,8 +15,8 @@ int Ov016_OpenDialog(Dialog *dialog, int flags, char *text) {
     u16 *map;
 
     MIi_CpuClearFast(0, &gOv016_Dialog, sizeof(gOv016_Dialog));
-    MIi_CpuClearFast(0, G2S_GetBG0ScrPtr(), 0x400);
-    MIi_CpuClearFast(0, G2S_GetBG1ScrPtr(), 0x400);
+    MIi_CpuClearFast(0, G2S_GetBG0ScrPtr(), MAP_SIZE / 2);
+    MIi_CpuClearFast(0, G2S_GetBG1ScrPtr(), MAP_SIZE / 2);
     dialog->buttons = flags & 15;
     dialog->visible = 1;
 

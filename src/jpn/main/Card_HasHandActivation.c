@@ -1,7 +1,7 @@
 /* Card_HasHandActivation (main, class D): membership predicate over a sparse
  * 15-value card-id set. mwcc lowers this as a pure binary-search
  * compare-tree (no jump table). */
-#include "game/ov002_ai_cards.h"
+#include "game/card_ids.h"
 #include "../game/card_rules.h"
 
 int Card_HasHandActivation(int x) {

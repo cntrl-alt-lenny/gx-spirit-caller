@@ -10,7 +10,7 @@ void OS_InitReset(void) {
     }
     gOsiResetInitDone = 1;
     PXI_Init();
-    while (!PXI_IsCallbackReady(12, 1)) {
+    while (!PXI_IsCallbackReady(PXI_TAG_RESET, 1)) {
     }
-    PXI_SetFifoRecvCallback(12, (void (*)(int, unsigned int, int))OSi_CommonCallback);
+    PXI_SetFifoRecvCallback(PXI_TAG_RESET, (void (*)(int, unsigned int, int))OSi_CommonCallback);
 }

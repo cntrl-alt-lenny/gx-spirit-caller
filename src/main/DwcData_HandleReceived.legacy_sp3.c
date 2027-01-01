@@ -1,4 +1,5 @@
-/* DwcData_HandleReceived -> src/main/DwcData_HandleReceived.legacy_sp3.c (mwcc 1.2/sp4) */
+/* Data from another console: gives it to the receiver for reliable or for plain data. Does nothing
+ * if there is none. */
 #include "game/dwc_match.h"
 #include "game/dwc_data.h"
 

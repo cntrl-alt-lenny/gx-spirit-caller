@@ -1,19 +1,21 @@
 #include "ov004_wifi.h"
 
+#define SLIDE_STEP 6                /* pixels in a frame */
+
 void Ov004_SlideSlotSettingsDown(UiTask *task, void *arg) {
     int rem;
 
     Ov004_LockScrollBar();
     Ov004_HideCursor();
-    gOv004_SlotSettingsScroll += 6;
-    rem = FX_ModS32(gOv004_SlotSettingsScroll, 29);
-    if (rem >= 6) {
+    gOv004_SlotSettingsScroll += SLIDE_STEP;
+    rem = FX_ModS32(gOv004_SlotSettingsScroll, SLOT_ROW_HEIGHT);
+    if (rem >= SLIDE_STEP) {
         Ov004_PlaceSlotSettingsSprites();
         return;
     }
     gOv004_SlotSettingsScroll -= rem;
     Ov004_DrawSlotSettings();
-    Ov004_SetScrollPosition(gOv004_SlotSettingsScroll * 55 / 145);
+    Ov004_SetScrollPosition(gOv004_SlotSettingsScroll * 55 / SLOT_SCROLL_END);
     Ov004_UnlockScrollBar();
     Ov004_UpdateSlotSettingsItem();
     gOv004_SlotSettings->scrollTask = 0;

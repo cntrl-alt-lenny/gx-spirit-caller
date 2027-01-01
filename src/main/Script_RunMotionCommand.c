@@ -11,7 +11,7 @@ enum { MOTION_COMMAND_WORDS = 3 };
 
 /* Returns 1 while the object has to wait at this command. */
 int Script_RunMotionCommand(ScriptObjectState *object, ScriptMotion *motion, ScriptVec *value) {
-    int active = 0;
+    int wait = 0;
     int duration;
     int now;
     ScriptVec target;
@@ -43,7 +43,7 @@ int Script_RunMotionCommand(ScriptObjectState *object, ScriptMotion *motion, Scr
         return 0;
     }
     switch (SECOND_MODE(object->pc[0])) {
-    case 2:
+    case SC_CANCEL:
         if (motion->active) {
             Script_FreeMotionSlot(motion->slot);
             motion->slot = -1;
@@ -51,9 +51,9 @@ int Script_RunMotionCommand(ScriptObjectState *object, ScriptMotion *motion, Scr
         }
         object->pc += MOTION_COMMAND_WORDS;
         break;
-    case 0:
+    case SC_BLOCK:
         if (motion->active) {
-            active = 1;
+            wait = 1;
         } else {
             if (motion->slot < 0) {
                 motion->slot = Script_AllocMotionSlot(now);
@@ -75,13 +75,13 @@ int Script_RunMotionCommand(ScriptObjectState *object, ScriptMotion *motion, Scr
                 gScriptMotionFunctions[motion->kind](now - start, duration, motion, &target,
                     &result);
                 *value = result;
-                active = 1;
+                wait = 1;
             }
         }
         break;
-    case 1:
+    case SC_ASYNC:
         if (motion->active) {
-            active = 1;
+            wait = 1;
         } else {
             motion->slot = Script_AllocMotionSlot((int)Script_GetFrame());
             Script_WriteMotionData(motion->slot, (int *)&object->pc, 1);
@@ -90,5 +90,5 @@ int Script_RunMotionCommand(ScriptObjectState *object, ScriptMotion *motion, Scr
         }
         break;
     }
-    return active;
+    return wait;
 }

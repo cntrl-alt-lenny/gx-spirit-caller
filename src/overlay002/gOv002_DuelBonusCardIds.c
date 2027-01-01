@@ -1,11 +1,11 @@
-#include "game/ov002_effect_cards.h"
+#include "game/card_ids.h"
 
 /* Card IDs for duel bonuses 0x3a through 0x65, in bonus order. */
 const unsigned short gOv002_DuelBonusCardIds[44] = {
     PERFECTLY_ULTIMATE_GREAT_MOTH,
     WALL_SHADOW,
     GATE_GUARDIAN,
-    0x1122,
+    BLUE_EYES_ULTIMATE_DRAGON,
     METALZOA,
     RED_EYES_BLACK_METAL_DRAGON,
     OBELISK_THE_TORMENTOR,
@@ -29,21 +29,21 @@ const unsigned short gOv002_DuelBonusCardIds[44] = {
     RAVIEL_LORD_OF_PHANTASMS,
     CYBER_LASER_DRAGON,
     ELEMENTAL_HERO_ERIKSHIELER,
-    0x1a53,
+    SUPER_VEHICROID_JUMBO_DRILL,
     CYBERDARK_DRAGON,
-    0x162d,
+    MEGA_TON_MAGICAL_CANNON,
     YU_JO_FRIENDSHIP,
     DARK_SCORPION_COMBINATION,
-    0x16cf,
+    OJAMA_DELTA_HURRICANE,
     BLASTING_THE_RUINS,
-    0x17a8,
+    THE_LAW_OF_THE_NORMAL,
     INFERNO_TEMPEST,
-    0x184e,
+    FUH_RIN_KA_ZAN,
     ELEMENTAL_BURST,
     HERO_FLASH,
-    0x1af3,
+    FLASH_OF_THE_FORBIDDEN_SPELL,
     MIRACULOUS_REBIRTH,
-    0x1aff,
+    STRAIGHT_FLUSH,
     ACCUMULATED_FORTUNE,
-    0x1b05,
+    VANITY_S_CALL,
 };

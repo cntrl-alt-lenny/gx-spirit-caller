@@ -1,5 +1,5 @@
-/* CPSi_sha1_calc: feed len bytes to a 64-byte block hash (SHA-style update):
- * bump the bit count, top up the pending block, run whole blocks, keep the rest. */
+/* Adds `len` bytes to a SHA-1 sum: fills the block that is begun, then takes whole blocks of 64
+ * bytes, and keeps the rest. */
 #include "game/cps.h"
 
 extern void CPSi_sha1_block(u32 *state, unsigned char *block);

@@ -1,6 +1,6 @@
 #include "game/ov002_battle.h"
 #include "game/ov002_ai.h"
-#include "game/ov002_ai_cards.h"
+#include "game/card_ids.h"
 #include "game/ov002_ai_targets.h"
 #include "game/ov002_attack.h"
 #include "game/ov002_card_search.h"
@@ -14,7 +14,7 @@ extern int Card_IsDestinyHero(int id);
 static inline int positive(int value) { return value < 0 ? 0 : value; }
 
 int Ov002_AiTestDamageStepReply(Ov002Effect *effect, Ov002Effect *previous) {
-    if (effect->event == 20) {
+    if (effect->event == EVENT_BEFORE_CALCULATION) {
         unsigned owner = effect->player;
         int side = gOv002_Battle.player;
         int slot = gOv002_Battle.slot;

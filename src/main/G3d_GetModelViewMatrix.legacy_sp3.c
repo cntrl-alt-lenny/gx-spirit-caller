@@ -8,7 +8,8 @@
 
 struct Mtx43;
 
-/* Recalculate the model-view matrix only while flag 0x80 is clear. */
+/* The camera and scale matrix. It is worked out on first use; the flag 0x80 says that it is up to
+ * date. */
 struct Mtx43 *G3d_GetModelViewMatrix(void) {
     if (!(gG3dGlobal.flags & 0x80)) {
         calcSrtCameraMtx_();

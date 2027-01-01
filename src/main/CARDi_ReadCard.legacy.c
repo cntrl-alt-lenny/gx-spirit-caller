@@ -1,9 +1,10 @@
 #include "game/card_service.h"
+#include "game/hw_registers.h"
 
 void CARDi_ReadCard(CardRomReader *req) {
     CardService *const c = &gCartridgeState;
-    unsigned int *rctrl = (unsigned int *)0x040001a4;
-    unsigned int *rdata = (unsigned int *)0x04100010;
+    unsigned int *rctrl = (unsigned int *)REG_ADDR_ROMCTRL;
+    unsigned int *rdata = (unsigned int *)REG_ADDR_CARD_DATA;
     unsigned int *dst;
     unsigned int *buf = req->cache.words;
 
@@ -21,7 +22,7 @@ void CARDi_ReadCard(CardRomReader *req) {
         *(volatile unsigned int *)rctrl = req->ctrl;
         do {
             status = *(volatile unsigned int *)rctrl;
-            if (status & 0x800000) {
+            if (status & ROMCTRL_DATA_READY) {
                 unsigned int word = *(volatile unsigned int *)rdata;
 
                 if (i < 0x200) {
@@ -29,7 +30,7 @@ void CARDi_ReadCard(CardRomReader *req) {
                     i++;
                 }
             }
-        } while (status & 0x80000000);
+        } while (status & ROMCTRL_BUSY);
         if (dst == (unsigned int *)c->dest) {
             gCartridgeState.source += 0x200;
             gCartridgeState.dest += 0x200;

@@ -2,6 +2,6 @@
 #include "game/ov000_story.h"
 
 int Ov000_CmdStopMapBGM(int *args) {
-    SYSTEM_WORK()->keepMusic = 3;
+    GetSystemWork()->keepMusic = 3;
     return 1;
 }

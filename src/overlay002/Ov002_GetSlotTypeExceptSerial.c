@@ -1,6 +1,6 @@
 #include "game/ov002_effects.h"
-#include "game/ov002_decision_cards.h"
-#include "game/ov002_effect_cards.h"
+#include "game/ov002_chain.h"
+#include "game/card_ids.h"
 #include "game/ov002_duel.h"
 #include "game/ov002_slot_effects.h"
 #include "game/ov002_slot_stats.h"
@@ -8,6 +8,9 @@
 
 extern unsigned int Card_GetType(int id);
 
+/* The monster type of the card in the slot, or 0 for an empty slot. For a face-up monster the
+ * effects that change the type count too, and the one with the latest serial wins.
+ * `exclude` is the serial of a card to leave out. */
 int Ov002_GetSlotTypeExceptSerial(int player, int slot, int exclude) {
     int i, side;
     int latestSerial, result;
@@ -17,7 +20,7 @@ int Ov002_GetSlotTypeExceptSerial(int player, int slot, int exclude) {
     int trapImmunity = Ov002_GetTrapImmunityMask(player, slot);
     int blocked;
     char *row;
-    /* Direct slot indexing changes the base register for the serial loads. */
+    /* Spelled out, as plain indexing gives other addressing than the original. */
     const int slotsOffset = (int)&((Ov002Player *)0)->slots;
 
     if (id == 0) {
@@ -32,7 +35,7 @@ int Ov002_GetSlotTypeExceptSerial(int player, int slot, int exclude) {
     }
     if (id == 0x19ed) {
         int pair = Ov002_GetEquippedSlot(player, slot);
-        if (pair != 0xffff) {
+        if (pair != NO_LINK) {
             return Ov002_GetSlotType((u8)pair, (u8)((u16)pair >> 8));
         }
     }
@@ -60,7 +63,7 @@ int Ov002_GetSlotTypeExceptSerial(int player, int slot, int exclude) {
             row += sizeof(Ov002Slot);
         }
     }
-    /* Reusing side for the chain index preserves the register allocation. */
+    /* From here on `side` is the index of a link; the build depends on this reuse. */
     side = SLOT(player, slot).chain;
     if (side) {
         do {
@@ -116,14 +119,14 @@ int Ov002_GetSlotTypeExceptSerial(int player, int slot, int exclude) {
                     break;
                 }
                 break;
-            case 10: {
+            case EQUIPMENT_LINK: {
                 int other = SLOT(owner, sourceSlot).card.id;
                 if (other && EFFECT_ACTIVE(SLOT(owner, sourceSlot).faceUp,
                                            SLOT(owner, sourceSlot).flags) &&
                     SLOT(owner, sourceSlot).serial > latestSerial &&
                     exclude != SLOT(owner, sourceSlot).serial) {
                     switch (Card_GetType(other)) {
-                    case 0x17:
+                    case CARD_TYPE_TRAP:
                         if ((trapImmunity & ((player != owner) + 1)) <= 0) {
                             break;
                         }

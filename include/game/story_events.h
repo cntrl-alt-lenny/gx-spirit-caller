@@ -5,6 +5,23 @@
 
 /* Story progression, event scripts and duel results. */
 
+/* The kinds of a duelist's script, for Ov000_LoadScript and Story_LoadDuelistScript. */
+enum {
+    DUELIST_SCRIPT_TALK,
+    DUELIST_SCRIPT_BEFORE_DUEL,
+    DUELIST_SCRIPT_RESULT,          /* three: add SavedSystem.duelResult */
+    DUELIST_SCRIPT_FIRST_MEETING = 5,
+    DUELIST_SCRIPT_CLOTHES,         /* gives clothes */
+    DUELIST_SCRIPT_DISK,            /* gives a duel disk */
+    DUELIST_SCRIPT_PLACE,           /* tells where to find the duelist */
+    DUELIST_SCRIPT_RECIPE,
+    DUELIST_SCRIPT_CARD,
+    DUELIST_SCRIPT_CARD_FIRST_MEETING,
+    DUELIST_SCRIPT_PERSON5_ITEM1,   /* person 5 has a script for each closet item */
+    DUELIST_SCRIPT_PERSON5_ITEM2,
+    DUELIST_SCRIPT_SPIRIT           /* the spirit joins the player */
+};
+
 extern unsigned int Duel_GetBaseResultAmount(int i);
 extern int Duel_DidOpponentSummonUriaHamonOrRaviel(void);
 extern int Duel_IsShadowDuel(void);

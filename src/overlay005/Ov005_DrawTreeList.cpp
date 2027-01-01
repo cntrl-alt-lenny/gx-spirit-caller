@@ -139,8 +139,8 @@ void Ov005_DrawTreeList(TreeList *list) {
             int x = 0;
 
             if (list->iconsPerRow) {
-                icon->icon = (u16)(row->icons[0] & 0x3fff);
-                icon->flags = (row->icons[0] & 0xc000) >> 12;
+                icon->icon = (u16)(row->icons[0] & ROW_ICON_NUMBER);
+                icon->flags = (row->icons[0] & ROW_ICON_FLAGS) >> 12;
                 icon->x = list->window.left + row->level * 16;
                 icon->y = list->window.top + y - list->y + 1;
                 icon->unk08 = 0;
@@ -148,8 +148,8 @@ void Ov005_DrawTreeList(TreeList *list) {
                 x += list->iconSpacing;
             }
             if (list->iconsPerRow > 1) {
-                icon->icon = (u16)(row->icons[1] & 0x3fff);
-                icon->flags = (row->icons[1] & 0xc000) >> 12;
+                icon->icon = (u16)(row->icons[1] & ROW_ICON_NUMBER);
+                icon->flags = (row->icons[1] & ROW_ICON_FLAGS) >> 12;
                 icon->x = list->window.left + x + row->level * 16;
                 icon->y = list->window.top + y - list->y + 1;
                 icon->unk08 = 0;

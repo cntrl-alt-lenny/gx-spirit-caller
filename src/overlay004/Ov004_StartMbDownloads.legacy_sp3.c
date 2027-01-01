@@ -6,7 +6,7 @@ void Ov004_StartMbDownloads(void) {
     u16 id;
     int irq;
 
-    Ov004_SetMbState(3);
+    Ov004_SetMbState(DOWNLOAD_RUNNING);
     for (id = 1; id < 16; id++) {
         if ((gOv004_MbWork->status.connected & (1 << id)) &&
             !(gOv004_MbWork->status.requesting & (1 << id))) {

@@ -1,10 +1,8 @@
-/* WcmSearchApList: find the list node whose 6-byte address equals addr, in the
- * list headed at gWcmWork + 0x2270 (only once the table is populated). */
+/* The access point with this MAC address, or NULL. */
 #include "game/wireless_scan.h"
 #include <nitro/wcm.h>
 
 #include "game/library_objects.h"
-
 
 WcmApEntry *WcmSearchApList(unsigned char *addr) {
     WcmWork *work = WCMi_GetSystemWork();

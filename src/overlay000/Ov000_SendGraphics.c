@@ -13,7 +13,8 @@ void Ov000_SendGraphics(void) {
 
     if (gOv000_Story.background.frontLoaded && background->frontColoursWaiting) {
         Vram_BeginSubBgPaletteLoad();
-        GXS_LoadBGExtPltt(gOv000_ShiftedColours, 0x4000, 0x200);
+        /* 0x4000: slot 2, which BG0 uses here. */
+        GXS_LoadBGExtPltt(gOv000_ShiftedColours, 0x4000, EXTENDED_PALETTE_SIZE);
         Vram_EndSubBgPaletteLoad();
         background->frontColoursWaiting = 0;
     }
@@ -25,7 +26,7 @@ void Ov000_SendGraphics(void) {
         load.y = 0;
         load.map = -1;
         load.tileOffset = -1;
-        load.paletteOffset = 0x200;
+        load.paletteOffset = EXTENDED_PALETTE_SIZE;
         load.useExtendedPalette = 1;
         load.extendedSlot = 3;
         GraphicsLoad_Run(&load);
@@ -46,7 +47,7 @@ void Ov000_SendGraphics(void) {
         bar.useArea = 1;
         bar.map = 0;
         bar.tileOffset = 0x2040;
-        bar.paletteOffset = 0x800;
+        bar.paletteOffset = 4 * EXTENDED_PALETTE_SIZE;
         bar.useExtendedPalette = 1;
         bar.extendedSlot = window->barColoursWaiting ? 2 : -1;
         bar.keepTiles = 1;
@@ -60,7 +61,7 @@ void Ov000_SendGraphics(void) {
         GraphicsLoad_Init(&load);
         load.file = window->frameFile;
         load.useExtendedPalette = 1;
-        load.paletteOffset = 0x600;
+        load.paletteOffset = 3 * EXTENDED_PALETTE_SIZE;
         load.extendedSlot = 2;
         load.map = -1;
         load.layer = LAYER_DB_BG2;

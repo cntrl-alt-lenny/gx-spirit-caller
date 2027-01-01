@@ -10,7 +10,7 @@ int Sound_IsOtherEntryActive(SoundEntry *self) {
         if (e->number < 0) {
             continue;
         }
-        if (e->state & (SOUND_PAUSED | SOUND_UNK_2 | SOUND_SUSPENDED | SOUND_WAITING)) {
+        if (e->flags & (SOUND_PAUSED | SOUND_UNK_2 | SOUND_SUSPENDED | SOUND_WAITING)) {
             continue;
         }
         if (e != self) {

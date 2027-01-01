@@ -33,11 +33,8 @@ extern char *gOv018_BgFiles[VERSIONS][BG_FILES];
 extern const u16 gOv018_ContinueWidths[LANGUAGES], gOv018_SelectedContinueWidths[LANGUAGES];
 extern const u16 gOv018_NewGameWidths[LANGUAGES], gOv018_SelectedNewGameWidths[LANGUAGES];
 
-/* A step of the scene runs once a frame and returns 1 when it is finished. */
-typedef int (*Ov018Step)(void);
-extern Ov018Step gOv018_TitleSteps[];
-
-/* The steps, in order. */
+/* The steps of the scene, in order. */
+extern SceneStep gOv018_TitleSteps[];
 extern int Ov018_InitTitle(void);
 extern int Ov018_LoadTitleBackgrounds(void);
 extern int Ov018_FadeInTitle(void);

@@ -1,13 +1,10 @@
 #include "game/sound_commands.h"
 #include "nitro/snd.h"
 
-/* SND_WaitForCommandProc: handshake sequence -- bail early if a0's ready-check ever
- * trips, otherwise busy-wait signalling 0, recheck, run RequestCommandProc,
- * recheck, then busy-wait signalling 1 until the ready-check trips.
- */
-
 extern void RequestCommandProc(void);
 
+/* Waits until the sound processor has done the commands up to this tag. Takes back finished lists
+ * meanwhile, and sends it a word if that is not enough. */
 void SND_WaitForCommandProc(int tag) {
     if (SND_IsFinishedCommandTag(tag) != 0) {
         return;
@@ -22,6 +19,6 @@ void SND_WaitForCommandProc(int tag) {
         return;
     }
     do {
-        SND_RecvCommandReply(1);
+        SND_RecvCommandReply(SND_COMMAND_WAIT);
     } while (SND_IsFinishedCommandTag(tag) == 0);
 }

@@ -121,8 +121,8 @@ int Ov008_UpdatePackShop(void) {
     REG_SWAP_BUFFERS = 1;
     gOv008_Shop.buttonsDown = 0;
     if (done) {
-        GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, -16);
-        GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, -16);
+        GXx_SetMasterBrightness_((u16 *)&REG_MASTER_BRIGHT, -16);
+        GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, -16);
     }
     return done;
 }

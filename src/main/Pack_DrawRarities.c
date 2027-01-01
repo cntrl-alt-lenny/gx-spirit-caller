@@ -1,14 +1,10 @@
-/* Draw without replacement from each set of ten. Each copy uses two bits in the save. */
 #include "game/deck.h"
 #include "game/runtime_state.h"
 #include "game/save_io.h"
 
-/*
- * Runtime_SetRandomSeed  seed the generator with the frame number
- * rand  next value, 0 to 32767
- */
-
-static inline void init_weights(int *weights) {
+/* Of ten packs 7, 2 and 1 hold the three rarities. With spirit 14 as partner its level moves the
+ * shares to 6-3-1, 6-2-2 or 5-3-2. */
+static inline void initWeights(int *weights) {
     unsigned int spirit = SAVE_STATE.data.looks;
 
     weights[0] = 7;
@@ -36,6 +32,8 @@ static inline void init_weights(int *weights) {
     }
 }
 
+/* Gives each copy in the stock of a pack its rarity: drawn without replacement from each set
+ * of ten, seeded with the frame number. Each copy uses two bits in the save. */
 void Pack_DrawRarities(int pack) {
     SavedPack *entry;
     int blocks, block, j, drawn, remain;
@@ -54,7 +52,7 @@ void Pack_DrawRarities(int pack) {
     entry->rarities[0] = 0;
     blocks = entry->stock / 10;
     for (block = 0; block < blocks; block++) {
-        init_weights(weights);
+        initWeights(weights);
         for (j = 0; j < 10; j++) {
             drawn = 0;
             while (!drawn) {
@@ -69,7 +67,7 @@ void Pack_DrawRarities(int pack) {
         }
     }
     remain = entry->stock - blocks * 10;
-    init_weights(weights);
+    initWeights(weights);
     for (j = 0; j < remain; j++) {
         drawn = 0;
         while (!drawn) {

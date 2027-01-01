@@ -241,7 +241,7 @@ void Ov011_ReadInput(void) {
                     switch (map->view) {
                     case VIEW_AREA:
                         if (area == AREA_NORTH) {
-                            if (!SYSTEM_WORK()->northOpen) {
+                            if (!GetSystemWork()->northOpen) {
                                 minX = 0;
                                 minY = FX(NORTH_LIMIT);
                             }

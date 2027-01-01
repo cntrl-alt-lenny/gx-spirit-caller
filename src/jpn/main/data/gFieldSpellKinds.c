@@ -1,4 +1,4 @@
-#include "game/ov002_extra_cards.h"
+#include "game/card_ids.h"
 #include "../../game/card_tables.h"
 
 /* 29 entries sorted by card ID for Ov002_FindFieldSpellEntry, then a sentinel and a zero row. */

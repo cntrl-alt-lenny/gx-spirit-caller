@@ -5,6 +5,10 @@
 
 /* Duelist placement, decks, meetings and rewards. */
 
+/* Duelists are numbered from 1. DUELIST_RARE is on the map only when Area_GetRareDuelistChance
+ * lets it, and gives a card at every meeting. */
+enum { DUELIST_RARE = 47, DUELIST_LAST = 95 };
+
 extern int Area_GetDuelistCountLimit(int x);
 extern unsigned int Area_GetRareDuelistChance(void);
 extern unsigned int Area_GetSpecialDuelistChance(void);

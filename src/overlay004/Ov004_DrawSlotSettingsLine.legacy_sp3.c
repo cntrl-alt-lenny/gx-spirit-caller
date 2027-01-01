@@ -7,10 +7,10 @@ void Ov004_DrawSlotSettingsLine(int line, int row) {
     WifiProfile *settings = Ov004_GetProfile();
 
     switch (line) {
-    case 0:
+    case SLOT_LINE_NAME:
         Ov004_DrawSlotSettingsName(settings->data.ssid, row);
         break;
-    case 1: {
+    case SLOT_LINE_KEY: {
         u8 stars[0x21];
         int length;
 
@@ -35,31 +35,31 @@ void Ov004_DrawSlotSettingsLine(int line, int row) {
         Ov004_DrawSlotSettingsName(stars, row);
         break;
     }
-    case 3:
+    case SLOT_LINE_ADDRESS:
         if (settings->autoAddress) {
             return;
         }
         Ov004_DrawSlotSettingsAddress(settings->data.address, row);
         break;
-    case 4:
+    case SLOT_LINE_SUBNET_MASK:
         if (settings->autoAddress) {
             return;
         }
         Ov004_DrawSlotSettingsAddress(settings->subnetMask, row);
         break;
-    case 5:
+    case SLOT_LINE_GATEWAY:
         if (settings->autoAddress) {
             return;
         }
         Ov004_DrawSlotSettingsAddress(settings->data.gateway, row);
         break;
-    case 7:
+    case SLOT_LINE_DNS1:
         if (settings->autoDns) {
             return;
         }
         Ov004_DrawSlotSettingsAddress(settings->data.dns1, row);
         break;
-    case 8:
+    case SLOT_LINE_DNS2:
         if (settings->autoDns) {
             return;
         }

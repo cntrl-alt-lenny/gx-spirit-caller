@@ -8,6 +8,8 @@
 #include "game/cps.h"
 #include "game/cps_threads.h"
 
+/* Fills `dst` with `len` random bytes, none of them 0. They are SHA-1 digests of a seed of 20 bytes;
+ * after each digest, seed = seed + digest + 1. */
 void set_random(unsigned char *dst, int len) {
     CpsSha1 ctx;
     unsigned char bytes[20];

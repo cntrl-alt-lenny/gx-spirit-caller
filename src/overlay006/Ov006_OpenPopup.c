@@ -97,7 +97,7 @@ int Ov006_OpenPopup(Popup *popup, int number, int item, int x, int y) {
     }
     popup->script = Script_Open(gPopupScript.words);
     Script_Start(popup->script);
-    Script_SetSharedValue(5, menu->icons);
+    Script_SetSharedValue(SHARED_MENU_ICONS, menu->icons);
     Ov006_UpdatePopupItems(popup);
     return 1;
 }

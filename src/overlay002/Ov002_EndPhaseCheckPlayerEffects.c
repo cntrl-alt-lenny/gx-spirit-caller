@@ -9,8 +9,6 @@
 
 #include "game/ov002_card_tables.h"
 
-enum { EFFECT_COUNT = 5 };
-
 extern int Ov002_CheckPackedEffectActivation(u32 packed, u16 copy, int value);
 
 /* Indices five to nine resume the corresponding effect after a prompt. */
@@ -18,9 +16,9 @@ int Ov002_EndPhaseCheckPlayerEffects(u32 turnPlayer) {
     u32 id;
     u32 packed;
     u32 i = DUEL.scanIndex;
-    if (i < EFFECT_COUNT) {
+    if (i < END_PHASE_PLAYER_EFFECTS) {
         /* Combining the two tests swaps registers. */
-        if (i < EFFECT_COUNT) {
+        if (i < END_PHASE_PLAYER_EFFECTS) {
             packed = ((turnPlayer << 31) & 0x80000000) |
                      ((EVENT_END_PHASE << 25) | 0x400000 | (NO_EFFECT_SLOT << 16));
             do {
@@ -31,15 +29,15 @@ int Ov002_EndPhaseCheckPlayerEffects(u32 turnPlayer) {
                     } else {
                         DUEL.dialogResult = 1;
                     }
-                    DUEL.scanIndex += EFFECT_COUNT;
+                    DUEL.scanIndex += END_PHASE_PLAYER_EFFECTS;
                     return 0;
                 }
                 i = DUEL.scanIndex + 1;
                 DUEL.scanIndex = i;
-            } while (i < EFFECT_COUNT);
+            } while (i < END_PHASE_PLAYER_EFFECTS);
         }
     } else {
-        u32 index = i - EFFECT_COUNT;
+        u32 index = i - END_PHASE_PLAYER_EFFECTS;
         if (DUEL.dialogResult) {
             Ov002_TryTriggerEffect(
                     ((turnPlayer << 31) & 0x80000000) |
@@ -51,8 +49,8 @@ int Ov002_EndPhaseCheckPlayerEffects(u32 turnPlayer) {
                     turnPlayer, PLAYER_EFFECTS, gOv002_EndPhasePlayerEffects[index].id, 0);
             DUEL.scanIndex++;
         }
-        DUEL.scanIndex -= EFFECT_COUNT;
-        return DUEL.scanIndex >= EFFECT_COUNT;
+        DUEL.scanIndex -= END_PHASE_PLAYER_EFFECTS;
+        return DUEL.scanIndex >= END_PHASE_PLAYER_EFFECTS;
     }
     return 1;
 }

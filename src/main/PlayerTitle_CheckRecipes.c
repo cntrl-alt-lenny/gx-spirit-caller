@@ -6,7 +6,7 @@
 void PlayerTitle_CheckRecipes(void) {
     int index;
 
-    if (PlayerTitle_IsUnlocked(9) != 0) {
+    if (PlayerTitle_IsUnlocked(TITLE_ALL_RECIPES) != 0) {
         return;
     }
     for (index = 0; index < 32; index++) {
@@ -17,5 +17,5 @@ void PlayerTitle_CheckRecipes(void) {
             return;
         }
     }
-    PlayerTitle_Unlock(9);
+    PlayerTitle_Unlock(TITLE_ALL_RECIPES);
 }

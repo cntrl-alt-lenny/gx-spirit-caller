@@ -1,6 +1,7 @@
 /* Writes the path of a picture. It is the first file that there is of these: number and part of the
  * day; number; number, variant and part of the day; number and variant. Otherwise it is picture 1.
- * With `effect` it is the picture behind; `kind` 1 is probably for palettes. */
+ * With `effect` it is the picture behind. `kind` 1 starts at the fourth format; the file that it
+ * finds is loaded, but nothing uses it. */
 #include <nitro/os_format.h>
 #include <runtime/string.h>
 

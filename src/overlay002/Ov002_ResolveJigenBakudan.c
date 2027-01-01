@@ -1,4 +1,5 @@
 #include "game/ov002_chain.h"
+#include "game/ov002_turn.h"
 #include "game/ov002_costs.h"
 #include "game/ov002_leave_field.h"
 #include "game/ov002_queue.h"
@@ -12,7 +13,7 @@ int Ov002_ResolveJigenBakudan(Ov002Effect *effect) {
     if (effect->effectNegated) {
         return 0;
     }
-    if (effect->event == 2) {
+    if (effect->event == EVENT_STANDBY) {
         sum = 0;
         for (i = 0; i < 5; i++) {
             slots = DUEL.players[effect->player & 1].slots;

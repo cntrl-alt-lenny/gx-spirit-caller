@@ -1,4 +1,5 @@
 #include "game/dma.h"
+#include "game/hw_registers.h"
 #include <nitro/os_irq.h>
 
 typedef unsigned int u32;
@@ -20,10 +21,12 @@ void MIi_FIFOCallback(void) {
     gMiGxCommandState.source = source + size;
     if (gMiGxCommandState.remaining == 0) {
         OSi_EnterDmaCallback(gMiGxCommandState.channel, MIi_DMACallback, 0);
-        MIi_DmaSetParams(gMiGxCommandState.channel, source, 0x04000400, 0xc4400000 | (size >> 2));
+        MIi_DmaSetParams(gMiGxCommandState.channel, source, REG_ADDR_GXFIFO,
+            0xc4400000 | (size >> 2));
         OS_ResetRequestIrqMask(0x200000);
     } else {
-        MIi_DmaSetParams(gMiGxCommandState.channel, source, 0x04000400, 0x84400000 | (size >> 2));
+        MIi_DmaSetParams(gMiGxCommandState.channel, source, REG_ADDR_GXFIFO,
+            0x84400000 | (size >> 2));
         OS_ResetRequestIrqMask(0x200000);
     }
 }

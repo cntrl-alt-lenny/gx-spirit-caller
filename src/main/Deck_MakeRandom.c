@@ -4,10 +4,12 @@
 #include "game/deck.h"
 #include "game/runtime_state.h"
 #include "game/card_tables.h"
-
-/* Build the main and side decks from owned cards. Fusion cards have a separate draw. */
 #include "game/deck_cards.h"
 
+/* The cards that are drawn. rand() is below 32768, so rand() * n / 32768 is a number below n. */
+enum { MAIN_CARDS = 40, SIDE_CARDS = 15, FUSION_CARDS = 15, SAME_NAME_LIMIT = 3 };
+
+/* Build the main and side decks from owned cards. Fusion cards have a separate draw. */
 void Deck_MakeRandom(DeckCards *deck, u32 seed) {
     int slot, k;
     /* The count is unsigned for allocation, but the loop uses a signed comparison. */
@@ -24,6 +26,7 @@ void Deck_MakeRandom(DeckCards *deck, u32 seed) {
     deck->count = 0;
     deck->fusionCount = 0;
     deck->sideCount = 0;
+    /* 1. Gather the owned cards; fusion cards go straight to the fusion deck. */
     for (i = 1; i < (int)total; i++) {
         card = Card_GetId(i);
         if (Card_IsToken(card)) {
@@ -33,11 +36,11 @@ void Deck_MakeRandom(DeckCards *deck, u32 seed) {
             continue;
         }
         if (Card_IsFusion(card)) {
-            if (deck->fusionCount < 15) {
+            if (deck->fusionCount < FUSION_CARDS) {
                 deck->fusion[deck->fusionCount++] = card;
             } else {
-                index = (rand() * 16) / 32768;
-                if (index < 15) {
+                index = (rand() * (FUSION_CARDS + 1)) / 32768;
+                if (index < FUSION_CARDS) {
                     deck->fusion[index] = card;
                 }
             }
@@ -50,27 +53,31 @@ void Deck_MakeRandom(DeckCards *deck, u32 seed) {
             pool[poolSize++] = card;
         }
     }
-    while (deck->count < 40) {
-        int card, copies;
+    /* 2. Draw MAIN_CARDS: no more copies than owned or allowed, at most 3 of one name. With 20
+     * monsters below level 5 and 20 other cards owned, also at most 30 monsters, 4 cards of
+     * level 5 or more, and 20 others. */
+    while (deck->count < MAIN_CARDS) {
+        int candidate, copies;
         u32 q;
         int equivalent;
 
         index = (rand() * poolSize) / 32768;
         for (;;) {
-            card = pool[index];
+            candidate = pool[index];
             index = (index + 1) % poolSize;
             copies = 0;
             length = deck->count;
             for (j = 0; j < length; j++) {
-                copies += (card == deck->cards[j]);
+                copies += (candidate == deck->cards[j]);
             }
-            if (copies >= Card_GetOwnedCount(card)) {
+            if (copies >= Card_GetOwnedCount(candidate)) {
                 continue;
             }
-            limit = Card_GetDeckLimit(card);
+            limit = Card_GetDeckLimit(candidate);
+            /* After the game is cleared, one forbidden card is let in. */
             if (limit == 0 && gameCleared && !usedForbidden) {
                 usedForbidden = 1;
-                deck->cards[deck->count++] = card;
+                deck->cards[deck->count++] = candidate;
                 break;
             }
             if (copies >= limit) {
@@ -78,39 +85,40 @@ void Deck_MakeRandom(DeckCards *deck, u32 seed) {
             }
             equivalent = 0;
             for (q = 0; q < deck->count; q++) {
-                equivalent += Card_HasSameName(card, deck->cards[q]);
+                equivalent += Card_HasSameName(candidate, deck->cards[q]);
             }
-            if (equivalent >= 3) {
+            if (equivalent >= SAME_NAME_LIMIT) {
                 continue;
             }
             if (lowLevel >= 20 && nonMonsters >= 20) {
-                if ((int)Card_GetLevel(card) >= 5) {
+                if ((int)Card_GetLevel(candidate) >= 5) {
                     if (monsterPicked >= 30 || highPicked >= 4) {
                         continue;
                     }
                     monsterPicked++;
-                    deck->cards[deck->count++] = card;
+                    deck->cards[deck->count++] = candidate;
                     highPicked++;
-                } else if (Card_IsMonster(card)) {
+                } else if (Card_IsMonster(candidate)) {
                     if (monsterPicked >= 30) {
                         continue;
                     }
                     monsterPicked++;
-                    deck->cards[deck->count++] = card;
+                    deck->cards[deck->count++] = candidate;
                 } else {
                     if (nonMonstersPicked >= 20) {
                         continue;
                     }
                     nonMonstersPicked++;
-                    deck->cards[deck->count++] = card;
+                    deck->cards[deck->count++] = candidate;
                 }
             } else {
-                deck->cards[deck->count++] = card;
+                deck->cards[deck->count++] = candidate;
             }
             break;
         }
     }
-    for (slot = 0; slot < 15; slot++) {
+    /* 3. Draw up to SIDE_CARDS from what is left, by the same rules without the quotas. */
+    for (slot = 0; slot < SIDE_CARDS; slot++) {
         int copies;
 
         index = (rand() * poolSize) / 32768;
@@ -136,14 +144,14 @@ void Deck_MakeRandom(DeckCards *deck, u32 seed) {
             if (copies >= limit) {
                 continue;
             }
-            copies = 0;
+            copies = 0;         /* now: cards with the same name */
             for (j = 0; j < deck->count; j++) {
                 copies += Card_HasSameName(card, deck->cards[j]);
             }
             for (j = 0; j < deck->sideCount; j++) {
                 copies += Card_HasSameName(card, deck->side[j]);
             }
-            if (copies >= 3) {
+            if (copies >= SAME_NAME_LIMIT) {
                 continue;
             }
             deck->side[deck->sideCount++] = card;

@@ -179,6 +179,4 @@ extern int Ov014_CloseDialog(YesNoDialog *dialog);
 extern int Ov014_UpdateDialog(YesNoDialog *dialog);
 extern int Ov014_AddDialogSprites(YesNoDialog *dialog);
 
-/* Text_LoadFontsTo  loads fonts to a given place */
-
 #endif /* GAME_OV014_CORE_H_ */

@@ -9,72 +9,75 @@
 extern void Sound_DoNothing(void);
 extern void Sound_StopEntryStream(struct SoundStreamPlayer **p, int fadeFrames);
 
-void Sound_StopEntry(SoundEntry *p, int frames) {
+/* Stops the entry: at once with 0 frames or when it has not started or is paused, else after a
+ * fade of that many frames. */
+void Sound_StopEntry(SoundEntry *entry, int frames) {
     int kind;
 
-    if (p->number < 0) {
+    if (entry->number < 0) {
         return;
     }
-    if (p->state & 0x4003) {
+    if (entry->flags & (SOUND_STARTING | SOUND_UNK_2 | SOUND_PAUSED)) {
         frames = 0;
     }
-    p->state &= ~0x101f;
-    kind = (p->id >> 20) & 15;
+    entry->flags &= ~(SOUND_SUSPENDED | SOUND_PAUSE_REQUEST | SOUND_RESUME_REQUEST | SOUND_PAUSING |
+                      SOUND_UNK_2 | SOUND_PAUSED);
+    kind = SOUND_ID_KIND(entry->id);
     if (frames == 0) {
         switch (kind) {
-        case 1:
-            NNS_SndPlayerStopSeq(&p->sequence, 0);
-            NNS_SndHandleReleaseSeq(&p->sequence);
+        case SOUND_KIND_SEQUENCE:
+            NNS_SndPlayerStopSeq(&entry->sequence, 0);
+            NNS_SndHandleReleaseSeq(&entry->sequence);
             Sound_FlushCommandsAndWait();
-            Sound_ReleaseEntryData(p);
+            Sound_ReleaseEntryData(entry);
             break;
-        case 3:
-            NNS_SndPlayerStopSeq(&p->sequence, 0);
-            NNS_SndHandleReleaseSeq(&p->sequence);
+        case SOUND_KIND_SEQUENCE_ARCHIVE_3:
+            NNS_SndPlayerStopSeq(&entry->sequence, 0);
+            NNS_SndHandleReleaseSeq(&entry->sequence);
             Sound_FlushCommandsAndWait();
-            Sound_ReleaseEntryData(p);
+            Sound_ReleaseEntryData(entry);
             break;
-        case 2:
-            NNS_SndPlayerStopSeq(&p->sequence, 0);
-            NNS_SndHandleReleaseSeq(&p->sequence);
+        case SOUND_KIND_SEQUENCE_ARCHIVE:
+            NNS_SndPlayerStopSeq(&entry->sequence, 0);
+            NNS_SndHandleReleaseSeq(&entry->sequence);
             Sound_FlushCommandsAndWait();
-            Sound_ReleaseEntryData(p);
+            Sound_ReleaseEntryData(entry);
             break;
-        case 4:
-            Sound_StopEntryStream(&p->stream, 0);
-            Sound_ReleaseEntryData(p);
+        case SOUND_KIND_STREAM:
+            Sound_StopEntryStream(&entry->stream, 0);
+            Sound_ReleaseEntryData(entry);
             break;
-        case 5:
-            NNS_SndWaveOutStop(p->handle);
-            NNS_SndWaveOutFreeChannel(p->handle);
-            Snd_WaitForChannelStop(p->handle);
+        case SOUND_KIND_WAVE:
+            NNS_SndWaveOutStop(entry->handle);
+            NNS_SndWaveOutFreeChannel(entry->handle);
+            Snd_WaitForChannelStop(entry->handle);
             break;
         }
-        Sound_UpdateEntryOrder(p, 1);
-        p->number = -1;
-        p->load = 0;
-        p->slot = p->sameOrder = -1;
-        p->rangeOrder = -1;
-        p->requestedIndex = 0;
-        p->id = 0;
-        p->state = 0;
-        p->vowData = (void *)(p->link = 0);
+        Sound_UpdateEntryOrder(entry, 1);
+        entry->number = -1;
+        entry->load = 0;
+        entry->slot = entry->sameOrder = -1;
+        entry->rangeOrder = -1;
+        entry->requestedIndex = 0;
+        entry->id = 0;
+        entry->flags = 0;
+        entry->vowData = (void *)(entry->link = 0);
         Sound_UpdateCurrentMusicSlot();
         Sound_DoNothing();
     } else {
-        p->state |= 0x400;
+        entry->flags |= SOUND_STOPPING;
         switch (kind) {
-        case 1:
-        case 2:
-        case 3:
-            NNS_SndPlayerStopSeq(&p->sequence, frames);
-            Snd_SetChannelPriority(&p->sequence, 0);
+        case SOUND_KIND_SEQUENCE:
+        case SOUND_KIND_SEQUENCE_ARCHIVE:
+        case SOUND_KIND_SEQUENCE_ARCHIVE_3:
+            NNS_SndPlayerStopSeq(&entry->sequence, frames);
+            Snd_SetChannelPriority(&entry->sequence, 0);
             break;
-        case 4:
-            Sound_StopEntryStream(&p->stream, frames);
+        case SOUND_KIND_STREAM:
+            Sound_StopEntryStream(&entry->stream, frames);
             break;
-        case 5:
-            Sound_StartLinearRamp(&p->waveVolume, 0, frames);
+        case SOUND_KIND_WAVE:
+            Sound_StartLinearRamp(&entry->waveVolume, 0, frames);
             break;
         }
     }

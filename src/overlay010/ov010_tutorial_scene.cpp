@@ -49,6 +49,12 @@ typedef struct {
 #define INDEX_ROW 16
 enum { KIND_NAME, KIND_TEXT };
 
+/* What a row of the index file has, each as an int: two places in the file with the texts, and how
+ * long they are, in bytes. */
+enum {
+    INDEX_NAME_OFFSET = 0, INDEX_NAME_SIZE = 4, INDEX_TEXT_OFFSET = 8, INDEX_TEXT_SIZE = 12
+};
+
 typedef FsFile File;
 
 /* Texts of the game that are headings. */
@@ -164,9 +170,9 @@ int Ov010_GetTutorialTextSize(int kind, int row) {
     int offset;
 
     if (kind == KIND_NAME) {
-        offset = row * INDEX_ROW + 4;
+        offset = row * INDEX_ROW + INDEX_NAME_SIZE;
     } else {
-        offset = row * INDEX_ROW + 12;
+        offset = row * INDEX_ROW + INDEX_TEXT_SIZE;
     }
     FS_InitFile(&file);
     MI_CpuFill8(path, 0, sizeof(path));
@@ -188,16 +194,16 @@ int Ov010_ReadTutorialText(int kind, TextPlace *dest, int row) {
     int size;
 
     if (kind == KIND_NAME) {
-        indexOffset = row * INDEX_ROW;
+        indexOffset = row * INDEX_ROW + INDEX_NAME_OFFSET;
     } else {
-        indexOffset = row * INDEX_ROW + 8;
+        indexOffset = row * INDEX_ROW + INDEX_TEXT_OFFSET;
     }
     FS_InitFile(&file);
     MI_CpuFill8(path, 0, sizeof(path));
     Ov010_MakeTutorialPath(path, TUTORIAL_FILE_INDEX);
     FS_OpenFile(&file, path);
     FS_SeekFile(&file, indexOffset, 0);
-    DC_FlushRange(dest, 0x200);
+    DC_FlushRange(dest, 0x200);         /* always 0x200 bytes, whatever the size */
     File_Read(&file, dest, 8);
     FS_CloseFile(&file);
     offset = dest->offset;
@@ -908,7 +914,7 @@ int Ov010_LoadTutorialGraphics(void) {
 int Ov010_FadeTutorialIn(void) {
     Sprite *out = gOv010_TutorialSprites;
     Tutorial *tutorial = &gOv010_Tutorial;
-    int brightness = GXx_GetMasterBrightness_(REG_MASTER_BRIGHT);
+    int brightness = GXx_GetMasterBrightness_(&REG_MASTER_BRIGHT);
     int used;
 
     REG_DB_DISPCNT = (REG_DB_DISPCNT & ~PLANES_MASK) | PLANES(ALL_PLANES);
@@ -929,7 +935,7 @@ int Ov010_FadeTutorialIn(void) {
     if (used > 0) {
         NNS_G2dEntryOamManagerOam(&tutorial->sprites, gOv010_TutorialSprites, (u16)used);
     }
-    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, brightness);
+    GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, brightness);
     if (gOv010_Scene.fade == 0) {
         int page = PAGE_LIST;
 
@@ -1162,7 +1168,7 @@ int Ov010_FadeTutorialOut(void) {
     Tutorial *tutorial = &gOv010_Tutorial;
     Sprite *out = gOv010_TutorialSprites;
     int used = 0;
-    int brightness = GXx_GetMasterBrightness_(REG_MASTER_BRIGHT);
+    int brightness = GXx_GetMasterBrightness_(&REG_MASTER_BRIGHT);
 
     NNS_G2dApplyOamManagerToHW(&gOv010_Tutorial.sprites);
     NNS_G2dResetOamManagerBuffer(&gOv010_Tutorial.sprites);
@@ -1171,10 +1177,10 @@ int Ov010_FadeTutorialOut(void) {
     if (used > 0) {
         NNS_G2dEntryOamManagerOam(&tutorial->sprites, gOv010_TutorialSprites, (u16)used);
     }
-    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, brightness);
+    GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, brightness);
     if (gOv010_Scene.fade == 0) {
         REG_DB_DISPCNT &= ~PLANES_MASK;
-        GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, -16);
+        GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, -16);
     }
     return 1;
 }

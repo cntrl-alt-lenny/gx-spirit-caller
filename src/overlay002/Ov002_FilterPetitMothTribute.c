@@ -48,7 +48,8 @@ int Ov002_FilterPetitMothTribute(int player, int area, int index) {
             int sourcePlayer = (u8)source;
             int sourceSlot = (u8)(source >> 8);
             if (SLOT(sourcePlayer, sourceSlot).card.id == COCOON_OF_EVOLUTION &&
-                    ((SLOT(sourcePlayer, sourceSlot).flags >> 6) & 1) == 0) {
+                    ((SLOT(sourcePlayer, sourceSlot).flags >> SLOT_EFFECTS_DISABLED_BIT) & 1) ==
+                            0) {
                 if (Ov002_GetSlotCounterBelowLimit(sourcePlayer, sourceSlot) >= requiredCount) {
                     return PICK_TARGET_MASK;
                 }

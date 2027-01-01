@@ -30,6 +30,7 @@ int Ov021_ChooseCard(PairGame *game) {
     int chosen = 0;
     if (Touch_IsHeld() != 0 || Touch_IsReleased() != 0) {
         Touch_GetPoint(&x, &y);
+        /* A card takes 48 by 72 pixels, and the first one starts at 8, 24. */
         column = (x + 40) / 48 - 1;
         row = (y + 48) / 72 - 1;
         if (column >= 0 && column < COLUMNS && row >= 0 && row < ROWS) {

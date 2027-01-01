@@ -3,6 +3,9 @@
  * area. */
 #include "game/ov011_core.h"
 
+/* How white the lower screen is, 0 to 16, as a sine; an angle of 0x4000 is a right one. */
+#define BRIGHTNESS_AT(angle) (SINE(angle) * 16 >> 12)
+
 /* Back to the choice, after a menu that was closed. */
 void Ov011_ResumeMapAfterMenu(void) {
     MapWork *map = &gOv011_Map;
@@ -53,8 +56,9 @@ void Ov011_FinishViewChange(void) {
     }
 }
 
-/* One frame of the steps 1 to 5. The picture of the island grows around the area while the screen
- * turns white, and then the area appears out of the white; back it is the other way round. */
+/* One frame of STEP_WALK_TO_AREA to STEP_ZOOM_OUT. The picture of the island grows around the area
+ * while the screen turns white, and then the area appears out of the white; back it is the other
+ * way round. */
 void Ov011_UpdateViewChange(void) {
     MapWork *map = &gOv011_Map;
     int timer, brightness;
@@ -71,8 +75,8 @@ void Ov011_UpdateViewChange(void) {
         break;
     case STEP_ZOOM_IN:
         timer = map->viewTimer;
-        Ov000_RemoveBrightPlanes(0, PLANES_AND_BACKDROP);
-        Ov000_AddBrightPlanes(0, PLANES_AND_BACKDROP);
+        Ov000_RemoveBrightPlanes(SCREEN_MAIN, PLANES_AND_BACKDROP);
+        Ov000_AddBrightPlanes(SCREEN_MAIN, PLANES_AND_BACKDROP);
         if (timer == 0) {
             Ov011_HideWindow();
         }
@@ -81,16 +85,16 @@ void Ov011_UpdateViewChange(void) {
             if (brightness > 256) {
                 brightness = 256;
             }
-            Ov000_SetBrightness(0, SINE((brightness << 14) / 256) * 16 >> 12);
+            Ov000_SetBrightness(SCREEN_MAIN, BRIGHTNESS_AT((brightness << 14) / 256));
         }
         map->viewTimer = timer + 20;
         if (map->viewTimer > 512) {
             map->viewTimer = 0;
             map->step++;
-            Ov000_SetBrightness(0, 16);
+            Ov000_SetBrightness(SCREEN_MAIN, 16);
             Ov000_UpdateScreens();
             Ov011_OpenView(VIEW_AREA);
-            Ov000_SetWindowStyle(1);
+            Ov000_SetWindowStyle(WINDOW_CENTRED);
             Ov000_LoadWindowFrame(0);
         }
         break;
@@ -100,8 +104,8 @@ void Ov011_UpdateViewChange(void) {
             timer = 255;
         }
         map->viewTimer = timer;
-        Ov000_HidePlanes(0, PLANE_BG3);
-        Ov000_SetBrightness(0, SINE((timer << 14) / 255 + 0x4000) * 16 >> 12);
+        Ov000_HidePlanes(SCREEN_MAIN, PLANE_BG3);
+        Ov000_SetBrightness(SCREEN_MAIN, BRIGHTNESS_AT((timer << 14) / 255 + 0x4000));
         if (timer == 255) {
             Ov011_ShowWindow();
             Ov011_FinishViewChange();
@@ -120,15 +124,15 @@ void Ov011_UpdateViewChange(void) {
             timer = 255;
         }
         map->viewTimer = timer;
-        Ov000_HidePlanes(0, PLANE_BG0);
-        Ov000_SetBrightness(0, SINE((timer << 14) / 255) * 16 >> 12);
+        Ov000_HidePlanes(SCREEN_MAIN, PLANE_BG0);
+        Ov000_SetBrightness(SCREEN_MAIN, BRIGHTNESS_AT((timer << 14) / 255));
         if (timer == 255 && !Ov000_IsWindowMoving()) {
             map->step++;
             map->viewTimer = 512;
-            Ov000_SetBrightness(0, 16);
+            Ov000_SetBrightness(SCREEN_MAIN, 16);
             Ov000_UpdateScreens();
             Ov011_OpenView(VIEW_ISLAND);
-            Ov000_SetWindowStyle(0);
+            Ov000_SetWindowStyle(WINDOW_NAMED);
             Ov000_LoadWindowFrame(0);
             Ov011_ShowWindow();
         }
@@ -140,18 +144,18 @@ void Ov011_UpdateViewChange(void) {
             timer = 0;
         }
         map->viewTimer = timer;
-        Ov000_RemoveBrightPlanes(0, PLANES_AND_BACKDROP);
-        Ov000_AddBrightPlanes(0, PLANES_AND_BACKDROP);
+        Ov000_RemoveBrightPlanes(SCREEN_MAIN, PLANES_AND_BACKDROP);
+        Ov000_AddBrightPlanes(SCREEN_MAIN, PLANES_AND_BACKDROP);
         if (timer >= 256) {
             brightness = timer - 256;
             if (brightness > 256) {
                 brightness = 256;
             }
-            Ov000_SetBrightness(0, SINE((brightness << 14) / 256) * 16 >> 12);
+            Ov000_SetBrightness(SCREEN_MAIN, BRIGHTNESS_AT((brightness << 14) / 256));
         }
         if (timer < 256) {
             map->viewTimer = 0;
-            Ov000_SetBrightness(0, 0);
+            Ov000_SetBrightness(SCREEN_MAIN, 0);
             if (Ov011_IsMapScriptIdle()) {
                 Ov000_DrawText(GameText_Get(TEXT_TOUCH_AN_AREA), 0);
             }
@@ -197,7 +201,7 @@ int Ov011_UpdateArrival(void) {
             Ov011_RequestMapScript();
             map->step = STEP_SCRIPT;
         } else {
-            StoryEvent_SetTrigger(5);
+            StoryEvent_SetTrigger(STORY_TRIGGER_MAP);
             if (map->view == VIEW_AREA && (Story_GetEventState() || StoryEvent_HasPendingEvent())) {
                 Ov011_StartStory(SCRIPT_STORY);
             } else {
@@ -213,12 +217,12 @@ int Ov011_UpdateArrival(void) {
             map->goalStarted = 0;
         } else if (Ov011_IsMapScriptIdle() && !map->goalDuelist) {
             if (SysWork_GetNextScene()) {
-                if (!SYSTEM_WORK()->noFade) {
+                if (!GetSystemWork()->noFade) {
                     Ov000_FadeOut(0, 16);
                 }
                 map->step++;
             } else {
-                StoryEvent_SetTrigger(5);
+                StoryEvent_SetTrigger(STORY_TRIGGER_MAP);
                 if (Story_GetEventState() || StoryEvent_HasPendingEvent()) {
                     map->step = STEP_READY;
                 } else {
@@ -270,7 +274,7 @@ static inline void openMenu(int heading, int choices) {
     char *choicesText = Ov000_FillInNames(GameText_Get(choices));
 
     Ov000_OpenMenu(0, headingText, choicesText, 1);
-    Ov000_HidePlanes(0, PLANE_BG0);
+    Ov000_HidePlanes(SCREEN_MAIN, PLANE_BG0);
 }
 
 /* One frame of PHASE_CHOOSING; returns 1 when the scene ends. */
@@ -404,14 +408,14 @@ int Ov011_UpdateChoosing(void) {
         break;
     case STEP_LEAVE_MAP:
         if (Ov011_GetSpot()) {
-            Ov011_GetHighlightPhase();
+            Ov011_GetHighlightPhase();      /* the result is not used */
         }
         Ov011_UpdatePlaces();
         if (map->leaveDelay) {
             map->leaveDelay--;
         }
         if (map->leaveDelay == 0) {
-            if (SYSTEM_WORK()->noFade == 0) {
+            if (GetSystemWork()->noFade == 0) {
                 Ov000_FadeOut(0, 16);
             }
             map->step++;

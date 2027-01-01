@@ -2,8 +2,6 @@
 #include "game/buddy_service.h"
 #include "game/network_text.h"
 
-/* Runtime_GetStringLength  the length of a text */
-
 #include <nitro/os_format.h>
 #include <runtime/string_compare.h>
 #include "game/dwc_http.h"

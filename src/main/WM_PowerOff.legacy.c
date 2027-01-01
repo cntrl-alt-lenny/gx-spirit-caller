@@ -2,12 +2,12 @@
 #include <nitro/wm.h>
 
 int WM_PowerOff(WmCallback callback) {
-    int r = WMi_CheckStateEx(1, 2);
+    int result = WMi_CheckStateEx(1, WM_STATE_IDLE);
 
-    if (r != 0) {
-        return r;
+    if (result != WM_ERRCODE_SUCCESS) {
+        return result;
     }
-    WMi_SetCallbackTable(6, (int)callback);
-    r = WMi_SendCommand(6, 0);
-    return r == 0 ? 2 : r;
+    WMi_SetCallbackTable(WM_COMMAND_POWER_OFF, (int)callback);
+    result = WMi_SendCommand(WM_COMMAND_POWER_OFF, 0);
+    return result == WM_ERRCODE_SUCCESS ? WM_ERRCODE_OPERATING : result;
 }

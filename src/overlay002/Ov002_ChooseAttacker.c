@@ -16,7 +16,10 @@
 
 #include "game/ov002_screen_command.h"
 
-/* Select the attacking monster or leave the Battle Phase. Last Turn fixes both slots. */
+/* Chooses the attacking monster, one step of DUEL.battleStepState per call. Returns 1 when there is
+ * one; leaving the Battle Phase sets DUEL.battleStep instead. 0: show the selection. 1: Last Turn
+ * fixes both monsters; the computer chooses; a player gets the selection. 2: read it.
+ * 3-4: nothing was chosen, so ask for the next phase; any other answer goes back to step 1. */
 int Ov002_ChooseAttacker(int player) {
     int slot, target, hasTarget, attackerSlot, targetSlot, other, phases, willAttack;
     char *row;

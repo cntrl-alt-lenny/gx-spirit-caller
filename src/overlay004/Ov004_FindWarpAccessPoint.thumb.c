@@ -1,11 +1,8 @@
 #pragma thumb on
 #include "ov004_warp.h"
 
-/* Our own message, from an alarm: no new network for 2 seconds. */
-#define QUIET_ALARM 19
-
-/* Scans until the access point has opened its network, up to 30 times. Returns 1, or
- * the error below 0. */
+/* Scans until the access point has opened its network, up to 30 times. A scan ends when no new
+ * network comes for 2 seconds. Returns WARP_OK, or the error. */
 int Ov004_FindWarpAccessPoint(void) {
     int tries;
     int i;
@@ -13,7 +10,7 @@ int Ov004_FindWarpAccessPoint(void) {
     int size;
     WarpAccessPointList *found;
     WarpAccessPointList *before = 0;
-    int result = -1;
+    int result = WARP_NO_MEMORY;
     int index = 0;
     int running;
     int count;
@@ -38,11 +35,12 @@ int Ov004_FindWarpAccessPoint(void) {
             break;
         }
         if (Ov004_StartWarpWcmScan(0, 0, 0, 0x30bffe) == 0) {
-            result = -2;
+            result = WARP_NO_NETWORK;
             goto freeScanResults;
         }
         OS_CreateAlarm(&alarm);
-        OS_SetAlarm(&alarm, MS_TO_TICKS(2000), Ov004_PostWarpAlarm, (void *)QUIET_ALARM);
+        OS_SetAlarm(&alarm, MS_TO_TICKS(2000), Ov004_PostWarpAlarm,
+                    (void *)DRIVER_MESSAGE_SCAN_ALARM);
         running = 1;
         count = 0;
         do {
@@ -55,28 +53,28 @@ int Ov004_FindWarpAccessPoint(void) {
             }
             while ((message = Ov004_TakeWarpMessage()) != 0) {
                 switch (message) {
-                case QUIET_ALARM:
+                case DRIVER_MESSAGE_SCAN_ALARM:
                     running = 0;
                     break;
-                case 5:         /* a scan reported a result */
+                case DRIVER_MESSAGE_FOUND:
                     networks = Ov004_CopyWarpScan(gOv004_WarpScans, gOv004_WarpScanLimit);
                     if (networks > count) {
                         count = networks;
                         Os_CancelAlarm(&alarm);
                         OS_SetAlarm(&alarm, MS_TO_TICKS(2000), Ov004_PostWarpAlarm,
-                                    (void *)QUIET_ALARM);
+                                    (void *)DRIVER_MESSAGE_SCAN_ALARM);
                     }
                     break;
-                case 10:        /* the driver is idle again */
+                case DRIVER_MESSAGE_SCAN_ENDED:
                     running = 0;
                     break;
-                case 4:
-                case 8:
-                case 18:
+                case DRIVER_MESSAGE_SCAN_ROUND:
+                case DRIVER_MESSAGE_SCAN_STARTED:
+                case DRIVER_MESSAGE_JOIN_ALARM:
                     break;
                 /* These end it like any other; they are listed for the jump table. */
-                case 12:
-                case 13:
+                case DRIVER_MESSAGE_JOINED:
+                case DRIVER_MESSAGE_JOIN_FAILED:
                 default:
                     running = 0;
                     break;
@@ -91,7 +89,7 @@ int Ov004_FindWarpAccessPoint(void) {
         }
         n = 0;
         if (count >= gOv004_WarpScanLimit) {
-            result = -6;
+            result = WARP_TOO_MANY;
             goto freeScanResults;
         }
         for (i = 0, desc = gOv004_WarpScans; i < count; i++, desc++) {
@@ -103,7 +101,7 @@ int Ov004_FindWarpAccessPoint(void) {
             n++;
         }
         found->count = count;
-        if (gOv004_WarpStep != 1) {
+        if (gOv004_WarpStep != WARP_STEP_STARTED) {
             n = Ov004_CompareWarpScans(found, before, &index);
             if (n != 0) {
                 entry = &found->entries[index];
@@ -115,15 +113,15 @@ int Ov004_FindWarpAccessPoint(void) {
             }
         }
         memcpy(before, found, size);
-        gOv004_WarpStep = 2;
+        gOv004_WarpStep = WARP_STEP_SCANNED;
         Ov004_ReportWarpStatus();
     }
     if (tries >= 30 || Ov004_GetWarpTime() > gOv004_WarpDeadline) {
-        result = -3;
+        result = WARP_NOT_FOUND;
     } else if (gOv004_WarpStopping != 0) {
-        result = -8;
+        result = WARP_STOPPED;
     } else {
-        result = 1;
+        result = WARP_OK;
     }
 freeScanResults:
     if (found != 0) {

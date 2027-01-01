@@ -28,7 +28,7 @@ int Sound_ApplyPlayLimit(SoundEntry *self, int idArg) {
         if (e->id != id) {
             continue;
         }
-        if (!(e->state & SOUND_STARTING)) {
+        if (!(e->flags & SOUND_STARTING)) {
             continue;
         }
         if (!(e->id & SOUND_ID_EFFECT) || e == self) {

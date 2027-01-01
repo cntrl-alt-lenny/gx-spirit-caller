@@ -1,10 +1,11 @@
 #include "game/dma.h"
+#include "game/hw_registers.h"
 
 extern void OS_HaltForever(void);
 
 void MIi_CheckAnotherAutoDMA(int channel, unsigned int mode) {
     int index;
-    unsigned int *control = (unsigned int *)0x040000b8;
+    unsigned int *control = (unsigned int *)REG_ADDR_DMA0CNT;
 
     for (index = 0; index < 3; index++, control += 3) {
         unsigned int value, current;

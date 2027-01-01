@@ -6,6 +6,7 @@
 #include <nitro/os_time.h>
 
 #include "game/dwc_match.h"
+#include "game/dwc_errors.h"
 
 extern int Dwc_ClosePlayerConnection(int playerId);
 struct Gt2Socket;
@@ -138,7 +139,7 @@ int DwcMatch_HandleMatchCommand(int command, int profileId, int address, int por
             break;
         }
         if (count > 0 && data[0] == DWC_DENY_FULL) {
-            DwcMatch_Fail(13, 0);
+            DwcMatch_Fail(DWC_ERROR_HOST_FULL, 0);
             return 0;
         }
         return DwcMatch_RetrySearch((void *)DWC_MATCH->requestProfileId);
@@ -257,7 +258,7 @@ int DwcMatch_HandleMatchCommand(int command, int profileId, int address, int por
             ((DwcMatchWork *)(index + (unsigned int)DWC_MATCH))->playerIds[0] = localPlayerId;
             work = DWC_MATCH;
             work->profileIds[index] = DWC_MATCH->ownProfileId;
-            DwcMatch_AdvancePeerSetup(3);
+            DwcMatch_AdvancePeerSetup(DWC_SETUP_LIST_ENDED);
             break;
         }
         playerId = data[2] & 0xff;
@@ -295,7 +296,7 @@ int DwcMatch_HandleMatchCommand(int command, int profileId, int address, int por
             break;
         }
         DWC_MATCH->introducedCount++;
-        DwcMatch_AdvancePeerSetup(0);
+        DwcMatch_AdvancePeerSetup(DWC_SETUP_NEXT_PEER);
         break;
     case DWC_CMD_MOVE:
         if (DWC_MATCH->state != DWC_STATE_WAIT_HOST &&
@@ -377,7 +378,7 @@ int DwcMatch_HandleMatchCommand(int command, int profileId, int address, int por
         }
         break;
     case DWC_CMD_HOST_DONE:
-        DwcMatch_Fail(12, 0);
+        DwcMatch_Fail(DWC_ERROR_HOST_DONE, 0);
         return 0;
     case DWC_CMD_FRIEND_CHECK:
         if (DWC_MATCH->matchType != DWC_MATCH_FRIENDS || DWC_MATCH->relaxFriendChecks != 0) {

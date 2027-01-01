@@ -1,14 +1,10 @@
 #include "game/runtime_state.h"
 #include "game/shop_stock.h"
 #include "game/scene2d.h"
+#include "game/ov008_core.h"
 
-/*
- * Runtime_SetRandomSeed  seed the generator with the frame number
- * rand  next random value, 0 to 32767
- */
-
-#define PACK_AT(base) ((SavedPack *)((base) + 0x156c))
-
+/* Sells some of each pack on sale: 0 to 3 copies of an old one, 1 to 4 of a new one, 2 to 5 of the
+ * two newest kinds. The stock does not go below 0. */
 void PackShop_SellSome(void) {
     int i;
     int sold;
@@ -17,18 +13,18 @@ void PackShop_SellSome(void) {
     Runtime_SetRandomSeed(gSharedState.frame);
     /* Starting at packs changes the address calculation. Keep the save base here. */
     base = (unsigned char *)&gSave;
-    for (i = 0; i < 26; i++, base += sizeof(SavedPack)) {
+    for (i = 0; i < PACK_COUNT; i++, base += sizeof(SavedPack)) {
         switch (PACK_AT(base)->state) {
-        case 0:
+        case PACK_NOT_ON_SALE:
             continue;
-        case 1:
+        case PACK_OLD:
             sold = rand() % 4;
             break;
-        case 2:
+        case PACK_NEW:
             sold = rand() % 4 + 1;
             break;
-        case 3:
-        case 4:
+        case PACK_NEWER:
+        case PACK_NEWEST:
             sold = rand() % 4 + 2;
             break;
         default:

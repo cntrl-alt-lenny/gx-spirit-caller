@@ -5,5 +5,5 @@ void Ov004_ReadAccessPointSearchInput(void) {
         return;
     }
     Ov004_StopSound();
-    Ov004_AnswerButtonBar(0);
+    Ov004_AnswerButtonBar(UI_BAR_LEFT);
 }

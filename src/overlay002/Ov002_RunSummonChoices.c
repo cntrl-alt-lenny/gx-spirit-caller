@@ -13,6 +13,8 @@ extern int Card_IsElementalHero(int id);
 extern int Card_IsAncientGear(int id);
 #include "game/ov002_screen_command.h"
 
+/* Runs the choices that the card being summoned needs: tributes, costs or materials. Once they are
+ * made it picks a zone and starts the summon. Returns 1 when they are made or have failed. */
 int Ov002_RunSummonChoices(void) {
     int result;
     int i;

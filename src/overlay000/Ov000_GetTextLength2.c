@@ -1,4 +1,5 @@
-/* The length of a text in bytes, like Ov000_GetTextLength; 0 for no text. */
+/* The length of a text in bytes; 0 for no text. Ov000_GetTextLength does the same for signed char:
+ * the original has both. */
 #include "game/ov000_story.h"
 
 int Ov000_GetTextLength2(const char *text) {

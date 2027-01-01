@@ -1,4 +1,4 @@
-#include "game/ov002_effect_cards.h"
+#include "game/card_ids.h"
 #include "game/ov002_duel.h"
 #include "game/ov002_core.h"
 #include "game/ov002_card_search.h"
@@ -21,7 +21,7 @@ void Ov002_ComputeBaseCardStats(int side, int slot, Ov002CardStats *out) {
     id = gOv002_Duel.players[side & 1].slots[slot].card.id;
     flags = gOv002_Duel.players[side & 1].slots[slot].flags;
     active = gOv002_Duel.players[side & 1].slots[slot].active;
-    active = active & ~((flags >> 6) & 1) & ~(((flags >> 1) | (flags >> 2)) & 1);
+    active = EFFECT_ACTIVE(active, flags);
     out->id = id;
     swapped = 0;
     out->baseAttack = Card_GetAttack(out->id);

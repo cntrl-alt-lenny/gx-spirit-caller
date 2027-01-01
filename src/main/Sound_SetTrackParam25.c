@@ -1,7 +1,7 @@
-/* Sound_SetTrackParam25: thunk — `Sound_SetTrackParams26And25(a, -1, b)`. */
-
 #include "game/sound_playback.h"
 
-int Sound_SetTrackParam25(int a, int b) {
-    return Sound_SetTrackParams26And25(a, -1, b);
+/* Sets track parameter 25 of the sound with this id and leaves 26. Returns 0 when there is no
+ * such sound or it is a stream. */
+int Sound_SetTrackParam25(int id, int value) {
+    return Sound_SetTrackParams26And25(id, -1, value);
 }

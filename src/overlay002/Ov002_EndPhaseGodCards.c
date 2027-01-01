@@ -18,8 +18,8 @@ int Ov002_EndPhaseGodCards(int turnPlayer) {
             unsigned flags = base->slots[slot].flags;
             if ((flags >> 4) & 1) {
                 unsigned faceUp = base->slots[slot].faceUp;
-                faceUp &= ~((flags >> 6) & 1);
-                unsigned enabled = ~(((flags >> 1) | (flags >> 2)) & 1);
+                faceUp &= ~((flags >> SLOT_EFFECTS_DISABLED_BIT) & 1);
+                unsigned enabled = ~SLOT_PENDING(flags);
                 if (!(faceUp & enabled)) {
                     continue;
                 }

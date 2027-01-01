@@ -3,7 +3,7 @@
 
 /* Runs the current step. Returns 1 when all are done. */
 int Ov023_RunNameEntryScene(void) {
-    Ov023Step step = gOv023_NameEntrySteps.steps[gOv023_NameEntry.step];
+    SceneStep step = gOv023_NameEntrySteps.steps[gOv023_NameEntry.step];
 
     if (step != 0) {
         if (step() != 0) {

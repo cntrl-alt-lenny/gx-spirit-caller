@@ -24,9 +24,9 @@ extern int TextureVram_Init(u16 textureBanks, u16 paletteBanks, u32 compressedEn
 extern void Card_ClearNewMarks(void);
 
 int Ov002_InitDuelGraphics(void) {
-    *(volatile u16 *)0x04000304 |= 0x8000;
-    G2x_SetPlaneBrightness((volatile u16 *)0x04000050, 0x3f, -16);
-    G2x_SetPlaneBrightness((volatile u16 *)0x04001050, 0x3f, -16);
+    REG_POWCNT1 |= 0x8000;
+    G2x_SetPlaneBrightness(&REG_BLDCNT, 0x3f, -16);
+    G2x_SetPlaneBrightness(&REG_DB_BLDCNT, 0x3f, -16);
     MIi_CpuClearFast(0xc0, (void *)0x07000000, 0x400);
     MIi_CpuClearFast(0xc0, (void *)0x07000400, 0x400);
     MIi_CpuClearFast(0, (void *)0x05000000, 0x400);
@@ -38,19 +38,19 @@ int Ov002_InitDuelGraphics(void) {
     GX_SetBankForTex(3);
     GX_SetBankForTexPltt(0x10);
     GX_SetGraphicsMode(1, 0, 1);
-    *(volatile u32 *)0x04000540 = 2;
-    *(volatile u32 *)0x04000000 = (*(volatile u32 *)0x04000000 & ~0x1f00) | 0x100;
-    *(volatile u16 *)0x04000008 = (*(volatile u16 *)0x04000008 & ~3) | 2;
+    REG_SWAP_BUFFERS = 2;
+    REG_DISPCNT = (REG_DISPCNT & ~0x1f00) | 0x100;
+    REG_BG0CNT = (REG_BG0CNT & ~3) | 2;
     GX_DispOn();
     GX_SetBankForSubBG(4);
     GX_SetBankForSubOBJ(8);
     GX_SetBankForSubBGExtPltt(0x80);
     GX_SetBankForSubOBJExtPltt(0x100);
     GXS_SetGraphicsMode(0);
-    *(volatile u32 *)0x04001000 = (*(volatile u32 *)0x04001000 & ~0x1f00) | 0x1000;
-    *(volatile u32 *)0x04001000 = (*(volatile u32 *)0x04001000 & 0xffcfffef) | 0x200010;
+    REG_DB_DISPCNT = (REG_DB_DISPCNT & ~0x1f00) | 0x1000;
+    REG_DB_DISPCNT = (REG_DB_DISPCNT & 0xffcfffef) | 0x200010;
     Layer_SetSpriteMapping(9, 2);
-    *(volatile u32 *)0x04001000 |= 0x10000;
+    REG_DB_DISPCNT |= 0x10000;
     NNS_G2dInitOamManagerModule();
     NNS_G2dGetNewOamManagerInstance(&gOv002_DuelSpriteOamManager, 0, 0x80, 0, 0x20, 0);
     NNS_G2dGetNewOamManagerInstance(&gOv002_BoardOamManager, 0, 0x80, 0, 0x20, 1);

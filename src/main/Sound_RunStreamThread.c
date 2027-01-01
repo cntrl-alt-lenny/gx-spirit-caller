@@ -35,11 +35,14 @@ void Sound_RunStreamThread(void) {
             }
             player = node->player;
             if (player->flags & SOUND_STREAM_IN_USE) {
+                /* cursors[0] counts the blocks read ahead into the ring, cursors[1] those
+                 * played. The ring holds 8 blocks of 0x200 bytes for each channel, the
+                 * channels 0x1000 apart. */
                 cursors = player->cursors;
                 if (player->flags & SOUND_STREAM_END_REACHED) {
                     player->endCountdown--;
                     if (player->endCountdown <= 0) {
-                        player->flags |= 0x801;
+                        player->flags |= SOUND_STREAM_ENDED | SOUND_STREAM_STOPPED;
                     }
                 }
                 if (!(player->flags & SOUND_STREAM_PREPARED)) {
@@ -71,7 +74,9 @@ void Sound_RunStreamThread(void) {
                         int offset;
                         unsigned int slot;
                         int channel;
+
                         channel = 0;
+                        /* slot >> 20 is (blockCount & 7) * 0x200 */
                         slot = (unsigned int)cursors[1].blockCount << 29;
                         offset = 0;
                         do {
@@ -83,6 +88,7 @@ void Sound_RunStreamThread(void) {
                         {
                             unsigned int pos = cursors[1].pos + player->blockStep;
                             unsigned int end = player->end;
+
                             if (pos >= end) {
                                 pos = player->header->loopStart + (pos - end);
                                 if (player->flags & SOUND_STREAM_NO_LOOP) {

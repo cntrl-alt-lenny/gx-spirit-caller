@@ -5,6 +5,18 @@
 
 /* Create, configure and release animation tracks and their state. */
 
+/* mode of the Object3d_Set...Mode functions. Only ANIMATION_SET_FRAME uses frame. */
+enum {
+    ANIMATION_REWIND,               /* to frame 0, and stop */
+    ANIMATION_PLAY,
+    ANIMATION_PLAY_BACKWARD,
+    ANIMATION_STEP,                 /* one frame */
+    ANIMATION_STEP_BACKWARD,
+    ANIMATION_STOP,
+    ANIMATION_SET_FRAME,            /* and stop */
+    ANIMATION_NEW_FRAME             /* clears the done mark: Object3d_Update advances it again */
+};
+
 extern void *Object3d_AllocColourStates(int count);
 extern void *Object3d_AllocMatrixStates(int count);
 extern void *Object3d_AllocTextureStates(int count);
@@ -21,11 +33,16 @@ extern int Object3d_FreeTextureStates(void *block);
 extern int Object3d_FreeTextureTracks(TextureTracks *list);
 extern int Object3d_FreeVisibilityStates(void *block);
 extern int Object3d_FreeVisibilityTracks(VisibilityTracks *list);
-extern int Object3d_SetColourAnimationMode(Object3d *o, unsigned int mode, int val, int flag);
-extern int Object3d_SetMatrixAnimationMode(Object3d *object, unsigned int mode, unsigned int val,
-    int flag);
-extern int Object3d_SetNodeAnimationMode(Object3d *object, int mode, unsigned int val, int flag);
-extern int Object3d_SetTextureFrameMode(Object3d *o, unsigned int mode, int val, int flag);
-extern int Object3d_SetVisibilityFrameMode(Object3d *o, unsigned int mode, int val, int flag);
+/* The five below: mode is ANIMATION_...; loop is 0 or 1; negative leaves it as it is, but the node
+ * animation stores it in any case. */
+extern int Object3d_SetColourAnimationMode(Object3d *object, unsigned int mode, int frame,
+    int loop);
+extern int Object3d_SetMatrixAnimationMode(Object3d *object, unsigned int mode,
+    unsigned int frame, int loop);
+extern int Object3d_SetNodeAnimationMode(Object3d *object, int mode, unsigned int frame,
+    int loop);
+extern int Object3d_SetTextureFrameMode(Object3d *object, unsigned int mode, int frame, int loop);
+extern int Object3d_SetVisibilityFrameMode(Object3d *object, unsigned int mode, int frame,
+    int loop);
 
 #endif /* GAME_OBJECT_ANIMATION_H_ */

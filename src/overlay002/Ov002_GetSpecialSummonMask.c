@@ -1,5 +1,4 @@
-#include "game/ov002_decision_cards.h"
-#include "game/ov002_effect_cards.h"
+#include "game/card_ids.h"
 #include "game/ov002_turn.h"
 #include "game/card_text.h"
 #include "game/ov002_card_search.h"
@@ -11,6 +10,8 @@
 
 enum { SPECIAL_SUMMON_MASK = 4 };
 
+/* SPECIAL_SUMMON_MASK if this card has a way of its own to be Special Summoned and the player can
+ * use it now, else 0. For some reasons the local player is told why in DUEL.actionBlockReason. */
 int Ov002_GetSpecialSummonMask(int player, int copy) {
     int card = DUEL.records[copy].id;
     int actions = 0;

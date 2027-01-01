@@ -33,6 +33,7 @@ enum {
 
 /* One more state of an item: the puzzle, or one below the difficulty, was never played. */
 #define ITEM_UNPLAYED 8
+#define LEVELS 2                    /* how deep the tree may be */
 
 /* Texts of the game. The names of the puzzles are among the first ones. */
 enum { TEXT_OK = 0x1f, TEXT_BEGINNER = 0x291, TEXT_INTERMEDIATE, TEXT_ADVANCED };
@@ -105,7 +106,7 @@ int Ov010_OpenPuzzleWindow(int time);
 /* How far the list scrolls: the part that does not fit, rounded up to whole rows. */
 int Ov010_GetPuzzleScrollMax(void) {
     int rowHeight = Ov005_GetRowHeight(gOv010_Puzzles.list);
-    int max = rowHeight * Ov005_CountShownItems(gOv010_Puzzles.tree, 2) - LIST_HEIGHT;
+    int max = rowHeight * Ov005_CountShownItems(gOv010_Puzzles.tree, LEVELS) - LIST_HEIGHT;
 
     if (max < 0) {
         max = 0;
@@ -313,7 +314,7 @@ int Ov010_UpdatePuzzleList(Sprite **out) {
         }
         puzzles->flags.findCursor = 0;
     }
-    Ov010_SetCursorRange(&puzzles->cursor, 0, Ov005_CountShownItems(puzzles->tree, 2) - 1);
+    Ov010_SetCursorRange(&puzzles->cursor, 0, Ov005_CountShownItems(puzzles->tree, LEVELS) - 1);
     return used + Ov010_UpdateCursor(&puzzles->cursor, ONE_FRAME, &puzzles->sprites, out);
 }
 
@@ -338,7 +339,7 @@ int Ov010_ReadPuzzleListKeys(void) {
                 Ov005_ScrollTreeListUp(puzzles->list, ROW_TIME);
             }
         } else if ((gKeys.repeated & KEY_DOWN)
-            && (i = puzzles->cursor.row, i < Ov005_CountShownItems(puzzles->tree, 2) - 1)) {
+            && (i = puzzles->cursor.row, i < Ov005_CountShownItems(puzzles->tree, LEVELS) - 1)) {
             if (Ov010_MoveCursorDown(&puzzles->cursor) == 0) {
                 Ov005_ScrollTreeListDown(puzzles->list, ROW_TIME);
             }
@@ -499,7 +500,7 @@ int Ov010_InitPuzzles(void) {
         for (i = 1; i <= Ov005_GetTreeItemCount(puzzles->tree); i++) {
             int puzzle;
 
-            Ov005_GetItemValue(puzzles->tree, i);
+            Ov005_GetItemValue(puzzles->tree, i);       /* the results of both are not used */
             Ov005_GetItemGroup(puzzles->tree, i);
             puzzle = (u16)Ov005_GetItemGroup(gOv010_Puzzles.tree, i);
             if (Ov005_GetChildCount(puzzles->tree, i) == 0) {
@@ -579,7 +580,7 @@ int Ov010_InitPuzzles(void) {
         }
 
         Ov005_InitTreeList(puzzles->list, puzzles->tree, &area, 0, 15, Ov010_GetPuzzleRow);
-        puzzles->list->levels = 2;
+        puzzles->list->levels = LEVELS;
         Ov005_SetTouchCallback(puzzles->list, Ov010_OnPuzzleTouched);
         Ov005_SetScrollCallback(puzzles->list, Ov010_OnPuzzleScrolled);
         if (gSharedState.duelResult != 0) {
@@ -588,7 +589,7 @@ int Ov010_InitPuzzles(void) {
             count = 0;              /* the row of the puzzle, but nothing uses it */
             for (i = 1; i <= Ov005_GetTreeItemCount(puzzles->tree); i++) {
                 name = Ov005_GetItemValue(puzzles->tree, i);
-                Ov005_GetItemGroup(puzzles->tree, i);
+                Ov005_GetItemGroup(puzzles->tree, i);   /* the result is not used */
                 puzzle = (u16)Ov005_GetItemGroup(gOv010_Puzzles.tree, i);
                 if (name != 0 && puzzle == gSharedState.puzzle) {
                     count += Ov010_CountShownPuzzles(puzzles->tree, i);
@@ -699,7 +700,7 @@ int Ov010_FadePuzzlesIn(void) {
     int used = 0;
     Sprite *out = gOv010_PuzzleSprites.entries;
     Puzzles *puzzles = &gOv010_Puzzles;
-    int brightness = GXx_GetMasterBrightness_(REG_MASTER_BRIGHT);
+    int brightness = GXx_GetMasterBrightness_(&REG_MASTER_BRIGHT);
 
     REG_DB_DISPCNT = (REG_DB_DISPCNT & ~PLANES_MASK) | PLANES(ALL_PLANES);
     ((volatile Ov010BgControl *)&REG_DB_BG0CNT)->priority = 2;
@@ -718,7 +719,7 @@ int Ov010_FadePuzzlesIn(void) {
     if (used > 0) {
         NNS_G2dEntryOamManagerOam(&puzzles->sprites, gOv010_PuzzleSprites.entries, (u16)used);
     }
-    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, brightness);
+    GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, brightness);
     if (gOv010_Scene.fade == 0) {
         int page = PAGE_LIST;
 
@@ -919,7 +920,7 @@ int Ov010_FadePuzzlesOut(void) {
     Sprite *out;
     int used;
 
-    brightness = GXx_GetMasterBrightness_(REG_MASTER_BRIGHT);
+    brightness = GXx_GetMasterBrightness_(&REG_MASTER_BRIGHT);
     out = gOv010_PuzzleSprites.entries;
     used = 0;
     NNS_G2dApplyOamManagerToHW(&gOv010_Puzzles.sprites);
@@ -936,7 +937,7 @@ int Ov010_FadePuzzlesOut(void) {
     if (used > 0) {
         NNS_G2dEntryOamManagerOam(&puzzles->sprites, gOv010_PuzzleSprites.entries, (u16)used);
     }
-    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, brightness);
+    GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, brightness);
     if (gOv010_Scene.fade == 0) {
         REG_DB_DISPCNT &= ~PLANES_MASK;
     }

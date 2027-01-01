@@ -2,10 +2,6 @@
 #include "game/glyph_tiles.h"
 #include "game/display_tables.h"
 
-typedef unsigned int u32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-
 static inline u32 readWord(u32 src) {
     u32 shift = (src & 3) * 8;
     const u32 *p = (const u32 *)(src & ~3);

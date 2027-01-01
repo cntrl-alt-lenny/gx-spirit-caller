@@ -10,5 +10,6 @@ void Story_LoadResultScript(StoryRequest *event) {
     unsigned int result = SysWork_GetDuelResult();
     int chapter = Story_GetChapter();
     int part = Story_GetPart();
-    event->script = Ov000_LoadScript(chapter, part, duelist, result + 2);
+
+    event->script = Ov000_LoadScript(chapter, part, duelist, result + DUELIST_SCRIPT_RESULT);
 }

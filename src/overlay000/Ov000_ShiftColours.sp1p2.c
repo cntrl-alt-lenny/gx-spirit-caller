@@ -1,6 +1,6 @@
 /* Shifts one component of all colours of the picture. The amount goes to and fro between two
  * values: `phase` is the place in the swing, 0 to FX(255). For the picture behind (`front` 0) it
- * does nothing: it returns when that is loaded, probably a mistake of the original. */
+ * does nothing, a mistake of the original: it returns when that is loaded. */
 #include "game/ov000_story.h"
 
 void Ov000_ShiftColours(int front, int component, int from, int to, int phase) {

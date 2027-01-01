@@ -5,6 +5,18 @@ enum {
     SOUND_CARD_GET = 0x5f, SOUND_PASSWORD = 0x98, SOUND_PASSWORD_OK, SOUND_PASSWORD_BAD
 };
 
+#define KEYPAD_ROWS 4
+#define KEYPAD_COLUMNS 4
+#define REPEAT_DELAY 20             /* frames, for the pen on an arrow */
+#define REPEAT_INTERVAL 6
+
+/* Display.timer during the check */
+enum {
+    CHECK_SOUND_TIME = 0x80, CHECK_RESULT_TIME = 0x100,
+    CHECK_CLOSE_TIME = 0x178,       /* the dialog goes */
+    CHECK_END_TIME = 0x180
+};
+
 /* Writes the digit of the chosen key and goes on to the next one. */
 static inline void typeDigit(Keypad *keypad) {
     keypad->digits &= ~(0xf << (keypad->position * 4));
@@ -19,14 +31,14 @@ static inline void typeDigit(Keypad *keypad) {
     switch ((keypad)->row) { \
     case 3: \
         if ((keypad)->column > 0) { \
-            Sound_PlayEffect(SOUND_DECIDE, -1, 0, 1); \
+            PLAY_SOUND(SOUND_DECIDE); \
             typeDigit(keypad); \
         } else { \
-            Sound_PlayEffect(SOUND_UNABLE, -1, 0, 1); \
+            PLAY_SOUND(SOUND_UNABLE); \
         } \
         break; \
     case 2: \
-        Sound_PlayEffect(SOUND_DECIDE, -1, 0, 1); \
+        PLAY_SOUND(SOUND_DECIDE); \
         if ((keypad)->column > 0) { \
             typeDigit(keypad); \
         } else { \
@@ -36,7 +48,7 @@ static inline void typeDigit(Keypad *keypad) {
         break; \
     case 1: \
         if ((keypad)->column > 0) { \
-            Sound_PlayEffect(SOUND_DECIDE, -1, 0, 1); \
+            PLAY_SOUND(SOUND_DECIDE); \
             typeDigit(keypad); \
         } else { \
             return Ov009_SubmitPassword(keypad); \
@@ -45,17 +57,17 @@ static inline void typeDigit(Keypad *keypad) {
     case 0: \
         switch ((keypad)->column) { \
         case 1: \
-            Sound_PlayEffect(SOUND_DECIDE, -1, 0, 1); \
+            PLAY_SOUND(SOUND_DECIDE); \
             typeDigit(keypad); \
             break; \
         case 2: \
-            Sound_PlayEffect(SOUND_CURSOR, -1, 0, 1); \
+            PLAY_SOUND(SOUND_CURSOR); \
             if ((keypad)->position < DIGITS - 1) { \
                 (keypad)->position++; \
             } \
             break; \
         case 3: \
-            Sound_PlayEffect(SOUND_CURSOR, -1, 0, 1); \
+            PLAY_SOUND(SOUND_CURSOR); \
             if ((keypad)->position > 0) { \
                 (keypad)->position--; \
             } \
@@ -85,41 +97,41 @@ int Ov009_RunKeypad(Keypad *keypad) {
             } else if (repeated & KEY_L) {
                 if (keypad->position < DIGITS - 1) {
                     keypad->position++;
-                    Sound_PlayEffect(SOUND_CURSOR, -1, 0, 1);
+                    PLAY_SOUND(SOUND_CURSOR);
                 }
             } else if (repeated & KEY_R) {
                 if (keypad->position > 0) {
                     keypad->position--;
-                    Sound_PlayEffect(SOUND_CURSOR, -1, 0, 1);
+                    PLAY_SOUND(SOUND_CURSOR);
                 }
             } else if (pressed & KEY_B) {
                 if (keypad->position == DIGITS - 1) {
-                    Sound_PlayEffect(SOUND_RETURN, -1, 0, 1);
+                    PLAY_SOUND(SOUND_RETURN);
                     endScripts();
                     return 1;
                 } else {
-                    Sound_PlayEffect(SOUND_UNABLE, -1, 0, 1);
+                    PLAY_SOUND(SOUND_UNABLE);
                     keypad->position++;
                 }
             } else if (repeated & KEY_LEFT) {
-                Sound_PlayEffect(SOUND_CURSOR, -1, 0, 1);
+                PLAY_SOUND(SOUND_CURSOR);
                 if (--keypad->column < 0) {
-                    keypad->column = 3;
+                    keypad->column = KEYPAD_COLUMNS - 1;
                 }
             } else if (repeated & KEY_RIGHT) {
-                Sound_PlayEffect(SOUND_CURSOR, -1, 0, 1);
-                if (++keypad->column >= 4) {
+                PLAY_SOUND(SOUND_CURSOR);
+                if (++keypad->column >= KEYPAD_COLUMNS) {
                     keypad->column = 0;
                 }
             } else if (repeated & KEY_UP) {
-                Sound_PlayEffect(SOUND_CURSOR, -1, 0, 1);
-                if (++keypad->row >= 4) {
+                PLAY_SOUND(SOUND_CURSOR);
+                if (++keypad->row >= KEYPAD_ROWS) {
                     keypad->row = 0;
                 }
             } else if (repeated & KEY_DOWN) {
-                Sound_PlayEffect(SOUND_CURSOR, -1, 0, 1);
+                PLAY_SOUND(SOUND_CURSOR);
                 if (--keypad->row < 0) {
-                    keypad->row = 3;
+                    keypad->row = KEYPAD_ROWS - 1;
                 }
             }
         } else {
@@ -127,28 +139,28 @@ int Ov009_RunKeypad(Keypad *keypad) {
                 Ov009_FindTouchedKey(keypad);
             }
             if (Ov009_IsButtonTouched(keypad, &gOv009_BackButton) != 0 && Touch_IsPressed() != 0) {
-                Sound_PlayEffect(SOUND_RETURN, -1, 0, 1);
+                PLAY_SOUND(SOUND_RETURN);
                 endScripts();
                 return 1;
             }
             /* The arrows repeat while the pen stays on them. */
             if (Ov009_IsButtonTouched(keypad, &gOv009_LeftButton) != 0) {
                 keypad->timer++;
-                if (keypad->timer >= 20) {
-                    keypad->timer -= 6;
+                if (keypad->timer >= REPEAT_DELAY) {
+                    keypad->timer -= REPEAT_INTERVAL;
                     if (keypad->position < DIGITS - 1) {
                         keypad->position++;
-                        Sound_PlayEffect(SOUND_CURSOR, -1, 0, 1);
+                        PLAY_SOUND(SOUND_CURSOR);
                     }
                 }
             }
             if (Ov009_IsButtonTouched(keypad, &gOv009_RightButton) != 0) {
                 keypad->timer++;
-                if (keypad->timer >= 20) {
-                    keypad->timer -= 6;
+                if (keypad->timer >= REPEAT_DELAY) {
+                    keypad->timer -= REPEAT_INTERVAL;
                     if (keypad->position > 0) {
                         keypad->position--;
-                        Sound_PlayEffect(SOUND_CURSOR, -1, 0, 1);
+                        PLAY_SOUND(SOUND_CURSOR);
                     }
                 }
             }
@@ -161,27 +173,27 @@ int Ov009_RunKeypad(Keypad *keypad) {
     case STEP_CHECK: {
         int isDialogGone = Ov009_UpdateDialog(&gOv009_Dialog);
 
-        if (gOv009_Display.timer == 0x80) {
-            Sound_PlayEffect(SOUND_PASSWORD, -1, 0, 1);
+        if (gOv009_Display.timer == CHECK_SOUND_TIME) {
+            PLAY_SOUND(SOUND_PASSWORD);
         }
-        if (gOv009_Display.timer == 0x100) {
+        if (gOv009_Display.timer == CHECK_RESULT_TIME) {
             if (keypad->price > 0) {
                 gOv009_Display.state = DISPLAY_RIGHT;
-                Sound_PlayEffect(SOUND_PASSWORD_OK, -1, 0, 1);
+                PLAY_SOUND(SOUND_PASSWORD_OK);
             } else {
                 gOv009_Display.state = DISPLAY_WRONG;
-                Sound_PlayEffect(SOUND_PASSWORD_BAD, -1, 0, 1);
+                PLAY_SOUND(SOUND_PASSWORD_BAD);
             }
         }
-        if (gOv009_Display.timer == 0x178) {
+        if (gOv009_Display.timer == CHECK_CLOSE_TIME) {
             gOv009_Dialog.finished = 1;
         }
-        if (gOv009_Display.timer > 0x180 && isDialogGone != 0) {
+        if (gOv009_Display.timer > CHECK_END_TIME && isDialogGone != 0) {
             if (keypad->price > 0) {
                 Ov009_SetDisplayCardShown(&gOv009_Display, 1);
                 Ov009_SetDisplayCard(&gOv009_Display, keypad->card, 1);
                 Ov009_OpenDialog(&gOv009_Dialog, DIALOG_PRICE);
-                Sound_PlayEffect(SOUND_CARD_GET, -1, 0, 1);
+                PLAY_SOUND(SOUND_CARD_GET);
             } else {
                 Ov009_OpenDialog(&gOv009_Dialog, DIALOG_NOT_AVAILABLE);
             }

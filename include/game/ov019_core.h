@@ -204,19 +204,14 @@ extern int Ov019_AddDialogSprites(Dialog *dialog);
 
 extern int Duelist_GetRecord(int duelist, int result);
 extern int Duelist_GetPerson(int duelist);      /* the same number for all numbers of one person */
-/* Duelist_IsPlaceVisible  ListEntry.showPlace */
 extern int Duelist_GetRecordedArea(int duelist);      /* recorded area */
-/* Story_GetPhase  one of eight parts, from 1 */
+/* `phase`: Story_GetPhase, one of eight parts of the story, from 1 */
 extern int Deck_ChooseForPerson(int person, int phase, int chapter, int part, int firstOnly);
 extern char *Deck_GetName(int index);       /* its name */
-/* Deck_GetLevel  its level */
 extern int Deck_LevelToStars(int level);        /* the number of stars */
 
-/* SysWork_GetTime  the time of the day */
-#define DAY_OVER 0xff
-
-/* What it stands for is not known; with it the player can still go out when the day is over. */
-#define SYSTEM_FLAG_24() (GetSystemWork()->staysUp)
+/* The last value of SysWork_GetTime: nobody can be visited, unless SystemWork.staysUp is set. */
+#define TIME_END_OF_DAY 255
 
 extern void Ov019_ConstructDialog(void *obj);
 extern void Ov019_ConstructInfo(void *obj);

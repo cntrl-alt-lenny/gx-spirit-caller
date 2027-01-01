@@ -51,7 +51,7 @@ void Ov004_ReadConsoles(void) {
                 scene->isCursorHidden = 1;
             }
             scene->cursor = row;
-            j = row % 4;
+            j = row % 4;            /* a mistake of the original: the slots go by LIST_ROWS, 5 */
             if (scene->drawn[j].kind == ROW_OLD_GAME || scene->drawn[j].kind == ROW_FREE ||
                 scene->drawn[j].kind >= ROW_FIRST_CARD) {
                 scene->pressedRow = j;
@@ -69,7 +69,7 @@ void Ov004_ReadConsoles(void) {
                    (i + 1) * ROW_HEIGHT <= scene->scroll + SHOWN_HEIGHT &&
                    Ov004_GetConsole(i, 0)) {
             i = scene->cursor;
-            j = i % 4;
+            j = i % 4;              /* as above */
             scene->pressedRow = j;
             if (scene->drawn[j].kind == ROW_OLD_GAME || scene->drawn[j].kind == ROW_FREE ||
                 scene->drawn[j].kind >= ROW_FIRST_CARD) {

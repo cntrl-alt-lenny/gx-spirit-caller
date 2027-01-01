@@ -158,15 +158,8 @@ extern int Ov013_GetPlacePicture(int place);
 extern void Ov013_GoToPlace(int place, int atOnce);
 extern int Ov013_StartPlaceScript(void);
 
-#define SYSTEM_WORK() GetSystemWork()
-
-/* What a script talks about, at 0x810 of the same work. */
 #include "game/system_work.h"
-extern StoryRequest *SysWork_GetStoryEvent(void);
-#define SCRIPT_WORK() SysWork_GetStoryEvent()
-
 extern u32 Academy_GetOpenPlaces(void);                 /* SavedSystem.places */
-/* Store_GetClerk  CLERK_... in the store now */
 extern int ReferenceRoom_IsOpen(void);                 /* not 0: the reference room is open */
 /* The scripts that have to run in the store and in the reference room: 0 when the player comes, 1
  * after the menu of the place. */
@@ -185,70 +178,19 @@ enum {
     SCRIPT_CL_TU_1 = 0x40000, SCRIPT_CL_TU_2 = 0x80000, SCRIPT_CL_TU_3 = 0x100000
 };
 
-extern int Story_GetEventState(void);                 /* not 0: the story goes on here */
-extern int StoryEvent_HasPendingEvent(void);                 /* the same; the difference is not known */
-struct StoryRequest;
-extern struct StoryRequest *Story_PrepareScript(void);               /* prepares its script */
-extern int SysWork_GetNextScene(void);                 /* not 0: another scene follows, like a duel */
-/* Duelist_SetPosition  0 is the player: the place on the map */
 extern void SysWork_SetPlace(u32 place);           /* where the player is now */
-#define ACADEMY_FIRST_PLACE 0x75
-extern void StoryEvent_SetTrigger(int trigger);
-extern int SysWork_GetPartOfDay(void);                 /* the part of the day: 0 to 2 */
-/* Text_LoadFonts  loads fonts, one bit for each */
 extern char *STD_ConcatenateString(char *dst, const char *src); /* adds to a string */
 
-/* The main 3D engine: it is set up, but nothing uses it here. */
-#define REG_DISP3DCNT (*(volatile u16 *)0x04000060)
-#define REG_SWAP_BUFFERS (*(volatile u32 *)0x04000540)
-#define REG_VIEWPORT (*(volatile u32 *)0x04000580)
+/* For the main 3D engine: it is set up, but nothing uses it here. */
+#include "hw_registers.h"
 
-/* Screens are 0 (main engine, here the lower one) and 1. */
-extern void Ov000_InitScreens(void);          /* starts what is below, up to Ov000_UpdateScreens */
-extern void Ov000_ShowPlanes(int screen, int planes);    /* shows layers */
-extern void Ov000_HidePlanes(int screen, int planes);    /* hides layers */
-extern void Ov000_AddBlendPlanes(int screen, int first, int second);    /* mixes layers */
-extern void Ov000_RemoveBlendPlanes(int screen, int first, int second);    /* no longer */
-extern void Ov000_SetBlendWeights(int screen, int first, int second);
-extern void Ov000_FadeIn(int white, int frames);     /* fades in */
-extern void Ov000_FadeOut(int white, int frames);     /* fades out */
-extern int Ov000_IsFadeOver(void);           /* the fade is over */
-extern void Ov000_UpdateScreens(void);          /* writes all that to the registers */
-
-extern void Ov000_ClearBlockList(void);
-extern void Ov000_FreeBlockList(void);
-struct Ov000Button;
-extern void Ov000_DrawButton(struct Ov000Button *button);   /* calls it */
+/* Of ov000_story.h. Everything else of overlay 0 is in ov000_core.h; the main engine is the lower
+ * screen here. */
 extern void Ov000_SetCursorSounds(u32 kind);
-extern void Ov000_HideTimeBar(u32 hidden);
-extern void Ov000_InitWindow(void);
-extern int Ov000_OpenWindow(void);
-extern void Ov000_RunWindowFree(void);
-extern void Ov000_SetNameColour(u32 colour);
-extern void Ov000_DrawText(char *text, int waits);      /* a text in the window */
-/* Opens a menu with 2 + size choices, in one text with line breaks. */
-extern void Ov000_OpenMenu(u32 size, char *heading, char *choices, u32 back);
-extern int Ov000_IsMenuDone(void);           /* the player has chosen */
-extern u32 Ov000_GetMenuChoice(void);           /* the choice from 1; 0: back */
-extern void Ov000_ShowFinger(u32 shown);
-extern void Ov000_SetMenuPlanes(u32 planes);
-extern void Ov000_SetMenuTiles(int tiles);
 extern int Ov000_IsWindowMoving(void);           /* the window still moves */
-extern void Ov000_SetWindowFlag13(u32 value);
-extern void Ov000_ShowWindow(void);           /* shows the window */
-extern void Ov000_HideWindow(void);          /* hides it */
-extern void Ov000_ClearBackground(void);
-extern void Ov000_SetBackground(int variant, int picture, int partOfDay); /* a picture of a place */
-extern void Ov000_SendGraphics(void);
-extern void Ov000_InitScripts(void);          /* starts the scripts */
-extern void Ov000_StartScript(void *code);  /* runs one */
-extern void Ov000_RunScriptFile(const char *path);  /* loads and runs one */
-extern int Ov000_IsScriptDone(void);           /* no script runs */
-extern void Ov000_UpdateStory(void);          /* one frame of the script and the window */
-extern char *Ov000_FillInNames(char *text);   /* a copy with the names filled in */
+extern void Ov000_ShowWindow(void);
+extern void Ov000_HideWindow(void);
 extern void Ov000_SetScriptMenuBack(u32 back);
-extern void Ov000_SendPortraitPalettes(void);
-extern void Ov000_SetPlace(u32 place);
 extern void Ov000_PlayPlaceMusic(void);          /* the music for the part of the day */
 
 #endif /* GAME_OV013_CORE_H_ */

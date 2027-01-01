@@ -13,7 +13,7 @@ int Ov000_CmdSetBg(int *args) {
     if (args[0] == -1) {
         variant = 1;
     }
-    if (StoryEvent_GetTrigger(SysWork_GetStoryEvent()) == TRIGGER_ACADEMY) {
+    if (StoryEvent_GetTrigger(SysWork_GetStoryEvent()) == STORY_TRIGGER_ACADEMY) {
         Ov000_SetAcademyBackground(variant, args[1], partOfDay);
     } else if (args[1] == -1) {
         switch (script->state.place) {

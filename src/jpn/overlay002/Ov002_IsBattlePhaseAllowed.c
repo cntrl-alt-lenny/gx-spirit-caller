@@ -1,4 +1,4 @@
-#include "game/ov002_ai_cards.h"
+#include "game/card_ids.h"
 #include "../game/ov002_turn.h"
 #include "../game/ov002_chain.h"
 #include "../game/ov002_attack.h"
@@ -6,7 +6,6 @@
 #include "../game/ov002_field_counts.h"
 #include "../game/ov002_slot_effects.h"
 
-enum { D_D_BORDERLINE = 0x16d4 };
 
 int Ov002_IsBattlePhaseAllowed(int player) {
     if (TURN.turnCount == 0) {

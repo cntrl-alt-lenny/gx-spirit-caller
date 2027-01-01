@@ -13,6 +13,7 @@
 #include "game/display_tables.h"
 
 #include "types.h"
+#include "hw_registers.h"
 #include "memory.h"
 #include "save.h"
 #include <nitro/g2.h>
@@ -26,48 +27,12 @@
 #include <runtime/stdio.h>
 #include <runtime/string.h>
 
-/* Registers. REG_DB_ is the sub engine. */
-#define REG_DISPCNT (*(volatile u32 *)0x04000000)
-#define REG_BG0CNT (*(volatile u16 *)0x04000008)
-#define REG_BG1CNT (*(volatile u16 *)0x0400000a)
-#define REG_BG2CNT (*(volatile u16 *)0x0400000c)
-#define REG_BG3CNT (*(volatile u16 *)0x0400000e)
-#define REG_BG0OFS (*(volatile u32 *)0x04000010)
-#define REG_BG1OFS (*(volatile u32 *)0x04000014)
-#define REG_BG2OFS (*(volatile u32 *)0x04000018)
-#define REG_BG3OFS (*(volatile u32 *)0x0400001c)
-#define REG_WIN0H (*(volatile u16 *)0x04000040)
-#define REG_WIN0V (*(volatile u16 *)0x04000044)
-#define REG_WININ (*(volatile u16 *)0x04000048)
-#define REG_WINOUT (*(volatile u16 *)0x0400004a)
-/* The size of the mosaic in both directions: the lower four bits across, the upper ones down. */
-#define REG_MOSAIC_BG (*(volatile u8 *)0x0400004c)
-#define REG_MOSAIC_OBJ (*(volatile u8 *)0x0400004d)
-#define REG_BLDCNT (*(volatile u16 *)0x04000050)
-#define REG_MASTER_BRIGHT ((u16 *)0x0400006c)
-#define REG_POWCNT1 (*(volatile u16 *)0x04000304)
-#define REG_DB_DISPCNT (*(volatile u32 *)0x04001000)
-#define REG_DB_BG0CNT (*(volatile u16 *)0x04001008)
-#define REG_DB_BG1CNT (*(volatile u16 *)0x0400100a)
-#define REG_DB_BG2CNT (*(volatile u16 *)0x0400100c)
-#define REG_DB_BG3CNT (*(volatile u16 *)0x0400100e)
-#define REG_DB_BG0OFS (*(volatile u32 *)0x04001010)
-#define REG_DB_BG1OFS (*(volatile u32 *)0x04001014)
-#define REG_DB_BG2OFS (*(volatile u32 *)0x04001018)
-#define REG_DB_BG3OFS (*(volatile u32 *)0x0400101c)
-#define REG_DB_WIN0H (*(volatile u16 *)0x04001040)
-#define REG_DB_WIN0V (*(volatile u16 *)0x04001044)
-#define REG_DB_WININ (*(volatile u16 *)0x04001048)
-#define REG_DB_WINOUT (*(volatile u16 *)0x0400104a)
-#define REG_DB_MOSAIC_BG (*(volatile u8 *)0x0400104c)
-#define REG_DB_MOSAIC_OBJ (*(volatile u8 *)0x0400104d)
-#define REG_DB_BLDCNT (*(volatile u16 *)0x04001050)
-#define REG_DB_MASTER_BRIGHT ((u16 *)0x0400106c)
-
+/* Bits and values of the registers */
 #define PLANES_MASK 0x1f00                  /* of DISPCNT */
 #define PLANES(planes) ((planes) << 8)
 enum { PLANE_BG0 = 1, PLANE_BG1 = 2, PLANE_BG2 = 4, PLANE_BG3 = 8, PLANE_OBJ = 16 };
 #define ALL_PLANES (PLANE_BG0 | PLANE_BG1 | PLANE_BG2 | PLANE_BG3 | PLANE_OBJ)
+#define PLANES_AND_BACKDROP 0x3f            /* of BLDCNT: all planes, and the colour behind them */
 
 #define SPRITE_MAPPING_MASK 0x300010        /* of DISPCNT */
 #define SPRITE_MAPPING_1D_128K 0x200010

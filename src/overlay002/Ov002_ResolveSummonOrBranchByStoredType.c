@@ -7,8 +7,6 @@
 #include "game/ov002_summon.h"
 #include "game/ov002_summon_rules.h"
 
-/* Ov002_IsSummonTypeAndAttributeAllowed  whether the player may summon the card */
-
 extern unsigned int Card_GetType(int id);
 
 /* In category OFF_FIELD_TRIGGER: summons the first card in the hand with the source's name, which

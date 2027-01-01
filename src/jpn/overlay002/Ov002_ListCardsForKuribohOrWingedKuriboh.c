@@ -1,4 +1,4 @@
-#include "game/ov002_effect_cards.h"
+#include "game/card_ids.h"
 #include "game/ov002_areas.h"
 #include "../game/ov002_duel.h"
 #include "../game/ov002_list_actions.h"

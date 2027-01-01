@@ -3,6 +3,10 @@
 
 #include "game/object3d.h"
 
+/* Queues a texture or palette for upload. More than 0x4000 bytes are split into entries of that
+ * size; only the last one acquires the block and clears the move. A compressed texture gets one
+ * more entry for its second table, which then is the one that acquires. Returns 0 when the
+ * queue is full or the kind unknown. */
 int TextureVram_QueueUpload(void *item, Object3d *object, int kind, int useExistingAddress) {
     VramUpload *entry = &gTextureVram.uploads[gTextureVram.nextUpload];
     ModelTexture *q = 0;

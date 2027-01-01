@@ -1,4 +1,4 @@
-/* SetFold(value): it goes to Sleep_SetDisabled; probably what the console does when it is closed. */
+/* SetFold(value): with 1 the console does not go to sleep when it is closed, see Main_RunLoop. */
 #include "game/power.h"
 #include "game/ov000_story.h"
 

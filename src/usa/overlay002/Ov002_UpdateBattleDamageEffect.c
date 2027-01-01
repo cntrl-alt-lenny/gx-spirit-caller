@@ -9,7 +9,7 @@
 struct Ov002StatusPanel;
 struct Ov002BoardEntries;
 #include "../game/ov002_animation.h"
-#include "game/ov002_ai_cards.h"
+#include "game/card_ids.h"
 #include <runtime/stdio.h>
 #include "../game/ov002_battle.h"
 #include "../game/ov002_core.h"

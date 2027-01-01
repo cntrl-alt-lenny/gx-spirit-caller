@@ -5,6 +5,6 @@ void Ov004_HandleWhIndication(union WmEvent *event) {
     if (msg->error != 8) {
         return;
     }
-    Ov004_SetWhState(9);
+    Ov004_SetWhState(RADIO_FAILED);
     OS_HaltForever();
 }

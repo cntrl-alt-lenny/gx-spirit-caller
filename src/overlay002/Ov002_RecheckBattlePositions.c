@@ -17,8 +17,8 @@ int Ov002_RecheckBattlePositions(void) {
     for (player = 0; player < 2; player++) {
         for (slot = 0; slot < MONSTER_SLOTS; slot++) {
             u32 flags = SLOT(player, slot).flags;
-            int disabled = (flags >> 6) & 1;
-            int pending = ((flags >> 1) | (flags >> 2)) & 1;
+            int disabled = (flags >> SLOT_EFFECTS_DISABLED_BIT) & 1;
+            int pending = SLOT_PENDING(flags);
             int faceUp = SLOT(player, slot).faceUp;
             int enabled = faceUp & ~disabled;
             if (enabled & ~pending) {
@@ -32,8 +32,8 @@ int Ov002_RecheckBattlePositions(void) {
         }
         for (slot = FIRST_BACK_ROW; slot < FIELD_SLOT; slot++) {
             u32 flags = SLOT(player, slot).flags;
-            int disabled = (flags >> 6) & 1;
-            int pending = ((flags >> 1) | (flags >> 2)) & 1;
+            int disabled = (flags >> SLOT_EFFECTS_DISABLED_BIT) & 1;
+            int pending = SLOT_PENDING(flags);
             int faceUp = SLOT(player, slot).faceUp;
             int enabled = faceUp & ~disabled;
             if (enabled & ~pending) {
@@ -55,7 +55,7 @@ int Ov002_RecheckBattlePositions(void) {
     for (player = 0; player < 2; player++) {
         for (slot = 0; slot <= LAST_MONSTER_SLOT; slot++) {
             if (SLOT(player, slot).card.id != 0 && SLOT(player, slot).faceUp != 0 &&
-                    !((SLOT(player, slot).flags >> 1 | SLOT(player, slot).flags >> 2) & 1)) {
+                    !SLOT_PENDING(SLOT(player, slot).flags)) {
                 positionEffect[player][slot] = 0;
                 latestSerial = -1;
                 for (rule = 0; rule < 5; rule++) {

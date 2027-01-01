@@ -1,18 +1,20 @@
-/* CPS_SocGetLength: status of the connection held by gOsThreadInfo. */
+/* How many received bytes wait to be read. With none it returns 0 if more can still come or there is
+ * no socket, and -1 if the connection is not open. */
 #include "game/secure_session.h"
 #include "game/cps.h"
 
 int CPS_SocGetLength(void) {
-    CpsSocket *c = gOsThreadInfo.current->socket;
-    int r;
+    CpsSocket *socket = gOsThreadInfo.current->socket;
+    int length;
 
-    if (c != 0) {
-        if (c->useSsl != 0) {
-            return CPSi_SslGetLength(c);
+    if (socket != 0) {
+        if (socket->useSsl != 0) {
+            return CPSi_SslGetLength(socket);
         }
-        r = c->receiveLength;
-        if (r != 0 || c->state == 4 || (unsigned char)(c->state + 246) <= 1) {
-            return r;
+        length = socket->receiveLength;
+        if (length != 0 || socket->state == CPS_STATE_ESTABLISHED ||
+            socket->state == CPS_STATE_DATAGRAM || socket->state == CPS_STATE_PING) {
+            return length;
         }
         return -1;
     }

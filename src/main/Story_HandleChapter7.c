@@ -1,8 +1,8 @@
+/* Chapter 7. In its second part the story gives one of three spirits, by chance. */
 #include "game/player_rewards.h"
 #include "game/story_chapters.h"
 #include "game/chapter_spirits.h"
 
-/* Chapter 7. In its second part the story gives one of three spirits, by chance. */
 #include "game/scene.h"
 #include "game/system_calls.h"
 

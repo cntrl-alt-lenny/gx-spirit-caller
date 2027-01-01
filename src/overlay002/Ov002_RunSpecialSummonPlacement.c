@@ -21,6 +21,9 @@ static inline u32 PackPlacement(
     return (player & 1) | ((slot & 31) << 1) | (hasExtra << 6) | ((faceUp & 1) << 14) |
            ((battlePosition & 1) << 15);
 }
+/* Places a Special Summoned monster, one step of SUMMON.phase per call. Returns 1 when it is over.
+ * 0: ask for the position. 1: announce the summon. 2: place the token or the card. 8: send the
+ * summon flags. 9: the lasting effect of the card that summoned it, then the monster's own effect. */
 int Ov002_RunSpecialSummonPlacement(void) {
     Ov002Selection *summon = &SUMMON;
     u16 extra;
@@ -95,7 +98,7 @@ int Ov002_RunSpecialSummonPlacement(void) {
                     extra = (u16)Ov002_FindCard(summon->copy);
                     break;
                 case UFOROID_FIGHTER: {
-                    int value = EFFECTS.summonValue6a8;
+                    int value = EFFECTS.totalAttack;
                     if (value > 0xffff) {
                         value = 0xffff;
                     }

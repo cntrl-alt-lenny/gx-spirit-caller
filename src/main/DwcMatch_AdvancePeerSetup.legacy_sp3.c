@@ -9,8 +9,9 @@
 extern void GsBrowser_ClearServers(struct GsBrowser *browser);
 extern void GsBrowser_FreeBrowser(struct GsBrowser *browser);
 
-/* Actions 1 and 2 report outgoing and incoming connections. Action 3 ends the peer list,
- * 0 advances introductions and 4 finishes the match. */
+/* One step in joining the players of a match, by what has happened (DWC_SETUP_). The host tells each
+ * player about the others, one after the other; then all of them are asked for a sign that they are
+ * ready, and the game's callback gets the finished match. */
 void DwcMatch_AdvancePeerSetup(unsigned int action) {
     int values[5];
     int count = 3;
@@ -18,7 +19,7 @@ void DwcMatch_AdvancePeerSetup(unsigned int action) {
     int i;
 
     switch (action) {
-    case 0:
+    case DWC_SETUP_NEXT_PEER:
         if (DWC_MATCH->introducedCount < DWC_MATCH->peerCount - 1) {
             DwcMatch_SetState(DWC_STATE_INTRODUCE);
             values[0] = DWC_MATCH->profileIds[DWC_MATCH->introducedCount + 1];
@@ -88,14 +89,14 @@ void DwcMatch_AdvancePeerSetup(unsigned int action) {
             DWC_MATCH->resend.retries = 0;
         }
         break;
-    case 1:
+    case DWC_SETUP_CONNECTED_OUT:
         DwcMatch_SetState(DWC_STATE_WAIT_HOST);
         if (DWC_MATCH->matchType == DWC_MATCH_JOIN) {
             DWC_MATCH->subjectProfileId = DWC_MATCH->profileIds[DWC_MATCH->peerCount];
         }
         clearServers = 1;
         break;
-    case 2:
+    case DWC_SETUP_CONNECTED_IN:
         DwcMatch_SetState(DWC_STATE_WAIT_HOST);
         if (DWC_MATCH->matchType == DWC_MATCH_ANYBODY ||
             DWC_MATCH->matchType == DWC_MATCH_FRIENDS) {
@@ -112,13 +113,13 @@ void DwcMatch_AdvancePeerSetup(unsigned int action) {
             }
         }
         break;
-    case 3:
+    case DWC_SETUP_LIST_ENDED:
         DwcMatch_SetState(DWC_STATE_WAIT_HOST);
         DwcMatch_ResetHostPingTimer();
         DWC_MATCH->subjectProfileId = 0;
         clearServers = 1;
         break;
-    case 4:
+    case DWC_SETUP_ALL_READY:
         if (DWC_MATCH->matchType != DWC_MATCH_HOST) {
             DwcFriends_SetPresence(2, gDwcEmptyStatusText, 0);
         }

@@ -8,6 +8,27 @@ enum { REQUEST_CLOSE = 1, REQUEST_PAUSE = 2, REQUEST_START = 4, REQUEST_REPLACED
 enum { OPERAND_NUMBER, OPERAND_VALUE };
 enum { SCRIPT_EVENTS = 4, SCRIPT_CALLS = 4, SCRIPT_ITEMS = 256 };
 
+/* ScriptEntry.type; OBJECT_3D and OBJECT_BACKGROUND are in script_player.h. */
+enum { OBJECT_SHARED, OBJECT_CAMERA, OBJECT_LIGHTS, OBJECT_EFFECT = 6 };
+#define OBJECT_SPRITE 5
+
+/* ScriptPlayer.options that leave objects out: the camera, lights and models, or the backgrounds
+ * and sprites. */
+enum { OPTION_NO_3D = 1, OPTION_NO_2D = 2 };
+
+/* The set and copy commands leave the shared values from here on alone. */
+enum { SCRIPT_WRITABLE_SHARED_VALUES = 28 };
+
+/* ScriptObject_Calculate */
+enum {
+    SC_ADD, SC_SUBTRACT, SC_MULTIPLY, SC_DIVIDE, SC_REMAINDER, SC_AND, SC_OR,
+    SC_XOR, SC_RANDOM, SC_ABS, SC_DIGITS, SC_COS, SC_SIN
+};
+
+/* The branch and request commands of ScriptObject_RunCommand */
+enum { SC_BRANCH_JUMP, SC_BRANCH_CALL, SC_BRANCH_REPLACE };
+enum { SC_CLOSE, SC_PAUSE, SC_START };
+
 typedef struct ScriptObjectState {
     union {
         u32 *pc;

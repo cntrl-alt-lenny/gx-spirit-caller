@@ -1,6 +1,6 @@
 #include "game/ov002_field.h"
 #include "game/ov002_effect.h"
-#include "game/ov002_extra_cards.h"
+#include "game/card_ids.h"
 #include "game/ov002_field_counts.h"
 
 extern int Card_IsInNeosGroup(int card);

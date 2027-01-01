@@ -10,6 +10,8 @@ typedef unsigned int u32;
 
 #include "game/digest_state.h"
 
+/* Adds the block of 64 bytes in ctx->buf to an MD5 state; a to d, x and the functions F to I are
+ * named as in the standard. */
 void ProcessBlock(Md5Context *ctx) {
     const u32 *idx;
     u32 a;

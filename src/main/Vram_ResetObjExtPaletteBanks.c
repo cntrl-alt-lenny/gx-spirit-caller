@@ -1,8 +1,9 @@
-/* Vram_ResetObjExtPaletteBanks: C-41 MMIO bit-clear + tail-call. */
+/* Switches the extended sprite palettes off and resets their memory banks. */
 #include "game/gx_banks.h"
+#include "game/hw_registers.h"
 #include "game/vram_reset.h"
 
 int Vram_ResetObjExtPaletteBanks(void) {
-    *(volatile unsigned int *)0x04000000 &= ~0x80000000u;
+    REG_DISPCNT &= ~0x80000000u;
     return resetBankForX_(gVramBankState_ObjExtPltt);
 }

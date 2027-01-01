@@ -1,8 +1,4 @@
-/* Fs_RejectEmptyArchiveRead: const-return — `return 1`.
- *
- *     mov r0, #0x1
- *     bx  lr
- */
+/* The empty archive has nothing to read: always 1, a failure. */
 
 #include "game/file_system.h"
 

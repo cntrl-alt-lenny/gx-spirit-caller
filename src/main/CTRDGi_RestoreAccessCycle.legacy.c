@@ -1,7 +1,8 @@
 #include "game/cartridge_slot.h"
+#include "game/hw_registers.h"
 
 int CTRDGi_RestoreAccessCycle(CartridgeAccessCycle *self) {
-    volatile unsigned short *reg = (volatile unsigned short *)0x04000204;
+    volatile unsigned short *reg = &REG_EXMEMCNT;
     int v;
 
     *reg = (self->first << 2) | (*reg & ~0xc);

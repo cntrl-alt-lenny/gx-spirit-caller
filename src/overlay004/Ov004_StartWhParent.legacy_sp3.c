@@ -3,11 +3,11 @@
 int Ov004_StartWhParent(void) {
     int result;
 
-    if ((u32)(gOv004_WhWork->phase - 4) <= 2) {
+    if ((u32)(gOv004_WhWork->phase - RADIO_LINKED) <= RADIO_KEYS - RADIO_LINKED) {
         return 1;
     }
     result = WM_StartParent(Ov004_HandleWhParentEvent);
-    if (result != 2) {
+    if (result != RADIO_ACCEPTED) {
         Ov004_SetWhError(result);
         return 0;
     }

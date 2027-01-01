@@ -1,4 +1,4 @@
-#include "game/ov002_ai_cards.h"
+#include "game/card_ids.h"
 #include "game/ov002_field.h"
 #include "game/ov002_attack.h"
 #include "game/ov002_field_counts.h"
@@ -18,12 +18,12 @@ int Ov002_CanAttack(int player, int slot, int mode) {
     if (DUEL.players[player & 1].slots[slot].battlePosition != 0) {
         switch (id) {
         case 0x12b4:
-            if ((DUEL.players[player & 1].slots[slot].flags >> 6) & 1) {
+            if ((DUEL.players[player & 1].slots[slot].flags >> SLOT_EFFECTS_DISABLED_BIT) & 1) {
                 return 0;
             }
             break;
         case ELEMENTAL_HERO_RAMPART_BLASTER:
-            if ((DUEL.players[player & 1].slots[slot].flags >> 6) & 1) {
+            if ((DUEL.players[player & 1].slots[slot].flags >> SLOT_EFFECTS_DISABLED_BIT) & 1) {
                 return 0;
             }
             if (Ov002_CountMonsters(1 - player) != 0) {

@@ -1,5 +1,5 @@
-/* CPS_SocWho: for a connection in state 4 or 10, report fields 0x18 and
- * 0x14 through the (optional) out pointers and return field 0x1c; else 0. */
+/* Who is at the other end: returns the remote address and gives the remote port and our own address,
+ * each if asked for. 0 without a connection. */
 #include "game/cps.h"
 
 int CPS_SocWho(unsigned short *remotePort, int *localAddress) {

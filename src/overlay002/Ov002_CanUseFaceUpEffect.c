@@ -6,8 +6,6 @@
 #include "game/ov002_selection.h"
 #include "game/ov002_slot_effects.h"
 
-enum { PLAYER_STARTED = 3, UNION_LINK = 11 };
-
 extern int Card_IsUnion(int id);
 extern int Card_IsUsableByEitherPlayer(int cardId);
 

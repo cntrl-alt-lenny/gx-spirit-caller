@@ -24,5 +24,5 @@ void Ov004_InitMb(u32 gameGroup, u32 groupId) {
     Mb_SetTransferSizes(0x100, 1);
     /* the handler takes the child as u16 */
     Mb_SetChildEventCallback((MbChildEventCallback)Ov004_HandleMbChildEvent);
-    Ov004_SetMbState(1);
+    Ov004_SetMbState(DOWNLOAD_READY);
 }

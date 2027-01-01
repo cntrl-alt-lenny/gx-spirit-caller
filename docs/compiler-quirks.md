@@ -1,19 +1,23 @@
 # Compiler quirks
 
-What the toolchain does that a first attempt at matching a function in this game
-will not expect. Each entry says what you see, why, what to do, which compiler
-tier it concerns, and where the full write-up is. Paths in `docs/research/` are
-at the git tag `archive/pre-redesign-2026-09-23`; read one with
-`git show archive/pre-redesign-2026-09-23:<path>`. Paths in `src/` and `tools/`
-are in this tree.
+What the toolchain does that you will not expect when you change a function and it
+no longer matches. Each entry says what you see, why, what to do and which
+compiler tier it concerns. The examples are files in this tree.
 
-The five tiers are chosen by file name ([`BUILD.md`](../BUILD.md)): `.c` is
+The five tiers are chosen by file name ([`BUILD.md`](../BUILD.md#toolchain)): `.c` is
 mwcc 2.0/sp1p5, `.sp1p2.c` is 2.0/sp1p2, `.legacy.c` is 1.2/sp2p3,
 `.legacy_sp3.c` is 1.2/sp4 and `.thumb.c` is 1.2/base. All share the same flags.
-The suffix `.legacy_sp3` is historical: that tier used 1.2/sp3 until December
-2026, and its files were not renamed.
+The suffix `.legacy_sp3` is historical: the tier once used 1.2/sp3.
+
+Numbers such as C-34 or P-20 in older comments and in the attempts ledger are
+sections of `docs/research/codegen-walls.md` at the git tag
+`archive/pre-redesign-2026-09-23`. Read it with
+`git show archive/pre-redesign-2026-09-23:docs/research/codegen-walls.md`.
 
 ## Picking the tier
+
+A file that matches already has the right tier. These entries help when you
+split a file or write a function anew.
 
 ### Two-step epilogue: `pop {regs, lr}; bx lr`
 
@@ -23,7 +27,6 @@ The suffix `.legacy_sp3` is historical: that tier used 1.2/sp3 until December
   or pragma makes 2.0 do it (`-O0` does, but also spills arguments).
 - **Do:** rename the file to `.legacy.c`.
 - **Tier:** 1.2/sp2p3.
-- **Source:** `docs/research/style-a-epilogue.md`.
 
 ### `push` without r3 plus `sub sp, #4`, returning `pop {..., pc}`
 
@@ -34,39 +37,32 @@ The suffix `.legacy_sp3` is historical: that tier used 1.2/sp3 until December
   `sub sp, #4` appears in both 1.2 tiers and is sometimes absent from
   either, so only the pop shape tells sp2p3 from the later two.
 - **Tier:** 1.2/sp4.
-- **Source:** `docs/research/sp3-routing-decision.md` and the pitfall notes in
-  `docs/research/style-a-epilogue.md`.
 
 ### Loads in another order on 1.2/sp3
 
-- **See:** an old draft or ledger row for `.legacy_sp3.c` that has the right
-  length but loads and stores a few values in another order or in other
-  registers. In `DwcAp_InitConnection` the target reads one configuration byte at a
-  time and sp3 reads two before it stores the first.
-- **Cause:** the patch level. The tier used 1.2/sp3 until December 2026. 1.2/sp4
-  gave the same object, relocations included, for all 1,469 `.legacy_sp3.c`
-  files that the three regions had then, and it also matches `NNSi_G3dFuncSbc_NODEMIX`,
-  `Dwc_InitSession` and `DwcAp_InitConnection`, which are not exact on sp3.
-- **Do:** compile a draft that was stuck on sp3 again before you change it.
+- **See:** nothing, as long as `.legacy_sp3.c` compiles with 1.2/sp4. With
+  1.2/sp3 a few values are loaded and stored in another order or in other
+  registers.
+- **Cause:** the patch level. `NNSi_G3dFuncSbc_NODEMIX`, `Dwc_InitSession` and
+  `DwcAp_InitConnection` match on sp4 and are not exact on sp3. In the last one the
+  target reads one configuration byte at a time, and sp3 reads two before it
+  stores the first.
+- **Do:** leave `LEGACY_SP3_MWCC_VERSION` in `tools/configure.py` at 1.2/sp4.
 - **Tier:** 1.2/sp4.
-- **Source:** `LEGACY_SP3_MWCC_VERSION` in `tools/configure.py`.
 
 ### Thumb switch: `add r0, pc; bx r0`
 
 - **See:** a Thumb function with a jump table is right except at the jump. The
   target has `add r0, pc` and `bx r0`; 1.2/sp2p3 has `add pc, r0`, and the
   offsets around it move by two bytes.
-- **Cause:** the patch level. Of the 25 installed compilers only 1.2/base,
-  1.2/sp2 and 1.2/b56 emit the `bx` form. 1.2/sp2 matches none of the six
-  functions that have it. 1.2/b56 matches all six but not `Ov004_HandleAossAnswer1`
-  and `Ov004_HandleAossPacket`. Only 1.2/base matches everything. The tier used 1.2/sp2p3 until December 2026;
-  1.2/base gave the same object, relocations included, for all 131 `.thumb.c`
-  files that the three regions had then.
+- **Cause:** the patch level. Of the 25 compilers tried, only 1.2/base,
+  1.2/sp2 and 1.2/b56 emit the `bx` form, and only 1.2/base matches every Thumb
+  file. 1.2/b56 fails on `Ov004_HandleAossAnswer1` and `Ov004_HandleAossPacket`.
 - **Do:** nothing, `.thumb.c` compiles with 1.2/base. The `.legacy.c` tier stays
   on 1.2/sp2p3: three of its files declare `__memcpy` with a `const` source,
   which 1.2/base refuses.
 - **Tier:** 1.2/base.
-- **Source:** `src/overlay004/Ov004_ReadAossStation.thumb.c`, and
+- **Example:** `src/overlay004/Ov004_ReadAossStation.thumb.c`, and
   `THUMB_MWCC_VERSION` in `tools/configure.py`.
 
 ### Leaf function with a completely different shape
@@ -74,12 +70,11 @@ The suffix `.legacy_sp3` is historical: that tier used 1.2/sp3 until December
 - **See:** no prologue at all, yet the 2.0 compile diverges from the first few
   instructions, with a different instruction count.
 - **Cause:** 2.0 has peepholes the 1.2 tiers lack. It turns a 16-bit mask
-  `and` into an `lsl`/`lsr` pair, folds several MMIO base addresses into one,
-  rewrites `ands; bne` as `tst; bne` and uses `mvn` where flat thunks had
-  `sub`.
+  `and` into an `lsl`/`lsr` pair, folds several base addresses of hardware
+  registers into one, rewrites `ands; bne` as `tst; bne` and uses `mvn` where
+  flat thunks had `sub`.
 - **Do:** try the same body as `.legacy.c` before reshaping the C.
 - **Tier:** 2.0 (the fix is 1.2/sp2p3).
-- **Source:** `docs/research/codegen-walls.md` C-71, C-15 and C-23.
 
 ### One word too long on 2.0/sp1p5
 
@@ -90,22 +85,16 @@ The suffix `.legacy_sp3` is historical: that tier used 1.2/sp3 until December
   `str lr, [sp, #8]`. Functions with 64-bit arithmetic come out seven or eight
   words too long.
 - **Cause:** the patch level. 2.0/sp1p5 is probably slightly newer than the
-  compiler the game was built with. When this tier was added, 2.0/sp1p2 gave
-  the same code as sp1p5 for every one of the 10,248 EUR files on the default
-  tier except one. It also turned ten stuck functions (7,024 bytes) into exact
-  matches, and none of the 157 unsolved functions with a draft scored worse.
-  By now 14 functions match only there.
-- **Do:** compile the same C as `.sp1p2.c`. Do this before reshaping any draft
-  that is stuck on the default tier; `cmatch_loop.py` does it by itself. Use
-  the suffix only when the same source does not match on the default tier.
+  compiler the game was built with. The two give the same code for nearly every
+  file; 14 EUR files match only on 2.0/sp1p2.
+- **Do:** compile the same C as `.sp1p2.c` before you reshape it. Use the suffix
+  only when the same source does not match on the default tier.
 - **Exception:** `Ov002_ApplySkullInvitation` matches on sp1p5 only. The target has
   `mul r1, r8, r1` at +0x118 where sp1p2 gives `smulbb r1, r8, r1`, and no
-  spelling tried so far changes that. It is why the default is still sp1p5.
-- **Tier:** 2.0/sp1p2. 2.0/sp1 gave the same code in every case compared (the
-  same 10,248 files, the ten functions and the drafts), so nothing yet tells
-  the two apart; sp1p2 was taken as the one nearer the default.
-- **Source:** the `.sp1p2.c` files, for example
-  `src/main/Text_DrawOwnGlyph.sp1p2.c` and
+  spelling tried changes that. It is why the default is sp1p5.
+- **Tier:** 2.0/sp1p2. 2.0/sp1 gave the same code in every case compared, so
+  nothing tells the two apart; sp1p2 was taken as the one nearer the default.
+- **Example:** `src/main/Text_DrawOwnGlyph.sp1p2.c` and
   `src/overlay002/Ov002_OpenDialog.sp1p2.c`.
 
 ## Reading objdiff
@@ -116,13 +105,12 @@ The suffix `.legacy_sp3` is historical: that tier used 1.2/sp3 until December
   or `.s` unit is not counted as matched.
 - **Cause:** objdiff compares unlinked objects, and our objects carry more or
   different relocation records than `dsd delink`'s. `objdiff_resolve_relocs.py`
-  applies relocations to a fixed base before the comparison, which fixed most
+  applies relocations to a fixed base before the comparison, which fixes most
   of these. A hand-written `.s` with raw `.word` literals can still differ.
 - **Do:** trust the three-ROM SHA-1 for the bytes and
   `tools/check_references.py` for the relocations. Look at the resolved diff
   only for a real byte difference.
 - **Tier:** all.
-- **Source:** `docs/research/objdiff-fuzzy-vs-complete-metric.md`.
 
 ### `ninja report` fails for units you did not touch
 
@@ -133,7 +121,6 @@ The suffix `.legacy_sp3` is historical: that tier used 1.2/sp3 until December
 - **Do:** nothing. `objdiff_filter_panic_units.py` drops those units before the
   report. Do not "fix" them in source.
 - **Tier:** none (tooling).
-- **Source:** `docs/research/objdiff-arm-crash-workaround.md`.
 
 ## Layout and linking
 
@@ -144,43 +131,37 @@ The suffix `.legacy_sp3` is historical: that tier used 1.2/sp3 until December
   `ALIGNALL(4)` and mwasmarm pads `.text` to a multiple of 4.
   `patch_section_align.py` and `patch_lcf_arm9_align.py` undo all three in the
   build.
-- **Do:** check that those build steps ran (a full `ninja`). Ship SWI and
-  other tiny Thumb thunks as one `.s` each, like `src/main/Div.s`: dsd
+- **Do:** check that those build steps ran (a full `ninja`). Keep BIOS calls and
+  other tiny Thumb functions in one file each, like `src/main/Div.s`: dsd
   rejects a unit with several separate `.text` ranges.
 - **Tier:** all.
-- **Source:** `docs/research/thumb-align-wall.md`.
 
 ### 8- or 12-byte shims, and ov004's data moving by 0x400
 
-- **See:** a `func_<addr>` that is only `ldr; bx` plus a word; or ov004
-  `.rodata`, `.data` and `.bss` shifted by about 1 KB.
+- **See:** functions that are only `ldr; bx` plus a word appear in the linked
+  overlay; or ov004 `.rodata`, `.data` and `.bss` are shifted by about 1 KB.
 - **Cause:** mwldarm makes interwork veneers. ov004's come from its data
   symbols sharing addresses with ov002 functions (ov004 starts inside the
-  address range of ov002). `patch_ov004_veneers.py` and `ALIGNALL(2)` on ov004 undo them in the
-  build.
-- **Do:** ship a shim as `.s` with an explicit `.thumb` or `.arm` directive.
-  Never pass `-nointerworking`: it fixes ov004 and breaks ov002.
+  address range of ov002). `patch_ov004_veneers.py` and `ALIGNALL(2)` on ov004
+  undo them in the build.
+- **Do:** check that those build steps ran. Never pass `-nointerworking`: it
+  fixes ov004 and breaks ov002.
 - **Tier:** mwldarm 2.0/sp1p5.
-- **Source:** `docs/research/ov004-thunk-section-fix.md` and
-  `docs/research/codegen-walls.md` C-31.
 
 ### `Undefined: "func_<addr>"` from a `bl`
 
 - **See:** the link fails on a call into an address that several overlays
   share.
 - **Cause:** dsd cannot tell which overlay the call targets.
-- **Do:** if you can prove the target, name it in that overlay's `symbols.txt`,
-  make the line in `relocs.txt` say that overlay, and call it by name.
-  Otherwise record the attempt in the ledger and leave the function as it was. A
-  hand-encoded `.word` gives the right bytes, but fails the reference check
-  wherever the original has a relocation.
+- **Do:** prove the target, name it in that overlay's `symbols.txt`, make the
+  line in `relocs.txt` say that overlay, and call it by name. A hand-encoded
+  `.word` gives the right bytes, but fails the reference check wherever the
+  original has a relocation.
 - **Tier:** none (analysis).
-- **Source:** `docs/research/codegen-walls.md` C-32.
 
 ## What a symptom means
 
-From two studies of 23 December 2026: one watched the compiler at work, the
-other compared public projects. The last column names a function that shows it.
+The last column names a function that shows it.
 
 | You see | It means | Example |
 |---|---|---|
@@ -211,7 +192,6 @@ other compared public projects. The last column names a function that shows it.
   same file, above the functions, as [matching-recipes.md](matching-recipes.md)
   section 1 shows. An alias symbol does not do it.
 - **Tier:** one word is `.legacy_sp3.c`; two words is 2.0.
-- **Source:** `docs/research/codegen-walls.md` C-24 and C-27.
 
 ### Predicated instead of branched, or the reverse
 
@@ -223,8 +203,6 @@ other compared public projects. The last column names a function that shows it.
   shared tail where the target branches to it. Each guard in a function can
   need a different form.
 - **Tier:** 2.0 mainly.
-- **Source:** `docs/research/codegen-walls.md` C-1, C-29 and C-55, and
-  `docs/research/reshape-recipes/lever-payoff.md` ranks 1, 12, 13 and 17.
 
 ### A load the target repeats is missing
 
@@ -236,11 +214,10 @@ other compared public projects. The last column names a function that shows it.
   pointer, as a small inline accessor does: `getIndex` in `Sound_UpdatePlayback`.
   Without the `const` there, one load is gone. If the original repeats the load
   in several functions, make that one struct member `volatile`, not the whole
-  struct or pointer (`type` of the match record in `Dwc_HandlePeerDisconnect`). Re-reading through an output
-  pointer, not a local, does the same for out-parameters.
+  struct or pointer (`type` of the match record in `Dwc_HandlePeerDisconnect`).
+  Re-reading through an output pointer, not a local, does the same for
+  out-parameters.
 - **Tier:** all.
-- **Source:** `docs/research/codegen-walls.md` C-3 and C-73, and
-  `docs/research/reshape-recipes/lever-payoff.md` rank 2.
 
 ### Same instructions, different registers
 
@@ -253,13 +230,10 @@ other compared public projects. The last column names a function that shows it.
 - **Do:** reorder the declarations to the target's order, swap commutative
   operands, keep the incoming arguments live the way the target does, cast
   pointer arithmetic to integers to control the base register. If the swap
-  survives a few tries, more variants do not help, but it is no dead end
-  either: the cause is then mostly outside the function's own text. Check the
-  declarations of the callees, whether a variable belongs to this file, and
-  the other compiler tiers.
+  survives a few tries, more variants do not help: the cause is then mostly
+  outside the function's own text. Check the declarations of the callees,
+  whether a variable belongs to this file, and the other compiler tiers.
 - **Tier:** all.
-- **Source:** `docs/research/codegen-walls.md` C-56, C-57, C-81, P-4, P-11 and
-  P-15.
 
 ### Shifts and masks come out wrong
 
@@ -270,7 +244,6 @@ other compared public projects. The last column names a function that shows it.
   than `& 0xff` to keep the byte mask, and write `%` directly rather than
   expanding it by hand.
 - **Tier:** 2.0.
-- **Source:** `docs/research/codegen-walls.md` C-17, C-22, C-52 and C-53.
 
 ### A `switch` from a jump table is off by one everywhere
 
@@ -280,16 +253,17 @@ other compared public projects. The last column names a function that shows it.
   the table's second row.
 - **Do:** read the table from one row after the dispatch instruction.
 - **Tier:** all.
-- **Source:** `docs/research/codegen-walls.md` C-47.
 
 ### An offset above 0xfff is stored to the wrong address
 
 - **See:** the target does `add` then `str [rN, #off]`; your compile folds
   both into one `str` whose offset has lost its high bits.
-- **Cause:** a 2.0 constant-folding bug; no C spelling tried avoids it.
-- **Do:** ship the function as `.s`.
+- **Cause:** a 2.0 constant-folding bug. The result is wrong code, not only
+  other code.
+- **Do:** check the tier first: the function that showed it is library code and
+  matches as `src/main/OS_SetIrqStackChecker.legacy.c`. No spelling tried on 2.0
+  avoided the fault.
 - **Tier:** 2.0.
-- **Source:** `docs/research/codegen-walls.md` P-41.
 
 ## Writing `.s`
 
@@ -297,9 +271,7 @@ other compared public projects. The last column names a function that shows it.
 - **Cause:** mwasmarm takes `swi 0x...` and coprocessor operands without `#`.
   `ldr rN, =data_label` pseudo-ops place literal pools differently from mwcc,
   which once broke every module in the rebuild.
-- **Do:** start from an existing `.s`: `src/main/Div.s` for a SWI,
+- **Do:** start from an existing `.s`: `src/main/Div.s` for a BIOS call,
   `src/main/MIi_UncompressBackward.s` for coprocessor access. Write literal pools out
   by hand.
 - **Tier:** mwasmarm 2.0/sp1p5.
-- **Source:** `docs/research/codegen-walls.md` C-8 and
-  `docs/research/sp3-routing-decision.md`.

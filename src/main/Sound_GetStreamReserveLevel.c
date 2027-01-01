@@ -2,25 +2,27 @@
 #include "game/sound_stream.h"
 #include "game/sound.h"
 
-int Sound_GetStreamReserveLevel(SoundStreamPlayer *p) {
-    unsigned short st = p->flags;
-    SoundStreamCursor *q;
-    int d;
+/* How many blocks the reader is ahead of the playback; 8 for a player that is not in use, not
+ * started or at its end, 2 while its header is not loaded. */
+int Sound_GetStreamReserveLevel(SoundStreamPlayer *player) {
+    unsigned short flags = player->flags;
+    SoundStreamCursor *cursors;
+    int ahead;
 
-    if (!(st & 0x8000)) {
+    if (!(flags & SOUND_STREAM_IN_USE)) {
         return 8;
     }
-    if (p->isReady == 0) {
+    if (player->isReady == 0) {
         return 2;
     }
-    if (st & 0x2002) {
+    if (flags & (SOUND_STREAM_NOT_STARTED | SOUND_STREAM_NO_LOOP)) {
         return 8;
     }
 
-    q = p->cursors;
-    d = q[0].blockCount - q[1].blockCount;
-    if (d <= 0) {
-        d = 0;
+    cursors = player->cursors;
+    ahead = cursors[0].blockCount - cursors[1].blockCount;
+    if (ahead <= 0) {
+        ahead = 0;
     }
-    return d;
+    return ahead;
 }

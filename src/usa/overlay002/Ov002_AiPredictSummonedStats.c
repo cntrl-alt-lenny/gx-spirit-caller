@@ -2,7 +2,7 @@
 #include "../game/ov002_core.h"
 #include "../game/ov002_prediction.h"
 #include "../game/ov002_selection.h"
-#include "game/ov002_decision_cards.h"
+#include "game/card_ids.h"
 #include "../game/card_data.h"
 #include "../game/ov002_slot_stats.h"
 

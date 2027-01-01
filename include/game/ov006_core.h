@@ -72,6 +72,10 @@ enum {
     /* only as the value of a filter */
     FRAMES_NORMAL_AND_EFFECT = 0xf0, FRAMES_SPELL_AND_TRAP
 };
+#define IS_SPELL_OR_TRAP(frame) ((u32)((frame) - FRAME_SPELL) <= FRAME_TRAP - FRAME_SPELL)
+
+/* In a list by attack, defence, attribute, ...: the monsters come first. */
+enum { RANK_MONSTER, RANK_SPELL = 0xfe, RANK_TRAP = 0xff, RANK_UNKNOWN = 0xff };
 
 /* CardStore.kindCounts */
 enum {
@@ -360,6 +364,14 @@ enum {
 #define LIST_ROWS 4
 #define RELATED_ROWS 3              /* the chosen card is above them */
 #define LIST_COLUMNS 10             /* when the list shows a picture for each card */
+#define LIST_CARD_STEP 23           /* pixels from one card to the next */
+#define LIST_ROW_STEP 32
+enum {                              /* the sprites of ListPage.script */
+    LIST_SPRITE_BUTTON_CURSOR, LIST_SPRITE_CARD_CURSOR, LIST_SPRITE_FIRST_CARD = 3,
+    LIST_SPRITE_FIRST_BUTTON = LIST_SPRITE_FIRST_CARD + LIST_ROWS * LIST_COLUMNS,
+    LIST_SPRITE_FIRST_ICON = LIST_SPRITE_FIRST_BUTTON + LIST_BUTTONS,
+    LIST_SPRITE_FIRST_DIGIT = 100   /* of the time and of the difference */
+};
 
 /* A list on the page. */
 typedef struct {
@@ -481,13 +493,30 @@ typedef struct {
     int cursor;
     int button;
 } ButtonPlace;                      /* 0xc bytes */
-extern ButtonPlace gOv006_MenuItemsDeckEdit[12], gOv006_MenuItemsTradeList[11];
-extern ButtonPlace gOv006_MenuItemsOther[3];
+enum { DECK_EDIT_PLACES = 12, TRADE_LIST_PLACES = 11, OTHER_PLACES = 3 };
+extern ButtonPlace gOv006_MenuItemsDeckEdit[DECK_EDIT_PLACES];
+extern ButtonPlace gOv006_MenuItemsTradeList[TRADE_LIST_PLACES];
+extern ButtonPlace gOv006_MenuItemsOther[OTHER_PLACES];
 
 /* Values of a sprite, besides those in script_player.h. The first two choose the picture; the names
  * of the last three are a guess from the numbers in the tables. */
 enum { VALUE_SET = 12, VALUE_SPRITE, VALUE_PALETTE, VALUE_PRIORITY = 17, VALUE_ORDER };
 #define OBJECT_SHOWN 1              /* a bit of VALUE_FLAGS */
+
+/* What the pages tell their scripts: the indices for Script_SetSharedValue. */
+enum {
+    SHARED_FLAGS,                   /* SIGNAL_... */
+    SHARED_PAGE = 2,                /* PAGE_... */
+    SHARED_PICTURE,                 /* which background the open list has */
+    SHARED_LANGUAGE,
+    SHARED_MENU_ICONS,
+    SHARED_DRAG_X, SHARED_DRAG_Y    /* how far the pen has moved the card */
+};
+enum {
+    SIGNAL_CLOSE = 1, SIGNAL_DRAG = 2, SIGNAL_SECOND_VIEW = 4,
+    SIGNAL_TO_LIST = 0x10, SIGNAL_TO_MENU = 0x20,
+    SIGNAL_ALL_CARDS = 0x40         /* the row for the cards of all packs is chosen */
+};
 #define OBJECT_OFF 4                /* another one, for what cannot be used; its look is a guess */
 
 /* The tiles of the text layer of the page. Tile 2 is the first of the area for texts, which has one
@@ -1168,52 +1197,35 @@ enum {
 
 /* ---- Main, without a name so far ---- */
 
-/* The view of a card, with its text, on two layers of the main engine. */
-/* CardText_Init  sets it up */
-/* CardText_SetView  0 for all; 1 and 2 leave some of it out */
-/* CardText_HasMore  is there more text? */
-/* CardText_TurnPage  turns the page */
-/* CardText_Update  updates */
-/* CardText_Draw  draws */
+/* The view of a card, with its text, on two layers of the main engine is in card_text.h.
+ * CardText_SetView takes 0 for all of it; 1 and 2 leave some of it out. */
 
+/* Of the functions in card_stats.h, Card_GetAttack and Card_GetDefence give 0 for "?" and
+ * Card_GetAttackOrUnknown 0xffff. Card_GetType also has Spell (0x16) and Trap (0x17).
+ * Card_GetIcon is that of a spell or trap, 0 for none. Card_GetDeckLimit is 0 to 3.
+ * Card_LoadSmallPicture loads the colours for card 0. */
 extern char *PackText_GetText(int index);           /* the text about a pack */
 extern int Pack_ListCards(int pack, int *out, int capacity);    /* its cards, with a 0 at the end */
-/* Card_IsToken  it is a token */
 extern u32 Card_GetId(int index);            /* the card number of an index, from 1 */
 extern u16 Card_GetIndex(int id);             /* and back */
 extern char *Card_GetName(int id);           /* the name */
-/* Card_GetSortOrder  its place when all cards are sorted by name */
 extern int Card_GetFrame(int id);             /* FRAME_... */
-/* Card_GetLevel  the level */
 extern unsigned int Card_GetAttribute(int id);    /* bits 7 to 4 of the second word */
-/* Card_GetType  card type, including Spell (0x16) and Trap (0x17) */
-/* Card_GetIcon  the icon of a spell or trap; 0 for none */
-/* Card_GetAttackOrUnknown  attack points; 0xffff is "?" */
-/* Card_GetDefenceOrUnknown  defence points */
-/* Card_GetDeckLimit  how many copies a deck may have: 0 to 3 */
-/* Card_GetPack  the pack it comes from */
 extern int Card_WasObtained(int id);             /* not 0: the player has obtained it */
 extern u8 Card_GetOwnedCount(int id);              /* how many copies the player has */
 extern int Card_IsNew(int id);             /* not 0: it is new */
 extern int Card_HasListMark(int card);             /* the player's own mark, "Change to ON/OFF" */
 extern void Card_SetListMark(int card, int enabled);  /* sets it */
-extern int Card_HasDuelUseMark(int card);             /* the player has used it; not certain */
-extern int Card_HasPackMark(int card);             /* flag 5 of a card; not clear */
-extern int Save_TestPackFlag(u32 pack);            /* a flag of a pack, from 0; not clear */
+extern int Card_HasDuelUseMark(int card);       /* a duel sets it for the cards that were used */
+extern int Card_HasPackMark(int card);          /* opening a pack sets it for its cards */
+extern int Save_TestPackFlag(u32 pack);         /* its bit in gSave.collectedPacks, or 0; from 0 */
 extern int Card_IsMonster(int id);             /* it is a monster */
-/* Card_GetAttack  attack points, 0 for "?" */
-/* Card_GetDefence  defence points, 0 for "?" */
 extern char *PackText_GetName(int index);           /* the name of a pack */
 extern int Link_GetKind(void);                 /* the kind of link: 1 or 2, 0 for none */
-/* Link_IsConnected  the link still works */
-/* Link_GetSignalStrength  how strong the signal is */
-/* LoadQueue_Reset  frees files that the scripts have loaded */
-/* Card_HasSameName  do they count as the same in a deck? */
 extern void Card_LoadLinks(void);                /* prepares the lists of related cards */
 /* Writes the cards that belong together with one, and returns how many; list can be 0. */
 extern int Card_ListLinked(int cardId, u16 *out);
 extern u32 Save_IsGameCleared(void);                 /* not 0: one forbidden card is allowed */
-/* Recipe_IsAvailable  is there a recipe? */
 extern int Recipe_Load(int group, int index, struct NamedDeck *recipe);           /* reads one */
 extern int Recipe_Save(int group, int slot, const struct NamedDeck *recipe);     /* saves one */
 extern int Recipe_Delete(int group, int slot);             /* deletes one */
@@ -1224,7 +1236,6 @@ extern int Deck_Load(DeckCards *deck, const char *path);     /* a deck from a yd
 /* A search in a sorted list: the index, or count when nothing is equal. */
 extern int Array_FindSorted(const void *key, const void *base, u16 count, int size,
     int (*compare)(const void *, const void *));
-/* Runtime_SortArray  sorts */
 /* Takes equal neighbours out of a sorted list and returns how many are left. */
 extern u16 Array_RemoveAdjacentDuplicates(void *base, u16 count, int size,
     int (*compare)(const void *, const void *));
@@ -1234,13 +1245,6 @@ extern void Text_DrawOwn(TextState *text, char *string, char *tiles, int x, int 
 extern int String_Find(const char *text, const char *pattern);
 struct GraphicsFile;
 extern void *GraphicsFile_GetMap(struct GraphicsFile *file);          /* the map in the file of a background */
-struct GraphicsFile;
-/* GraphicsFile_GetBackgroundTiles  its tiles */
-/* GraphicsFile_GetSpriteTiles  the tiles of a sprite file */
-struct GraphicsFile;
-/* GraphicsFile_GetPalette  the colours of either */
-/* Card_LoadSmallPicture  loads its small picture; 0: the colours */
-/* Runtime_GetStringLength  the length */
 extern void MI_CpuCopyBytes(const void *from, void *to, u32 size);        /* copies bytes */
 /* For Japanese text the overlay sets the advance with Text_SetSpacing. For other languages
  * it uses 5 here, 4 for wide text and -1 to reset. */
@@ -1251,18 +1255,11 @@ extern int Text_GetWidthWithAdvance(char *string, int size, int advance);
 extern int Text_GetWidthWithSpaces(char *string, int size, int spaceWidth);
 
 #include "display_sort.h"
-#define REG_SWAP_BUFFERS (*(volatile u32 *)0x04000540)
+#include "hw_registers.h"
 #define OBJECT_SPRITE 5                         /* of the script player */
-/* Object3d_Update  3D objects: one frame */
-/* Object3d_Draw  draws them */
-/* Object3d_Init  makes room for them */
-extern void Object3d_Finish(void);                /* frees it */
-/* Text_LoadFonts  loads fonts, one bit for each */
-/* Text_LoadSingleByteFonts  only the first of the two files of each */
-/* Text_LoadFontsTo  loads fonts to a given place */
+extern void Object3d_Finish(void);              /* frees the room for the 3D objects */
 /* Switch to the next scene. */
 extern void Scene_SetFunction(SceneStep scene);
-/* Overlay_Request  load the overlays before switching to the next scene. */
 
 /* The memory for the fonts, of all scenes. */
 #define FONT_MEMORY_SIZE 0x80000

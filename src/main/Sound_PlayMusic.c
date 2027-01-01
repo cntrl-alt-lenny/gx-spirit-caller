@@ -3,6 +3,7 @@
 
 struct SoundEntry;
 
-struct SoundEntry *Sound_PlayMusic(int music, int flags, int value, int fade) {
-    return Sound_StartMusicWithOptionalLink(music, Sound_GetMusicLink(music, -1), flags, value, fade, 1);
+struct SoundEntry *Sound_PlayMusic(int music, int options, int fadeInFrames, int fadeOutFrames) {
+    return Sound_StartMusicWithOptionalLink(music, Sound_GetMusicLink(music, -1), options,
+        fadeInFrames, fadeOutFrames, 1);
 }

@@ -6,6 +6,8 @@
 #include <runtime/string.h>
 #include <runtime/string_compare.h>
 
+/* Splits a URL into server, port and path. The port is 80, or 443 for https, unless the URL names
+ * one. Returns 0 if the URL is too long or begins with something else, else 1. */
 int DwcHttp_ParseUrl(DwcHttp *self, const char *text) {
     unsigned char *port = 0;
     unsigned char *p;
@@ -22,7 +24,7 @@ int DwcHttp_ParseUrl(DwcHttp *self, const char *text) {
     if (p) {
         self->host = self->url + 7;
         self->secure = 0;
-        self->port = 0x50;
+        self->port = 80;
     } else {
         p = strstr((unsigned char *)self->url, (unsigned char *)gDwcHttpHttpsPrefix);
         if (!p) {
@@ -30,7 +32,7 @@ int DwcHttp_ParseUrl(DwcHttp *self, const char *text) {
         }
         self->host = (char *)p + 8;
         self->secure = 1;
-        self->port = 0x1bb;
+        self->port = 443;
     }
     p = strstr((unsigned char *)self->host, (unsigned char *)gDwcHttpPortSeparator);
     if (p) {

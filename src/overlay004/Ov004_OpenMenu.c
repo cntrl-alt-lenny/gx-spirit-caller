@@ -23,12 +23,12 @@ void Ov004_OpenMenu(void) {
         gSharedState.opponentFriend = friend;
         if (friend >= 0) {
             G2x_SetPlaneBrightness(&REG_DB_BLDCNT, PLANE_BG2 | PLANE_BG3 | PLANE_OBJ, -16);
-            GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, 0);
+            GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, 0);
             Ov004_LoadDialog(&gOv004_Dialog);
             Ov004_OpenDialog(&gOv004_Dialog, GameText_Get(TEXT_SAVING), DIALOG_AT_ONCE);
             Save_WriteFriends(scene->friends);
             Ov004_CloseDialog(&gOv004_Dialog);
-            GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, -16);
+            GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, -16);
             REG_DB_BLDCNT = 0;
         }
         scene->friendsChanged = 0;
@@ -111,11 +111,11 @@ void Ov004_OpenMenu(void) {
         gSave.clothesAndDisks |= OLD_GAME_CLOTHES;
         gSave.clothesAndDisks |= OLD_GAME_DISK;
         G2x_SetPlaneBrightness(&REG_DB_BLDCNT, PLANE_BG2 | PLANE_BG3 | PLANE_OBJ, -16);
-        GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, 0);
+        GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, 0);
         Ov004_OpenDialog(&gOv004_Dialog, GameText_Get(TEXT_SAVING), DIALOG_AT_ONCE);
         Save_Write();
         Ov004_CloseDialog(&gOv004_Dialog);
-        GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, -16);
+        GXx_SetMasterBrightness_((u16 *)&REG_DB_MASTER_BRIGHT, -16);
         REG_DB_BLDCNT = 0;
     } else {
         Ov004_OpenDialog(&gOv004_Dialog, GameText_Get(TEXT_WAITING_FOR_RESPONSE),

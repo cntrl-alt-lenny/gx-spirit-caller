@@ -20,8 +20,8 @@ int Ov002_TriggerEndPhaseNeosFusions(int turnPlayer, int effectValue) {
         if (Card_IsFusion(card) && Card_IsInNeosGroup(id)) {
             unsigned flags = base->slots[slot].flags;
             unsigned faceUp = base->slots[slot].faceUp;
-            faceUp &= ~((flags >> 6) & 1);
-            if (faceUp & ~(((flags >> 1) | (flags >> 2)) & 1)) {
+            faceUp &= ~((flags >> SLOT_EFFECTS_DISABLED_BIT) & 1);
+            if (faceUp & ~SLOT_PENDING(flags)) {
                 unsigned slotBits;
                 unsigned playerBits;
                 Ov002CardWord *word = &slots[slot].card;

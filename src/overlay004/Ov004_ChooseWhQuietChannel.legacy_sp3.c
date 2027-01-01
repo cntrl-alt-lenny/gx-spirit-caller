@@ -2,10 +2,10 @@
 #include "ov004_wifi.h"
 
 u16 Ov004_ChooseWhQuietChannel(void) {
-    if (gOv004_WhWork->phase != 7) {
+    if (gOv004_WhWork->phase != RADIO_MEASURED) {
         OS_HaltForever();
     }
-    Ov004_SetWhState(1);
+    Ov004_SetWhState(RADIO_IDLE);
     gOv004_WhWork->chosenChannel = Ov004_PickWhChannel(gOv004_WhWork->bestChannelMask);
     if (gOv004_WhTrace != 0) {
         gOv004_WhTrace(RADIO_LOG_BIT, gOv004_WhChannelText, gOv004_WhWork->chosenChannel);

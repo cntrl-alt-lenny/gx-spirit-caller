@@ -28,14 +28,15 @@ int Ov004_StartAossWcmScan(const u8 *bssid, const u8 *name, int nameLength, u32 
         MI_CpuFill8(gOv004_AossScanNameBuffer, 0xff, 0x20);
         gOv004_AossScanName = gWcmAnyNetworkName;
     }
-    if (gOv004_AossDriverState == 3) {
-        if (WCM_SearchAsync(gOv004_AossScanBssid, gOv004_AossScanName, gOv004_AossScanMode) == 3) {
-            gOv004_AossDriverState = 6;
+    if (gOv004_AossDriverState == DRIVER_IDLE) {
+        if (WCM_SearchAsync(gOv004_AossScanBssid, gOv004_AossScanName, gOv004_AossScanMode) ==
+            WCM_RESULT_STARTED) {
+            gOv004_AossDriverState = DRIVER_STARTING_SCAN;
             OS_RestoreIrq(irq);
             return 1;
         }
     } else if (Ov004_StartAossWcmTransition() == 1) {
-        gOv004_AossDriverState = 6;
+        gOv004_AossDriverState = DRIVER_STARTING_SCAN;
         OS_RestoreIrq(irq);
         return 1;
     }

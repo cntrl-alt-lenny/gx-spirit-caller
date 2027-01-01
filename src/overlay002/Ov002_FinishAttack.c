@@ -3,6 +3,7 @@
 #include "game/ov002_chain.h"
 #include "game/ov002_attack.h"
 #include "game/ov002_counters.h"
+#include "game/ov002_effects.h"
 #include "game/ov002_events.h"
 #include "game/ov002_leave_field.h"
 #include "game/ov002_queue.h"
@@ -11,13 +12,14 @@
 
 #define ENABLED(player, slot) EFFECT_ACTIVE(SLOT(player, slot).active, SLOT(player, slot).flags)
 
-#define EQUIP_LINK 10
-
 extern void Ov002_QueueAddSlotEffect(int player, int slot, u16 effectKey, int kindAndParameter,
         u16 value);
 #include "game/ov002_screen_command.h"
 
-/* Check surviving copies and their equipment before returning to attacker selection. */
+/* Ends one attack. Step 0: the effects that follow it, for the attacker, its Equip Cards, the field
+ * and then the target with its own. Most need the same copy to be still in its slot.
+ * Step 1: leave the calculation; after a Last Turn battle the phase ends, and a second attack goes
+ * back to the choice of a target. Otherwise the next attacker is chosen. */
 int Ov002_FinishAttack(int player) {
     Ov002BattleCard *attacker = &gOv002_BattleSides[player];
     Ov002BattleCard *target = &gOv002_BattleSides[1 - player];
@@ -120,7 +122,7 @@ int Ov002_FinishAttack(int player) {
                     int kind = node->kind;
 
                     next = node->next;
-                    if (kind == EQUIP_LINK) {
+                    if (kind == EQUIPMENT_LINK) {
                         int sourcePlayer = (u8)node->pair;
                         int sourceSlot = (u8)(node->pair >> 8);
                         int id = SLOT(sourcePlayer, sourceSlot).card.id;
@@ -220,7 +222,7 @@ int Ov002_FinishAttack(int player) {
                         int kind = node->kind;
 
                         next = node->next;
-                        if (kind == EQUIP_LINK) {
+                        if (kind == EQUIPMENT_LINK) {
                             int sourcePlayer = (u8)node->pair;
                             int sourceSlot = (u8)(node->pair >> 8);
                             int id = SLOT(sourcePlayer, sourceSlot).card.id;

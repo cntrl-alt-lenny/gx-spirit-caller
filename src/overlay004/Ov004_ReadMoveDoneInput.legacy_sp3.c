@@ -2,6 +2,6 @@
 
 void Ov004_ReadMoveDoneInput(void) {
     if (Ov004_IsKeyPressed(UI_KEY_A)) {
-        Ov004_AnswerButtonBar(0);
+        Ov004_AnswerButtonBar(UI_BAR_LEFT);
     }
 }

@@ -24,8 +24,7 @@ typedef struct {
     short x, y, width, height;
 } TileArea;
 
-/* A scroll bar with values from min to max. Its base counts pixels: base.value is how far the
- * thumb is down. */
+/* The bits of a BGCNT register. */
 typedef struct {
     u16 priority : 2, charBase : 4, mosaic : 1, colours256 : 1, screenBase : 5, highSlot : 1,
         size : 2;
@@ -35,6 +34,9 @@ enum { BAR_CELL_BACK, BAR_CELL_ON = 2, BAR_CELL_THUMB = 4, BAR_CELLS = 6 };  /* 
 
 typedef struct { u16 cells[2]; } Ov010ButtonCells;
 typedef struct { u16 cells[BAR_CELLS]; } Ov010BarCells;
+
+/* A scroll bar with values from min to max. Its base counts pixels: base.value is how far the
+ * thumb is down. */
 typedef struct RangeScrollBar {
     ScrollBar base;
     int max, min;                   /* 0x5c */
@@ -241,10 +243,5 @@ extern int Ov010_FinishPuzzles(void);
 
 /* Main */
 extern int GXx_GetMasterBrightness_(volatile u16 *value);
-/* CardText_SetVisible  shows or hides the card page */
-/* CardText_HasMore  is there more text? */
-/* CardText_TurnPage  turns the page */
-/* CardText_Update  updates */
-/* CardText_Draw  draws */
 
 #endif /* GAME_OV010_CORE_H_ */

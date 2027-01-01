@@ -28,6 +28,6 @@ void Ov000_StartScript(void *code) {
     script->state.firstPartOfDay = partOfDay;
     script->state.firstEffect = effect;
     script->state.firstMusic = gSharedState.music;
-    Ov000_SetNameColour(9);
+    Ov000_SetNameColour(NAME_COLOUR);
     Ov000_CloseMenu();
 }

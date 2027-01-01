@@ -22,7 +22,7 @@ void Ov002_MoveGraveCopyToEnd(int player, int copy) {
                 /* The entry just past the Grave holds the card while the others move. */
                 Ov002_SwapCardWords(PLAYER_AT(offset)->grave + i,
                         PLAYER_AT(offset)->grave + count);
-                /* The second graveCount load needs the original byte offset to match. */
+                /* graveCount, spelled out to keep the original's addressing. */
                 if ((u32)i < *(u32 *)((char *)gOv002_Duel_GraveCount + offset)) {
                     do {
                         Ov002_CopyCardWord(&row->grave[i], &PLAYER_AT((u32)offset)->grave[i + 1]);

@@ -4,12 +4,12 @@
 #include <nitro/wm.h>
 
 int WM_EndScan(WmCallback callback) {
-    int r = WMi_CheckStateEx(1, 5);
+    int result = WMi_CheckStateEx(1, WM_STATE_SCAN);
 
-    if (r != 0) {
-        return r;
+    if (result != WM_ERRCODE_SUCCESS) {
+        return result;
     }
-    WMi_SetCallbackTable(11, (int)callback);
-    r = WMi_SendCommand(11, 0);
-    return r == 0 ? 2 : r;
+    WMi_SetCallbackTable(WM_COMMAND_END_SCAN, (int)callback);
+    result = WMi_SendCommand(WM_COMMAND_END_SCAN, 0);
+    return result == WM_ERRCODE_SUCCESS ? WM_ERRCODE_OPERATING : result;
 }

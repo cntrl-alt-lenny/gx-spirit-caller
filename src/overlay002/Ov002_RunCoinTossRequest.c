@@ -1,3 +1,4 @@
+#include "game/card_ids.h"
 #include "game/ov002_turn.h"
 #include "game/ov002_display_commands.h"
 #include "game/ov002_field_counts.h"
@@ -5,8 +6,6 @@
 #include "game/ov002_queue.h"
 #include "game/ov002_records.h"
 #include "game/ov002_slot_effects.h"
-
-enum { SECOND_COIN_TOSS = 0x150f };
 
 /* The first reply packs one bit per toss. The second counts predictions that matched. */
 int Ov002_RunCoinTossRequest(void) {

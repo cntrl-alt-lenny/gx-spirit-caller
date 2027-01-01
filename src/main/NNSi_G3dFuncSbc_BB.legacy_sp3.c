@@ -10,7 +10,7 @@
 
 typedef unsigned char u8;
 typedef unsigned int u32;
-#include "game/dma.h"
+#include "game/hw_registers.h"
 
 struct Mtx43;
 struct Mtx44;
@@ -63,9 +63,9 @@ void NNSi_G3dFuncSbc_BB(G3dRenderState *ctx, int mode) {
     }
     if (!(ctx->flags & G3D_STATE_NO_GE_COMMANDS) && !handled) {
         NNS_G3dGeFlushBuffer();
-        *(volatile u32 *)GX_FIFO_ADDRESS = 0x151110;
-        *(volatile u32 *)GX_FIFO_ADDRESS = 0;
-        *(volatile u32 *)GX_FIFO_ADDRESS = 0;
+        REG_GXFIFO = 0x151110;
+        REG_GXFIFO = 0;
+        REG_GXFIFO = 0;
         while (G3X_GetClipMtx(matrix.m) != 0) {
         }
         if (gG3dGlobal.flags & 1) {
@@ -82,19 +82,19 @@ void NNSi_G3dFuncSbc_BB(G3dRenderState *ctx, int mode) {
         scale[1] = VEC_Mag(&matrix.rows[1].axis);
         scale[2] = VEC_Mag(&matrix.rows[2].axis);
         if (gG3dGlobal.flags & 1) {
-            *(volatile u32 *)GX_FIFO_ADDRESS = 0x171012;
-            MIi_CpuSend32(gG3dBillboardCommands.popAndMode, (void *)GX_FIFO_ADDRESS, 8);
-            MIi_CpuSend32(G3d_GetInverseModelViewMatrix(), (void *)GX_FIFO_ADDRESS, 0x30);
-            *(volatile u32 *)GX_FIFO_ADDRESS = 0x1b19;
-            MIi_CpuSend32(gG3dBillboardCommands.rotation, (void *)GX_FIFO_ADDRESS, 0x3c);
+            REG_GXFIFO = 0x171012;
+            MIi_CpuSend32(gG3dBillboardCommands.popAndMode, (void *)REG_ADDR_GXFIFO, 8);
+            MIi_CpuSend32(G3d_GetInverseModelViewMatrix(), (void *)REG_ADDR_GXFIFO, 0x30);
+            REG_GXFIFO = 0x1b19;
+            MIi_CpuSend32(gG3dBillboardCommands.rotation, (void *)REG_ADDR_GXFIFO, 0x3c);
         } else if (gG3dGlobal.flags & 2) {
-            *(volatile u32 *)GX_FIFO_ADDRESS = 0x171012;
-            MIi_CpuSend32(gG3dBillboardCommands.popAndMode, (void *)GX_FIFO_ADDRESS, 8);
-            MIi_CpuSend32(NNS_G3dGlbGetInvV(), (void *)GX_FIFO_ADDRESS, 0x30);
-            *(volatile u32 *)GX_FIFO_ADDRESS = 0x1b19;
-            MIi_CpuSend32(gG3dBillboardCommands.rotation, (void *)GX_FIFO_ADDRESS, 0x3c);
+            REG_GXFIFO = 0x171012;
+            MIi_CpuSend32(gG3dBillboardCommands.popAndMode, (void *)REG_ADDR_GXFIFO, 8);
+            MIi_CpuSend32(NNS_G3dGlbGetInvV(), (void *)REG_ADDR_GXFIFO, 0x30);
+            REG_GXFIFO = 0x1b19;
+            MIi_CpuSend32(gG3dBillboardCommands.rotation, (void *)REG_ADDR_GXFIFO, 0x3c);
         } else {
-            MIi_CpuSend32(&gG3dBillboardCommands, (void *)GX_FIFO_ADDRESS, 0x48);
+            MIi_CpuSend32(&gG3dBillboardCommands, (void *)REG_ADDR_GXFIFO, 0x48);
         }
     }
     if (stage == 3) {

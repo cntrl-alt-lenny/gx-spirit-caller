@@ -1,3 +1,4 @@
+#include "game/ov004_cursor_moves.h"
 #include "game/ov004_setup_geometry.h"
 #include "game/ov004_setup_state.h"
 #include "ov004_wifi.h"
@@ -20,7 +21,7 @@ void Ov004_ReadAccessPointsInput(void) {
                     gOv004_AccessPoints->pressed = i;
                     break;
                 }
-                Ov004_AnswerButtonBar(1);
+                Ov004_AnswerButtonBar(UI_BAR_RIGHT);
                 gOv004_AccessPointCursor = i;
                 Ov004_ShowAccessPointCursor();
                 return;
@@ -38,7 +39,7 @@ void Ov004_ReadAccessPointsInput(void) {
                     Ov004_PlaySound(UI_SOUND_REFUSED);
                     break;
                 }
-                Ov004_AnswerButtonBar(1);
+                Ov004_AnswerButtonBar(UI_BAR_RIGHT);
                 gOv004_AccessPointCursor = i;
                 Ov004_ShowAccessPointCursor();
                 return;
@@ -47,12 +48,12 @@ void Ov004_ReadAccessPointsInput(void) {
     }
 
     if (Ov004_IsKeyPressed(UI_KEY_A) != 0) {
-        Ov004_AnswerButtonBar(1);
+        Ov004_AnswerButtonBar(UI_BAR_RIGHT);
         Ov004_LockScrollBar();
         return;
     }
     if (Ov004_IsKeyPressed(UI_KEY_B) != 0) {
-        Ov004_AnswerButtonBar(0);
+        Ov004_AnswerButtonBar(UI_BAR_LEFT);
         return;
     }
     if (Ov004_IsKeyRepeated(UI_KEY_L) != 0) {
@@ -72,7 +73,7 @@ void Ov004_ReadAccessPointsInput(void) {
         return;
     }
     if (Ov004_IsKeyRepeated(UI_KEY_UP) != 0) {
-        Ov004_MoveAccessPointCursor(1);
+        Ov004_MoveAccessPointCursor(UI_MOVE_UP);
         return;
     }
     if (Ov004_IsKeyReleased(UI_KEY_UP) != 0) {
@@ -80,7 +81,7 @@ void Ov004_ReadAccessPointsInput(void) {
         return;
     }
     if (Ov004_IsKeyRepeated(UI_KEY_DOWN) != 0) {
-        Ov004_MoveAccessPointCursor(3);
+        Ov004_MoveAccessPointCursor(UI_MOVE_DOWN);
         return;
     }
     if (Ov004_IsKeyReleased(UI_KEY_DOWN) != 0) {

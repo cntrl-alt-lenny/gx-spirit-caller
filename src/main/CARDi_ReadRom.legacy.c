@@ -6,7 +6,10 @@
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 
-void CARDi_ReadRom(unsigned int a, int b, void *c, int d, void (*e)(void *), void *f, int g) {
+/* Reads from the cartridge as soon as no other request runs, by DMA if it can, else in the thread of
+ * the card driver. With `async` 0 it returns only when the data is there. */
+void CARDi_ReadRom(unsigned int dma, int source, void *dest, int size, void (*callback)(void *),
+    void *callbackArg, int async) {
     CardService *const base = &gCartridgeState;
     CardRomReader *request = &gCardRomReader;
     int saved;
@@ -20,24 +23,24 @@ void CARDi_ReadRom(unsigned int a, int b, void *c, int d, void (*e)(void *), voi
         flags = base->flags;
     }
     base->flags |= 4;
-    base->callback = e;
-    base->callbackArg = f;
+    base->callback = callback;
+    base->callbackArg = callbackArg;
     OS_RestoreIrq(saved);
-    base->dma = a;
-    base->source = b + gCartridgeRomOffset;
-    base->dest = (int)c;
-    base->remaining = d;
-    if (a <= 3) {
-        MI_StopDma(a);
+    base->dma = dma;
+    base->source = source + gCartridgeRomOffset;
+    base->dest = (int)dest;
+    base->remaining = size;
+    if (dma <= 3) {
+        MI_StopDma(dma);
     }
     if (CARDi_TryReadCardDma(request)) {
-        if (g) {
+        if (async) {
             return;
         }
-        CARD_WaitRomAsync((void *)g);
+        CARD_WaitRomAsync((void *)async);
         return;
     }
-    if (g) {
+    if (async) {
         CARDi_SetTask(CARDi_ReadRomSyncCore);
         return;
     }

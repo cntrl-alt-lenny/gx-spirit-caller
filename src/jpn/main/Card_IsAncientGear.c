@@ -1,6 +1,5 @@
-#include "game/ov002_ai_cards.h"
-#include "../game/card_tests.h"
 #include "game/card_ids.h"
+#include "../game/card_tests.h"
 
 int Card_IsAncientGear(int id) {
     switch (id) {

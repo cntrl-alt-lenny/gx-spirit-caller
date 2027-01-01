@@ -3,10 +3,8 @@
 #include "game/pxi_callbacks.h"
 #include <nitro/pxi.h>
 
-#define PULLED_OUT_FIFO_TAG 14
-
 void CARD_InitPulledOutCallback(void) {
     PXI_Init();
-    PXI_SetFifoRecvCallback(PULLED_OUT_FIFO_TAG, CARDi_PulledOutCallback);
+    PXI_SetFifoRecvCallback(PXI_TAG_CARD_PULLED_OUT, CARDi_PulledOutCallback);
     gCardPulledOutCallback = 0;
 }

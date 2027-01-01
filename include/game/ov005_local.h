@@ -38,7 +38,8 @@ extern SceneStep gOv005_KeyboardSteps[];
 enum { PAGE_KANA, PAGE_LATIN, PAGE_SYMBOLS, PAGE_KANJI };       /* Japanese */
 enum { PAGE_LETTERS, PAGE_ACCENTS };        /* the other languages; PAGE_SYMBOLS is the same */
 #define PAGES 3
-#define KANA_KEYS 50                /* the first five rows of PAGE_KANA */
+#define KANA_ROWS 5                 /* the first rows of PAGE_KANA */
+#define KANA_KEYS (KANA_ROWS * KEY_COLUMNS)
 #define KANJI_PAGE_KEYS 0x1a0
 
 enum { SOUND_TAB = 0x56 };         /* another page */
@@ -70,7 +71,7 @@ typedef struct Keyboard {
     int isDone;                     /* 0x88: the caller gets the text */
     char kanjiPage[KANJI_PAGE_KEYS * 2];    /* 0x8c */
     int page;                       /* 0x3cc: PAGE_... */
-    u16 kanaKey;                    /* that opened PAGE_KANJI: column * 5 + row */
+    u16 kanaKey;                    /* that opened PAGE_KANJI: column * KANA_ROWS + row */
     u16 pad3d2;
 } Keyboard;                         /* 0x3d4 bytes */
 extern Keyboard gOv005_Keyboard;
@@ -194,9 +195,7 @@ enum {
     TEXT_KEY_DELETE = 0xfe,
     TEXT_IS_THIS_OK = 0x6a8
 };
-/* Runtime_GetStringLength  length in bytes */
 extern int Link_GetKind(void);             /* which kind of link: 0 none, 1 wireless, 2 Wi-Fi */
-/* Link_GetSignalStrength  the strength of the signal */
 
 extern const SpriteFiles gOv005_ButtonFiles;
 

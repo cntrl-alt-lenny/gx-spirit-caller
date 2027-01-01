@@ -27,17 +27,17 @@ int Ov006_OpenListMenu(ListPage *page) {
     case PAGE_DECK_TUNE:
         chosen = &gOv006_MenuItemsDeckEdit[page->buttonPlace];
         places = gOv006_PopupPlacesDeckEdit;
-        count = 9;
+        count = MENU_PLACES;
         break;
     case PAGE_TRADE_LIST:
         chosen = &gOv006_MenuItemsTradeList[page->buttonPlace];
         places = gOv006_PopupPlacesTradeList;
-        count = 9;
+        count = MENU_PLACES;
         break;
     default:
         chosen = &gOv006_MenuItemsOther[page->buttonPlace];
         places = gOv006_PopupPlacesOther;
-        count = 2;
+        count = MENU_PLACES_OTHER;
         break;
     }
     if (page->cursorOnList == 0) {
@@ -150,12 +150,12 @@ int Ov006_OpenListMenu(ListPage *page) {
             break;
         }
         if (page->list == LIST_RELATED) {
-            x = view->column * 23 + 4;
-            y = view->row * 32 + 52;
+            x = view->column * LIST_CARD_STEP + 4;
+            y = view->row * LIST_ROW_STEP + 52;
             aboutCard = 1;
         } else {
-            x = view->column * 23 + 4;
-            y = view->row * 32 + 20;
+            x = view->column * LIST_CARD_STEP + 4;
+            y = view->row * LIST_ROW_STEP + 20;
             aboutCard = 1;
         }
         if (page->mode == PAGE_DECK_EDIT) {
@@ -177,6 +177,7 @@ int Ov006_OpenListMenu(ListPage *page) {
             mark = Card_HasListMark(card);
         }
     }
+    /* The first tile and the palette. */
     Ov006_SetPopupWindowTiles(popup, 0x322, 13);
     Ov006_SetPopupTextTiles(popup, 2, 14);
     Ov006_SetPopupList(popup, page->list, view->pictures);
@@ -186,7 +187,7 @@ int Ov006_OpenListMenu(ListPage *page) {
     Ov006_OpenPopup(popup, menu, -1, x, y);
     if (page->cursorOnList == 0 && chosen->button == BUTTON_SORT) {
         Ov006_SelectPopupItem(popup,
-            Ov006_GetIconOfValue(popup, 1, Ov006_GetSortOrder(store, page->list)));
+            Ov006_GetIconOfValue(popup, ICONS_SORT, Ov006_GetSortOrder(store, page->list)));
     }
     return 1;
 }

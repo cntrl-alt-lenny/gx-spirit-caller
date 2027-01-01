@@ -1,7 +1,4 @@
-/* Gp_Disconnect: bails out if obj is null, obj's field_0 pointer is
- * null, or field_0->field_0x108 is nonzero. Otherwise notifies
- * Gpi_Disconnect(obj, 1) then Gpi_ResetConnection(obj).
- */
+/* Ends the connection to the presence server, unless there is none or it is idle. */
 #include "game/buddy_profiles.h"
 #include "game/buddy_service.h"
 

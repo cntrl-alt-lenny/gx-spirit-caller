@@ -11,7 +11,7 @@ void Ov002_InitMonsterSlot(int player, int slot, const Ov002CardWord *card, int 
     entry->value = value;
     entry->active = active;
     gOv002_Duel.records[card->index * 2 + card->player].count++;
-    gOv002_Duel.players[player & 1].slots[slot].flags |= 0x200000;
-    Ov002_WriteSlotFlag(player, slot, 8, active);
-    Ov002_WriteSlotFlag(player, slot, 0, player != card->player);
+    gOv002_Duel.players[player & 1].slots[slot].flags |= SLOT_POSITION_CHANGE_BLOCKED;
+    Ov002_WriteSlotFlag(player, slot, SLOT_WAS_FACE_UP_BIT, active);
+    Ov002_WriteSlotFlag(player, slot, SLOT_NOT_OWNER_BIT, player != card->player);
 }

@@ -25,6 +25,6 @@ void MI_SendGXCommandAsyncFast(int channel, void *source, unsigned int size, Irq
     MIi_CheckDma0SourceAddress(channel, (unsigned long)source, size, DMA_SOURCE_UP);
     MI_WaitDma(channel);
     OSi_EnterDmaCallback(channel, MIi_DMAFastCallback, 0);
-    MIi_DmaSetParams(channel, (int)source, GX_FIFO_ADDRESS,
+    MIi_DmaSetParams(channel, (int)source, REG_ADDR_GXFIFO,
         (DMA_ENABLE | DMA_IRQ | DMA_START_GX_FIFO | DMA_32BIT | DMA_DEST_FIXED) | (size >> 2));
 }

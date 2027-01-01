@@ -7,11 +7,6 @@
 #include "game/ov002_summon.h"
 #include "game/ov002_summon_rules.h"
 
-/*
- * Ov002_HasNoAttacksLeft  Has it no attack left?
- * Ov002_HasAttackOption  Has it a legal attack?
- */
-
 /* Bit n offers selected action n. Ov002_ChooseAttacker handles action 0, the attack, and
  * Ov002_DispatchSelectedAction the others. Actions 8 and 9 both change the battle position: 8 is
  * offered in defence position, 9 in attack position. */

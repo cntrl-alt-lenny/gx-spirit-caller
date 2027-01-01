@@ -1,13 +1,10 @@
 #include "game/script_layers.h"
 #include "game/script_state.h"
 
-/*
- * Script_ClearSharedObjects  also called when the last script closes
- * LoadQueue_Reset  final cleanup before clearing the player
- */
-
 #include <nitro/mi.h>
 
+/* Closes every open script, empties the load queue and the shared objects, and clears the
+ * player. */
 int ScriptPlayer_Finish(void) {
     ScriptPlayer *player = &gScriptPlayer;
     int i;

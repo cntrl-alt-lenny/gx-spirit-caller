@@ -20,6 +20,10 @@ extern int Card_IsAncientGear(int id);
 extern int Card_CanBeNormalSummoned(int arg);
 extern int Card_GetCardNeededForSummon(int cardId);
 
+/* Whether the player can Normal Summon or Set this card, as the two masks above. The local player
+ * is told why not in DUEL.actionBlockReason.
+ * mode: 0 leaves out most special ways to summon, 2 allows only those.
+ * option: 1 lets level 5 and 6 come without tributes, 2 level 7 and up; 0 is the ordinary case. */
 int Ov002_GetNormalSummonOrSetMaskByMode(int player, int copy, int mode, int option) {
     int id = DUEL.records[copy].id;
     int actions = 0;

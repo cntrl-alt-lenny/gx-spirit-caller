@@ -2,8 +2,6 @@
 #include "game/dwc_data.h"
 #include "game/wifi_session.h"
 
-/* DwcData_CanSendReliableGameMessage  can a message to the player be sent? */
-
 /* Sends the data to the other players of the mask once all of them can take it. Returns the mask
  * without those it did not go to, or 0 while a connected one is still busy. This player's own bit
  * is not cleared. */

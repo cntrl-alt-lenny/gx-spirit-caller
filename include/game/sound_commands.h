@@ -16,6 +16,10 @@ extern int gSndWaitingCommandListCount;
 extern unsigned int gSndCurrentCommandTag;
 extern SndCommand gSndCommandPool[256];
 
+/* Flags of SND_FlushCommand; SND_AllocCommand and SND_RecvCommandReply know only the first. */
+#define SND_COMMAND_WAIT 1    /* wait instead of giving up */
+#define SND_COMMAND_REQUEST 2 /* call RequestCommandProc after sending */
+
 extern SndCommand *AllocCommand(void);
 extern int IsCommandAvailable(void);
 extern void SND_AlarmInit(void);
@@ -41,7 +45,7 @@ extern void SND_LockChannel(int channels, int commandArg);
 extern void SND_PauseSeq(int player, int paused);
 extern void SND_PrepareSeq(int player, const unsigned char *data, int offset, void *bank);
 extern void SND_PushCommand(SndCommand *command);
-extern SndCommand *SND_RecvCommandReply(int arg);
+extern SndCommand *SND_RecvCommandReply(int flags);
 extern void SND_ResetMasterPan(void);
 extern void SND_SetChannelPan(int channels, int pan);
 extern void SND_SetChannelVolume(int channels, int volume, int volumeHigh);

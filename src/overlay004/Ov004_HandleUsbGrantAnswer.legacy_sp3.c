@@ -5,7 +5,7 @@ void Ov004_HandleUsbGrantAnswer(void) {
     if (gOv004_UsbGrantResult != 0) {
         return;
     }
-    if (Ov004_GetBarResult() != 0) {
+    if (Ov004_GetBarResult() != UI_BAR_LEFT) {
         return;
     }
     gOv004_UsbGrantResult = 2;

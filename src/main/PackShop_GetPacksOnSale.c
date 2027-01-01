@@ -20,60 +20,60 @@ unsigned int PackShop_GetPacksOnSale(void) {
     }
     switch (level) {
     case 28:
-        onSale |= 0x2000000;
+        onSale |= PACK_BIT(26);
     case 26:
-        onSale |= 0x1000000;
+        onSale |= PACK_BIT(25);
     case 24:
-        onSale |= 0x800000;
+        onSale |= PACK_BIT(24);
     case 22:
-        onSale |= 0x400000;
+        onSale |= PACK_BIT(23);
     case 20:
-        onSale |= 0x200000;
+        onSale |= PACK_BIT(22);
     case 18:
-        onSale |= 0x80000;
+        onSale |= PACK_BIT(20);
     case 16:
-        onSale |= 0x20000;
+        onSale |= PACK_BIT(18);
     case 14:
-        onSale |= 0x4000;
+        onSale |= PACK_BIT(15);
     case 12:
-        onSale |= 0x1000;
+        onSale |= PACK_BIT(13);
     case 10:
-        onSale |= 0x400;
+        onSale |= PACK_BIT(11);
     case 8:
-        onSale |= 0x200;
+        onSale |= PACK_BIT(10);
     case 6:
-        onSale |= 0x100;
+        onSale |= PACK_BIT(9);
     case 4:
-        onSale |= 0x40;
+        onSale |= PACK_BIT(7);
     case 2:
-        onSale |= 0x10;
+        onSale |= PACK_BIT(5);
     }
     if ((u32)SAVE_STATE.data.system.chapter >= 7) {
-        onSale |= 0x80;
+        onSale |= PACK_BIT(8);
     }
     if ((u32)SAVE_STATE.data.system.chapter >= 24) {
-        onSale |= 0x800;
+        onSale |= PACK_BIT(12);
     }
     if ((u32)SAVE_STATE.data.system.chapter >= 40) {
-        onSale |= 0x40000;
+        onSale |= PACK_BIT(19);
     }
     if ((u32)SAVE_STATE.data.system.chapter >= 45) {
-        onSale |= 0x100000;
+        onSale |= PACK_BIT(21);
     }
     if (SysWork_CheckFirstShip()) {
         if ((u32)SAVE_STATE.data.system.chapter >= 11) {
-            onSale |= 0x20;
+            onSale |= PACK_BIT(6);
         }
         if ((u32)SAVE_STATE.data.system.chapter >= 18) {
-            onSale |= 0x8000;
+            onSale |= PACK_BIT(16);
         }
     }
     if (SysWork_CheckSecondShip()) {
         if ((u32)SAVE_STATE.data.system.chapter >= 24) {
-            onSale |= 0x2000;
+            onSale |= PACK_BIT(14);
         }
         if ((u32)SAVE_STATE.data.system.chapter >= 32) {
-            onSale |= 0x10000;
+            onSale |= PACK_BIT(17);
         }
     }
     return onSale;

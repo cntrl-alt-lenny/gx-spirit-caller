@@ -8,12 +8,6 @@ struct Ov002BoardView;
 #include "game/ov002_turn.h"
 #include "game/scene2d.h"
 
-#define REG_DB_DISPCNT (*(volatile u32 *)0x04001000)
-#define REG_DB_BG0CNT (*(volatile u16 *)0x04001008)
-#define REG_DB_BG1CNT (*(volatile u16 *)0x0400100a)
-#define REG_DB_BG0OFS (*(volatile u32 *)0x04001010)
-#define REG_DB_BG1OFS (*(volatile u32 *)0x04001014)
-
 extern void MI_CpuCopyBytes(const void *source, void *dest, unsigned int size); /* copies */
 
 /* Loads the two field layers and the time base sprites of the sub engine. The maps are built in

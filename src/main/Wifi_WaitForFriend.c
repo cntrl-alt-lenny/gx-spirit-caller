@@ -2,8 +2,6 @@
 #include "game/wifi_link.h"
 #include "game/wifi_session.h"
 
-/* Wifi_OnNewPlayer  a new player has come */
-
 /* Hosts a match for friends. Returns 0 if that cannot start now. */
 int Wifi_WaitForFriend(WifiSession *session, int playerCount) {
     session->flags &= ~SESSION_MATCH_FOUND;

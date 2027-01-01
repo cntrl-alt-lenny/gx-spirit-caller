@@ -20,7 +20,12 @@ extern int Ov002_CheckPackedEffectActivation(u32 packed, u16 copy, int value);
 extern int Ov002_StartEffect(void *effect, Ov002Effect *previous);
 extern void Ov002_CopyDuelBytes(void *destination, const void *source, int size);
 
-/* Start and Choose each wait on zero, succeed on a positive result and fail on a negative. */
+/* Builds the chain link by link, one step of EFFECTS.buildState per call.
+ * 0: set up. 1: show the link and mark the cards that count Spell and Trap activations.
+ * 2-3: Start (costs and questions). 4-5: Choose (targets). 6: keep the link or drop it.
+ * 7: recheck the field. 8: show the link numbers. 11: Skull Descovery Knight joins by itself.
+ * 12: the other side may reply. 13-14: the side of the last link may; then the chain resolves.
+ * Start and Choose each wait on zero, succeed on a positive result and fail on a negative. */
 int Ov002_BuildChain(void) {
     int current = EFFECTS.current;
     Ov002Effect *link = &LINKS[current];
@@ -107,13 +112,14 @@ int Ov002_BuildChain(void) {
                         }
                     }
                     if (trackActivation) {
-                        Ov002_QueueAddSlotEffect(side, slot, EFFECT_KEY_ACTIVATION, 2, link->copy);
+                        Ov002_QueueAddSlotEffect(
+                                side, slot, EFFECT_KEY_ACTIVATION, EFFECT_ONLY_FACE_TURN, link->copy);
                     }
                 }
             }
         }
-        LINK_BUFFER.flags &= ~0x800;
-        LINK_BUFFER.flags &= ~0x2000;
+        LINK_BUFFER.flags &= ~LINK_CHOICE_DONE;
+        LINK_BUFFER.flags &= ~LINK_START_DONE;
         EFFECTS.startState = 0;
         EFFECTS.choiceState = 0;
         EFFECTS.buildState++;
@@ -135,7 +141,7 @@ int Ov002_BuildChain(void) {
             result = Ov002_StartEffect(link, previous);
             if (result) {
                 link->startOK = (u16)(result > 0);
-                LINK_BUFFER.flags |= 0x2000;
+                LINK_BUFFER.flags |= LINK_START_DONE;
             }
         }
         if (LINK_BUFFER.startDone) {
@@ -163,7 +169,7 @@ int Ov002_BuildChain(void) {
             result = Ov002_RunEffectChoice(link, previous);
             if (result) {
                 link->choiceOK = (u16)(result > 0);
-                LINK_BUFFER.flags |= 0x800;
+                LINK_BUFFER.flags |= LINK_CHOICE_DONE;
             }
         }
         if (LINK_BUFFER.choiceDone) {
@@ -188,7 +194,7 @@ int Ov002_BuildChain(void) {
                         if (!SLOT(side, slot).card.id || !SLOT(side, slot).faceUp) {
                             continue;
                         }
-                        if (((SLOT(side, slot).flags >> 1) | (SLOT(side, slot).flags >> 2)) & 1) {
+                        if (SLOT_PENDING(SLOT(side, slot).flags)) {
                             continue;
                         }
                         id = Ov002_GetSlotCardId(side, slot);
@@ -198,14 +204,16 @@ int Ov002_BuildChain(void) {
                                     Ov002_SlotHasEffect(side, slot, EFFECT_KEY_CHAIN_LENGTH)) {
                                 continue;
                             }
-                            Ov002_QueueAddSlotEffect(side, slot, EFFECT_KEY_CHAIN_LENGTH, 3, 0);
+                            Ov002_QueueAddSlotEffect(
+                                    side, slot, EFFECT_KEY_CHAIN_LENGTH, EFFECT_ONLY_FACE, 0);
                             break;
                         }
                         case 0x1aec:
                         case 0x1aed: {
                             if (side == TURN.turnPlayer && TURN.phase == MAIN_PHASE_1 &&
                                     !Ov002_SlotHasEffect(side, slot, id)) {
-                                Ov002_QueueAddSlotEffect(side, slot, (u16)id, 2, 0);
+                                Ov002_QueueAddSlotEffect(
+                                        side, slot, (u16)id, EFFECT_ONLY_FACE_TURN, 0);
                             }
                         }
                         }
@@ -215,7 +223,7 @@ int Ov002_BuildChain(void) {
         } else {
             if (link->slot <= FIELD_SLOT) {
                 side = link->player;
-                if ((SLOT(side, link->slot).flags >> 1) & 1) {
+                if ((SLOT(side, link->slot).flags >> SLOT_ACTIVATION_PENDING_BIT) & 1) {
                     Ov002_QueueCommand(
                             (u16)((side ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_CLEAR_SLOT_FLAG_ONE),
                             link->slot, 0, 0);
@@ -278,12 +286,10 @@ int Ov002_BuildChain(void) {
                 side = TURN.turnPlayer ^ i;
                 for (slot = 0; slot < MONSTER_SLOTS; slot++) {
                     if (Ov002_GetSlotCardId(side, slot) != SKULL_DESCOVERY_KNIGHT ||
-                            !SLOT(side, slot).faceUp ||
-                            (((SLOT(side, slot).flags >> 1) | (SLOT(side, slot).flags >> 2)) & 1)) {
+                            !SLOT(side, slot).faceUp || SLOT_PENDING(SLOT(side, slot).flags)) {
                         continue;
                     }
-                    trigger = (((u32)side << 31) & 0x80000000) | 0x200000 |
-                              (((u32)slot << 16) & 0x1f0000) | SKULL_DESCOVERY_KNIGHT;
+                    trigger = SLOT_TRIGGER(side, slot, SKULL_DESCOVERY_KNIGHT);
                     copy = COPY(SLOT(side, slot).card);
                     if (Ov002_CheckPackedEffectActivation(trigger, (u16)copy, added)) {
                         Ov002_QueuePackedEffect(APPEND_REPLY, trigger, (u16)copy, added);
@@ -293,8 +299,7 @@ int Ov002_BuildChain(void) {
                 if (side == BATTLE.player &&
                         Ov002_GetBattleCardIdBeforeAliases(gOv002_SavedBattleSlots) ==
                                 SKULL_DESCOVERY_KNIGHT) {
-                    trigger = (((u32)side << 31) & 0x80000000) | 0x200000 |
-                              (((u32)BATTLE.slot << 16) & 0x1f0000) | SKULL_DESCOVERY_KNIGHT;
+                    trigger = SLOT_TRIGGER(side, BATTLE.slot, SKULL_DESCOVERY_KNIGHT);
                     copy = COPY(BATTLE.savedSlots[0].card);
                     if (Ov002_CheckPackedEffectActivation(trigger, (u16)copy, added)) {
                         Ov002_QueuePackedEffect(APPEND_REPLY, trigger, (u16)copy, added);
@@ -304,8 +309,7 @@ int Ov002_BuildChain(void) {
                 if (side == BATTLE.other &&
                         Ov002_GetBattleCardIdBeforeAliases(&gOv002_SavedTargetSlot) ==
                                 SKULL_DESCOVERY_KNIGHT) {
-                    trigger = (((u32)side << 31) & 0x80000000) | 0x200000 |
-                              (((u32)BATTLE.otherSlot << 16) & 0x1f0000) | SKULL_DESCOVERY_KNIGHT;
+                    trigger = SLOT_TRIGGER(side, BATTLE.otherSlot, SKULL_DESCOVERY_KNIGHT);
                     copy = COPY(BATTLE.savedSlots[1].card);
                     if (Ov002_CheckPackedEffectActivation(trigger, (u16)copy, added)) {
                         Ov002_QueuePackedEffect(APPEND_REPLY, trigger, (u16)copy, added);

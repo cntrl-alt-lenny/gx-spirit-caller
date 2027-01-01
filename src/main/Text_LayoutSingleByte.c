@@ -8,8 +8,8 @@ static inline int charWidth(u8 *widths, int ch) {
 
 /* Test the whole word before wrapping. A colour change inside it does not
  * introduce a break. The width table stores two four-bit advances per byte. */
-void Text_LayoutSingleByte(TextState *ctx, const char *text, char *tiles, int x, int y, int size,
-                           DrawGlyph draw) {
+void Text_LayoutSingleByte(TextState *ctx, const char *text, char *tiles, int x, int y,
+                           int size, DrawGlyph draw) {
     u8 *widths;
     const char *next;
     const char *end;
@@ -19,10 +19,10 @@ void Text_LayoutSingleByte(TextState *ctx, const char *text, char *tiles, int x,
     int advance;
     int oneGlyph;
     int lineHeight;
-    int c;
+    int ch;
     int glyphWidth;
-    unsigned right;
-    unsigned bottom;
+    unsigned rightMargin;
+    unsigned bottomMargin;
 
     if (ctx->delay != TEXT_INSTANT) {
         cursor = ctx->cursor;
@@ -39,8 +39,9 @@ void Text_LayoutSingleByte(TextState *ctx, const char *text, char *tiles, int x,
         }
     }
     lineHeight = (u32)ctx->lineHeight ? (u32)ctx->lineHeight : size;
-    right = ctx->marginRight;
-    bottom = ctx->marginBottom;
+    rightMargin = ctx->marginRight;
+    bottomMargin = ctx->marginBottom;
+    /* The width table of the font: sizes 8 to 16 in steps of 2. */
     switch (size) {
     case 8:
         widths = (u8 *)gTextSettings.fonts[0][0];
@@ -60,11 +61,11 @@ void Text_LayoutSingleByte(TextState *ctx, const char *text, char *tiles, int x,
     }
     ctx->rest = 0;
     ctx->full = 0;
-    while ((c = *text) != 0) {
+    while ((ch = *text) != 0) {
         wordWidth = 0;
         next = text + 1;
         end = 0;
-        if (c == '\n') {
+        if (ch == '\n') {
             cursor = 0;
             y += lineHeight;
             text = next;
@@ -73,10 +74,10 @@ void Text_LayoutSingleByte(TextState *ctx, const char *text, char *tiles, int x,
             }
             break;
         }
-        if (c == ' ') {
+        if (ch == ' ') {
             if (cursor > 0) {
                 cursor += ctx->useSpaceWidth ? (u32)ctx->space : advance ? advance : size >> 1;
-                if (x + cursor + right > ctx->width * 8) {
+                if (x + cursor + rightMargin > ctx->width * 8) {
                     cursor = 0;
                     y += lineHeight;
                     if (ctx->oneLine) {
@@ -87,11 +88,11 @@ void Text_LayoutSingleByte(TextState *ctx, const char *text, char *tiles, int x,
             text++;
             continue;
         }
-        if (c == '@') {
-            c = *next;
+        if (ch == '@') {
+            ch = *next;
             text = next;
-            if (c >= '0' && c <= '9') {
-                u32 colour = (15 - (c - '0')) & 15;
+            if (ch >= '0' && ch <= '9') {
+                u32 colour = (15 - (ch - '0')) & 15;
 
                 text = next + 1;
                 gTextSettings.colour = colour;
@@ -99,7 +100,7 @@ void Text_LayoutSingleByte(TextState *ctx, const char *text, char *tiles, int x,
                 continue;
             }
         }
-        switch (c) {
+        switch (ch) {
         case ',':
         case '-':
         case '.':
@@ -145,37 +146,37 @@ void Text_LayoutSingleByte(TextState *ctx, const char *text, char *tiles, int x,
             } while (end == 0);
         }
         {
-            const char *scan = text;
+            const char *measure = text;
 
-            while (scan != next) {
+            while (measure != next) {
                 int w;
 
                 if (advance != 0) {
                     w = advance;
                 } else {
-                    int ch = (u8)*scan;
+                    int code = (u8)*measure;
 
-                    w = charWidth(widths, ch);
+                    w = charWidth(widths, code);
                 }
                 wordWidth += w;
-                scan++;
+                measure++;
             }
         }
         if ((u8)*next == '@' && (u8)next[1] >= '0' && (u8)next[1] <= '9') {
-            const char *scan = next + 2;
+            const char *ahead = next + 2;
 
-            while (scan != 0 && (c = (u8)*scan) != 0) {
-                switch (c) {
+            while (ahead != 0 && (ch = (u8)*ahead) != 0) {
+                switch (ch) {
                 case ',':
                 case '-':
                 case '.':
                 case '/':
                 case CHAR_ELLIPSIS:
-                    wordWidth += advance ? advance : charWidth(widths, c);
-                    scan = 0;
+                    wordWidth += advance ? advance : charWidth(widths, ch);
+                    ahead = 0;
                     break;
                 case ' ':
-                    switch ((u8)scan[1]) {
+                    switch ((u8)ahead[1]) {
                     case '!':
                     case ':':
                     case ';':
@@ -183,30 +184,31 @@ void Text_LayoutSingleByte(TextState *ctx, const char *text, char *tiles, int x,
                         wordWidth += ctx->useSpaceWidth ? (u32)ctx->space
                                      : advance          ? advance
                                                         : size >> 1;
-                        wordWidth += advance ? advance : charWidth(widths, *(const u8 *)(scan + 1));
-                        scan += 2;
+                        wordWidth += advance ? advance
+                                             : charWidth(widths, *(const u8 *)(ahead + 1));
+                        ahead += 2;
                         break;
                     default:
-                        scan = 0;
+                        ahead = 0;
                         break;
                     }
                     break;
                 case '@':
-                    scan += 2;
+                    ahead += 2;
                     break;
                 case 0:
                 case '\n':
                 case '(':
-                    scan = 0;
+                    ahead = 0;
                     break;
                 default:
-                    wordWidth += advance ? advance : charWidth(widths, c);
-                    scan++;
+                    wordWidth += advance ? advance : charWidth(widths, ch);
+                    ahead++;
                     break;
                 }
             }
         }
-        if (x + cursor + wordWidth + right > ctx->width * 8) {
+        if (x + cursor + wordWidth + rightMargin > ctx->width * 8) {
             if (cursor > 0) {
                 cursor = 0;
                 y += lineHeight;
@@ -214,14 +216,14 @@ void Text_LayoutSingleByte(TextState *ctx, const char *text, char *tiles, int x,
                     break;
                 }
             }
-            if (x + cursor + wordWidth + right > ctx->width * 8) {
-                if (y + lineHeight * 2 + bottom > ctx->height * 8) {
+            if (x + cursor + wordWidth + rightMargin > ctx->width * 8) {
+                if (y + lineHeight * 2 + bottomMargin > ctx->height * 8) {
                     ctx->full = 1;
                     break;
                 }
             }
         }
-        if (y + lineHeight + bottom > ctx->height * 8) {
+        if (y + lineHeight + bottomMargin > ctx->height * 8) {
             ctx->full = 1;
             break;
         }
@@ -231,16 +233,16 @@ void Text_LayoutSingleByte(TextState *ctx, const char *text, char *tiles, int x,
                 if (advance != 0) {
                     glyphWidth = advance;
                 } else {
-                    int ch = (u8)*scan;
+                    int code = (u8)*scan;
 
-                    glyphWidth = charWidth(widths, ch);
+                    glyphWidth = charWidth(widths, code);
                 }
-                if (x + cursor + glyphWidth + right > ctx->width * 8) {
+                if (x + cursor + glyphWidth + rightMargin > ctx->width * 8) {
                     cursor = 0;
                     y += lineHeight;
                     if (ctx->oneLine) {
                         text = scan;
-                        goto finish;
+                        goto saveCursor;
                     }
                 }
                 draw(ctx, (u8)*scan, tiles, x + cursor, y, size);
@@ -257,7 +259,7 @@ void Text_LayoutSingleByte(TextState *ctx, const char *text, char *tiles, int x,
         }
         text = end;
     }
-finish:
+saveCursor:
     ctx->rest = text;
     ctx->x = x + cursor;
     ctx->y = y;

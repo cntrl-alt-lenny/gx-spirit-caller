@@ -24,8 +24,6 @@
 #include "game/cell_animation.h"
 #include "game/card_text.h"
 #include "game/card_stats.h"
-extern const char *gOv004_WorldTypes[3];
-
 #include "game/card_files.h"
 #include "friend.h"
 #include "ov000_curve.h"
@@ -124,7 +122,7 @@ enum { SEARCH_MENU_SEARCH = 1, SEARCH_MENU_FRIEND, SEARCH_MENU_DECK };
 #define SEARCH_ROW_HEIGHT 52
 #define SEARCH_TEXT_PICTURES 0xc80
 
-/* SharedState.duelResult */
+/* SharedState.duelResult: one more than RESULT_... of system_work.h */
 enum { DUEL_WON = 1, DUEL_LOST, DUEL_DRAWN };
 
 /* More sound effects. */
@@ -388,7 +386,7 @@ extern int Wireless_CountParents(void);                 /* how many there are */
 extern void Wireless_JoinParent(int index);           /* joins one */
 extern void Wireless_BecomeParent(void);                /* waits for others */
 extern int Wireless_IsBusy(void);                 /* is it changing its state? */
-extern void Wireless_Search(void);                /* Wireless_StartSearch */
+extern void Wireless_Search(void);                /* the same as Wireless_StartSearch */
 extern void Wireless_RequestReset(void);                /* leaves, and looks again */
 extern void Wireless_RequestStop(void);                /* turns it off */
 extern void Wireless_Init(void);                /* starts it */
@@ -398,14 +396,9 @@ extern int Wh_GetState(void);                 /* the state of the wireless part,
 extern void Wh_SetGameInfo(const void *info, int open);
 
 /* Either kind of connection. */
-/* Link_SetKind  LINK_KIND_... */
 extern int Link_GetKind(void);                 /* which one */
 enum { LINK_KIND_NONE, LINK_KIND_WIRELESS, LINK_KIND_WIFI };
-/* Link_IsConnected  is it still connected? */
-/* Link_GetSignalStrength  the strength of the signal */
 extern int Link_IsHost(void);                 /* is this console the first one? */
-/* Link_Send  sends */
-/* Link_Receive  receives */
 
 /* What the duel has to know about both players: the first index is the player's place there. */
 #include "duel_players.h"
@@ -422,8 +415,7 @@ typedef struct DwcUserData WifiUserRecord;
 extern struct { char pad00[0x60]; u16 newCard; } gSharedState_NewCardBase;
 #include "duel_deposit.h"
 
-/* Save_Write  saves the game */
-extern int Save_HasError(void);                 /* not 0: that did not work */
+extern int Save_HasError(void);                 /* not 0: Save_Write did not work */
 extern int Save_ReadFriends(Friend *friends);      /* loads the friends */
 extern int Save_WriteFriends(Friend *friends);      /* saves them */
 extern int Save_NextLastMetNumber(void);                 /* the next number for Friend.lastMet */
@@ -432,43 +424,22 @@ extern int DWC_IsEqualFriendData(const void *left, const void *right);
 
 /* Cards */
 extern char *Card_GetName(int id);           /* its name */
-/* Card_GetDeckLimit  how many a deck may have */
 /* Both console and friend selection use the full return register. */
 /* A byte result changes the comparison in both choice handlers. */
 extern int Card_GetOwnedCount(int id);             /* how many the player has */
 #define MAX_COPIES 3
-/* Card_Give  gives it to the player */
 extern void Card_Take(int id, int count); /* takes it away */
 extern void Card_SetOldGameTradeMark(int card, int enabled);
-/* Card_LoadSmallPicture  loads its small picture; 0: the colours */
-/* Card_GetPasswordPrice  its price */
 #define OLD_GAME_PRICE(card) (Card_GetPasswordPrice(card) * 7 / 10)
 
 /* The page with the text of a card, on two layers. */
 struct CardTextState;
-/* CardText_GetState  is it shown? then the card */
-/* CardText_Init  sets it up */
-/* CardText_IsEnabled  there is a card */
-/* CardText_IsVisible  is it shown? */
-/* CardText_SetVisible  shows or hides it */
-/* CardText_SetCard  the text of this card */
-/* CardText_HasMore  is there more text? */
-/* CardText_TurnPage  turns the page */
-/* CardText_Update  updates */
-/* CardText_Draw  draws */
 
 /* More of the sprites, and other things. */
-/* Touch_GetStartPoint  where the stylus was put down */
 extern Sprite *SpriteList_GetAffine(int engine, int index);  /* the matrix of turned sprites */
-/* File_Exists  is there such a file? */
-/* Text_LoadFontsTo  loads them to that place */
 #define FONT_MEMORY_SIZE 0x80000
 struct GraphicsFile;
-/* GraphicsFile_GetPalette  the colours in a background file */
 extern void Scene_SetFunction(SceneStep scene);     /* goes to a scene */
-/* Overlay_Request  load the overlays before switching to the next scene */
-/* Scene_ReturnToPrevious  back to the scene before */
-/* Duel_RunScene  the duel */
 extern void MI_CpuCopy8(const void *src, void *dst, int size);
 
 /* Pixels per step of the scroll bar. */
@@ -704,6 +675,7 @@ extern void Ov004_DrawFriendMenu(void);
 
 extern const CursorFlips gOv004_FriendsCursorFlips;
 extern const CursorFlips gOv004_TradeCursorFlips;
+extern const char *gOv004_WorldTypes[3];
 extern char gOv004_FontMemory[FONT_MEMORY_SIZE];
 extern SceneStep gOv004_WifiSceneSteps[4];
 /* the steps of the scene, and 0 */

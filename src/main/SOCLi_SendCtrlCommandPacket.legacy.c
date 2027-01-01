@@ -1,6 +1,4 @@
-/* SOCLi_SendCtrlCommandPacket: twin of SOCLi_ExecCommandPacketInCtrlPipe — different second
- * callee. Style A → .legacy.c.
- */
+/* Sends a command to the control pipe and does not wait for its result. */
 
 #include "game/socket_service.h"
 #include <game/sockets.h>

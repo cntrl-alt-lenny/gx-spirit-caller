@@ -94,17 +94,17 @@ char *float2str(double value, char *end, PrintfFormat format) {
             } else {
                 format.conversion = 'E';
             }
-            goto scientific;
+        } else {
+            if (format.alternate) {
+                format.precision -= decimal.power10 + 1;
+            } else if ((format.precision = decimal.used - (decimal.power10 + 1)) < 0) {
+                format.precision = 0;
+            }
+            goto fixedPoint;
         }
-        if (format.alternate) {
-            format.precision -= decimal.power10 + 1;
-        } else if ((format.precision = decimal.used - (decimal.power10 + 1)) < 0) {
-            format.precision = 0;
-        }
-        goto fixedPoint;
+        /* with an exponent: falls through */
     case 'e':
     case 'E':
-    scientific:
         if (decimal.used > format.precision + 1) {
             round_decimal(&decimal, format.precision + 1);
         }

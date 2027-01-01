@@ -7,7 +7,8 @@ can, so run `tools/fastmatch.py` after each step. A worked example is overlay 20
 [`docs/batches/readability-pilot-ov020.md`](batches/readability-pilot-ov020.md).
 
 1. **Names.** Functions: `OvNNN_VerbObject` in an overlay, `Subject_VerbObject` in main, the SDK's
-   own name for SDK code, confirmed by a source and not from memory. Data: `gOvNNN_Noun` in an
+   own name for SDK code, confirmed by a source and not from memory ([the
+   prefixes](code-tour.md#what-the-library-prefixes-mean)). Data: `gOvNNN_Noun` in an
    overlay, `gNoun` in main. Parameters, locals and members: `camelCase`. Types: `PascalCase`. Say
    what it does, not how it looks. Use one word for one thing, and pairs for pairs (Draw and Clear,
    Show and Hide).
@@ -43,8 +44,9 @@ can, so run `tools/fastmatch.py` after each step. A worked example is overlay 20
    `if (`, a blank line after the declarations and between functions.
 8. **Comments.** One or two lines above a function when the name does not say it all: units, odd
    cases, what is returned. A file with a whole subject starts with how it works. Code that exists
-   only to match gets one line with the reason; try the plain form first, it often matches too. No
-   assembly listings, no brief, wave or campaign notes, nothing "unverified" on matched code.
+   only to match gets one line with the reason ([recipes](matching-recipes.md)); try the plain form
+   first, it often matches too. No assembly listings, no notes on how or when the work was done,
+   nothing "unverified" on matched code.
 9. **Files.** One function: the file has its name. A whole subject: `ovNNN_subject.c`. Split or join
    only on evidence of the original file, as a change of its own. Keep `.legacy`, `.legacy_sp3`,
    `.sp1p2` and `.thumb`: they choose the compiler. In `.cpp`, class and parameter types are part of

@@ -14,7 +14,7 @@ int Ov002_CountFaceUpCardsOfExcept(int player, int cardId, int exceptSlot) {
             if (Ov002_GetSlotCardId(player, i) > 0 && i != exceptSlot &&
                     Ov002_SlotMatchesCardName(player, i, cardId) && CURSOR_SLOT(row).faceUp) {
                 u32 flags = CURSOR_SLOT(row).flags;
-                if ((((flags >> 1) | (flags >> 2)) & 1) == 0) {
+                if (SLOT_PENDING(flags) == 0) {
                     count++;
                 }
             }
@@ -25,7 +25,7 @@ int Ov002_CountFaceUpCardsOfExcept(int player, int cardId, int exceptSlot) {
             int id = Ov002_GetSlotCardId(player, i);
             if (id > 0 && i != exceptSlot && id == cardId && CURSOR_SLOT(row).faceUp) {
                 u32 flags = CURSOR_SLOT(row).flags;
-                if ((((flags >> 1) | (flags >> 2)) & 1) == 0) {
+                if (SLOT_PENDING(flags) == 0) {
                     count++;
                 }
             }

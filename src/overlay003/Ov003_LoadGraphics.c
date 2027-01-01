@@ -167,7 +167,7 @@
     load.file = File_Load(path, 4, 0); \
     load.layer = bgLayer; \
     load.tileOffset = 0x180; \
-    load.paletteOffset = 0x60; \
+    load.paletteOffset = 3 * PALETTE_SIZE; \
     GraphicsLoad_Run(&load); \
     Memory_Free(load.file);
 
@@ -177,7 +177,7 @@
     load.file = File_Load(gOv003_PathChrfade, 4, 0); \
     load.layer = bgLayer; \
     load.tileOffset = 0x40; \
-    load.paletteOffset = 0x40; \
+    load.paletteOffset = 2 * PALETTE_SIZE; \
     load.map = -1; \
     GraphicsLoad_Run(&load); \
     Memory_Free(load.file); \

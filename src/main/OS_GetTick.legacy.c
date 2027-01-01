@@ -1,10 +1,9 @@
+#include "game/hw_registers.h"
 #include "game/tick_count.h"
 #include <nitro/os.h>
 #include <nitro/os_irq.h>
 #include <nitro/os_time.h>
 
-#define REG_TM0CNT_L (*(volatile u16 *)0x04000100)
-#define REG_IF (*(volatile u32 *)0x04000214)
 #define IRQ_TIMER0 8
 
 /* The time since OS_InitTick: the overflows of timer 0 above its 16-bit count. An overflow whose

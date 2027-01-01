@@ -3,16 +3,18 @@
 #include "game/object_model.h"
 #include "game/object3d.h"
 
-/* Direct Object3d field access changes the node loop from 768 words to 773. */
+/* The playback state of the node animation: the word after Object3d.nodeAnimation.
+ * Direct Object3d field access changes the node loop from 768 words to 773. */
 typedef struct {
     signed int on : 1, forward : 1, backward : 1, stepForward : 1, stepBackward : 1,
         loop : 1, frame : 16, rest : 10;
-} NodeFlags;
+} NodePlayback;
 
 extern void Object3d_ProcessRemoval(Object3d *object);
 
-/* Skip uploads in progress. A matrix animation with no track list also skips texture
- * and visibility updates. Objects without matrix animation continue. */
+/* Steps every animation of every object by one frame, forward or back; a single step ends
+ * after it. Objects that are being uploaded are skipped. A matrix animation with no track list
+ * also skips texture and visibility updates. */
 void Object3d_Update(void) {
     int n, j;
     unsigned int i;
@@ -26,41 +28,43 @@ void Object3d_Update(void) {
         if ((object->parent && object->parent->uploading) || object->uploading) {
             continue;
         }
-        Object3d_SetColourAnimationMode(object, 7, 0, -1);
-        Object3d_SetMatrixAnimationMode(object, 7, 0, -1);
-        Object3d_SetTextureFrameMode(object, 7, 0, -1);
-        Object3d_SetVisibilityFrameMode(object, 7, 0, -1);
+        Object3d_SetColourAnimationMode(object, ANIMATION_NEW_FRAME, 0, -1);
+        Object3d_SetMatrixAnimationMode(object, ANIMATION_NEW_FRAME, 0, -1);
+        Object3d_SetTextureFrameMode(object, ANIMATION_NEW_FRAME, 0, -1);
+        Object3d_SetVisibilityFrameMode(object, ANIMATION_NEW_FRAME, 0, -1);
+        /* Node animation: one frame forward or back. */
         if (object->nodeAnimation && object->nodeAnimationOn) {
-            NodeFlags *nodes = (NodeFlags *)(&object->nodeAnimation + 1);
-            int old = nodes->frame;
+            NodePlayback *playback = (NodePlayback *)(&object->nodeAnimation + 1);
+            int old = playback->frame;
             int count = object->nodeAnimation->frameCount;
 
-            if (nodes->forward || nodes->stepForward) {
-                nodes->frame++;
-                if (nodes->frame >= count) {
-                    if (nodes->loop) {
-                        nodes->frame = 0;
+            if (playback->forward || playback->stepForward) {
+                playback->frame++;
+                if (playback->frame >= count) {
+                    if (playback->loop) {
+                        playback->frame = 0;
                     } else {
-                        nodes->frame = old;
+                        playback->frame = old;
                     }
                 }
-            } else if (nodes->backward || nodes->stepBackward) {
-                nodes->frame--;
-                if (nodes->frame < 0) {
-                    if (nodes->loop) {
-                        nodes->frame = count - 1;
+            } else if (playback->backward || playback->stepBackward) {
+                playback->frame--;
+                if (playback->frame < 0) {
+                    if (playback->loop) {
+                        playback->frame = count - 1;
                     } else {
-                        nodes->frame = old;
+                        playback->frame = old;
                     }
                 }
             }
-            if (nodes->stepForward || nodes->stepBackward) {
-                nodes->forward = 0;
-                nodes->backward = 0;
-                nodes->stepForward = 0;
-                nodes->stepBackward = 0;
+            if (playback->stepForward || playback->stepBackward) {
+                playback->forward = 0;
+                playback->backward = 0;
+                playback->stepForward = 0;
+                playback->stepBackward = 0;
             }
         }
+        /* Colour tracks, one per material. */
         if (object->colourTracks) {
             for (i = 0; i < object->colourTracks->count; i++) {
                 ColourState *state = &((ColourState *)object->colourStates)[i];
@@ -108,6 +112,7 @@ void Object3d_Update(void) {
                 }
             }
         }
+        /* Texture matrix tracks: each curve has its own key and a tick within it. */
         if (object->matrixTracks) {
             MatrixTrack **tracks = object->matrixTracks->tracks;
 
@@ -128,7 +133,8 @@ void Object3d_Update(void) {
                                 tracks[i]->curves[j]->durations[state->values[j].index]) {
                                 state->values[j].tick = 0;
                                 state->values[j].index++;
-                                if (state->values[j].index >= (u32)tracks[i]->curves[j]->keyCount) {
+                                if (state->values[j].index >=
+                                    (u32)tracks[i]->curves[j]->keyCount) {
                                     if (state->flags.loop) {
                                         state->values[j].index = 0;
                                     } else {
@@ -147,7 +153,8 @@ void Object3d_Update(void) {
                                 state->values[j].index--;
                                 if (state->values[j].index < 0) {
                                     wrapped = 1;
-                                    state->values[j].index = (u32)tracks[i]->curves[j]->keyCount - 1;
+                                    state->values[j].index =
+                                        (u32)tracks[i]->curves[j]->keyCount - 1;
                                 }
                                 state->values[j].tick =
                                     tracks[i]->curves[j]->durations[state->values[j].index] - 1;
@@ -168,6 +175,7 @@ void Object3d_Update(void) {
                 }
             }
         }
+        /* Texture tracks: the next key when its frame is reached. */
         if (object->textureTracks) {
             for (i = 0; i < object->textureTracks->count; i++) {
                 TextureTrack *track = object->textureTracks->tracks[i];
@@ -234,9 +242,10 @@ void Object3d_Update(void) {
                 }
             }
         }
+        /* Visibility tracks: the same walk. */
         if (object->visibilityTracks) {
             VisibilityTrack *track;
-            unsigned int i;
+            unsigned int i;         /* its own i: the original keeps a second counter here */
 
             for (i = 0; i < object->visibilityTracks->count; i++) {
                 track = object->visibilityTracks->tracks[i];

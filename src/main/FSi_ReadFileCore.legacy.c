@@ -16,9 +16,9 @@ int FSi_ReadFileCore(FsFile *self, int buffer, int size, int async) {
     self->arg.io.requested = requested;
     self->arg.io.size = size;
     if (async == 0) {
-        self->flags |= 4;
+        self->flags |= FS_FILE_SYNC;
     }
-    FSi_SendCommand(self, 0);
+    FSi_SendCommand(self, FS_COMMAND_READ);
     if (async == 0) {
         if (FS_WaitAsync(self) != 0) {
             size = (int)self->open.file.position - old;

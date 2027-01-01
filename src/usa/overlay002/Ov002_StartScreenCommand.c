@@ -22,7 +22,7 @@ struct Ov002BoardEntries;
 #include "../game/ov002_board.h"
 #include "../game/ov002_field.h"
 #include "../game/ov002_animation.h"
-#include "game/ov002_extra_cards.h"
+#include "game/card_ids.h"
 
 enum { TURN_CLOCK_TICKS = 10800, TARGET_TICKS = 32, MAGIC_REFLECTOR_COUNTER = MAGIC_REFLECTOR };
 

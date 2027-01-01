@@ -1,7 +1,7 @@
 #include "game/ov002_effect.h"
 #include "game/ov002_field.h"
 #include "game/ov002_command_ids.h"
-#include "game/ov002_decision_cards.h"
+#include "game/card_ids.h"
 #include "game/ov002_events.h"
 #include "game/ov002_queue.h"
 #include "game/ov002_queue_moves.h"

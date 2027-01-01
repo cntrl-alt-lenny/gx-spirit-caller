@@ -1,7 +1,5 @@
-/* INITi_CpuClear32: 4-byte-stride memory fill, identical body to Fill32.
- * Ships as asm rather than natural C for the same reason: mwcc doesn't
- * emit the stmltia (predicated store-multiple, single register) form.
- */
+/* Fills `size` bytes with a word, like Fill32. In assembly because no C gives the original's
+ * code. */
 
 asm void INITi_CpuClear32(int value, void *dst, int size) {
     nofralloc

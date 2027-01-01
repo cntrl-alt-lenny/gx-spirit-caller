@@ -1,4 +1,3 @@
-#include "game/ov002_effect_cards.h"
 #include "game/card_ids.h"
 
 const int gOv002_ThreeNamedCardIds[3] = {

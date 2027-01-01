@@ -1,9 +1,7 @@
 #include "game/ov002_battle_fields.h"
 #include "game/ov002_player_fields.h"
-#include "game/ov002_decision_cards.h"
-#include "game/ov002_effect_cards.h"
-#include "game/ov002_battle.h"
 #include "game/card_ids.h"
+#include "game/ov002_battle.h"
 #include "game/ov002_areas.h"
 #include "game/card_text.h"
 #include "game/ov002_card_search.h"
@@ -35,6 +33,10 @@ extern void Ov002_QueueAddSlotEffect(
 #define TOKEN(p) ((u16)((p)->player+(p)->index*2))
 #define PACK(s, t, k, id, mode) ((((u32)(s)<<31 & 0x80000000)|((u32)(t)<<25 & 0x7e000000)|(mode))|((u32)(k)<<16 & 0x1f0000)|(u16)(id))
 
+/* Starts or queues what happens because the card `self` left its slot; causeId is the card that
+ * caused it. First the card's own effect is judged (result), then other cards that react to the
+ * departure are tried, then effects that wait on the player or a slot are queued. Last the card's
+ * own effect is tried: result 1 from the place it went to, 3 from the slot it left. */
 void Ov002_HandleSlotDepartureEffects(SlotDepartureEvent event, Ov002Slot *self, int causeId,
         u32 flags) {
     int side = event.controller;

@@ -5,8 +5,6 @@
 #include "game/ov002_request.h"
 #include "game/ov002_slot_effects.h"
 
-enum { INFINITE_CARDS = 0x1401, ENERVATING_MIST = 0x1800 };
-
 int Ov002_EnforceEndPhaseHandLimit(int turnPlayer) {
     if (Ov002_CountActiveCards(INFINITE_CARDS) == 0) {
         int limit = 6;

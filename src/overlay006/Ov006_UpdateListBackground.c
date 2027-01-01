@@ -1,6 +1,6 @@
 #include "game/ov006_core.h"
 
-/* Chooses the background: shared value 2 is the page, 3 the picture for the open list. */
+/* Chooses the background for the page and its open list. */
 int Ov006_UpdateListBackground(ListPage *page) {
     void *background;
     int picture;
@@ -18,7 +18,7 @@ int Ov006_UpdateListBackground(ListPage *page) {
     case PAGE_DECK_EDIT:
     case PAGE_DECK_TUNE:
         picture = page->list;
-        if (picture == 4) {
+        if (picture == LIST_RELATED) {
             picture = page->listBefore + 4;
         }
         break;
@@ -31,8 +31,8 @@ int Ov006_UpdateListBackground(ListPage *page) {
         break;
     }
 
-    ScriptObject_SetValue(background, VALUE_FLAGS, 0x801);
-    Script_SetSharedValue(2, page->mode);
-    Script_SetSharedValue(3, picture);
+    ScriptObject_SetValue(background, VALUE_FLAGS, OBJECT_SHOWN | 0x800);
+    Script_SetSharedValue(SHARED_PAGE, page->mode);
+    Script_SetSharedValue(SHARED_PICTURE, picture);
     return 1;
 }

@@ -4,7 +4,6 @@
 
 #include "ov002_battle.h"
 
-enum { FIRST_LINK_KIND = 6, FIRST_ATTACHMENT_KIND = 10, CAPTURE_LINK = 13 };
 #define NO_LINK 0xffff
 
 /* Some loops advance from the player base, keeping the slot offset in each load. */

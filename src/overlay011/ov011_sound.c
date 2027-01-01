@@ -12,8 +12,8 @@ void Ov011_PlayAmbientLoop(int sound) {
 /* Waves, a forest or a volcano, and birds: what goes with the picture on the upper screen. On the
  * island there is no such sound. */
 void Ov011_UpdateAmbience(int view) {
-    if (SYSTEM_WORK()->keepMusic & 2) {
-        SYSTEM_WORK()->keepMusic &= ~2;
+    if (GetSystemWork()->keepMusic & 2) {
+        GetSystemWork()->keepMusic &= ~2;
         return;
     }
     if (view == VIEW_ISLAND) {
@@ -75,8 +75,8 @@ void Ov011_StartMusic(void) {
     if (Ov000_IsScriptDone() == 0) {
         return;
     }
-    if (SYSTEM_WORK()->keepMusic & 1) {
-        SYSTEM_WORK()->keepMusic &= ~1;
+    if (GetSystemWork()->keepMusic & 1) {
+        GetSystemWork()->keepMusic &= ~1;
         return;
     }
     Ov000_PlayPlaceMusic();

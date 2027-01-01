@@ -1,7 +1,4 @@
-/* Vram_EndSpritePaletteLoad: if gGxDmaChannel isn't the sentinel -1, notifies
- * MI_WaitDma with it. Always forwards gGxObjExtPlttBank to
- * GX_SetBankForOBJExtPltt, then clears both gGxObjExtPlttBank and gObjExtPlttAddress.
- */
+/* Waits for the copy to end and gives the extended sprite palettes back to the screen. */
 #include "game/gx_dma.h"
 #include "game/gx_banks.h"
 #include "game/scene2d.h"

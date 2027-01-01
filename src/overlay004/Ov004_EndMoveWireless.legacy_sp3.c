@@ -1,10 +1,11 @@
 #include "ov004_wifi.h"
 
+/* Returns 0 while the radio is not idle yet. */
 int Ov004_EndMoveWireless(void) {
-    if (Ov004_GetWhState() != 1) {
+    if (Ov004_GetWhState() != RADIO_IDLE) {
         return 0;
     }
     Ov004_EndWh();
-    gOv004_MoveWork->state = 1;
+    gOv004_MoveWork->state = MOVE_LINK_START;
     return 1;
 }

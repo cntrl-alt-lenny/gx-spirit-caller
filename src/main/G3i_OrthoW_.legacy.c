@@ -1,8 +1,8 @@
 #include "game/display_load.h"
+#include "game/hw_registers.h"
 #include "game/runtime_math.h"
 
 typedef long long s64;
-typedef unsigned long long u64;
 extern s64 _ll_sdiv(s64 numerator, s64 denominator);
 
 void G3i_OrthoW_(int top, int bottom, int nearz, int farz, int left, int right, int scale, int load,
@@ -13,8 +13,8 @@ void G3i_OrthoW_(int top, int bottom, int nearz, int farz, int left, int right, 
 
     FX_InvAsync(farz - nearz);
     if (load) {
-        *(int *)0x04000440 = 0;
-        port = (int *)0x04000458;
+        REG_MTX_MODE = 0;
+        port = (int *)REG_ADDR_MTX_LOAD_4X4;
     }
     if (out) {
         out[1] = 0;
@@ -29,8 +29,8 @@ void G3i_OrthoW_(int top, int bottom, int nearz, int farz, int left, int right, 
         out[15] = scale;
     }
     z = FX_GetDivResultFx64c();
-    *(u64 *)0x04000290 = 0x100000000000ULL;
-    *(u64 *)0x04000298 = (unsigned int)(top - bottom);
+    REG_DIV_NUMER = 0x100000000000ULL;
+    REG_DIV_DENOM = (unsigned int)(top - bottom);
     if (scale != 0x1000) {
         z = _ll_sdiv(z * scale, 0x1000);
     }
@@ -46,8 +46,8 @@ void G3i_OrthoW_(int top, int bottom, int nearz, int farz, int left, int right, 
         out[0] = a;
     }
     y = FX_GetDivResultFx64c();
-    *(u64 *)0x04000290 = 0x100000000000ULL;
-    *(u64 *)0x04000298 = (unsigned int)(left - right);
+    REG_DIV_NUMER = 0x100000000000ULL;
+    REG_DIV_DENOM = (unsigned int)(left - right);
     if (scale != 0x1000) {
         y = _ll_sdiv(y * scale, 0x1000);
     }

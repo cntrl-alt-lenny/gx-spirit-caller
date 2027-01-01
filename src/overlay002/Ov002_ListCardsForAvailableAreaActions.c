@@ -19,7 +19,7 @@ void Ov002_ListCardsForAvailableAreaActions(int player, int unusedCard, int area
             blocked = 1;
         }
     }
-    for (i = 0; i < 27; i++) {
+    for (i = 0; i < AREA_ACTIONS; i++) {
         if (area == gOv002_AreaActions[i].area) {
             int id = gOv002_AreaActions[i].card;
             if (!blocked || id == 0x1aac || id == 0x1b2c) {

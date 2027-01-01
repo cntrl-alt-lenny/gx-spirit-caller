@@ -20,8 +20,7 @@ int Ov002_RecheckReaperDestruction(void) {
             int id = Ov002_GetSlotCardId(player, slot);
             if (id == SPIRIT_REAPER || id == 0x1598) {
                 u32 flags = CURSOR_SLOT(cursor).flags;
-                if (CURSOR_SLOT(cursor).faceUp & ~((flags >> 6) & 1) &
-                        ~(((flags >> 1) | (flags >> 2)) & 1)) {
+                if (EFFECT_ACTIVE(CURSOR_SLOT(cursor).faceUp, flags)) {
                     if (Ov002_FindSlotNodeWhere(player, slot, Ov002_IsReaperTargetingNode, 0)) {
                         Ov002_DestroySlotBySourceId(player, slot, 0, 0);
                         return 1;

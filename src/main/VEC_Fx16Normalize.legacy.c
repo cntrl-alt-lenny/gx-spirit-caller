@@ -1,4 +1,5 @@
-typedef unsigned short u16;
+#include "game/hw_registers.h"
+
 typedef long long s64;
 
 void VEC_Fx16Normalize(short *v, short *out) {
@@ -7,15 +8,15 @@ void VEC_Fx16Normalize(short *v, short *out) {
     s += (s64)(v[2] * v[2]);
     s64 scale;
     int root;
-    *(volatile u16 *)0x04000280 = 2;
-    *(volatile s64 *)0x04000290 = 0x100000000000000LL;
-    *(volatile s64 *)0x04000298 = s;
-    *(volatile u16 *)0x040002b0 = 1;
-    *(volatile s64 *)0x040002b8 = s << 2;
-    while (*(volatile u16 *)0x040002b0 & 0x8000) {}
-    root = *(volatile int *)0x040002b4;
-    while (*(volatile u16 *)0x04000280 & 0x8000) {}
-    scale = *(volatile s64 *)0x040002a0 * root;
+    REG_DIVCNT = 2;
+    REG_DIV_NUMER = 0x100000000000000LL;
+    REG_DIV_DENOM = s;
+    REG_SQRTCNT = 1;
+    REG_SQRT_PARAM = s << 2;
+    while (REG_SQRTCNT & SQRTCNT_BUSY) {}
+    root = REG_SQRT_RESULT;
+    while (REG_DIVCNT & DIVCNT_BUSY) {}
+    scale = REG_DIV_RESULT * root;
     out[0] = (scale * v[0] + 0x100000000000LL) >> 45;
     out[1] = (scale * v[1] + 0x100000000000LL) >> 45;
     out[2] = (scale * v[2] + 0x100000000000LL) >> 45;

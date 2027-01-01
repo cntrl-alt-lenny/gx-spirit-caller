@@ -1,4 +1,7 @@
+#include "game/duel_kinds.h"
 #include "game/duel_players.h"
+#include "game/duelist_names.h"
+#include "game/scene2d.h"
 #include "game/text_area.h"
 #include "game/card_files.h"
 #include "game/shared_scene.h"
@@ -19,9 +22,9 @@ extern int Deck_GetCount(void),Deck_GetDuelist(int index),Puzzle_GetCount(void),
 extern void Text_InitArea(TextState*text,int width,int height),Text_SetWidthModeForLanguage(int language);
 extern char *GameText_Get(int id);
 extern char *Deck_GetName(int index);
-extern void Text_Draw(TextState *text, s8 *string, char *tiles, int x, int y, int size);
 /* Draw the menu labels using the Japanese layout. */
-extern void Text_DrawMixed4bpp(TextState *text, s8 *string, char *tiles, int x, int y, int size);
+extern void Text_DrawMixed4bpp(TextState *text, const char *string, char *tiles, int x, int y,
+    int size);
 extern void Duel_SetUpFixedOpponent(int unused0);
 extern void GameText_Free(void);
 extern void CardData_Free(void);
@@ -36,10 +39,13 @@ extern void Scene_SetFunction(void*scene);
     (value) = reduced + increase; \
 } while (0)
 
+/* The duel test menu: rows 0-1 the two decks, 2 who plays, 3 who begins, 4 clock, 5 random seed
+ * (L and R choose the digit), 6 duel type, 7 field, 8 puzzle, 9 palette swap, 10 aging. A or B
+ * starts the duel, X or Y one against a fixed opponent. */
 int Duel_RunSelectScene(void) {
     int i, number;
     int digits[5];
-    s8 buf[256];
+    char buf[256];
 
     switch (gSharedState.step) {
     case 0:
@@ -67,29 +73,30 @@ int Duel_RunSelectScene(void) {
             int deck;
 
             gSharedState.menuDrawn = 1;
-            ADJUST(gSharedState.menuRow, 10, 0x80, 0x40);
+            ADJUST(gSharedState.menuRow, 10, KEY_DOWN, KEY_UP);
             switch (gSharedState.menuRow) {
             case 0:
             case 1:
-                ADJUST(gSharedState_DeckIndices[gSharedState.menuRow], Deck_GetCount() - 1, 0x10, 0x20);
+                ADJUST(gSharedState_DeckIndices[gSharedState.menuRow], Deck_GetCount() - 1,
+                    KEY_RIGHT, KEY_LEFT);
                 break;
             case 2:
-                ADJUST(gSharedState.controls[0], 2, 0x10, 0x20);
+                ADJUST(gSharedState.controls[0], 2, KEY_RIGHT, KEY_LEFT);
                 break;
             case 3:
-                ADJUST(gSharedState.firstPlayer, 2, 0x10, 0x20);
+                ADJUST(gSharedState.firstPlayer, 2, KEY_RIGHT, KEY_LEFT);
                 break;
             case 4:
-                ADJUST(gSharedState.timedDuel, 1, 0x10, 0x20);
+                ADJUST(gSharedState.timedDuel, 1, KEY_RIGHT, KEY_LEFT);
                 break;
             case 5:
-                ADJUST(gSharedState.menuDigit, 4, 0x200, 0x100);
+                ADJUST(gSharedState.menuDigit, 4, KEY_L, KEY_R);
                 number = gSharedState.random;
                 for (i = 0; i < 5; i++) {
                     digits[i] = number % 10;
                     number /= 10;
                 }
-                ADJUST(digits[gSharedState.menuDigit], 9, 0x10, 0x20);
+                ADJUST(digits[gSharedState.menuDigit], 9, KEY_RIGHT, KEY_LEFT);
                 gSharedState.random = 0;
                 for (i = 4; i >= 0; i--) {
                     gSharedState.random = gSharedState.random * 10 + digits[i];
@@ -97,19 +104,19 @@ int Duel_RunSelectScene(void) {
                 gSharedState.random = gSharedState.random < 0xffff ? gSharedState.random : 0xffff;
                 break;
             case 6:
-                ADJUST(gSharedState.menuDuelType, 3, 0x10, 0x20);
+                ADJUST(gSharedState.menuDuelType, DUEL_PUZZLE, KEY_RIGHT, KEY_LEFT);
                 break;
             case 7:
-                ADJUST(gSharedState.fieldBackground, 64, 0x10, 0x20);
+                ADJUST(gSharedState.fieldBackground, 64, KEY_RIGHT, KEY_LEFT);
                 break;
             case 8:
-                ADJUST(gSharedState.menuPuzzle, Puzzle_GetCount() - 1, 0x10, 0x20);
+                ADJUST(gSharedState.menuPuzzle, Puzzle_GetCount() - 1, KEY_RIGHT, KEY_LEFT);
                 break;
             case 9:
-                ADJUST(gSharedState.paletteSwap, 1, 0x10, 0x20);
+                ADJUST(gSharedState.paletteSwap, 1, KEY_RIGHT, KEY_LEFT);
                 break;
             case 10:
-                ADJUST(gSharedState.aging, 1, 0x10, 0x20);
+                ADJUST(gSharedState.aging, 1, KEY_RIGHT, KEY_LEFT);
                 break;
             }
 
@@ -131,7 +138,7 @@ int Duel_RunSelectScene(void) {
                     if (menu->duelists[player] == 0) {
                         name = gSave.name;
                     } else {
-                        name = GameText_Get(menu->duelists[player] + 0x578);
+                        name = GameText_Get(menu->duelists[player] + TEXT_DUELISTS);
                     }
                     OS_SPrintf(buf, gDuelSelectLineFormat, player, deck, name, Deck_GetName(deck));
                 }
@@ -179,33 +186,36 @@ int Duel_RunSelectScene(void) {
             Text_DrawMixed4bpp(&gTextState, gDuelSelectCursorText, G2_GetBG1CharPtr(),
                     0, (gSharedState.menuRow + 1) * 10, 10);
         }
-        if (PAD.pressed & 0xc00) {
+        if (PAD.pressed & (KEY_X | KEY_Y)) {
             Duel_SetUpFixedOpponent(0);
             gSharedState.step++;
-        } else if (PAD.pressed & 3) {
-            if (gSharedState.menuDuelType == 3) {
+        } else if (PAD.pressed & (KEY_A | KEY_B)) {
+            if (gSharedState.menuDuelType == DUEL_PUZZLE) {
                 Duel_SetUpPuzzle(gSharedState.menuPuzzle, 0);
             } else {
+                /* The row of the menu: the player against the computer, the computer against itself,
+                 * the computer against the player. */
                 switch (gSharedState.controls[0]) {
                 case 0:
                     gSharedState.player = 0;
-                    gSharedState.controls[0] = 0;
-                    gSharedState.controls[1] = 1;
+                    gSharedState.controls[0] = CONTROL_PLAYER;
+                    gSharedState.controls[1] = CONTROL_COMPUTER;
                     break;
                 case 1:
                     gSharedState.player = 0;
-                    gSharedState.controls[0] = 1;
-                    gSharedState.controls[1] = 1;
+                    gSharedState.controls[0] = CONTROL_COMPUTER;
+                    gSharedState.controls[1] = CONTROL_COMPUTER;
                     break;
                 case 2:
                     gSharedState.player = 1;
-                    gSharedState.controls[1] = 0;
-                    gSharedState.controls[0] = 1;
+                    gSharedState.controls[1] = CONTROL_PLAYER;
+                    gSharedState.controls[0] = CONTROL_COMPUTER;
                     break;
                 }
             }
-            gSharedState.timeLimit = (gSharedState.timedDuel && gSharedState.menuDuelType == 1)
-                    ? 0x23280 : -1;
+            gSharedState.timeLimit =
+                (gSharedState.timedDuel && gSharedState.menuDuelType == DUEL_MATCH)
+                    ? 40 * 60 * 60 : -1;    /* 40 minutes */
             gSharedState.step++;
         }
         break;

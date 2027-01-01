@@ -23,12 +23,12 @@ enum {
     MODEL_SET_TEXCOORDS,
     MODEL_SET_BILLBOARD,
     MODEL_SET_UNSCALED,
-    MODEL_SET_FLAG5,
-    MODEL_SET_FLAG6,
+    MODEL_SET_WHITE_DIFFUSE,
+    MODEL_SET_AMBIENT_IN_LISTS,
     MODEL_SET_DEPTH_UPDATE,
     MODEL_SET_HIDE_WHILE_BUSY,
     MODEL_SET_LIGHTS,
-    MODEL_SET_FLAG9,
+    MODEL_SET_NODE_MASK,
     MODEL_SHOW_NODES,
     MODEL_ENABLE_MATERIALS,
     MODEL_SET_ALPHA_SCALE,
@@ -50,15 +50,13 @@ enum {
     MODEL_WAIT = 0x6e
 };
 
-/* Where MODEL_SET_TEXTURE_FILE takes the name from. */
-enum { NAME_IN_COMMAND, NAME_FROM_LIST, NAME_FROM_PATHS };
-
 /* The value of an operand: word & 0xffff, or a half of a later word, read as mode says. */
 #define OPERAND(mode, half) ScriptObject_ReadOperand(&model->state, mode, (u16)(half))
 /* The two operands of the commands that have a mode for each. */
 #define FIRST() OPERAND(FIRST_MODE(word), word)
 #define SECOND() OPERAND(SECOND_MODE(*model->state.pc), model->state.pc[1])
 
+/* One frame of a model: runs its commands until one has to wait, then steps its motions. */
 int Script_UpdateModel(ScriptModel *model) {
     /* The original reaches the texture from the pool, not by its own label. */
     ScriptModelState *models = (ScriptModelState *)gScriptModelPool;
@@ -232,11 +230,11 @@ int Script_UpdateModel(ScriptModel *model) {
             model->unscaled = (u16)OPERAND(OPERAND_MODE(word), word);
             model->state.pc++;
             break;
-        case MODEL_SET_FLAG5:
+        case MODEL_SET_WHITE_DIFFUSE:
             model->whiteDiffuse = (u16)OPERAND(OPERAND_MODE(word), word);
             model->state.pc++;
             break;
-        case MODEL_SET_FLAG6:
+        case MODEL_SET_AMBIENT_IN_LISTS:
             model->useAmbientInLists = (u16)OPERAND(OPERAND_MODE(word), word);
             model->state.pc++;
             break;
@@ -257,7 +255,7 @@ int Script_UpdateModel(ScriptModel *model) {
             model->state.pc += 2;
             break;
         }
-        case MODEL_SET_FLAG9:
+        case MODEL_SET_NODE_MASK:
             model->useNodeMask = (u16)OPERAND(OPERAND_MODE(word), word);
             model->state.pc++;
             break;
@@ -305,7 +303,8 @@ int Script_UpdateModel(ScriptModel *model) {
             int n = OPERAND(OPERAND_MODE(word), word);
 
             if (!model->isMesh) {
-                Object3d_SetTextureMatrixOverride(model->resources.object, n, (Matrix44 *)model->state.pc[1]);
+                Object3d_SetTextureMatrixOverride(model->resources.object, n,
+                    (Matrix44 *)model->state.pc[1]);
             }
             model->state.pc += 2;
             break;
@@ -331,6 +330,7 @@ int Script_UpdateModel(ScriptModel *model) {
             Script_UnloadModelAnimation(model, (signed char)(word >> 8), word & 255);
             model->state.pc++;
             break;
+        /* Fills the one shared texture description that MODEL_SET_TEXTURE then uses. */
         case MODEL_DESCRIBE_TEXTURE: {
             int n = OPERAND(OPERAND_MODE(word), word);
             ScriptMeshData *mesh = &((ScriptMeshData *)model->state.pc[1])[n];

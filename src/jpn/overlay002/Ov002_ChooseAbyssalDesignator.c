@@ -1,4 +1,4 @@
-#include "game/ov002_extra_cards.h"
+#include "game/card_ids.h"
 #include "../game/ov002_chain_state.h"
 #include "../game/ov002_duel.h"
 #include "../game/ov002_request.h"

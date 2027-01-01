@@ -10,7 +10,7 @@ int Ov019_DoListAction(DuelistList *list, int action) {
     case LIST_GO:
         if (list->entries[list->top + list->cursor].showPlace
             && list->entries[list->top + list->cursor].place) {
-            if (SysWork_GetTime() == DAY_OVER && !SYSTEM_FLAG_24()) {
+            if (SysWork_GetTime() == TIME_END_OF_DAY && !GetSystemWork()->staysUp) {
                 PLAY_SOUND(SOUND_UNABLE);
             } else {
                 gSharedState.goalDuelist = list->entries[list->top + list->cursor].duelist;

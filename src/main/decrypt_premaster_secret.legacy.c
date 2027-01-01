@@ -6,9 +6,12 @@
 extern void exit_computebound(int id);
 extern int enter_computebound(void);
 
+/* Decrypts the 48 bytes of secret that the client sent, with our private RSA key. It works modulo p
+ * and modulo q and joins the two: q * ((modP - modQ) * qInverse) + modQ. Each number has n digits of
+ * 16 bits. `out` stays as it is if there is no key or no memory. */
 void decrypt_premaster_secret(unsigned char *out, unsigned char *in, CpsSslPrivateKey *key) {
     int n, saved;
-    unsigned short *a, *b, *c, *d, *e, *f, *g, *h;
+    unsigned short *value, *factor, *sum, *modP, *modQ, *prime, *rest, *scratch;
 
     if (key == 0) {
         return;
@@ -17,40 +20,40 @@ void decrypt_premaster_secret(unsigned char *out, unsigned char *in, CpsSslPriva
         return;
     }
     n = (key->modulusLength << 1) / 2 + 1;
-    a = gCpsAlloc(n * 20);
-    if (a == 0) {
+    value = gCpsAlloc(n * 20);
+    if (value == 0) {
         return;
     }
-    b = a + n;
-    c = b + n;
-    d = c + n;
-    e = d + n;
-    f = e + n;
-    g = f + n;
-    h = g + n;
-    CPSi_big_from_char(a, in, key->modulusLength, n);
-    CPSi_big_from_char(b, key->dp, key->dpLength, n);
-    CPSi_big_from_char(f, key->p, key->pLength, n);
+    factor = value + n;
+    sum = factor + n;
+    modP = sum + n;
+    modQ = modP + n;
+    prime = modQ + n;
+    rest = prime + n;
+    scratch = rest + n;
+    CPSi_big_from_char(value, in, key->modulusLength, n);
+    CPSi_big_from_char(factor, key->dp, key->dpLength, n);
+    CPSi_big_from_char(prime, key->p, key->pLength, n);
     saved = enter_computebound();
-    CPSi_big_montpower(d, a, b, n, f);
-    CPSi_big_from_char(b, key->dq, key->dqLength, n);
-    CPSi_big_from_char(f, key->q, key->qLength, n);
-    CPSi_big_montpower(e, a, b, n, f);
+    CPSi_big_montpower(modP, value, factor, n, prime);
+    CPSi_big_from_char(factor, key->dq, key->dqLength, n);
+    CPSi_big_from_char(prime, key->q, key->qLength, n);
+    CPSi_big_montpower(modQ, value, factor, n, prime);
     exit_computebound(saved);
-    CPSi_big_sub(a, d, e, n);
-    CPSi_big_from_char(b, key->qInverse, key->qInverseLength, n);
-    CPSi_big_mult(c, a, b, n);
-    CPSi_big_from_char(b, key->q, key->qLength, n);
-    CPSi_big_mult(a, c, b, n);
-    CPSi_big_add(c, a, e, n);
-    CPSi_big_from_char(b, key->modulus, key->modulusLength, n);
-    if (CPSi_big_sign(c, n) < 0) {
-        CPSi_big_negate(c, n);
-        CPSi_big_div(0, c, b, g, n, h);
-        CPSi_big_sub(g, b, g, n);
+    CPSi_big_sub(value, modP, modQ, n);
+    CPSi_big_from_char(factor, key->qInverse, key->qInverseLength, n);
+    CPSi_big_mult(sum, value, factor, n);
+    CPSi_big_from_char(factor, key->q, key->qLength, n);
+    CPSi_big_mult(value, sum, factor, n);
+    CPSi_big_add(sum, value, modQ, n);
+    CPSi_big_from_char(factor, key->modulus, key->modulusLength, n);
+    if (CPSi_big_sign(sum, n) < 0) {
+        CPSi_big_negate(sum, n);
+        CPSi_big_div(0, sum, factor, rest, n, scratch);
+        CPSi_big_sub(rest, factor, rest, n);
     } else {
-        CPSi_big_div(0, c, b, g, n, h);
+        CPSi_big_div(0, sum, factor, rest, n, scratch);
     }
-    CPSi_char_from_big(out, g, 0x30, n);
-    gCpsFree(a);
+    CPSi_char_from_big(out, rest, 48, n);
+    gCpsFree(value);
 }

@@ -1,10 +1,9 @@
 #include "ov004_wifi.h"
 
-
 /* Acts on what was chosen on the menu of connections. */
 void Ov004_HandleConnectionMenuAnswer(void) {
     switch (Ov004_GetBarResult()) {
-    case 0:
+    case UI_BAR_LEFT:
         switch (Ov004_GetStartMode()) {
         case 0:
             Ov004_PlaySound(UI_SOUND_BACK);
@@ -16,14 +15,14 @@ void Ov004_HandleConnectionMenuAnswer(void) {
             return;
         }
         break;
-    case 1:
+    case UI_BAR_RIGHT:
         gOv004_ConnectionMenu->outcome = 1;
         if (gOv004_ConnectionMenuItem >= SLOT_CURSOR_ERASE) {
             int slot = gOv004_ConnectionMenuItem - SLOT_CURSOR_ERASE;
 
             if (Ov004_GetSlotStatus(slot) == PROFILE_EMPTY) {
                 Ov004_PlaySound(UI_SOUND_REFUSED);
-                Ov004_SetBarResult(-1);
+                Ov004_SetBarResult(UI_BAR_NONE);
                 return;
             }
             Ov004_PlaySound(UI_SOUND_DECIDE);

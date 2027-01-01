@@ -4,35 +4,36 @@
 
 typedef unsigned char u8;
 
-void NNSi_G3dFuncSbc_CALLDL(G3dRenderState *c) {
-    int st;
-    int m;
+/* Sends a list of 3D commands; the command holds its distance from here and its size in bytes. */
+void NNSi_G3dFuncSbc_CALLDL(G3dRenderState *state) {
+    int timing;
+    int skip;
 
-    if (c->callback[G3D_SBC_CALLDL] != 0) {
-        st = c->callbackTiming[G3D_SBC_CALLDL];
+    if (state->callback[G3D_SBC_CALLDL] != 0) {
+        timing = state->callbackTiming[G3D_SBC_CALLDL];
     } else {
-        st = 0;
+        timing = 0;
     }
-    if (st == 1) {
-        c->flags &= ~0x40;
-        c->callback[G3D_SBC_CALLDL](c);
-        if (c->callback[G3D_SBC_CALLDL] != 0) {
-            st = c->callbackTiming[G3D_SBC_CALLDL];
+    if (timing == 1) {
+        state->flags &= ~G3D_STATE_SKIP;
+        state->callback[G3D_SBC_CALLDL](state);
+        if (state->callback[G3D_SBC_CALLDL] != 0) {
+            timing = state->callbackTiming[G3D_SBC_CALLDL];
         } else {
-            st = 0;
+            timing = 0;
         }
-        m = c->flags & 0x40;
+        skip = state->flags & G3D_STATE_SKIP;
     } else {
-        m = 0;
+        skip = 0;
     }
-    if (!(c->flags & 0x100) && m == 0) {
-        u8 *p = c->pc;
-        NNS_G3dGeSendDL(p + (p[1] | (p[2] << 8) | (p[3] << 16) | (p[4] << 24)),
-                      p[5] | (p[6] << 8) | (p[7] << 16) | (p[8] << 24));
+    if (!(state->flags & G3D_STATE_NO_GE_COMMANDS) && skip == 0) {
+        u8 *pc = state->pc;
+        NNS_G3dGeSendDL(pc + (pc[1] | (pc[2] << 8) | (pc[3] << 16) | (pc[4] << 24)),
+                      pc[5] | (pc[6] << 8) | (pc[7] << 16) | (pc[8] << 24));
     }
-    if (st == 3) {
-        c->flags &= ~0x40;
-        c->callback[G3D_SBC_CALLDL](c);
+    if (timing == 3) {
+        state->flags &= ~G3D_STATE_SKIP;
+        state->callback[G3D_SBC_CALLDL](state);
     }
-    c->pc = c->pc + 9;
+    state->pc = state->pc + 9;
 }

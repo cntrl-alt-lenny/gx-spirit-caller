@@ -9,6 +9,9 @@
 
 extern void Ov000_RunScriptFile(char *path);
 
+/* Chooses what the story shows next: the second half of a way to school or test, the script
+ * after a duel, a chapter script, a meeting, a way home, to school or to a test, or the script
+ * for an empty place. Returns the request. */
 StoryRequest *Story_PrepareScript(void) {
     SavedSystem *system = SAVED_SYSTEM();
     int duelResult;
@@ -64,8 +67,8 @@ StoryRequest *Story_PrepareScript(void) {
             system->showWindow = 1;
         }
         SysWork_SetDuelist(0);
-        if (duelResult == 1 && Story_IsShadowDuel()) {
-            SysWork_SetNextScene(7);
+        if (duelResult == RESULT_LOST && Story_IsShadowDuel()) {
+            SysWork_SetNextScene(NEXT_SCENE_GAME_OVER);
         }
         break;
     default:
@@ -73,16 +76,16 @@ StoryRequest *Story_PrepareScript(void) {
         if (system->event.flags == 0 && system->event.chapterScript == 0) {
             StoryEvent_Prepare(&system->event);
         }
-        system->event.flags18 &= ~0x2000000;
+        system->event.flags18 &= ~STORY_CHAPTER_SCRIPT_STARTED;
         if (system->event.chapterScript != 0) {
             Story_StartChapterScript();
             system->event.flags = 0;
             system->event.chapterScript = 0;
-            system->event.flags18 |= 0x2000000;
+            system->event.flags18 |= STORY_CHAPTER_SCRIPT_STARTED;
             SysWork_SetDuelist(0);
         } else {
             duelist = SysWork_GetDuelistThunk();
-            if (Duelist_IsValid(duelist) && SysWork_GetPlace() != 101) {
+            if (Duelist_IsValid(duelist) && SysWork_GetPlace() != MAP_EVENT_PLACE) {
                 StoryEvent_HandleMeeting();
             } else if (system->event.flags & STORY_GO_HOME) {
                 Story_LoadGoHomeScript();
@@ -109,7 +112,7 @@ StoryRequest *Story_PrepareScript(void) {
             SysWork_SetDuelist(0);
         }
         system->event.trigger = 0;
-        system->event.flags18 &= ~0x1000000;
+        system->event.flags18 &= ~STORY_UNK_1000000;
         break;
     }
     return &system->event;

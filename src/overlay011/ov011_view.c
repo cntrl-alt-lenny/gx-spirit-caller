@@ -21,12 +21,12 @@ void Ov011_ChangeView(int view, int keepPlayer, int keepPlace) {
         Ov011_LoadPlaceSprites(map->area);
         Ov011_FindOpenPlaces(map->area);
         if (map->scriptScene) {
-            Ov000_SetWindowStyle(0);
+            Ov000_SetWindowStyle(WINDOW_NAMED);
         } else {
-            Ov000_SetWindowStyle(1);
+            Ov000_SetWindowStyle(WINDOW_CENTRED);
         }
         Ov000_SetMenuLoader(Ov000_LoadMenuGraphics);
-        Ov000_SetMenuPlanes(12);
+        Ov000_SetMenuPlanes(PLANE_BG2 | PLANE_BG3);
         Ov011_ResetWindow();
         if (keepPlayer == 0) {
             Ov011_PlacePlayer();
@@ -48,9 +48,9 @@ void Ov011_ChangeView(int view, int keepPlayer, int keepPlace) {
         Ov011_CentreOnTarget();
         Ov011_ClearPath();
         GX_SetGraphicsMode(1, 3, 0);
-        Ov000_SetWindowStyle(0);
+        Ov000_SetWindowStyle(WINDOW_NAMED);
         Ov000_SetMenuLoader(Ov000_LoadMenuGraphicsOnBg0);
-        Ov000_SetMenuPlanes(5);
+        Ov000_SetMenuPlanes(PLANE_BG0 | PLANE_BG2);
         Ov011_ResetWindow();
         break;
     }

@@ -8,7 +8,7 @@ int Ov002_CanActivateOnOwnCardMovedByOpponent(Ov002Effect *effect) {
     SlotDepartureEvent *details = &effect->departure;
     int id;
 
-    if (effect->event != 0x1b) {
+    if (effect->event != EVENT_SLOT_DEPARTURE) {
         return 0;
     }
     if (details->sourcePlayer != effect->player && details->controller == effect->player) {

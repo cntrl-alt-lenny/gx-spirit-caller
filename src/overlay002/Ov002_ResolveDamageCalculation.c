@@ -6,11 +6,6 @@
 #include "game/ov002_queue.h"
 #include "game/ov002_slot_effects.h"
 
-/*
- * Ov002_RefreshBattleStats  Refresh battle stats.
- * Ov002_CalculateLiveBattleDamage  Calculate damage and destruction.
- */
-
 typedef union {
     u16 stats[2];
     u32 packed;
@@ -21,7 +16,11 @@ extern int Card_GetFlipKind(int id);
 extern void Ov002_QueueAddSlotEffect(
         int player, int slot, unsigned short effectKey, int kindAndParameter, unsigned short value);
 
-/* Resolve damage in stages so effects can change the cards before the final comparison. */
+/* Calculates the damage in steps, so that effects can still change the cards in between.
+ * 0: marks for the attacker. 1: marks for the target, and Reflect Bounder. 2: the event, with both
+ * values. 3-4: read the stats again and calculate. 5: show the damage. 6: marks for monsters about
+ * to be destroyed, whose slots are saved. 10: the battle was broken off; a revealed monster still
+ * flips. Returns 1 when it is over. */
 int Ov002_ResolveDamageCalculation(int player) {
     Ov002BattleCard *attacker = &gOv002_BattleSides[player];
     Ov002BattleCard *target = &gOv002_BattleSides[1 - player];

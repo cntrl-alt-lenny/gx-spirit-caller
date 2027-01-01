@@ -21,7 +21,7 @@ int Ov011_InitMap(void) {
     GX_SetBankForOBJ(VRAM_B);
     GX_SetBankForOBJExtPltt(VRAM_F);
     GX_SetGraphicsMode(1, 3, 0);
-    Ov000_ShowPlanes(0, PLANE_BG1 | PLANE_BG3 | PLANE_OBJ);
+    Ov000_ShowPlanes(SCREEN_MAIN, PLANE_BG1 | PLANE_BG3 | PLANE_OBJ);
     /* Toon shading (not highlight), antialiasing, no alpha test, alpha blending. */
     REG_DISP3DCNT &= 0xffffcffd;
     REG_DISP3DCNT = (REG_DISP3DCNT & ~0x3000) | 0x10;
@@ -39,7 +39,7 @@ int Ov011_InitMap(void) {
     GX_SetBankForSubBGExtPltt(VRAM_H);
     GX_SetBankForSubOBJExtPltt(VRAM_I);
     GXS_SetGraphicsMode(0);
-    Ov000_ShowPlanes(1, PLANE_BG0 | PLANE_OBJ);
+    Ov000_ShowPlanes(SCREEN_SUB, PLANE_BG0 | PLANE_OBJ);
     REG_POWCNT1 &= ~LCD_SWAP;
     REG_DISPCNT = (REG_DISPCNT & ~SPRITE_MAPPING_MASK) | SPRITE_MAPPING_1D_128K;
     REG_DB_DISPCNT = (REG_DB_DISPCNT & ~SPRITE_MAPPING_MASK) | SPRITE_MAPPING_1D_128K;

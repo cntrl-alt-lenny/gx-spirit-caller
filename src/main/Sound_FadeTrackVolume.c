@@ -14,7 +14,7 @@ int Sound_FadeTrackVolume(int id, unsigned int trackMask, int volume, unsigned s
 
     entry = Sound_FindEntry(id);
 
-    if (entry == 0 || entry->number >= 4 || SOUND_ID_KIND(entry->id) != SOUND_KIND_SEQ) {
+    if (entry == 0 || entry->number >= 4 || SOUND_ID_KIND(entry->id) != SOUND_KIND_SEQUENCE) {
         return 0;
     }
     ramps = &gSoundTrackFades[entry->number];
@@ -34,7 +34,7 @@ int Sound_FadeTrackVolume(int id, unsigned int trackMask, int volume, unsigned s
             ramp++;
         } while (left != 0);
     }
-    if (!(entry->flags & (SOUND_ENTRY_NOT_STARTED | 0x2000)) && frames == 0) {
+    if (!(entry->flags & (SOUND_STARTING | SOUND_WAITING)) && frames == 0) {
         Snd_SetHandleTrackVolume((struct SndHandle *)&entry->handle, (unsigned short)trackMask,
             volume);
         ramps->activeMask &= ~trackMask;

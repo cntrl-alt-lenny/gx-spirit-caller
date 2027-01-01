@@ -1,4 +1,5 @@
 #include "game/download_images.h"
+#include "game/download_play.h"
 #include "ov004_wifi.h"
 #include <nitro/os_irq.h>
 
@@ -34,15 +35,15 @@ static inline void RemoveChild(u16 aid) {
 }
 
 /* Parent-side multiboot state callback. Tracks each child's progress in the per-stage bitmaps and
- * drives the parent state. Mb_NotifyChildEvent passes the child as an int; with an int here the bytes
- * differ. */
+ * drives the parent state. `state` is one of MB_CHILD_.... Mb_NotifyChildEvent passes the child as
+ * an int; with an int here the bytes differ. */
 void Ov004_HandleMbChildEvent(u16 aid, int state, void *arg) {
     switch (state) {
-    case 1:
+    case MB_CHILD_PARENT_READY:
         break;
 
-    case 2:
-        if (Ov004_GetMbState() != 2) {
+    case MB_CHILD_CONNECTED:
+        if (Ov004_GetMbState() != DOWNLOAD_OFFERED) {
             break;
         }
         AddBitmap(&gOv004_MbWork->status.connected, aid);
@@ -51,16 +52,16 @@ void Ov004_HandleMbChildEvent(u16 aid, int state, void *arg) {
         gOv004_MbWork->child[aid - 1].consoleNumber = aid;
         break;
 
-    case 3:
-        if (Ov004_GetMbChildState(aid) != 6) {
+    case MB_CHILD_LEFT:
+        if (Ov004_GetMbChildState(aid) != RECEIVER_STARTED) {
             RemoveChild(aid);
         }
         break;
 
-    case 10: {
+    case MB_CHILD_ASKING: {
         char *user;
 
-        if (Ov004_GetMbState() != 2) {
+        if (Ov004_GetMbState() != DOWNLOAD_OFFERED) {
             Ov004_KickMbChild(aid);
             break;
         }
@@ -73,32 +74,32 @@ void Ov004_HandleMbChildEvent(u16 aid, int state, void *arg) {
         break;
     }
 
-    case 5:
+    case MB_CHILD_ACCEPTED:
         break;
 
-    case 14:
+    case MB_CHILD_WAITING:
         gOv004_MbWork->status.requesting &= ~(1 << aid);
         gOv004_MbWork->status.accepted |= 1 << aid;
-        if (Ov004_GetMbState() == 3) {
+        if (Ov004_GetMbState() == DOWNLOAD_RUNNING) {
             Ov004_StartMbDownload(aid);
         }
         break;
 
-    case 4:
+    case MB_CHILD_REFUSED:
         break;
 
-    case 6:
+    case MB_CHILD_DOWNLOADING:
         break;
 
-    case 7:
+    case MB_CHILD_DOWNLOADED:
         gOv004_MbWork->status.downloading &= ~(1 << aid);
         gOv004_MbWork->status.readyToStart |= 1 << aid;
         break;
 
-    case 8:
+    case MB_CHILD_BOOTING:
         break;
 
-    case 9:
+    case MB_CHILD_STARTED:
         gOv004_MbWork->status.readyToStart &= ~(1 << aid);
         gOv004_MbWork->status.started |= 1 << aid;
         if (gOv004_MbWork->status.connected == gOv004_MbWork->status.started) {
@@ -106,14 +107,14 @@ void Ov004_HandleMbChildEvent(u16 aid, int state, void *arg) {
         }
         break;
 
-    case 11:
+    case MB_CHILD_GAME_FULL:
         break;
 
-    case 12:
-        if (Ov004_GetMbState() == 4) {
-            Ov004_SetMbState(5);
+    case MB_CHILD_ENDED:
+        if (Ov004_GetMbState() == DOWNLOAD_BOOTING) {
+            Ov004_SetMbState(DOWNLOAD_DONE);
         } else {
-            Ov004_SetMbState(0);
+            Ov004_SetMbState(DOWNLOAD_OFF);
         }
         if (gOv004_MbWork->fileData != 0) {
             gOv004_MbWork->fileData = 0;
@@ -123,14 +124,14 @@ void Ov004_HandleMbChildEvent(u16 aid, int state, void *arg) {
         }
         break;
 
-    case 13:
+    case MB_CHILD_ERROR:
         switch (((ErrorInfo *)arg)->error) {
         case 8:
             break;
         case 1:
         case 2:
         case 9:
-            Ov004_SetMbState(7);
+            Ov004_SetMbState(DOWNLOAD_FAILED);
             break;
         }
         break;

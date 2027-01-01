@@ -1,8 +1,7 @@
 #include "game/ov002_field.h"
 #include "game/ov002_slot_stats.h"
 
-/* Puts a card into an empty Spell or Trap slot. Slot flags: 0, the controller is not the owner;
- * 20, SLOT_SET_THIS_TURN; 8, the card has been face up. */
+/* Puts a card into an empty Spell or Trap slot. */
 void Ov002_InitSpellOrTrapSlot(int player, int slot, const Ov002CardWord *card, int faceUp) {
     Ov002Slot *entry = &SLOT(player, slot);
     Ov002CardRecord *record;
@@ -23,7 +22,7 @@ void Ov002_InitSpellOrTrapSlot(int player, int slot, const Ov002CardWord *card, 
     count = ((u32)bits << 17 >> 30) + 1;
     *(u16 *)record = (bits & ~0x6000) | ((u32)count << 30 >> 17);
     entry->counter = 0;
-    Ov002_WriteSlotFlag(player, slot, 0, player != card->player);
-    Ov002_WriteSlotFlag(player, slot, 20, faceUp == 0);
-    Ov002_WriteSlotFlag(player, slot, 8, faceUp);
+    Ov002_WriteSlotFlag(player, slot, SLOT_NOT_OWNER_BIT, player != card->player);
+    Ov002_WriteSlotFlag(player, slot, SLOT_SET_THIS_TURN_BIT, faceUp == 0);
+    Ov002_WriteSlotFlag(player, slot, SLOT_WAS_FACE_UP_BIT, faceUp);
 }
