@@ -25,6 +25,7 @@ src/jpn/overlay018/Ov018_BrightenColours.c:
 src/jpn/overlay018/ov018_title.c:
     complete
     .text start:0x021aa3c0 end:0x021acd3c
+    .data start:0x021ad6b8 end:0x021ad780
     .bss start:0x021ad780 end:0x021ae180
 
 src/jpn/overlay018/gOv018_NewGameWidths.c:

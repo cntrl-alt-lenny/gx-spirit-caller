@@ -227,7 +227,7 @@ src/overlay021/gOv021_RollTextsJapanese.c:
 
 src/overlay021/gOv021_RollLines.c:
     complete
-    .data start:0x021acb20 end:0x021ace14
+    .data start:0x021acb20 end:0x021ace58
 
 src/overlay021/data/ov021_formats.c:
     complete

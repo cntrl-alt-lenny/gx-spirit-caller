@@ -12758,7 +12758,12 @@ src/jpn/main/Runtime_ExitProcess.c:
 src/jpn/main/data/gFunctionInfo_Pformatter.c:
     complete
     .rodata start:0x020b422c end:0x020b425c
-
+src/jpn/main/data/gFunctionInfo_Dec2Num.c:
+    complete
+    .rodata start:0x020b425c end:0x020b4264
+src/jpn/main/data/gFunctionInfos.c:
+    complete
+    .rodata start:0x020b4264 end:0x020b4570
 src/jpn/main/data/gMailInitialOpenMask.c:
     complete
     .rodata start:0x020b4678 end:0x020b4814
@@ -15741,7 +15746,9 @@ src/jpn/main/gSinCosTable.c:
 src/jpn/main/gSinCosTable_QuarterTurn.c:
     complete
     .rodata start:0x020bfe8c end:0x020c159c
-
+src/jpn/main/data/gSinCosTable_From2500.c:
+    complete
+    .rodata start:0x020c159c end:0x020c1e8c
 src/jpn/main/gAtanTable.c:
     complete
     .rodata start:0x020c2e8c end:0x020c2f90
@@ -22501,7 +22508,9 @@ src/jpn/main/data/gGsKeyNameRoundElapsed.c:
 src/jpn/main/data/gGsKeyNameTeamFragLimit.c:
     complete
     .data start:0x02101838 end:0x02101848
-
+src/jpn/main/data/gGsKeyNames.c:
+    complete
+    .data start:0x02101848 end:0x02101c40
 src/jpn/main/gCpsMd5WordOrder.c:
     complete
     .data start:0x02101e54 end:0x02101e94
@@ -23885,3 +23894,7 @@ src/jpn/main/gNibbleBits_From6.c:
 src/jpn/main/data/gEffectE0029HonooFinishCommands.c:
     complete
     .data start:0x020d1e60 end:0x020d1e8c
+
+src/jpn/main/data/gDuelEffectsMesh14TexCoords.c:
+    complete
+    .data start:0x020cdbc0 end:0x020cdbf0

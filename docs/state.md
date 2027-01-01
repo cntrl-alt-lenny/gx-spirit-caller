@@ -60,8 +60,6 @@ result: [the scorecard](batches/trial-2026-10-scorecard.md).
 
 ## Parked, and why
 
-- **Some USA and JPN data is not in C yet** although EUR's is, such as the table
-  `gOv000_BackButtonDraws`. The code percentage does not count data.
 - **Rewriting history to scrub `.wine-lane` blobs was declined:** it changes
   every commit hash for about 74 MB. Revive only between rounds, both machines
   synced, with citations remapped.

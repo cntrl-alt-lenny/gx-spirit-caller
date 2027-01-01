@@ -960,12 +960,16 @@ src/overlay000/gOv000_BackgroundFormats.c:
     complete
     .rodata start:0x021b572c end:0x021b5798
     .data start:0x021b6614 end:0x021b68c8
-
+src/overlay000/gOv000_DuelPlaces.c:
+    complete
+    .rodata start:0x021b5798 end:0x021b57f8
 src/overlay000/Ov000_WritePortraitPaths.c:
     complete
     .text start:0x021b0e74 end:0x021b0f3c
     .data start:0x021b68c8 end:0x021b68d0
-
+src/overlay000/gOv000_BlackBackground.c:
+    complete
+    .data start:0x021b68d0 end:0x021b68e4
 src/overlay000/Ov000_AdjustBackground.c:
     complete
     .text start:0x021b0f3c end:0x021b0f94

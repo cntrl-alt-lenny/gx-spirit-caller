@@ -200,7 +200,7 @@ gOv011_ButtonPositions kind:data(any) addr:0x021d2ef4
 gOv011_ButtonSizes kind:data(any) addr:0x021d2f08
 gOv011_AreaEntrances kind:data(any) addr:0x021d2f1c
 gOv011_NextAreas kind:data(any) addr:0x021d2f30
-gOv011_IslandPositions kind:data(any) addr:0x021d2f44
+gOv011_IslandPositions kind:data(short[10]) addr:0x021d2f44
 gOv011_PlacePicturesFrom1 kind:data(any) addr:0x021d2f6f
 gOv011_PlacePictures kind:data(any) addr:0x021d2f70
 gOv011_MapFiles kind:data(any) addr:0x021d3008

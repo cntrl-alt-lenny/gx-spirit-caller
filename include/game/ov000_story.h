@@ -510,7 +510,7 @@ extern void Ov011_EnterAreaAt(int area, int x, int y);
 extern void Ov011_GoToGoal(int goal);
 extern int Ov011_GetGoalStep(void);
 /* The place of a duel, by the third argument of SetDuelType and the part of the day */
-extern u8 gOv000_DuelPlaces[][3];
+extern const u8 gOv000_DuelPlaces[31][3];
 
 /* The picture behind the portraits, on BG0; some effects have a second one behind it on BG1. */
 enum { CHANGE_NONE, CHANGE_DARK, CHANGE_WHITE };            /* nothing known sets the last one */
@@ -609,7 +609,7 @@ typedef struct {
 } SpecialBackgroundFormats;
 extern const BackgroundFormats gOv000_BackgroundFormats;
 extern const SpecialBackgroundFormats gOv000_SpecialBackgroundFormats;
-extern const char gOv000_BlackBackground[];
+extern char gOv000_BlackBackground[];
 extern void Ov000_AdjustBackground(int *variant, int *picture, int *partOfDay);
 extern void Ov000_WriteBackgroundFilePath(int variant, int picture, int partOfDay, int effect,
     char *path, int kind);

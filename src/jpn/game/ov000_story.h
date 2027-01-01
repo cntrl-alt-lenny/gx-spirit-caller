@@ -176,19 +176,22 @@ typedef struct {
     u16 x, y;                       /* or width and height */
 } ButtonPoint;
 typedef int (*ButtonDraw)(Ov000Button *button);
-extern const ButtonAnimation gOv000_BackButtonAnimations[BACK_BUTTONS];
+/* region_sync: this region's own header. The unused numbers are others than in the European version.
+ * A struct, because the compiler would align an array to 4 bytes. */
+extern const struct BackButtonAnimations {
+    ButtonAnimation buttons[BACK_BUTTONS];
+} gOv000_BackButtonAnimations;
 extern const struct BackButtonAnimationsOnBg0 {
     ButtonAnimation buttons[BACK_BUTTONS];
-    short unused[2];
 } gOv000_BackButtonAnimationsOnBg0;
 extern const struct BackButtonDraws {
     ButtonDraw buttons[BACK_BUTTONS];
-    int unused[6];
+    int unused[4];
 } gOv000_BackButtonDraws;
 extern const ButtonDraw gOv000_BackButtonDrawsOnBg0[BACK_BUTTONS];
 extern const struct BackButtonPlaces {
     ButtonPoint buttons[BACK_BUTTONS];
-    int unused[3];
+    int unused[1];
 } gOv000_BackButtonPlaces;
 extern const struct BackButtonPlacesOnBg0 {
     ButtonPoint buttons[BACK_BUTTONS];
@@ -196,7 +199,7 @@ extern const struct BackButtonPlacesOnBg0 {
 } gOv000_BackButtonPlacesOnBg0;
 extern const struct BackButtonSizes {
     ButtonPoint buttons[BACK_BUTTONS];
-    int unused[2];
+    int unused[3];
 } gOv000_BackButtonSizes;
 extern const ButtonPoint gOv000_BackButtonSizesOnBg0[BACK_BUTTONS];
 extern int Ov000_DrawBackButton(Ov000Button *button);
@@ -510,7 +513,7 @@ extern void Ov011_EnterAreaAt(int area, int x, int y);
 extern void Ov011_GoToGoal(int goal);
 extern int Ov011_GetGoalStep(void);
 /* The place of a duel, by the third argument of SetDuelType and the part of the day */
-extern u8 gOv000_DuelPlaces[][3];
+extern const u8 gOv000_DuelPlaces[31][3];
 
 /* The picture behind the portraits, on BG0; some effects have a second one behind it on BG1. */
 enum { CHANGE_NONE, CHANGE_DARK, CHANGE_WHITE };            /* nothing known sets the last one */
@@ -609,7 +612,7 @@ typedef struct {
 } SpecialBackgroundFormats;
 extern const BackgroundFormats gOv000_BackgroundFormats;
 extern const SpecialBackgroundFormats gOv000_SpecialBackgroundFormats;
-extern const char gOv000_BlackBackground[];
+extern char gOv000_BlackBackground[];
 extern void Ov000_AdjustBackground(int *variant, int *picture, int *partOfDay);
 extern void Ov000_WriteBackgroundFilePath(int variant, int picture, int partOfDay, int effect,
     char *path, int kind);

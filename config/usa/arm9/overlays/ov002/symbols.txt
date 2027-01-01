@@ -3826,7 +3826,7 @@ gOv002_SlotBaseY kind:data(any) addr:0x022ca360
 gOv002_CursorLeftAreas kind:data(any) addr:0x022ca370
 gOv002_BoardCursorMovesRight kind:data(any) addr:0x022ca380
 gOv002_AreaInFront kind:data(any) addr:0x022ca390
-gOv002_CursorDownAreas kind:data(any) addr:0x022ca3a0
+gOv002_CursorDownAreas kind:data(byte[16]) addr:0x022ca3a0
 gOv002_ActAndOperatingPaths kind:data(any) addr:0x022ca3b8
 gOv002_MenuButtonNames kind:data(any) addr:0x022ca3c0
 gOv002_ActionButtonNames kind:data(any) addr:0x022ca3d4

@@ -4164,7 +4164,8 @@ gFunctionInfo_Strtold kind:data(any) addr:0x020b423c
 gFunctionInfo_Float2StrWide kind:data(any) addr:0x020b4244
 gFunctionInfo_Wpformatter kind:data(any) addr:0x020b424c
 gFunctionInfo_Ieee754Pow kind:data(any) addr:0x020b4254
-data_020b425c kind:data(any) addr:0x020b425c
+gFunctionInfo_Dec2Num kind:data(any) addr:0x020b425c
+gFunctionInfos kind:data(word[195]) addr:0x020b4264
 gTextNibblePixels kind:data(any) addr:0x020b458c
 gNibbleBits kind:data(any) addr:0x020b45ac
 gNibbleBits_From6 kind:data(any) addr:0x020b45c4
