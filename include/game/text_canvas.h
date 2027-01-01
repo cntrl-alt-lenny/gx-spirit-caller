@@ -14,7 +14,9 @@ typedef struct G2dFontInfo {
     unsigned char unk00;
     signed char lineFeed;
     unsigned short fallback;
-    unsigned char unk04[2];
+    /* 0x04: see Glyph.widths; for a glyph outside every width range. Its third byte is `old`, except
+     * in old font files, where that holds `current`. */
+    signed char widthsWithoutRange[2];
     signed char old;
     unsigned char current;
     struct G2dFontCells *cells;

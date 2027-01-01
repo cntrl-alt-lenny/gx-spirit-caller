@@ -9,7 +9,7 @@ void OS_GetOwnerInfo(OwnerInfo *out) {
     ConsoleSettings *settings = CONSOLE_SETTINGS;
 
     out->language = settings->language;
-    out->colour = settings->unk02_0;
+    out->colour = settings->colour;
     out->birthday[0] = settings->birthday[0];
     out->birthday[1] = settings->birthday[1];
     out->nicknameLength = settings->nicknameLength;

@@ -134,7 +134,9 @@ typedef struct {
     unsigned int arm7Offset;    /* 0x30 */
     unsigned int arm7Entry;     /* 0x34 */
     MbRomRange arm7;            /* 0x38 */
-    unsigned char unk40[0x20];
+    struct {
+        unsigned int offset, length;
+    } tables[4];                /* 0x40: file names, files, ARM9 and ARM7 overlays */
     unsigned int cardControl;   /* 0x60 */
     unsigned char unk64[0x1c];
     unsigned int usedSize;      /* 0x80: of the cartridge */

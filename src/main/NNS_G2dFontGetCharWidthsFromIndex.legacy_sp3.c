@@ -15,5 +15,5 @@ signed char *NNS_G2dFontGetCharWidthsFromIndex(G2dFont *o, u32 key) {
         }
         n = n->next;
     }
-    return (signed char *)t + 4;
+    return t->widthsWithoutRange;
 }
