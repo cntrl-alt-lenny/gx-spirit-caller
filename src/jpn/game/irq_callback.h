@@ -23,7 +23,7 @@ extern IrqCallbackInfo gOsiDmaTimerCallbacks[8];
 extern unsigned short gOsiDmaTimerIrqBits[8];
 
 /* The first 16 bytes of DTCM hold signed step index changes for the ADPCM decoder. */
-extern unsigned char gDtcmStart[];
+extern signed char gDtcmStart[];
 
 /* Pending interrupts for OS_WaitIrq, one bit each, near the end of DTCM. */
 #define IRQ_CHECK_FLAGS (*(unsigned int *)((unsigned int)gDtcmStart + 0x3ff8))

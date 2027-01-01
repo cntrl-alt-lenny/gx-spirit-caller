@@ -1,5 +1,5 @@
 gDtcmStart kind:data(any) addr:0x027e0000
-gSoundAdpcmDiffTable kind:data(any) addr:0x027e0010
+gSoundAdpcmDiffTable kind:data(byte[1424]) addr:0x027e0010
 data_027e0021 kind:data(any) addr:0x027e0021
 OSi_IrqCallbackTable kind:data(any) addr:0x027e05a0
 OSi_IrqCheckBuf kind:bss addr:0x027e0600

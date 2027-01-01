@@ -29,8 +29,8 @@ void Ov011_GetPlaceCentre(int place, int *x, int *y) {
     entry = &gOv011_PlaceList[place];
     area = entry->area - 1;
     index = entry->number - 1;
-    *x = FX(PLACE_X(area, index));
-    *y = FX(PLACE_Y(area, index));
+    *x = FX(gOv011_Areas[area].centres[index].x);
+    *y = FX(gOv011_Areas[area].centres[index].y);
 }
 
 /* Duelist and place goals set a slot first. UpdateRadar can replace it. For a goal that is a point,
@@ -65,7 +65,7 @@ void Ov011_WalkToGoal(int goal) {
         Ov011_GetPlaceCentre(place, &x, &y);
         Ov011_SetTarget(x, y);
         map->touchedPlace = Ov011_GetHitMapColour(x >> 12, y >> 12);
-        map->spot = PLACE_COLOUR(entry->area - 1, entry->number - 1);
+        map->spot = gOv011_Areas[entry->area - 1].colours[entry->number - 1];
     } else {
         map->targetSlot = Ov011_FindDuelist(goal);
         Ov011_GetSlotPosition(map->targetSlot, &x, &y);

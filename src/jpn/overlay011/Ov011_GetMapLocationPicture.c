@@ -14,7 +14,7 @@ int Ov011_GetMapLocationPicture(int *area, int *spot) {
     *area = gOv011_MapScene.work.area;
     if (gOv011_MapScene.work.touchedPlace != 0) {
         *spot = map->touchedPlace;
-        return gOv011_PlacePicturesFrom1[map->area][map->touchedPlace & 0xf];
+        return PLACE_PICTURE_FROM_1(map->area, map->touchedPlace & 0xf);
     }
     *spot = colour;
     return SPOT_PICTURES_AT_0[map->area][colour - 1];

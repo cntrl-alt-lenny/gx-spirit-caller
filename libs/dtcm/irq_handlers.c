@@ -1,4 +1,5 @@
 #include "game/irq_callback.h"
+#include "game/irq_wait.h"
 
 extern void OS_DefaultIrqHandler(void);
 extern void OSi_IrqHandlerTimer0(void);
@@ -35,3 +36,6 @@ DtcmIrqHandler OSi_IrqCallbackTable[IRQ_HANDLER_COUNT] = {
     OS_DefaultIrqHandler,
     OS_DefaultIrqHandler,
 };
+
+/* The threads that wait for an interrupt. */
+OSThreadQueue OSi_IrqCheckBuf;

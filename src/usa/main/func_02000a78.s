@@ -4,7 +4,6 @@
 
         .text
         .extern gDtcmStart
-        .extern data_027e0021
         .global init_cp15
         .arm
 init_cp15:
@@ -57,7 +56,7 @@ init_cp15:
 _LIT0: .word 0x000f9005
 _LIT1: .word 0x04000033
 _LIT2: .word 0x0200002d
-_LIT3: .word data_027e0021
+_LIT3: .word 0x027e0021
 _LIT4: .word 0x08000035
 _LIT5: .word gDtcmStart
 _LIT6: .word 0x0100002f
