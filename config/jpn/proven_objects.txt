@@ -69,6 +69,7 @@ main	gCtrdgHeaderBuffer	0x021a9880	0x021a9940	Cartridge_InitSharedInfo copies th
 overlay(4)	gOv004_AossNetworks	0x02291ad0	0x02292170	Ov004_HandleAossAnswer2 clears 0x6a0 bytes from the base in one call
 overlay(4)	gOv004_AossWepKey	0x022921b0	0x02292210	Ov004_JoinAossNetwork clears 0x60 bytes from the base in one call, then copies the key to +2
 overlay(6)	gOv006_Filters	0x0224f2e0	0x0224f328	Ov006_PassesFilters reads the fields of a list with one index and stride 14; Ov006_KeepDeck and Ov006_RestoreDeck copy the 7 halfwords of each list but the trunk by its number from the base. The five lists end at +0x46; the line runs on to the next symbol, 0x48 bytes, over a halfword without a known user or a label
+overlay(11)	gOv011_Areas	0x021d325a	0x021d3494	Ov011_DrawPlaces reaches count, positions (+0xa) and colours (+0x4a) with one index and stride 0x72, and Ov011_GetSlotPosition and Ov011_GetSlotEntrance the centres (+0x2a) and entrances (+0x52) with the same; five such records are 0x23a bytes, their counts add up to the 13 places of gOv011_PlaceList, and the next table with its own index starts there
 overlay(11)	gOv011_Map	0x021d3f5c	0x021d4580	Ov011_InitMap clears 0x624 bytes from the base in one call
 overlay(11)	gOv011_People	0x021d4580	0x021d4720	Ov011_ClearPeople clears 0x1a0 bytes from the base in one call
 overlay(13)	gOv013_Work	0x021cbb5c	0x021cc0f4	Ov013_InitAcademy clears 0x598 bytes from the base in one call

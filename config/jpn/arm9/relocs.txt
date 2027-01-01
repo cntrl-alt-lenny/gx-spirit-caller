@@ -11,7 +11,6 @@ from:0x02000918 kind:load to:0x027e0000 module:dtcm
 from:0x02000928 kind:load to:0x02000b68 module:main
 from:0x02000930 kind:load to:0x01ff8180 module:itcm
 from:0x02000934 kind:load to:0x02000c34 module:main
-from:0x02000b3c kind:load to:0x027e0021 module:dtcm
 from:0x02000b44 kind:load to:0x027e0000 module:dtcm
 from:0x02000b68 kind:load to:0x02103a00 module:main
 from:0x02000b6c kind:load to:0x02103a18 module:main

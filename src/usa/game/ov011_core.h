@@ -362,34 +362,13 @@ extern MapWork gOv011_Map;
 /* The places of an area. */
 typedef struct {
     u8 count;
-    u8 places[AREA_PLACES + 1];     /* PLACE_ */
+    u8 places[AREA_PLACES];         /* PLACE_ */
     PixelPoint positions[AREA_PLACES];      /* 0x0a: where the picture of the building goes */
     PixelPoint centres[AREA_PLACES];        /* 0x2a: where the radar points; near the first */
     u8 colours[AREA_PLACES];        /* 0x4a: in the hit map */
     PixelPoint entrances[AREA_PLACES];      /* 0x52 */
 } MapArea;                          /* 0x72 bytes */
 extern const MapArea gOv011_Areas[AREAS];
-/* The same table, but counted from AREA_CENTRE = 1, and its members by themselves. The code uses
- * all these addresses. */
-extern const MapArea gOv011_AreasFrom1[];
-extern const u8 gOv011_AreaPlaces[][sizeof(MapArea)];               /* counted from 1 */
-extern const u16 gOv011_PlaceX[], gOv011_PlaceY[];                  /* centres */
-extern const u8 gOv011_PlaceColours[];
-#define PLACE_X(area, index) \
-    (((const u16 (*)[sizeof(MapArea) / 2])gOv011_PlaceX)[area][(index) * 2])
-#define PLACE_Y(area, index) \
-    (((const u16 (*)[sizeof(MapArea) / 2])gOv011_PlaceY)[area][(index) * 2])
-#define PLACE_COLOUR(area, index) \
-    (((const u8 (*)[sizeof(MapArea)])gOv011_PlaceColours)[area][index])
-/* Not one object but three: the last four entries of gOv011_Areas and two tables of their own. They
- * share a struct only because the compiler sorts the constants of a file by size and would put the
- * two small tables first. */
-typedef struct {
-    MapArea areas[AREAS - 1];       /* West, South, East and North */
-    u8 spotTexts[8];                /* where the names of the spots start in the texts, by area */
-    u8 placeTexts[8];               /* what the names of the places add to spotTexts, by area */
-} MapAreaTail;
-extern const MapAreaTail gOv011_MapAreaTail;
 
 /* More about the areas. Most tables start at AREA_CENTRE. */
 /* {width, height} for the island and the areas, in tiles of 8 pixels. The code uses the addresses
@@ -424,18 +403,16 @@ typedef struct {
     signed char sections[AREAS][AREAS][ROUTE_SECTIONS];
 } AreaRoutes;
 extern const AreaRoutes gOv011_AreaRoutes;
-extern const MapPoint gOv011_RouteSections[][6];    /* pixels; x = -1 ends one */
+extern const MapPoint gOv011_RouteSections[6][6];
 extern const u8 gOv011_FirstPlaces[];       /* PLACE_ */
 
 /* Pictures of places and spots for the upper screen. */
-typedef struct {
-    u8 pictures[1 + AREAS][AREA_PLACES];    /* by area; the first row is not used */
-    Vec3 cameraPoints[4];           /* 0x30: a guess, not used here */
-    char *unused[14];               /* 0x60: a 3D model with its animations, and an empty path */
-} PlacePictures;                    /* 0x98 bytes */
-extern const PlacePictures gOv011_PlacePictures;
-extern const u8 gOv011_PlacePicturesFrom1[][AREA_PLACES];   /* map locations */
-#define PLACE_PICTURE(area, index) gOv011_PlacePictures.pictures[area][index]
+extern const u8 gOv011_PlacePictures[AREAS][AREA_PLACES];
+/* The code counts the area from 1. The low nibble of a place's colour also counts from 1. */
+#define PLACE_PICTURE(area, index) \
+    ((const u8 (*)[AREA_PLACES])((const u8 *)gOv011_PlacePictures - AREA_PLACES))[area][index]
+#define PLACE_PICTURE_FROM_1(area, number) \
+    ((const u8 (*)[AREA_PLACES])((const u8 *)gOv011_PlacePictures - AREA_PLACES - 1))[area][number]
 #define AREA_SPOTS 16
 extern const u8 gOv011_SpotPictures[AREAS][AREA_SPOTS];
 /* The same with the area and the spot counted from 1. Without the - 0x11 in one piece the code

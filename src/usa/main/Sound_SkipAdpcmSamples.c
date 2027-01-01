@@ -32,7 +32,7 @@ void Sound_SkipAdpcmSamples(AdpcmState *state, const unsigned char *in, int coun
                 sample = 0x7fff;
             }
         }
-        index += (signed char)gDtcmStart[word & 0xf];
+        index += gDtcmStart[word & 0xf];
         if (index < 0) {
             index = 0;
         } else if (index >= 89) {

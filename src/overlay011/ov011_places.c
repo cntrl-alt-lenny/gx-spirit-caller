@@ -14,8 +14,7 @@ void Ov011_FindOpenPlaces(int area) {
     gOv011_MapScene.work.openPlaces = open;
 }
 
-/* MapWork.area counts from 1 and gOv011_Areas from 0, so in the next two functions the pointer is
- * one area too far and the members lie before it. The loops have to be like this to match. */
+/* The search loops address each member from the following record to keep one-based areas. */
 #define FROM_NEXT(member) ((int)&((MapArea *)0)->member - (int)sizeof(MapArea))
 
 /* The index in the area of the place that has this colour in the hit map, or -1. */
@@ -23,7 +22,7 @@ int Ov011_FindPlaceByColour(int colour) {
     int area = gOv011_MapScene.work.area;
     int i = 0;
 
-    if (i < gOv011_AreasFrom1[area].count) {
+    if (i < (&gOv011_Areas[area] - 1)->count) {
         const u8 *next = (const u8 *)&gOv011_Areas[area];
         const u8 *entry = next;
 
@@ -44,7 +43,7 @@ int Ov011_FindPlaceByNumber(int number) {
     int area = gOv011_MapScene.work.area;
     int i = 0;
 
-    if (i < gOv011_AreasFrom1[area].count) {
+    if (i < (&gOv011_Areas[area] - 1)->count) {
         const u8 *next = (const u8 *)&gOv011_Areas[area];
         const u8 *entry = next;
 
@@ -65,9 +64,9 @@ int Ov011_GetPlaceTarget(int number, int *x, int *y) {
     int index = Ov011_FindPlaceByNumber(number);
 
     if (index != -1) {
-        *x = FX(PLACE_X(area, index));
-        *y = FX(PLACE_Y(area, index));
-        return PLACE_COLOUR(area, index);
+        *x = FX(gOv011_Areas[area].centres[index].x);
+        *y = FX(gOv011_Areas[area].centres[index].y);
+        return gOv011_Areas[area].colours[index];
     }
     return 0;
 }

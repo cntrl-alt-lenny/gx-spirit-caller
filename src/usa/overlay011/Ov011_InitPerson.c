@@ -165,7 +165,8 @@ u32 Ov011_GetSlotKind(int slot) {
 int Ov011_GetSlotPlace(int slot) {
     int area = gOv011_Map.area;
 
-    return gOv011_AreaPlaces[area][slot - PLACE_SLOT];
+    /* Subtract the record from the pointer so the one-based offset stays in the address. */
+    return (&gOv011_Areas[area] - 1)->places[slot - PLACE_SLOT];
 }
 
 void Ov011_SetPersonPlace(int slot, u32 place) {
