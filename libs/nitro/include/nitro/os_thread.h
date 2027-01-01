@@ -33,7 +33,12 @@ struct OSMutex {
 struct OSThread {
     u32 cpsr;             /* 0x00: from here the saved registers, set up by OS_InitContext */
     u32 r[15];            /* 0x04: r0 to r14, OS_LoadContext */
-    u8 unk40[0x24];
+    u32 resumeAddress;    /* 0x40: where to go on, plus 4; OS_SaveContext */
+    u32 supervisorSp;     /* 0x44 */
+    u32 mathOperands[6];  /* 0x48: two words each of the numerator, the denominator and the number to
+                           * take the square root of; CP_SaveContext */
+    u16 divisionMode;     /* 0x60 */
+    u16 squareRootMode;   /* 0x62 */
     u32 state;            /* 0x64: 0 waits, 1 can run, 2 has ended (OS_DestroyThread) */
     OSThread *nextInList; /* 0x68: OS_SelectThread walks it */
     u32 id;               /* 0x6c: counts up, OSi_GetUnusedThreadId */

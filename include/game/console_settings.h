@@ -3,7 +3,7 @@
 
 typedef struct {
     unsigned char pad00[2];
-    unsigned char unk02_0 : 4;
+    unsigned char colour : 4;     /* 0x02: see OwnerInfo */
     unsigned char : 4;
     unsigned char birthday[2];    /* 0x03: sent in this order, month and day not distinguished */
     unsigned char pad05;
