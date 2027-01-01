@@ -28,7 +28,7 @@ extern const int gOv002_PileBaseY[2];
 extern const int gOv002_PileFieldAndGraveOffsetY[2];
 /* The area next to each one, for the local player's half. gOv002_AreaInFront goes upwards. */
 extern const signed char gOv002_AreaInFront[16];
-extern const signed char gOv002_CursorDownAreas[];
+extern const signed char gOv002_CursorDownAreas[16];
 extern const signed char gOv002_BoardCursorMovesRight[16];
 extern const signed char gOv002_CursorLeftAreas[16];
 /* x of the two scroll arrows */

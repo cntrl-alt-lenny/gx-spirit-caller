@@ -14120,7 +14120,9 @@ src/overlay002/gOv002_SlotBaseY.c:
 src/overlay002/data/gOv002_CursorLeftAreas.c:
     complete
     .rodata start:0x022ca480 end:0x022ca4b0
-
+src/overlay002/data/gOv002_CursorDownAreas.c:
+    complete
+    .rodata start:0x022ca4b0 end:0x022ca4c0
 src/overlay002/data/gOv002_ActAndOperatingPaths.c:
     complete
     .rodata start:0x022ca4c8 end:0x022ca4d0

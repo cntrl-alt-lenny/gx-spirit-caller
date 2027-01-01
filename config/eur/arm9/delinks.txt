@@ -19354,7 +19354,12 @@ src/main/Runtime_ExitProcess.c:
 src/main/data/gFunctionInfo_Pformatter.c:
     complete
     .rodata start:0x020b4320 end:0x020b4350
-
+src/main/data/gFunctionInfo_Dec2Num.c:
+    complete
+    .rodata start:0x020b4350 end:0x020b4358
+src/main/data/gFunctionInfos.c:
+    complete
+    .rodata start:0x020b4358 end:0x020b4664
 src/main/gTextNibblePixels.c:
     complete
     .rodata start:0x020b4680 end:0x020b46a0
@@ -21869,7 +21874,9 @@ src/main/data/gDuelEffectsMesh3TexCoords.c:
 src/main/data/gDuelEffectsMesh8TexCoords.c:
     complete
     .data start:0x020cdc70 end:0x020cdca0
-
+src/main/data/gDuelEffectsMesh14TexCoords.c:
+    complete
+    .data start:0x020cdca0 end:0x020cdcd0
 src/main/data/gDuelEffectsMeshes.c:
     complete
     .data start:0x020cdcd0 end:0x020ce020
@@ -27532,7 +27539,7 @@ src/main/data/gGsKeyNameRoundElapsed.c:
 src/main/data/gGsKeyNameTeamFragLimit.c:
     complete
     .data start:0x02101918 end:0x02101928
-src/main/data/gGsKeyNames.s:
+src/main/data/gGsKeyNames.c:
     complete
     .data start:0x02101928 end:0x02101d20
 

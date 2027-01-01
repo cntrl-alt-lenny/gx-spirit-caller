@@ -12216,7 +12216,9 @@ src/jpn/overlay002/data/gOv002_BattleSteps.c:
 src/jpn/overlay002/data/data_ov002_022cb958.c:
     complete
     .data start:0x022cb958 end:0x022cb9b4
-
+src/jpn/overlay002/data/data_ov002_022cb9b4.c:
+    complete
+    .data start:0x022cb9b4 end:0x022cb9c0
 src/jpn/overlay002/data/data_ov002_022cbce8.c:
     complete
     .data start:0x022cbce8 end:0x022cbd1c
@@ -12744,3 +12746,7 @@ src/jpn/overlay002/gOv002_Category1EffectRecords.c:
 src/jpn/overlay002/gOv002_EndPhasePlayerEffects.c:
     complete
     .rodata start:0x022c8258 end:0x022c8280
+
+src/jpn/overlay002/data/gOv002_CursorDownAreas.c:
+    complete
+    .rodata start:0x022ca3a0 end:0x022ca3b0

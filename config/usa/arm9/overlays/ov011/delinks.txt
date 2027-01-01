@@ -167,33 +167,10 @@ src/usa/overlay011/Ov011_SortPeople.c:
 src/usa/overlay011/func_ov011_021d17ec.legacy.c:
     complete
     .text start:0x021d17ec end:0x021d17f0
-src/usa/overlay011/func_ov011_021d17f0.c:
+src/usa/overlay011/ov011_goal.c:
     complete
-    .text start:0x021d17f0 end:0x021d1858
-src/usa/overlay011/func_ov011_021d1858.c:
-    complete
-    .text start:0x021d1858 end:0x021d1a58
-src/usa/overlay011/func_ov011_021d1a58.c:
-    complete
-    .text start:0x021d1a58 end:0x021d1a80
-
-src/usa/overlay011/func_ov011_021d1a80.c:
-    complete
-    .text start:0x021d1a80 end:0x021d1b90
-src/usa/overlay011/func_ov011_021d1b90.c:
-    complete
-    .text start:0x021d1b90 end:0x021d1bf8
-src/usa/overlay011/func_ov011_021d1bf8.c:
-    complete
-    .text start:0x021d1bf8 end:0x021d1c28
-
-src/usa/overlay011/ov011_021d1c28.c:
-    complete
-    .text start:0x021d1c28 end:0x021d1c40
-
-src/usa/overlay011/func_ov011_021d1c40.c:
-    complete
-    .text start:0x021d1c40 end:0x021d1e14
+    .text start:0x021d17f0 end:0x021d1e14
+    .rodata start:0x021d34a4 end:0x021d34d8
 src/usa/overlay011/Ov011_AddPartOfDay.c:
     complete
     .text start:0x021d1e14 end:0x021d1f18
@@ -285,3 +262,7 @@ src/usa/overlay011/gOv011_PathFaceIcon.c:
 src/usa/overlay011/gOv011_PlaceFiles.c:
     complete
     .rodata start:0x021d3048 end:0x021d3088
+
+src/usa/overlay011/gOv011_IslandPositions.c:
+    complete
+    .rodata start:0x021d2f44 end:0x021d2f58

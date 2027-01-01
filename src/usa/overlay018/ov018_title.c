@@ -3,13 +3,53 @@
  * Ov018_RunTitle does most of the work. It goes through the phases below, and in each it moves
  * layers and sprites by phaseTimer, which counts down in frames with 12 fraction bits. The main
  * engine has the upper screen. */
+#include "../game/ov018_strings.h"
 #include "../game/card_files.h"
 #include "../game/ov018_core.h"
+#include "game/sprite_paths.h"
 
-/* One table {ncgr, nclr, nanr, ncer}[language][set] of paths, reached through a label for each
- * column. */
-extern char *gOv018_SpriteFiles[][SPRITE_SETS][4], *gOv018_SpriteNclrFiles[][SPRITE_SETS][4],
-    *gOv018_SpriteNanrFiles[][SPRITE_SETS][4], *gOv018_SpriteNcerFiles[][SPRITE_SETS][4];
+/* The menu and whirl for each language. The last two words align the end of .data. */
+struct {
+    SpritePaths files[LANGUAGES][SPRITE_SETS];
+    u32 padc0[2];
+} gOv018_SpriteFiles = { {
+    {
+        { gOv018_PathStartObj01Ncgr, gOv018_PathStartObj01Nclr,
+          gOv018_PathStartObj01Nanr, gOv018_PathMenuNcer },
+        { gOv018_PathWhirlNcgrJ, gOv018_PathWhirlNclrJ,
+          gOv018_PathWhirlNanrJ, gOv018_PathUzuJNcer },
+    },
+    {
+        { gOv018_PathStartObj01Ncgr, gOv018_PathStartObj01Nclr,
+          gOv018_PathStartObj01Nanr, gOv018_PathMenuNcer },
+        { gOv018_PathWhirlNcgrE, gOv018_PathWhirlNclrE,
+          gOv018_PathUzuENanr, gOv018_PathUzuENcer },
+    },
+    {
+        { gOv018_PathStartObjGNcgr, gOv018_PathStartObjGNclr,
+          gOv018_PathStartObjGNanr, gOv018_PathStartObjGNcer },
+        { gOv018_PathWhirlNcgrE, gOv018_PathWhirlNclrE,
+          gOv018_PathUzuENanr, gOv018_PathUzuENcer },
+    },
+    {
+        { gOv018_PathStartObjFNcgr, gOv018_PathStartObjFNclr,
+          gOv018_PathStartObjFNanr, gOv018_PathStartObjFNcer },
+        { gOv018_PathWhirlNcgrE, gOv018_PathWhirlNclrE,
+          gOv018_PathUzuENanr, gOv018_PathUzuENcer },
+    },
+    {
+        { gOv018_PathStartObjINcgr, gOv018_PathStartObjINclr,
+          gOv018_PathStartObjINanr, gOv018_PathStartObjINcer },
+        { gOv018_PathWhirlNcgrE, gOv018_PathWhirlNclrE,
+          gOv018_PathUzuENanr, gOv018_PathUzuENcer },
+    },
+    {
+        { gOv018_PathStartObjSNcgr, gOv018_PathStartObjSNclr,
+          gOv018_PathStartObjSNanr, gOv018_PathStartObjSNcer },
+        { gOv018_PathWhirlNcgrE, gOv018_PathWhirlNclrE,
+          gOv018_PathUzuENanr, gOv018_PathUzuENcer },
+    },
+} };
 
 /* Title.phase, in the order of the animation. The numbers are not in that order. */
 enum {
@@ -226,10 +266,12 @@ void Ov018_LoadSpriteGraphics(int set, int vram, int pictureOffset, int coloursO
     void *pictureFile;
     void *coloursFile;
 
-    pictureFile = SpriteFile_LoadPicture(&picture, gOv018_SpriteFiles[language][set][0]);
+    pictureFile = SpriteFile_LoadPicture(&picture,
+        gOv018_SpriteFiles.files[language][set].ncgr);
     NNS_G2dLoadImage1DMapping(picture, pictureOffset, vram, gOv018_ImageProxy);
     Memory_Free(pictureFile);
-    coloursFile = SpriteFile_LoadPalette(&colours, gOv018_SpriteNclrFiles[language][set][0]);
+    coloursFile = SpriteFile_LoadPalette(&colours,
+        gOv018_SpriteFiles.files[language][set].nclr);
     NNS_G2dLoadPalette(colours, coloursOffset, vram, gOv018_PaletteProxy);
     Memory_Free(coloursFile);
 }
@@ -239,8 +281,10 @@ void Ov018_LoadSpriteBanks(int set, void **animationFile, void **cellFile,
     AnimationBank **animationBank, CellBank **cellBank) {
     int language = Ov018_GetSpriteLanguage(set);
 
-    *animationFile = SpriteFile_LoadAnimations(animationBank, gOv018_SpriteNanrFiles[language][set][0]);
-    *cellFile = SpriteFile_LoadCells(cellBank, gOv018_SpriteNcerFiles[language][set][0]);
+    *animationFile = SpriteFile_LoadAnimations(animationBank,
+        gOv018_SpriteFiles.files[language][set].nanr);
+    *cellFile = SpriteFile_LoadCells(cellBank,
+        gOv018_SpriteFiles.files[language][set].ncer);
 }
 
 void Ov018_FreeSpriteBanks(void **animationFile, void **cellFile) {

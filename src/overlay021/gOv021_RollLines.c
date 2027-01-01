@@ -1,7 +1,6 @@
 /* The credits line by line: the number of a text in gOv021_RollTextsJapanese and
- * gOv021_RollTextsEnglish, -1 for an empty line. The game reads 206 lines. The last 17 follow
- * directly after this array, where the symbols have a label that splits them off. */
-int gOv021_RollLines[189] = {
+ * gOv021_RollTextsEnglish, -1 for an empty line. */
+int gOv021_RollLines[206] = {
     -1, -1, 0, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, 2, 3, -1, -1, 20, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, 4, -1, -1, 21, -1, -1, -1, -1, 5, -1,
@@ -13,5 +12,6 @@ int gOv021_RollLines[189] = {
     53, 54, 55, -1, 56, -1, 50, -1, 57, -1, -1, -1, 13, -1, 58, 59,
     60, -1, 61, 62, 63, -1, 64, 65, 66, 67, -1, 68, 69, 70, 71, -1,
     74, -1, 72, 73, -1, 75, -1, -1, -1, -1, 15, -1, -1, 76, -1, -1,
-    -1, -1, 16, -1, -1, 77, -1, 78, -1, -1, -1, -1, -1,
+    -1, -1, 16, -1, -1, 77, -1, 78, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 17,
 };

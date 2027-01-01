@@ -186,7 +186,9 @@ src/overlay011/gOv011_AreaWidths.c:
 src/overlay011/ov011_map_tables.c:
     complete
     .rodata start:0x021d2fd4 end:0x021d3034
-
+src/overlay011/gOv011_IslandPositions.c:
+    complete
+    .rodata start:0x021d3034 end:0x021d3048
 src/overlay011/gOv011_PlacePictures.c:
     complete
     .rodata start:0x021d3060 end:0x021d30f8
@@ -210,7 +212,6 @@ src/overlay011/gOv011_SpotPictures.c:
 src/overlay011/gOv011_AreaDistances.c:
     complete
     .rodata start:0x021d31d8 end:0x021d323c
-
 src/overlay011/gOv011_PlaceX.c:
     complete
     .rodata start:0x021d3374 end:0x021d3394

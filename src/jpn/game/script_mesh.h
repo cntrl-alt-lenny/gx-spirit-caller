@@ -21,7 +21,7 @@ extern ScriptUV gDuelEffectSubMeshTexCoords0[4];
 extern ScriptUV gDuelEffectSubMeshTexCoords1[4];
 extern ScriptUV gDuelEffectSubMeshTexCoords2[4];
 extern ScriptUV gDuelEffectsMesh0TexCoords[4];
-extern ScriptUV gDuelEffectsMesh14TexCoords[];
+extern ScriptUV gDuelEffectsMesh14TexCoords[12];
 extern ScriptUV gDuelEffectsMesh1TexCoords[4];
 extern ScriptUV gDuelEffectsMesh2TexCoords[4];
 extern ScriptUV gDuelEffectsMesh3TexCoords[4];

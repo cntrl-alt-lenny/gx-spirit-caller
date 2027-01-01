@@ -43,7 +43,7 @@ AI models do most of the work, and a different model or a fresh session reviews 
 | **ROM rebuilds byte for byte** | ✅ | ✅ | ✅ |
 | **Code in C** | 99.3% | 99.3% | 99.3% |
 | **Functions named** | 99.5% | 99.5% | 99.5% |
-| **Initialised data in C** | 99.2% | 98.7% | 98.7% |
+| **Initialised data in C** | 99.6% | 99.6% | 99.6% |
 
 </div>
 

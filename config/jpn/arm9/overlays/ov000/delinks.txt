@@ -4,6 +4,9 @@
     .data       start:0x021b6320 end:0x021c7300 kind:data align:32
     .bss        start:0x021c7300 end:0x021c9c80 kind:bss align:32
 
+src/jpn/overlay000/gOv000_BackButtonAnimations.c:
+    complete
+    .rodata start:0x021b54f0 end:0x021b54f4
 src/jpn/overlay000/ov000_021aa3c0.c:
     complete
     .text start:0x021aa3c0 end:0x021aa3d4
@@ -545,7 +548,9 @@ src/jpn/overlay000/Ov000_WritePortraitPaths.c:
     complete
     .text start:0x021b0d88 end:0x021b0e50
     .data start:0x021b67e8 end:0x021b67f0
-
+src/jpn/overlay000/gOv000_BlackBackground.c:
+    complete
+    .data start:0x021b67f0 end:0x021b6804
 src/jpn/overlay000/Ov000_AdjustBackground.c:
     complete
     .text start:0x021b0e50 end:0x021b0ea8
@@ -1101,11 +1106,21 @@ src/jpn/overlay000/ov000_menuPaths.c:
 src/jpn/overlay000/gOv000_BackButtonPlacesOnBg0.c:
     complete
     .rodata start:0x021b54f8 end:0x021b5500
-
+src/jpn/overlay000/gOv000_BackButtonDraws.c:
+    complete
+    .rodata start:0x021b5500 end:0x021b5514
+src/jpn/overlay000/gOv000_BackButtonPlaces.c:
+    complete
+    .rodata start:0x021b5514 end:0x021b551c
 src/jpn/overlay000/gOv000_BackButtonSizesOnBg0.c:
     complete
     .rodata start:0x021b551c end:0x021b5520
-
+src/jpn/overlay000/data_ov000_021b5520.c:
+    complete
+    .rodata start:0x021b5520 end:0x021b5528
+src/jpn/overlay000/gOv000_BackButtonSizes.c:
+    complete
+    .rodata start:0x021b5528 end:0x021b5538
 src/jpn/overlay000/gOv000_MenuPicturesOnBg0.c:
     complete
     .rodata start:0x021b5538 end:0x021b5544
@@ -1150,7 +1165,9 @@ src/jpn/overlay000/gOv000_BackgroundFormats.c:
     complete
     .rodata start:0x021b5638 end:0x021b56a4
     .data start:0x021b6534 end:0x021b67e8
-
+src/jpn/overlay000/gOv000_DuelPlaces.c:
+    complete
+    .rodata start:0x021b56a4 end:0x021b5704
 src/jpn/overlay000/gOv000_Commands.c:
     complete
     .data start:0x021b680c end:0x021b68e4

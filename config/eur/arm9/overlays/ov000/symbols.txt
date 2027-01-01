@@ -307,7 +307,7 @@ gOv000_MenuLayouts kind:data(any) addr:0x021b56b4
 gOv000_SpecialBackgroundFormats kind:data(any) addr:0x021b572c
 gOv000_PortraitFormats kind:data(any) addr:0x021b5744
 gOv000_BackgroundFormats kind:data(any) addr:0x021b5764
-gOv000_DuelPlaces kind:data(any) addr:0x021b5798
+gOv000_DuelPlaces kind:data(byte[93]) addr:0x021b5798
 gOv000_DuelistChapters kind:data(any) addr:0x021b57fc
 data_ov000_021b5a14 kind:data(any) addr:0x021b5a14 ambiguous
 data_ov000_021b5a64 kind:data(any) addr:0x021b5a64 ambiguous
@@ -361,7 +361,7 @@ gOv000_BustupMapHexVariantFormat kind:data(any) addr:0x021b6888
 gOv000_BustupBg2PairHexFormat kind:data(any) addr:0x021b68a8
 gOv000_SuffixE kind:data(any) addr:0x021b68c8
 gOv000_SuffixJ kind:data(any) addr:0x021b68cc
-gOv000_BlackBackground kind:data(any) addr:0x021b68d0
+gOv000_BlackBackground kind:data(byte[20]) addr:0x021b68d0
 gOv000_Commands kind:data(any) addr:0x021b68ec
 gOv000_CommandNames kind:data(any) addr:0x021b69c4
 gOv000_CommandNames_ArgumentCount kind:data(any) addr:0x021b6ac4

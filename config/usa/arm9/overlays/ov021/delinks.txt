@@ -135,7 +135,7 @@ src/usa/overlay021/Ov021_DrawScore.c:
 
 src/usa/overlay021/gOv021_RollLines.c:
     complete
-    .data start:0x021aca40 end:0x021acd3c
+    .data start:0x021aca40 end:0x021acd78
 
 src/usa/overlay021/gOv021_Credits.c:
     complete

@@ -49,8 +49,8 @@ void Ov000_LoadMenuGraphics(int size) {
             gOv000_BackButtonPlaces.buttons[i].y, gOv000_BackButtonSizes.buttons[i].x,
             gOv000_BackButtonSizes.buttons[i].y);
         Ov000_SetButtonDraw(button, gOv000_BackButtonDraws.buttons[i]);
-        Ov000_SetButtonAnimation(button, gOv000_BackButtonAnimations[i].animation,
-            gOv000_BackButtonAnimations[i].frame);
+        Ov000_SetButtonAnimation(button, gOv000_BackButtonAnimations.buttons[i].animation,
+            gOv000_BackButtonAnimations.buttons[i].frame);
         button->id = (u8)i;
     }
 }

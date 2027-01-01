@@ -1,5 +1,5 @@
-/* A table of functions points to these six records, one for each function in their names. What the bytes
- * mean is unknown. */
+/* gFunctionInfos points to these six records, one for each function in their names. What the bytes mean is
+ * unknown. */
 /* The compiler emits the first five definitions in reverse order. */
 const unsigned char gFunctionInfo_Wpformatter[8] = { 0x20, 0xff, 0x11, 0x68, 0x00, 0x00, 0x00, 0x00 };
 const unsigned char gFunctionInfo_Float2StrWide[8] = { 0x20, 0xff, 0x09, 0x60, 0x00, 0x00, 0x00, 0x00 };

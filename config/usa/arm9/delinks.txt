@@ -12779,11 +12779,12 @@ src/usa/main/Runtime_ExitProcess.c:
 src/usa/main/data/gFunctionInfo_Pformatter.c:
     complete
     .rodata start:0x020b422c end:0x020b425c
-
-src/usa/main/data/data_020b425c.s:
+src/usa/main/data/gFunctionInfo_Dec2Num.c:
     complete
-    .rodata start:0x020b425c end:0x020b458c
-
+    .rodata start:0x020b425c end:0x020b4264
+src/usa/main/data/gFunctionInfos.c:
+    complete
+    .rodata start:0x020b4264 end:0x020b4570
 src/usa/main/data/gMailInitialOpenMask.c:
     complete
     .rodata start:0x020b4678 end:0x020b4814
@@ -15767,7 +15768,9 @@ src/usa/main/gSinCosTable.c:
 src/usa/main/gSinCosTable_QuarterTurn.c:
     complete
     .rodata start:0x020bfe8c end:0x020c159c
-
+src/usa/main/data/gSinCosTable_From2500.c:
+    complete
+    .rodata start:0x020c159c end:0x020c1e8c
 src/usa/main/gAtanTable.c:
     complete
     .rodata start:0x020c2e8c end:0x020c2f90
@@ -22527,7 +22530,9 @@ src/usa/main/data/gGsKeyNameRoundElapsed.c:
 src/usa/main/data/gGsKeyNameTeamFragLimit.c:
     complete
     .data start:0x02101838 end:0x02101848
-
+src/usa/main/data/gGsKeyNames.c:
+    complete
+    .data start:0x02101848 end:0x02101c40
 src/usa/main/gCpsMd5WordOrder.c:
     complete
     .data start:0x02101e54 end:0x02101e94
@@ -23911,3 +23916,7 @@ src/usa/main/gNibbleBits_From6.c:
 src/usa/main/data/gEffectE0029HonooFinishCommands.c:
     complete
     .data start:0x020d1e60 end:0x020d1e8c
+
+src/usa/main/data/gDuelEffectsMesh14TexCoords.c:
+    complete
+    .data start:0x020cdbc0 end:0x020cdbf0
